@@ -37,8 +37,8 @@ function guardBrand(){   // 5a : « LUMEN » / « BELL » ne sont coloriés que 
  for(const d of dirs)for(const f of walk(d)){const rel=path.relative(ROOT,f);
   fs.readFileSync(f,'utf8').split('\n').forEach((l,i)=>{
    if(/ffe066|255,\s*224,\s*102/i.test(l)&&!(rel==='shared/js/20-watcher.js'&&/^\s*lantern:\{idle:/.test(l)))errs.push('marque : jaune lanterne ecrit en dur hors LB.BRAND : '+rel+':'+(i+1));
-   if(/f0e8df|240,\s*232,\s*223/i.test(l)&&/LUMEN|BELL|Lumen|bell/.test(l)&&!/subCol/.test(l)&&!/^LB\.BRAND=/.test(l)&&!/^\s*--fg/.test(l)&&!/^\s*\/\*/.test(l)&&!/\.cream/.test(l))errs.push('marque : creme ecrit en dur hors LB.BRAND : '+rel+':'+(i+1));
-   if(/fillText\(\s*('LUMEN'|'BELL'|T\.head)/.test(l)&&!(rel==='shared/js/24-cine.js'&&/fillStyle=(o\.col|LB\.BRAND\.bell)/.test(l)))errs.push('marque : LUMEN/BELL colorie hors LB.BRAND : '+rel+':'+(i+1))})}}
+   if(/f1e8dc|241,\s*232,\s*220/i.test(l)&&/LUMEN|BELL|Lumen|bell/.test(l)&&!/subCol/.test(l)&&!/^LB\.BRAND=/.test(l)&&!/^\s*--fg/.test(l)&&!/^\s*\/\*/.test(l)&&!/\.cream/.test(l))errs.push('marque : creme ecrit en dur hors LB.BRAND : '+rel+':'+(i+1));
+   if(/fillText\(\s*('Lumen'|'bell'|T\.head)/.test(l)&&!(rel==='shared/js/24-cine.js'&&/fillStyle=(o\.col|LB\.BRAND\.bell)/.test(l)))errs.push('marque : LUMEN/BELL colorie hors LB.BRAND : '+rel+':'+(i+1))})}}
 function guardUi(){   // 6a : rien de ces elements n'est redefini dans un chapitre
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(/^(dist|out|node_modules)$/.test(e.name)?[]:walk(path.join(d,e.name))):/\.(js|css|html)$/.test(e.name)?[path.join(d,e.name)]:[]);
  for(const ch of fs.readdirSync(path.join(ROOT,'chapters'))){const d=path.join(ROOT,'chapters',ch,'src');if(!fs.existsSync(d))continue;
@@ -116,7 +116,7 @@ const CARD={};
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1 carton: pageerror: '+e.message));await pg.goto('file://'+DIST.ch1);await pg.waitForTimeout(200);
   await pg.evaluate(()=>{window.__rec=[];const P=CanvasRenderingContext2D.prototype,f0=P.fillText;P.fillText=function(t,x,y){window.__rec.push({t:String(t),x,y,col:this.fillStyle,font:this.font,al:this.textAlign,w:this.measureText(String(t)).width,a:this.globalAlpha});if(window.__rec.length>400)window.__rec.shift();return f0.apply(this,arguments)}});
   await pg.click('#outroBtn');await pg.waitForFunction(()=>/suivre/.test(document.getElementById('cineCap').textContent),null,{timeout:90000});await pg.waitForTimeout(4500);
-  const card=await pg.evaluate(()=>{const r=window.__rec,i=r.map(x=>x.t).lastIndexOf('LUMEN');return{cap:document.getElementById('cineCap').textContent,capCol:document.getElementById('cineCap').style.color,rec:i<0?[]:r.slice(i,i+3)}});
+  const card=await pg.evaluate(()=>{const r=window.__rec,i=r.map(x=>x.t).lastIndexOf('Lumen');return{cap:document.getElementById('cineCap').textContent,capCol:document.getElementById('cineCap').style.color,rec:i<0?[]:r.slice(i,i+3)}});
   CARD.ch1=card;await pg.keyboard.press('Space');await ctx.close()}
  // 3. copies de test a crochets
  for(const ch of ['ch1','ch2']){
@@ -150,14 +150,14 @@ const CARD={};
   await ctx.close()}
 
  {CARD.ch1.col=CARD.ch2.col;const C1=CARD.ch1,C2=CARD.ch2,hex=c=>{const m=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(c);return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):c};
-  const lines=C=>{const r=C.rec.filter(x=>/LUMEN|BELL|^[A-Z ]+$/.test(x.t)&&x.a>0);return{head:r.find(x=>x.t==='LUMEN'),tail:r.find(x=>/^BELL ·/.test(x.t)),name:r.filter(x=>x!==r.find(y=>y.t==='LUMEN')&&!/^BELL ·/.test(x.t)).pop()}};
+  const lines=C=>{const r=C.rec.filter(x=>/lumen|bell|^[a-z ]+$/i.test(x.t)&&x.a>0);return{head:r.find(x=>x.t==='Lumen'),tail:r.find(x=>/^bell ·/.test(x.t)),name:r.filter(x=>x!==r.find(y=>y.t==='Lumen')&&!/^bell ·/.test(x.t)).pop()}};
   console.log('carton a suivre',JSON.stringify({ch1:C1.rec.map(x=>[x.t,x.col,x.x,x.y]),ch2:C2.rec.map(x=>[x.t,x.col,x.x,x.y])}));
-  const L1=lines(C1),L2=lines(C2),cream='#f0e8df';
+  const L1=lines(C1),L2=lines(C2),cream='#f1e8dc';
   for(const [tag,C,L,n,name] of [['ch1',C1,L1,2,'SILENT BELLS'],['ch2',C2,L2,3,'HOLLOW ROOTS']]){
    check(L.head&&L.tail&&L.name,tag+' carton : lignes absentes '+JSON.stringify(C.rec.map(x=>x.t)));if(!(L.head&&L.tail&&L.name))continue;
    check(hex(L.head.col)===C.col[n],tag+' carton : LUMEN '+hex(L.head.col)+' <> CH_COL['+n+'] '+C.col[n]);
    check(hex(L.tail.col)===cream,tag+' carton : BELL '+hex(L.tail.col)+' <> creme');
-   check(hex(L.name.col)===C.col[n]&&L.name.t===name,tag+' carton : nom '+L.name.t+' '+hex(L.name.col));
+   check(hex(L.name.col)===C.col[n]&&L.name.t.toUpperCase()===name,tag+' carton : nom '+L.name.t+' '+hex(L.name.col));
    check(L.head.y===L.tail.y,tag+' carton : LUMEN et BELL pas sur la meme ligne');
    check(Math.abs(L.head.x+(L.head.w+L.tail.w)/2-480)<1,tag+' carton : ligne du haut non centree');
    check(Math.abs(L.name.x-480)<1&&L.name.al==='center',tag+' carton : nom non centre');
@@ -169,20 +169,20 @@ const CARD={};
    check(Math.abs((L1.head.x+(L1.head.w+L1.tail.w)/2)-(L2.head.x+(L2.head.w+L2.tail.w)/2))<1,'cartons : centre de la ligne du haut different')}}
  // 5. regle de couleur unique du mot « LUMENBELL » : titre d'intro, carton « a suivre », menu des deux chapitres = meme paire (LUMEN = chapitre, BELL = LB.BRAND.bell)
  {const hex=c=>{const m=/^rgba?\((\d+), (\d+), (\d+)/.exec(c);return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):String(c).toLowerCase()};
-  const cream='#f0e8df',want={ch1:'#ff7a2b',ch2:null};
+  const cream='#f1e8dc',want={ch1:'#ff7a2b',ch2:null};
   for(const ch of ['ch1','ch2']){const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ch+' marque: pageerror: '+e.message));
    await pg.goto('file://'+(ch==='ch1'?path.join(ROOT,'build/out/test.html'):testPage()));await pg.waitForTimeout(200);await pg.evaluate(()=>{const g=document.getElementById('gateBtn');if(g&&!document.getElementById('gate').hidden)g.click()});await pg.waitForTimeout(150);
    const R=await pg.evaluate(()=>{const LB=window.__t.LB,cv=document.createElement('canvas');cv.width=960;cv.height=540;const c=cv.getContext('2d'),rec=[],f=c.fillText.bind(c);
     c.fillText=(t,x,y)=>{rec.push([String(t),String(c.fillStyle)]);return f(t,x,y)};
     LB.title(c,10,0,{col:'#123456',sub:'x'});const ti=rec.splice(0);LB.nextCard(c,10,{n:2,name:'x',col:'#123456'});const nx=rec.splice(0);
     const h=document.querySelector('#menu .mcard h2'),sp=h.querySelector('span'),it=h.querySelector('i');
-    return{title:ti,next:nx,menu:[h.textContent,sp&&getComputedStyle(sp).color,it&&getComputedStyle(it).color],ch2:LB.CH_COL[2],bell:LB.BRAND&&LB.BRAND.bell}});
+    return{title:ti,next:nx,menu:[h.textContent,sp&&getComputedStyle(sp).color,getComputedStyle(h).color],ch2:LB.CH_COL[2],bell:LB.BRAND&&LB.BRAND.bell}});
    const tag=ch+' marque',col=want[ch]||R.ch2,T=Object.fromEntries(R.title),N=R.next;
    check(R.bell===cream,tag+' : LB.BRAND.bell '+R.bell);
-   check(hex(T.LUMEN)==='#123456'&&hex(T.BELL)===cream,tag+' : titre d\'intro '+JSON.stringify([T.LUMEN,T.BELL]));
-   const nh=N.find(x=>x[0]==='LUMEN'),nt=N.find(x=>/^BELL ·/.test(x[0]));check(nh&&nt&&hex(nh[1])==='#123456'&&hex(nt[1])===cream,tag+' : carton a suivre '+JSON.stringify(N));
+   check(hex(T.Lumen)==='#123456'&&hex(T.bell)===cream,tag+' : titre d\'intro '+JSON.stringify([T.Lumen,T.bell]));
+   const nh=N.find(x=>x[0]==='Lumen'),nt=N.find(x=>/^bell ·/.test(x[0]));check(nh&&nt&&hex(nh[1])==='#123456'&&hex(nt[1])===cream,tag+' : carton a suivre '+JSON.stringify(N));
    check(R.menu[0]==='Lumenbell'&&hex(R.menu[1])===col&&hex(R.menu[2])===cream,tag+' : menu '+JSON.stringify(R.menu)+' attendu '+col+' / '+cream);
-   console.log(tag.padEnd(12),'titre',T.LUMEN,T.BELL,'| carton',nh&&nh[1],nt&&nt[1],'| menu',R.menu.slice(1).join(' '));await ctx.close()}
+   console.log(tag.padEnd(12),'titre',T.Lumen,T.bell,'| carton',nh&&nh[1],nt&&nt[1],'| menu',R.menu.slice(1).join(' '));await ctx.close()}
   {const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('hub marque: pageerror: '+e.message));
    await pg.goto('file://'+path.join(ROOT,'site/index.html'));await pg.waitForTimeout(200);
    const H=await pg.evaluate(()=>{const h=document.getElementById('brand'),sp=h.querySelector('span'),it=h.querySelector('i'),cs=getComputedStyle;return[h.textContent,cs(h).textTransform,cs(sp).color,cs(it).color]});
@@ -201,13 +201,13 @@ const CARD={};
     const ov=q('#ov'),ids=[...ov.querySelectorAll('button')].filter(vis).map(e=>e.id),g=q('#go').getBoundingClientRect(),m=q('#goMenu').getBoundingClientRect(),
      empt=['ovStats','ovDesc','ovHow'].map(i=>{const e=q('#'+i);return[i,e.textContent===''&&!e.hidden]}).filter(x=>x[1]).map(x=>x[0]);
     return{nxt,ids,menuTxt:q('#goMenu').textContent,side:m.left>g.left&&Math.abs(m.top-g.top)<2,go2:vis(q('#go2')),empt,
-     bg:[getComputedStyle(q('#go')).backgroundColor,getComputedStyle(q('#goMenu')).color,getComputedStyle(q('#goMenu')).borderTopColor],chc:getComputedStyle(document.documentElement).getPropertyValue('--chc').trim(),own:LB.CH_COL[LB.menu.C.n]}},ch);
+     bg:[getComputedStyle(q('#go')).backgroundColor,getComputedStyle(q('#goMenu')).color,getComputedStyle(q('#goMenu')).borderTopColor],chc:getComputedStyle(document.documentElement).getPropertyValue('--chc').trim(),own:LB.CH_COL[LB.menu.C.n],lis:LB.lis(LB.CH_COL[LB.menu.C.n])}},ch);
    const tag=ch+' ui',N=R.nxt;
    check(N.vis&&!N.gate&&N.txt==='Chapitres'&&N.dots===7&&!/couronne|crown/i.test(N.label+N.txt),tag+' : lien Chapitres '+JSON.stringify(N));
    check(JSON.stringify(R.ids)==='["go","goMenu"]'&&R.menuTxt==='Menu',tag+' : boutons de la carte '+JSON.stringify(R.ids)+' « '+R.menuTxt+' »');
    check(R.side&&!R.go2,tag+' : Menu a droite du bouton principal '+R.side+', go2 visible '+R.go2);
    check(!R.empt.length,tag+' : zones vides non masquees '+R.empt);
-   check(hex(R.bg[0])===R.own&&hex(R.bg[1])===R.own&&hex(R.bg[2])===R.own&&R.chc===R.own,tag+' : couleurs des boutons '+JSON.stringify(R.bg)+' --chc '+R.chc+' attendu '+R.own);
-   SIG[ch]=JSON.stringify([R.ids,R.menuTxt,R.side,R.go2,N.txt,N.dots,N.look,N.label]);console.log(tag.padEnd(12),N.txt,'|',N.look,'|',R.ids.join(','));await ctx.close()}
+   check(hex(R.bg[1])===R.lis&&hex(R.bg[2])===R.lis&&R.chc===R.own,tag+' : couleurs des boutons (--lis du chapitre ; le fond est dans ::after) '+JSON.stringify(R.bg)+' --chc '+R.chc+' attendu '+R.own+' / '+R.lis);
+   SIG[ch]=JSON.stringify([R.ids,R.menuTxt,R.side,R.go2,N.txt,N.dots,String(N.look).replace(/rgba?\([^)]*\)/g,'c'),N.label]);console.log(tag.padEnd(12),N.txt,'|',N.look,'|',R.ids.join(','));await ctx.close()}
   check(SIG.ch1===SIG.ch2,'ui : structure de carte / lien Chapitres differente entre les chapitres '+JSON.stringify(SIG))}
  console.log('errs',errs);await b.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});

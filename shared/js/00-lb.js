@@ -1,7 +1,7 @@
 /* ---------- shared/ : commun à la série (voir shared/NOTES.md). Un seul objet, LB, dans l'IIFE du chapitre ---------- */
 const LB={};
 /* Polices du canvas : mêmes familles que --font-display / --font-body du CSS (build/fonts.css, inlinées par le build) */
-LB.FONT={display:'"Big Shoulders Display",Impact,sans-serif',body:'"DM Sans",system-ui,sans-serif'};
+LB.FONT={display:'"Alegreya SC",Georgia,serif',body:'"Alegreya Sans",system-ui,sans-serif'};
 /* Écran tactile (pointer:coarse) : une seule détection pour toute la série, lue au chargement. */
 LB.coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 /* Plafond du rapport de pixels sur tactile : constante unique (voir docs/decisions/2026-11-08-plafond-dpr-tactile.md) */

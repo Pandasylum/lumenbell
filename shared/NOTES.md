@@ -8,7 +8,7 @@
 ## Contenu
 | Fichier | Contenu |
 |---|---|
-| `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Big Shoulders Display, `body` : DM Sans, piles de repli des canvas) ; `LB.coarse` (`pointer:coarse`), `LB.dpr` (plafond 1,25 tactile / 2), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` (calque hors écran) |
+| `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Alegreya SC, `body` : Alegreya Sans, piles de repli des canvas) ; `LB.coarse` (`pointer:coarse`), `LB.dpr` (plafond 1,25 tactile / 2), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` (calque hors écran) |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get(clé, défaut)` / `LB.store.set(clé, valeur)`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (ordre des boutons : EN, FR), `LB.lang.cur`, `LB.lang.init()`, `LB.lang.set(l)`, `LB._(en, fr)` |
 | `js/12-audio.js` | `LB.audio` : contexte unique, `tone`, `noise`, `noiseBuf(durée)` (bruit blanc en cache), réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`) |

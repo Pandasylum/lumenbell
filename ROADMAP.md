@@ -14,6 +14,7 @@
 - Chapitre I : phase II au fond de la Fonderie, esquive en pas de côté, lanterne du Colosse, fausse fin de Facile supprimée (`ch1/foundry-floor`, `ch1/dodge-side`).
 - Chapitre II : cartes « à suivre » communes, intros et outros communes (`ch2/cinematics`).
 - Chapitre I, phase III au Clocher : lots 1, 1b, 2, 3 et 4 faits (Colosse et attaques, contres et rage, décor du sommet, grêle, bombes, pierres, cri).
+- Cadres « A · Estampe », polices Alegreya et titre « Cloche » dans `shared/` (28 nov. 2026, `da/cadres-polices`, PR ouverte) : `docs/decisions/2026-11-28-cadres-polices.md`. Reste : hub (garde Big Shoulders et DM Sans via `build/fonts-hub.css`) ; fond de menu v2 (`da/ch1-menu`) absent de `main`, à refaire.
 - Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : docs/AUDIT-NETTOYAGE.md.
 
 ## Prochaines étapes
