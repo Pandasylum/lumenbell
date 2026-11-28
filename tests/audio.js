@@ -72,16 +72,6 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const c=CH[ch],{ctx,p}=await page(b,file);
   await p.mouse.click(5,5);await sleep(800);
   const ev=f=>p.evaluate(f);
-  // fichiers son : le son de test est ajoute a la page (jamais integre au jeu)
-  await p.evaluate(b=>{__t.LB.audio.add('test-bip',b);__t.LB.audio.add('test-casse','AAAAAAAA')},BIP);await sleep(600);
-  const fx=await ev(()=>{const A=__t.LB.audio,f0=A.stat.file,t=A.now();
-   const h=[A.play('test-bip',{vol:.5}),A.play('test-bip',{bus:'mus',when:t+.05,rate:1.5}),A.play('test-bip',{bus:A.sfx,rate:.5,loop:true})];
-   h[2]&&h[2].stop(t+.1);
-   return {has:A.has('test-bip'),bad:A.has('test-casse'),h:h.map(x=>!!(x&&x.stop)).join(),n:A.stat.file-f0,
-    miss:A.play('absent'),badp:A.play('test-casse'),names:A.names().join()}});
-  ok(fx.has&&fx.h==='true,true,true'&&fx.n===3,ch+' test : son de test decode et joue (sfx, mus + when + rate, noeud + boucle + stop) '+JSON.stringify(fx));
-  ok(fx.miss===null&&fx.badp===null&&!fx.bad,ch+' test : son absent ou illisible -> null, sans erreur');
-  ok(await ev(()=>{__t.LB.audio.setSound(false);const r=__t.LB.audio.play('test-bip');__t.LB.audio.setSound(true);return r})===null,ch+' test : Son coupe -> aucun fichier son');
   ok(await ev(()=>!!(__t.LB&&__t.LB.audio.ctx&&__t.LB.audio.ctx===window.__acs[0])),ch+' test : LB.audio.ctx est le contexte de la page');
   const before=await ev(()=>({...__t.LB.audio.stat}));
   await ev(()=>{if(__t.sfx){__t.sfx.hurt();__t.sfx.block(1);__t.sfx.thud(1)}else{__t.thud(1);__t.boom(.3,.1);__t.painCry(.5,.1);__t.roar()}});
@@ -117,6 +107,17 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const r=await ev(()=>[__t.LB.audio.sound,__t.LB.audio.music,(__t.LB.settings.toggle(true),(id=>{const b=document.querySelector('#lbSet .hsrow[data-id="'+id+'"] button[aria-pressed=true]');return b&&b.dataset.v})('snd')==='true'),(id=>{const b=document.querySelector('#lbSet .hsrow[data-id="'+id+'"] button[aria-pressed=true]');return b&&b.dataset.v})('mus')==='true']);   // cases retirees : roue de reglages (LB.settings)
   ok(r.join()==='false,false,false,false',ch+' test : reglages relus apres rechargement ('+r+')');
   await ev(()=>{__t.LB.audio.setSound(true);__t.LB.audio.setMusic(true)});
+  // fichiers son, en fin de boucle (en tete, leur delai decalait le test du fondu musique du ch2) : son de test ajoute a la page (jamais integre au jeu), apres un geste
+  await p.mouse.click(5,5);await sleep(300);
+  await p.evaluate(b=>{__t.LB.audio.add('test-bip',b);__t.LB.audio.add('test-casse','AAAAAAAA')},BIP);await sleep(600);
+  const fx=await ev(()=>{const A=__t.LB.audio,f0=A.stat.file,t=A.now();
+   const h=[A.play('test-bip',{vol:.5}),A.play('test-bip',{bus:'mus',when:t+.05,rate:1.5}),A.play('test-bip',{bus:A.sfx,rate:.5,loop:true})];
+   h[2]&&h[2].stop(t+.1);
+   return {has:A.has('test-bip'),bad:A.has('test-casse'),h:h.map(x=>!!(x&&x.stop)).join(),n:A.stat.file-f0,
+    miss:A.play('absent'),badp:A.play('test-casse'),names:A.names().join()}});
+  ok(fx.has&&fx.h==='true,true,true'&&fx.n===3,ch+' test : son de test decode et joue (sfx, mus + when + rate, noeud + boucle + stop) '+JSON.stringify(fx));
+  ok(fx.miss===null&&fx.badp===null&&!fx.bad,ch+' test : son absent ou illisible -> null, sans erreur');
+  ok(await ev(()=>{__t.LB.audio.setSound(false);const r=__t.LB.audio.play('test-bip');__t.LB.audio.setSound(true);return r})===null,ch+' test : Son coupe -> aucun fichier son');
   await ctx.close();
  }
  await b.close();

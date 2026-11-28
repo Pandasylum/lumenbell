@@ -11,7 +11,7 @@
 | `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Big Shoulders Display, `body` : DM Sans, piles de repli des canvas) ; `LB.coarse` (`pointer:coarse`), `LB.dpr` (plafond 1,25 tactile / 2), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` (calque hors écran) |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get(clé, défaut)` / `LB.store.set(clé, valeur)`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (ordre des boutons : EN, FR), `LB.lang.cur`, `LB.lang.init()`, `LB.lang.set(l)`, `LB._(en, fr)` |
-| `js/12-audio.js` | `LB.audio` : contexte unique, `tone`, `noise`, `noiseBuf(durée)` (bruit blanc en cache), réglages Son / Musique, suspension en arrière-plan |
+| `js/12-audio.js` | `LB.audio` : contexte unique, `tone`, `noise`, `noiseBuf(durée)` (bruit blanc en cache), réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`) |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)` : surcharge de `shadowBlur`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, adoptée par le Chapitre I (prête pour le III) |
 | `js/16-hero.js` | `LB.HERO_T`, `LB.HERO_DIFF`, `LB.diff` (`apply`, `use`, `cur`), `LB.hero` (`create`, `press`, `release`, `step`, `stops`, `stopped`, `hurt`, `perfect`, `dur`), `LB.drawRecoveryBar`, `LB.DENY_COL` |
 | `js/20-watcher.js` | `LB.WATCHER_T`, `LB.WATCHER_POSES`, `LB.drawWatcher`, `LB.drawWatcherBody`, `LB.drawLantern`, `LB.drawScepter`, `LB.lanternBeam`, `LB.drawBlock`, `LB.watcherLanternCol`, `LB.WATCHER_SIL`, `LB.drawWatcherSil` |
@@ -40,7 +40,13 @@
 - **Réglages** : `LB.audio.sound` / `music` lus par `LB.store` (`lb-snd`, `lb-mus`, avec migration des anciennes) à `LB.setup` ; `setSound(on)` / `setMusic(on)` les écrivent, règlent les bus et relancent le contexte. Les cases des chapitres n'appellent que ces deux fonctions.
 - **Arrière-plan** : `visibilitychange`, `pagehide` / `pageshow`, `blur` / `focus` (si l'onglet est caché) suspendent puis relancent le contexte ; tant que la page est en arrière-plan, ni un son ni un geste ne le relance. Premier geste (`click`, `pointerup`, `mousedown`, `touchend`, `keydown`) : crée / relance le contexte et joue un son muet d'amorçage (déverrouillage iOS), comme avant au Chapitre I (le Chapitre II ne le faisait qu'au clic de « Jouer »).
 - Si la page est visible, `ensure()` remet le drapeau d'arrière-plan à faux (un événement de retour perdu ne doit pas laisser le son coupé). Contexte créé avec `latencyHint:'playback'` (`interactive` craquait sur téléphone).
-- `LB.audio.now()`, `.state`, `.bg`, `.stat` (compteurs `tone`, `noise`, `made`, pour les tests).
+- `LB.audio.now()`, `.state`, `.bg`, `.stat` (compteurs `tone`, `noise`, `made`, `file` (fichiers joués), `dec` (fichiers décodés), pour les tests).
+- **Fichiers son** (session `son/moteur-fichiers`, 28 novembre ; décision `docs/decisions/2026-11-28-son-moteur.md`) :
+  - Sources : `.mp3` **mono** dans `shared/sounds/` (série) et `chapters/<id>/sounds/` (chapitre, prioritaire à nom égal) ; nom = nom du fichier sans `.mp3`, en `a-z 0-9 _ -`. `build/build_chapter.py` les intègre en base64 (`window.LB_SND`) ; stéréo ou illisible : le build échoue. Aucun fichier : build identique. Les sources et les copies de test n'en ont pas.
+  - `LB.audio.play(nom, o)` : `o.vol` (1), `o.bus` (`'sfx'` par défaut, `'mus'`, ou un nœud audio), `o.when` (instant `LB.audio.now()`-compatible ; passé = tout de suite), `o.rate` (vitesse de lecture : 2 = une octave plus haut, pour jouer une note d'instrument), `o.loop`. Renvoie `{stop(when)}` (fondu de 15 ms) ou `null`.
+  - `null`, sans erreur : nom absent, pas encore décodé, illisible, Son coupé (bus `sfx`) ou Musique coupée (bus `mus`), arrière-plan. Un nœud passé en `bus` ne suit que l'arrière-plan.
+  - Décodage une seule fois, au premier geste (ou à `add` s'il a déjà eu lieu) ; cache vidé si le contexte est recréé. `LB.audio.add(nom, base64 | ArrayBuffer)` ajoute ou remplace un son ; `has(nom)` : décodé et prêt ; `names()` : sons connus.
+  - Poids : ≈ 10,7 Ko par seconde de son à 64 kbps mono (8 Ko à 48 kbps).
 - Les chapitres n'ont plus ni `AudioContext` ni `.destination` (contrôlé par `tests/audio.js`).
 
 ## Veilleur (`LB.hero`, session `engine/hero-states`, 31 octobre)
@@ -89,7 +95,7 @@
 
 ## Tests
 - `tests/menu-layout.js` (positions des boutons du menu, mêmes dans les deux chapitres : bureau, téléphone, paysage bas ; FR et EN ; menu, reprise, sous-menu de l'Épreuve, écran de démarrage), `tests/menu-title.js`, `tests/trial.js`, `tests/inputs.js`, `tests/help.js`, `tests/announce.js` (session `menu/common`, les deux chapitres ; voir l'en-tête de chaque fichier) : menu et écran de démarrage, Épreuve, entrées, aide, aucun mot d'annonce.
-- `tests/audio.js` (CI) : contexte unique sur les deux `dist` et sur les copies de test, suspension / reprise (onglet caché, `pagehide` / `pageshow`, focus en arrière-plan), bruitages par `LB.audio.tone` / `noise`, musiques sur le contexte commun, réglages `lb-snd` / `lb-mus` relus ; `errs []` attendu.
+- `tests/audio.js` (CI) : contexte unique sur les deux `dist` et sur les copies de test, suspension / reprise (onglet caché, `pagehide` / `pageshow`, focus en arrière-plan), bruitages par `LB.audio.tone` / `noise`, musiques sur le contexte commun, réglages `lb-snd` / `lb-mus` relus, fichiers son (son de test `tests/fixtures/audio-test-bip.mp3`, jamais intégré : lecture, absent / illisible, Son coupé ; aucun son dans les `dist`) ; `errs []` attendu.
 - `tests/keys.js` (CI) : clés communes et migration sur les deux `dist`, langue par défaut, clés `eb-…` du Chapitre I, aide mémorisée, écriture dans les seules `lb-…`, choix vu d'un chapitre à l'autre.
 - `tests/visual-shots.js` : captures déterministes des deux chapitres, comparaison au pixel (voir `NOTES.md` racine) ; depuis le 31 octobre, aussi un appui refusé et la barre de récupération avec l'aide cochée puis décochée ; depuis le 1er novembre, `--poses` (planches de toutes les poses de `LB.drawWatcher`, identiques d'un chapitre à l'autre, et poses en scène) et `--no-breath` (respiration neutralisée).
 - `tests/title.js` (titre de fin d'intro des deux chapitres, de 360 px au bureau ; `ch2-title.js` le lance) et `tests/cine.js` (passage par Échap, Entrée, Espace, bouton ; drapeau vu / non vu ; outro sans drapeau ; rejeu) ; `tests/visual-shots.js --cine` : cartons à instants fixes.
