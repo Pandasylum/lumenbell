@@ -33,11 +33,11 @@
 | `js/56-p3-belfry-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
 | `js/58-p3-belfry-fin.js` | Fin du chapitre : `FINCINE` (scène, plan large, plan final ; fonction pure du temps `R.fin.t`, statue calculée une fois), sons dans `rFinale`, instants dans `FIN` ; maquette `docs/decisions/da/ch1-fin.js` |
 | `js/60-ui-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
-| `js/64-audio-music.js` | Musique synthétisée : combat, menu, finale, outro, `MUS`, `musTick` |
+| `js/64-audio-music.js` | Musique : menu et combat = fichiers `sounds/musique-*.mp3` (un tour programmé par période, sans `loop` : tables `MFILE`, `MVOL`, `MT`), `bandeSon` (intro, outro) ; synthèse gardée pour le final (`finaleScore`), le plan large (`spaceStep`) et les montées des rages ; `MUS`, `musTick` |
 | `js/68-texts-ui.js` | Textes d'interface hors menu (`UIT`, `UIA`), `applyLang` (rappelé par les boutons de langue de `LB.menu`) |
 | `js/72-boot.js` | Démarrage (`buildStatic`, `newGame`, `showMenu`) |
-| `js/76-cine-intro.js` | Cinématique d'intro : scènes `DRAW`, cartons `SC` (durées), sons `CUE`, titre `LB.title` ; cadre `LB.cine` (`CINE`, drapeau `lb-ch1-intro`) |
-| `js/80-cine-outro.js` | Outro de la vraie fin : scènes, cartons `SC`, son `ENTER` ; cadre `LB.cine` (`OUTRO`, sans drapeau) |
+| `js/76-cine-intro.js` | Cinématique d'intro : scènes `DRAW`, cartons `SC` (durées), bande-son `musique-intro` (`bandeSon`), titre `LB.title` ; cadre `LB.cine` (`CINE`, drapeau `lb-ch1-intro`) |
+| `js/80-cine-outro.js` | Outro de la vraie fin : scènes, cartons `SC`, bande-son `musique-outro` (`bandeSon`) ; cadre `LB.cine` (`OUTRO`, sans drapeau) |
 | `js/84-loop.js` | `endSeen`, `trialOpen`, boucle `frame`, **fermeture de l'IIFE** |
 | `page/end.html` | `</script>` |
 
