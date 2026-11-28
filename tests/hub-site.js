@@ -16,18 +16,17 @@ const path=require('path'),http=require('http'),fs=require('fs');const launch=re
 const ROOT=path.resolve(__dirname,'..'),SITE=path.join(ROOT,'site'),errs=[];
 const check=(c,msg)=>{if(!c)errs.push(msg)};
 const TYPES={'.html':'text/html; charset=utf-8'};
-// oscillateurs du fond sonore par defaut (a), lus dans la table du hub construit : balayage + houle commune + (houle + voix) par note + souffle ; le reste = cloches
-const HT=new Function('return '+fs.readFileSync(path.join(SITE,'index.html'),'utf8').match(/const HUB_T=(\{[\s\S]*?\n\});/)[1])(),BEDN=1+1+HT.bed.notes.length*(1+HT.bed.detune.length)+1;
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u.endsWith('/')?u+'index.html':u);
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return}
  r.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-// instrumentation par page : contextes audio crees, ecouteurs ajoutes / retires, intervalles actifs
+// instrumentation par page : contextes audio crees, ecouteurs ajoutes / retires, intervalles actifs, cloches lancees (fichier non boucle
+// de plus de 5 s : cloche.mp3)
 const PROBE=()=>{const A=window.AudioContext;window.__ac=[];if(A){const W=function(...a){const c=new A(...a);window.__ac.push(c);return c};W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W}
  let lis=0;const ae=EventTarget.prototype.addEventListener,re=EventTarget.prototype.removeEventListener;
  EventTarget.prototype.addEventListener=function(...a){lis++;return ae.apply(this,a)};EventTarget.prototype.removeEventListener=function(...a){lis--;return re.apply(this,a)};
  const iv=new Set(),si=window.setInterval,ci=window.clearInterval;window.setInterval=function(...a){const id=si.apply(this,a);iv.add(id);return id};window.clearInterval=function(id){iv.delete(id);return ci(id)};
- let osc=0;if(A){const co=A.prototype.createOscillator;A.prototype.createOscillator=function(){osc++;return co.call(this)}}
- window.__probe=()=>({ac:window.__ac.length,state:window.__ac.map(c=>c.state),lis,iv:iv.size,osc})};
+ let bell=0;if(A){const st=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!this.loop&&this.buffer&&this.buffer.duration>5)bell++;return st.apply(this,arguments)}}
+ window.__probe=()=>({ac:window.__ac.length,state:window.__ac.map(c=>c.state),lis,iv:iv.size,bell})};
 async function page(b,tag,keys,blocked){const ctx=await b.newContext({viewport:{width:1280,height:720},locale:'fr-FR'});if(blocked)await ctx.addInitScript(BLOCKED);await ctx.addInitScript(PROBE);
  if(keys)await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');for(const x in k)localStorage.setItem(x,k[x])}},keys);
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});return{ctx,pg}}
@@ -50,7 +49,7 @@ async function back(pg){await Promise.all([pg.waitForNavigation({waitUntil:'load
    check(S.p.ac<=1,tag+' : chapitre '+n+' : '+S.p.ac+' AudioContext');
    await back(pg);S=await st(pg);
    check(pg.url()===BASE[mode]+'index.html?back='+n&&S.hub&&!S.gate,tag+' : retour du chapitre '+n+' '+pg.url()+' '+JSON.stringify(S));
-   check(S.p.ac===1,tag+' : hub de retour : '+S.p.ac+' AudioContext (fond sonore)')}
+   check(S.p.ac===1,tag+' : hub de retour : '+S.p.ac+' AudioContext (ambiance)')}
   console.log(tag.padEnd(22),'ok');await ctx.close()}
  // 2. chapitre ouvert seul
  for(const [nm,f] of [['site/ch1',BASE.file+'ch1/index.html'],['site/ch2',BASE.file+'ch2/index.html'],['site/ch1 http',BASE.http+'ch1/index.html']]){
@@ -85,9 +84,9 @@ async function back(pg){await Promise.all([pg.waitForNavigation({waitUntil:'load
   await Promise.all([pg.waitForNavigation({waitUntil:'load'}),pg.evaluate(()=>location.replace('../index.html?back=1'))]);
   const tw=()=>pg.evaluate(()=>[1,2].map(n=>{const e=document.querySelector('.tw[data-n="'+n+'"]');return ['closed','play','done'].find(k=>e.classList.contains(k))+(e.classList.contains('ring')?'+ring':'')}));
   const t0=await tw();await pg.waitForTimeout(1500);const t1=await tw();let S=await st(pg);
-  check(t0.join()==='play,closed'&&t1.join()==='done+ring,play'&&S.p.osc>=BEDN+5&&!S.gate,tag+' : la tour I s\'allume avec sa cloche '+t0+' -> '+t1+' ('+S.p.osc+' oscillateurs)');
+  check(t0.join()==='play,closed'&&t1.join()==='done+ring,play'&&S.p.bell>=1&&!S.gate,tag+' : la tour I s\'allume avec sa cloche '+t0+' -> '+t1+' ('+S.p.bell+' cloches)');
   await pg.reload();await pg.waitForTimeout(1500);const t2=await tw();S=await st(pg);
-  check(t2.join()==='done,play'&&S.p.osc<=BEDN,tag+' : rechargement : pas de rejeu '+t2+' ('+S.p.osc+')');
+  check(t2.join()==='done,play'&&S.p.bell===0,tag+' : rechargement : pas de rejeu '+t2+' ('+S.p.bell+')');
   for(const d of ['site/ch1/index.html','site/ch2/index.html']){const src=fs.readFileSync(path.join(ROOT,d),'utf8');
    check((src.match(/LB\.hubEnd\(/g)||[]).length>=1,tag+' : '+d+' : derniere carte non branchee sur LB.hubEnd')}
   console.log(tag.padEnd(22),t0.join(' '),'->',t1.join(' '),'| recharge',t2.join(' '));await ctx.close()}

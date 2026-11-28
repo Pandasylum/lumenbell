@@ -33,10 +33,11 @@ def mono(data, name):
     sys.exit(f"son illisible (aucune trame MPEG) : {name}")
 
 
-def sounds(cid):
-    """{nom: base64} des .mp3 de shared/sounds/ puis chapters/<id>/sounds/, tries par nom (sortie reproductible)."""
+def sounds(cid=None, dirs=None):
+    """{nom: base64} des .mp3 de shared/sounds/ puis chapters/<id>/sounds/ (ou des dossiers dirs, dans l'ordre : meme nom, le dernier
+    l'emporte), tries par nom (sortie reproductible). Sert aussi au hub (build/build_site.py, site/src/sounds/)."""
     found = {}
-    for d in (ROOT / "shared/sounds", ROOT / "chapters" / cid / "sounds"):
+    for d in dirs or (ROOT / "shared/sounds", ROOT / "chapters" / cid / "sounds"):
         if d.is_dir():
             for f in sorted(d.glob("*.mp3")):
                 found[f.stem] = f
@@ -49,6 +50,17 @@ def sounds(cid):
             sys.exit(f"son non mono (attendu : mp3 mono) : {found[n]}")
         out[n] = base64.b64encode(data).decode("ascii")
     return out
+
+
+def with_sounds(doc, snd):
+    """Ajoute window.LB_SND (sons en base64) en tete du premier <script> du document, sans balise de plus ; a appeler apres
+    strip_page (le base64 contient des « // »). Aucun son : document inchange."""
+    if not snd:
+        return doc
+    data = "window.LB_SND={" + ",".join(f'"{n}":"{b}"' for n, b in snd.items()) + "};\n"
+    doc = doc.replace("<script>", "<script>" + data, 1)  # premier script : la donnee existe avant l'IIFE du jeu
+    print("sons :", len(snd), "fichiers,", len(data), "octets ajoutes")
+    return doc
 
 
 def build(cid):
@@ -76,11 +88,7 @@ def build(cid):
     assert "fonts.googleapis" not in doc and "fonts.gstatic" not in doc
     full = len(doc.encode("utf-8"))
     doc = strip_page(doc)
-    snd = sounds(cid)
-    if snd:                                  # apres strip_page : le base64 contient des « // »
-        data = "window.LB_SND={" + ",".join(f'"{n}":"{b}"' for n, b in snd.items()) + "};\n"
-        doc = doc.replace("<script>", "<script>" + data, 1)  # premier script : la donnee existe avant l'IIFE du jeu
-        print("sons :", len(snd), "fichiers,", len(data), "octets ajoutes")
+    doc = with_sounds(doc, sounds(cid))
     dist.parent.mkdir(parents=True, exist_ok=True)
     dist.write_text(doc, encoding="utf-8")
     zpath.parent.mkdir(parents=True, exist_ok=True)
