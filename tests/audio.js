@@ -56,7 +56,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok(s.n===1,ch+' dist : un seul contexte apres le premier geste ('+s.n+')');
   ok(await p.evaluate(()=>window.__hint)==='playback',ch+' dist : latencyHint playback (interactive craquait sur telephone)');
   ok(s.st[0]==='running',ch+' dist : contexte actif ('+s.st[0]+')');
-  ok(s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+s.src[0]+' sources, hors amorcage)');
+  ok(s.src[0]>(ch==='ch1'?1:3),ch+' dist : la musique du menu joue sur ce contexte ('+s.src[0]+' sources, hors amorcage ; ch1 : un tour de fichier)');
   await p.mouse.click(5,5);await p.keyboard.press('a');await sleep(300);
   s=await state(p);ok(s.n===1,ch+' dist : toujours un seul contexte apres d\'autres gestes');
   await hide(p,true);await sleep(500);s=await state(p);
@@ -94,11 +94,12 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(f1-f0===1,ch+' test : bruitages par fichiers (thud joue 1 fois, l\'ecart minimal evite l\'empilement : '+(f1-f0)+')');
   }else ok(after.tone>before.tone&&after.noise>before.noise,ch+' test : bruitages par LB.audio.tone / noise ('+before.tone+'/'+before.noise+' -> '+after.tone+'/'+after.noise+')');
   const srcBefore=(await state(p)).src[0];
-  if(ch==='ch2')await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill')});else await ev(()=>__t.showMenu());
+  if(ch==='ch2')await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill')});else{await p.evaluate(b=>{__t.LB.audio.add('musique-menu',b);__t.LB.audio.add('musique-p1',b)},BIP);await sleep(500);await ev(()=>__t.showMenu())}
   await sleep(700);
   const st=await state(p);
-  ok(st.n===1&&st.src[0]>(ch==='ch1'?3:srcBefore+3),ch+' test : musique et effets sur le meme contexte, un seul ('+st.n+' contexte, '+srcBefore+' -> '+st.src[0]+' sources)');
-  if(ch==='ch1')ok(await ev(()=>__t.MUS.ctx===__t.LB.audio.ctx&&!!__t.MUS.bus.menu),ch+' test : la chaine de la musique est sur le contexte commun');
+  ok(st.n===1&&(ch==='ch1'||st.src[0]>srcBefore+3),ch+' test : musique et effets sur le meme contexte, un seul ('+st.n+' contexte, '+srcBefore+' -> '+st.src[0]+' sources)');
+  if(ch==='ch1'){ok(await ev(()=>__t.MUS.ctx===__t.LB.audio.ctx&&!!__t.MUS.bus.menu),ch+' test : la chaine de la musique est sur le contexte commun');
+  ok(await ev(()=>__t.MUS.cur==='menu'&&__t.MUS.key==='musique-menu'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : menu = un tour du fichier musique-menu programme (sans loop)')}
   // la musique planifie des noeuds demarres apres MUSIC.play / en jeu (une regression qui la rend muette doit echouer ici)
   const started=async(f,arg)=>{const a=(await state(p)).go[0];await p.evaluate(f,arg);await sleep(1200);return (await state(p)).go[0]-a};
   if(ch==='ch2'){
@@ -106,7 +107,9 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    const d=await started(()=>__t.MUSIC.bed(2));ok(d>3,ch+' test : MUSIC.bed(2) demarre des noeuds ('+d+')');
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
-   const d=await started(()=>{__t.hideMenu();__t.start()});ok(d>3,ch+' test : la musique de jeu demarre des noeuds ('+d+')');
+   const d=await started(()=>{__t.hideMenu();__t.start()});
+   if(ch==='ch1')ok(d>=1&&await ev(()=>__t.MUS.cur==='game'&&__t.MUS.key==='musique-p1'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : la musique de jeu (phase I) demarre un tour de fichier ('+d+')');
+   else ok(d>3,ch+' test : la musique de jeu demarre des noeuds ('+d+')');
   }
   // reglages
   await ev(()=>__t.LB.audio.setSound(false));
