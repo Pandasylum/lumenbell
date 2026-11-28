@@ -1515,15 +1515,27 @@ const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}};
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
-const RIP2_SND=[
-  [.25,[['chaine',.8,1]]],                      
-  [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],  
-  [.95,[['orbe',.9,1]]],                         
-  [1.45,[['epee',1,1.3],['orbe',.9,1.4]]],       
-  [1.80,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]], 
-  [2.80,[['grand-elan',.8,.8]]],                 
-  [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]    
-];
+const RIP_SND={
+  1:[ 
+    [.15,[['chaine',.8,1]]],                         
+    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],    
+    [1.0,[['orbe',.9,1]]],                           
+    [1.50,[['epee',1,1.3],['orbe',.9,1.4],['grand-elan',.7,.8]]], 
+    [1.62,[['feu-jet',.8,.8]]],                      
+    [1.75,[['coup-sourd',1,.9],['feu-jet',.8,1]]],   
+    [3.15,[['chaine',.6,.9]]],                       
+    [3.95,[['coup-sourd',.8,.9],['impact',.8,.8]]]   
+  ],
+  2:[ 
+    [.25,[['chaine',.8,1]]],
+    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],
+    [.95,[['orbe',.9,1]]],
+    [1.45,[['epee',1,1.3],['orbe',.9,1.4]]],
+    [1.80,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]],
+    [2.80,[['grand-elan',.8,.8]]],
+    [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]
+  ]
+};
 const sfxLast={},sfxRecent=[];
 function snd(n,m,o){
   const c=SFX[n]||{v:.5,g:.1},t=LB.audio.now(),v=c.v*SFX_MASTER*(m==null?1:m);
@@ -1553,7 +1565,7 @@ function sRock(){sHit();stoneHit()}
 function sLaunch(kind){snd(SPELL_L[kind]||'frappe')}
 function sSpell(k){const n=SPELL_I[k];if(n)snd(n,.9)}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
-function ripSound(c){RIP2_SND.forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
+function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
 function introBell(){const s=snd('cloche-sourde');if(s)s.stop(LB.audio.now()+SFX_T.bellIntro)}
 function footfall(big){snd('pas',big?1:.6)}
 function anvil(){snd('frappe')}
@@ -3356,7 +3368,7 @@ function qDamage(k){
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
-  if(c.rg===2)ripSound(c);
+  if(c.rg)ripSound(c);
   if(c.k==='final'){qFinalStep(c);return}
   const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){

@@ -440,3 +440,4 @@
 
 - Ce que le joueur verra (retours d'écoute, bruitages) : un cri du Colosse plus grave et plus puissant, des sorts qu'on entend partir puis frapper, des coups sur le Colosse qui sonnent comme de la pierre, et des bruitages plus discrets sous l'ambiance.
 - Ce que le joueur verra (phase II) : à la fin de la 2e rage, le creuset, le câble tranché, la lave et la chute sont enfin sonorisés.
+- Ce que le joueur verra (phase II, 1re rage) : la fin de rage a aussi ses sons : creuset qui cogne, câble tranché, fonte qui se verse sur le Colosse, creuset qui repart, croûte qui éclate.

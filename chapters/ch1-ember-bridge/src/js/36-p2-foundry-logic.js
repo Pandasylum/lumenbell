@@ -177,7 +177,7 @@ function qDamage(k){
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
-  if(c.rg===2)ripSound(c);
+  if(c.rg)ripSound(c);
   if(c.k==='final'){qFinalStep(c);return}
   const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){

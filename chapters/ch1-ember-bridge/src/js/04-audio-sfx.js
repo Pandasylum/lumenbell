@@ -26,16 +26,28 @@ const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
-/* Phase II, fin de la 2e rage (riposte du creuset, c.t en s depuis le début de la riposte) : un son à chaque temps fort ; n = [fichier, volume, vitesse]. */
-const RIP2_SND=[
-  [.25,[['chaine',.8,1]]],                      /* le creuset arrive en pendouillant */
-  [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],  /* il cogne le Colosse */
-  [.95,[['orbe',.9,1]]],                         /* le Veilleur charge le rayon */
-  [1.45,[['epee',1,1.3],['orbe',.9,1.4]]],       /* le rayon tranche le dernier câble */
-  [1.80,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]], /* le creuset s'abat sur la tête, la lave jaillit */
-  [2.80,[['grand-elan',.8,.8]]],                 /* il roule et bascule vers la lave */
-  [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]    /* il sombre dans la lave */
-];
+/* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */
+const RIP_SND={
+  1:[ /* 1re rage : le creuset plein cogne, le rayon tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */
+    [.15,[['chaine',.8,1]]],                         /* le creuset quitte le rail */
+    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],    /* il cogne le Colosse */
+    [1.0,[['orbe',.9,1]]],                           /* le Veilleur charge le rayon */
+    [1.50,[['epee',1,1.3],['orbe',.9,1.4],['grand-elan',.7,.8]]], /* câble tranché, le creuset bascule */
+    [1.62,[['feu-jet',.8,.8]]],                      /* la fonte se verse */
+    [1.75,[['coup-sourd',1,.9],['feu-jet',.8,1]]],   /* elle s'abat sur le Colosse */
+    [3.15,[['chaine',.6,.9]]],                       /* le creuset vide repart, pendu à un câble */
+    [3.95,[['coup-sourd',.8,.9],['impact',.8,.8]]]   /* la croûte éclate quand il se redresse */
+  ],
+  2:[ /* 2e rage (Difficile) : le creuset vide cogne, le dernier câble est coupé, il tombe sur la tête et sombre dans la lave */
+    [.25,[['chaine',.8,1]]],
+    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],
+    [.95,[['orbe',.9,1]]],
+    [1.45,[['epee',1,1.3],['orbe',.9,1.4]]],
+    [1.80,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]],
+    [2.80,[['grand-elan',.8,.8]]],
+    [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]
+  ]
+};
 const sfxLast={},sfxRecent=[];
 function snd(n,m,o){
   const c=SFX[n]||{v:.5,g:.1},t=LB.audio.now(),v=c.v*SFX_MASTER*(m==null?1:m);
@@ -68,7 +80,7 @@ function sRock(){sHit();stoneHit()}
 function sLaunch(kind){snd(SPELL_L[kind]||'frappe')}
 function sSpell(k){const n=SPELL_I[k];if(n)snd(n,.9)}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
-function ripSound(c){RIP2_SND.forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
+function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
 function introBell(){const s=snd('cloche-sourde');if(s)s.stop(LB.audio.now()+SFX_T.bellIntro)}
 function footfall(big){snd('pas',big?1:.6)}
 function anvil(){snd('frappe')}

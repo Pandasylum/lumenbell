@@ -33,7 +33,7 @@ Cloche en jeu en phase III (`ringBell` : onde de la cloche, foudre, contre) ; cr
 2. **Sorts** : lancement selon l'attaque (`SPELL_L` : `feu-annonce`, `feu-preparation`) et impact selon le coup (`SPELL_I` : `feu-jet`, `grand-elan`) à la résolution des souffles, jets, flammes, geysers, déflagrations, glace et vagues ; sorts du Veilleur : `orbe` au lancement (orbe, bague, rayon, foudre) et `orbe` plus aigu à l'impact (`sOrbHit`).
 3. **Volume** : un seul réglage, `SFX_MASTER` = 0,7 (−30 %), appliqué à `snd`, `tone` et `noise`. Cris, sorts et orbe ont un volume de base relevé pour rester présents. La musique et l'ambiance des cinématiques (`toneA`) n'en dépendent pas.
 4. **Pierre** : tout coup sur le Colosse (phases I, II, III, coup ultime) joue `toucher` + la recette du contre du marteau P3 (`stoneHit`, reprise telle quelle et laissée intacte pour le marteau) ; la chauve-souris de P3 (tons métalliques) prend la même recette. Reste du métal : le coup du creuset (voulu) et la cloche.
-5. **Phase II, fin de la 2e rage** : `RIP2_SND` sonorise sept temps forts (arrivée du creuset, coup, charge du rayon, câble tranché, creuset sur la tête et lave, bascule, plongeon dans la lave), calés sur `DG.rip` et la maquette (c.t = temps de la maquette − 1,05 s). La 1re rage reste muette (non demandée).
+5. **Phase II, fin de la 2e rage** : `RIP_SND` sonorise sept temps forts (arrivée du creuset, coup, charge du rayon, câble tranché, creuset sur la tête et lave, bascule, plongeon dans la lave), calés sur `DG.rip` et la maquette (c.t = temps de la maquette − 1,05 s). La 1re rage est sonorisée de la même façon (`RIP_SND[1]`).
 6. **Calages** : silence ou montée en début de fichier mesurés ; rognés sans réencodage (`ffmpeg -c copy`) : `cri-chute` −0,10 s, `cri-entree` −0,08, `cri-rage` −0,05, `feu-annonce` −0,24, `feu-preparation` −0,16, `orbe` −0,13, `grand-elan` −0,10. Les autres départent à moins de 50 ms ; `coup-sourd` (0,3 s), `toucher` et `cri-touche` montent dès l'attaque.
 
 ## Sons à fournir pour mieux rendre
@@ -46,4 +46,4 @@ Cloche en jeu en phase III (`ringBell` : onde de la cloche, foudre, contre) ; cr
 ## À valider
 
 - Le réglage −30 % touche aussi les sons encore synthétisés du jeu (cloche en jeu, foudre) ; les cinématiques gardent leur niveau.
-- Rage 1 de la phase II : même sonorisation à ajouter ?
+- Rage 1 de la phase II sonorisée à son tour (huit temps forts, `RIP_SND[1]`) ; aucun saut dans les deux séquences. Le −30 % sur les sons synthétisés est validé.
