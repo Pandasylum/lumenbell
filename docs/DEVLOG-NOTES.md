@@ -434,3 +434,6 @@
 - Ce que le joueur verra (Chapitre II, phase I) : un grand miroir fêlé en ogive derrière la Voix, une brume qui glisse dans les arches, un sol inondé qui reflète la salle.
 
 - Ce que le joueur verra (moteur du son) : rien pour l'instant, le jeu sonne exactement pareil ; le moteur sait désormais jouer de vrais enregistrements, qui remplaceront peu à peu les sons synthétisés.
+
+- Ce que le joueur verra (Chapitre I, bruitages) : de vrais bruitages à la place des sons synthétisés, avec le souffle du Colosse distinct de la respiration du Veilleur au blocage, à l'esquive, au coup reçu et à la chute ; la cloche sourde à l'entrée de la phase III et le glas à la fin.
+- Ce que le joueur verra (onomatopées) : plus aucun mot de coup ou de cri à l'écran dans le Chapitre I ; seuls les titres de phase restent, et chaque coup se comprend par le son et la réaction.

@@ -60,7 +60,7 @@ function beginP3(noLore){
 function rPress(){
   if(R.mode!=='play')return;
   ensureAudio();
-  if(LB.hero.press(R.pl,'block'))tone(520,.14,'triangle',.05,320)
+  if(LB.hero.press(R.pl,'block'))sBlockUp()
 }
 function rPickFrom(pool){
   let k=pool[Math.floor(Math.random()*pool.length)];
@@ -146,14 +146,13 @@ function rLaunch(kind,opts){
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,h:!!d.h,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  tone(110,.6,'sawtooth',.04,80);
+  snd('frappe');
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
   R.melts.push({x,t:0});
 
 }
-const HTXT={fire:_('BURNED!','BRÛLÉ !'),fall:_('CRUSHED!','ÉCRASÉ !'),stab:_('RAMMED!','PERCUTÉ !'),bomb:_('EXPLOSION!','EXPLOSION !'),ram:_('CRUSHED!','ÉCRASÉ !'),stomp:_('CRUSHED!','ÉCRASÉ !'),rock:_('CRUSHED!','ÉCRASÉ !'),geyser:_('BURNED!','BRÛLÉ !'),breath:_('BURNED!','BRÛLÉ !'),wave:_('BURNED!','BRÛLÉ !'),blast:_('EXPLOSION!','EXPLOSION !'),whip:_('HOOKED!','ACCROCHÉ !'),claw:_('CLAWED!','GRIFFÉ !')};
 function rResolve(h){
   const p=R.pl,a=R.atk;
   const ok=LB.hero.stops(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
@@ -162,26 +161,24 @@ function rResolve(h){
   const bi=h.k==='bomb'?a.hits.filter(x=>x.k==='bomb').indexOf(h):0;
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:h.k==='bomb'?bombPos(bi)[0]:gx;
   if(h.k==='gs'||h.k==='stab'){anvil();forgeSparks(R,ok?gx:PX+20,ok?GUARD[1]:DECK-70,ok?16:10)}
-  if(h.k==='bomb'){const P=bombPos(bi);qBurst(P[0],P[1]-10,22,['#ffffff','#ffc15a','#ff7a2b']);R.shake=reduce?0:Math.max(R.shake,8);boom(.4,.1)}
+  if(h.k==='bomb'){const P=bombPos(bi);qBurst(P[0],P[1]-10,22,['#ffffff','#ffc15a','#ff7a2b']);R.shake=reduce?0:Math.max(R.shake,8);snd('bombe')}
   if(ok){
-    R.blocks++;R.hitstop=(h.k==='gs'||h.k==='stab')?.04:.08;R.flash=.3;R.shake=Math.max(R.shake,reduce?0:5);thud(.4);
+    R.blocks++;R.hitstop=(h.k==='gs'||h.k==='stab')?.04:.08;R.flash=.3;R.shake=Math.max(R.shake,reduce?0:5);
     qRing(gx,GUARD[1]);qBurst(gx,GUARD[1],26,['#bfeaff','#6fd3ff','#ffffff','#ffc15a']);
-    qFloat('CLANG',gx-30,GUARD[1]-110,'#bfeaff');
-    tone(880,.28,'square',.05,-260);tone(1400,.2,'sine',.04);
+    
+    sBlock();
     LB.hero.stopped(p);
     rMelt(px);
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{
     a.miss++;
-    R.php=Math.max(0,R.php-1);R.taken++;R.shake=reduce?0:15;R.hurt=.35;R.hitstop=.07;thud(1.1);
+    R.php=Math.max(0,R.php-1);R.taken++;R.shake=reduce?0:15;R.hurt=.35;R.hitstop=.07;sHurt();
     qBurst(PX+20,DECK-70,26,['#ff8a4a','#ffc15a','#ff5252']);
-    qFloat(HTXT[h.k]||_('HIT!','TOUCHÉ !'),PX-30,DECK-190,'#ff8a6b');
-    tone(90,.3,'sawtooth',.1,-40);
     rMelt(px);
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
     LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:R_T.down,min:R_T.min});p.lasso=h.k==='whip';
-    if(R.php<=0){p.s='down';R.mode='lost';R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
+    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }
 }
@@ -190,7 +187,7 @@ function rAtkEnd(){
   if(a.chain&&a.chain.length&&R.mode==='play'){rLaunch(a.chain[0],{chain:a.chain.slice(1),fixed:a.fixed,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
     R.cn={k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;
-    tone(300,.4,'triangle',.05,300);say(a.ult?_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'):_('Perfect block. Riposte!','Blocage parfait. Riposte !'));
+    snd('riposte');say(a.ult?_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'):_('Perfect block. Riposte!','Blocage parfait. Riposte !'));
   }else{b.s='fail';b.t=0}
 }
 function startFinale(){
@@ -204,7 +201,7 @@ function apercuFin(){
 function rDamage(k,c){
   if(k==='bolt'){
     const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 56-p3-belfry-render.js) */
-    R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;thud(1.6);
+    R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
     tone(90,.6,'sawtooth',.14,-40);tone(1200,.3,'sine',.07,-600);
@@ -223,7 +220,7 @@ function rDamage(k,c){
     say(_('The bell calls down the lightning on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
     return;
   }
-  R.bhp=Math.max(0,R.bhp-1);R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;thud(1.2);
+  R.bhp=Math.max(0,R.bhp-1);R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
   if(k==='bell')R.dizzy=R.time+1.3;
   /* Pas de mot : l'effet se voit et s'entend, propre à chaque contre. Le rayon et les comètes frappent le torse, là où le rendu les dessine ;
      l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 56-p3-belfry-render.js). */
@@ -232,7 +229,6 @@ function rDamage(k,c){
   if(k==='bell'){ringBell(.55);tone(70,.9,'sine',.12,-20)}
   else if(k==='bat'){tone(1700,.3,'triangle',.07,-1000);tone(2400,.2,'sine',.05,-1200);noise(.18,.12,6000,1500)}
   else{tone(220,.5,'sawtooth',.09,700);noise(.25,.14,900,4000)}
-  tone(170,.25,'square',.08,-110);tone(900,.2,'sine',.05);
   if(k!=='bell')qFlameBurst(tg[0],tg[1],1.2);
   if(R.bhp<=0){
     R.boss.s='dead';R.boss.t=0;R.mode='won';R.endIn=3.2;R.cn=null;
@@ -267,7 +263,7 @@ function rBoss(dt){
     case 'cn':rCnStep(dt);break;
     case 'heal':{
       const t=b.t;
-      if(t>=.5&&!b.ro){b.ro=true;roar();R.shake=reduce?0:12;R.flash=.5}
+      if(t>=.5&&!b.ro){b.ro=true;roar(true);R.shake=reduce?0:12;R.flash=.5}
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
@@ -346,11 +342,11 @@ function rStep(dt){
     if(T<1.7){const h=Math.floor(T/.32);if(h!==R.ih){R.ih=h;footfall(false)}}
     if(T>=.02&&!R.i0){R.i0=true;whoosh(.9,.06,true)}
     if(T<1.1){const fb=Math.floor(T*9/Math.PI);if(fb!==R.ifb){R.ifb=fb;whoosh(.35,.05,false)}}
-    if(T>=.55&&!R.ibell){R.ibell=true;ringBell(.22,.45)} /* la cloche sonne avant l'impact : elle réagit au Colosse, pas au choc */
+    if(T>=.55&&!R.ibell){R.ibell=true;introBell()} /* la cloche sonne avant l'impact : elle réagit au Colosse, pas au choc */
     if(T>=1.1&&!R.iclash){R.iclash=true;R.shake=reduce?0:18;R.flash=.5;boom(.8,.18);footfall(true);
       for(let i=0;i<46;i++){const L=rand(.5,1.1);R.sparks.push({x:BX+rand(-150,150),y:DECK-4,vx:rand(-260,260),vy:-rand(80,380),g:520,life:L,max:L,col:i%3?'#f2f6ff':'#bfeaff',sz:rand(3,7)})}
       qRing(BX,DECK);qRing(BX-120,DECK);qRing(BX+120,DECK)}
-    if(!R.roared&&T>=2.9){R.roared=true;R.shake=reduce?0:10;R.flash=.3;tone(70,.9,'sawtooth',.09,60);qFloat(_('PHASE III','PHASE III'),W/2-110,120,'#ffc15a',54,1.8);roar()}
+    if(!R.roared&&T>=2.9){R.roared=true;R.shake=reduce?0:10;R.flash=.3;qFloat(_('PHASE III','PHASE III'),W/2-110,120,'#ffc15a',54,1.8);roar()}
     if(T>=3.8){R.mode='play';R.boss.wait=.7;R.bx=BX}
     hud();return;
   }
@@ -359,24 +355,22 @@ function rStep(dt){
 }
 
 /* Sons du final, aux instants de FIN ; le dessin est une fonction pure de R.fin.t (58-p3-belfry-fin.js) */
-function finEcho(v){tone(392,1.8,'sine',.06*v,0);tone(784,1.2,'sine',.02*v,0)}   /* écho du glas : les partiels de ringBell, sans balancer la cloche */
 function rFinale(dt){
   const f=R.fin;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   at(2.75,'gn',()=>{thud(1.2);boom(.4,.1)});   /* le genou touche la pierre */
   at(FIN.jet,'jt',()=>{whoosh(.7,.1,true);painCry(.7,.12)});
-  at(FIN.jet+.55,'ml',()=>{anvil();thud(1.3);boom(.5,.14);tone(120,.3,'square',.07,-60)});   /* la masse retombe au sol et y reste */
+  at(FIN.jet+.55,'ml',()=>{anvil();thud(1.3);boom(.5,.14)});   /* la masse retombe au sol et y reste */
   at(FIN.saut[0],'sa',()=>whoosh(.7,.1,false));
-  FIN.coupe.forEach((T,i)=>at(T+.07,'c'+i,()=>{thud(1);tone(880,.4,'sine',.07,-200);tone(120,.5,'square',.09,-60);noise(.2,.12,2500,600);roar()}));
+  FIN.coupe.forEach((T,i)=>at(T+.07,'c'+i,()=>{thud(1);roar(true)}));
   at(FIN.charge,'ch',()=>tone(200,1,'sawtooth',.06,600));
-  at(FIN.coup,'co',()=>{thud(1.8);tone(110,.7,'square',.12,-70);painCry(2.0,.2)});
-  for(let i=0;i<5;i++)at(FIN.coup+.2+i*.2,'e'+i,()=>{tone(150-i*12,.55,'sawtooth',.1+.02*i,-90);boom(.6+.1*i,.12+.03*i);if(i===1||i===4)roar()});
+  at(FIN.coup,'co',()=>{thud(1.8);painCry(2.0,.2)});
+  for(let i=0;i<5;i++)at(FIN.coup+.2+i*.2,'e'+i,()=>{boom(.6+.1*i,.12+.03*i);if(i===1||i===4)roar(true)});
   at(FIN.chute,'cl',()=>{boom(1.1,.12);whoosh(1,.07,false)});
-  at(FIN.chute+.55,'im',()=>{tone(55,.9,'sine',.22,-20);boom(1.2,.22)});
+  at(FIN.chute+.55,'im',()=>{boom(1.2,.22)});
   at(FIN.chute+1.55,'im2',()=>thud(.8));
   at(FIN.faisc,'fn',()=>{tone(520,.8,'sine',.05,200);noise(.4,.08,1200,400);say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
   at(FIN.pierre,'pi',()=>painCry(2.6,.12));
-  at(FIN.glas,'gl',()=>ringBell(.55));
-  for(let i=0;i<4;i++)at(FIN.glas+FIN.echo[0]+i*FIN.echo[1],'ec'+i,()=>finEcho(1-i*.2));
+  at(FIN.glas,'gl',()=>snd('glas'));
   [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{tone(n,1.6,'sine',.05,0);if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
   if(t>=FIN.fin){R.mode='space';R.st=0;R.cardAt=FIN.carte;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
