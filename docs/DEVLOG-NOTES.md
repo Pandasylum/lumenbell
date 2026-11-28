@@ -434,3 +434,6 @@
 - Ce que le joueur verra (Chapitre II, phase I) : un grand miroir fêlé en ogive derrière la Voix, une brume qui glisse dans les arches, un sol inondé qui reflète la salle.
 
 - Ce que le joueur verra (moteur du son) : rien pour l'instant, le jeu sonne exactement pareil ; le moteur sait désormais jouer de vrais enregistrements, qui remplaceront peu à peu les sons synthétisés.
+
+- Ce que le joueur verra (cadres et polices) : les boutons, cartes, menus, pause et réglages ont des cadres de papier découpé aux couleurs du chapitre, et les textes passent en petites capitales (Alegreya).
+- Le titre « Lumen|bell » reçoit un filet et une cloche, sans halo, au menu comme à la fin des intros.

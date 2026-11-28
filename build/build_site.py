@@ -1,7 +1,7 @@
 """Assemble le site complet du jeu (web, itch.io, APK) : le hub et les chapitres, chacun autonome.
 Usage : python3 build/build_site.py   (lance build_chapter.py de chaque chapitre, puis recopie leurs sorties intermediaires tel quel)
 Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = shared/parts.txt, comme un chapitre),
-         build/fonts.css (polices inlinees), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
+         build/fonts-hub.css (polices du hub inlinees, Big Shoulders + DM Sans), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
 Sortie : site/index.html (hub), site/ch1/index.html, site/ch2/index.html, build/out/lumenbell-site.zip (sans site/src)
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
@@ -40,7 +40,7 @@ assert "fonts.googleapis" not in s and "fonts.gstatic" not in s
 _lt = re.search(r"lantern:\{idle:'(#[0-9a-fA-F]{6})'", (ROOT / "shared/js/20-watcher.js").read_text(encoding="utf-8")).group(1)
 s = s.replace("__LANTERN_RGB__", ",".join(str(int(_lt[i:i + 2], 16)) for i in (1, 3, 5))).replace("__LANTERN__", _lt)
 assert "__LANTERN" not in s
-s = s.replace("<style>\n", "<style>\n" + (ROOT / "build/fonts.css").read_text(encoding="utf-8") + "\n", 1)
+s = s.replace("<style>\n", "<style>\n" + (ROOT / "build/fonts-hub.css").read_text(encoding="utf-8") + "\n", 1)
 low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)

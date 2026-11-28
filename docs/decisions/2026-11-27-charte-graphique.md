@@ -54,8 +54,9 @@ Couleurs de jeu inchangées ; le rouge n'est jamais le seul signal.
 - Armes : elles menacent par la masse, les pointes et la lumière.
 
 ## Interface
-Big Shoulders Display (titres), DM Sans (texte, boutons). Cadre fin, fond sombre translucide.
+Alegreya SC 700/800 (titres, boutons, libellés) et Alegreya Sans 400/700 (texte). Cadres « A · Estampe » : contour irrégulier en `--lis`, fond `--matter`. Titre « Cloche » : « Lumen » à la couleur du chapitre, « bell » crème, filet et cloche, sans halo.
 Mentions 14 px minimum, cibles tactiles 44 px minimum.
+Mis à jour le 28 novembre 2026 (remplace Big Shoulders Display et DM Sans) : `2026-11-28-cadres-polices.md`.
 
 ## Contraintes
 Aucun timing, aucune valeur de jeu, aucun texte ne change.

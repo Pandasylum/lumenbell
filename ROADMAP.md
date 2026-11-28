@@ -14,10 +14,11 @@
 - Chapitre I : phase II au fond de la Fonderie, esquive en pas de côté, lanterne du Colosse, fausse fin de Facile supprimée (`ch1/foundry-floor`, `ch1/dodge-side`).
 - Chapitre II : cartes « à suivre » communes, intros et outros communes (`ch2/cinematics`).
 - Chapitre I, phase III au Clocher : lots 1, 1b, 2, 3 et 4 faits (Colosse et attaques, contres et rage, décor du sommet, grêle, bombes, pierres, cri).
+- Cadres « A · Estampe », polices Alegreya et titre « Cloche » dans `shared/` (28 nov. 2026, `da/cadres-polices`, PR ouverte) : `docs/decisions/2026-11-28-cadres-polices.md`. Reste : hub (garde Big Shoulders et DM Sans via `build/fonts-hub.css`) ; fond de menu v2 (`da/ch1-menu`) absent de `main`, à refaire.
 - Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : docs/AUDIT-NETTOYAGE.md.
 
 ## Prochaines étapes
-1. Fin du Chapitre I en PR (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, maquette `docs/decisions/da/ch1-fin.js`). Puis, dans l'ordre : intro et outro, cadres et polices, menu, son (et onomatopées, C1 puis C2), Chapitre II, hub.
+1. Fin du Chapitre I en PR (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, maquette `docs/decisions/da/ch1-fin.js`). Puis, dans l'ordre : intro et outro, menu, son (et onomatopées, C1 puis C2), Chapitre II, hub.
 2. Test sur téléphone (ressenti, lisibilité, fluidité), dont l'APK du hub (`apk/hub-package`).
 3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Plan en sessions : `docs/COMMUN.md` §4.
 4. ch2/perf : optimisation du Chapitre II, après la fusion des deux jeux : mesure des images par seconde, poids, minification ; build identique à chaque étape, comme pour le Chapitre I.

@@ -1,0 +1,78 @@
+/* Référence VALIDÉE le 2026-11-28 : cadres et polices « A · Estampe » + titre « Cloche ». Remplace la version précédente.
+   Maquette : https://claude.ai/artifact/CThm9D8kcMmxs9sdwn1Sz7
+   Polices : Alegreya SC 700/800 (titres, boutons, libellés), Alegreya Sans 400/700 (texte).
+   Couleurs par chapitre (les autres règles ne bougent pas) :
+   I   --acc:#ff7a2b;--sky:#2a2146;--night:#0d0b16;--matter:#34233c;--lis:#f3b072;--ink:#23120a
+   II  --acc:#4fc9b4;--sky:#0d3c44;--night:#061116;--matter:#1c2f33;--lis:#a6e3cc;--ink:#06201c
+   Hub --matter:#262c48; --night:#0e1120; --lis:#cfdaf5; --ink:#10142a (neutre ; carte de chapitre à sa teinte)
+   Titre : « Lumen » I #ff7a2b, II #4fe0cc, hub #ffe066 ; « bell » #f1e8dc ; filet et cloche en --lis ; aucun halo.
+   Le bouton d'action reste #6fd3ff. */
+
+/* ---- règles appliquées au jeu (Chapitre I) ---- */
+:root{--acc:#ff7a2b;--sky:#2a2146;--night:#0d0b16;--matter:#34233c;--lis:#f3b072;--ink:#23120a;--font-display:'Alegreya SC',serif;--font-body:'Alegreya Sans',sans-serif;--ember:var(--acc);--glow:var(--lis);--muted:#bfb4b6;--bg:var(--night)}
+
+html,body{background:radial-gradient(120% 70% at 70% 0%,var(--sky),var(--night) 70%) var(--night)!important}
+
+.eyebrow,.bar span{font-family:var(--font-display);font-weight:700;text-transform:none!important;letter-spacing:.04em!important;font-size:15px!important}
+
+.bar span i{font-style:normal}
+
+.mbtn,.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button{position:relative;isolation:isolate;border:0!important;background:none!important;box-shadow:none!important}
+.mbtn::before,.phases li::before,.langs button:not(.gear)::before,.btn.ghost::before,.mlink::before,.mph button::before,.mbtn::after,.phases li::after,.langs button:not(.gear)::after,.btn.ghost::after,.mlink::after,.mph button::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)}
+.mbtn::before,.phases li::before,.langs button:not(.gear)::before,.btn.ghost::before,.mlink::before,.mph button::before{background:linear-gradient(100deg,color-mix(in srgb,var(--lis) 35%,transparent),var(--lis))}
+.mbtn::after,.phases li::after,.langs button:not(.gear)::after,.btn.ghost::after,.mlink::after,.mph button::after{top:2px;right:1px;background:var(--matter)}
+.card,.mcard .tnote{position:relative;isolation:isolate;border:0!important;background:none!important;box-shadow:none!important}
+.card::before,.mcard .tnote::before,.card::after,.mcard .tnote::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)}
+.card::before,.mcard .tnote::before{background:linear-gradient(100deg,color-mix(in srgb,var(--lis) 35%,transparent),var(--lis))}
+.card::after,.mcard .tnote::after{top:2px;right:1px;background:linear-gradient(var(--matter),var(--night))}
+.btn:not(.ghost){position:relative;isolation:isolate;border:0!important;background:none!important;box-shadow:none!important}
+.btn:not(.ghost)::before,.btn:not(.ghost)::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)}
+.btn:not(.ghost)::before{background:linear-gradient(100deg,color-mix(in srgb,var(--lis) 100%,transparent),var(--lis))}
+.btn:not(.ghost)::after{top:2px;right:1px;background:var(--lis)}
+.ward{position:relative;isolation:isolate;border:0!important;background:none!important;box-shadow:none!important}
+.ward::before,.ward::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)}
+.ward::before{background:linear-gradient(100deg,color-mix(in srgb,#6fd3ff 100%,transparent),#6fd3ff)}
+.ward::after{top:2px;right:1px;background:linear-gradient(rgba(111,211,255,.2),rgba(111,211,255,.05)),var(--night)}
+
+.ward::after{top:4px}
+
+.phases button{background:none!important;min-height:40px;min-width:44px}
+
+.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after{background:var(--lis)}
+
+.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)!important}
+
+.btn.ghost,.mlink,.mph button b{color:var(--lis)!important}
+
+.mph button b,.mlink,.mbtn,.btn{font-family:var(--font-display);text-transform:none!important;letter-spacing:.03em!important}
+
+.ward{text-transform:none!important;letter-spacing:.1em!important}
+
+.pips span{border:0!important;background:rgba(255,255,255,.13);clip-path:polygon(4px 0,100% 1px,calc(100% - 4px) 100%,0 calc(100% - 1px))}
+
+.pips span.on{background:#6fd3ff}
+.bar.boss .pips span.on{background:var(--acc)}
+
+.stage{border:0!important}
+.stage canvas{clip-path:polygon(0 3px,14% 0,40% 3px,66% 1px,88% 4px,100% 0,calc(100% - 2px) 52%,100% 100%,72% calc(100% - 3px),45% 100%,19% calc(100% - 2px),0 100%,3px 47%)}
+
+@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:44px}
+.phases button{min-width:34px!important;padding:0 2px!important}
+.mbtn{padding:0 5px!important}
+.hright,.phases{gap:2px!important}
+}
+
+@media (min-width:701px) and (min-height:521px){.wrap{max-width:min(960px,calc((100vh - 270px)*16/9))!important}
+}
+
+
+
+/* ---- titre ---- */
+h1.tt,.mcard h2.tt{font-family:'Alegreya SC',serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:.04em!important;color:#f1e8dc!important;text-shadow:none!important;line-height:1!important}
+.tt b,.tt span,.tt i{color:inherit!important;text-shadow:none!important;font:inherit}
+
+.tt svg{display:block;width:min(5.4em,85%);margin:.06em auto 0;height:auto}
+
+/* contenu du titre (--src = --lis) :
+<span class=lu>Lumen</span>bell<svg viewBox='0 0 200 26' aria-hidden='true'><path d='M0 5 60 3 94 4.5V6L60 6.500 0 5ZM200 5 140 3 106 4.500V6L140 6.500 200 5Z' fill='var(--src)'/><path d='M99 2h2v6q5 1 5 8l3 5H91l3-5q0-7 5-8Z' fill='var(--src)'/><circle cx='100' cy='23' r='2.300' fill='var(--src)'/></svg>
+*/
