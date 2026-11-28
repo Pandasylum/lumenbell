@@ -1,9 +1,9 @@
-/* Outro de la vraie fin : le lore après la bataille, jusqu'au lien avec Silent Bells. Rejouable depuis le menu une fois débloquée. */
+/* Outro de la vraie fin : le lore après la bataille, jusqu'au lien avec Silent Bells. Rejouable depuis le menu une fois débloquée.
+   Nouvelle direction artistique (maquette docs/decisions/da/ch1-intro-outro.js, décision 2026-11-28-ch1-intro-outro.md) : mêmes six plans, mêmes durées.
+   Aides de dessin communes : DA (76-cine-intro.js). La statue est calculée une seule fois (au lancement de l'outro), les calques une seule fois. */
 const OUTRO=(()=>{
   const cx=LB.cine.mount().cx;   /* cadre commun LB.cine (shared/js/24-cine.js) ; pas de drapeau : rejouée depuis le menu */
-  const STR=Array.from({length:140},()=>({x:rand(0,960),y:rand(0,330),r:rand(.4,1.8),p:rand(0,6.3)}));
-  const SNW=Array.from({length:90},()=>({x:rand(0,960),y:rand(0,540),v:rand(30,80),s:rand(1,3)}));
-  const BUB=Array.from({length:34},(v,i)=>({x:rand(0,960),o:rand(0,340),r:rand(1.5,4)}));
+  const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village}=DA;
   const SC=[
     {d:9.5,en:"The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
     {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
@@ -12,78 +12,137 @@ const OUTRO=(()=>{
     {d:6,en:"At dawn, lantern in hand, the Watcher set out for the coast.",fr:"À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte."},
     {d:7,col:LB.CH_COL[2],en:"Chapter II · Silent Bells. To be continued.",fr:"Chapitre II · Silent Bells. À suivre."}
   ];
-  const poly=(p,col)=>{cx.fillStyle=col;cx.beginPath();p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath();cx.fill()};
-  function sky(t,top,bot,hz){const g=cx.createLinearGradient(0,0,0,hz);g.addColorStop(0,top);g.addColorStop(1,bot);cx.fillStyle=g;cx.fillRect(0,0,960,hz);for(const s of STR){if(s.y>hz-10)continue;cx.globalAlpha=.3+.6*Math.abs(Math.sin(t*.8+s.p));cx.fillStyle='#eef2ff';cx.fillRect(s.x,s.y,s.r,s.r)}cx.globalAlpha=1}
-  function snow(t,a){cx.fillStyle='rgba(240,246,255,'+a+')';for(const f of SNW){const y=(f.y+t*f.v)%540,x=(f.x+Math.sin(t+f.y)*14+960)%960;cx.fillRect(x,y,f.s,f.s)}}
-  /* le Veilleur commun, en silhouette lointaine (LB.drawWatcher, opt.flat) */
-  function watcher(x,y,s,bob){LB.drawWatcher(cx,x,y,'walk',0,{flat:true,dx:0,dy:-bob,scale:s})}
-  function bell(x,y,s,a){cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(s,s);const bg=cx.createLinearGradient(-60,0,60,0);bg.addColorStop(0,'#7a5524');bg.addColorStop(.45,'#d9a24c');bg.addColorStop(1,'#6b4a1a');cx.fillStyle=bg;cx.beginPath();cx.moveTo(-26,14);cx.quadraticCurveTo(-36,50,-60,108);cx.lineTo(60,108);cx.quadraticCurveTo(36,50,26,14);cx.closePath();cx.fill();cx.strokeStyle='rgba(255,226,150,.6)';cx.lineWidth=2;cx.beginPath();cx.moveTo(-40,84);cx.lineTo(40,84);cx.stroke();cx.restore()}
-  function tower(x,top,w,lit){w*=2.2;cx.fillStyle='#141a3a';poly([[x-w/2,top],[x+w/2,top],[x+w*.75,540],[x-w*.75,540]],'#141a3a');cx.fillRect(x-w/2-3,top-4,w+6,5);poly([[x-w/2-4,top-4],[x,top-4-w*1.1],[x+w/2+4,top-4]],'#141a3a');cx.fillStyle='#0a0e24';cx.fillRect(x-w*.22,top+3,w*.44,w*.5);const r=10+22*lit,g=cx.createRadialGradient(x,top+10,1,x,top+10,r);g.addColorStop(0,'rgba(255,215,130,'+(.25+.6*lit)+')');g.addColorStop(1,'rgba(255,200,110,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,top+10,r,0,6.283);cx.fill();cx.fillStyle=lit>.1?'#ffd27a':'#6a5a3a';cx.fillRect(x-2,top+7,4,6)}
-  function sStatue(p,t){
-    sky(t,'#03050f','#18204a',380);poly([[0,340],[160,290],[330,320],[520,280],[700,322],[960,300],[960,380],[0,380]],'#232c55');
-    cx.save();const z=1.12-.12*p;cx.translate(480,300);cx.scale(z,z);cx.translate(-480,-300);
-    cx.fillStyle='#2a2f4e';cx.beginPath();cx.moveTo(362,380);cx.lineTo(362,206);cx.quadraticCurveTo(480,100,598,206);cx.lineTo(598,380);cx.lineTo(566,380);cx.lineTo(566,218);cx.quadraticCurveTo(480,150,394,218);cx.lineTo(394,380);cx.closePath();cx.fill();
-    poly([[340,184],[480,70],[620,184]],'#3c4268');cx.fillStyle='rgba(240,246,255,.85)';cx.fillRect(340,182,280,4);
-    cx.fillStyle='#4a3626';cx.fillRect(390,196,180,8);bell(480,204,.8,Math.sin(t*1.6)*.06*Math.exp(-t*.25));
-    cx.fillStyle='#4a5272';cx.fillRect(-60,380,1080,200);cx.fillStyle='rgba(240,246,255,.9)';cx.fillRect(-60,380,1080,5);
-    /* le Colosse pétrifié, à genoux face au beffroi, la tête baissée, la main ouverte tendue avec un anneau */
-    cx.save();cx.translate(720,378);cx.scale(1.05,1.05);
-    const SG='#3b3a40',SL='#4a4950',SD='#2a292e';
-    poly([[50,-190],[104,-262],[76,-176]],SD);poly([[40,-176],[88,-226],[62,-160]],SD);
-    poly([[40,-172],[58,-150],[44,-108],[28,-118]],SD);
-    poly([[-26,-30],[66,-26],[70,0],[-26,0]],SD);
-    poly([[18,-112],[58,-96],[0,-14],[-30,-32]],SG);
-    poly([[8,-100],[68,-100],[46,-200],[-26,-194]],SG);
-    poly([[-46,-210],[-8,-216],[-4,-186],[-40,-184]],SL);poly([[-42,-208],[-64,-240],[-30,-214]],SL);poly([[-10,-214],[2,-246],[-4,-210]],SL);
-    poly([[-14,-182],[0,-168],[-52,-118],[-68,-128]],SG);
-    poly([[-72,-126],[-52,-112],[-58,-102],[-78,-114]],SL);
-    cx.strokeStyle='#9aa0ae';cx.lineWidth=2.5;cx.beginPath();cx.arc(-66,-106,6,0,6.283);cx.stroke();
-    cx.strokeStyle='#1c1b20';cx.lineWidth=2;cx.beginPath();cx.moveTo(24,-170);cx.lineTo(34,-140);cx.lineTo(24,-120);cx.moveTo(-6,-196);cx.lineTo(-2,-186);cx.stroke();
-    cx.fillStyle='rgba(240,246,255,.8)';cx.fillRect(-22,-194,56,3);cx.fillRect(-44,-212,34,3);cx.fillRect(-26,-32,90,3);
-    cx.fillStyle='rgba(255,140,60,'+(.12+.08*Math.sin(t*2))+')';cx.beginPath();cx.arc(24,-150,6,0,6.283);cx.fill();cx.restore();
-    {const fx=250,fy=380;cx.fillStyle='#3a3f5e';cx.fillRect(fx-10,fy-64,20,64);cx.fillStyle='#4a5072';cx.fillRect(fx-14,fy-68,28,6);
-     const g=cx.createRadialGradient(fx,fy-82,2,fx,fy-82,90);g.addColorStop(0,'rgba(255,214,130,.6)');g.addColorStop(1,'rgba(255,170,80,0)');cx.fillStyle=g;cx.beginPath();cx.arc(fx,fy-82,90,0,6.283);cx.fill();
-     for(let i=-1;i<=1;i++){const h=24+12*Math.abs(Math.sin(t*9+i*2));cx.fillStyle=i?'rgba(255,170,70,.9)':'rgba(255,224,150,.95)';cx.beginPath();cx.moveTo(fx+i*9-7,fy-72);cx.quadraticCurveTo(fx+i*9+Math.sin(t*7+i)*3,fy-72-h*.6,fx+i*9,fy-72-h);cx.quadraticCurveTo(fx+i*9+Math.sin(t*6+i)*3,fy-72-h*.5,fx+i*9+7,fy-72);cx.closePath();cx.fill()}
-     poly([[fx-22,fy-82],[fx+22,fy-82],[fx+14,fy-68],[fx-14,fy-68]],'#241b2a')}
-    cx.restore();snow(t,.85)}
-  function sValley(p,t){
-    sky(t,'#05081c','#24305a',300);poly([[0,300],[200,240],[400,280],[600,230],[800,270],[960,250],[960,540],[0,540]],'#1b2346');poly([[0,380],[960,360],[960,540],[0,540]],'#141a36');
-    cx.strokeStyle='#0c1026';cx.lineWidth=14;cx.beginPath();cx.moveTo(380,300);cx.quadraticCurveTo(480,250,580,300);cx.stroke();cx.lineWidth=6;cx.beginPath();cx.moveTo(480,262);cx.lineTo(480,300);cx.stroke();
-    for(let i=0;i<14;i++){const x=120+i*55+(i%3)*8,y=410+(i%4)*22,on=Math.sin(t*.7+i*1.7)>-.6;cx.fillStyle='#0d1229';cx.fillRect(x,y,34,24);poly([[x-4,y],[x+17,y-16],[x+38,y]],'#0d1229');if(on){cx.fillStyle='rgba(255,210,120,.85)';cx.fillRect(x+12,y+8,8,8)}
-      cx.fillStyle='rgba(150,160,190,.18)';for(let k=0;k<3;k++){const yy=y-18-((t*14+k*20+x)%60);cx.beginPath();cx.arc(x+28+Math.sin(t+k+x)*4,yy,3+k,0,6.283);cx.fill()}}
-    cx.fillStyle='rgba(255,255,255,.12)';cx.fillRect(0,390+Math.sin(t)*2,960,1)}
-  function sTowers(p,t,s,st){
-    sky(t,'#04061a','#1c2650',330);poly([[0,330],[90,250],[170,300],[260,210],[360,290],[470,230],[560,300],[690,200],[800,290],[900,240],[960,280],[960,540],[0,540]],'#1a2148');poly([[0,420],[150,370],[300,410],[480,360],[640,400],[800,370],[960,410],[960,540],[0,540]],'#121835');
-    const T=[[260,212,14],[690,202,12],[470,232,10],[900,242,9],[90,252,9],[360,292,8]];
-    T.forEach((q,i)=>{const at=.5+i*.75,lit=clamp01((s-at)/.4);tower(q[0],q[1],q[2],lit);
-      if(s>=at&&!st['tw'+i]){st['tw'+i]=1;tone([392,440,330,494,294,523][i],1.6,'sine',.05,0)}
-      if(s>at&&s<at+2){const u=(s-at)/2;cx.strokeStyle='rgba(255,230,170,'+(1-u)+')';cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1]+10,10+70*u,0,6.283);cx.stroke()}})}
-  function sSea(p,t,s,st){
-    const HZ=318;sky(t,'#03050f','#1c2a4a',HZ);cx.fillStyle='#eef2ff';cx.beginPath();cx.arc(200,90,16,0,6.283);cx.fill();
-    const sg=cx.createLinearGradient(0,HZ,0,540);sg.addColorStop(0,'#16223e');sg.addColorStop(1,'#04070f');cx.fillStyle=sg;cx.fillRect(0,HZ,960,540-HZ);
-    cx.strokeStyle='rgba(200,215,255,.1)';cx.lineWidth=1.5;for(let i=0;i<12;i++){const y=HZ+10+i*i*1.4,o=(t*(10+i*2)+i*90)%960;cx.beginPath();cx.moveTo(o-160,y);cx.lineTo(o-90,y);cx.stroke()}
-    const z=1+es(clamp01(s/5))*.9;cx.save();cx.translate(640,HZ+6);cx.scale(z*1.6,z*1.6);cx.rotate(.14);poly([[-11,0],[-7,-62],[7,-62],[11,0]],'#0b1022');cx.fillStyle='#0b1022';cx.fillRect(-10,-70,20,8);poly([[-9,-70],[0,-82],[9,-70]],'#0b1022');
-    const on=(Math.sin(t*2.3)>-.2?1:0)*(.35+.25*Math.sin(t*1.7));if(on){const g=cx.createRadialGradient(0,-66,1,0,-66,40);g.addColorStop(0,'rgba(140,255,230,'+(.8*on)+')');g.addColorStop(1,'rgba(80,200,220,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,-66,40,0,6.283);cx.fill()}
-    cx.fillStyle=on?'#aaffeb':'#1a2440';cx.fillRect(-4,-69,8,6);cx.restore();
-    /* au premier plan, depuis le Clocher, le Veilleur de dos regarde le phare */
-    cx.fillStyle='#232a4a';cx.fillRect(0,470,960,70);for(let x=0;x<960;x+=110){cx.fillRect(x+14,446,58,26)}cx.fillStyle='rgba(10,14,34,.45)';for(let x=0;x<960;x+=60)cx.fillRect(x,500,2,40);cx.fillRect(0,500,960,2);cx.fillStyle='rgba(235,243,255,.55)';for(let x=0;x<960;x+=110){cx.fillRect(x+14,444,58,3)}cx.fillRect(0,468,960,3);
-    LB.drawWatcher(cx,250,468,'idle',t,{ink:'#070a18',dx:0,dy:0,lamp:.9+.1*Math.sin(t*3)});
-    if(!st.muted&&s>3.2){st.muted=1;tone(147,2.4,'sine',.05,-20)}}
-  function sDawn(p,t,s){
-    const HZ=300,g=cx.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#1a2246');g.addColorStop(1,'#d9a07a');cx.fillStyle=g;cx.fillRect(0,0,960,HZ);
-    cx.fillStyle='rgba(255,220,170,.6)';cx.beginPath();cx.arc(780,HZ,40+6*p,Math.PI,0);cx.fill();
-    cx.fillStyle='#2a3a5a';cx.fillRect(0,HZ,960,540-HZ);cx.strokeStyle='rgba(255,220,180,.18)';cx.lineWidth=1.5;for(let i=0;i<10;i++){const y=HZ+8+i*i*2;cx.beginPath();cx.moveTo(700-i*20,y);cx.lineTo(860+i*20,y);cx.stroke()}
-    cx.save();cx.translate(560,HZ+4);cx.rotate(.14);cx.fillStyle='#10182c';cx.fillRect(-5,-30,10,30);poly([[-5,-30],[0,-38],[5,-30]],'#10182c');cx.restore();
-    poly([[0,400],[300,380],[520,430],[520,540],[0,540]],'#141a30');
-    const x=110+es(clamp01(s/6))*300;watcher(x,400+(x-110)*.09,.8,Math.abs(Math.sin(s*6))*3)}
-  function sTitle(p,t,s){
-    cx.fillStyle='#02040a';cx.fillRect(0,0,960,540);const g=cx.createLinearGradient(0,200,0,540);g.addColorStop(0,'#02040a');g.addColorStop(1,'#06303a');cx.fillStyle=g;cx.fillRect(0,200,960,340);
-    for(const b of BUB){const y=540-((t*30+b.o)%340);cx.fillStyle='rgba(140,255,230,.25)';cx.beginPath();cx.arc(b.x,y,b.r,0,6.283);cx.fill()}
-    const yb=300+es(clamp01(s/4))*80;bell(480,yb-120,.7,Math.sin(t*.8)*.12);const k=.5+.5*Math.sin(t*2),gg=cx.createRadialGradient(480,yb,2,480,yb,120);gg.addColorStop(0,'rgba(120,255,225,'+(.25*k)+')');gg.addColorStop(1,'rgba(80,200,220,0)');cx.fillStyle=gg;cx.fillRect(300,yb-140,360,280);
-    LB.nextCard(cx,s,{n:2,name:'Silent Bells',col:LB.CH_COL[2]})}
-  const DRAW=[sStatue,sValley,sTowers,sSea,sDawn,sTitle];
+const KD=58;
+const PIERRE={...K3_DOS,tombe:1,kneel:1,drop:KD,lean:-.17,tete:.85,off:[-32,94],nn:[-50,-4],plie:0,sx:1,dF:0,dN:0,jaw:0,eteint:.55,fissure:.1,flash:0,rage:0,brise:true};
+let STAT=null;
+function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext('2d');x.setTransform(B,0,0,B,420*B,440*B);
+  const rig=COLOSSE.draw(x,{...PIERRE,t:3,warm:.05,out:1,kdk:KD,sansMarteau:true,sag:20,ham:{P:[94,-256],a:-62,g:50,wN:0,wF:0,s:1,r:1},
+    back:ap=>{const g=new DOMMatrix().translate(0,-124+PIERRE.drop).rotate(PIERRE.lean*180/Math.PI).translate(0,124);for(const sd of [-1,1]){x.save();const q=g.transformPoint(new DOMPoint(sd*34,-238));x.translate(q.x,q.y);x.scale(sd,1);x.rotate(.14+(sd>0?.5:.62));const k=sd>0?.66:.68;x.scale(k,k*.9);x.drawImage(COLOSSE.aile(sd<0,true),-20,-200,420,280);x.restore()}}});
+  const g=mk(e.width,e.height),y=g.getContext('2d');y.filter='grayscale(1) brightness(1.18) contrast(1.02)';y.drawImage(e,0,0);y.filter='none';
+  y.globalCompositeOperation='source-atop';y.fillStyle='rgba(120,130,175,.2)';y.fillRect(0,0,g.width,g.height);
+  /* liseré chaud côté fanal */
+  y.fillStyle=lg(y,0,0,g.width*.62,0,[[0,'rgba(255,170,90,.35)'],[1,'rgba(255,170,90,0)']]);y.fillRect(0,0,g.width,g.height);
+  STAT={cv:g,B,main:rig.na?rig.fa.W:[0,0],rig};return STAT}
+function drawStatue(c,x,y,s){const S=statue();c.save();c.translate(x,y);c.scale(s,s);c.drawImage(S.cv,-420,-440,720,570);c.restore()}
+function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
+  c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}glow(c,0,0,40,'255,226,150',.4);c.restore()}
+function flamme(c,x,y,t,s){glow(c,x,y-14*s,150*s,'255,180,90',.6+.05*Math.sin(t*9));[[1,'#e9761f'],[.68,'#ffb84a'],[.38,'#fff0b8']].forEach(([k,col])=>{const w=17*k*s,h=52*k*s*(1+.12*Math.sin(t*11+k*7)),q=Math.sin(t*8)*4*k*s;poly(c,[[x-w,y-h*.22],[x-w*.55,y-h*.62],[x+q,y-h],[x+w*.6,y-h*.55],[x+w,y-h*.22],[x+w*.5,y],[x-w*.5,y]],col)})}
+const aube=(c,k)=>{rect(c,-200,-200,1360,940,lg(c,0,-20,0,440,[[0,'#232c55'],[.45,'#565884'],[.74,'#a4849c'],[1,'#ecb89a']]))};
+/* 1 : la pierre au matin */
+function oStatue(c,p,t){
+  const S=statue(),SX=600,SY=452,SS=1.16,h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS;
+  const u=ez((p-.36)/.56),z=lp(3.3,1,u);
+  c.save();cam(c,z,lp(HX+14,470,u),lp(HY-6,292,u),480,270);
+  aube(c);stars(c,t,50,150,6,.5);glow(c,820,372,360,'255,200,150',.6);
+  ridge(c,360,28,91,'#8a7394');mist(c,376,44,'228,190,204',.6,t*8,1);ridge(c,404,20,97,'#5a4c72');mist(c,422,40,'170,150,190',.7,-t*9,2);ridge(c,452,10,103,'#2c2748');
+  rect(c,-100,SY,1160,300,lg(c,0,SY,0,560,[[0,'#3a3860'],[1,'#12102a']]));rect(c,-100,SY,1160,4,'#dfe4f6');
+  for(let x=-20;x<1000;x+=74){rect(c,x,SY+16,40,30,'rgba(14,10,34,.6)');rect(c,x,SY+16,40,2,'rgba(214,220,250,.45)')}
+  /* la cloche, en amorce */
+  rect(c,52,-60,30,SY+60,'#1c1834');rect(c,52,60,420,20,'#1c1834');rect(c,52,58,420,4,'#dfe4f6');
+  c.save();c.translate(306,78);c.scale(1.5,1.5);c.translate(-BELL[0],-BELL[1]+18);BEL3.bell(c,0);c.restore();
+  const F=[150,SY];path(c,`M${F[0]-10} ${F[1]}L${F[0]-6} ${F[1]-62}H${F[0]+6}L${F[0]+10} ${F[1]}Z M${F[0]-26} ${F[1]-80}H${F[0]+26}L${F[0]+14} ${F[1]-62}H${F[0]-14}Z`,'#1a1430');flamme(c,F[0],F[1]-78,t,1);
+  c.fillStyle='rgba(10,6,24,.5)';c.beginPath();c.ellipse(SX,SY+3,170,7,0,0,TAU);c.fill();
+  drawStatue(c,SX,SY,SS);anneau(c,HX-4,HY+4,.9);
+  /* neige posée au pied de la pierre */
+  for(const [x,w,hh] of [[SX-170,56,7],[SX-40,90,10],[SX+110,70,9]]){c.fillStyle='#e6e9f8';c.beginPath();c.ellipse(x,SY+2,w,hh,0,Math.PI,0);c.fill()}
+  glow(c,HX+6,HY-6,16+6*Math.sin(t*2.4),'255,240,200',.5*Math.max(0,Math.sin(t*1.3))**4);
+  c.restore();snow(c,t,.9);vign(c,.45);
+}
+/* 2 : les vallées dorment, le Clocher minuscule au-dessus */
+function oVal(c,p,t){
+  c.save();cam(c,1.14-.1*ez(p),480+30*(.5-p),300+16*p,480,270);
+  aube(c);moon(c,170,96,34,['#f2e6e0','#d8c2cc','#b49cb8'],'230,200,220');
+  ridge(c,214,34,111,'#8f7898');
+  /* le Clocher, sur son sommet, avec sa petite lumière */
+  poly(c,[[540,300],[640,166],[668,150],[694,168],[800,300]],'#6a5880');rect(c,654,112,26,42,'#3a3058');poly(c,[[648,113],[667,82],[686,113]],'#3a3058');rect(c,661,122,12,17,'#2a2244');glow(c,667,131,22,'255,200,110',.85+.1*Math.sin(t*5));rect(c,665,129,4,5,'#ffe9a8');
+  mist(c,256,52,'232,196,208',.7,t*6,1);ridge(c,300,26,117,'#66547c');mist(c,330,40,'200,170,200',.65,-t*8,2);
+  ridge(c,360,16,121,'#453a62');village(c,232,392,13,23,t,1.2,.8);village(c,700,380,11,29,t,1,.6);
+  mist(c,420,34,'170,150,190',.55,t*10,3);ridge(c,446,18,127,'#2a2446');village(c,455,490,10,31,t,1.7,1);
+  mist(c,520,40,'120,100,150',.5,-t*12,4);c.restore();snow(c,t,.35);vign(c,.45);
+}
+/* 3 : de sommet en sommet, les Flèches répondent, la pierre tremble */
+const SPIRES=[[300,250,13],[720,196,17],[1150,262,11],[1580,180,19],[2010,236,14]];
+function fleche(c,x,top,w,lit,t){const M=new Path2D(`M${x-w*11} 560L${x-w*8} ${top+w*22}L${x-w*6.4} ${top+w*20}L${x-w*4.6} ${top+w*13}L${x-w*2.6} ${top+w*10.6}L${x+w*2.8} ${top+w*10.2}L${x+w*4} ${top+w*14}L${x+w*5.8} ${top+w*15.5}L${x+w*8} ${top+w*23}L${x+w*12} 560Z`);c.fillStyle='#2c2348';c.fill(M);brush(c,M,[x-w*10,top+w*10,w*22,330],70,'rgba(190,170,230,.2)',w*3,1.3,34,4);brush(c,M,[x-w*10,top+w*10,w*22,330],40,'rgba(8,4,24,.55)',w*5,1.9,44,6);rect(c,x-w*2.6,top+w*10.5,w*5.4,3,'rgba(220,226,255,.6)');
+  path(c,`M${x-w*1.5} ${top+w*11}L${x-w} ${top+w*4}L${x-w*1.5} ${top+w*3.6}L${x-w*.7} ${top+w*2.6}Q${x-w*.2} ${top+w} ${x} ${top-w*1.4}Q${x+w*.2} ${top+w} ${x+w*.7} ${top+w*2.6}L${x+w*1.5} ${top+w*3.6}L${x+w} ${top+w*4}L${x+w*1.5} ${top+w*11}Z`,'#1a1432');
+  if(lit>0){glow(c,x,top+w*5,w*9,'255,214,130',.9*lit);rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#fff3c8')}else rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#3a3050')}
+function oFleches(c,p,t,lt,d){
+  const trem=ez((p-.68)/.08),sec=reduce?0:trem*(p<.97?3.5:0);
+  c.save();c.translate(Math.sin(t*61)*sec,Math.cos(t*53)*sec);
+  const sc=ez(p/.72)*1530;
+  rect(c,-20,-20,1000,580,lg(c,0,0,0,440,[[0,'#10183c'],[.5,'#33346a'],[.8,'#6a5282'],[1,'#b8808e']]));
+  stars(c,t,110,220,12,.8);moon(c,790-sc*.05,100,48,['#f0e4f4','#cfb8d8','#a88cb4'],'220,200,235');
+  c.save();c.translate(-sc*.2,0);ridge(c,290,40,131,'#6a5486',1500);c.restore();mist(c,330,60,'200,170,210',.55,-sc*.4+t*6,1);
+  c.save();c.translate(-sc*.45,0);ridge(c,372,34,137,'#463a66',2000);c.restore();mist(c,390,46,'170,150,200',.6,-sc*.7,2);
+  c.save();c.translate(-sc,0);SPIRES.forEach(([x,top,w],i)=>{const at=[.05,.13,.30,.46,.62][i],a=ez((p-at)/.06);fleche(c,x,top,w,a,t);
+    const v=(p-at)*d/1.6;if(v>0&&v<1)for(let k=0;k<2;k++){const vv=v-k*.18;if(vv>0){c.strokeStyle=`rgba(255,230,170,${.7*(1-vv)})`;c.lineWidth=3*(1-vv)+1;c.beginPath();c.arc(x,top+w*5,44+130*vv,0,TAU);c.stroke()}}
+    /* la pierre tremble au pied de la tour */
+    if(trem>0){const r=rn(200+i);for(let k=0;k<16;k++){const u=(t*(.7+r()*.8)+r())%1,xx=x+(r()-.5)*w*11,yy=top+w*12+r()*60;rect(c,xx+Math.sin(t*30+k)*2,yy+u*u*130,3+r()*7,3+r()*5,`rgba(214,196,235,${trem*(1-u*u)})`)}
+      glow(c,x,top+w*17,w*7,'255,120,45',trem*(.22+.14*Math.sin(t*7+i)))}});
+  c.restore();
+  mist(c,470,60,'140,120,180',.75,-sc*1.1+t*12,3);c.fillStyle=lg(c,0,460,0,560,[[0,'rgba(24,18,48,0)'],[1,'#100c24']]);c.fillRect(-20,460,1000,100);
+  c.restore();vign(c,.55);
+}
+/* 4 : au large, le Phare reste muet */
+function oPhare(c,p,t){
+  const HZ=318,u=ez(p/.9);
+  c.save();cam(c,1+.55*u,lp(480,600,u),lp(270,300,u),480,270);
+  rect(c,-100,-100,1160,HZ+100,lg(c,0,0,0,HZ,[[0,'#080e24'],[.55,'#1e2a50'],[.85,'#3a4a68'],[1,'#6a7488']]));
+  stars(c,t,80,180,14,.6);moon(c,196,92,30,['#e8eef8','#c0cce0','#98a8c4'],'170,200,230');
+  mist(c,HZ-26,38,'110,130,160',.7,t*6,1);
+  rect(c,-100,HZ,1160,360,lg(c,0,HZ,0,540,[[0,'#2a3a5a'],[.3,'#14203c'],[1,'#050914']]));
+  const r=rn(66);c.lineCap='round';for(let i=0;i<170;i++){const k=r(),y=HZ+4+k*k*230,l=8+k*60,x=((r()*1200+t*(5+k*22))%1200)-120;c.strokeStyle=`rgba(190,210,240,${.05+.1*r()})`;c.lineWidth=.8+k*2.4;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l/2,y-2-k*3,x+l,y);c.stroke()}
+  /* le phare : sa lampe faiblit puis s'éteint */
+  const lamp=(1-ez((p-.4)/.42))*(Math.sin(t*5.2)>-.6?1:.35);
+  c.save();c.translate(646,HZ+8);c.scale(1.15,1.15);c.rotate(.12);
+  poly(c,[[-15,4],[-8,-86],[8,-86],[15,4]],'#0b1022');rect(c,-12,-95,24,9,'#0b1022');rect(c,-8,-112,16,17,'#141c36');poly(c,[[-12,-112],[0,-128],[12,-112]],'#0b1022');
+  if(lamp>.02){glow(c,0,-103,74,'120,255,225',.8*lamp);rect(c,-5,-109,10,11,`rgba(190,255,240,${lamp})`)}rect(c,3,-86,2,86,'rgba(150,170,210,.35)');c.restore();
+  if(lamp>.02){for(let i=0;i<16;i++)rect(c,628+Math.sin(t*3+i)*6-(14-i*.5)/2,HZ+14+i*7,14-i*.5,1.6,`rgba(120,255,225,${.35*lamp*(1-i/16)})`)}
+  poly(c,[[590,HZ+14],[618,HZ-2],[640,HZ+8],[676,HZ+1],[706,HZ+14]],'#0b1022');
+  mist(c,HZ+14,16,'130,150,185',.6,-t*7,2);c.restore();
+  /* premier plan : le Veilleur de dos sur le parapet du Clocher */
+  rect(c,-10,478,980,70,'#1b1c3a');for(let x=0;x<960;x+=110){rect(c,x+14,452,58,28,'#1b1c3a');rect(c,x+14,450,58,3,'rgba(224,232,255,.7)')}rect(c,0,477,960,3,'rgba(224,232,255,.5)');
+  for(let x=0;x<960;x+=62)rect(c,x,508,2,40,'rgba(6,6,20,.7)');
+  LB.drawWatcher(c,238,478,'idle',t,{id:74,ink:'#070a18',scale:1.15,lamp:.9+.1*Math.sin(t*3)});
+  snow(c,t,.6);vign(c,.6);
+}
+/* 5 : à l'aube, vers la côte */
+function oAube(c,p,t){
+  const HZ=282,s=ez(p*1.02);
+  c.save();cam(c,1.1-.1*ez(p),480,290,480,270);
+  rect(c,-100,-100,1160,HZ+101,lg(c,0,0,0,HZ,[[0,'#2a3462'],[.45,'#6a6090'],[.75,'#c88a8a'],[1,'#ffd2a0']]));
+  const sy=HZ+30-62*ez(p);glow(c,730,sy,330,'255,205,140',.75);c.save();c.beginPath();c.rect(-100,-100,1160,HZ+100);c.clip();moon(c,730,sy,46,['#fff6dc','#ffe0a8','#ffbc80'],'255,220,160');c.restore();
+  mist(c,HZ-70,26,'255,196,170',.5,t*5,1);
+  rect(c,-100,HZ,1160,300,lg(c,0,HZ,0,470,[[0,'#c89aa0'],[.25,'#6a6a94'],[1,'#2a3258']]));
+  const r=rn(88);for(let i=0;i<90;i++){const y=HZ+3+r()*r()*150,w=8+r()*30,x=730+(r()-.5)*(60+(y-HZ)*2.2);rect(c,x-w/2+Math.sin(t*2+i)*3,y,w,1.4,`rgba(255,226,180,${.15+.4*r()*(1-(y-HZ)/170)})`)}
+  /* la côte et le phare éteint au large */
+  c.save();c.translate(846,HZ+3);c.rotate(.12);poly(c,[[-5,0],[-3,-30],[3,-30],[5,0]],'#3a3050');rect(c,-4,-36,8,6,'#3a3050');poly(c,[[-5,-36],[0,-43],[5,-36]],'#3a3050');c.restore();
+  ridge(c,330,14,139,'rgba(88,72,112,.0)');
+  path(c,'M-100 292Q90 276 210 320Q330 356 470 356Q560 366 600 398L520 600H-100Z','#4c3e66');
+  mist(c,372,34,'214,170,190',.55,-t*8,2);
+  const G1=new Path2D('M-100 356Q110 350 240 400Q420 452 640 462Q820 478 1060 540V640H-100Z');c.fillStyle=lg(c,0,350,0,540,[[0,'#332a50'],[1,'#12102a']]);c.fill(G1);
+  brush(c,G1,[-60,350,1000,200],260,'rgba(255,190,160,.14)',44,.2,22,3);
+  /* le sentier */
+  c.strokeStyle='rgba(230,196,190,.35)';c.lineCap='round';c.lineWidth=13;c.beginPath();c.moveTo(20,372);c.bezierCurveTo(180,392,250,430,420,446);c.bezierCurveTo(520,456,590,450,640,466);c.stroke();
+  const B=(a,b,cc,d,u)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*cc+u*u*u*d};
+  const x=B(20,180,250,420,.12+.86*s),y=B(372,392,430,446,.12+.86*s),k=.62+.34*s;
+  c.fillStyle='rgba(12,8,26,.5)';c.beginPath();c.ellipse(x+4,y+2,30*k,4*k,0,0,TAU);c.fill();
+  LB.drawWatcher(c,x,y,'walk',t,{id:75,scale:k,glow:.45});
+  for(let i=0;i<26;i++){const rr=rn(300+i),gx=rr()*960,gy=440+rr()*110;c.strokeStyle='#17122c';c.lineWidth=2;for(let j=-2;j<=2;j++){c.beginPath();c.moveTo(gx+j*3,gy+8);c.quadraticCurveTo(gx+j*5,gy-6,gx+j*8+Math.sin(t*1.5+i)*3,gy-14);c.stroke()}}
+  c.restore();vign(c,.42);
+}
+/* 6 : à suivre */
+function oSuite(c,p,t,lt){
+  rect(c,0,0,960,540,lg(c,0,0,0,540,[[0,'#02040c'],[.45,'#062030'],[1,'#07414a']]));
+  c.save();c.globalCompositeOperation='screen';for(let i=0;i<6;i++){const x=140+i*140+Math.sin(t*.5+i)*30;poly(c,[[x,-20],[x+34,-20],[x-60+i*8,560],[x-170+i*8,560]],'rgba(70,200,190,.05)')}c.restore();
+  const yb=lp(250,372,ez(lt/5));
+  c.save();c.translate(480,yb);c.rotate(Math.sin(t*.8)*.11);c.scale(.82,.82);c.translate(-BELL[0],-BELL[1]-40);c.filter='brightness(.55) saturate(.6) hue-rotate(110deg)';BEL3.bell(c,0);c.restore();
+  glow(c,480,yb+30,150,'110,255,225',.16+.1*Math.sin(t*2));
+  const r=rn(121);for(let i=0;i<46;i++){const x=r()*960,u=(r()+t*(.04+r()*.07))%1,y=560-u*580;c.strokeStyle=`rgba(160,255,235,${.35*Math.sin(u*Math.PI)})`;c.lineWidth=1.2;c.beginPath();c.arc(x+Math.sin(t*1.4+i)*8,y,1.5+r()*3.5,0,TAU);c.stroke()}
+  mist(c,530,70,'20,80,90',.7,t*10,3);vign(c,.55);
+  LB.nextCard(c,lt,{n:2,name:'Silent Bells',col:LB.CH_COL[2]});
+}
+  const DRAW=[(p,t,lt,st,c)=>oStatue(c,p,t),(p,t,lt,st,c)=>oVal(c,p,t),(p,t,lt,st,c,d)=>oFleches(c,p,t,lt,d),(p,t,lt,st,c)=>oPhare(c,p,t),(p,t,lt,st,c)=>oAube(c,p,t),(p,t,lt,st,c)=>oSuite(c,p,t,lt)];
   /* premier carton : la cloche qui s'est tue */
   const ENTER={0:()=>{tone(196,3,'sine',.07,0);tone(392,2.2,'sine',.03,0)}};
-  return LB.cine.create({key:'outro',scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i],enter:ENTER[i]},s))});
+  return LB.cine.create({key:'outro',onStart:()=>{statue();BEL3.build()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>DRAW[i](p,t,lt,st,c,s.d),enter:ENTER[i]},s))});
 })();
-

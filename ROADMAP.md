@@ -18,7 +18,7 @@
 - Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : docs/AUDIT-NETTOYAGE.md.
 
 ## Prochaines étapes
-1. Fin du Chapitre I en PR (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, maquette `docs/decisions/da/ch1-fin.js`). Puis, dans l'ordre : intro et outro, menu, son (et onomatopées, C1 puis C2), Chapitre II, hub.
+1. Fin du Chapitre I en PR (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, maquette `docs/decisions/da/ch1-fin.js`). Intro et outro du Chapitre I : faites (`da/ch1-intro-outro`, maquette `docs/decisions/da/ch1-intro-outro.js`, en PR). Puis, dans l'ordre : cadres et polices, menu, son (et onomatopées, C1 puis C2 ; le son Earshot des deux séquences, à venir en jeu, remplacera les repères synthétisés actuels), Chapitre II, hub.
 2. Test sur téléphone (ressenti, lisibilité, fluidité), dont l'APK du hub (`apk/hub-package`).
 3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Plan en sessions : `docs/COMMUN.md` §4.
 4. ch2/perf : optimisation du Chapitre II, après la fusion des deux jeux : mesure des images par seconde, poids, minification ; build identique à chaque étape, comme pour le Chapitre I.

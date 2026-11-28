@@ -437,3 +437,8 @@
 
 - Ce que le joueur verra (cadres et polices) : les boutons, cartes, menus, pause et réglages ont des cadres de papier découpé aux couleurs du chapitre, et les textes passent en petites capitales (Alegreya).
 - Le titre « Lumen|bell » reçoit un filet et une cloche, sans halo, au menu comme à la fin des intros.
+## 2026-11-28 · hub : direction artistique (documentation)
+- Ce que le joueur verra : rien ne change encore dans le jeu ; la direction du hub est fixée (nuit neutre, six tours en ellipse, Chapitre I devant à gauche).
+- Ce que le joueur verra plus tard : un Veilleur de trois quarts tourné vers la tour choisie, et un son propre au hub (une cloche par tour, souffle à l'entrée).
+
+- Ce que le joueur verra (intro et outro du Chapitre I) : l'intro suit la montagne, la vallée et le pont jusqu'à la chaîne qui cède, puis le Colosse, d'abord une ombre aux yeux de braise, grimpe au parapet et sort de l'ombre à la lumière de la lanterne. L'outro montre la statue de pierre au matin, les vallées, les Flèches qui répondent de sommet en sommet, le Phare muet, le Veilleur sur le sentier, puis le carton « à suivre ». Textes et durées de lecture inchangés.
