@@ -451,3 +451,7 @@
 
 ## 2026-11-28 · fix/ch1-outro-cam
 - Ce que le joueur verra : l'outro du Chapitre I ne plante plus au premier plan (« cam is not defined ») ; les six plans et les textes sont inchangés.
+
+## 2026-11-28 · da/ch1-menu-brume
+- Ce que le joueur verra : le menu du Chapitre I s'ouvre sur le pont sous une grande lune, le Veilleur seul à gauche ; devant la lune, on devine à peine le Colosse, sa silhouette noyée de brume, deux yeux jaunes qui s'allument et s'éteignent par moments.
+- La brume dérive lentement ; en mouvement réduit, elle reste fixe et les yeux restent allumés. Les boutons et les textes sont inchangés.

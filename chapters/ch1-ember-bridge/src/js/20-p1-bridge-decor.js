@@ -61,12 +61,12 @@ const BRD=(()=>{
     ctx.restore();
   }
   /* lueur chaude sous les arches : sprite additif, clippé à chaque arche, après le calque du pont */
-  function archGlow(time){
+  function archGlow(time,tgt){
     const h=reduce?.9:.9+.1*Math.sin(time*2.1*2);
-    ctx.save();ctx.translate(0,DY);
-    ARCH.forEach((p,i)=>{ctx.save();ctx.clip(ARCH_P[i]);ctx.globalCompositeOperation='screen';ctx.globalAlpha=.55*h;
-      const cx=(p[0][0]+p[3][0])/2;ctx.drawImage(sprGlow,cx-150,FEET-110,300,190);ctx.restore()});
-    ctx.restore();
+    const k=tgt||ctx;k.save();k.translate(0,DY);
+    ARCH.forEach((p,i)=>{k.save();k.clip(ARCH_P[i]);k.globalCompositeOperation='screen';k.globalAlpha=.55*h;
+      const cx=(p[0][0]+p[3][0])/2;k.drawImage(sprGlow,cx-150,FEET-110,300,190);k.restore()});
+    k.restore();
   }
   return{build,mist,archGlow};
 })();
