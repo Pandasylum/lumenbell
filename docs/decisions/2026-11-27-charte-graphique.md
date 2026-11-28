@@ -68,6 +68,11 @@ Plans fixes dessinés une seule fois ; le mouvement réduit coupe les particules
 4. Chapitre II : décors et boss.
 5. Interface, puis Chapitre III dès la fiche.
 
+## Hub (ajout du 2026-11-28)
+- Nuit neutre, sans teinte de chapitre dans le décor : haut `#080b17`, milieu `#46506f`, source `#fbfaf4` à `#c9d0e2`, matière `#0f1322`.
+- Les teintes de chapitre n'apparaissent que sur leurs tours ; la lanterne reste la seule autre lumière chaude.
+- Détail : `2026-11-28-hub-da.md`.
+
 ## Reste ouvert
 - Brèche et Phare englouti de la cale : à voir dans le projet Lore.
 - Fluidité sur téléphone : non mesurée (lot 1).
