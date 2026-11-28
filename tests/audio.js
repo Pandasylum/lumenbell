@@ -18,6 +18,7 @@ const SPY=`(()=>{window.__acs=[];window.__h=false;
  window.AudioContext=class extends C{constructor(...a){super(...a);window.__hint=a[0]&&a[0].latencyHint;this.__src=0;window.__acs.push(this)}};
  window.webkitAudioContext=window.AudioContext;
  const st=AudioScheduledSourceNode.prototype.start;AudioScheduledSourceNode.prototype.start=function(...a){const c=this.context;c.__st=(c.__st||0)+1;return st.apply(this,a)};
+ const bs=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer&&this.buffer.duration>15){const c=this.context;c.__mus=(c.__mus||0)+1}return bs.apply(this,a)}; // fichiers de musique du ch1 (plus de 15 s) : AudioBufferSourceNode.start n'est pas compte par __st
  for(const k of ['createOscillator','createBufferSource']){const f=C.prototype[k];C.prototype[k]=function(...a){this.__src=(this.__src||0)+1;return f.apply(this,a)}}})();`;
 const CH={
  ch1:{dist:path.join(ROOT,'site/ch1/index.html'),src:path.join(ROOT,'chapters/ch1-ember-bridge/src/js')},
@@ -25,7 +26,7 @@ const CH={
 async function page(b,file){const ctx=await b.newContext({viewport:{width:1100,height:760},offline:true,locale:'en-US'});
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push('pageerror '+e.message));
  await p.addInitScript(SPY);await p.goto('file://'+file);await sleep(400);return {ctx,p}}
-const state=p=>p.evaluate(()=>({n:window.__acs.length,st:window.__acs.map(a=>a.state),src:window.__acs.map(a=>a.__src||0),go:window.__acs.map(a=>a.__st||0)}));
+const state=p=>p.evaluate(()=>({n:window.__acs.length,st:window.__acs.map(a=>a.state),src:window.__acs.map(a=>a.__src||0),go:window.__acs.map(a=>a.__st||0),mus:window.__acs.map(a=>a.__mus||0)}));
 const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new Event('visibilitychange'))},off);
 (async()=>{
  // 1. code des chapitres : aucun AudioContext, aucune sortie directe
@@ -56,7 +57,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok(s.n===1,ch+' dist : un seul contexte apres le premier geste ('+s.n+')');
   ok(await p.evaluate(()=>window.__hint)==='playback',ch+' dist : latencyHint playback (interactive craquait sur telephone)');
   ok(s.st[0]==='running',ch+' dist : contexte actif ('+s.st[0]+')');
-  ok(s.src[0]>(ch==='ch1'?1:3),ch+' dist : la musique du menu joue sur ce contexte ('+s.src[0]+' sources, hors amorcage ; ch1 : un tour de fichier)');
+  ok(ch==='ch1'?s.mus[0]>=1:s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+(ch==='ch1'?s.mus[0]+' tour de fichier musique':s.src[0]+' sources, hors amorcage')+')');
   await p.mouse.click(5,5);await p.keyboard.press('a');await sleep(300);
   s=await state(p);ok(s.n===1,ch+' dist : toujours un seul contexte apres d\'autres gestes');
   await hide(p,true);await sleep(500);s=await state(p);
@@ -108,7 +109,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
    const d=await started(()=>{__t.hideMenu();__t.start()});
-   if(ch==='ch1')ok(d>=1&&await ev(()=>__t.MUS.cur==='game'&&__t.MUS.key==='musique-p1'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : la musique de jeu (phase I) demarre un tour de fichier ('+d+')');
+   if(ch==='ch1')ok(await ev(()=>__t.MUS.cur==='game'&&__t.MUS.key==='musique-p1'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : la musique de jeu (phase I) demarre un tour de fichier ('+d+')');
    else ok(d>3,ch+' test : la musique de jeu demarre des noeuds ('+d+')');
   }
   // reglages
