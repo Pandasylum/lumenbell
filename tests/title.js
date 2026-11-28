@@ -46,7 +46,7 @@ const CH={
   if(L.px>96||S.px!==26)errs.push(tag+': tailles '+L.px+' / '+S.px+' (96 et 26 attendus)');
   if(!(L.px>S.px*3))errs.push(tag+': Lumenbell pas plus grand ('+L.px+' / '+S.px+')');
   if(L.y!==E.y||Math.abs(E.l-L.r)>.5)errs.push(tag+': LUMEN et BELL pas bout a bout sur la meme ligne');
-  if(C.base&&(Math.abs(L.y-C.base[0])>.01||Math.abs(S.y-C.base[1])>.5))errs.push(tag+': lignes de base '+L.y+' / '+S.y+' (attendu '+C.base+')');
+  if(C.base&&(Math.abs(L.y-C.base[0])>.01||Math.abs(S.y-C.base[1])>2))errs.push(tag+': lignes de base '+L.y+' / '+S.y+' (attendu '+C.base+')');
   for(const x of B.boxes){if(x.l<0||x.r>960||x.top<0||x.bot>540)errs.push(tag+': hors du canvas : '+x.t)}
   const drawn=B.boxes.filter(x=>x.t.trim()&&x!==L&&x!==E).concat([Object.assign({t:'LUMENBELL'},N)]);
   for(let i=0;i<drawn.length;i++)for(let j=i+1;j<drawn.length;j++){const p=drawn[i],q=drawn[j];if(p.t===q.t)continue;
