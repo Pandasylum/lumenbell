@@ -70,7 +70,7 @@ function bossPose3(){
         const k=clamp01(a.t/.5)*(1-es(clamp01((d-.15)/.5)));
         o.wa+=.6*k;o.ws+=.9*k;if(k>.3)o.jaw=Math.max(o.jaw,14);o.warm=Math.max(o.warm,1.4+.5*k);
         o.hands=[lerp2(o.hands[0],[x-120,DECK-330],k),lerp2(o.hands[1],[x+120,DECK-330],k)];
-        if(a.t>=.5&&!a.roared){a.roared=true;roar();R.shake=reduce?0:10;R.flash=.35}
+        if(a.t>=.5&&!a.roared){a.roared=true;roar(true);R.shake=reduce?0:10;R.flash=.35}
       }else{
         sp=Math.max(sp,es(clamp01((d+.6)/.35))*(1-es(clamp01((d-.15)/.4))));
       }
@@ -149,7 +149,7 @@ function bossPose3(){
         const last=a.hits[a.hits.length-1].at-(a.off||0),k=es(clamp01(q/.5))*(1-es(clamp01((q-(last+.1))/.4)));
         o.jaw=Math.max(o.jaw,14*k);o.warm=Math.max(o.warm,1.4+.4*k);o.wa+=.6*k;o.ws+=.9*k;
         o.hands=[lerp2(o.hands[0],[x-120,DECK-330],k),lerp2(o.hands[1],[x+120,DECK-330],k)];
-        if(q>=.3&&!a.roared){a.roared=true;roar();R.shake=reduce?0:8;R.flash=Math.max(R.flash,.2)}
+        if(q>=.3&&!a.roared){a.roared=true;roar(true);R.shake=reduce?0:8;R.flash=Math.max(R.flash,.2)}
       }
     }
   }

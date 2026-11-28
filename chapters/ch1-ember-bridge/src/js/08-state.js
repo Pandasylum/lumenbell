@@ -52,7 +52,7 @@ function introStep(dt){
   if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
   if(T<1.8&&Math.random()<.5)G.sparks.push({x:BX+G.ix+rand(-20,60),y:DECK-2,vx:rand(20,110),vy:-rand(10,70),g:200,life:.5,max:.5,col:'#9a8a9e',sz:rand(3,6)});
   if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);tone(200,.3,'sine',.06,-100);tone(660,.5,'sine',.04,200)}
-  if(T>=3.0&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;tone(70,.9,'sawtooth',.09,60);float(_('RAAAH!','RAAAH !'),BX-90,DECK-300,'#ffb347');roar();boom(.8,.14)}
+  if(T>=3.0&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
   if(T>=4.0){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
 }
 function press(){
@@ -63,7 +63,7 @@ function press(){
   if(G.mode==='title'){start();return}
   if(G.mode!=='play')return;
   ensureAudio();
-  if(LB.hero.press(G.pl,'block'))tone(520,.14,'triangle',.05,320)
+  if(LB.hero.press(G.pl,'block'))sBlockUp()
 }
 /* Carte de défaite (o : carte à montrer). Épreuve : tout reprendre. Facile : à la 3e défaite sans aide, la carte propose
    d'activer l'aide visuelle (LB.help, décision n° 3 du 28 octobre). */

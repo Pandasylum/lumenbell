@@ -143,6 +143,6 @@ function oSuite(c,p,t,lt){
 }
   const DRAW=[(p,t,lt,st,c)=>oStatue(c,p,t),(p,t,lt,st,c)=>oVal(c,p,t),(p,t,lt,st,c,d)=>oFleches(c,p,t,lt,d),(p,t,lt,st,c)=>oPhare(c,p,t),(p,t,lt,st,c)=>oAube(c,p,t),(p,t,lt,st,c)=>oSuite(c,p,t,lt)];
   /* premier carton : la cloche qui s'est tue */
-  const ENTER={0:()=>{tone(196,3,'sine',.07,0);tone(392,2.2,'sine',.03,0)}};
+  const ENTER={0:()=>{toneA(196,3,'sine',.07,0);toneA(392,2.2,'sine',.03,0)}};
   return LB.cine.create({key:'outro',onStart:()=>{statue();BEL3.build()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>DRAW[i](p,t,lt,st,c,s.d),enter:ENTER[i]},s))});
 })();

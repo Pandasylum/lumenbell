@@ -36,7 +36,17 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  }
  const sh=fs.readFileSync(path.join(ROOT,'shared/js/12-audio.js'),'utf8');
  ok((sh.match(/new C\(/g)||[]).length===2,'shared : le contexte n\'est construit que dans ensure() (essai playback, repli)');
- for(const [ch,c] of Object.entries(CH))ok(!fs.readFileSync(c.dist,'utf8').includes('window.LB_SND={'),ch+' dist : aucun fichier son integre (aucun dossier sounds/ pour l\'instant)');
+ for(const [ch,c] of Object.entries(CH)){
+  const emb=fs.readFileSync(c.dist,'utf8').includes('window.LB_SND={');
+  // Chapitre I : ses bruitages (chapters/ch1-ember-bridge/sounds/) sont integres ; Chapitre II : aucun fichier son
+  ok(ch==='ch1'?emb:!emb,ch+' dist : '+(ch==='ch1'?'fichiers son du chapitre integres':'aucun fichier son integre'));
+ }
+ { // chaque snd('nom') du Chapitre I a son fichier
+  const sd=path.join(ROOT,'chapters/ch1-ember-bridge/sounds'),have=new Set(fs.readdirSync(sd).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)));
+  const src=fs.readdirSync(CH.ch1.src).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(CH.ch1.src,f),'utf8')).join('\n');
+  const used=[...new Set([...src.matchAll(/\bsnd\('([a-z0-9_-]+)'/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n));
+  ok(used.length>0&&!miss.length,'ch1 src : chaque snd(nom) a son fichier sounds/ ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+')');
+ }
  const b=await launch();
  // 2. dist publies : contexte unique, musique du menu, suspension et reprise
  for(const [ch,c] of Object.entries(CH)){
@@ -74,9 +84,15 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const ev=f=>p.evaluate(f);
   ok(await ev(()=>!!(__t.LB&&__t.LB.audio.ctx&&__t.LB.audio.ctx===window.__acs[0])),ch+' test : LB.audio.ctx est le contexte de la page');
   const before=await ev(()=>({...__t.LB.audio.stat}));
-  await ev(()=>{if(__t.sfx){__t.sfx.hurt();__t.sfx.block(1);__t.sfx.thud(1)}else{__t.thud(1);__t.boom(.3,.1);__t.painCry(.5,.1);__t.roar()}});
+  if(ch==='ch2')await ev(()=>{if(__t.sfx){__t.sfx.hurt();__t.sfx.block(1);__t.sfx.thud(1)}});
   const after=await ev(()=>({...__t.LB.audio.stat}));
-  ok(after.tone>before.tone&&after.noise>before.noise,ch+' test : bruitages par LB.audio.tone / noise ('+before.tone+'/'+before.noise+' -> '+after.tone+'/'+after.noise+')');
+  if(ch==='ch1'){ // bruitages du Chapitre I = fichiers : la copie de test n'en a pas, on y ajoute le son de test sous le nom 'impact'
+   await p.evaluate(b=>__t.LB.audio.add('impact',b),BIP);await sleep(600);
+   const f0=await ev(()=>__t.LB.audio.stat.file);
+   await ev(()=>{__t.thud(1);__t.thud(1)});
+   const f1=await ev(()=>__t.LB.audio.stat.file);
+   ok(f1-f0===1,ch+' test : bruitages par fichiers (thud joue 1 fois, l\'ecart minimal evite l\'empilement : '+(f1-f0)+')');
+  }else ok(after.tone>before.tone&&after.noise>before.noise,ch+' test : bruitages par LB.audio.tone / noise ('+before.tone+'/'+before.noise+' -> '+after.tone+'/'+after.noise+')');
   const srcBefore=(await state(p)).src[0];
   if(ch==='ch2')await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill')});else await ev(()=>__t.showMenu());
   await sleep(700);
@@ -96,9 +112,9 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   await ev(()=>__t.LB.audio.setSound(false));
   const k1=await ev(()=>[localStorage.getItem('lb-snd'),__t.LB.audio.sfx.gain.value]);
   ok(k1[0]==='0'&&k1[1]===0,ch+' test : Son coupe -> lb-snd=0 et bus muet');
-  const t0=await ev(()=>__t.LB.audio.stat.tone);
+  const t0=await ev(new Function('return __t.LB.audio.stat.'+(ch==='ch1'?'file':'tone')));
   await ev(()=>{if(__t.sfx)__t.sfx.hurt();else __t.thud(1)});
-  ok(await ev(()=>__t.LB.audio.stat.tone)===t0,ch+' test : Son coupe -> aucun bruitage');
+  ok(await ev(new Function('return __t.LB.audio.stat.'+(ch==='ch1'?'file':'tone')))===t0,ch+' test : Son coupe -> aucun bruitage');
   await ev(()=>__t.LB.audio.setMusic(false));
   ok((await ev(()=>localStorage.getItem('lb-mus')))==='0',ch+' test : Musique coupee -> lb-mus=0');
   const g0=await ev(()=>__t.LB.audio.mus.gain.value);await sleep(1500);const g1=await ev(()=>__t.LB.audio.mus.gain.value);

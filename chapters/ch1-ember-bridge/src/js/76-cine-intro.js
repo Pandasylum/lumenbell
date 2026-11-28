@@ -243,6 +243,6 @@ const CINE=(()=>{
   /* plans : dessinés par les fonctions de DA, sur le contexte du cadre (repère 960 x 540) */
   const DRAW=[(p,t,lt,st,c)=>DA.iMont(c,p,t),(p,t,lt,st,c)=>DA.iVal(c,p,t),(p,t,lt,st,c)=>DA.iVeil(c,p,t),(p,t,lt,st,c)=>DA.iChaine(c,p,t,lt),(p,t,lt,st,c)=>DA.iFace(c,p,t,lt)];
   /* sons du carton, calés sur les temps du plan 4 (A4 : rupture de la chaîne à 1,5 s, cri à 7,7 s sur 9,5 s) : le tintement de la lanterne (carton 3), la rupture (carton 4), le rugissement au cri (carton 4) */
-  const CUE={2:[[.3,()=>{tone(660,.9,'sine',.04,200);tone(990,1.1,'sine',.025,0)}]],3:[[1.5/9.5,()=>boom(1.2,.12)],[7.7/9.5,()=>roar()]]};
+  const CUE={2:[[.3,()=>{toneA(660,.9,'sine',.04,200);toneA(990,1.1,'sine',.025,0)}]],3:[[1.5/9.5,()=>boom(1.2,.12)],[7.7/9.5,()=>roar()]]};
   return LB.cine.create({key:'intro',scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i],cue:CUE[i]},s))});
 })();

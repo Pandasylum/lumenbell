@@ -437,8 +437,17 @@
 
 - Ce que le joueur verra (cadres et polices) : les boutons, cartes, menus, pause et réglages ont des cadres de papier découpé aux couleurs du chapitre, et les textes passent en petites capitales (Alegreya).
 - Le titre « Lumen|bell » reçoit un filet et une cloche, sans halo, au menu comme à la fin des intros.
+- Ce que le joueur verra (Chapitre I, bruitages) : de vrais bruitages à la place des sons synthétisés, avec le souffle du Colosse distinct de la respiration du Veilleur au blocage, à l'esquive, au coup reçu et à la chute ; la cloche sourde à l'entrée de la phase III et le glas à la fin.
+- Ce que le joueur verra (onomatopées) : plus aucun mot de coup ou de cri à l'écran dans le Chapitre I ; seuls les titres de phase restent, et chaque coup se comprend par le son et la réaction.
+
+- Ce que le joueur verra (retours d'écoute, bruitages) : un cri du Colosse plus grave et plus puissant, des sorts qu'on entend partir puis frapper, des coups sur le Colosse qui sonnent comme de la pierre, et des bruitages plus discrets sous l'ambiance.
+- Ce que le joueur verra (phase II) : à la fin de la 2e rage, le creuset, le câble tranché, la lave et la chute sont enfin sonorisés.
+- Ce que le joueur verra (phase II, 1re rage) : la fin de rage a aussi ses sons : creuset qui cogne, câble tranché, fonte qui se verse sur le Colosse, creuset qui repart, croûte qui éclate.
 ## 2026-11-28 · hub : direction artistique (documentation)
 - Ce que le joueur verra : rien ne change encore dans le jeu ; la direction du hub est fixée (nuit neutre, six tours en ellipse, Chapitre I devant à gauche).
 - Ce que le joueur verra plus tard : un Veilleur de trois quarts tourné vers la tour choisie, et un son propre au hub (une cloche par tour, souffle à l'entrée).
 
 - Ce que le joueur verra (intro et outro du Chapitre I) : l'intro suit la montagne, la vallée et le pont jusqu'à la chaîne qui cède, puis le Colosse, d'abord une ombre aux yeux de braise, grimpe au parapet et sort de l'ombre à la lumière de la lanterne. L'outro montre la statue de pierre au matin, les vallées, les Flèches qui répondent de sommet en sommet, le Phare muet, le Veilleur sur le sentier, puis le carton « à suivre ». Textes et durées de lecture inchangés.
+
+## 2026-11-28 · fix/ch1-outro-cam
+- Ce que le joueur verra : l'outro du Chapitre I ne plante plus au premier plan (« cam is not defined ») ; les six plans et les textes sont inchangés.
