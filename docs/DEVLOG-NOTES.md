@@ -459,3 +459,7 @@
 ## 2026-11-28 · son/ch1-musique
 - Ce que le joueur verra : le menu, les trois phases du combat, l'intro et l'outro du Chapitre I ont désormais de vraies musiques enregistrées ; la phase III passe par quatre paliers (début, regain de vie, puis les deux rages), avec un court fondu.
 - La musique de la fin du combat, le plan large et les montées des rages restent celles d'avant ; aucune musique de menu ou de combat ne couvre l'intro ni l'outro.
+
+## 2026-11-28 · hub/mise-en-jeu
+- Ce que le joueur verra : l'écran des chapitres devient un paysage de nuit sous la lune, six clochers dans la brume ; le Veilleur, lanterne levée sur le rempart, se tourne vers le clocher qu'on touche, dont la cloche sonne, plus grave et plus sourde au loin.
+- Une musique et un vent doux accompagnent l'écran ; « Entrer » fait sonner la cloche et passer un souffle avant d'ouvrir le chapitre ; boutons et panneaux prennent les cadres et les polices des chapitres.

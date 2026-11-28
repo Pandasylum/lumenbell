@@ -75,7 +75,8 @@ LB.audio=(()=>{
     try{const r=c.decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
   }
   const decodeAll=()=>raw.forEach((d,n)=>decode(n));
-  /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop}
+  /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop,
+     loopStart, loopEnd (bornes de la boucle, s ; loopEnd négatif = compté depuis la fin du fichier ; absentes : le fichier entier)}
      renvoie {stop(when)} ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
   function play(n,o){
     o=o||{};
@@ -86,13 +87,15 @@ LB.audio=(()=>{
     if(ctx.state!=='running')ensure();
     try{
       const t=Math.max(o.when||0,ctx.currentTime),s=ctx.createBufferSource(),g=ctx.createGain();
-      s.buffer=b;s.loop=!!o.loop;if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
+      s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
       let end=false;
       return {stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
     }catch(e){return null}
   }
+  /* décode sans attendre de geste dans la page : page ouverte depuis un geste fait sur le même site (retour au hub depuis un chapitre) */
+  function prime(){if(ensure()){gest=true;decodeAll()}}
   function add(n,d){if(!d)return;raw.set(n,d);bufs.delete(n);decode(n)}
   try{const L=window.LB_SND;if(L)for(const n in L)raw.set(n,L[n])}catch(e){}
   /* le navigateur n'autorise le son qu'après un vrai geste : on crée / relance le contexte à chacun d'eux tant qu'il ne tourne pas, et on joue un son muet pour l'amorcer */
@@ -105,7 +108,7 @@ LB.audio=(()=>{
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
   window.addEventListener('blur',()=>{if(document.hidden)background(true)});window.addEventListener('focus',()=>{if(!document.hidden)background(false)});
   Object.assign(A,{
-    ensure,background,tone,noise,noiseBuf,play,add,
+    ensure,background,tone,noise,noiseBuf,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
