@@ -13,7 +13,7 @@
 |---|---|
 | `page/head.html` | `<title>`, metas, liens Google Fonts (retirés par `build_chapter.py`), `<style>` ouvrant |
 | `page/style.css` | Tout le CSS (entre `<style>` et `</style>`) |
-| `page/body.html` | `</style>`, balisage HTML (en-tête, barres, arène, scène SVG du menu dans `#menu`, commandes), `<script>` ouvrant ; la carte `#ov`, la pause, l'écran de démarrage et le reste du menu sont créés par `LB.card`, `LB.pause`, `LB.menu` (`shared/js/28-ui.js`) ; la boîte de cinématique `#cine` par `LB.cine` |
+| `page/body.html` | `</style>`, balisage HTML (en-tête, barres, arène, canvas `#mscene` du menu dans `#menu`, commandes), `<script>` ouvrant ; la carte `#ov`, la pause, l'écran de démarrage et le reste du menu sont créés par `LB.card`, `LB.pause`, `LB.menu` (`shared/js/28-ui.js`) ; la boîte de cinématique `#cine` par `LB.cine` |
 | `js/00-open.js` | Ouverture de l'IIFE (suivie, dans `parts.txt`, de `@shared` : le code commun `shared/`, objet `LB`) |
 | `js/00-core.js` | `LB.setup` (clés `lb-ch1-…`, anciennes `eb-…`), `_ = LB._`, constantes, `DIFFS`, `RUN`, `T`, `rageHp`, **`CHAPTER`** (table du cadre commun), carte et pause communes (`LB.card.mount`, `LB.pause.mount`), canvas, `el`, `LORE`, utilitaires, repères géométriques |
 | `js/04-audio-sfx.js` | `ensureAudio` (= `LB.audio.ensure`), `tone` et `noise` (encore utilisés par la cloche, les cinématiques et les sons sans correspondance), table `SFX` / `SFX_T` et `snd(nom,coef,options)` : bruitages par fichiers `sounds/*.mp3` (écart minimal par son, 4 départs max en 0,1 s) ; `thud`, `boom`, `whoosh`, `footfall`, `anvil`, `painCry`, `roar` jouent des fichiers ; `sBlock`, `sDodge`, `sHurt`, `sHit`, `sFall` (Veilleur et Veilleure : mêmes sons) ; décision `docs/decisions/2026-11-28-son-bruitages-c1.md` |
@@ -66,7 +66,7 @@ Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien dép
 ## Veilleur dessiné commun (session `engine/watcher`, 1er novembre)
 - `drawWizard`, `drawLantern`, `drawScepter` n'existent plus ici : `drawPlayer` (phase I), `drawHero2` (phase II), `drawHero3` (phase III), `drawBarrier` (`LB.drawBlock`), l'outro (`watcher` : `opt.flat` ; Veilleur de dos face au phare : `opt.ink`) et l'intro (`LB.drawWatcherSil`) appellent le module commun. Chaque phase garde sa chorégraphie (`heroPose`, `heroPose3`, `heroFin`, `heroFlee`, estoc, prise) et la passe en options : bâton planté (`staff`) en phase I, corps réduit (`body:{dy:44,s:.8}`) et sceptre (`sa`, `L:80`) en phase II, sceptre (`sa`, `L:76`) en phase III.
 - **Respiration** au repos seulement (pose `idle`) : phase I hors intro et hors prise, phase III en combat ; pas en phase II (chute, pans au vent inchangés).
-- Menu : la silhouette du Veilleur vient de `shared/svg/watcher-menu.svg` (ligne `@svg` de `page/body.html`).
+- Menu : fond dessiné par `js/61-menu-scene.js` (canvas `#mscene`, réglages dans `MS_T`) : décor et Veilleur du jeu, Colosse deviné devant la lune, calculés une fois au premier affichage ; brume et yeux animés seulement menu ouvert, figés en mouvement réduit. L'ancien SVG et la silhouette `shared/svg/watcher-menu.svg` ne servent plus ici (le Chapitre II l'utilise encore).
 - Preuve d'identité : `tests/visual-shots.js --no-breath` contre `main` : 126/126 identiques.
 
 ## Phase II au fond de la Fonderie, vraie fin partout (session `ch1/foundry-floor`, 1er novembre)

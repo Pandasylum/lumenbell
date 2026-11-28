@@ -117,3 +117,6 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
   .controls .mrow{order:2}.controls .mrow>*{flex:1}
   .ward{width:100%;min-width:0;height:auto;min-height:clamp(110px,17dvh,160px);font-size:clamp(28px,8vw,40px);letter-spacing:.1em}
 }
+/* scène du menu (canvas 960 x 540) : cadrée comme l'ancien SVG (bas centré, remplit l'écran) ; en portrait, décalée vers la tête du Colosse */
+canvas.mscene{object-fit:cover;object-position:50% 100%}
+@media (max-aspect-ratio:1/1){canvas.mscene{object-position:80% 100%}}
