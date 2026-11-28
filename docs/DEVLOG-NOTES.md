@@ -435,6 +435,12 @@
 
 - Ce que le joueur verra (moteur du son) : rien pour l'instant, le jeu sonne exactement pareil ; le moteur sait désormais jouer de vrais enregistrements, qui remplaceront peu à peu les sons synthétisés.
 
+- Ce que le joueur verra (Chapitre I, bruitages) : de vrais bruitages à la place des sons synthétisés, avec le souffle du Colosse distinct de la respiration du Veilleur au blocage, à l'esquive, au coup reçu et à la chute ; la cloche sourde à l'entrée de la phase III et le glas à la fin.
+- Ce que le joueur verra (onomatopées) : plus aucun mot de coup ou de cri à l'écran dans le Chapitre I ; seuls les titres de phase restent, et chaque coup se comprend par le son et la réaction.
+
+- Ce que le joueur verra (retours d'écoute, bruitages) : un cri du Colosse plus grave et plus puissant, des sorts qu'on entend partir puis frapper, des coups sur le Colosse qui sonnent comme de la pierre, et des bruitages plus discrets sous l'ambiance.
+- Ce que le joueur verra (phase II) : à la fin de la 2e rage, le creuset, le câble tranché, la lave et la chute sont enfin sonorisés.
+- Ce que le joueur verra (phase II, 1re rage) : la fin de rage a aussi ses sons : creuset qui cogne, câble tranché, fonte qui se verse sur le Colosse, creuset qui repart, croûte qui éclate.
 ## 2026-11-28 · hub : direction artistique (documentation)
 - Ce que le joueur verra : rien ne change encore dans le jeu ; la direction du hub est fixée (nuit neutre, six tours en ellipse, Chapitre I devant à gauche).
 - Ce que le joueur verra plus tard : un Veilleur de trois quarts tourné vers la tour choisie, et un son propre au hub (une cloche par tour, souffle à l'entrée).
