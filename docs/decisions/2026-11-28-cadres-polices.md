@@ -18,6 +18,10 @@ Branche `da/cadres-polices`. Référence validée (elle fait foi) : `docs/decisi
 4. **Titre de la page de jeu** (`h1`, « Ember Bridge » / « Silent Bells ») : le texte reste ; seul le titre du menu devient « Lumen|bell » + filet et cloche (aucun texte ne change).
 5. **Frise en paysage bas** : hauteur 44 px partout ; largeur réduite à 28 px seulement quand la colonne est étroite (≤ 820 px de large), faute de place pour 44 px.
 6. **Tests** : les contrôles de titre (`tests/title.js`, `cine.js`, `menu-title.js`, `fonts-offline.js`) lisent désormais « Lumen » / « bell », Alegreya et `#f1e8dc` ; ils tournent en CI (périmètre `shared`), pas en local.
+7. **Menu** : le titre avec filet et cloche est plus haut (+63 px) ; la remontée du titre passe de -9vh à -6vh pour qu'il ne sorte jamais de l'écran, et la ligne du mode d'emploi réserve 21 px (14 px). En paysage bas, la note de l'Épreuve passe sur deux colonnes pour garder les mentions à 14 px.
+8. **Titre dessiné** : la ligne du chapitre passe sous le filet et la cloche (ligne de base ≈ 236 au lieu de 160) ; elle reste au-dessus de la lanterne du Chapitre II.
+9. Le « bell » du hub prend aussi la teinte `#f1e8dc` (LB.BRAND.bell est commun) ; écart de 1 à 3 unités par canal, le reste du hub ne change pas.
+10. Correctif hors périmètre, nécessaire aux tests : `cam` manquait dans la liste de `80-cine-outro.js` (introduit par la PR de l'intro et de l'outro du Chapitre I).
 
 ## Fond de menu v2
 La v2 du fond de menu (`da/ch1-menu`) n'est pas dans `main` : la branche n'existe pas sur le dépôt distant et aucune PR ne la porte (seules `da/ch1-fin` et `da/clocher-decor` sont visibles). Non refaite ici.
