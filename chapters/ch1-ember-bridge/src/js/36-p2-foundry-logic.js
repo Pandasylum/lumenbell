@@ -95,7 +95,7 @@ function qLaunch(kind){
   if(nt>=2){L+=.55;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  snd('frappe');
+  sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
 /* Cri du Colosse (Difficile, phase II) : un éboulement de 6 rochers à rythme aléatoire. */
@@ -113,7 +113,7 @@ function qResolve(h){
   const p=Q.pl,a=Q.atk;
   /* Difficile : les rochers (cris et attaque) laissent une marge de plus pour esquiver, car leur rythme est irrégulier */
   const ok=LB.hero.stops(p,{graceAdd:DIFF.hard&&(h.k==='fall'||h.k==='rock')?DG.wide:0});
-  h.ok=ok;
+  h.ok=ok;sSpell(h.k);
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
@@ -158,7 +158,7 @@ function qCounter(k){
   /* rg : numéro de la rage que cette riposte termine (0 = riposte ordinaire) ; le dernier assaut (qFinal) garde la sienne */
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
   Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;
-  snd('riposte');
+  snd(k==='beam'?'orbe':'riposte');
   say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));
 }
 function qFinal(){
@@ -167,15 +167,17 @@ function qFinal(){
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
-  Q.bhp=Math.max(0,Q.bhp-1);Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sHit();
+  Q.bhp=Math.max(0,Q.bhp-1);Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
   const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
+  if(k==='beam')sOrbHit();
   qFlameBurst(tg[0],tg[1],k==='beam'?1.3:1);
   if(k==='beam'){Q.exps.push({x:tg[0],y:tg[1],t:0,s:.8});qRing(tg[0],tg[1]);qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffd966'])}
   say(_('Riposte landed.','Riposte réussie.'));
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
+  if(c.rg===2)ripSound(c);
   if(c.k==='final'){qFinalStep(c);return}
   const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
@@ -187,13 +189,13 @@ function qCnStep(dt){
 }
 function qFinalStep(c){
   const chest=[Q.bx-20,Q.by-4];
-  if(!c.a&&c.t>=.15){c.a=true;tone(500,.9,'sine',.05,600)}
+  if(!c.a&&c.t>=.15){c.a=true;snd('orbe')}
   if(c.t<1.1&&Math.random()<.7){
     const a=rand(0,6.283),r=rand(70,130);
     Q.sparks.push({x:Q.hx+Math.cos(a)*r,y:Q.hy+Math.sin(a)*r,vx:-Math.cos(a)*r*3.5,vy:-Math.sin(a)*r*3.5,g:0,life:.3,max:.3,col:Math.random()<.5?'#ffffff':'#fff0b0',sz:3});
   }
   if(!c.b&&c.t>=1.55){
-    c.b=true;Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sHit();
+    c.b=true;Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sRock();sOrbHit();
     qBurst(chest[0],chest[1],44,['#ffffff','#fff2b8','#bfeaff']);
     qFlameBurst(chest[0],chest[1],1.5);
     say(_(`The lantern's beam pierces the Colossus's chest.`,`Le rayon de la lanterne transperce le torse du Colosse.`));

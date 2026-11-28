@@ -146,7 +146,7 @@ function rLaunch(kind,opts){
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,h:!!d.h,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  snd('frappe');
+  sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -156,7 +156,7 @@ function rMelt(x){
 function rResolve(h){
   const p=R.pl,a=R.atk;
   const ok=LB.hero.stops(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
-  h.ok=ok;
+  h.ok=ok;if(h.k!=='bomb')sSpell(h.k);
   const gx=heroFlip()?PX-116:GUARD[0];
   const bi=h.k==='bomb'?a.hits.filter(x=>x.k==='bomb').indexOf(h):0;
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:h.k==='bomb'?bombPos(bi)[0]:gx;
@@ -201,7 +201,7 @@ function apercuFin(){
 function rDamage(k,c){
   if(k==='bolt'){
     const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 56-p3-belfry-render.js) */
-    R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();
+    R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();sOrbHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
     tone(90,.6,'sawtooth',.14,-40);tone(1200,.3,'sine',.07,-600);
@@ -227,8 +227,7 @@ function rDamage(k,c){
   const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : sur le marteau */
   if(k!=='bell'){qBurst(tg[0],tg[1],32,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);R.flash=.6;qRing(tg[0],tg[1])}else R.flash=Math.max(R.flash,.2);
   if(k==='bell'){ringBell(.55);tone(70,.9,'sine',.12,-20)}
-  else if(k==='bat'){tone(1700,.3,'triangle',.07,-1000);tone(2400,.2,'sine',.05,-1200);noise(.18,.12,6000,1500)}
-  else{tone(220,.5,'sawtooth',.09,700);noise(.25,.14,900,4000)}
+  else stoneHit();   /* contre du marteau (modèle) et de la chauve-souris : même recette de pierre */
   if(k!=='bell')qFlameBurst(tg[0],tg[1],1.2);
   if(R.bhp<=0){
     R.boss.s='dead';R.boss.t=0;R.mode='won';R.endIn=3.2;R.cn=null;
@@ -245,7 +244,7 @@ function rCnStep(dt){
     if(!c.d2&&c.t>=sp.ring){c.d2=true;ringBell(.55);R.flash=.2}
   }
   if(c.k==='plant'&&!c.pl&&c.t>=.3){c.pl=true;tone(160,.4,'sine',.1,-60);R.flash=.2}
-  if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;tone(220,.8,'sawtooth',.05,900);R.flash=.2;const L=lant3();qRing(L[0],L[1])}
+  if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;snd('orbe',1,{rate:.85});R.flash=.2;const L=lant3();qRing(L[0],L[1])}
   if(c.k==='bolt'&&!c.rb&&c.t>=sp.ring){c.rb=true;ringBell(.32)}
   if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;tone(55,.9,'sawtooth',.08,-15)}
   if(!c.hit&&c.t>=sp.hit){c.hit=true;rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}

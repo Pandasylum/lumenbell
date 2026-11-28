@@ -437,3 +437,6 @@
 
 - Ce que le joueur verra (Chapitre I, bruitages) : de vrais bruitages à la place des sons synthétisés, avec le souffle du Colosse distinct de la respiration du Veilleur au blocage, à l'esquive, au coup reçu et à la chute ; la cloche sourde à l'entrée de la phase III et le glas à la fin.
 - Ce que le joueur verra (onomatopées) : plus aucun mot de coup ou de cri à l'écran dans le Chapitre I ; seuls les titres de phase restent, et chaque coup se comprend par le son et la réaction.
+
+- Ce que le joueur verra (retours d'écoute, bruitages) : un cri du Colosse plus grave et plus puissant, des sorts qu'on entend partir puis frapper, des coups sur le Colosse qui sonnent comme de la pierre, et des bruitages plus discrets sous l'ambiance.
+- Ce que le joueur verra (phase II) : à la fin de la 2e rage, le creuset, le câble tranché, la lave et la chute sont enfin sonorisés.

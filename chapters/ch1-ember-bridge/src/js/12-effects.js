@@ -29,7 +29,7 @@ function cryVoice(c){
   if(c.r)noise(c.d*.7,c.v*c.r,2600,700);
 }
 /* Cri du Colosse touché : le fichier cri-touche, sans texte. */
-function hurtCry(){snd('cri-touche')}
+function hurtCry(){cry('cri-touche')}
 /* Cri de la foudre : deux voix superposées (un beuglement grave et un hurlement déchiré), très long, bien plus fort que les autres. */
 const MEGA={
   a:{f:70,s0:1.8,up:2.3,pk:.3,dn:.35,d:2.2,v:.24,fa:900,fb:1500,fc:200,q:1.4,vr:8,vd:35,r:.5},

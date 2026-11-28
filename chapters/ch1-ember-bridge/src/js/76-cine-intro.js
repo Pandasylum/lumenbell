@@ -90,6 +90,6 @@ const CINE=(()=>{
   }
   const DRAW=[sMnt,sVal,sBridge,sWake,sFace];
   /* sons du carton : la braise qui s'ouvre (carton 4), le tintement de la lanterne (carton 3) */
-  const CUE={2:[[.3,()=>{tone(660,.9,'sine',.04,200);tone(990,1.1,'sine',.025,0)}]],3:[[.45,()=>{boom(1.2,.12);roar()}]]};
+  const CUE={2:[[.3,()=>{toneA(660,.9,'sine',.04,200);toneA(990,1.1,'sine',.025,0)}]],3:[[.45,()=>{boom(1.2,.12);roar()}]]};
   return LB.cine.create({key:'intro',scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i],cue:CUE[i]},s))});
 })();

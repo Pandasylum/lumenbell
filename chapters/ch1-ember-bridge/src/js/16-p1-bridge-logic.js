@@ -35,7 +35,7 @@ function resolveStrike(){
 }
 function headHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-DMG_BLOCK);G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sHit();ring(HEAD[0],HEAD[1]);
+  G.bhp=Math.max(0,G.bhp-DMG_BLOCK);G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();ring(HEAD[0],HEAD[1]);
   burst(HEAD[0],HEAD[1],22,['#ffffff','#ffc15a','#ff7a2b']);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='stagger';b.t=0;b.stagT=0}
@@ -119,7 +119,7 @@ function orbHit(){
   G.bhp=Math.max(0,G.bhp-DMG_ORB);G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   ring(ORB_T[0],ORB_T[1]);
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
-  sHit();cry1(true);
+  sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
@@ -136,6 +136,7 @@ function chainTell(){snd('feu-annonce');G.flash=Math.max(G.flash,.2)}
 function resolveFlame(){
   const b=G.boss,p=G.pl;
   const warded=LB.hero.stops(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
+  sSpell('breath');
   if(warded&&b.dbf&&!b.second){ /* premier souffle bloqué : le second arrive 0,3 s plus tard */
     b.second=true;b.s='fl_in';b.t=0;b.fli=.3;
     blockSuccess(BAR[0],BAR[1]);chainTell();
@@ -162,7 +163,7 @@ function legHit(){
   const b=G.boss;
   G.bhp=Math.max(0,G.bhp-DMG_STAB);G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;G.wound=1.6;
   burst(BX-62,DECK-58,26,['#ffc15a','#ff7a2b','#ffffff']);
-  sHit();cry1(false);
+  sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:BX-62+rand(-14,14),y:DECK-58,vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1;say(_(`The lantern flares: the Colossus's leg goes dark.`,`La lanterne éclate : la jambe du Colosse noircit.`))}
@@ -203,7 +204,7 @@ function fyDone(){
 }
 function resolveJet(){
   const F=G.fy;
-  const warded=blocked();
+  const warded=blocked();sSpell('fire');
   F.ok[F.i]=warded;
   G.jf={o:JET_O[F.i%4],t:.22};
   if(warded){blockSuccess(BAR[0],BAR[1])}
@@ -212,7 +213,7 @@ function resolveJet(){
 }
 function resolveFuryBreath(){
   const p=G.pl,F=G.fy;
-  const warded=LB.hero.stops(p,{win:T.flwin+.03,grace:0});
+  const warded=LB.hero.stops(p,{win:T.flwin+.03,grace:0});sSpell('breath');
   F.ok[F.i]=warded;
   if(warded){blockSuccess(BAR[0],BAR[1]);}
   else{F.miss++;burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);hurtPlayer()}
@@ -246,7 +247,7 @@ function ringHit(){
   const b=G.boss;
   G.bhp=Math.max(0,G.bhp-1);G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
-  sHit();cry1(true);
+  sRock();sOrbHit();cry1(true);
   b.s='hurt';b.t=0;b.hurtT=1.25;b.fury=0;
   say(_("The lantern's halo strikes the Colossus.",'Le halo de la lanterne frappe le Colosse.'));
 }
@@ -341,7 +342,7 @@ function step(dt){
   if(p.s==='dash')G.sparks.push({x:p.x,y:DECK-3,vx:rand(-60,-10),vy:-rand(10,60),g:200,life:.4,max:.4,col:'#9a8a9e',sz:rand(2,4)});
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
-    tone(120,.4,'sine',.12,-60);tone(800,.5,'sine',.05,400);
+    snd('orbe',1,{rate:.8});
   }
   if(G.ringFx){G.ringFx.t+=dt;if(G.ringFx.t>1.3)G.ringFx=null} /* durée d'affichage seulement : le contre spectaculaire dure 1,3 s */
   if(G.jf){G.jf.t-=dt;if(G.jf.t<=0)G.jf=null}

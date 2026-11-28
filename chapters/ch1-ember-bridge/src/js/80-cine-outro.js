@@ -56,7 +56,7 @@ const OUTRO=(()=>{
     sky(t,'#04061a','#1c2650',330);poly([[0,330],[90,250],[170,300],[260,210],[360,290],[470,230],[560,300],[690,200],[800,290],[900,240],[960,280],[960,540],[0,540]],'#1a2148');poly([[0,420],[150,370],[300,410],[480,360],[640,400],[800,370],[960,410],[960,540],[0,540]],'#121835');
     const T=[[260,212,14],[690,202,12],[470,232,10],[900,242,9],[90,252,9],[360,292,8]];
     T.forEach((q,i)=>{const at=.5+i*.75,lit=clamp01((s-at)/.4);tower(q[0],q[1],q[2],lit);
-      if(s>=at&&!st['tw'+i]){st['tw'+i]=1;tone([392,440,330,494,294,523][i],1.6,'sine',.05,0)}
+      if(s>=at&&!st['tw'+i]){st['tw'+i]=1;toneA([392,440,330,494,294,523][i],1.6,'sine',.05,0)}
       if(s>at&&s<at+2){const u=(s-at)/2;cx.strokeStyle='rgba(255,230,170,'+(1-u)+')';cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1]+10,10+70*u,0,6.283);cx.stroke()}})}
   function sSea(p,t,s,st){
     const HZ=318;sky(t,'#03050f','#1c2a4a',HZ);cx.fillStyle='#eef2ff';cx.beginPath();cx.arc(200,90,16,0,6.283);cx.fill();
@@ -68,7 +68,7 @@ const OUTRO=(()=>{
     /* au premier plan, depuis le Clocher, le Veilleur de dos regarde le phare */
     cx.fillStyle='#232a4a';cx.fillRect(0,470,960,70);for(let x=0;x<960;x+=110){cx.fillRect(x+14,446,58,26)}cx.fillStyle='rgba(10,14,34,.45)';for(let x=0;x<960;x+=60)cx.fillRect(x,500,2,40);cx.fillRect(0,500,960,2);cx.fillStyle='rgba(235,243,255,.55)';for(let x=0;x<960;x+=110){cx.fillRect(x+14,444,58,3)}cx.fillRect(0,468,960,3);
     LB.drawWatcher(cx,250,468,'idle',t,{ink:'#070a18',dx:0,dy:0,lamp:.9+.1*Math.sin(t*3)});
-    if(!st.muted&&s>3.2){st.muted=1;tone(147,2.4,'sine',.05,-20)}}
+    if(!st.muted&&s>3.2){st.muted=1;toneA(147,2.4,'sine',.05,-20)}}
   function sDawn(p,t,s){
     const HZ=300,g=cx.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#1a2246');g.addColorStop(1,'#d9a07a');cx.fillStyle=g;cx.fillRect(0,0,960,HZ);
     cx.fillStyle='rgba(255,220,170,.6)';cx.beginPath();cx.arc(780,HZ,40+6*p,Math.PI,0);cx.fill();
@@ -83,7 +83,7 @@ const OUTRO=(()=>{
     LB.nextCard(cx,s,{n:2,name:'Silent Bells',col:LB.CH_COL[2]})}
   const DRAW=[sStatue,sValley,sTowers,sSea,sDawn,sTitle];
   /* premier carton : la cloche qui s'est tue */
-  const ENTER={0:()=>{tone(196,3,'sine',.07,0);tone(392,2.2,'sine',.03,0)}};
+  const ENTER={0:()=>{toneA(196,3,'sine',.07,0);toneA(392,2.2,'sine',.03,0)}};
   return LB.cine.create({key:'outro',scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i],enter:ENTER[i]},s))});
 })();
 

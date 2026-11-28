@@ -26,3 +26,24 @@ Cloche en jeu en phase III (`ringBell` : onde de la cloche, foudre, contre) ; cr
 3. `resolveSword` : la table dit `epee` et `frappe` (anvil) ; seul `epee` joue à l'impact, `frappe` reste aux autres départs de frappe.
 4. `rDamage` (P3) est rangé dans « encaisser + veilleur-touche » par la table, mais c'est un dégât au Colosse : joué en `toucher`, comme `rCnStep`.
 5. `pas` et `impact` très discrets (0,22 et 0,4), à régler à l'oreille.
+
+## Retours d'écoute (même branche, même PR passée en brouillon)
+
+1. **Cri du Colosse** : trois couches (`CRY` : fichier à 0,92 de vitesse, doublure à 0,74 décalée de 15 ms, choc `impact` à 0,7) et volume de base relevé ; `cry()` sert `hurtCry`, `roar` et `painCry`.
+2. **Sorts** : lancement selon l'attaque (`SPELL_L` : `feu-annonce`, `feu-preparation`) et impact selon le coup (`SPELL_I` : `feu-jet`, `grand-elan`) à la résolution des souffles, jets, flammes, geysers, déflagrations, glace et vagues ; sorts du Veilleur : `orbe` au lancement (orbe, bague, rayon, foudre) et `orbe` plus aigu à l'impact (`sOrbHit`).
+3. **Volume** : un seul réglage, `SFX_MASTER` = 0,7 (−30 %), appliqué à `snd`, `tone` et `noise`. Cris, sorts et orbe ont un volume de base relevé pour rester présents. La musique et l'ambiance des cinématiques (`toneA`) n'en dépendent pas.
+4. **Pierre** : tout coup sur le Colosse (phases I, II, III, coup ultime) joue `toucher` + la recette du contre du marteau P3 (`stoneHit`, reprise telle quelle et laissée intacte pour le marteau) ; la chauve-souris de P3 (tons métalliques) prend la même recette. Reste du métal : le coup du creuset (voulu) et la cloche.
+5. **Phase II, fin de la 2e rage** : `RIP2_SND` sonorise sept temps forts (arrivée du creuset, coup, charge du rayon, câble tranché, creuset sur la tête et lave, bascule, plongeon dans la lave), calés sur `DG.rip` et la maquette (c.t = temps de la maquette − 1,05 s). La 1re rage reste muette (non demandée).
+6. **Calages** : silence ou montée en début de fichier mesurés ; rognés sans réencodage (`ffmpeg -c copy`) : `cri-chute` −0,10 s, `cri-entree` −0,08, `cri-rage` −0,05, `feu-annonce` −0,24, `feu-preparation` −0,16, `orbe` −0,13, `grand-elan` −0,10. Les autres départent à moins de 50 ms ; `coup-sourd` (0,3 s), `toucher` et `cri-touche` montent dès l'attaque.
+
+## Sons à fournir pour mieux rendre
+
+- `cri-colosse` : rugissement très grave (30–120 Hz), attaque sèche, 1,5 s, pour remplacer les couches.
+- `pierre-coup` : coup sur pierre massive, craquement net et grondement, 0,5 s, pour remplacer `toucher` + synthèse.
+- `creuset-cogne` : grand creuset de fonte qui heurte, métal sourd, 0,8 s ; `cable-tranche` : câble qui claque, 0,4 s ; `lave-versee` : fonte qui se déverse et éclabousse, 1,5 s ; `creuset-chute` : chute puis plongeon dans la lave, 2 s.
+- `sort-impact-feu` et `sort-impact-lumiere` : impact net d'un sort de feu (0,8 s) et d'un sort de lumière (0,8 s).
+
+## À valider
+
+- Le réglage −30 % touche aussi les sons encore synthétisés du jeu (cloche en jeu, foudre) ; les cinématiques gardent leur niveau.
+- Rage 1 de la phase II : même sonorisation à ajouter ?
