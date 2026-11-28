@@ -434,3 +434,7 @@
 - Ce que le joueur verra (Chapitre II, phase I) : un grand miroir fêlé en ogive derrière la Voix, une brume qui glisse dans les arches, un sol inondé qui reflète la salle.
 
 - Ce que le joueur verra (moteur du son) : rien pour l'instant, le jeu sonne exactement pareil ; le moteur sait désormais jouer de vrais enregistrements, qui remplaceront peu à peu les sons synthétisés.
+
+## 2026-11-28 · hub : direction artistique (documentation)
+- Ce que le joueur verra : rien ne change encore dans le jeu ; la direction du hub est fixée (nuit neutre, six tours en ellipse, Chapitre I devant à gauche).
+- Ce que le joueur verra plus tard : un Veilleur de trois quarts tourné vers la tour choisie, et un son propre au hub (une cloche par tour, souffle à l'entrée).
