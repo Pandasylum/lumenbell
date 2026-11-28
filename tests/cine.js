@@ -11,7 +11,7 @@
 // 4. garde du carton « a suivre » : LB.nextCard seule implementation (aucune chaine « LUMENBELL · CHAPTER/CHAPITRE » dessinee ailleurs que dans shared/js/24-cine.js,
 //    un seul appel par chapitre) ; dernier carton des Chapitres I et II rendu au meme instant : meme geometrie, LUMEN = CH_COL[n], BELL creme, legende au meme format.
 // 5. garde de couleur du mot « LUMENBELL » (LB.BRAND) : titre d'intro, carton « a suivre » et menu des deux chapitres = meme paire (LUMEN = couleur du chapitre, BELL = creme) ;
-//    hub (site/index.html) : LUMEN = LB.BRAND.lantern (jaune lanterne #ffe066), BELL = creme ;
+//    hub (site/index.html) : Lumen = LB.BRAND.lantern (jaune lanterne, --acc pose par le JS), bell = creme, sans capitales forcees ;
 //    le creme et le coloriage de LUMEN/BELL ne sont ecrits que dans shared/js/24-cine.js, le jaune lanterne que dans la table du Veilleur (LB.WATCHER_T.lantern.idle) ; le coloriage de LUMEN/BELL ne sont ecrits que dans shared/js/24-cine.js (+ la regle CSS du menu qui lit LB.BRAND, les variables du hub posees depuis LB.BRAND).
 // 6. garde de l'interface commune (shared/js/28-ui.js) : lien « Chapitres » vers le hub (seulement depuis le hub, ?from=hub : texte « Chapitres », icone des sept points, meme rendu) et carte de defaite
 //    (LB.card : « Reessayer » puis « Menu » a droite, offre d'aide dessous, stats / desc / how vides masques) identiques dans les deux chapitres ; ouvert seul : pas de lien ; echoue si un chapitre
@@ -186,7 +186,7 @@ const CARD={};
   {const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('hub marque: pageerror: '+e.message));
    await pg.goto('file://'+path.join(ROOT,'site/index.html'));await pg.waitForTimeout(200);
    const H=await pg.evaluate(()=>{const h=document.getElementById('brand'),sp=h.querySelector('span'),it=h.querySelector('i'),cs=getComputedStyle;return[h.textContent,cs(h).textTransform,cs(sp).color,cs(it).color]});
-   check(H[0]==='Lumenbell'&&H[1]==='uppercase'&&hex(H[2])==='#ffe066'&&hex(H[3])===cream,'hub marque : '+JSON.stringify(H)+' attendu LUMEN #ffe066 / BELL '+cream);
+   check(H[0]==='Lumenbell'&&H[1]==='none'&&hex(H[2])==='#ffe066'&&hex(H[3])===cream,'hub marque : '+JSON.stringify(H)+' attendu LUMEN #ffe066 / BELL '+cream);
    console.log('hub marque'.padEnd(12),'titre',H[1],hex(H[2]),hex(H[3]));await ctx.close()}}
  // 6b. lien « Chapitres » du menu (depuis le hub seulement) et carte de defaite : meme rendu dans les deux chapitres
  {const hex=c=>{const m=/^rgba?\((\d+), (\d+), (\d+)/.exec(c);return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):String(c).toLowerCase()},SIG={};

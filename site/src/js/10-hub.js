@@ -318,7 +318,8 @@ function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
   const c=$('core').style,z=Math.round(Math.max(12,HUB_T.coreZ*geo.cen.u))+'px';c.left=geo.cen.x+'px';c.top=geo.cen.y+'px';c.width=c.height=z;   // zone du centre : son halo, que la carte évite
   if(card)placeCard()}
 function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setProperty('--'+k,v);
-  set('lantern',LB.BRAND.lantern);set('lanternRgb',rgbOf(LB.BRAND.lantern));set('bell',LB.BRAND.bell);
+  set('lantern',LB.BRAND.lantern);set('acc',LB.BRAND.lantern);   // --acc du hub = jaune lanterne (une seule source)
+  set('lanternRgb',rgbOf(LB.BRAND.lantern));set('bell',LB.BRAND.bell);
   set('pad',T.pad+'px');set('touch',T.touch+'px');
   set('nameFs',T.card.fs);set('tipS',T.card.tip+'px');set('cardEdge',T.card.edge+'px');set('verR',T.ver.right+'px');
   set('setW',T.set.w);set('gearS',T.set.gear+'px');set('warn',T.set.warn);set('warnRgb',rgbOf(T.set.warn))}
