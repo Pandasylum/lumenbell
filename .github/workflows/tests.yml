@@ -112,7 +112,7 @@ jobs:
       - name: Chapitre I - test de fumee (3 phases x 3 difficultes) et polices hors ligne
         working-directory: tests
         run: |
-          node smoke.js
+          node smoke.js ch1
           node fonts-offline.js
       # site/index.html : le hub ; site/ch1, site/ch2 : les chapitres ouverts depuis le hub (lien Retour) ; site/ch1/sounds/ : les sons du Chapitre I (un .js par groupe, à déposer avec la page)
       - name: Apercu du jeu (hub et Chapitres I et II)
@@ -231,7 +231,7 @@ jobs:
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch2-texts.js
-          t node ch2-smoke.js
+          t node smoke.js ch2
           t node trial.js ch2
       - name: Cles (keys.js, une seule fois, périmètre ch2 sans shared)
         if: ${{ !contains(needs.changes.outputs.scopes, 'shared') }}

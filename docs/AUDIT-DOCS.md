@@ -51,9 +51,9 @@ Hors `archives/`, `docs/decisions/` et journaux datés (`docs/DEVLOG-NOTES.md`, 
 | `docs/GLOSSAIRE.md` | 15, 20, 76, 178 | renvois `CLAUDE.md:18` (braise, règle 13), `:12` (deux langues, règle 7), `:6` (GLOSSAIRE, règle 1) : toujours exacts | aucun écart |
 | `README.md` | 31 | `docs/GLOSSAIRE.md` : exact | aucun écart |
 | tous | — | aucun « règle N » de `CLAUDE.md` cité ailleurs dans les documents vivants (seul renvoi : « Difficulté et chapitres », `DECISIONS.md:133`) | aucun écart |
-| `CLAUDE.md` | 18-19 | règles 18 et 19 : `build_chapter.py`, `build_site.py`, `ch2-smoke`, `ch2-bot`, `visual-shots`, `trial-*`, `boss-diff-static.js` existent | aucun écart |
+| `CLAUDE.md` | 18-19 | règles 18 et 19 : `build_chapter.py`, `build_site.py`, `smoke.js ch2`, `ch2-bot`, `visual-shots`, `trial-*`, `boss-diff-static.js` existent | aucun écart |
 | `CLAUDE.md` | 15 | périmètres `shared ch2 hub` = défaut de `workflow_dispatch` dans `.github/workflows/tests.yml` | aucun écart |
-| `README.md`, `NOTES.md` | — | `build_chapter.py`, `build_site.py`, `build_test.py`, `extract_texts.py`, `node smoke.js`, `npm ci` (scripts `smoke`, `bot`, `fonts` de `tests/package.json`) : tous valides | aucun écart |
+| `README.md`, `NOTES.md` | — | `build_chapter.py`, `build_site.py`, `build_test.py`, `extract_texts.py`, `node smoke.js [ch1|ch2|all]`, `npm ci` (scripts `smoke`, `bot`, `fonts` de `tests/package.json`) : tous valides | aucun écart |
 | `NOTES.md` | 19, 26, 28 | décrivent la CI comme « cible » alors que `tests.yml` la met déjà en œuvre | corrigé (6 nov. : lignes 26, 28 et 30 alignées sur `tests.yml` ; règle 19 de `CLAUDE.md` réécrite, décision de Kevin du 6 nov.) |
 | `CLAUDE.md` | 18 vs 30 | `d.sp` / `RHY` / `64-prologue.js` cités ; non vérifié dans le code (hors périmètre) | à laisser |
 

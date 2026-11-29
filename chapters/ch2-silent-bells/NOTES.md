@@ -51,7 +51,7 @@ Table des clés et des anciennes clés lues : `shared/NOTES.md:Clés`. Ce chapit
 
 ## Tests
 Descriptions : en-tête de chaque fichier et `NOTES.md:Outillage` (lancement local : `PW_CHROMIUM`, `NOTES.md:Pièges`).
-- Fichiers : `tests/ch2-texts.js`, `keys.js` (les deux chapitres), `ch2-smoke.js`, `trial.js ch2` (PV par difficulté, +1 PV entre phases), `input.js ch2`, `title.js` (lancé par la CI sans argument : les deux chapitres), `cine.js` (passage et drapeau, les deux chapitres), `ch2-retouches3.js`, `announce.js` (les deux chapitres), `ch2-bot.js` ; outil commun `ch2-lib.js` (copie de test à crochets `build/out/ch2-test.html`, non suivie ; le `dist` publié n'a aucun crochet).
+- Fichiers : `tests/ch2-texts.js`, `keys.js` (les deux chapitres), `smoke.js ch2` (`smoke.js` sans argument : les deux chapitres), `trial.js ch2` (PV par difficulté, +1 PV entre phases), `input.js ch2`, `title.js` (lancé par la CI sans argument : les deux chapitres), `cine.js` (passage et drapeau, les deux chapitres), `ch2-retouches3.js`, `announce.js` (les deux chapitres), `ch2-bot.js` ; outil commun `ch2-lib.js` (copie de test à crochets `build/out/ch2-test.html`, non suivie ; le `dist` publié n'a aucun crochet).
 - Numéros de phase : interne `S.phase` 2 = Phase I (la Voix Creuse), 1 = Phase II (l'Ancien de Rouille), 3 = Phase III (le Phare Noyé) ; `ORDER=[2,1,3]`. Le test lit `document.body.dataset.ph` (interne) et `#hdEye` (affiché).
 
 ## Pièges
@@ -177,7 +177,7 @@ Avant l'étape B (main : 6 / 5 PV, fenêtres 0,2 / 0,155 s, contre-attaque à fr
 - **Cadre retiré des scènes** : creux au noir entre les plans, fondus de début et de fin, légendes dessinées, grand titre « Chapitre III. À suivre. » dessiné sur la forêt (devenu la légende teintée du carton 5). Les plans eux-mêmes (`PRO_SHOTS`, `EPI_SHOTS`, Phare, village, vallée, forêt, Veilleur, particules, sons) sont inchangés ; le carton 5 de l'épilogue reprend le plan de la forêt.
 - `cineScene(fn, vignette)` (`72-flow.js`) dessine un plan dans le canvas du module (`ctx` échangé le temps du dessin)  ; le temps du jeu `gt` (particules) avance avec la boucle du jeu comme avant, et ne suit le temps du module (`onTick`) que si la boucle est arrêtée (menu ouvert, rejeu).
 - Copie de test (`tests/ch2-lib.js`) : `LB.cine.manual = true`, `step(dt, dessiner)` fait aussi avancer `LB.cine` ; `__t.PRO`, `__t.EPI`.
-- `tests/ch2-smoke.js` : passe le prologue par Échap avant de cliquer la frise (le prologue couvre maintenant l'en-tête).
+- `tests/smoke.js ch2` : passe le prologue par Échap avant de cliquer la frise (le prologue couvre maintenant l'en-tête).
 
 ## Carte « à suivre » (session `ch2/cinematics`, 1er novembre)
 - Le carton 5 de l'épilogue dessine « LUMENBELL · CHAPITRE III » / « HOLLOW ROOTS » par `LB.nextCard` (`76-epilogue.js`, forêt, depuis `EPI_TITLE`), vert mousse `CH_COL[3]` ; `CH_COL` est maintenant `LB.CH_COL` (`shared/js/24-cine.js`). Légende inchangée. Cinématiques de phase (trappe, descente, fin de phase II, transformation, fin de phase III) : pas passées par `LB.cine`, à faire plus tard.
@@ -198,5 +198,5 @@ Avant l'étape B (main : 6 / 5 PV, fenêtres 0,2 / 0,155 s, contre-attaque à fr
 ## Sorts de l'Ancien de Rouille (5 novembre, `ch2/ancien-sorts`)
 - Refonte de `P1` : harpon (`hpOut` + `plank` ×2), balayage 2 / 3 / 4 coups (en Difficile le 4e est une `wave` d'ancre), vague + poutre, rage 1 nuage de rouille (`S.rust` jusqu'au KO) + balayage, rage 2 double vague + harpon, rage finale Glas (`toll` à `gid`, décor `rafter` / `dchain`), Finish (`finishStart`, contre `finish`). Durées provisoires dans `SP`. `slam`, `chain`, `toll` hors de la rotation (noms gardés).
 - Contres : `counterKing(k)` (un par sort : `S.cnt.spell` = dernier sort de la série), Veilleur en pose `cast` sans ruée. Glas : `S.glasN` (total contré, pas une série), `S.echoes` (échos renvoyés) ; pas de riposte à dégâts en rage finale, seul le Finish termine.
-- Décision et points à valider : `docs/decisions/2026-11-05-ch2-ancien-sorts.md`. Tests : `ch2-smoke`, `input ch2` (joueur parfait Normal et Difficile : 0 coup).
+- Décision et points à valider : `docs/decisions/2026-11-05-ch2-ancien-sorts.md`. Tests : `smoke ch2`, `input ch2` (joueur parfait Normal et Difficile : 0 coup).
 - Balayage en combo : `SP.sweep.d` (écarts entre impacts par difficulté), animation `comboPose` (poses `SWP`, 64-prologue.js, branchée en tête de `anim1raw`).

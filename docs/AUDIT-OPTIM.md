@@ -70,7 +70,7 @@ Base : `docs/AUDIT-NETTOYAGE.md` §2 (déjà fait, non répété). Ajouts mesur�
 | Boucle de jeu : `ch1/84-loop.js`, `ch2/96-loop.js` | Deux boucles `requestAnimationFrame` avec le même contrat (`dt` plafonné à 0,05, pause, menu). Pas de boucle commune ; seule `LB.cine` (`shared/24-cine.js`) en a une propre | moyen | moyen | `LB.loop.start({update,draw,paused,menuOpen})` avec plafond `dt` et mesure de cadence ; le Ch. I et le Ch. II l'adopteraient plus tard. À faire pour le C3 seul, sans réécrire I et II |
 | Qualité adaptative | Uniquement au Ch. I (`SBQ`, `perfWatch` dans `00-core.js`), liée à `shadowBlur` global par surcharge de `ctx` | fort (C3) | moyen | Sortir `perfWatch` et la surcharge dans `shared/` (`LB.quality`) pour que le C3 l'ait d'office |
 | Fond mis en cache | Le Ch. I a ses canvas `bgFar`/`bgBridge`/`vig` ; le Ch. II recalcule tout | moyen | faible | Helper `LB.cacheLayer(w,h,draw)` (dpr compris) à utiliser dans le C3 |
-| Test de fumée | `tests/ch2-smoke.js` coche `d.sp` pour `RHY` (règle de CLAUDE.md) ; les tests par chapitre sont copiés (`tests/ch2-*.js`) | faible | faible | Un `tests/chapter-smoke.js <id>` à paramètres, après stabilisation de la structure |
+| Test de fumée | `tests/smoke.js ch2` (ex-`ch2-smoke.js`) coche `d.sp` pour `RHY` (règle de CLAUDE.md) ; les tests par chapitre sont copiés (`tests/ch2-*.js`) | faible | faible | Un `tests/chapter-smoke.js <id>` à paramètres, après stabilisation de la structure |
 
 ## Classement en lots
 

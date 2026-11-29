@@ -2,7 +2,7 @@
   "name": "lumenbell-tests",
   "private": true,
   "scripts": {
-    "smoke": "node smoke.js",
+    "smoke": "node smoke.js ch1",
     "fonts": "node fonts-offline.js"
   },
   "dependencies": {
