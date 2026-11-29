@@ -1,4 +1,4 @@
-# Glossaire Lumenbell
+# Glossaire LumenBell
 
 Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 octobre 2026 (branche `docs/glossaire`) ; mis à jour le 31 octobre 2026 par la session `engine/hero-states` (gestes, appui refusé, barre de récupération, À trancher n° 3, 4 et 6).
 
@@ -24,7 +24,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Nom EN du Phare Noyé : toujours *the Drowned Lighthouse*, jamais « Beacon » (mot jugé peu joli) ; « beacon » reste réservé au fanal du Clocher (Chapitre I) | `CHANGEMENTS.md:70` |
 | Une lanterne s'éteint, elle n'est jamais « brisée » | `docs/LORE.md:118` |
 | « LumenBell » : nom du jeu et de la série | `BIBLE.md:8` ; `docs/CH2-SPEC.md:8` |
-| Titre affiché du menu : « LUMENBELL » (majuscules) ; partout ailleurs « LumenBell » | `docs/decisions/2026-11-02-version-et-titre.md` ; `ROADMAP.md` (renommage) |
+| Titre affiché : « LumenBell » (B majuscule) partout où le joueur le lit ; le menu des chapitres le dessine en capitales dans certains cas seulement (textes tout en capitales : « LUMENBELL ») | `docs/decisions/2026-11-29-nom-lumenbell.md` ; `docs/decisions/2026-11-02-version-et-titre.md` |
 
 ## Gestes du joueur
 

@@ -34,17 +34,17 @@ const CH={
    return{boxes:out,canvas:[c.left,c.right],vis,page:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}},[lang,C.start.toString()]);
   await pg.screenshot({path:path.join(__dirname,'shots','title-'+ch+'-'+w+'x'+h+'-'+lang+'.png')});
   const tag=ch+' '+w+'x'+h+' '+lang,want=C.want[lang];
-  const L=B.boxes.find(x=>x.t==='Lumen'),E=B.boxes.find(x=>x.t==='bell'),S=B.boxes.find(x=>x.t.toUpperCase()===want.replace(/ /g,''));
+  const L=B.boxes.find(x=>x.t==='Lumen'),E=B.boxes.find(x=>x.t==='Bell'),S=B.boxes.find(x=>x.t.toUpperCase()===want.replace(/ /g,''));
   if(!B.vis)errs.push(tag+': cinematique invisible');
   if(!L||!E||!S){errs.push(tag+': titre absent ('+B.boxes.map(x=>x.t).join(' | ')+')');await ctx.close();continue}
   const N={top:Math.min(L.top,E.top),bot:Math.max(L.bot,E.bot),l:L.l,r:E.r};
-  console.log(tag.padEnd(18),'Lumen',L.px+'px',L.col,'bell',E.col,'base',L.y.toFixed(1),' | chapitre',S.px+'px base',S.y.toFixed(1),'haut',S.top.toFixed(0),'bas',S.bot.toFixed(0),' | ecart',(S.top-N.bot).toFixed(1),' | canvas',B.canvas.map(Math.round).join('-'),'page',B.page);
+  console.log(tag.padEnd(18),'Lumen',L.px+'px',L.col,'Bell',E.col,'base',L.y.toFixed(1),' | chapitre',S.px+'px base',S.y.toFixed(1),'haut',S.top.toFixed(0),'bas',S.bot.toFixed(0),' | ecart',(S.top-N.bot).toFixed(1),' | canvas',B.canvas.map(Math.round).join('-'),'page',B.page);
   if(L.col.toLowerCase()!==C.col)errs.push(tag+': LUMEN pas en couleur du chapitre ('+L.col+')');
   if(E.col.toLowerCase()!=='#f1e8dc')errs.push(tag+': BELL pas creme ('+E.col+')');
   if(!/rgba\(241, 232, 220, 0\.88\)/.test(S.col))errs.push(tag+': chapitre pas creme ('+S.col+')');
   if(!/Alegreya SC/.test(S.font)||!/Alegreya SC/.test(L.font))errs.push(tag+': police (titre '+L.font+' ; chapitre '+S.font+')');
   if(L.px>96||S.px!==26)errs.push(tag+': tailles '+L.px+' / '+S.px+' (96 et 26 attendus)');
-  if(!(L.px>S.px*3))errs.push(tag+': Lumenbell pas plus grand ('+L.px+' / '+S.px+')');
+  if(!(L.px>S.px*3))errs.push(tag+': LumenBell pas plus grand ('+L.px+' / '+S.px+')');
   if(L.y!==E.y||Math.abs(E.l-L.r)>.5)errs.push(tag+': LUMEN et BELL pas bout a bout sur la meme ligne');
   if(C.base&&(Math.abs(L.y-C.base[0])>.01||Math.abs(S.y-C.base[1])>2))errs.push(tag+': lignes de base '+L.y+' / '+S.y+' (attendu '+C.base+')');
   for(const x of B.boxes){if(x.l<0||x.r>960||x.top<0||x.bot>540)errs.push(tag+': hors du canvas : '+x.t)}

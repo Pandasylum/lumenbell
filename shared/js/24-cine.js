@@ -104,10 +104,10 @@ LB.title=(c,t,t0,o)=>{
   c.save();c.globalAlpha=ta;c.textAlign='left';
   const ls=c.letterSpacing!==undefined,font=s=>'800 '+s+'px '+LB.FONT.display;let size=T.size;
   c.font=font(size);if(ls)c.letterSpacing=T.ls+'px';
-  let w1=c.measureText('Lumen').width,w2=c.measureText('bell').width;
-  if(w1+w2>T.maxW){size=Math.floor(T.size*T.maxW/(w1+w2));c.font=font(size);w1=c.measureText('Lumen').width;w2=c.measureText('bell').width}
-  const x0=480-(w1+w2)/2,desc=c.measureText('Lumenbell').actualBoundingBoxDescent||0;
-  c.fillStyle=o.col;c.fillText('Lumen',x0,T.y);c.fillStyle=LB.BRAND.bell;c.fillText('bell',x0+w1,T.y);
+  let w1=c.measureText('Lumen').width,w2=c.measureText('Bell').width;
+  if(w1+w2>T.maxW){size=Math.floor(T.size*T.maxW/(w1+w2));c.font=font(size);w1=c.measureText('Lumen').width;w2=c.measureText('Bell').width}
+  const x0=480-(w1+w2)/2,desc=c.measureText('LumenBell').actualBoundingBoxDescent||0;
+  c.fillStyle=o.col;c.fillText('Lumen',x0,T.y);c.fillStyle=LB.BRAND.bell;c.fillText('Bell',x0+w1,T.y);
   /* filet et cloche (--lis du chapitre : LB.CH_LIS), centrés sous le nom */
   const k=T.art.w*size/A.w,ax=480-A.w*k/2,ay=T.y+Math.max(desc,T.art.dy*size);
   c.save();c.translate(ax,ay);c.scale(k,k);c.fillStyle=LB.lis(o.col);
@@ -119,7 +119,7 @@ LB.title=(c,t,t0,o)=>{
 };
 
 /* ---------- LB.nextCard : carton « à suivre » de fin d'outro, SEULE implémentation (décision du 2 novembre, 2026-11-02-cine-style-chapitres.md) ----------
-   Même rendu pour toute la série : une ligne centrée en y1, « Lumen » couleur du chapitre suivant puis « bell · chapitre N » crème (Alegreya SC)
+   Même rendu pour toute la série : une ligne centrée en y1, « Lumen » couleur du chapitre suivant puis « Bell · chapitre N » crème (Alegreya SC)
    (LB.BRAND.bell) ; le nom du chapitre en grand dessous, couleur du chapitre suivant, centré en y2. Seuls changent le numéro, le nom,
    la couleur et le décor. Aucun chapitre ne redessine ce carton : un seul appel LB.nextCard par chapitre (garde dans tests/cine.js).
    LB.nextCard(ctx, s, {n, name, col, decor}) : s = secondes depuis le début du carton ; n = numéro du chapitre suivant ;
@@ -130,7 +130,7 @@ LB.CH_LIS={1:'#f3b072',2:'#a6e3cc'};   /* « --lis » par chapitre (filet, cloch
 LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
 LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a'};   /* code couleur par chapitre (docs/GLOSSAIRE.md, CH_COL) ; IV et suivants s'ajoutent ici */
 LB.NEXT_T={delay:1,in:1.5,y1:118,y2:182,size1:22,size2:62,x:480,ls1:2,ls2:2,
-  head:'Lumen',tail:['bell · chapter ','bell · chapitre '],roman:['','I','II','III','IV','V','VI','VII']};
+  head:'Lumen',tail:['Bell · chapter ','Bell · chapitre '],roman:['','I','II','III','IV','V','VI','VII']};
 LB.nextCard=(c,s,o)=>{
   const T=LB.NEXT_T;if(o.decor)o.decor(c);
   const a=Math.max(0,Math.min(1,(s-T.delay)/T.in)),R=T.roman[o.n],ls=c.letterSpacing!==undefined;

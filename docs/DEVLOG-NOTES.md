@@ -463,3 +463,7 @@
 ## 2026-11-28 · hub/mise-en-jeu
 - Ce que le joueur verra : l'écran des chapitres devient un paysage de nuit sous la lune, six clochers dans la brume ; le Veilleur, lanterne levée sur le rempart, se tourne vers le clocher qu'on touche, dont la cloche sonne, plus grave et plus sourde au loin.
 - Une musique et un vent doux accompagnent l'écran ; « Entrer » fait sonner la cloche et passer un souffle avant d'ouvrir le chapitre ; boutons et panneaux prennent les cadres et les polices des chapitres.
+
+## 2026-11-29 · fix/nom-et-musique-hub
+- Ce que le joueur verra : le jeu s'appelle partout « LumenBell » (titre du menu, fin d'intro, carton « à suivre », onglet du navigateur, hub).
+- En entrant dans le Chapitre I depuis le hub, la musique du menu part toute seule, sans toucher l'écran.
