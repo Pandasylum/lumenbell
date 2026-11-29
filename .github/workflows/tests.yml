@@ -127,13 +127,17 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-  tests:
-    name: Tests
+  # Les jobs ci-dessous se partagent l'ancien job « Tests » : chacun refait ses builds (quelques secondes, pas d'artefact partagé).
+  # Chaque commande affiche sa durée dans le journal (« [duree] … »). keys.js ne tourne qu'une fois : dans « commun » si shared est demandé,
+  # sinon dans le Chapitre II étape 1 (périmètre ch2 seul).
+
+  tests-commun:
+    name: Tests · commun
     needs: changes
-    # Périmètres vides : le job ne démarre pas. Brouillon : rien ne tourne.
-    if: needs.changes.outputs.scopes != '' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'shared') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -166,46 +170,187 @@ jobs:
             npx playwright install --with-deps chromium
           fi
       - name: Commun (cles, audio, Epreuve, entrees, aide, annonces, cinematiques)
-        if: contains(needs.changes.outputs.scopes, 'shared')
         working-directory: tests
         run: |
-          node keys.js
-          node audio.js
-          node trial.js
-          node input.js
-          node inputs.js
-          node help.js
-          node announce.js --shared
-          node cine.js
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node keys.js
+          t node audio.js
+          t node trial.js
+          t node input.js
+          t node inputs.js
+          t node help.js
+          t node announce.js --shared
+          t node cine.js
       - name: menu-layout
-        if: contains(needs.changes.outputs.scopes, 'shared')
         working-directory: tests
         run: |
-          node menu-layout.js
-          node menu-title.js
-      - name: Chapitre II (textes, cles, fumee, Epreuve)
-        if: contains(needs.changes.outputs.scopes, 'ch2')
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node menu-layout.js
+          t node menu-title.js
+
+  tests-ch2-1:
+    name: Tests · Chapitre II étape 1
+    needs: changes
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
         working-directory: tests
         run: |
-          node ch2-texts.js
-          node keys.js
-          node ch2-smoke.js
-          node ch2-trial.js
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Chapitre II (textes, fumee, Epreuve)
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node ch2-texts.js
+          t node ch2-smoke.js
+          t node ch2-trial.js
+      - name: Cles (keys.js, une seule fois, périmètre ch2 sans shared)
+        if: ${{ !contains(needs.changes.outputs.scopes, 'shared') }}
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node keys.js
+
+  tests-ch2-2:
+    name: Tests · Chapitre II étape 2
+    needs: changes
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Chapitre II (entrees, titre, retouches, annonces)
-        if: contains(needs.changes.outputs.scopes, 'ch2')
         working-directory: tests
         run: |
-          node ch2-input.js
-          node title.js
-          node ch2-retouches3.js
-          node announce.js --ch2
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node ch2-input.js
+          t node title.js
+          t node ch2-retouches3.js
+          t node announce.js --ch2
       - name: Chapitre II - bot (lancement manuel seulement)
         if: github.event_name == 'workflow_dispatch' && inputs.bot
         working-directory: tests
-        run: node ch2-bot.js 100 --check
-      - name: Hub (site assemble)
-        if: contains(needs.changes.outputs.scopes, 'hub')
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node ch2-bot.js 100 --check
+
+  tests-hub:
+    name: Tests · hub
+    needs: changes
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'hub') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
         working-directory: tests
         run: |
-          node hub.js
-          node hub-site.js
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Hub (site assemble)
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node hub.js
+          t node hub-site.js
+
+  # Job final : c'est lui qui s'appelle « Tests ». Il échoue si un job amont échoue ou est annulé ; un job ignoré (périmètre non demandé) ne le fait pas échouer.
+  tests:
+    name: Tests
+    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2, tests-hub]
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Résultat des jobs de test
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "résultats : $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "un job de test a échoué ou a été annulé"; exit 1 ;;
+          esac
