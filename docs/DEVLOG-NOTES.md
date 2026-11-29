@@ -490,3 +490,6 @@
 - Ce que le joueur verra : rien de changé à l'écran ; la vérification automatique du titre et celle des mots d'annonce tournent chacune dans leur étape, en parallèle.
 ## 2026-11-29 · docs/menage
 - Ce que le joueur verra : rien de changé à l'écran ; seuls les documents de travail sont rangés et raccourcis.
+
+- 2026-11-29 (docs/c2-cinematiques) — Chapitre II : le joueur verra des échos de la Voix entiers et articulés, sans reflet, et des orbes illusoires en anneau pointillé bien visible.
+- 2026-11-29 — Chapitre II, phase III : au début de la phase, les pièces tombées remontent vers le cœur de l'Ancien ; les illusions n'ont pas de reflet.
