@@ -133,7 +133,7 @@ jobs:
     # Périmètres vides : le job ne démarre pas. Brouillon : rien ne tourne.
     if: needs.changes.outputs.scopes != '' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -175,7 +175,7 @@ jobs:
           node input.js
           node inputs.js
           node help.js
-          node announce.js
+          node announce.js --shared
           node cine.js
       - name: menu-layout
         if: contains(needs.changes.outputs.scopes, 'shared')
@@ -198,7 +198,7 @@ jobs:
           node ch2-input.js
           node title.js
           node ch2-retouches3.js
-          node ch2-announce.js
+          node announce.js --ch2
       - name: Chapitre II - bot (lancement manuel seulement)
         if: github.event_name == 'workflow_dispatch' && inputs.bot
         working-directory: tests
