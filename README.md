@@ -1,4 +1,4 @@
-# Lumenbell
+# LumenBell
 
 Série de combats de boss à un seul bouton en HTML5 canvas (960 × 540) : le Veilleur, sa lanterne, des créatures plus grandes que lui. Sorties : itch.io (zip HTML5) et Android (APK/AAB via Capacitor).
 
