@@ -44,6 +44,12 @@ function counterWail(k){
   const x=lerp(bx,vp.x-70,eout(u)),y=lerp(by,vp.y-60,u);
   for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(255,${230-i*8},${170-i*20},${(.7-i*.15)*(1-e*.7)})`;ctx.lineWidth=5-i;ctx.beginPath();ctx.ellipse(x-i*14,y,16+i*3+e*20,60+e*40,0,-Math.PI*.45,Math.PI*.45);ctx.stroke()}
   for(let i=0;i<6;i++){const m=(e*1.6+i/6)%1;glowC(x-m*60+Math.sin(i*2.3)*8,y+Math.sin(i*5.1)*(30+e*30),9,'255,236,170',.7*(1-m)*(1-e))}
+  // the tears on her face: the gold waves dry them, each one turns into a gold mote that rises (maquette: RIP Lamentation)
+  {const V={x:vp.x,y:vp.y-84},kk=e*CNT2.reach,front=lerp(bx,V.x,kk);ctx.save();ctx.globalCompositeOperation='source-over';
+    for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190;
+      if(front<sx-40)tearDrop(sx,sy+((gt*90+i*20)%40),4,0,.9);
+      else{const v=clamp((kk-(sx-40-bx)/(V.x-bx))*2.4,0,1);if(v<1){ctx.globalCompositeOperation='lighter';glowC(sx,sy-50*v,14,'255,246,204',1-v);ctx.fillStyle=`rgba(255,246,204,${1-v})`;ctx.beginPath();ctx.arc(sx,sy-50*v,3*(1-v)+.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}}}
+    ctx.restore()}
   if(u>=1){glowC(vp.x,vp.y-90,80,'150,255,235',.5*Math.sin(Math.PI*clamp((e-1/CNT2.reach)/(1-1/CNT2.reach),0,1)));
     const w=(e-1/CNT2.reach)*CNT2.reach;for(let i=0;i<3;i++)faceRing({x:vp.x,y:vp.y-84},1+(w*.4-i*.08)/ .4*.4)}}
 /* rage counters, built in three reusable pieces (the maquette's charge / apotheose, in the riposte's own k scale, no sound):
@@ -57,13 +63,14 @@ function chargeFx(k,ka,kb,x,y,dark){
     ctx.strokeStyle=`rgba(255,214,120,${q*o})`;ctx.lineWidth=1.5+2.5*q;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}
   for(let i=0;i<3;i++){const q=(u*2.4+i/3)%1,r=120*(1-q)+8;ctx.strokeStyle=`rgba(255,214,120,${.9*q*o})`;ctx.lineWidth=2+3*q;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
   glowC(x,y,30+80*u,'255,252,230',u*o);glowC(x,y,12+16*u,'255,253,240',u)}
-function apotheoseFx(k,kb,kc,x,y){
+function apotheoseFx(k,kb,kc,x,y,flash){
   const u=(k-kb)/(kc-kb);if(u<0||u>1)return;const a=1-clamp((u-.1)/.5,0,1),w=130*eout(clamp(u/.1,0,1))*a;
   if(a>0){const g=ctx.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,'rgba(255,200,90,0)');g.addColorStop(.5,`rgba(255,255,244,${a})`);g.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=g;ctx.fillRect(x-w,0,w*2,GY+10);
     for(let i=0;i<18;i++){const an=i*Math.PI*2/18+.13,r0=22+240*u,r1=r0+(i%3?80:170)*a;ctx.strokeStyle=`rgba(255,226,140,${a})`;ctx.lineWidth=(i%3?3:6)*a;ctx.beginPath();ctx.moveTo(x+Math.cos(an)*r0,y+Math.sin(an)*r0);ctx.lineTo(x+Math.cos(an)*r1,y+Math.sin(an)*r1);ctx.stroke()}}
   for(let i=0;i<3;i++){const v=(u-i*.12)/.6;if(v>0&&v<1){const r=30+330*eout(v);ctx.strokeStyle=`rgba(255,226,140,${1-v})`;ctx.lineWidth=14*(1-v)+1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}}
   for(let i=0;i<30;i++){const px=x+((i*97)%300-150)+Math.sin(u*5+i)*10,py=y+80-((i*53)%140)-u*(50+(i%5)*30),al=(1-clamp((u-.6)/.4,0,1))*clamp(u/.15,0,1);glowC(px,py,5+(i%3)*2,'255,236,170',.9*al)}
-  if(u<.2)glowC(x,y,260,'255,248,220',.5*(1-u/.2))}
+  if(u<.2)glowC(x,y,260,'255,248,220',.5*(1-u/.2));
+  if(flash&&u<.3){ctx.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)})`;ctx.fillRect(-30,-30,W+60,H+60)}}   // white flash over the whole screen (maquette: apotheose); phase I only (flash = true)
 /* riposte of the echo rage (phase I): charge at the lantern, silence, surge, then a gold circle that breaks the two reflections
    and strikes the Voice at the usual hit moment, with the apotheosis on her. Same window and same hit as every riposte. */
 const ECHO_K={charge:[0,.12],surge:[.18,.22],end:.95};
@@ -81,7 +88,7 @@ function counterEcho(k){
       if(f<=0){glowC(p.x,p.y-40,70,'176,124,255',.5)}
       else{for(let j=0;j<8;j++){const a=j*.8+i,r0=10+60*f,r1=r0+30*(1-f);ctx.strokeStyle=`rgba(255,244,200,${1-f})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r0,p.y-40+Math.sin(a)*r0);ctx.lineTo(p.x+Math.cos(a)*r1,p.y-40+Math.sin(a)*r1);ctx.stroke()}glowC(p.x,p.y-40,90*(1-f)+20,'255,236,170',.8*(1-f))}});
     counterImpact(V,e)}
-  apotheoseFx(k,kh,E.end,V.x,V.y)}
+  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 /* riposte of the mirror dance (phase I final assault, rage): same charge and same apotheosis as the echo, between them one gold ray
    that bounces from mirror to mirror of the hall before it strikes the Voice (maquette: RIP Chœur des reflets) */
 function counterDance(k){
@@ -96,7 +103,7 @@ function counterDance(k){
     goldLine(part,6*(1-e)+2,al);const h=part[part.length-1];glowC(h.x,h.y,40,'255,246,204',.9*al);
     let a2=0;for(let i=1;i<pts.length;i++){a2+=ls[i-1];if(i===1||i===3){const f=clamp(1-(head-a2)/160,0,1)*(head>=a2-6?1:0);glowC(pts[i].x,pts[i].y,50,'255,244,190',f*.9)}}
     counterImpact(V,e)}
-  apotheoseFx(k,kh,E.end,V.x,V.y)}
+  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
   if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;
@@ -132,7 +139,7 @@ function drawHelp(){
     if(th.real){if(th.ti>gt&&(!next||th.ti<next.ti))next=th;continue}   // the series' cue shows the next real attack only, as in Chapter I
     const span=Math.min(1,th.ti-th.t0),k=(th.ti-gt)/span;if(k>1||k<-.3)continue;
     const r=26+64*Math.max(0,k);
-    ctx.save();ctx.strokeStyle='rgba(170,160,190,.7)';ctx.lineWidth=2;ctx.setLineDash([5,6]);
+    ctx.save();ctx.strokeStyle='rgba(200,180,255,.75)';ctx.lineWidth=2;ctx.setLineDash([5,6]);
     ctx.beginPath();ctx.arc(HX+10,HY-10,r,0,Math.PI*2);ctx.stroke();ctx.restore();
   }
   if(next){ctx.save();LB.cue(ctx,{x:HX,y:GY-CUE_Y[S.phase],cx:HX+10,cy:HY-10,r:70,tt:next.ti-gt,act:PT().act,easy});ctx.restore()}
