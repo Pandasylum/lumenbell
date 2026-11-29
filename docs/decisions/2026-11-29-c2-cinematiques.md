@@ -4,7 +4,7 @@ Date : 2026-11-29. Statut : **validé** (A12, A13, A14, A15 validées par Kevin)
 
 Références : `da/maquette-a12-phare.html` (cinématiques de l'Ancien), `da/maquette-a11.html` (phase II), voir aussi `docs/decisions/2026-11-28-ancien-phare-da.md`.
 
-Maquettes archivées : `da/maquette-a13-voix.html` (A13), `da/maquette-a14-gestes.html` (A14), `da/maquette-a15-ancien.html` (A15), `da/maquette-a16-carcasse.html` (A16), `da/maquette-c2-combats.html` (copie de A16, combats C2).
+Maquettes archivées : `da/maquette-a13-voix.html` (A13), `da/maquette-a14-gestes.html` (A14), `da/maquette-a15-ancien.html` (A15), `da/maquette-a16-carcasse.html` (A16), `da/maquette-c2-combats.html` (maquette combats C2, fichier fourni par Kevin).
 
 ## Validé
 
