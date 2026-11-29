@@ -482,3 +482,5 @@
 - Le bouton de parade du Chapitre II prend le même bleu que celui du Chapitre I (légère différence de teinte).
 ## 2026-11-29 · engine/tests-trial
 - Ce que le joueur verra : rien de changé à l'écran ; les vérifications des PV par difficulté et du +1 PV entre les phases du Chapitre II sont regroupées dans le test de l'Épreuve.
+## 2026-11-29 · engine/tests-input
+- Ce que le joueur verra : rien de changé à l'écran ; les vérifications des états du Veilleur (appui refusé, coup reçu, joueur parfait, illusions, premier faisceau) des deux chapitres sont regroupées dans un seul test.

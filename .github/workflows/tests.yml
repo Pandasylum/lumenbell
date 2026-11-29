@@ -176,7 +176,7 @@ jobs:
           t node keys.js
           t node audio.js
           t node trial.js menu
-          t node input.js
+          t node input.js ch1
           t node inputs.js
           t node help.js
           t node announce.js --shared
@@ -282,7 +282,7 @@ jobs:
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
-          t node ch2-input.js
+          t node input.js ch2
           t node title.js
           t node ch2-retouches3.js
           t node announce.js --ch2
