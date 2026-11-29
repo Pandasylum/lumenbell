@@ -34,11 +34,11 @@ const CH={
    return{boxes:out,canvas:[c.left,c.right],vis,page:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}},[lang,C.start.toString()]);
   await pg.screenshot({path:path.join(__dirname,'shots','title-'+ch+'-'+w+'x'+h+'-'+lang+'.png')});
   const tag=ch+' '+w+'x'+h+' '+lang,want=C.want[lang];
-  const L=B.boxes.find(x=>x.t==='Lumen'),E=B.boxes.find(x=>x.t==='bell'),S=B.boxes.find(x=>x.t.toUpperCase()===want.replace(/ /g,''));
+  const L=B.boxes.find(x=>x.t==='Lumen'),E=B.boxes.find(x=>x.t==='Bell'),S=B.boxes.find(x=>x.t.toUpperCase()===want.replace(/ /g,''));
   if(!B.vis)errs.push(tag+': cinematique invisible');
   if(!L||!E||!S){errs.push(tag+': titre absent ('+B.boxes.map(x=>x.t).join(' | ')+')');await ctx.close();continue}
   const N={top:Math.min(L.top,E.top),bot:Math.max(L.bot,E.bot),l:L.l,r:E.r};
-  console.log(tag.padEnd(18),'Lumen',L.px+'px',L.col,'bell',E.col,'base',L.y.toFixed(1),' | chapitre',S.px+'px base',S.y.toFixed(1),'haut',S.top.toFixed(0),'bas',S.bot.toFixed(0),' | ecart',(S.top-N.bot).toFixed(1),' | canvas',B.canvas.map(Math.round).join('-'),'page',B.page);
+  console.log(tag.padEnd(18),'Lumen',L.px+'px',L.col,'Bell',E.col,'base',L.y.toFixed(1),' | chapitre',S.px+'px base',S.y.toFixed(1),'haut',S.top.toFixed(0),'bas',S.bot.toFixed(0),' | ecart',(S.top-N.bot).toFixed(1),' | canvas',B.canvas.map(Math.round).join('-'),'page',B.page);
   if(L.col.toLowerCase()!==C.col)errs.push(tag+': LUMEN pas en couleur du chapitre ('+L.col+')');
   if(E.col.toLowerCase()!=='#f1e8dc')errs.push(tag+': BELL pas creme ('+E.col+')');
   if(!/rgba\(241, 232, 220, 0\.88\)/.test(S.col))errs.push(tag+': chapitre pas creme ('+S.col+')');
