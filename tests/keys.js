@@ -6,9 +6,13 @@
 //   debloquee, bouton Outro, record affiche, intro non rejouee) ; anciennes cles jamais effacees.
 // - Ecriture : seulement dans les cles lb-* ; aide memorisee d'une difficulte a l'autre au Chapitre I (coupee la ou elle
 //   est masquee, sans toucher a lb-help) ; un choix fait dans un chapitre est vu par l'autre (meme origine file://).
-// Les cles propres au Chapitre II (lb-ch2-unl, deblocage) restent dans ch2-keys.js. Hors ligne. Sortie attendue : errs []
-const path=require('path');const launch=require('./launch');
+// - Chapitre II : migration db-unl, db-best-<mode> vers lb-ch2-unl, lb-ch2-best-<mode>, frise des phases (UNLOCK_ALL=true : toute ouverte, 000) ;
+//   les cas marques off tournent sur une copie avec UNLOCK_ALL=false (build/out/ch2-unlock-off.html) pour verifier le deblocage progressif.
+// Hors ligne. Sortie attendue : errs []
+const fs=require('fs'),path=require('path');const launch=require('./launch');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html')};
+const OFF=path.resolve(__dirname,'../build/out/ch2-unlock-off.html');
+{const h=fs.readFileSync(F.ch2,'utf8'),a='const UNLOCK_ALL=true;';if(h.split(a).length!==2)throw new Error('UNLOCK_ALL introuvable');fs.mkdirSync(path.dirname(OFF),{recursive:true});fs.writeFileSync(OFF,h.replace(a,'const UNLOCK_ALL=false;'))}
 const errs=[];
 // cas communs : memes cles posees, meme etat attendu dans les deux chapitres
 const COMMON=[
@@ -34,20 +38,33 @@ const CH1=[
  {nom:'ch1 aucune cle',set:{},want:{trial:'false',outro:false},   // Epreuve du feu ouverte pendant les tests (TRIAL_OPEN, 31 octobre) : plus verrouillee sans la vraie fin ; pour la verrouiller : TRIAL_OPEN=false et trial:'true'
  keys:{'lb-ch1-end':null,'lb-ch1-intro':null,'lb-ch1-best-tn':null}},
 ];
+// cas propres au Chapitre II (anciennes cles pn-*, db-* ; frise des phases ; off = copie UNLOCK_ALL=false)
+const CH2=[
+ {nom:'ch2 anciennes cles seules',set:{'pn-lang':'en','db-optSnd':'0','db-optMus':'0','db-optHelp':'1','db-unl':'2','db-best-tn':'123.5'},
+  want:{lang:'en',snd:false,mus:false,help:true,locked:'000'},
+  keys:{'lb-lang':'en','lb-snd':'0','lb-mus':'0','lb-help':'1','lb-ch2-unl':'2','lb-ch2-best-tn':'123.5','pn-lang':'en','db-unl':'2'}},
+ {nom:'ch2 nouvelles cles prioritaires',set:{'lb-lang':'fr','pn-lang':'en','eb-lang':'en','lb-ch2-unl':'3','db-unl':'1','lb-snd':'1','db-optSnd':'0'},
+  want:{lang:'fr',snd:true,locked:'000'},keys:{'lb-lang':'fr','lb-ch2-unl':'3','lb-snd':'1'}},
+ {nom:'ch2 aucune cle : frise ouverte',locale:'fr-FR',set:{},want:{locked:'000'},keys:{'lb-ch2-unl':null}},
+ {nom:'ch2 off : aucune cle',off:1,set:{},want:{locked:'011'},keys:{'lb-ch2-unl':null}},
+ {nom:'ch2 off : db-unl=2 migre',off:1,set:{'db-unl':'2'},want:{locked:'001'},keys:{'lb-ch2-unl':'2'}},
+ {nom:'ch2 off : lb-ch2-unl=3',off:1,set:{'lb-ch2-unl':'3'},want:{locked:'000'},keys:{'lb-ch2-unl':'3'}},
+];
 const state=ch=>()=>{const q=s=>document.querySelector(s),o={lang:document.documentElement.lang,snd:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('snd').on,mus:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('mus').on,help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on};   // cases retirees : roue de reglages (#mGear, #lbSet)
  if(q('#mphM [data-diff=trial]')){const t=q('#mphM [data-diff=trial]');o.trial=t.getAttribute('aria-disabled');o.outro=!q('#outroBtn').hidden;
   const sp=n=>{const e=q('#mphT [data-diff='+n+'] span');return e?e.textContent:null};o.bestTn=sp('tn');o.bestTh=sp('th')}
+ if(q('#phases'))o.locked=[...document.querySelectorAll('#phases button')].map(x=>x.disabled?1:0).join('');   // Chapitre II : frise des phases (1 = verrouillee)
  return o};
 async function open(b,ch,c){const ctx=await b.newContext({viewport:{width:1100,height:760},offline:true,locale:c.locale||'en-US'});
  // cles posees une seule fois par contexte (marque dans localStorage : une 2e page du meme contexte garde l'etat)
  if(!c.keep)await ctx.addInitScript(o=>{if(localStorage.getItem('__init'))return;localStorage.clear();localStorage.setItem('__init','1');for(const k in o)localStorage.setItem(k,o[k])},c.set||{});
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ch+' '+c.nom+': pageerror: '+e.message));
  pg.on('request',r=>{if(!/^(file|data|blob):/.test(r.url()))errs.push(ch+' '+c.nom+': reseau: '+r.url())});
- await pg.goto('file://'+F[ch]);await pg.waitForTimeout(300);return{ctx,pg}}
+ await pg.goto('file://'+(c.off?OFF:F[ch]));await pg.waitForTimeout(300);return{ctx,pg}}
 const check=(tag,st,c)=>{for(const k in c.want)if(st[k]!==c.want[k])errs.push(tag+': '+k+' = '+st[k]+' au lieu de '+c.want[k]);
  for(const k in c.keys)if(st.keys[k]!==c.keys[k])errs.push(tag+': cle '+k+' = '+st.keys[k]+' au lieu de '+c.keys[k])};
 (async()=>{const b=await launch();
-for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>['ch1',c])]){
+for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>['ch1',c]),...CH2.map(c=>['ch2',c])]){
  const {ctx,pg}=await open(b,ch,c);
  const st=await pg.evaluate(state(ch));st.keys=await pg.evaluate(ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)])),Object.keys(c.keys));
  check(ch+' '+c.nom,st,c);console.log(ch,c.nom,JSON.stringify(st));
