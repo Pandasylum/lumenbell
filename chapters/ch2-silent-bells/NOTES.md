@@ -96,3 +96,7 @@ Bot de la phase III, victoires sur 100 parties (`node tests/ch2-bot.js 100`, bot
 | 100 ms | 60/100 | 0/100 |
 
 La fenêtre n'est plus symétrique : il faut avoir lancé l'action avant l'impact (0,333 s × m), seules 0,05 à 0,06 s de grâce sont accordées après ; un appui en retard est un coup reçu. Difficile (action 0,2 s, récupération 0,84 s) est nettement plus dur : timings à régler à l'équilibrage. À juger au téléphone : caméra d'entrée de la phase III, décor `HULL`, sons de choc `SHOCK.form`.
+
+## DA2 (socle graphique, `src/js/22-da-c2.js`)
+- `DA2` reprend `LB.da` par référence, ajoute la palette de la cale (haut #04141c, milieu #0d4750, source #a6e3cc, matière #22262a, accent #6a3a24, lanterne #ffe066 / #fffbe3) et l'ordre des cinq plans à venir : source, far, structure, floor, air (rien n'y est encore dessiné).
+- Cache de plans par scène (menu, intro, p1 p2 p3, outro) : `DA2.plane(scène,id,échelle,fabrique)`, refait si l'échelle change, libéré en quittant la scène (avec `LB.da.free()`) ; les décors actuels (`bgLayer`, `cloudSprite`) passent par lui, rendu identique.
