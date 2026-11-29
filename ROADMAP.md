@@ -15,7 +15,7 @@
 - Chapitre II : cartes « à suivre » communes, intros et outros communes (`ch2/cinematics`).
 - Chapitre I, phase III au Clocher : lots 1, 1b, 2, 3 et 4 faits (Colosse et attaques, contres et rage, décor du sommet, grêle, bombes, pierres, cri).
 - Cadres « A · Estampe », polices Alegreya et titre « Cloche » dans `shared/` (28 nov. 2026, `da/cadres-polices`, PR ouverte) : `docs/decisions/2026-11-28-cadres-polices.md`. Hub passé aux cadres et aux polices Alegreya (`hub/mise-en-jeu`, `build/fonts-hub.css` supprimé). Reste : fond de menu v2 (`da/ch1-menu`) absent de `main`, à refaire.
-- Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : docs/AUDIT-NETTOYAGE.md.
+- Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : archives/docs/AUDIT-NETTOYAGE.md.
 
 ## Prochaines étapes
 1. Fin du Chapitre I en PR (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, maquette `docs/decisions/da/ch1-fin.js`). Intro et outro du Chapitre I : faites (`da/ch1-intro-outro`, maquette `docs/decisions/da/ch1-intro-outro.js`, en PR). Puis, dans l'ordre : cadres et polices, menu, son (et onomatopées, C1 puis C2 ; le son Earshot des deux séquences, à venir en jeu, remplacera les repères synthétisés actuels), Chapitre II, hub.

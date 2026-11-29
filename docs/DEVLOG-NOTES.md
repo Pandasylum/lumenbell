@@ -227,7 +227,7 @@
 - Ce que le joueur verra : rien de visible (nettoyage interne du dépôt, aucun changement de jeu).
 
 ## 2026-11-05 · doc/audit-optim
-- Rien de visible : audit d'optimisation en lecture seule (`docs/AUDIT-OPTIM.md`), aucun code ni build touché.
+- Rien de visible : audit d'optimisation en lecture seule (`archives/docs/AUDIT-OPTIM.md`), aucun code ni build touché.
 - Ce que le joueur verra : rien de visible.
 - Ce que le joueur verra : rien de visible (archivage de fichiers et de documentation, aucun changement de jeu).
 - Ce que le joueur verra : rien de visible (liens de documentation vers le fichier archivé).
@@ -254,7 +254,7 @@
 - Ce que le joueur verra : rien de visible. Dernier assaut, durée du rugissement, relance de rage du Chapitre II et plafonnement du soin viennent maintenant du code commun ; les valeurs sont identiques.
 
 ## 2026-11-06 · docs/audit-docs
-- Ce que le joueur verra : rien de visible. Audit de cohérence des documents (`docs/AUDIT-DOCS.md`) et un lien d'index corrigé dans `DECISIONS.md`.
+- Ce que le joueur verra : rien de visible. Audit de cohérence des documents (`archives/docs/AUDIT-DOCS.md`) et un lien d'index corrigé dans `DECISIONS.md`.
 
 ## 2026-11-06 · docs/audit-docs (corrections factuelles)
 - Ce que le joueur verra : rien de visible. Renvois et état de la CI mis à jour dans `docs/COMMUN.md`, `NOTES.md`, `CHANGEMENTS.md` et les notes du Chapitre II.
