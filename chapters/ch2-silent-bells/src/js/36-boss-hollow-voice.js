@@ -19,10 +19,12 @@ function mirrorLight(){if(S.phase!==2)return 0;const G=MIRROR_GLOW;
   if(S.mode==='play'||S.mode==='ko'||S.mode==='dead')return G.base+(G.max-G.base)*(1-S.bossHp/S.bossMax);return G.base}
 function voiceAnim(){
   let cast=0;for(const th of S.threats){if(th.k==='orb'&&gt>=th.t0&&gt<=th.tl+.15&&th.src===0)cast=Math.max(cast,1);if(th.k==='wail'&&!th.ill&&!th.pe&&!th.rp&&gt>=th.t0&&gt<=th.tl+.2)cast=Math.max(cast,1.4)}
-  let echo=0;for(const th of S.threats){if(th.k==='orb'&&th.src>0&&th.src<3&&gt>=th.t0-.3&&gt<=th.ti+.2)echo=1;if(th.k==='shard'&&th.from!=null&&gt<th.t0+.05)echo=1}
+  let echo=0;for(const th of S.threats){if(th.k==='orb'&&th.src>0&&th.src<3&&gt>=th.t0-.5&&gt<=th.ti+.2)echo=1;if(th.k==='shard'&&th.from!=null&&gt<th.t0+.05)echo=1}
   return{cast,echo};
 }
-const VPOS=[{x:735,y:248},{x:575,y:180},{x:860,y:160},{x:470,y:292},{x:850,y:225},{x:640,y:215}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
+const VPOS=[{x:735,y:248},{x:521,y:238},{x:931,y:222},{x:470,y:292},{x:850,y:225},{x:640,y:215}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
+/* drawing scale of each body (maquette A14, Echo et cercle: the two reflections are smaller than the Voice; the Illusion of the wail too) */
+const VK=[1,.62,.56,1,1,1];
 function voicePos(i){const v=VPOS[i];return{x:v.x,y:v.y+Math.sin(rt*1.6+i*2)*8}}
 /* ---- the hall closes in (refonte of 6 Nov, SP.room / SP.pres): the floating mirrors of the hall count the rages, the echoes leave a pale
    trace, the reflection of the Voice stretches towards the Watcher. All state in S.room / S.trace / S.presK, reset with the phase (resetPhaseState) ---- */
@@ -36,10 +38,12 @@ function roomTick(){
   if(S.phase!==2)return;const R=roomState(),t=pTier();
   while(R.n<t){R.n++;const si=roomPick();if(si<0)continue;R.k[si]={t:gt,crack:R.n===1?SP.room.crack:0,fade:SP.room.fade};MUSIC.fx(R.n===1?'crackGlass':'glints')}}
 /* the mirror dance breaks one more mirror (once per fight) */
-function roomBreak(){const R=roomState();if(R.d)return;R.d=1;const si=roomPick();if(si<0)return;R.k[si]={t:gt,crack:0,fade:SP.room.breakFade};
+function roomBreak(){const R=roomState();if(R.d)return;R.d=1;const si=roomPick();if(si<0)return;R.k[si]={t:gt,crack:0,fade:SP.room.breakFade,dark:1};   // the last mirror broken stays in the hall, black (maquette)
   const m=shardPos(si);burst(m.x,m.y,18,'#ece4ff',6,.9,.2);MUSIC.fx('crackGlass')}
 /* opacity factor of a mirror of the hall (1 = intact, then flickering out) and the crack lines drawn on it (in its own frame) */
 function roomShard(si){const k=S.room&&S.room.k[si];if(!k)return 1;const e=gt-k.t;if(e<k.crack)return 1;const u=(e-k.crack)/k.fade;return u>=1?0:(1-u)*(.55+.45*Math.sin(rt*40))}
+/* the mirror broken by the mirror dance, once it has gone out: stays hanging, black (drawn by 24-backgrounds.js) */
+const roomDark=si=>{const k=S.room&&S.room.k[si];return!!(k&&k.dark&&gt-k.t>=k.crack+k.fade)};
 function roomCrack(si,s){const k=S.room&&S.room.k[si];if(!k||!k.crack)return;
   const P=[[.05,-.6],[-.1,-.1],[.25,.35],[.1,.7]],B=[[-.1,-.1],[-.4,.12]],u=clamp((gt-k.t)/k.crack,0,1)*P.length;
   ctx.save();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.3;ctx.beginPath();
@@ -61,7 +65,11 @@ function voiceStretch(){
   ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(200,170,255,.16)';ctx.lineWidth=1;ctx.beginPath();
   for(let m=0;m<=N;m++){const u=m/N,x=lerp(x1,x2,u),y=yT+lerp(30,2,u*u)*(1+.2*Math.sin(rt*2.2+u*11));m?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.restore()}
-function voiceHand(i,cast){const p=voicePos(i);if(i===4)return{x:p.x+84,y:p.y-62};return cast?{x:p.x-84,y:p.y-62}:{x:p.x-46,y:p.y+30}}
+/* where an orb leaves from: the clones of the rage fire from their mirror-face, the Voice from the claws or the mirror-face in turn (the arm that throws, maquette) */
+function voiceHand(i,cast,th){const p=voicePos(i);if(i===4)return{x:p.x+84,y:p.y-62};
+  if(i===1||i===2)return{x:p.x,y:p.y-96*VK[i]};
+  if(i===0&&th&&th.k==='orb'&&VA.par(th))return{x:p.x,y:p.y-96};
+  return cast?{x:p.x-84,y:p.y-62}:{x:p.x-46,y:p.y+30}}
 /* ---------- the Voice, articulated (DA, lot 2: maquette A14, docs/decisions/da/maquette-a14-gestes.html) ----------
    Drawing only: same position and proportions as before (origin = the Voice's anchor, scale VOICE_ART.s), nothing about timing, values, sounds or impacts.
    Fixed parts (robe, filaments, ribbons, arms, needles, cowl, face base) are cached once per scale as small planes (DA2.plane, scene p2, freed with the scene);
@@ -153,6 +161,12 @@ const lancer=(t,h,a)=>cle(t,[[h-.45,0],[h-.15,-a*.9],[h+.05,a],[h+.2,a*.8],[h+.5
 const G={
  plainte:{bg:[[0,0],[.5,1],[1,1.1],[1.25,-.7],[2.2,-.55],[3,0]],bd:[[0,0],[.5,-2.2],[1,-2.35],[1.25,-.9],[2.2,-.7],[3,0]],serre:[[0,0],[.5,-.7],[1,-.9],[1.25,1.4],[2.4,.6],[3,0]],tete:[[0,0],[.5,.4],[1,.5],[1.25,-.5],[2.2,-.35],[3,0]],buste:[[0,0],[1,.17],[1.25,-.18],[2.2,-.1],[3,0]],y:[[0,0],[1,14],[1.3,-12],[2.2,-6],[3,0]],vent:[[0,0],[1,.2],[1.25,1.4],[2.4,.6],[3.2,0]],choc:[[0,0],[1.1,0],[1.3,1],[2.1,.6],[2.8,0]]},
  touchee:{bg:[[.45,0],[.6,1.2],[1.1,.8],[2,0]],bd:[[.45,0],[.6,-1.7],[1.1,-1],[2,0]],serre:[[.45,0],[.6,1.5],[1.8,0]],tete:[[.45,0],[.6,-.6],[.9,.35],[1.8,0]],buste:[[.45,0],[.6,-.24],[.95,.12],[1.8,0]],x:[[.45,0],[.6,34],[1.8,0]],y:[[.45,0],[.65,-12],[1,12],[1.9,0]],vent:[[.45,0],[.6,2],[2,0]],choc:[[.45,0],[.55,1],[1.4,0]]}};
+/* mirror dance (final assault, maquette G14.danse / poseSort): the arms trace a big circle; instants counted from d0 = first release - 1.6 */
+G.danse={bg:[[0,0],[.45,.9],[.8,-.6],[1.25,.9],[1.95,-.7],[2.4,.4],[2.75,-.8],[2.95,1.2],[3.45,-.8],[3.7,1.2],[4.8,0]],bd:[[0,0],[.45,-.3],[.8,-1.9],[1.25,-.3],[1.95,-1.9],[2.4,-.8],[2.75,.5],[2.95,-1.8],[3.45,.5],[3.7,-1.8],[4.8,0]],
+ serre:[[0,0],[.4,1],[2.75,-1],[2.95,1.4],[3.45,-1],[3.7,1.4],[4.8,0]],buste:[[0,0],[.45,.1],[.8,-.1],[1.25,.1],[1.95,-.12],[2.95,.1],[3.7,.12],[4.8,0]],x:[[0,0],[.6,-18],[1.2,18],[1.9,-12],[2.6,0]],vent:[[0,0],[.5,1],[3.7,1],[4.6,0]]};
+/* wail of the Voice itself (maquette poseSort): the first gesture, then a second one when the Illusion answers (arms up again, then down) */
+G.plainte2={bg:[[0,0],[.4,1],[1,1.1],[1.18,-.7],[2.3,-.4],[3,.6],[3.35,-.6],[4.2,0]],bd:[[0,0],[.4,-2.2],[1,-2.35],[1.18,-.9],[2.3,-.6],[3,-1],[3.35,-.8],[4.2,0]],serre:[[0,0],[.4,-.8],[1,-.9],[1.18,1.4],[3.9,.6],[4.4,0]],tete:[[0,0],[.4,.4],[1,.5],[1.18,-.5],[2.4,-.2],[3.4,-.4],[4.3,0]],
+ buste:[[0,0],[1,.17],[1.18,-.18],[2.4,-.05],[3.4,-.14],[4.3,0]],y:[[0,0],[1,14],[1.2,-12],[2.4,-4],[3.4,-10],[4.3,0]],vent:[[0,0],[1,.2],[1.18,1.4],[3.9,.7],[4.6,0]],choc:[[.9,0],[1.15,1],[2,.5],[2.7,0]]};
 const REL_P=1.05;   // instant of the burst inside the G.pluie keys
 G.pluie={bg:[[0,0],[.55,1.4],[.95,1.55],[1.1,1.05],[2.4,1.15],[3,.2],[3.5,0]],bd:[[0,0],[.55,-.35],[2.4,-.3],[3.2,0]],serre:[[0,0],[.5,1.3],[.9,-1],[1.05,1.5],[2.4,.8],[3.2,0]],tete:[[0,0],[.6,-.3],[2.2,-.1],[2.6,.2],[3.3,0]],buste:[[0,0],[.9,-.14],[1.1,.06],[3.2,0]],vent:[[0,0],[.9,.3],[1.05,1.2],[3,0]],choc:[[.8,0],[1,1],[1.7,0]]};
 const REL=1.25;   // instant of the release inside the G.plainte keys: aligned on the end of the wail's charge (th.tl)
@@ -161,14 +175,18 @@ const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===
 function pose(i,cast,ko,ill){
   const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;
   for(const th of S.threats){if(!mine(th,i,ill))continue;
-    if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
+    if(th.k==='orb'&&th.vsi!=null&&th.d0!=null){const u=gt-th.d0;if(u>0&&u<4.8){found=true;for(const k in G.danse){const v=cle(u,G.danse[k]);if(k==='x')P.x=v;else add(k,v)}}continue}   // mirror dance: its own gesture
+    if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=parity(th);
       if(par)add('bd',-lancer(gt,th.tl,1.1));else add('bg',lancer(gt,th.tl,.55));   // the two arms throw in turn (maquette)
       add('buste',lancer(gt,th.tl,par?-.09:.1));
       add('serre',cle(gt,[[th.t0-.4,0],[th.t0,1],[th.tl+.4,1],[th.tl+.9,0]]));add('vent',cle(gt,[[th.t0-.4,0],[th.t0,.6],[th.tl+.4,.6],[th.tl+.9,0]]))}
     else if(th.k==='shard'){const u=gt-th.t0+REL_P;if(u<=0||u>=3.5)continue;found=true;for(const k in G.pluie){const v=cle(u,G.pluie[k]);if(k==='y')P.y=v;else add(k,v)}}   // rain: arm up, claws closing, fist opening on the burst of the mirror
-    else{const u=gt-th.tl+REL;if(u<=0||u>=3.2)continue;found=true;for(const k in G.plainte){const v=cle(u,G.plainte[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
+    else{let u=gt-th.tl+REL,K=G.plainte,lim=3.2;
+      if(i===0&&!ill){K=G.plainte2;lim=4.7;   // the Illusion answers: the instants of the maquette (2nd release at 2.8) are laid on the real ones, no jump
+        const il=S.threats.find(o=>o.k==='wail'&&o.ill&&o.t0>th.t0&&o.t0-th.t0<3);if(il){const D=il.tl-th.tl;if(D>.2){const g=gt-th.tl;u=g<D?REL+g/D*(2.8-REL):2.8+(g-D)}}}
+      if(u<=0||u>=lim)continue;found=true;for(const k in K){const v=cle(u,K[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
   if(i<3&&!ill){const e=S.echoA||0;if(e>0){add('bg',.5*e);add('bd',-1.3*e);add('serre',1.2*e);add('tete',-.2*e);add('vent',.9*e);P.choc=Math.max(P.choc,.3*e)}}   // rage: arms opened in a cross, still
-  if(i===0&&S.vdA>0){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance
+  if(i===0&&S.vdA>0&&!found){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance
   if(i===0&&!ill){const u=gt-S.bossFlash+.45;if(S.bossFlash!=null&&u>=.45&&u<2){for(const k in G.touchee){const v=cle(u,G.touchee[k]);if(k==='x')P.x=v*.6;else if(k==='y')P.y=v;else P[k]=v}P.mains=false}}   // hit: thrown open, then back
   if(cast&&!found){add('bg',.55*Math.min(cast,1));add('serre',1);add('vent',.5)}
   if(ko>0){add('vent',.6+ko*1.4);add('tete',ko*.4);add('bg',ko*.8);add('bd',-ko*1.2)}
@@ -184,7 +202,8 @@ function body(x,y,alpha,i,cast,ko,ill){
   sx.setTransform(k,0,0,k,-b[0]*k,-b[1]*k);place(sx,0,0);
   draw(sx,T,P,alpha<.999?A.n.ghost:A.n.main,F);sx.setTransform(1,0,0,1,0,0);
   ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore()}
-return{body,pose}})();
+const parity=th=>th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
+return{body,pose,par:parity}})();
 function drawBoss2(){
   const A=voiceAnim();
   let ko=S.mode==='ko'&&S.phase===2?clamp((gt-S.koT)/2,0,1):0;
@@ -220,7 +239,8 @@ function drawBoss2(){
 }
 function drawVoice(i,alpha,cast,ko,pos){
   if(alpha<=0)return;
-  const p=pos||voicePos(i),x=p.x,y=p.y-ko*60;
+  const p=pos||voicePos(i),x=p.x,y=p.y-ko*60,vk=VK[i]||1;
+  ctx.save();if(vk!==1){ctx.translate(x,y);ctx.scale(vk,vk);ctx.translate(-x,-y)}
   // orbiting mirror shards, behind the body
   ctx.save();ctx.globalAlpha*=alpha;
   for(let k=0;k<7;k++){const a=rt*.7+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26,front=Math.sin(a)>0;if(front)continue;shard(ox,oy,9+k%3*3,a)}
@@ -229,7 +249,7 @@ function drawVoice(i,alpha,cast,ko,pos){
   ctx.save();ctx.globalAlpha*=alpha;
   if(cast)glow(x-84,y-62,36,'rgba(190,150,255,.95)',.9);
   for(let k=0;k<7;k++){const a=rt*.7+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26;if(Math.sin(a)>0)shard(ox,oy,9+k%3*3,a)}
-  ctx.restore();
+  ctx.restore();ctx.restore();
 }
 /* the keeper's lantern (a Watcher's lantern, turquoise flame): position after the mirror face shatters */
 function lanternPos(t,fx,fy){const C=CINE_P1,d=t-C.drop;

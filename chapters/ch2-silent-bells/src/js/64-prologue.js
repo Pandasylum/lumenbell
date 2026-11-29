@@ -216,7 +216,7 @@ const SP={
      mirror (I): a mirror of the hall (one of the floating shards) explodes into fragments that fly for `fly` s (wandering, then
      settling) before darting at the Watcher; dance (I, final assault): the volley goes through the mirrors, orbs leave the mirror
      after `split` of their flight, `settle` s after the last orb the mirrors explode */
-  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:248}},
+  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
   /* rain (I): the mirror bursts, its fragments are thrown across the hall for `fly` s (1.5 x .85: a little quicker), changing direction
      `turns` [min, max] times at random spots of `area`, then settle above the mirror and dart one after the other in random order.
      Same for the mirror dance (final assault). draw = drawing scale of the fragments (phone). */
@@ -316,7 +316,7 @@ function P2(stage,f,b,final,rage){
     for(let k=0;k<n;k++){if(k)s+=gaps();sl.push(s)}
     for(let k=0;k<n;k++){const a=sl[ord[k]];T.push({k:'shard',fly:1,dn:dn?1:0,si,fi:k,fn:n,fd,way:scatter(),tw:.42*f,t0:t,tl:a+.42*f,ti:a+.95*f})}
     return s};
-  const rain=cast('rain',()=>{const G=RAIN[S.d.m<1?'hard':'normal'];const s=shatter(mirrorPick(1)[0],VX.rain[K],()=>G[0]+Math.random()*(G[1]-G[0]));t=s+1.3*f});
+  const rain=cast('rain',()=>{const G=RAIN[S.d.m<1?'hard':'normal'],n0=T.length;const s=shatter(mirrorPick(1)[0],VX.rain[K],()=>G[0]+Math.random()*(G[1]-G[0]));T.slice(n0).forEach(x=>x.fa=1);t=s+1.3*f});   // maquette: the fragments come out of the mirror-face of the Voice (fa), not out of a mirror of the hall
   // final assault, mirror dance: a volley goes through the mirrors (orbs leave by 1 mirror in Easy, 2 in Normal and Hard), then
   // each mirror explodes into its fragments; real and illusory orbs as in a volley, gaps by spaceImpacts
   const dance=cast('dance',()=>{const D=VX.dance,nm=D.mirrors[K],ms=mirrorPick(nm),n=D.n[K],ill=Math.min(D.ill[K],n-1),fake=new Set();
@@ -340,6 +340,7 @@ function P2(stage,f,b,final,rage){
   if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
+  {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
   // the spell the riposte shows: the echo rage (its own counter), a wail, a rain of fragments, otherwise a volley (dance included)
   T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
@@ -392,7 +393,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
     else if(c.kind==='wail')mk=sh=>{const t0=endTl+dl+sh;return{k:'wail',rp:1,t0,tl:t0+R.wail.tl*f,ti:t0+(R.wail.tl+R.wail.run)*f,real:true}};
     else if(c.kind==='rain'){const sh0=c.ths.find(x=>x.k==='shard'&&x.fly);if(!sh0)continue;const Z=R.rain,lastTi=Math.max(...c.ths.filter(x=>x.k==='shard').map(x=>x.ti));
-      mk=sh=>{const ti=lastTi+dl+sh,tl=ti-Z.dart*f,a=tl-Z.tw*f,fd=Z.fly*f;return{k:'shard',fly:1,dn:0,rp:1,bk0:1,si:sh0.si,fi:0,fn:1,fd,way:scatterWay(),tw:Z.tw*f,t0:a-fd,tl,ti}}}
+      mk=sh=>{const ti=lastTi+dl+sh,tl=ti-Z.dart*f,a=tl-Z.tw*f,fd=Z.fly*f;return{k:'shard',fly:1,dn:0,rp:1,bk0:1,fa:1,si:sh0.si,fi:0,fn:1,fd,way:scatterWay(),tw:Z.tw*f,t0:a-fd,tl,ti}}}
     else continue;
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
@@ -408,15 +409,17 @@ function fooled(th){th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool
   noteImpact(nt.ti);say(_('The reflection comes back.','Le reflet revient.'))}
 /* a fragment of an exploding mirror: leaves the mirror, wanders (shrinking wobble) then settles at its own spot above it */
 function fragPos(th,at){
-  const m=shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,e=eout(k),w=60*(1-k)*Math.min(1,k*6);
+  const m=th.fa?faceMirror():shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,e=eout(k),w=60*(1-k)*Math.min(1,k*6);
   if(th.way){   // rain: thrown from the mirror to random spots of the hall (a burst, slowing, then a new direction), then home
-    const Q=[m,...th.way,{x:hx,y:hy}],L=Q.length-1,u=Math.min(k*L,L-1e-6),i=Math.floor(u),q=eout(u-i),j=10*Math.min(1,k*6)*(1-k);
+    const Q=th.fa?[m,...th.way]:[m,...th.way,{x:hx,y:hy}],L=Q.length-1,u=Math.min(k*L,L-1e-6),i=Math.floor(u),q=eout(u-i),j=10*Math.min(1,k*6)*(1-k);
     return{x:lerp(Q[i].x,Q[i+1].x,q)+Math.sin(rt*9+th.fi*2.1)*j+(k>=1?Math.sin(rt*1.7+th.fi)*3:0),y:lerp(Q[i].y,Q[i+1].y,q)+Math.cos(rt*8+th.fi*1.3)*j*.8+(k>=1?Math.cos(rt*1.3+th.fi)*3:0)}}
   return{x:lerp(m.x,hx,e)+Math.sin(rt*6+th.fi*2.1)*w+(k>=1?Math.sin(rt*1.7+th.fi)*3:0),y:lerp(m.y,hy,e)+Math.cos(rt*5+th.fi*1.3)*w*.8+(k>=1?Math.cos(rt*1.3+th.fi)*3:0)}}
+/* the mirror-face of the Voice (maquette: the rain of shards is born there) */
+function faceMirror(){const p=voicePos(0);return{x:p.x,y:p.y-96,s:24}}
 function shardPos(si){const s=SHARDS[si];return{x:s.x+Math.sin(rt*.4+s.o)*12,y:s.y+Math.cos(rt*.5+s.o)*8,s:s.s}}
 /* where a wail comes from: the face (fx, fy) and the point where the tears fall into the water (x0, where the wave leaves) */
 function wailSrc(th){const Z=SP.tear.fall;
-  if(th.ill){const I=SP.wail.ill;return{fx:I.x,fy:I.y+Math.sin(rt*1.6)*8-96,x0:I.x+Z.ill,a:.6}}
+  if(th.ill){const I=SP.wail.ill;return{fx:I.x,fy:I.y+Math.sin(rt*1.6)*8-96*VK[1],x0:I.x+Z.ill,a:.6}}
   const i=th.rp?4:th.pe?3:0,p=voicePos(i);return{fx:p.x,fy:p.y-96,x0:p.x+Z[th.rp?'rp':th.pe?'pe':'voice'],a:i?.6:1}}
 /* the tears of a wail (drawing only, same times as the cast): they are born at the eyes and the mouth, run down the face and the robe, drip,
    fall into the water at the fall point (x0); the wave leaves it at `tl` */
@@ -464,7 +467,7 @@ function mirrorTells(){
   const lit={};
   for(const th of S.threats){if(th.k==='orb'&&th.vsi!=null){const e=lit[th.vsi]||(lit[th.vsi]={on:99,off:th.ti+.3});e.on=Math.min(e.on,th.t0-.6)}}
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
-    if(gt>=th.t0-.45&&gt<th.t0){const m=shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
+    if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
     ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function drawOrbs(){
@@ -475,7 +478,7 @@ function drawOrbs(){
       const k=(gt-th.t0)/(th.tl-th.t0),R=VOICE_FX.ring,rx=HX+30,ry=HY;ctx.save();ctx.strokeStyle=`rgba(244,236,255,${.25+.65*k})`;ctx.lineWidth=2+2*k;
       ctx.beginPath();ctx.arc(rx,ry,R.r0*(1-k)+9,0,Math.PI*2);ctx.stroke();glowC(rx,ry,24+18*k,'201,168,255',.3*k);ctx.restore();continue}
     if(th.k==='orb'||th.k==='back'){
-      const back=th.k==='back',h=back?{x:HX-110,y:HY-56}:voiceHand(th.src,1),tx=HX+(back?30:14),ty=HY; // a returning reflection lands on the real hit point (HX+30, as HIT elsewhere), not on the Watcher's centre
+      const back=th.k==='back',h=back?{x:HX-110,y:HY-56}:voiceHand(th.src,1,th),tx=HX+(back?30:14),ty=HY; // a returning reflection lands on the real hit point (HX+30, as HIT elsewhere), not on the Watcher's centre
       let x,y,r=17,a=1,p=0,dash=th.real?0:1,trail=null;
       if(gt<th.tl){const k=(gt-th.t0)/(th.tl-th.t0);if(back){const e=eout(k);x=lerp(tx,h.x,e);y=lerp(ty,h.y,e)-Math.sin(Math.PI*k)*30;dash=1-k}else{x=h.x;y=h.y;r=5+12*k}}
       else{p=(gt-th.tl)/(th.ti-th.tl);
@@ -501,8 +504,8 @@ function drawOrbs(){
       ctx.restore();
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone
-        (S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
-        if(!th.bk0){th.bk0=1;if(!th.fi){const m=shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
+        if(!th.fa)(S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
+        if(!th.bk0){th.bk0=1;if(!th.fi){const m=th.fa?faceMirror():shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
       const o=th.from!=null?{x:voicePos(th.from).x,y:voicePos(th.from).y-90,s:24}:th.fly?{...fragPos(th,Math.min(gt,th.t0+th.fd)),s:SP.mirror.size}:shardPos(th.si),tx=HX+16,ty=HY-10;let x,y,a=1,ang;
       if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);glowC(x,y,30*SP.mirror.draw,'220,200,255',.8*k)}
       else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);if(!th.sf){th.sf=1;burst(tx+30,ty-20,10,'#f2ecff',5,.4)}}}
