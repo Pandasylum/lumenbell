@@ -1,6 +1,6 @@
 # Chapitre II : cinématiques et Voix (session `docs/c2-cinematiques`)
 
-Date : 2026-11-29. Statut : **validé** (A12, A13, A14, A15 validées par Kevin). Rendu seulement : valeurs, textes, sons et rythme inchangés.
+Date : 2026-11-29. Statut : **validé** (A12 à A16 validées par Kevin). Rendu seulement : valeurs, textes, sons et rythme inchangés.
 
 Références : `da/maquette-a12-phare.html` (cinématiques de l'Ancien), `da/maquette-a11.html` (phase II), voir aussi `docs/decisions/2026-11-28-ancien-phare-da.md`.
 
