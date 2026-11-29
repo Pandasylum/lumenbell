@@ -472,3 +472,6 @@
 - En entrant dans le Chapitre I depuis le hub, la musique du menu part toute seule, sans toucher l'écran.
 ## 2026-11-28 · engine/son-par-scene
 - Ce que le joueur verra : rien encore ; le moteur sait charger les sons scène par scène, le Chapitre I s'y branchera ensuite.
+## 2026-11-29 · engine/compteur-qualite
+- Ce que le joueur verra : sur téléphone, le Chapitre II allège ses lueurs tout seul si le jeu rame, comme le Chapitre I.
+- Avec `?fps=1` dans l'adresse, un petit compteur d'images par seconde s'affiche en haut à gauche ; sans, rien ne change.
