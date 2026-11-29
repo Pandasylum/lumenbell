@@ -502,3 +502,5 @@
 - 2026-11-29 (DA C2 lot 2, Voix) : la Voix creuse bouge enfin comme sur la maquette : robe, rubans et filaments qui ondulent, bras et griffes qui lancent, mains au visage pour la plainte, bras en croix pendant la rage, recul quand elle est touchée ; ses échos et clones sont entiers et articulés, sans reflet.
 
 - Menu : le contour de focus des tours et du bouton de leur carte n'apparaît plus qu'à la navigation au clavier (Tab ou flèches) ; à la souris ou au doigt, les tours restent sans contour.
+- 2026-11-29 (DA C2 lot 3, sorts de la Voix) : les orbes illusoires sont des anneaux creux en pointillé épais, bien lisibles ; les orbes réelles laissent une courte traînée, les éclats de verre sont taillés et brillent, la vague de larmes est de l’eau violette à crête blanche.
+- Les ripostes (rayon, ricochet sur le miroir, clochette) et le contre de l’Écho se dessinent en or avec un éclat à l’impact sur le visage ; rien ne change dans le rythme ni les instants d’impact.
