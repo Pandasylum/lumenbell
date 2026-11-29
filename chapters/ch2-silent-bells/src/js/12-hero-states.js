@@ -110,7 +110,7 @@ const SHOCK={shake:13,hitstop:.11,flash:.4,flashDecay:2.2,ringLife:.35,recoilPx:
   final:{shake:16,hitstop:.14,flash:.8},
   /* the Voice's three ripostes (volley / rain / wail) keep the shock above (stop, shake, flash of Ember Bridge) and add a
      spell-specific impact on her (sound `fx`, `n` warm sparks of colour `col`); timing and riposte rules unchanged */
-  hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
+  hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},dance:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
   tint:{2:['#ffffff','#dffcf6','#8fe8d8'],1:['#ffffff','#e2d2ff','#b48cff'],3:['#ffffff','#b8fff4','#4fe0cc']},
   /* phase III, per form (sound `snd` with `body`, bell or wet fx `fx`, particles `tint` n each of speed `spd`, life `life`, gravity `g`):
      form I = the tower made of the King, rusted metal and bell (metal sparks, bell ring); form II = the jellyfish's own
