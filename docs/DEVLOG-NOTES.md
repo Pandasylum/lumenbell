@@ -475,3 +475,5 @@
 ## 2026-11-29 · engine/compteur-qualite
 - Ce que le joueur verra : sur téléphone, le Chapitre II allège ses lueurs tout seul si le jeu rame, comme le Chapitre I.
 - Avec `?fps=1` dans l'adresse, un petit compteur d'images par seconde s'affiche en haut à gauche ; sans, rien ne change.
+## 2026-11-29 · engine/kit-da
+- Ce que le joueur verra : intro et outro du Chapitre I identiques à l'écran ; en coulisses, leurs images préparées sont libérées à la fin de chaque scène (moins de mémoire sur téléphone).
