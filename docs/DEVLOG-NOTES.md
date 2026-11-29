@@ -504,3 +504,4 @@
 - Menu : le contour de focus des tours et du bouton de leur carte n'apparaît plus qu'à la navigation au clavier (Tab ou flèches) ; à la souris ou au doigt, les tours restent sans contour.
 - 2026-11-29 (DA C2 lot 3, sorts de la Voix) : les orbes illusoires sont des anneaux creux en pointillé épais, bien lisibles ; les orbes réelles laissent une courte traînée, les éclats de verre sont taillés et brillent, la vague de larmes est de l’eau violette à crête blanche.
 - Les ripostes (rayon, ricochet sur le miroir, clochette) et le contre de l’Écho se dessinent en or avec un éclat à l’impact sur le visage ; rien ne change dans le rythme ni les instants d’impact.
+- Chapitre II, phase I : après la rage Écho et cercle, la lanterne se charge, un silence tombe, puis un cercle d’or se déploie, brise les deux reflets et frappe la Voix dans une gerbe de lumière.

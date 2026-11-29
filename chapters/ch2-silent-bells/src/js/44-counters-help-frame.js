@@ -40,6 +40,41 @@ function counterWail(k){
   for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(255,${230-i*8},${170-i*20},${(.7-i*.15)*(1-e*.7)})`;ctx.lineWidth=5-i;ctx.beginPath();ctx.ellipse(x-i*14,y,16+i*3+e*20,60+e*40,0,-Math.PI*.45,Math.PI*.45);ctx.stroke()}
   for(let i=0;i<6;i++){const m=(e*1.6+i/6)%1;glowC(x-m*60+Math.sin(i*2.3)*8,y+Math.sin(i*5.1)*(30+e*30),9,'255,236,170',.7*(1-m)*(1-e))}
   if(u>=1)glowC(vp.x,vp.y-90,80,'150,255,235',.5*Math.sin(Math.PI*clamp((e-1/CNT2.reach)/(1-1/CNT2.reach),0,1)))}
+/* rage counters, built in three reusable pieces (the maquette's charge / apotheose, in the riposte's own k scale, no sound):
+   chargeFx = the lantern gathers light (rays closing in, rings, white core) between ka and kb; apotheoseFx = the burst on the Voice
+   after the hit (pillar, rays, rings, spark motes) between kb and kc. Phases II and III reuse them with their own windows. */
+function chargeFx(k,ka,kb,x,y){
+  const u=(k-ka)/(kb-ka);if(u<=0||u>=1)return;const o=Math.min(1,u*4,(1-u)*6+.2);
+  glowC(x,y,150,'255,200,90',.55*o);
+  for(let i=0;i<30;i++){const a=i*2.399,q=(u*2.2+i*.137)%1,r=(1-q)*(150+(i%7)*26),r2=r+14+26*q;
+    ctx.strokeStyle=`rgba(255,214,120,${q*o})`;ctx.lineWidth=1.5+2.5*q;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}
+  for(let i=0;i<3;i++){const q=(u*2.4+i/3)%1,r=120*(1-q)+8;ctx.strokeStyle=`rgba(255,214,120,${.9*q*o})`;ctx.lineWidth=2+3*q;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
+  glowC(x,y,30+80*u,'255,252,230',u*o);glowC(x,y,12+16*u,'255,253,240',u)}
+function apotheoseFx(k,kb,kc,x,y){
+  const u=(k-kb)/(kc-kb);if(u<0||u>1)return;const a=1-clamp((u-.1)/.5,0,1),w=130*eout(clamp(u/.1,0,1))*a;
+  if(a>0){const g=ctx.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,'rgba(255,200,90,0)');g.addColorStop(.5,`rgba(255,255,244,${a})`);g.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=g;ctx.fillRect(x-w,0,w*2,GY+10);
+    for(let i=0;i<18;i++){const an=i*Math.PI*2/18+.13,r0=22+240*u,r1=r0+(i%3?80:170)*a;ctx.strokeStyle=`rgba(255,226,140,${a})`;ctx.lineWidth=(i%3?3:6)*a;ctx.beginPath();ctx.moveTo(x+Math.cos(an)*r0,y+Math.sin(an)*r0);ctx.lineTo(x+Math.cos(an)*r1,y+Math.sin(an)*r1);ctx.stroke()}}
+  for(let i=0;i<3;i++){const v=(u-i*.12)/.6;if(v>0&&v<1){const r=30+330*eout(v);ctx.strokeStyle=`rgba(255,226,140,${1-v})`;ctx.lineWidth=14*(1-v)+1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}}
+  for(let i=0;i<30;i++){const px=x+((i*97)%300-150)+Math.sin(u*5+i)*10,py=y+80-((i*53)%140)-u*(50+(i%5)*30),al=(1-clamp((u-.6)/.4,0,1))*clamp(u/.15,0,1);glowC(px,py,5+(i%3)*2,'255,236,170',.9*al)}
+  if(u<.2)glowC(x,y,260,'255,248,220',.5*(1-u/.2))}
+/* riposte of the echo rage (phase I): charge at the lantern, silence, surge, then a gold circle that breaks the two reflections
+   and strikes the Voice at the usual hit moment, with the apotheosis on her. Same window and same hit as every riposte. */
+const ECHO_K={charge:[0,.12],surge:[.18,.22],end:.95};
+function counterEcho(k){
+  const L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
+  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y);   // then silence up to the surge: nothing moves
+  const s=(k-E.surge[0])/(E.surge[1]-E.surge[0]);if(s>0&&s<1){const r=40+560*eout(s);ctx.strokeStyle=`rgba(255,226,140,${1-s})`;ctx.lineWidth=18*(1-s)+2;ctx.beginPath();ctx.arc(L.x,L.y,r,0,Math.PI*2);ctx.stroke();glowC(L.x,L.y,300*(1-s)+40,'255,248,225',1-s)}
+  if(k>CNT2.from&&k<CNT2.to){
+    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),q=clamp((k-CNT2.from)/(kh-CNT2.from),0,1),al=1-e*.8,D=Math.hypot(V.x-L.x,V.y-L.y);
+    ctx.strokeStyle=`rgba(255,200,90,${.3*al})`;ctx.lineWidth=20*(1-e)+4;ctx.beginPath();ctx.arc(L.x,L.y,D*eout(q),0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,240,180,${al})`;ctx.lineWidth=6*(1-e)+2;ctx.stroke();
+    goldLine([L,{x:lerp(L.x,V.x,eout(q)),y:lerp(L.y,V.y,eout(q))}],5*(1-e)+2,al);
+    [1,2].forEach(i=>{const p=voicePos(i),d=Math.hypot(p.x-L.x,p.y-L.y);
+      const bq=1-Math.pow(1-Math.min(.98,d/D),1/3),kk=CNT2.from+(kh-CNT2.from)*Math.min(bq,.9),f=clamp((k-kk)/.14,0,1);
+      if(f<=0){glowC(p.x,p.y-40,70,'176,124,255',.5)}
+      else{for(let j=0;j<8;j++){const a=j*.8+i,r0=10+60*f,r1=r0+30*(1-f);ctx.strokeStyle=`rgba(255,244,200,${1-f})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r0,p.y-40+Math.sin(a)*r0);ctx.lineTo(p.x+Math.cos(a)*r1,p.y-40+Math.sin(a)*r1);ctx.stroke()}glowC(p.x,p.y-40,90*(1-f)+20,'255,236,170',.8*(1-f))}});
+    counterImpact(V,e)}
+  apotheoseFx(k,kh,E.end,V.x,V.y)}
 /* one-shot sounds of the riposte variants, at the moment the laser / wave leaves, and at the ricochet */
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
@@ -54,7 +89,7 @@ function drawCounter(){
        volley = a laser straight at the Voice; rain = a small laser that ricochets on a mirror of the hall, then hits the Voice;
        wail = the bell of the staff rings and sends a light wave that unsettles the Voice and calms the despair */
     const sp=S.cnt.spell;
-    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);
+    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);
     else counterBeam(k)}
   else if(S.cnt.k===3)counter3(k);   // 40-boss-drowned-beacon.js
   ctx.restore();
