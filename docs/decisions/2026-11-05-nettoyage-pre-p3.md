@@ -9,4 +9,4 @@
 - Conservés car référencés : `docs/CH2-SPEC.md`, `site/`, `dist/`.
 - `legacy/silent-bells.source.html` (import d'origine du Chapitre II, figé) archivé dans `archives/chapters/ch2-silent-bells/legacy/`. Seul un commentaire de `build/build_ch2.py` le citait ; aucun build ni test ne le lit.
 
-Détail et inventaire : [docs/AUDIT-NETTOYAGE.md](docs/AUDIT-NETTOYAGE.md).
+Détail et inventaire : [archives/docs/AUDIT-NETTOYAGE.md](../../archives/docs/AUDIT-NETTOYAGE.md).
