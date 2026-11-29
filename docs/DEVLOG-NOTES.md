@@ -359,3 +359,124 @@
 - Phare Noyé : les séries de sorts (combos) suivent un tableau par difficulté, partie et rage.
 
 - Phare Noyé (partie 2) : plus d’ondes sonores après les cloches ; les cloches lancées et rappelées restent.
+
+- 2026-11-27 (direction artistique, documentation seule) : rien ne change dans le jeu pour l’instant.
+- À venir : refonte visuelle de tout le jeu avant le Chapitre III, Colosse en trois quarts vu d’en bas, lanterne à cage vitrée.
+
+## 2026-11-27 · charte graphique (docs)
+- Rien de nouveau à l'écran pour l'instant : la charte fixe la palette et le rendu à suivre pour les prochains décors et personnages.
+- Le joueur ne voit aucun changement dans les chapitres actuels ; la direction artistique sera visible à partir du lot 1 (pont en essai).
+
+## 2026-11-27 · décor du pont (phase I)
+- Le pont se joue désormais sous un ciel du soir, une grande lune sombre derrière le Colosse, des crêtes et des tours au loin, avec une brume qui glisse lentement.
+- Les arches du pont laissent voir une lueur chaude qui palpite ; les dalles ont une arête éclairée et le parapet est ébréché.
+
+## 2026-11-27 · brèche de fin de phase I
+- Au coup de marteau, des fissures de braise partent du point d'impact, puis le tablier se brise en blocs qui basculent et tombent avec leurs dalles et un morceau de parapet.
+- La brèche reste ouverte et calme : bords de pierre éclairés par dessous, colonne de lumière chaude de la Fonderie, braises qui montent et poussière qui retombe.
+
+## 2026-11-27 · nouveau Veilleur (maquette A9)
+- Le Veilleur (et la Veilleure) apparaît de trois quarts, tourné vers le boss : capuche à visière lumineuse, mantelet, cape bleu nuit et tabard crème, avec un liseré chaud du côté de la lanterne.
+- La lanterne a un anneau, un toit de laiton, une cage vitrée où la flamme vacille et une clochette qui pend sous un bras ; le rayon de riposte et le bouclier brillent sans flou coûteux.
+
+## 2026-11-27 · Colosse A9 au pont
+- Au pont, le Colosse a son nouveau corps : de trois quarts, tourné vers le Veilleur, épaules en enclume, boule hérissée au bout de sa chaîne.
+- Il arme la masse en se cambrant, se couche sur le coup, puis se redresse en arrachant sa chaîne ; ses jambes restent plantées et ses bras ne s'étirent jamais.
+
+## 2026-11-27 · Colosse : boule et marteau
+- Pour l'attaque au marteau, le Colosse passe sa boule en bandoulière, empoigne le marteau par-dessus l'épaule et frappe à deux mains jusqu'au Veilleur.
+- Entre les coups du combo, il arrache le marteau du sol et le relève sans le lâcher, puis le range dans son dos, tête au-dessus de l'épaule.
+- Entre deux attaques, le Colosse avance de deux pas lourds qui font trembler le pont puis regagne sa place ; il suit le Veilleur du regard, ses yeux s'embrasent avant de frapper, de la fumée sort de ses naseaux.
+
+## 2026-11-27 · Veilleur vivant
+- Le Veilleur porte une grande cape qui flotte au vent ; au repos il respire, tourne la tête, sa lanterne se balance et sa visière brille par instants.
+- Quand il bloque, il plante son appui et porte la lanterne en avant ; quand il esquive, il se ramasse, bondit et retombe en se tassant, puis revient doucement en garde.
+
+## 2026-11-27 · Ripostes de la phase I
+- Quand le Colosse encaisse un coup (boule rebondie, orbe, estoc, bague, dernier coup), l'image se fige un instant, un éclair à moitié transparent le traverse, des éclats jaillissent et il recule, ses fissures s'ouvrent.
+- En rage, il rugit entouré de flammes découpées, sa peau se fend pièce par pièce ; quand la bague éteint ses flammes, il ploie sur ses jambes. Sa queue traîne derrière lui, toujours accrochée à son bassin.
+- Le Veilleur lève sa lumière pour l'orbe, fonce pour l'estoc, frappe le sol de sa bague et ouvre son halo pour le dernier coup.
+- Au fond de la Fonderie, le Colosse vole devant un haut fourneau, un creuset qui verse sa coulée dans la lave et une chaîne rompue ; la petite lanterne orange du mur pulse tout le combat.
+- Griffes, tornades de feu des ailes, débris et boule de feu ont le même dessin que le Colosse de la phase I ; après une esquive parfaite, l'éclat, l'aile déchirée ou le bloc renvoyé répondent au coup.
+- Quand une attaque finit par un coup de queue, la riposte reste celle de l'attaque de départ ; le rayon et l'éclat arrivent au même endroit.
+- Après la première rage, le creuset du palan avance et cogne le Colosse, le rayon coupe un câble et la lave se verse sur lui ; le creuset revient vide, pendu à un seul câble.
+- À la fin de la deuxième rage (Difficile), le creuset vide pendouille, le cogne, puis tombe sur sa tête et sombre avec lui : il ne reste que le chariot et des bouts de chaîne.
+- Les fins de rage durent maintenant environ cinq secondes : le creuset avance, cogne, un câble saute, la lave tombe sur le Colosse, puis le creuset revient vide.
+- Contre des ailes : une lame de lumière en croissant fend les flammes ; contre des débris : des éclats de pierre dorés filent dans le rayon. Les ailes du Colosse ont le dessin de la maquette.
+- Le coup de chaîne n'agrippe plus : la boule à pointes balayée au bout de la chaîne frappe directement le Veilleur, puis rebondit et revient au poing du Colosse (phases I et III).
+- Quand le Colosse encaisse un coup, son buste et sa tête vacillent trois fois avant de se stabiliser.
+- Quand le Colosse s'enrage, des flammes jaillissent tout autour de lui au lieu d'un cercle qui s'étend : plus rien ne ressemble à une attaque à parer.
+- Le contre de la première rage lance une lame de lumière en croissant qui court sur le pont jusqu'au Colosse, au lieu d'un cercle plat sous les pieds du Veilleur.
+- Les rayons de la lanterne, partout dans le Chapitre I, sont maintenant des coins de lumière dorés comme en phase I ; les impacts des phases II et III éclatent en étoiles et en flammes découpées, sans cercles ni halos bleus.
+- Le contre de la première rage est plus spectaculaire : fissure de lumière dans le pont, trois vagues, colonne de lumière sur le Colosse dont les flammes de rage sont arrachées et s'envolent.
+- En phase II, le Colosse descend en battant des ailes dans une traînée de feu, respire et bouge au repos, tombe en tournoyant dans la lave et jaillit du four ; chaque contre a son effet, et le coup ultime arrache des plaques d'armure.
+- Le Colosse arrive en volant, ailes ouvertes, et reste en vol en combat, jambes pendantes ; le contre des débris fait tomber trois colonnes de lumière sur lui.
+- À la fin de la phase II, le Colosse tombe ailes repliées, se pose doucement dans la lave, puis se redresse, déploie ses ailes et s'envole par la cheminée, sans effets qui s'empilent.
+- Quand le Colosse tombe, ses ailes restent ouvertes et frémissent dans l'air ; elles ne se replient qu'au contact de la lave, sans traînée de feu.
+- En phase III, le Colosse brandit son marteau à deux mains (il le range dans le dos sinon), décroche et lance la boule enchaînée, sort ses griffes, charge en vraie course jusqu'au piétinement et au geyser, souffle et lance trois tornades de feu ; il respire et bouge au repos.
+- À la fin du combat, le Colosse tombe en avant, reste étalé, tente de se relever, finit à genoux la tête basse quand la cloche lui répond, son feu s'éteint ; le rayon du fanal le touche en pleine poitrine et la pierre noire se répand depuis ce point.
+- En rage, le Colosse du Clocher se retourne d'un pivot (on le voit de dos, marteau sanglé), fouette le Veilleur de sa vraie queue au ras du sol puis de haut en bas, et se retourne en retombant lourdement.
+- Ses explosions deviennent une onde : il aspire le feu, abat ses poings et une vague de flammes court sur les dalles jusqu'à la garde.
+- Phase I : fond noir avant le combat ; souffle et jets de flammes en cônes découpés ; la fureur ouvre des fissures de braise et fait tomber un bloc de pierre en feu.
+- Les rochers que le Colosse lance (Fonderie et Clocher) sont de vrais blocs de sa pierre, à facettes et veinés de braise, avec une traînée de braises.
+- Au Clocher, chaque riposte a son image : le rayon du sceptre repousse le marteau ou renvoie la boule en plein torse, cinq comètes frappent son cœur, la grande cloche l'assomme (mains sur la tête).
+- Sa rage se brise sous la cloche et la foudre : la première foudre fait céder l'enclume de son épaule ; ses ailes brûlent et retombent quand il reprend vie, et la foudre de la seconde vie lui brise la grande corne.
+- Le sommet du Clocher change de visage : lune rose au-dessus d'une mer de nuages, tours de l'ordre perchées sur leurs éperons, brumes qui dérivent, beffroi de pierre enneigé et sa grande cloche dorée.
+- Les dalles fuient vers le vide entre les créneaux ; le fanal attend, éteint, sur son socle au premier plan, jusqu'à ce que le Veilleur l'allume à la fin.
+- Au Clocher, le Colosse appelle une nuée de cendre qui crache une pluie de braise ; en Difficile, il crache des cœurs de braise qui clignotent puis éclatent en colonnes de feu.
+- Il arrache des blocs du dallage et les lance à deux mains ; son cri fait trembler le Clocher et la maçonnerie tombe droit sur le Veilleur.
+- Au loin, les tours de l'ordre ont la silhouette des flèches du pont, sous une lune plus sombre.
+- La fin du Chapitre I devient une vraie scène : la cloche sonne, la foudre frappe le Colosse, qui tombe à genoux et lâche sa masse ; le Veilleur saute sur lui, coupe ses deux ailes d'un tir de lanterne chacune, puis le frappe au cœur. Le Colosse s'écroule, le fanal s'allume et le fige en pierre, la cloche sonne le glas.
+- Un plan large montre les Flèches qui répondent une à une, sauf le Phare Noyé, muet ; puis un plan final au clair de lune : le Colosse de pierre, l'anneau du Veilleur à sa main, le marteau et les ailes restés au sol. La carte de fin arrive en bas, quelques secondes après.
+- À la fin du Chapitre I, le plan final sur le Colosse de pierre se tient d'abord seul pendant 7 secondes, puis l'outro (la première fois), puis la carte de fin.
+- On peut ouvrir directement cette fin avec `?fin=1` à la suite de l'adresse du chapitre : rien n'est sauvegardé.
+
+- Ce que le joueur verra (Chapitre II, phase I) : un grand miroir fêlé en ogive derrière la Voix, une brume qui glisse dans les arches, un sol inondé qui reflète la salle.
+
+- Ce que le joueur verra (moteur du son) : rien pour l'instant, le jeu sonne exactement pareil ; le moteur sait désormais jouer de vrais enregistrements, qui remplaceront peu à peu les sons synthétisés.
+
+- Ce que le joueur verra (cadres et polices) : les boutons, cartes, menus, pause et réglages ont des cadres de papier découpé aux couleurs du chapitre, et les textes passent en petites capitales (Alegreya).
+- Le titre « Lumen|bell » reçoit un filet et une cloche, sans halo, au menu comme à la fin des intros.
+- Ce que le joueur verra (Chapitre I, bruitages) : de vrais bruitages à la place des sons synthétisés, avec le souffle du Colosse distinct de la respiration du Veilleur au blocage, à l'esquive, au coup reçu et à la chute ; la cloche sourde à l'entrée de la phase III et le glas à la fin.
+- Ce que le joueur verra (onomatopées) : plus aucun mot de coup ou de cri à l'écran dans le Chapitre I ; seuls les titres de phase restent, et chaque coup se comprend par le son et la réaction.
+
+- Ce que le joueur verra (retours d'écoute, bruitages) : un cri du Colosse plus grave et plus puissant, des sorts qu'on entend partir puis frapper, des coups sur le Colosse qui sonnent comme de la pierre, et des bruitages plus discrets sous l'ambiance.
+- Ce que le joueur verra (phase II) : à la fin de la 2e rage, le creuset, le câble tranché, la lave et la chute sont enfin sonorisés.
+- Ce que le joueur verra (phase II, 1re rage) : la fin de rage a aussi ses sons : creuset qui cogne, câble tranché, fonte qui se verse sur le Colosse, creuset qui repart, croûte qui éclate.
+## 2026-11-28 · hub : direction artistique (documentation)
+- Ce que le joueur verra : rien ne change encore dans le jeu ; la direction du hub est fixée (nuit neutre, six tours en ellipse, Chapitre I devant à gauche).
+- Ce que le joueur verra plus tard : un Veilleur de trois quarts tourné vers la tour choisie, et un son propre au hub (une cloche par tour, souffle à l'entrée).
+
+- Ce que le joueur verra (intro et outro du Chapitre I) : l'intro suit la montagne, la vallée et le pont jusqu'à la chaîne qui cède, puis le Colosse, d'abord une ombre aux yeux de braise, grimpe au parapet et sort de l'ombre à la lumière de la lanterne. L'outro montre la statue de pierre au matin, les vallées, les Flèches qui répondent de sommet en sommet, le Phare muet, le Veilleur sur le sentier, puis le carton « à suivre ». Textes et durées de lecture inchangés.
+
+## 2026-11-28 · fix/ch1-outro-cam
+- Ce que le joueur verra : l'outro du Chapitre I ne plante plus au premier plan (« cam is not defined ») ; les six plans et les textes sont inchangés.
+
+## 2026-11-28 · da/ch1-menu-brume
+- Ce que le joueur verra : le menu du Chapitre I s'ouvre sur le pont sous une grande lune, le Veilleur seul à gauche ; devant la lune, on devine à peine le Colosse, sa silhouette noyée de brume, deux yeux jaunes qui s'allument et s'éteignent par moments.
+- La brume dérive lentement ; en mouvement réduit, elle reste fixe et les yeux restent allumés. Les boutons et les textes sont inchangés.
+
+## 2026-11-28 · son/ch1-musique
+- Ce que le joueur verra : le menu, les trois phases du combat, l'intro et l'outro du Chapitre I ont désormais de vraies musiques enregistrées ; la phase III passe par quatre paliers (début, regain de vie, puis les deux rages), avec un court fondu.
+- La musique de la fin du combat, le plan large et les montées des rages restent celles d'avant ; aucune musique de menu ou de combat ne couvre l'intro ni l'outro.
+
+## 2026-11-28 · hub/mise-en-jeu
+- Ce que le joueur verra : l'écran des chapitres devient un paysage de nuit sous la lune, six clochers dans la brume ; le Veilleur, lanterne levée sur le rempart, se tourne vers le clocher qu'on touche, dont la cloche sonne, plus grave et plus sourde au loin.
+- Une musique et un vent doux accompagnent l'écran ; « Entrer » fait sonner la cloche et passer un souffle avant d'ouvrir le chapitre ; boutons et panneaux prennent les cadres et les polices des chapitres.
+
+## 2026-11-29 · engine/sons-hors-page
+- Ce que le joueur verra : rien ne change à l'oreille (mêmes sons, mêmes boucles, aucune coupure de musique entre les phases) ; le Chapitre I s'ouvre plus vite et pèse moins en mémoire, car chaque scène ne charge que ses sons.
+- Le jeu embarque désormais un dossier `sounds/` à côté de la page (APK, zip itch.io, hébergement) : il doit toujours être déposé avec `index.html`.
+## 2026-11-29 · fix/nom-et-musique-hub
+- Ce que le joueur verra : le jeu s'appelle partout « LumenBell » (titre du menu, fin d'intro, carton « à suivre », onglet du navigateur, hub).
+- En entrant dans le Chapitre I depuis le hub, la musique du menu part toute seule, sans toucher l'écran.
+## 2026-11-28 · engine/son-par-scene
+- Ce que le joueur verra : rien encore ; le moteur sait charger les sons scène par scène, le Chapitre I s'y branchera ensuite.
+## 2026-11-29 · engine/compteur-qualite
+- Ce que le joueur verra : sur téléphone, le Chapitre II allège ses lueurs tout seul si le jeu rame, comme le Chapitre I.
+- Avec `?fps=1` dans l'adresse, un petit compteur d'images par seconde s'affiche en haut à gauche ; sans, rien ne change.
+## 2026-11-29 · engine/kit-da
+- Ce que le joueur verra : intro et outro du Chapitre I identiques à l'écran ; en coulisses, leurs images préparées sont libérées à la fin de chaque scène (moins de mémoire sur téléphone).
+## 2026-11-29 · engine/uniformites
+- Ce que le joueur verra : les réglages Musique et Bruitages du hub sont identiques à ceux des chapitres, et ses choix déjà enregistrés sont conservés.
+- Le bouton de parade du Chapitre II prend le même bleu que celui du Chapitre I (légère différence de teinte).

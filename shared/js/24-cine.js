@@ -85,42 +85,52 @@ LB.cine=(()=>{
   return{create,mount,manual:false,active:()=>cur,skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
 })();
 
-/* ---------- LB.title : titre de fin d'intro (décision n° 6 du 28 octobre : comme au Chapitre I) ----------
-   « LUMEN » couleur du chapitre + « BELL » crème, 96 px, halo de la couleur du chapitre ; ligne du chapitre en Big Shoulders
-   26 px crème dessous. LB.title(ctx, t, t0, {col, sub}) : apparaît en TITLE_T.in secondes à partir de t0. Placement :
+/* ---------- LB.title : titre de fin d'intro (décision n° 6 du 28 octobre, rendu 2026-11-28-cadres-polices.md) ----------
+   « Lumen » couleur du chapitre + « bell » crème (Alegreya SC 800, 96 px, sans halo), filet et cloche en --lis (LB.TITLE_ART, le même
+   dessin que le titre du menu) ; ligne du chapitre en Alegreya SC 26 px crème dessous. LB.title(ctx, t, t0, {col, sub}) : apparaît en TITLE_T.in secondes à partir de t0. Placement :
    le nom a sa ligne de base à y ; la ligne du chapitre à y + subDy, plus bas si les boîtes mesurées (measureText)
    l'exigent pour garder gap entre les deux (police de repli plus haute) ; nom réduit s'il dépasse maxW. */
 /* LB.BRAND : règle de couleur unique du mot « LUMENBELL » (titre d'intro, carton « à suivre », menu des deux chapitres) :
    « LUMEN » = LB.CH_COL du chapitre (couleur du chapitre au menu), « BELL » = bell (crème). Aucune autre couleur en dur pour ce mot ; garde dans tests/cine.js.
    Hub (site/) : « LUMEN » = lantern (jaune de la lanterne du Veilleur au repos, LB.WATCHER_T.lantern.idle, une seule source), « BELL » = bell. */
-LB.BRAND={bell:'#f0e8df',lantern:LB.WATCHER_T.lantern.idle};
-LB.TITLE_T={in:1.75,size:96,sub:26,y:118,subDy:42,gap:8,maxW:840,ls:4,subLs:3,glow:.85,blur:30,subCol:'rgba(240,232,223,.88)'};
+LB.BRAND={bell:'#f1e8dc',lantern:LB.WATCHER_T.lantern.idle};
+/* Filet et cloche du titre (viewBox 200 × 26) : une seule source pour le titre HTML du menu (LB.TITLE_SVG) et le titre dessiné (Path2D) */
+LB.TITLE_ART={w:200,h:26,paths:['M0 5 60 3 94 4.5V6L60 6.5 0 5ZM200 5 140 3 106 4.5V6L140 6.5 200 5Z','M99 2h2v6q5 1 5 8l3 5H91l3-5q0-7 5-8Z'],dot:[100,23,2.3]};
+LB.TITLE_SVG="<svg viewBox='0 0 "+LB.TITLE_ART.w+" "+LB.TITLE_ART.h+"' aria-hidden='true'>"+LB.TITLE_ART.paths.map(d=>"<path d='"+d+"'/>").join('')+"<circle cx='"+LB.TITLE_ART.dot[0]+"' cy='"+LB.TITLE_ART.dot[1]+"' r='"+LB.TITLE_ART.dot[2]+"'/></svg>";
+LB.TITLE_T={in:1.75,size:96,sub:26,y:118,subDy:42,gap:8,maxW:840,ls:4,subLs:3,subCol:'rgba(241,232,220,.88)',art:{w:5.4,dy:.26}};   /* art : largeur du filet (em du titre), distance sous la ligne de base (em) */
 LB.rgba=(hex,a)=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',')+','+a+')';
 LB.title=(c,t,t0,o)=>{
-  const T=LB.TITLE_T,a=(t-t0)/T.in,ta=a<0?0:a>1?1:a;if(!(ta>0))return;
-  c.save();c.globalAlpha=ta;c.shadowColor=LB.rgba(o.col,T.glow);c.shadowBlur=T.blur;c.textAlign='left';
-  const ls=c.letterSpacing!==undefined,font=s=>'800 '+s+'px '+LB.FONT.display;
-  c.font=font(T.size);if(ls)c.letterSpacing=T.ls+'px';
-  let w1=c.measureText('LUMEN').width,w2=c.measureText('BELL').width;
-  if(w1+w2>T.maxW){c.font=font(Math.floor(T.size*T.maxW/(w1+w2)));w1=c.measureText('LUMEN').width;w2=c.measureText('BELL').width}
-  const x0=480-(w1+w2)/2,desc=c.measureText('LUMENBELL').actualBoundingBoxDescent||0;
-  c.fillStyle=o.col;c.fillText('LUMEN',x0,T.y);c.fillStyle=LB.BRAND.bell;c.fillText('BELL',x0+w1,T.y);
-  c.shadowBlur=0;c.textAlign='center';if(ls)c.letterSpacing=T.subLs+'px';c.fillStyle=T.subCol;c.font='700 '+T.sub+'px '+LB.FONT.display;
-  const U=o.sub.toUpperCase(),asc=c.measureText(U).actualBoundingBoxAscent||T.sub*.72;
-  c.fillText(U,480,Math.max(T.y+T.subDy,T.y+desc+T.gap+asc));c.restore();
+  const T=LB.TITLE_T,A=LB.TITLE_ART,a=(t-t0)/T.in,ta=a<0?0:a>1?1:a;if(!(ta>0))return;
+  c.save();c.globalAlpha=ta;c.textAlign='left';
+  const ls=c.letterSpacing!==undefined,font=s=>'800 '+s+'px '+LB.FONT.display;let size=T.size;
+  c.font=font(size);if(ls)c.letterSpacing=T.ls+'px';
+  let w1=c.measureText('Lumen').width,w2=c.measureText('Bell').width;
+  if(w1+w2>T.maxW){size=Math.floor(T.size*T.maxW/(w1+w2));c.font=font(size);w1=c.measureText('Lumen').width;w2=c.measureText('Bell').width}
+  const x0=480-(w1+w2)/2,desc=c.measureText('LumenBell').actualBoundingBoxDescent||0;
+  c.fillStyle=o.col;c.fillText('Lumen',x0,T.y);c.fillStyle=LB.BRAND.bell;c.fillText('Bell',x0+w1,T.y);
+  /* filet et cloche (--lis du chapitre : LB.CH_LIS), centrés sous le nom */
+  const k=T.art.w*size/A.w,ax=480-A.w*k/2,ay=T.y+Math.max(desc,T.art.dy*size);
+  c.save();c.translate(ax,ay);c.scale(k,k);c.fillStyle=LB.lis(o.col);
+  for(const d of A.paths)c.fill(new Path2D(d));
+  c.beginPath();c.arc(A.dot[0],A.dot[1],A.dot[2],0,6.283);c.fill();c.restore();
+  c.textAlign='center';if(ls)c.letterSpacing=T.subLs+'px';c.fillStyle=T.subCol;c.font='700 '+T.sub+'px '+LB.FONT.display;
+  const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;
+  c.fillText(o.sub,480,Math.max(T.y+T.subDy,ay+A.h*k+T.gap+asc));c.restore();
 };
 
 /* ---------- LB.nextCard : carton « à suivre » de fin d'outro, SEULE implémentation (décision du 2 novembre, 2026-11-02-cine-style-chapitres.md) ----------
-   Même rendu pour toute la série : une ligne centrée en y1, « LUMEN » couleur du chapitre suivant puis « BELL · CHAPITRE N » crème
+   Même rendu pour toute la série : une ligne centrée en y1, « Lumen » couleur du chapitre suivant puis « Bell · chapitre N » crème (Alegreya SC)
    (LB.BRAND.bell) ; le nom du chapitre en grand dessous, couleur du chapitre suivant, centré en y2. Seuls changent le numéro, le nom,
    la couleur et le décor. Aucun chapitre ne redessine ce carton : un seul appel LB.nextCard par chapitre (garde dans tests/cine.js).
    LB.nextCard(ctx, s, {n, name, col, decor}) : s = secondes depuis le début du carton ; n = numéro du chapitre suivant ;
    col = couleur du chapitre suivant (LB.CH_COL[n]) ; decor(ctx) = plan de fond dessiné avant le texte (facultatif).
    Légende HTML (LB.cine, même forme pour tous) : « Chapitre N · Nom. À suivre. » / « Chapter N · Name. To be continued. », teintée LB.CH_COL[n].
    Toutes les valeurs sont dans LB.NEXT_T. */
+LB.CH_LIS={1:'#f3b072',2:'#a6e3cc'};   /* « --lis » par chapitre (filet, cloche, contours des cadres) : même valeur que --lis du style du chapitre ; sans entrée : la couleur du chapitre */
+LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
 LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a'};   /* code couleur par chapitre (docs/GLOSSAIRE.md, CH_COL) ; IV et suivants s'ajoutent ici */
 LB.NEXT_T={delay:1,in:1.5,y1:118,y2:182,size1:22,size2:62,x:480,ls1:2,ls2:2,
-  head:'LUMEN',tail:['BELL · CHAPTER ','BELL · CHAPITRE '],roman:['','I','II','III','IV','V','VI','VII']};
+  head:'Lumen',tail:['Bell · chapter ','Bell · chapitre '],roman:['','I','II','III','IV','V','VI','VII']};
 LB.nextCard=(c,s,o)=>{
   const T=LB.NEXT_T;if(o.decor)o.decor(c);
   const a=Math.max(0,Math.min(1,(s-T.delay)/T.in)),R=T.roman[o.n],ls=c.letterSpacing!==undefined;
@@ -129,5 +139,5 @@ LB.nextCard=(c,s,o)=>{
   const tail=LB._(T.tail[0],T.tail[1])+R,w1=c.measureText(T.head).width,w2=c.measureText(tail).width,x0=T.x-(w1+w2)/2;
   c.fillStyle=o.col;c.fillText(T.head,x0,T.y1);c.fillStyle=LB.BRAND.bell;c.fillText(tail,x0+w1,T.y1);
   c.textAlign='center';c.fillStyle=o.col;c.font='800 '+T.size2+'px '+LB.FONT.display;if(ls)c.letterSpacing=T.ls2+'px';
-  c.fillText(o.name.toUpperCase(),T.x,T.y2);c.restore();
+  c.fillText(o.name,T.x,T.y2);c.restore();
 };

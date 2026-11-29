@@ -2,6 +2,7 @@
 let lastT=performance.now();
 function loop(now){
   requestAnimationFrame(loop);
+  LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;rt+=dt;
   humStep();   // the hum of the dome follows the dome, also over the menu or a pause (then it is stopped)
   if(!$('menu').hidden)return;

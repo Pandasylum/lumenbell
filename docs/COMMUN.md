@@ -7,7 +7,7 @@ Références : `ch1:` = `chapters/ch1-ember-bridge/src/` (fichiers découpés, n
 ## Synthèse
 - **Déjà commun** : canevas 960 × 540, polices (Big Shoulders Display + DM Sans, `build/fonts.css` inliné), variables CSS de police, structure HTML (en-tête, frise `#phases`, barres `.bars`/`.pips`, `#ov`, `#pause`, `#menu`, `.controls`, `#ward`), `_(en, fr)`, principe des états `ready` → action → `recover` et durées de base (0,333 s / 0,7 s, `deny` 0,25 s), multiplicateurs `m`/`rm`, PV du Veilleur 6 / 4 / 3, onomatopées seules à l'écran, rages sans texte (lecteur d'écran seulement).
 - **Recopié mais divergent** : tout le reste. Chaque chapitre a sa propre machine à états (quatre implémentations au total : trois au Chapitre I, une au Chapitre II), son propre dessin du Veilleur (le Chapitre II n'a ni heaume, ni tabard, ni lanterne : un bâton à cristal), sa propre cinématique, son propre menu, son propre audio, ses clés (`eb-…` contre `lb-…`), ses tests.
-- **Écarts les plus visibles pour le joueur** : le dessin du Veilleur ; la barre de récupération (toujours visible au Chapitre II, seulement avec l'aide et seulement en phase I au Chapitre I) ; « Parer » encore affiché sur le bouton (Ch. I phase III, Ch. II phase II) ; l'ordre du titre dans le menu du Chapitre II (chapitre **au-dessus** de « Lumenbell ») ; le prologue du Chapitre II rejoué à chaque partie ; les règles de l'Épreuve.
+- **Écarts les plus visibles pour le joueur** : le dessin du Veilleur ; la barre de récupération (toujours visible au Chapitre II, seulement avec l'aide et seulement en phase I au Chapitre I) ; « Parer » encore affiché sur le bouton (Ch. I phase III, Ch. II phase II) ; l'ordre du titre dans le menu du Chapitre II (chapitre **au-dessus** de « LumenBell ») ; le prologue du Chapitre II rejoué à chaque partie ; les règles de l'Épreuve.
 
 ## 1. Tableau par élément
 
@@ -52,7 +52,7 @@ Décision du 28 octobre (`docs/CH2-SPEC.md:98`) : un seul geste **bloquer** (*bl
 | Élément | Identique | Diffère | Reco |
 |---|---|---|---|
 | Corps | Gabarit (manteau de −94 à 0, bras au point (23, −78), main (26, −62)), variante blanche `o.white` | Ch. I : heaume à visière, tabard à l'emblème, ceinture, épaulières, couleurs `#3c4a6e`/`#1e2538` (ch1:`24-hero-draw.js:2-28`). Ch. II : tête ronde sans heaume, visage sombre à deux yeux, écharpe blanche, sacoche, couleurs `#4a5c84`/`#222a40` (ch2:`641-656`), alors que le commentaire dit « same skin as Ember Bridge » (`639`) | **C1** (le Veilleur validé) |
-| Outil | — | Ch. I : sceptre-lanterne avec petite cloche (`24-hero-draw.js:30-55`), rayon `lanternBeam` (`:57-63`). Ch. II : bâton à cristal en losange (ch2:`662-670`), contraire à `BIBLE.md:32` et `docs/CH2-SPEC.md:9` | **C1** |
+| Outil | — | Ch. I : sceptre-lanterne avec petite cloche (`24-hero-draw.js:30-55`), rayon `lanternBeam` (coin de lumière en aplats, `24-hero-draw.js`, phases I à III ; charte du 27 novembre). Ch. II : bâton à cristal en losange (ch2:`662-670`), contraire à `BIBLE.md:32` et `docs/CH2-SPEC.md:9` | **C1** |
 | Poses | — | Ch. I : une fonction par phase (`drawPlayer` `32:262-293`, `drawHero2` `40-p2-foundry-render.js:318-331` + `:301-306`, `heroPose3` `48-p3-belfry-poses.js:120`, `drawHero3` `56-p3-belfry-render.js:137-160`), plus un Veilleur simplifié dans l'outro (`80-cine-outro.js:20-23`). Ch. II : `drawHero` + `heroShape` (angle du bâton, `ch2:609-674`), `proHero` (prologue, `1530`) | Une fonction `drawWatcher(pose)` et une table de poses (§ 3) |
 | Respiration | — | Ch. I : immobile (`fl:0`) ; Ch. II : balancement `bob` et pans `fl` (ch2:`659-660`) | **T** |
 | Silhouettes (menu, intro) | Même tracé SVG du Veilleur (ch1:`body.html:49-54`, `76-cine-intro.js:7` ; ch2:`217-218`) | Ch. II : sans la lanterne, un œil turquoise à la place (`241`) | **C1** |
@@ -66,7 +66,7 @@ Décision du 28 octobre (`docs/CH2-SPEC.md:98`) : un seul geste **bloquer** (*bl
 | « Passer » | « Skip › / Passer › » | Ch. I : bouton `#cineSkip` dans `.cine` + Échap/Entrée/Espace (`76:127-133`, `style.css:199`). Ch. II : bouton `.skip` dans la scène + Entrée/Échap ; Espace bloqué (ch2:`166`, `56`, `2062-2066`) | **C1** (Espace passe aussi) **(T)** |
 | Bouton de rejeu | — | Ch. I : « ▶ Intro », « ▶ Outro » (après la vraie fin) dans le menu (ch1:`body.html:64-65`, `style.css:192-193`, `84-loop.js:5`). Ch. II : aucun | **C1** |
 | Vitesse des cartons | — | Ch. I : 6 à 9,5 s (`76:17-21`, `80:9-14`) ; Ch. II : ≈ 4 s (ch2:`1524-1527`) ; `docs/CH2-SPEC.md:134` demande 6-7 s | **C1** (table de durées par chapitre) |
-| Titre de fin d'intro | « Lumenbell » en grand, chapitre dessous | Ch. I : « LUMEN » orange + « BELL » crème, 96 px, base y = 118, chapitre 26 px Big Shoulders crème y = 160 (ch1:`76-cine-intro.js:100-101`). Ch. II : « LUMENBELL » crème 96 px à y = 0,36 H, chapitre 17 px DM Sans espacé, couleur du chapitre, trait dessous, placement mesuré (ch2:`1111-1118`, `1595`) | **C2** pour le placement mesuré (testé par `tests/title.js`) ; **T** pour la typographie (Lumen coloré, police du sous-titre) |
+| Titre de fin d'intro | « LumenBell » en grand, chapitre dessous | Ch. I : « LUMEN » orange + « BELL » crème, 96 px, base y = 118, chapitre 26 px Big Shoulders crème y = 160 (ch1:`76-cine-intro.js:100-101`). Ch. II : « LUMENBELL » crème 96 px à y = 0,36 H, chapitre 17 px DM Sans espacé, couleur du chapitre, trait dessous, placement mesuré (ch2:`1111-1118`, `1595`) | **C2** pour le placement mesuré (testé par `tests/title.js`) ; **T** pour la typographie (Lumen coloré, police du sous-titre) |
 | Titre de fin d'outro | — | Ch. I : « LUMENBELL · CHAPITRE II » **petit au-dessus**, « SILENT BELLS » grand (ch1:`80-cine-outro.js:90`) ; Ch. II : « Chapitre III. À suivre. » grand, couleur du Ch. III (ch2:`1987`) | **T** : règle commune « annonce du chapitre suivant » |
 
 ### 1.7 Menu et écran titre
@@ -74,7 +74,7 @@ Décision du 28 octobre (`docs/CH2-SPEC.md:98`) : un seul geste **bloquer** (*bl
 | Élément | Identique | Diffère | Reco |
 |---|---|---|---|
 | Structure | `.ov.menu`, scène SVG `.mscene` 960 × 540, `.mcard`, `#mphM` (4 boutons), `#mphT`, `#mResume`, `#langs` | Ch. I : en plus `#introBtn`, `#outroBtn`, plein écran `.fsm`, `.tag`, `.how`, `.ver` (v1.0.0), `#trialNote`, lien chapitre suivant `#mNext` (ch1:`body.html:63-91`). Ch. II : rien de tout cela (ch2:`193-262`) | Une fonction `LB.menu`, éléments fixes communs |
-| Ordre du titre | — | Ch. I : « Lumenbell » (`h2`) **puis** chapitre (`.eyebrow.chap`) dessous (ch1:`body.html:69-70`). Ch. II : chapitre **au-dessus** puis « Lumenbell » (ch2:`247-248`) — contraire à `ROADMAP.md:215` | **C1** |
+| Ordre du titre | — | Ch. I : « LumenBell » (`h2`) **puis** chapitre (`.eyebrow.chap`) dessous (ch1:`body.html:69-70`). Ch. II : chapitre **au-dessus** puis « LumenBell » (ch2:`247-248`) — contraire à `ROADMAP.md:215` | **C1** |
 | Polices et tailles | `.mcard h2` Big Shoulders 800, `clamp(40px,9vw,88px)`, « Lumen » coloré, `.mph button b` 18 px | Ligne du chapitre : 16 px, `.2em`, couleur `--glow` (ch1:`style.css:94`) ↔ 12 px, `.14em`, `#9fe4ff` (ch2:`33`, `108`) ; couleurs `--ember` ↔ `--teal` ; halos (ch1:`style.css:91-92`, ch2:`109-110`) | **C1** pour les tailles ; couleurs depuis la table du chapitre |
 | Positions | Remontée du titre `translateY(-9vh)` | Ch. II : centrage `place-items:center`, variante portrait propre (ch2:`83`, `101-104`) ; Ch. I : boutons Intro/Outro/plein écran en haut à gauche (`style.css:177-193`) ; langues : `.langs` avec zones sûres au Ch. II seulement (ch1:`style.css:200`, ch2:`120`) | **C2** pour les zones sûres et le portrait, **C1** pour les boutons |
 | Ordre des langues | — | EN puis FR (ch1:`body.html:67`) ↔ FR puis EN (ch2:`245`) | **T** |
@@ -160,7 +160,7 @@ const CHAPTER={
 | HUD | `LB.hud.pips(box,n,max,marks)`, `LB.hud.set({php,pmax,bhp,bmax,marks,bossName,head,ward})`, `LB.hud.phaseTrack(n,{trial})` |
 | Effets | `LB.ono(word,x,y,col)`, `LB.rage(name,desc)` (lecteur d'écran + sting, rien à l'écran), `LB.say(txt)` |
 | Cartes | `LB.card.show({eye,title,desc,table,go,onGo,onMenu,go2,onGo2})`, `LB.card.hide()` |
-| Cinématiques | `LB.cine.create({key,scenes,onEnd})` → `{play(done), seen(), playing()}` ; bouton « Passer », Échap/Entrée/Espace ; `LB.title(ctx,t,t0)` (« Lumenbell » en grand, chapitre dessous, couleur du chapitre) |
+| Cinématiques | `LB.cine.create({key,scenes,onEnd})` → `{play(done), seen(), playing()}` ; bouton « Passer », Échap/Entrée/Espace ; `LB.title(ctx,t,t0)` (« LumenBell » en grand, chapitre dessous, couleur du chapitre) |
 | Menu | `LB.menu.mount(CHAPTER,{onDiff,onTrial,onIntro,onOutro})`, `LB.menu.show(fromGame)`, `LB.menu.hide()` |
 | Pause, entrées | `LB.input.bind({press,release,retry,pause,skip})` (Espace, flèche haut, W, Z, toucher ; P/Échap ; R ; Entrée), `LB.pause.set(on)` |
 | Boucle | `LB.loop.start(step,render)` (dt borné à 0,05 s, `perfWatch` du Ch. I) |

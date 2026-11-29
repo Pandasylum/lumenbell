@@ -2,18 +2,41 @@
    LB.audio.ctx : l'unique AudioContext (créé au premier ensure(), recréé s'il est fermé). Chaîne : sources → bus sfx / mus → master → sortie.
    Niveaux par chapitre : LB.setup({audio:{master,sfx,mus}}), 1 par défaut. LB.audio.dest = sortie brute (musique qui a sa propre chaîne).
    Réglages Son / Musique : lb-snd, lb-mus lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
-   Arrière-plan (onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste. */
+   Arrière-plan (onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
+   Fichiers son : window.LB_SND = {nom: mp3 en base64}, écrit par build/build_chapter.py (absent des sources et des copies de test) ; LB.audio.add(nom, base64 | ArrayBuffer) en ajoute.
+   Décodés une seule fois, au premier geste (ou à l'ajout s'il a déjà eu lieu) ; cache vidé si le contexte est recréé. Voir shared/NOTES.md (LB.audio.play).
+   Groupes de sons (LB.audio.group / common / scene / preload) : une scène ne décode que ses groupes + le groupe commun + les sons sans groupe ; les autres sont libérés
+   (le fichier brut reste, le tampon décodé part). Sans groupe déclaré : tout est décodé, comme avant. Un son pas encore décodé reste muet (play renvoie null).
+   Sons hors de la page : window.LB_PACKS = liste des groupes d'un chapitre (écrite par build/build_chapter.py) ; chaque groupe est un petit fichier sounds/<groupe>.js à côté de la page,
+   ajouté par une balise script quand une scène le demande (scene / preload) ; « commun » (racine de sounds/) se charge au départ. Le fichier compressé (base64) reste en mémoire, seul le
+   tampon décodé est libéré. Fichier absent ou illisible : le groupe reste muet, rien ne casse. */
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); /* tampons de bruit blanc en cache, par durée (s) ; vidés si le contexte est recréé */
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0}};
+  const raw=new Map(),bufs=new Map(); /* fichiers son : nom -> données brutes ; nom -> AudioBuffer, false (illisible) ou null (décodage en cours), pour le contexte actuel */
+  let gest=false; /* un vrai geste a eu lieu : le décodage peut commencer */
+  /* groupes : nom -> liste de motifs (« nom » exact ou « préfixe* ») ; commun = motifs toujours gardés ; scène courante et scènes en avance = noms de groupes */
+  const grp=new Map();let com=[],cur=[],ahead=[];
+  /* fichiers de groupes (window.LB_PACKS) : nom -> 'loading' | 'ok' | 'fail' ; les sons du groupe « commun » sont toujours gardés (pcom) ; le dossier est relatif à la page */
+  const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
+  const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
+  const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
+  /* un son est voulu s'il n'y a aucun groupe déclaré, s'il est hors de tout groupe, s'il est commun, ou s'il est dans un groupe de la scène courante ou en avance */
+  function wanted(n){
+    if(!grp.size&&!com.length&&!pcom.size)return true;
+    if(pcom.has(n)||hit(com,n))return true;
+    let any=false;
+    for(const [g,pats] of grp)if(hit(pats,n)){any=true;if(cur.includes(g)||ahead.includes(g))return true}
+    return !any;
+  }
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx:0;
     const m=A.music?lv.mus:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden)bg=false; /* garde-fou : l'arrière-plan ne peut pas durer quand la page est visible (un événement de retour perdu bloquerait le son) */
-      if(ctx&&ctx.state==='closed'){ctx=null;nbs.clear()}
+      if(ctx&&ctx.state==='closed'){ctx=null;nbs.clear();bufs.clear()}
       if(!ctx){
         const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
         try{ctx=new C({latencyHint:'playback'})}catch(e){ctx=new C()}
@@ -58,9 +81,76 @@ LB.audio=(()=>{
     if(!b){b=ctx.createBuffer(1,Math.round(ctx.sampleRate*dur),ctx.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nbs.set(dur,b)}
     return b;
   }
+  /* fichiers son : base64 -> ArrayBuffer (une copie neuve à chaque décodage : decodeAudioData consomme son tampon) */
+  function bytes(d){
+    if(typeof d!=='string')return d.slice(0);
+    const b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
+  }
+  /* décode un fichier une fois pour le contexte actuel ; échec (absent, illisible, navigateur sans mp3) : false, sans erreur */
+  function decode(n){
+    if(!ctx||!gest||bufs.has(n)||!raw.has(n)||!wanted(n))return;
+    const c=ctx;bufs.set(n,null);
+    /* la scène a pu changer pendant le décodage : le tampon n'est alors pas gardé */
+    const done=b=>{if(c===ctx){if(b&&!wanted(n)){bufs.delete(n);A.stat.free++;return}bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
+    try{const r=c.decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
+  }
+  const decodeAll=()=>raw.forEach((d,n)=>decode(n));
+  /* libère les tampons décodés qui ne sont plus voulus (un décodage en cours se jette à son arrivée), puis décode ce qui manque */
+  function sync(){
+    for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
+    decodeAll();
+  }
+  /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop,
+     loopStart, loopEnd (bornes de la boucle, s ; loopEnd négatif = compté depuis la fin du fichier ; absentes : le fichier entier)}
+     renvoie {stop(when)} ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
+  function play(n,o){
+    o=o||{};
+    if(!ctx||bg)return null;
+    const bus=o.bus||'sfx';
+    if(bus==='sfx'&&!A.sound||bus==='mus'&&!A.music)return null;
+    const b=bufs.get(n);if(!b)return null;
+    if(ctx.state!=='running')ensure();
+    try{
+      const t=Math.max(o.when||0,ctx.currentTime),s=ctx.createBufferSource(),g=ctx.createGain();
+      s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
+      g.gain.value=o.vol!=null?o.vol:1;
+      s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
+      let end=false;
+      return {stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+    }catch(e){return null}
+  }
+  /* fichiers de groupes : le groupe g existe-t-il dans cette page ? (liste écrite par le build ; absente des sources, des copies de test et du hub : rien à charger) */
+  const packed=g=>{try{return Array.isArray(window.LB_PACKS)&&window.LB_PACKS.includes(g)}catch(e){return false}};
+  /* ajoute la balise script de sounds/<g>.js ; retry : relance un fichier qui avait échoué (appel explicite d'une scène) */
+  function loadPack(g,retry){
+    if(!packed(g))return;
+    const st=PK.get(g);if(st==='loading'||st==='ok'||(st==='fail'&&!retry))return;
+    PK.set(g,'loading');
+    try{
+      const s=document.createElement('script');
+      s.onload=()=>{s.remove();takePack(g)};
+      s.onerror=()=>{s.remove();PK.set(g,'fail')};
+      s.src=PACK_DIR+g+'.js';(document.head||document.documentElement).appendChild(s);
+    }catch(e){PK.set(g,'fail')}
+  }
+  /* le fichier du groupe a posé ses sons sur window.LB_SNDG[g] : on les garde (base64) et on les retire de la page, puis décodage de ce qui est voulu */
+  function takePack(g){
+    let P=null;try{const O=window.LB_SNDG;if(O){P=O[g];delete O[g]}}catch(e){}
+    if(!P||typeof P!=='object'){PK.set(g,'fail');return}
+    const names=Object.keys(P);
+    for(const n of names){raw.set(n,P[n]);bufs.delete(n)}
+    if(g===COMMON)names.forEach(n=>pcom.add(n));else grp.set(g,[...new Set([...(grp.get(g)||[]),...names])]);
+    PK.set(g,'ok');A.stat.pack++;sync();
+  }
+  /* charge les fichiers du commun, de la scène et de l'avance (ce qui est déjà là ou en route est laissé) */
+  const wantPacks=retry=>{[COMMON,...cur,...ahead].forEach(g=>loadPack(g,retry))};
+  /* décode sans attendre de geste dans la page : page ouverte depuis un geste fait sur le même site (retour au hub depuis un chapitre) */
+  function prime(){if(ensure()){gest=true;decodeAll()}}
+  function add(n,d){if(!d)return;raw.set(n,d);bufs.delete(n);decode(n)}
+  try{const L=window.LB_SND;if(L)for(const n in L)raw.set(n,L[n])}catch(e){}
   /* le navigateur n'autorise le son qu'après un vrai geste : on crée / relance le contexte à chacun d'eux tant qu'il ne tourne pas, et on joue un son muet pour l'amorcer */
   function unlock(){
-    ensure();
+    ensure();gest=true;decodeAll();
     try{if(ctx&&ctx.state==='running'&&!ctx.__u){ctx.__u=1;const b=ctx.createBuffer(1,1,22050),n=ctx.createBufferSource();n.buffer=b;n.connect(ctx.destination);n.start(0)}}catch(e){}
   }
   ['click','pointerup','mousedown','touchend','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(!ctx||ctx.state!=='running'||!ctx.__u)unlock()},true));
@@ -68,7 +158,19 @@ LB.audio=(()=>{
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
   window.addEventListener('blur',()=>{if(document.hidden)background(true)});window.addEventListener('focus',()=>{if(!document.hidden)background(false)});
   Object.assign(A,{
-    ensure,background,tone,noise,noiseBuf,
+    ensure,background,tone,noise,noiseBuf,play,add,prime,
+    has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
+    /* groupes : group(nom, motifs) déclare ; common(motifs) garde ; scene(courante, enAvance) charge ces groupes et libère les autres ; preload(groupes) charge en avance sans libérer ;
+       groups() liste les groupes ; ungroup() revient au comportement d'avant (tout décodé) */
+    group(g,pats){grp.set(g,arr(pats).map(String));sync()},
+    common(pats){com=arr(pats).map(String);sync()},
+    scene(now,next){cur=arr(now);ahead=arr(next);wantPacks(true);sync()},
+    preload(next){ahead=[...new Set([...ahead,...arr(next)])];wantPacks(true);sync()},
+    groups(){return [...grp.keys()]},
+    ungroup(){grp.clear();com=[];pcom.clear();cur=[];ahead=[];sync()},
+    /* fichiers de groupes : pack(g) en demande un (même sans scène) ; packs() = {groupe: 'loading' | 'ok' | 'fail'} */
+    pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
+    packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
@@ -76,6 +178,7 @@ LB.audio=(()=>{
     now(){return ctx?ctx.currentTime:0}
   });
   /* défini à part : Object.assign recopierait la valeur des accesseurs au lieu de les garder */
+  loadPack(COMMON); /* sons communs du chapitre (s'il en a) : dès le départ */
   Object.defineProperties(A,{ctx:{get:()=>ctx},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
     state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg}});
   return A;

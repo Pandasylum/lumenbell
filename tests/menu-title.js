@@ -1,8 +1,8 @@
 // Menu commun des deux chapitres (LB.menu, shared/js/28-ui.js, session menu/common) : ecran de demarrage, titre, structure.
 // Pour chaque chapitre et chaque taille (bureau, telephone, paysage bas), dist publie :
 //  1. plus d'ecran de demarrage : le menu est direct, focus a Normal (P, fleche haut ne changent rien) ;
-//  2. titre : « Lumenbell » (h2, « Lumen » en couleur du chapitre) puis la ligne du chapitre DESSOUS ; memes polices et tailles
-//     dans les deux chapitres (h2 Big Shoulders 800, ligne du chapitre 16 px, boutons de difficulte) ; rien ne se chevauche
+//  2. titre : « LumenBell » (h2, « Lumen » en couleur du chapitre) puis la ligne du chapitre DESSOUS ; memes polices et tailles
+//     dans les deux chapitres (h2 Alegreya SC 800, ligne du chapitre 16 px, boutons de difficulte) ; rien ne se chevauche
 //     (titre, ligne, difficultes, « ▶ Intro », langues) ; « ▶ Intro » visible, « ▶ Outro » cache sans la vraie fin ;
 //  3. Entree, focus hors du menu : lance Normal (intro ou carte) ;
 //  4. Chapitre II : plus de code mort du menu (renderMenu, canvas #mc).
@@ -27,9 +27,9 @@ for(const ch of ['ch1','ch2'])for(const [nm,w,h,lang] of [['desk',1100,760,'en']
    langOrder:[...document.querySelectorAll('#langs button')].map(x=>x.textContent.trim()).filter(Boolean).join(','),wheel:[...document.querySelectorAll('#langs button')].filter(x=>!x.textContent.trim()).length}});
  const ov=(a,c)=>a.l<c.r&&c.l<a.r&&a.t<c.b&&c.t<a.b;
  check(r.gate&&r.focus==='normal',tag+': au demarrage direct, focus '+r.focus);
- check(r.h2==='Lumenbell'&&r.first==='h2'&&r.rchap.t>=r.rh2.b-6,tag+': ordre du titre (Lumenbell puis le chapitre dessous) '+JSON.stringify([r.first,r.rh2,r.rchap]));
+ check(r.h2==='LumenBell'&&r.first==='h2'&&r.rchap.t>=r.rh2.b-6,tag+': ordre du titre (LumenBell puis le chapitre dessous) '+JSON.stringify([r.first,r.rh2,r.rchap]));
  check(CHAP[ch].includes(r.chap),tag+': ligne du chapitre « '+r.chap+' »');
- check(/Big Shoulders/.test(r.font)&&r.weight==='800'&&r.chapSize==='16px'&&r.lumen===COL[ch],tag+': polices et couleur '+JSON.stringify([r.font,r.weight,r.chapSize,r.lumen]));
+ check(/Alegreya SC/.test(r.font)&&r.weight==='800'&&r.chapSize==='16px'&&r.lumen===COL[ch],tag+': polices et couleur '+JSON.stringify([r.font,r.weight,r.chapSize,r.lumen]));
  check(!ov(r.rh2,r.rmph)&&!ov(r.rchap,r.rmph)&&!ov(r.rintro,r.rlangs)&&!ov(r.rintro,r.rh2)&&!ov(r.rlangs,r.rh2),tag+': chevauchement '+JSON.stringify(r));
  check(r.introVis&&r.outro&&r.langOrder==='EN,FR'&&r.wheel===1,tag+': boutons du menu '+JSON.stringify([r.introVis,r.outro,r.langOrder,r.wheel]));
  sizes[tag]=[r.size,r.chapSize,r.bSize].join(' ');

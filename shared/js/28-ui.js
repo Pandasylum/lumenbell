@@ -55,31 +55,81 @@ LB.MENU_T={
   /* placement commun à tous les chapitres (aucune position propre à un chapitre) : largeur de la carte et des difficultés, lignes réservées
      de l'accroche et du mode d'emploi (px ; réservées même si le chapitre n'en a pas, pour que les boutons restent au même endroit) */
   cardW:'min(94vw,580px)',btnFs:'min(18px,2.8vw)',   // police du nom d'une difficulté : ne passe jamais à la ligne (4 colonnes jusqu'à 480 px)
-  nextW:'min(100%,240px)',nextFs:'clamp(12px,3.7vw,15px)',nextH:44,tagH:42,howH:18,
+  nextW:'min(100%,240px)',nextFs:'clamp(12px,3.7vw,15px)',nextH:44,tagH:42,howH:21,
   back:{fg:'#f0e8df',line:'#2d2438',bg:'rgba(10,7,16,.6)',hover:'rgba(255,255,255,.08)'},   // couleurs du lien « Chapitres » vers le hub : les mêmes dans tous les chapitres (celles du Chapitre I)
   /* roue de réglages en jeu (même rendu que le bouton MENU / Pause) : hauteur, hauteur tactile, hauteur paysage bas, icône ; seuils des deux placements
      (portrait : en-tête, à droite de MENU ; paysage bas : ligne Pause / Réessayer) */
-  gameGear:{touch:44,rowH:34,padMenu:8,icon:20,lowH:520,eyeFs:12,eyeLh:1.5,lowPadPh:3,lowMinPh:20,lowPadMenu:5,compactW:820},   /* roue seule, sans carré : zone de toucher invisible (touch) centrée sur l'icône (icon), icône collée au bord droit ; portrait : ligne du sourcil (corps et interligne du sourcil) ; paysage bas : ligne de la frise, frise resserrée seulement si la colonne est étroite (compactW) */   /* roue : sur la ligne du titre (bord droit des barres) ; paysage bas : à droite de MENU (frise resserrée pour tenir dans la colonne) */
-  btnH:44,btnHLow:34,     // hauteur mini des boutons du haut du menu (Intro, Outro) : écran tactile, puis paysage bas
+  gameGear:{touch:44,rowH:44,padMenu:8,icon:20,lowH:520,eyeFs:12,eyeLh:1.5,lowPadPh:3,lowMinPh:28,lowPadMenu:5,compactW:820},   /* roue seule, sans carré : zone de toucher invisible (touch) centrée sur l'icône (icon), icône collée au bord droit ; portrait : ligne du sourcil (corps et interligne du sourcil) ; paysage bas : ligne de la frise, frise resserrée seulement si la colonne est étroite (compactW) */   /* roue : sur la ligne du titre (bord droit des barres) ; paysage bas : à droite de MENU (frise resserrée pour tenir dans la colonne) */
+  btnH:44,btnHLow:44,     // hauteur mini des boutons du haut du menu (Intro, Outro) : écran tactile, puis paysage bas
   top:{intro:12,outro:56},   // haut des boutons « ▶ Intro » et « ▶ Outro » (px, sous la zone sûre)
-  raise:'-9vh',raiseLow:'-4vh',raiseMinH:700,tinyH:340,          // remontée du titre (paysage bas : raiseLow)
+  raise:'-6vh',raiseLow:'-4vh',raiseMinH:700,tinyH:340,          // remontée du titre (paysage bas : raiseLow)
   glow:3.2,glowMin:.55,blink:5,          // scintillement des braises / de la mer (.lava), clignement des yeux (.eye)
   /* particules du menu : nombre, durée [min, + aléa] s, avance max s, taille [min, + aléa] px, dérive x px, montée, opacité au pic */
   embers:{id:'mEmbers',cls:'mem',key:'mrise',n:26,dur:[5,7],delay:10,size:[2,3],dx:160,rise:'-80vh',peak:.9,w:4,col:'#ffb060',glow:'0 0 8px 2px rgba(255,122,43,.8)'},
   spray:{id:'mSnow',cls:'msn',key:'mfall',n:34,dur:[7,8],delay:12,size:[1.5,2.5],dx:120,rise:'-45vh',peak:.7,w:3,col:'#e8f8ff',glow:'0 0 6px 1px rgba(159,242,255,.6)'}
 };
 LB.tx=o=>o==null?'':typeof o==='function'?o():typeof o==='string'?o:LB._(o.en,o.fr);
+/* ---------- Cadres « A · Estampe » (décision docs/decisions/2026-11-28-cadres-polices.md ; référence docs/decisions/da/cadres-a.css) ----------
+   Un seul jeu de règles pour les deux chapitres : seules les couleurs changent, par les variables posées au :root de la page du chapitre
+   (--acc, --sky, --night, --matter, --lis, --ink ; --ward pour le bouton d'action). Chaque cadre = deux pseudo-éléments découpés (contour --lis
+   puis fond, décalé de 2 px) ; la découpe d'un élément n'est jamais posée sur l'élément lui-même (elle rognerait ses enfants) : pour l'arène,
+   elle porte sur le canvas seul, jamais sur .stage (menus et cartes plein écran). Mesures dans LB.FRAME_T. */
+LB.FRAME_T={
+  cut:'polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)',   /* contour irrégulier des boutons et des cartes */
+  cv:'polygon(0 3px,14% 0,40% 3px,66% 1px,88% 4px,100% 0,calc(100% - 2px) 52%,100% 100%,72% calc(100% - 3px),45% 100%,19% calc(100% - 2px),0 100%,3px 47%)',   /* contour du canvas de l'arène */
+  pip:'polygon(4px 0,100% 1px,calc(100% - 4px) 100%,0 calc(100% - 1px))',   /* case de vie */
+  top:2,right:1,wardTop:4,   /* décalage du fond par rapport au contour (px) */
+  touch:44,phMinH:40};   /* cible tactile ; frise des phases : hauteur mini, largeur mini = touch */
+LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
+  OUT='.mbtn:not(.gear),.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
+  CARD='.card,.mcard .tnote,.hsbox',   /* contour --lis, fond dégradé */
+  SOLID='.btn:not(.ghost)',   /* plein --lis */
+  ALL=OUT+','+CARD+','+SOLID+',.ward',
+  on=(l,s)=>l.split(',').map(x=>x+s).join(','),
+  pe=l=>on(l,'::before')+','+on(l,'::after');
+ return ':where('+ALL+'){position:relative;isolation:isolate}\n'+
+ ALL+'{border:0;box-shadow:none}\n'+
+ on(OUT,'')+',.btn,.ward{background:none}\n'+
+ '.card,.mcard .tnote,.hsbox{background:none}\n'+
+ pe(ALL)+'{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:'+T.cut+'}\n'+
+ on(OUT,'::before')+'{background:linear-gradient(100deg,color-mix(in srgb,var(--lis) 35%,transparent),var(--lis))}\n'+
+ on(CARD,'::before')+'{background:linear-gradient(100deg,color-mix(in srgb,var(--lis) 35%,transparent),var(--lis))}\n'+
+ on(OUT,'::after')+'{top:'+T.top+'px;right:'+T.right+'px;background:var(--matter)}\n'+
+ on(CARD,'::after')+'{top:'+T.top+'px;right:'+T.right+'px;background:linear-gradient(var(--matter),var(--night))}\n'+
+ pe(SOLID)+'{background:var(--lis)}\n'+
+ SOLID+'::after{top:'+T.top+'px;right:'+T.right+'px}\n'+
+ '.ward::before{background:var(--ward)}\n'+
+ '.ward::after{top:'+T.wardTop+'px;right:'+T.right+'px;background:linear-gradient(color-mix(in srgb,var(--ward) 20%,transparent),color-mix(in srgb,var(--ward) 5%,transparent)),var(--night)}\n'+
+ /* survol et état actif */
+ '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
+ '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
+ '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
+ '.ov.clear .card::after{opacity:.84}\n'+
+ /* couleurs du texte */
+ '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
+ '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
+ /* polices : libellés en petites capitales (Alegreya SC), texte en Alegreya Sans ; aucune capitale forcée */
+ '.eyebrow,.bar span,.rtab small{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:.04em;font-size:15px}\n'+
+ '.mph button b,.mlink,.mbtn,.btn,.ward,.phases,.skip{font-family:var(--font-display);text-transform:none;letter-spacing:.03em}\n'+
+ '.ward{letter-spacing:.1em}\n'+
+ /* écran de jeu : fond, cases de vie, arène */
+ 'html,body{background:radial-gradient(120% 70% at 70% 0%,var(--sky),var(--night) 70%) var(--night)}\n'+
+ '.pips span{background:rgba(255,255,255,.13);clip-path:'+T.pip+'}\n'+
+ '.pips span.on{background:var(--ward)}\n'+
+ '.bar.boss .pips span.on{background:var(--acc)}\n'+
+ '.pips span.mark{box-shadow:inset 0 -3px 0 var(--lis)}   /* repère de rage : gardé (le contour de la case n\'existe plus) */\n'+
+ '.stage canvas{clip-path:'+T.cv+'}\n'+
+ '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
+ '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
+ '@media (min-width:701px) and (min-height:521px){.wrap{max-width:min(960px,calc((100vh - 270px)*16/9))}}\n'};
 LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
- return '.bar span i{font-style:normal}\n'+
+ return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
  '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}\n'+
- '#ov .btn{border:2px solid var(--chc);background:var(--chc);color:#0b0710}\n'+
- '#ov .btn:hover{background:var(--chc2);border-color:var(--chc2)}\n'+
- '#ov .btn.ghost{background:none;color:var(--chc)}\n'+
- '#ov .btn.ghost:hover{background:rgba(var(--chr),.15);color:var(--chc2)}\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
- '.card .how2{color:var(--fg);font-size:13px;border-left:3px solid '+c+';padding-left:10px}\n'+
+ '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
  '.ov.menu{position:fixed;inset:0;z-index:50;padding:24px;place-items:start center;background:radial-gradient(ellipse 80% 70% at 50% 110%,rgba('+rgb+','+C.menu.glowA+'),transparent 62%),'+C.menu.bg+'}\n'+
  '.mem-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}\n'+
  '.mscene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n'+
@@ -91,66 +141,62 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '@keyframes mblink{0%,92%,100%{opacity:1}95%{opacity:.15}}\n'+
  '.lb-rm .'+P.cls+',.lb-rm .mscene .eye,.lb-rm .mscene .lava{animation:none}.lb-rm .'+P.cls+'{display:none}   /* mouvement réduit (LB.motion) */\n'+
  '.mcard{margin-block:auto;position:relative;z-index:1;display:grid;padding:8px 0;gap:12px;justify-items:center;text-align:center;width:'+M.cardW+'}\n'+
- '.mcard h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(40px,9vw,88px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance;color:var(--fg);text-shadow:0 0 40px rgba('+rgb+','+C.menu.titleA+')}\n'+
- '.mcard h2 span{color:'+c+';text-shadow:0 0 40px rgba('+rgb+',.8)}\n'+
- '.mcard h2 i{font-style:normal;color:'+LB.BRAND.bell+'}\n'+
+ '.mcard h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(40px,9vw,88px);line-height:1;letter-spacing:.04em;text-wrap:balance;color:'+LB.BRAND.bell+'}\n'+
+ '.mcard h2 span{color:'+c+'}\n'+
+ '.tt svg{display:block;width:min(5.4em,85%);height:auto;margin:.06em auto 0}\n'+
+ '.tt svg path,.tt svg circle{fill:var(--lis)}\n'+
  '.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:translateY('+M.raise+')}\n'+
  '@media (max-height:'+M.raiseMinH+'px){.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:none}}   /* écran bas : pas de remontée, le titre ne sort jamais de l\'écran */\n'+
- '.mcard .eyebrow.chap{font-size:16px;letter-spacing:.2em;color:'+c2+';margin-top:-4px}\n'+
+ '.mcard .eyebrow.chap{font-size:16px;letter-spacing:.06em;color:'+c2+';margin-top:-4px}\n'+
  '.mcard .tag{margin:0;color:var(--muted);font-size:14px;max-width:46ch;min-height:'+M.tagH+'px}\n'+
- '.mcard .how{margin:0;font-size:12px;color:var(--muted);min-height:'+M.howH+'px}\n'+
- '.mcard .tnote{width:100%;max-width:420px;box-sizing:border-box;text-align:left;padding:12px 16px;background:rgba(22,17,29,.8);border:1px solid var(--line);border-left:3px solid '+c+';font-size:13px;line-height:1.45;color:var(--muted)}\n'+
+ '.mcard .how{margin:0;font-size:14px;color:var(--muted);min-height:'+M.howH+'px}\n'+
+ '.mcard .tnote{width:100%;max-width:420px;box-sizing:border-box;text-align:left;padding:12px 16px;border-left:3px solid '+c+';font-size:14px;line-height:1.45;color:var(--muted)}\n'+
  '.mcard .tnote[hidden]{display:none}\n'+
- '.mcard .tnote b{display:block;margin-bottom:6px;font-family:var(--font-display);font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:'+c2+'}\n'+
+ '.mcard .tnote b{display:block;margin-bottom:6px;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.04em;color:'+c2+'}\n'+
  '.mcard .tnote ul{margin:0;padding-left:18px;display:grid;gap:3px}\n'+
  '.mph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}\n'+
- '.mph button{min-width:0;display:grid;gap:0;justify-items:center;padding:8px 6px;background:rgba(22,17,29,.8);border:1px solid var(--line);color:var(--fg);cursor:pointer;font:inherit}\n'+
- '.mph button b{font-family:var(--font-display);font-weight:800;font-size:'+M.btnFs+';line-height:1;white-space:nowrap;color:'+c+';text-transform:uppercase;letter-spacing:.05em}\n'+
- '.mph button span{font-size:12px;color:var(--muted)}\n'+
- '.mph button:hover:not(:disabled){border-color:'+c+';background:rgba('+rgb+',.1)}\n'+
- '.mph button[aria-pressed="true"]{border-color:'+c+';background:rgba('+rgb+',.16)}\n'+
+ '.mph button{min-width:0;display:grid;gap:0;justify-items:center;padding:8px 6px;color:var(--fg);cursor:pointer;font:inherit}\n'+
+ '.mph button b{font-family:var(--font-display);font-weight:800;font-size:'+M.btnFs+';line-height:1;white-space:nowrap;color:'+c+';letter-spacing:.03em}\n'+
+ '.mph button span{font-size:14px;color:var(--muted)}\n'+
  '.mph button:disabled{opacity:.45;cursor:not-allowed}\n'+
  '.mph[hidden]{display:none}\n'+
  '@media (max-width:560px){.mcard .tag,.mcard .how{display:none}.mcard{gap:8px}.mcard h2{font-size:34px}}\n'+
- '@media (max-width:480px){.mph{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.mph button b{font-size:17px;letter-spacing:.04em}.mph button span{font-size:11px}.ov.menu{padding:16px 12px}.mcard h2{font-size:clamp(34px,11vw,48px)}}\n'+
- '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:11px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:14px}.mcard .tnote ul{gap:1px}.ver{margin:0}.ov.menu .mcard .tag,.ov.menu .mcard .how{display:none}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
- '@media (max-height:'+M.tinyH+'px) and (orientation:landscape){.ov.menu{padding-block:4px}.mcard{gap:4px;padding:0}.mcard .tnote{line-height:1.2}.mcard h2{font-size:26px;line-height:.85}.mcard .eyebrow.chap{font-size:13px;margin-top:0}.mcard .tnote{padding:4px 10px}.mcard .tnote b{font-size:12px}.mcard .tnote ul{padding-left:14px}}\n'+
+ '@media (max-width:480px){.mph{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.mph button b{font-size:17px;letter-spacing:.03em}.ov.menu{padding:16px 12px}.mcard h2{font-size:clamp(34px,11vw,48px)}}\n'+
+ '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt svg{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .tag,.ov.menu .mcard .how{display:none}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
+ '@media (max-height:'+M.tinyH+'px) and (orientation:landscape){.ov.menu{padding-block:4px}.mcard{gap:4px;padding:0}.mcard .tnote{line-height:1.2}.mcard h2{font-size:26px;line-height:.85}.mcard .eyebrow.chap{font-size:14px;margin-top:0}.mcard .tnote{padding:4px 10px}.mcard .tnote b{font-size:14px}.mcard .tnote ul{padding-left:14px}}\n'+
  '#mphT{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}\n'+
  '@media (max-width:480px){#mphT{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}#mphT #mBackT{grid-column:1/-1}}\n'+
  '.mfoot{display:flex;width:100%;min-width:0;justify-content:center;margin-top:2px}\n'+
  /* lien « Chapitres » vers le hub : même rendu dans tous les chapitres (couleurs neutres, icône des sept points) */
- '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.1em;text-transform:uppercase;color:'+M.back.fg+';border:1px solid '+M.back.line+';padding:6px 16px;background:'+M.back.bg+';cursor:pointer}\n'+
+ '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.03em;padding:6px 16px;cursor:pointer}\n'+
  '.mlink .hubico{flex:none}\n'+
  '.mlink:focus-visible{outline:2px solid '+M.back.fg+';outline-offset:2px}\n'+
- '.ver{margin:6px 0 0;font-size:11px;letter-spacing:.14em;color:var(--muted);opacity:.6;text-align:center}\n'+
+ '.ver{margin:6px 0 0;font-size:14px;letter-spacing:.1em;color:var(--muted);opacity:.6;text-align:center}\n'+
  '.mph button[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n'+
- '.mlink:hover{background:'+M.back.hover+'}\n'+
- /* roue de réglages et panneau : mêmes classes et mêmes mesures que le hub (site/src/page/style.css), aux couleurs du chapitre */
+  /* roue de réglages et panneau : mêmes classes et mêmes mesures que le hub (site/src/page/style.css), aux couleurs du chapitre */
  '.langs{align-items:center}\n'+
  '.langs button.gear{display:grid;place-items:center;width:'+S.touch+'px;height:'+S.touch+'px;min-width:0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted)}\n'+
  '.langs button.gear svg{width:'+S.gear+'px;height:'+S.gear+'px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}\n'+
  '.langs button.gear:hover,.langs button.gear[aria-expanded="true"]{color:var(--fg)}\n'+
  '.hset{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,6,13,.6);outline:none}\n'+
  '.hset[hidden]{display:none}\n'+
- '.hsbox{overscroll-behavior:contain;touch-action:pan-y;position:relative;width:'+S.w+';max-height:100%;overflow:auto;display:grid;gap:10px;padding:18px 20px;background:rgba(14,10,20,.96);border:1px solid var(--line);border-top:3px solid '+c+';box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba('+rgb+',.12)}\n'+
- '.hsbox h2{margin:0;padding-right:44px;font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1.2;letter-spacing:.05em;text-transform:uppercase;color:'+c+'}\n'+
+ '.hsbox{overscroll-behavior:contain;touch-action:pan-y;position:relative;width:'+S.w+';max-height:100%;overflow:auto;display:grid;gap:10px;padding:18px 22px}\n'+
+ '.hsbox h2{margin:0;padding-right:44px;font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1.2;letter-spacing:.04em;color:'+c+'}\n'+
  '.hsx{position:absolute;top:6px;right:6px;width:'+S.touch+'px;height:'+S.touch+'px;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}\n'+
  '.hsx:hover{color:var(--fg)}\n'+
  '.hsrows{display:grid;gap:10px}\n'+
  '.hsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}\n'+
  '.hsrow>span{font-size:15px}\n'+
  '.hsopts{display:flex;gap:4px}\n'+
- '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.1em;text-transform:uppercase;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);background:rgba(10,7,16,.6);border:1px solid rgba(255,255,255,.22);border-radius:4px;cursor:pointer}\n'+
- '.hsopts button[aria-pressed="true"]{border-color:'+c+';background:rgba('+rgb+',.18);color:#fff}\n'+
- '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
+ '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
+  '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
  '.hsopts button:focus-visible,.hsx:focus-visible,.langs button.gear:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
- '#introBtn{position:absolute;top:calc('+M.top.intro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3;background:rgba(10,7,16,.6)}\n'+
- '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3;background:rgba(10,7,16,.6)}\n'+
+ '#introBtn{position:absolute;top:calc('+M.top.intro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
+ '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:3}\n'+
- '.langs button{font-family:inherit;font-weight:700;font-size:13px;line-height:1;letter-spacing:.12em;padding:7px 11px;min-width:42px;color:var(--fg);background:rgba(10,7,16,.6);border:1px solid rgba(241,227,207,.3);border-radius:4px;cursor:pointer}\n'+
- '.langs button[aria-pressed="true"]{border-color:'+c+';background:rgba('+rgb+',.22);color:#fff}\n'+
+ '.langs button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.06em;padding:7px 11px;min-width:'+S.touch+'px;min-height:'+S.touch+'px;color:var(--fg);cursor:pointer}\n'+
  '.langs button:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
  /* roue de réglages en jeu (LB.settings.attach) : carré comme MENU, mêmes bords haut et bas ; sur la ligne du titre par défaut ; en paysage bas, à droite de MENU (même hauteur) */
  '.top{position:relative}\n'+
@@ -164,7 +210,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '#gearMenu{display:none}\n'+
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape){#gearHead{display:none}.hright>#gearMenu{display:grid}.top>div:first-child{max-width:none}.hright{align-items:center}.phases li{height:'+G.rowH+'px;box-sizing:border-box}.phases button{height:100%;min-height:0}.hright>#menuBtn{height:'+G.rowH+'px;min-height:0;padding-inline:'+G.padMenu+'px}}\n'+
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape) and (max-width:'+G.compactW+'px){.phases button{min-width:'+G.lowMinPh+'px;padding-inline:'+G.lowPadPh+'px}.hright .mbtn:not(.gear){padding-inline:'+G.lowPadMenu+'px}}   /* colonne étroite : la frise se resserre pour ne pas toucher la zone de la roue */\n'+
- '@media (pointer:coarse){.langs button{min-height:40px}.ov.menu .mbtn{min-height:'+M.btnH+'px}}\n'+
+ '@media (pointer:coarse){.ov.menu .mbtn{min-height:'+M.btnH+'px}}\n'+
  '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'};
 LB.ui=(()=>{
   const $=id=>document.getElementById(id),mk=(tag,attrs,html)=>{const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e};
@@ -277,7 +323,7 @@ LB.menu=(()=>{
     LB.ui.style(C);
     m=$('menu');const stage=m.parentNode;
     if(!LB.card.el.ov)LB.card.mount(stage,m);
-    LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; après la fin du démarrage du chapitre */
+    if(LB.fromHub)LB.audio.prime();else LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; depuis le hub (geste déjà fait) : prime() décode tout de suite la musique du menu ; après la fin du démarrage du chapitre */
     if(!LB.pause.el)LB.pause.mount(stage,m);
     ['ov','pause','cine'].forEach(id=>LB.hdr.watch($(id)));
     m.appendChild(particles());
@@ -287,7 +333,7 @@ LB.menu=(()=>{
     LB.settings.mount(stage,$('mGear'),h.onSet);
     LB.gameGear();
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
-    card=LB.ui.mk('div',{class:'mcard'},'<h2><span>Lumen</span><i>bell</i></h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
+    card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell'+LB.TITLE_SVG+'</h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
       '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+

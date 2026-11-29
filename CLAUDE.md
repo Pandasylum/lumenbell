@@ -1,4 +1,4 @@
-# Lumenbell – consignes pour Claude Code
+# LumenBell – consignes pour Claude Code
 
 Jeu canvas HTML5, série de combats de boss. Lis d'abord `BIBLE.md`, `NOTES.md` et `DECISIONS.md`, puis le `NOTES.md` du dossier où tu travailles.
 

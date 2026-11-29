@@ -1,76 +1,74 @@
-/* ---------- Hub de la série (site/index.html ; décision docs/decisions/2026-11-02-hub-site.md) ----------
-   Écran de démarrage (un seul bouton : débloque le son, lance le fond sonore du hub), puis la figure : six tours en cercle (chapitres
-   I à VI, I en haut, sens horaire), VII au centre (point blanc très faible qui bat, jamais cliquable). Aucun nom de la figure à
-   l'écran ni dans les libellés. Une tour, quel que soit le mouvement : à jouer (point qui pulse + fin cercle autour ; le cercle
-   reste quand la pulsation s'arrête), terminée (point plein, fixe, sans cercle), annoncée (anneau de sa couleur, « À venir »),
-   fermée (cercle éteint, sans point, sans nom, rien au toucher). Ouverte : chapitre I, ou vraie fin du précédent mémorisée
-   (lb-chN-end), la chaîne entière comptant (II terminé sans I terminé : II reste fermé). Toucher une tour ouverte : sa cloche,
-   et une petite carte (nom en couleur, « Entrer ») ancrée sous la tour, avec une pointe vers elle (au-dessus si la place manque ;
-   placeCard, table HUB_T.card) qui ne couvre jamais une autre tour ni le point central ; la tour choisie reste éclairée ;
-   Entrer ouvre <chapitre>/index.html?from=hub (LB.HUB, shared/js/28-ui.js). Fond ou Échap : ferme la carte.
-   Mouvement réduit : le hub suit seul la préférence du système (LB.motion, classe .lb-rm).
-   Retour d'un chapitre (?back=N, lien « Chapitres » ou fin du chapitre) : sans écran de démarrage, le fond sonore repart.
+/* ---------- Hub de la série (site/index.html ; décisions docs/decisions/2026-11-02-hub-site.md, docs/decisions/2026-11-28-hub-en-jeu.md) ----------
+   Mise en jeu de la maquette validée (docs/decisions/da/hub-maquette.html) : un paysage de nuit dessiné sur canvas (ciel, lune, crêtes,
+   brumes : plans fixes dessinés une seule fois par mise en page), six clochers sur une ellipse vue en perspective (chapitres I à VI ;
+   I devant à gauche, puis sens horaire), VII au centre (point blanc très faible qui bat, jamais cliquable), le Veilleur de shared/
+   (LB.drawWatcher) debout sur le rempart du premier plan, tourné vers la tour choisie. Aucun nom de la figure à l'écran ni dans les libellés.
+   Une tour : à jouer (baie qui pulse dans sa couleur), terminée (baie allumée fixe, halo au pied, fil allumé vers la suivante),
+   annoncée (baie cerclée de sa couleur, « À venir »), fermée (silhouette éteinte, rien au toucher). Ouverte : chapitre I, ou vraie fin
+   du précédent mémorisée (lb-chN-end), la chaîne entière comptant (II terminé sans I terminé : II reste fermé).
+   Chaque tour a un bouton transparent posé sur son dessin (.tw, zone ≥ 48 px) : toucher une tour ouverte fait sonner sa cloche (fichier
+   cloche, plus grave et plus sourde au loin : HUB_CH[].bell) et ouvre une petite carte (nom en couleur, « Entrer ») à côté de la tour
+   (placeCard, HUB_T.card), sans couvrir une autre tour ni le point central. Entrer : cloche et souffle, l'ambiance s'éteint, puis
+   <chapitre>/index.html?from=hub (LB.HUB, shared/js/28-ui.js). Fond ou Échap : ferme la carte.
+   Son (HUB_T.snd, fichiers de site/src/sounds/ intégrés par build/build_site.py dans window.LB_SND) : musique et vent en boucle (bus
+   musique), cloches, souffle et boutons (bus effets). Pause, onglet masqué, page quittée : LB.audio suspend le contexte ; Musique ou
+   Bruitages coupés : bus de LB.audio.
+   Mouvement réduit : le hub suit seul la préférence du système (LB.motion, classe .lb-rm) : rien ne bouge, les états restent distincts.
+   Retour d'un chapitre (?back=N, lien « Chapitres » ou fin du chapitre) : sans écran de démarrage, l'ambiance repart.
    Tours fêtées (lb-hub-lit, liste des chapitres) : à l'arrivée, une tour terminée pas encore fêtée s'allume devant le joueur
    avec sa cloche, puis est marquée fêtée ; une tour déjà fêtée apparaît allumée, sans animation.
-   Onglet Tuto (pastille livre + libellé au-dessus des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : bloc partagé LB.tuto (shared/js/30-tuto.js).
-   Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Fond sonore : HUB_T.bed (variante « nébuleuse », sans paramètre d'URL). Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et RESET_T ; un chapitre de plus
-   = une entrée de plus dans HUB_CH. */
+   Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : bloc partagé LB.tuto (shared/js/30-tuto.js).
+   Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
+   RESET_T ; un chapitre de plus = une entrée de plus dans HUB_CH. */
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
 /* Chapitres du hub, un par tour (n de 1 à HUB_T.towers). path : page du chapitre, relative au hub ; soon : annoncé, pas encore
-   jouable (carte « À venir », sans « Entrer ») ; bell : hauteur de sa cloche (Hz). Couleur : LB.CH_COL[n]. Une tour sans entrée
-   reste fermée. */
+   jouable (carte « À venir », sans « Entrer ») ; bell : sa cloche, le fichier cloche joué à la vitesse rate (plus grave au loin),
+   au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans
+   entrée reste fermée. */
 const HUB_CH=[
-  {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:392},
-  {n:2,title:'Silent Bells',path:'ch2/index.html',bell:329.63},
-  {n:3,title:'Hollow Roots',soon:true,bell:293.66}
+  {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
+  {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
+  {n:3,title:'Hollow Roots',soon:true,bell:{rate:.749,vol:.7,lp:1600}}
 ];
 const HUB_T={
-  towers:6,                                  // tours du cercle (chapitres I à VI)
-  fig:{max:620,min:150},                     // côté de la figure (px) : la place restante, bornée
+  towers:6,                                  // tours de l'ellipse (chapitres I à VI)
   pad:16,                                    // marge des bords (px)
-  r:.39,                                     // rayon du cercle / côté de la figure
-  dot:{k:.052,min:14,max:28},                // diamètre d'une tour / côté (bornes px)
-  hit:56,touch:48,                           // zone tactile d'une tour, des boutons (px, ≥ 48)
-  ring:{w:2,off:'rgba(255,255,255,.16)'},    // anneau d'une tour fermée
-  glow:{blur:16,spread:3},                   // halo d'une tour allumée (px)
-  core:{k:.026,min:6,col:'#ffffff',lo:.1,hi:.32,beat:1.6},   // VII : diamètre / côté, couleur, opacités, battement (s)
-  pulse:{dur:3.4,lo:.4},                     // « à jouer » : pulsation douce (période s, opacité basse)
-  wire:{w:1.2,off:.08,on:.5,col:'rgba(255,255,255,.5)'},     // fil entre les tours (px, opacités éteint / allumé, couleur éteinte)
+  hit:56,touch:48,hitPad:6,                  // zone tactile mini d'une tour, des boutons (px, ≥ 48) ; marge de la zone d'une tour au-dessus de sa flèche et sous son pied (px)
+  /* figure (maquette) : u = échelle d'ensemble, min(largeur / ref[0], hauteur / ref[1]), portrait (p) ou paysage (l) ;
+     ellipse : demi-axes rx (part de la largeur, plafond max·u, × rxP en portrait) et ry (part de la hauteur, × ryK) ; centre cy (part de
+     la hauteur) ; ang : angle de chaque tour (degrés, 90 = devant) ; taille d'une tour : sk·u·(lo + k·profondeur) (× sP en portrait),
+     dessin de h × w unités ; horizon hz (part de la hauteur) ; Veilleur : pieds à vy (part de la hauteur), échelle vs·u */
+  fig:{ref:{p:[430,800],l:[960,540]},rx:{p:.38,l:.34,max:360,rxP:1.04},ry:.15,ryK:1.15,cy:{p:.52,l:.54},ang:[120,180,240,300,0,60],
+       sk:{p:.78,l:.8,sP:1.1,lo:.55,k:.6},h:150,w:38,hz:{p:.38,l:.36},vy:{p:.9,l:.965},vs:{p:1.15,l:1.05}},
+  pulse:3.4,                                 // « à jouer » : période de la pulsation de la baie (s)
+  beat:1.6,coreZ:26,                         // VII : période du battement (s) ; côté de sa zone (× u, px ; 12 px au moins), que la carte évite
   light:{dur:1.6,delay:.7,gap:.6},           // tour fêtée à l'arrivée : durée du fondu, délai après l'arrivée, écart entre deux tours (s)
-  ringDur:1.4,                               // éclat d'une tour qui sonne (s)
-  title:{fs:'clamp(30px,8vw,64px)',low:'clamp(24px,7vh,40px)',gap:12},   // titre (paysage bas : low) ; gap : marge mini au-dessus et au-dessous (px)
-  foot:{rowH:620,gap:6,padTop:2},            // petits formats (hauteur ≤ rowH px) : Tutoriel, EN et FR sur une seule rangée centrée (écart gap, marge haute padTop px), dans le flux : la figure se réduit, le groupe ne monte pas
-  ver:{right:0},                             // version : retrait du bord droit (px, dans la marge de l'écran), à la hauteur des langues
-  /* carte d'entrée, ancrée sous la tour choisie (placeCard) : fs nom du chapitre ; tip côté de la pointe (px, carré tourné) ; gap écart
-     entre le point de la tour et la pointe ; clear écart minimal aux tours, au centre, aux boutons et au titre ; edge marge des bords de
-     l'écran ; step pas de glissement sur le côté ; tipMin la pointe reste à au moins tipMin du bord de la carte. Ordre : en dessous,
-     sinon au-dessus ; d'abord sans toucher boutons ni titre, puis seulement sans toucher les tours et le centre. */
-  card:{fs:'clamp(15px,4.4vw,18px)',tip:8,gap:2,clear:2,edge:10,step:4,tipMin:14},
-  halo:{gap:3,w:1.5},                        // « à jouer » : écart et épaisseur du fin cercle autour du point (px), dans tous les modes
+  swing:{dur:2.5,amp:.25,speed:5},           // cloche qui sonne : durée du balancement (s), amplitude (rad), vitesse (rad/s)
+  motes:{n:22,speed:[8,14],sway:8,a:[.12,.3]},   // particules qui montent : nombre, vitesse (px/s, mini + aléa), balancement (px), opacité
+  title:{fs:'clamp(34px,8vmin,66px)',low:'clamp(26px,7vh,40px)'},   // titre (paysage bas : low)
+  ver:{right:0},                             // version : retrait du bord droit de la rangée du bas (px)
+  /* carte d'entrée, à côté de la tour choisie (placeCard) : fs nom du chapitre ; tip côté de la pointe (px, carré tourné) ; gap écart
+     entre la zone de la tour et la pointe ; clear écart minimal aux tours, au centre, aux boutons et au titre ; edge marge des bords de
+     l'écran ; step pas de glissement ; tipMin la pointe reste à au moins tipMin du bord de la carte. Ordre : en dessous, au-dessus,
+     côté du centre, côté du bord ; la carte en colonne, puis en ligne (.row, compacte) ; d'abord sans toucher boutons ni titre, puis
+     seulement sans toucher les tours et le centre. */
+  card:{fs:'clamp(18px,5vw,22px)',tip:8,gap:2,clear:2,edge:10,step:2,tipMin:14},
   set:{w:'min(92vw,380px)',gear:24,warn:'#ff8a7a'},   // réglages : largeur du panneau, dessin de la roue (px), couleur de la réinitialisation
-  bell:{dur:3.6,vol:.07,partials:[[1,1,1],[2.0,.5,.7],[2.76,.32,.5],[4.07,.18,.35],[5.4,.1,.25]]},   // cloche : [rapport, niveau, durée relative]
-  /* fond sonore (bus musique), variante « nébuleuse » (décision du 2 novembre : a et b retirées). Tout est synthétisé par LB.audio ; bande utile
-     50 à 500 Hz (notes, souffle, scintillements) ; rien d'audible au-dessus de 1,2 kHz (passe-bas lp.hi ≤ 1200) hors les cloches, qui
-     ne passent pas par ici. hp passe-haut (Hz) ; fade fondu d'entrée (s) ; lp passe-bas balayé {lo, hi Hz, period s, q} ;
-     notes tenues [f Hz, niveau] chacune en len(detune) voix désaccordées (cents) ; swell houles lentes {period s (12 à 20), depth 0 à 1}
-     : une houle commune (all) et une par note (periods) ; air souffle bruité très doux {vol, f Hz (passe-bas), period s, depth} ;
-     echo écho long {t s de retard, fb rétroaction, damp Hz (adoucit chaque répétition), wet niveau} ;
-     spark scintillements rares et doux {f [Hz], vol, first s, every [min, + aléa] s, atk, dec s}. */
-  // « nébuleuse » : nappe grave-médium, houles et souffle plus présents, quelques scintillements très doux et rares
-  bed:{hp:50,fade:9,lp:{lo:300,hi:900,period:29,q:.7},detune:[-7,7],notes:[[98,.03],[146.83,.024],[196,.018],[293.66,.01]],
-       swell:{all:{period:14,depth:.6},periods:[12,15,17,20],depth:.8},air:{vol:.011,f:420,period:13,depth:.8},echo:{t:1.5,fb:.56,damp:450,wet:.65},
-       spark:{f:[220,261.63,349.23,440],vol:.006,first:9,every:[12,14],atk:1.2,dec:5}},
-  bedOut:.4,
-  motes:{n:18,dur:[12,10],delay:22,size:[1.5,2],dx:90,rise:'-75vh',peak:.5,col:'rgba(255,233,168,.9)',glow:'0 0 8px 2px rgba(255,214,120,.35)'},
+  /* son (fichiers de site/src/sounds/) : mus musique en boucle (bus musique) de loopStart à loopEnd (s) ; wind vent en boucle (bus musique),
+     loopEnd négatif = compté depuis la fin du fichier ; fade montée de l'ambiance (s) ; out constante de temps de son extinction (s) ;
+     bell niveau d'une cloche (× HUB_CH[].bell.vol), enter le même à « Entrer » ; breath souffle d'« Entrer » (niveau, retard s) ;
+     leave délai avant d'ouvrir le chapitre (s), le temps d'entendre cloche et souffle ; btn niveau du son des boutons ;
+     wait attente maxi d'un son pas encore décodé (s) */
+  snd:{mus:{vol:.42,loopStart:.05,loopEnd:.05+64*30/66},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
+       bell:.5,enter:.6,breath:{vol:.55,delay:.25},leave:1,btn:.28,wait:1.5},
   lowH:520                                   // paysage bas (px de haut) : titre réduit
 };
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
-   visible, jamais un simple clic (run). Musique et Bruitages : coupure du bus de LB.audio (lb-mus, lb-snd : les mêmes clés que les
-   cases Son et Musique des chapitres). Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
+   visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
+const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
-  {id:'mus',type:'toggle',label:['Music','Musique'],get:()=>LB.audio.music,set:v=>LB.audio.setMusic(v)},
-  {id:'snd',type:'toggle',label:['Sound effects','Bruitages'],get:()=>LB.audio.sound,set:v=>LB.audio.setSound(v)},
+  ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()}
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
@@ -104,76 +102,175 @@ function states(ok){const st={};let prev=true;   // prev : la tour précédente 
   return st}
 const doneOf=st=>Object.keys(st).map(Number).filter(n=>st[n]==='done');
 function readLit(){const v=LB.store.get(LIT,null);if(v==null)return[];try{const a=JSON.parse(v);return Array.isArray(a)?a.filter(x=>Number.isInteger(x)):[]}catch(e){return[]}}
-/* ---------- son : fond sonore (bus musique, HUB_T.bed) et cloches (bus effets) ---------- */
-const bed={nodes:null,timer:0,
-  start(){if(this.nodes)return;const ctx=LB.audio.ensure();if(!ctx||!LB.audio.mus)return;
-    try{const B=HUB_T.bed,t=ctx.currentTime,src=[],node=(type,f,q)=>{const x=ctx.createBiquadFilter();x.type=type;x.frequency.value=f;if(q)x.Q.value=q;return x},
-        out=ctx.createGain(),bus=ctx.createGain(),lp=node('lowpass',(B.lp.lo+B.lp.hi)/2,B.lp.q),hp=node('highpass',B.hp);
-      out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+B.fade);out.connect(LB.audio.mus);
-      /* bus -> passe-bas balayé -> passe-haut -> sortie, et l'écho (retard à rétroaction adouci) en parallèle */
-      bus.connect(lp);lp.connect(hp);hp.connect(out);
-      const sw=ctx.createOscillator(),sg=ctx.createGain();sw.frequency.value=1/B.lp.period;sg.gain.value=(B.lp.hi-B.lp.lo)/2;sw.connect(sg);sg.connect(lp.frequency);sw.start(t);src.push(sw);
-      const E=B.echo,dl=ctx.createDelay(Math.ceil(E.t)+1),fb=ctx.createGain(),dm=node('lowpass',E.damp),wet=ctx.createGain();dl.delayTime.value=E.t;fb.gain.value=E.fb;wet.gain.value=E.wet;
-      hp.connect(dl);dl.connect(dm);dm.connect(fb);fb.connect(dl);dm.connect(wet);wet.connect(out);
-      /* houle : le niveau de g monte et descend toutes les `period` s (entre base·(1-depth) et base) */
-      const swell=(g,base,period,depth)=>{g.gain.value=base*(1-depth/2);const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=1/period;lg.gain.value=base*depth/2;l.connect(lg);lg.connect(g.gain);l.start(t);src.push(l)};
-      const master=ctx.createGain();swell(master,1,B.swell.all.period,B.swell.all.depth);master.connect(bus);
-      B.notes.forEach(([f,v],i)=>{const g=ctx.createGain();swell(g,v/B.detune.length,B.swell.periods[i%B.swell.periods.length],B.swell.depth);g.connect(master);
-        for(const c of B.detune){const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.detune.value=c;o.connect(g);o.start(t);src.push(o)}});
-      {const A=B.air,len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let last=0;   // bruit brun : que du grave
-        for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
-        const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;s.loop=true;swell(g,A.vol,A.period,A.depth);const nl=node('lowpass',A.f);s.connect(nl);nl.connect(g);g.connect(master);s.start(t);src.push(s)}
-      this.nodes={out,bus:master,src};if(B.spark)this.spark(B.spark,B.spark.first)}catch(e){this.nodes=null}},
-  spark(F,wait){clearTimeout(this.timer);this.timer=setTimeout(()=>{const N=this.nodes,ctx=LB.audio.ctx;if(!N||!ctx)return;
-    try{const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),a=t+F.atk,e=a+F.dec;o.type='sine';o.frequency.value=F.f[Math.floor(Math.random()*F.f.length)];
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(F.vol,a);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g);g.connect(N.bus);o.start(t);o.stop(e+.1)}catch(x){}
-    this.spark(F,F.every[0]+Math.random()*F.every[1])},wait*1000)},
-  stop(){clearTimeout(this.timer);const N=this.nodes,ctx=LB.audio.ctx;if(!N||!ctx)return;this.nodes=null;
-    try{const t=ctx.currentTime;N.out.gain.cancelScheduledValues(t);N.out.gain.setTargetAtTime(0,t,HUB_T.bedOut/3);N.src.forEach(o=>o.stop(t+HUB_T.bedOut))}catch(e){}}
+/* ---------- son (HUB_T.snd) : ambiance (musique et vent, bus musique), cloches, souffle et boutons (bus effets) ----------
+   Les fichiers sont décodés par LB.audio ; un son demandé avant la fin du décodage attend au plus HUB_T.snd.wait s. */
+const S=HUB_T.snd;
+function soon(fn,t0){if(fn())return;const t=t0||performance.now();if(performance.now()-t<S.wait*1000)setTimeout(()=>soon(fn,t),80)}
+/* nœuds propres au hub, recréés si LB.audio a recréé son contexte : sortie de l'ambiance (vers le bus musique) et un passe-bas par cloche */
+let nodes=null;
+function graph(){const ctx=LB.audio.ctx;if(!ctx||!LB.audio.mus)return null;if(nodes&&nodes.ctx===ctx)return nodes;
+  try{const amb=ctx.createGain();amb.gain.value=0;amb.connect(LB.audio.mus);nodes={ctx,amb,lp:{}}}catch(e){nodes=null}return nodes}
+function bellBus(n){const g=graph(),c=CH(n);if(!g||!c)return null;if(!g.lp[n])try{const f=g.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=c.bell.lp;f.connect(LB.audio.sfx);g.lp[n]=f}catch(e){return null}return g.lp[n]}
+const amb={on:false,src:[],
+  start(){this.on=true;LB.audio.ensure();soon(()=>this.play())},
+  play(){if(!this.on)return true;if(this.src.length)return true;const g=graph();if(!g||!LB.audio.has('musique')||!LB.audio.has('vent'))return false;
+    const t=g.ctx.currentTime;g.amb.gain.cancelScheduledValues(t);g.amb.gain.setValueAtTime(0,t);g.amb.gain.linearRampToValueAtTime(1,t+S.fade);
+    for(const [k,o] of [['musique',S.mus],['vent',S.wind]]){const s=LB.audio.play(k,{bus:g.amb,vol:o.vol,loop:true,loopStart:o.loopStart,loopEnd:o.loopEnd});if(s)this.src.push(s)}
+    return true},
+  stop(){this.on=false;const g=nodes,src=this.src;this.src=[];if(!g||g.ctx!==LB.audio.ctx)return;
+    try{const t=g.ctx.currentTime;g.amb.gain.cancelScheduledValues(t);g.amb.gain.setTargetAtTime(0,t,S.out);src.forEach(s=>s.stop(t+S.out*5))}catch(e){}}
 };
-function bell(n,delay){const c=CH(n),ctx=LB.audio.ctx;if(!c||!ctx)return;const B=HUB_T.bell,t=ctx.currentTime+(delay||0);
-  for(const [k,v,d] of B.partials)LB.audio.tone(c.bell*k,B.dur*d,'sine',B.vol*v,null,t,0,{atk:.004,end:.0004,tail:.05})}
-/* ---------- figure ---------- */
-const pos=n=>{const a=-Math.PI/2+(n-1)*2*Math.PI/HUB_T.towers;return[50+HUB_T.r*100*Math.cos(a),50+HUB_T.r*100*Math.sin(a)]};
-const tw={},seg={};let shown={},card=0,leaving=false,feast=0;
-function build(){const fig=$('fig'),wire=$('wire'),core=$('core');
-  for(let n=1;n<=HUB_T.towers;n++){
-    const [x2,y2]=pos(n%HUB_T.towers+1),[x1,y1]=pos(n),l=document.createElementNS('http://www.w3.org/2000/svg','line');
-    l.setAttribute('x1',x1.toFixed(3));l.setAttribute('y1',y1.toFixed(3));l.setAttribute('x2',x2.toFixed(3));l.setAttribute('y2',y2.toFixed(3));wire.appendChild(l);seg[n]=l;
-    const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;b.style.left=x1+'%';b.style.top=y1+'%';
+function bell(n,delay,vol){const c=CH(n);if(!c)return;const t0=performance.now();
+  soon(()=>{if(!LB.audio.has('cloche'))return false;const ctx=LB.audio.ctx,b=bellBus(n);if(!ctx||!b)return true;
+    const late=(performance.now()-t0)/1000;LB.audio.play('cloche',{bus:b,vol:(vol||S.bell)*c.bell.vol,rate:c.bell.rate,when:ctx.currentTime+Math.max(0,(delay||0)-late)});return true})}
+const tick=()=>{if(LB.audio.has('bouton'))LB.audio.play('bouton',{vol:S.btn})};
+/* ---------- dessin (canvas #hcv) : plans fixes en calques dessinés une seule fois par mise en page (ciel et crêtes ; tours éteintes et
+   fils ; rempart), puis à chaque image seulement ce qui bouge (baies, cloches, halos, VII, particules, Veilleur) ---------- */
+const TAU=Math.PI*2,cv=$('hcv'),cx=cv.getContext('2d');
+let W=0,H=0,D=1,geo=null,bgL=null,twL=null,fgL=null,T=0,face=1;
+const lightAt={},ringAt={};   // n -> instant (s, horloge de la page) : début du fondu d'une tour fêtée, de la cloche qui sonne
+const rm=()=>LB.motion.reduced();
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const layer=()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.scale(D,D);return[c,g]};
+/* halo : un dégradé blanc dessiné une fois par couleur, posé en « screen » à l'échelle voulue */
+const sprites={};
+function sprite(rgb){if(sprites[rgb])return sprites[rgb];const c=document.createElement('canvas'),z=128;c.width=c.height=z;const g=c.getContext('2d'),r=g.createRadialGradient(z/2,z/2,0,z/2,z/2,z/2);
+  r.addColorStop(0,'rgba('+rgb+',1)');r.addColorStop(.35,'rgba('+rgb+',.4)');r.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=r;g.fillRect(0,0,z,z);return sprites[rgb]=c}
+function glow(c,x,y,r,rgb,a){if(a<=0)return;c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.min(1,a);c.drawImage(sprite(rgb),x-r,y-r,2*r,2*r);c.restore()}
+/* géométrie de la figure (HUB_T.fig) : tours {n, x, y (pied), s, depth, h, w}, centre, Veilleur */
+function measure(){const F=HUB_T.fig,tall=H>W,o=tall?'p':'l',u=Math.min(W/F.ref[o][0],H/F.ref[o][1]);
+  const rx=Math.min(W*F.rx[o],F.rx.max*u)*(tall?F.rx.rxP:1),ry=H*F.ry,cen={x:W/2,y:H*F.cy[o],u};
+  const towers=F.ang.slice(0,HUB_T.towers).map((a,i)=>{const r=a*Math.PI/180,depth=(Math.sin(r)+1)/2,s=F.sk[o]*u*(F.sk.lo+F.sk.k*depth)*(tall?F.sk.sP:1);
+    return{n:i+1,x:cen.x+Math.cos(r)*rx,y:cen.y+Math.sin(r)*ry*F.ryK,s,depth,h:F.h*s,w:F.w*s}});
+  return{towers,cen,hz:H*F.hz[o],vp:{x:W/2,y:H*F.vy[o],s:F.vs[o]*u}}}
+function ridge(c,base,amp,seed,col){const r=rnd(seed);c.beginPath();c.moveTo(-40,H);let x=-40,y=base;c.lineTo(x,y);
+  while(x<W){const st=24+r()*60,ny=base+(r()-.6)*amp*2;c.quadraticCurveTo(x+st*.5,(y+ny)/2+(r()-.5)*amp*.6,x+st,ny);x+=st;y=ny}c.lineTo(W+60,H);c.closePath();c.fillStyle=col;c.fill()}
+function mist(c,y,h,a,seed){const r=rnd(seed);for(let i=0;i<11;i++){const x=r()*W,w=W*(.12+r()*.22);c.save();c.translate(x,y+(r()-.5)*h);c.scale(w,h*(.4+r()*.5));
+  const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(176,190,222,'+a+')');g.addColorStop(1,'rgba(176,190,222,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}}
+/* plan du fond : ciel, étoiles, lune, crêtes et brumes */
+function paintBg(){const [L,c]=layer(),hz=geo.hz,cen=geo.cen,g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#080b17');g.addColorStop(hz/H,'#46506f');g.addColorStop(Math.min(.9,hz/H+.2),'#2a3150');g.addColorStop(1,'#0e1120');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const r=rnd(7);c.fillStyle='#f0e8df';for(let i=0;i<90;i++){c.globalAlpha=.12+r()*.4;c.fillRect(r()*W,r()*hz*.8,1.2,1.2)}c.globalAlpha=1;
+  const mr=Math.min(W,H)*.21,my=hz-mr*.15;glow(c,W/2,my,mr*3.4,'200,212,240',.5);
+  const mg=c.createLinearGradient(0,my-mr,0,my+mr);mg.addColorStop(0,'#fbfaf4');mg.addColorStop(1,'#c9d0e2');c.fillStyle=mg;c.beginPath();c.arc(W/2,my,mr,0,TAU);c.fill();
+  c.save();c.clip();c.fillStyle='rgba(120,134,172,.22)';[[-.35,-.2,.28],[.3,.1,.2],[-.05,.35,.16],[.15,-.45,.1]].forEach(([x,y,s])=>{c.beginPath();c.ellipse(W/2+x*mr,my+y*mr,s*mr,s*mr*.7,.4,0,TAU);c.fill()});c.restore();
+  ridge(c,hz+H*.02,H*.045,11,'#444e6e');mist(c,hz+H*.05,H*.07,.16,3);
+  ridge(c,hz+H*.09,H*.04,23,'#323a58');mist(c,hz+H*.12,H*.08,.12,5);
+  ridge(c,hz+H*.17,H*.025,31,'#222942');mist(c,cen.y-H*.05,H*.1,.11,9);
+  ridge(c,cen.y+H*.17,H*.03,47,'#161b2e');mist(c,cen.y+H*.16,H*.1,.09,13);bgL=L}
+/* clocher : silhouette (repère : pied en 0, unités du dessin), liseré tourné vers la lune */
+const P={body:null,win:null,slit:null,bell:null,base:null};
+function paths(){if(P.win)return;P.win=new Path2D('M-8 -93V-110Q-8 -119 0 -119Q8 -119 8 -110V-93Z');P.slit=new Path2D('M-2.5 -42V-56Q0 -61 2.5 -56V-42Z');
+  P.bell=new Path2D('M-1 0H1V3Q5 4 5 12L7 16H-7L-5 12Q-5 4 -1 3Z');P.base=new Path2D('M-27 6L-8 3L12 7L28 4L36 24L50 62H-46L-36 28Z')}
+function spire(n){const p=new Path2D();p.moveTo(-23,8);p.lineTo(-17,-80);p.lineTo(-21,-83);p.lineTo(-21,-89);p.lineTo(-16,-90);p.lineTo(-15,-120);p.lineTo(-20,-122);
+  p.lineTo(0,-158-(n%3)*5);p.lineTo(20,-122);p.lineTo(15,-120);p.lineTo(16,-90);p.lineTo(21,-89);p.lineTo(21,-83);p.lineTo(17,-80);p.lineTo(23,8);p.closePath();return p}
+/* plan des tours : fils entre tours voisines (allumé sous une tour terminée), clochers éteints, baies sombres, baie cerclée (annoncée) */
+function paintTowers(){const [L,c]=layer(),tw=geo.towers,u=geo.cen.u;paths();
+  for(let i=0;i<tw.length;i++){const a=tw[i],b=tw[(i+1)%tw.length],on=shown[a.n]==='done'&&LB.CH_COL[a.n];c.strokeStyle=on?'rgba('+rgbOf(LB.CH_COL[a.n])+',.55)':'rgba(220,228,250,.1)';c.lineWidth=on?1.8:1.2;
+    c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+10*u,b.x,b.y);c.stroke()}
+  for(const t of [...tw].sort((a,b)=>a.y-b.y)){const {x,y,s,depth,n}=t,body=mix('#46506f','#0f1322',.45+.5*depth),side=x<W/2?1:-1,p=spire(n);
+    c.save();c.translate(x,y);c.scale(s,s);
+    const gr=c.createLinearGradient(0,0,0,62);gr.addColorStop(0,body);gr.addColorStop(1,'rgba(24,30,50,0)');c.fillStyle=gr;c.fill(P.base);
+    c.save();c.translate(side*2.2,-.6);c.fillStyle='rgba(222,230,250,'+(.35+.4*depth)+')';c.fill(p);c.restore();c.fillStyle=body;c.fill(p);
+    c.save();c.clip(p);c.fillStyle='rgba(2,4,14,.35)';c.fillRect(side>0?-30:0,-170,30,190);c.restore();
+    c.fillStyle='#060811';c.fill(P.win);c.fill(P.slit);
+    if(shown[n]==='soon'&&LB.CH_COL[n]){c.strokeStyle=LB.CH_COL[n];c.lineWidth=1.6;c.stroke(P.win)}
+    c.restore()}
+  twL=L}
+/* plan du premier plan : rempart (créneaux, sauf derrière le Veilleur) */
+function paintFg(){const [L,c]=layer(),vp=geo.vp,top=vp.y,m=Math.max(46*vp.s,40);c.fillStyle='#090c16';c.fillRect(0,top,W,H-top);
+  for(let x=-10;x<W;x+=m*1.7){if(Math.abs(x+m*.5-vp.x)>m*1.5){c.fillRect(x,top-m*.34,m,m*.36);c.fillStyle='rgba(200,212,245,.28)';c.fillRect(x,top-m*.34,m,1.5);c.fillStyle='#090c16'}}
+  c.fillStyle='rgba(200,212,245,.32)';c.fillRect(0,top,W,1.5);fgL=L}
+/* lumière d'une tour (0 à 1) : terminée = allumée (fondu si elle vient d'être fêtée), à jouer = pulsation (fixe en mouvement réduit) */
+function lightOf(n,st){const R=rm();if(st==='done')return R||lightAt[n]==null?1:Math.min(1,Math.max(0,(T-lightAt[n])/HUB_T.light.dur));
+  if(st==='play')return R?.75:.55+.4*Math.sin(T*TAU/HUB_T.pulse);return 0}
+function lit(c,t){const {x,y,s,n}=t,st=shown[n],col=LB.CH_COL[n]||'#8a8a9a',a=lightOf(n,st),sel=card===n,SW=HUB_T.swing;
+  c.save();c.translate(x,y);c.scale(s,s);
+  if(a>0){c.save();c.globalAlpha=a;c.fillStyle=col;c.fill(P.win);c.fill(P.slit);c.restore()}
+  const sw=!rm()&&ringAt[n]!=null?Math.sin((T-ringAt[n])*SW.speed)*SW.amp*Math.max(0,1-(T-ringAt[n])/SW.dur):0;   // cloche, en ombre dans la baie
+  c.translate(0,-114);c.rotate(sw);c.fillStyle=a>0?'#141a2c':'#2c3450';c.fill(P.bell);c.restore();
+  if(a>0)glow(c,x,y-106*s,(sel?105:75)*s,rgbOf(col),(sel?.85:.6)*a);
+  if(st==='done')glow(c,x,y,60*s,rgbOf(col),.25*a)}
+function frame(now){T=now/1000;if(!geo)return requestAnimationFrame(frame);const R=rm(),cen=geo.cen;
+  cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
+  const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
+  cx.fillStyle='rgba(255,255,255,'+(.2+.3*k)+')';cx.beginPath();cx.arc(cen.x,cen.y,Math.max(2,2.6*cen.u),0,TAU);cx.fill();
+  for(const t of geo.towers)lit(cx,t);
+  if(!R){const M=HUB_T.motes,r=rnd(99);cx.fillStyle='#cfdaf5';for(let i=0;i<M.n;i++){const x=r()*W,sp=M.speed[0]+r()*M.speed[1],y=H-((r()*H+T*sp)%(H*.75));
+    cx.globalAlpha=M.a[0]+M.a[1]*r();cx.fillRect(x+Math.sin(T*.6+i)*M.sway,y,2,2)}cx.globalAlpha=1}
+  cx.setTransform(1,0,0,1,0,0);cx.drawImage(fgL,0,0);cx.scale(D,D);
+  const vp=geo.vp,S2=vp.s;glow(cx,vp.x+face*60*S2,vp.y-140*S2,120*S2,rgbOf(LB.BRAND.lantern),.5);   // le Veilleur, lanterne levée
+  cx.save();cx.translate(vp.x,vp.y);cx.scale(face*S2,S2);LB.drawWatcher(cx,0,0,'idle',T,{glow:1,breath:!R});cx.restore();
+  requestAnimationFrame(frame)}
+/* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
+const tw={};let shown={},card=0,leaving=false,feast=0;
+function build(){const fig=$('fig'),core=$('core');
+  for(let n=1;n<=HUB_T.towers;n++){const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;
     const col=LB.CH_COL[n];if(col){b.style.setProperty('--c',col);b.style.setProperty('--cr',rgbOf(col))}
-    b.innerHTML='<span class="halo"></span><span class="dot"></span>';b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
-/* applique un état aux tours et au fil (st : n -> état) */
-function apply(st){shown=st;
+    b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
+/* applique un état aux tours (st : n -> état) ; le plan des tours est redessiné s'il a changé */
+function apply(st){const was=JSON.stringify(shown);shown=st;
   for(let n=1;n<=HUB_T.towers;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
     for(const k of ['closed','play','done','soon'])b.classList.toggle(k,k===s);
     b.disabled=!on;b.tabIndex=on?0:-1;
-    if(on){b.removeAttribute('aria-hidden');b.setAttribute('aria-label',LB.chapterName(n,c.title))}else{b.setAttribute('aria-hidden','true');b.removeAttribute('aria-label')}
-    const l=seg[n],lit=s==='done';l.classList.toggle('on',lit);l.style.stroke=lit&&LB.CH_COL[n]?LB.CH_COL[n]:HUB_T.wire.col}}
-function chime(n,delay){bell(n,delay);const b=tw[n];if(!b||LB.motion.reduced())return;setTimeout(()=>{b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')},(delay||0)*1000)}
+    if(on){b.removeAttribute('aria-hidden');b.setAttribute('aria-label',LB.chapterName(n,c.title))}else{b.setAttribute('aria-hidden','true');b.removeAttribute('aria-label')}}
+  if(geo&&was!==JSON.stringify(st))paintTowers()}
+/* une tour sonne : sa cloche, son balancement, son éclat (.ring) ; fresh : elle vient d'être fêtée (fondu de sa lumière) */
+function chime(n,delay,fresh){bell(n,delay);const b=tw[n],at=performance.now()/1000+(delay||0);if(fresh)lightAt[n]=at;if(!b||LB.motion.reduced())return;ringAt[n]=at;
+  setTimeout(()=>{b.classList.remove('ring');void b.offsetWidth;b.classList.add("ring")},(delay||0)*1000)}
 /* arrivée (après « Commencer » ou au retour d'un chapitre) : les tours terminées pas encore fêtées s'allument devant le joueur avec
    leur cloche, puis sont marquées fêtées (lb-hub-lit) ; celles déjà fêtées sont déjà allumées, sans animation */
 function feastStates(){const lit=readLit();return states(n=>lit.includes(n))}
 function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).filter(n=>before[n]!=='done'),id=++feast;
   LB.store.set(LIT,JSON.stringify(doneOf(now)));
   if(!fresh.length){apply(now);return}
-  apply(before);setTimeout(()=>{if(id!==feast||leaving)return;apply(now);if(card)open(card,true);fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap))},HUB_T.light.delay*1000)}
+  apply(before);setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)}
 /* ---------- carte ---------- */
 function open(n,quiet){const s=shown[n],c=CH(n);if(!c||s==='closed'||leaving)return;
   const hc=$('hcard'),col=LB.CH_COL[n]||'#8a8a9a';if(card&&tw[card])tw[card].classList.remove('sel');card=n;tw[n].classList.add('sel');if(!quiet)chime(n,0);
-  hc.style.setProperty('--c',col);hc.style.setProperty('--cr',rgbOf(col));
+  if(geo){const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
+  hc.style.setProperty('--c',col);hc.style.setProperty('--cr',rgbOf(col));hc.style.setProperty('--lis',LB.CH_LIS[n]||col);   // carte : --lis du chapitre, nom à sa couleur
   $('hcName').textContent=c.title;
   hc.classList.toggle('soon',!!c.soon);$('hcSoon').hidden=!c.soon;$('hcSoon').textContent=LB._('Coming soon','À venir');
   $('hcGo').hidden=!!c.soon;$('hcGo').disabled=false;hc.setAttribute('aria-label',LB.chapterName(n,c.title));hc.hidden=false;placeCard();
   if(!quiet)try{(c.soon?hc:$('hcGo')).focus({preventScroll:true})}catch(e){}}
 function close(focus){if(!card)return;const n=card;card=0;tw[n].classList.remove('sel');$('hcard').hidden=true;if(focus)try{tw[n].focus({preventScroll:true})}catch(e){}}
-function enter(){const c=CH(card);if(!c||c.soon||leaving)return;leaving=true;$('hcGo').disabled=true;bed.stop();
-  location.href=c.path+'?from='+LB.HUB.from}
+/* Entrer : cloche et souffle, l'ambiance s'éteint, le chapitre s'ouvre après HUB_T.snd.leave s (une seule fois) */
+function enter(){const c=CH(card);if(!c||c.soon||leaving)return;leaving=true;$('hcGo').disabled=true;
+  bell(card,0,S.enter);soon(()=>{if(!LB.audio.has('souffle'))return false;const ctx=LB.audio.ctx;if(ctx)LB.audio.play('souffle',{vol:S.breath.vol,when:ctx.currentTime+S.breath.delay});return true});
+  amb.stop();setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
+/* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
+   sur une tour ni sur le point central. Pour chaque place, la position la plus proche de la tour (la carte glisse, la pointe restant
+   sur la carte) qui ne recouvre ni les zones des tours et du centre, ni (en priorité) les boutons et le titre. */
+function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return;
+  const box=e=>{const q=e.getBoundingClientRect();return{l:q.left,t:q.top,r:q.right,b:q.bottom}},wr=$('figwrap').getBoundingClientRect(),W=innerWidth,H=innerHeight,m=T.edge,
+    tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
+    rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
+  const zones=[...document.querySelectorAll('.tw,#core')].map(box),
+    boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+    hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
+    slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
+  const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
+  const find=(side,avoid)=>{let cand=[];
+    if(side==='below'||side==='above'){const t=side==='below'?me.b+T.gap+tip:me.t-T.gap-tip-ch;if(t<sat+m||t+ch>H-m)return null;
+      const lo=Math.max(m,tx-cw+T.tipMin),hi=Math.min(W-m-cw,tx-T.tipMin);if(lo>hi)return null;cand=slide(lo,hi,tx-cw/2).map(l=>({l,t}))}
+    else{const l=side==='right'?me.r+T.gap+tip:me.l-T.gap-tip-cw;if(l<m||l+cw>W-m)return null;
+      const lo=Math.max(sat+m,my-ch+T.tipMin),hi=Math.min(H-m-ch,my-T.tipMin);if(lo>hi)return null;cand=slide(lo,hi,my-ch/2).map(t=>({l,t}))}
+    for(const p of cand){const r={l:p.l,t:p.t,r:p.l+cw,b:p.t+ch};if(zones.some(z=>hit(r,z))||(avoid&&boxes.some(o=>hit(r,o))))continue;return{l:p.l,t:p.t,side}}return null};
+  /* carte en colonne, sinon en ligne (compacte : nom et bouton côte à côte, petits écrans) */
+  const order=['below','above',inner,outer],form=row=>{hc.classList.toggle('row',row);cw=hc.offsetWidth;ch=hc.offsetHeight},
+    try_=(row,avoid)=>{form(row);return order.reduce((a,s)=>a||find(s,avoid),null)};
+  const at=try_(false,true)||try_(true,true)||try_(false,false)||try_(true,false)||(form(false),{l:Math.min(W-m-cw,Math.max(m,tx-cw/2)),t:me.b+T.gap+tip,side:'below'});
+  hc.style.left=Math.round(at.l-wr.left)+'px';hc.style.top=Math.round(at.t-wr.top)+'px';
+  for(const s of ['up','left','right'])hc.classList.toggle(s,(s==='up'?'above':s==='left'?'right':'left')===at.side);   // .left : pointe à gauche (carte à droite de la tour)
+  hc.style.setProperty('--tipX',Math.round(Math.min(cw-T.tipMin,Math.max(T.tipMin,tx-at.l)))+'px');
+  hc.style.setProperty('--tipY',Math.round(Math.min(ch-T.tipMin,Math.max(T.tipMin,my-at.t)))+'px')}
 /* ---------- réglages (SETTINGS_T) ---------- */
 let setOpen=false,tutoOpen=false,tutoRender=null;
 function setRows(){const box=$('hsRows');box.innerHTML='';
   for(const S of SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
-    if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
+    if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
     else{row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       const g=row.lastChild,opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
       for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}}
@@ -211,51 +308,20 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
   if(tutoRender)tutoRender();
   setSync();apply(shown);if(card)open(card,true);layout()}
-/* ---------- mise en page (HUB_T) : figure aussi grande que la place restante (la carte ne la déplace pas) ; titre centré entre le haut
-   de la zone sûre et le haut de la tour I, sur le même axe vertical que la figure ---------- */
-function layout(){const R=document.documentElement.style,T=HUB_T,w=$('figwrap'),low=innerHeight<=T.lowH&&innerWidth>innerHeight;
-  {const F=T.foot,row=innerHeight<=F.rowH,b=$('tutoBtn').style,f=document.querySelector('.hfoot').style;   // rangée unique : mêmes valeurs que le paysage téléphone
-   b.position=row?'static':'';b.margin=row?'0 '+F.gap+'px 0 0':'';b.left=row?'auto':'';b.bottom=row?'auto':'';b.transform=row?'none':'';f.paddingTop=row?F.padTop+'px':''}
-  R.setProperty('--titleFs',low?T.title.low:T.title.fs);
-  const sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,th=$('brand').offsetHeight,wt=w.getBoundingClientRect().top;
-  const top=Math.max(0,sat+th+2*T.title.gap-wt),W=w.clientWidth,H=w.clientHeight-top;
-  const s=Math.max(T.fig.min,Math.min(T.fig.max,W,H)),dot=Math.round(Math.max(T.dot.min,Math.min(T.dot.max,s*T.dot.k))),fy=top+Math.max(H,s)/2;
-  R.setProperty('--s',s+'px');R.setProperty('--dot',dot+'px');R.setProperty('--core',Math.max(T.core.min,Math.round(s*T.core.k))+'px');
-  R.setProperty('--fx',W/2+'px');R.setProperty('--fy',fy+'px');
-  const towerTop=wt+fy-T.r*s-dot/2;R.setProperty('--titleTop',Math.round((towerTop-sat-th)/2)+'px');
+/* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
+function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
+  document.documentElement.style.setProperty('--titleFs',low?HUB_T.title.low:HUB_T.title.fs);
+  if(w!==W||h!==H||!geo){W=w;H=h;D=LB.dpr;cv.width=Math.round(W*D);cv.height=Math.round(H*D);geo=measure();paintBg();paintTowers();paintFg()}
+  for(const t of geo.towers){const b=tw[t.n];if(!b)continue;const hw=Math.max(HUB_T.hit/2,t.w*.8),top=t.y-t.h-HUB_T.hitPad,bot=t.y+HUB_T.hitPad;
+    Object.assign(b.style,{left:Math.round(t.x-hw)+'px',top:Math.round(top)+'px',width:Math.round(2*hw)+'px',height:Math.round(Math.max(HUB_T.hit,bot-top))+'px'})}
+  const c=$('core').style,z=Math.round(Math.max(12,HUB_T.coreZ*geo.cen.u))+'px';c.left=geo.cen.x+'px';c.top=geo.cen.y+'px';c.width=c.height=z;   // zone du centre : son halo, que la carte évite
   if(card)placeCard()}
-/* carte d'entrée : sous la tour choisie (pointe vers elle), sinon au-dessus ; dans l'écran ; jamais sur une tour ni sur le point central.
-   Pour chaque côté, on cherche la position la plus proche de la tour (la carte glisse de côté, la pointe restant sur la carte) qui ne
-   recouvre ni les disques des tours et du centre, ni (en priorité) les boutons et le titre. */
-function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return;
-  const wr=$('figwrap').getBoundingClientRect(),dr=tw[card].querySelector('.dot').getBoundingClientRect(),W=innerWidth,H=innerHeight,m=T.edge,
-    tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,tx=dr.left+dr.width/2,ty=dr.top+dr.height/2,tr=dr.width/2,
-    cw=hc.offsetWidth,ch=hc.offsetHeight,
-    discs=[...document.querySelectorAll('.tw .dot,#core')].map(e=>{const q=e.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,r:q.width/2}}),
-    rg=document.createRange();rg.selectNodeContents($('brand'));
-    const boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn'),rg].map(e=>e.getBoundingClientRect()),
-    hitC=(r,c)=>{const dx=Math.max(r.l-c.x,0,c.x-r.r),dy=Math.max(r.t-c.y,0,c.y-r.b);return dx*dx+dy*dy<(c.r+T.clear)*(c.r+T.clear)},
-    hitB=(r,o)=>r.l<o.right+T.clear&&r.r>o.left-T.clear&&r.t<o.bottom+T.clear&&r.b>o.top-T.clear,
-    lo=m,hi=Math.max(lo,W-m-cw),ideal=Math.min(hi,Math.max(lo,tx-cw/2)),
-    lefts=[ideal];for(let l=lo;l<hi;l+=T.step)lefts.push(l);lefts.push(hi);lefts.sort((a,b)=>Math.abs(a+cw/2-tx)-Math.abs(b+cw/2-tx));
-  const find=(side,avoid)=>{const t=side==='below'?ty+tr+T.gap+tip:ty-tr-T.gap-tip-ch;if(t<sat+m||t+ch>H-m)return null;
-    for(const l of lefts){if(tx<l+T.tipMin||tx>l+cw-T.tipMin)continue;const r={l,t,r:l+cw,b:t+ch};
-      if(discs.some(c=>hitC(r,c))||(avoid&&boxes.some(o=>hitB(r,o))))continue;return{l,t,side}}return null};
-  const at=find('below',true)||find('above',true)||find('below',false)||find('above',false)||{l:ideal,t:ty+tr+T.gap+tip,side:'below'};
-  hc.style.left=Math.round(at.l-wr.left)+'px';hc.style.top=Math.round(at.t-wr.top)+'px';hc.classList.toggle('up',at.side==='above');
-  hc.style.setProperty('--tipX',Math.round(Math.min(cw-T.tipMin,Math.max(T.tipMin,tx-at.l)))+'px')}
-function vars(){const R=document.documentElement.style,T=HUB_T,M=T.motes,set=(k,v)=>R.setProperty('--'+k,v);
-  set('lantern',LB.BRAND.lantern);set('lanternRgb',rgbOf(LB.BRAND.lantern));set('bell',LB.BRAND.bell);
-  set('pad',T.pad+'px');set('hit',T.hit+'px');set('touch',T.touch+'px');set('ringW',T.ring.w+'px');set('ringOff',T.ring.off);
-  set('glowB',T.glow.blur+'px');set('glowS',T.glow.spread+'px');set('pulseDur',T.pulse.dur+'s');set('pulseLo',T.pulse.lo);
-  set('coreCol',T.core.col);set('coreLo',T.core.lo);set('coreHi',T.core.hi);set('beat',T.core.beat+'s');
-  set('wireW',T.wire.w+'px');set('wireOff',T.wire.off);set('wireOn',T.wire.on);set('lightDur',T.light.dur+'s');set('ringDur',T.ringDur+'s');
+function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setProperty('--'+k,v);
+  set('lantern',LB.BRAND.lantern);set('acc',LB.BRAND.lantern);   // --acc du hub = jaune lanterne (une seule source)
+  set('lanternRgb',rgbOf(LB.BRAND.lantern));set('bell',LB.BRAND.bell);
+  set('pad',T.pad+'px');set('touch',T.touch+'px');
   set('nameFs',T.card.fs);set('tipS',T.card.tip+'px');set('cardEdge',T.card.edge+'px');set('verR',T.ver.right+'px');
-  set('haloGap',T.halo.gap+'px');set('haloW',T.halo.w+'px');set('setW',T.set.w);set('gearS',T.set.gear+'px');set('warn',T.set.warn);set('warnRgb',rgbOf(T.set.warn));
-  set('moteCol',M.col);set('moteGlow',M.glow);set('motePeak',M.peak);set('moteRise',M.rise)}
-function motes(){const M=HUB_T.motes,w=$('motes');
-  for(let i=0;i<M.n;i++){const e=document.createElement('i');e.className='mote';e.style.left=(Math.random()*100)+'%';e.style.setProperty('--dx',((Math.random()-.5)*M.dx)+'px');
-    e.style.animationDuration=(M.dur[0]+Math.random()*M.dur[1])+'s';e.style.animationDelay=(-Math.random()*M.delay)+'s';const z=M.size[0]+Math.random()*M.size[1];e.style.width=e.style.height=z+'px';w.appendChild(e)}}
+  set('setW',T.set.w);set('gearS',T.set.gear+'px');set('warn',T.set.warn);set('warnRgb',rgbOf(T.set.warn))}
 /* ---------- clavier : flèches (tour suivante / précédente, sens horaire), Entrée (native), Échap (ferme la carte, les réglages) ---------- */
 function focusables(){const o=[];for(let n=1;n<=HUB_T.towers;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
@@ -272,25 +338,27 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
   if(card)close(false);
   const i=o.indexOf(cur),n=i<0?home():o[(i+f+o.length)%o.length];try{tw[n].focus({preventScroll:true})}catch(x){}}
 /* ---------- démarrage ---------- */
-function arrive(){bed.start();celebrate();try{tw[home()].focus({preventScroll:true})}catch(e){}}   // après « Commencer »
-function back(){bed.start();celebrate();try{tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true})}catch(e){}}   // retour d'un chapitre, sans écran
+function arrive(){amb.start();celebrate();try{tw[home()].focus({preventScroll:true})}catch(e){}}   // après « Commencer »
+function back(){LB.audio.prime();amb.start();celebrate();try{tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true})}catch(e){}}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 tutoCatchUp();
-vars();motes();build();apply(feastStates());setRows();
+/* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
+{const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS();document.head.appendChild(st)}
+vars();build();apply(feastStates());setRows();
 $('langs').innerHTML=LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('');
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{LB.lang.set(b.dataset.lang);lang();b.blur()}));
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
-$('setBtn').addEventListener('click',e=>{e.stopPropagation();settings(!setOpen)});
+$('hub').addEventListener('click',e=>{if(e.target.closest('#langs button,#tutoBtn,#setBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>settings(false));
-$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tuto(!tutoOpen)});
+$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});
 $('htClose').addEventListener('click',()=>tuto(false));
 $('htuto').addEventListener('click',e=>{if(e.target===$('htuto'))tuto(false)});
 $('hset').addEventListener('click',e=>{if(e.target===$('hset'))settings(false)});
 $('gateBtn').addEventListener('click',()=>{LB.audio.ensure();$('gate').hidden=true;LB.lift();arrive()});
 document.addEventListener('keydown',keys);
 addEventListener('resize',layout);
-addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){bed.nodes=null;bed.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-lang();
+addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
+lang();requestAnimationFrame(frame);
 if(backN){$('gate').hidden=true;LB.lift();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}

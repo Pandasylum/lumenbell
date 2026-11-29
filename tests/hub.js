@@ -1,28 +1,26 @@
 // Hub de la serie (site/index.html, session menu/crown A) : etats, interaction, clavier, langues, mouvement reduit, tailles.
 // 1. profils : vierge / I termine / I et II termines / II termine sans I (II reste ferme) / ancienne cle eb-end / cles absentes,
 //    partielles, corrompues / localStorage et sessionStorage bloques (le hub s'ouvre, profil vierge). Pour chacun : etat de chaque
-//    tour (closed, play, done, soon), tours fermees desactivees et sans libelle, fil allume sous les tours terminees.
+//    tour (closed, play, done, soon), tours fermees desactivees et sans libelle.
 // 2. interaction : ecran de demarrage (un seul bouton), toucher une tour ouvre la carte (« Chapitre N », nom, « Entrer »), III :
 //    « A venir » sans « Entrer », tour fermee et centre : rien ; Echap ferme la carte ; fleches (sens horaire, boucle), Entree ;
 //    Entrer mene au chapitre sans ecran de demarrage, Retour ramene au hub sans ecran ; double toucher / double Entree : une seule
 //    navigation ; tours terminees pas encore fetees (lb-hub-lit) : elles s'allument a l'arrivee avec leur cloche, une seule fois
 //    (rechargement : pas de rejeu ; tour deja fetee : allumee sans cloche) ; lien « Chapitres » dans le chapitre.
 // 3. FR et EN ; mouvement reduit = preference du systeme seule (aucun reglage, aucune cle lb-pref-motion) : en mode normal comme en
-//    mouvement reduit, les trois etats (a jouer = point + fin cercle, termine = point plein sans cercle, ferme = cercle eteint sans
-//    point) donnent trois rendus differents ; en mouvement reduit, plus de pulsation ni de battement ni de particules, mais le cercle
-//    reste ; aucun mot « Couronne » / « Crown » dans le texte visible, les libelles d'accessibilite, les titres ni le titre de la page.
+//    mouvement reduit, les trois etats de la tour II (fermee, a jouer, terminee) donnent trois rendus differents sur le canvas ; en
+//    mouvement reduit, deux images a 0,7 s d'ecart sont identiques (rien ne bouge), en mode normal elles different ; aucun mot
+//    « Couronne » / « Crown » dans le texte visible, les libelles d'accessibilite, les titres ni le titre de la page.
 // 3b. reglages (roue) : Musique, Bruitages (lb-mus, lb-snd), pas de reglage de mouvement, Echap ;
 //    reinitialisation : un clic ou un appui relache avant 2 s n'efface rien (jauge revenue a zero), 2 s maintenues effacent toute la
 //    progression (RESET_T, anciennes cles comprises) et gardent langue et reglages ; le hub revient a l'etat vierge, meme apres rechargement.
-// 3c. fond sonore (HUB_T.bed, variante unique, sans ?bed) : toutes les frequences de la table dans la bande 50-500 Hz, passe-bas <= 1,2 kHz,
-//    houles de 12 a 20 s, oscillateurs reellement crees dans la bande, retard a retroaction ; cloches inchangees (table et hauteurs
-//    jouees) ; plein ecran absent (hub et chapitres).
+// 3c. son (fichiers, HUB_T.snd) : table (niveaux, boucles), musique et vent en boucle aux bornes voulues, aucun oscillateur (plus de
+//    fond ni de cloche synthetises), cloche de chaque tour a sa vitesse (1 / 0,841 / 0,749) et a son passe-bas ; plein ecran absent (hub et chapitres).
 // 4. tailles 375x667, 390x844, 844x390 (tactile), 1280x720, 1920x1080 : zones tactiles >= 48 px, rien hors de l'ecran, pas de
-//    defilement, la figure ne chevauche ni le titre ni le bas ; titre centre entre le haut de l'ecran et la tour I, sur le meme axe
-//    vertical que la figure (ecart <= 2 px) ; version dans le coin bas droit a la hauteur des langues ; carte d'entree (petite, ancree
-//    sous la tour, au-dessus si la place manque) : dans l'ecran, pour chacune des six tours son rectangle ne recouvre le disque d'aucune
-//    tour ni du centre, la pointe est sur la carte, tour choisie eclairee, toucher une autre tour deplace la carte, fond ou Echap la
-//    ferme ; rotation en cours de route.
+//    defilement, les tours ne chevauchent ni le titre ni le bas ; titre sur le meme axe vertical que la figure (ecart <= 2 px) ; version
+//    dans le coin bas droit a la hauteur des langues ; carte d'entree (petite, a cote de la tour : dessous, dessus ou sur un cote) : dans
+//    l'ecran, pour chacune des six tours son rectangle ne recouvre la zone d'aucune tour ni du centre, la pointe est sur la carte, tour
+//    choisie marquee, toucher une autre tour deplace la carte, fond ou Echap la ferme ; rotation en cours de route.
 //    Les six tours : le hub n'a que trois chapitres ; une copie temporaire du hub (HUB_CH a six entrees, tours toutes ouvertes) sert
 //    aux six tours.
 // Usage : node hub.js (python3 build/build_site.py avant). Sortie attendue : errs []
@@ -39,11 +37,14 @@ const SECRET=/couronne|crown/i,HUB_PAD=16;
 // table du hub lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
 const SRC=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),HT=new Function('return '+SRC.match(/const HUB_T=(\{[\s\S]*?\n\});/)[1])(),
  HC=new Function('return '+SRC.match(/const HUB_CH=(\[[\s\S]*?\n\]);/)[1])();
-// oscillateurs du fond sonore (HUB_T.bed, variante unique) : balayage + houle commune + (houle + voix) par note + souffle ; le reste vient des cloches
-const BEDN=1+1+HT.bed.notes.length*(1+HT.bed.detune.length)+1;
-// instrumentation : oscillateurs crees (cloches et bourdon)
-const PROBE=()=>{const A=window.AudioContext;if(!A)return;window.__osc=0;window.__oscs=[];window.__flt=[];window.__dl=0;const o=A.prototype.createOscillator,f=A.prototype.createBiquadFilter,d=A.prototype.createDelay;A.prototype.createDelay=function(){window.__dl++;return d.apply(this,arguments)};
- A.prototype.createOscillator=function(){window.__osc++;const x=o.call(this);window.__oscs.push(x);return x};A.prototype.createBiquadFilter=function(){const x=f.call(this);window.__flt.push(x);return x}};
+// instrumentation : oscillateurs crees (aucun attendu), filtres, fichiers son lances (vitesse, boucle, bornes, duree) ; cloche = fichier
+// non boucle de plus de 5 s (cloche.mp3 : 10 s ; souffle et bouton durent moins d'une seconde)
+const PROBE=()=>{const A=window.AudioContext;if(!A)return;window.__osc=0;window.__flt=[];window.__src=[];const o=A.prototype.createOscillator,f=A.prototype.createBiquadFilter,bs=A.prototype.createBufferSource,st=AudioBufferSourceNode.prototype.start;
+ A.prototype.createOscillator=function(){window.__osc++;return o.call(this)};A.prototype.createBiquadFilter=function(){const x=f.call(this);window.__flt.push(x);return x};
+ A.prototype.createBufferSource=function(){const s=bs.call(this),r=s.playbackRate,sv=r.setValueAtTime.bind(r);s.__rate=1;r.setValueAtTime=(v,t)=>{s.__rate=v;return sv(v,t)};return s};
+ AudioBufferSourceNode.prototype.start=function(){window.__src.push({rate:this.__rate||1,loop:this.loop,ls:this.loopStart,le:this.loopEnd,dur:this.buffer?this.buffer.duration:0});return st.apply(this,arguments)};
+ window.__bells=()=>window.__src.filter(s=>!s.loop&&s.dur>5)};
+const bells=pg=>pg.evaluate(()=>window.__bells().length);
 // graines posees une seule fois par contexte : le repere est dans localStorage (le meme stockage que les cles testees, valide par settle), pas dans sessionStorage
 const SEED=keys=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__i')){localStorage.setItem('__i','1');for(const k in keys)localStorage.setItem(k,keys[k])}};
 const BLOCK=()=>{for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('blocked','SecurityError')}})};
@@ -59,17 +60,19 @@ async function open(b,o){o=o||{};const ctx=await b.newContext({viewport:o.vp||{w
  pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});
  await pg.goto((o.url||HUB)+(o.q||''));await pg.waitForTimeout(150);return{ctx,pg}}
 const towers=pg=>pg.evaluate(()=>[...document.querySelectorAll('.tw')].map(b=>({n:+b.dataset.n,st:['closed','play','done','soon'].find(k=>b.classList.contains(k)),dis:b.disabled,label:b.getAttribute('aria-label'),hid:b.getAttribute('aria-hidden')})));
-const wires=pg=>pg.evaluate(()=>[...document.querySelectorAll('#wire line')].map(l=>l.classList.contains('on')));
 const secret=pg=>pg.evaluate(()=>{const t=[document.title,document.body.innerText];document.querySelectorAll('[aria-label],[title],[alt]').forEach(e=>t.push(e.getAttribute('aria-label')||'',e.getAttribute('title')||'',e.getAttribute('alt')||''));return t.join(' | ')});
 const cardInfo=pg=>pg.evaluate(()=>{const c=document.getElementById('hcard'),g=document.getElementById('hcGo');return{open:!c.hidden,name:document.getElementById('hcName').textContent,
  soon:document.getElementById('hcSoon').hidden?'':document.getElementById('hcSoon').textContent,go:g.hidden?'':g.textContent,focus:document.activeElement&&document.activeElement.id}});
-// carte d'entree : dans l'ecran, rectangle sans toucher le disque d'aucune tour ni du centre, ancree (du bon cote de la tour choisie, pointe sur la carte)
+// carte d'entree : dans l'ecran, rectangle sans toucher la zone d'aucune tour (bouton pose sur son dessin) ni du centre, ancree (a cote
+// de la tour choisie : dessous, dessus ou sur un cote, la tour en face de la carte, pointe sur la carte)
 const cardGeo=pg=>pg.evaluate(()=>{const c=document.getElementById('hcard'),q=c.getBoundingClientRect(),W=innerWidth,H=innerHeight,sel=[...document.querySelectorAll('.tw.sel')].map(e=>+e.dataset.n),
- ds=[...document.querySelectorAll('.tw .dot,#core')].map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.parentNode.dataset.n,x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2}}),
- hit=ds.filter(d=>{const dx=Math.max(q.left-d.x,0,d.x-q.right),dy=Math.max(q.top-d.y,0,d.y-q.bottom);return dx*dx+dy*dy<d.r*d.r}).map(d=>d.id),
- t=ds.find(d=>String(d.id)===String(sel[0])),up=c.classList.contains('up'),tip=c.querySelector('.tip').getBoundingClientRect();
- return{open:!c.hidden,discs:ds.length,hit,inside:q.left>=0&&q.top>=0&&q.right<=W&&q.bottom<=H,sel,up,
-  anchored:!!t&&(up?q.bottom<=t.y-t.r+.5:q.top>=t.y+t.r-.5)&&t.x>=q.left&&t.x<=q.right&&tip.left>=q.left-1&&tip.right<=q.right+1}});
+ ds=[...document.querySelectorAll('.tw,#core')].map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.dataset.n,l:r.left,t:r.top,r:r.right,b:r.bottom}}),
+ hit=ds.filter(d=>q.left<d.r-.5&&q.right>d.l+.5&&q.top<d.b-.5&&q.bottom>d.t+.5).map(d=>d.id),
+ t=ds.find(d=>String(d.id)===String(sel[0])),up=c.classList.contains('up'),L=c.classList.contains('left'),R=c.classList.contains('right'),tip=c.querySelector('.tip').getBoundingClientRect();
+ const side=up?'^':L?'>':R?'<':'v',tx=t&&(t.l+t.r)/2,ty=t&&(t.t+t.b)/2;
+ return{open:!c.hidden,discs:ds.length,hit,inside:q.left>=0&&q.top>=0&&q.right<=W&&q.bottom<=H,sel,up,side,
+  anchored:!!t&&(L||R?(L?q.left>=t.r-.5:q.right<=t.l+.5)&&ty>=q.top&&ty<=q.bottom&&tip.top>=q.top-1&&tip.bottom<=q.bottom+1
+   :(up?q.bottom<=t.t+.5:q.top>=t.b-.5)&&tx>=q.left&&tx<=q.right&&tip.left>=q.left-1&&tip.right<=q.right+1)}});
 const cardOk=(tag,G,n)=>check(G.open&&G.discs===7&&!G.hit.length&&G.inside&&G.anchored&&G.sel.join()===String(n),tag+' : carte '+JSON.stringify(G));
 const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.classList.contains('tw')?+a.dataset.n:a&&a.id});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));BASE='http://127.0.0.1:'+server.address().port;HUB=BASE+'/site/index.html';const b=await launch();
@@ -85,10 +88,9 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   ['stockage bloque',null,['play','closed','closed','closed','closed','closed']]];
  for(const [nm,keys,want] of P){const {ctx,pg}=await open(b,{keys:keys||{},block:keys===null,tag:nm,lit:nm==='cles corrompues'?'pas du json':null});
   await pg.click('#gateBtn');await pg.waitForTimeout(1100);   // apres l'allumage des tours pas encore fetees
-  const T=await towers(pg),W=await wires(pg);
+  const T=await towers(pg);
   check(JSON.stringify(T.map(t=>t.st))===JSON.stringify(want),nm+' : etats '+JSON.stringify(T.map(t=>t.st))+' attendu '+JSON.stringify(want));
   T.forEach((t,i)=>{const closed=want[i]==='closed';check(t.dis===closed&&(closed?t.hid==='true'&&!t.label:!!t.label&&!t.hid),nm+' : tour '+t.n+' desactivee / libelle '+JSON.stringify(t))});
-  check(JSON.stringify(W)===JSON.stringify(want.map(s=>s==='done')),nm+' : fil '+JSON.stringify(W));
   check(!SECRET.test(await secret(pg)),nm+' : mot interdit');
   console.log(nm.padEnd(30),T.map(t=>t.st).join(' '));await ctx.close()}
  // 2. interaction, FR et EN, I et II termines
@@ -99,7 +101,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#gateBtn');await pg.waitForTimeout(150);
   check(await focusN(pg)===1,tag+' : focus apres Commencer sur la tour I ('+await focusN(pg)+')');
   await pg.waitForTimeout(2200);
-  const osc=await pg.evaluate(()=>window.__osc);check(osc>=BEDN+2*5,tag+' : les tours terminees pas encore fetees s\'allument a l\'arrivee ('+osc+' oscillateurs)');
+  const bl=await bells(pg);check(bl>=2,tag+' : les tours terminees pas encore fetees s\'allument a l\'arrivee avec leur cloche ('+bl+' cloches)');
   check(await pg.evaluate(()=>localStorage.getItem('lb-hub-lit'))==='[1,2]',tag+' : tours fetees memorisees');
   check(await pg.evaluate(()=>!document.querySelector('#fsBtn,.fsb,.fsm')&&!/fullscreen|plein .cran/i.test(document.body.innerText+[...document.querySelectorAll('[aria-label],[title]')].map(e=>e.getAttribute('aria-label')+e.title).join(' '))),tag+' : plein ecran absent du hub');
   check(await pg.evaluate(()=>document.querySelectorAll('.tw[aria-label]').length===3),tag+' : trois tours ouvertes avec libelle');
@@ -122,7 +124,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   // Entree sur une tour : la carte ; double Entree sur « Entrer » : une seule navigation, chapitre sans ecran de demarrage
   await pg.focus('.tw[data-n="2"]');await pg.keyboard.press('Enter');await pg.waitForTimeout(80);C=await cardInfo(pg);check(C.open&&C.name==='Silent Bells'&&C.focus==='hcGo',tag+' : Entree ouvre la carte II');
   let nav=0;pg.on('framenavigated',f=>{if(f===pg.mainFrame())nav++});
-  await pg.keyboard.press('Enter');await pg.keyboard.press('Enter').catch(()=>{});await pg.waitForLoadState('load');await pg.waitForTimeout(500);
+  await pg.keyboard.press('Enter');await pg.keyboard.press('Enter').catch(()=>{});await pg.waitForURL(/\/ch2\//);await pg.waitForLoadState('load');await pg.waitForTimeout(500);
   check(nav===1,tag+' : double Entree : '+nav+' navigations');
   check(/\/site\/ch2\/index\.html\?from=hub$/.test(pg.url()),tag+' : chapitre II ouvert '+pg.url());
   check(await pg.evaluate(()=>!document.getElementById('gate')&&!!document.getElementById('mHub')),tag+' : chapitre sans ecran de demarrage, avec Chapitres');
@@ -131,55 +133,66 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   nav=0;await pg.dblclick('#mHub');await pg.waitForLoadState('load');await pg.waitForTimeout(400);
   check(nav===1,tag+' : double toucher Chapitres : '+nav+' navigations');
   check(/\/site\/index\.html\?back=2$/.test(pg.url())&&await pg.evaluate(()=>document.getElementById('gate').hidden),tag+' : Chapitres ramene au hub sans ecran '+pg.url());
-  await pg.waitForTimeout(1200);check(await pg.evaluate(()=>window.__osc)<=BEDN,tag+' : tours deja fetees : pas de cloche au retour ('+await pg.evaluate(()=>window.__osc)+')');
+  await pg.waitForTimeout(1200);check(await bells(pg)===0,tag+' : tours deja fetees : pas de cloche au retour ('+await bells(pg)+')');
   check(await focusN(pg)===2,tag+' : focus de retour sur la tour II');
   // double toucher sur « Entrer » : une seule navigation
-  await pg.click('.tw[data-n="1"]');await pg.waitForTimeout(80);nav=0;await pg.dblclick('#hcGo');await pg.waitForLoadState('load');await pg.waitForTimeout(400);
+  await pg.click('.tw[data-n="1"]');await pg.waitForTimeout(80);nav=0;await pg.dblclick('#hcGo');await pg.waitForURL(/\/ch1\//);await pg.waitForLoadState('load');await pg.waitForTimeout(400);
   check(nav===1&&/\/site\/ch1\/index\.html\?from=hub$/.test(pg.url()),tag+' : double toucher Entrer : '+nav+' navigations '+pg.url());
   await ctx.close()}
  // 2b. retour d'un chapitre qu'on vient de terminer : sa tour s'allume avec sa cloche, la suivante s'ouvre
  {const tag='retour termine',{ctx,pg}=await open(b,{keys:{'lb-ch1-end':'1'},lit:'[]',q:'?back=1',tag});
   const t0=(await towers(pg)).map(t=>t.st);check(t0[0]==='play'&&t0[1]==='closed',tag+' : avant '+t0);
-  await pg.waitForTimeout(1400);const t1=(await towers(pg)).map(t=>t.st),osc=await pg.evaluate(()=>window.__osc);
-  check(t1[0]==='done'&&t1[1]==='play',tag+' : apres '+t1);check(osc>=BEDN+5,tag+' : cloche de la tour allumee ('+osc+')');
+  await pg.waitForTimeout(1400);const t1=(await towers(pg)).map(t=>t.st),bl=await bells(pg);
+  check(t1[0]==='done'&&t1[1]==='play',tag+' : apres '+t1);check(bl>=1,tag+' : cloche de la tour allumee ('+bl+')');
   check(await pg.evaluate(()=>document.getElementById('gate').hidden),tag+' : pas d\'ecran de demarrage');
   check(await pg.evaluate(()=>localStorage.getItem('lb-hub-lit'))==='[1]',tag+' : tour fetee memorisee');
   check(await pg.evaluate(()=>document.querySelector('.tw[data-n="1"]').classList.contains('ring')),tag+' : tour I sonne');
   // rechargement : pas de rejeu (tour allumee d'emblee, aucune cloche)
-  await settle(ctx,()=>localStorage.getItem('lb-hub-lit')==='[1]',null,tag);await pg.reload();await pg.waitForTimeout(1400);const t2=(await towers(pg)).map(t=>t.st),o2=await pg.evaluate(()=>window.__osc);
-  check(t2[0]==='done'&&o2<=BEDN&&await pg.evaluate(()=>!document.querySelector('.tw.ring')),tag+' : rechargement : pas de rejeu '+t2+' ('+o2+' oscillateurs)');await ctx.close()}
+  await settle(ctx,()=>localStorage.getItem('lb-hub-lit')==='[1]',null,tag);await pg.reload();await pg.waitForTimeout(1400);const t2=(await towers(pg)).map(t=>t.st),o2=await bells(pg);
+  check(t2[0]==='done'&&o2===0&&await pg.evaluate(()=>!document.querySelector('.tw.ring')),tag+' : rechargement : pas de rejeu '+t2+' ('+o2+' cloches)');await ctx.close()}
  // 2c. tour deja fetee, arrivee par l'ecran de demarrage : allumee sans animation ni cloche
  {const tag='deja fetee',{ctx,pg}=await open(b,{keys:{'lb-ch1-end':'1'},lit:'[1]',tag});
   check((await towers(pg))[0].st==='done',tag+' : allumee avant Commencer');await pg.click('#gateBtn');await pg.waitForTimeout(1400);
-  const o=await pg.evaluate(()=>window.__osc);check(o<=BEDN&&await pg.evaluate(()=>!document.querySelector('.tw.ring')),tag+' : ni cloche ni eclat ('+o+')');await ctx.close()}
+  const o=await bells(pg);check(o===0&&await pg.evaluate(()=>!document.querySelector('.tw.ring')),tag+' : ni cloche ni eclat ('+o+')');await ctx.close()}
  // 3. mouvement reduit (preference du systeme seule) : les trois etats, en mode normal et en mouvement reduit (tour II : fermee, a jouer, terminee)
- const look=pg=>pg.evaluate(()=>{const t=document.querySelector('.tw[data-n="2"]'),d=t.querySelector('.dot'),h=t.querySelector('.halo'),c=getComputedStyle(d),p=document.querySelector('.tw.play .dot');
-  return{bg:c.backgroundColor,anim:c.animationName,halo:getComputedStyle(h).display!=='none'&&getComputedStyle(h).borderTopWidth!=='0px',haloW:getComputedStyle(h).width,dotW:c.width,
-   pulse:p?getComputedStyle(p).animationName:'',core:getComputedStyle(document.getElementById('core')).animationName,
-   motes:[...document.querySelectorAll('.mote')].filter(e=>getComputedStyle(e).display!=='none').length,rm:document.documentElement.classList.contains('lb-rm')}});
  const PROF={closed:{},play:{'lb-ch1-end':'1'},done:{'lb-ch1-end':'1','lb-ch2-end':'1'}},LITP={closed:'[]',play:'[1]',done:'[1,2]'};
  for(const [nm,red] of [['mode normal',false],['mouvement reduit (systeme)',true]]){
-  const R={},shots={};
+  const shots={};let rmc=null,still=null;
   for(const k of ['closed','play','done']){const tag='mouvement '+nm+' '+k;
    // une ancienne cle lb-pref-motion n'a plus aucun effet
    const {ctx,pg}=await open(b,{keys:Object.assign({'lb-pref-motion':red?'normal':'reduce'},PROF[k]),reduced:red,lit:LITP[k],tag});await pg.click('#gateBtn');await pg.waitForTimeout(150);await pg.mouse.move(1,1);
-   R[k]=await look(pg);shots[k]=(await pg.locator('.tw[data-n="2"]').screenshot()).toString('base64');await ctx.close()}
-  const A=R.play,tag='mouvement '+nm,clear=v=>/rgba\(0, 0, 0, 0\)|transparent/.test(v);
-  check(A.rm===red,tag+' : classe de mouvement reduit '+A.rm+' (le hub suit seul le systeme)');
-  check(A.halo&&parseFloat(A.haloW)>parseFloat(A.dotW)&&!R.done.halo&&!R.closed.halo,tag+' : cercle autour du point seulement a jouer '+JSON.stringify([R.closed.halo,A.halo,R.done.halo]));
-  check(!clear(A.bg)&&!clear(R.done.bg),tag+' : a jouer et termine = point plein');
-  check(clear(R.closed.bg),tag+' : ferme = cercle eteint sans point '+JSON.stringify(R.closed));
-  check(R.done.anim==='none',tag+' : termine = fixe ('+R.done.anim+')');
+   shots[k]=(await pg.locator('.tw[data-n="2"]').screenshot()).toString('base64');
+   if(k==='play'){rmc=await pg.evaluate(()=>document.documentElement.classList.contains('lb-rm'));await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());
+    const a=(await pg.screenshot()).toString('base64');await pg.waitForTimeout(700);still=a===(await pg.screenshot()).toString('base64')}
+   await ctx.close()}
+  const tag='mouvement '+nm;
+  check(rmc===red,tag+' : classe de mouvement reduit '+rmc+' (le hub suit seul le systeme)');
   check(shots.closed!==shots.play&&shots.play!==shots.done&&shots.closed!==shots.done,tag+' : trois rendus differents');
-  if(red)check(A.pulse==='none'&&A.core==='none'&&A.motes===0,tag+' : rien ne bouge '+JSON.stringify(A));
-  else check(A.pulse==='hpulse'&&A.core==='hbeat'&&A.motes>0,tag+' : pulsation, battement, particules '+JSON.stringify(A));
-  console.log(tag.padEnd(36),JSON.stringify({rm:A.rm,pulse:A.pulse,halo:[R.closed.halo,A.halo,R.done.halo]}))}
+  check(still===red,tag+(red?' : quelque chose bouge encore':' : rien ne bouge (pulsation, particules, respiration attendues)'));
+  check(!/class="motes?"|\.mote\{/.test(SRC),tag+' : anciennes particules DOM');
+  console.log(tag.padEnd(36),JSON.stringify({rm:rmc,fixe:still}))}
+ // 3a. cadres « A · Estampe » (LB.FRAME_CSS, sans copie) et polices Alegreya, sans capitales forcees ; carte : --lis du chapitre
+ {const tag='cadres',{ctx,pg}=await open(b,{tag,keys:{'lb-ch1-end':'1'},lit:'[1]'});await pg.click('#gateBtn');await pg.waitForTimeout(100);await pg.click('.tw[data-n="2"]');await pg.waitForTimeout(100);
+  const F=await pg.evaluate(()=>{const cs=(s,p)=>{const e=document.querySelector(s);return e?getComputedStyle(e,p):null},clip=s=>{const c=cs(s,'::before');return!!c&&c.clipPath!=='none'};
+   return{frame:!!document.getElementById('lbFrame'),clips:['#langs button','#tutoBtn','#hcard','#hcGo','#gateBtn'].map(clip),lis:getComputedStyle(document.getElementById('hcard')).getPropertyValue('--lis').trim(),
+    root:['--lis','--matter','--ink','--night','--acc'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim()),
+    font:[getComputedStyle(document.getElementById('brand')).fontFamily,getComputedStyle(document.body).fontFamily],
+    upper:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).textTransform==='uppercase').map(e=>e.id||e.className)}});
+  check(F.frame&&F.clips.every(Boolean),tag+' : cadres absents '+JSON.stringify(F.clips));
+  check(F.lis==='#a6e3cc',tag+' : carte II sans le --lis du chapitre '+F.lis);
+  check(JSON.stringify(F.root)==='["#c9d4f0","#2a3150","#0e1120","#090c16","#ffe066"]',tag+' : couleurs neutres '+F.root);
+  check(/Alegreya SC/.test(F.font[0])&&/Alegreya Sans/.test(F.font[1]),tag+' : polices '+F.font);
+  check(!F.upper.length,tag+' : capitales forcees '+F.upper);
+  await pg.click('#setBtn');await pg.waitForTimeout(80);
+  check(await pg.evaluate(()=>['.hsbox','.hsopts button','#hs-reset'].every(s=>getComputedStyle(document.querySelector(s),'::before').clipPath!=='none')),tag+' : cadres du panneau de reglages');
+  check(!/Big Shoulders|DM Sans/.test(SRC),tag+' : anciennes polices du hub');
+  console.log(tag.padEnd(36),'ok');await ctx.close()}
  // 3b. reglages
  for(const lang of ['fr','en']){const tag='reglages '+lang,F=lang==='fr',{ctx,pg}=await open(b,{lang,tag,keys:{'lb-ch1-end':'1'},lit:'[1]'});await pg.click('#gateBtn');await pg.waitForTimeout(100);
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Musique OUI NON','Bruitages OUI NON','RÉINITIALISER LA PROGRESSION Maintenir pour effacer']:['Music ON OFF','Sound effects ON OFF','RESET PROGRESS Hold to erase'];
+  const W=F?['Musique Oui Non','Bruitages Oui Non','Réinitialiser la progression Maintenir pour effacer']:['Music On Off','Sound effects On Off','Reset progress Hold to erase'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.click('.hsrow[data-id=mus] [data-v=false]');await pg.click('.hsrow[data-id=snd] [data-v=false]');await pg.waitForTimeout(50);
@@ -213,51 +226,43 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.goto(HUB);await pg.waitForTimeout(150);await pg.click('#gateBtn');await pg.waitForTimeout(1200);T=(await towers(pg)).map(t=>t.st).join(' ');K=await ks();
   check(T==='play closed closed closed closed closed'&&!('lb-ch1-end' in K)&&(await pg.evaluate(()=>document.documentElement.lang))==='fr',tag+' : rechargement : toujours vierge '+T+' '+JSON.stringify(K));
   console.log(tag.padEnd(36),'jauge a 1 s',mid.toFixed(2),'| restent',Object.keys(K).join(' '));await ctx.close()}
- // 3c. fond sonore : une seule ambiance grave (« nebuleuse », sans ?bed) ; table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
- {const inBand=f=>f>=50&&f<=500,near=(x,y)=>Math.abs(x-y)<=Math.abs(y)*.001+.005;
-  // table : bande utile 50-500 Hz, rien au-dessus de 1,2 kHz, houles de 12 a 20 s, echo long, entree en fondu
-  {const v=HT.bed,fr=v.notes.map(n=>n[0]).concat(v.air.f,v.spark?v.spark.f:[],v.echo.damp),tag='table fond';
-   check(fr.every(inBand),tag+' : frequences hors de la bande 50-500 Hz '+fr.filter(f=>!inBand(f)));
-   check(v.hp>=50&&v.lp.lo>=50&&v.lp.hi<=1200&&v.lp.lo<v.lp.hi&&v.lp.period>=12,tag+' : passe-bas / passe-haut '+JSON.stringify([v.hp,v.lp]));
-   const per=[v.swell.all.period].concat(v.swell.periods);check(per.every(x=>x>=12&&x<=20)&&v.swell.depth>0&&v.swell.all.depth>0,tag+' : houles de 12 a 20 s '+per);
-   check(v.echo.t>=1&&v.echo.fb>0&&v.echo.fb<.7&&v.fade>=5,tag+' : ecart long, retroaction, fondu '+JSON.stringify([v.echo,v.fade]));
-   check(v.notes.length>=2&&v.detune.length>=2,tag+' : notes / voix desaccordees');
-   console.log(tag.padEnd(36),'notes',v.notes.map(n=>n[0]).join(' '),'| passe-bas',v.lp.lo+'-'+v.lp.hi,'| houles',per.join(' '))}
-  // cloches inchangees : table et hauteurs
-  const BELL={dur:3.6,vol:.07,partials:[[1,1,1],[2.0,.5,.7],[2.76,.32,.5],[4.07,.18,.35],[5.4,.1,.25]]};
-  check(JSON.stringify(HT.bell)===JSON.stringify(BELL)&&JSON.stringify(HC.map(c=>c.bell))==='[392,329.63,293.66]','cloches : table changee '+JSON.stringify([HT.bell,HC.map(c=>c.bell)]));
-  {const {ctx,pg}=await open(b,{keys:{'lb-ch1-end':'1'},lit:'[]',tag:'cloche'});await pg.click('#gateBtn');await pg.waitForTimeout(1500);
-   const f=await pg.evaluate(()=>window.__oscs.map(o=>o.frequency.value));
-   check(BELL.partials.every(([k])=>f.some(x=>near(x,392*k))),'cloches : hauteurs jouees '+f.filter(x=>x>=20).map(Math.round));
-   check(f.filter(x=>x>=20&&x>500).length===BELL.partials.filter(([k])=>392*k>500).length,'cloches : seules les cloches depassent 500 Hz '+f.filter(x=>x>500).map(Math.round));await ctx.close()}
-  // a l'ecoute : oscillateurs, filtres et retard reellement crees (variante unique, sans parametre d'URL)
-  {const {ctx,pg}=await open(b,{tag:'fond'});await pg.click('#gateBtn');await pg.waitForTimeout(9500);
-   const A=await pg.evaluate(()=>({f:window.__oscs.map(o=>o.frequency.value),flt:window.__flt.map(f=>[f.type,f.frequency.value]),dl:window.__dl}));
-   const aud=A.f.filter(f=>f>=20),lfo=A.f.filter(f=>f<20),v=HT.bed;
-   check(aud.length>=v.notes.length&&aud.every(inBand),'fond : composantes audibles hors bande '+JSON.stringify(aud));
-   check(v.notes.every(n=>aud.some(f=>near(f,n[0]))),'fond : notes de la table jouees '+JSON.stringify(aud));
-   check(A.flt.filter(f=>f[0]==='highpass').every(f=>f[1]>=50)&&A.flt.filter(f=>f[0]==='lowpass').every(f=>f[1]<=1200)&&A.flt.some(f=>f[0]==='highpass')&&A.flt.some(f=>f[0]==='lowpass'),'fond : filtres '+JSON.stringify(A.flt));
-   check(lfo.length>=v.notes.length+3&&lfo.every(f=>f>=1/40-1e-6&&f<=1/12+1e-6),'fond : houles et balayage lents '+JSON.stringify(lfo));
-   check(A.dl>=1,'fond : ecart a retroaction cree ('+A.dl+')');
-   console.log('fond sonore'.padEnd(36),'audibles',aud.map(Math.round).join(' '),'| lents',lfo.map(f=>(1/f).toFixed(0)+'s').join(' '));await ctx.close()}}
+ // 3c. son : fichiers (HUB_T.snd), table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
+ {const near=(x,y)=>Math.abs(x-y)<=.002,N=HT.snd,tag='table son';
+  check(N.mus.vol===.42&&N.wind.vol===.13&&N.breath.vol===.55&&near(N.mus.loopStart,.05)&&near(N.mus.loopEnd,.05+64*30/66)&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
+  check(JSON.stringify(HC.map(c=>c.bell.rate))==='[1,0.841,0.749]'&&HC.every((c,i)=>!i||c.bell.lp<HC[i-1].bell.lp&&c.bell.vol<HC[i-1].bell.vol),tag+' : cloches (vitesse, plus sourdes au loin) '+JSON.stringify(HC.map(c=>c.bell)));
+  check(!('bed' in HT)&&!/HUB_T\.bed|partials/.test(SRC),tag+' : fond et cloche synthetises retires');
+  for(const k of ['cloche','vent','souffle','bouton','musique'])check(new RegExp('"'+k+'":"[A-Za-z0-9+/=]{1000,}"').test(SRC),tag+' : son '+k+' absent de window.LB_SND');
+  check((SRC.match(/<script>/g)||[]).length===1,tag+' : une seule balise script du jeu');
+  const {ctx,pg}=await open(b,{keys:{'lb-ch1-end':'1'},lit:'[]',tag:'son'});await pg.click('#gateBtn');await pg.waitForTimeout(1600);
+  let A=await pg.evaluate(()=>({osc:window.__osc,src:window.__src,flt:window.__flt.map(f=>[f.type,f.frequency.value])}));
+  const mus=A.src.find(s=>s.loop&&s.dur>20),wind=A.src.find(s=>s.loop&&s.dur>5&&s.dur<20),bl=A.src.filter(s=>!s.loop&&s.dur>5);
+  check(A.osc===0,'son : '+A.osc+' oscillateurs (aucun attendu)');
+  check(!!mus&&near(mus.ls,.05)&&(near(mus.le,.05+64*30/66)||near(mus.le,mus.dur)),'son : musique en boucle '+JSON.stringify(mus));
+  check(!!wind&&near(wind.ls,.05)&&near(wind.le,wind.dur-.05),'son : vent en boucle '+JSON.stringify(wind));
+  check(bl.length===1&&near(bl[0].rate,1)&&A.flt.some(f=>f[0]==='lowpass'&&f[1]===12000),'son : cloche de la tour I '+JSON.stringify([bl,A.flt]));
+  await pg.click('.tw[data-n="2"]');await pg.waitForTimeout(300);A=await pg.evaluate(()=>({src:window.__src,flt:window.__flt.map(f=>[f.type,f.frequency.value])}));
+  const b2=A.src.filter(s=>!s.loop&&s.dur>5);check(b2.length===2&&near(b2[1].rate,.841)&&A.flt.some(f=>f[0]==='lowpass'&&f[1]===3200),'son : cloche de la tour II '+JSON.stringify([b2,A.flt]));
+  const n0=A.src.length;await pg.click('#langs button[data-lang="en"]');await pg.waitForTimeout(200);A=await pg.evaluate(()=>window.__src);
+  check(A.length===n0+1&&A[n0].dur<.5,'son : bouton '+JSON.stringify(A.slice(n0)));
+  console.log('son'.padEnd(36),'musique',mus&&mus.dur.toFixed(2)+'s','| vent',wind&&wind.dur.toFixed(2)+'s','| cloches',bl.concat(b2.slice(1)).map(s=>s.rate).join(' '));await ctx.close()}
  // 4. tailles, rotation
  const SZ=[[375,667,true],[390,844,true],[844,390,true],[1280,720,false],[1920,1080,false]];
  const geo=pg=>pg.evaluate(()=>{const r=e=>{const q=e.getBoundingClientRect();return[q.left,q.top,q.width,q.height]},vis=e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;
   const W=innerWidth,H=innerHeight,out=[],small=[],ov=[];
   const ctl=[...document.querySelectorAll('.tw:not(:disabled),#langs button,#setBtn,#hcGo,#gateBtn')].filter(vis);
   for(const e of ctl){const q=r(e);if(q[2]<48||q[3]<48)small.push((e.id||'tw'+e.dataset.n)+' '+q.map(Math.round))}
-  for(const e of [...ctl,...document.querySelectorAll('.tw .dot,#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
+  for(const e of [...ctl,...document.querySelectorAll('.tw,#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
   const hb=document.getElementById('brand').getBoundingClientRect(),fb=document.querySelector('.hfoot').getBoundingClientRect();
-  for(const d of document.querySelectorAll('.tw .dot')){const q=d.getBoundingClientRect();if(q.top<hb.bottom||q.bottom>fb.top)ov.push('tour '+d.parentNode.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
-  // titre centre entre le haut de l'ecran (zone sure : 0 ici) et le haut de la tour I ; version au coin bas droit, a la hauteur des langues
-  const t1=document.querySelector('.tw[data-n="1"] .dot').getBoundingClientRect(),tc=(hb.top+hb.bottom)/2,vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('langs').getBoundingClientRect();
-  const title=Math.abs(tc-t1.top/2),ver=[W-vr.right,Math.abs((vr.top+vr.bottom)/2-(lg.top+lg.bottom)/2)];
+  for(const d of document.querySelectorAll('.tw')){const q=d.getBoundingClientRect();if(q.top<hb.bottom||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
+  // version au coin bas droit, a la hauteur des langues
+  const vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('langs').getBoundingClientRect();
+  const ver=[W-vr.right,Math.abs((vr.top+vr.bottom)/2-(lg.top+lg.bottom)/2)];
   // meme axe vertical : le titre (texte seul, sans l'espace de lettre apres la derniere lettre) et la figure (son centre, celui du point central)
   const rg=document.createRange();rg.selectNodeContents(document.getElementById('brand'));const tr=rg.getBoundingClientRect(),ls=parseFloat(getComputedStyle(document.getElementById('brand')).letterSpacing)||0,
    fb2=document.getElementById('fig').getBoundingClientRect(),cb=document.getElementById('core').getBoundingClientRect(),
    axis=Math.max(Math.abs((tr.left+tr.right-ls)/2-(fb2.left+fb2.right)/2),Math.abs((tr.left+tr.right-ls)/2-(cb.left+cb.right)/2));
-  const s=document.documentElement;return{small,out,ov,title,axis,ver,scroll:[s.scrollWidth>W,s.scrollHeight>H],fig:Math.round(document.getElementById('fig').getBoundingClientRect().width)}});
- const judge=(tag,G)=>{check(G.title<=2,tag+' : titre pas centre ('+G.title.toFixed(1)+' px)');check(G.axis<=2,tag+' : titre et figure pas sur le meme axe ('+G.axis.toFixed(1)+' px)');check(G.ver[0]<=HUB_PAD+2&&G.ver[1]<=2,tag+' : version '+G.ver.map(v=>v.toFixed(1)));
+  const s=document.documentElement;return{small,out,ov,axis,ver,scroll:[s.scrollWidth>W,s.scrollHeight>H],fig:Math.round(document.getElementById('fig').getBoundingClientRect().width)}});
+ const judge=(tag,G)=>{check(G.axis<=2,tag+' : titre et figure pas sur le meme axe ('+G.axis.toFixed(1)+' px)');check(G.ver[0]<=HUB_PAD+2&&G.ver[1]<=2,tag+' : version '+G.ver.map(v=>v.toFixed(1)));
   check(!G.small.length,tag+' : zones < 48 px '+G.small);check(!G.out.length,tag+' : hors ecran '+G.out);check(!G.ov.length,tag+' : figure sur le titre ou le bas '+G.ov);check(!G.scroll[0]&&!G.scroll[1],tag+' : defilement '+G.scroll)};
  for(const [w,h,touch] of SZ)for(const lang of ['fr','en']){const tag=w+'x'+h+' '+lang,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch,lang,keys:{'lb-ch1-end':'1','lb-ch2-end':'1'},lit:'[1,2]',tag});
   judge(tag+' demarrage',await geo(pg));
@@ -278,14 +283,14 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
    check((await cardInfo(pg)).open,tag+' : carte gardee a la rotation')}
   console.log(tag.padEnd(30),'figure',G.fig,'px');await ctx.close()}
  // 4b. les six tours : copie temporaire du hub (six chapitres, toutes les tours ouvertes) ; la carte de chacune, a chaque taille
- {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',soon:true,bell:293.66}",
-   six=src.replace(A3,A3+",{n:4,title:'Test Four',soon:true,bell:293.66},{n:5,title:'Test Five',soon:true,bell:293.66},{n:6,title:'Test Six',soon:true,bell:293.66}").replace("prev=st[n]==='done'","prev=true"),
+ {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',soon:true,bell:{rate:.749,vol:.7,lp:1600}}",B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
+   six=src.replace(A3,A3+",{n:4,title:'Test Four'"+B+",{n:5,title:'Test Five'"+B+",{n:6,title:'Test Six'"+B).replace("prev=st[n]==='done'","prev=true"),
    f=null;
   check(six!==src&&six.includes('prev=true')&&six.includes("{n:6,title:'Test Six'"),'six tours : copie de test non construite');SIX=six;
   try{for(const [w,h,touch] of SZ)for(const lang of ['fr','en']){const tag='six tours '+w+'x'+h+' '+lang,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch,lang,url:BASE+'/__six.html',tag});
     if(touch)await pg.tap('#gateBtn');else await pg.click('#gateBtn');await pg.waitForTimeout(100);const sides=[];
-    for(let n=1;n<=6;n++){if(touch)await pg.tap('.tw[data-n="'+n+'"]');else await pg.click('.tw[data-n="'+n+'"]');await pg.waitForTimeout(40);const G=await cardGeo(pg);cardOk(tag+' tour '+n,G,n);sides.push(G.up?'^':'v')}
-    console.log(tag.padEnd(30),'carte (v dessous, ^ dessus) :',sides.join(' '));await ctx.close()}}
+    for(let n=1;n<=6;n++){if(touch)await pg.tap('.tw[data-n="'+n+'"]');else await pg.click('.tw[data-n="'+n+'"]');await pg.waitForTimeout(40);const G=await cardGeo(pg);cardOk(tag+' tour '+n,G,n);sides.push(G.side)}
+    console.log(tag.padEnd(30),'carte (v dessous, ^ dessus, > a droite, < a gauche) :',sides.join(' '));await ctx.close()}}
   finally{SIX=''}}
  // 5. page verrouillee : glisser au doigt (844x390 et 390x844) sur le hub, carte ouverte et panneau de reglages ouvert ; panneau de reglages defile encore
  for(const [w,h] of [[844,390],[390,844]]){const tag='verrou '+w+'x'+h,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch:true,tag});

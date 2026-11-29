@@ -5,7 +5,7 @@ Décisions de Kevin, 27 octobre 2026. Elles priment sur le contenu actuel de `ch
 ## Règles qui s'appliquent (identiques au Chapitre I)
 - Tout texte existe en FR et EN. **Aucun mot d'annonce à l'écran** (« Parfait ! », « Paré », « Esquivé », « Touché », « Contré », « Un reflet ! », « Trop tard », « FRAPPE ! », « TIENS ! », « Coup de grâce »…). Seules les onomatopées et les titres de phase s'affichent. Les phrases descriptives servent au lecteur d'écran.
 - Ce qui se déduit du combat reste déduit : pas de texte qui explique l'image.
-- Nom de la série : **Lumenbell**. « Ember Bridge · Chapitre II » disparaît ; le menu dit « Chapitre II · Silent Bells ».
+- Nom de la série : **LumenBell**. « Ember Bridge · Chapitre II » disparaît ; le menu dit « Chapitre II · Silent Bells ».
 - Le Veilleur ne parle pas ; sa lanterne s'appelle « sceptre-lanterne » / « lanterne », jamais « bâton ».
 - Féminin de Veilleur : **Veilleure**.
 

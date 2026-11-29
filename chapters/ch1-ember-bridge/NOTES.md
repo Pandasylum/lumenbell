@@ -13,29 +13,31 @@
 |---|---|
 | `page/head.html` | `<title>`, metas, liens Google Fonts (retirés par `build_chapter.py`), `<style>` ouvrant |
 | `page/style.css` | Tout le CSS (entre `<style>` et `</style>`) |
-| `page/body.html` | `</style>`, balisage HTML (en-tête, barres, arène, scène SVG du menu dans `#menu`, commandes), `<script>` ouvrant ; la carte `#ov`, la pause, l'écran de démarrage et le reste du menu sont créés par `LB.card`, `LB.pause`, `LB.menu` (`shared/js/28-ui.js`) ; la boîte de cinématique `#cine` par `LB.cine` |
+| `page/body.html` | `</style>`, balisage HTML (en-tête, barres, arène, canvas `#mscene` du menu dans `#menu`, commandes), `<script>` ouvrant ; la carte `#ov`, la pause, l'écran de démarrage et le reste du menu sont créés par `LB.card`, `LB.pause`, `LB.menu` (`shared/js/28-ui.js`) ; la boîte de cinématique `#cine` par `LB.cine` |
 | `js/00-open.js` | Ouverture de l'IIFE (suivie, dans `parts.txt`, de `@shared` : le code commun `shared/`, objet `LB`) |
 | `js/00-core.js` | `LB.setup` (clés `lb-ch1-…`, anciennes `eb-…`), `_ = LB._`, constantes, `DIFFS`, `RUN`, `T`, `rageHp`, **`CHAPTER`** (table du cadre commun), carte et pause communes (`LB.card.mount`, `LB.pause.mount`), canvas, `el`, `LORE`, utilitaires, repères géométriques |
-| `js/04-audio-sfx.js` | `ensureAudio` (= `LB.audio.ensure`), `tone` et `noise` (enveloppe d'origine, via `LB.audio.tone`/`noise`), bruitages, cris (`painCry`, `roar`). Le contexte, la suspension en arrière-plan et le déverrouillage sont dans `shared/js/12-audio.js` |
+| `js/04-audio-sfx.js` | `ensureAudio` (= `LB.audio.ensure`), `tone` et `noise` (encore utilisés par la cloche, les cinématiques et les sons sans correspondance), table `SFX` / `SFX_T` et `snd(nom,coef,options)` : bruitages par fichiers `sounds/*.mp3` (écart minimal par son, 4 départs max en 0,1 s) ; `thud`, `boom`, `whoosh`, `footfall`, `anvil`, `painCry`, `roar` jouent des fichiers ; `sBlock`, `sDodge`, `sHurt`, `sHit`, `sFall` (Veilleur et Veilleure : mêmes sons) ; décision `docs/decisions/2026-11-28-son-bruitages-c1.md` |
 | `js/08-state.js` | `newGame`, `start`, `press`, intro de phase, `deathCard`, `showEnd` |
-| `js/12-effects.js` | Étincelles, onomatopées (`ONO`, `ONOSZ`), cris du Colosse (`CRIES`, `MEGA`), `float` |
+| `js/12-effects.js` | Étincelles, titres de phase (`ONO`, sans onomatopée), `hurtCry` (fichier `cri-touche`), cri de la foudre synthétisé (`MEGA`) |
 | `js/16-p1-bridge-logic.js` | Phase I : logique du combat, rages, `bossStep`, `hud`, `step` |
 | `js/20-p1-bridge-decor.js` | Phase I : calques statiques du pont (`buildStatic`) |
 | `js/24-hero-draw.js` | Raccourci `lanternBeam` ; le Veilleur (corps, sceptre-lanterne, poses, bouclier) est dans `shared/js/20-watcher.js` (`LB.drawWatcher`) |
-| `js/28-boss-body.js` | Colosse : chaîne, enclumes, masse rangée, **`demonBody`** (silhouette validée, partagée) |
-| `js/32-p1-bridge-render.js` | Phase I : poses, attaques, effets, aides, `render` |
+| `js/28-boss-body.js` | Colosse : **`COLOSSE`** (phase I : calques cuits, queue, fissures par pièce, `plie` / `tete` / teintes), **`COLFX`** (effets réutilisables, non branchés en phases II et III) |
+| `js/32-p1-bridge-render.js` | Phase I : poses, attaques, effets, aides, `render` ; ripostes (`RP`, `COL_H`, `COL_R`, `MV_S` : réactions de dégâts, rage, gestes de lumière du Veilleur ; voir `docs/decisions/2026-11-27-ripostes-p1.md`) |
 | `js/36-p2-foundry-logic.js` | Phase II : `Q`, `DG`, repères du fond (`QFLOOR`, `QLAKE`, `QEDGE`), attaques, `lakeY` (horloge de la fin), `qDive`, `qEnd`, `qStep` |
-| `js/40-p2-foundry-render.js` | Phase II : fond de la Fonderie (`qBackground`, hotte `qHood`), ailes, Colosse, Veilleur, lave, rebord, bloc, chaînes et lanterne (`drawLake`, `qLantern`), `renderQ` |
+| `js/40-p2-foundry-render.js` | Phase II : décor de la Fonderie en trois calques en cache (`fdBuild`, `qBackground`, `drawLake`), creuset du palan et ripostes de fin de rage (`fdCr1`, `fdCr2`, `fdRipFx`), ailes en sprites (`drawWing`, aussi phase I), Colosse du lot 2 (`drawBoss2`, `fdPose`), attaques (`drawHits2`), contres (`drawCnFx`), `renderQ` |
 | `js/44-p3-belfry-logic.js` | Phase III : `R`, `R_T`, `RATK`, `ULT`, `FIN`, `rEnd`, `rStep`, `rFinale` |
-| `js/48-p3-belfry-poses.js` | Phase III : finale (`heroFin`, `finBoss`, ailes tombées), poses du Veilleur et du Colosse, masse |
-| `js/52-p3-belfry-decor.js` | Phase III : tours, cloche (`ringBell`), fanal, beffroi, fond et sol |
-| `js/56-p3-belfry-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), fin vers la mer, `renderR` |
+| `js/48-p3-belfry-poses.js` | Phase III : poses du Veilleur et du Colosse |
+| `js/52-p3-belfry-decor.js` | Phase III : décor de la maquette (lot 3, `BEL3` : calques CIEL, LOIN, BEFFROI, SOL, fanal cuits à l'entrée par `BEL3.build()` dans `beginP3` ; brumes, nuages, cloche, neige et vignettage par image), repère décalé de `DY3` (sol de la maquette sur `DECK`), `BELL`, `FANAL3`, `TOWERS3`, cloche (`ringBell`, `bellAng`, `bellMouth`), flaque et neige fondue (`r3Ground`) ; `drawFanal` ne sert plus qu'à la scène du large |
+| `js/54-p3-belfry-colosse.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue en pivot (`col3Queue`, `Q3T`, vue de dos `dosCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
+| `js/56-p3-belfry-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
+| `js/58-p3-belfry-fin.js` | Fin du chapitre : `FINCINE` (scène, plan large, plan final ; fonction pure du temps `R.fin.t`, statue calculée une fois), sons dans `rFinale`, instants dans `FIN` ; maquette `docs/decisions/da/ch1-fin.js` |
 | `js/60-ui-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
-| `js/64-audio-music.js` | Musique synthétisée : combat, menu, finale, outro, `MUS`, `musTick` |
+| `js/64-audio-music.js` | Musique : menu et combat = fichiers `sounds/musique-*.mp3` (un tour programmé par période, sans `loop` : tables `MFILE`, `MVOL`, `MT`), `bandeSon` (intro, outro) ; synthèse gardée pour le final (`finaleScore`), le plan large (`spaceStep`) et les montées des rages ; `MUS`, `musTick` |
 | `js/68-texts-ui.js` | Textes d'interface hors menu (`UIT`, `UIA`), `applyLang` (rappelé par les boutons de langue de `LB.menu`) |
 | `js/72-boot.js` | Démarrage (`buildStatic`, `newGame`, `showMenu`) |
-| `js/76-cine-intro.js` | Cinématique d'intro : scènes `DRAW`, cartons `SC` (durées), sons `CUE`, titre `LB.title` ; cadre `LB.cine` (`CINE`, drapeau `lb-ch1-intro`) |
-| `js/80-cine-outro.js` | Outro de la vraie fin : scènes, cartons `SC`, son `ENTER` ; cadre `LB.cine` (`OUTRO`, sans drapeau) |
+| `js/76-cine-intro.js` | Cinématique d'intro : scènes `DRAW`, cartons `SC` (durées), bande-son `musique-intro` (`bandeSon`), titre `LB.title` ; cadre `LB.cine` (`CINE`, drapeau `lb-ch1-intro`) |
+| `js/80-cine-outro.js` | Outro de la vraie fin : scènes, cartons `SC`, bande-son `musique-outro` (`bandeSon`) ; cadre `LB.cine` (`OUTRO`, sans drapeau) |
 | `js/84-loop.js` | `endSeen`, `trialOpen`, boucle `frame`, **fermeture de l'IIFE** |
 | `page/end.html` | `</script>` |
 
@@ -64,7 +66,7 @@ Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien dép
 ## Veilleur dessiné commun (session `engine/watcher`, 1er novembre)
 - `drawWizard`, `drawLantern`, `drawScepter` n'existent plus ici : `drawPlayer` (phase I), `drawHero2` (phase II), `drawHero3` (phase III), `drawBarrier` (`LB.drawBlock`), l'outro (`watcher` : `opt.flat` ; Veilleur de dos face au phare : `opt.ink`) et l'intro (`LB.drawWatcherSil`) appellent le module commun. Chaque phase garde sa chorégraphie (`heroPose`, `heroPose3`, `heroFin`, `heroFlee`, estoc, prise) et la passe en options : bâton planté (`staff`) en phase I, corps réduit (`body:{dy:44,s:.8}`) et sceptre (`sa`, `L:80`) en phase II, sceptre (`sa`, `L:76`) en phase III.
 - **Respiration** au repos seulement (pose `idle`) : phase I hors intro et hors prise, phase III en combat ; pas en phase II (chute, pans au vent inchangés).
-- Menu : la silhouette du Veilleur vient de `shared/svg/watcher-menu.svg` (ligne `@svg` de `page/body.html`).
+- Menu : fond dessiné par `js/61-menu-scene.js` (canvas `#mscene`, réglages dans `MS_T`) : décor et Veilleur du jeu, Colosse deviné devant la lune, calculés une fois au premier affichage ; brume et yeux animés seulement menu ouvert, figés en mouvement réduit. L'ancien SVG et la silhouette `shared/svg/watcher-menu.svg` ne servent plus ici (le Chapitre II l'utilise encore).
 - Preuve d'identité : `tests/visual-shots.js --no-breath` contre `main` : 126/126 identiques.
 
 ## Phase II au fond de la Fonderie, vraie fin partout (session `ch1/foundry-floor`, 1er novembre)
@@ -92,3 +94,14 @@ Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien dép
 
 - 2026-11-02 (`menu/crown` A, `shared/` seulement) : ouvert depuis le hub (`site/chN/index.html?from=hub`), le chapitre n'a pas d'écran de démarrage et son menu montre « Retour » vers le hub ; ouvert seul, écran de démarrage et plus de lien en bas du menu (« chapitre suivant » retiré). `CHAPTER.next` retiré (2 novembre, `hub/cleanup`). `dist` reconstruit (seuls les morceaux communs changent).
 - 2026-11-02 (`menu/crown-fixes`, session moteur) : bouton plein écran retiré de l'en-tête et du menu ; mouvement réduit lu par `LB.motion` (réglage du hub, sinon le système) ; lien du menu « Chapitres » ; ouvert depuis le hub, la carte de la vraie fin (hors Épreuve) porte « Chapitres » et ramène au hub (`LB.hubEnd`). Voir `docs/decisions/2026-11-02-hub-fixes.md`.
+
+## Phase II, direction artistique (PR #151, 27 novembre)
+- Décor : monde de la maquette 1230 x 692 posé sur l'écran (`FD.ZW`) ; rebord sur `QFLOOR`, lave sur `QLAKE`, bord sur `QEDGE`, bloc sur `QH`. Calques en cache créés une fois ; par image : tracés seulement (pas de `filter`, de `shadowBlur`, ni de canvas créé).
+- Colosse : `COLOSSE.draw` (masse dans le dos, boule en bandoulière, griffes aux deux mains, queue pilotée par `o.qP`). Tout lissage de ce fichier passe par `fdE` (`es` du jeu n'est pas borné).
+- La riposte dépend de l'attaque initiale (`QR.kind`) : griffes = éclat à bout portant, ailes = croissant de lumière, débris = éclats de pierre emportés par le rayon. Jamais de riposte propre à la queue.
+- Fin de rage : `Q.cn.rg` (logique, `qCounter`) vaut 1 ou 2 pour la riposte qui termine la 1re ou la 2e rage, 0 sinon (le dernier assaut garde la sienne). `DG.rip` donne l'éclat de dégât et la fin de ces deux ripostes (temps réel, 5,5 s) ; `QR.cr` garde l'état du creuset (0 plein, 1 vide à un seul câble, 2 absent) jusqu'à la fin de la phase.
+- Coup de chaîne (27 novembre) : la boule frappe directement en phases I (`ballHit`, état `release`) et III (`drawWhipGlow`, `drawSpikeBall`) ; plus d'agrippement (`lift`/`hold`/`slam` supprimés). `colReact` ajoute un balancement amorti (`wob`).
+- Effets (27 novembre) : `lanternBeam` (`24-hero-draw.js`) dessine un coin de lumière en aplats pour les trois phases ; `drawFx2` (phases II et III) utilise étoiles et `COLFX.flamme`, sans dégradé. Charte : section « Effets, impacts et rayons ». Phase III : ombres portées propres encore à auditer.
+- Vie de la phase II (27 novembre) : `fdBossFx` (entrée, chute, sortie), idle dans `fdPose`, contres par attaque et coup ultime dans `drawCnFx` ; voir `docs/decisions/2026-11-27-vie-phase-ii.md`.
+- Clocher, lot 4 (28 novembre) : grêle, bombes, pierres, boule de feu et cri de la maquette `clocher-pluie.js` ; poses `col3Pluie` (54), dessins `drawHits3a` (56), coups ice/bomb/rock/fire/fall seulement, en temps de pose (`a.pt`, `h.at - a.off`). `drawBombs` et `drawIce3` retirés. Voir docs/decisions/2026-11-28-clocher-pluie.md.
+- Sons par scène (29 novembre, `engine/sons-hors-page`) : les `.mp3` sont rangés par dossier dans `sounds/` (`menu`, `intro`, `phase1`, `phase2`, `phase3`, `outro` ; la racine = commun : les 22 bruitages qui servent dans plusieurs scènes) ; le build en tire un `.js` par groupe à côté de la page (`site/ch1/sounds/`), plus aucun son dans `index.html`. `64-audio-music.js` : `sceneNow` (intro, outro, menu, sinon phase du jeu ; fin du combat et plan large = `outro`), `sceneAhead` (scène suivante en avance ; depuis le menu : la partie reprenable et l'intro tant qu'elle n'est pas vue, sinon phase1), `sceneTick` (appelé par `musTick`, aussi sans contexte audio : ouverture par `?fin=1`), `whenSound` (▶ Intro / ▶ Outro du menu attendent la bande son, 2 s au plus). Un nouveau son : le ranger dans le dossier de la seule scène qui s'en sert, à la racine s'il sert dans plusieurs ; `tests/audio.js` relit les dossiers. Décision : `docs/decisions/2026-11-28-charger-par-scene.md`.

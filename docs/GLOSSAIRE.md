@@ -1,4 +1,4 @@
-# Glossaire Lumenbell
+# Glossaire LumenBell
 
 Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 octobre 2026 (branche `docs/glossaire`) ; mis à jour le 31 octobre 2026 par la session `engine/hero-states` (gestes, appui refusé, barre de récupération, À trancher n° 3, 4 et 6).
 
@@ -24,7 +24,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Nom EN du Phare Noyé : toujours *the Drowned Lighthouse*, jamais « Beacon » (mot jugé peu joli) ; « beacon » reste réservé au fanal du Clocher (Chapitre I) | `CHANGEMENTS.md:70` |
 | Une lanterne s'éteint, elle n'est jamais « brisée » | `docs/LORE.md:118` |
 | « LumenBell » : nom du jeu et de la série | `BIBLE.md:8` ; `docs/CH2-SPEC.md:8` |
-| Titre affiché du menu : « LUMENBELL » (majuscules) ; partout ailleurs « LumenBell » | `docs/decisions/2026-11-02-version-et-titre.md` ; `ROADMAP.md` (renommage) |
+| Titre affiché : « LumenBell » (B majuscule) partout où le joueur le lit ; le menu des chapitres le dessine en capitales dans certains cas seulement (textes tout en capitales : « LUMENBELL ») | `docs/decisions/2026-11-29-nom-lumenbell.md` ; `docs/decisions/2026-11-02-version-et-titre.md` |
 
 ## Gestes du joueur
 
@@ -74,7 +74,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 |---|---|---|---|---|
 | Lumen | The Lumen | — | Flamme que porte chaque Veilleur dans sa lanterne. Sa vraie couleur est le blanc ; le héros a un jaune neutre (lanterne au repos `#ffe066`, allumée `#fffbe3`, en récupération `#a88f4a`, rouge de `deny` `#ff6b6b`) et ses tirs virent au jaune-blanc, cœur `#fffaee` (`LB.WATCHER_T.lantern`) | `BIBLE.md:22` ; `docs/LORE.md:48,117` ; `docs/decisions/2026-11-01-lanterne-couleur-releve.md` |
 | braise | ember | — | Élément du Chapitre I, orange chaud. Minuscule pour le feu | `CLAUDE.md:18` ; `docs/LORE.md:109` |
-| Sceptre-lanterne / lanterne | — | `lanternBeam` (rayon) | Seul outil du Veilleur ; tous ses contres viennent de lui | `BIBLE.md:31` ; `docs/CH2-SPEC.md:9` ; `chapters/ch1-ember-bridge/NOTES.md:24` |
+| Sceptre-lanterne / lanterne | — | `lanternBeam` (rayon : coin de lumière en aplats au Chapitre I, `LB.lanternBeam` au Chapitre II) | Seul outil du Veilleur ; tous ses contres viennent de lui | `BIBLE.md:31` ; `docs/CH2-SPEC.md:9` ; `chapters/ch1-ember-bridge/NOTES.md:24` |
 | Cloche | bell | `ringBell` (ch1), `pHead` (ch2) | Le verrou. Au Chapitre I, la grande cloche répond, étourdit (1,3 s) et désarme | `BIBLE.md:22,64,71` ; `chapters/ch1-ember-bridge/NOTES.md:31` |
 | Cloche de tête | — | `pHead` | La cloche du Phare, portée par le boss de la phase II ; signes anguleux (`RUNES`) | `docs/CH2-SPEC.md:33` ; `chapters/ch2-silent-bells/NOTES.md:98` |
 | Couronne | Crown | `o.word` | Mot gravé en clair sur la cloche, visible seulement au gros plan de l'outro (carton 2) | `docs/CH2-SPEC.md:33,59` ; `chapters/ch2-silent-bells/NOTES.md:98` |
@@ -87,7 +87,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Pont de pierre | stone bridge | `G` | Décor de la phase I du Chapitre I | `BIBLE.md:9,52` |
 | La salle des reflets / La cale / Les récifs | The Mirror Hall / The Hold / The Reefs | `ORDER=[2,1,3]` | Titres des trois phases du Chapitre II | `docs/CH2-SPEC.md:43,45,47,59` ; `chapters/ch2-silent-bells/src/js/64-prologue.js:112,119,124,130` |
 | Rémanence | Afterglow | — | Évaporation du Lumen à la fin de la phase III du Chapitre II, sans texte ni bruitage ; une fêlure naît alors sur la cloche de tête gisant dans les décombres | lore (`docs/LORE.md:57`) ; `CHANGEMENTS.md:131-133` |
-| Masse | mace | `demonBody` | L'arme du Colosse est une masse, pas un marteau | `BIBLE.md:45,68` |
+| Masse | mace (flail), two-handed hammer | `demonBody`, `COLOSSE` | Deux armes du Colosse : la boule hérissée à la chaîne (au poing au repos) et le marteau à deux mains (rangé dans le dos, tête visible) | `BIBLE.md:47` ; `docs/decisions/2026-11-27-colosse-armes.md` |
 | Rage | rage | `rages`, `LB.rage(name)` (proposé) | Aucun nom à l'écran ; nom au lecteur d'écran. Chapitre I : Râle d'agonie, Fureur, Embrasement ; Difficile : Fureur de braise, Danse des chaînes, Embrasement final | `BIBLE.md:48` ; `archives/COMMUN-inventaire.md#s1-4` |
 
 | Rages du Chapitre II | — (noms EN non définis dans les sources lues) | `storm()` (Tempête de cloches) | Échos (phase I), Nuage de rouille et Double vague (phase II), Marée montante (forme I), Tempête de cloches (forme II) | `docs/CH2-SPEC.md:104-118` ; `chapters/ch2-silent-bells/NOTES.md:89` |

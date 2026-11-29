@@ -3,7 +3,9 @@ let Q=null;
 const QH=[250,300],QB=[705,285];
 /* Phase II : drop = hauteur du bloc au-dessus du rebord (px : rebord QFLOOR, chute de la défaite) ; fall = étourdissement d'un débris (s) ; wide = marge d'esquive en plus en Difficile contre chute et rocher (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.dodge.
    side = pas de côté de l'esquive (dessin seulement, pose dodgeSide comme au Chapitre II) : dur = durée de la pose (s), dx = recul (px, vers la gauche ; limité par le bloc : la robe reste sur sa face du haut), rot = inclinaison (rad, autour des pieds), ghost = durée de l'image rémanente (s), gx = son écart (px, vers sa place de départ), ga = son opacité. */
-const DG={drop:110,fall:.14,wide:.13,side:{dur:.38,dx:-18,rot:-.18,ghost:.3,gx:19,ga:.25}};
+const DG={drop:110,fall:.14,wide:.13,side:{dur:.38,dx:-18,rot:-.18,ghost:.3,gx:19,ga:.25},
+  /* riposte qui termine la 1re / 2e rage : le creuset du palan se joue en temps réel, à voir et à comprendre (hit : éclat de dégât, la lave tombe sur le Colosse ; end : fin de la riposte) */
+  rip:{1:{hit:1.75,end:5.55},2:{hit:1.8,end:5.65}}};
 /* Phase II au fond de la Fonderie (1er novembre) : le Veilleur se tient sur un bloc du pont tombé sur le rebord, DG.drop au-dessus ; son esquive est un pas de côté sur le bloc (DG.side, 1er novembre), il n'en descend qu'à la défaite. QFLOOR = rebord, QLAKE = surface de la lave, QEDGE = bord du rebord côté lave (px). */
 const QFLOOR=QH[1]+44+DG.drop,QLAKE=QFLOOR+16,QEDGE=350;
 const QA={
@@ -20,7 +22,7 @@ const ROCKP=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return[Math.cos(a)*(
 function qNew(){
   return{mode:'intro',t:0,time:0,lt:0,php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
-    enraged:false,rn:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
+    enraged:false,rn:0,rend:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
     streaks:Array.from({length:40},()=>({x:rand(0,W),y:rand(0,H),v:rand(500,1000),l:rand(16,56)})),
     debris:Array.from({length:7},()=>({x:rand(60,W-60),y:rand(0,H),v:rand(180,420),r:rand(8,24),a:rand(0,6),w:rand(-3,3)})),
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,wo:0,bx:QB[0],by:QB[1],hx:QH[0],hy:QH[1],dropY:0,splash:0,sideT:-9,ended:false,wing:false,fn:0};
@@ -40,20 +42,20 @@ function beginP2(noLore){
   hud();
 }
 function qBurst(x,y,n,cols){for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(80,380),L=rand(.3,.7);addSpark((R||Q).sparks,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:300,life:L,max:L,col:cols[i%cols.length],sz:rand(2,5)})}}
-function qFloat(txt,x,y,col,sz,life){txt=ono(txt);if(!txt)return;(R||Q).floats.push({txt,x,y,col,sz:ONOSZ[txt]||sz||26,life:life||.9,max:life||.9})}
+function qFloat(txt,x,y,col,sz,life){txt=ono(txt);if(!txt)return;(R||Q).floats.push({txt,x,y,col,sz:sz||26,life:life||.9,max:life||.9})}
 function qFlameBurst(x,y,big,mega){
   (R||Q).fbs.push({x,y,t:0,big:big||1});
   /* Le cri (son et mot) part avec l'impact, à côté de la tête du Colosse ; la voix dépend de la force du coup et de sa vie restante. mega = cri de la foudre. */
-  if(mega){qFloat(megaCry(),R.bx-224,DECK-330,'#fff2b8',52,1.7);return}
+  if(mega){megaCry();return}
   const o=R||Q,hv=(big||1)>=1.3,hd=R?[R.bx-128,DECK-300]:[Q.bx-128,Q.by-130];
-  qFloat(hurtCry(hv,o.bhp),hd[0],hd[1],hv?'#ffc15a':'#ffb347',hv?40:34,.9);
+  hurtCry(hv,o.bhp);
 }
 function qRing(x,y){(R||Q).rings.push({x,y,life:.35,max:.35})}
 
 function qPress(){
   if(Q.mode!=='play')return;
   ensureAudio();
-  if(LB.hero.press(Q.pl,'dodge')){Q.sideT=Q.time;tone(420,.16,'triangle',.05,-200)}
+  if(LB.hero.press(Q.pl,'dodge')){Q.sideT=Q.time;sDodgeUp()}
 }
 function qPick(){
   const kinds=['claws','wings','rocks'];
@@ -80,7 +82,7 @@ function qRage(dur,after){
   const b=Q.boss;
   b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=.35;
-  tone(70,dur,'sawtooth',.09,60);tone(140,dur*.8,'square',.04,100);
+  roar(true);
   say(Q.bhp===LB.BOSS_RULES.finalHp?(DIFF.q2?_('Final assault: claws, wings, debris, then a final roar.','Dernier assaut : griffes, ailes, débris, puis un dernier cri.'):_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.')):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
@@ -93,14 +95,14 @@ function qLaunch(kind){
   if(nt>=2){L+=.55;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  tone(120,.6,'sawtooth',.04,80);
+  sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
 /* Cri du Colosse (Difficile, phase II) : un éboulement de 6 rochers à rythme aléatoire. */
 function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
-  tone(70,3.4,'sawtooth',.09,60);tone(140,2.8,'square',.04,100);
+  roar(true);
   const hits=[];let tt=.9+rand(0,.2);
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(DIFF.hard?.55:.32,DIFF.hard?.9:.62)}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
@@ -111,13 +113,13 @@ function qResolve(h){
   const p=Q.pl,a=Q.atk;
   /* Difficile : les rochers (cris et attaque) laissent une marge de plus pour esquiver, car leur rythme est irrégulier */
   const ok=LB.hero.stops(p,{graceAdd:DIFF.hard&&(h.k==='fall'||h.k==='rock')?DG.wide:0});
-  h.ok=ok;
+  h.ok=ok;sSpell(h.k);
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
     LB.hero.stopped(p);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
-    tone(900,.18,'square',.04,-300);
+    sDodge();
   }else{
     a.miss++;
     qHurt(h.k);
@@ -125,11 +127,9 @@ function qResolve(h){
 }
 function qHurt(k){
   const p=Q.pl;Q.sideT=-9; /* un coup reçu interrompt le pas de côté (dessin seulement) */
-  Q.php=Math.max(0,Q.php-1);Q.taken++;Q.shake=reduce?0:13;Q.hurt=.35;Q.hitstop=.07;thud(1);
+  Q.php=Math.max(0,Q.php-1);Q.taken++;Q.shake=reduce?0:13;Q.hurt=.35;Q.hitstop=.07;sHurt();
   qBurst(QH[0],QH[1],26,['#ff8a4a','#ffc15a','#ff5252']);
-  qFloat(k==='rock'||k==='fall'?_('CRUSHED!','ÉCRASÉ !'):_('HIT!','TOUCHÉ !'),QH[0]-30,QH[1]-120,'#ff8a6b');
-  tone(90,.3,'sawtooth',.1,-40);
-  if(Q.php<=0){p.s='down';p.t=0;Q.mode='lost';Q.endIn=1.3;say(_('Struck down at the bottom of the Foundry. Defeat.','Terrassé au fond de la Fonderie. Défaite.'))}
+  if(Q.php<=0){p.s='down';p.t=0;Q.mode='lost';sFall();Q.endIn=1.3;say(_('Struck down at the bottom of the Foundry. Defeat.','Terrassé au fond de la Fonderie. Défaite.'))}
   else{
     /* enchaînement : l'étourdissement s'arrête assez tôt pour esquiver le coup suivant */
     const a=Q.atk,nx=a&&a.hits.find(x=>!x.done),gap=nx?nx.at-a.t:99;
@@ -155,8 +155,10 @@ function qAtkEnd(){
 }
 function qCounter(k){
   const b=Q.boss,p=Q.pl;
-  Q.cn={k,t:0,hit:false};b.s='cn';b.t=0;p.s='counter';p.t=0;
-  tone(300,.4,'triangle',.05,300);
+  /* rg : numéro de la rage que cette riposte termine (0 = riposte ordinaire) ; le dernier assaut (qFinal) garde la sienne */
+  const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
+  Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;
+  snd(k==='beam'?'orbe':'riposte');
   say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));
 }
 function qFinal(){
@@ -165,36 +167,36 @@ function qFinal(){
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
-  Q.bhp=Math.max(0,Q.bhp-1);Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;thud(1.2);
-  const tg=k==='head'?[Q.bx,Q.by-92]:[Q.bx-30,Q.by-4];
+  Q.bhp=Math.max(0,Q.bhp-1);Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
+  const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
-  tone(170,.25,'square',.08,-110);tone(900,.2,'sine',.05);
+  if(k==='beam')sOrbHit();
   qFlameBurst(tg[0],tg[1],k==='beam'?1.3:1);
   if(k==='beam'){Q.exps.push({x:tg[0],y:tg[1],t:0,s:.8});qRing(tg[0],tg[1]);qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffd966'])}
   say(_('Riposte landed.','Riposte réussie.'));
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
+  if(c.rg)ripSound(c);
   if(c.k==='final'){qFinalStep(c);return}
-  const sp={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
+  const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
   }
   if(!c.hit&&c.t>=sp.hit){c.hit=true;qDamage(c.k)}
-  if(c.t>=sp.end){Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
+  if(c.t>=sp.end){if(c.rg)Q.rend=c.rg;Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function qFinalStep(c){
   const chest=[Q.bx-20,Q.by-4];
-  if(!c.a&&c.t>=.15){c.a=true;tone(500,.9,'sine',.05,600)}
+  if(!c.a&&c.t>=.15){c.a=true;snd('orbe')}
   if(c.t<1.1&&Math.random()<.7){
     const a=rand(0,6.283),r=rand(70,130);
     Q.sparks.push({x:Q.hx+Math.cos(a)*r,y:Q.hy+Math.sin(a)*r,vx:-Math.cos(a)*r*3.5,vy:-Math.sin(a)*r*3.5,g:0,life:.3,max:.3,col:Math.random()<.5?'#ffffff':'#fff0b0',sz:3});
   }
   if(!c.b&&c.t>=1.55){
-    c.b=true;Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;thud(1.6);qFloat(_('FINAL BLOW!','COUP ULTIME !'),chest[0]-120,chest[1]-90,'#ffc15a');
+    c.b=true;Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sRock();sOrbHit();
     qBurst(chest[0],chest[1],44,['#ffffff','#fff2b8','#bfeaff']);
-    tone(70,.7,'sawtooth',.1,-30);tone(900,.5,'sine',.06,500);
     qFlameBurst(chest[0],chest[1],1.5);
     say(_(`The lantern's beam pierces the Colossus's chest.`,`Le rayon de la lanterne transperce le torse du Colosse.`));
   }
@@ -267,7 +269,7 @@ function qStep(dt){
     Q.speed=320+580*(1-clamp01(Q.t/2.6));
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
-    const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){noise(.4,.24,700,140);boom(.3,.08);Q.fn++}
+    const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
     if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;tone(90,.7,'sawtooth',.09,60);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
     if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
     hud();return;
@@ -281,7 +283,7 @@ function qStep(dt){
       Q.splash=Q.lt;
       qBurst(QB[0]-40,QLAKE,70,['#fff2b8','#ffc15a','#ff7a2b','#ffffff']);
       qRing(QB[0]-40,QLAKE);Q.flash=.6;Q.shake=reduce?0:18;
-      tone(60,.9,'sine',.15,-30);tone(300,.5,'sawtooth',.04,-200);
+      snd('plongeon');
     }
     if(Q.splash){
       const d=Q.lt-Q.splash;Q.speed=Math.max(0,Q.speed-900*dt);
