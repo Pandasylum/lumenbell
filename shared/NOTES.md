@@ -92,7 +92,7 @@
 - `tests/audio.js` (CI) : contexte unique sur les deux `dist` et sur les copies de test, suspension / reprise (onglet caché, `pagehide` / `pageshow`, focus en arrière-plan), bruitages par `LB.audio.tone` / `noise`, musiques sur le contexte commun, réglages `lb-snd` / `lb-mus` relus ; `errs []` attendu.
 - `tests/keys.js` (CI) : clés communes et migration sur les deux `dist`, langue par défaut, clés `eb-…` du Chapitre I, aide mémorisée, écriture dans les seules `lb-…`, choix vu d'un chapitre à l'autre.
 - `tests/visual-shots.js` : captures déterministes des deux chapitres, comparaison au pixel (voir `NOTES.md` racine) ; depuis le 31 octobre, aussi un appui refusé et la barre de récupération avec l'aide cochée puis décochée ; depuis le 1er novembre, `--poses` (planches de toutes les poses de `LB.drawWatcher`, identiques d'un chapitre à l'autre, et poses en scène) et `--no-breath` (respiration neutralisée).
-- `tests/title.js` (titre de fin d'intro des deux chapitres, de 360 px au bureau ; `ch2-title.js` le lance) et `tests/cine.js` (passage par Échap, Entrée, Espace, bouton ; drapeau vu / non vu ; outro sans drapeau ; rejeu) ; `tests/visual-shots.js --cine` : cartons à instants fixes.
+- `tests/title.js` (titre de fin d'intro des deux chapitres, de 360 px au bureau ; la CI le lance par `title.js` (sans argument : les deux chapitres)) et `tests/cine.js` (passage par Échap, Entrée, Espace, bouton ; drapeau vu / non vu ; outro sans drapeau ; rejeu) ; `tests/visual-shots.js --cine` : cartons à instants fixes.
 - `tests/input.js` (états du Veilleur des deux chapitres) et `tests/ch1-bot.js` (bots du Chapitre I à pas fixe, avant / après sur la même graine).
 
 ## À venir (plan de `docs/COMMUN.md` § 4)
