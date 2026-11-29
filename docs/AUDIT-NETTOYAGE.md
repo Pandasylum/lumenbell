@@ -199,7 +199,7 @@ La décision `docs/decisions/2026-11-05-chapitres-sans-commencer.md` signale ell
 - Chapitre I : `qlimb` (`40-p2-foundry-render.js:7`), commentaire `60-ui-menu.js:54`.
 - Chapitre II : `startCine`, `drawEclIdle`, `TF_LEN`.
 - Hub : `fpLang` de `site/src/page/body.html:35`.
-- **Tests** : `smoke` + le test ciblé du chapitre. Chapitre II : `build_chapter.py <id>` puis `build_site.py` et commit des fichiers générés (règle 18), puis `ch2-smoke` et `ch2-texts`. Chapitre I : `build_chapter.py ch1-ember-bridge` et, par déduction (copie octet pour octet), `build_site.py`, pour que `dist/` et `site/ch1/` restent identiques. Hub : `build_site.py`, `hub.js`, `hub-site.js` (manuel). Jamais par défaut : `visual-shots`, bots, `trial-*`.
+- **Tests** : `smoke` + le test ciblé du chapitre. Chapitre II : `build_chapter.py <id>` puis `build_site.py` et commit des fichiers générés (règle 18), puis `smoke.js ch2` et `ch2-texts`. Chapitre I : `build_chapter.py ch1-ember-bridge` et, par déduction (copie octet pour octet), `build_site.py`, pour que `dist/` et `site/ch1/` restent identiques. Hub : `build_site.py`, `hub.js`, `hub-site.js` (manuel). Jamais par défaut : `visual-shots`, bots, `trial-*`.
 
 ### (c) `shared/` (et outillage touchant tous les périmètres)
 
