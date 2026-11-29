@@ -488,3 +488,5 @@
 - Ce que le joueur verra : rien de changé à l'écran ; le test de fumée des deux chapitres est regroupé en un seul fichier (`smoke.js ch1|ch2|all`).
 ## 2026-11-29 · engine/tests-fin
 - Ce que le joueur verra : rien de changé à l'écran ; la vérification automatique du titre et celle des mots d'annonce tournent chacune dans leur étape, en parallèle.
+## 2026-11-29 · docs/menage
+- Ce que le joueur verra : rien de changé à l'écran ; seuls les documents de travail sont rangés et raccourcis.
