@@ -500,3 +500,5 @@
 
 - 2026-11-29 (docs C2 cinématiques) : la carcasse se transforme en Phare sous les yeux du joueur, sans reconstituer l'Ancien ; le tissu bleu tombe au sol et n'entre plus dans le Phare.
 - 2026-11-29 (DA C2 lot 2, Voix) : la Voix creuse bouge enfin comme sur la maquette : robe, rubans et filaments qui ondulent, bras et griffes qui lancent, mains au visage pour la plainte, bras en croix pendant la rage, recul quand elle est touchée ; ses échos et clones sont entiers et articulés, sans reflet.
+
+- Menu : le contour de focus des tours et du bouton de leur carte n'apparaît plus qu'à la navigation au clavier (Tab ou flèches) ; à la souris ou au doigt, les tours restent sans contour.
