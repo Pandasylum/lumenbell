@@ -185,3 +185,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-11-29 · `engine/compteur-qualite` : `LB.quality` branchée au Chapitre II (mêmes seuils `LB.QUALITY_T`, contexte principal seul) ; compteur `LB.fps` actif seulement avec `?fps=1` ; plafond de particules inchangé] ⚠ sans fichier lié : information gardée telle quelle, à documenter dans `docs/decisions/`.
 - [2026-11-29 · Chapitre II, cinématiques et Voix : A12 à A15 validées, échos entiers sans reflet, orbes illusoires en pointillé, pièces qui remontent en phase III](docs/decisions/2026-11-29-c2-cinematiques.md)
 - [2026-11-29 · `engine/tests-fin` : CI du Chapitre II en trois jobs parallèles, suite de tests commune notée](docs/decisions/2026-11-29-tests-communs.md)
+- [2026-11-29 · Chapitre II : intro et outro, maquette A17 validée (33 s chacune), carton « à suivre » au format du C1](docs/decisions/2026-11-29-c2-intro-outro.md)
