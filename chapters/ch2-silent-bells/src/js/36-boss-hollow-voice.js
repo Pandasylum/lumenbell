@@ -22,7 +22,7 @@ function voiceAnim(){
   let echo=0;for(const th of S.threats){if(th.k==='orb'&&th.src>0&&th.src<3&&gt>=th.t0-.5&&gt<=th.ti+.2)echo=1;if(th.k==='shard'&&th.from!=null&&gt<th.t0+.05)echo=1}
   return{cast,echo};
 }
-const VPOS=[{x:735,y:248},{x:521,y:238},{x:931,y:222},{x:470,y:292},{x:850,y:225},{x:640,y:215}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
+const VPOS=[{x:735,y:248},{x:521,y:238},{x:931,y:222},{x:470,y:292},{x:850,y:225},{x:590,y:240}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
 /* drawing scale of each body (maquette A14, Echo et cercle: the two reflections are smaller than the Voice; the Illusion of the wail too) */
 const VK=[1,.62,.56,1,1,1];
 /* is a point of the hall behind the clone of the final assault (slot 5)? the mirrors there are not used by the dance and fade while it shows */

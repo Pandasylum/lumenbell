@@ -471,8 +471,10 @@ function mirrorTells(){
   for(const th of S.threats){if(th.k==='orb'&&th.vsi!=null){const e=lit[th.vsi]||(lit[th.vsi]={on:99,off:th.ti+.3});e.on=Math.min(e.on,th.t0-.6)}}
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
     if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
-  for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
-    ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
+  // the mirrors of the dance are replaced by echoes of the middle rage, at the same place (their face where the mirror was): the orbs go through them, they crack and burst
+  for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1),i=1+(+si)%2;
+    (S.shardGone||(S.shardGone={}))[si]=Math.max(S.shardGone[si]||0,e.off);   // the mirror itself is hidden meanwhile
+    ctx.save();glowC(m.x,m.y,50,'190,150,255',.5*a);drawVoice(i,.55*a,0,0,{x:m.x,y:m.y+96*VK[i]});ctx.restore()}}
 function drawOrbs(){
   mirrorTells();
   for(const th of S.threats){
