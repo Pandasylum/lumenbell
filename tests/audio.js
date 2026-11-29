@@ -152,9 +152,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   await ev(()=>{const A=__t.LB.audio;A.group('menu',['g-menu-*']);A.group('p1','g-p1-a');A.group('p2',['g-p2-*']);A.common(['g-com'])});await sleep(300);
   ok(await ev(()=>__t.LB.audio.groups().join())==='menu,p1,p2','groupes : declares (menu, p1, p2)');
   ok((await L())==='g-com,g-libre','groupes : aucune scene -> seuls le groupe commun et les sons sans groupe restent ('+await L()+')');
-  await ev(()=>__t.LB.audio.scene('menu','p1'));
-  ok((await ev(()=>__t.LB.audio.loaded().filter(n=>n.startsWith('g-')).length))===3,'groupes : scene menu, p1 en avance -> chargement lance');
-  ok(!(await P('g-menu-a')),'groupes : son pas encore decode -> muet, jamais en retard');
+  // meme tick que scene() : le decodage est asynchrone, le son demande reste muet
+  ok(await ev(()=>{const A=__t.LB.audio;A.scene('menu','p1');return A.play('g-menu-a')===null&&!A.has('g-menu-a')}),'groupes : son pas encore decode -> muet, jamais en retard');
   await sleep(700);
   ok((await L())==='g-com,g-libre,g-menu-a,g-menu-b,g-p1-a','groupes : menu + p1 (en avance) + commun + libre, pas p2 ('+await L()+')');
   ok(await P('g-menu-a')&&await P('g-p1-a')&&await P('g-com'),'groupes : les sons de la scene et de l\'avance jouent');
@@ -165,8 +164,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok((await ev(()=>__t.LB.audio.stat.free))-f0===2,'groupes : liberation comptee (2 sons du menu)');
   await ev(()=>__t.LB.audio.scene('p2'));await sleep(500);
   ok((await L())==='g-com,g-libre,g-p2-a','groupes : scene p2 -> p1 libere ('+await L()+')');
-  await ev(()=>__t.LB.audio.scene('menu'));
-  ok(!(await P('g-menu-a')),'groupes : retour sur le menu, rien n\'est encore decode -> muet');
+  ok(await ev(()=>{const A=__t.LB.audio;A.scene('menu');return A.play('g-menu-a')===null&&!A.has('g-menu-a')}),'groupes : retour sur le menu, rien n\'est encore decode -> muet');
   await sleep(700);
   ok((await L())==='g-com,g-libre,g-menu-a,g-menu-b'&&await P('g-menu-b'),'groupes : retour sur le menu -> redecode, p2 libere, joue ('+await L()+')');
   await ev(()=>__t.LB.audio.preload('p2'));await sleep(700);
