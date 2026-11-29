@@ -10,6 +10,7 @@ js/08-effects.js
 js/12-hero-states.js
 js/16-update.js
 js/20-draw-helpers.js
+js/22-da-c2.js
 js/24-backgrounds.js
 js/28-hero-draw.js
 js/32-boss-rust-king.js

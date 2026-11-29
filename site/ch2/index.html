@@ -1858,23 +1858,29 @@ function chainLinks(x0,y0,x1,y1,sag,col){
 }
 function bolt(x0,y0,x1,y1,seed,col,wd){const R=mulberry(Math.floor(seed*1e6));ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x0,y0);const n=9;for(let i=1;i<n;i++){const t=i/n;ctx.lineTo(lerp(x0,x1,t)+(R()-.5)*40,lerp(y0,y1,t)+(R()-.5)*10)}ctx.lineTo(x1,y1);ctx.stroke()}
 
+const DA2=(()=>{
+const PAL={top:'#04141c',mid:'#0d4750',src:'#a6e3cc',mat:'#22262a',acc:'#6a3a24',lamp:'#ffe066',lampHi:'#fffbe3'};
+const SCENES=['menu','intro','p1','p2','p3','outro'];
+const PLANES=['source','far','structure','floor','air'];
+let cur=null,store={};
+function leave(){store={};LB.da.free()}
+function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene}
+function plane(scene,id,sc,make){enter(scene);let e=store[id];if(!e||e.s!==sc)e=store[id]={s:sc,c:make()};return e.c}
+return Object.assign({},LB.da,{PAL,SCENES,PLANES,enter,leave,plane,scene:()=>cur});
+})();
 const R2=mulberry(22),SHARDS=[...Array(16)].map(()=>({x:R2()*W,y:30+R2()*330,s:14+R2()*30,r:R2()*6,v:(R2()-.5)*.6,o:R2()*6}));
 const R3=mulberry(33),STARS=[...Array(70)].map(()=>({x:R3()*W,y:R3()*260,r:.5+R3()*1.2,o:R3()*6}));
 const CRACKS=[...Array(9)].map(()=>{const pts=[];let x=R3()*W,y=GY+12+R3()*90;for(let i=0;i<5;i++){pts.push([x,y]);x+=(R3()-.3)*90;y+=(R3()-.5)*20}return pts});
 const SPRAY=[...Array(60)].map(()=>({x:R3()*W,y:R3()*H,v:14+R3()*24,d:R3()*6}));
 const TCR=[...Array(6)].map(()=>{const pts=[];let x=760+(R3()-.5)*50,y=GY-250;for(let i=0;i<6;i++){pts.push([x,y]);x+=(R3()-.5)*22;y+=40}return pts});
-const BGC={};
 function bgOK(){const m=ctx.getTransform();return Math.abs(m.a-SC)<1e-6&&Math.abs(m.d-SC)<1e-6&&!m.b&&!m.c}
 function bgCache(w,h,fn,o){return LB.cacheLayer(w,h,x=>{const keep=ctx;ctx=x;try{fn()}finally{ctx=keep}},o)}
 function bgLayer(id,y0,y1,fn){
   if(!bgOK()){fn();return}
-  const ty=Math.floor(y0*SC);let e=BGC[id];
-  if(!e||e.s!==SC)e=BGC[id]={c:bgCache(W,y1,fn,{k:SC,y0}),s:SC};
-  ctx.drawImage(e.c,0,ty/SC,e.c.width/SC,e.c.height/SC)}
+  const ty=Math.floor(y0*SC),c=DA2.plane('p'+id[0],id,SC,()=>bgCache(W,y1,fn,{k:SC,y0}));
+  ctx.drawImage(c,0,ty/SC,c.width/SC,c.height/SC)}
 function cloudSprite(b){
-  let e=BGC['cl'+b];
-  if(!e||e.s!==SC)e=BGC['cl'+b]={s:SC,c:LB.cacheLayer(344,84,x=>{const cg=x.createRadialGradient(172,42,10,172,42,170);cg.addColorStop(0,`rgba(${18+b*6},${36+b*8},${42+b*8},.75)`);cg.addColorStop(1,'rgba(10,30,36,0)');x.fillStyle=cg;x.beginPath();x.ellipse(172,42,170,40,0,0,Math.PI*2);x.fill()},{k:SC})};
-  return e.c}
+  return DA2.plane('p3','cl'+b,SC,()=>LB.cacheLayer(344,84,x=>{const cg=x.createRadialGradient(172,42,10,172,42,170);cg.addColorStop(0,`rgba(${18+b*6},${36+b*8},${42+b*8},.75)`);cg.addColorStop(1,'rgba(10,30,36,0)');x.fillStyle=cg;x.beginPath();x.ellipse(172,42,170,40,0,0,Math.PI*2);x.fill()},{k:SC}))}
 function rustG(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#1a0d07');g.addColorStop(.4,'#6a3218');g.addColorStop(.6,'#4a2412');g.addColorStop(1,'#140a05');return g}
 let RUSTBELL_G=null;
 function rustBell(x,y,s,sw){ctx.save();ctx.translate(x,y);ctx.rotate(sw);ctx.scale(s,s);
