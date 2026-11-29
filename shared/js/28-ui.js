@@ -323,7 +323,7 @@ LB.menu=(()=>{
     LB.ui.style(C);
     m=$('menu');const stage=m.parentNode;
     if(!LB.card.el.ov)LB.card.mount(stage,m);
-    LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; après la fin du démarrage du chapitre */
+    if(LB.fromHub)LB.audio.prime();else LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; depuis le hub (geste déjà fait) : prime() décode tout de suite la musique du menu ; après la fin du démarrage du chapitre */
     if(!LB.pause.el)LB.pause.mount(stage,m);
     ['ov','pause','cine'].forEach(id=>LB.hdr.watch($(id)));
     m.appendChild(particles());
