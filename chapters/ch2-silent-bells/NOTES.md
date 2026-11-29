@@ -51,7 +51,7 @@ Table des clés et des anciennes clés lues : `shared/NOTES.md:Clés`. Ce chapit
 
 ## Tests
 Descriptions : en-tête de chaque fichier et `NOTES.md:Outillage` (lancement local : `PW_CHROMIUM`, `NOTES.md:Pièges`).
-- Fichiers : `tests/ch2-texts.js`, `ch2-keys.js`, `ch2-smoke.js`, `ch2-trial.js`, `ch2-input.js`, `ch2-title.js` (lance `title.js`, les deux chapitres), `cine.js` (passage et drapeau, les deux chapitres), `ch2-retouches3.js`, `ch2-announce.js`, `ch2-bot.js` ; outil commun `ch2-lib.js` (copie de test à crochets `build/out/ch2-test.html`, non suivie ; le `dist` publié n'a aucun crochet).
+- Fichiers : `tests/ch2-texts.js`, `ch2-keys.js`, `ch2-smoke.js`, `ch2-trial.js`, `ch2-input.js`, `title.js` (lancé par la CI sans argument : les deux chapitres), `cine.js` (passage et drapeau, les deux chapitres), `ch2-retouches3.js`, `ch2-announce.js`, `ch2-bot.js` ; outil commun `ch2-lib.js` (copie de test à crochets `build/out/ch2-test.html`, non suivie ; le `dist` publié n'a aucun crochet).
 - Numéros de phase : interne `S.phase` 2 = Phase I (la Voix Creuse), 1 = Phase II (l'Ancien de Rouille), 3 = Phase III (le Phare Noyé) ; `ORDER=[2,1,3]`. Le test lit `document.body.dataset.ph` (interne) et `#hdEye` (affiché).
 
 ## Pièges

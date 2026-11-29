@@ -3,7 +3,6 @@
   "private": true,
   "scripts": {
     "smoke": "node smoke.js",
-    "bot": "node bot.js normal",
     "fonts": "node fonts-offline.js"
   },
   "dependencies": {
