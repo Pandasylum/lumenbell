@@ -4,6 +4,8 @@ Date : 2026-11-29. Statut : **validé** (A12, A13, A14, A15 validées par Kevin)
 
 Références : `da/maquette-a12-phare.html` (cinématiques de l'Ancien), `da/maquette-a11.html` (phase II), voir aussi `docs/decisions/2026-11-28-ancien-phare-da.md`.
 
+Maquettes archivées : `da/maquette-a13-voix.html` (A13), `da/maquette-a14-gestes.html` (A14), `da/maquette-a15-ancien.html` (A15), `da/maquette-a16-carcasse.html` (A16), `da/maquette-c2-combats.html` (copie de A16, combats C2).
+
 ## Validé
 
 - **Échos de la Voix** : entiers, articulés, sans reflet.
@@ -20,6 +22,9 @@ Références : `da/maquette-a12-phare.html` (cinématiques de l'Ancien), `da/maq
 - Les échos de la Voix sont entiers et articulés, sans reflet ; les orbes illusoires sont des anneaux pointillés bien visibles.
 - Au début de la phase III, les pièces tombées remontent vers le cœur de l'Ancien.
 
+- **A16 (carcasse → Phare, 13,8 s)** : remplace la transformation d'A12. La Sans-Fond sort de la carcasse et construit le Phare avec les pièces là où elles sont ; l'Ancien n'est jamais reconstitué. Le tissu bleu tombe, finit au sol en arrière-plan et n'entre jamais dans le Phare. Bâton de l'ancienne Veilleure : bâton de Veilleur avec clochette, sans tissu.
+- **Phase III, transition et mort (A12)** : le tissu bleu est retiré des pièces du Phare à la mise en jeu.
+
 ## Décision à valider
 
-- Aucune. Les quatre points A12 à A15 sont validés.
+- Aucune. Les points A12 à A15 sont validés ; A16 et le retrait du tissu bleu sont validés le 29/11.

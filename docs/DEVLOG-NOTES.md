@@ -497,3 +497,5 @@
 - Ce que le joueur verra (à venir, Chapitre II, intro et outro) : maquette A17 validée, durées et textes inchangés ; un Veilleur de dos, une lueur turquoise au beffroi vide, « COURONNE » / « CROWN » révélé par la lumière, et un carton « à suivre » au format du Chapitre I.
 - Ce que le joueur verra : rien pour l’instant ; à terme, tous les sons (bruitages, musiques, ambiances) seront de nouveaux enregistrements, validés un par un.
 - Ce que le joueur verra : rien de nouveau pour l’instant (Chapitre II, socle des décors) ; les fonds restent identiques, la refonte graphique viendra par lots.
+
+- 2026-11-29 (docs C2 cinématiques) : la carcasse se transforme en Phare sous les yeux du joueur, sans reconstituer l'Ancien ; le tissu bleu tombe au sol et n'entre plus dans le Phare.
