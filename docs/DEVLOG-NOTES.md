@@ -486,3 +486,5 @@
 - Ce que le joueur verra : rien de changé à l'écran ; les vérifications des états du Veilleur (appui refusé, coup reçu, joueur parfait, illusions, premier faisceau) des deux chapitres sont regroupées dans un seul test.
 ## 2026-11-29 · engine/tests-smoke
 - Ce que le joueur verra : rien de changé à l'écran ; le test de fumée des deux chapitres est regroupé en un seul fichier (`smoke.js ch1|ch2|all`).
+## 2026-11-29 · engine/tests-fin
+- Ce que le joueur verra : rien de changé à l'écran ; la vérification automatique du titre et celle des mots d'annonce tournent chacune dans leur étape, en parallèle.
