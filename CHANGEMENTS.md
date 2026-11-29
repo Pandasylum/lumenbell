@@ -15,12 +15,14 @@ G	Chapitre I · Lanterne du Colosse de braise	Fait (PR fusionnée)	29 octobre 20
 I	Chapitre II · Pleurs avant la Voix	Fait	29 octobre 2026	
 J	Chapitre II · Validations du 30 octobre (bouton « Bloquer », illusions, carte de défaite)	Fait (PR fusionnée)	30 octobre 2026 (mis à jour le 6 novembre)	(a) et (b) https://github.com/Pandasylum/lumenbell/pull/23 ; (c) https://github.com/Pandasylum/lumenbell/pull/89
 
-K	Chapitre I · Phase II au fond de la Fonderie (plus de chute)	Fait	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
-L	Chapitre I · Fausse fin de Facile supprimée	Fait	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
+K	Chapitre I · Phase II au fond de la Fonderie (plus de chute)	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
+L	Chapitre I · Fausse fin de Facile supprimée	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
 
 M	Chapitre II · Phare Noyé : tour d'avant C1	Fait	1er novembre 2026	
-N	Chapitre I · Phase II : esquive en pas de côté, contres au sol	Fait	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/36
+N	Chapitre I · Phase II : esquive en pas de côté, contres au sol	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/36
 O	Chapitre II · Validations de Kevin du 5 novembre (fin de phase II, cartes de défaite, fêlure, murmure, « Couronne »)	Fait (PR fusionnée)	5 novembre 2026 (mis à jour le 6 novembre)	https://github.com/Pandasylum/lumenbell/pull/89
+P	Chapitre II · Lisibilité de la Voix, de l'Ancien et du Phare	Fait (PR fusionnée)	6 novembre 2026	https://github.com/Pandasylum/lumenbell/pull/119
+Q	Chapitre II · Finitions du Phare	Fait (PR fusionnée)	6 novembre 2026	https://github.com/Pandasylum/lumenbell/pull/120
 
 Statuts possibles : À faire, En cours, Fait (PR fusionnée), Annulé (avec la raison).
 
@@ -216,10 +218,10 @@ Elle n'apparaît pas dans l'outro. Ce sont de simples indices : pas de texte, pa
 Emplacement exact et forme : à choisir (près des équerres et des chaînes, lisible sur la cinématique) et à signaler dans la PR.
 Ne pas toucher à la silhouette du Colosse (validée) : la lanterne est un élément de décor, pas de son équipement.
 
-Quand une section est faite et fusionnée, la déplacer ici avec sa date et sa PR.
-
 P. Chapitre II · Lisibilité de la Voix, de l'Ancien et du Phare (décision de Kevin du 6 novembre 2026, `docs/decisions/2026-11-06-ch2-lisibilite-voix-ancien-phare.md`)
 Statut : Fait (PR fusionnée), https://github.com/Pandasylum/lumenbell/pull/119 (branche `feat/ch2-lisibilite-voix-ancien-phare`). Le reste (Éblouissement et transition, sons tap / tenir, contres propres à chaque sort) : section Q.
 
 Q. Chapitre II · Finitions du Phare (décision de Kevin du 6 novembre 2026, `docs/decisions/2026-11-06-ch2-phare-finitions.md`)
-Statut : En cours (PR `feat/ch2-phare-finitions` ; à passer à « Fait (PR fusionnée) » à la fusion). Regroupe : rage finale Éblouissement et transition vers la Partie 2, sons tap / tenir, contres propres à chaque sort, arc de tap et dôme discret en phase III, difficultés du Phare et fatigue du tenir (section D de la décision).
+Statut : Fait (PR fusionnée), https://github.com/Pandasylum/lumenbell/pull/120 (branche `feat/ch2-phare-finitions`). Regroupe : rage finale Éblouissement et transition vers la Partie 2, sons tap / tenir, contres propres à chaque sort, arc de tap et dôme discret en phase III, difficultés du Phare et fatigue du tenir (section D de la décision).
+
+Quand une section est faite et fusionnée, la déplacer ici avec sa date et sa PR.
