@@ -9,6 +9,9 @@
 //     case rendue, valeur memorisee ;
 //  4. ouverte pendant les tests (TRIAL_OPEN) ; copie avec TRIAL_OPEN=false : « 🔒 », « À débloquer », aria-disabled, le clic
 //     n'ouvre rien ; avec la vraie fin vue (lb-chN-end) : ouverte.
+//  5. Chapitre II, bot C2 (copie de test a crochets, ch2-lib.js ; ex ch2-trial.js) : PV du Veilleur par difficulte (6 / 4 / 3, Epreuve 4 PV),
+//     multiplicateurs m / rm, drapeaux trial/heal ; Epreuve : +1 PV rendu entre les phases (plafond 4 PV), chute = phase I a 4 PV ; Normal : PV pleins.
+// Usage : node trial.js [menu|ch2] ; sans argument : tout. La CI lance « menu » (tests-commun) et « ch2 » (tests-ch2-1), jamais deux fois la meme verification.
 // Sortie attendue : errs []
 const fs=require('fs'),path=require('path'),os=require('os');const launch=require('./launch');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html')};
@@ -19,7 +22,10 @@ const HEAL={en:'You recover 1 life between phases.',fr:'Tu récupères 1 PV entr
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 function locked(ch){const h=fs.readFileSync(F[ch],'utf8'),a='const TRIAL_OPEN=true;';if(h.split(a).length!==2)throw new Error(ch+' : TRIAL_OPEN introuvable');
  const out=path.join(os.tmpdir(),'trial-locked-'+ch+'.html');fs.writeFileSync(out,h.replace(a,'const TRIAL_OPEN=false;'));return out}
+const MODE=process.argv[2]||'all';
+if(!['all','menu','ch2'].includes(MODE)){console.log('usage : node trial.js [menu|ch2]');process.exit(2)}
 (async()=>{const b=await launch();
+if(MODE!=='ch2'){
 for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
  const tag=ch+' '+lang,ctx=await b.newContext({viewport:{width:1100,height:760},locale:lang==='fr'?'fr-FR':'en-US'});
  await ctx.addInitScript(()=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem('lb-help','1')}});
@@ -57,4 +63,31 @@ for(const ch of ['ch1','ch2'])for(const end of [false,true]){
  else check(s0.b===NAME[ch].fr&&s0.s==='Challenge ultime'&&s0.dis==='false'&&open&&s0.outro,tag+': '+JSON.stringify([s0,open]));
  console.log(tag,JSON.stringify(s0),'sous-menu',open);
  await ctx.close()}
+}
+if(MODE!=='menu'){
+// Chapitre II : PV par difficulte et +1 PV entre les phases, via le bot C2 (ex ch2-trial.js)
+const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await open(b);
+ // [PV, multiplicateur de l'action m (x2 / x1 / x0,6), multiplicateur de la recuperation rm (x1,2 en Difficile, comme au Chapitre I)]
+ const want={easy:[6,2,1],normal:[4,1,1],hard:[3,.6,1.2],tn:[4,1,1],th:[4,.6,1.2]};
+ const d=await pg.evaluate(()=>Object.fromEntries(Object.entries(__t.DIFFS).map(([k,v])=>[k,[v.hp,v.m,v.rm,!!v.trial,v.heal]])));
+ console.log('ch2 DIFFS [PV, m, rm, epreuve, soin]',JSON.stringify(d));
+ for(const k in want){if(d[k][0]!==want[k][0])e2.push(k+': PV '+d[k][0]+' au lieu de '+want[k][0]);if(d[k][1]!==want[k][1]||d[k][2]!==want[k][2])e2.push(k+': m '+d[k][1]+' rm '+d[k][2]+' au lieu de '+want[k][1]+' / '+want[k][2])}
+ if(!d.tn[3]||!d.th[3]||d.tn[4]!==1||d.th[4]!==1)e2.push('Epreuve : drapeaux trial/heal (heal = 1 attendu)');
+ for(const dk of ['tn','th','normal']){
+  // phase I (interne 2) gagnee, puis arret au debut de la phase II (interne 1)
+  const r1=await run(pg,{dk,sigma:.03,seed:5,miss:1,untilPhase:1});
+  const end=r1.hpAt.ko21,start=r1.hpAt[11];
+  console.log('ch2',dk,'phase I',r1.res,'PV fin phase I',end+'/'+r1.hpMax,'PV debut phase II',start);
+  if(r1.res!=='phase')e2.push(dk+': phase II non atteinte ('+r1.res+')');
+  if(r1.hpMax!==want[dk][0])e2.push(dk+': PV max '+r1.hpMax);
+  if(!(end<r1.hpMax))e2.push(dk+': au moins un coup recu attendu en phase I (PV '+end+')');
+  if(dk==='normal'){if(start!==r1.hpMax)e2.push('normal: PV non rendus entre les phases')}
+  else if(start!==Math.min(r1.hpMax,end+1))e2.push(dk+': PV '+end+' -> '+start+' entre les phases (+1 PV, plafond '+r1.hpMax+' attendus)');
+  // chute en phase II
+  const r2=await run(pg,{cont:true,sloppy:true,sigma:.25,seed:9});
+  if(r2.res!=='dead')e2.push(dk+': pas de chute ('+r2.res+')');
+  const after=await go(pg);console.log('ch2',dk,'apres la chute',JSON.stringify(after));
+  if(dk!=='normal'&&(after.phase!==2||after.hp!==4||!after.trial))e2.push(dk+': apres la chute, phase '+after.phase+' PV '+after.hp+' (attendu phase I, 4 PV)');
+  if(dk==='normal'&&(after.phase!==1||after.hp!==4))e2.push('normal: apres la chute, phase '+after.phase+' PV '+after.hp+' (attendu meme phase, PV pleins)')}
+ errs.push(...e2.map(x=>'ch2 PV : '+x),...perr.map(x=>'ch2 PV : '+x))}
 console.log('errs',errs);await b.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});

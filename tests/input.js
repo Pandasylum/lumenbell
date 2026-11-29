@@ -50,7 +50,7 @@ const which=process.argv[2]||'all',errs=[],near=(a,b)=>Math.abs(a-b)<.02;
    const bad=rb.filter(s=>s!=='ready').length;console.log('phase I, coup simple bloque -> etat du Veilleur au rebond :',JSON.stringify(rb.reduce((c,s)=>(c[s]=(c[s]||0)+1,c),{})));
    if(!rb.length)errs.push('Ch1 phase I : aucun coup simple bloque observe');
    if(bad)errs.push('Ch1 phase I : '+bad+'/'+rb.length+' coups bloques ne renvoient pas a ready')}
-  // 1b. Epreuve : +1 PV rendu entre les phases, plafond = 4 PV de depart (Normal et Difficile) ; Chapitre II : tests/ch2-trial.js
+  // 1b. Epreuve : +1 PV rendu entre les phases, plafond = 4 PV de depart (Normal et Difficile) ; Chapitre II : tests/trial.js ch2
   for(const dk of ['tn','th']){
    await pg.reload();await pg.waitForTimeout(150);
    const r=await pg.evaluate(dk=>{const T=window.__t,out={};T.applyDiff(dk);T.goPhase(1);T.start();

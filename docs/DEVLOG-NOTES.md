@@ -480,3 +480,5 @@
 ## 2026-11-29 · engine/uniformites
 - Ce que le joueur verra : les réglages Musique et Bruitages du hub sont identiques à ceux des chapitres, et ses choix déjà enregistrés sont conservés.
 - Le bouton de parade du Chapitre II prend le même bleu que celui du Chapitre I (légère différence de teinte).
+## 2026-11-29 · engine/tests-trial
+- Ce que le joueur verra : rien de changé à l'écran ; les vérifications des PV par difficulté et du +1 PV entre les phases du Chapitre II sont regroupées dans le test de l'Épreuve.
