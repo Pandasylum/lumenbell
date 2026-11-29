@@ -1,9 +1,10 @@
 """Assemble le site complet du jeu (web, itch.io, APK) : le hub et les chapitres, chacun autonome.
 Usage : python3 build/build_site.py   (lance build_chapter.py de chaque chapitre, puis recopie leurs sorties intermediaires tel quel)
 Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = shared/parts.txt, comme un chapitre ;
-         sons : site/src/sounds/*.mp3, integres en base64 dans window.LB_SND comme ceux d'un chapitre),
+         sons du hub : site/src/sounds/*.mp3, integres en base64 dans window.LB_SND ; sons d'un chapitre : hors de la page, un .js par groupe
+         dans site/<chN>/sounds/, recopies tels quels depuis build/out/chapters/<chapitre>/sounds/ ; les fichiers perimes de ces dossiers sont supprimes),
          build/fonts.css (polices de la serie inlinees, Alegreya SC + Alegreya Sans, comme les chapitres), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
-Sortie : site/index.html (hub), site/ch1/index.html, site/ch2/index.html, build/out/lumenbell-site.zip (sans site/src)
+Sortie : site/index.html (hub), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
@@ -50,11 +51,22 @@ s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources 
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
 files = {"index.html": s}
 for d, cid in CHAPTERS:
-    files[d + "/index.html"] = build_chapter(cid).read_text(encoding="utf-8")
+    dist = build_chapter(cid)
+    files[d + "/index.html"] = dist.read_text(encoding="utf-8")
+    for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
+        files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
 for rel, text in files.items():
     f = SITE / rel
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
+for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou renomme disparait
+    sd = SITE / d / "sounds"
+    if sd.is_dir():
+        for f in sd.glob("*.js"):
+            if f"{d}/sounds/{f.name}" not in files:
+                f.unlink()
+        if not any(sd.iterdir()):
+            sd.rmdir()
 OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
 with zipfile.ZipFile(OUT / "lumenbell-site.zip", "w") as z:

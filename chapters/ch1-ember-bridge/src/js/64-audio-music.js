@@ -109,6 +109,45 @@ function bandeSon(nom){
     go();if(!h&&!iv)iv=setInterval(go,MT.step);
   }};
 }
+/* Scènes sonores : chaque scène ne décode que son groupe de sons (dossiers de chapters/ch1-ember-bridge/sounds/ : menu, intro, phase1, phase2, phase3, outro ; la racine = groupe commun,
+   toujours gardé : bruitages qui servent dans plusieurs scènes) ; LB.audio.scene(scène, en avance) charge en avance la scène suivante et libère les tampons des autres (le fichier compressé reste).
+   La fin du combat (finale), le plan large et l'outro forment la scène « outro ». Décision : docs/decisions/2026-11-28-charger-par-scene.md. */
+const SCENE_NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
+const SCENE_WAIT=2000;   /* ▶ Intro / ▶ Outro du menu : attente maximale (ms) du décodage de la bande son avant de lancer la cinématique */
+/* scène du jeu en cours (hors menu et cinématiques) */
+function sceneGame(){
+  if(R)return R.mode==='finale'||R.mode==='space'?'outro':'phase3';
+  return Q?'phase2':'phase1';
+}
+let sceneHold=null;   /* scène demandée avant que sa cinématique ne démarre (▶ Intro / ▶ Outro du menu) */
+function sceneNow(){
+  if(sceneHold)return sceneHold;
+  if(CINE.playing())return 'intro';
+  if(OUTRO.playing())return 'outro';
+  if(!menuEl.hidden)return 'menu';
+  return sceneGame();
+}
+/* scènes à charger en avance : depuis le menu, la partie reprenable (si une est en cours) et le début du jeu (l'intro tant qu'elle n'a pas été vue) */
+function sceneAhead(sc){
+  if(sc!=='menu')return SCENE_NEXT[sc];
+  const S=R||Q||G,a=[];
+  if(S&&(S.mode==='play'||S.mode==='intro'))a.push(sceneGame());
+  a.push(CINE.seen()?'phase1':'intro');
+  return a;
+}
+let sceneKey='';
+function sceneTick(){
+  try{
+    const sc=sceneNow(),nx=sceneAhead(sc),k=sc+'>'+[].concat(nx).join();
+    if(k!==sceneKey){sceneKey=k;LB.audio.scene(sc,nx)}
+  }catch(e){}
+}
+/* lance cb quand la bande son nom est décodée (au plus max ms ; tout de suite si le fichier n'est pas dans la page : copie de test, groupe absent) */
+function whenSound(grp,nom,cb,max){
+  const t0=performance.now(),st=()=>LB.audio.packs()[grp];
+  sceneHold=grp;sceneTick();
+  (function w(){if(!st()||st()==='fail'||LB.audio.has(nom)||performance.now()-t0>max){try{cb()}finally{sceneHold=null}}else setTimeout(w,40)})();
+}
 const MUS={cur:null,key:null,tr:null,t:0,n:0,s:0,ctx:null,bus:{}};
 function musKind(){
   const AC=LB.audio.ctx;
@@ -129,6 +168,7 @@ function musEnd(tr,now,fade){
   if(fade<=MT.cut){try{tr.g.disconnect()}catch(e){}}else setTimeout(()=>{try{tr.g.disconnect()}catch(e){}},fade*1000+400);
 }
 function musTick(){
+  sceneTick();   /* groupes de sons de la scène, avant tout (la page a pu s'ouvrir sur une scène par URL, sans contexte audio encore) */
   const ac0=LB.audio.ctx;if(!ac0)return; /* pas de contexte audio */
   const off=document.hidden||!LB.audio.sound;
   if(off&&MUS.ctx===ac0&&MUS.cur===null)return; /* sortie rapide : déjà en silence (onglet masqué ou son coupé) ; la bascule vers le silence se fait une fois par le chemin normal, la reprise repart de zéro comme avant */
