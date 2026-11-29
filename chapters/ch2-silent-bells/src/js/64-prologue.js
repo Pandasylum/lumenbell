@@ -435,44 +435,76 @@ function drawTears(th){
       if(k<1){ell(x,y,2.2,3.6,'rgba(220,245,255,.9)')}
       else{const q=clamp((u-run-Z.drop)/.12,0,1);ctx.strokeStyle=`rgba(200,235,255,${.6*(1-q)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(c.x0+(i-1)*5,GY+4,4+14*q,1.5+4*q,0,0,Math.PI*2);ctx.stroke()}}});
   ctx.restore()}
+/* phase I drawing kit, built once (mobile: no gradient and no canvas created per frame): glow sprites by colour, one glass shard, one tear-wave gradient */
+const GLC={};
+function glowC(x,y,r,rgb,a){if(a<=0||r<=0)return;let s=GLC[rgb];
+  if(!s){s=GLC[rgb]=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${rgb},1)`);q.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=q;g.fillRect(0,0,64,64)}
+  const o=ctx.globalAlpha;ctx.globalAlpha=o*a;ctx.drawImage(s,x-r,y-r,r*2,r*2);ctx.globalAlpha=o}
+let SHARD_SP=null;
+function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElement('canvas');c.width=72;c.height=84;const g=c.getContext('2d'),s=30;g.translate(36,42);
+  const gr=g.createLinearGradient(0,-s,0,s);gr.addColorStop(0,'rgba(245,240,255,.95)');gr.addColorStop(1,'rgba(150,120,210,.7)');
+  g.beginPath();g.moveTo(0,-s*1.2);g.lineTo(s*.45,s*.4);g.lineTo(0,s*.9);g.lineTo(-s*.45,s*.4);g.closePath();g.fillStyle=gr;g.fill();
+  g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=2.4;g.stroke();
+  g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(0,-s*1.2);g.lineTo(0,s*.9);g.moveTo(-s*.2,-s*.2);g.lineTo(s*.45,s*.4);g.stroke();
+  return SHARD_SP=c}
+let TW_G=null;
+const tearGrad=()=>TW_G||(TW_G=(()=>{const g=ctx.createLinearGradient(0,-100,0,8);g.addColorStop(0,'rgba(206,196,255,.96)');g.addColorStop(.35,'rgba(112,96,214,.92)');g.addColorStop(1,'rgba(28,18,84,.94)');return g})());
+/* an illusory orb: a thick dotted hollow ring (dark underlay so it reads on any background), no bright centre, no solid trail */
+function ghostOrb(x,y,r,al){ctx.save();ctx.globalAlpha*=al;glowC(x,y,r*2.4,'190,160,255',.28);
+  const R=r*1.08+1,lw=Math.max(3,r*.34),TAU2=Math.PI*2;ctx.lineCap='butt';ctx.setLineDash([]);ctx.strokeStyle='rgba(20,8,40,.9)';ctx.lineWidth=lw+4;ctx.beginPath();ctx.arc(x,y,R,0,TAU2);ctx.stroke();
+  ctx.setLineDash([R*.62,R*.38]);ctx.lineDashOffset=-gt*34;ctx.strokeStyle='#f1e9ff';ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.restore()}
+function tearDrop(x,y,r,a,al){ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,-r*2.3);ctx.bezierCurveTo(r*.5,-r*1.1,r,-r*.6,r,0);ctx.arc(0,0,r,0,Math.PI);ctx.bezierCurveTo(-r,-r*.6,-r*.5,-r*1.1,0,-r*2.3);
+  ctx.fillStyle='#8f86f0';ctx.fill();ctx.strokeStyle='#eee9ff';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-r*.35,-r*.1,r*.28,0,Math.PI*2);ctx.fill();ctx.restore()}
+/* the wail's wave of tears: front on the left (the Illusion's wave is mirrored by `ill`), h = height in px, crest in white, tears carried then thrown */
+function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100;ctx.save();ctx.globalAlpha*=al;ctx.translate(x+33*sc*(ill?-1:1),GY);ctx.scale(ill?-sc:sc,sc);
+  ctx.beginPath();ctx.moveTo(260,8);ctx.bezierCurveTo(170,-10,105,-35,70,-80);ctx.bezierCurveTo(45,-112,5,-116,-28,-92);ctx.bezierCurveTo(-50,-74,-46,-50,-26,-50);ctx.bezierCurveTo(-28,-66,-10,-78,8,-70);ctx.bezierCurveTo(-12,-45,-20,-15,-55,8);ctx.closePath();
+  ctx.fillStyle=tearGrad();ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='#f3efff';ctx.lineWidth=2.4/sc;ctx.stroke();
+  for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(230,224,255,${.55-i*.1})`;ctx.lineWidth=2/sc;ctx.beginPath();ctx.moveTo(190-i*20,-3-i*4);ctx.quadraticCurveTo(60-i*8,-(20+i*17),20-i*10,-(78-i*10));ctx.stroke()}
+  for(let i=0;i<9;i++){const u=i/8;tearDrop(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,4+(i%3)*2,-.9+u*.5,1)}
+  for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;tearDrop(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*2,-.6+k*1.2,1-k*.5)}
+  ctx.restore()}
 function drawOrbs(){
   for(const th of S.threats){
     if(gt<th.t0)continue;
     if(th.k==='back'&&gt<th.tl){   // a dodged illusion is gone: a ring tightens on the point where it will land, the orb reappears when the ring ends
       const k=(gt-th.t0)/(th.tl-th.t0),R=VOICE_FX.ring,rx=HX+30,ry=HY;ctx.save();ctx.strokeStyle=`rgba(244,236,255,${.25+.65*k})`;ctx.lineWidth=2+2*k;
-      ctx.beginPath();ctx.arc(rx,ry,R.r0*(1-k)+9,0,Math.PI*2);ctx.stroke();glow(rx,ry,24+18*k,'rgba(201,168,255,.9)',.3*k);ctx.restore();continue}
+      ctx.beginPath();ctx.arc(rx,ry,R.r0*(1-k)+9,0,Math.PI*2);ctx.stroke();glowC(rx,ry,24+18*k,'201,168,255',.3*k);ctx.restore();continue}
     if(th.k==='orb'||th.k==='back'){
       const back=th.k==='back',h=back?{x:HX-110,y:HY-56}:voiceHand(th.src,1),tx=HX+(back?30:14),ty=HY; // a returning reflection lands on the real hit point (HX+30, as HIT elsewhere), not on the Watcher's centre
-      let x,y,r=17,a=1,p=0,dash=th.real?0:1;
+      let x,y,r=17,a=1,p=0,dash=th.real?0:1,trail=null;
       if(gt<th.tl){const k=(gt-th.t0)/(th.tl-th.t0);if(back){const e=eout(k);x=lerp(tx,h.x,e);y=lerp(ty,h.y,e)-Math.sin(Math.PI*k)*30;dash=1-k}else{x=h.x;y=h.y;r=5+12*k}}
       else{p=(gt-th.tl)/(th.ti-th.tl);
         if(th.done){if(th.res==='hit'||th.res==='pass'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/(th.res==='fooled'?VOICE_FX.ring.fade:.45))}}
         if(th.vsi!=null){   // mirror dance: the orb goes into a mirror of the hall and comes out of it
           const m=shardPos(th.vsi),q=SP.dance.split,pp=Math.min(p,1.15);
           if(pp<q){x=lerp(h.x,m.x,pp/q);y=lerp(h.y,m.y,pp/q)}else{x=lerp(m.x,tx,(pp-q)/(1-q));y=lerp(m.y,ty,(pp-q)/(1-q))}
-          if(Math.abs(pp-q)<.15)glow(m.x,m.y,46,'rgba(200,170,255,.9)',.6*(1-Math.abs(pp-q)/.15));
+          if(Math.abs(pp-q)<.15)glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));
           if(pp>=q&&!th.pv){th.pv=1;burst(m.x,m.y,10,'#ece4ff',4,.4);MUSIC.fx('glints')}}
-        else{x=lerp(h.x,tx,p);y=lerp(h.y,ty,p)-Math.sin(Math.PI*Math.min(p,1))*(th.k==='back'?20:46)}}
+        else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:46);x=lerp(h.x,tx,p);y=lerp(h.y,ty,p)-arc(p);
+          if(th.real&&p<1)trail=[1,2,3].map(j=>{const q=Math.max(0,p-j*.04);return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
+      if(th.done&&th.res!=='hit'&&th.res!=='pass'&&!th.bd){th.bd=1;burst(x,y,8,th.real?'#f1e9ff':'#d8caff',4,.35)}   // dodged / dissolved: a few sparks
       if(a<=0)continue;
       ctx.save();ctx.globalAlpha=a;
       if(th.real&&gt>=th.tl){const sh=clamp(1-(GY-y)/400,.25,1);ell(x,GY+3,r*1.6*sh,5*sh,`rgba(0,0,0,${.5*sh})`)}
       // every orb is full; an illusory one (clones' included) has a dotted outline, a real one casts its shadow (above)
       // an illusory orb is a hollow ring (no bright centre) with a paler halo; a real one is solid
       {const OT=SP.orb.type[th.ty||'normal'];   // charge at the face: halo and crackling sparks of the type (flight: the usual violet)
-        LB.drawOrb(ctx,x,y,r,{real:th.real,ch:gt<th.tl,halo:OT.halo,col:OT.col,spark:OT.spark,t:gt,dash:dash})}   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
+        if(trail)trail.forEach((q,j)=>glowC(q.x,q.y,r*(1.5-.28*j),'176,124,255',.4-.1*j));
+        if(dash<.999){ctx.save();ctx.globalAlpha*=1-dash;LB.drawOrb(ctx,x,y,r,{real:th.real,ch:gt<th.tl,halo:OT.halo,col:OT.col,spark:OT.spark,t:gt,dash:0});ctx.restore()}   // drawn in shared/js/20-watcher.js
+        if(dash>.001)ghostOrb(x,y,r,dash)}   // illusion (clones' included), or a returning reflection still hollow   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
       ctx.restore();
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone
         (S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
         if(!th.bk0){th.bk0=1;if(!th.fi){const m=shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
       const o=th.from!=null?{x:voicePos(th.from).x,y:voicePos(th.from).y-90,s:24}:th.fly?{...fragPos(th,Math.min(gt,th.t0+th.fd)),s:SP.mirror.size}:shardPos(th.si),tx=HX+16,ty=HY-10;let x,y,a=1,ang;
-      if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);glow(x,y,30*SP.mirror.draw,'rgba(220,200,255,.9)',.8*k)}
+      if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);glowC(x,y,30*SP.mirror.draw,'220,200,255',.8*k)}
       else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);if(!th.sf){th.sf=1;burst(tx+30,ty-20,10,'#f2ecff',5,.4)}}}
         p=Math.min(p,1);x=lerp(o.x,tx,ein(p));y=lerp(o.y,ty,ein(p));ang=Math.atan2(ty-o.y,tx-o.x)}
       if(a<=0)continue;
-      ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw;
-      const gr=ctx.createLinearGradient(0,-s,0,s);gr.addColorStop(0,'rgba(245,240,255,.95)');gr.addColorStop(1,'rgba(150,120,210,.7)');ctx.fillStyle=gr;
-      ctx.beginPath();ctx.moveTo(0,-s*1.2);ctx.lineTo(s*.45,s*.4);ctx.lineTo(0,s*.9);ctx.lineTo(-s*.45,s*.4);ctx.closePath();ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+      ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
+      if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
+      ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
     }else if(th.k==='cwave'){
       drawEchoFinish(th)
     }else if(th.k==='wail'&&gt<th.tl){
@@ -482,17 +514,15 @@ function drawOrbs(){
       // the wave runs from its source to the body: at ti (p=1) its leading edge touches the Watcher (reach px from HX, as the returning reflection)
       const Wl=SP.wail,sc=wailSrc(th),x0=sc.x0,xe=th.ill?HX-Wl.reach-Wl.edge:HX+Wl.reach+Wl.edge;
       if(gt-th.tl<.5){const q=(gt-th.tl)/.5;ctx.save();ctx.strokeStyle=`rgba(200,160,255,${.6*(1-q)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x0,GY+4,8+30*q,2+6*q,0,0,Math.PI*2);ctx.stroke();ctx.restore()}   // the ripple of the fall
-      const x=lerp(x0,xe,Math.min(p,1.25));ctx.save();ctx.globalAlpha=a;
-      if(th.ill){ctx.translate(x,0);ctx.scale(-1,1)}else ctx.translate(x,0);   // the Illusion's wave goes the other way
-      for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(200,160,255,${.75-i*.17})`;ctx.lineWidth=5-i;ctx.beginPath();ctx.ellipse(i*16,GY-90,22+i*4,110,0,Math.PI*.55,Math.PI*1.45);ctx.stroke()}
-      ctx.restore();
+      const x=lerp(x0,xe,Math.min(p,1.25)),hw=lerp(40,112,eout(clamp((gt-th.tl)/.5,0,1)));
+      tearWave(x,hw,th.ill,a,gt);   // violet water with a white crest, tears carried then thrown (the Illusion's wave goes the other way)
     }
   }
   if(S.dodgeFlash!=null){const q=(gt-S.dodgeFlash)/VOICE_FX.flash.t;   // flash on the Watcher at every successful dodge
     if(q>=0&&q<1){ctx.save();ctx.globalCompositeOperation='lighter';glow(HX+10,HY-10,VOICE_FX.flash.r,'rgba(190,255,245,.95)',.75*(1-q));ctx.restore()}}
 }
 /* a small hooded echo (the finish of the Echoes rage), s = scale */
-function echoWisp(x,y,a,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha*=a;glow(0,0,34,'rgba(190,150,255,.9)',.45);
+function echoWisp(x,y,a,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha*=a;glowC(0,0,34,'190,150,255',.45);
   ctx.fillStyle='rgba(18,12,30,.92)';ctx.beginPath();ctx.moveTo(-11,13);ctx.quadraticCurveTo(-14,-14,0,-26);ctx.quadraticCurveTo(14,-14,11,13);ctx.quadraticCurveTo(0,19,-11,13);ctx.fill();
   ctx.strokeStyle='rgba(200,160,255,.55)';ctx.lineWidth=1.3;ctx.stroke();ell(0,-6,5,6.5,'#8a80a8');ctx.restore()}
 /* the finish of the Echoes rage (th = cwave): the echoes take place on a circle round the Watcher, converge in a single wave; a dodge dissolves it (flash + wave) */
@@ -502,7 +532,8 @@ function drawEchoFinish(th){
     if(th.res!=='ok')return;
     const q=(gt-th.okT)/Z.dis;if(q>=1)return;
     if(!th.sf){th.sf=1;burst(cx,cy,16,'#ece4ff',6,.5);MUSIC.fx('glints')}
-    ctx.save();ctx.globalCompositeOperation='lighter';glow(cx,cy,110,'rgba(230,220,255,.95)',.8*(1-q));
+    ctx.save();ctx.globalCompositeOperation='lighter';glowC(cx,cy,110,'230,220,255',.8*(1-q));glowC(cx,cy,70+90*q,'255,226,150',.5*(1-q));
+    {const g=clamp((q-.15)/.85,0,1);if(g>0){ctx.strokeStyle=`rgba(255,226,150,${.8*(1-g)})`;ctx.lineWidth=4*(1-g)+1;ctx.beginPath();ctx.ellipse(cx,cy,24+240*eout(g),(24+240*eout(g))*.55,0,0,Math.PI*2);ctx.stroke()}}
     ctx.strokeStyle=`rgba(236,228,255,${.85*(1-q)})`;ctx.lineWidth=5*(1-q)+1;ctx.beginPath();ctx.ellipse(cx,cy,30+280*eout(q),(30+280*eout(q))*.55,0,0,Math.PI*2);ctx.stroke();ctx.restore();return}
   const form=clamp((gt-th.t0)/(th.tl-th.t0),0,1),conv=clamp((gt-th.tl)/(th.ti-th.tl),0,1);
   if(form>=1&&!th.sf0){th.sf0=1;MUSIC.fx('echoArrive')}
@@ -512,7 +543,7 @@ function drawEchoFinish(th){
     for(let i=0;i<Z.n;i++){const a=(i+C.off)*Math.PI*2/Z.n+C.d*rt*.5*(1+conv*2),ex=cx+Math.cos(a)*R,ey=cy+Math.sin(a)*R*.55,o=voicePos(1+i%2);
       const x=lerp(o.x,ex,eout(form)),y=lerp(o.y-60,ey,eout(form));echoWisp(x,y,.35+.55*form,.55+.25*Math.sin(a)*.3)}
     if(form>=1){ctx.strokeStyle=`rgba(220,200,255,${.2+.5*conv})`;ctx.lineWidth=2+3*conv;ctx.beginPath();ctx.ellipse(cx,cy,R,R*.55,0,0,Math.PI*2);ctx.stroke()}}
-  if(conv>0)glow(cx,cy,40+70*conv,'rgba(220,200,255,.9)',.5*conv);
+  if(conv>0)glowC(cx,cy,40+70*conv,'220,200,255',.5*conv);
   ctx.restore()}
 /* ---- Phase II · the Rust Elder ---- */
 function P1(stage,f,b,final,rage){
