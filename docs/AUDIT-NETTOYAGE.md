@@ -179,7 +179,7 @@ La décision `docs/decisions/2026-11-05-chapitres-sans-commencer.md` signale ell
 | `build/build_chapter.py`, `build_site.py`, `build_test.py`, `assemble.py`, `fonts.css` | Chaîne de build, appelée par `tests.yml` et `android.yml` | `tests.yml:90-103`, `android.yml:31-33` | fort | Ne pas toucher |
 | `.github/workflows/tests.yml`, `android.yml` | Référencent `build/`, `site/` entier, `apk/`, `tests/package-lock.json` | lecture des workflows | fort | Ne pas toucher |
 | `apk/assets/*.png`, `apk/capacitor.config.json`, `apk/package.json` | Lus par `android.yml` | `android.yml` | fort | Ne pas toucher |
-| `tests/launch.js`, `ch2-lib.js`, `ch2-bot.js`, `ch1-bot.js`, `lockscroll.js` | Modules requis par d'autres tests (`require('./…')`) ; `ch1-bot.js` par `input.js`, `ch2-bot.js` par `ch2-input.js`, `ch2-trial.js`, `ch2-retouches3.js`, `announce.js` | `grep require` | fort | Ne pas déplacer |
+| `tests/launch.js`, `ch2-lib.js`, `ch2-bot.js`, `ch1-bot.js`, `lockscroll.js` | Modules requis par d'autres tests (`require('./…')`) ; `ch1-bot.js` par `input.js`, `ch2-bot.js` par `ch2-input.js`, `trial.js`, `ch2-retouches3.js`, `announce.js` | `grep require` | fort | Ne pas déplacer |
 | Tests listés dans `tests.yml` (`smoke`, `fonts-offline`, `keys`, `audio`, `trial`, `input`, `inputs`, `help`, `announce`, `cine`, `menu-layout`, `menu-title`, `ch2-*`, `hub`, `hub-site`) | Lancés par la CI | `tests.yml:121-218` | fort | Ne pas toucher sans règle de périmètre |
 | `shared/css/gate.css` | Contient encore les règles du `#gate` du hub et le voile de premier rendu | `site/src/page/style.css:2,110` | fort | Garder tout sauf le bloc `btnbig` (§ 3) |
 | `archives/` | Déjà en `paths-ignore` | `tests.yml:20` | faible | Destination de tous les déplacements |

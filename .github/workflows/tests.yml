@@ -175,7 +175,7 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node keys.js
           t node audio.js
-          t node trial.js
+          t node trial.js menu
           t node input.js
           t node inputs.js
           t node help.js
@@ -232,7 +232,7 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch2-texts.js
           t node ch2-smoke.js
-          t node ch2-trial.js
+          t node trial.js ch2
       - name: Cles (keys.js, une seule fois, périmètre ch2 sans shared)
         if: ${{ !contains(needs.changes.outputs.scopes, 'shared') }}
         working-directory: tests
