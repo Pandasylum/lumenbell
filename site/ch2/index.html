@@ -2011,10 +2011,10 @@ function bg2(){
   for(const b of MIR_MIST)if(b.y<400)mirMist(b);
   for(let i=0;i<9;i++){const x=60+i*103,k=(rt*.5+i*.37)%1;ell(x,k*GY,1.4,3,`rgba(170,235,230,${.35*(1-k)})`)}
   roomTick();   // the hall closes in (36-boss-hollow-voice.js): the mirrors count the rages
-  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const ra=roomShard(si);if(ra<=0)continue;ctx.save();ctx.globalAlpha*=ra;ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);
+  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const dk=false,ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;ctx.save();ctx.globalAlpha*=ra;ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);
     g=s.g||(s.g=ctx.createLinearGradient(-s.s,-s.s,s.s,s.s),s.g.addColorStop(0,'rgba(225,248,245,.30)'),s.g.addColorStop(.5,'rgba(100,170,170,.08)'),s.g.addColorStop(1,'rgba(225,248,245,.22)'),s.g);
-    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-s.s);ctx.lineTo(s.s*.6,0);ctx.lineTo(s.s*.1,s.s*.8);ctx.lineTo(-s.s*.5,s.s*.1);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='rgba(235,252,250,.35)';ctx.lineWidth=1;ctx.stroke();roomCrack(si,s.s);ctx.restore()}
+    ctx.fillStyle=dk?'#05030a':g;ctx.beginPath();ctx.moveTo(0,-s.s);ctx.lineTo(s.s*.6,0);ctx.lineTo(s.s*.1,s.s*.8);ctx.lineTo(-s.s*.5,s.s*.1);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=dk?'rgba(120,100,160,.35)':'rgba(235,252,250,.35)';ctx.lineWidth=1;ctx.stroke();roomCrack(si,s.s);ctx.restore()}
   bgLayer('2c',GY-4,H,mirFloor);
   for(const b of MIR_MIST)if(b.y>=400)mirMist(b);
   drawHatch(S.hatchK||0);
@@ -2273,10 +2273,12 @@ function mirrorLight(){if(S.phase!==2)return 0;const G=MIRROR_GLOW;
   if(S.mode==='play'||S.mode==='ko'||S.mode==='dead')return G.base+(G.max-G.base)*(1-S.bossHp/S.bossMax);return G.base}
 function voiceAnim(){
   let cast=0;for(const th of S.threats){if(th.k==='orb'&&gt>=th.t0&&gt<=th.tl+.15&&th.src===0)cast=Math.max(cast,1);if(th.k==='wail'&&!th.ill&&!th.pe&&!th.rp&&gt>=th.t0&&gt<=th.tl+.2)cast=Math.max(cast,1.4)}
-  let echo=0;for(const th of S.threats){if(th.k==='orb'&&th.src>0&&th.src<3&&gt>=th.t0-.3&&gt<=th.ti+.2)echo=1;if(th.k==='shard'&&th.from!=null&&gt<th.t0+.05)echo=1}
+  let echo=0;for(const th of S.threats){if(th.k==='orb'&&th.src>0&&th.src<3&&gt>=th.t0-.5&&gt<=th.ti+.2)echo=1;if(th.k==='shard'&&th.from!=null&&gt<th.t0+.05)echo=1}
   return{cast,echo};
 }
-const VPOS=[{x:735,y:248},{x:575,y:180},{x:860,y:160},{x:470,y:292},{x:850,y:225},{x:640,y:215}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
+const VPOS=[{x:735,y:248},{x:521,y:238},{x:931,y:222},{x:470,y:292},{x:850,y:225},{x:628,y:250}];   // the Voice, the two reflections of the rages, the permanent echo (Hard), the responding clone (right of the Voice, hand on the other side), the clone of the final assault
+const VK=[1,.62,.56,1,1,1];
+const behindClone=(x,y)=>Math.hypot(x-VPOS[5].x,y-(VPOS[5].y-90))<150;
 function voicePos(i){const v=VPOS[i];return{x:v.x,y:v.y+Math.sin(rt*1.6+i*2)*8}}
 const roomState=()=>S.room||(S.room={k:{},n:0,t:0,d:0});
 function pTier(){const R=roomState(),n=S.finalDone||(S.rageN||0)>=2?2:(S.rageN||0)>=1?1:0;return R.t=Math.max(R.t,n)}
@@ -2285,7 +2287,7 @@ function roomPick(){const c=SHARDS.map((m,i)=>i).filter(i=>!roomOff(i)&&!(S.shar
 function roomTick(){
   if(S.phase!==2)return;const R=roomState(),t=pTier();
   while(R.n<t){R.n++;const si=roomPick();if(si<0)continue;R.k[si]={t:gt,crack:R.n===1?SP.room.crack:0,fade:SP.room.fade};MUSIC.fx(R.n===1?'crackGlass':'glints')}}
-function roomBreak(){const R=roomState();if(R.d)return;R.d=1;const si=roomPick();if(si<0)return;R.k[si]={t:gt,crack:0,fade:SP.room.breakFade};
+function roomBreak(){const R=roomState();if(R.d)return;R.d=1;const si=roomPick();if(si<0)return;R.k[si]={t:gt,crack:0,fade:SP.room.breakFade};   // a broken mirror is gone for good (Kevin: no black mirror left in the hall)
   const m=shardPos(si);burst(m.x,m.y,18,'#ece4ff',6,.9,.2);MUSIC.fx('crackGlass')}
 function roomShard(si){const k=S.room&&S.room.k[si];if(!k)return 1;const e=gt-k.t;if(e<k.crack)return 1;const u=(e-k.crack)/k.fade;return u>=1?0:(1-u)*(.55+.45*Math.sin(rt*40))}
 function roomCrack(si,s){const k=S.room&&S.room.k[si];if(!k||!k.crack)return;
@@ -2307,7 +2309,10 @@ function voiceStretch(){
   ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(200,170,255,.16)';ctx.lineWidth=1;ctx.beginPath();
   for(let m=0;m<=N;m++){const u=m/N,x=lerp(x1,x2,u),y=yT+lerp(30,2,u*u)*(1+.2*Math.sin(rt*2.2+u*11));m?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.restore()}
-function voiceHand(i,cast){const p=voicePos(i);if(i===4)return{x:p.x+84,y:p.y-62};return cast?{x:p.x-84,y:p.y-62}:{x:p.x-46,y:p.y+30}}
+function voiceHand(i,cast,th){const p=voicePos(i);if(i===4)return{x:p.x+84,y:p.y-62};
+  if(i===1||i===2)return{x:p.x,y:p.y-96*VK[i]};
+  if(i===0&&th&&th.k==='orb'&&VA.par(th))return{x:p.x,y:p.y-96};
+  return cast?{x:p.x-84,y:p.y-62}:{x:p.x-46,y:p.y+30}}
 const VOICE_ART={s:.95,oy:-6,n:{main:18,ghost:8},box:[-260,-260,540,520]};
 const VA=(()=>{
 const TAU=Math.PI*2,rn=s=>()=>(s=(s*16807)%2147483647)/2147483647,P2=d=>new Path2D(d);
@@ -2385,21 +2390,30 @@ const lancer=(t,h,a)=>cle(t,[[h-.45,0],[h-.15,-a*.9],[h+.05,a],[h+.2,a*.8],[h+.5
 const G={
  plainte:{bg:[[0,0],[.5,1],[1,1.1],[1.25,-.7],[2.2,-.55],[3,0]],bd:[[0,0],[.5,-2.2],[1,-2.35],[1.25,-.9],[2.2,-.7],[3,0]],serre:[[0,0],[.5,-.7],[1,-.9],[1.25,1.4],[2.4,.6],[3,0]],tete:[[0,0],[.5,.4],[1,.5],[1.25,-.5],[2.2,-.35],[3,0]],buste:[[0,0],[1,.17],[1.25,-.18],[2.2,-.1],[3,0]],y:[[0,0],[1,14],[1.3,-12],[2.2,-6],[3,0]],vent:[[0,0],[1,.2],[1.25,1.4],[2.4,.6],[3.2,0]],choc:[[0,0],[1.1,0],[1.3,1],[2.1,.6],[2.8,0]]},
  touchee:{bg:[[.45,0],[.6,1.2],[1.1,.8],[2,0]],bd:[[.45,0],[.6,-1.7],[1.1,-1],[2,0]],serre:[[.45,0],[.6,1.5],[1.8,0]],tete:[[.45,0],[.6,-.6],[.9,.35],[1.8,0]],buste:[[.45,0],[.6,-.24],[.95,.12],[1.8,0]],x:[[.45,0],[.6,34],[1.8,0]],y:[[.45,0],[.65,-12],[1,12],[1.9,0]],vent:[[.45,0],[.6,2],[2,0]],choc:[[.45,0],[.55,1],[1.4,0]]}};
+G.danse={bg:[[0,0],[.45,.9],[.8,-.6],[1.25,.9],[1.95,-.7],[2.4,.4],[2.75,-.8],[2.95,1.2],[3.45,-.8],[3.7,1.2],[4.8,0]],bd:[[0,0],[.45,-.3],[.8,-1.9],[1.25,-.3],[1.95,-1.9],[2.4,-.8],[2.75,.5],[2.95,-1.8],[3.45,.5],[3.7,-1.8],[4.8,0]],
+ serre:[[0,0],[.4,1],[2.75,-1],[2.95,1.4],[3.45,-1],[3.7,1.4],[4.8,0]],buste:[[0,0],[.45,.1],[.8,-.1],[1.25,.1],[1.95,-.12],[2.95,.1],[3.7,.12],[4.8,0]],x:[[0,0],[.6,-18],[1.2,18],[1.9,-12],[2.6,0]],vent:[[0,0],[.5,1],[3.7,1],[4.6,0]]};
+G.plainte2={bg:[[0,0],[.4,1],[1,1.1],[1.18,-.7],[2.3,-.4],[3,.6],[3.35,-.6],[4.2,0]],bd:[[0,0],[.4,-2.2],[1,-2.35],[1.18,-.9],[2.3,-.6],[3,-1],[3.35,-.8],[4.2,0]],serre:[[0,0],[.4,-.8],[1,-.9],[1.18,1.4],[3.9,.6],[4.4,0]],tete:[[0,0],[.4,.4],[1,.5],[1.18,-.5],[2.4,-.2],[3.4,-.4],[4.3,0]],
+ buste:[[0,0],[1,.17],[1.18,-.18],[2.4,-.05],[3.4,-.14],[4.3,0]],y:[[0,0],[1,14],[1.2,-12],[2.4,-4],[3.4,-10],[4.3,0]],vent:[[0,0],[1,.2],[1.18,1.4],[3.9,.7],[4.6,0]],choc:[[.9,0],[1.15,1],[2,.5],[2.7,0]]};
 const REL_P=1.05;   // instant of the burst inside the G.pluie keys
 G.pluie={bg:[[0,0],[.55,1.4],[.95,1.55],[1.1,1.05],[2.4,1.15],[3,.2],[3.5,0]],bd:[[0,0],[.55,-.35],[2.4,-.3],[3.2,0]],serre:[[0,0],[.5,1.3],[.9,-1],[1.05,1.5],[2.4,.8],[3.2,0]],tete:[[0,0],[.6,-.3],[2.2,-.1],[2.6,.2],[3.3,0]],buste:[[0,0],[.9,-.14],[1.1,.06],[3.2,0]],vent:[[0,0],[.9,.3],[1.05,1.2],[3,0]],choc:[[.8,0],[1,1],[1.7,0]]};
 const REL=1.25;   // instant of the release inside the G.plainte keys: aligned on the end of the wail's charge (th.tl)
 const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:th.k==='orb'&&th.src===i;
 function pose(i,cast,ko,ill){
-  const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;
+  const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
+ 
   for(const th of S.threats){if(!mine(th,i,ill))continue;
-    if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
+    if(th.k==='orb'&&th.vsi!=null&&th.d0!=null){const u=gt-th.d0;if(!quiet&&u>0&&u<4.8){found=true;for(const k in G.danse){const v=cle(u,G.danse[k]);if(k==='x')P.x=v;else add(k,v)}}continue}   // mirror dance: its own gesture
+    if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=parity(th);
       if(par)add('bd',-lancer(gt,th.tl,1.1));else add('bg',lancer(gt,th.tl,.55));   // the two arms throw in turn (maquette)
       add('buste',lancer(gt,th.tl,par?-.09:.1));
       add('serre',cle(gt,[[th.t0-.4,0],[th.t0,1],[th.tl+.4,1],[th.tl+.9,0]]));add('vent',cle(gt,[[th.t0-.4,0],[th.t0,.6],[th.tl+.4,.6],[th.tl+.9,0]]))}
     else if(th.k==='shard'){const u=gt-th.t0+REL_P;if(u<=0||u>=3.5)continue;found=true;for(const k in G.pluie){const v=cle(u,G.pluie[k]);if(k==='y')P.y=v;else add(k,v)}}   // rain: arm up, claws closing, fist opening on the burst of the mirror
-    else{const u=gt-th.tl+REL;if(u<=0||u>=3.2)continue;found=true;for(const k in G.plainte){const v=cle(u,G.plainte[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
+    else{let u=gt-th.tl+REL,K=G.plainte,lim=3.2;
+      if(i===0&&!ill){K=G.plainte2;lim=4.7;   // the Illusion answers: the instants of the maquette (2nd release at 2.8) are laid on the real ones, no jump
+        const il=S.threats.find(o=>o.k==='wail'&&o.ill&&o.t0>th.t0&&o.t0-th.t0<3);if(il){const D=il.tl-th.tl;if(D>.2){const g=gt-th.tl;u=g<D?REL+g/D*(2.8-REL):2.8+(g-D)}}}
+      if(u<=0||u>=lim)continue;found=true;for(const k in K){const v=cle(u,K[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
   if(i<3&&!ill){const e=S.echoA||0;if(e>0){add('bg',.5*e);add('bd',-1.3*e);add('serre',1.2*e);add('tete',-.2*e);add('vent',.9*e);P.choc=Math.max(P.choc,.3*e)}}   // rage: arms opened in a cross, still
-  if(i===0&&S.vdA>0){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance
+  if(i===0&&S.vdA>0&&!found&&!quiet){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance
   if(i===0&&!ill){const u=gt-S.bossFlash+.45;if(S.bossFlash!=null&&u>=.45&&u<2){for(const k in G.touchee){const v=cle(u,G.touchee[k]);if(k==='x')P.x=v*.6;else if(k==='y')P.y=v;else P[k]=v}P.mains=false}}   // hit: thrown open, then back
   if(cast&&!found){add('bg',.55*Math.min(cast,1));add('serre',1);add('vent',.5)}
   if(ko>0){add('vent',.6+ko*1.4);add('tete',ko*.4);add('bg',ko*.8);add('bd',-ko*1.2)}
@@ -2413,7 +2427,8 @@ function body(x,y,alpha,i,cast,ko,ill){
   sx.setTransform(k,0,0,k,-b[0]*k,-b[1]*k);place(sx,0,0);
   draw(sx,T,P,alpha<.999?A.n.ghost:A.n.main,F);sx.setTransform(1,0,0,1,0,0);
   ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore()}
-return{body,pose}})();
+const parity=th=>th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
+return{body,pose,par:parity}})();
 function drawBoss2(){
   const A=voiceAnim();
   let ko=S.mode==='ko'&&S.phase===2?clamp((gt-S.koT)/2,0,1):0;
@@ -2429,7 +2444,8 @@ function drawBoss2(){
   {const rp=S.threats.find(t=>t.rp&&gt>=t.t0-.5&&gt<=(t.k==='wail'?t.tl:t.ti)+.25);if(rp)S.rpFlip=rp.k==='orb'?1:0;
     S.rpA=rp?Math.min(1,(S.rpA||0)+.07):Math.max(0,(S.rpA||0)-.06);
     if(S.rpA>0){const p=voicePos(4),cs=S.threats.some(t=>t.rp&&gt>=t.t0&&gt<=t.tl+.15)?1:0;ctx.save();if(S.rpFlip){ctx.translate(2*p.x,0);ctx.scale(-1,1)}drawVoice(4,S.rpA*.5,cs,0);ctx.restore()}}
-  {const on=S.mode==='play'&&S.finalDone&&!!SP.rageEcho[vdk()];S.reA=on?Math.min(1,(S.reA||0)+.04):Math.max(0,(S.reA||0)-.05);
+  {const on=S.mode==='play'&&S.finalDone&&!!SP.rageEcho[vdk()],show=on&&S.threats.some(t=>t.re&&gt>=t.t0-.5&&gt<=t.ti+.2);   // the clone only shows 0.5 s before each of its shots, until its orb lands
+    S.reA=show?Math.min(1,(S.reA||0)+.08):Math.max(0,(S.reA||0)-.06);
     S.vdA=on?Math.min(1,(S.vdA||0)+.04):Math.max(0,(S.vdA||0)-.05);
     if(S.reA>0)drawVoice(5,S.reA*.5,S.threats.some(t=>t.re&&gt>=t.t0&&gt<=t.tl+.15)?1:0,0)}
   const iw=S.threats.find(t=>t.k==='wail'&&t.ill&&gt>=t.t0&&gt<=t.ti+.7);
@@ -2443,7 +2459,8 @@ function drawBoss2(){
 }
 function drawVoice(i,alpha,cast,ko,pos){
   if(alpha<=0)return;
-  const p=pos||voicePos(i),x=p.x,y=p.y-ko*60;
+  const p=pos||voicePos(i),x=p.x,y=p.y-ko*60,vk=VK[i]||1;
+  ctx.save();if(vk!==1){ctx.translate(x,y);ctx.scale(vk,vk);ctx.translate(-x,-y)}
   ctx.save();ctx.globalAlpha*=alpha;
   for(let k=0;k<7;k++){const a=rt*.7+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26,front=Math.sin(a)>0;if(front)continue;shard(ox,oy,9+k%3*3,a)}
   ctx.restore();
@@ -2451,7 +2468,7 @@ function drawVoice(i,alpha,cast,ko,pos){
   ctx.save();ctx.globalAlpha*=alpha;
   if(cast)glow(x-84,y-62,36,'rgba(190,150,255,.95)',.9);
   for(let k=0;k<7;k++){const a=rt*.7+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26;if(Math.sin(a)>0)shard(ox,oy,9+k%3*3,a)}
-  ctx.restore();
+  ctx.restore();ctx.restore();
 }
 function lanternPos(t,fx,fy){const C=CINE_P1,d=t-C.drop;
   if(d<C.fall){const k=d/C.fall;return{x:fx-20*k,y:lerp(fy,GY,k*k),a:k*2.4,splash:false}}
@@ -3595,7 +3612,7 @@ const SP={
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
   storm:{n:5,gap:.34,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
   echo:{break1:.2,tl:.42,ti:.95},
-  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:248}},
+  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
   mirror:{fly:1.275,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
   dance:{split:.45,settle:.6},
   orb:{charge:.45,
@@ -3616,7 +3633,9 @@ const SP={
 const ECHO_REPLY=SP.reply;
 function mirrorPick(n,x0,x1){
   x0=x0==null?HX+160:x0;x1=x1==null?880:x1;
-  let c=SHARDS.map((m,i)=>i).filter(i=>SHARDS[i].x>x0&&SHARDS[i].x<x1&&SHARDS[i].y<330&&!(S.shardGone&&S.shardGone[i]>gt)&&!roomOff(i));
+  const clear=i=>!behindClone(SHARDS[i].x,SHARDS[i].y);
+  let c=SHARDS.map((m,i)=>i).filter(i=>clear(i)&&SHARDS[i].x>x0&&SHARDS[i].x<x1&&SHARDS[i].y<330&&!(S.shardGone&&S.shardGone[i]>gt)&&!roomOff(i));
+  if(c.length<n)c=SHARDS.map((m,i)=>i).filter(i=>clear(i)&&!roomOff(i));
   if(c.length<n)c=SHARDS.map((m,i)=>i).filter(i=>!roomOff(i));
   return c.sort(()=>Math.random()-.5).slice(0,n)}
 function spawn(){
@@ -3657,7 +3676,7 @@ function P2(stage,f,b,final,rage){
     for(let k=0;k<n;k++){if(k)s+=gaps();sl.push(s)}
     for(let k=0;k<n;k++){const a=sl[ord[k]];T.push({k:'shard',fly:1,dn:dn?1:0,si,fi:k,fn:n,fd,way:scatter(),tw:.42*f,t0:t,tl:a+.42*f,ti:a+.95*f})}
     return s};
-  const rain=cast('rain',()=>{const G=RAIN[S.d.m<1?'hard':'normal'];const s=shatter(mirrorPick(1)[0],VX.rain[K],()=>G[0]+Math.random()*(G[1]-G[0]));t=s+1.3*f});
+  const rain=cast('rain',()=>{const G=RAIN[S.d.m<1?'hard':'normal'],n0=T.length;const s=shatter(mirrorPick(1)[0],VX.rain[K],()=>G[0]+Math.random()*(G[1]-G[0]));T.slice(n0).forEach(x=>x.fa=1);t=s+1.3*f});   // maquette: the fragments come out of the mirror-face of the Voice (fa), not out of a mirror of the hall
   const dance=cast('dance',()=>{const D=VX.dance,nm=D.mirrors[K],ms=mirrorPick(nm),n=D.n[K],ill=Math.min(D.ill[K],n-1),fake=new Set();
     while(fake.size<ill)fake.add(1+Math.floor(Math.random()*(n-1)));
     const ord=[...Array(n).keys()].sort(()=>Math.random()-.5);
@@ -3676,6 +3695,7 @@ function P2(stage,f,b,final,rage){
   if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
+  {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
   T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
@@ -3718,7 +3738,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
     else if(c.kind==='wail')mk=sh=>{const t0=endTl+dl+sh;return{k:'wail',rp:1,t0,tl:t0+R.wail.tl*f,ti:t0+(R.wail.tl+R.wail.run)*f,real:true}};
     else if(c.kind==='rain'){const sh0=c.ths.find(x=>x.k==='shard'&&x.fly);if(!sh0)continue;const Z=R.rain,lastTi=Math.max(...c.ths.filter(x=>x.k==='shard').map(x=>x.ti));
-      mk=sh=>{const ti=lastTi+dl+sh,tl=ti-Z.dart*f,a=tl-Z.tw*f,fd=Z.fly*f;return{k:'shard',fly:1,dn:0,rp:1,bk0:1,si:sh0.si,fi:0,fn:1,fd,way:scatterWay(),tw:Z.tw*f,t0:a-fd,tl,ti}}}
+      mk=sh=>{const ti=lastTi+dl+sh,tl=ti-Z.dart*f,a=tl-Z.tw*f,fd=Z.fly*f;return{k:'shard',fly:1,dn:0,rp:1,bk0:1,fa:1,si:sh0.si,fi:0,fn:1,fd,way:scatterWay(),tw:Z.tw*f,t0:a-fd,tl,ti}}}
     else continue;
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
@@ -3730,14 +3750,15 @@ function fooled(th){th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool
   {const g=VX.gap[vdk()],w=voiceWin();for(let i=0;i<200&&S.threats.some(o=>o!==nt&&!o.done&&!o.hold&&o.ti!=null&&Math.abs(o.ti-nt.ti)<(o.real===false?w:g));i++)nt.ti+=.05}
   noteImpact(nt.ti);say(_('The reflection comes back.','Le reflet revient.'))}
 function fragPos(th,at){
-  const m=shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,e=eout(k),w=60*(1-k)*Math.min(1,k*6);
+  const m=th.fa?faceMirror():shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,e=eout(k),w=60*(1-k)*Math.min(1,k*6);
   if(th.way){   // rain: thrown from the mirror to random spots of the hall (a burst, slowing, then a new direction), then home
-    const Q=[m,...th.way,{x:hx,y:hy}],L=Q.length-1,u=Math.min(k*L,L-1e-6),i=Math.floor(u),q=eout(u-i),j=10*Math.min(1,k*6)*(1-k);
+    const Q=th.fa?[m,...th.way]:[m,...th.way,{x:hx,y:hy}],L=Q.length-1,u=Math.min(k*L,L-1e-6),i=Math.floor(u),q=eout(u-i),j=10*Math.min(1,k*6)*(1-k);
     return{x:lerp(Q[i].x,Q[i+1].x,q)+Math.sin(rt*9+th.fi*2.1)*j+(k>=1?Math.sin(rt*1.7+th.fi)*3:0),y:lerp(Q[i].y,Q[i+1].y,q)+Math.cos(rt*8+th.fi*1.3)*j*.8+(k>=1?Math.cos(rt*1.3+th.fi)*3:0)}}
   return{x:lerp(m.x,hx,e)+Math.sin(rt*6+th.fi*2.1)*w+(k>=1?Math.sin(rt*1.7+th.fi)*3:0),y:lerp(m.y,hy,e)+Math.cos(rt*5+th.fi*1.3)*w*.8+(k>=1?Math.cos(rt*1.3+th.fi)*3:0)}}
+function faceMirror(){const p=voicePos(0);return{x:p.x,y:p.y-96,s:24}}
 function shardPos(si){const s=SHARDS[si];return{x:s.x+Math.sin(rt*.4+s.o)*12,y:s.y+Math.cos(rt*.5+s.o)*8,s:s.s}}
 function wailSrc(th){const Z=SP.tear.fall;
-  if(th.ill){const I=SP.wail.ill;return{fx:I.x,fy:I.y+Math.sin(rt*1.6)*8-96,x0:I.x+Z.ill,a:.6}}
+  if(th.ill){const I=SP.wail.ill;return{fx:I.x,fy:I.y+Math.sin(rt*1.6)*8-96*VK[1],x0:I.x+Z.ill,a:.6}}
   const i=th.rp?4:th.pe?3:0,p=voicePos(i);return{fx:p.x,fy:p.y-96,x0:p.x+Z[th.rp?'rp':th.pe?'pe':'voice'],a:i?.6:1}}
 function drawTears(th){
   const c=wailSrc(th),T0=Math.max(th.t0,th.tl-.75),f=clamp((gt-T0)/.6,0,1)*(1-clamp((gt-th.tl-.35)/.4,0,1));if(f<=0)return;
@@ -3776,7 +3797,7 @@ function mirrorTells(){
   const lit={};
   for(const th of S.threats){if(th.k==='orb'&&th.vsi!=null){const e=lit[th.vsi]||(lit[th.vsi]={on:99,off:th.ti+.3});e.on=Math.min(e.on,th.t0-.6)}}
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
-    if(gt>=th.t0-.45&&gt<th.t0){const m=shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
+    if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
     ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function drawOrbs(){
@@ -3787,7 +3808,7 @@ function drawOrbs(){
       const k=(gt-th.t0)/(th.tl-th.t0),R=VOICE_FX.ring,rx=HX+30,ry=HY;ctx.save();ctx.strokeStyle=`rgba(244,236,255,${.25+.65*k})`;ctx.lineWidth=2+2*k;
       ctx.beginPath();ctx.arc(rx,ry,R.r0*(1-k)+9,0,Math.PI*2);ctx.stroke();glowC(rx,ry,24+18*k,'201,168,255',.3*k);ctx.restore();continue}
     if(th.k==='orb'||th.k==='back'){
-      const back=th.k==='back',h=back?{x:HX-110,y:HY-56}:voiceHand(th.src,1),tx=HX+(back?30:14),ty=HY; // a returning reflection lands on the real hit point (HX+30, as HIT elsewhere), not on the Watcher's centre
+      const back=th.k==='back',h=back?{x:HX-110,y:HY-56}:voiceHand(th.src,1,th),tx=HX+(back?30:14),ty=HY; // a returning reflection lands on the real hit point (HX+30, as HIT elsewhere), not on the Watcher's centre
       let x,y,r=17,a=1,p=0,dash=th.real?0:1,trail=null;
       if(gt<th.tl){const k=(gt-th.t0)/(th.tl-th.t0);if(back){const e=eout(k);x=lerp(tx,h.x,e);y=lerp(ty,h.y,e)-Math.sin(Math.PI*k)*30;dash=1-k}else{x=h.x;y=h.y;r=5+12*k}}
       else{p=(gt-th.tl)/(th.ti-th.tl);
@@ -3811,8 +3832,8 @@ function drawOrbs(){
       ctx.restore();
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone
-        (S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
-        if(!th.bk0){th.bk0=1;if(!th.fi){const m=shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
+        if(!th.fa)(S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
+        if(!th.bk0){th.bk0=1;if(!th.fi){const m=th.fa?faceMirror():shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
       const o=th.from!=null?{x:voicePos(th.from).x,y:voicePos(th.from).y-90,s:24}:th.fly?{...fragPos(th,Math.min(gt,th.t0+th.fd)),s:SP.mirror.size}:shardPos(th.si),tx=HX+16,ty=HY-10;let x,y,a=1,ang;
       if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);glowC(x,y,30*SP.mirror.draw,'220,200,255',.8*k)}
       else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);if(!th.sf){th.sf=1;burst(tx+30,ty-20,10,'#f2ecff',5,.4)}}}
