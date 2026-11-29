@@ -220,6 +220,16 @@ LB.ui=(()=>{
   return{$,mk,style};
 })();
 
+/* contour de focus : visible seulement au clavier (Tab ou flèche, classe kbd sur <html>) ; souris et doigt le masquent.
+   Règle unique, injectée au chargement de toutes les pages (hub, chapitres, menus) ; !important pour l'emporter sur les styles des pages.
+   Sans la classe kbd, le contour du navigateur est aussi retiré (les tours du hub). Les appels focus() restent. */
+(()=>{const R=document.documentElement,st=document.createElement('style');
+ st.textContent='html:not(.kbd) *:focus,html:not(.kbd) *:focus-visible{outline:none!important}\n';
+ document.head.appendChild(st);
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))R.classList.add('kbd')});
+ document.addEventListener('pointerdown',()=>R.classList.remove('kbd'),true);
+})();
+
 /* ---------- LB.card : carte de l'arène (#ov), déclarative ----------
    show({eye, title, stats, table, desc, how, go, onGo, onMenu, go2, onGo2, clear}) ; onMenu : ajoute « Menu » à droite du bouton principal
    (cartes de défaite et de fin, rendu commun) ; go2 : offre d'aide, sur une ligne dessous ; stats / desc / how vides : masqués ; table = lignes [libellé, valeur, record?].
