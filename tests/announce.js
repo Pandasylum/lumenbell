@@ -10,11 +10,12 @@
 //     et Difficile, FR et EN : aucun mot interdit, et chaque texte est valide d'apres docs/CH2-SPEC.md (intro, outro, titres,
 //     noms de boss, mot grave sur la cloche), le nom de la serie, une onomatopee (ONO), une ligne coupee en deux ou le titre
 //     « a suivre » de l'outro (LB.nextCard).
+// Drapeaux (CI : une seule etape par verification) : --shared = 1 et 2 (DOM, canvas du Chapitre I) ; --ch2 = 3 et 4 (statique et canvas du Chapitre II) ; sans drapeau : tout.
 // Sortie attendue : errs []
 const path=require('path'),fs=require('fs');const launch=require('./launch');const {banned,DIST,script,specTexts}=require('./ch2-lib');const {open,run}=require('./ch2-bot');
 const ROOT=path.resolve(__dirname,'..');
 const F={ch1:path.join(ROOT,'site/ch1/index.html'),ch2:path.join(ROOT,'site/ch2/index.html')};
-const errs=[];
+const errs=[],A=process.argv,SH=A.includes('--shared')||!A.includes('--ch2'),C2=A.includes('--ch2')||!A.includes('--shared');
 const TXT=()=>{const out=[],seen=new Set();
  for(const e of document.querySelectorAll('#gate,#menu,#pause,#ov,header,.bars,.controls')){if(e.hidden)continue;
   const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest('[hidden]')||p.closest('svg')||p.closest('#ward,.how'))continue;   // libelle du bouton d'action et mode d'emploi : des verbes, pas des annonces
@@ -22,7 +23,7 @@ const TXT=()=>{const out=[],seen=new Set();
  return out};
 (async()=>{const b=await launch();
  // 1. DOM
- for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
+ if(SH)for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
   const tag=ch+' '+lang,ctx=await b.newContext({viewport:{width:1100,height:760},locale:lang==='fr'?'fr-FR':'en-US'});
   await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem(k,'1')}},'lb-'+ch+'-intro');
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));
@@ -35,7 +36,7 @@ const TXT=()=>{const out=[],seen=new Set();
   for(const t of all){const x=banned(t);if(x)errs.push(tag+' : texte affiche '+JSON.stringify(t)+' ('+x+')')}
   console.log(tag,all.size,'textes lus');await ctx.close()}
  // 2. canvas du Chapitre I
- {const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});
+ if(SH){const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});
   await ctx.addInitScript(()=>{window.__drawn={};const P=CanvasRenderingContext2D.prototype;for(const f of ['fillText','strokeText']){const o=P[f];P[f]=function(t){window.__drawn[t]=(window.__drawn[t]||0)+1;return o.apply(this,arguments)}}});
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1 canvas: pageerror: '+e.message));
   await pg.goto('file://'+path.join(ROOT,'build/out/test.html'));await pg.waitForTimeout(300);
@@ -46,11 +47,11 @@ const TXT=()=>{const out=[],seen=new Set();
   for(const k in d){const x=banned(k);if(x)errs.push('ch1 canvas : '+JSON.stringify(k)+' ('+d[k]+' fois) : '+x)}
   console.log('ch1 canvas, textes dessines :',Object.keys(d).sort().map(k=>JSON.stringify(k)).join(', '));await ctx.close()}
  // 3. Chapitre II, statique
- {const code=script(fs.readFileSync(DIST,'utf8'));let n=0;
+ if(C2){const code=script(fs.readFileSync(DIST,'utf8'));let n=0;
   for(const m of code.matchAll(/(?<![\w$.])(pop|fillText|strokeText|caption|title|bossBar)\(([^;]*?)(?:\)|,)/g)){n++;const x=banned(m[2]);if(x)errs.push('ch2 statique '+m[1]+'('+m[2].slice(0,60)+') : '+x)}
   console.log('ch2 statique',n,'appels lus')}
  // 4. canvas du Chapitre II
- {const {pg,errs:perr}=await open(b),seen={};
+ if(C2){const {pg,errs:perr}=await open(b),seen={};
   for(const lang of ['fr','en'])for(const dk of ['normal','hard']){
    await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click()},lang);
    const R=[];
