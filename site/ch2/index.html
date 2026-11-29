@@ -1183,6 +1183,13 @@ LB.ui=(()=>{
   return{$,mk,style};
 })();
 
+(()=>{const R=document.documentElement,st=document.createElement('style');
+ st.textContent='html:not(.kbd) *:focus,html:not(.kbd) *:focus-visible{outline:none!important}\n';
+ document.head.appendChild(st);
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))R.classList.add('kbd')});
+ document.addEventListener('pointerdown',()=>R.classList.remove('kbd'),true);
+})();
+
 LB.card=(()=>{
   const el={};let onGo=null,onGo2=null,onMenu=null;
   function mount(stage,before){
