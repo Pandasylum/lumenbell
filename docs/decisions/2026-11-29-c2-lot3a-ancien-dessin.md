@@ -11,6 +11,11 @@ Référence : `da/maquette-a15-ancien.html` (`ancienCorps`, `brasProche`, `ancre
 - Articulé : bras proche à deux articulations (épaule, coude, poignet), bras lointain idem. Il ne respire plus (plus de gonflement du corps) : seuls bougent les articulations, la lampe, la cage de lanterne et la cape.
 - Ancre sur le dos, saisie à la main : le bras monte la chercher, la main se cale sur sa poignée, puis l'ancre est maniée avec les gestes existants (`anim1` : coup, balayage, chaîne, glas), dont aucune durée ni aucun angle n'a changé.
 
+## Repos mécanique (source : `da/maquette-c2-combats.html`, `boss2`, scène « Repos », `meca` et `claque`)
+
+Boucle de 4,8 s, sans mouvement continu du corps : chaque pièce tourne cran par cran (0,14 s) puis se verrouille avec un court tremblement. Tête : −0,05 rad à 0,5 s, +0,015 à 1,9 s, +0,05 à 3,1 s, 0 à 4,3 s. Bras du harpon : remonté en trois crans (0,035, 0,07, 0,105 rad à 1,2, 1,6, 2,0 s) puis lâché d'un coup à 2,9 s. Buste : −1,5, −3, −4,5 px avec le bras, puis +1,5 px à 2,9 s et retour à 0 à 3,5 s. Ancre du dos : un cran de tension (0,025 rad à 2,9 s). Cœur : un clignement (0,35) à chaque cran de la tête et du bras. Un peu de rouille tombe du joint (cou, épaule, coude) à chaque claquement. Seuls pendent librement la cage, la cape et les gouttes.
+Il prime sur le repos d'A15 (la copie « Ancien debout » du bloc Phare gonfle le corps de 2,2 px : non reprise). Il ne joue que quand l'Ancien attend (sans geste d'attaque), avec un fondu d'environ 0,15 s ; pendant les attaques, les gestes du jeu restent seuls.
+
 ## Inchangé
 
 - Timings, `S.clapTip`, `S.harpTip`, `S.harpHand`, `S.kingHead`, anneaux du glas (tout est calculé comme avant), phases I et III, entrée, mort, sorts, ripostes, `shared/`.

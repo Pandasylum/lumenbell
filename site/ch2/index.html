@@ -2269,6 +2269,12 @@ const FS=[-70,-250],FEN=[-131,-200],FHN=[-175,-123],FHR=[-150,-218];
 const FL1=Math.hypot(FEN[0]-FS[0],FEN[1]-FS[1]),FL2=Math.hypot(FHN[0]-FEN[0],FHN[1]-FEN[1]);
 const FA1=Math.atan2(FEN[1]-FS[1],FEN[0]-FS[0]),FA2=Math.atan2(FHN[1]-FEN[1],FHN[0]-FEN[0]);
 const angd=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
+const ei=k=>k*k;
+const meca=(t,pas)=>{const u=((t%4.8)+4.8)%4.8;let v=pas[pas.length-1][1];for(const[h,w]of pas){if(u<h)break;const k=(u-h)/.14;if(k<1){v=lerp(v,w,ei(k));break}const r=u-h-.14,d=w-v;v=w+(r<.3?Math.sin(r*42)*d*.14*(1-r/.3):0)}return v};
+const claque=(t,list)=>{const u=((t%4.8)+4.8)%4.8;for(const h of list){const d=u-h-.14;if(d>=0&&d<.35)return 1-d/.35}return 0};
+const MECA={tr:[[.5,-.05],[1.9,.015],[3.1,.05],[4.3,0]],bras:[[1.2,.035],[1.6,.07],[2.0,.105],[2.9,0]],br:[[1.2,-1.5],[1.6,-3],[2.0,-4.5],[2.9,1.5],[3.5,0]],ancre:[[2.9,.025],[3.8,0]],coeur:[.5,1.9,2.9,3.1,4.3]};
+const JOINTS=[[.5,-34,-209],[1.2,-80,-224],[1.6,-80,-224],[2,-80,-224],[2.9,-116,-194],[3.1,-34,-209],[4.3,-34,-209]];
+let rw=0,rl=null;
 function brasLointain(c,st){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};
   const T=[lerp(FHN[0],FHR[0],st.larm),lerp(FHN[1],FHR[1],st.larm)],dx=T[0]-FS[0],dy=T[1]-FS[1];
   const d=Math.max(Math.abs(FL1-FL2)+4,Math.min(FL1+FL2-.4,Math.hypot(dx,dy))),a=Math.atan2(dy,dx);
@@ -2294,9 +2300,9 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   chaine(c,[h,[lerp(h[0],ring[0],.33),lerp(h[1],ring[1],.33)+sag*1.3],[lerp(h[0],ring[0],.66),lerp(h[1],ring[1],.66)+sag*1.3],ring],n,5.4,'#7c4c38','#eaa47c');
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
-  if(st.dos){c.save();c.translate(0,br);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
+  if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
   jambe(c,-48+L[0].dx,-12-L[0].dy,.98,true);
-  c.save();c.translate(0,br);const h=brasLointain(c,st);c.restore();
+  c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);const h=brasLointain(c,st);c.restore();
   jambe(c,50+L[1].dx,2-L[1].dy,1.12,false);
   c.save();c.translate(0,br);
     etage(c,0,-116,108,60,'#5c3426',3);
@@ -2344,7 +2350,10 @@ function rim(src,dx,dy,col){const x=R1.getContext('2d');x.setTransform(1,0,0,1,0
 function blit(e,ga){ctx.drawImage(e,RX0,RY0,RW,RH);const R=[[-1.7,1.3,'#a6e3cc',.92],[1.4,.5,'#ffd890',.32]];
   for(const [dx,dy,col,a] of R){rim(e,dx,dy,col);ctx.globalAlpha=ga*a;ctx.drawImage(R1,RX0,RY0,RW,RH)}ctx.globalAlpha=ga}
 const ombre=(c,x,y,rx,ry,b,rgb,a)=>{c.save();c.translate(x,y);c.scale(rx+b,ry+b);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.55,`rgba(${rgb},${a*.75})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()};
-function draw(st){init();const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=ctx.globalAlpha;
+function draw(st){init();
+  {const dt=rl==null?0:clamp(st.rt-rl,0,.1);rl=st.rt;rw+=((st.idle?1:0)-rw)*Math.min(1,dt*8);const w=rw;
+   st.hr+=meca(st.rt,MECA.tr)*w;st.bb+=meca(st.rt,MECA.br)*w;st.bras=meca(st.rt,MECA.bras)*w;st.ancre=meca(st.rt,MECA.ancre)*w;st.coeur=.35*claque(st.rt,MECA.coeur)*w;st.w=w}
+const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=ctx.globalAlpha;
   const bhx=80+Math.cos(ARM_BACK)*82,bhy=-202+Math.sin(ARM_BACK)*82;let T;
   if(st.onBack){const e=clamp((ARM_REST-st.armA)/(ARM_REST-ARM_BACK),0,1),e2=e*e*(3-2*e);T={h:[lerp(R0[0],G0[0],e2),lerp(R0[1],G0[1],e2)]};st.dos=!st.noAnchor}
   else{let u=1-clamp(Math.abs(angd(st.clap,BACK_DIR))/.9,0,1);u=u*u*(3-2*u);T={h:[st.rh.x+(G0[0]-bhx)*u,st.rh.y+(G0[1]-bhy)*u]};st.dos=false;
@@ -2354,6 +2363,8 @@ function draw(st){init();const m=ctx.getTransform?ctx.getTransform():null,sc=m?M
   ombre(ctx,0,-175,150,185,22,'2,14,20',.38);ombre(ctx,-6,5,200,9,5,'1,5,9',.8);
   layer(B1,x=>corps(x,st));blit(B1,ga);
   glow(ctx,-12,-192+st.bb,150,'70,215,255',.34);glow(ctx,-12,-192+st.bb,46,'170,245,255',.42);glow(ctx,-30,-252+st.bb,52,'255,196,120',.35);
+  if(st.coeur>0)glow(ctx,-12,-192+st.bb,40+120*st.coeur,'150,240,255',st.coeur*.7);
+  if(st.w>.01){const uu=st.rt%4.8;for(const[h,x,y]of JOINTS){const k=clamp((uu-h-.14)/.7,0,1);if(k>0&&k<1)for(let i=0;i<16;i++){ctx.fillStyle=`rgba(196,112,70,${(1-k)*st.w})`;ctx.beginPath();ctx.arc(x+((i*47)%180-90),y+k*k*(120+(i*31)%140),1.5+(i%3),0,TAU);ctx.fill()}}}
   {const r=rnd(51);for(let i=0;i<12;i++){const x=-90+r()*180,k=(st.rt*.42+r())%1,y=-110+k*104;ctx.fillStyle=`rgba(190,250,240,${.55*(1-k)})`;ctx.beginPath();ctx.ellipse(x,y,1.2,2+k*4,0,0,TAU);ctx.fill()}}
   if(st.tient){layer(B2,x=>{x.translate(0,st.bb);brasProche(x,st.T)});ctx.save();ctx.shadowColor='rgba(2,4,10,.65)';ctx.shadowBlur=9*sc;ctx.shadowOffsetX=5*sc;ctx.shadowOffsetY=5*sc;blit(B2,ga);ctx.restore()}
   ctx.restore()}
@@ -2382,7 +2393,8 @@ function drawBoss1(){
   const ha=Math.atan2(tip.y-lh.y,tip.x-lh.x);
   S.harpTip=thrown?{x:tip.x+X,y:tip.y}:null;S.harpHand={x:lh.x+X,y:lh.y};   // (the counter's lightning climbs the chain)
   const lit=clamp(.6+.3*Math.sin(rt*2.4)+A.toll*.6,0,1);
-  AN15.draw({rt,lit,bb:S.bodyBob||0,legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09,
+  const idle=A.onBack&&!A.larm&&!A.toll&&!A.lunge&&!A.stomp&&!A.chain&&!A.harp&&!A.coil&&!S.noAnchor&&!S.cine&&S.mode!=='ko'&&Math.abs(A.armA-ARM_REST)<.08;
+  AN15.draw({rt,idle,lit,bb:S.bodyBob||0,legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09,
     onBack:A.onBack,noAnchor:!!S.noAnchor,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
     larm:A.larm||0,dth,chainOn:!!A.chain,thrown:thrown?{tip:{x:tip.x,y:tip.y-GY},a:ha}:null});
   if(A.chain&&A.chain.k>.9)glow(tip.x,tip.y,30,A.chain.ok?'rgba(127,214,255,.9)':'rgba(230,200,150,.9)',.8);
