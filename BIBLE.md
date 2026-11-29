@@ -1,12 +1,12 @@
-# Bible du jeu – Lumenbell
+# Bible du jeu – LumenBell
 
 Référence : si une conversation la contredit, c'est la conversation qui se trompe. Gérée par la session « 00 · Direction ». Lore détaillé : `docs/LORE.md`.
 
 ## Pitch et identité
-- **Série** : *Lumenbell* est le nom du jeu et de la série. À la fin de l'intro il s'affiche en grand ; « Chapitre I – Ember Bridge » marque seulement le début du premier chapitre.
+- **Série** : *LumenBell* est le nom du jeu et de la série. À la fin de l'intro il s'affiche en grand ; « Chapitre I – Ember Bridge » marque seulement le début du premier chapitre.
 - **Chapitre I** : Ember Bridge, le Veilleur contre le Colosse de braise (*Ember Colossus*), en trois décors : le pont de pierre, la Fonderie, puis le Clocher.
 - **Chapitre II** : Silent Bells (fusionné, menu commun).
-- **Format** : HTML5 canvas 960 × 540, itch.io puis Android (Capacitor, `com.emberbridge.game`, nom d'app *Lumenbell*), peut-être Google Play et iOS.
+- **Format** : HTML5 canvas 960 × 540, itch.io puis Android (Capacitor, `com.emberbridge.game`, nom d'app *LumenBell*), peut-être Google Play et iOS.
 - **Langues** : anglais et français, chaque texte dans les deux via `_('anglais','français')`.
 
 ## Univers et ton
@@ -24,7 +24,7 @@ Référence : si une conversation la contredit, c'est la conversation qui se tro
 - **La vérité n'est jamais dite** : le joueur la reconstitue par fragments (objets, lieux, détails). Un fragment principal par chapitre (le fil du lore principal), davantage au chapitre I qui plante le monde. Le reste d'un chapitre est de la construction, qui ne compte pas dans la règle. Aucun texte ne formule « les Scellés étaient des Veilleurs ».
 - **Arc** : sept chapitres en trois actes ; seuls I et II existent. Fin choisie par la famille du dernier contre : verrouiller (cloche), briser (rayon), porter (éclats).
 - **À ne pas employer** : « Gloamfall », « Mournhold », « Watchlight » comme terme.
-- Noms : Lumenbell est validé. Ember Bridge, Umbryn, Anchor Crown, Bound Spires et Lumen sont des noms communs, risque jugé faible par Kevin ; vérification possible avant la sortie publique.
+- Noms : LumenBell est validé. Ember Bridge, Umbryn, Anchor Crown, Bound Spires et Lumen sont des noms communs, risque jugé faible par Kevin ; vérification possible avant la sortie publique.
 - Nom anglais du Phare Noyé : the Drowned Lighthouse, partout (jamais Beacon, mot jugé peu joli). Le mot « beacon » reste employé pour le fanal du Clocher (Chapitre I).
 
 ## Le Veilleur et ses règles

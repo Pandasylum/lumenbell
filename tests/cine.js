@@ -38,7 +38,7 @@ function guardBrand(){   // 5a : « LUMEN » / « BELL » ne sont coloriés que 
   fs.readFileSync(f,'utf8').split('\n').forEach((l,i)=>{
    if(/ffe066|255,\s*224,\s*102/i.test(l)&&!(rel==='shared/js/20-watcher.js'&&/^\s*lantern:\{idle:/.test(l)))errs.push('marque : jaune lanterne ecrit en dur hors LB.BRAND : '+rel+':'+(i+1));
    if(/f1e8dc|241,\s*232,\s*220/i.test(l)&&/LUMEN|BELL|Lumen|bell/.test(l)&&!/subCol/.test(l)&&!/^LB\.BRAND=/.test(l)&&!/^\s*--fg/.test(l)&&!/^\s*\/\*/.test(l)&&!/\.cream/.test(l))errs.push('marque : creme ecrit en dur hors LB.BRAND : '+rel+':'+(i+1));
-   if(/fillText\(\s*('Lumen'|'bell'|T\.head)/.test(l)&&!(rel==='shared/js/24-cine.js'&&/fillStyle=(o\.col|LB\.BRAND\.bell)/.test(l)))errs.push('marque : LUMEN/BELL colorie hors LB.BRAND : '+rel+':'+(i+1))})}}
+   if(/fillText\(\s*('Lumen'|'Bell'|T\.head)/.test(l)&&!(rel==='shared/js/24-cine.js'&&/fillStyle=(o\.col|LB\.BRAND\.bell)/.test(l)))errs.push('marque : LUMEN/BELL colorie hors LB.BRAND : '+rel+':'+(i+1))})}}
 function guardUi(){   // 6a : rien de ces elements n'est redefini dans un chapitre
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(/^(dist|out|node_modules)$/.test(e.name)?[]:walk(path.join(d,e.name))):/\.(js|css|html)$/.test(e.name)?[path.join(d,e.name)]:[]);
  for(const ch of fs.readdirSync(path.join(ROOT,'chapters'))){const d=path.join(ROOT,'chapters',ch,'src');if(!fs.existsSync(d))continue;
@@ -150,7 +150,7 @@ const CARD={};
   await ctx.close()}
 
  {CARD.ch1.col=CARD.ch2.col;const C1=CARD.ch1,C2=CARD.ch2,hex=c=>{const m=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(c);return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):c};
-  const lines=C=>{const r=C.rec.filter(x=>/lumen|bell|^[a-z ]+$/i.test(x.t)&&x.a>0);return{head:r.find(x=>x.t==='Lumen'),tail:r.find(x=>/^bell ·/.test(x.t)),name:r.filter(x=>x!==r.find(y=>y.t==='Lumen')&&!/^bell ·/.test(x.t)).pop()}};
+  const lines=C=>{const r=C.rec.filter(x=>/lumen|bell|^[a-z ]+$/i.test(x.t)&&x.a>0);return{head:r.find(x=>x.t==='Lumen'),tail:r.find(x=>/^Bell ·/.test(x.t)),name:r.filter(x=>x!==r.find(y=>y.t==='Lumen')&&!/^Bell ·/.test(x.t)).pop()}};
   console.log('carton a suivre',JSON.stringify({ch1:C1.rec.map(x=>[x.t,x.col,x.x,x.y]),ch2:C2.rec.map(x=>[x.t,x.col,x.x,x.y])}));
   const L1=lines(C1),L2=lines(C2),cream='#f1e8dc';
   for(const [tag,C,L,n,name] of [['ch1',C1,L1,2,'SILENT BELLS'],['ch2',C2,L2,3,'HOLLOW ROOTS']]){
@@ -179,14 +179,14 @@ const CARD={};
     return{title:ti,next:nx,menu:[h.textContent,sp&&getComputedStyle(sp).color,getComputedStyle(h).color],ch2:LB.CH_COL[2],bell:LB.BRAND&&LB.BRAND.bell}});
    const tag=ch+' marque',col=want[ch]||R.ch2,T=Object.fromEntries(R.title),N=R.next;
    check(R.bell===cream,tag+' : LB.BRAND.bell '+R.bell);
-   check(hex(T.Lumen)==='#123456'&&hex(T.bell)===cream,tag+' : titre d\'intro '+JSON.stringify([T.Lumen,T.bell]));
-   const nh=N.find(x=>x[0]==='Lumen'),nt=N.find(x=>/^bell ·/.test(x[0]));check(nh&&nt&&hex(nh[1])==='#123456'&&hex(nt[1])===cream,tag+' : carton a suivre '+JSON.stringify(N));
-   check(R.menu[0]==='Lumenbell'&&hex(R.menu[1])===col&&hex(R.menu[2])===cream,tag+' : menu '+JSON.stringify(R.menu)+' attendu '+col+' / '+cream);
-   console.log(tag.padEnd(12),'titre',T.Lumen,T.bell,'| carton',nh&&nh[1],nt&&nt[1],'| menu',R.menu.slice(1).join(' '));await ctx.close()}
+   check(hex(T.Lumen)==='#123456'&&hex(T.Bell)===cream,tag+' : titre d\'intro '+JSON.stringify([T.Lumen,T.Bell]));
+   const nh=N.find(x=>x[0]==='Lumen'),nt=N.find(x=>/^Bell ·/.test(x[0]));check(nh&&nt&&hex(nh[1])==='#123456'&&hex(nt[1])===cream,tag+' : carton a suivre '+JSON.stringify(N));
+   check(R.menu[0]==='LumenBell'&&hex(R.menu[1])===col&&hex(R.menu[2])===cream,tag+' : menu '+JSON.stringify(R.menu)+' attendu '+col+' / '+cream);
+   console.log(tag.padEnd(12),'titre',T.Lumen,T.Bell,'| carton',nh&&nh[1],nt&&nt[1],'| menu',R.menu.slice(1).join(' '));await ctx.close()}
   {const ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('hub marque: pageerror: '+e.message));
    await pg.goto('file://'+path.join(ROOT,'site/index.html'));await pg.waitForTimeout(200);
    const H=await pg.evaluate(()=>{const h=document.getElementById('brand'),sp=h.querySelector('span'),it=h.querySelector('i'),cs=getComputedStyle;return[h.textContent,cs(h).textTransform,cs(sp).color,cs(it).color]});
-   check(H[0]==='Lumenbell'&&H[1]==='none'&&hex(H[2])==='#ffe066'&&hex(H[3])===cream,'hub marque : '+JSON.stringify(H)+' attendu LUMEN #ffe066 / BELL '+cream);
+   check(H[0]==='LumenBell'&&H[1]==='none'&&hex(H[2])==='#ffe066'&&hex(H[3])===cream,'hub marque : '+JSON.stringify(H)+' attendu LUMEN #ffe066 / BELL '+cream);
    console.log('hub marque'.padEnd(12),'titre',H[1],hex(H[2]),hex(H[3]));await ctx.close()}}
  // 6b. lien « Chapitres » du menu (depuis le hub seulement) et carte de defaite : meme rendu dans les deux chapitres
  {const hex=c=>{const m=/^rgba?\((\d+), (\d+), (\d+)/.exec(c);return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):String(c).toLowerCase()},SIG={};

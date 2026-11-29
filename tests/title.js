@@ -44,7 +44,7 @@ const CH={
   if(!/rgba\(241, 232, 220, 0\.88\)/.test(S.col))errs.push(tag+': chapitre pas creme ('+S.col+')');
   if(!/Alegreya SC/.test(S.font)||!/Alegreya SC/.test(L.font))errs.push(tag+': police (titre '+L.font+' ; chapitre '+S.font+')');
   if(L.px>96||S.px!==26)errs.push(tag+': tailles '+L.px+' / '+S.px+' (96 et 26 attendus)');
-  if(!(L.px>S.px*3))errs.push(tag+': Lumenbell pas plus grand ('+L.px+' / '+S.px+')');
+  if(!(L.px>S.px*3))errs.push(tag+': LumenBell pas plus grand ('+L.px+' / '+S.px+')');
   if(L.y!==E.y||Math.abs(E.l-L.r)>.5)errs.push(tag+': LUMEN et BELL pas bout a bout sur la meme ligne');
   if(C.base&&(Math.abs(L.y-C.base[0])>.01||Math.abs(S.y-C.base[1])>2))errs.push(tag+': lignes de base '+L.y+' / '+S.y+' (attendu '+C.base+')');
   for(const x of B.boxes){if(x.l<0||x.r>960||x.top<0||x.bot>540)errs.push(tag+': hors du canvas : '+x.t)}
