@@ -153,15 +153,19 @@ const lancer=(t,h,a)=>cle(t,[[h-.45,0],[h-.15,-a*.9],[h+.05,a],[h+.2,a*.8],[h+.5
 const G={
  plainte:{bg:[[0,0],[.5,1],[1,1.1],[1.25,-.7],[2.2,-.55],[3,0]],bd:[[0,0],[.5,-2.2],[1,-2.35],[1.25,-.9],[2.2,-.7],[3,0]],serre:[[0,0],[.5,-.7],[1,-.9],[1.25,1.4],[2.4,.6],[3,0]],tete:[[0,0],[.5,.4],[1,.5],[1.25,-.5],[2.2,-.35],[3,0]],buste:[[0,0],[1,.17],[1.25,-.18],[2.2,-.1],[3,0]],y:[[0,0],[1,14],[1.3,-12],[2.2,-6],[3,0]],vent:[[0,0],[1,.2],[1.25,1.4],[2.4,.6],[3.2,0]],choc:[[0,0],[1.1,0],[1.3,1],[2.1,.6],[2.8,0]]},
  touchee:{bg:[[.45,0],[.6,1.2],[1.1,.8],[2,0]],bd:[[.45,0],[.6,-1.7],[1.1,-1],[2,0]],serre:[[.45,0],[.6,1.5],[1.8,0]],tete:[[.45,0],[.6,-.6],[.9,.35],[1.8,0]],buste:[[.45,0],[.6,-.24],[.95,.12],[1.8,0]],x:[[.45,0],[.6,34],[1.8,0]],y:[[.45,0],[.65,-12],[1,12],[1.9,0]],vent:[[.45,0],[.6,2],[2,0]],choc:[[.45,0],[.55,1],[1.4,0]]}};
+const REL_P=1.05;   // instant of the burst inside the G.pluie keys
+G.pluie={bg:[[0,0],[.55,1.4],[.95,1.55],[1.1,1.05],[2.4,1.15],[3,.2],[3.5,0]],bd:[[0,0],[.55,-.35],[2.4,-.3],[3.2,0]],serre:[[0,0],[.5,1.3],[.9,-1],[1.05,1.5],[2.4,.8],[3.2,0]],tete:[[0,0],[.6,-.3],[2.2,-.1],[2.6,.2],[3.3,0]],buste:[[0,0],[.9,-.14],[1.1,.06],[3.2,0]],vent:[[0,0],[.9,.3],[1.05,1.2],[3,0]],choc:[[.8,0],[1,1],[1.7,0]]};
 const REL=1.25;   // instant of the release inside the G.plainte keys: aligned on the end of the wail's charge (th.tl)
 /* which threats belong to which body (slots: 0 the Voice, 1-2 rage reflections, 3 permanent echo, 4 responding clone, 5 clone of the final assault) */
-const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:th.k==='orb'&&th.src===i;
+const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:th.k==='orb'&&th.src===i;
 function pose(i,cast,ko,ill){
   const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;
   for(const th of S.threats){if(!mine(th,i,ill))continue;
     if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
-      add('bg',lancer(gt,th.tl,.55));add('bd',-.35*lancer(gt,th.tl,.6));add('buste',lancer(gt,th.tl,par?-.09:.1));
+      if(par)add('bd',-lancer(gt,th.tl,1.1));else add('bg',lancer(gt,th.tl,.55));   // the two arms throw in turn (maquette)
+      add('buste',lancer(gt,th.tl,par?-.09:.1));
       add('serre',cle(gt,[[th.t0-.4,0],[th.t0,1],[th.tl+.4,1],[th.tl+.9,0]]));add('vent',cle(gt,[[th.t0-.4,0],[th.t0,.6],[th.tl+.4,.6],[th.tl+.9,0]]))}
+    else if(th.k==='shard'){const u=gt-th.t0+REL_P;if(u<=0||u>=3.5)continue;found=true;for(const k in G.pluie){const v=cle(u,G.pluie[k]);if(k==='y')P.y=v;else add(k,v)}}   // rain: arm up, claws closing, fist opening on the burst of the mirror
     else{const u=gt-th.tl+REL;if(u<=0||u>=3.2)continue;found=true;for(const k in G.plainte){const v=cle(u,G.plainte[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
   if(i<3&&!ill){const e=S.echoA||0;if(e>0){add('bg',.5*e);add('bd',-1.3*e);add('serre',1.2*e);add('tete',-.2*e);add('vent',.9*e);P.choc=Math.max(P.choc,.3*e)}}   // rage: arms opened in a cross, still
   if(i===0&&S.vdA>0){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance

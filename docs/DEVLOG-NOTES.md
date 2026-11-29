@@ -507,3 +507,9 @@
 - Chapitre II, phase I : après la rage Écho et cercle, la lanterne se charge, un silence tombe, puis un cercle d’or se déploie, brise les deux reflets et frappe la Voix dans une gerbe de lumière.
 - Contour de focus : plus de cadre au clic souris ni au toucher, y compris sur les boutons sélectionnés automatiquement ; il revient après Tab ou une flèche (hub, écran Commencer, chapitres, menus, réglages, pause, tutoriel).
 - Les tours du hub n'affichent plus le cadre par défaut du navigateur à la souris.
+
+## 2026-11-29 · c2/p1-sorts-maquette
+- Chapitre II, phase I : les ripostes suivent la maquette. Après la Volée, les orbes bloquées repartent en or l’une après l’autre dans son visage ; après la Pluie d’éclats, les éclats se redressent et se plantent dans son miroir-visage.
+- Chœur des reflets : le contre de rage se charge à la lanterne dans une salle assombrie, puis un rayon d’or ricoche de miroir en miroir avant la gerbe de lumière sur la Voix. La Lamentation ajoute des anneaux d’or sur son visage.
+- Phase I : les contres de rage finissent par un éclair blanc sur tout l’écran. Les larmes de la Voix tombent en gouttes dans une flaque, les ondes d’or les sèchent en lueurs qui montent ; l’orbe illusoire est un anneau pointillé sombre à halo violet.
+- Les miroirs de la salle s’allument avant le Chœur et se fêlent avant d’éclater ; les éclats sont en verre pâle ; la Voix lance une orbe sur deux de chaque bras et lève le bras pour la Pluie d’éclats.
