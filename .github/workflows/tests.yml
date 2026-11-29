@@ -130,6 +130,7 @@ jobs:
   # Les jobs ci-dessous se partagent l'ancien job « Tests » : chacun refait ses builds (quelques secondes, pas d'artefact partagé).
   # Chaque commande affiche sa durée dans le journal (« [duree] … »). keys.js ne tourne qu'une fois : dans « commun » si shared est demandé,
   # sinon dans le Chapitre II étape 1 (périmètre ch2 seul).
+  # Chapitre II : étape 1, étape 2 (entrées, retouches, annonces) et titre tournent en parallèle ; title.js couvre les deux chapitres et n'est lancé qu'ici.
 
   tests-commun:
     name: Tests · commun
@@ -241,7 +242,7 @@ jobs:
           t node keys.js
 
   tests-ch2-2:
-    name: Tests · Chapitre II étape 2
+    name: Tests · Chapitre II étape 2 (entrées, retouches, annonces)
     needs: changes
     # Périmètre non demandé ou brouillon : le job ne démarre pas.
     if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
@@ -278,12 +279,11 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre II (entrees, titre, retouches, annonces)
+      - name: Chapitre II (entrees, retouches, annonces)
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node input.js ch2
-          t node title.js
           t node ch2-retouches3.js
           t node announce.js --ch2
       - name: Chapitre II - bot (lancement manuel seulement)
@@ -292,6 +292,50 @@ jobs:
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch2-bot.js 100 --check
+
+  tests-ch2-3:
+    name: Tests · titre (deux chapitres)
+    needs: changes
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Titre de fin d'intro (title.js, les deux chapitres, une seule fois)
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node title.js
 
   tests-hub:
     name: Tests · hub
@@ -341,7 +385,7 @@ jobs:
   # Job final : c'est lui qui s'appelle « Tests ». Il échoue si un job amont échoue ou est annulé ; un job ignoré (périmètre non demandé) ne le fait pas échouer.
   tests:
     name: Tests
-    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2, tests-hub]
+    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2, tests-ch2-3, tests-hub]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
