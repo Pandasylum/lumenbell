@@ -495,3 +495,4 @@
 - 2026-11-29 — Chapitre II, phase III : au début de la phase, les pièces tombées remontent vers le cœur de l'Ancien ; les illusions n'ont pas de reflet.
 
 - Ce que le joueur verra (à venir, Chapitre II, intro et outro) : maquette A17 validée, durées et textes inchangés ; un Veilleur de dos, une lueur turquoise au beffroi vide, « COURONNE » / « CROWN » révélé par la lumière, et un carton « à suivre » au format du Chapitre I.
+- Ce que le joueur verra : rien pour l’instant ; à terme, tous les sons (bruitages, musiques, ambiances) seront de nouveaux enregistrements, validés un par un.
