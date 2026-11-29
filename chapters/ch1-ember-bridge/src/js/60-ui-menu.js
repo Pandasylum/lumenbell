@@ -55,7 +55,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 LB.menu.mount(CHAPTER,{
   onDiff:dk=>{applyDiff(dk);ensureAudio();if(CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
-  onIntro:()=>CINE.play(()=>{}),onOutro:()=>OUTRO.play(()=>{}),onLang:()=>applyLang()});
+  onIntro:()=>whenSound('intro','musique-intro',()=>CINE.play(()=>{}),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 function showMenu(fromGame){
   el.table.hidden=true;paused=true;pauseEl.hidden=true;LB.menu.show(fromGame);
 }
