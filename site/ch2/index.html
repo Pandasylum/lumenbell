@@ -212,7 +212,17 @@ LB.audio=(()=>{
   const nbs=new Map(); 
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0,file:0,dec:0}};
+  const grp=new Map();let com=[],cur=[],ahead=[];
+  const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
+  const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
+  function wanted(n){
+    if(!grp.size&&!com.length)return true;
+    if(hit(com,n))return true;
+    let any=false;
+    for(const [g,pats] of grp)if(hit(pats,n)){any=true;if(cur.includes(g)||ahead.includes(g))return true}
+    return !any;
+  }
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0}};
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx:0;
     const m=A.music?lv.mus:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
@@ -265,12 +275,16 @@ LB.audio=(()=>{
     const b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
   }
   function decode(n){
-    if(!ctx||!gest||bufs.has(n)||!raw.has(n))return;
+    if(!ctx||!gest||bufs.has(n)||!raw.has(n)||!wanted(n))return;
     const c=ctx;bufs.set(n,null);
-    const done=b=>{if(c===ctx){bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
+    const done=b=>{if(c===ctx){if(b&&!wanted(n)){bufs.delete(n);A.stat.free++;return}bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
     try{const r=c.decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
   }
   const decodeAll=()=>raw.forEach((d,n)=>decode(n));
+  function sync(){
+    for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
+    decodeAll();
+  }
   function play(n,o){
     o=o||{};
     if(!ctx||bg)return null;
@@ -300,7 +314,13 @@ LB.audio=(()=>{
   window.addEventListener('blur',()=>{if(document.hidden)background(true)});window.addEventListener('focus',()=>{if(!document.hidden)background(false)});
   Object.assign(A,{
     ensure,background,tone,noise,noiseBuf,play,add,prime,
-    has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},
+    has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
+    group(g,pats){grp.set(g,arr(pats).map(String));sync()},
+    common(pats){com=arr(pats).map(String);sync()},
+    scene(now,next){cur=arr(now);ahead=arr(next);sync()},
+    preload(next){ahead=[...new Set([...ahead,...arr(next)])];sync()},
+    groups(){return [...grp.keys()]},
+    ungroup(){grp.clear();com=[];cur=[];ahead=[];sync()},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},

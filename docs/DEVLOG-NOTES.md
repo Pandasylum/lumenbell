@@ -467,3 +467,5 @@
 ## 2026-11-29 · fix/nom-et-musique-hub
 - Ce que le joueur verra : le jeu s'appelle partout « LumenBell » (titre du menu, fin d'intro, carton « à suivre », onglet du navigateur, hub).
 - En entrant dans le Chapitre I depuis le hub, la musique du menu part toute seule, sans toucher l'écran.
+## 2026-11-28 · engine/son-par-scene
+- Ce que le joueur verra : rien encore ; le moteur sait charger les sons scène par scène, le Chapitre I s'y branchera ensuite.

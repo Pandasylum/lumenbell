@@ -5,6 +5,7 @@
 // - reglages Son et Musique : lb-snd, lb-mus lus par LB.store, ecrits par LB.audio, relus apres rechargement ; Son coupe = aucun bruitage
 // - fichiers son (LB.audio.add / play) : un tres court son de test (tests/fixtures/audio-test-bip.mp3, jamais integre au jeu) se decode et se joue
 //   (volume, bus sfx / mus, when, rate, stop) ; nom absent ou donnee illisible : null, aucune erreur ; Son coupe : rien ; les builds n'embarquent aucun son
+// - groupes de sons (LB.audio.group / common / scene / preload) : chargement par scene, liberation, chargement en avance, retour sur une scene, son pas decode = muet
 // Hors ligne. Sortie attendue : errs []
 const fs=require('fs'),path=require('path');const launch=require('./launch');const lib=require('./ch2-lib');
 const ROOT=path.resolve(__dirname,'..');
@@ -138,6 +139,40 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok(fx.has&&fx.h==='true,true,true'&&fx.n===3,ch+' test : son de test decode et joue (sfx, mus + when + rate, noeud + boucle + stop) '+JSON.stringify(fx));
   ok(fx.miss===null&&fx.badp===null&&!fx.bad,ch+' test : son absent ou illisible -> null, sans erreur');
   ok(await ev(()=>{__t.LB.audio.setSound(false);const r=__t.LB.audio.play('test-bip');__t.LB.audio.setSound(true);return r})===null,ch+' test : Son coupe -> aucun fichier son');
+  await ctx.close();
+ }
+ // 4. groupes de sons : chargement par scene, liberation, chargement en avance, retour sur une scene, son pas decode = muet
+ { const {ctx,p}=await page(b,T1);await p.mouse.click(5,5);await sleep(500);
+  const ev=(f,a)=>p.evaluate(f,a);
+  const N=['g-menu-a','g-menu-b','g-p1-a','g-p2-a','g-com','g-libre'];
+  const L=()=>ev(()=>__t.LB.audio.loaded().filter(n=>n.startsWith('g-')).sort().join());
+  const P=n=>ev(n=>{const h=__t.LB.audio.play(n);if(h)h.stop();return !!h},n);
+  await p.evaluate(a=>{const A=__t.LB.audio;a.n.forEach(n=>A.add(n,a.b))},{b:BIP,n:N});await sleep(700);
+  ok((await L())===[...N].sort().join(),'groupes : sans groupe declare, tout est decode (comportement inchange)');
+  await ev(()=>{const A=__t.LB.audio;A.group('menu',['g-menu-*']);A.group('p1','g-p1-a');A.group('p2',['g-p2-*']);A.common(['g-com'])});await sleep(300);
+  ok(await ev(()=>__t.LB.audio.groups().join())==='menu,p1,p2','groupes : declares (menu, p1, p2)');
+  ok((await L())==='g-com,g-libre','groupes : aucune scene -> seuls le groupe commun et les sons sans groupe restent ('+await L()+')');
+  // meme tick que scene() : le decodage est asynchrone, le son demande reste muet
+  ok(await ev(()=>{const A=__t.LB.audio;A.scene('menu','p1');return A.play('g-menu-a')===null&&!A.has('g-menu-a')}),'groupes : son pas encore decode -> muet, jamais en retard');
+  await sleep(700);
+  ok((await L())==='g-com,g-libre,g-menu-a,g-menu-b,g-p1-a','groupes : menu + p1 (en avance) + commun + libre, pas p2 ('+await L()+')');
+  ok(await P('g-menu-a')&&await P('g-p1-a')&&await P('g-com'),'groupes : les sons de la scene et de l\'avance jouent');
+  ok(!(await P('g-p2-a')),'groupes : un son d\'une autre scene reste muet');
+  const f0=await ev(()=>__t.LB.audio.stat.free);
+  await ev(()=>__t.LB.audio.scene('p1','p2'));await sleep(700);
+  ok((await L())==='g-com,g-libre,g-p1-a,g-p2-a','groupes : scene p1, p2 en avance -> menu libere, p2 charge ('+await L()+')');
+  ok((await ev(()=>__t.LB.audio.stat.free))-f0===2,'groupes : liberation comptee (2 sons du menu)');
+  await ev(()=>__t.LB.audio.scene('p2'));await sleep(500);
+  ok((await L())==='g-com,g-libre,g-p2-a','groupes : scene p2 -> p1 libere ('+await L()+')');
+  ok(await ev(()=>{const A=__t.LB.audio;A.scene('menu');return A.play('g-menu-a')===null&&!A.has('g-menu-a')}),'groupes : retour sur le menu, rien n\'est encore decode -> muet');
+  await sleep(700);
+  ok((await L())==='g-com,g-libre,g-menu-a,g-menu-b'&&await P('g-menu-b'),'groupes : retour sur le menu -> redecode, p2 libere, joue ('+await L()+')');
+  await ev(()=>__t.LB.audio.preload('p2'));await sleep(700);
+  ok((await L())==='g-com,g-libre,g-menu-a,g-menu-b,g-p2-a','groupes : preload(p2) charge sans rien liberer ('+await L()+')');
+  await p.evaluate(b=>{__t.LB.audio.scene('menu');__t.LB.audio.add('g-menu-c',b);__t.LB.audio.add('g-p2-b',b)},BIP);await sleep(600);
+  ok(await ev(()=>__t.LB.audio.has('g-menu-c')&&!__t.LB.audio.has('g-p2-b')),'groupes : un son ajoute apres coup suit la scene courante');
+  await ev(()=>__t.LB.audio.ungroup());await sleep(800);
+  ok((await ev(()=>__t.LB.audio.loaded().filter(n=>n.startsWith('g-')).length))===8,'groupes : ungroup() -> tout est decode de nouveau');
   await ctx.close();
  }
  await b.close();

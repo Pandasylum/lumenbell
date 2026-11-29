@@ -113,3 +113,13 @@
 - 2026-11-02 (`menu/crown-fixes-2`) : `LB.motion` ne suit plus que `prefers-reduced-motion` (réglage et clé `lb-pref-motion` retirés). Décision `docs/decisions/2026-11-02-hub-fixes-2.md`.
 - 2026-11-02 (`hub/cleanup`) : fond sonore du hub = variante c « nébuleuse » par défaut, `HUB_T.bed` (a et b, `?bed=` retirés). `CHAPTER.next` retiré des deux chapitres (plus lu). Décision `docs/decisions/2026-11-02-hub-fond-sonore.md`.
 - 2026-11-02 (`menu/chapter-settings`) : `LB.settings` + `LB.SETTINGS_T` (roue du menu, cases Son / Musique / Aide retirées, `LB.help` sans case), `LB.pause` à trois vues (Menu → choix → confirmation). Décision `docs/decisions/2026-11-02-chapter-settings.md`.
+
+## Groupes de sons (`LB.audio`, 28 novembre 2026)
+Une scène ne décode que les sons qui lui servent. Sans groupe déclaré, rien ne change : tout est décodé au premier geste.
+- `group(nom, motifs)` : déclare un groupe ; `motifs` = nom exact ou préfixe terminé par `*` (`'musique-p1'`, `['impact-*', 'hit']`).
+- `common(motifs)` : groupe commun, toujours gardé (bruitages courts du Veilleur et des menus). Un son hors de tout groupe est aussi toujours gardé.
+- `scene(courante, enAvance)` : groupes de la scène (chaîne ou liste) et, en option, de la scène suivante, chargés en avance ; les tampons décodés de tous les autres sont libérés (le fichier brut reste, un retour sur la scène le redécode).
+- `preload(groupes)` : charge en avance, sans rien libérer ; `scene()` suivant remplace la liste « en avance ». `groups()`, `loaded()` (sons décodés), `ungroup()` (retour au comportement d'avant).
+- Un son pas encore décodé reste muet : `play` renvoie `null`, jamais en retard. `LB.audio.stat.free` compte les libérations. Un décodage en cours dont la scène a changé est jeté à son arrivée. Un son ajouté par `add` suit la scène courante.
+- Appeler `preload` / `scene(…, suivante)` assez tôt (début de la scène précédente) pour que le décodage soit fini avant le premier son.
+- Pas encore branché dans un chapitre : voir `DEMANDES.md` (Chapitre I). Décision : `docs/decisions/2026-11-28-charger-par-scene.md`. Test : `tests/audio.js` § 4.
