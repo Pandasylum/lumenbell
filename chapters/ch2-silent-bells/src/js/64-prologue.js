@@ -261,7 +261,10 @@ const ECHO_REPLY=SP.reply;
 /* the mirrors of the hall are the floating shards of the background (SHARDS): n distinct ones, in the right-hand half of the hall */
 function mirrorPick(n,x0,x1){
   x0=x0==null?HX+160:x0;x1=x1==null?880:x1;
-  let c=SHARDS.map((m,i)=>i).filter(i=>SHARDS[i].x>x0&&SHARDS[i].x<x1&&SHARDS[i].y<330&&!(S.shardGone&&S.shardGone[i]>gt)&&!roomOff(i));
+  // never a mirror of the dance behind the clone of the final assault: its body must read against a clear background
+  const clear=i=>!behindClone(SHARDS[i].x,SHARDS[i].y);
+  let c=SHARDS.map((m,i)=>i).filter(i=>clear(i)&&SHARDS[i].x>x0&&SHARDS[i].x<x1&&SHARDS[i].y<330&&!(S.shardGone&&S.shardGone[i]>gt)&&!roomOff(i));
+  if(c.length<n)c=SHARDS.map((m,i)=>i).filter(i=>clear(i)&&!roomOff(i));
   if(c.length<n)c=SHARDS.map((m,i)=>i).filter(i=>!roomOff(i));
   return c.sort(()=>Math.random()-.5).slice(0,n)}
 function spawn(){
