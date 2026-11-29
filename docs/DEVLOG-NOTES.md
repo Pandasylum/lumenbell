@@ -477,3 +477,6 @@
 - Avec `?fps=1` dans l'adresse, un petit compteur d'images par seconde s'affiche en haut à gauche ; sans, rien ne change.
 ## 2026-11-29 · engine/kit-da
 - Ce que le joueur verra : intro et outro du Chapitre I identiques à l'écran ; en coulisses, leurs images préparées sont libérées à la fin de chaque scène (moins de mémoire sur téléphone).
+## 2026-11-29 · engine/uniformites
+- Ce que le joueur verra : les réglages Musique et Bruitages du hub sont identiques à ceux des chapitres, et ses choix déjà enregistrés sont conservés.
+- Le bouton de parade du Chapitre II prend le même bleu que celui du Chapitre I (légère différence de teinte).
