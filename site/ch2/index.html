@@ -1866,7 +1866,7 @@ function chainLinks(x0,y0,x1,y1,sag,col){
 function bolt(x0,y0,x1,y1,seed,col,wd){const R=mulberry(Math.floor(seed*1e6));ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x0,y0);const n=9;for(let i=1;i<n;i++){const t=i/n;ctx.lineTo(lerp(x0,x1,t)+(R()-.5)*40,lerp(y0,y1,t)+(R()-.5)*10)}ctx.lineTo(x1,y1);ctx.stroke()}
 
 const DA2=(()=>{
-const PAL={top:'#04141c',mid:'#0d4750',src:'#a6e3cc',mat:'#22262a',acc:'#6a3a24',lamp:'#ffe066',lampHi:'#fffbe3'};
+const PAL={top:'#04141c',mid:'#0d4750',src:'#a6e3cc',mat:'#22262a',acc:'#6a3a24',lamp:LB.BRAND.lantern,lampHi:'#fffbe3'};
 const SCENES=['menu','intro','p1','p2','p3','outro'];
 const PLANES=['source','far','structure','floor','air'];
 let cur=null,store={};
