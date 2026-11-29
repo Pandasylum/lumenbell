@@ -40,7 +40,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Appui refusé | — | `deny` (0,25 s) | Seul retour : la **lanterne du Veilleur passe au rouge** pendant `deny`, toujours, dans les trois phases des deux chapitres (décision de Kevin du 31 octobre, qui remplace celle du 28 octobre : la barre n'est plus le retour d'un appui refusé) | `docs/decisions/2026-10-31-engine-hero-states.md` ; `shared/js/16-hero.js` (`LB.DENY_COL`) |
 | Récupération | — | `LB.HERO_T.<geste>.rec` (0,7 s) | Table de timing, jamais en dur | `NOTES.md:5` ; `shared/js/16-hero.js` |
 | Grâce | — | `LB.HERO_T.<geste>.grace` (0,06 s en blocage et tenu, 0,05 s en esquive) | Premières secondes de la récupération où un coup compte encore comme arrêté | `chapters/ch2-silent-bells/NOTES.md:27` |
-| Parfait | Perfect | `perf` (ch2) | Jamais affiché à l'écran (mot d'annonce). Reste un compteur de fin au Chapitre II (« Parfaits ») | `chapters/ch2-silent-bells/src/js/72-flow.js:46` ; `tests/ch2-announce.js:13` |
+| Parfait | Perfect | `perf` (ch2) | Jamais affiché à l'écran (mot d'annonce). Reste un compteur de fin au Chapitre II (« Parfaits ») | `chapters/ch2-silent-bells/src/js/72-flow.js:46` ; `tests/ch2-lib.js` (BAN) |
 | Riposte | Riposte | `closePat`, `R_CNT` (ch2) | Vient d'une **série réussie** ; pas de fenêtre « FRAPPE ! ». Jamais affichée à l'écran | `docs/CH2-SPEC.md:37` ; `chapters/ch2-silent-bells/NOTES.md:24` ; `chapters/ch1-ember-bridge/src/js/36-p2-foundry-logic.js:161` |
 | Série | Series | — | Enchaînement d'attaques arrêtées (« Série bloquée », lecteur d'écran) | `archives/DECISIONS-2026-10-27-28.md#bloquer` |
 | Contre | — | — | Phase III du Chapitre I : le physique se contre à la cloche, la distance avec des éclats, l'arme et le crochet avec le rayon au sol | `BIBLE.md:60-66` |
@@ -132,8 +132,8 @@ Seules ces onomatopées et les titres de phase s'affichent (`BIBLE.md:16`). Les 
 | Terme interdit | Pourquoi | Source |
 |---|---|---|
 | « Parfait ! », « Paré », « Esquivé », « Touché », « Contré », « Un reflet ! », « Trop tard », « FRAPPE ! », « TIENS ! », « Coup de grâce » | Mots d'annonce à l'écran | `docs/CH2-SPEC.md:6` |
-| « Coup double », « Bloqué », « Garde brisée », « Il revient », « Prépare la garde », « Riposte », « Parade » | Mots d'annonce (liste `BAN`, FR) ; testés sur le texte dessiné au canvas | `tests/ch2-announce.js:13-14` |
-| « Perfect », « Parried », « PARRY! », « Dodged », « Countered », « A reflection », « Too late », « Strike! », « Hold! », « Get ready », « Final blow », « Double hit », « Hit! », « Blocked », « Guard broken », « Comes back », « × N » | Mots d'annonce (liste `BAN`, EN) | `tests/ch2-announce.js:15-16` |
+| « Coup double », « Bloqué », « Garde brisée », « Il revient », « Prépare la garde », « Riposte », « Parade » | Mots d'annonce (liste `BAN`, FR) ; testés sur le texte dessiné au canvas | `tests/ch2-lib.js` (BAN) |
+| « Perfect », « Parried », « PARRY! », « Dodged », « Countered », « A reflection », « Too late », « Strike! », « Hold! », « Get ready », « Final blow », « Double hit », « Hit! », « Blocked », « Guard broken », « Comes back », « × N » | Mots d'annonce (liste `BAN`, EN) | `tests/ch2-lib.js` (BAN) |
 | « PARADE ! », « DOUBLE / TRIPLE PARADE ! », « PARÉ ! », « DÉSARMÉ ! », « TOUCHÉ ! » | Anciens mots d'annonce du Chapitre I, convertis en onomatopées par la table `ONO` (`CLANG`, `BAM`) | `chapters/ch1-ember-bridge/src/js/12-effects.js:9,15` |
 | « Le Roi n'est plus le Roi », « Fais taire le glas », « Ne crois pas ce que tu vois », « Éteins le phare », modes d'emploi dans les cartes de phase | Textes à supprimer de l'ancienne version | `docs/CH2-SPEC.md:56` |
 | **parer**, **parade**, **paré** et dérivés | Le Veilleur n'a plus d'épée ; un seul geste, bloquer. Encore présents au Chapitre I (voir « À trancher ») | `docs/CH2-SPEC.md:98` ; `docs/COMMUN.md §1.2` ; `archives/DECISIONS-2026-10-27-28.md#bloquer` ; `CHANGEMENTS.md:101` |

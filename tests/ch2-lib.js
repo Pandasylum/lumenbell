@@ -44,7 +44,7 @@ function specTexts(){const md=fs.readFileSync(path.join(ROOT,'docs/CH2-SPEC.md')
   removed:[...md.match(/^À supprimer.*$/m)[0].matchAll(/«\s*([^»]+?)\s*»/g)].map(m=>m[1]),
   // mot grave en clair sur la cloche (section « La cloche ») : [EN, FR]
   engraving:(m=>{if(!m)throw new Error('mot grave de la cloche introuvable');return[m[2],m[1]]})(md.match(/le mot \*\*([^*]+)\*\* \(EN : \*\*([^*]+)\*\*\)/))}}
-// Mots d'annonce interdits a l'ecran (FR et EN), communs aux deux chapitres : ch2-announce.js, announce.js
+// Mots d'annonce interdits a l'ecran (FR et EN), communs aux deux chapitres : announce.js
 const BAN=[/parfait/i,/\bparée?s?\b/i,/esquiv/i,/touché/i,/contré/i,/un reflet/i,/trop tard/i,/frappe\s*!/i,/tiens\s*!/i,/coup de grâce/i,
  /coup double/i,/bloqué/i,/garde brisée/i,/il revient/i,/prépare la garde/i,/riposte/i,/parade/i,
  /\bperfect/i,/parried/i,/\bparry!/i,/dodged/i,/countered/i,/a reflection/i,/too late/i,/strike\s*!/i,/hold\s*!/i,/get ready/i,

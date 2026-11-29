@@ -35,7 +35,7 @@ Après chaque section appliquée : mettre à jour le tableau « Suivi », puis a
 Vérifications
 Chercher dans tout le dépôt les textes affichés qui disent « Roi de Rouille », « Rust King », « le Roi », « the King » à propos du boss de la phase II.
 Chercher « Drowned Beacon ».
-Vérifier qu'aucun mot d'annonce n'a été ajouté (tests/ch2-announce.js).
+Vérifier qu'aucun mot d'annonce n'a été ajouté (tests/announce.js).
 Vérifier visuellement : cœur turquoise fixe visible par les jointures (phase II), lanterne orange du Colosse près des chaînes (chapitre I, pendant la phase II), absence de pulsation sur les lueurs de la Sans-Fond, absence de carton à la forme II, durées de lecture des nouveaux cartons.
 À ne pas faire
 Ne pas ajouter d'indice de parasite au chapitre I : la lanterne du Colosse (section G) suffit.
@@ -148,7 +148,7 @@ Statut : Fait (PR fusionnée), branche `ch1/foundry-floor`. Sans effet sur les a
 
 J. Chapitre II · Validations de Kevin du 30 octobre (voir docs/decisions/2026-10-30-ch2-validations.md)
 Statut : Fait (PR fusionnée) : (a) et (b) PR https://github.com/Pandasylum/lumenbell/pull/23 (branche `ch2/lore-changements`, fusionnée le 31 octobre) ; (c) PR https://github.com/Pandasylum/lumenbell/pull/89 (branche `ch2/validations-5nov`, voir O).
-(a) Bouton de la phase III : « Garde » / « Guard » devient « Bloquer » / « Block » (le geste reste le blocage tenu). Libellé initial et libellés changés en cours de phase dans le code du chapitre ; lecteur d'écran : « Ta garde est brisée » / "Your guard is broken." est conservé volontairement (tranché le 30 octobre, GLOSSAIRE n° 2) : ne pas le changer. Test d'annonce : relire tests/ch2-announce.js (liste BAN, qui contient « garde brisée » / « guard broken » et ne doit pas matcher « Bloquer » / « Block »), puis régénérer TEXTES.md (node tests/ch2-texts.js --write) et relire le diff.
+(a) Bouton de la phase III : « Garde » / « Guard » devient « Bloquer » / « Block » (le geste reste le blocage tenu). Libellé initial et libellés changés en cours de phase dans le code du chapitre ; lecteur d'écran : « Ta garde est brisée » / "Your guard is broken." est conservé volontairement (tranché le 30 octobre, GLOSSAIRE n° 2) : ne pas le changer. Test d'annonce : relire tests/announce.js et la liste BAN de tests/ch2-lib.js (liste BAN, qui contient « garde brisée » / « guard broken » et ne doit pas matcher « Bloquer » / « Block »), puis régénérer TEXTES.md (node tests/ch2-texts.js --write) et relire le diff.
 (b) Règle de série sur les illusions : esquiver une illusion n'est pas une faute de série. La faute n'existe que si le joueur reçoit le coup de retour, donc un dégât. Mettre à jour fooled() et la partie 4 de tests/ch2-input.js (aujourd'hui : l'illusion esquivée casse la série, même si le retour est esquivé). Ne pas toucher à DG.backTurn ni à DG.backWin (valeurs provisoires).
 (c) [Fait, voir section O ; textes reçus le 5 novembre] Carte de défaite du Chapitre II : un simple texte, sur le modèle du Chapitre I. Certaines versions cachent un conseil, par exemple contre la Voix : « Le Veilleur n'a pas su distinguer les illusions… » (exemple d'intention, pas un texte validé). Textes à fournir (projet Lore) : ne rien rédiger ni coder avant de les recevoir.
 Non concernés : valeurs provisoires (SP, DG.backWin, HULL, SHOCK.form), Difficile du Chapitre II, onomatopées CLANG / KRAKOOM / KRAAAK (validées, rien à changer).

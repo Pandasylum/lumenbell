@@ -198,7 +198,7 @@ jobs:
           node ch2-input.js
           node title.js
           node ch2-retouches3.js
-          node ch2-announce.js
+          node announce.js
       - name: Chapitre II - bot (lancement manuel seulement)
         if: github.event_name == 'workflow_dispatch' && inputs.bot
         working-directory: tests
