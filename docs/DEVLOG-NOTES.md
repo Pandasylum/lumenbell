@@ -552,3 +552,5 @@
 - Aux Échos, le reflet du Veilleur se dresse hors de l'eau et la frappe par-dessous ; à la danse des miroirs, le trait ricoche de miroir en miroir, chaque rebond bien visible.
 - Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
 - Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.
+- Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
+- Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».
