@@ -1,5 +1,5 @@
 // Chapitre II, phase II (l'Ancien de Rouille) : lot 3b, sorts, ripostes et contres de rage de la maquette (docs/decisions/2026-11-30-c2-p2-maquette.md).
-// 1. aucun calque ajouté (nombre de createElement('canvas') du dist = 10, comme avant le lot) ;
+// 1. aucun calque ajouté (nombre de createElement('canvas') du dist = 10 pour la phase II ; +1 depuis le lot P3 forme I : le point de création unique de 41-beacon-da.js, soit 11) ;
 // 2. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; chargeFx / apotheoseFx réutilisés ;
 // 3. chaque riposte (harpon, onde, double onde, combo de l'ancre) et le contre de rage (nuage de rouille) se dessinent sans erreur, frappent à l'instant
 //    du jeu (hitAt) : S.kingHitT = début du contre + hitAt, et la durée du contre n'a pas changé ;
@@ -11,7 +11,7 @@ const errs=[];
 const dist=fs.readFileSync(path.join(__dirname,'..','site/ch2/index.html'),'utf8');
 (async()=>{
  const nCv=(dist.match(/createElement\('canvas'\)/g)||[]).length;
- if(nCv!==10)errs.push('calques : '+nCv+' createElement(canvas) au lieu de 10');
+ if(nCv!==11)errs.push('calques : '+nCv+' createElement(canvas) au lieu de 11');
  if(!dist.includes("meca:!S.cine&&S.mode!=='ko'"))errs.push('crans mecaniques : non appliques a toutes les scenes');
  if(!/chargeFx\(k,Z\.charge\[0\]/.test(dist)||!/apotheoseFx\(k,hk,Z\.end/.test(dist))errs.push('contre de rage : chargeFx / apotheoseFx non reutilises');
  const b=await launch(),{pg,errs:perr}=await open(b);

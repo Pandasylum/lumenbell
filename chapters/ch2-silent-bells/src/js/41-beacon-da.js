@@ -3,6 +3,7 @@
    Tout ce qui ne bouge pas est pré-calculé une fois (ciel, mer, plancher, bâton, pièces, chaînes, racines, fenêtres), au premier appel (DA3()).
    Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (41-beacon-da-game.js). */
 const DA3=(()=>{let L=null;const bati=()=>{
+const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
 /* >>> en-tête de la maquette (M3) */
 const W=960,H=540,G=424,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -14,10 +15,10 @@ function ridge(c,base,amp,seed,col){const r=rnd(seed),p=new Path2D();p.moveTo(0,
 /* >>> outils de pièce (M3) */
 const K=5/3;
 const P=d=>new Path2D(d);
-function calque(fn){const e=document.createElement('canvas');e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);fn(x);return e}
+function calque(fn){const e=nouvCalque();e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);fn(x);return e}
 function pose(c,e,a=1){c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(e,0,0);c.restore()}
 /* un seul liseré de lumière : le bord de la silhouette tourné vers la source */
-function lisere(src,dx,dy,col){const e=document.createElement('canvas');e.width=src.width;e.height=src.height;const x=e.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.drawImage(src,dx*K,dy*K);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,e.width,e.height);return e}
+function lisere(src,dx,dy,col){const e=nouvCalque();e.width=src.width;e.height=src.height;const x=e.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.drawImage(src,dx*K,dy*K);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,e.width,e.height);return e}
 /* pièce : aplat, ombre portée sur ce qui est dessous seulement, quelques plans nets */
 function pc(c,d,fill,plans=[],ao=8){const p=P(d);c.save();c.globalCompositeOperation='source-atop';c.shadowColor='rgba(5,0,14,.9)';c.shadowBlur=ao*K;c.shadowOffsetY=2.5*K;c.fillStyle='rgba(8,0,18,.75)';c.fill(p);c.restore();
  c.fillStyle=fill;c.fill(p);c.save();c.clip(p);plans.forEach(([d2,col,f])=>{c.save();if(f)c.filter=`blur(${f*K}px)`;c.fillStyle=col;c.fill(P(d2));c.restore()});c.restore();return p}
@@ -90,15 +91,15 @@ const TX=686, GOR='#ffe9a0', CRM='#fffbea';
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lp=(a,b,k)=>a+(b-a)*k;
 const eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, eo=k=>1-(1-k)*(1-k), ei=k=>k*k;
 const seg01=(t,a,d)=>cl((t-a)/d);
-function couche(){const e=document.createElement('canvas');e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);return [e,x]}
+function couche(){const e=nouvCalque();e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);return [e,x]}
 
 /* ---------- le décor : les récifs, la mer retirée, une lune immense derrière le Phare ---------- */
 function piece(fn,px,py,w=360,h=360,rim=true,tex=true){
-  const e=document.createElement('canvas');e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');
+  const e=nouvCalque();e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');
   x.setTransform(K,0,0,K,(w/2-px)*K,(h/2-py)*K);fn(x);
   const box=[px-w/2,py-h/2,w,h];
   if(tex){touches(x,box,Math.round(w*h/190),'rgba(224,132,80,.10)',201+(w|0),1.5,14,3);touches(x,box,Math.round(w*h/240),'rgba(2,6,10,.20)',207+(h|0),1.6,16,3.4);touches(x,box,Math.round(w*h/760),'rgba(90,180,160,.11)',213,1.57,18,2.4)}
-  const out=document.createElement('canvas');out.width=e.width;out.height=e.height;const o=out.getContext('2d');o.drawImage(e,0,0);
+  const out=nouvCalque();out.width=e.width;out.height=e.height;const o=out.getContext('2d');o.drawImage(e,0,0);
   if(rim){const a=lisere(e,-1.7,1.3,'#b8f2dc'),b=lisere(e,1.4,.5,'#ffd890');o.globalAlpha=.9;o.drawImage(a,0,0);o.globalAlpha=.24;o.drawImage(b,0,0)}
   return{img:out,w,h,px,py}}
 function mettre(c,p,q){if(!p||q.a===0)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx??q.s??1,q.sy??q.s??1);if(q.a!=null)c.globalAlpha*=q.a;c.drawImage(p.img,-p.w/2,-p.h/2,p.w,p.h);c.restore()}
@@ -307,7 +308,7 @@ function brin(c,p,e,al=1){c.save();c.globalAlpha=.55*al;c.strokeStyle='rgba(0,4,
 function racines(c,t){for(const d of[-1,1]){chair(c,[[TX+d*18,G-262],[TX+d*96,G-250],[TX+d*70,G-190],[TX+d*92,G-168]],13,.9);chair(c,[[TX+d*92,G-168],[TX+d*128,G-140],[TX+d*96,G-110],[TX+d*108,G-96]],15,.9);chair(c,[[TX+d*104,G-96],[TX+d*146,G-58],[TX+d*122,G-14],[TX+d*182,G+5]],18,.25)}}
 /* >>> A18 : ciel, mer, horizon, sol et bâton (calques fixes pré-calculés une fois) */
 const AV=32;
-const mk=()=>{const e=document.createElement('canvas');e.width=1600;e.height=900;return e};
+const mk=()=>{const e=nouvCalque();e.width=1600;e.height=900;return e};
 const img=(c,e)=>c.drawImage(e,0,0,W,H);
 const BG2=mk();
 (function(){let c=BG2.getContext('2d');c.scale(5/3,5/3);const r=rnd(22);
@@ -352,7 +353,7 @@ function decor(c,t,dy){c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRe
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
 const POSE0=()=>{const p={};LISTE.forEach(([n,,,T])=>p[n]=abs({...T}));return p};
 /* un calque fixe rogné : (ox,oy,w,h) en repère de maquette */
-function calqueRogne(ox,oy,w,h,fn){const e=document.createElement('canvas');e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');x.setTransform(K,0,0,K,-ox*K,-oy*K);fn(x);return{e,ox,oy,w,h}}
+function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');x.setTransform(K,0,0,K,-ox*K,-oy*K);fn(x);return{e,ox,oy,w,h}}
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
