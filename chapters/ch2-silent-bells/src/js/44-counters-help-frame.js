@@ -129,34 +129,59 @@ function apotheoseFx(k,kb,kc,x,y,flash){
 function reflet(x,y,s,sy,al){ctx.save();ctx.translate(x,y);ctx.scale(s,s*sy);ctx.globalAlpha*=al;glowC(0,-34,56,'255,190,90',.4);
   ctx.fillStyle='#f0b25a';ctx.beginPath();ctx.moveTo(-9,-40);ctx.lineTo(9,-40);ctx.lineTo(15,0);ctx.lineTo(-15,0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(0,-50,7.5,0,Math.PI*2);ctx.fill();
   ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(15,-22,3.2,0,Math.PI*2);ctx.fill();ctx.restore()}
-/* echoes: his reflection stands up out of the water, runs under the hall and strikes the real Voice from below; the false ones dissolve */
+/* the spectacle of the rage counters (Echoes, Cry, mirror dance): rays and rings of amber round a point, local (never a full-screen flash, no veil), only after the series is closed
+   (no attack is in the air then). t = 0..1 over the burst; n rays of length len, width w. `SPEC`: end = k at which the aftermath stops (the riposte lasts until 1). */
+const SPEC={end:.88};
+function rayBurst(x,y,t,n,len,w,al){if(t<=0||t>=1)return;const e=eout(t);ctx.save();ctx.lineCap='round';
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.2,l=(i%2?.6:1)*len,r0=len*.08+e*l*.55,r1=r0+l*.45*(1-t)+4,c=Math.cos(a),s=Math.sin(a);
+    ctx.strokeStyle=`rgba(255,190,70,${.35*al*(1-t)})`;ctx.lineWidth=w*2.6;ctx.beginPath();ctx.moveTo(x+c*r0,y+s*r0);ctx.lineTo(x+c*r1,y+s*r1);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,244,206,${al*(1-t)})`;ctx.lineWidth=w;ctx.stroke()}
+  for(let j=0;j<3;j++){const v=(t-j*.12)/.7;if(v>0&&v<1){ctx.strokeStyle=`rgba(255,214,130,${al*(1-v)})`;ctx.lineWidth=7*(1-v)+1;ctx.beginPath();ctx.arc(x,y,len*.12+len*.7*eout(v),0,Math.PI*2);ctx.stroke()}}
+  glowC(x,y,len*.8*(1-t)+30,'255,200,110',.75*al*(1-t));ctx.restore()}
+const specT=(k,a)=>(k-(a==null?KH:a))/(SPEC.end-(a==null?KH:a));
+/* echoes: his reflection stands up out of the water (rings on the water), runs under the hall leaving afterimages and strikes the real Voice from below in a column of amber;
+   the false ones dissolve in bursts */
 function counterEcho(k){
   const vp=voicePos(0),V={x:vp.x,y:vp.y-84},u=clamp(k/KH,0,1),R=FRZ.echo.rise;
-  if(k>=0&&k<KH){if(u<R)reflet(HX+10,GY+4,1,-Math.cos(Math.PI*u/R),1);
-    else{const w=eio((u-R)/(1-R)),q=bz({x:HX+10,y:GY},{x:V.x-70,y:GY+60},V,w);reflet(q.x,q.y,1-.4*w,1,1)}}
-  if(k>=KH&&k<CNT2.to){counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));
-    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.2,0,1);if(f<1){glowC(p.x,p.y-60*VK[i],70*(1-f)+24,'255,200,110',.6*(1-f));sparkOut(p.x,p.y-60*VK[i],f,8,40,.9)}}}}
-/* mirror dance (final assault): the shot bounces from mirror to mirror, one segment each in equal time between FRZ.dance.from and the impact, each bounce lights its mirror (flare, rings)
-   and stays readable for FRZ.dance.fade, then strikes the face. Three mirrors (not four) so that every bounce lasts long enough to be seen in the time before the impact. */
+  if(k>=0&&k<KH){
+    for(let j=0;j<3;j++){const v=(u-j*.07)/.4;if(v>0&&v<1){ctx.strokeStyle=`rgba(255,214,130,${.8*(1-v)})`;ctx.lineWidth=3*(1-v)+1;ctx.beginPath();ctx.ellipse(HX+10,GY+4,14+90*eout(v),3+14*eout(v),0,0,Math.PI*2);ctx.stroke()}}
+    if(u<R)reflet(HX+10,GY+4,1,-Math.cos(Math.PI*u/R),1);
+    else{const w=eio((u-R)/(1-R)),pt=ww=>bz({x:HX+10,y:GY},{x:V.x-70,y:GY+60},V,ww);
+      for(let j=4;j>=1;j--){const q=pt(Math.max(0,w-j*.07));reflet(q.x,q.y,1-.4*Math.max(0,w-j*.07),1,.32/j+.06)}   // afterimages
+      const q=pt(w);reflet(q.x,q.y,1-.4*w,1,1)}}
+  if(k>=KH&&k<SPEC.end){const t=specT(k),e=(k-CNT2.from)/(CNT2.to-CNT2.from);
+    if(k<CNT2.to)counterImpact(V,e);
+    // the column of amber that rises under the Voice, then the burst on her
+    if(t<.6){const c=1-t/.6;ctx.fillStyle=`rgba(255,170,50,${.35*c})`;ctx.fillRect(V.x-34*c-6,V.y,68*c+12,GY-V.y);ctx.fillStyle=`rgba(255,238,190,${.85*c})`;ctx.fillRect(V.x-10*c-2,V.y,20*c+4,GY-V.y)}
+    rayBurst(V.x,V.y,t,14,150,3,1);
+    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.2,0,1),y=p.y-60*VK[i];if(f<1){glowC(p.x,y,70*(1-f)+24,'255,200,110',.6*(1-f));sparkOut(p.x,y,f,10,50,.9);rayBurst(p.x,y,f,8,60,2,.8)}}}}
+/* mirror dance (final assault): the shot bounces from mirror to mirror, one segment each in equal time between FRZ.dance.from and the impact, each bounce lights its mirror (star, flare, ring)
+   and stays readable for FRZ.dance.fade, the whole path stays lit and fades after the strike; the strike on the Voice is a big star. Three mirrors (not four) so that every bounce
+   lasts long enough to be seen in the time before the impact. */
 function counterDance(k){
   const c=S.cnt,L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},Z=FRZ.dance;
   if(!c.mi)c.mi=mirrorPick(Z.mirrors,HX+150,860);
-  if(k>=Z.from&&k<CNT2.to){
-    const M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),pts=[L,...M,V],n=pts.length-1,w=clamp((k-Z.from)/(KH-Z.from),0,1),h=w*n,si=Math.min(n-1,Math.floor(h)),q=h-si,al=1-clamp((k-KH)/(CNT2.to-KH),0,1)*.7;
-    if(k<KH+.04){const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
-      goldLine(part,6,al);const hd=part[part.length-1];glowC(hd.x,hd.y,36,'255,214,130',.9*al)}
+  if(k>=Z.from&&k<SPEC.end){
+    const M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),pts=[L,...M,V],n=pts.length-1,w=clamp((k-Z.from)/(KH-Z.from),0,1),h=w*n,si=Math.min(n-1,Math.floor(h)),q=h-si,al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);
+    const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
+    goldLine(part,k<KH?7:5,al);if(k<KH){const hd=part[part.length-1];glowC(hd.x,hd.y,44,'255,214,130',.95)}
     for(let i=1;i<n;i++){const kb=Z.from+(KH-Z.from)*i/n,t=(k-kb)/Z.fade;if(t<0||t>=1)continue;const f=1-t,m=pts[i];
-      glowC(m.x,m.y,46+40*t,'255,200,110',.9*f);ctx.fillStyle=`rgba(255,236,190,${.9*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-20);ctx.lineTo(m.x+9,m.y);ctx.lineTo(m.x,m.y+20);ctx.lineTo(m.x-9,m.y);ctx.fill();
-      ctx.strokeStyle=`rgba(255,226,160,${f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+46*t,0,Math.PI*2);ctx.stroke()}
-    if(k>=KH)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from))}}
-/* the Cry: the flame of the lantern swells into a dome of amber that pushes the waves back (one movement), then the great arch behind the Voice cracks */
+      glowC(m.x,m.y,56+50*t,'255,200,110',.95*f);ctx.fillStyle=`rgba(255,240,196,${.95*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-26);ctx.lineTo(m.x+11,m.y);ctx.lineTo(m.x,m.y+26);ctx.lineTo(m.x-11,m.y);ctx.fill();
+      ctx.strokeStyle=`rgba(255,226,160,${f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+52*t,0,Math.PI*2);ctx.stroke();rayBurst(m.x,m.y,t,8,56,2,.9)}
+    if(k>=KH){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));rayBurst(V.x,V.y,specT(k),18,190,3.2,1)}}}
+/* the Cry: the flame of the lantern swells into a dome of amber that pushes the waves back (one movement), shock rings run across the hall, then the great arch behind the Voice cracks
+   and the light bursts out of it */
 const ARCH_C={x:MIR_CX,y:110};
 function counterCri(k){
   const L=frzLamp(),vp=voicePos(0),V={x:vp.x,y:vp.y-84},Z=FRZ.dome;
-  if(k>=0&&k<CNT2.to){const r=Z.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(CNT2.to-KH),0,1);
-    glowC(L.x,L.y,r*1.15,'255,190,90',.3*al);ctx.lineCap='round';
-    [[Z.w[0],`rgba(255,170,70,${.3*al})`],[Z.w[1],`rgba(255,214,130,${.9*al})`],[Z.w[2],`rgba(255,244,214,${al})`]].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.stroke()})}
-  if(k>=KH){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len)}}
+  if(k>=0&&k<SPEC.end){const r=Z.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);
+    glowC(L.x,L.y,r*1.15,'255,190,90',.34*al);ctx.lineCap='round';
+    [[Z.w[0],`rgba(255,170,70,${.3*al})`],[Z.w[1],`rgba(255,214,130,${.9*al})`],[Z.w[2],`rgba(255,244,214,${al})`]].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.stroke()});
+    // the shock rings the dome sends across the hall
+    for(let j=0;j<3;j++){const v=(k-KH*.55-j*.07)/.42;if(v>0&&v<1){const rr=Z.r+560*eout(v);ctx.strokeStyle=`rgba(255,200,100,${.7*(1-v)})`;ctx.lineWidth=9*(1-v)+1.5;ctx.beginPath();ctx.arc(L.x,L.y,rr,Math.PI*1.12,Math.PI*1.88);ctx.stroke()}}}
+  if(k>=KH&&k<SPEC.end){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));const t=specT(k);
+    voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len);
+    rayBurst(ARCH_C.x,ARCH_C.y+40,t,16,210,3.4,1);rayBurst(V.x,V.y,t,10,110,2.6,.9)}}
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
   if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;

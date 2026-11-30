@@ -551,3 +551,4 @@
 - Contres de la Voix Creuse, tous en ambre : les orbes esquivées deviennent des perles qui tournent autour d'elle puis éclatent sur son masque ; les éclats de la pluie sont aspirés par la lanterne puis jaillissent du bâton ; le Cri se contre par un dôme d'ambre qui fêle la grande arche.
 - Aux Échos, le reflet du Veilleur se dresse hors de l'eau et la frappe par-dessous ; à la danse des miroirs, le trait ricoche de miroir en miroir, chaque rebond bien visible.
 - Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
+- Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.

@@ -26,3 +26,10 @@ Déjà refait dans la même PR (dalles fines en porte-à-faux, corbeaux, vide en
 
 ## Code supprimé
 Ancien `counterVolley` à laser et trois orbes, ancien `counterRain` (éclats qui se plantent), `frzPiece` et les éclats dorés suspendus, `ECHO_K`, `chargeFx` / `apotheoseFx` côté Voix (échos, danse, Cri), fissure sur le visage de la Voix.
+
+## Effet spectaculaire des contres de rage (Cri, Échos, danse)
+Ajout (même PR) : gerbes de rayons et anneaux d'ambre locaux (`rayBurst`, table `SPEC`), jamais de flash plein écran ni de voile, et seulement une fois la série close (aucune attaque en l'air ; la pause avant la suivante est de 1,45 s). Les effets durent jusqu'à k = 0,88 de la riposte, dans sa durée.
+- **Cri** : anneaux de choc qui traversent la salle depuis le dôme ; à l'instant d'impact, fissures de la grande arche, gerbe de rayons qui jaillit d'elle et gerbe sur la Voix.
+- **Échos** : cercles sur l'eau au départ, images rémanentes du reflet sur sa course, colonne d'ambre qui monte sous la Voix, gerbe sur elle ; les fausses se dissolvent en gerbes plus petites.
+- **Danse** : étoile et gerbe à chaque rebond, le chemin entier reste allumé puis s'estompe, grande étoile sur la Voix.
+- **Contre ultime** : à signaler : au dernier assaut, la série réussie enchaîne directement l'animation de fin (`VOICE_FX.direct`), il n'y a donc **aucune riposte à habiller** (le contre de la danse ne s'affiche jamais en pratique). Le spectaculaire de la fin appartient aux cinématiques, non touchées ici.
