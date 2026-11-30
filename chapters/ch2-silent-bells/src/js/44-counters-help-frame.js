@@ -112,6 +112,17 @@ function counterDance(k){
       for(let j=0;j<6;j++){const a=j*1.047+i,d=14+34*clamp(t*2,0,1);ctx.fillStyle=`rgba(255,246,204,${f})`;ctx.fillRect(m.x+Math.cos(a)*d-1.5,m.y+Math.sin(a)*d-1.5,3,3)}}
     counterImpact(V,e)}
   apotheoseFx(k,kh,E.end,V.x,V.y,true)}
+/* riposte of the Cry (phase I rage 1): same charge and same apotheosis as the echo, between them the shout sent back, gold rings from the Watcher to the face
+   (no flash on the reflections: that one stays the Echoes') */
+function counterCri(k){
+  const L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
+  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);
+  if(k>CNT2.from&&k<CNT2.to){
+    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),q=clamp(e*CNT2.reach,0,1),al=1-e*.6,a=Math.atan2(V.y-L.y,V.x-L.x);
+    for(let j=0;j<4;j++){const u=q-j*.1;if(u<=0)continue;const r=14+u*70;ctx.save();ctx.translate(lerp(L.x,V.x,u),lerp(L.y,V.y,u));ctx.rotate(a);
+      for(const[w,c]of[[10,`rgba(255,200,90,${.35*al})`],[5,`rgba(255,226,140,${al})`],[2,`rgba(255,250,226,${al})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(0,0,r*.34,r,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
+    counterImpact(V,e)}
+  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
   if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;
@@ -125,7 +136,7 @@ function drawCounter(){
        volley = the blocked orbs fly back in gold; rain = the fragments plant themselves in her face; dance = a ray bouncing between two mirrors;
        wail = the bell of the staff rings and sends a light wave that unsettles the Voice and calms the despair */
     const sp=S.cnt.spell;
-    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='dance')counterDance(k);
+    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='cri')counterCri(k);else if(sp==='dance')counterDance(k);
     else counterVolley(k)}
   else if(S.cnt.k===3)counter3(k);   // 40-boss-drowned-beacon.js
   ctx.restore();

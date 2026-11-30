@@ -1723,7 +1723,7 @@ function hurt(th){
 }
 const SHOCK={shake:13,hitstop:.11,flash:.4,flashDecay:2.2,ringLife:.35,recoilPx:20,recoilDecay:3.5,hurt:.55,
   final:{shake:16,hitstop:.14,flash:.8},
-  hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},dance:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
+  hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},cri:{fx:'impactLight',col:'#e6d4ff',n:14},dance:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
   tint:{2:['#ffffff','#dffcf6','#8fe8d8'],1:['#ffffff','#e2d2ff','#b48cff'],3:['#ffffff','#b8fff4','#4fe0cc']},
   form:{1:{snd:'thud',fx:'bellHit',tint:['#ffffff','#ffd9a0','#ff9a4a'],n:[10,16,10],spd:9,life:.6,g:.5},
         2:{snd:'squelch',fx:'jellyHit',tint:['rgba(210,250,255,.55)','rgba(120,225,255,.45)','rgba(90,190,235,.4)'],n:[8,14,14],spd:5,life:.9,g:.9}}};
@@ -3713,6 +3713,15 @@ function counterDance(k){
       for(let j=0;j<6;j++){const a=j*1.047+i,d=14+34*clamp(t*2,0,1);ctx.fillStyle=`rgba(255,246,204,${f})`;ctx.fillRect(m.x+Math.cos(a)*d-1.5,m.y+Math.sin(a)*d-1.5,3,3)}}
     counterImpact(V,e)}
   apotheoseFx(k,kh,E.end,V.x,V.y,true)}
+function counterCri(k){
+  const L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
+  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);
+  if(k>CNT2.from&&k<CNT2.to){
+    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),q=clamp(e*CNT2.reach,0,1),al=1-e*.6,a=Math.atan2(V.y-L.y,V.x-L.x);
+    for(let j=0;j<4;j++){const u=q-j*.1;if(u<=0)continue;const r=14+u*70;ctx.save();ctx.translate(lerp(L.x,V.x,u),lerp(L.y,V.y,u));ctx.rotate(a);
+      for(const[w,c]of[[10,`rgba(255,200,90,${.35*al})`],[5,`rgba(255,226,140,${al})`],[2,`rgba(255,250,226,${al})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(0,0,r*.34,r,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
+    counterImpact(V,e)}
+  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
   if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;
@@ -3723,7 +3732,7 @@ function drawCounter(){
   if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (64-prologue.js)
   else if(S.cnt.k===2){
     const sp=S.cnt.spell;
-    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='dance')counterDance(k);
+    if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='cri')counterCri(k);else if(sp==='dance')counterDance(k);
     else counterVolley(k)}
   else if(S.cnt.k===3)counter3(k);   // 40-boss-drowned-beacon.js
   ctx.restore();
@@ -4550,7 +4559,7 @@ function rageBanner(n){
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
-const CRI={cris:[[0,1.0,2.45],[1,3.2,4.35],[2,4.8,5.95],[0,6.6,8.25]],fly:.55,hush:.22,end:.4};
+const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -4631,7 +4640,8 @@ function P2(stage,f,b,final,rage){
     [1,2].forEach((src,j)=>{for(let k=0;k<nS;k++){const s=last+E.break1*f+(j*nS+k)*gap;T.push({k:'shard',t0:s,tl:s+E.tl*f,ti:s+E.ti*f,from:src});end=Math.max(end,s+E.ti*f)}});
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
-  const criR=cast('cri',()=>{const C=CRI;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});t+=(C.cris[C.cris.length-1][2]+C.fly+C.end)*f});
+  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
+    const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
     T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl*f,ti:i2,real:true});t=i2-Wl.after*f});
@@ -4661,7 +4671,7 @@ function P2(stage,f,b,final,rage){
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
-  T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
+  T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
 const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);

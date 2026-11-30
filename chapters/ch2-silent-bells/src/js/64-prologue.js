@@ -166,8 +166,9 @@ const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
 /* grand spell « Le Cri » (1st rage of the Voice, every difficulty; maquette c2-grands-sorts-fx SC.p1): four shouts, each one a single dodge: her, a reflection, the other reflection, her again (bigger).
    Seconds, multiplied by f like the other spells (the Normal's rhythm, same in every difficulty); the maquette's durations are indicative: the dodge windows, the recovery and the gap between impacts
    are the game's (spaceImpacts). cris = [who (0 the Voice, 1-2 reflections), start of the breath in, shout] from the start of the spell; the blow lands `fly` s after the shout;
-   hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow. */
-const CRI={cris:[[0,1.0,2.45],[1,3.2,4.35],[2,4.8,5.95],[0,6.6,8.25]],fly:.55,hush:.22,end:.4};
+   hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow.
+   After the 4th blow the echoes take place in a circle round the Watcher and converge in one wave, as at the end of the Echoes rage (VOICE_FX.finish): a 5th dodge. */
+const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -313,8 +314,9 @@ function P2(stage,f,b,final,rage){
     // finish: silence, the echoes take place in a circle round the Watcher, then converge in one wave (Hard: a double crown); one dodge dissolves it
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
-  // rage 1: the Cry. Four real shouts, one dodge each (Hard: the permanent echo answers after it, as after every spell)
-  const criR=cast('cri',()=>{const C=CRI;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});t+=(C.cris[C.cris.length-1][2]+C.fly+C.end)*f});
+  // rage 1: the Cry. Four real shouts, one dodge each, then the echoes' circle (one more dodge; Hard: the permanent echo answers after it, as after every spell)
+  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
+    const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   // wail: a wave crosses the Watcher, then an Illusion on the left throws a second one the other way (two real impacts)
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
@@ -353,7 +355,7 @@ function P2(stage,f,b,final,rage){
   spaceImpacts(T,gap);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
   // the spell the riposte shows: the echo rage (its own counter), a wail, a rain of fragments, otherwise a volley (dance included)
-  T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
+  T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
 const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);

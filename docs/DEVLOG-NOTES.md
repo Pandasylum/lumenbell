@@ -539,3 +539,4 @@
 - Écran de fin de phase II : par la brèche de la coque, on voit le décor de la grande lune, des nuages et du Phare de pierre.
 - Chapitre II, Voix Creuse : la première rage est désormais le Cri. Elle se recroqueville, inspire, son visage s'allume, puis elle se déplie et hurle : une onde file jusqu'au Veilleur. Les reflets crient ensuite l'un après l'autre, puis elle, plus grande, et les arches se fendent. Quatre esquives.
 - En Difficile, l'écho permanent répond aussi après le Cri.
+- Le Cri démarre aussitôt après le rugissement et se termine par le cercle des échos qui convergent ; son contre renvoie le cri en anneaux d'or vers le visage de la Voix.
