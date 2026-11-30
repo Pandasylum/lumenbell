@@ -101,10 +101,8 @@ function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT
 function bg1(){
   bgLayer('1a',0,GY+2,CALE.layerA);
   drawCloches(rt);
-  // the hatch from the mirror hall, seen from below: only its dark opening in the beams (the light cone, the brackets and the broken chain of the old hold are gone: not in the maquette)
-  {const hx=HATCH.x;ctx.fillStyle='#050a0b';ctx.fillRect(hx-60,0,120,30);
-   if(S.camDY>0){ctx.fillStyle='#0b1618';ctx.fillRect(-20,-S.camDY-20,W+40,S.camDY+20);const sg=ctx.createLinearGradient(0,-S.camDY,0,0);sg.addColorStop(0,'rgba(79,224,204,.25)');sg.addColorStop(1,'rgba(79,224,204,.05)');ctx.fillStyle=sg;ctx.fillRect(hx-60,-S.camDY,120,S.camDY);
-     ctx.strokeStyle='rgba(205,250,242,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx-60,-S.camDY);ctx.lineTo(hx-60,0);ctx.moveTo(hx+60,-S.camDY);ctx.lineTo(hx+60,0);ctx.stroke()}}
+  // the ceiling and its hatch seen from below (maquette A15, 54-cine-ancien.js): the leaf opens for the Watcher's drop, then stays shut all through the fight
+  CA.ceiling();
   ctx.lineCap='butt';ctx.lineWidth=3;
   bgLayer('1c',GY-4,H,CALE.layerC);
   CALE.lights(HX+64.7,692,1+.05*Math.sin(rt*Math.PI*6)+.03*Math.sin(rt*Math.PI*14));

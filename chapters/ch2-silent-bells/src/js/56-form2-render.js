@@ -233,17 +233,18 @@ function cineBoss(){
     const since=u>=1?(t-T0-N*TS):(f*TS),dip=since<.28?Math.sin(since/.28*Math.PI)*7:0;
     S.walkLegs=legs;S.bodyBob=(u<1?-lift*.25:0)+dip;const tilt=u<1?(si%2?1:-1)*.02*Math.sin(Math.PI*f):0,bob=0;
     for(let i=0;i<N;i++){if(t>=T0+(i+1)*TS&&once('st'+i)){S.shake=17;dust(30,true);const sw=i%2,fxp=700+lerp(330,0,(i+1)/N)+(sw?38:-38)-S2;burst(fxp,GY,20,'#8a7a6a',3.5,.7,.25);burst(fxp,GY,8,'#bfe9df',3,.4,.3)}}
-    // the anchor lies on the floor of the hold until the King hauls it up by its chain and slings it on his back
-    const C=CINE_P2;S.noAnchor=t<C.slung;
-    if(t<C.slung){const AF=ANCHOR_FLOOR,AB={x:700+80+Math.cos(ARM_BACK)*82,y:GY-202+Math.sin(ARM_BACK)*82,a:BACK_DIR};
-      const e=eio(clamp((t-C.lift)/(C.slung-C.lift),0,1)),q={x:lerp(AF.x,AB.x,e),y:lerp(AF.y,AB.y,e)-Math.sin(Math.PI*e)*90,a:lerp(AF.a,AB.a,e)};
-      ctx.save();if(e===0){ctx.beginPath();ctx.rect(0,0,W,GY+4);ctx.clip()}drawAnchor(q.x,q.y,Math.cos(q.a),Math.sin(q.a),0);ctx.restore();
-      if(t>C.haul){const hand={x:700+dx+76,y:GY-120},ring={x:q.x-Math.cos(q.a)*38,y:q.y-Math.sin(q.a)*38},k=eout(clamp((t-C.haul)/.25,0,1));
-        chainLinks(hand.x,hand.y,lerp(hand.x,ring.x,k),lerp(hand.y,ring.y,k),e>0?-10:14,'#4a2a18')}
-      if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}}
+    // the anchor lies flat on the floor of the hold until the King hauls it up by its chain and slings it on his back (maquette A15: drawing; the beats are CINE_P2)
+    const C=CINE_P2,hk=CA.haul(t);S.noAnchor=t<C.slung;S.cineBras=hk.bras;S.bodyBob+=hk.br;
+    const AF=ANCHOR_FLOOR,hand=CA.farHand(dx,S.bodyBob,hk.bras),mm=CA.mt(t),LD=CINE_A.land;
+    // the Watcher drops through the hatch and lands (the leaf shuts behind him: bg1)
+    S.heroDY=CA.drop(t);if(mm>=LD.t&&once('land'))S.shake=Math.max(S.shake,5);
+    CA.dust(HX,GY+2,CA.sg(mm,LD.t,LD.d),90,3);
+    if(t<C.slung)CA.anchor(t,hand,false);
+    if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}
     // then swung down into the floor
     if(t>=4.75&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
-    ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
+    ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt+hk.lean);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
+    if(t<C.slung)CA.anchor(t,hand,true);
     if(t>=5.75&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
     if(S.impT){const q=gt-S.impT;if(q<1.1){const r=q*520;ctx.strokeStyle=`rgba(210,250,240,${.8*(1-q/1.1)})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(S.impX,GY+4,r,r*.08,0,0,Math.PI*2);ctx.stroke();
         ctx.strokeStyle=`rgba(20,12,8,${.9*(1-q/1.1)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX-30,GY+12);ctx.lineTo(S.impX-56,GY+6);ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX+26,GY+14);ctx.lineTo(S.impX+50,GY+8);ctx.stroke()}
@@ -258,13 +259,15 @@ function cineBoss(){
     hullDebris(t-C.collapse);
     // the anchor slips off his back and plants itself behind him
     S.noAnchor=t>.6;
-    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));drawAnchorAt({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
+    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
     // the King kneels and tolls one last time; the parasite's light shows in his heart
     const sink=eio(clamp((t-1)/.8,0,1))*45;
     if(t<1)S.shake=Math.max(S.shake,3);
     if(moon>0)moonCone(moon);
+    S.omit=CA.omitAt(t);   // maquette A15: the harpoon, the shoulder bells, the left arm and the fist fall off and stay on the floor
     kingKneel(sink);
     if(moon>0)moonOnKing(sink,moon);
+    CA.fallen(t,sink,moon);
     if(t>1.4&&t<3){const a=1-(t-1.4)/1.6;ctx.strokeStyle=`rgba(240,226,184,${a*.8})`;ctx.lineWidth=3;for(let i=0;i<4;i++){const r=30+((t-1.4)*90+i*35)%140;ctx.beginPath();ctx.arc(694,GY-226+sink,r,Math.PI*.1,Math.PI*.9,true);ctx.stroke()}S.shake=Math.max(S.shake,2)}
     // the Watcher braces while the hull comes down
     S.heroDY=0;S.heroPose=col>0&&col<1?{staffA:-1.9,lean:-.1}:null;
@@ -285,7 +288,7 @@ function cineOverlay(){
   if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
   if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
-  if(ph===1&&k==='in')title(t,6.3,PH[1].eye(),PH[1].boss(),CH_COL[2]);
+  if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));CA.title(t,6.3,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
   if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,5.8,PH[3].eye(),shat,CH_COL[2])}
