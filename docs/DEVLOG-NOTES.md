@@ -528,3 +528,4 @@
 - Chapitre II, phase II : le coup final contre l'Ancien monte en puissance : chaque onde de choc est plus forte que la précédente, la salle retient son souffle avant la dernière, puis un énorme choc l'abat dans un éclat blanc.
 - Tous les boutons (menus, pause, hub, deux chapitres) : plus aucun rectangle autour d'un bouton ; au clavier, le bouton sélectionné prend le fond du survol, qui suit sa forme.
 - Jouer aux flèches en combat n'affiche plus de sélection sur les boutons ; Tab et les flèches dans les menus la montrent toujours.
+- Chapitre II, phase I : la clochette sonne et son écho, de plus en plus large, remonte vers la Voix, étouffe ses pleurs et l'atteint ; le tir du contre ultime ricoche sur quatre miroirs de la salle, chacun s'illuminant au rebond, avant de la toucher.
