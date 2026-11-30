@@ -84,13 +84,18 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
   const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');c.save();c.translate(2.5,0);c.fillStyle='rgba(150,225,205,.55)';c.fill(b);c.restore();c.fillStyle=lg(c,-26,0,26,0,[[0,'#2a1611'],[.45,'#6a3a24'],[1,'#33201a']]);c.fill(b);
   brush(c,b,[-28,0,56,46],26,'rgba(79,170,150,.38)',90+i,1.6,12,3);c.fillStyle='#1a0e0a';c.fillRect(-30,43,60,6);c.beginPath();c.arc(0,53,4.5,0,TAU);c.fill();c.restore()},{k:SC}))}
 return{layerA,layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
-/* heavy slow pendulum from the attachment: own period and phase per bell; the swing grows with the big impacts and the rages
-   (it follows S.shake, which they raise) then dies down slowly. Looks only: nothing in the game reads it. */
-const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],base:.03,gain:.34,decay:4.2,full:14};
-let cloE=0,cloT=null;
+/* heavy slow pendulums: each bell is a damped spring (own period) that a screen shake kicks the moment it starts, so the swing
+   begins with the impact, in step with it, then dies down by itself (decay, s). Looks only: nothing in the game reads it. */
+const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4};
+let cloT=null,cloSh=0,cloS=null;
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
-  cloE=Math.max(cloE*Math.exp(-dt/K.decay),Math.sqrt(clamp((S.shake||0)/K.full,0,1)));
-  CALE.CLOCHES.forEach(([x,l,s],i)=>{const c=CALE.clocheSprite(x,l,s,i),a=(K.base+K.gain*cloE)*Math.sin(Math.PI*2*t/K.per[i]+K.ph[i]);
+  if(!cloS)cloS=CALE.CLOCHES.map(()=>({a:0,v:0}));
+  const sh=S.shake||0,d=sh-cloSh;cloSh=sh;const kick=d>K.min?Math.min(1,d/K.full):0;
+  CALE.CLOCHES.forEach(([x,l,s],i)=>{const q=cloS[i],w=2*Math.PI/K.per[i];
+    if(kick)q.v+=K.dir[i]*kick*K.kick*w;
+    for(let n=0;n<4&&dt;n++){const h=dt/4;q.v+=(-w*w*q.a-(2/K.decay)*q.v)*h;q.a+=q.v*h}
+    q.a=clamp(q.a,-K.max,K.max);
+    const c=CALE.clocheSprite(x,l,s,i),a=q.a+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
 function bg1(){
