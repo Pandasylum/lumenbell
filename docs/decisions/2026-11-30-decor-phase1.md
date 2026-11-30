@@ -1,6 +1,6 @@
 # 2026-11-30 · Chapitre II, phase I : nouveau décor, salle close au pied du phare de pierre
 
-Branche `c2/bloc-retours` (PR 216). Classe visuel. **Remplace** le décor vivant des fenêtres (2026-11-30-decor-vivant-phase1.md : mer, houle, mâts, brume marine, grosse vague, reflet de lune, petites arches) et l'ancien fond de la salle (A14). Aucun texte, aucun effet sur le jeu, aucun tirage du combat. Réglages PROVISOIRES : tables `DECOR`, `WINCH`, `ROPES`, `DRIPS` (`24-backgrounds.js`), `FRZ` (`44-counters-help-frame.js`).
+Branche `c2/bloc-retours` (PR 216). Classe visuel. **Remplace** le décor vivant des fenêtres (2026-11-30-decor-vivant-phase1.md : mer, houle, mâts, brume marine, grosse vague, reflet de lune, petites arches) et l'ancien fond de la salle (A14). Aucun texte, aucun effet sur le jeu, aucun tirage du combat. Réglages PROVISOIRES : tables `DECOR`, `WINCH`, `ROPES`, `HALL_DRIPS` (`24-backgrounds.js`), `FRZ` (`44-counters-help-frame.js`).
 
 ## Décor (couche fixe pré-rendue `mirFrame`)
 - Inchangée : la grande arche lumineuse derrière la Voix (seul grand point lumineux avec la lanterne), ses claveaux et ses fissures.

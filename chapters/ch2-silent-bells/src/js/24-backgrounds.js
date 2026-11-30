@@ -144,13 +144,13 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
    DECOR: x in game px, y in mockup units (floor 424, laid on the game floor by MIR_DY). All colours stay darker than the characters and the attacks.
    WINCH: x / y of the axle, r of the wheel, drum = radius of the drum the chains leave, sag = slack of the chains at rest (px), q = where on each leaf they hold (0 hinge .. 1 free edge),
    turns = turns of the wheel over the whole opening, jolt = jolt of a big attack (px, shake rise needed `min`, `full` = rise for the full jolt, decay s), vib = vibration of the chains (px).
-   ROPES = [x, length, period s, amplitude px]; DRIPS = [x, period s]; DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
+   ROPES = [x, length, period s, amplitude px]; HALL_DRIPS = [x, period s]; HALL_DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
 const DECOR={pil:[351,585],pw:14,vault:{cx:468,y0:36,spring:130,in0:70,in1:150},beam:{y0:98,y1:112,x0:352,x1:584},
   stair:{x:190,n:7,w:22,h:20},mir:{x0:240,x1:320,y0:150,y1:396},mir2:{x0:906,x1:944,y0:200,y1:292},
   deb:[[64,5,2.2],[132,7,1.3],[286,4,3.1],[640,6,.7],[904,7,2.6],[702,4,1.9]]};
 const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,pre:1.2,jolt:3.2,min:5,full:14,decay:.5,vib:4};
 const ROPES=[[118,92,7.3,5],[292,64,8.6,4],[884,84,6.7,5],[934,60,9.1,4],[420,46,7.9,3]];
-const DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],DRIP={fall:.55,ring:.9};
+const HALL_DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],HALL_DRIP={fall:.55,ring:.9};
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
 const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>{const q=mulberry(k);
   return{y,h,a,b:[...Array(8)].map(()=>({px:q()*1100-60,w:90+q()*170,py:q()*h*.4,ph:q()*6}))}});
@@ -253,9 +253,9 @@ function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
   ctx.save();ctx.lineCap='round';for(const[x,l,per,am]of ROPES){const s=Math.sin(rt*2*Math.PI/per+x)*am,y0=y+(x===420?112:78);
     ctx.beginPath();ctx.moveTo(x,y0);ctx.quadraticCurveTo(x+s*.35,y0+l*.55,x+s,y0+l);ctx.strokeStyle='#050302';ctx.lineWidth=4.2;ctx.stroke();ctx.strokeStyle='#2c1d12';ctx.lineWidth=2.4;ctx.stroke();ctx.strokeStyle='rgba(220,170,120,.16)';ctx.lineWidth=.8;ctx.stroke()}ctx.restore();
   // drips: a drop falls, a ring opens on the water
-  for(const[x,per]of DRIPS){const u=(rt+x*.013)%per,f=u/DRIP.fall;
+  for(const[x,per]of HALL_DRIPS){const u=(rt+x*.013)%per,f=u/HALL_DRIP.fall;
     if(f<1)ell(x,50+y+f*f*(GY-y-50),1.3,3,'rgba(170,235,230,.32)');
-    else{const q=(u-DRIP.fall)/DRIP.ring;if(q<1){ctx.strokeStyle=`rgba(190,240,232,${.3*(1-q)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,GY+4,3+16*q,1+3.5*q,0,0,Math.PI*2);ctx.stroke()}}}
+    else{const q=(u-HALL_DRIP.fall)/HALL_DRIP.ring;if(q<1){ctx.strokeStyle=`rgba(190,240,232,${.3*(1-q)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,GY+4,3+16*q,1+3.5*q,0,0,Math.PI*2);ctx.stroke()}}}
   // the wheel of the winch: turns with the opening, jolts at the big attacks
   const c=wheelSprite();ctx.save();ctx.translate(Z.x,Z.y+y+TRE.j);ctx.rotate(TRE.ang+TRE.amp*Math.sin(rt*29)*.03);ctx.drawImage(c,-c.width/SC/2,-c.height/SC/2,c.width/SC,c.height/SC);ctx.restore()}
 /* the mist of the mirror hall: it drifts low on the water */
