@@ -313,7 +313,7 @@ function P2(stage,f,b,final,rage){
     // finish: silence, the echoes take place in a circle round the Watcher, then converge in one wave (Hard: a double crown); one dodge dissolves it
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
-  // rage 1: the Cry. Four real shouts, one dodge each; no permanent-echo orb after it (4 dodges)
+  // rage 1: the Cry. Four real shouts, one dodge each (Hard: the permanent echo answers after it, as after every spell)
   const criR=cast('cri',()=>{const C=CRI;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});t+=(C.cris[C.cris.length-1][2]+C.fly+C.end)*f});
   // wail: a wave crosses the Watcher, then an Illusion on the left throws a second one the other way (two real impacts)
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
@@ -343,11 +343,12 @@ function P2(stage,f,b,final,rage){
   else if(final){dance();rageEcho()}
   else{
     const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
-    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()},echoR];   // the Echoes (first rage of the Voice before the Cry) fall into the rotation after rage 1
+    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
     pick(stage?p1:p0)();
+    // the echo only comes during the rages, never in this rotation
   }
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
-  if(K==='hard'&&rage!==1)spacePE(T,casts,f,gap);
+  if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release

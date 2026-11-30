@@ -538,4 +538,4 @@
 - Dans les fonds de combat de la phase II, la silhouette plate du phare est remplacée par le même Phare de pierre, au même endroit.
 - Écran de fin de phase II : par la brèche de la coque, on voit le décor de la grande lune, des nuages et du Phare de pierre.
 - Chapitre II, Voix Creuse : la première rage est désormais le Cri. Elle se recroqueville, inspire, son visage s'allume, puis elle se déplie et hurle : une onde file jusqu'au Veilleur. Les reflets crient ensuite l'un après l'autre, puis elle, plus grande, et les arches se fendent. Quatre esquives.
-- L'ancienne première rage (les Échos) revient parmi les attaques normales de la Voix, après sa première rage.
+- En Difficile, l'écho permanent répond aussi après le Cri.
