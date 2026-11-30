@@ -543,3 +543,5 @@
 - Chapitre II : un contre rend toujours 1 PV à l'Ancien de Rouille. En Difficile, la 2e rage de la Voix laisse au Veilleur le temps de récupérer entre deux impacts, même après un appui tardif.
 - Chapitre II, décors : par la brèche de la cale, la lune et le Phare de pierre ; dans la salle des miroirs, par l'ogive et les arches, une mer de nuit, de la brume et des mâts d'épaves penchés.
 - Contre des volées de la Voix : chaque éclat esquivé reste suspendu et devient doré ; après une série sans faute, tous repartent ensemble vers elle et son visage se fêle comme un miroir.
+- Phase I du Chapitre II : derrière l'ogive et les petites arches, la mer de nuit glisse en deux bandes, les mâts d'épaves roulent lentement, la brume dérive devant et derrière, et la lune scintille sur l'eau.
+- De temps en temps (20 à 40 s), une grosse vague sombre passe et fait pencher les mâts un peu plus.
