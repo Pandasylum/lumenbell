@@ -1,6 +1,6 @@
 # 2026-11-30 · DA générale des sorts : règle pour le Chapitre II et les chapitres à venir
 
-Décision de Kevin : **tous les sorts du Chapitre II et des chapitres à venir respectent la DA générale** (charte du 27/11, `docs/decisions/2026-11-27-charte-graphique.md`, et les sorts du Chapitre I, référence).
+Décision de Kevin : **tous les sorts ET tous les contres du Chapitre II et des chapitres à venir respectent la DA générale** (charte du 27/11, `docs/decisions/2026-11-27-charte-graphique.md`, et les sorts du Chapitre I, référence).
 
 ## La règle
 - **Aplats nets** : ni dégradé, ni flou (`shadowBlur`, `filter`), ni ombre portée, ni halo radial. Un halo est un **disque plat** `rgba(255,214,110,.55)`.
