@@ -5,7 +5,7 @@ const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
    Phase III entry: the Watcher already stands in the open hull; the camera starts close on him (`revealZ`, on (`revealX`,
    `revealY`)) and pulls back over `reveal` s. Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
-const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,snap:.45,dim:3.8,dimD:1.1};
+const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,dim:3.8,dimD:1.1};
 /* Phase I cinematics, drawing of maquette A13 (docs/decisions/da/maquette-a13-voix.html); the instants are the maquette's, the game's own beats (CINE_P1) are unchanged.
    Entry: the fragments of the great mirror come from the hall mirrors (`born`: start, stagger between fragments, travel), the violet cracks run (`crack`),
    it bursts at `go` (fragments fly off for `goD`) and the Voice unfolds (`birth`); the water shows the keeper late (`lag`: fade in / out) and rings at `ripple`.
@@ -41,7 +41,7 @@ const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,re
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
   S.pulse=t>=G.pulse&&t<G.off?.5-.5*Math.cos(2*Math.PI*PULSE_FX.freq*(t-G.pulse)):0}
 function once(k){if(S.cineDone[k])return false;S.cineDone[k]=1;return true}
-function resetCine(s){s.hatchK=0;s.hatchSnap=0;s.lampDim=0;s.ripT=0;s.cine=null;s.zapT=0;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.tfT=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
+function resetCine(s){s.hatchK=0;s.hatchPre=0;s.lampDim=0;s.ripT=0;s.cine=null;s.zapT=0;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.tfT=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
 function fadeAll(a,c){if(a<=0)return;ctx.fillStyle=`rgba(${c||'0,0,0'},${clamp(a,0,1)})`;ctx.fillRect(0,0,W,H)}
 /* chapter colours (docs/CH2-SPEC.md): II tide turquoise, III roots moss green leaning yellow */
 const CH_COL=LB.CH_COL;   // table commune (shared/js/24-cine.js)

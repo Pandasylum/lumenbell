@@ -8,9 +8,12 @@
             Watcher during `form` s, then converge in a single wave in `conv` s; a well-placed dodge dissolves it (flash + wave of `dis` s);
    direct   Ultimate rage: the last counter kills at once and chains the end animation (no riposte shot before) */
 const VOICE_FX={ring:{t:.6,r0:62,fade:.12},flash:{t:.3,r:110},margin:.1,
-  finish:{silence:.4,n:8,r0:230,rIn:.62,form:.9,conv:.9,dis:.45,after:.5},direct:true};
+  finish:{silence:.4,n:8,r0:230,rIn:.62,form:.9,conv:.9,dis:.45,after:.5},direct:true,late:{slack:.12}};
 /* minimum gap (s) between two impacts of the Voice of which at least one is not real; two real ones keep VX.gap */
 const voiceWin=()=>LB.hero.dur('dodge').act+VOICE_FX.margin;
+/* Hard, rage 2 of the Voice (the Echoes, permanent echo included): no impact lands before the Watcher has recovered, even after the latest press
+   (the press at the very impact: action + recovery), plus `slack` s for the frames. VOICE_FX.late.slack: PROVISIONAL, to tune by eye */
+const lateGap=()=>{const c=LB.hero.dur('dodge');return c.act+c.rec+VOICE_FX.late.slack};
 /* the turquoise glow deep in the mirror (the keeper's lantern, unseen): faint at first, rising as the Voice weakens,
    brightest just before the mirror shatters. MIRROR_GLOW: base / max during the fight, end = before the shattering */
 const MIRROR_GLOW={base:.06,max:.65,end:.95};
@@ -331,9 +334,9 @@ function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A
   ctx.fillStyle='#22423c';ctx.fillRect(-8,6,16,3);ctx.restore()}
 /* phase I end, over the water: the hatch opening on the hold, and the lantern's pulse once it has sunk */
 function sinkGlow(t){
-    // the hatch: the chain snaps, then the leaves swing open (drawn with the hall, so the water reflects it)
+    // the hatch: the winch of the beam starts to turn (`HATCH.pre` s before the leaves lift), the chains tauten, then the leaves are pulled up and stay open (drawn with the hall, so the water reflects it)
     const C=CINE_P1;{const k=clamp((t-C.dim)/C.dimD,0,1);S.lampDim=k>0&&k<1?Math.sin(Math.PI*k)*(Math.sin(t*37)>-.3?1:.6):0}
-    if(t>=C.hatch-C.snap&&once('snap')){S.hatchSnap=1;S.shake=7;const T=hatchTop();burst(HATCH.x,T.y1,18,'#8a4a24',5,.7,.4);MUSIC.fx('chainSlip');MUSIC.fx('clank')}
+    S.hatchPre=clamp((t-(C.hatch-HATCH.pre))/HATCH.pre,0,1);if(S.hatchPre>0&&once('winch')){MUSIC.fx('chainSlip');MUSIC.fx('clank')}
     S.hatchK=eio(clamp((t-C.hatch)/.8,0,1));if(S.hatchK>0&&once('hatch')){MUSIC.fx('plant');S.shake=6}
     if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK);
   if(t<CINE_P1.drop+CINE_P1.fall)return;const vp=voicePos(0),q=lanternPos(t,vp.x,vp.y-96),p=.5+.5*Math.sin(t*3.4);

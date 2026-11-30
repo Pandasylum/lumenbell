@@ -540,3 +540,15 @@
 - Chapitre II, Voix Creuse : la première rage est désormais le Cri. Elle se recroqueville, inspire, son visage s'allume, puis elle se déplie et hurle : une onde file jusqu'au Veilleur. Les reflets crient ensuite l'un après l'autre, puis elle, plus grande, et les arches se fendent. Quatre esquives.
 - En Difficile, l'écho permanent répond aussi après le Cri.
 - Le Cri démarre aussitôt après le rugissement et se termine par le cercle des échos qui convergent ; son contre renvoie le cri en anneaux d'or vers le visage de la Voix.
+- Chapitre II : un contre rend toujours 1 PV à l'Ancien de Rouille. En Difficile, la 2e rage de la Voix laisse au Veilleur le temps de récupérer entre deux impacts, même après un appui tardif.
+- Chapitre II, décors : par la brèche de la cale, la lune et le Phare de pierre ; dans la salle des miroirs, par l'ogive et les arches, une mer de nuit, de la brume et des mâts d'épaves penchés.
+- Contre des volées de la Voix : chaque éclat esquivé reste suspendu et devient doré ; après une série sans faute, tous repartent ensemble vers elle et son visage se fêle comme un miroir.
+- Phase I du Chapitre II : derrière l'ogive et les petites arches, la mer de nuit glisse en deux bandes, les mâts d'épaves roulent lentement, la brume dérive devant et derrière, et la lune scintille sur l'eau.
+- De temps en temps (20 à 40 s), une grosse vague sombre passe et fait pencher les mâts un peu plus.
+- Phase I du Chapitre II : la salle est close, une voûte sombre entre deux piliers, un grand treuil sous la poutre dont les chaînes tiennent la trappe, un escalier à gauche et un miroir fêlé ; le treuil tressaute aux grosses attaques, les gouttes font des ronds, les cordages se balancent.
+- Au passage vers la phase II, le treuil tourne, les chaînes se tendent et soulèvent la trappe. Au contre des volées, les éclats esquivés chargent la lanterne du bâton, puis partent ensemble vers la Voix.
+- Phase I du Chapitre II : la lanterne du Veilleur éclaire le mur de gauche d'ambre (pierres ocre, mousse vert-de-gris, escalier visible, miroir au reflet chaud), l'arrière-salle de la voûte est en pierre lisible, et les éclats des attaques sont plus vifs, avec un liseré clair.
+- Contres de la Voix Creuse, tous en ambre : les orbes esquivées deviennent des perles qui tournent autour d'elle puis éclatent sur son masque ; les éclats de la pluie sont aspirés par la lanterne puis jaillissent du bâton ; le Cri se contre par un dôme d'ambre qui fêle la grande arche.
+- Aux Échos, le reflet du Veilleur se dresse hors de l'eau et la frappe par-dessous ; à la danse des miroirs, le trait ricoche de miroir en miroir, chaque rebond bien visible.
+- Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
+- Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.
