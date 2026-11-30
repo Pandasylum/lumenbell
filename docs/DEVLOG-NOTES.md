@@ -530,3 +530,4 @@
 - Jouer aux flèches en combat n'affiche plus de sélection sur les boutons ; Tab et les flèches dans les menus la montrent toujours.
 - Chapitre II, phase I : la clochette sonne et son écho, de plus en plus large, remonte vers la Voix, étouffe ses pleurs et l'atteint ; le tir du contre ultime ricoche sur quatre miroirs de la salle, chacun s'illuminant au rebond, avant de la toucher.
 - Chapitre II, début de phase III : la coque du navire s'effondre et laisse voir la mer et le ciel ; la Sans-Fond n'apparaît qu'ensuite, sur ce même décor, sans aucun texte.
+- Chapitre II (à venir) : la mer et le ciel autour du Phare se remplissent, lune, épaves et récifs, et le vieux phare de pierre a partout la même silhouette.
