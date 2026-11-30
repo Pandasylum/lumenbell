@@ -86,10 +86,10 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
 return{layerA,layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
 /* heavy slow pendulum from the attachment: own period and phase per bell; the swing grows with the big impacts and the rages
    (it follows S.shake, which they raise) then dies down slowly. Looks only: nothing in the game reads it. */
-const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],base:.022,gain:.11,decay:3.6,full:22};
+const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],base:.03,gain:.34,decay:4.2,full:14};
 let cloE=0,cloT=null;
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
-  cloE=Math.max(cloE*Math.exp(-dt/K.decay),clamp((S.shake||0)/K.full,0,1));
+  cloE=Math.max(cloE*Math.exp(-dt/K.decay),Math.sqrt(clamp((S.shake||0)/K.full,0,1)));
   CALE.CLOCHES.forEach(([x,l,s],i)=>{const c=CALE.clocheSprite(x,l,s,i),a=(K.base+K.gain*cloE)*Math.sin(Math.PI*2*t/K.per[i]+K.ph[i]);
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
