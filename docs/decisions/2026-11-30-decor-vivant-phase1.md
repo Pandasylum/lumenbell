@@ -1,5 +1,7 @@
 # 2026-11-30 · Chapitre II, phase I : le décor vu par l'ogive et les petites arches devient vivant
 
+> **Remplacé le même jour** par `2026-11-30-decor-phase1.md` (salle close, sans fenêtres sur la mer).
+
 Branche `c2/bloc-retours`. Classe visuel. Aucun texte, aucun effet sur le jeu. Réglages : table `MIR_VUE` (`24-backgrounds.js`), tous PROVISOIRES, à régler à l'œil.
 
 ## Ce que le joueur voit

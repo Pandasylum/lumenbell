@@ -5,7 +5,7 @@ const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
    Phase III entry: the Watcher already stands in the open hull; the camera starts close on him (`revealZ`, on (`revealX`,
    `revealY`)) and pulls back over `reveal` s. Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
-const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,snap:.45,dim:3.8,dimD:1.1};
+const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,dim:3.8,dimD:1.1};
 /* Phase I cinematics, drawing of maquette A13 (docs/decisions/da/maquette-a13-voix.html); the instants are the maquette's, the game's own beats (CINE_P1) are unchanged.
    Entry: the fragments of the great mirror come from the hall mirrors (`born`: start, stagger between fragments, travel), the violet cracks run (`crack`),
    it bursts at `go` (fragments fly off for `goD`) and the Voice unfolds (`birth`); the water shows the keeper late (`lag`: fade in / out) and rings at `ripple`.

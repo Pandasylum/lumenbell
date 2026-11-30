@@ -106,7 +106,7 @@ function bg1(fin){
 /* Phase I · the mirror hall at the foot of the Lighthouse: sea stone, arches open on the mist, floating mirror shards,
    a flooded floor that mirrors the hall (mirrorFloor, laid after the figures) and, on a stone step just above the water
    (so the water reflects it), the hatch down to the hold of the wreck: rusted, chained, a muffled bell tolling beneath */
-const HATCH={x:470,w:150,face:16,top:12,toll:7.5,pre:1.2};   // toll: seconds between two muffled tolls under the hatch (phase I)
+const HATCH={x:470,w:150,face:16,top:12,toll:7.5,pre:1.2};   // toll: seconds between two muffled tolls under the hatch (phase I); pre: s before the leaves lift when the winch starts to turn (cinematic phase I -> II)
 function hatchTop(){const h=HATCH,y1=GY-h.face,y0=y1-h.top;return{y0,y1,l0:h.x-h.w/2+10,r0:h.x+h.w/2-10,l1:h.x-h.w/2,r1:h.x+h.w/2}}
 /* k = 0 closed ... 1 open (the winch pulls on the two chains, the leaves swing up on their outer hinges) */
 function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
@@ -133,10 +133,6 @@ function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
 /* the muffled toll under the hatch: a ring on the water at the foot of the step (date in S.hatchRing) */
 function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)return;
   ctx.strokeStyle=`rgba(200,250,240,${.35*(1-q/2)})`;ctx.lineWidth=1.5;for(let i=0;i<2;i++){const r=20+q*70+i*16;ctx.beginPath();ctx.ellipse(HATCH.x,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}
-/* Phase I · the mirror hall: the decor of the A11 mockup, mirror variant (docs/decisions/da/maquette-a11.html), without the Watcher,
-   its lantern or the Voice. The mockup is drawn in its own units (floor G=424): MIR_DY lays it on the game floor (GY).
-   The great mirror is centred on x=735, where the Voice stands, MIR_DX moves the whole stone (pillars, arches, vault) with it.
-   Static parts are cached (mirFrame, mirFloor); the mist and the drips move. The hatch, the shards and mirrorFloor keep their code. */
 /* Phase I · the closed hall at the foot of the Lighthouse (decor of 30 Nov 2026, docs/decisions/2026-11-30-decor-phase1.md; replaces the sea windows and the A14 background).
    Fixed layer (mirFrame, pre-rendered once): the great lit arch behind the Voice (unchanged: the only big source of light with the lantern), the dark stone, a vault in depth
    (two nested arches) between two pillars, the beam and the supports of the winch, a staircase on the left, a cracked mirror and a small one, debris, the fringe of the vault.
@@ -148,7 +144,7 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
 const DECOR={pil:[351,585],pw:14,vault:{cx:468,y0:36,spring:130,in0:70,in1:150},beam:{y0:98,y1:112,x0:352,x1:584},
   stair:{x:190,n:7,w:22,h:20},mir:{x0:240,x1:320,y0:150,y1:396},mir2:{x0:906,x1:944,y0:200,y1:292},
   deb:[[64,5,2.2],[132,7,1.3],[286,4,3.1],[640,6,.7],[904,7,2.6],[702,4,1.9]]};
-const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,pre:1.2,jolt:3.2,min:5,full:14,decay:.5,vib:4};
+const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
 const ROPES=[[118,92,7.3,5],[292,64,8.6,4],[884,84,6.7,5],[934,60,9.1,4],[420,46,7.9,3]];
 const HALL_DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],HALL_DRIP={fall:.55,ring:.9};
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
