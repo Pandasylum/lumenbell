@@ -21,65 +21,74 @@ function bgLayer(id,y0,y1,fn){
 /* soft cloud of the reefs, one sprite per band b (same radial gradient and ellipse as before, centred in a 344 x 84 box) */
 function cloudSprite(b){
   return DA2.plane('p3','cl'+b,SC,()=>LB.cacheLayer(344,84,x=>{const cg=x.createRadialGradient(172,42,10,172,42,170);cg.addColorStop(0,`rgba(${18+b*6},${36+b*8},${42+b*8},.75)`);cg.addColorStop(1,'rgba(10,30,36,0)');x.fillStyle=cg;x.beginPath();x.ellipse(172,42,170,40,0,0,Math.PI*2);x.fill()},{k:SC}))}
-function rustG(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#1a0d07');g.addColorStop(.4,'#6a3218');g.addColorStop(.6,'#4a2412');g.addColorStop(1,'#140a05');return g}
-/* a rusted bell hanging from the deck beams of the hold */
-let RUSTBELL_G=null;
-function rustBell(x,y,s,sw){ctx.save();ctx.translate(x,y);ctx.rotate(sw);ctx.scale(s,s);
-  ctx.fillStyle=RUSTBELL_G||(RUSTBELL_G=rustG(-26,26));ctx.beginPath();ctx.moveTo(-26,40);ctx.quadraticCurveTo(-24,4,0,0);ctx.quadraticCurveTo(24,4,26,40);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#120a06';ctx.fillRect(-28,37,56,5);ell(-9,20,5,8,'rgba(79,170,150,.4)');ell(10,30,4,4,'rgba(79,170,150,.3)');
-  ell(Math.sin(sw*7)*5,45,4,5,'#0d0805');ctx.restore()}
-
-/* Phase II · the hold of a wreck: hull frames, deck beams, rusted bells, portholes on the sea, flooded planks */
-const HBELLS=[{x:105,l:64,s:.8},{x:318,l:118,s:1},{x:512,l:58,s:.7},{x:908,l:92,s:.9}];
-const PORTS=[200,450,840];
+/* Phase II · the hold of the wreck, breached (maquette c2-combats, P2: BG2 + FAR2 + BR2, drawn here with the maquette's own code and colours).
+   Everything fixed is drawn once in two cached layers (1a: wall, breach, frames, bells, rain streaks, grain; 1c: flooded floor, wreck, mist, grain);
+   only the pools of light under the lantern and the Elder are live. Maquette ground G=424 -> game GY (one translate). */
+const CALE=(()=>{
+const MG=424,TAU=Math.PI*2,S=d=>new Path2D(d);
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(...q));return g};
+const gl=(c,x,y,r,rgb,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
+function brush(c,path,box,n,col,seed,ang,len,w){const r=rnd(seed);c.save();c.clip(path);c.lineCap='round';for(let i=0;i<n;i++){const x=box[0]+r()*box[2],y=box[1]+r()*box[3],l=len*(.4+r()),a=ang+(r()-.5)*.5;c.strokeStyle=col;c.globalAlpha=.25+r()*.75;c.lineWidth=w*(.4+r());c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+(r()-.5)*5,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}c.restore()}
+function ridge(c,base,amp,seed,col){const r=rnd(seed),p=new Path2D();p.moveTo(0,H);let y=base,x=0;p.lineTo(0,y);while(x<W){const step=22+r()*46,ny=base+(r()-.6)*amp*2.6;p.quadraticCurveTo(x+step*.55,(y+ny)/2+(r()-.35)*10,x+step,ny);x+=step;y=ny}p.lineTo(W+40,H);p.closePath();c.fillStyle=col;c.fill(p);return p}
+function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
+ c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,TAU);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,Math.PI*1.05,Math.PI*1.75);c.stroke();c.restore();q=r}}
+const brume=(c,y,h,a,k)=>{const q=rnd(k);for(let i=0;i<8;i++){const x=q()*1100-60,w=90+q()*170;c.save();c.translate(x,y+q()*h*.4);c.scale(w,h*.6);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${a})`);g.addColorStop(1,'rgba(140,214,198,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}};
+const grain=(c,seed,n)=>{const q=rnd(seed);for(let i=0;i<n;i++){c.fillStyle=q()<.5?'rgba(220,255,240,.04)':'rgba(0,0,0,.075)';c.fillRect(q()*W,q()*H,1.2,1.2)}};
+/* BG2: the breach plays the part of the moon (a great cold source behind the boss), the hull torn open around it */
+function coque(c){const G=MG,r=rnd(22);
+ c.fillStyle=lg(c,0,0,0,G,[[0,'#04141c'],[.45,'#0d4750'],[.8,'#3d9a94'],[1,'#a6e3cc']]);c.fillRect(0,-12,W,H+12);
+ gl(c,668,214,330,'190,255,228',.75);
+ for(let i=0;i<7;i++){const x=500+i*58+r()*26;c.fillStyle=`rgba(200,255,232,${.05+r()*.08})`;c.beginPath();c.moveTo(x,0);c.lineTo(x+16+r()*20,0);c.lineTo(x-70+r()*30,G);c.lineTo(x-130,G);c.fill()}
+ c.fillStyle='rgba(18,78,84,.55)';c.fill(S('M742 424L752 214L744 208L762 196L766 150L778 128L790 150L794 196L812 208L804 214L816 424Z'));
+ c.strokeStyle='rgba(12,62,70,.6)';c.lineWidth=5;c.lineCap='round';[[566,424,548,200],[534,244,584,230],[886,424,912,240],[886,292,936,282]].forEach(a=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[2],a[3]);c.stroke()});
+ ridge(c,372,20,8,'#1c6264');ridge(c,402,14,13,'#12464b');
+ for(let i=0;i<150;i++){c.fillStyle=`rgba(210,255,236,${.1+r()*.4})`;c.beginPath();c.arc(420+r()*520,40+r()*350,.5+r()*1.3,0,TAU);c.fill()}
+ const trou='M526 106L520 62L584 84L628 52L668 78L724 50L770 74L842 54L866 84L912 74L898 118L934 134L884 154L920 192L896 262L934 300L902 372L930 424H500L486 372L452 384L476 316L428 290L470 236L440 188L492 170L470 112Z';const co=S('M-10 -22H970V434H-10Z'+trou);
+ c.fillStyle=lg(c,0,0,0,G,[[0,'#070d12'],[.6,'#132028'],[1,'#22262a']]);c.fill(co,'evenodd');
+ c.save();c.clip(co,'evenodd');for(let y=34;y<G;y+=27){let x=-r()*80;while(x<W){const w=230+r()*260;c.fillStyle=`rgba(${r()<.5?'96,74,70':'4,8,14'},${.12+r()*.22})`;c.beginPath();c.roundRect(x,y+r()*2,w-2,24,2);c.fill();c.fillStyle='rgba(140,200,190,.07)';c.fillRect(x+4,y+1,w-12,1.4);x+=w}}
+ for(let i=0;i<260;i++){const x=r()*960,y=r()*G;c.strokeStyle='rgba(120,70,48,.10)';c.lineWidth=6;c.beginPath();c.moveTo(x,y);c.lineTo(x+r()*4,y+14+r()*30);c.stroke()}
+ c.restore();c.strokeStyle='rgba(176,244,220,.5)';c.lineWidth=1.6;c.stroke(S(trou));
+ [[96,296],[232,252]].forEach(([x,y])=>{gl(c,x,y,44,'90,220,200',.28);c.fillStyle='#2a1c18';c.beginPath();c.arc(x,y,21,0,TAU);c.fill();c.fillStyle=lg(c,0,y-15,0,y+15,[[0,'#8fe6d2'],[1,'#14585a']]);c.beginPath();c.arc(x,y,15,0,TAU);c.fill()})}
+/* FAR2: frames in three planes, deck beams, the rusted bells (still, as in the maquette) */
+function membrures(c){const G=MG,r=rnd(33);
+ const couple=(x,ep,dx,col,rim)=>{const p=S(`M${x-ep} -10L${x+ep} -10C${x+ep+dx} 130 ${x+ep+dx*1.2} 290 ${x+ep+dx*.3} ${G}L${x-ep+dx*.3} ${G}C${x-ep+dx*1.2} 290 ${x-ep+dx} 130 ${x-ep} -10Z`);c.save();c.translate(1.8,0);c.fillStyle=rim;c.fill(p);c.restore();c.fillStyle=col;c.fill(p)};
+ [150,330].forEach(x=>couple(x,8,24,'#16262e','rgba(130,210,196,.22)'));
+ couple(56,17,40,'#0a121a','rgba(120,200,188,.3)');couple(426,15,34,'#0b151d','rgba(176,244,220,.55)');couple(936,19,-36,'#080f16','rgba(150,220,204,.35)');
+ couple(606,5,-14,'rgba(8,28,34,.7)','rgba(176,244,220,.25)');
+ c.fillStyle='#060b11';c.fill(S('M-10 -22H970V34Q480 8 -10 38Z'));c.strokeStyle='rgba(150,220,204,.22)';c.lineWidth=1.4;c.beginPath();c.moveTo(-10,38);c.quadraticCurveTo(480,8,970,34);c.stroke();
+ for(let x=20;x<W;x+=150){c.fillStyle='#050a0f';c.fillRect(x,-12,24,60)}
+ [[112,92,1],[236,140,.72],[372,66,.58],[884,104,.9]].forEach(([x,l,s],i)=>{chaine(c,[[x,20],[x+2,20+l*.35],[x-2,20+l*.65],[x,20+l]],Math.round(l/11),5*s+2,'#4a2c24','#a06a50');c.save();c.translate(x,20+l);c.rotate((i%2?1:-1)*.07);c.scale(s,s);
+  const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');c.save();c.translate(2.5,0);c.fillStyle='rgba(150,225,205,.55)';c.fill(b);c.restore();c.fillStyle=lg(c,-26,0,26,0,[[0,'#2a1611'],[.45,'#6a3a24'],[1,'#33201a']]);c.fill(b);
+  brush(c,b,[-28,0,56,46],26,'rgba(79,170,150,.38)',90+i,1.6,12,3);c.fillStyle='#1a0e0a';c.fillRect(-30,43,60,6);c.beginPath();c.arc(0,53,4.5,0,TAU);c.fill();c.restore()})}
+/* BR2: flooded planks, the reflection of the breach, the wreck in the foreground */
+function sol(c){const G=MG,r=rnd(17);
+ c.fillStyle=lg(c,0,G,0,H,[[0,'#27363a'],[.35,'#121b20'],[1,'#05090d']]);c.fillRect(0,G,W,H-G+12);
+ c.save();c.globalCompositeOperation='screen';for(let i=0;i<150;i++){const y=G+4+r()*r()*(H-G),x=668+(r()-.5)*(300+(y-G)*2);c.strokeStyle=`rgba(130,230,206,${.08+r()*.28*(1-(y-G)/140)})`;c.lineWidth=1+r()*1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+14+r()*50,y);c.stroke()}c.restore();
+ c.strokeStyle='rgba(2,4,8,.7)';c.lineWidth=2;for(let x=-480;x<W+480;x+=74){c.beginPath();c.moveTo(W/2+(x-W/2)*.62,G+10);c.lineTo(x,H+12);c.stroke()}
+ let x=-10;while(x<W){const w=46+r()*60;c.fillStyle=['#3a3434','#312f33','#443835'][r()*3|0];c.beginPath();c.roundRect(x+1,G+r()*2,w-2,13,3);c.fill();c.fillStyle='rgba(180,245,222,.28)';c.fillRect(x+4,G+1+r()*2,w-9,1.5);x+=w}
+ c.fillStyle='#04080c';c.fill(S('M0 552V462L58 484L74 456L96 498L190 512L214 552ZM960 552V448L918 478L902 452L884 506L792 522L772 552Z'))}
+/* streaks of water that drip from the deck, fixed (maquette: after the figures; the positions are the maquette's) */
+function gouttes(c){const r=rnd(77);for(let i=0;i<104;i++)r();for(let i=0;i<9;i++){const x=70+i*108+r()*30,y=40+r()*340;c.strokeStyle='rgba(180,240,224,.45)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+7+r()*9);c.stroke()}}
+/* cached layers: the whole maquette scene is translated so that its ground G meets the game's GY */
+const dy=()=>GY-MG;
+function layerA(){const c=ctx;c.save();c.translate(0,dy());coque(c);membrures(c);brume(c,404,44,.26,4);gouttes(c);c.restore();c.save();grain(c,8,11000);c.restore()}
+function layerC(){const c=ctx;c.save();c.translate(0,dy());sol(c);brume(c,448,30,.14,9);brume(c,514,40,.09,12);c.restore();grain(c,9,9000)}
+/* live: the pool of lantern light that repaints the stone, and the red of the Elder on the floor (maquette draw(): overlay + screen on the ground row) */
+const LANT={x:327,y:MG-166};
+function lights(hx,bx,f){const c=ctx;c.save();c.beginPath();c.rect(0,GY-2,W,H);c.clip();
+ c.translate(hx,GY+6);c.scale(1,.42);let g=c.createRadialGradient(0,0,0,0,0,270*f);g.addColorStop(0,'rgba(255,222,120,.75)');g.addColorStop(.45,'rgba(255,196,96,.26)');g.addColorStop(1,'rgba(255,190,90,0)');c.globalCompositeOperation='overlay';c.fillStyle=g;c.fillRect(-300,-300,600,600);c.globalCompositeOperation='screen';c.globalAlpha=.45;c.fillRect(-300,-300,600,600);c.restore();
+ gl(c,hx,GY-166,200*f,'255,221,112',.46)}
+return{layerA,layerC,lights,LANT,chaine}})();
 function bg1(){
-  bgLayer('1a',0,GY+2,()=>{
-    const g=ctx.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#050707');g.addColorStop(.55,'#12110e');g.addColorStop(1,'#1b1712');ctx.fillStyle=g;ctx.fillRect(0,0,W,GY);
-    // hull planking, slightly curved
-    ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=2;for(let y=60;y<GY;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.quadraticCurveTo(W/2,y-10,W,y);ctx.stroke()}
-    ctx.strokeStyle='rgba(150,120,90,.06)';ctx.lineWidth=1;for(let y=62;y<GY;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.quadraticCurveTo(W/2,y-10,W,y);ctx.stroke()}});
-  let g;
-  // portholes: the sea outside, turquoise
-  for(const x of PORTS){const y=172,p=.7+.3*Math.sin(rt*.9+x);
-    ctx.save();ctx.globalCompositeOperation='lighter';const sg=ctx.createLinearGradient(x,y,x+70,GY);sg.addColorStop(0,`rgba(79,224,204,${.12*p})`);sg.addColorStop(1,'rgba(79,224,204,0)');ctx.fillStyle=sg;
-      ctx.beginPath();ctx.moveTo(x-12,y);ctx.lineTo(x+12,y);ctx.lineTo(x+110,GY);ctx.lineTo(x+40,GY);ctx.closePath();ctx.fill();ctx.restore();
-    ell(x,y,24,24,'#2a1a10');const pg=ctx.createRadialGradient(x-5,y-5,2,x,y,19);pg.addColorStop(0,`rgba(150,240,225,${.75*p})`);pg.addColorStop(1,'rgba(10,60,62,.95)');ell(x,y,18,18,pg);
-    ctx.strokeStyle='rgba(200,255,245,.25)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-14,y+4+Math.sin(rt*1.3+x)*3);ctx.quadraticCurveTo(x,y-2,x+14,y+4-Math.sin(rt*1.3+x)*3);ctx.stroke();
-    glow(x,y,46,'rgba(79,224,204,.6)',.25*p)}
-  bgLayer('1b',0,GY+2,()=>{
-    // hull frames
-    for(let i=0;i<8;i++){const x=40+i*130;ctx.lineCap='butt';ctx.strokeStyle='#0d0a08';ctx.lineWidth=24;ctx.beginPath();ctx.moveTo(x-30,0);ctx.quadraticCurveTo(x+6,GY*.5,x-8,GY);ctx.stroke();
-      ctx.strokeStyle='rgba(160,120,80,.10)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-38,0);ctx.quadraticCurveTo(x-2,GY*.5,x-16,GY);ctx.stroke()}
-    // deck beams, bells on chains
-    ctx.fillStyle='#0a0806';ctx.fillRect(0,0,W,30);ctx.fillStyle='rgba(160,120,80,.12)';ctx.fillRect(0,28,W,2);
-    for(let x=-20;x<W;x+=150){ctx.fillStyle='#0c0907';ctx.fillRect(x,0,26,44);ctx.fillStyle='rgba(160,120,80,.08)';ctx.fillRect(x+22,0,3,44)}});
-  ctx.lineCap='butt';ctx.lineWidth=3;ctx.strokeStyle='rgba(160,120,80,.10)';ctx.fillStyle='rgba(160,120,80,.08)';   // the state the live drawing left
-  // the hatch from the mirror hall, seen from below: open, a cold light from above, the broken chain hanging
-  {const hx=HATCH.x;ctx.fillStyle='#050a0b';ctx.fillRect(hx-60,0,120,30);const lg=ctx.createLinearGradient(0,0,0,GY);lg.addColorStop(0,'rgba(79,224,204,.16)');lg.addColorStop(1,'rgba(79,224,204,0)');
-   ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(hx-50,30);ctx.lineTo(hx+50,30);ctx.lineTo(hx+110,GY);ctx.lineTo(hx-90,GY);ctx.closePath();ctx.fill();glow(hx,14,70,'rgba(120,230,215,.7)',.35);ctx.restore();
-   ctx.fillStyle='#3a1e10';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(hx+sd*60,30);ctx.lineTo(hx+sd*58,62);ctx.lineTo(hx+sd*50,60);ctx.lineTo(hx+sd*50,30);ctx.fill()}
-   chainLinks(hx-56,32,hx-50+Math.sin(rt*.8)*4,74,0,'#5a3018');
+  bgLayer('1a',0,GY+2,CALE.layerA);
+  // the hatch from the mirror hall, seen from below: only its dark opening in the beams (the light cone, the brackets and the broken chain of the old hold are gone: not in the maquette)
+  {const hx=HATCH.x;ctx.fillStyle='#050a0b';ctx.fillRect(hx-60,0,120,30);
    if(S.camDY>0){ctx.fillStyle='#0b1618';ctx.fillRect(-20,-S.camDY-20,W+40,S.camDY+20);const sg=ctx.createLinearGradient(0,-S.camDY,0,0);sg.addColorStop(0,'rgba(79,224,204,.25)');sg.addColorStop(1,'rgba(79,224,204,.05)');ctx.fillStyle=sg;ctx.fillRect(hx-60,-S.camDY,120,S.camDY);
      ctx.strokeStyle='rgba(205,250,242,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx-60,-S.camDY);ctx.lineTo(hx-60,0);ctx.moveTo(hx+60,-S.camDY);ctx.lineTo(hx+60,0);ctx.stroke()}}
-  for(const b of HBELLS){const sw=Math.sin(rt*.7+b.x)*.08+Math.sin(rt*9+b.x)*(S.shake||0)*.012;
-    const ex=b.x+Math.sin(sw)*b.l,ey=30+Math.cos(sw)*b.l;chainLinks(b.x,30,ex,ey,0,'rgba(70,40,24,.95)');rustBell(ex,ey,b.s,sw)}
-  // dripping water
-  for(let i=0;i<8;i++){const x=70+i*121,k=(rt*.45+i*.29)%1;ell(x,30+k*(GY-30),1.3,3,`rgba(160,230,220,${.3*(1-k)})`)}
-  // the floor: planks under a film of bilge water (and its fixed sheen)
-  bgLayer('1c',GY-4,H,()=>{
-    let g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'#2a2017');g.addColorStop(.2,'#18120d');g.addColorStop(1,'#070504');ctx.fillStyle=g;ctx.fillRect(0,GY,W,H-GY);
-    ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1.5;for(let x=-480;x<W+480;x+=60){ctx.beginPath();ctx.moveTo(W/2+(x-W/2)*.55,GY);ctx.lineTo(x,H);ctx.stroke()}
-    for(let y=GY+10,k=1;y<H;y+=9*k,k*=1.45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-    ctx.save();ctx.globalCompositeOperation='lighter';
-    g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(79,224,204,.10)');g.addColorStop(1,'rgba(79,224,204,.02)');ctx.fillStyle=g;ctx.fillRect(0,GY+8,W,H-GY);
-    ctx.restore();
-    ctx.strokeStyle='rgba(200,250,240,.22)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,GY+1);ctx.lineTo(W,GY+1);ctx.stroke()});
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  for(let i=0;i<14;i++){const x=(i*83+rt*(6+i%3*4))%(W+120)-60,y=GY+16+(i*29)%(H-GY-20);ctx.strokeStyle=`rgba(170,240,225,${.10+.08*Math.sin(rt*2+i)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+30+(i%4)*12,y);ctx.stroke()}
-  ctx.restore();
-  ctx.strokeStyle='rgba(200,250,240,.22)';ctx.lineWidth=1.5;
-  // silt in the dark
-  for(let i=0;i<18;i++){const x=(i*97+Math.sin(rt*.3+i)*20)%W,y=60+((rt*6+i*61)%(GY-60));ctx.globalAlpha=.15+.15*Math.sin(rt*1.5+i);ctx.fillStyle='#bfe9df';ctx.fillRect(x,y,1.6,1.6)}ctx.globalAlpha=1;
+  ctx.lineCap='butt';ctx.lineWidth=3;
+  bgLayer('1c',GY-4,H,CALE.layerC);
+  CALE.lights(HX+64.7,692,1+.05*Math.sin(rt*Math.PI*6)+.03*Math.sin(rt*Math.PI*14));
 }
 
 /* Phase I · the mirror hall at the foot of the Lighthouse: sea stone, arches open on the mist, floating mirror shards,
