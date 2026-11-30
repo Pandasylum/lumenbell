@@ -132,8 +132,8 @@ function banner(txt,sub){say(sub?txt+'. '+sub:txt);MUSIC.fx('sting');MUSIC.fx('r
    LB.BOSS_RULES.finalHp. The boss bar marks the thresholds (pips underlined, as in Ember Bridge). */
 const rageAt=()=>LB.rageHp(S.d.bd,S.phase);   // rage thresholds of the current phase
 const rageMarks=()=>LB.hud.marks(rageAt(),LB.BOSS_RULES.finalHp);   // both forms of phase III end on a final assault (form I: Dazzle, form II: Knell)
-function rageBanner(){
-  if(S.phase===2)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));
+function rageBanner(n){
+  if(S.phase===2){if(n!==1)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));}   // rage 1 = the Cry: no word on screen
   else if(S.phase===1){banner(_('Turquoise heart','Cœur turquoise'),_('The Bottomless takes control: every attack calls a toll.','La Sans-Fond prend le contrôle : chaque attaque appelle un glas.'));MUSIC.fx('heart')}
   else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns fire rings in turn, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
@@ -163,6 +163,11 @@ const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
    dance  final assault (mirror dance): number of mirrors, fragments per mirror (Easy 1, Normal and Hard 2 in all);
    pe     permanent echo (Hard only): all fight long, fires one orb `lag` s after the end of each spell (a wail of its own instead of the orb
          after a wail), never within `wail` s of a wail of the Voice; shifted by the gap, never dropped */
+/* grand spell « Le Cri » (1st rage of the Voice, every difficulty; maquette c2-grands-sorts-fx SC.p1): four shouts, each one a single dodge: her, a reflection, the other reflection, her again (bigger).
+   Seconds, multiplied by f like the other spells (the Normal's rhythm, same in every difficulty); the maquette's durations are indicative: the dodge windows, the recovery and the gap between impacts
+   are the game's (spaceImpacts). cris = [who (0 the Voice, 1-2 reflections), start of the breath in, shout] from the start of the spell; the blow lands `fly` s after the shout;
+   hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow. */
+const CRI={cris:[[0,1.0,2.45],[1,3.2,4.35],[2,4.8,5.95],[0,6.6,8.25]],fly:.55,hush:.22,end:.4};
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -273,7 +278,7 @@ function spawn(){
      (HP not lower than when the roar began) starts again at every attack; once the boss is hit, normal attacks resume until the
      next threshold. Thresholds already passed never restart. The final assault restarts until the boss falls (LB.rageState, shared). */
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
-  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner();return}
+  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);return}
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
@@ -308,6 +313,8 @@ function P2(stage,f,b,final,rage){
     // finish: silence, the echoes take place in a circle round the Watcher, then converge in one wave (Hard: a double crown); one dodge dissolves it
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
+  // rage 1: the Cry. Four real shouts, one dodge each; no permanent-echo orb after it (4 dodges)
+  const criR=cast('cri',()=>{const C=CRI;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});t+=(C.cris[C.cris.length-1][2]+C.fly+C.end)*f});
   // wail: a wave crosses the Watcher, then an Illusion on the left throws a second one the other way (two real impacts)
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
@@ -331,16 +338,16 @@ function P2(stage,f,b,final,rage){
     const fx=T.find(x=>x.k==='shard'&&x.fly&&x.fi===0);if(fx)fx.rb=1});   // the first mirror to explode breaks one more mirror of the hall (roomBreak)
   // final assault: an extra clone, visible all along, fires real orbs without a warning (SP.rageEcho; none in Easy)
   const rageEcho=()=>{const R=SP.rageEcho,c=R[K];if(!c)return;for(let k=0;k<c.n;k++){const s=b+R.at[k%R.at.length],tl=s+R.tell*f;T.push({k:'orb',t0:s,tl,ti:tl+O.type.normal.fly*f,real:true,src:5,re:1})}};
-  if(rage)echoR();
+  if(rage===1)criR();
+  else if(rage)echoR();
   else if(final){dance();rageEcho()}
   else{
     const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
-    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
+    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()},echoR];   // the Echoes (first rage of the Voice before the Cry) fall into the rotation after rage 1
     pick(stage?p1:p0)();
-    // the echo only comes during the rages, never in this rotation
   }
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
-  if(K==='hard')spacePE(T,casts,f,gap);
+  if(K==='hard'&&rage!==1)spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
@@ -348,8 +355,8 @@ function P2(stage,f,b,final,rage){
   T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
-const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);
-const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cwave'||x.k==='back'||x.k==='orb';
+const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);
+const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||x.k==='orb';
 /* pushes every impact back so that two real ones (and the first one after the previous pattern) are never closer than `gap` s;
    each real impact is noted by noteImpact (S.gapLog = gaps between consecutive real impacts, all sources, read by the ch2-bot run) */
 function spaceImpacts(T,gap){
@@ -517,6 +524,8 @@ function drawOrbs(){
       ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
       if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
       glowC(0,0,s*2,'190,150,255',.4);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
+    }else if(th.k==='cri'){
+      criDraw(th)
     }else if(th.k==='cwave'){
       drawEchoFinish(th)
     }else if(th.k==='wail'&&gt<th.tl){

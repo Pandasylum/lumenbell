@@ -2614,12 +2614,14 @@ G.plainte2={bg:[[0,0],[.4,1],[1,1.1],[1.18,-.7],[2.3,-.4],[3,.6],[3.35,-.6],[4.2
 const REL_P=1.05;   // instant of the burst inside the G.pluie keys
 G.pluie={bg:[[0,0],[.55,1.4],[.95,1.55],[1.1,1.05],[2.4,1.15],[3,.2],[3.5,0]],bd:[[0,0],[.55,-.35],[2.4,-.3],[3.2,0]],serre:[[0,0],[.5,1.3],[.9,-1],[1.05,1.5],[2.4,.8],[3.2,0]],tete:[[0,0],[.6,-.3],[2.2,-.1],[2.6,.2],[3.3,0]],buste:[[0,0],[.9,-.14],[1.1,.06],[3.2,0]],vent:[[0,0],[.9,.3],[1.05,1.2],[3,0]],choc:[[.8,0],[1,1],[1.7,0]]};
 const REL=1.25;   // instant of the release inside the G.plainte keys: aligned on the end of the wail's charge (th.tl)
-const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:th.k==='orb'&&th.src===i;
+const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='cri'?th.w===0:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:(th.k==='orb'&&th.src===i)||(th.k==='cri'&&th.w===i);
 function pose(i,cast,ko,ill){
   if(i===0&&!ill&&S.vPose)return S.vPose;   // cinematics of phase I (52-cine-phases.js): the pose comes from the maquette keys, not from the threats
   const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
  
   for(const th of S.threats){if(!mine(th,i,ill))continue;
+    if(th.k==='cri'){const E=criEtat(i),g=E.gonf*(1+.25*E.big),k=E.cri*(1+.2*E.big);   // the Cry (maquette SC.p1 `pose`): crouch and breathe in, then unfold and shout
+      if(E.gonf>0||E.cri>0){found=true;add('bg',-g*.95+k*1.1);add('bd',g*1.15-k*1.75);add('serre',g*1.2-k*.7);add('tete',g*.34-k*.34);add('buste',g*.2-k*.12);add('vent',k*1.5);P.y=g*34-k*30;P.x=k*Math.sin(gt*55)*2.5}continue}
     if(th.k==='orb'&&th.vsi!=null&&th.d0!=null){const u=gt-th.d0;if(!quiet&&u>0&&u<4.8){found=true;for(const k in G.danse){const v=cle(u,G.danse[k]);if(k==='x')P.x=v;else add(k,v)}}continue}   // mirror dance: its own gesture
     if(th.k==='orb'){if(gt<th.t0-.45||gt>th.tl+.7)continue;found=true;const par=parity(th);
       if(par)add('bd',-lancer(gt,th.tl,1.1));else add('bg',lancer(gt,th.tl,.55));   // the two arms throw in turn (maquette)
@@ -2647,7 +2649,52 @@ function body(x,y,alpha,i,cast,ko,ill){
   ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore()}
 const parity=th=>th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
 return{body,pose,par:parity}})();
+const criLin=(t,a,d)=>clamp((t-a)/d,0,1),criH=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const criLn=(p,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()};
+const criRing=(x,y,rx,ry,col,w)=>{if(rx<=0||ry<=0)return;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.stroke()};
+const criPt=()=>({x:HX+16,y:HY-10});   // where the shout lands: the Watcher (as the orbs)
+function criEtat(w){let gonf=0,cri=0,big=0;
+  for(const th of S.threats){if(th.k!=='cri'||th.w!==w)continue;const a=th.t0,h=th.tl,g=eio(criLin(gt,a,h-a-CRI.hush))*(1-criLin(gt,h,.07)),k=criLin(gt,h,.07)*(1-criLin(gt,h+(th.ti-th.tl),.35));
+    if(g>gonf)gonf=g;if(k>cri)cri=k;if(th.big&&(g>0||k>0))big=1}
+  return{gonf,cri,big}}
+const criSc=E=>1-.22*E.gonf+.34*E.cri;
+function criBouche(x,y,s,a){if(a<=0)return;ctx.save();ctx.globalAlpha*=clamp(a,0,1);ctx.translate(x,y);ctx.scale(s,s);glowC(0,6,74,'200,150,255',.85);const o=18+Math.sin(gt*40)*2;
+  ctx.fillStyle='#12031f';ctx.beginPath();[[0,-o*.5],[7,-3],[13,4],[8,o*.7],[2,o*1.5],[-5,o*.8],[-12,5],[-6,-2]].forEach((p,j)=>ctx[j?'lineTo':'moveTo'](p[0],p[1]));ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#f1e6ff';ctx.lineWidth=1.8;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(1,o*.4,5,0,Math.PI*2);ctx.fill();ctx.restore()}
+function criAspire(o,g,s){if(g<=0||g>=.999)return;ctx.save();
+  for(let i=0;i<40;i++){const u=(gt*1.4+criH(i,2))%1,a=criH(i,3)*Math.PI*2,r=(1-u)*(60+criH(i,4)*170)*s;criLn([[o[0]+Math.cos(a)*r,o[1]+Math.sin(a)*r],[o[0]+Math.cos(a)*r*.76,o[1]+Math.sin(a)*r*.76]],`rgba(226,208,255,${u*.9})`,2.2*s+.4)}ctx.restore()}
+const criLueur=(o,g,s)=>{if(g>0)glowC(o[0],o[1],(20+90*g)*s,'210,170,255',.95*g)};
+const criGroup=()=>{let p=null;for(const th of S.threats)if(th.k==='cri')p=th.pat;return p?S.threats.filter(th=>th.k==='cri'&&th.pat===p):[]};
+function criBack(){const L=criGroup();if(!L.length)return;
+  const t0=Math.min(...L.map(x=>x.t0)),tl=Math.min(...L.map(x=>x.tl)),end=Math.max(...L.map(x=>x.ti)),env=criLin(gt,t0-.4,.4)*(1-criLin(gt,end+.2,.4));
+  if(env<=0)return;
+  const act=L.find(x=>gt>=x.t0&&gt<x.ti),al=(act?.5*criLin(gt,act.t0,.5):.18)*env;
+  if(al>0){ctx.fillStyle=`rgba(10,2,24,${al})`;ctx.fillRect(-40,-40,W+80,H+80)}
+  ctx.save();[[96,0],[268,1],[433,2],[908,3]].forEach(([x,i])=>{const f=criLin(gt,tl+.1+(3-i)*.07,.2)*.55*(1-criLin(gt,end+.5,.5));if(f<=0)return;
+    if(i===3&&!L[0].crk){L[0].crk=1;MUSIC.fx('crackGlass')}
+    for(let k=0;k<5;k++){let px=x,py=190,an=k/5*Math.PI*2+i;const p=[[px,py]];for(let n=0;n<3;n++){px+=Math.cos(an+(criH(k,n+i)-.5)*1.4)*18;py+=Math.sin(an+(criH(k,n+i)-.5)*1.4)*26;p.push([px,py])}ctx.globalAlpha=f;criLn(p,'#d9c8ff',1.3)}});ctx.restore()}
+function criBodies(){const L=criGroup();if(!L.length)return;
+  const tl=Math.min(...L.map(x=>x.tl)),end=Math.max(...L.map(x=>x.ti));
+  for(const i of[1,2]){const ne=criLin(gt,tl+.1+i*.15,.35)*(1-criLin(gt,end+.5,.5));if(ne<=0)continue;
+    const E=criEtat(i),v=Math.max(E.gonf,E.cri),p=voicePos(i),sc=criSc(E);
+    if(v>0)glowC(p.x,p.y-80*VK[i],130,'180,130,255',.55*v);
+    ctx.save();ctx.translate(p.x,p.y+E.gonf*16);ctx.scale(sc,sc);ctx.translate(-p.x,-p.y);drawVoice(i,ne*(.28+.72*v),0,0);ctx.restore()}}
+function criDraw(th){
+  if(gt>=th.ti+.4)return;
+  const w=th.w,E=criEtat(w),vp=voicePos(w);let o,sA,sL,sB;
+  if(w===0){const P=VA.pose(0,0,0,false);o=[vp.x+P.x,vp.y-96+P.y];sA=1.2+th.big*.5;sL=1+th.big*.6;sB=1.1+.5*th.big}
+  else{o=[vp.x,vp.y+E.gonf*16-96*(VK[w]||1)*criSc(E)];sA=sL=sB=.7}
+  if(!th.skA&&gt>=th.tl){th.skA=1;const sh=th.big?14:th.n===0?9:0;if(sh)S.shake=Math.max(S.shake,sh)}
+  if(!th.skB&&gt>=th.ti){th.skB=1;S.shake=Math.max(S.shake,th.big?18:8)}
+  criAspire(o,E.gonf,sA);criLueur(o,E.gonf,sL);criBouche(o[0],o[1],sB,E.cri);
+  const e=gt-th.tl,k=e/(th.ti-th.tl),I=criPt();
+  if(e>0&&e<.4)criRing(o[0],o[1],e*380,e*320,`rgba(230,214,255,${1-e/.4})`,th.big?9:5);
+  if(k>0&&k<1.2)for(let j=0;j<(th.big?5:3);j++){const u=k-j*.09;if(u<=0)continue;const r=16+u*(th.big?135:68);
+    ctx.save();ctx.translate(lerp(o[0],I.x,u),lerp(o[1],I.y,u));ctx.rotate(Math.atan2(I.y-o[1],I.x-o[0]));
+    criRing(0,0,r*.34,r,`rgba(36,10,70,${.9-j*.15})`,th.big?19:12);criRing(0,0,r*.34,r,`rgba(165,110,255,${1-j*.18})`,th.big?12:7);criRing(0,0,r*.34,r,`rgba(244,236,255,${1-j*.2})`,th.big?4:2.2);ctx.restore()}
+  if(th.big){const a=.6-(gt-th.ti)*1.6;if(gt>=th.ti&&a>0){ctx.fillStyle=`rgba(224,206,255,${Math.min(a,.7)})`;ctx.fillRect(-40,-40,W+80,H+80)}}}
 function drawBoss2(){
+  criBack();
   const A=voiceAnim();
   let ko=S.mode==='ko'&&S.phase===2?clamp((gt-S.koT)/2,0,1):0;
   if(A.echo){if(!(S.echoA>0))MUSIC.fx('echoArrive');S.echoA=Math.min(1,(S.echoA||0)+.06)}else S.echoA=Math.max(0,(S.echoA||0)-.05);
@@ -2669,6 +2716,7 @@ function drawBoss2(){
   const iw=S.threats.find(t=>t.k==='wail'&&t.ill&&gt>=t.t0&&gt<=t.ti+.7);
   if(iw){const a=Math.min(clamp((gt-iw.t0)/.35,0,1),clamp((iw.ti+.7-gt)/.5,0,1)),I=SP.wail.ill;
     ctx.save();ctx.translate(2*I.x,0);ctx.scale(-1,1);drawVoice(1,a*.5,gt<=iw.tl+.2?1.4:0,0,{x:I.x,y:I.y+Math.sin(rt*1.6)*8});ctx.restore()}
+  criBodies();
   ctx.save();
   if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.8)';
   drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);
@@ -4495,13 +4543,14 @@ function hud(){
 function banner(txt,sub){say(sub?txt+'. '+sub:txt);MUSIC.fx('sting');MUSIC.fx('rumble')}
 const rageAt=()=>LB.rageHp(S.d.bd,S.phase);   // rage thresholds of the current phase
 const rageMarks=()=>LB.hud.marks(rageAt(),LB.BOSS_RULES.finalHp);   // both forms of phase III end on a final assault (form I: Dazzle, form II: Knell)
-function rageBanner(){
-  if(S.phase===2)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));
+function rageBanner(n){
+  if(S.phase===2){if(n!==1)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));}   // rage 1 = the Cry: no word on screen
   else if(S.phase===1){banner(_('Turquoise heart','Cœur turquoise'),_('The Bottomless takes control: every attack calls a toll.','La Sans-Fond prend le contrôle : chaque attaque appelle un glas.'));MUSIC.fx('heart')}
   else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns fire rings in turn, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
+const CRI={cris:[[0,1.0,2.45],[1,3.2,4.35],[2,4.8,5.95],[0,6.6,8.25]],fly:.55,hush:.22,end:.4};
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -4555,7 +4604,7 @@ function mirrorPick(n,x0,x1){
 function spawn(){
   const d=S.d,id=S.phase,f2=id===3&&S.form===2,gen=f2?P3b:[P1,P2,P3][id-1];
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
-  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner();return}
+  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);return}
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
@@ -4582,6 +4631,7 @@ function P2(stage,f,b,final,rage){
     [1,2].forEach((src,j)=>{for(let k=0;k<nS;k++){const s=last+E.break1*f+(j*nS+k)*gap;T.push({k:'shard',t0:s,tl:s+E.tl*f,ti:s+E.ti*f,from:src});end=Math.max(end,s+E.ti*f)}});
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
+  const criR=cast('cri',()=>{const C=CRI;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});t+=(C.cris[C.cris.length-1][2]+C.fly+C.end)*f});
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
     T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl*f,ti:i2,real:true});t=i2-Wl.after*f});
@@ -4599,22 +4649,23 @@ function P2(stage,f,b,final,rage){
     ms.forEach((si,j)=>{end=Math.max(end,shatter(si,D.frag,()=>gap,j*gap,1))});t=end+1.3*f;
     const fx=T.find(x=>x.k==='shard'&&x.fly&&x.fi===0);if(fx)fx.rb=1});   // the first mirror to explode breaks one more mirror of the hall (roomBreak)
   const rageEcho=()=>{const R=SP.rageEcho,c=R[K];if(!c)return;for(let k=0;k<c.n;k++){const s=b+R.at[k%R.at.length],tl=s+R.tell*f;T.push({k:'orb',t0:s,tl,ti:tl+O.type.normal.fly*f,real:true,src:5,re:1})}};
-  if(rage)echoR();
+  if(rage===1)criR();
+  else if(rage)echoR();
   else if(final){dance();rageEcho()}
   else{
     const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
-    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
+    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()},echoR];   // the Echoes (first rage of the Voice before the Cry) fall into the rotation after rage 1
     pick(stage?p1:p0)();
   }
-  if(K==='hard')spacePE(T,casts,f,gap);
+  if(K==='hard'&&rage!==1)spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
   T.spell=rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
-const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);
-const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cwave'||x.k==='back'||x.k==='orb';
+const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);
+const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||x.k==='orb';
 function spaceImpacts(T,gap){
   T.sort((a,b)=>a.ti-b.ti);
   const win=voiceWin();   // illusions and returns: the same rule, with the dodge window (VOICE_FX.margin)
@@ -4756,6 +4807,8 @@ function drawOrbs(){
       ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
       if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
       glowC(0,0,s*2,'190,150,255',.4);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
+    }else if(th.k==='cri'){
+      criDraw(th)
     }else if(th.k==='cwave'){
       drawEchoFinish(th)
     }else if(th.k==='wail'&&gt<th.tl){
