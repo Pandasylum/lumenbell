@@ -14,15 +14,48 @@ const bz=(a,m,b,q)=>({x:(1-q)*(1-q)*a.x+2*(1-q)*q*m.x+q*q*b.x,y:(1-q)*(1-q)*a.y+
 const hitPt=()=>({x:HX+30,y:HY-6});
 /* ring on the face when a gold piece lands (v = 1..1.4 of its own flight) */
 function faceRing(V,v){if(v<1||v>=1.4)return;const q=(v-1)/.4;ctx.strokeStyle=`rgba(255,246,204,${1-q})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(V.x,V.y,20+60*q,0,Math.PI*2);ctx.stroke()}
-/* volley: the blocked orbs leave again, gold, one after another, into her face */
+/* volley (phase I): every piece dodged in the volley stays hanging in front of the Watcher and turns gold (`glide` s to reach its place, on an arc: first at
+   angle `a0` from the Watcher's hit point, then `da` further for each piece, radius `rx` / `ry`, sway `sway` px); once the series is clean, ALL of them leave together
+   (same window as the other ripostes: CNT2) for the Voice's face, which cracks like a mirror (`n` cracks of `len` px, fading over the end of the riposte, from `fade`).
+   Damage, windows and timing are untouched: only the drawing. FRZ: PROVISIONAL, to tune by eye. */
+const FRZ={glide:.3,a0:-.25,da:.36,rx:72,ry:58,sway:3,size:15,n:9,len:62,fade:.72,fadeOff:.4};
+const frzSlot=i=>{const a=FRZ.a0-i*FRZ.da,c=hitPt();return{x:c.x+16+Math.cos(a)*FRZ.rx,y:c.y-28+Math.sin(a)*FRZ.ry+Math.sin(gt*2.2+i*1.7)*FRZ.sway}};
+/* a dodged piece of a volley hangs (called by success, phase II) */
+function frzAdd(th){if(!(th.k==='orb'||th.k==='back')||!th.pat||th.pat.spell!=='volley')return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length})}
+/* one golden piece (a small shard turned towards the Voice), halo included */
+function frzPiece(x,y,s,ang,al,gold){
+  glowC(x,y,s*2.6,'255,214,120',.75*al*gold);if(gold<1)glowC(x,y,s*2.2,'190,150,255',.55*al*(1-gold));
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha*=al;ctx.fillStyle=gold>.5?'#ffe9a6':'#d8caff';ctx.beginPath();ctx.moveTo(0,-s*1.5);ctx.lineTo(s*.6,-s*.15);ctx.lineTo(s*.2,s*1.2);ctx.lineTo(-s*.7,s*.2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,244,.9)';ctx.beginPath();ctx.moveTo(0,-s*1.1);ctx.lineTo(s*.25,-s*.1);ctx.lineTo(-s*.2,s*.1);ctx.closePath();ctx.fill();ctx.restore()}
+/* the pieces at rest (drawOrbs): they glide to their place and turn gold at the dodge, wait, fade if the series fails; hidden once the riposte lets them go */
+function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
+  if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='volley'&&(gt-S.cnt.t)/S.cnt.dur>=CNT2.from)return;
+  const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
+  const c=hitPt();
+  for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1),e=eout(u),sl=frzSlot(q.i);
+    frzPiece(lerp(c.x,sl.x,e),lerp(c.y,sl.y,e),FRZ.size,Math.atan2(c.y-sl.y,c.x-sl.x)+Math.PI/2+Math.sin(gt*1.6+q.i)*.15,off,u)}}
+/* the Voice's face cracks like a mirror: radial cracks with a branch, white with a gold edge, growing with g (0..1) */
+function voiceCrack(V,g,al){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(let i=0;i<FRZ.n;i++){const a=i/FRZ.n*Math.PI*2+criH(i,7)*.5,L=FRZ.len*(.55+criH(i,8)*.6)*eout(g),m=[V.x,V.y],P=[m];
+    for(let k=1;k<=3;k++){const r=L*k/3,w=(criH(i,10+k)-.5)*.5;P.push([V.x+Math.cos(a+w)*r,V.y+Math.sin(a+w)*r*1.25])}
+    criLn(P,`rgba(255,214,120,${.5*al})`,4);criLn(P,`rgba(255,255,244,${.95*al})`,1.6);
+    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,255,244,${.8*al})`,1.1)}}
+  ctx.restore()}
+/* volley: the golden pieces that hung in the air leave all together and strike her face; it cracks like a mirror */
 function counterVolley(k){
-  if(!(k>CNT2.from&&k<CNT2.to))return;
-  const e=(k-CNT2.from)/(CNT2.to-CNT2.from),p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)};
-  glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
-  [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v=e*CNT2.reach-r;
-    if(v>0&&v<1){const q=bz(A,{x:m0.x,y:m0.y+dy*.8},V,v);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
-    else faceRing(V,v)});
-  counterImpact(V,e)}
+  const p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),L=S.frz||[],e=(k-CNT2.from)/(CNT2.to-CNT2.from);
+  if(k>CNT2.from&&k<CNT2.to){
+    const m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)},v=e*CNT2.reach;
+    if(L.length){   // all at once, each from its own place, each by its own curve
+      L.forEach(q=>{const sl=frzSlot(q.i);if(v>0&&v<1){const o=bz(sl,{x:lerp(sl.x,V.x,.5),y:m0.y+[-70,40,-130,-20,60,-100,10,-50][q.i%8]*.8},V,v);frzPiece(o.x,o.y,FRZ.size,Math.atan2(V.y-o.y,V.x-o.x)+Math.PI/2,1,1)}});
+      if(v>=1)faceRing(V,v)}
+    else{   // no piece kept (never expected after a clean series): the three orbs of before
+      glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
+      [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v2=e*CNT2.reach-r;
+        if(v2>0&&v2<1){const q=bz(A,{x:m0.x,y:m0.y+dy*.8},V,v2);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
+        else faceRing(V,v2)})}
+    counterImpact(V,e)}
+  if(L.length)voiceCrack(V,clamp((e*CNT2.reach-1)/.45,0,1),1-clamp((k-FRZ.fade)/(1-FRZ.fade),0,1))}
 /* rain: the fragments stand up again, gold, and plant themselves in her mirror-face */
 function counterRain(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
