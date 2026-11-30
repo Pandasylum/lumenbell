@@ -164,13 +164,14 @@ const FA1=Math.atan2(FEN[1]-FS[1],FEN[0]-FS[0]),FA2=Math.atan2(FHN[1]-FEN[1],FHN
 const angd=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
 /* the mechanism at rest (maquette c2-combats, boss2 "Repos": meca / claque, a 4.8 s loop): no continuous motion, the parts turn notch by notch (a notch = .14 s, then a short shiver
    as it locks): head, harpoon arm raised in three notches then dropped (the bust follows), a notch of tension on the anchor, the heart blinks, a little rust falls from the joint.
-   Only while the Elder waits (weight rw, eased in and out): the attacks keep their own gestures. */
+   Only while the Elder waits (weight rw, eased in and out): the attacks keep their own gestures. Since lot 3b the notches are added to EVERY scene of the fight (weight rm, `st.meca`: not in the entrance or the death), as in the maquette (boss2: meca added to every pose),
+   without moving the impact points (the game's, drawn in drawBoss1); only the rust that falls from the joints stays a rest-only detail (weight rw). */
 const ei=k=>k*k;
 const meca=(t,pas)=>{const u=((t%4.8)+4.8)%4.8;let v=pas[pas.length-1][1];for(const[h,w]of pas){if(u<h)break;const k=(u-h)/.14;if(k<1){v=lerp(v,w,ei(k));break}const r=u-h-.14,d=w-v;v=w+(r<.3?Math.sin(r*42)*d*.14*(1-r/.3):0)}return v};
 const claque=(t,list)=>{const u=((t%4.8)+4.8)%4.8;for(const h of list){const d=u-h-.14;if(d>=0&&d<.35)return 1-d/.35}return 0};
 const MECA={tr:[[.5,-.05],[1.9,.015],[3.1,.05],[4.3,0]],bras:[[1.2,.035],[1.6,.07],[2.0,.105],[2.9,0]],br:[[1.2,-1.5],[1.6,-3],[2.0,-4.5],[2.9,1.5],[3.5,0]],ancre:[[2.9,.025],[3.8,0]],coeur:[.5,1.9,2.9,3.1,4.3]};
 const JOINTS=[[.5,-34,-209],[1.2,-80,-224],[1.6,-80,-224],[2,-80,-224],[2.9,-116,-194],[3.1,-34,-209],[4.3,-34,-209]];
-let rw=0,rl=null;
+let rw=0,rm=0,rl=null;
 function brasLointain(c,st){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};
   const T=[lerp(FHN[0],FHR[0],st.larm),lerp(FHN[1],FHR[1],st.larm)],dx=T[0]-FS[0],dy=T[1]-FS[1];
   const d=Math.max(Math.abs(FL1-FL2)+4,Math.min(FL1+FL2-.4,Math.hypot(dx,dy))),a=Math.atan2(dy,dx);
@@ -199,7 +200,7 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
   jambe(c,-48+L[0].dx,-12-L[0].dy,.98,true);
-  c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);const h=brasLointain(c,st);c.restore();
+  c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);let h=brasLointain(c,st);c.restore();{const rb=st.bras||0,co=Math.cos(rb),si=Math.sin(rb),dx=h[0]-FS[0],dy=h[1]-FS[1];h=[FS[0]+dx*co-dy*si,FS[1]+dx*si+dy*co]}   // the hand follows the notch of the arm (the chain starts in it)
   jambe(c,50+L[1].dx,2-L[1].dy,1.12,false);
   c.save();c.translate(0,br);
     etage(c,0,-116,108,60,'#5c3426',3);
@@ -255,8 +256,8 @@ function blit(e,ga){ctx.drawImage(e,RX0,RY0,RW,RH);const R=[[-1.7,1.3,'#a6e3cc',
   for(const [dx,dy,col,a] of R){rim(e,dx,dy,col);ctx.globalAlpha=ga*a;ctx.drawImage(R1,RX0,RY0,RW,RH)}ctx.globalAlpha=ga}
 const ombre=(c,x,y,rx,ry,b,rgb,a)=>{c.save();c.translate(x,y);c.scale(rx+b,ry+b);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.55,`rgba(${rgb},${a*.75})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()};
 function draw(st){init();
-  {const dt=rl==null?0:clamp(st.rt-rl,0,.1);rl=st.rt;rw+=((st.idle?1:0)-rw)*Math.min(1,dt*8);const w=rw;
-   st.hr+=meca(st.rt,MECA.tr)*w;st.bb+=meca(st.rt,MECA.br)*w;st.bras=meca(st.rt,MECA.bras)*w;st.ancre=meca(st.rt,MECA.ancre)*w;st.coeur=.35*claque(st.rt,MECA.coeur)*w;st.w=w}
+  {const dt=rl==null?0:clamp(st.rt-rl,0,.1);rl=st.rt;rw+=((st.idle?1:0)-rw)*Math.min(1,dt*8);rm+=((st.meca?1:0)-rm)*Math.min(1,dt*8);const w=rm;
+   st.hr+=meca(st.rt,MECA.tr)*w;st.bb+=meca(st.rt,MECA.br)*w;st.bras=meca(st.rt,MECA.bras)*w;st.ancre=meca(st.rt,MECA.ancre)*w;st.coeur=Math.max(.35*claque(st.rt,MECA.coeur)*w,st.flare||0);st.w=rw}
 const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=ctx.globalAlpha;
   /* the near hand: on the back it hangs (and goes to the anchor when the arm rises); with the anchor in hand it holds it, at the game's hand (the impacts are the game's) */
   const bhx=80+Math.cos(ARM_BACK)*82,bhy=-202+Math.sin(ARM_BACK)*82;let T;
@@ -276,6 +277,8 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   ctx.restore()}
 return{draw}})();
 
+/* piecewise keys with an eased step (the maquette's `key`): [[t,v],...] */
+function keyK(t,K){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const[a,v]=K[i-1],[b,w]=K[i];return lerp(v,w,eio((t-a)/(b-a)))}return K[K.length-1][1]}
 function drawBoss1(){
   const A=anim1();const X=700+A.lunge;
   if(!S.cine){S.walkLegs=A.stomp?[{dx:0,dy:0},{dx:-6,dy:A.stomp}]:null;S.bodyBob=A.stomp?-A.stomp*.12:0}
@@ -303,9 +306,14 @@ function drawBoss1(){
   // what the Elder is made of: the whole body, one drawing (maquette A15, see AN15)
   const lit=clamp(.6+.3*Math.sin(rt*2.4)+A.toll*.6,0,1);
   const idle=A.onBack&&!A.larm&&!A.toll&&!A.lunge&&!A.stomp&&!A.chain&&!A.harp&&!A.coil&&!S.noAnchor&&!S.cine&&S.mode!=='ko'&&Math.abs(A.armA-ARM_REST)<.08;
-  AN15.draw({rt,idle,lit,bb:S.bodyBob||0,legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09,
+  // the riposte lands on him (maquette boss2, `riposte`): he rocks back (lean), the head rings hollow (hr), the bust jolts (bb), the heart flares; keys in seconds after the hit
+  const hT=S.kingHitT==null?-1:gt-S.kingHitT,rk=hT>=0?keyK(hT,[[0,0],[.1,1],[.5,.55],[1.2,0]]):0,rf=hT>=0?keyK(hT,[[-.1,0],[0,1],[.8,0]]):0;
+  S.kingHeart={x:X+sh-12,y:GY-192};S.kingTop={x:X+sh-36,y:GY-252};   // where the Watcher's light strikes: the heart (cage) and the head bell
+  ctx.save();if(rk){ctx.translate(0,GY);ctx.rotate(.055*rk);ctx.translate(0,-GY)}
+  AN15.draw({rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:rf,bb:(S.bodyBob||0)-6*rk,legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk,
     onBack:A.onBack,noAnchor:!!S.noAnchor,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
     larm:A.larm||0,dth,chainOn:!!A.chain,thrown:thrown?{tip:{x:tip.x,y:tip.y-GY},a:ha}:null});
+  ctx.restore();
   if(A.chain&&A.chain.k>.9)glow(tip.x,tip.y,30,A.chain.ok?'rgba(127,214,255,.9)':'rgba(230,200,150,.9)',.8);
   // the head bell: where the counter hits it
   S.kingHead={x:X+sh-6,y:ty+20};

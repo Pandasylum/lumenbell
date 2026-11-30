@@ -285,6 +285,7 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node input.js ch2
           t node ch2-retouches3.js
+          t node ch2-p2-maquette.js
           t node announce.js --ch2
       - name: Chapitre II - bot (lancement manuel seulement)
         if: github.event_name == 'workflow_dispatch' && inputs.bot

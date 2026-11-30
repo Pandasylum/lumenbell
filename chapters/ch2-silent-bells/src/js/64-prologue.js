@@ -607,7 +607,13 @@ function P1(stage,f,b,final,rage){
 }
 /* the plank torn out by the harpoon (phase II): stuck in the wood behind the Watcher (q), then flown to his head (a: first block) and
    down his body (b: second block), tilted by `ang`; the harpoon is planted in it */
-const PLANK={q:{x:HX-120,y:HY-24},a:{x:HX+24,y:HY-70},b:{x:HX+24,y:GY-46},ang:-.62,len:170};
+/* maquette A15 (scene « Harpon et planche »): the board lies on the deck behind the Watcher (q), is torn up and tumbles (angle 0 -> 1.85 rad), takes him from behind with its UPPER nail (a),
+   then pivots (1.85 -> 1.29) and takes him with the LOWER nail (b). Positions: the maquette's, moved to the game's Watcher; the impact moments are the game's (rc, p1, p2). */
+const PLANK={q:{x:HX-126,y:GY-4},a:{x:HX-88,y:HY-3},b:{x:HX-84,y:HY+13},len:150,rest:.02,ang1:1.85,ang2:1.29};
+function plankAng(hp,at){const P=PLANK;
+  if(at<=hp.rc)return P.rest;
+  if(at<=hp.p1)return lerp(P.rest,P.ang1,eout(clamp((at-hp.rc)/(hp.p1-hp.rc),0,1)));
+  return lerp(P.ang1,P.ang2,eio(clamp((at-hp.p1-.08)/(hp.p2-hp.p1-.08),0,1)))}
 function plankPos(hp,at){const P=PLANK;
   if(at<=hp.rc)return{x:P.q.x,y:P.q.y};
   if(at<=hp.p1){const k=ein(clamp((at-hp.rc)/(hp.p1-hp.rc),0,1));return{x:lerp(P.q.x,P.a.x,k),y:lerp(P.q.y,P.a.y,k)}}
@@ -643,7 +649,7 @@ function anim1(){
     if(gt<w){r.larm=eio(clamp((gt-hp.t0)/(w-hp.t0),0,1))}
     else{r.larm=1;let pos;
       if(gt<=hp.ti){const k=ein(clamp((gt-w)/(hp.ti-w),0,1));pos={x:lerp(hand.x,hero.x,k),y:lerp(hand.y,hero.y,k)-Math.sin(Math.PI*k)*40}}
-      else if(gt<hp.rc){const k=eout(clamp((gt-hp.ti)/.2,0,1));pos={x:lerp(hero.x,PLANK.q.x-700,k),y:lerp(hero.y,PLANK.q.y,k)}}   // planted in the wood behind the Watcher
+      else if(gt<hp.rc){const k=eout(clamp((gt-hp.ti)/.2,0,1));pos={x:lerp(hero.x,PLANK.q.x-700,k),y:lerp(hero.y,PLANK.q.y,k)-Math.sin(Math.PI*k)*50}}   // jumps over the guard and plants itself in the board behind the Watcher (maquette)
       else if(gt<=hp.p2){const q=plankPos(hp,gt);pos={x:q.x-700,y:q.y}}                                                            // carried by the plank
       else{const q=plankPos(hp,hp.p2),k=eio(clamp((gt-hp.p2)/(hp.ret-hp.p2),0,1));pos={x:lerp(q.x-700,hand.x,k),y:lerp(q.y,hand.y,k)}}
       r.harp={x:pos.x,y:pos.y};
@@ -658,6 +664,7 @@ function anim1(){
   return r;
 }
 function drawKingFx(){
+  if(S.rust&&gt>=S.rust.tc-.5&&comboAct()&&S.clapTip){ctx.save();ctx.globalCompositeOperation='lighter';glow(S.clapTip.x,S.clapTip.y,60,'rgba(255,214,170,.9)',.6);ctx.restore()}   // maquette: a warm rim keeps the anchor readable in the rust cloud
   for(const th of S.threats){
     if(th.k==='wave'&&gt>=th.tl&&!th.sf){th.sf=1;S.shake=Math.max(S.shake,th.anchor?13:10);MUSIC.fx(th.anchor?'slam':'step');burst(662,GY,18,'#cff7ef',5,.6,.4)}
     if(th.k==='wave'&&gt>=th.tl){const big=th.big?1.35:1,k=clamp((gt-th.tl)/(th.ti-th.tl),0,1);
@@ -712,19 +719,21 @@ function board(A,B,w,al){ctx.save();ctx.globalAlpha*=al;ctx.lineCap='butt';ctx.s
   const dx=B.x-A.x,dy=B.y-A.y;for(const t of[.25,.75])ell(A.x+dx*t,A.y+dy*t,2,2,'#1a120b');ctx.restore()}
 /* the plank torn out by the harpoon: stuck in the wood with the harpoon, then flown at the Watcher (upper then lower block), broken after the second */
 function drawPlank(){
-  for(const hp of S.threats){if(hp.k!=='hpOut'||gt<hp.ti||gt>hp.p2+.7)continue;
-    const P=PLANK,q=plankPos(hp,gt),c=Math.cos(P.ang),sn=Math.sin(P.ang),pk=S.threats.filter(o=>o.k==='plank'&&o.hp===hp);
-    if(!hp.sf2){hp.sf2=1;burst(P.q.x,P.q.y,10,'#cdb69a',4,.5,.3);MUSIC.fx('chunk')}
+  for(const hp of S.threats){if(hp.k!=='hpOut'||gt<hp.ti+.2||gt>hp.p2+.7)continue;
+    const P=PLANK,q=plankPos(hp,gt),an=plankAng(hp,gt),cs=Math.cos(an),sn=Math.sin(an),L=P.len,dt=gt-hp.p2,pk=S.threats.filter(o=>o.k==='plank'&&o.hp===hp);
+    if(!hp.sf2){hp.sf2=1;burst(P.q.x,P.q.y,10,'#cdb69a',4,.5,.3);burst(P.q.x,P.q.y,8,'#c9a07a',3,.4,.3);MUSIC.fx('chunk')}
     if(gt>=hp.rc&&!hp.rf){hp.rf=1;S.shake=Math.max(S.shake,5);MUSIC.fx('crackRun')}
-    let al=1,dy=0;if(gt>hp.p2){const u=(gt-hp.p2)/.7;al=1-u;dy=60*u*u}
-    const l=P.len/2;
-    if(gt>=hp.rc&&gt<=hp.p2)ell(HX+24,GY+3,34,4,'rgba(0,0,0,.3)');
-    board({x:q.x-c*l,y:q.y-sn*l+dy},{x:q.x+c*l,y:q.y+sn*l+dy},15,al);
-    // two rusty nails stick out of the plank, pointing at the Watcher (they are why it wounds); each lights up just before its shock (first the upper one, then the lower one)
-    for(const th of pk){const N=HARPOON_FX.nail,u=(th.n===1?1:-1)*N.off*P.len;
+    if(gt>=hp.rc&&dt<=0)ell(q.x+12,GY+3,34,4,'rgba(0,0,0,.3)');
+    if(dt<.1)board({x:q.x-cs*L/2,y:q.y-sn*L/2},{x:q.x+cs*L/2,y:q.y+sn*L/2},18,1);
+    else{const u=clamp((dt-.1)/.4,0,1),al=1-u*u;   // after the second shock the board breaks in two
+      for(const d of[-1,1]){const cx=q.x-18*u+d*8*u,cy=q.y+d*38+110*u*u,a2=P.ang2+d*u*1.6,c2=Math.cos(a2)*35,s2=Math.sin(a2)*35;board({x:cx-c2,y:cy-s2},{x:cx+c2,y:cy+s2},18,al)}}
+    // two rusty nails fixed on the face turned towards the Watcher (upper one first, then the lower one); each lights up just before its shock
+    if(dt<.1)for(const th of pk){const N=HARPOON_FX.nail,ux=(th.n===1?-1:1)*N.off*L;
       if(th.done&&gt-th.okT>.25&&gt>hp.p2)continue;
-      drawNail(q.x+c*u,q.y+sn*u+dy,N.dir.x,N.dir.y,!th.done&&gt>=th.ti-N.lead,th.ti,al)}
-    for(const th of pk)if(th.done&&gt-th.okT<.12&&!th.bf){th.bf=1;burst(HX+30,th.n===1?HY-60:GY-50,th.res==='ok'?14:8,'#cdb69a',5,.4,.3)}}}
+      drawNail(q.x+ux*cs+11*sn,q.y+ux*sn-11*cs,sn,-cs,!th.done&&gt>=th.ti-N.lead,th.ti,1)}
+    for(const th of pk)if(th.done&&gt-th.okT<.12&&!th.bf){th.bf=1;burst(HX+30,th.n===1?HY-60:GY-50,th.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
+    for(const th of pk)if(th.done&&th.res==='ok'){const u=(gt-th.okT)/.2;   // the guard turned to the back: its arc of light (maquette: hits `dos`)
+      if(u>=0&&u<1){ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=8*(1-.5*u);ctx.beginPath();ctx.arc(HX-18,HY-6,66+10*u,Math.PI-.58,Math.PI+.58);ctx.stroke();ctx.restore()}}}}
 /* look of the falling chain of the Elder's glas, visual only (provisional values): lighter chain and end link, dark outline, pale rim, shadow on the ground (same grammar as the board) */
 const DCHAIN_FX={chain:'#8a6a48',link:'#4a3320',outline:'rgba(18,12,8,.9)',outW:9,rim:'rgba(200,160,110,.45)',rimW:1.5,rimDx:3,tell:.35,enter:.4,tellY:90,swSpd:14,swAmp:6,glowR:46,glowA:.8,endR:5,outPad:2,shadow:{rx0:14,rx:26,ry0:3,ry:3,a0:.12,a:.33}};
 /* a chain falling from the ceiling on the Watcher (between two glas): one block */
@@ -753,8 +762,7 @@ function drawEchoes(){
 /* a ray along the ground from the Watcher to the Elder's foot: it splits the wave and bursts there */
 function groundRay(k,u,a,dy){const x0=HX+36,x1=640,x=lerp(x0,x1,u),y=GY-3+dy;
   ctx.strokeStyle=`rgba(255,244,190,${a})`;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x,y);ctx.stroke();glow(x,y,46,'rgba(255,244,190,.9)',.7*a);
-  if(u<1)drawWave(lerp(x0+30,x1-10,eout(u)),70*(1-u*.7),a*.8);
-  else for(let i=0;i<5;i++){const s=(i-2)*16,h=(34+(i%2)*22)*a;ctx.strokeStyle=`rgba(200,245,235,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1+s,GY);ctx.lineTo(x1+s*1.5,GY-h);ctx.stroke()}}
+  if(u>=1)for(let i=0;i<5;i++){const s=(i-2)*16,h=(34+(i%2)*22)*a;ctx.strokeStyle=`rgba(255,226,150,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1+s,GY);ctx.lineTo(x1+s*1.5,GY-h);ctx.stroke()}}
 function counterKing(k){
   const c=S.cnt,sp=c.spell,u=clamp((k-.12)/.3,0,1),a=1-clamp((k-.42)/.4,0,1),A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
   if(sp==='finish'){
@@ -765,31 +773,70 @@ function counterKing(k){
     for(let i=0;i<n;i++){const age=T-(F.first+i*F.step);if(age<0||age>.7)continue;const g=.4+.6*i/(n-1),r=age*(260+160*g),al=(1-age/.7)*g;
       ctx.strokeStyle=`rgba(255,244,200,${al})`;ctx.lineWidth=4*g+1;ctx.beginPath();ctx.arc(bx,by,r*.6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.stroke()}
     return}
-  if(sp==='harpoon'){   // the lightning leaves the lantern, strikes the harpoon and climbs the chain to the Elder's hand
-    const hk=c.hitAt/c.dur,tp=S.harpTip,hd=S.harpHand;
-    if(tp&&hd&&k>.04&&k<hk+.3){const cu=clamp((k-.1)/(hk-.1),0,1),fa=1-clamp((k-hk)/.3,0,1),sd=(k*12|0)/12;
+  // the other ripostes (maquette A15, RIP '1|...' and RAGE): the gold of the lantern climbs to the Elder's weak point at the usual hit moment (hk = hitAt / dur, the game's timing);
+  // the flight of the light is the maquette's own, played in the game's window (kk = the maquette's k: 0 when it leaves, .8 when it strikes)
+  const hk=c.hitAt/c.dur,kk=(k-.12)/(hk-.12)*.8,H=heartPos(),Tp=S.kingTop||{x:664,y:GY-252};
+  if(sp==='harpoon'){   // gold climbs the chain: iron, shaft, fist, then the arm up to the heart (zigzag, like the maquette's current)
+    const tp=S.harpTip,hd=S.harpHand;
+    if(tp&&hd&&k>.04&&k<hk+.3){const cu=clamp((k-.1)/(hk-.1),0,1),fa=1-clamp((k-hk)/.3,0,1),sd=(k*12|0)/12,P=[tp,hd,{x:H.x-84,y:H.y-40},H];
       if(k<.14)bolt(A.x,A.y,tp.x,tp.y,sd,`rgba(190,245,255,${.9*fa})`,3);
-      const ex=lerp(tp.x,hd.x,cu),ey=lerp(tp.y,hd.y,cu);bolt(tp.x,tp.y,ex,ey,sd,`rgba(190,245,255,${.95*fa})`,3.5);
-      glow(ex,ey,38,'rgba(190,245,255,.9)',.8*fa);if(cu>=1)glow(hd.x,hd.y,55,'rgba(190,245,255,.9)',.7*fa)}return}
-  if(sp==='wave'){if(k>.12&&k<.85)groundRay(k,u,Math.max(a,.05),0);return}
-  if(sp==='dwave'){if(k>.12&&k<.85){groundRay(k,u,Math.max(a,.05),0);const u2=clamp((k-.2)/.3,0,1);if(k>.2)groundRay(k,u2,Math.max(a,.05),-7)}return}
-  // sweep (bell stroke) and rust (staff raised, light round the Watcher): the bell's echo crosses the hold to the Elder
-  if(sp==='rust'){const l=Math.sin(Math.PI*clamp((k-.05)/.8,0,1)),fl=k>.08?clamp(1-(k-.08)/.15,0,1):0;if(fl>0){const g=ctx.createRadialGradient(HX,GY-90,0,HX,GY-90,RUST_HALO);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(255,248,220,${.55*fl*(1-halo(i/10))})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}   // the flash, as a halo
-    glow(A.x,A.y,150,'rgba(255,244,200,.9)',.55*l);glow(A.x,A.y,60,'rgba(150,255,235,.9)',.6*l)}
+      let rest=cu*(Math.hypot(hd.x-tp.x,hd.y-tp.y)+Math.hypot(P[2].x-hd.x,P[2].y-hd.y)+Math.hypot(H.x-P[2].x,H.y-P[2].y)),ex=tp.x,ey=tp.y;
+      for(let i=0;i<3&&rest>0;i++){const L=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)||1,f=Math.min(1,rest/L);ex=lerp(P[i].x,P[i+1].x,f);ey=lerp(P[i].y,P[i+1].y,f);
+        bolt(P[i].x,P[i].y,ex,ey,sd+i*.37,`rgba(255,236,170,${.95*fa})`,3.5);bolt(P[i].x,P[i].y,ex,ey,sd+i*.37+.11,`rgba(255,255,255,${.7*fa})`,1.4);rest-=L}
+      glow(ex,ey,38,'rgba(255,236,170,.9)',.8*fa)}
+    kingImpact(k,hk,H,sp);return}
+  if(sp==='wave'||sp==='dwave'){   // a blade of gold runs along the deck, breaks at his feet and climbs into the heart
+    const g=clamp((k-.12)/(hk-.12)/.62,0,1),a2=Math.max(a,.05);
+    if(k>.12&&k<.85){goldBlade(lerp(HX+40,640,eout(g)),80*(1-g*.5),a2*(1-clamp((g-.85)/.15,0,1)));groundRay(k,g,a2,0);if(sp==='dwave'&&k>.2)groundRay(k,clamp((k-.2)/.3,0,1),a2,-7)}
+    arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),7);
+    kingImpact(k,hk,H,sp);return}
+  if(sp==='rust'){   // rage counter: charge at the lantern (room darkens), silence, surge, a flash tears the cloud and goes through to the heart, then the apotheosis (chargeFx / apotheoseFx of 44)
+    const Z=KING_K,fl=k>Z.surge[0]?clamp(1-(k-Z.surge[0])/.15,0,1):0;
+    chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.62);
+    const s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]);
+    if(s>0&&s<1){ctx.strokeStyle=`rgba(255,226,140,${1-s})`;ctx.lineWidth=22*(1-s)+2;ctx.beginPath();ctx.ellipse(A.x,A.y,40+760*eout(s),30+520*eout(s),0,0,Math.PI*2);ctx.stroke();glowC(A.x,A.y,320*(1-s)+40,'255,250,225',1-s)}
+    if(fl>0){const g=ctx.createRadialGradient(HX,GY-90,0,HX,GY-90,RUST_HALO);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(255,248,220,${.55*fl*(1-halo(i/10))})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}   // the flash, as a halo (the veil round the Watcher is torn)
+    if(kk>0&&kk<.5){const e=eout(kk*2);ctx.strokeStyle=`rgba(255,226,140,${1-kk*2})`;ctx.lineWidth=14*(1-kk*2)+1;ctx.beginPath();ctx.ellipse(A.x,A.y,800*kk,520*kk,0,0,Math.PI*2);ctx.stroke()}
+    arcLight(A.x,A.y,490,200,H.x,H.y,clamp((kk-.25)*1.8,0,1.25),9);
+    kingImpact(k,hk,H,sp);apotheoseFx(k,hk,Z.end,H.x,H.y,true);return}
+  // sweep (anchor combo): the little bell of the staff rings, its rings run to the anchor and make the head vibrate (maquette: RIP '1|Combo de l'ancre')
   if(k>.1&&k<.8){const env=1-clamp((k-.1)/.7,0,1);ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(gt*55)*.45*env);ctx.fillStyle=`rgba(255,236,170,${.35+.65*env})`;
     ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(-9,-8,0,-10);ctx.quadraticCurveTo(9,-8,9,6);ctx.closePath();ctx.fill();ctx.restore()}
-  if(k>.12&&k<.85){echoWave(bx,by,h.x-40,h.y+40,u,Math.max(a,.1),1);
-    if(sp==='sweep'&&u>=1){const q=clamp((k-.42)/.4,0,1);ctx.strokeStyle=`rgba(255,244,200,${.7*(1-q)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(700,GY-150,40+90*q,60+110*q,0,0,Math.PI*2);ctx.stroke()}}   // the echo bounces on the Elder
+  if(kk>0)for(let i=0;i<4;i++){const q=kk*1.4-i*.18;if(q>0&&q<1){ctx.strokeStyle=`rgba(255,226,150,${1-q})`;ctx.lineWidth=6*(1-q)+1;ctx.beginPath();ctx.ellipse(A.x,A.y,430*q,300*q,0,0,Math.PI*2);ctx.stroke()}}
+  glowC(Tp.x,Tp.y,110,'255,226,150',smooth01(kk,.55,.2)*(1-smooth01(kk,.9,.3)));
+  kingImpact(k,hk,Tp,sp);
 }
+/* rage counter of the Elder: windows in the riposte's own k scale (same idea as ECHO_K of the Voice; the riposte lasts as long as before) */
+const KING_K={charge:[0,.1],surge:[.1,.17],end:.95};
+const heartPos=()=>S.kingHeart||{x:688,y:GY-192};
+const smooth01=(t,a,d)=>{const u=clamp((t-a)/d,0,1);return u*u*(3-2*u)};
+/* the strike on his weak point (maquette impactBoss): glow, sparks, ring, then a rain of rust from the joint; k = riposte, hk = hit moment */
+function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;
+  if(u>0&&u<1){glowC(p.x,p.y,150*(.4+u),'255,226,150',1-u);ctx.lineCap='round';
+    for(let i=0;i<22;i++){const a=(i*2.399+9)%(Math.PI*2),r=130*eout(u)*(.45+((i*7+9)%10)/18),y0=p.y+Math.sin(a)*r*.8+u*u*24;ctx.strokeStyle=`rgba(255,243,196,${1-u})`;ctx.lineWidth=2.4*(1-u)+.4;
+      ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r,y0);ctx.lineTo(p.x+Math.cos(a)*(r+9*(1-u)),p.y+Math.sin(a)*(r+9*(1-u))*.8+u*u*24);ctx.stroke()}
+    ctx.strokeStyle=`rgba(255,226,150,${1-u})`;ctx.lineWidth=5*(1-u)+1;ctx.beginPath();ctx.ellipse(p.x,p.y,20+130*eout(u),14+90*eout(u),0,0,Math.PI*2);ctx.stroke()}
+  const r=(k-hk-.1)/.9;if(r>0&&r<1){ctx.save();ctx.globalCompositeOperation='source-over';for(let i=0;i<16;i++){ctx.fillStyle=`rgba(196,112,70,${1-r})`;ctx.beginPath();ctx.arc(p.x+((i*47)%180-90)*.6,p.y+r*r*(120+(i*31)%140),1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.restore()}}
+/* a band of gold along a quadratic curve, head at q (maquette arcP): halo, body, white core, glow at the head */
+function arcLight(x0,y0,mx,my,x1,y1,q,w){if(q<=0||q>=1.25)return;const k1=clamp(q,0,1),k0=clamp(q-.28,0,1),pt=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,y:(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1});
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=14;i++){const p=pt(lerp(k0,k1,i/14));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+  ctx.strokeStyle='rgba(255,226,150,.3)';ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
+  const h=pt(k1);glowC(h.x,h.y,40,'255,226,150',.9)}
+/* three gold crests, the wave of the Watcher sent back along the deck (maquette vagueOr) */
+function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.lineCap='round';
+  for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(255,226,150,${a*(1-i*.28)})`;ctx.lineWidth=7-i*2;ctx.beginPath();ctx.moveTo(-i*26-8,GY+4);ctx.quadraticCurveTo(-i*26+34,GY-h*(1-i*.16),-i*26-18,GY-h*(.78-i*.14));ctx.stroke()}
+  ctx.restore();glowC(x,GY-20,80,'255,226,150',.7*a)}
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
   if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=F.first+(c.fi||0)*F.step){const i=c.fi||0;c.fi=i+1;S.shake=Math.max(S.shake,5+i*4);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
   const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
-  if(sp==='rust'&&k>=.08&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
+  if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
   if(sp==='dwave'&&k>=.2&&!c.s2){c.s2=1;MUSIC.fx('plant')}
-  if(k>=.42&&!c.s3){c.s3=1;const e=sp==='wave'||sp==='dwave'?[640,GY]:[700,GY-150];burst(e[0],e[1],12,'#e6f8f2',5,.5,.3)}}
+  const hk=c.hitAt/c.dur;
+  if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
+    const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
 /* the rust cloud (rage 1): red dust over the hold until the ship collapses. It hides the scenery and the Elder himself, never the
    block signal: the attacks are drawn over it, and it thins out around the Watcher (clear round him during the rage-1 counter) */
 const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:R()*GY,r:60+R()*90,v:(R()-.5)*14,o:R()*6}))})();
