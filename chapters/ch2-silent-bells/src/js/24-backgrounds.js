@@ -142,7 +142,7 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
    turns = turns of the wheel over the whole opening, jolt = jolt of a big attack (px, shake rise needed `min`, `full` = rise for the full jolt, decay s), vib = vibration of the chains (px).
    ROPES = [x, length, period s, amplitude px]; HALL_DRIPS = [x, period s]; HALL_DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
 const DECOR={pil:[351,585],pw:14,vault:{cx:468,y0:36,spring:130,in0:70,in1:150},beam:{y0:98,y1:112,x0:352,x1:584},
-  stair:{x:190,n:7,w:22,h:20},mir:{x0:240,x1:320,y0:150,y1:396},mir2:{x0:906,x1:944,y0:200,y1:292},
+  mir:{x0:240,x1:320,y0:150,y1:396},mir2:{x0:906,x1:944,y0:200,y1:292},
   deb:[[64,5,2.2],[132,7,1.3],[286,4,3.1],[640,6,.7],[904,7,2.6],[702,4,1.9]]};
 const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
 const ROPES=[[118,92,7.3,5],[292,64,8.6,4],[884,84,6.7,5],[934,60,9.1,4],[420,46,7.9,3]];
@@ -172,9 +172,33 @@ function miroirFele(m,seed,warm){const r=mulberry(seed),P=ogive(m.x0,m.x1,m.y0+(
     ctx.strokeStyle='rgba(2,10,12,.7)';ctx.lineWidth=2.2;ctx.stroke();ctx.strokeStyle=warm?'rgba(255,224,170,.55)':'rgba(200,240,230,.3)';ctx.lineWidth=.9;ctx.save();ctx.translate(1,-.8);ctx.stroke();ctx.restore()}
   ctx.restore();ctx.strokeStyle='#0a1a1e';ctx.lineWidth=9;ctx.stroke(P);ctx.strokeStyle=warm?'rgba(230,170,100,.5)':'rgba(140,205,190,.4)';ctx.lineWidth=1.2;ctx.stroke(P)}
 /* the staircase that climbs along the left wall: a solid mass of steps, treads lit by a thread of light */
-function escalier(){const S0=DECOR.stair;
-  for(let i=0;i<S0.n;i++){const x0=S0.x-(i+1)*S0.w,y=424-S0.h*(i+1);ctx.fillStyle=i%2?'#4a3a2a':'#3e3024';ctx.fillRect(x0,y,S0.w,424-y);
-    ctx.fillStyle='rgba(255,205,140,.5)';ctx.fillRect(x0,y,S0.w,2);ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x0,y+2,1.6,424-y)}}
+/* the staircase: thin stone slabs set into the wall (one slab per step, a small corbel under each), nothing solid down to the floor: the wall shows between the steps.
+   First flight from the floor near the Watcher, climbing left to the edge of the screen; a landing; second flight back to the right, lost in the shadow of the vault.
+   STAIR flights: x0 / y0 first step, n steps, dx / dy per step, w slab length, fade = share of the opacity left on the last step, `cass` = broken steps (step: 1 half slab, 2 missing),
+   rail = iron handrail (height above the treads, posts every `post` steps, `rompu` = spans that are broken, `tordu` = posts that lean). Looks only; darker than the Watcher. */
+const STAIR={thick:5,cor:7,
+  vols:[{x0:196,y0:418,n:8,dx:-22,dy:-19,w:28,fade:1,cass:{3:1,6:2},rail:{h:30,post:2,rompu:[1],tordu:[2]}},
+        {x0:50,y0:244,n:11,dx:25,dy:-14,w:30,fade:.18,cass:{7:1},rail:{h:30,post:2,rompu:[3],tordu:[1,4]}}]};
+function escalier(){const q=mulberry(91);
+  STAIR.vols.forEach((F,fi)=>{const px=[],pts=[];
+    for(let i=0;i<F.n;i++){const x=F.x0+i*F.dx,y=F.y0+i*F.dy,al=lerp(1,F.fade,i/(F.n-1)),c=F.cass[i];pts.push({x,y,al,c});if(c===2)continue;
+      const w=c===1?F.w*.45:F.w;ctx.save();ctx.globalAlpha=al;
+      // the shadow cast on the wall below the slab, then the corbel, then the slab with its lit top
+      ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.moveTo(x-w/2,y+STAIR.thick);ctx.lineTo(x+w/2,y+STAIR.thick);ctx.lineTo(x+w/2+7,y+STAIR.thick+9);ctx.lineTo(x-w/2+7,y+STAIR.thick+9);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#2c2016';ctx.beginPath();ctx.moveTo(x-5,y+STAIR.thick);ctx.lineTo(x+5,y+STAIR.thick);ctx.lineTo(x+1,y+STAIR.thick+STAIR.cor);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#4e3d2c';ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w/2-(c===1?0:1),y+STAIR.thick);ctx.lineTo(x-w/2+(c===1?3:0),y+STAIR.thick+(c===1?3:0));ctx.lineTo(x-w/2,y+STAIR.thick);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(255,196,120,.55)';ctx.fillRect(x-w/2,y-.5,w,1.8);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x-w/2,y+STAIR.thick-1.2,w,1.2);
+      if(c===1){ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w/2+4,y+2);ctx.lineTo(x+w/2+1,y+STAIR.thick);ctx.closePath();ctx.fill()}   // the broken end
+      ctx.restore()}
+    // the iron handrail: thin, posts every other step, twisted and broken in places
+    const R=F.rail;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    for(let i=0,k=0;i<F.n;i+=R.post,k++){const t=pts[i];if(!t||t.c===2)continue;const lean=R.tordu.includes(k)?(q()<.5?-1:1)*7:0;
+      ctx.globalAlpha=t.al;ctx.strokeStyle='#0d0a08';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x+lean,t.y-R.h);ctx.stroke();ctx.strokeStyle='#4a3022';ctx.lineWidth=1.2;ctx.stroke();t.top={x:t.x+lean,y:t.y-R.h}}
+    const tops=pts.filter((t,i)=>i%R.post===0&&t.top);
+    for(let k=0;k<tops.length-1;k++){if(R.rompu.includes(k))continue;const a=tops[k].top,b=tops[k+1].top,m={x:(a.x+b.x)/2+(q()-.5)*5,y:(a.y+b.y)/2+(q()-.5)*5};
+      ctx.globalAlpha=tops[k].al;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(m.x,m.y,b.x,b.y);ctx.strokeStyle='#0d0a08';ctx.lineWidth=2.4;ctx.stroke();ctx.strokeStyle='#5a3a26';ctx.lineWidth=1.1;ctx.stroke();ctx.strokeStyle='rgba(255,190,120,.3)';ctx.lineWidth=.6;ctx.stroke()}
+    for(const k of R.rompu){const a=tops[k]&&tops[k].top;if(!a)continue;ctx.globalAlpha=tops[k].al;ctx.strokeStyle='#4a3022';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+(F.dx>0?5:-5),a.y+7);ctx.stroke()}   // the rail ends in a hanging stub
+    ctx.restore()})}
 /* the fixed layer of the hall */
 function mirFrame(){
   const G=424,OUV=OUV_P,r=mulberry(22),D=DECOR,V=D.vault;
