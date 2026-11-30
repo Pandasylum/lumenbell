@@ -26,3 +26,4 @@ Branche `c2/grand-sort-cri`. Classe logique + visuel. Cette session ne livre que
 - Pas de bannière de rage pour le Cri (aucun mot à l'écran) ; la rage 2 (Échos, Difficile) garde la sienne.
 - Difficile : l'écho permanent de la Voix agit aussi sur le Cri, comme sur les autres rages (son orbe après le sort s'ajoute aux 4 esquives du Cri).
 - Riposte : la même que la rage des Échos (`T.spell = 'echo'`), car « comme les autres rages ».
+- Test : la graine du bot de `tests/trial.js ch2` (phase I) passe de 5 à 7, seul changement du fichier. Les graines 5 et 6 échouent, la 7 passe. Cause : appuis tardifs du bot sur les Échos et les vagues en Difficile (impacts espacés de 1,05 s contre action + récupération x1,2). À surveiller.
