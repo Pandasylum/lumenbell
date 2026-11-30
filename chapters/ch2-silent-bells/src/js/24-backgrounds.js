@@ -142,6 +142,35 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
 const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>{const q=mulberry(k);
   return{y,h,a,b:[...Array(8)].map(()=>({px:q()*1100-60,w:90+q()*170,py:q()*h*.4,ph:q()*6}))}});
+/* what one sees through the windows of the hall (phase I): the night sea with its slow swell, a low mist on the horizon, a few leaning masts of wrecks.
+   Drawn ONCE into the fixed layer of the frame (mirFrame, cached by bgLayer: nothing is redrawn per frame, light on a phone); kept faint on purpose:
+   the reflections and the attacks must stay more legible than the background. MIR_VUE: horizon / lower edge of the sea (mockup units), strength `al`
+   (1 = the opening, less in the small arches), swell lines `n`, `crest` = amplitude and `lambda` = wavelength (px), mist, masts (foot x, height, lean, torn sail) */
+const MIR_VUE={yh:300,n:12,crest:1.1,lambda:34,mist:.2,al:1,
+  mats:[[49,66,-.22,1],[90,40,.3,0],[218,54,.27,1],[154,30,-.12,0]],coques:[[190,26,.08],[68,18,-.05]]};   // x of the foot / hull: 0..256 across the width drawn
+function mirMer(x0,x1,yh,yb,sd,al,mats,coques){const q=mulberry(sd),V=MIR_VUE,w=x1-x0;
+  // the sea: pale haze at the horizon, then darker towards the foot of the opening
+  let g=ctx.createLinearGradient(0,yh,0,yb);g.addColorStop(0,`rgba(150,226,208,${.34*al})`);g.addColorStop(.12,`rgba(22,86,94,${.5*al})`);g.addColorStop(1,`rgba(3,22,28,${.66*al})`);
+  ctx.fillStyle=g;ctx.fillRect(x0,yh,w,yb-yh);
+  // the wrecks sit on the horizon, behind the swell
+  ctx.save();ctx.lineCap='round';
+  for(const[px,h,a,sail]of mats){ctx.save();ctx.translate(x0+px*w/256,yh+3);ctx.rotate(a);ctx.strokeStyle=`rgba(5,34,42,${.72*al})`;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h);ctx.stroke();ctx.lineWidth=1.6;
+    for(const k of[.55,.82]){ctx.beginPath();ctx.moveTo(-h*.2*(1.3-k),-h*k);ctx.lineTo(h*.2*(1.3-k),-h*k-2);ctx.stroke()}
+    ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(-h*.3,0);ctx.moveTo(0,-h);ctx.lineTo(h*.27,0);ctx.stroke();
+    if(sail){ctx.fillStyle=`rgba(6,38,46,${.7*al})`;ctx.beginPath();ctx.moveTo(1,-h*.8);ctx.lineTo(h*.17,-h*.77);ctx.lineTo(h*.1,-h*.66);ctx.lineTo(h*.15,-h*.57);ctx.lineTo(h*.05,-h*.6);ctx.lineTo(1,-h*.54);ctx.closePath();ctx.fill()}
+    ctx.restore()}
+  for(const[px,sw,a]of coques){ctx.save();ctx.translate(x0+px*w/256,yh+3);ctx.rotate(a);ctx.fillStyle=`rgba(5,34,42,${.74*al})`;ctx.beginPath();ctx.moveTo(-sw,-2);ctx.lineTo(-sw*.8,-12);ctx.lineTo(-sw*.5,-7);ctx.lineTo(sw*.4,-9);ctx.lineTo(sw,-16);ctx.lineTo(sw*.78,3);ctx.lineTo(-sw*.7,4);ctx.closePath();ctx.fill();ctx.restore()}
+  ctx.restore();
+  // the swell: long slow crests, closer and wider towards the eye, a pale line on the crest and a dark one in the trough
+  ctx.save();ctx.beginPath();ctx.rect(x0,yh,w,yb-yh);ctx.clip();
+  for(let i=0;i<V.n;i++){const u=(i+1)/V.n,y=yh+4+u*u*(yb-yh-8),amp=V.crest*(.5+u*2.6),lam=V.lambda*(.5+u*1.6),ph=q()*6.3,a=(.05+.13*u)*al;
+    ctx.beginPath();for(let x=x0;x<=x1+6;x+=6)x>x0?ctx.lineTo(x,y+Math.sin(x/lam+ph)*amp):ctx.moveTo(x,y+Math.sin(x/lam+ph)*amp);
+    ctx.strokeStyle=`rgba(2,16,22,${a*1.5})`;ctx.lineWidth=1+u*1.4;ctx.save();ctx.translate(0,2+u*2);ctx.stroke();ctx.restore();
+    ctx.strokeStyle=`rgba(176,240,224,${a})`;ctx.lineWidth=.7+u*.8;ctx.stroke()}
+  ctx.restore();
+  // the horizon and its mist (soft ellipses lying on it)
+  ctx.fillStyle=`rgba(190,242,228,${.3*al})`;ctx.fillRect(x0,yh,w,1);
+  for(let i=0;i<4;i++){const cx=x0+q()*w,rx=w*(.3+q()*.3),ry=9+q()*10;ctx.save();ctx.translate(cx,yh-2+q()*6);ctx.scale(rx,ry);const m=ctx.createRadialGradient(0,0,0,0,0,1);m.addColorStop(0,`rgba(150,222,206,${V.mist*al})`);m.addColorStop(1,'rgba(150,222,206,0)');ctx.fillStyle=m;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore()}}
 /* the sources behind the opening (a pale ogive of glass) and the sea stone around it, in the mockup's units */
 function mirFrame(){
   const G=424,OUV=new Path2D(`M548 ${G-22}L548 218C550 134 604 70 ${MIR_MX} 38C748 70 802 134 804 218L804 ${G-22}Z`),r=mulberry(22);
@@ -151,6 +180,7 @@ function mirFrame(){
   {const g=ctx.createLinearGradient(0,30,0,G);g.addColorStop(0,'#1c5a62');g.addColorStop(.4,'#4ea79e');g.addColorStop(.62,'#a6e3cc');g.addColorStop(1,'#2a7470');ctx.fillStyle=g}
   ctx.fillRect(-200,-100,1400,800);
   glow(MIR_MX,206,200,'rgba(220,255,238,1)',.8);
+  mirMer(540,812,MIR_VUE.yh,G-22,5,MIR_VUE.al,MIR_VUE.mats,MIR_VUE.coques);   // the night sea, the mist and the masts seen through the opening
   for(let i=1;i<6;i++){const k=Math.pow(.76,i),w=250*k,top=226-188*k,base=226+176*k;ctx.strokeStyle=`rgba(8,48,56,${.55-i*.07})`;ctx.lineWidth=13*k;ctx.beginPath();ctx.moveTo(MIR_MX-w/2,base);ctx.lineTo(MIR_MX-w/2,226-60*k);ctx.quadraticCurveTo(MIR_MX-w/2,top+36*k,MIR_MX,top);ctx.quadraticCurveTo(MIR_MX+w/2,top+36*k,MIR_MX+w/2,226-60*k);ctx.lineTo(MIR_MX+w/2,base);ctx.stroke()}
   for(const[d,a]of[['M548 60L660 38L584 402L548 402Z',.12],['M742 60L804 140L718 402L690 402Z',.08]]){ctx.fillStyle=`rgba(235,255,248,${a})`;ctx.fill(new Path2D(d))}
   ctx.restore();
@@ -164,6 +194,7 @@ function mirFrame(){
   // small side arches on the mist, darker the further they are from the source
   for(const[x,w,a]of[[40,112,.22],[212,112,.34],[384,98,.5],[862,92,.42]]){const p=new Path2D(`M${x} ${G}V218Q${x} 150 ${x+w/2} 112Q${x+w} 150 ${x+w} 218V${G}Z`);
     const g=ctx.createLinearGradient(0,112,0,G);g.addColorStop(0,'#06161c');g.addColorStop(1,`rgba(40,120,118,${a+.4})`);ctx.fillStyle=g;ctx.fill(p);
+    ctx.save();ctx.clip(p);mirMer(x,x+w,336,G,x,.55,[[100,34,-.2,1],[200,22,.25,0]],[]);ctx.restore();   // the same sea through the small arches, fainter and further
     ctx.strokeStyle='#03090d';ctx.lineWidth=13;ctx.stroke(p);ctx.strokeStyle=`rgba(160,235,215,${a})`;ctx.lineWidth=1.4;ctx.stroke(new Path2D(`M${x+7} ${G}V220Q${x+7} 158 ${x+w/2} 121Q${x+w-7} 158 ${x+w-7} 220V${G}`))}
   ctx.restore();
   // the voussoirs of the opening
