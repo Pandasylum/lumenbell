@@ -75,7 +75,7 @@ const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await 
  if(!d.tn[3]||!d.th[3]||d.tn[4]!==1||d.th[4]!==1)e2.push('Epreuve : drapeaux trial/heal (heal = 1 attendu)');
  for(const dk of ['tn','th','normal']){
   // phase I (interne 2) gagnee, puis arret au debut de la phase II (interne 1)
-  const r1=await run(pg,{dk,sigma:.03,seed:5,miss:1,untilPhase:1});
+  const r1=await run(pg,{dk,sigma:.03,seed:7,miss:1,untilPhase:1});
   const end=r1.hpAt.ko21,start=r1.hpAt[11];
   console.log('ch2',dk,'phase I',r1.res,'PV fin phase I',end+'/'+r1.hpMax,'PV debut phase II',start);
   if(r1.res!=='phase')e2.push(dk+': phase II non atteinte ('+r1.res+')');
