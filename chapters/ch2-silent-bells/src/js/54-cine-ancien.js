@@ -91,11 +91,18 @@ function fallenPose(id,t,sink){const f=CINE_A.fallen[id],[t0,d,x1,y1,r1,s1]=f,k=
   return{x:lerp(a.x,700+x1,k),y:lerp(a.y,GY+y1,k*k)-(r>0&&r<.3?Math.sin(Math.PI*r/.3)*14:0),r:lerp(a.r,r1,k),s:lerp(a.s,s1,k),k,t0,d,x1,y1}}
 /* which pieces have left the body at instant t (S.omit, read by AN15) */
 function omitAt(t){const o={};for(const id of FALLEN)if(t>=CINE_A.fallen[id][0])o[id]=1;return o}
-function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];if(t<f[0])return;const q=fallenPose(id,t,sink);
-    if(q.k>=1){ctx.fillStyle='rgba(1,8,12,.55)';ctx.beginPath();ctx.ellipse(700+q.x1,GY+Math.max(4,q.y1+28),56,8,0,0,TAU);ctx.fill();gl(700+q.x1,GY+q.y1,70,'170,225,245',.2*moon)}
+/* an impact of the death (level 0 = the anchor planting, then the pieces in the order they land): shake, flash, sparks, from the table CINE_A.boom */
+function boom(lv,x,y){const B=CINE_A.boom[lv],last=lv===CINE_A.boom.length-1;S.shake=Math.max(S.shake,B[0]);if(B[1]>0){S.flashT=gt;S.flashA=B[1]}
+  burst(x,y,B[5],last?'#ffffff':'#cfeee6',5+lv,.7+.08*lv,.35);if(last){burst(x,y,50,'#ffd890',10,1.2,.3);burst(x,y-30,30,'#bfe9df',7,1.1,.4)}}
+/* the held breath before the last impact: the screen darkens from the landing of the previous piece to the landing of the last (0 .. dim) */
+function hold(t){const F=CINE_A.fallen,ids=FALLEN,l=ids[ids.length-1],p=ids[ids.length-2],t1=F[l][0]+F[l][1],t0=F[p][0]+F[p][1];return t>t0&&t<t1?CINE_A.hold.dim*sm(sg(t,t0,t1-t0)):0}
+function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];if(t<f[0])return;const q=fallenPose(id,t,sink),B=CINE_A.boom[i+1],X=700+q.x1,Y=GY+q.y1,tl=q.t0+q.d,e=t-tl,last=i===FALLEN.length-1;
+    if(q.k>=1){ctx.fillStyle='rgba(1,8,12,.55)';ctx.beginPath();ctx.ellipse(X,GY+Math.max(4,q.y1+28),56,8,0,0,TAU);ctx.fill()}
     AN15.place(id,q.x,q.y,q.r,q.s);
-    dust(700+q.x1,GY+q.y1+26,sg(t,q.t0+q.d,.8),90,20+i);
-    const p=sm(sg(t,q.t0+q.d,.12))*(1-sg(t,q.t0+q.d+.12,.6));gl(700+q.x1,GY+q.y1,80,'220,245,255',.55*p)})}
+    if(e>=0&&once('bm'+id))boom(i+1,X,Y+20);
+    dust(X,Y+26,sg(t,tl,.8),B[4],20+i);if(last)dust(X-60,Y+30,sg(t,tl+.1,.9),B[4]*.8,40);
+    const p=sm(sg(t,tl,.12))*(1-sg(t,tl+.12,last?1.1:.6));gl(X,Y,B[2],'220,245,255',B[3]*p);
+    if(e>0&&e<(last?1:.6)){const u=e/(last?1:.6),R=B[6]*(1-(1-u)*(1-u));ctx.strokeStyle=`rgba(210,250,240,${.7*(1-u)})`;ctx.lineWidth=(last?7:3)*(1-u)+1;ctx.beginPath();ctx.ellipse(X,GY+6,R,R*.09,0,0,TAU);ctx.stroke()}})}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}AN15.held(q.x,q.y,q.a);ctx.restore()}
-return{cam,drop,leaf,ceiling,rim,dust,haul,anchor,anchorPose,farHand,chain,fallen,omitAt,planted,mt,sg,sm}})();
+return{boom,hold,cam,drop,leaf,ceiling,rim,dust,haul,anchor,anchorPose,farHand,chain,fallen,omitAt,planted,mt,sg,sm}})();

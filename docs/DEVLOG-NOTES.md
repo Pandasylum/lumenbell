@@ -525,3 +525,4 @@
 - Chapitre II, phase II : le Veilleur tombe par une trappe du plafond qui se referme derrière lui et reste close ; l'ancre gît au sol, l'Ancien la hisse par sa chaîne sous l'ombre de tentacules sur la coque, et à sa mort l'ancre, le harpon, les cloches d'épaule, le bras gauche et le poing restent au sol.
 - Chapitre II, phase I : le coup final enchaîne sans coupure avec la mort de la Voix, qui garde sa pose et sa hauteur avant de se défaire.
 - Chapitre II, phase II : les cloches du pont se balancent sans jamais se bloquer, l'Ancien pose ses deux pieds sur le pont avec une ombre de contact, le nuage de rouille s'éclaircit à chaque résonance du coup final, et à sa mort le décor ne s'effondre plus : seules ses pièces tombent.
+- Chapitre II, phase II : à la mort de l'Ancien, ses pièces tombent avec des chocs de plus en plus forts, une courte retenue dans le noir, puis un énorme choc final qui l'éclaire d'un blanc.
