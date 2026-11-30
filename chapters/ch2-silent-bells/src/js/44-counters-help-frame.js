@@ -27,8 +27,8 @@ function counterVolley(k){
 function counterRain(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
   const e=(k-CNT2.from)/(CNT2.to-CNT2.from),p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)};
-  [[-90,-120],[20,150],[-170,-30],[110,-150]].forEach(([dx,dy],i)=>{const v=e*CNT2.reach-i*.15*.8;
-    if(v>0&&v<1){const q=bz(A,{x:m0.x+dx,y:m0.y+dy},V,v);glowC(q.x,q.y,34,'255,246,204',.9);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(v*9+i);ctx.fillStyle='#fff2b8';
+  [[-90,-120],[20,150],[-170,-30],[110,-150]].forEach(([dx,dy],i)=>{const v=e*CNT2.reach-i*.15*.8,Gp={x:lerp(A.x,V.x,.2+i*.2),y:GY-8};   // they rise from the floor (not from the Watcher: the volley's orbs do)
+    if(v>0&&v<1){const q=bz(Gp,{x:Gp.x+dx*.3,y:m0.y+dy},V,v);glowC(Gp.x,Gp.y,40*(1-v),'255,240,170',.8*(1-v));ctx.fillStyle=`rgba(255,240,170,${.6*(1-v)})`;ctx.fillRect(Gp.x-3,Gp.y-90*(1-v),6,90*(1-v));glowC(q.x,q.y,34,'255,246,204',.9);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(v*9+i);ctx.fillStyle='#fff2b8';
       ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(11,-3);ctx.lineTo(3,20);ctx.lineTo(-11,4);ctx.fill();ctx.restore()}
     else faceRing(V,v)});
   counterImpact(V,e)}
