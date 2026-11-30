@@ -534,3 +534,6 @@
 - Chapitre II, phases II et III : le Veilleur et le boss ne sont plus au bord arrière du plancher mais au milieu, un peu plus bas, à la même hauteur dans les deux phases ; en phase III la tour et ses attaques s'affichent bien dès le premier faisceau.
 - Chapitre II (à venir) : la mer et le ciel autour du Phare se remplissent, lune, épaves et récifs, et le vieux phare de pierre a partout la même silhouette.
 - Chapitre II, phase III : les contres de rage et celui de l'assaut final déchaînent une grande foudre : le ciel se charge, un éclair blanc remplit l'écran, des éclairs d'or s'abattent sur le Phare et des ondes courent sur le plancher.
+- Phase III : le décor est celui de la maquette A19 (grande lune, restes de la coque, récifs, épaves, nuages, brume, écume) avec le Phare de pierre à droite devant la lune.
+- Dans les fonds de combat de la phase II, la silhouette plate du phare est remplacée par le même Phare de pierre, au même endroit.
+- Écran de fin de phase II : par la brèche de la coque, on voit le décor de la grande lune, des nuages et du Phare de pierre.

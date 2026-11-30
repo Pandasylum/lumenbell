@@ -36,14 +36,15 @@ function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*
 const brume=(c,y,h,a,k)=>{const q=rnd(k);for(let i=0;i<8;i++){const x=q()*1100-60,w=90+q()*170;c.save();c.translate(x,y+q()*h*.4);c.scale(w,h*.6);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${a})`);g.addColorStop(1,'rgba(140,214,198,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}};
 const grain=(c,seed,n)=>{const q=rnd(seed);for(let i=0;i<n;i++){c.fillStyle=q()<.5?'rgba(220,255,240,.04)':'rgba(0,0,0,.075)';c.fillRect(q()*W,q()*H,1.2,1.2)}};
 /* BG2: the breach plays the part of the moon (a great cold source behind the boss), the hull torn open around it */
-function coque(c){const G=MG,r=rnd(22);
+function coque(c,fin){const G=MG,r=rnd(22);
+ if(fin){DA3().ciel(c,0,0,0)}else{
  c.fillStyle=lg(c,0,0,0,G,[[0,'#04141c'],[.45,'#0d4750'],[.8,'#3d9a94'],[1,'#a6e3cc']]);c.fillRect(0,-12,W,H+12);
  gl(c,668,214,330,'190,255,228',.75);
  for(let i=0;i<7;i++){const x=500+i*58+r()*26;c.fillStyle=`rgba(200,255,232,${.05+r()*.08})`;c.beginPath();c.moveTo(x,0);c.lineTo(x+16+r()*20,0);c.lineTo(x-70+r()*30,G);c.lineTo(x-130,G);c.fill()}
- c.fillStyle='rgba(18,78,84,.55)';c.fill(S('M742 424L752 214L744 208L762 196L766 150L778 128L790 150L794 196L812 208L804 214L816 424Z'));
+ c.drawImage(DA3().phare(779,424,.7),0,0,W,H);   // le Phare de pierre (dessin unique, 41-beacon-da.js), à la place de l'ancienne silhouette plate
  c.strokeStyle='rgba(12,62,70,.6)';c.lineWidth=5;c.lineCap='round';[[566,424,548,200],[534,244,584,230],[886,424,912,240],[886,292,936,282]].forEach(a=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[2],a[3]);c.stroke()});
  ridge(c,372,20,8,'#1c6264');ridge(c,402,14,13,'#12464b');
- for(let i=0;i<150;i++){c.fillStyle=`rgba(210,255,236,${.1+r()*.4})`;c.beginPath();c.arc(420+r()*520,40+r()*350,.5+r()*1.3,0,TAU);c.fill()}
+ for(let i=0;i<150;i++){c.fillStyle=`rgba(210,255,236,${.1+r()*.4})`;c.beginPath();c.arc(420+r()*520,40+r()*350,.5+r()*1.3,0,TAU);c.fill()}}
  const trou='M526 106L520 62L584 84L628 52L668 78L724 50L770 74L842 54L866 84L912 74L898 118L934 134L884 154L920 192L896 262L934 300L902 372L930 424H500L486 372L452 384L476 316L428 290L470 236L440 188L492 170L470 112Z';const co=S('M-10 -22H970V434H-10Z'+trou);
  c.fillStyle=lg(c,0,0,0,G,[[0,'#070d12'],[.6,'#132028'],[1,'#22262a']]);c.fill(co,'evenodd');
  c.save();c.clip(co,'evenodd');for(let y=34;y<G;y+=27){let x=-r()*80;while(x<W){const w=230+r()*260;c.fillStyle=`rgba(${r()<.5?'96,74,70':'4,8,14'},${.12+r()*.22})`;c.beginPath();c.roundRect(x,y+r()*2,w-2,24,2);c.fill();c.fillStyle='rgba(140,200,190,.07)';c.fillRect(x+4,y+1,w-12,1.4);x+=w}}
@@ -70,7 +71,7 @@ function sol(c){const G=MG,r=rnd(17);
 function gouttes(c){const r=rnd(77);for(let i=0;i<104;i++)r();for(let i=0;i<9;i++){const x=70+i*108+r()*30,y=40+r()*340;c.strokeStyle='rgba(180,240,224,.45)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+7+r()*9);c.stroke()}}
 /* cached layers: the whole maquette scene is translated so that its ground G meets the game's GY */
 const dy=()=>GY-MG;
-function layerA(){const c=ctx;c.save();c.translate(0,dy());coque(c);membrures(c);brume(c,404,44,.26,4);gouttes(c);c.restore();c.save();grain(c,8,11000);c.restore()}
+function layerA(fin){const c=ctx;c.save();c.translate(0,dy());coque(c,fin);membrures(c);brume(c,404,44,.26,4);gouttes(c);c.restore();c.save();grain(c,8,11000);c.restore()}
 function layerC(){const c=ctx;c.save();c.translate(0,dy());sol(c);brume(c,448,30,.14,9);brume(c,514,40,.09,12);c.restore();grain(c,9,9000)}
 /* live: the pool of lantern light that repaints the stone, and the red of the Elder on the floor (maquette draw(): overlay + screen on the ground row) */
 const LANT={x:327,y:MG-166};
@@ -83,7 +84,7 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
   return DA2.plane('p1','cloche'+i,SC,()=>bgCache(w,h,()=>{const c=ctx;c.translate(55,10);chaine(c,[[0,0],[2,l*.35],[-2,l*.65],[0,l]],Math.round(l/11),5*s+2,'#4a2c24','#a06a50');c.save();c.translate(0,l);c.rotate((i%2?1:-1)*.07);c.scale(s,s);
   const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');c.save();c.translate(2.5,0);c.fillStyle='rgba(150,225,205,.55)';c.fill(b);c.restore();c.fillStyle=lg(c,-26,0,26,0,[[0,'#2a1611'],[.45,'#6a3a24'],[1,'#33201a']]);c.fill(b);
   brush(c,b,[-28,0,56,46],26,'rgba(79,170,150,.38)',90+i,1.6,12,3);c.fillStyle='#1a0e0a';c.fillRect(-30,43,60,6);c.beginPath();c.arc(0,53,4.5,0,TAU);c.fill();c.restore()},{k:SC}))}
-return{layerA,layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
+return{layerA,layerAFin:()=>layerA(true),layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
 /* heavy slow pendulums: each bell is a damped spring (own period) that a screen shake kicks the moment it starts, so the swing
    begins with the impact, in step with it, then dies down by itself (decay, s). Looks only: nothing in the game reads it. */
 const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
@@ -99,8 +100,8 @@ function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT
     const c=CALE.clocheSprite(x,l,s,i),a=K.max*Math.tanh(q.a/K.max)+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
-function bg1(){
-  bgLayer('1a',0,GY+2,CALE.layerA);
+function bg1(fin){
+  bgLayer(fin?'1e':'1a',0,GY+2,fin?CALE.layerAFin:CALE.layerA);   // fin : la brèche montre le décor A19 (écran de fin de phase II)
   drawCloches(rt);
   // the ceiling and its hatch seen from below (maquette A15, 54-cine-ancien.js): the leaf opens for the Watcher's drop, then stays shut all through the fight
   CA.ceiling();
@@ -274,8 +275,18 @@ function floatDebris(){
     else{ctx.fillRect(-l/2,-3,l,6);ctx.fillRect(-l/3,3,l*.5,4)}
     ctx.strokeStyle='rgba(200,235,230,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,5,(k==='b'?18:l*.6),2.5,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
 }
+/* le bâton sans sa lanterne, planté dans un tas de débris à gauche (phase III) : dessiné partout où le décor n'est pas celui du combat */
+function staffHeap(){
+  {const S0=STAFF;ctx.lineCap='round';ctx.strokeStyle='#3a2a1a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(S0.x,GY-18);ctx.lineTo(S0.x+S0.dx,GY-18-S0.h);ctx.stroke();
+   const tx=S0.x+S0.dx,ty=GY-18-S0.h;ctx.strokeStyle='#2a3238';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-4,ty-12);ctx.moveTo(tx,ty);ctx.lineTo(tx+7,ty-10);ctx.stroke();
+   const sw=Math.sin(rt*1.1)*.15;ctx.save();ctx.translate(tx+2,ty+4);ctx.rotate(sw);ctx.strokeStyle='#2a3238';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,6);ctx.stroke();
+   ctx.fillStyle=BRONZE_STAFF||(BRONZE_STAFF=bronze(-5,5));ctx.beginPath();ctx.moveTo(-5,15);ctx.quadraticCurveTo(-4,6,0,6);ctx.quadraticCurveTo(4,6,5,15);ctx.closePath();ctx.fill();ctx.restore();
+   ctx.fillStyle='#0a0705';ctx.beginPath();ctx.moveTo(S0.x-46,GY+2);ctx.lineTo(S0.x-30,GY-14);ctx.lineTo(S0.x-8,GY-22);ctx.lineTo(S0.x+12,GY-26);ctx.lineTo(S0.x+34,GY-12);ctx.lineTo(S0.x+52,GY+2);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#16100b';ctx.save();ctx.translate(S0.x-14,GY-18);ctx.rotate(-.35);ctx.fillRect(-22,-3,44,6);ctx.restore();ctx.save();ctx.translate(S0.x+20,GY-14);ctx.rotate(.5);ctx.fillRect(-16,-3,32,5);ctx.restore()}
+}
 function bg3(){
-  if(P3DA.ok()){P3DA.decor();return}   // phase III, forme I : ciel, mer, horizon et sol de la maquette A18 (41-beacon-da.js)
+  if(P3DA.ok()){P3DA.decor();return}   // combat de la forme I : décor A19 avec son bâton (41-beacon-da.js)
+  P3DA.decor(true);staffHeap();return   // cinématiques, cartes, forme 2 : décor A19, bâton de l'ancienne Veilleure à sa place d'origine
   bgLayer('3a',0,300,()=>{const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#02060a');g.addColorStop(1,'#0a2228');ctx.fillStyle=g;ctx.fillRect(0,0,W,300)});
   for(const s of STARS){if(s.y>200)continue;ctx.globalAlpha=.15+.2*Math.sin(rt*1.5+s.o);ctx.fillStyle='#e8f6f2';ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1;
   // the moon that lit the King at the end of phase II
@@ -302,12 +313,7 @@ function bg3(){
   for(const c of CRACKS){const p=c[2];ell(p[0],p[1],18,3,`rgba(160,230,220,${.08+.05*Math.sin(rt+p[0])})`)}
   ctx.strokeStyle='rgba(150,235,225,.28)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,GY-6);ctx.lineTo(W,GY-6);ctx.stroke();
   // a Watcher's staff without its lantern, planted in a heap of debris on the left: only its upper half shows, its small bell
-  {const S0=STAFF;ctx.lineCap='round';ctx.strokeStyle='#3a2a1a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(S0.x,GY-18);ctx.lineTo(S0.x+S0.dx,GY-18-S0.h);ctx.stroke();
-   const tx=S0.x+S0.dx,ty=GY-18-S0.h;ctx.strokeStyle='#2a3238';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-4,ty-12);ctx.moveTo(tx,ty);ctx.lineTo(tx+7,ty-10);ctx.stroke();
-   const sw=Math.sin(rt*1.1)*.15;ctx.save();ctx.translate(tx+2,ty+4);ctx.rotate(sw);ctx.strokeStyle='#2a3238';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,6);ctx.stroke();
-   ctx.fillStyle=BRONZE_STAFF||(BRONZE_STAFF=bronze(-5,5));ctx.beginPath();ctx.moveTo(-5,15);ctx.quadraticCurveTo(-4,6,0,6);ctx.quadraticCurveTo(4,6,5,15);ctx.closePath();ctx.fill();ctx.restore();
-   ctx.fillStyle='#0a0705';ctx.beginPath();ctx.moveTo(S0.x-46,GY+2);ctx.lineTo(S0.x-30,GY-14);ctx.lineTo(S0.x-8,GY-22);ctx.lineTo(S0.x+12,GY-26);ctx.lineTo(S0.x+34,GY-12);ctx.lineTo(S0.x+52,GY+2);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#16100b';ctx.save();ctx.translate(S0.x-14,GY-18);ctx.rotate(-.35);ctx.fillRect(-22,-3,44,6);ctx.restore();ctx.save();ctx.translate(S0.x+20,GY-14);ctx.rotate(.5);ctx.fillRect(-16,-3,32,5);ctx.restore()}
+  staffHeap();
   hullRuin();
   // surf breaking at the front edge, spray in the wind
   for(let i=0;i<4;i++){const k=(rt*.25+i*.25)%1,y=H-6-k*18;ctx.strokeStyle=`rgba(225,245,240,${.3*Math.sin(Math.PI*k)})`;ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=40){const yy=y+Math.sin(x*.03+i*2+rt)*3;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke()}

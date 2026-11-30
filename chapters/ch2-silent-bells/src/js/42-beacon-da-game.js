@@ -18,7 +18,7 @@ const P3DA=(()=>{
     if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
     return DAC.src?DAC:null}
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
-  function decor(){const D=DA3();D.decor(ctx,rt,GY-MG)}
+  function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton)}
   /* ce que la tour doit montrer à cet instant (lampes qui pivotent, tentacule du fouet, poing, pierres lancées, nuit, contre) */
   function etat(D){
     const s={cast:[],vise:[]},fouets=[],vagues=[],pierres=[];let nA=1e9,nZ=-1e9;

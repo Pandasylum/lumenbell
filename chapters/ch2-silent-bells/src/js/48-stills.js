@@ -20,10 +20,7 @@ function hullDebris(tc){for(const d of DEBRIS){const q=clamp((tc-d.d)/.9,0,1);if
 /* the hole torn in the deck and the hull's side: the night sky, the moon, the reefs outside (k 0..1) */
 function hullHole(k){ctx.beginPath();ctx.moveTo(300,-2);const R=mulberry(29),n=9;for(let i=0;i<=n;i++){const x=lerp(300,W+2,i/n),y=k*(160+Math.sin(i*1.7)*40+R()*40);ctx.lineTo(x,y)}ctx.lineTo(W+2,-2);ctx.closePath()}
 function hullSky(k){ctx.save();hullHole(k);ctx.clip();
-  const g=ctx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#05101a');g.addColorStop(1,'#163038');ctx.fillStyle=g;ctx.fillRect(0,0,W,260);
-  for(const s of STARS){if(s.y<200){ctx.globalAlpha=.4+.3*Math.sin(rt*1.5+s.o);ctx.fillStyle='#e8f6f2';ctx.fillRect(s.x,s.y,s.r,s.r)}}ctx.globalAlpha=1;
-  glow(MOON.x,MOON.y,120,'rgba(220,235,255,.8)',.45);ell(MOON.x,MOON.y,MOON.r,MOON.r,'#e8eef4');ell(MOON.x-8,MOON.y-5,6,5,'rgba(170,185,200,.5)');ell(MOON.x+9,MOON.y+8,4,3,'rgba(170,185,200,.45)');
-  ctx.fillStyle='#071014';ctx.fillRect(0,220,W,60);
+  DA3().ciel(ctx,rt,0,-110);   // décor A19 (lune, nuages, Phare de pierre…) vu par la brèche
   ctx.restore();
   ctx.strokeStyle='#0d0907';ctx.lineWidth=6;hullHole(k);ctx.stroke()}
 /* the moonlight falling through the hole onto the King */
@@ -37,6 +34,6 @@ function moonOnKing(sink,a){ctx.save();ctx.translate(700,GY);ctx.rotate(.08*sink
   for(const [hw,y,h] of[[104,-98,54],[88,-140,50],[72,-180,48]]){ctx.beginPath();ctx.moveTo(hw*.62,y-h*.98);ctx.quadraticCurveTo(hw*.7,y-h*.45,hw*.98,y-2);ctx.stroke()}
   ctx.beginPath();ctx.arc(-6,-224-40,30,-1.2,-.2);ctx.stroke();
   glow(0,-166,120,'rgba(79,224,204,.9)',.55*a);ctx.restore()}
-function kingEndStill(){bg1();CA.planted({x:878,y:GY-150,a:1.95,f:1});S.noAnchor=true;S.omit=CA.omitAt(99);kingKneel(45);CA.fallen(99,45,0);S.omit=null;S.noAnchor=false;
+function kingEndStill(){bg1(true);CA.planted({x:878,y:GY-150,a:1.95,f:1});S.noAnchor=true;S.omit=CA.omitAt(99);kingKneel(45);CA.fallen(99,45,0);S.omit=null;S.noAnchor=false;
   ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'idle',{},0)}
 
