@@ -16,6 +16,8 @@ js/28-hero-draw.js
 js/32-boss-rust-king.js
 js/36-boss-hollow-voice.js
 js/40-boss-drowned-beacon.js
+js/41-beacon-da.js
+js/42-beacon-da-game.js
 js/44-counters-help-frame.js
 js/48-stills.js
 js/52-cine-phases.js

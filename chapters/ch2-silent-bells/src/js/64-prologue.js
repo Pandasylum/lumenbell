@@ -274,7 +274,7 @@ function spawn(){
      next threshold. Thresholds already passed never restart. The final assault restarts until the boss falls (LB.rageState, shared). */
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
   if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner();return}
-  const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;return q};   // the spell shown by the riposte (set by P2)
+  const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
   if(!S.finalDone&&LB.rageState.isFinal(S,hasFinal)){
@@ -946,7 +946,7 @@ function P3(stage,f,b,final,rage){
   else if(rage){(rage>1?morse:night)()}
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
-  T.spell=sp;T.side=side;T.ri=cri;return T;
+  T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 function beaconHide(){S.hide=null;for(const th of S.threats){if(th.k==='chunk'&&gt>=th.tl&&!(th.done&&gt>th.okT+.8)){(S.hide||(S.hide=new Set())).add(TOWER[th.ri])}}}
 function drawBeaconFx(){
