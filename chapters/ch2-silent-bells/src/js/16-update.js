@@ -32,7 +32,6 @@ function update(dt){
   if(S.mode==='dead'&&gt>S.deadT+1.1&&!S.deadShown){S.deadShown=true;deathCard()}
   S.threats=S.threats.filter(t=>gt<(t.tb||t.ti)+1.6);
   {const P=S.parts;let n=0;for(let i=0;i<P.length;i++){const p=P[i];if(gt-p.t0<p.life)P[n++]=p}P.length=n}   // in place: no array per frame
-  S.pops=S.pops.filter(p=>gt-p.t0<1);
   S.shake*=Math.pow(.02,dt);
 }
 /* the first beam of the fight waits for the hold (BEACON_LEARN, Easy and Normal, first form of phase III): while it waits the time of every threat still to come stands
