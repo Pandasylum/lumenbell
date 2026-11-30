@@ -93,7 +93,6 @@ LB.tuto={
         +'.lbtuto h3,.lbtuto .lbt-h{margin:0;font-family:var(--font-display,inherit);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--lantern,#ffd28a)}'
         +'.lbtuto p,.lbtuto .lbt-p{margin:0;font-size:15px;line-height:1.4;color:var(--fg,#eee)}.lbtuto .lbt-none{color:var(--muted,#888);font-size:18px;line-height:1.4}'
         +'.lbtuto button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;position:relative;width:100%;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-        +'.lbtuto button:focus-visible{outline:2px solid var(--lantern,#ffd28a);outline-offset:2px}'
         +'.lbtuto .lbt-tx{flex:1;display:grid;gap:2px;text-align:left}.lbtuto .lbt-h,.lbtuto .lbt-p{display:block}'
         +'.lbtuto .lbt-ic{flex:none;font-size:14px;color:var(--lantern,#ffd28a);transition:transform .15s}.lbtuto .lbt-open .lbt-ic{transform:rotate(90deg)}'
         +'.lbtuto .lbt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
