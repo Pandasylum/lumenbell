@@ -1,5 +1,5 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:7.8,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4}};
+const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4}};
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the hull collapses from `collapse` (`collapseD`), the deck
@@ -24,7 +24,7 @@ const VPOSE_OUT={bg:[[.3,0],[.9,.45],[1.4,.6],[1.72,-.35],[2.15,1.0],[3.05,1.1],
   serre:[[.4,0],[1.4,1],[1.72,1.4],[2.2,-.6],[3.05,-.9],[3.25,1.6]],tete:[[.4,0],[1,-.2],[1.72,-.3],[1.95,.42],[3.05,.5],[3.2,.75]],
   buste:[[.4,0],[1.3,.09],[1.72,-.2],[1.95,.16],[3.05,.2],[3.2,.3]],x:[[.5,0],[1.3,18],[1.72,-40],[1.95,22],[3.1,28]],y:[[.5,0],[1.3,-6],[1.72,14],[2.4,6],[3.1,-4],[4.4,60]],
   vent:[[.4,0],[1.4,.5],[1.75,.8],[2.4,1.4],[3.1,2],[4.4,1]],choc:[[1.72,0],[1.9,1]]};
-const CINE_P2={haul:4.0,lift:4.35,slung:4.75,desc:1.8,collapse:1.4,collapseD:2.2,open:2.4,openD:1.4,moon:3.6};
+const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8,collapse:1.4,collapseD:2.2,open:2.4,openD:1.4,moon:3.6};
 /* Phase II cinematics, drawing of maquette A15 (docs/decisions/da/maquette-a15-ancien.html). The game's beats (CINE_P2, CINE_LEN) are unchanged: the maquette's instants
    (seconds of its own 7.8 s entry) are laid on them. Entry: `len` = maquette seconds of the fall + pull-back, played over CINE_P2.desc; `fade` black-in; `fall` the Watcher drops
    (start, duration, height in px); `cam` pull-back (start, duration, zoom, view centre at the start); `suit` the view follows him; `land` he lands; `leaf` the hatch leaf opens, then
@@ -33,7 +33,7 @@ const CINE_P2={haul:4.0,lift:4.35,slung:4.75,desc:1.8,collapse:1.4,collapseD:2.2
    tentacles on the hull (start, fade in / hold / out in s).
    Death: pieces that fall off the body and stay on the floor [fall instant, duration, x from the King's centre, y from the floor, angle, scale] (x, y: centre of the piece). */
 const CINE_A={len:2.7,fade:.5,fall:{t:.5,d:1.15,h:392},cam:{t:1,d:1.7,z:1.75,vx:270,vy:154},suit:{t:.7,d:1.1},land:{t:1.65,d:.8},leaf:{open:[0,.55],shut:[1.3,.45]},
-  sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:4.1,fi:.35,hold:.75,fo:.35,grow:.9},
+  sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:4.5,fi:.35,hold:1.0,fo:.35,grow:.9},
   fallen:{harp:[3.0,.55,-250,20,1.0,.95],ep0:[3.5,.55,-146,34,-1.62,.9],ep1:[4.0,.55,186,36,1.68,.9],armLow:[4.4,.5,-60,52,1.2,1],armUp:[4.55,.5,-4,24,.7,1],fist:[4.9,.5,78,50,-1.35,.9]}};
 const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,revealY:GY-60,
   /* entry, first beam (it crosses the Watcher at about 12.7 s): the lantern pulses from `pulse` (the press), the dome is held from `on` to `off` (s of the cinematic) */

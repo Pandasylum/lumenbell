@@ -51,19 +51,20 @@ function birthFx(t,ox,oy){const c=ctx,L=CINE_V.lum,R=CINE_V.rings;
 /* fragments that fall (death, burst; the maquette's eclats_) */
 function sparks(x,y,t,n,seed,vit,col){const r=rn(seed);ctx.save();ctx.globalCompositeOperation='screen';for(let i=0;i<n;i++){const a=r()*TAU,v=vit*(.3+r()),life=.5+r()*.9;if(t<0||t>life)continue;const d=v*t*(1-t/(life*2.4));ctx.fillStyle=`rgba(${col},${1-t/life})`;ctx.beginPath();ctx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d+90*t*t,1+r()*2,0,TAU);ctx.fill()}ctx.restore()}
 /* ---- the water shows the keeper late (entry): a clean copy of the hall behind the Voice + the keeper and her / his lantern, reflected in place of the Voice ---- */
-const BAND=288,SRC=220;let snap=null,keep=null;
+const BAND=288,SRC=220,LAG_A=.95;   // LAG_A: opacity of the late reflection (the maquette's water: .62 -> .95)
+let snap=null,keep=null;
 function lagK(t){const L=CINE_V.lag;return sm(sg(t,L.on,L.onD))*(1-sm(sg(t,L.off,L.offD)))}
 /* called at the start of cineBoss, before the Voice and the Watcher are drawn: the hall alone, then the keeper laid on it */
 function lagSnap(t,vp){const k=lagK(t);S.lagRef=null;if(k<=0)return;
   const cv=ctx.canvas,sc=cv.width/W,x0=Math.round(vp.x-BAND/2);
-  if(!snap){snap=document.createElement('canvas');keep=document.createElement('canvas')}
-  const w=Math.round(BAND*sc),h=Math.round(SRC*sc);if(snap.width!==w||snap.height!==h){snap.width=w;snap.height=h;keep.width=w;keep.height=h}
+  const nw=Math.ceil(BAND*sc);if(!snap||snap.width!==nw){snap=LB.cacheLayer(BAND,SRC,()=>{},{k:sc});keep=LB.cacheLayer(BAND,SRC,()=>{},{k:sc})}   // (LB.cacheLayer: the page's one canvas factory)
+  const w=snap.width,h=snap.height;
   const s=snap.getContext('2d');s.setTransform(1,0,0,1,0,0);s.clearRect(0,0,w,h);
   try{s.drawImage(cv,Math.round(x0*sc),Math.round((GY-SRC)*sc),w,h,0,0,w,h)}catch(e){return}
   /* the keeper: the Watcher turned towards the Voice's place, tinted turquoise, lantern a pale flame */
   const q=keep.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(sc,0,0,sc,-x0*sc,-(GY-SRC)*sc);
   const xh=vp.x+23;q.save();q.translate(2*xh,0);q.scale(-1,1);LB.drawWatcher(q,xh,GY,'idle',rt,{lamp:1,breath:true});q.restore();
-  q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(150,240,215,.5)';q.fillRect(0,0,w,h);q.restore();
+  q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(150,240,215,.65)';q.fillRect(0,0,w,h);q.restore();
   const lx=xh-64.7,ly=GY-166;gl(q,lx,ly,120,'79,224,204',.9);q.fillStyle='#d8fff6';q.beginPath();q.ellipse(lx,ly,11,15,0,0,TAU);q.fill();
   s.drawImage(keep,0,0);
   S.lagRef={img:snap,x0,w:BAND,h:SRC,k,lx,t}}
@@ -73,9 +74,9 @@ function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c
   ctx.globalAlpha=a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),c.width,Math.round(h*sc),0,-h,W,h)}catch(e){}ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip();
   ctx.translate(0,GY);ctx.scale(1,-.5);ctx.globalAlpha=a*(1-L.k);try{ctx.drawImage(c,Math.round(L.x0*sc),Math.round((GY-h)*sc),Math.round(L.w*sc),Math.round(h*sc),L.x0,-h,L.w,h)}catch(e){}
-  ctx.globalAlpha=a*L.k;ctx.drawImage(L.img,0,0,L.img.width,L.img.height,L.x0,-h,L.w,h);ctx.restore();
+  ctx.globalAlpha=LAG_A*L.k;ctx.drawImage(L.img,0,0,L.img.width,L.img.height,L.x0,-h,L.w,h);ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip();
-  gl(ctx,L.x0+L.w/2,GY+48,130,'30,150,135',.5*L.k);gl(ctx,L.lx,GY+166/1.85,46,'79,224,204',.95*L.k);ctx.restore();return true}
+  gl(ctx,L.x0+L.w/2,GY+48,150,'30,150,135',.85*L.k);gl(ctx,L.lx,GY+166/1.85,70,'79,224,204',1*L.k);ctx.restore();return true}
 /* rings on the water where the keeper's reflection leaves (entry) */
 function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)return;const q=sg(t,L.ripple,L.rippleD);
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}

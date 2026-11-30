@@ -142,7 +142,7 @@ function ecFinisher(tAll,T,P){
 }
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
   '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
-  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[4.8,'draw'],[5.5,'whoosh'],[5.75,'slam'],[6.3,'sting']],
+  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],
   '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
   '3:in':[[1.6,'heart'],[3.5,'burst'],[3.7,'creature'],[9.2,'plant'],[9.3,'creature'],[10.1,'ignite'],[11.7,'beam'],[12.3,'sting']],
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
@@ -242,10 +242,10 @@ function cineBoss(){
     if(t<C.slung)CA.anchor(t,hand,false);
     if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}
     // then swung down into the floor
-    if(t>=4.75&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
+    if(t>=C.slung&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
     ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt+hk.lean);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
     if(t<C.slung)CA.anchor(t,hand,true);
-    if(t>=5.75&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
+    if(t>=C.slung+C.slam&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
     if(S.impT){const q=gt-S.impT;if(q<1.1){const r=q*520;ctx.strokeStyle=`rgba(210,250,240,${.8*(1-q/1.1)})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(S.impX,GY+4,r,r*.08,0,0,Math.PI*2);ctx.stroke();
         ctx.strokeStyle=`rgba(20,12,8,${.9*(1-q/1.1)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX-30,GY+12);ctx.lineTo(S.impX-56,GY+6);ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX+26,GY+14);ctx.lineTo(S.impX+50,GY+8);ctx.stroke()}
       if(q<2&&Math.random()<.5)dust(2,false)}
@@ -288,7 +288,7 @@ function cineOverlay(){
   if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
   if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
-  if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));CA.title(t,6.3,PH[1].eye(),PH[1].boss(),CH_COL[2])}
+  if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
   if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,5.8,PH[3].eye(),shat,CH_COL[2])}

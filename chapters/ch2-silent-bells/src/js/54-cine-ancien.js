@@ -11,7 +11,8 @@ const poly=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ct
 const mt=t=>t*CINE_A.len/CINE_P2.desc;
 /* camera of the entry: from the hatch, close, to the wide shot (the maquette's `cam`, `suit`) */
 function cam(t){const A=CINE_A,m=mt(t),c=sm(sg(m,A.cam.t,A.cam.d)),su=sm(sg(m,A.suit.t,A.suit.d));
-  return{z:lerp(A.cam.z,1,c),vx:lerp(A.cam.vx+DX,W/2,c),vy:lerp(lerp(A.cam.vy,GY-A.cam.vy,su),H/2,c)}}
+  const z=lerp(A.cam.z,1,c),hw=W/(2*z),hh=H/(2*z);   // the centre of the view stays where the screen is still inside the hold
+  return{z,vx:clamp(lerp(A.cam.vx+DX,W/2,c),hw,W-hw),vy:clamp(lerp(lerp(A.cam.vy,GY-A.cam.vy,su),H/2,c),hh,H-hh)}}
 /* the Watcher drops through the hatch (px above his place) */
 function drop(t){const A=CINE_A.fall,c=sg(mt(t),A.t,A.d);return c<1?-A.h*(1-c*c):0}
 /* the leaf: 0 shut, 1 open (maquette time of the entry; after it, shut) */
@@ -45,13 +46,13 @@ function bras(x,p0,p1,p2,w){const f=u=>[0,1].map(k=>(1-u)*(1-u)*p0[k]+2*(1-u)*u*
   x.beginPath();for(let i=0;i<=N;i++)x.lineTo(...bord(i,1));for(let i=N;i>=0;i--)x.lineTo(...bord(i,-1));x.closePath();x.fill()}
 function shadow(t){const A=CINE_A.shadow,v=sm(sg(t,A.t,A.fi))*(1-sm(sg(t,A.t+A.fi+A.hold,A.fo)));if(v<=0)return;
   const g=sm(sg(t,A.t,A.grow)),w=i=>Math.sin(t*7+i*1.9)*30,AX=700,GR=GY-205;
-  ctx.save();ctx.translate(AX,GR);ctx.scale(1,.7);const n=ctx.createRadialGradient(0,0,60,0,0,370);n.addColorStop(0,`rgba(176,244,226,${.8*v})`);n.addColorStop(.7,`rgba(110,200,190,${.5*v})`);n.addColorStop(1,'rgba(110,200,190,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(0,0,370,0,TAU);ctx.fill();ctx.restore();
-  const cv=ctx.canvas,sc=cv.width/W;if(!TENT)TENT=document.createElement('canvas');if(TENT.width!==cv.width||TENT.height!==cv.height){TENT.width=cv.width;TENT.height=cv.height}
-  const x=TENT.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,TENT.width,TENT.height);x.setTransform(sc,0,0,sc,0,0);x.fillStyle='#03141b';const o=[AX,GR];
+  ctx.save();ctx.translate(AX,GR);ctx.scale(1,.7);const n=ctx.createRadialGradient(0,0,60,0,0,370);n.addColorStop(0,`rgba(190,250,234,${.95*v})`);n.addColorStop(.7,`rgba(120,214,202,${.7*v})`);n.addColorStop(1,'rgba(110,200,190,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(0,0,370,0,TAU);ctx.fill();ctx.restore();
+  const cv=ctx.canvas,sc=cv.width/W;if(!TENT||TENT.width!==Math.ceil(W*sc))TENT=LB.cacheLayer(W,H,()=>{},{k:sc});
+  const x=TENT.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,TENT.width,TENT.height);x.setTransform(sc,0,0,sc,0,0);x.fillStyle='#010a10';const o=[AX,GR];
   [[-170,-130,-300,-40,48],[-190,10,-290,60,44],[-120,100,-230,135,38],[170,-130,265,-30,48],[180,20,250,70,44],[110,110,215,140,38]].forEach(([a,b,d,e,l],i)=>
     bras(x,o,[o[0]+a*g+w(i),o[1]+b*g],[o[0]+d*g,o[1]+e*g+w(i+2)],l));
   x.beginPath();x.ellipse(AX,GY-215,112,120,0,0,TAU);x.fill();x.fillRect(AX-95,GY-215,190,215);
-  ctx.save();ctx.globalAlpha=.88*v;if(hasFilter)ctx.filter='blur(3px)';ctx.drawImage(TENT,0,0,W,H);ctx.restore()}
+  ctx.save();ctx.globalAlpha=v;if(hasFilter)ctx.filter='blur(2px)';ctx.drawImage(TENT,0,0,W,H);ctx.restore()}
 /* called by bg1 (after the hold, before the figures) */
 function ceiling(){const t=S.cine&&S.phase===1&&S.cine.k==='in'?gt-S.cine.t0:null;S.p2Open=t==null?0:leaf(t);
   ctx.save();ctx.translate(DX,0);plafond();hole(S.p2Open);ctx.restore();if(t!=null)shadow(t)}
@@ -97,10 +98,4 @@ function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];i
     const p=sm(sg(t,q.t0+q.d,.12))*(1-sg(t,q.t0+q.d+.12,.6));gl(700+q.x1,GY+q.y1,80,'220,245,255',.55*p)})}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}AN15.held(q.x,q.y,q.a);ctx.restore()}
-/* title card of the entry (maquette: high on the screen, fades before the end) */
-function title(t,t0,eye,name,col){if(t<t0)return;const a=sg(t,t0,.5)*(1-sg(t,CINE_LEN[1].in-.6,.5)),y=H*.2+(1-a)*8;
-  ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.font='800 58px '+LB.FONT.display;let fs=58;{const mw=ctx.measureText(name.toUpperCase()).width;if(mw>W-120){fs=Math.floor(58*(W-120)/mw);ctx.font=`800 ${fs}px ${LB.FONT.display}`}}
-  ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillText(name.toUpperCase(),W/2+3,y+3);ctx.fillStyle='#f4eee4';ctx.fillText(name.toUpperCase(),W/2,y);
-  ctx.font='700 16px '+LB.FONT.body;ctx.fillStyle=col;ctx.fillText(eye.toUpperCase().split('').join(String.fromCharCode(8202)),W/2,y-fs*TITLE_T.cap-TITLE_T.gap);
-  ctx.fillStyle=col;ctx.fillRect(W/2-60*a,y+16,120*a,3);ctx.restore()}
-return{cam,drop,leaf,ceiling,rim,dust,haul,anchor,anchorPose,farHand,chain,fallen,omitAt,planted,title,mt,sg,sm}})();
+return{cam,drop,leaf,ceiling,rim,dust,haul,anchor,anchorPose,farHand,chain,fallen,omitAt,planted,mt,sg,sm}})();
