@@ -143,15 +143,17 @@ function face(c,T,P,F){
 /* the whole body for pose P at time T; n slices per moving part; F = {noFace, lit, ko} */
 function draw(c,T,P,n,F){
   const v=1+P.vent*2.2,ph=T*(2.4+P.vent*5);
-  const brasG=()=>at(c,-14,-44,P.bg+Math.sin(T*1.7)*.07,()=>{pimg(c,'brasG');for(let i=0;i<4;i++)at(c,-108,-47,P.serre*(i-1.5)*.24+Math.sin(T*3.1-i*.9)*(.07+.1*P.vent),()=>pimg(c,'mG'+i))});
-  const brasD=()=>at(c,18,-48,P.bd+Math.sin(T*1.7+2.2)*.05,()=>{pimg(c,'brasD');for(let i=0;i<3;i++)at(c,42,44,P.serre*(i-1)*.3+Math.sin(T*3.6-i*1.1)*(.08+.1*P.vent),()=>pimg(c,'mD'+i))});
+  /* cinematic death (maquette A13, `defait`): every part drifts off its place and turns, by the square of the progress */
+  const dx=(P.defait||0)*(P.defait||0),part=(x,y,a,fn)=>{if(!dx){fn();return}c.save();c.translate(x*dx,y*dx);at(c,0,0,a*dx,fn);c.restore()};
+  const brasG=()=>part(-170,40,-1.4,()=>at(c,-14,-44,P.bg+Math.sin(T*1.7)*.07,()=>{pimg(c,'brasG');for(let i=0;i<4;i++)at(c,-108,-47,P.serre*(i-1.5)*.24+Math.sin(T*3.1-i*.9)*(.07+.1*P.vent),()=>pimg(c,'mG'+i))}));
+  const brasD=()=>part(120,90,1.1,()=>at(c,18,-48,P.bd+Math.sin(T*1.7+2.2)*.05,()=>{pimg(c,'brasD');for(let i=0;i<3;i++)at(c,42,44,P.serre*(i-1)*.3+Math.sin(T*3.6-i*1.1)*(.08+.1*P.vent),()=>pimg(c,'mD'+i))}));
   at(c,0,40,P.buste,()=>{
-    onY(c,'fil',11*v,ph*1.2,0,n);
-    for(let i=0;i<4;i++)at(c,16,[-50,-24,6,32][i],Math.sin(T*1.3+i*1.4)*.06-P.vent*.12*(i%2?1:-.6),()=>onX(c,'rub'+i,10,263,(9+i*2.5)*v,ph+i*1.7,n));
+    part(0,120,0,()=>onY(c,'fil',11*v,ph*1.2,0,n));
+    for(let i=0;i<4;i++)part(190+i*25,-70+i*55,(i-1.5)*.5,()=>at(c,16,[-50,-24,6,32][i],Math.sin(T*1.3+i*1.4)*.06-P.vent*.12*(i%2?1:-.6),()=>onX(c,'rub'+i,10,263,(9+i*2.5)*v,ph+i*1.7,n)));
     if(!P.mains)brasD();
-    onY(c,'robe',7*v,ph*.9,.05+.04*Math.sin(T*1.9)+P.vent*.14,n);
+    part(0,150,0,()=>onY(c,'robe',7*v,ph*.9,.05+.04*Math.sin(T*1.9)+P.vent*.14,n));
     if(!P.mains)brasG();
-    at(c,0,-52,P.tete+Math.sin(T*1.1)*.05,()=>{pimg(c,'capuche');if(!F.noFace)face(c,T,P,F)});
+    part(-30,-150,-1.2,()=>at(c,0,-52,P.tete+Math.sin(T*1.1)*.05,()=>{pimg(c,'capuche');if(!F.noFace)face(c,T,P,F)}));
     if(P.mains){brasD();brasG()}});
   if(!F.noFace)for(const[x,o]of[[3,0],[-13,.4],[11,.7]]){const u=(T*.8+o)%1;c.fillStyle=`rgba(8,3,14,${.9*(1-u)})`;c.beginPath();c.ellipse(x,-68+u*52,1.9,3+u*4,0,0,TAU);c.fill()}}
 /* ---- gestures (maquette A14 keys; instants come from the threats, never the other way round) ---- */
@@ -173,6 +175,7 @@ const REL=1.25;   // instant of the release inside the G.plainte keys: aligned o
 /* which threats belong to which body (slots: 0 the Voice, 1-2 rage reflections, 3 permanent echo, 4 responding clone, 5 clone of the final assault) */
 const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:th.k==='orb'&&th.src===i;
 function pose(i,cast,ko,ill){
+  if(i===0&&!ill&&S.vPose)return S.vPose;   // cinematics of phase I (52-cine-phases.js): the pose comes from the maquette keys, not from the threats
   const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
  
   for(const th of S.threats){if(!mine(th,i,ill))continue;
@@ -261,15 +264,15 @@ function lanternPos(t,fx,fy){const C=CINE_P1,d=t-C.drop;
 function deadLantern(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle='#2a1a10';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-15,4,Math.PI,0);ctx.stroke();
   ctx.fillStyle='#24180f';ctx.beginPath();ctx.moveTo(-6,-11);ctx.lineTo(6,-11);ctx.lineTo(8,-7);ctx.lineTo(-8,-7);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(20,30,30,.8)';ctx.fillRect(-6,-7,12,14);
   ctx.strokeStyle='#24180f';ctx.lineWidth=1.5;for(const x0 of[-6,0,6]){ctx.beginPath();ctx.moveTo(x0,-7);ctx.lineTo(x0,7);ctx.stroke()}ctx.fillStyle='#24180f';ctx.fillRect(-8,7,16,3);ctx.strokeStyle='rgba(170,230,210,.15)';ctx.beginPath();ctx.moveTo(-4,-5);ctx.lineTo(-4,4);ctx.stroke();ctx.restore()}
-function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);
-  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.5,1.5);
-  glow(0,0,46,'rgba(79,224,204,.9)',.55*p);
-  ctx.strokeStyle='#1d2a28';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-17,4,Math.PI,0);ctx.stroke();
-  ctx.fillStyle='#22312e';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(6,-13);ctx.lineTo(8,-9);ctx.lineTo(-8,-9);ctx.closePath();ctx.fill();
-  ctx.fillStyle=`rgba(150,255,235,${.35+.4*p})`;ctx.fillRect(-6,-9,12,15);
-  ctx.save();ctx.globalCompositeOperation='lighter';ell(0,-1,3.2,5.5,`rgba(220,255,248,${.6+.4*p})`);ctx.restore();
-  ctx.strokeStyle='#1d2a28';ctx.lineWidth=1.5;for(const x0 of[-6,0,6]){ctx.beginPath();ctx.moveTo(x0,-9);ctx.lineTo(x0,6);ctx.stroke()}
-  ctx.fillStyle='#22312e';ctx.fillRect(-8,6,16,3);ctx.restore()}
+function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A13 (lanterneEau)
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.7,1.7);
+  ctx.save();ctx.globalCompositeOperation='lighter';glow(0,0,46,'rgba(79,224,204,.9)',Math.min(1,.6*p+.2));ctx.restore();
+  ctx.strokeStyle='#8fb8ac';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-17,4,Math.PI,0);ctx.stroke();
+  ctx.fillStyle='#22423c';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(6,-13);ctx.lineTo(9,-8);ctx.lineTo(-9,-8);ctx.closePath();ctx.fill();
+  ctx.fillStyle=`rgba(150,255,235,${.4+.45*p})`;ctx.fillRect(-6,-9,12,15);
+  ctx.fillStyle='#eafffa';ctx.beginPath();ctx.ellipse(0,-1,3,5.5,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#173430';ctx.lineWidth=1.5;for(const x0 of[-6,0,6]){ctx.beginPath();ctx.moveTo(x0,-9);ctx.lineTo(x0,6);ctx.stroke()}
+  ctx.fillStyle='#22423c';ctx.fillRect(-8,6,16,3);ctx.restore()}
 /* phase I end, over the water: the hatch opening on the hold, and the lantern's pulse once it has sunk */
 function sinkGlow(t){
     // the hatch: the chain snaps, then the leaves swing open (drawn with the hall, so the water reflects it)
