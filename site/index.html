@@ -42,8 +42,6 @@ body{color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.4
 .fig{pointer-events:none}
 .tw{position:absolute;pointer-events:auto;padding:0;margin:0;border:0;border-radius:6px;background:none;cursor:pointer;color:inherit;font:inherit}
 .tw:disabled{cursor:default;pointer-events:none}
-html.kbd .tw:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-html:not(.kbd) .hcard .btn:focus-visible{outline:none}
 .core{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 .hcard{position:absolute;z-index:4;left:0;top:0;width:max-content;max-width:calc(100vw - 2*var(--cardEdge));display:grid;gap:8px;justify-items:center;text-align:center;padding:12px 16px 10px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));outline:none}
 .hcard .tip{position:absolute;z-index:-2;left:var(--tipX,50%);top:0;width:var(--tipS);height:var(--tipS);background:var(--matter);border:solid var(--lis);border-width:1px 0 0 1px;transform:translate(-50%,-50%) rotate(45deg)}
@@ -58,21 +56,20 @@ html:not(.kbd) .hcard .btn:focus-visible{outline:none}
 .hcard.row .btn{padding:0 12px}
 .hcard .btn,.langs button,.tpill{font:700 16px/1 var(--font-display);min-height:var(--touch);min-width:var(--touch);padding:0 14px;cursor:pointer;color:var(--fg)}
 .btn{font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:.03em;cursor:pointer;padding:10px 26px;min-height:var(--touch)}
-.btn:focus-visible,.langs button:focus-visible,.tpill:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .btn.big{font-size:24px;padding:12px 44px}
 .hcard .btn{padding:0 20px}
 .hfoot{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}
 .langs{display:flex;gap:8px}
 .ver{margin:0 var(--verR) 0 0;font-size:11px;letter-spacing:.14em;color:var(--muted);opacity:.6}
 .tpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
-.tpill:hover::after,.tpill[aria-expanded="true"]::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}
+html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="true"]::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}
 .tpill svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .gear{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:max(var(--pad),env(safe-area-inset-right,0px));width:var(--touch);height:var(--touch);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
 .gear svg{width:var(--gearS);height:var(--gearS);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
 #htuto{place-items:end center;padding-bottom:var(--tutoB,16px)}
 #htuto .hsbox{width:min(var(--setW),100%)}
-.gear:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hset{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,6,13,.6);outline:none}
 .hsbox{overscroll-behavior:contain;touch-action:pan-y;position:relative;width:var(--setW);max-height:100%;overflow:auto;display:grid;gap:10px;padding:18px 20px}
 .hsbox h2{margin:0;padding-right:44px;font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1.2;letter-spacing:.03em;color:var(--acc)}
@@ -83,7 +80,6 @@ html:not(.kbd) .hcard .btn:focus-visible{outline:none}
 .hsrow>span{font-size:15px}
 .hsopts{display:flex;gap:4px}
 .hsopts button,.hshold{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1;letter-spacing:.03em;min-width:var(--touch);min-height:var(--touch);padding:6px 12px;color:var(--fg);cursor:pointer}
-.hsopts button:focus-visible,.hshold:focus-visible,.hsx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hshold{position:relative;overflow:hidden;width:100%;display:grid;gap:4px;justify-items:center;padding:8px 12px;margin-top:4px;--lis:var(--warn);color:var(--warn);touch-action:none}   
 .hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
 .hshold b,.hshold small{position:relative}
@@ -1037,6 +1033,9 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
+ 'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ 'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
+ 'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
@@ -1099,7 +1098,6 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mfoot{display:flex;width:100%;min-width:0;justify-content:center;margin-top:2px}\n'+
  '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.03em;padding:6px 16px;cursor:pointer}\n'+
  '.mlink .hubico{flex:none}\n'+
- '.mlink:focus-visible{outline:2px solid '+M.back.fg+';outline-offset:2px}\n'+
  '.ver{margin:6px 0 0;font-size:14px;letter-spacing:.1em;color:var(--muted);opacity:.6;text-align:center}\n'+
  '.mph button[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n'+
  '.langs{align-items:center}\n'+
@@ -1118,14 +1116,13 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsopts{display:flex;gap:4px}\n'+
  '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
   '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
- '.hsopts button:focus-visible,.hsx:focus-visible,.langs button.gear:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
+ 'html.kbd .hsx:focus-visible,html.kbd .langs button.gear:focus-visible{color:var(--fg)}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
  '#introBtn{position:absolute;top:calc('+M.top.intro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:3}\n'+
  '.langs button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.06em;padding:7px 11px;min-width:'+S.touch+'px;min-height:'+S.touch+'px;color:var(--fg);cursor:pointer}\n'+
- '.langs button:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
  '.top{position:relative}\n'+
  '.hright{align-items:stretch}   /* I, II, III et MENU : même hauteur (la roue est hors du flux) */\n'+
  'button.mbtn.gear{display:grid;place-items:center;flex:none;width:'+G.touch+'px;height:'+G.touch+'px;min-height:0;padding:0;border:0;background:none;color:var(--muted);box-sizing:border-box}\n'+
@@ -1147,9 +1144,9 @@ LB.ui=(()=>{
 })();
 
 (()=>{const R=document.documentElement,st=document.createElement('style');
- st.textContent='html:not(.kbd) *:focus,html:not(.kbd) *:focus-visible{outline:none!important}\n';
+ st.textContent='*:focus,*:focus-visible{outline:none!important}\n';
  document.head.appendChild(st);
- document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))R.classList.add('kbd')});
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(e.key.startsWith('Arrow')&&document.activeElement&&document.activeElement.closest('.ov,.hset')))R.classList.add('kbd')});
  document.addEventListener('pointerdown',()=>R.classList.remove('kbd'),true);
 })();
 
@@ -1499,7 +1496,6 @@ LB.tuto={
         +'.lbtuto h3,.lbtuto .lbt-h{margin:0;font-family:var(--font-display,inherit);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--lantern,#ffd28a)}'
         +'.lbtuto p,.lbtuto .lbt-p{margin:0;font-size:15px;line-height:1.4;color:var(--fg,#eee)}.lbtuto .lbt-none{color:var(--muted,#888);font-size:18px;line-height:1.4}'
         +'.lbtuto button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;position:relative;width:100%;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-        +'.lbtuto button:focus-visible{outline:2px solid var(--lantern,#ffd28a);outline-offset:2px}'
         +'.lbtuto .lbt-tx{flex:1;display:grid;gap:2px;text-align:left}.lbtuto .lbt-h,.lbtuto .lbt-p{display:block}'
         +'.lbtuto .lbt-ic{flex:none;font-size:14px;color:var(--lantern,#ffd28a);transition:transform .15s}.lbtuto .lbt-open .lbt-ic{transform:rotate(90deg)}'
         +'.lbtuto .lbt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'

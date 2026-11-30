@@ -58,7 +58,6 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .rtab b{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
 .rtab .rec b{color:var(--acc)}
 .btn{font-weight:800;font-size:18px;cursor:pointer;padding:10px 20px}
-:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .ward{font-weight:800;font-size:20px;cursor:pointer;min-width:230px;height:56px;padding:0 22px;color:var(--ward);touch-action:none}
 .mrow{display:flex;gap:8px;align-items:center}
@@ -1074,6 +1073,9 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
+ 'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ 'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
+ 'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
@@ -1136,7 +1138,6 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mfoot{display:flex;width:100%;min-width:0;justify-content:center;margin-top:2px}\n'+
  '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.03em;padding:6px 16px;cursor:pointer}\n'+
  '.mlink .hubico{flex:none}\n'+
- '.mlink:focus-visible{outline:2px solid '+M.back.fg+';outline-offset:2px}\n'+
  '.ver{margin:6px 0 0;font-size:14px;letter-spacing:.1em;color:var(--muted);opacity:.6;text-align:center}\n'+
  '.mph button[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n'+
  '.langs{align-items:center}\n'+
@@ -1155,14 +1156,13 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsopts{display:flex;gap:4px}\n'+
  '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
   '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
- '.hsopts button:focus-visible,.hsx:focus-visible,.langs button.gear:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
+ 'html.kbd .hsx:focus-visible,html.kbd .langs button.gear:focus-visible{color:var(--fg)}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
  '#introBtn{position:absolute;top:calc('+M.top.intro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:3}\n'+
  '.langs button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.06em;padding:7px 11px;min-width:'+S.touch+'px;min-height:'+S.touch+'px;color:var(--fg);cursor:pointer}\n'+
- '.langs button:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
  '.top{position:relative}\n'+
  '.hright{align-items:stretch}   /* I, II, III et MENU : même hauteur (la roue est hors du flux) */\n'+
  'button.mbtn.gear{display:grid;place-items:center;flex:none;width:'+G.touch+'px;height:'+G.touch+'px;min-height:0;padding:0;border:0;background:none;color:var(--muted);box-sizing:border-box}\n'+
@@ -1184,9 +1184,9 @@ LB.ui=(()=>{
 })();
 
 (()=>{const R=document.documentElement,st=document.createElement('style');
- st.textContent='html:not(.kbd) *:focus,html:not(.kbd) *:focus-visible{outline:none!important}\n';
+ st.textContent='*:focus,*:focus-visible{outline:none!important}\n';
  document.head.appendChild(st);
- document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))R.classList.add('kbd')});
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(e.key.startsWith('Arrow')&&document.activeElement&&document.activeElement.closest('.ov,.hset')))R.classList.add('kbd')});
  document.addEventListener('pointerdown',()=>R.classList.remove('kbd'),true);
 })();
 
@@ -1536,7 +1536,6 @@ LB.tuto={
         +'.lbtuto h3,.lbtuto .lbt-h{margin:0;font-family:var(--font-display,inherit);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--lantern,#ffd28a)}'
         +'.lbtuto p,.lbtuto .lbt-p{margin:0;font-size:15px;line-height:1.4;color:var(--fg,#eee)}.lbtuto .lbt-none{color:var(--muted,#888);font-size:18px;line-height:1.4}'
         +'.lbtuto button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;position:relative;width:100%;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-        +'.lbtuto button:focus-visible{outline:2px solid var(--lantern,#ffd28a);outline-offset:2px}'
         +'.lbtuto .lbt-tx{flex:1;display:grid;gap:2px;text-align:left}.lbtuto .lbt-h,.lbtuto .lbt-p{display:block}'
         +'.lbtuto .lbt-ic{flex:none;font-size:14px;color:var(--lantern,#ffd28a);transition:transform .15s}.lbtuto .lbt-open .lbt-ic{transform:rotate(90deg)}'
         +'.lbtuto .lbt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'

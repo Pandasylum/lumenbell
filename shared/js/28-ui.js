@@ -104,6 +104,10 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
+ /* sélection au clavier (html.kbd) : même fond que le survol, qui suit la forme du cadre ; aucun contour rectangulaire */
+ 'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ 'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
+ 'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  /* couleurs du texte */
@@ -170,7 +174,6 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  /* lien « Chapitres » vers le hub : même rendu dans tous les chapitres (couleurs neutres, icône des sept points) */
  '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.03em;padding:6px 16px;cursor:pointer}\n'+
  '.mlink .hubico{flex:none}\n'+
- '.mlink:focus-visible{outline:2px solid '+M.back.fg+';outline-offset:2px}\n'+
  '.ver{margin:6px 0 0;font-size:14px;letter-spacing:.1em;color:var(--muted);opacity:.6;text-align:center}\n'+
  '.mph button[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n'+
   /* roue de réglages et panneau : mêmes classes et mêmes mesures que le hub (site/src/page/style.css), aux couleurs du chapitre */
@@ -190,14 +193,13 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsopts{display:flex;gap:4px}\n'+
  '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
   '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
- '.hsopts button:focus-visible,.hsx:focus-visible,.langs button.gear:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
+ 'html.kbd .hsx:focus-visible,html.kbd .langs button.gear:focus-visible{color:var(--fg)}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
  '#introBtn{position:absolute;top:calc('+M.top.intro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:3}\n'+
  '.langs button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.06em;padding:7px 11px;min-width:'+S.touch+'px;min-height:'+S.touch+'px;color:var(--fg);cursor:pointer}\n'+
- '.langs button:focus-visible{outline:2px solid '+c+';outline-offset:2px}\n'+
  /* roue de réglages en jeu (LB.settings.attach) : carré comme MENU, mêmes bords haut et bas ; sur la ligne du titre par défaut ; en paysage bas, à droite de MENU (même hauteur) */
  '.top{position:relative}\n'+
  '.hright{align-items:stretch}   /* I, II, III et MENU : même hauteur (la roue est hors du flux) */\n'+
@@ -220,13 +222,13 @@ LB.ui=(()=>{
   return{$,mk,style};
 })();
 
-/* contour de focus : visible seulement au clavier (Tab ou flèche, classe kbd sur <html>) ; souris et doigt le masquent.
-   Règle unique, injectée au chargement de toutes les pages (hub, chapitres, menus) ; !important pour l'emporter sur les styles des pages.
-   Sans la classe kbd, le contour du navigateur est aussi retiré (les tours du hub). Les appels focus() restent. */
+/* focus : plus aucun contour rectangulaire, nulle part (le navigateur en dessine un autour de tout bouton focalisé).
+   La sélection clavier (classe kbd sur <html>, posée par Tab, ou par une flèche quand le focus est dans un menu) est montrée par FRAME_CSS :
+   même fond que le survol, qui suit la forme du bouton. Les flèches de jeu en combat n'activent pas kbd. Les appels focus() restent. */
 (()=>{const R=document.documentElement,st=document.createElement('style');
- st.textContent='html:not(.kbd) *:focus,html:not(.kbd) *:focus-visible{outline:none!important}\n';
+ st.textContent='*:focus,*:focus-visible{outline:none!important}\n';
  document.head.appendChild(st);
- document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))R.classList.add('kbd')});
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(e.key.startsWith('Arrow')&&document.activeElement&&document.activeElement.closest('.ov,.hset')))R.classList.add('kbd')});
  document.addEventListener('pointerdown',()=>R.classList.remove('kbd'),true);
 })();
 

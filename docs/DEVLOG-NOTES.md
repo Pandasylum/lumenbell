@@ -526,4 +526,6 @@
 - Chapitre II, phase I : le coup final enchaîne sans coupure avec la mort de la Voix, qui garde sa pose et sa hauteur avant de se défaire.
 - Chapitre II, phase II : les cloches du pont se balancent sans jamais se bloquer, l'Ancien pose ses deux pieds sur le pont avec une ombre de contact, le nuage de rouille s'éclaircit à chaque résonance du coup final, et à sa mort le décor ne s'effondre plus : seules ses pièces tombent.
 - Chapitre II, phase II : le coup final contre l'Ancien monte en puissance : chaque onde de choc est plus forte que la précédente, la salle retient son souffle avant la dernière, puis un énorme choc l'abat dans un éclat blanc.
+- Tous les boutons (menus, pause, hub, deux chapitres) : plus aucun rectangle autour d'un bouton ; au clavier, le bouton sélectionné prend le fond du survol, qui suit sa forme.
+- Jouer aux flèches en combat n'affiche plus de sélection sur les boutons ; Tab et les flèches dans les menus la montrent toujours.
 - Chapitre II, phase I : la clochette sonne et son écho, de plus en plus large, remonte vers la Voix, étouffe ses pleurs et l'atteint ; le tir du contre ultime ricoche sur quatre miroirs de la salle, chacun s'illuminant au rebond, avant de la toucher.
