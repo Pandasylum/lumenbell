@@ -673,8 +673,24 @@ function drawKingFx(){
         if(!th.wf&&q>=.62){th.wf=1;S.shake=Math.max(S.shake,13);MUSIC.fx('rumble');for(let i=0;i<14;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.3,g:.28,t0:gt,life:1.6,c:'#7a6a56',r:2})}
         if(!th.bf){th.bf=1;burst(HX+40,GY-50,th.res==='ok'?26:14,'#e6f8f2',6,.7,.3)}}}
   }
-  drawRafter();drawPlank();drawDChain();drawEchoes();
+  comboFx();drawRafter();drawPlank();drawDChain();drawEchoes();
 }
+/* the anchor combo (maquette `comboAncre`): a warm glow on the raised anchor while it trembles, the comet of the fall (two light bands along the path of its tip over the last .11 s,
+   frozen at the shock and fading), sparks at each impact and, on the first and the last, dust pushed along the deck. The tip's path is recorded each frame (S.clapHist). */
+function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
+  if(S.clapTip&&cb){H.push({t:gt,x:S.clapTip.x,y:S.clapTip.y});while(H.length&&H[0].t<gt-.5)H.shift()}else{if(H.length)H.length=0;return}
+  const at=tt=>{if(tt<=H[0].t)return H[0];for(let i=1;i<H.length;i++)if(tt<=H[i].t){const a=H[i-1],b=H[i],k=(tt-a.t)/Math.max(1e-6,b.t-a.t);return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)}}return H[H.length-1]};
+  const L=cb.tis,n=L.length,Ip={x:HX+54,y:GY-88};
+  L.forEach((ti,i)=>{
+    if(cb.lg[i]){const T0=i?L[i-1]:cb.t0,sg=ti-T0,a=T0+sg*.18,b=T0+sg*.48;if(gt>a&&gt<b+.03)glowC(S.clapTip.x,S.clapTip.y,80,'255,214,170',.5*smooth01(gt,a,.12)*(1-smooth01(gt,b,.03)))}   // the long delay: held up, trembling and lit
+    const a=ti-.19;
+    if(gt>a&&gt<ti+.12){const f=1-clamp((gt-ti)/.12,0,1),fin=Math.min(gt,ti);ctx.save();ctx.lineCap='round';
+      for(const[ec,al,w]of[[0,.55,15],[.012,.22,34]])for(let j=0;j<18;j++){const x=fin-ec-.11*(j/18),y=fin-ec-.11*((j+1)/18);if(y<a)break;const p0=at(x),p1=at(y);
+        ctx.strokeStyle=`rgba(255,200,150,${al*(1-j/18)*f})`;ctx.lineWidth=w*(1-j/18)+1;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke()}
+      ctx.restore()}
+    const k=(gt-ti)/.4;
+    if(k>0&&k<1){sparkM(Ip.x+8,Ip.y,k,i===n-1?24:15,i===n-1?105:70,'#ffd6a0',51+i);
+      if(i!==1||n===2){ctx.save();ctx.globalAlpha=(1-k)*.7;for(const dd of[-1,1])glowC(mqX(330)+dd*(30+(i?150:90)*k),mqY(416),22+26*k,'176,140,110',1);ctx.restore()}}})}
 /* a breaking wave, crest towards the Watcher (left): front at x, height h, opacity a */
 function drawWave(x,h,a){if(a<=0||h<=1)return;ctx.save();ctx.globalAlpha*=a;
   const g=ctx.createLinearGradient(0,GY-h,0,GY+6);g.addColorStop(0,'rgba(175,245,230,.95)');g.addColorStop(.35,'rgba(40,170,165,.88)');g.addColorStop(1,'rgba(8,60,66,.92)');
@@ -683,40 +699,46 @@ function drawWave(x,h,a){if(a<=0||h<=1)return;ctx.save();ctx.globalAlpha*=a;
   ctx.strokeStyle='rgba(235,252,248,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x+h*1.1,GY-h*.25);ctx.quadraticCurveTo(x+h*.5,GY-h*.85,x+h*.05,GY-h*1.05);ctx.quadraticCurveTo(x-h*.25,GY-h*.95,x-h*.38,GY-h*.72);ctx.stroke();
   for(let i=0;i<6;i++){const k=(gt*2+i*.17)%1;ell(x-h*.3-k*20+i*4,GY-h*.8-k*18+i*3,1.6,1.6,`rgba(235,252,248,${.8*(1-k)})`)}
   ctx.restore()}
-/* the deck beam that falls twice after the wave hits the back wall: first it swings down on its hinge, then the hinge breaks */
-const RAFTER={px:HX-150,py:34,L:330,aHit:.95,aHang:.62};
-function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2);if(!r1&&!r2)return;
-  if(S.threats.some(t=>t.k==='dchain'&&!t.done&&t.t0<(r1||r2).t0))return;   // a chain falls first: the plank scheduled after it is not shown yet (it hangs in view only once it is the next piece)
-  const R=RAFTER,P={x:R.px,y:R.py},end=a=>({x:P.x+Math.cos(a)*R.L,y:P.y+Math.sin(a)*R.L});let A=P,B,al=1,shadow=0;
-  const hang=()=>{const a=r1&&r1.res==='hit'&&gt-r1.okT<.3?R.aHit:R.aHang;return a};
-  if(r1&&!r1.done){const k=gt<r1.t0?0:ein(clamp((gt-r1.t0)/(r1.ti-r1.t0),0,1));B=end(R.aHit*k);shadow=k;if(gt>=r1.t0&&!r1.cr){r1.cr=1;MUSIC.fx('crackRun')}}
-  else if(r2&&!r2.done&&gt<r2.t0){const q=r1?clamp((gt-r1.okT)/.3,0,1):1;B=end(lerp(R.aHit,R.aHang,eout(q)));if(r1&&r1.res==='ok'&&!r1.bf){r1.bf=1;burst(B.x,B.y,14,'#cdb69a',5,.5,.3);MUSIC.fx('chunk')}}
-  else if(r2&&!r2.done){const k=ein(clamp((gt-r2.t0)/(r2.ti-r2.t0),0,1)),b0=end(R.aHang),c={x:HX+10,y:GY-138};
-    A={x:lerp(P.x,c.x-R.L/2,k),y:lerp(P.y,c.y-6,k)};B={x:lerp(b0.x,c.x+R.L/2,k),y:lerp(b0.y,c.y+6,k)};shadow=k}
-  else if(r2){const q=clamp((gt-r2.okT)/.8,0,1),c={x:HX+10,y:GY-138};al=1-q;if(!r2.bf){r2.bf=1;burst(HX+10,GY-130,20,r2.res==='ok'?'#cdb69a':'#8a7a6a',6,.6,.3);MUSIC.fx('chunk')}
-    const dx=r2.res==='ok'?220*eout(q):0,dy=r2.res==='ok'?(GY-12-c.y)*ein(q):0;A={x:c.x-R.L/2+dx,y:c.y-6+dy};B={x:c.x+R.L/2+dx,y:c.y+6+dy}}
-  else return;
-  if(shadow>0)ell(HX+10,GY+3,30+40*shadow,4+3*shadow,`rgba(0,0,0,${.15+.35*shadow})`);
-  ctx.save();ctx.globalAlpha*=al;ctx.lineCap='butt';ctx.strokeStyle='#120c08';ctx.lineWidth=22;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
-  ctx.strokeStyle='#4a3320';ctx.lineWidth=15;ctx.stroke();ctx.strokeStyle='rgba(200,160,110,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(A.x,A.y-4);ctx.lineTo(B.x,B.y-4);ctx.stroke();
-  const dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1;for(const t of[.2,.5,.8])ell(A.x+dx*t,A.y+dy*t,2,2,'#1a120b');
-  ctx.fillStyle='#4a3320';ctx.beginPath();ctx.moveTo(B.x-dy/l*7,B.y+dx/l*7);ctx.lineTo(B.x+dx/l*14,B.y+dy/l*14-4);ctx.lineTo(B.x+dx/l*6,B.y+dy/l*6+2);ctx.lineTo(B.x+dx/l*12,B.y+dy/l*12+6);ctx.lineTo(B.x+dy/l*7,B.y-dx/l*7);ctx.fill();
-  // nails stick out of the ceiling plank too (towards the Watcher), lit before the swing (1) then before the fall (2)
-  {const N=HARPOON_FX.nail,sh=r1&&!r1.done?r1:r2&&!r2.done?r2:null,lit=!!sh&&gt>=sh.ti-N.lead;
-    for(const t of N.rafter)drawNail(A.x+dx*t,A.y+dy*t+8,N.rdir.x,N.rdir.y,lit,sh?sh.ti:0,1)}
+/* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
+   lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
+   Style of the hold behind it (BOIS / FER). */
+const BOIS={out:'#05090d',a:'#3a3434',b:'#443835',rim:'rgba(180,245,222,.34)',pat:'rgba(79,170,150,.30)',riv:'#0a0f12'};
+const FER={dark:'#1e1216',mid:'#6a3a24',hi:'#a06a50',out:'#0a0f12',plate:'#33201a',rim:'rgba(176,244,220,.55)'};
+const mqX=x=>x-32,mqY=y=>y+6;
+function sparkM(x,y,k,n,d,col,seed){if(k<=0||k>=1)return;ctx.save();ctx.lineCap='round';ctx.strokeStyle=col;
+  for(let i=0;i<n;i++){const a=(i*2.399+seed)%(Math.PI*2),r=d*eout(k)*(.45+((i*7+seed)%10)/18),y0=y+Math.sin(a)*r*.8+k*k*24;ctx.lineWidth=2.4*(1-k)+.4;
+    ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y0);ctx.lineTo(x+Math.cos(a)*(r+9*(1-k)),y+Math.sin(a)*(r+9*(1-k))*.8+k*k*24);ctx.stroke()}ctx.restore()}
+function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2);if(!r1||!r2)return;
+  if(S.threats.some(t=>t.k==='dchain'&&!t.done&&t.t0<r1.t0))return;   // a chain falls first: the plank scheduled after it is not shown yet
+  if(gt<r1.t0||gt>r2.ti+.4)return;
+  let x,y,a=-.15,al=1;
+  if(gt<r1.ti){const s0=r1.t0+.15,k=ein(clamp((gt-s0)/(r1.ti-s0),0,1));x=mqX(lerp(220,354,k));y=mqY(lerp(30,255,k));a=lerp(.7,-.15,k);al=clamp((gt-r1.t0)/.12,0,1)}
+  else if(gt<r2.ti){const k=clamp((gt-r1.ti)/(r2.ti-r1.ti),0,1);x=mqX(lerp(354,338,k));y=mqY(lerp(255,279,ein(k))-Math.sin(Math.PI*k)*52)}
+  else{const k=clamp((gt-r2.ti)/.35,0,1);x=mqX(338+20*k);y=mqY(lerp(279,394,ein(k)));al=1-clamp((gt-r2.ti-.2)/.15,0,1)}
+  if(!r1.cr){r1.cr=1;MUSIC.fx('crackRun')}
+  for(const r of[r1,r2])if(gt>=r.ti&&!r.bf){r.bf=1;MUSIC.fx('chunk');burst(HX+30,r.n===1?HY-60:HY-30,r.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
+  const sh=gt<r1.ti?r1:gt<r2.ti?r2:null,lit=sh?lueurM(sh.ti):0;
+  ctx.save();ctx.globalAlpha*=al;plancheCale(x,y,a,190);ctx.save();ctx.translate(x,y);ctx.rotate(a);for(const u of[-.34,.02])clouCale(u*190,10,Math.PI/2+.38,lit);ctx.restore();ctx.restore();
+  sparkM(mqX(284),mqY(308),(gt-r1.ti)/.3,14,52,'#ffd6a0',41);sparkM(mqX(274),mqY(330),(gt-r2.ti)/.3,16,58,'#ffd6a0',43)}
+/* a nail lights up .35 s before its shock (maquette `lueur`) */
+const lueurM=ti=>gt>=ti-N_LEAD&&gt<ti+.06?clamp(.4+.6*(gt-ti+N_LEAD)/N_LEAD,0,1):0;
+const N_LEAD=HARPOON_FX.nail.lead;
+/* a board, from the maquette (`planche`) in the colours of the hold: dark slab, cold rim light, teal patina; centred on (x, y), angle a, length L */
+function plancheCale(x,y,a,L,al){ctx.save();ctx.translate(x,y);ctx.rotate(a);if(al!=null)ctx.globalAlpha*=al;
+  ctx.fillStyle=BOIS.out;ctx.fillRect(-L/2-2,-11,L+4,22);ctx.fillStyle=BOIS.a;ctx.fillRect(-L/2,-9,L,18);ctx.fillStyle=BOIS.b;ctx.fillRect(-L/2,0,L,9);
+  ctx.fillStyle=BOIS.pat;ctx.fillRect(-L*.42,-7,L*.2,3);ctx.fillRect(-L*.05,2,L*.26,3);ctx.fillRect(L*.26,-6,L*.14,3);
+  ctx.fillStyle=BOIS.rim;ctx.fillRect(-L/2,-9,L,3);
+  for(const u of[-L*.35,L*.3]){ctx.fillStyle=BOIS.riv;ctx.beginPath();ctx.arc(u,1,3,0,Math.PI*2);ctx.fill()}ctx.restore()}
+/* a nail fixed in a board (maquette `clouFixe`), rusted iron with a cold edge like the bells of the hold; lit = glow before the shock. Origin = foot of the nail, angle = its direction */
+function clouCale(x,y,a,lit){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.2,1.2);
+  const g=ctx.createLinearGradient(0,-6,0,6);g.addColorStop(0,FER.hi);g.addColorStop(.45,FER.mid);g.addColorStop(1,FER.dark);
+  ctx.beginPath();ctx.moveTo(-2,-5.5);ctx.lineTo(10,-4);ctx.lineTo(27,0);ctx.lineTo(10,4);ctx.lineTo(-2,5.5);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=FER.out;ctx.lineWidth=2.2;ctx.stroke();
+  ctx.fillStyle=FER.plate;ctx.fillRect(-5,-8,6,16);ctx.strokeRect(-5,-8,6,16);
+  ctx.strokeStyle=FER.rim;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(3,-3);ctx.lineTo(26,0);ctx.stroke();
+  if(lit>0){ctx.save();ctx.globalCompositeOperation='lighter';glow(27,0,30,'rgba(255,214,150,1)',lit);glow(14,0,18,'rgba(255,207,134,1)',lit*.7);ctx.restore();
+    ctx.lineCap='round';ctx.strokeStyle=`rgba(255,207,134,${lit})`;ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(3,0);ctx.lineTo(26,0);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,243,208,${lit})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(5,-1);ctx.lineTo(27,0);ctx.stroke();ell(27,0,2.6*lit,2.6*lit,'#fff3d0')}
   ctx.restore()}
-/* a rusty nail sticking out of a board, from its base (bx, by) along the unit direction (dx, dy); it glows just before the shock at `ti` (HARPOON_FX.nail) */
-function drawNail(bx,by,dx,dy,lit,ti,al){const N=HARPOON_FX.nail,tx=bx+dx*N.len,ty=by+dy*N.len;
-  ctx.save();ctx.globalAlpha*=al;ctx.lineCap='round';
-  if(lit)glow(tx,ty,N.glow,'rgba(255,214,150,.95)',.4+.5*clamp((gt-(ti-N.lead))/N.lead,0,1));
-  ctx.strokeStyle='#120c08';ctx.lineWidth=N.r+3;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();
-  ctx.strokeStyle=lit?'#ffcf86':'#7a3d1c';ctx.lineWidth=N.r;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();
-  ctx.strokeStyle=lit?'#fff3d0':'#a85c2c';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx,by-1);ctx.lineTo(tx,ty-1);ctx.stroke();
-  ell(bx,by,N.r+2,N.r+2,'#2b1a10');ctx.restore()}
-/* a board: from A to B, thickness w (same look as the deck beam) */
-function board(A,B,w,al){ctx.save();ctx.globalAlpha*=al;ctx.lineCap='butt';ctx.strokeStyle='#120c08';ctx.lineWidth=w+7;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
-  ctx.strokeStyle='#4a3320';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='rgba(200,160,110,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(A.x,A.y-3);ctx.lineTo(B.x,B.y-3);ctx.stroke();
-  const dx=B.x-A.x,dy=B.y-A.y;for(const t of[.25,.75])ell(A.x+dx*t,A.y+dy*t,2,2,'#1a120b');ctx.restore()}
 /* the plank torn out by the harpoon: stuck in the wood with the harpoon, then flown at the Watcher (upper then lower block), broken after the second */
 function drawPlank(){
   for(const hp of S.threats){if(hp.k!=='hpOut'||gt<hp.ti+.2||gt>hp.p2+.7)continue;
@@ -724,13 +746,15 @@ function drawPlank(){
     if(!hp.sf2){hp.sf2=1;burst(P.q.x,P.q.y,10,'#cdb69a',4,.5,.3);burst(P.q.x,P.q.y,8,'#c9a07a',3,.4,.3);MUSIC.fx('chunk')}
     if(gt>=hp.rc&&!hp.rf){hp.rf=1;S.shake=Math.max(S.shake,5);MUSIC.fx('crackRun')}
     if(gt>=hp.rc&&dt<=0)ell(q.x+12,GY+3,34,4,'rgba(0,0,0,.3)');
-    if(dt<.1)board({x:q.x-cs*L/2,y:q.y-sn*L/2},{x:q.x+cs*L/2,y:q.y+sn*L/2},18,1);
+    if(dt<.1)plancheCale(q.x,q.y,an,L,1);
     else{const u=clamp((dt-.1)/.4,0,1),al=1-u*u;   // after the second shock the board breaks in two
-      for(const d of[-1,1]){const cx=q.x-18*u+d*8*u,cy=q.y+d*38+110*u*u,a2=P.ang2+d*u*1.6,c2=Math.cos(a2)*35,s2=Math.sin(a2)*35;board({x:cx-c2,y:cy-s2},{x:cx+c2,y:cy+s2},18,al)}}
+      for(const d of[-1,1]){const cx=q.x-18*u+d*8*u,cy=q.y+d*38+110*u*u,a2=P.ang2+d*u*1.6;plancheCale(cx,cy,a2,70,al)}}
     // two rusty nails fixed on the face turned towards the Watcher (upper one first, then the lower one); each lights up just before its shock
     if(dt<.1)for(const th of pk){const N=HARPOON_FX.nail,ux=(th.n===1?-1:1)*N.off*L;
       if(th.done&&gt-th.okT>.25&&gt>hp.p2)continue;
-      drawNail(q.x+ux*cs+11*sn,q.y+ux*sn-11*cs,sn,-cs,!th.done&&gt>=th.ti-N.lead,th.ti,1)}
+      {ctx.save();ctx.translate(q.x,q.y);ctx.rotate(an);clouCale(ux,-11,-Math.PI/2,th.done?0:lueurM(th.ti));ctx.restore()}}
+    sparkM(P.q.x,P.q.y,(gt-hp.ti-.2)/.4,14,60,'#c9a07a',3);sparkM(P.q.x,P.q.y,(gt-hp.rc)/.45,22,90,'#c9a07a',9);   // maquette: copeaux at the planting and at the tear
+    for(const th of pk)sparkM(mqX(th.n===1?252:255),mqY(th.n===1?308:384),(gt-th.ti)/.3,th.n===1?14:16,th.n===1?52:58,'#ffd6a0',th.n===1?31:37);
     for(const th of pk)if(th.done&&gt-th.okT<.12&&!th.bf){th.bf=1;burst(HX+30,th.n===1?HY-60:GY-50,th.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
     for(const th of pk)if(th.done&&th.res==='ok'){const u=(gt-th.okT)/.2;   // the guard turned to the back: its arc of light (maquette: hits `dos`)
       if(u>=0&&u<1){ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=8*(1-.5*u);ctx.beginPath();ctx.arc(HX-18,HY-6,66+10*u,Math.PI-.58,Math.PI+.58);ctx.stroke();ctx.restore()}}}}
@@ -743,11 +767,9 @@ function drawDChain(){
     const F=DCHAIN_FX;
     if(!th.done&&k>0)ell(x,GY+3,F.shadow.rx0+F.shadow.rx*k,F.shadow.ry0+F.shadow.ry*k,`rgba(0,0,0,${F.shadow.a0+F.shadow.a*k})`);   // shadow on the ground, grows as the chain comes down (like the board)
     ctx.save();ctx.globalAlpha*=al;ctx.lineCap='round';
-    ctx.strokeStyle=F.outline;ctx.lineWidth=F.outW;ctx.beginPath();ctx.moveTo(x+6,-40);ctx.lineTo(x,y1);ctx.stroke();   // dark outline under the links
-    chainLinks(x+6,-40,x,y1,0,F.chain);
+    CALE.chaine(ctx,[[x+6,-40],[x+4,lerp(-40,y1,.35)],[x+2,lerp(-40,y1,.65)],[x,y1]],Math.max(4,Math.round(Math.hypot(6,y1+40)/11)),6.5,'#4a2c24','#a06a50');   // the chains of the hold (same links as the bells)
     if(u<FT&&!th.done){ctx.globalCompositeOperation='lighter';glow(x,y1,F.glowR,'rgba(255,214,150,.95)',F.glowA*clamp(u/(FT*F.enter),0,1));ctx.globalCompositeOperation='source-over'}   // warning: it hangs at the top, swaying, with a glow
-    ctx.strokeStyle=F.rim;ctx.lineWidth=F.rimW;ctx.beginPath();ctx.moveTo(x+6-F.rimDx,-40);ctx.lineTo(x-F.rimDx,y1);ctx.stroke();   // pale thin rim on the lit side
-    ell(x,y1,F.endR+F.outPad,F.endR*1.4+F.outPad,F.outline);ell(x,y1,F.endR,F.endR*1.4,F.link);ctx.restore();
+    ell(x,y1,F.endR+F.outPad,F.endR*1.4+F.outPad,FER.out);ell(x,y1,F.endR,F.endR*1.4,FER.mid);ctx.restore();
     if(th.done&&!th.bf){th.bf=1;burst(HX+20,HY-60,10,'#b9a48c',4,.4,.3)}}}
 /* the blocked glas sent back at the Elder: an echo from the Watcher's bell to the Elder's head bell */
 function echoWave(x0,y0,x1,y1,u,a,sc){const x=lerp(x0,x1,eout(u)),y=lerp(y0,y1,eout(u)),ang=Math.atan2(y1-y0,x1-x0);
@@ -849,7 +871,7 @@ function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   const cl=rustClear(),
         near=(x,y)=>1-cl*(1-halo(Math.hypot(x-HX,y-(GY-90))/RUST_HALO));   // the cleared halo round the Watcher (soft edge)
   ctx.save();
-  if(gt>=R.st&&gt<R.tc+.8){const am=7*Math.max(0,1-(gt-R.st)/(R.tc-R.st+.8));for(const x of[120,330,540,830])chainLinks(x,-10,x+Math.sin(gt*37+x)*am,150+(x%3)*40,0,'#4a2a18')}   // the chains tremble
+  if(gt>=R.st&&gt<R.tc+.8){const am=7*Math.max(0,1-(gt-R.st)/(R.tc-R.st+.8));for(const x of[120,330,540,830])CALE.chaine(ctx,[[x,-10],[x+Math.sin(gt*37+x)*am*.3,50],[x+Math.sin(gt*37+x)*am*.7,100],[x+Math.sin(gt*37+x)*am,150+(x%3)*40]],Math.round((160+(x%3)*40)/11),6,'#4a2c24','#a06a50')}   // the chains tremble
   for(let x=0;x<W;x+=40){const k=near(x+20,GY-90),g=ctx.createLinearGradient(0,front-160,0,front);g.addColorStop(0,`rgba(110,40,18,${.62*a*k})`);g.addColorStop(1,'rgba(110,40,18,0)');ctx.fillStyle=g;ctx.fillRect(x,0,40,front)}
   for(const p of RUSTP){const x=(p.x+gt*p.v+W)%W,k=clamp((front-p.y)/90,0,1)*near(x,p.y);const rg=ctx.createRadialGradient(x,p.y,4,x,p.y,p.r);rg.addColorStop(0,`rgba(150,62,28,${.45*a*k})`);rg.addColorStop(1,'rgba(120,45,20,0)');ctx.fillStyle=rg;ctx.fillRect(x-p.r,p.y-p.r,p.r*2,p.r*2)}
   {const g=ctx.createRadialGradient(700,GY-150,20,700,GY-150,240);g.addColorStop(0,`rgba(96,36,16,${.55*a})`);g.addColorStop(1,'rgba(96,36,16,0)');ctx.fillStyle=g;ctx.fillRect(440,GY-400,520,420)}   // the Elder himself hardly shows in it

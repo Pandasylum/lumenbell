@@ -195,7 +195,7 @@ function brasLointain(c,st){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};
 /* the harpoon in flight: head at the tip, pointing along a; the chain runs from the fist to the ring behind it */
 function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05,co=Math.cos(rot),si=Math.sin(rot);
   const ring=[T.tip.x+(116*co+212*si)*sc,T.tip.y+(116*si-212*co)*sc],n=Math.max(4,Math.round(Math.hypot(ring[0]-h[0],ring[1]-h[1])/9)),sag=st.chainOn?6:10;
-  chaine(c,[h,[lerp(h[0],ring[0],.33),lerp(h[1],ring[1],.33)+sag*1.3],[lerp(h[0],ring[0],.66),lerp(h[1],ring[1],.66)+sag*1.3],ring],n,5.4,'#7c4c38','#eaa47c');
+  chaine(c,[h,[lerp(h[0],ring[0],.33),lerp(h[1],ring[1],.33)+sag*1.3],[lerp(h[0],ring[0],.66),lerp(h[1],ring[1],.66)+sag*1.3],ring],n,5.4,'#4a2c24','#a06a50');   // the chain in the colours of the hold (as the bell chains)
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
@@ -329,12 +329,15 @@ function harpoon(x,y,a,len){const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,at=(d,p
   ctx.fillStyle='#2a1810';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...at(28,11));ctx.lineTo(...at(21,3.5));ctx.lineTo(...at(36,3.5));ctx.lineTo(...at(36,-3.5));ctx.lineTo(...at(21,-3.5));ctx.lineTo(...at(28,-11));ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(225,200,170,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(...at(28,-11));ctx.lineTo(x,y);ctx.lineTo(...at(28,11));ctx.stroke();
   const r=at(len+6,0);ctx.strokeStyle='#2a1810';ctx.lineWidth=3;ctx.beginPath();ctx.arc(r[0],r[1],5,0,Math.PI*2);ctx.stroke();return r}
-function drawToll(){
+function drawToll(){   // the glas (maquette `Glas funèbre`): rings leave the head bell, vertical amber ellipses that grow along the flight to the Watcher
+  const Hd=S.kingTop||{x:664,y:GY-252},Ip={x:HX+54,y:GY-88};
   for(const th of S.threats){if(th.k!=='toll'||gt<th.tw)continue;
+    const hq=clamp((gt-th.tw)/.5,0,1);
+    if(hq<1){ctx.strokeStyle=`rgba(255,214,150,${1-hq})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(Hd.x,Hd.y,40+90*hq,36+80*hq,0,0,Math.PI*2);ctx.stroke()}
     const p=(gt-th.tw)/(th.ti-th.tw);if(th.res==='ok'&&gt>th.okT+.3)continue;
-    const x=lerp(620,HX+40,Math.min(p,1)),a=th.res==='ok'?1-(gt-th.okT)/.3:th.res==='hit'?Math.max(0,1-(gt-th.okT)/.3):1;
+    const k=Math.min(p,1),x=lerp(Hd.x,Ip.x,k),y=lerp(Hd.y,Ip.y,k),a=th.res==='ok'?1-(gt-th.okT)/.3:th.res==='hit'?Math.max(0,1-(gt-th.okT)/.3):1;
     ctx.save();ctx.globalAlpha=clamp(a,0,1);
-    for(let i=0;i<3;i++){const h=60+i*28;ctx.strokeStyle=`rgba(${240-i*20},${226-i*16},${184-i*10},${.8-i*.22})`;ctx.lineWidth=4-i;ctx.beginPath();ctx.ellipse(x+i*14,GY,14+i*6,h,0,Math.PI*.5,Math.PI*1.5);ctx.stroke()}
-    glow(x,GY-30,70,'rgba(230,220,180,.55)',.45);ctx.restore()}
+    for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(255,214,150,${.9-i*.27})`;ctx.lineWidth=3.5-i;ctx.beginPath();ctx.ellipse(x+i*14,y-i*5,10+16*k-i*3,20+34*k-i*6,0,0,Math.PI*2);ctx.stroke()}
+    ctx.restore()}
 }
 
