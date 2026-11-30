@@ -17,17 +17,17 @@ function faceRing(V,v){if(v<1||v>=1.4)return;const q=(v-1)/.4;ctx.strokeStyle=`r
 /* Counters of the Hollow Voice (phase I, internal phase 2): ONE counter per spell, amber only (violet belongs to the attacks), one simple shape and one main movement each, nothing that
    hides an incoming attack or looks like a projectile, no full-screen flash. Same window as every riposte (CNT2), same impact instant (KH, share of the riposte): everything that
    leads to the impact happens between 0 and KH (about .4 s), the impact itself and its aftermath between KH and CNT2.to. Damage, windows, durations unchanged: only the drawing.
-   volley  each dodged orb becomes an amber pearl that turns round the Voice; at the end the necklace tightens and bursts on her mask;
+   volley  each dodged orb becomes a big amber pearl that turns in a ring round the Watcher; at the end the ring tightens, leaves in one block with a thick trail and bursts on her mask;
    rain    the dodged fragments are drawn into the lantern of the staff (it charges), then spring from the staff in a spray towards her;
    wail    the little bell rings, its echo rises to her growing and stifles her tears;
    cri     the flame of the lantern swells into an amber dome that pushes back the waves and cracks the great arch behind her;
    echo    the Watcher's reflection in the water stands up and strikes the real Voice from below, the false ones dissolve;
    dance   the shot bounces from mirror to mirror, each bounce readable, before it touches her.
-   FRZ: PROVISIONAL, to tune by eye (pearl r / rx / ry = size and ellipse of the necklace, spin = rad/s, gap = rad between two pearls, show = s to appear; gerbe n + per x pieces, max,
+   FRZ: PROVISIONAL, to tune by eye (pearl r / rx / ry / cy = size, ellipse and height of the ring round the Watcher, tight / tf = share of the run spent tightening and the size it tightens to, trail, spin = rad/s, gap = rad between two pearls, show = s to appear; gerbe n + per x pieces, max,
    spread; dome r = radius; crack = cracks of the great arch; echo.rise = share of the run spent standing up; dance: from = k of the first bounce, mirrors = number of mirrors). */
 const KH=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach;
 const FRZ={glide:.3,halo:[26,8],cap:8,ring:.3,fadeOff:.4,
-  pearl:{r:6.5,rx:82,ry:60,spin:.9,gap:1.15,show:.3,burst:10,len:46},
+  pearl:{r:12,rx:92,ry:72,cy:-16,spin:.9,gap:1.15,show:.3,tight:.4,tf:.35,trail:.3,burst:14,len:56},
   gerbe:{from:.04,n:5,per:3,max:18,spread:.55},
   dome:{r:170,w:[10,5,2]},crack:{n:9,len:90,grow:.3,fade:.72},
   echo:{rise:.3},dance:{from:.02,mirrors:3,fade:.25}};
@@ -39,16 +39,23 @@ function frzCharge(lp,n,al,L){if(al<=0)return;const Z=FRZ,c=Math.min(n,Z.cap);
   glowC(lp.x,lp.y,Z.halo[0]+Z.halo[1]*c,'255,190,90',al*Math.min(.85,.2+.09*c));
   for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5;glowC(lp.x+Math.cos(a)*r,lp.y+Math.sin(a)*r*.8,6,'255,214,130',al*.9)}
   if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1){ctx.strokeStyle=`rgba(255,214,130,${al*.8*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lp.x,lp.y,10+22*u,0,Math.PI*2);ctx.stroke()}}}
-/* an amber pearl */
-function pearl(x,y,r,al){if(al<=0)return;glowC(x,y,r*2.6,'255,190,90',.55*al);ctx.save();ctx.globalAlpha*=al;ctx.fillStyle='#e9a548';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#ffd68a';ctx.beginPath();ctx.arc(x-r*.2,y-r*.25,r*.65,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff3cf';ctx.beginPath();ctx.arc(x-r*.35,y-r*.4,r*.28,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='rgba(90,50,10,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+/* a big pearl of bright amber with a clear edge */
+function pearl(x,y,r,al){if(al<=0)return;glowC(x,y,r*2.4,'255,176,50',.6*al);ctx.save();ctx.globalAlpha*=al;ctx.fillStyle='#ffa81f';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd25e';ctx.beginPath();ctx.arc(x-r*.18,y-r*.22,r*.68,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff6d6';ctx.beginPath();ctx.arc(x-r*.34,y-r*.4,r*.3,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(255,248,226,.95)';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
 /* the kept pieces (drawOrbs): the necklace of pearls round the Voice (it tightens during the riposte), or the glints on their way to the lantern and its charge; they fade if the series fails */
 function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
   const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
   const k=S.cnt&&S.cnt.k===2?(gt-S.cnt.t)/S.cnt.dur:-1;
-  if(L[0].kd==='p'){if(k>=KH)return;const Z=FRZ.pearl,vp=voicePos(0),V={x:vp.x,y:vp.y-84},u=clamp(k/KH,0,1),f=k>=0?1-eio(u):1,ex=k>0?Z.spin*k*k/KH:0;
-    for(const q of L){const a=gt*Z.spin+ex+q.i*Z.gap;pearl(V.x+Math.cos(a)*Z.rx*f,V.y+Math.sin(a)*Z.ry*f,Z.r,off*clamp((gt-q.t)/Z.show,0,1))}return}
+  if(L[0].kd==='p'){if(k>=KH)return;   // the ring of pearls round the Watcher: it tightens for a moment, then leaves in one block for the Voice with a thick trail
+    const Z=FRZ.pearl,vp=voicePos(0),V={x:vp.x,y:vp.y-84},C={x:HX+10,y:HY+Z.cy},u=k>=0?k/KH:-1,tq=clamp(u/Z.tight,0,1),f=u>=0?1-(1-Z.tf)*eio(tq):1;
+    const ang=(i,t,kk)=>t*Z.spin+(kk>0?Z.spin*kk*kk/KH:0)+i*Z.gap;
+    for(const q of L){const al=off*clamp((gt-q.t)/Z.show,0,1),a=ang(q.i,gt,k),px=C.x+Math.cos(a)*Z.rx*f,py=C.y+Math.sin(a)*Z.ry*f;
+      if(u<Z.tight){pearl(px,py,Z.r,al);continue}
+      const kl=Z.tight*KH,al0=ang(q.i,gt-(k-kl),kl),sx=C.x+Math.cos(al0)*Z.rx*Z.tf,sy=C.y+Math.sin(al0)*Z.ry*Z.tf,w=(u-Z.tight)/(1-Z.tight),e=eout(w),e0=eout(Math.max(0,w-Z.trail)),
+        x=lerp(sx,V.x,e),y=lerp(sy,V.y,e);
+      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,168,40,${.45*al})`;ctx.lineWidth=Z.r*1.5;ctx.beginPath();ctx.moveTo(lerp(sx,V.x,e0),lerp(sy,V.y,e0));ctx.lineTo(x,y);ctx.stroke();
+      ctx.strokeStyle=`rgba(255,236,170,${.9*al})`;ctx.lineWidth=Z.r*.6;ctx.stroke();ctx.restore();pearl(x,y,Z.r,al)}return}
   if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='rain'&&k>=KH)return;
   const c=hitPt(),lp=frzLamp();let n=0;
   for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1);
@@ -65,7 +72,7 @@ function voiceCrack(V,g,al,n,len){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='
   ctx.restore()}
 /* a few amber sparks flying out of a point (aftermath of an impact; t = 0..1) */
 function sparkOut(x,y,t,n,len,al){if(t<=0||t>=1)return;for(let j=0;j<n;j++){const a=j/n*Math.PI*2+.4,d=len*eout(t);ctx.fillStyle=`rgba(255,214,130,${al*(1-t)})`;ctx.fillRect(x+Math.cos(a)*d-1.5,y+Math.sin(a)*d-1.5,3,3)}}
-/* volley: the necklace of pearls (drawn by frzDraw, tightening) bursts on her mask at the impact */
+/* volley: the ring of pearls (drawn by frzDraw: it tightens round the Watcher, then flies to her) bursts on her mask at the impact */
 function counterVolley(k){
   const p=voicePos(0),V={x:p.x,y:p.y-84},e=(k-CNT2.from)/(CNT2.to-CNT2.from);
   if(k>=KH&&k<CNT2.to){counterImpact(V,e);sparkOut(V.x,V.y,(k-KH)/(CNT2.to-KH),FRZ.pearl.burst,FRZ.pearl.len,1)}}

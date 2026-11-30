@@ -9,7 +9,7 @@ Ambre seulement (le violet est aux attaques) ; une forme simple et un seul mouve
 Dégâts (1 PV), fenêtres (`CNT2`), durées (`R_CNT`), instant d'impact (k = 0,38 de la riposte), conditions de réussite, règle des séries mêlées (le contre suit `T.spell`, calculé comme avant). Aucun texte, aucun son ajouté. Rien dans `shared/`.
 
 ## Les six contres
-1. **Volée** (plus de laser) : chaque orbe ou reflet esquivé devient une perle d'ambre (elle apparaît en fondu sur son orbite : aucun trajet, donc rien d'un projectile) qui tourne autour de la Voix. Au contre, le collier se resserre jusqu'à l'impact et éclate sur son masque. Échec de la série : les perles s'éteignent.
+1. **Volée** (plus de laser) : chaque orbe ou reflet esquivé devient une grosse perle d'ambre vif à liseré clair (rayon 12) qui tourne en anneau autour du Veilleur (large : elle ne cache ni lui ni une attaque en approche). Au contre, l'anneau se resserre un instant puis part d'un bloc vers la Voix avec une traînée épaisse (arrivée à l'instant d'impact) et éclate sur son masque. Échec de la série : les perles s'éteignent.
 2. **Pluie** (plus de laser ricochant) : chaque éclat esquivé file vers la lanterne du bâton, qui se charge ; au contre, une gerbe d'étincelles ambre (5 + 3 par éclat, 18 au plus) jaillit du bâton vers elle.
 3. **Plainte** : la clochette sonne, son écho monte vers la Voix en grandissant et étouffe ses pleurs. Le contre existant disait déjà cela (ambre, un mouvement) : conservé tel quel.
 4. **Le Cri** : la flamme de la lanterne enfle en dôme d'ambre (un demi-cercle qui s'élargit), puis la grande arche derrière la Voix se fêle (fissures ambre).
