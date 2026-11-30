@@ -36,15 +36,8 @@ function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*
 const brume=(c,y,h,a,k)=>{const q=rnd(k);for(let i=0;i<8;i++){const x=q()*1100-60,w=90+q()*170;c.save();c.translate(x,y+q()*h*.4);c.scale(w,h*.6);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${a})`);g.addColorStop(1,'rgba(140,214,198,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}};
 const grain=(c,seed,n)=>{const q=rnd(seed);for(let i=0;i<n;i++){c.fillStyle=q()<.5?'rgba(220,255,240,.04)':'rgba(0,0,0,.075)';c.fillRect(q()*W,q()*H,1.2,1.2)}};
 /* BG2: the breach plays the part of the moon (a great cold source behind the boss), the hull torn open around it */
-function coque(c,fin){const G=MG,r=rnd(22);
- if(fin){DA3().ciel(c,0,0,0)}else{
- c.fillStyle=lg(c,0,0,0,G,[[0,'#04141c'],[.45,'#0d4750'],[.8,'#3d9a94'],[1,'#a6e3cc']]);c.fillRect(0,-12,W,H+12);
- gl(c,668,214,330,'190,255,228',.75);
- for(let i=0;i<7;i++){const x=500+i*58+r()*26;c.fillStyle=`rgba(200,255,232,${.05+r()*.08})`;c.beginPath();c.moveTo(x,0);c.lineTo(x+16+r()*20,0);c.lineTo(x-70+r()*30,G);c.lineTo(x-130,G);c.fill()}
- c.drawImage(DA3().phare(779,424,.7),0,0,W,H);   // le Phare de pierre (dessin unique, 41-beacon-da.js), à la place de l'ancienne silhouette plate
- c.strokeStyle='rgba(12,62,70,.6)';c.lineWidth=5;c.lineCap='round';[[566,424,548,200],[534,244,584,230],[886,424,912,240],[886,292,936,282]].forEach(a=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[2],a[3]);c.stroke()});
- ridge(c,372,20,8,'#1c6264');ridge(c,402,14,13,'#12464b');
- for(let i=0;i<150;i++){c.fillStyle=`rgba(210,255,236,${.1+r()*.4})`;c.beginPath();c.arc(420+r()*520,40+r()*350,.5+r()*1.3,0,TAU);c.fill()}}
+function coque(c,fin){const G=MG,r=rnd(22);   // fin : ne change plus rien au dessin (même ciel A19), gardé pour les deux calques 1a / 1e
+ DA3().ciel(c,0,0,0);   // la brèche montre le décor A19 (lune, Phare de pierre, récifs, épaves : fonction partagée 41-beacon-da.js), comme l'écran de fin de phase II et la phase III
  const trou='M526 106L520 62L584 84L628 52L668 78L724 50L770 74L842 54L866 84L912 74L898 118L934 134L884 154L920 192L896 262L934 300L902 372L930 424H500L486 372L452 384L476 316L428 290L470 236L440 188L492 170L470 112Z';const co=S('M-10 -22H970V434H-10Z'+trou);
  c.fillStyle=lg(c,0,0,0,G,[[0,'#070d12'],[.6,'#132028'],[1,'#22262a']]);c.fill(co,'evenodd');
  c.save();c.clip(co,'evenodd');for(let y=34;y<G;y+=27){let x=-r()*80;while(x<W){const w=230+r()*260;c.fillStyle=`rgba(${r()<.5?'96,74,70':'4,8,14'},${.12+r()*.22})`;c.beginPath();c.roundRect(x,y+r()*2,w-2,24,2);c.fill();c.fillStyle='rgba(140,200,190,.07)';c.fillRect(x+4,y+1,w-12,1.4);x+=w}}
