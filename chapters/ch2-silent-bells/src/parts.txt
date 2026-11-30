@@ -19,6 +19,8 @@ js/40-boss-drowned-beacon.js
 js/44-counters-help-frame.js
 js/48-stills.js
 js/52-cine-phases.js
+js/53-cine-voix.js
+js/54-cine-ancien.js
 js/56-form2-render.js
 js/60-music.js
 js/64-prologue.js

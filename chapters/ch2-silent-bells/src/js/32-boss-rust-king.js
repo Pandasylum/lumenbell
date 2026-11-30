@@ -127,6 +127,12 @@ function harponArt(c){
   tr(c,'M-248 -6L-244 -56L-236 -47L-236 -77L-223 -57','rgba(255,214,170,.85)',1.3);
 }
 function ancreTenue(c,h,T){c.save();c.translate(h[0],h[1]);c.rotate(T.phi-Math.atan2(282,-120));c.scale(T.s,T.s);c.translate(-100,312);ancre(c);c.restore()}
+function nearFist(c){
+  ['M92 -86l22 -4 4 34q-3 12 -13 12t-14 -12Z','M115 -92l23 0 2 40q-3 12 -13 12t-12 -12Z','M139 -90l22 5 -1 33q-4 11 -13 10t-11 -13Z'].forEach((d,i)=>pc(c,d,['#3a2423','#332022','#2a1a1f'][i],[[d,`rgba(206,112,66,${.22-i*.06})`]],8));
+  tr(c,'M93 -68l24 -2M117 -68l22 1M138 -67l22 3','rgba(8,3,6,.8)',2.6);
+  /* l'anneau de chaîne au poignet */
+  tr(c,'M96 -92Q130 -106 168 -80','#12090c',10);tr(c,'M96 -92Q130 -106 168 -80','#7c4c38',5);
+}
 function brasProche(c,T){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};const S=[99,-236],L1=62.6,L2=112;let a1=Math.atan2(56,28),a2=Math.PI/2,h=null;
  if(T){const dx=T.h[0]-S[0],dy=T.h[1]-S[1],d=Math.max(L2-L1+4,Math.min(L1+L2-.4,Math.hypot(dx,dy))),a=Math.atan2(dy,dx);a1=a-Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))));h=[S[0]+Math.cos(a)*d,S[1]+Math.sin(a)*d];
   a2=Math.atan2(h[1]-S[1]-Math.sin(a1)*L1,h[0]-S[0]-Math.cos(a1)*L1);}
@@ -146,14 +152,11 @@ function brasProche(c,T){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};const S=[
  });
  if(T&&T.devant)ancreTenue(c,h,T);
  bas(()=>{
-  ['M92 -86l22 -4 4 34q-3 12 -13 12t-14 -12Z','M115 -92l23 0 2 40q-3 12 -13 12t-12 -12Z','M139 -90l22 5 -1 33q-4 11 -13 10t-11 -13Z'].forEach((d,i)=>pc(c,d,['#3a2423','#332022','#2a1a1f'][i],[[d,`rgba(206,112,66,${.22-i*.06})`]],8));
-  tr(c,'M93 -68l24 -2M117 -68l22 1M138 -67l22 3','rgba(8,3,6,.8)',2.6);
-  /* l'anneau de chaîne au poignet */
-  tr(c,'M96 -92Q130 -106 168 -80','#12090c',10);tr(c,'M96 -92Q130 -106 168 -80','#7c4c38',5);
+  if(!OM.fist)nearFist(c);
   coul(c,[[122,-160,44,5],[146,-140,34,3,VG]]);
  });
  {const q=[E[0]+Math.cos(a2)*104,E[1]+Math.sin(a2)*104];chaine(c,[[q[0]+14,q[1]],[q[0]+26,q[1]+20],[q[0]+16,q[1]+34],[q[0]+22,q[1]+52]],4,6,'#7c4c38','#eaa47c')}
-  epaule(c,102,-250,.34,1.22,false);berniques(c,118,-272,34,22,8,41);
+  if(!OM.ep1)epaule(c,102,-250,.34,1.22,false);berniques(c,118,-272,34,22,8,41);
 }
 /* the anchor on the back is the held anchor at its grip (G0), axis phi = PHI_BACK; the near hand at rest hangs at R0 */
 const G0=[100,-312],R0=[127,-68],PHI_BACK=Math.atan2(282,-120);
@@ -172,25 +175,38 @@ const claque=(t,list)=>{const u=((t%4.8)+4.8)%4.8;for(const h of list){const d=u
 const MECA={tr:[[.5,-.05],[1.9,.015],[3.1,.05],[4.3,0]],bras:[[1.2,.035],[1.6,.07],[2.0,.105],[2.9,0]],br:[[1.2,-1.5],[1.6,-3],[2.0,-4.5],[2.9,1.5],[3.5,0]],ancre:[[2.9,.025],[3.8,0]],coeur:[.5,1.9,2.9,3.1,4.3]};
 const JOINTS=[[.5,-34,-209],[1.2,-80,-224],[1.6,-80,-224],[2,-80,-224],[2.9,-116,-194],[3.1,-34,-209],[4.3,-34,-209]];
 let rw=0,rm=0,rl=null;
+/* the feet rest on the deck: y of the far foot and of the near foot (the near one is lower on the screen), and the contact shadow under each (rx, ry, opacity; it fades as the foot lifts). Drawing only: the impact points do not depend on it */
+const FEET=[-1,11],FOOT_SH=[{x:-48,rx:58,ry:8,a:.7},{x:50,rx:70,ry:9,a:.75}];
+/* pieces of the far arm, drawn apart so that they can fall off the body (cinematic of the death, `OM` = the pieces left out) */
+const OM={};
+function farUp(c){
+    pc(c,'M-44 -266Q-74 -278 -102 -264L-108 -240L-86 -228Q-64 -234 -46 -230Z','#2e1d1f',[['M-44 -266Q-74 -278 -102 -264L-101 -258Q-74 -269 -46 -258Z',RLIT2]],10);
+  seg('M-86 -262C-114 -258 -134 -228 -146 -198L-120 -184C-108 -208 -92 -226 -70 -234Z',[['M-86 -262C-114 -258 -134 -228 -146 -198L-137 -193C-124 -220 -106 -242 -84 -252Z',RLIT2]]);
+  pc(c,'M-152 -200a21 21 0 1 0 42 0a21 21 0 1 0 -42 0','#39231f',[['M-152 -200Q-146 -224 -120 -218Q-140 -212 -142 -194Z',RLIT]],8);riv(c,[[-131,-200]],5);
+}
+function farLowA(c){
+    seg('M-146 -196C-166 -182 -180 -164 -188 -146L-156 -126C-144 -144 -130 -160 -112 -176Z',[['M-146 -196C-166 -182 -180 -164 -188 -146L-178 -140C-168 -160 -154 -178 -136 -190Z',RLIT]],FE);
+  pc(c,'M-196 -154Q-170 -150 -151 -130L-158 -116Q-178 -134 -204 -140Z','#4a2a22',[['M-196 -154Q-170 -150 -151 -130L-153 -125Q-173 -143 -198 -148Z','rgba(255,168,112,.6)']],6);
+}
+function farLowB(c){
+    pc(c,'M-196 -132L-178 -148L-156 -140L-148 -122L-160 -106L-184 -106L-198 -118Z',FE,[['M-196 -132L-178 -148L-166 -144L-188 -120L-198 -118Z',RLIT]],10);
+  ['M-198 -122q14 -8 26 2q-2 12 -16 10q-10 -4 -10 -12Z','M-190 -108q14 -7 24 3q-3 11 -15 9q-9 -4 -9 -12Z'].forEach(d=>pc(c,d,'#3a2425',[[d,'rgba(206,112,66,.2)']],4));
+}
 function brasLointain(c,st){const seg=(d,l,col)=>{pc(c,d,col||FE_F,l,12)};
   const T=[lerp(FHN[0],FHR[0],st.larm),lerp(FHN[1],FHR[1],st.larm)],dx=T[0]-FS[0],dy=T[1]-FS[1];
   const d=Math.max(Math.abs(FL1-FL2)+4,Math.min(FL1+FL2-.4,Math.hypot(dx,dy))),a=Math.atan2(dy,dx);
   const a1=a+Math.acos(clamp((FL1*FL1+d*d-FL2*FL2)/(2*FL1*d),-1,1));
   const E=[FS[0]+Math.cos(a1)*FL1,FS[1]+Math.sin(a1)*FL1],h=[FS[0]+Math.cos(a)*d,FS[1]+Math.sin(a)*d],a2=Math.atan2(h[1]-E[1],h[0]-E[0]);
   c.save();c.translate(FS[0],FS[1]);c.rotate(a1-FA1);c.translate(-FS[0],-FS[1]);
-    pc(c,'M-44 -266Q-74 -278 -102 -264L-108 -240L-86 -228Q-64 -234 -46 -230Z','#2e1d1f',[['M-44 -266Q-74 -278 -102 -264L-101 -258Q-74 -269 -46 -258Z',RLIT2]],10);
-  seg('M-86 -262C-114 -258 -134 -228 -146 -198L-120 -184C-108 -208 -92 -226 -70 -234Z',[['M-86 -262C-114 -258 -134 -228 -146 -198L-137 -193C-124 -220 -106 -242 -84 -252Z',RLIT2]]);
-  pc(c,'M-152 -200a21 21 0 1 0 42 0a21 21 0 1 0 -42 0','#39231f',[['M-152 -200Q-146 -224 -120 -218Q-140 -212 -142 -194Z',RLIT]],8);riv(c,[[-131,-200]],5);
+    if(!OM.armUp)farUp(c);
   c.restore();
   c.save();c.translate(E[0],E[1]);c.rotate(a2-FA2);c.translate(-FEN[0],-FEN[1]);
-    seg('M-146 -196C-166 -182 -180 -164 -188 -146L-156 -126C-144 -144 -130 -160 -112 -176Z',[['M-146 -196C-166 -182 -180 -164 -188 -146L-178 -140C-168 -160 -154 -178 -136 -190Z',RLIT]],FE);
-  pc(c,'M-196 -154Q-170 -150 -151 -130L-158 -116Q-178 -134 -204 -140Z','#4a2a22',[['M-196 -154Q-170 -150 -151 -130L-153 -125Q-173 -143 -198 -148Z','rgba(255,168,112,.6)']],6);
-  if(!st.thrown){c.save();c.translate(FHN[0],FHN[1]);c.rotate(st.dth);c.translate(-FHN[0],-FHN[1]);harponArt(c);c.restore()}
-    pc(c,'M-196 -132L-178 -148L-156 -140L-148 -122L-160 -106L-184 -106L-198 -118Z',FE,[['M-196 -132L-178 -148L-166 -144L-188 -120L-198 -118Z',RLIT]],10);
-  ['M-198 -122q14 -8 26 2q-2 12 -16 10q-10 -4 -10 -12Z','M-190 -108q14 -7 24 3q-3 11 -15 9q-9 -4 -9 -12Z'].forEach(d=>pc(c,d,'#3a2425',[[d,'rgba(206,112,66,.2)']],4));
-  if(!st.thrown)chaine(c,[[-214,-66],[-238,-130],[-150,-96],[-170,-132]],13,5.4,'#6e4636','#e2a07a');
+    if(!OM.armLow)farLowA(c);
+  if(!st.thrown&&!OM.harp){c.save();c.translate(FHN[0],FHN[1]);c.rotate(st.dth);c.translate(-FHN[0],-FHN[1]);harponArt(c);c.restore()}
+    if(!OM.armLow)farLowB(c);
+  if(!st.thrown&&!OM.harp)chaine(c,[[-214,-66],[-238,-130],[-150,-96],[-170,-132]],13,5.4,'#6e4636','#e2a07a');
   c.restore();
-  epaule(c,-106,-250,-.46,.96,true);
+  if(!OM.ep0)epaule(c,-106,-250,-.46,.96,true);
   return h}
 /* the harpoon in flight: head at the tip, pointing along a; the chain runs from the fist to the ring behind it */
 function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05,co=Math.cos(rot),si=Math.sin(rot);
@@ -199,9 +215,9 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
-  jambe(c,-48+L[0].dx,-12-L[0].dy,.98,true);
+  jambe(c,-48+L[0].dx,FEET[0]-L[0].dy,.98,true);
   c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);let h=brasLointain(c,st);c.restore();{const rb=st.bras||0,co=Math.cos(rb),si=Math.sin(rb),dx=h[0]-FS[0],dy=h[1]-FS[1];h=[FS[0]+dx*co-dy*si,FS[1]+dx*si+dy*co]}   // the hand follows the notch of the arm (the chain starts in it)
-  jambe(c,50+L[1].dx,2-L[1].dy,1.12,false);
+  jambe(c,50+L[1].dx,FEET[1]-L[1].dy,1.12,false);
   c.save();c.translate(0,br);
     etage(c,0,-116,108,60,'#5c3426',3);
   etage(c,-2,-164,99,62,'#623727',8);
@@ -255,9 +271,9 @@ function rim(src,dx,dy,col){const x=R1.getContext('2d');x.setTransform(1,0,0,1,0
 function blit(e,ga){ctx.drawImage(e,RX0,RY0,RW,RH);const R=[[-1.7,1.3,'#a6e3cc',.92],[1.4,.5,'#ffd890',.32]];
   for(const [dx,dy,col,a] of R){rim(e,dx,dy,col);ctx.globalAlpha=ga*a;ctx.drawImage(R1,RX0,RY0,RW,RH)}ctx.globalAlpha=ga}
 const ombre=(c,x,y,rx,ry,b,rgb,a)=>{c.save();c.translate(x,y);c.scale(rx+b,ry+b);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.55,`rgba(${rgb},${a*.75})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()};
-function draw(st){init();
+function draw(st){init();for(const k in OM)delete OM[k];if(st.omit)Object.assign(OM,st.omit);   // st.omit: pieces fallen off the body (death, 53-cine-ancien.js)
   {const dt=rl==null?0:clamp(st.rt-rl,0,.1);rl=st.rt;rw+=((st.idle?1:0)-rw)*Math.min(1,dt*8);rm+=((st.meca?1:0)-rm)*Math.min(1,dt*8);const w=rm;
-   st.hr+=meca(st.rt,MECA.tr)*w;st.bb+=meca(st.rt,MECA.br)*w;st.bras=meca(st.rt,MECA.bras)*w;st.ancre=meca(st.rt,MECA.ancre)*w;st.coeur=Math.max(.35*claque(st.rt,MECA.coeur)*w,st.flare||0);st.w=rw}
+   st.hr+=meca(st.rt,MECA.tr)*w;st.bb+=meca(st.rt,MECA.br)*w;st.bras=(st.bras||0)+meca(st.rt,MECA.bras)*w;st.ancre=meca(st.rt,MECA.ancre)*w;st.coeur=Math.max(.35*claque(st.rt,MECA.coeur)*w,st.flare||0);st.w=rw}
 const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=ctx.globalAlpha;
   /* the near hand: on the back it hangs (and goes to the anchor when the arm rises); with the anchor in hand it holds it, at the game's hand (the impacts are the game's) */
   const bhx=80+Math.cos(ARM_BACK)*82,bhy=-202+Math.sin(ARM_BACK)*82;let T;
@@ -268,6 +284,7 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   CROWN.ok=!!(T.devant&&T.phi!=null&&!st.noAnchor);if(CROWN.ok){CROWN.x=T.h[0]+Math.cos(T.phi)*306*T.s;CROWN.y=T.h[1]+Math.sin(T.phi)*306*T.s+st.bb}   // the head of the anchor in his frame (maquette `couronne`)
   ctx.save();ctx.translate(0,GY);
   ombre(ctx,0,-175,150,185,22,'2,14,20',.38);ombre(ctx,-6,5,200,9,5,'1,5,9',.8);
+  {const L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];FOOT_SH.forEach((f,i)=>ombre(ctx,f.x+L[i].dx,FEET[i]+9,f.rx,f.ry,3,'1,4,8',f.a*(1-clamp(L[i].dy/18,0,1))))}   // contact shadows under the feet
   layer(B1,x=>corps(x,st));blit(B1,ga);
   /* the light of the heart (fixed turquoise: a copy of the Watcher's Lumen, it does not pulse) and of the lamp, the sea water that drips off the rims */
   glow(ctx,-12,-192+st.bb,150,'70,215,255',.34);glow(ctx,-12,-192+st.bb,46,'170,245,255',.42);glow(ctx,-30,-252+st.bb,52,'255,196,120',.35);
@@ -276,7 +293,18 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   {const r=rnd(51);for(let i=0;i<12;i++){const x=-90+r()*180,k=(st.rt*.42+r())%1,y=-110+k*104;ctx.fillStyle=`rgba(190,250,240,${.55*(1-k)})`;ctx.beginPath();ctx.ellipse(x,y,1.2,2+k*4,0,0,TAU);ctx.fill()}}
   if(st.tient){layer(B2,x=>{x.translate(0,st.bb);brasProche(x,st.T)});ctx.save();ctx.shadowColor='rgba(2,4,10,.65)';ctx.shadowBlur=9*sc;ctx.shadowOffsetX=5*sc;ctx.shadowOffsetY=5*sc;blit(B2,ga);ctx.restore()}
   ctx.restore()}
-return{draw,CROWN}})();
+/* the pieces that fall off in the cinematic of the death (and the anchor of the entry) drawn on their own, in world coordinates: same art, same layers, same rims as the body.
+   `A` = centre of the piece in its art frame; `BODY` = where its art frame sits on the body (so that it leaves from its place); place(id, centre x, y, angle, scale, squash) */
+const PCS={ep0:{a:c=>epaule(c,0,0,0,1,true),A:[0,-25]},ep1:{a:c=>epaule(c,0,0,0,1,false),A:[0,-25]},
+  harp:{a:c=>{harponArt(c);chaine(c,[[-214,-66],[-238,-130],[-150,-96],[-170,-132]],13,5.4,'#6e4636','#e2a07a')},A:[-190,-110]},
+  armUp:{a:farUp,A:[-100,-228]},armLow:{a:c=>{farLowA(c);farLowB(c)},A:[-165,-140]},fist:{a:nearFist,A:[127,-70]},anchor:{a:ancre,A:[20,-190]}};
+const BODY={ep0:[-106,-250,-.46,.96],ep1:[102,-250,.34,1.22],harp:[0,0,0,1],armUp:[0,0,0,1],armLow:[0,0,0,1],fist:[0,0,0,1],anchor:[0,0,0,1]};
+function place(id,x,y,r,s,q){init();const P=PCS[id];layer(B2,c=>{c.translate(x-700,y-GY);c.scale(1,q==null?1:q);c.rotate(r);c.scale(s,s);c.translate(-P.A[0],-P.A[1]);P.a(c)});
+  ctx.save();ctx.translate(700,GY);blit(B2,1);ctx.restore()}
+function bodyPose(id){const[x,y,r,s]=BODY[id],A=PCS[id].A,co=Math.cos(r),si=Math.sin(r);return{x:x+s*(A[0]*co-A[1]*si),y:y+s*(A[0]*si+A[1]*co),r,s}}
+/* the anchor held by its grip (100,-312) at (x,y), shaft along a (a = BACK_DIR: as on the back) */
+function held(x,y,a){init();layer(B2,c=>{c.translate(x-700,y-GY);c.rotate(a-BACK_DIR);c.translate(-100,312);ancre(c)});ctx.save();ctx.translate(700,GY);blit(B2,1);ctx.restore()}
+return{draw,CROWN,place,bodyPose,held}})();
 
 /* piecewise keys with an eased step (the maquette's `key`): [[t,v],...] */
 function keyK(t,K){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const[a,v]=K[i-1],[b,w]=K[i];return lerp(v,w,eio((t-a)/(b-a)))}return K[K.length-1][1]}
@@ -312,7 +340,7 @@ function drawBoss1(){
   S.kingHeart={x:X+sh-12,y:GY-192};S.kingTop={x:X+sh-36,y:GY-252};   // where the Watcher's light strikes: the heart (cage) and the head bell
   ctx.save();if(rk){ctx.translate(0,GY);ctx.rotate(.055*rk);ctx.translate(0,-GY)}
   AN15.draw({rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:rf,bb:(S.bodyBob||0)-6*rk,legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk,
-    onBack:A.onBack,noAnchor:!!S.noAnchor,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
+    onBack:A.onBack,noAnchor:!!S.noAnchor,omit:S.omit,bras:S.cineBras,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
     larm:A.larm||0,dth,chainOn:!!A.chain,thrown:thrown?{tip:{x:tip.x,y:tip.y-GY},a:ha}:null});
   if(AN15.CROWN.ok)S.clapTip={x:AN15.CROWN.x+X+sh,y:GY+AN15.CROWN.y};   // where the anchor really strikes (trail, warm rim)
   ctx.restore();

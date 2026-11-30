@@ -202,7 +202,7 @@ const SP={
   rest:{hard:.6},                          // Hard: pause before a series that follows a combo
   rust:{strike:.7,grow:1.4,pause:.4},
   glas:{n:2,bell:.55,gap:.5,hit:1,after:.8,chain:1.1,need:{easy:3,normal:4,hard:5}},
-  finish:{strikes:4,first:.6,step:.8,hit:.3,tail:.4},
+  finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
   storm:{n:5,gap:.34,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
@@ -657,7 +657,7 @@ function anim1(){
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
-  if(kc&&kc.spell==='finish'){const F=SP.finish;r.toll=Math.max(r.toll,.35+.65*clamp((gt-kc.t)/(F.first+(F.strikes-1)*F.step),0,1))}
+  if(kc&&kc.spell==='finish'){const F=SP.finish;r.toll=Math.max(r.toll,.35+.65*clamp((gt-kc.t)/finishAt(F.strikes-1),0,1))}
   if(gt<S.roarT+S.roarD)r.toll=Math.max(r.toll,.9);
   const st=S.threats.find(t=>t.k==='wave'&&!t.anchor&&gt>=t.t0&&gt<=t.tl+.1);
   if(st){const up=st.tl-.18;r.stomp=gt<up?eout(clamp((gt-st.t0)/(up-st.t0),0,1))*46:lerp(46,0,ein(clamp((gt-up)/.18,0,1)))}
@@ -788,12 +788,14 @@ function groundRay(k,u,a,dy){const x0=HX+36,x1=640,x=lerp(x0,x1,u),y=GY-3+dy;
 function counterKing(k){
   const c=S.cnt,sp=c.spell,u=clamp((k-.12)/.3,0,1),a=1-clamp((k-.42)/.4,0,1),A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
   if(sp==='finish'){
-    const F=SP.finish,T=gt-c.t,n=F.strikes,p=clamp(T/(F.first+(n-1)*F.step),0,1);
+    const F=SP.finish,T=gt-c.t,n=F.strikes,p=clamp(T/finishAt(n-1),0,1),FX=FINISH_FX.rows;
+    if(n>1&&T>finishAt(n-2)&&T<finishAt(n-1))fadeAll(FINISH_FX.hold*sm01((T-finishAt(n-2))/(finishAt(n-1)-finishAt(n-2))));   // the held breath: the hall darkens, the thread trembles, then the last resonance releases it
     // the Watcher's bell, charged with Lumen, and the Elder's bell answer each other: a trembling thread between them, rings at each strike (stronger and stronger)
     glow(bx,by,40+50*p,'rgba(150,255,235,.9)',.35+.5*p);glow(h.x,h.y,40+60*p,'rgba(255,226,170,.9)',.2+.5*p);
     ctx.strokeStyle=`rgba(230,250,240,${.25+.4*p})`;ctx.lineWidth=1.5+2*p;ctx.beginPath();for(let i=0;i<=24;i++){const q=i/24,x=lerp(bx,h.x,q),y=lerp(by,h.y,q)+Math.sin(q*30+gt*40)*(2+10*p)*Math.sin(Math.PI*q);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
-    for(let i=0;i<n;i++){const age=T-(F.first+i*F.step);if(age<0||age>.7)continue;const g=.4+.6*i/(n-1),r=age*(260+160*g),al=(1-age/.7)*g;
-      ctx.strokeStyle=`rgba(255,244,200,${al})`;ctx.lineWidth=4*g+1;ctx.beginPath();ctx.arc(bx,by,r*.6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.stroke()}
+    for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.7)continue;const g=.4+.6*i/(n-1),R=FX[Math.min(i,FX.length-1)],u=age/.7,r=R[3]*eout(u),al=(1-u)*g;   // each resonance bigger than the last (FINISH_FX)
+      ctx.strokeStyle=`rgba(255,244,200,${al})`;ctx.lineWidth=(3+5*g)*(1-u)+1;ctx.beginPath();ctx.arc(bx,by,r*.6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.stroke();
+      if(age<.5)glowC(h.x,h.y,R[1]*(1+age),'255,226,170',R[2]*(1-age/.5))}
     return}
   // the other ripostes (maquette A15, RIP '1|...' and RAGE): the gold of the lantern climbs to the Elder's weak point at the usual hit moment (hk = hitAt / dur, the game's timing);
   // the flight of the light is the maquette's own, played in the game's window (kk = the maquette's k: 0 when it leaves, .8 when it strikes)
@@ -851,7 +853,7 @@ function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
-  if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=F.first+(c.fi||0)*F.step){const i=c.fi||0;c.fi=i+1;S.shake=Math.max(S.shake,5+i*4);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
+  if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
   const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
   if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
@@ -866,7 +868,7 @@ const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:
 const rustClear=()=>S.rust&&S.rust.clr!=null?eio(clamp((gt-S.rust.clr)/.35,0,1)):0;
 function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   if(gt>=R.st&&!R.sf){R.sf=1;S.shake=Math.max(S.shake,14);MUSIC.fx('rumble');MUSIC.fx('chainSlip')}   // the hull is struck
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
   // counter of rage 1: the staff raised, the cloud thins out round the Watcher only (and comes back)
   const cl=rustClear(),
         near=(x,y)=>1-cl*(1-halo(Math.hypot(x-HX,y-(GY-90))/RUST_HALO));   // the cleared halo round the Watcher (soft edge)
@@ -882,7 +884,7 @@ function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
 function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   /* the look of the maquette's veil (`nuage`: brown, almost opaque, in swirls) with the game's own behaviour: it grows over the same time (a), covers the Elder, and the halo of light
      round the Watcher after the rage-1 counter (cl, `near`) is the game's, and stays */
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
   const g=ctx.createRadialGradient(x,y,0,x,y,RR);
   for(let i=0;i<=24;i++){const d=i/24*RR,u=clamp((d-30)/300,0,1),k=u<.45?u/.45:(u-.45)/.55,al=u<.45?lerp(.34,.84,k):lerp(.84,.95,k),r=u<.45?104:lerp(104,72,k),gg=u<.45?lerp(42,40,k):lerp(40,28,k),bb=u<.45?lerp(22,20,k):lerp(20,16,k);
     g.addColorStop(i/24,`rgba(${r|0},${gg|0},${bb|0},${al*a*near(d)})`)}
@@ -890,6 +892,23 @@ function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   let g_=73;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;
   for(let i=0;i<34;i++){const px=((r()*1200+gt*(14+r()*30))%1200)-120,py=40+r()*420,rr=50+r()*90,q=near(Math.hypot(px-x,py-y));if(q<.02)continue;glowC(px,py,rr,i%3?'120,52,28':'176,96,58',(.38+r()*.2)*a*q)}   // swirls of the maquette
   ctx.restore()}
+/* the cloud thins out at each resonance of the Finish (counter of the final blow): density left after each strike, and the time of each step; it stays at the last level until the end (S.rust.fin = start of the counter) */
+const FINISH_CLOUD={levels:[.7,.45,.25,.1],ease:.25};
+/* the channelled shock waves that put the Elder out (Finish): per resonance [shake, glow radius at his bell, glow opacity, ring radius (px), sparks, white flash], each bigger than the last; `hold` = darkness of the held breath
+   before the last one; `fall` = the great shock when he falls (above all the others: shake, glow, rings, floor wave, sparks, white flash, duration in s, from the final blow, on into the death cinematic) */
+const FINISH_FX={rows:[[4,60,.4,200,6,0],[8,85,.55,280,12,.04],[14,120,.7,380,22,.1],[22,170,.85,520,40,.18]],hold:.3,
+  fall:{shake:42,glow:420,ring:900,wave:900,sparks:150,flash:.95,dur:1.1}};
+const sm01=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
+/* the great shock of the fall (drawn over the figures, in the fight's last instants and the first ones of the death cinematic) */
+function finishFall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='out')))return;const Z=FINISH_FX.fall,tt=gt-S.koT;if(tt<0||tt>Z.dur)return;
+  const u=tt/Z.dur,H=S.kingHeart||{x:700,y:GY-192};
+  if(!S.koFinB){S.koFinB=true;S.shake=Math.max(S.shake,Z.shake);burst(H.x,H.y,Z.sparks,'#fff3c8',12,1.2,.3);burst(H.x,H.y,60,'#ffd890',9,1.4,.4);burst(H.x,GY,40,'#cfeee6',8,1,.35)}
+  ctx.save();ctx.globalCompositeOperation='lighter';glowC(H.x,H.y,Z.glow*(.5+eout(u)),'255,236,190',(1-u)*.95);
+  for(let i=0;i<3;i++){const q=clamp(u*1.15-i*.1,0,1);if(q<=0||q>=1)continue;ctx.strokeStyle=`rgba(255,244,200,${.9*(1-q)})`;ctx.lineWidth=12*(1-q)+2;ctx.beginPath();ctx.arc(H.x,H.y,Z.ring*eout(q),0,Math.PI*2);ctx.stroke()}
+  ctx.strokeStyle=`rgba(210,250,240,${.8*(1-u)})`;ctx.lineWidth=7*(1-u)+1;ctx.beginPath();ctx.ellipse(H.x,GY+6,Z.wave*eout(u),Z.wave*.09*eout(u),0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  fadeAll(Z.flash*(1-clamp(tt/.5,0,1)),'255,248,225')}
+function rustDens(){const R=S.rust;if(!R)return 1;const kc=S.cnt&&S.cnt.k===1&&S.cnt.spell==='finish'?S.cnt:null;if(kc&&R.fin==null)R.fin=kc.t;if(R.fin==null)return 1;
+  const F=SP.finish,L=FINISH_CLOUD.levels;let d=1;for(let i=0;i<F.strikes;i++)d=lerp(d,L[Math.min(i,L.length-1)],eio(clamp((gt-(R.fin+finishAt(i)))/FINISH_CLOUD.ease,0,1)));return d}
 const RUST_HAZE=.5,RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
 const halo=u=>{u=clamp((u-.25)/.75,0,1);return u*u*(3-2*u)};   // 0 in the core, 1 outside, smooth   // opacity of the veil over everything once the cloud is full (provisional)
 /* ---- Phase III · Form I: the tower's tentacles and torn pieces ---- */

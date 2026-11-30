@@ -142,7 +142,7 @@ function ecFinisher(tAll,T,P){
 }
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
   '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
-  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[4.8,'draw'],[5.5,'whoosh'],[5.75,'slam'],[6.3,'sting']],
+  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],
   '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
   '3:in':[[1.6,'heart'],[3.5,'burst'],[3.7,'creature'],[9.2,'plant'],[9.3,'creature'],[10.1,'ignite'],[11.7,'beam'],[12.3,'sting']],
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
@@ -159,16 +159,15 @@ function cineBoss(){
   cineSfx(t,ph+':'+k);
   /* ===== Voice (shown as Phase I) ===== */
   if(ph===2&&k==='in'){
+    // maquette A13: the hall's mirrors light up one after the other, ten fragments gather into the great mirror, violet cracks, it bursts, the Voice unfolds
+    const vp=voicePos(0),B=CINE_V.birth,fp=CV.facePos(CV.pose('in',B.t),vp),ox=vp.x-684,oy=(vp.y+VOICE_ART.oy-95*VOICE_ART.s)-122;
+    CV.lagSnap(t,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
     fadeAll(.8*(1-clamp((t-2.4)/1.2,0,1)));
-    SHARDS.forEach((sh,i)=>{const a=clamp((t-i*.07)/.3,0,1)*(1-clamp((t-2.6)/1,0,1));if(a>0)glow(sh.x+Math.sin(rt*.4+sh.o)*12,sh.y+Math.cos(rt*.5+sh.o)*8,30,'rgba(127,214,255,.9)',a*.7)});
-    const vp=voicePos(0);
-    if(t>1.1&&t<2.5){const e=eio(clamp((t-1.1)/1,0,1)),s=95*e;glow(vp.x,vp.y-40,160*e,'rgba(200,170,255,.8)',.6*e);
-      ctx.save();ctx.translate(vp.x,vp.y-40);const g=ctx.createLinearGradient(-s,-s,s,s);g.addColorStop(0,'rgba(240,232,255,.85)');g.addColorStop(1,'rgba(110,80,170,.5)');ctx.fillStyle=g;
-      ctx.beginPath();ctx.moveTo(0,-s*1.4);ctx.lineTo(s*.6,0);ctx.lineTo(s*.1,s*1.2);ctx.lineTo(-s*.55,s*.1);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
-      if(t>1.9){const c=clamp((t-1.9)/.5,0,1);ctx.strokeStyle='rgba(30,15,50,.9)';ctx.lineWidth=2;for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*s*c,Math.sin(a)*s*c*1.2);ctx.stroke()}}
-      ctx.restore()}
-    if(t>=2.4){if(once('b')){burst(vp.x,vp.y-40,60,'#e2d2ff',8,1.3,.12);S.flashT=gt;S.shake=8}
-      const e=eout(clamp((t-2.4)/.7,0,1));ctx.save();ctx.translate(vp.x,vp.y);ctx.scale(.55+.45*e,.55+.45*e);ctx.translate(-vp.x,-vp.y);drawVoice(0,e,t<3.6?1:0,0);ctx.restore()}
+    if(t<CINE_V.born.go+CINE_V.born.goD)CV.mirrorBirth(t,ox,oy);
+    CV.birthFx(t,ox,oy);
+    if(t>=B.t){if(once('b')){burst(vp.x,fp.y,60,'#e2d2ff',8,1.3,.12);S.shake=8}
+      const app=CV.sm(CV.sg(t,B.t,B.d)),P=CV.pose('in',t),kk=B.from+(1-B.from)*app;
+      S.vPose=P;ctx.save();ctx.translate(vp.x,vp.y+18);ctx.scale(kk,kk);ctx.translate(-vp.x,-(vp.y+18));drawVoice(0,app,t<3.6?1:0,0);ctx.restore();S.vPose=null}
     return}
   if(ph===2&&k==='out'){
     const vp=voicePos(0);
@@ -177,8 +176,10 @@ function cineBoss(){
     const ov=clamp((t-1.75)/1.35,0,1),boom=t>=3.1;
     S.heroPose=t<.3?null:t<1.4?{staffA:lerp(-1.42,-1.62,eio(clamp((t-.3)/.3,0,1))),lean:-.08*eio(ch)}:t<3.4?{staffA:lerp(-1.62,-.55,eout(thr)),lean:.12*thr+(t>1.75?Math.sin(t*40)*.01*ov:0)}:null;
     const tr=t>1.75&&!boom?ov*ov*5:0,jx=(Math.random()-.5)*tr,jy=(Math.random()-.5)*tr;
-    const fx=vp.x+jx,fy=vp.y-96+jy;
-    if(!boom){ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,Math.min(.33,t/1.75*.33));ctx.restore()}
+    const KF=S.koFrom,bl=KF?CV.sm(CV.sg(t,0,CINE_V.ko.blend)):1,koC=KF?KF.ko*(1-bl):0;   // from the final blow: same pose, same height, then the cinematic's keys
+    const PV=CV.pose('out',Math.min(t,3.1)),fpt=CV.facePos(PV,vp),fx=fpt.x+jx,fy=fpt.y+jy;   // maquette A13: the face follows the pose
+    if(!boom){if(S.trace)for(const i of[1,2])drawTrace(i);   // the pale traces of the rage echoes stay in the hall, as in the fight
+      S.vPose=KF&&bl<1?CV.mix(KF.P,CV.pose('out',t),bl):CV.pose('out',t);ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,koC);ctx.restore();S.vPose=null}
     const ox=(S.orbX||HX+40)+S.heroDX,oy=(S.orbY||GY-170)+S.heroDY;
     if(t>.3&&t<1.45){const r=4+18*eio(ch);
       for(let i=0;i<10;i++){const a=rt*6+i*.63,d=(1-((t*1.6+i*.1)%1))*70;ell(ox+Math.cos(a)*d,oy+Math.sin(a)*d,1.6,1.6,`rgba(190,240,255,${.8*ch})`)}
@@ -211,12 +212,13 @@ function cineBoss(){
       if(once('s')){S.flashT=gt;S.shake=24;burst(fx,fy,70,'#ffffff',12,1.1);burst(fx,fy,40,'#9fe4ff',9,1);for(let i=0;i<6;i++)burst(fx,fy,30,i%2?'#f2ecff':'#b48cff',7,2.8,.06)}
       const q=t-3.1;if(q<1){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(200,245,255,${1-q})`;ctx.lineWidth=10*(1-q)+1;ctx.beginPath();ctx.arc(fx,fy,q*700,0,Math.PI*2);ctx.stroke();
         ctx.strokeStyle=`rgba(180,140,255,${.7*(1-q)})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx,fy,q*480,0,Math.PI*2);ctx.stroke();glow(fx,fy,260*(1-q*.5),'rgba(220,250,255,.9)',1-q);ctx.restore()}
-      S.noFace=true;const e=eio(clamp((t-3.2)/1.4,0,1));
-      if(e<1){ctx.save();ctx.globalAlpha=1-e;ctx.translate(vp.x,GY);ctx.scale(1,1-e*.8);ctx.translate(-vp.x,-GY);drawVoice(0,1,0,0);ctx.restore()}
+      CV.sparks(fx,fy,q,90,9,420,'235,248,255');CV.sparks(fx,fy,q,60,11,300,'180,140,255');
+      const U=CINE_V.undo,e=eio(clamp((t-U.gone)/U.goneD,0,1)),PU=CV.pose('out',t);S.noFace=true;
+      if(t<U.fadeT+U.fadeD){S.vPose=PU;ctx.save();ctx.globalAlpha=1-CV.sm(CV.sg(t,U.fadeT,U.fadeD));drawVoice(0,1,0,0);ctx.restore();S.vPose=null}
       if(e>.6)ell(vp.x,GY+2,80*e,7,`rgba(200,190,220,${.35*(1-clamp((t-5.4)/1,0,1))})`)}
     // the keeper's lantern drops from the shattered face into the water and sinks, pulsing
     if(boom){const q=lanternPos(t,fx,fy);if(q.splash&&once('splash')){burst(q.x,GY,26,'#cff7ef',5,.7,.35);S.ripT=gt;S.ripX=q.x}
-      keeperLantern(q.x,q.y,q.a,t)}
+      ctx.save();ctx.globalAlpha=1-.3*(q.sub||0);keeperLantern(q.x,q.y,q.a,t);ctx.restore();if(S.ripT)CV.sparks(S.ripX,GY,gt-S.ripT,24,3,120,'207,247,238')}
     if(S.ripT){const q=gt-S.ripT;if(q<1.6){ctx.strokeStyle=`rgba(200,250,240,${.6*(1-q/1.6)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const r=q*90+i*18;ctx.beginPath();ctx.ellipse(S.ripX,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}}
     return}
   /* ===== Rust King (shown as Phase II) ===== */
@@ -233,41 +235,38 @@ function cineBoss(){
     const since=u>=1?(t-T0-N*TS):(f*TS),dip=since<.28?Math.sin(since/.28*Math.PI)*7:0;
     S.walkLegs=legs;S.bodyBob=(u<1?-lift*.25:0)+dip;const tilt=u<1?(si%2?1:-1)*.02*Math.sin(Math.PI*f):0,bob=0;
     for(let i=0;i<N;i++){if(t>=T0+(i+1)*TS&&once('st'+i)){S.shake=17;dust(30,true);const sw=i%2,fxp=700+lerp(330,0,(i+1)/N)+(sw?38:-38)-S2;burst(fxp,GY,20,'#8a7a6a',3.5,.7,.25);burst(fxp,GY,8,'#bfe9df',3,.4,.3)}}
-    // the anchor lies on the floor of the hold until the King hauls it up by its chain and slings it on his back
-    const C=CINE_P2;S.noAnchor=t<C.slung;
-    if(t<C.slung){const AF=ANCHOR_FLOOR,AB={x:700+80+Math.cos(ARM_BACK)*82,y:GY-202+Math.sin(ARM_BACK)*82,a:BACK_DIR};
-      const e=eio(clamp((t-C.lift)/(C.slung-C.lift),0,1)),q={x:lerp(AF.x,AB.x,e),y:lerp(AF.y,AB.y,e)-Math.sin(Math.PI*e)*90,a:lerp(AF.a,AB.a,e)};
-      ctx.save();if(e===0){ctx.beginPath();ctx.rect(0,0,W,GY+4);ctx.clip()}drawAnchor(q.x,q.y,Math.cos(q.a),Math.sin(q.a),0);ctx.restore();
-      if(t>C.haul){const hand={x:700+dx+76,y:GY-120},ring={x:q.x-Math.cos(q.a)*38,y:q.y-Math.sin(q.a)*38},k=eout(clamp((t-C.haul)/.25,0,1));
-        chainLinks(hand.x,hand.y,lerp(hand.x,ring.x,k),lerp(hand.y,ring.y,k),e>0?-10:14,'#4a2a18')}
-      if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}}
+    // the anchor lies flat on the floor of the hold until the King hauls it up by its chain and slings it on his back (maquette A15: drawing; the beats are CINE_P2)
+    const C=CINE_P2,hk=CA.haul(t);S.noAnchor=t<C.slung;S.cineBras=hk.bras;S.bodyBob+=hk.br;
+    const AF=ANCHOR_FLOOR,hand=CA.farHand(dx,S.bodyBob,hk.bras),mm=CA.mt(t),LD=CINE_A.land;
+    // the Watcher drops through the hatch and lands (the leaf shuts behind him: bg1)
+    S.heroDY=CA.drop(t);if(mm>=LD.t&&once('land'))S.shake=Math.max(S.shake,5);
+    CA.dust(HX,GY+2,CA.sg(mm,LD.t,LD.d),90,3);
+    if(t<C.slung)CA.anchor(t,hand,false);
+    if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}
     // then swung down into the floor
-    if(t>=4.75&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
-    ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
-    if(t>=5.75&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
+    if(t>=C.slung&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
+    ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt+hk.lean);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
+    if(t<C.slung)CA.anchor(t,hand,true);
+    if(t>=C.slung+C.slam&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
     if(S.impT){const q=gt-S.impT;if(q<1.1){const r=q*520;ctx.strokeStyle=`rgba(210,250,240,${.8*(1-q/1.1)})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(S.impX,GY+4,r,r*.08,0,0,Math.PI*2);ctx.stroke();
         ctx.strokeStyle=`rgba(20,12,8,${.9*(1-q/1.1)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX-30,GY+12);ctx.lineTo(S.impX-56,GY+6);ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX+26,GY+14);ctx.lineTo(S.impX+50,GY+8);ctx.stroke()}
       if(q<2&&Math.random()<.5)dust(2,false)}
     const dim=.55*(1-clamp(t/3,0,1));fadeAll(dim,'12,9,6');
     return}
   if(ph===1&&k==='out'){
-    // the floor holds: the hull collapses around the King, the deck opens, the moon lights his metal body for the first time
-    const C=CINE_P2,col=clamp((t-C.collapse)/C.collapseD,0,1),open=eio(clamp((t-C.open)/C.openD,0,1)),moon=clamp((t-C.moon)/.8,0,1);
-    if(t>C.collapse&&t<C.open+C.openD)S.shake=Math.max(S.shake,3+4*Math.sin(Math.PI*col));
-    if(open>0)hullSky(open);
-    hullDebris(t-C.collapse);
+    // the set stays as in the fight (open to the sea): only the pieces of the Elder come down. The King kneels and tolls one last time
+    const C=CINE_P2;
     // the anchor slips off his back and plants itself behind him
     S.noAnchor=t>.6;
-    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));drawAnchorAt({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
+    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
     // the King kneels and tolls one last time; the parasite's light shows in his heart
     const sink=eio(clamp((t-1)/.8,0,1))*45;
     if(t<1)S.shake=Math.max(S.shake,3);
-    if(moon>0)moonCone(moon);
+    S.omit=CA.omitAt(t);   // maquette A15: the harpoon, the shoulder bells, the left arm and the fist fall off and stay on the floor
     kingKneel(sink);
-    if(moon>0)moonOnKing(sink,moon);
+    CA.fallen(t,sink,0);
     if(t>1.4&&t<3){const a=1-(t-1.4)/1.6;ctx.strokeStyle=`rgba(240,226,184,${a*.8})`;ctx.lineWidth=3;for(let i=0;i<4;i++){const r=30+((t-1.4)*90+i*35)%140;ctx.beginPath();ctx.arc(694,GY-226+sink,r,Math.PI*.1,Math.PI*.9,true);ctx.stroke()}S.shake=Math.max(S.shake,2)}
-    // the Watcher braces while the hull comes down
-    S.heroDY=0;S.heroPose=col>0&&col<1?{staffA:-1.9,lean:-.1}:null;
+    S.heroDY=0;S.heroPose=null;
     return}
   /* ===== Drowned Beacon (Phase III) ===== */
   if(ph===3&&k==='in'){
@@ -282,9 +281,10 @@ function cineBoss(){
 function cineOverlay(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
   const fk=gt-(S.flashT||-9);if(fk<.45&&!(ph===3&&k==='in'&&t>1.5&&t<11.5))fadeAll(.55*(1-fk/.45),'235,245,255');
+  if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
   if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
-  if(ph===1&&k==='in')title(t,6.3,PH[1].eye(),PH[1].boss(),CH_COL[2]);
+  if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
   if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,5.8,PH[3].eye(),shat,CH_COL[2])}
