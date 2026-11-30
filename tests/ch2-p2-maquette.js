@@ -30,8 +30,8 @@ const dist=fs.readFileSync(path.join(__dirname,'..','site/ch2/index.html'),'utf8
     S.rust=null}
   // 4. real fight
   S.mode='play';S.threats=[];S.pat=null;S.cnt=null;S.nextAt=T.gt;S.bossHp=S.bossMax;
-  let pops=0;for(let i=0;i<60*25;i++){T.step(1/60,true);pops+=S.pops.length;if(S.mode==='dead'||S.mode==='ko')break}
-  o.pops=pops;o.after=S.mode;
+  for(let i=0;i<60*25;i++){T.step(1/60,true);if(S.mode==='dead'||S.mode==='ko')break}
+  o.after=S.mode;
   return o});
  console.log(JSON.stringify(R));
  if(R.phase!==1)errs.push('phase interne '+R.phase+' (l\'Ancien = 1)');

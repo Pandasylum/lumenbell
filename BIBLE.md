@@ -12,7 +12,7 @@ Référence : si une conversation la contredit, c'est la conversation qui se tro
 ## Univers et ton
 - **Principe directeur** : le jeu se comprend par l'image et la voix ; le texte est un renfort. Si ça peut être montré, ça l'est ; si c'est montré, ce n'est pas redit.
 - Ouverture du chapitre : « Le Colosse a atteint le pont. Derrière le Veilleur, il n'y a plus que la route des vallées. Une seule règle : ne pas reculer d'un pas. »
-- Ton grave et sobre, pas d'humour. **Aucun mot d'annonce à l'écran** : seulement les onomatopées des coups et cris (BAM, CLANG, KRAAAK, GRAAAH…) et les titres de phase. Les phrases descriptives ne servent qu'au lecteur d'écran.
+- Ton grave et sobre, pas d'humour. **Aucun mot d'annonce à l'écran** : aucune onomatopée non plus (décision du 30 novembre 2026, harmonisé sur le Chapitre I : le retour passe par le son, les particules et les secousses) ; seuls restent les titres de phase. Les phrases descriptives ne servent qu'au lecteur d'écran.
 - Le Veilleur ne parle pas. Le Colosse rugit, il ne s'explique pas.
 - **Propriété intellectuelle** : aucun nom, citation, plan fidèle, musique ou icône tirés d'une œuvre existante.
 - **Épuré** : ce qui se déduit du combat doit rester déduit ; pas de texte qui explique ce que l'image montre.

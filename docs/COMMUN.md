@@ -44,7 +44,7 @@ Décision du 28 octobre (`docs/CH2-SPEC.md:98`) : un seul geste **bloquer** (*bl
 | Stats de fin | « Parades » (ch1:`08-state.js:85`, `44-p3-belfry-logic.js:316`, `:334`) | « Parfaits » (ch2:`1909`) | « Blocages » |
 | Aide en Facile | « …le bon moment pour **parer** » (ch1:`08-state.js:76`) | — | « …pour bloquer » |
 | Lecteur d'écran | « paré », « Parade réussie », « Fureur parée », « lève ta garde pour parer »… (ch1:`16-p1-bridge-logic.js:19,30,96,138,147,235,244`, `44-p3-belfry-logic.js:52,191`) | « Série parée » (ch2:`496`) | « bloqué », « Blocage réussi »… |
-| Code et commentaires | `barrier`, `parries`, `DMG_PARRY` (`00-core.js:32`) | `parry` (sons, `ONO.parry`, ch2:`376`, `431`) | Renommage dans la session « Veilleur » ; `ONO.parry` → `ONO.block` |
+| Code et commentaires | `barrier`, `parries`, `DMG_PARRY` (`00-core.js:32`) | `parry` (sons ; l'ancien `ONO.parry` du C2 a disparu avec `ONO`, décision du 30 novembre 2026) | Renommage dans la session « Veilleur » |
 | Documents | `BIBLE.md:31` (« bloque, esquive ou pare »), `:36` (« Fenêtres de parade »), `:81` | `docs/CH2-SPEC.md:36-38` | À corriger par la session « 00 · Direction » (hors périmètre ici) |
 
 ### 1.5 Dessin du Veilleur et poses
@@ -92,7 +92,7 @@ Décision du 28 octobre (`docs/CH2-SPEC.md:98`) : un seul geste **bloquer** (*bl
 | Sourcil d'en-tête | « Phase X sur III · … » | Ch. I : `setPhaseUI` (ch1:`36-p2-foundry-logic.js:24-32`) ; Ch. II : `hud()` (ch2:`1623-1630`) ; Ch. II affiche « Prologue » / « Épilogue » | **C** |
 | Frise des phases | `#phases` | En Épreuve : masquée (ch1:`60-ui-menu.js:87`) ↔ désactivée (ch2:`1629`) | **T** |
 | Plein écran | — | Ch. I : bouton dans l'en-tête et le menu (ch1:`body.html:11`, `60-ui-menu.js:61-66`) ; Ch. II : aucun | **C1** |
-| Onomatopées | Table `ONO`, majuscules, Big Shoulders 800 | Ch. I : le code appelle encore `float('PARRY!')`… et `ONO` traduit chaque ancien mot d'annonce en onomatopée ou le supprime (ch1:`12-effects.js:5-23`, appel `16-p1-bridge-logic.js:27`) ; tailles par mot `ONOSZ` 42-68 px, vie 0,9 s (`12-effects.js:25`, `:72`). Ch. II : `ONO` direct par usage (`parry`, `hit`…), 26 px fixes, vie 1 s (ch2:`376-377`, `1087-1088`) | Tailles **C1**, appels **C2** (`LB.ono('CLANG')`, plus de mots d'annonce dans le code) |
+| Onomatopées | Table `ONO`, majuscules, Big Shoulders 800 | Ch. I : le code appelle encore `float('PARRY!')`… et `ONO` traduit chaque ancien mot d'annonce en onomatopée ou le supprime (ch1:`12-effects.js:5-23`, appel `16-p1-bridge-logic.js:27`) ; tailles par mot `ONOSZ` 42-68 px, vie 0,9 s (`12-effects.js:25`, `:72`). Ch. II : table `ONO`, `pop()` et `S.pops` retirés (30 novembre 2026, aucun mot à l'écran) | Aucune onomatopée à l'écran dans les deux chapitres ; ce qui reste de `ONO` au Ch. I est à retirer en session moteur/Ch. I |
 
 ### 1.10 Aide visuelle
 
@@ -144,7 +144,7 @@ const CHAPTER={
 | `CINE_T` | fondu 0,8 s, apparition de la légende 0,5 s + 0,6 s, durée minimale d'un carton 6 s |
 | `TITLE_T` | `size:96, sub:…, gap:22, y:.36` (placement mesuré du Ch. II) |
 | `MENU_T` | durées des particules et des scintillements, remontée du titre (`-9vh`, `-4vh` en paysage bas) |
-| `ONO`, `ONOSZ` | mots et tailles (table du Ch. I) |
+| `ONO`, `ONOSZ` | mots et tailles (table du Ch. I ; retirés du Ch. II) |
 | `FONT` | `display`, `body` |
 
 ### 3.3 Fonctions

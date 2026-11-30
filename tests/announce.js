@@ -8,7 +8,7 @@
 //  4. canvas du Chapitre II (copie de test a crochets, ch2-lib / ch2-bot) : tout texte dessine pendant un parcours complet
 //     (prologue, phases I a III, forme II, fin, outro) avec un joueur parfait, puis chaque phase avec un bot maladroit, Normal
 //     et Difficile, FR et EN : aucun mot interdit, et chaque texte est valide d'apres docs/CH2-SPEC.md (intro, outro, titres,
-//     noms de boss, mot grave sur la cloche), le nom de la serie, une onomatopee (ONO), une ligne coupee en deux ou le titre
+//     noms de boss, mot grave sur la cloche), le nom de la serie, une ligne coupee en deux ou le titre
 //     « a suivre » de l'outro (LB.nextCard).
 // Drapeaux (CI : une seule etape par verification) : --shared = 1 et 2 (DOM, canvas du Chapitre I) ; --ch2 = 3 et 4 (statique et canvas du Chapitre II) ; sans drapeau : tout.
 // Sortie attendue : errs []
@@ -62,7 +62,7 @@ const TXT=()=>{const out=[],seen=new Set();
    const d=await pg.evaluate(()=>{const d=window.__drawn;window.__drawn={};return d});
    for(const k in d)seen[k]=(seen[k]||0)+d[k]}
   for(const k in seen){const b2=banned(k);if(b2)errs.push('ch2 affiche : '+JSON.stringify(k)+' ('+seen[k]+' images) : '+b2)}
-  {const sp=specTexts(),ONO=['CLANG','BAM','KRAKOOM','KRAAAK'],ok=[...sp.pairs,...sp.titles,...sp.bosses,sp.engraving].flat().concat('LumenBell','Lumen','Bell',ONO,'LUMENBELL · CHAPITRE III','LUMENBELL · CHAPTER III','BELL · CHAPITRE III','BELL · CHAPTER III','HOLLOW ROOTS').map(x=>x.toUpperCase());
+  {const sp=specTexts(),ok=[...sp.pairs,...sp.titles,...sp.bosses,sp.engraving].flat().concat('LumenBell','Lumen','Bell','LUMENBELL · CHAPITRE III','LUMENBELL · CHAPTER III','BELL · CHAPITRE III','BELL · CHAPTER III','HOLLOW ROOTS').map(x=>x.toUpperCase());
    for(const k in seen){const t=k.replace(/\u200a/g,'').toUpperCase().trim();if(!t)continue;
     if(!ok.some(x=>x===t||(t.length>12&&(x.startsWith(t+' ')||x.endsWith(' '+t)))))errs.push('ch2 texte hors cahier des charges : '+JSON.stringify(k))}}
   console.log('ch2 textes dessines :',Object.keys(seen).sort().map(k=>JSON.stringify(k.replace(/ /g,''))).join(', '));
