@@ -399,6 +399,7 @@ const C3={
     if(u>=1&&!c.fx3){c.fx3=1;S.shake=Math.max(S.shake,8);burst(LX,LY,40,'#fff6d6',9,1)}}
 };
 function counter3(k){
+  if(P3DA.ok())return;   // forme I : la riposte est dessinée par 42-beacon-da-game.js (code des maquettes)
   const c=S.cnt,sp=c.spell||'bolt',kind=COUNTER3.sp[sp]||'tap',lo=lampPoses(LX,LY,1),O={x:S.orbX,y:S.orbY},C=COUNTER3.col,W3=COUNTER3.win[sp];
   if(C3[sp]){const u=clamp((k-W3[0])/(W3[1]-W3[0]),0,1);if(u>0)C3[sp](c,u,O,C);return}
   const to=sp==='ring'?lo[c.side||0]:sp==='kwave'?{x:LX-60,y:GY-60}:sp==='glas'?{x:HX+12,y:GY-250}:{x:LX,y:S.form===2?ECY:LY};

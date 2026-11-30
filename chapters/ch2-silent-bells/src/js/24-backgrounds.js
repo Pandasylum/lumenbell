@@ -275,6 +275,7 @@ function floatDebris(){
     ctx.strokeStyle='rgba(200,235,230,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,5,(k==='b'?18:l*.6),2.5,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
 }
 function bg3(){
+  if(P3DA.ok()){P3DA.decor();return}   // phase III, forme I : ciel, mer, horizon et sol de la maquette A18 (41-beacon-da.js)
   bgLayer('3a',0,300,()=>{const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#02060a');g.addColorStop(1,'#0a2228');ctx.fillStyle=g;ctx.fillRect(0,0,W,300)});
   for(const s of STARS){if(s.y>200)continue;ctx.globalAlpha=.15+.2*Math.sin(rt*1.5+s.o);ctx.fillStyle='#e8f6f2';ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1;
   // the moon that lit the King at the end of phase II

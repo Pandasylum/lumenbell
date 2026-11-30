@@ -946,7 +946,7 @@ function P3(stage,f,b,final,rage){
   else if(rage){(rage>1?morse:night)()}
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
-  T.spell=sp;T.side=side;T.ri=cri;return T;
+  T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 function beaconHide(){S.hide=null;for(const th of S.threats){if(th.k==='chunk'&&gt>=th.tl&&!(th.done&&gt>th.okT+.8)){(S.hide||(S.hide=new Set())).add(TOWER[th.ri])}}}
 function drawBeaconFx(){

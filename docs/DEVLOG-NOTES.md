@@ -530,3 +530,4 @@
 - Jouer aux flèches en combat n'affiche plus de sélection sur les boutons ; Tab et les flèches dans les menus la montrent toujours.
 - Chapitre II, phase I : la clochette sonne et son écho, de plus en plus large, remonte vers la Voix, étouffe ses pleurs et l'atteint ; le tir du contre ultime ricoche sur quatre miroirs de la salle, chacun s'illuminant au rebond, avant de la toucher.
 - Chapitre II, début de phase III : la coque du navire s'effondre et laisse voir la mer et le ciel ; la Sans-Fond n'apparaît qu'ensuite, sur ce même décor, sans aucun texte.
+- Chapitre II, phase III : le combat du Phare prend le dessin des maquettes : la tour mécanique (étages par crans, lampes qui pivotent, optique tournante, tentacules qui la ceinturent) se dresse sur le plancher face à la mer ; chaque sort s'annonce par son geste (lampe qui crépite, dents de récif, tentacule qui se cambre, poing levé) et chaque riposte renvoie l'or vers sa source.
