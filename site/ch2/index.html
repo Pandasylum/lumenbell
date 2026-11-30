@@ -3062,21 +3062,25 @@ function counterRain(k){
   counterImpact(V,e)}
 function counterWail(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
-  const e=(k-CNT2.from)/(CNT2.to-CNT2.from),vp=voicePos(0),bx=S.orbX+24,by=S.orbY-30,u=Math.min(1,e*CNT2.reach),env=1-e;
+  const e=(k-CNT2.from)/(CNT2.to-CNT2.from),vp=voicePos(0),V={x:vp.x,y:vp.y-84},bx=S.orbX+24,by=S.orbY-30,u=Math.min(1,e*CNT2.reach),env=1-e;
   glowC(bx,by,34,'255,226,150',.5*env);
   ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(gt*55)*.45*env);ctx.fillStyle=`rgba(255,236,170,${.35+.65*env})`;
   ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(-9,-8,0,-10);ctx.quadraticCurveTo(9,-8,9,6);ctx.closePath();ctx.fill();ctx.fillRect(-1.5,6,3,3);ctx.restore();
   for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;ctx.strokeStyle=`rgba(255,236,170,${.5*(1-q)*env})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,by,10+26*q,0,Math.PI*2);ctx.stroke()}
-  const x=lerp(bx,vp.x-70,eout(u)),y=lerp(by,vp.y-60,u);
-  for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(255,${230-i*8},${170-i*20},${(.7-i*.15)*(1-e*.7)})`;ctx.lineWidth=5-i;ctx.beginPath();ctx.ellipse(x-i*14,y,16+i*3+e*20,60+e*40,0,-Math.PI*.45,Math.PI*.45);ctx.stroke()}
-  for(let i=0;i<6;i++){const m=(e*1.6+i/6)%1;glowC(x-m*60+Math.sin(i*2.3)*8,y+Math.sin(i*5.1)*(30+e*30),9,'255,236,170',.7*(1-m)*(1-e))}
-  {const V={x:vp.x,y:vp.y-84},kk=e*CNT2.reach,front=lerp(bx,V.x,kk);ctx.save();ctx.globalCompositeOperation='source-over';
-    for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190;
-      if(front<sx-40)tearDrop(sx,sy+((gt*90+i*20)%40),4,0,.9);
-      else{const v=clamp((kk-(sx-40-bx)/(V.x-bx))*2.4,0,1);if(v<1){ctx.globalCompositeOperation='lighter';glowC(sx,sy-50*v,14,'255,246,204',1-v);ctx.fillStyle=`rgba(255,246,204,${1-v})`;ctx.beginPath();ctx.arc(sx,sy-50*v,3*(1-v)+.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}}}
-    ctx.restore()}
-  if(u>=1){glowC(vp.x,vp.y-90,80,'150,255,235',.5*Math.sin(Math.PI*clamp((e-1/CNT2.reach)/(1-1/CNT2.reach),0,1)));
-    const w=(e-1/CNT2.reach)*CNT2.reach;for(let i=0;i<3;i++)faceRing({x:vp.x,y:vp.y-84},1+(w*.4-i*.08)/ .4*.4)}}
+  const ang=Math.atan2(V.y-by,V.x-bx),ECHO_N=5,TR=.45,dx=V.x-bx,dy=V.y-by;
+  ctx.save();ctx.translate(bx,by);ctx.rotate(ang);
+  for(let i=0;i<ECHO_N;i++){const w=clamp((u-i*(1-TR)/(ECHO_N-1))/TR,0,1);if(w<=0||w>=1)continue;
+    const sz=1+i*.32,R=(18+34*w)*sz,ry=(26+120*w)*sz,x=Math.hypot(dx,dy)*eout(w)-R*.4,al=(1-w*.55)*(.55+.45*i/(ECHO_N-1));
+    ctx.strokeStyle=`rgba(255,${226-i*6},${150-i*14},${.55*al})`;ctx.lineWidth=(11-i)*sz*.7;ctx.beginPath();ctx.ellipse(x,0,R,ry,0,-1.05,1.05);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,250,226,${al})`;ctx.lineWidth=2.2*sz;ctx.stroke()}
+  ctx.restore();
+  {const sm=clamp((u-.35)/.65,0,1);ctx.save();ctx.globalCompositeOperation='source-over';
+    for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190,th=.35+i/12*.55;
+      if(u<th)tearDrop(sx,sy+((gt*90+i*20)%40),4,0,.9);
+      else{const v=clamp((u-th)/.22,0,1);if(v<1){ctx.globalCompositeOperation='lighter';glowC(sx,sy-50*v,14,'255,246,204',1-v);ctx.fillStyle=`rgba(255,246,204,${1-v})`;ctx.beginPath();ctx.arc(sx,sy-50*v,3*(1-v)+.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}}}
+    ctx.restore();
+    if(sm>0&&u<1)glowC(V.x,V.y,60+60*sm,'255,226,150',.35*sm)}
+  if(u>=1){const w=(e*CNT2.reach-1)/(CNT2.reach-1);for(let i=0;i<3;i++){const d=w*.4-i*.08;if(d>0)faceRing(V,1+d)}counterImpact(V,e)}}
 function chargeFx(k,ka,kb,x,y,dark){
   const u=(k-ka)/(kb-ka);if(u<=0||u>=1)return;const o=Math.min(1,u*4,(1-u)*6+.2);
   if(dark){ctx.save();ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(1,3,12,${dark*o})`;ctx.fillRect(0,0,W,H);ctx.restore()}   // the room darkens round the gathering light (maquette: charge)
@@ -3111,15 +3115,17 @@ function counterEcho(k){
   apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 function counterDance(k){
   const c=S.cnt,L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
-  if(!c.mi2)c.mi2=mirrorPick(2,HX+150,860);
+  if(!c.mi4)c.mi4=mirrorPick(4,HX+150,860);
   chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);
   if(k>CNT2.from&&k<CNT2.to){
-    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),al=1-e*.8,M=c.mi2.map(shardPos).sort((a,b)=>a.x-b.x),up=(a,b,h)=>({x:(a.x+b.x)/2,y:Math.min(a.y,b.y)-h});
-    const pts=[L,M[0],up(M[0],M[M.length-1],70),M[M.length-1],up(M[M.length-1],V,60),V];let Lt=0;const ls=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);ls.push(d);Lt+=d}
-    const head=clamp(e*CNT2.reach,0,1)*Lt,part=[pts[0]];let acc=0;
-    for(let i=1;i<pts.length;i++){if(acc+ls[i-1]<=head){part.push(pts[i]);acc+=ls[i-1]}else{const q=(head-acc)/ls[i-1];part.push({x:lerp(pts[i-1].x,pts[i].x,q),y:lerp(pts[i-1].y,pts[i].y,q)});break}}
-    goldLine(part,6*(1-e)+2,al);const h=part[part.length-1];glowC(h.x,h.y,40,'255,246,204',.9*al);
-    let a2=0;for(let i=1;i<pts.length;i++){a2+=ls[i-1];if(i===1||i===3){const f=clamp(1-(head-a2)/160,0,1)*(head>=a2-6?1:0);glowC(pts[i].x,pts[i].y,50,'255,244,190',f*.9)}}
+    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),al=1-e*.7,M=c.mi4.map(shardPos).sort((a,b)=>a.x-b.x);
+    const pts=[L,...M,V],n=pts.length-1,h=clamp(e*CNT2.reach,0,1)*n,si=Math.min(n-1,Math.floor(h)),q=h-si;
+    const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
+    goldLine(part,6*(1-e*.6)+2,al);const hd=part[part.length-1];glowC(hd.x,hd.y,40,'255,246,204',.9*al);
+    for(let i=1;i<n;i++){const t=h-i;if(t<0)continue;const f=clamp(1-t/1.1,0,1);if(f<=0)continue;const m=pts[i];
+      glowC(m.x,m.y,46+40*(1-f),'255,244,190',.95*f);ctx.fillStyle=`rgba(255,250,226,${.9*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-20);ctx.lineTo(m.x+9,m.y);ctx.lineTo(m.x,m.y+20);ctx.lineTo(m.x-9,m.y);ctx.fill();
+      for(let j=0;j<2;j++){const r=clamp(t*2.2-j*.25,0,1);ctx.strokeStyle=`rgba(255,246,204,${(1-r)*f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+46*r,0,Math.PI*2);ctx.stroke()}
+      for(let j=0;j<6;j++){const a=j*1.047+i,d=14+34*clamp(t*2,0,1);ctx.fillStyle=`rgba(255,246,204,${f})`;ctx.fillRect(m.x+Math.cos(a)*d-1.5,m.y+Math.sin(a)*d-1.5,3,3)}}
     counterImpact(V,e)}
   apotheoseFx(k,kh,E.end,V.x,V.y,true)}
 function counterVariantFx(){
