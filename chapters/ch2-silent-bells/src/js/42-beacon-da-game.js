@@ -61,6 +61,7 @@ const P3DA=(()=>{
     const c=contre();
     if(c){const tt=gt-c.t0,lamp=lampeContre(c);
       D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri)});
+      if(!c.sh&&tt>=c.hitAt&&(c.sp==='tide'||c.sp==='night'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
       if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}}   // la lampe touchée s'éteint 1 s (règle du jeu)
     ctx.restore()}
   return{ok,decor,tour,fx}})();
