@@ -2,29 +2,12 @@
 /* phase I riposte: window of the laser / wave (share of the riposte), and the part of it the head needs to reach the Voice */
 const CNT2={from:.22,to:.7,reach:3};
 /* gold of the riposte, drawn with stacked strokes and cached glow sprites (no gradient per frame): halo, body, white core */
-/* DA générale (charte graphique du 27/11 et sorts du Chapitre I : COLFX, 28-boss-body.js, et lanternBeam) : aplats nets, ni dégradé, ni flou, ni ombre portée ; un halo est un disque plat.
-   Or `#ffe9a0`, crème `#fffbea`, halo `rgba(255,214,110,.55)`, ombre d'or `#dcae5c`. Tous les contres de la Voix sont dessinés avec ces seules primitives (copie locale de COLFX : le Chapitre II n'a pas COLFX). */
-const GOLD={halo:'rgba(255,214,110,.55)',or:'#ffe9a0',creme:'#fffbea',mid:'#ffd66a',ombre:'#dcae5c',clair:'#fff6d8'};
-function fpoly(pts,col){ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
-function fetoile(x,y,r,n,rot,col,k){if(!(r>0))return;k=k==null?.42:k;const p=[];for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,d=i%2?r*k:r*(i%4?1:.72);p.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}fpoly(p,col)}
-function fdisque(x,y,r,col){if(!(r>0))return;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
-function fhalo(x,y,r,rgb,a){if(a<=0||r<=0)return;fdisque(x,y,r*.5,`rgba(255,214,110,${clamp(a,0,1)*.55})`)}   // a halo: a flat disc (same arguments as glowC, colour ignored)
-function fanneau(x,y,rx,ry,col,w){if(!(rx>0&&ry>0))return;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.stroke()}
-/* wedge of light from A (half-width w0) to B (half-width w1): halo, gold, cream (the lanternBeam of Chapter I) */
-function fcoin(A,B,w0,w1,al){const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;ctx.save();ctx.globalAlpha=clamp(al,0,1);
-  [[1.15,GOLD.halo],[.75,GOLD.or],[.36,GOLD.creme]].forEach(([s,c])=>fpoly([[A.x+nx*w0*s,A.y+ny*w0*s],[B.x+nx*w1*s,B.y+ny*w1*s],[B.x-nx*w1*s,B.y-ny*w1*s],[A.x-nx*w0*s,A.y-ny*w0*s]],c));ctx.restore()}
-/* jagged shards thrown out of a point (t = seconds since the impact, 0.8 s of life): triangles in the golds */
-function feclats(x,y,t,n,col,v,seed){if(t<0||t>.8)return;let q=seed;const r=()=>(q=(q*16807)%2147483647)/2147483647;
-  for(let i=0;i<n;i++){const a=r()*Math.PI*2,s=v*(.4+r()),px=x+Math.cos(a)*s*t,py=y+Math.sin(a)*s*t,d=(3+r()*7)*(1-t/.8),w=r()*6+t*9;
-    ctx.fillStyle=col[i%col.length];ctx.beginPath();ctx.moveTo(px+Math.cos(w)*d,py+Math.sin(w)*d);ctx.lineTo(px+Math.cos(w+2.2)*d,py+Math.sin(w+2.2)*d);ctx.lineTo(px+Math.cos(w+4)*d*.7,py+Math.sin(w+4)*d*.7);ctx.closePath();ctx.fill()}}
-/* a flat line of gold (the bounce of the dance): halo, gold, cream */
 function goldLine(pts,w,al){ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);
-  ctx.strokeStyle=`rgba(255,214,110,${.55*al})`;ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle=`rgba(255,233,160,${al})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle=`rgba(255,251,234,${al})`;ctx.lineWidth=w*.4;ctx.stroke()}
-/* the hit on the Voice's face, once the light has arrived (same instant as before): sparks once, a star with branches, an expanding ring, jagged shards */
+  ctx.strokeStyle=`rgba(255,200,90,${.28*al})`;ctx.lineWidth=w*3.2;ctx.stroke();ctx.strokeStyle=`rgba(255,226,140,${.9*al})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle=`rgba(255,255,244,${al})`;ctx.lineWidth=w*.38;ctx.stroke()}
+/* the hit on the Voice's face, once the light has arrived (same instant as before): sparks once, an expanding ring, a flash */
 function counterImpact(V,e){const g=clamp((e*CNT2.reach-1)/2,0,1);if(e*CNT2.reach<1)return;
-  if(!S.cnt.fx1){S.cnt.fx1=1;burst(V.x,V.y,16,'#ffe9a0',6,.5)}
-  const r=1-g;fetoile(V.x,V.y,70*r+10,8,.3,GOLD.or,.4);fetoile(V.x,V.y,34*r+6,8,.7,GOLD.creme,.4);
-  fanneau(V.x,V.y,18+80*eout(g),18+80*eout(g),`rgba(255,233,160,${1-g})`,5*(1-g)+1);feclats(V.x,V.y,g*.8,14,[GOLD.or,GOLD.ombre,GOLD.clair],200,5)}
+  if(!S.cnt.fx1){S.cnt.fx1=1;burst(V.x,V.y,16,'#fff3c4',6,.5)}
+  glowC(V.x,V.y,70*(1-g*.4),'255,226,150',.8*(1-g));ctx.strokeStyle=`rgba(255,230,160,${1-g})`;ctx.lineWidth=5*(1-g)+1;ctx.beginPath();ctx.ellipse(V.x,V.y,18+80*eout(g),18+80*eout(g),0,0,Math.PI*2);ctx.stroke()}
 /* the maquette's ripostes (docs/decisions/da/maquette-a14-gestes.html, RIP): same window and same hit moment, only the drawing changes.
    bz = point of a quadratic curve; the light of each riposte is born at the Watcher's hit point and flies to the Voice's face */
 const bz=(a,m,b,q)=>({x:(1-q)*(1-q)*a.x+2*(1-q)*q*m.x+q*q*b.x,y:(1-q)*(1-q)*a.y+2*(1-q)*q*m.y+q*q*b.y});
@@ -53,12 +36,13 @@ const frzLamp=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
 function frzAdd(th){const sp=th.pat&&th.pat.spell,kd=sp==='volley'&&(th.k==='orb'||th.k==='back')?'p':sp==='rain'&&th.k==='shard'?'s':null;if(!kd)return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length,kd})}
 /* the charge of the lantern: halo that grows with the pieces taken in, motes in orbit, a ring at each arrival (al = 0..1) */
 function frzCharge(lp,n,al,L){if(al<=0)return;const Z=FRZ,c=Math.min(n,Z.cap);
-  fdisque(lp.x,lp.y,(Z.halo[0]+Z.halo[1]*c)*.55,`rgba(255,214,110,${al*Math.min(.5,.14+.06*c)})`);
-  for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5,x=lp.x+Math.cos(a)*r,y=lp.y+Math.sin(a)*r*.8;fpoly([[x,y-4],[x+3,y],[x,y+4],[x-3,y]],GOLD.or)}
-  if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1)fanneau(lp.x,lp.y,10+22*u,10+22*u,`rgba(255,233,160,${al*.8*(1-u)})`,2)}}
-/* a big pearl of gold with a clear edge: flat disc halo, gold, light gold, cream point, cream rim */
-function pearl(x,y,r,al){if(al<=0)return;ctx.save();ctx.globalAlpha*=al;fdisque(x,y,r*1.55,GOLD.halo);fdisque(x,y,r,GOLD.mid);fdisque(x-r*.15,y-r*.2,r*.68,GOLD.or);fdisque(x-r*.34,y-r*.4,r*.3,GOLD.creme);
-  ctx.strokeStyle=GOLD.creme;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+  glowC(lp.x,lp.y,Z.halo[0]+Z.halo[1]*c,'255,190,90',al*Math.min(.85,.2+.09*c));
+  for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5;glowC(lp.x+Math.cos(a)*r,lp.y+Math.sin(a)*r*.8,6,'255,214,130',al*.9)}
+  if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1){ctx.strokeStyle=`rgba(255,214,130,${al*.8*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lp.x,lp.y,10+22*u,0,Math.PI*2);ctx.stroke()}}}
+/* a big pearl of bright amber with a clear edge */
+function pearl(x,y,r,al){if(al<=0)return;glowC(x,y,r*2.4,'255,176,50',.6*al);ctx.save();ctx.globalAlpha*=al;ctx.fillStyle='#ffa81f';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd25e';ctx.beginPath();ctx.arc(x-r*.18,y-r*.22,r*.68,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff6d6';ctx.beginPath();ctx.arc(x-r*.34,y-r*.4,r*.3,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(255,248,226,.95)';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
 /* the kept pieces (drawOrbs): the necklace of pearls round the Voice (it tightens during the riposte), or the glints on their way to the lantern and its charge; they fade if the series fails */
 function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
   const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
@@ -70,23 +54,24 @@ function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
       if(u<Z.tight){pearl(px,py,Z.r,al);continue}
       const kl=Z.tight*KH,al0=ang(q.i,gt-(k-kl),kl),sx=C.x+Math.cos(al0)*Z.rx*Z.tf,sy=C.y+Math.sin(al0)*Z.ry*Z.tf,w=(u-Z.tight)/(1-Z.tight),e=eout(w),e0=eout(Math.max(0,w-Z.trail)),
         x=lerp(sx,V.x,e),y=lerp(sy,V.y,e);
-      fcoin({x:lerp(sx,V.x,e0),y:lerp(sy,V.y,e0)},{x,y},0,Z.r*1.1,al);pearl(x,y,Z.r,al)}return}
+      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,168,40,${.45*al})`;ctx.lineWidth=Z.r*1.5;ctx.beginPath();ctx.moveTo(lerp(sx,V.x,e0),lerp(sy,V.y,e0));ctx.lineTo(x,y);ctx.stroke();
+      ctx.strokeStyle=`rgba(255,236,170,${.9*al})`;ctx.lineWidth=Z.r*.6;ctx.stroke();ctx.restore();pearl(x,y,Z.r,al)}return}
   if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='rain'&&k>=KH)return;
   const c=hitPt(),lp=frzLamp();let n=0;
   for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1);
     if(u<1){const e=eout(u),x=lerp(c.x,lp.x,e),y=lerp(c.y,lp.y,e)-Math.sin(Math.PI*u)*14,e0=eout(Math.max(0,u-.12));
-      fcoin({x:lerp(c.x,lp.x,e0),y:lerp(c.y,lp.y,e0)-Math.sin(Math.PI*Math.max(0,u-.12))*14},{x,y},0,4,off);fpoly([[x,y-5],[x+4,y],[x,y+5],[x-4,y]],GOLD.creme)}
+      ctx.strokeStyle=`rgba(255,226,150,${.7*off})`;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(lerp(c.x,lp.x,e0),lerp(c.y,lp.y,e0)-Math.sin(Math.PI*Math.max(0,u-.12))*14);ctx.lineTo(x,y);ctx.stroke();glowC(x,y,12,'255,200,110',.8*off)}
     else n++}
   frzCharge(lp,n,off*(k>=0?1-clamp(k/KH,0,1):1),L)}
 /* the Voice's face cracks like a mirror: radial cracks with a branch, white with a gold edge, growing with g (0..1) */
 function voiceCrack(V,g,al,n,len){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+criH(i,7)*.5,L=len*(.55+criH(i,8)*.6)*eout(g),P=[[V.x,V.y]];
     for(let k=1;k<=3;k++){const r=L*k/3,w=(criH(i,10+k)-.5)*.5;P.push([V.x+Math.cos(a+w)*r,V.y+Math.sin(a+w)*r*1.25])}
-    criLn(P,`rgba(255,214,110,${.55*al})`,4);criLn(P,`rgba(255,251,234,${.95*al})`,1.6);
-    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,251,234,${.8*al})`,1.1)}}
+    criLn(P,`rgba(255,190,90,${.5*al})`,4);criLn(P,`rgba(255,240,200,${.95*al})`,1.6);
+    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,240,200,${.8*al})`,1.1)}}
   ctx.restore()}
 /* a few amber sparks flying out of a point (aftermath of an impact; t = 0..1) */
-function sparkOut(x,y,t,n,len,al){if(t<=0||t>=1)return;for(let j=0;j<n;j++){const a=j/n*Math.PI*2+.4,d=len*eout(t);fpoly([[x+Math.cos(a)*d,y+Math.sin(a)*d-3.5],[x+Math.cos(a)*d+2.6,y+Math.sin(a)*d],[x+Math.cos(a)*d,y+Math.sin(a)*d+3.5],[x+Math.cos(a)*d-2.6,y+Math.sin(a)*d]],`rgba(255,233,160,${al*(1-t)})`)}}
+function sparkOut(x,y,t,n,len,al){if(t<=0||t>=1)return;for(let j=0;j<n;j++){const a=j/n*Math.PI*2+.4,d=len*eout(t);ctx.fillStyle=`rgba(255,214,130,${al*(1-t)})`;ctx.fillRect(x+Math.cos(a)*d-1.5,y+Math.sin(a)*d-1.5,3,3)}}
 /* volley: the ring of pearls (drawn by frzDraw: it tightens round the Watcher, then flies to her) bursts on her mask at the impact */
 function counterVolley(k){
   const p=voicePos(0),V={x:p.x,y:p.y-84},e=(k-CNT2.from)/(CNT2.to-CNT2.from);
@@ -95,13 +80,13 @@ function counterVolley(k){
 function counterRain(k){
   const lp=frzLamp(),p=voicePos(0),V={x:p.x,y:p.y-84},Z=FRZ.gerbe,m=Math.min(Z.max,Z.n+Z.per*(S.frz?S.frz.length:0)),D=Math.hypot(V.x-lp.x,V.y-lp.y),nx=-(V.y-lp.y)/D,ny=(V.x-lp.x)/D;
   if(k>=Z.from&&k<KH+.12)for(let j=0;j<m;j++){const u=clamp((k-Z.from-j*.004)/(KH-Z.from),0,1);if(u<=0)continue;const o=(j/(m-1||1)-.5)*2*Z.spread*D*Math.sin(Math.PI*u)*.45,e=eout(u),x=lerp(lp.x,V.x,e)+nx*o,y=lerp(lp.y,V.y,e)+ny*o;
-    if(u<1){fcoin({x:lerp(lp.x,V.x,eout(Math.max(0,u-.1)))+nx*o*Math.max(0,u-.1)/u,y:lerp(lp.y,V.y,eout(Math.max(0,u-.1)))+ny*o*Math.max(0,u-.1)/u},{x,y},0,3.5,1);fpoly([[x,y-5],[x+3.5,y],[x,y+5],[x-3.5,y]],GOLD.creme)}}
+    if(u<1){glowC(x,y,11,'255,200,110',.85);ctx.fillStyle='rgba(255,236,190,.95)';ctx.fillRect(x-1.5,y-1.5,3,3)}}
   if(k>=KH&&k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from))}
 function counterWail(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
   const e=(k-CNT2.from)/(CNT2.to-CNT2.from),vp=voicePos(0),V={x:vp.x,y:vp.y-84},bx=S.orbX+24,by=S.orbY-30,u=Math.min(1,e*CNT2.reach),env=1-e;
   // the little bell of the staff swings and rings (gold body, ring of sound at the bell)
-  fhalo(bx,by,34,'255,226,150',.5*env);
+  glowC(bx,by,34,'255,226,150',.5*env);
   ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(gt*55)*.45*env);ctx.fillStyle=`rgba(255,236,170,${.35+.65*env})`;
   ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(-9,-8,0,-10);ctx.quadraticCurveTo(9,-8,9,6);ctx.closePath();ctx.fill();ctx.fillRect(-1.5,6,3,3);ctx.restore();
   for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;ctx.strokeStyle=`rgba(255,236,170,${.5*(1-q)*env})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,by,10+26*q,0,Math.PI*2);ctx.stroke()}
@@ -117,9 +102,9 @@ function counterWail(k){
   {const sm=clamp((u-.35)/.65,0,1);ctx.save();ctx.globalCompositeOperation='source-over';
     for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190,th=.35+i/12*.55;
       if(u<th)tearDrop(sx,sy+((gt*90+i*20)%40),4,0,.9);
-      else{const v=clamp((u-th)/.22,0,1);if(v<1){ctx.globalCompositeOperation='lighter';fhalo(sx,sy-50*v,14,'255,246,204',1-v);ctx.fillStyle=`rgba(255,246,204,${1-v})`;ctx.beginPath();ctx.arc(sx,sy-50*v,3*(1-v)+.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}}}
+      else{const v=clamp((u-th)/.22,0,1);if(v<1){ctx.globalCompositeOperation='lighter';glowC(sx,sy-50*v,14,'255,246,204',1-v);ctx.fillStyle=`rgba(255,246,204,${1-v})`;ctx.beginPath();ctx.arc(sx,sy-50*v,3*(1-v)+.5,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}}}
     ctx.restore();
-    if(sm>0&&u<1)fhalo(V.x,V.y,60+60*sm,'255,226,150',.35*sm)}
+    if(sm>0&&u<1)glowC(V.x,V.y,60+60*sm,'255,226,150',.35*sm)}
   if(u>=1){const w=(e*CNT2.reach-1)/(CNT2.reach-1);for(let i=0;i<3;i++){const d=w*.4-i*.08;if(d>0)faceRing(V,1+d)}counterImpact(V,e)}}
 /* rage counters, built in three reusable pieces (the maquette's charge / apotheose, in the riposte's own k scale, no sound):
    chargeFx = the lantern gathers light (rays closing in, rings, white core) between ka and kb; apotheoseFx = the burst on the Voice
@@ -144,37 +129,33 @@ function apotheoseFx(k,kb,kc,x,y,flash){
 function reflet(x,y,s,sy,al){ctx.save();ctx.translate(x,y);ctx.scale(s,s*sy);ctx.globalAlpha*=al;glowC(0,-34,56,'255,190,90',.4);
   ctx.fillStyle='#f0b25a';ctx.beginPath();ctx.moveTo(-9,-40);ctx.lineTo(9,-40);ctx.lineTo(15,0);ctx.lineTo(-15,0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(0,-50,7.5,0,Math.PI*2);ctx.fill();
   ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(15,-22,3.2,0,Math.PI*2);ctx.fill();ctx.restore()}
-/* the spectacle of the rage counters (Echoes, Cry, mirror dance): flat rays (triangles), stars with branches and rings in the golds of the charter, local (never a full-screen flash,
-   no veil), only after the series is closed (no attack is in the air then). t = 0..1 over the burst; n rays of length len, half-width w. `SPEC`: end = k at which the aftermath stops. */
+/* the spectacle of the rage counters (Echoes, Cry, mirror dance): rays and rings of amber round a point, local (never a full-screen flash, no veil), only after the series is closed
+   (no attack is in the air then). t = 0..1 over the burst; n rays of length len, width w. `SPEC`: end = k at which the aftermath stops (the riposte lasts until 1). */
 const SPEC={end:.88};
-function rayBurst(x,y,t,n,len,w,al){if(t<=0||t>=1)return;const e=eout(t);ctx.save();ctx.globalAlpha=al*(1-t*.6);
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.2,l=(i%2?.6:1)*len,r0=len*.1+e*l*.5,r1=r0+l*.5*(1-t)+6,c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c;
-    fpoly([[x+c*r0+nx*w*2.4,y+s*r0+ny*w*2.4],[x+c*r1,y+s*r1],[x+c*r0-nx*w*2.4,y+s*r0-ny*w*2.4]],GOLD.halo);
-    fpoly([[x+c*r0+nx*w,y+s*r0+ny*w],[x+c*r1,y+s*r1],[x+c*r0-nx*w,y+s*r0-ny*w]],GOLD.or)}
-  fetoile(x,y,len*.45*(1-t)+8,8,t*1.5,GOLD.or,.4);fetoile(x,y,len*.22*(1-t)+4,8,-t*1.5,GOLD.creme,.4);
-  for(let j=0;j<3;j++){const v=(t-j*.12)/.7;if(v>0&&v<1){const r=len*.12+len*.7*eout(v);fanneau(x,y,r,r,`rgba(255,233,160,${1-v})`,7*(1-v)+1)}}
-  ctx.restore()}
+function rayBurst(x,y,t,n,len,w,al){if(t<=0||t>=1)return;const e=eout(t);ctx.save();ctx.lineCap='round';
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.2,l=(i%2?.6:1)*len,r0=len*.08+e*l*.55,r1=r0+l*.45*(1-t)+4,c=Math.cos(a),s=Math.sin(a);
+    ctx.strokeStyle=`rgba(255,190,70,${.35*al*(1-t)})`;ctx.lineWidth=w*2.6;ctx.beginPath();ctx.moveTo(x+c*r0,y+s*r0);ctx.lineTo(x+c*r1,y+s*r1);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,244,206,${al*(1-t)})`;ctx.lineWidth=w;ctx.stroke()}
+  for(let j=0;j<3;j++){const v=(t-j*.12)/.7;if(v>0&&v<1){ctx.strokeStyle=`rgba(255,214,130,${al*(1-v)})`;ctx.lineWidth=7*(1-v)+1;ctx.beginPath();ctx.arc(x,y,len*.12+len*.7*eout(v),0,Math.PI*2);ctx.stroke()}}
+  glowC(x,y,len*.8*(1-t)+30,'255,200,110',.75*al*(1-t));ctx.restore()}
 const specT=(k,a)=>(k-(a==null?KH:a))/(SPEC.end-(a==null?KH:a));
-/* a silhouette of the Watcher in gold (his reflection): head, cloak, lantern; sy < 0 = upside down (the reflection in the water), standing at sy = 1 */
-function reflet(x,y,s,sy,al){ctx.save();ctx.translate(x,y);ctx.scale(s,s*sy);ctx.globalAlpha*=al;fdisque(0,-30,36,'rgba(255,214,110,.28)');
-  fpoly([[-9,-40],[9,-40],[15,0],[-15,0]],GOLD.mid);fdisque(0,-50,7.5,GOLD.mid);fdisque(15,-22,3.2,GOLD.creme);ctx.restore()}
-/* echoes: his reflection stands up out of the water (rings on the water), runs under the hall leaving afterimages and strikes the real Voice from below in a column of gold;
+/* echoes: his reflection stands up out of the water (rings on the water), runs under the hall leaving afterimages and strikes the real Voice from below in a column of amber;
    the false ones dissolve in bursts */
 function counterEcho(k){
   const vp=voicePos(0),V={x:vp.x,y:vp.y-84},u=clamp(k/KH,0,1),R=FRZ.echo.rise;
   if(k>=0&&k<KH){
-    for(let j=0;j<3;j++){const v=(u-j*.07)/.4;if(v>0&&v<1)fanneau(HX+10,GY+4,14+90*eout(v),3+14*eout(v),`rgba(255,233,160,${.8*(1-v)})`,3*(1-v)+1)}
+    for(let j=0;j<3;j++){const v=(u-j*.07)/.4;if(v>0&&v<1){ctx.strokeStyle=`rgba(255,214,130,${.8*(1-v)})`;ctx.lineWidth=3*(1-v)+1;ctx.beginPath();ctx.ellipse(HX+10,GY+4,14+90*eout(v),3+14*eout(v),0,0,Math.PI*2);ctx.stroke()}}
     if(u<R)reflet(HX+10,GY+4,1,-Math.cos(Math.PI*u/R),1);
     else{const w=eio((u-R)/(1-R)),pt=ww=>bz({x:HX+10,y:GY},{x:V.x-70,y:GY+60},V,ww);
       for(let j=4;j>=1;j--){const q=pt(Math.max(0,w-j*.07));reflet(q.x,q.y,1-.4*Math.max(0,w-j*.07),1,.32/j+.06)}   // afterimages
       const q=pt(w);reflet(q.x,q.y,1-.4*w,1,1)}}
   if(k>=KH&&k<SPEC.end){const t=specT(k),e=(k-CNT2.from)/(CNT2.to-CNT2.from);
     if(k<CNT2.to)counterImpact(V,e);
-    // the column of gold that rises under the Voice (flat bands), then the burst on her
-    if(t<.6){const c=1-t/.6;ctx.fillStyle=`rgba(255,214,110,${.5*c})`;ctx.fillRect(V.x-34*c-6,V.y,68*c+12,GY-V.y);ctx.fillStyle=`rgba(255,251,234,${.9*c})`;ctx.fillRect(V.x-10*c-2,V.y,20*c+4,GY-V.y)}
+    // the column of amber that rises under the Voice, then the burst on her
+    if(t<.6){const c=1-t/.6;ctx.fillStyle=`rgba(255,170,50,${.35*c})`;ctx.fillRect(V.x-34*c-6,V.y,68*c+12,GY-V.y);ctx.fillStyle=`rgba(255,238,190,${.85*c})`;ctx.fillRect(V.x-10*c-2,V.y,20*c+4,GY-V.y)}
     rayBurst(V.x,V.y,t,14,150,3,1);
-    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.2,0,1),y=p.y-60*VK[i];if(f<1){fdisque(p.x,y,(70*(1-f)+24)*.5,`rgba(255,214,110,${.55*(1-f)})`);sparkOut(p.x,y,f,10,50,.9);rayBurst(p.x,y,f,8,60,2,.8)}}}}
-/* mirror dance (final assault): the shot bounces from mirror to mirror, one segment each in equal time between FRZ.dance.from and the impact, each bounce lights its mirror (star, ring, rays)
+    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.2,0,1),y=p.y-60*VK[i];if(f<1){glowC(p.x,y,70*(1-f)+24,'255,200,110',.6*(1-f));sparkOut(p.x,y,f,10,50,.9);rayBurst(p.x,y,f,8,60,2,.8)}}}}
+/* mirror dance (final assault): the shot bounces from mirror to mirror, one segment each in equal time between FRZ.dance.from and the impact, each bounce lights its mirror (star, flare, ring)
    and stays readable for FRZ.dance.fade, the whole path stays lit and fades after the strike; the strike on the Voice is a big star. Three mirrors (not four) so that every bounce
    lasts long enough to be seen in the time before the impact. */
 function counterDance(k){
@@ -183,21 +164,21 @@ function counterDance(k){
   if(k>=Z.from&&k<SPEC.end){
     const M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),pts=[L,...M,V],n=pts.length-1,w=clamp((k-Z.from)/(KH-Z.from),0,1),h=w*n,si=Math.min(n-1,Math.floor(h)),q=h-si,al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);
     const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
-    goldLine(part,k<KH?7:5,al);if(k<KH){const hd=part[part.length-1];fetoile(hd.x,hd.y,26,8,k*30,GOLD.or,.4);fetoile(hd.x,hd.y,12,8,-k*30,GOLD.creme,.4)}
+    goldLine(part,k<KH?7:5,al);if(k<KH){const hd=part[part.length-1];glowC(hd.x,hd.y,44,'255,214,130',.95)}
     for(let i=1;i<n;i++){const kb=Z.from+(KH-Z.from)*i/n,t=(k-kb)/Z.fade;if(t<0||t>=1)continue;const f=1-t,m=pts[i];
-      fdisque(m.x,m.y,(56+50*t)*.5,`rgba(255,214,110,${.55*f})`);ctx.save();ctx.globalAlpha=f;fpoly([[m.x,m.y-26],[m.x+11,m.y],[m.x,m.y+26],[m.x-11,m.y]],GOLD.creme);ctx.restore();
-      fanneau(m.x,m.y,14+52*t,14+52*t,`rgba(255,233,160,${f})`,3);rayBurst(m.x,m.y,t,8,56,2,.9)}
+      glowC(m.x,m.y,56+50*t,'255,200,110',.95*f);ctx.fillStyle=`rgba(255,240,196,${.95*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-26);ctx.lineTo(m.x+11,m.y);ctx.lineTo(m.x,m.y+26);ctx.lineTo(m.x-11,m.y);ctx.fill();
+      ctx.strokeStyle=`rgba(255,226,160,${f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+52*t,0,Math.PI*2);ctx.stroke();rayBurst(m.x,m.y,t,8,56,2,.9)}
     if(k>=KH){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));rayBurst(V.x,V.y,specT(k),18,190,3.2,1)}}}
-/* the Cry: the flame of the lantern swells into a dome of gold (a flat half-disc) that pushes the waves back (one movement), shock rings run across the hall, then the great arch
-   behind the Voice cracks and the light bursts out of it */
+/* the Cry: the flame of the lantern swells into a dome of amber that pushes the waves back (one movement), shock rings run across the hall, then the great arch behind the Voice cracks
+   and the light bursts out of it */
 const ARCH_C={x:MIR_CX,y:110};
 function counterCri(k){
   const L=frzLamp(),vp=voicePos(0),V={x:vp.x,y:vp.y-84},Z=FRZ.dome;
   if(k>=0&&k<SPEC.end){const r=Z.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);
-    ctx.fillStyle=`rgba(255,214,110,${.22*al})`;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.closePath();ctx.fill();ctx.lineCap='round';
-    [[Z.w[0],`rgba(255,214,110,${.55*al})`],[Z.w[1],`rgba(255,233,160,${al})`],[Z.w[2],`rgba(255,251,234,${al})`]].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.stroke()});
+    glowC(L.x,L.y,r*1.15,'255,190,90',.34*al);ctx.lineCap='round';
+    [[Z.w[0],`rgba(255,170,70,${.3*al})`],[Z.w[1],`rgba(255,214,130,${.9*al})`],[Z.w[2],`rgba(255,244,214,${al})`]].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.stroke()});
     // the shock rings the dome sends across the hall
-    for(let j=0;j<3;j++){const v=(k-KH*.55-j*.07)/.42;if(v>0&&v<1){const rr=Z.r+560*eout(v);ctx.strokeStyle=`rgba(255,233,160,${.8*(1-v)})`;ctx.lineWidth=9*(1-v)+1.5;ctx.beginPath();ctx.arc(L.x,L.y,rr,Math.PI*1.12,Math.PI*1.88);ctx.stroke()}}}
+    for(let j=0;j<3;j++){const v=(k-KH*.55-j*.07)/.42;if(v>0&&v<1){const rr=Z.r+560*eout(v);ctx.strokeStyle=`rgba(255,200,100,${.7*(1-v)})`;ctx.lineWidth=9*(1-v)+1.5;ctx.beginPath();ctx.arc(L.x,L.y,rr,Math.PI*1.12,Math.PI*1.88);ctx.stroke()}}}
   if(k>=KH&&k<SPEC.end){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));const t=specT(k);
     voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len);
     rayBurst(ARCH_C.x,ARCH_C.y+40,t,16,210,3.4,1);rayBurst(V.x,V.y,t,10,110,2.6,.9)}}
