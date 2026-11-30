@@ -520,3 +520,4 @@
 - Chapitre II, phase II, contre de rage du nuage de rouille : la salle s'assombrit, la lanterne se charge, un silence, puis un éclair déchire le nuage et frappe son cœur dans une gerbe d'or et un éclair blanc.
 - Chapitre II, phase II : la cale est celle de la maquette (coque éventrée sur la mer, membrures, cloches rouillées, sol inondé, brume) ; la planche, les chaînes et les clous reprennent ses teintes. La poutre glisse d'en haut, le glas part de la cloche de la tête, l'ancre laisse une traînée; le voile de rouille est brun et presque opaque, et la riposte n'éclaircit que la zone autour du Veilleur.
 - Chapitre II : plus aucun mot ne flotte à l'écran quand le Veilleur pare, quand sa garde se brise ou au coup final ; seuls restent le son, les étincelles et les secousses.
+- Chapitre II, phase II : les cloches rouillées du pont se balancent lentement, chacune à son rythme, et oscillent plus fort après les gros impacts et les rages avant de se calmer.
