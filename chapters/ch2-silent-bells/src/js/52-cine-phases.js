@@ -2,8 +2,7 @@
 const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4}};
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
-   floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the hull collapses from `collapse` (`collapseD`), the deck
-   opens from `open` (`openD`), the moon lights the King from `moon`.
+   floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
    Phase III entry: the Watcher already stands in the open hull; the camera starts close on him (`revealZ`, on (`revealX`,
    `revealY`)) and pulls back over `reveal` s. Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
 const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,snap:.45,dim:3.8,dimD:1.1};
@@ -15,7 +14,7 @@ const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,snap:.45,dim:3.8,di
 const CINE_V={born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
   lit:{step:.07,d:.3,dimT:2.6,dimD:1,dim:.82,keep:.18},birth:{t:2.4,d:.7,from:.55},rings:{t:3.05,d:1.15},
   lag:{on:3.35,onD:.3,off:4.15,offD:.35,ripple:4.1,rippleD:.7},
-  die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4}};
+  die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4},ko:{blend:.45}};   // ko.blend: the Voice's pose at the final blow melts into the cinematic's over this time
 const VPOSE_IN={bg:[[2.4,-1.0],[2.7,-1.1],[3.05,.55],[3.35,.32],[3.9,.3],[4.6,0]],bd:[[2.4,.5],[2.75,.6],[3.1,-.75],[3.5,-.5],[3.9,-.5],[4.6,0]],
   serre:[[2.6,-1],[3.05,1.3],[3.9,.9],[4.6,0]],tete:[[2.4,-.55],[2.85,-.6],[3.12,.3],[3.4,.18],[3.9,.2],[4.5,0]],
   buste:[[2.4,-.2],[2.8,-.23],[3.15,.1],[3.5,.03],[4.5,0]],vent:[[2.4,.7],[3,.4],[3.15,1],[3.9,.8],[4.7,0]],
@@ -24,7 +23,7 @@ const VPOSE_OUT={bg:[[.3,0],[.9,.45],[1.4,.6],[1.72,-.35],[2.15,1.0],[3.05,1.1],
   serre:[[.4,0],[1.4,1],[1.72,1.4],[2.2,-.6],[3.05,-.9],[3.25,1.6]],tete:[[.4,0],[1,-.2],[1.72,-.3],[1.95,.42],[3.05,.5],[3.2,.75]],
   buste:[[.4,0],[1.3,.09],[1.72,-.2],[1.95,.16],[3.05,.2],[3.2,.3]],x:[[.5,0],[1.3,18],[1.72,-40],[1.95,22],[3.1,28]],y:[[.5,0],[1.3,-6],[1.72,14],[2.4,6],[3.1,-4],[4.4,60]],
   vent:[[.4,0],[1.4,.5],[1.75,.8],[2.4,1.4],[3.1,2],[4.4,1]],choc:[[1.72,0],[1.9,1]]};
-const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8,collapse:1.4,collapseD:2.2,open:2.4,openD:1.4,moon:3.6};
+const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8};
 /* Phase II cinematics, drawing of maquette A15 (docs/decisions/da/maquette-a15-ancien.html). The game's beats (CINE_P2, CINE_LEN) are unchanged: the maquette's instants
    (seconds of its own 7.8 s entry) are laid on them. Entry: `len` = maquette seconds of the fall + pull-back, played over CINE_P2.desc; `fade` black-in; `fall` the Watcher drops
    (start, duration, height in px); `cam` pull-back (start, duration, zoom, view centre at the start); `suit` the view follows him; `land` he lands; `leaf` the hatch leaf opens, then

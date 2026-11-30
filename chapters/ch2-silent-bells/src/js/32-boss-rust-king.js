@@ -175,6 +175,8 @@ const claque=(t,list)=>{const u=((t%4.8)+4.8)%4.8;for(const h of list){const d=u
 const MECA={tr:[[.5,-.05],[1.9,.015],[3.1,.05],[4.3,0]],bras:[[1.2,.035],[1.6,.07],[2.0,.105],[2.9,0]],br:[[1.2,-1.5],[1.6,-3],[2.0,-4.5],[2.9,1.5],[3.5,0]],ancre:[[2.9,.025],[3.8,0]],coeur:[.5,1.9,2.9,3.1,4.3]};
 const JOINTS=[[.5,-34,-209],[1.2,-80,-224],[1.6,-80,-224],[2,-80,-224],[2.9,-116,-194],[3.1,-34,-209],[4.3,-34,-209]];
 let rw=0,rm=0,rl=null;
+/* the feet rest on the deck: y of the far foot and of the near foot (the near one is lower on the screen), and the contact shadow under each (rx, ry, opacity; it fades as the foot lifts). Drawing only: the impact points do not depend on it */
+const FEET=[-1,11],FOOT_SH=[{x:-48,rx:58,ry:8,a:.7},{x:50,rx:70,ry:9,a:.75}];
 /* pieces of the far arm, drawn apart so that they can fall off the body (cinematic of the death, `OM` = the pieces left out) */
 const OM={};
 function farUp(c){
@@ -213,9 +215,9 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
-  jambe(c,-48+L[0].dx,-12-L[0].dy,.98,true);
+  jambe(c,-48+L[0].dx,FEET[0]-L[0].dy,.98,true);
   c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);let h=brasLointain(c,st);c.restore();{const rb=st.bras||0,co=Math.cos(rb),si=Math.sin(rb),dx=h[0]-FS[0],dy=h[1]-FS[1];h=[FS[0]+dx*co-dy*si,FS[1]+dx*si+dy*co]}   // the hand follows the notch of the arm (the chain starts in it)
-  jambe(c,50+L[1].dx,2-L[1].dy,1.12,false);
+  jambe(c,50+L[1].dx,FEET[1]-L[1].dy,1.12,false);
   c.save();c.translate(0,br);
     etage(c,0,-116,108,60,'#5c3426',3);
   etage(c,-2,-164,99,62,'#623727',8);
@@ -282,6 +284,7 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   CROWN.ok=!!(T.devant&&T.phi!=null&&!st.noAnchor);if(CROWN.ok){CROWN.x=T.h[0]+Math.cos(T.phi)*306*T.s;CROWN.y=T.h[1]+Math.sin(T.phi)*306*T.s+st.bb}   // the head of the anchor in his frame (maquette `couronne`)
   ctx.save();ctx.translate(0,GY);
   ombre(ctx,0,-175,150,185,22,'2,14,20',.38);ombre(ctx,-6,5,200,9,5,'1,5,9',.8);
+  {const L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];FOOT_SH.forEach((f,i)=>ombre(ctx,f.x+L[i].dx,FEET[i]+9,f.rx,f.ry,3,'1,4,8',f.a*(1-clamp(L[i].dy/18,0,1))))}   // contact shadows under the feet
   layer(B1,x=>corps(x,st));blit(B1,ga);
   /* the light of the heart (fixed turquoise: a copy of the Watcher's Lumen, it does not pulse) and of the lamp, the sea water that drips off the rims */
   glow(ctx,-12,-192+st.bb,150,'70,215,255',.34);glow(ctx,-12,-192+st.bb,46,'170,245,255',.42);glow(ctx,-30,-252+st.bb,52,'255,196,120',.35);

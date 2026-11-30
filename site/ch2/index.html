@@ -1937,16 +1937,17 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
   const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');c.save();c.translate(2.5,0);c.fillStyle='rgba(150,225,205,.55)';c.fill(b);c.restore();c.fillStyle=lg(c,-26,0,26,0,[[0,'#2a1611'],[.45,'#6a3a24'],[1,'#33201a']]);c.fill(b);
   brush(c,b,[-28,0,56,46],26,'rgba(79,170,150,.38)',90+i,1.6,12,3);c.fillStyle='#1a0e0a';c.fillRect(-30,43,60,6);c.beginPath();c.arc(0,53,4.5,0,TAU);c.fill();c.restore()},{k:SC}))}
 return{layerA,layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
-const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4};
+const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
 let cloT=null,cloSh=0,cloS=null;
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
   if(!cloS)cloS=CALE.CLOCHES.map(()=>({a:0,v:0}));
   const sh=S.shake||0,d=sh-cloSh;cloSh=sh;const kick=d>K.min?Math.min(1,d/K.full):0;
   CALE.CLOCHES.forEach(([x,l,s],i)=>{const q=cloS[i],w=2*Math.PI/K.per[i];
     if(kick)q.v+=K.dir[i]*kick*K.kick*w;
+    q.v=clamp(q.v,-K.max*K.vmax*w,K.max*K.vmax*w);
     for(let n=0;n<4&&dt;n++){const h=dt/4;q.v+=(-w*w*q.a-(2/K.decay)*q.v)*h;q.a+=q.v*h}
-    q.a=clamp(q.a,-K.max,K.max);
-    const c=CALE.clocheSprite(x,l,s,i),a=q.a+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
+    q.a=clamp(q.a,-K.max*2,K.max*2);
+    const c=CALE.clocheSprite(x,l,s,i),a=K.max*Math.tanh(q.a/K.max)+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
 function bg1(){
@@ -2299,6 +2300,7 @@ const claque=(t,list)=>{const u=((t%4.8)+4.8)%4.8;for(const h of list){const d=u
 const MECA={tr:[[.5,-.05],[1.9,.015],[3.1,.05],[4.3,0]],bras:[[1.2,.035],[1.6,.07],[2.0,.105],[2.9,0]],br:[[1.2,-1.5],[1.6,-3],[2.0,-4.5],[2.9,1.5],[3.5,0]],ancre:[[2.9,.025],[3.8,0]],coeur:[.5,1.9,2.9,3.1,4.3]};
 const JOINTS=[[.5,-34,-209],[1.2,-80,-224],[1.6,-80,-224],[2,-80,-224],[2.9,-116,-194],[3.1,-34,-209],[4.3,-34,-209]];
 let rw=0,rm=0,rl=null;
+const FEET=[-1,11],FOOT_SH=[{x:-48,rx:58,ry:8,a:.7},{x:50,rx:70,ry:9,a:.75}];
 const OM={};
 function farUp(c){
     pc(c,'M-44 -266Q-74 -278 -102 -264L-108 -240L-86 -228Q-64 -234 -46 -230Z','#2e1d1f',[['M-44 -266Q-74 -278 -102 -264L-101 -258Q-74 -269 -46 -258Z',RLIT2]],10);
@@ -2335,9 +2337,9 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
-  jambe(c,-48+L[0].dx,-12-L[0].dy,.98,true);
+  jambe(c,-48+L[0].dx,FEET[0]-L[0].dy,.98,true);
   c.save();c.translate(0,br);c.translate(FS[0],FS[1]);c.rotate(st.bras||0);c.translate(-FS[0],-FS[1]);let h=brasLointain(c,st);c.restore();{const rb=st.bras||0,co=Math.cos(rb),si=Math.sin(rb),dx=h[0]-FS[0],dy=h[1]-FS[1];h=[FS[0]+dx*co-dy*si,FS[1]+dx*si+dy*co]}   // the hand follows the notch of the arm (the chain starts in it)
-  jambe(c,50+L[1].dx,2-L[1].dy,1.12,false);
+  jambe(c,50+L[1].dx,FEET[1]-L[1].dy,1.12,false);
   c.save();c.translate(0,br);
     etage(c,0,-116,108,60,'#5c3426',3);
   etage(c,-2,-164,99,62,'#623727',8);
@@ -2396,6 +2398,7 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   CROWN.ok=!!(T.devant&&T.phi!=null&&!st.noAnchor);if(CROWN.ok){CROWN.x=T.h[0]+Math.cos(T.phi)*306*T.s;CROWN.y=T.h[1]+Math.sin(T.phi)*306*T.s+st.bb}   // the head of the anchor in his frame (maquette `couronne`)
   ctx.save();ctx.translate(0,GY);
   ombre(ctx,0,-175,150,185,22,'2,14,20',.38);ombre(ctx,-6,5,200,9,5,'1,5,9',.8);
+  {const L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];FOOT_SH.forEach((f,i)=>ombre(ctx,f.x+L[i].dx,FEET[i]+9,f.rx,f.ry,3,'1,4,8',f.a*(1-clamp(L[i].dy/18,0,1))))}   // contact shadows under the feet
   layer(B1,x=>corps(x,st));blit(B1,ga);
   glow(ctx,-12,-192+st.bb,150,'70,215,255',.34);glow(ctx,-12,-192+st.bb,46,'170,245,255',.42);glow(ctx,-30,-252+st.bb,52,'255,196,120',.35);
   if(st.coeur>0)glow(ctx,-12,-192+st.bb,40+120*st.coeur,'150,240,255',st.coeur*.7);
@@ -3224,7 +3227,7 @@ function moonOnKing(sink,a){ctx.save();ctx.translate(700,GY);ctx.rotate(.08*sink
   for(const [hw,y,h] of[[104,-98,54],[88,-140,50],[72,-180,48]]){ctx.beginPath();ctx.moveTo(hw*.62,y-h*.98);ctx.quadraticCurveTo(hw*.7,y-h*.45,hw*.98,y-2);ctx.stroke()}
   ctx.beginPath();ctx.arc(-6,-224-40,30,-1.2,-.2);ctx.stroke();
   glow(0,-166,120,'rgba(79,224,204,.9)',.55*a);ctx.restore()}
-function kingEndStill(){bg1();hullSky(1);hullDebris(9);CA.planted({x:878,y:GY-150,a:1.95,f:1});S.noAnchor=true;S.omit=CA.omitAt(99);moonCone(1);kingKneel(45);moonOnKing(45,1);CA.fallen(99,45,1);S.omit=null;S.noAnchor=false;
+function kingEndStill(){bg1();CA.planted({x:878,y:GY-150,a:1.95,f:1});S.noAnchor=true;S.omit=CA.omitAt(99);kingKneel(45);CA.fallen(99,45,0);S.omit=null;S.noAnchor=false;
   ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'idle',{},0)}
 
 const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4}};
@@ -3232,7 +3235,7 @@ const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,snap:.45,dim:3.8,di
 const CINE_V={born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
   lit:{step:.07,d:.3,dimT:2.6,dimD:1,dim:.82,keep:.18},birth:{t:2.4,d:.7,from:.55},rings:{t:3.05,d:1.15},
   lag:{on:3.35,onD:.3,off:4.15,offD:.35,ripple:4.1,rippleD:.7},
-  die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4}};
+  die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4},ko:{blend:.45}};   // ko.blend: the Voice's pose at the final blow melts into the cinematic's over this time
 const VPOSE_IN={bg:[[2.4,-1.0],[2.7,-1.1],[3.05,.55],[3.35,.32],[3.9,.3],[4.6,0]],bd:[[2.4,.5],[2.75,.6],[3.1,-.75],[3.5,-.5],[3.9,-.5],[4.6,0]],
   serre:[[2.6,-1],[3.05,1.3],[3.9,.9],[4.6,0]],tete:[[2.4,-.55],[2.85,-.6],[3.12,.3],[3.4,.18],[3.9,.2],[4.5,0]],
   buste:[[2.4,-.2],[2.8,-.23],[3.15,.1],[3.5,.03],[4.5,0]],vent:[[2.4,.7],[3,.4],[3.15,1],[3.9,.8],[4.7,0]],
@@ -3241,7 +3244,7 @@ const VPOSE_OUT={bg:[[.3,0],[.9,.45],[1.4,.6],[1.72,-.35],[2.15,1.0],[3.05,1.1],
   serre:[[.4,0],[1.4,1],[1.72,1.4],[2.2,-.6],[3.05,-.9],[3.25,1.6]],tete:[[.4,0],[1,-.2],[1.72,-.3],[1.95,.42],[3.05,.5],[3.2,.75]],
   buste:[[.4,0],[1.3,.09],[1.72,-.2],[1.95,.16],[3.05,.2],[3.2,.3]],x:[[.5,0],[1.3,18],[1.72,-40],[1.95,22],[3.1,28]],y:[[.5,0],[1.3,-6],[1.72,14],[2.4,6],[3.1,-4],[4.4,60]],
   vent:[[.4,0],[1.4,.5],[1.75,.8],[2.4,1.4],[3.1,2],[4.4,1]],choc:[[1.72,0],[1.9,1]]};
-const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8,collapse:1.4,collapseD:2.2,open:2.4,openD:1.4,moon:3.6};
+const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8};
 const CINE_A={len:2.7,fade:.5,fall:{t:.5,d:1.15,h:392},cam:{t:1,d:1.7,z:1.75,vx:270,vy:154},suit:{t:.7,d:1.1},land:{t:1.65,d:.8},leaf:{open:[0,.55],shut:[1.3,.45]},
   sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:4.5,fi:.35,hold:1.0,fo:.35,grow:.9},
   fallen:{harp:[3.0,.55,-250,20,1.0,.95],ep0:[3.5,.55,-146,34,-1.62,.9],ep1:[4.0,.55,186,36,1.68,.9],armLow:[4.4,.5,-60,52,1.2,1],armUp:[4.55,.5,-4,24,.7,1],fist:[4.9,.5,78,50,-1.35,.9]}};
@@ -3328,7 +3331,8 @@ function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c
   gl(ctx,L.x0+L.w/2,GY+48,150,'30,150,135',.85*L.k);gl(ctx,L.lx,GY+166/1.85,70,'79,224,204',1*L.k);ctx.restore();return true}
 function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)return;const q=sg(t,L.ripple,L.rippleD);
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}
-return{pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
+function mix(a,b,k){const o=Object.assign({},b);for(const n of['bg','bd','serre','tete','buste','vent','choc','x','y'])o[n]=lerp(a[n]||0,b[n]||0,k);o.mains=k<.5?!!a.mains:b.mains;return o}
+return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
 const CA=(()=>{
 const TAU=Math.PI*2,sm=k=>k*k*(3-2*k),sg=(t,a,d)=>clamp((t-a)/d,0,1),rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const DX=-32;   // the maquette's hall is 32 px to the right of the game's (its Watcher stands at 262, the game's at HX)
@@ -3569,8 +3573,10 @@ function cineBoss(){
     const ov=clamp((t-1.75)/1.35,0,1),boom=t>=3.1;
     S.heroPose=t<.3?null:t<1.4?{staffA:lerp(-1.42,-1.62,eio(clamp((t-.3)/.3,0,1))),lean:-.08*eio(ch)}:t<3.4?{staffA:lerp(-1.62,-.55,eout(thr)),lean:.12*thr+(t>1.75?Math.sin(t*40)*.01*ov:0)}:null;
     const tr=t>1.75&&!boom?ov*ov*5:0,jx=(Math.random()-.5)*tr,jy=(Math.random()-.5)*tr;
+    const KF=S.koFrom,bl=KF?CV.sm(CV.sg(t,0,CINE_V.ko.blend)):1,koC=KF?KF.ko*(1-bl):0;   // from the final blow: same pose, same height, then the cinematic's keys
     const PV=CV.pose('out',Math.min(t,3.1)),fpt=CV.facePos(PV,vp),fx=fpt.x+jx,fy=fpt.y+jy;   // maquette A13: the face follows the pose
-    if(!boom){S.vPose=CV.pose('out',t);ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,0);ctx.restore();S.vPose=null}
+    if(!boom){if(S.trace)for(const i of[1,2])drawTrace(i);   // the pale traces of the rage echoes stay in the hall, as in the fight
+      S.vPose=KF&&bl<1?CV.mix(KF.P,CV.pose('out',t),bl):CV.pose('out',t);ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,koC);ctx.restore();S.vPose=null}
     const ox=(S.orbX||HX+40)+S.heroDX,oy=(S.orbY||GY-170)+S.heroDY;
     if(t>.3&&t<1.45){const r=4+18*eio(ch);
       for(let i=0;i<10;i++){const a=rt*6+i*.63,d=(1-((t*1.6+i*.1)%1))*70;ell(ox+Math.cos(a)*d,oy+Math.sin(a)*d,1.6,1.6,`rgba(190,240,255,${.8*ch})`)}
@@ -3633,21 +3639,16 @@ function cineBoss(){
     const dim=.55*(1-clamp(t/3,0,1));fadeAll(dim,'12,9,6');
     return}
   if(ph===1&&k==='out'){
-    const C=CINE_P2,col=clamp((t-C.collapse)/C.collapseD,0,1),open=eio(clamp((t-C.open)/C.openD,0,1)),moon=clamp((t-C.moon)/.8,0,1);
-    if(t>C.collapse&&t<C.open+C.openD)S.shake=Math.max(S.shake,3+4*Math.sin(Math.PI*col));
-    if(open>0)hullSky(open);
-    hullDebris(t-C.collapse);
+    const C=CINE_P2;
     S.noAnchor=t>.6;
     if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
     const sink=eio(clamp((t-1)/.8,0,1))*45;
     if(t<1)S.shake=Math.max(S.shake,3);
-    if(moon>0)moonCone(moon);
     S.omit=CA.omitAt(t);   // maquette A15: the harpoon, the shoulder bells, the left arm and the fist fall off and stay on the floor
     kingKneel(sink);
-    if(moon>0)moonOnKing(sink,moon);
-    CA.fallen(t,sink,moon);
+    CA.fallen(t,sink,0);
     if(t>1.4&&t<3){const a=1-(t-1.4)/1.6;ctx.strokeStyle=`rgba(240,226,184,${a*.8})`;ctx.lineWidth=3;for(let i=0;i<4;i++){const r=30+((t-1.4)*90+i*35)%140;ctx.beginPath();ctx.arc(694,GY-226+sink,r,Math.PI*.1,Math.PI*.9,true);ctx.stroke()}S.shake=Math.max(S.shake,2)}
-    S.heroDY=0;S.heroPose=col>0&&col<1?{staffA:-1.9,lean:-.1}:null;
+    S.heroDY=0;S.heroPose=null;
     return}
   if(ph===3&&k==='in'){
     cineGuard(t);
@@ -4512,7 +4513,7 @@ const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:
 const rustClear=()=>S.rust&&S.rust.clr!=null?eio(clamp((gt-S.rust.clr)/.35,0,1)):0;
 function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   if(gt>=R.st&&!R.sf){R.sf=1;S.shake=Math.max(S.shake,14);MUSIC.fx('rumble');MUSIC.fx('chainSlip')}   // the hull is struck
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
   const cl=rustClear(),
         near=(x,y)=>1-cl*(1-halo(Math.hypot(x-HX,y-(GY-90))/RUST_HALO));   // the cleared halo round the Watcher (soft edge)
   ctx.save();
@@ -4523,7 +4524,7 @@ function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   for(let i=0;i<40;i++){const x=(i*97+gt*20)%W,y=(i*53+gt*40)%Math.max(front,1);ctx.fillStyle=`rgba(200,110,60,${.5*a*near(x,y)})`;ctx.fillRect(x,y,1.6,1.6)}
   ctx.restore()}
 function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
   const g=ctx.createRadialGradient(x,y,0,x,y,RR);
   for(let i=0;i<=24;i++){const d=i/24*RR,u=clamp((d-30)/300,0,1),k=u<.45?u/.45:(u-.45)/.55,al=u<.45?lerp(.34,.84,k):lerp(.84,.95,k),r=u<.45?104:lerp(104,72,k),gg=u<.45?lerp(42,40,k):lerp(40,28,k),bb=u<.45?lerp(22,20,k):lerp(20,16,k);
     g.addColorStop(i/24,`rgba(${r|0},${gg|0},${bb|0},${al*a*near(d)})`)}
@@ -4531,6 +4532,9 @@ function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   let g_=73;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;
   for(let i=0;i<34;i++){const px=((r()*1200+gt*(14+r()*30))%1200)-120,py=40+r()*420,rr=50+r()*90,q=near(Math.hypot(px-x,py-y));if(q<.02)continue;glowC(px,py,rr,i%3?'120,52,28':'176,96,58',(.38+r()*.2)*a*q)}   // swirls of the maquette
   ctx.restore()}
+const FINISH_CLOUD={levels:[.7,.45,.25,.1],ease:.25};
+function rustDens(){const R=S.rust;if(!R)return 1;const kc=S.cnt&&S.cnt.k===1&&S.cnt.spell==='finish'?S.cnt:null;if(kc&&R.fin==null)R.fin=kc.t;if(R.fin==null)return 1;
+  const F=SP.finish,L=FINISH_CLOUD.levels;let d=1;for(let i=0;i<F.strikes;i++)d=lerp(d,L[Math.min(i,L.length-1)],eio(clamp((gt-(R.fin+F.first+i*F.step))/FINISH_CLOUD.ease,0,1)));return d}
 const RUST_HAZE=.5,RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
 const halo=u=>{u=clamp((u-.25)/.75,0,1);return u*u*(3-2*u)};   // 0 in the core, 1 outside, smooth   // opacity of the veil over everything once the cloud is full (provisional)
 function P3(stage,f,b,final,rage){
@@ -4732,8 +4736,9 @@ function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide()}
 const cineKey=(id,k)=>LB.key('cine-'+id+k),cineSeen=(id,k)=>LB.store.get(cineKey(id,k),'0')==='1';
 function playCine(id,k,cb){
-  MUSIC.stop();S.phase=id;resetCine(S);S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
-  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;S.shake=0;
+  const fk=S.mode==='ko'&&id===2&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
+  MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
+  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
   hideCard();hud();if(LB.audio.music)MUSIC.bed(id);$('skip').hidden=!cineSeen(id,k);
 }
 function endCine(){if(S.mode!=='cine')return;if(S.cine)LB.store.set(cineKey(S.phase,S.cine.k),'1');const cb=S.cineCb;S.cineCb=null;resetCine(S);MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}
@@ -4763,7 +4768,8 @@ function phaseCleared(){
   if(id===3&&S.form===1){playCine(3,'p2',()=>{S.form=2;S.bossHp=S.bossMax;resetPhaseState();hud();beginPlay()});return}
   LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1),Math.min(3,gpOf(id)+1))));
   if(id===3){playCine(3,'out',()=>clearedCard(3));return}
-  playCine(id,'out',()=>clearedCard(id));
+  const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (CINE_V.ko)
+  playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),

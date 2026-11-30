@@ -10,8 +10,9 @@ function hideCard(){LB.card.hide()}
 /* phase cinematics (in, out, p2): compulsory the first time (no Skip), skippable once seen; flag lb-ch2-cine-<phase><kind>, written when it ends */
 const cineKey=(id,k)=>LB.key('cine-'+id+k),cineSeen=(id,k)=>LB.store.get(cineKey(id,k),'0')==='1';
 function playCine(id,k,cb){
-  MUSIC.stop();S.phase=id;resetCine(S);S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
-  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;S.shake=0;
+  const fk=S.mode==='ko'&&id===2&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
+  MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
+  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
   hideCard();hud();if(LB.audio.music)MUSIC.bed(id);$('skip').hidden=!cineSeen(id,k);
 }
 function endCine(){if(S.mode!=='cine')return;if(S.cine)LB.store.set(cineKey(S.phase,S.cine.k),'1');const cb=S.cineCb;S.cineCb=null;resetCine(S);MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}
@@ -48,7 +49,8 @@ function phaseCleared(){
   if(id===3&&S.form===1){playCine(3,'p2',()=>{S.form=2;S.bossHp=S.bossMax;resetPhaseState();hud();beginPlay()});return}
   LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1),Math.min(3,gpOf(id)+1))));
   if(id===3){playCine(3,'out',()=>clearedCard(3));return}
-  playCine(id,'out',()=>clearedCard(id));
+  const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (CINE_V.ko)
+  playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),

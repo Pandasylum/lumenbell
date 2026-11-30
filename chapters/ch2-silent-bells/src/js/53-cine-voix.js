@@ -80,4 +80,6 @@ function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c
 /* rings on the water where the keeper's reflection leaves (entry) */
 function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)return;const q=sg(t,L.ripple,L.rippleD);
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}
-return{pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
+/* mix of two poses (numbers blended, flags of the target) */
+function mix(a,b,k){const o=Object.assign({},b);for(const n of['bg','bd','serre','tete','buste','vent','choc','x','y'])o[n]=lerp(a[n]||0,b[n]||0,k);o.mains=k<.5?!!a.mains:b.mains;return o}
+return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();

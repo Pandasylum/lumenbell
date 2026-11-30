@@ -866,7 +866,7 @@ const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:
 const rustClear=()=>S.rust&&S.rust.clr!=null?eio(clamp((gt-S.rust.clr)/.35,0,1)):0;
 function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   if(gt>=R.st&&!R.sf){R.sf=1;S.shake=Math.max(S.shake,14);MUSIC.fx('rumble');MUSIC.fx('chainSlip')}   // the hull is struck
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
   // counter of rage 1: the staff raised, the cloud thins out round the Watcher only (and comes back)
   const cl=rustClear(),
         near=(x,y)=>1-cl*(1-halo(Math.hypot(x-HX,y-(GY-90))/RUST_HALO));   // the cleared halo round the Watcher (soft edge)
@@ -882,7 +882,7 @@ function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
 function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   /* the look of the maquette's veil (`nuage`: brown, almost opaque, in swirls) with the game's own behaviour: it grows over the same time (a), covers the Elder, and the halo of light
      round the Watcher after the rage-1 counter (cl, `near`) is the game's, and stays */
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),cl=rustClear(),x=HX+64.7,y=GY-166,RR=700,near=d=>1-cl*(1-halo(d/RUST_HALO));
   const g=ctx.createRadialGradient(x,y,0,x,y,RR);
   for(let i=0;i<=24;i++){const d=i/24*RR,u=clamp((d-30)/300,0,1),k=u<.45?u/.45:(u-.45)/.55,al=u<.45?lerp(.34,.84,k):lerp(.84,.95,k),r=u<.45?104:lerp(104,72,k),gg=u<.45?lerp(42,40,k):lerp(40,28,k),bb=u<.45?lerp(22,20,k):lerp(20,16,k);
     g.addColorStop(i/24,`rgba(${r|0},${gg|0},${bb|0},${al*a*near(d)})`)}
@@ -890,6 +890,10 @@ function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   let g_=73;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;
   for(let i=0;i<34;i++){const px=((r()*1200+gt*(14+r()*30))%1200)-120,py=40+r()*420,rr=50+r()*90,q=near(Math.hypot(px-x,py-y));if(q<.02)continue;glowC(px,py,rr,i%3?'120,52,28':'176,96,58',(.38+r()*.2)*a*q)}   // swirls of the maquette
   ctx.restore()}
+/* the cloud thins out at each resonance of the Finish (counter of the final blow): density left after each strike, and the time of each step; it stays at the last level until the end (S.rust.fin = start of the counter) */
+const FINISH_CLOUD={levels:[.7,.45,.25,.1],ease:.25};
+function rustDens(){const R=S.rust;if(!R)return 1;const kc=S.cnt&&S.cnt.k===1&&S.cnt.spell==='finish'?S.cnt:null;if(kc&&R.fin==null)R.fin=kc.t;if(R.fin==null)return 1;
+  const F=SP.finish,L=FINISH_CLOUD.levels;let d=1;for(let i=0;i<F.strikes;i++)d=lerp(d,L[Math.min(i,L.length-1)],eio(clamp((gt-(R.fin+F.first+i*F.step))/FINISH_CLOUD.ease,0,1)));return d}
 const RUST_HAZE=.5,RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
 const halo=u=>{u=clamp((u-.25)/.75,0,1);return u*u*(3-2*u)};   // 0 in the core, 1 outside, smooth   // opacity of the veil over everything once the cloud is full (provisional)
 /* ---- Phase III · Form I: the tower's tentacles and torn pieces ---- */

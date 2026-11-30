@@ -86,16 +86,17 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
 return{layerA,layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
 /* heavy slow pendulums: each bell is a damped spring (own period) that a screen shake kicks the moment it starts, so the swing
    begins with the impact, in step with it, then dies down by itself (decay, s). Looks only: nothing in the game reads it. */
-const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4};
+const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
 let cloT=null,cloSh=0,cloS=null;
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
   if(!cloS)cloS=CALE.CLOCHES.map(()=>({a:0,v:0}));
   const sh=S.shake||0,d=sh-cloSh;cloSh=sh;const kick=d>K.min?Math.min(1,d/K.full):0;
   CALE.CLOCHES.forEach(([x,l,s],i)=>{const q=cloS[i],w=2*Math.PI/K.per[i];
     if(kick)q.v+=K.dir[i]*kick*K.kick*w;
+    q.v=clamp(q.v,-K.max*K.vmax*w,K.max*K.vmax*w);
     for(let n=0;n<4&&dt;n++){const h=dt/4;q.v+=(-w*w*q.a-(2/K.decay)*q.v)*h;q.a+=q.v*h}
-    q.a=clamp(q.a,-K.max,K.max);
-    const c=CALE.clocheSprite(x,l,s,i),a=q.a+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
+    q.a=clamp(q.a,-K.max*2,K.max*2);
+    const c=CALE.clocheSprite(x,l,s,i),a=K.max*Math.tanh(q.a/K.max)+K.base*Math.sin(2*Math.PI*t/K.per[i]+K.ph[i]);
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
 function bg1(){
