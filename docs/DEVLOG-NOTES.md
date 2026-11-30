@@ -540,3 +540,6 @@
 - Chapitre II, Voix Creuse : la première rage est désormais le Cri. Elle se recroqueville, inspire, son visage s'allume, puis elle se déplie et hurle : une onde file jusqu'au Veilleur. Les reflets crient ensuite l'un après l'autre, puis elle, plus grande, et les arches se fendent. Quatre esquives.
 - En Difficile, l'écho permanent répond aussi après le Cri.
 - Le Cri démarre aussitôt après le rugissement et se termine par le cercle des échos qui convergent ; son contre renvoie le cri en anneaux d'or vers le visage de la Voix.
+- Chapitre II : un contre rend toujours 1 PV à l'Ancien de Rouille. En Difficile, la 2e rage de la Voix laisse au Veilleur le temps de récupérer entre deux impacts, même après un appui tardif.
+- Chapitre II, décors : par la brèche de la cale, la lune et le Phare de pierre ; dans la salle des miroirs, par l'ogive et les arches, une mer de nuit, de la brume et des mâts d'épaves penchés.
+- Contre des volées de la Voix : chaque éclat esquivé reste suspendu et devient doré ; après une série sans faute, tous repartent ensemble vers elle et son visage se fêle comme un miroir.

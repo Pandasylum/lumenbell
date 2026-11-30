@@ -1708,7 +1708,7 @@ function success(th,perfect){
   const ph=S.phase;
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
   if(ph===1){burst(HX+55,GY-80,perfect?26:14,perfect?'#f2fffb':'#8fe8d8',perfect?7:5,.5);play('block',perfect);MUSIC.fx('clank')}
-  else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect)}
+  else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
   else{   // phase III, a tap: an arc of light turned towards the threat, sparks where it hits (drawHero); the dry snap; the onomatopoeia is unchanged
     const G=GUARD_FX.arc,c={x:HX+16,y:GY-80},s=threatSrc(th),a=Math.atan2(s.y-c.y,s.x-c.x);
     S.arc={t0:gt,a};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}
@@ -1768,7 +1768,7 @@ function update(dt){
     if(S.mode==='play'&&S.pat&&S.pat.ths.every(t=>t.done))closePat();
     if(S.cnt&&!S.cnt.hit&&gt>=S.cnt.t+S.cnt.hitAt){S.cnt.hit=true;damageBoss(S.cnt.dmg)}
     counterVariantFx();
-    if(S.cnt&&gt>=S.cnt.t+S.cnt.dur){S.cnt=null;S.bossHurtT=gt}
+    if(S.cnt&&gt>=S.cnt.t+S.cnt.dur){S.cnt=null;S.bossHurtT=gt;S.frz=null}
   }
   if(S.mode==='ko'&&gt>S.koT+2.6&&!S.koShown){S.koShown=true;phaseCleared()}
   if(S.mode==='dead'&&gt>S.deadT+1.1&&!S.deadShown){S.deadShown=true;deathCard()}
@@ -1806,11 +1806,11 @@ function closePat(){
   if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(1);return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
-    const allPerf=p.nReal>=2&&p.perf>=p.nReal,c=S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain
+    const c=S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain
    
-    S.cnt={t:gt,dmg:allPerf?2:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
+    S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
-  }else S.nextAt=gt+R_CNT.nextFail;
+  }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt}   // series failed: the golden pieces hanging in the air fade out
 }
 
 function curAct(kinds,tail){let best=null;for(const th of S.threats){if(!kinds.includes(th.k)||th.t0>gt)continue;const end=(th.k==='toll'?th.tw:th.ti)+tail;if(gt>end)continue;if(!best||th.t0>best.t0||(th.t0===best.t0&&Math.abs(gt-th.ti)<Math.abs(gt-best.ti)))best=th}return best}
@@ -1895,15 +1895,8 @@ function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*
  c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,TAU);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,Math.PI*1.05,Math.PI*1.75);c.stroke();c.restore();q=r}}
 const brume=(c,y,h,a,k)=>{const q=rnd(k);for(let i=0;i<8;i++){const x=q()*1100-60,w=90+q()*170;c.save();c.translate(x,y+q()*h*.4);c.scale(w,h*.6);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${a})`);g.addColorStop(1,'rgba(140,214,198,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}};
 const grain=(c,seed,n)=>{const q=rnd(seed);for(let i=0;i<n;i++){c.fillStyle=q()<.5?'rgba(220,255,240,.04)':'rgba(0,0,0,.075)';c.fillRect(q()*W,q()*H,1.2,1.2)}};
-function coque(c,fin){const G=MG,r=rnd(22);
- if(fin){DA3().ciel(c,0,0,0)}else{
- c.fillStyle=lg(c,0,0,0,G,[[0,'#04141c'],[.45,'#0d4750'],[.8,'#3d9a94'],[1,'#a6e3cc']]);c.fillRect(0,-12,W,H+12);
- gl(c,668,214,330,'190,255,228',.75);
- for(let i=0;i<7;i++){const x=500+i*58+r()*26;c.fillStyle=`rgba(200,255,232,${.05+r()*.08})`;c.beginPath();c.moveTo(x,0);c.lineTo(x+16+r()*20,0);c.lineTo(x-70+r()*30,G);c.lineTo(x-130,G);c.fill()}
- c.drawImage(DA3().phare(779,424,.7),0,0,W,H);   // le Phare de pierre (dessin unique, 41-beacon-da.js), à la place de l'ancienne silhouette plate
- c.strokeStyle='rgba(12,62,70,.6)';c.lineWidth=5;c.lineCap='round';[[566,424,548,200],[534,244,584,230],[886,424,912,240],[886,292,936,282]].forEach(a=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[2],a[3]);c.stroke()});
- ridge(c,372,20,8,'#1c6264');ridge(c,402,14,13,'#12464b');
- for(let i=0;i<150;i++){c.fillStyle=`rgba(210,255,236,${.1+r()*.4})`;c.beginPath();c.arc(420+r()*520,40+r()*350,.5+r()*1.3,0,TAU);c.fill()}}
+function coque(c,fin){const G=MG,r=rnd(22);   // fin : ne change plus rien au dessin (même ciel A19), gardé pour les deux calques 1a / 1e
+ DA3().ciel(c,0,0,0);   // la brèche montre le décor A19 (lune, Phare de pierre, récifs, épaves : fonction partagée 41-beacon-da.js), comme l'écran de fin de phase II et la phase III
  const trou='M526 106L520 62L584 84L628 52L668 78L724 50L770 74L842 54L866 84L912 74L898 118L934 134L884 154L920 192L896 262L934 300L902 372L930 424H500L486 372L452 384L476 316L428 290L470 236L440 188L492 170L470 112Z';const co=S('M-10 -22H970V434H-10Z'+trou);
  c.fillStyle=lg(c,0,0,0,G,[[0,'#070d12'],[.6,'#132028'],[1,'#22262a']]);c.fill(co,'evenodd');
  c.save();c.clip(co,'evenodd');for(let y=34;y<G;y+=27){let x=-r()*80;while(x<W){const w=230+r()*260;c.fillStyle=`rgba(${r()<.5?'96,74,70':'4,8,14'},${.12+r()*.22})`;c.beginPath();c.roundRect(x,y+r()*2,w-2,24,2);c.fill();c.fillStyle='rgba(140,200,190,.07)';c.fillRect(x+4,y+1,w-12,1.4);x+=w}}
@@ -1986,6 +1979,27 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
 const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>{const q=mulberry(k);
   return{y,h,a,b:[...Array(8)].map(()=>({px:q()*1100-60,w:90+q()*170,py:q()*h*.4,ph:q()*6}))}});
+const MIR_VUE={yh:300,n:12,crest:1.1,lambda:34,mist:.2,al:1,
+  mats:[[49,66,-.22,1],[90,40,.3,0],[218,54,.27,1],[154,30,-.12,0]],coques:[[190,26,.08],[68,18,-.05]]};   // x of the foot / hull: 0..256 across the width drawn
+function mirMer(x0,x1,yh,yb,sd,al,mats,coques){const q=mulberry(sd),V=MIR_VUE,w=x1-x0;
+  let g=ctx.createLinearGradient(0,yh,0,yb);g.addColorStop(0,`rgba(150,226,208,${.34*al})`);g.addColorStop(.12,`rgba(22,86,94,${.5*al})`);g.addColorStop(1,`rgba(3,22,28,${.66*al})`);
+  ctx.fillStyle=g;ctx.fillRect(x0,yh,w,yb-yh);
+  ctx.save();ctx.lineCap='round';
+  for(const[px,h,a,sail]of mats){ctx.save();ctx.translate(x0+px*w/256,yh+3);ctx.rotate(a);ctx.strokeStyle=`rgba(5,34,42,${.72*al})`;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h);ctx.stroke();ctx.lineWidth=1.6;
+    for(const k of[.55,.82]){ctx.beginPath();ctx.moveTo(-h*.2*(1.3-k),-h*k);ctx.lineTo(h*.2*(1.3-k),-h*k-2);ctx.stroke()}
+    ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(-h*.3,0);ctx.moveTo(0,-h);ctx.lineTo(h*.27,0);ctx.stroke();
+    if(sail){ctx.fillStyle=`rgba(6,38,46,${.7*al})`;ctx.beginPath();ctx.moveTo(1,-h*.8);ctx.lineTo(h*.17,-h*.77);ctx.lineTo(h*.1,-h*.66);ctx.lineTo(h*.15,-h*.57);ctx.lineTo(h*.05,-h*.6);ctx.lineTo(1,-h*.54);ctx.closePath();ctx.fill()}
+    ctx.restore()}
+  for(const[px,sw,a]of coques){ctx.save();ctx.translate(x0+px*w/256,yh+3);ctx.rotate(a);ctx.fillStyle=`rgba(5,34,42,${.74*al})`;ctx.beginPath();ctx.moveTo(-sw,-2);ctx.lineTo(-sw*.8,-12);ctx.lineTo(-sw*.5,-7);ctx.lineTo(sw*.4,-9);ctx.lineTo(sw,-16);ctx.lineTo(sw*.78,3);ctx.lineTo(-sw*.7,4);ctx.closePath();ctx.fill();ctx.restore()}
+  ctx.restore();
+  ctx.save();ctx.beginPath();ctx.rect(x0,yh,w,yb-yh);ctx.clip();
+  for(let i=0;i<V.n;i++){const u=(i+1)/V.n,y=yh+4+u*u*(yb-yh-8),amp=V.crest*(.5+u*2.6),lam=V.lambda*(.5+u*1.6),ph=q()*6.3,a=(.05+.13*u)*al;
+    ctx.beginPath();for(let x=x0;x<=x1+6;x+=6)x>x0?ctx.lineTo(x,y+Math.sin(x/lam+ph)*amp):ctx.moveTo(x,y+Math.sin(x/lam+ph)*amp);
+    ctx.strokeStyle=`rgba(2,16,22,${a*1.5})`;ctx.lineWidth=1+u*1.4;ctx.save();ctx.translate(0,2+u*2);ctx.stroke();ctx.restore();
+    ctx.strokeStyle=`rgba(176,240,224,${a})`;ctx.lineWidth=.7+u*.8;ctx.stroke()}
+  ctx.restore();
+  ctx.fillStyle=`rgba(190,242,228,${.3*al})`;ctx.fillRect(x0,yh,w,1);
+  for(let i=0;i<4;i++){const cx=x0+q()*w,rx=w*(.3+q()*.3),ry=9+q()*10;ctx.save();ctx.translate(cx,yh-2+q()*6);ctx.scale(rx,ry);const m=ctx.createRadialGradient(0,0,0,0,0,1);m.addColorStop(0,`rgba(150,222,206,${V.mist*al})`);m.addColorStop(1,'rgba(150,222,206,0)');ctx.fillStyle=m;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore()}}
 function mirFrame(){
   const G=424,OUV=new Path2D(`M548 ${G-22}L548 218C550 134 604 70 ${MIR_MX} 38C748 70 802 134 804 218L804 ${G-22}Z`),r=mulberry(22);
   ctx.save();ctx.translate(MIR_DX,MIR_DY);
@@ -1993,6 +2007,7 @@ function mirFrame(){
   {const g=ctx.createLinearGradient(0,30,0,G);g.addColorStop(0,'#1c5a62');g.addColorStop(.4,'#4ea79e');g.addColorStop(.62,'#a6e3cc');g.addColorStop(1,'#2a7470');ctx.fillStyle=g}
   ctx.fillRect(-200,-100,1400,800);
   glow(MIR_MX,206,200,'rgba(220,255,238,1)',.8);
+  mirMer(540,812,MIR_VUE.yh,G-22,5,MIR_VUE.al,MIR_VUE.mats,MIR_VUE.coques);   // the night sea, the mist and the masts seen through the opening
   for(let i=1;i<6;i++){const k=Math.pow(.76,i),w=250*k,top=226-188*k,base=226+176*k;ctx.strokeStyle=`rgba(8,48,56,${.55-i*.07})`;ctx.lineWidth=13*k;ctx.beginPath();ctx.moveTo(MIR_MX-w/2,base);ctx.lineTo(MIR_MX-w/2,226-60*k);ctx.quadraticCurveTo(MIR_MX-w/2,top+36*k,MIR_MX,top);ctx.quadraticCurveTo(MIR_MX+w/2,top+36*k,MIR_MX+w/2,226-60*k);ctx.lineTo(MIR_MX+w/2,base);ctx.stroke()}
   for(const[d,a]of[['M548 60L660 38L584 402L548 402Z',.12],['M742 60L804 140L718 402L690 402Z',.08]]){ctx.fillStyle=`rgba(235,255,248,${a})`;ctx.fill(new Path2D(d))}
   ctx.restore();
@@ -2004,6 +2019,7 @@ function mirFrame(){
   for(let i=0;i<220;i++){const x=r()*W,y=r()*G;ctx.strokeStyle='rgba(79,150,120,.09)';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r()*3,y+14+r()*34);ctx.stroke()}
   for(const[x,w,a]of[[40,112,.22],[212,112,.34],[384,98,.5],[862,92,.42]]){const p=new Path2D(`M${x} ${G}V218Q${x} 150 ${x+w/2} 112Q${x+w} 150 ${x+w} 218V${G}Z`);
     const g=ctx.createLinearGradient(0,112,0,G);g.addColorStop(0,'#06161c');g.addColorStop(1,`rgba(40,120,118,${a+.4})`);ctx.fillStyle=g;ctx.fill(p);
+    ctx.save();ctx.clip(p);mirMer(x,x+w,336,G,x,.55,[[100,34,-.2,1],[200,22,.25,0]],[]);ctx.restore();   // the same sea through the small arches, fainter and further
     ctx.strokeStyle='#03090d';ctx.lineWidth=13;ctx.stroke(p);ctx.strokeStyle=`rgba(160,235,215,${a})`;ctx.lineWidth=1.4;ctx.stroke(new Path2D(`M${x+7} ${G}V220Q${x+7} 158 ${x+w/2} 121Q${x+w-7} 158 ${x+w-7} 220V${G}`))}
   ctx.restore();
   ctx.strokeStyle='#07141a';ctx.lineWidth=26;ctx.stroke(OUV);ctx.strokeStyle='#1d3a40';ctx.lineWidth=18;ctx.setLineDash([30,3]);ctx.stroke(OUV);ctx.setLineDash([]);
@@ -2481,8 +2497,9 @@ function drawToll(){   // the glas (maquette `Glas funèbre`): rings leave the h
 }
 
 const VOICE_FX={ring:{t:.6,r0:62,fade:.12},flash:{t:.3,r:110},margin:.1,
-  finish:{silence:.4,n:8,r0:230,rIn:.62,form:.9,conv:.9,dis:.45,after:.5},direct:true};
+  finish:{silence:.4,n:8,r0:230,rIn:.62,form:.9,conv:.9,dis:.45,after:.5},direct:true,late:{slack:.12}};
 const voiceWin=()=>LB.hero.dur('dodge').act+VOICE_FX.margin;
+const lateGap=()=>{const c=LB.hero.dur('dodge');return c.act+c.rec+VOICE_FX.late.slack};
 const MIRROR_GLOW={base:.06,max:.65,end:.95};
 function mirrorLight(){if(S.phase!==2)return 0;const G=MIRROR_GLOW;
   if(S.cine&&S.cine.k==='out'){const t=gt-S.cine.t0;return t<CINE_P1.drop?lerp(G.max,G.end,clamp(t/CINE_P1.drop,0,1)):0}
@@ -3629,14 +3646,39 @@ function counterImpact(V,e){const g=clamp((e*CNT2.reach-1)/2,0,1);if(e*CNT2.reac
 const bz=(a,m,b,q)=>({x:(1-q)*(1-q)*a.x+2*(1-q)*q*m.x+q*q*b.x,y:(1-q)*(1-q)*a.y+2*(1-q)*q*m.y+q*q*b.y});
 const hitPt=()=>({x:HX+30,y:HY-6});
 function faceRing(V,v){if(v<1||v>=1.4)return;const q=(v-1)/.4;ctx.strokeStyle=`rgba(255,246,204,${1-q})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(V.x,V.y,20+60*q,0,Math.PI*2);ctx.stroke()}
+const FRZ={glide:.3,a0:-.25,da:.36,rx:72,ry:58,sway:3,size:15,n:9,len:62,fade:.72,fadeOff:.4};
+const frzSlot=i=>{const a=FRZ.a0-i*FRZ.da,c=hitPt();return{x:c.x+16+Math.cos(a)*FRZ.rx,y:c.y-28+Math.sin(a)*FRZ.ry+Math.sin(gt*2.2+i*1.7)*FRZ.sway}};
+function frzAdd(th){if(!(th.k==='orb'||th.k==='back')||!th.pat||th.pat.spell!=='volley')return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length})}
+function frzPiece(x,y,s,ang,al,gold){
+  glowC(x,y,s*2.6,'255,214,120',.75*al*gold);if(gold<1)glowC(x,y,s*2.2,'190,150,255',.55*al*(1-gold));
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha*=al;ctx.fillStyle=gold>.5?'#ffe9a6':'#d8caff';ctx.beginPath();ctx.moveTo(0,-s*1.5);ctx.lineTo(s*.6,-s*.15);ctx.lineTo(s*.2,s*1.2);ctx.lineTo(-s*.7,s*.2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,244,.9)';ctx.beginPath();ctx.moveTo(0,-s*1.1);ctx.lineTo(s*.25,-s*.1);ctx.lineTo(-s*.2,s*.1);ctx.closePath();ctx.fill();ctx.restore()}
+function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
+  if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='volley'&&(gt-S.cnt.t)/S.cnt.dur>=CNT2.from)return;
+  const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
+  const c=hitPt();
+  for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1),e=eout(u),sl=frzSlot(q.i);
+    frzPiece(lerp(c.x,sl.x,e),lerp(c.y,sl.y,e),FRZ.size,Math.atan2(c.y-sl.y,c.x-sl.x)+Math.PI/2+Math.sin(gt*1.6+q.i)*.15,off,u)}}
+function voiceCrack(V,g,al){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(let i=0;i<FRZ.n;i++){const a=i/FRZ.n*Math.PI*2+criH(i,7)*.5,L=FRZ.len*(.55+criH(i,8)*.6)*eout(g),m=[V.x,V.y],P=[m];
+    for(let k=1;k<=3;k++){const r=L*k/3,w=(criH(i,10+k)-.5)*.5;P.push([V.x+Math.cos(a+w)*r,V.y+Math.sin(a+w)*r*1.25])}
+    criLn(P,`rgba(255,214,120,${.5*al})`,4);criLn(P,`rgba(255,255,244,${.95*al})`,1.6);
+    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,255,244,${.8*al})`,1.1)}}
+  ctx.restore()}
 function counterVolley(k){
-  if(!(k>CNT2.from&&k<CNT2.to))return;
-  const e=(k-CNT2.from)/(CNT2.to-CNT2.from),p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)};
-  glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
-  [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v=e*CNT2.reach-r;
-    if(v>0&&v<1){const q=bz(A,{x:m0.x,y:m0.y+dy*.8},V,v);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
-    else faceRing(V,v)});
-  counterImpact(V,e)}
+  const p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),L=S.frz||[],e=(k-CNT2.from)/(CNT2.to-CNT2.from);
+  if(k>CNT2.from&&k<CNT2.to){
+    const m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)},v=e*CNT2.reach;
+    if(L.length){   // all at once, each from its own place, each by its own curve
+      L.forEach(q=>{const sl=frzSlot(q.i);if(v>0&&v<1){const o=bz(sl,{x:lerp(sl.x,V.x,.5),y:m0.y+[-70,40,-130,-20,60,-100,10,-50][q.i%8]*.8},V,v);frzPiece(o.x,o.y,FRZ.size,Math.atan2(V.y-o.y,V.x-o.x)+Math.PI/2,1,1)}});
+      if(v>=1)faceRing(V,v)}
+    else{   // no piece kept (never expected after a clean series): the three orbs of before
+      glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
+      [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v2=e*CNT2.reach-r;
+        if(v2>0&&v2<1){const q=bz(A,{x:m0.x,y:m0.y+dy*.8},V,v2);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
+        else faceRing(V,v2)})}
+    counterImpact(V,e)}
+  if(L.length)voiceCrack(V,clamp((e*CNT2.reach-1)/.45,0,1),1-clamp((k-FRZ.fade)/(1-FRZ.fade),0,1))}
 function counterRain(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
   const e=(k-CNT2.from)/(CNT2.to-CNT2.from),p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)};
@@ -4614,6 +4656,7 @@ function spawn(){
   const d=S.d,id=S.phase,f2=id===3&&S.form===2,gen=f2?P3b:[P1,P2,P3][id-1];
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
   if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);return}
+  S.frz=null;S.frzOff=null;   // the pieces of the last volley are gone
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
@@ -4626,7 +4669,7 @@ function spawn(){
 function scatterWay(){const M=SP.mirror,A=M.area,nW=M.turns[0]+Math.floor(Math.random()*(M.turns[1]-M.turns[0]+1)),w=[];
     while(w.length<nW){let q;for(let i=0;i<8;i++){q={x:A.x0+Math.random()*(A.x1-A.x0),y:A.y0+Math.random()*(A.y1-A.y0)};const p=w[w.length-1];if(!p||Math.hypot(q.x-p.x,q.y-p.y)>200)break}w.push(q)}return w}
 function P2(stage,f,b,final,rage){
-  const T=[],K=vdk(),gap=VX.gap[K],casts=[],O=SP.orb;let t=b;
+  const T=[],K=vdk(),gap=rage===2&&K==='hard'?Math.max(VX.gap[K],lateGap()):VX.gap[K],casts=[],O=SP.orb;let t=b;   // Hard, rage 2 (the Echoes): the floor between impacts covers the whole recovery after a late press
   const cast=(kind,fn)=>(...a)=>{const n=T.length;fn(...a);casts.push({kind,ths:T.slice(n)})};
   const orb=(real,src,vsi,ty,step)=>{const tl=t+O.charge*f;T.push({k:'orb',t0:t,tl,ti:tl+O.type[ty||'normal'].fly*f,real,src:src||0,vsi,ty});t+=(step==null?.44:step)*f};
   const orbTy=()=>{const w=O.w;let r=Math.random()*(w.slow+w.normal+w.fast);return(r-=w.slow)<0?'slow':(r-=w.normal)<0?'normal':'fast'};
@@ -4776,7 +4819,7 @@ function mirrorTells(){
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
     ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function drawOrbs(){
-  mirrorTells();
+  mirrorTells();frzDraw();
   for(const th of S.threats){
     if(gt<th.t0)continue;
     if(th.k==='back'&&gt<th.tl){   // a dodged illusion is gone: a ring tightens on the point where it will land, the orb reappears when the ring ends
@@ -5373,7 +5416,7 @@ function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,pa
   S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.bed(2);
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
 const learnFresh=()=>({ok:false,misses:0,th:null,t:0,first:false});
-function resetPhaseState(){Object.assign(S,LB.rageState.fresh(),{shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
+function resetPhaseState(){Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
 function enterPhase(id,o){o=o||{};
   S.phase=id;S.form=1;S.bossMax=id===3?S.d.bd.hp3:S.d.bd.hp;S.bossHp=S.bossMax;S.hp=o.first?S.hpMax:LB.healFor(S.d.heal,S.hpMax,S.hp);   // heal rule shared: true = full refill, a number = that many HP capped at the starting HP (trial: +1)
  resetPhaseState();S.learn=learnFresh();   // learning the hold: only when phase III starts after the intro or through the Phase button (never at a retry)
