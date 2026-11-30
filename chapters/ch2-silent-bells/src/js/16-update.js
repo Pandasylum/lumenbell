@@ -64,7 +64,9 @@ const R_CNT={harpoon:{dur:1.6,hitAt:.65},1:{dur:1.05,hitAt:.42},2:{dur:1.05,hitA
 /* a press dodges a reflection only if it was aimed at it: closer to it than to any real attack still to come */
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 /* the Finish (phase II): the Watcher's charged bell and the Elder's bell resonate, he rings louder and louder and falls at the last stroke (times: SP.finish) */
-function finishStart(){const F=SP.finish,last=F.first+(F.strikes-1)*F.step;S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
+/* instant (s from the start of the counter) of the resonance i: `step` apart, the last one held back by `hold` (the breath before the end) */
+function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
+function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
   const p=S.pat;S.pat=null;
   // final assault of phase II (glas): no riposte; the Finish comes once enough glas are countered (total count), otherwise the glas start again

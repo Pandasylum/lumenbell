@@ -10,7 +10,7 @@ function hideCard(){LB.card.hide()}
 /* phase cinematics (in, out, p2): compulsory the first time (no Skip), skippable once seen; flag lb-ch2-cine-<phase><kind>, written when it ends */
 const cineKey=(id,k)=>LB.key('cine-'+id+k),cineSeen=(id,k)=>LB.store.get(cineKey(id,k),'0')==='1';
 function playCine(id,k,cb){
-  const fk=S.mode==='ko'&&id===2&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
+  const fk=S.mode==='ko'&&(id===2||id===1)&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
   MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
   S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
   hideCard();hud();if(LB.audio.music)MUSIC.bed(id);$('skip').hidden=!cineSeen(id,k);

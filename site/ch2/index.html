@@ -1737,7 +1737,7 @@ function damageBoss(n){
   const p=bossCore();if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
   if(VH){MUSIC.fx(VH.fx);burst(p.x,p.y,VH.n,VH.col,6,.6)}
   hud();
-  if(S.bossHp<=0){S.mode='ko';S.koT=gt;S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');
+  if(S.bossHp<=0){S.koFin=S.phase===1&&!!S.cnt&&S.cnt.spell==='finish';S.koFinB=false;S.mode='ko';S.koT=gt;S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');
     say([null,_('The Rust Elder collapses.',"L'Ancien de Rouille s'effondre."),_('The Hollow Voice\'s mirror shatters.','Le miroir de la Voix Creuse éclate.'),_('The lantern goes dark.','La lanterne s\'éteint.')][S.phase]);
     }
 }
@@ -1800,7 +1800,8 @@ function learnBeam(dt){
 }
 const R_CNT={harpoon:{dur:1.6,hitAt:.65},1:{dur:1.05,hitAt:.42},2:{dur:1.05,hitAt:.4},3:{dur:.95,hitAt:.32},next:1.45,nextFail:.95};
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
-function finishStart(){const F=SP.finish,last=F.first+(F.strikes-1)*F.step;S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
+function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
+function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
   const p=S.pat;S.pat=null;
   if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
@@ -3175,7 +3176,7 @@ function draw(){
     else if(S.form===2)body(drawEclGame);else{beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
-  if(ph===1)CA.rim();
+  if(ph===1){CA.rim();finishFall()}
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
   if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(gt-S.cine.t0,voicePos(0))}
@@ -3978,7 +3979,7 @@ const SP={
   rest:{hard:.6},                          // Hard: pause before a series that follows a combo
   rust:{strike:.7,grow:1.4,pause:.4},
   glas:{n:2,bell:.55,gap:.5,hit:1,after:.8,chain:1.1,need:{easy:3,normal:4,hard:5}},
-  finish:{strikes:4,first:.6,step:.8,hit:.3,tail:.4},
+  finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
   storm:{n:5,gap:.34,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
@@ -4332,7 +4333,7 @@ function anim1(){
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
-  if(kc&&kc.spell==='finish'){const F=SP.finish;r.toll=Math.max(r.toll,.35+.65*clamp((gt-kc.t)/(F.first+(F.strikes-1)*F.step),0,1))}
+  if(kc&&kc.spell==='finish'){const F=SP.finish;r.toll=Math.max(r.toll,.35+.65*clamp((gt-kc.t)/finishAt(F.strikes-1),0,1))}
   if(gt<S.roarT+S.roarD)r.toll=Math.max(r.toll,.9);
   const st=S.threats.find(t=>t.k==='wave'&&!t.anchor&&gt>=t.t0&&gt<=t.tl+.1);
   if(st){const up=st.tl-.18;r.stomp=gt<up?eout(clamp((gt-st.t0)/(up-st.t0),0,1))*46:lerp(46,0,ein(clamp((gt-up)/.18,0,1)))}
@@ -4447,11 +4448,13 @@ function groundRay(k,u,a,dy){const x0=HX+36,x1=640,x=lerp(x0,x1,u),y=GY-3+dy;
 function counterKing(k){
   const c=S.cnt,sp=c.spell,u=clamp((k-.12)/.3,0,1),a=1-clamp((k-.42)/.4,0,1),A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
   if(sp==='finish'){
-    const F=SP.finish,T=gt-c.t,n=F.strikes,p=clamp(T/(F.first+(n-1)*F.step),0,1);
+    const F=SP.finish,T=gt-c.t,n=F.strikes,p=clamp(T/finishAt(n-1),0,1),FX=FINISH_FX.rows;
+    if(n>1&&T>finishAt(n-2)&&T<finishAt(n-1))fadeAll(FINISH_FX.hold*sm01((T-finishAt(n-2))/(finishAt(n-1)-finishAt(n-2))));   // the held breath: the hall darkens, the thread trembles, then the last resonance releases it
     glow(bx,by,40+50*p,'rgba(150,255,235,.9)',.35+.5*p);glow(h.x,h.y,40+60*p,'rgba(255,226,170,.9)',.2+.5*p);
     ctx.strokeStyle=`rgba(230,250,240,${.25+.4*p})`;ctx.lineWidth=1.5+2*p;ctx.beginPath();for(let i=0;i<=24;i++){const q=i/24,x=lerp(bx,h.x,q),y=lerp(by,h.y,q)+Math.sin(q*30+gt*40)*(2+10*p)*Math.sin(Math.PI*q);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
-    for(let i=0;i<n;i++){const age=T-(F.first+i*F.step);if(age<0||age>.7)continue;const g=.4+.6*i/(n-1),r=age*(260+160*g),al=(1-age/.7)*g;
-      ctx.strokeStyle=`rgba(255,244,200,${al})`;ctx.lineWidth=4*g+1;ctx.beginPath();ctx.arc(bx,by,r*.6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.stroke()}
+    for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.7)continue;const g=.4+.6*i/(n-1),R=FX[Math.min(i,FX.length-1)],u=age/.7,r=R[3]*eout(u),al=(1-u)*g;   // each resonance bigger than the last (FINISH_FX)
+      ctx.strokeStyle=`rgba(255,244,200,${al})`;ctx.lineWidth=(3+5*g)*(1-u)+1;ctx.beginPath();ctx.arc(bx,by,r*.6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.stroke();
+      if(age<.5)glowC(h.x,h.y,R[1]*(1+age),'255,226,170',R[2]*(1-age/.5))}
     return}
   const hk=c.hitAt/c.dur,kk=(k-.12)/(hk-.12)*.8,H=heartPos(),Tp=S.kingTop||{x:664,y:GY-252};
   if(sp==='harpoon'){   // gold climbs the chain: iron, shaft, fist, then the arm up to the heart (zigzag, like the maquette's current)
@@ -4501,7 +4504,7 @@ function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.
   ctx.restore();glowC(x,GY-20,80,'255,226,150',.7*a)}
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
-  if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=F.first+(c.fi||0)*F.step){const i=c.fi||0;c.fi=i+1;S.shake=Math.max(S.shake,5+i*4);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
+  if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
   const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
   if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
@@ -4533,8 +4536,18 @@ function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
   for(let i=0;i<34;i++){const px=((r()*1200+gt*(14+r()*30))%1200)-120,py=40+r()*420,rr=50+r()*90,q=near(Math.hypot(px-x,py-y));if(q<.02)continue;glowC(px,py,rr,i%3?'120,52,28':'176,96,58',(.38+r()*.2)*a*q)}   // swirls of the maquette
   ctx.restore()}
 const FINISH_CLOUD={levels:[.7,.45,.25,.1],ease:.25};
+const FINISH_FX={rows:[[4,60,.4,200,6,0],[8,85,.55,280,12,.04],[14,120,.7,380,22,.1],[22,170,.85,520,40,.18]],hold:.3,
+  fall:{shake:42,glow:420,ring:900,wave:900,sparks:150,flash:.95,dur:1.1}};
+const sm01=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
+function finishFall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='out')))return;const Z=FINISH_FX.fall,tt=gt-S.koT;if(tt<0||tt>Z.dur)return;
+  const u=tt/Z.dur,H=S.kingHeart||{x:700,y:GY-192};
+  if(!S.koFinB){S.koFinB=true;S.shake=Math.max(S.shake,Z.shake);burst(H.x,H.y,Z.sparks,'#fff3c8',12,1.2,.3);burst(H.x,H.y,60,'#ffd890',9,1.4,.4);burst(H.x,GY,40,'#cfeee6',8,1,.35)}
+  ctx.save();ctx.globalCompositeOperation='lighter';glowC(H.x,H.y,Z.glow*(.5+eout(u)),'255,236,190',(1-u)*.95);
+  for(let i=0;i<3;i++){const q=clamp(u*1.15-i*.1,0,1);if(q<=0||q>=1)continue;ctx.strokeStyle=`rgba(255,244,200,${.9*(1-q)})`;ctx.lineWidth=12*(1-q)+2;ctx.beginPath();ctx.arc(H.x,H.y,Z.ring*eout(q),0,Math.PI*2);ctx.stroke()}
+  ctx.strokeStyle=`rgba(210,250,240,${.8*(1-u)})`;ctx.lineWidth=7*(1-u)+1;ctx.beginPath();ctx.ellipse(H.x,GY+6,Z.wave*eout(u),Z.wave*.09*eout(u),0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  fadeAll(Z.flash*(1-clamp(tt/.5,0,1)),'255,248,225')}
 function rustDens(){const R=S.rust;if(!R)return 1;const kc=S.cnt&&S.cnt.k===1&&S.cnt.spell==='finish'?S.cnt:null;if(kc&&R.fin==null)R.fin=kc.t;if(R.fin==null)return 1;
-  const F=SP.finish,L=FINISH_CLOUD.levels;let d=1;for(let i=0;i<F.strikes;i++)d=lerp(d,L[Math.min(i,L.length-1)],eio(clamp((gt-(R.fin+F.first+i*F.step))/FINISH_CLOUD.ease,0,1)));return d}
+  const F=SP.finish,L=FINISH_CLOUD.levels;let d=1;for(let i=0;i<F.strikes;i++)d=lerp(d,L[Math.min(i,L.length-1)],eio(clamp((gt-(R.fin+finishAt(i)))/FINISH_CLOUD.ease,0,1)));return d}
 const RUST_HAZE=.5,RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
 const halo=u=>{u=clamp((u-.25)/.75,0,1);return u*u*(3-2*u)};   // 0 in the core, 1 outside, smooth   // opacity of the veil over everything once the cloud is full (provisional)
 function P3(stage,f,b,final,rage){
@@ -4736,7 +4749,7 @@ function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide()}
 const cineKey=(id,k)=>LB.key('cine-'+id+k),cineSeen=(id,k)=>LB.store.get(cineKey(id,k),'0')==='1';
 function playCine(id,k,cb){
-  const fk=S.mode==='ko'&&id===2&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
+  const fk=S.mode==='ko'&&(id===2||id===1)&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
   MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
   S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
   hideCard();hud();if(LB.audio.music)MUSIC.bed(id);$('skip').hidden=!cineSeen(id,k);
