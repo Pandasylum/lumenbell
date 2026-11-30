@@ -346,7 +346,7 @@ const calqueFixe=fn=>{const e=mk(),x=e.getContext('2d');x.setTransform(K,0,0,K,0
 const BACK=calqueFixe(c=>{img(c,BG2);merFond(c)});
 const FRONT=calqueFixe(c=>{halo(c,480,404,620,44,'140,214,198',.26);img(c,BR2);c.save();c.translate(0,AV);img(c,BATON);c.restore()});
 /* le décor entier ; dy = décalage vertical (l'horizon remonte de AV : les personnages sont sur le plancher, comme en A18) */
-function decor(c,t,dy){c.save();c.translate(0,dy);img(c,BACK);merVagues(c,t);img(c,FRONT);c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
+function decor(c,t,dy){c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);img(c,BACK);merVagues(c,t);img(c,FRONT);c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
 
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
