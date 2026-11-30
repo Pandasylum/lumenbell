@@ -859,23 +859,31 @@ function kingCounterFx(c){
   const hk=c.hitAt/c.dur;
   if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
     const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
-/* the rust cloud (rage 1, maquette `Nuage de rouille`): the hull gives back its rust (a few grains fall from the ceiling, the chains tremble), then a brown veil, almost opaque, in swirls: the Elder and the
-   anchor are only shadows in it; the lantern and the help marker stay readable (drawn over it). The riposte tears it round the lantern (`clair`, from the flash on, for good). */
+/* the rust cloud (rage 1): red dust over the hold until the ship collapses. It hides the scenery and the Elder himself, never the
+   block signal: the attacks are drawn over it, and it thins out around the Watcher (clear round him during the rage-1 counter) */
+const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:R()*GY,r:60+R()*90,v:(R()-.5)*14,o:R()*6}))})();
+/* how far the Watcher's half of the screen is cleared (0..1): from the flash of the rage-1 counter on, for good (until the ship collapses) */
 const rustClear=()=>S.rust&&S.rust.clr!=null?eio(clamp((gt-S.rust.clr)/.35,0,1)):0;
 function drawRust(){const R=S.rust;if(!R||gt<R.t0)return;
   if(gt>=R.st&&!R.sf){R.sf=1;S.shake=Math.max(S.shake,14);MUSIC.fx('rumble');MUSIC.fx('chainSlip')}   // the hull is struck
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),front=lerp(-40,H+60,eout(clamp((gt-R.st)/(R.tc-R.st+.5),0,1)));
+  // counter of rage 1: the staff raised, the cloud thins out round the Watcher only (and comes back)
+  const cl=rustClear(),
+        near=(x,y)=>1-cl*(1-halo(Math.hypot(x-HX,y-(GY-90))/RUST_HALO));   // the cleared halo round the Watcher (soft edge)
+  ctx.save();
   if(gt>=R.st&&gt<R.tc+.8){const am=7*Math.max(0,1-(gt-R.st)/(R.tc-R.st+.8));for(const x of[120,330,540,830])CALE.chaine(ctx,[[x,-10],[x+Math.sin(gt*37+x)*am*.3,50],[x+Math.sin(gt*37+x)*am*.7,100],[x+Math.sin(gt*37+x)*am,150+(x%3)*40]],Math.round((160+(x%3)*40)/11),6,'#4a2c24','#a06a50')}   // the chains tremble
-  const k=clamp((gt-R.st)/1.5,0,1);if(k>0&&k<1){ctx.save();for(let i=0;i<16;i++){ctx.fillStyle=`rgba(196,112,70,${1-k})`;ctx.beginPath();ctx.arc(mqX(660)+((i*47)%180-90),mqY(80)+k*k*(120+(i*31)%140),1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.restore()}}   // maquette `rouille` (660, 80)
-/* the veil itself (called after the Watcher: he is covered like the rest) */
-function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
-  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),clair=rustClear(),x=HX+64.7,y=GY-166;
-  const g=ctx.createRadialGradient(x,y,30+clair*600,x,y,330+clair*900);
-  g.addColorStop(0,`rgba(104,42,22,${.34*a*(1-clair)})`);g.addColorStop(.45,`rgba(104,40,20,${.84*a*(1-clair*.6)})`);g.addColorStop(1,`rgba(72,28,16,${.95*a})`);
-  ctx.save();ctx.fillStyle=g;ctx.fillRect(-20,-20,W+40,H+40);
-  let g_=73;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;
-  for(let i=0;i<34;i++){const px=((r()*1200+gt*(14+r()*30))%1200)-120,py=40+r()*420,rr=50+r()*90,loin=Math.hypot(px-x,py-y);if(loin<150+clair*700)continue;glowC(px,py,rr,i%3?'120,52,28':'176,96,58',(.38+r()*.2)*a)}
+  for(let x=0;x<W;x+=40){const k=near(x+20,GY-90),g=ctx.createLinearGradient(0,front-160,0,front);g.addColorStop(0,`rgba(110,40,18,${.62*a*k})`);g.addColorStop(1,'rgba(110,40,18,0)');ctx.fillStyle=g;ctx.fillRect(x,0,40,front)}
+  for(const p of RUSTP){const x=(p.x+gt*p.v+W)%W,k=clamp((front-p.y)/90,0,1)*near(x,p.y);const rg=ctx.createRadialGradient(x,p.y,4,x,p.y,p.r);rg.addColorStop(0,`rgba(150,62,28,${.45*a*k})`);rg.addColorStop(1,'rgba(120,45,20,0)');ctx.fillStyle=rg;ctx.fillRect(x-p.r,p.y-p.r,p.r*2,p.r*2)}
+  {const g=ctx.createRadialGradient(700,GY-150,20,700,GY-150,240);g.addColorStop(0,`rgba(96,36,16,${.55*a})`);g.addColorStop(1,'rgba(96,36,16,0)');ctx.fillStyle=g;ctx.fillRect(440,GY-400,520,420)}   // the Elder himself hardly shows in it
+  for(let i=0;i<40;i++){const x=(i*97+gt*20)%W,y=(i*53+gt*40)%Math.max(front,1);ctx.fillStyle=`rgba(200,110,60,${.5*a*near(x,y)})`;ctx.fillRect(x,y,1.6,1.6)}
   ctx.restore()}
-const RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
+/* the same cloud over the Watcher too (called after him): he is covered like the rest. Only the rage-1 counter reveals a halo of light round him
+   (a flash, then a soft-edged clear zone, `RUST_HALO`) which stays; the Elder stays in the rust until the ship collapses */
+function drawRustHaze(){const R=S.rust;if(!R||gt<R.st)return;
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1),cl=rustClear(),b=RUST_HAZE*a;
+  const g=ctx.createRadialGradient(HX,GY-90,0,HX,GY-90,RUST_HALO);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(120,46,22,${b*(1-cl*(1-halo(i/10)))})`);
+  ctx.save();ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+const RUST_HAZE=.5,RUST_HALO=430;   // RUST_HALO = radius (px) of the halo of light round the Watcher after the rage-1 counter (provisional)
 const halo=u=>{u=clamp((u-.25)/.75,0,1);return u*u*(3-2*u)};   // 0 in the core, 1 outside, smooth   // opacity of the veil over everything once the cloud is full (provisional)
 /* ---- Phase III · Form I: the tower's tentacles and torn pieces ---- */
 function P3(stage,f,b,final,rage){
