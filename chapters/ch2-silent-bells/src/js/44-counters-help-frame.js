@@ -14,64 +14,67 @@ const bz=(a,m,b,q)=>({x:(1-q)*(1-q)*a.x+2*(1-q)*q*m.x+q*q*b.x,y:(1-q)*(1-q)*a.y+
 const hitPt=()=>({x:HX+30,y:HY-6});
 /* ring on the face when a gold piece lands (v = 1..1.4 of its own flight) */
 function faceRing(V,v){if(v<1||v>=1.4)return;const q=(v-1)/.4;ctx.strokeStyle=`rgba(255,246,204,${1-q})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(V.x,V.y,20+60*q,0,Math.PI*2);ctx.stroke()}
-/* volley (phase I): every piece dodged in the volley is drawn into the lantern of the Watcher's staff, which charges visibly (halo `halo` = [base, per piece] px, one gold mote
-   per piece orbiting it, a ring at each arrival); once the series is clean, ALL of them leave the lantern together (same window as the other ripostes: CNT2) for the Voice's face,
-   which cracks like a mirror (`n` cracks of `len` px, fading over the end of the riposte, from `fade`). If the series fails the charge goes out (`fadeOff` s).
-   Damage, windows and timing are untouched: only the drawing. FRZ: PROVISIONAL, to tune by eye. */
-const FRZ={glide:.35,size:13,halo:[26,8],cap:8,ring:.3,n:9,len:62,fade:.72,fadeOff:.4};
+/* Counters of the Hollow Voice (phase I, internal phase 2): ONE counter per spell, amber only (violet belongs to the attacks), one simple shape and one main movement each, nothing that
+   hides an incoming attack or looks like a projectile, no full-screen flash. Same window as every riposte (CNT2), same impact instant (KH, share of the riposte): everything that
+   leads to the impact happens between 0 and KH (about .4 s), the impact itself and its aftermath between KH and CNT2.to. Damage, windows, durations unchanged: only the drawing.
+   volley  each dodged orb becomes an amber pearl that turns round the Voice; at the end the necklace tightens and bursts on her mask;
+   rain    the dodged fragments are drawn into the lantern of the staff (it charges), then spring from the staff in a spray towards her;
+   wail    the little bell rings, its echo rises to her growing and stifles her tears;
+   cri     the flame of the lantern swells into an amber dome that pushes back the waves and cracks the great arch behind her;
+   echo    the Watcher's reflection in the water stands up and strikes the real Voice from below, the false ones dissolve;
+   dance   the shot bounces from mirror to mirror, each bounce readable, before it touches her.
+   FRZ: PROVISIONAL, to tune by eye (pearl r / rx / ry = size and ellipse of the necklace, spin = rad/s, gap = rad between two pearls, show = s to appear; gerbe n + per x pieces, max,
+   spread; dome r = radius; crack = cracks of the great arch; echo.rise = share of the run spent standing up; dance: from = k of the first bounce, mirrors = number of mirrors). */
+const KH=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach;
+const FRZ={glide:.3,halo:[26,8],cap:8,ring:.3,fadeOff:.4,
+  pearl:{r:6.5,rx:82,ry:60,spin:.9,gap:1.15,show:.3,burst:10,len:46},
+  gerbe:{from:.04,n:5,per:3,max:18,spread:.55},
+  dome:{r:170,w:[10,5,2]},crack:{n:9,len:90,grow:.3,fade:.72},
+  echo:{rise:.3},dance:{from:.02,mirrors:3,fade:.25}};
 const frzLamp=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
-/* a dodged piece of a volley is sucked into the lantern (called by success, phase II) */
-function frzAdd(th){if(!(th.k==='orb'||th.k==='back')||!th.pat||th.pat.spell!=='volley')return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length})}
-/* one golden piece (a small shard turned towards where it goes), halo included */
-function frzPiece(x,y,s,ang,al,gold){
-  glowC(x,y,s*2.6,'255,214,120',.75*al*gold);if(gold<1)glowC(x,y,s*2.2,'190,150,255',.55*al*(1-gold));
-  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha*=al;ctx.fillStyle=gold>.5?'#ffe9a6':'#d8caff';ctx.beginPath();ctx.moveTo(0,-s*1.5);ctx.lineTo(s*.6,-s*.15);ctx.lineTo(s*.2,s*1.2);ctx.lineTo(-s*.7,s*.2);ctx.closePath();ctx.fill();
-  ctx.fillStyle='rgba(255,255,244,.9)';ctx.beginPath();ctx.moveTo(0,-s*1.1);ctx.lineTo(s*.25,-s*.1);ctx.lineTo(-s*.2,s*.1);ctx.closePath();ctx.fill();ctx.restore()}
+/* a dodged piece of a volley (pearl) or of a rain (drawn into the lantern) is kept (called by success, phase II) */
+function frzAdd(th){const sp=th.pat&&th.pat.spell,kd=sp==='volley'&&(th.k==='orb'||th.k==='back')?'p':sp==='rain'&&th.k==='shard'?'s':null;if(!kd)return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length,kd})}
 /* the charge of the lantern: halo that grows with the pieces taken in, motes in orbit, a ring at each arrival (al = 0..1) */
 function frzCharge(lp,n,al,L){if(al<=0)return;const Z=FRZ,c=Math.min(n,Z.cap);
-  glowC(lp.x,lp.y,Z.halo[0]+Z.halo[1]*c,'255,214,120',al*Math.min(.85,.2+.09*c));
-  for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5;glowC(lp.x+Math.cos(a)*r,lp.y+Math.sin(a)*r*.8,6,'255,236,170',al*.9)}
-  if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1){ctx.strokeStyle=`rgba(255,236,170,${al*.8*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lp.x,lp.y,10+22*u,0,Math.PI*2);ctx.stroke()}}}
-/* the pieces on their way to the lantern, and its charge (drawOrbs); hidden once the riposte lets them go; fades if the series fails */
+  glowC(lp.x,lp.y,Z.halo[0]+Z.halo[1]*c,'255,190,90',al*Math.min(.85,.2+.09*c));
+  for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5;glowC(lp.x+Math.cos(a)*r,lp.y+Math.sin(a)*r*.8,6,'255,214,130',al*.9)}
+  if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1){ctx.strokeStyle=`rgba(255,214,130,${al*.8*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lp.x,lp.y,10+22*u,0,Math.PI*2);ctx.stroke()}}}
+/* an amber pearl */
+function pearl(x,y,r,al){if(al<=0)return;glowC(x,y,r*2.6,'255,190,90',.55*al);ctx.save();ctx.globalAlpha*=al;ctx.fillStyle='#e9a548';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd68a';ctx.beginPath();ctx.arc(x-r*.2,y-r*.25,r*.65,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff3cf';ctx.beginPath();ctx.arc(x-r*.35,y-r*.4,r*.28,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(90,50,10,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+/* the kept pieces (drawOrbs): the necklace of pearls round the Voice (it tightens during the riposte), or the glints on their way to the lantern and its charge; they fade if the series fails */
 function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
-  if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='volley'&&(gt-S.cnt.t)/S.cnt.dur>=CNT2.from)return;
   const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
+  const k=S.cnt&&S.cnt.k===2?(gt-S.cnt.t)/S.cnt.dur:-1;
+  if(L[0].kd==='p'){if(k>=KH)return;const Z=FRZ.pearl,vp=voicePos(0),V={x:vp.x,y:vp.y-84},u=clamp(k/KH,0,1),f=k>=0?1-eio(u):1,ex=k>0?Z.spin*k*k/KH:0;
+    for(const q of L){const a=gt*Z.spin+ex+q.i*Z.gap;pearl(V.x+Math.cos(a)*Z.rx*f,V.y+Math.sin(a)*Z.ry*f,Z.r,off*clamp((gt-q.t)/Z.show,0,1))}return}
+  if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='rain'&&k>=KH)return;
   const c=hitPt(),lp=frzLamp();let n=0;
   for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1);
-    if(u<1){const e=eout(u),o=bz(c,{x:lerp(c.x,lp.x,.5),y:Math.min(c.y,lp.y)-34},lp,e);frzPiece(o.x,o.y,FRZ.size*(1-.5*u),Math.atan2(lp.y-c.y,lp.x-c.x)+Math.PI/2,off,.4+.6*u)}else n++}
-  frzCharge(lp,n,off,L)}
+    if(u<1){const e=eout(u),x=lerp(c.x,lp.x,e),y=lerp(c.y,lp.y,e)-Math.sin(Math.PI*u)*14,e0=eout(Math.max(0,u-.12));
+      ctx.strokeStyle=`rgba(255,226,150,${.7*off})`;ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(lerp(c.x,lp.x,e0),lerp(c.y,lp.y,e0)-Math.sin(Math.PI*Math.max(0,u-.12))*14);ctx.lineTo(x,y);ctx.stroke();glowC(x,y,12,'255,200,110',.8*off)}
+    else n++}
+  frzCharge(lp,n,off*(k>=0?1-clamp(k/KH,0,1):1),L)}
 /* the Voice's face cracks like a mirror: radial cracks with a branch, white with a gold edge, growing with g (0..1) */
-function voiceCrack(V,g,al){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-  for(let i=0;i<FRZ.n;i++){const a=i/FRZ.n*Math.PI*2+criH(i,7)*.5,L=FRZ.len*(.55+criH(i,8)*.6)*eout(g),m=[V.x,V.y],P=[m];
+function voiceCrack(V,g,al,n,len){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+criH(i,7)*.5,L=len*(.55+criH(i,8)*.6)*eout(g),P=[[V.x,V.y]];
     for(let k=1;k<=3;k++){const r=L*k/3,w=(criH(i,10+k)-.5)*.5;P.push([V.x+Math.cos(a+w)*r,V.y+Math.sin(a+w)*r*1.25])}
-    criLn(P,`rgba(255,214,120,${.5*al})`,4);criLn(P,`rgba(255,255,244,${.95*al})`,1.6);
-    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,255,244,${.8*al})`,1.1)}}
+    criLn(P,`rgba(255,190,90,${.5*al})`,4);criLn(P,`rgba(255,240,200,${.95*al})`,1.6);
+    if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,240,200,${.8*al})`,1.1)}}
   ctx.restore()}
-/* volley: the golden pieces leave the lantern of the staff all together and strike her face; it cracks like a mirror */
+/* a few amber sparks flying out of a point (aftermath of an impact; t = 0..1) */
+function sparkOut(x,y,t,n,len,al){if(t<=0||t>=1)return;for(let j=0;j<n;j++){const a=j/n*Math.PI*2+.4,d=len*eout(t);ctx.fillStyle=`rgba(255,214,130,${al*(1-t)})`;ctx.fillRect(x+Math.cos(a)*d-1.5,y+Math.sin(a)*d-1.5,3,3)}}
+/* volley: the necklace of pearls (drawn by frzDraw, tightening) bursts on her mask at the impact */
 function counterVolley(k){
-  const p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),L=S.frz||[],e=(k-CNT2.from)/(CNT2.to-CNT2.from);
-  if(k>CNT2.from&&k<CNT2.to){
-    const lp=frzLamp(),m0={x:lerp(lp.x,V.x,.5),y:lerp(lp.y,V.y,.5)},v=e*CNT2.reach;
-    if(L.length){   // all at once, from the lantern, each by its own curve; the charge goes out as they leave
-      frzCharge(lp,L.length,1-clamp(v*1.5,0,1));
-      L.forEach(q=>{if(v>0&&v<1){const o=bz(lp,{x:m0.x,y:m0.y+[-70,40,-130,-20,60,-100,10,-50][q.i%8]*.8},V,v);frzPiece(o.x,o.y,FRZ.size,Math.atan2(V.y-o.y,V.x-o.x)+Math.PI/2,1,1)}});
-      if(v>=1)faceRing(V,v)}
-    else{   // no piece kept (never expected after a clean series): the three orbs of before
-      glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
-      [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v2=e*CNT2.reach-r;
-        if(v2>0&&v2<1){const q=bz(A,{x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)+dy*.8},V,v2);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
-        else faceRing(V,v2)})}
-    counterImpact(V,e)}
-  if(L.length)voiceCrack(V,clamp((e*CNT2.reach-1)/.45,0,1),1-clamp((k-FRZ.fade)/(1-FRZ.fade),0,1))}
-/* rain: the fragments stand up again, gold, and plant themselves in her mirror-face */
+  const p=voicePos(0),V={x:p.x,y:p.y-84},e=(k-CNT2.from)/(CNT2.to-CNT2.from);
+  if(k>=KH&&k<CNT2.to){counterImpact(V,e);sparkOut(V.x,V.y,(k-KH)/(CNT2.to-KH),FRZ.pearl.burst,FRZ.pearl.len,1)}}
+/* rain: the fragments drawn into the lantern spring from the staff in a spray towards her face */
 function counterRain(k){
-  if(!(k>CNT2.from&&k<CNT2.to))return;
-  const e=(k-CNT2.from)/(CNT2.to-CNT2.from),p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)};
-  [[-90,-120],[20,150],[-170,-30],[110,-150]].forEach(([dx,dy],i)=>{const v=e*CNT2.reach-i*.15*.8,Gp={x:lerp(A.x,V.x,.2+i*.2),y:GY-8};   // they rise from the floor (not from the Watcher: the volley's orbs do)
-    if(v>0&&v<1){const q=bz(Gp,{x:Gp.x+dx*.3,y:m0.y+dy},V,v);glowC(Gp.x,Gp.y,40*(1-v),'255,240,170',.8*(1-v));ctx.fillStyle=`rgba(255,240,170,${.6*(1-v)})`;ctx.fillRect(Gp.x-3,Gp.y-90*(1-v),6,90*(1-v));glowC(q.x,q.y,34,'255,246,204',.9);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(v*9+i);ctx.fillStyle='#fff2b8';
-      ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(11,-3);ctx.lineTo(3,20);ctx.lineTo(-11,4);ctx.fill();ctx.restore()}
-    else faceRing(V,v)});
-  counterImpact(V,e)}
+  const lp=frzLamp(),p=voicePos(0),V={x:p.x,y:p.y-84},Z=FRZ.gerbe,m=Math.min(Z.max,Z.n+Z.per*(S.frz?S.frz.length:0)),D=Math.hypot(V.x-lp.x,V.y-lp.y),nx=-(V.y-lp.y)/D,ny=(V.x-lp.x)/D;
+  if(k>=Z.from&&k<KH+.12)for(let j=0;j<m;j++){const u=clamp((k-Z.from-j*.004)/(KH-Z.from),0,1);if(u<=0)continue;const o=(j/(m-1||1)-.5)*2*Z.spread*D*Math.sin(Math.PI*u)*.45,e=eout(u),x=lerp(lp.x,V.x,e)+nx*o,y=lerp(lp.y,V.y,e)+ny*o;
+    if(u<1){glowC(x,y,11,'255,200,110',.85);ctx.fillStyle='rgba(255,236,190,.95)';ctx.fillRect(x-1.5,y-1.5,3,3)}}
+  if(k>=KH&&k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from))}
 function counterWail(k){
   if(!(k>CNT2.from&&k<CNT2.to))return;
   const e=(k-CNT2.from)/(CNT2.to-CNT2.from),vp=voicePos(0),V={x:vp.x,y:vp.y-84},bx=S.orbX+24,by=S.orbY-30,u=Math.min(1,e*CNT2.reach),env=1-e;
@@ -115,54 +118,38 @@ function apotheoseFx(k,kb,kc,x,y,flash){
   for(let i=0;i<30;i++){const px=x+((i*97)%300-150)+Math.sin(u*5+i)*10,py=y+80-((i*53)%140)-u*(50+(i%5)*30),al=(1-clamp((u-.6)/.4,0,1))*clamp(u/.15,0,1);glowC(px,py,5+(i%3)*2,'255,236,170',.9*al)}
   if(u<.2)glowC(x,y,260,'255,248,220',.5*(1-u/.2));
   if(flash&&u<.3){ctx.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)})`;ctx.fillRect(-30,-30,W+60,H+60)}}   // white flash over the whole screen (maquette: apotheose); phase I only (flash = true)
-/* riposte of the echo rage (phase I): charge at the lantern, silence, surge, then a gold circle that breaks the two reflections
-   and strikes the Voice at the usual hit moment, with the apotheosis on her. Same window and same hit as every riposte. */
-const ECHO_K={charge:[0,.12],surge:[.18,.22],end:.95};
+/* a silhouette of the Watcher in amber (his reflection): head, cloak, lantern; sy < 0 = upside down (the reflection in the water), standing at sy = 1 */
+function reflet(x,y,s,sy,al){ctx.save();ctx.translate(x,y);ctx.scale(s,s*sy);ctx.globalAlpha*=al;glowC(0,-34,56,'255,190,90',.4);
+  ctx.fillStyle='#f0b25a';ctx.beginPath();ctx.moveTo(-9,-40);ctx.lineTo(9,-40);ctx.lineTo(15,0);ctx.lineTo(-15,0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(0,-50,7.5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(15,-22,3.2,0,Math.PI*2);ctx.fill();ctx.restore()}
+/* echoes: his reflection stands up out of the water, runs under the hall and strikes the real Voice from below; the false ones dissolve */
 function counterEcho(k){
-  const L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
-  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);   // then silence up to the surge: nothing moves
-  const s=(k-E.surge[0])/(E.surge[1]-E.surge[0]);if(s>0&&s<1){const r=40+560*eout(s);ctx.strokeStyle=`rgba(255,226,140,${1-s})`;ctx.lineWidth=18*(1-s)+2;ctx.beginPath();ctx.arc(L.x,L.y,r,0,Math.PI*2);ctx.stroke();glowC(L.x,L.y,300*(1-s)+40,'255,248,225',1-s)}
-  if(k>CNT2.from&&k<CNT2.to){
-    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),q=clamp((k-CNT2.from)/(kh-CNT2.from),0,1),al=1-e*.8,D=Math.hypot(V.x-L.x,V.y-L.y);
-    ctx.strokeStyle=`rgba(255,200,90,${.3*al})`;ctx.lineWidth=20*(1-e)+4;ctx.beginPath();ctx.arc(L.x,L.y,D*eout(q),0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle=`rgba(255,240,180,${al})`;ctx.lineWidth=6*(1-e)+2;ctx.stroke();
-    goldLine([L,{x:lerp(L.x,V.x,eout(q)),y:lerp(L.y,V.y,eout(q))}],5*(1-e)+2,al);
-    [1,2].forEach(i=>{const p=voicePos(i),d=Math.hypot(p.x-L.x,p.y-L.y);
-      const bq=1-Math.pow(1-Math.min(.98,d/D),1/3),kk=CNT2.from+(kh-CNT2.from)*Math.min(bq,.9),f=clamp((k-kk)/.14,0,1);
-      if(f<=0){glowC(p.x,p.y-40,70,'176,124,255',.5)}
-      else{for(let j=0;j<8;j++){const a=j*.8+i,r0=10+60*f,r1=r0+30*(1-f);ctx.strokeStyle=`rgba(255,244,200,${1-f})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r0,p.y-40+Math.sin(a)*r0);ctx.lineTo(p.x+Math.cos(a)*r1,p.y-40+Math.sin(a)*r1);ctx.stroke()}glowC(p.x,p.y-40,90*(1-f)+20,'255,236,170',.8*(1-f))}});
-    counterImpact(V,e)}
-  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
-/* riposte of the mirror dance (phase I final assault, rage): same charge and same apotheosis as the echo, between them one gold ray
-   that bounces from mirror to mirror of the hall before it strikes the Voice (maquette: RIP Chœur des reflets) */
+  const vp=voicePos(0),V={x:vp.x,y:vp.y-84},u=clamp(k/KH,0,1),R=FRZ.echo.rise;
+  if(k>=0&&k<KH){if(u<R)reflet(HX+10,GY+4,1,-Math.cos(Math.PI*u/R),1);
+    else{const w=eio((u-R)/(1-R)),q=bz({x:HX+10,y:GY},{x:V.x-70,y:GY+60},V,w);reflet(q.x,q.y,1-.4*w,1,1)}}
+  if(k>=KH&&k<CNT2.to){counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));
+    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.2,0,1);if(f<1){glowC(p.x,p.y-60*VK[i],70*(1-f)+24,'255,200,110',.6*(1-f));sparkOut(p.x,p.y-60*VK[i],f,8,40,.9)}}}}
+/* mirror dance (final assault): the shot bounces from mirror to mirror, one segment each in equal time between FRZ.dance.from and the impact, each bounce lights its mirror (flare, rings)
+   and stays readable for FRZ.dance.fade, then strikes the face. Three mirrors (not four) so that every bounce lasts long enough to be seen in the time before the impact. */
 function counterDance(k){
-  const c=S.cnt,L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
-  if(!c.mi4)c.mi4=mirrorPick(4,HX+150,860);
-  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);
-  if(k>CNT2.from&&k<CNT2.to){
-    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),al=1-e*.7,M=c.mi4.map(shardPos).sort((a,b)=>a.x-b.x);
-    // the shot bounces on every mirror picked (up to 4), one segment each in equal time so each bounce is read, then strikes the face
-    const pts=[L,...M,V],n=pts.length-1,h=clamp(e*CNT2.reach,0,1)*n,si=Math.min(n-1,Math.floor(h)),q=h-si;
-    const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
-    goldLine(part,6*(1-e*.6)+2,al);const hd=part[part.length-1];glowC(hd.x,hd.y,40,'255,246,204',.9*al);
-    // each bounce: the mirror lights up, a flare, two rings and a short spray of sparks that fade over the next segment
-    for(let i=1;i<n;i++){const t=h-i;if(t<0)continue;const f=clamp(1-t/1.1,0,1);if(f<=0)continue;const m=pts[i];
-      glowC(m.x,m.y,46+40*(1-f),'255,244,190',.95*f);ctx.fillStyle=`rgba(255,250,226,${.9*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-20);ctx.lineTo(m.x+9,m.y);ctx.lineTo(m.x,m.y+20);ctx.lineTo(m.x-9,m.y);ctx.fill();
-      for(let j=0;j<2;j++){const r=clamp(t*2.2-j*.25,0,1);ctx.strokeStyle=`rgba(255,246,204,${(1-r)*f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+46*r,0,Math.PI*2);ctx.stroke()}
-      for(let j=0;j<6;j++){const a=j*1.047+i,d=14+34*clamp(t*2,0,1);ctx.fillStyle=`rgba(255,246,204,${f})`;ctx.fillRect(m.x+Math.cos(a)*d-1.5,m.y+Math.sin(a)*d-1.5,3,3)}}
-    counterImpact(V,e)}
-  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
-/* riposte of the Cry (phase I rage 1): same charge and same apotheosis as the echo, between them the shout sent back, gold rings from the Watcher to the face
-   (no flash on the reflections: that one stays the Echoes') */
+  const c=S.cnt,L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},Z=FRZ.dance;
+  if(!c.mi)c.mi=mirrorPick(Z.mirrors,HX+150,860);
+  if(k>=Z.from&&k<CNT2.to){
+    const M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),pts=[L,...M,V],n=pts.length-1,w=clamp((k-Z.from)/(KH-Z.from),0,1),h=w*n,si=Math.min(n-1,Math.floor(h)),q=h-si,al=1-clamp((k-KH)/(CNT2.to-KH),0,1)*.7;
+    if(k<KH+.04){const part=[pts[0]];for(let i=1;i<=si;i++)part.push(pts[i]);part.push({x:lerp(pts[si].x,pts[si+1].x,q),y:lerp(pts[si].y,pts[si+1].y,q)});
+      goldLine(part,6,al);const hd=part[part.length-1];glowC(hd.x,hd.y,36,'255,214,130',.9*al)}
+    for(let i=1;i<n;i++){const kb=Z.from+(KH-Z.from)*i/n,t=(k-kb)/Z.fade;if(t<0||t>=1)continue;const f=1-t,m=pts[i];
+      glowC(m.x,m.y,46+40*t,'255,200,110',.9*f);ctx.fillStyle=`rgba(255,236,190,${.9*f})`;ctx.beginPath();ctx.moveTo(m.x,m.y-20);ctx.lineTo(m.x+9,m.y);ctx.lineTo(m.x,m.y+20);ctx.lineTo(m.x-9,m.y);ctx.fill();
+      ctx.strokeStyle=`rgba(255,226,160,${f})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,14+46*t,0,Math.PI*2);ctx.stroke()}
+    if(k>=KH)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from))}}
+/* the Cry: the flame of the lantern swells into a dome of amber that pushes the waves back (one movement), then the great arch behind the Voice cracks */
+const ARCH_C={x:MIR_CX,y:110};
 function counterCri(k){
-  const L={x:S.orbX,y:S.orbY},vp=voicePos(0),V={x:vp.x,y:vp.y-84},kh=CNT2.from+(CNT2.to-CNT2.from)/CNT2.reach,E=ECHO_K;
-  chargeFx(k,E.charge[0],E.charge[1],L.x,L.y,.55);
-  if(k>CNT2.from&&k<CNT2.to){
-    const e=(k-CNT2.from)/(CNT2.to-CNT2.from),q=clamp(e*CNT2.reach,0,1),al=1-e*.6,a=Math.atan2(V.y-L.y,V.x-L.x);
-    for(let j=0;j<4;j++){const u=q-j*.1;if(u<=0)continue;const r=14+u*70;ctx.save();ctx.translate(lerp(L.x,V.x,u),lerp(L.y,V.y,u));ctx.rotate(a);
-      for(const[w,c]of[[10,`rgba(255,200,90,${.35*al})`],[5,`rgba(255,226,140,${al})`],[2,`rgba(255,250,226,${al})`]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(0,0,r*.34,r,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
-    counterImpact(V,e)}
-  apotheoseFx(k,kh,E.end,V.x,V.y,true)}
+  const L=frzLamp(),vp=voicePos(0),V={x:vp.x,y:vp.y-84},Z=FRZ.dome;
+  if(k>=0&&k<CNT2.to){const r=Z.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(CNT2.to-KH),0,1);
+    glowC(L.x,L.y,r*1.15,'255,190,90',.3*al);ctx.lineCap='round';
+    [[Z.w[0],`rgba(255,170,70,${.3*al})`],[Z.w[1],`rgba(255,214,130,${.9*al})`],[Z.w[2],`rgba(255,244,214,${al})`]].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(L.x,L.y,r,Math.PI,0);ctx.stroke()})}
+  if(k>=KH){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len)}}
 function counterVariantFx(){
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
   if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;
@@ -173,8 +160,7 @@ function drawCounter(){
   if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (64-prologue.js)
   else if(S.cnt.k===2){
     /* phase I riposte, one variant per spell (same window and same hit moment, only the drawing and the sound change):
-       volley = the blocked orbs fly back in gold; rain = the fragments plant themselves in her face; dance = a ray bouncing between two mirrors;
-       wail = the bell of the staff rings and sends a light wave that unsettles the Voice and calms the despair */
+       see the table FRZ above: one amber counter per spell */
     const sp=S.cnt.spell;
     if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='cri')counterCri(k);else if(sp==='dance')counterDance(k);
     else counterVolley(k)}
