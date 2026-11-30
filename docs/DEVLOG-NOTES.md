@@ -529,4 +529,4 @@
 - Tous les boutons (menus, pause, hub, deux chapitres) : plus aucun rectangle autour d'un bouton ; au clavier, le bouton sélectionné prend le fond du survol, qui suit sa forme.
 - Jouer aux flèches en combat n'affiche plus de sélection sur les boutons ; Tab et les flèches dans les menus la montrent toujours.
 - Chapitre II, phase I : la clochette sonne et son écho, de plus en plus large, remonte vers la Voix, étouffe ses pleurs et l'atteint ; le tir du contre ultime ricoche sur quatre miroirs de la salle, chacun s'illuminant au rebond, avant de la toucher.
-- Chapitre II, début de phase III : le sol s'effondre en quelques secondes, la Voix et le Veilleur tombent au milieu d'un plancher qui reste celui de la mer et du ciel de la phase II ; la Sans-Fond surgit sur ce même décor, sans zoom ni fondu, et aucun texte n'apparaît.
+- Chapitre II, début de phase III : la coque du navire s'effondre et laisse voir la mer et le ciel ; la Sans-Fond n'apparaît qu'ensuite, sur ce même décor, sans aucun texte.
