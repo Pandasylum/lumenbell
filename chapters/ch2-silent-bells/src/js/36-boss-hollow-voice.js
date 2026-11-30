@@ -334,9 +334,9 @@ function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A
   ctx.fillStyle='#22423c';ctx.fillRect(-8,6,16,3);ctx.restore()}
 /* phase I end, over the water: the hatch opening on the hold, and the lantern's pulse once it has sunk */
 function sinkGlow(t){
-    // the hatch: the chain snaps, then the leaves swing open (drawn with the hall, so the water reflects it)
+    // the hatch: the winch of the beam starts to turn (`HATCH.pre` s before the leaves lift), the chains tauten, then the leaves are pulled up and stay open (drawn with the hall, so the water reflects it)
     const C=CINE_P1;{const k=clamp((t-C.dim)/C.dimD,0,1);S.lampDim=k>0&&k<1?Math.sin(Math.PI*k)*(Math.sin(t*37)>-.3?1:.6):0}
-    if(t>=C.hatch-C.snap&&once('snap')){S.hatchSnap=1;S.shake=7;const T=hatchTop();burst(HATCH.x,T.y1,18,'#8a4a24',5,.7,.4);MUSIC.fx('chainSlip');MUSIC.fx('clank')}
+    S.hatchPre=clamp((t-(C.hatch-HATCH.pre))/HATCH.pre,0,1);if(S.hatchPre>0&&once('winch')){MUSIC.fx('chainSlip');MUSIC.fx('clank')}
     S.hatchK=eio(clamp((t-C.hatch)/.8,0,1));if(S.hatchK>0&&once('hatch')){MUSIC.fx('plant');S.shake=6}
     if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK);
   if(t<CINE_P1.drop+CINE_P1.fall)return;const vp=voicePos(0),q=lanternPos(t,vp.x,vp.y-96),p=.5+.5*Math.sin(t*3.4);

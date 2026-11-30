@@ -14,26 +14,32 @@ const bz=(a,m,b,q)=>({x:(1-q)*(1-q)*a.x+2*(1-q)*q*m.x+q*q*b.x,y:(1-q)*(1-q)*a.y+
 const hitPt=()=>({x:HX+30,y:HY-6});
 /* ring on the face when a gold piece lands (v = 1..1.4 of its own flight) */
 function faceRing(V,v){if(v<1||v>=1.4)return;const q=(v-1)/.4;ctx.strokeStyle=`rgba(255,246,204,${1-q})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(V.x,V.y,20+60*q,0,Math.PI*2);ctx.stroke()}
-/* volley (phase I): every piece dodged in the volley stays hanging in front of the Watcher and turns gold (`glide` s to reach its place, on an arc: first at
-   angle `a0` from the Watcher's hit point, then `da` further for each piece, radius `rx` / `ry`, sway `sway` px); once the series is clean, ALL of them leave together
-   (same window as the other ripostes: CNT2) for the Voice's face, which cracks like a mirror (`n` cracks of `len` px, fading over the end of the riposte, from `fade`).
+/* volley (phase I): every piece dodged in the volley is drawn into the lantern of the Watcher's staff, which charges visibly (halo `halo` = [base, per piece] px, one gold mote
+   per piece orbiting it, a ring at each arrival); once the series is clean, ALL of them leave the lantern together (same window as the other ripostes: CNT2) for the Voice's face,
+   which cracks like a mirror (`n` cracks of `len` px, fading over the end of the riposte, from `fade`). If the series fails the charge goes out (`fadeOff` s).
    Damage, windows and timing are untouched: only the drawing. FRZ: PROVISIONAL, to tune by eye. */
-const FRZ={glide:.3,a0:-.25,da:.36,rx:72,ry:58,sway:3,size:15,n:9,len:62,fade:.72,fadeOff:.4};
-const frzSlot=i=>{const a=FRZ.a0-i*FRZ.da,c=hitPt();return{x:c.x+16+Math.cos(a)*FRZ.rx,y:c.y-28+Math.sin(a)*FRZ.ry+Math.sin(gt*2.2+i*1.7)*FRZ.sway}};
-/* a dodged piece of a volley hangs (called by success, phase II) */
+const FRZ={glide:.35,size:13,halo:[26,8],cap:8,ring:.3,n:9,len:62,fade:.72,fadeOff:.4};
+const frzLamp=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
+/* a dodged piece of a volley is sucked into the lantern (called by success, phase II) */
 function frzAdd(th){if(!(th.k==='orb'||th.k==='back')||!th.pat||th.pat.spell!=='volley')return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length})}
-/* one golden piece (a small shard turned towards the Voice), halo included */
+/* one golden piece (a small shard turned towards where it goes), halo included */
 function frzPiece(x,y,s,ang,al,gold){
   glowC(x,y,s*2.6,'255,214,120',.75*al*gold);if(gold<1)glowC(x,y,s*2.2,'190,150,255',.55*al*(1-gold));
   ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha*=al;ctx.fillStyle=gold>.5?'#ffe9a6':'#d8caff';ctx.beginPath();ctx.moveTo(0,-s*1.5);ctx.lineTo(s*.6,-s*.15);ctx.lineTo(s*.2,s*1.2);ctx.lineTo(-s*.7,s*.2);ctx.closePath();ctx.fill();
   ctx.fillStyle='rgba(255,255,244,.9)';ctx.beginPath();ctx.moveTo(0,-s*1.1);ctx.lineTo(s*.25,-s*.1);ctx.lineTo(-s*.2,s*.1);ctx.closePath();ctx.fill();ctx.restore()}
-/* the pieces at rest (drawOrbs): they glide to their place and turn gold at the dodge, wait, fade if the series fails; hidden once the riposte lets them go */
+/* the charge of the lantern: halo that grows with the pieces taken in, motes in orbit, a ring at each arrival (al = 0..1) */
+function frzCharge(lp,n,al,L){if(al<=0)return;const Z=FRZ,c=Math.min(n,Z.cap);
+  glowC(lp.x,lp.y,Z.halo[0]+Z.halo[1]*c,'255,214,120',al*Math.min(.85,.2+.09*c));
+  for(let j=0;j<c;j++){const a=gt*1.8+j*2.4,r=15+(j%3)*3.5;glowC(lp.x+Math.cos(a)*r,lp.y+Math.sin(a)*r*.8,6,'255,236,170',al*.9)}
+  if(L)for(const q of L){const u=(gt-q.t-Z.glide)/Z.ring;if(u>=0&&u<1){ctx.strokeStyle=`rgba(255,236,170,${al*.8*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lp.x,lp.y,10+22*u,0,Math.PI*2);ctx.stroke()}}}
+/* the pieces on their way to the lantern, and its charge (drawOrbs); hidden once the riposte lets them go; fades if the series fails */
 function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;
   if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='volley'&&(gt-S.cnt.t)/S.cnt.dur>=CNT2.from)return;
   const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;
-  const c=hitPt();
-  for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1),e=eout(u),sl=frzSlot(q.i);
-    frzPiece(lerp(c.x,sl.x,e),lerp(c.y,sl.y,e),FRZ.size,Math.atan2(c.y-sl.y,c.x-sl.x)+Math.PI/2+Math.sin(gt*1.6+q.i)*.15,off,u)}}
+  const c=hitPt(),lp=frzLamp();let n=0;
+  for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1);
+    if(u<1){const e=eout(u),o=bz(c,{x:lerp(c.x,lp.x,.5),y:Math.min(c.y,lp.y)-34},lp,e);frzPiece(o.x,o.y,FRZ.size*(1-.5*u),Math.atan2(lp.y-c.y,lp.x-c.x)+Math.PI/2,off,.4+.6*u)}else n++}
+  frzCharge(lp,n,off,L)}
 /* the Voice's face cracks like a mirror: radial cracks with a branch, white with a gold edge, growing with g (0..1) */
 function voiceCrack(V,g,al){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   for(let i=0;i<FRZ.n;i++){const a=i/FRZ.n*Math.PI*2+criH(i,7)*.5,L=FRZ.len*(.55+criH(i,8)*.6)*eout(g),m=[V.x,V.y],P=[m];
@@ -41,18 +47,19 @@ function voiceCrack(V,g,al){if(g<=0||al<=0)return;ctx.save();ctx.lineCap='round'
     criLn(P,`rgba(255,214,120,${.5*al})`,4);criLn(P,`rgba(255,255,244,${.95*al})`,1.6);
     if(i%2===0){const b=P[2],a2=a+(i%4?.7:-.7),L2=L*.35;criLn([b,[b[0]+Math.cos(a2)*L2,b[1]+Math.sin(a2)*L2*1.25]],`rgba(255,255,244,${.8*al})`,1.1)}}
   ctx.restore()}
-/* volley: the golden pieces that hung in the air leave all together and strike her face; it cracks like a mirror */
+/* volley: the golden pieces leave the lantern of the staff all together and strike her face; it cracks like a mirror */
 function counterVolley(k){
   const p=voicePos(0),V={x:p.x,y:p.y-84},A=hitPt(),L=S.frz||[],e=(k-CNT2.from)/(CNT2.to-CNT2.from);
   if(k>CNT2.from&&k<CNT2.to){
-    const m0={x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)},v=e*CNT2.reach;
-    if(L.length){   // all at once, each from its own place, each by its own curve
-      L.forEach(q=>{const sl=frzSlot(q.i);if(v>0&&v<1){const o=bz(sl,{x:lerp(sl.x,V.x,.5),y:m0.y+[-70,40,-130,-20,60,-100,10,-50][q.i%8]*.8},V,v);frzPiece(o.x,o.y,FRZ.size,Math.atan2(V.y-o.y,V.x-o.x)+Math.PI/2,1,1)}});
+    const lp=frzLamp(),m0={x:lerp(lp.x,V.x,.5),y:lerp(lp.y,V.y,.5)},v=e*CNT2.reach;
+    if(L.length){   // all at once, from the lantern, each by its own curve; the charge goes out as they leave
+      frzCharge(lp,L.length,1-clamp(v*1.5,0,1));
+      L.forEach(q=>{if(v>0&&v<1){const o=bz(lp,{x:m0.x,y:m0.y+[-70,40,-130,-20,60,-100,10,-50][q.i%8]*.8},V,v);frzPiece(o.x,o.y,FRZ.size,Math.atan2(V.y-o.y,V.x-o.x)+Math.PI/2,1,1)}});
       if(v>=1)faceRing(V,v)}
     else{   // no piece kept (never expected after a clean series): the three orbs of before
       glowC(S.orbX,S.orbY,40,'255,230,160',.7*(1-e));
       [[-70,0],[40,.14],[-130,.28]].forEach(([dy,r])=>{const v2=e*CNT2.reach-r;
-        if(v2>0&&v2<1){const q=bz(A,{x:m0.x,y:m0.y+dy*.8},V,v2);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
+        if(v2>0&&v2<1){const q=bz(A,{x:lerp(A.x,V.x,.5),y:lerp(A.y,V.y,.5)+dy*.8},V,v2);glowC(q.x,q.y,50,'255,246,204',.95);ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(q.x,q.y,15,0,Math.PI*2);ctx.fill()}
         else faceRing(V,v2)})}
     counterImpact(V,e)}
   if(L.length)voiceCrack(V,clamp((e*CNT2.reach-1)/.45,0,1),1-clamp((k-FRZ.fade)/(1-FRZ.fade),0,1))}

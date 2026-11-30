@@ -545,3 +545,5 @@
 - Contre des volées de la Voix : chaque éclat esquivé reste suspendu et devient doré ; après une série sans faute, tous repartent ensemble vers elle et son visage se fêle comme un miroir.
 - Phase I du Chapitre II : derrière l'ogive et les petites arches, la mer de nuit glisse en deux bandes, les mâts d'épaves roulent lentement, la brume dérive devant et derrière, et la lune scintille sur l'eau.
 - De temps en temps (20 à 40 s), une grosse vague sombre passe et fait pencher les mâts un peu plus.
+- Phase I du Chapitre II : la salle est close, une voûte sombre entre deux piliers, un grand treuil sous la poutre dont les chaînes tiennent la trappe, un escalier à gauche et un miroir fêlé ; le treuil tressaute aux grosses attaques, les gouttes font des ronds, les cordages se balancent.
+- Au passage vers la phase II, le treuil tourne, les chaînes se tendent et soulèvent la trappe. Au contre des volées, les éclats esquivés chargent la lanterne du bâton, puis partent ensemble vers la Voix.
