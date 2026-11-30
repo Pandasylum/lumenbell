@@ -454,8 +454,11 @@ function glowC(x,y,r,rgb,a){if(a<=0||r<=0)return;let s=GLC[rgb];
 let SHARD_SP=null;
 function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElement('canvas');c.width=72;c.height=84;const g=c.getContext('2d'),s=34;g.translate(36,42);
   /* maquette (eclatM): pale glass with a white edge, the only non-violet threat of the phase */
-  g.beginPath();g.moveTo(0,-s);g.lineTo(s*.5,-s*.1);g.lineTo(s*.14,s*.85);g.lineTo(-s*.46,s*.18);g.closePath();g.fillStyle='rgba(214,240,250,.8)';g.fill();
-  g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke();
+  const P=()=>{g.beginPath();g.moveTo(0,-s);g.lineTo(s*.5,-s*.1);g.lineTo(s*.14,s*.85);g.lineTo(-s*.46,s*.18);g.closePath()};
+  g.lineJoin='round';P();g.strokeStyle='rgba(20,6,50,.75)';g.lineWidth=5;g.stroke();   // dark underlay: the shard stands out from any background
+  P();{const q=g.createLinearGradient(-s*.4,-s,s*.5,s*.85);q.addColorStop(0,'#ffffff');q.addColorStop(.38,'#9ff0ff');q.addColorStop(.72,'#c9a2ff');q.addColorStop(1,'#ff9ee0');g.fillStyle=q;g.fill()}
+  g.save();P();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.2,-s*.1);g.lineTo(-s*.12,s*.3);g.lineTo(-s*.46,s*.18);g.closePath();g.fill();g.restore();
+  P();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();   // clear edge
   return SHARD_SP=c}
 let TW_G=null;
 const tearGrad=()=>TW_G||(TW_G=(()=>{const g=ctx.createLinearGradient(0,-100,0,8);g.addColorStop(0,'rgba(206,196,255,.96)');g.addColorStop(.35,'rgba(112,96,214,.92)');g.addColorStop(1,'rgba(28,18,84,.94)');return g})());
@@ -527,7 +530,7 @@ function drawOrbs(){
       if(a<=0)continue;
       ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
       if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
-      glowC(0,0,s*2,'190,150,255',.4);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
+      glowC(0,0,s*2.2,'170,225,255',.62);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
     }else if(th.k==='cri'){
       criDraw(th)
     }else if(th.k==='cwave'){

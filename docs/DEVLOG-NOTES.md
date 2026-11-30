@@ -547,3 +547,4 @@
 - De temps en temps (20 à 40 s), une grosse vague sombre passe et fait pencher les mâts un peu plus.
 - Phase I du Chapitre II : la salle est close, une voûte sombre entre deux piliers, un grand treuil sous la poutre dont les chaînes tiennent la trappe, un escalier à gauche et un miroir fêlé ; le treuil tressaute aux grosses attaques, les gouttes font des ronds, les cordages se balancent.
 - Au passage vers la phase II, le treuil tourne, les chaînes se tendent et soulèvent la trappe. Au contre des volées, les éclats esquivés chargent la lanterne du bâton, puis partent ensemble vers la Voix.
+- Phase I du Chapitre II : la lanterne du Veilleur éclaire le mur de gauche d'ambre (pierres ocre, mousse vert-de-gris, escalier visible, miroir au reflet chaud), l'arrière-salle de la voûte est en pierre lisible, et les éclats des attaques sont plus vifs, avec un liseré clair.
