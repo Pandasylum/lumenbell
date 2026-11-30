@@ -77,14 +77,13 @@ function layerC(){const c=ctx;c.save();c.translate(0,dy());sol(c);brume(c,448,30
 /* live: the pool of lantern light that repaints the stone, and the red of the Elder on the floor (maquette draw(): overlay + screen on the ground row) */
 const LANT={x:327,y:MG-166};
 function lights(hx,bx,f){const c=ctx;c.save();c.beginPath();c.rect(0,GY-2,W,H);c.clip();
- c.translate(hx,GY+6);c.scale(1,.42);let g=c.createRadialGradient(0,0,0,0,0,270*f);g.addColorStop(0,'rgba(255,222,120,.75)');g.addColorStop(.45,'rgba(255,196,96,.26)');g.addColorStop(1,'rgba(255,190,90,0)');c.globalCompositeOperation='overlay';c.fillStyle=g;c.fillRect(-300,-300,600,600);c.globalCompositeOperation='screen';c.globalAlpha=.45;c.fillRect(-300,-300,600,600);c.restore()}
+ c.translate(hx,GY+6);c.scale(1,.42);let g=c.createRadialGradient(0,0,0,0,0,270*f);g.addColorStop(0,'rgba(255,222,120,.75)');g.addColorStop(.45,'rgba(255,196,96,.26)');g.addColorStop(1,'rgba(255,190,90,0)');c.globalCompositeOperation='overlay';c.fillStyle=g;c.fillRect(-300,-300,600,600);c.globalCompositeOperation='screen';c.globalAlpha=.45;c.fillRect(-300,-300,600,600);c.restore();
+ gl(c,hx,GY-166,200*f,'255,221,112',.46)}
 return{layerA,layerC,lights,LANT,chaine}})();
 function bg1(){
   bgLayer('1a',0,GY+2,CALE.layerA);
-  // the hatch from the mirror hall, seen from below: its opening in the beams and the broken chain hanging (the cold light cone of the old hold is gone: not in the maquette)
+  // the hatch from the mirror hall, seen from below: only its dark opening in the beams (the light cone, the brackets and the broken chain of the old hold are gone: not in the maquette)
   {const hx=HATCH.x;ctx.fillStyle='#050a0b';ctx.fillRect(hx-60,0,120,30);
-   ctx.fillStyle='#3a1e10';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(hx+sd*60,30);ctx.lineTo(hx+sd*58,62);ctx.lineTo(hx+sd*50,60);ctx.lineTo(hx+sd*50,30);ctx.fill()}
-   chainLinks(hx-56,32,hx-50+Math.sin(rt*.8)*4,74,0,'#5a3018');
    if(S.camDY>0){ctx.fillStyle='#0b1618';ctx.fillRect(-20,-S.camDY-20,W+40,S.camDY+20);const sg=ctx.createLinearGradient(0,-S.camDY,0,0);sg.addColorStop(0,'rgba(79,224,204,.25)');sg.addColorStop(1,'rgba(79,224,204,.05)');ctx.fillStyle=sg;ctx.fillRect(hx-60,-S.camDY,120,S.camDY);
      ctx.strokeStyle='rgba(205,250,242,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx-60,-S.camDY);ctx.lineTo(hx-60,0);ctx.moveTo(hx+60,-S.camDY);ctx.lineTo(hx+60,0);ctx.stroke()}}
   ctx.lineCap='butt';ctx.lineWidth=3;
