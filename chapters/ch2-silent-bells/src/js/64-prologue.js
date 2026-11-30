@@ -294,7 +294,7 @@ function spawn(){
 function scatterWay(){const M=SP.mirror,A=M.area,nW=M.turns[0]+Math.floor(Math.random()*(M.turns[1]-M.turns[0]+1)),w=[];
     while(w.length<nW){let q;for(let i=0;i<8;i++){q={x:A.x0+Math.random()*(A.x1-A.x0),y:A.y0+Math.random()*(A.y1-A.y0)};const p=w[w.length-1];if(!p||Math.hypot(q.x-p.x,q.y-p.y)>200)break}w.push(q)}return w}
 function P2(stage,f,b,final,rage){
-  const T=[],K=vdk(),gap=VX.gap[K],casts=[],O=SP.orb;let t=b;
+  const T=[],K=vdk(),gap=rage===2&&K==='hard'?Math.max(VX.gap[K],lateGap()):VX.gap[K],casts=[],O=SP.orb;let t=b;   // Hard, rage 2 (the Echoes): the floor between impacts covers the whole recovery after a late press
   const cast=(kind,fn)=>(...a)=>{const n=T.length;fn(...a);casts.push({kind,ths:T.slice(n)})};
   // an orb: charge at the face, then its flight (by type: SP.orb); `ty` only for the orbs of a volley (and the answers that replay them); step = pause before the next shot
   const orb=(real,src,vsi,ty,step)=>{const tl=t+O.charge*f;T.push({k:'orb',t0:t,tl,ti:tl+O.type[ty||'normal'].fly*f,real,src:src||0,vsi,ty});t+=(step==null?.44:step)*f};
