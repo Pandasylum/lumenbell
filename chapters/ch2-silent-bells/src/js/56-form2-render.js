@@ -258,7 +258,7 @@ function cineBoss(){
     const C=CINE_P2;
     // the anchor slips off his back and plants itself behind him
     S.noAnchor=t>.6;
-    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an'))CA.boom(0,862,GY)}
+    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
     // the King kneels and tolls one last time; the parasite's light shows in his heart
     const sink=eio(clamp((t-1)/.8,0,1))*45;
     if(t<1)S.shake=Math.max(S.shake,3);
@@ -280,11 +280,10 @@ function cineBoss(){
 }
 function cineOverlay(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
-  const fk=gt-(S.flashT||-9);if(fk<.45&&!(ph===3&&k==='in'&&t>1.5&&t<11.5))fadeAll(.55*(S.flashA||1)*(1-fk/.45),'235,245,255');
+  const fk=gt-(S.flashT||-9);if(fk<.45&&!(ph===3&&k==='in'&&t>1.5&&t<11.5))fadeAll(.55*(1-fk/.45),'235,245,255');
   if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
   if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
-  if(ph===1&&k==='out')fadeAll(CA.hold(t));   // the held breath before the last impact
   if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
