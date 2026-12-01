@@ -13,6 +13,8 @@
 html:not(.lb-go) body *{visibility:hidden}
 html:not(.lb-go) #gate,html:not(.lb-go) #gate *{visibility:visible}
 #gate .btn{--lantern:#ffe066;--lanternRgb:255,224,102}
+#gate .btn{visibility:hidden}
+html.lb-ready #gate .btn{visibility:visible}
 :root{
   --night:#090c16;
   --matter:#2a3150;
@@ -1786,7 +1788,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arro
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);
 addEventListener('resize',layout);
 addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-lang();requestAnimationFrame(frame);
+lang();requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté : le bouton de l'écran de démarrage devient visible (css : #gate .btn)
 if(backN){$('gate').hidden=true;LB.lift();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
 })();
 </script>
