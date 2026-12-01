@@ -4540,14 +4540,19 @@ const P4DA=(()=>{
     if(WH&&gt>=WH.ta&&!WH.s1){WH.s1=1;MUSIC.fx('whoosh');S.shake=Math.max(S.shake,8)}
     const GR=S.finalDone&&S.p4glas?S.p4glas:null;
     if(GR){const back=GR.back!=null?1-D.eio(D.S01(gt,GR.back,1.2)):0,ret=0,fall=Math.max(D.eio(D.S01(gt,GR.a,.9)),back),C=D.CHUTE,BX=D.TX+C.tete.x,BY=D.G-34,post=GR.tb!=null&&gt>GR.tb&&S.mode==='ko'?gt-GR.tb:-1,KN=S.threats.filter(t=>t.k==='sbl'&&t.knell);
-      let rock=0;for(const th of KN){const u=(gt-th.tl)/(th.ti-th.tl+.3);if(u>0&&u<1)rock=Math.max(rock,Math.sin(u*Math.PI*2)*(1-u))}
+      let rock=0;for(const th of KN){const u=(gt-th.t0)/(th.ti-th.t0+.3);if(u>0&&u<1)rock=Math.max(rock,Math.sin(u*Math.PI*2)*(1-u)*1.6)}   // she swings the bell from the start of the tell
       if(post>=0&&post<.6)rock=Math.max(rock,Math.sin(post/.6*Math.PI*3)*(1-post/.6));   // l'onde frappe : la cloche vacille
       eds.push(p=>{let i=0;for(const n in p){const q=p[n],Q=C[n];if(!Q||n==='cape')continue;i++;
         if(n==='tete'){q.x=D.lp(q.x,BX,fall);q.y=D.lp(q.y,BY-28,fall);q.r=D.lp(q.r||0,0,fall)+rock*.12;q.sx=D.lp(q.sx||1,Q.sx,fall);q.sy=D.lp(q.sy||1,Q.sy,fall);if(fall>.5)q.z=-2;continue}
         const k=Math.max(D.eio(D.S01(gt,GR.a+(i%7)*.06,.6)),back);q.x=D.lp(q.x,D.TX+Q.x,k);q.y=D.lp(q.y,D.G+Q.y,k*k);q.r=D.lp(q.r||0,Q.r,k);q.sx=D.lp(q.sx||1,Q.sx,k);q.sy=D.lp(q.sy||1,Q.sy,k);if(k>.5)q.z=-2}});
       meds.push(m=>{m.x=D.lp(m.x,BX,fall);m.y=D.lp(m.y,BY-150+rock*6,fall);m.r=D.lp(m.r,58,fall);if(fall>.5)m.brise=true});
-      fxs.push(c=>{for(const th of KN){if(gt<th.tl||gt>th.ti+.4)continue;const k=D.S01(gt,th.tl,th.ti-th.tl),x=D.lp(BX+40,D.IMP.x+10,k);   // le glas : une onde de la cloche au Veilleur
-          for(let j=0;j<3;j++){c.strokeStyle=`rgba(255,240,200,${(.9-j*.25)*(1-D.S01(gt,th.ti,.4))})`;c.lineWidth=5-j*1.4;c.beginPath();c.ellipse(x-j*16,D.IMP.y,20+j*6,70+j*8,0,Math.PI*.55,Math.PI*1.45);c.stroke()}}
+      fxs.push(c=>{for(const th of KN){if(gt<th.t0||gt>th.ti+.45)continue;
+          if(gt<th.ti){const a=D.S01(gt,th.t0,Math.max(.05,th.ti-th.t0));D.gl(c,BX,BY-40,GLAS_FX.glow*(.5+.5*a),'255,226,150',.45+.5*a);
+            const rr=GLAS_FX.ring*(1-a)+40;c.strokeStyle='rgba(10,4,2,.6)';c.lineWidth=7;c.beginPath();c.ellipse(BX,BY-40,rr,rr*.7,0,0,Math.PI*2);c.stroke();c.strokeStyle=`rgba(255,240,200,${.5+.5*a})`;c.lineWidth=3.5;c.stroke()}
+          if(gt<th.tl)continue;const k=D.S01(gt,th.tl,th.ti-th.tl),x=D.lp(BX+40,D.IMP.x+10,k),fa=1-D.S01(gt,th.ti,.45),sc=1+.5*k;   // le glas : l'onde, de la cloche au Veilleur
+          for(let j=0;j<3;j++){const ex=x-j*18,ry=(70+j*8)*sc,rx=(20+j*6)*sc;c.strokeStyle=`rgba(10,4,2,${.55*fa})`;c.lineWidth=(GLAS_FX.w-j*1.6)+4;c.beginPath();c.ellipse(ex,D.IMP.y,rx,ry,0,Math.PI*.55,Math.PI*1.45);c.stroke();
+            c.strokeStyle=`rgba(255,240,200,${(1-j*.22)*fa})`;c.lineWidth=GLAS_FX.w-j*1.6;c.stroke()}
+          D.gl(c,x,D.IMP.y,70*sc,'255,226,150',.5*fa);if(gt>=th.ti)D.sparks(c,D.IMP.x+10,D.IMP.y,(gt-th.ti)/.45,16,90,'#fff3c4',th.ti*7|0)}
         if(GR.t0!=null&&gt>GR.t0&&post<0&&!ret){const k=D.S01(gt,GR.t0,GR.tb-GR.t0);D.ring(c,BX,BY-150,220*(1-k)+30,150*(1-k)+20,`rgba(220,255,255,${k})`,2+5*k)}   // il tient : elle aspire tout vers elle
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
@@ -4563,6 +4568,7 @@ const P4DA=(()=>{
     if(c){const tt=gt-c.t0;D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});
       if(!c.sh&&tt>=c.hitAt&&c.rage){c.sh=1;S.shake=Math.max(S.shake,c.sp==='glas'?34:24)}}   // la foudre secoue l'écran (visuel seulement)
     ctx.restore()}
+  const GLAS_FX={glow:150,ring:150,w:8};
   const R4=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
   return{ok,tour,fx}})();
 const CNT2={from:.22,to:.7,reach:3};
