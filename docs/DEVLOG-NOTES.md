@@ -574,3 +574,4 @@
 
 ## 2026-12-01 · docs/menage
 - Ce que le joueur verra : rien de visible. Ménage de documentation (index de `DECISIONS.md`, `CHANGEMENTS.md`).
+- Ce que le joueur verra : rien de visible ; nettoyage interne du Chapitre I (code mort retiré).
