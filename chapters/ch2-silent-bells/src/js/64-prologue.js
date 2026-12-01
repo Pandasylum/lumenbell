@@ -1,9 +1,9 @@
 /* ---------- Prologue: the silent coast (docs/CH2-SPEC.md, intro) ---------- */
 /* intro in the series frame (LB.cine, shared/js/24-cine.js, as in Ember Bridge): one shot per carton, durations in CINE_D
    (6 to 7 s, as in Chapter I); the module fades each carton in and out (LB.CINE_T.fade), shows the caption under the image
-   and the Skip button; then the title shot (no caption). Shots: A the coast in the mist, B the dark Lighthouse out at sea,
-   C the beach with the boats that no longer go out, D the Lighthouse's top, a faint glimmer up there; E (title) the
-   Watcher comes onto the shore. */
+   and the Skip button; then the title shot (no caption). Shots (mock-up A17): A the coast in the mist, B the dark Lighthouse out at sea,
+   C the beach with the boats that no longer go out, D the Lighthouse's empty belfry, a turquoise glimmer up there; E (title) the
+   Watcher seen from behind on the shore. */
 /* carton durations of this chapter (s): intro A to E, outro (epilogue) 1 to 5 */
 const CINE_D={intro:[6,7,7,7,6],outro:[7,6,6,7,7]};
 const PRO_T={walk:1.4,titleAt:.6};
@@ -14,78 +14,10 @@ const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, l
   _('The ships no longer return. The fishermen say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend."),
   _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
 const PSFX=[[0,'swell'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];
-/* ---- pieces of the coast, shared by the intro and the outro ---- */
-function skyGrad(top,bot,y1){const g=ctx.createLinearGradient(0,0,0,y1);g.addColorStop(0,top);g.addColorStop(1,bot);ctx.fillStyle=g;ctx.fillRect(-40,-40,W+80,y1+40)}
-/* the sea from y0 down: colour stops, swell lines */
-function seaBand(y0,c0,c1,a){const g=ctx.createLinearGradient(0,y0,0,H);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.fillRect(-40,y0,W+80,H-y0+40);
-  ctx.strokeStyle=`rgba(170,235,225,${a})`;ctx.lineWidth=1.2;for(let i=0;i<10;i++){const y=y0+4+i*i*2.2,ph=rt*.5+i;ctx.beginPath();for(let x=-40;x<=W+40;x+=30){const yy=y+Math.sin(x*.018+ph)*(1+i*.5);x>-40?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke()}}
-/* mist banks drifting along the coast */
-function mist(y,n,a,sp){for(let i=0;i<n;i++){const x=((i*260+rt*sp*(1+i%3*.3))%(W+520))-260,yy=y+Math.sin(i*1.7)*18;const g=ctx.createRadialGradient(x,yy,10,x,yy,220);g.addColorStop(0,`rgba(170,200,200,${a})`);g.addColorStop(1,'rgba(170,200,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,yy,240,52,0,0,Math.PI*2);ctx.fill()}}
-/* the Drowned Lighthouse itself (stone, before the tower of bells): base on its reef at (x, y), scale s; glim = turquoise
-   glimmer up in the lantern room (0..1); sub = how much of the base is under water (0..1) */
-function lighthouse(x,y,s,glim){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
-  ctx.fillStyle='#060c0e';ctx.beginPath();ctx.moveTo(-80,0);ctx.lineTo(-56,-18);ctx.lineTo(-20,-22);ctx.lineTo(30,-16);ctx.lineTo(70,-6);ctx.lineTo(90,0);ctx.closePath();ctx.fill();
-  const g=ctx.createLinearGradient(-34,0,34,0);g.addColorStop(0,'#0b1214');g.addColorStop(.45,'#2a3a3c');g.addColorStop(1,'#080e10');ctx.fillStyle=g;
-  ctx.beginPath();ctx.moveTo(-34,-14);ctx.lineTo(-22,-250);ctx.lineTo(22,-250);ctx.lineTo(34,-14);ctx.closePath();ctx.fill();
-  ctx.fillStyle='rgba(0,0,0,.35)';for(const y0 of[-60,-120,-180])ctx.fillRect(-32+(-y0)*.045,y0,64-(-y0)*.09,6);
-  ctx.fillStyle='#030607';for(const [wy,wx] of[[-90,-4],[-150,3],[-205,-3]])ctx.fillRect(wx-3,wy,6,12);
-  ctx.fillStyle='#0d1618';ctx.fillRect(-32,-258,64,8);ctx.strokeStyle='#0d1618';ctx.lineWidth=2;for(let i=-28;i<=28;i+=7){ctx.beginPath();ctx.moveTo(i,-258);ctx.lineTo(i,-270);ctx.stroke()}
-  ctx.fillStyle='#0a1214';ctx.fillRect(-16,-296,32,38);ctx.fillStyle='rgba(30,50,52,.9)';ctx.fillRect(-12,-292,24,28);
-  ctx.strokeStyle='#050a0b';ctx.lineWidth=2;for(const i of[-4,4]){ctx.beginPath();ctx.moveTo(i,-292);ctx.lineTo(i,-264);ctx.stroke()}
-  ctx.fillStyle='#0a1214';ctx.beginPath();ctx.moveTo(-20,-296);ctx.lineTo(0,-318);ctx.lineTo(20,-296);ctx.closePath();ctx.fill();
-  if(glim>0){ctx.globalCompositeOperation='lighter';glow(0,-278,40,'rgba(79,224,204,.9)',glim);ell(0,-278,2.5,3.5,`rgba(220,255,248,${glim})`);ctx.globalCompositeOperation='source-over'}
-  ctx.restore()}
-/* a fishing village on the shore: houses, a chapel with its bell, all dark (lit = window light 0..1) */
-function village(x0,y,lit){ctx.fillStyle='#071014';
-  for(const [x,w,h] of[[0,46,40],[54,38,30],[100,52,46],[170,40,34],[218,48,40]]){ctx.fillRect(x0+x,y-h,w,h);ctx.beginPath();ctx.moveTo(x0+x-4,y-h);ctx.lineTo(x0+x+w/2,y-h-18);ctx.lineTo(x0+x+w+4,y-h);ctx.fill();
-    if(lit>0){ctx.fillStyle=`rgba(255,207,122,${lit*(.6+.3*Math.sin(rt*2+x))})`;ctx.fillRect(x0+x+w/2-4,y-h+12,7,8);ctx.fillStyle='#071014'}}
-  ctx.fillRect(x0+290,y-96,26,96);ctx.beginPath();ctx.moveTo(x0+286,y-96);ctx.lineTo(x0+303,y-122);ctx.lineTo(x0+320,y-96);ctx.fill();
-  ctx.fillStyle='#0c1a1c';ctx.beginPath();ctx.moveTo(x0+294,y-70);ctx.quadraticCurveTo(x0+303,y-84,x0+312,y-70);ctx.lineTo(x0+313,y-62);ctx.lineTo(x0+293,y-62);ctx.fill()}
-/* a boat pulled up on the sand, keel up */
-function boat(x,y,s,up){ctx.save();ctx.translate(x,y);ctx.scale(s,up?-s:s);ctx.fillStyle='#120d09';ctx.beginPath();ctx.moveTo(-50,-14);ctx.quadraticCurveTo(0,8,50,-18);ctx.lineTo(44,-4);ctx.quadraticCurveTo(0,10,-44,-2);ctx.closePath();ctx.fill();ctx.restore()}
-function drawPrologue(t){
-  const shot=PRO_SHOTS.filter(s=>t>=s).length-1,ts=t-PRO_SHOTS[shot],drift=ts*5;
-  ctx.save();
-  if(shot===0){ // A: the coast in the mist
-    skyGrad('#070c10','#2a3a3e',330);mist(150,4,.18,10);
-    ctx.translate(-drift,0);
-    ctx.fillStyle='#0b1619';ctx.beginPath();ctx.moveTo(-40,300);[[120,280],[300,292],[480,276],[700,290],[1000,284]].forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(1000,330);ctx.lineTo(-40,330);ctx.fill();
-    seaBand(330,'#1d3236','#071214',.14);
-    ctx.fillStyle='#0a1012';ctx.beginPath();ctx.moveTo(-40,H);ctx.lineTo(-40,380);ctx.quadraticCurveTo(300,350,560,372);ctx.quadraticCurveTo(760,392,1000,360);ctx.lineTo(1000,H);ctx.fill();
-    village(120,372,.25);
-    ctx.translate(drift,0);mist(330,5,.32,16);mist(420,4,.28,-12)}
-  else if(shot===1){ // B: the Lighthouse out at sea, dark
-    skyGrad('#05090c','#1c2c30',300);mist(120,3,.14,8);
-    seaBand(300,'#14292d','#040b0d',.16);
-    lighthouse(640-drift*.6,306,.62,0);
-    for(let i=0;i<4;i++){const k=(rt*.3+i*.25)%1;ctx.strokeStyle=`rgba(220,245,240,${.25*Math.sin(Math.PI*k)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(640-drift*.6,307,40+k*30,3+k*2,0,Math.PI,0);ctx.stroke()}
-    mist(290,5,.26,14)}
-  else if(shot===2){ // C: the beach, boats keel up, empty moorings
-    skyGrad('#060a0d','#22343a',310);mist(170,3,.15,9);
-    seaBand(310,'#18303a','#050c0e',.15);
-    lighthouse(860,312,.22,0);
-    ctx.translate(-drift,0);
-    ctx.fillStyle='#14110d';ctx.beginPath();ctx.moveTo(-40,H);ctx.lineTo(-40,400);ctx.quadraticCurveTo(400,382,1000,410);ctx.lineTo(1000,H);ctx.fill();
-    for(const x of[120,190,620,700,770]){ctx.fillStyle='#0a0806';ctx.fillRect(x,350,6,64);ctx.strokeStyle='rgba(60,40,24,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+3,366);ctx.quadraticCurveTo(x+40,400,x+80,374);ctx.stroke()}
-    boat(330,420,1.3,true);boat(480,432,1.1,true);boat(880,424,1,false);
-    ctx.fillStyle='#071014';for(const x of[560,590]){ctx.beginPath();ctx.moveTo(x,412);ctx.lineTo(x+6,370);ctx.arc(x+8,362,7,0,Math.PI*2);ctx.lineTo(x+16,412);ctx.closePath();ctx.fill()}
-    ctx.translate(drift,0);
-    ctx.fillStyle='#0a0f10';ctx.fillRect(760-drift*.3,320,3,-60);ctx.fillRect(748-drift*.3,288,26,2); // a mast out of the water
-    mist(360,4,.22,12)}
-  else{ // D: the Lighthouse's top, a glimmer; E: the same, the Watcher comes onto the shore
-    skyGrad('#04080b','#1a2b30',330);mist(110,3,.12,8);
-    seaBand(330,'#132a2e','#040b0d',.15);
-    const z=1+.06*eio(clamp((t-PRO_SHOTS[3])/8,0,1));ctx.save();ctx.translate(700,330);ctx.scale(z,z);ctx.translate(-700,-330);
-    lighthouse(700,336,.95,.55+.35*Math.sin(t*2.2));ctx.restore();
-    ctx.fillStyle='#0a1012';ctx.beginPath();ctx.moveTo(-40,H);ctx.lineTo(-40,GY-8);ctx.quadraticCurveTo(300,GY-16,520,GY+6);ctx.quadraticCurveTo(580,GY+40,640,H);ctx.fill();
-    ctx.strokeStyle='rgba(220,245,240,.3)';ctx.lineWidth=1.5;for(let i=0;i<3;i++){const k=(rt*.3+i*.33)%1;ctx.beginPath();ctx.moveTo(520-k*40,GY+10+i*8);ctx.quadraticCurveTo(700,GY+20+i*12,W+40,GY+14+i*12);ctx.stroke()}
-    mist(400,3,.2,10);
-    if(shot>=4){const walk=eio(clamp(ts/PRO_T.walk,0,1)),hx=lerp(-40,W/2-60,walk);
-    LB.drawWatcher(ctx,hx,GY,walk<1?'walk':'idle',walk<1?t:rt);   // the Watcher of the series (shared/js/20-watcher.js)
-    if(ts>=PRO_T.walk&&once('land'))burst(W/2-60,GY,14,'#9fb6a0',3,.7,.3)}}
-  ctx.restore();
-  // particles
-  ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.fillRect(p.x+p.vx*q*30,p.y+p.vy*q*30+p.g*q*q*300,p.r,p.r)}ctx.restore();
+/* the shots are drawn by CDA.intro (63-cine-da.js, mock-up A17): the Stone Lighthouse of the game, the Watcher seen from behind in the title shot */
+function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can come with a slightly negative time (rAF stamp earlier than play()): no shot -1, no NaN
+  const shot=PRO_SHOTS.filter(s=>t>=s).length-1;
+  CDA.intro(shot,t-PRO_SHOTS[shot]);
   // the series title (LB.title, as in Chapter I); captions, fades and cuts are the frame's (LB.cine)
   LB.title(ctx,t,PRO_TITLE,{col:CH_COL[2],sub:_('Chapter II · Silent Bells','Chapitre II · Silent Bells')});
   PSFX.forEach((c,i)=>{if(t>=c[0]&&once('pfx'+i))MUSIC.fx(c[1])});
@@ -169,6 +101,16 @@ const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
    hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow.
    After the 4th blow the echoes take place in a circle round the Watcher and converge in one wave, as at the end of the Echoes rage (VOICE_FX.finish): a 5th dodge. */
 const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+/* grand spell « Lame de fond » (1st rage of the Elder, every difficulty; maquette c2-grands-sorts-fx SC.p2): three blocks, no anchor. He brings the fist back, strikes the hull behind him, the hull cracks, a wave
+   leaves the crack (block 1); second blow, bigger: a great blade of water carrying a plank (block 2), the plank is thrown at the Watcher (block 3). Seconds from the start of the spell, x f like the other spells
+   (the Normal's rhythm, the same in every difficulty); the maquette's durations are indicative, the blocking windows, the recovery and the floor between spells are the game's.
+   t0 = start of the gesture of each block (what the cue of the series reads), ti = impact (the maquette's `hits`), len = the whole picture (the crack closes at 9.2 -> 9.9, the rain stops at 10),
+   after = pause after the last block. The three blocks are 1 s apart at least (the last two: 1 s, as in the maquette). */
+const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9,   // tail: how long the last block stays in the list after its impact (the picture lasts after it)
+  /* extra elements by difficulty (the number of elements of a spell, not its rhythm): plank1 = Hard, a plank is carried by the 1st wave too (thrown at `throw`, lands at `ti`);
+     chain1 = a chain falls from the ceiling after the 1st wave and its plank (Hard), impact at that time; chain2 = after the 2nd wave and its plank, `chain2` s after the plank (Normal, Hard);
+     o = Hard: the 2nd blow comes `o` s later, to leave room for the plank and the chain of the 1st wave (the whole 2nd blow is moved) */
+  o:{easy:0,normal:0,hard:2.4},plank1:{hard:{throw:3.2,ti:4.2}},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -283,11 +225,11 @@ function spawn(){
   S.frz=null;S.frzOff=null;   // the pieces of the last volley are gone
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
-  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
+  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;const q=go(gen(stage,f,gt+.25,false,r));q.rage=q.rage||r;return}   // the counter of a rage gets the long charge (R_CNT.rage)
   if(!S.finalDone&&LB.rageState.isFinal(S,hasFinal)){
     S.finalDone=true;S.angerShown=true;S.roarT=gt;S.roarD=LB.BOSS_RULES.rageDur2;S.shake=10;
     banner(_('Final assault','Dernier assaut'),id===3&&!f2?'':[null,_('Funeral toll','Glas funèbre'),_('Chorus of reflections','Chœur des reflets'),_('Implosion','Implosion')][id]);
-    go(gen(1,f,gt+1.6,true));return}
+    go(gen(1,f,gt+1.6,true)).fin=1;return}
   go(gen(stage,f,gt+.25));
 }
 /* ---- Phase I · the Hollow Voice ---- */
@@ -460,21 +402,44 @@ function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElemen
   g.save();P();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.2,-s*.1);g.lineTo(-s*.12,s*.3);g.lineTo(-s*.46,s*.18);g.closePath();g.fill();g.restore();
   P();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();   // clear edge
   return SHARD_SP=c}
-let TW_G=null;
-const tearGrad=()=>TW_G||(TW_G=(()=>{const g=ctx.createLinearGradient(0,-100,0,8);g.addColorStop(0,'rgba(206,196,255,.96)');g.addColorStop(.35,'rgba(112,96,214,.92)');g.addColorStop(1,'rgba(28,18,84,.94)');return g})());
 /* an illusory orb: a thick dotted hollow ring (dark underlay so it reads on any background), no bright centre, no solid trail */
+/* the orbs made threatening (decision of 1 Dec 2026, visual only, drawn over LB.drawOrb / ghostOrb: shared/ untouched, the Tutorial keeps its orb).
+   thorns: `n` spikes round the orb, from r x `in` to r x `out`, turning at `spin` rad/s (x the type's speed); eye: a slit pupil that opens during the charge and stares at
+   the Watcher (`open` = share of the charge when it is fully open); motion: slow start then acceleration (`ease` = exponent of the flight, >1), a tremble of `jitter` px at the start;
+   wisps = ragged trail behind a real orb. An illusion keeps its hollow look: pale dotted thorns, hollow eye, no wisps (real / illusion still read as before). */
+const ORB_MENACE={n:9,in:1.05,out:1.7,spin:2.6,open:.6,ease:1.45,jitter:1.6,wisps:6,spd:{slow:.7,normal:1,fast:1.5}};
+function orbMenace(x,y,r,ty,ill,open,ang,al){if(al<=0)return;const Z=ORB_MENACE,OT=SP.orb.type[ty||'normal'],rg=OT.col.match(/\d+,\d+,\d+/)[0],sp=gt*Z.spin*(Z.spd[ty||'normal']||1);
+  ctx.save();ctx.globalAlpha*=al;
+  // the crown of thorns: dark underlay, then the type's colour (an illusion: pale, dotted)
+  ctx.beginPath();for(let i=0;i<Z.n;i++){const a=sp+i/Z.n*Math.PI*2,d=Math.PI/Z.n*.55,lo=r*Z.in,hi=r*(Z.out+(i%2?-.18:0)+.06*Math.sin(gt*9+i));
+    ctx.moveTo(x+Math.cos(a-d)*lo,y+Math.sin(a-d)*lo);ctx.lineTo(x+Math.cos(a)*hi,y+Math.sin(a)*hi);ctx.lineTo(x+Math.cos(a+d)*lo,y+Math.sin(a+d)*lo)}
+  if(ill){ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(241,233,255,.75)';ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([])}
+  else{ctx.lineJoin='miter';ctx.strokeStyle='rgba(14,3,26,.95)';ctx.lineWidth=3.5;ctx.stroke();ctx.fillStyle=`rgba(${rg},.95)`;ctx.fill();ctx.strokeStyle='rgba(250,244,255,.8)';ctx.lineWidth=1;ctx.stroke()}
+  // the eye: dark iris, slit pupil turned to the Watcher, opening during the charge
+  const o=Math.min(1,open/Z.open),ex=Math.cos(ang)*r*.18,ey=Math.sin(ang)*r*.18;
+  if(o>0){ctx.save();ctx.translate(x+ex,y+ey);ctx.beginPath();ctx.ellipse(0,0,r*.62,r*.62*Math.max(.08,o),ang,0,Math.PI*2);
+    if(ill){ctx.strokeStyle='rgba(241,233,255,.8)';ctx.lineWidth=1.4;ctx.stroke()}
+    else{ctx.fillStyle='#12031f';ctx.fill();ctx.strokeStyle=`rgba(${rg},1)`;ctx.lineWidth=1.8;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(0,0,r*.12,r*.5*o,ang+Math.PI/2,0,Math.PI*2);ctx.fillStyle='#fff7ff';ctx.fill();glowC(0,0,r*.9,rg,.35*o)}
+    ctx.restore()}
+  ctx.restore()}
+/* ragged wisps behind a real orb in flight (instead of a soft halo only) */
+function orbWisps(pts,r,ty){const Z=ORB_MENACE,rg=SP.orb.type[ty||'normal'].col.match(/\d+,\d+,\d+/)[0];ctx.save();ctx.lineCap='round';
+  for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1],f=1-j/pts.length;for(let k=0;k<2;k++){const s=(k?1:-1)*r*.6*f*(1+.4*Math.sin(gt*30+j*2+k));
+    ctx.strokeStyle=`rgba(${rg},${.7*f})`;ctx.lineWidth=2.4*f+.5;ctx.beginPath();ctx.moveTo(a.x,a.y+s*.6);ctx.lineTo(b.x+Math.sin(gt*40+j)*3,b.y+s);ctx.stroke()}}ctx.restore()}
 function ghostOrb(x,y,r,al){ctx.save();ctx.globalAlpha*=al;glowC(x,y,r*2.7,'190,160,255',.55);
   const R=r*1.12,lw=Math.max(3,r*.3),TAU2=Math.PI*2;ctx.lineCap='butt';ctx.setLineDash([]);ctx.strokeStyle='rgba(20,8,40,.9)';ctx.lineWidth=lw+4;ctx.beginPath();ctx.arc(x,y,R,0,TAU2);ctx.stroke();
   ctx.setLineDash([R*.53,R*.31]);ctx.lineDashOffset=-gt*34;ctx.strokeStyle='#f1e9ff';ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.restore()}
 function tearDrop(x,y,r,a,al){ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,-r*2.3);ctx.bezierCurveTo(r*.5,-r*1.1,r,-r*.6,r,0);ctx.arc(0,0,r,0,Math.PI);ctx.bezierCurveTo(-r,-r*.6,-r*.5,-r*1.1,0,-r*2.3);
   ctx.fillStyle='#8f86f0';ctx.fill();ctx.strokeStyle='#eee9ff';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-r*.35,-r*.1,r*.28,0,Math.PI*2);ctx.fill();ctx.restore()}
-/* the wail's wave of tears: front on the left (the Illusion's wave is mirrored by `ill`), h = height in px, crest in white, tears carried then thrown */
-function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100;ctx.save();ctx.globalAlpha*=al;ctx.translate(x+33*sc*(ill?-1:1),GY);ctx.scale(ill?-sc:sc,sc);
-  ctx.beginPath();ctx.moveTo(260,8);ctx.bezierCurveTo(170,-10,105,-35,70,-80);ctx.bezierCurveTo(45,-112,5,-116,-28,-92);ctx.bezierCurveTo(-50,-74,-46,-50,-26,-50);ctx.bezierCurveTo(-28,-66,-10,-78,8,-70);ctx.bezierCurveTo(-12,-45,-20,-15,-55,8);ctx.closePath();
-  ctx.fillStyle=tearGrad();ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='#f3efff';ctx.lineWidth=2.4/sc;ctx.stroke();
-  for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(230,224,255,${.55-i*.1})`;ctx.lineWidth=2/sc;ctx.beginPath();ctx.moveTo(190-i*20,-3-i*4);ctx.quadraticCurveTo(60-i*8,-(20+i*17),20-i*10,-(78-i*10));ctx.stroke()}
-  for(let i=0;i<9;i++){const u=i/8;tearDrop(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,4+(i%3)*2,-.9+u*.5,1)}
-  for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;tearDrop(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*2,-.6+k*1.2,1-k*.5)}
+/* the wail's wave: the living wave in violet glass (lip of foam, curl, spray), front on the left (the Illusion's wave is mirrored by `ill`), h = height in px;
+   instead of tears it carries splinters of mirror along its crest, then throws them behind it */
+function glassShard(x,y,r,a,al){ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,-r*2.5);ctx.lineTo(r*.75,-r*.2);ctx.lineTo(r*.3,r*1.2);ctx.lineTo(-r*.65,r*.5);ctx.closePath();
+  const g=ctx.createLinearGradient(-r,-r*2,r,r);g.addColorStop(0,'#f4efff');g.addColorStop(.5,'#a99cf5');g.addColorStop(1,'#4a3aa8');ctx.fillStyle=g;ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='#f3efff';ctx.lineWidth=1.4;ctx.stroke();ctx.restore()}
+function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100,d=ill?-1:1;ctx.save();ctx.translate(x+33*sc*d,0);ctx.scale(d,1);lameOn(ctx,GY,0,h,al*ctx.globalAlpha,t,'violet');
+  ctx.translate(0,GY);ctx.scale(sc,sc);ctx.globalAlpha*=al;
+  for(let i=0;i<9;i++){const u=i/8;glassShard(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,3.5+(i%3)*1.8,-.9+u*.5+Math.sin(t*6+i)*.2,1)}
+  for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;glassShard(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*1.8,-.6+k*3,1-k*.5)}
   ctx.restore()}
 /* the mirrors of the hall announce what they are going to do (maquette): lit before they let the orbs of the mirror dance through,
    cracked 0.45 s before they burst (rain and dance); drawing only, read from the threats */
@@ -505,8 +470,9 @@ function drawOrbs(){
           if(pp<q){x=lerp(h.x,m.x,pp/q);y=lerp(h.y,m.y,pp/q)}else{x=lerp(m.x,tx,(pp-q)/(1-q));y=lerp(m.y,ty,(pp-q)/(1-q))}
           if(Math.abs(pp-q)<.15)glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));
           if(pp>=q&&!th.pv){th.pv=1;burst(m.x,m.y,10,'#ece4ff',4,.4);MUSIC.fx('glints')}}
-        else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40);x=lerp(h.x,tx,p);y=lerp(h.y,ty,p)-arc(p);
-          if(th.real&&p<1)trail=[1,2,3,4,5].map(j=>{const q=Math.max(0,p-j*.035);return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
+        else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40),ev=q=>th.k==='orb'?Math.pow(Math.min(q,1),ORB_MENACE.ease)*(q>1?q:1):q,pv=ev(p);   // the orb hesitates, then rushes (visual only: impact time unchanged)
+          x=lerp(h.x,tx,pv)+(th.k==='orb'?Math.sin(gt*47)*ORB_MENACE.jitter*Math.max(0,1-p*3):0);y=lerp(h.y,ty,pv)-arc(pv);
+          if(th.real&&p<1)trail=[1,2,3,4,5].map(j=>{const q=ev(Math.max(0,p-j*.035));return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
       if(th.done&&th.res!=='hit'&&th.res!=='pass'&&!th.bd){th.bd=1;burst(x,y,8,th.real?'#f1e9ff':'#d8caff',4,.35)}   // dodged / dissolved: a few sparks
       if(a<=0)continue;
       ctx.save();ctx.globalAlpha=a;
@@ -517,7 +483,8 @@ function drawOrbs(){
         if(trail)trail.forEach((q,j)=>glowC(q.x,q.y,r*(23-3*j)/17,OT.col.match(/\d+,\d+,\d+/)[0],.6-.09*(j+1)));
         if(gt<th.tl&&th.k==='orb'){const kc=(gt-th.t0)/(th.tl-th.t0),rg=OT.col.match(/\d+,\d+,\d+/)[0];glowC(x,y,18+30*kc,rg,.5+.4*kc);ctx.strokeStyle=`rgba(${rg},${kc})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,30*(1-kc)+6,0,Math.PI*2);ctx.stroke()}   // announce: halo and a ring that closes on the hand (maquette: proj, 0.45 s)
         if(dash<.999){ctx.save();ctx.globalAlpha*=1-dash;LB.drawOrb(ctx,x,y,r,{real:th.real,ch:gt<th.tl,halo:OT.halo,col:OT.col,spark:OT.spark,t:gt,dash:0});ctx.restore()}   // drawn in shared/js/20-watcher.js
-        if(dash>.001)ghostOrb(x,y,r,dash)}   // illusion (clones' included), or a returning reflection still hollow   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
+        if(dash>.001)ghostOrb(x,y,r,dash);
+        if(th.k==='orb'){if(trail&&th.real)orbWisps([{x,y},...trail],r,th.ty);orbMenace(x,y,r,th.ty,!th.real,gt<th.tl?(gt-th.t0)/(th.tl-th.t0):1,Math.atan2(ty-y,tx-x),1)}}   // thorns, eye and wisps (ORB_MENACE)   // illusion (clones' included), or a returning reflection still hollow   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
       ctx.restore();
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone
@@ -598,8 +565,15 @@ function P1(stage,f,b,final,rage){
     if(!hw)t=tis[n-1]+Z.after*f;sp='sweep'});
   // rage 2 (Hard), double wave: foot 1 -> wave + plank, foot 2 -> wave + plank, then a harpoon (counted in the series, no counter of its own)
   const wv=G(big=>rafter(wave(big))),dwave=()=>{wv();wv(true);harpoon();sp='dwave'};
-  // rage 1, rust cloud: he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep. A cloud already there is kept
+  // the Rust (decision of 1 Dec 2026: no longer a rage): cast once, as the first spell after the first rage; a failed counter leaves the cloud, the next spell is random
+  // he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep
   const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
+  // rage 1, « Lame de fond » (LAME): the fist strikes the hull, the crack, a wave (block); second blow, the great blade carrying the plank (block), the plank thrown (block). No anchor.
+  const lame=G(()=>{const Z=LAME,s=t,o=Z.o[K],th=[],add=(k,a,b)=>th.push({k,t0:s+a*f,ti:s+b*f}),ch=SP.glas.chain,P1=Z.plank1[K];
+    add('lame',Z.t0[0],Z.ti[0]);if(P1)add('lame',P1.throw,P1.ti);if(Z.chain1[K])add('dchain',Z.chain1[K]-ch,Z.chain1[K]);
+    add('lame',Z.t0[1]+o,Z.ti[1]+o);add('lame',Z.t0[2]+o,Z.ti[2]+o);if(Z.chain2[K]){const e=Z.ti[2]+o+Z.chain2[K];add('dchain',e-ch,e)}
+    const last=th[th.length-1];last.tb=last.ti+Z.tail*f;th.forEach(x=>T.push(x));
+    (S.lames||(S.lames=[])).push({th,o:th[0],f,dt:o,p1:!!P1});t=last.ti+Z.after*f;sp='lame'});
   // final assault, glas: the head bell rings, echoes cross the ship towards the Watcher (each one blocked is sent back at the Elder)
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
     for(let i=0;i<Q.n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
@@ -614,7 +588,8 @@ function P1(stage,f,b,final,rage){
         if(x.cb&&!seen.has(x.cb)){seen.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}}
       prev=Math.max(prev,...re.map(x=>x.ti))}
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return T};
-  if(rage){(rage>1?dwave:rust)();return fin()}
+  if(rage){(rage>1?dwave:lame)();return fin()}
+  if(!final&&S.rageN>=1&&!S.rust){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, cast once, never in the rotation
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
   // one counter per series: Easy = one spell per series; Normal = 3 single spells and 3 combos, then only combos after the rage; Hard = combos of 2 spells, of 3 after the second rage
   const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
@@ -670,6 +645,7 @@ function anim1(){
       else{const q=plankPos(hp,hp.p2),k=eio(clamp((gt-hp.p2)/(hp.ret-hp.p2),0,1));pos={x:lerp(q.x-700,hand.x,k),y:lerp(q.y,hand.y,k)}}
       r.harp={x:pos.x,y:pos.y};
       if(!hp.sf&&gt>=w){hp.sf=1;MUSIC.fx('whoosh');MUSIC.fx('chainSlip')}}}
+  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f,L.dt)}}   // « Lame de fond »: the fist behind him, the lean, the heart (32-boss-rust-king.js)
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
@@ -689,7 +665,7 @@ function drawKingFx(){
         if(!th.wf&&q>=.62){th.wf=1;S.shake=Math.max(S.shake,13);MUSIC.fx('rumble');for(let i=0;i<14;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.3,g:.28,t0:gt,life:1.6,c:'#7a6a56',r:2})}
         if(!th.bf){th.bf=1;burst(HX+40,GY-50,th.res==='ok'?26:14,'#e6f8f2',6,.7,.3)}}}
   }
-  comboFx();drawRafter();drawPlank();drawDChain();drawEchoes();
+  comboFx();drawRafter();drawPlank();drawDChain();drawEchoes();lameDraw();
 }
 /* the anchor combo (maquette `comboAncre`): a warm glow on the raised anchor while it trembles, the comet of the fall (two light bands along the path of its tip over the last .11 s,
    frozen at the shock and fading), sparks at each impact and, on the first and the last, dust pushed along the deck. The tip's path is recorded each frame (S.clapHist). */
@@ -708,13 +684,7 @@ function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
     if(k>0&&k<1){sparkM(Ip.x+8,Ip.y,k,i===n-1?24:15,i===n-1?105:70,'#ffd6a0',51+i);
       if(i!==1||n===2){ctx.save();ctx.globalAlpha=(1-k)*.7;for(const dd of[-1,1])glowC(mqX(330)+dd*(30+(i?150:90)*k),mqY(416),22+26*k,'176,140,110',1);ctx.restore()}}})}
 /* a breaking wave, crest towards the Watcher (left): front at x, height h, opacity a */
-function drawWave(x,h,a){if(a<=0||h<=1)return;ctx.save();ctx.globalAlpha*=a;
-  const g=ctx.createLinearGradient(0,GY-h,0,GY+6);g.addColorStop(0,'rgba(175,245,230,.95)');g.addColorStop(.35,'rgba(40,170,165,.88)');g.addColorStop(1,'rgba(8,60,66,.92)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x+h*2.4,GY+6);ctx.quadraticCurveTo(x+h*1.1,GY+2,x+h*.45,GY-h*.85);ctx.quadraticCurveTo(x+h*.05,GY-h*1.08,x-h*.38,GY-h*.72);
-  ctx.quadraticCurveTo(x-h*.12,GY-h*.56,x-h*.2,GY-h*.22);ctx.quadraticCurveTo(x-h*.3,GY+2,x-h*.62,GY+6);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(235,252,248,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x+h*1.1,GY-h*.25);ctx.quadraticCurveTo(x+h*.5,GY-h*.85,x+h*.05,GY-h*1.05);ctx.quadraticCurveTo(x-h*.25,GY-h*.95,x-h*.38,GY-h*.72);ctx.stroke();
-  for(let i=0;i<6;i++){const k=(gt*2+i*.17)%1;ell(x-h*.3-k*20+i*4,GY-h*.8-k*18+i*3,1.6,1.6,`rgba(235,252,248,${.8*(1-k)})`)}
-  ctx.restore()}
+function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (32-boss-rust-king.js): foam lip, curl, spray
 /* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
    lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
    Style of the hold behind it (BOIS / FER). */
@@ -830,6 +800,13 @@ function counterKing(k){
     if(k>.12&&k<.85){goldBlade(lerp(HX+40,640,eout(g)),80*(1-g*.5),a2*(1-clamp((g-.85)/.15,0,1)));groundRay(k,g,a2,0);if(sp==='dwave'&&k>.2)groundRay(k,clamp((k-.2)/.3,0,1),a2,-7)}
     arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),7);
     kingImpact(k,hk,H,sp);return}
+  if(sp==='lame'){   // rage counter of « Lame de fond » (its own, amber): charge at the lantern, silence, surge; the Watcher sends a blade of amber back along the deck, it breaks at his feet and climbs into the heart, then the apotheosis
+    const Z=KING_K,AM='255,176,70',s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]),g=clamp((k-.12)/(hk-.12)/.62,0,1);
+    chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.5);
+    if(s>0&&s<1){ctx.strokeStyle=`rgba(255,190,90,${1-s})`;ctx.lineWidth=22*(1-s)+2;ctx.beginPath();ctx.ellipse(A.x,A.y,40+760*eout(s),30+520*eout(s),0,0,Math.PI*2);ctx.stroke();glowC(A.x,A.y,320*(1-s)+40,'255,214,150',1-s)}
+    if(k>.12&&k<.85){const a2=Math.max(a,.05),ex=1-clamp((g-.85)/.15,0,1);goldBlade(lerp(HX+40,640,eout(g)),150*(1-g*.35),a2*ex);goldBlade(lerp(HX+40,640,eout(clamp(g-.1,0,1)))-60,100*(1-g*.35),a2*ex*.7);groundRay(k,g,a2,0)}
+    arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),8,AM);
+    kingImpact(k,hk,H,sp);apotheoseFx(k,hk,Z.end,H.x,H.y,true);return}
   if(sp==='rust'){   // rage counter: charge at the lantern (room darkens), silence, surge, a flash tears the cloud and goes through to the heart, then the apotheosis (chargeFx / apotheoseFx of 44)
     const Z=KING_K,fl=k>Z.surge[0]?clamp(1-(k-Z.surge[0])/.15,0,1):0;
     chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.62);
@@ -851,31 +828,40 @@ const KING_K={charge:[0,.1],surge:[.1,.17],end:.95};
 const heartPos=()=>S.kingHeart||{x:688,y:GY-192};
 const smooth01=(t,a,d)=>{const u=clamp((t-a)/d,0,1);return u*u*(3-2*u)};
 /* the strike on his weak point (maquette impactBoss): glow, sparks, ring, then a rain of rust from the joint; k = riposte, hk = hit moment */
-function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;
+/* the Elder's riposte impact, made heavier (decision of 1 Dec 2026, KING_HIT): warmer and wider amber, gold cracks that run over the heart and stay `crack` s,
+   the head bell rings (3 arcs, `rings` s), a burst of rust flakes; per spell a touch of its own (harpoon: lightning on the arm; sweep: the head bell rings first;
+   wave / Lame de fond: a spray of water at his feet). Visual and sound only. */
+const KING_HIT={glow:220,crack:.9,rings:.8,rust:22};
+function kingHitPlus(k,hk,p,sp){const c=S.cnt,e=(k-hk)*c.dur;if(e<0)return;const Z=KING_HIT,h=S.kingHead||{x:694,y:GY-204};
+  const g=1-clamp(e/Z.crack,0,1);if(g>0){ctx.save();ctx.lineJoin='miter';[[[-4,-46],[6,-28],[-6,-12],[4,0]],[[-44,-14],[-26,-12],[-16,0],[0,0]],[[40,-24],[26,-12],[28,0],[10,4],[0,0]],[[0,0],[12,22],[6,34]]].forEach(L=>{
+    [[7,`rgba(255,214,110,${.4*g})`],[3,`rgba(255,233,160,${g})`],[1.1,`rgba(255,251,234,${g})`]].forEach(([w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();L.forEach(([x,y],i)=>i?ctx.lineTo(p.x+x,p.y+y):ctx.moveTo(p.x+x,p.y+y));ctx.stroke()})});ctx.restore()}
+  const r=e/Z.rings;if(r<1)for(let i=0;i<3;i++){const q=r*1.3-i*.15;if(q<=0||q>=1)continue;ctx.strokeStyle=`rgba(255,236,190,${.85*(1-q)})`;ctx.lineWidth=5*(1-q)+1;ctx.beginPath();ctx.arc(h.x,h.y-10,30+120*q,Math.PI*.12,Math.PI*.88,true);ctx.stroke()}
+  if(!c.kh){c.kh=1;burst(p.x,p.y,Z.rust,'#c47046',7,.9,.35);burst(p.x,p.y,14,'#ffe2a0',9,.6,.2);
+    if(sp==='wave'||sp==='dwave'||sp==='lame')burst(660,GY,30,'#dffcf4',8,.8,.4);if(sp==='harpoon')burst(p.x-60,p.y-30,16,'#bfeaff',8,.5,.2)}}
+function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;kingHitPlus(k,hk,p,sp);if(u>0&&u<1)glowC(p.x,p.y,KING_HIT.glow*(.5+u),'255,190,110',.7*(1-u));
   if(u>0&&u<1){glowC(p.x,p.y,150*(.4+u),'255,226,150',1-u);ctx.lineCap='round';
     for(let i=0;i<22;i++){const a=(i*2.399+9)%(Math.PI*2),r=130*eout(u)*(.45+((i*7+9)%10)/18),y0=p.y+Math.sin(a)*r*.8+u*u*24;ctx.strokeStyle=`rgba(255,243,196,${1-u})`;ctx.lineWidth=2.4*(1-u)+.4;
       ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r,y0);ctx.lineTo(p.x+Math.cos(a)*(r+9*(1-u)),p.y+Math.sin(a)*(r+9*(1-u))*.8+u*u*24);ctx.stroke()}
     ctx.strokeStyle=`rgba(255,226,150,${1-u})`;ctx.lineWidth=5*(1-u)+1;ctx.beginPath();ctx.ellipse(p.x,p.y,20+130*eout(u),14+90*eout(u),0,0,Math.PI*2);ctx.stroke()}
   const r=(k-hk-.1)/.9;if(r>0&&r<1){ctx.save();ctx.globalCompositeOperation='source-over';for(let i=0;i<16;i++){ctx.fillStyle=`rgba(196,112,70,${1-r})`;ctx.beginPath();ctx.arc(p.x+((i*47)%180-90)*.6,p.y+r*r*(120+(i*31)%140),1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.restore()}}
 /* a band of gold along a quadratic curve, head at q (maquette arcP): halo, body, white core, glow at the head */
-function arcLight(x0,y0,mx,my,x1,y1,q,w){if(q<=0||q>=1.25)return;const k1=clamp(q,0,1),k0=clamp(q-.28,0,1),pt=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,y:(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1});
+function arcLight(x0,y0,mx,my,x1,y1,q,w,rgb='255,226,150'){if(q<=0||q>=1.25)return;const k1=clamp(q,0,1),k0=clamp(q-.28,0,1),pt=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,y:(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1});
   ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=14;i++){const p=pt(lerp(k0,k1,i/14));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
-  ctx.strokeStyle='rgba(255,226,150,.3)';ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
-  const h=pt(k1);glowC(h.x,h.y,40,'255,226,150',.9)}
+  ctx.strokeStyle=`rgba(${rgb},.3)`;ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle=`rgb(${rgb})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
+  const h=pt(k1);glowC(h.x,h.y,40,rgb,.9)}
 /* three gold crests, the wave of the Watcher sent back along the deck (maquette vagueOr) */
-function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.lineCap='round';
-  for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(255,226,150,${a*(1-i*.28)})`;ctx.lineWidth=7-i*2;ctx.beginPath();ctx.moveTo(-i*26-8,GY+4);ctx.quadraticCurveTo(-i*26+34,GY-h*(1-i*.16),-i*26-18,GY-h*(.78-i*.14));ctx.stroke()}
-  ctx.restore();glowC(x,GY-20,80,'255,226,150',.7*a)}
+function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.scale(-1,1);lameOn(ctx,GY,h*.2,h*.9,a,gt,'amber');ctx.restore();   // it runs towards the Elder: crest turned to the right (mirrored)
+  glowC(x,GY-20,80,'255,226,150',.5*a)}   // the wave of the Watcher sent back: the living wave, in amber
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
   if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
-  const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',wave:'plant',dwave:'plant'}[sp];
+  const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',lame:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
   if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
   if(sp==='dwave'&&k>=.2&&!c.s2){c.s2=1;MUSIC.fx('plant')}
   const hk=c.hitAt/c.dur;
-  if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
+  if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'||sp==='lame'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
     const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
 /* the rust cloud (rage 1): red dust over the hold until the ship collapses. It hides the scenery and the Elder himself, never the
    block signal: the attacks are drawn over it, and it thins out around the Watcher (clear round him during the rage-1 counter) */
@@ -932,12 +918,12 @@ function P3(stage,f,b,final,rage){
   const T=[],BF=BEACON_FX,Q=PD(),TL=Q.tell;let t=b,sp='',side=0,cri=null;   // TL: x on the warning times (PHARE_DIFF)
   const R=88;
   // sweep (hold): lamp dark, thin cone, sweep; B = the timings (BEACON_FX.beam, or the short beam of the Morse rage)
-  const beamAt=(dir,B)=>{const ts=t+(B.dark+B.cone)*TL*f,D=B.D*f;let s0,s1;if(dir<0){s0=(940-HX-R)/1000;s1=(940-HX+R)/1000}else{s0=(HX-R+60)/1000;s1=(HX+R+60)/1000}
-    T.push({k:'beam',t0:t,dark:B.dark*TL*f,ts,D,dir,ta:ts+D*s0,tb:ts+D*s1,real:true,hold:true});t=ts+D+B.after*f;sp='beam';side=dir<0?1:0};
+  const beamAt=(dir,B,o)=>{const ts=t+(B.dark+B.cone)*TL*f,D=B.D*f;let s0,s1;if(dir<0){s0=(940-HX-R)/1000;s1=(940-HX+R)/1000}else{s0=(HX-R+60)/1000;s1=(HX+R+60)/1000}
+    T.push(Object.assign({k:'beam',t0:t,dark:B.dark*TL*f,ts,D,dir,ta:ts+D*s0,tb:ts+D*s1,real:true,hold:true},o));t=ts+D+B.after*f;sp='beam';side=dir<0?1:0};   // o: drawing marks of the rages (low, morse), no effect on the timing
   const sweep=dir=>beamAt(dir,BF.beam);
   // bolt (tap): one lamp at a time, left then right; `tell` s of crackling round it
-  const bolt=(tell,night)=>{const Z=BF.bolt;tell=tell==null?Z.tell*TL:tell;side=S.boltSide=1-(S.boltSide==null?1:S.boltSide);
-    T.push({k:'bolt',t0:t,tell:tell*f,ti:t+(tell+Z.fly)*f,real:true,seed:Math.random(),side,night:night?1:0});t+=Z.gap*f;sp='bolt'};
+  const bolt=(tell,night,o)=>{const Z=BF.bolt;tell=tell==null?Z.tell*TL:tell;side=S.boltSide=1-(S.boltSide==null?1:S.boltSide);
+    T.push(Object.assign({k:'bolt',t0:t,tell:tell*f,ti:t+(tell+Z.fly)*f,real:true,seed:Math.random(),side,night:night?1:0},o));t+=Z.gap*f;sp='bolt'};
   // reef spikes (tap): swirl, then three spikes "tap... tap-tap"
   const spike=()=>{const Z=BF.spike,seq=Q.spike,tl=Z.tell*TL*f,ti0=t+tl;seq.forEach(o=>{const ti=ti0+o*f;T.push({k:'spike',t0:ti-tl,ti,real:true,seed:Math.random()})});t=ti0+seq[seq.length-1]*f+Z.after*f;sp='spike'};
   const whip=()=>{T.push({k:'whip',t0:t,ti:t+.9*TL*f,side:Math.random()<.5?-1:1});t+=(.3+.9*TL)*f;sp='whip'};
@@ -949,15 +935,20 @@ function P3(stage,f,b,final,rage){
   const kwave=()=>{const K=SP.kwave,ts=t+K.ts*TL*f,D=K.D*f,th={k:'kwave',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+R)/1000,real:true,hold:true};T.push(th);t=ts+D+K.after*f;sp='kwave';return th};
   // rage, the rising tide: the wave (hold), then reef spikes rise in its wake as it ebbs (taps) (kept in the rotation)
   const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1});T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1});t=e+P.spike2*f+P.after*f;sp='tide'};
-  // rage 1, Night of the Lighthouse: lamps out, each lights `lit` s before it fires, bolts in a chain (taps)
-  const night=()=>{const Z=BF.night;for(let i=0;i<Q.night.n;i++)bolt(Q.night.lit,true);t+=.4*f};
-  // rage 2 (Hard), Morse: long (short beam, hold) - short - short (bolt, tap), each signal announced by its own shape
-  const morse=()=>{const M=BF.morse;for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long);else{bolt();t-=(BF.bolt.gap-M.gap)*f}}};
+  // rage 1, Night of the Lighthouse (refonte 1 Dec 2026, BEACON_FX.night): he dives (`dive`), black; the lamps prowl under the water and leap out one by one,
+  // each lights `lit` s before its bolt (taps, as before); then a sweep skimming the water (hold) and a wall of water (new hold, crossing like the wave); he rises during the wall
+  const wall=(Z,t00)=>{const ts=t+Z.ts*TL*f,D=Z.D*f;T.push({k:'wall',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+R)/1000,real:true,hold:true,night:1,dive:t00});t=ts+D+Z.after*f};
+  const night=()=>{const Z=BF.night,t00=t;t+=Z.dive*f;for(let i=0;i<Q.night.n;i++)bolt(Q.night.lit,true,{dive:t00});t+=Z.calm*f;beamAt(-1,Z.sweep,{low:1,night:1,dive:t00});wall(Z.wall,t00);sp='bolt'};
+  // rage 2 (Hard), Morse: flat black sea. Long = he turns whole, the beam digs the sea (hold); short = the lamps snap, a column of water rises on the Watcher (tap);
+  // the columns stay up and all fall at the end of the rage (drawing only: same threats and timings as before)
+  const morse=()=>{const M=BF.morse,t00=t,mk={morse:t00};for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long,mk);else{bolt(null,false,mk);t-=(BF.bolt.gap-M.gap)*f}}
+    for(const th of T)th.mEnd=t+M.fall*f};
   // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
   const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
   // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse (counter3)
-  const dazzle=()=>{const Z=BF.dazzle;for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);sp='dazzle'};
+  // refonte 1 Dec 2026: after the sweeps he rises to his full height and pours a giant beam on the Watcher (hold `hold` s after `rise` s of rising)
+  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant;for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+G_.hold,real:true,hold:true});t=ta+G_.hold+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw

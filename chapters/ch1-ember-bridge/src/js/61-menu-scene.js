@@ -18,7 +18,7 @@ const MS_T={
     /* [allumé, éteint] en secondes ; boucle, irrégulière ; fondus lents */
     cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}
 };
-const MSC=(()=>{
+(()=>{
   const S=MS_T.S,CW=Math.round(W*S),CH=Math.round(H*S),menu=document.getElementById('menu'),cv=document.getElementById('mscene');
   if(!menu||!cv)return null;
   cv.width=CW;cv.height=CH;

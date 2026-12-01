@@ -553,3 +553,29 @@
 - Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
 - Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.
 - Rien ne change à l'écran : audit de performance mobile (docs/PERF-MOBILE.md), sans modification du jeu.
+- À la première rage de l'Ancien de Rouille, il ramène le poing devant lui puis frappe la coque : elle se fissure et une vague en jaillit ; au second coup, une grosse lame d'eau emporte une planche qu'il lance sur le Veilleur. Trois blocages, sans ancre.
+- Le contre de cette rage est d'ambre : une lame de lumière revient le long du pont et monte au cœur turquoise de l'Ancien. L'ancienne première rage (nuage de rouille) revient dans ses attaques courantes.
+- Lame de fond : en Normal une chaîne tombe du plafond après la grosse lame et la planche ; en Difficile la première vague porte aussi une planche et une chaîne, puis la seconde vague, sa planche et une seconde chaîne.
+- Toutes les vagues du jeu, même les petites, ont une lèvre d'écume, une volute et des embruns.
+- Toutes les vagues du jeu sont vivantes : celle de la Voix est en verre violet et porte des éclats de miroir au lieu de larmes ; les vagues renvoyées par le Veilleur sont d'ambre, avec écume et volute.
+- La Sans-Fond est une cloche vivante : gueule noire, lumière volée tout au fond, tentacules, et les pièces de l'Ancien qui tournent autour d'elle ; la souche reste sur le récif.
+- Chaque attaque a sa mise en scène (anneau saisi puis lancé, ancre balancée au bout d'une tentacule, cloche et phares qui l'encerclent, cloches d'épaule en projecteurs, gueule qui se ferme puis souffle).
+- Chaque contre renvoie l'or dans la gueule ; aux rages et à l'assaut final, le ciel se charge, tout se tait, puis la foudre tombe.
+- Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
+- Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».
+
+## 2026-12-01 · c2/phare-refonte-rages
+- Le Phare plonge dans le noir pour sa Nuit, ses lampes jaillissent de l'eau, puis un mur d'eau à tenir ; en Morse, il tourne sur lui-même et lève des colonnes d'eau ; à la fin, il se dresse et verse un faisceau géant.
+- Entre les deux formes, le Phare s'effondre pièce par pièce ; la Sans-Fond s'extirpe de la cage tombée au milieu, ramasse chaque pièce là où elle gît et se bâtit. L'entrée et la fin de la phase III suivent les maquettes : elle sort de la carcasse de l'Ancien, et meurt sur sa cloche fêlée.
+- La Sans-Fond avale trois cloches puis les recrache, fait tourner une ronde de cloches qui devient une roue de lumière, et finit à cheval sur sa grande cloche, brisée par l'onde du Veilleur. Les orbes de la Voix ont des épines et un œil fendu ; chaque riposte prend son temps : le Veilleur lève son bâton, la lumière frappe, l'écran marque le coup.
+
+## 2026-12-01 · ch2/menu
+- Le menu du Chapitre II montre le décor du combat sous la lune, le Veilleur au sol et, à droite du titre, l'ombre du Phare de pierre : on ne le voit jamais en entier, on le devine.
+- Dans son beffroi vide, la lumière volée s'éveille et s'éteint au rythme des yeux du Colosse du Chapitre I ; la brume bleutée dérive ; en mouvement réduit, une seule image fixe.
+
+## 2026-12-01 · docs/menage
+- Ce que le joueur verra : rien de visible. Ménage de documentation (index de `DECISIONS.md`, `CHANGEMENTS.md`).
+- Ce que le joueur verra : rien de visible ; nettoyage interne du Chapitre I (code mort retiré).
+- Chapitre II, fin : plus aucune erreur au lever du jour de la cinématique de fin ; le rendu et le rythme restent identiques.
+
+- Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).

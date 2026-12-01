@@ -5,6 +5,7 @@
 - Découpage de la source du Chapitre I en fichiers.
 - Import de Silent Bells, build et test dédiés (tag `ch2-import`).
 - Chapitre II : harmonisation avec Ember Bridge (A technique, B gameplay et textes, C visuels), nouveaux sorts codés.
+- Chapitre II : menu animé (Phare deviné, Veilleur, lumière volée), maquette du 1er décembre 2026.
 - Audit des éléments communs (`docs/COMMUN.md`), vocabulaire unique bloquer / esquiver (`docs/GLOSSAIRE.md`).
 - Code commun `shared/` (langue, clés `lb-…` avec migration depuis `eb-…`, audio) et source du Chapitre II en morceaux.
 - Moteur commun fusionné : états du Veilleur (`engine/hero-states`), Veilleur unique (`engine/watcher`), couleur de la lanterne et des tirs (`engine/lantern-color`), intro et outro communes (`engine/cine`), menu commun (`menu/common`).

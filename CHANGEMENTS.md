@@ -18,7 +18,7 @@ J	Chapitre II · Validations du 30 octobre (bouton « Bloquer », illusions, car
 K	Chapitre I · Phase II au fond de la Fonderie (plus de chute)	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
 L	Chapitre I · Fausse fin de Facile supprimée	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/31
 
-M	Chapitre II · Phare Noyé : tour d'avant C1	Fait	1er novembre 2026	
+M	Chapitre II · Phare Noyé : tour d'avant C1	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/32
 N	Chapitre I · Phase II : esquive en pas de côté, contres au sol	Fait (PR fusionnée)	1er novembre 2026	https://github.com/Pandasylum/lumenbell/pull/36
 O	Chapitre II · Validations de Kevin du 5 novembre (fin de phase II, cartes de défaite, fêlure, murmure, « Couronne »)	Fait (PR fusionnée)	5 novembre 2026 (mis à jour le 6 novembre)	https://github.com/Pandasylum/lumenbell/pull/89
 P	Chapitre II · Lisibilité de la Voix, de l'Ancien et du Phare	Fait (PR fusionnée)	6 novembre 2026	https://github.com/Pandasylum/lumenbell/pull/119
@@ -44,6 +44,11 @@ Ne pas ajouter d'indice de parasite au chapitre I : la lanterne du Colosse (sect
 Ne pas implémenter le choix du chapitre VI, ni les chapitres III à VII.
 Ne pas introduire « Sonneur » comme nom de boss.
 Ne pas changer les timings, valeurs d'équilibrage ou la silhouette du Colosse.
+I. Chapitre II · Pleurs avant la Voix (Fait)
+Avant l'apparition de la Voix Creuse (phase I), ajouter un pleur étouffé dans le son. Tout le son est synthétisé : pas de fichier audio.
+Sobre et bref, sans texte : il porte la « profonde tristesse » que le texte d'entrée annonce sans la répéter à l'écran.
+À essayer : proposer deux variantes si possible ; Kevin choisit à l'écoute. Si l'essai ne convainc pas, le retirer.
+
 Appliqué
 
 - **A** · Chapitre II · Textes et titre de la forme II : Fait (PR fusionnée), 30 octobre 2026 (mis à jour le 29), branche `ch2/lore-changements`. Nouveaux textes d'entrée et de fin des trois phases ; plus de carton à la forme II (titre « La Sans-Fond »).
@@ -91,11 +96,6 @@ Le renommage « Roi Sombre » en « Roi Spectral » dans docs/CH2-SPEC.md (table
 - Noms anglais : The Priors, The Spectral King.
 
 Statut : Fait (PR fusionnée), https://github.com/Pandasylum/lumenbell/pull/117 (BIBLE.md et GLOSSAIRE.md). LORE, CH2-SPEC, COMMUN et DECISIONS confirmés à jour par Kevin.
-
-I. Chapitre II · Pleurs avant la Voix (Fait)
-Avant l'apparition de la Voix Creuse (phase I), ajouter un pleur étouffé dans le son. Tout le son est synthétisé : pas de fichier audio.
-Sobre et bref, sans texte : il porte la « profonde tristesse » que le texte d'entrée annonce sans la répéter à l'écran.
-À essayer : proposer deux variantes si possible ; Kevin choisit à l'écoute. Si l'essai ne convainc pas, le retirer.
 
 K. Chapitre I · Phase II au fond de la Fonderie (plus de chute) (décision de Kevin du 1er novembre 2026, `docs/decisions/2026-11-01-ch1-foundry-floor.md`)
 
