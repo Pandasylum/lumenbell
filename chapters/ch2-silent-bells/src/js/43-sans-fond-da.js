@@ -536,11 +536,12 @@ const SOL=(()=>{const o={};for(const k in CHUTE)o[k]={...CHUTE[k]};
 /* passage forme I -> forme II, une seule scène (Z = CINE_PH.p2) : le Phare s'effondre, les pièces restent au sol ; la caisse, la Sans-Fond dedans ;
    elle s'en extirpe (mouvement de l'ancienne transition A12 : hissées par à-coups, deux bras agrippés, filaments qui cassent, ouverture avec dépassement) ;
    elle ramasse les pièces une à une, là où elles sont, et se bâtit. Rend la secousse. */
-function naissance(c,t,rt_,Z){
+function naissance(c,t,rt_,Z,tombees){
   const P0=POSE0(),P1=POSE1(0),noms=LISTE.map(l=>l[0]).filter(n=>n!=='cape'),F=Z.fall,K_=Z.pick;let sh=0;
   const ordreChute=noms.slice().sort((a,b)=>P0[a].y-P0[b].y),ordrePrise=noms.slice().sort((a,b)=>Math.abs(SOL[a].x-SOL.cage.x)-Math.abs(SOL[b].x-SOL.cage.x));
   const pose={},prises=[];
-  noms.forEach((n,i)=>{const q0=P0[n],g=abs(SOL[n]),st=F[0]+ordreChute.indexOf(n)*F[1],e=seg01(t,st,F[2]);let q;
+  noms.forEach((n,i)=>{const g=abs(SOL[n]),q0=tombees&&tombees.includes(n)?g:P0[n],   // the pieces the counters already knocked off lie on the reef from the start
+    st=F[0]+ordreChute.indexOf(n)*F[1],e=seg01(t,st,F[2]);let q;
     if(e<=0)q={...q0};else{const b=e>=1?Math.max(0,Math.sin(Math.min(1,(t-st-F[2])/.25)*Math.PI))*(1-cl((t-st-F[2])/.25))*6:0;q={x:lp(q0.x,g.x,e),y:lp(q0.y,g.y,ei(e))-b,r:lp(q0.r||0,g.r,e),sx:lp(q0.sx,g.sx,e),sy:lp(q0.sy,g.sy,e)}}
     const land=t-st-F[2];if(land>=0&&land<.3)sh=Math.max(sh,(n==='tete'?9:5)*(1-land/.3));
     {const j=ordrePrise.indexOf(n),tp=K_[0]+j*K_[1],e2=seg01(t,tp+K_[2],K_[3]);   // la prise : le bras part à tp, la pièce vole après `pick[2]`

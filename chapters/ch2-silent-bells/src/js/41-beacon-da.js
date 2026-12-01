@@ -426,6 +426,9 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   mv('epL','r',meca(t,[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]]));mv('epR','r',meca(t,[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]]));
   const pi_=meca(t,[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]]);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,[[2.9,-4],[4.2,0]]));
   if(s.pose3)s.pose3(t,pose);
+  /* blessures (WOUND_FX.chute) : à chaque gros contre une pièce se détache, tombe sur le récif et y reste ; un vide visible dans la tour */
+  (s.woundTs||[]).forEach((w0,i)=>{const C=WOUND_FX.chute[i];if(!C||!pose[C.n])return;const q=pose[C.n],g=abs({x:C.x,y:C.y,r:C.r,sx:C.s||q.sx,sy:C.s||q.sy}),e=cl((t-w0)/C.d),b=e>=1?Math.max(0,Math.sin(Math.PI*cl((t-w0-C.d)/.3)))*8:0;
+    pose[C.n]={...q,x:lp(q.x,g.x,e),y:lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:lp(q.sx,g.sx,e),sy:lp(q.sy,g.sy,e)};if(e>=1&&t-w0-C.d<.6)CFX.poussiere(c,g.x,G+3,(t-w0-C.d)/.6,50,90+i)});
   const ko=s.riposte?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.5],[s.riposte+1.3,0]]):0;
   if(ko)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=26*ko*h;pose[n].r+=.05*ko*h}
   LQ=lampes(t,s,{epL:pose.epL,epR:pose.epR});
@@ -591,9 +594,21 @@ function entree(c,t,rt_){const F=CFX,COEUR={x:TX-17,y:G-158},burst=3.5;
   if(kb>=0)F.eclair(c,.65*(1-cl((t-burst)/.55)));if(t>10.1)F.eclair(c,.4*(1-cl((t-10.1)/.45)));
   F.air(c,t);
   return sh}
+/* >>> blessures de la phase III (1er décembre 2026). Partie 1 : `chute` = la pièce qui tombe à la n-ième blessure [nom, x, y au sol (repère local), angle, durée de chute s].
+   Partie 2 (la Sans-Fond) : de petites fentes de lumière sur son manteau (`fente`), une de plus par blessure ; écartées sur la tour (le dessin ne s'y prêtait pas). */
+const WOUND_FX={chute:[{n:'tete',x:-222,y:-44,r:-1.5,d:.8},{n:'ancre',x:206,y:-86,r:-.62,d:.8,s:.6}]   /* mêmes places que le Phare effondré de la transition (DA4 SOL / A12 CHUTE) */,
+  fente:[[[0,-30],[3,-21],[-1,-12],[4,-3],[0,6],[3,15],[-1,26]],[[0,-24],[-3,-15],[1,-6],[-3,3],[1,12],[-2,22]]],branche:[[[3,-21],[10,-27],[14,-26]],[[1,-6],[8,-9],[11,-6]]],eclat:.45,pulse:3.2,gouttes:5};
+function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%2],Bq=WOUND_FX.branche[i%2],a=.75+.25*Math.sin(t*WOUND_FX.pulse+i*2),e=cl((t-t0)/WOUND_FX.eclat),fl=t0>-9&&e<1?1-e:0;
+  c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.lineCap='round';c.lineJoin='round';
+  const trait=(L,w,st)=>{for(let j=1;j<L.length;j++){const u=(j-.5)/(L.length-1),ww=w*(1-Math.abs(u-.5)*1.4);c.strokeStyle=st;c.lineWidth=Math.max(.3,ww);c.beginPath();c.moveTo(...L[j-1]);c.lineTo(...L[j]);c.stroke()}};
+  trait(P,4,'rgba(2,8,12,.8)');trait(Bq,2.6,'rgba(2,8,12,.8)');
+  c.globalCompositeOperation='screen';gl(c,0,0,36*(1+fl*1.5),col,.28*a+.55*fl);
+  trait(P,6,`rgba(${col},${.3*a})`);trait(P,2.2,`rgba(${col},${a})`);trait(P,.9,`rgba(240,255,255,${a})`);trait(Bq,1.4,`rgba(${col},${.8*a})`);
+  for(let k=0;k<WOUND_FX.gouttes;k++){const u=((t*.35+k/WOUND_FX.gouttes+i*.13)%1),px=P[P.length-1][0]+Math.sin(k*2.1)*3,py=P[P.length-1][1]+u*26;c.fillStyle=`rgba(${col},${.8*(1-u)*a})`;c.beginPath();c.arc(px,py,1.6*(1-u)+.4,0,TAU);c.fill()}
+  c.restore()}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
 const X={K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
-return{entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

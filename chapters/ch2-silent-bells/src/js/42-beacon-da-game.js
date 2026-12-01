@@ -52,6 +52,7 @@ const P3DA=(()=>{
       for(const th of S.threats)if(th.k==='beam'&&th.dark&&gt>=th.t0&&gt<th.t0+th.dark&&lampeFaisceau(th)===i)return true;
       return false};
     if(c)s.riposte=RT(c.t0+c.hitAt);
+    s.wounds=S.wounds||0;s.woundTs=(S.woundTs||[]).map(RT);
     return s}
   /* Nuit : la lampe rôde sous l'eau (lueur, rides), jaillit pendant `lit`, tire son éclair, retombe dans une gerbe */
   function lampeNuit(D,th){const x=D.lp(D.IMP.x+190,D.TX-70,th.seed),w=Math.sin(gt*2.3+th.seed*9)*40,h0=th.ti-th.tell;

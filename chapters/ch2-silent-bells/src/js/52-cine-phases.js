@@ -104,9 +104,10 @@ function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.p
   tfSay(t)}
 /* passage forme I -> forme II : DA4().naissance */
 function pharNaissance(t){const Z=CINE_PH.p2,P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}];ctx.save();ctx.translate(phOx(),phOy());
-  if(t<Z.fall[0]){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[]});ctx.restore();return}   // first the tower exactly as in the fight (and its KO), then it gives way
+  const W=(S.woundTs||[]).map(w=>rt-99);   // the wounds of the fight: their pieces already lie on the reef
+  if(t<Z.fall[0]){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W});ctx.restore();return}   // first the tower exactly as in the fight (and its KO), then it gives way
   if(once('pnGive')){S.flashT=gt;S.shake=Math.max(S.shake,14);burst(LX,LY,40,'#bff6ff',8,.9,.3)}
-  const D=DA4();D.pts(...P);const sh=D.naissance(ctx,t,rt,Z);ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
+  const D=DA4();D.pts(...P);const sh=D.naissance(ctx,t,rt,Z,DA3().WOUNDS.slice(0,W.length).map(c=>c.n));ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
 /* fin (A12) : la mort reprise après le Glas, fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
 function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   let sh=0;if(t<L+O.fade){const u=O.from+Math.min(t,L+O.fade),r=D.mort(ctx,u,rt,true);sh=r.sh;S.heroDX=r.dx;

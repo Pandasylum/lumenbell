@@ -56,6 +56,12 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 ## Facile, partie 2 : moins d'anneaux (demande du 1er décembre 2026)
 - Anneaux de la tour lancés : Facile 3 avant et après la première rage (Normal et Difficile : 3 puis 5) ; tirs de la Tempête de cloches : Facile 3 (Normal et Difficile : 5). Nombre d'éléments seulement (règle « Difficulté et chapitres ») : écarts entre les coups inchangés. Réglages : `PHARE_DIFF.ring`, `PHARE_DIFF.storm`.
 
+## Phase III : le boss montre ses blessures (demande du 1er décembre 2026, visuel seul)
+- Comme le Colosse du Chapitre I : chaque gros contre (contre de rage) laisse une marque qui reste jusqu'à la fin de la forme (`S.woundTs`, `WOUND_FX`, `41-beacon-da.js`).
+- Partie 1, le Phare : une pièce se détache, tombe sur le récif et y reste (1re blessure : la grande cloche du sommet ; 2e, en Difficile : l'ancre). Places de la transition : celle-ci part avec ces pièces déjà au sol.
+- Partie 2, la Sans-Fond : de petites fentes de lumière sur le haut de son manteau, qui palpitent (une par blessure).
+- Essayés puis écartés : fentes de lumière sur la tour (illisibles), pièce décrochée qui pend (invisible).
+
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
 - Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_PH`.

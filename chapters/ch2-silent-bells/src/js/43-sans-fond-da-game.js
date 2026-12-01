@@ -135,6 +135,9 @@ const P4DA=(()=>{
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
       if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
+    /* blessures (un gros contre = une blessure qui reste) : de petites fentes de lumière sur son manteau, une de plus par blessure (DA3().fente) */
+    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT);let M=null;meds.push(m=>{M={x:m.x,y:m.y,r:m.r}});
+      fxs.push(c=>{if(!M)return;const D3=DA3(),k=M.r/80;D3.fente(c,M.x-M.r*.5,M.y-M.r*.62,1.1*k,0,t,W[0]??-99,undefined,-.5);if(wn>=2)D3.fente(c,M.x+M.r*.55,M.y-M.r*.5,1*k,1,t,W[1]??-99,undefined,.55)})}}
     s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
