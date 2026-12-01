@@ -41,7 +41,9 @@ concurrency:
 jobs:
   # Calcule les périmètres à tester. Sur PR : fichiers modifiés par rapport à la base.
   # Sur lancement manuel : l'entrée « scopes ».
-  #   shared/**, build/**, tests/**, ce workflow  -> tous les périmètres
+  #   shared/**, build/**, tests/** (sauf tests/*ch2*), ce workflow  -> tous les périmètres
+  #   tests/*ch2*                                 -> ch2
+  #   site/ch2/**                                 -> rien de plus (régénéré depuis les sources ch2)
   #   chapters/ch2-silent-bells/**                -> ch2
   #   site/**                                     -> hub
   #   chapters/ch1-ember-bridge/**                -> aucun périmètre dédié (couvert par « smoke »)
@@ -72,8 +74,11 @@ jobs:
           S=""
           while IFS= read -r f; do
             case "$f" in
+              # Le premier motif qui correspond gagne : les cas précis passent avant les cas larges.
+              tests/ch2-*|tests/*ch2*) S="$S ch2" ;;
               shared/*|build/*|tests/*|.github/workflows/tests.yml) S="$S $ALL" ;;
               chapters/ch2-silent-bells/*) S="$S ch2" ;;
+              site/ch2/*) ;;  # sortie régénérée du Chapitre II : déjà couverte par ch2 et par le build de « smoke »
               site/*) S="$S hub" ;;
             esac
           done <<< "$FILES"
