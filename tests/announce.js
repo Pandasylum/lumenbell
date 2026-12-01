@@ -16,6 +16,8 @@ const path=require('path'),fs=require('fs');const launch=require('./launch');con
 const ROOT=path.resolve(__dirname,'..');
 const F={ch1:path.join(ROOT,'site/ch1/index.html'),ch2:path.join(ROOT,'site/ch2/index.html')};
 const errs=[],A=process.argv,SH=A.includes('--shared')||!A.includes('--ch2'),C2=A.includes('--ch2')||!A.includes('--shared');
+const opt=(k,all)=>{const i=A.indexOf(k);if(i<0)return all;const v=A[i+1];if(!all.includes(v))throw new Error('valeur invalide pour '+k+' : '+v);return [v]};
+const LANGS=opt('--lang',['fr','en']),DIFFS=opt('--diff',['normal','hard']);
 const TXT=()=>{const out=[],seen=new Set();
  for(const e of document.querySelectorAll('#gate,#menu,#pause,#ov,header,.bars,.controls')){if(e.hidden)continue;
   const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest('[hidden]')||p.closest('svg')||p.closest('#ward,.how'))continue;   // libelle du bouton d'action et mode d'emploi : des verbes, pas des annonces
@@ -23,7 +25,7 @@ const TXT=()=>{const out=[],seen=new Set();
  return out};
 (async()=>{const b=await launch();
  // 1. DOM
- if(SH)for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
+ if(SH)for(const ch of ['ch1','ch2'])for(const lang of LANGS){
   const tag=ch+' '+lang,ctx=await b.newContext({viewport:{width:1100,height:760},locale:lang==='fr'?'fr-FR':'en-US'});
   await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem(k,'1')}},'lb-'+ch+'-intro');
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));
@@ -40,7 +42,7 @@ const TXT=()=>{const out=[],seen=new Set();
   await ctx.addInitScript(()=>{window.__drawn={};const P=CanvasRenderingContext2D.prototype;for(const f of ['fillText','strokeText']){const o=P[f];P[f]=function(t){window.__drawn[t]=(window.__drawn[t]||0)+1;return o.apply(this,arguments)}}});
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1 canvas: pageerror: '+e.message));
   await pg.goto('file://'+path.join(ROOT,'build/out/test.html'));await pg.waitForTimeout(300);
-  for(const lang of ['fr','en'])for(const dk of ['normal','hard'])for(const ph of [1,2,3]){
+  for(const lang of LANGS)for(const dk of DIFFS)for(const ph of [1,2,3]){
    await pg.evaluate(([l,dk,ph])=>{document.querySelector('#langs button[data-lang='+l+']').click();const T=window.__t;T.applyDiff(dk);T.goPhase(ph);T.start()},[lang,dk,ph]);
    for(let i=0;i<14;i++){await pg.waitForTimeout(450);await pg.evaluate(()=>{const T=window.__t,S=T.getR()||T.getQ()||T.getG();if(S&&S.php<2)S.php=3;T.press()})}}
   const d=await pg.evaluate(()=>window.__drawn);
@@ -52,7 +54,7 @@ const TXT=()=>{const out=[],seen=new Set();
   console.log('ch2 statique',n,'appels lus')}
  // 4. canvas du Chapitre II
  if(C2){const {pg,errs:perr}=await open(b),seen={};
-  for(const lang of ['fr','en'])for(const dk of ['normal','hard']){
+  for(const lang of LANGS)for(const dk of DIFFS){
    await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click()},lang);
    const R=[];
    R.push(['parcours',await run(pg,{dk,sigma:0,aim:.06,seed:7,prologue:true,drawEvery:6})]);
