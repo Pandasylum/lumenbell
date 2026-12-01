@@ -62,8 +62,7 @@ const P4DA=(()=>{
         S.shake=Math.max(S.shake,calm?0:c*(1-post)*IF.rumble);
         if(post>0&&!th.bf){th.bf=1;S.shake=22;S.flashT=gt;burst(LX,MEDY(),70,'#e8fdff',11,1.1);burst(LX,MEDY(),IMPLODE_FX.sprayN,'#ffffff',IMPLODE_FX.sprayV,1.4,.1);MUSIC.fx('explosion')}
         if(post>0&&post<1){const dist=Math.hypot(HX+20-LX,GY-80-MEDY()),rw=dist*IF.reach*eout(clamp(post/IF.waveT,0,1));
-          if(rw>=dist&&!th.hf){th.hf=1;S.shake=Math.max(S.shake,IF.shake2);burst(HX+20,GY-80,30,'#e8fdff',9,.8)}}
-        if(post>=.45&&!th.gf){th.gf=1;const q=D.orbAbs('tete',phase(gt));burst(q.x+dx(),q.y+dy(),26,'#fff3c4',8,.8,.3)}}
+          if(rw>=dist&&!th.hf){th.hf=1;S.shake=Math.max(S.shake,IF.shake2);burst(HX+20,GY-80,30,'#e8fdff',9,.8)}}}   // (the old gold burst on the bell at .45 s after the blast is gone: it only showed when the assault FAILED, since a success is a KO that clears the threats, and read as a counter)
       else if(th.k==='reform'){const d=S.threats.find(x=>x.k==='disp'&&x.t0===th.ts+th.D),end=d?d.ti:th.ts+th.D+.5;
         const k=gt<th.tr?eio(clamp((gt-th.t0)/(th.tr-th.t0),0,1)):gt<end-.3?1:1-ein(clamp((gt-(end-.3))/.3,0,1));
         if(gt<end+.05){eds.push(p=>D.recompPose(p,k));
