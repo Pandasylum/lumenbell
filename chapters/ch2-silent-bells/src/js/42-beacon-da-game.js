@@ -29,8 +29,22 @@ const P3DA=(()=>{
   function morseSpin(){for(const th of S.threats)if(th.morse!=null&&th.k==='beam'){const a=th.t0,b=th.ts+th.D;if(gt>a&&gt<b+.3)return eio(clamp((gt-a)/(b+.3-a),0,1))*Math.PI*2}return 0}
   function giantK(){for(const th of S.threats)if(th.k==='giant'){if(gt<th.t0)return 0;return eio(clamp((gt-th.t0)/(th.ta-th.t0),0,1))*(1-eio(clamp((gt-th.tb-.2)/.5,0,1)))}return 0}
   /* ce que la tour doit montrer à cet instant (lampes qui pivotent, tentacule du fouet, poing, pierres lancées, nuit, contre) */
+  /* état réutilisé d'une image à l'autre : mêmes objet, tableaux et fermetures (plus d'allocation par image, sauf un objet par sort actif) */
+  const E_={cast:[],vise:[]},E_wt=[],E_noW=[],E_fouets=[],E_vagues=[],E_pierres=[];let E_c=null,E_nA=1e9,E_nZ=-1e9,E_D=null;
+  const E_pose3=(t,p)=>{const D=E_D;
+      for(const th of E_fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
+      for(const th of E_vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
+      for(const n of E_pierres)delete p[n];
+      if(E_c&&E_c.sp==='chunk'&&gt-E_c.t0<.5)delete p[nomPierre(E_c.ri)]};
+  const E_nuit=()=>E_D.S01(gt,E_nA-.2,.4)*(1-E_D.S01(gt,E_nZ+.1,.5));
+  const E_gueule=t=>{const D=E_D;let m=0;for(const B of E_.cast)m=Math.max(m,D.S01(t,B.ts-1,.5)*(1-D.S01(t,B.ts+B.D,.3)));return .25*m};
+  const E_eteinte=(t,i)=>{if(S.lampOut&&gt<S.lampOut.until&&S.lampOut.i===i)return true;
+      for(const th of S.threats)if(th.k==='beam'&&th.dark&&gt>=th.t0&&gt<th.t0+th.dark&&lampeFaisceau(th)===i)return true;
+      return false};
   function etat(D){
-    const s={cast:[],vise:[]},fouets=[],vagues=[],pierres=[];let nA=1e9,nZ=-1e9;
+    const s=E_;E_D=D;s.cast.length=0;s.vise.length=0;E_fouets.length=0;E_vagues.length=0;E_pierres.length=0;E_nA=1e9;E_nZ=-1e9;
+    delete s.sansTour;delete s.tw;delete s.nuit;delete s.gueule;delete s.riposte;
+    const fouets=E_fouets,vagues=E_vagues,pierres=E_pierres;
     for(const th of S.threats){
       if(th.k==='beam'&&th.low){}   // le balayage au ras de l'eau part de la tour plongée : les lampes ne pivotent pas
       else if(th.k==='beam'&&gt>th.t0-.6&&gt<th.ts+th.D+.7)s.cast.push({side:lampeFaisceau(th),dir:th.dir,ts:RT(th.ts),D:th.D,pre:Math.max(.2,th.ts-th.t0-(th.dark||0))});
@@ -38,21 +52,15 @@ const P3DA=(()=>{
       else if(th.k==='whip'&&gt>th.t0-1&&gt<th.ti+1.2)fouets.push(th);
       else if(th.k==='kwave'&&gt>th.ts-2&&gt<th.ts+1.2)vagues.push(th);
       else if(th.k==='chunk'&&gt>=th.t0&&(!th.done||gt<th.okT+.8))pierres.push(nomPierre(th.ri));
-      if(th.night&&th.k==='bolt'){nA=Math.min(nA,th.t0);nZ=Math.max(nZ,th.ti)}}
-    const c=contre();
-    s.pose3=(t,p)=>{
-      for(const th of fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
-      for(const th of vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
-      for(const n of pierres)delete p[n];
-      if(c&&c.sp==='chunk'&&gt-c.t0<.5)delete p[nomPierre(c.ri)]};
+      if(th.night&&th.k==='bolt'){E_nA=Math.min(E_nA,th.t0);E_nZ=Math.max(E_nZ,th.ti)}}
+    const c=E_c=contre();
+    s.pose3=E_pose3;
     if(fouets.length){const f=fouets[0];s.sansTour=1;s.tw=[RT(f.t0),RT(f.ti+.7)]}
-    if(nZ>0)s.nuit=()=>D.S01(gt,nA-.2,.4)*(1-D.S01(gt,nZ+.1,.5));
-    if(s.cast.length)s.gueule=t=>.25*Math.max(0,...s.cast.map(B=>D.S01(t,B.ts-1,.5)*(1-D.S01(t,B.ts+B.D,.3))));
-    s.eteinte=(t,i)=>{if(S.lampOut&&gt<S.lampOut.until&&S.lampOut.i===i)return true;
-      for(const th of S.threats)if(th.k==='beam'&&th.dark&&gt>=th.t0&&gt<th.t0+th.dark&&lampeFaisceau(th)===i)return true;
-      return false};
+    if(E_nZ>0)s.nuit=E_nuit;
+    if(s.cast.length)s.gueule=E_gueule;
+    s.eteinte=E_eteinte;
     if(c)s.riposte=RT(c.t0+c.hitAt);
-    s.wounds=S.wounds||0;s.woundTs=(S.woundTs||[]).map(RT);
+    s.wounds=S.wounds||0;{const w=S.woundTs||E_noW;E_wt.length=w.length;for(let i=0;i<w.length;i++)E_wt[i]=RT(w[i]);s.woundTs=E_wt}
     return s}
   /* Nuit : la lampe rôde sous l'eau (lueur, rides), jaillit pendant `lit`, tire son éclair, retombe dans une gerbe */
   function lampeNuit(D,th){const x=D.lp(D.IMP.x+190,D.TX-70,th.seed),w=Math.sin(gt*2.3+th.seed*9)*40,h0=th.ti-th.tell;

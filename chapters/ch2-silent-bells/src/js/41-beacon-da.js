@@ -330,7 +330,16 @@ const BR2=mk();
  c.strokeStyle='rgba(2,4,8,.7)';c.lineWidth=2;for(let x=-480;x<W+480;x+=74){c.beginPath();c.moveTo(W/2+(x-W/2)*.62,G+10);c.lineTo(x,H);c.stroke()}
  c.fillStyle='#04080c';c.fill(S('M0 540V462L58 484L74 456L96 498L190 512L214 540ZM960 540V448L918 478L902 452L884 506L792 522L772 540Z'));
 })();
-function halo(c,x,y,rx,ry,rgb,a){if(a<=0)return;c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}
+/* halo : sprite hors écran (dégradé alpha 1→0 à la taille exacte), recréé seulement si la taille ou la couleur change ; dessiné par drawImage avec l'opacité du halo */
+const HALOS=new Map();
+function haloSprite(rgb,rx,ry){const k=rgb+'|'+rx+'|'+ry;let e=HALOS.get(k);if(e)return e;if(HALOS.size>64)HALOS.clear();
+ e=nouvCalque();e.width=Math.max(1,Math.ceil(rx*2*K));e.height=Math.max(1,Math.ceil(ry*2*K));const x=e.getContext('2d');x.setTransform(e.width/2,0,0,e.height/2,e.width/2,e.height/2);
+ const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,TAU);x.fill();HALOS.set(k,e);return e}
+function halo(c,x,y,rx,ry,rgb,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.drawImage(haloSprite(rgb,rx,ry),x-rx,y-ry,rx*2,ry*2);c.restore()}
+/* halo de taille animée (écume) : un seul sprite unité par couleur, mis à l'échelle au dessin */
+const HALOU=new Map();
+function haloU(c,x,y,rx,ry,rgb,a){if(a<=0)return;let e=HALOU.get(rgb);if(!e){e=nouvCalque();e.width=e.height=128;const g=e.getContext('2d');g.setTransform(64,0,0,64,64,64);const d=g.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,`rgba(${rgb},1)`);d.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=d;g.beginPath();g.arc(0,0,1,0,TAU);g.fill();HALOU.set(rgb,e)}
+ c.save();c.globalAlpha*=a;c.drawImage(e,x-rx,y-ry,rx*2,ry*2);c.restore()}
 const BATON=mk();{const x=BATON.getContext('2d');x.scale(K,K);x.lineCap='round';
  const tr=(d,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.stroke(new Path2D(d))};
  tr(`M902 ${G+4}L878 ${G-86}`,'#17101e',4);tr(`M904 ${G+2}L880 ${G-86}`,'rgba(176,244,220,.6)',1.1);x.strokeStyle='#6a4a32';x.lineWidth=2.4;x.beginPath();x.arc(877,G-92,6,0,TAU);x.stroke();
@@ -339,8 +348,9 @@ const BATON=mk();{const x=BATON.getContext('2d');x.scale(K,K);x.lineCap='round';
  x.fillStyle=g;x.fill(new Path2D('M-5 9C-4.5 -2 4.5 -2 5 9L7.5 12H-7.5Z'));tr('M-7.5 12H7.5','#4a3020',1.2)}
 function merFond(c){const Y=382,g=c.createLinearGradient(0,Y,0,G+4);g.addColorStop(0,'#6fbcae');g.addColorStop(.2,'#256a6e');g.addColorStop(1,'#0a2c36');c.fillStyle=g;c.fillRect(-20,Y,W+40,G+4-Y);
  c.fillStyle='rgba(200,255,232,.5)';c.fillRect(-20,Y,W+40,1)}
-function merVagues(c,t){const Y=382;c.lineCap='round';const r=rnd(63);
- for(let i=0;i<190;i++){const d=r(),y=Y+3+d*d*(G-Y-4),l=6+d*34,v=(3+d*14)*(i%2?1:-1),x=(((r()*1040+v*t)%1040)+1040)%1040-40,reflet=i<70,xx=reflet?668+(r()-.5)*(60+d*260)+Math.sin(t*1.7+i)*5:x;
+const VAGUES=(()=>{const Y=382,r=rnd(63),o=[];for(let i=0;i<190;i++){const d=r(),y=Y+3+d*d*(G-Y-4),l=6+d*34,v=(3+d*14)*(i%2?1:-1),x0=r()*1040,reflet=i<70,rr=reflet?r():0;o.push({i,d,y,l,v,x0,reflet,rr})}return o})();
+function merVagues(c,t){c.lineCap='round';
+ for(const w of VAGUES){const{i,d,y,l,v,reflet}=w,xx=reflet?668+(w.rr-.5)*(60+d*260)+Math.sin(t*1.7+i)*5:(((w.x0+v*t)%1040)+1040)%1040-40;
   c.strokeStyle=reflet?`rgba(206,255,234,${.3+.35*Math.abs(Math.sin(t*1.9+i))})`:`rgba(150,222,208,${.12+d*.2})`;c.lineWidth=.8+d*1.3;c.beginPath();c.moveTo(xx,y);c.quadraticCurveTo(xx+l/2,y-1.5-d*2*Math.sin(t*2+i),xx+l,y);c.stroke()}}
 const calqueFixe=fn=>{const e=mk(),x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);fn(x);return e};
 /* >>> A19 : le décor complet (lune, restes de la coque, récifs, épaves, nuages, brume, écume, Phare de pierre). Dessins repris tels quels de la maquette. */
@@ -396,9 +406,12 @@ const coqueD=x=>{const membre=(d,bord)=>{const g=x.createLinearGradient(0,150,0,
  membre('M-12 392L118 408L116 420L-12 410Z','rgba(176,244,220,.25)');membre('M866 416L974 394L974 410L870 428Z','rgba(176,244,220,.25)');
  const cloche=(px,py,s,a)=>{x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');const g=x.createLinearGradient(-26,0,26,0);g.addColorStop(0,'#241410');g.addColorStop(.45,'#5a3222');g.addColorStop(1,'#2a1a15');x.translate(0,-24);x.fillStyle=g;x.fill(b);x.strokeStyle='rgba(150,225,205,.5)';x.lineWidth=1.4;x.stroke(b);x.fillStyle='#1a0e0a';x.fillRect(-30,43,60,6);x.restore()};
  cloche(132,414,.8,-1.2);cloche(34,416,.55,.5);cloche(868,418,.6,1.35)};
-function nuages(c,t){for(let i=0;i<7;i++){const r=rnd(60+i),y=56+i*30+r()*14,w=150+r()*190,x=((r()*1500+t*(4+i))%1500)-300;c.fillStyle=`rgba(3,18,26,${.34+r()*.22})`;c.fill(S(`M${x} ${y}Q${x+w*.25} ${y-16} ${x+w*.5} ${y-6}Q${x+w*.74} ${y-18} ${x+w} ${y}Q${x+w*.5} ${y+9} ${x} ${y}Z`))}}
-function brumeVie(c,t){for(let i=0;i<9;i++){const r=rnd(130+i),x=((r()*1300+t*(7+r()*6))%1300)-170;halo(c,x,380+r()*22,90+r()*120,8+r()*9,'160,225,208',.2)}}
-function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%1;halo(c,px,398,40+60*k,3+7*Math.sin(Math.PI*k),'214,255,244',.55*Math.sin(Math.PI*k))})}
+/* nuages : un seul Path2D par nuage (construit une fois), posé par translation */
+const NUAGES=[];for(let i=0;i<7;i++){const r=rnd(60+i),y=56+i*30+r()*14,w=150+r()*190,x0=r()*1500,col=`rgba(3,18,26,${.34+r()*.22})`;NUAGES.push({y,x0,v:4+i,col,p:S(`M0 0Q${w*.25} -16 ${w*.5} -6Q${w*.74} -18 ${w} 0Q${w*.5} 9 0 0Z`)})}
+function nuages(c,t){for(const n of NUAGES){c.save();c.translate(((n.x0+t*n.v)%1500)-300,n.y);c.fillStyle=n.col;c.fill(n.p);c.restore()}}
+const BRUMES=[];for(let i=0;i<9;i++){const r=rnd(130+i),a=r()*1300,v=7+r()*6;BRUMES.push({a,v,y:380+r()*22,rx:90+r()*120,ry:8+r()*9})}
+function brumeVie(c,t){for(const b of BRUMES)halo(c,((b.a+t*b.v)%1300)-170,b.y,b.rx,b.ry,'160,225,208',.2)}
+function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%1;haloU(c,px,398,40+60*k,3+7*Math.sin(Math.PI*k),'214,255,244',.55*Math.sin(Math.PI*k))})}
 /* couches fixes, pré-rendues une fois : seuls nuages, vagues, écume et brume bougent */
 const D1=calqueFixe(c=>{img(c,BG2);luneD(c)});
 const D2=calqueFixe(c=>{img(c,pharePose(872,402,.7));epavesD(c);merFond(c)});
@@ -418,16 +431,25 @@ function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
 const POSE0=()=>{const p={};LISTE.forEach(([n,,,T])=>p[n]=abs({...T}));return p};
+/* pose de base calculée une fois (lecture seule) ; la scène de la tour réutilise les mêmes objets d'une image à l'autre */
+let POSEB_=null;const POSEB=()=>POSEB_||(POSEB_=POSE0());
+const POSE_=Object.create(null),SANS_=Object.create(null),NOSANS=new Set(['yL','yR','epL','epR','cape']);
+function poseImage(){const B=POSEB();for(const k in POSE_)delete POSE_[k];for(const n in B){const o=POOLP[n]||(POOLP[n]={});Object.assign(o,B[n]);POSE_[n]=o}return POSE_}
+const POOLP={};
+const mv_=(n,k,v)=>{if(POSE_[n])POSE_[n][k]+=v};
+const K_D1=[[.5,4],[2.7,-4],[4.4,0]],K_D2=[[.8,-5],[3.0,3],[4.4,0]],K_D3=[[1.1,3],[3.3,-3],[4.4,0]],K_EL=[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]],K_ER=[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]],K_PI=[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]],K_LB=[[2.9,-4],[4.2,0]],N_D3=['cage','tete','veilleuse'];
+const ROUILLES=[[.5,TX-60,G-110],[.8,TX+50,G-196],[1.1,TX-40,G-290],[2.7,TX+60,G-110],[3.0,TX-50,G-196]];
+
 /* un calque fixe rogné : (ox,oy,w,h) en repère de maquette */
 function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');x.setTransform(K,0,0,K,-ox*K,-oy*K);fn(x);return{e,ox,oy,w,h}}
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
-function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+=v};
-  const d1=meca(t,[[.5,4],[2.7,-4],[4.4,0]]),d2=meca(t,[[.8,-5],[3.0,3],[4.4,0]]),d3=meca(t,[[1.1,3],[3.3,-3],[4.4,0]]);
-  mv('t1','x',d1);mv('t2','x',d2);['cage','tete','veilleuse'].forEach(n=>mv(n,'x',d3));
-  mv('epL','r',meca(t,[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]]));mv('epR','r',meca(t,[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]]));
-  const pi_=meca(t,[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]]);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,[[2.9,-4],[4.2,0]]));
+function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
+  const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);
+  mv('t1','x',d1);mv('t2','x',d2);N_D3.forEach(n=>mv(n,'x',d3));
+  mv('epL','r',meca(t,K_EL));mv('epR','r',meca(t,K_ER));
+  const pi_=meca(t,K_PI);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,K_LB));
   if(s.pose3)s.pose3(t,pose);
   /* blessures (WOUND_FX.chute) : à chaque gros contre une pièce se détache, tombe sur le récif et y reste ; un vide visible dans la tour */
   (s.woundTs||[]).forEach((w0,i)=>{const C=WOUND_FX.chute[i];if(!C||!pose[C.n])return;const q=pose[C.n],g=abs({x:C.x,y:C.y,r:C.r,sx:C.s||q.sx,sy:C.s||q.sy}),e=cl((t-w0)/C.d),b=e>=1?Math.max(0,Math.sin(Math.PI*cl((t-w0-C.d)/.3)))*8:0;
@@ -439,8 +461,8 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   poseRogne(c,STAT);
   /* le haut du phare est un seul bloc tournant : joug, lampes, cage, cloche */
   const y0=pose.yL,dx=Math.abs(y0.x-TX),joug=q=>{const s_=Math.sin(q.al),z=q.z;mettre(c,PC.yL,{x:TX+dx*s_,y:y0.y+8*z,r:y0.r*(-s_),sx:(s_<0?1:-1)*y0.sx*1.1*Math.max(.28,Math.abs(s_)),sy:y0.sy*(1+.15*z)})};
-  const derriere=LQ.filter(q=>q.z<-.08);derriere.forEach(q=>{joug(q);mettre(c,PC.epL,q)});LQ.filter(q=>q.z>=-.08&&q.z<=.5).forEach(joug);
-  const sans={...pose};delete sans.yL;delete sans.yR;delete sans.epL;delete sans.epR;delete sans.cape;
+  for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z<-.08){joug(q);mettre(c,PC.epL,q)}}for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z>=-.08&&q.z<=.5)joug(q)}
+  for(const k in SANS_)delete SANS_[k];for(const n in pose)if(!NOSANS.has(n))SANS_[n]=pose[n];const sans=SANS_;
   lambeau(c,t);
   
   pieces(c,sans,{x:TX,y:G-278,r:31*(1+.04*Math.sin(t*1.3)),t,o:.62+(s.gueule?s.gueule(t):0)});
@@ -451,7 +473,7 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   if(nuit>0)pleinCadre(c,`rgba(0,4,9,${.72*nuit})`);   // voile de la Nuit en repère écran : la tour est décalée (LX, GY, ACT_DY) et l'écran tremble, un rectangle du repère maquette laissait une bande nue en haut et à gauche
   poseRogne(c,FENS,1-nuit);LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,1-nuit)});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit));
   const u=(t/1.6)%1;if(!nuit){c.save();c.globalAlpha=Math.sin(Math.PI*u)*.75;c.fillStyle='#eafeff';c.fillRect(TX-22+44*u-2,G-306,4,44);c.restore()}
-  for(const[h,x,y]of[[.5,TX-60,G-110],[.8,TX+50,G-196],[1.1,TX-40,G-290],[2.7,TX+60,G-110],[3.0,TX-50,G-196]])rouille(c,x,y,S01(t%4.8,h+.14,.6))}
+  for(const[h,x,y]of ROUILLES)rouille(c,x,y,S01(t%4.8,h+.14,.6))}
 
 /* >>> sorts : éclair, faisceau, pics, fouet, pierres, vague (code de la maquette, temps du jeu en paramètres) */
 const L0=()=>[LAMP.x,LAMP.y],H0=()=>[IMP.x,IMP.y],SOMMET=()=>[TX,G-280],MIDX=()=>lp(IMP.x,TX,.42);
@@ -471,7 +493,7 @@ function fouet(c,t,t0,ti){const i=1,w=TOURS[i];if(t<=t0||t>=ti+.7)return;const A
   let P;if(t<ti-.28)P=mix_(ordre,haut,eio(S01(t,t0,ti-.28-t0)));else if(t<ti)P=mix_(haut,coup,ei(S01(t,ti-.28,.28)));else P=mix_(coup,ordre,eio(S01(t,ti+.04,.66)));
   chair(c,[[TX,G-262],[TX-40,w.y-70],[P[0][0]+30,P[0][1]-30],P[0]],w.e*1.2,.9);chair(c,P,w.e*1.5,.22)}
 /* une pierre de la tour : l'anneau tremble sur son étage (t0..tl), vole en cloche (tl..ti), puis retourne à sa place (okT..+.8) */
-function pierre(c,t,t0,tl,ti,okT,nom){const o=POSE0()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
+function pierre(c,t,t0,tl,ti,okT,nom){const o=POSEB()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
   if(t<tl){gl(c,x,y,70,'200,250,255',S01(t,t0,tl-t0));rouille(c,x,y,S01(t,t0,tl-t0));x+=Math.sin(t*60)*2.5}
   else if(okT==null){const k=ei(S01(t,tl,ti-tl));x=lp(o.x,IMP.x,k);y=lp(o.y,IMP.y,k)-Math.sin(Math.PI*k)*60;r=k*TAU*1.5}
   else{const k=eio(S01(t,okT,.8));x=lp(IMP.x+60,o.x,k);y=lp(IMP.y-50,o.y,k);r=(1-k)*5}
@@ -519,7 +541,7 @@ const RIPF={
  beam(c,k,o){const b=boucheL(o.lamp);if(k>0&&k<1.2){const e=cl(k*1.7);ln(c,[L0(),[lp(LAMP.x,b[0],e),lp(LAMP.y,b[1],e)]],OC(1-S01(k,.8,.4)),16*(1-k*.5)+2)}sparks(c,...b,(k-.6)/.6,26,110,'#fff3c4',4)},
  spike(c,k,o){if(k<1.4)recifBrise(c,k,eo(S01(o.tt,0,.25)))},
  whip(c,k){suivre(c,courbe(H0(),[TX-250,G-230],[TX-80,G-168]).concat([[TX,G-262]]),k*1.2,7)},
- chunk(c,k,o){const q0=POSE0()[o.nom];if(q0&&k>0&&k<1){const q=bez(H0(),[MIDX(),40],[q0.x,q0.y],k);gl(c,...q,70,OR,.9);cerceau(c,q[0],q[1],q0.r+(1-k)*12,1,q0)}},
+ chunk(c,k,o){const q0=POSEB()[o.nom];if(q0&&k>0&&k<1){const q=bez(H0(),[MIDX(),40],[q0.x,q0.y],k);gl(c,...q,70,OR,.9);cerceau(c,q[0],q[1],q0.r+(1-k)*12,1,q0)}},
  kwave(c,k){vagueOr(c,k*1.2,TX-90,130)},
  tide(c,k){if(k>-.3&&k<1.4)recifBrise(c,k,eo(S01(k,-.3,.25)));vagueOr(c,k*1.2,TX-90,150)},
  night(c,k){if(k<=0)return;if(k<.5)gl(c,...L0(),900*k,OR,.8*(1-k));arcP(c,L0(),[MIDX()+10,20],SOMMET(),(k-.2)*1.7,9)},
