@@ -4336,8 +4336,8 @@ const R01=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.flo
 function brisure(c,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.translate(TX,G-222);pc(c,'M-40 10L-34 -16L-25 -2L-17 -30L-8 -6L2 -14L8 2L19 -24L25 -4L35 -12L40 10Q0 -4 -40 10Z','#2a1a1c',[['M-40 10L-34 -16L-30 6Z','rgba(255,174,122,.4)'],['M-17 -30L-8 -6L-14 4Z','rgba(176,244,220,.35)']],6);c.restore()}
 const CHUTE=(()=>{const o={},v={
  tete:[-222,-44,-1.5,5.2],cage:[-70,-28,1.45,4.9],epL:[150,-22,1.62,4.55],epR:[262,-22,-1.6,4.65],
- yL:[-104,-14,.3,4.45],yR:[118,-14,-.4,4.75],rR1:[190,-8,.1,4.7],rR2:[-120,-8,-.15,4.8],
- brasLH:[-126,-10,1.9,4.85],brasLB:[96,-6,-1.2,4.95],brasRH:[226,-12,1.2,5.05],ancre:[206,-86,-.62,5.3],cape:[128,-8,1.5,5.6],veilleuse:[40,-10,1.5,5.1]};
+ yL:[-150,-14,.3,4.45],yR:[118,-14,-.4,4.75],rR1:[190,-8,.1,4.7],rR2:[-120,-8,-.15,4.8],
+ brasLH:[-126,-10,1.9,4.85],brasLB:[96,-6,-1.2,4.95],brasRH:[-320,-10,1.25,5.05],ancre:[206,-86,-.62,5.3],cape:[128,-8,1.5,5.6],veilleuse:[40,-10,1.5,5.1]};
  for(const k in v){const [x,y,r,ft]=v[k],q=P_[k][3];o[k]={x,y,r,sx:q.sx*(k==='tete'?.95:1),sy:q.sy*(k==='tete'?.95:1),ft}}
  o.ancre.sx=o.ancre.sy=.6;return o})();
 const CLOCHE=[TX+CHUTE.tete.x,G+CHUTE.tete.y];
@@ -4447,7 +4447,7 @@ function planFinal(c,t,rt_){const k=eio(seg01(t,.6,5.6));
   c.drawImage(PF.S0,0,0,W,H);c.save();c.globalAlpha=lp(.38,.8,k);c.drawImage(PF.D0,0,0,W,H);c.restore();c.drawImage(PF.RIM,0,0,W,H);
   CFX.air(c,t)}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-return{naissance,mort,planFinal,CHUTE,CLOCHE,brisure,SOL,LAMP,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,grandeCloche,chair,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,POSE1,orbAbs,anneau,etatLune,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt,IM_};
+return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q)},naissance,mort,planFinal,CHUTE,CLOCHE,brisure,SOL,LAMP,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,grandeCloche,chair,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,POSE1,orbAbs,anneau,etatLune,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt,IM_};
 
 
 };return()=>L||(L=bati())})();
@@ -4571,8 +4571,14 @@ const P4DA=(()=>{
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
       if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
-    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT);let M=null;meds.push(m=>{M={x:m.x,y:m.y,r:m.r}});
-      fxs.push(c=>{if(!M)return;const D3=DA3(),k=M.r/80;D3.fente(c,M.x-M.r*.5,M.y-M.r*.62,1.1*k,0,t,W[0]??-99,undefined,-.5);if(wn>=2)D3.fente(c,M.x+M.r*.55,M.y-M.r*.5,1*k,1,t,W[1]??-99,undefined,.55)})}}
+    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;let M=null;const tombe={};
+      meds.push(m=>{M={x:m.x,y:m.y,r:m.r};if(wn>=2)m.o*=Z.dim});
+      eds.push(p=>{Z.chute.slice(0,wn).forEach((n,i)=>{const q=p[n];if(!q)return;tombe[n]={q:{...q},i};delete p[n]})});   // taken out of her round: drawn below, falling then lying
+      fxs.push(c=>{const D3=DA3();
+        for(const n in tombe){const {q,i}=tombe[n],Q=D.CHUTE[n],g={x:D.TX+Q.x,y:D.G+Q.y,r:Q.r,sx:Q.sx,sy:Q.sy},e=D.cl((t-W[i])/Z.d),b=e>=1?Math.max(0,Math.sin(Math.PI*D.cl((t-W[i]-Z.d)/.3)))*8:0;
+          D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
+          const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
+        if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
     s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
@@ -4584,6 +4590,7 @@ const P4DA=(()=>{
     if(c){const tt=gt-c.t0;D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});
       if(!c.sh&&tt>=c.hitAt&&c.rage){c.sh=1;S.shake=Math.max(S.shake,c.sp==='glas'?34:24)}}   // la foudre secoue l'écran (visuel seulement)
     ctx.restore()}
+  const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
   const GLAS_FX={glow:150,ring:150,w:8};
   const R4=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
   return{ok,tour,fx}})();

@@ -135,9 +135,16 @@ const P4DA=(()=>{
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
       if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
-    /* blessures (un gros contre = une blessure qui reste) : de petites fentes de lumière sur son manteau, une de plus par blessure (DA3().fente) */
-    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT);let M=null;meds.push(m=>{M={x:m.x,y:m.y,r:m.r}});
-      fxs.push(c=>{if(!M)return;const D3=DA3(),k=M.r/80;D3.fente(c,M.x-M.r*.5,M.y-M.r*.62,1.1*k,0,t,W[0]??-99,undefined,-.5);if(wn>=2)D3.fente(c,M.x+M.r*.55,M.y-M.r*.5,1*k,1,t,W[1]??-99,undefined,.55)})}}
+    /* blessures (un gros contre = une blessure qui reste, WOUND4) : une pièce de sa ronde tombe et reste au sol (places de la mort A12, D.CHUTE), et des fentes de lumière
+       s'ouvrent sur son manteau (deux par blessure) ; à la seconde, sa lumière baisse */
+    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;let M=null;const tombe={};
+      meds.push(m=>{M={x:m.x,y:m.y,r:m.r};if(wn>=2)m.o*=Z.dim});
+      eds.push(p=>{Z.chute.slice(0,wn).forEach((n,i)=>{const q=p[n];if(!q)return;tombe[n]={q:{...q},i};delete p[n]})});   // taken out of her round: drawn below, falling then lying
+      fxs.push(c=>{const D3=DA3();
+        for(const n in tombe){const {q,i}=tombe[n],Q=D.CHUTE[n],g={x:D.TX+Q.x,y:D.G+Q.y,r:Q.r,sx:Q.sx,sy:Q.sy},e=D.cl((t-W[i])/Z.d),b=e>=1?Math.max(0,Math.sin(Math.PI*D.cl((t-W[i]-Z.d)/.3)))*8:0;
+          D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
+          const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
+        if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
     s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
@@ -151,6 +158,8 @@ const P4DA=(()=>{
       if(!c.sh&&tt>=c.hitAt&&c.rage){c.sh=1;S.shake=Math.max(S.shake,c.sp==='glas'?34:24)}}   // la foudre secoue l'écran (visuel seulement)
     ctx.restore()}
   /* annonce des glas : halo de la cloche (rayon px), anneau qui se resserre (rayon de départ), épaisseur de l'onde (px) */
+  /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute, fentes [x, y en rayons depuis son centre, échelle, angle], baisse de lumière à la 2e */
+  const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
   const GLAS_FX={glow:150,ring:150,w:8};
   const R4=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
   return{ok,tour,fx}})();

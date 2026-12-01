@@ -59,7 +59,7 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 ## Phase III : le boss montre ses blessures (demande du 1er décembre 2026, visuel seul)
 - Comme le Colosse du Chapitre I : chaque gros contre (contre de rage) laisse une marque qui reste jusqu'à la fin de la forme (`S.woundTs`, `WOUND_FX`, `41-beacon-da.js`).
 - Partie 1, le Phare : une pièce se détache, tombe sur le récif et y reste (1re blessure : la grande cloche du sommet ; 2e, en Difficile : l'ancre). Places de la transition : celle-ci part avec ces pièces déjà au sol.
-- Partie 2, la Sans-Fond : de petites fentes de lumière sur le haut de son manteau, qui palpitent (une par blessure).
+- Partie 2, la Sans-Fond : une pièce de sa ronde tombe et reste au sol devant elle (1re blessure : un bras ; 2e : un joug ; pas les pièces de ses attaques), deux petites fentes de lumière de plus sur son manteau par blessure, et sa lumière baisse à la 2e (`WOUND4`, `43-sans-fond-da-game.js`). Écart A12 : ces deux pièces ont leur place au sol devant elle, côté Veilleur (`CHUTE`), pour se voir et rester à la même place dans le Glas et la mort.
 - Essayés puis écartés : fentes de lumière sur la tour (illisibles), pièce décrochée qui pend (invisible).
 
 ## À valider
