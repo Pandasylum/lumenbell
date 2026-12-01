@@ -136,7 +136,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-  # Les jobs ci-dessous se partagent l'ancien job « Tests » : chacun refait ses builds (quelques secondes, pas d'artefact partagé).
+  # Les jobs ci-dessous se partagent l'ancien job « Tests » : chacun refait ses builds (quelques secondes), sauf l'étape 2 du Chapitre II : un build publié en artefact, repris par la matrice.
   # Chaque commande affiche sa durée dans le journal (« [duree] … »). keys.js ne tourne qu'une fois : dans « commun » si shared est demandé,
   # sinon dans le Chapitre II étape 1 (périmètre ch2 seul).
   # Chapitre II : étape 1, étape 2 (entrées, retouches, annonces) et titre tournent en parallèle ; title.js couvre les deux chapitres et n'est lancé qu'ici.
@@ -250,20 +250,16 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node keys.js
 
-  tests-ch2-2:
-    name: Tests · Chapitre II étape 2 (entrées, retouches, annonces)
+  # Chapitre II étape 2 : un seul build (publié en artefact), puis un job parallèle par script (matrice).
+  tests-ch2-2-build:
+    name: Tests · Chapitre II étape 2 · build
     needs: changes
     # Périmètre non demandé ou brouillon : le job ne démarre pas.
     if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Builds (ils alimentent la version de test)
@@ -273,6 +269,42 @@ jobs:
           done
           python3 build/build_site.py
           python3 build/build_test.py
+      - name: Publier build/out
+        uses: actions/upload-artifact@v4
+        with:
+          name: ch2-2-build
+          path: build/out
+          retention-days: 1
+          if-no-files-found: error
+
+  tests-ch2-2:
+    name: Tests · Chapitre II étape 2 · ${{ matrix.name }}
+    needs: [changes, tests-ch2-2-build]
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: contains(needs.changes.outputs.scopes, 'ch2') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: entrées, script: input.js, args: ch2 }
+          - { name: retouches, script: ch2-retouches3.js, args: '' }
+          - { name: annonces, script: announce.js, args: --ch2 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Telecharger les builds
+        uses: actions/download-artifact@v4
+        with:
+          name: ch2-2-build
+          path: build/out
       - name: Cache des navigateurs Playwright
         id: pw
         uses: actions/cache@v4
@@ -288,21 +320,89 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre II (entrees, retouches, annonces)
+      - name: ${{ matrix.script }}
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
-          t node input.js ch2
-          t node ch2-retouches3.js
-          t node announce.js --ch2
+          t node ${{ matrix.script }} ${{ matrix.args }}
+
+  tests-ch2-2-maquettes:
+    name: Tests · Chapitre II étape 2 · maquettes (manuel)
+    needs: [changes, tests-ch2-2-build]
+    if: github.event_name == 'workflow_dispatch' && inputs.maquettes && contains(needs.changes.outputs.scopes, 'ch2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Telecharger les builds
+        uses: actions/download-artifact@v4
+        with:
+          name: ch2-2-build
+          path: build/out
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Chapitre II - maquettes (lancement manuel seulement)
-        if: github.event_name == 'workflow_dispatch' && inputs.maquettes
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch2-p2-maquette.js
+
+  tests-ch2-2-bot:
+    name: Tests · Chapitre II étape 2 · bot (manuel)
+    needs: [changes, tests-ch2-2-build]
+    if: github.event_name == 'workflow_dispatch' && inputs.bot && contains(needs.changes.outputs.scopes, 'ch2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Telecharger les builds
+        uses: actions/download-artifact@v4
+        with:
+          name: ch2-2-build
+          path: build/out
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Chapitre II - bot (lancement manuel seulement)
-        if: github.event_name == 'workflow_dispatch' && inputs.bot
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
@@ -400,7 +500,7 @@ jobs:
   # Job final : c'est lui qui s'appelle « Tests ». Il échoue si un job amont échoue ou est annulé ; un job ignoré (périmètre non demandé) ne le fait pas échouer.
   tests:
     name: Tests
-    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2, tests-ch2-3, tests-hub]
+    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2-build, tests-ch2-2, tests-ch2-2-maquettes, tests-ch2-2-bot, tests-ch2-3, tests-hub]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
