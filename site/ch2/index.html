@@ -1801,7 +1801,7 @@ function learnBeam(dt){
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
 const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,nextFail:.95};
-const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,path:.4,tail:{1:'tollLast',2:'glints',3:'swell'}};
+const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'swell'}};
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
 function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
@@ -4716,9 +4716,7 @@ function counterVariantFx(){
   if(c.spell==='rain'&&!c.s2&&(k-CNT2.from)/(CNT2.to-CNT2.from)>=1/CNT2.reach){c.s2=1;MUSIC.fx('glints')}}
 function drawCounter(){
   if(!S.cnt)return;const k0=(gt-S.cnt.t)/S.cnt.dur,k=S.cnt.k===2?cnt2k(S.cnt,k0):k0;ctx.save();ctx.globalCompositeOperation='lighter';
-  {const c=S.cnt,e=gt-c.t,L={x:S.orbX,y:S.orbY},B=bossCore(),Z=RIPOSTE_FX;   // every riposte: the lantern flares at the launch, the line of light stays a moment after the hit
-    if(e<Z.flare)glow(L.x,L.y,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare));
-    const p=(e-c.hitAt)/Z.path;if(p>=0&&p<1){ctx.strokeStyle=`rgba(255,236,170,${.8*(1-p)})`;ctx.lineWidth=10*(1-p)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.strokeStyle=`rgba(255,255,255,${1-p})`;ctx.lineWidth=3*(1-p)+.5;ctx.stroke()}}
+  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare)glow(S.orbX,S.orbY,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare))}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
   if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (64-prologue.js)
   else if(S.cnt.k===2){
     const sp=S.cnt.spell;

@@ -196,9 +196,7 @@ function counterVariantFx(){
   if(c.spell==='rain'&&!c.s2&&(k-CNT2.from)/(CNT2.to-CNT2.from)>=1/CNT2.reach){c.s2=1;MUSIC.fx('glints')}}
 function drawCounter(){
   if(!S.cnt)return;const k0=(gt-S.cnt.t)/S.cnt.dur,k=S.cnt.k===2?cnt2k(S.cnt,k0):k0;ctx.save();ctx.globalCompositeOperation='lighter';
-  {const c=S.cnt,e=gt-c.t,L={x:S.orbX,y:S.orbY},B=bossCore(),Z=RIPOSTE_FX;   // every riposte: the lantern flares at the launch, the line of light stays a moment after the hit
-    if(e<Z.flare)glow(L.x,L.y,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare));
-    const p=(e-c.hitAt)/Z.path;if(p>=0&&p<1){ctx.strokeStyle=`rgba(255,236,170,${.8*(1-p)})`;ctx.lineWidth=10*(1-p)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.strokeStyle=`rgba(255,255,255,${1-p})`;ctx.lineWidth=3*(1-p)+.5;ctx.stroke()}}
+  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare)glow(S.orbX,S.orbY,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare))}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
   if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (64-prologue.js)
   else if(S.cnt.k===2){
     /* phase I riposte, one variant per spell (same window and same hit moment, only the drawing and the sound change):

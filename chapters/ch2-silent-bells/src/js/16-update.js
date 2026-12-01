@@ -67,8 +67,8 @@ const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.
    Lighthouse) at 1.25 s. Same in every difficulty; windows, damage and recovery unchanged. RIPOSTE_FX (feel, visual and sound only):
    slow  = slow motion just before the hit of a rage counter: `lead` s before it, time runs at `k`;
    punch = a small zoom on the boss at the hit (z = extra scale, d = s); arm = the Watcher raises his staff (staffA) until the hit, then thrusts (`thrust` s);
-   flare = the lantern flares at the launch for `flare` s; path = the line of light stays `path` s after the hit; tail = the resonance of each boss after the hit (phase id). */
-const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,path:.4,tail:{1:'tollLast',2:'glints',3:'swell'}};
+   flare = the lantern flares at the launch for `flare` s (no common line of light: each counter keeps its own drawing); tail = the resonance of each boss after the hit (phase id). */
+const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'swell'}};
 /* a press dodges a reflection only if it was aimed at it: closer to it than to any real attack still to come */
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 /* the Finish (phase II): the Watcher's charged bell and the Elder's bell resonate, he rings louder and louder and falls at the last stroke (times: SP.finish) */

@@ -48,7 +48,7 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - Constat : la lumière frappait le boss 0,32 à 0,42 s après le début de la riposte, et les contres de rage (1,25 s de charge dans les maquettes) étaient comprimés dans ce même temps ; arrêt sur image 0,11 s ; l'Ancien n'avait qu'un arc et un petit impact.
 - Temps (`R_CNT`, `16-update.js`) : riposte ordinaire, impact à 0,55 s (celui des maquettes), durée 1,3 s ; harpon 0,7 / 1,7 s ; contre de rage (et contre final du Phare) : impact à 1,25 s, durée 2,2 s. Mêmes valeurs dans les trois difficultés. Les dessins des maquettes (Phare, Sans-Fond) se jouent ainsi à leur vitesse d'origine ; ceux de la Voix sont recalés sur l'impact réel (`cnt2k`).
 - Ressenti : arrêt sur image 0,16 s (rage 0,25 s, coup fatal 0,25 s), flash un peu plus fort, petit zoom sur le boss à l'impact, ralenti juste avant l'impact d'un contre de rage, son de charge au départ d'un contre de rage et résonance propre au boss après l'impact (`SHOCK`, `RIPOSTE_FX`).
-- Lisibilité : le Veilleur lève son bâton jusqu'à l'impact puis frappe ; la lanterne s'embrase au départ ; le trait de lumière reste 0,4 s après l'impact.
+- Lisibilité : le Veilleur lève son bâton jusqu'à l'impact puis frappe ; la lanterne s'embrase au départ. Pas de trait de lumière commun (essayé puis retiré le 1er décembre : il rendait tous les contres semblables) : chaque contre garde son propre dessin.
 - Ancien : impact plus chaud et plus large, fêlures d'or sur le cœur, cloche de tête qui sonne, gerbe de rouille, plus une touche par sort (`KING_HIT`, `64-prologue.js`).
 - Inchangés : fenêtres, dégâts, récupération. Effet sur le rythme : la pause après un contre réussi s'allonge d'environ 0,3 s (ordinaire) et 1,2 s (rage).
 
