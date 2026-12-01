@@ -151,7 +151,7 @@ const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.9
   /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 41-beacon-da.js) ; ajoutés au premier son de la scène (cineSfx) */
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
-CSFX['3:out']=[[0,'dissolve'],[.1,'stars'],[1.7,'sting'],[1.7,'crackedBell'],[2.5,'hush'],[2.9,'tideFar']];   // la mort A12 reprise à CINE_PH.out.from (7,5 s) : mêmes sons, mêmes instants de la maquette, décalés d'autant
+CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.7,'bellBig'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting'],[9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']];   // la mort A12 entière (le coup de grâce du Veilleur compris) ; les pièces sont déjà au sol (Glas) : seule la grande cloche tombe
 CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellBig'],[1.6,'chunk'],[2.2,'heart'],[3.0,'creature'],[3.2,'chunk'],[3.45,'chunk'],[3.7,'chunk'],[4.0,'refill'],[4.05,'burst'],[4.1,'murmur'],[5.6,'chainSlip'],[6.4,'bellSoft'],[7.2,'bellSoft'],[8.0,'bellSoft'],[8.8,'bellSoft'],[9.6,'bellChime'],[10.3,'ignite']];   // le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (CINE_PH.p2)
 function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i))MUSIC.fx(c[1])})}
 function cineBoss(){

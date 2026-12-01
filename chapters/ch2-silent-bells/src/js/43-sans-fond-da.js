@@ -501,9 +501,10 @@ function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.0
    gl(c,x,y,34*sz,'255,214,140',.4*S01(t,.2,.5));bronze(c,x,y,sz,an,S01(t,.2,.5))}
   const e=t-b;if(e>0&&e<.35){gl(c,...M_,120+40*tl,'255,226,170',1-e/.35);ring(c,...M_,R_*(1-e*1.8),R_*(1-e*1.8),`rgba(255,240,200,${1-e/.35})`,9)}});
  const cl_=t-5.0;if(cl_>0&&cl_<.5)ring(c,...M_,34+cl_*260,34+cl_*220,`rgba(214,255,244,${1-cl_*2})`,8)}
-/* le Gouffre, une cloche recrachée : elle monte dans son corps (tl - av .. tl), la gueule s'ouvre, elle est crachée (tl .. ti) ; i = rang, big = la dernière (la plus grosse) */
+/* le Gouffre, une cloche recrachée : déjà avalée pendant l'aspiration, elle remonte du fond de la gueule (tl - av .. tl, sans être réaspirée), la gueule s'ouvre, elle est crachée (tl .. ti) ;
+   i = rang, big = la dernière (la plus grosse) */
 function crache(c,t,tl,ti,av,i,big,rt_){const M_=IM_(),taille=big?5.2:1.9,monte=(t-(tl-av))/av,vol=(t-tl)/Math.max(.1,ti-tl);
- if(monte>0&&vol<0){const y=lp(G-84,M_[1]+8,eio(cl(monte))),sz=taille*(big?.55:.9);gl(c,M_[0],y,46+taille*11,'190,255,244',.85);ring(c,M_[0],y,24*sz+12,26*sz+12,'rgba(150,244,232,.8)',3+Math.sin(rt_*14)*1.5);bronze(c,M_[0],y,sz,Math.sin(rt_*8)*.2,.92)}
+ if(monte>0&&vol<0){const k=eio(cl(monte)),sz=taille*(big?.55:.9)*lp(.25,1,k),tr=Math.sin(rt_*40)*2*k;gl(c,M_[0],M_[1],30+taille*10*k,'190,255,244',.5+.4*k);bronze(c,M_[0]+tr,M_[1]+lp(10,4,k),sz,Math.sin(rt_*8)*.2,lp(.35,.95,k))}
  const ouvre=S01(t,tl-.35,.25)*(1-S01(t,tl+.15,.2));if(ouvre>0)gueule(c,rt_,30+(big?80:40)*ouvre,ouvre);
  if(vol>=0&&vol<1){const k=cl(vol),x=lp(M_[0],IMP.x,k),y=lp(M_[1],IMP.y,k*k)-Math.sin(Math.PI*k)*60,sz=lp(taille*.7,taille,k)*(big?.6:1);
   for(let j=1;j<6;j++){const u=Math.max(0,k-j*.05);gl(c,lp(M_[0],IMP.x,u),lp(M_[1],IMP.y,u*u)-Math.sin(Math.PI*u)*60,24*sz,'120,230,220',.45-j*.07)}bronze(c,x,y,sz,k*(big?2.2:7),1)}
@@ -588,7 +589,7 @@ function naissance(c,t,rt_,Z){
   CFX.air(c,t);
   return sh}
 /* A12 mort (mortCombat), portée telle quelle ; le Veilleur est celui du jeu : rend {sh, dx} (dx = son déplacement vers la cloche) */
-function mort(c,t,rt_){
+function mort(c,t,rt_,ride){
   const OFF=2.2,tj=t-OFF,F=CFX;
   const To=tj<.6?2.2+tj*.3:2.38+Math.min(tj-.6,1.2)*.2,O=ORB(To);
   const conv=tj>.5&&tj<2.2;let sh=0;
@@ -600,18 +601,22 @@ function mort(c,t,rt_){
     if(SOUCHE.has(n)){pose[n]=abs({...T,z:-3});return}
     const o=O[n],Q=CHUTE[n];if(!o||!Q){pose[n]=abs({...T,z:-3});return}
     const st=OFF+(Q.ft-2.2),e=seg01(t,st,.5);
+    if(ride){if(n!=='tete'){pose[n]=abs({...Q,z:-2});return}   // after the Glas: the pieces are already on the ground; the big bell stands where she rides it, then falls to its place
+      const R0={x:Q.x,y:-62,r:0,sx:Q.sx,sy:Q.sy},q=mix(R0,Q,e);q.z=-2;pose[n]=abs(q);return}
     if(e<=0){const v=conv?Math.sin(t*50+i)*2.6:0;pose[n]=abs({...o,x:o.x+v});return}
     const q=mix(o,Q,e);q.y=lp(o.y,Q.y,ei(e));q.z=e>=1?-2:o.z;pose[n]=abs(q)});
   /* le tissu bleu reste au sol en arrière-plan (le jeu : son lambeau) */
   delete pose.cape;lambeau(c,rt_);
   const fe=ei(seg01(tj,3.6,1.6));
-  const med=tj<5.3?{x:lp(TX,TX-40,fe)+(conv?Math.sin(t*50)*5:0),y:lp(MED.y,G-30,fe),r:lp(MED.r,30,fe)+(conv?Math.sin(t*40)*4:0),o:lp(lp(1,.55,seg01(t,2.75,.8)),.15,fe),a:1}:{x:TX-40,y:G-30,r:30,a:1-seg01(tj,5.3,.5),o:.1};
+  const M0=ride?{x:TX+CHUTE.tete.x,y:G-184,r:58}:{x:TX,y:MED.y,r:MED.r};   // ride: she starts on the big bell, where the Glas leaves her
+  const med=tj<5.3?{x:lp(M0.x,TX-40,fe)+(conv?Math.sin(t*50)*5:0),y:lp(M0.y,G-30,fe),r:lp(M0.r,30,fe)+(conv?Math.sin(t*40)*4:0),o:lp(lp(1,.55,seg01(t,2.75,.8)),.15,fe),a:1}:{x:TX-40,y:G-30,r:30,a:1-seg01(tj,5.3,.5),o:.1};
   med.brise=true;eclatee(c,pose,med,t,1-seg01(tj,2,.4));
   if(t>=2.75&&med.a>0){const k=cl((t-2.75)/.25)*(1-seg01(t,6.6,.9))*med.a,r=med.r;c.save();c.globalAlpha=k;c.translate(med.x,med.y);c.lineJoin='miter';
     [[[-4,-96],[8,-62],[-10,-34],[6,-6],[-6,24]],[[-92,-34],[-60,-28],[-44,-4],[-14,-12],[6,-6]],[[86,-52],[58,-30],[62,-4],[28,6],[6,-6]],[[-6,24],[22,46],[12,64]]].forEach(p=>{[[7,'rgba(255,214,110,.4)'],[3.2,GOR],[1.2,CRM]].forEach(([w,col])=>{c.strokeStyle=col;c.lineWidth=w*Math.max(.35,r/80);c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x*r/80,y*r/80):c.moveTo(x*r/80,y*r/80));c.stroke()})});
     c.restore()}
   if(pose.tete)F.fele(c,pose.tete,eio(seg01(t,5.3,2.5)));
-  Object.entries(CHUTE).forEach(([n,Q],i)=>{const h=OFF+(Q.ft-2.2)+.5,k=(t-h)/.6;if(k>0&&k<1){F.poussiere(c,TX+Q.x,G+3,k,44,40+i);F.eclats(c,TX+Q.x,G-6,k,8,52,'#9ff2ff',70+i)}});
+  Object.entries(CHUTE).forEach(([n,Q],i)=>{if(ride&&n!=='tete')return;const h=OFF+(Q.ft-2.2)+.5,k=(t-h)/.6;if(k>0&&k<1){F.poussiere(c,TX+Q.x,G+3,k,44,40+i);F.eclats(c,TX+Q.x,G-6,k,8,52,'#9ff2ff',70+i)}});
+  if(ride){const u=seg01(tj,5.3,1.4);if(u>0&&u<1){for(let i=0;i<12;i++){const k=seg01(u,i*.04,.6);if(k<=0||k>=1)continue;const x=lp(TX-40,LAMP.x,eio(k)),y=lp(G-30,LAMP.y,k)-Math.sin(Math.PI*k)*(80+i*6);gl(c,x,y,22,'255,214,120',1-k*.3)}gl(c,LAMP.x,LAMP.y,60+90*u,'255,226,150',.8*u)}}   // the stolen light comes back to the Watcher's lantern
   const ox=LAMP.x,oy=LAMP.y;   // la lanterne du Veilleur du jeu
   if(t<2.8){const a=cl(t*3);F.etoile(c,ox,oy,18+8*Math.sin(t*30),`rgba(255,233,160,${.85*a})`,8,t*3);for(let k=0;k<3;k++){const an=(k*2.1+Math.floor(t*14)*1.7);F.foudre(c,ox,oy,ox+Math.cos(an)*46,oy+Math.sin(an)*46,2,a,Math.floor(t*14)+k)}}
   ZAPS.forEach((z,i)=>{const d=t-z;if(d<0||d>.2)return;const a=1-d/.2,w=3+i*.7;

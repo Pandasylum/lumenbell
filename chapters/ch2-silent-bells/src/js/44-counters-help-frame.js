@@ -253,7 +253,7 @@ function draw(){
     const body=f=>{if(!rc&&!hu){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
     if(ph===1){body(drawBoss1);drawRust()}
     else if(ph===2){body(drawBoss2)}
-    else if(S.form===2){if(P4DA.ok()){body(P4DA.tour);P4DA.fx()}else body(drawEclGame)}else if(P3DA.ok()){if(S.mode==='ko'){beaconHide();body(drawBoss3)}else body(P3DA.tour);P3DA.fx()}else{beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}
+    else if(S.form===2){if(P4DA.ok()){body(P4DA.tour);P4DA.fx()}else body(drawEclGame)}else if(P3DA.ok()){body(P3DA.tour);P3DA.fx()}else{beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}   // form I: the KO too is drawn with the fight's tower (as the start of the transition: no cut to the old renderer)
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
   if(ph===1){CA.rim();finishFall()}

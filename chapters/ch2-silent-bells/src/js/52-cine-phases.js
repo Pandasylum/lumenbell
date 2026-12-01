@@ -1,5 +1,5 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:13.3,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort reprise à 7,5 s + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
+const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
@@ -91,7 +91,7 @@ const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/21474836
           `back` retour au combat ; `bars` = entrée et sortie des bandes cinéma.
    out  : la mort A12 reprise à `from` s (le coup final est déjà joué par le Glas, en combat), fondu de `fade` s, puis le plan final (`final` s). */
 const CINE_PH={p2:{fall:[.3,.07,.55],push:[2.2,.7],haul:[3.0,3.2,3.45,3.7,3.95],snap:4.0,open:4.05,rise:[4.5,.9],pick:[5.6,.17,.25,.6],back:11.2,bars:[.5,.6]},
-  out:{from:7.5,fade:.5,final:8}};
+  out:{from:0,fade:.5,final:8}};   // from 0: the whole death of A12, the Watcher's lightning included (the real finish), starting from the Glas's ride
 const outMortLen=()=>12.3-CINE_PH.out.from;
 /* temps de jeu de la cinématique -> repère de la maquette */
 const phOx=()=>LX-686,phOy=()=>GY-424;
@@ -103,9 +103,13 @@ function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.p
   const sh=D.entree(ctx,t,rt);ctx.restore();S.shake=Math.max(S.shake,sh*.9);
   tfSay(t)}
 /* passage forme I -> forme II : DA4().naissance */
-function pharNaissance(t){const D=DA4();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
-  const sh=D.naissance(ctx,t,rt,CINE_PH.p2);ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
+function pharNaissance(t){const Z=CINE_PH.p2,P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}];ctx.save();ctx.translate(phOx(),phOy());
+  if(t<Z.fall[0]){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[]});ctx.restore();return}   // first the tower exactly as in the fight (and its KO), then it gives way
+  if(once('pnGive')){S.flashT=gt;S.shake=Math.max(S.shake,14);burst(LX,LY,40,'#bff6ff',8,.9,.3)}
+  const D=DA4();D.pts(...P);const sh=D.naissance(ctx,t,rt,Z);ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
 /* fin (A12) : la mort reprise après le Glas, fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
 function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
-  let sh=0;if(t<L+O.fade){const r=D.mort(ctx,O.from+Math.min(t,L+O.fade),rt);sh=r.sh;S.heroDX=r.dx}else{D.planFinal(ctx,t-L-O.fade,rt);S.heroDX=D.CLOCHE[0]-420}
+  let sh=0;if(t<L+O.fade){const u=O.from+Math.min(t,L+O.fade),r=D.mort(ctx,u,rt,true);sh=r.sh;S.heroDX=r.dx;
+    const up=eio(clamp(u/.4,0,1)),th=eout(clamp((u-1.95)/.2,0,1));S.heroPose=u>3.4?null:u<1.95?{staffA:lerp(-1.42,-1.86,up),lean:-.06*up}:{staffA:lerp(-1.86,-.5,th),lean:.12*th}}   // the Watcher raises his staff, then strikes (A12, as the old finisher)
+  else{D.planFinal(ctx,t-L-O.fade,rt);S.heroDX=D.CLOCHE[0]-420;S.heroPose=null}
   ctx.restore();S.shake=Math.max(S.shake,sh*.9)}

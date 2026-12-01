@@ -42,7 +42,7 @@ function P3b(stage,f,b,final,rage){
   const bellWaves=bellRain;
   // rage 3, Knell: n knells at a tempo that slows down (taps), the last one is held in a bubble (the implosion) then released as a wave that breaks the bell
   // (refonte 1 Dec 2026, drawing only: she lets everything fall, rides the big bell and rings it; each knell is a ring sent to the Watcher; ride = start of the assault)
-  const glas=()=>{const Z=BF.glas;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t};for(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+.1*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
+  const glas=()=>{const Z=BF.glas;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t,back:S.p4glas?gt:null};   // a restarted assault: the pieces still on the ground rise back from now (back) before falling again at its startfor(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+.1*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
     T.push({k:'implode',t0:s-d/Z.k*f+.2*f,ta:s-d/Z.k*f+1.9*f,tb:s-d/Z.k*f+2.5*f,hold:true});t=s-d/Z.k*f+3*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (43-sans-fond-da-game.js)
   if(final){glas();T.spell=sp;return T}

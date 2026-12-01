@@ -113,24 +113,23 @@ const P4DA=(()=>{
     if(WH&&gt>=WH.ta&&!WH.s1){WH.s1=1;MUSIC.fx('whoosh');S.shake=Math.max(S.shake,8)}
     /* Glas (ultime) : elle laisse tout tomber au sol, chevauche la grande cloche et la fait sonner ; chaque glas part de la cloche vers le Veilleur.
        Fin : l'onde brise la cloche sous elle, elle tombe dans ses débris, la lumière volée revient au Veilleur (puis la fin actuelle du chapitre) */
+    /* glas chevauché : les pièces tombent là où la mort A12 les laisse (D.CHUTE), elle chevauche la grande cloche debout et la fait sonner ; il tient, puis relâche :
+       l'onde d'or frappe la cloche, et elle reste là (le coup de grâce et la chute sont dans la cinématique de fin, qui part de cet état, sans coupure).
+       Glas raté : l'assaut repart (LB.rageState) ; pendant le rugissement, elle ramasse ses pièces et remonte à sa place (GR.back, posé par glas()), puis tout retombe : pas de saut d'image. */
     const GR=S.finalDone&&S.p4glas?S.p4glas:null;
-    /* glas chevauché : les pièces tombent là où la mort A12 les laisse (D.CHUTE), elle chevauche la grande cloche debout à sa place, la fait sonner ;
-       l'onde d'or la fêle (sans l'effacer) et la couche à sa place de la maquette ; elle tombe là où la mort A12 la reprend (TX-40, sol) : la cinématique de fin enchaîne sans coupure */
-    if(GR){const fall=D.eio(D.S01(gt,GR.a,.9)),C=D.CHUTE,BX=D.TX+C.tete.x,BY=D.G-34,post=GR.tb!=null&&gt>GR.tb?gt-GR.tb:-1,brk=post>=.45,tip=D.eio(D.S01(post,.45,.5)),drop=D.eio(D.S01(post,.5,.9)),KN=S.threats.filter(t=>t.k==='sbl'&&t.knell);
-      let rock=0,qT=null;for(const th of KN){const u=(gt-th.tl)/(th.ti-th.tl+.3);if(u>0&&u<1)rock=Math.max(rock,Math.sin(u*Math.PI*2)*(1-u))}
+    if(GR){const back=GR.back!=null?1-D.eio(D.S01(gt,GR.back,1.2)):0,ret=0,fall=Math.max(D.eio(D.S01(gt,GR.a,.9)),back),C=D.CHUTE,BX=D.TX+C.tete.x,BY=D.G-34,post=GR.tb!=null&&gt>GR.tb&&S.mode==='ko'?gt-GR.tb:-1,KN=S.threats.filter(t=>t.k==='sbl'&&t.knell);
+      let rock=0;for(const th of KN){const u=(gt-th.tl)/(th.ti-th.tl+.3);if(u>0&&u<1)rock=Math.max(rock,Math.sin(u*Math.PI*2)*(1-u))}
+      if(post>=0&&post<.6)rock=Math.max(rock,Math.sin(post/.6*Math.PI*3)*(1-post/.6));   // l'onde frappe : la cloche vacille
       eds.push(p=>{let i=0;for(const n in p){const q=p[n],Q=C[n];if(!Q||n==='cape')continue;i++;
-        if(n==='tete'){const ux=D.lp(q.x,BX,fall),uy=D.lp(q.y,BY-28,fall),ur=D.lp(q.r||0,0,fall)+rock*.12;q.x=D.lp(ux,D.TX+Q.x,tip);q.y=D.lp(uy,D.G+Q.y,tip);q.r=D.lp(ur,Q.r,tip);q.sx=D.lp(q.sx||1,Q.sx,fall);q.sy=D.lp(q.sy||1,Q.sy,fall);q.z=-2;qT=q;continue}
-        const k=D.eio(D.S01(gt,GR.a+(i%7)*.06,.6));q.x=D.lp(q.x,D.TX+Q.x,k);q.y=D.lp(q.y,D.G+Q.y,k*k);q.r=D.lp(q.r||0,Q.r,k);q.sx=D.lp(q.sx||1,Q.sx,k);q.sy=D.lp(q.sy||1,Q.sy,k);if(k>.5)q.z=-2}});
-      meds.push(m=>{const rx=D.lp(m.x,BX,fall),ry=D.lp(m.y,BY-150+rock*6,fall);m.x=D.lp(rx,D.TX-40,drop);m.y=D.lp(ry,D.G-30,drop);m.r=D.lp(m.r*D.lp(1,.72,fall),30,drop);m.o=D.lp(m.o,.1,drop);m.brise=true});
+        if(n==='tete'){q.x=D.lp(q.x,BX,fall);q.y=D.lp(q.y,BY-28,fall);q.r=D.lp(q.r||0,0,fall)+rock*.12;q.sx=D.lp(q.sx||1,Q.sx,fall);q.sy=D.lp(q.sy||1,Q.sy,fall);if(fall>.5)q.z=-2;continue}
+        const k=Math.max(D.eio(D.S01(gt,GR.a+(i%7)*.06,.6)),back);q.x=D.lp(q.x,D.TX+Q.x,k);q.y=D.lp(q.y,D.G+Q.y,k*k);q.r=D.lp(q.r||0,Q.r,k);q.sx=D.lp(q.sx||1,Q.sx,k);q.sy=D.lp(q.sy||1,Q.sy,k);if(k>.5)q.z=-2}});
+      meds.push(m=>{m.x=D.lp(m.x,BX,fall);m.y=D.lp(m.y,BY-150+rock*6,fall);m.r=D.lp(m.r,58,fall);if(fall>.5)m.brise=true});
       fxs.push(c=>{for(const th of KN){if(gt<th.tl||gt>th.ti+.4)continue;const k=D.S01(gt,th.tl,th.ti-th.tl),x=D.lp(BX+40,D.IMP.x+10,k);   // le glas : une onde de la cloche au Veilleur
           for(let j=0;j<3;j++){c.strokeStyle=`rgba(255,240,200,${(.9-j*.25)*(1-D.S01(gt,th.ti,.4))})`;c.lineWidth=5-j*1.4;c.beginPath();c.ellipse(x-j*16,D.IMP.y,20+j*6,70+j*8,0,Math.PI*.55,Math.PI*1.45);c.stroke()}}
-        if(GR.t0!=null&&gt>GR.t0&&post<0){const k=D.S01(gt,GR.t0,GR.tb-GR.t0);D.ring(c,BX,BY-150,220*(1-k)+30,150*(1-k)+20,`rgba(220,255,255,${k})`,2+5*k)}   // il tient : elle aspire tout vers elle
+        if(GR.t0!=null&&gt>GR.t0&&post<0&&!ret){const k=D.S01(gt,GR.t0,GR.tb-GR.t0);D.ring(c,BX,BY-150,220*(1-k)+30,150*(1-k)+20,`rgba(220,255,255,${k})`,2+5*k)}   // il tient : elle aspire tout vers elle
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
-        if(brk&&qT)CFX.fele(c,qT,.97*D.eio(D.S01(post,.45,2)));   // la fêlure (A12 fele), jusqu'où la mort la reprend
-        if(post>=.45&&post<1.6){const u=D.S01(post,.45,1.1);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7)}
-        if(post>=1.0&&post<2.6){const u=D.S01(post,1.0,1.4);for(let i=0;i<12;i++){const k=D.S01(u,i*.04,.6);if(k<=0||k>=1)continue;const x=D.lp(D.TX-40,D.LAMP.x,D.eio(k)),y=D.lp(D.G-30,D.LAMP.y,k)-Math.sin(Math.PI*k)*(80+i*6);D.gl(c,x,y,22,'255,214,120',1-k*.3)}   // la lumière volée revient à la lanterne
-          D.gl(c,D.LAMP.x,D.LAMP.y,60+90*u,'255,226,150',.8*u*(1-D.S01(post,2.3,.3)))}});
-      if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,20);MUSIC.fx('crackedBell')}if(post>=1.2&&!GR.dr){GR.dr=1;S.shake=Math.max(S.shake,10);MUSIC.fx('chunk')}}
+        if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
+      if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
     s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
