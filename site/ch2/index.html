@@ -1721,16 +1721,18 @@ function hurt(th){
   burst(HX,GY-70,18,'#ff6a5a',5,.55);play('hurt');MUSIC.fx('chunk');hud();
   if(S.hp<=0){S.mode='dead';S.deadT=gt;S.holding=false;say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
 }
-const SHOCK={shake:13,hitstop:.11,flash:.4,flashDecay:2.2,ringLife:.35,recoilPx:20,recoilDecay:3.5,hurt:.55,
-  final:{shake:16,hitstop:.14,flash:.8},
+const SHOCK={shake:13,hitstop:.16,flash:.45,   // hitstop .11 -> .16 and flash .4 -> .45 (ripostes given weight, 1 Dec 2026)
+  rage:{shake:20,hitstop:.25,flash:.6},   // the hit of a rage counter (S.cnt.big)
+ flashDecay:2.2,ringLife:.35,recoilPx:20,recoilDecay:3.5,hurt:.55,
+  final:{shake:16,hitstop:.25,flash:.8},
   hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},cri:{fx:'impactLight',col:'#e6d4ff',n:14},dance:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
   tint:{2:['#ffffff','#dffcf6','#8fe8d8'],1:['#ffffff','#e2d2ff','#b48cff'],3:['#ffffff','#b8fff4','#4fe0cc']},
   form:{1:{snd:'thud',fx:'bellHit',tint:['#ffffff','#ffd9a0','#ff9a4a'],n:[10,16,10],spd:9,life:.6,g:.5},
         2:{snd:'squelch',fx:'jellyHit',tint:['rgba(210,250,255,.55)','rgba(120,225,255,.45)','rgba(90,190,235,.4)'],n:[8,14,14],spd:5,life:.9,g:.9}}};
 function damageBoss(n){
   S.bossHp=Math.max(0,S.bossHp-n);S.bossFlash=gt;
-  const F=S.bossHp<=0?SHOCK.final:SHOCK,col=SHOCK.tint[S.phase],VH=S.phase===2&&S.cnt?SHOCK.hit[S.cnt.spell]:null;
-  S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;
+  const F=S.bossHp<=0?SHOCK.final:S.cnt&&S.cnt.big?SHOCK.rage:SHOCK,col=SHOCK.tint[S.phase],VH=S.phase===2&&S.cnt?SHOCK.hit[S.cnt.spell]:null;
+  S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;S.punchT=gt;if(S.cnt)MUSIC.fx(RIPOSTE_FX.tail[S.phase]);   // punch zoom and the boss's resonance (RIPOSTE_FX)
   const FM=S.phase===3?SHOCK.form[S.form===2?2:1]:null,pw=S.bossHp<=0?1.6:1.2;
   play(FM?FM.snd:'thud',pw);MUSIC.fx(FM?FM.fx:[null,'bellHit','crackGlass'][S.phase]);
   const p=bossCore();if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
@@ -1746,6 +1748,7 @@ function update(dt){
   S.flashHit=Math.max(0,(S.flashHit||0)-dt*SHOCK.flashDecay);S.recoil=Math.max(0,(S.recoil||0)-dt*SHOCK.recoilDecay);
   if(S.rings){for(const r of S.rings)r.life-=dt;S.rings=S.rings.filter(r=>r.life>0)}
   if(S.hitstop>0&&(S.mode==='play'||S.mode==='ko')&&!S.paused){const d=Math.min(dt,S.hitstop);S.hitstop-=d;gt-=d;return}
+  if(S.mode==='play'&&!S.paused&&S.cnt&&S.cnt.big){const Z=RIPOSTE_FX.slow,h=S.cnt.t+S.cnt.hitAt;if(gt>=h-Z.lead&&gt<h)gt-=dt*(1-Z.k)}   // slow motion just before the hit of a rage counter
   if(S.mode==='play'&&!S.paused){
     S.runT+=dt;
     plStep(dt);
@@ -1797,7 +1800,8 @@ function learnBeam(dt){
     return}
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
-const R_CNT={harpoon:{dur:1.6,hitAt:.65},1:{dur:1.05,hitAt:.42},2:{dur:1.05,hitAt:.4},3:{dur:.95,hitAt:.32},next:1.45,nextFail:.95};
+const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,nextFail:.95};
+const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,path:.4,tail:{1:'tollLast',2:'glints',3:'swell'}};
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
 function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};S.nextAt=gt+99;MUSIC.fx('swell')}
@@ -1806,9 +1810,10 @@ function closePat(){
   if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(1);return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
-    const c=S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain
+    const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
+    if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
+    S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
   }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt}   // series failed: the golden pieces hanging in the air fade out
 }
@@ -3769,7 +3774,7 @@ const P3DA=(()=>{
   let DAC={src:null};
   function contre(){const c=S.cnt;
     if(c&&c.k===3&&c!==DAC.src){const sp=c.rage===1?'night':c.rage>1?'morse':c.spell;DAC={src:c,t0:c.t,hitAt:c.hitAt,sp,side:c.side||0,ri:c.ri,lo:0}}
-    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
+    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
   function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton);
@@ -4445,7 +4450,7 @@ const P4DA=(()=>{
     if(c&&c.k===3&&c!==DAC.src){const th=S.threats,sp=({ring:'ring',anchor:'anchor',shard:'shard',rain:'rain',glas:'glas',
         bell:th.some(t=>t.k==='sring')?'storm':'bell',cross:th.some(t=>t.k==='reform')?'recomp':th.some(t=>t.k==='bolt')?'sig':'cross'})[c.spell];
       DAC=sp?{src:c,t0:c.t,hitAt:c.hitAt,sp,rage:c.spell==='rain'||c.spell==='glas'||(c.spell==='bell'&&c.rage>1)}:{src:null}}
-    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
+    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
   function etat(D){
     const eds=[],meds=[],fxs=[],hit={x:HX+20,y:GY-80},s={T:phase(gt),tent:.75};
@@ -4699,13 +4704,21 @@ function counterCri(k){
   if(k>=KH&&k<SPEC.end){if(k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from));const t=specT(k);
     voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len);
     rayBurst(ARCH_C.x,ARCH_C.y+40,t,16,210,3.4,1);rayBurst(V.x,V.y,t,10,110,2.6,.9)}}
+const cnt2k=(c,k)=>{const h=c.hitAt/c.dur;return k<h?k*KH/h:KH+(k-h)*(1-KH)/(1-h)};
+function riposteArm(){const c=S.cnt,A=RIPOSTE_FX.arm;if(S.mode!=='play'||S.cine)return;if(!c){if(S.armSet){S.armSet=0;S.heroPose=null}return}
+  const e=gt-c.t,h=c.hitAt;S.armSet=1;
+  S.heroPose=e<h?{staffA:lerp(A.rest,A.up,eio(clamp(e/h,0,1))),lean:-.05*clamp(e/h,0,1)}:e<h+A.thrust?{staffA:lerp(A.up,A.hit,eout(clamp((e-h)/.1,0,1))),lean:.08*(1-clamp((e-h)/A.thrust,0,1))}:{staffA:lerp(A.hit,A.rest,clamp((e-h-A.thrust)/.3,0,1)),lean:0}}
 function counterVariantFx(){
+  riposteArm();
   const c=S.cnt;if(c&&c.k===1)return kingCounterFx(c);
-  if(!c||c.k!==2)return;const k=(gt-c.t)/c.dur;
+  if(!c||c.k!==2)return;const k=cnt2k(c,(gt-c.t)/c.dur);
   if(k>=CNT2.from&&!c.s1){c.s1=1;if(c.spell==='wail')MUSIC.fx('bellChime')}
   if(c.spell==='rain'&&!c.s2&&(k-CNT2.from)/(CNT2.to-CNT2.from)>=1/CNT2.reach){c.s2=1;MUSIC.fx('glints')}}
 function drawCounter(){
-  if(!S.cnt)return;const k=(gt-S.cnt.t)/S.cnt.dur;ctx.save();ctx.globalCompositeOperation='lighter';
+  if(!S.cnt)return;const k0=(gt-S.cnt.t)/S.cnt.dur,k=S.cnt.k===2?cnt2k(S.cnt,k0):k0;ctx.save();ctx.globalCompositeOperation='lighter';
+  {const c=S.cnt,e=gt-c.t,L={x:S.orbX,y:S.orbY},B=bossCore(),Z=RIPOSTE_FX;   // every riposte: the lantern flares at the launch, the line of light stays a moment after the hit
+    if(e<Z.flare)glow(L.x,L.y,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare));
+    const p=(e-c.hitAt)/Z.path;if(p>=0&&p<1){ctx.strokeStyle=`rgba(255,236,170,${.8*(1-p)})`;ctx.lineWidth=10*(1-p)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.strokeStyle=`rgba(255,255,255,${1-p})`;ctx.lineWidth=3*(1-p)+.5;ctx.stroke()}}
   if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (64-prologue.js)
   else if(S.cnt.k===2){
     const sp=S.cnt.spell;
@@ -4742,6 +4755,7 @@ function draw(){
   ctx.save();
   if(S.shake>.3)ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
   const ph=S.phase;
+  if(S.punchT!=null&&!S.cine){const u=(gt-S.punchT)/RIPOSTE_FX.punch.d;if(u>=0&&u<1){const c=bossCore(),z=1+RIPOSTE_FX.punch.z*(1-u)*(1-u),cy=c.y+ACT_DY[ph];ctx.translate(c.x,cy);ctx.scale(z,z);ctx.translate(-c.x,-cy)}}   // the hit of a riposte: a small zoom on the boss (always >= 1: the scenery still covers the frame)
   if(S.cine&&ph===1&&S.cine.k==='in'){const c=CA.cam(gt-S.cine.t0);if(c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.vx,-c.vy)}}   // maquette A15: the view pulls back from the hatch
   if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3,z=1+(C.revealZ-1)*(1-eio(clamp((gt-S.cine.t0)/C.reveal,0,1)));if(z>1){ctx.translate(C.revealX,C.revealY);ctx.scale(z,z);ctx.translate(-C.revealX,-C.revealY)}}
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (52-cine-phases.js) ; la vue reste dans le cadre
@@ -5831,11 +5845,11 @@ function spawn(){
   S.frz=null;S.frzOff=null;   // the pieces of the last volley are gone
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
-  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;go(gen(stage,f,gt+.25,false,r));return}
+  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;const q=go(gen(stage,f,gt+.25,false,r));q.rage=q.rage||r;return}   // the counter of a rage gets the long charge (R_CNT.rage)
   if(!S.finalDone&&LB.rageState.isFinal(S,hasFinal)){
     S.finalDone=true;S.angerShown=true;S.roarT=gt;S.roarD=LB.BOSS_RULES.rageDur2;S.shake=10;
     banner(_('Final assault','Dernier assaut'),id===3&&!f2?'':[null,_('Funeral toll','Glas funèbre'),_('Chorus of reflections','Chœur des reflets'),_('Implosion','Implosion')][id]);
-    go(gen(1,f,gt+1.6,true));return}
+    go(gen(1,f,gt+1.6,true)).fin=1;return}
   go(gen(stage,f,gt+.25));
 }
 function scatterWay(){const M=SP.mirror,A=M.area,nW=M.turns[0]+Math.floor(Math.random()*(M.turns[1]-M.turns[0]+1)),w=[];
@@ -6337,7 +6351,14 @@ function counterKing(k){
 const KING_K={charge:[0,.1],surge:[.1,.17],end:.95};
 const heartPos=()=>S.kingHeart||{x:688,y:GY-192};
 const smooth01=(t,a,d)=>{const u=clamp((t-a)/d,0,1);return u*u*(3-2*u)};
-function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;
+const KING_HIT={glow:220,crack:.9,rings:.8,rust:22};
+function kingHitPlus(k,hk,p,sp){const c=S.cnt,e=(k-hk)*c.dur;if(e<0)return;const Z=KING_HIT,h=S.kingHead||{x:694,y:GY-204};
+  const g=1-clamp(e/Z.crack,0,1);if(g>0){ctx.save();ctx.lineJoin='miter';[[[-4,-46],[6,-28],[-6,-12],[4,0]],[[-44,-14],[-26,-12],[-16,0],[0,0]],[[40,-24],[26,-12],[28,0],[10,4],[0,0]],[[0,0],[12,22],[6,34]]].forEach(L=>{
+    [[7,`rgba(255,214,110,${.4*g})`],[3,`rgba(255,233,160,${g})`],[1.1,`rgba(255,251,234,${g})`]].forEach(([w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();L.forEach(([x,y],i)=>i?ctx.lineTo(p.x+x,p.y+y):ctx.moveTo(p.x+x,p.y+y));ctx.stroke()})});ctx.restore()}
+  const r=e/Z.rings;if(r<1)for(let i=0;i<3;i++){const q=r*1.3-i*.15;if(q<=0||q>=1)continue;ctx.strokeStyle=`rgba(255,236,190,${.85*(1-q)})`;ctx.lineWidth=5*(1-q)+1;ctx.beginPath();ctx.arc(h.x,h.y-10,30+120*q,Math.PI*.12,Math.PI*.88,true);ctx.stroke()}
+  if(!c.kh){c.kh=1;burst(p.x,p.y,Z.rust,'#c47046',7,.9,.35);burst(p.x,p.y,14,'#ffe2a0',9,.6,.2);
+    if(sp==='wave'||sp==='dwave'||sp==='lame')burst(660,GY,30,'#dffcf4',8,.8,.4);if(sp==='harpoon')burst(p.x-60,p.y-30,16,'#bfeaff',8,.5,.2)}}
+function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;kingHitPlus(k,hk,p,sp);if(u>0&&u<1)glowC(p.x,p.y,KING_HIT.glow*(.5+u),'255,190,110',.7*(1-u));
   if(u>0&&u<1){glowC(p.x,p.y,150*(.4+u),'255,226,150',1-u);ctx.lineCap='round';
     for(let i=0;i<22;i++){const a=(i*2.399+9)%(Math.PI*2),r=130*eout(u)*(.45+((i*7+9)%10)/18),y0=p.y+Math.sin(a)*r*.8+u*u*24;ctx.strokeStyle=`rgba(255,243,196,${1-u})`;ctx.lineWidth=2.4*(1-u)+.4;
       ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r,y0);ctx.lineTo(p.x+Math.cos(a)*(r+9*(1-u)),p.y+Math.sin(a)*(r+9*(1-u))*.8+u*u*24);ctx.stroke()}

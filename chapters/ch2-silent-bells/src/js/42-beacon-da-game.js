@@ -15,7 +15,7 @@ const P3DA=(()=>{
   let DAC={src:null};
   function contre(){const c=S.cnt;
     if(c&&c.k===3&&c!==DAC.src){const sp=c.rage===1?'night':c.rage>1?'morse':c.spell;DAC={src:c,t0:c.t,hitAt:c.hitAt,sp,side:c.side||0,ri:c.ri,lo:0}}
-    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
+    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
   function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton);

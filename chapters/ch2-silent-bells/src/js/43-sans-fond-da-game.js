@@ -22,7 +22,7 @@ const P4DA=(()=>{
     if(c&&c.k===3&&c!==DAC.src){const th=S.threats,sp=({ring:'ring',anchor:'anchor',shard:'shard',rain:'rain',glas:'glas',
         bell:th.some(t=>t.k==='sring')?'storm':'bell',cross:th.some(t=>t.k==='reform')?'recomp':th.some(t=>t.k==='bolt')?'sig':'cross'})[c.spell];
       DAC=sp?{src:c,t0:c.t,hitAt:c.hitAt,sp,rage:c.spell==='rain'||c.spell==='glas'||(c.spell==='bell'&&c.rage>1)}:{src:null}}
-    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
+    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
   /* ce que la Sans-Fond doit montrer à cet instant : poses, méduse, effets des sorts ; les sons et gerbes de l'ancien rendu sont rejoués ici */
   function etat(D){

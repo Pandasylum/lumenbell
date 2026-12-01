@@ -44,8 +44,17 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - Dessinées par-dessus l'orbe commune (`LB.drawOrb`, `shared/` non touché : le Tutoriel garde la sienne) : couronne d'épines qui tourne (vitesse selon le type), œil à pupille fendue qui s'ouvre pendant la charge et fixe le Veilleur, traînée en lambeaux derrière une vraie orbe, départ hésitant (léger tremblement) puis accélération. Réglages : `ORB_MENACE` (`64-prologue.js`).
 - Inchangés : instants d'impact, fenêtres, couleurs des trois vitesses ; une illusion reste creuse (épines pâles en pointillé, œil vide, sans traînée ni ombre), une vraie orbe reste pleine avec son ombre.
 
+## Ripostes et contres des trois phases (demande du 1er décembre 2026)
+- Constat : la lumière frappait le boss 0,32 à 0,42 s après le début de la riposte, et les contres de rage (1,25 s de charge dans les maquettes) étaient comprimés dans ce même temps ; arrêt sur image 0,11 s ; l'Ancien n'avait qu'un arc et un petit impact.
+- Temps (`R_CNT`, `16-update.js`) : riposte ordinaire, impact à 0,55 s (celui des maquettes), durée 1,3 s ; harpon 0,7 / 1,7 s ; contre de rage (et contre final du Phare) : impact à 1,25 s, durée 2,2 s. Mêmes valeurs dans les trois difficultés. Les dessins des maquettes (Phare, Sans-Fond) se jouent ainsi à leur vitesse d'origine ; ceux de la Voix sont recalés sur l'impact réel (`cnt2k`).
+- Ressenti : arrêt sur image 0,16 s (rage 0,25 s, coup fatal 0,25 s), flash un peu plus fort, petit zoom sur le boss à l'impact, ralenti juste avant l'impact d'un contre de rage, son de charge au départ d'un contre de rage et résonance propre au boss après l'impact (`SHOCK`, `RIPOSTE_FX`).
+- Lisibilité : le Veilleur lève son bâton jusqu'à l'impact puis frappe ; la lanterne s'embrase au départ ; le trait de lumière reste 0,4 s après l'impact.
+- Ancien : impact plus chaud et plus large, fêlures d'or sur le cœur, cloche de tête qui sonne, gerbe de rouille, plus une touche par sort (`KING_HIT`, `64-prologue.js`).
+- Inchangés : fenêtres, dégâts, récupération. Effet sur le rythme : la pause après un contre réussi s'allonge d'environ 0,3 s (ordinaire) et 1,2 s (rage).
+
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
 - Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_PH`.
+- Ripostes plus longues (`R_CNT`) : pause après un contre réussi allongée, à comparer au Chapitre I (référence).
 - « La caisse » lue comme la cage de la lanterne (où vit la Sans-Fond).
 - Non vérifié à l'œil ni à l'exécution des rages (smoke n'atteint pas les rages) : à juger sur l'aperçu.
