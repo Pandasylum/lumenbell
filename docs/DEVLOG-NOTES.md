@@ -552,6 +552,11 @@
 - Aux Échos, le reflet du Veilleur se dresse hors de l'eau et la frappe par-dessous ; à la danse des miroirs, le trait ricoche de miroir en miroir, chaque rebond bien visible.
 - Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
 - Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.
+- À la première rage de l'Ancien de Rouille, il ramène le poing devant lui puis frappe la coque : elle se fissure et une vague en jaillit ; au second coup, une grosse lame d'eau emporte une planche qu'il lance sur le Veilleur. Trois blocages, sans ancre.
+- Le contre de cette rage est d'ambre : une lame de lumière revient le long du pont et monte au cœur turquoise de l'Ancien. L'ancienne première rage (nuage de rouille) revient dans ses attaques courantes.
+- Lame de fond : en Normal une chaîne tombe du plafond après la grosse lame et la planche ; en Difficile la première vague porte aussi une planche et une chaîne, puis la seconde vague, sa planche et une seconde chaîne.
+- Toutes les vagues du jeu, même les petites, ont une lèvre d'écume, une volute et des embruns.
+- Toutes les vagues du jeu sont vivantes : celle de la Voix est en verre violet et porte des éclats de miroir au lieu de larmes ; les vagues renvoyées par le Veilleur sont d'ambre, avec écume et volute.
 - La Sans-Fond est une cloche vivante : gueule noire, lumière volée tout au fond, tentacules, et les pièces de l'Ancien qui tournent autour d'elle ; la souche reste sur le récif.
 - Chaque attaque a sa mise en scène (anneau saisi puis lancé, ancre balancée au bout d'une tentacule, cloche et phares qui l'encerclent, cloches d'épaule en projecteurs, gueule qui se ferme puis souffle).
 - Chaque contre renvoie l'or dans la gueule ; aux rages et à l'assaut final, le ciel se charge, tout se tait, puis la foudre tombe.
