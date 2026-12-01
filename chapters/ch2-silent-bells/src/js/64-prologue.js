@@ -210,6 +210,9 @@ function spawn(){
   /* as in Ember Bridge (a fury restarts while the Colossus's HP are still at its threshold): a rage whose counter failed
      (HP not lower than when the roar began) starts again at every attack; once the boss is hit, normal attacks resume until the
      next threshold. Thresholds already passed never restart. The final assault restarts until the boss falls (LB.rageState, shared). */
+  /* the Elder's Rust (decision of 1 Dec 2026): a single spell, cast once, as the first spell after the first rage; a failed counter does not start it again
+     (the cloud stays all the same, the next spell is a random one): once the cloud is up, the first rage counts as passed (no relaunch by LB.rageState) */
+  if(id===1&&S.rust&&S.rageN===1&&!S.rageNext&&S.rageHp0!=null)S.rageHp0=null;
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
   if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);return}
   S.frz=null;S.frzOff=null;   // the pieces of the last volley are gone
@@ -530,7 +533,7 @@ function P1(stage,f,b,final,rage){
     if(!hw)t=tis[n-1]+Z.after*f;sp='sweep'});
   // rage 2 (Hard), double wave: foot 1 -> wave + plank, foot 2 -> wave + plank, then a harpoon (counted in the series, no counter of its own)
   const wv=G(big=>rafter(wave(big))),dwave=()=>{wv();wv(true);harpoon();sp='dwave'};
-  // rage 1, rust cloud: he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep. A cloud already there is kept
+  // rage 1, rust cloud (unique spell: see spawn): he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep. A cloud already there is kept
   const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
   // final assault, glas: the head bell rings, echoes cross the ship towards the Watcher (each one blocked is sent back at the Elder)
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
