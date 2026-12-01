@@ -486,7 +486,7 @@ function planche(c,x,y,a,L){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#
 /* la gueule ouverte au milieu de la méduse : trois couronnes de dents qui tournent en sens contraires */
 function gueule(c,t,r,a){if(a<=0||r<3)return;const M_=IM_();c.save();c.globalAlpha*=cl(a);c.translate(...M_);gl(c,0,0,r*1.9,'90,220,220',.5);
  const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'#bff8ff');g.addColorStop(.12,'#2c9db0');g.addColorStop(.3,'#06303e');g.addColorStop(.75,'#01090f');g.addColorStop(1,'#0a2e3a');dot(c,0,0,r,g);
- for(const[k,n,sens]of[[1,22,1],[.68,16,-1],[.42,11,1]]){for(let i=0;i<n;i++){const an=i/n*TAU+t*.5*sens,d=TAU/n*.34,rr=r*k;c.fillStyle=k>.9?'#b9dcd2':k>.5?'#6fa8a4':'#3d7a82';c.beginPath();c.moveTo(Math.cos(an-d)*rr,Math.sin(an-d)*rr);c.lineTo(Math.cos(an)*rr*.74,Math.sin(an)*rr*.74);c.lineTo(Math.cos(an+d)*rr,Math.sin(an+d)*rr);c.fill()}ring(c,0,0,rr,rr,'rgba(134,240,232,.55)',2)}c.restore()}
+ for(const[k,n,sens]of[[1,22,1],[.68,16,-1],[.42,11,1]]){for(let i=0;i<n;i++){const an=i/n*TAU+t*.5*sens,d=TAU/n*.34,rr=r*k;c.fillStyle=k>.9?'#b9dcd2':k>.5?'#6fa8a4':'#3d7a82';c.beginPath();c.moveTo(Math.cos(an-d)*rr,Math.sin(an-d)*rr);c.lineTo(Math.cos(an)*rr*.74,Math.sin(an)*rr*.74);c.lineTo(Math.cos(an+d)*rr,Math.sin(an+d)*rr);c.fill()}ring(c,0,0,r*k,r*k,'rgba(134,240,232,.55)',2)}c.restore()}
 /* le Gouffre, phase d'aspiration (temps de scène de la maquette : ouverture .4, aspiration de 1,4 à 4,92, cloches avalées à 2,5 / 3,5 / 4,75, la gueule claque à 5) */
 const GOUFFRE_B=[[1.5,2.5,110,90,1.9],[2.5,3.5,430,385,1.9],[3.4,4.75,925,345,4.2]];
 function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.09)),asp=S01(t,1.4,.6)*(1-S01(t,4.92,.09)),R_=34+104*ouv;
