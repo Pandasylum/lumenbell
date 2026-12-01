@@ -402,15 +402,18 @@ function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%
 /* couches fixes, pré-rendues une fois : seuls nuages, vagues, écume et brume bougent */
 const D1=calqueFixe(c=>{img(c,BG2);luneD(c)});
 const D2=calqueFixe(c=>{img(c,pharePose(872,402,.7));epavesD(c);merFond(c)});
+/* le même fond de mer sans le Phare de pierre lointain (menu), calculé seulement si le menu le demande */
+let D2s=null;const D2sans=()=>D2s||(D2s=calqueFixe(c=>{epavesD(c);merFond(c)}));
 const D3=calqueFixe(recifsD);
 const D4=calqueFixe(coqueD);
 const D5=calqueFixe(c=>{img(c,BR2);amarresD(c)});
 /* le ciel de la maquette A19 (toutes couches sauf le plancher) ; (dx,dy) = décalage de l'ensemble */
-function ciel(c,t,dx,dy){c.save();c.translate(dx,dy);img(c,D1);nuages(c,t);img(c,D2);merVagues(c,t);img(c,D3);ecume(c,t);halo(c,480,404,620,44,'140,214,198',.26);brumeVie(c,t);img(c,D4);c.restore()}
+/* o (menu seulement) : {sansPhare:1} omet le Phare lointain ; {ombre:(c,t)=>…} dessine entre les nuages et la mer */
+function ciel(c,t,dx,dy,o){c.save();c.translate(dx,dy);img(c,D1);nuages(c,t);if(o&&o.ombre)o.ombre(c,t);img(c,o&&o.sansPhare?D2sans():D2);merVagues(c,t);img(c,D3);ecume(c,t);halo(c,480,404,620,44,'140,214,198',.26);brumeVie(c,t);img(c,D4);c.restore()}
 /* le décor entier ; dy = décalage vertical (l'horizon remonte de AV : les personnages sont sur le plancher, comme en A18) */
 /* plein cadre : un fond sombre sous tout le décor, en repère écran (tremblement, zoom et décalage compris : aucun bord nu) */
 function pleinCadre(c,col){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
-function decor(c,t,dy,sansBaton){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0);img(c,D5);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
+function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0,o);img(c,D5);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
 
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
