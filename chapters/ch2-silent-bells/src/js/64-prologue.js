@@ -850,7 +850,8 @@ function arcLight(x0,y0,mx,my,x1,y1,q,w,rgb='255,226,150'){if(q<=0||q>=1.25)retu
   ctx.strokeStyle=`rgba(${rgb},.3)`;ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle=`rgb(${rgb})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
   const h=pt(k1);glowC(h.x,h.y,40,rgb,.9)}
 /* three gold crests, the wave of the Watcher sent back along the deck (maquette vagueOr) */
-function goldBlade(x,h,a){if(a<=0||h<2)return;lameOn(ctx,GY,x+h*.2,h*.9,a,gt,'amber');glowC(x,GY-20,80,'255,226,150',.5*a)}   // the wave of the Watcher sent back: the living wave, in amber
+function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.scale(-1,1);lameOn(ctx,GY,h*.2,h*.9,a,gt,'amber');ctx.restore();   // it runs towards the Elder: crest turned to the right (mirrored)
+  glowC(x,GY-20,80,'255,226,150',.5*a)}   // the wave of the Watcher sent back: the living wave, in amber
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
