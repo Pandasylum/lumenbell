@@ -169,6 +169,12 @@ const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
    hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow.
    After the 4th blow the echoes take place in a circle round the Watcher and converge in one wave, as at the end of the Echoes rage (VOICE_FX.finish): a 5th dodge. */
 const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+/* grand spell « Lame de fond » (1st rage of the Elder, every difficulty; maquette c2-grands-sorts-fx SC.p2): three blocks, no anchor. He brings the fist back, strikes the hull behind him, the hull cracks, a wave
+   leaves the crack (block 1); second blow, bigger: a great blade of water carrying a plank (block 2), the plank is thrown at the Watcher (block 3). Seconds from the start of the spell, x f like the other spells
+   (the Normal's rhythm, the same in every difficulty); the maquette's durations are indicative, the blocking windows, the recovery and the floor between spells are the game's.
+   t0 = start of the gesture of each block (what the cue of the series reads), ti = impact (the maquette's `hits`), len = the whole picture (the crack closes at 9.2 -> 9.9, the rain stops at 10),
+   after = pause after the last block. The three blocks are 1 s apart at least (the last two: 1 s, as in the maquette). */
+const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9};   // tail: how long the 3rd block stays in the list after its impact (the picture lasts after it)
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -600,6 +606,9 @@ function P1(stage,f,b,final,rage){
   const wv=G(big=>rafter(wave(big))),dwave=()=>{wv();wv(true);harpoon();sp='dwave'};
   // rage 1, rust cloud: he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep. A cloud already there is kept
   const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
+  // rage 1, « Lame de fond » (LAME): the fist strikes the hull, the crack, a wave (block); second blow, the great blade carrying the plank (block), the plank thrown (block). No anchor.
+  const lame=G(()=>{const Z=LAME,s=t,th=Z.ti.map((x,i)=>({k:'lame',n:i,t0:s+Z.t0[i]*f,ti:s+x*f}));th[2].tb=th[2].ti+Z.tail*f;th.forEach(x=>T.push(x));
+    (S.lames||(S.lames=[])).push({th,o:th[0],f});t=s+(Z.ti[2]+Z.after)*f;sp='lame'});
   // final assault, glas: the head bell rings, echoes cross the ship towards the Watcher (each one blocked is sent back at the Elder)
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
     for(let i=0;i<Q.n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
@@ -614,10 +623,10 @@ function P1(stage,f,b,final,rage){
         if(x.cb&&!seen.has(x.cb)){seen.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}}
       prev=Math.max(prev,...re.map(x=>x.ti))}
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return T};
-  if(rage){(rage>1?dwave:rust)();return fin()}
+  if(rage){(rage>1?dwave:lame)();return fin()}
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
   // one counter per series: Easy = one spell per series; Normal = 3 single spells and 3 combos, then only combos after the rage; Hard = combos of 2 spells, of 3 after the second rage
-  const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
+  const one=[harpoon,sweep,surge,rust],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
   const p0=K==='easy'?one:K==='hard'?duo:[...one,...duo],p1=K==='easy'?one:K==='hard'?((S.rageN||0)>=2?trio:duo):[...duo,trio[0]];
   pick(stage?p1:p0)();return fin();
 }
@@ -670,6 +679,7 @@ function anim1(){
       else{const q=plankPos(hp,hp.p2),k=eio(clamp((gt-hp.p2)/(hp.ret-hp.p2),0,1));pos={x:lerp(q.x-700,hand.x,k),y:lerp(q.y,hand.y,k)}}
       r.harp={x:pos.x,y:pos.y};
       if(!hp.sf&&gt>=w){hp.sf=1;MUSIC.fx('whoosh');MUSIC.fx('chainSlip')}}}
+  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f)}}   // « Lame de fond »: the fist behind him, the lean, the heart (32-boss-rust-king.js)
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
@@ -689,7 +699,7 @@ function drawKingFx(){
         if(!th.wf&&q>=.62){th.wf=1;S.shake=Math.max(S.shake,13);MUSIC.fx('rumble');for(let i=0;i<14;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.3,g:.28,t0:gt,life:1.6,c:'#7a6a56',r:2})}
         if(!th.bf){th.bf=1;burst(HX+40,GY-50,th.res==='ok'?26:14,'#e6f8f2',6,.7,.3)}}}
   }
-  comboFx();drawRafter();drawPlank();drawDChain();drawEchoes();
+  comboFx();drawRafter();drawPlank();drawDChain();drawEchoes();lameDraw();
 }
 /* the anchor combo (maquette `comboAncre`): a warm glow on the raised anchor while it trembles, the comet of the fall (two light bands along the path of its tip over the last .11 s,
    frozen at the shock and fading), sparks at each impact and, on the first and the last, dust pushed along the deck. The tip's path is recorded each frame (S.clapHist). */
@@ -830,6 +840,13 @@ function counterKing(k){
     if(k>.12&&k<.85){goldBlade(lerp(HX+40,640,eout(g)),80*(1-g*.5),a2*(1-clamp((g-.85)/.15,0,1)));groundRay(k,g,a2,0);if(sp==='dwave'&&k>.2)groundRay(k,clamp((k-.2)/.3,0,1),a2,-7)}
     arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),7);
     kingImpact(k,hk,H,sp);return}
+  if(sp==='lame'){   // rage counter of « Lame de fond » (its own, amber): charge at the lantern, silence, surge; the Watcher sends a blade of amber back along the deck, it breaks at his feet and climbs into the heart, then the apotheosis
+    const Z=KING_K,AM='255,176,70',s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]),g=clamp((k-.12)/(hk-.12)/.62,0,1);
+    chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.5);
+    if(s>0&&s<1){ctx.strokeStyle=`rgba(255,190,90,${1-s})`;ctx.lineWidth=22*(1-s)+2;ctx.beginPath();ctx.ellipse(A.x,A.y,40+760*eout(s),30+520*eout(s),0,0,Math.PI*2);ctx.stroke();glowC(A.x,A.y,320*(1-s)+40,'255,214,150',1-s)}
+    if(k>.12&&k<.85){const a2=Math.max(a,.05),ex=1-clamp((g-.85)/.15,0,1);goldBlade(lerp(HX+40,640,eout(g)),150*(1-g*.35),a2*ex,AM);goldBlade(lerp(HX+40,640,eout(clamp(g-.1,0,1)))-60,100*(1-g*.35),a2*ex*.7,AM);groundRay(k,g,a2,0)}
+    arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),8,AM);
+    kingImpact(k,hk,H,sp);apotheoseFx(k,hk,Z.end,H.x,H.y,true);return}
   if(sp==='rust'){   // rage counter: charge at the lantern (room darkens), silence, surge, a flash tears the cloud and goes through to the heart, then the apotheosis (chargeFx / apotheoseFx of 44)
     const Z=KING_K,fl=k>Z.surge[0]?clamp(1-(k-Z.surge[0])/.15,0,1):0;
     chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.62);
@@ -858,24 +875,24 @@ function kingImpact(k,hk,p,sp){const u=(k-hk)/.55;
     ctx.strokeStyle=`rgba(255,226,150,${1-u})`;ctx.lineWidth=5*(1-u)+1;ctx.beginPath();ctx.ellipse(p.x,p.y,20+130*eout(u),14+90*eout(u),0,0,Math.PI*2);ctx.stroke()}
   const r=(k-hk-.1)/.9;if(r>0&&r<1){ctx.save();ctx.globalCompositeOperation='source-over';for(let i=0;i<16;i++){ctx.fillStyle=`rgba(196,112,70,${1-r})`;ctx.beginPath();ctx.arc(p.x+((i*47)%180-90)*.6,p.y+r*r*(120+(i*31)%140),1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.restore()}}
 /* a band of gold along a quadratic curve, head at q (maquette arcP): halo, body, white core, glow at the head */
-function arcLight(x0,y0,mx,my,x1,y1,q,w){if(q<=0||q>=1.25)return;const k1=clamp(q,0,1),k0=clamp(q-.28,0,1),pt=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,y:(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1});
+function arcLight(x0,y0,mx,my,x1,y1,q,w,rgb='255,226,150'){if(q<=0||q>=1.25)return;const k1=clamp(q,0,1),k0=clamp(q-.28,0,1),pt=u=>({x:(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,y:(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1});
   ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=14;i++){const p=pt(lerp(k0,k1,i/14));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
-  ctx.strokeStyle='rgba(255,226,150,.3)';ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
-  const h=pt(k1);glowC(h.x,h.y,40,'255,226,150',.9)}
+  ctx.strokeStyle=`rgba(${rgb},.3)`;ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle=`rgb(${rgb})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
+  const h=pt(k1);glowC(h.x,h.y,40,rgb,.9)}
 /* three gold crests, the wave of the Watcher sent back along the deck (maquette vagueOr) */
-function goldBlade(x,h,a){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.lineCap='round';
-  for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(255,226,150,${a*(1-i*.28)})`;ctx.lineWidth=7-i*2;ctx.beginPath();ctx.moveTo(-i*26-8,GY+4);ctx.quadraticCurveTo(-i*26+34,GY-h*(1-i*.16),-i*26-18,GY-h*(.78-i*.14));ctx.stroke()}
-  ctx.restore();glowC(x,GY-20,80,'255,226,150',.7*a)}
+function goldBlade(x,h,a,rgb='255,226,150'){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.lineCap='round';
+  for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(${rgb},${a*(1-i*.28)})`;ctx.lineWidth=7-i*2;ctx.beginPath();ctx.moveTo(-i*26-8,GY+4);ctx.quadraticCurveTo(-i*26+34,GY-h*(1-i*.16),-i*26-18,GY-h*(.78-i*.14));ctx.stroke()}
+  ctx.restore();glowC(x,GY-20,80,rgb,.7*a)}
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
   if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
-  const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',wave:'plant',dwave:'plant'}[sp];
+  const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',lame:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
   if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
   if(sp==='dwave'&&k>=.2&&!c.s2){c.s2=1;MUSIC.fx('plant')}
   const hk=c.hitAt/c.dur;
-  if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
+  if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'||sp==='lame'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
     const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
 /* the rust cloud (rage 1): red dust over the hold until the ship collapses. It hides the scenery and the Elder himself, never the
    block signal: the attacks are drawn over it, and it thins out around the Watcher (clear round him during the rage-1 counter) */
