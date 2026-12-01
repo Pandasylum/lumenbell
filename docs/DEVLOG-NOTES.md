@@ -557,3 +557,5 @@
 - Lame de fond : en Normal une chaîne tombe du plafond après la grosse lame et la planche ; en Difficile la première vague porte aussi une planche et une chaîne, puis la seconde vague, sa planche et une seconde chaîne.
 - Toutes les vagues du jeu, même les petites, ont une lèvre d'écume, une volute et des embruns.
 - Toutes les vagues du jeu sont vivantes : celle de la Voix est en verre violet et porte des éclats de miroir au lieu de larmes ; les vagues renvoyées par le Veilleur sont d'ambre, avec écume et volute.
+- Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
+- Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».

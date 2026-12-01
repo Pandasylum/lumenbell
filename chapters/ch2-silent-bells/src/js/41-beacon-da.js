@@ -367,10 +367,11 @@ function phare(x,o={}){const r=rnd(12);
     ['M64 -6Q74 6 70 16','M96 -20Q108 -4 100 14','M130 -38Q142 -18 132 6'].forEach(d=>tr(x,d,'#0c0709',3));tr(x,'M112 -28L136 -150M120 -108L152 -118','#1c1214',6)}}
 /* calque du Phare posé en (px,py) à l'échelle s : pied en py, liseré et teinte de la maquette ; mémorisé, créé au plus une fois par pose */
 const PHARES={};
-function pharePose(px,py,s){const k=px+','+py+','+s;if(PHARES[k])return PHARES[k];
-  const brut=calque(x=>{x.translate(px,py);x.scale(s,s);phare(x,{sansEpave:1})});
+/* o (facultatif, intro et outro, maquette A17) : {epave:1} garde l'épave coincée dans les fondations, {rim:'#…'} change la couleur du liseré */
+function pharePose(px,py,s,o){o=o||{};const k=px+','+py+','+s+(o.epave?',e':'')+(o.rim?','+o.rim:'');if(PHARES[k])return PHARES[k];
+  const brut=calque(x=>{x.translate(px,py);x.scale(s,s);phare(x,{sansEpave:o.epave?0:1})});
   const e=nouvCalque();e.width=1600;e.height=900;const x=e.getContext('2d');
-  x.drawImage(brut,0,0);x.globalAlpha=.9;x.drawImage(lisere(brut,-1.8,1.2,'#a6e3cc'),0,0);x.globalAlpha=1;
+  x.drawImage(brut,0,0);x.globalAlpha=.9;x.drawImage(lisere(brut,-1.8,1.2,o.rim||'#a6e3cc'),0,0);x.globalAlpha=1;
   x.globalCompositeOperation='source-atop';x.setTransform(K,0,0,K,0,0);const g=x.createLinearGradient(0,py-152,0,py);g.addColorStop(0,'rgba(60,130,126,.12)');g.addColorStop(1,'rgba(110,184,170,.36)');x.fillStyle=g;x.fillRect(0,0,W,H);
   return PHARES[k]=e}
 const luneD=x=>{const X=700,Y=238,R=150;halo(x,X,Y,330,300,'170,240,220',.3);
@@ -537,6 +538,8 @@ function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
   const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-return{AV,TX,G,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+/* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
+const X={K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
+return{X,AV,TX,G,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();
