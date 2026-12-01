@@ -431,16 +431,25 @@ function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
 const POSE0=()=>{const p={};LISTE.forEach(([n,,,T])=>p[n]=abs({...T}));return p};
+/* pose de base calculée une fois (lecture seule) ; la scène de la tour réutilise les mêmes objets d'une image à l'autre */
+let POSEB_=null;const POSEB=()=>POSEB_||(POSEB_=POSE0());
+const POSE_=Object.create(null),SANS_=Object.create(null),NOSANS=new Set(['yL','yR','epL','epR','cape']);
+function poseImage(){const B=POSEB();for(const k in POSE_)delete POSE_[k];for(const n in B){const o=POOLP[n]||(POOLP[n]={});Object.assign(o,B[n]);POSE_[n]=o}return POSE_}
+const POOLP={};
+const mv_=(n,k,v)=>{if(POSE_[n])POSE_[n][k]+=v};
+const K_D1=[[.5,4],[2.7,-4],[4.4,0]],K_D2=[[.8,-5],[3.0,3],[4.4,0]],K_D3=[[1.1,3],[3.3,-3],[4.4,0]],K_EL=[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]],K_ER=[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]],K_PI=[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]],K_LB=[[2.9,-4],[4.2,0]],N_D3=['cage','tete','veilleuse'];
+const ROUILLES=[[.5,TX-60,G-110],[.8,TX+50,G-196],[1.1,TX-40,G-290],[2.7,TX+60,G-110],[3.0,TX-50,G-196]];
+
 /* un calque fixe rogné : (ox,oy,w,h) en repère de maquette */
 function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);e.height=Math.round(h*K);const x=e.getContext('2d');x.setTransform(K,0,0,K,-ox*K,-oy*K);fn(x);return{e,ox,oy,w,h}}
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
-function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+=v};
-  const d1=meca(t,[[.5,4],[2.7,-4],[4.4,0]]),d2=meca(t,[[.8,-5],[3.0,3],[4.4,0]]),d3=meca(t,[[1.1,3],[3.3,-3],[4.4,0]]);
-  mv('t1','x',d1);mv('t2','x',d2);['cage','tete','veilleuse'].forEach(n=>mv(n,'x',d3));
-  mv('epL','r',meca(t,[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]]));mv('epR','r',meca(t,[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]]));
-  const pi_=meca(t,[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]]);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,[[2.9,-4],[4.2,0]]));
+function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
+  const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);
+  mv('t1','x',d1);mv('t2','x',d2);N_D3.forEach(n=>mv(n,'x',d3));
+  mv('epL','r',meca(t,K_EL));mv('epR','r',meca(t,K_ER));
+  const pi_=meca(t,K_PI);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,K_LB));
   if(s.pose3)s.pose3(t,pose);
   /* blessures (WOUND_FX.chute) : à chaque gros contre une pièce se détache, tombe sur le récif et y reste ; un vide visible dans la tour */
   (s.woundTs||[]).forEach((w0,i)=>{const C=WOUND_FX.chute[i];if(!C||!pose[C.n])return;const q=pose[C.n],g=abs({x:C.x,y:C.y,r:C.r,sx:C.s||q.sx,sy:C.s||q.sy}),e=cl((t-w0)/C.d),b=e>=1?Math.max(0,Math.sin(Math.PI*cl((t-w0-C.d)/.3)))*8:0;
@@ -452,8 +461,8 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   poseRogne(c,STAT);
   /* le haut du phare est un seul bloc tournant : joug, lampes, cage, cloche */
   const y0=pose.yL,dx=Math.abs(y0.x-TX),joug=q=>{const s_=Math.sin(q.al),z=q.z;mettre(c,PC.yL,{x:TX+dx*s_,y:y0.y+8*z,r:y0.r*(-s_),sx:(s_<0?1:-1)*y0.sx*1.1*Math.max(.28,Math.abs(s_)),sy:y0.sy*(1+.15*z)})};
-  const derriere=LQ.filter(q=>q.z<-.08);derriere.forEach(q=>{joug(q);mettre(c,PC.epL,q)});LQ.filter(q=>q.z>=-.08&&q.z<=.5).forEach(joug);
-  const sans={...pose};delete sans.yL;delete sans.yR;delete sans.epL;delete sans.epR;delete sans.cape;
+  for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z<-.08){joug(q);mettre(c,PC.epL,q)}}for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z>=-.08&&q.z<=.5)joug(q)}
+  for(const k in SANS_)delete SANS_[k];for(const n in pose)if(!NOSANS.has(n))SANS_[n]=pose[n];const sans=SANS_;
   lambeau(c,t);
   
   pieces(c,sans,{x:TX,y:G-278,r:31*(1+.04*Math.sin(t*1.3)),t,o:.62+(s.gueule?s.gueule(t):0)});
@@ -464,7 +473,7 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   if(nuit>0)pleinCadre(c,`rgba(0,4,9,${.72*nuit})`);   // voile de la Nuit en repère écran : la tour est décalée (LX, GY, ACT_DY) et l'écran tremble, un rectangle du repère maquette laissait une bande nue en haut et à gauche
   poseRogne(c,FENS,1-nuit);LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,1-nuit)});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit));
   const u=(t/1.6)%1;if(!nuit){c.save();c.globalAlpha=Math.sin(Math.PI*u)*.75;c.fillStyle='#eafeff';c.fillRect(TX-22+44*u-2,G-306,4,44);c.restore()}
-  for(const[h,x,y]of[[.5,TX-60,G-110],[.8,TX+50,G-196],[1.1,TX-40,G-290],[2.7,TX+60,G-110],[3.0,TX-50,G-196]])rouille(c,x,y,S01(t%4.8,h+.14,.6))}
+  for(const[h,x,y]of ROUILLES)rouille(c,x,y,S01(t%4.8,h+.14,.6))}
 
 /* >>> sorts : éclair, faisceau, pics, fouet, pierres, vague (code de la maquette, temps du jeu en paramètres) */
 const L0=()=>[LAMP.x,LAMP.y],H0=()=>[IMP.x,IMP.y],SOMMET=()=>[TX,G-280],MIDX=()=>lp(IMP.x,TX,.42);
@@ -484,7 +493,7 @@ function fouet(c,t,t0,ti){const i=1,w=TOURS[i];if(t<=t0||t>=ti+.7)return;const A
   let P;if(t<ti-.28)P=mix_(ordre,haut,eio(S01(t,t0,ti-.28-t0)));else if(t<ti)P=mix_(haut,coup,ei(S01(t,ti-.28,.28)));else P=mix_(coup,ordre,eio(S01(t,ti+.04,.66)));
   chair(c,[[TX,G-262],[TX-40,w.y-70],[P[0][0]+30,P[0][1]-30],P[0]],w.e*1.2,.9);chair(c,P,w.e*1.5,.22)}
 /* une pierre de la tour : l'anneau tremble sur son étage (t0..tl), vole en cloche (tl..ti), puis retourne à sa place (okT..+.8) */
-function pierre(c,t,t0,tl,ti,okT,nom){const o=POSE0()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
+function pierre(c,t,t0,tl,ti,okT,nom){const o=POSEB()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
   if(t<tl){gl(c,x,y,70,'200,250,255',S01(t,t0,tl-t0));rouille(c,x,y,S01(t,t0,tl-t0));x+=Math.sin(t*60)*2.5}
   else if(okT==null){const k=ei(S01(t,tl,ti-tl));x=lp(o.x,IMP.x,k);y=lp(o.y,IMP.y,k)-Math.sin(Math.PI*k)*60;r=k*TAU*1.5}
   else{const k=eio(S01(t,okT,.8));x=lp(IMP.x+60,o.x,k);y=lp(IMP.y-50,o.y,k);r=(1-k)*5}
@@ -532,7 +541,7 @@ const RIPF={
  beam(c,k,o){const b=boucheL(o.lamp);if(k>0&&k<1.2){const e=cl(k*1.7);ln(c,[L0(),[lp(LAMP.x,b[0],e),lp(LAMP.y,b[1],e)]],OC(1-S01(k,.8,.4)),16*(1-k*.5)+2)}sparks(c,...b,(k-.6)/.6,26,110,'#fff3c4',4)},
  spike(c,k,o){if(k<1.4)recifBrise(c,k,eo(S01(o.tt,0,.25)))},
  whip(c,k){suivre(c,courbe(H0(),[TX-250,G-230],[TX-80,G-168]).concat([[TX,G-262]]),k*1.2,7)},
- chunk(c,k,o){const q0=POSE0()[o.nom];if(q0&&k>0&&k<1){const q=bez(H0(),[MIDX(),40],[q0.x,q0.y],k);gl(c,...q,70,OR,.9);cerceau(c,q[0],q[1],q0.r+(1-k)*12,1,q0)}},
+ chunk(c,k,o){const q0=POSEB()[o.nom];if(q0&&k>0&&k<1){const q=bez(H0(),[MIDX(),40],[q0.x,q0.y],k);gl(c,...q,70,OR,.9);cerceau(c,q[0],q[1],q0.r+(1-k)*12,1,q0)}},
  kwave(c,k){vagueOr(c,k*1.2,TX-90,130)},
  tide(c,k){if(k>-.3&&k<1.4)recifBrise(c,k,eo(S01(k,-.3,.25)));vagueOr(c,k*1.2,TX-90,150)},
  night(c,k){if(k<=0)return;if(k<.5)gl(c,...L0(),900*k,OR,.8*(1-k));arcP(c,L0(),[MIDX()+10,20],SOMMET(),(k-.2)*1.7,9)},
