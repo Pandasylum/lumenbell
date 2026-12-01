@@ -556,3 +556,4 @@
 - Le contre de cette rage est d'ambre : une lame de lumière revient le long du pont et monte au cœur turquoise de l'Ancien. L'ancienne première rage (nuage de rouille) revient dans ses attaques courantes.
 - Lame de fond : en Normal une chaîne tombe du plafond après la grosse lame et la planche ; en Difficile la première vague porte aussi une planche et une chaîne, puis la seconde vague, sa planche et une seconde chaîne.
 - Toutes les vagues du jeu, même les petites, ont une lèvre d'écume, une volute et des embruns.
+- Toutes les vagues du jeu sont vivantes : celle de la Voix est en verre violet et porte des éclats de miroir au lieu de larmes ; les vagues renvoyées par le Veilleur sont d'ambre, avec écume et volute.

@@ -470,21 +470,20 @@ function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElemen
   g.save();P();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.2,-s*.1);g.lineTo(-s*.12,s*.3);g.lineTo(-s*.46,s*.18);g.closePath();g.fill();g.restore();
   P();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();   // clear edge
   return SHARD_SP=c}
-let TW_G=null;
-const tearGrad=()=>TW_G||(TW_G=(()=>{const g=ctx.createLinearGradient(0,-100,0,8);g.addColorStop(0,'rgba(206,196,255,.96)');g.addColorStop(.35,'rgba(112,96,214,.92)');g.addColorStop(1,'rgba(28,18,84,.94)');return g})());
 /* an illusory orb: a thick dotted hollow ring (dark underlay so it reads on any background), no bright centre, no solid trail */
 function ghostOrb(x,y,r,al){ctx.save();ctx.globalAlpha*=al;glowC(x,y,r*2.7,'190,160,255',.55);
   const R=r*1.12,lw=Math.max(3,r*.3),TAU2=Math.PI*2;ctx.lineCap='butt';ctx.setLineDash([]);ctx.strokeStyle='rgba(20,8,40,.9)';ctx.lineWidth=lw+4;ctx.beginPath();ctx.arc(x,y,R,0,TAU2);ctx.stroke();
   ctx.setLineDash([R*.53,R*.31]);ctx.lineDashOffset=-gt*34;ctx.strokeStyle='#f1e9ff';ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.restore()}
 function tearDrop(x,y,r,a,al){ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,-r*2.3);ctx.bezierCurveTo(r*.5,-r*1.1,r,-r*.6,r,0);ctx.arc(0,0,r,0,Math.PI);ctx.bezierCurveTo(-r,-r*.6,-r*.5,-r*1.1,0,-r*2.3);
   ctx.fillStyle='#8f86f0';ctx.fill();ctx.strokeStyle='#eee9ff';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-r*.35,-r*.1,r*.28,0,Math.PI*2);ctx.fill();ctx.restore()}
-/* the wail's wave of tears: front on the left (the Illusion's wave is mirrored by `ill`), h = height in px, crest in white, tears carried then thrown */
-function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100;ctx.save();ctx.globalAlpha*=al;ctx.translate(x+33*sc*(ill?-1:1),GY);ctx.scale(ill?-sc:sc,sc);
-  ctx.beginPath();ctx.moveTo(260,8);ctx.bezierCurveTo(170,-10,105,-35,70,-80);ctx.bezierCurveTo(45,-112,5,-116,-28,-92);ctx.bezierCurveTo(-50,-74,-46,-50,-26,-50);ctx.bezierCurveTo(-28,-66,-10,-78,8,-70);ctx.bezierCurveTo(-12,-45,-20,-15,-55,8);ctx.closePath();
-  ctx.fillStyle=tearGrad();ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='#f3efff';ctx.lineWidth=2.4/sc;ctx.stroke();
-  for(let i=0;i<4;i++){ctx.strokeStyle=`rgba(230,224,255,${.55-i*.1})`;ctx.lineWidth=2/sc;ctx.beginPath();ctx.moveTo(190-i*20,-3-i*4);ctx.quadraticCurveTo(60-i*8,-(20+i*17),20-i*10,-(78-i*10));ctx.stroke()}
-  for(let i=0;i<9;i++){const u=i/8;tearDrop(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,4+(i%3)*2,-.9+u*.5,1)}
-  for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;tearDrop(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*2,-.6+k*1.2,1-k*.5)}
+/* the wail's wave: the living wave in violet glass (lip of foam, curl, spray), front on the left (the Illusion's wave is mirrored by `ill`), h = height in px;
+   instead of tears it carries splinters of mirror along its crest, then throws them behind it */
+function glassShard(x,y,r,a,al){ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,-r*2.5);ctx.lineTo(r*.75,-r*.2);ctx.lineTo(r*.3,r*1.2);ctx.lineTo(-r*.65,r*.5);ctx.closePath();
+  const g=ctx.createLinearGradient(-r,-r*2,r,r);g.addColorStop(0,'#f4efff');g.addColorStop(.5,'#a99cf5');g.addColorStop(1,'#4a3aa8');ctx.fillStyle=g;ctx.fill();ctx.lineJoin='round';ctx.strokeStyle='#f3efff';ctx.lineWidth=1.4;ctx.stroke();ctx.restore()}
+function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100,d=ill?-1:1;ctx.save();ctx.translate(x+33*sc*d,0);ctx.scale(d,1);lameOn(ctx,GY,0,h,al*ctx.globalAlpha,t,'violet');
+  ctx.translate(0,GY);ctx.scale(sc,sc);ctx.globalAlpha*=al;
+  for(let i=0;i<9;i++){const u=i/8;glassShard(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,3.5+(i%3)*1.8,-.9+u*.5+Math.sin(t*6+i)*.2,1)}
+  for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;glassShard(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*1.8,-.6+k*3,1-k*.5)}
   ctx.restore()}
 /* the mirrors of the hall announce what they are going to do (maquette): lit before they let the orbs of the mirror dance through,
    cracked 0.45 s before they burst (rain and dance); drawing only, read from the threats */
@@ -845,7 +844,7 @@ function counterKing(k){
     const Z=KING_K,AM='255,176,70',s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]),g=clamp((k-.12)/(hk-.12)/.62,0,1);
     chargeFx(k,Z.charge[0],Z.charge[1],A.x,A.y,.5);
     if(s>0&&s<1){ctx.strokeStyle=`rgba(255,190,90,${1-s})`;ctx.lineWidth=22*(1-s)+2;ctx.beginPath();ctx.ellipse(A.x,A.y,40+760*eout(s),30+520*eout(s),0,0,Math.PI*2);ctx.stroke();glowC(A.x,A.y,320*(1-s)+40,'255,214,150',1-s)}
-    if(k>.12&&k<.85){const a2=Math.max(a,.05),ex=1-clamp((g-.85)/.15,0,1);goldBlade(lerp(HX+40,640,eout(g)),150*(1-g*.35),a2*ex,AM);goldBlade(lerp(HX+40,640,eout(clamp(g-.1,0,1)))-60,100*(1-g*.35),a2*ex*.7,AM);groundRay(k,g,a2,0)}
+    if(k>.12&&k<.85){const a2=Math.max(a,.05),ex=1-clamp((g-.85)/.15,0,1);goldBlade(lerp(HX+40,640,eout(g)),150*(1-g*.35),a2*ex);goldBlade(lerp(HX+40,640,eout(clamp(g-.1,0,1)))-60,100*(1-g*.35),a2*ex*.7);groundRay(k,g,a2,0)}
     arcLight(640,GY-6,610,GY-150,H.x,H.y,clamp((kk-.35)*2.2,0,1.25),8,AM);
     kingImpact(k,hk,H,sp);apotheoseFx(k,hk,Z.end,H.x,H.y,true);return}
   if(sp==='rust'){   // rage counter: charge at the lantern (room darkens), silence, surge, a flash tears the cloud and goes through to the heart, then the apotheosis (chargeFx / apotheoseFx of 44)
@@ -881,9 +880,7 @@ function arcLight(x0,y0,mx,my,x1,y1,q,w,rgb='255,226,150'){if(q<=0||q>=1.25)retu
   ctx.strokeStyle=`rgba(${rgb},.3)`;ctx.lineWidth=w*2.6;ctx.stroke();ctx.strokeStyle=`rgb(${rgb})`;ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=w*.35;ctx.stroke();
   const h=pt(k1);glowC(h.x,h.y,40,rgb,.9)}
 /* three gold crests, the wave of the Watcher sent back along the deck (maquette vagueOr) */
-function goldBlade(x,h,a,rgb='255,226,150'){if(a<=0||h<2)return;ctx.save();ctx.translate(x,0);ctx.lineCap='round';
-  for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(${rgb},${a*(1-i*.28)})`;ctx.lineWidth=7-i*2;ctx.beginPath();ctx.moveTo(-i*26-8,GY+4);ctx.quadraticCurveTo(-i*26+34,GY-h*(1-i*.16),-i*26-18,GY-h*(.78-i*.14));ctx.stroke()}
-  ctx.restore();glowC(x,GY-20,80,rgb,.7*a)}
+function goldBlade(x,h,a){if(a<=0||h<2)return;lameOn(ctx,GY,x+h*.2,h*.9,a,gt,'amber');glowC(x,GY-20,80,'255,226,150',.5*a)}   // the wave of the Watcher sent back: the living wave, in amber
 /* one-shot sounds of the Elder's counters, and the strikes of the Finish */
 function kingCounterFx(c){
   const k=(gt-c.t)/c.dur;
