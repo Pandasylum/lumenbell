@@ -403,6 +403,30 @@ function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElemen
   P();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();   // clear edge
   return SHARD_SP=c}
 /* an illusory orb: a thick dotted hollow ring (dark underlay so it reads on any background), no bright centre, no solid trail */
+/* the orbs made threatening (decision of 1 Dec 2026, visual only, drawn over LB.drawOrb / ghostOrb: shared/ untouched, the Tutorial keeps its orb).
+   thorns: `n` spikes round the orb, from r x `in` to r x `out`, turning at `spin` rad/s (x the type's speed); eye: a slit pupil that opens during the charge and stares at
+   the Watcher (`open` = share of the charge when it is fully open); motion: slow start then acceleration (`ease` = exponent of the flight, >1), a tremble of `jitter` px at the start;
+   wisps = ragged trail behind a real orb. An illusion keeps its hollow look: pale dotted thorns, hollow eye, no wisps (real / illusion still read as before). */
+const ORB_MENACE={n:9,in:1.05,out:1.7,spin:2.6,open:.6,ease:1.45,jitter:1.6,wisps:6,spd:{slow:.7,normal:1,fast:1.5}};
+function orbMenace(x,y,r,ty,ill,open,ang,al){if(al<=0)return;const Z=ORB_MENACE,OT=SP.orb.type[ty||'normal'],rg=OT.col.match(/\d+,\d+,\d+/)[0],sp=gt*Z.spin*(Z.spd[ty||'normal']||1);
+  ctx.save();ctx.globalAlpha*=al;
+  // the crown of thorns: dark underlay, then the type's colour (an illusion: pale, dotted)
+  ctx.beginPath();for(let i=0;i<Z.n;i++){const a=sp+i/Z.n*Math.PI*2,d=Math.PI/Z.n*.55,lo=r*Z.in,hi=r*(Z.out+(i%2?-.18:0)+.06*Math.sin(gt*9+i));
+    ctx.moveTo(x+Math.cos(a-d)*lo,y+Math.sin(a-d)*lo);ctx.lineTo(x+Math.cos(a)*hi,y+Math.sin(a)*hi);ctx.lineTo(x+Math.cos(a+d)*lo,y+Math.sin(a+d)*lo)}
+  if(ill){ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(241,233,255,.75)';ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([])}
+  else{ctx.lineJoin='miter';ctx.strokeStyle='rgba(14,3,26,.95)';ctx.lineWidth=3.5;ctx.stroke();ctx.fillStyle=`rgba(${rg},.95)`;ctx.fill();ctx.strokeStyle='rgba(250,244,255,.8)';ctx.lineWidth=1;ctx.stroke()}
+  // the eye: dark iris, slit pupil turned to the Watcher, opening during the charge
+  const o=Math.min(1,open/Z.open),ex=Math.cos(ang)*r*.18,ey=Math.sin(ang)*r*.18;
+  if(o>0){ctx.save();ctx.translate(x+ex,y+ey);ctx.beginPath();ctx.ellipse(0,0,r*.62,r*.62*Math.max(.08,o),ang,0,Math.PI*2);
+    if(ill){ctx.strokeStyle='rgba(241,233,255,.8)';ctx.lineWidth=1.4;ctx.stroke()}
+    else{ctx.fillStyle='#12031f';ctx.fill();ctx.strokeStyle=`rgba(${rg},1)`;ctx.lineWidth=1.8;ctx.stroke();
+      ctx.beginPath();ctx.ellipse(0,0,r*.12,r*.5*o,ang+Math.PI/2,0,Math.PI*2);ctx.fillStyle='#fff7ff';ctx.fill();glowC(0,0,r*.9,rg,.35*o)}
+    ctx.restore()}
+  ctx.restore()}
+/* ragged wisps behind a real orb in flight (instead of a soft halo only) */
+function orbWisps(pts,r,ty){const Z=ORB_MENACE,rg=SP.orb.type[ty||'normal'].col.match(/\d+,\d+,\d+/)[0];ctx.save();ctx.lineCap='round';
+  for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1],f=1-j/pts.length;for(let k=0;k<2;k++){const s=(k?1:-1)*r*.6*f*(1+.4*Math.sin(gt*30+j*2+k));
+    ctx.strokeStyle=`rgba(${rg},${.7*f})`;ctx.lineWidth=2.4*f+.5;ctx.beginPath();ctx.moveTo(a.x,a.y+s*.6);ctx.lineTo(b.x+Math.sin(gt*40+j)*3,b.y+s);ctx.stroke()}}ctx.restore()}
 function ghostOrb(x,y,r,al){ctx.save();ctx.globalAlpha*=al;glowC(x,y,r*2.7,'190,160,255',.55);
   const R=r*1.12,lw=Math.max(3,r*.3),TAU2=Math.PI*2;ctx.lineCap='butt';ctx.setLineDash([]);ctx.strokeStyle='rgba(20,8,40,.9)';ctx.lineWidth=lw+4;ctx.beginPath();ctx.arc(x,y,R,0,TAU2);ctx.stroke();
   ctx.setLineDash([R*.53,R*.31]);ctx.lineDashOffset=-gt*34;ctx.strokeStyle='#f1e9ff';ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.restore()}
@@ -446,8 +470,9 @@ function drawOrbs(){
           if(pp<q){x=lerp(h.x,m.x,pp/q);y=lerp(h.y,m.y,pp/q)}else{x=lerp(m.x,tx,(pp-q)/(1-q));y=lerp(m.y,ty,(pp-q)/(1-q))}
           if(Math.abs(pp-q)<.15)glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));
           if(pp>=q&&!th.pv){th.pv=1;burst(m.x,m.y,10,'#ece4ff',4,.4);MUSIC.fx('glints')}}
-        else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40);x=lerp(h.x,tx,p);y=lerp(h.y,ty,p)-arc(p);
-          if(th.real&&p<1)trail=[1,2,3,4,5].map(j=>{const q=Math.max(0,p-j*.035);return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
+        else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40),ev=q=>th.k==='orb'?Math.pow(Math.min(q,1),ORB_MENACE.ease)*(q>1?q:1):q,pv=ev(p);   // the orb hesitates, then rushes (visual only: impact time unchanged)
+          x=lerp(h.x,tx,pv)+(th.k==='orb'?Math.sin(gt*47)*ORB_MENACE.jitter*Math.max(0,1-p*3):0);y=lerp(h.y,ty,pv)-arc(pv);
+          if(th.real&&p<1)trail=[1,2,3,4,5].map(j=>{const q=ev(Math.max(0,p-j*.035));return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
       if(th.done&&th.res!=='hit'&&th.res!=='pass'&&!th.bd){th.bd=1;burst(x,y,8,th.real?'#f1e9ff':'#d8caff',4,.35)}   // dodged / dissolved: a few sparks
       if(a<=0)continue;
       ctx.save();ctx.globalAlpha=a;
@@ -458,7 +483,8 @@ function drawOrbs(){
         if(trail)trail.forEach((q,j)=>glowC(q.x,q.y,r*(23-3*j)/17,OT.col.match(/\d+,\d+,\d+/)[0],.6-.09*(j+1)));
         if(gt<th.tl&&th.k==='orb'){const kc=(gt-th.t0)/(th.tl-th.t0),rg=OT.col.match(/\d+,\d+,\d+/)[0];glowC(x,y,18+30*kc,rg,.5+.4*kc);ctx.strokeStyle=`rgba(${rg},${kc})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,30*(1-kc)+6,0,Math.PI*2);ctx.stroke()}   // announce: halo and a ring that closes on the hand (maquette: proj, 0.45 s)
         if(dash<.999){ctx.save();ctx.globalAlpha*=1-dash;LB.drawOrb(ctx,x,y,r,{real:th.real,ch:gt<th.tl,halo:OT.halo,col:OT.col,spark:OT.spark,t:gt,dash:0});ctx.restore()}   // drawn in shared/js/20-watcher.js
-        if(dash>.001)ghostOrb(x,y,r,dash)}   // illusion (clones' included), or a returning reflection still hollow   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
+        if(dash>.001)ghostOrb(x,y,r,dash);
+        if(th.k==='orb'){if(trail&&th.real)orbWisps([{x,y},...trail],r,th.ty);orbMenace(x,y,r,th.ty,!th.real,gt<th.tl?(gt-th.t0)/(th.tl-th.t0):1,Math.atan2(ty-y,tx-x),1)}}   // thorns, eye and wisps (ORB_MENACE)   // illusion (clones' included), or a returning reflection still hollow   // drawn in shared/js/20-watcher.js (same orb in the Tutorial tab)
       ctx.restore();
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone

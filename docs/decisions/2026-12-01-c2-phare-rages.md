@@ -40,6 +40,10 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - La rage 1 est la **Lame de fond** de `main` (PR #220, `docs/decisions/2026-11-30-c2-grands-sorts.md`) : reprise telle quelle à la fusion ; la version écrite sur cette branche avant la fusion est abandonnée.
 - **Rouille** : sortie de la rotation (où #220 l'avait mise) ; lancée une seule fois, en premier sort une fois la rage 1 passée (boss touché), dans les trois difficultés (`!S.rust`, `P1`). Contre raté : le nuage reste, le sort suivant est tiré au hasard. Elle garde son contre. Aucune exception à la relance de rage (`LB.rageState`).
 
+## Voix Creuse (phase I) · des orbes menaçantes (demande du 1er décembre 2026, visuel seul)
+- Dessinées par-dessus l'orbe commune (`LB.drawOrb`, `shared/` non touché : le Tutoriel garde la sienne) : couronne d'épines qui tourne (vitesse selon le type), œil à pupille fendue qui s'ouvre pendant la charge et fixe le Veilleur, traînée en lambeaux derrière une vraie orbe, départ hésitant (léger tremblement) puis accélération. Réglages : `ORB_MENACE` (`64-prologue.js`).
+- Inchangés : instants d'impact, fenêtres, couleurs des trois vitesses ; une illusion reste creuse (épines pâles en pointillé, œil vide, sans traînée ni ombre), une vraie orbe reste pleine avec son ombre.
+
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
 - Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_PH`.
