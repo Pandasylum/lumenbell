@@ -101,8 +101,7 @@ function outCam(t){const O=CINE_PH.out,u=t-outMortLen()-O.fade;if(u<0)return nul
 /* entrée (A16) : dessinée par DA3().entree dans le repère de la maquette ; secousses de la maquette -> S.shake ; la voix d'écran reste celle du jeu */
 function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   const sh=D.entree(ctx,t,rt);ctx.restore();S.shake=Math.max(S.shake,sh*.9);
-  const cap=t<2?_('The parasite wakes in his heart','Le parasite se réveille dans son cœur'):t<3.3?_('The jellyfish bursts from the Elder',"La méduse jaillit du corps de l'Ancien"):t<8.6?_('Its tentacles rebuild the pieces','Ses tentacules réassemblent les morceaux'):_('The Drowned Lighthouse lights up','Le Phare Noyé s\'allume');
-  if(S.tfCap!==cap){S.tfCap=cap;say(cap+'.')}}
+  tfSay(t)}
 /* passage forme I -> forme II : DA4().naissance */
 function pharNaissance(t){const D=DA4();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   const sh=D.naissance(ctx,t,rt,CINE_PH.p2);ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
