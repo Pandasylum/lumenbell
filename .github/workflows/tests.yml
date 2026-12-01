@@ -31,6 +31,10 @@ on:
         description: 'Lancer ch2-bot (100 parties, --check)'
         type: boolean
         default: false
+      maquettes:
+        description: 'Lancer les tests de maquettes'
+        type: boolean
+        default: false
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -285,8 +289,13 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node input.js ch2
           t node ch2-retouches3.js
-          t node ch2-p2-maquette.js
           t node announce.js --ch2
+      - name: Chapitre II - maquettes (lancement manuel seulement)
+        if: github.event_name == 'workflow_dispatch' && inputs.maquettes
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node ch2-p2-maquette.js
       - name: Chapitre II - bot (lancement manuel seulement)
         if: github.event_name == 'workflow_dispatch' && inputs.bot
         working-directory: tests
