@@ -62,7 +62,7 @@ function learnBeam(dt){
 /* riposte after a clean series, in every phase (rule of Ember Bridge): dur = length of the Watcher's counter, hitAt = moment
    the boss is hit (s, internal phase number: 1 the King, 2 the Voice, 3 the Lighthouse); next = pause before the next series (glas only: counted from the series' end);
    rest = pause after a riposte that ENDS, as at Ember Bridge (boss stagger .55 + mean wait: rand(.8,1.4) in Easy/Normal, rand(.5,.9) in Hard; decision of 1 Dec 2026, c2-contres-parade) */
-const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,nextFail:.95,rest:{easy:1.65,normal:1.65,hard:1.25}};
+const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:1.9,hitAt:1.25},next:1.45,nextFail:.95,rest:{easy:1.65,normal:1.65,hard:1.25}};
 /* the ripostes given time and weight (decision of 1 Dec 2026, docs/decisions/2026-12-01-c2-phare-rages.md): before, the light hit at .32-.42 s and the rage counters
    (1,25 s of charge in the maquettes) were squeezed into that; now an ordinary riposte hits at .55 s (the maquettes'), a rage counter (and the final counter of the
    Lighthouse) at 1.25 s. Same in every difficulty; windows, damage and recovery unchanged. RIPOSTE_FX (feel, visual and sound only):
