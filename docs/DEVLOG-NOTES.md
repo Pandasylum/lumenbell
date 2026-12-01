@@ -556,3 +556,5 @@
 - Le contre de cette rage est d'ambre : une lame de lumière revient le long du pont et monte au cœur turquoise de l'Ancien. L'ancienne première rage (nuage de rouille) revient dans ses attaques courantes.
 - Lame de fond : en Normal une chaîne tombe du plafond après la grosse lame et la planche ; en Difficile la première vague porte aussi une planche et une chaîne, puis la seconde vague, sa planche et une seconde chaîne.
 - Toutes les vagues du jeu, même les petites, ont une lèvre d'écume, une volute et des embruns.
+- Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
+- Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».
