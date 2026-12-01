@@ -576,3 +576,5 @@
 - Ce que le joueur verra : rien de visible. Ménage de documentation (index de `DECISIONS.md`, `CHANGEMENTS.md`).
 - Ce que le joueur verra : rien de visible ; nettoyage interne du Chapitre I (code mort retiré).
 - Chapitre II, fin : plus aucune erreur au lever du jour de la cinématique de fin ; le rendu et le rythme restent identiques.
+
+- Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).
