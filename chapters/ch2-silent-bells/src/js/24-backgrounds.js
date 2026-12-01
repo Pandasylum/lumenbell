@@ -384,7 +384,7 @@ function staffHeap(){
    ctx.fillStyle='#16100b';ctx.save();ctx.translate(S0.x-14,GY-18);ctx.rotate(-.35);ctx.fillRect(-22,-3,44,6);ctx.restore();ctx.save();ctx.translate(S0.x+20,GY-14);ctx.rotate(.5);ctx.fillRect(-16,-3,32,5);ctx.restore()}
 }
 function bg3(){
-  if(P3DA.ok()){P3DA.decor();return}   // combat de la forme I : décor A19 avec son bâton (41-beacon-da.js)
+  if(P3DA.ok()||P4DA.ok()){P3DA.decor();return}   // combats des formes I et II : décor A19 avec son bâton (41-beacon-da.js)
   P3DA.decor(true);staffHeap();return   // cinématiques, cartes, forme 2 : décor A19, bâton de l'ancienne Veilleure à sa place d'origine
   bgLayer('3a',0,300,()=>{const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#02060a');g.addColorStop(1,'#0a2228');ctx.fillStyle=g;ctx.fillRect(0,0,W,300)});
   for(const s of STARS){if(s.y>200)continue;ctx.globalAlpha=.15+.2*Math.sin(rt*1.5+s.o);ctx.fillStyle='#e8f6f2';ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1;
