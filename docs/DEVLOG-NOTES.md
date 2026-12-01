@@ -579,3 +579,4 @@
 - Chapitre II, fin : plus aucune erreur au lever du jour de la cinématique de fin ; le rendu et le rythme restent identiques.
 
 - Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).
+- Ce que le joueur verra : image identique ; le Phare (Chapitre II, phase III) est plus fluide, surtout sur téléphone (halos, brume, écume, nuages et vagues précalculés).
