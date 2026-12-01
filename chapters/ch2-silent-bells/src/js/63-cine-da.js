@@ -52,8 +52,8 @@ function lanterne(c,L,t,f){const w=Math.sin(t*TAU*2),laiton=lg(c,-14,-22,14,16,[
  const rem=(d,col)=>{c.fillStyle=col;c.fill(P(d))};
  c.save();c.translate(...L);c.scale(1.06,1.06);
  /* verre */
- const v=c.createRadialGradient(0,2,1,0,1,17);v.addColorStop(0,'#fffbe3');v.addColorStop(.45,'#ffe066');v.addColorStop(1,'#d98a2c');
- c.save();c.shadowColor='#ffe066';c.shadowBlur=14*K*f;rem('M-11.5 -12Q0 -8 11.5 -12L8.5 12Q0 15.5 -8.5 12Z',v);c.restore();
+ const v=c.createRadialGradient(0,2,1,0,1,17);v.addColorStop(0,'#fffbe3');v.addColorStop(.45,LB.BRAND.lantern);v.addColorStop(1,'#d98a2c');
+ c.save();c.shadowColor=LB.BRAND.lantern;c.shadowBlur=14*K*f;rem('M-11.5 -12Q0 -8 11.5 -12L8.5 12Q0 15.5 -8.5 12Z',v);c.restore();
  rem('M5 -10L11.5 -12L8.5 12L4 13.5Z','rgba(150,70,30,.32)');
  /* flamme */
  const h=1+.12*Math.sin(t*TAU*5)+.06*Math.sin(t*TAU*9),q=Math.sin(t*TAU*3)*1.2;
