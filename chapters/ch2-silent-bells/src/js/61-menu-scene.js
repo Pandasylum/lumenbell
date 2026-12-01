@@ -24,7 +24,7 @@ const MSC2=(()=>{
   cv.width=CW;cv.height=CH;
   const c=cv.getContext('2d'),CX=MS2_T.phare.x,LY=MS2_T.lampe.y;
   let ombre=null,veil=null,sp=null,raf=0,last=0,t0=0,vivant=false;
-  const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+  const mk=(w,h)=>{const e=DA3().X.nouvCalque();e.width=w;e.height=h;return e};   /* point de création unique des calques (41-beacon-da.js) */
   /* effacement vertical : alpha 1 -> 0 entre deux y (repères 960 x 540) */
   function fondu(e,r){
     const x=e.getContext('2d'),g=x.createLinearGradient(0,0,0,CH),p=y=>Math.max(0,Math.min(1,y*S/CH));
