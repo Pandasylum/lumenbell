@@ -571,3 +571,6 @@
 ## 2026-12-01 · ch2/menu
 - Le menu du Chapitre II montre le décor du combat sous la lune, le Veilleur au sol et, à droite du titre, l'ombre du Phare de pierre : on ne le voit jamais en entier, on le devine.
 - Dans son beffroi vide, la lumière volée s'éveille et s'éteint au rythme des yeux du Colosse du Chapitre I ; la brume bleutée dérive ; en mouvement réduit, une seule image fixe.
+
+## 2026-12-01 · docs/menage
+- Ce que le joueur verra : rien de visible. Ménage de documentation (index de `DECISIONS.md`, `CHANGEMENTS.md`).
