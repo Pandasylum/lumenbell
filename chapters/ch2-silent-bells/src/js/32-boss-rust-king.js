@@ -377,18 +377,17 @@ function drawToll(){   // the glas (maquette `Glas funèbre`): rings leave the h
    World coordinates: the maquette's, moved to the game's Watcher (x -32, y +6, as the board of the hold) for what lies on his side, to the game's Elder (boss at 700, fist 22 px shorter) for what lies on the hull side.
    Differences with the maquette: see docs/decisions/2026-11-30-c2-grands-sorts.md. */
 const lameT0=L=>L.o.t0-LAME.t0[0]*L.f;
-const lameLive=()=>{if(!S.lames)return null;for(const L of S.lames){if(!S.threats.includes(L.th[2]))continue;const t=(gt-lameT0(L))/L.f;if(t>=0&&t<=LAME.len)return L}return null};
+const lameLive=()=>{if(!S.lames)return null;for(const L of S.lames){if(!S.threats.includes(L.th[L.th.length-1]))continue;const t=(gt-lameT0(L))/L.f;if(t>=0&&t<=LAME.len+L.dt)return L}return null};
 const lameKey=(t,K_)=>{if(t<=K_[0][0])return K_[0][1];for(let i=1;i<K_.length;i++)if(t<=K_[i][0]){const[a,x]=K_[i-1],[b,y]=K_[i],u=(t-a)/(b-a);return x+(y-x)*(u*u*(3-2*u))}return K_[K_.length-1][1]};
 /* the fist: he brings it back in front of him, then strikes the hull behind him. [start, impact, drive] (hand x: the maquette's 262 / 258 become 240 / 236) */
-const LAME_COUPS=[[.7,2.0,1],[3.5,5.2,1.5]];
-function lamePose(t){for(const[a,h,f]of LAME_COUPS){const d=h-a;if(t<a||t>h+.9)continue;
+function lamePose(t,dt){for(const[a,h,f]of[[.7,2.0,1],[3.5+dt,5.2+dt,1.5]]){const d=h-a;if(t<a||t>h+.9)continue;
   return{h:[lameKey(t,[[a,127],[a+d*.55,8],[h-.14,-2],[h,240],[h+.45,236],[h+.9,127]]),lameKey(t,[[a,-68],[a+d*.55,-190],[h-.14,-196],[h,-205],[h+.45,-196],[h+.9,-68]])],
     lean:lameKey(t,[[a,0],[a+d*.55,-.07*f],[h-.14,-.085*f],[h,.085*f],[h+.45,.065],[h+.9,0]]),br:lameKey(t,[[a,0],[h-.14,10*f],[h,2],[h+.9,0]]),
     coeur:lameKey(t,[[a,0],[h-.14,.8],[h+.3,.7],[h+.9,0]]),tr:lameKey(t,[[a,0],[h-.14,-.1],[h,.08],[h+.9,0]])}}return null}
-const lameDraw=(()=>{
+const LAMEFX=(()=>{
 const G_=424,TAU=Math.PI*2,sm_=(t,a,d)=>clamp((t-a)/d,0,1),eo_=k=>1-(1-k)*(1-k),ei_=k=>k*k;
 const R_=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
-const SW=[[2.0,18],[3.2,12],[5.2,26],[6.8,18],[7.8,16]],X_=[940,214],XB=28;   // impact on the hull, shift of the hull side
+const X_=[940,214],XB=28;   // impact on the hull, shift of the hull side
 function gl(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${clamp(a,0,1)})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
 function ln(c,p,col,w){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke()}
 function ring(c,x,y,rx,ry,col,w){if(rx<=0||ry<=0)return;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke()}
@@ -399,7 +398,7 @@ const flash=(c,rgb,a)=>{if(a>0){c.fillStyle=`rgba(${rgb},${Math.min(a,.7)})`;c.f
 function pluie(c,t,a){if(a<=0)return;c.strokeStyle=`rgba(180,240,230,${.42*a})`;c.lineWidth=1.4;c.beginPath();for(let i=0;i<240;i++){const u=(t*(1.5+R_(i,1))+R_(i,2))%1,x=R_(i,3)*1400-u*320,y=u*600-40;c.moveTo(x,y);c.lineTo(x-14,y+26)}c.stroke()}
 /* the sea blade (maquette `lame`): back swell, foam lip, shaded hollow */
 function lame(c,x,h,al,t){if(al<=0||h<4)return;c.save();c.globalAlpha=clamp(al,0,1);c.translate(x,0);
-  const G=G_,w=(i,a)=>Math.sin(t*7+i*1.7)*h*a;
+  const G=G_,w=(i,a)=>Math.sin(t*7+i*1.7)*h*a,ds=clamp(h/150,.4,1);   // ds: the spray and the boil keep their proportions on the small waves
   const corps=(dx,dh,col)=>{const H_=h*dh;c.beginPath();c.moveTo(dx+h*2.7,G+10);c.bezierCurveTo(dx+h*1.8,G-H_*.08+w(1,.02),dx+h*1.05,G-H_*.34,dx+h*.7,G-H_*.8+w(2,.025));c.bezierCurveTo(dx+h*.45,G-H_*1.12+w(3,.02),dx+h*.05,G-H_*1.16,dx-h*.3,G-H_*.92+w(4,.02));c.bezierCurveTo(dx-h*.54,G-H_*.74,dx-h*.5,G-H_*.46+w(5,.02),dx-h*.28,G-H_*.48);c.bezierCurveTo(dx-h*.3,G-H_*.66,dx-h*.1,G-H_*.79,dx+h*.09,G-H_*.7);c.bezierCurveTo(dx-h*.12,G-H_*.45,dx-h*.18,G-H_*.14,dx-h*.58,G+10);c.closePath();c.fillStyle=col;c.fill()};
   const deg=st=>{const g=c.createLinearGradient(0,G-h*1.1,0,G+10);st.forEach(([o,v])=>g.addColorStop(o,v));return g};
   corps(h*.34,1.1,deg([[0,'rgba(70,150,140,.65)'],[1,'rgba(4,30,42,.35)']]));
@@ -409,38 +408,44 @@ function lame(c,x,h,al,t){if(al<=0||h<4)return;c.save();c.globalAlpha=clamp(al,0
   const P=[[h*.7,-.8],[h*.45,-.99],[h*.2,-1.07],[-h*.07,-1.04],[-h*.3,-.92],[-h*.46,-.77],[-h*.47,-.6],[-h*.34,-.49]];
   for(let i=0;i<P.length-1;i++)for(let j=0;j<5;j++){const u=j/5,px=lerp(P[i][0],P[i+1][0],u),py=G+h*lerp(P[i][1],P[i+1][1],u),r=h*(.016+.03*R_(i*7+j,3))*(1+.18*Math.sin(t*11+i*5+j));dot(c,px,py,r,j%2?'rgba(236,255,247,.95)':'rgba(180,240,220,.8)')}
   c.strokeStyle='rgba(226,255,244,.9)';c.lineWidth=2.2;c.beginPath();c.moveTo(h*2.7,G+8);c.bezierCurveTo(h*1.8,G-h*.08+w(1,.02),h*1.05,G-h*.34,h*.7,G-h*.8+w(2,.025));c.stroke();
-  for(let i=0;i<70;i++){const u=(t*(1.1+R_(i,34))+R_(i,31))%1;dot(c,-h*.35+R_(i,32)*h*.9+u*h*.75,G-h*(1.02+R_(i,33)*.14)+u*u*h*.5,.6+3.2*R_(i,35)*(1-u),`rgba(232,255,246,${1-u})`)}
-  for(let i=0;i<34;i++){const u=(t*1.8+R_(i,41))%1,px=-h*.62+R_(i,42)*h*.85;dot(c,px-u*30,G+6-Math.sin(Math.PI*u)*h*.16*R_(i,43),2+7*R_(i,44)*(1-u),`rgba(220,252,240,${.8*(1-u)})`)}
+  for(let i=0;i<70;i++){const u=(t*(1.1+R_(i,34))+R_(i,31))%1;dot(c,-h*.35+R_(i,32)*h*.9+u*h*.75,G-h*(1.02+R_(i,33)*.14)+u*u*h*.5,(.6+3.2*R_(i,35)*(1-u))*ds,`rgba(232,255,246,${1-u})`)}
+  for(let i=0;i<34;i++){const u=(t*1.8+R_(i,41))%1,px=-h*.62+R_(i,42)*h*.85;dot(c,px-u*30*ds,G+6-Math.sin(Math.PI*u)*h*.16*R_(i,43),(2+7*R_(i,44)*(1-u))*ds,`rgba(220,252,240,${.8*(1-u)})`)}
   c.restore()}
+/* the plank carried by a wave then thrown out of it: wave from `part` to `hit` (the wave's own times), shown from `pS`, thrown at `hit`, lands 1 s later; py = its height on the wave, ox = its place on the wave */
+function plank(c,u,part,hit,pS,py,ox,IMP,W0){const pa=sm_(u,pS,.25);if(pa<=0||u>=hit+1)return;let x,y,an;
+  if(u<hit){const k=clamp((u-part)/(hit-part)),front=lerp(870+XB,W0,k);x=Math.min(930+XB,front+ox);y=py+Math.sin(u*7)*12;an=-.35+Math.sin(u*5)*.15}
+  else{const k=clamp((u-hit)/1.0),x0=W0+ox;x=lerp(x0,IMP.x+30,k);y=lerp(py,IMP.y,k*k)-Math.sin(Math.PI*k)*95;an=-.35+k*TAU*1.5;
+    for(let j=1;j<5;j++){const v=Math.max(0,k-j*.045);plancheCale(lerp(x0,IMP.x+30,v),lerp(py,IMP.y,v*v)-Math.sin(Math.PI*v)*95,-.35+v*TAU*1.5,190,pa*(.22-j*.04))}}
+  plancheCale(x,y,an,190,pa);c.save();c.globalAlpha=pa;for(let i=0;i<10;i++){const q=(u*2+R_(i,6))%1;dot(c,x+40+q*70,y+(R_(i,7)-.5)*40+q*q*50,3*(1-q),`rgba(224,255,246,${1-q})`)}c.restore();}
 function scene(c,L,t){
-  const IMP={x:HX+54,y:G_-88},fis=sm_(t,2.0,.28),gros=sm_(t,5.2,.3),ferme=1-sm_(t,9.2,.7),W0=313;   // W0: where the blade breaks (maquette 345)
-  voile(c,.2*sm_(t,3.9,1)*(1-sm_(t,5.2,.3)));
+  const IMP={x:HX+54,y:G_-88},W0=313,d=L.dt,u=t-d,fis=sm_(t,2.0,.28),gros=sm_(u,5.2,.3),ferme=1-sm_(u,9.2,.7);   // t: first blow, u: second blow (moved by d in Hard); W0: where the blade breaks (maquette 345)
+  voile(c,.2*sm_(u,3.9,1)*(1-sm_(u,5.2,.3)));
   /* the crack: from the point of impact to the floor, it stays, the second blow widens it */
   if(fis>0){const P_=[X_,[893+XB,248],[920+XB,282],[884+XB,318],[906+XB,352],[872+XB,388],[882+XB,G_+2]],n=fis*(P_.length-1),L_=[P_[0]];
-    for(let i=1;i<P_.length;i++){if(i<=n)L_.push(P_[i]);else{const u=n-i+1;if(u>0)L_.push([lerp(P_[i-1][0],P_[i][0],u),lerp(P_[i-1][1],P_[i][1],u)]);break}}
+    for(let i=1;i<P_.length;i++){if(i<=n)L_.push(P_[i]);else{const q=n-i+1;if(q>0)L_.push([lerp(P_[i-1][0],P_[i][0],q),lerp(P_[i-1][1],P_[i][1],q)]);break}}
     c.save();c.globalAlpha=ferme;ln(c,L_,'#02080c',14+18*gros);ln(c,L_,'rgba(110,230,215,.8)',6+10*gros);ln(c,L_,'#eafff8',1.8+2*gros);
-    [[1,-1],[3,1],[5,-1]].forEach(([i,d])=>{if(L_[i])ln(c,[L_[i],[L_[i][0]+d*(26+20*gros),L_[i][1]-14],[L_[i][0]+d*(40+34*gros),L_[i][1]+4]],'#eafff8',1.4+gros)});c.restore();
+    [[1,-1],[3,1],[5,-1]].forEach(([i,dd])=>{if(L_[i])ln(c,[L_[i],[L_[i][0]+dd*(26+20*gros),L_[i][1]-14],[L_[i][0]+dd*(40+34*gros),L_[i][1]+4]],'#eafff8',1.4+gros)});c.restore();
     gl(c,893+XB,330,90+80*gros,'150,240,225',.45*ferme)}
-  /* the blow of the fist */
-  [[2.0,1],[5.2,1.8]].forEach(([h,f])=>{const e=t-h;if(e<0||e>.55)return;gl(c,X_[0],X_[1],90*f,'230,255,250',1-e/.35);ring(c,X_[0],X_[1],e*240*f,e*240*f,`rgba(224,255,246,${1-e/.55})`,8*f);sparks(c,X_[0],X_[1],e/.55,22,110*f,'#eafff8',3);
-    for(let i=0;i<12;i++){c.save();c.translate(X_[0]-R_(i,3)*190*e*f,X_[1]+(R_(i,4)-.5)*180*e+420*e*e);c.rotate(e*9+i);c.fillStyle='#4a2a1e';c.fillRect(-9*f,-3,18*f,6);c.restore()}});
-  /* the water spurts out of the crack and becomes the wave */
-  [[2.0,3.2,180],[5.2,6.8,330]].forEach(([f,h,haut])=>{const part=f+.3,e=t-part,jet=sm_(t,f+.1,.15)*(1-sm_(t,part+.25,.35));
-    if(jet>0)for(let i=0;i<40;i++){const u=(t*2.2+R_(i,2))%1;dot(c,890+XB-u*130*R_(i,3),lerp(240,G_,R_(i,4))+u*u*90,2+6*(1-u),`rgba(224,255,246,${jet*(1-u)})`)}
-    if(e<0)return;const k=clamp(e/(h-part)),gr=haut*(.25+.75*eo_(clamp(k*1.4))),brise=1-sm_(t,h+.04,.4),front=lerp(870+XB,W0,k);
-    if(brise>0)lame(c,front+gr*.5,gr*(.55+.45*brise),.97*brise,t);if(t>h)sparks(c,W0,G_-90,(t-h)/.6,34,190,'#e8fff6',3)});
-  /* the plank: carried by the second wave, then thrown out of it */
-  const pa=sm_(t,5.75,.25);
-  if(pa>0&&t<7.8){let x,y,an;
-    if(t<6.8){const k=clamp((t-5.5)/1.3),front=lerp(870+XB,W0,k);x=Math.min(930+XB,front+270);y=G_-262+Math.sin(t*7)*12;an=-.35+Math.sin(t*5)*.15}
-    else{const k=clamp((t-6.8)/1.0),x0=W0+270,y0=G_-262;x=lerp(x0,IMP.x+30,k);y=lerp(y0,IMP.y,k*k)-Math.sin(Math.PI*k)*95;an=-.35+k*TAU*1.5;
-      for(let j=1;j<5;j++){const v=Math.max(0,k-j*.045);plancheCale(lerp(x0,IMP.x+30,v),lerp(y0,IMP.y,v*v)-Math.sin(Math.PI*v)*95,-.35+v*TAU*1.5,190,pa*(.22-j*.04))}}
-    plancheCale(x,y,an,190,pa);c.save();c.globalAlpha=pa;for(let i=0;i<10;i++){const u=(t*2+R_(i,6))%1;dot(c,x+40+u*70,y+(R_(i,7)-.5)*40+u*u*50,3*(1-u),`rgba(224,255,246,${1-u})`)}c.restore()}
-  const e3=t-7.8;if(e3>0&&e3<.7){sparks(c,IMP.x,IMP.y,e3/.7,24,170,'#e8fff6',7);[-1,1].forEach(d=>plancheCale(IMP.x+30+d*20+e3*(d>0?90:-30),IMP.y+d*50*e3+260*e3*e3,e3*9*d,95,1-e3/.7))}
-  flash(c,'190,245,235',sm_(t,6.8,.12)*(1-sm_(t,6.92,.8))*.4);
-  pluie(c,t,sm_(t,6.8,.3)*(1-sm_(t,9.2,.8)))}
+  /* the blows of the fist, the water that spurts out of the crack and becomes the wave */
+  [[t,2.0,3.2,180,1],[u,5.2,6.8,330,1.8]].forEach(([w,f,h,haut,pw])=>{const e=w-f;
+    if(e>=0&&e<=.55){gl(c,X_[0],X_[1],90*pw,'230,255,250',1-e/.35);ring(c,X_[0],X_[1],e*240*pw,e*240*pw,`rgba(224,255,246,${1-e/.55})`,8*pw);sparks(c,X_[0],X_[1],e/.55,22,110*pw,'#eafff8',3);
+      for(let i=0;i<12;i++){c.save();c.translate(X_[0]-R_(i,3)*190*e*pw,X_[1]+(R_(i,4)-.5)*180*e+420*e*e);c.rotate(e*9+i);c.fillStyle='#4a2a1e';c.fillRect(-9*pw,-3,18*pw,6);c.restore()}}
+    const part=f+.3,ee=w-part,jet=sm_(w,f+.1,.15)*(1-sm_(w,part+.25,.35));
+    if(jet>0)for(let i=0;i<40;i++){const q=(w*2.2+R_(i,2))%1;dot(c,890+XB-q*130*R_(i,3),lerp(240,G_,R_(i,4))+q*q*90,2+6*(1-q),`rgba(224,255,246,${jet*(1-q)})`)}
+    if(ee<0)return;const k=clamp(ee/(h-part)),gr=haut*(.25+.75*eo_(clamp(k*1.4))),brise=1-sm_(w,h+.04,.4),front=lerp(870+XB,W0,k);
+    if(brise>0)lame(c,front+gr*.5,gr*(.55+.45*brise),.97*brise,w);if(w>h)sparks(c,W0,G_-90,(w-h)/.6,34,190,'#e8fff6',3)});
+  /* the planks: carried by the wave, then thrown out of it (the second one always, the first one in Hard) */
+  if(L.p1)plank(c,t,2.3,3.2,2.5,G_-.8*180,270*180/330,IMP,W0);
+  plank(c,u,5.5,6.8,5.75,G_-262,270,IMP,W0);
+  for(const w of L.p1?[t-4.2,u-7.8]:[u-7.8]){if(w>0&&w<.7){sparks(c,IMP.x,IMP.y,w/.7,24,170,'#e8fff6',7);[-1,1].forEach(dd=>plancheCale(IMP.x+30+dd*20+w*(dd>0?90:-30),IMP.y+dd*50*w+260*w*w,w*9*dd,95,1-w/.7))}}
+  flash(c,'190,245,235',sm_(u,6.8,.12)*(1-sm_(u,6.92,.8))*.4);
+  pluie(c,u,sm_(u,6.8,.3)*(1-sm_(u,9.2,.8)))}
 /* one-shot effects (screen shake of the maquette's `sh`, and the sounds) */
-function events(L,t){const E=L.ev||(L.ev={});
-  SW.forEach(([a,f],i)=>{if(t>=a&&!E['s'+i]){E['s'+i]=1;S.shake=Math.max(S.shake,f/1.67)}});
-  [[2.0,'slam'],[2.1,'crackRun'],[2.3,'rumble'],[3.2,'step'],[5.2,'slam'],[5.3,'crackRun'],[5.5,'rumble'],[6.8,'whoosh'],[7.8,'chunk']].forEach(([a,fx],i)=>{if(t>=a&&!E['m'+i]){E['m'+i]=1;MUSIC.fx(fx)}})}
-return function lameDraw(){const L=lameLive();if(!L)return;const t=(gt-lameT0(L))/L.f;events(L,t);ctx.save();ctx.translate(0,6);scene(ctx,L,t);ctx.restore()}})();
+function events(L,t){const E=L.ev||(L.ev={}),d=L.dt,u=t-d;
+  const A=[[2.0,18,'slam'],[2.1,0,'crackRun'],[2.3,0,'rumble'],[3.2,12,'step']].map(x=>[x[0],x[1],x[2]]);
+  if(L.p1)A.push([3.2,0,'whoosh'],[4.2,0,'chunk']);
+  A.push([5.2+d,26,'slam'],[5.3+d,0,'crackRun'],[5.5+d,0,'rumble'],[6.8+d,18,'whoosh'],[7.8+d,16,'chunk']);
+  A.forEach(([a,f,fx],i)=>{if(t>=a&&!E[i]){E[i]=1;if(f)S.shake=Math.max(S.shake,f/1.67);MUSIC.fx(fx)}})}
+return{draw(){const L=lameLive();if(!L)return;const t=(gt-lameT0(L))/L.f;events(L,t);ctx.save();ctx.translate(0,6);scene(ctx,L,t);ctx.restore()},
+  wave(x,h,a){ctx.save();ctx.translate(0,GY-G_);lame(ctx,x,h,a*ctx.globalAlpha,gt);ctx.restore()}}})();
+const lameDraw=LAMEFX.draw,lameWave=LAMEFX.wave;

@@ -174,7 +174,11 @@ const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush
    (the Normal's rhythm, the same in every difficulty); the maquette's durations are indicative, the blocking windows, the recovery and the floor between spells are the game's.
    t0 = start of the gesture of each block (what the cue of the series reads), ti = impact (the maquette's `hits`), len = the whole picture (the crack closes at 9.2 -> 9.9, the rain stops at 10),
    after = pause after the last block. The three blocks are 1 s apart at least (the last two: 1 s, as in the maquette). */
-const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9};   // tail: how long the 3rd block stays in the list after its impact (the picture lasts after it)
+const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9,   // tail: how long the last block stays in the list after its impact (the picture lasts after it)
+  /* extra elements by difficulty (the number of elements of a spell, not its rhythm): plank1 = Hard, a plank is carried by the 1st wave too (thrown at `throw`, lands at `ti`);
+     chain1 = a chain falls from the ceiling after the 1st wave and its plank (Hard), impact at that time; chain2 = after the 2nd wave and its plank, `chain2` s after the plank (Normal, Hard);
+     o = Hard: the 2nd blow comes `o` s later, to leave room for the plank and the chain of the 1st wave (the whole 2nd blow is moved) */
+  o:{easy:0,normal:0,hard:2.4},plank1:{hard:{throw:3.2,ti:4.2}},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
 const VX={
   gap:{easy:.6,normal:.75,hard:1.05},
   rain:{easy:2,normal:3,hard:3},
@@ -607,8 +611,11 @@ function P1(stage,f,b,final,rage){
   // rage 1, rust cloud: he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep. A cloud already there is kept
   const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
   // rage 1, « Lame de fond » (LAME): the fist strikes the hull, the crack, a wave (block); second blow, the great blade carrying the plank (block), the plank thrown (block). No anchor.
-  const lame=G(()=>{const Z=LAME,s=t,th=Z.ti.map((x,i)=>({k:'lame',n:i,t0:s+Z.t0[i]*f,ti:s+x*f}));th[2].tb=th[2].ti+Z.tail*f;th.forEach(x=>T.push(x));
-    (S.lames||(S.lames=[])).push({th,o:th[0],f});t=s+(Z.ti[2]+Z.after)*f;sp='lame'});
+  const lame=G(()=>{const Z=LAME,s=t,o=Z.o[K],th=[],add=(k,a,b)=>th.push({k,t0:s+a*f,ti:s+b*f}),ch=SP.glas.chain,P1=Z.plank1[K];
+    add('lame',Z.t0[0],Z.ti[0]);if(P1)add('lame',P1.throw,P1.ti);if(Z.chain1[K])add('dchain',Z.chain1[K]-ch,Z.chain1[K]);
+    add('lame',Z.t0[1]+o,Z.ti[1]+o);add('lame',Z.t0[2]+o,Z.ti[2]+o);if(Z.chain2[K]){const e=Z.ti[2]+o+Z.chain2[K];add('dchain',e-ch,e)}
+    const last=th[th.length-1];last.tb=last.ti+Z.tail*f;th.forEach(x=>T.push(x));
+    (S.lames||(S.lames=[])).push({th,o:th[0],f,dt:o,p1:!!P1});t=last.ti+Z.after*f;sp='lame'});
   // final assault, glas: the head bell rings, echoes cross the ship towards the Watcher (each one blocked is sent back at the Elder)
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
     for(let i=0;i<Q.n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
@@ -679,7 +686,7 @@ function anim1(){
       else{const q=plankPos(hp,hp.p2),k=eio(clamp((gt-hp.p2)/(hp.ret-hp.p2),0,1));pos={x:lerp(q.x-700,hand.x,k),y:lerp(q.y,hand.y,k)}}
       r.harp={x:pos.x,y:pos.y};
       if(!hp.sf&&gt>=w){hp.sf=1;MUSIC.fx('whoosh');MUSIC.fx('chainSlip')}}}
-  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f)}}   // « Lame de fond »: the fist behind him, the lean, the heart (32-boss-rust-king.js)
+  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f,L.dt)}}   // « Lame de fond »: the fist behind him, the lean, the heart (32-boss-rust-king.js)
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
@@ -718,13 +725,7 @@ function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
     if(k>0&&k<1){sparkM(Ip.x+8,Ip.y,k,i===n-1?24:15,i===n-1?105:70,'#ffd6a0',51+i);
       if(i!==1||n===2){ctx.save();ctx.globalAlpha=(1-k)*.7;for(const dd of[-1,1])glowC(mqX(330)+dd*(30+(i?150:90)*k),mqY(416),22+26*k,'176,140,110',1);ctx.restore()}}})}
 /* a breaking wave, crest towards the Watcher (left): front at x, height h, opacity a */
-function drawWave(x,h,a){if(a<=0||h<=1)return;ctx.save();ctx.globalAlpha*=a;
-  const g=ctx.createLinearGradient(0,GY-h,0,GY+6);g.addColorStop(0,'rgba(175,245,230,.95)');g.addColorStop(.35,'rgba(40,170,165,.88)');g.addColorStop(1,'rgba(8,60,66,.92)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x+h*2.4,GY+6);ctx.quadraticCurveTo(x+h*1.1,GY+2,x+h*.45,GY-h*.85);ctx.quadraticCurveTo(x+h*.05,GY-h*1.08,x-h*.38,GY-h*.72);
-  ctx.quadraticCurveTo(x-h*.12,GY-h*.56,x-h*.2,GY-h*.22);ctx.quadraticCurveTo(x-h*.3,GY+2,x-h*.62,GY+6);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(235,252,248,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x+h*1.1,GY-h*.25);ctx.quadraticCurveTo(x+h*.5,GY-h*.85,x+h*.05,GY-h*1.05);ctx.quadraticCurveTo(x-h*.25,GY-h*.95,x-h*.38,GY-h*.72);ctx.stroke();
-  for(let i=0;i<6;i++){const k=(gt*2+i*.17)%1;ell(x-h*.3-k*20+i*4,GY-h*.8-k*18+i*3,1.6,1.6,`rgba(235,252,248,${.8*(1-k)})`)}
-  ctx.restore()}
+function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (32-boss-rust-king.js): foam lip, curl, spray
 /* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
    lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
    Style of the hold behind it (BOIS / FER). */

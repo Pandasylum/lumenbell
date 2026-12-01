@@ -44,3 +44,9 @@ Branche `c2/grand-sort-cri`. Classe logique + visuel. Cette session ne livre que
 - L'aide de série du jeu (barre / anneau de l'option Aide) reste celle de tous les sorts : elle n'est pas dessinée par le sort.
 - À valider : le nuage de rouille revient dans la rotation avec son propre contre (inchangé) ; les ripostes de rotation n'ont pas de contre de rage.
 - Vérification : build du chapitre et du site, smoke C2 et keys sans erreur. Aperçu fait à la main (captures du sort joué en Normal), rien d'autre lancé.
+
+## Lame de fond : éléments par difficulté, vagues du jeu (retour du 1/12)
+- Éléments ajoutés, par difficulté (nombre d'éléments du sort, pas son rythme ; table `LAME`, 64-prologue.js). **Facile** : inchangé (3 coups). **Normal** : une chaîne tombe du plafond après la 2e vague et sa planche (1,3 s après la planche), 4 blocages. **Difficile** : la 1re vague porte aussi une planche (lancée à 3,2 s, tombe à 4,2 s), puis une chaîne (5,6 s), puis la 2e vague, sa planche et une 2e chaîne : 6 blocages.
+- En Difficile le 2e coup de poing est décalé de 2,4 s (`LAME.o`) pour laisser la place à la planche et à la chaîne de la 1re vague ; tout le 2e coup est déplacé d'un bloc. Écart avec la maquette, qui n'a ni ces planches ni ces chaînes.
+- La chaîne est celle du glas de l'Ancien (`dchain`, décor du jeu) ; la planche de la 1re vague est celle de la 2e, posée plus bas sur la vague plus petite.
+- Toutes les vagues du jeu (`drawWave`) sont maintenant la lame de la maquette : lèvre d'écume festonnée, volute, creux ombré, veines, embruns ; les petites vagues gardent les mêmes proportions (embruns et bouillon réduits avec la hauteur). Concerne les vagues de l'Ancien et celle de la cloche du Phare. Non touchés : l'onde des larmes de la Voix, les vagues du Phare déjà tirées de la maquette (41-beacon-da.js) et les crêtes d'or des contres.
