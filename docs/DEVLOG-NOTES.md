@@ -555,3 +555,5 @@
 - La Sans-Fond est une cloche vivante : gueule noire, lumière volée tout au fond, tentacules, et les pièces de l'Ancien qui tournent autour d'elle ; la souche reste sur le récif.
 - Chaque attaque a sa mise en scène (anneau saisi puis lancé, ancre balancée au bout d'une tentacule, cloche et phares qui l'encerclent, cloches d'épaule en projecteurs, gueule qui se ferme puis souffle).
 - Chaque contre renvoie l'or dans la gueule ; aux rages et à l'assaut final, le ciel se charge, tout se tait, puis la foudre tombe.
+- Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
+- Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».
