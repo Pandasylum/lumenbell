@@ -5527,7 +5527,7 @@ const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, l
   _('The ships no longer return. The fishermen say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend."),
   _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
 const PSFX=[[0,'swell'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];
-function drawPrologue(t){
+function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can come with a slightly negative time (rAF stamp earlier than play()): no shot -1, no NaN
   const shot=PRO_SHOTS.filter(s=>t>=s).length-1;
   CDA.intro(shot,t-PRO_SHOTS[shot]);
   LB.title(ctx,t,PRO_TITLE,{col:CH_COL[2],sub:_('Chapter II · Silent Bells','Chapitre II · Silent Bells')});

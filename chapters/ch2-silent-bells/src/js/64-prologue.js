@@ -15,7 +15,7 @@ const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, l
   _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
 const PSFX=[[0,'swell'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];
 /* the shots are drawn by CDA.intro (63-cine-da.js, mock-up A17): the Stone Lighthouse of the game, the Watcher seen from behind in the title shot */
-function drawPrologue(t){
+function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can come with a slightly negative time (rAF stamp earlier than play()): no shot -1, no NaN
   const shot=PRO_SHOTS.filter(s=>t>=s).length-1;
   CDA.intro(shot,t-PRO_SHOTS[shot]);
   // the series title (LB.title, as in Chapter I); captions, fades and cuts are the frame's (LB.cine)
