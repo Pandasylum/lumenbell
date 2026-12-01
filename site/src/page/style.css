@@ -2,6 +2,9 @@
 @gate veil veilgate
 /* Le bouton de l'écran de démarrage a besoin de la couleur de la lanterne dès le premier rendu (le JS ne la pose qu'ensuite) : build/build_site.py remplace les deux repères par LB.BRAND.lantern (LB.WATCHER_T.lantern.idle, shared/js/20-watcher.js) */
 #gate .btn{--lantern:__LANTERN__;--lanternRgb:__LANTERN_RGB__}
+/* Le bouton « Start / Commencer » reste invisible tant que le hub n'est pas monté (classe lb-ready posée par js/10-hub.js) : sur l'APK, le script met du temps à s'exécuter et le bouton ne répondrait pas encore. Fond du gate = fond du hub : ni flash blanc ni écran ancien. */
+#gate .btn{visibility:hidden}
+html.lb-ready #gate .btn{visibility:visible}
 /* Hub de la série (site/index.html) : la scène de la maquette validée (docs/decisions/da/hub-maquette.html) dessinée sur le canvas #hcv
    (js/10-hub.js) ; par-dessus : titre, roue des réglages (haut droite), boutons transparents des tours, carte d'entrée, rangée du bas
    (Tutoriel, langues, version). Polices de la série (build/fonts.css : Alegreya SC, Alegreya Sans), aucune capitale forcée. Cadres
