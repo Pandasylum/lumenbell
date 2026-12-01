@@ -330,7 +330,16 @@ const BR2=mk();
  c.strokeStyle='rgba(2,4,8,.7)';c.lineWidth=2;for(let x=-480;x<W+480;x+=74){c.beginPath();c.moveTo(W/2+(x-W/2)*.62,G+10);c.lineTo(x,H);c.stroke()}
  c.fillStyle='#04080c';c.fill(S('M0 540V462L58 484L74 456L96 498L190 512L214 540ZM960 540V448L918 478L902 452L884 506L792 522L772 540Z'));
 })();
-function halo(c,x,y,rx,ry,rgb,a){if(a<=0)return;c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}
+/* halo : sprite hors écran (dégradé alpha 1→0 à la taille exacte), recréé seulement si la taille ou la couleur change ; dessiné par drawImage avec l'opacité du halo */
+const HALOS=new Map();
+function haloSprite(rgb,rx,ry){const k=rgb+'|'+rx+'|'+ry;let e=HALOS.get(k);if(e)return e;if(HALOS.size>64)HALOS.clear();
+ e=nouvCalque();e.width=Math.max(1,Math.ceil(rx*2*K));e.height=Math.max(1,Math.ceil(ry*2*K));const x=e.getContext('2d');x.setTransform(e.width/2,0,0,e.height/2,e.width/2,e.height/2);
+ const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,TAU);x.fill();HALOS.set(k,e);return e}
+function halo(c,x,y,rx,ry,rgb,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.drawImage(haloSprite(rgb,rx,ry),x-rx,y-ry,rx*2,ry*2);c.restore()}
+/* halo de taille animée (écume) : un seul sprite unité par couleur, mis à l'échelle au dessin */
+const HALOU=new Map();
+function haloU(c,x,y,rx,ry,rgb,a){if(a<=0)return;let e=HALOU.get(rgb);if(!e){e=nouvCalque();e.width=e.height=128;const g=e.getContext('2d');g.setTransform(64,0,0,64,64,64);const d=g.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,`rgba(${rgb},1)`);d.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=d;g.beginPath();g.arc(0,0,1,0,TAU);g.fill();HALOU.set(rgb,e)}
+ c.save();c.globalAlpha*=a;c.drawImage(e,x-rx,y-ry,rx*2,ry*2);c.restore()}
 const BATON=mk();{const x=BATON.getContext('2d');x.scale(K,K);x.lineCap='round';
  const tr=(d,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.stroke(new Path2D(d))};
  tr(`M902 ${G+4}L878 ${G-86}`,'#17101e',4);tr(`M904 ${G+2}L880 ${G-86}`,'rgba(176,244,220,.6)',1.1);x.strokeStyle='#6a4a32';x.lineWidth=2.4;x.beginPath();x.arc(877,G-92,6,0,TAU);x.stroke();
@@ -397,8 +406,9 @@ const coqueD=x=>{const membre=(d,bord)=>{const g=x.createLinearGradient(0,150,0,
  const cloche=(px,py,s,a)=>{x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');const g=x.createLinearGradient(-26,0,26,0);g.addColorStop(0,'#241410');g.addColorStop(.45,'#5a3222');g.addColorStop(1,'#2a1a15');x.translate(0,-24);x.fillStyle=g;x.fill(b);x.strokeStyle='rgba(150,225,205,.5)';x.lineWidth=1.4;x.stroke(b);x.fillStyle='#1a0e0a';x.fillRect(-30,43,60,6);x.restore()};
  cloche(132,414,.8,-1.2);cloche(34,416,.55,.5);cloche(868,418,.6,1.35)};
 function nuages(c,t){for(let i=0;i<7;i++){const r=rnd(60+i),y=56+i*30+r()*14,w=150+r()*190,x=((r()*1500+t*(4+i))%1500)-300;c.fillStyle=`rgba(3,18,26,${.34+r()*.22})`;c.fill(S(`M${x} ${y}Q${x+w*.25} ${y-16} ${x+w*.5} ${y-6}Q${x+w*.74} ${y-18} ${x+w} ${y}Q${x+w*.5} ${y+9} ${x} ${y}Z`))}}
-function brumeVie(c,t){for(let i=0;i<9;i++){const r=rnd(130+i),x=((r()*1300+t*(7+r()*6))%1300)-170;halo(c,x,380+r()*22,90+r()*120,8+r()*9,'160,225,208',.2)}}
-function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%1;halo(c,px,398,40+60*k,3+7*Math.sin(Math.PI*k),'214,255,244',.55*Math.sin(Math.PI*k))})}
+const BRUMES=[];for(let i=0;i<9;i++){const r=rnd(130+i),a=r()*1300,v=7+r()*6;BRUMES.push({a,v,y:380+r()*22,rx:90+r()*120,ry:8+r()*9})}
+function brumeVie(c,t){for(const b of BRUMES)halo(c,((b.a+t*b.v)%1300)-170,b.y,b.rx,b.ry,'160,225,208',.2)}
+function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%1;haloU(c,px,398,40+60*k,3+7*Math.sin(Math.PI*k),'214,255,244',.55*Math.sin(Math.PI*k))})}
 /* couches fixes, pré-rendues une fois : seuls nuages, vagues, écume et brume bougent */
 const D1=calqueFixe(c=>{img(c,BG2);luneD(c)});
 const D2=calqueFixe(c=>{img(c,pharePose(872,402,.7));epavesD(c);merFond(c)});
