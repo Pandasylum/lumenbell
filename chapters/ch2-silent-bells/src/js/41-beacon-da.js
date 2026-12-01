@@ -408,7 +408,9 @@ const D5=calqueFixe(c=>{img(c,BR2);amarresD(c)});
 /* le ciel de la maquette A19 (toutes couches sauf le plancher) ; (dx,dy) = décalage de l'ensemble */
 function ciel(c,t,dx,dy){c.save();c.translate(dx,dy);img(c,D1);nuages(c,t);img(c,D2);merVagues(c,t);img(c,D3);ecume(c,t);halo(c,480,404,620,44,'140,214,198',.26);brumeVie(c,t);img(c,D4);c.restore()}
 /* le décor entier ; dy = décalage vertical (l'horizon remonte de AV : les personnages sont sur le plancher, comme en A18) */
-function decor(c,t,dy,sansBaton){c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0);img(c,D5);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
+/* plein cadre : un fond sombre sous tout le décor, en repère écran (tremblement, zoom et décalage compris : aucun bord nu) */
+function pleinCadre(c,col){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+function decor(c,t,dy,sansBaton){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0);img(c,D5);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
 
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
@@ -424,6 +426,9 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   mv('epL','r',meca(t,[[.9,.07],[1.7,.14],[2.5,-.05],[3.9,0]]));mv('epR','r',meca(t,[[1.3,-.07],[2.1,-.14],[2.9,.05],[3.9,0]]));
   const pi_=meca(t,[[1.9,-5],[2.3,-10],[3.5,2],[4.0,0]]);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,[[2.9,-4],[4.2,0]]));
   if(s.pose3)s.pose3(t,pose);
+  /* blessures (WOUND_FX.chute) : à chaque gros contre une pièce se détache, tombe sur le récif et y reste ; un vide visible dans la tour */
+  (s.woundTs||[]).forEach((w0,i)=>{const C=WOUND_FX.chute[i];if(!C||!pose[C.n])return;const q=pose[C.n],g=abs({x:C.x,y:C.y,r:C.r,sx:C.s||q.sx,sy:C.s||q.sy}),e=cl((t-w0)/C.d),b=e>=1?Math.max(0,Math.sin(Math.PI*cl((t-w0-C.d)/.3)))*8:0;
+    pose[C.n]={...q,x:lp(q.x,g.x,e),y:lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:lp(q.sx,g.sx,e),sy:lp(q.sy,g.sy,e)};if(e>=1&&t-w0-C.d<.6)CFX.poussiere(c,g.x,G+3,(t-w0-C.d)/.6,50,90+i)});
   const ko=s.riposte?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.5],[s.riposte+1.3,0]]):0;
   if(ko)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=26*ko*h;pose[n].r+=.05*ko*h}
   LQ=lampes(t,s,{epL:pose.epL,epR:pose.epR});
@@ -440,7 +445,7 @@ function sceneTour(c,t,s){const pose=POSE0(),mv=(n,k,v)=>{if(pose[n])pose[n][k]+
   const nuit=s.nuit?s.nuit(t):0;
   TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});
   LQ.forEach((q,i)=>{if(q.z>=-.08){if(q.z>.5)joug(q);mettre(c,i?PC.epR:PC.epL,q)}});
-  if(nuit>0){c.fillStyle=`rgba(0,4,9,${.72*nuit})`;c.fillRect(-20,-20,W+40,H+40)}
+  if(nuit>0)pleinCadre(c,`rgba(0,4,9,${.72*nuit})`);   // voile de la Nuit en repère écran : la tour est décalée (LX, GY, ACT_DY) et l'écran tremble, un rectangle du repère maquette laissait une bande nue en haut et à gauche
   poseRogne(c,FENS,1-nuit);LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,1-nuit)});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit));
   const u=(t/1.6)%1;if(!nuit){c.save();c.globalAlpha=Math.sin(Math.PI*u)*.75;c.fillStyle='#eafeff';c.fillRect(TX-22+44*u-2,G-306,4,44);c.restore()}
   for(const[h,x,y]of[[.5,TX-60,G-110],[.8,TX+50,G-196],[1.1,TX-40,G-290],[2.7,TX+60,G-110],[3.0,TX-50,G-196]])rouille(c,x,y,S01(t%4.8,h+.14,.6))}
@@ -484,7 +489,7 @@ function cerceau(c,x,y,r,s=1,o){mettre(c,PC.anneau,{x,y,r,sx:o?o.sx:1.7*s,sy:o?o
 const arcP=(c,a,m,b,k,w=7)=>{if(k<=0||k>=1.25)return;const q=[],k1=cl(k),k0=cl(k-.28);for(let i=0;i<=16;i++)q.push(bez(a,m,b,lp(k0,k1,i/16)));ln(c,q,OC(.3),w*2.6);ln(c,q,OC(1),w);ln(c,q,'#fff',w*.35);const h=bez(a,m,b,k1);gl(c,...h,40,OR,.9)};
 const suivre=(c,pts,k,w=6)=>{if(k<=0||k>=1.3)return;const n=pts.length-1,at=u=>{const i=Math.min(n-1,Math.floor(u*n)),f=u*n-i;return[lp(pts[i][0],pts[i+1][0],f),lp(pts[i][1],pts[i+1][1],f)]},q=[];for(let i=0;i<=24;i++)q.push(at(lp(cl(k-.35),cl(k),i/24)));ln(c,q,OC(.3),w*3);ln(c,q,OC(1),w);gl(c,...at(cl(k)),38,OR,1)};
 const courbe=(a,m,b,n=14)=>Array.from({length:n+1},(_,i)=>bez(a,m,b,i/n));
-function vagueOr(c,k,x1,h=90){if(k<=0||k>=1.15)return;vague(c,0,0,0);const x=lp(IMP.x,x1,cl(k));lameOn(c,G,x+h*.2,h*.9,1-S01(k,.9,.25),typeof gt==='number'?gt:0,'amber');gl(c,x,G-20,80,OR,.7)}
+function vagueOr(c,k,x1,h=90){if(k<=0||k>=1.15)return;vague(c,0,0,0);const x=lp(IMP.x,x1,cl(k));c.save();c.translate(x,0);c.scale(-1,1);lameOn(c,G,h*.2,h*.9,1-S01(k,.9,.25),typeof gt==='number'?gt:0,'amber');c.restore();gl(c,x,G-20,80,OR,.7)}   // the gold wave runs towards the Lighthouse: crest turned to the right (mirrored)
 const zig=(c,a,b,k,seed,w=1)=>{if(k<=0)return;const n=14,q=[],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;for(let i=0;i<=n;i++){const u=i/n*cl(k),j=i&&i<n?((Math.sin(seed*91.7+i*47.3)*43758)%1)*11:0;q.push([a[0]+dx*u-dy/l*j,a[1]+dy*u+dx/l*j])}ln(c,q,OC(.28),15*w);ln(c,q,OC(1),5*w);ln(c,q,'#fff',2*w);return q[n]};
 function eclatsRoc(c,x,y,u,n,vit,seed){if(u<=0||u>=1)return;let g_=seed*97+11;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const a=-.15-r()*1.7,v=vit*(.4+r()),px=x+Math.cos(a)*v*u,py=y+Math.sin(a)*v*u+vit*1.5*u*u;c.save();c.globalAlpha=1-u*u*u*u;c.translate(px,py);c.rotate(r()*6+u*9);const s=9+r()*15;c.beginPath();c.moveTo(-s,s*.5);c.lineTo(-s*.2,-s);c.lineTo(s,-s*.1);c.lineTo(s*.4,s*.8);c.closePath();c.fillStyle=i%2?'#2f8a92':'#175560';c.fill();c.strokeStyle='#021016';c.lineWidth=3.5;c.stroke();c.strokeStyle='#ffe9a8';c.lineWidth=1.6;c.stroke();c.restore()}}
 function recifBrise(c,k,vis){const x0=IMP.x+8,x1=TX-138,n=9;for(let i=0;i<=n;i++){const u=i/n,x=lp(x0,x1,u),h=46+(1-u)*34+(i%2)*14,th=.04+u*.68;
@@ -537,9 +542,73 @@ const RAGES=new Set(['night','morse','dazzle']);   // Nuit (rage 1), Morse (rage
 function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:0,tm=o.tt<o.hitAt?o.tt*hitM/o.hitAt:hitM+(o.tt-o.hitAt)*(rage?1.39:1),k=(tm-run)/(hitM-run)*.8,f=RIPF[o.sp];if(!f)return;
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
   const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
+/* >>> A16 : entrée de la phase III (maquette-a16-carcasse.html, transformation), code de la maquette porté tel quel ; seuls changent :
+   le décor et le Veilleur (ceux du jeu, dessinés par le jeu), le dôme du geste (celui du jeu, CINE_P3.guard), la caméra (celle du jeu), le fondu d'entrée (cineOverlay).
+   Rend la secousse de la maquette (cam.sh). */
+const GIT={ancre:[176,-92,.42,.52],harpon:[-250,20,-1.5,.95],epL:[-146,34,-1.62,.9],epR:[186,36,1.68,.9],brasLB:[-60,52,1.5,1],brasLH:[-4,24,1.9,1],poing:[78,50,-1.35,.9]};
+function carcasse(n,E){const g=GIT[n];if(g){const m=E.sx<0?-1:1;return{x:g[0]-10,y:g[1],r:g[2],sx:g[3]*m,sy:g[3]}}
+  const haut=cl((-E.y-26)/160);return{...E,x:E.x-10-E.y*.025,y:E.y+34*haut}}
+function entree(c,t,rt_){const F=CFX,COEUR={x:TX-17,y:G-158},burst=3.5;
+  let sh=t<burst?seg01(t,1.5,1.8)*4:Math.max(0,14*(1-(t-burst)/.8));
+  [5.8,6.8,7.5,8.0,8.5,9.2].forEach(h=>{if(t>h&&t<h+.3)sh=Math.max(sh,7*(1-(t-h)/.3))});
+  const pose={};const flot=eo(seg01(t,burst,.55));
+  LISTE.forEach(([n,,E0,T,st,d,lift],i)=>{
+    const E=carcasse(n,E0),sol=!!GIT[n];
+    let q;if(t<burst){const v=t>1.9&&!sol?seg01(t,1.9,1.6):0;q={...E,x:E.x+Math.sin(t*47+i*2)*v*2.2,y:E.y+Math.sin(t*39+i)*v*1.6}}
+    else{const S0=sol?E:eclat(E,i,flot);const w=Math.sin(t*3+i)*3*flot*(sol?eio(seg01(t,st-.5,.5)):1);const k=eio(seg01(t,st,d));
+      q=mix({...S0,x:S0.x+w,y:S0.y+w*.6},T,k);q.y-=Math.sin(Math.PI*k)*lift*.7;q.y=Math.min(q.y,sol?lp(Math.max(E.y,-4),-4,k):-4)}
+    if(n==='cape'){const k=seg01(t,burst,1.3),v=t>1.9&&t<burst?seg01(t,1.9,1.6):0;
+      q={...E,x:lp(E.x,-228,k)+Math.sin(k*TAU*1.5)*18*(1-k)+Math.sin(t*47)*v*2,y:lp(E.y,-14,ei(k)*.4+k*.6),r:lp(E.r||0,1.48,eio(k)),sx:lp(E.sx,E.sx*.68,k),sy:lp(E.sy,E.sy*.55,k)}}
+    pose[n]=abs(q)});
+  c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
+  const ancien=t<burst;
+  /* la méduse : jaillit du cœur, monte, puis redescend dans la lanterne */
+  const up=eio(seg01(t,burst,1)),down=eio(seg01(t,9.2,.9));
+  const mx=lp(COEUR.x,TX,up)+Math.sin(t*1.3)*16*up*(1-down),my=lp(lp(COEUR.y,G-340,up),G-290,down),mr=lp(lp(9,40,up),31,down);
+  chaines(c,eio(seg01(t,8.9,1.1)),seg01(t,8.9,.4));
+  const dansCage=t>10.1;
+  /* le tissu bleu reste au sol, en arrière-plan, assombri */
+  {const q=pose.cape;delete pose.cape;if(t>=burst){c.save();c.filter=`brightness(${lp(1,.62,seg01(t,burst,1.3))})`;mettre(c,PC.cape,q);c.restore()}else mettre(c,PC.cape,q)}
+  pieces(c,pose,ancien?{ancien:true}:dansCage?{x:TX,y:G-278,r:31,t,o:.6}:null);
+  if(ancien&&t>1.9){const k=seg01(t,1.9,1.6);glow(c,COEUR.x,COEUR.y,70+k*110,'111,240,255',.3+k*.5);
+    c.save();c.globalAlpha=k;c.shadowColor='#6ff0ff';c.shadowBlur=10*K;[['M-36 -172L-62 -140L-56 -118L-76 -96',0],['M20 -188L58 -166L52 -138L74 -122',1],['M-8 -222L-20 -250L-2 -264L-12 -292',2],['M2 -146L12 -118L-4 -96L6 -70',3]].forEach(([d])=>{c.save();c.translate(TX-5,G+34);tr(c,d,'#d4feff',1.4+k*2);c.restore()});c.restore()}
+  if(!ancien){
+    /* les tentacules tiennent et portent chaque pièce, là où elle est */
+    LISTE.forEach(([n,,,,st,d],i)=>{const a=cl((t-burst-.4)*2)*(1-seg01(t,st+d,.3));if(a<=0||n==='cape')return;const q=pose[n];
+      tentacule(c,[mx,my+mr*.2],[mx+(i%2?70:-70),my+30+Math.sin(t*2+i)*24],[q.x+Math.sin(t*3+i)*30,q.y-70],[q.x,q.y-6],8,a*.9,false)});
+    if(!dansCage)sansFond(c,mx,my,mr,t,1,lp(1,.55,down))}
+  fenetres(c,seg01(t,10.1,.5));
+  /* éclatement du cœur */
+  const kb=(t-burst)/.7;if(kb>=0&&kb<1){F.etoile(c,COEUR.x,COEUR.y,150*(1-kb)+30,`rgba(240,255,255,${1-kb})`,10,.2)}
+  F.eclats(c,COEUR.x,COEUR.y,(t-burst)/1.1,30,220,'#9ff2ff',5);F.eclats(c,COEUR.x,COEUR.y,(t-burst)/1.3,22,190,'#a86040',6);
+  LISTE.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.55;if(n!=='cape'&&k>0&&k<1){const q=pose[n];if(T.y>-40)F.poussiere(c,q.x,G+2,k,50,i);F.eclats(c,q.x,q.y,k,7,46,'#9ff2ff',30+i)}});
+  /* la lanterne du sommet s'allume */
+  const ig=(t-10.1)/.6;if(ig>0&&ig<1)F.etoile(c,TX,G-280,170*(1-ig)+20,`rgba(232,254,255,${1-ig})`,12,0);
+  if(t>10.1)glow(c,TX,G-280,120,'111,240,255',.4);
+  /* premier faisceau : le Veilleur montre le geste (le dôme est celui du jeu) */
+  const s=seg01(t,11.7,1.4);
+  if(s>0&&s<1){const ox=TX-142,oy=G-273,bxf=lp(940,-60,s);glow(c,ox,oy,50,'200,250,255',.8);
+    c.fillStyle='rgba(150,244,255,.3)';c.beginPath();c.moveTo(ox,oy-8);c.lineTo(bxf-52,G+4);c.lineTo(bxf+52,G+4);c.lineTo(ox,oy+8);c.fill();
+    c.fillStyle='rgba(236,255,255,.75)';c.beginPath();c.moveTo(ox,oy-3);c.lineTo(bxf-17,G+4);c.lineTo(bxf+17,G+4);c.lineTo(ox,oy+3);c.fill();
+    F.etoile(c,bxf,G+2,34,'rgba(236,255,255,.9)',7,t*4)}
+  if(kb>=0)F.eclair(c,.65*(1-cl((t-burst)/.55)));if(t>10.1)F.eclair(c,.4*(1-cl((t-10.1)/.45)));
+  F.air(c,t);
+  return sh}
+/* >>> blessures de la phase III (1er décembre 2026). Partie 1 : `chute` = la pièce qui tombe à la n-ième blessure [nom, x, y au sol (repère local), angle, durée de chute s].
+   Partie 2 (la Sans-Fond) : de petites fentes de lumière sur son manteau (`fente`), une de plus par blessure ; écartées sur la tour (le dessin ne s'y prêtait pas). */
+const WOUND_FX={chute:[{n:'tete',x:-222,y:-44,r:-1.5,d:.8},{n:'ancre',x:206,y:-86,r:-.62,d:.8,s:.6}]   /* mêmes places que le Phare effondré de la transition (DA4 SOL / A12 CHUTE) */,
+  fente:[[[0,-30],[3,-21],[-1,-12],[4,-3],[0,6],[3,15],[-1,26]],[[0,-24],[-3,-15],[1,-6],[-3,3],[1,12],[-2,22]]],branche:[[[3,-21],[10,-27],[14,-26]],[[1,-6],[8,-9],[11,-6]]],eclat:.45,pulse:3.2,gouttes:5};
+function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%2],Bq=WOUND_FX.branche[i%2],a=.75+.25*Math.sin(t*WOUND_FX.pulse+i*2),e=cl((t-t0)/WOUND_FX.eclat),fl=t0>-9&&e<1?1-e:0;
+  c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.lineCap='round';c.lineJoin='round';
+  const trait=(L,w,st)=>{for(let j=1;j<L.length;j++){const u=(j-.5)/(L.length-1),ww=w*(1-Math.abs(u-.5)*1.4);c.strokeStyle=st;c.lineWidth=Math.max(.3,ww);c.beginPath();c.moveTo(...L[j-1]);c.lineTo(...L[j]);c.stroke()}};
+  trait(P,4,'rgba(2,8,12,.8)');trait(Bq,2.6,'rgba(2,8,12,.8)');
+  c.globalCompositeOperation='screen';gl(c,0,0,36*(1+fl*1.5),col,.28*a+.55*fl);
+  trait(P,6,`rgba(${col},${.3*a})`);trait(P,2.2,`rgba(${col},${a})`);trait(P,.9,`rgba(240,255,255,${a})`);trait(Bq,1.4,`rgba(${col},${.8*a})`);
+  for(let k=0;k<WOUND_FX.gouttes;k++){const u=((t*.35+k/WOUND_FX.gouttes+i*.13)%1),px=P[P.length-1][0]+Math.sin(k*2.1)*3,py=P[P.length-1][1]+u*26;c.fillStyle=`rgba(${col},${.8*(1-u)*a})`;c.beginPath();c.arc(px,py,1.6*(1-u)+.4,0,TAU);c.fill()}
+  c.restore()}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
 const X={K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
-return{X,AV,TX,G,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

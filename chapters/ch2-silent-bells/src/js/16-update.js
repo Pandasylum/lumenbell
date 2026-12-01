@@ -4,6 +4,7 @@ function update(dt){
   S.flashHit=Math.max(0,(S.flashHit||0)-dt*SHOCK.flashDecay);S.recoil=Math.max(0,(S.recoil||0)-dt*SHOCK.recoilDecay);
   if(S.rings){for(const r of S.rings)r.life-=dt;S.rings=S.rings.filter(r=>r.life>0)}
   if(S.hitstop>0&&(S.mode==='play'||S.mode==='ko')&&!S.paused){const d=Math.min(dt,S.hitstop);S.hitstop-=d;gt-=d;return}
+  if(S.mode==='play'&&!S.paused&&S.cnt&&S.cnt.big){const Z=RIPOSTE_FX.slow,h=S.cnt.t+S.cnt.hitAt;if(gt>=h-Z.lead&&gt<h)gt-=dt*(1-Z.k)}   // slow motion just before the hit of a rage counter
   if(S.mode==='play'&&!S.paused){
     S.runT+=dt;
     plStep(dt);
@@ -60,7 +61,14 @@ function learnBeam(dt){
 }
 /* riposte after a clean series, in every phase (rule of Ember Bridge): dur = length of the Watcher's counter, hitAt = moment
    the boss is hit (s, internal phase number: 1 the King, 2 the Voice, 3 the Lighthouse); next = pause before the next series */
-const R_CNT={harpoon:{dur:1.6,hitAt:.65},1:{dur:1.05,hitAt:.42},2:{dur:1.05,hitAt:.4},3:{dur:.95,hitAt:.32},next:1.45,nextFail:.95};
+const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,nextFail:.95};
+/* the ripostes given time and weight (decision of 1 Dec 2026, docs/decisions/2026-12-01-c2-phare-rages.md): before, the light hit at .32-.42 s and the rage counters
+   (1,25 s of charge in the maquettes) were squeezed into that; now an ordinary riposte hits at .55 s (the maquettes'), a rage counter (and the final counter of the
+   Lighthouse) at 1.25 s. Same in every difficulty; windows, damage and recovery unchanged. RIPOSTE_FX (feel, visual and sound only):
+   slow  = slow motion just before the hit of a rage counter: `lead` s before it, time runs at `k`;
+   punch = a small zoom on the boss at the hit (z = extra scale, d = s); arm = the Watcher raises his staff (staffA) until the hit, then thrusts (`thrust` s);
+   flare = the lantern flares at the launch for `flare` s (no common line of light: each counter keeps its own drawing); tail = the resonance of each boss after the hit (phase id). */
+const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'swell'}};
 /* a press dodges a reflection only if it was aimed at it: closer to it than to any real attack still to come */
 function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 /* the Finish (phase II): the Watcher's charged bell and the Elder's bell resonate, he rings louder and louder and falls at the last stroke (times: SP.finish) */
@@ -73,9 +81,10 @@ function closePat(){
   if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(1);return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
-    const c=S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain
+    const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
+    if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
+    S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};S.nextAt=gt+R_CNT.next;play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
   }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt}   // series failed: the golden pieces hanging in the air fade out
 }

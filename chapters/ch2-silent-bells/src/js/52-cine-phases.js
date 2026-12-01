@@ -1,5 +1,5 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:12.8,p2:7.4}};
+const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
@@ -58,3 +58,59 @@ const FALL=(()=>{const R=mulberry(91);let rank=0;const ids=TOWER.map((p,i)=>i).f
     if(p.k==='sbell'){y=GY-34;r=dir*Math.PI/2}else if(p.k==='seg'){y=GY-10;r=(R()-.5)*.3}else if(p.k==='head'){x=470;y=GY-38;r=-Math.PI/2}
     out[i]={x,y,r,ft:2.2+rank*.22};rank++});return out})();
 
+/* ---------- les trois cinématiques du Phare (refonte du 1er décembre 2026, docs/decisions/2026-12-01-c2-phare-rages.md) ----------
+   Dessin porté des maquettes A16 (entrée : la Sans-Fond sort de la carcasse et bâtit le Phare) et A12 (mort, plan final), dans DA3 (41-beacon-da.js)
+   et DA4 (43-sans-fond-da.js) ; ici les effets communs des maquettes (CFX), les temps et la liaison avec le jeu (repère, caméra, secousses, voix d'écran).
+   Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une translation), sous ACT_DY. */
+const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,k)=>a+(b-a)*k,eo=k=>1-(1-k)*(1-k),GOR='#ffe9a0',CRM='#fffbea';
+  function glow(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
+  function etoile(c,x,y,r,col,n=8,rot=0){c.fillStyle=col;c.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*TAU+rot,d=i%2?r*.3:r*(i%4?1:.7);c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.closePath();c.fill()}
+  function eclats(c,x,y,k,n,dist,col,seed){if(k<=0||k>=1)return;const r=rnd(seed);c.fillStyle=col;for(let i=0;i<n;i++){const a=r()*TAU,d=dist*(.3+r())*eo(k),s=(3+r()*6)*(1-k),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d*.8+k*k*40;c.beginPath();c.moveTo(px+Math.cos(a)*s*2,py+Math.sin(a)*s*2);c.lineTo(px-Math.sin(a)*s,py+Math.cos(a)*s);c.lineTo(px+Math.sin(a)*s,py-Math.cos(a)*s);c.fill()}}
+  function poussiere(c,x,y,k,w,seed){if(k<=0||k>=1)return;const r=rnd(seed);for(let i=0;i<9;i++){const s=(i/8-.5)*2,px=x+s*w*eo(k)+(r()-.5)*14,py=y-r()*16*k,rr=(8+r()*13)*(.4+eo(k)*.6);c.fillStyle=`rgba(${i%2?'112,150,148':'70,104,108'},${.7*(1-k)})`;c.beginPath();c.moveTo(px-rr,py);c.quadraticCurveTo(px-rr*.7,py-rr,px,py-rr*.8);c.quadraticCurveTo(px+rr*.8,py-rr*1.1,px+rr,py);c.closePath();c.fill()}}
+  function foudre(c,x0,y0,x1,y1,w,a,seed){if(a<=0)return;const r=rnd(seed+1),n=7,pts=[];for(let i=0;i<=n;i++){const u=i/n,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,j=(i&&i<n)?(r()-.5)*44:0;pts.push([x0+dx*u-dy/l*j,y0+dy*u+dx/l*j])}
+    c.save();c.globalAlpha*=a;c.lineJoin='miter';c.lineCap='butt';[[w*3.2,'rgba(255,214,110,.35)'],[w,GOR],[w*.42,CRM]].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()});c.restore()}
+  /* l'éclair (flash plein écran) : en repère écran, pour couvrir tout le cadre quels que soient caméra et tremblement */
+  function eclair(c,a,col='220,250,255'){if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(${col},${a})`;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+  function air(c,t){const r=rnd(8);for(let i=0;i<30;i++){const x=(r()*960+t*(3+r()*5))%960,y=60+(r()*360+t*5)%360;c.fillStyle=`rgba(200,255,236,${.1+r()*.25})`;c.fillRect(x,y,1.5,1.5)}}
+  /* la fêlure de la grande cloche (A12 fele) */
+  function fele(c,q,k){if(k<=0||!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.translate(0,30);
+    const pts=[[2,-80],[10,-68],[22,-58],[16,-44],[30,-34],[24,-18],[36,-4]];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+    const rest=L*k,chemin=()=>{let r=rest;c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length&&r>0;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]),f=Math.min(1,r/d);c.lineTo(lp(pts[i-1][0],pts[i][0],f),lp(pts[i-1][1],pts[i][1],f));r-=d}};
+    c.lineJoin='miter';chemin();c.strokeStyle='#050208';c.lineWidth=5.4;c.stroke();c.translate(2.8,0);chemin();c.strokeStyle='rgba(230,255,244,.95)';c.lineWidth=1.5;c.stroke();c.restore()}
+  /* la Rémanence : la lumière volée s'évapore, du turquoise au blanc (A12) */
+  function remanence(c,x,y,t){if(t<=0)return;const r=rnd(61);for(let i=0;i<150;i++){const d=r()*2.2,v=34+r()*62,u=t-d;if(u<=0)continue;const k=cl(u/4.6);if(k>=1)continue;
+    const px=x+(r()-.5)*90+Math.sin(u*1.4+i)*16*k,py=y-v*u-(r()*14),w=cl(k*2.1),col=`${Math.round(lp(111,255,w))},${Math.round(lp(240,255,w))},255`;c.fillStyle=`rgba(${col},${(1-k)*.95})`;c.beginPath();c.arc(px,py,1+r()*2.4*(1-k*.5),0,TAU);c.fill();if(i%11===0)glow(c,px,py,14,col,.6*(1-k))}}
+  /* bandes cinéma (repère du jeu, appelées après tout le reste) */
+  function bandes(c,k){if(k<=0)return;c.fillStyle='#000';c.fillRect(0,0,W,52*k);c.fillRect(0,H-52*k,W,52*k)}
+  return{glow,etoile,eclats,poussiere,foudre,eclair,air,fele,remanence,bandes,rnd}})();
+/* temps des cinématiques du Phare (s).
+   in   : 13.8 s, celle de la maquette A16 (instants de la maquette, inchangés) ; le geste appris (CINE_P3.guard) et le titre restent ceux du jeu.
+   p2   : passage forme I -> forme II, une seule scène : `fall` les pièces du Phare s'effondrent [début, étalement entre deux pièces, durée de chute] et restent au sol ;
+          `push` la caisse tremble, la Sans-Fond pousse dedans ; `haul` elle s'en extirpe par à-coups (instants des hissées, mouvement de l'ancienne transition A12),
+          `snap` les filaments cassent, `open` elle s'ouvre (dépassement), `rise` elle monte à sa place ; `pick` elle ramasse les pièces une à une [début, écart, prise, vol] ;
+          `back` retour au combat ; `bars` = entrée et sortie des bandes cinéma.
+   out  : la mort A12 reprise à `from` s (le coup final est déjà joué par le Glas, en combat), fondu de `fade` s, puis le plan final (`final` s). */
+const CINE_PH={p2:{fall:[.3,.07,.55],push:[2.2,.7],haul:[3.0,3.2,3.45,3.7,3.95],snap:4.0,open:4.05,rise:[4.5,.9],pick:[5.6,.17,.25,.6],back:11.2,bars:[.5,.6]},
+  out:{from:0,fade:.5,final:8}};   // from 0: the whole death of A12, the Watcher's lightning included (the real finish), starting from the Glas's ride
+const outMortLen=()=>12.3-CINE_PH.out.from;
+/* temps de jeu de la cinématique -> repère de la maquette */
+const phOx=()=>LX-686,phOy=()=>GY-424;
+/* la caméra du plan final (A12 planFinal : serré sur la fêlure, lent recul), en repère du jeu (avant ACT_DY) ; null hors du plan */
+function outCam(t){const O=CINE_PH.out,u=t-outMortLen()-O.fade;if(u<0)return null;const D=DA4(),k=D.eio(D.cl((u-.6)/5.6)),C=D.CLOCHE;
+  return{z:D.lp(4.4,1,k),x:D.lp(C[0],W/2-phOx(),k)+phOx(),y:D.lp(C[1]-6,H/2+4-phOy(),k)+phOy()+ACT_DY[3]}}
+/* entrée (A16) : dessinée par DA3().entree dans le repère de la maquette ; secousses de la maquette -> S.shake ; la voix d'écran reste celle du jeu */
+function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
+  const sh=D.entree(ctx,t,rt);ctx.restore();S.shake=Math.max(S.shake,sh*.9);
+  tfSay(t)}
+/* passage forme I -> forme II : DA4().naissance */
+function pharNaissance(t){const Z=CINE_PH.p2,P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}];ctx.save();ctx.translate(phOx(),phOy());
+  const W=(S.woundTs||[]).map(w=>rt-99);   // the wounds of the fight: their pieces already lie on the reef
+  if(t<Z.fall[0]){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W});ctx.restore();return}   // first the tower exactly as in the fight (and its KO), then it gives way
+  if(once('pnGive')){S.flashT=gt;S.shake=Math.max(S.shake,14);burst(LX,LY,40,'#bff6ff',8,.9,.3)}
+  const D=DA4();D.pts(...P);const sh=D.naissance(ctx,t,rt,Z,DA3().WOUNDS.slice(0,W.length).map(c=>c.n));ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
+/* fin (A12) : la mort reprise après le Glas, fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
+function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
+  let sh=0;if(t<L+O.fade){const u=O.from+Math.min(t,L+O.fade),r=D.mort(ctx,u,rt,true);sh=r.sh;S.heroDX=r.dx;
+    const up=eio(clamp(u/.4,0,1)),th=eout(clamp((u-1.95)/.2,0,1));S.heroPose=u>3.4?null:u<1.95?{staffA:lerp(-1.42,-1.86,up),lean:-.06*up}:{staffA:lerp(-1.86,-.5,th),lean:.12*th}}   // the Watcher raises his staff, then strikes (A12, as the old finisher)
+  else{D.planFinal(ctx,t-L-O.fade,rt);S.heroDX=D.CLOCHE[0]-420;S.heroPose=null}
+  ctx.restore();S.shake=Math.max(S.shake,sh*.9)}

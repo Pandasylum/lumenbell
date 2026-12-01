@@ -562,3 +562,8 @@
 - Chaque contre renvoie l'or dans la gueule ; aux rages et à l'assaut final, le ciel se charge, tout se tait, puis la foudre tombe.
 - Intro du Chapitre II : le Phare de pierre se détache dans la nuit turquoise, son beffroi vide s'éclaire d'une lueur au quatrième plan, puis le Veilleur apparaît de dos sur la rive, lanterne allumée, devant le titre.
 - Outro du Chapitre II : au matin, la cloche fêlée laisse lire « COURONNE » en lettres droites que la lumière révèle peu à peu ; au carton « à suivre », on devine à peine une tête de cerf de bois et de racines au-dessus de « Hollow Roots ».
+
+## 2026-12-01 · c2/phare-refonte-rages
+- Le Phare plonge dans le noir pour sa Nuit, ses lampes jaillissent de l'eau, puis un mur d'eau à tenir ; en Morse, il tourne sur lui-même et lève des colonnes d'eau ; à la fin, il se dresse et verse un faisceau géant.
+- Entre les deux formes, le Phare s'effondre pièce par pièce ; la Sans-Fond s'extirpe de la cage tombée au milieu, ramasse chaque pièce là où elle gît et se bâtit. L'entrée et la fin de la phase III suivent les maquettes : elle sort de la carcasse de l'Ancien, et meurt sur sa cloche fêlée.
+- La Sans-Fond avale trois cloches puis les recrache, fait tourner une ronde de cloches qui devient une roue de lumière, et finit à cheval sur sa grande cloche, brisée par l'onde du Veilleur. Les orbes de la Voix ont des épines et un œil fendu ; chaque riposte prend son temps : le Veilleur lève son bâton, la lumière frappe, l'écran marque le coup.
