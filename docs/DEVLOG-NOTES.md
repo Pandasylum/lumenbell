@@ -581,4 +581,4 @@
 - Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).
 - Ce que le joueur verra : image identique ; le Phare (Chapitre II, phase III) est plus fluide, surtout sur téléphone (halos, brume, écume, nuages et vagues précalculés).
 - CI : annonces tourne en 4 jobs parallèles (fr/en × normal/difficile), chacun ~10 min max. Le joueur ne voit rien (CI seulement).
-- Ce que le joueur verra (Chapitre II) : après un contre réussi, le boss a le temps d'être étourdi avant la série suivante, comme au Chapitre I ; fini l'enchaînement immédiat après une riposte de rage. Le contre de rage est un peu plus court (1,9 s), comme celui du Chapitre I.
+- Ce que le joueur verra (Chapitre II) : après un contre réussi, le boss a le temps d'être étourdi avant la série suivante, comme au Chapitre I ; fini l'enchaînement immédiat après une riposte de rage. Le contre de rage garde sa durée (2,2 s) ; seule la pause qui suit change.
