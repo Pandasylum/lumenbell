@@ -580,3 +580,4 @@
 
 - Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).
 - Ce que le joueur verra : image identique ; le Phare (Chapitre II, phase III) est plus fluide, surtout sur téléphone (halos, brume, écume, nuages et vagues précalculés).
+- CI : annonces tourne en 4 jobs parallèles (fr/en × normal/difficile), chacun ~10 min max. Le joueur ne voit rien (CI seulement).
