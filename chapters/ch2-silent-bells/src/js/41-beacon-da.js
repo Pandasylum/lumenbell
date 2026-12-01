@@ -539,9 +539,61 @@ const RAGES=new Set(['night','morse','dazzle']);   // Nuit (rage 1), Morse (rage
 function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:0,tm=o.tt<o.hitAt?o.tt*hitM/o.hitAt:hitM+(o.tt-o.hitAt)*(rage?1.39:1),k=(tm-run)/(hitM-run)*.8,f=RIPF[o.sp];if(!f)return;
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
   const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
+/* >>> A16 : entrée de la phase III (maquette-a16-carcasse.html, transformation), code de la maquette porté tel quel ; seuls changent :
+   le décor et le Veilleur (ceux du jeu, dessinés par le jeu), le dôme du geste (celui du jeu, CINE_P3.guard), la caméra (celle du jeu), le fondu d'entrée (cineOverlay).
+   Rend la secousse de la maquette (cam.sh). */
+const GIT={ancre:[176,-92,.42,.52],harpon:[-250,20,-1.5,.95],epL:[-146,34,-1.62,.9],epR:[186,36,1.68,.9],brasLB:[-60,52,1.5,1],brasLH:[-4,24,1.9,1],poing:[78,50,-1.35,.9]};
+function carcasse(n,E){const g=GIT[n];if(g){const m=E.sx<0?-1:1;return{x:g[0]-10,y:g[1],r:g[2],sx:g[3]*m,sy:g[3]}}
+  const haut=cl((-E.y-26)/160);return{...E,x:E.x-10-E.y*.025,y:E.y+34*haut}}
+function entree(c,t,rt_){const F=CFX,COEUR={x:TX-17,y:G-158},burst=3.5;
+  let sh=t<burst?seg01(t,1.5,1.8)*4:Math.max(0,14*(1-(t-burst)/.8));
+  [5.8,6.8,7.5,8.0,8.5,9.2].forEach(h=>{if(t>h&&t<h+.3)sh=Math.max(sh,7*(1-(t-h)/.3))});
+  const pose={};const flot=eo(seg01(t,burst,.55));
+  LISTE.forEach(([n,,E0,T,st,d,lift],i)=>{
+    const E=carcasse(n,E0),sol=!!GIT[n];
+    let q;if(t<burst){const v=t>1.9&&!sol?seg01(t,1.9,1.6):0;q={...E,x:E.x+Math.sin(t*47+i*2)*v*2.2,y:E.y+Math.sin(t*39+i)*v*1.6}}
+    else{const S0=sol?E:eclat(E,i,flot);const w=Math.sin(t*3+i)*3*flot*(sol?eio(seg01(t,st-.5,.5)):1);const k=eio(seg01(t,st,d));
+      q=mix({...S0,x:S0.x+w,y:S0.y+w*.6},T,k);q.y-=Math.sin(Math.PI*k)*lift*.7;q.y=Math.min(q.y,sol?lp(Math.max(E.y,-4),-4,k):-4)}
+    if(n==='cape'){const k=seg01(t,burst,1.3),v=t>1.9&&t<burst?seg01(t,1.9,1.6):0;
+      q={...E,x:lp(E.x,-228,k)+Math.sin(k*TAU*1.5)*18*(1-k)+Math.sin(t*47)*v*2,y:lp(E.y,-14,ei(k)*.4+k*.6),r:lp(E.r||0,1.48,eio(k)),sx:lp(E.sx,E.sx*.68,k),sy:lp(E.sy,E.sy*.55,k)}}
+    pose[n]=abs(q)});
+  c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
+  const ancien=t<burst;
+  /* la méduse : jaillit du cœur, monte, puis redescend dans la lanterne */
+  const up=eio(seg01(t,burst,1)),down=eio(seg01(t,9.2,.9));
+  const mx=lp(COEUR.x,TX,up)+Math.sin(t*1.3)*16*up*(1-down),my=lp(lp(COEUR.y,G-340,up),G-290,down),mr=lp(lp(9,40,up),31,down);
+  chaines(c,eio(seg01(t,8.9,1.1)),seg01(t,8.9,.4));
+  const dansCage=t>10.1;
+  /* le tissu bleu reste au sol, en arrière-plan, assombri */
+  {const q=pose.cape;delete pose.cape;if(t>=burst){c.save();c.filter=`brightness(${lp(1,.62,seg01(t,burst,1.3))})`;mettre(c,PC.cape,q);c.restore()}else mettre(c,PC.cape,q)}
+  pieces(c,pose,ancien?{ancien:true}:dansCage?{x:TX,y:G-278,r:31,t,o:.6}:null);
+  if(ancien&&t>1.9){const k=seg01(t,1.9,1.6);glow(c,COEUR.x,COEUR.y,70+k*110,'111,240,255',.3+k*.5);
+    c.save();c.globalAlpha=k;c.shadowColor='#6ff0ff';c.shadowBlur=10*K;[['M-36 -172L-62 -140L-56 -118L-76 -96',0],['M20 -188L58 -166L52 -138L74 -122',1],['M-8 -222L-20 -250L-2 -264L-12 -292',2],['M2 -146L12 -118L-4 -96L6 -70',3]].forEach(([d])=>{c.save();c.translate(TX-5,G+34);tr(c,d,'#d4feff',1.4+k*2);c.restore()});c.restore()}
+  if(!ancien){
+    /* les tentacules tiennent et portent chaque pièce, là où elle est */
+    LISTE.forEach(([n,,,,st,d],i)=>{const a=cl((t-burst-.4)*2)*(1-seg01(t,st+d,.3));if(a<=0||n==='cape')return;const q=pose[n];
+      tentacule(c,[mx,my+mr*.2],[mx+(i%2?70:-70),my+30+Math.sin(t*2+i)*24],[q.x+Math.sin(t*3+i)*30,q.y-70],[q.x,q.y-6],8,a*.9,false)});
+    if(!dansCage)sansFond(c,mx,my,mr,t,1,lp(1,.55,down))}
+  fenetres(c,seg01(t,10.1,.5));
+  /* éclatement du cœur */
+  const kb=(t-burst)/.7;if(kb>=0&&kb<1){F.etoile(c,COEUR.x,COEUR.y,150*(1-kb)+30,`rgba(240,255,255,${1-kb})`,10,.2)}
+  F.eclats(c,COEUR.x,COEUR.y,(t-burst)/1.1,30,220,'#9ff2ff',5);F.eclats(c,COEUR.x,COEUR.y,(t-burst)/1.3,22,190,'#a86040',6);
+  LISTE.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.55;if(n!=='cape'&&k>0&&k<1){const q=pose[n];if(T.y>-40)F.poussiere(c,q.x,G+2,k,50,i);F.eclats(c,q.x,q.y,k,7,46,'#9ff2ff',30+i)}});
+  /* la lanterne du sommet s'allume */
+  const ig=(t-10.1)/.6;if(ig>0&&ig<1)F.etoile(c,TX,G-280,170*(1-ig)+20,`rgba(232,254,255,${1-ig})`,12,0);
+  if(t>10.1)glow(c,TX,G-280,120,'111,240,255',.4);
+  /* premier faisceau : le Veilleur montre le geste (le dôme est celui du jeu) */
+  const s=seg01(t,11.7,1.4);
+  if(s>0&&s<1){const ox=TX-142,oy=G-273,bxf=lp(940,-60,s);glow(c,ox,oy,50,'200,250,255',.8);
+    c.fillStyle='rgba(150,244,255,.3)';c.beginPath();c.moveTo(ox,oy-8);c.lineTo(bxf-52,G+4);c.lineTo(bxf+52,G+4);c.lineTo(ox,oy+8);c.fill();
+    c.fillStyle='rgba(236,255,255,.75)';c.beginPath();c.moveTo(ox,oy-3);c.lineTo(bxf-17,G+4);c.lineTo(bxf+17,G+4);c.lineTo(ox,oy+3);c.fill();
+    F.etoile(c,bxf,G+2,34,'rgba(236,255,255,.9)',7,t*4)}
+  if(kb>=0)F.eclair(c,.65*(1-cl((t-burst)/.55)));if(t>10.1)F.eclair(c,.4*(1-cl((t-10.1)/.45)));
+  F.air(c,t);
+  return sh}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
 const X={K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
-return{X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

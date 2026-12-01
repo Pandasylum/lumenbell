@@ -148,12 +148,12 @@ const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.9
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
   for(let i=0;i<5;i++){L['1:in'].push([.3+.8*(i+1),'step']);L['1:in'].push([.33+.8*(i+1),'chainStep'])}
   for(let j=0;j<9;j++)L['1:out'].push([3.3+j*.17,'chunk']);
-  TOWER.forEach(p=>L['3:in'].push([1.5+p.t+(p.d||.9),'clank']));
+  /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 41-beacon-da.js) ; ajoutés au premier son de la scène (cineSfx) */
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
-CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting']];Object.entries(EFALL).forEach(([i,F])=>{CSFX['3:out'].push([F.ft+2.7,'chunk']);CSFX['3:out'].push([F.ft+2.7,+i===EHEAD?'bellBig':'bellHit'])});CSFX['3:out'].push([5.75,'bellHit']);CSFX['3:out'].push([9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']);
-CSFX['3:p2']=[[0,'rumble'],[.3,'swell'],[1.95,'land'],[2.05,'ignite'],[3.0,'crackRun'],[4.6,'crackGlass'],[5.2,'explosion'],[5.6,'thunder'],[7.0,'tideFar'],[8.6,'creature'],[8.7,'burst'],[9.6,'murmur'],[10.5,'bellCascade'],[10.9,'bellSoft'],[11.3,'bellSoft'],[11.7,'bellChime'],[10.8,'sting']];   // la chute du Phare (CINE_FALL)
-function cineSfx(t,key){const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i))MUSIC.fx(c[1])})}
+CSFX['3:out']=[[0,'dissolve'],[.1,'stars'],[1.7,'sting'],[1.7,'crackedBell'],[2.5,'hush'],[2.9,'tideFar']];   // la mort A12 reprise à CINE_PH.out.from (7,5 s) : mêmes sons, mêmes instants de la maquette, décalés d'autant
+CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellBig'],[1.6,'chunk'],[2.2,'heart'],[3.0,'creature'],[3.2,'chunk'],[3.45,'chunk'],[3.7,'chunk'],[4.0,'refill'],[4.05,'burst'],[4.1,'murmur'],[5.6,'chainSlip'],[6.4,'bellSoft'],[7.2,'bellSoft'],[8.0,'bellSoft'],[8.8,'bellSoft'],[9.6,'bellChime'],[10.3,'ignite']];   // le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (CINE_PH.p2)
+function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i))MUSIC.fx(c[1])})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
   cineSfx(t,ph+':'+k);
@@ -269,14 +269,9 @@ function cineBoss(){
     S.heroDY=0;S.heroPose=null;
     return}
   /* ===== Drowned Beacon (Phase III) ===== */
-  if(ph===3&&k==='in'){
-    cineGuard(t);
-    if(t<1.5){drawLamps(LAMP_FLOOR,1);ctx.save();ctx.translate(60,0);drawBoss1();ctx.restore();S.heroDY=0}
-    else if(t<11.5){S.heroDY=0;S.tfT=S.cine.t0+1.5;drawTransform()}
-    else{const s=clamp((t-11.7)/1.4,0,1);drawBoss3({dir:-1,pre:(t-11.7+SPIN.pre)/SPIN.pre,s,post:(t-13.1)/SPIN.back});if(s>0&&s<1){ctx.save();ctx.globalCompositeOperation='lighter';beamShape(940-1000*s,.8);ctx.restore()}}
-    return}
-  if(ph===3&&k==='out'){ecFinale(t);return}
-  if(ph===3&&k==='p2'){phareChute(t);return}   // une seule scène : la chute du Phare et la naissance de la Sans-Fond (52-cine-phases.js) ; ecTransition n'est plus appelée
+  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (52-cine-phases.js, 41-beacon-da.js) ; le geste appris reste celui du jeu
+  if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (43-sans-fond-da.js)
+  if(ph===3&&k==='p2'){pharNaissance(t);return}   // une seule scène : le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (43-sans-fond-da.js)
 }
 function cineOverlay(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
@@ -287,5 +282,9 @@ function cineOverlay(){
   if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
-  if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,CINE_FALL.build[0]+.3,PH[3].eye(),shat,CH_COL[2])}
+  if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,CINE_PH.p2.open+.8,PH[3].eye(),shat,CH_COL[2])}
+  /* bandes cinéma et fondus des cinématiques du Phare (au-dessus de tout, Veilleur compris) */
+  if(ph===3&&k==='in'&&t<.8)fadeAll(1-t/.8);
+  if(ph===3&&k==='p2'){const B=CINE_PH.p2.bars,L=CINE_LEN[3].p2;CFX.bandes(ctx,eio(clamp(t/B[0],0,1))*(1-eio(clamp((t-(L-B[1]))/B[1],0,1))))}
+  if(ph===3&&k==='out'){const O=CINE_PH.out,L=outMortLen(),u=t-L-O.fade;if(t>=L&&u<0)fadeAll((t-L)/O.fade);if(u>=0){CFX.bandes(ctx,1);if(u<.5)fadeAll(1-u/.5)}}
 }

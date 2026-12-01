@@ -9,8 +9,25 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - **Ultime** : les balayages actuels, puis il se dresse (`dazzle.giant.rise`) et verse un faisceau géant à maintenir (`giant.hold`, 1 s) ; la lanterne boit le faisceau. Le sort reste `dazzle` (même contre).
 - **Bug de bord (Nuit)** : cause = le voile de la Nuit était un rectangle du repère maquette, dessiné dans le repère de la tour décalé de `LX-686` = 74 px à droite et de `ACT_DY + GY-424` = 38 px vers le bas : bande nue de 54 px à gauche et 18 px en haut (plus le tremblement). Correction : voile en repère écran plein canevas (`pleinCadre`, même opacité .72) ; le décor pose aussi un fond plein canevas sous tout (quatre bords couverts, tremblement et zoom compris). Noirceur et rythme inchangés.
 
-## Étape 2 · transition forme I → forme II (cinématique `3:p2`, 13 s, une seule scène)
-1 gros plan : la lanterne avale le faisceau, noir, seule la petite flamme ; 2 le Veilleur frappe le sol de son bâton, la lumière part d'un trait jusqu'au pied du Phare ; 3 ralenti, une fissure blanche monte le long du Phare ; 4 plan large, les deux moitiés tombent dans la mer, vague énorme ; 5 épaves, brume, lueur sous l'eau ; 6 la Sans-Fond jaillit vers la caméra, se déploie devant la lune, aspire les débris et reconstruit sa tour de cloches ; 7 retour au combat. Caméra : zoom ≥ 1, toujours dans le cadre. Titre « La Sans-Fond » au début de la reconstruction. `ecTransition` (ancienne) n'est plus appelée.
+## Étape 2 · passage forme I → forme II (cinématique `3:p2`, 12 s, une seule scène ; correction du 1er décembre 2026, remplace les 7 plans)
+1. Toutes les pièces du Phare s'effondrent au sol, de la plus haute à la plus basse, et restent visibles (aucune ne disparaît ni ne s'efface) : places de la mort A12 (`CHUTE`) et, pour la souche et les autres, couchées entre elles (`SOL`, `43-sans-fond-da.js`).
+2. Au milieu, la caisse (la cage de la lanterne), la Sans-Fond dedans : elle pousse, la caisse tremble.
+3. Elle s'en extirpe avec le mouvement de l'ancienne transition (maquette A12 `transition`) : hissées par à-coups, deux bras agrippés au sol, filaments visqueux qui cassent, ouverture avec dépassement, montée à sa place.
+4. Elle ramasse les pièces une à une, là où elles sont (un bras va chercher chacune, de la plus proche à la plus lointaine, et la porte à sa place) et se bâtit telle qu'au combat (pose de départ de la forme II).
+5. Retour au combat. Bandes cinéma, aucun mot ajouté (titre « La Sans-Fond » inchangé, à l'ouverture). Le tissu bleu reste au sol en arrière-plan. Temps : `CINE_PH.p2` (`52-cine-phases.js`).
+
+## Cinématiques d'entrée et de fin de la phase III (maquettes A16 et A12, code de dessin porté)
+- **Entrée (A16, 13,8 s)** : `DA3().entree` (`41-beacon-da.js`), code de la maquette `transformation` porté tel quel : la carcasse telle que la phase II la laisse (`GIT`), le cœur s'allume, la Sans-Fond jaillit, ses tentacules prennent chaque pièce là où elle est et bâtissent le Phare ; l'Ancien n'est jamais reconstitué (l'ancien rendu redessinait l'Ancien debout pendant 1,5 s : supprimé). Premier faisceau de la maquette ; le geste appris (dôme tenu, `CINE_P3.guard`), le titre et la voix d'écran restent ceux du jeu.
+- **Fin (A12)** : la mort `mortCombat` portée telle quelle (`DA4().mort`), reprise à 7,5 s, puis fondu et le plan final `planFinal` (`DA4().planFinal`, 8 s, bandes cinéma, caméra serrée sur la fêlure puis lent recul). Elle enchaîne sans coupure après le nouveau final du Glas : en combat, les pièces tombent aux places de `CHUTE`, la grande cloche est fêlée (plus effacée) et couchée à sa place, la Sans-Fond finit au sol en `TX-40` ; la cinématique reprend exactement cet état. Sons : ceux de la maquette, mêmes instants décalés de 7,5 s. Durée : 13,3 s.
+
+### Écarts avec les maquettes A16 et A12
+- Décor, Veilleur et Sans-Fond : ceux du jeu (A19, `drawHero`, Sans-Fond de #219) ; le Veilleur et le décor des maquettes ne sont pas dessinés. Le dôme du geste à l'entrée est celui du jeu.
+- Caméra : celle du jeu à l'entrée (recul `CINE_P3`, proche de celui de la maquette : zoom 1,7 sur le Veilleur au lieu de 1,75 sur x 330) ; plan final : la caméra de la maquette, bornée au cadre.
+- Repère : tour posée en `LX`, `GY` (une translation, comme en combat) ; le Veilleur du jeu reste en `HX` (la maquette le pose 32 px plus à droite).
+- Mort : les 7,5 premières secondes de la maquette (la foudre du Veilleur, la chute des pièces, la descente de la Sans-Fond) sont jouées par le final du Glas en combat ; la cinématique commence à l'évaporation (Rémanence). Le Veilleur marche vers la cloche par `S.heroDX` (sans jambes de marche).
+- Silhouette à contre-jour : non reprise dans la transition (calques par image trop lourds sur mobile) ; le plan final calcule silhouette et liseré une seule fois.
+- Tissu bleu : à l'entrée, la cape reste au sol assombrie (maquette) ; ailleurs (transition, mort, plan final) c'est le lambeau du jeu, au sol en arrière-plan ; jamais dans le Phare.
+- Flashs (`eclair`) en repère écran, pour couvrir tout le cadre ; vignette : celle du jeu.
 
 ## Étape 3 · partie 2 (la Sans-Fond)
 - **Rage 1, Le Gouffre** (maquette c2-grands-sorts-fx `SC.p4`, `BEACON_FX.gulf`) : maintien (grande aspiration, 3 cloches avalées, `hold` 1,2 s), la gueule claque, puis 3 cloches recrachées à bloquer (taps, la dernière la plus grosse). Remplace l'ancienne pluie de petites cloches comme rage 1 ; contre de rage inchangé (sort `rain`).
@@ -25,5 +42,6 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
-- Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_FALL`.
+- Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_PH`.
+- « La caisse » lue comme la cage de la lanterne (où vit la Sans-Fond).
 - Non vérifié à l'œil ni à l'exécution des rages (smoke n'atteint pas les rages) : à juger sur l'aperçu.
