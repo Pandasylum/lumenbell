@@ -2938,9 +2938,9 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
   win:{bolt:[.2,.55],beam:[.2,.5],chunk:[.2,.7],spike:[.2,.7],anchor:[.2,.8],bell:[.2,.75],shard:[.2,.6],sonic:[.2,.75],dazzle:[.06,.3]},
   lampOut:1};   // s the lamp that fired a countered bolt stays out
 const PHARE_DIFF={
-  easy:{rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,margin:1.5,rest:.6},
-  normal:{rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,margin:.8,rest:.9},
-  hard:{rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,margin:.3,rest:1.2}};
+  easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,margin:1.5,rest:.6},
+  normal:{ring:[3,5],storm:5,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,margin:.8,rest:.9},
+  hard:{ring:[3,5],storm:5,rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,margin:.3,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[2],[2]],[[2,3],[3]]]};
 const comboSize=(part,stage)=>pick(PHARE_COMBO[vdk()][part-1][stage]);
 const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);
@@ -6495,7 +6495,7 @@ function P3b(stage,f,b,final,rage){
   const trap=()=>{const Z=BF.bell,span=bellSpan(Q),ta=t+Z.ta*TL*f;T.push({k:'trap',t0:t,tl:t+Z.tl*TL*f,ta,tb:ta+span*f,hold:true,blows:Q.blows,step:Z.step*f});t=ta+span*f+Z.after*f;sp='bell'};
   const burstOut=()=>{const Z=BF.shard,g=Z.glow*TL;T.push({k:'burst',t0:t,ta:t+g*f,tb:t+(g+Z.blast)*f,hold:true});t+=(g+Z.blast+.5)*f;sp='shard'};
   const reform=()=>{const tr=t+.9*TL*f,ts=tr+.35*f,D=1.5*f;T.push({k:'reform',t0:t,tr,ts,D,ta:ts+D*((940-HX-80)/1000),tb:ts+D*((940-HX+80)/1000),hold:true});const td=ts+D+.5*f;T.push({k:'disp',t0:ts+D,ti:td,rf:1});t=td+.7*f;sp='cross'};
-  const storm=()=>{const Q=SP.storm;for(let i=0;i<Q.n;i++){const s=t+i*Q.gap*f;T.push({k:'sring',side:i%2,t0:s,tl:s+Q.tl*f,ti:s+Q.ti*f})}t+=(Q.n-1)*Q.gap*f+Q.ti*f+Q.trapGap*f;
+  const storm=()=>{const Q=SP.storm,N=PD().storm||Q.n;for(let i=0;i<N;i++){const s=t+i*Q.gap*f;T.push({k:'sring',side:i%2,t0:s,tl:s+Q.tl*f,ti:s+Q.ti*f})}t+=(N-1)*Q.gap*f+Q.ti*f+Q.trapGap*f;
     T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+Q.trapTb*f,hold:true});t+=Q.trapTb*f+Q.after*f;sp='bell'};
   const rain=()=>{const Z=BF.rain;let s=t+.5*f;for(let i=0;i<Q.rain;i++){T.push({k:'sbl',thr:1,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+.15*f,ti:s,x:HX+20+((i*7)%3-1)*14});s+=Z.pattern[i%Z.pattern.length]*f}t=s+.2*f;sp='rain'};
   const gulf=()=>{const Z=BF.gulf,ta=t+Z.open*TL*f,tb=ta+Z.hold;T.push({k:'gulf',t0:t,ta,tb,hold:true});let s=tb;
@@ -6507,8 +6507,8 @@ function P3b(stage,f,b,final,rage){
     T.push({k:'implode',t0:s-d/Z.k*f+.2*f,ta:s-d/Z.k*f+1.9*f,tb:s-d/Z.k*f+2.5*f,hold:true});t=s-d/Z.k*f+3*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (43-sans-fond-da-game.js)
   if(final){glas();T.spell=sp;return T}
-  const p0=[()=>ring(3),moon,trap,()=>cross(),burstOut,reform];
-  const p1=[()=>ring(5),moon,trap,()=>cross(),burstOut,reform,storm];
+  const p0=[()=>ring(Q.ring[0]),moon,trap,()=>cross(),burstOut,reform];
+  const p1=[()=>ring(Q.ring[1]),moon,trap,()=>cross(),burstOut,reform,storm];
   if(Q.sig)p1.push(()=>cross(true));   // Hard signature, in the normal rotation (not in the rages)
   comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>fn());
   T.spell=sp;return T;

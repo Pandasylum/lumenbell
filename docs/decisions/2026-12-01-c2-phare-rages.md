@@ -53,6 +53,9 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - Ancien : impact plus chaud et plus large, fêlures d'or sur le cœur, cloche de tête qui sonne, gerbe de rouille, plus une touche par sort (`KING_HIT`, `64-prologue.js`).
 - Inchangés : fenêtres, dégâts, récupération. Effet sur le rythme : la pause après un contre réussi s'allonge d'environ 0,3 s (ordinaire) et 1,2 s (rage).
 
+## Facile, partie 2 : moins d'anneaux (demande du 1er décembre 2026)
+- Anneaux de la tour lancés : Facile 3 avant et après la première rage (Normal et Difficile : 3 puis 5) ; tirs de la Tempête de cloches : Facile 3 (Normal et Difficile : 5). Nombre d'éléments seulement (règle « Difficulté et chapitres ») : écarts entre les coups inchangés. Réglages : `PHARE_DIFF.ring`, `PHARE_DIFF.storm`.
+
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
 - Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_PH`.
