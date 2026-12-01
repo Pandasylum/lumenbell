@@ -50,8 +50,6 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .skip{position:absolute;right:12px;bottom:12px;z-index:5;font-weight:800;font-size:16px;padding:7px 14px;color:var(--fg);cursor:pointer}
 .ov{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(6,8,12,.72);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 .card{max-width:480px;display:grid;gap:10px;justify-items:start;padding:20px 22px}
-#ov .card .cbtns{justify-content:center;justify-self:center;width:100%}   
-#ov .card .cbtns .btn{min-width:min(220px,100%)}
 .card h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1;text-wrap:balance}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .rtab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;width:100%;margin:2px 0 4px}
@@ -1049,7 +1047,8 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
- '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}\n'+
+ '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:center;width:100%}\n'+
+ '#ov .cbtns .btn{min-width:min(220px,100%)}\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
  '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
  '.ov.menu{position:fixed;inset:0;z-index:50;padding:24px;place-items:start center;background:radial-gradient(ellipse 80% 70% at 50% 110%,rgba('+rgb+','+C.menu.glowA+'),transparent 62%),'+C.menu.bg+'}\n'+
