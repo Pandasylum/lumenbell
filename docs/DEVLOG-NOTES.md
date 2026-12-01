@@ -562,3 +562,4 @@
 - Le Phare plonge dans le noir pour sa Nuit, ses lampes jaillissent de l'eau, puis un mur d'eau à tenir ; en Morse, il tourne sur lui-même et lève des colonnes d'eau ; à la fin, il se dresse et verse un faisceau géant.
 - Entre les deux formes, une seule scène : la lanterne boit la lumière, le bâton frappe, le Phare se fend et tombe en deux dans la mer, la Sans-Fond jaillit et reconstruit sa tour.
 - La Sans-Fond avale trois cloches puis les recrache, fait tourner une ronde de cloches qui devient une roue de lumière, et finit à cheval sur sa grande cloche, brisée par l'onde du Veilleur.
+- L'Ancien frappe deux fois la coque à sa première rage : la fissure crache deux vagues, la seconde lui jette une planche ; sa Rouille arrive juste après, une seule fois.

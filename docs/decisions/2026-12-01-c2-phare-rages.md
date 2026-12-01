@@ -19,11 +19,13 @@ Règles tenues : aucun mot à l'écran, aucune aide visuelle ajoutée, fenêtres
 - **Fin** : l'onde d'or brise la cloche sous elle, elle tombe dans ses débris, la lumière volée revient à la lanterne ; puis la fin actuelle du chapitre (KO, cinématique de mort).
 - **Ancre** : au premier coup (le maintien), l'ancre tournoie, rase le Veilleur et le dépasse, puis remonte par l'arrière : le geste se lit comme un balayage à tenir. Instants inchangés.
 
-## Ancien (phase II) · la Rouille devient un sort unique (demande du 1er décembre 2026)
-Lancée obligatoirement, et seulement, comme premier sort après la première rage. Contre raté : le nuage reste, la rage 1 n'est pas relancée, le sort suivant est tiré au hasard. **Exception** à la règle « rage relancée tant que le boss n'est pas touché » (`LB.rageState`), pour la rage 1 de l'Ancien seulement ; `shared/` n'est pas touché (le chapitre efface `S.rageHp0` une fois le nuage posé, `spawn`). La rage 2 (Difficile) et l'assaut final gardent la relance.
+## Ancien (phase II) · Lame de fond en rage 1, Rouille sort unique (demandes du 1er décembre 2026)
+- **Rage 1 = Lame de fond** (grand sort, maquette c2-grands-sorts-fx `SC.p2`, `SP.lame`) : il arme le poing et frappe la coque derrière lui, une fissure descend jusqu'au plancher, l'eau jaillit et devient une vague (blocage 1) ; second coup plus fort, la fissure s'élargit, grosse lame (blocage 2) qui porte une planche, éjectée sur le Veilleur (blocage 3). Pas d'ancre. Relance habituelle (`LB.rageState`) tant qu'il n'est pas touché. Contre : le contre de rage de l'ancienne rage 1 (charge, éclair, apothéose ; sort `lame`).
+- **Rouille** : n'est plus une rage. Premier sort une fois la rage 1 passée (boss touché), lancée une seule fois (`!S.rust`). Contre raté : le nuage reste, le sort suivant est tiré au hasard. Elle garde son contre (le nuage se déchire). Aucune exception à la relance de rage.
+- Geste du poing : le bras gauche existant (`larm`) s'arme puis retombe à l'impact, la cloche de tête sonne ; le coup lui-même se lit par l'impact sur la coque (secousse, anneau, gerbe). Un vrai coup de poing vers l'arrière demanderait de toucher le dessin de l'Ancien (`32-boss-rust-king.js`).
 
 ## À valider
 - Fatigue du maintien : `holdNeed` prend les nouveaux maintiens ; le plus long devient le Gouffre (1,2 s) au lieu de ~0,66 s : le plafond de fatigue (`fatMax`) monte d'autant pour tout le combat du Phare.
 - Durées provisoires (à l'œil) : `night`, `gulf`, `wheel`, `dazzle.giant`, `CINE_FALL`.
-- Rouille : exception à la relance de rage (ci-dessus).
+- Lame de fond : durées provisoires (`SP.lame`) ; geste du poing simplifié (ci-dessus).
 - Non vérifié à l'œil ni à l'exécution des rages (smoke n'atteint pas les rages) : à juger sur l'aperçu.
