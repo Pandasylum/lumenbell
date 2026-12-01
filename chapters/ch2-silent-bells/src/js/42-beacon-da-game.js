@@ -3,7 +3,7 @@
    les temps, fenêtres, rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt, COUNTER3, R_CNT).
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une seule translation autour du dessin). */
 const P3DA=(()=>{
-  const MX0=686,MG=424,NOMS=['rL0','rR0','rL1','rR1','rL2','rR2'];
+  const MX0=686,MG=424,NOMS=['rL0','rR0','rL1','rR1','rL2','rR2'],TX0=686,GY0=424;   // repère de la maquette : tour et sol
   const dx=()=>LX-MX0,dy=()=>GY-MG;
   const RT=g=>rt+(g-gt);                              // temps de jeu -> temps de rendu (la cadence de repos tourne sur rt)
   const nomPierre=ri=>NOMS[Math.max(0,RINGS.indexOf(ri))];
@@ -14,23 +14,31 @@ const P3DA=(()=>{
   /* le contre en cours (ou son reste) : il garde sa propre horloge pour finir son dessin après la fin de S.cnt */
   let DAC={src:null};
   function contre(){const c=S.cnt;
-    if(c&&c.k===3&&c!==DAC.src){const sp=c.rage===1?'night':c.rage>1?'morse':c.spell;DAC={src:c,t0:c.t,hitAt:c.hitAt,sp,side:c.side||0,ri:c.ri,lo:0}}
+    if(c&&c.k===3&&c!==DAC.src){const sp=c.rage===1?'mer':c.rage>1?'morse':c.spell;DAC={src:c,t0:c.t,hitAt:c.hitAt,sp,side:c.side||0,ri:c.ri,lo:0}}
     if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>1.6))DAC={src:null};
     return DAC.src?DAC:null}
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
   function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton)}
   /* ce que la tour doit montrer à cet instant (lampes qui pivotent, tentacule du fouet, poing, pierres lancées, nuit, contre) */
   function etat(D){
-    const s={cast:[],vise:[]},fouets=[],vagues=[],pierres=[];let nA=1e9,nZ=-1e9;
+    const s={cast:[],vise:[]},fouets=[],vagues=[],pierres=[];let nA=1e9,nZ=-1e9,mer=null;
     for(const th of S.threats){
       if(th.k==='beam'&&gt>th.t0-.6&&gt<th.ts+th.D+.7)s.cast.push({side:lampeFaisceau(th),dir:th.dir,ts:RT(th.ts),D:th.D,pre:Math.max(.2,th.ts-th.t0-(th.dark||0))});
       else if(th.k==='bolt'&&gt>th.t0-.6&&gt<th.ti+.8)s.vise.push({side:lampeEclair(th),a:RT(th.t0),h:RT(th.ti)});
       else if(th.k==='whip'&&gt>th.t0-1&&gt<th.ti+1.2)fouets.push(th);
       else if(th.k==='kwave'&&gt>th.ts-2&&gt<th.ts+1.2)vagues.push(th);
       else if(th.k==='chunk'&&gt>=th.t0&&(!th.done||gt<th.okT+.8))pierres.push(nomPierre(th.ri));
+      else if(th.k==='mer'&&th.n===2&&gt>th.b-.3&&gt<th.b+9.4*th.f)mer=th;
       if(th.night){nA=Math.min(nA,th.t0);nZ=Math.max(nZ,th.ti)}}
+    /* La mer se dresse : les lanternes se lèvent (bouche au ciel), puis le bras du harpon le lève et le plante ; temps de la maquette */
+    const MK=mer&&(t=>{const m=(t-RT(mer.b))/mer.f,S01=D.S01,eio=D.eio;return{lever:eio(S01(m,1.0,1.4))*(1-eio(S01(m,3.15,.25))),arme:eio(S01(m,4.9,.8))*(1-S01(m,5.85,.15)),plante:S01(m,5.85,.15)*(1-eio(S01(m,7.9,.8)))}});
+    if(mer)for(let i=0;i<2;i++)s.vise.push({side:i,a:RT(mer.b+1.0*mer.f),h:RT(mer.b+2.95*mer.f),up:1});
     const c=contre();
     s.pose3=(t,p)=>{
+      if(MK){const{lever,arme,plante}=MK(t),tourne=(n,px,py,a)=>{const q=p[n];if(!q)return;const dx=q.x-px,dy=q.y-py;p[n]=Object.assign({},q,{x:px+dx*Math.cos(a)-dy*Math.sin(a),y:py+dx*Math.sin(a)+dy*Math.cos(a),r:(q.r||0)+a})};
+        ['yL','brasLH','brasLB'].forEach(n=>tourne(n,TX0-48,GY0-272,lever*.85+arme*.75-plante*.3));
+        ['yR','brasRH','poing'].forEach(n=>tourne(n,TX0+48,GY0-272,-lever*.85));
+        if(p.harpon){const q=p.harpon;p.harpon=Object.assign({},q,{x:q.x-plante*34,y:q.y-lever*70-arme*130+plante*46,r:(q.r||0)+arme*.5-plante*.25})}}
       for(const th of fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
       for(const th of vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
       for(const n of pierres)delete p[n];
@@ -47,6 +55,9 @@ const P3DA=(()=>{
   /* les sorts, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
     for(const th of S.threats){
+      if(th.k==='mer'){if(th.n===2){const m=(gt-th.b)/th.f;D.mer(ctx,m,X);
+        for(const[a,f]of[[3.2,5],[3.75,12],[6.0,18],[7.15,14]]){const k='sh'+a;if(!th[k]&&m>=a){th[k]=1;S.shake=Math.max(S.shake,f)}}}   // secousses de la maquette (visuel seulement)
+        continue}
       if(gt<th.t0)continue;
       if(th.k==='bolt'){if(gt<th.ti+.2){const src=D.boucheL(lampeEclair(th));if(th.night)D.eclairNuit(ctx,gt,th.t0,th.ti,src);else D.eclair(ctx,gt,th.t0,th.ti,src)}}
       else if(th.k==='beam'){if(gt<th.ts+th.D+.1){const s=(gt-th.ts)/th.D;
@@ -61,7 +72,7 @@ const P3DA=(()=>{
     const c=contre();
     if(c){const tt=gt-c.t0,lamp=lampeContre(c);
       D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri)});
-      if(!c.sh&&tt>=c.hitAt&&(c.sp==='night'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
+      if(!c.sh&&tt>=c.hitAt&&(c.sp==='mer'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
       if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}}   // la lampe touchée s'éteint 1 s (règle du jeu)
     ctx.restore()}
   return{ok,decor,tour,fx}})();

@@ -552,3 +552,5 @@
 - Aux Échos, le reflet du Veilleur se dresse hors de l'eau et la frappe par-dessous ; à la danse des miroirs, le trait ricoche de miroir en miroir, chaque rebond bien visible.
 - Au contre des volées de la Voix, les orbes esquivées deviennent de grosses perles d'ambre qui tournent en anneau autour du Veilleur ; l'anneau se resserre, puis file d'un bloc vers la Voix en laissant une traînée et éclate sur son masque.
 - Les contres de rage de la Voix sont plus spectaculaires : anneaux de choc et arche qui se fend en gerbe de lumière au Cri, reflet qui jaillit de l'eau en colonne d'ambre aux Échos, étoile à chaque rebond de la danse des miroirs.
+- Au Phare, la première rage devient « La mer se dresse » : il lève ses lanternes, la mer se retire sous le Veilleur puis revient d'un bloc (premier geste à tenir) ; il plante le harpon et les récifs sortent un par un jusqu'aux pieds du Veilleur (second geste à tenir).
+- Le contre de cette rage est tout en ambre : une vague d'or file vers la tour, des récifs d'or se dressent puis se brisent. La Nuit du Phare, ancienne première rage, revient comme un sort ordinaire.

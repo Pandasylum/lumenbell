@@ -279,7 +279,7 @@ function lampes(t,s,base){let th=0,vise=[null,null];const phi=[-90,90];
   const add=(i,k,al,bx,by,aim)=>{if(k<=0)return;th=lp(th,al-phi[i],k);vise[i]={k:aim,bx,by}};
   for(const B of s.cast||[]){const pre=B.pre??.7,k=eio(S01(t,B.ts-pre-.2,pre*.8))*(1-eio(S01(t,B.ts+B.D,.55))),u=S01(t,B.ts,B.D);
     add(B.side,k,lp(B.dir<0?66:-72,B.dir<0?-72:66,u),lp(B.dir<0?940:-20,B.dir<0?-20:940,u),G,k)}
-  for(const V of s.vise||[]){const k=eio(S01(t,(V.a??V.h-.95),.45))*(1-eio(S01(t,V.h+.2,.4)));add(V.side,k,-52,IMP.x,IMP.y,k)}
+  for(const V of s.vise||[]){const k=eio(S01(t,(V.a??V.h-.95),.45))*(1-eio(S01(t,V.h+.2,.4)));add(V.side,k,V.up?phi[V.side]:-52,V.up?TX+(V.side?1:-1)*420:IMP.x,V.up?G-900:IMP.y,k)}   // up : la lanterne se lève, bouche vers le ciel (La mer se dresse)
   const out=['epL','epR'].map((n,i)=>{const o={...base[n]},al=(th+phi[i])*D2R,z=Math.cos(al),R_=Math.abs(base.epL.x-TX),f=1+.2*z;
     o.x=TX+R_*Math.sin(al);o.y=base[n].y+16*z;o.sx*=f;o.sy*=f;o.r=-Math.abs(base[n].r)*Math.sin(al);o.z=z;o.al=al;
     if(vise[i])o.r=lp(o.r,aimR(o.x,o.y,vise[i].bx,vise[i].by),eio(vise[i].k));return o});
@@ -470,6 +470,55 @@ function pierre(c,t,t0,tl,ti,okT,nom){const o=POSE0()[nom];if(!o||t<=t0||(okT!=n
 /* la vague du Phare : gerbe au pied de la tour puis la lame traverse ; bx = abscisse de la lame (le jeu la porte) */
 function vagueP(c,t,ts,bx,hMax){sparks(c,TX-120,G,(t-ts)/.5,18,80,'#cff7ef',1);if(t>ts)vague(c,bx,lp(30,hMax,eo(S01(t,ts,.5))),1)}
 
+/* >>> grand sort « La mer se dresse » (maquette c2-grands-sorts-fx, SC.p3) : code de la maquette repris tel quel ; le Phare, le Veilleur et le décor sont ceux du jeu.
+   t = secondes de la maquette depuis le début du sort ; X = abscisse de l'écran -> repère de ce dessin (ce qui est posé sur l'écran : voile, trombes, éclairs, bord de la mer) */
+const RR=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+function pluie(c,t,a,X){if(a<=0)return;c.strokeStyle=`rgba(180,240,230,${.42*a})`;c.lineWidth=1.4;c.beginPath();for(let i=0;i<240;i++){const u=(t*(1.5+RR(i,1))+RR(i,2))%1,x=X(0)+RR(i,3)*1400-u*320,y=u*600-40;c.moveTo(x,y);c.lineTo(x-14,y+26)}c.stroke()}
+function eclairMer(c,t,a0,x,seed){const e=t-a0;if(e<0||e>.35)return;bolt(c,[x,-10],[x+(RR(seed,1)-.5)*140,380],4,1-e/.35,seed);bolt(c,[x,160],[x+90,300],2,1-e/.35,seed+3);c.fillStyle=`rgba(200,250,240,${(1-e/.35)*.16})`;c.fillRect(x-1200,-60,2400,H+160)}
+function trombe(c,t,x,s,k){if(k<=0)return;const n=24,pt=u=>[x+Math.sin(u*5+t*3+x)*16*(1-u*.5),20+(G-20)*u,(12+Math.pow(Math.abs(u-.66),1.5)*150)*s];
+ const u0=1-k,L=[],D=[];for(let i=0;i<=n;i++){const u=u0+(1-u0)*i/n,[px,py,r]=pt(u);L.push([px-r,py]);D.unshift([px+r,py])}
+ const g=c.createLinearGradient(x-70*s,0,x+70*s,0);g.addColorStop(0,'rgba(120,200,188,.12)');g.addColorStop(.3,'rgba(170,236,218,.6)');g.addColorStop(.7,'rgba(30,100,104,.75)');g.addColorStop(1,'rgba(12,56,66,.2)');
+ c.fillStyle=g;c.beginPath();L.concat(D).forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath();c.fill();
+ for(let i=0;i<16;i++){const u=u0+(1-u0)*i/16,[px,py,r]=pt(u);c.strokeStyle=`rgba(214,255,240,${.2+.25*Math.sin(i*2-t*12)})`;c.lineWidth=2;c.beginPath();c.ellipse(px,py,r,r*.24,-.12,t*9+i,t*9+i+2.4);c.stroke()}gl(c,x,G,90*s,'220,250,240',.55*k)}
+/* même courbe que les vagues du jeu, en eau de mer : houle arrière, lèvre d'écume, creux ombré */
+function lame(c,x,h,al,t){if(al<=0||h<4)return;c.save();c.globalAlpha=cl(al);c.translate(x,0);
+ const w=(i,a)=>Math.sin(t*7+i*1.7)*h*a;
+ const corps=(dx,dh,col)=>{const H_=h*dh;c.beginPath();c.moveTo(dx+h*2.7,G+10);c.bezierCurveTo(dx+h*1.8,G-H_*.08+w(1,.02),dx+h*1.05,G-H_*.34,dx+h*.7,G-H_*.8+w(2,.025));c.bezierCurveTo(dx+h*.45,G-H_*1.12+w(3,.02),dx+h*.05,G-H_*1.16,dx-h*.3,G-H_*.92+w(4,.02));c.bezierCurveTo(dx-h*.54,G-H_*.74,dx-h*.5,G-H_*.46+w(5,.02),dx-h*.28,G-H_*.48);c.bezierCurveTo(dx-h*.3,G-H_*.66,dx-h*.1,G-H_*.79,dx+h*.09,G-H_*.7);c.bezierCurveTo(dx-h*.12,G-H_*.45,dx-h*.18,G-H_*.14,dx-h*.58,G+10);c.closePath();c.fillStyle=col;c.fill()};
+ const deg=st=>{const g=c.createLinearGradient(0,G-h*1.1,0,G+10);st.forEach(([o,v])=>g.addColorStop(o,v));return g};
+ corps(h*.34,1.1,deg([[0,'rgba(70,150,140,.65)'],[1,'rgba(4,30,42,.35)']]));
+ corps(0,1,deg([[0,'rgba(196,250,230,.97)'],[.22,'rgba(86,180,164,.96)'],[.55,'rgba(26,102,108,.96)'],[.85,'rgba(8,52,66,.96)'],[1,'rgba(4,28,40,.5)']]));
+ c.fillStyle='rgba(3,34,46,.55)';c.beginPath();c.moveTo(-h*.28,G-h*.48);c.bezierCurveTo(-h*.3,G-h*.66,-h*.1,G-h*.79,h*.09,G-h*.7);c.bezierCurveTo(h*.38,G-h*.6,h*.3,G-h*.2,-h*.05,G-h*.06);c.bezierCurveTo(h*.1,G-h*.35,h*.02,G-h*.58,-h*.28,G-h*.48);c.fill();
+ c.lineCap='round';for(let i=0;i<11;i++){const u=(i/11+t*.55)%1;c.strokeStyle=`rgba(204,255,234,${.6*Math.sin(Math.PI*u)})`;c.lineWidth=.8+2.4*(1-u);c.beginPath();c.moveTo(h*(2.5-u*1.9),G-2-u*8);c.quadraticCurveTo(h*(1.15-u*.95),G-h*(.06+u*.66),h*(.55-u*.62),G-h*(.2+u*.82));c.stroke()}
+ const P=[[h*.7,-.8],[h*.45,-.99],[h*.2,-1.07],[-h*.07,-1.04],[-h*.3,-.92],[-h*.46,-.77],[-h*.47,-.6],[-h*.34,-.49]];
+ for(let i=0;i<P.length-1;i++)for(let j=0;j<5;j++){const u=j/5,px=lp(P[i][0],P[i+1][0],u),py=G+h*lp(P[i][1],P[i+1][1],u),r=h*(.016+.03*RR(i*7+j,3))*(1+.18*Math.sin(t*11+i*5+j));dot(c,px,py,r,j%2?'rgba(236,255,247,.95)':'rgba(180,240,220,.8)')}
+ c.strokeStyle='rgba(226,255,244,.9)';c.lineWidth=2.2;c.beginPath();c.moveTo(h*2.7,G+8);c.bezierCurveTo(h*1.8,G-h*.08+w(1,.02),h*1.05,G-h*.34,h*.7,G-h*.8+w(2,.025));c.stroke();
+ for(let i=0;i<70;i++){const u=(t*(1.1+RR(i,34))+RR(i,31))%1;dot(c,-h*.35+RR(i,32)*h*.9+u*h*.75,G-h*(1.02+RR(i,33)*.14)+u*u*h*.5,.6+3.2*RR(i,35)*(1-u),`rgba(232,255,246,${1-u})`)}
+ for(let i=0;i<34;i++){const u=(t*1.8+RR(i,41))%1,px=-h*.62+RR(i,42)*h*.85;dot(c,px-u*30,G+6-Math.sin(Math.PI*u)*h*.16*RR(i,43),2+7*RR(i,44)*(1-u),`rgba(220,252,240,${.8*(1-u)})`)}
+ c.restore()}
+const TXP=560;   // le pied du harpon planté (maquette)
+function mer(c,t,X){if(t<0||t>9.4)return;c.save();
+ const lever=eio(S01(t,1.0,1.4))*(1-eio(S01(t,3.15,.25))),plante=S01(t,5.85,.15)*(1-eio(S01(t,7.9,.8))),dk=S01(t,.3,1.7)*(1-S01(t,8.6,1));
+ c.fillStyle=`rgba(1,6,14,${.34*dk})`;c.fillRect(X(-40),-60,W+80,H+160);
+ gl(c,540,150,150*lever,'190,250,255',.5*lever);gl(c,812,150,150*lever,'190,250,255',.5*lever);
+ eclairMer(c,t,3.15,X(900),5);eclairMer(c,t,5.85,X(120),8);
+ const sp=S01(t,1,2)*(1-S01(t,8,1.2));trombe(c,t,X(60),.8,sp);trombe(c,t,X(900),1,sp);
+ /* la mer se retire sous le Veilleur : le courant file vers le Phare, le plancher apparaît */
+ const flux=S01(t,1.0,.4)*(1-S01(t,3.2,.2));
+ const eau=(x0,a)=>{if(a<=0||x0>X(990))return;c.fillStyle=`rgba(70,164,150,${a})`;c.beginPath();c.moveTo(x0,H+40);for(let x=x0;x<=X(1020);x+=20)c.lineTo(x,G-6+Math.sin(x*.03+t*5)*5+(x===x0?20:0));c.lineTo(X(1020),H+40);c.fill();ln(c,[[x0,H],[x0+8,G+14],[x0+24,G-4]],`rgba(236,255,248,${a+.3})`,5);for(let i=0;i<22;i++)dot(c,x0+(RR(i,3)-.3)*46,G-6+RR(i,4)*60,2+5*RR(i,5),`rgba(230,255,246,${a+.25})`)};
+ if(t<3.3){const bord=lp(X(-60),640,eio(S01(t,1.0,1.9)));eau(bord,.5*S01(t,.2,.6));
+  if(flux>0)for(let i=0;i<46;i++){const v=(t*(.8+RR(i,1))+RR(i,2))%1,x=X(40)+v*600,y=G+4+RR(i,3)*92;ln(c,[[x,y],[x+18+34*RR(i,4),y]],`rgba(214,255,244,${flux*Math.sin(Math.PI*v)*.9})`,2)}}
+ /* puis elle revient d'un bloc et passe sur lui */
+ const e=t-3.2;if(e>0&&t<5.2){const h=200*(.35+.65*eo(cl(e/.55))),hx=IMP.x+29,front=e<.55?lp(640,hx,e/.55):hx-(t-3.75)*420,out=1-S01(t,4.55,.5);
+  lame(c,front+h*.5+130,h*.65,.7*out,t+.4);lame(c,front+h*.5,h,.9*out,t);eau(Math.max(X(-60),front),.45*out)}
+ /* le harpon planté : les récifs sortent un par un jusqu'à ses pieds */
+ if(plante>0)gl(c,TXP,G,110,'214,255,244',plante*(1-S01(t,6.2,.6)));
+ const choc=t-6;if(choc>0&&choc<.5)ring(c,TXP,G+4,choc*300,choc*60,`rgba(214,255,244,${1-choc*2})`,6);
+ for(let i=0;i<7;i++){const a=6.12+i*.17,k=eo(S01(t,a,.14))*(1-S01(t,7.9,.6)),x=lp(TXP-28,IMP.x,i/6),h=(70+i*16)*k;
+  const an=S01(t,a-.28,.28)*(1-S01(t,a,.1));if(an>0){gl(c,x,G+3,30,'214,255,244',an);for(let j=0;j<6;j++)dot(c,x+(RR(j,i)-.5)*34,G+4-((t*3+RR(j,i+4))%1)*14,2,`rgba(235,255,248,${an})`)}
+  if(k<=0)continue;const g=c.createLinearGradient(0,G-h,0,G+8);g.addColorStop(0,'#a8e8d4');g.addColorStop(.3,'#4a928e');g.addColorStop(1,'#0a2832');c.fillStyle=g;c.beginPath();c.moveTo(x-22,G+8);c.lineTo(x-13,G-h*.45);c.lineTo(x-4,G-h);c.lineTo(x+3,G-h*.6);c.lineTo(x+10,G-h*.74);c.lineTo(x+23,G+8);c.closePath();c.fill();ln(c,[[x-22,G+8],[x-13,G-h*.45],[x-4,G-h],[x+3,G-h*.6]],'#d6fff0',2.2);
+  sparks(c,x,G-h*.8,(t-a)/.45,9,46,'#e8fff6',i+1)}
+ pluie(c,t,dk,X);c.restore()}
+
 /* >>> ripostes (une par sort) et contres de rage : formules des maquettes, lancées par le jeu (k = 0..~1,5) */
 function dent(c,x,h,or){if(h<3)return;h*=1.18;const g=c.createLinearGradient(x-18,G-h,x+14,G);g.addColorStop(0,or?'#fff0b0':'#7fd6cc');g.addColorStop(.45,or?'#c99a3c':'#23707a');g.addColorStop(1,or?'#6d4c1c':'#0a2a34');
   c.beginPath();c.moveTo(x-22,G+8);c.lineTo(x-11,G-h*.45);c.lineTo(x-17,G-h*.56);c.lineTo(x-1,G-h);c.lineTo(x+7,G-h*.5);c.lineTo(x+15,G-h*.63);c.lineTo(x+24,G+8);c.closePath();c.fillStyle=g;c.fill();c.strokeStyle='#021016';c.lineWidth=4;c.stroke();c.strokeStyle=or?'#fff6cc':'#d6fff6';c.lineWidth=1.5;c.stroke();
@@ -486,8 +535,8 @@ const courbe=(a,m,b,n=14)=>Array.from({length:n+1},(_,i)=>bez(a,m,b,i/n));
 function vagueOr(c,k,x1,h=90){if(k<=0||k>=1.15)return;vague(c,0,0,0);const x=lp(IMP.x,x1,cl(k));c.save();c.translate(x,0);for(let i=0;i<3;i++){c.strokeStyle=OC((1-i*.28)*(1-S01(k,.9,.25)));c.lineWidth=7-i*2;c.beginPath();c.moveTo(-i*26-8,G+4);c.quadraticCurveTo(-i*26+34,G-h*(1-i*.16),-i*26-18,G-h*(.78-i*.14));c.stroke()}c.restore();gl(c,x,G-20,80,OR,.7)}
 const zig=(c,a,b,k,seed,w=1)=>{if(k<=0)return;const n=14,q=[],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;for(let i=0;i<=n;i++){const u=i/n*cl(k),j=i&&i<n?((Math.sin(seed*91.7+i*47.3)*43758)%1)*11:0;q.push([a[0]+dx*u-dy/l*j,a[1]+dy*u+dx/l*j])}ln(c,q,OC(.28),15*w);ln(c,q,OC(1),5*w);ln(c,q,'#fff',2*w);return q[n]};
 function eclatsRoc(c,x,y,u,n,vit,seed){if(u<=0||u>=1)return;let g_=seed*97+11;const r=()=>(g_=(g_*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const a=-.15-r()*1.7,v=vit*(.4+r()),px=x+Math.cos(a)*v*u,py=y+Math.sin(a)*v*u+vit*1.5*u*u;c.save();c.globalAlpha=1-u*u*u*u;c.translate(px,py);c.rotate(r()*6+u*9);const s=9+r()*15;c.beginPath();c.moveTo(-s,s*.5);c.lineTo(-s*.2,-s);c.lineTo(s,-s*.1);c.lineTo(s*.4,s*.8);c.closePath();c.fillStyle=i%2?'#2f8a92':'#175560';c.fill();c.strokeStyle='#021016';c.lineWidth=3.5;c.stroke();c.strokeStyle='#ffe9a8';c.lineWidth=1.6;c.stroke();c.restore()}}
-function recifBrise(c,k,vis){const x0=IMP.x+8,x1=TX-138,n=9;for(let i=0;i<=n;i++){const u=i/n,x=lp(x0,x1,u),h=46+(1-u)*34+(i%2)*14,th=.04+u*.68;
-    if(k<th){dent(c,x,h*vis);if(k>0){const f=cl(k/th);gl(c,x,G-h*.4,30,OR,f*.8);ln(c,[[x-2,G-h*vis*.8],[x+5,G-h*vis*.45],[x-4,G-h*vis*.2],[x+3,G]],OC(f),2.5)}}
+function recifBrise(c,k,vis,or){const x0=IMP.x+8,x1=TX-138,n=9;for(let i=0;i<=n;i++){const u=i/n,x=lp(x0,x1,u),h=46+(1-u)*34+(i%2)*14,th=.04+u*.68;
+    if(k<th){dent(c,x,h*vis,or);if(k>0){const f=cl(k/th);gl(c,x,G-h*.4,30,OR,f*.8);ln(c,[[x-2,G-h*vis*.8],[x+5,G-h*vis*.45],[x-4,G-h*vis*.2],[x+3,G]],OC(f),2.5)}}
     else{const v=(k-th)/.4;eclatsRoc(c,x,G-h*.4,v,7,90,i+1);gl(c,x,G-20,60*(1-cl(v))+1,OR,1-cl(v))}}
   const v=(k-.76)/.5;eclatsRoc(c,x1+20,G-20,v,26,190,77);if(v>0&&v<1)for(let i=0;i<7;i++)gl(c,x1-40+i*26,G-14-i%3*18-40*v,26+34*v,'150,190,190',.5*(1-v))}
 function charge(c,t,d,run){const k=S01(t,d,run-d),x=LAMP.x,y=LAMP.y,vo=S01(t,d,.3)*(1-S01(t,run+1.0,.5));if(vo<=0)return;
@@ -513,10 +562,12 @@ const RIPF={
  chunk(c,k,o){const q0=POSE0()[o.nom];if(q0&&k>0&&k<1){const q=bez(H0(),[MIDX(),40],[q0.x,q0.y],k);gl(c,...q,70,OR,.9);cerceau(c,q[0],q[1],q0.r+(1-k)*12,1,q0)}},
  kwave(c,k){vagueOr(c,k*1.2,TX-90,130)},
  tide(c,k){if(k>-.3&&k<1.4)recifBrise(c,k,eo(S01(k,-.3,.25)));vagueOr(c,k*1.2,TX-90,150)},
+ /* La mer se dresse : la mer d'or part du Veilleur vers la tour, des récifs d'or se dressent puis se brisent dans son sillage */
+ mer(c,k){vagueOr(c,k*1.2,TX-90,170);if(k>-.3&&k<1.4)recifBrise(c,k,eo(S01(k,-.3,.25)),true)},
  night(c,k){if(k<=0)return;if(k<.5)gl(c,...L0(),900*k,OR,.8*(1-k));arcP(c,L0(),[MIDX()+10,20],SOMMET(),(k-.2)*1.7,9)},
  morse(c,k){if(k>0&&k<.45)ln(c,[L0(),boucheL(1)],OC(1),11);[[.5,0],[.72,1]].forEach(([a,i])=>{if(k>a&&k<a+.14)ln(c,[L0(),boucheL(i)],OC(1),5)});sparks(c,...SOMMET(),(k-.85)/.4,18,90,'#fff3c4',2)},
  dazzle(c,k){if(k<=0||k>1.2)return;const e=cl(k*1.5);ln(c,[L0(),[lp(LAMP.x,SOMMET()[0],e),lp(LAMP.y,SOMMET()[1],e)]],OC(1-S01(k,.85,.35)),8+34*cl(k));gl(c,...SOMMET(),60+200*cl(k),OR,e*(1-S01(k,.85,.35)));gl(c,...L0(),90,OR,1-k)}};
-const RIPP={bolt:o=>boucheL(o.lamp),beam:o=>boucheL(o.lamp),spike:()=>[TX-60,G-70],whip:()=>[TX-40,G-190],chunk:()=>[TX-40,G-170],kwave:()=>[TX-60,G-60],tide:()=>[TX-60,G-60],night:SOMMET,morse:SOMMET,dazzle:SOMMET};
+const RIPP={bolt:o=>boucheL(o.lamp),beam:o=>boucheL(o.lamp),spike:()=>[TX-60,G-70],whip:()=>[TX-40,G-190],chunk:()=>[TX-40,G-170],kwave:()=>[TX-60,G-60],tide:()=>[TX-60,G-60],mer:()=>[TX-60,G-90],night:SOMMET,morse:SOMMET,dazzle:SOMMET};
 /* la grande foudre des contres de rage et de l'ultime : le ciel se charge, puis trois frappes d'or et de blanc tombent sur le point d'impact,
    éclair plein écran, fourches, onde sur le sol, gerbe (ult = l'assaut final, plus grand) */
 function foudreRage(c,tm,hitM,p,ult){const u=tm-hitM,k=ult?1.4:1;
@@ -530,13 +581,13 @@ function foudreRage(c,tm,hitM,p,ult){const u=tm-hitM,k=ult?1.4:1;
   const a2=1-S01(u,.1,1.0);if(a2>0){[-1,1].forEach(d=>{zig(c,[p[0]+d*60,p[1]+8],[p[0]+d*(240+260*u)*k,G+4],a2,Math.floor(u*20)+d,.9);zig(c,[p[0],p[1]],[TX-80+d*120,G-60],a2,5+d,.6)})}
   for(let i=0;i<4;i++){const v=S01(u,i*.07,.6);if(v>0&&v<1)ring(c,p[0],G+4,60+700*k*eo(v),8+60*k*eo(v),OC(1-v),(14-i*3)*(1-v)+1)}
   gl(c,p[0],p[1],340*k*(1-.5*S01(u,0,1.2)),OR,.9*(1-S01(u,.2,1)));sparks(c,p[0],p[1],u/.9,70,380*k,'#fff3c4',29)}
-const RAGES=new Set(['night','morse','dazzle']);   // Nuit (rage 1), Morse (rage 2) et assaut final seulement : la Marée montante tourne dans la rotation normale du jeu, son contre reste simple
+const RAGES=new Set(['mer','morse','dazzle']);   // La mer se dresse (rage 1), Morse (rage 2) et assaut final seulement : la Marée montante et la Nuit du Phare tournent dans la rotation normale du jeu, leur contre reste simple
 /* o = {sp, tt (s depuis le début du contre), hitAt (s, impact sur le boss), lamp, nom}. La maquette met 0,55 s entre la charge et l'impact
    (1,25 s pour une rage) : le jeu garde son propre impact (hitAt), le temps de la maquette est donc ramené sur le sien. */
 function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:0,tm=o.tt<o.hitAt?o.tt*hitM/o.hitAt:hitM+(o.tt-o.hitAt)*(rage?1.39:1),k=(tm-run)/(hitM-run)*.8,f=RIPF[o.sp];if(!f)return;
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
   const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-return{AV,TX,G,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{AV,TX,G,pts,decor,mer,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

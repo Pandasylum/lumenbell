@@ -136,7 +136,7 @@ function rageBanner(n){
   if(S.phase===2){if(n!==1)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));}   // rage 1 = the Cry: no word on screen
   else if(S.phase===1){banner(_('Turquoise heart','Cœur turquoise'),_('The Bottomless takes control: every attack calls a toll.','La Sans-Fond prend le contrôle : chaque attaque appelle un glas.'));MUSIC.fx('heart')}
   else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns fire rings in turn, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
-  else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
+  else if(n!==1)banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 /* shard rain (phase I), aligned on Ember Bridge's stone rain (36-p2-foundry-logic.js qRoar / qResolve / qHurt):
    spacing between two shards drawn at random in [lo, hi] s (Normal and Easy .32-.62, Hard .55-.9: the Hard window is
@@ -211,6 +211,10 @@ const SP={
   finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
+  /* rage 1 of the Phare, « La mer se dresse » (docs/decisions/2026-11-30-c2-grands-sorts.md): two held blows, the same in the 3 difficulties and x f like the other spells.
+     ta1 / ta2 = start of each hold after the start of the spell (the sea is back on the Watcher / the last reef reaches his feet), w = length of each hold (the game's hold, = the 0,6 s of holdNeed),
+     aid = start of the existing hold cue before each hold, after = pause after the second hold. The drawing (DA3().mer) follows the maquette's own times from the start of the spell. */
+  mer:{ta1:3.75,ta2:7.15,w:.6,aid:1.2,after:.9},
   storm:{n:5,gap:.34,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
   echo:{break1:.2,tl:.42,ti:.95},
   /* wail (I): the tear wave crosses the Watcher (from the right); `lag` s after it, an Illusion appears on the left (`ill`) and
@@ -950,16 +954,19 @@ function P3(stage,f,b,final,rage){
   // rage, the rising tide: the wave (hold), then reef spikes rise in its wake as it ebbs (taps) (kept in the rotation)
   const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1});T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1});t=e+P.spike2*f+P.after*f;sp='tide'};
   // rage 1, Night of the Lighthouse: lamps out, each lights `lit` s before it fires, bolts in a chain (taps)
-  const night=()=>{const Z=BF.night;for(let i=0;i<Q.night.n;i++)bolt(Q.night.lit,true);t+=.4*f};
+  // rage 1, La mer se dresse (held x 2): lanterns raised, the sea withdraws and comes back (1st hold); harpoon planted, the reefs rise one by one up to his feet (2nd hold)
+  const mer=()=>{const Z=SP.mer,b0=t;[Z.ta1,Z.ta2].forEach((a,n)=>{const ta=b0+a*f;T.push({k:'mer',n:n+1,b:b0,f,t0:ta-Z.aid*f,ts:ta,D:Z.w*f,ta,tb:ta+Z.w*f,real:true,hold:true})});
+    t=b0+Z.ta2*f+Z.w*f+Z.after*f;sp='mer'};
+  const night=()=>{const Z=BF.night;for(let i=0;i<Q.night.n;i++)bolt(Q.night.lit,true);t+=.4*f;sp='night'};   // the old rage 1: now in the rotation (simple counter)
   // rage 2 (Hard), Morse: long (short beam, hold) - short - short (bolt, tap), each signal announced by its own shape
   const morse=()=>{const M=BF.morse;for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long);else{bolt();t-=(BF.bolt.gap-M.gap)*f}}};
   // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
-  const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
-  const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
+  const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave(),night];
+  const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave(),night];
   // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse (counter3)
   const dazzle=()=>{const Z=BF.dazzle;for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);sp='dazzle'};
   if(final)dazzle();
-  else if(rage){(rage>1?morse:night)()}
+  else if(rage){(rage>1?morse:mer)()}
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
