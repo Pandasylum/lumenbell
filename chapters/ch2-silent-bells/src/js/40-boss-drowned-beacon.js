@@ -27,7 +27,10 @@ const BEACON_FX={
   chunk:{dust:.7,fly:.6,gap:1.05},   // salvo per difficulty: PHARE_DIFF
   spike:{tell:.8,after:1.0,corals:9},   // seq (the spikes after the first) per difficulty: PHARE_DIFF
   night:{gap:1.0},   // n bolts and `lit` per difficulty: PHARE_DIFF
-  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15},
+  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15,
+    /* grand final of the Morse (docs/decisions/2026-12-01-c2-nuit-phare-final.md), same in the 3 difficulties: all goes out `dark` s, the Phare rises out of the water over `rise` s, his lamp opens `open` s,
+       then ONE giant beam sweeps right to left in D s (a hold: the window is the Watcher's width, 0,6 s); he sinks back from `fall` s (over .8 s); `after` = pause after the sweep */
+    fin:{dark:1,rise:1.6,open:.6,D:3.4,fall:6.6,after:.5}},
   cross:{},   // dark between the two sweeps per difficulty: PHARE_DIFF
   anchor:{rel:.4,lift:.8},
   bell:{tl:.75,ta:1.3,step:.28,tail:.1,after:.6},   // blows and span (= (blows-1) x step + tail) per difficulty: PHARE_DIFF
@@ -71,7 +74,7 @@ const PD=()=>PHARE_DIFF[vdk()];
 const bellSpan=Z=>(Z.blows-1)*BEACON_FX.bell.step+BEACON_FX.bell.tail;
 /* longest hold a spell of the level asks for (s the guard must cover: tb - ta of its hold threats): beams (176 px of reef round the Watcher over the sweep), bell, shard, knell, tower waves */
 function holdNeed(dk){const B=BEACON_FX,Z=PHARE_DIFF[dk],w=D=>D*176/1000;
-  return Math.max(w(B.beam.D),w(B.dazzle.D),w(B.morse.long.D),w(SP.kwave.D),1.25*160/1080,1.25*160/1000,1.5*160/1000,bellSpan(Z),B.shard.blast,SP.storm.trapTb-SP.storm.trapTa,.6)}
+  return Math.max(w(B.beam.D),w(B.dazzle.D),w(B.morse.long.D),w(B.morse.fin.D),w(SP.kwave.D),1.25*160/1080,1.25*160/1000,1.5*160/1000,bellSpan(Z),B.shard.blast,SP.storm.trapTb-SP.storm.trapTa,.6)}
 const fatMax=dk=>holdNeed(dk)+PHARE_DIFF[dk].margin;
 const GUARD_FX={arc:{dur:.2,r:78,span:.55,w:7,sparks:10},dome:LB.DOME_FX};
 /* the shadow of the dome: drawn (dashed outline, `fill` of opacity) while the first beam waits for the hold (BEACON_LEARN, Easy and Normal); nothing after it */

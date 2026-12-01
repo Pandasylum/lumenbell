@@ -959,7 +959,10 @@ function P3(stage,f,b,final,rage){
     t=b0+Z.ta2*f+Z.w*f+Z.after*f;sp='mer'};
   const night=()=>{const Z=BF.night;for(let i=0;i<Q.night.n;i++)bolt(Q.night.lit,true);t+=.4*f;sp='night'};   // the old rage 1: now in the rotation (simple counter)
   // rage 2 (Hard), Morse: long (short beam, hold) - short - short (bolt, tap), each signal announced by its own shape
-  const morse=()=>{const M=BF.morse;for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long);else{bolt();t-=(BF.bolt.gap-M.gap)*f}}};
+  const morse=()=>{const M=BF.morse;for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long);else{bolt();t-=(BF.bolt.gap-M.gap)*f}}
+    // grand final after the last signal: lights out, the Phare rises, ONE giant beam from right to left (hold)
+    const Z=M.fin,ts=t+(Z.dark+Z.rise+Z.open)*f,D=Z.D*f,ta=ts+D*(940-HX-R)/1000,tb=ts+D*(940-HX+R)/1000;
+    T.push({k:'fin',b:t,f,t0:ta-1.2*f,ts,D,dir:-1,ta,tb,real:true,hold:true});t=ts+D+Z.after*f;sp='morse'};
   // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
   const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave(),night];
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave(),night];

@@ -556,6 +556,20 @@ function apotheose(c,t,hit,p){const u=t-hit;if(u<0||u>1.5)return;const[x,y]=p,a=
   sparks(c,x,y,u/.9,60,340,'#fff3c4',17);
   for(let i=0;i<40;i++){const px=x+((i*97)%360-180)+Math.sin(u*5+i)*12,py=G-((i*53)%150)-u*(60+(i%5)*34),al=(1-S01(u,.8,.7))*S01(u,.1,.2);dot(c,px,py,1.5+(i%3),OC(al))}
   if(u<.3){c.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)})`;c.fillRect(...PLEIN)}}
+/* grand final du Morse : l'eau se soulève au pied, la lampe s'ouvre, un faisceau géant balaie la mer de droite à gauche et la fend sur son passage.
+   m = secondes depuis le début du final ; Z = BEACON_FX.morse.fin ; lum = 1 quand la lumière revient (impact du contre) ; rise = 0..1 le Phare dressé ; X = écran -> repère du dessin */
+function fin(c,m,X,lum,rise,Z){if(m<0||m>7.6)return;c.save();const ts=Z.dark+Z.rise+Z.open,S0=SOMMET(),u=cl((m-ts)/Z.D),al=1-lum;
+  if(rise>0&&rise<1||m<Z.fall+.8&&rise>0){for(let i=0;i<30;i++){const q=(m*1.6+RR(i,1))%1;dot(c,TX-170+RR(i,2)*340,G+6-q*70*rise,1.5+3.5*RR(i,3)*(1-q),`rgba(222,252,242,${.8*rise*(1-q)*al})`)}
+    for(let i=0;i<3;i++){const q=(m*.9+i/3)%1;ring(c,TX,G+6,60+190*q,8+22*q,`rgba(190,250,236,${.7*rise*(1-q)*al})`,3)}}
+  const o=S01(m,ts-Z.open,Z.open);if(o>0&&al>0){gl(c,...S0,40+190*o,'210,252,255',.95*o*al);dot(c,...S0,4+10*o,`rgba(255,255,255,${al})`)}
+  if(m>=ts&&u<1&&al>0){const bx=lp(X(1000),X(-60),u);c.save();c.globalAlpha=al;c.globalCompositeOperation='screen';
+    c.fillStyle='rgba(150,244,255,.3)';c.beginPath();c.moveTo(S0[0]-16,S0[1]);c.lineTo(bx-190,G+4);c.lineTo(bx+190,G+4);c.lineTo(S0[0]+16,S0[1]);c.fill();
+    c.fillStyle='rgba(236,255,255,.8)';c.beginPath();c.moveTo(S0[0]-5,S0[1]);c.lineTo(bx-52,G+4);c.lineTo(bx+52,G+4);c.lineTo(S0[0]+5,S0[1]);c.fill();gl(c,bx,G,130,'220,252,255',.9);c.restore();
+    /* l'eau se fend : le fond apparaît, deux parois se dressent de chaque côté, embruns */
+    c.save();c.globalAlpha=.8*al;c.fillStyle='rgba(2,14,20,.8)';c.beginPath();c.ellipse(bx,G+26,86,24,0,0,TAU);c.fill();c.restore();
+    vague(c,bx+95,78,.95*al,1);vague(c,bx-95,78,.95*al,-1);
+    for(let i=0;i<26;i++){const q=(m*2.2+RR(i,5))%1,s=i%2?1:-1;dot(c,bx+s*(40+RR(i,6)*90),G-q*(60+80*RR(i,7)),1.5+3*(1-q),`rgba(232,255,246,${(1-q)*al})`)}}
+  c.restore()}
 const RIPF={
  bolt(c,k,o){suivre(c,[H0(),[MIDX(),G-6],boucheL(o.lamp)],k*1.2,5)},
  beam(c,k,o){const b=boucheL(o.lamp);if(k>0&&k<1.2){const e=cl(k*1.7);ln(c,[L0(),[lp(LAMP.x,b[0],e),lp(LAMP.y,b[1],e)]],OC(1-S01(k,.8,.4)),16*(1-k*.5)+2)}sparks(c,...b,(k-.6)/.6,26,110,'#fff3c4',4)},
@@ -590,6 +604,6 @@ function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
   const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-return{AV,TX,G,pts,decor,mer,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{AV,TX,G,pts,decor,mer,fin,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

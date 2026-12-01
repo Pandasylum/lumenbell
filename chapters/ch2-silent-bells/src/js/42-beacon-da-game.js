@@ -9,6 +9,9 @@ const P3DA=(()=>{
   const nomPierre=ri=>NOMS[Math.max(0,RINGS.indexOf(ri))];
   const lampeFaisceau=th=>th.dir<0?0:1;               // la lampe dont le faisceau part (balayage vers la gauche : lampe de gauche, comme la maquette)
   const lampeEclair=th=>th.side!=null?th.side:th.seed<.5?0:1;
+  /* grand final du Morse (menace `fin`) : temps depuis son début, Phare dressé, lumière revenue (à l'impact du contre ; sans contre, juste après la tenue) */
+  const FIN=()=>{for(const th of S.threats)if(th.k==='fin'&&gt>th.b-.3&&gt<th.b+7.5*th.f){const D=DA3(),Z=BEACON_FX.morse.fin,m=(gt-th.b)/th.f,c=contre(),hit=c&&c.t0>=th.b-.01?c.t0+c.hitAt:th.tb+.4;
+    return{th,m,Z,lum:gt>=hit?1:0,rise:D.eio(D.S01(m,Z.dark,Z.rise))*(1-D.eio(D.S01(m,Z.fall,.8)))}}return null};
   const ok=()=>S.phase===3&&S.form!==2&&!S.cine&&S.mode!=='card';
   const pts=D=>D.pts({x:HX+30-dx(),y:HY-40-dy()},{x:(S.orbX!=null?S.orbX:HX+60)-dx(),y:(S.orbY!=null?S.orbY:GY-100)-dy()});
   /* le contre en cours (ou son reste) : il garde sa propre horloge pour finir son dessin après la fin de S.cnt */
@@ -45,16 +48,21 @@ const P3DA=(()=>{
       if(c&&c.sp==='chunk'&&gt-c.t0<.5)delete p[nomPierre(c.ri)]};
     if(fouets.length){const f=fouets[0];s.sansTour=1;s.tw=[RT(f.t0),RT(f.ti+.7)]}
     if(nZ>0)s.nuit=()=>D.S01(gt,nA-.2,.4)*(1-D.S01(gt,nZ+.1,.5));
+    const F=FIN();if(F){const o=s.nuit;s.nuit=()=>Math.max(o?o():0,F.lum?0:D.S01(gt,F.th.b,.25))}   // tout s'éteint, la lumière revient d'un bloc
     if(s.cast.length)s.gueule=t=>.25*Math.max(0,...s.cast.map(B=>D.S01(t,B.ts-1,.5)*(1-D.S01(t,B.ts+B.D,.3))));
-    s.eteinte=(t,i)=>{if(S.lampOut&&gt<S.lampOut.until&&S.lampOut.i===i)return true;
+    s.eteinte=(t,i)=>{if(F&&!F.lum&&gt>=F.th.b)return true;if(S.lampOut&&gt<S.lampOut.until&&S.lampOut.i===i)return true;
       for(const th of S.threats)if(th.k==='beam'&&th.dark&&gt>=th.t0&&gt<th.t0+th.dark&&lampeFaisceau(th)===i)return true;
       return false};
     if(c)s.riposte=RT(c.t0+c.hitAt);
     return s}
-  function tour(){const D=DA3();ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';ctx.translate(dx(),dy());pts(D);D.tour(ctx,rt,etat(D));ctx.restore()}
+  function tour(){const D=DA3();ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';ctx.translate(dx(),dy());pts(D);const F=FIN();if(F&&F.rise>0){ctx.translate(MX0,MG);ctx.scale(1+.06*F.rise,1+.2*F.rise);ctx.translate(-MX0,-MG)}   // le Phare se dresse hors de l'eau
+    D.tour(ctx,rt,etat(D));ctx.restore()}
   /* les sorts, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
     for(const th of S.threats){
+      if(th.k==='fin'){const F=FIN();if(F&&F.th===th){D.fin(ctx,F.m,X,F.lum,F.rise,F.Z);const ts=F.Z.dark+F.Z.rise+F.Z.open,ta=(th.ta-th.b)/th.f;
+        for(const[a,v]of[[ts,12],[ta,16]]){const k='sh'+a;if(!th[k]&&F.m>=a){th[k]=1;S.shake=Math.max(S.shake,v)}}}   // secousses : la lampe s'ouvre, le faisceau passe sur le Veilleur (visuel seulement)
+        continue}
       if(th.k==='mer'){if(th.n===2){const m=(gt-th.b)/th.f;D.mer(ctx,m,X);
         for(const[a,f]of[[3.2,5],[3.75,12],[6.0,18],[7.15,14]]){const k='sh'+a;if(!th[k]&&m>=a){th[k]=1;S.shake=Math.max(S.shake,f)}}}   // secousses de la maquette (visuel seulement)
         continue}
