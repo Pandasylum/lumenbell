@@ -27,6 +27,7 @@ js/53-cine-voix.js
 js/54-cine-ancien.js
 js/56-form2-render.js
 js/60-music.js
+js/61-menu-scene.js
 js/63-cine-da.js
 js/64-prologue.js
 js/68-form2-logic.js

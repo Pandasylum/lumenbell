@@ -567,3 +567,7 @@
 - Le Phare plonge dans le noir pour sa Nuit, ses lampes jaillissent de l'eau, puis un mur d'eau à tenir ; en Morse, il tourne sur lui-même et lève des colonnes d'eau ; à la fin, il se dresse et verse un faisceau géant.
 - Entre les deux formes, le Phare s'effondre pièce par pièce ; la Sans-Fond s'extirpe de la cage tombée au milieu, ramasse chaque pièce là où elle gît et se bâtit. L'entrée et la fin de la phase III suivent les maquettes : elle sort de la carcasse de l'Ancien, et meurt sur sa cloche fêlée.
 - La Sans-Fond avale trois cloches puis les recrache, fait tourner une ronde de cloches qui devient une roue de lumière, et finit à cheval sur sa grande cloche, brisée par l'onde du Veilleur. Les orbes de la Voix ont des épines et un œil fendu ; chaque riposte prend son temps : le Veilleur lève son bâton, la lumière frappe, l'écran marque le coup.
+
+## 2026-12-01 · ch2/menu
+- Le menu du Chapitre II montre le décor du combat sous la lune, le Veilleur au sol et, à droite du titre, l'ombre du Phare de pierre : on ne le voit jamais en entier, on le devine.
+- Dans son beffroi vide, la lumière volée s'éveille et s'éteint au rythme des yeux du Colosse du Chapitre I ; la brume bleutée dérive ; en mouvement réduit, une seule image fixe.
