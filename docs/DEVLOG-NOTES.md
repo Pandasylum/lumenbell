@@ -578,3 +578,4 @@
 - Chapitre II, fin : plus aucune erreur au lever du jour de la cinématique de fin ; le rendu et le rythme restent identiques.
 
 - Ce que le joueur verra : rien ne change en jeu (CI seulement : tests de maquettes lançables à la main).
+- Ce que le joueur verra : rien ne change à l'écran (audit des doublons du hub : aucun doublon trouvé, aucun code touché).
