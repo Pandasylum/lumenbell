@@ -583,3 +583,5 @@
 - CI : annonces tourne en 4 jobs parallèles (fr/en × normal/difficile), chacun ~10 min max. Le joueur ne voit rien (CI seulement).
 - Ce que le joueur verra (Chapitre II) : après un contre réussi, le boss a le temps d'être étourdi avant la série suivante, comme au Chapitre I ; fini l'enchaînement immédiat après une riposte de rage. Le contre de rage garde sa durée (2,2 s) ; seule la pause qui suit change.
 - Ce que le joueur verra (hub, APK) : plus de bouton « Commencer » qui traîne avant le hub ; l'écran de démarrage n'affiche son bouton que lorsque le hub est prêt, sur un fond sombre sans flash.
+- Ce que le joueur verra (Chapitre II) : sur la carte d'intro de phase (ex. « Phase III · Le Clocher »), le bouton « Commencer »/« Continuer » est centré au lieu d'être collé à gauche (aussi au Chapitre I), y compris sur mobile en portrait.
+- Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
