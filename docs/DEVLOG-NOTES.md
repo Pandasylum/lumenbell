@@ -585,3 +585,4 @@
 - Ce que le joueur verra (hub, APK) : plus de bouton « Commencer » qui traîne avant le hub ; l'écran de démarrage n'affiche son bouton que lorsque le hub est prêt, sur un fond sombre sans flash.
 - Ce que le joueur verra (Chapitre II) : sur la carte d'intro de phase (ex. « Phase III · Le Clocher »), le bouton « Commencer »/« Continuer » est centré au lieu d'être collé à gauche (aussi au Chapitre I), y compris sur mobile en portrait.
 - Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
+- Ce que le joueur verra : rien pour l'instant (audit du moteur en lecture seule, aucun changement de code ni de jeu).
