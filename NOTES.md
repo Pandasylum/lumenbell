@@ -65,3 +65,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 
 ## Builds versionnés du Chapitre II
 - Toute modif de `chapters/ch2-silent-bells/src/` demande une régénération commitée : `python3 build/build_site.py` (`site/ch2/index.html`). La CI la vérifie par `git diff --exit-code site/`.
+
+- 2026-12-03 : CLAUDE.md allégé pour sessions doc (lecture ciblée, grep CHANGEMENTS/LORE, ajout en fin de fichier, tests seulement règle 10).
