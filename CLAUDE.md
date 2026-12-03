@@ -1,10 +1,10 @@
 # LumenBell – consignes pour Claude Code
 
-Jeu canvas HTML5, série de combats de boss. Lis d'abord `BIBLE.md`, `NOTES.md` et `DECISIONS.md`, puis le `NOTES.md` du dossier où tu travailles.
+Jeu canvas HTML5, série de combats de boss. Ne lis aucun document d'office. Lis les fichiers nommés par le prompt ; pour le reste, grep ciblé.
 
 ## Règles non négociables
-1. Le lore officiel est dans `docs/LORE.md` : référence unique, ne le modifie jamais sans demande explicite. Lis aussi `docs/GLOSSAIRE.md` et `CHANGEMENTS.md`.
-2. Si `CHANGEMENTS.md` contient des entrées au statut « À faire » pour ton périmètre, applique-les, puis passe leur statut à « Fait (PR fusionnée) » (statuts de `CHANGEMENTS.md` : À faire, En cours, Fait, Annulé). N'invente aucune modification de texte.
+1. Le lore officiel est dans `docs/LORE.md` : référence unique, ne le modifie jamais sans demande explicite. `docs/LORE.md` et `docs/GLOSSAIRE.md` ne se lisent que si un texte à l'écran change.
+2. `CHANGEMENTS.md` se consulte par grep « À faire », seulement si le prompt touche un texte ou le demande. Si des entrées au statut « À faire » existent pour ton périmètre, applique-les, puis passe leur statut à « Fait (PR fusionnée) » (statuts de `CHANGEMENTS.md` : À faire, En cours, Fait, Annulé). N'invente aucune modification de texte.
 3. Fin de session : ajoute 1 à 3 lignes « ce que le joueur verra » à `docs/DEVLOG-NOTES.md`.
 4. Rapport final en 15 lignes maximum : fait / pas fait / décisions à valider. Pas de recopie de code ni de diff.
 5. **Le dépôt est la seule référence.** Pars toujours de la dernière version de la branche, jamais d'une copie ancienne.
@@ -24,7 +24,7 @@ Jeu canvas HTML5, série de combats de boss. Lis d'abord `BIBLE.md`, `NOTES.md` 
 19. **Tests lourds et CI** (`tests.yml`, décision du 6 novembre 2026) : sur PR non brouillon (ouverte, rouverte, mise à jour, passage en prêt), `smoke` tourne toujours et le job `changes` calcule les périmètres touchés d'après les fichiers modifiés : `shared/`, `build/`, `tests/` ou `tests.yml` → `shared ch2 hub` ; `chapters/ch2-silent-bells/` → `ch2` ; `site/` → `hub` ; Chapitre I seul → `smoke` seul. Ces périmètres tournent donc automatiquement (dépôt public, minutes gratuites). Une PR qui ne change que des `.md` listés dans `paths-ignore` ne lance rien ; une PR en brouillon non plus ; pas de `push` déclencheur sur `main`. Restent manuels : le lancement de la CI « Tests » (`workflow_dispatch`, entrée `scopes`, défaut `shared ch2 hub`), l'option `bot` (`ch2-bot`), `visual-shots` et `trial-*` (absents de `tests.yml`, jamais par défaut), et Android (tag `v*` ou lancement manuel uniquement). Chaque job a un `timeout-minutes`.
 
 ## Fin de session
-Tests passés, `NOTES.md` et `DECISIONS.md` à jour, fichiers déposés sur la branche, résumé des changements.
+Tests passés, `NOTES.md` et `DECISIONS.md` à jour (ajout en fin de fichier, sans les lire en entier), fichiers déposés sur la branche, résumé des changements. Tests selon la règle 10 seulement.
 
 ## Difficulté et chapitres
 Le Chapitre I est la référence. La difficulté ne multiplie **jamais** le rythme interne des attaques (écarts entre coups, préparatifs, enchaînements) : ces durées sont celles du Normal, en secondes réelles, pour Facile, Normal et Difficile. Elle passe uniquement par : fenêtres et PV du Veilleur (tables partagées), PV et seuils du boss, nombre de rages, pause entre attaques, plancher d'écart entre impacts, nombre d'éléments par sort (volées, pluies, écho de rage), écho permanent en Difficile. Tout nouveau chapitre calque le Chapitre I (PV, seuils, rage relancée tant que le boss n'est pas touché, fenêtres, rythme interne, planchers). Aucune accélération par difficulté ni par rage. Un accélérateur de rage par boss existe (défaut 1) ; toute valeur différente doit figurer dans docs/decisions. Chapitre II : `RHY` (`64-prologue.js`) ; `smoke.js ch2` échoue si `d.sp` y réapparaît.
