@@ -32,7 +32,7 @@ LB.cine=(()=>{
     box=document.createElement('div');box.className='cine';box.id='cine';box.hidden=true;
     box.innerHTML='<div class="cbox"><canvas id="cineC" aria-hidden="true"></canvas></div><p class="ccap" id="cineCap" aria-live="polite"></p><button type="button" class="btn ghost" id="cineSkip">Skip ›</button>';
     document.body.appendChild(box);if(LB.hdr)LB.hdr.watch(box);
-    cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');
+    cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');if(LB.quality)LB.quality.attach(cx);   /* mêmes lueurs réduites sur tactile que le jeu */
     K=LB.dpr;cvs.width=960*K;cvs.height=540*K;
     sk.addEventListener('click',()=>{if(cur)cur.skip()});
     window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
@@ -65,7 +65,7 @@ LB.cine=(()=>{
       render();st.raf=requestAnimationFrame(frame);
     }
     function finish(){
-      if(!st)return;const d=st.done;cancelAnimationFrame(st.raf);st=null;cur=null;box.hidden=true;
+      if(!st)return;const d=st.done;cancelAnimationFrame(st.raf);st=null;cur=null;box.hidden=true;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}

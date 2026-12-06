@@ -67,3 +67,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - Toute modif de `chapters/ch2-silent-bells/src/` demande une régénération commitée : `python3 build/build_site.py` (`site/ch2/index.html`). La CI la vérifie par `git diff --exit-code site/`.
 
 - 2026-12-03 : CLAUDE.md allégé pour sessions doc (lecture ciblée, grep CHANGEMENTS/LORE, ajout en fin de fichier, tests seulement règle 10).
+
+- 2026-12-06 : `LB.da.glow`/`vign` en sprites (`LB.DA_T`) ; `LB.cine` attache `LB.quality` au canvas et libère `LB.da` en fin de cinématique. Non repris : `lg` (C1 intro/outro), `glow`/dégradés propres du C2 (`41-beacon-da.js`, `63-cine-da.js`, `53`, `54`, `52`), arrêts différents.
