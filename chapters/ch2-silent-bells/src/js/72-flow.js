@@ -3,7 +3,7 @@ let lastCard=null;
 function setTheme(id){if(LB.audio.music)MUSIC.play(id);else MUSIC.stop()}
 /* tier of the music of phase III, read from the state at every music tick, as in Ember Bridge (64-audio-music.js: lvl from R.healed / R.u5 / R.u55):
    form II = 1; 2 once rage 1 is over (the counter hit the boss: rageN >= 1 and rageHp0 cleared, as R.u5 in Ember Bridge); 0 elsewhere */
-MUSIC.tierSrc(()=>S.mode==='play'&&S.phase===3&&S.form===2?((S.rageN||0)>=1&&S.rageHp0==null?2:1):0);
+MUSIC.tierSrc(()=>S.mode==='play'&&S.phase===3&&S.form===2?(S.rageHp0==null?Math.min(3,1+(S.rageN||0)):Math.min(3,S.rageN||0)||1):0);   // 3 = after rage 2 (4th music file, as the last tier of Ember Bridge)
 /* cards of the series (LB.card, declarative): kept in lastCard so that « Resume » from the menu shows it again */
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide()}
@@ -24,16 +24,16 @@ function cineScene(fn,vig){return(p,t,lt,st,cx)=>{const g=ctx;ctx=cx;try{ctx.sav
 /* the prologue: played once (flag lb-ch2-intro, written at the end or on Skip), then only by PRO.replay */
 const PRO=LB.cine.create({key:'intro',scenes:()=>CINE_D.intro.map((d,i)=>({d,txt:()=>i<4?PCAP_TXT()[i]:'',draw:cineScene(drawPrologue)})),
   onTick:t=>{if(!$('menu').hidden)gt=S.proT0+t}});   // menu open (replay): the game loop is stopped, game time follows the module's
-function playPrologue(cb){DA2.enter('intro');MUSIC.stop();S.mode='prologue';S.proT0=gt;S.cineDone={};S.parts=[];S.proCb=cb;hideCard();if(LB.audio.music)MUSIC.bed(2);$('skip').hidden=true;$('hdEye').textContent='Prologue';PRO.play(endPrologue)}
+function playPrologue(cb){DA2.enter('intro');MUSIC.stop();S.mode='prologue';S.proT0=gt;S.cineDone={};S.parts=[];S.proCb=cb;hideCard();if(LB.audio.music)MUSIC.score('musique-intro',()=>MUSIC.bed(2));$('skip').hidden=true;$('hdEye').textContent='Prologue';PRO.play(endPrologue)}
 function endPrologue(){if(S.mode!=='prologue')return;const cb=S.proCb;S.proCb=null;MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}
 /* replay from the menu (button ▶ Intro, as in Chapter I): the prologue plays over the menu even if seen; the game state
    (mode, game time, particles, a paused fight) is left as it was and restored at the end */
 /* replay of the epilogue from the menu (button ▶ Outro, after the true ending, as in Chapter I): over the menu, game state kept */
 function replayEpilogue(cb){if(EPI.playing())return;const keep={gt,t0:S.epT0,parts:S.parts,done:S.cineDone,shake:S.shake};
-  S.epT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();MUSIC.bedStop();setTheme(4);
+  S.epT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();MUSIC.bedStop();if(LB.audio.music)MUSIC.score('musique-outro',()=>setTheme(4));
   EPI.replay(()=>{gt=keep.gt;S.epT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;S.shake=keep.shake;if(!$('menu').hidden)setTheme(4);cb&&cb()})}
 function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,parts:S.parts,done:S.cineDone};
-  S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.bed(2);
+  S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.score('musique-intro',()=>MUSIC.bed(2));
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
 const learnFresh=()=>({ok:false,misses:0,th:null,t:0,first:false});
 function resetPhaseState(){Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,p4glas:null,wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}

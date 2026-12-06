@@ -234,7 +234,7 @@ LB.audio=(()=>{
   const nbs=new Map(); 
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
-  const grp=new Map();let com=[],cur=[],ahead=[];
+  const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
   const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
   const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
   const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
@@ -367,6 +367,12 @@ LB.audio=(()=>{
     ungroup(){grp.clear();com=[];pcom.clear();cur=[];ahead=[];sync()},
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
+    limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+    tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
+      while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
+      return ok||tr.t>=now+ahead},
+    sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
@@ -1688,14 +1694,11 @@ const RIP_SND={
     [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]
   ]
 };
-const sfxLast={},sfxRecent=[];
+const sfxFire=LB.audio.limiter();   
 function snd(n,m,o){
-  const c=SFX[n]||{v:.5,g:.1},t=LB.audio.now(),v=c.v*SFX_MASTER*(m==null?1:m);
+  const c=SFX[n]||{v:.5,g:.1},v=c.v*SFX_MASTER*(m==null?1:m);
   if(o&&o.layer)return LB.audio.play(n,Object.assign({vol:v},o)); 
-  if(t-(sfxLast[n]==null?-9:sfxLast[n])<c.g)return null;
-  while(sfxRecent.length&&t-sfxRecent[0]>.1)sfxRecent.shift();
-  if(sfxRecent.length>=4)return null;
-  sfxLast[n]=t;sfxRecent.push(t);
+  if(!sfxFire(n,c.g))return null;
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
 function cry(n,m){
@@ -6257,12 +6260,8 @@ function sceneAhead(sc){
   a.push(CINE.seen()?'phase1':'intro');
   return a;
 }
-let sceneKey='';
 function sceneTick(){
-  try{
-    const sc=sceneNow(),nx=sceneAhead(sc),k=sc+'>'+[].concat(nx).join();
-    if(k!==sceneKey){sceneKey=k;LB.audio.scene(sc,nx)}
-  }catch(e){}
+  try{const sc=sceneNow();LB.audio.sceneIf(sc,sceneAhead(sc))}catch(e){}   
 }
 function whenSound(grp,nom,cb,max){
   const t0=performance.now(),st=()=>LB.audio.packs()[grp];
@@ -6316,11 +6315,8 @@ function musTick(){
     const now=AC.currentTime;
     if(k==='finale')return;
     if(k==='space'){while(MUS.t<now+MT.ahead){spaceStep(AC,MUS.bus.space,MUS.t,MUS.s);MUS.t+=4;MUS.s++}return}
-    while(MUS.tr&&MUS.t<now+MT.ahead){
-      const h=LB.audio.play(f.n,{bus:MUS.tr.g,when:MUS.t});
-      if(!h){if(!MUS.n)MUS.t=now+MT.delay;break}
-      MUS.tr.hs.push(h);if(MUS.tr.hs.length>3)MUS.tr.hs.shift();MUS.n++;MUS.t+=f.P;
-    }
+    if(MUS.tr){const q={g:MUS.tr.g,hs:MUS.tr.hs,t:MUS.t,n:MUS.n};   
+      LB.audio.tours(q,f.n,f.P,MT.ahead);MUS.t=q.t;MUS.n=q.n;if(!MUS.n&&MUS.t<now+MT.ahead)MUS.t=now+MT.delay}
     if(k==='game'){ 
       const bd=MUS.bus.rise;
       if(R&&R.healed&&MUS.hR!==R){MUS.hR=R; 

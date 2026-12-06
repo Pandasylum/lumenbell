@@ -209,7 +209,7 @@ LB.audio=(()=>{
   const nbs=new Map(); 
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
-  const grp=new Map();let com=[],cur=[],ahead=[];
+  const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
   const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
   const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
   const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
@@ -342,6 +342,12 @@ LB.audio=(()=>{
     ungroup(){grp.clear();com=[];pcom.clear();cur=[];ahead=[];sync()},
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
+    limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+    tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
+      while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
+      return ok||tr.t>=now+ahead},
+    sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},

@@ -35,11 +35,13 @@ async function page(b,file,init,q){const ctx=await b.newContext({viewport:{width
 // fichiers de groupes demandes par la page (balises script sounds/<groupe>.js), dans l'ordre
 const packsAsked=p=>p.evaluate(()=>window.__scripts.slice().sort());
 // sons du Chapitre I par groupe, lus dans les dossiers : racine = commun
-const SD=path.join(ROOT,'chapters/ch1-ember-bridge/sounds');
-const GR={};for(const e of fs.readdirSync(SD,{withFileTypes:true})){
- if(e.isDirectory())GR[e.name]=fs.readdirSync(path.join(SD,e.name)).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();
- else if(e.name.endsWith('.mp3'))(GR.commun=GR.commun||[]).push(e.name.slice(0,-4))}
-GR.commun.sort();
+function groupsOf(SD){const G={};for(const e of fs.readdirSync(SD,{withFileTypes:true})){
+ if(e.isDirectory())G[e.name]=fs.readdirSync(path.join(SD,e.name)).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();
+ else if(e.name.endsWith('.mp3'))(G.commun=G.commun||[]).push(e.name.slice(0,-4))}
+ if(G.commun)G.commun.sort();return G}
+const GR=groupsOf(path.join(ROOT,'chapters/ch1-ember-bridge/sounds'));
+// sons du Chapitre II (Earshot), meme rangement
+const GR2=groupsOf(path.join(ROOT,'chapters/ch2-silent-bells/sounds'));
 const names=(...gs)=>[].concat(...gs.map(g=>GR[g])).sort().join();
 const state=p=>p.evaluate(()=>({n:window.__acs.length,st:window.__acs.map(a=>a.state),src:window.__acs.map(a=>a.__src||0),go:window.__acs.map(a=>a.__st||0),mus:window.__acs.map(a=>a.__mus||0)}));
 const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new Event('visibilitychange'))},off);
@@ -54,7 +56,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  ok((sh.match(/new C\(/g)||[]).length===2,'shared : le contexte n\'est construit que dans ensure() (essai playback, repli)');
  for(const [ch,c] of Object.entries(CH)){
   const html=fs.readFileSync(c.dist,'utf8'),sdir=path.join(path.dirname(c.dist),'sounds');
-  // Chapitre I : ses sons (chapters/ch1-ember-bridge/sounds/) sortent de la page : un .js par groupe a cote ; Chapitre II : aucun fichier son
+  // Chapitre I : ses sons (chapters/ch1-ember-bridge/sounds/) sortent de la page : un .js par groupe a cote ; Chapitre II : idem (chapters/ch2-silent-bells/sounds/)
   ok(!html.includes('window.LB_SND={')&&!/"[a-z0-9_-]+":"[A-Za-z0-9+\/=]{1000,}"/.test(html),ch+' dist : aucun son dans index.html');
   if(ch==='ch1'){
    const want=Object.keys(GR).sort(),have=fs.existsSync(sdir)?fs.readdirSync(sdir).sort():[];
@@ -64,7 +66,15 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    const zipL=require('child_process').spawnSync('unzip',['-Z1',path.join(ROOT,'build/out/ember-bridge-itch.zip')],{encoding:'utf8'}),site=path.join(ROOT,'build/out/lumenbell-site.zip');
    if(!zipL.error&&zipL.status===0){const z=zipL.stdout.split('\n').filter(Boolean).sort();ok(z.join()===['index.html',...want.map(g=>'sounds/'+g+'.js')].sort().join(),'ch1 : le zip du chapitre embarque index.html et les fichiers de groupes ('+z.length+' fichiers)');
     const zs=require('child_process').spawnSync('unzip',['-Z1',site],{encoding:'utf8'}).stdout.split('\n');ok(want.every(g=>zs.includes('ch1/sounds/'+g+'.js')),'site : le zip itch.io embarque les fichiers de groupes du Chapitre I')}
-  }else{ok(!html.includes('window.LB_PACKS=')&&!fs.existsSync(sdir),'ch2 dist : aucun groupe de sons, aucun dossier sounds/')}
+  }else{const want=Object.keys(GR2).sort(),have=fs.existsSync(sdir)?fs.readdirSync(sdir).sort():[];
+   ok(have.join()===want.map(g=>g+'.js').join(),'ch2 dist : un fichier par groupe a cote de la page, ni plus ni moins ('+have.join(' ')+')');
+   ok(html.includes('window.LB_PACKS='+JSON.stringify(want).replace(/,/g,', ')),'ch2 dist : la page liste les groupes (LB_PACKS)');
+   ok(want.every(g=>{const t=fs.readFileSync(path.join(sdir,g+'.js'),'utf8');return GR2[g].every(n=>t.includes('"'+n+'":"'))}),'ch2 dist : chaque fichier de groupe porte ses sons')}
+ }
+ { // chaque fichier de SND_FX (Chapitre II, 04-audio-sfx.js) existe dans chapters/ch2-silent-bells/sounds/, et chaque fichier y sert
+  const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-audio-sfx.js'),'utf8');
+  const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n));
+  ok(used.length>0&&!miss.length&&!idle.length,'ch2 src : chaque fichier de SND_FX existe et chaque bruitage sert ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+(idle.length?', inutilise '+idle.join(','):'')+')');
  }
  { // chaque snd('nom') du Chapitre I a son fichier
   const have=new Set(Object.values(GR).flat());
@@ -81,7 +91,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok(s.n===1,ch+' dist : un seul contexte apres le premier geste ('+s.n+')');
   ok(await p.evaluate(()=>window.__hint)==='playback',ch+' dist : latencyHint playback (interactive craquait sur telephone)');
   ok(s.st[0]==='running',ch+' dist : contexte actif ('+s.st[0]+')');
-  ok(ch==='ch1'?s.mus[0]>=1:s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+(ch==='ch1'?s.mus[0]+' tour de fichier musique':s.src[0]+' sources, hors amorcage')+')');
+  ok(ch==='ch1'?s.mus[0]>=1:s.mus[0]>=1||s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+(ch==='ch1'||s.mus[0]?s.mus[0]+' tour de fichier musique':s.src[0]+' sources, hors amorcage')+')');
   await p.mouse.click(5,5);await p.keyboard.press('a');await sleep(300);
   s=await state(p);ok(s.n===1,ch+' dist : toujours un seul contexte apres d\'autres gestes');
   await hide(p,true);await sleep(500);s=await state(p);

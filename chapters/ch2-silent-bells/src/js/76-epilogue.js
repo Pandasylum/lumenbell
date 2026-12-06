@@ -19,12 +19,12 @@ function drawEpilogue(t){
   CDA.outro(shot,t-(shot<4?EPI_SHOTS[shot]:EPI_TITLE));
   ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.fillRect(p.x+p.vx*q*30,p.y+p.vy*q*30+p.g*q*q*300,p.r,p.r)}ctx.restore();
   EFXL.forEach((c,i)=>{if(t>=c[0]&&once('efx'+i))MUSIC.fx(c[1])});
-  if(t>=EPI_SHOTS[1]&&once('epmus'))setTheme(4);   // the menu theme comes back after the silent first shot
+  if(t>=EPI_SHOTS[1]&&once('epmus')&&!MUSIC.scoring)setTheme(4);   // without the outro file (MUSIC.score), the menu theme comes back after the silent first shot   // the menu theme comes back after the silent first shot
 }
 /* the epilogue in the series frame; flag lb-ch2-outro (written at the end or on Skip, not to be confused with lb-ch2-end): it plays only at the first true ending outside the Trial (hub or alone), then only by ▶ Outro */
 const EPI=LB.cine.create({key:'outro',scenes:()=>CINE_D.outro.map((d,i)=>({d,txt:()=>ECAP_TXT()[i],col:i===4?CH_COL[3]:'',draw:cineScene(drawEpilogue)})),
   onTick:t=>{if(!$('menu').hidden)gt=S.epT0+t}});
-function playEpilogue(cb){DA2.enter('outro');MUSIC.fadeStop(1.5);MUSIC.bedStop();S.mode='epilogue';S.epT0=gt;S.cineDone={};S.parts=[];S.epCb=cb;resetCine(S);S.cineDone={};hideCard();$('skip').hidden=true;$('hdEye').textContent=_('Epilogue','Épilogue');EPI.play(endEpilogue)}
+function playEpilogue(cb){DA2.enter('outro');MUSIC.fadeStop(1.5);MUSIC.bedStop();if(LB.audio.music)MUSIC.score('musique-outro');S.mode='epilogue';S.epT0=gt;S.cineDone={};S.parts=[];S.epCb=cb;resetCine(S);S.cineDone={};hideCard();$('skip').hidden=true;$('hdEye').textContent=_('Epilogue','Épilogue');EPI.play(endEpilogue)}
 function endEpilogue(){if(S.mode!=='epilogue')return;const cb=S.epCb;S.epCb=null;$('skip').hidden=true;S.mode='card';cb&&cb()}
 
 
