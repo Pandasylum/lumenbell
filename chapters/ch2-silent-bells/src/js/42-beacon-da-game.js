@@ -2,9 +2,12 @@
    Secondes ; `a` = part de l'instant d'impact du contre (hitAt) où le décor réagit. vitre = vitre claire après le passage du rayon ; baton = lueur du bâton ;
    lant = lanternes des épaves (une toutes les `gap` s, éteintes avec la lampe, COUNTER3.lampOut, en `fade`) ; recif = récif du milieu éteint à `off` x hitAt, rallumé `on` s après l'impact ;
    bouee = balancement de la cloche à l'annonce (`agite` rad) et aux coups (`frappe` rad), traits dorés `sonne` s au contre ; chaine = mou au repos (`mou` px), le maillon saute (`lien` s), la chaîne pend `pend` s
-   (durée du contre actuel) puis revient en `retour`, la bitte vibre `vib` s ; epave = coupe du câble `coupe` s, balancement `balance` s d'amplitude `amp` rad */
+   (durée du contre actuel) puis revient en `retour`, la bitte vibre `vib` s ; l'or court sur la chaîne en `file` s avant que le maillon saute ;
+   epave = trait doré du boss au câble en `trait` s, coupe du câble `coupe` s, balancement `balance` s d'amplitude `amp` rad ;
+   brume (contre de la Tempête de cloches) = n arcs dorés partis à `a` x hitAt, un toutes les `gap` s, `vol` s du Veilleur au Phare ; anneau d'écume `ecume` s */
 const DECO_FX={vitre:.45,baton:.6,lant:{gap:.3,fade:.35},recif:{off:.55,on:.15,fade:.5},
-  bouee:{a:.45,sonne:.8,agite:.2,frappe:.3},chaine:{a:.55,lien:.5,pend:1,retour:.3,vib:.6,mou:10},epave:{a:.5,coupe:.5,balance:1.8,amp:.22}};
+  bouee:{a:.45,sonne:.8,agite:.2,frappe:.3},chaine:{a:.3,file:.3,lien:.5,pend:1,retour:.3,vib:.6,mou:12},epave:{a:.3,trait:.3,coupe:.5,balance:1.8,amp:.22},
+  brume:{a:.2,n:3,gap:.18,vol:.9,ecume:.6}};
 /* Phase III · forme I : le combat du Phare dans la direction artistique des maquettes (c2-combats « P3 · le Phare » + A18).
    Le dessin est dans 41-beacon-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé,
    les temps, fenêtres, rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt, COUNTER3, R_CNT).
@@ -27,19 +30,20 @@ const P3DA=(()=>{
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
   /* état du décor ajouté (formes I et II) : objets réutilisés d'une image à l'autre */
   let DK={src:null};
-  const DQ={vitres:[0,0,0],lant:[0,0,0],baton:0,recif:null,RF:{off:0,on:0},bouee:{cl:0,or:0,echo:null},bitte:{sag:10,tr:0,vib:0,pend:0,or:0,etin:0,lien:0,fin:null},epave:{th:0,coupe:0,trace:0}},DO={deco:DQ};
-  function decoEtat(){const F=DECO_FX,c=S.cnt,Q=DQ,B=Q.bouee,K=Q.bitte,E=Q.epave;
-    if(c&&c.k===3&&c!==DK.src)DK={src:c,t0:c.t,hit:c.hitAt||.5,sp:c.rage?null:c.spell,f2:S.form===2};
+  const DQ={vitres:[0,0,0],lant:[0,0,0],baton:0,recif:null,RF:{off:0,on:0},bouee:{cl:0,or:0,echo:null},bitte:{sag:12,tr:0,vib:0,pend:0,or:0,etin:0,lien:0,file:0,fin:null},epave:{th:0,coupe:0,trait:0},brume:{arcs:[{x:null,u:0},{x:null,u:0},{x:null,u:0}],ecume:[{x:0,u:0},{x:0,u:0},{x:0,u:0}]}},DO={deco:DQ};
+  function decoEtat(){const F=DECO_FX,c=S.cnt,Q=DQ,B=Q.bouee,K=Q.bitte,E=Q.epave,M=Q.brume;
+    if(c&&c.k===3&&c!==DK.src)DK={src:c,t0:c.t,hit:c.hitAt||.5,sp:c.rage?null:c.spell,f2:S.form===2,storm:S.threats.some(t=>t.k==='sring')};
     if(DK.src&&(gt<DK.t0||gt-DK.t0>DK.hit+3))DK={src:null};
     const sp=DK.src?DK.sp:null,tt=DK.src?gt-DK.t0:0,h=DK.hit||.5;
     for(let i=0;i<3;i++){Q.vitres[i]=0;Q.lant[i]=0}Q.baton=0;Q.recif=null;B.cl=B.or=0;B.echo=null;
-    K.sag=F.chaine.mou;K.tr=K.vib=K.pend=K.or=K.etin=K.lien=0;K.fin=S.form===2?[LX-150,452]:[548,458];   // bout côté Phare, repère du décor (forme I : là où finit l'amarre de la tour)E.th=E.coupe=E.trace=0;
+    K.sag=F.chaine.mou;K.tr=K.vib=K.pend=K.or=K.etin=K.lien=K.file=0;K.fin=S.form===2?[LX-158,404]:[LX-172,410];E.th=E.coupe=E.trait=0;for(let i=0;i<3;i++){M.arcs[i].x=null;M.ecume[i].u=0}   // fin = bout côté Phare, repère du décor (le pied de la tour, au-dessus du tissu)
     if(sp==='beam'&&!DK.f2){for(let i=0;i<3;i++){const s=(2*i+1)/6*h;if(tt>=s)Q.vitres[i]=1-clamp((tt-s)/F.vitre,0,1)}if(tt>=h)Q.baton=1-clamp((tt-h)/F.baton,0,1)}
     else if(sp==='bolt'&&!DK.f2){const end=h+COUNTER3.lampOut;for(let i=0;i<3;i++){const s=h+i*F.lant.gap;Q.lant[i]=tt<s?0:tt<end?clamp((tt-s)/.08,0,1):1-clamp((tt-end)/F.lant.fade,0,1)}}
     else if(sp==='chunk'&&!DK.f2){const R=F.recif,s0=R.off*h,s1=h+R.on,f=Q.RF;f.off=tt<s0?0:tt<s1?clamp((tt-s0)/.15,0,1):1-clamp((tt-s1)/R.fade,0,1);f.on=tt<s1?0:1-clamp((tt-s1)/(R.fade*1.6),0,1);if(f.off>0||f.on>0)Q.recif=f}
+    else if(sp==='bell'&&DK.f2&&DK.storm){const Z=F.brume;for(let i=0;i<Z.n&&i<3;i++){const u=(tt-Z.a*h-i*Z.gap)/Z.vol;if(u>0&&u<1){M.arcs[i].x=lerp(HX+60,LX-120,eio(u));M.arcs[i].u=u}const w=.3+.2*i,e=(tt-Z.a*h-i*Z.gap-Z.vol*w)/Z.ecume;if(e>0&&e<1){M.ecume[i].x=lerp(HX+60,LX-120,eio(w));M.ecume[i].u=e}}}
     else if(sp==='bell'&&DK.f2){const s=F.bouee.a*h;if(tt>=s){const u=tt-s;B.or=1-clamp(u/F.bouee.sonne,0,1);B.cl=0;if(u<1.3)B.echo=u}}
-    else if(sp==='anchor'&&DK.f2){const Z=F.chaine,s=Z.a*h;if(tt>=s){const u=tt-s;K.lien=u<Z.lien?u/Z.lien:0;K.pend=u<Z.pend?clamp(u/.2,0,1):1-clamp((u-Z.pend)/Z.retour,0,1);K.vib=1-clamp(u/Z.vib,0,1);K.or=K.vib}}
-    else if(sp==='shard'&&DK.f2){const Z=F.epave,s=Z.a*h;if(tt>=s){const u=tt-s;E.coupe=u<Z.coupe?Math.max(.001,u/Z.coupe):0;if(u<Z.balance){E.th=Z.amp*Math.exp(-u*1.6)*Math.sin(u*7.5);E.trace=1-u/Z.balance}}}
+    else if(sp==='anchor'&&DK.f2){const Z=F.chaine,s=Z.a*h;if(tt>=s){const u=tt-s;K.file=clamp(u/Z.file,0,1);K.sag=lerp(Z.mou,1,K.file);if(u>=Z.file){const v=u-Z.file;K.lien=v<Z.lien?Math.max(.001,v/Z.lien):0;K.pend=v<Z.pend?clamp(v/.2,0,1):1-clamp((v-Z.pend)/Z.retour,0,1);K.vib=1-clamp(v/Z.vib,0,1);K.or=K.vib;if(v>Z.lien)K.file=0}}}
+    else if(sp==='shard'&&DK.f2){const Z=F.epave,s=Z.a*h;if(tt>=s){const u=tt-s;E.trait=u/Z.trait;if(u>=Z.trait){const v=u-Z.trait;E.coupe=v<Z.coupe?Math.max(.001,v/Z.coupe):0;if(v<Z.balance)E.th=Z.amp*Math.exp(-v*1.6)*Math.sin(v*7.5)}}}
     /* annonces (gris, sans son) : la bouée s'agite sous la grande cloche, la chaîne se tend sous l'ancre */
     if(S.form===2&&!B.or)for(const th of S.threats){
       if(th.k==='trap'&&gt>=th.t0&&gt<th.tb+.5){const fin=1-clamp((gt-th.tb)/.5,0,1);if(gt<th.ta){const a=F.bouee.agite*clamp((gt-th.t0)/.3,0,1);B.cl=Math.sin(gt*9+1)*a*1.6}

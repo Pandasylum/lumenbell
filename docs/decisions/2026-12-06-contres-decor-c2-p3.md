@@ -17,7 +17,8 @@ Statut : **validée par Kevin le 6 déc. 2026 (planche section 6, contre du Gouf
 - Lecture du contre « Pierre » : récif éteint/rallumé sans lueur neuve.
 - Aucun texte à l'écran n'est ajouté.
 
-## Mise en œuvre (6 déc. 2026)
-- Codés : faisceau (ricochet sur les 3 vitres de la coque 432, bâton), pierre (récif du milieu éteint puis rallumé, anneau qui tinte), éclair (lanternes des 3 épaves, une à une, éteintes avec la lampe), bouée (Grande cloche), bitte et chaîne (Ancre), épave suspendue (Éclat de tour).
-- Non codé ici : Ondes sonores (le sort n'est plus lancé en partie 2 depuis le 17 nov. ; fil de l'Onde sonore).
-- Écarts à valider : le bâton du décor est caché par la tour en combat (sa lueur ne se voit pas) ; l'épave ne tombe pas, le câble claque et elle se balance puis revient (le décor sert à chaque Éclat).
+## Mise en œuvre (6 déc. 2026, 2e passe après retour de Kevin : « je vois rien »)
+- Les éléments sont au milieu de la scène, entre le Veilleur et le boss, à taille lisible : coque échouée (3 vitres, mât et vergue à 3 lanternes), récif, bouée à cloche, bitte et chaîne vers le pied de la tour, épave suspendue, traits de brume.
+- Chaque contre passe par son élément : ricochet sur les vitres ; lanternes une à une ; récif éteint puis rallumé, anneau qui tinte ; bouée qui sonne en doré et écho vers le Phare ; or qui court sur la chaîne puis maillon qui saute, chaîne qui pend 1 s ; trait doré du boss au câble, câble qui claque, épave qui se balance.
+- Ondes sonores : `sonic` n'est plus lancé ; la réaction de brume (arcs dorés qui coupent la brume, anneaux d'écume) va sur le contre de la Tempête de cloches (validé par Kevin).
+- Pointillés du balancement retirés (aide visuelle refusée). Bâton du décor caché par la tour en combat : à surveiller (Kevin).
