@@ -16,7 +16,7 @@ LB.audio=(()=>{
   const raw=new Map(),bufs=new Map(); /* fichiers son : nom -> données brutes ; nom -> AudioBuffer, false (illisible) ou null (décodage en cours), pour le contexte actuel */
   let gest=false; /* un vrai geste a eu lieu : le décodage peut commencer */
   /* groupes : nom -> liste de motifs (« nom » exact ou « préfixe* ») ; commun = motifs toujours gardés ; scène courante et scènes en avance = noms de groupes */
-  const grp=new Map();let com=[],cur=[],ahead=[];
+  const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
   /* fichiers de groupes (window.LB_PACKS) : nom -> 'loading' | 'ok' | 'fail' ; les sons du groupe « commun » sont toujours gardés (pcom) ; le dossier est relatif à la page */
   const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
   const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
@@ -171,6 +171,16 @@ LB.audio=(()=>{
     /* fichiers de groupes : pack(g) en demande un (même sans scène) ; packs() = {groupe: 'loading' | 'ok' | 'fail'} */
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
+    /* outils communs aux chapitres (fichiers son, comme le Chapitre I) :
+       limiter() -> fire(clé, écart) : vrai si un départ est permis (écart minimal par clé, au plus 4 départs en 0,1 s : jamais d'empilement saturé) ;
+       tours(tr, nom, P, avance) : musique en fichier, un tour par période P (s), programmé à l'avance sur tr = {g (nœud), hs, t (prochain départ), n} ; faux si rien n'est parti (pas encore décodé) ;
+       sceneIf(scène, enAvance) : scene() seulement quand la scène ou l'avance change. */
+    limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+    tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
+      while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
+      return ok||tr.t>=now+ahead},
+    sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},

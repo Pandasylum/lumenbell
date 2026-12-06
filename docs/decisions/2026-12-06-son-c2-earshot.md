@@ -25,3 +25,8 @@
 
 - Volumes des bruitages réglés sans écoute (table `SND_FX`), à juger sur APK.
 - Rage 2 de la phase III : 4e palier seulement dans les modes qui ont une deuxième rage.
+
+## Retour de Kevin (même jour) : système commun avec le C1, mobile en priorité
+
+- Outils audio communs dans `shared/js/12-audio.js`, utilisés par les deux chapitres : `LB.audio.limiter()` (écart minimal, 4 départs en 0,1 s), `LB.audio.tours()` (musique en fichier tour par tour), `LB.audio.sceneIf()` (scènes). Les copies locales (snd du C1, sndFx et musique du C2) sont retirées.
+- Mobile : bruitages raccourcis (queues coupées avec fondu) et rangés par scène comme au C1 (Voix → phase1, Ancien → phase2, Phare → phase3). Mémoire décodée du groupe commun : 27,7 Mo → environ 10 Mo ; pic en phase III (commun + phase III + outro en avance) du même ordre que le C1.

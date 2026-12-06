@@ -198,7 +198,7 @@ LB.audio=(()=>{
   const nbs=new Map(); 
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
-  const grp=new Map();let com=[],cur=[],ahead=[];
+  const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
   const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
   const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
   const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
@@ -331,6 +331,12 @@ LB.audio=(()=>{
     ungroup(){grp.clear();com=[];pcom.clear();cur=[];ahead=[];sync()},
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
+    limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+    tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
+      while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
+      return ok||tr.t>=now+ahead},
+    sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
@@ -1623,14 +1629,11 @@ const SND_FX={
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
 const SND_PERFECT={block:['clochette',.22,1.2],dodge:['scintille',.15]};
-const sndLast={},sndRecent=[];
+const sndFire=LB.audio.limiter();   // écart minimal et limite de départs : outil commun (shared/js/12-audio.js), le même que snd() du C1
 function sndFx(k,extra){
   const L=SND_FX[k],A=LB.audio;if(!L||!A.ctx||!A.sound||!L.every(c=>A.has(c[0])))return false;
-  const t=A.now(),g=SND_GAP[k.replace('fx:','')]||SND_GAP.def;
-  if(t-(sndLast[k]==null?-9:sndLast[k])<g)return true;   // trop rapproché : rien (ni fichier ni synthèse)
-  while(sndRecent.length&&t-sndRecent[0]>.1)sndRecent.shift();
-  if(sndRecent.length>=4)return true;
-  sndLast[k]=t;sndRecent.push(t);
+  const t=A.now();
+  if(!sndFire(k,SND_GAP[k.replace('fx:','')]||SND_GAP.def))return true;   // trop rapproché : rien (ni fichier ni synthèse)
   let ok=false;
   for(const c of extra?L.concat([extra]):L){const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
     if(A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)}))ok=true}
@@ -5421,9 +5424,8 @@ const MUSIC=(()=>{
   function fTick(){
     if(cur===3&&tierSrc){const n=Math.max(flv,tierSrc()|0);if(n!==flv){flv=n;const f=mfOf(3,n);if(f&&ftr&&f.n!==ftr.f.n){fEnd(ftr,MT2.fade);ftr=fStart(f,MVOL2.theme,true);p3swell(ac.currentTime+.02)}}}
     const tr=ftr;if(!tr)return;const now=ac.currentTime;
-    while(tr.t<now+MT2.ahead){const h=LB.audio.play(tr.f.n,{bus:tr.g,when:tr.t});
-      if(!h){if(!tr.n){tr.t=now+MT2.delay;if(performance.now()-tr.t0>MT2.wait||!fileOk(tr.f.n)){const id=cur;fEnd(tr,.02);ftr=null;clearInterval(timer);timer=null;synthPlay(id)}}break}
-      tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=tr.f.P}}
+    if(!LB.audio.tours(tr,tr.f.n,tr.f.P,MT2.ahead)&&!tr.n){tr.t=now+MT2.delay;   // outil commun (LB.audio.tours, comme le C1)
+      if(performance.now()-tr.t0>MT2.wait||!fileOk(tr.f.n)){const id=cur;fEnd(tr,.02);ftr=null;clearInterval(timer);timer=null;synthPlay(id)}}}
   function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)score.h.stop();score=null}
   function scorePlay(n,fallback){scoreStop();if(!LB.audio.music||!init()){return}if(!fileOk(n)){fallback&&fallback();return}
     const t0=performance.now(),sc={h:null,iv:0};score=sc;
@@ -5588,13 +5590,11 @@ const MUSIC=(()=>{
   return{play,stop,fadeStop,tier,score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},fx,bed,bedStop,setMus(v){if(!v){stop();bedStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
 const SCENE2_NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
-let scene2Key='';
 function scene2Tick(){
   try{
     const ph='phase'+gpOf(S.phase);
     const sc=!$('menu').hidden?(PRO.playing()?'intro':EPI.playing()?'outro':'menu'):S.mode==='prologue'?'intro':S.mode==='epilogue'?'outro':S.phase?ph:'menu';
-    const nx=sc==='menu'?[...new Set(['phase1',ph,'intro'])]:SCENE2_NEXT[sc]||'menu',k=sc+'>'+[].concat(nx).join();
-    if(k!==scene2Key){scene2Key=k;LB.audio.scene(sc,nx)}
+    LB.audio.sceneIf(sc,sc==='menu'?[...new Set(['phase1',ph,'intro'])]:SCENE2_NEXT[sc]||'menu');   // outil commun : scene() seulement au changement
   }catch(e){}
 }
 setInterval(scene2Tick,250);

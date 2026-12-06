@@ -25,7 +25,7 @@ const sfx={
 /* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (Earshot, LB.audio.play), sur le modèle du Chapitre I (04-audio-sfx.js du C1) ----------
    SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
    SND_PERFECT : couche ajoutée au blocage / à l'esquive parfaits. SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
-   SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (comme snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
+   SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
 const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
@@ -48,15 +48,12 @@ const SND_FX={
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
 const SND_PERFECT={block:['clochette',.22,1.2],dodge:['scintille',.15]};
-const sndLast={},sndRecent=[];
+const sndFire=LB.audio.limiter();   // écart minimal et limite de départs : outil commun (shared/js/12-audio.js), le même que snd() du C1
 /* joue les couches de l'effet k ; true si au moins un fichier est parti (sinon la synthèse prend le relais) ; extra = couche en plus (parfait) */
 function sndFx(k,extra){
   const L=SND_FX[k],A=LB.audio;if(!L||!A.ctx||!A.sound||!L.every(c=>A.has(c[0])))return false;
-  const t=A.now(),g=SND_GAP[k.replace('fx:','')]||SND_GAP.def;
-  if(t-(sndLast[k]==null?-9:sndLast[k])<g)return true;   // trop rapproché : rien (ni fichier ni synthèse)
-  while(sndRecent.length&&t-sndRecent[0]>.1)sndRecent.shift();
-  if(sndRecent.length>=4)return true;
-  sndLast[k]=t;sndRecent.push(t);
+  const t=A.now();
+  if(!sndFire(k,SND_GAP[k.replace('fx:','')]||SND_GAP.def))return true;   // trop rapproché : rien (ni fichier ni synthèse)
   let ok=false;
   for(const c of extra?L.concat([extra]):L){const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
     if(A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)}))ok=true}

@@ -135,12 +135,8 @@ function sceneAhead(sc){
   a.push(CINE.seen()?'phase1':'intro');
   return a;
 }
-let sceneKey='';
 function sceneTick(){
-  try{
-    const sc=sceneNow(),nx=sceneAhead(sc),k=sc+'>'+[].concat(nx).join();
-    if(k!==sceneKey){sceneKey=k;LB.audio.scene(sc,nx)}
-  }catch(e){}
+  try{const sc=sceneNow();LB.audio.sceneIf(sc,sceneAhead(sc))}catch(e){}   /* outil commun : scene() seulement au changement */
 }
 /* lance cb quand la bande son nom est décodée (au plus max ms ; tout de suite si le fichier n'est pas dans la page : copie de test, groupe absent) */
 function whenSound(grp,nom,cb,max){
@@ -197,11 +193,8 @@ function musTick(){
     if(k==='finale')return;
     if(k==='space'){while(MUS.t<now+MT.ahead){spaceStep(AC,MUS.bus.space,MUS.t,MUS.s);MUS.t+=4;MUS.s++}return}
     /* menu et combat : un tour de fichier par période ; fichier pas encore décodé (play renvoie null) : on réessaie au prochain passage */
-    while(MUS.tr&&MUS.t<now+MT.ahead){
-      const h=LB.audio.play(f.n,{bus:MUS.tr.g,when:MUS.t});
-      if(!h){if(!MUS.n)MUS.t=now+MT.delay;break}
-      MUS.tr.hs.push(h);if(MUS.tr.hs.length>3)MUS.tr.hs.shift();MUS.n++;MUS.t+=f.P;
-    }
+    if(MUS.tr){const q={g:MUS.tr.g,hs:MUS.tr.hs,t:MUS.t,n:MUS.n};   /* outil commun (LB.audio.tours) : un tour de fichier par période */
+      LB.audio.tours(q,f.n,f.P,MT.ahead);MUS.t=q.t;MUS.n=q.n;if(!MUS.n&&MUS.t<now+MT.ahead)MUS.t=now+MT.delay}
     if(k==='game'){ /* montées des rages (synthétisées) */
       const bd=MUS.bus.rise;
       if(R&&R.healed&&MUS.hR!==R){MUS.hR=R; /* le cri d'agonie : montée et gros coups */

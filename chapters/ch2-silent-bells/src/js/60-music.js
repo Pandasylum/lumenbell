@@ -42,9 +42,8 @@ const MUSIC=(()=>{
   function fTick(){
     if(cur===3&&tierSrc){const n=Math.max(flv,tierSrc()|0);if(n!==flv){flv=n;const f=mfOf(3,n);if(f&&ftr&&f.n!==ftr.f.n){fEnd(ftr,MT2.fade);ftr=fStart(f,MVOL2.theme,true);p3swell(ac.currentTime+.02)}}}
     const tr=ftr;if(!tr)return;const now=ac.currentTime;
-    while(tr.t<now+MT2.ahead){const h=LB.audio.play(tr.f.n,{bus:tr.g,when:tr.t});
-      if(!h){if(!tr.n){tr.t=now+MT2.delay;if(performance.now()-tr.t0>MT2.wait||!fileOk(tr.f.n)){const id=cur;fEnd(tr,.02);ftr=null;clearInterval(timer);timer=null;synthPlay(id)}}break}
-      tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=tr.f.P}}
+    if(!LB.audio.tours(tr,tr.f.n,tr.f.P,MT2.ahead)&&!tr.n){tr.t=now+MT2.delay;   // outil commun (LB.audio.tours, comme le C1)
+      if(performance.now()-tr.t0>MT2.wait||!fileOk(tr.f.n)){const id=cur;fEnd(tr,.02);ftr=null;clearInterval(timer);timer=null;synthPlay(id)}}}
   /* bande-son d'une cinématique (intro, outro) : un fichier joué une fois ; fallback(), si donné, quand le fichier n'arrive pas */
   function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)score.h.stop();score=null}
   function scorePlay(n,fallback){scoreStop();if(!LB.audio.music||!init()){return}if(!fileOk(n)){fallback&&fallback();return}
@@ -239,13 +238,11 @@ const MUSIC=(()=>{
 /* Scènes sonores (comme le C1, 64-audio-music.js) : chaque scène ne décode que son groupe (dossiers de chapters/ch2-silent-bells/sounds/ : menu, intro,
    phase1 = la Voix, phase2 = l'Ancien, phase3 = le Phare, outro ; la racine = bruitages, toujours gardés) ; la scène suivante est chargée en avance. */
 const SCENE2_NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
-let scene2Key='';
 function scene2Tick(){
   try{
     const ph='phase'+gpOf(S.phase);
     const sc=!$('menu').hidden?(PRO.playing()?'intro':EPI.playing()?'outro':'menu'):S.mode==='prologue'?'intro':S.mode==='epilogue'?'outro':S.phase?ph:'menu';
-    const nx=sc==='menu'?[...new Set(['phase1',ph,'intro'])]:SCENE2_NEXT[sc]||'menu',k=sc+'>'+[].concat(nx).join();
-    if(k!==scene2Key){scene2Key=k;LB.audio.scene(sc,nx)}
+    LB.audio.sceneIf(sc,sc==='menu'?[...new Set(['phase1',ph,'intro'])]:SCENE2_NEXT[sc]||'menu');   // outil commun : scene() seulement au changement
   }catch(e){}
 }
 setInterval(scene2Tick,250);
