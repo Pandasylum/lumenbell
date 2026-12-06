@@ -589,6 +589,7 @@
 
 - 2026-12-03 : Ce que le joueur verra : rien de changé à l'écran (consignes internes seulement).
 
+- 2026-12-06 : Ce que le joueur verra : rien de changé à l'écran (planche de comparaison C1/C2 de la phase III ajoutée dans docs/planches).
 - Le hub ne s'affiche plus jamais en écran noir après « Commencer » : l'affichage ne dépend plus du son ni d'une ressource lente, et un filet l'affiche de force si besoin.
 - Le bouton « Commencer » du hub est visible dès l'ouverture et reste utilisable même si le chargement du hub est interrompu.
 - Ce que le joueur verra : sur un écran 120 Hz, le jeu et les cinématiques tournent à 60 images/s (moins de chauffe et de saccades sur mobile) ; la vitesse du jeu et les écrans 60 et 90 Hz ne changent pas.
