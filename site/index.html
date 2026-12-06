@@ -169,6 +169,41 @@ LB.lang={cur:'en',
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l)}};
 LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB.LOOP_T={
+  win:30,      
+  every:10,    
+  capHz:100,   
+  tol:.95,     
+  off:12,      
+  gap:250      
+};
+LB.loop=(()=>{
+  const T=LB.LOOP_T,subs=new Map();
+  let id=0,raf=0,list=[],prev=null,ds=[],n=0,med=0,cap=false,skip=false;
+  const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s[s.length>>1]};
+  function tick(now){
+    raf=window.requestAnimationFrame(tick);
+    if(prev!==null){
+      const d=now-prev;
+      if(d>0&&d<T.gap){
+        ds.push(d);if(ds.length>T.win)ds.shift();
+        if(++n%T.every===0&&ds.length>=T.win>>1){
+          med=median(ds);
+          if(!cap&&med<=1000/(T.capHz*T.tol)){cap=true;skip=false}
+          else if(cap&&med>T.off)cap=false}}}
+    prev=now;
+    if(cap){skip=!skip;if(skip)return}
+    const l=list;
+    for(let i=0;i<l.length;i++){const e=l[i];if(subs.has(e[0]))e[1](now)}
+  }
+  const rebuild=()=>{list=[...subs].map(([k,f])=>[k,f])};
+  return{
+    add(fn){const k=++id;subs.set(k,fn);rebuild();if(!raf)raf=window.requestAnimationFrame(tick);return k},
+    remove(k){if(!subs.delete(k))return;rebuild();if(!subs.size&&raf){window.cancelAnimationFrame(raf);raf=0;prev=null}},
+    get hz(){return med?1000/med:0},
+    get capped(){return cap}
+  };
+})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 
@@ -847,7 +882,13 @@ const cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},lp=(a,b,u)=>a+(b-a)
 const rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
 const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
-const glow=(c,x,y,r,rgb,a)=>{if(a<=0||r<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.4,`rgba(${rgb},${a*.35})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+LB.DA_T={glow:256,vign:[480,270],max:12};
+const SP=new Map();
+const sprite=(key,w,h,paint)=>{let s=SP.get(key);if(s)return s;if(SP.size>=LB.DA_T.max)return null;s=mk(w,h);paint(s.getContext('2d'),w,h);SP.set(key,s);return s};
+const glow=(c,x,y,r,rgb,a)=>{if(a<=0||r<=0)return;
+  const n=LB.DA_T.glow,s=a>1?null:sprite('g'+rgb,n,n,(q,w)=>{const m=w/2,g=q.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(.4,`rgba(${rgb},.35)`);g.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=g;q.fillRect(0,0,w,w)});
+  if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,x-r,y-r,2*r,2*r);c.globalAlpha=o;return}
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.4,`rgba(${rgb},${a*.35})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const poly=(c,p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
@@ -860,8 +901,10 @@ const stars=(c,t,n,ymax,seed=5,a=1)=>{const r=rn(seed);for(let i=0;i<n;i++){cons
 const moon=(c,x,y,R,cols,halo,seed=9)=>{glow(c,x,y,R*2.4,halo,.45);const m=new Path2D();m.arc(x,y,R,0,TAU);c.fillStyle=lg(c,0,y-R,0,y+R,[[0,cols[0]],[.6,cols[1]],[1,cols[2]]]);c.fill(m);brush(c,m,[x-R,y-R,R*2,R*2],Math.round(R*.7),'rgba(120,80,120,.22)',seed,0,R*.4,R*.06)};
 const embers=(c,t,n,x0,w,y0,h,seed,a=1)=>{const r=rn(seed);for(let i=0;i<n;i++){const x=x0+r()*w,v=.03+r()*.07,ph=r(),u=(ph+t*v)%1;c.fillStyle=`rgba(255,${150+r()*70|0},80,${a*Math.sin(u*Math.PI)*.85})`;const s=1+r()*1.8;c.fillRect(x+Math.sin(t*.8+i)*12,y0-u*h,s,s)}};
 const cam=(c,z,fx,fy,tx=480,ty=270)=>{c.translate(tx,ty);c.scale(z,z);c.translate(-fx,-fy)};
-const vign=(c,a=.6)=>{const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,0,0,960,540,g)};
-const free=()=>{puff=null;R_={}};
+const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h,q=>{const g=q.createRadialGradient(480*k,260*k,200*k,480*k,270*k,640*k);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,'rgba(4,2,10,1)');q.fillStyle=g;q.fillRect(0,0,w,h)});
+  if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,0,0,960,540);c.globalAlpha=o;return}
+  const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,0,0,960,540,g)};
+const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
 return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
 })();
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:.1,keys:['Escape','Enter',' ']};
@@ -880,7 +923,7 @@ LB.cine=(()=>{
     box=document.createElement('div');box.className='cine';box.id='cine';box.hidden=true;
     box.innerHTML='<div class="cbox"><canvas id="cineC" aria-hidden="true"></canvas></div><p class="ccap" id="cineCap" aria-live="polite"></p><button type="button" class="btn ghost" id="cineSkip">Skip ›</button>';
     document.body.appendChild(box);if(LB.hdr)LB.hdr.watch(box);
-    cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');
+    cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');if(LB.quality)LB.quality.attach(cx);   
     K=LB.dpr;cvs.width=960*K;cvs.height=540*K;
     sk.addEventListener('click',()=>{if(cur)cur.skip()});
     window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
@@ -910,10 +953,10 @@ LB.cine=(()=>{
       if(!st)return;
       const dt=Math.min(T.dtMax,(now-st.last)/1000);st.last=now;
       if(!advance(dt))return;
-      render();st.raf=requestAnimationFrame(frame);
+      render();
     }
     function finish(){
-      if(!st)return;const d=st.done;cancelAnimationFrame(st.raf);st=null;cur=null;box.hidden=true;
+      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
@@ -924,7 +967,7 @@ LB.cine=(()=>{
       box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
-      if(!LB.cine.manual)st.raf=requestAnimationFrame(frame);
+      if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
     const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:finish,
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
@@ -1508,6 +1551,8 @@ LB.tuto={
     el.classList.add('lbtuto');const r=()=>LB.tuto.render(el);r();window.addEventListener(LB.TUTO_T.ev,r);return r}
 };
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
+{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
+  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 const HUB_CH=[
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
@@ -1530,7 +1575,8 @@ const HUB_T={
   set:{w:'min(92vw,380px)',gear:24,warn:'#ff8a7a'},   // réglages : largeur du panneau, dessin de la roue (px), couleur de la réinitialisation
   snd:{mus:{vol:.42,loopStart:.05,loopEnd:.05+64*30/66},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
        bell:.5,enter:.6,breath:{vol:.55,delay:.25},leave:1,btn:.28,wait:1.5},
-  lowH:520                                   // paysage bas (px de haut) : titre réduit
+  lowH:520,                                  // paysage bas (px de haut) : titre réduit
+  safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
 const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
@@ -1639,8 +1685,10 @@ function lit(c,t){const {x,y,s,n}=t,st=shown[n],col=LB.CH_COL[n]||'#8a8a9a',a=li
   c.translate(0,-114);c.rotate(sw);c.fillStyle=a>0?'#141a2c':'#2c3450';c.fill(P.bell);c.restore();
   if(a>0)glow(c,x,y-106*s,(sel?105:75)*s,rgbOf(col),(sel?.85:.6)*a);
   if(st==='done')glow(c,x,y,60*s,rgbOf(col),.25*a)}
-function frame(now){T=now/1000;if(!geo)return requestAnimationFrame(frame);const R=rm(),cen=geo.cen;
-  cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
+let drawnAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
+function frame(now){requestAnimationFrame(frame);T=now/1000;if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
+function draw(){const R=rm(),cen=geo.cen;
+  cx.globalAlpha=1;cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
   const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
   cx.fillStyle='rgba(255,255,255,'+(.2+.3*k)+')';cx.beginPath();cx.arc(cen.x,cen.y,Math.max(2,2.6*cen.u),0,TAU);cx.fill();
   for(const t of geo.towers)lit(cx,t);
@@ -1649,7 +1697,7 @@ function frame(now){T=now/1000;if(!geo)return requestAnimationFrame(frame);const
   cx.setTransform(1,0,0,1,0,0);cx.drawImage(fgL,0,0);cx.scale(D,D);
   const vp=geo.vp,S2=vp.s;glow(cx,vp.x+face*60*S2,vp.y-140*S2,120*S2,rgbOf(LB.BRAND.lantern),.5);   // le Veilleur, lanterne levée
   cx.save();cx.translate(vp.x,vp.y);cx.scale(face*S2,S2);LB.drawWatcher(cx,0,0,'idle',T,{glow:1,breath:!R});cx.restore();
-  requestAnimationFrame(frame)}
+  drawnAt=performance.now()}
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
   for(let n=1;n<=HUB_T.towers;n++){const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;
@@ -1740,6 +1788,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   if(tutoRender)tutoRender();
   setSync();apply(shown);if(card)open(card,true);layout()}
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
+  if(!(w>=1&&h>=1))return;   // fenêtre pas encore dimensionnée : un calque de taille nulle ferait échouer le dessin ; le prochain resize ou le filet reprend
   document.documentElement.style.setProperty('--titleFs',low?HUB_T.title.low:HUB_T.title.fs);
   if(w!==W||h!==H||!geo){W=w;H=h;D=LB.dpr;cv.width=Math.round(W*D);cv.height=Math.round(H*D);geo=measure();paintBg();paintTowers();paintFg()}
   for(const t of geo.towers){const b=tw[t.n];if(!b)continue;const hw=Math.max(HUB_T.hit/2,t.w*.8),top=t.y-t.h-HUB_T.hitPad,bot=t.y+HUB_T.hitPad;
@@ -1766,8 +1815,14 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
   const o=focusables();if(!o.length)return;const a=document.activeElement,cur=a&&a.classList&&a.classList.contains('tw')?+a.dataset.n:card||0;
   if(card)close(false);
   const i=o.indexOf(cur),n=i<0?home():o[(i+f+o.length)%o.length];try{tw[n].focus({preventScroll:true})}catch(x){}}
-function arrive(){amb.start();celebrate();try{tw[home()].focus({preventScroll:true})}catch(e){}}   // après « Commencer »
-function back(){LB.audio.prime();amb.start();celebrate();try{tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true})}catch(e){}}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
+const safely=f=>{try{f()}catch(e){}};
+function arrive(){safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
+function back(){safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
+function start(){$('gate').hidden=true;LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
+function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
+function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=true});R.classList.add('lb-go','lb-ready');safely(()=>{$('hub').hidden=false});
+  safely(layout);safely(()=>apply(states()));
+  try{draw()}catch(e){safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height);if(bgL)cx.drawImage(bgL,0,0)})}}
 tutoCatchUp();
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS();document.head.appendChild(st)}
 vars();build();apply(feastStates());setRows();
@@ -1783,15 +1838,15 @@ $('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoO
 $('htClose').addEventListener('click',()=>tuto(false));
 $('htuto').addEventListener('click',e=>{if(e.target===$('htuto'))tuto(false)});
 $('hset').addEventListener('click',e=>{if(e.target===$('hset'))settings(false)});
-$('gateBtn').addEventListener('click',()=>{LB.audio.ensure();$('gate').hidden=true;LB.lift();arrive()});
+LB.hubStart=start;   // lancé par le clic lié en tête de script
 document.addEventListener('keydown',keys);
 document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kbd')});
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);
 addEventListener('resize',layout);
 addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-lang();requestAnimationFrame(frame);
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)   // hub monté : le bouton de l'écran de démarrage devient visible (css : #gate .btn)
-if(backN){$('gate').hidden=true;LB.lift();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+safely(lang);requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
+if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
 })();
 </script>
 </body>

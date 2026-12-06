@@ -1,7 +1,6 @@
 /* ---------- main loop ---------- */
 let lastT=performance.now();
 function loop(now){
-  requestAnimationFrame(loop);
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;rt+=dt;
   humStep();   // the hum of the dome follows the dome, also over the menu or a pause (then it is stopped)
@@ -19,6 +18,6 @@ LB.menu.mount(CHAPTER,{
   onIntro:()=>{ensureAudio();replayPrologue()},onOutro:()=>{ensureAudio();replayEpilogue()},onLang:()=>applyLang(),
   onStart:()=>{if(!$('menu').hidden&&MUSIC.cur!==4)setTheme(4)},onSet:syncAudio});
 LB.menu.show(false);try{document.querySelector('#menu [data-diff=normal]').focus({preventScroll:true})}catch(e){}
-S.d=DIFFS.normal;S.phase=2;applyLang();requestAnimationFrame(loop);
+S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);
 
 })();
