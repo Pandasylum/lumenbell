@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche C2 · Phase III · Le Phare Noyé : sorts, contres, parade</title>
+<style>
+:root{--bg:#0d1417;--card:#131d21;--line:#26363c;--tx:#dbe8e6;--mut:#8fa6a3;--c1:#e8a56a;--c2:#7fd6e0;--pr:#f2e08a;--dc:#b6a6e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+p.lead,p.note{color:var(--mut);max-width:980px;margin:6px 0}
+p.note b{color:var(--tx)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#0a1114;position:sticky;top:0}
+th.c1{color:var(--c1)}th.c2{color:var(--c2)}th.pr{color:var(--pr)}th.dc{color:var(--dc)}
+td{background:var(--card)}
+td.nom{width:11%;background:#0a1114;font-weight:600}
+td.nom small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+td.pr{background:#1b1d12}
+td b.fn{display:block;font-weight:600;margin-bottom:3px;color:var(--tx)}
+td.c1 b.fn{color:var(--c1)}td.c2 b.fn{color:var(--c2)}
+td ul{margin:0;padding-left:16px}
+td li{margin:2px 0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:0 7px;margin-left:4px;color:var(--mut)}
+.tag.tap{color:#9fe3a8}.tag.hold{color:#8ec5ff}
+@media(max-width:900px){table{table-layout:auto}th{position:static}}
+@media print{body{background:#fff;color:#000}td,td.nom,td.pr,th{background:#fff}}
+</style>
+</head>
+<body>
+<h1>Phase III du Chapitre II · Le Phare Noyé</h1>
+<p class="lead">Planche de comparaison : sorts, contres et parade. Colonnes : C1 équivalent (Colosse du Clocher, phase III), C2 actuel (Phare Noyé), C2 proposé (une ligne, à valider), réaction du décor (C1 · C2 · proposée). Planche statique, aucun jeu modifié, aucune image générée.</p>
+<p class="note"><b>Sources lues :</b> le fichier de rendu de la phase III du C1 (56-p3-belfry-render.js) et le fichier du boss Phare Noyé du C2 (40-boss-drowned-beacon.js). Rien d'autre.</p>
+<p class="note"><b>Limites :</b> (1) le dessin de la parade du C2 n'est pas dans le fichier lu, seules ses valeurs (arc, dôme, jauge) y figurent ; (2) en forme I, la riposte est dessinée par un autre fichier, le fichier lu s'efface devant lui ; (3) le fichier lu ne dessine que l'éclair, le faisceau, la vague du Roi, la pointe, la poussière de pierre et les lampes éteintes ; pour les autres sorts (pierre en vol, ancre, cloche, éclat, ondes, éblouissement, nuit, morse, etc.) seuls les rythmes, l'ancre fixe, la cloche de tête et les contres y figurent. Les cases « non dessiné » le disent. L'équivalence C1/C2 est la plus proche par le geste, pas une identité. Toutes les propositions sont à valider et restent dans la grammaire actuelle : TAP = coup unique, HOLD = garde tenue.</p>
+
+<h2>1. Sorts</h2>
+<table>
+<thead><tr><th style="width:11%">Sort C2</th><th class="c1">C1 équivalent</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor<br>C1 · C2 · proposée</th></tr></thead>
+<tbody>
+
+<tr><td class="nom">Éclair de lampe<small>bolt <span class="tag tap">TAP</span></small></td>
+<td class="c1"><b class="fn">k3grele</b>La grêle de braise : il appelle le feu au ciel, qui retombe en pluie oblique sur la garde. Chaque éclat est un coup à parer.</td>
+<td class="c2"><b class="fn">drawBeacon (branche éclair)</b>Une lampe crépite (crackle) pendant l'annonce, un halo la signale, un anneau d'aide se resserre sous les pieds. Le trait part de la lampe vers le Veilleur.</td>
+<td class="pr">Au tir, ajouter une courte trace d'impact sur le récif, au pied du Veilleur, pour lire où l'éclair a fini.</td>
+<td class="dc"><ul><li><b>C1 :</b> nuée de cendre sombre éclairée par la braise (k3nuee).</li><li><b>C2 :</b> la lampe tirée s'éteint, halo de la tour qui monte avec la charge.</li><li><b>Proposée :</b> léger voile d'eau sur le sol à l'impact.</li></ul></td></tr>
+
+<tr><td class="nom">Pierre de la tour<small>chunk <span class="tag tap">TAP</span></small></td>
+<td class="c1"><b class="fn">k3pierres</b>Chute de pierres : il arrache un bloc du dallage, le hisse à deux mains et le lance haut ; le bloc retombe sur le Veilleur. Un trou reste dans le sol.</td>
+<td class="c2"><b class="fn">drawBeacon (poussière) + drawPieces</b>Dans ce fichier : poussière qui monte de l'anneau fissuré à l'annonce. Le vol de la pierre (salves de 2 à 4) est dessiné dans un autre fichier.</td>
+<td class="pr">Laisser un petit cratère d'écume là où la pierre touche l'eau, qui s'efface en une seconde.</td>
+<td class="dc"><ul><li><b>C1 :</b> trou dans le dallage (k3trou), gravats qui rebondissent, colonne de poussière.</li><li><b>C2 :</b> poussière d'annonce, éclats à l'impact.</li><li><b>Proposée :</b> cratère d'écume court, sans effet persistant.</li></ul></td></tr>
+
+<tr><td class="nom">Pointe de récif<small>spike <span class="tag tap">TAP</span></small></td>
+<td class="c1"><b class="fn">k3vague</b>Vague de flammes découpées qui avance au sol, des poings du Colosse jusqu'à la garde.</td>
+<td class="c2"><b class="fn">fissure + reefSpikes</b>Neuf coraux jaillissent un à un de la tour vers le Veilleur ; la pointe surgit à ses pieds. Parée, elle éclate en éclats dorés.</td>
+<td class="pr">Garder tel quel ; seulement renforcer la lueur du dernier corail juste avant la pointe pour mieux marquer l'instant du coup.</td>
+<td class="dc"><ul><li><b>C1 :</b> le sol est parcouru par la flamme, onde au sol (k3ondeSol).</li><li><b>C2 :</b> fissure et écume sous le Veilleur, pointes noires.</li><li><b>Proposée :</b> petite onde d'eau qui suit le front des coraux.</li></ul></td></tr>
+
+<tr><td class="nom">Balayage du faisceau<small>beam <span class="tag hold">HOLD</span></small></td>
+<td class="c1"><b class="fn">drawQueueFx</b>Coup de queue en pivot avec traînée de feu derrière la pointe (k3sillage) : un balayage de la garde à tenir.</td>
+<td class="c2"><b class="fn">beamShape + lampPoses</b>La lampe s'éteint, un cône fin annonce le départ, puis la cloche lanceuse pivote et balaie le récif. Écume et étincelles quand la garde est tenue.</td>
+<td class="pr">Faire courir un reflet bref sur l'eau le long du faisceau pour qu'on lise sa direction même sans le suivre des yeux.</td>
+<td class="dc"><ul><li><b>C1 :</b> traînée de feu, secousse, vapeur.</li><li><b>C2 :</b> halo de la tour, cloches qui orbitent et suivent le faisceau.</li><li><b>Proposée :</b> reflet glissant sur la surface.</li></ul></td></tr>
+
+<tr><td class="nom">Vague du Roi<small>kwave <span class="tag hold">HOLD</span></small></td>
+<td class="c1"><b class="fn">drawOnde</b>Onde de flammes qui traverse le pont jusqu'à la garde, puis se retire. Se tient sous le dôme.</td>
+<td class="c2"><b class="fn">drawBeacon (branche vague) + drawWave</b>Elle enfle au pied de la tour, traverse le récif, puis reflue. Gerbes d'écume quand le dôme la reçoit.</td>
+<td class="pr">Rien à changer ; seule la fin du reflux pourrait traîner un peu pour fermer la scène.</td>
+<td class="dc"><ul><li><b>C1 :</b> sol fendu, fumée.</li><li><b>C2 :</b> gerbes blanches au contact du dôme.</li><li><b>Proposée :</b> lisière d'écume qui reste 1 s après le reflux.</li></ul></td></tr>
+
+<tr><td class="nom">Ancre<small>anchor <span class="tag hold">HOLD</span> puis <span class="tag tap">TAP</span></small></td>
+<td class="c1"><b class="fn">drawMarteauOnde</b>La frappe du marteau planté, puis une onde courte de la tête du marteau jusqu'à la garde (Difficile, seconde vie).</td>
+<td class="c2"><b class="fn">anchorPose + drawAnchorAt + moorings</b>Dans ce fichier : l'ancre plantée et ses amarres. Le balayage tenu, le relâchement et le coup final sont dessinés ailleurs.</td>
+<td class="pr">Faire cliqueter les amarres du récif à la montée, pour qu'on entende et voie la chaîne tendue.</td>
+<td class="dc"><ul><li><b>C1 :</b> onde courte, secousse.</li><li><b>C2 :</b> amarres (moorings) toujours dessinées, chaîne qui se tend.</li><li><b>Proposée :</b> amarres qui vibrent au relâchement.</li></ul></td></tr>
+
+<tr><td class="nom">Grande cloche<small>bell <span class="tag hold">HOLD</span></small></td>
+<td class="c1"><b class="fn">k3cri</b>Le cri : la voix ébranle le Clocher, la maçonnerie tombe droit sur le Veilleur ; la nuit rougit.</td>
+<td class="c2"><b class="fn">pHead (cloche de tête)</b>Dans ce fichier : la grande cloche et sa fêlure. L'ombre qui grandit puis les 2 à 4 coups avec anneau sont dessinés ailleurs.</td>
+<td class="pr">Faire sonner l'anneau de chaque coup aussi sur la coque de la tour, une pulsation par coup.</td>
+<td class="dc"><ul><li><b>C1 :</b> ciel qui rougit (col3Ciel), poussière, gravats.</li><li><b>C2 :</b> halo de la tour, secousse.</li><li><b>Proposée :</b> la surface de l'eau ondule en cercles à chaque coup.</li></ul></td></tr>
+
+<tr><td class="nom">Éclat de tour<small>shard <span class="tag hold">HOLD</span></small></td>
+<td class="c1"><b class="fn">k3bombes</b>Bombes de braise (Difficile) : cœurs de braise crachés en cloche, posés, ils clignotent puis éclatent.</td>
+<td class="c2"><b class="fn">Non dessiné dans ce fichier</b>Lueur dans les fissures puis déflagration courte à tenir (valeurs : glow 1,2 s, blast 0,6 s) ; le dessin est ailleurs.</td>
+<td class="pr">Faire clignoter les fissures de plus en plus vite avant la déflagration, comme le cœur de braise du C1.</td>
+<td class="dc"><ul><li><b>C1 :</b> bombes qui clignotent au sol, éclats de roche.</li><li><b>C2 :</b> fissures lumineuses sur la tour.</li><li><b>Proposée :</b> pulsation accélérée des fissures.</li></ul></td></tr>
+
+<tr><td class="nom">Ondes sonores<small>sonic <span class="tag tap">TAP</span> × 3 à 6</small></td>
+<td class="c1"><b class="fn">drawOnde</b>Séries d'ondes envoyées vers la garde, chacune à parer ; les ondes se resserrent avec la rage.</td>
+<td class="c2"><b class="fn">Non dessiné dans ce fichier</b>De 3 à 6 ondes, la première à 0,8 s, l'intervalle rétrécit en Normal et Difficile ; dessin dans un autre fichier (drawEclGame).</td>
+<td class="pr">Teinter chaque onde d'un léger éclat de couleur croissante, pour compter la série d'un coup d'œil.</td>
+<td class="dc"><ul><li><b>C1 :</b> secousse, vapeur.</li><li><b>C2 :</b> anneaux qui annulent l'onde.</li><li><b>Proposée :</b> petit sillage sur l'eau derrière chaque onde.</li></ul></td></tr>
+
+<tr><td class="nom">Éblouissement<small>dazzle <span class="tag hold">HOLD</span> (rage, partie 1)</small></td>
+<td class="c1"><b class="fn">col3CnFx (rage)</b>Contre de rage : la cloche, puis la foudre sur la tête et le cœur du Colosse ; sol fendu, éclats, fumée.</td>
+<td class="c2"><b class="fn">Non dessiné dans ce fichier</b>Trois balayages absorbés, puis un géant levé tenu (valeurs seules ici). La lumière absorbée revient sur le Phare central, qui se brise (voir contre).</td>
+<td class="pr">Garder ; seulement assombrir un peu le ciel pendant l'absorption pour que la lumière renvoyée ressorte plus.</td>
+<td class="dc"><ul><li><b>C1 :</b> nuit qui rougit, orage qui roule.</li><li><b>C2 :</b> la tour s'assombrit (dim), fissures du KO.</li><li><b>Proposée :</b> ciel plus sombre, flash blanc à la rupture.</li></ul></td></tr>
+
+<tr><td class="nom">Autres sorts<small>nuit, morse, croisement, pluie de cloches, glas, gouffre, roue, anneaux, signature</small></td>
+<td class="c1"><b class="fn">Hors comparaison directe</b>Le C1 a la queue pivotée (drawQueueFx), le marteau (drawMarteauOnde) et la boule de feu crachée (k3pierres), sans équivalent un pour un.</td>
+<td class="c2"><b class="fn">Seule la lampe éteinte est dessinée ici</b>Nuit : lampDark. Rythme dans BEACON_FX et PHARE_DIFF ; le reste du dessin est dans d'autres fichiers, non lus.</td>
+<td class="pr">À reprendre dans une planche séparée une fois le dessin lu.</td>
+<td class="dc"><ul><li><b>C1 :</b> n/a.</li><li><b>C2 :</b> lampes éteintes à la nuit (lampDark).</li><li><b>Proposée :</b> à voir plus tard.</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>2. Contres (ripostes)</h2>
+<p class="note">Règle inchangée dans les deux chapitres : série propre, riposte, PV du boss moins un. Seul le dessin est comparé. En forme I du C2, la riposte est dessinée par un autre fichier : les lignes ci-dessous valent pour la forme II.</p>
+<table>
+<thead><tr><th style="width:11%">Contre</th><th class="c1">C1 équivalent</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor<br>C1 · C2 · proposée</th></tr></thead>
+<tbody>
+
+<tr><td class="nom">Éclair<small>C3.bolt</small></td>
+<td class="c1"><b class="fn">col3CnFx (armes)</b>Garde bleue puis rayon du sceptre, parti de la lanterne du Veilleur (lant3).</td>
+<td class="c2"><b class="fn">counter3 · C3.bolt</b>Ricochet doré sur le sol, retour à la lampe qui a tiré, laquelle reste éteinte 1 s.</td>
+<td class="pr">Garder ; ajouter un léger tremblé de lumière sur la tour quand la lampe s'éteint.</td>
+<td class="dc"><ul><li><b>C1 :</b> orage, foudre.</li><li><b>C2 :</b> lampe éteinte, étincelles.</li><li><b>Proposée :</b> la tour baisse d'un cran puis revient.</li></ul></td></tr>
+
+<tr><td class="nom">Faisceau<small>C3.beam</small></td>
+<td class="c1"><b class="fn">col3CnFx (rayon)</b>Le rayon du sceptre frappe le Colosse ; éclats et fumée.</td>
+<td class="c2"><b class="fn">counter3 · C3.beam</b>Un rayon doré renvoyé sur la lampe qui éclate en étincelles.</td>
+<td class="pr">Faire retomber des étincelles lentes sous la lampe touchée.</td>
+<td class="dc"><ul><li><b>C1 :</b> sol fendu.</li><li><b>C2 :</b> gerbe d'étincelles blanches.</li><li><b>Proposée :</b> étincelles qui flottent sur l'eau.</li></ul></td></tr>
+
+<tr><td class="nom">Pierre<small>C3.chunk</small></td>
+<td class="c1"><b class="fn">col3CnFx (distance)</b>Cinq comètes lancées vers le Colosse.</td>
+<td class="c2"><b class="fn">counter3 · C3.chunk</b>La pierre renvoyée frappe l'anneau d'où elle venait ; le tentacule qui l'a lancée recule.</td>
+<td class="pr">Garder ; faire trembler l'anneau touché avant qu'il se remette.</td>
+<td class="dc"><ul><li><b>C1 :</b> éclats de roche.</li><li><b>C2 :</b> éclats gris et dorés.</li><li><b>Proposée :</b> anneau qui tinte.</li></ul></td></tr>
+
+<tr><td class="nom">Pointe<small>C3.spike</small></td>
+<td class="c1"><b class="fn">k3solFendu</b>Le sol se fend sous le coup renvoyé.</td>
+<td class="c2"><b class="fn">counter3 · C3.spike</b>Une pulsation dorée court au sol, la pointe jaillit au pied de la tour et se brise en éclats dorés.</td>
+<td class="pr">Garder tel quel : il lit déjà bien l'aller-retour.</td>
+<td class="dc"><ul><li><b>C1 :</b> fumée.</li><li><b>C2 :</b> éclats dorés.</li><li><b>Proposée :</b> rien.</li></ul></td></tr>
+
+<tr><td class="nom">Ancre<small>C3.anchor</small></td>
+<td class="c1"><b class="fn">drawMarteauOnde</b>Frappe puis onde courte.</td>
+<td class="c2"><b class="fn">counter3 · C3.anchor</b>Des étincelles remontent la chaîne (tenue), puis un maillon cède (coup).</td>
+<td class="pr">Garder ; laisser pendre la chaîne cassée 1 s.</td>
+<td class="dc"><ul><li><b>C1 :</b> secousse.</li><li><b>C2 :</b> maillon qui s'ouvre.</li><li><b>Proposée :</b> chaîne qui balance.</li></ul></td></tr>
+
+<tr><td class="nom">Grande cloche<small>C3.bell</small></td>
+<td class="c1"><b class="fn">col3CnFx (cloche)</b>Ondes de la grande cloche et KO auditif.</td>
+<td class="c2"><b class="fn">counter3 · C3.bell</b>Un anneau doré la fait taire et la laisse fêlée (crackLine).</td>
+<td class="pr">Faire perdurer la fêlure en lueur pâle jusqu'à la fin du combo.</td>
+<td class="dc"><ul><li><b>C1 :</b> ciel qui rougit.</li><li><b>C2 :</b> cloche fêlée.</li><li><b>Proposée :</b> la tour sonne creux, plus sourde.</li></ul></td></tr>
+
+<tr><td class="nom">Éclat<small>C3.shard</small></td>
+<td class="c1"><b class="fn">k3shards</b>Éclats lancés en gerbe depuis le cœur.</td>
+<td class="c2"><b class="fn">counter3 · C3.shard</b>La déflagration absorbée est renvoyée à la tour en gerbe de sept traits.</td>
+<td class="pr">Garder.</td>
+<td class="dc"><ul><li><b>C1 :</b> gerbe de roche.</li><li><b>C2 :</b> gerbe dorée sur la tour.</li><li><b>Proposée :</b> rien.</li></ul></td></tr>
+
+<tr><td class="nom">Ondes sonores<small>C3.sonic</small></td>
+<td class="c1"><b class="fn">col3CnFx (cloche)</b>Ondes de cloche.</td>
+<td class="c2"><b class="fn">counter3 · C3.sonic</b>Une onde inverse part vers la tour, trois arcs dorés.</td>
+<td class="pr">Garder.</td>
+<td class="dc"><ul><li><b>C1 :</b> secousse.</li><li><b>C2 :</b> éclats à l'arrivée.</li><li><b>Proposée :</b> rien.</li></ul></td></tr>
+
+<tr><td class="nom">Éblouissement<small>C3.dazzle</small></td>
+<td class="c1"><b class="fn">col3CnFx (rage)</b>Cloche puis foudre sur la tête et le cœur.</td>
+<td class="c2"><b class="fn">counter3 · C3.dazzle</b>La lumière absorbée retourne au Phare central, grosse lueur qui grandit, secousse.</td>
+<td class="pr">Garder ; ajouter un instant de silence visuel juste avant la rupture.</td>
+<td class="dc"><ul><li><b>C1 :</b> orage, sol fendu.</li><li><b>C2 :</b> secousse, flash.</li><li><b>Proposée :</b> pause d'une demi-seconde, puis flash.</li></ul></td></tr>
+
+<tr><td class="nom">Sans dessin propre<small>fouet, anneau, pluie, vague du Roi, croisement, marée</small></td>
+<td class="c1"><b class="fn">col3CnFx</b>Rayon du sceptre générique.</td>
+<td class="c2"><b class="fn">counter3 (trait générique)</b>Trait doré (TAP) ou onde elliptique (HOLD) vers la cible, étincelle à l'arrivée.</td>
+<td class="pr">Donner à chacun une signature courte, une après l'autre, selon les priorités à valider.</td>
+<td class="dc"><ul><li><b>C1 :</b> n/a.</li><li><b>C2 :</b> rien de spécifique.</li><li><b>Proposée :</b> à décider.</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>3. Parade</h2>
+<table>
+<thead><tr><th style="width:11%">Parade</th><th class="c1">C1 équivalent</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor<br>C1 · C2 · proposée</th></tr></thead>
+<tbody>
+
+<tr><td class="nom">Parade d'un coup<small><span class="tag tap">TAP</span></small></td>
+<td class="c1"><b class="fn">k3domeTouche</b>Le coup paré frappe le dôme de la garde : un éclat bleu court sur son bord. Le dôme lui-même vient du jeu commun (LB.drawBlock).</td>
+<td class="c2"><b class="fn">GUARD_FX.arc</b>Un arc de lumière devant le Veilleur, tourné vers la menace, 0,2 s, étincelles au point d'impact, pas de bulle.</td>
+<td class="pr">Garder l'arc ; ajouter un éclat bleu bref sur sa pointe, comme le C1, pour une lecture commune entre chapitres.</td>
+<td class="dc"><ul><li><b>C1 :</b> éclat sur le bord du dôme.</li><li><b>C2 :</b> étincelles à l'impact.</li><li><b>Proposée :</b> micro-ondulation de l'eau au pied du Veilleur.</li></ul></td></tr>
+
+<tr><td class="nom">Parade tenue<small><span class="tag hold">HOLD</span></small></td>
+<td class="c1"><b class="fn">LB.drawBlock</b>Dôme bleu tenu tant que le geste dure, commun aux deux chapitres ; barre de récupération sous les pieds (drawRecoveryBar).</td>
+<td class="c2"><b class="fn">GUARD_FX.dome (LB.DOME_FX)</b>Dôme bleu qui apparaît après un court délai (pour qu'un tap ne le montre jamais), contour fin, remplissage léger, disparaît au relâchement.</td>
+<td class="pr">Garder ; vérifier à l'œil que le délai d'apparition ne gêne pas le faisceau.</td>
+<td class="dc"><ul><li><b>C1 :</b> éclat bleu sur le dôme.</li><li><b>C2 :</b> écume et étincelles au contact du faisceau ou de la vague.</li><li><b>Proposée :</b> rien de plus.</li></ul></td></tr>
+
+<tr><td class="nom">Apprentissage de la tenue<small>premier faisceau</small></td>
+<td class="c1"><b class="fn">drawHints3 (LB.cue)</b>Repère d'aide autour de la garde, jamais rouge.</td>
+<td class="c2"><b class="fn">GHOST_DOME + WARD_RING</b>Faisceau qui attend la tenue, dôme fantôme en pointillés, anneau du bouton qui pulse (Facile et Normal).</td>
+<td class="pr">Garder.</td>
+<td class="dc"><ul><li><b>C1 :</b> aucun.</li><li><b>C2 :</b> faisceau suspendu avant le Veilleur.</li><li><b>Proposée :</b> rien.</li></ul></td></tr>
+
+<tr><td class="nom">Fatigue de la garde<small>FATIGUE</small></td>
+<td class="c1"><b class="fn">drawRecoveryBar</b>Barre sous les pieds, repère d'aide.</td>
+<td class="c2"><b class="fn">FATIGUE (valeurs seules)</b>Le dôme tremble et son contour passe à l'ambre à 75 % du maximum ; éclate puis repos de 0,6 à 1,2 s selon la difficulté.</td>
+<td class="pr">Garder ; vérifier à l'œil que l'ambre se lit sur le fond sombre du récif.</td>
+<td class="dc"><ul><li><b>C1 :</b> barre de récupération.</li><li><b>C2 :</b> dôme qui éclate.</li><li><b>Proposée :</b> petite gerbe d'écume à l'éclatement.</li></ul></td></tr>
+</tbody>
+</table>
+</body>
+</html>
