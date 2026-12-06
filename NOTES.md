@@ -71,3 +71,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-06 · fix/hub-ecran-noir : « Commencer » masque l'écran et lève le voile avant le son, chaque étape est isolée ; la boucle de dessin se réarme toujours et saute un calque vide ; filet HUB_T.safe (1,2 s) qui force la mise en page et le dessin. Test : tests/hub-launch.js.
 
 - 2026-12-06 · fix/hub-ecran-noir (2) : bouton « Commencer » visible par défaut (plus de visibility:hidden), clic lié en tête du script. Cas « script interrompu » ajouté à tests/hub-launch.js.
+- 2026-12-06 : `LB.da.glow`/`vign` en sprites (`LB.DA_T`) ; `LB.cine` attache `LB.quality` au canvas et libère `LB.da` en fin de cinématique. Non repris : `lg` (C1 intro/outro), `glow`/dégradés propres du C2 (`41-beacon-da.js`, `63-cine-da.js`, `53`, `54`, `52`), arrêts différents.

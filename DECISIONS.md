@@ -210,3 +210,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 
 - 2026-12-06 · fix/hub-ecran-noir : hub, affichage indépendant du son, boucle de dessin résistante, filet à HUB_T.safe = 1,2 s (valeur à valider).
 - [2026-12-06 · Moteur : `LB.loop` (shared/js/10-loop.js), une seule boucle `requestAnimationFrame` ; une image sur deux sautée sur écran 100 Hz et plus (60 images/s à 120 Hz), natif sinon ; vitesse du jeu inchangée](docs/decisions/2026-12-06-boucle-60.md)
+- 2026-12-06 : Décision — cinématiques : `LB.da.glow` et `LB.da.vign` (`shared/js/22-da-kit.js`) recopient un sprite pré-rendu (au plus `LB.DA_T.max` canvas, libérés par `LB.da.free()`, appelé à la fin de chaque cinématique par `LB.cine`) ; `LB.quality.attach` posé sur le canvas de cinématique (shadowBlur ×0,5 sur tactile, sans le suivi adaptatif `watch`). Écart mesuré au pixel : 5/255 au plus.
