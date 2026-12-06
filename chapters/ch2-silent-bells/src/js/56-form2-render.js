@@ -27,7 +27,7 @@ function drawEcl(P,A,J,tentA,on,gapQ,LQ,sw){
   const piece=i=>{const q=Q(i),k=TOWER[i].k;if(q.hide)return;if(!FIXED(k)&&!D[i])link(q.x,q.y,q.z>=0);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(k==='sbell'?ecAim(i,q):q.r);if(q.sc)ctx.scale(q.sc,q.sc);PDRAW[k](.85,q.o);ctx.restore()};
   order.filter(i=>Q(i).z<0).forEach(piece);
   if(A&&A.z<0){link(A.x,A.y,false);drawAnchorQ(A)}
-  if(Ld){SBELLS.forEach((i,k)=>{if(D[i]&&!P[i].hide)link(P[i].x,P[i].y,P[i].z>=0)});drawLamps(Ld,1)}
+  if(Ld){SBELLS.forEach((i,k)=>{if(D[i]&&!P[i].hide)link(P[i].x,P[i].y,P[i].z>=0)})}
   if(J){jelly(J.x,J.y,J.r,on,rt);
     for(let k=0;k<8;k++){const a=k/8*Math.PI*2+rt*.3;ctx.save();ctx.globalAlpha=Math.max(.25,tentA);tent(J.x,J.y+10,J.x+Math.cos(a)*60,J.y+40+Math.sin(a)*30,J.x+Math.cos(a)*90,J.y+90,J.x+Math.cos(a)*100+Math.sin(rt*2+k)*14,J.y+140,3,.8*on);ctx.restore()}}
   if(gapQ){ctx.save();ctx.globalCompositeOperation='lighter';glow(gapQ.x,gapQ.y,60,'rgba(255,255,255,.9)',.8);ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(gapQ.x,gapQ.y,22+Math.sin(rt*10)*3,0,Math.PI*2);ctx.stroke();ctx.restore()}

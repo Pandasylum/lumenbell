@@ -139,12 +139,7 @@ const P3DA=(()=>{
       if(c.sp==='chunk'){if(tt>=.5&&!c.tq){c.tq=1;MUSIC.fx('ringTink')}const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
     garde();
     ctx.restore()}
-  /* parade (planche C2 P3, section 3) : un éclat bleu bref à la pointe de l'arc, comme au C1, et une ride au pied du Veilleur ; garde brisée par la fatigue : gerbe d'écume.
-     Dessin seulement, appelé par les deux formes (repère déjà translaté) ; l'arc lui-même reste celui du jeu (28-hero-draw.js). */
-  function garde(){const D=DA3(),X=x=>x-dx();
-    if(S.phase===3&&S.arc&&gt-S.arc.t0<.6){const u=gt-S.arc.t0,A=GUARD_FX.arc,k=u/(A.dur+.06);
-      if(k<1){const a=1-k,cx=X(HX+16),cy=GY-80-dy(),px=cx+Math.cos(S.arc.a)*A.r,py=cy+Math.sin(S.arc.a)*A.r;D.gl(ctx,px,py,36,'191,240,255',.95*a);
-        for(let i=0;i<4;i++){const an=i*Math.PI/2+.4,r=(8+14*D.eo(k))*a+3;D.ln(ctx,[[px-Math.cos(an)*r,py-Math.sin(an)*r],[px+Math.cos(an)*r,py+Math.sin(an)*r]],`rgba(226,248,255,${a})`,2.2)}}
-      D.ride(ctx,X(HX),u/.6,42,.8)}
-    if(S.phase===3&&S.domeBurst!=null&&gt-S.domeBurst<1)D.cratere(ctx,X(HX),gt-S.domeBurst,72,7)}
+  /* parade (planche C2 P3, section 3) : la garde est désormais commune aux trois phases (WX.garde, 46-water-fx.js : éclat bleu à la pointe de l'arc, ride au pied du Veilleur,
+     cratère sur la parade parfaite, gerbe d'écume si la garde est brisée). Elle dessine dans le repère du jeu : on annule ici la translation de la maquette. */
+  function garde(){ctx.save();ctx.translate(-dx(),-dy());WX.garde();ctx.restore()}
   return{ok,decor,tour,fx,garde}})();

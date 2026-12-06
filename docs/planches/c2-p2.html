@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche C2 · Phase II · L'Ancien de Rouille : sorts, contres, parade</title>
+<style>
+:root{--bg:#0d1417;--card:#131d21;--line:#26363c;--tx:#dbe8e6;--mut:#8fa6a3;--c1:#e8a56a;--c2:#7fd6e0;--pr:#f2e08a;--dc:#b6a6e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+p.lead,p.note{color:var(--mut);max-width:980px;margin:6px 0}
+p.note b{color:var(--tx)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#0a1114;position:sticky;top:0}
+th.c1{color:var(--c1)}th.c2{color:var(--c2)}th.pr{color:var(--pr)}th.dc{color:var(--dc)}
+td{background:var(--card)}
+td.nom{width:11%;background:#0a1114;font-weight:600}
+td.nom small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+td.pr{background:#1b1d12}
+td b.fn{display:block;font-weight:600;margin-bottom:3px;color:var(--tx)}
+td.c1 b.fn{color:var(--c1)}td.c2 b.fn{color:var(--c2)}
+td ul{margin:0;padding-left:16px}
+td li{margin:2px 0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:0 7px;margin-left:4px;color:var(--mut)}
+.tag.tap{color:#9fe3a8}.tag.hold{color:#8ec5ff}
+.tri td svg{display:block;border:1px solid var(--line)}
+.tri .cap{font-size:12px;color:var(--mut);margin-top:4px}
+.tri td{width:21%}.tri td.nom{width:11%}.tri td.dc{width:21%}
+@media(max-width:900px){table{table-layout:auto}th{position:static}}
+@media print{body{background:#fff;color:#000}td,td.nom,td.pr,th{background:#fff}}
+</style>
+</head>
+<body>
+<h1>Phase II du Chapitre II · L'Ancien de Rouille</h1>
+<p class="lead">Planche à valider avant tout code, au même format que celle de la P3. Colonnes : équivalent C1 (Fonderie, phase II), C2 actuel, C2 proposé et réaction du décor proposée. Planche statique : aucun jeu n'est modifié.</p>
+<p class="note"><b>Règles appliquées :</b> mêmes règles que la planche P3 validée. Tout effet de décor a lieu dans l'eau de cale, sur les planches inondées. Pas d'aide visuelle. Aucun timing ni aucune valeur de combat ne change. Ce qui tombe reste au sol. Règle du glas : l'onde reste autour de la cloche seulement, donc le glas ne laisse rien dans l'eau.</p>
+<p class="note"><b>Sources lues :</b> 64-prologue.js (générateur, effets et contres de l'Ancien), 24-backgrounds.js (cale, cloches en pendule) et, pour le C1, 40-p2-foundry-render.js (Fonderie). L'équivalent C1 désigne le geste le plus proche.</p>
+
+<h2>1. Sorts</h2>
+<table>
+<thead><tr><th style="width:11%">Sort C2</th><th class="c1">C1 équivalent (la Fonderie)</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Harpon et planche</td><td class="c1">Débris : un bloc de pierre lancé, à facettes, veiné de braise, qui traîne des braises.</td><td class="c2">Le harpon plante une planche, l'arrache, puis la lance en deux coups (clous qui s'allument). Copeaux à la plantation et à l'arrachage.</td><td class="pr">La planche ruisselle en vol : des gouttes s'en détachent, comme les braises du rocher au C1.</td><td class="pr">À l'arrachage, l'eau de cale gicle autour du trou. La planche cassée tombe dans l'eau et y flotte jusqu'à la fin de la série.</td></tr>
+<tr><td class="nom">Vague et poutre</td><td class="c1">Tornade de feu des ailes : un entonnoir qui emporte des braises.</td><td class="c2">La lame de mer (crête d'écume, rouleau, embruns), puis la poutre qui tombe.</td><td class="pr">Juste avant la vague, l'eau de cale se retire vers l'Ancien et découvre un instant les planches. C'est logique : la mer reprend son élan.</td><td class="pr">Après le passage de la vague, l'eau ruisselle entre les planches. Les cloches rouillées oscillent au passage de la crête.</td></tr>
+<tr><td class="nom">Combo de l'ancre</td><td class="c1">Griffes : trois lames et des entailles sur le bloc.</td><td class="c2">L'ancre levée tremble avec une lueur chaude, puis tombe avec sa comète (deux bandes de lumière).</td><td class="pr">Inchangé dans l'air.</td><td class="pr">Chaque impact de l'ancre soulève une gerbe et une onde dans l'eau. Sur un balayage, l'ancre laisse un sillage d'eau.</td></tr>
+<tr><td class="nom">Chaînes du plafond</td><td class="c1">Cri et ses chutes : des pierres qui tombent du haut.</td><td class="c2">Une chaîne descend du plafond en se balançant, avec sa lueur et son ombre au sol.</td><td class="pr">Inchangé.</td><td class="pr">À l'arrivée, l'eau éclabousse et des maillons restent dans l'eau.</td></tr>
+<tr><td class="nom">Rouille<small>nuage</small></td><td class="c1">Rage : cri, flammes découpées, fissures.</td><td class="c2">Un nuage brun, presque opaque, en volutes, qui couvre la cale, l'Ancien et le Veilleur. Les chaînes tremblent.</td><td class="pr">Inchangé (la lecture du nuage a été validée).</td><td class="pr">La rouille se dépose sur l'eau en une pellicule rousse qui dérive lentement.</td></tr>
+<tr><td class="nom">Lame de fond<small>rage 1</small></td><td class="c1">Grand coup de rage de la Fonderie : le creuset et sa coulée.</td><td class="c2">La grande lame de mer.</td><td class="pr">La cale se vide d'un coup vers l'Ancien, puis la lame repart, plus haute que la vague normale.</td><td class="pr">L'eau qui se retire laisse voir les épaves au fond, et les cloches sont tirées vers lui.</td></tr>
+<tr><td class="nom">Double vague<small>rage 2, Difficile</small></td><td class="c1">Rage 2.</td><td class="c2">Deux lames.</td><td class="pr">Deux retraits de l'eau, un avant chaque lame.</td><td class="pr">Même réaction que la Lame de fond, deux fois.</td></tr>
+<tr><td class="nom">Glas<small>dernier assaut</small></td><td class="c1">Glas : onde autour de la cloche seulement.</td><td class="c2">Les anneaux partent de la cloche de tête, et des chaînes tombent entre deux coups.</td><td class="pr">Inchangé (règle du glas).</td><td class="pr">Les chaînes tombées restent dans l'eau, comme ci-dessus. Le glas lui-même ne fait rien dans l'eau.</td></tr>
+</tbody></table>
+
+<h2>2. Contres (l'or monte au point faible)</h2>
+<table>
+<thead><tr><th style="width:11%">Contre</th><th class="c1">C1 équivalent</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Harpon</td><td class="c1">Débris : le bloc est renvoyé au bâton.</td><td class="c2">L'or remonte la chaîne (fer, hampe, poing, bras), puis va jusqu'au cœur.</td><td class="pr">Inchangé.</td><td class="pr">La chaîne ruisselle : des gouttes dorées tombent dans l'eau au passage de l'or.</td></tr>
+<tr><td class="nom">Vague</td><td class="c1">Ailes : le rayon déchire l'aile.</td><td class="c2">Une lame d'or court sur le pont, se brise à ses pieds et monte jusqu'au cœur.</td><td class="pr">La lame d'or fend l'eau de cale.</td><td class="pr">Elle laisse un sillage doré et lève des gerbes sur son passage.</td></tr>
+<tr><td class="nom">Lame de fond<small>rage</small></td><td class="c1">Fin de rage : le rayon coupe le câble du creuset.</td><td class="c2">Charge, silence, puis la lame d'ambre renvoyée, et l'apothéose.</td><td class="pr">Inchangé dans le rythme.</td><td class="pr">Derrière la lame d'ambre, l'eau se dresse en mur doré, puis retombe sur toute la cale.</td></tr>
+<tr><td class="nom">Rouille<small>rage</small></td><td class="c1">Coup ultime : la lumière sort par les fissures.</td><td class="c2">Un éclair déchire le nuage et va jusqu'au cœur. La moitié du Veilleur reste dégagée.</td><td class="pr">Inchangé.</td><td class="pr">La pellicule rousse s'ouvre en cercle doré autour du Veilleur et reste ouverte, comme le nuage.</td></tr>
+<tr><td class="nom">Combo de l'ancre</td><td class="c1">Griffes : éclat à bout portant.</td><td class="c2">La clochette du bâton sonne, et ses anneaux courent jusqu'à l'ancre pour faire vibrer la tête.</td><td class="pr">Inchangé.</td><td class="pr">Les anneaux courent aussi sur l'eau, en rides dorées, jusqu'au pied de l'Ancien.</td></tr>
+<tr><td class="nom">Glas renvoyé</td><td class="c1">—</td><td class="c2">Un écho passe de la cloche du Veilleur à celle de l'Ancien.</td><td class="pr">Inchangé.</td><td class="pr">Rien (règle du glas).</td></tr>
+<tr><td class="nom">Coup final</td><td class="c1">Coup final en foudre pleine.</td><td class="c2">Un fil tremblant relie les deux cloches, avec des résonances de plus en plus fortes.</td><td class="pr">Inchangé.</td><td class="pr">À chaque résonance, l'eau frissonne sous le fil, de plus en plus fort.</td></tr>
+</tbody></table>
+
+<h2>3. Parade</h2>
+<table>
+<thead><tr><th style="width:11%">Parade</th><th class="c1">C1</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Garde</td><td class="c1">Crochet bloqué : arc de lumière.</td><td class="c2">Arc de lumière de la garde tournée vers le dos (planche bloquée).</td><td class="pr">Même garde partagée qu'en P3 et en P1.</td><td class="pr">Une ride au pied du Veilleur, et un cratère d'eau sur la parade parfaite.</td></tr>
+</tbody></table>
+</body>
+</html>
