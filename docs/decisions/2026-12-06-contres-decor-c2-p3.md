@@ -22,3 +22,7 @@ Statut : **validée par Kevin le 6 déc. 2026 (planche section 6, contre du Gouf
 - Chaque contre passe par son élément : ricochet sur les vitres ; lanternes une à une ; récif éteint puis rallumé, anneau qui tinte ; bouée qui sonne en doré et écho vers le Phare ; or qui court sur la chaîne puis maillon qui saute, chaîne qui pend 1 s ; trait doré du boss au câble, câble qui claque, épave qui se balance.
 - Ondes sonores : `sonic` n'est plus lancé ; la réaction de brume (arcs dorés qui coupent la brume, anneaux d'écume) va sur le contre de la Tempête de cloches (validé par Kevin).
 - Pointillés du balancement retirés (aide visuelle refusée). Bâton du décor caché par la tour en combat : à surveiller (Kevin).
+
+## Mise en œuvre (3e passe, retour de Kevin : « dans l'eau, pas sur le terrain, cohérent avec la P2, style DA »)
+- Tous les éléments sont dans la mer, derrière le ponton : leur pied est caché par le sol, comme les épaves de fond de la P2. Coque, bouée, récif et bitte sont peints comme les pièces des maquettes (dégradés, plans de lumière, liseré, bernacles, algues), aux couleurs de la mer ; bitte et chaîne en rouille comme les ancres.
+- Seuls l'épave suspendue et la brume restent au-dessus du ponton (suspendue au câble ; brume sur l'eau).
