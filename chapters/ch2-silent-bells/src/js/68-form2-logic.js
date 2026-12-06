@@ -146,8 +146,14 @@ function drawEclGame(){
   ctx.restore();
   // sound waves (tap per wave): concentric crescents coming from the tower; small bells and knells falling on the Watcher (taps)
   for(const th of sonics){const u=clamp((gt-th.t0)/(th.ti-th.t0),0,1),x=lerp(LX-60,hit.x,eout(u));
-    if(th.done){const q=(gt-th.okT)/.3;if(q>=1)continue;ctx.save();ctx.globalAlpha=1-q;ctx.strokeStyle=th.res==='ok'?`rgb(${COUNTER3.col})`:'#eafcff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(hit.x,hit.y,20+50*q,0,Math.PI*2);ctx.stroke();if(th.res==='ok'){ctx.lineWidth=2;ctx.beginPath();ctx.arc(hit.x,hit.y,10+30*q,0,Math.PI*2);ctx.stroke()}ctx.restore();if(!th.bf){th.bf=1;burst(hit.x,hit.y,th.res==='ok'?12:8,'#dff8ff',5,.5)}continue}
-    ctx.save();for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(190,240,255,${.8-i*.2})`;ctx.lineWidth=4-i;ctx.beginPath();ctx.ellipse(x+i*14,hit.y,16+i*5,70+i*6,0,Math.PI*.55,Math.PI*1.45);ctx.stroke()}ctx.restore()}
+    if(th.done){const q=(gt-th.okT)/.3;if(q>=1)continue;ctx.save();ctx.globalAlpha=1-q;ctx.strokeStyle=th.res==='ok'?`rgb(${COUNTER3.col})`:'#eafcff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(hit.x,hit.y,20+50*q,0,Math.PI*2);ctx.stroke();if(th.res==='ok'){ctx.lineWidth=2;ctx.beginPath();ctx.arc(hit.x,hit.y,10+30*q,0,Math.PI*2);ctx.stroke()}ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(hit.x,hit.y+80,16+44*q,4+8*q,0,0,Math.PI*2);ctx.stroke();ctx.restore();if(!th.bf){th.bf=1;burst(hit.x,hit.y,th.res==='ok'?12:8,'#dff8ff',5,.5)}continue}
+    ctx.save();
+    // readable path: ring where it leaves the tower, faint lane along the ground, ground mark that tightens on the Watcher (strokes only)
+    const gy=hit.y+80,k=u*u;
+    ctx.strokeStyle=`rgba(190,240,255,${.5*(1-u)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(LX-60,gy,18+14*u,5+3*u,0,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='rgba(190,240,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(LX-60,gy);ctx.lineTo(hit.x,gy);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,200,130,${.35+.55*k})`;ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(hit.x,gy,34-16*k,8-3*k,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    for(let i=0;i<3;i++){ctx.strokeStyle=i?`rgba(190,240,255,${.8-i*.2})`:`rgba(${255-65*(1-k)|0},${240-40*k|0},${255-125*k|0},.95)`;ctx.lineWidth=5-i;ctx.beginPath();ctx.ellipse(x+i*14,hit.y,16+i*5,70+i*6,0,Math.PI*.55,Math.PI*1.45);ctx.stroke()}ctx.restore()}
   // small bells: the knells still fall from above; the bells of the rage 1 are THROWN from the Phare (J), blocked or not they fly back to him and are thrown again
   for(const th of sbls){const sc=th.knell?1.5:1,O=th.thr?J:null,end={x:th.x,y:hit.y-30},RB=BEACON_FX.rain.back;
     const bell=(x,y,r,s,a,col)=>{ctx.save();ctx.globalCompositeOperation='lighter';glow(x,y,34*s,col,.55*a);ctx.restore();ctx.save();ctx.globalAlpha=a;drawP('sbell',x,y,r,.85,s);ctx.restore()};
