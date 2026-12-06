@@ -490,7 +490,10 @@ function fouet(c,t,t0,ti){const i=1,w=TOURS[i];if(t<=t0||t>=ti+.7)return;const A
   const haut=[[TX-60,w.y-6],[TX-130,w.y-120],[TX-250,w.y-190],[TX-250,w.y-70]],coup=[[TX-60,w.y-6],[TX-170,w.y-90],[TX-300,IMP.y-110],[IMP.x,IMP.y]];
   const base=[A_[3],A_[2],A_[1],A_[0]];const mix_=(P,Q,k)=>P.map((p,j)=>[lp(p[0],Q[j][0],k),lp(p[1],Q[j][1],k)]);
   const src=[A_[0],A_[1],A_[2],A_[3]];const ordre=src[3][0]<src[0][0]?src:base;
-  let P;if(t<ti-.28)P=mix_(ordre,haut,eio(S01(t,t0,ti-.28-t0)));else if(t<ti)P=mix_(haut,coup,ei(S01(t,ti-.28,.28)));else P=mix_(coup,ordre,eio(S01(t,ti+.04,.66)));
+  const pose=g=>g<ti-.28?mix_(ordre,haut,eio(S01(g,t0,ti-.28-t0))):g<ti?mix_(haut,coup,ei(S01(g,ti-.28,.28))):mix_(coup,ordre,eio(S01(g,ti+.04,.66)));
+  const P=pose(t);
+  if(t>ti-.28&&t<ti+.18){const pts=[];for(let j=0;j<=6;j++){const g=Math.max(ti-.28,t-j*.03);pts.push(pose(g)[3])}   // traînée courte : la pointe sur ses 6 derniers pas, qui s'efface avec le geste
+    const fin=1-S01(t,ti,.18);for(let j=0;j<6;j++)ln(c,[pts[j],pts[j+1]],`rgba(207,247,239,${.5*fin*(1-j/6)})`,7*(1-j/6)+1)}
   chair(c,[[TX,G-262],[TX-40,w.y-70],[P[0][0]+30,P[0][1]-30],P[0]],w.e*1.2,.9);chair(c,P,w.e*1.5,.22)}
 /* une pierre de la tour : l'anneau tremble sur son étage (t0..tl), vole en cloche (tl..ti), puis retourne à sa place (okT..+.8) */
 function pierre(c,t,t0,tl,ti,okT,nom){const o=POSEB()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
@@ -545,7 +548,8 @@ const RIPF={
  kwave(c,k){vagueOr(c,k*1.2,TX-90,130)},
  tide(c,k){if(k>-.3&&k<1.4)recifBrise(c,k,eo(S01(k,-.3,.25)));vagueOr(c,k*1.2,TX-90,150)},
  night(c,k){if(k<=0)return;if(k<.5)gl(c,...L0(),900*k,OR,.8*(1-k));arcP(c,L0(),[MIDX()+10,20],SOMMET(),(k-.2)*1.7,9)},
- morse(c,k){if(k>0&&k<.45)ln(c,[L0(),boucheL(1)],OC(1),11);[[.5,0],[.72,1]].forEach(([a,i])=>{if(k>a&&k<a+.14)ln(c,[L0(),boucheL(i)],OC(1),5)});sparks(c,...SOMMET(),(k-.85)/.4,18,90,'#fff3c4',2)},
+ morse(c,k){if(k>0&&k<.45)ln(c,[L0(),boucheL(1)],OC(1),11);[[.5,0],[.72,1]].forEach(([a,i])=>{if(k>a&&k<a+.14)ln(c,[L0(),boucheL(i)],OC(1),5)});sparks(c,...SOMMET(),(k-.85)/.4,18,90,'#fff3c4',2);
+  [[0,.45],[.5,.14],[.72,.14]].forEach(([a,d])=>{const u=(k-a)/(d+.3);if(u>0&&u<1)ring(c,IMP.x+30,G+4,24+120*eo(u),6+26*eo(u),`rgba(159,242,255,${.6*(1-u)})`,3*(1-u)+1)})},   // anneau d'eau : un par signal, il s'élargit et s'efface (ligne seule, pas de lueur)
  dazzle(c,k){if(k<=0||k>1.2)return;const e=cl(k*1.5);ln(c,[L0(),[lp(LAMP.x,SOMMET()[0],e),lp(LAMP.y,SOMMET()[1],e)]],OC(1-S01(k,.85,.35)),8+34*cl(k));gl(c,...SOMMET(),60+200*cl(k),OR,e*(1-S01(k,.85,.35)));gl(c,...L0(),90,OR,1-k)}};
 const RIPP={bolt:o=>boucheL(o.lamp),beam:o=>boucheL(o.lamp),spike:()=>[TX-60,G-70],whip:()=>[TX-40,G-190],chunk:()=>[TX-40,G-170],kwave:()=>[TX-60,G-60],tide:()=>[TX-60,G-60],night:SOMMET,morse:SOMMET,dazzle:SOMMET};
 /* la grande foudre des contres de rage et de l'ultime : le ciel se charge, puis trois frappes d'or et de blanc tombent sur le point d'impact,
@@ -633,7 +637,7 @@ function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%
   c.restore()}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
-const X={K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
+const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
 return{fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

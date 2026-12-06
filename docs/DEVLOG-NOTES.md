@@ -585,6 +585,22 @@
 - Ce que le joueur verra (hub, APK) : plus de bouton « Commencer » qui traîne avant le hub ; l'écran de démarrage n'affiche son bouton que lorsque le hub est prêt, sur un fond sombre sans flash.
 - Ce que le joueur verra (Chapitre II) : sur la carte d'intro de phase (ex. « Phase III · Le Clocher »), le bouton « Commencer »/« Continuer » est centré au lieu d'être collé à gauche (aussi au Chapitre I), y compris sur mobile en portrait.
 - Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
+- Ce que le joueur verra : rien pour l'instant (audit du moteur en lecture seule, aucun changement de code ni de jeu).
 
 - 2026-12-03 : Ce que le joueur verra : rien de changé à l'écran (consignes internes seulement).
 - 2026-12-06 : Ce que le joueur verra : rien de changé à l'écran ni au son (audit documenté dans `docs/AUDIT-SON.md`).
+
+- 2026-12-06 : Ce que le joueur verra : rien de changé à l'écran (planche de comparaison C1/C2 de la phase III ajoutée dans docs/planches).
+- Le hub ne s'affiche plus jamais en écran noir après « Commencer » : l'affichage ne dépend plus du son ni d'une ressource lente, et un filet l'affiche de force si besoin.
+- Le bouton « Commencer » du hub est visible dès l'ouverture et reste utilisable même si le chargement du hub est interrompu.
+- Ce que le joueur verra : sur un écran 120 Hz, le jeu et les cinématiques tournent à 60 images/s (moins de chauffe et de saccades sur mobile) ; la vitesse du jeu et les écrans 60 et 90 Hz ne changent pas.
+- 2026-12-06 : Ce que le joueur verra : les cinématiques (intro et fin) s'affichent comme avant, mais saccadent moins sur mobile (lueurs allégées comme dans le jeu, lueurs et vignette pré-rendues).
+- 2026-12-06 : Ce que le joueur verra (hub) : l'écran « Commencer » apparaît en fondu court une fois les polices prêtes, sans style ni police provisoires ; jamais invisible plus de ~0,8 s.
+- 2026-12-06 : Ce que le joueur verra : retour à l'état d'avant la PR #242 ; les cinématiques (intro et fin) reprennent leur préchauffage d'origine, sans changement visible en jeu.
+- 2026-12-06 : Ce que le joueur verra : rien pour l'instant (décision validée, implémentation après le verdict APK sur le lag).
+- 2026-12-06 : Ce que le joueur verra : dans l'intro du Chapitre II, plans 4 et 5, la silhouette sombre d'une méduse géante se forme derrière le phare et monte jusqu'à 35 % pendant le dernier tiers, avant le titre ; en mouvement réduit, elle reste affichée, fixe.
+- 2026-12-06 : Ce que le joueur verra : en mouvement réduit, les flashs blancs des cinématiques du Chapitre II sont plus doux ; dans le combat du Phare, un anneau d'eau s'élargit sous le Morse à chaque signal et le fouet de la Sans-Fond laisse une courte traînée.
+- Rien ne change à l’écran du joueur : planche de travail seulement (contres et décor, C2 phase III).
+- 2026-12-06 : Ce que le joueur verra : rien à l'écran ; inventaire de docs seulement (docs/SONS-C2.md, colonne Synthétique ajoutée dans docs/SONS-C1.md).
+
+- Planche C2 P3 : la bouée de la Grande cloche est basse et trapue, bande brun-rouille, cage en pyramide ouverte. Seule la cloche bouge : elle se balance à l'annonce et à l'impact, droite au contre. Aucune lueur.
