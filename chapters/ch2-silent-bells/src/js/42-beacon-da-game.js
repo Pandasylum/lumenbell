@@ -1,3 +1,10 @@
+/* décor qui réagit au contre (planche docs/planches/c2-p3.html section 6, décision 2026-12-06-contres-decor-c2-p3) : dessin seulement, aucune règle ni fenêtre touchée.
+   Secondes ; `a` = part de l'instant d'impact du contre (hitAt) où le décor réagit. vitre = vitre claire après le passage du rayon ; baton = lueur du bâton ;
+   lant = lanternes des épaves (une toutes les `gap` s, éteintes avec la lampe, COUNTER3.lampOut, en `fade`) ; recif = récif du milieu éteint à `off` x hitAt, rallumé `on` s après l'impact ;
+   bouee = balancement de la cloche à l'annonce (`agite` rad) et aux coups (`frappe` rad), traits dorés `sonne` s au contre ; chaine = mou au repos (`mou` px), le maillon saute (`lien` s), la chaîne pend `pend` s
+   (durée du contre actuel) puis revient en `retour`, la bitte vibre `vib` s ; epave = coupe du câble `coupe` s, balancement `balance` s d'amplitude `amp` rad */
+const DECO_FX={vitre:.45,baton:.6,lant:{gap:.3,fade:.35},recif:{off:.55,on:.15,fade:.5},
+  bouee:{a:.45,sonne:.8,agite:.2,frappe:.3},chaine:{a:.55,lien:.5,pend:1,retour:.3,vib:.6,mou:10},epave:{a:.5,coupe:.5,balance:1.8,amp:.22}};
 /* Phase III · forme I : le combat du Phare dans la direction artistique des maquettes (c2-combats « P3 · le Phare » + A18).
    Le dessin est dans 41-beacon-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé,
    les temps, fenêtres, rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt, COUNTER3, R_CNT).
@@ -18,7 +25,30 @@ const P3DA=(()=>{
     if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
   const lampeContre=c=>c.sp==='bolt'?c.side:c.sp==='beam'?1-c.side:0;
-  function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton);
+  /* état du décor ajouté (formes I et II) : objets réutilisés d'une image à l'autre */
+  let DK={src:null};
+  const DQ={vitres:[0,0,0],lant:[0,0,0],baton:0,recif:null,RF:{off:0,on:0},bouee:{cl:0,or:0,echo:null},bitte:{sag:10,tr:0,vib:0,pend:0,or:0,etin:0,lien:0,fin:null},epave:{th:0,coupe:0,trace:0}},DO={deco:DQ};
+  function decoEtat(){const F=DECO_FX,c=S.cnt,Q=DQ,B=Q.bouee,K=Q.bitte,E=Q.epave;
+    if(c&&c.k===3&&c!==DK.src)DK={src:c,t0:c.t,hit:c.hitAt||.5,sp:c.rage?null:c.spell,f2:S.form===2};
+    if(DK.src&&(gt<DK.t0||gt-DK.t0>DK.hit+3))DK={src:null};
+    const sp=DK.src?DK.sp:null,tt=DK.src?gt-DK.t0:0,h=DK.hit||.5;
+    for(let i=0;i<3;i++){Q.vitres[i]=0;Q.lant[i]=0}Q.baton=0;Q.recif=null;B.cl=B.or=0;B.echo=null;
+    K.sag=F.chaine.mou;K.tr=K.vib=K.pend=K.or=K.etin=K.lien=0;K.fin=S.form===2?[LX-150,452]:[548,458];   // bout côté Phare, repère du décor (forme I : là où finit l'amarre de la tour)E.th=E.coupe=E.trace=0;
+    if(sp==='beam'&&!DK.f2){for(let i=0;i<3;i++){const s=(2*i+1)/6*h;if(tt>=s)Q.vitres[i]=1-clamp((tt-s)/F.vitre,0,1)}if(tt>=h)Q.baton=1-clamp((tt-h)/F.baton,0,1)}
+    else if(sp==='bolt'&&!DK.f2){const end=h+COUNTER3.lampOut;for(let i=0;i<3;i++){const s=h+i*F.lant.gap;Q.lant[i]=tt<s?0:tt<end?clamp((tt-s)/.08,0,1):1-clamp((tt-end)/F.lant.fade,0,1)}}
+    else if(sp==='chunk'&&!DK.f2){const R=F.recif,s0=R.off*h,s1=h+R.on,f=Q.RF;f.off=tt<s0?0:tt<s1?clamp((tt-s0)/.15,0,1):1-clamp((tt-s1)/R.fade,0,1);f.on=tt<s1?0:1-clamp((tt-s1)/(R.fade*1.6),0,1);if(f.off>0||f.on>0)Q.recif=f}
+    else if(sp==='bell'&&DK.f2){const s=F.bouee.a*h;if(tt>=s){const u=tt-s;B.or=1-clamp(u/F.bouee.sonne,0,1);B.cl=0;if(u<1.3)B.echo=u}}
+    else if(sp==='anchor'&&DK.f2){const Z=F.chaine,s=Z.a*h;if(tt>=s){const u=tt-s;K.lien=u<Z.lien?u/Z.lien:0;K.pend=u<Z.pend?clamp(u/.2,0,1):1-clamp((u-Z.pend)/Z.retour,0,1);K.vib=1-clamp(u/Z.vib,0,1);K.or=K.vib}}
+    else if(sp==='shard'&&DK.f2){const Z=F.epave,s=Z.a*h;if(tt>=s){const u=tt-s;E.coupe=u<Z.coupe?Math.max(.001,u/Z.coupe):0;if(u<Z.balance){E.th=Z.amp*Math.exp(-u*1.6)*Math.sin(u*7.5);E.trace=1-u/Z.balance}}}
+    /* annonces (gris, sans son) : la bouée s'agite sous la grande cloche, la chaîne se tend sous l'ancre */
+    if(S.form===2&&!B.or)for(const th of S.threats){
+      if(th.k==='trap'&&gt>=th.t0&&gt<th.tb+.5){const fin=1-clamp((gt-th.tb)/.5,0,1);if(gt<th.ta){const a=F.bouee.agite*clamp((gt-th.t0)/.3,0,1);B.cl=Math.sin(gt*9+1)*a*1.6}
+        else{const a=F.bouee.frappe*fin;B.cl=Math.sin(gt*13+1)*a*1.4}}}
+    if(S.form===2&&!K.pend)for(const th of S.threats){
+      if(th.k==='moon'&&gt>=th.t0&&gt<th.ts+th.D+.4){const k=clamp((gt-th.t0)/.4,0,1);K.sag=Math.min(K.sag,F.chaine.mou*(1-k)+1);K.tr=Math.max(K.tr,1.2*k)}
+      else if(th.k==='anch'&&gt>=th.t0-.4&&gt<th.ti+.3){K.sag=1;K.tr=Math.max(K.tr,1.4);if(gt>=th.tl)K.etin=((gt-th.tl)*3)%1}}
+    return DO}
+  function decor(sansBaton){const D=DA3();D.decor(ctx,rt,GY-MG,sansBaton,decoEtat());
     const m=ok()?morseK():0;if(m>0){ctx.save();ctx.translate(0,GY-MG);ctx.fillStyle=`rgba(1,4,8,${.88*m})`;ctx.fillRect(-60,374,1080,MG+8-374);   // Morse : la mer s'aplatit et noircit
       ctx.fillStyle=`rgba(150,220,214,${.35*m})`;ctx.fillRect(-60,376,1080,1.5);ctx.restore()}}
   /* rages de la partie 1 (refonte du 1er décembre 2026) : fenêtres de temps lues sur les menaces, dessin seulement */
@@ -124,7 +154,7 @@ const P3DA=(()=>{
         D.vagueP(ctx,gt,th.ts,X(Math.min(LX-110,940-1000*s)),maree?104:96)}}}
     const c=contre();
     if(c){const tt=gt-c.t0,lamp=lampeContre(c);
-      D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri)});
+      D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri),dx:dx()});
       if(!c.sh&&tt>=c.hitAt&&(c.sp==='night'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
       if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}}   // la lampe touchée s'éteint 1 s (règle du jeu)
     ctx.restore()}
