@@ -487,9 +487,9 @@ function brume(c,t,q){const A=q.arcs||[];c.lineCap='round';
   for(const[x0,y,l]of BRUME){const x=x0+Math.sin(t*.25+y)*16,segs=[[x,x+l]];
     for(const a of A){if(a.x==null)continue;for(let i=segs.length-1;i>=0;i--){const[s,e]=segs[i];if(a.x+16>s&&a.x-16<e){segs.splice(i,1,[s,a.x-16],[a.x+16,e])}}}
     c.strokeStyle='rgba(200,240,230,.2)';c.lineWidth=2;for(const[s,e]of segs){if(e-s<4)continue;c.beginPath();c.moveTo(s,y);for(let k=s;k<=e;k+=8)c.lineTo(k,y+Math.sin(k*.08+t)*2);c.stroke()}}
-  for(const a of A){if(a.x==null)continue;const u=a.u;c.strokeStyle=`rgba(${OR},${.3*(1-u*.6)})`;c.lineWidth=12;c.beginPath();c.ellipse(a.x,380,24,78,0,-Math.PI*.42,Math.PI*.42);c.stroke();
+  for(const a of A){if(a.x==null)continue;const u=a.p;c.strokeStyle=`rgba(${OR},${.3*(1-u*.6)})`;c.lineWidth=12;c.beginPath();c.ellipse(a.x,380,24,78,0,-Math.PI*.42,Math.PI*.42);c.stroke();
     c.strokeStyle=`rgba(${OR},${1-u*.6})`;c.lineWidth=4;c.stroke();c.lineWidth=2.4;c.beginPath();c.ellipse(a.x-14,380,20,68,0,-Math.PI*.4,Math.PI*.4);c.stroke()}
-  for(const r of q.ecume||[]){const u=r.u;if(u<=0||u>=1)continue;ring(c,r.x,462,20+60*eo(u),4+9*eo(u),`rgba(${OR},${.85*(1-u)})`,2.6*(1-u)+.6)}}
+  for(const r of q.ecume||[]){const u=r.p;if(u<=0||u>=1)continue;ring(c,r.x,462,20+60*eo(u),4+9*eo(u),`rgba(${OR},${.85*(1-u)})`,2.6*(1-u)+.6)}}
 /* les réactions du décor au contre (o.deco du jeu) : vitres, lanternes, bâton, récif */
 function decoContre(c,q,sansBaton){
   if(q.recif){const r=q.recif,p=recifP();if(r.off>0){c.fillStyle=`rgba(2,8,10,${.9*r.off})`;c.fill(p);c.strokeStyle=`rgba(2,8,10,${r.off})`;c.lineWidth=2;c.stroke(p)}
