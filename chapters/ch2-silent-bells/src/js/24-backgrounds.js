@@ -82,6 +82,8 @@ return{layerA,layerAFin:()=>layerA(true),layerC,lights,LANT,chaine,CLOCHES,cloch
    begins with the impact, in step with it, then dies down by itself (decay, s). Looks only: nothing in the game reads it. */
 const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
 let cloT=null,cloSh=0,cloS=null;
+/* poussée donnée aux cloches par la réaction de l'eau (46-water-fx.js) : sens > 0 vers la droite (l'Ancien), k = force relative d'un coup d'écran */
+function cloKick(sens,k){if(!cloS)return;const K=CLOCHE_T;CALE.CLOCHES.forEach((_c,i)=>{const w=2*Math.PI/K.per[i];cloS[i].v-=sens*k*K.kick*w})}
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
   if(!cloS)cloS=CALE.CLOCHES.map(()=>({a:0,v:0}));
   const sh=S.shake||0,d=sh-cloSh;cloSh=sh;const kick=d>K.min?Math.min(1,d/K.full):0;

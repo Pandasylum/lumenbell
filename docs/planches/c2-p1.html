@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche C2 · Phase I · La Voix Creuse : sorts, contres, parade</title>
+<style>
+:root{--bg:#0d1417;--card:#131d21;--line:#26363c;--tx:#dbe8e6;--mut:#8fa6a3;--c1:#e8a56a;--c2:#7fd6e0;--pr:#f2e08a;--dc:#b6a6e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+p.lead,p.note{color:var(--mut);max-width:980px;margin:6px 0}
+p.note b{color:var(--tx)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#0a1114;position:sticky;top:0}
+th.c1{color:var(--c1)}th.c2{color:var(--c2)}th.pr{color:var(--pr)}th.dc{color:var(--dc)}
+td{background:var(--card)}
+td.nom{width:11%;background:#0a1114;font-weight:600}
+td.nom small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+td.pr{background:#1b1d12}
+td b.fn{display:block;font-weight:600;margin-bottom:3px;color:var(--tx)}
+td.c1 b.fn{color:var(--c1)}td.c2 b.fn{color:var(--c2)}
+td ul{margin:0;padding-left:16px}
+td li{margin:2px 0}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:0 7px;margin-left:4px;color:var(--mut)}
+.tag.tap{color:#9fe3a8}.tag.hold{color:#8ec5ff}
+.tri td svg{display:block;border:1px solid var(--line)}
+.tri .cap{font-size:12px;color:var(--mut);margin-top:4px}
+.tri td{width:21%}.tri td.nom{width:11%}.tri td.dc{width:21%}
+@media(max-width:900px){table{table-layout:auto}th{position:static}}
+@media print{body{background:#fff;color:#000}td,td.nom,td.pr,th{background:#fff}}
+</style>
+</head>
+<body>
+<h1>Phase I du Chapitre II · La Voix Creuse</h1>
+<p class="lead">Planche à valider avant tout code, au même format que celle de la P3. Colonnes : équivalent C1 (Pont, phase I), C2 actuel, C2 proposé et réaction du décor proposée. Planche statique : aucun jeu n'est modifié.</p>
+<p class="note"><b>Règles appliquées :</b> mêmes règles que la planche P3 validée. Tout effet de décor a lieu dans l'eau du sol de la salle (là où tombent déjà les larmes et où sonne le glas sous la trappe). Rien sur le terrain et aucune aide visuelle (pas de pointillés ni de repère). Aucun timing ni aucune valeur de combat ne change. Les contres restent en ambre, sans flash ni voile (décision du 30/11) : on ajoute seulement leur trace dans l'eau.</p>
+<p class="note"><b>Sources lues :</b> 64-prologue.js (générateur de la Voix), 44-counters-help-frame.js (contres), 24-backgrounds.js (salle) et, pour le C1, 32-p1-bridge-render.js. L'équivalent C1 désigne le geste le plus proche, pas une copie.</p>
+
+<h2>1. Sorts</h2>
+<table>
+<thead><tr><th style="width:11%">Sort C2</th><th class="c1">C1 équivalent (le Pont)</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Volée d'orbes<small>réelles et illusions</small></td><td class="c1">Jet de flammes : la flamme sort de la gueule et a un vrai volume, avec des braises qui retombent.</td><td class="c2">Les orbes violettes se chargent devant le visage, puis volent. L'illusion est un reflet.</td><td class="pr">La charge aspire de fines gouttes qui montent de l'eau vers le visage. Chaque orbe laisse un court sillage mauve. Réelles et illusions restent dessinées de la même façon (la lecture ne change pas).</td><td class="pr">Le reflet de chaque orbe glisse sur l'eau sous elle. Une orbe parée éclabousse au pied du Veilleur. Une illusion dissoute retombe en gouttes violettes qui font des ronds dans l'eau.</td></tr>
+<tr><td class="nom">Plainte<small>larmes et vague</small></td><td class="c1">Coup de marteau au sol : choc, poussière, le pont vibre.</td><td class="c2">Les larmes tombent dans l'eau et forment une flaque. La vague traverse la salle, puis l'Illusion en relance une en sens inverse.</td><td class="pr">La vague soulève vraiment l'eau : une crête claire passe sous les pieds du Veilleur. La seconde vague, celle de l'Illusion, est plus pâle mais aussi nette.</td><td class="pr">Au passage de la crête, le reflet des miroirs ondule dans l'eau. Les fêlures des miroirs proches luisent un instant en violet.</td></tr>
+<tr><td class="nom">Pluie d'éclats<small>un miroir explose</small></td><td class="c1">Météore : un bloc qui laisse une traînée, puis un impact qui reste au sol.</td><td class="c2">Le miroir explose. Les éclats errent, se posent, puis foncent l'un après l'autre. Le miroir brisé disparaît pour de bon.</td><td class="pr">Chaque éclat laisse un fil de lumière froide pendant sa descente.</td><td class="pr">Un éclat paré ou esquivé tombe dans l'eau : un plouf, une ride, puis il luit au fond et s'éteint en 2 s. Le cadre vide du miroir ruisselle quelques secondes.</td></tr>
+<tr><td class="nom">Le Cri<small>rage 1</small></td><td class="c1">Cri du Colosse : il se ramasse, se redresse en rugissant, et un voile sombre tombe.</td><td class="c2">Quatre cris réels, puis le cercle des échos.</td><td class="pr">Pendant chaque cri, l'eau se creuse sous la Voix (le son appuie sur l'eau).</td><td class="pr">Chaque cri lance une onde concentrique sur l'eau qui file vers le Veilleur. Des gouttes tombent du plafond et les miroirs frémissent.</td></tr>
+<tr><td class="nom">Les Échos<small>rage 2</small></td><td class="c1">Rage 2 : flammes découpées, fissures de braise.</td><td class="c2">L'écho, puis les deux reflets qui éclatent l'un après l'autre en lâchant leurs éclats.</td><td class="pr">Les reflets sortent de leur propre reflet dans l'eau : ils se lèvent de la surface au lieu d'apparaître d'un coup.</td><td class="pr">Quand un reflet éclate, ses éclats retombent dans l'eau en pluie de ronds.</td></tr>
+<tr><td class="nom">Danse des miroirs<small>dernier assaut</small></td><td class="c1">Dernier assaut : enchaînement long, sans temps mort.</td><td class="c2">La volée traverse les miroirs, puis chaque miroir explose en éclats.</td><td class="pr">Chaque miroir traversé s'allume brièvement en violet au passage de l'orbe.</td><td class="pr">Le reflet du miroir allumé apparaît dans l'eau en même temps que lui. Son explosion fait pleuvoir des ronds dans l'eau, comme pour la pluie d'éclats.</td></tr>
+</tbody></table>
+
+<h2>2. Contres (ambre, dessin du 30/11 gardé)</h2>
+<table>
+<thead><tr><th style="width:11%">Contre</th><th class="c1">C1 équivalent</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Volée</td><td class="c1">Estoc : éclat à bout portant, éclats et fissure sur le Colosse, il oscille.</td><td class="c2">Un anneau de perles se resserre autour du Veilleur, puis part d'un bloc vers la Voix.</td><td class="pr">Inchangé.</td><td class="pr">Les perles rasent l'eau en partant et y laissent un sillage d'ambre. Une ride d'ambre s'ouvre sous la Voix à l'impact.</td></tr>
+<tr><td class="nom">Pluie</td><td class="c1">Bague : la lumière revient et le Colosse ploie.</td><td class="c2">Des étincelles partent de la lanterne.</td><td class="pr">Inchangé.</td><td class="pr">Le reflet des étincelles court sur l'eau. Les éclats encore posés au fond se rallument en ambre au moment de l'impact.</td></tr>
+<tr><td class="nom">Plainte</td><td class="c1">Tête : coup à la gueule, éclair, étoile d'impact.</td><td class="c2">L'écho de la clochette remonte vers la Voix et ses larmes se changent en or. Ancien retour : contre « à revoir ».</td><td class="pr">Les ondes de la clochette courent d'abord sur l'eau jusqu'à la Voix, puis montent jusqu'à son visage (chemin plus lisible).</td><td class="pr">Les larmes d'or tombent dans l'eau en tintant, avec de petites rides dorées.</td></tr>
+<tr><td class="nom">Cri</td><td class="c1">Fin de rage : il ploie, la lumière s'éteint en lui.</td><td class="c2">Un dôme d'ambre et une arche fêlée. Le dôme envoie ses anneaux de choc dans la salle.</td><td class="pr">Le bord du dôme se pose sur l'eau.</td><td class="pr">Chaque anneau de choc devient une ride d'ambre qui file jusqu'aux murs.</td></tr>
+<tr><td class="nom">Échos</td><td class="c1">Orbe : coup au cœur avec gros éclats.</td><td class="c2">Le reflet du Veilleur dans l'eau frappe la Voix par en dessous, avec une colonne d'ambre.</td><td class="pr">La colonne arrache une gerbe d'eau en montant.</td><td class="pr">L'eau retombe en pluie dorée autour de la Voix.</td></tr>
+<tr><td class="nom">Danse</td><td class="c1">Coup final : la lumière sort par les fissures.</td><td class="c2">Ricochet sur 3 miroirs.</td><td class="pr">Inchangé.</td><td class="pr">Chaque miroir touché projette un reflet ambre dans l'eau, et les trois reflets se suivent sur la surface.</td></tr>
+</tbody></table>
+
+<h2>3. Parade</h2>
+<table>
+<thead><tr><th style="width:11%">Parade</th><th class="c1">C1</th><th class="c2">C2 actuel</th><th class="pr">C2 proposé</th><th class="dc">Réaction du décor proposée (eau)</th></tr></thead>
+<tbody>
+<tr><td class="nom">Garde</td><td class="c1">Crochet bloqué : arc de lumière.</td><td class="c2">Dôme du jeu, sans réaction du décor.</td><td class="pr">Même garde qu'en P3 (déjà codée dans la PR 259) : un éclat bleu à la pointe de l'arc.</td><td class="pr">Une ride au pied du Veilleur, et un cratère d'eau sur la parade parfaite. C'est la même chose dans les trois phases (une seule fonction partagée).</td></tr>
+</tbody></table>
+</body>
+</html>

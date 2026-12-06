@@ -91,13 +91,14 @@ function counterWail(k){
   ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(-9,-8,0,-10);ctx.quadraticCurveTo(9,-8,9,6);ctx.closePath();ctx.fill();ctx.fillRect(-1.5,6,3,3);ctx.restore();
   for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;ctx.strokeStyle=`rgba(255,236,170,${.5*(1-q)*env})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,by,10+26*q,0,Math.PI*2);ctx.stroke()}
   // the echo of the bell rises to her face, each wave larger than the last (ECHO_N waves, the last one arrives at the usual hit moment)
-  const ang=Math.atan2(V.y-by,V.x-bx),ECHO_N=5,TR=.45,dx=V.x-bx,dy=V.y-by;
-  ctx.save();ctx.translate(bx,by);ctx.rotate(ang);
+  // planche C2 P1 : les ondes de la clochette courent d'abord sur l'eau jusqu'à la Voix, puis montent jusqu'à son visage (chemin plus lisible) : bouche de la clochette -> eau -> pied de la Voix -> visage
+  const ECHO_N=5,TR=.45,Pp=[{x:bx,y:by},{x:bx+10,y:GY+3},{x:V.x-40,y:GY+3},V],Ls=[0,1,2].map(q=>Math.hypot(Pp[q+1].x-Pp[q].x,Pp[q+1].y-Pp[q].y)),Lt=Ls[0]+Ls[1]+Ls[2];
   for(let i=0;i<ECHO_N;i++){const w=clamp((u-i*(1-TR)/(ECHO_N-1))/TR,0,1);if(w<=0||w>=1)continue;
-    const sz=1+i*.32,R=(18+34*w)*sz,ry=(26+120*w)*sz,x=Math.hypot(dx,dy)*eout(w)-R*.4,al=(1-w*.55)*(.55+.45*i/(ECHO_N-1));
-    ctx.strokeStyle=`rgba(255,${226-i*6},${150-i*14},${.55*al})`;ctx.lineWidth=(11-i)*sz*.7;ctx.beginPath();ctx.ellipse(x,0,R,ry,0,-1.05,1.05);ctx.stroke();
-    ctx.strokeStyle=`rgba(255,250,226,${al})`;ctx.lineWidth=2.2*sz;ctx.stroke()}
-  ctx.restore();
+    const sz=1+i*.32,R=(18+34*w)*sz,ry=(26+120*w)*sz,al=(1-w*.55)*(.55+.45*i/(ECHO_N-1));let sd=Math.max(0,Lt*eout(w)-R*.4),j=0;while(j<2&&sd>Ls[j]){sd-=Ls[j];j++}
+    const f=sd/(Ls[j]||1),px=lerp(Pp[j].x,Pp[j+1].x,f),py=lerp(Pp[j].y,Pp[j+1].y,f),an=Math.atan2(Pp[j+1].y-Pp[j].y,Pp[j+1].x-Pp[j].x),fl=j===1?.2:1;   // sur l'eau l'onde est plate
+    ctx.save();ctx.translate(px,py);ctx.rotate(an);
+    ctx.strokeStyle=`rgba(255,${226-i*6},${150-i*14},${.55*al})`;ctx.lineWidth=(11-i)*sz*.7;ctx.beginPath();ctx.ellipse(0,0,R,ry*fl,0,-1.05,1.05);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,250,226,${al})`;ctx.lineWidth=2.2*sz;ctx.stroke();ctx.restore()}
   // her cries are stifled: the tears of her face stop and turn to gold motes as the waves swell around her, then the last wave strikes
   {const sm=clamp((u-.35)/.65,0,1);ctx.save();ctx.globalCompositeOperation='source-over';
     for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190,th=.35+i/12*.55;
@@ -249,7 +250,8 @@ function draw(){
   [bg1,bg2,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
   if(S.cine)cineBoss();
-  else{const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
+  else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
+    const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
     const body=f=>{if(!rc&&!hu){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
     if(ph===1){body(drawBoss1);drawRust()}
     else if(ph===2){body(drawBoss2)}
@@ -257,12 +259,14 @@ function draw(){
       beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}   // form I: the KO too is drawn with the fight's tower (as the start of the transition: no cut to the old renderer)
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
+  if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1){CA.rim();finishFall()}
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
   if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(gt-S.cine.t0,voicePos(0))}
+  if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
   if(ph===2)drawOrbs();
-  if(ph===1&&!S.cine){drawRustHaze();drawToll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
+  if(ph===1&&!S.cine){drawRustHaze();WX.film();drawToll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
   drawCounter();
   // particles
   ctx.save();ctx.globalCompositeOperation='lighter';

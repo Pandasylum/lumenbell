@@ -1741,11 +1741,12 @@ function success(th,perfect){
   if(perfect){th.pat.perf++;S.perfects++}
   const ph=S.phase;
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
+  if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (46-water-fx.js), l'arc du héros reste celui de la phase III
   if(ph===1){burst(HX+55,GY-80,perfect?26:14,perfect?'#f2fffb':'#8fe8d8',perfect?7:5,.5);play('block',perfect);MUSIC.fx('clank')}
   else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
   else{   // phase III, a tap: an arc of light turned towards the threat, sparks where it hits (drawHero); the dry snap; the onomatopoeia is unchanged
     const G=GUARD_FX.arc,c={x:HX+16,y:GY-80},s=threatSrc(th),a=Math.atan2(s.y-c.y,s.x-c.x);
-    S.arc={t0:gt,a};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}
+    S.arc={t0:gt,a,perfect:!!perfect};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}
 }
 function hurt(th){
   if(S.mode!=='play')return;
@@ -1972,6 +1973,7 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
 return{layerA,layerAFin:()=>layerA(true),layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
 const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
 let cloT=null,cloSh=0,cloS=null;
+function cloKick(sens,k){if(!cloS)return;const K=CLOCHE_T;CALE.CLOCHES.forEach((_c,i)=>{const w=2*Math.PI/K.per[i];cloS[i].v-=sens*k*K.kick*w})}
 function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT=t;
   if(!cloS)cloS=CALE.CLOCHES.map(()=>({a:0,v:0}));
   const sh=S.shake||0,d=sh-cloSh;cloSh=sh;const kick=d>K.min?Math.min(1,d/K.full):0;
@@ -2883,12 +2885,14 @@ function drawBoss2(){
   criBack();
   const A=voiceAnim();
   let ko=S.mode==='ko'&&S.phase===2?clamp((gt-S.koT)/2,0,1):0;
-  if(A.echo){if(!(S.echoA>0))MUSIC.fx('echoArrive');S.echoA=Math.min(1,(S.echoA||0)+.06)}else S.echoA=Math.max(0,(S.echoA||0)-.05);
+  if(A.echo){if(!(S.echoA>0)){MUSIC.fx('echoArrive');S.echoT=gt}S.echoA=Math.min(1,(S.echoA||0)+.06)}else{S.echoA=Math.max(0,(S.echoA||0)-.05);if(!(S.echoA>0))S.echoT=null}   // S.echoT : début de l'apparition des reflets (ils se lèvent de l'eau, WX.V.echo)
   if(S.echoA>0){for(const i of[1,2]){
     const br=S.threats.find(t=>t.k==='shard'&&t.from===i&&gt>=t.t0);
     if(br){if(!br.bk){br.bk=1;(S.trace||(S.trace={}))[i]=gt;const p=voicePos(i);burst(p.x,p.y-80,26,'#ece4ff',6,.9,.2);burst(p.x,p.y-20,16,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass')}
       drawTrace(i);continue}
-    const has=S.threats.some(t=>t.k==='orb'&&t.src===i&&gt>=t.t0&&gt<=t.tl+.15);drawVoice(i,Math.max(S.echoA*.5,traceA(i)),has?1:0,0)}}
+    const has=S.threats.some(t=>t.k==='orb'&&t.src===i&&gt>=t.t0&&gt<=t.tl+.15),rs=S.echoT!=null?1-eio(clamp((gt-S.echoT)/WX.V.echo.rise,0,1)):0;   // planche C2 P1 : le reflet se lève de la surface de l'eau au lieu d'apparaître d'un coup
+      if(rs>0){ctx.save();ctx.beginPath();ctx.rect(0,0,W,GY+4);ctx.clip();ctx.translate(0,rs*WX.V.echo.drop)}
+      drawVoice(i,Math.max(S.echoA*.5,traceA(i)),has?1:0,0);if(rs>0)ctx.restore()}}
   else if(S.trace)for(const i of[1,2])drawTrace(i);   // the rage echoes leave a pale trace in the hall until the end of the fight
   if(S.d.hard){const on=S.mode==='play';S.peA=on?Math.min(1,(S.peA||0)+.04):Math.max(0,(S.peA||0)-.05);
     if(S.peA>0)drawVoice(3,S.peA*.5,S.threats.some(t=>t.pe&&gt>=t.t0&&gt<=t.tl+.15)?1:0,0)}
@@ -3950,12 +3954,7 @@ const P3DA=(()=>{
       if(c.sp==='chunk'){const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
     garde();
     ctx.restore()}
-  function garde(){const D=DA3(),X=x=>x-dx();
-    if(S.phase===3&&S.arc&&gt-S.arc.t0<.6){const u=gt-S.arc.t0,A=GUARD_FX.arc,k=u/(A.dur+.06);
-      if(k<1){const a=1-k,cx=X(HX+16),cy=GY-80-dy(),px=cx+Math.cos(S.arc.a)*A.r,py=cy+Math.sin(S.arc.a)*A.r;D.gl(ctx,px,py,36,'191,240,255',.95*a);
-        for(let i=0;i<4;i++){const an=i*Math.PI/2+.4,r=(8+14*D.eo(k))*a+3;D.ln(ctx,[[px-Math.cos(an)*r,py-Math.sin(an)*r],[px+Math.cos(an)*r,py+Math.sin(an)*r]],`rgba(226,248,255,${a})`,2.2)}}
-      D.ride(ctx,X(HX),u/.6,42,.8)}
-    if(S.phase===3&&S.domeBurst!=null&&gt-S.domeBurst<1)D.cratere(ctx,X(HX),gt-S.domeBurst,72,7)}
+  function garde(){ctx.save();ctx.translate(-dx(),-dy());WX.garde();ctx.restore()}
   return{ok,decor,tour,fx,garde}})();
 const DA4=(()=>{let L=null;const bati=()=>{
 const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
@@ -4761,13 +4760,13 @@ function counterWail(k){
   ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(gt*55)*.45*env);ctx.fillStyle=`rgba(255,236,170,${.35+.65*env})`;
   ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(-9,-8,0,-10);ctx.quadraticCurveTo(9,-8,9,6);ctx.closePath();ctx.fill();ctx.fillRect(-1.5,6,3,3);ctx.restore();
   for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;ctx.strokeStyle=`rgba(255,236,170,${.5*(1-q)*env})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,by,10+26*q,0,Math.PI*2);ctx.stroke()}
-  const ang=Math.atan2(V.y-by,V.x-bx),ECHO_N=5,TR=.45,dx=V.x-bx,dy=V.y-by;
-  ctx.save();ctx.translate(bx,by);ctx.rotate(ang);
+  const ECHO_N=5,TR=.45,Pp=[{x:bx,y:by},{x:bx+10,y:GY+3},{x:V.x-40,y:GY+3},V],Ls=[0,1,2].map(q=>Math.hypot(Pp[q+1].x-Pp[q].x,Pp[q+1].y-Pp[q].y)),Lt=Ls[0]+Ls[1]+Ls[2];
   for(let i=0;i<ECHO_N;i++){const w=clamp((u-i*(1-TR)/(ECHO_N-1))/TR,0,1);if(w<=0||w>=1)continue;
-    const sz=1+i*.32,R=(18+34*w)*sz,ry=(26+120*w)*sz,x=Math.hypot(dx,dy)*eout(w)-R*.4,al=(1-w*.55)*(.55+.45*i/(ECHO_N-1));
-    ctx.strokeStyle=`rgba(255,${226-i*6},${150-i*14},${.55*al})`;ctx.lineWidth=(11-i)*sz*.7;ctx.beginPath();ctx.ellipse(x,0,R,ry,0,-1.05,1.05);ctx.stroke();
-    ctx.strokeStyle=`rgba(255,250,226,${al})`;ctx.lineWidth=2.2*sz;ctx.stroke()}
-  ctx.restore();
+    const sz=1+i*.32,R=(18+34*w)*sz,ry=(26+120*w)*sz,al=(1-w*.55)*(.55+.45*i/(ECHO_N-1));let sd=Math.max(0,Lt*eout(w)-R*.4),j=0;while(j<2&&sd>Ls[j]){sd-=Ls[j];j++}
+    const f=sd/(Ls[j]||1),px=lerp(Pp[j].x,Pp[j+1].x,f),py=lerp(Pp[j].y,Pp[j+1].y,f),an=Math.atan2(Pp[j+1].y-Pp[j].y,Pp[j+1].x-Pp[j].x),fl=j===1?.2:1;   // sur l'eau l'onde est plate
+    ctx.save();ctx.translate(px,py);ctx.rotate(an);
+    ctx.strokeStyle=`rgba(255,${226-i*6},${150-i*14},${.55*al})`;ctx.lineWidth=(11-i)*sz*.7;ctx.beginPath();ctx.ellipse(0,0,R,ry*fl,0,-1.05,1.05);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,250,226,${al})`;ctx.lineWidth=2.2*sz;ctx.stroke();ctx.restore()}
   {const sm=clamp((u-.35)/.65,0,1);ctx.save();ctx.globalCompositeOperation='source-over';
     for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+18+(i*53)%190,th=.35+i/12*.55;
       if(u<th)tearDrop(sx,sy+((gt*90+i*20)%40),4,0,.9);
@@ -4892,7 +4891,8 @@ function draw(){
   [bg1,bg2,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
   if(S.cine)cineBoss();
-  else{const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
+  else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
+    const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
     const body=f=>{if(!rc&&!hu){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
     if(ph===1){body(drawBoss1);drawRust()}
     else if(ph===2){body(drawBoss2)}
@@ -4900,12 +4900,14 @@ function draw(){
       beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}   // form I: the KO too is drawn with the fight's tower (as the start of the transition: no cut to the old renderer)
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
+  if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1){CA.rim();finishFall()}
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
   if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(gt-S.cine.t0,voicePos(0))}
+  if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
   if(ph===2)drawOrbs();
-  if(ph===1&&!S.cine){drawRustHaze();drawToll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
+  if(ph===1&&!S.cine){drawRustHaze();WX.film();drawToll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
   drawCounter();
   ctx.save();ctx.globalCompositeOperation='lighter';
   for(const p of S.parts){const t=gt-p.t0,k=1-t/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c2?lerpC(p.c,p.c2,t/p.life):p.c;ctx.fillRect(p.x+p.vx*t*30,p.y+p.vy*t*30+p.g*t*t*300,p.r,p.r)}
@@ -4921,6 +4923,211 @@ function draw(){
   if(S.mode==='ko'){const k=gt-S.koT;if(k<.5){ctx.fillStyle=`rgba(255,255,255,${.5*(1-k/.5)})`;ctx.fillRect(0,0,W,H)}}
 }
 
+const WX={
+  eau:'214,255,244',
+  G:{spark:'191,240,255',sparkR:36,rays:4,ride:{w:42,a:.8,dur:.6},crater:{w:72,seed:7,dur:1},burst:{w:72,seed:7}},
+  V:{vio:'190,160,255',pale:'226,214,255',froid:'200,235,255',amb:'255,190,90',or:'255,226,150',sombre:'2,16,22',
+    charge:{n:6,rise:70,spread:14,a:.7},                       // volée : gouttes aspirées de l'eau vers le visage
+    sillage:{n:4,pas:9,a:.3},reflet:{k:.12,min:8,max:30,a:.35}, // volée : court sillage mauve, reflet sous l'orbe
+    ill:{n:7,w:22,a:.8,pas:.1},                                  // illusion dissoute : gouttes violettes
+    plouf:{fall:.3,u:.7,glint:2,y:12,n:8,w:40},                  // éclat paré ou esquivé : plouf, luit au fond, 2 s
+    crete:{a:.55,lignes:3,pts:9,mir:110,ill:.7},                 // plainte : crête claire, reflets qui ondulent, fêlures
+    cadre:{dur:3.2,n:3,v:.9},                                    // cadre vide du miroir : ruisselle
+    cri:{creux:{w:60,h:8,a:.5},onde:{a:.6,lag:.12},gouttes:7,dur:1.1,frem:.25}, // cri : creux, onde, gouttes du plafond, miroirs qui frémissent
+    echo:{rise:.9,drop:150,w:60,pluie:{n:6,w:70,dur:1.4}},                // échos : le reflet se lève de l'eau, pluie de ronds
+    mir:{ring:'190,150,255',a:.4,y:8},                           // miroir allumé : son reflet dans l'eau
+    dance:{pluie:{n:6,w:60,dur:1.4}},
+    c:{perle:{a:.5,y:3,w:5},ride:{w:70,dur:.35},etin:{a:.6,w:3},
+       tint:{n:5,w:13},dome:{a:.8,ry:.075},choc:{ry:.07,w:4},gerbe:{n:7,w:26,h:34},pluie:{n:10,w:80,dur:1},danse:{a:.5,rx:30,ry:7}}},
+  E:{bois:'#3a3434',fer:'#6a3a24',rouille:'150,80,40',or:'255,226,150',amb:'255,176,70',
+    plank:{n:6,w:6,fall:50,a:.7,gicle:{n:14,w:60,h:40},flot:{len:30,th:6}},
+    retrait:{max:.95,x1:630,seam:46,a:.55,ret:.3,fillk:.3,ep:[150,360,520],lame:[0,.45,.7],cloche:.5},
+    ruisselle:{dur:1.4,n:10,a:.5,k:.35},
+    ancre:{gerbe:{n:12,w:50,h:60},ride:70,dur:.8,sill:{pre:.25,post:.4,a:.5}},
+    chaine:{n:4,gicle:{n:12,w:40,h:40},pas:9},
+    film:{n:9,a:.38,hole:180},
+    c:{goutte:{n:8,dur:1.7,fall:.7},lame:{a:.6},mur:{h:70,w:52,a:.35,back:70},pluie:{n:12,w:380,x:490,dur:1},gerbe:{n:7,w:26,h:34},ond:{ry:.08,n:4},fin:{n:3,w:26,g:34}},
+    cap:10,fade:.8,vie:30},
+  cap:{gouttes:18}};
+const wxRM=()=>typeof LB!=='undefined'&&LB.motion&&LB.motion.reduced()?.4:1;
+const wxN=n=>wxRM()<1?Math.max(2,Math.round(n*.5)):n;
+const wxEau=()=>WX.eau;
+function wxHalo(x,y,rx,ry,rgb,a){if(a<=0||rx<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);glowC(0,0,rx,rgb,a*wxRM());ctx.restore()}
+function wxRide(x,u,w,a,rgb,y){if(u<=0||u>=1)return;const e=eout(u),Y=y==null?GY+4:y;ctx.strokeStyle=`rgba(${rgb||WX.eau},${.75*a*(1-u)*wxRM()})`;ctx.lineWidth=2.8*(1-u)+.6;ctx.beginPath();ctx.ellipse(x,Y,6+w*e,2+w*.15*e,0,0,Math.PI*2);ctx.stroke()}
+function wxDrops(x,u,n,w,h,seed,rgb,y){if(u<=0||u>=1)return;n=wxN(n);const Y=y==null?GY+2:y;ctx.fillStyle=`rgba(${rgb||WX.eau},${.9*(1-u*u)*wxRM()})`;
+  for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=Y-h*(.35+.65*r2)*4*u*(1-u),r=(1.3+2.2*r2)*(1-u*.5);ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill()}}
+function wxCrater(x,u,w,seed,rgb){if(u<=0||u>=1)return;rgb=rgb||WX.eau;wxHalo(x,GY+5,w*(.45+.55*eout(u)),w*.16,rgb,.85*(1-u));
+  ctx.strokeStyle=`rgba(4,30,36,${.55*(1-u)*wxRM()})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,GY+5,w*.32*(1-u*.4),w*.05,0,0,Math.PI*2);ctx.stroke();
+  wxRide(x,u,w,1,rgb);wxRide(x,u*1.5-.3,w*.7,.8,rgb);wxDrops(x,clamp(u*1.4,0,1),18,w*.9,w*1.1,seed,rgb);wxDrops(x,clamp(u*1.6,0,1),10,w*.5,w*1.5,seed+3,rgb)}
+function wxStreak(x0,x1,rgb,a,w,y){if(a<=0||Math.abs(x1-x0)<2)return;const Y=y==null?GY+3:y;ctx.save();ctx.lineCap='round';ctx.globalAlpha=Math.min(1,a*wxRM());
+  ctx.strokeStyle=`rgba(${rgb},.35)`;ctx.lineWidth=w*2.4;ctx.beginPath();ctx.moveTo(x0,Y);ctx.lineTo(x1,Y);ctx.stroke();
+  ctx.strokeStyle=`rgba(${rgb},.95)`;ctx.lineWidth=w;ctx.stroke();ctx.restore()}
+function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top==null?GY-110:top;
+  for(let i=0;i<n;i++){const r=(i*.618+seed*.37)%1,px=x+(r-.5)*2*w,v=(u*1.5-i/n*.5)/.5;if(v<=0||v>=1.6)continue;
+    if(v<1){ctx.fillStyle=`rgba(${rgb||WX.eau},${.8*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(T,GY+2,v*v),1.8,0,Math.PI*2);ctx.fill()}
+    else wxRide(px,(v-1)/.6,16,.9,rgb||WX.eau)}}
+WX.garde=function(){const Z=WX.G,A=S.arc;
+  if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
+    if(k<1){const a=1-k,cx=HX+16,cy=GY-80,px=cx+Math.cos(A.a)*GUARD_FX.arc.r,py=cy+Math.sin(A.a)*GUARD_FX.arc.r;glowC(px,py,Z.sparkR,Z.spark,.95*a);
+      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(226,248,255,${a})`;ctx.lineWidth=2.2;ctx.beginPath();
+      for(let i=0;i<Z.rays;i++){const an=i*Math.PI/2+.4,r=(8+14*eout(k))*a+3;ctx.moveTo(px-Math.cos(an)*r,py-Math.sin(an)*r);ctx.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r)}
+      ctx.stroke();ctx.restore()}
+    wxRide(HX,u/Z.ride.dur,Z.ride.w,Z.ride.a,Z.spark);
+    if(A.perfect)wxCrater(HX,u/Z.crater.dur,Z.crater.w,Z.crater.seed,Z.spark)}
+  if(S.domeBurst!=null&&gt-S.domeBurst<1)wxCrater(HX,gt-S.domeBurst,Z.burst.w,Z.burst.seed,Z.spark)};
+WX.angle=function(th){const k=th&&th.k;
+  if(S.phase===2)return th&&th.ill?Math.PI+.15:-.15;
+  if(k==='plank'||k==='rafter')return Math.PI-.5;
+  if(k==='dchain')return -Math.PI/2;
+  return -.15};
+WX.st=function(){return S.wx||(S.wx={fl:[],sp:[],cd:[]})};   // état du combat en cours (S est refait à chaque combat)
+WX.fl=function(){return WX.st().fl};
+WX.addFl=function(kind,x,seed){const E=WX.E,L=WX.fl();L.push({kind,x,seed,t0:gt,fade:null});while(L.length>E.cap)L.shift()};
+WX.drawFl=function(){const L=WX.fl(),E=WX.E;if(!L.length)return;
+  for(let i=L.length-1;i>=0;i--){const q=L[i];
+    if(q.fade==null&&((S.cnt&&S.cnt.k===1&&S.cnt.t>=q.t0)||gt-q.t0>E.vie))q.fade=Math.max(gt,q.t0);   // elles restent jusqu'à la fin de la série (le contre), puis s'estompent
+    const f=q.fade==null?1:1-(gt-q.fade)/E.fade;if(f<=0){L.splice(i,1);continue}
+    const a=Math.min(1,(gt-q.t0)/.25)*f,bob=Math.sin(gt*1.6+q.seed*7)*1.2,y=GY+6+bob;
+    ctx.save();ctx.globalAlpha=a;
+    if(q.kind==='plank'){ctx.translate(q.x,y);ctx.rotate(.22*(q.seed%2?1:-1)+Math.sin(gt*1.1+q.seed)*.04);const l=E.plank.flot.len,t=E.plank.flot.th;ctx.fillStyle=E.bois;ctx.fillRect(-l,-t/2,l*2,t);ctx.fillStyle='rgba(180,245,222,.34)';ctx.fillRect(-l,-t/2,l*2,1.2);ctx.fillStyle='#0a0f12';ctx.fillRect(-l,t/2-1,l*2,1.4)}
+    else{ctx.strokeStyle='#0a0f12';ctx.lineWidth=2.6;for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(q.x+(j-1)*E.chaine.pas,y+(j%2)*1.5,5,j%2?2.2:3.6,j*.5,0,Math.PI*2);ctx.stroke()}
+      ctx.strokeStyle='#8a6a48';ctx.lineWidth=1.3;for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(q.x+(j-1)*E.chaine.pas,y+(j%2)*1.5,5,j%2?2.2:3.6,j*.5,0,Math.PI*2);ctx.stroke()}}
+    ctx.restore();
+    if(((gt-q.t0)*.45+q.seed)%1<.5)wxRide(q.x,((gt-q.t0)*.45+q.seed)%1*2,14,.35*f,WX.eau)}};
+WX.cloches=function(sens,k){if(typeof cloKick==='function')cloKick(sens,k*wxRM())};
+WX.orb=function(th,x,y,r,a){const V=WX.V;
+  if(th.done&&(th.res==='ok'||th.res==='fooled')&&!th.wxp)th.wxp={x,y};
+  if(gt<th.tl){const k=clamp((gt-th.t0)/(th.tl-th.t0),0,1),h=voiceHand(th.src,1,th),n=wxN(V.charge.n);   // la charge aspire de fines gouttes de l'eau vers le visage
+    ctx.save();ctx.fillStyle=`rgba(${V.vio},${V.charge.a*k*wxRM()})`;
+    for(let i=0;i<n;i++){const q=clamp(k*1.25-i*.07,0,1),px=h.x+(i-(n-1)/2)*V.charge.spread*(1-.55*q),py=lerp(GY+2,h.y,q*q*(3-2*q));if(q>0&&q<1){ctx.beginPath();ctx.arc(px,py,1.6+1.2*(1-q),0,Math.PI*2);ctx.fill()}}
+    ctx.restore();wxRide(h.x,k,22,.6,V.vio);return}
+  const hd=voiceHand(th.src,1,th),dx=hd.x-x,dy=hd.y-y,l=Math.hypot(dx,dy)||1;   // réelles et illusions : exactement le même dessin
+  for(let j=1;j<=V.sillage.n;j++)glowC(x+dx/l*j*V.sillage.pas,y+dy/l*j*V.sillage.pas,r*(1.1-.18*j),'190,150,255',V.sillage.a*(1-j/(V.sillage.n+1))*a*wxRM());
+  const sh=clamp(1-(GY-y)/400,.25,1);wxHalo(x,GY+clamp(V.reflet.min+(GY-y)*V.reflet.k,V.reflet.min,V.reflet.max),r*1.9*sh,r*.5*sh,V.vio,V.reflet.a*a)};
+WX.shard=function(th,x,y,ang,o,a){const V=WX.V;
+  if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}
+  if(gt>=th.tl){const l=44,tx=Math.cos(ang),ty=Math.sin(ang);ctx.save();ctx.lineCap='round';ctx.globalAlpha=a*wxRM();ctx.strokeStyle=`rgba(${V.froid},.5)`;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-tx*l,y-ty*l);ctx.lineTo(x,y);ctx.stroke();
+    ctx.strokeStyle='rgba(246,252,255,.7)';ctx.lineWidth=.8;ctx.stroke();ctx.restore()}};
+WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)return;
+  wxHalo(x,GY+7,hw*.95,10,V.pale,V.crete.a*al);
+  ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(240,234,255,${.6*al*wxRM()})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-hw*.8,GY+3);ctx.quadraticCurveTo(x,GY-3,x+hw*.8,GY+3);ctx.stroke();
+  for(let j=0;j<V.crete.lignes;j++){const y=GY+9+j*6;ctx.strokeStyle=`rgba(${V.vio},${.24*al*wxRM()})`;ctx.lineWidth=1.2;ctx.beginPath();
+    for(let i=0;i<=V.crete.pts;i++){const q=i/V.crete.pts,px=x-hw+q*hw*2,py=y+Math.sin(gt*8+q*7+j*1.7)*2.2*Math.sin(Math.PI*q);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}
+  ctx.restore();
+  if(Math.abs(x-HX)<hw)wxRide(HX,((gt*2)%1),30,.4*al,V.pale);
+  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si),d=Math.abs(m.x-x);if(d>=V.crete.mir)continue;const p=1-d/V.crete.mir;
+    glowC(m.x,m.y,40,V.vio,.5*p*al*wxRM());ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(${V.pale},${.6*p*al*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();
+    [[0,-30],[22,-6],[12,24]].forEach(([dx,dy])=>{ctx.moveTo(m.x,m.y);ctx.lineTo(m.x+dx,m.y+dy)});ctx.stroke();ctx.restore()}};
+WX.miroir=function(m,a,ring){const V=WX.V;if(a<=0)return;
+  wxHalo(m.x,GY+V.mir.y+(GY-m.y)*.06,34,7,V.mir.ring,V.mir.a*a);
+  if(ring){ctx.save();ctx.strokeStyle=`rgba(${V.pale},${.8*a*wxRM()})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore();glowC(m.x,m.y,56,V.vio,.55*a*wxRM())}};
+WX.voice=function(){const V=WX.V;if(S.phase!==2||S.cine)return;
+  for(const th of S.threats){if(gt<th.t0-.1)continue;
+    if(th.k==='orb'&&th.done&&th.wxp){const u=gt-th.okT;
+      if(th.res==='ok'&&th.real){wxDrops(HX+14,u/V.plouf.u,10,40,46,3,V.vio);wxRide(HX+14,u/V.plouf.u,34,.9,V.vio)}   // une orbe parée éclabousse au pied du Veilleur
+      else if(th.res==='fooled'&&u<1.4){const n=wxN(V.ill.n);ctx.fillStyle=`rgba(${V.vio},${V.ill.a*wxRM()})`;   // une illusion dissoute retombe en gouttes violettes qui font des ronds
+        for(let i=0;i<n;i++){const v=(u-i*V.ill.pas*.6)/.6,px=th.wxp.x+(i-(n-1)/2)*V.ill.w/(n/2);if(v<=0)continue;
+          if(v<.6){ctx.beginPath();ctx.arc(px,lerp(th.wxp.y,GY+2,(v/.6)*(v/.6)),2,0,Math.PI*2);ctx.fill()}else wxRide(px,(v-.6)/.5,15,.8,V.vio)}}}
+    else if(th.k==='shard'){
+      if(th.fly&&!th.fa&&th.fi===0&&gt>=th.t0&&!th.wcd){th.wcd=1;const L=WX.st().cd;L.push({si:th.si,t:th.t0});while(L.length>6)L.shift()}
+      if(th.fly&&th.dn&&th.fi===0&&!th.fa){const m=shardPos(th.si);wxRain(m.x,V.dance.pluie.w,(gt-th.t0)/V.dance.pluie.dur,V.dance.pluie.n,th.si+1,V.vio)}   // danse : l'explosion d'un miroir fait pleuvoir des ronds
+      if(th.from!=null)wxRain(voicePos(th.from).x,V.echo.pluie.w,(gt-th.t0)/V.echo.pluie.dur,V.echo.pluie.n,th.from*3,V.vio)}   // échos : les éclats d'un reflet retombent en pluie de ronds
+    else if(th.k==='cri'){const sp=voicePos(th.w),Z=V.cri;
+      if(gt<th.tl+.3){const k=clamp((gt-th.t0)/(th.tl-th.t0),0,1),f=1-clamp((gt-th.tl)/.3,0,1);   // le son appuie sur l'eau : elle se creuse sous la Voix
+        wxHalo(sp.x,GY+5,Z.creux.w*(1+.5*k),Z.creux.h*(1+.5*k),V.sombre,Z.creux.a*k*f);wxRide(sp.x,1-k*.9,Z.creux.w,.5*k*f,V.pale)}
+      if(gt>=th.tl){const u=(gt-th.tl)/(th.ti-th.tl+.1),R=Math.abs(sp.x-HX)+50;   // une onde concentrique file vers le Veilleur
+        for(let j=0;j<2;j++){const v=u-j*Z.onde.lag;if(v>0&&v<1){ctx.strokeStyle=`rgba(${V.pale},${Z.onde.a*(1-v)*(j?.6:1)*wxRM()})`;ctx.lineWidth=3*(1-v)+.8;ctx.beginPath();ctx.ellipse(sp.x,GY+4,10+R*eout(v),3+R*eout(v)*.09,0,0,Math.PI*2);ctx.stroke()}}
+        const q=(gt-th.tl)/Z.dur;if(q<1){wxRain(W*.5,W*.45,q,Z.gouttes,th.n*5+1,V.froid,0);   // des gouttes tombent du plafond
+          if(q<Z.frem*2)for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si);glowC(m.x,m.y,36,V.vio,.3*(1-q/(Z.frem*2))*(.5+.5*Math.sin(gt*42+si))*wxRM())}}}}   // les miroirs frémissent
+  }
+  for(const q of WX.st().sp){const u=gt-q.t,Z=V.plouf,x=q.x;if(u<0||u>Z.fall+Z.glint)continue;   // un éclat paré ou esquivé : plouf, ride, luit au fond, s'éteint en 2 s
+    if(u<Z.fall){ctx.fillStyle=`rgba(${V.froid},.9)`;ctx.beginPath();ctx.arc(x,lerp(q.y,GY+3,(u/Z.fall)*(u/Z.fall)),2.2,0,Math.PI*2);ctx.fill()}
+    else{const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
+  for(const q of WX.st().cd){const u=gt-q.t;if(u<0||u>=V.cadre.dur)continue;const m=shardPos(q.si),f=1-clamp((u-V.cadre.dur+.8)/.8,0,1);   // le cadre vide du miroir ruisselle quelques secondes
+    for(let i=0;i<V.cadre.n;i++){const w=(u*V.cadre.v+i/V.cadre.n)%1,px=m.x+(i-1)*m.s*.45,py=lerp(m.y+m.s*.4,GY+2,w*w);ctx.strokeStyle=`rgba(${V.froid},${.55*f*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(px,py-7*w);ctx.lineTo(px,py);ctx.stroke();wxRide(px,(w-.9)*10,10,.6*f,V.froid)}}
+  if(S.echoT!=null&&gt-S.echoT<V.echo.rise)for(const i of[1,2]){const p=voicePos(i),u=(gt-S.echoT)/V.echo.rise;wxRide(p.x,u,V.echo.w,.8,V.vio);wxRide(p.x,u-.25,V.echo.w*.7,.6,V.vio)}
+  WX.voiceCounter()};
+WX.voiceCounter=function(){const c=S.cnt;if(!c||c.k!==2||S.cine)return;const B=WX.V,V=B,Z=B.c,k=cnt2k(c,(gt-c.t)/c.dur),sp=c.spell,vp=voicePos(0),L=frzLamp(),AM='255,176,50';
+  if(sp==='volley'){const u=k/KH,P=FRZ.pearl;   // les perles rasent l'eau en partant et y laissent un sillage d'ambre
+    if(k>=0&&u>P.tight&&k<KH+.12){const w=clamp((u-P.tight)/(1-P.tight),0,1),x=lerp(HX+10,vp.x,eout(w)),x0=lerp(HX+10,vp.x,eout(Math.max(0,w-.3)));wxStreak(HX+10,x,AM,Z.perle.a*(1-.4*w),Z.perle.w,GY+Z.perle.y);wxStreak(x0,x,'255,236,170',Z.perle.a,Z.perle.w*.4,GY+Z.perle.y)}
+    if(k>=KH)wxRide(vp.x,(k-KH)/(Z.ride.dur*1.4),Z.ride.w,1,AM)}   // une ride d'ambre s'ouvre sous la Voix à l'impact
+  else if(sp==='rain'){const G=FRZ.gerbe;   // le reflet des étincelles court sur l'eau ; les éclats posés au fond se rallument au moment de l'impact
+    if(k>=G.from&&k<KH+.12)for(let j=0;j<wxN(6);j++){const u=clamp((k-G.from-j*.004)/(KH-G.from),0,1);if(u<=0||u>=1)continue;wxHalo(lerp(L.x,vp.x,eout(u))+(j-2.5)*6,GY+8+(j%3)*3,14,4,AM,.7)}
+    if(k>=KH&&k<KH+.3){const f=1-(k-KH)/.3;for(const q of WX.st().sp)if(gt-q.t>V.plouf.fall&&gt-q.t<V.plouf.fall+V.plouf.glint)wxHalo(q.x,GY+V.plouf.y,20,7,AM,.9*f)}}
+  else if(sp==='wail'){if(k>CNT2.from&&k<CNT2.to){const e=(k-CNT2.from)/(CNT2.to-CNT2.from),u=Math.min(1,e*CNT2.reach);   // les larmes d'or tombent dans l'eau en tintant, de petites rides dorées
+      if(u>=.35)for(let i=0;i<wxN(Z.tint.n);i++){const x=vp.x-22+(i*29)%46,v=(gt*1.7+i*.21)%1;wxRide(x,v,Z.tint.w,.9,WX.V.or)}}}
+  else if(sp==='cri'){const Q=FRZ.dome;if(k>=0&&k<SPEC.end){const r=Q.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);   // le bord du dôme se pose sur l'eau, chaque anneau de choc devient une ride qui file jusqu'aux murs
+      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,214,130,${Z.dome.a*al*wxRM()})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(L.x,GY+4,r,r*Z.dome.ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();wxHalo(L.x,GY+5,r*1.05,r*.12,AM,.3*al);
+      for(let j=0;j<3;j++){const v=(k-KH*.55-j*.07)/.42;if(v>0&&v<1){const rr=Q.r+560*eout(v);ctx.strokeStyle=`rgba(255,200,100,${.6*(1-v)*wxRM()})`;ctx.lineWidth=Z.choc.w*(1-v)+1;ctx.beginPath();ctx.ellipse(L.x,GY+4,rr,rr*Z.choc.ry,0,0,Math.PI*2);ctx.stroke()}}}}
+  else if(sp==='echo'){if(k>=KH&&k<SPEC.end){const t=specT(k);   // la colonne arrache une gerbe d'eau en montant ; l'eau retombe en pluie dorée autour de la Voix
+      if(t<.6)wxDrops(vp.x,t/.6,Z.gerbe.n,Z.gerbe.w,Z.gerbe.h,5,WX.V.or);
+      if(t>.25)wxRain(vp.x,Z.pluie.w,(t-.25)/.75,Z.pluie.n,9,WX.V.or)}}
+  else if(sp==='dance'&&c.mi){const D=FRZ.dance,M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),n=M.length+1;   // chaque miroir touché projette un reflet ambre dans l'eau, l'un après l'autre
+    if(k>=D.from&&k<SPEC.end)for(let i=1;i<n;i++){const kb=D.from+(KH-D.from)*i/n,t=(k-kb)/D.fade;if(t<0||t>=1)continue;wxHalo(M[i-1].x,GY+B.mir.y+(GY-M[i-1].y)*.06,Z.danse.rx+20*t,Z.danse.ry,AM,Z.danse.a*2*(1-t));wxRide(M[i-1].x,t,34,.7,WX.V.or)}}};
+WX.retrait=function(){const R=WX.E.retrait;let m=0,deep=false;
+  for(const th of S.threats){let r=0,d=false;
+    if(th.k==='wave'&&!th.anchor&&th.t0<=gt+.01&&gt<th.tl+R.ret){r=gt<th.tl?eio(clamp((gt-th.t0)/(th.tl-th.t0),0,1)):1-eio((gt-th.tl)/R.ret);d=!!(th.pat&&th.pat.spell==='dwave')}   // juste avant la vague : la mer reprend son élan
+    else if(th.k==='lame'&&gt>=th.t0&&gt<th.ti){const u=(gt-th.t0)/(th.ti-th.t0),a=R.lame;r=u<a[1]?eio(u/a[1]):1-eio(clamp((u-a[1])/(a[2]-a[1]),0,1));d=true}
+    if(r>m){m=r;deep=d}}
+  return{k:m*R.max,deep}};
+WX.elder=function(){const E=WX.E;if(S.phase!==1||S.cine)return;
+  const rt_=WX.retrait();
+  if(rt_.k>.01){const R=E.retrait,e=lerp(-20,R.x1,rt_.k/R.max),a=R.a*Math.min(1,rt_.k/.2)*wxRM();
+    if(rt_.deep&&!WX.pulled){WX.pulled=gt;WX.cloches(1,R.cloche)}
+    ctx.save();ctx.fillStyle=`rgba(24,15,11,${a})`;ctx.fillRect(0,GY+1,Math.max(0,e),34);
+    ctx.strokeStyle=`rgba(0,0,0,${.45*Math.min(1,rt_.k/.2)})`;ctx.lineWidth=1.4;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x,GY+1);ctx.lineTo(x+5,GY+35)}ctx.moveTo(0,GY+12);ctx.lineTo(e,GY+12);ctx.moveTo(0,GY+24);ctx.lineTo(e,GY+24);ctx.stroke();
+    ctx.strokeStyle=`rgba(180,245,222,${.2*Math.min(1,rt_.k/.2)})`;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x+2,GY+1);ctx.lineTo(x+7,GY+35)}ctx.stroke();
+    if(rt_.deep)for(const x of R.ep){if(x>e-20)continue;ctx.strokeStyle=`rgba(8,4,4,${.8*Math.min(1,rt_.k/.3)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-28,GY+30);ctx.quadraticCurveTo(x-18,GY+6,x-4,GY+14);ctx.moveTo(x-4,GY+30);ctx.quadraticCurveTo(x+4,GY+4,x+22,GY+12);ctx.moveTo(x+14,GY+32);ctx.lineTo(x+30,GY+20);ctx.stroke()}   // épaves au fond
+    ctx.restore();wxHalo(e,GY+14,16,22,WX.eau,.5*Math.min(1,rt_.k/.2));
+  }else WX.pulled=null;
+  for(const th of S.threats){
+    if((th.k==='wave'||th.k==='lame')&&gt>=th.ti+.05){const u=(gt-th.ti-.05)/E.ruisselle.dur;
+      if(!th.wk){th.wk=1;WX.cloches(-1,E.retrait.cloche*.7)}
+      if(u<1){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(${WX.eau},${E.ruisselle.a*(1-u)*wxRM()})`;
+        for(let i=0;i<wxN(E.ruisselle.n);i++){const x=(HX+60+(i*67)%520)-u*46,y=GY+4+(i%4)*8,l=14+(i%3)*8;ctx.lineWidth=1.4+(i%2);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-l,y+1.5);ctx.stroke()}ctx.restore()}}
+    if(th.k==='hpOut'&&gt>=th.rc){const P=PLANK,u=gt-th.rc;
+      if(gt<th.p2+.1){const q=plankPos(th,gt),n=wxN(E.plank.n);ctx.fillStyle=`rgba(${WX.eau},${E.plank.a*wxRM()})`;   // la planche ruisselle en vol
+        for(let i=0;i<n;i++){const v=(gt*2.2+i/n)%1;ctx.beginPath();ctx.arc(q.x+(i-(n-1)/2)*E.plank.w*1.6+Math.sin(i*3)*3,q.y+v*v*E.plank.fall,1.4+1.3*(1-v),0,Math.PI*2);ctx.fill()}}
+      if(u<.9){wxDrops(P.q.x,u/.9,E.plank.gicle.n,E.plank.gicle.w,E.plank.gicle.h,3,WX.eau);wxRide(P.q.x,u/.9,46,.9,WX.eau)}   // à l'arrachage, l'eau gicle autour du trou
+      if(gt>=th.p2+.5&&!th.wf2){th.wf2=1;for(const d of[-1,1]){WX.addFl('plank',P.q.x-18+d*20,d+2);}}   // la planche cassée tombe dans l'eau et y flotte
+      if(th.wf2){const v=(gt-th.p2-.5)/.7;if(v<1&&v>0){wxDrops(P.q.x,v,10,50,28,5,WX.eau);wxRide(P.q.x-8,v,34,.9,WX.eau)}}}
+    if((th.k==='sweep'||th.k==='slam')&&th.ti!=null&&gt>=th.ti-E.ancre.sill.pre){
+      if(gt>=th.ti&&th.wxx==null)th.wxx=clamp(S.clapTip?S.clapTip.x:HX+54,HX-30,640);
+      if(th.wxx!=null){const u=(gt-th.ti)/E.ancre.dur;if(u<1){wxDrops(th.wxx,u,E.ancre.gerbe.n,E.ancre.gerbe.w,E.ancre.gerbe.h,th.ti*3%7,WX.eau);wxRide(th.wxx,u,E.ancre.ride,1,WX.eau);wxRide(th.wxx,u*1.5-.3,E.ancre.ride*.7,.8,WX.eau)}}
+      if(th.k==='sweep'&&th.cb&&th.cb.types[th.cb.tis.indexOf(th.ti)]==='sweep'&&S.clapTip&&gt<th.ti+E.ancre.sill.post){const H=S.clapHist,a=H&&H.length?H[Math.max(0,H.findIndex(h=>h.t>=gt-.25))]:null;   // sur un balayage, l'ancre laisse un sillage d'eau
+        if(a)wxStreak(clamp(a.x,0,W),clamp(S.clapTip.x,0,W),WX.eau,E.ancre.sill.a*(1-clamp((gt-th.ti)/E.ancre.sill.post,0,1)),3)}}
+    if(th.k==='dchain'&&!th.wc){const at=th.done&&th.res==='ok'?th.okT+.4:th.ti;if(gt>=at){th.wc=gt;WX.addFl('links',HX+16,th.ti*5%7)}}
+    if(th.k==='dchain'&&th.wc!=null){const u=(gt-th.wc)/.8;if(u<1){wxDrops(HX+16,u,E.chaine.gicle.n,E.chaine.gicle.w,E.chaine.gicle.h,4,WX.eau);wxRide(HX+16,u,44,.9,WX.eau)}}
+  }
+  WX.drawFl();
+  WX.elderCounter()};
+WX.elderCounter=function(){const c=S.cnt,E=WX.E;if(!c||c.k!==1||S.cine)return;
+  const sp=c.spell,k=(gt-c.t)/c.dur,hk=c.hitAt/c.dur,A={x:S.orbX,y:S.orbY},H=heartPos(),Z=E.c,OR=E.or,gd=g=>clamp(g,0,1);
+  if(sp==='harpoon'){const tp=S.harpTip,hd=S.harpHand;   // la chaîne ruisselle : des gouttes dorées tombent dans l'eau au passage de l'or
+    if(tp&&hd&&k>.04&&k<hk+1.4){const P=[tp,hd,{x:H.x-84,y:H.y-40},H],ls=[0,1,2].map(i=>Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)),L=ls[0]+ls[1]+ls[2],n=wxN(Z.goutte.n);
+      for(let j=0;j<n;j++){let s=(j+.5)/n*L,i=0;while(i<2&&s>ls[i]){s-=ls[i];i++}const f=s/(ls[i]||1),px=lerp(P[i].x,P[i+1].x,f),py=lerp(P[i].y,P[i+1].y,f),kp=.1+(j+.5)/n*(hk-.1),age=(k-kp)*c.dur/Z.goutte.fall;   // age : temps écoulé depuis le passage de l'or
+        if(age<=0||age>=Z.goutte.dur/Z.goutte.fall)continue;if(age<1){ctx.fillStyle=`rgba(${OR},${.9*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(py,GY+2,age*age),2,0,Math.PI*2);ctx.fill()}else wxRide(px,(age-1)/.6,14,.9,OR)}}}
+  else if(sp==='wave'||sp==='dwave'||sp==='lame'){const lame=sp==='lame',g=gd((k-.12)/(hk-.12)/.62);   // la lame d'or fend l'eau de cale, sillage doré et gerbes ; (rage 1) l'eau se dresse en mur doré derrière elle
+    if(k>.12&&k<.85){const xb=lerp(HX+40,640,eout(g)),al=Math.max(1-gd((k-.42)/.4),.05)*(1-gd((g-.85)/.15)),h=lame?1.4:1;wxStreak(HX+40,xb,OR,Z.lame.a*al,3.4*h);wxDrops(xb,(gt*3)%1,E.c.gerbe.n,E.c.gerbe.w,E.c.gerbe.h,Math.floor(gt*3)%5,OR);wxHalo(xb,GY+6,40,8,'255,200,110',.6*al)
+      if(sp==='dwave'&&k>.2){const g2=gd((k-.2)/.3);wxStreak(HX+40,lerp(HX+40,640,eout(g2)),OR,Z.lame.a*al*.8,2.6)}
+      if(lame){const M=Z.mur,up=k<hk?eout(gd((k-.12)/(hk-.12))):1-gd((k-hk)/.18),h2=M.h*up,x2=xb-M.back;   // derrière la lame d'ambre
+        if(h2>2){ctx.save();ctx.globalAlpha=M.a*wxRM();ctx.fillStyle='rgba(255,200,100,1)';ctx.beginPath();ctx.moveTo(x2-M.w/2,GY+6);for(let i=0;i<=6;i++){const u=i/6;ctx.lineTo(x2-M.w*.4*(1-u*.4)+Math.sin(gt*11+i)*2,GY+6-h2*u)}for(let i=6;i>=0;i--){const u=i/6;ctx.lineTo(x2+M.w*.4*(1-u*.4)+Math.sin(gt*9+i)*2,GY+6-h2*u)}ctx.lineTo(x2+M.w/2,GY+6);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,244,214,.6)';ctx.fillRect(x2-4,GY+6-h2*.9,8,h2*.9);ctx.restore();wxHalo(x2,GY+4-h2*.5,40,h2*.6,'255,214,130',.4*up)}}}
+    if(lame&&k>=hk&&k<hk+.35)wxRain(Z.pluie.x,Z.pluie.w,(k-hk)/.35,Z.pluie.n,6,OR,GY-120)}   // puis l'eau retombe sur toute la cale
+  else if(sp==='rust'){const KK=KING_K,s=(k-KK.surge[0])/(KK.surge[1]-KK.surge[0]),kk=(k-.12)/(hk-.12)*.8;   // la rouille s'ouvre en cercle doré autour du Veilleur : l'onde court sur l'eau
+    if(s>0&&s<1){const rx=40+760*eout(s);ctx.strokeStyle=`rgba(255,226,140,${.7*(1-s)*wxRM()})`;ctx.lineWidth=8*(1-s)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*.07,0,0,Math.PI*2);ctx.stroke()}
+    if(kk>0&&kk<.5){const rx=800*kk;ctx.strokeStyle=`rgba(255,226,140,${.5*(1-kk*2)*wxRM()})`;ctx.lineWidth=5*(1-kk*2)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*.07,0,0,Math.PI*2);ctx.stroke()}}
+  else if(sp==='finish'){const F=SP.finish,T=gt-c.t,n=F.strikes,bx=A.x+24,hx=headPos().x;   // à chaque résonance, l'eau frissonne sous le fil, de plus en plus fort
+    for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.7)continue;const g=.4+.6*i/Math.max(1,n-1),u=age/.7;
+      for(let j=0;j<Z.fin.n;j++){const x=lerp(bx,hx,(j+1)/(Z.fin.n+1));wxRide(x,u,Z.fin.w+Z.fin.g*g,.6+.4*g,OR);
+        ctx.strokeStyle=`rgba(${WX.eau},${.3*g*(1-u)*wxRM()})`;ctx.lineWidth=1.2;ctx.beginPath();for(let q=-4;q<=4;q++){const px=x+q*8,py=GY+6+Math.sin(gt*40+q*2+j)*2.5*g*(1-u);q>-4?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}}}
+  else if(sp==='sweep'){const kk=(k-.12)/(hk-.12)*.8;   // l'écho de la clochette court aussi sur l'eau, en rides dorées, jusqu'au pied de l'Ancien
+    if(kk>0)for(let i=0;i<Z.ond.n;i++){const q=kk*1.4-i*.18;if(q>0&&q<1){const rx=430*q;ctx.strokeStyle=`rgba(255,226,150,${.8*(1-q)*wxRM()})`;ctx.lineWidth=5*(1-q)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*Z.ond.ry,0,0,Math.PI*2);ctx.stroke()}}}};
+WX.film=function(){const R=S.rust,E=WX.E.film;if(S.phase!==1||S.cine||!R||gt<R.st)return;
+  const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),cl=rustClear();if(a<=.02)return;
+  for(let i=0;i<wxN(E.n);i++){const x=((i*115+gt*(4+(i%3)*2.5))%(W+240))-120,d=Math.abs(x-HX),q=1-cl*(1-clamp(d/E.hole,0,1));if(q<.03)continue;
+    wxHalo(x,GY+6+(i%3)*8,70+(i%4)*24,7+(i%2)*3,WX.E.rouille,E.a*a*q)}
+  if(cl>0){ctx.strokeStyle=`rgba(255,214,130,${.4*cl*wxRM()})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(HX,GY+5,E.hole,E.hole*.07,0,0,Math.PI*2);ctx.stroke()}};
+WX.water=function(ph){if(ph===1)WX.elder();else if(ph===2)WX.voice()};
 function drawStill(id){
   if(id===2){S.hatchK=1;S.hatchPre=1;bg2();const vp=voicePos(0),q=lanternPos(60,vp.x,vp.y-96);keeperLantern(q.x,q.y,q.a,rt);
     ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'idle',{},0);mirrorFloor();
@@ -6225,7 +6432,7 @@ function mirrorTells(){
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
     if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
-    ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
+    ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore();WX.miroir(m,a,false)}}   // planche C2 P1 : son reflet apparaît dans l'eau en même temps
 function drawOrbs(){
   mirrorTells();frzDraw();
   for(const th of S.threats){
@@ -6242,13 +6449,15 @@ function drawOrbs(){
         if(th.vsi!=null){   // mirror dance: the orb goes into a mirror of the hall and comes out of it
           const m=shardPos(th.vsi),q=SP.dance.split,pp=Math.min(p,1.15);
           if(pp<q){x=lerp(h.x,m.x,pp/q);y=lerp(h.y,m.y,pp/q)}else{x=lerp(m.x,tx,(pp-q)/(1-q));y=lerp(m.y,ty,(pp-q)/(1-q))}
-          if(Math.abs(pp-q)<.15)glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));
+          if(Math.abs(pp-q)<.15){glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));WX.miroir(m,1-Math.abs(pp-q)/.15,true)}   // planche C2 P1 : le miroir traversé s'allume en violet, avec son reflet dans l'eau
+         
           if(pp>=q&&!th.pv){th.pv=1;burst(m.x,m.y,10,'#ece4ff',4,.4);MUSIC.fx('glints')}}
         else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40),ev=q=>th.k==='orb'?Math.pow(Math.min(q,1),ORB_MENACE.ease)*(q>1?q:1):q,pv=ev(p);   // the orb hesitates, then rushes (visual only: impact time unchanged)
           x=lerp(h.x,tx,pv)+(th.k==='orb'?Math.sin(gt*47)*ORB_MENACE.jitter*Math.max(0,1-p*3):0);y=lerp(h.y,ty,pv)-arc(pv);
           if(th.real&&p<1)trail=[1,2,3,4,5].map(j=>{const q=ev(Math.max(0,p-j*.035));return{x:lerp(h.x,tx,q),y:lerp(h.y,ty,q)-arc(q)}})}}   // a real orb drags a short light trail (an illusion has none)
       if(th.done&&th.res!=='hit'&&th.res!=='pass'&&!th.bd){th.bd=1;burst(x,y,8,th.real?'#f1e9ff':'#d8caff',4,.35)}   // dodged / dissolved: a few sparks
       if(a<=0)continue;
+      if(th.k==='orb')WX.orb(th,x,y,r,a);   // planche C2 P1 : gouttes aspirées, sillage mauve et reflet dans l'eau, identiques pour les réelles et les illusions
       ctx.save();ctx.globalAlpha=a;
       if(th.real&&gt>=th.tl){const sh=clamp(1-(GY-y)/400,.25,1);ell(x,GY+3,r*1.6*sh,5*sh,`rgba(0,0,0,${.5*sh})`)}
       {const OT=SP.orb.type[th.ty||'normal'];   // charge at the face: halo and crackling sparks of the type (flight: the usual violet)
@@ -6267,6 +6476,7 @@ function drawOrbs(){
       else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);if(!th.sf){th.sf=1;burst(tx+30,ty-20,10,'#f2ecff',5,.4)}}}
         p=Math.min(p,1);x=lerp(o.x,tx,ein(p));y=lerp(o.y,ty,ein(p));ang=Math.atan2(ty-o.y,tx-o.x)}
       if(a<=0)continue;
+      WX.shard(th,x,y,ang,o,a);   // planche C2 P1 : un fil de lumière froide pendant la descente ; l'éclat paré tombe dans l'eau
       ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
       if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
       glowC(0,0,s*2.2,'170,225,255',.62);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
@@ -6282,6 +6492,7 @@ function drawOrbs(){
       const Wl=SP.wail,sc=wailSrc(th),x0=sc.x0,xe=th.ill?HX-Wl.reach-Wl.edge:HX+Wl.reach+Wl.edge;
       if(gt-th.tl<.5){const q=(gt-th.tl)/.5;ctx.save();ctx.strokeStyle=`rgba(200,160,255,${.6*(1-q)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x0,GY+4,8+30*q,2+6*q,0,0,Math.PI*2);ctx.stroke();ctx.restore()}   // the ripple of the fall
       const x=lerp(x0,xe,Math.min(p,1.25)),hw=lerp(36,128,eout(clamp((gt-th.tl)/.6,0,1)));
+      WX.wail(th,x,hw,a);   // planche C2 P1 : la crête soulève l'eau sous le Veilleur, les reflets ondulent, les fêlures proches luisent
       tearWave(x,hw,th.ill,a,gt);   // violet water with a white crest, tears carried then thrown (the Illusion's wave goes the other way)
     }
   }
