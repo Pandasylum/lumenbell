@@ -13,8 +13,6 @@
 html:not(.lb-go) body *{visibility:hidden}
 html:not(.lb-go) #gate,html:not(.lb-go) #gate *{visibility:visible}
 #gate .btn{--lantern:#ffe066;--lanternRgb:255,224,102}
-#gate .btn{visibility:hidden}
-html.lb-ready #gate .btn{visibility:visible}
 :root{
   --night:#090c16;
   --matter:#2a3150;
@@ -1507,6 +1505,8 @@ LB.tuto={
     el.classList.add('lbtuto');const r=()=>LB.tuto.render(el);r();window.addEventListener(LB.TUTO_T.ev,r);return r}
 };
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
+{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
+  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 const HUB_CH=[
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
@@ -1792,7 +1792,7 @@ $('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoO
 $('htClose').addEventListener('click',()=>tuto(false));
 $('htuto').addEventListener('click',e=>{if(e.target===$('htuto'))tuto(false)});
 $('hset').addEventListener('click',e=>{if(e.target===$('hset'))settings(false)});
-$('gateBtn').addEventListener('click',start);
+LB.hubStart=start;   // lancé par le clic lié en tête de script
 document.addEventListener('keydown',keys);
 document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kbd')});
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);

@@ -69,3 +69,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-03 : CLAUDE.md allégé pour sessions doc (lecture ciblée, grep CHANGEMENTS/LORE, ajout en fin de fichier, tests seulement règle 10).
 
 - 2026-12-06 · fix/hub-ecran-noir : « Commencer » masque l'écran et lève le voile avant le son, chaque étape est isolée ; la boucle de dessin se réarme toujours et saute un calque vide ; filet HUB_T.safe (1,2 s) qui force la mise en page et le dessin. Test : tests/hub-launch.js.
+
+- 2026-12-06 · fix/hub-ecran-noir (2) : bouton « Commencer » visible par défaut (plus de visibility:hidden), clic lié en tête du script. Cas « script interrompu » ajouté à tests/hub-launch.js.

@@ -28,6 +28,17 @@ const VAR=['normal','cpu','son-casse','lent'];
     }catch(e){errs.push(i+' '+v+' exception '+String(e).slice(0,160))}
     await ctx.close();
   }
+  // Script du hub interrompu avant la fin (getContext echoue en haut du script) : le bouton est visible des le chargement et son clic masque l'ecran de demarrage
+  {const ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();
+    await p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=function(){throw new Error('script coupe')}});
+    try{await p.goto(URL,{waitUntil:'domcontentloaded'});
+      await p.waitForSelector('#gateBtn',{state:'visible',timeout:15000});
+      await p.click('#gateBtn');await p.waitForTimeout(300);
+      const r=await p.evaluate(()=>({gate:document.getElementById('gate').hidden,go:document.documentElement.classList.contains('lb-go')}));
+      console.log((r.gate&&r.go?'OK  ':'KO  ')+'script-coupe '+JSON.stringify(r));
+      if(!(r.gate&&r.go))errs.push('script-coupe bouton inutilisable '+JSON.stringify(r));
+    }catch(e){errs.push('script-coupe exception '+String(e).slice(0,160))}
+    await ctx.close()}
   await br.close();
   console.log('errs',errs);process.exit(errs.length?1:0);
 })();
