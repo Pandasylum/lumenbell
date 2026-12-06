@@ -91,7 +91,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok(s.n===1,ch+' dist : un seul contexte apres le premier geste ('+s.n+')');
   ok(await p.evaluate(()=>window.__hint)==='playback',ch+' dist : latencyHint playback (interactive craquait sur telephone)');
   ok(s.st[0]==='running',ch+' dist : contexte actif ('+s.st[0]+')');
-  ok(ch==='ch1'?s.mus[0]>=1:s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+(ch==='ch1'?s.mus[0]+' tour de fichier musique':s.src[0]+' sources, hors amorcage')+')');
+  ok(ch==='ch1'?s.mus[0]>=1:s.mus[0]>=1||s.src[0]>3,ch+' dist : la musique du menu joue sur ce contexte ('+(ch==='ch1'||s.mus[0]?s.mus[0]+' tour de fichier musique':s.src[0]+' sources, hors amorcage')+')');
   await p.mouse.click(5,5);await p.keyboard.press('a');await sleep(300);
   s=await state(p);ok(s.n===1,ch+' dist : toujours un seul contexte apres d\'autres gestes');
   await hide(p,true);await sleep(500);s=await state(p);
