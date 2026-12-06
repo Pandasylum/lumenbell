@@ -13,6 +13,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/sha
 | `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Alegreya SC, `body` : Alegreya Sans, piles de repli des canvas) ; `LB.coarse`, `LB.dpr` (plafond tactile `LB.DPR_COARSE_MAX`), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
+| `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; une image sur deux sautée quand l'écran mesure 100 Hz ou plus, fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
 | `js/12-audio.js` | `LB.audio` : contexte unique, `tone`, `noise`, `noiseBuf`, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, mêmes seuils dans les deux chapitres ; `LB.FPS_T`, `LB.fps` (compteur, seulement avec `?fps=1`) |
 | `js/16-hero.js` | `LB.HERO_T`, `LB.HERO_DIFF`, `LB.diff` (`apply`, `use`, `cur`), `LB.hero`, `LB.drawRecoveryBar`, `LB.DENY_COL` |

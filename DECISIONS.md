@@ -206,3 +206,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-12-01 · Chapitre II : parade et contres comparés au Chapitre I ; seul écart corrigé : la pause après un contre réussi est comptée depuis la fin de la riposte (table `R_CNT.rest`), plus de série qui repart pendant l'étourdissement du boss ; contre de rage gardé à 2,2 s (durée liée à l'animation, pas d'alignement sur le C1)](docs/decisions/2026-12-01-c2-contres-parade.md)
 
 - 2026-12-03 : Décision — CLAUDE.md : sessions doc sans lecture d'office des documents ; LORE/GLOSSAIRE lus seulement si un texte à l'écran change ; CHANGEMENTS.md consulté par grep « À faire ». Autres règles inchangées.
+- [2026-12-06 · Moteur : `LB.loop` (shared/js/10-loop.js), une seule boucle `requestAnimationFrame` ; une image sur deux sautée sur écran 100 Hz et plus (60 images/s à 120 Hz), natif sinon ; vitesse du jeu inchangée](docs/decisions/2026-12-06-boucle-60.md)
