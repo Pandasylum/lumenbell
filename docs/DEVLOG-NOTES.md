@@ -601,3 +601,5 @@
 - 2026-12-06 : Ce que le joueur verra : en mouvement réduit, les flashs blancs des cinématiques du Chapitre II sont plus doux ; dans le combat du Phare, un anneau d'eau s'élargit sous le Morse à chaque signal et le fouet de la Sans-Fond laisse une courte traînée.
 - Rien ne change à l’écran du joueur : planche de travail seulement (contres et décor, C2 phase III).
 - 2026-12-06 : Ce que le joueur verra : rien à l'écran ; inventaire de docs seulement (docs/SONS-C2.md, colonne Synthétique ajoutée dans docs/SONS-C1.md).
+
+- Planche C2 P3 : la bouée de la Grande cloche est basse et trapue, bande brun-rouille, cage en pyramide ouverte. Seule la cloche bouge : elle se balance à l'annonce et à l'impact, droite au contre. Aucune lueur.
