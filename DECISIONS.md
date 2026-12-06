@@ -216,3 +216,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-12-06 · Chapitre II, intro : ombre du Sans-nom en fondu 0 → 35 % avant le titre, sans mouvement (à implémenter après le verdict APK sur le lag)](docs/decisions/2026-12-06-intro-c2-ombre-sans-nom.md)
 - 2026-12-06 : ombre du Sans-nom implémentée (c2/intro-ombre) ; corrigé : « dernier tiers de l'intro du C2 (33 s) », soit 22 s → 33 s (plans 4 et 5), ombre retirée du plan 2. Forme : la silhouette de la Sans-Fond (méduse), d'une seule encre, derrière le phare, comme l'ombre du Colosse en intro C1 ; sans lueur ni yeux. Fixe à 35 % dès le début du plan en mouvement réduit.
 - 2026-12-06 · Contres et décor C2 phase III : planche à valider, pas de code (docs/decisions/2026-12-06-contres-decor-c2-p3.md).
+- 2026-12-06 · Onde sonore C2 forme II = Tempête de cloches : 4 anneaux en Normal, 0,5 s entre deux tirs, sans pointillés (docs/decisions/2026-12-06-c2-onde-sonore.md).
