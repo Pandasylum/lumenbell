@@ -597,4 +597,4 @@
 - 2026-12-06 : Ce que le joueur verra (hub) : l'écran « Commencer » apparaît en fondu court une fois les polices prêtes, sans style ni police provisoires ; jamais invisible plus de ~0,8 s.
 - 2026-12-06 : Ce que le joueur verra : retour à l'état d'avant la PR #242 ; les cinématiques (intro et fin) reprennent leur préchauffage d'origine, sans changement visible en jeu.
 - 2026-12-06 : Ce que le joueur verra : rien pour l'instant (décision validée, implémentation après le verdict APK sur le lag).
-- 2026-12-06 : Ce que le joueur verra : dans l'intro du Chapitre II, plans 4 et 5, une ombre vague (sans visage) se forme et monte jusqu'à 35 % pendant le dernier tiers, avant le titre ; en mouvement réduit, elle reste affichée, fixe.
+- 2026-12-06 : Ce que le joueur verra : dans l'intro du Chapitre II, plans 4 et 5, la silhouette sombre d'une méduse géante se forme derrière le phare et monte jusqu'à 35 % pendant le dernier tiers, avant le titre ; en mouvement réduit, elle reste affichée, fixe.

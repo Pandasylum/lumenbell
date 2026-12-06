@@ -5,7 +5,7 @@
    celle du jeu (LB.FONT.display) ; fondus, légendes et coupes sont ceux de LB.cine. Les durées (CINE_D) et les textes sont ceux de 64-prologue.js / 76-epilogue.js.
    Entrée : CDA.intro(i,t) (plans A à E) et CDA.outro(i,t) (cartons 1 à 5), t en secondes depuis le début du plan, dans le contexte courant (ctx). */
 const CDA=(()=>{let M=null;const bati=()=>{
-const D=DA3(),{K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,nouvCalque,mettre,PC,SOUCHE,LISTE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG}=D.X;
+const D=DA3(),{sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,nouvCalque,mettre,PC,SOUCHE,LISTE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG}=D.X;
 const cl=v=>Math.max(0,Math.min(1,v)),seg=(t,a,d)=>cl((t-a)/d),eio=k=>k<.5?2*k*k:1-(-2*k+2)**2/2,lp=(a,b,k)=>a+(b-a)*k;
 const S=d=>new Path2D(d);
 const mk=()=>{const e=nouvCalque();e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);return[e,x]};
@@ -149,9 +149,11 @@ function p1(c,t){const k=eio(seg(t,0,6));ciel(c,NUIT,90);
   brume(c,t,486,50,.3,8,'120,180,176',3)}
 /* ombre vague du Sans-nom (decisions/2026-12-06-intro-c2-p2-ombre-sans-nom) : silhouette sans visage, fondu 0 -> 35 % sur le dernier tiers de l'intro (22 s -> 33 s, plans 4 et 5), avant le titre ; fixe à 35 % en mouvement réduit */
 const OMBRE_A=.35,INTRO_T=[0,6,13,20,27,33],OMBRE_DEB=INTRO_T[5]*2/3,OMBRE_DUR=INTRO_T[5]/3;
-function ombreSN(c,plan,t,tx,ty,e){const T=INTRO_T[plan]+t;if(T<OMBRE_DEB)return;const a=OMBRE_A*(LB.motion.reduced()?1:eio(seg(T,OMBRE_DEB,OMBRE_DUR)));if(a<=0)return;
-  c.save();c.translate(tx,ty);c.scale(e,e);c.globalAlpha=a;c.fillStyle=lg(c,0,150,0,390,[[0,'#02080b'],[1,'#071a20']]);
-  c.fill(P('M236 392Q214 330 232 262Q238 214 276 190Q300 178 324 190Q362 214 366 264Q384 332 352 392Z'));c.restore()}
+/* l'ombre est la silhouette de la Sans-Fond (sansFond, 41-beacon-da.js), d'une seule encre, tirée dans A2 (calque existant) puis posée en une image derrière le phare : sans lueur (lum:0), sans yeux ni détail */
+function ombreSN(c,plan,t,px,py,r){const T=INTRO_T[plan]+t;if(T<OMBRE_DEB)return;const a=OMBRE_A*(LB.motion.reduced()?1:eio(seg(T,OMBRE_DEB,OMBRE_DUR)));if(a<=0)return;
+  const x=net(A2);x.save();sansFond(x,px,py,r,LB.motion.reduced()?0:T,1,1,{lum:0});x.restore();
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#02080b';x.fillRect(0,0,1600,900);x.globalCompositeOperation='source-over';
+  c.save();c.globalAlpha=a;c.drawImage(A2[0],0,0,W,H);c.restore()}
 function p2(c,t){const k=eio(seg(t,.4,6));ciel(c,NUIT,110);
   camera(c,lp(480,540,k),lp(270,250,k),lp(1,1.14,k),()=>{
     ridge(c,372,12,6,'#123f48');mer(c,t,384,'#1b555a','#040f15');
@@ -179,7 +181,7 @@ function p3(c,t){const k=eio(seg(t,0,7));ciel(c,NUIT,60);
 function p4(c,t){const k=eio(seg(t,0,6.5));const lueur=Math.sin(Math.PI*seg(t,2.6,2.4));ciel(c,NUIT,140);
   brume(c,t,470,80,.28,23);
   camera(c,480,lp(286,262,k),lp(1,1.14,k),()=>{
-    ombreSN(c,3,t,-120,120,1.3);
+    ombreSN(c,3,t,480,330,330);
     phareA(c,480,1030,2.35,{sansEpave:1,rim:lueur>.35?'#9ffff0':'#a6e3cc'});
     const hx=480,hy=1030-282*2.35;
     if(lueur>0){glow(c,hx,hy,230*lueur+40,'80,240,230',.7*lueur);glow(c,hx,hy+10,70,'200,255,250',.85*lueur);
@@ -197,7 +199,7 @@ function dos(c,t,px,py,s){const v=Math.sin(t*2.4)*3;
 function p5(c,t){const k=eio(seg(t,0,5));ciel(c,NUIT,110);
   camera(c,480,lp(285,270,k),lp(1.08,1,k),()=>{
     mer(c,t,404,'#16484e','#050f14');
-    ombreSN(c,4,t,0,0,1);
+    ombreSN(c,4,t,796,215,150);
     phareA(c,796,452,.64);
     c.fillStyle=lg(c,0,444,0,560,[[0,'#2c3a39'],[1,'#080e10']]);c.fill(P('M-80 600V500Q200 470 420 466L560 452H850Q900 470 1040 458V600Z'));
     for(let i=0;i<4;i++){const y=458+i*13;tr(c,`M${772-i*30} ${y}H${820+i*10}`,'rgba(180,230,214,.28)',2)}
