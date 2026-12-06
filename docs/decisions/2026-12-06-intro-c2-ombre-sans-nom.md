@@ -1,4 +1,4 @@
-# 2026-12-06 · Chapitre II, intro, plan P2 : ombre du Sans-nom
+# 2026-12-06 · Chapitre II, intro : ombre du Sans-nom
 
 Statut : validée par Kevin le 06/12/2026. À implémenter après le verdict APK sur le lag.
 Précision (06/12/2026) : « dernier tiers de l'intro du C2 (33 s) », donc plans 4 et 5, pas le plan 2.
