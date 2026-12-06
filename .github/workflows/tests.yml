@@ -9,6 +9,7 @@ on:
       # Documentation seule : pas de CI. Les .md lus par un test ou un build ne sont PAS listes
       # (docs/CH2-SPEC.md, chapters/ch2-silent-bells/TEXTES.md) et declenchent donc la CI.
       - '*.md'
+      - 'docs/**'
       - 'chapters/*/NOTES.md'
       - 'shared/NOTES.md'
       - 'site/NOTES.md'
