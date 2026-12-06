@@ -21,6 +21,10 @@
    Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
    RESET_T ; un chapitre de plus = une entrée de plus dans HUB_CH. */
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
+/* Bouton « Commencer » : son clic est lié dès le début du script, avant tout le reste. Il masque l'écran de démarrage et lève le voile quoi qu'il arrive ;
+   la suite (son, tours : start, liée plus bas dans LB.hubStart) n'est lancée que si le script est allé jusque-là. Un script interrompu laisse donc un bouton utilisable. */
+{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
+  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 /* Chapitres du hub, un par tour (n de 1 à HUB_T.towers). path : page du chapitre, relative au hub ; soon : annoncé, pas encore
    jouable (carte « À venir », sans « Entrer ») ; bell : sa cloche, le fichier cloche joué à la vitesse rate (plus grave au loin),
    au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans
@@ -61,7 +65,8 @@ const HUB_T={
      wait attente maxi d'un son pas encore décodé (s) */
   snd:{mus:{vol:.42,loopStart:.05,loopEnd:.05+64*30/66},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
        bell:.5,enter:.6,breath:{vol:.55,delay:.25},leave:1,btn:.28,wait:1.5},
-  lowH:520                                   // paysage bas (px de haut) : titre réduit
+  lowH:520,                                  // paysage bas (px de haut) : titre réduit
+  safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
@@ -192,8 +197,11 @@ function lit(c,t){const {x,y,s,n}=t,st=shown[n],col=LB.CH_COL[n]||'#8a8a9a',a=li
   c.translate(0,-114);c.rotate(sw);c.fillStyle=a>0?'#141a2c':'#2c3450';c.fill(P.bell);c.restore();
   if(a>0)glow(c,x,y-106*s,(sel?105:75)*s,rgbOf(col),(sel?.85:.6)*a);
   if(st==='done')glow(c,x,y,60*s,rgbOf(col),.25*a)}
-function frame(now){T=now/1000;if(!geo)return requestAnimationFrame(frame);const R=rm(),cen=geo.cen;
-  cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
+/* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
+let drawnAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
+function frame(now){requestAnimationFrame(frame);T=now/1000;if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
+function draw(){const R=rm(),cen=geo.cen;
+  cx.globalAlpha=1;cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
   const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
   cx.fillStyle='rgba(255,255,255,'+(.2+.3*k)+')';cx.beginPath();cx.arc(cen.x,cen.y,Math.max(2,2.6*cen.u),0,TAU);cx.fill();
   for(const t of geo.towers)lit(cx,t);
@@ -202,7 +210,7 @@ function frame(now){T=now/1000;if(!geo)return requestAnimationFrame(frame);const
   cx.setTransform(1,0,0,1,0,0);cx.drawImage(fgL,0,0);cx.scale(D,D);
   const vp=geo.vp,S2=vp.s;glow(cx,vp.x+face*60*S2,vp.y-140*S2,120*S2,rgbOf(LB.BRAND.lantern),.5);   // le Veilleur, lanterne levée
   cx.save();cx.translate(vp.x,vp.y);cx.scale(face*S2,S2);LB.drawWatcher(cx,0,0,'idle',T,{glow:1,breath:!R});cx.restore();
-  requestAnimationFrame(frame)}
+  drawnAt=performance.now()}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -310,6 +318,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
+  if(!(w>=1&&h>=1))return;   // fenêtre pas encore dimensionnée : un calque de taille nulle ferait échouer le dessin ; le prochain resize ou le filet reprend
   document.documentElement.style.setProperty('--titleFs',low?HUB_T.title.low:HUB_T.title.fs);
   if(w!==W||h!==H||!geo){W=w;H=h;D=LB.dpr;cv.width=Math.round(W*D);cv.height=Math.round(H*D);geo=measure();paintBg();paintTowers();paintFg()}
   for(const t of geo.towers){const b=tw[t.n];if(!b)continue;const hw=Math.max(HUB_T.hit/2,t.w*.8),top=t.y-t.h-HUB_T.hitPad,bot=t.y+HUB_T.hitPad;
@@ -338,8 +347,18 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
   if(card)close(false);
   const i=o.indexOf(cur),n=i<0?home():o[(i+f+o.length)%o.length];try{tw[n].focus({preventScroll:true})}catch(x){}}
 /* ---------- démarrage ---------- */
-function arrive(){amb.start();celebrate();try{tw[home()].focus({preventScroll:true})}catch(e){}}   // après « Commencer »
-function back(){LB.audio.prime();amb.start();celebrate();try{tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true})}catch(e){}}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
+/* Chaque étape est isolée : le son (ambiance) ne peut jamais empêcher l'affichage des tours, ni l'inverse */
+const safely=f=>{try{f()}catch(e){}};
+function arrive(){safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
+function back(){safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
+/* « Commencer » : l'affichage d'abord (écran de démarrage masqué, voile levé), le son ensuite, sans que l'un dépende de l'autre */
+function start(){$('gate').hidden=true;LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
+/* Filet : HUB_T.safe s après « Commencer » (ou après un retour de chapitre), si aucune image n'a été dessinée depuis, le hub est mis en place de
+   force (mise en page, dessin direct, voile levé, tours à jour) ; même si la boucle ou la mise en page ont échoué, il n'y a pas d'écran noir */
+function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
+function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=true});R.classList.add('lb-go','lb-ready');safely(()=>{$('hub').hidden=false});
+  safely(layout);safely(()=>apply(states()));
+  try{draw()}catch(e){safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height);if(bgL)cx.drawImage(bgL,0,0)})}}
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS();document.head.appendChild(st)}
@@ -356,12 +375,13 @@ $('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoO
 $('htClose').addEventListener('click',()=>tuto(false));
 $('htuto').addEventListener('click',e=>{if(e.target===$('htuto'))tuto(false)});
 $('hset').addEventListener('click',e=>{if(e.target===$('hset'))settings(false)});
-$('gateBtn').addEventListener('click',()=>{LB.audio.ensure();$('gate').hidden=true;LB.lift();arrive()});
+LB.hubStart=start;   // lancé par le clic lié en tête de script
 document.addEventListener('keydown',keys);
 /* contour de focus visible seulement au clavier : classe kbd sur <html> à Tab ou flèche, retirée au premier appui souris/doigt */
 document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kbd')});
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);
 addEventListener('resize',layout);
 addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-lang();requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté : le bouton de l'écran de démarrage devient visible (css : #gate .btn)
-if(backN){$('gate').hidden=true;LB.lift();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+safely(lang);requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
+if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}

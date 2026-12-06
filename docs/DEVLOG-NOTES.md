@@ -585,7 +585,14 @@
 - Ce que le joueur verra (hub, APK) : plus de bouton « Commencer » qui traîne avant le hub ; l'écran de démarrage n'affiche son bouton que lorsque le hub est prêt, sur un fond sombre sans flash.
 - Ce que le joueur verra (Chapitre II) : sur la carte d'intro de phase (ex. « Phase III · Le Clocher »), le bouton « Commencer »/« Continuer » est centré au lieu d'être collé à gauche (aussi au Chapitre I), y compris sur mobile en portrait.
 - Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
+- Ce que le joueur verra : rien pour l'instant (audit du moteur en lecture seule, aucun changement de code ni de jeu).
 
 - 2026-12-03 : Ce que le joueur verra : rien de changé à l'écran (consignes internes seulement).
 
 - 2026-12-06 : Ce que le joueur verra : rien de changé à l'écran (planche de comparaison C1/C2 de la phase III ajoutée dans docs/planches).
+- Le hub ne s'affiche plus jamais en écran noir après « Commencer » : l'affichage ne dépend plus du son ni d'une ressource lente, et un filet l'affiche de force si besoin.
+- Le bouton « Commencer » du hub est visible dès l'ouverture et reste utilisable même si le chargement du hub est interrompu.
+- Ce que le joueur verra : sur un écran 120 Hz, le jeu et les cinématiques tournent à 60 images/s (moins de chauffe et de saccades sur mobile) ; la vitesse du jeu et les écrans 60 et 90 Hz ne changent pas.
+- 2026-12-06 : Ce que le joueur verra : les cinématiques (intro et fin) s'affichent comme avant, mais saccadent moins sur mobile (lueurs allégées comme dans le jeu, lueurs et vignette pré-rendues).
+- 2026-12-06 : Ce que le joueur verra (hub) : l'écran « Commencer » apparaît en fondu court une fois les polices prêtes, sans style ni police provisoires ; jamais invisible plus de ~0,8 s.
+- 2026-12-06 : Ce que le joueur verra : retour à l'état d'avant la PR #242 ; les cinématiques (intro et fin) reprennent leur préchauffage d'origine, sans changement visible en jeu.
