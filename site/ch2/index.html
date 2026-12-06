@@ -5745,9 +5745,14 @@ function p1(c,t){const k=eio(seg(t,0,6));ciel(c,NUIT,90);
     glow(c,260,350,86,'255,196,110',.55+.05*Math.sin(t*3));
     brume(c,t,360,30,.26,3,'160,214,204',4);brume(c,t,414,36,.3,5,'150,204,196',2.5)});
   brume(c,t,486,50,.3,8,'120,180,176',3)}
+const OMBRE_A=.35,OMBRE_T=CINE_D.intro[1];
+function ombreSN(c,t){const a=LB.motion.reduced()?OMBRE_A:OMBRE_A*eio(seg(t,OMBRE_T*2/3,OMBRE_T/3));if(a<=0)return;
+  c.save();c.globalAlpha=a;c.fillStyle=lg(c,0,150,0,390,[[0,'#02080b'],[1,'#071a20']]);
+  c.fill(P('M236 392Q214 330 232 262Q238 214 276 190Q300 178 324 190Q362 214 366 264Q384 332 352 392Z'));c.restore()}
 function p2(c,t){const k=eio(seg(t,.4,6));ciel(c,NUIT,110);
   camera(c,lp(480,540,k),lp(270,250,k),lp(1,1.14,k),()=>{
     ridge(c,372,12,6,'#123f48');mer(c,t,384,'#1b555a','#040f15');
+    ombreSN(c,t);
     pc(c,recif(560,468,230,78),'#101e24',[],0);
     phareA(c,560,408,.84);
     ourleFixe('recifs',c,x=>{pc(x,recif(560,474,170,66),'#0b161b',[],8);pc(x,recif(332,500,100,56),'#081015',[],8);pc(x,recif(806,494,78,40),'#081015',[],8)});
