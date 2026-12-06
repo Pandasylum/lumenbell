@@ -11,8 +11,9 @@ const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.for
 LB.DA_T={glow:256,vign:[480,270],max:12};
 const SP=new Map();
 const sprite=(key,w,h,paint)=>{let s=SP.get(key);if(s)return s;if(SP.size>=LB.DA_T.max)return null;s=mk(w,h);paint(s.getContext('2d'),w,h);SP.set(key,s);return s};
+const glowSp=rgb=>{const n=LB.DA_T.glow;return sprite('g'+rgb,n,n,(q,w)=>{const m=w/2,g=q.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(.4,`rgba(${rgb},.35)`);g.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=g;q.fillRect(0,0,w,w)})};
 const glow=(c,x,y,r,rgb,a)=>{if(a<=0||r<=0)return;
-  const n=LB.DA_T.glow,s=a>1?null:sprite('g'+rgb,n,n,(q,w)=>{const m=w/2,g=q.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(.4,`rgba(${rgb},.35)`);g.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=g;q.fillRect(0,0,w,w)});
+  const s=a>1?null:glowSp(rgb);
   if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,x-r,y-r,2*r,2*r);c.globalAlpha=o;return}
   const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.4,`rgba(${rgb},${a*.35})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
@@ -27,9 +28,16 @@ const stars=(c,t,n,ymax,seed=5,a=1)=>{const r=rn(seed);for(let i=0;i<n;i++){cons
 const moon=(c,x,y,R,cols,halo,seed=9)=>{glow(c,x,y,R*2.4,halo,.45);const m=new Path2D();m.arc(x,y,R,0,TAU);c.fillStyle=lg(c,0,y-R,0,y+R,[[0,cols[0]],[.6,cols[1]],[1,cols[2]]]);c.fill(m);brush(c,m,[x-R,y-R,R*2,R*2],Math.round(R*.7),'rgba(120,80,120,.22)',seed,0,R*.4,R*.06)};
 const embers=(c,t,n,x0,w,y0,h,seed,a=1)=>{const r=rn(seed);for(let i=0;i<n;i++){const x=x0+r()*w,v=.03+r()*.07,ph=r(),u=(ph+t*v)%1;c.fillStyle=`rgba(255,${150+r()*70|0},80,${a*Math.sin(u*Math.PI)*.85})`;const s=1+r()*1.8;c.fillRect(x+Math.sin(t*.8+i)*12,y0-u*h,s,s)}};
 const cam=(c,z,fx,fy,tx=480,ty=270)=>{c.translate(tx,ty);c.scale(z,z);c.translate(-fx,-fy)};
-const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h,q=>{const g=q.createRadialGradient(480*k,260*k,200*k,480*k,270*k,640*k);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,'rgba(4,2,10,1)');q.fillStyle=g;q.fillRect(0,0,w,h)});
+const vignSp=()=>{const [w,h]=LB.DA_T.vign,k=w/960;return sprite('v',w,h,q=>{const g=q.createRadialGradient(480*k,260*k,200*k,480*k,270*k,640*k);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,'rgba(4,2,10,1)');q.fillStyle=g;q.fillRect(0,0,w,h)})};
+const vign=(c,a=.6)=>{const s=a>1?null:vignSp();
   if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,0,0,960,540);c.globalAlpha=o;return}
   const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,0,0,960,540,g)};
+/* Pré-chauffage (LB.cine, écran noir d'entrée) : crée la vignette puis les lueurs de la liste (couleurs 'r,g,b', les plus utiles d'abord) et les recopie à alpha quasi nul sur c pour amorcer le canvas ;
+   s'arrête dès que ms millisecondes sont écoulées ou que DA_T.max est atteint (le reste se crée à la demande, comme avant). Rend le nombre d'images créées. */
+const warm=(c,list,ms)=>{const t0=performance.now(),o=c.globalAlpha;let n=0;c.globalAlpha=.004;
+  const one=s=>{if(s){c.drawImage(s,0,0,8,8);n++}};
+  one(vignSp());for(const rgb of list){if(performance.now()-t0>ms)break;one(glowSp(rgb))}
+  c.globalAlpha=o;return n};
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
-return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
+return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,warm,free};
 })();

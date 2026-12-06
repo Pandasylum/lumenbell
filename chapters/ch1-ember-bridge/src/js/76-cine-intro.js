@@ -226,5 +226,7 @@ const CINE=(()=>{
   const DRAW=[(p,t,lt,st,c)=>DA.iMont(c,p,t),(p,t,lt,st,c)=>DA.iVal(c,p,t),(p,t,lt,st,c)=>DA.iVeil(c,p,t),(p,t,lt,st,c)=>DA.iChaine(c,p,t,lt),(p,t,lt,st,c)=>DA.iFace(c,p,t,lt)];
   /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-audio-music.js) */
   const SON=bandeSon('musique-intro');
-  return LB.cine.create({key:'intro',onStart:()=>SON.start(),onEnd:()=>{SON.stop();OL=OS=OR=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i]},s))});
+  /* lueurs des scènes (LB.da.glow), les plus visibles d'abord : pré-chauffage de LB.cine */
+  const WARM=['255,190,100', '255,100,30', '255,100,35', '255,100,40', '255,110,40', '255,110,45', '255,224,130', '255,224,110', '255,205,120', '255,200,120', '255,200,110', '255,170,60', '90,54,84', '80,40,60', '200,160,170', '190,160,200'];
+  return LB.cine.create({key:'intro',warm:WARM,warmDraw:true,onStart:()=>SON.start(),onEnd:()=>{SON.stop();OL=OS=OR=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i]},s))});
 })();
