@@ -36,7 +36,6 @@ const WX={
   cap:{gouttes:18}};
 const wxRM=()=>typeof LB!=='undefined'&&LB.motion&&LB.motion.reduced()?.4:1;
 const wxN=n=>wxRM()<1?Math.max(2,Math.round(n*.5)):n;
-const wxEau=()=>WX.eau;
 /* halo plat (ellipse) : un sprite de glowC étiré, aucun dégradé créé */
 function wxHalo(x,y,rx,ry,rgb,a){if(a<=0||rx<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);glowC(0,0,rx,rgb,a*wxRM());ctx.restore()}
 /* ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
