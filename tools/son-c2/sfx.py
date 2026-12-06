@@ -159,6 +159,36 @@ def _(): return mix(*[(i * .28, fade(snd('note/celesta', m), 0, 1.2, cut=2.6), .
 @r('dome')
 def _(): return fade(lp(snd('pad/glass'), 900), .15, .15, cut=4.0)
 
+# ---- lot 2 (6 déc. soir) : cris de rage, attaques muettes, intro ----
+@r('voix-rage')
+def _():
+    sc = lp(rate(snd('scream/person'), .82), 3200)
+    w = wail(1.25); g = bell_glide(81, 1.0, .6, 1.6)
+    body = fade(bp(snd('whoosh_big/gust'), 300, 2500), .05, .6, cut=1.6)
+    hit = lp(snd('impact/deep'), 500)
+    x = mix((0, sc, .9), (0, w, .5), (.05, g, .35), (0, body, .4), (0, hit, .6))
+    return fade(reverb(x, 2.2, .35), 0, .5, cut=2.2)
+@r('voix-inspire')
+def _(): return fade(lp(snd('reverse_swell/breath'), 4000), .02, .05)
+@r('ancien-rage')
+def _():
+    br = brass_low = lp(rate(snd('brass/low'), .8), 900)
+    x = mix((0, br, .8), (0, rate(snd('chain/rattle'), .75), .5), (.1, lp(rate(snd('anvil/strike'), .7), 1500), .4), (0, fade(snd('rumble/quake'), 0, .5, cut=1.8), .6))
+    return fade(x, 0, .5, cut=2.2)
+@r('phare-rage')
+def _(): return fade(reverb(lp(rate(snd('ship_horn/blast'), .85), 1400), 2.5, .3), .03, .7, cut=2.4)
+@r('sansfond-rage')
+def _():
+    d = fade(glide(lp(snd('brass/low'), 700), .9, .6), .1, .6, cut=2.0)
+    x = mix((0, d, .8), (0, fade(snd('drone/dark'), .2, .6, cut=2.0), .5), (0, fade(snd('underwater/deep'), .2, .6, cut=2.0), .4), (0, lp(snd('impact/deep'), 400), .5))
+    return fade(reverb(x, 2.5, .35), 0, .6, cut=2.4)
+@r('corne-brume')
+def _(): return fade(reverb(lp(rate(snd('ship_horn/blast'), .7), 700), 3, .5), .3, 1.2, cut=3.0)
+@r('bateaux')
+def _(): return fade(mix((0, lp(snd('swing/creak'), 2500), .7), (.4, rate(snd('whoosh/rope'), .8), .25), (.9, lp(snd('floor/creak'), 1800), .4)), .05, .5, cut=2.2)
+@r('pas-sable')
+def _(): return fade(lp(snd('step/gravel'), 3000), 0, .1)
+
 NEED = None
 if __name__ == '__main__':
     only = sys.argv[1:]
@@ -167,3 +197,4 @@ if __name__ == '__main__':
         x = f(); x = trim_head(x, .01) if n not in ('maree', 'murmure', 'cale', 'dome', 'lanterne-vibre', 'voix-pleurs-loin') else x
         write_mp3(norm(x, .9), OUT + n + '.mp3', 64 if len(x) > 2 * sr else 72)
         print(n, round(len(x) / sr, 2))
+

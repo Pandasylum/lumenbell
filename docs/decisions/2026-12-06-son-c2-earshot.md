@@ -30,3 +30,12 @@
 
 - Outils audio communs dans `shared/js/12-audio.js`, utilisés par les deux chapitres : `LB.audio.limiter()` (écart minimal, 4 départs en 0,1 s), `LB.audio.tours()` (musique en fichier tour par tour), `LB.audio.sceneIf()` (scènes). Les copies locales (snd du C1, sndFx et musique du C2) sont retirées.
 - Mobile : bruitages raccourcis (queues coupées avec fondu) et rangés par scène comme au C1 (Voix → phase1, Ancien → phase2, Phare → phase3). Mémoire décodée du groupe commun : 27,7 Mo → environ 10 Mo ; pic en phase III (commun + phase III + outro en avance) du même ordre que le C1.
+
+## Lot 2 (même soir) : Cri de la Voix, silences du C2
+
+Demande de Kevin : un cri pour la 1re rage de la Voix, du son sur la cinématique d'intro, revoir tout le C2. Intégré sans écoute, comme les bruitages.
+- Le Cri de la Voix (`k:'cri'`, rage 1) était muet : inspiration (`voix-inspire`), cri (`voix-rage`, plus loin et plus doux pour un reflet), impact.
+- Attaques muettes sonorisées (`80-sfx-combat.js`) : vague finale de la Voix (`cwave`), crachats de la Sans-Fond (`spit`), gouffre, rayon géant, mur, roue (attaques tenues : `SFX_HOLD` au moment où elles frappent).
+- Cri de rage à l'annonce de chaque rage et du dernier assaut (`rageCry`) : Ancien (grondement de fer), Voix (son cri), Phare (corne de brume), Sans-Fond (mugissement grave). La rage 1 de la Voix garde son Cri.
+- Intro du chapitre (33 s, `PSFX`) : corne de brume au loin (plan A), cloche fêlée « aucune cloche ne lui répond » (B), bateaux qui grincent (C), la lueur vibre (D), pas du Veilleur sur le sable (E).
+- Vérifié sans manque : entrées et sorties des phases (`CSFX`), épilogue (bande-son de l'outro par-dessus).
