@@ -144,7 +144,5 @@ function oSuite(c,p,t,lt){
   const DRAW=[(p,t,lt,st,c)=>oStatue(c,p,t),(p,t,lt,st,c)=>oVal(c,p,t),(p,t,lt,st,c,d)=>oFleches(c,p,t,lt,d),(p,t,lt,st,c)=>oPhare(c,p,t),(p,t,lt,st,c)=>oAube(c,p,t),(p,t,lt,st,c)=>oSuite(c,p,t,lt)];
   /* bande-son : un seul fichier (sounds/musique-outro.mp3), du début à la fin ou à « Passer » (bandeSon : 64-audio-music.js) */
   const SON=bandeSon('musique-outro');
-  /* lueurs des scènes (LB.da.glow), les plus visibles d'abord : pré-chauffage de LB.cine */
-  const WARM=['255,214,130', '255,226,150', '255,200,110', '255,205,140', '255,200,150', '255,180,90', '255,120,45', '255,240,200', '120,255,225', '110,255,225'];
-  return LB.cine.create({key:'outro',warm:WARM,warmDraw:true,onStart:()=>{statue();BEL3.build();SON.start()},onEnd:()=>{SON.stop();STAT=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>DRAW[i](p,t,lt,st,c,s.d)},s))});
+  return LB.cine.create({key:'outro',onStart:()=>{statue();BEL3.build();SON.start()},onEnd:()=>{SON.stop();STAT=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>DRAW[i](p,t,lt,st,c,s.d)},s))});
 })();

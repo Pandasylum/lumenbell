@@ -72,5 +72,3 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 
 - 2026-12-06 · fix/hub-ecran-noir (2) : bouton « Commencer » visible par défaut (plus de visibility:hidden), clic lié en tête du script. Cas « script interrompu » ajouté à tests/hub-launch.js.
 - 2026-12-06 : `LB.da.glow`/`vign` en sprites (`LB.DA_T`) ; `LB.cine` attache `LB.quality` au canvas et libère `LB.da` en fin de cinématique. Non repris : `lg` (C1 intro/outro), `glow`/dégradés propres du C2 (`41-beacon-da.js`, `63-cine-da.js`, `53`, `54`, `52`), arrêts différents.
-
-- 2026-12-06 perf/cine-prechauffage : LB.cine prépare la première image sous le noir (LB.da.warm, option warm/warmDraw, budget LB.CINE_T.warm = 60 ms) ; horloge de lecture reprise à la 1re image (dt jamais négatif). Chapitre II : dessin à blanc seul (il n'utilise pas LB.da).
