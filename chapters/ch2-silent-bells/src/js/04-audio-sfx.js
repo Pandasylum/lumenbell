@@ -22,7 +22,47 @@ const sfx={
   ko(){tone(110,2,'sine',.3,null,null,40);noise(1.4,.25,'lowpass',900,1,null,null,100)},
   win(){[523,659,784,1046].forEach((f,i)=>tone(f,1.2,'sine',.12,null,LB.audio.ctx?LB.audio.now()+i*.12:0))}
 };
-function play(k,a){if(LB.audio.ctx&&LB.audio.sound)sfx[k](a)}
+/* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (Earshot, LB.audio.play), sur le modèle du Chapitre I (04-audio-sfx.js du C1) ----------
+   SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
+   SND_PERFECT : couche ajoutée au blocage / à l'esquive parfaits. SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
+   SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (comme snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
+const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
+const SND_FX={
+  block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
+  whiff:[['coup-vide',.3]],fool:[['leurre',.4]],bossHit:[['toucher',.55]],thud:[['impact',.4]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
+  charge:[['charge',.35]],bolt:[['foudre',.55]],snap:[['garde-claque',.35]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.25]],
+  counter:[['riposte',.5]],ko:[['veilleur-chute',.6]],win:[['victoire',.5]],
+  step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['armement',.3]],heart:[['coeur',.5]],
+  glints:[['scintille',.3]],orbSlow:[['orbe',.5,.8]],orbNorm:[['orbe',.5]],orbFast:[['orbe',.45,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.4,1.5]],
+  sting:[['accroche',.5]],throw:[['lancer',.4]],impactLight:[['contre-leger',.5]],overload:[['surcharge',.4]],explosion:[['explosion',.65]],
+  glassRain:[['pluie-verre',.35]],voice:[['voix-cri',.4]],wailCry:[['voix-pleur',.4,[.94,1.06]]],wailEcho:[['voix-pleur',.14,.97,.22]],
+  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',.55]],lanternSplash:[['lanterne-eau',.5]],lanternSink:[['lanterne-coule',.5]],
+  flameDim:[['flamme-baisse',.4]],hatchGroan:[['trappe',.5]],bilge:[['cale',.4]],chainStep:[['chaine',.15,1.2]],anchorDrag:[['ancre',.4]],
+  bellDull:[['cloche-sourde',.22]],lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['echo',.4]],
+  rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.45]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],
+  chunk:[['chute-bloc',.45]],iceCrack:[['glace',.45]],land:[['atterrit',.45]],burst:[['eclat',.5]],murmur:[['murmure',.5]],creature:[['creature',.35]],
+  jellyHit:[['masse-molle',.45]],clank:[['frappe',.3]],ignite:[['allumage',.45]],beam:[['rayon',.4]],thunder:[['tonnerre',.6]],scream:[['cri',.4]],
+  fallWhine:[['chute-siffle',.35]],dissolve:[['dissolution',.4]],bellHit:[['cloche',.4,[.85,1.25]]],bellBig:[['grosse-cloche',.55]],
+  bellMuffled:[['cloche-sourde',.22]],bellSoft:[['clochette',.3,[.9,1.3]]],bellChime:[['carillon',.35]],bellCascade:[['cascade-cloches',.45]],
+  zap:[['decharge',.4]],refill:[['recharge',.4]],stars:[['etoiles',.35]]
+};
+SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
+const SND_PERFECT={block:['clochette',.22,1.2],dodge:['scintille',.15]};
+const sndLast={},sndRecent=[];
+/* joue les couches de l'effet k ; true si au moins un fichier est parti (sinon la synthèse prend le relais) ; extra = couche en plus (parfait) */
+function sndFx(k,extra){
+  const L=SND_FX[k],A=LB.audio;if(!L||!A.ctx||!A.sound||!L.every(c=>A.has(c[0])))return false;
+  const t=A.now(),g=SND_GAP[k.replace('fx:','')]||SND_GAP.def;
+  if(t-(sndLast[k]==null?-9:sndLast[k])<g)return true;   // trop rapproché : rien (ni fichier ni synthèse)
+  while(sndRecent.length&&t-sndRecent[0]>.1)sndRecent.shift();
+  if(sndRecent.length>=4)return true;
+  sndLast[k]=t;sndRecent.push(t);
+  let ok=false;
+  for(const c of extra?L.concat([extra]):L){const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
+    if(A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)}))ok=true}
+  return ok;
+}
+function play(k,a){if(LB.audio.ctx&&LB.audio.sound&&!sndFx(k,a&&SND_PERFECT[k]))sfx[k](a)}
 /* the hum of the held dome: one voice at most; stopped (faded out, oscillators stopped) as soon as `on` is false, the sound is off or the context was replaced */
 let hum=null;
 function humSet(on){
