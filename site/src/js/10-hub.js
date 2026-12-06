@@ -382,5 +382,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arro
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);
 addEventListener('resize',layout);
 addEventListener('pageshow',e=>{if(e.persisted){leaving=false;$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-safely(lang);requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté : le bouton de l'écran de démarrage devient visible (css : #gate .btn)
+safely(lang);requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
 if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}

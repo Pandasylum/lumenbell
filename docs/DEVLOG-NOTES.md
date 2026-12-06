@@ -593,3 +593,4 @@
 - Le bouton « Commencer » du hub est visible dès l'ouverture et reste utilisable même si le chargement du hub est interrompu.
 - Ce que le joueur verra : sur un écran 120 Hz, le jeu et les cinématiques tournent à 60 images/s (moins de chauffe et de saccades sur mobile) ; la vitesse du jeu et les écrans 60 et 90 Hz ne changent pas.
 - 2026-12-06 : Ce que le joueur verra : les cinématiques (intro et fin) s'affichent comme avant, mais saccadent moins sur mobile (lueurs allégées comme dans le jeu, lueurs et vignette pré-rendues).
+- 2026-12-06 : Ce que le joueur verra (hub) : l'écran « Commencer » apparaît en fondu court une fois les polices prêtes, sans style ni police provisoires ; jamais invisible plus de ~0,8 s.

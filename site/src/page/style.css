@@ -2,7 +2,10 @@
 @gate veil veilgate
 /* Le bouton de l'écran de démarrage a besoin de la couleur de la lanterne dès le premier rendu (le JS ne la pose qu'ensuite) : build/build_site.py remplace les deux repères par LB.BRAND.lantern (LB.WATCHER_T.lantern.idle, shared/js/20-watcher.js) */
 #gate .btn{--lantern:__LANTERN__;--lanternRgb:__LANTERN_RGB__}
-/* Le bouton « Start / Commencer » est visible par défaut, sans script : js/10-hub.js l'améliore mais ne le masque jamais, et si le script s'interrompt le bouton reste utilisable (son clic est lié dès le début du script). Fond du gate = fond du hub : ni flash blanc ni écran ancien. */
+/* Écran de garde (#gate, #gateBtn) : opacity 0 (jamais display:none) jusqu'à ce que les polices soient prêtes (classe lb-fonts, posée par js/10-hub.js sur document.fonts.ready) : fondu court, aucun style provisoire. Filet CSS pur : même animation, retard 0,8 s, si le script plante ou tarde ; le bouton reste cliquable une fois révélé. */
+#gate{opacity:0;animation:gateIn .25s ease .8s forwards}
+html.lb-fonts #gate{animation-delay:0s}
+@keyframes gateIn{to{opacity:1}}
 /* Hub de la série (site/index.html) : la scène de la maquette validée (docs/decisions/da/hub-maquette.html) dessinée sur le canvas #hcv
    (js/10-hub.js) ; par-dessus : titre, roue des réglages (haut droite), boutons transparents des tours, carte d'entrée, rangée du bas
    (Tutoriel, langues, version). Polices de la série (build/fonts.css : Alegreya SC, Alegreya Sans), aucune capitale forcée. Cadres
