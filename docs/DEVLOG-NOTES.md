@@ -587,3 +587,4 @@
 - Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
 
 - 2026-12-03 : Ce que le joueur verra : rien de changé à l'écran (consignes internes seulement).
+- 2026-12-06 : Ce que le joueur verra : rien de changé à l'écran ni au son (audit documenté dans `docs/AUDIT-SON.md`).
