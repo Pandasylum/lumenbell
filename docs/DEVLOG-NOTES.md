@@ -600,3 +600,5 @@
 - 2026-12-06 : Ce que le joueur verra : dans l'intro du Chapitre II, plans 4 et 5, la silhouette sombre d'une méduse géante se forme derrière le phare et monte jusqu'à 35 % pendant le dernier tiers, avant le titre ; en mouvement réduit, elle reste affichée, fixe.
 - 2026-12-06 : Ce que le joueur verra : en mouvement réduit, les flashs blancs des cinématiques du Chapitre II sont plus doux ; dans le combat du Phare, un anneau d'eau s'élargit sous le Morse à chaque signal et le fouet de la Sans-Fond laisse une courte traînée.
 - Rien ne change à l’écran du joueur : planche de travail seulement (contres et décor, C2 phase III).
+
+- Planche C2 P3 : la bouée de la Grande cloche est basse et trapue, bande brun-rouille, cage en pyramide ouverte. Seule la cloche bouge : elle se balance à l'annonce et à l'impact, droite au contre. Aucune lueur.
