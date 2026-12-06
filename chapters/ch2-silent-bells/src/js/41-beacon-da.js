@@ -471,7 +471,8 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});
   LQ.forEach((q,i)=>{if(q.z>=-.08){if(q.z>.5)joug(q);mettre(c,i?PC.epR:PC.epL,q)}});
   if(nuit>0)pleinCadre(c,`rgba(0,4,9,${.72*nuit})`);   // voile de la Nuit en repère écran : la tour est décalée (LX, GY, ACT_DY) et l'écran tremble, un rectangle du repère maquette laissait une bande nue en haut et à gauche
-  poseRogne(c,FENS,1-nuit);LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,1-nuit)});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit));
+  const bas=s.baisse?.65*s.baisse():0;   // la tour baisse d'un cran quand une lampe est éteinte par le contre (planche C2 P3)
+  poseRogne(c,FENS,(1-nuit)*(1-bas));LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,(1-nuit)*(1-bas*.5))});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit)*(1-bas));
   const u=(t/1.6)%1;if(!nuit){c.save();c.globalAlpha=Math.sin(Math.PI*u)*.75;c.fillStyle='#eafeff';c.fillRect(TX-22+44*u-2,G-306,4,44);c.restore()}
   for(const[h,x,y]of ROUILLES)rouille(c,x,y,S01(t%4.8,h+.14,.6))}
 
@@ -484,9 +485,15 @@ function eclairNuit(c,t,t0,h,src){if(t>t0&&t<h){gl(c,...src,60,'200,252,255',S01
 /* faisceau parti de la bouche de la lampe qui pivote : cône fin (pre) puis plein ; B = {side,ts,D,pre,x0,bx} */
 function balai(c,t,B){const src=boucheL(B.side);if(t>=B.ts-B.pre&&t<B.ts)faisceau(c,src,B.x0,false,S01(t,B.ts-B.pre,.2));if(t>=B.ts&&t<B.ts+B.D)faisceau(c,src,B.bx,true,1);if(t>=B.ts-B.pre&&t<B.ts+B.D){mettre(c,B.side?PC.epR:PC.epL,LQ[B.side]);oeil(c,LQ[B.side],.9)}}
 /* les récifs partent du pied de la tour et avancent : une dent après l'autre pendant l'annonce (t0..h) */
-function recifs(c,t,t0,h){const x0=TX-135,x1=IMP.x-24,dur=Math.max(.3,h-t0),dep=h-dur,n=9;for(let i=0;i<=n;i++){const u=i/n,quand=dep+(dur-.06)*u,a=S01(t,quand-.06,.1),b=1-S01(t,quand+(i===n?.4:.2),.3);if(a*b<=0)continue;const x=lp(x0,x1,u);dent(c,x,(38+u*62+(i%2)*12)*eo(a)*b);sparks(c,x,G,(t-quand)/.35,5,26,'#cff7ef',i);if(i<n)gl(c,x,G,34,'111,240,255',.5*a*b)}}
+function recifs(c,t,t0,h){const x0=TX-135,x1=IMP.x-24,dur=Math.max(.3,h-t0),dep=h-dur,n=9;
+  for(let i=0;i<=n;i++){const u=i/n,quand=dep+(dur-.06)*u,a=S01(t,quand-.06,.1),b=1-S01(t,quand+(i===n?.4:.2),.3);if(a*b<=0)continue;const x=lp(x0,x1,u);dent(c,x,(38+u*62+(i%2)*12)*eo(a)*b);sparks(c,x,G,(t-quand)/.35,5,26,'#cff7ef',i);if(i<n)gl(c,x,G,34,'111,240,255',.5*a*b)}
+  /* planche : une petite onde d'eau court devant le front des coraux, et le dernier corail s'allume fort juste avant la pointe */
+  {const f=S01(t,dep,dur-.06),a=S01(t,dep,.15)*(1-S01(t,h,.25)),x=lp(x0,x1,f)-16;if(a>0){haloU(c,x,G+5,46,8,EAU,.7*a);c.strokeStyle=`rgba(${EAU},${.85*a})`;c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(x+16,G+5);c.quadraticCurveTo(x+2,G-11,x-18,G-2);c.stroke();
+    for(let k=0;k<7;k++){const v=(t*4.5+k/7)%1;dot(c,x-6-v*16,G-7-Math.sin(Math.PI*v)*12,1.9*(1-v)+.4,`rgba(${EAU},${a*(1-v)})`)}for(let k=1;k<4;k++)ride(c,lp(x0,x1,cl(f-k*.09)),.35+k*.18,26,a)}
+   const p=S01(t,h-.38,.3)*(1-S01(t,h+.04,.18));if(p>0){gl(c,x1,G-34,40+70*p,'200,252,255',.95*p);ring(c,x1,G+3,30-10*p,6-2*p,`rgba(220,254,255,${p})`,2.5)}}}
 /* le fouet : l'un des tentacules qui ceinturent la tour se desserre (t0..ti-.28), se cambre, claque en .28 s, se réenroule */
-function fouet(c,t,t0,ti){const i=1,w=TOURS[i];if(t<=t0||t>=ti+.7)return;const A_=wrapPts(w,t,i);
+function fouet(c,t,t0,ti){const i=1,w=TOURS[i];cratere(c,IMP.x+30,(t-ti)/.9,70,3);   // planche : la pointe claque dans l'eau, sillage d'écume
+  if(t<=t0||t>=ti+.7)return;const A_=wrapPts(w,t,i);
   const haut=[[TX-60,w.y-6],[TX-130,w.y-120],[TX-250,w.y-190],[TX-250,w.y-70]],coup=[[TX-60,w.y-6],[TX-170,w.y-90],[TX-300,IMP.y-110],[IMP.x,IMP.y]];
   const base=[A_[3],A_[2],A_[1],A_[0]];const mix_=(P,Q,k)=>P.map((p,j)=>[lp(p[0],Q[j][0],k),lp(p[1],Q[j][1],k)]);
   const src=[A_[0],A_[1],A_[2],A_[3]];const ordre=src[3][0]<src[0][0]?src:base;
@@ -496,7 +503,8 @@ function fouet(c,t,t0,ti){const i=1,w=TOURS[i];if(t<=t0||t>=ti+.7)return;const A
     const fin=1-S01(t,ti,.18);for(let j=0;j<6;j++)ln(c,[pts[j],pts[j+1]],`rgba(207,247,239,${.5*fin*(1-j/6)})`,7*(1-j/6)+1)}
   chair(c,[[TX,G-262],[TX-40,w.y-70],[P[0][0]+30,P[0][1]-30],P[0]],w.e*1.2,.9);chair(c,P,w.e*1.5,.22)}
 /* une pierre de la tour : l'anneau tremble sur son étage (t0..tl), vole en cloche (tl..ti), puis retourne à sa place (okT..+.8) */
-function pierre(c,t,t0,tl,ti,okT,nom){const o=POSEB()[nom];if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
+function pierre(c,t,t0,tl,ti,okT,nom){cratere(c,IMP.x+34,t-ti,74,5);const o=POSEB()[nom];   // planche : un cratère d'écume là où la pierre touche, effacé en 1 s
+  if(!o||t<=t0||(okT!=null&&t>=okT+.8))return;let x=o.x,y=o.y,r=0;
   if(t<tl){gl(c,x,y,70,'200,250,255',S01(t,t0,tl-t0));rouille(c,x,y,S01(t,t0,tl-t0));x+=Math.sin(t*60)*2.5}
   else if(okT==null){const k=ei(S01(t,tl,ti-tl));x=lp(o.x,IMP.x,k);y=lp(o.y,IMP.y,k)-Math.sin(Math.PI*k)*60;r=k*TAU*1.5}
   else{const k=eio(S01(t,okT,.8));x=lp(IMP.x+60,o.x,k);y=lp(IMP.y-50,o.y,k);r=(1-k)*5}
@@ -538,7 +546,7 @@ function apotheose(c,t,hit,p){const u=t-hit;if(u<0||u>1.5)return;const[x,y]=p,a=
   for(let i=0;i<3;i++){const v=(u-i*.12)/.6;if(v>0&&v<1)ring(c,x,y,30+420*eo(v),30+300*eo(v),OC(1-v),16*(1-v)+1)}
   sparks(c,x,y,u/.9,60,340,'#fff3c4',17);
   for(let i=0;i<40;i++){const px=x+((i*97)%360-180)+Math.sin(u*5+i)*12,py=G-((i*53)%150)-u*(60+(i%5)*34),al=(1-S01(u,.8,.7))*S01(u,.1,.2);dot(c,px,py,1.5+(i%3),OC(al))}
-  if(u<.3){c.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)})`;c.fillRect(-30,-30,W+60,H+60)}}
+  if(u<.3){c.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)*RM()})`;c.fillRect(-30,-30,W+60,H+60)}}
 const RIPF={
  bolt(c,k,o){suivre(c,[H0(),[MIDX(),G-6],boucheL(o.lamp)],k*1.2,5)},
  beam(c,k,o){const b=boucheL(o.lamp);if(k>0&&k<1.2){const e=cl(k*1.7);ln(c,[L0(),[lp(LAMP.x,b[0],e),lp(LAMP.y,b[1],e)]],OC(1-S01(k,.8,.4)),16*(1-k*.5)+2)}sparks(c,...b,(k-.6)/.6,26,110,'#fff3c4',4)},
@@ -558,7 +566,7 @@ function foudreRage(c,tm,hitM,p,ult){const u=tm-hitM,k=ult?1.4:1;
   if(u<0){const a=S01(tm,hitM-.55,.55);if(a<=0)return;gl(c,p[0],p[1]-140,300*k,'255,246,204',.4*a);
     for(let i=0;i<6;i++){const sx=p[0]+(i-2.5)*84+Math.sin(tm*37+i*2)*22;zig(c,[sx,-30],[p[0]+(i-2.5)*16,p[1]-30],a*.7,Math.floor(tm*28)+i*7,.45*k)}return}
   if(u>1.2)return;
-  const fl=1-S01(u,0,.2);if(fl>0){c.fillStyle=`rgba(255,250,232,${.9*fl*(ult?1:.8)})`;c.fillRect(-30,-30,W+60,H+60)}
+  const fl=(1-S01(u,0,.2))*RM();if(fl>0){c.fillStyle=`rgba(255,250,232,${.9*fl*(ult?1:.8)})`;c.fillRect(-30,-30,W+60,H+60)}
   for(let j=0;j<4;j++){const t0=j*.1;if(u<t0||u>=t0+.3)continue;const a=1-S01(u,t0,.3),sd=j*13+1,top=[p[0]+(j-1.5)*52,-30];
     zig(c,top,p,1,sd,(2.6*a+.4)*k);
     for(let b=0;b<5;b++){const f=.15+b*.15,q=[lp(top[0],p[0],f)+Math.sin(sd+b)*12,lp(top[1],p[1],f)];zig(c,q,[q[0]+(b%2?1:-1)*(120+b*34),q[1]+100+b*26],a,sd*3+b,.7*k)}}
@@ -570,7 +578,8 @@ const RAGES=new Set(['night','morse','dazzle']);   // Nuit (rage 1), Morse (rage
    (1,25 s pour une rage) : le jeu garde son propre impact (hitAt), le temps de la maquette est donc ramené sur le sien. */
 function riposte(c,o){const rage=RAGES.has(o.sp),hitM=rage?1.25:.55,run=rage?.7:0,tm=o.tt<o.hitAt?o.tt*hitM/o.hitAt:hitM+(o.tt-o.hitAt)*(rage?1.39:1),k=(tm-run)/(hitM-run)*.8,f=RIPF[o.sp];if(!f)return;
   if(rage)charge(c,tm,0,run);gl(c,...L0(),90,OR,S01(tm,-.3,.3)*(1-S01(tm,run+.3,.3)));f(c,k,o);
-  const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}}
+  const p=RIPP[o.sp](o);if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='dazzle')}}
+  if(o.sp==='dazzle'){const q=S01(tm,hitM-.34,.12)*(1-S01(tm,hitM,.03));if(q>0)pleinCadre(c,`rgba(0,2,8,${.62*q})`)}}   // planche : un instant de silence visuel juste avant la rupture, puis le flash
 /* >>> A16 : entrée de la phase III (maquette-a16-carcasse.html, transformation), code de la maquette porté tel quel ; seuls changent :
    le décor et le Veilleur (ceux du jeu, dessinés par le jeu), le dôme du geste (celui du jeu, CINE_P3.guard), la caméra (celle du jeu), le fondu d'entrée (cineOverlay).
    Rend la secousse de la maquette (cam.sh). */
@@ -623,6 +632,28 @@ function entree(c,t,rt_){const F=CFX,COEUR={x:TX-17,y:G-158},burst=3.5;
   if(kb>=0)F.eclair(c,.65*(1-cl((t-burst)/.55)));if(t>10.1)F.eclair(c,.4*(1-cl((t-10.1)/.45)));
   F.air(c,t);
   return sh}
+/* >>> réactions de l'eau (planche C2 P3, 6 décembre 2026) : tout se passe dans l'eau, l'eau de cale au pied des personnages ou la ligne de mer ; dessin seulement, aucun temps du jeu */
+const EAU='214,255,244',RM=()=>typeof LB!=='undefined'&&LB.motion&&LB.motion.reduced()?.35:1;   // RM : flash plein écran atténué si mouvement réduit
+/* une ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
+function ride(c,x,u,w,a=1,y=G+4,col=EAU){if(u<=0||u>=1)return;const e=eo(u);ring(c,x,y,6+w*e,2+w*.15*e,`rgba(${col},${.75*a*(1-u)})`,2.8*(1-u)+.6)}
+/* gerbe de gouttes (u 0..1) : n gouttes, portée w, hauteur h ; elles retombent dans l'eau */
+function gouttes(c,x,u,n,w,h,seed,col=EAU,y=G+2){if(u<=0||u>=1)return;for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=y-h*(.35+.65*r2)*4*u*(1-u);dot(c,px,py,(1.3+2.2*r2)*(1-u*.5),`rgba(${col},${.9*(1-u*u)})`)}}
+/* cratère d'écume : creux clair, deux rides, une couronne de gouttes (u 0..1 sur 1 s, w = largeur) */
+function cratere(c,x,u,w,seed=1){if(u<=0||u>=1)return;haloU(c,x,G+5,w*(.45+.55*eo(u)),w*.16,EAU,.85*(1-u));ring(c,x,G+5,w*.32*(1-u*.4),w*.05,`rgba(4,30,36,${.55*(1-u)})`,3);
+ ride(c,x,u,w);ride(c,x,u*1.5-.3,w*.7,.8);gouttes(c,x,cl(u*1.4),18,w*.9,w*1.1,seed);gouttes(c,x,cl(u*1.6),10,w*.5,w*1.5,seed+3)}
+/* l'éclair a fini sa course : une trace qui grésille sur le récif mouillé, puis un voile d'eau soulevé (u 0..1 sur 0,9 s) */
+function traceEclair(c,x,u,seed){if(u<=0||u>=1)return;const a=1-u,q=[];for(let i=0;i<8;i++){const v=(i-3.5)/3.5;q.push([x+v*52+Math.sin(seed*9+i*5.3)*7,G+5+Math.sin(seed*7+i*3.1)*3])}
+ c.save();c.globalCompositeOperation='screen';ln(c,q,`rgba(90,220,255,${.5*a})`,8);ln(c,q,`rgba(236,254,255,${a*(.6+.4*Math.sin(u*60))})`,2.2);c.restore();haloU(c,x,G+4,80,10,'190,250,255',.7*a);
+ for(let i=0;i<9;i++){const v=(i-4)/4,h=(26+22*Math.abs(Math.sin(seed+i*1.7)))*Math.sin(Math.PI*cl(u*1.3)),px=x+v*44;if(h>1)ln(c,[[px,G+4],[px+v*10,G+4-h]],`rgba(${EAU},${.32*a})`,6*(1-Math.abs(v)*.5))}
+ gouttes(c,x,u,14,70,80,seed);ride(c,x,u,80)}
+/* reflet d'une lumière dans l'eau de cale, sous le point où elle touche (a = force, t = temps) */
+function reflet(c,x,a,t,w=34,rgb='200,250,255'){if(a<=0)return;c.save();c.globalCompositeOperation='screen';for(let i=0;i<10;i++){const y=G+6+i*3.2+i*i*.5,ww=w*(1-i*.07)*(1+.3*Math.sin(t*9+i*1.7)),dx=Math.sin(t*5+i*2.1)*(3+i*.6);c.fillStyle=`rgba(${rgb},${cl(a*(.62-i*.05))})`;c.fillRect(x+dx-ww,y,ww*2,i<3?2.2:1.4)}c.restore()}
+/* lisière d'écume laissée par une lame entre x0 et x1, qui se défait (u 0..1) */
+function lisiere(c,x0,x1,u,seed=1){if(u<=0||u>=1)return;const a=1-u,n=Math.max(4,Math.round(Math.abs(x1-x0)/13));c.lineCap='round';haloU(c,(x0+x1)/2,G+5,Math.abs(x1-x0)/2+20,9,EAU,.35*a);
+ for(let i=0;i<n;i++){const r=(i*.618+seed*.29)%1;if(r<u*.95)continue;const x=lp(x0,x1,(i+r*.6)/n),y=G+3+r*6+u*3;c.strokeStyle=`rgba(${EAU},${a*(.55+.45*r)})`;c.lineWidth=1.8+2.2*r;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+7,y-2.5*a,x+13+r*12,y);c.stroke()}}
+/* étincelles d'or qui retombent lentement de (x,y) et flottent un instant sur l'eau (u 0..1) */
+function braises(c,x,y,u,n,seed){if(u<=0||u>=1)return;const al=1-S01(u,.65,.35);for(let i=0;i<n;i++){const r1=(i*.618+seed)%1,r2=(i*.382+seed*1.7)%1,f=cl(u*1.7-r2*.4),px=x+(r1-.5)*110+Math.sin(u*6+i)*12,py=lp(y,G+3+r2*7,eio(f)),bob=f>=1?Math.sin(u*14+i)*1.6:0;
+ dot(c,px,py+bob,1.5+1.3*r1,OC(al));if(f>=1&&r1>.4)ring(c,px,G+4+r2*7,3+9*S01(u,.45,.55),1.2+2*S01(u,.45,.55),OC(.45*al),1)}}
 /* >>> blessures de la phase III (1er décembre 2026). Partie 1 : `chute` = la pièce qui tombe à la n-ième blessure [nom, x, y au sol (repère local), angle, durée de chute s].
    Partie 2 (la Sans-Fond) : de petites fentes de lumière sur son manteau (`fente`), une de plus par blessure ; écartées sur la tour (le dessin ne s'y prêtait pas). */
 const WOUND_FX={chute:[{n:'tete',x:-222,y:-44,r:-1.5,d:.8},{n:'ancre',x:206,y:-86,r:-.62,d:.8,s:.6}]   /* mêmes places que le Phare effondré de la transition (DA4 SOL / A12 CHUTE) */,
@@ -638,6 +669,6 @@ function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
 const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
-return{fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{ride,gouttes,cratere,traceEclair,reflet,lisiere,braises,haloU,OC,fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
 };return()=>L||(L=bati())})();

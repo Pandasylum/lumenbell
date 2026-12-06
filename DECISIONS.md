@@ -218,3 +218,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-06 · Contres et décor C2 phase III : planche à valider, pas de code (docs/decisions/2026-12-06-contres-decor-c2-p3.md).
 - 2026-12-06 · Onde sonore C2 forme II = Tempête de cloches : 4 anneaux en Normal, 0,5 s entre deux tirs, sans pointillés (docs/decisions/2026-12-06-c2-onde-sonore.md).
 - [2026-12-06 · Son du Chapitre II : bruitages et musiques Earshot (thème « Les cloches noyées », paliers P3 124/142/150/160)](docs/decisions/2026-12-06-son-c2-earshot.md)
+- 2026-12-06 · C2 phase III : sorts, contres et réactions de l'eau de la planche appliqués, contres du Gouffre et de la roue en or (docs/decisions/2026-12-06-c2-p3-sorts-contres-eau.md).
