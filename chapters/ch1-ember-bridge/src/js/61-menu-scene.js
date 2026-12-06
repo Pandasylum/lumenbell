@@ -104,15 +104,14 @@ const MS_T={
     c.drawImage(near,0,0);
     yeux(fixe?1:oeil(t))}
   function boucle(ts){
-    raf=requestAnimationFrame(boucle);
     if(ts-last<1000/MS_T.fps)return;
     last=ts;image((ts-t0)/1000,false)}
   function marche(){
     if(!far)decor();
     if(LB.motion.reduced()){image(0,true);return}
     if(raf)return;
-    t0=performance.now();last=0;raf=requestAnimationFrame(boucle)}
-  function arret(){if(raf){cancelAnimationFrame(raf);raf=0}}
+    t0=performance.now();last=0;raf=LB.loop.add(boucle)}
+  function arret(){if(raf){LB.loop.remove(raf);raf=0}}
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;

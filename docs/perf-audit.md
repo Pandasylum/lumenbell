@@ -1,0 +1,24 @@
+# Audit performance du moteur (2 déc. 2026, lecture seule)
+Méthode : `git grep` et `wc` seulement, aucun test ni build, rien mesuré sur appareil (mesurer avec `?fps=1`, `shared/js/14-quality.js:5`). C1 = `chapters/ch1-ember-bridge/src/js`, C2 = `chapters/ch2-silent-bells/src/js`.
+
+## Forte
+- **Boucle sans plafond** : `C1/84-loop.js:6-13`, `C2/96-loop.js:3-12`, `shared/js/24-cine.js:63-66`, `61-menu-scene.js` C1:107 et C2:102 sont de purs `requestAnimationFrame`. À 120 Hz, logique et dessin tournent 120 fois/s (dt variable, borné à .05), pas de pas fixe ni de rendu limité. → Un `LB.loop` partagé qui saute l'image sous ~15 ms écoulées (rendu ≤ 60/s, dt cumulé, logique inchangée).
+- **Intro C1, lueur non réduite** : `LB.quality.attach` n'est posé que sur les canvas de jeu (`C1/00-core.js:55`, `C2/92-events.js:4`), pas sur `#cineC` (`24-cine.js:35`), donc `shadowBlur=22` (`C1/76-cine-intro.js:96`) reste plein sur mobile. → `attach(cx)` dans `24-cine.js`, ou halo en traits larges pâles comme `20-watcher.js:305`.
+- **Intro C1, dégradés par image** : 25 appels `glow()`/`lg()` dans `76-cine-intro.js`, chacun crée un dégradé neuf (`shared/js/22-da-kit.js:8-9`), plus `vign` (`:22`). Canvas à `LB.dpr` ≤ 1,5 (1440×810, `24-cine.js:36`) et 2 `fillRect` plein cadre par image (`:57,60`). → Halos pré-rendus par couleur (comme `mist`, `22-da-kit.js:16`), décor fixe de chaque carton en cache, dpr 1 en cinématique sur tactile.
+- **Son C2 : tout en synthèse live**, aucun fichier son (0 mp3). Tick de 100 ms, 0,6 s d'avance, oscillateur + filtre + gain par note (`C2/60-music.js:19-35,193-200`), ambiance aléatoire toutes les 200 ms (`:191`), le tout dans un convolveur stéréo de 3,8 s (`:7`), coûteux en continu sur mobile. → Thèmes rendus une fois en `AudioBuffer` (OfflineAudioContext) ou mp3 comme C1 ; réverbe plus courte ou coupée sur tactile.
+- **Bruitages sans plafond de voix** : `12-audio.js:58,70` crée 2 à 3 nœuds par `tone`/`noise`, jamais de limite. Rafales : cloche à 5 tons (`C2/04-audio-sfx.js:15`), n oscillateurs + filtre (`:33`), accords (`:49`). → Plafond de voix actives avec éviction, bruitages fréquents préchargés en `AudioBuffer`.
+
+## Moyenne
+- **Réverbe générée sur le fil principal** (~335 000 `Math.random`+`pow`, `C2/60-music.js:7`) : à-coup au premier son. → OfflineAudioContext ou impulsion plus courte.
+- **`ctx.filter`** : `blur(2px)` plein cadre à chaque image (`C2/54-cine-ancien.js:55`) ; flash `brightness` de 0,15 s (`32-boss-rust-king.js:317`, `36-boss-hollow-voice.js:299`, `40-boss-drowned-beacon.js:271`, `42-beacon-da-game.js:97`, `43-sans-fond-da-game.js:151`). Filtre logiciel sur Android. → Flou pré-rendu ; flash par calque éclairci ou `lighter`.
+- **Mémoire audio** : aucun `bufs.delete`/`clear` dans `12-audio.js` ; `LB.da.free` seulement en fin de cinématique (`C1/76-cine-intro.js:229`, `80-cine-outro.js:147`). 2,8 Mo de mp3 C1 donnent bien plus en PCM décodé. → Libérer le pack d'une phase quand on la quitte.
+- **Poids** : `site/` 5,9 Mo pour 2 chapitres ; sons C1 en base64 dans des .js (`site/ch1/sounds/phase3.js` 796 Ko, `outro.js` 616 Ko, `intro.js` 388 Ko, +33 %). Chargement par pack déjà paresseux (`12-audio.js:42`), bon. À 7 chapitres : ~15-20 Mo. → mp3 binaires + cache hors ligne, précharger seulement la scène suivante.
+- **Code dupliqué → `shared/`** : `lg/gl/glow/rect/poly/mk/cl/lp/ez` redéfinis (`C2/24-backgrounds.js:30-31`, `41-beacon-da.js:91`, `43-sans-fond-da.js:92`, `63-cine-da.js:9`, `C1/52-p3-belfry-decor.js:16-20`, `58-p3-belfry-fin.js:16-18`, `28-boss-body.js:159`, `61-menu-scene.js:27`) alors que `22-da-kit.js` les fournit. Flou par réductions copié dans les 2 `61-menu-scene.js`, moteurs musique (`C1/64-audio-music.js`, `C2/60-music.js`), `04-audio-sfx.js` ×2, clamp dt copié 5 fois. → Un kit, un `LB.loop`, un `LB.sfx` à voix limitées.
+
+## Faible
+- **Allocations par image** : `.filter()` qui recrée des tableaux (`C2/16-update.js:5,34`, `64-prologue.js:731`), objets/tableaux étalés dans l'intro (`C1/76-cine-intro.js:125,130,183`), `rn(19)` refait par image (`:153`), chaînes `rgba(...)` (`C1/28-boss-body.js:320-321`). → Filtrer en place, réutiliser les objets, mettre les couleurs en cache.
+- **Dégradés dans le dessin C2** : `24-backgrounds.js:114,119,126`, vignette de carte recréée par image (`44-counters-help-frame.js:240`). Décor fixe déjà en cache (`24-backgrounds.js:8-25`) et watcher sans filter ni shadowBlur sur téléphone (`20-watcher.js:135`) : bon.
+- **Pause** : C2 redessine la scène à chaque image (`96-loop.js:11`) ; C1 s'arrête à une image sous le menu (`84-loop.js:9`). → Même règle en C2.
+
+## Fréquence de la boucle
+Suit le rafraîchissement de l'écran (120 Hz = 120 images/s). Aucun plafond à 60 déjà en place. Proposition : `LB.loop(frame, {maxFps:60})`, seuil ~15 ms (rien ne saute à 60 Hz), dt = temps cumulé, appliqué aux 5 boucles ; vérifier à 90 Hz (une image sur deux, soit 45/s) avec `?fps=1`.
