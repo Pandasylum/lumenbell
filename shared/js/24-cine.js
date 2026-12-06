@@ -12,11 +12,15 @@
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
    - Durées : LB.CINE_T (fondu, légende, durée minimale d'un carton) ; la durée de chaque carton est dans la table du chapitre.
+   - warm : liste facultative de couleurs 'r,g,b' des lueurs (LB.da.glow) que les scènes dessinent, les plus utiles d'abord. Première image de la lecture = pré-chauffage
+     sous l'écran noir (fondu d'entrée, rien de visible) : vignette et lueurs créées (LB.da.warm, au plus LB.CINE_T.warm ms, le reste à la demande), canvas amorcé par un dessin
+     à blanc ; l'horloge de la cinématique ne compte pas ce temps (st.last repris après). Sans warm (Chapitre II : son propre dessin), seul le dessin à blanc a lieu.
+   - warmDraw : true = le pré-chauffage dessine aussi le premier carton à t = 0 (réservé aux dessins sans état ni Math.random, comme ceux du Chapitre I).
    - Horloge : LB.loop (shared/js/10-loop.js, pas borné à dtMax). LB.cine.manual = true (copies de test) : plus de rAF, le test
      appelle LB.cine.step(dt, dessiner).
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
-LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:.1,keys:['Escape','Enter',' ']};
+LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:.1,warm:60,keys:['Escape','Enter',' ']};
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
  '.cbox{width:min(100%,calc((100dvh - 120px)*16/9));aspect-ratio:16/9}\n'+
@@ -58,9 +62,15 @@ LB.cine=(()=>{
       st.sc[st.i].draw(st.p,st.t,st.lt,st,cx);
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1-st.al;cx.fillStyle='#000';cx.fillRect(0,0,960,540);cx.globalAlpha=1;
     }
+    function prime(){
+      try{if(LB.da&&LB.da.warm)LB.da.warm(cx,o.warm||[],T.warm)}catch(e){}
+      if(o.warmDraw)try{cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;st.sc[0].draw(0,0,0,st,cx)}catch(e){}   /* premier carton dessiné une fois à t = 0 (caches de tracés, calques hors écran), effacé aussitôt */
+      cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,960,540);
+    }
     function frame(now){
       if(!st)return;
-      const dt=Math.min(T.dtMax,(now-st.last)/1000);st.last=now;
+      if(st.prime){st.prime=0;prime();st.last=performance.now();return}
+      const dt=Math.max(0,Math.min(T.dtMax,(now-st.last)/1000));st.last=now;
       if(!advance(dt))return;
       render();
     }
@@ -73,7 +83,7 @@ LB.cine=(()=>{
     function play(done){
       if(st||cur)return;LB.audio.ensure();cvs.width=960*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;
+      box.hidden=false;st={t:0,i:-1,last:performance.now(),prime:1,done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
