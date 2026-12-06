@@ -13,7 +13,8 @@ const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, l
   _('Out at sea, the Drowned Lighthouse stands dark. No bell answers it.','Au large, le Phare Noyé se dresse, éteint. Aucune cloche ne lui répond.'),
   _('The ships no longer return. The fishermen say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend."),
   _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
-const PSFX=[[0,'swell'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];
+const PSFX=[[0,'swell'],[2,'foghorn'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[1]+1.5,'crackedBell'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[2]+.8,'boats'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[3]+1.5,'lanternHum'],
+  [PRO_SHOTS[4]+.35,'sandStep'],[PRO_SHOTS[4]+.85,'sandStep'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];   // A : corne de brume au loin ; B : « aucune cloche ne lui répond » (cloche fêlée) ; C : bateaux qui grincent ; D : la lueur vibre ; E : pas du Veilleur sur le sable
 /* the shots are drawn by CDA.intro (63-cine-da.js, mock-up A17): the Stone Lighthouse of the game, the Watcher seen from behind in the title shot */
 function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can come with a slightly negative time (rAF stamp earlier than play()): no shot -1, no NaN
   const shot=PRO_SHOTS.filter(s=>t>=s).length-1;
@@ -221,13 +222,13 @@ function spawn(){
      (HP not lower than when the roar began) starts again at every attack; once the boss is hit, normal attacks resume until the
      next threshold. Thresholds already passed never restart. The final assault restarts until the boss falls (LB.rageState, shared). */
   const hasFinal=true,n=LB.rageState.check(S,rageAt(),hasFinal);
-  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);return}
+  if(n){S.angerShown=true;S.roarT=gt;S.roarD=LB.rageState.dur(n);S.nextAt=gt+S.roarD;S.shake=10;rageBanner(n);rageCry(n);return}
   S.frz=null;S.frzOff=null;   // the pieces of the last volley are gone
   const go=l=>{const q=sched(l);q.spell=l.spell;q.side=l.side;q.ri=l.ri;q.rage=l.rage;return q};   // the spell shown by the riposte (set by P2)
   const stage=S.rageN?1:0,f=1/(RHY.sp*(id===2?VOICE_SPEED:1)*(stage?RHY.rage[id]:1));   // inside rhythm = Normal's, in real seconds, same before and after the rage, whatever the difficulty
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;const q=go(gen(stage,f,gt+.25,false,r));q.rage=q.rage||r;return}   // the counter of a rage gets the long charge (R_CNT.rage)
   if(!S.finalDone&&LB.rageState.isFinal(S,hasFinal)){
-    S.finalDone=true;S.angerShown=true;S.roarT=gt;S.roarD=LB.BOSS_RULES.rageDur2;S.shake=10;
+    S.finalDone=true;S.angerShown=true;S.roarT=gt;S.roarD=LB.BOSS_RULES.rageDur2;S.shake=10;rageCry(9);
     banner(_('Final assault','Dernier assaut'),id===3&&!f2?'':[null,_('Funeral toll','Glas funèbre'),_('Chorus of reflections','Chœur des reflets'),_('Implosion','Implosion')][id]);
     go(gen(1,f,gt+1.6,true)).fin=1;return}
   go(gen(stage,f,gt+.25));

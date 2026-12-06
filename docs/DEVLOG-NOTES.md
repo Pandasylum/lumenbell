@@ -609,3 +609,5 @@
 - Onde sonore du Phare (Chapitre II, Tempête de cloches) : moins d'anneaux (4 en Normal) et plus espacés ; la petite cloche qui va tirer s'allume et se charge, un repère se resserre sur le Veilleur jusqu'à l'impact, et des perles sous chaque cloche montrent les anneaux qui restent.
 
 - Chapitre II : nouveaux bruitages et nouvelles musiques, sur le thème des cloches noyées. La musique du Phare accélère au fil du combat, comme au premier chapitre.
+
+- Chapitre II : la Voix pousse enfin son Cri à la première rage, chaque boss crie quand sa rage commence, et l'intro du chapitre fait entendre la corne de brume, les bateaux et les pas du Veilleur.
