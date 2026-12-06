@@ -24,6 +24,23 @@ const P4DA=(()=>{
       DAC=sp?{src:c,t0:c.t,hitAt:c.hitAt,sp,rage:c.spell==='rain'||c.spell==='glas'||(c.spell==='bell'&&c.rage>1)}:{src:null}}
     if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
+  /* onde sonore (aspect seul ; mêmes instants t0 / ti / okT que le jeu) : anneau au sol au départ qui s'estompe, voie claire au sol de la tour au Veilleur,
+     repère ambre en pointillés qui se resserre à l'arrivée, arc de tête qui chauffe vers l'ambre, anneau d'écume plat au contact. Traits seuls. */
+  function sonde(c,th){
+    const hx=HX+20,gy=GY,sx=LX-60,u=clamp((gt-th.t0)/(th.ti-th.t0),0,1),X0=X(sx),X1=X(hx),Yg=gy-dy(),Yh=GY-80-dy();
+    if(th.done){const q=(gt-th.okT)/.35;if(q<0||q>=1)return;
+      const col=th.res==='ok'?COUNTER3.col:'234,252,255',rx=24+60*q;
+      c.save();c.strokeStyle=`rgba(${col},${1-q})`;c.lineWidth=3;c.beginPath();c.ellipse(X1,Yg,rx,rx*.22,0,0,Math.PI*2);c.stroke();
+      if(th.res==='ok'){c.lineWidth=2;c.beginPath();c.ellipse(X1,Yg,rx*.55,rx*.12,0,0,Math.PI*2);c.stroke()}
+      c.restore();return}
+    const x=X(lerp(sx,hx,eout(u))),s0=clamp((gt-th.t0)/.5,0,1);
+    c.save();c.lineCap='round';
+    if(s0<1){const rx=26+54*s0;c.strokeStyle=`rgba(190,240,255,${.8*(1-s0)})`;c.lineWidth=3;c.beginPath();c.ellipse(X0,Yg,rx,rx*.22,0,0,Math.PI*2);c.stroke()}   // anneau au sol, départ
+    c.strokeStyle=`rgba(190,240,255,${.35*clamp((gt-th.t0)/.3,0,1)})`;c.lineWidth=2;c.beginPath();c.moveTo(X0,Yg);c.lineTo(X1,Yg);c.stroke();   // voie claire, tour -> Veilleur
+    const rr=lerp(74,26,u);c.setLineDash([7,6]);c.strokeStyle=`rgba(255,190,100,${.35+.55*u})`;c.lineWidth=2.5;c.beginPath();c.ellipse(X1,Yg,rr,rr*.22,0,0,Math.PI*2);c.stroke();c.setLineDash([]);   // repère ambre, se resserre
+    const R=lerp(190,255,u),G2=lerp(240,190,u),B=lerp(255,100,u);   // arc de tête : cyan -> ambre
+    for(let i=0;i<3;i++){c.strokeStyle=`rgba(${R|0},${G2|0},${B|0},${.9-i*.25})`;c.lineWidth=4-i;c.beginPath();c.ellipse(x+i*14,Yh,16+i*5,70+i*6,0,Math.PI*.55,Math.PI*1.45);c.stroke()}
+    c.restore()}
   /* ce que la Sans-Fond doit montrer à cet instant : poses, méduse, effets des sorts ; les sons et gerbes de l'ancien rendu sont rejoués ici */
   function etat(D){
     const eds=[],meds=[],fxs=[],hit={x:HX+20,y:GY-80},s={T:phase(gt),tent:.75};
@@ -84,6 +101,7 @@ const P4DA=(()=>{
         meds.push(m=>{m.o+=D.geste(tau,h0-.7,.2,.3)});
         if(th.done&&gt>=th.tl&&!th.bf){th.bf=1;burst(hit.x,hit.y,th.res==='ok'?14:8,'#dff8ff',5,.5);MUSIC.fx(th.knell?'bellBig':'bellHit')}}
       else if(th.k==='sring'&&th.done&&gt-th.okT<.35&&!th.bf){th.bf=1;burst(hit.x,hit.y,th.res==='ok'?16:8,'#dff8ff',5,.5)}
+      else if(th.k==='sonic')fxs.push(c=>sonde(c,th))   // onde sonore : rendu seulement (traits, sans flou ni gerbe)
     }
     /* faisceaux croisés : les deux cloches d'épaule en projecteurs, tant que la série dure (le noir entre deux balayages ne les rend pas) */
     const B=groupe(S.threats.filter(t=>t.k==='lbeam'),t=>t.ts+t.D+.7,1.3);
