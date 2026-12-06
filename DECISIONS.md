@@ -206,3 +206,5 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-12-01 · Chapitre II : parade et contres comparés au Chapitre I ; seul écart corrigé : la pause après un contre réussi est comptée depuis la fin de la riposte (table `R_CNT.rest`), plus de série qui repart pendant l'étourdissement du boss ; contre de rage gardé à 2,2 s (durée liée à l'animation, pas d'alignement sur le C1)](docs/decisions/2026-12-01-c2-contres-parade.md)
 
 - 2026-12-03 : Décision — CLAUDE.md : sessions doc sans lecture d'office des documents ; LORE/GLOSSAIRE lus seulement si un texte à l'écran change ; CHANGEMENTS.md consulté par grep « À faire ». Autres règles inchangées.
+
+- 2026-12-06 : Décision — hub : #gate en opacity 0 jusqu'à document.fonts.ready (classe lb-fonts), filet CSS pur (animation, retard 0,8 s) ; polices embarquées en font-display:block ; classe lb-ready retirée (plus lue). Clic « Commencer » inchangé (ligne 359 de 10-hub.js, pas en tête).
