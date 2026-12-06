@@ -18,7 +18,7 @@ function combatSfx(){
     if(th.hold&&th.ta!=null&&!th.a3&&gt>=th.ta&&th.real!==false){th.a3=1;const n=SFX_HOLD[th.k];if(n)MUSIC.fx(n)}
   }
 }
-function counterFx(){MUSIC.fx([null,'impactLight','throw','thunder'][S.phase])}
+function counterFx(){MUSIC.fx(S.phase===3&&S.form===2&&S.cnt&&S.cnt.rage?'goldReturn':[null,'impactLight','throw','thunder'][S.phase])}   // planche P3 : le Gouffre et la roue (contres de rage de la Sans-Fond) renvoient l'or dans la gueule
 
 /* ---------- per-frame game logic on top of the engine ---------- */
 function gameUpdate(dt){
