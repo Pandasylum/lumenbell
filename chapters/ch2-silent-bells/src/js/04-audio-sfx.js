@@ -44,7 +44,10 @@ const SND_FX={
   jellyHit:[['masse-molle',.45]],clank:[['frappe',.3]],ignite:[['allumage',.45]],beam:[['rayon',.4]],thunder:[['tonnerre',.6]],scream:[['cri',.4]],
   fallWhine:[['chute-siffle',.35]],dissolve:[['dissolution',.4]],bellHit:[['cloche',.4,[.85,1.25]]],bellBig:[['grosse-cloche',.55]],
   bellMuffled:[['cloche-sourde',.22]],bellSoft:[['clochette',.3,[.9,1.3]]],bellChime:[['carillon',.35]],bellCascade:[['cascade-cloches',.45]],
-  zap:[['decharge',.4]],refill:[['recharge',.4]],stars:[['etoiles',.35]]
+  zap:[['decharge',.4]],refill:[['recharge',.4]],stars:[['etoiles',.35]],
+  /* lot 2 (sans synthèse d'origine : fichier seul) : le Cri de la Voix (inspiration, cri), cris de rage des boss, sons de l'intro du chapitre */
+  cryIn:[['voix-inspire',.45]],cryVoice:[['voix-rage',.7]],cryEcho:[['voix-rage',.3,1.05,.05]],rageVoice:[['voix-rage',.55,1.08]],rageElder:[['ancien-rage',.6]],rageBeacon:[['phare-rage',.6]],rageDeep:[['sansfond-rage',.6]],
+  foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
 const SND_PERFECT={block:['clochette',.22,1.2],dodge:['scintille',.15]};
