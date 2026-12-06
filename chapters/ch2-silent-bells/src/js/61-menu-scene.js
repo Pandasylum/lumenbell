@@ -99,15 +99,14 @@ const MSC2=(()=>{
     DA3().decor(c,t,0,true,{sansPhare:1,ombre:sousNuages});
     c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0)}
   function boucle(ts){
-    raf=requestAnimationFrame(boucle);
     if(ts-last<1000/MS2_T.fps)return;
     last=ts;image((ts-t0)/1000)}
   function marche(){
     if(!ombre)calculer();
     if(LB.motion.reduced()){image(MS2_T.fixe);return}
     if(raf)return;
-    t0=performance.now();last=0;raf=requestAnimationFrame(boucle)}
-  function arret(){if(raf){cancelAnimationFrame(raf);raf=0}}
+    t0=performance.now();last=0;raf=LB.loop.add(boucle)}
+  function arret(){if(raf){LB.loop.remove(raf);raf=0}}
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;

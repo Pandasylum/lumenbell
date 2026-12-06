@@ -208,3 +208,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-03 : Décision — CLAUDE.md : sessions doc sans lecture d'office des documents ; LORE/GLOSSAIRE lus seulement si un texte à l'écran change ; CHANGEMENTS.md consulté par grep « À faire ». Autres règles inchangées.
 
 - 2026-12-06 · fix/hub-ecran-noir : hub, affichage indépendant du son, boucle de dessin résistante, filet à HUB_T.safe = 1,2 s (valeur à valider).
+- [2026-12-06 · Moteur : `LB.loop` (shared/js/10-loop.js), une seule boucle `requestAnimationFrame` ; une image sur deux sautée sur écran 100 Hz et plus (60 images/s à 120 Hz), natif sinon ; vitesse du jeu inchangée](docs/decisions/2026-12-06-boucle-60.md)

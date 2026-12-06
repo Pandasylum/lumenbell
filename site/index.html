@@ -166,6 +166,41 @@ LB.lang={cur:'en',
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l)}};
 LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB.LOOP_T={
+  win:30,      
+  every:10,    
+  capHz:100,   
+  tol:.95,     
+  off:12,      
+  gap:250      
+};
+LB.loop=(()=>{
+  const T=LB.LOOP_T,subs=new Map();
+  let id=0,raf=0,list=[],prev=null,ds=[],n=0,med=0,cap=false,skip=false;
+  const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s[s.length>>1]};
+  function tick(now){
+    raf=window.requestAnimationFrame(tick);
+    if(prev!==null){
+      const d=now-prev;
+      if(d>0&&d<T.gap){
+        ds.push(d);if(ds.length>T.win)ds.shift();
+        if(++n%T.every===0&&ds.length>=T.win>>1){
+          med=median(ds);
+          if(!cap&&med<=1000/(T.capHz*T.tol)){cap=true;skip=false}
+          else if(cap&&med>T.off)cap=false}}}
+    prev=now;
+    if(cap){skip=!skip;if(skip)return}
+    const l=list;
+    for(let i=0;i<l.length;i++){const e=l[i];if(subs.has(e[0]))e[1](now)}
+  }
+  const rebuild=()=>{list=[...subs].map(([k,f])=>[k,f])};
+  return{
+    add(fn){const k=++id;subs.set(k,fn);rebuild();if(!raf)raf=window.requestAnimationFrame(tick);return k},
+    remove(k){if(!subs.delete(k))return;rebuild();if(!subs.size&&raf){window.cancelAnimationFrame(raf);raf=0;prev=null}},
+    get hz(){return med?1000/med:0},
+    get capped(){return cap}
+  };
+})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 
@@ -907,10 +942,10 @@ LB.cine=(()=>{
       if(!st)return;
       const dt=Math.min(T.dtMax,(now-st.last)/1000);st.last=now;
       if(!advance(dt))return;
-      render();st.raf=requestAnimationFrame(frame);
+      render();
     }
     function finish(){
-      if(!st)return;const d=st.done;cancelAnimationFrame(st.raf);st=null;cur=null;box.hidden=true;
+      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;
       if(key){seen=true;LB.store.set(key,'1')}
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
@@ -921,7 +956,7 @@ LB.cine=(()=>{
       box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
-      if(!LB.cine.manual)st.raf=requestAnimationFrame(frame);
+      if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
     const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:finish,
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
