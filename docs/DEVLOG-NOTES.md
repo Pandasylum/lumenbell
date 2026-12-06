@@ -596,3 +596,4 @@
 - 2026-12-06 : Ce que le joueur verra : les cinématiques (intro et fin) s'affichent comme avant, mais saccadent moins sur mobile (lueurs allégées comme dans le jeu, lueurs et vignette pré-rendues).
 - 2026-12-06 : Ce que le joueur verra (hub) : l'écran « Commencer » apparaît en fondu court une fois les polices prêtes, sans style ni police provisoires ; jamais invisible plus de ~0,8 s.
 - 2026-12-06 : Ce que le joueur verra : retour à l'état d'avant la PR #242 ; les cinématiques (intro et fin) reprennent leur préchauffage d'origine, sans changement visible en jeu.
+- 2026-12-06 : Ce que le joueur verra : rien pour l'instant (décision validée, implémentation après le verdict APK sur le lag).
