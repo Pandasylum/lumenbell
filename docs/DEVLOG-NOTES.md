@@ -606,6 +606,7 @@
 - Planche C2 P3 : la bouée de la Grande cloche est basse et trapue, bande brun-rouille, cage en pyramide ouverte. Seule la cloche bouge : elle se balance à l'annonce et à l'impact, droite au contre. Aucune lueur.
 
 - Onde sonore (Chapitre II) : on voit où l'onde part (anneau à la tour), sa voie au sol et le repère qui se resserre sur le Veilleur ; le contact fait répondre un anneau d'écume au sol.
+- Onde sonore du Phare (Chapitre II, Tempête de cloches) : moins d'anneaux (4 en Normal) et plus espacés ; la petite cloche qui va tirer s'allume et se charge, un repère se resserre sur le Veilleur jusqu'à l'impact, et des perles sous chaque cloche montrent les anneaux qui restent.
 
 - Phare (Chapitre II) : les contres font réagir le décor. Le rayon ricoche sur les vitres d'une épave, l'éclair allume les lanternes des mâts une à une, la pierre éteint puis rallume un récif.
 - Sans-Fond : une bouée à cloche sonne en doré et renvoie son écho vers le Phare, une bitte casse sa chaîne, une épave suspendue se balance quand son câble claque.

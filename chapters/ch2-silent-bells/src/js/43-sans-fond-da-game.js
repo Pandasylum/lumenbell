@@ -95,7 +95,7 @@ const P4DA=(()=>{
     if(R.length){const t0=Math.min(...R.map(t=>t.t0)),t1=Math.max(...R.map(t=>t.ti)),k=eio(D.S01(gt,t0-.2,.45))*(1-eio(D.S01(gt,t1+.1,.45)));
       const tauR=t=>D.warp(gt,[[t.t0,1.25],[t.tl,1.55],[t.ti,2]]),L=R.map(t=>({tau:tauR(t),side:t.side}));
       eds.push(p=>D.tempetePose(p,k,L));
-      fxs.push(c=>{for(const t of R){if(gt<t.t0)continue;D.tempeteFx(c,tauR(t),D.ST.last,t.side);D.sparks(c,D.IMP.x+8,D.IMP.y,(gt-t.ti)/.3,10,46,'#9ff2ff',t.side+3)}})}
+      fxs.push(c=>{D.tempeteFile(c,D.ST.last,L,k);for(const t of R){if(gt<t.t0)continue;D.tempeteFx(c,tauR(t),D.ST.last,t.side);D.sparks(c,D.IMP.x+8,D.IMP.y,(gt-t.ti)/.3,10,46,'#9ff2ff',t.side+3)}})}
     /* Pluie de cloches (rage 2) : la ronde tourne autour d'elle, chaque cloche part à son tour, frappe, revient à sa place ; puis la ronde se resserre en roue de lumière qui roule sur le Veilleur */
     const RD=S.threats.filter(t=>t.k==='sbl'&&t.ronde),WH=S.threats.find(t=>t.k==='wheel');
     if(RD.length||WH){const n=(RD[0]||WH).rn,a0=RD.length?Math.min(...RD.map(t=>t.t0)):WH.t0,wk=WH?D.S01(gt,WH.t0,WH.ta-WH.t0):0,al=D.S01(gt,a0-.6,.5)*(1-wk),RB=BEACON_FX.rain.back,T_=RT(gt);
