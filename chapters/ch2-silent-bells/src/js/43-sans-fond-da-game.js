@@ -106,12 +106,12 @@ const P4DA=(()=>{
           if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));x=D.lp(home[0],D.IMP.x+20,k);y=D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50;r=k*6}
           else{const k=D.eio(D.S01(gt,ret,RB));x=D.lp(D.IMP.x+20,home[0],k);y=D.lp(D.IMP.y-20,home[1],k)-Math.sin(Math.PI*k)*70;r=(1-k)*-5;D.gl(c,x,y,40,'255,225,150',.5)}
           D.gl(c,x,y,40,'200,250,255',.5);D.bronze(c,x,y,1.2,r,1)}
-          else if(gt>th.tl-.45&&gt<th.tl){const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);D.gl(c,h[0],h[1],50+40*a,'230,254,255',.6+.4*a);D.ring(c,h[0],h[1],40-22*a,40-22*a,`rgba(236,255,255,${.4+.6*a})`,2+2*a)}   // la cloche qui va partir s'allume (planche : allumage accentué, un anneau se resserre sur elle)
+          else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);D.gl(c,h[0],h[1],50+40*a,'230,254,255',.6+.4*a);D.ring(c,h[0],h[1],40-22*a,40-22*a,`rgba(236,255,255,${.4+.6*a})`,2+2*a)}   // la cloche qui va partir s'allume (planche : allumage accentué, un anneau se resserre sur elle)
           if(th.done){const u=(gt-th.okT-RB)/.5;if(u>0&&u<1){const h=D.rondePos(th.ri,n,T_);D.ring(c,h[0],h[1],14+46*D.eo(u),10+28*D.eo(u),`rgba(255,236,170,${1-u})`,3*(1-u)+1)}}}   // planche : petite onde dorée à son retour
         D.ronde(c,T_,n,al,skip,1+2*wk);
         if(WH&&gt>=WH.t0&&gt<WH.tb+.5){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),
           pre=D.S01(gt,WH.t0+(WH.ta-WH.t0)*.5,(WH.ta-WH.t0)*.5),x=gt<WH.ta?D.lp(P0[0],P1[0],D.eio(pre)):D.lp(P1[0],D.IMP.x-170,ro),y=gt<WH.ta?D.lp(P0[1],P1[1],D.eio(pre)):P1[1];
-          if(gt>=WH.ta){const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
+          if(gt>=WH.ta){if(!WH.tr){WH.tr=1;MUSIC.fx('waterTrail')}const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
             for(let k=0;k<14;k++){const v=(k/14+gt*1.5)%1,px=x+40+v*Math.max(60,P1[0]+60-x),py=D.G+3+((k*5)%7);D.ln(c,[[px,py],[px+18+((k*13)%16),py]],`rgba(214,255,244,${.7*(1-v)*fa})`,1.4+1.6*(1-v))}
             if(gt<WH.tb)E.gouttes(c,x+30,((gt-WH.ta)*2.2)%1,10,40,46,7)}   // planche : une traînée d'eau claire derrière la roue
           D.roue(c,T_,fk,x,y,1-D.S01(gt,WH.tb,.5));if(gt>=WH.ta&&gt<WH.tb)D.sparks(c,x,D.G,((gt-WH.ta)*3)%1,10,60,'#eafcff',3)}})}

@@ -613,3 +613,5 @@
 - Phare Noyé (Chapitre II) : les sorts éclaboussent l'eau au pied du Veilleur (trace d'éclair, cratères d'écume, reflets du faisceau, lisière après la vague) et les contres répondent au décor (lampe éteinte, étincelles qui flottent).
 - La Sans-Fond reçoit enfin ses contres du Gouffre et de la roue : ce qu'elle a craché lui revient en or, droit dans la gueule.
 - Chapitre II : la Voix pousse enfin son Cri à la première rage, chaque boss crie quand sa rage commence, et l'intro du chapitre fait entendre la corne de brume, les bateaux et les pas du Veilleur.
+
+- Chapitre II, phase III : les nouveaux contres s'entendent (lampe qui s'éteint, braises sur l'eau, anneau qui tinte, renvoi doré dans la gueule de la Sans-Fond).
