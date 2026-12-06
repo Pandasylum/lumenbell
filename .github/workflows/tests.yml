@@ -8,8 +8,10 @@ on:
     paths-ignore:
       # Documentation seule : pas de CI. Les .md lus par un test ou un build ne sont PAS listes
       # (docs/CH2-SPEC.md, chapters/ch2-silent-bells/TEXTES.md) et declenchent donc la CI.
+      # docs/** est ignore sauf docs/CH2-SPEC.md (exclusion « ! » placee apres le motif large).
       - '*.md'
       - 'docs/**'
+      - '!docs/CH2-SPEC.md'
       - 'chapters/*/NOTES.md'
       - 'shared/NOTES.md'
       - 'site/NOTES.md'

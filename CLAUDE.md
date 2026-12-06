@@ -10,6 +10,7 @@ Jeu canvas HTML5, combats de boss. Ne lis rien d'office : seulement les fichiers
 5. Texte, lore, design : proposer avant de modifier si l'utilisateur dit « on discute ».
 6. Timings dans des tables (`T`, `R_T`, `DG`, `DIFFS`…), jamais en dur ; ne touche pas aux phases non demandées.
 7. Difficulté : elle ne multiplie jamais le rythme interne des attaques (secondes du Normal). Elle joue sur fenêtres, PV, seuils, rages, pauses, éléments par sort. PV, seuils et rages communes viennent de `LB.BOSS_DIFF` / `LB.BOSS_RULES` (`shared/js/18-boss-diff.js`) ; tout écart est listé dans `docs/decisions`. Chapitre I = référence ; Chapitre II : `RHY`.
+   Planchers d'écart entre impacts : ceux du Chapitre I, aucune accélération par difficulté ni par rage. Accélérateur de rage par boss (défaut 1) : toute valeur différente figure dans `docs/decisions`. `tests/boss-diff-static.js` échoue si un chapitre recode `finalHp`, `rageDur`, `LB.rageState` ou `LB.healFor` ; `smoke.js ch2` échoue si `d.sp` réapparaît dans `RHY` (`64-prologue.js`).
 8. Source du Chapitre II modifiée : `python3 build/build_site.py` et commiter `site/` (build reproductible).
 9. Jamais de clés (`*.jks`, mots de passe, keystore) dans le dépôt, logs ou messages.
 10. Commits courts ; une branche par sujet ; PR vers `main`. Pas de polling CI : terminer après le push.
