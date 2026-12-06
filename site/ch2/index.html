@@ -2932,7 +2932,7 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
   lampOut:1};   // s the lamp that fired a countered bolt stays out
 const PHARE_DIFF={
   easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,margin:1.5,rest:.6},
-  normal:{ring:[3,5],storm:5,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,margin:.8,rest:.9},
+  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,margin:.8,rest:.9},
   hard:{ring:[3,5],storm:5,rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,margin:.3,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[2],[2]],[[2,3],[3]]]};
 const comboSize=(part,stage)=>pick(PHARE_COMBO[vdk()][part-1][stage]);
@@ -4282,7 +4282,7 @@ function tempetePose(p,k,L){['epL','epR'].forEach((nm,i)=>{const o=p[nm];if(!o)r
     let sw=0;L.forEach(q=>{if(q.side===i){const u=q.tau-1.5;if(u>-.25&&u<.35)sw=u<0?(u+.25)*1.2:Math.cos(u*30)*.3*(1-u/.35)}});o.r=lp(o.r,aimR(px,py,IMP.x,IMP.y),k)+sw})}
 function tempeteFx(c,t,last,side){const h=2,q=last[side?'epR':'epL'];if(!q)return;const src=bouche(q),dx=IMP.x-src[0],dy=IMP.y-src[1];
   if(t>h-.75&&t<h-.45){const k=S01(t,h-.75,.3);gl(c,...src,40+30*k,'200,250,255',.4+.6*k);ring(c,...src,34-22*k,34-22*k,`rgba(212,254,255,${.35+.6*k})`,2.5)}
-  if(t>h-.75&&t<h+.05){const a=S01(t,h-.75,.2)*(1-S01(t,h-.05,.1));c.save();c.setLineDash([5,7]);c.lineDashOffset=-t*40;c.strokeStyle=`rgba(212,254,255,${.45*a})`;c.lineWidth=2;c.beginPath();c.moveTo(...src);c.lineTo(IMP.x,IMP.y);c.stroke();c.restore();
+  if(t>h-.75&&t<h+.05){const a=S01(t,h-.75,.2)*(1-S01(t,h-.05,.1));
     const k=S01(t,h-.75,.75),r=44-26*k*k;ring(c,IMP.x,IMP.y,r,r*1.15,`rgba(234,252,255,${(.3+.6*k)*a})`,2+k);if(t>h-.12)gl(c,IMP.x,IMP.y,46,'212,254,255',.6*S01(t,h-.12,.12))}
   if(t>h-.45&&t<h){const k=S01(t,h-.45,.45),a=Math.atan2(dy,dx);for(let j=2;j>=0;j--){const kk=cl(k-j*.08),x=src[0]+dx*kk,y=src[1]+dy*kk;c.save();c.translate(x,y);c.rotate(a);ring(c,0,0,8+8*kk,20+18*kk,`rgba(212,254,255,${1-j*.3})`,4-j);c.restore()}}
   const u=(t-h+.45)/.3;if(u>0&&u<1)ring(c,...src,14+40*u,14+40*u,`rgba(212,254,255,${1-u})`,3)}
@@ -5983,7 +5983,7 @@ const SP={
   finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
-  storm:{n:5,gap:.34,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
+  storm:{n:4,gap:.5,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
   echo:{break1:.2,tl:.42,ti:.95},
   wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
   mirror:{fly:1.275,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
