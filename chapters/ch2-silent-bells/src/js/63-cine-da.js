@@ -231,7 +231,6 @@ function o2(c,t){const k=eio(seg(t,.5,4.6)),rev=eio(seg(t,2,2.2));ciel(c,AUBE);
   const bx=lp(cx-60*z,cx+60*z,seg(t,1.6,3));if(t>1.6&&t<4.6)glow(c,bx,cy-30*z,34*z,'255,220,170',.35*Math.sin(Math.PI*seg(t,1.6,3)));
   ourle(c,x=>{x.fillStyle='#120d18';x.fill(P(recif(110,556,190,120)));x.fill(P(recif(880,560,170,100)))},'#ffcf9a',2,1.4,A2)}
 const fleche=(c,x,base,top,w,col)=>{const h=base-top;c.fillStyle=col;c.fill(P(`M${x-w} ${base}L${x-w*.78} ${top+h*.2}L${x-w*1.15} ${top+h*.18}L${x-w*.55} ${top+h*.13}Q${x-w*.15} ${top+h*.07} ${x} ${top}Q${x+w*.15} ${top+h*.07} ${x+w*.55} ${top+h*.13}L${x+w*1.15} ${top+h*.18}L${x+w*.78} ${top+h*.2}L${x+w} ${base}Z`))};
-const feuTour=(c,x,y,w,a,rgb='255,205,130')=>{if(a<=0)return;glow(c,x,y,w*3.4,rgb,.75*a);c.fillStyle=`rgba(${rgb},${a})`;c.fill(P(`M${x-w*.2} ${y+w*.6}V${y-w*.2}Q${x} ${y-w*.8} ${x+w*.2} ${y-w*.2}V${y+w*.6}Z`))};
 /* Flèche reprise de l'outro du Chapitre I : fût effilé, collerette, pointe courbe, une fenêtre */
 const flecheC1=(c,x,base,top,col)=>{const h=base-top,X=k=>x+k*h,Y=k=>base-k*h;c.fillStyle=col;
   c.fill(P(`M${X(-.121)} ${base}L${X(-.083)} ${Y(.574)}L${X(-.121)} ${Y(.605)}L${X(-.056)} ${Y(.69)}Q${X(-.018)} ${Y(.82)} ${x} ${top}Q${X(.018)} ${Y(.82)} ${X(.056)} ${Y(.69)}L${X(.121)} ${Y(.605)}L${X(.083)} ${Y(.574)}L${X(.121)} ${base}Z`))};

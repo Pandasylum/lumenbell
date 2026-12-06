@@ -73,3 +73,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-06 · fix/hub-ecran-noir (2) : bouton « Commencer » visible par défaut (plus de visibility:hidden), clic lié en tête du script. Cas « script interrompu » ajouté à tests/hub-launch.js.
 - 2026-12-06 : `LB.da.glow`/`vign` en sprites (`LB.DA_T`) ; `LB.cine` attache `LB.quality` au canvas et libère `LB.da` en fin de cinématique. Non repris : `lg` (C1 intro/outro), `glow`/dégradés propres du C2 (`41-beacon-da.js`, `63-cine-da.js`, `53`, `54`, `52`), arrêts différents.
 - 2026-12-06 · c2/intro-ombre : ombre vague du Sans-nom dans l'intro C2 plans 4 et 5 (63-cine-da.js, ombreSN), fondu 0 → 35 % de 22 s à 33 s, une image, sans nouveau canvas, fixe en mouvement réduit. Rythme inchangé. Site reconstruit.
+- 2026-12-06 : code mort C2 retiré (rendu inchangé, smoke ch2 OK) ; docs/C3-AJOUT-CHAPITRE.md et C3-FICHE-MODELE.md ajoutés. Doublons C1/C2 à mutualiser : voir DEMANDES.md.

@@ -606,3 +606,4 @@
 - Planche C2 P3 : la bouée de la Grande cloche est basse et trapue, bande brun-rouille, cage en pyramide ouverte. Seule la cloche bouge : elle se balance à l'annonce et à l'impact, droite au contre. Aucune lueur.
 
 - Onde sonore (Chapitre II) : on voit où l'onde part (anneau à la tour), sa voie au sol et le repère qui se resserre sur le Veilleur ; le contact fait répondre un anneau d'écume au sol.
+- Rien de nouveau à l'écran : nettoyage interne du Chapitre II, aucun changement de jeu.

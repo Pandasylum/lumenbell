@@ -518,9 +518,6 @@ function drawOrbs(){
     if(q>=0&&q<1){ctx.save();ctx.globalCompositeOperation='lighter';glow(HX+10,HY-10,VOICE_FX.flash.r,'rgba(190,255,245,.95)',.75*(1-q));ctx.restore()}}
 }
 /* a small hooded echo (the finish of the Echoes rage), s = scale */
-function echoWisp(x,y,a,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha*=a;glowC(0,0,34,'190,150,255',.45);
-  ctx.fillStyle='rgba(18,12,30,.92)';ctx.beginPath();ctx.moveTo(-11,13);ctx.quadraticCurveTo(-14,-14,0,-26);ctx.quadraticCurveTo(14,-14,11,13);ctx.quadraticCurveTo(0,19,-11,13);ctx.fill();
-  ctx.strokeStyle='rgba(200,160,255,.55)';ctx.lineWidth=1.3;ctx.stroke();ell(0,-6,5,6.5,'#8a80a8');ctx.restore()}
 /* the finish of the Echoes rage (th = cwave): the echoes take place on a circle round the Watcher, converge in a single wave; a dodge dissolves it (flash + wave) */
 function drawEchoFinish(th){
   const Z=VOICE_FX.finish,cx=HX+10,cy=HY-10;
