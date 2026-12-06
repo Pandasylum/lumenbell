@@ -12,7 +12,6 @@ function ecPose(T){let ri=0,si=0,bi=0;return TOWER.map(p=>{
   if(p.k==='sbell'){const s=bi?1:-1;bi++;return{x:LX+s*(142+Math.sin(T+s)*8),y:ECY-96+Math.cos(T*1.2+s)*8,r:-s*Math.PI/2,z:.5}}
   return{x:LX,y:ECY-132+Math.sin(T*1.3)*5,r:Math.PI,z:.5}})}
 function ecAnchor(T){const a=T*.4;return{x:LX+Math.cos(a)*190,y:ECY+72+Math.sin(a)*46,a:a+2,sc:.7,z:Math.sin(a)}}
-function ecGap(T){const a=T*.55+12*Math.PI/7;return{x:LX+Math.cos(a)*112,y:ECY+Math.sin(a)*36}}
 function drawAnchorQ(q){ctx.save();if(q.clip){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ctx.translate(q.x,q.y);ctx.scale(q.sc,q.sc);drawAnchor(0,0,Math.cos(q.a),Math.sin(q.a),0);ctx.restore()}
 /* LQ, sw: kept for the callers; there are no side lanterns any more (3 November 2026), the shoulder bells are the lamps and
    stay at P[SBELLS], their mouth turned by ecAim */
@@ -54,92 +53,12 @@ const EFALL=(()=>{const O=ecPose(ePhi(5)/.55),R=mulberry(73),out={};let rank=0;
     if(p.k==='sbell'){y=GY-34;r=(o.x<LX?-1:1)*Math.PI/2}else if(p.k==='seg'){y=GY-10;r=(R()-.5)*.3}else if(p.k==='head'){x=BELL_REST.x;y=BELL_REST.y;r=BELL_REST.r}
     out[i]={x,y,r,ft:p.k==='head'?3:2.2+rank*.08};rank++});return out})();
 const EHEAD=TOWER.findIndex(p=>p.k==='head');
-/* the bell after the last blow: lying in the wreckage; the crack is born during the Remanence (CRACK_BORN: start, duration, seconds of the cinematic);
+/* the bell after the last blow: lying in the wreckage;
    the word « Crown » is no longer engraved here: it only shows in the close-up of the outro (76-epilogue.js) */
-const CRACK_BORN={from:5.3,dur:2.5};
-const LAMP_DIM_BIRTH={t:2.1,d:1.8};   // lantern of the Watcher at the birth of form II (cinematic 3:p2 only)
 const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
-function ecTransition(t){
-  const lean=t<2.1?.05*eio(clamp(t/1.2,0,1)):0;
-  if(t<2.1){
-    const on=t<.4?1-t/.4:t<1.6?(t>1.3&&Math.sin(t*40)>.6?.3:0):1;
-    if(t<.6)S.shake=Math.max(S.shake,2);
-    base();ctx.save();ctx.translate(LX,GY);ctx.rotate(lean);ctx.translate(-LX,-GY);
-    moorings(1);drawAnchorAt(anchorPose(null));drawPieces(null,.85);lamps(LX,LY,1);bindings(on,1);jelly(LX,LY,36*(t>1.6?1.15:1),on,rt);ctx.restore();
-    if(t>=1&&once('pebble'))burst(LX+30,GY-210,14,'#8a7a6a',4,1,.4);
-    if(t>=1.6&&once('relight')){S.flashT=gt;S.shake=6;burst(LX,LY,24,'#bff6ff',6,.6)}
-    return}
-  if(once('burst')){S.flashT=gt;S.shake=18;burst(LX,GY-220,60,'#9ff2ff',10,1.2);burst(590,GY,14,'#9a8a76',5,.7,.4);burst(945,GY,14,'#9a8a76',5,.7,.4)}
-  const Tor=Math.max(0,t-3.4)*1.1,O=ecPose(Tor),A0=ecAnchor(Tor);
-  const sc=eout(clamp((t-2.1)/.5,0,1)),gl=eio(clamp((t-3.4)/1.2,0,1)),C={x:LX,y:GY-200};
-  const P=TOWER.map((p,i)=>{const o=O[i];if(FIXED(p.k))return o;const e=p.e;const dx=e.x-C.x,dy=e.y-C.y,l=Math.hypot(dx,dy)||1;
-    const hx=lerp(e.x,e.x+dx/l*95,sc)+Math.sin(rt*2+i)*4*sc,hy=lerp(e.y,e.y+dy/l*95-30,sc)+Math.cos(rt*1.7+i)*4*sc,hr=e.r+sc*(i%2?.6:-.6);
-    return{x:lerp(hx,o.x,gl),y:lerp(hy,o.y,gl),r:lerp(hr,o.r,gl),z:gl>.5?o.z:(i%2?.1:-.1)}});
-  const ay=eout(clamp((t-2.4)/.5,0,1)),Ap={x:LX+118,y:GY-150,a:1.78},As={x:LX+215,y:GY-370,a:2.6};
-  const Ah={x:lerp(Ap.x,As.x,ay),y:lerp(Ap.y,As.y,ay),a:lerp(Ap.a,As.a,ay),sc:lerp(1,.62,ay)};
-  const A={x:lerp(Ah.x,A0.x,gl),y:lerp(Ah.y,A0.y,gl),a:lerp(Ah.a,A0.a,gl),sc:lerp(Ah.sc,A0.sc,gl),z:gl>.5?A0.z:1,clip:ay<.25};
-  if(t>=2.4&&once('yank')){burst(LX+118,GY,26,'#dff8ff',6,.8,.4);S.shake=12}
-  S.lampDim=LAMP_DIM_BIRTH.d>0?Math.sin(Math.PI*clamp((t-LAMP_DIM_BIRTH.t)/LAMP_DIM_BIRTH.d,0,1)):0;   // the Watcher's lantern pales for a moment (rendering only)
-  const J={x:LX,y:lerp(LY,ECY,eio(clamp((t-2.1)/1.2,0,1))),r:lerp(36,44,sc)};
-  drawEcl(P,A,J,1,1,null,lampPoses(J.x,J.y,J.r/36,sc*(1-gl)),gl);
-}
-function ecFinale(tAll){
-  const OFF=2.2,t=tAll-OFF;
-  const T=ePhi(t)/.55,O=ecPose(T),A0=ecAnchor(T),conv=t>.5&&t<2.2;
-  const on=t<.5?1:t<2.2?(Math.sin(t*30)>0?1:.25):.6;
-  if(t>5){STARS.forEach((s,i)=>{const a=clamp((t-5-i*.035)/.4,0,1);if(a>0)glow(s.x,s.y,7,'rgba(240,250,248,.95)',a*.9)});
-}
-  const P=TOWER.map((p,i)=>{const o=O[i];if(FIXED(p.k))return o;const F=EFALL[i],e=clamp((t-F.ft)/.5,0,1);
-    if(e<=0)return conv?{...o,x:o.x+Math.sin(t*50+i)*2.5}:o;
-    if(e>=1&&once('ef'+i)){burst(F.x,GY,12,'#dff8ff',5,.6,.4);S.shake=Math.max(S.shake,6)}
-    return{x:lerp(o.x,F.x,e),y:lerp(o.y,F.y,ein(e)),r:lerp(o.r,F.r,e),z:e>=1?-2:o.z}});
-  const ae=clamp((t-3.1)/.5,0,1),Apl={x:Math.abs(A0.x-LX)<130?LX+(A0.x<LX?-1:1)*135:A0.x,y:GY-120,a:1.78,sc:1};
-  const A=ae<=0?A0:{x:lerp(A0.x,Apl.x,ae),y:lerp(A0.y,Apl.y,ein(ae))-Math.sin(Math.PI*ae)*50,a:lerp(A0.a,Apl.a,ae),sc:lerp(A0.sc,1,ae),z:-2.5,clip:ae>.6};
-  if(ae>=1&&once('aplant')){S.shake=12;burst(Apl.x,GY,26,'#dff8ff',6,.8,.4)}
-  let J=null;
-  if(t<5.3){const fe=ein(clamp((t-3.6)/1.6,0,1));J={x:lerp(LX,LX-40,fe)+(conv?Math.sin(t*50)*4:0),y:lerp(ECY,GY-16,fe),r:lerp(44,18,fe)+(conv?Math.sin(t*40)*4:0)}}
-  else if(once('dis'))evaporate(LX-40,GY-16);
-  const tentA=1-clamp((t-2)/.4,0,1);
-  if(t>=.5)P[EHEAD]={...P[EHEAD],o:bellMarks(eio(clamp((t-CRACK_BORN.from)/CRACK_BORN.dur,0,1)))};
-  const lfe=clamp((t-EFALL[EHEAD].ft)/.5,0,1),LA=lampPoses(J?J.x:LX,J?J.y:ECY,J?J.r/36:1);
-  const LQ=lfe<=0?LA:LAMP_REST.map((R,i)=>({x:lerp(LA[i].x,R.x,lfe),y:lerp(LA[i].y,R.y,ein(lfe)),r:lerp(LA[i].r,R.r,lfe)}));
-  drawEcl(P,A,J,tentA,(S.zapT&&gt-S.zapT<.09&&t<.5)?.15:on,t>-.75&&t<.6?ecGap(T):null,LQ);
-  ecFinisher(tAll,T,P);
-  if(t>=.5&&once('hit')){S.flashT=gt;S.shake=26;burst(LX,ECY,70,'#ffffff',11,1.2);burst(LX,ECY,40,'#9fe4ff',8,1)}
-  S.heroDX=lerp(0,BELL_REST.x-HX-78,eio(clamp((t-6.4)/1.6,0,1)));
-  if(t>9){const pu=.5+.5*Math.sin(t*3);glow(760,GY+56,40,'rgba(90,220,255,.9)',.5*pu*clamp((t-9)/.5,0,1))}
-}
 
 /* the Watcher's finisher: a chain of lightning, then a pillar through the window */
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
-function ecFinisher(tAll,T,P){
-  if(tAll>3.4){S.heroPose=null;return}
-  const OFF=2.2,J={x:LX,y:ECY};
-  const up=eio(clamp(tAll/.4,0,1)),th=eout(clamp((tAll-1.95)/.2,0,1));
-  S.heroPose=tAll<1.95?{staffA:lerp(-1.42,-1.86,up),lean:-.06*up}:{staffA:lerp(-1.86,-.5,th),lean:.12*th};
-  const ox=S.orbX||HX+40,oy=S.orbY||GY-200;
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  if(tAll<OFF+.6){glow(ox,oy,60+30*Math.sin(tAll*30),'rgba(255,244,190,.9)',.8);for(let k=0;k<3;k++){const a=Math.random()*Math.PI*2;bolt(ox,oy,ox+Math.cos(a)*45,oy+Math.sin(a)*45,Math.random(),'rgba(255,246,200,.8)',1.5)}}
-  const rings=TOWER.map((p,i)=>p.k==='ring'?i:-1).filter(i=>i>=0);
-  ZAPS.forEach((s0,i)=>{const d=tAll-s0;
-    if(d>=0&&once('zap'+i)){S.zapT=gt;S.shake=Math.max(S.shake,8+i*1.5);burst(J.x,J.y,16+i*3,'#fffbe8',6,.5)}
-    if(d<0||d>.2)return;ctx.globalAlpha=1-d/.2;const w=3+i*.6;
-    if(i%2===0){const x0=J.x+((i*97)%220-110);bolt(x0,0,J.x,J.y-20,i*.137,'rgba(255,250,238,.97)',w);bolt(lerp(x0,J.x,.5),J.y/2,lerp(x0,J.x,.5)+(i%4?60:-60),J.y*.7,i*.31,'rgba(255,236,165,.8)',w*.5)}
-    else{const a=P[rings[i%6]],b=P[rings[(i+3)%6]];bolt(ox,oy,a.x,a.y,i*.11,'rgba(255,250,238,.97)',w);bolt(a.x,a.y,b.x,b.y,i*.23,'rgba(255,250,238,.9)',w*.8);bolt(b.x,b.y,J.x,J.y,i*.41,'rgba(255,250,238,.97)',w);glow(a.x,a.y,40,'rgba(255,246,200,.9)',.8);glow(b.x,b.y,40,'rgba(255,246,200,.9)',.8)}
-    glow(J.x,J.y,120,'rgba(255,250,238,.95)',.9*(1-d/.2));ctx.globalAlpha=1});
-  // the storm gathers on the jellyfish
-  if(tAll>1.95&&tAll<2.7){const g=(tAll-1.95)/.75;for(let k=0;k<6;k++){const a=k/6*Math.PI*2+tAll*3,r=200*(1-g)+30;bolt(J.x+Math.cos(a)*r,J.y+Math.sin(a)*r*.6,J.x,J.y,Math.random(),`rgba(255,246,200,${.4+g*.5})`,1.5+g*2)}glow(J.x,J.y,80+g*140,'rgba(255,250,238,.95)',.5+g*.5)}
-  // the pillar: sky and staff together, through the window
-  const q=tAll-2.7;
-  if(q>=0&&q<.6){const a=1-q/.6,gp=ecGap(T);
-    const pw=70*a;const g=ctx.createLinearGradient(J.x-pw,0,J.x+pw,0);g.addColorStop(0,'rgba(255,230,140,0)');g.addColorStop(.5,`rgba(255,255,255,${.95*a})`);g.addColorStop(1,'rgba(255,230,140,0)');ctx.fillStyle=g;ctx.fillRect(J.x-pw,0,pw*2,J.y+30);
-    bolt(J.x,0,J.x,J.y,(q*12|0)/12,`rgba(255,255,255,${a})`,10*a+2);
-    bolt(ox,oy,gp.x,gp.y,(q*14|0)/14,`rgba(255,250,238,${a})`,8*a+2);bolt(gp.x,gp.y,J.x,J.y,(q*9|0)/9,`rgba(255,250,238,${a})`,7*a+2);
-    ctx.strokeStyle=`rgba(255,250,238,${a})`;ctx.lineWidth=8*a+1;ctx.beginPath();ctx.arc(J.x,J.y,q*1100,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle=`rgba(127,214,255,${.8*a})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(J.x,GY,q*900,q*60,0,0,Math.PI*2);ctx.stroke()}
-  ctx.restore();
-  if(S.zapT&&gt-S.zapT<.12&&tAll<2.7){ctx.fillStyle=`rgba(255,247,214,${.2*(1-(gt-S.zapT)/.12)})`;ctx.fillRect(0,0,W,H)}
-}
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
   '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
   '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],
