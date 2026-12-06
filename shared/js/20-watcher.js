@@ -146,8 +146,6 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     else{const m=s.match(/[\d.]+/g);v=m&&m.length>2?[+m[0],+m[1],+m[2]]:rgbOf(W.lantern.idle)}
     if(RGB.size>200)RGB.clear();RGB.set(col,v);return v};
   const mixA=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k],css=a=>'rgb('+Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2])+')';
-  /* verre éteint : mélange de la couleur vers W.lantern.dark (lamp = 1 : couleur intacte) */
-  function dim(col,lamp){if(!(lamp<1))return col;return css(mixA(W.lantern.dark,rgbOf(col),Math.max(0,lamp)))}
   /* palettes : nuit (habituelle) et blanche (Veilleur blanc, voile blanc) */
   const PAL={
     n:{c0:'#2b346c',c1:'#161a40',robe:'#222a5a',far:'#171c42',boot:'#171a38',lit:'rgba(116,132,208,.36)',sh:'rgba(5,4,24,.55)',
