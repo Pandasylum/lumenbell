@@ -5,7 +5,7 @@ Précision (06/12/2026) : « dernier tiers de l'intro du C2 (33 s) », donc plan
 
 ## Décision
 
-Dans l'intro du Chapitre II, pendant la partie P2, l'ombre du Sans-nom apparaît pour montrer la menace.
+Dans l'intro du C2, l'ombre du Sans-nom apparaît pour montrer la menace.
 
 - Présence vague : pas de visage, pas de détail.
 - Fondu de 0 à 35 % d'opacité sur le dernier tiers de l'intro du C2 (33 s, de 22 s à 33 s : plans 4 et 5), avant le titre.
