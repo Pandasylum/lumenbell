@@ -205,3 +205,8 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-12-01 · Chapitre II : menu validé, fond canvas animé (décor du combat sans bâton, Veilleur, Phare de pierre deviné en silhouette, lumière volée qui suit le rythme des yeux), même principe que le Chapitre I ; titre, boutons et musique inchangés](docs/decisions/2026-12-01-c2-menu.md)
 - [2026-12-01 · Chapitre II : parade et contres comparés au Chapitre I ; seul écart corrigé : la pause après un contre réussi est comptée depuis la fin de la riposte (table `R_CNT.rest`), plus de série qui repart pendant l'étourdissement du boss ; contre de rage gardé à 2,2 s (durée liée à l'animation, pas d'alignement sur le C1)](docs/decisions/2026-12-01-c2-contres-parade.md)
 - [2026-12-02 · Moteur : le jeu reste en HTML canvas si le moteur tient 7 chapitres avec son et effets sans lag sur mobile ; première étape = optimisation du moteur, audit dans `docs/perf-audit.md`, aucun code touché](docs/decisions/2026-12-02-optimisation-moteur.md)
+
+- 2026-12-03 : Décision — CLAUDE.md : sessions doc sans lecture d'office des documents ; LORE/GLOSSAIRE lus seulement si un texte à l'écran change ; CHANGEMENTS.md consulté par grep « À faire ». Autres règles inchangées.
+
+- 2026-12-06 · fix/hub-ecran-noir : hub, affichage indépendant du son, boucle de dessin résistante, filet à HUB_T.safe = 1,2 s (valeur à valider).
+- [2026-12-06 · Moteur : `LB.loop` (shared/js/10-loop.js), une seule boucle `requestAnimationFrame` ; une image sur deux sautée sur écran 100 Hz et plus (60 images/s à 120 Hz), natif sinon ; vitesse du jeu inchangée](docs/decisions/2026-12-06-boucle-60.md)

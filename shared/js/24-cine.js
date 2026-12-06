@@ -12,7 +12,7 @@
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
    - Durées : LB.CINE_T (fondu, légende, durée minimale d'un carton) ; la durée de chaque carton est dans la table du chapitre.
-   - Horloge : requestAnimationFrame (pas borné à dtMax). LB.cine.manual = true (copies de test) : plus de rAF, le test
+   - Horloge : LB.loop (shared/js/10-loop.js, pas borné à dtMax). LB.cine.manual = true (copies de test) : plus de rAF, le test
      appelle LB.cine.step(dt, dessiner).
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
@@ -62,10 +62,10 @@ LB.cine=(()=>{
       if(!st)return;
       const dt=Math.min(T.dtMax,(now-st.last)/1000);st.last=now;
       if(!advance(dt))return;
-      render();st.raf=requestAnimationFrame(frame);
+      render();
     }
     function finish(){
-      if(!st)return;const d=st.done;cancelAnimationFrame(st.raf);st=null;cur=null;box.hidden=true;
+      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;
       if(key){seen=true;LB.store.set(key,'1')}
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
@@ -76,7 +76,7 @@ LB.cine=(()=>{
       box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
-      if(!LB.cine.manual)st.raf=requestAnimationFrame(frame);
+      if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
     const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:finish,
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};

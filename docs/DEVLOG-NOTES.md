@@ -586,3 +586,9 @@
 - Ce que le joueur verra (Chapitre II) : sur la carte d'intro de phase (ex. « Phase III · Le Clocher »), le bouton « Commencer »/« Continuer » est centré au lieu d'être collé à gauche (aussi au Chapitre I), y compris sur mobile en portrait.
 - Ce que le joueur verra (Chapitre I) : même centrage du bouton sur les cartes d'intro et de fin de phase.
 - Ce que le joueur verra : rien pour l'instant (audit du moteur en lecture seule, aucun changement de code ni de jeu).
+
+- 2026-12-03 : Ce que le joueur verra : rien de changé à l'écran (consignes internes seulement).
+
+- Le hub ne s'affiche plus jamais en écran noir après « Commencer » : l'affichage ne dépend plus du son ni d'une ressource lente, et un filet l'affiche de force si besoin.
+- Le bouton « Commencer » du hub est visible dès l'ouverture et reste utilisable même si le chargement du hub est interrompu.
+- Ce que le joueur verra : sur un écran 120 Hz, le jeu et les cinématiques tournent à 60 images/s (moins de chauffe et de saccades sur mobile) ; la vitesse du jeu et les écrans 60 et 90 Hz ne changent pas.

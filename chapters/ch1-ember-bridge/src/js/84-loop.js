@@ -8,7 +8,6 @@ function frame(now){
   if(RUN.on&&!paused&&el.ov.hidden&&menuEl.hidden){const S=R||Q||G;if(S&&S.mode==='play'){RUN.t+=dt;RUN.pt[R?2:Q?1:0]+=dt}}
   const drawOk=menuEl.hidden||!menuDrawn;menuDrawn=!menuEl.hidden; /* menu ouvert : une seule image, puis la scène (en pause, donc figée) reste telle quelle sous le voile */
   if(R){if(!paused)rStep(dt);if(drawOk)renderR()}else if(Q){if(!paused)qStep(dt);if(drawOk)renderQ()}else{if(!paused)step(dt);if(drawOk)render()}
-  requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+LB.loop.add(frame);
 })();
