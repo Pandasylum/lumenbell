@@ -1,0 +1,16 @@
+# 2026-12-06 · Chapitre II, intro, plan P2 : ombre du Sans-nom
+
+Statut : validée par Kevin le 06/12/2026. À implémenter après le verdict APK sur le lag.
+
+## Décision
+
+Dans l'intro du Chapitre II, pendant la partie P2, l'ombre du Sans-nom apparaît pour montrer la menace.
+
+- Présence vague : pas de visage, pas de détail.
+- Fondu de 0 à 35 % d'opacité sur le dernier tiers de l'intro, avant le titre.
+- Une seule image. Pas de nouveau canvas de lueur.
+- Mouvement réduit : l'ombre reste affichée, sans mouvement.
+
+## À faire (plus tard)
+
+- Implémenter après le verdict APK sur le lag. Pas avant.
