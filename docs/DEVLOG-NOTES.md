@@ -615,3 +615,5 @@
 - Chapitre II : la Voix pousse enfin son Cri à la première rage, chaque boss crie quand sa rage commence, et l'intro du chapitre fait entendre la corne de brume, les bateaux et les pas du Veilleur.
 - Chapitre II : la salle des miroirs et la cale réagissent enfin aux sorts de la Voix et de l'Ancien : gouttes, ronds, reflets et éclats qui flottent dans l'eau, et chaque contre laisse sa trace dorée sur l'eau.
 - La parade du Veilleur est la même dans les trois phases : un éclat bleu au bout de l'arc, une ride à ses pieds, un cratère d'eau sur la parade parfaite.
+
+- Chapitre II, phase III : les nouveaux contres s'entendent (lampe qui s'éteint, braises sur l'eau, anneau qui tinte, renvoi doré dans la gueule de la Sans-Fond).

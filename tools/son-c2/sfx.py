@@ -189,6 +189,23 @@ def _(): return fade(mix((0, lp(snd('swing/creak'), 2500), .7), (.4, rate(snd('w
 @r('pas-sable')
 def _(): return fade(lp(snd('step/gravel'), 3000), 0, .1)
 
+
+# ---- lot 3 : sorts de la P3 (planche, PR 259) ----
+@r('lampe-eteinte')
+def _(): return fade(mix((0, snd('power_down/fall'), .8), (0, lp(snd('switch/industrial'), 1500), .5)), 0, .3, cut=1.1)
+@r('braises')
+def _(): return fade(mix((0, lp(snd('water/sizzle'), 3000), .7), *[(.15 + i * .22, rate(snd('drip/plink'), 1.2 + i * .1), .25) for i in range(4)]), .05, .4, cut=1.4)
+@r('anneau-tinte')
+def _(): return fade(mix((0, snd('note/hand_bell', 88), .7), (0, snd('tick/metal'), .5)), 0, .4, cut=1.1)
+@r('gerbe')
+def _(): return fade(snd('splash/big'), 0, .3, cut=1.1)
+@r('renvoi-dore')
+def _(): return fade(mix((0, snd('reverse_swell/ring'), .7), (.55, fade(snd('note/tubular_bell', 81), 0, .5, cut=1.0), .5), (.55, snd('shine/glint'), .4)), 0, .4, cut=1.6)
+@r('cloche-allume')
+def _(): return fade(snd('shine/air'), 0, .2, cut=.7)
+@r('trainee-eau')
+def _(): return fade(hp(snd('water/pour'), 300), .05, .3, cut=.9)
+
 NEED = None
 if __name__ == '__main__':
     only = sys.argv[1:]

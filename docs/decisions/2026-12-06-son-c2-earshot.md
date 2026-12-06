@@ -39,3 +39,7 @@ Demande de Kevin : un cri pour la 1re rage de la Voix, du son sur la cinématiqu
 - Cri de rage à l'annonce de chaque rage et du dernier assaut (`rageCry`) : Ancien (grondement de fer), Voix (son cri), Phare (corne de brume), Sans-Fond (mugissement grave). La rage 1 de la Voix garde son Cri.
 - Intro du chapitre (33 s, `PSFX`) : corne de brume au loin (plan A), cloche fêlée « aucune cloche ne lui répond » (B), bateaux qui grincent (C), la lueur vibre (D), pas du Veilleur sur le sable (E).
 - Vérifié sans manque : entrées et sorties des phases (`CSFX`), épilogue (bande-son de l'outro par-dessus).
+
+## Lot 3 (même soir) : sons des sorts de la P3 (planche, PR 259)
+
+Intégré sans écoute. Contres forme I : lampe éteinte (`lampOut`), braises sur l'eau (`embers`), anneau qui tinte (`ringTink`). Forme II : renvoi doré des contres de rage de la Sans-Fond (`goldReturn`, à la place du tonnerre), cloche de pluie qui s'allume (`bellLight`), traînée d'eau de la roue (`waterTrail`). Garde brisée : gerbe d'écume (`foamBurst`). 7 sons Earshot (groupe phase3).

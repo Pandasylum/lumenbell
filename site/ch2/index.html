@@ -1627,6 +1627,7 @@ const SND_FX={
   bellMuffled:[['cloche-sourde',.22]],bellSoft:[['clochette',.3,[.9,1.3]]],bellChime:[['carillon',.35]],bellCascade:[['cascade-cloches',.45]],
   zap:[['decharge',.4]],refill:[['recharge',.4]],stars:[['etoiles',.35]],
   cryIn:[['voix-inspire',.45]],cryVoice:[['voix-rage',.7]],cryEcho:[['voix-rage',.3,1.05,.05]],rageVoice:[['voix-rage',.55,1.08]],rageElder:[['ancien-rage',.6]],rageBeacon:[['phare-rage',.6]],rageDeep:[['sansfond-rage',.6]],
+  lampOut:[['lampe-eteinte',.45]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.2]],waterTrail:[['trainee-eau',.35]],
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
@@ -1689,7 +1690,7 @@ function plStep(dt){
 }
 function fatStep(dt){const p=S.pl,F=S.fat||(S.fat={t:0,rel:0}),max=fatMax(vdk());
   if(S.holding&&S.held){F.t+=dt;F.rel=0}else{F.rel+=dt;if(F.rel>FATIGUE.reset)F.t=0}
-  if(F.t>max){const rest=PD().rest;F.t=0;F.rel=0;p.s='recover';p.t=0;p.rd=rest;p.rk='broken';S.holding=false;S.domeT0=null;S.broken=gt+rest;S.domeBurst=gt;
+  if(F.t>max){const rest=PD().rest;F.t=0;F.rel=0;p.s='recover';p.t=0;p.rd=rest;p.rk='broken';S.holding=false;S.domeT0=null;S.broken=gt+rest;S.domeBurst=gt;MUSIC.fx('foamBurst');
     burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);play('shatter');say(_('Your guard is broken.','Ta garde est brisée.'))}
   p.stam=clamp(1-F.t/max,0,1)}
 const domeWarn=()=>S.phase===3&&S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
@@ -3915,9 +3916,9 @@ const P3DA=(()=>{
     if(c){const tt=gt-c.t0,lamp=lampeContre(c);
       D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri)});
       if(!c.sh&&tt>=c.hitAt&&(c.sp==='night'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
-      if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}   // la lampe touchée s'éteint 1 s (règle du jeu)
-      if(c.sp==='beam'&&tt>=c.hitAt){if(!c.bm)c.bm=D.boucheL(lamp);D.braises(ctx,c.bm[0],c.bm[1],(tt-c.hitAt)/1.4,16,lamp+1)}   // planche : des étincelles lentes retombent de la lampe touchée et flottent sur l'eau
-      if(c.sp==='chunk'){const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
+      if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;MUSIC.fx('lampOut');S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}   // la lampe touchée s'éteint 1 s (règle du jeu)
+      if(c.sp==='beam'&&tt>=c.hitAt){if(!c.bm){c.bm=D.boucheL(lamp);MUSIC.fx('embers')}D.braises(ctx,c.bm[0],c.bm[1],(tt-c.hitAt)/1.4,16,lamp+1)}   // planche : des étincelles lentes retombent de la lampe touchée et flottent sur l'eau
+      if(c.sp==='chunk'){if(tt>=.5&&!c.tq){c.tq=1;MUSIC.fx('ringTink')}const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
     garde();
     ctx.restore()}
   function garde(){ctx.save();ctx.translate(-dx(),-dy());WX.garde();ctx.restore()}
@@ -4608,12 +4609,12 @@ const P4DA=(()=>{
           if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));x=D.lp(home[0],D.IMP.x+20,k);y=D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50;r=k*6}
           else{const k=D.eio(D.S01(gt,ret,RB));x=D.lp(D.IMP.x+20,home[0],k);y=D.lp(D.IMP.y-20,home[1],k)-Math.sin(Math.PI*k)*70;r=(1-k)*-5;D.gl(c,x,y,40,'255,225,150',.5)}
           D.gl(c,x,y,40,'200,250,255',.5);D.bronze(c,x,y,1.2,r,1)}
-          else if(gt>th.tl-.45&&gt<th.tl){const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);D.gl(c,h[0],h[1],50+40*a,'230,254,255',.6+.4*a);D.ring(c,h[0],h[1],40-22*a,40-22*a,`rgba(236,255,255,${.4+.6*a})`,2+2*a)}   // la cloche qui va partir s'allume (planche : allumage accentué, un anneau se resserre sur elle)
+          else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);D.gl(c,h[0],h[1],50+40*a,'230,254,255',.6+.4*a);D.ring(c,h[0],h[1],40-22*a,40-22*a,`rgba(236,255,255,${.4+.6*a})`,2+2*a)}   // la cloche qui va partir s'allume (planche : allumage accentué, un anneau se resserre sur elle)
           if(th.done){const u=(gt-th.okT-RB)/.5;if(u>0&&u<1){const h=D.rondePos(th.ri,n,T_);D.ring(c,h[0],h[1],14+46*D.eo(u),10+28*D.eo(u),`rgba(255,236,170,${1-u})`,3*(1-u)+1)}}}   // planche : petite onde dorée à son retour
         D.ronde(c,T_,n,al,skip,1+2*wk);
         if(WH&&gt>=WH.t0&&gt<WH.tb+.5){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),
           pre=D.S01(gt,WH.t0+(WH.ta-WH.t0)*.5,(WH.ta-WH.t0)*.5),x=gt<WH.ta?D.lp(P0[0],P1[0],D.eio(pre)):D.lp(P1[0],D.IMP.x-170,ro),y=gt<WH.ta?D.lp(P0[1],P1[1],D.eio(pre)):P1[1];
-          if(gt>=WH.ta){const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
+          if(gt>=WH.ta){if(!WH.tr){WH.tr=1;MUSIC.fx('waterTrail')}const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
             for(let k=0;k<14;k++){const v=(k/14+gt*1.5)%1,px=x+40+v*Math.max(60,P1[0]+60-x),py=D.G+3+((k*5)%7);D.ln(c,[[px,py],[px+18+((k*13)%16),py]],`rgba(214,255,244,${.7*(1-v)*fa})`,1.4+1.6*(1-v))}
             if(gt<WH.tb)E.gouttes(c,x+30,((gt-WH.ta)*2.2)%1,10,40,46,7)}   // planche : une traînée d'eau claire derrière la roue
           D.roue(c,T_,fk,x,y,1-D.S01(gt,WH.tb,.5));if(gt>=WH.ta&&gt<WH.tb)D.sparks(c,x,D.G,((gt-WH.ta)*3)%1,10,60,'#eafcff',3)}})}
@@ -7114,7 +7115,7 @@ function combatSfx(){
     if(th.hold&&th.ta!=null&&!th.a3&&gt>=th.ta&&th.real!==false){th.a3=1;const n=SFX_HOLD[th.k];if(n)MUSIC.fx(n)}
   }
 }
-function counterFx(){MUSIC.fx([null,'impactLight','throw','thunder'][S.phase])}
+function counterFx(){MUSIC.fx(S.phase===3&&S.form===2&&S.cnt&&S.cnt.rage?'goldReturn':[null,'impactLight','throw','thunder'][S.phase])}   // planche P3 : le Gouffre et la roue (contres de rage de la Sans-Fond) renvoient l'or dans la gueule
 
 function gameUpdate(dt){
   if(S.mode==='cine'&&S.cine&&gt-S.cine.t0>=CINE_LEN[S.phase][S.cine.k])endCine();
