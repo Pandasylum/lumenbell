@@ -1,7 +1,7 @@
 /* ---------- dessin de la phase I : décor (calque mis en cache à 24 images/s), la bande, les sorts, le Veilleur commun ---------- */
 const DCV=document.createElement('canvas'),DCX=DCV.getContext('2d'),DSC=LB.coarse?.75:1;DCV.width=Math.round(W*DSC);DCV.height=Math.round(H*DSC);let dcT=-9;
 
-const handOf=i=>{const Q=SL[i]||SL[0];return[Q.x-110*Q.s,Q.y-150*Q.s]};
+const handOf=i=>{const Q=SL[i]||SL[0];return[Q.x-110*Q.s*P1.size,Q.y-150*Q.s*P1.size]};
 function tellOf(){let k=0;for(const th of S.th){if(th.res||th.g==='rel'||th.k==='back'||th.k==='hid'||(th.k==='bram'&&th.seed))continue;
   const c=gt-(th.ti-1),q=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(q>k)k=q}return k}
 function reachMap(t){const m={};for(const th of S.th){if(th.res)continue;
@@ -13,11 +13,12 @@ function drawBoss(t){
   X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(300,60,660,480);X.restore();
   web(t,tellK,rgE,A);
   const ord=[0,1,2,3,4,5,6,7,8].sort((a,b)=>SL[a].y-SL[b].y);
-  for(const i of ord){const Q=SL[i],lieT=S.fall[i]>-8?t-S.fall[i]:-1;
+  for(const i of ord){const Q=SL[i];if(t<S.arr[i])continue;const au=pg(t,S.arr[i],S.arr[i]+P1.arrive.dur),ae=ezo(au),lieT=S.fall[i]>-8?t-S.fall[i]:-1;
     const lie=lieT<0?0:ezo(lieT/1.3),stag=lieT>=0&&lieT<.35?Math.sin(lieT*70)*3*(1-lieT/.35):(S.hitI===i&&t-S.hitT>=0&&t-S.hitT<.35?Math.sin((t-S.hitT)*70)*3*(1-(t-S.hitT)/.35):0);
     HZ=clp((488-Q.y)/150,0,.9)*.55;
-    el(Q.x-10,Q.y+3,58*Q.s*(1+.5*lie),9*Q.s,'rgba(0,0,0,.55)');
-    X.save();X.translate(Q.x+stag,Q.y);X.scale(Q.s*SZ[i],Q.s*SZ[i]);
+    if(au<1){puff(Q.x,Q.y,au,2.2*Q.s);puff(Q.x+30,Q.y,clp(au*1.3-.1,0,1),1.6*Q.s)}   /* arrivée : la bande se lève du sous-bois dans une brume de spores */
+    X.save();X.globalAlpha=ae;el(Q.x-10,Q.y+3,58*Q.s*P1.size*(1+.5*lie),9*Q.s,'rgba(0,0,0,.55)');
+    X.translate(Q.x+stag,Q.y+(1-ae)*70);X.scale(Q.s*SZ[i]*P1.size*(.8+.2*ae),Q.s*SZ[i]*P1.size*(.8+.2*ae));
     if(lie>0){const kn=clp(lie*2.2,0,1),tp=clp((lie-.35)/.65,0,1);X.scale(1,1-.3*kn);X.rotate((i%2?1:-1)*-1.5*ezo(tp))}
     let raise=0,reach=RM[i]||0;
     if(!lie)raise=Math.max(RS0[i],tellK*(i===lead?1:.55)+.55*rgE*(1-tellK*.2))*(1-reach);

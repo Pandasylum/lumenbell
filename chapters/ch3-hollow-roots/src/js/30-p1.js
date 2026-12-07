@@ -4,8 +4,8 @@
 const P1=SP.p1,GRID=PULSE;
 const ceilG=x=>Math.ceil(x/GRID-1e-6)*GRID;
 const dgv=()=>DG[S.dk];
-const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8)a.push(i);return a};
-const P1c={n:SP.band};
+const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8&&gt>=S.arr[i]+.2)a.push(i);return a};
+const P1c={n:P1.band};
 /* ---------- les sorts, temps relatifs au départ du sort (dt = impact) ; lead = avance de l'apparition ---------- */
 function roseSeq(dk,forced){const T=P1.roses.seq;
   if(dk==='easy')return forced?['t','r']:T.easy;
@@ -64,21 +64,21 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(d>=P1.holdMin)okTh(best,Math.abs(gt-best.ti)<=D.perfect);
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
+function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,1);
 function turn(){
   const n=LB.rageState.check(S,thrKeys(),true);
-  if(n){S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
+  if(n){arrive(n);S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});return}
-  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(P1.final[S.dk],S.roar.t1,{fin:true,rage:9});return}
+  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(P1.final[S.dk],S.roar.t1,{fin:true,rage:9});return}
   normalSeries()}
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   if(ser.fail){S.nextAt=gt+dgv().pause[1];return}
   S.cnt={t0:gt,cn:ser.cn,dmg:ser.fin?1:ser.perfect?P1.riposte.dmgPerfect:P1.riposte.dmg,hit:false}}
 function damage(n){S.bossHp=Math.max(0,S.bossHp-n);S.flashHit=1;S.shake=Math.max(S.shake,13);
-  const tgt=S.bossHp<=0?0:Math.max(1,Math.ceil(P1c.n*S.bossHp/S.bossMax));
-  let a=standing();while(a.length>tgt){const i=FALL.find(q=>a.includes(q));S.fall[i]=gt+.35;S.hitI=i;S.hitT=gt;a=a.filter(q=>q!==i)}
+  const a=standing();if(a.length&&S.bossHp>0){S.hitI=a[S.hc=((S.hc||0)+1)%a.length];S.hitT=gt}   /* un PV perdu : la bande encaisse (elle ne se couche qu'à la chute) */
   hud();
-  if(S.bossHp<=0){S.mode='ko';S.koT=gt;S.th=[];S.ser=null;S.cnt=null;let d=.35;for(const i of FALL)if(S.fall[i]<-8){S.fall[i]=gt+d;d+=P1.ko.step}}}
+  if(S.bossHp<=0){S.mode='ko';S.koT=gt;S.th=[];S.ser=null;S.cnt=null;let d=.35;for(const i of FALL)if(S.fall[i]<-8&&gt>=S.arr[i]){S.fall[i]=gt+d;d+=P1.ko.step}}}
 function update(dt){
   if(S.mode!=='play'&&S.mode!=='ko'&&S.mode!=='dead')return;
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);

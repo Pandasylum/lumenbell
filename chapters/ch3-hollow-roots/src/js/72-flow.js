@@ -3,7 +3,7 @@
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés')};
 function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
   return Object.assign({dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
-    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],hitI:-1,hitT:-9,sid:0,rc:0,di:{},g0:0,
+    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],hitI:-1,hitT:-9,sid:0,rc:0,di:{},g0:0,
     cortN:0,learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,1),LB.BOSS_RULES.finalHp));

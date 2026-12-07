@@ -86,7 +86,7 @@ function egareG(o){
 function claws(h,dir,len,col,sc){for(let j=0;j<5;j++){const a=Math.atan2(dir[1],dir[0])+(j-2)*.3,l=len*sc*(j===0||j===4?.78:1),e=[h[0]+Math.cos(a)*l*1.35,h[1]+Math.sin(a)*l*1.35],c=[h[0]+Math.cos(a)*l*.6,h[1]+Math.sin(a)*l*.6+5];limb(h,c,e,7.5*sc,1,col)}}
 
 const SL=[
- {x:500,y:528,s:1.48},{x:735,y:534,s:1.36},{x:938,y:528,s:1.26},
+ {x:540,y:528,s:1.48},{x:715,y:534,s:1.36},{x:880,y:528,s:1.26},
  {x:610,y:494,s:1.1},{x:850,y:500,s:1.02},{x:720,y:474,s:.92},
  {x:815,y:458,s:.82},{x:915,y:450,s:.76},{x:660,y:462,s:.86}];
 const FALL=[7,6,8,5,4,3,2,1,0];/* ordre où on les couche : le meneur en dernier */

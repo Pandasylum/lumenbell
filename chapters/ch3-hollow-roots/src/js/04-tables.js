@@ -37,5 +37,6 @@ const SP={p1:{
          hard:['ecorce','cortege','roses','liane','ecorce','roses','cortege','promeneur']},   /* 5 / 6 / 8 éléments ; les épines du dernier assaut portent toujours une rose */
   riposte:{dur:1.05,hit:.42,dmg:1,dmgPerfect:2},
   ko:{step:.28,end:3.4},       /* fin de phase : les égarés se couchent un à un (0,28 s), puis la carte */
-  band:9                       /* la bande : neuf égarés ; chaque PV perdu en couche un (le meneur en dernier) */
+  band:9,
+  groups:[[0,1,2],[3,4,5],[6,7,8]], size:.6, arrive:{delay:.35,step:.4,dur:1.3},                       /* la bande : neuf égarés ; chaque PV perdu en couche un (le meneur en dernier) */
 },p2:{},p3a:{},p3b:{}};
