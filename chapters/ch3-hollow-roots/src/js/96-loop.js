@@ -3,6 +3,7 @@ function applyLang(){
   document.documentElement.lang=LB.lang.cur;
   $('retryBtn').textContent=_('Retry','Réessayer');
   $('ward').textContent=_('Block','Bloquer');
+  $('skip').textContent=_('Skip ›','Passer ›');
   if(S.mode!=='menu')hud()}
 const cvm=$('c'),ctxMain=cvm.getContext('2d');
 LB.quality.attach(ctxMain);
@@ -17,6 +18,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='
 LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{S.mode='menu';lastCard=null;showMenu()}});
 $('pauseBtn').addEventListener('click',()=>{if(S.mode==='play')setPause(!S.paused)});
 $('retryBtn').addEventListener('click',retryKey);
+$('skip').addEventListener('click',e=>{skipCine();e.currentTarget.blur()});
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
 let lastT=performance.now();
 function loop(now){

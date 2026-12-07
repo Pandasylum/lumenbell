@@ -4,8 +4,11 @@
 const P1=SP.p1,GRID=PULSE;
 const ceilG=x=>Math.ceil(x/GRID-1e-6)*GRID;
 const dgv=()=>DG[S.dk];
-const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8&&gt>=S.arr[i]+.2)a.push(i);return a};
+const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8&&gt>=S.arr[i]+SP.p1.arrive.dur)a.push(i);return a};
 const P1c={n:P1.band};
+/* le meneur : l'égaré debout le plus proche du Veilleur ; un lanceur : un égaré debout tiré au hasard (Kevin, 7 déc. 2026) */
+const leadOf=()=>{const A=standing();return A.length?A.reduce((a,b)=>SL[b].x<SL[a].x?b:a):3};
+const pickA=()=>{const A=standing();return A.length?A[Math.floor(Math.random()*A.length)]:leadOf()};
 /* ---------- les sorts, temps relatifs au départ du sort (dt = impact) ; lead = avance de l'apparition ---------- */
 function roseSeq(dk,forced){const T=P1.roses.seq;
   if(dk==='easy')return forced?['t','r']:T.easy;
@@ -31,13 +34,17 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin};
   for(const sp of items)for(const x of sp.th){const th=Object.assign({},x,{ti:base+sp.start+x.dt,ser,sp:sp.nm,res:null,src:0});th.t0=th.ti-x.lead;
-    if(th.k==='vill'&&!S.learnDone&&S.dk!=='hard'&&!S.learnTh){th.learn=true;S.learnTh=th}
+    if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.wait=true;th.t0=now+.25;S.learnTh=th}
     ser.th.push(th);S.th.push(th)}
-  /* lanceurs : un égaré debout par projectile, à tour de rôle (le meneur lance l'écorce) */
-  const A=standing();let ci=0;for(const th of ser.th){th.src=th.k==='ecorce'||!A.length?(A[0]==null?0:A[0]):A[(ci++)%A.length]}
-  S.ser=ser;return ser}
+  /* lanceurs : chaque projectile (écorce, épine, rose, liane) part d'un égaré debout tiré au hasard */
+  for(const th of ser.th)th.src=pickA();
+  ser.combo=names.length>1&&!o.rage&&!o.fin;S.ser=ser;return ser}
 const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
-function normalSeries(){const deck=P1.series[S.dk],st=Math.min(stageOf(),deck.length-1),d=deck[st],i=(S.di[st]=(S.di[st]||0))%d.length;S.di[st]++;return plan(d[i],gt)}
+/* une série comme au C2 : taille tirée dans P1.combo[dk][étape], puis autant de sorts différents tirés au hasard (comboOf du C2) */
+function comboSeries(){const C=P1.combo[S.dk],st=Math.min(stageOf(),C.length-1),sz=C[st],n=sz[Math.floor(Math.random()*sz.length)];
+  S.sn=(S.sn||0)+1;const pool=P1.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);
+  return plan(pool.map(nm=>[Math.random(),nm]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]),gt)}
+const learning=()=>!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
 function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;S.shake=Math.max(S.shake,12);th.ser.fail=true;
@@ -54,7 +61,7 @@ function missTh(th){th.res='miss';th.mT=gt;hurt(th)}
 function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.ti+1e-6&&!p.used;
   if(th.g==='rose'){
     if(inwin){p.used=true;p.s='ready';p.t=0;th.res='err';th.okT=gt;   /* rose bloquée par erreur : elle éclate derrière lui et lance une épine de retour (jamais de dégât par elle-même) */
-      const ti=placeImpact(th.ti+P1.roses.rose.burst+P1.roses.rose.back),b={k:'back',g:'tap',ti,t0:th.ti+P1.roses.rose.burst,ser:th.ser,sp:th.sp,res:null,src:0};th.ser.th.push(b);S.th.push(b)}
+      const ti=placeImpact(th.ti+P1.roses.rose.burst+P1.roses.rose.back),b={k:'back',g:'tap',ti,t0:th.ti+P1.roses.rose.burst,ser:th.ser,sp:th.sp,res:null,src:th.src};th.ser.th.push(b);S.th.push(b)}
     else{th.res='ok';th.okT=gt}return}
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */
@@ -71,32 +78,43 @@ function turn(){
   if(n){arrive(n);S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});return}
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(P1.final[S.dk],S.roar.t1,{fin:true,rage:9});return}
-  normalSeries()}
+  if(learning()){S.learnN=(S.learnN||0)+1;plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
+  comboSeries()}
+const restOf=ser=>S.dk==='hard'&&ser&&ser.combo?P1.rest.hard:0;
+/* le contre d'une série : celui de son dernier sort ; rages et dernier assaut ont le leur */
+const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
-  if(ser.fail){S.nextAt=gt+dgv().pause[1];return}
-  S.cnt={t0:gt,cn:ser.cn,dmg:ser.fin?1:ser.perfect?P1.riposte.dmgPerfect:P1.riposte.dmg,hit:false}}
+  if(ser.fail){S.nextAt=gt+dgv().pause[1]+restOf(ser);return}
+  const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
+  S.cnt={t0:gt,cn:kind,ser,dmg:ser.fin?1:ser.perfect?P1.riposte.dmgPerfect:P1.riposte.dmg,hit:false,dur:ser.rage&&!ser.fin?P1.riposte.durRage:P1.riposte.dur};
+  S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
 function damage(n){S.bossHp=Math.max(0,S.bossHp-n);S.flashHit=1;S.shake=Math.max(S.shake,13);
-  const a=standing();if(a.length&&S.bossHp>0){S.hitI=a[S.hc=((S.hc||0)+1)%a.length];S.hitT=gt}   /* un PV perdu : la bande encaisse (elle ne se couche qu'à la chute) */
   hud();
-  if(S.bossHp<=0){S.mode='ko';S.koT=gt;S.th=[];S.ser=null;S.cnt=null;let d=.35;for(const i of FALL)if(S.fall[i]<-8&&gt>=S.arr[i]){S.fall[i]=gt+d;d+=P1.ko.step}}}
+  /* la chute : cinématique de fin (40-draw.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
+  if(S.bossHp<=0){const E=P1.end;S.mode='ko';S.koT=gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');
+    for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+(SL[i].x-hx)/E.speed}}
 function update(dt){
+  if(S.mode==='intro'){if(gt-S.cineT0>P1.intro.dur)endIntro();return}
   if(S.mode!=='play'&&S.mode!=='ko'&&S.mode!=='dead')return;
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);
-  S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&S.cnt.cn==='tir')?dt/.7:-dt/1.2)));
-  if(S.mode==='ko'){if(gt-S.koT>P1.ko.end&&!S.cleared){S.cleared=true;clearedCard()}return}
+  S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&S.cnt.cn==='fin')?dt/.7:-dt/1.2)));
+  if(S.mode==='ko'){if(gt-S.koT>P1.ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
   if(S.held&&gt-S.pressT>dgv().hold){S.tired=true;S.held=false;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
-    if(th.learn&&!S.learnDone&&!(S.held&&gt-S.pressT>=P1.holdMin))th.ti=gt+(1-.82)*P1.walk;   /* le premier villageois attend le joueur (Facile, Normal) */
+    if(th.wait){const L=P1.learn;   /* le Promeneur de l'apprentissage attend qu'on maintienne, puis marche jusqu'au contact */
+      if(S.held&&!S.tired&&gt-S.pressT>=L.dome){th.wait=false;th.go=gt;th.ti=gt+L.walk}else th.ti=gt+L.walk}
     if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act)missTh(th)}
     else if(gt>=th.ti)resolveTap(th)}
-  for(const th of S.th)if(th.learn&&th.res==='ok')S.learnDone=true;
+  for(const th of S.th)if(th.learn&&th.res&&!th.seen){th.seen=1;if(th.res==='ok'||(S.learnN||0)>=P1.learn.tries)S.learnDone=true}
   if(S.mode!=='play')return;
   if(S.ser&&S.ser.th.every(x=>x.res))endSeries();
   if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+P1.riposte.hit){S.cnt.hit=true;damage(S.cnt.dmg)}
-    if(S.mode==='play'&&gt>=S.cnt.t0+P1.riposte.dur){S.cnt=null;S.nextAt=gt+dgv().pause[0]}}
+    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=gt+dgv().pause[0]+restOf(S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt)turn();
-  /* ménage : un impact résolu reste 2 s à l'écran pour son effet */
-  S.th=S.th.filter(th=>!th.res||gt-(th.okT||th.mT||th.ti)<2.2)}
+  /* ménage : un effet résolu reste à l'écran (P1.fx.keep), et jusqu'à la fin du contre de sa série (épines plantées, liane tombée, dormeurs, ronces) ; puis il s'efface (gone) */
+  const live=th=>th.ser&&(th.ser===S.ser||(S.cfx&&th.ser===S.cfx.ser&&gt<S.cfx.t0+S.cfx.len));
+  for(const th of S.th)if(th.res&&th.gone==null&&!live(th))th.gone=Math.max(gt,(th.okT||th.mT||th.ti)+P1.fx.keep-.6);
+  S.th=S.th.filter(th=>!th.res||th.gone==null||gt<th.gone+.6)}
