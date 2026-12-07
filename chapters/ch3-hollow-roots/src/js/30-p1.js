@@ -39,7 +39,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
 const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
 function normalSeries(){const deck=P1.series[S.dk],st=Math.min(stageOf(),deck.length-1),d=deck[st],i=(S.di[st]=(S.di[st]||0))%d.length;S.di[st]++;return plan(d[i],gt)}
 /* ---------- impacts ---------- */
-function placeImpact(t){const fl=dgv().floor;for(let g=0;g<40;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
+function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
 function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;S.shake=Math.max(S.shake,12);th.ser.fail=true;
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
