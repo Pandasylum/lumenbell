@@ -2,7 +2,7 @@
 @gate veil
 /* Layout: the Ember Bridge shell, one centered column: header with the phase track, two health bars,
    the 16:9 arena, then the single action button. The accent follows the boss:
-   Palette PROVISOIRE du Chapitre III (forêt) : à fixer par la planche DA validée (docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md).
+   Palette PROVISOIRE du Chapitre III (forêt) : à fixer par la planche DA validée (docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md). */
 :root{
   /* palette du chapitre (cadres « A · Estampe », shared/js/28-ui.js : LB.FRAME_CSS) : seules ces couleurs changent d'un chapitre à l'autre */
   --acc:#8fbf5a;--sky:#16301f;--night:#070d08;--matter:#1d2a1c;--lis:#cfe7a8;--ink:#0c1a0a;

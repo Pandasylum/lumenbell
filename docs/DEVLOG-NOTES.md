@@ -627,3 +627,5 @@
 - Chapitre II, Sans-Fond : plus de trait clair sur la ligne d'eau entre deux balayages du faisceau.
 
 - 7 déc. · C3 : rien de jouable encore (squelette interne, hors du hub).
+
+- 7 déc. · C3 : la phase I est jouable (non reliée au hub) : neuf égarés lancent leurs sorts, on bloque, on relâche au contact des villageois, la rage en apporte de plus durs. Jugement sur APK.

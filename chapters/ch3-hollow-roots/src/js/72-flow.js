@@ -1,13 +1,41 @@
-/* ---------- flux (squelette) : menu puis arène vide ; le combat arrive avec les lots P1 à P3 ---------- */
-function showMenu(){S.mode='menu';LB.pause.hide();LB.menu.show(false)}
+/* ---------- flux de la phase I : carte d'entrée, combat, fin, défaite ---------- */
+/* Textes d'écran PROVISOIRES (titres de la fiche, à valider par Kevin / projet Lore) : « Les Égarés » / « The Lost », « Phase I ». */
+const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés')};
+function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
+  return Object.assign({dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
+    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],hitI:-1,hitT:-9,sid:0,rc:0,di:{},g0:0,
+    learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
+function hud(){
+  LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,1),LB.BOSS_RULES.finalHp));
+  LB.hud.set({boss:PH1.boss(),head:PH1.eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
+  LB.hud.track(1,{unl:1})}
+let lastCard=null;
+function showCard(o){lastCard=o;LB.card.show(o)}
+function hideCard(){LB.card.hide();lastCard=null}
+function showMenu(){
+  const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;
+  if(S.mode==='ko'||S.mode==='dead'||S.mode==='won'){S.mode='menu';lastCard=null}
+  hideCard2();LB.pause.hide();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
+function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
-function startRun(dk){S={dk,d:DIFFS[dk],mode:'play',paused:false};hideMenu();hud()}
-function hud(){const b=S.d.bd;LB.hud.player(S.d.hp,S.d.hp);LB.hud.boss(b.hp,b.hp,[])}
-/* fond provisoire : un ciel sombre et un sol ; le décor vivant vient de la planche DA */
-function draw(){
-  const c=$('c'),x=c.getContext('2d'),k=c.width/W;
-  x.setTransform(k,0,0,k,0,0);
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#16301f');g.addColorStop(1,'#050905');
-  x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.fillStyle='#0c1a0a';x.fillRect(0,GY,W,H-GY);
-}
+function startRun(dk){S=fresh(dk);S.mode='card';hideMenu();hud();introCard()}
+function introCard(){S.mode='card';showCard({eye:PH1.eye(),title:PH1.boss(),go:_('Start','Commencer'),onGo:beginPlay})}
+function beginPlay(){hideCard();S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
+function die(){S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
+function deathCard(){showCard({eye:_('Defeat · Phase I','Défaite · Phase I'),title:PH1.boss(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu})}
+function clearedCard(){showCard({eye:_('Phase I cleared','Phase I terminée'),title:PH1.boss(),go:_('Menu','Menu'),onGo:showMenu})}
+function retryPhase(){const keep=S.learnDone||!!S.learnTh;S=fresh(S.dk);S.learnDone=keep;hideCard();hideMenu();hud();beginPlay()}
+function setPause(p){if(S.mode!=='play')return;S.paused=p;if(p){up();LB.pause.show()}else LB.pause.hide()}
+/* ---------- gestes : un seul bouton (Espace, ↑, toucher). Appui = tap ; tenir puis relâcher = villageois ---------- */
+function down(){
+  if(S.mode!=='play'||S.paused||S.held)return;
+  LB.audio.ensure();$('ward').classList.add('down');
+  if(S.tired)return;
+  S.held=true;S.pressT=gt;
+  if(LB.hero.press(S.pl,'block',gt))S.pl.used=false}
+function up(){
+  $('ward').classList.remove('down');LB.hero.release(S.pl);
+  const was=S.held;S.held=false;
+  if(S.tired){S.tired=false;return}
+  if(was&&S.mode==='play'&&!S.paused)releaseEvent(gt-S.pressT)}
+function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();retryPhase()}

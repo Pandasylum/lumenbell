@@ -13,9 +13,9 @@ const CHAPTER={n:3,id:'ch3',
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>false,endSeen,best:()=>0,fmt:t=>String(t)
 };
-const W=960,H=540,GY=430;
+const W=960,H=540;
 /* Difficulté : PV du Veilleur = LB.HERO_DIFF (via LB.diff.apply), PV et seuils du boss = LB.BOSS_DIFF, aucun override (fiche § 1). L'Épreuve n'existe pas encore. */
 const DIFFS={easy:{fr:'Facile',en:'Easy'},normal:{fr:'Normal',en:'Normal'},hard:{hard:true,fr:'Difficile',en:'Hard'}};
 for(const k of Object.keys(DIFFS)){DIFFS[k]=LB.diff.apply(k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(k,'ch3')}
-let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false};
+let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[]};
 let gt=0;
