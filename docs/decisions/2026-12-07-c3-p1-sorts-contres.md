@@ -16,4 +16,5 @@ Valeurs : `SP.p1` (`04-tables.js`) : `pool`, `combo`, `rest`, `cortegeFrom`, `le
 ## Retours Kevin (7 déc., 17 h 50)
 - **Charge et relâcher** : dès qu'on maintient, le dôme se charge (`P1.holdMin` = 0,25 s, plein = éclat d'ambre) ; on peut relâcher dès que le villageois est à portée, `DG.rel` avant le contact (F 1,2 / N 0,9 / D 0,6 s), le halo se referme sur le dôme à ce moment-là et reste allumé. Repoussé, il se couche là où il était.
 - **Apprentissage** : le Promeneur n'avance que tant qu'on maintient chargé, s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ; aucun dégât tant qu'il n'est pas repoussé (pas de garde qui cède pendant l'apprentissage).
+- **Rose bloquée** : elle explose sur la garde au moment du blocage (éclair, anneaux, gerbe de pétales), puis l'épine de retour.
 - **Pause** : « Reprendre » répond (la carte et la pause sont montées avant leurs rappels).

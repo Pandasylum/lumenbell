@@ -127,9 +127,9 @@ function drawThorn(th,t){const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97;
     if(t>=L&&t<A){const q=(t-L)/.55;
       if(k==='thorn'){const p=lp2(h0,PIMP,q),pp=[p[0],p[1]-Math.sin(q*Math.PI)*30],an=Math.atan2(PIMP[1]-h0[1]-Math.cos(q*Math.PI)*30*Math.PI*.3,PIMP[0]-h0[0]);
         for(let j=1;j<4;j++)strk(X,[[pp[0]+j*14,pp[1]-2+j],[pp[0]+j*14+26,pp[1]-2+j*1.6]],[[2.4-j*.5,'rgba(156,194,58,'+(.6-j*.15)+')']]);thorn2(X,pp[0],pp[1],an,1.4)}
-      else{const p=lp2(h0,PIMP,q);rose2(X,p[0],p[1]-Math.sin(q*Math.PI)*50+Math.sin(q*Math.PI*3)*10,t*2.4,1.5,0,1)}}
+      else if(!(th.res==='err'&&t>=th.okT)){const p=lp2(h0,PIMP,q);rose2(X,p[0],p[1]-Math.sin(q*Math.PI)*50+Math.sin(q*Math.PI*3)*10,t*2.4,1.5,0,1)}}
+    if(k==='rose'&&th.res==='err'&&t>=th.okT){const q=clp((th.okT-L)/.55,0,1),p=lp2(h0,PIMP,q);roseBurst(X,[p[0],p[1]-Math.sin(q*Math.PI)*50],t-th.okT,sd);return}
     if(k==='rose'&&d>=0){if(th.res==='ok'){const q=1+d/.55,p=lp2(h0,PIMP,q);if(d<.35)rose2(X,p[0],p[1]+d*60,t*2.4,1.5,d/.35*.6,1);else{rose2(X,HXF-60,HYF-80+(d-.35)*120,t*1.2,1.5,1,1-clp((d-.35)/.5,0,1));petalsFall(X,HXF-60,HYF-80,d-.35,5,['#8a7058','#6d5844','#9a8064'])}}
-      else if(th.res==='err'){petalsFall(X,PIMP[0],PIMP[1],d,9,['#ead8cc','#c7a9a3','#f6ebe2']);if(d<.15)star(X,PIMP[0],PIMP[1],30,8,0,'#f6ebe2',.4)}
       return}}
   if(d<0)return;
   if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],21+sd);const [land,an]=thornLand(th),q=clp(d/.45,0,1),p=bz2(PIMP,[PIMP[0]+30,PIMP[1]-40],land,q),c=cfxOf(th.ser,'shards');
@@ -150,9 +150,10 @@ function drawBram(th,t){const [x,y]=bramPos(th),A=th.ti,d=t-A,c=cfxOf(th.ser,'r1
   if(al<=0)return;X.save();X.globalAlpha*=al;
   if(th.seed&&d<-.55){const gk=pg(t,th.t0,th.ti);X.fillStyle='rgba(185,207,90,'+(.6+.4*Math.sin(t*8))+')';X.beginPath();X.arc(x,y+6,5+gk*5,0,7);X.fill()}
   if(t>A-.55&&t<A+.1&&(th.k==='bram'||d<0))crack(X,x,y,ez(clp((t-(A-.55))/.3,0,1))*(d<0?1:1-d/.1),18);
-  if(th.k==='brose'){if(t>A-.4&&d<0){const q=(t-(A-.4))/.4,p=lp2([x,y-20],PIMP,ez(q));rose2(X,p[0],p[1]-Math.sin(q*Math.PI)*40,t*2,lerp(.5,1.45,clp(q*3,0,1)),0,1)}
+  if(th.k==='brose'){if(th.res==='err'&&t>=th.okT){const q=clp((th.okT-(A-.4))/.4,0,1),p=lp2([x,y-20],PIMP,ez(q));roseBurst(X,[p[0],p[1]-Math.sin(q*Math.PI)*40],t-th.okT,31+(th.i||0));X.restore();return}
+    if(t>A-.4&&d<0){const q=(t-(A-.4))/.4,p=lp2([x,y-20],PIMP,ez(q));rose2(X,p[0],p[1]-Math.sin(q*Math.PI)*40,t*2,lerp(.5,1.45,clp(q*3,0,1)),0,1)}
     if(d>=0&&th.res==='ok'){if(d<.35){const p=lp2([x,y-20],PIMP,1+d*1.2);rose2(X,p[0],p[1],t*2,1.05,d/.35*.6,1)}else{rose2(X,HXF-50,HYF-80+(d-.35)*120,t,1.05,1,1-clp((d-.35)/.5,0,1));petalsFall(X,HXF-50,HYF-80,d-.35,15,['#8a7058','#6d5844'])}}
-    if(d>=0&&th.res==='err')petalsFall(X,PIMP[0],PIMP[1],d,19,['#ead8cc','#c7a9a3']);X.restore();return}
+    X.restore();return}
   if(t>=A-.14){const g=ez(clp((t-(A-.14))/.14,0,1));let h=g,bu=0;const ii=th.i||0;
     if(burn>=0){const ar=clp((burn-(x-HXF)/(SL[LD].x-HXF)*KI)/.4,0,1);bu=ar;h=g*(1-ez(clp((ar-.5)/.5,0,1)))}
     else if(th.res==='miss')h=g*(1-clp(d/.6,0,1));
@@ -175,6 +176,13 @@ function drawThreats(t,ov){
   if(nx){const A=nx.ti-D.rel;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
   relFx(X,t,relT())}
+/* rose bloquée par erreur : elle explose sur la garde en gerbe de pétales (lisible : c'est elle qui renvoie l'épine) */
+function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
+  if(d<.18){const k=1-d/.18;c.save();c.globalCompositeOperation='screen';gl(c,p[0],p[1],90*k+20,'255,236,230',.9*k);c.restore();star(c,p[0],p[1],70*k,10,.2,'rgba(246,235,226,.9)',.4);star(c,p[0],p[1],34*k,10,.6,'#fffbea',.4)}
+  for(let i=0;i<2;i++){const q=clp((d-i*.08)/.5,0,1);if(q>0&&q<1){c.save();c.strokeStyle='rgba(246,220,214,'+(1-q)+')';c.lineWidth=5*(1-q)+1;c.beginPath();c.arc(p[0],p[1],14+90*ez(q),0,TAU);c.stroke();c.restore()}}
+  const r=rndS(seed*13+7),C=['#ead8cc','#c7a9a3','#f6ebe2','#c98a92'];
+  for(let i=0;i<18;i++){const a=i/18*TAU+r()*.3,v=160+r()*140,tm=Math.min(d,1.2),px=p[0]+Math.cos(a)*v*tm*(1-tm*.35),py=Math.min(HYF+4,p[1]+Math.sin(a)*v*tm*(1-tm*.35)+120*tm*tm);
+    c.save();c.globalAlpha=d>.8?1-(d-.8)/.5:1;c.translate(px,py);c.rotate(a+tm*8*(i%2?1:-1));c.fillStyle=C[i%4];c.beginPath();c.ellipse(0,0,7,3.6,0,0,7);c.fill();c.restore()}}
 const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r)r=th.okT;return r};
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser)}
