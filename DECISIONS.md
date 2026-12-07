@@ -239,3 +239,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-07 : bruitages C3 appliqués (P1, intro, outro), stock C2 d'abord, 32 sons Earshot neufs (docs/decisions/2026-12-07-son-c3-bruitages.md).
 - 2026-12-07 : C3 relié au hub (tour III), phases II/III verrouillées tant que la I n'est pas finie, endSeen restauré, nettoyage (docs/decisions/2026-12-07-c3-relie-au-hub.md).
 - 2026-12-07 : textes des cartes C3 phase I validés (docs/decisions/2026-12-07-c3-textes-cartes-p1.md).
+- 2026-12-07 volume musiques C2/C3 calé sur C1 (mus 1, master 1, sfx .675) : docs/decisions/2026-12-07-volume-musiques-c2-c3.md
