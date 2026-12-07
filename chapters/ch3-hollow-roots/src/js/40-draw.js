@@ -39,7 +39,8 @@ function bossOv(t){const ov={};
     else if(th.k==='thorn'||th.k==='rose'){const L=A-.55;if(t<L-.9||t>L+.5)continue;const rc=bump(t,L-.2,L,L+.35);
       addO(ov,i,{raise:Math.max(ezo((t-(L-.9))/.4)*(1-ezo((t-L-.2)/.3)),0)*(1-rc*.35),reach:rc*.22})}
     else if(th.k==='liane'||th.k==='lianeB'){if(t<A-1.8||t>A+1.2)continue;const o={raise:ezo((t-(A-1.75))/.35)*(1-.35*bump(t,A-.5,A-.38,A+.3))*(1-ezo((t-A-.4)/.4)),reach:.22*bump(t,A-.5,A-.38,A+.3)};
-      if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}}
+      if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}
+    else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}}
   const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser,L0=feetOf(LD);
     const srcOf=k=>{const o=ser.th.filter(x=>x.k===k&&x.res==='ok');return o.length?o[o.length-1].src:LD};
     if(c.kind==='bell')addO(ov,srcOf('ecorce'),hurtO(u-KI));
@@ -83,18 +84,21 @@ function walkerOf(th,t){
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
-    if(hid){const c2=t-(th.ti-1);o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0}
+    if(hid){const c2=t-(th.ti-1);o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=t>th.ti-.3?1:o.still}   /* il lève les bras pour saisir : le moment du tap */
     villageois(X,x,y,s,t,o);
-    if(!hid&&t>th.ti-1.6){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
+    if(!hid&&t>th.ti-1.6&&LB.help.on()){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
   if(r==='ok'&&!hid){const dx=46*ezo(d/.5),lie=ezo((d-.08)/.55),cf=clp((lie-.55)/.35,0,1);
     if(cf<1)villageois(X,x+dx,y,s,t,{k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:lie>.5,a:1-cf});
     if(cf>0)sleeper(X,x+dx+30*s,y,s,t,k,cf);if(lie>.5)candle(X,x+dx-14*s,y-1,t,false,0,k);flowers(X,x+dx+40*s,y,d-.3,k);return}
   if(r==='bad'){villageois(X,x+8*ezo(d/.3),y,s,t,{k,ph:0,still:1,fall:ezo(d/.45),out:1});return}
   if(!hid){const g=d<.9?bump(d,0,.12,.9):0;villageois(X,lerp(x,x-30,g),y,s,t,{k,ph:0,still:1,grab:g,out:d>.5?1:0});return}
-  if(r==='ok'){if(d<.15)villageois(X,x,y,s,t,{k,ph,roots:1,still:1});
-    else{const u=clp((d-.15)/1.2,0,1);X.save();X.globalAlpha*=1-u;for(let i=0;i<6;i++){const px=x-20+i*8,py=y-4-(i%3)*3;P(X,[[px-6,py+4],[px-2,py-6+u*4],[px+6,py-2],[px+4,py+4]],i%2?BK[2]:BK[1])}X.restore()}
-    if(d>=0&&d<.8)eclats(X,x,y-60*s,d,22,[BK[1],BK[2],BK[3],VE[2]],230,51+k,HYF+4);return}
-  villageois(X,x,y,s,t,{k,ph,roots:1,still:1,grab:bump(d,0,.1,.5)})}
+  /* égaré caché bloqué : choc sur la garde, il est rejeté en arrière, ses racines se brisent en éclats, une étoile d'ambre */
+  if(r==='ok'){const ch=[x-14*s,y-62*s];shieldHit(X,d);impactV(X,ch,d,[VE[3],BK[2],BK[3],VE[2]],53+k);if(d<.3)hitStar(X,ch,d,90);
+    if(d<.7){const q=ez(d/.7);X.save();X.translate(x+60*q,y);X.rotate(.9*q);X.translate(-x,-y);villageois(X,x,y,s,t,{k,ph:0,roots:1-q,still:1,a:1-clp((d-.4)/.3,0,1)});X.restore()}
+    else{const u=clp((d-.7)/1.2,0,1);X.save();X.globalAlpha*=1-u;for(let i=0;i<6;i++){const px=x+40-20+i*8,py=y-4-(i%3)*3;P(X,[[px-6,py+4],[px-2,py-6+u*4],[px+6,py-2],[px+4,py+4]],i%2?BK[2]:BK[1])}X.restore()}
+    if(d>=0&&d<.8)eclats(X,x+20,y-60*s,d,26,[BK[1],BK[2],BK[3],VE[2],VE[3]],280,51+k,HYF+4);return}
+  /* manqué : il saisit le Veilleur, ses racines claquent sur lui */
+  villageois(X,x,y,s,t,{k,ph,roots:1,still:1,grab:bump(d,0,.1,.7)});if(d>=0&&d<.5)impactV(X,[HXF+30,HYF-90],d,[VE[3],'#c33',BK[2]],57+k)}
 function actors(t){const held=S.held&&!S.tired&&t-S.pressT>.06,out=[];
   for(const th of S.th){if(th.k!=='vill'&&th.k!=='hid')continue;const w=walkerOf(th,t);if(w.hide)continue;const al=w.fade*fadeOf(th,t);if(al<=0)continue;
     out.push({y:w.y,fn:()=>{X.save();X.globalAlpha=al;drawWalker(th,t,w,held);X.restore()}})}
@@ -105,7 +109,9 @@ function bramPos(th){if(th.px!=null)return[th.px,HYF+14];const n=Math.max(2,th.n
 function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[300+n*26,HYF+3],1.95+n*.25]}
 /* derrière la bande : la liane tombée dans la mousse (elle brûle au contre) */
 function drawBack(t){
-  for(const th of S.th){if((th.k!=='liane'&&th.k!=='lianeB')||th.res!=='ok'||t-th.ti<.4)continue;const c=cfxOf(th.ser,'ray'),burnt=c&&t>c.t0+KI;
+  for(const th of S.th){if((th.k!=='liane'&&th.k!=='lianeB')||th.res!=='ok'||t-th.ti<.4)continue;const R=S.th.find(x=>x.par===th);
+    if(R&&R.res!=='skip'&&t>=R.ti-.45&&!(R.res==='ok'&&t>=R.ti+.5))continue;   /* le retour la dessine pendant qu'elle est tirée */
+    const c=cfxOf(th.ser,'ray'),burnt=c&&t>c.t0+KI;
     liana(X,lianePath(th),(burnt?1-clp((t-c.t0-KI)/.5,0,1):1)*fadeOf(th,t),burnt)}
   if(S.roar){const u=pg(t,S.roar.t0,S.roar.t0+1.3);if(u>0&&u<1){X.save();X.globalCompositeOperation='screen';for(let k2=0;k2<2;k2++){const r=(u-k2*.12)*520;if(r<=0)continue;X.strokeStyle='rgba(200,240,120,'+(.5*(1-u))+')';X.lineWidth=4-k2;X.beginPath();X.ellipse(700,505,r,r*.2,0,0,TAU);X.stroke()}X.restore()}}}
 function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW(i,ov[i]||{},TN),d=t-A;
@@ -146,6 +152,14 @@ function drawLiane(th,t,ov){const A=th.ti,H=handW(th.src,ov[th.src]||{},TN),d=t-
   if(th.res==='ok'&&d>=0&&d<.45){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],'#5f8a2a',BK[2]],61);const q=ez(d/.45),Q=SL[th.src],end=[Q.x-40,Q.y-2],rope=[];
     for(let i=0;i<=12;i++){const u=i/12,air=[lerp(PIMP[0],H[0],u),lerp(PIMP[1],H[1],u)+Math.sin(u*Math.PI)*30],gr=[lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)];rope.push(lp2(air,gr,q))}liana(X,rope,1)}
   if(th.res==='miss'&&d>=0&&d<1){const pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([HXF+20+Math.cos(a)*30*(1-d*.2),HYF-70+Math.sin(a)*12])}liana(X,pts,1)}}
+/* le piège : la liane tombée frémit (signal), l'égaré la retire d'un coup sec, elle balaie la garde au ras du sol (second blocage) */
+function drawLianeR(th,t){if(th.res==='skip'||!th.par||th.par.res!=='ok')return;const A=th.ti,d=t-A,P0=lianePath(th.par),end=P0[P0.length-1],foot=[HXF+70,HYF-34];
+  if(t>A-.8&&t<A-.45){const k=(t-(A-.8))/.35,pts=P0.map((p,i)=>[p[0],p[1]+Math.sin(t*60+i)*2.5*k]);liana(X,pts,1);for(let i=1;i<pts.length;i+=3)diamond(X,pts[i][0],pts[i][1]-6,2.4*k,VE[3]);
+    X.save();X.globalCompositeOperation='screen';gl(X,P0[0][0],P0[0][1],40*k,'185,207,90',.6*k);X.restore()}
+  if(t>=A-.45&&t<A){const q=(t-(A-.45))/.45,e=q*q,tip=[lerp(P0[0][0],foot[0],e),lerp(P0[0][1],foot[1],e)-Math.sin(q*Math.PI)*30],m=[lerp(tip[0],end[0],.5),lerp(tip[1],end[1],.5)+10],pts=[];
+    for(let i=0;i<=12;i++)pts.push(bz2(tip,m,end,i/12));liana(X,pts,1);for(let j=1;j<4;j++)strk(X,[[tip[0]+j*10,tip[1]+j*2],[tip[0]+j*10+20,tip[1]+j*3]],[[3-j*.6,'rgba(185,207,90,'+(.6-j*.15)+')']])}
+  if(d>=0&&th.res==='ok'){shieldHit(X,d);impactV(X,foot,d,[VE[3],'#5f8a2a',BK[2]],63);if(d<.5){const q=ez(d/.5),tip=[lerp(foot[0],P0[0][0],q),lerp(foot[1],P0[0][1],q)],pts=[];for(let i=0;i<=12;i++)pts.push(bz2(tip,[lerp(tip[0],end[0],.5),Math.min(tip[1],end[1])-20*(1-q)],end,i/12));liana(X,pts,1)}}
+  if(d>=0&&th.res==='miss'&&d<1){impactV(X,foot,d,[VE[3],'#c33'],64);const pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([foot[0]-40+Math.cos(a)*26,foot[1]+18+Math.sin(a)*8])}liana(X,pts,1-clp((d-.6)/.4,0,1))}}
 function drawBram(th,t){const [x,y]=bramPos(th),A=th.ti,d=t-A,c=cfxOf(th.ser,'r1'),burn=c?t-c.t0:-1,al=fadeOf(th,t);
   if(al<=0)return;X.save();X.globalAlpha*=al;
   if(th.seed&&d<-.55){const gk=pg(t,th.t0,th.ti);X.fillStyle='rgba(185,207,90,'+(.6+.4*Math.sin(t*8))+')';X.beginPath();X.arc(x,y+6,5+gk*5,0,7);X.fill()}
@@ -168,12 +182,13 @@ function drawThreats(t,ov){
     if(k==='ecorce')drawEcorce(th,t,ov);
     else if(k==='thorn'||k==='rose'||k==='back')drawThorn(th,t);
     else if(k==='liane'||k==='lianeB')drawLiane(th,t,ov);
+    else if(k==='lianeR')drawLianeR(th,t);
     else if(k==='bram'||k==='brose')drawBram(th,t)}
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
   /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre */
-  /* le halo se referme sur le dôme quand le villageois entre à portée (DG.rel avant le contact) ; il reste allumé tant qu'on peut relâcher */
+  /* aide visuelle (LB.help, désactivée par défaut, comme au C1 et au C2) : le halo se referme sur le dôme quand le villageois entre à portée (fenêtre de parade DG.act avant le contact) ; il reste allumé tant qu'on peut relâcher */
   const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
-  if(nx){const A=nx.ti-D.rel;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
+  if(nx&&LB.help.on()){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin&&t-S.pressT<=P1.holdMin+P1.charge?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
   relFx(X,t,relT())}
 /* rose bloquée par erreur : elle explose sur la garde en gerbe de pétales (lisible : c'est elle qui renvoie l'épine) */
@@ -284,7 +299,7 @@ function heroPose(t){const p=S.pl;
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
-  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/P1.holdMin,0,1),full:t-S.pressT-P1.holdMin};   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
+  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/P1.holdMin,0,1),full:t-S.pressT-P1.holdMin<=P1.charge||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-P1.holdMin:-1};   /* charge active P1.charge s (sans limite pendant l'apprentissage) */   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}

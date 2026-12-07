@@ -14,8 +14,11 @@ Validé par Kevin : planche `/mnt/project-files/planches/c3-p1-sorts.html` (« P
 Valeurs : `SP.p1` (`04-tables.js`) : `pool`, `combo`, `rest`, `cortegeFrom`, `learn`, `groups`, `arrive`, `fx`, `intro`, `end`, `ko.end`.
 
 ## Retours Kevin (7 déc., 17 h 50)
-- **Charge et relâcher** : dès qu'on maintient, le dôme se charge (`P1.holdMin` = 0,25 s, plein = éclat d'ambre) ; charge et maintien sont un simple tenir ; on peut relâcher dès que le villageois est à portée, `DG.rel` avant le contact (F et N 2 s, D 1,5 s), sinon il passe le dôme et il est manqué ; dôme ambre qui bat une fois chargé, le halo se referme sur le dôme à ce moment-là et reste allumé. Repoussé, il se couche là où il était.
+- **Charge et relâcher** : dès qu'on maintient, le dôme se charge (`P1.holdMin` = 0,25 s, plein = éclat d'ambre) ; charge et maintien sont un simple tenir ; une fois chargée, la charge reste active `P1.charge` = 2 s (dôme ambre qui bat) ; il faut relâcher pendant ces 2 s au timing normal de parade (fenêtre `DG.act` avant le contact), sinon il passe le dôme et il est manqué, le halo se referme sur le dôme à ce moment-là et reste allumé. Repoussé, il se couche là où il était.
 - **Apprentissage** : le Promeneur n'avance que tant qu'on maintient chargé, s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ; aucun dégât tant qu'il n'est pas repoussé (pas de garde qui cède pendant l'apprentissage).
 - **Rose bloquée** : elle explose sur la garde au moment du blocage (éclair, anneaux, gerbe de pétales), puis l'épine de retour.
 - **Dégâts** : 1 PV par contre, parfait ou non, comme au C1 et au C2 (on verra plus tard pour l'activer).
+- **Aide visuelle** : halo du relâcher et cercle au sol du villageois seulement avec l'aide visuelle (LB.help), désactivée par défaut.
+- **Égaré caché** : il lève les bras pour saisir au moment du tap ; bloqué, choc sur la garde, étoile, il est rejeté et ses racines éclatent ; manqué, il saisit le Veilleur.
+- **Liane en piège** : bloquée, elle tombe au sol ; `P1.liane.pull` = 1,35 s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage (pas de retour si la première est manquée).
 - **Pause** : « Reprendre » répond (la carte et la pause sont montées avant leurs rappels).

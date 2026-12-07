@@ -10,7 +10,8 @@ for(const dk of list){
   await pg.clock.install({time:0});
   await pg.addInitScript(()=>{window.__lbTest={}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await pg.clock.runFor(800);
-  await pg.click('#menu [data-diff='+dk+']');await pg.clock.runFor(11000);   // cinématique d'entrée (obligatoire la première fois)
+  await pg.click('#menu [data-diff='+dk+']');await pg.clock.runFor(36000);   // intro du chapitre (33 s, 5 plans) puis cinématique d'entrée de P1 (obligatoires la première fois)
+  await pg.clock.runFor(11000);
   await pg.click('#go');await pg.clock.runFor(300);
   await pg.evaluate(()=>{const T=window.__lbTest.c3,W={easy:.67,normal:.33,hard:.2};let st='idle',since=0,last=null;
     window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;const act=W[S.dk];
