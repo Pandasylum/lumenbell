@@ -92,3 +92,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 7 déc. · C3 menu/intro/outro : 60-da-scenes.js (outils), 61-menu-scene.js (fond du menu), 66-cine.js (intro 5 plans, outro 6 plans). Légende chantée `song` dans 24-cine.js. `endSeen` provisoire (02-core.js). Sans son.
 - 7 déc. · C3 musique : 62-music.js (MUSIC3, comme 60-music.js du C2) ; sons dans chapters/ch3-hollow-roots/sounds/ ; P2 et P3 prêtes mais pas reliées (wantKey). Scripts tools/son-c3/.
 - C3 (7 déc.) : relié au hub ; unlocked()/READY dans 02-core.js ; tests/hub.js attend la tour III « play ».
+- C3 (7 déc.) : écarts au commun corrigés : offre d'aide à la 3e défaite en Facile, barre de récupération (aide), rng/mk/lp via LB.da. Gardés locaux : halo de relâcher (mécanique propre au C3), lueurs glow/gl (dégradé validé, différent de LB.da.glow), coque CSS (copie, décision antérieure), calque de décor animé à 24 i/s (LB.cacheLayer est pour du statique).

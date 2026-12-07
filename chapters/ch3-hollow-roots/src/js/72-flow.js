@@ -28,7 +28,9 @@ function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cle
 function introCard(){S.mode='card';showCard({eye:PH1.eye(),title:PH1.boss(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
 function die(){$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
-function deathCard(){showCard({eye:_('Defeat · Phase I','Défaite · Phase I'),title:PH1.boss(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu})}
+function deathCard(){const o={eye:_('Defeat · Phase I','Défaite · Phase I'),title:PH1.boss(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu};
+  if(LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à la 3e défaite en Facile, proposer l'aide visuelle */
+  showCard(o)}
 function clearedCard(){showCard({eye:_('Phase I cleared','Phase I terminée'),title:PH1.boss(),go:_('Menu','Menu'),onGo:showMenu})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh;S=fresh(S.dk);S.learnDone=keep;hideCard();hideMenu();hud();beginPlay()}
 function setPause(p){if(S.mode!=='play')return;S.paused=p;if(p){up();LB.pause.show()}else LB.pause.hide()}
