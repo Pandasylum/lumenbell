@@ -633,3 +633,5 @@
 - C3 P1 : la bande des égarés monte en puissance : 3 au début, +3 après la rage 1, +3 après la rage 2 (Facile/Normal : au dernier assaut) ; ils sont plus petits.
 - C3 P1 : les égarés lancent de vrais sorts (plaques d'écorce, épines et roses, liane-lasso, ronces), chacun bloqué par un contre d'ambre ; les rages se terminent en grand spectacle de lumière.
 - C3 P1 : on entre dans le bois, trois villageois approchent et se changent en égarés ; à la fin, le Veilleur lève un bouclier immense qui explose et couche toute la bande.
+- C3 : le menu s'ouvre sur la forêt, des ramures de cerf et des yeux dans la brume, le Veilleur au bord.
+- C3 : une intro de cinq plans (cortège de villageois, cloche muette, Sonneur qui chante) puis une fin en six plans qui s'achève sur « Frostbound ».

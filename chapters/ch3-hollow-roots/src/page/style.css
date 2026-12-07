@@ -57,6 +57,8 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .hint{margin:0;color:var(--muted);font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Home menu: the common menu (LB.menu, shared/js/28-ui.js); only the animations of this chapter's scene stay here */
+canvas.mscene{object-fit:cover;object-position:50% 100%}
+@media (max-aspect-ratio:1/1){canvas.mscene{object-position:20% 100%}}
 /* scène du menu (canvas 960 x 540) : cadrée comme celle du Chapitre I (bas centré, remplit l'écran) ; en portrait, décalée vers le Phare */
 .lb-rm .btn{transition:none}
 @media (max-width:560px){.card{padding:12px 14px;gap:8px}.ward{width:100%}.rtab{grid-template-columns:repeat(2,1fr)}}
