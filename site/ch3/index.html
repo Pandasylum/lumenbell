@@ -1559,15 +1559,16 @@ let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],arr:[-9
 let gt=0;
 const PULSE=.45;
 const DG={
-  easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6,rel:2},
-  normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6,rel:2},
-  hard:  {act:.20,win:.26, perfect:.048,floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6,rel:1.5}
+  easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6},
+  normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6},
+  hard:  {act:.20,win:.26, perfect:.048,floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6}
 };
 const SP={p1:{
   walk:3.6,                    
   gap:1.8,                     
   guard:{normal:1.4,hard:1.5}, 
   holdMin:.25,                 
+  charge:2,                    
   tell:.8,press:.2,            
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
@@ -1791,11 +1792,11 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
     else{th.res='ok';th.okT=gt}return}
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 function releaseEvent(d){const D=dgv();let best=null;
-  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.rel&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
+  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
   if(!best)return;
   if(best.learn){if(d>=P1.holdMin)okTh(best,true);return}   
+  if(d>P1.holdMin+P1.charge)return;   
   if(d>=P1.holdMin)okTh(best,Math.abs(gt-best.ti)<=D.perfect);
-  else if(gt<best.ti-D.act)return;   
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   
 function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,1);
@@ -1825,7 +1826,7 @@ function update(dt){
   if(S.mode==='ko'){if(gt-S.koT>P1.ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
-  if(S.held&&gt-S.pressT>dgv().hold&&!S.th.some(th=>!th.res&&(th.learn||th.g==='rel'&&gt>=th.ti-dgv().rel))){S.tired=true;S.held=false;$('ward').classList.remove('down')}   
+  if(S.held&&gt-S.pressT>Math.max(dgv().hold,P1.holdMin+P1.charge)&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;$('ward').classList.remove('down')}   
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   
@@ -2194,7 +2195,7 @@ function drawThreats(t,ov){
     else if(k==='bram'||k==='brose')drawBram(th,t)}
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
   const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
-  if(nx){const A=nx.ti-D.rel;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
+  if(nx){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin&&t-S.pressT<=P1.holdMin+P1.charge?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
   relFx(X,t,relT())}
 function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
@@ -2293,7 +2294,7 @@ function heroPose(t){const p=S.pl;
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
-  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/P1.holdMin,0,1),full:t-S.pressT-P1.holdMin};   
+  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/P1.holdMin,0,1),full:t-S.pressT-P1.holdMin<=P1.charge||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-P1.holdMin:-1};      
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}

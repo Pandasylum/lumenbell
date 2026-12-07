@@ -66,11 +66,11 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */
 function releaseEvent(d){const D=dgv();let best=null;
-  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.rel&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
+  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
   if(!best)return;
   if(best.learn){if(d>=P1.holdMin)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
+  if(d>P1.holdMin+P1.charge)return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
   if(d>=P1.holdMin)okTh(best,Math.abs(gt-best.ti)<=D.perfect);
-  else if(gt<best.ti-D.act)return;   /* un tap loin du villageois (le coup d'avant) ne le touche pas ; seul un tap à son contact le fait tomber mal */
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
 function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
@@ -103,7 +103,7 @@ function update(dt){
   if(S.mode==='ko'){if(gt-S.koT>P1.ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
-  if(S.held&&gt-S.pressT>dgv().hold&&!S.th.some(th=>!th.res&&(th.learn||th.g==='rel'&&gt>=th.ti-dgv().rel))){S.tired=true;S.held=false;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
+  if(S.held&&gt-S.pressT>Math.max(dgv().hold,P1.holdMin+P1.charge)&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   /* le Promeneur de l'apprentissage n'avance que tant qu'on maintient chargé, et attend devant le Veilleur */
