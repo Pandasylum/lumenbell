@@ -229,3 +229,5 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-07 : C3 lot 1 squelette moteur, non relié au hub (chapters/ch3-hollow-roots/NOTES.md).
 
 - 2026-12-07 : C3 direction artistique validée, planche docs/planches/c3-da.html (docs/decisions/2026-12-07-c3-da-validee.md).
+
+- 2026-12-07 : C3 planche P1 validée ; sorts suivants directement en jeu, sans planche (docs/decisions/2026-12-07-c3-p1-planche-validee.md).
