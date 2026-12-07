@@ -3,13 +3,20 @@ function applyLang(){
   document.documentElement.lang=LB.lang.cur;
   $('retryBtn').textContent=_('Retry','Réessayer');
   $('ward').textContent=_('Block','Bloquer');
-}
-const cvm=$('c');
-LB.quality.attach(cvm.getContext('2d'));
+  if(S.mode!=='menu')hud()}
+const cvm=$('c'),ctxMain=cvm.getContext('2d');
+LB.quality.attach(ctxMain);
 const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
 function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d))}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
+/* un seul bouton (Espace, ↑, W, Z, toucher l'arène ou le bouton) : LB.input, shared/js/28-ui.js ; P pause, R réessayer */
+LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey});
+window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});
+LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{S.mode='menu';lastCard=null;showMenu()}});
+$('pauseBtn').addEventListener('click',()=>{if(S.mode==='play')setPause(!S.paused)});
+$('retryBtn').addEventListener('click',retryKey);
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
 let lastT=performance.now();
 function loop(now){
@@ -17,9 +24,12 @@ function loop(now){
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   if(!$('menu').hidden)return;
   if(!S.paused)gt+=dt;
-  draw();
-}
-LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},onResume:hideMenu,onLang:applyLang});
+  if(!S.paused)update(dt);
+  drawScene(ctxMain,gt)}
+LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
+  onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
+/* crochet de test (tests/ch3-p1.js) : seulement si la page de test le pose avant le chargement */
+if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up};
 LB.menu.show(false);
 applyLang();LB.loop.add(loop);
 
