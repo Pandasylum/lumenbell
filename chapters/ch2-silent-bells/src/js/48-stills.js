@@ -11,7 +11,6 @@ function drawStill(id){
     ctx.save();ctx.translate(BELL_REST.x,BELL_REST.y);ctx.rotate(BELL_REST.r);pHead(.85,bellMarks());ctx.restore();
     const hx=BELL_REST.x-78;ell(hx,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(hx,GY,'idle',{},0)}}
 /* ---- phase II end: the hull collapsing, the opened deck, the moon ---- */
-/* debris of the hull falling around the King (planks of the deck and broken frames): x, start delay, size, spin, rest pose */
 /* the hole torn in the deck and the hull's side: the night sky, the moon, the reefs outside (k 0..1) */
 function hullHole(k){ctx.beginPath();ctx.moveTo(300,-2);const R=mulberry(29),n=9;for(let i=0;i<=n;i++){const x=lerp(300,W+2,i/n),y=k*(160+Math.sin(i*1.7)*40+R()*40);ctx.lineTo(x,y)}ctx.lineTo(W+2,-2);ctx.closePath()}
 function hullSky(k){ctx.save();hullHole(k);ctx.clip();

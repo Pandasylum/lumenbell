@@ -39,8 +39,6 @@ function seg(x0,y0,x1,y1,w){ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0
   ctx.strokeStyle='rgba(170,210,190,.22)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+nx*w*.28,y0+ny*w*.28);ctx.lineTo(x1+nx*w*.28,y1+ny*w*.28);ctx.stroke();
   ctx.strokeStyle='#0d1712';ctx.lineWidth=3;for(const t of[.3,.65]){const cx=x0+dx*t,cy=y0+dy*t;ctx.beginPath();ctx.moveTo(cx+nx*w*.6,cy+ny*w*.6);ctx.lineTo(cx-nx*w*.6,cy-ny*w*.6);ctx.stroke()}}
 function fist(x,y){ell(x,y,13,12,'#0a110d');ell(x,y,11,10,'#2f4a3e');ell(x-3,y-3,4,3,'rgba(170,210,190,.3)')}
-/* the Rust Elder's heart (lore: the Bottomless ate the Lumen of his lantern and wears its colour; the copy does not pulse):
-   fixed turquoise from the start of phase II to the end, shown through the bars of the cage and through the seams of the armour */
 /* ---------- the Rust Elder in phase II: the drawing of maquette A15 (docs/decisions/da/maquette-a15-ancien.html), piece by piece ----------
    Drawn on its own layers (the maquette's "calques": fixed rust strokes stamped over the pieces, a light rim on the two edges facing the lights),
    then blitted into the scene. Local frame: x = 0 at the body centre, y = 0 on the ground. A mechanism: it does not breathe.

@@ -327,13 +327,10 @@ function eclatee(c,pose,med,t,tent){const noms=LISTE.map(l=>l[0]);const derriere
   if(med.dessin)med.dessin();else if(med.a!==0)sansFond(c,med.x,med.y,med.r,t,med.a??1,med.o??1);
   devant.forEach(n=>{lien(n);une(n)});if(pose.tete&&pose.tete.z===-2)une('tete')}
 function chaineS(c,a,b,sag){const n=18;for(let i=0;i<=n;i++){const q=bez(a,[(a[0]+b[0])/2,(a[1]+b[1])/2+sag],b,i/n);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#120a0c',4.5);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#a8684a',2)}}
-function ancreS(c,x,y,a,s){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);ln(c,[[0,-56],[0,40]],'#120a0c',18);ln(c,[[0,-56],[0,40]],'#693a29',11);ring(c,0,-66,11,11,'#693a29',6);ln(c,[[-26,-34],[26,-34]],'#693a29',9);
-  c.beginPath();c.moveTo(-58,4);c.quadraticCurveTo(-46,58,0,60);c.quadraticCurveTo(46,58,58,4);c.lineTo(44,20);c.quadraticCurveTo(26,38,0,38);c.quadraticCurveTo(-26,38,-44,20);c.closePath();c.fillStyle='#52301f';c.fill();c.strokeStyle='rgba(255,196,146,.8)';c.lineWidth=1.6;c.stroke();c.restore()}
 function cloche(c,x,y,s,col,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);gl(c,0,6,26,col,.5);c.beginPath();c.moveTo(-17,14);c.bezierCurveTo(-11,6,-12,-16,0,-16);c.bezierCurveTo(12,-16,11,6,17,14);c.closePath();c.fillStyle='#38302c';c.fill();c.strokeStyle=`rgb(${col})`;c.lineWidth=1.8;c.stroke();dot(c,0,18,3.5,`rgb(${col})`);c.restore()}
 const gestes=(t,list,amp,a)=>list.reduce((v,h)=>{const g=geste(t,h,amp,a);return Math.abs(g)>Math.abs(v)?g:v},0);
 function ancreDos(c,q){mettreP(c,PCs.ancre,{x:q[0],y:q[1],r:q[2],sx:q[3],sy:q[3]})}
 const frappe=(tx,ty,r,s=.82)=>{const[dx,dy]=rot(r,0,150*s);return[tx-dx,ty-dy,r,s]};
-const anneauA=q=>{const[dx,dy]=rot(q[2],128*q[3],-195*q[3]);return[q[0]+dx,q[1]+dy]};
 const gripPt=q=>{const[dx,dy]=rot(q[2],80*q[3],-92*q[3]);return[q[0]+dx,q[1]+dy]};
 function grandeCloche(c,x,levre,s,al,r=0){c.save();c.globalAlpha=al;mettreP(c,PCs.tete,{x,y:levre-30*s,r,sx:s*1.05,sy:s});c.restore()}
 const POSTE=[[TX-188,G-292],[TX+190,G-292]];
