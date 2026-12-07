@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche DA C3 · Hollow Roots (le Bois-Sourd) · à valider</title>
+<style>
+:root{--bg:#0a0f0b;--card:#111a12;--line:#243526;--tx:#e4eddc;--mut:#93a88f;--acc:#b7d96a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:20px;max-width:1040px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:30px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+p{color:var(--mut);margin:6px 0;max-width:900px}p b{color:var(--tx)}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#050905;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row canvas{aspect-ratio:4/3}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pal span{padding:6px 10px;font-size:12px;border:1px solid var(--line);border-radius:4px}
+ul{color:var(--mut);margin:6px 0;padding-left:18px}li b{color:var(--tx)}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Chapitre III · Hollow Roots (le Bois-Sourd) · planche DA</h1>
+<p>Planche à valider <b>avant tout code</b>. Tout est animé et dessiné au code (aucune image), dans la charte A9/A10 : aplats mats, un liseré de lumière côté source, brume qui avale le lointain, une grande source derrière le boss, la lanterne seule lumière chaude. Titres et noms sont provisoires (Lore à valider).</p>
+<div class="pal" id="pal"></div>
+
+<h2>1 · Le décor en cinq plans (phase I, l'orée du Bois-Sourd)</h2>
+<p>Zone nouvelle : <b>la nef creuse</b>, une cathédrale de racines. <b>Grande source</b> : le cœur de l'arbre-boss, une fissure d'or-vert qui bat et jette des rayons sur toute la scène, le monstre à contre-jour avec un liseré de lumière. <b>Lointain</b> : trois lignes de forêt dans la brume et, tout au loin, les lanternes du village. <b>Structure</b> : racines-arches qui se balancent. <b>Sol</b> : mousse dont les veines pulsent <b>au pas de 0,45 s</b> (la berceuse) vers le Veilleur ; racines-tentacules qui rampent. <b>Air</b> : poussières de lumière, lucioles, brume qui dérive. Le côté du Veilleur reste plus sombre. <b>Lore</b> (note de Kevin du 7 déc., provisoire) : la <b>tour des Racines</b> au loin, sommet éteint ; le village continue de laisser des <b>gerbes</b> au pied de l'arbre-boss, avec des pétales et des bougies, un cortège de villageois en apporte ; le <b>Sonneur</b>, petite silhouette assise à droite, rien ne le désigne, chante (notes de lumière au pas de la berceuse) : présent aux trois phases, il ne se lève qu'à la fin de la P3. Égarés : <b>yeux vert fixe</b>, veines pâles.</p>
+<canvas id="c1" width="960" height="540"></canvas>
+
+<h2>2 · Lire le geste sans texte</h2>
+<p><b>Égaré</b> : peau d'écorce, lueur faible et pulsante comme le Colosse, <b>racines tendues</b> au dernier moment (tell) : on frappe. <b>Villageois</b> : lueur douce qui pulse, bougie, <b>aucune racine</b>, marche lente : on tient puis on relâche, un halo se referme sur le Veilleur à l'instant du relâcher. Ils ne se confondent jamais. Boucle animée de 4 s.</p>
+<div class="row"><canvas id="c2" width="640" height="480"></canvas><canvas id="c3" width="640" height="480"></canvas></div>
+
+<h2>3 · Un contre vivant qui joue avec le décor</h2>
+<p>Contre « <b>onde douce</b> » (villageois, jamais de dégât) : l'onde courbe les fougères et fait lever les spores. Contre « <b>rayon au sol</b> » : un sillon de lumière le long des racines, la mousse s'allume sur son passage. Les deux alternent en boucle.</p>
+<canvas id="c4" width="960" height="540"></canvas>
+
+<h2>4 · À valider</h2>
+<ul><li><b>Palette mousse</b> (ci-dessus) pour tout le chapitre ; couleur du chapitre #b9cf5a (yeux des égarés, tour, motifs), pétales #cfe0b0, lanterne du Veilleur seule lumière chaude.</li>
+<li><b>L'arbre-boss à cœur lumineux</b> comme repère de la phase I (il grandit et se fend à chaque phase) ; P2 (la Ramure) = même forêt vue sous la canopée, branches basses ; P3 = Bois-Sourd (souche géante) puis cerf de bois devant la trouée.</li>
+<li>Égaré / villageois : silhouettes et signal (racines vs bougie) comme montré.</li>
+<li>Prochaine planche après accord : P1 (sorts et contres), puis P2, P3a, P3b, chacune validée avant code.</li></ul>
+
+<script>
+const PAL={top:'#04101a',mid:'#0b3a3e',src:'#f0ffb0',mat:'#030a06',acc:'#b9cf5a',petal:'#cfe0b0',moss:'#3a7a3c',lant:'#ffe066',lant2:'#fffbe3'};
+document.getElementById('pal').innerHTML=Object.entries(PAL).map(([k,v])=>`<span style="background:${v};color:${['top','mat','mid'].includes(k)?'#e4eddc':'#10200f'}">${k} ${v}</span>`).join('');
+const R=(n=>()=>{n=(n*16807)%2147483647;return n/2147483647});
+function rng(s){let n=s;return()=>{n=(n*16807)%2147483647;return n/2147483647}}
+const Lm=(a,b,t)=>a+(b-a)*t;
+/* ---------- décor ---------- */
+function decor(x,W,H,t,o){o=o||{};const GY=H*.8,K=W/960,sx=W*.78,sy=H*.46,B=.5+.5*Math.sin(t*Math.PI*2/1.8);
+ /* ciel : nef de la forêt, vert-bleu profond */
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04101a');g.addColorStop(.45,'#0b3a3e');g.addColorStop(.8,'#1f6a4a');g.addColorStop(1,'#0a2216');x.fillStyle=g;x.fillRect(0,0,W,H);
+ /* grande source : le coeur creux de l'arbre-boss, lumière or-vert, côté monstre */
+ let rg=x.createRadialGradient(sx,sy,0,sx,sy,W*.75);rg.addColorStop(0,'rgba(255,245,170,'+(.85+.1*B)+')');rg.addColorStop(.1,'rgba(220,250,140,.55)');rg.addColorStop(.35,'rgba(120,210,120,.2)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ /* lointain : trois lignes de forêt dans la brume + lanternes du village */
+ for(let L=0;L<4;L++){const r=rng(40+L),base=GY-24+L*6-(3-L)*0,n=[16,13,10,8][L],col=['rgba(26,84,70,.85)','rgba(18,64,52,.92)','rgba(11,44,36,.97)','rgba(6,28,22,1)'][L],wd=[10,16,24,34][L];
+  x.fillStyle=col;for(let i=0;i<n;i++){const px=(i+r()*.7)/n*W*1.05-10,w=wd*(.7+r()*.7),sw=Math.sin(t*.35+i*1.9+L)*(1+L*.6),top=-20-r()*40;
+   x.beginPath();x.moveTo(px-w*.6,base+10);x.quadraticCurveTo(px-w*.35+sw*.4,base*.5,px-w*.3+sw,top);x.lineTo(px+w*.3+sw,top);x.quadraticCurveTo(px+w*.35+sw*.4,base*.5,px+w*.6,base+10);x.fill();
+   /* branches et feuillage sur le haut du tronc */
+   for(let k=0;k<4;k++){const by=base*(.08+k*.17)+r()*20,bl=w*(1.2+r()*2.4)*(k%2?-1:1);x.beginPath();x.moveTo(px,by+8);x.quadraticCurveTo(px+bl*.5+sw,by-6,px+bl+sw,by-2+Math.sin(t*.6+i+k)*2);x.lineTo(px+bl+sw,by+3);x.quadraticCurveTo(px+bl*.5,by+4,px,by+14);x.fill();
+    for(let q=0;q<3;q++){x.beginPath();x.ellipse(px+bl*(.6+q*.2)+sw,by-2+Math.sin(t*.8+i+q)*1.5,w*(.9+r()*.6),w*(.5+r()*.3),0,0,7);x.fill()}}
+   if(L<3){x.fillStyle='rgba(235,255,170,'+(Math.abs(px-sx)<W*.45?.1:.025)+')';x.fillRect(px+(px<sx?w*.3:-w*.3)+sw,0,2,base);x.fillStyle=col}}
+  if(L===1){let bq=x.createLinearGradient(0,GY*.5,0,GY);bq.addColorStop(0,'rgba(120,190,160,0)');bq.addColorStop(1,'rgba(120,190,160,.18)');x.fillStyle=bq;x.fillRect(0,GY*.5,W,GY*.5)}}
+ const rv=rng(8);for(let i=0;i<9;i++){const px=W*(.08+i*.045)+rv()*10,py=GY-92-rv()*40,f=.6+.4*Math.sin(t*2.1+i*1.7);x.fillStyle='rgba(255,214,110,'+(.55*f)+')';x.beginPath();x.arc(px,py,1.8*K+1,0,7);x.fill();let q=x.createRadialGradient(px,py,0,px,py,12);q.addColorStop(0,'rgba(255,214,110,'+(.25*f)+')');q.addColorStop(1,'rgba(255,214,110,0)');x.fillStyle=q;x.fillRect(px-12,py-12,24,24)}
+ /* la tour des Racines au loin : mousse, racines, sommet sans lumière ; seul le pied faiblit en vert */
+ if(!o.noBoss){const tx2=W*.47,tb=GY-4;x.save();x.translate(tx2,tb);x.scale(2.1,2.1);x.translate(-tx2,-tb);{let hg=x.createRadialGradient(tx2,tb-90,10,tx2,tb-90,150);hg.addColorStop(0,'rgba(190,225,170,.55)');hg.addColorStop(1,'rgba(190,225,170,0)');x.fillStyle=hg;x.fillRect(tx2-170,tb-250,340,260)}x.fillStyle='#020b09';x.beginPath();x.moveTo(tx2-40,tb);x.lineTo(tx2-27,tb-150);x.lineTo(tx2-31,tb-160);x.lineTo(tx2+31,tb-160);x.lineTo(tx2+27,tb-150);x.lineTo(tx2+40,tb);x.fill();x.fillStyle='rgba(185,207,90,'+(.07+.04*Math.sin(t*1.1))+')';x.fillRect(tx2-9,tb-70,18,70);x.strokeStyle='rgba(185,207,90,.2)';x.lineWidth=1;for(let i=1;i<9;i++){x.beginPath();x.moveTo(tx2-38+i*1.4,tb-i*17);x.lineTo(tx2+38-i*1.4,tb-i*17);x.stroke()}x.fillStyle='#04120e';x.beginPath();x.moveTo(tx2-11,tb-128);x.lineTo(tx2-11,tb-150);x.quadraticCurveTo(tx2,tb-166,tx2+11,tb-150);x.lineTo(tx2+11,tb-128);x.fill();x.fillStyle='#8a7a3a';x.beginPath();x.moveTo(tx2-7,tb-130);x.quadraticCurveTo(tx2-7,tb-150,tx2,tb-152);x.quadraticCurveTo(tx2+7,tb-150,tx2+7,tb-130);x.lineTo(tx2+9,tb-127);x.lineTo(tx2-9,tb-127);x.closePath();x.fill();x.fillStyle='rgba(235,255,170,.35)';x.fillRect(tx2-7,tb-146,1.6,14);x.fillStyle='#04120e';x.fillRect(tx2-1,tb-127,2,4);x.strokeStyle='rgba(90,140,60,.35)';x.lineWidth=2;for(let i=0;i<4;i++){x.beginPath();x.moveTo(tx2-20+i*13,tb);x.quadraticCurveTo(tx2-18+i*12,tb-60,tx2-14+i*10,tb-100);x.stroke()}x.restore()}
+ /* rayons divins depuis le coeur de l'arbre */
+ x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const a=Math.PI*(.72+i*.045)+Math.sin(t*.35+i*1.3)*.012;x.fillStyle='rgba(225,250,150,'+(.05+.035*Math.sin(t*.7+i))+')';const L=W*1.3,w=18+i*7;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a)*L-w,sy+Math.sin(a)*L);x.lineTo(sx+Math.cos(a)*L+w,sy+Math.sin(a)*L);x.closePath();x.fill()}x.restore();
+ /* brume lointaine animée */
+ for(let i=0;i<3;i++){const my=GY-30-i*26,mx=((t*(7+i*3)+i*300)%(W+400))-200;let q=x.createRadialGradient(mx,my,0,mx,my,230);q.addColorStop(0,'rgba(140,200,170,.16)');q.addColorStop(1,'rgba(140,200,170,0)');x.fillStyle=q;x.fillRect(mx-230,my-110,460,220)}
+ /* structure : nef de racines-arches qui plongent du plafond, balancées */
+ x.fillStyle='#050e0a';const r2=rng(21);for(let i=0;i<8;i++){const px=(i/7.4)*W+r2()*30-20,len=H*(.22+r2()*.32),sw=Math.sin(t*.55+i*1.4)*5;x.beginPath();x.moveTo(px-26,-4);x.bezierCurveTo(px-14+sw*.3,len*.4,px+sw-10,len*.8,px+sw+r2()*14-7,len);x.bezierCurveTo(px+sw+12,len*.8,px+16+sw*.3,len*.4,px+26,-4);x.fill();
+  x.fillStyle='rgba(225,250,150,'+(Math.abs(px-sx)<W*.3?.18:.05)+')';x.fillRect(px+(px<sx?18:-20),0,2,len*.7);x.fillStyle='#050e0a'}
+ /* l'arbre-boss : tronc géant creux, éclairé de l'intérieur */
+ if(!o.noBoss){const tx=sx,tw=W*.2;x.fillStyle='#030a06';x.beginPath();x.moveTo(tx-tw*.95,GY+10);x.bezierCurveTo(tx-tw*.55,GY-120,tx-tw*.7,GY-300,tx-tw*.45,-10);x.lineTo(tx+tw*.5,-10);x.bezierCurveTo(tx+tw*.7,GY-300,tx+tw*.6,GY-120,tx+tw,GY+10);x.fill();
+  /* fissure-coeur lumineuse */
+  const cw=tw*.34*(1+.06*B);let cg=x.createLinearGradient(0,sy-170,0,sy+190);cg.addColorStop(0,'rgba(255,250,200,0)');cg.addColorStop(.3,'rgba(255,248,180,.95)');cg.addColorStop(.6,'rgba(220,255,150,1)');cg.addColorStop(1,'rgba(255,220,120,0)');x.fillStyle=cg;x.beginPath();x.moveTo(tx-cw*.2,sy-170);x.quadraticCurveTo(tx-cw,sy,tx-cw*.35,sy+190);x.quadraticCurveTo(tx+cw*.1,sy+10,tx+cw*.2,sy-170);x.quadraticCurveTo(tx+cw*.9,sy,tx+cw*.3,sy+190);x.quadraticCurveTo(tx-cw*.2,sy+30,tx-cw*.2,sy-170);x.fill();
+  /* fissures secondaires qui battent au pas de 0,45 s */
+  const bt=Math.pow(.5+.5*Math.sin(t*Math.PI*2/.45),3);x.strokeStyle='rgba(235,255,170,'+(.25+.45*bt)+')';x.lineWidth=2;const r6=rng(5);for(let i=0;i<7;i++){let cx=tx+(r6()-.5)*tw*1.1,cy=sy-190+r6()*320;x.beginPath();x.moveTo(cx,cy);for(let k=0;k<4;k++){cx+=(r6()-.5)*26;cy+=22+r6()*20;x.lineTo(cx,cy)}x.stroke()}
+  /* liseré de lumière sur le bord tourné vers le joueur : le monstre est contre-jour */
+  x.fillStyle='rgba(235,255,170,.22)';x.beginPath();x.moveTo(tx-tw*.95,GY+10);x.bezierCurveTo(tx-tw*.55,GY-120,tx-tw*.7,GY-300,tx-tw*.45,-10);x.lineTo(tx-tw*.45+5,-10);x.bezierCurveTo(tx-tw*.7+6,GY-300,tx-tw*.55+6,GY-120,tx-tw*.95+8,GY+10);x.fill();
+  /* racines-tentacules qui rampent vers le Veilleur */
+  for(let i=0;i<6;i++){const ph=t*1.1+i*1.2,len=tw*(1.1+i*.16);x.strokeStyle='#030a06';x.lineWidth=16-i*1.8;x.lineCap='round';x.beginPath();x.moveTo(tx-tw*.6,GY+4);for(let k=1;k<=12;k++){const u=k/12;x.lineTo(tx-tw*.6-len*u,GY+4+Math.sin(ph*.5+u*3)*(2+u*3))}x.stroke();
+   x.strokeStyle='rgba(220,255,150,'+(.2+.15*Math.sin(ph))+')';x.lineWidth=2;x.beginPath();x.moveTo(tx-tw*.6,GY+1);for(let k=1;k<=12;k++){const u=k/12;x.lineTo(tx-tw*.6-len*u,GY+1+Math.sin(ph*.5+u*3)*(2+u*3)-3)}x.stroke()}}
+
+ /* avant-plan : troncs sombres côté Veilleur */
+ x.fillStyle='#02070a';x.beginPath();x.moveTo(-10,0);x.lineTo(W*.07,0);x.quadraticCurveTo(W*.04,H*.5,W*.075,H);x.lineTo(-10,H);x.fill();
+ /* sol : mousse, bord éclairé, veines qui pulsent au pas de la berceuse */
+ g=x.createLinearGradient(0,GY,0,H);g.addColorStop(0,'#3a7a3c');g.addColorStop(.08,'#1a4426');g.addColorStop(1,'#050f08');x.fillStyle=g;x.fillRect(0,GY,W,H-GY);
+ let gp=x.createRadialGradient(sx-W*.1,GY+8,0,sx-W*.1,GY+8,W*.6);gp.addColorStop(0,'rgba(235,255,160,.5)');gp.addColorStop(1,'rgba(235,255,160,0)');x.fillStyle=gp;x.fillRect(0,GY,W,H-GY);
+ x.fillStyle='rgba(235,255,170,.55)';x.fillRect(0,GY,W,2);
+ const r3=rng(5);for(let i=0;i<30;i++){const px=r3()*W,py=GY+6+r3()*(H-GY-10);x.fillStyle='rgba(120,190,80,'+(.1+r3()*.14)+')';x.beginPath();x.ellipse(px,py,14+r3()*22,3,0,0,7);x.fill()}
+ {const rv2=rng(77);for(let i=0;i<9;i++){const pts=[];let px=rv2()*W,py=GY+10+rv2()*(H-GY-16);for(let k=0;k<6;k++){pts.push([px,py]);px+=(rv2()-.5)*110;py+=(rv2()-.35)*14;py=Math.min(H-4,Math.max(GY+6,py))}
+  x.strokeStyle='rgba(8,24,12,.55)';x.lineWidth=5;x.lineJoin='round';x.beginPath();pts.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+  const pu=Math.pow(.5+.5*Math.sin(t*Math.PI*2/.45-Math.abs(pts[0][0]-sx)/90),3);x.strokeStyle='rgba(200,235,120,'+(.12+.4*pu*Math.max(0,1-Math.abs(pts[0][0]-sx)/W))+')';x.lineWidth=1.6;x.beginPath();pts.forEach((q,k)=>k?x.lineTo(q[0],q[1]-1):x.moveTo(q[0],q[1]-1));x.stroke()}}
+ /* lore : le village honore la tour sans savoir pourquoi. Offrandes de fleurs et de bougies au pied de l'arbre-boss */
+ if(!o.noBoss){const ro=rng(31);for(let i=0;i<26;i++){const fx=sx-W*.2+ro()*W*.3,fy=GY+6+ro()*(H-GY)*.32,hue=['#cfe0b0','#cfe0b0','#e6efc9','#b9cf5a'][i%4];x.fillStyle=hue;for(let k=0;k<5;k++){const a=k*Math.PI*2/5;x.beginPath();x.ellipse(fx+Math.cos(a)*4.4,fy+Math.sin(a)*2.6,3.6,2.1,a,0,7);x.fill()}x.fillStyle='#d9a441';x.fillRect(fx-1.4,fy-1.4,2.8,2.8)}
+  for(let i=0;i<7;i++){const cx=sx-W*.19+i*W*.048+ro()*8,cy=GY+16+ro()*20,f=.7+.3*Math.sin(t*9+i*2);x.save();x.translate(cx,cy);x.scale(1.9,1.9);x.fillStyle='#e8dcb8';x.fillRect(-1.5,-8,3,8);let q=x.createRadialGradient(0,-10,0,0,-10,22);q.addColorStop(0,'rgba(255,214,110,'+.55*f+')');q.addColorStop(1,'rgba(255,214,110,0)');x.fillStyle=q;x.fillRect(-22,-32,44,44);x.fillStyle='#fffbe3';x.beginPath();x.ellipse(0,-10,1.6,3.2*f,0,0,7);x.fill();x.restore()}
+  /* cortège lointain : quelques villageois (même dessin que le jeu, à l'échelle du lointain), bougie à la main, qui viennent déposer des gerbes */
+  for(let i=0;i<3;i++){const u=((t*.012+i*.31)%1),vx=Lm(W*.3,sx-W*.2,u);villageois(x,vx,GY+3,.42+i*.03,t+i*2)}
+  /* gerbes de blé liées au pied de l'arbre-boss (les villages continuent d'en laisser) */
+  for(let i=0;i<5;i++){const gx=sx-W*.2+i*W*.062,gy=GY+30+(i%2)*14;x.save();x.translate(gx,gy);x.scale(1.7,1.7);x.strokeStyle='#cdb877';x.lineWidth=1.6;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(k*1.2,0);x.lineTo(k*3.2,-22);x.stroke();x.fillStyle='#e6d596';x.beginPath();x.ellipse(k*3.2,-24,1.4,3,k*.15,0,7);x.fill()}x.strokeStyle='#8a6a3a';x.lineWidth=2;x.beginPath();x.moveTo(-5,-9);x.lineTo(5,-9);x.stroke();x.restore()}
+  /* le Sonneur : petite silhouette assise à droite de la tour, rien ne le désigne ; il chante, des notes de lumière montent au pas de la berceuse. Il ne se lève qu'à la fin de la P3. */
+  {const kx=sx+W*.17,ky=GY+52;x.save();x.translate(kx,ky);x.scale(1.9,1.9);x.fillStyle='#02080a';x.beginPath();x.moveTo(-13,0);x.quadraticCurveTo(-14,-14,-6,-20);x.lineTo(6,-20);x.quadraticCurveTo(14,-14,13,0);x.fill();x.beginPath();x.arc(0,-25,5,0,7);x.fill();
+   x.fillStyle='rgba(235,255,170,.55)';x.beginPath();x.arc(-11,-4,1.5,0,7);x.fill();
+   for(let n=0;n<5;n++){const u=((t/1.8)+n*.2)%1,nx=Math.sin(u*6+n)*10,ny=-32-u*50;x.fillStyle='rgba(240,255,190,'+(.8*(1-u))+')';x.beginPath();x.ellipse(nx,ny,2.4,1.7,-.5,0,7);x.fill();x.fillRect(nx+1.8,ny-8,1,8)}x.restore()}}
+ /* air : poussières de lumière dans les rayons, lucioles, feuilles */
+ const r4=rng(99);for(let i=0;i<70;i++){const px=(r4()*W+t*(5+r4()*10))%W,py=(r4()*GY+Math.sin(t*.7+i)*16+H)%GY,near=Math.max(0,1-Math.abs(px-sx)/(W*.6));const fl=i%6===0;x.fillStyle=fl?'rgba(255,224,102,'+(.4+.45*Math.sin(t*2+i))+')':'rgba(235,255,170,'+(.15+.45*near)+')';x.beginPath();x.arc(px,py,fl?2.4:1.4,0,7);x.fill()}
+ /* ombre et vignette : le côté du Veilleur reste plus sombre */
+ let vg=x.createLinearGradient(0,0,W*.6,0);vg.addColorStop(0,'rgba(0,6,4,.55)');vg.addColorStop(1,'rgba(0,6,4,0)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+ vg=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.0);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+ return GY}
+/* ---------- personnages ---------- */
+function veilleur(x,px,py,s,t,o){o=o||{};x.save();x.translate(px,py);x.scale(s,s);
+ x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,0,30,6,0,0,7);x.fill();
+ x.fillStyle='#16203a';x.beginPath();x.moveTo(-20,-90);x.lineTo(24,-86);x.lineTo(34,0);x.lineTo(-30,0);x.closePath();x.fill();
+ x.fillStyle='#e8dcb8';x.beginPath();x.moveTo(-6,-78);x.lineTo(14,-76);x.lineTo(18,-20);x.lineTo(-8,-20);x.fill();
+ x.fillStyle='#16203a';x.beginPath();x.arc(2,-98,14,0,7);x.fill();x.fillStyle='rgba(255,224,102,.9)';x.fillRect(4,-100,9,3);
+ x.strokeStyle='#5a4a30';x.lineWidth=3;x.beginPath();x.moveTo(40,-66);x.lineTo(34,0);x.stroke();
+ const f=.8+.2*Math.sin(t*9);let lg=x.createRadialGradient(44,-110,0,44,-110,60);lg.addColorStop(0,'rgba(255,224,102,'+.6*f+')');lg.addColorStop(1,'rgba(255,224,102,0)');x.fillStyle=lg;x.fillRect(-30,-180,150,150);
+ x.fillStyle=PAL.lant2;x.beginPath();x.ellipse(44,-110,6,10*f,0,0,7);x.fill();
+ if(o.halo!=null){x.strokeStyle='rgba(255,224,102,'+(.9*o.halo)+')';x.lineWidth=4;x.beginPath();x.arc(10,-50,Lm(130,38,1-o.halo*0+0)*(1-(1-o.halo)*.0),0,7);x.stroke()}
+ x.restore()}
+function egare(x,px,py,s,t,roots){x.save();x.translate(px,py);x.scale(s,s);
+ const p=.5+.5*Math.sin(t*3);x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,0,34,6,0,0,7);x.fill();
+ let g=x.createRadialGradient(0,-70,0,0,-70,90);g.addColorStop(0,'rgba(185,207,90,'+(.18+.14*p)+')');g.addColorStop(1,'rgba(185,207,90,0)');x.fillStyle=g;x.fillRect(-100,-170,200,200);
+ x.fillStyle='#2a1d12';x.beginPath();x.moveTo(-22,0);x.lineTo(-30,-70);x.lineTo(-14,-112);x.lineTo(12,-114);x.lineTo(26,-70);x.lineTo(30,0);x.closePath();x.fill();
+ x.strokeStyle='#4a3320';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(-20+i*10,-100+i*4);x.lineTo(-22+i*11,-6);x.stroke()}
+ x.fillStyle='#b9cf5a';x.fillRect(-9,-96,6,4);x.fillRect(3,-96,6,4);x.strokeStyle='rgba(207,224,176,.55)';x.lineWidth=1.2;for(let i=0;i<3;i++){x.beginPath();x.moveTo(-14+i*14,-92);x.lineTo(-12+i*14,-70-i*4);x.stroke()}
+ if(roots>0){x.strokeStyle='rgba(111,174,74,'+Math.min(1,roots)+')';x.lineWidth=3;for(let i=0;i<4;i++){const a=-.4+i*.35,L=60*roots;x.beginPath();x.moveTo(-26,-30);x.quadraticCurveTo(-26-L*.5,-30+Math.sin(a*3)*20,-26-L,-30+a*50);x.stroke()}}
+ x.restore()}
+function villageois(x,px,py,s,t){x.save();x.translate(px,py+Math.sin(t*4)*1.5);x.scale(s,s);
+ const p=.5+.5*Math.sin(t*2.2);x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(0,0,28,5,0,0,7);x.fill();
+ let g=x.createRadialGradient(0,-70,0,0,-70,100);g.addColorStop(0,'rgba(190,235,170,'+(.3+.15*p)+')');g.addColorStop(1,'rgba(190,235,170,0)');x.fillStyle=g;x.fillRect(-110,-180,220,220);
+ x.fillStyle='#3a4a3a';x.beginPath();x.moveTo(-18,0);x.lineTo(-22,-70);x.lineTo(-10,-100);x.lineTo(10,-100);x.lineTo(22,-70);x.lineTo(18,0);x.closePath();x.fill();
+ x.fillStyle='#8aa088';x.beginPath();x.arc(0,-108,11,0,7);x.fill();
+ const f=.8+.2*Math.sin(t*10);x.fillStyle='#e8dcb8';x.fillRect(22,-64,5,18);let cg=x.createRadialGradient(24,-72,0,24,-72,34);cg.addColorStop(0,'rgba(255,224,102,'+.7*f+')');cg.addColorStop(1,'rgba(255,224,102,0)');x.fillStyle=cg;x.fillRect(-10,-110,70,70);
+ x.fillStyle=PAL.lant2;x.beginPath();x.ellipse(24,-72,3,6*f,0,0,7);x.fill();
+ x.restore()}
+/* ---------- scènes ---------- */
+const c1=document.getElementById('c1').getContext('2d'),c2=document.getElementById('c2').getContext('2d'),c3=document.getElementById('c3').getContext('2d'),c4=document.getElementById('c4').getContext('2d');
+function scene1(t){const GY=decor(c1,960,540,t);veilleur(c1,170,GY+40,1.35,t)}
+function scene2(t){const T=t%4,k=Math.min(1,Math.max(0,(T-1.2)/.8)),pr=T<3.2?1:0;
+ decor(c2,640,480,t,{noBoss:1});veilleur(c2,120,380,1.2,t);egare(c2,430,380,1.35,t,k);
+ c2.fillStyle='#e4eddc';c2.font='15px sans-serif';c2.fillText(T<1.2?'marche':(T<2?'tell : racines tendues':'racines tendues = frapper (tap)'),20,30);
+ if(T>=2.0&&T<2.35){c2.fillStyle='rgba(255,224,102,.35)';c2.fillRect(0,0,640,480)}}
+function scene3(t){const T=t%4,ap=Math.min(1,T/2.4);const vx=Lm(560,230,ap);
+ decor(c3,640,480,t+3,{noBoss:1});veilleur(c3,110,380,1.2,t);villageois(c3,vx,380,1.35,t);
+ const near=T>=2.4&&T<3.2;
+ if(T<2.4){c3.strokeStyle='rgba(255,224,102,.6)';c3.lineWidth=3;c3.beginPath();c3.arc(120,330,Lm(150,52,ap),0,7);c3.stroke()}
+ if(T>=2.4&&T<3.4){const q=(T-2.4);c3.fillStyle='rgba(212,240,164,'+(.35*(1-q))+')';c3.beginPath();c3.arc(120,330,40+q*220,0,7);c3.fill();villageois(c3,vx+q*70,380+q*10,1.35-q*.1,t)}
+ c3.fillStyle='#e4eddc';c3.font='15px sans-serif';c3.fillText(T<2.4?'bougie, sans racines : tenir, puis relâcher au halo':'repoussé, couché, 0 dégât',20,30)}
+function scene4(t){const T=t%8,GY=decor(c4,960,540,t);veilleur(c4,170,GY+40,1.35,t);
+ c4.fillStyle='#e4eddc';c4.font='15px sans-serif';
+ if(T<4){const q=T/4;c4.fillText('onde douce : les fougères plient, les spores s\'élèvent',20,30);
+  for(let k=0;k<3;k++){const r=(q*500+k*60)%500;c4.strokeStyle='rgba(212,240,164,'+(.4*(1-r/500))+')';c4.lineWidth=3;c4.beginPath();c4.ellipse(250+r,GY+10,r*.6+10,26+r*.1,0,0,7);c4.stroke()}
+  const r4=rng(3);for(let i=0;i<14;i++){const fx=300+r4()*600,d=fx-(250+q*500),bend=Math.abs(d)<90?Math.sign(d)*(-1)*(90-Math.abs(d))*.35:0;c4.strokeStyle='#4f8a3a';c4.lineWidth=3;c4.beginPath();c4.moveTo(fx,GY+16);c4.quadraticCurveTo(fx+bend*.5,GY-12,fx+bend+8,GY-30);c4.stroke()}}
+ else{const q=(T-4)/4;c4.fillText('rayon au sol : la mousse s\'allume le long du sillon',20,30);
+  const e=q*760;const gr=c4.createLinearGradient(190,0,190+e,0);gr.addColorStop(0,'rgba(212,240,164,.0)');gr.addColorStop(.8,'rgba(212,240,164,.7)');gr.addColorStop(1,'rgba(255,255,230,.95)');c4.fillStyle=gr;c4.fillRect(190,GY+8,e,6);
+  const r5=rng(11);for(let i=0;i<26;i++){const mx=200+r5()*740;if(mx<190+e){c4.fillStyle='rgba(212,240,164,'+Math.max(0,.6-(190+e-mx)/500)+')';c4.beginPath();c4.arc(mx,GY+8-Math.abs(Math.sin(t*3+i))*10,2.4,0,7);c4.fill()}}}}
+let t0=performance.now();function tick(n){const t=(n-t0)/1000;scene1(t);scene2(t);scene3(t);scene4(t);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></body></html>

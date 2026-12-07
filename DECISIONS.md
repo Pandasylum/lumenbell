@@ -223,3 +223,11 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-06 · C2 phases I et II : sorts, contres et parade avec réactions de l'eau, garde partagée WX.garde pour les trois phases (docs/decisions/2026-12-06-c2-p1-p2-sorts-contres-eau.md).
 
 - 2026-12-06 : cinématiques, horloge réelle + canvas à 1 pixel sur tactile (docs/decisions/2026-12-06-cine-horloge-reelle.md)
+
+- 2026-11-25 : C3 Hollow Roots, sorts, rages et systèmes de Difficile v2 finale, documentation seule (docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md).
+
+- 2026-12-07 : C3 lot 1 squelette moteur, non relié au hub (chapters/ch3-hollow-roots/NOTES.md).
+
+- 2026-12-07 : C3 direction artistique validée, planche docs/planches/c3-da.html (docs/decisions/2026-12-07-c3-da-validee.md).
+
+- 2026-12-07 : C3 planche P1 validée ; sorts suivants directement en jeu, sans planche (docs/decisions/2026-12-07-c3-p1-planche-validee.md).

@@ -1,0 +1,40 @@
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="hdEye"></p>
+      <h1>Hollow Roots</h1>
+    </div>
+    <div class="hright">
+      <ol class="phases" id="phases" aria-label="Phases">
+        <li class="on"><button type="button" data-ph="1" aria-label="Phase I">I</button></li><li><button type="button" data-ph="2" aria-label="Phase II">II</button></li><li><button type="button" data-ph="3" aria-label="Phase III">III</button></li>
+      </ol>
+      <button type="button" class="mbtn" id="menuBtn">Menu</button>
+    </div>
+  </header>
+
+  <section class="bars" aria-label="Points de vie">
+    <div class="bar"><span><i id="nmP">Le Veilleur</i> <b id="hpPn"></b></span><div class="pips" id="hpP"></div></div>
+    <div class="bar boss"><span><i id="nmB"></i> <b id="hpBn"></b></span><div class="pips" id="hpB"></div></div>
+  </section>
+
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Arène du combat"></canvas>
+    <button type="button" class="skip" id="skip" hidden>Passer ›</button>
+
+    <div class="ov menu" id="menu" hidden>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ward" id="ward" type="button">Bloquer</button>
+    <div class="mrow"><button class="mbtn" id="pauseBtn" type="button">Pause</button><button class="mbtn" id="retryBtn" type="button">Réessayer</button></div>
+    <p class="hint" id="hint">Espace, flèche haut ou toucher l'écran · P pause · R réessayer · Entrée pour passer</p>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+
+<script>
