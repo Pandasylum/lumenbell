@@ -641,3 +641,4 @@
 - C3 : les cartes de la phase I racontent : gerbes au pied de l'arbre, un bruit au loin à la fin, la forêt qui étouffe le Veilleur à la défaite.
 Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'aux chapitres I et II.
 - Son : les musiques des Chapitres II et III s'entendent au même volume que celles du Chapitre I (elles étaient environ 13 dB plus basses).
+- C3 : la musique de la phase 1 démarre dès l'entrée du boss, pendant la cinématique d'entrée.
