@@ -217,3 +217,9 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-06 : ombre du Sans-nom implémentée (c2/intro-ombre) ; corrigé : « dernier tiers de l'intro du C2 (33 s) », soit 22 s → 33 s (plans 4 et 5), ombre retirée du plan 2. Forme : la silhouette de la Sans-Fond (méduse), d'une seule encre, derrière le phare, comme l'ombre du Colosse en intro C1 ; sans lueur ni yeux. Fixe à 35 % dès le début du plan en mouvement réduit.
 - 2026-12-06 · Contres et décor C2 phase III : planche à valider, pas de code (docs/decisions/2026-12-06-contres-decor-c2-p3.md).
 - 2026-12-06 · Nettoyage C2 (17 éléments morts) et préparation C3 : checklist d'ajout de chapitre et modèle de fiche vide (docs/decisions/2026-12-06-nettoyage-prep-c3.md).
+- 2026-12-06 · Onde sonore C2 forme II = Tempête de cloches : 4 anneaux en Normal, 0,5 s entre deux tirs, sans pointillés (docs/decisions/2026-12-06-c2-onde-sonore.md).
+- [2026-12-06 · Son du Chapitre II : bruitages et musiques Earshot (thème « Les cloches noyées », paliers P3 124/142/150/160)](docs/decisions/2026-12-06-son-c2-earshot.md)
+- 2026-12-06 · C2 phase III : sorts, contres et réactions de l'eau de la planche appliqués, contres du Gouffre et de la roue en or (docs/decisions/2026-12-06-c2-p3-sorts-contres-eau.md).
+- 2026-12-06 · C2 phases I et II : sorts, contres et parade avec réactions de l'eau, garde partagée WX.garde pour les trois phases (docs/decisions/2026-12-06-c2-p1-p2-sorts-contres-eau.md).
+
+- 2026-12-06 : cinématiques, horloge réelle + canvas à 1 pixel sur tactile (docs/decisions/2026-12-06-cine-horloge-reelle.md)

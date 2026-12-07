@@ -209,7 +209,7 @@ LB.audio=(()=>{
   const nbs=new Map(); 
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
-  const grp=new Map();let com=[],cur=[],ahead=[];
+  const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
   const COMMON='commun',PACK_DIR='sounds/',PK=new Map(),pcom=new Set();
   const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
   const hit=(pats,n)=>pats.some(p=>p.slice(-1)==='*'?n.startsWith(p.slice(0,-1)):p===n);
@@ -342,6 +342,12 @@ LB.audio=(()=>{
     ungroup(){grp.clear();com=[];pcom.clear();cur=[];ahead=[];sync()},
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
+    limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+    tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
+      while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
+      return ok||tr.t>=now+ahead},
+    sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){Object.assign(lv,o||{});apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
@@ -906,7 +912,7 @@ const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
 return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
 })();
-LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:.1,keys:['Escape','Enter',' ']};
+LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' ']};
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
  '.cbox{width:min(100%,calc((100dvh - 120px)*16/9));aspect-ratio:16/9}\n'+
@@ -923,7 +929,7 @@ LB.cine=(()=>{
     box.innerHTML='<div class="cbox"><canvas id="cineC" aria-hidden="true"></canvas></div><p class="ccap" id="cineCap" aria-live="polite"></p><button type="button" class="btn ghost" id="cineSkip">Skip ›</button>';
     document.body.appendChild(box);if(LB.hdr)LB.hdr.watch(box);
     cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');if(LB.quality)LB.quality.attach(cx);   
-    K=LB.dpr;cvs.width=960*K;cvs.height=540*K;
+    K=LB.coarse?Math.min(LB.dpr,T.kCoarse):LB.dpr;cvs.width=960*K;cvs.height=540*K;
     sk.addEventListener('click',()=>{if(cur)cur.skip()});
     window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
     return{cx,K};

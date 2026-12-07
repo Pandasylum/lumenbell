@@ -269,13 +269,15 @@ function drawBoss2(){
   criBack();
   const A=voiceAnim();
   let ko=S.mode==='ko'&&S.phase===2?clamp((gt-S.koT)/2,0,1):0;
-  if(A.echo){if(!(S.echoA>0))MUSIC.fx('echoArrive');S.echoA=Math.min(1,(S.echoA||0)+.06)}else S.echoA=Math.max(0,(S.echoA||0)-.05);
+  if(A.echo){if(!(S.echoA>0)){MUSIC.fx('echoArrive');S.echoT=gt}S.echoA=Math.min(1,(S.echoA||0)+.06)}else{S.echoA=Math.max(0,(S.echoA||0)-.05);if(!(S.echoA>0))S.echoT=null}   // S.echoT : début de l'apparition des reflets (ils se lèvent de l'eau, WX.V.echo)
   if(S.echoA>0){for(const i of[1,2]){
     // rage: a reflection shatters, sending a shard at the Watcher
     const br=S.threats.find(t=>t.k==='shard'&&t.from===i&&gt>=t.t0);
     if(br){if(!br.bk){br.bk=1;(S.trace||(S.trace={}))[i]=gt;const p=voicePos(i);burst(p.x,p.y-80,26,'#ece4ff',6,.9,.2);burst(p.x,p.y-20,16,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass')}
       drawTrace(i);continue}
-    const has=S.threats.some(t=>t.k==='orb'&&t.src===i&&gt>=t.t0&&gt<=t.tl+.15);drawVoice(i,Math.max(S.echoA*.5,traceA(i)),has?1:0,0)}}
+    const has=S.threats.some(t=>t.k==='orb'&&t.src===i&&gt>=t.t0&&gt<=t.tl+.15),rs=S.echoT!=null?1-eio(clamp((gt-S.echoT)/WX.V.echo.rise,0,1)):0;   // planche C2 P1 : le reflet se lève de la surface de l'eau au lieu d'apparaître d'un coup
+      if(rs>0){ctx.save();ctx.beginPath();ctx.rect(0,0,W,GY+4);ctx.clip();ctx.translate(0,rs*WX.V.echo.drop)}
+      drawVoice(i,Math.max(S.echoA*.5,traceA(i)),has?1:0,0);if(rs>0)ctx.restore()}}
   else if(S.trace)for(const i of[1,2])drawTrace(i);   // the rage echoes leave a pale trace in the hall until the end of the fight
   // permanent echo (Hard): its own body (slot 3) stays beside the Voice all fight, rages and final assault included,
   // and fires the orb after each spell

@@ -12,7 +12,6 @@ function ecPose(T){let ri=0,si=0,bi=0;return TOWER.map(p=>{
   if(p.k==='sbell'){const s=bi?1:-1;bi++;return{x:LX+s*(142+Math.sin(T+s)*8),y:ECY-96+Math.cos(T*1.2+s)*8,r:-s*Math.PI/2,z:.5}}
   return{x:LX,y:ECY-132+Math.sin(T*1.3)*5,r:Math.PI,z:.5}})}
 function ecAnchor(T){const a=T*.4;return{x:LX+Math.cos(a)*190,y:ECY+72+Math.sin(a)*46,a:a+2,sc:.7,z:Math.sin(a)}}
-function ecGap(T){const a=T*.55+12*Math.PI/7;return{x:LX+Math.cos(a)*112,y:ECY+Math.sin(a)*36}}
 function drawAnchorQ(q){ctx.save();if(q.clip){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ctx.translate(q.x,q.y);ctx.scale(q.sc,q.sc);drawAnchor(0,0,Math.cos(q.a),Math.sin(q.a),0);ctx.restore()}
 /* LQ, sw: kept for the callers; there are no side lanterns any more (3 November 2026), the shoulder bells are the lamps and
    stay at P[SBELLS], their mouth turned by ecAim */
@@ -28,7 +27,7 @@ function drawEcl(P,A,J,tentA,on,gapQ,LQ,sw){
   const piece=i=>{const q=Q(i),k=TOWER[i].k;if(q.hide)return;if(!FIXED(k)&&!D[i])link(q.x,q.y,q.z>=0);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(k==='sbell'?ecAim(i,q):q.r);if(q.sc)ctx.scale(q.sc,q.sc);PDRAW[k](.85,q.o);ctx.restore()};
   order.filter(i=>Q(i).z<0).forEach(piece);
   if(A&&A.z<0){link(A.x,A.y,false);drawAnchorQ(A)}
-  if(Ld){SBELLS.forEach((i,k)=>{if(D[i]&&!P[i].hide)link(P[i].x,P[i].y,P[i].z>=0)});drawLamps(Ld,1)}
+  if(Ld){SBELLS.forEach((i,k)=>{if(D[i]&&!P[i].hide)link(P[i].x,P[i].y,P[i].z>=0)})}
   if(J){jelly(J.x,J.y,J.r,on,rt);
     for(let k=0;k<8;k++){const a=k/8*Math.PI*2+rt*.3;ctx.save();ctx.globalAlpha=Math.max(.25,tentA);tent(J.x,J.y+10,J.x+Math.cos(a)*60,J.y+40+Math.sin(a)*30,J.x+Math.cos(a)*90,J.y+90,J.x+Math.cos(a)*100+Math.sin(rt*2+k)*14,J.y+140,3,.8*on);ctx.restore()}}
   if(gapQ){ctx.save();ctx.globalCompositeOperation='lighter';glow(gapQ.x,gapQ.y,60,'rgba(255,255,255,.9)',.8);ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(gapQ.x,gapQ.y,22+Math.sin(rt*10)*3,0,Math.PI*2);ctx.stroke();ctx.restore()}
@@ -54,42 +53,12 @@ const EFALL=(()=>{const O=ecPose(ePhi(5)/.55),R=mulberry(73),out={};let rank=0;
     if(p.k==='sbell'){y=GY-34;r=(o.x<LX?-1:1)*Math.PI/2}else if(p.k==='seg'){y=GY-10;r=(R()-.5)*.3}else if(p.k==='head'){x=BELL_REST.x;y=BELL_REST.y;r=BELL_REST.r}
     out[i]={x,y,r,ft:p.k==='head'?3:2.2+rank*.08};rank++});return out})();
 const EHEAD=TOWER.findIndex(p=>p.k==='head');
-/* the bell after the last blow: lying in the wreckage; the crack is born during the Remanence (CRACK_BORN: start, duration, seconds of the cinematic);
+/* the bell after the last blow: lying in the wreckage;
    the word « Crown » is no longer engraved here: it only shows in the close-up of the outro (76-epilogue.js) */
-const CRACK_BORN={from:5.3,dur:2.5};
-const LAMP_DIM_BIRTH={t:2.1,d:1.8};   // lantern of the Watcher at the birth of form II (cinematic 3:p2 only)
 const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
 
 /* the Watcher's finisher: a chain of lightning, then a pillar through the window */
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
-function ecFinisher(tAll,T,P){
-  if(tAll>3.4){S.heroPose=null;return}
-  const OFF=2.2,J={x:LX,y:ECY};
-  const up=eio(clamp(tAll/.4,0,1)),th=eout(clamp((tAll-1.95)/.2,0,1));
-  S.heroPose=tAll<1.95?{staffA:lerp(-1.42,-1.86,up),lean:-.06*up}:{staffA:lerp(-1.86,-.5,th),lean:.12*th};
-  const ox=S.orbX||HX+40,oy=S.orbY||GY-200;
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  if(tAll<OFF+.6){glow(ox,oy,60+30*Math.sin(tAll*30),'rgba(255,244,190,.9)',.8);for(let k=0;k<3;k++){const a=Math.random()*Math.PI*2;bolt(ox,oy,ox+Math.cos(a)*45,oy+Math.sin(a)*45,Math.random(),'rgba(255,246,200,.8)',1.5)}}
-  const rings=TOWER.map((p,i)=>p.k==='ring'?i:-1).filter(i=>i>=0);
-  ZAPS.forEach((s0,i)=>{const d=tAll-s0;
-    if(d>=0&&once('zap'+i)){S.zapT=gt;S.shake=Math.max(S.shake,8+i*1.5);burst(J.x,J.y,16+i*3,'#fffbe8',6,.5)}
-    if(d<0||d>.2)return;ctx.globalAlpha=1-d/.2;const w=3+i*.6;
-    if(i%2===0){const x0=J.x+((i*97)%220-110);bolt(x0,0,J.x,J.y-20,i*.137,'rgba(255,250,238,.97)',w);bolt(lerp(x0,J.x,.5),J.y/2,lerp(x0,J.x,.5)+(i%4?60:-60),J.y*.7,i*.31,'rgba(255,236,165,.8)',w*.5)}
-    else{const a=P[rings[i%6]],b=P[rings[(i+3)%6]];bolt(ox,oy,a.x,a.y,i*.11,'rgba(255,250,238,.97)',w);bolt(a.x,a.y,b.x,b.y,i*.23,'rgba(255,250,238,.9)',w*.8);bolt(b.x,b.y,J.x,J.y,i*.41,'rgba(255,250,238,.97)',w);glow(a.x,a.y,40,'rgba(255,246,200,.9)',.8);glow(b.x,b.y,40,'rgba(255,246,200,.9)',.8)}
-    glow(J.x,J.y,120,'rgba(255,250,238,.95)',.9*(1-d/.2));ctx.globalAlpha=1});
-  // the storm gathers on the jellyfish
-  if(tAll>1.95&&tAll<2.7){const g=(tAll-1.95)/.75;for(let k=0;k<6;k++){const a=k/6*Math.PI*2+tAll*3,r=200*(1-g)+30;bolt(J.x+Math.cos(a)*r,J.y+Math.sin(a)*r*.6,J.x,J.y,Math.random(),`rgba(255,246,200,${.4+g*.5})`,1.5+g*2)}glow(J.x,J.y,80+g*140,'rgba(255,250,238,.95)',.5+g*.5)}
-  // the pillar: sky and staff together, through the window
-  const q=tAll-2.7;
-  if(q>=0&&q<.6){const a=1-q/.6,gp=ecGap(T);
-    const pw=70*a;const g=ctx.createLinearGradient(J.x-pw,0,J.x+pw,0);g.addColorStop(0,'rgba(255,230,140,0)');g.addColorStop(.5,`rgba(255,255,255,${.95*a})`);g.addColorStop(1,'rgba(255,230,140,0)');ctx.fillStyle=g;ctx.fillRect(J.x-pw,0,pw*2,J.y+30);
-    bolt(J.x,0,J.x,J.y,(q*12|0)/12,`rgba(255,255,255,${a})`,10*a+2);
-    bolt(ox,oy,gp.x,gp.y,(q*14|0)/14,`rgba(255,250,238,${a})`,8*a+2);bolt(gp.x,gp.y,J.x,J.y,(q*9|0)/9,`rgba(255,250,238,${a})`,7*a+2);
-    ctx.strokeStyle=`rgba(255,250,238,${a})`;ctx.lineWidth=8*a+1;ctx.beginPath();ctx.arc(J.x,J.y,q*1100,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle=`rgba(127,214,255,${.8*a})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(J.x,GY,q*900,q*60,0,0,Math.PI*2);ctx.stroke()}
-  ctx.restore();
-  if(S.zapT&&gt-S.zapT<.12&&tAll<2.7){ctx.fillStyle=`rgba(255,247,214,${.2*(1-(gt-S.zapT)/.12)})`;ctx.fillRect(0,0,W,H)}
-}
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
   '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
   '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],

@@ -607,3 +607,16 @@
 
 - Onde sonore (Chapitre II) : on voit où l'onde part (anneau à la tour), sa voie au sol et le repère qui se resserre sur le Veilleur ; le contact fait répondre un anneau d'écume au sol.
 - Rien de nouveau à l'écran : nettoyage interne du Chapitre II, aucun changement de jeu.
+- Onde sonore du Phare (Chapitre II, Tempête de cloches) : moins d'anneaux (4 en Normal) et plus espacés ; la petite cloche qui va tirer s'allume et se charge, un repère se resserre sur le Veilleur jusqu'à l'impact, et des perles sous chaque cloche montrent les anneaux qui restent.
+
+- Chapitre II : nouveaux bruitages et nouvelles musiques, sur le thème des cloches noyées. La musique du Phare accélère au fil du combat, comme au premier chapitre.
+
+- Phare Noyé (Chapitre II) : les sorts éclaboussent l'eau au pied du Veilleur (trace d'éclair, cratères d'écume, reflets du faisceau, lisière après la vague) et les contres répondent au décor (lampe éteinte, étincelles qui flottent).
+- La Sans-Fond reçoit enfin ses contres du Gouffre et de la roue : ce qu'elle a craché lui revient en or, droit dans la gueule.
+- Chapitre II : la Voix pousse enfin son Cri à la première rage, chaque boss crie quand sa rage commence, et l'intro du chapitre fait entendre la corne de brume, les bateaux et les pas du Veilleur.
+- Chapitre II : la salle des miroirs et la cale réagissent enfin aux sorts de la Voix et de l'Ancien : gouttes, ronds, reflets et éclats qui flottent dans l'eau, et chaque contre laisse sa trace dorée sur l'eau.
+- La parade du Veilleur est la même dans les trois phases : un éclat bleu au bout de l'arc, une ride à ses pieds, un cratère d'eau sur la parade parfaite.
+
+- Chapitre II, phase III : les nouveaux contres s'entendent (lampe qui s'éteint, braises sur l'eau, anneau qui tinte, renvoi doré dans la gueule de la Sans-Fond).
+
+- Intro du Chapitre I sur téléphone : l'image reste calée sur la musique (quelques images sautées plutôt qu'un ralenti) ; cinématiques un peu moins nettes mais plus fluides.

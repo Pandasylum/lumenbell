@@ -48,14 +48,11 @@ const RIP_SND={
     [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]
   ]
 };
-const sfxLast={},sfxRecent=[];
+const sfxFire=LB.audio.limiter();   /* écart minimal et limite de départs : outil commun (shared/js/12-audio.js) */
 function snd(n,m,o){
-  const c=SFX[n]||{v:.5,g:.1},t=LB.audio.now(),v=c.v*SFX_MASTER*(m==null?1:m);
+  const c=SFX[n]||{v:.5,g:.1},v=c.v*SFX_MASTER*(m==null?1:m);
   if(o&&o.layer)return LB.audio.play(n,Object.assign({vol:v},o)); /* couche d'un même son : ni écart minimal ni limite */
-  if(t-(sfxLast[n]==null?-9:sfxLast[n])<c.g)return null;
-  while(sfxRecent.length&&t-sfxRecent[0]>.1)sfxRecent.shift();
-  if(sfxRecent.length>=4)return null;
-  sfxLast[n]=t;sfxRecent.push(t);
+  if(!sfxFire(n,c.g))return null;
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
 /* cri du Colosse : trois couches (voix grave, voix plus grave décalée de 15 ms, choc), m = poids */

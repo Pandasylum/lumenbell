@@ -2,7 +2,9 @@
 
 Doc seule, aucun code modifié. Sources lues : `src/js/04-audio-sfx.js` (sons du garde, `sfx`, dôme, musique `MUS`/`musTick`), `src/js/60-music.js` (module `MUSIC` : thèmes, ambiances, FX), `src/js/80-sfx-combat.js` (tables `SFX_START` / `SFX_MID` / `SFX_HIT` / `ORB_FX`). Moments : appels repérés par grep (`MUSIC.fx`, `MUSIC.play`, `MUSIC.bed`, `play(`) ; « appel dynamique » = nom passé par variable, sans site d'appel direct tracé.
 
-**Earshot : aucun.** Le code C2 lu ne charge aucun fichier audio (ni `LB.audio.play`, ni `sounds/`). Tout est synthétisé en Web Audio (`tone`, `noise` de `shared/js/12-audio.js`, oscillateurs du module `MUSIC`). Colonne « Type » = **synthétique** partout.
+**Mise à jour du 6 décembre 2026 : bruitages et musiques passés aux fichiers Earshot (voir docs/decisions/2026-12-06-son-c2-earshot.md) ; l'inventaire ci-dessous décrit la synthèse d'origine, gardée en repli.**
+
+**Earshot (avant le 6 décembre) : aucun.** Le code C2 lu ne charge aucun fichier audio (ni `LB.audio.play`, ni `sounds/`). Tout est synthétisé en Web Audio (`tone`, `noise` de `shared/js/12-audio.js`, oscillateurs du module `MUSIC`). Colonne « Type » = **synthétique** partout.
 
 **Réutilisable depuis le stock C1** : « oui » seulement si le C1 a une fonction au même rôle (son nom cité). « non » sinon. À valider à l'écoute.
 

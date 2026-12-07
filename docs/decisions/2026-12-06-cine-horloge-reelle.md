@@ -1,0 +1,3 @@
+# Cinématiques : horloge réelle et canvas à 1 pixel sur tactile (6 déc. 2026)
+Cause du décalage (intro C1 sur mobile) : LB.cine bornait le pas de temps à 0,1 s ; quand une image coûtait plus cher, l'image ralentissait alors que la musique continuait. Le C1 redessine en plus le Colosse sur des calques pleine taille à chaque image (le C2 utilise des sprites préparés).
+Décision : le temps suit l'horloge réelle (LB.CINE_T.dtMax = 1 s) ; sur tactile, le canvas des cinématiques est à LB.CINE_T.kCoarse = 1 (au lieu de LB.dpr, 1,5 max). Commun C1 et C2 (shared/js/24-cine.js). À juger sur APK ; piste suivante si ça rame encore : sprites préparés pour l'ombre du Colosse.

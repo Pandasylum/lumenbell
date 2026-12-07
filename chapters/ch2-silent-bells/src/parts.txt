@@ -21,6 +21,7 @@ js/42-beacon-da-game.js
 js/43-sans-fond-da.js
 js/43-sans-fond-da-game.js
 js/44-counters-help-frame.js
+js/46-water-fx.js
 js/48-stills.js
 js/52-cine-phases.js
 js/53-cine-voix.js

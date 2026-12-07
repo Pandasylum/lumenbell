@@ -22,6 +22,34 @@ const MUSIC=(()=>{
   function layerNoise(type,f,q,vol,rate,depth,wet){const s=ac.createBufferSource();s.buffer=nbuf();s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+2.5);s.connect(fl);fl.connect(g);g.connect(out);send(g,wet);const l=rate?lfo(rate,depth,fl.frequency):null;s.start();(ARR||layers).push({g,stop:()=>{try{s.stop();l&&l.stop()}catch(e){}}})}
   function layerOsc(type,f,vol,lp,det,rate,depth,wet){const o=ac.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+3);const g2=ac.createGain();g2.gain.value=1;o.connect(fl);fl.connect(g);g.connect(g2);g2.connect(out);send(g2,wet);const l=rate?lfo(rate,depth,g2.gain):null;o.start();(ARR||layers).push({g,stop:()=>{try{o.stop();l&&l.stop()}catch(e){}}})}
   const R=a=>a[Math.floor(Math.random()*a.length)];
+  /* ---------- musiques en fichiers (Earshot + nappes à la main, comme le C1 : sounds/menu, phase1, phase2, phase3, intro, outro) ----------
+     MFILE2 : par thème, fichier et période exacte d'un tour (s) ; thème 3 = les 4 paliers de la phase III (124 / 142 / 150 / 160 BPM, mêmes que le C1) :
+     forme I, naissance de la forme II, après la rage 1, après la rage 2 (MUSIC.tierSrc). MVOL2 : volume de chaque bus de fichier. MT2 : avance de programmation,
+     fondu entre deux pistes, délai de départ, attente maximale d'un fichier pas encore décodé (puis la synthèse d'origine prend le relais). */
+  const MFILE2={4:{n:'musique-menu',P:32},2:{n:'musique-p1',P:19.2},1:{n:'musique-p2',P:17.142857},
+    3:[{n:'musique-p3-1',P:15.483871},{n:'musique-p3-2',P:13.521127},{n:'musique-p3-3',P:12.8},{n:'musique-p3-4',P:12}]};
+  const MVOL2={theme:.6,menu:.45,score:.7},MT2={ahead:.6,fade:.25,delay:.08,wait:3000};
+  const mfOf=(id,lv)=>{const f=MFILE2[id];return Array.isArray(f)?f[Math.min(lv|0,f.length-1)]:f};
+  let ftr=null,flv=0,score=null;   /* piste de fichier en cours {g, hs, t, n, f, t0} ; palier de fichier ; bande-son d'une cinématique {h, iv} */
+  /* la page a-t-elle ce fichier (groupe présent et pas en échec) ? sinon : synthèse */
+  const grpOf=n=>n==='musique-menu'?'menu':n==='musique-p1'?'phase1':n==='musique-p2'?'phase2':n==='musique-intro'?'intro':n==='musique-outro'?'outro':'phase3';
+  const fileOk=n=>{if(LB.audio.has(n)||LB.audio.names().includes(n))return true;const st=LB.audio.packs()[grpOf(n)];return st==='loading'};   // fichier là, ou son groupe en route (demandé par la scène)
+  function fEnd(tr,fade){if(!tr)return;const now=ac.currentTime,g=tr.g.gain;g.cancelScheduledValues(now);g.setTargetAtTime(0,now,Math.max(.005,fade/4));tr.hs.forEach(h=>h.stop(now+fade));setTimeout(()=>{try{tr.g.disconnect()}catch(e){}},fade*1000+400)}
+  function fStart(f,vol,xfade){const now=ac.currentTime,g=ac.createGain();g.connect(LB.audio.mus);
+    if(xfade){g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(vol,now+MT2.fade)}else g.gain.value=vol;
+    return {g,hs:[],t:now+MT2.delay,n:0,f,t0:performance.now()}}
+  /* un tour de fichier par période ; pas encore décodé : nouvel essai au passage suivant (au plus MT2.wait ms, puis la synthèse d'origine) */
+  function fTick(){
+    if(cur===3&&tierSrc){const n=Math.max(flv,tierSrc()|0);if(n!==flv){flv=n;const f=mfOf(3,n);if(f&&ftr&&f.n!==ftr.f.n){fEnd(ftr,MT2.fade);ftr=fStart(f,MVOL2.theme,true);p3swell(ac.currentTime+.02)}}}
+    const tr=ftr;if(!tr)return;const now=ac.currentTime;
+    if(!LB.audio.tours(tr,tr.f.n,tr.f.P,MT2.ahead)&&!tr.n){tr.t=now+MT2.delay;   // outil commun (LB.audio.tours, comme le C1)
+      if(performance.now()-tr.t0>MT2.wait||!fileOk(tr.f.n)){const id=cur;fEnd(tr,.02);ftr=null;clearInterval(timer);timer=null;synthPlay(id)}}}
+  /* bande-son d'une cinématique (intro, outro) : un fichier joué une fois ; fallback(), si donné, quand le fichier n'arrive pas */
+  function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)score.h.stop();score=null}
+  function scorePlay(n,fallback){scoreStop();if(!LB.audio.music||!init()){return}if(!fileOk(n)){fallback&&fallback();return}
+    const t0=performance.now(),sc={h:null,iv:0};score=sc;
+    const go=()=>{if(score!==sc)return;const h=LB.audio.play(n,{bus:'mus',vol:MVOL2.score});if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT2.wait){clearInterval(sc.iv);sc.iv=0;score=null;fallback&&fallback()}};
+    go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
   /* Phase III, form II (Le Phare Noyé, « La Sans-Fond »): the revised base (beating heart, A / B-flat growl, low arpeggio, dull bell) plays from tier 0 (form I); tier 1 (birth of form II) = + war drums and low brass; tier 2 (end of rage 1) = + bass drum, drum rolls, tight chords, rising tension.
      bpm per tier and gain of tier 2: PROVISIONAL (docs/decisions/2026-11-09-ch2-musique-p3-paliers.md); tier set by MUSIC.tier(n), back to 0 by play / stop */
   const TIERS3={bpm:[104,118,122],gain2:1.1,lay:{1:['drum','brass'],2:['drum','brass','kick4','roll','stab','riser']}};
@@ -187,19 +215,35 @@ const MUSIC=(()=>{
     refill:t=>{osc('sine',180,t,3.4,.05,.4,.6,720);osc('sine',270,t,3.4,.03,.4,.6,1080);nz(t,3.6,.03,'bandpass',500,4,.6,3000,3.4)},
     stars:t=>{[1046.5,1318.5,1568,2093,2637].forEach((f,i)=>osc('sine',f,t+i*.28,.01,.05,3,.9))}
   };
-  function fx(name){if(!LB.audio.sound)return;if(!init())return;const f=FX[name];if(f)f(ac.currentTime+.02)}
+  function fx(name){if(!LB.audio.sound)return;if(!init())return;if(sndFx(SND_FX['fx:'+name]?'fx:'+name:name))return;const f=FX[name];if(f)f(ac.currentTime+.02)}   // fichier Earshot d'abord (SND_FX, 04-audio-sfx.js), sinon la synthèse
   function bed(id){if(!LB.audio.music)return;if(!init())return;if(cur===id)return;bedStop();bedId=id;ARR=bedLayers;THEMES[id].bed();ARR=null;bedTimer=setInterval(()=>{if(Math.random()<.18)THEMES[id].amb(ac.currentTime+.05)},200)}
-  function bedStop(){if(!ac)return;clearInterval(bedTimer);bedTimer=null;bedId=null;const t=ac.currentTime;bedLayers.forEach(L=>{L.g.gain.cancelScheduledValues(t);L.g.gain.setValueAtTime(L.g.gain.value,t);L.g.gain.linearRampToValueAtTime(0,t+1);setTimeout(L.stop,1200)});bedLayers=[]}
+  function bedStop(){scoreStop();if(!ac)return;clearInterval(bedTimer);bedTimer=null;bedId=null;const t=ac.currentTime;bedLayers.forEach(L=>{L.g.gain.cancelScheduledValues(t);L.g.gain.setValueAtTime(L.g.gain.value,t);L.g.gain.linearRampToValueAtTime(0,t+1);setTimeout(L.stop,1200)});bedLayers=[]}
   function tick(){const th=THEMES[cur];if(!th)return;
+    {const f=mfOf(cur,tierN);if(f&&LB.audio.has(f.n)){play(cur);return}}   // le fichier vient d'être décodé (groupe arrivé après le départ) : on passe de la synthèse au fichier
     /* tier of phase III read from the game state (tierSrc), as Ember Bridge reads its level: a rise after the first reading is marked by a swell */
     if(cur===3&&tierSrc){const n=tierSrc()|0;if(n!==tierN){const up=tierPolled&&n>tierN;tier(n);if(up)p3swell(ac.currentTime+.02)}tierPolled=true}
     const spb=60/(th.bpmT?th.bpmT[tierN]:th.bpm)/4;if(next<ac.currentTime){const miss=Math.ceil((ac.currentTime-next)/spb);next+=miss*spb;step+=miss}while(next<ac.currentTime+.6){th.step(step,next);if(Math.random()<th.ambP)th.amb(next+Math.random()*spb);next+=spb;step++}}
-  function stop(){tierN=0;tierPolled=false;if(!ac)return;clearInterval(timer);timer=null;cur=null;out.gain.setTargetAtTime(.5,ac.currentTime+.6,.3);const t=ac.currentTime;layers.forEach(L=>{L.g.gain.cancelScheduledValues(t);L.g.gain.setValueAtTime(L.g.gain.value,t);L.g.gain.linearRampToValueAtTime(0,t+.8);setTimeout(L.stop,1000)});layers=[]}
+  function stop(){tierN=0;tierPolled=false;flv=0;if(!ac)return;clearInterval(timer);timer=null;cur=null;if(ftr){fEnd(ftr,MT2.fade);ftr=null}out.gain.setTargetAtTime(.5,ac.currentTime+.6,.3);const t=ac.currentTime;layers.forEach(L=>{L.g.gain.cancelScheduledValues(t);L.g.gain.setValueAtTime(L.g.gain.value,t);L.g.gain.linearRampToValueAtTime(0,t+.8);setTimeout(L.stop,1000)});layers=[]}
   /* fadeStop(sec): the theme fades out smoothly, then stops (immediate stop if nothing plays) */
-  function fadeStop(sec){if(!ac||cur==null){stop();return}clearInterval(timer);timer=null;const keep=cur,t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(.0001,t,sec/4);setTimeout(()=>{if(cur===keep&&timer===null)stop()},sec*1000+100)}
+  function fadeStop(sec){if(!ac||cur==null){stop();return}clearInterval(timer);timer=null;const keep=cur,t=ac.currentTime;if(ftr){fEnd(ftr,sec);ftr=null}out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(.0001,t,sec/4);setTimeout(()=>{if(cur===keep&&timer===null)stop()},sec*1000+100)}
   /* tier(n): only for the theme of phase III (cur 3); 0 = revised base alone, 1 = + drums and brass, 2 = + bass drum, rolls, chords, tension (gain TIERS3.gain2); play and stop put it back to 0 */
   function tier(n){n=Math.max(0,Math.min(2,n|0));if(cur!==3||!ac||n===tierN)return;tierN=n;
     const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(.5*(n>=2?TIERS3.gain2:1),t,.3)}
-  function play(id){if(!LB.audio.music){stop();bedStop();return}if(!init())return;stop();bedStop();cur=id;step=0;next=ac.currentTime+.15;out.gain.setTargetAtTime(.5*(THEMES[id].vol||1),ac.currentTime,.3);THEMES[id].start();timer=setInterval(tick,100)}
-  return{play,stop,fadeStop,tier,tierSrc(f){tierSrc=f},fx,bed,bedStop,setMus(v){if(!v){stop();bedStop()}},get cur(){return cur},get bedId(){return bedId}};
+  function play(id){if(!LB.audio.music){stop();bedStop();return}if(!init())return;stop();bedStop();
+    const f=mfOf(id,0);if(f&&fileOk(f.n)){cur=id;flv=0;tierPolled=false;ftr=fStart(f,id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick();return}
+    synthPlay(id)}
+  function synthPlay(id){cur=id;step=0;next=ac.currentTime+.15;out.gain.setTargetAtTime(.5*(THEMES[id].vol||1),ac.currentTime,.3);THEMES[id].start();timer=setInterval(tick,100)}
+  return{play,stop,fadeStop,tier,score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},fx,bed,bedStop,setMus(v){if(!v){stop();bedStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
+/* Scènes sonores (comme le C1, 64-audio-music.js) : chaque scène ne décode que son groupe (dossiers de chapters/ch2-silent-bells/sounds/ : menu, intro,
+   phase1 = la Voix, phase2 = l'Ancien, phase3 = le Phare, outro ; la racine = bruitages, toujours gardés) ; la scène suivante est chargée en avance. */
+const SCENE2_NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
+function scene2Tick(){
+  try{
+    const ph='phase'+gpOf(S.phase);
+    const sc=!$('menu').hidden?(PRO.playing()?'intro':EPI.playing()?'outro':'menu'):S.mode==='prologue'?'intro':S.mode==='epilogue'?'outro':S.phase?ph:'menu';
+    LB.audio.sceneIf(sc,sc==='menu'?[...new Set(['phase1',ph,'intro'])]:SCENE2_NEXT[sc]||'menu');   // outil commun : scene() seulement au changement
+  }catch(e){}
+}
+setInterval(scene2Tick,250);
+

@@ -19,8 +19,8 @@ const P4DA=(()=>{
   /* le contre en cours (ou son reste) : il garde sa propre horloge pour finir son dessin après la fin de S.cnt */
   let DAC={src:null};
   function contre(){const c=S.cnt;
-    if(c&&c.k===3&&c!==DAC.src){const th=S.threats,sp=({ring:'ring',anchor:'anchor',shard:'shard',rain:'rain',glas:'glas',
-        bell:th.some(t=>t.k==='sring')?'storm':'bell',cross:th.some(t=>t.k==='reform')?'recomp':th.some(t=>t.k==='bolt')?'sig':'cross'})[c.spell];
+    if(c&&c.k===3&&c!==DAC.src){const th=S.threats,sp=({ring:'ring',anchor:'anchor',shard:'shard',rain:c.rage===1?'gulf':'rain',glas:'glas',   // planche : le Gouffre (rage 1) et la roue (rage 2) ont leur renvoi doré dans la gueule
+        bell:th.some(t=>t.k==='sring')?'storm':c.rage>1?'wheel':'bell',cross:th.some(t=>t.k==='reform')?'recomp':th.some(t=>t.k==='bolt')?'sig':'cross'})[c.spell];
       DAC=sp?{src:c,t0:c.t,hitAt:c.hitAt,sp,rage:c.spell==='rain'||c.spell==='glas'||(c.spell==='bell'&&c.rage>1)}:{src:null}}
     if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
     return DAC.src?DAC:null}
@@ -49,7 +49,8 @@ const P4DA=(()=>{
         const tOut=Math.min(th.tb+.3,th.done?th.okT+.2:1e9);let T=null;
         eds.push(p=>{T=D.piege(gt,p,th.t0,hs,tOut);if(T)D.ST.piegeT=T});
         fxs.push(c=>{if(T)D.piegeFx(c,gt,T,th.t0,tOut);
-          for(const h of hs){const u=(gt-h)/.35;if(u>0&&u<1)D.ring(c,D.HXM(),D.G-80,60+150*u,44+100*u,`rgba(200,250,255,${1-u})`,5*(1-u)+1)}});
+          for(const h of hs){const u=(gt-h)/.35;if(u>0&&u<1)D.ring(c,D.HXM(),D.G-80,60+150*u,44+100*u,`rgba(200,250,255,${1-u})`,5*(1-u)+1);
+            const E=DA3();E.ride(c,D.HXM(),(gt-h)/.8,120);E.ride(c,D.HXM(),(gt-h-.12)/.8,80,.8)}});   // planche : l'eau ondule en cercles à chaque coup de la cloche
         if(!th.done&&gt>th.ta)S.shake=Math.max(S.shake,3)}
       else if(th.k==='burst'){
         const tau=D.warp(gt,[[th.t0,.4],[th.ta,1.6],[th.ta+1.1,2.7]]),post=gt>th.ta?clamp((gt-th.ta)/1.1,0,1):0;
@@ -89,13 +90,14 @@ const P4DA=(()=>{
     const B=groupe(S.threats.filter(t=>t.k==='lbeam'),t=>t.ts+t.D+.7,1.3);
     if(B.length){const t0=Math.min(...B.map(t=>t.t0)),t1=Math.max(...B.map(t=>t.ts+t.D)),k=eio(D.S01(gt,t0-.4,.5))*(1-eio(D.S01(gt,t1+.15,.5)));
       const L=B.map(t=>({side:t.side,ts:t.ts,D:t.D,pre:Math.max(.2,t.ts-t.t0),x0:X(940),x1:X(-60)}));
-      eds.push(p=>D.spotsPose(gt,p,L,k));meds.push(m=>{m.o+=.2*k});fxs.push(c=>{for(const b of L)D.balaiS(c,gt,D.ST.last,b)})}
+      eds.push(p=>D.spotsPose(gt,p,L,k));meds.push(m=>{m.o+=.2*k});fxs.push(c=>{for(const b of L)D.balaiS(c,gt,D.ST.last,b);
+        if(gt>t0&&gt<t1&&!L.some(b=>gt>=b.ts-.3&&gt<b.ts+b.D)){const a=k*(.7+.3*Math.sin(gt*9));c.save();c.globalCompositeOperation='screen';c.fillStyle=`rgba(210,255,240,${a})`;c.fillRect(-60,381,1080,2.5);c.fillStyle=`rgba(200,255,236,${.35*a})`;c.fillRect(-60,376,1080,12);c.restore()}})}   // planche : un liseré clair sur la ligne d'eau entre deux balayages
     /* tempête de cloches : les cloches d'épaule à leur poste, un anneau par tir (temps de scène : annonce à 1,25, départ à 1,55, impact à 2) */
     const R=groupe(S.threats.filter(t=>t.k==='sring'),t=>t.ti+.5,1.5);
     if(R.length){const t0=Math.min(...R.map(t=>t.t0)),t1=Math.max(...R.map(t=>t.ti)),k=eio(D.S01(gt,t0-.2,.45))*(1-eio(D.S01(gt,t1+.1,.45)));
       const tauR=t=>D.warp(gt,[[t.t0,1.25],[t.tl,1.55],[t.ti,2]]),L=R.map(t=>({tau:tauR(t),side:t.side}));
       eds.push(p=>D.tempetePose(p,k,L));
-      fxs.push(c=>{for(const t of R){if(gt<t.t0)continue;D.tempeteFx(c,tauR(t),D.ST.last,t.side);D.sparks(c,D.IMP.x+8,D.IMP.y,(gt-t.ti)/.3,10,46,'#9ff2ff',t.side+3)}})}
+      fxs.push(c=>{D.tempeteFile(c,D.ST.last,L,k);for(const t of R){if(gt<t.t0)continue;D.tempeteFx(c,tauR(t),D.ST.last,t.side);D.sparks(c,D.IMP.x+8,D.IMP.y,(gt-t.ti)/.3,10,46,'#9ff2ff',t.side+3)}})}
     /* Pluie de cloches (rage 2) : la ronde tourne autour d'elle, chaque cloche part à son tour, frappe, revient à sa place ; puis la ronde se resserre en roue de lumière qui roule sur le Veilleur */
     const RD=S.threats.filter(t=>t.k==='sbl'&&t.ronde),WH=S.threats.find(t=>t.k==='wheel');
     if(RD.length||WH){const n=(RD[0]||WH).rn,a0=RD.length?Math.min(...RD.map(t=>t.t0)):WH.t0,wk=WH?D.S01(gt,WH.t0,WH.ta-WH.t0):0,al=D.S01(gt,a0-.6,.5)*(1-wk),RB=BEACON_FX.rain.back,T_=RT(gt);
@@ -104,10 +106,14 @@ const P4DA=(()=>{
           if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));x=D.lp(home[0],D.IMP.x+20,k);y=D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50;r=k*6}
           else{const k=D.eio(D.S01(gt,ret,RB));x=D.lp(D.IMP.x+20,home[0],k);y=D.lp(D.IMP.y-20,home[1],k)-Math.sin(Math.PI*k)*70;r=(1-k)*-5;D.gl(c,x,y,40,'255,225,150',.5)}
           D.gl(c,x,y,40,'200,250,255',.5);D.bronze(c,x,y,1.2,r,1)}
-          else if(gt>th.tl-.35&&gt<th.tl){const h=D.rondePos(th.ri,n,T_);D.gl(c,h[0],h[1],60,'220,252,255',D.S01(gt,th.tl-.35,.35))}}   // la cloche qui va partir s'allume
+          else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);D.gl(c,h[0],h[1],50+40*a,'230,254,255',.6+.4*a);D.ring(c,h[0],h[1],40-22*a,40-22*a,`rgba(236,255,255,${.4+.6*a})`,2+2*a)}   // la cloche qui va partir s'allume (planche : allumage accentué, un anneau se resserre sur elle)
+          if(th.done){const u=(gt-th.okT-RB)/.5;if(u>0&&u<1){const h=D.rondePos(th.ri,n,T_);D.ring(c,h[0],h[1],14+46*D.eo(u),10+28*D.eo(u),`rgba(255,236,170,${1-u})`,3*(1-u)+1)}}}   // planche : petite onde dorée à son retour
         D.ronde(c,T_,n,al,skip,1+2*wk);
         if(WH&&gt>=WH.t0&&gt<WH.tb+.5){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),
           pre=D.S01(gt,WH.t0+(WH.ta-WH.t0)*.5,(WH.ta-WH.t0)*.5),x=gt<WH.ta?D.lp(P0[0],P1[0],D.eio(pre)):D.lp(P1[0],D.IMP.x-170,ro),y=gt<WH.ta?D.lp(P0[1],P1[1],D.eio(pre)):P1[1];
+          if(gt>=WH.ta){if(!WH.tr){WH.tr=1;MUSIC.fx('waterTrail')}const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
+            for(let k=0;k<14;k++){const v=(k/14+gt*1.5)%1,px=x+40+v*Math.max(60,P1[0]+60-x),py=D.G+3+((k*5)%7);D.ln(c,[[px,py],[px+18+((k*13)%16),py]],`rgba(214,255,244,${.7*(1-v)*fa})`,1.4+1.6*(1-v))}
+            if(gt<WH.tb)E.gouttes(c,x+30,((gt-WH.ta)*2.2)%1,10,40,46,7)}   // planche : une traînée d'eau claire derrière la roue
           D.roue(c,T_,fk,x,y,1-D.S01(gt,WH.tb,.5));if(gt>=WH.ta&&gt<WH.tb)D.sparks(c,x,D.G,((gt-WH.ta)*3)%1,10,60,'#eafcff',3)}})}
     if(WH&&gt>=WH.ta&&!WH.s1){WH.s1=1;MUSIC.fx('whoosh');S.shake=Math.max(S.shake,8)}
     /* Glas (ultime) : elle laisse tout tomber au sol, chevauche la grande cloche et la fait sonner ; chaque glas part de la cloche vers le Veilleur.
@@ -153,6 +159,7 @@ const P4DA=(()=>{
   /* les sorts et la riposte, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){if(!cur||cur.gt!==gt)return;const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
     for(const f of cur.fxs)f(ctx);
+    P3DA.garde();
     const c=contre();
     if(c){const tt=gt-c.t0;D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});
       if(!c.sh&&tt>=c.hitAt&&c.rage){c.sh=1;S.shake=Math.max(S.shake,c.sp==='glas'?34:24)}}   // la foudre secoue l'écran (visuel seulement)
