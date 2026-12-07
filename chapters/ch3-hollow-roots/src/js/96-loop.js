@@ -30,6 +30,7 @@ function loop(now){
   if(!S.paused)update(dt);
   drawScene(ctxMain,gt)}
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
+  onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
 /* crochet de test (tests/ch3-p1.js) : seulement si la page de test le pose avant le chargement */
 if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up};

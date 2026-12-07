@@ -11,6 +11,9 @@ js/08-boss.js
 js/30-p1.js
 js/38-fx.js
 js/40-draw.js
+js/60-da-scenes.js
+js/61-menu-scene.js
+js/66-cine.js
 js/72-flow.js
 js/96-loop.js
 page/end.html

@@ -20,7 +20,8 @@ function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
 /* cinématiques d'entrée et de fin (40-draw.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
 const cineKey=k=>LB.key('cine-p1'+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
-function startRun(dk){S=fresh(dk);hideMenu();hud();S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')}
+/* intro du chapitre (66-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
+function startRun(dk){S=fresh(dk);hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
 function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
 function endKo(){LB.store.set(cineKey('out'),'1');$('skip').hidden=true;clearedCard()}
 function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}

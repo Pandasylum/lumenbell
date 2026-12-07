@@ -11,7 +11,8 @@ const CHAPTER={n:3,id:'ch3',
   menu:{bg:'#050905',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>''},
   player:()=>_('The Watcher','Le Veilleur'),help:{},
-  trialOpen:()=>false,endSeen,best:()=>0,fmt:t=>String(t)
+  trialOpen:()=>false,endSeen:()=>true,   /* PROVISOIRE : ▶ Outro ouvert tant que les phases II et III n'existent pas, pour juger l'outro ; remettre endSeen (vraie fin) à l'arrivée de la fin */
+  best:()=>0,fmt:t=>String(t)
 };
 const W=960,H=540;
 /* Difficulté : PV du Veilleur = LB.HERO_DIFF (via LB.diff.apply), PV et seuils du boss = LB.BOSS_DIFF, aucun override (fiche § 1). L'Épreuve n'existe pas encore. */
