@@ -183,6 +183,14 @@ function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
   const r=rndS(seed*13+7),C=['#ead8cc','#c7a9a3','#f6ebe2','#c98a92'];
   for(let i=0;i<18;i++){const a=i/18*TAU+r()*.3,v=160+r()*140,tm=Math.min(d,1.2),px=p[0]+Math.cos(a)*v*tm*(1-tm*.35),py=Math.min(HYF+4,p[1]+Math.sin(a)*v*tm*(1-tm*.35)+120*tm*tm);
     c.save();c.globalAlpha=d>.8?1-(d-.8)/.5:1;c.translate(px,py);c.rotate(a+tm*8*(i%2?1:-1));c.fillStyle=C[i%4];c.beginPath();c.ellipse(0,0,7,3.6,0,0,7);c.fill();c.restore()}}
+/* chargé : éclat au plein, puis le dôme vire à l'ambre et bat, la lanterne flambe, des étincelles montent vers elle */
+function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
+  if(f<.35){const u=f/.35;X.save();X.globalCompositeOperation='screen';gl(X,L[0],L[1],80*(1-u)+30,'255,214,120',1-u);X.restore();star(X,L[0],L[1],46*(1-u),10,.3,'rgba(255,224,138,.9)',.4);
+    X.save();X.strokeStyle='rgba(255,224,138,'+(1-u)+')';X.lineWidth=7*(1-u)+1;X.beginPath();X.arc(HXF,HYF,DOMER+30*ez(u),Math.PI,0);X.stroke();X.restore()}
+  X.save();X.globalCompositeOperation='screen';const g=X.createRadialGradient(HXF,HYF,DOMER*.3,HXF,HYF,DOMER);g.addColorStop(0,'rgba(255,200,110,0)');g.addColorStop(1,'rgba(255,200,110,'+(.12+.1*b)+')');
+  X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
+  for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
+  for(let i=0;i<8;i++){const q=(t*1.3+i/8)%1,a=Math.PI+(i*.41%1)*Math.PI,r0=DOMER*(1-q*.75);diamond(X,lerp(HXF+Math.cos(a)*r0,L[0],q*q),lerp(HYF+Math.sin(a)*r0,L[1],q*q),2.6*(1-q)+.8,i%2?AMB[2]:AMB[3])}}
 const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r)r=th.okT;return r};
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser)}
@@ -283,7 +291,7 @@ function heroPose(t){const p=S.pl;
 function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
   try{r=LB.drawWatcher(X,0,0,p.pose,t,p.o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
-  if(p.dome){LB.drawDome(X,HXF,HYF,{a:p.dome,t});if(p.full>=0&&p.full<.3){const u=p.full/.3;X.save();X.strokeStyle='rgba(255,224,138,'+(1-u)+')';X.lineWidth=5*(1-u)+1;X.beginPath();X.arc(HXF,HYF,DOMER+20*u,Math.PI,0);X.stroke();X.restore()}}
+  if(p.dome){LB.drawDome(X,HXF,HYF,{a:p.dome,t});if(p.full>=0)charged(t,p.full,r?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200])}
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){

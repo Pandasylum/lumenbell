@@ -4,10 +4,11 @@ const PULSE=.45;
 /* DG : réglages de geste par difficulté (fiche § 1). act = appui avant l'impact, win = fenêtre de tap (action + grâce), perfect = parfait,
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée], hold = tenue maximale continue (FATIGUE),
    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
+/* rel = charge et maintien sont un simple tenir ; on peut relâcher (chargé) dès que le villageois est à rel s du contact ; s'il passe le dôme sans relâcher, il est manqué (retours Kevin 7 déc.) */
 const DG={
-  easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6,rel:1.2},
-  normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6,rel:.9},
-  hard:  {act:.20,win:.26, perfect:.048,floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6,rel:.6}
+  easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6,rel:2},
+  normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6,rel:2},
+  hard:  {act:.20,win:.26, perfect:.048,floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6,rel:1.5}
 };
 /* SP : sorts, rages et dernier assaut par phase (p1, p2, p3a, p3b), valeurs de la fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md (secondes réelles
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
@@ -39,7 +40,7 @@ const SP={p1:{
   rage2:{at:1.8,n:4,hid:2},                                      /* Procession (Difficile) : un égaré caché au 3e rang */
   final:{easy:['ecorce','cortege','roses','ecorce','promeneur'],normal:['ecorce','cortege','roses','liane','ecorce','promeneur'],
          hard:['ecorce','cortege','roses','liane','ecorce','roses','cortege','promeneur']},   /* 5 / 6 / 8 éléments ; les épines du dernier assaut portent toujours une rose */
-  riposte:{dur:1.05,durRage:1.6,hit:.42,dmg:1,dmgPerfect:2},   /* durRage : riposte des contres de rage, plus longue (pause, jamais un rythme) */
+  riposte:{dur:1.05,durRage:1.6,hit:.42,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; durRage : riposte des contres de rage, plus longue (pause, jamais un rythme) */
   ko:{end:10},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
