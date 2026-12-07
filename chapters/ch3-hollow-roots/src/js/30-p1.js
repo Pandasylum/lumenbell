@@ -34,7 +34,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin};
   for(const sp of items)for(const x of sp.th){const th=Object.assign({},x,{ti:base+sp.start+x.dt,ser,sp:sp.nm,res:null,src:0});th.t0=th.ti-x.lead;
-    if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.wait=true;th.t0=now+.25;S.learnTh=th}
+    if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.p=0;th.t0=now+.25;S.learnTh=th}
     ser.th.push(th);S.th.push(th)}
   /* lanceurs : chaque projectile (écorce, épine, rose, liane) part d'un égaré debout tiré au hasard */
   for(const th of ser.th)th.src=pickA();
@@ -66,8 +66,9 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */
 function releaseEvent(d){const D=dgv();let best=null;
-  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
+  for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.rel&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
   if(!best)return;
+  if(best.learn){if(d>=P1.holdMin)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
   if(d>=P1.holdMin)okTh(best,Math.abs(gt-best.ti)<=D.perfect);
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
@@ -101,11 +102,12 @@ function update(dt){
   if(S.mode==='ko'){if(gt-S.koT>P1.ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
-  if(S.held&&gt-S.pressT>dgv().hold){S.tired=true;S.held=false;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
+  if(S.held&&gt-S.pressT>dgv().hold&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
-    if(th.wait){const L=P1.learn;   /* le Promeneur de l'apprentissage attend qu'on maintienne, puis marche jusqu'au contact */
-      if(S.held&&!S.tired&&gt-S.pressT>=L.dome){th.wait=false;th.go=gt;th.ti=gt+L.walk}else th.ti=gt+L.walk}
+    if(th.learn){const L=P1.learn;   /* le Promeneur de l'apprentissage n'avance que tant qu'on maintient chargé, et attend devant le Veilleur */
+      if(S.held&&gt-S.pressT>=P1.holdMin&&gt>=th.t0+L.arrive)th.p=Math.min(1,(th.p||0)+dt/L.walk);
+      th.ti=gt+(1-(th.p||0))*L.walk+1e-3;continue}
     if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act)missTh(th)}
     else if(gt>=th.ti)resolveTap(th)}
   for(const th of S.th)if(th.learn&&th.res&&!th.seen){th.seen=1;if(th.res==='ok'||(S.learnN||0)>=P1.learn.tries)S.learnDone=true}

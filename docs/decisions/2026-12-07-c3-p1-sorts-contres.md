@@ -12,3 +12,8 @@ Validé par Kevin : planche `/mnt/project-files/planches/c3-p1-sorts.html` (« P
 - **Cinématique de fin** : après le tir final, le Veilleur canalise un bouclier immense qui explose ; l'onde les repousse et les couche à son passage ; glas de la cloche de la tour ; plan final (bandes noires, recul, silhouette). Pas de carte « à suivre ».
 
 Valeurs : `SP.p1` (`04-tables.js`) : `pool`, `combo`, `rest`, `cortegeFrom`, `learn`, `groups`, `arrive`, `fx`, `intro`, `end`, `ko.end`.
+
+## Retours Kevin (7 déc., 17 h 50)
+- **Charge et relâcher** : dès qu'on maintient, le dôme se charge (`P1.holdMin` = 0,25 s, plein = éclat d'ambre) ; on peut relâcher dès que le villageois est à portée, `DG.rel` avant le contact (F 1,2 / N 0,9 / D 0,6 s), le halo se referme sur le dôme à ce moment-là et reste allumé. Repoussé, il se couche là où il était.
+- **Apprentissage** : le Promeneur n'avance que tant qu'on maintient chargé, s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ; aucun dégât tant qu'il n'est pas repoussé (pas de garde qui cède pendant l'apprentissage).
+- **Pause** : « Reprendre » répond (la carte et la pause sont montées avant leurs rappels).
