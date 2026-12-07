@@ -14,7 +14,6 @@ const DEC=(()=>{
   const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
   /* pinceau du C1 : traits courts, alpha et épaisseur tirés, clippés dans la forme */
   const brush=(c,path,box,n,col,seed,ang,len,w)=>{const r=rng(seed);c.save();if(path)c.clip(path);c.lineCap='round';for(let i=0;i<n;i++){const x=box[0]+r()*box[2],y=box[1]+r()*box[3],l=len*(.4+r()),a=ang+(r()-.5)*.5;c.strokeStyle=col;c.globalAlpha=.25+r()*.75;c.lineWidth=w*(.4+r());c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+(r()-.5)*5,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}c.restore()};
-  const glow=(c,x,y,r,rgb,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(.35,'rgba('+rgb+','+a*.4+')');g.addColorStop(1,'rgba('+rgb+',0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
   const poly=(c,pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
   /* palette : valeurs et saturation du C1, teinte du Bois-Sourd ; l'horizon se réchauffe en ocre comme celui du C1 en rose */
   const PAL={
@@ -54,7 +53,7 @@ const DEC=(()=>{
     const r=rng(5);
     c.fillStyle=lin(c,0,0,0,GY,PAL.sky);c.fillRect(0,0,W,H);
     for(let i=0;i<110;i++){const x=r()*W,y=r()*r()*240;c.fillStyle='rgba(236,240,214,'+(.12+r()*.55)+')';c.fillRect(x,y,r()<.9?1:2,1)}
-    const [mx,my,mr]=MOON;glow(c,mx,my,mr*2.5,PAL.halo,.26);
+    const [mx,my,mr]=MOON;[[2.3,.05],[1.8,.06],[1.38,.08]].forEach(([k,a])=>{c.fillStyle='rgba('+PAL.halo+','+a+')';c.beginPath();c.arc(mx,my,mr*k,0,TAU);c.fill()});   /* halo de lune en paliers d'aplats (pas de lueur additive) */
     const m=new Path2D();m.arc(mx,my,mr,0,TAU);c.fillStyle=lin(c,0,my-mr,0,my+mr,[[0,PAL.moon[0]],[.6,PAL.moon[1]],[1,PAL.moon[2]]]);c.fill(m);
     brush(c,m,[mx-mr,my-mr,mr*2,mr*2],52,'rgba(120,124,90,.2)',9,-.5,46,8);
     brush(c,m,[mx-mr,my-mr,mr*2,mr*2],40,'rgba(96,100,74,.2)',19,.9,34,10);
