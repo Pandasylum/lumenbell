@@ -1,0 +1,121 @@
+/* ---------- bruitages du Chapitre III : fichiers Earshot de sounds/ (tools/son-c3/sfx3.py ; le reste est le stock C1 / C2 copié tel quel), docs/decisions/2026-12-07-son-c3-bruitages.md ----------
+   Même modèle que le C2 (04-audio-sfx.js) : SND_FX = nom d'un effet -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)] ;
+   LB.audio.limiter (écart minimal par effet, 4 départs au plus en 0,1 s) ; réglage général SFX_MASTER ; rangés par scène (commun / phase1 / intro / outro : LB.audio.sceneIf, 62-music.js).
+   Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse de repli). Les bruitages restent sous la musique (bus sfx .9, musique .6 × .3 comme au C2, SFX_MASTER .7).
+   Rien n'est lancé depuis la logique des sorts : sfxStep() (appelée par la boucle) lit l'état S (menaces, contre, rages, chute) et joue ce qui vient de changer ; les cinématiques
+   d'intro et d'outro lancent leurs sons par `cue` (LB.cine), aux secondes de CUE3 (table ci-dessous : aucun temps en dur ailleurs). */
+const SFX_MASTER=.7;
+const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,candle:.18,bellDull:.5,eyes:.3};
+const SND_FX={
+  /* le Veilleur (commun) */
+  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
+  charge:[['charge',.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
+  /* les sorts : lancer, éclat, chute */
+  launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.45]],
+  barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.3]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.5]],
+  sprout:[['racines',.22,[.9,1.1]]],seed:[['graine',.35]],burn:[['allumage',.3]],
+  stepLeaf:[['pas-feuilles',.2,[.85,1.15]]],
+  /* les égarés : arrivée, éveil, rage, douleur, chute */
+  roots:[['racines',.4]],awaken:[['murmure',.3]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
+  hum:[['murmure',.3,1.2]],
+  /* les contres, un par sort : départ commun, puis le coup selon le sort */
+  cGo:[['riposte',.35]],cBell:[['cloche',.4]],cShards:[['verre-brise',.35]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
+  cR1:[['braises',.4],['allumage',.35]],cR2:[['contre-onde',.45],['grondement',.35]],cFin:[['explosion',.5]],
+  /* fin de phase : bouclier immense, explosion, glas de la tour */
+  shieldCharge:[['charge',.4,.8]],shieldBoom:[['explosion',.6],['bouclier-brise',.45]],knell:[['glas-court',.5],['clochette',.2,.8]],
+  /* intro et outro */
+  wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.35]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
+  spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.3]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
+  ringClose:[['anneau-tinte',.4],['carillon',.2]],cold:[['vent-froid',.3]],book:[['livre-glace',.4]]
+};
+const sndFire=LB.audio.limiter();   // outil commun (shared/js/12-audio.js), le même que le C1 et le C2
+/* joue les couches de l'effet k ; extra = couche en plus ; vol = facteur de volume ; renvoie vrai si au moins un fichier est parti */
+function sfx(k,vol,extra){
+  const L=SND_FX[k],A=LB.audio;if(!L||!A.ctx||!A.sound)return false;
+  const t=A.now();if(!sndFire(k,SND_GAP[k]||SND_GAP.def))return true;
+  let ok=false;
+  for(const c of extra?L.concat([extra]):L){if(!A.has(c[0]))continue;
+    const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
+    if(A.play(c[0],{vol:c[1]*SFX_MASTER*(vol==null?1:vol),rate:r,when:t+(c[3]||0)}))ok=true}
+  return ok}
+/* quand : décalage (s) avant l'impact où le geste se voit, par sorte de menace (lancer de l'égaré) */
+const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[.6,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[.5,'sprout'],brose:[.5,'sprout']};
+const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPetals',r1:'cR1',r2:'cR2',fin:'cFin'};
+const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
+/* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
+function sfxStep(){
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],ia:[],ig:[],is:[]});
+  const m=S.mode;
+  if(m==='intro'){introSfx(z);return}
+  if(m!=='play'&&m!=='ko'&&m!=='dead')return;
+  /* le geste : appui = la garde se lève ; tenir = la lumière se charge */
+  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}
+  if(S.held&&gt-S.pressT>=P1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  /* les menaces : lancer, pas des villageois, résultat */
+  for(const th of S.th){
+    const lc=LAUNCH[th.k];
+    if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(th.seed?'seed':lc[1])}
+    if(!th.res&&(th.k==='vill'||th.k==='hid')){
+      const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
+      if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
+    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+  if(S.perfects>z.perf)z.perf=S.perfects;
+  /* Semis (Difficile) : une épine bloquée parfaitement brûle sa graine */
+  if(S.burn!==z.burn){z.burn=S.burn;if(S.burn)sfx('burn')}
+  /* les égarés qui arrivent : racines puis éveil, rage, contres */
+  const A=P1.arrive;
+  for(let i=0;i<9;i++){const a=S.arr[i];if(a<-50||a>1e8)continue;
+    if(!z.ar[i]&&gt>=a+A.walk){z.ar[i]=1;sfx('roots')}
+    if(!z.ag[i]&&gt>=a+A.walk+A.roots){z.ag[i]=1;sfx('awaken')}}
+  if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
+  if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);sfx('bossHit')}
+  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
+  if(m==='ko')koSfx(z)}
+/* résultat d'une menace (th.res fixé par la logique) */
+function resultSfx(th,z){const r=th.res,k=th.k;
+  if(r==='miss'){sfx('hurt');return}
+  if(r==='bad'){sfx('villFall');return}
+  if(r==='err'){sfx('block');sfx('roseBurst');return}
+  if(r!=='ok')return;
+  if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
+  if(th.g==='rel'){sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
+  sfx('block',1,S.perfects>z.perf?SND_FX.perfect[0]:null);
+  if(k==='ecorce')sfx('barkBreak');
+  else if(k==='thorn'||k==='back')sfx('thornStick');
+  else if(k==='liane'||k==='lianeB')sfx('vineDrop');
+  else if(k==='hid')sfx('rootsBreak')}
+/* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
+function koSfx(z){const E=P1.end,u=gt-S.koT;
+  if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
+  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom')}
+  for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
+  if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
+/* cinématique d'entrée de la phase : trois villageois entrent, leurs racines jaillissent, le meneur fredonne (temps de SP.p1.intro) */
+function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;
+  for(let j=0;j<3;j++){const a=I.from+j*I.step;
+    if(ct>=a&&ct<a+I.walk&&ct>=(z.is[j]||0)){z.is[j]=ct+STEP_EVERY;sfx('stepLeaf')}
+    if(!z.ia[j]&&ct>=a+I.walk+I.wait){z.ia[j]=1;sfx('roots')}
+    if(!z.ig[j]&&ct>=a+I.walk+I.wait+I.roots){z.ig[j]=1;sfx('awaken')}}
+  if(!z.hum&&ct>=I.hum[0]){z.hum=1;sfx('hum')}}
+/* ---------- intro et outro du chapitre : secondes dans le carton (CINE3_D), sons de la table SND_FX ----------
+   CUE3[intro|outro][carton] = liste [seconde, effet] ; un pas marche toutes les STEP_EVERY secondes. Les cartons durent au moins LB.CINE_T.min (6 s). */
+const stepsAt=(a,b,e)=>{const o=[];for(let t=a;t<b-1e-6;t+=e||STEP_EVERY)o.push([+t.toFixed(2),'stepLeaf']);return o};
+const CUE3={
+  intro:[
+    [[.1,'wind']],                                                                                                                                            /* A : la forêt, le vent */
+    [...[0,1,2].flatMap(i=>stepsAt(CT.b.t0+i*CT.b.step,CT.b.t0+i*CT.b.step+CT.b.walk)),...[0,1,2].map(i=>[+(CT.b.t0+i*CT.b.step+CT.b.walk+CT.b.drop).toFixed(2),'sheaf'])],   /* B : le cortège de bougies, les gerbes posées */
+    [[1.1,'bellDull'],[5.6,'bellDull']],                                                                                                                       /* C : la cloche muette */
+    [[CT.d.perdu,'candleOut'],[CT.d.debut,'transform'],...[0,1,2,3].map(i=>[+(CT.d.yeux[0]+i*CT.d.yeux[1]).toFixed(2),'eyes'])],                                /* D : la bougie s'éteint, la transformation, les yeux */
+    [[.3,'swell'],...stepsAt(0,CT.e.walk)]                                                                                                                     /* E : le Veilleur entre dans le bois, le titre */
+  ],
+  outro:[
+    [[.3,'raise'],[CT.o1.spark[0],'spark'],[CT.o1.ig,'ignite'],[CT.o1.clochette[0],'chime']],                                                                  /* 1 : la lanterne rallumée */
+    [[.2,'morning'],...stepsAt(CT.o2.t0+.2,CT.o2.t0+CT.o2.marche,.62)],                                                                                         /* 2 : le matin, ils rentrent */
+    [[CT.o3.mont[0],'towerLight'],...Array.from({length:CT.o3.n},(_,i)=>[+(CT.o3.cercle[0]+i*CT.o3.cercle[1]).toFixed(2),'candle']),[+(CT.o3.cercle[0]+CT.o3.n*CT.o3.cercle[1]).toFixed(2),'ringClose']],   /* 3 : la tour, le cercle de bougies */
+    [...CT.o4.glas.map(t=>[t,'knell']),...CT.o4.clochette.map(t=>[t,'chime'])],                                                                                /* 4 : le glas et la clochette du Sonneur */
+    [[.1,'cold']],                                                                                                                                             /* 5 : le nord, le vent froid */
+    [[.2,'book']]                                                                                                                                              /* 6 : le livre de glace */
+  ]};
+/* les cues de LB.cine : [avancement p du carton, fn] ; p = seconde / durée du carton */
+const cues3=(k,i)=>{const d=Math.max(LB.CINE_T.min,CINE3_D[k][i]);return CUE3[k][i].map(([s,e])=>[s/d,()=>sfx(e)])};

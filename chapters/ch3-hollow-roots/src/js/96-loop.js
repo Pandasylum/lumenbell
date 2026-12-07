@@ -27,7 +27,7 @@ function loop(now){
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   if(!$('menu').hidden)return;
   if(!S.paused)gt+=dt;
-  if(!S.paused)update(dt);
+  if(!S.paused){update(dt);sfxStep()}
   drawScene(ctxMain,gt)}
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
