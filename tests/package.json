@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "smoke": "node smoke.js ch1",
-    "fonts": "node fonts-offline.js"
+    "fonts": "node fonts-offline.js",
+    "da": "node da-static.js"
   },
   "dependencies": {
     "playwright": "^1.48.0"

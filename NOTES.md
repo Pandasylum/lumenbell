@@ -97,3 +97,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - C3 (7 déc.) : textes des cartes de la phase I (entrée, fin, défaite) en FR+EN, récit seul (docs/decisions/2026-12-07-c3-textes-cartes-p1.md).
 - C3 : Veilleur aligné sur C1/C2 : échelle 1, pieds sur le sol du décor (y 432), x 230 ; ligne de combat P1 recalée (contacts, ronces, impacts). À valider sur APK.
 - 2026-12-07 : CI C3 : ch3-p1.js en matrice easy/normal/hard (3 jobs parallèles), ~11 min -> ~4-5 min. Couverture inchangée.
+
+- 2026-12-07 : règle DA (C1 fait foi) écrite dans CLAUDE.md et docs/DA-REGLES.md ; tests/da-static.js (cliquet dégradés/halos, étape ajoutée à la CI) ; recensement C2 dans docs/AUDIT-DA-C2.md. Aucun visuel modifié.
