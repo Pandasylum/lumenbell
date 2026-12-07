@@ -94,3 +94,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 7 déc. · C3 bruitages : 64-sfx.js (SND_FX, sfxStep lit S, CUE3 pour intro/outro via cue de LB.cine), sounds/ rangés par scène, scripts tools/son-c3/sfx3.py. Test : tests/ch3-p1.js normal.
 - C3 (7 déc.) : relié au hub ; unlocked()/READY dans 02-core.js ; tests/hub.js attend la tour III « play ».
 - C3 (7 déc.) : écarts au commun corrigés : offre d'aide à la 3e défaite en Facile, barre de récupération (aide), rng/mk/lp via LB.da. Gardés locaux : halo de relâcher (mécanique propre au C3), lueurs glow/gl (dégradé validé, différent de LB.da.glow), coque CSS (copie, décision antérieure), calque de décor animé à 24 i/s (LB.cacheLayer est pour du statique).
+- C3 (7 déc.) : textes des cartes de la phase I (entrée, fin, défaite) en FR+EN, récit seul (docs/decisions/2026-12-07-c3-textes-cartes-p1.md).
