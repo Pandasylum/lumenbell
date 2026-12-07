@@ -3,7 +3,7 @@
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés')};
 function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
   return Object.assign({dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
-    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],hitI:-1,hitT:-9,sid:0,rc:0,di:{},g0:0,
+    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[1e9,1e9,1e9,-99,-99,-99,1e9,1e9,1e9],learnN:0,cfx:null,sid:0,rc:0,di:{},g0:0,
     cortN:0,learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,1),LB.BOSS_RULES.finalHp));
@@ -18,10 +18,15 @@ function showMenu(){
   hideCard2();LB.pause.hide();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
-function startRun(dk){S=fresh(dk);S.mode='card';hideMenu();hud();introCard()}
+/* cinématiques d'entrée et de fin (40-draw.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
+const cineKey=k=>LB.key('cine-p1'+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
+function startRun(dk){S=fresh(dk);hideMenu();hud();S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')}
+function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
+function endKo(){LB.store.set(cineKey('out'),'1');$('skip').hidden=true;clearedCard()}
+function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}
 function introCard(){S.mode='card';showCard({eye:PH1.eye(),title:PH1.boss(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
-function die(){S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
+function die(){$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){showCard({eye:_('Defeat · Phase I','Défaite · Phase I'),title:PH1.boss(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu})}
 function clearedCard(){showCard({eye:_('Phase I cleared','Phase I terminée'),title:PH1.boss(),go:_('Menu','Menu'),onGo:showMenu})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh;S=fresh(S.dk);S.learnDone=keep;hideCard();hideMenu();hud();beginPlay()}

@@ -15,28 +15,42 @@ const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
   guard:{normal:1.4,hard:1.5}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
-  holdMin:.3,                  /* tenue minimale avant de relâcher au contact */
+  holdMin:.25,                 /* charge : dès qu'on maintient (un simple tenir), la lumière se charge en holdMin s */
+  charge:2,                    /* puis la charge reste active charge s ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
-  liane:{at:1.8,again:.9,n:{easy:1,normal:1,hard:2}},
+  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:2}},   /* pull : piège (Kevin, 7 déc.) : bloquée, la liane tombe au sol ; pull s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage */
   cortege:{n:{easy:2,normal:3,hard:4},hid:{easy:[],normal:[1],hard:[1,3]}},
   promeneur:{n:{easy:1,normal:1,hard:2},hid:{easy:[],normal:[],hard:[1]}},
   semis:{delay:1.8,max:2},
-  /* séries : un contre par série, sur le dernier sort. Facile : un sort par série ; Normal : 3 simples sur 6 avant la rage 1, que des combos après ; Difficile : combos de 2, de 3 après la rage 2 */
-  series:{
-    easy:[[['ecorce'],['roses'],['liane'],['cortege'],['promeneur']]],
-    normal:[[['ecorce'],['roses'],['liane'],['ecorce','liane'],['roses','promeneur'],['cortege'],['ecorce','roses']],
-            [['ecorce','ecorce','cortege'],['roses','promeneur'],['liane','ecorce'],['cortege','roses']]],
-    hard:[[['ecorce','liane'],['roses'],['liane','roses'],['ecorce','roses','promeneur'],['cortege','ecorce'],['cortege','liane']],
-          [['ecorce','liane'],['roses','promeneur'],['cortege','ecorce'],['liane','roses'],['ecorce','promeneur'],['cortege','liane']],
-          [['ecorce','ecorce','cortege'],['roses','ecorce','promeneur'],['liane','roses','cortege'],['ecorce','liane','promeneur']]]},
+  /* séries, même mécanique que le C2 (PHARE_COMBO, 40-boss-drowned-beacon.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
+     au hasard dans la liste de l'étape (0 avant la rage 1, 1 après, 2 après la rage 2), puis autant de sorts différents tirés au hasard ; un contre par série.
+     Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : combos de 2, de 3 après la rage 2.
+     rest : Difficile, pause de plus avant la série qui suit un combo (comme SP.rest.hard du C2). Aucun multiplicateur de vitesse. */
+  pool:['ecorce','roses','liane','cortege','promeneur'],
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
+  rest:{hard:.6},
+  cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
+  /* apprentissage du relâcher (comme BEACON_LEARN du C2) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
+     que tant qu'on maintient chargé (walk s de marche en tout), s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ;
+     aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jamais au « Réessayer la phase » ; on = difficultés concernées. */
+  learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
   rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2},   /* Sentier de ronces : la 3e est une rose */
   rage2:{at:1.8,n:4,hid:2},                                      /* Procession (Difficile) : un égaré caché au 3e rang */
   final:{easy:['ecorce','cortege','roses','ecorce','promeneur'],normal:['ecorce','cortege','roses','liane','ecorce','promeneur'],
          hard:['ecorce','cortege','roses','liane','ecorce','roses','cortege','promeneur']},   /* 5 / 6 / 8 éléments ; les épines du dernier assaut portent toujours une rose */
-  riposte:{dur:1.05,hit:.42,dmg:1,dmgPerfect:2},
-  ko:{step:.28,end:3.4},       /* fin de phase : les égarés se couchent un à un (0,28 s), puis la carte */
+  riposte:{dur:1.05,durRage:1.6,hit:.42,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; durRage : riposte des contres de rage, plus longue (pause, jamais un rythme) */
+  ko:{end:10},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
-  groups:[[0,1,2],[3,4,5],[6,7,8]], size:.6, arrive:{delay:.35,step:.4,dur:1.3},                       /* la bande : neuf égarés ; chaque PV perdu en couche un (le meneur en dernier) */
+  /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
+     arrive : renforts, ils entrent en villageois (walk), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; delay, step = départs */
+  groups:[[3,4,5],[6,7,8],[0,1,2]], arrive:{delay:.35,step:.4,walk:.5,roots:.4,grow:.4,dur:1.3},
+  /* rendu (planche c3-p1-sorts) : villageois qui entrent à walkFrom (x) ; keep = un effet résolu reste à l'écran ; len = durée visuelle de chaque contre */
+  fx:{walkFrom:690,keep:2.2,len:{bell:2,shards:2,ray:2,wave:2,petals:2,r1:2.6,r2:2.8,fin:1.3}},
+  /* cinématique d'entrée (s) : arr(j) = from + j*step, ils marchent walk s en villageois, puis roots et grow ; meneur qui fredonne (hum), recul (cam) */
+  intro:{dur:10,from:2.8,step:.6,walk:1.8,wait:.2,roots:.45,grow:.55,hum:[7.1,7.4,8.3],cam:[[0,1.6,50,382],[2.8,1.55,190,382],[3.4,1.3,700,340],[7,1.3,700,340],[8.6,1,480,270]],bars:[8.4,.7]},
+  /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
+     (speed px/s) les repousse (push px) et les couche (lie s) ; glas de la cloche de la tour ; plan final (zoom de z à 1 en camT s) */
+  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.1,glas:3.7,plan:4.5,camT:3.6,z:1.75},
 },p2:{},p3a:{},p3b:{}};
