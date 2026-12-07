@@ -38,7 +38,7 @@ const FX3=(()=>{
     if(lit>0){const f=.85+.15*Math.sin(t*14);c.fillStyle=FL+lit+')';c.beginPath();c.ellipse(0,24,3.4,9*f*lit,0,0,7);c.fill()}
     c.restore()}
   /* flou sans ctx.filter : réductions puis agrandissements lissés, par moitiés (méthode du Chapitre I et du Chapitre II) */
-  const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+  const mk=LB.da.mk;
   function blur(src,r){const CW=src.width,CH=src.height;let w=CW,h=CH,e=src;const t=Math.max(1,Math.round(r)),pas=[];
     for(let k=1;k<t;k*=2){w=Math.max(8,Math.round(w/2));h=Math.max(8,Math.round(h/2));pas.push([w,h])}
     pas.forEach(([a,b])=>{const n=mk(a,b),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(e,0,0,a,b);e=n});

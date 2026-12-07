@@ -32,7 +32,7 @@ LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
 const HUB_CH=[
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
-  {n:3,title:'Hollow Roots',soon:true,bell:{rate:.749,vol:.7,lp:1600}}
+  {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}
 ];
 const HUB_T={
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)

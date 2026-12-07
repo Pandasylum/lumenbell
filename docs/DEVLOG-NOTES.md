@@ -636,3 +636,4 @@
 - C3 : le menu s'ouvre sur la forêt, des ramures de cerf et des yeux dans la brume, le Veilleur au bord.
 - C3 : une intro de cinq plans (cortège de villageois, cloche muette, Sonneur qui chante) puis une fin en six plans qui s'achève sur « Frostbound ».
 - C3 : la berceuse du Sonneur bat dans le menu, l'intro, l'outro et le combat des égarés, avec une cloche muette qui marque la pulsation.
+- Le Chapitre III s'ouvre depuis la Couronne (tour III) dès le Chapitre II terminé ; les phases II et III restent fermées tant que la I n'est pas finie.

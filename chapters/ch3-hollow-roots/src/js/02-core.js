@@ -4,6 +4,10 @@ const $=LB.$;
 LB.setup({id:'ch3',audio:{master:.75,sfx:.9,mus:.3}});
 const _=LB._;
 const endSeen=LB.endSeen;
+/* Déblocage des phases, comme au C2 (clé lb-ch3-unl, écrite à chaque phase terminée) : la phase N+1 s'ouvre quand la N est finie. READY = phases
+   jouables aujourd'hui (seule la I) : à relever quand la II et la III arrivent. */
+const READY=1;
+const unlocked=()=>Math.min(READY,Math.max(1,+LB.store.get(LB.key('unl'),1)||1));
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
@@ -11,7 +15,7 @@ const CHAPTER={n:3,id:'ch3',
   menu:{bg:'#050905',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>''},
   player:()=>_('The Watcher','Le Veilleur'),help:{},
-  trialOpen:()=>false,endSeen:()=>true,   /* PROVISOIRE : ▶ Outro ouvert tant que les phases II et III n'existent pas, pour juger l'outro ; remettre endSeen (vraie fin) à l'arrivée de la fin */
+  trialOpen:()=>false,endSeen,   /* vraie fin vue (lb-ch3-end, écrite à la victoire de la phase III) : ouvre ▶ Outro */
   best:()=>0,fmt:t=>String(t)
 };
 const W=960,H=540;
