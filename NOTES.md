@@ -87,3 +87,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-07 · C3 lot 1 : squelette Hollow Roots (chapters/ch3-hollow-roots, site/ch3 non relié au hub), tables PULSE/DG/SP, DIFFS sur LB.BOSS_DIFF sans override. Ordre des lots dans le fil du 7 déc.
 
 - 2026-12-07 · C3 lot P1 : phase I jouable (chapters/ch3-hollow-roots : 30-p1.js logique et gestes, 40-draw.js dessin, 08-boss.js la bande, 06-da.js décor). Test : `node tests/ch3-p1.js` (bot, 3 difficultés). Corrige aussi le commentaire non fermé de page/style.css du squelette (palette jamais appliquée). Non relié au hub.
+- CI (7 déc.) : périmètre `ch3` séparé (job « Tests · Chapitre III », `tests/ch3-p1.js`), déclenché seulement par chapters/ch3-hollow-roots/**, tests/*ch3* ou lancement manuel ; hors de « tous les périmètres ». Artefact `jeu-apercu` : ajoute `site/ch3/index.html` (C3 non relié au hub : ouvrir ch3/index.html directement).
