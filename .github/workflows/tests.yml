@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       scopes:
-        description: 'Périmètres à tester (shared ch2 hub)'
+        description: 'Périmètres à tester (shared ch2 ch3 hub ; ch3 seulement à la demande)'
         type: string
         default: 'shared ch2 hub'
       bot:
@@ -46,6 +46,9 @@ jobs:
   # Sur lancement manuel : l'entrée « scopes ».
   #   shared/**, build/**, tests/** (sauf tests/*ch2*), ce workflow  -> tous les périmètres
   #   tests/*ch2*                                 -> ch2
+  #   tests/*ch3*                                 -> ch3 (jamais inclus dans « tous les périmètres »)
+  #   chapters/ch3-hollow-roots/**                -> ch3
+  #   site/ch3/**                                 -> rien de plus (régénéré depuis les sources ch3)
   #   site/ch2/**                                 -> rien de plus (régénéré depuis les sources ch2)
   #   chapters/ch2-silent-bells/**                -> ch2
   #   site/**                                     -> hub
@@ -79,6 +82,9 @@ jobs:
             case "$f" in
               # Le premier motif qui correspond gagne : les cas précis passent avant les cas larges.
               tests/ch2-*|tests/*ch2*) S="$S ch2" ;;
+              tests/*ch3*) S="$S ch3" ;;
+              chapters/ch3-hollow-roots/*) S="$S ch3" ;;
+              site/ch3/*) ;;  # sortie régénérée du Chapitre III : déjà couverte par ch3 et par le build de « smoke »
               shared/*|build/*|tests/*|.github/workflows/tests.yml) S="$S $ALL" ;;
               chapters/ch2-silent-bells/*) S="$S ch2" ;;
               site/ch2/*) ;;  # sortie régénérée du Chapitre II : déjà couverte par ch2 et par le build de « smoke »
@@ -126,8 +132,8 @@ jobs:
         run: |
           node smoke.js ch1
           node fonts-offline.js
-      # site/index.html : le hub ; site/ch1, site/ch2 : les chapitres ouverts depuis le hub (lien Retour) ; site/ch1/sounds/ : les sons du Chapitre I (un .js par groupe, à déposer avec la page)
-      - name: Apercu du jeu (hub et Chapitres I et II)
+      # site/index.html : le hub ; site/ch1, site/ch2, site/ch3 (C3 : non relié au hub, ouvrir ch3/index.html directement) : les chapitres ouverts depuis le hub (lien Retour) ; site/ch1/sounds/ : les sons du Chapitre I (un .js par groupe, à déposer avec la page)
+      - name: Apercu du jeu (hub et Chapitres I, II et III)
         uses: actions/upload-artifact@v4
         with:
           name: jeu-apercu
@@ -136,6 +142,7 @@ jobs:
             site/ch1/index.html
             site/ch1/sounds/*.js
             site/ch2/index.html
+            site/ch3/index.html
           retention-days: 14
           if-no-files-found: error
 
@@ -502,6 +509,50 @@ jobs:
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node title.js
 
+  # Chapitre III : périmètre séparé, ne tourne que si des fichiers du C3 (ou tests/*ch3*) changent, ou en manuel (scopes « ch3 »).
+  tests-ch3:
+    name: Tests · Chapitre III
+    needs: changes
+    if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Chapitre III (phase I, trois difficultés)
+        working-directory: tests
+        run: |
+          t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
+          t node ch3-p1.js
+
   tests-hub:
     name: Tests · hub
     needs: changes
@@ -550,7 +601,7 @@ jobs:
   # Job final : c'est lui qui s'appelle « Tests ». Il échoue si un job amont échoue ou est annulé ; un job ignoré (périmètre non demandé) ne le fait pas échouer.
   tests:
     name: Tests
-    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2-build, tests-ch2-2, tests-ch2-2-annonces, tests-ch2-2-maquettes, tests-ch2-2-bot, tests-ch2-3, tests-hub]
+    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2-build, tests-ch2-2, tests-ch2-2-annonces, tests-ch2-2-maquettes, tests-ch2-2-bot, tests-ch2-3, tests-ch3, tests-hub]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
