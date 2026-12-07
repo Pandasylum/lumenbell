@@ -83,3 +83,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-06 · son C2 lot 3 : sons Earshot des nouveaux sorts et contres de la P3 (planche PR 259), 7 fichiers phase3.
 
 - 2026-12-06 : intro C1 sur mobile, image recalée sur la musique (shared/js/24-cine.js), à tester sur APK.
+
+- 2026-12-07 · C3 lot 1 : squelette Hollow Roots (chapters/ch3-hollow-roots, site/ch3 non relié au hub), tables PULSE/DG/SP, DIFFS sur LB.BOSS_DIFF sans override. Ordre des lots dans le fil du 7 déc.

@@ -225,3 +225,5 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-06 : cinématiques, horloge réelle + canvas à 1 pixel sur tactile (docs/decisions/2026-12-06-cine-horloge-reelle.md)
 
 - 2026-11-25 : C3 Hollow Roots, sorts, rages et systèmes de Difficile v2 finale, documentation seule (docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md).
+
+- 2026-12-07 : C3 lot 1 squelette moteur, non relié au hub (chapters/ch3-hollow-roots/NOTES.md).

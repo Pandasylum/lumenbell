@@ -1,0 +1,11 @@
+# Ordre d'assemblage du Chapitre III (= ordre d'execution, une seule IIFE). Voir build/assemble.py.
+page/head.html
+page/style.css
+page/body.html
+js/00-open.js
+@shared
+js/02-core.js
+js/04-tables.js
+js/72-flow.js
+js/96-loop.js
+page/end.html

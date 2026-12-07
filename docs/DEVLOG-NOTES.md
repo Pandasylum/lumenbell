@@ -625,3 +625,5 @@
 - Chapitre II, entrées et fins de phase : les coups lourds secouent l'écran et sonnent plus fort ; dans l'outro, le sol tremble et chaque choc se sent.
 - Chapitre II, Phare Noyé : quand la Sans-Fond fait sonner la cloche, chaque glas et la cloche qui se fêle ont leur son.
 - Chapitre II, Sans-Fond : plus de trait clair sur la ligne d'eau entre deux balayages du faisceau.
+
+- 7 déc. · C3 : rien de jouable encore (squelette interne, hors du hub).

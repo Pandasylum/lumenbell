@@ -20,7 +20,7 @@ SRC = SITE / "src"
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
-CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells")]
+CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots")]
 
 def hub_source():
     out, own = [], set()
