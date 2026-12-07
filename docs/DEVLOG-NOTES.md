@@ -640,3 +640,5 @@
 - Le Chapitre III s'ouvre depuis la Couronne (tour III) dès le Chapitre II terminé ; les phases II et III restent fermées tant que la I n'est pas finie.
 Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'aux chapitres I et II.
 - Son : les musiques des Chapitres II et III s'entendent au même volume que celles du Chapitre I (elles étaient environ 13 dB plus basses).
+
+- Rien de visible pour l'instant : la règle « le rendu du Chapitre I fait foi » (décors, sorts, contres) est désormais écrite et surveillée par la CI ; le Chapitre II sera repris phase par phase sur planche validée.

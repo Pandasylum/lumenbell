@@ -2,6 +2,9 @@
 
 Jeu canvas HTML5, combats de boss. Ne lis rien d'office : seulement les fichiers nommés par le prompt, puis grep ciblé. Pas de lecture d'`archives/`. Tests, CI et gabarit de prompt : `docs/PROMPTS.md`.
 
+## DA : le Chapitre I fait foi pour le rendu
+Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le rendu du C1 (aplats, pinceau clippé, liseré clair, une lumière chaude, calques pré-rendus). Critères et fichiers de référence : `docs/DA-REGLES.md`. Aucun graphique codé sans planche validée par Kevin ; la CI (`tests/da-static.js`) interdit d'ajouter dégradés et halos. Ne jamais écrire « conforme » sans avoir comparé à la référence.
+
 ## Règles
 1. Le dépôt est la seule référence : pars de la dernière version de la branche.
 2. Un périmètre par session. Besoin touchant le moteur ou le héros : l'écrire dans `DEMANDES.md`.
