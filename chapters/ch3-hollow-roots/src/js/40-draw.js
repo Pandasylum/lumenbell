@@ -1,6 +1,5 @@
-/* ---------- dessin de la phase I : décor (calque mis en cache à 24 images/s), la bande (dessin validé c3-boss-p1), les sorts et les contres
+/* ---------- dessin de la phase I : décor (calques fixes de 06-da.js), la bande (dessin validé c3-boss-p1), les sorts et les contres
    (planche validée c3-p1-sorts, pinceau 38-fx.js), le Veilleur commun, cinématiques d'entrée et de fin. Dessin seul : l'état vient de S (30-p1.js). ---------- */
-const DCV=document.createElement('canvas'),DCX=DCV.getContext('2d'),DSC=LB.coarse?.75:1;DCV.width=Math.round(W*DSC);DCV.height=Math.round(H*DSC);let dcT=-9;
 const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
 let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours (rageSpread, rageRip) */
 const resT=th=>th.okT||th.mT||th.ti;
@@ -60,7 +59,7 @@ function bossOv(t){const ov={};
   return ov}
 /* ---------- la bande (dessin de la maquette validée, inchangé), triée en profondeur avec les villageois ---------- */
 function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0;
-  X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(300,60,660,480);X.restore();
+  X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
   web(t,tellK,rgE,IDS.filter(i=>!arrivalOf(i,t)));
   const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
   for(const it of ord){if(it.fn){it.fn();continue}const i=it.i,Q=SL[i],o=ov[i]||{},lie=o.lie||0,a=arrivalOf(i,t);let gk=1;
@@ -323,11 +322,10 @@ function drawOver(t){
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
-  if(now-dcT>1/24||dcT>now){dcT=now;DCX.setTransform(DSC,0,0,DSC,0,0);decor(DCX,W,H,now,{})}
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);X.drawImage(DCV,0,0,W,H);
+  X.save();X.translate(sh,0);decor(X,W,H,now,{});
   bandIds(now);const ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));
