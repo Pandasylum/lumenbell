@@ -8,7 +8,7 @@ function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,1),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:PH1.boss(),head:PH1.eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
-  LB.hud.track(1,{unl:1})}
+  LB.hud.track(1,{unl:unlocked()})}
 let lastCard=null;
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide();lastCard=null}
@@ -23,7 +23,7 @@ const cineKey=k=>LB.key('cine-p1'+k),cineSeen=k=>LB.store.get(cineKey(k),'0')===
 /* intro du chapitre (66-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
 function startRun(dk){S=fresh(dk);hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
 function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
-function endKo(){LB.store.set(cineKey('out'),'1');$('skip').hidden=true;clearedCard()}
+function endKo(){LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,2)));$('skip').hidden=true;clearedCard()}
 function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}
 function introCard(){S.mode='card';showCard({eye:PH1.eye(),title:PH1.boss(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}

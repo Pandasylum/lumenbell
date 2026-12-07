@@ -91,3 +91,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 7 déc. · C3 P1 : planche des sorts portée en jeu (38-fx.js pinceau, 40-draw.js dessin et cinématiques, 30-p1.js combos C2 et apprentissage). Test : `node tests/ch3-p1.js` (attend les deux cinématiques).
 - 7 déc. · C3 menu/intro/outro : 60-da-scenes.js (outils), 61-menu-scene.js (fond du menu), 66-cine.js (intro 5 plans, outro 6 plans). Légende chantée `song` dans 24-cine.js. `endSeen` provisoire (02-core.js). Sans son.
 - 7 déc. · C3 musique : 62-music.js (MUSIC3, comme 60-music.js du C2) ; sons dans chapters/ch3-hollow-roots/sounds/ ; P2 et P3 prêtes mais pas reliées (wantKey). Scripts tools/son-c3/.
+- C3 (7 déc.) : relié au hub ; unlocked()/READY dans 02-core.js ; tests/hub.js attend la tour III « play ».

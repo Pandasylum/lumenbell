@@ -1,4 +1,4 @@
-# C3 · Planche P1 validée (`docs/planches/c3-p1.html`)
+# C3 · Planche P1 validée (`archives/planches/c3-p1.html` (archivée))
 
 Validée par Kevin le 7 décembre 2026 : premier jet des gestes, contres et lisibilité (5 sorts, rages Sentier de ronces et Procession, dernier assaut, système Semis), sur le décor validé. Les skins définitifs (égaré, villageois, ronces, rose, épine) s'affinent au code.
 

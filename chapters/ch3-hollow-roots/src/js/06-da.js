@@ -1,6 +1,5 @@
 /* ---------- DA du C3 : décor (égarés : 08-boss.js ; villageois, sorts, contres : 38-fx.js) (portés de la planche validée docs/planches/c3-da.html et c3-p1.html, 7 déc. 2026) ---------- */
 const LR=(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(','))(LB.BRAND.lantern);
-const PAL={top:'#04101a',mid:'#0b3a3e',src:'#f0ffb0',mat:'#030a06',acc:'#b9cf5a',petal:'#cfe0b0',moss:'#3a7a3c',lant:LB.BRAND.lantern,lant2:'#fffbe3'};
 const R=(n=>()=>{n=(n*16807)%2147483647;return n/2147483647});
 function rng(s){let n=s;return()=>{n=(n*16807)%2147483647;return n/2147483647}}
 const Lm=(a,b,t)=>a+(b-a)*t;

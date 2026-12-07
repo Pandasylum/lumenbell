@@ -79,7 +79,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
  // 1. profils
  const P=[['vierge',{},['play','closed','closed','closed','closed','closed']],
   ['I termine',{'lb-ch1-end':'1'},['done','play','closed','closed','closed','closed']],
-  ['I et II termines',{'lb-ch1-end':'1','lb-ch2-end':'1'},['done','done','soon','closed','closed','closed']],
+  ['I et II termines',{'lb-ch1-end':'1','lb-ch2-end':'1'},['done','done','play','closed','closed','closed']],
   ['II sans I',{'lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed']],
   ['ancienne cle eb-end',{'eb-end':'1'},['done','play','closed','closed','closed','closed']],
   ['cle partielle (I a 0, II a 1)',{'lb-ch1-end':'0','lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed']],
@@ -111,7 +111,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const col=await pg.evaluate(()=>getComputedStyle(document.getElementById('hcName')).color);check(col==='rgb(255, 122, 43)',tag+' : nom dans la couleur du chapitre '+col);
   await pg.keyboard.press('Escape');await pg.waitForTimeout(50);C=await cardInfo(pg);check(!C.open&&await focusN(pg)===1,tag+' : Echap ferme la carte, focus sur la tour');
   await pg.click('.tw[data-n="3"]');await pg.waitForTimeout(100);C=await cardInfo(pg);
-  check(C.open&&C.name==='Hollow Roots'&&C.soon===(F?'À venir':'Coming soon')&&C.go==='',tag+' : carte III '+JSON.stringify(C));
+  check(C.open&&C.name==='Hollow Roots'&&!C.soon&&C.go===(F?'Entrer':'Enter'),tag+' : carte III '+JSON.stringify(C));
   await pg.mouse.click(5,300);await pg.waitForTimeout(50);check(!(await cardInfo(pg)).open,tag+' : toucher a cote ferme la carte');
   await pg.click('.tw[data-n="5"]',{force:true});await pg.waitForTimeout(50);check(!(await cardInfo(pg)).open,tag+' : tour fermee : rien');
   const cc=await pg.evaluate(()=>{const r=document.getElementById('core').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});
@@ -283,7 +283,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
    check((await cardInfo(pg)).open,tag+' : carte gardee a la rotation')}
   console.log(tag.padEnd(30),'figure',G.fig,'px');await ctx.close()}
  // 4b. les six tours : copie temporaire du hub (six chapitres, toutes les tours ouvertes) ; la carte de chacune, a chaque taille
- {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',soon:true,bell:{rate:.749,vol:.7,lp:1600}}",B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
+ {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}",B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
    six=src.replace(A3,A3+",{n:4,title:'Test Four'"+B+",{n:5,title:'Test Five'"+B+",{n:6,title:'Test Six'"+B).replace("prev=st[n]==='done'","prev=true"),
    f=null;
   check(six!==src&&six.includes('prev=true')&&six.includes("{n:6,title:'Test Six'"),'six tours : copie de test non construite');SIX=six;
