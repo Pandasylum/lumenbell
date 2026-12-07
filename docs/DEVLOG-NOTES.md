@@ -645,3 +645,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Rien de visible pour l'instant : la règle « le rendu du Chapitre I fait foi » (décors, sorts, contres) est désormais écrite et surveillée par la CI ; le Chapitre II sera repris phase par phase sur planche validée.
 - C3 : la musique de la phase 1 démarre dès l'entrée du boss, pendant la cinématique d'entrée.
 - C3 : la forêt du Bois-Sourd est repeinte dans le style du Chapitre I : une grande lune derrière les égarés, la tour des Racines sur un chemin dallé, des bougies au pied du grand arbre.
+- C3 : le menu montre une ramure de cerf sur la grande lune ; l'intro et l'outro se passent dans la nouvelle forêt, le cortège monte le chemin dallé vers la tour et le Veilleur est à sa taille de combat.
