@@ -15,6 +15,7 @@ js/60-da-scenes.js
 js/61-menu-scene.js
 js/66-cine.js
 js/62-music.js
+js/64-sfx.js
 js/72-flow.js
 js/96-loop.js
 page/end.html

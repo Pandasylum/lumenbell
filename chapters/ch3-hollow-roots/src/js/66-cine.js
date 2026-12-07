@@ -170,7 +170,7 @@ const CINE3=(()=>{
      ['The one who sang was a Bellringer. He rings the bell, and will never leave the tower.','Celui qui chantait était un Sonneur. Il sonne la cloche, et ne quittera plus la tour.'],
      ['Deep in a land the cold has sealed off from the world, another tower is failing.',"Tout au fond d'une contrée que le froid a fermée au monde, une autre tour faiblit."],
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
-  const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i]}));
+  const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{
     intro:LB.cine.create({key:'intro',scenes:mkScenes('intro',intro)}),
     outro:LB.cine.create({scenes:mkScenes('outro',outro)})}
