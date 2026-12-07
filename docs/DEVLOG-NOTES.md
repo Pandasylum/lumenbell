@@ -638,7 +638,9 @@
 - C3 : la berceuse du Sonneur bat dans le menu, l'intro, l'outro et le combat des égarés, avec une cloche muette qui marque la pulsation.
 - C3 : le combat des égarés a ses bruitages (lancers d'écorce, d'épine, de rose et de liane, blocages, relâcher, contres, cri de rage, chute, bouclier qui explose, glas) ; l'intro et la fin aussi (vent, bougies, transformation, lanterne qui s'allume, livre de glace).
 - Le Chapitre III s'ouvre depuis la Couronne (tour III) dès le Chapitre II terminé ; les phases II et III restent fermées tant que la I n'est pas finie.
+- C3 : les cartes de la phase I racontent : gerbes au pied de l'arbre, un bruit au loin à la fin, la forêt qui étouffe le Veilleur à la défaite.
 Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'aux chapitres I et II.
 - Son : les musiques des Chapitres II et III s'entendent au même volume que celles du Chapitre I (elles étaient environ 13 dB plus basses).
 
 - Rien de visible pour l'instant : la règle « le rendu du Chapitre I fait foi » (décors, sorts, contres) est désormais écrite et surveillée par la CI ; le Chapitre II sera repris phase par phase sur planche validée.
+- C3 : la musique de la phase 1 démarre dès l'entrée du boss, pendant la cinématique d'entrée.

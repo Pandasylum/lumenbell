@@ -33,8 +33,8 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play')return'p1';           /* P2 : 'p2' ; P3 : 'p3' (palier = MUSIC3.tierSrc) */
-    return m==='card'||m==='intro'?'menu':null}
+    const m=S.mode;if(m==='play'||m==='intro')return'p1';           /* P2 : 'p2' ; P3 : 'p3' (palier = MUSIC3.tierSrc) */
+    return m==='card'?'menu':null}
   const NEXT={intro:'phase1',phase1:'outro',phase2:'phase3',phase3:'outro',outro:'menu'};
   function scenes(){
     try{const w=wantKey(),sc=GRP[w]||'menu';
