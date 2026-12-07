@@ -642,3 +642,4 @@
 Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'aux chapitres I et II.
 - Son : les musiques des Chapitres II et III s'entendent au même volume que celles du Chapitre I (elles étaient environ 13 dB plus basses).
 - C3 : la musique de la phase 1 démarre dès l'entrée du boss, pendant la cinématique d'entrée.
+- C3 : l'écran « Commencer » après l'entrée du boss disparaît ; le combat démarre à la fin de la cinématique d'entrée.

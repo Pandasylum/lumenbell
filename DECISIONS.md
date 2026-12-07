@@ -241,3 +241,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-07 : textes des cartes C3 phase I validés (docs/decisions/2026-12-07-c3-textes-cartes-p1.md).
 - 2026-12-07 volume musiques C2/C3 calé sur C1 (mus 1, master 1, sfx .675) : docs/decisions/2026-12-07-volume-musiques-c2-c3.md
 - 7 déc. : C3, la musique P1 démarre pendant la cinématique d'entrée de la phase (comme le C1), plus après elle.
+- 7 déc. : C3, écran « Commencer » retiré (le hub débloque le son, comme au C1 et au C2).
