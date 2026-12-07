@@ -637,3 +637,4 @@
 - C3 : une intro de cinq plans (cortège de villageois, cloche muette, Sonneur qui chante) puis une fin en six plans qui s'achève sur « Frostbound ».
 - C3 : la berceuse du Sonneur bat dans le menu, l'intro, l'outro et le combat des égarés, avec une cloche muette qui marque la pulsation.
 - C3 : le combat des égarés a ses bruitages (lancers d'écorce, d'épine, de rose et de liane, blocages, relâcher, contres, cri de rage, chute, bouclier qui explose, glas) ; l'intro et la fin aussi (vent, bougies, transformation, lanterne qui s'allume, livre de glace).
+- Le Chapitre III s'ouvre depuis la Couronne (tour III) dès le Chapitre II terminé ; les phases II et III restent fermées tant que la I n'est pas finie.
