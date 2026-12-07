@@ -1,57 +1,51 @@
-/* ---------- scène du menu du Chapitre III : le Veilleur seul, la ramure du Bois-Sourd devinée dans la brume ----------
-   Maquette validée le 7 décembre 2026 (docs/planches/c3-menu-intro-outro.html). Construite comme celles des Chapitres I et II (61-menu-scene.js) :
-   calques calculés une seule fois au premier affichage du menu ; 30 images/s au plus ; boucle arrêtée dès que le menu se ferme.
-   Mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. Le fond est le décor du combat (decor, sans la tour ni l'arbre) ;
-   titre et boutons sont ceux du menu commun (LB.menu), rien n'est dessiné ici pour eux. Un indice sur le boss sans le montrer : des andouillers
-   qui se dissolvent dans la brume, un regard entre eux, d'autres regards dans les troncs. */
+/* ---------- scène du menu du Chapitre III : le Veilleur seul, la ramure du Bois-Sourd sur la lune ----------
+   Planche validée le 8 déc. 2026 (docs/planches/c3-cine-da.html) : la ramure de cerf se découpe nette sur la lune mate, floue plus bas,
+   mangée par la brume (comme le Colosse devant la lune au menu du Chapitre I). Plus de halo vert. Regards dans le bois, derrière les troncs.
+   Fond = décor du combat (DEC, 06-da.js) sans la tour, le cortège ni la vignette, posée après le Veilleur (échelle 1, x 230, pieds y 432).
+   Calques calculés une seule fois au premier affichage du menu ; 30 images/s au plus ; boucle arrêtée dès que le menu se ferme.
+   Mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. Titre et boutons : menu commun (LB.menu), rien n'est dessiné ici. */
 const MS3_T={
-  S:1.5,fps:30,fixe:7,                           /* résolution du calque (1,5 pixel par unité), cadence maximale, instant montré en mouvement réduit (s) */
-  veilleur:{x:170,pose:'idle',scale:1.35,ombre:'rgba(0,0,0,.4)'},
-  ramure:{x:752,y:238,lune:{r:230,r2:120,a:.42,a2:.3},                  /* base du front, halo de brume derrière */
-    calques:[[14,.55],[6,.85],[0,.97]],                                 /* [flou en unités, opacité] */
-    fondu:[.5,.66],crane:{rx:62,ry:50,dy:46},
-    yeux:{y:300,s:1.55,d:19,tilt:.2,a:1,mont:1.6,desc:1.2,decal:1.5},
-    voile:{y:372,sy:.4,r:240,a:.85,rgb:'8,34,28'}},
-  troncs:[[262,338,.5,.55],[372,352,.42,.5],[560,322,.55,.6],[640,368,.62,.7],[884,372,.55,.6],[170,300,.4,.35]],   /* [x, y, échelle, opacité] des paires d'yeux, clignotement décalé */
-  brume:[[300,5,'120,190,160',.20,3,3],[340,6,'110,180,150',.26,9,5]],   /* y, nombre, couleur, opacité, graine, vitesse */
-  ombre:.10
+  S:1.5,fps:30,fixe:7,                                                  /* résolution du calque (1,5 pixel par unité), cadence maximale, instant montré en mouvement réduit (s) */
+  ramure:{y:262,a:.5,calques:[[10,236,262,300,350],[4,null,200,262,318],[0,null,40,228,276]]},   /* base du front ; [flou, début, plein, plein, fin du fondu vertical] du flou au net ; opacité du plus flou */
+  yeux:{y:284,s:1,d:14,decal:1.5,mont:1.6,desc:1.2},                    /* regard entre les bois */
+  brume:{y:318,n:7,a:.42,graine:5,sp:3},
+  troncs:{a:.8,k:.9,pas:3.1,decal:1.4}                                  /* regards dans le bois (SC3.WOOD), clignotement décalé */
 };
 const MSC3=(()=>{
   const S=MS3_T.S,CW=Math.round(W*S),CH=Math.round(H*S),menu=document.getElementById('menu'),cv=document.getElementById('mScene');
   if(!menu||!cv)return null;
   cv.width=CW;cv.height=CH;
-  const c=cv.getContext('2d'),R=MS3_T.ramure;
-  let ram=null,veil=null,raf=0,last=0,t0=0,vivant=false;
-  /* la ramure : deux andouillers à tines qui se ramifient (bois sombre), floutés en trois couches puis effacés vers le bas */
-  function calculer(){
-    const r=rng(11),segs=[];
-    function br(x,y,a,L,w,d,side){const N=9;let cx=x,cy=y,ca=a;const P=[[x,y]];for(let i=0;i<N;i++){ca+=side*(.085-i*.006)+(r()-.5)*.07;cx+=Math.cos(ca)*L/N;cy+=Math.sin(ca)*L/N;P.push([cx,cy])}segs.push({P,w});
-      if(d>0)for(const k of[3,5,7]){const q=P[k],sd=(k%2?1:-1)*side;br(q[0],q[1],ca+sd*(.55+r()*.35),L*(.46+r()*.12),w*.5,d-1,-sd*.8)}}
-    br(R.x-26,R.y,-1.9,330,24,3,1);br(R.x+26,R.y,-1.24,330,24,3,-1);br(R.x-38,R.y+8,-2.55,150,12,2,1);br(R.x+38,R.y+8,-.6,150,12,2,-1);
-    const sil=FX3.mk(CW,CH),s=sil.getContext('2d');s.setTransform(S,0,0,S,0,0);s.lineCap='round';s.strokeStyle='#020806';
-    for(const{P,w}of segs)for(let i=1;i<P.length;i++){s.lineWidth=Math.max(1.4,w*(1-i/P.length*.8));s.beginPath();s.moveTo(P[i-1][0],P[i-1][1]);s.lineTo(P[i][0],P[i][1]);s.stroke()}
-    ram=R.calques.map(([px,al])=>{const e=FX3.mk(CW,CH),x=e.getContext('2d');
-      x.globalAlpha=al;x.drawImage(sil,0,0);
-      if(px){x.globalAlpha=al;x.setTransform(S,0,0,S,0,0);x.fillStyle='#020806';x.beginPath();x.ellipse(R.x,R.y+R.crane.dy,R.crane.rx,R.crane.ry,0,0,7);x.fill();x.setTransform(1,0,0,1,0,0)}   /* le crâne n'existe que flou */
-      const f=px?FX3.blur(e,px*S):e,o=FX3.mk(CW,CH),y=o.getContext('2d');y.drawImage(f,0,0);
-      y.globalCompositeOperation='destination-in';const g=y.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#000');g.addColorStop(R.fondu[0],'#000');g.addColorStop(R.fondu[1],'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,CW,CH);return o});
-    /* le Veilleur seul, pieds au sol, avec son ombre : dessiné une fois (pose fixe) */
-    veil=FX3.mk(CW,CH);const v=veil.getContext('2d'),V=MS3_T.veilleur;
-    v.setTransform(S,0,0,S,0,0);v.fillStyle=V.ombre;v.beginPath();v.ellipse(V.x,FX3.GYW+42,44,7,0,0,7);v.fill();
-    LB.drawWatcher(v,V.x,FX3.GYW+40,V.pose,0,{scale:V.scale,glow:.3})
-  }
+  const c=cv.getContext('2d'),{MOON,WOOD,scene,eyes,mist,veil,VX}=SC3;
+  /* ctx.filter manque à certains WebKit : flou par réductions puis agrandissements (méthode des Chapitres I et II) */
+  const FILTRE=typeof document.createElement('canvas').getContext('2d').filter==='string';
+  function FX3blur(src,r){const CW=src.width,CH=src.height;let w=CW,h=CH,e=src;const t=Math.max(1,Math.round(r)),pas=[];
+    for(let k=1;k<t;k*=2){w=Math.max(8,Math.round(w/2));h=Math.max(8,Math.round(h/2));pas.push([w,h])}
+    pas.forEach(([a,b])=>{const n=LB.da.mk(a,b),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(e,0,0,a,b);e=n});
+    for(let i=pas.length-2;i>=-1;i--){const a=i<0?CW:pas[i][0],b=i<0?CH:pas[i][1],n=LB.da.mk(a,b),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(e,0,0,a,b);e=n}
+    return e}
+  let ram=null,raf=0,last=0,t0=0,vivant=false;
+  function ramure(){const BX=MOON[0],BY=MS3_T.ramure.y,segs=[];
+    /* bois de cerf : deux merrains qui s'ouvrent puis remontent, andouillers vers le haut et vers l'intérieur */
+    const bz=(a,m,b,n)=>{const P=[];for(let i=0;i<=n;i++){const u=i/n;P.push([(1-u)*(1-u)*a[0]+2*(1-u)*u*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*m[1]+u*u*b[1]])}return P};
+    for(const s of[-1,1]){const beam=bz([BX+s*16,BY-8],[BX+s*112,BY-70],[BX+s*78,BY-190],14);segs.push({P:beam,w:11});
+      [[.12,-.2,30],[.34,.35,44],[.54,.5,40],[.72,.62,32],[.86,.75,22]].forEach(([f,ang,l],j)=>{const q=beam[Math.round(f*14)],a=-Math.PI/2+s*(j===0?1.1:-ang*.55),L2=l;
+        segs.push({P:bz(q,[q[0]+Math.cos(a)*L2*.5+s*(j===0?6:-4),q[1]+Math.sin(a)*L2*.55],[q[0]+Math.cos(a)*L2,q[1]+Math.sin(a)*L2],6),w:j===0?6:5.5})})}
+    const COL='#0c1611';
+    const sil=LB.cacheLayer(W,H,s=>{s.lineCap='round';s.strokeStyle=COL;for(const{P,w}of segs)for(let i=1;i<P.length;i++){s.lineWidth=Math.max(1.4,w*(1-i/P.length*.75));s.beginPath();s.moveTo(P[i-1][0],P[i-1][1]);s.lineTo(P[i][0],P[i][1]);s.stroke()}
+      s.fillStyle=COL;s.beginPath();s.moveTo(BX-27,BY-4);s.quadraticCurveTo(BX-30,BY+34,BX-11,BY+82);s.quadraticCurveTo(BX,BY+92,BX+11,BY+82);s.quadraticCurveTo(BX+30,BY+34,BX+27,BY-4);s.quadraticCurveTo(BX,BY-18,BX-27,BY-4);s.fill();
+      for(const g of[-1,1]){s.beginPath();s.moveTo(BX+g*24,BY+2);s.quadraticCurveTo(BX+g*44,BY-12,BX+g*66,BY-4);s.quadraticCurveTo(BX+g*48,BY+14,BX+g*24,BY+16);s.fill()}},{k:2});
+    const fade=(src,blur,y0,y1,y2,y3)=>LB.cacheLayer(W,H,x=>{if(blur&&!FILTRE){x.setTransform(1,0,0,1,0,0);x.drawImage(FX3blur(src,blur*2),0,0);x.setTransform(2,0,0,2,0,0)}else{x.filter=blur?'blur('+blur+'px)':'none';x.drawImage(src,0,0,W,H);x.filter='none'}x.globalCompositeOperation='destination-in';
+      const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,'+(y0==null?1:0)+')');if(y0!=null)g.addColorStop(y0/H,'rgba(0,0,0,0)');g.addColorStop(y1/H,'#000');g.addColorStop(y2/H,'#000');g.addColorStop(y3/H,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)},{k:2});
+    return MS3_T.ramure.calques.map(q=>fade(sil,...q))}
+  function calculer(){ram=ramure()}
   function image(t,fixe){
+    const R=MS3_T.ramure,Y=MS3_T.yeux,B=MS3_T.brume,T=MS3_T.troncs;
     c.setTransform(S,0,0,S,0,0);
-    decor(c,W,H,t,{noBoss:true});
-    MS3_T.brume.slice(0,1).forEach(b=>FX3.mist(c,t,b[0],b[1],b[2],b[3],b[4],b[5]));
-    FX3.glow(c,R.x,R.y-2,R.lune.r,'225,250,160',R.lune.a);FX3.glow(c,R.x,R.y-2,R.lune.r2,'240,255,190',R.lune.a2);
-    c.setTransform(1,0,0,1,0,0);for(const e of ram)c.drawImage(e,0,0);c.setTransform(S,0,0,S,0,0);
-    MS3_T.troncs.forEach((e,i)=>FX3.eyes(c,e[0],e[1],e[2],e[3]*(fixe?1:FX3.oeil(t*.9+i*3.1+1.4)),14));
-    const Y=R.yeux;FX3.eyes(c,R.x,Y.y,Y.s,Y.a*(fixe?1:FX3.oeil(t+Y.decal,Y.mont,Y.desc)),Y.d,Y.tilt);
-    c.save();c.translate(R.x,R.voile.y);c.scale(1,R.voile.sy);FX3.glow(c,0,0,R.voile.r,R.voile.rgb,R.voile.a);c.restore();
-    MS3_T.brume.slice(1).forEach(b=>FX3.mist(c,t,b[0],b[1],b[2],b[3],b[4],b[5]));
-    FX3.tone(c,'rgba(0,6,4,'+MS3_T.ombre+')');
-    c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0)}
+    scene(c,t,{noBoss:true,far:(c,t)=>{c.globalAlpha=R.a;c.drawImage(ram[0],0,0,W,H);c.globalAlpha=1;c.drawImage(ram[1],0,0,W,H);c.drawImage(ram[2],0,0,W,H);
+      eyes(c,MOON[0],Y.y,Y.s,fixe?1:FX3.oeil(t+Y.decal,Y.mont,Y.desc),Y.d);
+      mist(c,t,B.y,B.n,B.a,B.graine,B.sp);
+      WOOD.forEach((e,i)=>eyes(c,e[0],e[1],e[2],T.a*(fixe?1:FX3.oeil(t*T.k+i*T.pas+T.decal)),12))}});
+    veil(c,VX,'idle',t);DEC.front(c)}
   function boucle(ts){
     if(ts-last<1000/MS3_T.fps)return;
     last=ts;image((ts-t0)/1000)}

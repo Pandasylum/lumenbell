@@ -243,3 +243,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-07 : DA du C1 opposable à tous les chapitres, sorts et contres compris (docs/decisions/2026-12-07-da-c1-partout.md, docs/DA-REGLES.md, cliquet CI sur les grands halos tests/da-static.js, salle des miroirs actuelle = référence validée, recensement C2 docs/AUDIT-DA-C2.md).
 - 7 déc. : C3, la musique P1 démarre pendant la cinématique d'entrée de la phase (comme le C1), plus après elle.
 - 2026-12-07 : C3, décor du Bois-Sourd repeint dans la DA du C1, lune mate en grande source (docs/decisions/2026-12-07-c3-decor-da-c1.md).
+- 2026-12-08 : C3, menu, intro et outro recalés sur le décor dans la DA du C1, planche suivie à la lettre (docs/decisions/2026-12-08-c3-menu-cines-da-c1.md).
