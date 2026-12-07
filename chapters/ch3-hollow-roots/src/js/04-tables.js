@@ -20,7 +20,7 @@ const SP={p1:{
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
-  liane:{at:1.8,again:.9,n:{easy:1,normal:1,hard:2}},
+  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:2}},   /* pull : piège (Kevin, 7 déc.) : bloquée, la liane tombe au sol ; pull s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage */
   cortege:{n:{easy:2,normal:3,hard:4},hid:{easy:[],normal:[1],hard:[1,3]}},
   promeneur:{n:{easy:1,normal:1,hard:2},hid:{easy:[],normal:[],hard:[1]}},
   semis:{delay:1.8,max:2},
