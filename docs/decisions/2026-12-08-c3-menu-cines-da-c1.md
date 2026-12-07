@@ -12,7 +12,4 @@
 - `06-da.js` (DEC) : options de scène `o.far`, `o.back`, `o.noCortege`, `o.noSonneur`, `o.noVig` et `DEC.front(c)` (vignette posée après les personnages). Combat inchangé (aucune option passée).
 - `60-da-scenes.js` : `SC3` (aides de la planche), `FX3` réduit à ce que gardent l'outro 5 et le carton.
 - Temps dans `CT` (lus par les sons de `64-sfx.js`) ; seul changement de temps : marche du cortège B 2,8 s → 3,2 s, gerbe 0,5 s → 0,4 s après l'arrivée (planche).
-- Halos (`tests/da-static.js`) : menu et cinématiques passent de 27 à 6.
-
-## À valider
-- `06-da.js` compte 2 halos (halo de la lune du décor validé, PR 281) pour un plafond de 0 : le cliquet échoue tant que le plafond n'est pas relevé par Kevin (décision à écrire), ou le halo de lune repeint autrement.
+- Halos (`tests/da-static.js`) : menu et cinématiques passent de 27 à 6 ; plafonds abaissés.

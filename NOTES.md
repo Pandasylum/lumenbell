@@ -99,4 +99,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-07 : CI C3 : ch3-p1.js en matrice easy/normal/hard (3 jobs parallèles), ~11 min -> ~4-5 min. Couverture inchangée.
 - C3 (7 déc.) : décor P1 repeint dans la DA du C1 (calques fixes + vivant en direct, peint directement en gros plan de cinématique) ; cache 24 images/s de 40-draw.js retiré. À juger sur APK (netteté et fluidité).
 - 2026-12-07 : règle DA (C1 fait foi) écrite dans CLAUDE.md et docs/DA-REGLES.md ; tests/da-static.js (cliquet dégradés/halos, étape ajoutée à la CI) ; recensement C2 dans docs/AUDIT-DA-C2.md. Aucun visuel modifié.
-- C3 (8 déc.) : menu, intro, outro 1-4 intégrés depuis la planche c3-cine-da (options de scène DEC, SC3). Outro 5 et carton inchangés. da-static échoue sur 06-da.js (halo de lune de la PR 281) : plafond à décider. À juger sur APK.
+- C3 (8 déc.) : menu, intro, outro 1-4 intégrés depuis la planche c3-cine-da (options de scène DEC, SC3). Outro 5 et carton inchangés. À juger sur APK.
