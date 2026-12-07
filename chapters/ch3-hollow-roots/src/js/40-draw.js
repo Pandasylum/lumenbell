@@ -77,10 +77,10 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0;
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 function walkerOf(th,t){
   if(th.learn){const L=P1.learn,xw=v=>clp((v-th.t0)/L.arrive,0,1);
-    const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(468,470,u),s:lerp(.95,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
-    return{x:lerp(L.stop,CONTACT,p),y:lerp(470,478,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=P1.holdMin)||p>=1,fade:1}}
+    const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(428,430,u),s:lerp(.95,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
+    return{x:lerp(L.stop,CONTACT,p),y:lerp(430,438,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=P1.holdMin)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
-  const st=th.ti-P1.walk,u=clp((t-st)/P1.walk,0,1);return{x:lerp(FX.walkFrom,CONTACT,u),y:lerp(469,478,u),s:lerp(1,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
+  const st=th.ti-P1.walk,u=clp((t-st)/P1.walk,0,1);return{x:lerp(FX.walkFrom,CONTACT,u),y:lerp(429,438,u),s:lerp(1,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
@@ -105,8 +105,8 @@ function actors(t){const held=S.held&&!S.tired&&t-S.pressT>.06,out=[];
   return out}
 /* ---------- les sorts ---------- */
 function lianePath(th){const Q=SL[th.src],end=[Q.x-40,Q.y-2],p=[];for(let i=0;i<=12;i++){const u=i/12;p.push([lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)+Math.sin(u*9)*4])}return p}
-function bramPos(th){if(th.px!=null)return[th.px,HYF+14];const n=Math.max(2,th.n||5),i=th.i||0;return[452-i*152/(n-1),lerp(518,488,i/(n-1))]}
-function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[300+n*26,HYF+3],1.95+n*.25]}
+function bramPos(th){if(th.px!=null)return[th.px,HYF+14];const n=Math.max(2,th.n||5),i=th.i||0;return[HXF+282-i*152/(n-1),lerp(HYF+46,HYF+16,i/(n-1))]}
+function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[HXF+130+n*26,HYF+3],1.95+n*.25]}
 /* derrière la bande : la liane tombée dans la mousse (elle brûle au contre) */
 function drawBack(t){
   for(const th of S.th){if((th.k!=='liane'&&th.k!=='lianeB')||th.res!=='ok'||t-th.ti<.4)continue;const R=S.th.find(x=>x.par===th);
