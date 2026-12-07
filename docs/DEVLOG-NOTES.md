@@ -621,5 +621,6 @@
 
 - Intro du Chapitre I sur téléphone : l'image reste calée sur la musique (quelques images sautées plutôt qu'un ralenti) ; cinématiques un peu moins nettes mais plus fluides.
 
-- Chapitre II, Voix : les orbes, éclats et plaintes qui arrivent s'entendent, un coup reçu tinte en éclats, et le miroir qui éclate fait pleuvoir du verre.
+- Chapitre II, Voix : le miroir qui éclate fait pleuvoir du verre et explose ; sa mort a plus de poids (secousses, chaque miroir qui s'éteint a son éclat).
+- Chapitre II, entrées et fins de phase : les coups lourds secouent l'écran et sonnent plus fort ; dans l'outro, le sol tremble et chaque choc se sent.
 - Chapitre II, Phare Noyé : quand la Sans-Fond fait sonner la cloche, chaque glas et la cloche qui se fêle ont leur son.
