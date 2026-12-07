@@ -87,3 +87,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-07 · C3 lot 1 : squelette Hollow Roots (chapters/ch3-hollow-roots, site/ch3 non relié au hub), tables PULSE/DG/SP, DIFFS sur LB.BOSS_DIFF sans override. Ordre des lots dans le fil du 7 déc.
 
 - 2026-12-07 · C3 lot P1 : phase I jouable (chapters/ch3-hollow-roots : 30-p1.js logique et gestes, 40-draw.js dessin, 08-boss.js la bande, 06-da.js décor). Test : `node tests/ch3-p1.js` (bot, 3 difficultés). Corrige aussi le commentaire non fermé de page/style.css du squelette (palette jamais appliquée). Non relié au hub.
+- 7 déc. : P1 C3, visuels des sorts calés sur l'impact ; contres refaits (arrivée = PV perdu, décor qui réagit). Voir docs/decisions/2026-12-07-c3-p1-en-jeu.md.

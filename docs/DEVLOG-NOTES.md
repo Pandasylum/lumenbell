@@ -631,3 +631,4 @@
 - 7 déc. · C3 : la phase I est jouable (non reliée au hub) : neuf égarés lancent leurs sorts, on bloque, on relâche au contact des villageois, la rage en apporte de plus durs. Jugement sur APK.
 - C3 P1 (retours Kevin 7 déc.) : villageois plus petits, moins nombreux au début (1er cortège -1, aucun avant la 4e série), arrivée animée (brume, halo, grandissent). Visuels des sorts non alignés charte C1/C2 : PR séparée.
 - C3 P1 : la bande des égarés monte en puissance : 3 au début, +3 après la rage 1, +3 après la rage 2 (Facile/Normal : au dernier assaut) ; ils sont plus petits.
+- C3 P1 : le fouet et les ronces touchent pile quand il faut bloquer ; chaque contre arrive sur la bande au moment du coup et fait réagir la forêt (lueurs, mousse, lucioles, pétales).

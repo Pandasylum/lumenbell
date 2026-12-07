@@ -90,14 +90,42 @@ function rngd(sd){return rng(sd)}
 function ring(x,cx,cy,r,col,a,lw){x.strokeStyle=col.replace('A',a);x.lineWidth=lw||3;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()}
 function shards(x,cx,cy,u,col,n,sd,sp){if(u<=0||u>=1)return;const r=rng(sd);for(let i=0;i<n;i++){const a=r()*6.28,v=(sp||90)*(.4+r());x.fillStyle=col.replace('A',(1-u).toFixed(2));x.save();x.translate(cx+Math.cos(a)*v*u,cy+Math.sin(a)*v*u+60*u*u);x.rotate(r()*6+u*6);x.fillRect(-3,-1.5,6,3);x.restore()}}
 function blockFx(x,T,at){const u=pr(T,at,at+.4);if(u>0&&u<1){ring(x,hx+20,GYc-60,20+u*70,'rgba('+LR+',A)',(1-u).toFixed(2),4);x.fillStyle='rgba(255,251,227,'+(.14*(1-u))+')';x.fillRect(0,0,960,540)}}
-/* contres (visuels) */
-function cClo(x,T,at){const u=pr(T,at,at+.7);if(u<=0||u>=1)return;ring(x,hx+30,GYc-60,30+u*330,'rgba('+LR+',A)',(.8*(1-u)).toFixed(2),6);const bx=hx+30+u*520;x.save();x.globalAlpha=1-u;x.fillStyle='#e8d28a';x.beginPath();x.moveTo(bx-18,GYc-70);x.quadraticCurveTo(bx-16,GYc-108,bx,GYc-112);x.quadraticCurveTo(bx+16,GYc-108,bx+18,GYc-70);x.lineTo(bx+24,GYc-64);x.lineTo(bx-24,GYc-64);x.fill();x.restore()}
-function cEcl(x,T,at){const u=pr(T,at,at+.7);if(u<=0||u>=1)return;for(let i=0;i<7;i++){const k=u*(1+i*.04),px=Lm(hx+40,HEART[0]-40,k),py=Lm(GYc-70,HEART[1]+60,k)+Math.sin(i*2+u*9)*10;x.fillStyle='rgba(235,255,170,'+(1-u)+')';x.beginPath();x.moveTo(px,py-7);x.lineTo(px+5,py);x.lineTo(px,py+7);x.lineTo(px-5,py);x.fill()}}
-function cRay(x,T,at,dur){dur=dur||.8;const u=pr(T,at,at+dur);if(u<=0||u>=1)return;const e=Lm(hx+30,SX-60,ez(u*1.4));const g=x.createLinearGradient(hx+30,0,e,0);g.addColorStop(0,'rgba(212,240,164,0)');g.addColorStop(.85,'rgba(212,240,164,.75)');g.addColorStop(1,'rgba(255,255,230,1)');x.globalAlpha=1-u*.6;x.fillStyle=g;x.fillRect(hx+30,GYc+8,e-hx-30,7);x.globalAlpha=1;const r=rng(12);for(let i=0;i<14;i++){const mx=hx+60+r()*(SX-hx-120);if(mx<e){x.fillStyle='rgba(230,255,170,'+Math.max(0,.7-(e-mx)/420)*(1-u)+')';x.beginPath();x.arc(mx,GYc+6-Math.abs(Math.sin(u*9+i))*12,2.6,0,7);x.fill()}}}
-function cOnde(x,T,at,fx){const u=pr(T,at,at+1);if(u<=0||u>=1)return;const cx=fx==null?hx+120:fx;for(let k=0;k<3;k++){const r=u*420-k*55;if(r<=0)continue;x.strokeStyle='rgba(207,224,176,'+(.5*(1-u))+')';x.lineWidth=3;x.beginPath();x.ellipse(cx+r*.6,GYc+14,r*.55+8,22+r*.1,0,0,7);x.stroke()}
- const rf=rng(3);for(let i=0;i<10;i++){const px=cx+40+rf()*600,d=px-(cx+u*420*.6),b=Math.abs(d)<80?-Math.sign(d)*(80-Math.abs(d))*.4:0;x.strokeStyle='#5a9a42';x.lineWidth=3;x.beginPath();x.moveTo(px,GYc+16);x.quadraticCurveTo(px+b*.5,GYc-8,px+b+6,GYc-24);x.stroke()}}
-function cTir(x,T,at){const u=pr(T,at,at+.5);if(u>0&&u<1){const px=Lm(hx+50,HEART[0]-30,u),py=Lm(GYc-110,HEART[1]+20,u);let q=x.createRadialGradient(px,py,0,px,py,34);q.addColorStop(0,'rgba(255,251,227,1)');q.addColorStop(.4,'rgba('+LR+',.8)');q.addColorStop(1,'rgba('+LR+',0)');x.fillStyle=q;x.fillRect(px-34,py-34,68,68)}
- const w=pr(T,at+.5,at+1.1);if(w>0&&w<1){ring(x,HEART[0],HEART[1],20+w*220,'rgba(255,240,170,A)',(1-w).toFixed(2),8);x.fillStyle='rgba(255,251,227,'+(.35*(1-w))+')';x.fillRect(0,0,960,540)}}
+/* contres (visuels) : un geste du Veilleur, une chose qui arrive. Chaque contre part de la main à t0+RP.go et ARRIVE sur la bande à t0+RP.hit
+   (même instant que le PV perdu : choc, flash), puis éclate sans dépasser la riposte. Temps : SP.p1.riposte. Le décor y répond (lueurs, brins, lanternes). */
+const BT=[720,392];
+const rpT=T0=>{const R=SP.p1.riposte;return{go:R.go,hit:R.hit,tr:u=>pr(u,T0+R.go,T0+R.hit),bu:(u,d)=>pr(u,T0+R.hit,T0+R.hit+d)}};
+const glow=(x,px,py,r,a,c)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba('+(c||LR)+','+a+')');g.addColorStop(1,'rgba('+(c||LR)+',0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)};
+/* lueur du décor : la forêt s'éclaire un court instant au coup, plus fort près de la bande */
+function decorLit(x,b,col){if(b<=0||b>=1)return;const a=.28*(1-b);x.save();x.globalCompositeOperation='screen';glow(x,BT[0],BT[1]+20,380,a,col);x.restore()}
+/* cloche (Écorce vive, physique) : une cloche de lanterne file en arc, sonne en route, et l'onde s'ouvre sur la bande */
+function cClo(x,T,t0){const q=rpT(t0),a=q.tr(T),b=q.bu(T,.6);
+  if(a>0&&a<1){const e=ez(a),px=Lm(hx+40,BT[0]-60,e),py=Lm(GYc-90,BT[1],e)-Math.sin(e*Math.PI)*70;
+    x.save();x.globalAlpha=1;x.translate(px,py);x.rotate(Math.sin(a*14)*.28);x.fillStyle='#e8d28a';x.beginPath();x.moveTo(-17,12);x.quadraticCurveTo(-15,-17,0,-21);x.quadraticCurveTo(15,-17,17,12);x.lineTo(22,18);x.lineTo(-22,18);x.fill();x.fillStyle='#fffbe3';x.beginPath();x.arc(0,22,4,0,7);x.fill();x.restore();
+    for(let k=0;k<3;k++){const w=pr(a,k*.28,k*.28+.3);if(w>0&&w<1)ring(x,px,py,10+w*46,'rgba('+LR+',A)',(.6*(1-w)).toFixed(2),3)}}
+  if(b>0&&b<1){for(let k=0;k<3;k++){const w=pr(b,k*.14,k*.14+.7);if(w>0&&w<1)ring(x,BT[0],BT[1],24+w*230,'rgba('+LR+',A)',(.8*(1-w)).toFixed(2),6-k)}decorLit(x,b)}}
+/* éclats (Roses et épines, distance) : sept pétales-éclats filent en spirale, puis retombent en pétales sur la bande */
+function cEcl(x,T,t0){const q=rpT(t0),a=q.tr(T),b=q.bu(T,.6);
+  for(let i=0;i<7;i++){if(a>0&&a<1){const k=ez(a),sp=(i-3)*14*(1-k),px=Lm(hx+40,BT[0]-30,k),py=Lm(GYc-70,BT[1]+10,k)+Math.sin(i*2+a*9)*10*(1-k)+sp;
+      x.fillStyle='rgba(235,255,170,'+(.4+.6*a)+')';x.beginPath();x.moveTo(px,py-7);x.lineTo(px+5,py);x.lineTo(px,py+7);x.lineTo(px-5,py);x.fill()}
+    if(b>0&&b<1){const r=rng(40+i),an=r()*6.28,v=40+r()*70,px=BT[0]-30+Math.cos(an)*v*b,py=BT[1]+10+Math.sin(an)*v*b*.7+90*b*b;x.save();x.globalAlpha=1-b;x.translate(px,py);x.rotate(b*5+i);x.fillStyle=i%2?'#cfe0b0':'#e8c8c8';x.beginPath();x.ellipse(0,0,7,4,0,0,7);x.fill();x.restore()}}
+  if(b>0&&b<1)ring(x,BT[0]-30,BT[1]+10,10+b*90,'rgba(235,255,170,A)',(.7*(1-b)).toFixed(2),4)}
+/* rayon au sol (Liane-lasso, Sentier de ronces : arme et racine) : un trait de lumière court sur le sol, la mousse s'allume derrière lui, des racines jaillissent sous la bande */
+function cRay(x,T,t0){const q=rpT(t0),a=q.tr(T),b=q.bu(T,.6),fy=GYc+12,ex=Lm(hx+30,BT[0],ez(a));
+  if(a>0){const g=x.createLinearGradient(hx+30,0,ex,0);g.addColorStop(0,'rgba(212,240,164,0)');g.addColorStop(.85,'rgba(212,240,164,.75)');g.addColorStop(1,'rgba(255,255,230,1)');x.globalAlpha=b>0?1-b:1;x.fillStyle=g;x.fillRect(hx+30,fy-3,ex-hx-30,7);x.globalAlpha=1}
+  const r=rng(12);for(let i=0;i<16;i++){const mx2=hx+60+r()*(BT[0]-hx-60),lit=a>0&&mx2<(a>=1?1e9:ex)?1:0;if(!lit)continue;const age=a>=1?1+b:(ex-mx2)/300,gl=Math.max(0,1-age*.8);
+    x.strokeStyle='rgba(185,230,120,'+gl+')';x.lineWidth=3;x.beginPath();x.moveTo(mx2,fy+4);x.quadraticCurveTo(mx2+4,fy-14*gl,mx2+7,fy-26*gl);x.stroke()}
+  if(b>0&&b<1){for(let i=0;i<5;i++){const px=BT[0]-90+i*45,h=(60+(i%2)*30)*Math.sin(Math.min(1,b*1.6)*Math.PI/2)*(1-b*.5);x.strokeStyle='rgba(255,255,230,'+(1-b)+')';x.lineWidth=5;x.beginPath();x.moveTo(px,fy+60);x.quadraticCurveTo(px+(i-2)*8,fy-h*.5,px+(i-2)*14,fy+56-h*1.6);x.stroke()}decorLit(x,b,'200,240,130')}}
+/* onde douce (villageois, jamais de dégât) : une onde traverse le sol, les brins se courbent et des lucioles montent dans son sillage */
+function cOnde(x,T,t0){const q=rpT(t0),a=q.tr(T),b=q.bu(T,.6),front=a>=1?Lm(BT[0],940,b):Lm(hx+60,BT[0],ez(a));if(a<=0)return;
+  const al=1-(b>0?b:0);for(let k=0;k<3;k++){const r2=(front-hx-60)*.5-k*22;if(r2<=0)continue;x.strokeStyle='rgba(207,224,176,'+(.5*al*(1-k*.25))+')';x.lineWidth=3;x.beginPath();x.ellipse(front-r2*.5,GYc+14,r2*.55+8,22,0,0,7);x.stroke()}
+  const rf=rng(3);for(let i=0;i<12;i++){const px=hx+90+rf()*650,d=px-front,bd=Math.abs(d)<90?-Math.sign(d)*(90-Math.abs(d))*.4:0;if(px>front+120)continue;
+    x.strokeStyle='#5a9a42';x.lineWidth=3;x.beginPath();x.moveTo(px,GYc+16);x.quadraticCurveTo(px+bd*.5,GYc-8,px+bd+6,GYc-24);x.stroke();
+    if(d<0&&al>0){const f=pr(-d,0,260);x.fillStyle='rgba(235,255,170,'+(.8*(1-f)*al)+')';x.beginPath();x.arc(px+Math.sin(T*5+i)*6,GYc-24-f*70,2.2,0,7);x.fill()}}
+  if(b>0&&b<1)decorLit(x,b*.8+.2,'207,224,176')}
+/* tir de lanterne (dernier assaut) : le Veilleur lance la lanterne, elle traverse la brume et éclate sur le cœur de l'arbre */
+function cTir(x,T,t0){const q=rpT(t0),a=q.tr(T),b=q.bu(T,.6);
+  if(a>0&&a<1){const px=Lm(hx+50,HEART[0]-30,a),py=Lm(GYc-110,HEART[1]+20,a);glow(x,px,py,40,1,LR);glow(x,px,py,14,1,'255,251,227')}
+  if(b>0&&b<1){ring(x,HEART[0],HEART[1],20+b*240,'rgba(255,240,170,A)',(1-b).toFixed(2),8);x.fillStyle='rgba(255,251,227,'+(.35*(1-b))+')';x.fillRect(0,0,960,540)}}
 /* acteurs */
 function eg(x,px,t,roots,flip,lie){x.save();x.translate(px,0);if(flip)x.scale(-1,1);if(lie){x.translate(0,HY);x.rotate(lie*1.35);x.translate(0,-HY)}egare(x,0,HY,1.35,t,roots);x.restore()}
 function vi(x,px,t,lie,sc){x.save();x.translate(px,0);if(lie){x.translate(0,HY);x.rotate(lie*1.3);x.translate(0,-HY)}villageois(x,0,HY,sc||1.0,t);x.restore()}
