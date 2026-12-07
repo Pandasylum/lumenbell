@@ -635,3 +635,4 @@
 - C3 P1 : on entre dans le bois, trois villageois approchent et se changent en égarés ; à la fin, le Veilleur lève un bouclier immense qui explose et couche toute la bande.
 - C3 : le menu s'ouvre sur la forêt, des ramures de cerf et des yeux dans la brume, le Veilleur au bord.
 - C3 : une intro de cinq plans (cortège de villageois, cloche muette, Sonneur qui chante) puis une fin en six plans qui s'achève sur « Frostbound ».
+- C3 : la berceuse du Sonneur bat dans le menu, l'intro, l'outro et le combat des égarés, avec une cloche muette qui marque la pulsation.
