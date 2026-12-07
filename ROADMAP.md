@@ -1,22 +1,12 @@
 # Feuille de route
 
 ## Fait
-- Chapitre I – Ember Bridge v1.0 (itch.io + APK/AAB).
-- Découpage de la source du Chapitre I en fichiers.
-- Import de Silent Bells, build et test dédiés (tag `ch2-import`).
-- Chapitre II : harmonisation avec Ember Bridge (A technique, B gameplay et textes, C visuels), nouveaux sorts codés.
-- Chapitre II : menu animé (Phare deviné, Veilleur, lumière volée), maquette du 1er décembre 2026.
-- Audit des éléments communs (`docs/COMMUN.md`), vocabulaire unique bloquer / esquiver (`docs/GLOSSAIRE.md`).
-- Code commun `shared/` (langue, clés `lb-…` avec migration depuis `eb-…`, audio) et source du Chapitre II en morceaux.
-- Moteur commun fusionné : états du Veilleur (`engine/hero-states`), Veilleur unique (`engine/watcher`), couleur de la lanterne et des tirs (`engine/lantern-color`), intro et outro communes (`engine/cine`), menu commun (`menu/common`).
-- Hub « La Couronne » (`site/`, `build/build_site.py`) : roue de réglages (hub, menus, jeu), pause Menu / Chapitres avec confirmation, page verrouillée contre le défilement, fond sonore du hub (variante c).
-- Package `com.lumenbell.game` : `site/` entier dans l'APK, zip itch.io unique.
-- Règles communes : couleur du titre (`LB.BRAND`), carte de défaite, lien suivant et carton « à suivre ».
-- Chapitre I : phase II au fond de la Fonderie, esquive en pas de côté, lanterne du Colosse, fausse fin de Facile supprimée (`ch1/foundry-floor`, `ch1/dodge-side`).
-- Chapitre II : cartes « à suivre » communes, intros et outros communes (`ch2/cinematics`).
-- Chapitre I, phase III au Clocher : lots 1, 1b, 2, 3 et 4 faits (Colosse et attaques, contres et rage, décor du sommet, grêle, bombes, pierres, cri).
-- Cadres « A · Estampe », polices Alegreya et titre « Cloche » dans `shared/` (28 nov. 2026, `da/cadres-polices`, PR #166 fusionnée) : `docs/decisions/2026-11-28-cadres-polices.md`. Hub passé aux cadres et aux polices Alegreya (`hub/mise-en-jeu`, `build/fonts-hub.css` supprimé). Fond de menu « brume » (`da/ch1-menu-brume`, PR #171) fusionné.
-- Nettoyage pré-P3 fait (5 nov. 2026) : code mort et reliquats « Commencer » retirés, `store/` et scripts promo sortis, archivage dans `archives/`, builds régénérés. Détail : archives/docs/AUDIT-NETTOYAGE.md.
+- Chapitre I v1.0 (itch.io + APK/AAB), source découpée ; fin, intro et outro refaites dans la DA (`da/ch1-fin`, `da/ch1-intro-outro`) ; phase III au Clocher (lots 1 à 4).
+- Chapitre II : import, harmonisation avec le C1 (technique, gameplay, textes, visuels), nouveaux sorts, menu animé, planches P1/P2/P3 appliquées, son Earshot.
+- Moteur commun `shared/` : langue, clés `lb-…`, audio, Veilleur et états, cinématiques, menu, cartes « à suivre », couleur du titre. Cadres « A · Estampe » et polices Alegreya (`docs/decisions/2026-11-28-cadres-polices.md`).
+- Hub « La Couronne » (`site/`, `build/build_site.py`) ; package `com.lumenbell.game` ; zip itch.io unique.
+- Nettoyages : 5 nov. (`archives/docs/AUDIT-NETTOYAGE.md`), 6 déc. (code mort C2), 7 déc. (docs et dépôt).
+- Chapitre III : fiche validée (PR #265), squelette, phase I, menu/intro/outro, son, relié au hub (détail : `docs/decisions/2026-12-07-c3-*.md`).
 
 ## Prochaines étapes
 1. Fin du Chapitre I (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, PR #157 fusionnée, maquette `docs/decisions/da/ch1-fin.js`) et intro et outro du Chapitre I (`da/ch1-intro-outro`, PR #165 fusionnée, maquette `docs/decisions/da/ch1-intro-outro.js`) : faites. Puis, dans l'ordre : cadres et polices, menu, son (et onomatopées, C1 puis C2 ; le son Earshot des deux séquences, à venir en jeu, remplacera les repères synthétisés actuels), Chapitre II, hub.

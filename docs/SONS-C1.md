@@ -2,7 +2,7 @@
 
 Doc seule, aucun code modifié. Sources : `chapters/ch1-ember-bridge/src/js/04-audio-sfx.js` et `64-audio-music.js` (lus en entier), appels repérés par extraits dans `08-state.js`, `12-effects.js`, `16-p1-bridge-logic.js`, `36-p2-foundry-logic.js`, `44-p3-belfry-logic.js`, `52-p3-belfry-decor.js`, `76-cine-intro.js`, `80-cine-outro.js`.
 
-Tout passe par `LB.audio`. **Correction (audit du 2026-12-06, voir `docs/AUDIT-SON.md`) : les tableaux ci-dessous décrivent l'ancien code synthétisé.** Aujourd'hui effets, cris, souffles, glas, musiques de combat, intro, outro et menu sont des fichiers `sounds/*.mp3` ; restent synthétisés : cri de la foudre, `ringBell`, `stoneHit`, finale (`finaleScore`), plan large (`spaceStep`), montées de rage.
+Tout passe par `LB.audio`. **Correction (audit du 2026-12-06, voir `archives/docs/AUDIT-SON.md`) : les tableaux ci-dessous décrivent l'ancien code synthétisé.** Aujourd'hui effets, cris, souffles, glas, musiques de combat, intro, outro et menu sont des fichiers `sounds/*.mp3` ; restent synthétisés : cri de la foudre, `ringBell`, `stoneHit`, finale (`finaleScore`), plan large (`spaceStep`), montées de rage.
 Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier audio : tout est synthétisé. **Correction** : la musique (menu, combat, intro, outro) est jouée depuis des fichiers `sounds/musique-*.mp3` (`64-audio-music.js`) ; seuls les effets sont synthétiques. La colonne « Synthétique » en tient compte.
 
 **Onomatopée** = texte flottant affiché au même moment ; « — » = aucun dans le code vu. **Remplacement** : catégorie de la liste cible ; « à créer » si aucune ne convient ; « (à valider) » = rattachement déduit, pas écrit dans le code.
