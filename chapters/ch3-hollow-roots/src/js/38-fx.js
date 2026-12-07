@@ -3,7 +3,7 @@ const INK='#060a04';
 const BK=['#120c07','#2b1e12','#4a3420','#7a5a38'];
 const VE=['#14240a','#4a6e1c','#9cc23a','#e6f8a0'];
 const AMB=['rgba(255,190,80,.5)','#ffae2a','#ffe08a','#fffbea'];
-const HXF=hx,HYF=HY,HS=1.35,DOMER=136,PIMP=[268,374],KI=SP.p1.riposte.hit;let TN=0;
+const HXF=hx,HYF=HY,HS=1,DOMER=136,PIMP=[268,374],KI=SP.p1.riposte.hit;let TN=0;
 function P(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function star(c,x,y,r,n,rot,col,k){if(!(r>0))return;k=k==null?.42:k;const p=[];for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,d=i%2?r*k:r*(i%4?1:.72);p.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}P(c,p,col)}
 function rndS(s){return()=>(s=(s*16807)%2147483647)/2147483647}
