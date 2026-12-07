@@ -235,3 +235,4 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - 2026-12-07 : C3 phase I en jeu (la bande de neuf égarés est l'ennemi, séries et dernier assaut à valider ; docs/decisions/2026-12-07-c3-p1-en-jeu.md).
 - 2026-12-07 : C3 P1 sorts, contres, rages, cinématiques en jeu ; séries en combos comme au C2 ; Promeneur d'apprentissage (docs/decisions/2026-12-07-c3-p1-sorts-contres.md).
 - 2026-12-07 : C3 menu, intro, outro appliqués (docs/decisions/2026-12-07-c3-menu-intro-outro.md).
+- 2026-12-07 : musique C3 appliquée, pulsation fixe 0,45 s, paliers P3 cumulatifs (docs/decisions/2026-12-07-son-c3-musique.md).

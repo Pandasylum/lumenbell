@@ -121,7 +121,8 @@ canvas.mscene{object-fit:cover;object-position:50% 100%}
   <p class="sr" id="live" aria-live="polite"></p>
 </main>
 
-<script>
+<script>window.LB_PACKS=["intro", "menu", "outro", "phase1", "phase2", "phase3"];
+
 (()=>{
 'use strict';
 const LB={};
@@ -2600,6 +2601,44 @@ const CINE3=(()=>{
     outro:LB.cine.create({scenes:mkScenes('outro',outro)})}
 })();
 const INTRO3=CINE3.intro,OUTRO3=CINE3.outro;
+const MUSIC3=(()=>{
+  const P3N=[1,2,3,4].map(i=>({n:'musique-p3-'+i,P:21.6}));
+  const FILES={menu:{n:'musique-menu',P:21.6},p1:{n:'musique-p1',P:21.6},p2:{n:'musique-p2',P:21.6},p3:P3N};
+  const VOL={theme:.6,menu:.45,score:.7},MT={ahead:.6,fade:.25,delay:.08,wait:3000,out:.6};
+  const GRP={menu:'menu',p1:'phase1',p2:'phase2',p3:'phase3',intro:'intro',outro:'outro'};
+  let tr=null,key=null,lv=0,tierSrc=null,score=null;
+  const file=(k,l)=>{const f=FILES[k];return Array.isArray(f)?f[Math.min(l|0,f.length-1)]:f};
+  function fEnd(t,fade){if(!t)return;const c=LB.audio.ctx;if(!c)return;const now=c.currentTime,g=t.g.gain;g.cancelScheduledValues(now);g.setTargetAtTime(0,now,Math.max(.005,fade/4));
+    t.hs.forEach(h=>{try{h.stop(now+fade)}catch(e){}});setTimeout(()=>{try{t.g.disconnect()}catch(e){}},fade*1000+400)}
+  function fStart(f,vol,xf){const c=LB.audio.ctx,now=c.currentTime,g=c.createGain();g.connect(LB.audio.mus);
+    if(xf){g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(vol,now+MT.fade)}else g.gain.value=vol;
+    return{g,hs:[],t:now+MT.delay,n:0,f,t0:performance.now(),vol}}
+  function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)try{score.h.stop()}catch(e){}score=null}
+  function scorePlay(n){scoreStop();if(!LB.audio.ensure())return;const t0=performance.now(),sc={h:null,iv:0};score=sc;
+    const go=()=>{if(score!==sc)return;const h=LB.audio.play(n,{bus:'mus',vol:VOL.score});
+      if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT.wait){clearInterval(sc.iv);sc.iv=0}};
+    go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
+  function stop(fade){scoreStop();if(tr){fEnd(tr,fade==null?MT.out:fade);tr=null}key=null;lv=0}
+  function play(k){stop(.3);if(!LB.audio.ensure())return;key=k;if(k==='intro'||k==='outro'){scorePlay('musique-'+k);return}
+    tr=fStart(file(k,0),k==='menu'?VOL.menu:VOL.theme,false)}
+  function tick(){
+    if(key==='p3'&&tierSrc&&tr){const n=Math.max(lv,Math.min(3,tierSrc()|0));if(n!==lv){lv=n;const f=file('p3',n);if(f.n!==tr.f.n){fEnd(tr,MT.fade);tr=fStart(f,VOL.theme,true)}}}
+    if(!tr)return;const c=LB.audio.ctx;if(!c)return;
+    if(tr.t<c.currentTime-.05)tr.t=c.currentTime+MT.delay;   
+    if(!LB.audio.tours(tr,tr.f.n,tr.f.P,MT.ahead)&&!tr.n)tr.t=c.currentTime+MT.delay}
+  function wantKey(){
+    if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
+    if(!$('menu').hidden)return'menu';
+    const m=S.mode;if(m==='play')return'p1';           
+    return m==='card'||m==='intro'?'menu':null}
+  const NEXT={intro:'phase1',phase1:'outro',phase2:'phase3',phase3:'outro',outro:'menu'};
+  function scenes(){
+    try{const w=wantKey(),sc=GRP[w]||'menu';
+      LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');
+      if(w!==key){if(w)play(w);else stop()}}catch(e){}}
+  setInterval(tick,100);setInterval(scenes,250);
+  return{play,stop,tierSrc(f){tierSrc=f},get cur(){return key},get file(){return tr?tr.f.n:null}};
+})();
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés')};
 function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
   return Object.assign({dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
