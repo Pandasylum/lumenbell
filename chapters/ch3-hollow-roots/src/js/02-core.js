@@ -1,7 +1,7 @@
 const $=LB.$;
 /* Squelette du Chapitre III (lot 1, docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md) : coque commune, menu et boucle de la série, rien de plus.
    Aucun héros, sort ni texte de combat ici : ils viennent des lots suivants, sur le moteur commun (voir DEMANDES.md). Clés de sauvegarde lb-ch3-*. */
-LB.setup({id:'ch3',audio:{master:.75,sfx:.9,mus:.3}});
+LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
 const endSeen=LB.endSeen;
 /* Déblocage des phases, comme au C2 (clé lb-ch3-unl, écrite à chaque phase terminée) : la phase N+1 s'ouvre quand la N est finie. READY = phases

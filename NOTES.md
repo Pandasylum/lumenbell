@@ -95,3 +95,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - C3 (7 déc.) : relié au hub ; unlocked()/READY dans 02-core.js ; tests/hub.js attend la tour III « play ».
 - C3 (7 déc.) : écarts au commun corrigés : offre d'aide à la 3e défaite en Facile, barre de récupération (aide), rng/mk/lp via LB.da. Gardés locaux : halo de relâcher (mécanique propre au C3), lueurs glow/gl (dégradé validé, différent de LB.da.glow), coque CSS (copie, décision antérieure), calque de décor animé à 24 i/s (LB.cacheLayer est pour du statique).
 - C3 : Veilleur aligné sur C1/C2 : échelle 1, pieds sur le sol du décor (y 432), x 230 ; ligne de combat P1 recalée (contacts, ronces, impacts). À valider sur APK.
+- 2026-12-07 : CI C3 : ch3-p1.js en matrice easy/normal/hard (3 jobs parallèles), ~11 min -> ~4-5 min. Couverture inchangée.
