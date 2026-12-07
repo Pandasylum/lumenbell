@@ -59,10 +59,10 @@ const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
 
 /* the Watcher's finisher: a chain of lightning, then a pillar through the window */
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
-const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
-  '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
-  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],
-  '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
+const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[2.4,'swell'],[3.05,'bellHit'],[3.1,'sting'],[3.15,'echoArrive']],
+  '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.75,'plant'],[1.8,'overload'],[2.0,'crackGlass'],[2.5,'swell'],[3.1,'explosion'],[3.1,'shatter'],[3.1,'bellBig'],[3.15,'wailLast'],[3.3,'glassRain'],[3.6,'echoArrive'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
+  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.slung+CINE_P2.slam,'plant'],[CINE_P2.slung+CINE_P2.slam+.05,'bellBig'],[CINE_P2.title,'sting']],
+  '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.4,'bellBig'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[3.3,'explosion'],[4.5,'explosion'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
   '3:in':[[1.6,'heart'],[3.5,'burst'],[3.7,'creature'],[9.2,'plant'],[9.3,'creature'],[10.1,'ignite'],[11.7,'beam'],[12.3,'sting']],
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
   for(let i=0;i<5;i++){L['1:in'].push([.3+.8*(i+1),'step']);L['1:in'].push([.33+.8*(i+1),'chainStep'])}
@@ -70,9 +70,12 @@ const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.9
   /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 41-beacon-da.js) ; ajoutés au premier son de la scène (cineSfx) */
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
+CINE_V.die.order.forEach((si,o)=>CSFX['2:out'].push([CINE_V.die.t+o*CINE_V.die.step,o%2?'glints':'crackGlass']));   // la Voix meurt : chaque miroir qui s'éteint a son éclat (avant, le silence)
 CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.7,'bellBig'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting'],[9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']];   // la mort A12 entière (le coup de grâce du Veilleur compris) ; les pièces sont déjà au sol (Glas) : seule la grande cloche tombe
 CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellBig'],[1.6,'chunk'],[2.2,'heart'],[3.0,'creature'],[3.2,'chunk'],[3.45,'chunk'],[3.7,'chunk'],[4.0,'refill'],[4.05,'burst'],[4.1,'murmur'],[5.6,'chainSlip'],[6.4,'bellSoft'],[7.2,'bellSoft'],[8.0,'bellSoft'],[8.8,'bellSoft'],[9.6,'bellChime'],[10.3,'ignite']];   // le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (CINE_PH.p2)
-function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i))MUSIC.fx(c[1])})}
+/* secousse des entrées et fins de phase des Chapitres I et II de la Voix et de l'Ancien : chaque coup lourd du son secoue l'écran (celles du Phare viennent de la maquette) */
+const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'2:in':1,'2:out':1,'1:in':1,'1:out':1,'3:p2':1};
+function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
   cineSfx(t,ph+':'+k);

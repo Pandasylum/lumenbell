@@ -1756,7 +1756,7 @@ function damageBoss(n){
   const p=bossCore();if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
   if(VH){MUSIC.fx(VH.fx);burst(p.x,p.y,VH.n,VH.col,6,.6)}
   hud();
-  if(S.bossHp<=0){S.koFin=S.phase===1&&!!S.cnt&&S.cnt.spell==='finish';S.koFinB=false;S.mode='ko';S.koT=gt;S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');
+  if(S.bossHp<=0){S.koFin=S.phase===1&&!!S.cnt&&S.cnt.spell==='finish';S.koFinB=false;S.mode='ko';S.koT=gt;S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');if(S.phase===2){MUSIC.fx('glassRain');MUSIC.fx('explosion')}
     say([null,_('The Rust Elder collapses.',"L'Ancien de Rouille s'effondre."),_('The Hollow Voice\'s mirror shatters.','Le miroir de la Voix Creuse éclate.'),_('The lantern goes dark.','La lanterne s\'éteint.')][S.phase]);
     }
 }
@@ -4592,8 +4592,7 @@ const P4DA=(()=>{
     const B=groupe(S.threats.filter(t=>t.k==='lbeam'),t=>t.ts+t.D+.7,1.3);
     if(B.length){const t0=Math.min(...B.map(t=>t.t0)),t1=Math.max(...B.map(t=>t.ts+t.D)),k=eio(D.S01(gt,t0-.4,.5))*(1-eio(D.S01(gt,t1+.15,.5)));
       const L=B.map(t=>({side:t.side,ts:t.ts,D:t.D,pre:Math.max(.2,t.ts-t.t0),x0:X(940),x1:X(-60)}));
-      eds.push(p=>D.spotsPose(gt,p,L,k));meds.push(m=>{m.o+=.2*k});fxs.push(c=>{for(const b of L)D.balaiS(c,gt,D.ST.last,b);
-        if(gt>t0&&gt<t1&&!L.some(b=>gt>=b.ts-.3&&gt<b.ts+b.D)){const a=k*(.7+.3*Math.sin(gt*9));c.save();c.globalCompositeOperation='screen';c.fillStyle=`rgba(210,255,240,${a})`;c.fillRect(-60,381,1080,2.5);c.fillStyle=`rgba(200,255,236,${.35*a})`;c.fillRect(-60,376,1080,12);c.restore()}})}   // planche : un liseré clair sur la ligne d'eau entre deux balayages
+      eds.push(p=>D.spotsPose(gt,p,L,k));meds.push(m=>{m.o+=.2*k});fxs.push(c=>{for(const b of L)D.balaiS(c,gt,D.ST.last,b)})}   // plus de liseré sur la ligne d'eau entre deux balayages : c'était un indice visuel (Kevin, 7 déc.)
     const R=groupe(S.threats.filter(t=>t.k==='sring'),t=>t.ti+.5,1.5);
     if(R.length){const t0=Math.min(...R.map(t=>t.t0)),t1=Math.max(...R.map(t=>t.ti)),k=eio(D.S01(gt,t0-.2,.45))*(1-eio(D.S01(gt,t1+.1,.45)));
       const tauR=t=>D.warp(gt,[[t.t0,1.25],[t.tl,1.55],[t.ti,2]]),L=R.map(t=>({tau:tauR(t),side:t.side}));
@@ -5377,19 +5376,21 @@ const EHEAD=TOWER.findIndex(p=>p.k==='head');
 const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
 
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
-const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[3.1,'sting']],
-  '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.8,'overload'],[3.1,'explosion'],[3.15,'wailLast'],[3.3,'glassRain'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
-  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.title,'sting']],
-  '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
+const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[2.4,'swell'],[3.05,'bellHit'],[3.1,'sting'],[3.15,'echoArrive']],
+  '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.75,'plant'],[1.8,'overload'],[2.0,'crackGlass'],[2.5,'swell'],[3.1,'explosion'],[3.1,'shatter'],[3.1,'bellBig'],[3.15,'wailLast'],[3.3,'glassRain'],[3.6,'echoArrive'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
+  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.slung+CINE_P2.slam,'plant'],[CINE_P2.slung+CINE_P2.slam+.05,'bellBig'],[CINE_P2.title,'sting']],
+  '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.4,'bellBig'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[3.3,'explosion'],[4.5,'explosion'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
   '3:in':[[1.6,'heart'],[3.5,'burst'],[3.7,'creature'],[9.2,'plant'],[9.3,'creature'],[10.1,'ignite'],[11.7,'beam'],[12.3,'sting']],
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
   for(let i=0;i<5;i++){L['1:in'].push([.3+.8*(i+1),'step']);L['1:in'].push([.33+.8*(i+1),'chainStep'])}
   for(let j=0;j<9;j++)L['1:out'].push([3.3+j*.17,'chunk']);
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
+CINE_V.die.order.forEach((si,o)=>CSFX['2:out'].push([CINE_V.die.t+o*CINE_V.die.step,o%2?'glints':'crackGlass']));   // la Voix meurt : chaque miroir qui s'éteint a son éclat (avant, le silence)
 CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.7,'bellBig'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting'],[9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']];   // la mort A12 entière (le coup de grâce du Veilleur compris) ; les pièces sont déjà au sol (Glas) : seule la grande cloche tombe
 CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellBig'],[1.6,'chunk'],[2.2,'heart'],[3.0,'creature'],[3.2,'chunk'],[3.45,'chunk'],[3.7,'chunk'],[4.0,'refill'],[4.05,'burst'],[4.1,'murmur'],[5.6,'chainSlip'],[6.4,'bellSoft'],[7.2,'bellSoft'],[8.0,'bellSoft'],[8.8,'bellSoft'],[9.6,'bellChime'],[10.3,'ignite']];   // le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (CINE_PH.p2)
-function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i))MUSIC.fx(c[1])})}
+const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'2:in':1,'2:out':1,'1:in':1,'1:out':1,'3:p2':1};
+function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
   cineSfx(t,ph+':'+k);
@@ -6885,7 +6886,7 @@ function drawEclGame(){
       if(post>0&&post<.45){const e=eout(post/.45),hq=P[EHEAD];ctx.save();ctx.globalCompositeOperation='lighter';   // the last knell, released: a yellow-white wave goes from the Watcher to the bell
         ctx.strokeStyle=`rgba(${COUNTER3.col},${1-.4*e})`;ctx.lineWidth=7*(1-e*.5);ctx.beginPath();ctx.ellipse(lerp(HX+12,hq.x,e),lerp(GY-90,hq.y,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);ctx.stroke();ctx.restore()}
       if(post>=.45){const hq=P[EHEAD];ctx.save();ctx.translate(hq.x,hq.y);ctx.rotate(hq.r||0);ctx.scale(hq.sc||1,hq.sc||1);ctx.strokeStyle=`rgba(${COUNTER3.col},.95)`;ctx.lineWidth=2.4;crackLine(CRACK,clamp((post-.45)/.2,0,1));ctx.restore();   // the bell breaks
-        if(!th.gf){th.gf=1;burst(hq.x,hq.y,26,'#fff3c4',8,.8,.3)}}
+        if(!th.gf){th.gf=1;burst(hq.x,hq.y,26,'#fff3c4',8,.8,.3);MUSIC.fx('crackedBell');MUSIC.fx('bellBig')}}
       if(post>0&&post<1){const IF=IMPLODE_FX,dist=Math.hypot(HX+20-J.x,GY-80-J.y),rw=dist*IF.reach*eout(clamp(post/IF.waveT,0,1));ctx.save();ctx.globalCompositeOperation='lighter';
         if(post<IF.flashT)glow(J.x,J.y,260*(1-post/IF.flashT)+60,'rgba(255,255,255,.95)',1-post/IF.flashT);   // the flash of the blast
         ctx.strokeStyle=`rgba(200,245,255,${1-post*.7})`;ctx.lineWidth=12*(1-post)+2;ctx.beginPath();ctx.arc(J.x,J.y,rw,0,Math.PI*2);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle=`rgba(255,255,255,${1-post})`;ctx.beginPath();ctx.arc(J.x,J.y,rw*.92,0,Math.PI*2);ctx.stroke();
@@ -7080,10 +7081,13 @@ const ECAP_TXT=()=>[_('By morning, the Drowned Lighthouse still stands, mute. It
 const EPI_SHOTS=CINE_D.outro.slice(0,3).reduce((a,d)=>(a.push(a[a.length-1]+d),a),[0]);   // starts of shots 1 to 4
 const EPI_TITLE=EPI_SHOTS[3]+CINE_D.outro[3];   // carton 5 (next chapter)
 const EPI_DARK=EPI_SHOTS[2]+1.3;
-const EFXL=[[.4,'tideFar'],[EPI_SHOTS[1],'glints'],[EPI_SHOTS[2],'rumble'],[EPI_DARK,'crackRun'],[EPI_SHOTS[2]+2.1,'rumble'],[EPI_SHOTS[3],'glints'],[EPI_SHOTS[3]+2.3,'heart'],[EPI_TITLE+.6,'sting']];
+const EFXL=[[.4,'tideFar'],[EPI_SHOTS[1],'glints'],[EPI_SHOTS[2],'rumble'],[EPI_SHOTS[2]+.6,'rumble'],[EPI_DARK,'crackRun'],[EPI_DARK,'plant'],[EPI_DARK+.1,'crackedBell'],[EPI_SHOTS[2]+2.1,'rumble'],[EPI_SHOTS[2]+2.1,'plant'],[EPI_SHOTS[2]+2.2,'chunk'],[EPI_SHOTS[3],'glints'],[EPI_SHOTS[3]+2.3,'heart'],[EPI_TITLE+.6,'sting']];
+const EPI_QUAKE={base:3,ramp:1.2,hits:[[EPI_DARK,10],[EPI_SHOTS[2]+2.1,9],[EPI_SHOTS[3]+2.3,6]],decay:.7};
+function epiQuake(t){let a=0;if(t>=EPI_SHOTS[2]&&t<EPI_SHOTS[3])a=EPI_QUAKE.base*Math.min(1,(t-EPI_SHOTS[2])/EPI_QUAKE.ramp);for(const h of EPI_QUAKE.hits){const q=t-h[0];if(q>=0&&q<EPI_QUAKE.decay)a=Math.max(a,h[1]*(1-q/EPI_QUAKE.decay))}return a}
 function drawEpilogue(t){
   const shot=t<EPI_TITLE?EPI_SHOTS.filter(s=>t>=s).length-1:4;   // carton 5 (next chapter): LB.nextCard over the forest-green card of the mock-up
-  CDA.outro(shot,t-(shot<4?EPI_SHOTS[shot]:EPI_TITLE));
+  const qa=epiQuake(t);ctx.save();if(qa>0)ctx.translate(Math.sin(t*61)*qa,Math.cos(t*47)*qa*.8);
+  CDA.outro(shot,t-(shot<4?EPI_SHOTS[shot]:EPI_TITLE));ctx.restore();
   ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.fillRect(p.x+p.vx*q*30,p.y+p.vy*q*30+p.g*q*q*300,p.r,p.r)}ctx.restore();
   EFXL.forEach((c,i)=>{if(t>=c[0]&&once('efx'+i))MUSIC.fx(c[1])});
   if(t>=EPI_SHOTS[1]&&once('epmus')&&!MUSIC.scoring)setTheme(4);   // without the outro file (MUSIC.score), the menu theme comes back after the silent first shot   // the menu theme comes back after the silent first shot
@@ -7096,7 +7100,7 @@ function endEpilogue(){if(S.mode!=='epilogue')return;const cb=S.epCb;S.epCb=null
 
 const SFX_START={cri:'cryIn',cwave:'swell',spit:'creature',gulf:'rumble',giant:'charge',wall:'rumble',wheel:'bellSoft',wave:'rumble',rafter:'fallWhine',plank:'crackRun',dchain:'fallWhine',kwave:'swell',sring:'bellSoft',slam:'draw',sweep:'draw',chain:'chainSlip',stomp:'rumble',rock:'fallWhine',shard:'glints',wail:'voice',back:'swell',beam:'beam',lbeam:'beam',bolt:'charge',spike:'iceCrack',ring:'bellSoft',moon:'chainSlip',trap:'swell',burst:'overload',reform:'clank',implode:'overload'};
 const ORB_FX={slow:'orbSlow',normal:'orbNorm',fast:'orbFast'};   // crackling note of the charge at the face, by orb type (SP.orb)
-const SFX_MID={cri:'cryVoice',cwave:'echoArrive',spit:'throw',sring:'whoosh',orb:'throw',toll:'tollLast',ring:'whoosh',trap:'whooshDown',chunk:'clank',shard:'whoosh',sweep:'whoosh',slam:'whoosh'};
+const SFX_MID={sbl:'bellHit',cri:'cryVoice',cwave:'echoArrive',spit:'throw',sring:'whoosh',orb:'throw',toll:'tollLast',ring:'whoosh',trap:'whooshDown',chunk:'clank',shard:'whoosh',sweep:'whoosh',slam:'whoosh'};
 const SFX_HIT={cri:'crackGlass',cwave:'plant',spit:'jellyHit',wave:'plant',sring:'clank',slam:'slam',sweep:'plant',chain:'clank',bolt:'thunder',spike:'crackGlass',ring:'clank',hpBack:'clank',hpOut:'plant',plank:'chunk',dchain:'clank'};
 const SFX_HOLD={gulf:'whooshDown',giant:'beam',wall:'whoosh',wheel:'whoosh'};
 const RAGE_CRY={1:'rageElder',2:'rageVoice',3:'rageBeacon'};
@@ -7106,7 +7110,7 @@ function combatSfx(){
   for(const th of S.threats){
     if(!th.a0&&gt>=th.t0){th.a0=1;const n=th.k==='wail'?(th.ill||th.pe||th.rp?'wailEcho':'wailCry'):th.k==='orb'&&th.ty?ORB_FX[th.ty]:SFX_START[th.k];if(n&&(th.real!==false||th.k==='orb'))MUSIC.fx(n)}   // the Voice's wail, then the same one far and soft (Illusion, echo)
     const mt=th.k==='toll'?th.tw:(th.k==='slam'||th.k==='sweep')?th.ti-.3:th.tl;
-    if(mt!=null&&!th.a1&&gt>=mt){th.a1=1;const n=th.k==='cri'&&th.w?'cryEcho':SFX_MID[th.k];if(n)MUSIC.fx(n)}   // the Cry of a reflection: the same cry, farther
+    if(mt!=null&&!th.a1&&gt>=mt){th.a1=1;const n=th.k==='cri'&&th.w?'cryEcho':th.k==='sbl'&&th.knell?'bellBig':SFX_MID[th.k];if(n)MUSIC.fx(n)}   // the Cry of a reflection: the same cry, farther
     if(!th.hold&&th.ti!=null&&!th.a2&&gt>=th.ti&&th.real!==false){th.a2=1;const n=SFX_HIT[th.k];if(n)MUSIC.fx(n)}
     if(th.hold&&th.ta!=null&&!th.a3&&gt>=th.ta&&th.real!==false){th.a3=1;const n=SFX_HOLD[th.k];if(n)MUSIC.fx(n)}
   }
