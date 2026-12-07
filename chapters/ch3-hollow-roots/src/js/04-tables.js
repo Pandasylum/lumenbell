@@ -26,9 +26,9 @@ const SP={p1:{
   /* séries : un contre par série, sur le dernier sort. Facile : un sort par série ; Normal : 3 simples sur 6 avant la rage 1, que des combos après ; Difficile : combos de 2, de 3 après la rage 2 */
   series:{
     easy:[[['ecorce'],['roses'],['liane'],['cortege'],['promeneur']]],
-    normal:[[['ecorce'],['roses','promeneur'],['liane'],['ecorce','liane'],['cortege'],['ecorce','roses']],
+    normal:[[['ecorce'],['roses'],['liane'],['ecorce','liane'],['roses','promeneur'],['cortege'],['ecorce','roses']],
             [['ecorce','ecorce','cortege'],['roses','promeneur'],['liane','ecorce'],['cortege','roses']]],
-    hard:[[['ecorce','liane'],['roses','promeneur'],['cortege','ecorce'],['liane','roses'],['ecorce','promeneur'],['cortege','liane']],
+    hard:[[['ecorce','liane'],['roses'],['liane','roses'],['ecorce','roses','promeneur'],['cortege','ecorce'],['cortege','liane']],
           [['ecorce','liane'],['roses','promeneur'],['cortege','ecorce'],['liane','roses'],['ecorce','promeneur'],['cortege','liane']],
           [['ecorce','ecorce','cortege'],['roses','ecorce','promeneur'],['liane','roses','cortege'],['ecorce','liane','promeneur']]]},
   rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2},   /* Sentier de ronces : la 3e est une rose */

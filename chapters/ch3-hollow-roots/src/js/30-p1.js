@@ -15,7 +15,7 @@ const SPELLS={
   ecorce(dk){const c=P1.ecorce,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:'ecorce',g:'tap',dt:c.at+j*c.again,lead:1});return{th:o,kind:'att',cn:'clo'}},
   roses(dk,forced){const c=P1.roses;return{th:roseSeq(dk,forced).map((q,i)=>({k:q==='t'?'thorn':'rose',g:q==='t'?'tap':'rose',dt:c.at+i*c.step,lead:c.at,i})),kind:'att',cn:'ecl'}},
   liane(dk){const c=P1.liane,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:j?'lianeB':'liane',g:'tap',dt:c.at+j*c.again,lead:c.at});return{th:o,kind:'att',cn:'ray'}},
-  cortege(dk){const c=P1.cortege,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
+  cortege(dk){const c=P1.cortege,o=[],n=c.n[dk]-(S.cortN++<1?1:0);for(let i=0;i<n;i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   promeneur(dk){const c=P1.promeneur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step,lead:1,i,n});return{th:o,kind:'att',cn:'ray'}},
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}}

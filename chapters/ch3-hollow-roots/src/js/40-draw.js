@@ -54,10 +54,14 @@ function drawThreats(t){
         if(!th.res){X.strokeStyle='#050d07';X.lineWidth=5;X.beginPath();X.arc(tx,ty,14,0,7);X.stroke()}X.restore()}
       if(ok)blockFx(X,t,th.okT);else if(ms)shards(X,hx+40,GYc-70,pg(t,th.mT,th.mT+.5),'rgba(255,106,90,A)',9,sd,70)}
     else if(k==='vill'||k==='hid'){
-      const p=clp((t-th.t0)/P1.walk,0,1),x=lerp(940,hx+70,p),a=Math.min(1,p/.14);
-      if(!th.res){X.save();X.globalAlpha=a;
-        if(k==='vill'){if(!D)ringTenir(X,pg(t,th.ti-1,th.ti));vi(X,x,t,0)}
-        else{const rs=pg(t,th.ti-P1.tell,th.ti-P1.press);tellCrack(X,x-30,rs);X.save();X.translate(x,HY);X.scale(.8,.8);egareG({t,k:th.i+4,beat:beat(t),mouth:beat(t),rage:0,raise:rs,reach:0,spk:1,lie:0,eyes:1});X.restore()}
+      const p=clp((t-th.t0)/P1.walk,0,1),x=lerp(930,hx+70,p),a=ezo(clp(p/.3,0,1)),zs=.65+.35*a;
+      if(!th.res){X.save();
+        /* arrivée : une brume monte du sous-bois à droite, la bougie s'allume, le villageois sort de la brume en grandissant */
+        const au=pg(t,th.t0,th.t0+1.1);puff(930,GYc+20,au,1.4);puff(900,GYc+24,clp(au*1.2-.1,0,1),1.1);
+        if(au<1){const gq=X.createRadialGradient(x+4,HY-40,0,x+4,HY-40,70);gq.addColorStop(0,'rgba(207,224,176,'+.35*Math.sin(au*3.14)+')');gq.addColorStop(1,'rgba(207,224,176,0)');X.fillStyle=gq;X.fillRect(x-70,HY-110,150,150)}
+        X.globalAlpha=a;
+        if(k==='vill'){if(!D)ringTenir(X,pg(t,th.ti-1,th.ti));vi(X,x,t,0,1*zs)}
+        else{const rs=pg(t,th.ti-P1.tell,th.ti-P1.press);tellCrack(X,x-30,rs);X.save();X.translate(x,HY);X.scale(.8*zs,.8*zs);egareG({t,k:th.i+4,beat:beat(t),mouth:beat(t),rage:0,raise:rs,reach:0,spk:1,lie:0,eyes:1});X.restore()}
         X.restore()}
       else if(k==='vill'&&(ok||th.res==='bad')){const f=pg(t,th.okT,th.okT+.9);X.save();X.globalAlpha=1-clp((age-1.3)/.7,0,1);vi(X,ok?lerp(hx+70,hx+190,ezo(f)):hx+70+f*14,t,f>.5?(f-.5)*2:0);X.restore();
         if(ok)ring(X,hx+10,GYc-50,52+f*80,'rgba(207,224,176,A)',(.6*(1-f)).toFixed(2),4)}

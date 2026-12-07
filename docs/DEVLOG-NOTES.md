@@ -629,3 +629,4 @@
 - 7 déc. · C3 : rien de jouable encore (squelette interne, hors du hub).
 
 - 7 déc. · C3 : la phase I est jouable (non reliée au hub) : neuf égarés lancent leurs sorts, on bloque, on relâche au contact des villageois, la rage en apporte de plus durs. Jugement sur APK.
+- C3 P1 (retours Kevin 7 déc.) : villageois plus petits, moins nombreux au début (1er cortège -1, aucun avant la 4e série), arrivée animée (brume, halo, grandissent). Visuels des sorts non alignés charte C1/C2 : PR séparée.
