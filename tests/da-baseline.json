@@ -1,0 +1,107 @@
+{
+ "ch1-ember-bridge/00-core.js": {
+  "halo": 1
+ },
+ "ch1-ember-bridge/20-p1-bridge-decor.js": {
+  "halo": 3
+ },
+ "ch1-ember-bridge/28-boss-body.js": {
+  "halo": 10
+ },
+ "ch1-ember-bridge/32-p1-bridge-render.js": {
+  "halo": 5
+ },
+ "ch1-ember-bridge/40-p2-foundry-render.js": {
+  "halo": 2
+ },
+ "ch1-ember-bridge/52-p3-belfry-decor.js": {
+  "halo": 4
+ },
+ "ch1-ember-bridge/56-p3-belfry-render.js": {
+  "halo": 2
+ },
+ "ch1-ember-bridge/58-p3-belfry-fin.js": {
+  "halo": 7
+ },
+ "ch1-ember-bridge/76-cine-intro.js": {
+  "halo": 18
+ },
+ "ch1-ember-bridge/80-cine-outro.js": {
+  "halo": 11
+ },
+ "ch2-silent-bells/20-draw-helpers.js": {
+  "halo": 1
+ },
+ "ch2-silent-bells/24-backgrounds.js": {
+  "halo": 8
+ },
+ "ch2-silent-bells/32-boss-rust-king.js": {
+  "halo": 14
+ },
+ "ch2-silent-bells/36-boss-hollow-voice.js": {
+  "halo": 10
+ },
+ "ch2-silent-bells/40-boss-drowned-beacon.js": {
+  "halo": 18
+ },
+ "ch2-silent-bells/41-beacon-da.js": {
+  "halo": 23
+ },
+ "ch2-silent-bells/42-beacon-da-game.js": {
+  "halo": 1
+ },
+ "ch2-silent-bells/43-sans-fond-da.js": {
+  "halo": 15
+ },
+ "ch2-silent-bells/44-counters-help-frame.js": {
+  "halo": 21
+ },
+ "ch2-silent-bells/46-water-fx.js": {
+  "halo": 6
+ },
+ "ch2-silent-bells/48-stills.js": {
+  "halo": 1
+ },
+ "ch2-silent-bells/52-cine-phases.js": {
+  "halo": 3
+ },
+ "ch2-silent-bells/53-cine-voix.js": {
+  "halo": 4
+ },
+ "ch2-silent-bells/54-cine-ancien.js": {
+  "halo": 2
+ },
+ "ch2-silent-bells/56-form2-render.js": {
+  "halo": 8
+ },
+ "ch2-silent-bells/61-menu-scene.js": {
+  "halo": 1
+ },
+ "ch2-silent-bells/63-cine-da.js": {
+  "halo": 21
+ },
+ "ch2-silent-bells/64-prologue.js": {
+  "halo": 39
+ },
+ "ch2-silent-bells/68-form2-logic.js": {
+  "halo": 9
+ },
+ "ch3-hollow-roots/08-boss.js": {
+  "halo": 1
+ },
+ "ch3-hollow-roots/38-fx.js": {
+  "halo": 3
+ },
+ "ch3-hollow-roots/40-draw.js": {
+  "halo": 26
+ },
+ "ch3-hollow-roots/60-da-scenes.js": {
+  "halo": 4
+ },
+ "ch3-hollow-roots/61-menu-scene.js": {
+  "halo": 3
+ },
+ "ch3-hollow-roots/66-cine.js": {
+  "halo": 20
+ }
+}

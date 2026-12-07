@@ -112,6 +112,9 @@ jobs:
           test -z "$(git status --porcelain site/)"
       - name: Version de test
         run: python3 build/build_test.py
+      - name: DA - le Chapitre I fait foi (plafonds de degrades et de halos, docs/DA-REGLES.md)
+        working-directory: tests
+        run: node da-static.js
       - name: Cache des navigateurs Playwright
         id: pw
         uses: actions/cache@v4
