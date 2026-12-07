@@ -510,12 +510,17 @@ jobs:
           t node title.js
 
   # Chapitre III : périmètre séparé, ne tourne que si des fichiers du C3 (ou tests/*ch3*) changent, ou en manuel (scopes « ch3 »).
+  # Une difficulté par job (en parallèle) : le bot joue ~3,7 min par difficulté, soit ~11 min en série.
   tests-ch3:
-    name: Tests · Chapitre III
+    name: Tests · Chapitre III · ${{ matrix.diff }}
     needs: changes
     if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        diff: [easy, normal, hard]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -547,11 +552,11 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre III (phase I, trois difficultés)
+      - name: Chapitre III (phase I, ${{ matrix.diff }})
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
-          t node ch3-p1.js
+          t node ch3-p1.js ${{ matrix.diff }}
 
   tests-hub:
     name: Tests · hub
