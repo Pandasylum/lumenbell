@@ -50,7 +50,7 @@ function drawThreats(t){
       const u=ezo(pg(t,th.t0,th.ti)),S0=k==='lianeB'?[hx-150,GYc-60]:handOf(th.src),ret=th.res?pg(t,th.okT||th.mT,(th.okT||th.mT)+.6):0;
       if(!th.res||ret<1){const tx=lerp(S0[0],hx+50,u*(1-ret*.9)),ty=lerp(S0[1],GYc-70,u*(1-ret*.9));
         X.save();X.globalAlpha=1-ret;X.strokeStyle='#050d07';X.lineWidth=7;X.lineCap='round';X.beginPath();X.moveTo(S0[0],S0[1]);X.quadraticCurveTo((S0[0]+tx)/2,Math.min(S0[1],ty)-70+Math.sin(t*3)*3,tx,ty);X.stroke();
-        for(let q=1;q<6;q++){const f=q/6,lx=lerp(S0[0],tx,f),ly=lerp(S0[1],ty,f)-Math.sin(f*3.14)*45;X.fillStyle='rgba(255,224,102,'+(.25+.25*Math.sin(t*4+q))+')';X.beginPath();X.arc(lx,ly,3,0,7);X.fill()}
+        for(let q=1;q<6;q++){const f=q/6,lx=lerp(S0[0],tx,f),ly=lerp(S0[1],ty,f)-Math.sin(f*3.14)*45;X.fillStyle='rgba('+LR+','+(.25+.25*Math.sin(t*4+q))+')';X.beginPath();X.arc(lx,ly,3,0,7);X.fill()}
         if(!th.res){X.strokeStyle='#050d07';X.lineWidth=5;X.beginPath();X.arc(tx,ty,14,0,7);X.stroke()}X.restore()}
       if(ok)blockFx(X,t,th.okT);else if(ms)shards(X,hx+40,GYc-70,pg(t,th.mT,th.mT+.5),'rgba(255,106,90,A)',9,sd,70)}
     else if(k==='vill'||k==='hid'){
@@ -71,7 +71,7 @@ function drawThreats(t){
       if(u>-P1.tell&&u<-P1.press)tellCrack(X,px,1-(-u-P1.press)/(P1.tell-P1.press));
       if(u>=0&&u<1.1){const h=u<.22?ezo(u/.22):1-ezo((u-.22)/.8);if(k==='brose')rose(X,px,GYc+8-50*h,u<.3?0:clp((u-.3)/.7,0,1));else bramble(X,px,(th.seed?90:86+10*(th.i||0))*h,Math.sin(u*20))}
       if(ok||th.res==='err')blockFx(X,t,th.okT);else if(ms)shards(X,hx+40,GYc-70,pg(t,th.mT,th.mT+.5),'rgba(255,106,90,A)',9,sd,70)}}
-  if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.fillStyle='rgba(255,224,102,'+(1-b)+')';X.beginPath();X.arc(S.burn.x,GYc+22-b*30,6*(1-b)+2,0,7);X.fill()}}
+  if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.fillStyle='rgba('+LR+','+(1-b)+')';X.beginPath();X.arc(S.burn.x,GYc+22-b*30,6*(1-b)+2,0,7);X.fill()}}
 }
 function drawCounter(t){const c=S.cnt;if(!c)return;const at=c.t0+.12;
   ({clo:cClo,ecl:cEcl,ray:(x,T,a)=>cRay(x,T,a,.8),onde:cOnde,tir:cTir}[c.cn])(X,t,at)}
