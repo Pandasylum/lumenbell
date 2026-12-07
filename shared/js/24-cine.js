@@ -12,11 +12,12 @@
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
    - Durées : LB.CINE_T (fondu, légende, durée minimale d'un carton) ; la durée de chaque carton est dans la table du chapitre.
-   - Horloge : LB.loop (shared/js/10-loop.js, pas borné à dtMax). LB.cine.manual = true (copies de test) : plus de rAF, le test
+   - Horloge : LB.loop (shared/js/10-loop.js). Le temps suit l'horloge réelle (dtMax = 1 s, pour ignorer seulement une pause) : sur un téléphone lent, des images sautent
+     mais l'image reste calée sur la musique (avant : dtMax .1 ralentissait l'image, la musique continuait). Tactile : canvas à LB.CINE_T.kCoarse (1) pixel par pixel logique, au lieu de LB.dpr. LB.cine.manual = true (copies de test) : plus de rAF, le test
      appelle LB.cine.step(dt, dessiner).
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
-LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:.1,keys:['Escape','Enter',' ']};
+LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' ']};
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
  '.cbox{width:min(100%,calc((100dvh - 120px)*16/9));aspect-ratio:16/9}\n'+
@@ -33,7 +34,7 @@ LB.cine=(()=>{
     box.innerHTML='<div class="cbox"><canvas id="cineC" aria-hidden="true"></canvas></div><p class="ccap" id="cineCap" aria-live="polite"></p><button type="button" class="btn ghost" id="cineSkip">Skip ›</button>';
     document.body.appendChild(box);if(LB.hdr)LB.hdr.watch(box);
     cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');if(LB.quality)LB.quality.attach(cx);   /* mêmes lueurs réduites sur tactile que le jeu */
-    K=LB.dpr;cvs.width=960*K;cvs.height=540*K;
+    K=LB.coarse?Math.min(LB.dpr,T.kCoarse):LB.dpr;cvs.width=960*K;cvs.height=540*K;
     sk.addEventListener('click',()=>{if(cur)cur.skip()});
     window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
     return{cx,K};

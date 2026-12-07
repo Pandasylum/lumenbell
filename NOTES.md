@@ -80,3 +80,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-06 · son C2 lot 2 : Cri de la Voix sonorisé, 7 attaques muettes, cri de rage des 4 boss (rageCry), intro enrichie (PSFX). 8 sons Earshot de plus.
 - 2026-12-06 · C2 P1 / P2 planches appliquées (claude/project-thread-qzgric) : nouveau 46-water-fx.js (table WX, réactions d'eau de la Voix et de l'Ancien, film de rouille, objets flottants), garde commune WX.garde appelée par P3DA.garde, S.arc posé aussi en phases I et II, cloKick (24), S.echoT (36), tracé de l'onde de la plainte modifié (44).
 - 2026-12-06 · son C2 lot 3 : sons Earshot des nouveaux sorts et contres de la P3 (planche PR 259), 7 fichiers phase3.
+
+- 2026-12-06 : intro C1 sur mobile, image recalée sur la musique (shared/js/24-cine.js), à tester sur APK.

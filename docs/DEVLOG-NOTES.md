@@ -617,3 +617,5 @@
 - La parade du Veilleur est la même dans les trois phases : un éclat bleu au bout de l'arc, une ride à ses pieds, un cratère d'eau sur la parade parfaite.
 
 - Chapitre II, phase III : les nouveaux contres s'entendent (lampe qui s'éteint, braises sur l'eau, anneau qui tinte, renvoi doré dans la gueule de la Sans-Fond).
+
+- Intro du Chapitre I sur téléphone : l'image reste calée sur la musique (quelques images sautées plutôt qu'un ralenti) ; cinématiques un peu moins nettes mais plus fluides.
