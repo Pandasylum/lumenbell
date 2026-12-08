@@ -190,3 +190,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-08 : nettoyage et audit de cohérence C1/C2/C3 : verrous de phase et fenêtres de garde mis en commun, code mort et archives retirés, notes DA consolidées ; écarts à valider (docs/decisions/2026-12-08-audit-coherence-chapitres.md).
 - 2026-12-08 : C3, sons des moments qui manquaient (cloche P1, entrées P2/P3, sorts P3, chutes) (docs/decisions/2026-12-08-son-c3-moments.md).
 - 2026-12-08 : C3 sons de vie du combat (grognements, craquements aléatoires par phase), ajout à PR #297.
+- 2026-12-08 : écran de combat mis à l'échelle de la fenêtre (LB.fit) et bouton plein écran sur écran large avec souris seulement, à la demande de Kevin ; revient sur le retrait du plein écran des chapitres (docs/decisions/2026-12-08-plein-ecran-bureau.md).
