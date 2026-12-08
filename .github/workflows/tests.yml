@@ -519,7 +519,7 @@ jobs:
     needs: changes
     if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 12   # un bot simule un combat entier (3 à 7 min) : une phase par job, les neuf jobs tournent en parallèle
+    timeout-minutes: ${{ (matrix.phase == 'p3' && matrix.diff == 'hard') && 30 || 12 }}   # un bot simule un combat entier (3 à 7 min) : une phase par job, les neuf jobs tournent en parallèle ; P3 Difficile, plus long (12 min dépassées le 8 déc.)
     strategy:
       fail-fast: false
       matrix:
