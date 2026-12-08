@@ -64,6 +64,8 @@ const EG=[
  {k:7,from:[760,476,1.5,.7],to:[676,372,-.95,.6],m:1,reach:1,top:1},
  {k:8,from:[600,476,-1.5,.7],to:[752,366,.9,.6],m:-1,reach:.7,top:1}];
 
+/* départ = leur place couchée à la fin de la phase I (SL, poussée du bouclier, rotation et écrasement de drawBoss) : l'enchaînement est exact */
+EG.forEach(E=>{const q=SL[E.k];E.from=[q.x+SP.p1.end.push*q.s/1.3,q.y,E.k%2?-1.5:1.5,q.s*SZ[E.k]]});
 const RAISE={eN:[-30,-150],hN:[-10,-226],sa:-1.57,hd:-.15,jaw:.7};
 const ROAR={eN:[-70,-150],hN:[-96,-220],eF:[84,-150],hF:[120,-208],hd:-.4,jaw:1,lean:-.05};
 
@@ -170,8 +172,8 @@ function draw(t){
   /* racines qui courent du bâton vers chaque égaré (fusion) */
   if(f&&fu>1.0&&fu<5){const a=1-win(fu,4.2,5);EG.forEach((E,i)=>{const q=E3(win(fu,1.0+i*.06,1.9+i*.06)),Q=[],s=[CXc-80,GY+2],e=[E.from[0],E.from[1]-4];for(let j=0;j<=12;j++){const v=j/12*q;Q.push([lerp(s[0],e[0],v),lerp(s[1],e[1],v)-Math.sin(v*Math.PI)*8])}if(Q.length>1){X.save();X.globalAlpha=a;rib(Q,7,3,'#1f160d',GREEN(.6));X.restore()}})}
   const drawEg=(E,i)=>{const q=gather,fr=E.from,to=E.to,x=lerp(fr[0],to[0],q),y=lerp(fr[1],to[1],q)-Math.sin(q*Math.PI)*40,r=lerp(fr[2],to[2],q),s=lerp(fr[3],to[3],q);
-    X.save();X.translate(x,y);X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*E.m,s);HZ=0;
-    egareG({t,k:E.k,beat:Bt,mouth:Bt*(1-split),rage:rgm,raise:0,reach:((E.reach||0)*Math.max(reach*.35,q)*(.85+.15*Math.sin(t*2+i))+rgm*.3)*(1-split*.7),spk:lerp(.9,.35,q),lie:0,bow:0,nod:0,eyes:Math.max(.15,eyes*(1-split*.8))});X.restore()};
+    const lie=1-q;X.save();X.translate(x,y);X.scale(1,lerp(.7,1,q));X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;
+    egareG({t,k:E.k,beat:Bt,mouth:Bt*(1-split),rage:rgm,raise:0,reach:((E.reach||0)*Math.max(reach*.35,q)*(.85+.15*Math.sin(t*2+i))+rgm*.3)*(1-split*.7),spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,eyes:Math.max(.15,eyes*(1-split*.8))});X.restore()};
   let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330]};
   const drawChef=clip=>{X.save();if(clip&&lift>.05){X.beginPath();X.rect(0,0,960,lerp(GY+40,feetY-96,lift));X.clip()}
     X.translate(cxh,feetY);X.scale(sc,sc);const o=Object.assign({t},P);

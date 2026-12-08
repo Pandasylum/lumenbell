@@ -320,13 +320,13 @@ function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF)
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){
   if(S.ph===3)return D3.cam(t);
-  if(S.mode==='intro'){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
+  if(S.mode==='intro'&&S.ph!==2){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
     const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
   return null}
 function drawOver(t){
   if(S.ph===3){D3.over(X,t);return}
-  if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
+  if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
     if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.fillStyle='rgba(2,10,8,'+(.5*d)+')';X.fillRect(0,0,W,H);X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}

@@ -13,4 +13,4 @@ Décision de Kevin du 8 décembre 2026 : skin de la planche `c3-boss-p2-agglomer
 - Rage 2 (Difficile), Pluie de glands « 2 + 1 » : lue comme 5 glands au pas 0,45 (1,35 / 1,8 / 2,7 / 3,6 / 4,05). Contre de la rage 2 = grande foudre comme la rage 1.
 - Dernier assaut Difficile : Fouet, Racine, Boule, Fouet (4 coups), puis un Marcheur final.
 - Cartes de la phase II : « The Boughs » / « La Ramure », aucune phrase de récit (à fournir par le projet Lore).
-- Enchaînement avec la P1 : les égarés de la masse partent des positions couchées de la planche, pas exactement de celles de la fin de la P1.
+- Enchaînement avec la P1 : les égarés de la masse partent de leurs positions couchées de la fin de la P1 (Kevin, 8 déc.).
