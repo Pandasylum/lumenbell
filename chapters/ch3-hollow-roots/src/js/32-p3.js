@@ -1,0 +1,51 @@
+/* ---------- Phase III · Le Bois-Sourd : sorts, rages, dernier assaut, blessures et passage souche → cerf (planche validée c3-boss-p3 v7, SP.p3a / SP.p3b) ----------
+   Même moteur que les phases I et II (30-p1.js : séries, plan, gestes) : une menace = {k:'p3', g:'tap'|'rel'|'pass', dt}. Le dessin de chaque sort est une scène de la planche (46-fx3.js), jouée depuis
+   le départ du sort ; ici seulement le jeu. Tenir puis relâcher = 'rel' (cap : tenue la plus longue gardant la charge) ; la Brame tient jusqu'à la grande rafale (Relâche piégée, 'pass'). */
+const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
+const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,cap:Math.max(P1.holdMin+P1.charge,dt-(from==null?dt-1:from)+.4)});
+const SPELLS3={
+  semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'eclats'}},
+  ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'rayon'}},
+  ves(dk){const Q=SP.p3a.ves[dk];return{th:Q.o.map(o=>tp3(o[1])).concat(Q.G?[rl3(Q.G[2],Q.G[1])]:[]),kind:'att',cn:'eclats'}},
+  ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):rl3(ti,ti-1)),kind:'att',cn:'cloche'}},
+  luc(dk){const Q=SP.p3b.luc[dk];return{th:Q.s.concat(Q.a).map(tp3).concat(Q.E?[rl3(Q.E[1],Q.E[0])]:[]),kind:'att',cn:'eclats'}},
+  bois(dk){return{th:SP.p3b.bois[dk].map(e=>e[0]==='b'?tp3(e[1]):rl3(e[2],e[1])),kind:'att',cn:'rayon'}},
+  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>rl3(b,a-.25)).concat(Q.f.map(tp3)),kind:'att',cn:'rayon'}},
+  /* Brame : tenir de brameFrom à la grande rafale sans relâcher (dans les silences aussi), puis relâcher sur elle */
+  brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom,end=Q.big-dgv().act-.05;
+    return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end,cap:Q.big-from+.4},rl3(Q.big,from)],kind:'att',cn:'cloche'}},
+  rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(t=>rl3(t,t-1)),R.roots.map(tp3)),kind:'att',cn:'rage'}},
+  rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([rl3(R.port,R.port-1)]),kind:'att',cn:'rage'}},
+  ults(){const R=SP.p3a.ults;return{th:[rl3(R.hold[0][1],R.hold[0][0]),rl3(R.port,R.port-1)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
+  rage1c(){const R=SP.p3b.rage1c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.stomps.map(tp3),[rl3(R.port,R.port-1),rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
+  rage2c(){const R=SP.p3b.rage2c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[tp3(R.stomp)]),kind:'att',cn:'rage'}},
+  ultc(){const R=SP.p3b.ultc;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[rl3(R.hold[1][1],R.hold[1][0]),tp3(R.stomp)]),kind:'att',cn:'rage'}}
+};
+Object.assign(SPELLS,SPELLS3);
+const RAGES3={1:['rage1s','rage1c'],2:['rage2s','rage2c'],9:['ults','ultc']};
+const part3=()=>S.part===2?1:0;
+/* le tour du boss (phase III) : rage, dernier assaut ou série tirée au hasard */
+function turn3(){
+  const n=LB.rageState.check(S,thrKeys(),true);
+  if(n){S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
+  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([RAGES3[r][part3()]],gt,{rage:r});return}
+  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan([RAGES3[9][part3()]],S.roar.t1,{fin:true,rage:9});return}
+  comboSeries()}
+/* contre d'une série (fin de série réussie) : touche à riposte.hit ; rages et ultime : la grande scène (orage, foudre) */
+function counter3(ser){const Z=PHs(),last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n);
+  S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:Z.riposte.dmg,hit:false,hitAt:Z.riposte.hit,dur:big?Z.riposte.durBig:Z.riposte.dur};
+  S.cfx={t0,kind:ser.cn||'cloche',ser,len:big?Z.riposte.durBig:Z.riposte.dur};
+  /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; les autres scènes s'effacent après leur dernier geste */
+  if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+1.8}
+/* la série a échoué : ses scènes s'arrêtent vite */
+function cut3(ser){for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+.8}
+/* le contre touche : les blessures qui restent (couronne, bras, poitrail, bois) ; le dernier PV de la partie 1 ouvre la transition, celui de la partie 2 la chute */
+function wound3(){const ser=S.cnt&&S.cnt.ser,wd=S.wd=S.wd||{};
+  if(ser&&ser.rage&&!ser.fin){const k=S.part===2?(ser.rage===1?'open':'ant'):(ser.rage===1?'crown':'armR');wd[k]=1}}
+function bossDown3(){S.ser=null;S.held=false;$('ward').classList.remove('down');
+  if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;return}
+  S.mode='ko';S.koT=S.cnt.t0;$('skip').hidden=!cineSeen('out')}
+/* la souche s'est fendue, le cerf en est sorti : seconde partie, PV du boss remis à neuf, blessures gardées (la souche et le bras restent au sol) */
+function startPart2(){S.part=2;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;
+  S.mode='play';S.held=false;S.nextAt=gt+1.2;hud()}
+const capNow=()=>S.th.reduce((m,th)=>!th.res&&th.cap&&gt<th.ti+1?Math.max(m,th.cap):m,0);

@@ -11,7 +11,8 @@
    o.back(c,t) devant la forêt, derrière la tour et les troncs ; o.noCortege, o.noSonneur (le Sonneur peint et ses notes) ; o.noVig retire la
    vignette, que DEC.front(c) pose après les personnages. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
 const rng=LB.da.rn;   /* générateur à graine commun (shared/js/22-da-kit.js) */
-const DEC_T={k:LB.coarse?1.5:2,zoom:1.3,mist:[.012,.009,.015],sway:[[.37,.29,2.2,1.2],[.43,.31,3,1.5]],berceuse:1.8,pas:.45};
+const DEC_T={k:LB.coarse?1.5:2,zoom:1.3,mist:[.012,.009,.015],sway:[[.37,.29,4.6,2.2],[.43,.31,6.4,2.8]],berceuse:1.8,pas:.45,
+  vie:{bell:[1.15,.075,2.7,.018],cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},luc:12,brume:[8,3]}};   /* vie du fond (planche validée docs/planches/c3-profondeur.html, 8 déc.) : cloche [pas, amplitude, 2e pas, 2e amplitude], cortège sur le chemin (échelle selon la distance), lucioles, brume basse */
 const DEC=(()=>{
   const W=960,H=540,GY=432,TAU=Math.PI*2;
   const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
@@ -82,11 +83,7 @@ const DEC=(()=>{
     c.fillStyle='#08110d';c.beginPath();c.moveTo(...a0);c.lineTo(...a1);c.quadraticCurveTo(...a2,...a3);c.lineTo(...a4);c.fill();
     c.strokeStyle=RIM(.3);c.lineWidth=1.5;c.beginPath();c.moveTo(...a3);c.lineTo(...a4);c.stroke();
     /* cloche de laiton, muette : aucun halo, un seul reflet côté lune */
-    const b0=TP(TX-7,-130),b1=TP(TX-7,-150),b2=TP(TX,-152),b3=TP(TX+7,-150),b4=TP(TX+7,-130),b5=TP(TX+9,-127),b6=TP(TX-9,-127);
-    c.fillStyle='#6a5e2e';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.quadraticCurveTo(...b3,...b4);c.lineTo(...b5);c.lineTo(...b6);c.closePath();c.fill();
-    c.fillStyle='#4a4020';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.lineTo(b2[0],b6[1]);c.lineTo(...b6);c.closePath();c.fill();
-    c.fillStyle='rgba(226,220,160,.3)';const h0=TP(TX+4,-146);c.fillRect(h0[0],h0[1],2.4,26);
-    const cl=TP(TX-1,-127);c.fillStyle='#08110d';c.fillRect(cl[0],cl[1],4,8);
+
     /* mousse sur la collerette et les assises (aplats) */
     for(let i=0;i<7;i++){const p=TP(TX-30+r()*60,-156),w=6+r()*9;poly(c,[[p[0]-w,p[1]],[p[0]-w*.5,p[1]-3],[p[0]+w*.5,p[1]-2.5],[p[0]+w,p[1]],[p[0]+w*.2,p[1]+4+r()*7],[p[0]-w*.4,p[1]+3]],i%2?'#2c4126':'#3a522f')}
     for(let i=0;i<10;i++){const row=1+(r()*4|0),yy=-row*17,hw=40-row*1.4,p=TP(TX-hw+4+r()*(hw*2-8),yy),w=6+r()*10;poly(c,[[p[0]-w,p[1]+1],[p[0]-w*.6,p[1]-2.5],[p[0]-w*.1,p[1]-1.5],[p[0]+w*.4,p[1]-3],[p[0]+w,p[1]+1],[p[0]+w*.3,p[1]+4+r()*5],[p[0]-w*.3,p[1]+3+r()*3]],r()<.5?'#26381f':'#30462a')}
@@ -195,7 +192,7 @@ const DEC=(()=>{
     const sw=DEC_T.sway;
     const cb=[Math.sin(t*sw[0][0])*sw[0][2],Math.sin(t*sw[0][1])*sw[0][3]];lay(L.can[0],cc=>paintCanopy(cc,0),cb[0],cb[1],W+40,230,-20);
     if(o.back)o.back(c,t);if(nb){if(live)paintTrunks(c);else c.drawImage(L.midNB||(L.midNB=LB.cacheLayer(W,H,paintTrunks,{k:DEC_T.k})),0,0,W,H)}
-    else{lay(L.mid,cc=>{paintTower(cc);paintTrunks(cc)},0,0,W,H);
+    else{lay(L.mid,cc=>{paintTower(cc);paintTrunks(cc)},0,0,W,H);bell2(c,t);
       /* seul le pied de la tour faiblit en vert, au pas de la berceuse */
       const b=Math.pow(.5+.5*Math.sin(t*TAU/DEC_T.berceuse),2);c.fillStyle='rgba(185,207,90,'+(.05+.05*b)+')';c.beginPath();c.moveTo(TX-9*TK,TB);c.lineTo(TX-9*TK,TB-58*TK);c.quadraticCurveTo(TX,TB-74*TK,TX+9*TK,TB-58*TK);c.lineTo(TX+9*TK,TB);c.fill()}
     ROOTS.forEach(([x,y0,len],i)=>{const s=Math.sin(t*.55+i*1.4)*5,pts=[];for(let q=0;q<=10;q++){const u=q/10;pts.push([x+s*u*u+Math.sin(u*4+i)*4,y0+u*len])}
@@ -211,7 +208,7 @@ const DEC=(()=>{
       CANDLES.forEach(([x,y],i)=>{const f=.75+.25*Math.sin(t*9+i*2.3);c.globalAlpha=.6*f;c.drawImage(L.warm,x-16,y-32,32,32);c.globalAlpha=1;
         c.fillStyle='rgba(255,226,150,'+f+')';c.beginPath();c.ellipse(x,y-18,1.8,4*f,Math.sin(t*5+i)*.15,0,TAU);c.fill();c.fillStyle='#fffbe6';c.fillRect(x-.5,y-19,1,2)});
       /* cortège : trois villageois (dessin du jeu, 38-fx.js), bougie à la main, qui montent vers la tour */
-      if(!o.noCortege)for(let i=0;i<3;i++){const u=((t*.014+i*.33)%1),x=330+u*90,y=GY+10-u*6;c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*6);c.translate(x,0);c.scale(-1,1);villageois(c,0,y,.3-u*.06,t+i*2,{ph:t*4+i});c.restore()}
+      if(!o.noCortege)cortege2(c,t);
       /* notes de lumière du Sonneur, au pas de la berceuse */
       if(!o.noSonneur)for(let n=0;n<5;n++){const u=((t/DEC_T.berceuse)+n*.2)%1,nx=912+Math.sin(u*6+n)*19,ny=GY+52-61-u*95;c.fillStyle='rgba(234,244,186,'+(.75*(1-u))+')';c.beginPath();c.ellipse(nx,ny,4.4,3.1,-.5,0,TAU);c.fill();c.fillRect(nx+3.2,ny-15,1.6,15)}
     }
@@ -220,10 +217,32 @@ const DEC=(()=>{
       c.fillStyle=ff?'rgba(255,206,120,'+(.35+.4*Math.sin(t*2+i))+')':'rgba(226,230,180,'+(.1+.4*near)+')';c.fillRect(px,py,ff?2.2:1.4,ff?2.2:1.4)}
     for(let i=0;i<7;i++){const s=rng(300+i),x0=s()*W,sp=12+s()*10,u=((t*sp/600)+s())%1,x=x0+Math.sin(t*.9+i)*30+u*60,y=u*(GY+60)-30,a=t*2+i;
       c.save();c.translate(x%W,y);c.rotate(Math.sin(a)*1.2);c.fillStyle=i%2?PAL.leaf[2]:'#4a6040';c.beginPath();c.ellipse(0,0,4,1.8,0,0,TAU);c.fill();c.restore()}
-    if(!o.noVig)c.drawImage(L.vig,0,0,W,H);
+    if(!o.noCortege){fire2(c,t);lowMist2(c,t)}if(!o.noVig)c.drawImage(L.vig,0,0,W,H);
     return GY}
+  /* ---------- vie du fond : cloche, cortège en profondeur, lucioles, brume basse (planche validée docs/planches/c3-profondeur.html) ---------- */
+  /* cloche : pivot en haut, elle oscille ; le battant la suit avec retard (un seul reflet côté lune, aucun halo) */
+  function bell2(c,t){const V=DEC_T.vie.bell,p=TP(TX,-152),a=Math.sin(t*V[0])*V[1]+Math.sin(t*V[2]+1)*V[3];
+    c.save();c.translate(p[0],p[1]);c.rotate(a);c.translate(-p[0],-p[1]);
+    const b0=TP(TX-7,-130),b1=TP(TX-7,-150),b2=TP(TX,-152),b3=TP(TX+7,-150),b4=TP(TX+7,-130),b5=TP(TX+9,-127),b6=TP(TX-9,-127);
+    c.fillStyle='#6a5e2e';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.quadraticCurveTo(...b3,...b4);c.lineTo(...b5);c.lineTo(...b6);c.closePath();c.fill();
+    c.fillStyle='#4a4020';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.lineTo(b2[0],b6[1]);c.lineTo(...b6);c.closePath();c.fill();
+    c.fillStyle='rgba(226,220,160,.3)';const h0=TP(TX+4,-146);c.fillRect(h0[0],h0[1],2.4,26);
+    const k0=TP(TX,-131);c.translate(k0[0],k0[1]);c.rotate(Math.sin(t*V[0]-.8)*.4-a*.5);c.fillStyle='#08110d';c.fillRect(-2,-1,4,9);c.restore()}
+  /* cortège : villageois du jeu (38-fx.js) sur le chemin dallé, loin du combat ; échelle selon la distance, grisés par la brume */
+  const pathX=y=>{const u=(y-GY)/(H-GY);return[TX-26+(210-TX+26)*u,TX+26+(430-TX-26)*u]};
+  let vOff=null,vCtx=null;
+  function cortege2(c,t){const C=DEC_T.vie.cort;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}
+    for(let i=0;i<C.n;i++){const u=((t*C.v+i/C.n)%1),y=lerp(C.y0,GY+2,u),s=C.s0+C.ds*(y-GY),v=(y-GY)/(C.y0-GY),[a,b]=pathX(y),x=a+(b-a)*C.lane[i%C.lane.length];
+      vCtx.setTransform(1,0,0,1,0,0);vCtx.clearRect(0,0,240,240);vCtx.save();vCtx.translate(120,220);villageois(vCtx,0,0,s,t+i*2,{ph:t*4+i*1.3,k:i});vCtx.restore();
+      vCtx.globalCompositeOperation='source-atop';vCtx.fillStyle='rgba(56,84,68,'+(.62*(1-Math.min(1,Math.max(0,v))))+')';vCtx.fillRect(0,0,240,240);vCtx.globalCompositeOperation='source-over';
+      c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*7);c.translate(x,y);c.scale(-1,1);c.drawImage(vOff,-120,-220);c.restore()}}
+  /* lucioles : petites lumières chaudes au ras du champ et de la lisière (sprite L.warm) */
+  function fire2(c,t){for(let i=0;i<DEC_T.vie.luc;i++){const r=rng(500+i),x=(r()*W+Math.sin(t*(.25+r()*.2)+i*2)*46+t*(2+r()*3))%W,y=GY-50+r()*(H-GY+30)+Math.sin(t*(.6+r()*.5)+i)*10,bl=Math.max(0,Math.sin(t*(.9+r()*.8)+i*1.9)),z=.55+.6*(y-GY+50)/(H-GY+80);
+    c.globalAlpha=.75*bl;c.drawImage(L.warm,x-9*z,y-9*z,18*z,18*z);c.globalAlpha=bl;c.fillStyle='rgba(255,240,170,.95)';c.fillRect(x-.8,y-.8,1.6*z,1.6*z)}c.globalAlpha=1}
+  /* brume basse qui glisse devant le pied de la tour et le chemin (sprite L.mist, aucune lueur) */
+  function lowMist2(c,t){const B=DEC_T.vie.brume;for(let k=0;k<6;k++){const x=((k*230+t*(B[0]+k%B[1]*3))%1400)-220,y=GY+8+Math.sin(t*.2+k)*6+(k%2)*14;c.globalAlpha=.2;c.drawImage(L.mist,x-180,y-34,360,72)}c.globalAlpha=1}
   return{draw,front:c=>{if(!L)build();c.drawImage(L.vig,0,0,W,H)},RIM,MOON,TX,TP};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
-const hx=230,GYc=432,HY=GYc,SX=750,HEART=[SX,250];
+const hx=230,GYc=432,HY=470,SX=750,HEART=[SX,250];
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=u=>1-Math.pow(1-cl(u,0,1),3),pr=(T,a,b)=>cl((T-a)/(b-a),0,1);
