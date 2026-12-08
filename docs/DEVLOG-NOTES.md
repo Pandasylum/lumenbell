@@ -666,3 +666,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 8 déc. : le tuto du hub gagne « Relâcher » (C3) ; au C2 la musique démarre dès la cinématique d'entrée de phase.
 
 - Les bras et jointures des boss du chapitre III ne sont plus des morceaux raccrochés.
+- La Boule du chef se lit par son geste : la chaîne passe au-dessus (on tient), il la rappelle puis la relance en glissant au sol (on relâche).
