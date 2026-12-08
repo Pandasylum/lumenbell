@@ -952,7 +952,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
@@ -3807,7 +3807,7 @@ const SC3=(()=>{
   return{GY,VX,RIM,MOON,TX,TP,sm,pv,pathX,cam,shade,lift,scene,warm,mist,eyes,WOOD,veil,vill,sheaf,LP,lanterne,ring,sonneur,notes,SON,bellRoots};
 })();
 const MS3_T={
-  S:1.5,fps:30,fixe:7,                                                  
+  libere:3,S:1.5,fps:30,fixe:7,                                                  
   ramure:{y:262,a:.5,calques:[[10,236,262,300,350],[4,null,200,262,318],[0,null,40,228,276]]},   
   yeux:{y:284,s:1,d:14,decal:1.5,mont:1.6,desc:1.2},                    
   brume:{y:318,n:7,a:.42,graine:5,sp:3},
@@ -3849,7 +3849,11 @@ const MSC3=(()=>{
   function boucle(ts){
     if(ts-last<1000/MS3_T.fps)return;
     last=ts;image((ts-t0)/1000)}
+  let vide=0;
+  const libere=()=>{vide=0;if(vivant)return;ram=null;cv.width=cv.height=1};   
   function marche(){
+    if(vide){clearTimeout(vide);vide=0}
+    if(cv.width!==CW){cv.width=CW;cv.height=CH}
     if(!ram)calculer();
     if(LB.motion.reduced()){image(MS3_T.fixe,true);return}
     if(raf)return;
@@ -3858,7 +3862,7 @@ const MSC3=(()=>{
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
-    vivant=ouvert;if(ouvert)marche();else arret()}
+    vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS3_T.libere*1000)}}
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();

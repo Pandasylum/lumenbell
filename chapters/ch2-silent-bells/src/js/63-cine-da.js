@@ -309,4 +309,4 @@ const phareA=(c,px,py,s,o)=>{o=o||{};c.drawImage(D.phare(px,py,s,{epave:!o.sansE
 const PLANS={intro:[p1,p2,p3,p4,p5],outro:[o1,o2,o3,o4,o5]};
 return(nom,i,t)=>{i=Math.max(0,Math.min(4,i|0));const c=ctx;c.save();   // t < 0 au rejeu : plan 1
   c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();PLANS[nom][i](c,Math.max(0,Number.isFinite(t)?t:0));c.restore();vignette(c);c.restore()}};
-return{intro:(i,t)=>(M||(M=bati()))('intro',i,t),outro:(i,t)=>(M||(M=bati()))('outro',i,t)}})();
+return{intro:(i,t)=>(M||(M=bati()))('intro',i,t),outro:(i,t)=>(M||(M=bati()))('outro',i,t),free:()=>{M=null}}})();   /* free : plans fixes de la cinématique rendus à la fin (mémoire) ; recréés au rejeu */

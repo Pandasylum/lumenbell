@@ -5,7 +5,7 @@
    Calques calculés une seule fois au premier affichage du menu ; 30 images/s au plus ; boucle arrêtée dès que le menu se ferme.
    Mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. Titre et boutons : menu commun (LB.menu), rien n'est dessiné ici. */
 const MS3_T={
-  S:1.5,fps:30,fixe:7,                                                  /* résolution du calque (1,5 pixel par unité), cadence maximale, instant montré en mouvement réduit (s) */
+  libere:3,S:1.5,fps:30,fixe:7,                                                  /* résolution du calque (1,5 pixel par unité), cadence maximale, instant montré en mouvement réduit (s) */
   ramure:{y:262,a:.5,calques:[[10,236,262,300,350],[4,null,200,262,318],[0,null,40,228,276]]},   /* base du front ; [flou, début, plein, plein, fin du fondu vertical] du flou au net ; opacité du plus flou */
   yeux:{y:284,s:1,d:14,decal:1.5,mont:1.6,desc:1.2},                    /* regard entre les bois */
   brume:{y:318,n:7,a:.42,graine:5,sp:3},
@@ -49,7 +49,11 @@ const MSC3=(()=>{
   function boucle(ts){
     if(ts-last<1000/MS3_T.fps)return;
     last=ts;image((ts-t0)/1000)}
+  let vide=0;
+  const libere=()=>{vide=0;if(vivant)return;ram=null;cv.width=cv.height=1};   /* mémoire : menu fermé depuis MS3_T.libere s, calques et canvas rendus ; rouvert, ils sont recalculés */
   function marche(){
+    if(vide){clearTimeout(vide);vide=0}
+    if(cv.width!==CW){cv.width=CW;cv.height=CH}
     if(!ram)calculer();
     if(LB.motion.reduced()){image(MS3_T.fixe,true);return}
     if(raf)return;
@@ -58,7 +62,7 @@ const MSC3=(()=>{
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
-    vivant=ouvert;if(ouvert)marche();else arret()}
+    vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS3_T.libere*1000)}}
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();
