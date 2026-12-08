@@ -89,3 +89,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - C3 (8 déc.) : profondeur et vie du décor (06-da.js : HY 470, cortege2, bell2, fire2, lowMist2 ; réglages dans DEC_T.vie). Veilleur plus bas : les effets relatifs à HYF suivent, les égarés (SL) ne bougent pas. À juger sur APK.
 - 8 déc. : C3, frise des phases I/II/III ouverte dès le départ (comme C1 et C2), plus de verrou après la phase I.
 - 8 déc. : CI C3 : test P3 Difficile en deux jobs (--part1, --part2), limite 12 min inchangée, jeu inchangé (choix de Kevin).
+- 8 déc. : test ch3-p3 en fenêtre 640x440 (rendu CI ~40 % plus rapide), P3 Difficile en deux jobs.
