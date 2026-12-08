@@ -5,3 +5,4 @@
 - Entrée P3 : le chef invoque (chant grave), trois coups de cloche fêlée, bâton planté + cercle de racines, la souche jaillit, le chef s'éloigne, la souche rugit.
 - P2/P3 : grande foudre (tonnerre) sur les contres de rage et d'ultime ; chute P2 (masse qui se déchire, chef à genoux) ; P3 : sorts (pousses, ronde, vesses, Porteurs, charges, bois, brame du cerf, poings, piétinements), souche qui se fend et brame du cerf à la transition.
 - Moments déjà sonorisés avant (menu, intro, outro, cartes) : inchangés. À juger sur APK : niveaux, calage.
+- Vie du combat : 6 sons de fond aléatoires (table IDLE, 5 à 10 s, 64-sfx.js), sfx3b.py.

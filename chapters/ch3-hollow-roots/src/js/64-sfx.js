@@ -29,6 +29,8 @@ const SND_FX={
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
+  /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
+  idleG1:[['egares-grogne',.28,[.85,1.1]]],idleG2:[['egares-grogne-2',.28,[.85,1.1]]],idleWood:[['bois-craque',.25,[.85,1.15]]],idleMass:[['masse-grogne',.3,[.85,1.1]]],idleStump:[['souche-craque',.3,[.85,1.1]]],idleDeer:[['cerf-souffle',.3,[.85,1.1]]],
   /* intro et outro */
   wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.35]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
   spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.3]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
@@ -51,7 +53,13 @@ const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPe
 function guardSfx(z){if(S.domeBurst!==z.db){z.db=S.domeBurst;if(S.domeBurst!=null)sfx('cShards',.6)}}
 const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
-function sfxStep(){
+/* vie du combat : toutes les IDLE.gap[0] à IDLE.gap[1] s de jeu, un grognement ou un craquement de la phase (jamais pendant une garde tenue : seulement hors cinématique) */
+const IDLE={gap:[5,10],p1:['idleG1','idleG2','idleWood','idleG1'],p2:['idleMass','idleWood','idleMass'],p3:['idleStump','idleWood','idleStump'],p3b:['idleDeer','idleStump','idleDeer']};
+function idleSfx(){if(S.mode!=='play')return;
+  if(!(S.idleT>0)){S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);return}
+  if(gt<S.idleT)return;S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);
+  const L=S.ph===3?(S.part===2?IDLE.p3b:IDLE.p3):S.ph===2?IDLE.p2:IDLE.p1;sfx(L[Math.floor(Math.random()*L.length)])}
+function sfxStep(){idleSfx();
   if(S.ph===2)return sfxStep2();
   if(S.ph===3)return sfxStep3();
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],ia:[],ig:[],is:[]});

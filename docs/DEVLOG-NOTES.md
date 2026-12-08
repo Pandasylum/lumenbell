@@ -670,3 +670,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : bruitages dans commun (P2/P3 les perdaient : le groupe phase1 est déchargé après la P1).
 - C3 : la musique de la phase ne se coupe plus sur la carte de texte d'entrée.
 - Au C3, la cloche du contre résonne en fond, les égarés grognent et fusionnent avec du son à l'entrée de la P2, et l'invocation de la P3 (chant, cloche fêlée, racines, souche qui jaillit) est sonorisée ; les sorts de la P3 ont leurs bruits.
+- Au C3, pendant le combat, les égarés grognent, le bois craque et la souche ou le cerf soufflent de temps en temps.

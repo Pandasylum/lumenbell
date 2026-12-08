@@ -82,6 +82,20 @@ def _(): return fade(mix((0, lp(snd('whoosh/rope'), 2000), .7), (.1, lp(rate(snd
 @r('phase3', 'porteur-marche')
 def _(): return fade(mix((0, lp(snd('land/heavy'), 500), .8), (.05, lp(snd('step/mud'), 1400), .5), (.15, lp(rate(snd('twigs/snap'), .7), 1800), .3)), 0, .4, cut=1.0)
 
+# ---- vie du combat : bruits aléatoires de fond (grognements, craquements), très discrets ----
+@r('phase1', 'egares-grogne')
+def _(): return fade(mix((0, lp(rate(snd('bear/growl'), .85), 900), .8), (.2, lp(rate(snd('cow/moo'), .6), 700), .4)), .08, .5, cut=1.9)
+@r('phase1', 'egares-grogne-2')
+def _(): return fade(mix((0, lp(rate(snd('sigh/person'), .65), 900), .7), (.5, lp(rate(snd('bear/growl'), .7), 800), .5)), .08, .6, cut=2.0)
+@r('phase1', 'bois-craque')
+def _(): return fade(mix((0, lp(snd('door/creak'), 1300), .5), (.3, rate(snd('twigs/snap'), .8), .3)), .05, .5, cut=1.8)
+@r('phase2', 'masse-grogne')
+def _(): return fade(mix((0, lp(rate(snd('bear/growl'), .7), 800), .7), (.1, lp(rate(snd('cloth/tear'), .5), 1200), .35), (.5, lp(rate(snd('cow/moo'), .5), 700), .4)), .08, .6, cut=2.2)
+@r('phase3', 'souche-craque')
+def _(): return fade(mix((0, lp(rate(snd('door/creak'), .55), 1100), .6), (.2, lp(snd('rumble/quake'), 220), .5), (.5, rate(snd('twigs/snap'), .65), .3)), .05, .7, cut=2.2)
+@r('phase3', 'cerf-souffle')
+def _(): return fade(mix((0, lp(rate(snd('horse/neigh'), .55), 1000), .45), (.1, lp(rate(snd('sigh/person'), .6), 900), .4)), .08, .7, cut=1.8)
+
 if __name__ == '__main__':
     only = sys.argv[1:]
     for n, (grp, f, trim) in R.items():
