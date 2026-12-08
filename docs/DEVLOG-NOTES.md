@@ -664,4 +664,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - 8 déc. : (session nettoyage) rien de visible pour les phases ; au C3 la fenêtre de parade vaut exactement celle du C1 et du C2 (0,333 s au lieu de 0,33 s).
 - 8 déc. : le tuto du hub gagne « Relâcher » (C3) ; au C2 la musique démarre dès la cinématique d'entrée de phase.
-- La Boule (phase II) se lit enfin : un halo se referme sur le Veilleur quand il faut lever la garde, l'arc de son dôme se vide pendant qu'il faut tenir, un anneau clair dit « lâche ». Les bras et jointures des boss ne sont plus des morceaux raccrochés.
+
+- Les bras et jointures des boss du chapitre III ne sont plus des morceaux raccrochés.

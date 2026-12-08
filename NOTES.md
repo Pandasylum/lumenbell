@@ -96,4 +96,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 
 - 8 déc. : test CI ch3-p3 (bot) : la Brame est tenue jusqu au relâcher de la grande rafale ; P3 Difficile partie 2 passe de 7 min 12 à 4 min 28 en CI. Cause restante : sorts du C3 P3 plus longs que ceux du C1 (≈15 à 17 s par PV contre ≈10 s), décision de Kevin à prendre.
 - 8 déc. : nettoyage : voir docs/decisions/2026-12-08-audit-coherence-chapitres.md (verrous de phase communs, garde C3 sur LB.hero.dur, archives allégées).
-- 8 déc. : Boule P2 lisible (halo qui se ferme avant chaque passage, arc de dôme qui se vide pendant qu'on tient, anneau clair au moment de lâcher ; repère de relâcher toujours visible pour la Boule) ; raccords boss C3 : bras de la souche d'un seul tenant (limb, 44-boss3.js), membres des égarés et du chef à bouts arrondis (08-boss.js). Vérifié sur captures, à juger sur APK.
+- 8 déc. : raccords boss C3 : bras de la souche d'un seul tenant (limb, 44-boss3.js), membres des égarés et du chef à bouts arrondis (08-boss.js). Vérifié sur captures, à juger sur APK. Lisibilité de la Boule : à proposer par le game design du sort, sans repère d'aide.
