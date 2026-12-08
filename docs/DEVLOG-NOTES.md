@@ -649,3 +649,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : la phase II arrive : le chef aux ramures sort de la forêt, fusionne avec les égarés couchés et combat hissé sur leur masse ; ses racines, son fouet et sa boule se bloquent, tiennent ou se relâchent.
 - C3 : à la fin de la phase II, la grande foudre ambre déchire la masse en deux et le chef tombe à genoux, son bâton et son andouiller au sol.
 - Tous chapitres (mémoire) : une fois le combat lancé, le décor du menu et les plans de cinématique ne restent plus en mémoire (C2 : environ 160 → 110 Mo de calques en jeu, C3 : 58 → 35 Mo, C1 : 47 → 36 Mo) ; ils se recalculent à la réouverture du menu ou au rejeu. Rien ne change à l'image.
+- C3 : le Veilleur se tient sur le champ, plus bas que la ligne de l'horizon ; les petits villageois du fond montent le chemin dallé vers la tour, tout petits et grisés par la brume, loin du combat.
+- C3 : le décor du fond vit : la cloche de la tour se balance, le feuillage ondule plus largement, des lucioles flânent et une brume basse glisse devant le chemin.
+- C3 : la phase III arrive : la souche du Bois-Sourd se bat à coups de poings, de racines, de feuilles, de champignons et de Porteurs ; chaque contre en foudre la blesse pour de bon (couronne, bras), puis elle se fend et le cerf de bois en sort.
+- C3 : le cerf de bois brame, charge dans les fleurs, plante sa ramure ; la foudre lui ouvre le poitrail sur la lanterne éteinte, brise un bois, et à la fin il tombe à genoux, la lanterne roule au sol.
+- C3 : la phase III s'ouvre sur le réveil : le chef ramasse son bâton, invoque, le plante, la souche jaillit de terre et il quitte le champ de bataille.

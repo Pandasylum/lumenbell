@@ -8,7 +8,9 @@ const MUSIC3=(()=>{
   const FILES={menu:{n:'musique-menu',P:21.6},p1:{n:'musique-p1',P:21.6},p2:{n:'musique-p2',P:21.6},p3:P3N};
   const VOL={theme:.6,menu:.45,score:.7},MT={ahead:.6,fade:.25,delay:.08,wait:3000,out:.6};
   const GRP={menu:'menu',p1:'phase1',p2:'phase2',p3:'phase3',intro:'intro',outro:'outro'};
-  let tr=null,key=null,lv=0,tierSrc=null,score=null;
+  let tr=null,key=null,lv=0,score=null;
+  /* palier de la musique de la phase III (0 à 3) : forme I, forme II, après la rage 1, après la rage 2 (en Facile et Normal : au dernier assaut) */
+  let tierSrc=()=>S.ph!==3?0:(S.wd&&S.wd.ant)||(S.part===2&&S.finalDone)?3:S.wd&&S.wd.open?2:S.part===2?1:0;
   const file=(k,l)=>{const f=FILES[k];return Array.isArray(f)?f[Math.min(l|0,f.length-1)]:f};
   function fEnd(t,fade){if(!t)return;const c=LB.audio.ctx;if(!c)return;const now=c.currentTime,g=t.g.gain;g.cancelScheduledValues(now);g.setTargetAtTime(0,now,Math.max(.005,fade/4));
     t.hs.forEach(h=>{try{h.stop(now+fade)}catch(e){}});setTimeout(()=>{try{t.g.disconnect()}catch(e){}},fade*1000+400)}
@@ -33,7 +35,7 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play'||m==='intro')return S.ph===2?'p2':'p1';           /* P3 : 'p3' (palier = MUSIC3.tierSrc) */
+    const m=S.mode;if(m==='play'||m==='intro')return S.ph===3?'p3':S.ph===2?'p2':'p1';
     return m==='card'?'menu':null}
   const NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   function scenes(){

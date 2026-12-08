@@ -6,7 +6,7 @@ const _=LB._;
 const endSeen=LB.endSeen;
 /* Déblocage des phases, comme au C2 (clé lb-ch3-unl, écrite à chaque phase terminée) : la phase N+1 s'ouvre quand la N est finie. READY = phases
    jouables aujourd'hui (seule la I) : à relever quand la II et la III arrivent. */
-const READY=2;
+const READY=3;
 const unlocked=()=>Math.min(READY,Math.max(1,+LB.store.get(LB.key('unl'),1)||1));
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',
@@ -22,5 +22,5 @@ const W=960,H=540;
 /* Difficulté : PV du Veilleur = LB.HERO_DIFF (via LB.diff.apply), PV et seuils du boss = LB.BOSS_DIFF, aucun override (fiche § 1). L'Épreuve n'existe pas encore. */
 const DIFFS={easy:{fr:'Facile',en:'Easy'},normal:{fr:'Normal',en:'Normal'},hard:{hard:true,fr:'Difficile',en:'Hard'}};
 for(const k of Object.keys(DIFFS)){DIFFS[k]=LB.diff.apply(k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(k,'ch3')}
-let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
+let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],part:1,wd:{},sps:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
 let gt=0;
