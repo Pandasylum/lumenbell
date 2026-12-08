@@ -4258,14 +4258,14 @@ $('retryBtn').addEventListener('click',retryKey);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{jumpPhase(+b.dataset.ph);b.blur()}));
 $('skip').addEventListener('click',e=>{skipCine();e.currentTarget.blur()});
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
-let lastT=performance.now();
+let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   if(!$('menu').hidden)return;
   if(!S.paused)gt+=dt;
   if(!S.paused){update(dt);sfxStep()}
-  drawScene(ctxMain,gt)}
+  if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});

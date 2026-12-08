@@ -8,7 +8,7 @@ for(const dk of list){
   const pg=await (await b.newContext({viewport:{width:1100,height:760}})).newPage();
   pg.on('pageerror',e=>errs.push(dk+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(dk+' : console '+m.text())});
   await pg.clock.install({time:0});
-  await pg.addInitScript(()=>{window.__lbTest={};try{localStorage.setItem('lb-ch3-unl','2')}catch(e){}});
+  await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','2')}catch(e){}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await pg.clock.runFor(800);
   await pg.click('#menu [data-diff='+dk+']');await pg.clock.runFor(36000);   // intro du chapitre, puis l'entrée de la phase I
   await pg.click('#phases [data-ph="2"]');await pg.clock.runFor(14500);      // frise : phase II, cinématique d'entrée (arrivée du chef, fusion) obligatoire la première fois
@@ -24,7 +24,7 @@ for(const dk of list){
       if(st!=='idle'||!nx||nx===last)return;
       if(gt<start(nx))return;
       if(nx.g==='tap'){T.down();st='tap';since=gt;last=nx}
-      else{T.down();st='hold';since=gt;last=nx;until=nx.g==='pass'?nx.ti+.03:nx.ti-.005}},8)});
+      else{T.down();st='hold';since=gt;last=nx;until=nx.g==='pass'?nx.ti+.03:nx.ti-.005}},16)});
   let res='';
   for(let i=0;i<500&&!res;i++){await pg.clock.runFor(1000);const m=await pg.evaluate(()=>window.__lbTest.c3.S().mode);if(m==='ko'||m==='dead')res=m}
   await pg.clock.runFor(12000);   // chute (grande foudre, la masse se déchire), puis la carte
