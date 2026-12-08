@@ -245,7 +245,6 @@ const ARM_L1=108,ARM_L2=132;
 function armIK(sh,fi,hint){let dx=fi[0]-sh[0],dy=fi[1]-sh[1],d=Math.hypot(dx,dy)||1;const mx=ARM_L1+ARM_L2-2;if(d>mx){fi=[sh[0]+dx/d*mx,sh[1]+dy/d*mx];dx=fi[0]-sh[0];dy=fi[1]-sh[1];d=mx}
   const a=(ARM_L1*ARM_L1-ARM_L2*ARM_L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,ARM_L1*ARM_L1-a*a)),ux=dx/d,uy=dy/d,P=[sh[0]+ux*a,sh[1]+uy*a];
   const e1=[P[0]-uy*h,P[1]+ux*h],e2=[P[0]+uy*h,P[1]-ux*h],d1=Math.hypot(e1[0]-hint[0],e1[1]-hint[1]),d2=Math.hypot(e2[0]-hint[0],e2[1]-hint[1]);return{el:d1<d2?e1:e2,fi}}
-const BARKM=P=>({sh:P.sh,base:P.base,lit:P.lit,tch:P.tch,dk:P.dk});
 function bone(c,a,b,w0,w1,P,bow,vein,seed){const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,mm=[m[0]-dy/l*bow,m[1]+dx/l*bow],Q=bzp(a,mm,b,10),p=polyP(strip(Q,w0,w1,1));
   const x0=Math.min(a[0],b[0])-w0,y0=Math.min(a[1],b[1])-w0,x1=Math.max(a[0],b[0])+w0,y1=Math.max(a[1],b[1])+w0;
   mass(c,p,[x0,y0,x1-x0,y1-y0],[.1,-1],P,{d1:3,d2:12,brush:false,rw:1.8,ra:.5,paint:c=>{c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2.2;for(let s=-1;s<=1;s+=2){c.beginPath();Q.forEach((q,j)=>{const o=s*w0*.18*(1-j/12)+Math.sin(j*1.1+seed)*2;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}

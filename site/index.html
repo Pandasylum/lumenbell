@@ -1434,7 +1434,7 @@ LB.hud={
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
   track(n,o){o=o||{};const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
-      if(b){b.disabled=!!o.trial||(o.unl!=null&&i+1>o.unl);b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
+      if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
 };
 
 LB.help=(()=>{

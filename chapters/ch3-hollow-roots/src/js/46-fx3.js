@@ -435,7 +435,6 @@ function held(P){const h=CHEF.toG(P,P.hN),sn=Math.sin(P.sa);return{a:P.sa,up:205
 const REST_FOOT=[-70,0],REST_A=-1.3;
 function restPose(T,eyes){const P=Object.assign({},kneelP,{eyes:eyes||0,rg:0,brk:true,jaw:.15,hd:.7+Math.sin(T*.5)*.01});const st=onStaff(P,REST_FOOT,REST_A,150);return{P,st}}
 function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
-function chefRest(c,T){const {P,st}=restPose(T,0);drawChef(c,CHR,CHY,T,P,st)}
 /* cercle de racines qui s'allume au sol autour du pied de la tour (n : part allumée 0 à 1, fl : éclat) */
 function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';
   for(let i=0;i<36;i++){const u0=i/36;if(u0>n)break;const a0=Math.PI*.5+u0*TAU,a1=a0+TAU/36*1.05,w=r()*6-3;

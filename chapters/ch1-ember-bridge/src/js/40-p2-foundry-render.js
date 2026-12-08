@@ -586,7 +586,6 @@ function drawHits2(){
 function heroPose(){
   const p=Q.pl,c=Q.cn;
   let x=Q.hx,y=Q.hy,rot=0,sa=-.12,glow=0;
-  const chestT=[Q.bx-120,Q.by-8];
   if(c){
     const t=c.t;
     if(c.k==='stab'){

@@ -1423,7 +1423,7 @@ LB.hud={
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
   track(n,o){o=o||{};const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
-      if(b){b.disabled=!!o.trial||(o.unl!=null&&i+1>o.unl);b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
+      if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
 };
 
 LB.help=(()=>{
@@ -1587,8 +1587,6 @@ LB.tuto={
 };
 const $=LB.$;
 LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:.675,mus:1}});
-const UNLOCK_ALL=true;
-const unlocked=()=>UNLOCK_ALL?3:+LB.store.get(LB.key('unl'),1);
 const _=LB._;
 const TRIAL_OPEN=true;
 const endSeen=LB.endSeen; 
@@ -6180,7 +6178,7 @@ function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,rageMarks());
   const P=PH[S.phase];LB.hud.set({boss:P.boss(),head:P.head(),ward:P.btn(),player:LB.tx(CHAPTER.player)});
   $('c').setAttribute('aria-label',P.aria());document.body.dataset.ph=S.phase;
-  LB.hud.track(gpOf(S.phase),{trial:!!S.d.trial,unl:unlocked()});
+  LB.hud.track(gpOf(S.phase),{trial:!!S.d.trial});
 }
 
 function banner(txt,sub){say(sub?txt+'. '+sub:txt);MUSIC.fx('sting');MUSIC.fx('rumble')}

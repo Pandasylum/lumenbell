@@ -4,7 +4,7 @@
 const P1=SP.p1,P2=SP.p2,GRID=PULSE;
 const PHs=()=>S.ph===3?(S.part===2?SP.p3b:SP.p3a):S.ph===2?P2:P1;   /* la table de la phase en cours (SP.p1, SP.p2, SP.p3a ou SP.p3b) */
 const ceilG=x=>Math.ceil(x/GRID-1e-6)*GRID;
-const dgv=()=>DG[S.dk];
+const dgv=()=>{const c=LB.hero.dur('block');return Object.assign({act:c.act,win:c.act+c.grace,perfect:c.perf},DG[S.dk])};   /* act, win, perfect : le héros commun (LB.hero.dur) */
 const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8&&gt>=S.arr[i]+SP.p1.arrive.dur)a.push(i);return a};
 const P1c={n:P1.band};
 /* le meneur : l'égaré debout le plus proche du Veilleur ; un lanceur : un égaré debout tiré au hasard (Kevin, 7 déc. 2026) */
@@ -66,7 +66,7 @@ function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;S.shake=Math.max(S.shake,12
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (40-draw.js) : l'arc de lumière devant le Veilleur */
-  th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;S.pl.s='ready';S.pl.t=0;
+  th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl);
   if(perfect)S.perfects++;
   /* Semis (Difficile) : épine ou liane bloquée = une graine ; blocage parfait = elle brûle ; 2 graines au plus */
   if(S.dk==='hard'&&(th.k==='thorn'||th.k==='liane'||th.k==='lianeB')){
