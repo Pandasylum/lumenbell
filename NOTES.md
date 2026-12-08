@@ -93,3 +93,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-08 : C3, garde alignée sur LB.hero (appui refusé = lanterne rouge seulement), repères de réussite et de fatigue (arc, anneau, dôme ambre puis brisé), PV rendus entre phases (heal:true comme le C2), aide visuelle des villageois P3 retirée.
 
 - 8 déc. (C3 visuels) : walkerOf (40-draw.js) descend de WK0 à HYF ; couchés LIE_SQ=.08 (40-draw/42-draw2) ; furrow (42-draw2.js) redessiné en racine d'écorce. Raccords membres boss non revérifiés à l'œil (pas de rendu ici), à juger sur APK.
+
+- 8 déc. : test CI ch3-p3 (bot) : la Brame est tenue jusqu au relâcher de la grande rafale ; P3 Difficile partie 2 passe de 7 min 12 à 4 min 28 en CI. Cause restante : sorts du C3 P3 plus longs que ceux du C1 (≈15 à 17 s par PV contre ≈10 s), décision de Kevin à prendre.

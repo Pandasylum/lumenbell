@@ -26,7 +26,7 @@ for(const dk of list){
       if(st!=='idle'||!nx||nx===last)return;
       if(gt<start(nx))return;
       if(nx.g==='tap'){T.down();st='tap';since=gt;last=nx}
-      else{T.down();st='hold';since=gt;last=nx;until=nx.g==='pass'?nx.ti+.03:nx.ti-.005}},8)});
+      else{T.down();st='hold';since=gt;last=nx;until=nx.g==='pass'?(()=>{const r=open.find(t=>t.g==='rel'&&t.ser===nx.ser&&t.ti>nx.ti&&t.ti-nx.ti<1);return r?r.ti-.005:nx.ti+.03})():nx.ti-.005}},8)});
   let res='',part2=0,seen={},n=0;
   for(let i=0;i<900&&!res;i++){await pg.clock.runFor(1000);const o=await pg.evaluate(()=>{const S=window.__lbTest.c3.S();return{m:S.mode,p:S.part,r:S.rageN,hp:S.bossHp,sps:(S.sps||[]).map(s=>s.nm).join()}});
     if(o.p===2)part2=1;if(o.m==='ko'||o.m==='dead')res=o.m;if(PART1&&o.p===2)res='part1';   // --part1 : s'arrête à l'entrée de la partie 2 (CI : P3 Difficile en deux jobs)
