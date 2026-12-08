@@ -648,3 +648,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : le menu montre une ramure de cerf sur la grande lune ; l'intro et l'outro se passent dans la nouvelle forêt, le cortège monte le chemin dallé vers la tour et le Veilleur est à sa taille de combat.
 - C3 : la phase II arrive : le chef aux ramures sort de la forêt, fusionne avec les égarés couchés et combat hissé sur leur masse ; ses racines, son fouet et sa boule se bloquent, tiennent ou se relâchent.
 - C3 : à la fin de la phase II, la grande foudre ambre déchire la masse en deux et le chef tombe à genoux, son bâton et son andouiller au sol.
+- C3 : le Veilleur se tient sur le champ, plus bas que la ligne de l'horizon ; les petits villageois du fond montent le chemin dallé vers la tour, tout petits et grisés par la brume, loin du combat.
+- C3 : le décor du fond vit : la cloche de la tour se balance, le feuillage ondule plus largement, des lucioles flânent et une brume basse glisse devant le chemin.
