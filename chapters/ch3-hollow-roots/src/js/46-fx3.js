@@ -208,9 +208,6 @@ function ivy(c,P,u,fl,T){const n=Math.max(2,Math.round(P.length*u));const Q=P.sl
 const DF=o=>o[S.dk];
 
 
-/* un tell commun, lisible : l'éclat de sève qui s'allume 0,45 s avant le coup, là d'où il partira */
-function tell(c,x,y,lt,ti,col){const d=ti-lt;if(d<0||d>.45)return;const k=1-d/.45;c.strokeStyle=col||'rgba(205,226,120,'+(.4+.6*k)+')';c.lineWidth=1.6;for(let i=0;i<2;i++){const r=(1-((k+i*.5)%1))*26+4;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke()}
-  c.fillStyle='rgba(235,250,170,'+k+')';c.beginPath();c.arc(x,y,2+2*k,0,TAU);c.fill()}
 const IVY=[-1,1].map(s=>{const P=[];for(let i=0;i<=30;i++){const v=i/30;if(v<.45){const u=v/.45;P.push([lerp(STX-150,VX+s*DOME*.95,u)+Math.sin(u*9)*8,GYW+6-Math.sin(u*Math.PI)*6])}else{const u=(v-.45)/.55,a=s<0?Math.PI-u*Math.PI*.5:u*Math.PI*.5;P.push([VX+Math.cos(a)*DOME,GYW-Math.sin(a)*DOME])}}return P});
 /* ronce : brins épineux qui s'enroulent sur le dôme (u : pousse) */
 function bramble(c,u,T){if(u<=0)return;IVY.forEach((P,j)=>{const n=Math.max(2,Math.round(P.length*u)),Q=P.slice(0,n);c.strokeStyle='#22200f';c.lineWidth=7;c.lineCap='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]+Math.sin(i+j)*3):c.moveTo(q[0],q[1]));c.stroke();
@@ -227,7 +224,7 @@ reg('semis',5.4,(c,lt,T)=>{
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       /* le gland noir de la ronce */const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(STX-60,VX+40,fr),lerp(STY-300,GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
       if(rb<0)bramble(c,rg,T)},
-    over:c=>{Q.h.forEach(([ti,k],i)=>tell(c,k==='bas'?X[i]:X[i]-170,k==='bas'?GYW-30:GYW-250,lt,ti));tell(c,VX+40,GYW-10,lt,Q.R[0]);if(sh>0)shards(c,STX-20,STY-330,lt-.2,10,LEAF,200,9);
+    over:c=>{if(sh>0)shards(c,STX-20,STY-330,lt-.2,10,LEAF,200,9);
       if(rb>=0&&rb<.6)shards(c,VX,GYW-80,rb,22,['#22200f','#c9bd94'],300,19);hitFx(c,lt,hits,53);releaseFx(c,lt,H_)}}})});
 
 /* --- forme I · 2 : Ronde de feuilles (tenir, relâcher ; elle se reforme) --- */
@@ -243,7 +240,7 @@ reg('ronde',5.6,(c,lt,T)=>{
         c.globalAlpha=Math.sin(an)>-.2||tight<.5?1:.6;leaf(c,x,y+Math.sin(an)*R_*.1,s,an*2+i,col);c.globalAlpha=1}});
     /* l'essaim serré qui revient de derrière la souche */
     if(Q.sw){const ti=Q.sw,v=pg(lt,ti-1.1,ti),r2=rnd(33);if(v>0&&v<1){const p=bzp([STX+60,STY-260],[STX-120,-40],[SHIELD[0]+14,SHIELD[1]-6],12),q=p[Math.round(ez(v)*12)];for(let i=0;i<34;i++)leaf(c,q[0]+(r2()-.5)*60*(1-v*.6),q[1]+(r2()-.5)*40*(1-v*.6),8+r2()*5,T*6+i,LEAF[i%4])}
-      tell(c,STX+60,STY-260,lt,ti-.65);if(lt>ti&&lt<ti+.5)shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44)}
+      if(lt>ti&&lt<ti+.5)shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44)}
     hitFx(c,lt,Q.sw?[Q.sw]:[],45);releaseFx(c,lt,H_)}}})});
 
 /* --- forme I · 3 : Vesses-de-loup (ordre à lire : celle qui enfle le plus crève la première ; une en retard ; la géante à tenir en Difficile) --- */
@@ -253,7 +250,7 @@ reg('ves',5.4,(c,lt,T)=>{
   const burst=i=>{const o=Q.o.find(o=>o[0]===i);return o?o[1]:Q.G&&Q.G[0]===i?Q.G[1]:99};
   sceneStump(c,lt,T,{S:{vein:dig*.4},A,vein:dig*.5,F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.X.forEach((x,i)=>{const ti=burst(i),g=pg(lt,.6+i*.08,1.0+i*.08),giant=Q.G&&Q.G[0]===i,sw=pg(lt,ti-(ti>3?.9:.5),ti)*(giant?1.6:1)*(1+.08*Math.sin(lt*30)*(ti-lt<.45?1:0));puffball(c,x,GYW+6,g,sw,lt-ti)}),
     over:c=>{Q.X.forEach((x,i)=>{const ti=burst(i),giant=Q.G&&Q.G[0]===i;if(giant){const d=lt-ti;if(d>=0&&d<Q.G[2]-Q.G[1]+.4){const r=rnd(7);for(let k=0;k<70;k++){const a=r()*TAU,rr=40+r()*170*Math.min(1,d*2);c.fillStyle='rgba(226,220,170,'+(.55*(1-pg(d,Q.G[2]-Q.G[1],Q.G[2]-Q.G[1]+.4)))+')';c.beginPath();c.arc(lerp(x,VX+40,Math.min(1,d*1.5))+Math.cos(a+T)*rr,GYW-60+Math.sin(a+T*.7)*rr*.5,3+r()*4,0,TAU);c.fill()}}}
-      else spores(c,x,GYW-14,lt-ti,SHIELD[0]+10);tell(c,x,GYW-44-(giant?30:0),lt,ti)});hitFx(c,lt,taps,57);releaseFx(c,lt,H_)}}})});
+      else spores(c,x,GYW-14,lt-ti,SHIELD[0]+10);});hitFx(c,lt,taps,57);releaseFx(c,lt,H_)}}})});
 
 /* ===================== le Porteur : villageois envoûté (dessin du jeu, 38-fx.js), à relâcher ===================== */
 /* il marche 1,8 s jusqu'au contact (ti) ; on maintient pendant l'approche, on relâche au contact : repoussé, il se couche et y reste.
@@ -264,13 +261,14 @@ function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;c
   let px=x,lie=0,fall=0,rt=0,lit=0,still=false;
   if(o.egare){rt=pg(lt,ti-.8,ti-.35);if(lt>ti){fall=ez(pg(lt,ti,ti+.45));px=x+18*fall;still=true}}
   else{lit=lt<ti?(S.held&&gt-S.pressT>=P1.holdMin?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,ti,ti+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
-    if(lt>ti){const k=ez(pg(lt,ti,ti+.5));px=x+80*k;lie=ez(pg(lt,ti+.08,ti+.7));still=true}}
+    if(lt>ti){const th=S.th.find(q=>q.g==='rel'&&Math.abs(q.ti-(gt-lt+ti))<.03);
+      if(th&&th.res==='ok'){const k=ez(pg(lt,ti,ti+.5));px=x+80*k;lie=ez(pg(lt,ti+.08,ti+.7));still=true}   /* repoussé seulement si le relâcher a vraiment chargé la lumière */
+      else{still=true;if(th&&th.res==='bad')fall=ez(pg(lt,ti,ti+.4))*.5}}}   /* tap ou relâcher raté : il reste debout contre le dôme, rien n'est repoussé */
   /* la racine de la souche qui le pousse */
   if(o.root){const rk=lt<ti?Math.min(1,(lt-st+.1)/.4):1-pg(lt,ti,ti+.5);if(rk>0){const tip=[px+16,y-40],b=[STX-160,STY+4],P=bzp(b,[lerp(b[0],tip[0],.5),y-4],tip,16).slice(0,Math.max(2,Math.round(17*rk)));const p=polyP(strip(P,26,6,1));c.fillStyle='#1b1e14';c.fill(p);c.strokeStyle=DEC.RIM(.4);c.lineWidth=1.4;c.stroke(p);
     c.strokeStyle='rgba(185,207,90,.55)';c.lineWidth=1.3;c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]-2):c.moveTo(q[0],q[1]-2));c.stroke()}}
   VIL.villageois(c,px,y,PORT.s,T,{k:o.k||0,ph:lt*7,still,lie,fall,roots:rt,lit,a,grab:lt<ti?pg(lt,ti-.5,ti)*.6:0});
-  if(o.crown&&lie<.5&&fall<.5){for(let i=0;i<5;i++){const an=-2.6+i*.32;blossom(c,px-8*PORT.s+Math.cos(an)*12,y-98*PORT.s+Math.sin(an)*6,3.4,1-lie*2)}}
-  if(o.egare&&rt>0)tell(c,px,y-60,lt,ti)}   /* les racines d'un égaré caché se signalent (une menace) ; le villageois n'a aucun anneau : seul le geste enseigne */
+  if(o.crown&&lie<.5&&fall<.5){for(let i=0;i<5;i++){const an=-2.6+i*.32;blossom(c,px-8*PORT.s+Math.cos(an)*12,y-98*PORT.s+Math.sin(an)*6,3.4,1-lie*2)}}}   /* aucun anneau d'aide : seul le geste du sort enseigne */
 
 /* --- forme I · 4 : Les Porteurs (relâcher) --- */
 
@@ -324,8 +322,8 @@ reg('luc',5.6,(c,lt,T)=>{
     over:c=>{const r=rnd(5),swarm=Q.E?pg(lt,Q.E[0]-.6,Q.E[0]):0,scat=Q.E?pg(lt,Q.E[1],Q.E[1]+.6):0;for(let i=0;i<26;i++){const g=pg(lt,r()*.6,.6+r()*.5),a=T*(1+r())+i,R_=40+r()*50,hx=ANTC[0]+Math.cos(a)*R_,hy=ANTC[1]+Math.sin(a*1.3)*R_*.5-low*20,sx=200+r()*700,sy=60+r()*300;
         let x=lerp(sx,hx,ez(g)),y=lerp(sy,hy,ez(g));if(swarm>0){const ad=a*2,dd=lerp(DOME+30,DOME+4,swarm);x=lerp(x,VX+Math.cos(ad)*dd,ez(swarm));y=lerp(y,GYW-50+Math.sin(ad)*dd*.6,ez(swarm))}if(scat>0){x+=Math.cos(a)*scat*400;y-=scat*200}firefly(c,x,y,g*(.6+.4*Math.sin(T*6+i))*(1-scat))}
       Q.s.forEach((ti,i)=>{const v=pg(lt,ti-.45,ti);if(v>0&&v<1)for(let k=0;k<5;k++){const p=path(ti,i,Math.max(0,v-k*.04),0);firefly(c,p[0],p[1],1-k*.18)}});
-      Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);if(v>0&&v<1)for(let k=0;k<6;k++){const p=path(ti,i,Math.max(0,v-k*.03),1);firefly(c,p[0],p[1],1-k*.15)}tell(c,VX+30,GYW-170,lt,ti,'rgba(205,226,120,.9)')});
-      Q.s.forEach(ti=>tell(c,ANTC[0],ANTC[1],lt,ti));hitFx(c,lt,taps,81);releaseFx(c,lt,H_)}})});
+      Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);if(v>0&&v<1)for(let k=0;k<6;k++){const p=path(ti,i,Math.max(0,v-k*.03),1);firefly(c,p[0],p[1],1-k*.15)}});
+      hitFx(c,lt,taps,81);releaseFx(c,lt,H_)}})});
 
 /* --- forme II · 2 : Bois-racines (lire : par-dessous tap, par-dessus tenir) --- */
 function branchArc(c,u,T){if(u<=0)return;const P=bzp([CX-260,GYW+8],[VX+120,-120],[VX-10,GYW-DOME+6],22).slice(0,Math.max(2,Math.round(23*u)));const p=polyP(strip(P,34,8,1));c.fillStyle='#1e2116';c.fill(p);c.strokeStyle=DEC.RIM(.5);c.lineWidth=1.6;c.stroke(p);
@@ -336,7 +334,7 @@ reg('bois',5.6,(c,lt,T)=>{
   frame(c,T,{shell:1,debris:99,under:c=>armDown(c,1),hero:heroCombo(lt,taps,H_),boss:c=>stag(c,P),shake:bump(lt,.85,.9,1.2)*3,
     mid:c=>{chunks(c,CLODS,lt-.9);taps.forEach(ti=>{const d=lt-ti;if(d>-.45&&d<.5){if(d<0){c.strokeStyle='rgba(185,207,90,.85)';c.lineWidth=2.4;c.beginPath();c.moveTo(SHIELD[0]-30,GYW+8);c.lineTo(SHIELD[0]-10,GYW+2);c.lineTo(SHIELD[0]+12,GYW+9);c.stroke()}else sapling(c,SHIELD[0]-4,GYW+8,Math.min(1,d/.12)*(1-pg(d,.3,.5)),bump(d,0,.06,.3),T,ti*10|0)}});
       H_.forEach(([a,b])=>branchArc(c,ez(pg(lt,a-.25,a+.65))*(lt<b?1:0),T))},
-    over:c=>{H_.forEach(([a,b])=>{const br=lt-b;if(br>=0)shards(c,VX,GYW-DOME,br,18,['#1e2116','#2c2c1d'].concat(LEAFV),300,91+a*10|0);tell(c,VX+120,40,lt,a)});taps.forEach(ti=>tell(c,SHIELD[0]-10,GYW-6,lt,ti));hitFx(c,lt,taps,93);releaseFx(c,lt,H_)}})});
+    over:c=>{H_.forEach(([a,b])=>{const br=lt-b;if(br>=0)shards(c,VX,GYW-DOME,br,18,['#1e2116','#2c2c1d'].concat(LEAFV),300,91+a*10|0);});hitFx(c,lt,taps,93);releaseFx(c,lt,H_)}})});
 
 /* --- forme II · 3 : Charge fleurie (tenir, relâcher au contact ; les fleurs de son chemin éclatent ; en Difficile il recharge) --- */
 
@@ -348,7 +346,7 @@ reg('chg',5.6,(c,lt,T)=>{
   const steps=[];Q.C.forEach(([a,b],j)=>{for(let i=0;i<7;i++){const tt=a+.1+i*.16;steps.push([tt,lerp(j?CX-180:CX-60,CX-232-60,ei(pg(tt,a,b)))+(i%2?10:-8),i])}});
   frame(c,T,{shell:1,debris:99,under:c=>{armDown(c,1);steps.forEach(([tt,fx,i])=>{if(lt<tt)return;const wl=pg(lt,tt+1.6,tt+2.6),near=Math.abs(fx-(CX-292))<14&&i===6;if(near&&Q.f.some(f=>lt>f))return;blossom(c,fx,CY+2-(i%3)*3,(4+ez(Math.min(1,(lt-tt)/.2))*3)*(near?1+Q.f.reduce((s,f)=>s+pg(lt,f-.6,f)*.8,0):1),1-wl*.6)})},
     hero:heroCombo(lt,Q.f,H_),shake:Q.C.reduce((s,[a,b])=>s+bump(lt,b-.02,b,b+.3)*5,0),boss:c=>stag(c,{t:T,x,pal:3,bloom:1,pitch:-.06*low+pitch,neck:-.9*low,head:-.45*low,feet:amp>0?gallop(ph,amp):feet}),
-    over:c=>{if(low>.3)petals(c,T*1.4,0,.5,[x-170,CY-330],0);Q.f.forEach(f=>{tell(c,CX-292,CY-12,lt,f);const d=lt-f;if(d>=0&&d<.7){const r=rnd(f*9|0);for(let i=0;i<30;i++){const a=r()*TAU,rr=10+r()*80*Math.min(1,d*3),px=lerp(CX-292,SHIELD[0]+12,Math.min(1,d*3))+Math.cos(a)*rr*.5,py=lerp(CY-12,SHIELD[1],Math.min(1,d*3))+Math.sin(a)*rr*.4;c.fillStyle='rgba(236,224,140,'+(1-d/.7)+')';c.beginPath();c.arc(px,py,2.4,0,TAU);c.fill()}}});
+    over:c=>{if(low>.3)petals(c,T*1.4,0,.5,[x-170,CY-330],0);Q.f.forEach(f=>{const d=lt-f;if(d>=0&&d<.7){const r=rnd(f*9|0);for(let i=0;i<30;i++){const a=r()*TAU,rr=10+r()*80*Math.min(1,d*3),px=lerp(CX-292,SHIELD[0]+12,Math.min(1,d*3))+Math.cos(a)*rr*.5,py=lerp(CY-12,SHIELD[1],Math.min(1,d*3))+Math.sin(a)*rr*.4;c.fillStyle='rgba(236,224,140,'+(1-d/.7)+')';c.beginPath();c.arc(px,py,2.4,0,TAU);c.fill()}}});
       hitFx(c,lt,Q.f,97);releaseFx(c,lt,H_)}})});
 
 /* --- forme II · 4 : Brame de la forêt (tenir, relâche piégée ; deux silences en Difficile) --- */
@@ -360,7 +358,7 @@ reg('brame',5.6,(c,lt,T)=>{
   const Q=DF(T3.brame),H_=[[1.2,Q.big]],up=bump(lt,.3,.9,Q.big+.8),P=stagCombo(lt,T,{pal:2});P.pitch+=.12*up;P.head+=.22*up;P.neck+=.08*up;P.jaw=Math.max(up,bump(lt,Q.big-.6,Q.big-.3,Q.big+.2));P.vein=.5*up;
   const bend=Q.w.reduce((s,ti)=>s+bump(lt,ti-.3,ti,ti+.3)*.5,0)+bump(lt,Q.big-.3,Q.big,Q.big+.6);
   frame(c,T,{shell:1,debris:99,under:c=>armDown(c,1),hero:heroCombo(lt,[],H_),shake:bump(lt,Q.big-.02,Q.big,Q.big+.3)*5+bend*1.5,boss:c=>stag(c,P),
-    over:c=>{Q.w.forEach((ti,i)=>gust(c,lt-(ti-.75),0,200+i));gust(c,lt-(Q.big-.75),1,250);tell(c,MOUTH[0],MOUTH[1],lt,Q.big-.75);if(bend>0)shards(c,480,40,(lt*1.7)%.6,8,LEAF,160,(lt*3)|0);releaseFx(c,lt,H_)}})});
+    over:c=>{Q.w.forEach((ti,i)=>gust(c,lt-(ti-.75),0,200+i));gust(c,lt-(Q.big-.75),1,250);if(bend>0)shards(c,480,40,(lt*1.7)%.6,8,LEAF,160,(lt*3)|0);releaseFx(c,lt,H_)}})});
 
 /* poses du cerf pendant un combo : cabrage, pas, bois, charge */
 function stagCombo(lt,T,o){const P={t:T,x:CX,pal:o.pal,bloom:o.bloom||0,open:o.open||0,grow:o.grow||0,antN:o.antN||null,trail:o.trail||0,vein:o.vein||0,feet:{}};
@@ -442,7 +440,6 @@ function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd
     if(i%4===0){const a=a0,p=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry];c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+Math.cos(a)*14,p[1]+Math.sin(a)*4-6);c.stroke()}}
   c.restore()}
 /* la cloche fêlée sonne : ondes fines autour d'elle seulement */
-function ring(c,p,v){for(let k=0;k<2;k++){const q=v-k*.2;if(q<=0||q>=1)continue;c.strokeStyle='rgba(226,232,170,'+(.75*(1-q))+')';c.lineWidth=1.6;c.beginPath();c.arc(p[0],p[1],10+q*54,0,TAU);c.stroke()}}
 
 /* 0 · Réveil */
 const RV=T3.reveil;   /* temps du réveil : SP.p3a.reveil */
@@ -478,7 +475,7 @@ reg('reveil',RV.d,(c,lt,T)=>{
       if(lt>RV.slam&&lt<RV.rise1+1){const L_=pg(lt,RV.slam,RV.slam+.35);for(let i=0;i<3;i++){c.strokeStyle='rgba(185,207,90,'+(.8*(1-pg(lt,RV.rise1,RV.rise1+1)))+')';c.lineWidth=2.4-i*.5;c.beginPath();for(let d=0;d<=L_*140;d+=7){const x=foot[0]-d,y=CHY+4+i*6+Math.sin(d*.07+i*1.7)*3;d?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
       const top=drawChef(c,cx_,CHY,T,P,st);
       /* la cloche fêlée sonne trois fois */
-      if(top&&top.top){const bp=[cx_+top.top[0],CHY+top.top[1]+30];RV.r.forEach(ti=>ring(c,bp,pg(lt,ti,ti+.7)))}},
+      },
     boss:c=>{if(lt>RV.rise0-.1){drawStump(c,S);drawArms(c,S,A,roar*.6)}}})});
 
 

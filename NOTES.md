@@ -101,3 +101,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 8 déc. : C3 son : 22 bruitages neufs (tools/son-c3/sfx3b.py, dossiers phase1/2/3), branchés dans 64-sfx.js (LAUNCH3, intro P2/P3, foudre, chutes). Site régénéré. À juger sur APK.
 - C3 : paroles de la berceuse (cartes chantées d'intro et d'outro) flottent sur le bas de l'image (CSS .ccap.song, shared/js/24-cine.js).
 - 8 déc. : outro C3 rallongée à 40 s (cloches sur le glas), validée par Kevin (« ok »), intégrée dans PR #297.
+
+- 8 déc. (C3 P3) : cercles verts « tell » retirés de tous les sorts P3 (aucune aide visuelle) ; le Porteur n'est repoussé que si le relâcher a réussi (tap ou relâcher raté : il reste contre le dôme). Reste à trancher avec Kevin : lisibilité de tenir/relâcher par sort (Ronde de feuilles, Brame…).
