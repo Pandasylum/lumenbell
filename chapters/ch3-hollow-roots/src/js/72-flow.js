@@ -8,12 +8,12 @@ const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
 const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),
   desc:()=>_('Through the foliage, known by his staff, the chief of the village steps forward.',"À travers les feuillages, reconnaissable à son bâton, le chef du village s'avance."),
   end:()=>_('After the chief falls, a dull sound echoes from the depths below.','Après la chute du chef, un bruit sourd résonne sous les profondeurs.'),
-  dead:()=>_("The branches close over the Watcher's lantern.",'Les branches se referment sur la lanterne du Veilleur.')};
+  dead:()=>_('The roots close in…','Les racines se referment…')};
 /* Phase III · Le Bois-Sourd : titres provisoires (à confirmer par le projet Lore, liste « à signaler » : Bois-Sourd / Deafwood) ; textes de cartes validés par Kevin le 8 déc. */
 const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois-Sourd'),
   desc:()=>_('Where the forest hears nothing any more, the stump awakens.',"Là où la forêt n'entend plus rien, la souche s'éveille."),
   end:()=>_('The stag kneels. The lantern rolls to the foot of the tower.',"Le cerf s'agenouille. La lanterne roule au pied de la tour."),
-  dead:()=>_('The roots close in…','Les racines se referment…')};
+  dead:()=>_("The Deafwood keeps the Watcher's last sound.",'Le Bois-Sourd garde le dernier son du Veilleur.')};
 const PHT={1:PH1,2:PH2,3:PH3};
 const PHN=()=>PHT[S.ph||1];
 function fresh(dk,ph){const d=LB.diff.use(DIFFS[dk]);
