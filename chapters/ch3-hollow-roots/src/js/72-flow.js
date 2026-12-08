@@ -4,10 +4,16 @@ const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
   desc:()=>_('The village still leaves wreaths at the foot of the tree. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de l'arbre. La cloche s'est tue."),
   end:()=>_('Where the silence of the lost is heard, a sound echoes far away.','Là où le silence des égarés se fait entendre, un bruit au loin résonne.'),
   dead:()=>_("The forest smothers the Watcher's last sounds.",'La forêt étouffe les derniers sons du Veilleur.')};
-/* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; aucune phrase de récit n'est inventée : cartes sans texte. */
-const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),desc:()=>'',end:()=>'',dead:()=>''};
-/* Phase III · Le Bois-Sourd : titres provisoires (à confirmer par le projet Lore, liste « à signaler » : Bois-Sourd / Deafwood) ; aucune phrase de récit inventée : cartes sans texte. */
-const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois-Sourd'),desc:()=>'',end:()=>'',dead:()=>''};
+/* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; textes de cartes validés par Kevin le 8 déc. */
+const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),
+  desc:()=>_('Through the foliage, known by his staff, the chief of the village steps forward.',"À travers les feuillages, reconnaissable à son bâton, le chef du village s'avance."),
+  end:()=>_('After the chief falls, a dull sound echoes from the depths below.','Après la chute du chef, un bruit sourd résonne sous les profondeurs.'),
+  dead:()=>_('The roots close in…','Les racines se referment…')};
+/* Phase III · Le Bois-Sourd : titres provisoires (à confirmer par le projet Lore, liste « à signaler » : Bois-Sourd / Deafwood) ; textes de cartes validés par Kevin le 8 déc. */
+const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois-Sourd'),
+  desc:()=>_('Where the forest hears nothing any more, the stump awakens.',"Là où la forêt n'entend plus rien, la souche s'éveille."),
+  end:()=>_('The stag kneels. The lantern rolls to the foot of the tower.',"Le cerf s'agenouille. La lanterne roule au pied de la tour."),
+  dead:()=>_("The Deafwood keeps the Watcher's last sound.",'Le Bois-Sourd garde le dernier son du Veilleur.')};
 const PHT={1:PH1,2:PH2,3:PH3};
 const PHN=()=>PHT[S.ph||1];
 function fresh(dk,ph){const d=LB.diff.use(DIFFS[dk]);
@@ -63,8 +69,9 @@ function down(){
   if(S.mode!=='play'||S.paused||S.held)return;
   LB.audio.ensure();$('ward').classList.add('down');
   if(S.tired)return;
-  S.held=true;S.pressT=gt;
-  if(LB.hero.press(S.pl,'block',gt))S.pl.used=false}
+  /* comme au C1 et au C2 : un appui n'agit qu'en « prêt » ; pendant l'action ou la récupération il ne fait que passer la lanterne au rouge (LB.hero.press), sans garde, sans tenue, sans bruit */
+  if(!LB.hero.press(S.pl,'block',gt))return;
+  S.held=true;S.pressT=gt;S.pl.used=false}
 function up(){
   $('ward').classList.remove('down');LB.hero.release(S.pl);
   const was=S.held;S.held=false;

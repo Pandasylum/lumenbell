@@ -263,13 +263,14 @@ const portHold=ti=>[ti-1.0,ti];
 function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;const v=pg(lt,st,ti),x=lerp(PORT.x0,SHIELD[0]+34,v),a=Math.min(1,(lt-st+.1)/.3),y=GYW+2;
   let px=x,lie=0,fall=0,rt=0,lit=0,still=false;
   if(o.egare){rt=pg(lt,ti-.8,ti-.35);if(lt>ti){fall=ez(pg(lt,ti,ti+.45));px=x+18*fall;still=true}}
-  else{lit=lt<ti?pg(lt,ti-1.0,ti-.3):1-pg(lt,ti,ti+.6);if(lt>ti){const k=ez(pg(lt,ti,ti+.5));px=x+80*k;lie=ez(pg(lt,ti+.08,ti+.7));still=true}}
+  else{lit=lt<ti?(S.held&&gt-S.pressT>=P1.holdMin?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,ti,ti+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
+    if(lt>ti){const k=ez(pg(lt,ti,ti+.5));px=x+80*k;lie=ez(pg(lt,ti+.08,ti+.7));still=true}}
   /* la racine de la souche qui le pousse */
   if(o.root){const rk=lt<ti?Math.min(1,(lt-st+.1)/.4):1-pg(lt,ti,ti+.5);if(rk>0){const tip=[px+16,y-40],b=[STX-160,STY+4],P=bzp(b,[lerp(b[0],tip[0],.5),y-4],tip,16).slice(0,Math.max(2,Math.round(17*rk)));const p=polyP(strip(P,26,6,1));c.fillStyle='#1b1e14';c.fill(p);c.strokeStyle=DEC.RIM(.4);c.lineWidth=1.4;c.stroke(p);
     c.strokeStyle='rgba(185,207,90,.55)';c.lineWidth=1.3;c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]-2):c.moveTo(q[0],q[1]-2));c.stroke()}}
   VIL.villageois(c,px,y,PORT.s,T,{k:o.k||0,ph:lt*7,still,lie,fall,roots:rt,lit,a,grab:lt<ti?pg(lt,ti-.5,ti)*.6:0});
   if(o.crown&&lie<.5&&fall<.5){for(let i=0;i<5;i++){const an=-2.6+i*.32;blossom(c,px-8*PORT.s+Math.cos(an)*12,y-98*PORT.s+Math.sin(an)*6,3.4,1-lie*2)}}
-  if(!o.egare)tell(c,px-6,y-110,lt,ti,'rgba(255,214,120,.9)');else if(rt>0)tell(c,px,y-60,lt,ti)}
+  if(o.egare&&rt>0)tell(c,px,y-60,lt,ti)}   /* les racines d'un égaré caché se signalent (une menace) ; le villageois n'a aucun anneau : seul le geste enseigne */
 
 /* --- forme I · 4 : Les Porteurs (relâcher) --- */
 
