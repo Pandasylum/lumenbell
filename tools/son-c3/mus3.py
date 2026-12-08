@@ -197,11 +197,11 @@ def intro():
 
 # ---------- outro (33 s) : la berceuse se résout en majeur, aube ----------
 def outro():
-    D = 33; O = mkO(D); put = putter(O)
+    D = 40; O = mkO(D); put = putter(O)
     put(0, fade(np.tile(snd('wind/trees'), 3)[:int(D * sr)], 3, 5), .08)
     put(14, fade(np.tile(snd('forest/morning'), 3)[:int((D - 14) * sr)], 6, 5), .07)
-    CHM = [(38, [57, 62, 66]), (34, [58, 62, 65]), (31, [59, 62, 67]), (38, [57, 62, 66])]   # Ré majeur au bout
-    MOT = [[(74, 0, 2), (73, 2, 1), (69, 3, 3)], [(70, 0, 2), (74, 2, 1), (77, 3, 3)], [(71, 0, 2), (74, 2, 1), (67, 3, 3)], [(66, 0, 2), (69, 2, 1), (74, 3, 3)]]
+    CHM = [(38, [57, 62, 66]), (34, [58, 62, 65]), (31, [59, 62, 67]), (38, [57, 62, 66]), (38, [57, 62, 66])]   # Ré majeur au bout, tenu jusqu'à la dernière carte (40 s)
+    MOT = [[(74, 0, 2), (73, 2, 1), (69, 3, 3)], [(70, 0, 2), (74, 2, 1), (77, 3, 3)], [(71, 0, 2), (74, 2, 1), (67, 3, 3)], [(66, 0, 2), (69, 2, 1), (74, 3, 3)], [(74, 0, 3), (69, 3, 3)]]
     for i, (r, ch) in enumerate(CHM):
         t = 2 + i * 7
         for n in ch:
@@ -212,7 +212,7 @@ def outro():
         for m, s, d in MOT[i]:
             tt = t + .5 + s * P * 2; put(tt, choir(mt(m), d * P * 1.9, 'o'), .07); put(tt, snd('note/celesta', m + 12), .1); put(tt, snd('note/music_box', m + 12), .06 + .03 * (i == 3))
         put(t, snd('note/tubular_bell', r + 24), .1)
-    for i, t in enumerate((29.5, 31.2)): put(t, mbell(57), .22 - i * .08)
+    for i, t in enumerate((19.9, 22.2)): put(t, mbell(57), .22 - i * .08)   # glas du Sonneur (CT.o4.glas : carton 4 = 19 s + .9 et + 3,2)
     x = fade(O[:int((D + 2) * sr)], 1.5, 4)
     return master(x, .85, 1.05), None
 
