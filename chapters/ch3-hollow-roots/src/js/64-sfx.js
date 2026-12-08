@@ -41,6 +41,8 @@ function sfx(k,vol,extra){
 /* quand : décalage (s) avant l'impact où le geste se voit, par sorte de menace (lancer de l'égaré) */
 const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[.6,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[.5,'sprout'],brose:[.5,'sprout']};
 const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPetals',r1:'cR1',r2:'cR2',fin:'cFin'};
+/* la garde cède (tenue trop longue) : le verre du dôme se brise, comme au C2 */
+function guardSfx(z){if(S.domeBurst!==z.db){z.db=S.domeBurst;if(S.domeBurst!=null)sfx('cShards',.6)}}
 const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
 function sfxStep(){
@@ -51,7 +53,7 @@ function sfxStep(){
   if(m==='intro'){introSfx(z);return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   /* le geste : appui = la garde se lève ; tenir = la lumière se charge */
-  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}
+  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=P1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   /* les menaces : lancer, pas des villageois, résultat */
   for(const th of S.th){
@@ -100,7 +102,7 @@ function sfxStep2(){
     if(ct<3.4&&ct>=z.steps){z.steps=ct+.9;sfx('stepLeaf')}
     [[4.0,'rage'],[I.arrive+1.2,'roots'],[I.arrive+2.6,'roots'],[I.arrive+4.4,'awaken'],[I.arrive+5.8,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
-  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}
+  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=SP.p2.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
@@ -122,7 +124,7 @@ function sfxStep3(){
   if(m==='intro'){const ct=gt-S.cineT0;
     [[R.grab,'awaken'],[R.r[0],'bellDull'],[R.r[1],'bellDull'],[R.r[2],'bellDull'],[R.slam,'roots'],[R.rise0,'rootsBreak'],[R.roar,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
   if(m!=='play'&&m!=='ko'&&m!=='dead'&&m!=='trans')return;
-  if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}
+  if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=SP.p1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;

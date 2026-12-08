@@ -311,11 +311,25 @@ function heroPose(t){const p=S.pl;
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}
+/* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = arc ambré devant le Veilleur (parfaite : plus grand, blanc, étincelles),
+   tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
+function heroFeedback(t){const F=S.fb,B=S.domeBurst;
+  if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
+    if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.strokeStyle='rgba(255,224,138,'+.9*(1-u)*a+')';X.lineWidth=4*(1-u)+1;X.beginPath();X.arc(HXF,HYF,r,Math.PI,0);X.stroke()}
+    else{const cx=HXF+16,cy=HYF-80,r=GUARD_FX.r*(.85+.15*ez(u))*(F.perfect?1.25:1),w=GUARD_FX.w*(F.perfect?1.4:1);
+      X.strokeStyle='rgba(255,190,80,'+.35*(1-u)+')';X.lineWidth=w*2.2;X.beginPath();X.arc(cx,cy,r,-GUARD_FX.span,GUARD_FX.span);X.stroke();
+      X.strokeStyle=F.perfect?'rgba(255,251,234,'+(1-u)+')':'rgba(255,224,138,'+(1-u)+')';X.lineWidth=w*(1-.5*u);X.stroke();
+      if(F.perfect)eclats(X,cx+r,cy,t-F.t0,GUARD_FX.sparks,[AMB[3],AMB[2],AMB[1]],160,(F.t0*10|0),HYF+4)}
+    X.restore()}}
+  if(B!=null&&t-B<.3){const u=(t-B)/.3;X.save();X.globalAlpha=1-u;X.strokeStyle='rgba(255,190,90,.9)';X.lineWidth=2;X.setLineDash([14,10]);X.beginPath();X.arc(HXF,HYF,DOMER+60*u,Math.PI,0);X.stroke();X.restore()}}
 function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
   try{r=LB.drawWatcher(X,0,0,p.pose,t,p.o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(X,HXF,HYF,S.pl);   /* barre de récupération sous les pieds, repère d'aide commun (comme au C2) */
-  if(p.dome){LB.drawDome(X,HXF,HYF,{a:p.dome,t});if(p.full>=0)charged(t,p.full,r?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200])}
+  /* tenir : le dôme se charge ; la charge éteinte (relâcher ne repousse plus), il tremble en ambre et s'estompe, pour qu'on voie qu'il faut relâcher */
+  if(p.dome){const lim=Math.max(P1.holdMin+P1.charge,capNow()),exp=S.held&&t-S.pressT>lim&&!S.th.some(th=>th.learn&&!th.res);
+    LB.drawDome(X,HXF,HYF,{a:exp?.5:p.dome,warn:exp,t});if(p.full>=0&&!exp)charged(t,p.full,r?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200])}
+  heroFeedback(t);
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){

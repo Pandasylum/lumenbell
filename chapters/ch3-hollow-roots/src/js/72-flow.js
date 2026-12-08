@@ -63,8 +63,9 @@ function down(){
   if(S.mode!=='play'||S.paused||S.held)return;
   LB.audio.ensure();$('ward').classList.add('down');
   if(S.tired)return;
-  S.held=true;S.pressT=gt;
-  if(LB.hero.press(S.pl,'block',gt))S.pl.used=false}
+  /* comme au C1 et au C2 : un appui n'agit qu'en « prêt » ; pendant l'action ou la récupération il ne fait que passer la lanterne au rouge (LB.hero.press), sans garde, sans tenue, sans bruit */
+  if(!LB.hero.press(S.pl,'block',gt))return;
+  S.held=true;S.pressT=gt;S.pl.used=false}
 function up(){
   $('ward').classList.remove('down');LB.hero.release(S.pl);
   const was=S.held;S.held=false;

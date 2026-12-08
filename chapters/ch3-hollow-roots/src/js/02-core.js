@@ -20,7 +20,8 @@ const CHAPTER={n:3,id:'ch3',
 };
 const W=960,H=540;
 /* Difficulté : PV du Veilleur = LB.HERO_DIFF (via LB.diff.apply), PV et seuils du boss = LB.BOSS_DIFF, aucun override (fiche § 1). L'Épreuve n'existe pas encore. */
-const DIFFS={easy:{fr:'Facile',en:'Easy'},normal:{fr:'Normal',en:'Normal'},hard:{hard:true,fr:'Difficile',en:'Hard'}};
+/* heal:true : PV du Veilleur rendus en entier à chaque phase hors Épreuve (règle commune LB.healFor, comme le C2 ; au C1 chaque phase repart à neuf). */
+const DIFFS={easy:{heal:true,fr:'Facile',en:'Easy'},normal:{heal:true,fr:'Normal',en:'Normal'},hard:{heal:true,hard:true,fr:'Difficile',en:'Hard'}};
 for(const k of Object.keys(DIFFS)){DIFFS[k]=LB.diff.apply(k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(k,'ch3')}
 let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],part:1,wd:{},sps:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
 let gt=0;
