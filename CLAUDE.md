@@ -17,6 +17,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 8. Source du Chapitre II modifiée : `python3 build/build_site.py` et commiter `site/` (build reproductible).
 9. Jamais de clés (`*.jks`, mots de passe, keystore) dans le dépôt, logs ou messages.
 10. Commits courts ; une branche par sujet ; PR vers `main`. Pas de polling CI : terminer après le push.
+11. Toute PR cible `main`. Une PR empilée sur une autre branche est recalée sur `main` (base changée, branche à jour) avant d'être fusionnée ; jamais de fusion dans une branche intermédiaire.
 
 ## Fin de session
 `NOTES.md` et `DECISIONS.md` : ajout en fin de fichier. 1 à 3 lignes « ce que le joueur verra » dans `docs/DEVLOG-NOTES.md`. Rapport final en 15 lignes max : fait / pas fait / décisions à valider, sans code ni diff.
