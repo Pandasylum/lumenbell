@@ -4,14 +4,18 @@ const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
   desc:()=>_('The village still leaves wreaths at the foot of the tree. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de l'arbre. La cloche s'est tue."),
   end:()=>_('Where the silence of the lost is heard, a sound echoes far away.','Là où le silence des égarés se fait entendre, un bruit au loin résonne.'),
   dead:()=>_("The forest smothers the Watcher's last sounds.",'La forêt étouffe les derniers sons du Veilleur.')};
-function fresh(dk){const d=LB.diff.use(DIFFS[dk]);
-  return Object.assign({dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
+/* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; aucune phrase de récit n'est inventée : cartes sans texte. */
+const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),desc:()=>'',end:()=>'',dead:()=>''};
+const PHT={1:PH1,2:PH2};
+const PHN=()=>PHT[S.ph||1];
+function fresh(dk,ph){const d=LB.diff.use(DIFFS[dk]);
+  return Object.assign({ph:ph||1,dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,pl:LB.hero.create(),held:false,tired:false,pressT:-9,
     hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[1e9,1e9,1e9,-99,-99,-99,1e9,1e9,1e9],learnN:0,cfx:null,sid:0,rc:0,di:{},g0:0,
     cortN:0,learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,1),LB.BOSS_RULES.finalHp));
-  LB.hud.set({boss:PH1.boss(),head:PH1.eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
-  LB.hud.track(1,{unl:unlocked()})}
+  LB.hud.set({boss:PHN().boss(),head:PHN().eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
+  LB.hud.track(S.ph||1,{unl:unlocked()})}
 let lastCard=null;
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide();lastCard=null}
@@ -22,20 +26,27 @@ function showMenu(){
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
 /* cinématiques d'entrée et de fin (40-draw.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
-const cineKey=k=>LB.key('cine-p1'+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
+const cineKey=k=>LB.key('cine-p'+(S.ph||1)+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
 /* intro du chapitre (66-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
 function startRun(dk){S=fresh(dk);hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
 function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
-function endKo(){LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,2)));$('skip').hidden=true;clearedCard()}
+function endKo(){LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));$('skip').hidden=true;clearedCard()}
 function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}
-function introCard(){S.mode='card';showCard({eye:PH1.eye(),title:PH1.boss(),desc:PH1.desc(),go:_('Start','Commencer'),onGo:beginPlay})}
+function introCard(){S.mode='card';showCard({eye:PHN().eye(),title:PHN().boss(),desc:PHN().desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
 function die(){$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
-function deathCard(){const o={eye:_('Defeat · Phase I','Défaite · Phase I'),title:PH1.boss(),desc:PH1.dead(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu};
+function deathCard(){const o={eye:S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu};
   if(LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à la 3e défaite en Facile, proposer l'aide visuelle */
   showCard(o)}
-function clearedCard(){showCard({eye:_('Phase I cleared','Phase I terminée'),title:PH1.boss(),desc:PH1.end(),go:_('Menu','Menu'),onGo:showMenu})}
-function retryPhase(){const keep=S.learnDone||!!S.learnTh;S=fresh(S.dk);S.learnDone=keep;hideCard();hideMenu();hud();beginPlay()}
+/* fin de phase : la I mène à la II (comme au C2, « Continuer ») tant que la II est ouverte ; sinon retour au menu */
+function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;
+  showCard(Object.assign({eye:ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},
+    next?{go:_('Continue','Continuer'),onGo:()=>enterPhase(ph+1),onMenu:showMenu}:{go:_('Menu','Menu'),onGo:showMenu}))}
+/* entrée dans une phase : PV du Veilleur soignés selon la règle commune (LB.healFor), cinématique d'entrée obligatoire la première fois */
+function enterPhase(n,o){o=o||{};const dk=S.dk,hp=S.hp,hm=S.hpMax;S=fresh(dk,n);if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
+  S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')}
+function jumpPhase(n){if(S.mode==='menu'||n>unlocked()||n>READY)return;const dk=S.dk;LB.pause.hide();enterPhase.call(null,n,{first:true})}
+function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1;S=fresh(S.dk,ph);S.learnDone=keep;hideCard();hideMenu();hud();beginPlay()}
 function setPause(p){if(S.mode!=='play')return;S.paused=p;if(p){up();LB.pause.show()}else LB.pause.hide()}
 /* ---------- gestes : un seul bouton (Espace, ↑, toucher). Appui = tap ; tenir puis relâcher = villageois ---------- */
 function down(){

@@ -19,6 +19,7 @@ LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* m
 LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{S.mode='menu';lastCard=null;showMenu()}});
 $('pauseBtn').addEventListener('click',()=>{if(S.mode==='play')setPause(!S.paused)});
 $('retryBtn').addEventListener('click',retryKey);
+document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{jumpPhase(+b.dataset.ph);b.blur()}));
 $('skip').addEventListener('click',e=>{skipCine();e.currentTarget.blur()});
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
 let lastT=performance.now();

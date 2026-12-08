@@ -53,4 +53,30 @@ const SP={p1:{
   /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
      (speed px/s) les repousse (push px) et les couche (lie s) ; glas de la cloche de la tour ; plan final (zoom de z à 1 en camT s) */
   end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.1,glas:3.7,plan:4.5,camT:3.6,z:1.75},
-},p2:{},p3a:{},p3b:{}};
+},p2:{
+  /* Phase II · La Ramure : l'agglomérat (le chef hissé sur la masse des égarés). Sorts et temps de la planche validée c3-boss-p2 v2 et de la fiche § 4
+     (secondes réelles depuis le départ du sort, tous sur PULSE) ; skin de la planche c3-boss-p2-agglomerat. Aucune de ces valeurs ne change un rythme selon la difficulté. */
+  walkFrom:580,                /* x d'où part le Marcheur (au flanc de la masse) */
+  walk:1.5,                    /* le Marcheur de la ramure apparaît walk s avant le contact et avance jusqu'au Veilleur */
+  gap:1.8,                     /* écart entre deux contacts d'un cortège de Marcheurs */
+  tell:.8,press:.2,            /* racines tendues (tell), enfoncées (press) juste avant le premier coup */
+  holdMin:.25,charge:2,        /* comme la phase I : tenir holdMin s charge la lumière, elle reste active charge s */
+  marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   /* Difficile : le dernier porte une racine tendue (tap) */
+  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
+  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
+  boule:{pass:[[1.8,2.4],[4.05,4.65]],contact:3.6,trap:3.15,slack:.2},      /* tenir, relâcher au contact, tenir ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack */
+  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8},          /* Rage 1 : racines alternées G/D au pas de PULSE, puis un villageois vill s après la dernière */
+  glands:{hit:[1.35,1.8,2.7,3.6,4.05]},                                      /* Rage 2 (Difficile) : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse */
+  pool:['marcheur','fouet','racine','boule'],
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
+  rest:{hard:.6},
+  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
+  riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
+  lag:{marcheur:.25,fouet:.25,racine:.25,boule:.65,rage:.25},   /* départ du contre après la dernière menace résolue (planche : 3,85 / 2,5 / 2,5 / 5,3 / 4,75) */
+  fx:{keep:2.2,len:{onde:1.6,ray:1.4,eclats:1.4,rage:3.2,ult:3.4}},
+  /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
+  big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
+  /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
+  intro:{arrive:5.8,fusion:7.5,dur:13.3},
+  ko:{end:10},                 /* chute : grande foudre, la masse se déchire en deux, le chef finit à genoux (planche « chute » de l'agglomérat) */
+  split:{from:.1,to:1.0,fall:[.25,.85]}},p3a:{},p3b:{}};
