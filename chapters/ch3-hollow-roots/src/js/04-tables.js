@@ -4,6 +4,8 @@ const PULSE=.45;
 /* DG : réglages de geste par difficulté (fiche § 1). act = appui avant l'impact, win = fenêtre de tap (action + grâce), perfect = parfait,
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée], hold = tenue maximale continue (FATIGUE),
    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
+/* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
+const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1};
 const DG={
   easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6},
   normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6},
