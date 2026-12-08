@@ -188,3 +188,5 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-08 : C3 : PV rendus en entier à chaque phase (heal:true, comme le C2) ; aucune aide visuelle sur les villageois ; garde = règle commune LB.hero.
 - 2026-12-08 : C3, ambiance sonore par phase faite des sons déjà présents (docs/decisions/2026-12-08-son-c3-ambiance.md).
 - 2026-12-08 : nettoyage et audit de cohérence C1/C2/C3 : verrous de phase et fenêtres de garde mis en commun, code mort et archives retirés, notes DA consolidées ; écarts à valider (docs/decisions/2026-12-08-audit-coherence-chapitres.md).
+- 2026-12-08 : C3, sons des moments qui manquaient (cloche P1, entrées P2/P3, sorts P3, chutes) (docs/decisions/2026-12-08-son-c3-moments.md).
+- 2026-12-08 : C3 sons de vie du combat (grognements, craquements aléatoires par phase), ajout à PR #297.
