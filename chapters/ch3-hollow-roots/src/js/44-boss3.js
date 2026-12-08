@@ -251,16 +251,25 @@ function bone(c,a,b,w0,w1,P,bow,vein,seed){const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[
     if(vein>0){c.strokeStyle='rgba(156,194,58,'+vein+')';c.lineWidth=1.6;c.beginPath();Q.forEach((q,j)=>{const o=Math.sin(j*1.3+seed)*3;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}}})}
 function knot(c,p,r,P,seed){const n=[];for(let i=0;i<7;i++){const a=i/7*TAU+seed,q=r*(.85+.25*Math.sin(i*2.3+seed));n.push([p[0]+Math.cos(a)*q,p[1]+Math.sin(a)*q*.9])}
   mass(c,smooth(n),[p[0]-r-4,p[1]-r-4,2*r+8,2*r+8],[.1,-1],P,{d1:2.5,d2:10,n:16,seed:seed*10|0,ang:-1.2,len:9,rw:1.6,ra:.5})}
+/* le bras d'un seul tenant : os du bras, coude, avant-bras et poing fondus en UNE masse (un seul aplat, un seul liseré, pas de jointure raccrochée) */
+function limb(c,sh,el,fi,sd,P,vein,dir){const bz=(a,b,bow)=>{const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return bzp(a,[m[0]-dy/l*bow,m[1]+dx/l*bow],b,10)},
+  Q1=bz(sh,el,sd*6),Q2=bz(el,fi,-sd*5),a0=Math.atan2(dir[1],dir[0]),kn=[];
+  for(let i=0;i<9;i++){const a=i/9*TAU+(sd>0?1.3:.4),q=30*(.9+.16*Math.sin(i*2.3+a));kn.push([el[0]+Math.cos(a)*q,el[1]+Math.sin(a)*q*.92])}
+  const path=new Path2D();path.addPath(polyP(strip(Q1,58,40,1)));path.addPath(polyP(strip(Q2,40,24,1)));path.addPath(smooth(kn));path.ellipse(fi[0],fi[1],21,17,a0,0,TAU);
+  const xs=[sh[0],el[0],fi[0]],ys=[sh[1],el[1],fi[1]],x0=Math.min(...xs)-62,y0=Math.min(...ys)-62,x1=Math.max(...xs)+62,y1=Math.max(...ys)+62;
+  mass(c,path,[x0,y0,x1-x0,y1-y0],[.1,-1],P,{d1:3,d2:12,brush:false,rw:1.8,ra:.5,paint:c=>{c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2.2;c.lineCap='round';
+    for(const [Q,w0,o2] of [[Q1,58,1],[Q2,40,2]])for(let k=-1;k<=1;k+=2){c.beginPath();Q.forEach((q,j)=>{const n=Q[Math.min(Q.length-1,j+1)],m=Q[Math.max(0,j-1)],dx=n[0]-m[0],dy=n[1]-m[1],l=Math.hypot(dx,dy)||1,o=k*w0*.18*(1-j/12)+Math.sin(j*1.1+o2)*2;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}
+    if(vein>0){c.strokeStyle='rgba(156,194,58,'+vein+')';c.lineWidth=1.6;for(const Q of [Q1,Q2]){c.beginPath();Q.forEach((q,j)=>{const o=Math.sin(j*1.3)*3;j?c.lineTo(q[0],q[1]+o):c.moveTo(q[0],q[1]+o)});c.stroke()}}}})}
 function arm(c,sh,el,fi,dir,open,P,t,vein,dig){const sd=fi[0]<sh[0]?-1:1,K=armIK(sh,fi,el);el=K.el;fi=K.fi;
   /* bras : épaule (nœud, dessiné ensuite), os du bras, coude noué, avant-bras, poing */
-  bone(c,sh,el,58,42,P,sd*6,vein,1);bone(c,el,fi,42,26,P,-sd*5,vein,2);knot(c,el,24,P,sd>0?1.3:.4);
+  limb(c,sh,el,fi,sd,P,vein,dir);
   /* radicelles qui pendent du coude */
   c.strokeStyle=P.base;c.lineWidth=2.4;c.lineCap='round';for(let j=0;j<3;j++){const s0=Math.sin(t*1.3+j)*3;c.beginPath();c.moveTo(el[0]+(j-1)*8,el[1]+16);c.quadraticCurveTo(el[0]+(j-1)*9+s0,el[1]+30,el[0]+(j-1)*7+s0*1.6,el[1]+42+j*6);c.stroke()}
   /* poing : nœud et cinq doigts de racine */
   const a0=Math.atan2(dir[1],dir[0]);c.save();if(dig>0){c.beginPath();c.rect(fi[0]-120,fi[1]-200,240,200+12-dig*0);c.clip()}
   for(let j=0;j<5;j++){const a=a0+(j-2)*(.26+.16*open),L=(j===0||j===4?40:54)*(.7+.3*open),e=[fi[0]+Math.cos(a)*L,fi[1]+Math.sin(a)*L],m=[fi[0]+Math.cos(a-.25*(j-2)*.3)*L*.55,fi[1]+Math.sin(a)*L*.5-6];
     const fp=polyP(strip(bzp(fi,m,e,8),13,1.4,.9));c.fillStyle=P.base;c.fill(fp);c.strokeStyle=RIM(.35);c.lineWidth=1.1;c.stroke(fp)}
-  c.fillStyle=P.base;c.beginPath();c.ellipse(fi[0],fi[1],20,16,a0,0,TAU);c.fill();c.strokeStyle=RIM(.4);c.lineWidth=1.4;c.beginPath();c.ellipse(fi[0],fi[1],20,16,a0,Math.PI*1.1,Math.PI*1.8);c.stroke();c.restore()}
+  c.restore()}
 function stumpPose(o){return Object.assign({x:700,y:474,t:0,lift:0,shake:0,lean:0,rise:0,antRise:0,eyes:1,vein:0,crack:0,split:0,armL:null,armR:null,trail:0,tear:0,alpha:1},o||{})}
 const CRACKS=(()=>{const r=rnd(909),C=[];for(let i=0;i<6;i++){let x=-90+i*36+r()*10,y=-200+r()*20;const P=[[x,y]];for(let k=0;k<8;k++){x+=(r()-.5)*26;y+=18+r()*10;P.push([x,y])}C.push(P)}return C})();
 function drawStump(c,S){if(!SP)build();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos(t*47)*S.shake*.6;

@@ -16,7 +16,10 @@ function el(x,y,rx,ry,c,rot){X.fillStyle=mx(c);X.beginPath();X.ellipse(x,y,rx,ry
 function bz(a,c,b,u){return[(1-u)*(1-u)*a[0]+2*(1-u)*u*c[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*c[1]+u*u*b[1]]}
 function nr(a,c,b,u){const dx=2*(1-u)*(c[0]-a[0])+2*u*(b[0]-c[0]),dy=2*(1-u)*(c[1]-a[1])+2*u*(b[1]-c[1]),l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]}
 function limb(a,c,b,w0,w1,f,rim){const N=14,P=[],Q=[];for(let i=0;i<=N;i++){const u=i/N,p=bz(a,c,b,u),n=nr(a,c,b,u),w=(w0+(w1-w0)*u)/2;P.push([p[0]+n[0]*w,p[1]+n[1]*w]);Q.push([p[0]-n[0]*w,p[1]-n[1]*w])}
-  X.beginPath();P.concat(Q.slice().reverse()).forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.closePath();X.fillStyle=mx(f);X.fill();if(rim)line(P,rim,Math.max(1,w0/10))}
+  X.beginPath();P.concat(Q.slice().reverse()).forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.closePath();X.fillStyle=mx(f);X.fill();
+  /* bouts arrondis : deux jointures de membre se fondent (disque au départ et à l'arrivée) au lieu de se couper net */
+  if(w0>=8){const r0=w0/2;X.beginPath();X.arc(a[0],a[1],r0*.98,0,TAU);X.fill()}if(w1>=8){const r1=w1/2;X.beginPath();X.arc(b[0],b[1],r1*.98,0,TAU);X.fill()}
+  if(rim)line(P,rim,Math.max(1,w0/10))}
 function thorns(a,c,b,n,len,col){for(let i=1;i<=n;i++){const u=i/(n+1),p=bz(a,c,b,u),q=nr(a,c,b,u),s=i%2?1:-1;qp([[p[0],p[1]-2],[p[0]+q[0]*s*len,p[1]+q[1]*s*len-len*.3],[p[0]+3,p[1]+2]],col||'#6f8032')}}
 function rib(P,w0,w1,f,rim){const L=P.length,A=[],B=[];for(let i=0;i<L;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(L-1))/2;A.push([P[i][0]-dy/l*w,P[i][1]+dx/l*w]);B.push([P[i][0]+dy/l*w,P[i][1]-dx/l*w])}
   X.beginPath();A.concat(B.reverse()).forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.closePath();X.fillStyle=mx(f);X.fill();if(rim)line(A,rim,1.6)}

@@ -28,9 +28,9 @@ const SPELLS={
   vfinal(dk){return{th:[{k:'vill',g:'rel',dt:P2.gap,lead:P2.walk,i:0}],kind:'vill',cn:'onde'}},
   fouet(dk){const c=P2.fouet;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:1,j})),kind:'att',cn:'ray'}},
   racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:1,j})),kind:'att',cn:'eclats'}},
-  /* Boule : tenir (passage), relâcher au contact, tenir ; sans signal. pass = durée tenue exigée (w), appui au plus tard pa + slack. Difficile : Relâche piégée, un tap à trap entre les deux */
-  boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));
-    o.push({k:'ball',g:'rel',dt:c.contact,lead:c.contact});if(dk==='hard')o.push({k:'trap',g:'tap',dt:c.trap,lead:c.trap});return{th:o,kind:'att',cn:'onde'}},
+  /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour un villageois. Difficile : Relâche piégée, un tap à trap entre les deux */
+  boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j}));
+    if(dk==='hard')o.push({k:'trap',g:'tap',dt:c.trap,lead:c.trap});return{th:o,kind:'att',cn:'onde'}},
   etreinte(dk){const c=P2.etreinte,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:'etr',g:'tap',dt:c.at+i*c.step,lead:1,i,n,side:i%2?1:-1});
     o.push({k:'vill',g:'rel',dt:c.at+(n-1)*c.step+c.vill,lead:P2.walk,i:0});return{th:o,kind:'att',cn:'rage'}},
   glands(dk){return{th:P2.glands.hit.map((h,i)=>({k:'gland',g:'tap',dt:h,lead:1,i,n:P2.glands.hit.length})),kind:'att',cn:'rage'}}

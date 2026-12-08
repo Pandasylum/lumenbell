@@ -195,7 +195,7 @@ function drawGesture(t){
   const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
   if(nx&&LB.help.on()){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin&&t-S.pressT<=P1.holdMin+P1.charge?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
-  relFx(X,t,relT(true))}
+  relFx(X,t,relT())}
 /* rose bloquée par erreur : elle explose sur la garde en gerbe de pétales (lisible : c'est elle qui renvoie l'épine) */
 function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
   if(d<.18){const k=1-d/.18;c.save();c.globalCompositeOperation='screen';gl(c,p[0],p[1],90*k+20,'255,236,230',.9*k);c.restore();star(c,p[0],p[1],70*k,10,.2,'rgba(246,235,226,.9)',.4);star(c,p[0],p[1],34*k,10,.6,'#fffbea',.4)}
