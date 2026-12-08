@@ -673,4 +673,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Au C3, pendant le combat, les égarés grognent, le bois craque et la souche ou le cerf soufflent de temps en temps.
 - Les paroles de la berceuse flottent maintenant sur l'image, dans l'intro et l'outro du C3.
 - C3 P3 : plus de cercles verts ; un villageois n'est repoussé que si on a vraiment chargé puis relâché.
-- C3 P3 : chaque geste s'annonce à l'œil et à l'oreille : étincelle brève + tic pour un tap, braises et note qui montent pour une tenue, flamme qui claque et cloche aiguë au moment de relâcher ; la Ronde de feuilles se disperse juste avant l'instant de relâcher.
+- C3 P3 : chaque geste s'annonce à l'œil et à l'oreille : tic sec pour un tap, note qui monte pour une tenue, cloche aiguë au moment de relâcher ; la Ronde de feuilles se disperse juste avant l'instant de relâcher.
