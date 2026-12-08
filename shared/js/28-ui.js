@@ -445,7 +445,7 @@ LB.input=(()=>{
 /* ---------- LB.hud : barres de vie, nom du boss, sourcil de phase, bouton d'action, frise ----------
    pips(boîte, n, max, repères) ; marks(rages, final) : repères de rage calculés (case du PV où part chaque rage, et celle du
    dernier assaut à `final` PV, 1 par défaut ; null : sans dernier assaut) ; player(n, max) ; boss(n, max, repères) ;
-   set({boss, head, ward}) ; track(n, {trial, unl}) : phase en cours, frise masquée en Épreuve, phases au-delà de unl fermées. */
+   set({boss, head, ward}) ; track(n, {trial}) : phase en cours, frise masquée en Épreuve ; les phases sont toujours ouvertes. */
 LB.hud={
   pips(box,n,max,marks){
     if(box.children.length!==max){box.textContent='';for(let i=0;i<max;i++)box.appendChild(document.createElement('span'))}
@@ -460,7 +460,7 @@ LB.hud={
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
   track(n,o){o=o||{};const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
-      if(b){b.disabled=!!o.trial||(o.unl!=null&&i+1>o.unl);b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
+      if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
 };
 
 /* ---------- LB.help : aide visuelle (décision n° 3 du 28 octobre ; réglage de la roue, LB.SETTINGS_T) ----------

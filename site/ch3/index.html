@@ -442,7 +442,7 @@ LB.hero={
     return ev},
   stops(p,o){o=typeof o==='number'?{win:o}:(o||{});const c=LB.hero.dur(p.g),win=o.win!=null?o.win:c.act,gr=o.grace!=null?o.grace:c.grace+(o.graceAdd||0);
     return(p.s==='act'&&p.t<=win+.002)||(p.s==='recover'&&p.rk==='act'&&p.t<gr)},
-  stopped(p,held){p.s='ready';p.t=0;if(LB.tuto)LB.tuto.note(held?'hold':p.g==='dodge'?'dodge':'block')},
+  stopped(p,held){p.s='ready';p.t=0;if(LB.tuto)LB.tuto.note(held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block')},
   perfect(p,now){return p.s==='act'&&(now!=null?now-p.at:p.t)<=LB.hero.dur(p.g).perf},
   hurt(p,gap,o){o=o||{};const T=LB.HERO_T.hurt,base=o.dur!=null?o.dur:T.base[o.g||p.g||'block'],min=o.min!=null?o.min:T.min,mg=o.margin!=null?o.margin:T.margin;
     p.s='hurt';p.t=0;p.rd=Math.min(base,Math.max(min,(gap==null?99:gap)-mg));p.rk='';return p.rd}
@@ -1423,7 +1423,7 @@ LB.hud={
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
   track(n,o){o=o||{};const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
-      if(b){b.disabled=!!o.trial||(o.unl!=null&&i+1>o.unl);b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
+      if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
 };
 
 LB.help=(()=>{
@@ -1501,13 +1501,14 @@ LB.settings=(()=>{
     if(where)where(btn);lang();return btn}
   return{mount,attach,lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
 })();
-LB.TUTO_T={ids:['block','dodge','hold','still'],ev:'lb-gesture',none:'—',
-  anim:{w:340,h:226,css:272,hx:110,fy:200,xs:350,v:200,orbR:9,oy:70,bodyX:140,holdX:150,holdXs:450,holdLead:.5,glide:.6,fade:.25,loop:2.6,melt:.5,stillR:17,still:{block:.04,dodge:.4,hold:.3,still:.25}}};
+LB.TUTO_T={ids:['block','dodge','hold','release','still'],ev:'lb-gesture',none:'—',
+  anim:{w:340,h:226,css:272,hx:110,fy:200,xs:350,v:200,orbR:9,oy:70,bodyX:140,holdX:150,holdXs:450,holdLead:.5,glide:.6,fade:.25,loop:2.6,melt:.5,stillR:17,still:{block:.04,dodge:.4,hold:.3,release:.12,still:.25}}};
 LB.tuto={
   text(id){return{
     block:[LB._('Block','Bloquer'),LB._("One press, at the exact instant: the blow stops dead.","Un seul appui, à l'instant juste : le coup s'arrête net.")],
     dodge:[LB._('Dodge','Esquiver'),LB._("One press, at the exact instant: you slip out of its path.","Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire.")],
     hold:[LB._('Hold','Tenir'),LB._("Keep pressing: your block holds, a dome wraps around you.","Maintiens l'appui : ton blocage tient, un dôme t'enveloppe.")],
+    release:[LB._('Release','Relâcher'),LB._("Hold the press, then let go at the moment of contact: the blow is thrown back.","Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé.")],
     still:[LB._('Stand still','Rester en place'),LB._("Sometimes dodging is a misjudgment: know when to stand still.","Parfois, l'esquive est une erreur de jugement : sache rester en place.")]
   }[id]},
   seen(){try{const a=JSON.parse(LB.store.get(LB.key('tuto'),'[]'));return Array.isArray(a)?a.filter(x=>LB.TUTO_T.ids.includes(x)):[]}catch(e){return[]}},
@@ -1530,6 +1531,11 @@ LB.tuto={
       else{const ph=Math.min(1,(u-ti)/T.glide),th0=Math.atan2(-T.oy,Math.sqrt((R+r)*(R+r)-T.oy*T.oy)),th=th0+(-Math.PI*.9-th0)*ph;   
         if(ph<1)LB.tuto._orb(c,hx+(R+r)*Math.cos(th),T.fy+(R+r)*Math.sin(th),1-Math.max(0,ph-.7)/.3)}}
     ,
+    release(c,u){const T=LB.TUTO_T.anim,ti=LB.tuto._tiHold(),tp=ti-T.holdLead,R=LB.DOME_FX.r,r=T.orbR,hx=T.holdX,a=u>=tp,rel=u>=ti,q=u-ti,fd=.25;
+      LB.drawWatcher(c,hx,T.fy,a&&!rel?'hold':'idle',u);
+      if(a&&q<fd)LB.drawDome(c,hx,T.fy,{a:rel?1-q/fd:LB.domeAlpha(u-tp)});
+      if(!rel)LB.tuto._orb(c,T.holdXs-T.v*u,T.fy-T.oy,1);
+      else if(q<.6)LB.tuto._orb(c,hx+Math.sqrt((R+r)*(R+r)-T.oy*T.oy)+T.v*1.6*q,T.fy-T.oy,1-q/.6)},
     still(c,u){const T=LB.TUTO_T.anim,ti=(T.xs-T.bodyX)/T.v,p=Math.max(0,Math.min(1,(u-ti)/T.melt));
       LB.drawWatcher(c,T.hx,T.fy,'idle',u);
       if(p<1){const x=T.xs-T.v*Math.min(u,ti);LB.drawOrb(c,x,T.fy-T.oy,T.stillR*(1-p),{real:false,ch:false,t:u,dash:1-p})}}
@@ -1547,7 +1553,7 @@ LB.tuto={
     host.appendChild(cvs);const c=cvs.getContext('2d'),a=LB.tuto._a={id,cvs,c,raf:0,t0:0,still:false};c.setTransform(k*d,0,0,k*d,0,0);
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){a.still=true;LB.tuto.frame(id,c,LB.tuto._still(id));return}   // image fixe
     LB.tuto._run()},
-  _still(id){const T=LB.TUTO_T.anim,ti=id==='dodge'||id==='still'?(T.xs-T.bodyX)/T.v:id==='hold'?LB.tuto._tiHold():LB.tuto._ti();return ti+T.still[id]},
+  _still(id){const T=LB.TUTO_T.anim,ti=id==='dodge'||id==='still'?(T.xs-T.bodyX)/T.v:(id==='hold'||id==='release')?LB.tuto._tiHold():LB.tuto._ti();return ti+T.still[id]},
   _run(){const a=LB.tuto._a,T=LB.TUTO_T.anim;if(!a||a.raf||document.hidden)return;
     const f=ts=>{if(LB.tuto._a!==a)return;
       if(!a.cvs.getClientRects().length){LB.tuto.stop();return}   // panneau masqué : on ferme tout
@@ -1590,7 +1596,6 @@ LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
 const endSeen=LB.endSeen;
 const READY=3;
-const unlocked=()=>READY;   
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
   color:'#8fbf5a',color2:'#cfe7a8',rgb:'143,191,90',
@@ -1608,9 +1613,9 @@ let gt=0;
 const PULSE=.45;
 const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1};
 const DG={
-  easy:  {act:.67,win:.726,perfect:.16, floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6},
-  normal:{act:.33,win:.393,perfect:.08, floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6},
-  hard:  {act:.20,win:.26, perfect:.048,floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6}
+  easy:  {floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6},
+  normal:{floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6},
+  hard:  {floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6}
 };
 const SP={p1:{
   walk:3.6,                    
@@ -2113,7 +2118,7 @@ const CH=(()=>{
 const P1=SP.p1,P2=SP.p2,GRID=PULSE;
 const PHs=()=>S.ph===3?(S.part===2?SP.p3b:SP.p3a):S.ph===2?P2:P1;   
 const ceilG=x=>Math.ceil(x/GRID-1e-6)*GRID;
-const dgv=()=>DG[S.dk];
+const dgv=()=>{const c=LB.hero.dur('block');return Object.assign({act:c.act,win:c.act+c.grace,perfect:c.perf},DG[S.dk])};   
 const standing=()=>{const a=[];for(let i=0;i<P1c.n;i++)if(S.fall[i]<-8&&gt>=S.arr[i]+SP.p1.arrive.dur)a.push(i);return a};
 const P1c={n:P1.band};
 const leadOf=()=>{const A=standing();return A.length?A.reduce((a,b)=>SL[b].x<SL[a].x?b:a):3};
@@ -2167,7 +2172,7 @@ function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;S.shake=Math.max(S.shake,12
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   
-  th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;S.pl.s='ready';S.pl.t=0;
+  th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
   if(perfect)S.perfects++;
   if(S.dk==='hard'&&(th.k==='thorn'||th.k==='liane'||th.k==='lianeB')){
     if(perfect)S.burn={t:gt,x:hx+70};
@@ -3243,7 +3248,6 @@ const ARM_L1=108,ARM_L2=132;
 function armIK(sh,fi,hint){let dx=fi[0]-sh[0],dy=fi[1]-sh[1],d=Math.hypot(dx,dy)||1;const mx=ARM_L1+ARM_L2-2;if(d>mx){fi=[sh[0]+dx/d*mx,sh[1]+dy/d*mx];dx=fi[0]-sh[0];dy=fi[1]-sh[1];d=mx}
   const a=(ARM_L1*ARM_L1-ARM_L2*ARM_L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,ARM_L1*ARM_L1-a*a)),ux=dx/d,uy=dy/d,P=[sh[0]+ux*a,sh[1]+uy*a];
   const e1=[P[0]-uy*h,P[1]+ux*h],e2=[P[0]+uy*h,P[1]-ux*h],d1=Math.hypot(e1[0]-hint[0],e1[1]-hint[1]),d2=Math.hypot(e2[0]-hint[0],e2[1]-hint[1]);return{el:d1<d2?e1:e2,fi}}
-const BARKM=P=>({sh:P.sh,base:P.base,lit:P.lit,tch:P.tch,dk:P.dk});
 function bone(c,a,b,w0,w1,P,bow,vein,seed){const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,mm=[m[0]-dy/l*bow,m[1]+dx/l*bow],Q=bzp(a,mm,b,10),p=polyP(strip(Q,w0,w1,1));
   const x0=Math.min(a[0],b[0])-w0,y0=Math.min(a[1],b[1])-w0,x1=Math.max(a[0],b[0])+w0,y1=Math.max(a[1],b[1])+w0;
   mass(c,p,[x0,y0,x1-x0,y1-y0],[.1,-1],P,{d1:3,d2:12,brush:false,rw:1.8,ra:.5,paint:c=>{c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2.2;for(let s=-1;s<=1;s+=2){c.beginPath();Q.forEach((q,j)=>{const o=s*w0*.18*(1-j/12)+Math.sin(j*1.1+seed)*2;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}
@@ -3677,7 +3681,6 @@ function held(P){const h=CHEF.toG(P,P.hN),sn=Math.sin(P.sa);return{a:P.sa,up:205
 const REST_FOOT=[-70,0],REST_A=-1.3;
 function restPose(T,eyes){const P=Object.assign({},kneelP,{eyes:eyes||0,rg:0,brk:true,jaw:.15,hd:.7+Math.sin(T*.5)*.01});const st=onStaff(P,REST_FOOT,REST_A,150);return{P,st}}
 function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
-function chefRest(c,T){const {P,st}=restPose(T,0);drawChef(c,CHR,CHY,T,P,st)}
 function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';
   for(let i=0;i<36;i++){const u0=i/36;if(u0>n)break;const a0=Math.PI*.5+u0*TAU,a1=a0+TAU/36*1.05,w=r()*6-3;
     c.strokeStyle='rgba(185,207,90,'+(.45+.45*fl)+')';c.lineWidth=1.6+fl*1.6;c.beginPath();c.moveTo(cx+Math.cos(a0)*rx,cy+Math.sin(a0)*ry+w*.3);c.quadraticCurveTo(cx+Math.cos((a0+a1)/2)*(rx+w),cy+Math.sin((a0+a1)/2)*(ry+w*.4),cx+Math.cos(a1)*rx,cy+Math.sin(a1)*ry);c.stroke();
@@ -4161,7 +4164,7 @@ function sfxStep2(){
   if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('rootsBreak')}
     if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}}}
-const LAUNCH3={p3:[.45,'sprout']},COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
+const COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
@@ -4231,7 +4234,7 @@ function fresh(dk,ph){const d=LB.diff.use(DIFFS[dk]);
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,S.ph===3?3:1),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:PHN().boss(),head:PHN().eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
-  LB.hud.track(S.ph||1,{unl:unlocked()})}
+  LB.hud.track(S.ph||1)}
 let lastCard=null;
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide();lastCard=null}
@@ -4261,7 +4264,7 @@ function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';las
 function enterPhase(n,o){o=o||{};const dk=S.dk,hp=S.hp,hm=S.hpMax;S=fresh(dk,n);if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   
-function jumpPhase(n){if(S.mode==='menu'||n>unlocked()||n>READY)return;const dk=S.dk;LB.pause.hide();enterPhase.call(null,n,{first:true})}
+function jumpPhase(n){if(S.mode==='menu'||n>READY)return;const dk=S.dk;LB.pause.hide();enterPhase.call(null,n,{first:true})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.dk,ph);S.learnDone=keep;
   if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   
   hideCard();hideMenu();hud();beginPlay()}

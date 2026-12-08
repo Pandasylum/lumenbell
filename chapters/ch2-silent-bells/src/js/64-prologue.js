@@ -53,7 +53,7 @@ function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,rageMarks());
   const P=PH[S.phase];LB.hud.set({boss:P.boss(),head:P.head(),ward:P.btn(),player:LB.tx(CHAPTER.player)});
   $('c').setAttribute('aria-label',P.aria());document.body.dataset.ph=S.phase;
-  LB.hud.track(gpOf(S.phase),{trial:!!S.d.trial,unl:unlocked()});
+  LB.hud.track(gpOf(S.phase),{trial:!!S.d.trial});
 }
 
 /* ================= spells, anger and final assaults ================= */

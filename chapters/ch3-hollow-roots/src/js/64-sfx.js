@@ -117,7 +117,7 @@ function sfxStep2(){
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('rootsBreak')}
     if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}}}
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
-const LAUNCH3={p3:[.45,'sprout']},COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
+const COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;

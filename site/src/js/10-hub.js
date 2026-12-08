@@ -98,7 +98,7 @@ const backN=+params.get(LB.HUB.back)||0;
 function endSeen(n){return LB.store.get('lb-ch'+n+'-end','0')==='1'}
 /* rattrapage de l'onglet Tuto (décision du 9 novembre 2026, docs/decisions/2026-11-09-tuto-rattrapage.md) : un chapitre terminé a forcément
    réussi ces gestes ; ceux qui manquent sont notés (LB.tuto.note, jamais d'entrée retirée). Avant tout rendu de l'onglet. */
-const TUTO_CATCH={1:['block','dodge'],2:['block','dodge','hold','still']};
+const TUTO_CATCH={1:['block','dodge'],2:['block','dodge','hold','still'],3:['block','release']};
 function tutoCatchUp(){for(const n of Object.keys(TUTO_CATCH))if(endSeen(+n))for(const id of TUTO_CATCH[n])LB.tuto.note(id)}
 /* ok(n) : la fin du chapitre n compte (sans : toutes les fins mémorisées) */
 function states(ok){const st={};let prev=true;   // prev : la tour précédente est ouverte et terminée

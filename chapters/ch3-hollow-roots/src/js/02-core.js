@@ -6,7 +6,6 @@ const _=LB._;
 const endSeen=LB.endSeen;
 /* Phases : les trois sont ouvertes dès le départ, comme au C1 et au C2 (UNLOCK_ALL). READY = phases jouables. */
 const READY=3;
-const unlocked=()=>READY;   /* comme au C1 et au C2 : les trois phases sont ouvertes dès le départ (frise du haut) ; lb-ch3-unl reste écrite à chaque phase terminée */
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
