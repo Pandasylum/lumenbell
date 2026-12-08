@@ -515,15 +515,16 @@ jobs:
   # Chapitre III : périmètre séparé, ne tourne que si des fichiers du C3 (ou tests/*ch3*) changent, ou en manuel (scopes « ch3 »).
   # Une difficulté par job (en parallèle) : le bot joue ~3,7 min par difficulté, soit ~11 min en série.
   tests-ch3:
-    name: Tests · Chapitre III · ${{ matrix.diff }}
+    name: Tests · Chapitre III · ${{ matrix.phase }} · ${{ matrix.diff }}
     needs: changes
     if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 25   # phases I et II : la phase I seule prend déjà ~7 min en Difficile
+    timeout-minutes: 12   # un bot simule un combat entier (3 à 7 min) : une phase par job, les six jobs tournent en parallèle
     strategy:
       fail-fast: false
       matrix:
         diff: [easy, normal, hard]
+        phase: [p1, p2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -555,12 +556,11 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre III (phases I et II, ${{ matrix.diff }})
+      - name: Chapitre III (${{ matrix.phase }}, ${{ matrix.diff }})
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
-          t node ch3-p1.js ${{ matrix.diff }}
-          t node ch3-p2.js ${{ matrix.diff }}
+          t node ch3-${{ matrix.phase }}.js ${{ matrix.diff }}
 
   tests-hub:
     name: Tests · hub

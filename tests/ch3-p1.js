@@ -8,7 +8,7 @@ for(const dk of list){
   const pg=await (await b.newContext({viewport:{width:1100,height:760}})).newPage();
   pg.on('pageerror',e=>errs.push(dk+' : '+e.message));
   await pg.clock.install({time:0});
-  await pg.addInitScript(()=>{window.__lbTest={}});
+  await pg.addInitScript(()=>{window.__lbTest={skip:6}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await pg.clock.runFor(800);
   await pg.click('#menu [data-diff='+dk+']');await pg.clock.runFor(36000);   // intro du chapitre (33 s, 5 plans) puis cinématique d'entrée de P1 (obligatoires la première fois)
   await pg.clock.runFor(11000);
@@ -20,7 +20,7 @@ for(const dk of list){
       if(st==='hold'&&nx&&nx.g==='rel'&&gt>=nx.ti-.005){T.up();st='idle';return}
       if(st!=='idle'||!nx||nx===last)return;
       if(nx.g==='tap'&&nx.ti-gt<=act*.5){T.down();st='tap';since=gt;last=nx}
-      else if(nx.g==='rel'&&(nx.learn||nx.ti-gt<=.6)){T.down();st='hold';since=gt;last=nx}},8)});
+      else if(nx.g==='rel'&&(nx.learn||nx.ti-gt<=.6)){T.down();st='hold';since=gt;last=nx}},16)});
   let res='';
   for(let i=0;i<450&&!res;i++){await pg.clock.runFor(1000);const m=await pg.evaluate(()=>window.__lbTest.c3.S().mode);if(m==='ko'||m==='dead')res=m}
   await pg.clock.runFor(11000);   // cinématique de fin, puis la carte
