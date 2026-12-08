@@ -285,8 +285,12 @@ function drawEnd(t){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;
   if(u>E.glas&&u<E.glas+3){const v=u-E.glas,tb=TOWER;X.save();X.globalCompositeOperation='screen';gl(X,tb[0],tb[1],50,'255,214,140',.7*(1-v/3));X.restore();for(let i=0;i<3;i++){const q=clp((v-i*.9)/1.4,0,1);if(q>0&&q<1){X.strokeStyle='rgba(255,226,160,'+(.8*(1-q))+')';X.lineWidth=3*(1-q)+.6;X.beginPath();X.arc(tb[0],tb[1],12+60*ez(q),0,TAU);X.stroke()}}}}
 /* ---------- le Veilleur ---------- */
 function heroPose(t){const p=S.pl;
-  if(S.mode==='intro'){const ct=t-S.cineT0;return{pose:'idle',o:{},dx:S.ph===2?0:-280*(1-ez(clp(ct/2.8,0,1)))}}
+  if(S.mode==='intro'){const ct=t-S.cineT0;return{pose:'idle',o:{},dx:S.ph>=2?0:-280*(1-ez(clp(ct/2.8,0,1)))}}
   if(S.mode==='dead')return{pose:'down',o:{k:1}};
+  if(S.ph===3){   /* phase III : le contre (orage, foudre) lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
+    const cnt=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});
+    if(S.mode==='trans'||S.mode==='ko'||(S.mode==='card'&&S.cleared)){const u=t-(S.mode==='trans'?S.transT:S.koT);return u>=0&&u<1.8?cnt(u):{pose:'idle',o:{}}}
+    if(S.cfx&&t-S.cfx.t0>=0&&t-S.cfx.t0<1.8&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return cnt(t-S.cfx.t0)}
   if((S.mode==='ko'||S.mode==='card')&&S.ph===2&&(S.mode==='ko'||S.cleared)){const u=Math.min(t-S.koT,P2.ko.end),H0=P2.big.hit;   /* chute de la phase II (planche de l'agglomérat) : il lève la lanterne, la foudre tombe, puis il regarde le chef à genoux */
     return u<H0?{pose:'raise',o:{k:Math.min(1,u/.12)}}:u<H0+1.2?{pose:'counter',o:{k:1}}:u>H0+3?{pose:'victory',o:{}}:{pose:'idle',o:{}}}
   if(S.mode==='ko'){const E=P1.end,u=t-S.koT,uc=S.cnt?t-S.cnt.t0:9;
@@ -315,11 +319,13 @@ function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF)
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){
+  if(S.ph===3)return D3.cam(t);
   if(S.mode==='intro'){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
     const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
   return null}
 function drawOver(t){
+  if(S.ph===3){D3.over(X,t);return}
   if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
@@ -330,9 +336,10 @@ function drawScene(ctx2,now){
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);decor(X,W,H,now,{});
+  X.save();X.translate(sh,0);if(S.ph!==3)decor(X,W,H,now,{});
   let ov={rg:0};
   if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
+  else if(S.ph===3){D3.draw(X,now)}
   else{bandIds(now);ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));

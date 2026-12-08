@@ -555,12 +555,13 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre III (phases I et II, ${{ matrix.diff }})
+      - name: Chapitre III (phases I, II et III, ${{ matrix.diff }})
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch3-p1.js ${{ matrix.diff }}
           t node ch3-p2.js ${{ matrix.diff }}
+          t node ch3-p3.js ${{ matrix.diff }}
 
   tests-hub:
     name: Tests · hub
