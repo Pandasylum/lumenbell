@@ -244,6 +244,17 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
  document.addEventListener('fullscreenchange',ask);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
  document.addEventListener('DOMContentLoaded',ask);ask();
+ /* bouton plein écran : écran large et souris seulement (jamais sur mobile / APK) */
+ function fsBtn(){const hr=document.querySelector('.hright'),mb=document.getElementById('menuBtn');
+  if(!hr||!mb||document.getElementById('fsBtn')||LB.coarse||!document.fullscreenEnabled||!matchMedia('(pointer:fine)').matches)return;
+  const b=document.createElement('button');b.type='button';b.className='mbtn';b.id='fsBtn';
+  const lab=()=>{b.textContent=document.fullscreenElement?LB._('Exit fullscreen','Quitter le plein écran'):LB._('Fullscreen','Plein écran')};
+  b.addEventListener('click',()=>{(document.fullscreenElement?document.exitFullscreen():R.requestFullscreen()).catch(()=>{});b.blur()});
+  document.addEventListener('fullscreenchange',lab);lab();
+  hr.insertBefore(b,mb);
+  const css=document.createElement('style');css.textContent='@media (max-width:700px),(max-height:520px){#fsBtn{display:none}}';document.head.appendChild(css);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(lab,50)});setTimeout(lab,0);ask()}
+ document.addEventListener('DOMContentLoaded',fsBtn);if(document.readyState!=='loading')fsBtn();
  LB.fit=ask;
 })();
 
