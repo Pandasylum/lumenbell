@@ -6,6 +6,7 @@
 const MS2_T={
   S:1.5,                                   /* résolution du calque : 1,5 pixel par unité, quel que soit l'écran (fluidité mobile) */
   fps:30,                                  /* cadence maximale */
+  libere:3,                                /* secondes de menu fermé avant de libérer les calques du menu (mémoire) */
   fixe:7,                                  /* instant montré en mouvement réduit (s) */
   veilleur:{x:124,pose:'idle',ombre:'rgba(0,0,0,.4)'},   /* pieds au sol (GY) ; lanterne et cloche viennent du Veilleur commun */
   phare:{x:786,y:441,s:.9,couleur:'rgb(7,34,45)'},        /* silhouette du Phare de pierre du jeu, agrandie à droite du titre */
@@ -101,7 +102,11 @@ const MSC2=(()=>{
   function boucle(ts){
     if(ts-last<1000/MS2_T.fps)return;
     last=ts;image((ts-t0)/1000)}
+  let vide=0;
+  const libere=()=>{vide=0;if(vivant)return;ombre=veil=sp=null;cv.width=cv.height=1};   /* mémoire : menu fermé depuis MS2_T.libere s, calques et canvas rendus ; rouvert, ils sont recalculés */
   function marche(){
+    if(vide){clearTimeout(vide);vide=0}
+    if(cv.width!==CW){cv.width=CW;cv.height=CH}
     if(!ombre)calculer();
     if(LB.motion.reduced()){image(MS2_T.fixe);return}
     if(raf)return;
@@ -110,7 +115,7 @@ const MSC2=(()=>{
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
-    vivant=ouvert;if(ouvert)marche();else arret()}
+    vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS2_T.libere*1000)}}
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();

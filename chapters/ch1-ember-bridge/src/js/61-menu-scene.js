@@ -5,6 +5,7 @@
 const MS_T={
   S:1.5,                                   /* résolution du calque : 1,5 pixel par unité, quel que soit l'écran (fluidité mobile) */
   fps:30,                                  /* cadence maximale de la brume et des yeux */
+  libere:3,                                /* secondes de menu fermé avant de libérer les calques du menu (mémoire) */
   veilleur:{x:124,pose:'idle'},            /* pieds au sol (DECK) ; la lanterne et la cloche viennent du Veilleur commun */
   colosse:{x:745,y:336,s:.8,pose:COL_P.repos,k:1.18,ox:718,oy:150,couleur:'rgb(30,12,34)'},   /* silhouette du jeu, agrandie k autour de (ox,oy) */
   nette:[165,210],                         /* calque net : plein jusqu'au premier y, effacé au second (cornes, haut de la tête) */
@@ -106,7 +107,11 @@ const MS_T={
   function boucle(ts){
     if(ts-last<1000/MS_T.fps)return;
     last=ts;image((ts-t0)/1000,false)}
+  let vide=0;
+  const libere=()=>{vide=0;if(vivant)return;far=near=bandes=halo=null;cv.width=cv.height=1};   /* mémoire : menu fermé depuis MS_T.libere s, calques et canvas rendus ; rouvert, ils sont recalculés */
   function marche(){
+    if(vide){clearTimeout(vide);vide=0}
+    if(cv.width!==CW){cv.width=CW;cv.height=CH}
     if(!far)decor();
     if(LB.motion.reduced()){image(0,true);return}
     if(raf)return;
@@ -115,7 +120,7 @@ const MS_T={
   function maj(){
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
-    vivant=ouvert;if(ouvert)marche();else arret()}
+    vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS_T.libere*1000)}}
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();
