@@ -33,6 +33,14 @@ function impactV(c,p,d,cols,seed){if(d<0)return;if(d<.2){star(c,p[0],p[1],46*(1-
 /* le halo qui se referme sur le Veilleur : il atteint le bord du dôme à l'instant où il faut relâcher */
 function closingRing(c,A,tau){const w=A-tau;if(w<0||w>1.5)return;const r=DOMER+150*ez(w/1.5),al=(1-w/1.5)*.9+.1;
  c.save();for(const [lw,col] of [[7,'rgba(255,190,80,'+.25*al+')'],[2.6,'rgba(255,214,120,'+.85*al+')'],[1,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.arc(HXF,HYF,r,Math.PI,0);c.stroke()}c.restore()}
+/* repère de la Boule (tenir / lâcher / reprendre), même ambre que le dôme du Veilleur : un halo se referme sur lui juste avant chaque passage (lever la garde),
+   l'arc du dôme reste allumé et se vide pendant qu'il faut tenir, puis s'ouvre en un anneau clair à la fin du passage (lâcher). Toujours visible : la Boule n'a pas d'autre signal. */
+function passCue(c,t,pa,pb){const lead=.6,w=pa-t;
+  if(w>0&&w<lead){const k=w/lead,r=DOMER+70*ez(k),al=1-k*.5;c.save();for(const [lw,col] of [[7,'rgba(255,190,80,'+.25*al+')'],[2.6,'rgba(255,214,120,'+.85*al+')'],[1,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.arc(HXF,HYF,r,Math.PI,0);c.stroke()}c.restore()}
+  if(t>=pa&&t<pb){const k=(pb-t)/(pb-pa),b=.5+.5*Math.sin(t*12);c.save();c.lineCap='round';
+    c.strokeStyle='rgba(255,190,80,'+(.2+.1*b)+')';c.lineWidth=11;c.beginPath();c.arc(HXF,HYF,DOMER+4,Math.PI,0);c.stroke();
+    for(const [lw,col] of [[8,'rgba(255,190,80,.4)'],[3,'rgba(255,224,138,.95)']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.arc(HXF,HYF,DOMER+4,Math.PI,Math.PI+Math.PI*k);c.stroke()}c.restore()}
+  const d=t-pb;if(d>=0&&d<.5){const u=d/.5;c.save();c.globalAlpha=1-u;c.strokeStyle='rgba(255,251,234,.95)';c.lineWidth=6*(1-u)+1;c.beginPath();c.arc(HXF,HYF,DOMER+8+46*ez(u),Math.PI,0);c.stroke();c.restore()}}
 /* l'effet du relâcher : le dôme s'ouvre en croissants d'ambre qui poussent doucement */
 function relFx(c,tau,t0){const d=tau-t0;if(d<0||d>.7)return;const u=d/.7;
  c.save();c.globalAlpha=1-u;c.strokeStyle='rgba(255,214,120,.9)';c.lineWidth=5*(1-u)+1;c.beginPath();c.arc(HXF,HYF,DOMER+40*u,Math.PI,0);c.stroke();c.restore();
