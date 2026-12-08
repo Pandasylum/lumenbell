@@ -661,3 +661,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : les villageois du Marcheur quittent la route en biais et descendent jusqu'à la ligne du Veilleur, au lieu de marcher sur celle du fond.
 - C3 : les égarés couchés (fin P1, début P2) gardent leur volume au lieu de s'aplatir ; la racine rampante de P2 est une vraie racine d'écorce, avec ombre, dos clair, nœuds et radicelles.
 - C3 : un fond sonore de forêt accompagne chaque phase : vent dans le feuillage, berceuse lointaine du Sonneur, cloche muette ; plus sombre en P2, plus grave en P3.
+
+- 8 déc. : (session nettoyage) rien de visible pour les phases ; au C3 la fenêtre de parade vaut exactement celle du C1 et du C2 (0,333 s au lieu de 0,33 s).
+- 8 déc. : le tuto du hub gagne « Relâcher » (C3) ; au C2 la musique démarre dès la cinématique d'entrée de phase.

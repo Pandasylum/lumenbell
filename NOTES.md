@@ -93,3 +93,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-08 : C3, garde alignée sur LB.hero (appui refusé = lanterne rouge seulement), repères de réussite et de fatigue (arc, anneau, dôme ambre puis brisé), PV rendus entre phases (heal:true comme le C2), aide visuelle des villageois P3 retirée.
 
 - 8 déc. (C3 visuels) : walkerOf (40-draw.js) descend de WK0 à HYF ; couchés LIE_SQ=.08 (40-draw/42-draw2) ; furrow (42-draw2.js) redessiné en racine d'écorce. Raccords membres boss non revérifiés à l'œil (pas de rendu ici), à juger sur APK.
+
+- 8 déc. : nettoyage : voir docs/decisions/2026-12-08-audit-coherence-chapitres.md (verrous de phase communs, garde C3 sur LB.hero.dur, archives allégées).

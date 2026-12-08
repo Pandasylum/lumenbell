@@ -19,6 +19,13 @@ Chaque point se contrôle en lisant le code ou en regardant une capture à côt�
 ## Références validées par Kevin
 En cas de doute entre ces critères et ces rendus, ces rendus gagnent : salle des miroirs actuelle du C2 (phase II), décor A19 du C2 (phase III), planches C3 validées (`docs/decisions/2026-12-07-c3-da-validee.md`). Les critères décrivent le C1 ; l'œil de Kevin tranche.
 
+**L'esprit prime sur la liste** (Kevin, 7 déc.) : appliquer les critères à la lettre a déjà fait refuser une planche (ambiance et halo de lanterne perdus). On compare à l'œil avec le C1 et avec les références ci-dessous, puis on vérifie la liste ; jamais l'inverse.
+
+Références ajoutées par Kevin :
+- Décor C3 (Bois-Sourd), planche `planches/c3-decor-c1.html`, validée le 7 déc. (lune mate en grande source), en jeu PR #281 ; profondeur et vie du décor, planche `planches/c3-profondeur.html`, validée le 8 déc. (PR #285).
+- Salle des miroirs actuelle du C2 : référence validée, à ne pas « corriger » vers la liste.
+- Boss C3 : planches `c3-boss-p1`, `c3-boss-p2-agglomerat`, `c3-boss-p3` (v7), sorts `c3-p1-sorts`, cinés `c3-cine-da` et `c3-menu-intro-outro`.
+
 ## Fichiers de référence du C1
 | Sujet | Fichier |
 |---|---|
@@ -36,3 +43,6 @@ En cas de doute entre ces critères et ces rendus, ces rendus gagnent : salle de
 
 ## Check-list de fin de session (tout graphique)
 Planche validée citée ? Critères 1 à 9 relus sur ce qui a changé ? Plafonds abaissés si du code a été retiré ? Sinon, ne pas écrire « conforme ».
+
+## Alignement commun (hors rendu)
+Une planche ne fait pas foi pour une valeur commune (leçon du Veilleur du C3, 7 déc.). Un audit d'alignement couvre aussi placements, échelles, sol, HUD, pas seulement le code partagé. Ce qui est commun vit dans `shared/` (`LB.hero`, `LB.HERO_T`, `LB.hud`, `LB.healFor`, `LB.rageState`…) et les copies locales sont supprimées. Écarts connus et validés : `docs/decisions/2026-12-08-audit-coherence-chapitres.md`.
