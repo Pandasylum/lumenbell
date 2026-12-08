@@ -416,6 +416,72 @@ reg('ultc',21,(c,lt,T)=>{
 });
 
 
+/* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
+const CHX=700,CHY=474,CHR=800;            /* il est tombé à x 700 (fin de la P2) ; il recule jusqu'à x 800 avant l'invocation */
+const STAFF_L=390;
+/* le chef de la phase II (10-chef.js, poses de 42-draw2.js) */
+const CHEF={IDLE:D2.IDLE,PO:D2.PO,lp:D2.lp,loc:D2.loc,toG:CH.toG,staffAt:(c,x,y,b,tp,t)=>{c.save();c.translate(x,y);CH.staffDown(c,b,tp,t);c.restore()},
+  draw:(c,x,y,o)=>{c.save();c.translate(x,y);const r=CH.draw(c,o);c.restore();return r}};
+const kneelP=CHEF.PO.kneel;
+const KH=CHEF.toG(kneelP,kneelP.hN),GB=[KH[0]-20,-2];       /* le bâton lâché à la fin de la P2 : pied près de sa main, tête vers la gauche */
+const dir=a=>[Math.cos(a),Math.sin(a)];
+/* le bâton tenu : pied (repère du chef), angle, prise s depuis le pied. La main se pose sur le bâton, le coude suit. */
+function onStaff(P,foot,a,s){const d=dir(a),h=[foot[0]+d[0]*s,foot[1]+d[1]*s],sh=CHEF.toG(P,[-30,-104]),m=L2(sh,h,.5),dx=h[0]-sh[0],dy=h[1]-sh[1],l=Math.hypot(dx,dy)||1;
+  P.hN=CHEF.loc(h,P);P.eN=CHEF.loc([m[0]+dy/l*16,m[1]-dx/l*16],P);return{a,up:STAFF_L-s,dn:s}}
+/* le bâton tenu en l'air (poses de la P2) */
+function held(P){const h=CHEF.toG(P,P.hN),sn=Math.sin(P.sa);return{a:P.sa,up:205,dn:lerp(150,cl(h[1]/sn,60,260),P.pl)}}
+/* pose finale : à genoux contre son bâton planté, éteint */
+const REST_FOOT=[-70,0],REST_A=-1.3;
+function restPose(T,eyes){const P=Object.assign({},kneelP,{eyes:eyes||0,rg:0,brk:true,jaw:.15,hd:.7+Math.sin(T*.5)*.01});const st=onStaff(P,REST_FOOT,REST_A,150);return{P,st}}
+function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
+function chefRest(c,T){const {P,st}=restPose(T,0);drawChef(c,CHR,CHY,T,P,st)}
+/* cercle de racines qui s'allume au sol autour du pied de la tour (n : part allumée 0 à 1, fl : éclat) */
+function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';
+  for(let i=0;i<36;i++){const u0=i/36;if(u0>n)break;const a0=Math.PI*.5+u0*TAU,a1=a0+TAU/36*1.05,w=r()*6-3;
+    c.strokeStyle='rgba(185,207,90,'+(.45+.45*fl)+')';c.lineWidth=1.6+fl*1.6;c.beginPath();c.moveTo(cx+Math.cos(a0)*rx,cy+Math.sin(a0)*ry+w*.3);c.quadraticCurveTo(cx+Math.cos((a0+a1)/2)*(rx+w),cy+Math.sin((a0+a1)/2)*(ry+w*.4),cx+Math.cos(a1)*rx,cy+Math.sin(a1)*ry);c.stroke();
+    if(i%4===0){const a=a0,p=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry];c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+Math.cos(a)*14,p[1]+Math.sin(a)*4-6);c.stroke()}}
+  c.restore()}
+/* la cloche fêlée sonne : ondes fines autour d'elle seulement */
+function ring(c,p,v){for(let k=0;k<2;k++){const q=v-k*.2;if(q<=0||q>=1)continue;c.strokeStyle='rgba(226,232,170,'+(.75*(1-q))+')';c.lineWidth=1.6;c.beginPath();c.arc(p[0],p[1],10+q*54,0,TAU);c.stroke()}}
+
+/* 0 · Réveil */
+const RV=T3.reveil;   /* temps du réveil : SP.p3a.reveil */
+reg('reveil',RV.d,(c,lt,T)=>{
+  const ey=sm(pg(lt,RV.eyes,RV.eyes+.8)),reach=ez(pg(lt,RV.eyes+.4,RV.grab)),upk0=pg(lt,RV.grab,RV.up),slip=bump(upk0,.42,.5,.62)*.35,upk=ez(cl(upk0-slip)),bk=pg(lt,RV.up,RV.back);
+  const inv=ez(pg(lt,RV.back,RV.inv+.4)),sl=ei(pg(lt,RV.slam-.3,RV.slam)),pull=ez(pg(lt,RV.pull,RV.pull+.5)),ex=pg(lt,RV.exit0,RV.exit1);
+  const rise=430*(1-ez(pg(lt,RV.rise0,RV.rise1))),eyes=sm(pg(lt,RV.eyesS,RV.eyesS+.6)),ua=pg(lt,RV.arms,RV.arms+1.2),roar=bump(lt,RV.roar,RV.roar+.5,RV.d-.2);
+  const rn=RV.r.reduce((s,ti)=>s+ez(pg(lt,ti,ti+.4))/3,0),fl=bump(lt,RV.slam,RV.slam+.1,RV.rise1);
+  /* le chef : x recule par pas boitants */
+  const steps=3,sp=bk*steps,si=Math.min(steps-1,Math.floor(sp)),sf=sp-si,stepK=bk<=0?0:bk>=1?1:(si+ez(sf))/steps,bob=bk>0&&bk<1?Math.sin(sf*Math.PI):0,cx_0=lerp(CHX,CHR,stepK);
+  /* il quitte le champ de bataille : il recule en boitant, bâton en main, et sort à droite */
+  const es=ex*5,ei_=Math.min(4,Math.floor(es)),ef=es-ei_,exK=ex<=0?0:ex>=1?1:(ei_+ez(ef))/5,ebob=ex>0&&ex<1?Math.sin(ef*Math.PI):0,cx_=cx_0+330*exK;
+  let P,st;const tr=lt>RV.grab&&lt<RV.up?Math.sin(T*47)*1.4*(1-upk):0;
+  if(lt<RV.grab){P=Object.assign({},kneelP,{eyes:.15+.6*ey,rg:.3*ey,brk:true,jaw:.2+.2*ey,hd:.6-.15*ey});
+    if(reach>0){const g=[GB[0]-40,-6];P.hN=CHEF.loc(L2(KH,g,reach),P);P.eN=CHEF.loc(L2(CHEF.toG(P,P.eN),[KH[0]-10,-60],reach),P)}st=null}
+  else if(lt<RV.back){const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);P=CHEF.lp(kneelP,STAND,upk);P=Object.assign(P,{eyes:.75,rg:.3,brk:true,jaw:.5+.3*(1-upk),hd:lerp(.45,.15,upk)});P.hip=[P.hip[0]+tr,P.hip[1]-bob*5];
+    if(bob>0){P.kN=[P.kN[0]+(si%2?8:-8)*bob,P.kN[1]-6*bob];P.fN=[P.fN[0]+(si%2?10:-10)*bob,P.fN[1]-8*bob]}
+    st=onStaff(P,[GB[0],GB[1]-10*bob],lerp(-3.1,-1.75,upk),lerp(40,150,upk))}
+  else{const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);const Ps=Object.assign(CHEF.lp(kneelP,STAND,1),{eyes:.75,rg:.3,brk:true,jaw:.5,hd:.15}),sts=onStaff(Ps,GB,-1.75,150);
+    const TW=Object.assign({},CHEF.PO.twirl,{eyes:1,rg:1,brk:true,jaw:.8}),PL_=Object.assign({},CHEF.PO.plant,{eyes:1,rg:1,brk:true,jaw:1});
+    P=CHEF.lp(Ps,TW,inv);st={a:lerp(sts.a,TW.sa,inv),up:lerp(sts.up,205,inv),dn:lerp(sts.dn,150,inv),swing:RV.r.reduce((s,ti)=>s+bump(lt,ti-.05,ti,ti+.4)*.5,0)};
+    if(sl>0){P=CHEF.lp(P,PL_,sl);const h=held(PL_);st={a:lerp(st.a,h.a,sl),up:lerp(st.up,h.up,sl),dn:lerp(st.dn,h.dn,sl)}}
+    if(pull>0){const Pw=Object.assign({},STAND,{eyes:.8,rg:.4,brk:true,jaw:.4,hd:.1});P=CHEF.lp(P,Pw,pull);const h=held(Object.assign({},Pw,{pl:.6}));st={a:lerp(st.a,h.a,pull),up:lerp(st.up,h.up,pull),dn:lerp(st.dn,h.dn,pull)};P.rg=lerp(1,.4,pull)}
+    if(ebob>0){P.hip=[P.hip[0],P.hip[1]-ebob*6];P.kN=[P.kN[0]+(ei_%2?10:-10)*ebob,P.kN[1]-8*ebob];P.fN=[P.fN[0]+(ei_%2?12:-12)*ebob,P.fN[1]-10*ebob]}}
+  const A=armsRest(T);for(const k of['L','R']){const a=A[k];a.fi=[a.fi[0],a.fi[1]+60*(1-ez(ua))];a.el=[a.el[0],a.el[1]+40*(1-ez(ua))];a.open=lerp(.1,a.open,ua);a.dig=1;if(roar>0){a.el=L2(a.el,[a.el[0]*1.05,-200],roar*.7);a.fi=L2(a.fi,[a.fi[0]*1.15,-300],roar*.8);a.dir=[a.dir[0]*3,-1];a.open=1}}
+  const S=stumpPose({t:T,rise,eyes,shake:lt>RV.rise0&&lt<RV.rise1?2.4:roar*4,vein:Math.max(roar,fl*.6),trail:roar});
+  const foot=[CHR+REST_FOOT[0]+8,CHY];
+  frame(c,T,{noChef:1,shake:(lt>RV.rise0&&lt<RV.rise1?1.6:0)+roar*3+bump(lt,RV.slam-.02,RV.slam,RV.slam+.5)*6,rage:roar,strobe:bump(lt,RV.slam-.01,RV.slam,RV.slam+.15)*.25,
+    under:c=>{chunks(c,CLODS,lt-RV.rise0+.1);sigil(c,lt<RV.slam?rn:1,fl,T);
+      if(lt<RV.grab){CHEF.staffAt(c,CHX,CHY,GB,[GB[0]-STAFF_L,-6],T)}
+      /* le choc de sève : du pied du bâton jusqu'au cercle */
+      const sv=pg(lt,RV.slam,RV.slam+.5);if(sv>0&&sv<1){c.strokeStyle='rgba(205,226,120,'+(1-sv)+')';c.lineWidth=3*(1-sv)+1;c.beginPath();c.ellipse(foot[0],foot[1],20+sv*240,(20+sv*240)*.12,0,0,TAU);c.stroke()}
+      if(lt>RV.slam&&lt<RV.rise1+1){const L_=pg(lt,RV.slam,RV.slam+.35);for(let i=0;i<3;i++){c.strokeStyle='rgba(185,207,90,'+(.8*(1-pg(lt,RV.rise1,RV.rise1+1)))+')';c.lineWidth=2.4-i*.5;c.beginPath();for(let d=0;d<=L_*140;d+=7){const x=foot[0]-d,y=CHY+4+i*6+Math.sin(d*.07+i*1.7)*3;d?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
+      const top=drawChef(c,cx_,CHY,T,P,st);
+      /* la cloche fêlée sonne trois fois */
+      if(top&&top.top){const bp=[cx_+top.top[0],CHY+top.top[1]+30];RV.r.forEach(ti=>ring(c,bp,pg(lt,ti,ti+.7)))}},
+    boss:c=>{if(lt>RV.rise0-.1){drawStump(c,S);drawArms(c,S,A,roar*.6)}}})});
+
+
 /* ---------- l'image ---------- */
 function layers(t){const g=GS(),out=[];
   for(const sp of g.sps||[]){const Z=SC[sp.nm],lt=t-sp.st;if(!Z||lt<-.05||lt>Z.d)continue;

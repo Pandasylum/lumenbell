@@ -1,6 +1,6 @@
 # C3 · Phase III (Le Bois-Sourd) en jeu : la souche, puis le cerf de bois
 
-Décision de Kevin du 8 décembre 2026 : la planche `c3-boss-p3` v7 est validée en entier ; elle passe en jeu (lot 1 sur 2 : le combat ; lot 2 : réveil par le chef, entrée et fin).
+Décision de Kevin du 8 décembre 2026 : la planche `c3-boss-p3` v7 est validée en entier ; elle passe en jeu (lot 1 : le combat ; lot 2 : le réveil par le chef, même branche).
 
 ## Fait (lot 1)
 - Dessin : `js/44-boss3.js` (souche à deux bras en IK, cerf de bois, lanterne éteinte, blessures), `js/46-fx3.js` (les 14 scènes de la planche : 8 sorts, 2 × (rage 1, rage 2, ultime) ; contres ; transition ; chute). Les scènes sont jouées à l'heure du jeu depuis le départ de chaque sort (`S.sps`) et superposées au décor, au Veilleur du jeu et aux blessures qui restent (`S.wd`).
@@ -12,9 +12,12 @@ Décision de Kevin du 8 décembre 2026 : la planche `c3-boss-p3` v7 est validée
 - Flux : phases I → II → III (`READY = 3`), carte « Phase III », retour de la partie 2 au cerf, vraie fin (`lb-ch3-end`) à la chute du cerf. Musique `p3` en 4 paliers reliée (forme I, forme II, après rage 1, après rage 2 ou dernier assaut en F/N). Hub non relié.
 - Test : `tests/ch3-p3.js` (ajouté à la CI du C3).
 
-## Pas fait (lot 2)
-- Réveil par le chef (ramasse son bâton, invoque, plante, la souche jaillit, il part à droite) et cinématique d'entrée ; en attendant la phase s'ouvre sur la souche au repos (0,6 s puis la carte).
-- Sons dédiés de la phase III : stock existant seulement.
+## Fait (lot 2)
+- Entrée de la phase III = le réveil par le chef (scène `reveil` de la planche, `SP.p3a.reveil`) : il ramasse son bâton, recule, invoque (cloche fêlée ×3, cercle de racines), plante, la souche jaillit, il part à droite ; première vue obligatoire, « Passer » ensuite. Le chef et ses poses viennent de la phase II (`D2` exporte `IDLE, PO, lp, loc`).
+- Sons : lecture de l'état (`sfxStep3`) avec le stock existant, aucun fichier nouveau.
+
+## Pas fait
+- Sons dédiés de la phase III ; musique d'entrée propre.
 
 ## À valider (Kevin)
 - Titres des cartes « The Deafwood » / « Le Bois-Sourd » (provisoires, projet Lore), aucune phrase de récit.

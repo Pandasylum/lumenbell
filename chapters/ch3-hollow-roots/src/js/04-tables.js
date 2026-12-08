@@ -98,7 +98,9 @@ const SP={p1:{
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
   lag:{n:.5,rage:.55},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
-  intro:{dur:.6},ko:{end:6.2},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
+  /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
+  reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:11,pull:9.3,exit0:9.9,exit1:12.9,eyesS:11.2,arms:11.8,roar:13,d:14.6},
+  intro:{dur:14.6},ko:{end:6.2},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
 },p3b:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim à tenir. bois : ['b' dessous (tap) | 'h' dessus (tenir, relâcher)]. chg : C = charges (tenir, relâcher), f = fleur qui éclate (tap).
      brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */

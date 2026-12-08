@@ -650,3 +650,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : à la fin de la phase II, la grande foudre ambre déchire la masse en deux et le chef tombe à genoux, son bâton et son andouiller au sol.
 - C3 : la phase III arrive : la souche du Bois-Sourd se bat à coups de poings, de racines, de feuilles, de champignons et de Porteurs ; chaque contre en foudre la blesse pour de bon (couronne, bras), puis elle se fend et le cerf de bois en sort.
 - C3 : le cerf de bois brame, charge dans les fleurs, plante sa ramure ; la foudre lui ouvre le poitrail sur la lanterne éteinte, brise un bois, et à la fin il tombe à genoux, la lanterne roule au sol.
+- C3 : la phase III s'ouvre sur le réveil : le chef ramasse son bâton, invoque, le plante, la souche jaillit de terre et il quitte le champ de bataille.

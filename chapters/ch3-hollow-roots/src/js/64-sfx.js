@@ -45,6 +45,7 @@ const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageoi
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
 function sfxStep(){
   if(S.ph===2)return sfxStep2();
+  if(S.ph===3)return sfxStep3();
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],ia:[],ig:[],is:[]});
   const m=S.mode;
   if(m==='intro'){introSfx(z);return}
@@ -113,6 +114,26 @@ function sfxStep2(){
   if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('rootsBreak')}
     if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}}}
+/* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
+const LAUNCH3={p3:[.45,'sprout']},COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
+function sfxStep3(){
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
+  const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
+  if(m==='intro'){const ct=gt-S.cineT0;
+    [[R.grab,'awaken'],[R.r[0],'bellDull'],[R.r[1],'bellDull'],[R.r[2],'bellDull'],[R.slam,'roots'],[R.rise0,'rootsBreak'],[R.roar,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
+  if(m!=='play'&&m!=='ko'&&m!=='dead'&&m!=='trans')return;
+  if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}
+  if(S.held&&gt-S.pressT>=SP.p1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  for(const th of S.th){if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+  if(S.perfects>z.perf)z.perf=S.perfects;
+  if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
+  if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k)sfx(k);sfx('bossHit')}
+  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
+  if(m==='trans'&&!(z.ko&1)&&gt-S.transT>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('rootsBreak')}
+  if(m==='ko'){const u=gt-S.koT;
+    if(u>=F.genou&&!(z.ko&2)){z.ko|=2;sfx('fall')}
+    if(u>=F.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
