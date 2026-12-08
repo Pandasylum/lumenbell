@@ -90,3 +90,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 8 déc. : C3, frise des phases I/II/III ouverte dès le départ (comme C1 et C2), plus de verrou après la phase I.
 - 8 déc. : CI C3 : test P3 Difficile en deux jobs (--part1, --part2), limite 12 min inchangée, jeu inchangé (choix de Kevin).
 - 8 déc. : test ch3-p3 en fenêtre 640x440 (rendu CI ~40 % plus rapide), P3 Difficile en deux jobs.
+
+- 8 déc. (C3 visuels) : walkerOf (40-draw.js) descend de WK0 à HYF ; couchés LIE_SQ=.08 (40-draw/42-draw2) ; furrow (42-draw2.js) redessiné en racine d'écorce. Raccords membres boss non revérifiés à l'œil (pas de rendu ici), à juger sur APK.

@@ -655,3 +655,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : le cerf de bois brame, charge dans les fleurs, plante sa ramure ; la foudre lui ouvre le poitrail sur la lanterne éteinte, brise un bois, et à la fin il tombe à genoux, la lanterne roule au sol.
 - C3 : la phase III s'ouvre sur le réveil : le chef ramasse son bâton, invoque, le plante, la souche jaillit de terre et il quitte le champ de bataille.
 - C3 : les boutons Phase I, II, III du haut sont utilisables dès le départ, comme aux autres chapitres.
+- C3 : les villageois du Marcheur quittent la route en biais et descendent jusqu'à la ligne du Veilleur, au lieu de marcher sur celle du fond.
+- C3 : les égarés couchés (fin P1, début P2) gardent leur volume au lieu de s'aplatir ; la racine rampante de P2 est une vraie racine d'écorce, avec ombre, dos clair, nœuds et radicelles.
+- C3 : un fond sonore de forêt accompagne chaque phase : vent dans le feuillage, berceuse lointaine du Sonneur, cloche muette ; plus sombre en P2, plus grave en P3.

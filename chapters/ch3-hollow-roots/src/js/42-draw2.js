@@ -88,11 +88,23 @@ function spike(x,y,u,s,seed){if(u<=0||u>=.14)return;const g=E3(u/.08);/* la raci
   el(x,y+3,34*s,6*s,'rgba(0,0,0,.4)');
   for(let i=0;i<4;i++){const r=RN(seed+i),a=-1.57+(i-1.5)*.32+(r-.5)*.2,h=(60+r*50)*g*s*(i===1||i===2?1.25:.8),b=[x+(i-1.5)*12*s,y+2],e=[b[0]+Math.cos(a)*h,b[1]+Math.sin(a)*h],m=L2(b,e,.5);
     limb(b,[m[0]+(i%2?6:-6),m[1]],e,16*s,1.5,i%2?'#1f160d':'#2e2214','rgba(214,214,160,.45)');line([L2(b,e,.15),L2(b,e,.8)],GREEN(.55*g),1.4)}}
-function furrow(x0,x1,u,y){if(u<=0)return;const xe=lerp(x0,x1,clp(u,0,1)),a=u>1?1-clp((u-1)/.5,0,1):1;if(a<=0)return;const dir=x1<x0?-1:1;
-  const P=[];for(let x=x0;dir<0?x>=xe:x<=xe;x+=8*dir)P.push([x,y+Math.sin(x*.09)*3]);if(P.length<2)return;
-  X.save();X.globalAlpha=a;rib(P,7,5,'#1a2614',null);line(P,'rgba(156,194,58,.75)',2);line(P.filter((p,i)=>i%3===0),'rgba(230,248,160,.8)',1);
-  for(let i=0;i<P.length;i+=4)el(P[i][0],P[i][1]-2,4,2.4,'#3a522c');X.restore();
-  if(u<1){const p=P[P.length-1];eclats(X,p[0],p[1],(u*3)%.8,5,EARTH,120,(u*10)|0,y+4,500)}}
+/* racine rampante : une vraie racine d'écorce qui avance en ondulant, grosse à la base, effilée à la pointe, avec ombre au sol, dos clair, nœuds, radicelles et un filet de sève */
+function furrow(x0,x1,u,y){if(u<=0)return;const xe=lerp(x0,x1,clp(u,0,1)),a=u>1?1-clp((u-1)/.5,0,1):1;if(a<=0)return;const dir=x1<x0?-1:1,n=Math.max(2,Math.ceil(Math.abs(xe-x0)/7)),P=[],B=[];
+  for(let i=0;i<=n;i++){const x=lerp(x0,xe,i/n),h=Math.sin(x*.075+u*5)*4.5+Math.sin(x*.19)*1.2;P.push([x,y-8+h*.5-Math.abs(h)*.9]);B.push([x,y+Math.sin(x*.075+u*5)*1.5])}
+  if(P.length<2)return;const w0=17,w1=8;
+  X.save();X.globalAlpha=a;
+  rib(B.map(q=>[q[0]-4*dir,q[1]+5]),w0*.9,w1,'rgba(0,0,0,.4)',null);                       /* ombre portée sur la mousse */
+  rib(P,w0,w1,'#1d140b','rgba(214,214,160,.28)');                                           /* masse sombre, liseré clair */
+  rib(P.map(q=>[q[0],q[1]-1.5]),w0*.62,w1*.6,'#33261a',null);                               /* écorce, ton moyen */
+  rib(P.map(q=>[q[0],q[1]-3.4]),w0*.26,w1*.24,'#5a4630',null);                              /* dos éclairé */
+  for(let i=1;i<P.length-1;i+=2){const q=P[i],wd=lerp(w0,w1,i/(P.length-1))*.5;line([[q[0]-1.5,q[1]-wd*.8],[q[0]+2,q[1]+wd*.7]],'rgba(10,6,3,.7)',1.2)}   /* stries d'écorce en travers */
+  for(let i=3;i<P.length-2;i+=5){const q=P[i],sg=i%2?1:-1,l=(9+RN(i)*7)*(1-i/P.length*.5);limb([q[0],q[1]+2],[q[0]+dir*l*.4,q[1]+sg*3+4],[q[0]+dir*l*.2,q[1]+8+RN(i+2)*3],4,1,'#2a1d11',null)}   /* radicelles plantées dans la mousse */
+  for(let i=4;i<P.length-1;i+=7){const q=P[i];el(q[0],q[1]-3,5,3.2,'#46371f')}              /* nœuds */
+  line(P.filter((q,i)=>i>P.length*.55),'rgba(156,194,58,.55)',1.3);                         /* sève au bout, fine */
+  const t=P[P.length-1];qp([[t[0],t[1]-w1*.5],[t[0]+dir*10,t[1]+1],[t[0],t[1]+w1*.5]],'#1d140b');
+  for(let i=0;i<P.length;i+=5)el(P[i][0],P[i][1]+w0*.2,4,2,'#3a522c');
+  X.restore();
+  if(u<1){eclats(X,t[0],t[1]+4,(u*3)%.8,5,EARTH,120,(u*10)|0,y+4,500)}}
 function ballDraw(x,y,r,rot,t){if(r<1)return;el(x+6,y+r*.08,r*1.05,r*.22,'rgba(0,0,0,.45)');dt(x,y-r,r,'#140e08');
   for(let i=0;i<9;i++){const a=rot+i*1.7+RN(i)*2,sp=1.6+RN(i+5)*1.8,ex=.35+RN(i+2)*.5,P=[];for(let j=0;j<=12;j++){const v=j/12,q=a+v*sp,rr=r*(ex+(1-ex)*Math.sin(v*Math.PI))*(.85+.15*Math.sin(v*7+i));P.push([x+Math.cos(q)*rr,y-r+Math.sin(q)*rr*.95])}
     rib(P,9-i*.6,3,i%2?'#2e2214':'#3a2b19','rgba(214,214,160,.35)')}
@@ -172,7 +184,7 @@ function draw(t){
   /* racines qui courent du bâton vers chaque égaré (fusion) */
   if(f&&fu>1.0&&fu<5){const a=1-win(fu,4.2,5);EG.forEach((E,i)=>{const q=E3(win(fu,1.0+i*.06,1.9+i*.06)),Q=[],s=[CXc-80,GY+2],e=[E.from[0],E.from[1]-4];for(let j=0;j<=12;j++){const v=j/12*q;Q.push([lerp(s[0],e[0],v),lerp(s[1],e[1],v)-Math.sin(v*Math.PI)*8])}if(Q.length>1){X.save();X.globalAlpha=a;rib(Q,7,3,'#1f160d',GREEN(.6));X.restore()}})}
   const drawEg=(E,i)=>{const q=gather,fr=E.from,to=E.to,x=lerp(fr[0],to[0],q),y=lerp(fr[1],to[1],q)-Math.sin(q*Math.PI)*40,r=lerp(fr[2],to[2],q),s=lerp(fr[3],to[3],q);
-    const lie=1-q;X.save();X.translate(x,y);X.scale(1,lerp(.7,1,q));X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;
+    const lie=1-q;X.save();X.translate(x,y);X.scale(1,lerp(1-LIE_SQ,1,q));X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;
     egareG({t,k:E.k,beat:Bt,mouth:Bt*(1-split),rage:rgm,raise:0,reach:((E.reach||0)*Math.max(reach*.35,q)*(.85+.15*Math.sin(t*2+i))+rgm*.3)*(1-split*.7),spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,eyes:Math.max(.15,eyes*(1-split*.8))});X.restore()};
   let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330]};
   const drawChef=clip=>{X.save();if(clip&&lift>.05){X.beginPath();X.rect(0,0,960,lerp(GY+40,feetY-96,lift));X.clip()}
