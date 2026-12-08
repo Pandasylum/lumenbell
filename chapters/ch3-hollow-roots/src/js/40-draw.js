@@ -68,18 +68,22 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0;
     HZ=clp((488-Q.y)/150,0,.9)*.55;
     el(Q.x-10,Q.y+3,58*Q.s*sk*(1+.5*lie),9*Q.s,'rgba(0,0,0,.55)');
     X.save();X.translate(Q.x+(o.stag||0),Q.y);X.scale(Q.s*SZ[i]*sk,Q.s*SZ[i]*sk);
-    if(lie>0){const kn=clp(lie*2.2,0,1),tp=clp((lie-.35)/.65,0,1);X.scale(1,1-.3*kn);X.rotate((i%2?1:-1)*-1.5*ezo(tp))}
+    if(lie>0){const kn=clp(lie*2.2,0,1),tp=clp((lie-.35)/.65,0,1);X.scale(1,1-LIE_SQ*kn);X.rotate((i%2?1:-1)*-1.5*ezo(tp))}
     const raise=o.raise!=null?o.raise:Math.max(RS0[i],tellK*(i===LD?1:.55)+.55*rgE*(1-tellK*.2));
     X.translate(o.lung||0,0);
     egareG({t,k:i,beat:Bt,mouth:o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,raise:lie?0:Math.min(1,raise),reach:lie?0:o.reach||0,spk:lie?clp(1-lie*1.4,.12,1):1,lie,bow:o.bow||0,nod:(o.nod||0)+lie*.5,eyes:o.eyes==null?1:o.eyes});
     X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,Q.y+4,70*Q.s*lie,8*Q.s,'rgba(60,92,42,'+.4*lie+')');X.restore()}}
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
+/* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
+const WK0=436,WK1=456;
+/* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (08-boss/42-draw2) suivent LIE_SQ */
+const LIE_SQ=.08;
 function walkerOf(th,t){
   if(th.learn){const L=P1.learn,xw=v=>clp((v-th.t0)/L.arrive,0,1);
-    const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(428,430,u),s:lerp(.95,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
-    return{x:lerp(L.stop,CONTACT,p),y:lerp(430,438,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=P1.holdMin)||p>=1,fade:1}}
+    const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(WK0,WK1,u),s:lerp(.9,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
+    return{x:lerp(L.stop,CONTACT,p),y:lerp(WK1,HYF,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=P1.holdMin)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
-  const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(429,438,u),s:lerp(1,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
+  const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(WK0,HYF,u),s:lerp(.9,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
