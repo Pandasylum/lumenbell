@@ -4,10 +4,9 @@ const $=LB.$;
 LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
 const endSeen=LB.endSeen;
-/* Déblocage des phases, comme au C2 (clé lb-ch3-unl, écrite à chaque phase terminée) : la phase N+1 s'ouvre quand la N est finie. READY = phases
-   jouables aujourd'hui (seule la I) : à relever quand la II et la III arrivent. */
+/* Phases : les trois sont ouvertes dès le départ, comme au C1 et au C2 (UNLOCK_ALL). READY = phases jouables. */
 const READY=3;
-const unlocked=()=>Math.min(READY,Math.max(1,+LB.store.get(LB.key('unl'),1)||1));
+const unlocked=()=>READY;   /* comme au C1 et au C2 : les trois phases sont ouvertes dès le départ (frise du haut) ; lb-ch3-unl reste écrite à chaque phase terminée */
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
