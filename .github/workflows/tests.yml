@@ -519,7 +519,7 @@ jobs:
     needs: changes
     if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25   # phases I et II : la phase I seule prend déjà ~7 min en Difficile
     strategy:
       fail-fast: false
       matrix:
