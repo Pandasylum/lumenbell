@@ -1,21 +1,22 @@
 /* ---------- Onglet Tuto : contenu partagé (décision du 8 novembre 2026, docs/decisions/2026-11-08-onglet-tuto-hub.md) ----------
-   Quatre entrées, une par geste. Une entrée n'existe qu'après la première réussite du geste, puis reste (clé commune lb-tuto, liste des
+   Cinq entrées, une par geste. Une entrée n'existe qu'après la première réussite du geste, puis reste (clé commune lb-tuto, liste des
    identifiants). Les gestes sont détectés ici seulement : LB.hero.stopped (16-hero.js) appelle LB.tuto.note('block' | 'dodge' | 'hold') ;
    le seul signal propre à un chapitre est 'still' (cible à ne pas esquiver laissée passer). note() écrit puis émet l'événement unique
    EV (window, detail {id}). Version 2 : animations rejouées par le moteur, à la demande (accordéon).
    LB.tuto.mount(el) monte le bloc (rendu + données), se rafraîchit à l'événement et renvoie la fonction de rendu (à rappeler au
    changement de langue). Monté pour l'instant dans le hub uniquement : aucun montage dans les menus des chapitres. */
-LB.TUTO_T={ids:['block','dodge','hold','still'],ev:'lb-gesture',none:'—',
+LB.TUTO_T={ids:['block','dodge','hold','release','still'],ev:'lb-gesture',none:'—',
   /* mise en scène des animations (v2) : repère monde w × h, pieds du Veilleur en (hx, fy), taille CSS du canvas ; coup : départ xs, vitesse v (px/s),
      rayon orbR, hauteur oy ; bodyX = x du corps touché par le coup qui passe ; glide = durée de la glisse sur le dôme ; fade = extinction du coup
      arrêté ; melt = dissipation de l'orbe illusoire, stillR = son rayon ; holdX, holdXs = pieds du Veilleur et départ du coup pour « Tenir » (le dôme est plus large que les autres gardes) ; holdLead = avance de l'appui sur l'impact pour « Tenir » (le dôme est formé à l'impact) ; boucle loop (s) ; still = décalage après l'impact de l'image fixe (prefers-reduced-motion). Les durées de geste viennent de LB.HERO_T. */
-  anim:{w:340,h:226,css:272,hx:110,fy:200,xs:350,v:200,orbR:9,oy:70,bodyX:140,holdX:150,holdXs:450,holdLead:.5,glide:.6,fade:.25,loop:2.6,melt:.5,stillR:17,still:{block:.04,dodge:.4,hold:.3,still:.25}}};
+  anim:{w:340,h:226,css:272,hx:110,fy:200,xs:350,v:200,orbR:9,oy:70,bodyX:140,holdX:150,holdXs:450,holdLead:.5,glide:.6,fade:.25,loop:2.6,melt:.5,stillR:17,still:{block:.04,dodge:.4,hold:.3,release:.12,still:.25}}};
 LB.tuto={
   /* [titre, texte] d'une entrée dans la langue courante */
   text(id){return{
     block:[LB._('Block','Bloquer'),LB._("One press, at the exact instant: the blow stops dead.","Un seul appui, à l'instant juste : le coup s'arrête net.")],
     dodge:[LB._('Dodge','Esquiver'),LB._("One press, at the exact instant: you slip out of its path.","Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire.")],
     hold:[LB._('Hold','Tenir'),LB._("Keep pressing: your block holds, a dome wraps around you.","Maintiens l'appui : ton blocage tient, un dôme t'enveloppe.")],
+    release:[LB._('Release','Relâcher'),LB._("Hold the press, then let go at the moment of contact: the blow is thrown back.","Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé.")],
     still:[LB._('Stand still','Rester en place'),LB._("Sometimes dodging is a misjudgment: know when to stand still.","Parfois, l'esquive est une erreur de jugement : sache rester en place.")]
   }[id]},
   seen(){try{const a=JSON.parse(LB.store.get(LB.key('tuto'),'[]'));return Array.isArray(a)?a.filter(x=>LB.TUTO_T.ids.includes(x)):[]}catch(e){return[]}},
@@ -26,7 +27,7 @@ LB.tuto={
   /* ---------- Version 2 : animations rejouées par le moteur, à la demande (accordéon, une seule ouverte) ----------
      Aucun canvas ni boucle tant qu'aucune entrée n'est dépliée ; un seul canvas (créé à l'ouverture, détruit à la fermeture) et une seule boucle,
      arrêtée à la fermeture, panneau masqué ou onglet caché. Scènes dessinées avec LB.drawWatcher, LB.drawBlock, LB.drawDome et LB.HERO_T (aucun timing de jeu
-     nouveau). Les quatre entrées ont une scène ; 'still' utilise LB.drawOrb (shared/js/20-watcher.js, ex-Chapitre II). */
+     nouveau). Les cinq entrées ont une scène ; 'still' utilise LB.drawOrb (shared/js/20-watcher.js, ex-Chapitre II). */
   scene:{
     block(c,u){const T=LB.TUTO_T.anim,H=LB.HERO_T.block,ti=LB.tuto._ti(),tp=ti-H.perf,a=u>=tp&&u<tp+H.act;
       LB.drawWatcher(c,T.hx,T.fy,a?'block':'idle',u,{k:Math.min(1,(u-tp)/LB.WATCHER_T.raise)});
@@ -44,6 +45,12 @@ LB.tuto={
       else{const ph=Math.min(1,(u-ti)/T.glide),th0=Math.atan2(-T.oy,Math.sqrt((R+r)*(R+r)-T.oy*T.oy)),th=th0+(-Math.PI*.9-th0)*ph;   /* glisse le long du dôme */
         if(ph<1)LB.tuto._orb(c,hx+(R+r)*Math.cos(th),T.fy+(R+r)*Math.sin(th),1-Math.max(0,ph-.7)/.3)}}
     ,
+    /* relâcher (Chapitre III) : appui tenu, dôme formé ; au contact le Veilleur relâche, le dôme s'éteint et le coup repart en arrière */
+    release(c,u){const T=LB.TUTO_T.anim,ti=LB.tuto._tiHold(),tp=ti-T.holdLead,R=LB.DOME_FX.r,r=T.orbR,hx=T.holdX,a=u>=tp,rel=u>=ti,q=u-ti,fd=.25;
+      LB.drawWatcher(c,hx,T.fy,a&&!rel?'hold':'idle',u);
+      if(a&&q<fd)LB.drawDome(c,hx,T.fy,{a:rel?1-q/fd:LB.domeAlpha(u-tp)});
+      if(!rel)LB.tuto._orb(c,T.holdXs-T.v*u,T.fy-T.oy,1);
+      else if(q<.6)LB.tuto._orb(c,hx+Math.sqrt((R+r)*(R+r)-T.oy*T.oy)+T.v*1.6*q,T.fy-T.oy,1-q/.6)},
     /* orbe illusoire (LB.drawOrb, partagée avec le Chapitre II) : arrive, le Veilleur ne bouge pas (idle), l'orbe se dissipe devant lui */
     still(c,u){const T=LB.TUTO_T.anim,ti=(T.xs-T.bodyX)/T.v,p=Math.max(0,Math.min(1,(u-ti)/T.melt));
       LB.drawWatcher(c,T.hx,T.fy,'idle',u);
@@ -62,7 +69,7 @@ LB.tuto={
     host.appendChild(cvs);const c=cvs.getContext('2d'),a=LB.tuto._a={id,cvs,c,raf:0,t0:0,still:false};c.setTransform(k*d,0,0,k*d,0,0);
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){a.still=true;LB.tuto.frame(id,c,LB.tuto._still(id));return}   // image fixe
     LB.tuto._run()},
-  _still(id){const T=LB.TUTO_T.anim,ti=id==='dodge'||id==='still'?(T.xs-T.bodyX)/T.v:id==='hold'?LB.tuto._tiHold():LB.tuto._ti();return ti+T.still[id]},
+  _still(id){const T=LB.TUTO_T.anim,ti=id==='dodge'||id==='still'?(T.xs-T.bodyX)/T.v:(id==='hold'||id==='release')?LB.tuto._tiHold():LB.tuto._ti();return ti+T.still[id]},
   _run(){const a=LB.tuto._a,T=LB.TUTO_T.anim;if(!a||a.raf||document.hidden)return;
     const f=ts=>{if(LB.tuto._a!==a)return;
       if(!a.cvs.getClientRects().length){LB.tuto.stop();return}   // panneau masqué : on ferme tout

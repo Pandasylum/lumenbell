@@ -17,3 +17,8 @@ Machine à états du Veilleur et durées (`LB.hero`, `LB.HERO_T`), PV du Veilleu
 2. **Musique à l'entrée de phase** : C1 et C3 lancent la musique de combat dès la cinématique d'entrée ; le C2 ne joue qu'un lit sonore pendant la cinématique et lance le morceau au bouton « Commencer ».
 3. **Garde au C3** : jugée au tap sur le villageois avec son propre test de fenêtre (`resolveTap`), pas par `LB.hero.stops` (mécanique différente du C1/C2 : cible, pas impact de projectile) ; fenêtres et récupération communes.
 4. **Exceptions C2 locales à garder** : `RAIN.grace`, `foolRec` (reflets), contre de rage 2,2 s (règle déjà validée).
+
+## Suite (décisions de Kevin, 8 déc.)
+- Position du Veilleur : inchangée.
+- Musique C2 : le morceau de combat démarre dès la cinématique d'entrée (comme C1 et C3) ; la carte d'ouverture est silencieuse, le morceau repart au bouton.
+- Relâcher (C3) : le geste n'était ni dans `shared/` ni au Tuto. `LB.hero.stopped(p,'release')` le signale, entrée « Relâcher / Release » et son animation dans `shared/js/30-tuto.js`, rattrapage de fin du C3 dans le hub (`TUTO_CATCH`). Le jugement du relâcher (fenêtre de contact, tenue minimale) reste dans `30-p1.js` du C3, car il dépend de la table de sorts du chapitre.

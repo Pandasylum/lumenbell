@@ -663,3 +663,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : un fond sonore de forêt accompagne chaque phase : vent dans le feuillage, berceuse lointaine du Sonneur, cloche muette ; plus sombre en P2, plus grave en P3.
 
 - 8 déc. : (session nettoyage) rien de visible pour les phases ; au C3 la fenêtre de parade vaut exactement celle du C1 et du C2 (0,333 s au lieu de 0,33 s).
+- 8 déc. : le tuto du hub gagne « Relâcher » (C3) ; au C2 la musique démarre dès la cinématique d'entrée de phase.
