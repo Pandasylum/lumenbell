@@ -1590,7 +1590,7 @@ LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
 const endSeen=LB.endSeen;
 const READY=3;
-const unlocked=()=>Math.min(READY,Math.max(1,+LB.store.get(LB.key('unl'),1)||1));
+const unlocked=()=>READY;   
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
   color:'#8fbf5a',color2:'#cfe7a8',rgb:'143,191,90',

@@ -1,12 +1,12 @@
 // Test de la phase III du Chapitre III (le Bois-Sourd : la souche, puis le cerf de bois) : un bot joue les trois difficultés sur site/ch3/index.html.
-// Usage : node tests/ch3-p3.js [easy|normal|hard|all] [--shots dossier]  (défaut : all). Sortie attendue : errs [], la partie 2 atteinte puis « ko » (chute du cerf, carte de fin de phase) pour chaque difficulté.
-// Le temps est simulé (page.clock). La phase III s'ouvre par la frise (clé lb-ch3-unl posée à 3). Le bot lit l'état exposé par window.__lbTest.c3 (posé avant le chargement).
+// Usage : node tests/ch3-p3.js [easy|normal|hard|all] [--part1|--part2] [--shots dossier]  (défaut : all). Sortie attendue : errs [], la partie 2 atteinte puis « ko » (chute du cerf, carte de fin de phase) pour chaque difficulté.
+// Fenêtre réduite (640 x 440) : le rendu logiciel de la CI coûte moins cher (≈ 40 % de temps en moins), la logique du combat ne change pas. Le temps est simulé (page.clock). La phase III s'ouvre par la frise (clé lb-ch3-unl posée à 3). Le bot lit l'état exposé par window.__lbTest.c3 (posé avant le chargement).
 const path=require('path');const launch=require('./launch');
-const args=process.argv.slice(2),P2ONLY=args.includes('--part2')&&args.splice(args.indexOf('--part2'),1),si=args.indexOf('--shots'),shots=si>=0?args.splice(si,2)[1]:null;
+const args=process.argv.slice(2),P2ONLY=args.includes('--part2')&&args.splice(args.indexOf('--part2'),1),PART1=args.includes('--part1')&&args.splice(args.indexOf('--part1'),1),si=args.indexOf('--shots'),shots=si>=0?args.splice(si,2)[1]:null;
 const which=args[0]||'all',list=which==='all'?['easy','normal','hard']:[which];
 (async()=>{const b=await launch();const errs=[];
 for(const dk of list){
-  const pg=await (await b.newContext({viewport:{width:1100,height:760}})).newPage();
+  const pg=await (await b.newContext({viewport:{width:640,height:440}})).newPage();
   pg.on('pageerror',e=>errs.push(dk+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(dk+' : console '+m.text())});
   await pg.clock.install({time:0});
   await pg.addInitScript(()=>{window.__lbTest={};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
@@ -29,7 +29,7 @@ for(const dk of list){
       else{T.down();st='hold';since=gt;last=nx;until=nx.g==='pass'?nx.ti+.03:nx.ti-.005}},8)});
   let res='',part2=0,seen={},n=0;
   for(let i=0;i<900&&!res;i++){await pg.clock.runFor(1000);const o=await pg.evaluate(()=>{const S=window.__lbTest.c3.S();return{m:S.mode,p:S.part,r:S.rageN,hp:S.bossHp,sps:(S.sps||[]).map(s=>s.nm).join()}});
-    if(o.p===2)part2=1;if(o.m==='ko'||o.m==='dead')res=o.m;
+    if(o.p===2)part2=1;if(o.m==='ko'||o.m==='dead')res=o.m;if(PART1&&o.p===2)res='part1';   // --part1 : s'arrête à l'entrée de la partie 2 (CI : P3 Difficile en deux jobs)
     if(shots){const k=o.m+'-'+o.p+'-'+o.sps.split(',')[0];if(!seen[k]&&o.sps){seen[k]=1;await pg.locator('#c').screenshot({path:path.join(shots,dk+'-'+(n++)+'-'+k.replace(/[^\w-]/g,'_')+'.png')})}}}
   await pg.clock.runFor(4000);
   const o=await pg.evaluate(()=>{const S=window.__lbTest.c3.S();return{mode:S.mode,ph:S.ph,part:S.part,hp:S.hp,boss:S.bossHp,rageN:S.rageN,wd:S.wd,card:document.getElementById('ovEye').textContent}});

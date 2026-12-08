@@ -184,5 +184,6 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-08 : mémoire, les calques du menu et des cinématiques sont libérés quand on n'en a plus besoin et recalculés à la demande (aucune perte de rendu), mesure par tests/mem-probe.js.
 - 2026-12-08 : C3, profondeur et vie du décor commun (Veilleur à y 470, cortège sur le chemin en échelle selon la distance, cloche, feuillage, lucioles, brume basse), planche validée par Kevin (docs/decisions/2026-12-08-c3-profondeur-vie-decor.md).
 - 2026-12-08 : C3, phase III en jeu (lot 1) : la souche puis le cerf de bois, sorts, rages, contres et blessures de la planche v7 (docs/decisions/2026-12-08-c3-p3-boss-en-jeu.md).
+- 8 déc. : C3 : phases ouvertes dès le départ (comme C1/C2), unl reste écrite. APK testé avant le build du 8 déc. 12:20 = ancien code.
 - 2026-12-08 : C3 : PV rendus en entier à chaque phase (heal:true, comme le C2) ; aucune aide visuelle sur les villageois ; garde = règle commune LB.hero.
 - 2026-12-08 : C3, ambiance sonore par phase faite des sons déjà présents (docs/decisions/2026-12-08-son-c3-ambiance.md).
