@@ -74,8 +74,6 @@ function stag(c,o){if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
 /* le relâcher se lit sur le sort : les débris du sort se condensent en une boule pleine devant le Veilleur tant qu'on tient ; boule pleine, on lâche : elle explose (l'éclatement part 0,2 s avant l'instant de relâcher, c'est le signal ; own : le sort le fait déjà) */
 const BALL=[VX+DOME+14,GYW-82];
 /* matériau de la boule selon le sort : cols = débris, sh = forme (rect : feuille, tri : épine ou éclat, dot : spore, poussière ou luciole), core = cœur de la boule */
-const GSTY={leaf:{cols:LEAF,sh:'rect',core:'#1b1e14'},thorn:{cols:['#22200f','#c9bd94','#3a3320'],sh:'tri',core:'#22200f'},spore:{cols:['#d8cfa8','#b8ac84','#8a7f61'],sh:'dot',core:'#4a4430'},
-  fly:{cols:['#b9cf5a','#ebfaaa','#8aa63a'],sh:'dot',core:'#1e2116'},bark:{cols:['#3a2b19','#6a5a34','#8a6a34'],sh:'tri',core:'#2a1f12'},dust:{cols:['#8a7f61','#5a4630','#b8ac84'],sh:'dot',core:'#3a2f1e'},gust:{cols:LEAF.concat(['#dce2c8']),sh:'rect',core:'#2c3020'}};
 function ballCore(c,u,st){if(u<.25)return;const k=(u-.25)/.75;c.fillStyle=(GSTY[st]||GSTY.leaf).core;c.beginPath();c.arc(BALL[0],BALL[1],8+26*k,0,TAU);c.fill();c.strokeStyle=DEC.RIM(.5);c.lineWidth=1.2;c.stroke()}
 function chip(c,sh,s){if(sh==='dot'){c.beginPath();c.arc(0,0,s*.6,0,TAU);c.fill()}else if(sh==='tri'){c.beginPath();c.moveTo(-s,s*.5);c.lineTo(s*1.2,0);c.lineTo(-s,-s*.5);c.fill()}else c.fillRect(-s,-s*.5,s*2,s)}
 function gather(c,lt,a,b,seed,st){const G=GSTY[st]||GSTY.leaf,e=b-.2,r=rnd(seed|0);
@@ -193,6 +191,8 @@ const breakAnt=(lt,ti)=>{if(ti==null||lt<ti)return null;const k=pg(lt,ti,ti+.8);
 /* ===================== sorts : la forêt elle-même (graines, feuilles, champignons, lierre, lucioles, branches) ===================== */
 const LEAF=['#9a6a2c','#b8823a','#cf9c4c','#7a5424'];        /* feuilles mortes : bruns chauds éteints */
 const LEAFV=['#4f7a32','#6a9440','#86ad52'];                   /* feuilles vives */
+const GSTY={leaf:{cols:LEAF,sh:'rect',core:'#1b1e14'},thorn:{cols:['#22200f','#c9bd94','#3a3320'],sh:'tri',core:'#22200f'},spore:{cols:['#d8cfa8','#b8ac84','#8a7f61'],sh:'dot',core:'#4a4430'},
+  fly:{cols:['#b9cf5a','#ebfaaa','#8aa63a'],sh:'dot',core:'#1e2116'},bark:{cols:['#3a2b19','#6a5a34','#8a6a34'],sh:'tri',core:'#2a1f12'},dust:{cols:['#8a7f61','#5a4630','#b8ac84'],sh:'dot',core:'#3a2f1e'},gust:{cols:LEAF.concat(['#dce2c8']),sh:'rect',core:'#2c3020'}};
 function leaf(c,x,y,s,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(-s,0);c.quadraticCurveTo(0,-s*.6,s,0);c.quadraticCurveTo(0,s*.6,-s,0);c.fill();
   c.strokeStyle='rgba(20,14,6,.6)';c.lineWidth=.9;c.beginPath();c.moveTo(-s*.9,0);c.lineTo(s*.9,0);c.stroke();c.strokeStyle=DEC.RIM(.35);c.beginPath();c.moveTo(-s*.6,-s*.28);c.quadraticCurveTo(0,-s*.55,s*.6,-s*.2);c.stroke();c.restore()}
 function blossom(c,x,y,s,a){if(a<=0)return;c.save();c.globalAlpha*=a;for(let m=0;m<5;m++){c.fillStyle=B3.PET[m%2];c.beginPath();c.ellipse(x+Math.cos(m*1.257)*s*.8,y+Math.sin(m*1.257)*s*.8,s*.7,s*.42,m*1.257,0,TAU);c.fill()}c.fillStyle='#d8c060';c.beginPath();c.arc(x,y,s*.3,0,TAU);c.fill();c.restore()}
