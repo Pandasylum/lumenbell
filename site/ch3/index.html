@@ -3374,7 +3374,14 @@ function stag(c,o){if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
     o=Object.assign({},o,{pal:Math.max(o.pal||2,p4?4:p3?3:2),bloom:Math.max(o.bloom||0,p3?1:0),open:Math.max(o.open||0,p3?1:0),grow:Math.max(o.grow||0,p4?1:0),trail:Math.max(o.trail||0,p4?.6:0),antN:o.antN||(p4?ANT_REST:null)})}
   drawStag(c,stagPose(o))}
 
-function releaseFx(c,lt,holds){for(const [a,b] of holds||[]){const d=lt-b;if(d>=0&&d<.5){c.strokeStyle='rgba(255,224,138,'+(1-d*2)+')';c.lineWidth=4;c.beginPath();c.arc(VX,GYW,DOME+d*160,Math.PI,0);c.stroke();shards(c,VX+DOME-10,GYW-70,d,14,[B3.AMB[1],B3.AMB[2],'#5a4630'],280,b*10|0)}}}
+const BALL=[VX+DOME+14,GYW-82];
+function ballCore(c,u){if(u<.25)return;const k=(u-.25)/.75;c.fillStyle='#1b1e14';c.beginPath();c.arc(BALL[0],BALL[1],8+26*k,0,TAU);c.fill();c.strokeStyle=DEC.RIM(.5);c.lineWidth=1.2;c.stroke()}
+function gather(c,lt,a,b,seed){const e=b-.2,r=rnd(seed|0);
+  if(lt<a+.2||lt>e+.7)return;if(lt<e)ballCore(c,ez(pg(lt,a+.2,e)));
+  for(let i=0;i<30;i++){const a0=r()*TAU,sp=(r()<.5?-1:1)*(2+r()*1.5),s=4+r()*4,col=i%3?LEAF[i%4]:'#2c2c1d',R0=150+r()*110,sk=r();
+    if(lt<e){const u=ez(pg(lt,a+.2,e)),an=a0+lt*sp*(1+2.5*u),R_=lerp(R0,12+26*sk,u),cx=lerp(VX+40,BALL[0],u),cy=lerp(GYW-40,BALL[1],u);c.fillStyle=col;c.save();c.translate(cx+Math.cos(an)*R_,cy+Math.sin(an)*R_*.8);c.rotate(an*3);c.fillRect(-s,-s*.5,s*2,s);c.restore()}
+    else{const d=lt-e,an=a0,R_=20+d*(420+r()*260);c.globalAlpha=Math.max(0,1-d/.7);c.fillStyle=col;c.save();c.translate(BALL[0]+Math.cos(an)*R_,BALL[1]+Math.sin(an)*R_*.8+d*d*120);c.rotate(an*3+d*8);c.fillRect(-s,-s*.5,s*2,s);c.restore();c.globalAlpha=1}}}
+function releaseFx(c,lt,holds,own){for(const [a,b] of holds||[]){if(!own)gather(c,lt,a,b,b*10);const d=lt-b;if(d>=0&&d<.5){c.strokeStyle='rgba(255,224,138,'+(1-d*2)+')';c.lineWidth=4;c.beginPath();c.arc(VX,GYW,DOME+d*160,Math.PI,0);c.stroke();shards(c,VX+DOME-10,GYW-70,d,14,[B3.AMB[1],B3.AMB[2],'#5a4630'],280,b*10|0)}}}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 const CT={charge:.55,hit:.9,b2:.34,dur:2.9};
 function eclair(c,a,b,seed,n,amp,w){const r=rnd(seed),p=[a];for(let i=1;i<n;i++)p.push([lerp(a[0],b[0],i/n)+(r()-.5)*amp,lerp(a[1],b[1],i/n)+(r()-.5)*amp*.3]);p.push(b);c.lineJoin='miter';c.lineCap='butt';
@@ -3507,14 +3514,14 @@ reg('ronde',5.6,(c,lt,T)=>{
   const Q=DF(T3.ronde),H_=Q.H,sw=sm(pg(lt,.2,.9))*(1-sm(pg(lt,1.2,1.8))),A=armsRest(T);A.L.fi=L2(A.L.fi,[-300,-30],sw);A.R.fi=L2(A.R.fi,[290,-30],sw);
   if(H_[1]){const s2=bump(lt,H_[1][0]-.8,H_[1][0]-.4,H_[1][0]);A.R.fi=L2(A.R.fi,[300,-60],s2)}
   sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,Q.sw?[Q.sw]:[],H_),over:c=>{const r=rnd(12);
-    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b-.25)),blow=lt-(b-.2);   if(lt<a-(w?.6:1))return;
+    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b-.2)),blow=lt-(b-.2);   if(lt<a-(w?.6:1))return;if(blow<0)ballCore(c,tight);
       for(let i=0;i<90;i++){const a0=r()*TAU,sp=2.2+r(),hh=r()*170,s=8+r()*6,col=LEAF[i%4];
-        if(blow>=0){const v=blow,an=a0+T*sp,R_=DOME+10+v*420*(.6+r()*.6);if(v<1.2&&(!H_[w+1]||lt<H_[w+1][0]-.6))leaf(c,VX+Math.cos(an)*R_,GYW-20-hh*.6-v*80*r(),s,an*3,col);continue}
-        const R_=lerp(300,DOME+12,tight)*(1+.06*Math.sin(i)),an=a0+T*sp*(1+tight),y=lerp(GYW+4,GYW-20-hh*.75,Math.min(1,lift*1.4)),x=lerp(w?VX+Math.cos(an)*360:STX-200+r()*300,VX+Math.cos(an)*R_,Math.min(1,lift*1.2));
-        c.globalAlpha=Math.sin(an)>-.2||tight<.5?1:.6;leaf(c,x,y+Math.sin(an)*R_*.1,s,an*2+i,col);c.globalAlpha=1}});
+        if(blow>=0){const v=blow,an=a0,R_=20+v*(420+r()*260);if(v<1.2&&(!H_[w+1]||lt<H_[w+1][0]-.6))leaf(c,BALL[0]+Math.cos(an)*R_,BALL[1]+Math.sin(an)*R_*.8+v*v*100,s,an*3+v*8,col);continue}
+        const R_=lerp(300,10+hh*.16,tight)*(1+.06*Math.sin(i)),an=a0+T*sp*(1+tight),cxk=lerp(VX,BALL[0],tight),y=lerp(GYW+4,lerp(GYW-20-hh*.75,BALL[1],tight),Math.min(1,lift*1.4)),x=lerp(w?VX+Math.cos(an)*360:STX-200+r()*300,cxk+Math.cos(an)*R_,Math.min(1,lift*1.2));
+        c.globalAlpha=Math.sin(an)>-.2||tight<.5?1:.6;leaf(c,x,y+Math.sin(an)*R_*.1*(1-tight)+Math.sin(an)*R_*.7*tight,s,an*2+i,col);c.globalAlpha=1}});
     if(Q.sw){const ti=Q.sw,v=pg(lt,ti-1.1,ti),r2=rnd(33);if(v>0&&v<1){const p=bzp([STX+60,STY-260],[STX-120,-40],[SHIELD[0]+14,SHIELD[1]-6],12),q=p[Math.round(ez(v)*12)];for(let i=0;i<34;i++)leaf(c,q[0]+(r2()-.5)*60*(1-v*.6),q[1]+(r2()-.5)*40*(1-v*.6),8+r2()*5,T*6+i,LEAF[i%4])}
       if(lt>ti&&lt<ti+.5)shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44)}
-    hitFx(c,lt,Q.sw?[Q.sw]:[],45);releaseFx(c,lt,H_)}}})});
+    hitFx(c,lt,Q.sw?[Q.sw]:[],45);releaseFx(c,lt,H_,1)}}})});
 
 
 reg('ves',5.4,(c,lt,T)=>{
