@@ -66,7 +66,7 @@ const SP={p1:{
   marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   /* Difficile : le dernier porte une racine tendue (tap) */
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
-  boule:{pass:[[1.8,2.4],[4.05,4.65]],contact:3.6,trap:3.15,slack:.2},      /* tenir, relâcher au contact, tenir ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack */
+  boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      /* la chaîne traverse (tenir, passage), le chef la rappelle vers le haut puis la relance en glissant au sol : relâcher à l'impact (contact, sur la berceuse), fly = durée de la glissade, back = retour ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
   etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8},          /* Rage 1 : racines alternées G/D au pas de PULSE, puis un villageois vill s après la dernière */
   glands:{hit:[1.35,1.8,2.7,3.6,4.05]},                                      /* Rage 2 (Difficile) : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse */
   pool:['marcheur','fouet','racine','boule'],

@@ -32,19 +32,15 @@ const hurtK=(u,at)=>bmp(u-at,.04,.8);
 
 const BR=36,DOME=136+BR;
 function ballAt(u,top){
-  const R=[VX+DOME,VY],Lf=[VX-DOME,VY],T=[top[0],top[1]];
-  if(u<1.2)return{p:T,r:BR*E3(u/1.1),tether:0,air:1};
-  if(u<1.5){const q=(u-1.2)/.3;return{p:L2(T,[560,VY],q*q),r:BR,tether:.6}}
-  if(u<1.8)return{p:L2([560,VY],R,(u-1.5)/.3),r:BR,tether:.3};
-  if(u<2.4){const a=Math.PI*(u-1.8)/.6;return{p:[VX+Math.cos(a)*DOME,VY-Math.sin(a)*DOME*.95],r:BR,tether:.2,pass:1}}
-  if(u<2.9)return{p:L2(Lf,[48,VY],E3((u-2.4)/.5)),r:BR,tether:.1};
-  if(u<3.0)return{p:[48,VY],r:BR,tether:1};
-  if(u<3.6)return{p:L2([48,VY],Lf,EIO((u-3.0)/.6)),r:BR,tether:1};
-  if(u<3.95)return{p:L2(Lf,[70,VY],E3((u-3.6)/.35)),r:BR,tether:.2};
-  if(u<4.05)return{p:L2([70,VY],Lf,(u-3.95)/.1),r:BR,tether:1};
-  if(u<4.65){const a=Math.PI*(1-(u-4.05)/.6);return{p:[VX+Math.cos(a)*DOME,VY-Math.sin(a)*DOME*.95],r:BR,tether:1,pass:1}}
-  if(u<5.1){const q=E3((u-4.65)/.45);return{p:L2(R,T,q),r:BR*(1-q*.3),tether:1}}
-  return{p:T,r:BR*.7*(1-clp((u-5.1)/.3,0,1)),tether:1,air:1}}
+  /* la chaîne traverse par-dessus le Veilleur (passage), le chef rappelle la boule vers le haut, puis la relance au ras du sol : choc sur le dôme à P2.boule.contact, retour au bout de la chaîne */
+  const R=[VX+DOME,VY],Lf=[VX-DOME,VY],T=[top[0],top[1]],[pa,pb]=P2.boule.pass[0],C=P2.boule.contact[0],F=P2.boule.fly,K=P2.boule.back,tm=pa-.6;
+  if(u<tm)return{p:T,r:BR*E3(u/(tm-.1)),tether:0,air:1};
+  if(u<pa){const q=(u-tm)/(pa-tm);return{p:L2(T,R,q*q),r:BR,tether:.3}}
+  if(u<pb){const a=Math.PI*(u-pa)/(pb-pa);return{p:[VX+Math.cos(a)*DOME,VY-Math.sin(a)*DOME*.95],r:BR,tether:.2,pass:1}}
+  if(u<C-F){const q=E3((u-pb)/(C-F-pb));return{p:[lerp(Lf[0],T[0],q),lerp(Lf[1],T[1],q)-Math.sin(Math.PI*q)*70],r:BR,tether:1,air:q>.85}}
+  if(u<C){const q=(u-(C-F))/F,x=lerp(T[0],R[0],q*q*(2.2-1.2*q)),y=lerp(T[1],VY,E3(Math.min(1,q*2.4)));return{p:[x,y],r:BR,tether:Math.min(1,.3+q*.7)}}
+  if(u<C+K){const q=E3((u-C)/K);return{p:L2(R,T,q),r:BR*(1-q*.3),tether:1}}
+  return{p:T,r:BR*.7*(1-clp((u-C-K)/.3,0,1)),tether:1,air:1}}
 /* ---------- état de l'instant ---------- */
 function walkPose(u,len){const ph=u/len*Math.PI*2,s=Math.sin(ph),cN=Math.max(0,-Math.cos(ph)),cF=Math.max(0,Math.cos(ph));
   const P=Object.assign({},IDLE);P.hip=[0,-148-5*Math.abs(Math.cos(ph))];P.lean=.2;
@@ -135,8 +131,7 @@ function playPose(t){const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{},lash:n
     if(g.sp==='marcheur'||g.sp==='vfinal'){P=lp(lp(P,PO.lift,EIO(win(u,.05,.45))*(1-win(u,.5,.62))),PO.plant,bmp(u-.6,.12,.5)*.6);if(u>.6&&u<1.2)o.fx.thud=u-.6;o.shake=bmp(u-.6,.02,.3)*3}
     else if(g.sp==='fouet'){const r=EIO(win(u,0,.6))*(1-EIO(win(u,a+.2,a+.65)));let k=0;H.forEach(s=>k=Math.max(k,bmp(u-s,.22,.3)));P=lp(lp(P,PO.raise,r),PO.lash,k);o.lash={k,ph:u*26}}
     else if(g.sp==='racine'){let pk=0;H.forEach(h=>pk=Math.max(pk,bmp(u-(h-.45),.25,.35)));P=lp(lp(P,PO.lift,EIO(win(u,.1,.5))*(1-win(u,a-.25,a+.05))),PO.plant,pk);o.shake=H.reduce((m,h)=>Math.max(m,bmp(u-(h-.45),.02,.25)*3),0)}
-    else if(g.sp==='boule'){P=lp(lp(P,PO.twirl,EIO(win(u,0,.4))*(1-win(u,1.1,1.25))),PO.fling,bmp(u-1.3,.15,.6));
-      if(u>3.9&&u<4.4)P=lp(P,PO.fling,bmp(u-4.05,.12,.4)*.6);if(u>4.6&&u<5.3)P=lp(P,PO.lift,bmp(u-5.05,.3,.3)*.7)}
+    else if(g.sp==='boule'){const [pa,pb]=P2.boule.pass[0],c=P2.boule.contact[0],F=P2.boule.fly;P=lp(P,PO.twirl,EIO(win(u,0,.4))*(1-win(u,pa-.7,pa-.55)));P=lp(P,PO.fling,bmp(u-(pa-.5),.15,.5));P=lp(P,PO.lift,bmp(u-(pb+.4),.3,.3)*.7);P=lp(P,PO.fling,bmp(u-(c-F+.1),.15,.6))}
     else if(g.sp==='etreinte'||g.sp==='glands'){const R=g.sp==='etreinte'?PO.plant:PO.fling;g.list.filter(x=>x.g==='tap').forEach(x=>{const k=bmp(u-(x.ti-g.st-.45),.16,.4);if(k>0)P=lp(P,R,k*.7)})}}
   if(S.roar){const ru=t-S.roar.t0,dur=S.roar.t1-S.roar.t0,r=EIO(win(ru,0,.45))*(1-EIO(win(ru,dur-.35,dur)));P=lp(P,PO.roar,r);o.shake=Math.max(o.shake,r*(.6+.4*Math.sin(t*40))*2.6)}
   const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),hurtK(bd,BIG.hit));if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
@@ -227,14 +222,12 @@ function draw(t){
         if(q>0&&d<0)gland(lerp(x0,x1,q),lerp(-20,VY-150,q*q),q*5+th.i);
         if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x1,VY-150],d,cols,70+th.i);eclats(X,x1,VY-150,d,8,['#5a3d1c','#2b1e12',AMB[2]],200,17+th.i,VY+2)}}}
     if(gr&&gr.sp==='boule'){const u=gr.u,B=ballAt(u,CR.top);
-      if(u<1.2){for(let i=0;i<6;i++){const a=i*1.05+u*3,q=E3(u/1.1),Q=[];for(let j=0;j<=10;j++){const v=j/10,st=[cxh-180+i*40,VY+4],en=[B.p[0],B.p[1]];Q.push([lerp(st[0],en[0],v*q)+Math.sin(v*6+a)*10,lerp(st[1],en[1],v*q)])}rib(Q,8,2,'#241a10',GREEN(.3))}}
       if(B.r>1&&!B.air){const sag=(1-B.tether)*90,m2=[(CR.top[0]+B.p[0])/2,Math.max(CR.top[1],B.p[1]-B.r)+sag-20],Q=[];for(let j=0;j<=16;j++)Q.push(bz2(CR.top,m2,[B.p[0],B.p[1]-B.r],j/16));rib(Q,6,4,'#1f160d',GREEN(.35+.4*B.tether))}
       ballDraw(B.p[0],B.air?B.p[1]+B.r*.3:B.p[1],B.r,-B.p[0]/BR,t)}
     for(const a of actors(t))a.fn()}
   /* le Veilleur, puis l'aide de geste, puis le contre */
   const L=drawHero(t);
-  if(play){drawGesture(t);
-    for(const th of S.th)if(th.k==='ball'&&th.res==='ok'){const d=t-th.okT;if(d>=0&&d<.6)for(let q=0;q<3;q++){const s2=clp((d-q*.07)/.5,0,1);if(s2<=0||s2>=1)continue;const x=VX-DOMER*.6-150*E3(s2),r=34+46*s2;X.save();X.globalAlpha=(1-s2*s2)*.9;croissant(X,x,VY-r*.7,Math.PI,r,AMB[0],.5);croissant(X,x,VY-r*.7,Math.PI,r*.86,AMB[2],.42);croissant(X,x,VY-r*.7,Math.PI,r*.6,AMB[3],.3);X.restore()}}}
+  if(play){drawGesture(t)}
   if(ko)ctrDraw({kind:'ult',u:ku},L,ch,feet,t);
   else if(S.cfx&&S.mode==='play'){const u=t-S.cfx.t0;if(u>=0&&u<=S.cfx.len)ctrDraw({kind:S.cfx.kind,u},L,ch,feet,t)}
   X.restore();return L}

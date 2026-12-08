@@ -84,7 +84,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   if(r==='err'){sfx('block');sfx('roseBurst');return}
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
-  if(th.g==='rel'){sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
+  if(th.g==='rel'){if(k==='ball')sfx('barkBreak');sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
   sfx('block',1,S.perfects>z.perf?SND_FX.perfect[0]:null);
   if(k==='ecorce')sfx('barkBreak');
   else if(k==='thorn'||k==='back')sfx('thornStick');
@@ -93,7 +93,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='fouet')sfx('vineWhip');
   else if(k==='gland')sfx('barkBreak')}
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
-const LAUNCH2={fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
+const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
 const COUNTER2={onde:'cWave',ray:'cRay',eclats:'cShards',rage:'cR1',ult:'cFin'};
 function sfxStep2(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0});
