@@ -99,3 +99,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 8 déc. : raccords boss C3 : bras de la souche d'un seul tenant (limb, 44-boss3.js), membres des égarés et du chef à bouts arrondis (08-boss.js). Vérifié sur captures, à juger sur APK. Lisibilité de la Boule : à proposer par le game design du sort, sans repère d'aide.
 - 8 déc. : Boule P2 sans repère d'aide : la chaîne traverse par-dessus le Veilleur (tenir), le chef la rappelle vers le haut puis la relance au ras du sol (relâcher à l'impact, contre violent). Plus rien ne se relâche dans le dos. Table P2.boule (pass, contact, fly, back, trap). À juger sur APK.
 - 8 déc. : C3 son : 22 bruitages neufs (tools/son-c3/sfx3b.py, dossiers phase1/2/3), branchés dans 64-sfx.js (LAUNCH3, intro P2/P3, foudre, chutes). Site régénéré. À juger sur APK.
+- C3 : paroles de la berceuse (cartes chantées d'intro et d'outro) flottent sur le bas de l'image (CSS .ccap.song, shared/js/24-cine.js).
