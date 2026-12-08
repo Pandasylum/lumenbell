@@ -79,4 +79,43 @@ const SP={p1:{
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
   intro:{arrive:5.8,fusion:7.5,dur:13.3},
   ko:{end:10},                 /* chute : grande foudre, la masse se déchire en deux, le chef finit à genoux (planche « chute » de l'agglomérat) */
-  split:{from:.1,to:1.0,fall:[.25,.85]}},p3a:{},p3b:{}};
+  split:{from:.1,to:1.0,fall:[.25,.85]}},p3a:{
+  /* Phase III · partie 1 : la souche du Bois-Sourd (planche validée c3-boss-p3 v7, 8 déc. 2026 ; décision docs/decisions/2026-12-08-c3-p3-boss.md). Quatre sorts et leurs temps par difficulté
+     (secondes réelles depuis le départ du sort, tous sur PULSE ; la difficulté ne change que le nombre d'éléments, les pièges et les tenues, jamais le rythme). Gestes : tap, ou tenir puis relâcher
+     au contact (h/R/H : [début de la tenue, relâcher]). semis : h = pousses [temps, bas|haut], R = ronce à tenir. ronde : H = rondes, sw = essaim (tap). ves : o = [champignon, temps de l'éclatement],
+     G = vesse géante [champignon, début, fin]. ports : [contact du Porteur, options] ; egare = égaré caché (tap). */
+  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[1.8,'haut'],[2.7,'bas'],[3.15,'haut']],R:[3.6,4.5]}},
+  ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7],[3.15,4.05]],sw:4.95}},
+  ves:{easy:{X:[430,385,340],o:[[1,1.35],[0,1.8],[2,2.25]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
+  ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}],[5.4,{k:2,egare:1}]]},
+  pool:['semis','ronde','ves','ports'],
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
+  /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
+     dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
+  rage1s:{fists:[1.8,2.7],port:[4.5,6.3],roots:[8.1,8.55,9],x:[430,370,310]},
+  rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
+  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
+  riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
+  lag:{n:.5,rage:.55},                                   /* départ du contre après la dernière menace résolue */
+  fx:{keep:2.2},
+  /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
+  reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:11,pull:9.3,exit0:9.9,exit1:12.9,eyesS:11.2,arms:11.8,roar:13,d:14.6},
+  intro:{dur:14.6},ko:{end:6.2},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
+},p3b:{
+  /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim à tenir. bois : ['b' dessous (tap) | 'h' dessus (tenir, relâcher)]. chg : C = charges (tenir, relâcher), f = fleur qui éclate (tap).
+     brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */
+  luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
+  bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.35],['h',1.8,2.7],['b',3.15],['h',3.6,4.5]]},
+  chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8],[2.7,3.6]],f:[4.95]}},
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.7,3.15],big:4.05}},
+  brameFrom:1.2,
+  pool:['luc','bois','chg','brame'],
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},
+  rage1c:{hold:[[1.35,2.25],[5.9,7.2]],stomps:[3.15,3.6],port:5.4},
+  rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
+  /* dernier assaut « Le chant s'arrête » ; f = instants de la chute, en secondes après le départ du contre (genou, lanterne qui tombe, glas, coupe, détail, recul, fin du plan) */
+  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],stomp:8.1,f:{genou:1.7,lant:2.2,glas:4,coupe:5.6,detail:5.9,recul:7.5,fin:10.5}},
+  riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
+  lag:{n:.5,rage:.55},
+  fx:{keep:2.2},
+  intro:{dur:.6},ko:{end:11.6}}};

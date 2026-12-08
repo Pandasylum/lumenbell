@@ -226,4 +226,4 @@ function draw(t){
   if(ko)ctrDraw({kind:'ult',u:ku},L,ch,feet,t);
   else if(S.cfx&&S.mode==='play'){const u=t-S.cfx.t0;if(u>=0&&u<=S.cfx.len)ctrDraw({kind:S.cfx.kind,u},L,ch,feet,t)}
   X.restore();return L}
-return{draw}})();
+return{draw,IDLE,PO,lp,loc}})();
