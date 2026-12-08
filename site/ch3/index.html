@@ -4013,6 +4013,10 @@ const MUSIC3=(()=>{
     const go=()=>{if(score!==sc)return;const h=LB.audio.play(n,{bus:'mus',vol:VOL.score});
       if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT.wait){clearInterval(sc.iv);sc.iv=0}};
     go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
+  let amb=null,ambK=null;const AMB={p1:'ambiance-p1',p2:'ambiance-p2',p3:'ambiance-p3'},AMB_VOL=.3;
+  function ambStop(){if(amb){try{amb.stop()}catch(e){}}amb=null;ambK=null}
+  function ambStep(w){if(!AMB[w]){if(amb)ambStop();return}
+    if(amb&&ambK===w)return;ambStop();const h=LB.audio.play(AMB[w],{loop:true,vol:AMB_VOL});if(h){amb=h;ambK=w}}
   function stop(fade){scoreStop();if(tr){fEnd(tr,fade==null?MT.out:fade);tr=null}key=null;lv=0}
   function play(k){stop(.3);if(!LB.audio.ensure())return;key=k;if(k==='intro'||k==='outro'){scorePlay('musique-'+k);return}
     tr=fStart(file(k,0),k==='menu'?VOL.menu:VOL.theme,false)}
@@ -4030,7 +4034,7 @@ const MUSIC3=(()=>{
   function scenes(){
     try{const w=wantKey(),sc=GRP[w]||'menu';
       LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');
-      if(w!==key){if(w)play(w);else stop()}}catch(e){}}
+      if(w!==key){if(w)play(w);else stop()}ambStep(w)}catch(e){}}
   setInterval(tick,100);setInterval(scenes,250);
   return{play,stop,tierSrc(f){tierSrc=f},get cur(){return key},get file(){return tr?tr.f.n:null}};
 })();
