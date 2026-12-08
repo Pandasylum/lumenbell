@@ -126,7 +126,7 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.stage canvas{clip-path:'+T.cv+'}\n'+
  '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
  '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
- '@media (min-width:701px) and (min-height:521px){.wrap{max-width:min(960px,calc((100vh - 270px)*16/9))}}\n'};
+ ''};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
 LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
@@ -220,6 +220,31 @@ LB.ui=(()=>{
   /* style commun, une seule fois, avec les couleurs du chapitre (après le style de la page : les règles du menu l'emportent comme avant) */
   function style(C){if(styled)return;styled=true;const st=document.createElement('style');st.textContent=LB.UI_CSS(C);document.head.appendChild(st)}
   return{$,mk,style};
+})();
+
+/* ---------- LB.fit : l'écran de combat (titre, phases, barres de vie, arène, boutons, touches) suit la fenêtre ----------
+   Commun aux trois chapitres. Écran large (≥701×521) : le bloc garde sa mise en page de 960 px et son zoom (--fit) l'agrandit ou le réduit pour
+   qu'il tienne en entier, proportions gardées (plein écran, embed itch.io, fenêtre basse). Mobile (paysage ou portrait) : mise en page propre
+   à chaque cas, inchangée (cibles tactiles ≥ 44 px) ; le zoom ne sert que de filet si le bloc dépassait la fenêtre.
+   Le menu et les réglages (position:fixed dans le bloc) reçoivent le zoom inverse : ils restent à leur taille. */
+LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
+(()=>{const T=LB.FIT_T,st=document.createElement('style'),R=document.documentElement,mq=matchMedia('(min-width:701px) and (min-height:521px)');
+ st.textContent='@media (min-width:701px) and (min-height:521px){.wrap{width:'+T.w+'px;max-width:none;flex:none}body{align-items:center}}\n'+
+  '.wrap{zoom:var(--fit,1)}.wrap .ov.menu,.wrap .hset{zoom:calc(1/var(--fit,1))}\n';
+ document.head.appendChild(st);
+ let raf=0;
+ function fit(){raf=0;const w=document.querySelector('.wrap');if(!w)return;
+  R.style.setProperty('--fit','1');
+  const h=w.offsetHeight,m=T.margin*2,aw=innerWidth-m,ah=innerHeight-m;let f=1;
+  if(mq.matches)f=Math.min(T.max,aw/T.w,ah/h);
+  else if(h>innerHeight+2)f=Math.max(T.minMobile,innerHeight/h);
+  R.style.setProperty('--fit',String(Math.round(f*1000)/1000))}
+ const ask=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+ addEventListener('resize',ask);addEventListener('orientationchange',ask);addEventListener('load',ask);
+ document.addEventListener('fullscreenchange',ask);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+ document.addEventListener('DOMContentLoaded',ask);ask();
+ LB.fit=ask;
 })();
 
 /* focus : plus aucun contour rectangulaire, nulle part (le navigateur en dessine un autour de tout bouton focalisé).
