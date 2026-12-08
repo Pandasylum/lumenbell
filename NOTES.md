@@ -102,3 +102,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - C3 : paroles de la berceuse (cartes chantées d'intro et d'outro) flottent sur le bas de l'image (CSS .ccap.song, shared/js/24-cine.js).
 - 8 déc. : outro C3 rallongée à 40 s (cloches sur le glas), validée par Kevin (« ok »), intégrée dans PR #297.
 - 8 déc. : LB.fit (shared/js/28-ui.js) remplace la largeur fixe 960 px du bloc de combat par un zoom CSS (--fit) ; mobile inchangé, menu/réglages en zoom inverse. Canvas toujours 960×dpr (un peu plus doux en grand plein écran).
+- 8 déc. : C3 P1 : les égarés grognent à leur transformation dans la cinématique d'entrée ; grognements de fond plus forts (.5), plus fréquents (4 à 8 s).

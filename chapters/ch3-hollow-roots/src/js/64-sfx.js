@@ -16,7 +16,7 @@ const SND_FX={
   sprout:[['racines',.22,[.9,1.1]]],seed:[['graine',.35]],burn:[['allumage',.3]],
   stepLeaf:[['pas-feuilles',.2,[.85,1.15]]],
   /* les égarés : arrivée, éveil, rage, douleur, chute */
-  roots:[['racines',.4]],awaken:[['murmure',.3]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
+  roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
   hum:[['murmure',.3,1.2]],
   /* les contres, un par sort : départ commun, puis le coup selon le sort */
   cGo:[['riposte',.35]],cBell:[['cloche',.4],['cloche-resonance',.3,1,.04]],cShards:[['verre-brise',.35]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
@@ -30,7 +30,7 @@ const SND_FX={
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
-  idleG1:[['egares-grogne',.28,[.85,1.1]]],idleG2:[['egares-grogne-2',.28,[.85,1.1]]],idleWood:[['bois-craque',.25,[.85,1.15]]],idleMass:[['masse-grogne',.3,[.85,1.1]]],idleStump:[['souche-craque',.3,[.85,1.1]]],idleDeer:[['cerf-souffle',.3,[.85,1.1]]],
+  idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
   /* intro et outro */
   wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.35]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
   spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.3]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
@@ -54,7 +54,7 @@ function guardSfx(z){if(S.domeBurst!==z.db){z.db=S.domeBurst;if(S.domeBurst!=nul
 const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
 /* vie du combat : toutes les IDLE.gap[0] à IDLE.gap[1] s de jeu, un grognement ou un craquement de la phase (jamais pendant une garde tenue : seulement hors cinématique) */
-const IDLE={gap:[5,10],p1:['idleG1','idleG2','idleWood','idleG1'],p2:['idleMass','idleWood','idleMass'],p3:['idleStump','idleWood','idleStump'],p3b:['idleDeer','idleStump','idleDeer']};
+const IDLE={gap:[4,8],p1:['idleG1','idleG2','idleWood','idleG1'],p2:['idleMass','idleWood','idleMass'],p3:['idleStump','idleWood','idleStump'],p3b:['idleDeer','idleStump','idleDeer']};
 function idleSfx(){if(S.mode!=='play')return;
   if(!(S.idleT>0)){S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);return}
   if(gt<S.idleT)return;S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);
@@ -177,7 +177,8 @@ function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;
     if(ct>=a&&ct<a+I.walk&&ct>=(z.is[j]||0)){z.is[j]=ct+STEP_EVERY;sfx('stepLeaf')}
     if(!z.ia[j]&&ct>=a+I.walk+I.wait){z.ia[j]=1;sfx('roots')}
     if(!z.ig[j]&&ct>=a+I.walk+I.wait+I.roots){z.ig[j]=1;sfx('awaken')}}
-  if(!z.hum&&ct>=I.hum[0]){z.hum=1;sfx('hum')}}
+  if(!z.hum&&ct>=I.hum[0]){z.hum=1;sfx('hum')}
+  if(!z.hg&&ct>=I.hum[2]){z.hg=1;sfx('idleG2')}}   /* le cortège transformé grogne avant la fin de l'entrée */
 /* ---------- intro et outro du chapitre : secondes dans le carton (CINE3_D), sons de la table SND_FX ----------
    CUE3[intro|outro][carton] = liste [seconde, effet] ; un pas marche toutes les STEP_EVERY secondes. Les cartons durent au moins LB.CINE_T.min (6 s). */
 const stepsAt=(a,b,e)=>{const o=[];for(let t=a;t<b-1e-6;t+=e||STEP_EVERY)o.push([+t.toFixed(2),'stepLeaf']);return o};
