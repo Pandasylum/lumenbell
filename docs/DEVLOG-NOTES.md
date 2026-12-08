@@ -646,3 +646,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : la musique de la phase 1 démarre dès l'entrée du boss, pendant la cinématique d'entrée.
 - C3 : la forêt du Bois-Sourd est repeinte dans le style du Chapitre I : une grande lune derrière les égarés, la tour des Racines sur un chemin dallé, des bougies au pied du grand arbre.
 - C3 : le menu montre une ramure de cerf sur la grande lune ; l'intro et l'outro se passent dans la nouvelle forêt, le cortège monte le chemin dallé vers la tour et le Veilleur est à sa taille de combat.
+- C3 : la phase II arrive : le chef aux ramures sort de la forêt, fusionne avec les égarés couchés et combat hissé sur leur masse ; ses racines, son fouet et sa boule se bloquent, tiennent ou se relâchent.
+- C3 : à la fin de la phase II, la grande foudre ambre déchire la masse en deux et le chef tombe à genoux, son bâton et son andouiller au sol.

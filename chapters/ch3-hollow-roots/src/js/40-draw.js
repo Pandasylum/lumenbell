@@ -79,7 +79,7 @@ function walkerOf(th,t){
     const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(428,430,u),s:lerp(.95,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
     return{x:lerp(L.stop,CONTACT,p),y:lerp(430,438,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=P1.holdMin)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
-  const st=th.ti-P1.walk,u=clp((t-st)/P1.walk,0,1);return{x:lerp(FX.walkFrom,CONTACT,u),y:lerp(429,438,u),s:lerp(1,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
+  const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(429,438,u),s:lerp(1,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
@@ -184,12 +184,14 @@ function drawThreats(t,ov){
     else if(k==='lianeR')drawLianeR(th,t);
     else if(k==='bram'||k==='brose')drawBram(th,t)}
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
-  /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre */
+  drawGesture(t)}
+/* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
+function drawGesture(t){
   /* aide visuelle (LB.help, désactivée par défaut, comme au C1 et au C2) : le halo se referme sur le dôme quand le villageois entre à portée (fenêtre de parade DG.act avant le contact) ; il reste allumé tant qu'on peut relâcher */
   const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
   if(nx&&LB.help.on()){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin&&t-S.pressT<=P1.holdMin+P1.charge?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
-  relFx(X,t,relT())}
+  relFx(X,t,relT(true))}
 /* rose bloquée par erreur : elle explose sur la garde en gerbe de pétales (lisible : c'est elle qui renvoie l'épine) */
 function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
   if(d<.18){const k=1-d/.18;c.save();c.globalCompositeOperation='screen';gl(c,p[0],p[1],90*k+20,'255,236,230',.9*k);c.restore();star(c,p[0],p[1],70*k,10,.2,'rgba(246,235,226,.9)',.4);star(c,p[0],p[1],34*k,10,.6,'#fffbea',.4)}
@@ -205,7 +207,7 @@ function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
   for(let i=0;i<8;i++){const q=(t*1.3+i/8)%1,a=Math.PI+(i*.41%1)*Math.PI,r0=DOMER*(1-q*.75);diamond(X,lerp(HXF+Math.cos(a)*r0,L[0],q*q),lerp(HYF+Math.sin(a)*r0,L[1],q*q),2.6*(1-q)+.8,i%2?AMB[2]:AMB[3])}}
-const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r)r=th.okT;return r};
+const relT=noBall=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r&&!(noBall&&th.k==='ball'))r=th.okT;return r};   /* noBall : la Boule vient de la gauche, son relâcher a son propre croissant (42-draw2.js) */
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser)}
 const okOf=(ser,f)=>ser.th.filter(x=>x.res==='ok'&&f(x));
@@ -283,8 +285,10 @@ function drawEnd(t){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;
   if(u>E.glas&&u<E.glas+3){const v=u-E.glas,tb=TOWER;X.save();X.globalCompositeOperation='screen';gl(X,tb[0],tb[1],50,'255,214,140',.7*(1-v/3));X.restore();for(let i=0;i<3;i++){const q=clp((v-i*.9)/1.4,0,1);if(q>0&&q<1){X.strokeStyle='rgba(255,226,160,'+(.8*(1-q))+')';X.lineWidth=3*(1-q)+.6;X.beginPath();X.arc(tb[0],tb[1],12+60*ez(q),0,TAU);X.stroke()}}}}
 /* ---------- le Veilleur ---------- */
 function heroPose(t){const p=S.pl;
-  if(S.mode==='intro'){const ct=t-S.cineT0;return{pose:'idle',o:{},dx:-280*(1-ez(clp(ct/2.8,0,1)))}}
+  if(S.mode==='intro'){const ct=t-S.cineT0;return{pose:'idle',o:{},dx:S.ph===2?0:-280*(1-ez(clp(ct/2.8,0,1)))}}
   if(S.mode==='dead')return{pose:'down',o:{k:1}};
+  if((S.mode==='ko'||S.mode==='card')&&S.ph===2&&(S.mode==='ko'||S.cleared)){const u=Math.min(t-S.koT,P2.ko.end),H0=P2.big.hit;   /* chute de la phase II (planche de l'agglomérat) : il lève la lanterne, la foudre tombe, puis il regarde le chef à genoux */
+    return u<H0?{pose:'raise',o:{k:Math.min(1,u/.12)}}:u<H0+1.2?{pose:'counter',o:{k:1}}:u>H0+3?{pose:'victory',o:{}}:{pose:'idle',o:{}}}
   if(S.mode==='ko'){const E=P1.end,u=t-S.koT,uc=S.cnt?t-S.cnt.t0:9;
     if(u>E.plan+1.2)return{pose:'idle',o:{ink:'#020c08',lamp:1}};
     if(uc<1.1&&u<E.channel)return{pose:'counter',o:{k:1}};
@@ -295,7 +299,8 @@ function heroPose(t){const p=S.pl;
   const c=S.cfx;if(c){const u=t-c.t0,cp={bell:[1.1,u=>({pose:'raise',o:{k:u<.15?ez(u/.15):1-ez((u-.7)/.4)}})],
       r1:[1.5,u=>({pose:u<1.2?'counter':'raise',o:{k:u<1.2?Math.sin(Math.min(1,u/KI)*Math.PI/2):1-ez((u-1.2)/.3)}})],
       r2:[1.6,u=>({pose:u<.35?'raise':'counter',o:{k:u<.35?ez(u/.15):Math.sin(Math.min(1,(u-.35)/.1)*Math.PI/2)*(1-clp((u-1.2)/.4,0,1))}})],
-      fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
+      fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
+      rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
   if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/P1.holdMin,0,1),full:t-S.pressT-P1.holdMin<=P1.charge||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-P1.holdMin:-1};   /* charge active P1.charge s (sans limite pendant l'apprentissage) */   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
@@ -310,13 +315,13 @@ function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF)
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){
-  if(S.mode==='intro'){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
+  if(S.mode==='intro'&&S.ph!==2){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
     const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
-  if(S.mode==='ko'){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
   return null}
 function drawOver(t){
-  if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
-  if(S.mode==='ko'){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
+  if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
     if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.fillStyle='rgba(2,10,8,'+(.5*d)+')';X.fillRect(0,0,W,H);X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
@@ -326,11 +331,13 @@ function drawScene(ctx2,now){
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
   X.save();X.translate(sh,0);decor(X,W,H,now,{});
-  bandIds(now);const ov=bossOv(now);
+  let ov={rg:0};
+  if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
+  else{bandIds(now);ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));
   const L=drawHero(now);
-  drawThreats(now,ov);drawEnd(now);drawCounter(now,L);
+  drawThreats(now,ov);drawEnd(now);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg)+')';X.fillRect(0,0,W,H)}
   if(S.flashHit>0){X.fillStyle='rgba(255,251,227,'+(.35*S.flashHit)+')';X.fillRect(0,0,W,H)}

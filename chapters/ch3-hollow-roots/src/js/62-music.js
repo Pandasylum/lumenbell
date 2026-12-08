@@ -2,7 +2,7 @@
    Pulsation de la berceuse = 0,45 s (133,3 BPM), identique en Facile / Normal / Difficile et à tous les paliers : la mesure (6 pulsations) fait 2,7 s, la boucle 8 mesures = 21,6 s exactes.
    Boucles : menu, p1 (les égarés), p2 (le chef aux ramures), p3 en 4 paliers cumulatifs (forme I, forme II, après la rage 1, après la rage 2 : mêmes moments qu'au C2, MUSIC3.tierSrc) ;
    bandes-son jouées une fois : intro, outro. Lecture et groupes comme le C2 : LB.audio.tours (un tour par période, programmé à l'avance), LB.audio.sceneIf (une scène ne décode que son dossier de sounds/).
-   Seules P1, menu, intro et outro sont reliées pour l'instant ; P2 et P3 attendent leur boss (changer wantKey). */
+   Seules P1, P2, menu, intro et outro sont reliées pour l'instant ; P3 attend son boss (changer wantKey). */
 const MUSIC3=(()=>{
   const P3N=[1,2,3,4].map(i=>({n:'musique-p3-'+i,P:21.6}));
   const FILES={menu:{n:'musique-menu',P:21.6},p1:{n:'musique-p1',P:21.6},p2:{n:'musique-p2',P:21.6},p3:P3N};
@@ -33,9 +33,9 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play'||m==='intro')return'p1';           /* P2 : 'p2' ; P3 : 'p3' (palier = MUSIC3.tierSrc) */
+    const m=S.mode;if(m==='play'||m==='intro')return S.ph===2?'p2':'p1';           /* P3 : 'p3' (palier = MUSIC3.tierSrc) */
     return m==='card'?'menu':null}
-  const NEXT={intro:'phase1',phase1:'outro',phase2:'phase3',phase3:'outro',outro:'menu'};
+  const NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   function scenes(){
     try{const w=wantKey(),sc=GRP[w]||'menu';
       LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');

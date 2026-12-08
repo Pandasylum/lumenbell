@@ -519,7 +519,7 @@ jobs:
     needs: changes
     if: contains(needs.changes.outputs.scopes, 'ch3') && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25   # phases I et II : la phase I seule prend déjà ~7 min en Difficile
     strategy:
       fail-fast: false
       matrix:
@@ -555,11 +555,12 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Chapitre III (phase I, ${{ matrix.diff }})
+      - name: Chapitre III (phases I et II, ${{ matrix.diff }})
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
           t node ch3-p1.js ${{ matrix.diff }}
+          t node ch3-p2.js ${{ matrix.diff }}
 
   tests-hub:
     name: Tests · hub

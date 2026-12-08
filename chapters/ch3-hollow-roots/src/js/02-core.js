@@ -6,7 +6,7 @@ const _=LB._;
 const endSeen=LB.endSeen;
 /* Déblocage des phases, comme au C2 (clé lb-ch3-unl, écrite à chaque phase terminée) : la phase N+1 s'ouvre quand la N est finie. READY = phases
    jouables aujourd'hui (seule la I) : à relever quand la II et la III arrivent. */
-const READY=1;
+const READY=2;
 const unlocked=()=>Math.min(READY,Math.max(1,+LB.store.get(LB.key('unl'),1)||1));
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',

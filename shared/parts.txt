@@ -11,5 +11,6 @@ js/18-boss-diff.js
 js/20-watcher.js
 js/22-da-kit.js
 js/24-cine.js
+js/26-foudre.js
 js/28-ui.js
 js/30-tuto.js

@@ -84,3 +84,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - Journal du 3 au 6 déc. archivé : `archives/NOTES-journal-2026-12-03-06.md`.
 - 2026-12-07 : règle DA (C1 fait foi) écrite dans CLAUDE.md et docs/DA-REGLES.md ; tests/da-static.js (cliquet dégradés/halos, étape ajoutée à la CI) ; recensement C2 dans docs/AUDIT-DA-C2.md. Aucun visuel modifié.
 - C3 (8 déc.) : menu, intro, outro 1-4 intégrés depuis la planche c3-cine-da (options de scène DEC, SC3). Outro 5 et carton inchangés. À juger sur APK.
+- 2026-12-08 : C3 phase II (La Ramure) en jeu (skin agglomérat, sorts de la planche v2) ; foudre du C2 mutualisée dans shared/js/26-foudre.js (le C2 n'y pointe pas encore). Test : tests/ch3-p2.js.

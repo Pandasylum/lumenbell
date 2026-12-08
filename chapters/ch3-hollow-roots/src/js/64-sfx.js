@@ -44,6 +44,7 @@ const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPe
 const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
 function sfxStep(){
+  if(S.ph===2)return sfxStep2();
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],ia:[],ig:[],is:[]});
   const m=S.mode;
   if(m==='intro'){introSfx(z);return}
@@ -76,6 +77,7 @@ function sfxStep(){
 function resultSfx(th,z){const r=th.res,k=th.k;
   if(r==='miss'){sfx('hurt');return}
   if(r==='bad'){sfx('villFall');return}
+  if(th.g==='pass')return;   /* passage de la Boule : tenir ne fait aucun bruit de parade */
   if(r==='err'){sfx('block');sfx('roseBurst');return}
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
@@ -84,7 +86,33 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   if(k==='ecorce')sfx('barkBreak');
   else if(k==='thorn'||k==='back')sfx('thornStick');
   else if(k==='liane'||k==='lianeB')sfx('vineDrop');
-  else if(k==='hid')sfx('rootsBreak')}
+  else if(k==='hid'||k==='racine'||k==='etr'||k==='trap')sfx('rootsBreak');
+  else if(k==='fouet')sfx('vineWhip');
+  else if(k==='gland')sfx('barkBreak')}
+/* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
+const LAUNCH2={fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
+const COUNTER2={onde:'cWave',ray:'cRay',eclats:'cShards',rage:'cR1',ult:'cFin'};
+function sfxStep2(){
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0});
+  const m=S.mode,I=SP.p2.intro;
+  if(m==='intro'){const ct=gt-S.cineT0;
+    if(ct<3.4&&ct>=z.steps){z.steps=ct+.9;sfx('stepLeaf')}
+    [[4.0,'rage'],[I.arrive+1.2,'roots'],[I.arrive+2.6,'roots'],[I.arrive+4.4,'awaken'],[I.arrive+5.8,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
+  if(m!=='play'&&m!=='ko'&&m!=='dead')return;
+  if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}
+  if(S.held&&gt-S.pressT>=SP.p2.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  for(const th of S.th){const lc=LAUNCH2[th.k];
+    if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
+    if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
+    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+  if(S.perfects>z.perf)z.perf=S.perfects;
+  if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
+  if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);sfx('bossHit')}
+  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
+  if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
+    if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('rootsBreak')}
+    if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
