@@ -103,3 +103,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 8 déc. : outro C3 rallongée à 40 s (cloches sur le glas), validée par Kevin (« ok »), intégrée dans PR #297.
 
 - 8 déc. (C3 P3) : cercles verts « tell » retirés de tous les sorts P3 (aucune aide visuelle) ; le Porteur n'est repoussé que si le relâcher a réussi (tap ou relâcher raté : il reste contre le dôme). Reste à trancher avec Kevin : lisibilité de tenir/relâcher par sort (Ronde de feuilles, Brame…).
+- 8 déc. : C3 P1 : les égarés grognent à leur transformation dans la cinématique d'entrée ; grognements de fond plus forts (.5), plus fréquents (4 à 8 s).
