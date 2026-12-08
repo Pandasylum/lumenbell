@@ -233,7 +233,7 @@ reg('ronde',5.6,(c,lt,T)=>{
   const Q=DF(T3.ronde),H_=Q.H,sw=sm(pg(lt,.2,.9))*(1-sm(pg(lt,1.2,1.8))),A=armsRest(T);A.L.fi=L2(A.L.fi,[-300,-30],sw);A.R.fi=L2(A.R.fi,[290,-30],sw);
   if(H_[1]){const s2=bump(lt,H_[1][0]-.8,H_[1][0]-.4,H_[1][0]);A.R.fi=L2(A.R.fi,[300,-60],s2)}
   sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,Q.sw?[Q.sw]:[],H_),over:c=>{const r=rnd(12);
-    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b)),blow=lt-b;if(lt<a-(w?.6:1))return;
+    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b-.25)),blow=lt-(b-.2);   /* les feuilles se dispersent 0,2 s avant l'instant de relâcher : c'est le signal */if(lt<a-(w?.6:1))return;
       for(let i=0;i<90;i++){const a0=r()*TAU,sp=2.2+r(),hh=r()*170,s=8+r()*6,col=LEAF[i%4];
         if(blow>=0){const v=blow,an=a0+T*sp,R_=DOME+10+v*420*(.6+r()*.6);if(v<1.2&&(!H_[w+1]||lt<H_[w+1][0]-.6))leaf(c,VX+Math.cos(an)*R_,GYW-20-hh*.6-v*80*r(),s,an*3,col);continue}
         const R_=lerp(300,DOME+12,tight)*(1+.06*Math.sin(i)),an=a0+T*sp*(1+tight),y=lerp(GYW+4,GYW-20-hh*.75,Math.min(1,lift*1.4)),x=lerp(w?VX+Math.cos(an)*360:STX-200+r()*300,VX+Math.cos(an)*R_,Math.min(1,lift*1.2));

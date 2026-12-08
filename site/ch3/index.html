@@ -2158,6 +2158,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin};
   for(const sp of items)for(const x of sp.th){const th=Object.assign({},x,{ti:base+sp.start+x.dt,ser,sp:sp.nm,st:base+sp.start,res:null,src:0});th.t0=th.ti-x.lead;
+    if(S.ph===3)th.hs=x.g==='tap'?th.ti-.3:x.g==='pass'?th.ti-x.w:base+sp.start+x.from;   
     if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.p=0;th.t0=now+.25;S.learnTh=th}
     ser.th.push(th);S.th.push(th)}
   for(const th of ser.th)th.src=pickA();
@@ -2262,7 +2263,7 @@ function update(dt){
   S.th=S.th.filter(th=>!th.res||th.gone==null||gt<th.gone+.6);
   if(S.sps&&S.mode==='play')S.sps=S.sps.filter(sp=>gt<(sp.cut!=null?sp.cut:sp.st+(D3.SC[sp.nm]?D3.SC[sp.nm].d:0)))}
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
-const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,cap:Math.max(P1.holdMin+P1.charge,dt-(from==null?dt-1:from)+.4)});
+const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,cap:Math.max(P1.holdMin+P1.charge,dt-(from==null?dt-1:from)+.4)});
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'eclats'}},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'rayon'}},
@@ -2671,7 +2672,14 @@ function drawGesture(t){
   const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
   if(nx&&LB.help.on()){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=P1.holdMin&&t-S.pressT<=P1.holdMin+P1.charge?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=P1.holdMin));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
+  if(S.ph===3)holdCue(t);
   relFx(X,t,relT())}
+function holdCue(t){if(S.mode!=='play')return;const th=S.th.filter(q=>!q.res&&q.hs!=null&&t>=q.hs-.05&&t<=q.ti+.1).sort((a,b)=>a.ti-b.ti)[0];if(!th)return;
+  const lx=HXF+34,ly=HYF-104,k=th.g==='rel'?clp((t-th.hs)/Math.max(.3,th.ti-th.hs),0,1):.4,on=S.held&&t-S.pressT>=P1.holdMin;X.save();
+  for(let i=0;i<6;i++){const u=((t*(on?1.6:.9)+i/6)%1),a=(1-u)*(.35+.65*k)*(on?1:.6);X.fillStyle='rgba(255,'+(214-30*u|0)+','+(120+60*(1-u)|0)+','+a+')';X.beginPath();X.arc(lx+Math.sin(i*2.4+t*3)*7,ly-u*(26+30*k),2.4*(1-u)+.8,0,Math.PI*2);X.fill()}
+  if(th.g==='tap'){const f=clp((t-th.hs)/.3,0,1);X.strokeStyle='rgba(255,236,170,'+(.5+.5*f)+')';X.lineWidth=2;X.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,r=4+10*f;X.moveTo(lx+Math.cos(a)*3,ly+Math.sin(a)*3);X.lineTo(lx+Math.cos(a)*r,ly+Math.sin(a)*r)}X.stroke();X.restore();return}   
+  if(th.g==='rel'&&t>=th.ti-.2){const f=1-clp((t-th.ti+.2)/.3,0,1);X.fillStyle='rgba(255,246,206,'+(.9*f)+')';X.beginPath();X.arc(lx,ly,6+6*f,0,Math.PI*2);X.fill()}
+  X.restore()}
 function roseBurst(c,p,d,seed){if(d<0||d>1.3)return;shieldHit(c,d);
   if(d<.18){const k=1-d/.18;c.save();c.globalCompositeOperation='screen';gl(c,p[0],p[1],90*k+20,'255,236,230',.9*k);c.restore();star(c,p[0],p[1],70*k,10,.2,'rgba(246,235,226,.9)',.4);star(c,p[0],p[1],34*k,10,.6,'#fffbea',.4)}
   for(let i=0;i<2;i++){const q=clp((d-i*.08)/.5,0,1);if(q>0&&q<1){c.save();c.strokeStyle='rgba(246,220,214,'+(1-q)+')';c.lineWidth=5*(1-q)+1;c.beginPath();c.arc(p[0],p[1],14+90*ez(q),0,TAU);c.stroke();c.restore()}}
@@ -3506,7 +3514,7 @@ reg('ronde',5.6,(c,lt,T)=>{
   const Q=DF(T3.ronde),H_=Q.H,sw=sm(pg(lt,.2,.9))*(1-sm(pg(lt,1.2,1.8))),A=armsRest(T);A.L.fi=L2(A.L.fi,[-300,-30],sw);A.R.fi=L2(A.R.fi,[290,-30],sw);
   if(H_[1]){const s2=bump(lt,H_[1][0]-.8,H_[1][0]-.4,H_[1][0]);A.R.fi=L2(A.R.fi,[300,-60],s2)}
   sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,Q.sw?[Q.sw]:[],H_),over:c=>{const r=rnd(12);
-    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b)),blow=lt-b;if(lt<a-(w?.6:1))return;
+    H_.forEach(([a,b],w)=>{const lift=w?pg(lt,a-.6,a):pg(lt,.5,1.3),tight=ez(pg(lt,w?a-.4:1.1,b-.25)),blow=lt-(b-.2);   if(lt<a-(w?.6:1))return;
       for(let i=0;i<90;i++){const a0=r()*TAU,sp=2.2+r(),hh=r()*170,s=8+r()*6,col=LEAF[i%4];
         if(blow>=0){const v=blow,an=a0+T*sp,R_=DOME+10+v*420*(.6+r()*.6);if(v<1.2&&(!H_[w+1]||lt<H_[w+1][0]-.6))leaf(c,VX+Math.cos(an)*R_,GYW-20-hh*.6-v*80*r(),s,an*3,col);continue}
         const R_=lerp(300,DOME+12,tight)*(1+.06*Math.sin(i)),an=a0+T*sp*(1+tight),y=lerp(GYW+4,GYW-20-hh*.75,Math.min(1,lift*1.4)),x=lerp(w?VX+Math.cos(an)*360:STX-200+r()*300,VX+Math.cos(an)*R_,Math.min(1,lift*1.2));
@@ -4073,7 +4081,7 @@ const SFX_MASTER=.7;
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8};
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
-  charge:[['charge',.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
+  charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
   launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.45]],
   barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.3]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.5]],
   sprout:[['racines',.22,[.9,1.1]]],seed:[['graine',.35]],burn:[['allumage',.3]],
@@ -4193,6 +4201,7 @@ function sfxStep3(){
   if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=SP.p1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
+    if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx('holdNow')}}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;
