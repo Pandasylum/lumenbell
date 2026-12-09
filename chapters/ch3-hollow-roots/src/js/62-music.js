@@ -40,13 +40,15 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';   /* la carte de texte d'entrée garde la musique de la phase : pas de coupure */
+    const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';
     return m==='card'?'menu':null}
+  /* entrée de combat (scène d'entrée et carte de texte d'entrée) : pas de musique, seulement l'ambiance de la phase */
+  const entry=()=>{const m=S.mode;return m==='intro'||(m==='card'&&S.introCard)};
   const NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   function scenes(){
     try{const w=wantKey(),sc=GRP[w]||'menu';
       LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');
-      if(w!==key){if(w)play(w);else stop()}ambStep(w)}catch(e){}}
+      const wm=w&&entry()?null:w;if(wm!==key){if(wm)play(wm);else stop()}ambStep(w)}catch(e){}}
   setInterval(tick,100);setInterval(scenes,250);
   return{play,stop,tierSrc(f){tierSrc=f},get cur(){return key},get file(){return tr?tr.f.n:null}};
 })();
