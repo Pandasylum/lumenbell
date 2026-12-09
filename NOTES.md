@@ -106,3 +106,5 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 8 déc. : LB.fit (shared/js/28-ui.js) remplace la largeur fixe 960 px du bloc de combat par un zoom CSS (--fit) ; mobile inchangé, menu/réglages en zoom inverse. Canvas toujours 960×dpr (un peu plus doux en grand plein écran).
 - 8 déc. : C3 P1 : les égarés grognent à leur transformation dans la cinématique d'entrée ; grognements de fond plus forts (.5), plus fréquents (4 à 8 s).
 - 9 déc. (C3, tenir/relâcher) : LB.HERO_T.release (shared/js/16-hero.js) = charge 0,25 s + fatigue 3 / 2,5 / 2 s par difficulté (table commune, plus de DG.hold ni de cap par sort ; Brame : brameFrom par difficulté) ; une fois chargé on relâche jusqu’à la fatigue ; jugement = LB.hero.judgeRelease. Appui refusé inchangé. C2 aligné (fatMax = valeur commune).
+- 2026-12-09 · nettoyage : retrait de 4 fonctions mortes du C3 (bone, knot, ivy, restPose) ; site/ régénéré. Candidats docs/fichiers listés à Kevin, non touchés.
+- 2026-12-09 : BALANCE, PERF-MOBILE et C3-FICHE-MODELE déplacés dans archives/docs (accord Kevin).

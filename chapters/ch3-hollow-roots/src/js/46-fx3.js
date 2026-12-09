@@ -215,9 +215,6 @@ function spores(c,x,y,d,tx){if(d<0||d>.8)return;const r=rnd(x|0),v=d/.8;for(let 
   c.fillStyle='rgba(226,220,170,'+(.8*(1-v))+')';c.beginPath();c.arc(px,py,2+r()*3,0,TAU);c.fill()}}
 /* luciole : petit point de sève, lueur courte (sprite ≤ 18 px) */
 function firefly(c,x,y,a){if(a<=0)return;c.fillStyle='rgba(185,207,90,'+(.25*a)+')';c.beginPath();c.arc(x,y,9,0,TAU);c.fill();c.fillStyle='rgba(235,250,170,'+a+')';c.beginPath();c.arc(x,y,3.2,0,TAU);c.fill()}
-/* lierre qui court sur un tracé (u : part posée), feuilles, fleurs (fl) */
-function ivy(c,P,u,fl,T){const n=Math.max(2,Math.round(P.length*u));const Q=P.slice(0,n);if(Q.length<2)return;c.strokeStyle='#2a3a1c';c.lineWidth=8;c.lineCap='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
-  c.strokeStyle='rgba(185,207,90,.5)';c.lineWidth=1.2;c.stroke();for(let i=1;i<Q.length;i+=2){const q=Q[i],sd=i%4?1:-1;leaf(c,q[0]+sd*8,q[1]-5,10,sd*.8+Math.sin(T*2+i)*.1,LEAFV[i%3]);if(fl>0&&i%4===1)blossom(c,q[0],q[1]-8,7,fl)}}
 
 /* difficulté : Facile / Normal / Difficile (aucune accélération : nombre d'éléments, pièges, maintiens) */
 const DF=o=>o[S.dk];
@@ -455,8 +452,7 @@ function onStaff(P,foot,a,s){const d=dir(a),h=[foot[0]+d[0]*s,foot[1]+d[1]*s],sh
 /* le bâton tenu en l'air (poses de la P2) */
 function held(P){const h=CHEF.toG(P,P.hN),sn=Math.sin(P.sa);return{a:P.sa,up:205,dn:lerp(150,cl(h[1]/sn,60,260),P.pl)}}
 /* pose finale : à genoux contre son bâton planté, éteint */
-const REST_FOOT=[-70,0],REST_A=-1.3;
-function restPose(T,eyes){const P=Object.assign({},kneelP,{eyes:eyes||0,rg:0,brk:true,jaw:.15,hd:.7+Math.sin(T*.5)*.01});const st=onStaff(P,REST_FOOT,REST_A,150);return{P,st}}
+const REST_FOOT=[-70,0];
 function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
 /* cercle de racines qui s'allume au sol autour du pied de la tour (n : part allumée 0 à 1, fl : éclat) */
 function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';

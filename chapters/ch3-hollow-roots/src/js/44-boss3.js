@@ -245,12 +245,6 @@ const ARM_L1=108,ARM_L2=132;
 function armIK(sh,fi,hint){let dx=fi[0]-sh[0],dy=fi[1]-sh[1],d=Math.hypot(dx,dy)||1;const mx=ARM_L1+ARM_L2-2;if(d>mx){fi=[sh[0]+dx/d*mx,sh[1]+dy/d*mx];dx=fi[0]-sh[0];dy=fi[1]-sh[1];d=mx}
   const a=(ARM_L1*ARM_L1-ARM_L2*ARM_L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,ARM_L1*ARM_L1-a*a)),ux=dx/d,uy=dy/d,P=[sh[0]+ux*a,sh[1]+uy*a];
   const e1=[P[0]-uy*h,P[1]+ux*h],e2=[P[0]+uy*h,P[1]-ux*h],d1=Math.hypot(e1[0]-hint[0],e1[1]-hint[1]),d2=Math.hypot(e2[0]-hint[0],e2[1]-hint[1]);return{el:d1<d2?e1:e2,fi}}
-function bone(c,a,b,w0,w1,P,bow,vein,seed){const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,mm=[m[0]-dy/l*bow,m[1]+dx/l*bow],Q=bzp(a,mm,b,10),p=polyP(strip(Q,w0,w1,1));
-  const x0=Math.min(a[0],b[0])-w0,y0=Math.min(a[1],b[1])-w0,x1=Math.max(a[0],b[0])+w0,y1=Math.max(a[1],b[1])+w0;
-  mass(c,p,[x0,y0,x1-x0,y1-y0],[.1,-1],P,{d1:3,d2:12,brush:false,rw:1.8,ra:.5,paint:c=>{c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2.2;for(let s=-1;s<=1;s+=2){c.beginPath();Q.forEach((q,j)=>{const o=s*w0*.18*(1-j/12)+Math.sin(j*1.1+seed)*2;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}
-    if(vein>0){c.strokeStyle='rgba(156,194,58,'+vein+')';c.lineWidth=1.6;c.beginPath();Q.forEach((q,j)=>{const o=Math.sin(j*1.3+seed)*3;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}}})}
-function knot(c,p,r,P,seed){const n=[];for(let i=0;i<7;i++){const a=i/7*TAU+seed,q=r*(.85+.25*Math.sin(i*2.3+seed));n.push([p[0]+Math.cos(a)*q,p[1]+Math.sin(a)*q*.9])}
-  mass(c,smooth(n),[p[0]-r-4,p[1]-r-4,2*r+8,2*r+8],[.1,-1],P,{d1:2.5,d2:10,n:16,seed:seed*10|0,ang:-1.2,len:9,rw:1.6,ra:.5})}
 /* le bras d'un seul tenant : os du bras, coude, avant-bras et poing fondus en UNE masse (un seul aplat, un seul liseré, pas de jointure raccrochée) */
 function limb(c,sh,el,fi,sd,P,vein,dir){const bz=(a,b,bow)=>{const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return bzp(a,[m[0]-dy/l*bow,m[1]+dx/l*bow],b,10)},
   Q1=bz(sh,el,sd*6),Q2=bz(el,fi,-sd*5),a0=Math.atan2(dir[1],dir[0]),kn=[];

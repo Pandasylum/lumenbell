@@ -682,3 +682,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : fin de la phase I plus courte (8,4 s au lieu de 10) et le Veilleur reste éclairé au plan final ; en phase II, quand tu repousses la Boule, elle revient violemment sur la tête du chef puis rebondit dans le tas.
 - C3 : si tu lâches ou rates un sort à tenir (phases I, II, III), le dôme se fend et retombe en morceaux sur le Veilleur ; en phase II la ronce est jetée par un égaré qui lève le bras.
 - C3 P3 : quand un tenir est raté ou épuisé, le sort continue son geste sur le Veilleur (semis, ronde, bougie, branche, lucioles, rafale…) puis le dôme casse.
+- Nettoyage : rien ne change à l'écran (code mort du C3 retiré).
