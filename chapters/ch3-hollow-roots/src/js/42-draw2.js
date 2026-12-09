@@ -87,13 +87,13 @@ function spike(x,y,u,s,seed){if(u<=0||u>=.14)return;const g=E3(u/.08);/* la raci
 /* racine rampante : une vraie racine d'écorce qui avance en ondulant, grosse à la base, effilée à la pointe, avec ombre au sol, dos clair, nœuds, radicelles et un filet de sève */
 /* sort « ronce » (phase II) : un égaré de la masse la jette de la main, une ronce épineuse jaillit en jet dans les airs jusqu'au Veilleur (d : temps avant l'impact ; départ à -0,75, impact à 0) */
 /* l'égaré qui la lance : tiré au hasard dans le lot au premier sort de la série, il lève le bras (raise) et la ronce part de sa main (HANDPOS, relevée au dessin) */
-const HANDPOS={},THROWERS=[0,1,2,4,6,3,5];
+const HANDPOS={},THROWERS=[1,2,6];   /* les trois égarés de devant, têtes à gauche de la masse */
 const throwerOf=th=>{if(th.eg==null)th.eg=THROWERS[Math.floor(Math.random()*THROWERS.length)];return th.eg};
-const raiseOf=(i,t)=>{if(S.ph!==2||S.mode!=='play')return 0;let r=0;for(const th of S.th){if(th.k!=='racine'&&th.k!=='etr'&&th.k!=='trap'||th.res==='skip'||throwerOf(th)!==i)continue;const d=t-th.ti;if(d>-1&&d<.4)r=Math.max(r,E3(clp((d+1)/.25,0,1))*(1-E3(clp((d+.7)/.35,0,1))*.9))}return r};
+const raiseOf=(i,t)=>{if(S.ph!==2||S.mode!=='play')return 0;let r=0;for(const th of S.th){if(th.k!=='racine'&&th.k!=='etr'&&th.k!=='trap'||th.res==='skip'||throwerOf(th)!==i)continue;const d=t-th.ti;if(d>-1.2&&d<.4)r=Math.max(r,E3(clp((d+1.2)/.42,0,1))*(1+.05*Math.sin(d*40)*clp((d+1.2)/.4,0,1))*(1-E3(clp((d+.7)/.3,0,1))*.9))   /* annonce : le bras monte en tremblant de -1,2 à -0,8, se détend au jet (-0,7) */}return r};
 const HAND_EG=th=>HANDPOS[throwerOf(th)]||[EG[0].to[0]-30,EG[0].to[1]-90];
-function ronceJet(src,tgt,d,seed){if(d<-.8||d>.35)return;const r=rndS(seed),u=clp((d+.75)/.75,0,1),e=E3(u),ret=d>0?clp(d/.3,0,1):0,a=1-ret;
+function ronceJet(src,tgt,d,seed){if(d<-1||d>.35)return;const r=rndS(seed),u=clp((d+.75)/.75,0,1),e=E3(u),ret=d>0?clp(d/.3,0,1):0,a=1-ret;
   const mid=[lerp(src[0],tgt[0],.5),Math.min(src[1],tgt[1])-70];
-  if(d<-.7){const g=clp((d+.8)/.1,0,1);X.save();X.translate(src[0],src[1]);X.scale(.4*g,.4*g);ronce(X,0,0,g,d*8,seed,0);X.restore();return}
+  if(d<-.7){const g=clp((d+1)/.3,0,1);X.save();X.translate(src[0],src[1]);X.scale(.4*g,.4*g);ronce(X,0,0,g,d*8,seed,0);X.restore();return}
   const Q=[],n=22,tail=ret;for(let i=0;i<=n;i++){const v=lerp(tail,1,i/n)*e,p=bz2(src,mid,tgt,v),w=Math.sin(i*.8+d*26)*4*(1-v*.6);Q.push([p[0],p[1]+w])}
   X.save();X.globalAlpha=a;
   /* même dessin que les ronces qui ceinturent la masse (binds) : tige '#241a10', liseré clair, filet vert, piques sombres */
