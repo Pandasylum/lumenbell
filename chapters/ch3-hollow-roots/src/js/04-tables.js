@@ -43,7 +43,7 @@ const SP={p1:{
   final:{easy:['ecorce','cortege','roses','ecorce','promeneur'],normal:['ecorce','cortege','roses','liane','ecorce','promeneur'],
          hard:['ecorce','cortege','roses','liane','ecorce','roses','cortege','promeneur']},   /* 5 / 6 / 8 éléments ; les épines du dernier assaut portent toujours une rose */
   riposte:{dur:1.05,durRage:1.6,hit:.42,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; durRage : riposte des contres de rage, plus longue (pause, jamais un rythme) */
-  ko:{end:10},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
+  ko:{end:8.4},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
      arrive : renforts, ils entrent en villageois (walk), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; delay, step = départs */
@@ -74,7 +74,7 @@ const SP={p1:{
   final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
   lag:{marcheur:.25,fouet:.25,racine:.25,boule:.65,rage:.25},   /* départ du contre après la dernière menace résolue (planche : 3,85 / 2,5 / 2,5 / 5,3 / 4,75) */
-  fx:{keep:2.2,len:{onde:1.6,ray:1.4,eclats:1.4,rage:3.2,ult:3.4}},
+  fx:{keep:2.2,len:{boule:1.6,onde:1.6,ray:1.4,eclats:1.4,rage:3.2,ult:3.4}},
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */

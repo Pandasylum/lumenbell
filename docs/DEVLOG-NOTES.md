@@ -678,3 +678,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Au début de la P1 du C3, les égarés grognent en se transformant, et on les entend davantage pendant le combat.
 
 - Chapitre III : tenir puis relâcher suit désormais les valeurs communes (charge, tenue la plus longue) du moteur partagé ; le tutoriel « Relâcher » montre le même geste.
+
+- C3 : fin de la phase I plus courte (8,4 s au lieu de 10) et le Veilleur reste éclairé au plan final ; en phase II, quand tu repousses la Boule, elle revient violemment sur la tête du chef puis rebondit dans le tas.
+- C3 : si tu lâches ou rates un sort à tenir (phases I, II, III), le dôme se fend et retombe en morceaux sur le Veilleur ; en phase II la ronce est jetée par un égaré qui lève le bras.
