@@ -1,6 +1,6 @@
 # Ajouter un chapitre (checklist technique, valable pour le C3)
 
-Prérequis : la fiche C3 (`docs/C3-FICHE-MODELE.md`, copiée en `docs/C3-FICHE.md`) est validée par Kevin. Un lot par session.
+Prérequis : la fiche C3 (modèle archivé : `archives/docs/C3-FICHE-MODELE.md`) est validée par Kevin. Un lot par session.
 
 ## Points à toucher (dans cet ordre)
 1. `chapters/ch3-<nom>/` : copier la structure de `ch2-silent-bells` (`chapter.json`, `NOTES.md`, `src/parts.txt`, `src/page/`, `src/js/`). `chapter.json` = `{id, title, dist, zip}`. Ordre d'assemblage dans `src/parts.txt` : `@shared` pour le moteur commun. `build/assemble.py` découvre le chapitre tout seul.
