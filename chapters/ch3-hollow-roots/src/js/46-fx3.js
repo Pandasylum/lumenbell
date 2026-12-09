@@ -82,7 +82,7 @@ function gather(c,lt,a,b,seed,st){const G=GSTY[st]||GSTY.leaf,e=b-.2,r=rnd(seed|
   for(let i=0;i<30;i++){const a0=r()*TAU,sp=(r()<.5?-1:1)*(2+r()*1.5),s=4+r()*4,col=G.cols[i%G.cols.length],R0=150+r()*110,sk=r();
     if(lt<e){const u=ez(pg(lt,a+.2,e)),an=a0+lt*sp*(1+2.5*u),R_=lerp(R0,12+26*sk,u),cx=lerp(VX+40,BALL[0],u),cy=lerp(GYW-40,BALL[1],u);c.fillStyle=col;c.save();c.translate(cx+Math.cos(an)*R_,cy+Math.sin(an)*R_*.8);c.rotate(an*3);chip(c,G.sh,s);c.restore()}
     else{const d=lt-e,an=a0,R_=20+d*(420+r()*260);c.globalAlpha=Math.max(0,1-d/.7);c.fillStyle=col;c.save();c.translate(BALL[0]+Math.cos(an)*R_,BALL[1]+Math.sin(an)*R_*.8+d*d*120);c.rotate(an*3+d*8);chip(c,G.sh,s);c.restore();c.globalAlpha=1}}}
-function releaseFx(c,lt,holds,own){for(const [a,b] of holds||[]){if(own!==1&&own!==0)gather(c,lt,a,b,b*10,own);const d=lt-b;if(d>=0&&d<.5){c.strokeStyle='rgba(255,224,138,'+(1-d*2)+')';c.lineWidth=4;c.beginPath();c.arc(VX,GYW,DOME+d*160,Math.PI,0);c.stroke();shards(c,VX+DOME-10,GYW-70,d,14,[B3.AMB[1],B3.AMB[2],'#5a4630'],280,b*10|0)}}}
+function releaseFx(c,lt,holds,own){for(const [a,b] of holds||[]){if(own!==1&&own!==0)gather(c,lt,a,b,b*10,own);const d=lt-b;if(d>=0&&d<.5&&CRX()>=99){c.strokeStyle='rgba(255,224,138,'+(1-d*2)+')';c.lineWidth=4;c.beginPath();c.arc(VX,GYW,DOME+d*160,Math.PI,0);c.stroke();shards(c,VX+DOME-10,GYW-70,d,14,[B3.AMB[1],B3.AMB[2],'#5a4630'],280,b*10|0)}}}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 /* ===================== contre fantastique (rendu du C1 : orage, foudre bleu-blanc, sol fendu en étoile, onde) ===================== */
 /* charge à la lanterne, la nuit tombe et l'orage roule sur la lune ; l'ambre part (cloche / éclats / rayon / tir) et frappe la blessure ;
