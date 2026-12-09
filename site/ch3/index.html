@@ -3657,8 +3657,8 @@ reg('luc',5.6,(c,lt,T)=>{
   const Q=DF(T3.luc),taps=Q.s.concat(Q.a),H_=Q.E?[Q.E]:[],low=ez(pg(lt,.8,1.2))*(1-sm(pg(lt,2.4,2.8))),up=Q.a.length?bump(lt,2.5,2.8,3.8):0,jab=jabOf(lt,Q.s),P=Object.assign(stagCombo(lt,T,{pal:2}),LOWER(low*.5,jab*.6));P.head+=.25*up;P.vein=.4;
   const path=(ti,i,v,over)=>over?bzp(ANTC,[ANTC[0]-120,-80],[VX+30,GYW-150],12)[Math.round(ez(v)*12)]:[lerp(ANTC[0],SHIELD[0]+12,ez(v)),lerp(ANTC[1],SHIELD[1]-10+(i%2?16:-12),ez(v))-Math.sin(v*Math.PI)*50];
   frame(c,T,{shell:1,debris:99,under:c=>armDown(c,1),hero:heroCombo(lt,taps,H_),boss:c=>stag(c,P),
-    over:c=>{const r=rnd(5),swarm=Q.E?pg(lt,Q.E[0]-.6,Q.E[0]):0,scat=Q.E?pg(lt,Q.E[1],Q.E[1]+.6):0;for(let i=0;i<26;i++){const g=pg(lt,r()*.6,.6+r()*.5),a=T*(1+r())+i,R_=40+r()*50,hx=ANTC[0]+Math.cos(a)*R_,hy=ANTC[1]+Math.sin(a*1.3)*R_*.5-low*20,sx=200+r()*700,sy=60+r()*300;
-        let x=lerp(sx,hx,ez(g)),y=lerp(sy,hy,ez(g));if(swarm>0){const ad=a*2,dd=lerp(DOME+30,DOME+4,swarm);x=lerp(x,VX+Math.cos(ad)*dd,ez(swarm));y=lerp(y,GYW-50+Math.sin(ad)*dd*.6,ez(swarm))}if(scat>0){x+=Math.cos(a)*scat*400;y-=scat*200}firefly(c,x,y,g*(.6+.4*Math.sin(T*6+i))*(1-scat))}
+    over:c=>{const r=rnd(5),swarm=Q.E?pg(lt,Q.E[0]-.6,Q.E[0]):0,scat=Q.E?pg(lt,Q.E[1],Q.E[1]+.6):0,cv=CRX(),cd=cv<99&&lt>=cv?lt-cv:-1;for(let i=0;i<26;i++){const g=pg(lt,r()*.6,.6+r()*.5),a=T*(1+r())+i,R_=40+r()*50,hx=ANTC[0]+Math.cos(a)*R_,hy=ANTC[1]+Math.sin(a*1.3)*R_*.5-low*20,sx=200+r()*700,sy=60+r()*300;
+        let x=lerp(sx,hx,ez(g)),y=lerp(sy,hy,ez(g));if(swarm>0){const ad=a*2,dd=lerp(DOME+30,DOME+4,swarm);x=lerp(x,VX+Math.cos(ad)*dd,ez(swarm));y=lerp(y,GYW-50+Math.sin(ad)*dd*.6,ez(swarm))}let sc=scat,fa=1-scat;if(cd>=0){sc=0;x=lerp(x,VX+Math.cos(a*2)*30,ez(pg(cd,0,.4)));y=lerp(y,GYW-50+Math.sin(a*2)*25,ez(pg(cd,0,.4)))+cd*cd*120;fa=1-pg(cd,.4,.8)}if(sc>0){x+=Math.cos(a)*sc*400;y-=sc*200}firefly(c,x,y,g*(.6+.4*Math.sin(T*6+i))*fa)}
       Q.s.forEach((ti,i)=>{const v=pg(lt,ti-.45,ti);if(v>0&&v<1)for(let k=0;k<5;k++){const p=path(ti,i,Math.max(0,v-k*.04),0);firefly(c,p[0],p[1],1-k*.18)}});
       Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);if(v>0&&v<1)for(let k=0;k<6;k++){const p=path(ti,i,Math.max(0,v-k*.03),1);firefly(c,p[0],p[1],1-k*.15)}});
       hitFx(c,lt,taps,81);releaseFx(c,lt,H_,'fly')}})});
@@ -3670,7 +3670,7 @@ reg('bois',5.6,(c,lt,T)=>{
   const E=DF(T3.bois),taps=E.filter(e=>e[0]==='b').map(e=>e[1]),H_=E.filter(e=>e[0]==='h').map(e=>[e[1],e[2]]),low=ez(pg(lt,.3,.9))*(1-sm(pg(lt,4.7,5.4))),P=Object.assign(stagCombo(lt,T,{pal:2}),LOWER(low*1.15,0));P.vein=low*.5;
   frame(c,T,{shell:1,debris:99,under:c=>armDown(c,1),hero:heroCombo(lt,taps,H_),boss:c=>stag(c,P),shake:bump(lt,.85,.9,1.2)*3,
     mid:c=>{chunks(c,CLODS,lt-.9);taps.forEach(ti=>{const d=lt-ti;if(d>-.45&&d<.5){if(d<0){c.strokeStyle='rgba(185,207,90,.85)';c.lineWidth=2.4;c.beginPath();c.moveTo(SHIELD[0]-30,GYW+8);c.lineTo(SHIELD[0]-10,GYW+2);c.lineTo(SHIELD[0]+12,GYW+9);c.stroke()}else sapling(c,SHIELD[0]-4,GYW+8,Math.min(1,d/.12)*(1-pg(d,.3,.5)),bump(d,0,.06,.3),T,ti*10|0)}});
-      H_.forEach(([a,b])=>branchArc(c,ez(pg(lt,a-.25,a+.65))*(lt<b?1:0),T))},
+      H_.forEach(([a,b])=>{const cv=CRX(),k=cv<99&&lt>=cv?1:0;if(k){c.save();c.translate(0,26*ez(pg(lt,cv,cv+.35)));branchArc(c,1,T);c.restore()}else branchArc(c,ez(pg(lt,a-.25,a+.65))*(lt<b?1:0),T)})},
     over:c=>{H_.forEach(([a,b])=>{const br=lt-b;if(br>=0&&CRX()>=99)shards(c,VX,GYW-DOME,br,18,['#1e2116','#2c2c1d'].concat(LEAFV),300,91+a*10|0);});hitFx(c,lt,taps,93);releaseFx(c,lt,H_,'thorn')}})});
 
 
