@@ -10,8 +10,8 @@ const CH=(()=>{
   const seg=(a,b,w0,w1,f,rim,bend)=>{const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,k=bend||0;limb(a,[m[0]-dy/l*k,m[1]+dx/l*k],b,w0,w1,f,rim)};
   /* ---------- ramures : deux merrains, andouillers aux jointures, mousse pendue. Repère de la tête. ---------- */
   /* merrain = une courbe lisse (rib) ; andouillers = membres de l'égaré. Coordonnées « debout » : le repère annule l'inclinaison de la tête. */
-  const BN={base:[-10,-22],pts:[[-36,-50],[-74,-70],[-104,-98],[-116,-136]],w:[24,5],tines:[[.16,-2.85,46,12],[.42,-1.45,72,11],[.68,-1.6,60,9],[1,-2.2,36,6],[1,-1.25,30,5]]};
-  const BF={base:[8,-24],pts:[[34,-52],[72,-72],[100,-100],[110,-138]],w:[22,5],tines:[[.18,-2.55,40,11],[.44,-1.75,70,10],[.7,-1.95,58,8],[1,-1.0,32,5],[1,-2.0,28,4.5]]};
+  const BN={base:[-12,-31],pts:[[-36,-50],[-74,-70],[-104,-98],[-116,-136]],w:[24,5],tines:[[.16,-2.85,46,12],[.42,-1.45,72,11],[.68,-1.6,60,9],[1,-2.2,36,6],[1,-1.25,30,5]]};
+  const BF={base:[8,-32],pts:[[34,-52],[72,-72],[100,-100],[110,-138]],w:[22,5],tines:[[.18,-2.55,40,11],[.44,-1.75,70,10],[.7,-1.95,58,8],[1,-1.0,32,5],[1,-2.0,28,4.5]]};
   const smooth=(P,n)=>{const R=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
     for(let k=0;k<n;k++){const u=k/n,u2=u*u,u3=u2*u;R.push([0,1].map(d=>.5*((2*p1[d])+(-p0[d]+p2[d])*u+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*u2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*u3)))}}R.push(P[P.length-1]);return R};
   function bud(p,t,n,rg){if(rg<=.02){dt(p[0],p[1],1.4,'rgba(185,207,90,.35)');return}const b=.6+.4*beat(t+n*.07);
@@ -23,6 +23,7 @@ const CH=(()=>{
     B.tines.forEach(([u,ang,len,w],n)=>{if(front&&brk&&n===2)return;const a=at(u),e=[a[0]+Math.cos(ang)*len,a[1]+Math.sin(ang)*len],c=[a[0]+Math.cos(ang+.3)*len*.55,a[1]+Math.sin(ang+.3)*len*.55];
       limb(a,c,e,w,1.2,mid,RIM(front?.55:.32));if(rg>.02)line([bz(a,c,e,.25),bz(a,c,e,.9)],SAPc(rg*.8),1.2);bud(e,t,n+ph,rg)});
     rib(P,B.w[0],B.w[1],mid,RIM(front?.6:.35));
+    el(B.base[0],B.base[1]+2,B.w[0]*.78,B.w[0]*.55,mid,-.3);line([[B.base[0]-B.w[0]*.6,B.base[1]-2],[B.base[0]+B.w[0]*.2,B.base[1]-B.w[0]*.5]],RIM(front?.5:.28),1.4);   /* nœud de racine : la ramure sort du capuchon, plus de coupe nue sur le front */
     if(rg>.02)line(P.filter((q,i)=>i%2===0),SAPc(rg*(.6+.4*beat(t))),1.6);
     bud(P[N],t,ph+7,rg);
     [[.3,46],[.55,34],[.7,26],[.88,20]].forEach(([u,len],n)=>{const a=at(u),s=Math.sin(t*1.3+n+ph)*4*(1+rg*2),pts=[];for(let q=0;q<=6;q++){const v=q/6;pts.push([a[0]+s*v*v+Math.sin(v*5+n)*1.5,a[1]+v*len*(1-rg*.35)])}
@@ -119,6 +120,7 @@ const CH=(()=>{
     /* bras de devant : il tient le fouet de racine */
     const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
     seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
+    el(sN[0]+2,sN[1]-4,25,20,BARK[2],-.3);line([[sN[0]-20,sN[1]-6],[sN[0]-6,sN[1]-20],[sN[0]+14,sN[1]-22]],RIM(.5),1.8);line([[sN[0]-12,sN[1]+8],[sN[0]+10,sN[1]+14]],'rgba(0,0,0,.3)',2);for(let i=0;i<3;i++)line([[sN[0]-14+i*10,sN[1]+8],[sN[0]-16+i*10+Math.sin(t*1.4+i)*2,sN[1]+22+i*3]],MOSS[2-(i%2)],3);   /* épaulière d'écorce : le bras s'attache au collet */
     line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
     if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
     const St=o.staff;let top=null;

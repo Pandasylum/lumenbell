@@ -2047,8 +2047,8 @@ const CH=(()=>{
   const L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
   const rot=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
   const seg=(a,b,w0,w1,f,rim,bend)=>{const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,k=bend||0;limb(a,[m[0]-dy/l*k,m[1]+dx/l*k],b,w0,w1,f,rim)};
-  const BN={base:[-10,-22],pts:[[-36,-50],[-74,-70],[-104,-98],[-116,-136]],w:[24,5],tines:[[.16,-2.85,46,12],[.42,-1.45,72,11],[.68,-1.6,60,9],[1,-2.2,36,6],[1,-1.25,30,5]]};
-  const BF={base:[8,-24],pts:[[34,-52],[72,-72],[100,-100],[110,-138]],w:[22,5],tines:[[.18,-2.55,40,11],[.44,-1.75,70,10],[.7,-1.95,58,8],[1,-1.0,32,5],[1,-2.0,28,4.5]]};
+  const BN={base:[-12,-31],pts:[[-36,-50],[-74,-70],[-104,-98],[-116,-136]],w:[24,5],tines:[[.16,-2.85,46,12],[.42,-1.45,72,11],[.68,-1.6,60,9],[1,-2.2,36,6],[1,-1.25,30,5]]};
+  const BF={base:[8,-32],pts:[[34,-52],[72,-72],[100,-100],[110,-138]],w:[22,5],tines:[[.18,-2.55,40,11],[.44,-1.75,70,10],[.7,-1.95,58,8],[1,-1.0,32,5],[1,-2.0,28,4.5]]};
   const smooth=(P,n)=>{const R=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
     for(let k=0;k<n;k++){const u=k/n,u2=u*u,u3=u2*u;R.push([0,1].map(d=>.5*((2*p1[d])+(-p0[d]+p2[d])*u+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*u2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*u3)))}}R.push(P[P.length-1]);return R};
   function bud(p,t,n,rg){if(rg<=.02){dt(p[0],p[1],1.4,'rgba(185,207,90,.35)');return}const b=.6+.4*beat(t+n*.07);
@@ -2060,6 +2060,7 @@ const CH=(()=>{
     B.tines.forEach(([u,ang,len,w],n)=>{if(front&&brk&&n===2)return;const a=at(u),e=[a[0]+Math.cos(ang)*len,a[1]+Math.sin(ang)*len],c=[a[0]+Math.cos(ang+.3)*len*.55,a[1]+Math.sin(ang+.3)*len*.55];
       limb(a,c,e,w,1.2,mid,RIM(front?.55:.32));if(rg>.02)line([bz(a,c,e,.25),bz(a,c,e,.9)],SAPc(rg*.8),1.2);bud(e,t,n+ph,rg)});
     rib(P,B.w[0],B.w[1],mid,RIM(front?.6:.35));
+    el(B.base[0],B.base[1]+2,B.w[0]*.78,B.w[0]*.55,mid,-.3);line([[B.base[0]-B.w[0]*.6,B.base[1]-2],[B.base[0]+B.w[0]*.2,B.base[1]-B.w[0]*.5]],RIM(front?.5:.28),1.4);   
     if(rg>.02)line(P.filter((q,i)=>i%2===0),SAPc(rg*(.6+.4*beat(t))),1.6);
     bud(P[N],t,ph+7,rg);
     [[.3,46],[.55,34],[.7,26],[.88,20]].forEach(([u,len],n)=>{const a=at(u),s=Math.sin(t*1.3+n+ph)*4*(1+rg*2),pts=[];for(let q=0;q<=6;q++){const v=q/6;pts.push([a[0]+s*v*v+Math.sin(v*5+n)*1.5,a[1]+v*len*(1-rg*.35)])}
@@ -2141,6 +2142,7 @@ const CH=(()=>{
     X.restore();
     const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
     seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
+    el(sN[0]+2,sN[1]-4,25,20,BARK[2],-.3);line([[sN[0]-20,sN[1]-6],[sN[0]-6,sN[1]-20],[sN[0]+14,sN[1]-22]],RIM(.5),1.8);line([[sN[0]-12,sN[1]+8],[sN[0]+10,sN[1]+14]],'rgba(0,0,0,.3)',2);for(let i=0;i<3;i++)line([[sN[0]-14+i*10,sN[1]+8],[sN[0]-16+i*10+Math.sin(t*1.4+i)*2,sN[1]+22+i*3]],MOSS[2-(i%2)],3);   
     line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
     if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
     const St=o.staff;let top=null;
@@ -2851,7 +2853,7 @@ function drawOver(t){
   if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
-    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.fillStyle='rgba(2,10,8,'+(.5*d)+')';X.fillRect(0,0,W,H);X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
+    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
@@ -2865,6 +2867,7 @@ function drawScene(ctx2,now){
   else{bandIds(now);ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));
+  if(S.mode==='ko'){const E=P1.end,u=now-S.koT;if(u>E.plan-.3){X.fillStyle='rgba(2,10,8,'+(.5*ez(clp((u-E.plan+.3)/1.5,0,1)))+')';X.fillRect(-W,-H,3*W,3*H)}}   
   const L=drawHero(now);
   drawThreats(now,ov);drawEnd(now);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
