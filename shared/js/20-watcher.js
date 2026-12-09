@@ -519,6 +519,16 @@ LB.drawDome=(c,x,y,o)=>{
   c.fillStyle=`rgba(127,214,255,${Z.fill})`;c.beginPath();c.arc(x+jx,y+jy,Z.r,Math.PI,0);c.fill();
   c.strokeStyle=warn?`rgba(${Z.amber},${Z.lineA})`:`rgba(191,240,255,${Z.lineA})`;c.lineWidth=Z.line;c.stroke();c.restore();
 };
+/* Dôme brisé (tenir raté ou fatigue) : l'arc se fend en 9 morceaux qui retombent sur le Veilleur, avec des éclats ; sans halo ni flash.
+   LB.domeCrush(c, x, y, r, u, o) : (x, y) = pieds du Veilleur, r rayon, u avancement 0..1 (durée LB.DOME_CRUSH s) ; o.col couleur de l'arc "r,g,b" (défaut ambre), o.seed. */
+LB.DOME_CRUSH=.8;
+LB.domeCrush=(c,x,y,r,u,o)=>{if(u<=0||u>=1)return;o=o||{};const col=o.col||'255,214,120',al=1-u;c.save();c.lineCap='round';
+  for(let i=0;i<9;i++){const a0=Math.PI+i*Math.PI/9+.02,a1=a0+Math.PI/9-.04,w=.6+(i*37%10)/14,off=Math.max(0,u-.06)**2*190*w,dx=(i-4)*u*10;
+    for(const [lw,cl] of [[7,`rgba(10,7,4,${al})`],[3.4,`rgba(${col},${.95*al})`]]){c.strokeStyle=cl;c.lineWidth=lw;c.beginPath();c.arc(x+dx,y+off,r*(1-.12*u),a0,a1);c.stroke()}}
+  let sd=(o.seed||5)*9301+49297;const rn=()=>(sd=(sd*9301+49297)%233280)/233280;
+  for(let i=0;i<16;i++){const a=Math.PI+rn()*Math.PI,v=40+rn()*120,px=x+Math.cos(a)*r*.9+Math.cos(a)*v*u*.4,py=Math.min(y+4,y-Math.sin(-a)*r*.9+(u*u)*260*(.6+rn()*.6)),s=3+rn()*3;
+    c.fillStyle=i%3?`rgba(58,43,25,${al})`:`rgba(${col},${al})`;c.beginPath();c.moveTo(px,py-s);c.lineTo(px+s*.7,py);c.lineTo(px,py+s);c.lineTo(px-s*.7,py);c.closePath();c.fill()}
+  c.restore()};
 /* Silhouette du Veilleur des menus et des cinématiques (même tracé dans tous les chapitres) : le corps (chemin SVG, repère
    de l'écran 960 × 540, pieds en y = 455), repris par le fragment shared/svg/watcher-menu.svg des menus. drawWatcherSil la
    dessine sur un canvas : corps (sway = balancement, cisaillement depuis les pieds), bâton, halo (k, r, s = second arrêt), toit,

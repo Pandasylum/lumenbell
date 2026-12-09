@@ -317,12 +317,9 @@ function heroPose(t){const p=S.pl;
   return{pose:'idle',o:{}}}
 /* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = arc ambré devant le Veilleur (parfaite : plus grand, blanc, étincelles),
    tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
-function heroFeedback(t){const F=S.fb,B=S.domeBurst;
-  /* dôme écrasé : le tenir a échoué, l'arc se fend en morceaux qui retombent sur le Veilleur, éclats sombres (aucun halo) */
-  const Cr=S.crush;if(Cr){const u=(t-Cr.t0)/.8;if(u>=0&&u<1){X.save();X.lineCap='round';
-    for(let i=0;i<9;i++){const a0=Math.PI+i*Math.PI/9+.02,a1=a0+Math.PI/9-.04,w=.6+(i*37%10)/14,off=Math.max(0,u-.06)**2*190*w,dx=(i-4)*u*10;
-      for(const [lw,col] of [[7,'rgba(10,7,4,'+(1-u)+')'],[3.4,'rgba(255,214,120,'+.95*(1-u)+')']]){X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF+dx,HYF+off,DOMER*(1-.12*u),a0,a1);X.stroke()}}
-    X.restore();eclats(X,HXF,HYF-DOMER*.55,t-Cr.t0,16,[AMB[3],AMB[2],'#3a2b19'],240,(Cr.t0*10|0)+5,HYF+4)}}
+function heroFeedback(t){const F=S.fb;
+  /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
+  const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5});
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
     if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.strokeStyle='rgba(255,224,138,'+.9*(1-u)*a+')';X.lineWidth=4*(1-u)+1;X.beginPath();X.arc(HXF,HYF,r,Math.PI,0);X.stroke()}
     else{const cx=HXF+16,cy=HYF-80,r=GUARD_FX.r*(.85+.15*ez(u))*(F.perfect?1.25:1),w=GUARD_FX.w*(F.perfect?1.4:1);
@@ -330,7 +327,7 @@ function heroFeedback(t){const F=S.fb,B=S.domeBurst;
       X.strokeStyle=F.perfect?'rgba(255,251,234,'+(1-u)+')':'rgba(255,224,138,'+(1-u)+')';X.lineWidth=w*(1-.5*u);X.stroke();
       if(F.perfect)eclats(X,cx+r,cy,t-F.t0,GUARD_FX.sparks,[AMB[3],AMB[2],AMB[1]],160,(F.t0*10|0),HYF+4)}
     X.restore()}}
-  if(B!=null&&t-B<.3){const u=(t-B)/.3;X.save();X.globalAlpha=1-u;X.strokeStyle='rgba(255,190,90,.9)';X.lineWidth=2;X.setLineDash([14,10]);X.beginPath();X.arc(HXF,HYF,DOMER+60*u,Math.PI,0);X.stroke();X.restore()}}
+  }
 function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
   try{r=LB.drawWatcher(X,0,0,p.pose,t,p.o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
