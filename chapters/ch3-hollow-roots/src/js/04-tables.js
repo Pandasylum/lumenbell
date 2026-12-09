@@ -1,15 +1,16 @@
 /* ---------- tables du chapitre (secondes réelles ; règle 6 : aucun timing en dur ailleurs) ---------- */
 /* Pulsation de la berceuse : 0,45 s, identique en Facile, Normal et Difficile. Tous les impacts tombent sur un multiple. */
 const PULSE=.45;
+const REL=LB.HERO_T.release;
+const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
 /* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 30-p1.js), identiques au C1 et au C2.
-   floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée], hold = tenue maximale continue (FATIGUE),
-   holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
+   floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée],    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
 const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1};
 const DG={
-  easy:  {floor:.6, pause:[1.45,.95],hold:2.10,holdReq:.6},
-  normal:{floor:.75,pause:[1.20,.80],hold:1.46,holdReq:.6},
-  hard:  {floor:1.05,pause:[.95,.60], hold:1.24,holdReq:.6}
+  easy:  {floor:.6, pause:[1.45,.95],holdReq:.6},
+  normal:{floor:.75,pause:[1.20,.80],holdReq:.6},
+  hard:  {floor:1.05,pause:[.95,.60], holdReq:.6}
 };
 /* SP : sorts, rages et dernier assaut par phase (p1, p2, p3a, p3b), valeurs de la fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md (secondes réelles
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
@@ -17,8 +18,7 @@ const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
   guard:{normal:1.4,hard:1.5}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
-  holdMin:.25,                 /* charge : dès qu'on maintient (un simple tenir), la lumière se charge en holdMin s */
-  charge:2,                    /* puis la charge reste active charge s ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
+  /* min et fatigue de la tenue : LB.HERO_T.release (commun, shared/js/16-hero.js) ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
@@ -62,7 +62,6 @@ const SP={p1:{
   walk:1.5,                    /* le Marcheur de la ramure apparaît walk s avant le contact et avance jusqu'au Veilleur */
   gap:1.8,                     /* écart entre deux contacts d'un cortège de Marcheurs */
   tell:.8,press:.2,            /* racines tendues (tell), enfoncées (press) juste avant le premier coup */
-  holdMin:.25,charge:2,        /* comme la phase I : tenir holdMin s charge la lumière, elle reste active charge s */
   marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   /* Difficile : le dernier porte une racine tendue (tap) */
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
@@ -109,8 +108,8 @@ const SP={p1:{
   luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
   bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.35],['h',1.8,2.7],['b',3.15],['h',3.6,4.5]]},
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8],[2.7,3.6]],f:[4.95]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.7,3.15],big:4.05}},
-  brameFrom:1.2,
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.15}},
+  brameFrom:{easy:1.2,normal:1.35,hard:1.35},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; la tenue reste sous la fatigue commune (Normal 2,25 s, Difficile 1,8 s) */
   pool:['luc','bois','chg','brame'],
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},
   rage1c:{hold:[[1.35,2.25],[5.9,7.2]],stomps:[3.15,3.6],port:5.4},

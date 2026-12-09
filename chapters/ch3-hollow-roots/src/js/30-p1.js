@@ -85,9 +85,10 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
 function releaseEvent(d){const D=dgv();let best=null;
   for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
   if(!best)return;
-  if(best.learn){if(d>=P1.holdMin)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
-  if(d>(best.cap||P1.holdMin+P1.charge))return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
-  if(d>=P1.holdMin)okTh(best,Math.abs(gt-best.ti)<=D.perfect);
+  if(best.learn){if(d>=REL.min)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
+  const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
+  if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
+  if(j==='ok')okTh(best,Math.abs(gt-best.ti)<=D.perfect);
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + slack) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
    Ne touche pas à l'état du bouclier (S.pl) : tenir n'est pas parer. */
@@ -141,11 +142,11 @@ function update(dt){
   if(S.mode==='ko'){if(gt-S.koT>PHs().ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
-  if(S.held&&gt-S.pressT>Math.max(dgv().hold,P1.holdMin+P1.charge,capNow())&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.domeBurst=gt;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
+  if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.domeBurst=gt;$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   /* le Promeneur de l'apprentissage n'avance que tant qu'on maintient chargé, et attend devant le Veilleur */
-      if(S.held&&gt-S.pressT>=P1.holdMin&&gt>=th.t0+L.arrive)th.p=Math.min(1,(th.p||0)+dt/L.walk);
+      if(S.held&&gt-S.pressT>=REL.min&&gt>=th.t0+L.arrive)th.p=Math.min(1,(th.p||0)+dt/L.walk);
       th.ti=gt+(1-(th.p||0))*L.walk+1e-3;continue}
     if(th.k==='lianeR'&&th.par&&th.par.res&&th.par.res!=='ok'){th.res='skip';th.okT=gt;continue}   /* liane manquée : elle n'est pas au sol, pas de retour */
     if(th.g==='pass'){passStep(th);continue}

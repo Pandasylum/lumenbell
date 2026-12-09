@@ -14,6 +14,7 @@ LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.08},
   dodge:{act:.333,rec:.7,grace:.05,perf:.08},
   hold:{act:.333,rec:.7,grace:.06,perf:.08,drain:.36,regen:.38,broken:.9},
+  release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   /* tenir puis relâcher (Chapitre III) : tenir min s charge la lumière ; une fois chargé, on relâche à tout moment jusqu'à la fatigue (fatigue s de tenue continue, la même table dans tous les chapitres, selon la difficulté : le dôme cède, il faut relâcher). Un relâcher plus court ne repousse rien */
   deny:.25,                                         /* appui refusé : durée du retour rouge */
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
@@ -60,6 +61,8 @@ LB.hero={
   /* attaque arrêtée : retour à ready. Seul point de détection des gestes réussis (onglet Tuto, 30-tuto.js) : le geste est celui de la
      garde (block / dodge) ; held = vrai quand la garde tenue (dôme) vient de réussir, 'release' quand un relâcher (Chapitre III) vient de repousser le coup, sans changer le geste interne */
   stopped(p,held){p.s='ready';p.t=0;if(LB.tuto)LB.tuto.note(held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block')},
+  /* tenir puis relâcher : d = durée de la tenue, dk = difficulté (easy, normal, hard) ; 'short' (tap : rien), 'late' (au-delà de la fatigue : rien), 'ok' */
+  judgeRelease(d,dk){const R=LB.HERO_T.release;return d<R.min?'short':d>R.fatigue[dk]?'late':'ok'},
   /* l'arrêt est-il parfait (appui moins de perf avant l'impact) ? à appeler avant stopped ; now = date courante du chapitre */
   perfect(p,now){return p.s==='act'&&(now!=null?now-p.at:p.t)<=LB.hero.dur(p.g).perf},
   /* coup reçu : étourdissement raccourci pour pouvoir arrêter l'attaque suivante (écart = secondes avant elle, 99 sans suivante) ;
