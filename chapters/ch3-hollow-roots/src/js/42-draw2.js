@@ -96,11 +96,7 @@ function ronceJet(src,tgt,d,seed){if(d<-1||d>.35)return;const r=rndS(seed),u=clp
   if(d<-.7){const g=clp((d+1)/.3,0,1);X.save();X.translate(src[0],src[1]);X.scale(.4*g,.4*g);ronce(X,0,0,g,d*8,seed,0);X.restore();return}
   const Q=[],n=22,tail=ret;for(let i=0;i<=n;i++){const v=lerp(tail,1,i/n)*e,p=bz2(src,mid,tgt,v),w=Math.sin(i*.8+d*26)*4*(1-v*.6);Q.push([p[0],p[1]+w])}
   X.save();X.globalAlpha=a;
-  /* même dessin que les ronces qui ceinturent la masse (binds) : tige '#241a10', liseré clair, filet vert, piques sombres */
-  rib(Q.map(q=>[q[0]-2,q[1]+5]),15,8,'rgba(0,0,0,.35)',null);
-  rib(Q,14,7,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.55),1.6);
-  for(let i=2;i<Q.length-1;i+=3){const p=Q[i],q=Q[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),s2=i%2?1:-1,nx=-Math.sin(an)*s2,ny=Math.cos(an)*s2,L=11+r()*4;
-    qp([[p[0]-Math.cos(an)*3+nx*3,p[1]-Math.sin(an)*3+ny*3],[p[0]+nx*L+Math.cos(an)*4,p[1]+ny*L+Math.sin(an)*4],[p[0]+Math.cos(an)*3+nx*3,p[1]+Math.sin(an)*3+ny*3]],'#3a2b19')}
+  vineStem(Q,r);   /* même dessin que les ronces qui ceinturent la masse */
   const h=Q[Q.length-1],pv=Q[Q.length-2],ah=Math.atan2(h[1]-pv[1],h[0]-pv[0]);for(let k=-1;k<=1;k++){const aa=ah+k*.55;qp([[h[0]-Math.sin(aa)*4,h[1]+Math.cos(aa)*4],[h[0]+Math.cos(aa)*17,h[1]+Math.sin(aa)*17],[h[0]+Math.sin(aa)*4,h[1]-Math.cos(aa)*4]],'#3a2b19')}
   X.restore()}
 function ballDraw(x,y,r,rot,t){if(r<1)return;el(x+6,y+r*.08,r*1.05,r*.22,'rgba(0,0,0,.45)');dt(x,y-r,r,'#140e08');
