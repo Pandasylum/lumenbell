@@ -2211,7 +2211,7 @@ function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.len
   return plan(pool.map(nm=>[Math.random(),nm]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]),gt)}
 const learning=()=>S.ph===1&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
-function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;if(th.g==='rel'||th.g==='pass')S.crush={t0:gt};   
+function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;if(th.g==='rel'||th.g==='pass')S.crush={t0:gt,ser:th.ser};   
   S.shake=Math.max(S.shake,12);th.ser.fail=true;
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -2283,7 +2283,7 @@ function update(dt){
   if(S.mode==='ko'){if(gt-S.koT>PHs().ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   LB.hero.step(S.pl,dt,{gesture:'block'});
-  if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.crush={t0:gt};$('ward').classList.remove('down')}   
+  if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.crush={t0:gt,ser:S.ser};$('ward').classList.remove('down')}   
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   
@@ -3379,8 +3379,9 @@ const DEBRIS=makeChunks(404,26,STX,330,620,452,SPLIT_T,null);
 const CLODS=makeChunks(505,18,STX,470,520,440,.9,'#141a10');
 const TINE=[500,474],PIECE=[STX-250,STY-14];   
 const GS=()=>S,T3=Object.assign({},SP.p3a,SP.p3b),VIL={villageois};
-const SC={};let LY=null,CAV=999,RAGESC=false;
+const SC={};let LY=null,CAV=999,CRV=999,RAGESC=false;
 const reg=(nm,d,fn)=>{SC[nm]={d,fn,rage:/^(rage|ult)/.test(nm)}};
+const CRX=()=>CRV;   
 const CA=()=>CAV;                    
 function frame(c,T,F){LY={F}}
 const heroCombo=()=>null;            
@@ -3547,7 +3548,7 @@ const DF=o=>o[S.dk];
 
 
 const IVY=[-1,1].map(s=>{const P=[];for(let i=0;i<=30;i++){const v=i/30;if(v<.45){const u=v/.45;P.push([lerp(STX-150,VX+s*DOME*.95,u)+Math.sin(u*9)*8,GYW+6-Math.sin(u*Math.PI)*6])}else{const u=(v-.45)/.55,a=s<0?Math.PI-u*Math.PI*.5:u*Math.PI*.5;P.push([VX+Math.cos(a)*DOME,GYW-Math.sin(a)*DOME])}}return P});
-function bramble(c,u,T){if(u<=0)return;IVY.forEach((P,j)=>{const n=Math.max(2,Math.round(P.length*u)),Q=P.slice(0,n);c.strokeStyle='#22200f';c.lineWidth=7;c.lineCap='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]+Math.sin(i+j)*3):c.moveTo(q[0],q[1]));c.stroke();
+function bramble(c,u,T,sq){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{const n=Math.max(2,Math.round(P.length*u)),f=1-.1*sq,Q=P.slice(0,n).map((q,i)=>i>=P.length*.45?[VX+(q[0]-VX)*f,GYW+(q[1]-GYW)*f]:q);c.strokeStyle='#22200f';c.lineWidth=7+3*sq;c.lineCap='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]+Math.sin(i+j)*3):c.moveTo(q[0],q[1]));c.stroke();
   c.strokeStyle=DEC.RIM(.45);c.lineWidth=1.2;c.stroke();for(let i=2;i<Q.length;i+=2){const q=Q[i],sd=i%4?1:-1;c.fillStyle='#c9bd94';c.beginPath();c.moveTo(q[0]-3,q[1]);c.lineTo(q[0]+sd*4,q[1]-11);c.lineTo(q[0]+3,q[1]);c.fill()}})}
 
 
@@ -3559,9 +3560,10 @@ reg('semis',5.4,(c,lt,T)=>{
       if(fall>0&&fall<1)acorn(c,lerp(STX-80+i*20,x,fall),lerp(STY-300,GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(STX-60,VX+40,fr),lerp(STY-300,GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
-      if(rb<0)bramble(c,rg,T)},
+      const cv=CRX();   
+      if(cv<99){if(lt<cv+.9){c.save();c.globalAlpha=1-pg(lt,cv+.6,cv+.9);bramble(c,lt<cv?rg:1,T,ez(pg(lt,cv,cv+.4)));c.restore()}}else if(rb<0)bramble(c,rg,T)},
     over:c=>{if(sh>0)shards(c,STX-20,STY-330,lt-.2,10,LEAF,200,9);
-      if(rb>=0&&rb<.6)shards(c,VX,GYW-80,rb,22,['#22200f','#c9bd94'],300,19);hitFx(c,lt,hits,53);releaseFx(c,lt,H_,'thorn')}}})});
+      if(rb>=0&&rb<.6&&CRX()>=99)shards(c,VX,GYW-80,rb,22,['#22200f','#c9bd94'],300,19);hitFx(c,lt,hits,53);releaseFx(c,lt,H_,'thorn')}}})});
 
 
 reg('ronde',5.6,(c,lt,T)=>{
@@ -3786,7 +3788,7 @@ reg('reveil',RV.d,(c,lt,T)=>{
 
 function layers(t){const g=GS(),out=[];
   for(const sp of g.sps||[]){const Z=SC[sp.nm],lt=t-sp.st;if(!Z||lt<-.05||lt>Z.d)continue;
-    CAV=g.cfx&&g.cfx.ser===sp.ser?g.cfx.t0-sp.st:999;RAGESC=Z.rage;LY=null;Z.fn(null,lt,t);if(LY)out.push(LY)}
+    CAV=g.cfx&&g.cfx.ser===sp.ser?g.cfx.t0-sp.st:999;CRV=S.crush&&S.crush.ser===sp.ser?S.crush.t0-sp.st:999;RAGESC=Z.rage;LY=null;Z.fn(null,lt,t);if(LY)out.push(LY)}
   if(!out.some(l=>l.F.boss)){RAGESC=false;LY=null;CAV=999;
     if((g.part||1)===2)frame(null,t,{shell:1,debris:99,under:c=>armDown(c,1),boss:c=>stag(c,Object.assign({t,neck:Math.sin(t*.8)*.02,head:Math.sin(t*.6+1)*.03},{pal:2}))});
     else sceneStump(null,0,t,{});
