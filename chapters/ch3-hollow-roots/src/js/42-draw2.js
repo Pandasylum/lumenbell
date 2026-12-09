@@ -85,6 +85,11 @@ function spike(x,y,u,s,seed){if(u<=0||u>=.14)return;const g=E3(u/.08);/* la raci
   for(let i=0;i<4;i++){const r=RN(seed+i),a=-1.57+(i-1.5)*.32+(r-.5)*.2,h=(60+r*50)*g*s*(i===1||i===2?1.25:.8),b=[x+(i-1.5)*12*s,y+2],e=[b[0]+Math.cos(a)*h,b[1]+Math.sin(a)*h],m=L2(b,e,.5);
     limb(b,[m[0]+(i%2?6:-6),m[1]],e,16*s,1.5,i%2?'#1f160d':'#2e2214','rgba(214,214,160,.45)');line([L2(b,e,.15),L2(b,e,.8)],GREEN(.55*g),1.4)}}
 /* racine rampante : une vraie racine d'écorce qui avance en ondulant, grosse à la base, effilée à la pointe, avec ombre au sol, dos clair, nœuds, radicelles et un filet de sève */
+/* racine qui descend du bâton du chef, glisse le long de la masse et touche le sol (d : temps avant l'impact, de -0,95 à -0,5) ; le sillon prend le relais jusqu'au Veilleur */
+function rootDown(top,gx,d){const q=clp((d+.95)/.45,0,1);if(q<=0||d>-.45)return;const e=E3(q),Q=[],m=[lerp(top[0],gx,.3)-30,lerp(top[1],GY,.55)];
+  for(let j=0;j<=14;j++){const v=j/14*e,p=bz2(top,m,[gx,VY+2],v);Q.push([p[0]+Math.sin(v*14+d*9)*3,p[1]])}
+  if(Q.length<2)return;rib(Q.map(r=>[r[0]-3,r[1]+4]),12,7,'rgba(0,0,0,.4)',null);rib(Q,11,6,'#1d140b','rgba(214,214,160,.28)');rib(Q.map(r=>[r[0],r[1]-1.2]),6.5,3.6,'#33261a',null);
+  const t0=Q[Q.length-1];diamond(X,t0[0],t0[1],3,'#5f8a2a')}
 function furrow(x0,x1,u,y){if(u<=0)return;const xe=lerp(x0,x1,clp(u,0,1)),a=u>1?1-clp((u-1)/.5,0,1):1;if(a<=0)return;const dir=x1<x0?-1:1,n=Math.max(2,Math.ceil(Math.abs(xe-x0)/7)),P=[],B=[];
   for(let i=0;i<=n;i++){const x=lerp(x0,xe,i/n),h=Math.sin(x*.075+u*5)*4.5+Math.sin(x*.19)*1.2;P.push([x,y-8+h*.5-Math.abs(h)*.9]);B.push([x,y+Math.sin(x*.075+u*5)*1.5])}
   if(P.length<2)return;const w0=17,w1=8;
@@ -225,12 +230,15 @@ function draw(t){
   if(play){
     for(const th of S.th){if(th.res==='skip')continue;const d=t-th.ti,cols=th.res==='ok'?[VE[3],BK[2],BK[3]]:[VE[3],'#c33',BK[2]];
       if(th.k==='fouet'){if(d>=0&&d<.5){shieldHit(X,d);impactV(X,[VX+86,VY-70],d,cols,40+th.j)}}
-      else if(th.k==='racine'||th.k==='trap'){const j=th.j||0,x=VX+46+j*22;furrow(CR.hand[0]-30,VX+70,(d+.45)/.45,VY+2);spike(x,VY,d+.06,1,j*7);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
-      else if(th.k==='etr'){const x=VX+(th.side<0?-34:112);furrow(cxh-60,x,(d+.45)/.45,VY+4+th.i);spike(x,VY,d+.06,1.05,20+th.i*5);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-50],d,[cols[0],'#5f8a2a',cols[2]],60+th.i)}}
+      else if(th.k==='racine'||th.k==='trap'){const j=th.j||0,x=VX+46+j*22;rootDown(CR.top,cxh-90,d);furrow(cxh-90,VX+70,(d+.5)/.5,VY+2);spike(x,VY,d+.06,1,j*7);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
+      else if(th.k==='etr'){const x=VX+(th.side<0?-34:112);rootDown(CR.top,cxh-90,d);furrow(cxh-90,x,(d+.5)/.5,VY+4+th.i);spike(x,VY,d+.06,1.05,20+th.i*5);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-50],d,[cols[0],'#5f8a2a',cols[2]],60+th.i)}}
       else if(th.k==='gland'){const x0=VX+10+((th.i*47)%110),x1=VX+60+(th.i%2?18:-18),q=clp((t-(th.ti-.5))/.5,0,1);
         if(q>0&&d<0)gland(lerp(x0,x1,q),lerp(-20,VY-150,q*q),q*5+th.i);
         if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x1,VY-150],d,cols,70+th.i);eclats(X,x1,VY-150,d,8,['#5a3d1c','#2b1e12',AMB[2]],200,17+th.i,VY+2)}}}
-    if(gr&&gr.sp==='boule'){const u=gr.u,B=ballAt(u,CR.top);
+    if(gr&&gr.sp==='boule'){const u=gr.u;let B=ballAt(u,CR.top);
+      /* garde lâchée pendant le passage : la boule ne contourne plus le dôme, elle l'écrase sur le Veilleur */
+      const ms=S.th.find(x=>x.k==='pass'&&x.res==='miss'&&x.mT!=null&&t>=x.mT);
+      if(ms&&B.pass){const um=u-(t-ms.mT),B0=ballAt(um,CR.top),q=E3(clp((t-ms.mT)/.14,0,1)),tg=[VX+8,VY-30];B={p:[lerp(B0.p[0],tg[0],q),lerp(B0.p[1],tg[1],q)],r:BR*(1+.25*q),tether:1};if(t-ms.mT>.05)impactV(X,[VX+8,VY-70],t-ms.mT-.05,[VE[3],'#c33',BK[2]],85)}
       if(B.r>1&&!B.air){const sag=(1-B.tether)*90,m2=[(CR.top[0]+B.p[0])/2,Math.max(CR.top[1],B.p[1]-B.r)+sag-20],Q=[];for(let j=0;j<=16;j++)Q.push(bz2(CR.top,m2,[B.p[0],B.p[1]-B.r],j/16));rib(Q,6,4,'#1f160d',GREEN(.35+.4*B.tether))}
       ballDraw(B.p[0],B.air?B.p[1]+B.r*.3:B.p[1],B.r,-B.p[0]/BR,t)}
     for(const a of actors(t))a.fn()}
