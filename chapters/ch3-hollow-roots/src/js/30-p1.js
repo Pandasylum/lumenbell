@@ -116,7 +116,7 @@ function turn2(){
 const restOf=ser=>S.dk==='hard'&&ser&&ser.combo?P1.rest.hard:0;
 /* le contre d'une série : celui de son dernier sort ; rages et dernier assaut ont le leur */
 const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
-const CN2={marcheur:'onde',fouet:'ray',racine:'eclats',boule:'onde',vfinal:'onde'};
+const CN2={marcheur:'onde',fouet:'ray',racine:'eclats',boule:'boule',vfinal:'onde'};
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=gt+dgv().pause[1]+restOf(ser);return}
   if(S.ph===3){counter3(ser);return}
