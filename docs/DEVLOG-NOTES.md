@@ -684,3 +684,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P3 : quand un tenir est raté ou épuisé, le sort continue son geste sur le Veilleur (semis, ronde, bougie, branche, lucioles, rafale…) puis le dôme casse.
 - Nettoyage : rien ne change à l'écran (code mort du C3 retiré).
 - C3 : pendant les scènes d'entrée de combat (arrivée du boss, carte de texte d'entrée), plus de musique, seulement l'ambiance de la phase ; la musique démarre au début du combat.
+- C2 : plus de musique pendant la cinématique d'entrée de phase, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer.
