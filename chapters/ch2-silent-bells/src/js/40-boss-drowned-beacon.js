@@ -60,12 +60,12 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
    for a late release (see stops); tapInBubble = a tap threat landing while the bubble is held is stopped (Easy only; Normal and Hard: not stopped).
    Elements: night = bolts of the Night of the Lighthouse and the lamp's lighting before the shot; crossDark = black between the two sweeps; salvo = stones; spike = start of each spike
    in the series (s from the first; Hard: a fourth, off the beat); blows = knells of the held bell; sonic = waves (n, shrink 1 = constant pace); glas = knells; sig = Hard signature.
-   Fatigue of the hold (FATIGUE below): max = longest hold a spell of the level asks for (holdNeed) + margin; rest = s without guard once the dome bursts. */
+   Fatigue of the hold (FATIGUE below, max = LB.HERO_T.release.fatigue); rest = s without guard once the dome bursts. */
 /* ring = rings of the tower thrown in Part 2 [before, after the first rage]; storm = rings fired by the side lanterns in the bell storm (Part 2): number of elements only, the rhythm stays Normal's (decision of 1 Dec 2026: Easy 3 and 3, too many before) */
 const PHARE_DIFF={
-  easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,margin:1.5,rest:.6},
-  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,margin:.8,rest:.9},
-  hard:{ring:[3,5],storm:5,rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,margin:.3,rest:1.2}};
+  easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,rest:.6},
+  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
+  hard:{ring:[3,5],storm:5,rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,rest:1.2}};
 /* COMBOS of the Phare (decision of 17 Nov 2026, docs/decisions/2026-11-17-phare-c2-equilibrage.md): size of the series of spells (one counter each) per difficulty, part (1 = form I, 2 = form II)
    and stage (0 before the first rage, 1 after). Each entry lists the sizes the draw picks from at random, all equiprobable: [1,2] = a single spell or a combo of 2, one time in two;
    [2,3] = always a combo, 2 or 3 spells, heads or tails. Easy: no combo. No speed multiplier: the rhythm inside a spell and between spells stays Normal's. */
@@ -77,10 +77,8 @@ const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).
 const FATIGUE={reset:.15,warn:.75,amber:LB.DOME_FX.amber};
 const PD=()=>PHARE_DIFF[vdk()];
 const bellSpan=Z=>(Z.blows-1)*BEACON_FX.bell.step+BEACON_FX.bell.tail;
-/* longest hold a spell of the level asks for (s the guard must cover: tb - ta of its hold threats): beams (176 px of reef round the Watcher over the sweep), bell, shard, knell, tower waves */
-function holdNeed(dk){const B=BEACON_FX,Z=PHARE_DIFF[dk],w=D=>D*176/1000;
-  return Math.max(w(B.beam.D),w(B.dazzle.D),B.dazzle.giant.hold,w(B.night.sweep.D),B.gulf.hold,B.wheel.hold,w(B.night.wall.D),w(B.morse.long.D),w(SP.kwave.D),1.25*160/1080,1.25*160/1000,1.5*160/1000,bellSpan(Z),B.shard.blast,SP.storm.trapTb-SP.storm.trapTa,.6)}
-const fatMax=dk=>holdNeed(dk)+PHARE_DIFF[dk].margin;
+/* fatigue of the hold: one value for every chapter and difficulty (LB.HERO_T.release.fatigue, shared/js/16-hero.js; decision of Kevin, 9 Dec 2026) */
+const fatMax=()=>LB.HERO_T.release.fatigue;
 const GUARD_FX={arc:{dur:.2,r:78,span:.55,w:7,sparks:10},dome:LB.DOME_FX};
 /* the shadow of the dome: drawn (dashed outline, `fill` of opacity) while the first beam waits for the hold (BEACON_LEARN, Easy and Normal); nothing after it */
 const GHOST_DOME={r:LB.DOME_FX.r,lineA:.8,fill:.07,dash:[10,8]};
