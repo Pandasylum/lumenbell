@@ -350,7 +350,7 @@ function drawOver(t){
   if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
-    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.fillStyle='rgba(2,10,8,'+(.5*d)+')';X.fillRect(0,0,W,H);X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
+    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
@@ -364,6 +364,7 @@ function drawScene(ctx2,now){
   else{bandIds(now);ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));
+  if(S.mode==='ko'){const E=P1.end,u=now-S.koT;if(u>E.plan-.3){X.fillStyle='rgba(2,10,8,'+(.5*ez(clp((u-E.plan+.3)/1.5,0,1)))+')';X.fillRect(-W,-H,3*W,3*H)}}   /* la nuit tombe derrière le Veilleur, jamais sur lui */
   const L=drawHero(now);
   drawThreats(now,ov);drawEnd(now);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();

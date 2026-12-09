@@ -2084,6 +2084,7 @@ const CH=(()=>{
     line([[8,-2],[14,10],[16,22]],MOSS[1],2.4);X.restore()}
   function head(o,t){const jaw=o.jaw||0,rg=o.rg||0,eyes=o.eyes==null?1:o.eyes;
     antler(BF,t,1.3,rg,0,false);
+    antler(BN,t,0,rg,o.brk,true);   
     el(6,-6,26,30,BARK[0]);qp([[-6,-30],[16,-34],[30,-14],[28,10],[12,22]],BARK[1]);
     line([[26,-18],[30,0],[24,16]],RIM(.5),2);
     for(let i=0;i<7;i++){const x0=-18+i*5,len=34+RN(i+20)*30+jaw*10,s=Math.sin(t*1.2+i)*3*(1+rg*2),pts=[];for(let q=0;q<=6;q++){const v=q/6;pts.push([x0+s*v*v-v*8,26+jaw*10+v*len])}
@@ -2102,8 +2103,7 @@ const CH=(()=>{
     line([[-8,-30],[-11,-22],[-9,-15]],'rgba(207,224,176,.45)',1.2);line([[2,-24],[0,-14]],'rgba(207,224,176,.3)',1);line([[-24,16+jy*.6],[-18,28+jy]],'rgba(207,224,176,.35)',1.1);
     const eg=(.6+.4*rg)*eyes;
     if(eg>.02){X.save();glw(-19,-9,14+8*rg,SAPc(.55*eg),SAPc(0));glw(-4,-9,10+6*rg,SAPc(.4*eg),SAPc(0));X.restore();
-      X.globalAlpha=Math.min(1,eg);el(-19,-9,3.6,2.2,EYE,-.12);el(-4,-9,2.6,1.9,EYE,-.08);dt(-20,-9.6,.9,'#fbffe0');X.globalAlpha=1}
-    antler(BN,t,0,rg,o.brk,true)}
+      X.globalAlpha=Math.min(1,eg);el(-19,-9,3.6,2.2,EYE,-.12);el(-4,-9,2.6,1.9,EYE,-.08);dt(-20,-9.6,.9,'#fbffe0');X.globalAlpha=1}}
   function draw(c,o){X=c;HZ=0;const t=o.t,rg=o.rg||0,lean=o.lean,hip=o.hip,B=beat(t),br=Math.sin(t*1.6)*1.6*(1-(o.kneel||0)*.7);
     const toG=p=>{const r=rot(p,-lean);return[hip[0]+r[0],hip[1]+br+r[1]]};
     el(-6,2,120,13,'rgba(0,0,0,.5)');
@@ -2132,6 +2132,12 @@ const CH=(()=>{
     if(rg>.02){const v=SAPc(rg*(.5+.5*B));line([[-6,-100],[-2,-60],[-10,-20],[-4,30]],v,2);line([[-2,-60],[18,-40],[20,0]],v,1.4);line([[-10,-20],[-26,4]],v,1.2)}
     line([[-40,6],[44,0]],'#120c07',6);line([[-40,4],[44,-2]],'#4a3b24',1.4);
     qp([[-30,8],[-16,8],[-14,26],[-28,28]],'#3a2b19','#120c07',1.4);line([[-29,10],[-28,26]],WRM(.25),1);   
+    X.restore();
+    const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
+    seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
+    line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
+    if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
+    X.save();X.translate(hip[0],hip[1]+br);X.rotate(-lean);   
     qp([[-36,-112],[-20,-130],[8,-134],[36,-122],[56,-98],[40,-86],[14,-104],[-14,-100],[-34,-94]],BARK[2],BARK[0],2);
     qp([[8,-134],[36,-122],[56,-98],[40,-86],[20,-110]],BARK[1]);
     line([[-20,-130],[8,-134],[36,-122],[56,-98]],RIM(.6),2.2);
@@ -2139,10 +2145,6 @@ const CH=(()=>{
     limb([-6,-118],[-18,-134],[-30,-146],30,22,BARK[1]);
     X.save();X.translate(-34,-156);X.rotate(-.22-(o.hd||0)+Math.sin(t*.8)*.02-B*.015);X.scale(1.12,1.12);head(o,t);X.restore();
     X.restore();
-    const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
-    seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
-    line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
-    if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
     const St=o.staff;let top=null;
     if(St){const d=[Math.cos(St.a),Math.sin(St.a)],hp=St.free||hN,dn=St.dn==null?150:St.dn;top=[hp[0]+d[0]*St.up,hp[1]+d[1]*St.up];
       staff([hp[0]-d[0]*dn,hp[1]-d[1]*dn],top,t,rg,St.swing||0);
@@ -2851,7 +2853,7 @@ function drawOver(t){
   if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
-    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.fillStyle='rgba(2,10,8,'+(.5*d)+')';X.fillRect(0,0,W,H);X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
+    if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
@@ -2865,6 +2867,7 @@ function drawScene(ctx2,now){
   else{bandIds(now);ov=bossOv(now);
   drawBack(now);
   drawBoss(now,ov,actors(now));
+  if(S.mode==='ko'){const E=P1.end,u=now-S.koT;if(u>E.plan-.3){X.fillStyle='rgba(2,10,8,'+(.5*ez(clp((u-E.plan+.3)/1.5,0,1)))+')';X.fillRect(-W,-H,3*W,3*H)}}   
   const L=drawHero(now);
   drawThreats(now,ov);drawEnd(now);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
@@ -4126,13 +4129,14 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';   
+    const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';
     return m==='card'?'menu':null}
+  const entry=()=>{const m=S.mode;return m==='intro'||(m==='card'&&S.introCard)};
   const NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   function scenes(){
     try{const w=wantKey(),sc=GRP[w]||'menu';
       LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');
-      if(w!==key){if(w)play(w);else stop()}ambStep(w)}catch(e){}}
+      const wm=w&&entry()?null:w;if(wm!==key){if(wm)play(wm);else stop()}ambStep(w)}catch(e){}}
   setInterval(tick,100);setInterval(scenes,250);
   return{play,stop,tierSrc(f){tierSrc=f},get cur(){return key},get file(){return tr?tr.f.n:null}};
 })();

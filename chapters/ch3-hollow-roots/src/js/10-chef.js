@@ -53,6 +53,7 @@ const CH=(()=>{
   /* ---------- tête : longue, écorce pâle, orbites creuses, mâchoire qui s'ouvre (il fredonne, il rugit) ---------- */
   function head(o,t){const jaw=o.jaw||0,rg=o.rg||0,eyes=o.eyes==null?1:o.eyes;
     antler(BF,t,1.3,rg,0,false);
+    antler(BN,t,0,rg,o.brk,true);   /* les deux ramures partent de derrière la tête */
     el(6,-6,26,30,BARK[0]);qp([[-6,-30],[16,-34],[30,-14],[28,10],[12,22]],BARK[1]);
     line([[26,-18],[30,0],[24,16]],RIM(.5),2);
     for(let i=0;i<7;i++){const x0=-18+i*5,len=34+RN(i+20)*30+jaw*10,s=Math.sin(t*1.2+i)*3*(1+rg*2),pts=[];for(let q=0;q<=6;q++){const v=q/6;pts.push([x0+s*v*v-v*8,26+jaw*10+v*len])}
@@ -71,8 +72,7 @@ const CH=(()=>{
     line([[-8,-30],[-11,-22],[-9,-15]],'rgba(207,224,176,.45)',1.2);line([[2,-24],[0,-14]],'rgba(207,224,176,.3)',1);line([[-24,16+jy*.6],[-18,28+jy]],'rgba(207,224,176,.35)',1.1);
     const eg=(.6+.4*rg)*eyes;
     if(eg>.02){X.save();glw(-19,-9,14+8*rg,SAPc(.55*eg),SAPc(0));glw(-4,-9,10+6*rg,SAPc(.4*eg),SAPc(0));X.restore();
-      X.globalAlpha=Math.min(1,eg);el(-19,-9,3.6,2.2,EYE,-.12);el(-4,-9,2.6,1.9,EYE,-.08);dt(-20,-9.6,.9,'#fbffe0');X.globalAlpha=1}
-    antler(BN,t,0,rg,o.brk,true)}
+      X.globalAlpha=Math.min(1,eg);el(-19,-9,3.6,2.2,EYE,-.12);el(-4,-9,2.6,1.9,EYE,-.08);dt(-20,-9.6,.9,'#fbffe0');X.globalAlpha=1}}
   /* ---------- le corps ---------- */
   function draw(c,o){X=c;HZ=0;const t=o.t,rg=o.rg||0,lean=o.lean,hip=o.hip,B=beat(t),br=Math.sin(t*1.6)*1.6*(1-(o.kneel||0)*.7);
     const toG=p=>{const r=rot(p,-lean);return[hip[0]+r[0],hip[1]+br+r[1]]};
@@ -107,6 +107,13 @@ const CH=(()=>{
     /* ceinture de corde, bourse */
     line([[-40,6],[44,0]],'#120c07',6);line([[-40,4],[44,-2]],'#4a3b24',1.4);
     qp([[-30,8],[-16,8],[-14,26],[-28,28]],'#3a2b19','#120c07',1.4);line([[-29,10],[-28,26]],WRM(.25),1);   /* bourse de cuir */
+    X.restore();
+    /* bras de devant : il tient le fouet de racine */
+    const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
+    seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
+    line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
+    if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
+    X.save();X.translate(hip[0],hip[1]+br);X.rotate(-lean);   /* menton et collet par-dessus l'épaule */
     /* collet du manteau : plaques d'écorce, mousse */
     qp([[-36,-112],[-20,-130],[8,-134],[36,-122],[56,-98],[40,-86],[14,-104],[-14,-100],[-34,-94]],BARK[2],BARK[0],2);
     qp([[8,-134],[36,-122],[56,-98],[40,-86],[20,-110]],BARK[1]);
@@ -116,11 +123,6 @@ const CH=(()=>{
     limb([-6,-118],[-18,-134],[-30,-146],30,22,BARK[1]);
     X.save();X.translate(-34,-156);X.rotate(-.22-(o.hd||0)+Math.sin(t*.8)*.02-B*.015);X.scale(1.12,1.12);head(o,t);X.restore();
     X.restore();
-    /* bras de devant : il tient le fouet de racine */
-    const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
-    seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);
-    line([L2(sN,eN,.2),L2(eN,hN,.85)],'rgba(207,224,176,.25)',1.3);
-    if(rg>.02)line([sN,eN,hN],SAPc(rg*(.4+.5*B)),1.5);
     const St=o.staff;let top=null;
     if(St){const d=[Math.cos(St.a),Math.sin(St.a)],hp=St.free||hN,dn=St.dn==null?150:St.dn;top=[hp[0]+d[0]*St.up,hp[1]+d[1]*St.up];
       staff([hp[0]-d[0]*dn,hp[1]-d[1]*dn],top,t,rg,St.swing||0);
