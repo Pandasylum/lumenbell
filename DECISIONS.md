@@ -192,3 +192,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-08 : C3 sons de vie du combat (grognements, craquements aléatoires par phase), ajout à PR #297.
 - 2026-12-08 : écran de combat mis à l'échelle de la fenêtre (LB.fit) et bouton plein écran sur écran large avec souris seulement, à la demande de Kevin ; revient sur le retrait du plein écran des chapitres (docs/decisions/2026-12-08-plein-ecran-bureau.md).
 - 2026-12-09 : fatigue du tenir : une table commune par difficulté (3 / 2,5 / 2 s) pour C2 et C3, sorts C3 adaptés, relâcher libre une fois chargé — docs/decisions/2026-12-09-fatigue-tenir-unique.md
+- 2026-12-09 : C3, pas de musique sur l'entrée de combat (scène + carte), ambiance seule ; revient sur #279 et la musique continue de la carte d'entrée
