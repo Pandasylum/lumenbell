@@ -408,7 +408,7 @@ LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.08},
   dodge:{act:.333,rec:.7,grace:.05,perf:.08},
   hold:{act:.333,rec:.7,grace:.06,perf:.08,drain:.36,regen:.38,broken:.9},
-  release:{min:.25,fatigue:3.25},                   
+  release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   
   deny:.25,                                         
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
@@ -444,7 +444,7 @@ LB.hero={
   stops(p,o){o=typeof o==='number'?{win:o}:(o||{});const c=LB.hero.dur(p.g),win=o.win!=null?o.win:c.act,gr=o.grace!=null?o.grace:c.grace+(o.graceAdd||0);
     return(p.s==='act'&&p.t<=win+.002)||(p.s==='recover'&&p.rk==='act'&&p.t<gr)},
   stopped(p,held){p.s='ready';p.t=0;if(LB.tuto)LB.tuto.note(held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block')},
-  judgeRelease(d){const R=LB.HERO_T.release;return d<R.min?'short':d>R.fatigue?'late':'ok'},
+  judgeRelease(d,dk){const R=LB.HERO_T.release;return d<R.min?'short':d>R.fatigue[dk]?'late':'ok'},
   perfect(p,now){return p.s==='act'&&(now!=null?now-p.at:p.t)<=LB.hero.dur(p.g).perf},
   hurt(p,gap,o){o=o||{};const T=LB.HERO_T.hurt,base=o.dur!=null?o.dur:T.base[o.g||p.g||'block'],min=o.min!=null?o.min:T.min,mg=o.margin!=null?o.margin:T.margin;
     p.s='hurt';p.t=0;p.rd=Math.min(base,Math.max(min,(gap==null?99:gap)-mg));p.rk='';return p.rd}
@@ -3031,7 +3031,7 @@ const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).
 const FATIGUE={reset:.15,warn:.75,amber:LB.DOME_FX.amber};
 const PD=()=>PHARE_DIFF[vdk()];
 const bellSpan=Z=>(Z.blows-1)*BEACON_FX.bell.step+BEACON_FX.bell.tail;
-const fatMax=()=>LB.HERO_T.release.fatigue;
+const fatMax=dk=>LB.HERO_T.release.fatigue[dk];
 const GUARD_FX={arc:{dur:.2,r:78,span:.55,w:7,sparks:10},dome:LB.DOME_FX};
 const GHOST_DOME={r:LB.DOME_FX.r,lineA:.8,fill:.07,dash:[10,8]};
 const PULSE_FX={freq:2.4,base:.25,peak:.95};

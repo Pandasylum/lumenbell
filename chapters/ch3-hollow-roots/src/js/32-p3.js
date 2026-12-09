@@ -12,7 +12,7 @@ const SPELLS3={
   bois(dk){return{th:SP.p3b.bois[dk].map(e=>e[0]==='b'?tp3(e[1]):rl3(e[2],e[1])),kind:'att',cn:'rayon'}},
   chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>rl3(b,a-.25)).concat(Q.f.map(tp3)),kind:'att',cn:'rayon'}},
   /* Brame : tenir de brameFrom à la grande rafale sans relâcher (dans les silences aussi), puis relâcher sur elle */
-  brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom,end=Q.big-dgv().act-.05;
+  brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom[dk],end=Q.big-dgv().act-.05;
     return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end},rl3(Q.big,from)],kind:'att',cn:'cloche'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(t=>rl3(t,t-1)),R.roots.map(tp3)),kind:'att',cn:'rage'}},
   rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([rl3(R.port,R.port-1)]),kind:'att',cn:'rage'}},

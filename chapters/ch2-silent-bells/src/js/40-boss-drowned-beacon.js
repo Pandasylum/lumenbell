@@ -60,7 +60,7 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
    for a late release (see stops); tapInBubble = a tap threat landing while the bubble is held is stopped (Easy only; Normal and Hard: not stopped).
    Elements: night = bolts of the Night of the Lighthouse and the lamp's lighting before the shot; crossDark = black between the two sweeps; salvo = stones; spike = start of each spike
    in the series (s from the first; Hard: a fourth, off the beat); blows = knells of the held bell; sonic = waves (n, shrink 1 = constant pace); glas = knells; sig = Hard signature.
-   Fatigue of the hold (FATIGUE below, max = LB.HERO_T.release.fatigue); rest = s without guard once the dome bursts. */
+   Fatigue of the hold (FATIGUE below, max = fatMax); rest = s without guard once the dome bursts. */
 /* ring = rings of the tower thrown in Part 2 [before, after the first rage]; storm = rings fired by the side lanterns in the bell storm (Part 2): number of elements only, the rhythm stays Normal's (decision of 1 Dec 2026: Easy 3 and 3, too many before) */
 const PHARE_DIFF={
   easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,rest:.6},
@@ -77,8 +77,8 @@ const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).
 const FATIGUE={reset:.15,warn:.75,amber:LB.DOME_FX.amber};
 const PD=()=>PHARE_DIFF[vdk()];
 const bellSpan=Z=>(Z.blows-1)*BEACON_FX.bell.step+BEACON_FX.bell.tail;
-/* fatigue of the hold: one value for every chapter and difficulty (LB.HERO_T.release.fatigue, shared/js/16-hero.js; decision of Kevin, 9 Dec 2026) */
-const fatMax=()=>LB.HERO_T.release.fatigue;
+/* fatigue of the hold: one table for every chapter, by difficulty (LB.HERO_T.release.fatigue, shared/js/16-hero.js; decision of Kevin, 9 Dec 2026) */
+const fatMax=dk=>LB.HERO_T.release.fatigue[dk];
 const GUARD_FX={arc:{dur:.2,r:78,span:.55,w:7,sparks:10},dome:LB.DOME_FX};
 /* the shadow of the dome: drawn (dashed outline, `fill` of opacity) while the first beam waits for the hold (BEACON_LEARN, Easy and Normal); nothing after it */
 const GHOST_DOME={r:LB.DOME_FX.r,lineA:.8,fill:.07,dash:[10,8]};
