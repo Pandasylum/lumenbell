@@ -108,8 +108,8 @@ const SP={p1:{
   luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
   bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.35],['h',1.8,2.7],['b',3.15],['h',3.6,4.5]]},
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8],[2.7,3.6]],f:[4.95]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.7,3.15],big:4.05}},
-  brameFrom:{easy:1.2,normal:1.35,hard:2.2},   /* début de la tenue : la grande rafale tombe toujours dans la fatigue commune (tenue ≤ 2,25 s en Normal, 1,85 s en Difficile) */
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.15}},
+  brameFrom:{easy:1.2,normal:1.35,hard:1.35},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; la tenue reste sous la fatigue commune (Normal 2,25 s, Difficile 1,8 s) */
   pool:['luc','bois','chg','brame'],
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},
   rage1c:{hold:[[1.35,2.25],[5.9,7.2]],stomps:[3.15,3.6],port:5.4},
