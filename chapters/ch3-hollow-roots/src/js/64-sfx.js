@@ -68,7 +68,7 @@ function sfxStep(){idleSfx();
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   /* le geste : appui = la garde se lève ; tenir = la lumière se charge */
   if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
-  if(S.held&&gt-S.pressT>=P1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   /* les menaces : lancer, pas des villageois, résultat */
   for(const th of S.th){
     const lc=LAUNCH[th.k];
@@ -119,7 +119,7 @@ function sfxStep2(){
     [[3.8,'moan'],[I.arrive,'staff'],[I.arrive+.4,'mob'],[I.fusion,'merge'],[I.fusion+.9,'roots'],[I.fusion+2.1,'roots'],[I.fusion+3.3,'moan'],[I.fusion+4.3,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
-  if(S.held&&gt-S.pressT>=SP.p2.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
@@ -151,7 +151,7 @@ function sfxStep3(){
     return}
   if(m!=='play'&&m!=='ko'&&m!=='dead'&&m!=='trans')return;
   if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}guardSfx(z);
-  if(S.held&&gt-S.pressT>=SP.p1.holdMin&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
+  if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
     /* appel du tenir (sonore, avec son pendant visuel dans 40-draw.js) : une note au début de la tenue, puis un tic à chaque pulsation, plus aigu au moment de relâcher */
     if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}

@@ -272,7 +272,7 @@ const portHold=ti=>[ti-1.0,ti];
 function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;const v=pg(lt,st,ti),x=lerp(PORT.x0,SHIELD[0]+34,v),a=Math.min(1,(lt-st+.1)/.3),y=GYW+2;
   let px=x,lie=0,fall=0,rt=0,lit=0,still=false;
   if(o.egare){rt=pg(lt,ti-.8,ti-.35);if(lt>ti){fall=ez(pg(lt,ti,ti+.45));px=x+18*fall;still=true}}
-  else{lit=lt<ti?(S.held&&gt-S.pressT>=P1.holdMin?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,ti,ti+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
+  else{lit=lt<ti?(S.held&&gt-S.pressT>=REL.min?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,ti,ti+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
     if(lt>ti){const th=S.th.find(q=>q.g==='rel'&&Math.abs(q.ti-(gt-lt+ti))<.03);
       if(th&&th.res==='ok'){const k=ez(pg(lt,ti,ti+.5));px=x+80*k;lie=ez(pg(lt,ti+.08,ti+.7));still=true}   /* repoussé seulement si le relâcher a vraiment chargé la lumière */
       else{still=true;if(th&&th.res==='bad')fall=ez(pg(lt,ti,ti+.4))*.5}}}   /* tap ou relâcher raté : il reste debout contre le dôme, rien n'est repoussé */

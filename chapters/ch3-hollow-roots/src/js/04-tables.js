@@ -1,6 +1,7 @@
 /* ---------- tables du chapitre (secondes réelles ; règle 6 : aucun timing en dur ailleurs) ---------- */
 /* Pulsation de la berceuse : 0,45 s, identique en Facile, Normal et Difficile. Tous les impacts tombent sur un multiple. */
 const PULSE=.45;
+const REL=LB.HERO_T.release;   /* tenir puis relâcher : valeurs communes */
 /* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 30-p1.js), identiques au C1 et au C2.
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée], hold = tenue maximale continue (FATIGUE),
    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
@@ -17,8 +18,7 @@ const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
   guard:{normal:1.4,hard:1.5}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
-  holdMin:.25,                 /* charge : dès qu'on maintient (un simple tenir), la lumière se charge en holdMin s */
-  charge:2,                    /* puis la charge reste active charge s ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
+  /* holdMin et charge : LB.HERO_T.release (commun, shared/js/16-hero.js) ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
@@ -62,7 +62,6 @@ const SP={p1:{
   walk:1.5,                    /* le Marcheur de la ramure apparaît walk s avant le contact et avance jusqu'au Veilleur */
   gap:1.8,                     /* écart entre deux contacts d'un cortège de Marcheurs */
   tell:.8,press:.2,            /* racines tendues (tell), enfoncées (press) juste avant le premier coup */
-  holdMin:.25,charge:2,        /* comme la phase I : tenir holdMin s charge la lumière, elle reste active charge s */
   marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   /* Difficile : le dernier porte une racine tendue (tap) */
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */

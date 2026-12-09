@@ -2,7 +2,7 @@
    Même moteur que les phases I et II (30-p1.js : séries, plan, gestes) : une menace = {k:'p3', g:'tap'|'rel'|'pass', dt}. Le dessin de chaque sort est une scène de la planche (46-fx3.js), jouée depuis
    le départ du sort ; ici seulement le jeu. Tenir puis relâcher = 'rel' (cap : tenue la plus longue gardant la charge) ; la Brame tient jusqu'à la grande rafale (Relâche piégée, 'pass'). */
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
-const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,cap:Math.max(P1.holdMin+P1.charge,dt-(from==null?dt-1:from)+.4)});
+const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,cap:Math.max(REL.min+REL.charge,dt-(from==null?dt-1:from)+.4)});
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'eclats'}},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'rayon'}},
