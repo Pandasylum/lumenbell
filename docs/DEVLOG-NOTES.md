@@ -674,4 +674,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Les paroles de la berceuse flottent maintenant sur l'image, dans l'intro et l'outro du C3.
 - C3 P3 : plus de cercles verts ; un villageois n'est repoussé que si on a vraiment chargé puis relâché.
 - C3 P3 : chaque geste s'annonce à l'œil et à l'oreille : tic sec pour un tap, note qui monte pour une tenue, cloche aiguë au moment de relâcher ; sur chaque sort à tenir, les débris se condensent en une boule pleine devant le Veilleur puis explosent : on relâche à l’explosion, avec le bruit du matériau du sort.
+- Écran de combat à l'échelle de la fenêtre (LB.fit, shared/js/28-ui.js) : zoom commun C1/C2/C3, tient en entier sans défiler.
 - Au début de la P1 du C3, les égarés grognent en se transformant, et on les entend davantage pendant le combat.

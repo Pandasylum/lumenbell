@@ -126,7 +126,7 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.stage canvas{clip-path:'+T.cv+'}\n'+
  '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
  '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
- '@media (min-width:701px) and (min-height:521px){.wrap{max-width:min(960px,calc((100vh - 270px)*16/9))}}\n'};
+ ''};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
 LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
@@ -220,6 +220,42 @@ LB.ui=(()=>{
   /* style commun, une seule fois, avec les couleurs du chapitre (après le style de la page : les règles du menu l'emportent comme avant) */
   function style(C){if(styled)return;styled=true;const st=document.createElement('style');st.textContent=LB.UI_CSS(C);document.head.appendChild(st)}
   return{$,mk,style};
+})();
+
+/* ---------- LB.fit : l'écran de combat (titre, phases, barres de vie, arène, boutons, touches) suit la fenêtre ----------
+   Commun aux trois chapitres. Écran large (≥701×521) : le bloc garde sa mise en page de 960 px et son zoom (--fit) l'agrandit ou le réduit pour
+   qu'il tienne en entier, proportions gardées (plein écran, embed itch.io, fenêtre basse). Mobile (paysage ou portrait) : mise en page propre
+   à chaque cas, inchangée (cibles tactiles ≥ 44 px) ; le zoom ne sert que de filet si le bloc dépassait la fenêtre.
+   Le menu et les réglages (position:fixed dans le bloc) reçoivent le zoom inverse : ils restent à leur taille. */
+LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
+(()=>{const T=LB.FIT_T,st=document.createElement('style'),R=document.documentElement,mq=matchMedia('(min-width:701px) and (min-height:521px)');
+ st.textContent='@media (min-width:701px) and (min-height:521px){.wrap{width:'+T.w+'px;max-width:none;flex:none}body{align-items:center}}\n'+
+  '.wrap{zoom:var(--fit,1)}.wrap .ov.menu,.wrap .hset{zoom:calc(1/var(--fit,1))}\n';
+ document.head.appendChild(st);
+ let raf=0;
+ function fit(){raf=0;const w=document.querySelector('.wrap');if(!w)return;
+  R.style.setProperty('--fit','1');
+  const h=w.offsetHeight,m=T.margin*2,aw=innerWidth-m,ah=innerHeight-m;let f=1;
+  if(mq.matches)f=Math.min(T.max,aw/T.w,ah/h);
+  else if(h>innerHeight+2)f=Math.max(T.minMobile,innerHeight/h);
+  R.style.setProperty('--fit',String(Math.round(f*1000)/1000))}
+ const ask=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+ addEventListener('resize',ask);addEventListener('orientationchange',ask);addEventListener('load',ask);
+ document.addEventListener('fullscreenchange',ask);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+ document.addEventListener('DOMContentLoaded',ask);ask();
+ /* bouton plein écran : écran large et souris seulement (jamais sur mobile / APK) */
+ function fsBtn(){const hr=document.querySelector('.hright'),mb=document.getElementById('menuBtn');
+  if(!hr||!mb||document.getElementById('fsBtn')||LB.coarse||!document.fullscreenEnabled||!matchMedia('(pointer:fine)').matches)return;
+  const b=document.createElement('button');b.type='button';b.className='mbtn';b.id='fsBtn';
+  const lab=()=>{b.textContent=document.fullscreenElement?LB._('Exit fullscreen','Quitter le plein écran'):LB._('Fullscreen','Plein écran')};
+  b.addEventListener('click',()=>{(document.fullscreenElement?document.exitFullscreen():R.requestFullscreen()).catch(()=>{});b.blur()});
+  document.addEventListener('fullscreenchange',lab);lab();
+  hr.insertBefore(b,mb);
+  const css=document.createElement('style');css.textContent='@media (max-width:700px),(max-height:520px){#fsBtn{display:none}}';document.head.appendChild(css);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(lab,50)});setTimeout(lab,0);ask()}
+ document.addEventListener('DOMContentLoaded',fsBtn);if(document.readyState!=='loading')fsBtn();
+ LB.fit=ask;
 })();
 
 /* focus : plus aucun contour rectangulaire, nulle part (le navigateur en dessine un autour de tout bouton focalisé).
