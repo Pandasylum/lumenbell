@@ -90,7 +90,7 @@ const SP={p1:{
   ves:{easy:{X:[430,385,340],o:[[1,1.35],[0,1.8],[2,2.25]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}],[5.4,{k:2,egare:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
+  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
   rage1s:{fists:[1.8,2.7],port:[4.5,6.3],roots:[8.1,8.55,9],x:[430,370,310]},
@@ -111,7 +111,7 @@ const SP={p1:{
   brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.15}},
   brameFrom:{easy:1.2,normal:1.35,hard:1.35},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; la tenue reste sous la fatigue commune (Normal 2,25 s, Difficile 1,8 s) */
   pool:['luc','bois','chg','brame'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},rest:{hard:.6},
+  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2,3],[3]]},rest:{hard:.6},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
   rage1c:{hold:[[1.35,2.25],[5.9,7.2]],stomps:[3.15,3.6],port:5.4},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la chute, en secondes après le départ du contre (genou, lanterne qui tombe, glas, coupe, détail, recul, fin du plan) */
