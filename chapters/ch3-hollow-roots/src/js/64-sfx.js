@@ -109,7 +109,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
 const COUNTER2={boule:'cShards',onde:'cWave',ray:'cRay',eclats:'cShards',rage:'cR1',ult:'cFin'};
-const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) */
+const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) ; en phase III tous les contres portent une foudre, donc tous tonnent (9 déc.) */
 function sfxStep2(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0});
   const m=S.mode,I=SP.p2.intro;
@@ -160,7 +160,7 @@ function sfxStep3(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn])sfx('thunder');sfx('bossHit')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k)sfx(k);sfx('thunder');sfx('bossHit')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='trans'){const u=gt-S.transT;   /* la souche se fend (rootsBreak d'avant + éclats), le cerf brame en sortant */
     if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}
