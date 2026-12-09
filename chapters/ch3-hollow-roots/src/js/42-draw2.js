@@ -30,7 +30,7 @@ const tellK=(u,first)=>win(u,first-1.0,first-.85)*(1-win(u,first-.22,first-.12))
 const hurtK=(u,at)=>bmp(u-at,.04,.8);
 
 
-const BR=36,DOME=136+BR;
+const BR=36,DOME=LB.DOME_FX.r+BR;
 function ballAt(u,top){
   /* la chaîne traverse par-dessus le Veilleur (passage), le chef rappelle la boule vers le haut, puis la relance au ras du sol : choc sur le dôme à P2.boule.contact, retour au bout de la chaîne */
   const R=[VX+DOME,VY],Lf=[VX-DOME,VY],T=[top[0],top[1]],[pa,pb]=P2.boule.pass[0],C=P2.boule.contact[0],F=P2.boule.fly,K=P2.boule.back,tm=pa-.6;

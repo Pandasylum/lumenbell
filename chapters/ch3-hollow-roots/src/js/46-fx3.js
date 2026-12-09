@@ -5,7 +5,7 @@
    le contre d'une série normale en est la version légère (tir d'ambre, une foudre). ---------- */
 const D3=(()=>{
 const {drawStag,stagPose,drawStump,stumpPose,arm,chunks,makeChunks,pg,bump,sm,ez,ei,cl,L2,rnd,beat,polyP,strip,bzp,fillP}=B3;
-const W=960,H=540,VX=hx,GYW=HY,SHIELD=[hx+82,HY-76],DOME=136;   /* position du Veilleur : hx, HY (06-da.js) ; SHIELD en dépend (bouclier) */
+const W=960,H=540,VX=hx,GYW=HY,SHIELD=[hx+82,HY-76],DOME=LB.DOME_FX.r;   /* position du Veilleur : hx, HY (06-da.js) ; SHIELD en dépend (bouclier) */
 const STX=700,STY=474;              /* pied de la souche */
 const CX=700,CY=498;                /* sol sous le cerf */
 const BELL=[451,136];               /* cloche de la tour (glas) */
