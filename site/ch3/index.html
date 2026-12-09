@@ -2939,17 +2939,20 @@ function spike(x,y,u,s,seed){if(u<=0||u>=.14)return;const g=E3(u/.08);
   el(x,y+3,34*s,6*s,'rgba(0,0,0,.4)');
   for(let i=0;i<4;i++){const r=RN(seed+i),a=-1.57+(i-1.5)*.32+(r-.5)*.2,h=(60+r*50)*g*s*(i===1||i===2?1.25:.8),b=[x+(i-1.5)*12*s,y+2],e=[b[0]+Math.cos(a)*h,b[1]+Math.sin(a)*h],m=L2(b,e,.5);
     limb(b,[m[0]+(i%2?6:-6),m[1]],e,16*s,1.5,i%2?'#1f160d':'#2e2214','rgba(214,214,160,.45)');line([L2(b,e,.15),L2(b,e,.8)],GREEN(.55*g),1.4)}}
-const HAND_EG=th=>{const E=EG[[0,1,2,4,6][((th.i||0)+(th.j||0)*2+(th.k==='racine'?0:1))%5]];return[E.to[0]-30,E.to[1]-68]};
+const HANDPOS={},THROWERS=[0,1,2,4,6,3,5];
+const throwerOf=th=>{if(th.eg==null)th.eg=THROWERS[Math.floor(Math.random()*THROWERS.length)];return th.eg};
+const raiseOf=(i,t)=>{if(S.ph!==2||S.mode!=='play')return 0;let r=0;for(const th of S.th){if(th.k!=='racine'&&th.k!=='etr'&&th.k!=='trap'||th.res==='skip'||throwerOf(th)!==i)continue;const d=t-th.ti;if(d>-1&&d<.4)r=Math.max(r,E3(clp((d+1)/.25,0,1))*(1-E3(clp((d+.7)/.35,0,1))*.9))}return r};
+const HAND_EG=th=>HANDPOS[throwerOf(th)]||[EG[0].to[0]-30,EG[0].to[1]-90];
 function ronceJet(src,tgt,d,seed){if(d<-.8||d>.35)return;const r=rndS(seed),u=clp((d+.75)/.75,0,1),e=E3(u),ret=d>0?clp(d/.3,0,1):0,a=1-ret;
   const mid=[lerp(src[0],tgt[0],.5),Math.min(src[1],tgt[1])-70];
   if(d<-.7){const g=clp((d+.8)/.1,0,1);X.save();X.translate(src[0],src[1]);X.scale(.4*g,.4*g);ronce(X,0,0,g,d*8,seed,0);X.restore();return}
   const Q=[],n=22,tail=ret;for(let i=0;i<=n;i++){const v=lerp(tail,1,i/n)*e,p=bz2(src,mid,tgt,v),w=Math.sin(i*.8+d*26)*4*(1-v*.6);Q.push([p[0],p[1]+w])}
   X.save();X.globalAlpha=a;
-  rib(Q.map(q=>[q[0]-2,q[1]+6]),18,8,'rgba(0,0,0,.35)',null);
-  rib(Q,18,8,'#0a0704',null);rib(Q,14,5.6,BK[1],null);rib(Q.map(q=>[q[0],q[1]-2]),7,3,BK[2],'rgba(185,207,90,.8)');
-  for(let i=2;i<Q.length-1;i+=2){const p=Q[i],q=Q[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),s2=i%4?1:-1,nx=-Math.sin(an)*s2,ny=Math.cos(an)*s2,L=11+r()*8,bx=p[0]+nx*(7+L)+Math.cos(an)*5,by=p[1]+ny*(7+L)+Math.sin(an)*5;
-    P(X,[[p[0]+Math.cos(an)*3,p[1]+Math.sin(an)*3],[bx,by],[p[0]-Math.cos(an)*3,p[1]-Math.sin(an)*3]],VE[1]);diamond(X,bx,by,2,VE[3])}
-  const h=Q[Q.length-1],pv=Q[Q.length-2],ah=Math.atan2(h[1]-pv[1],h[0]-pv[0]);for(let k=-1;k<=1;k++){const aa=ah+k*.6;P(X,[[h[0]-Math.sin(aa)*4,h[1]+Math.cos(aa)*4],[h[0]+Math.cos(aa)*20,h[1]+Math.sin(aa)*20],[h[0]+Math.sin(aa)*4,h[1]-Math.cos(aa)*4]],VE[1]);diamond(X,h[0]+Math.cos(aa)*20,h[1]+Math.sin(aa)*20,2.2,VE[3])}
+  rib(Q.map(q=>[q[0]-2,q[1]+5]),15,8,'rgba(0,0,0,.35)',null);
+  rib(Q,14,7,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.55),1.6);
+  for(let i=2;i<Q.length-1;i+=3){const p=Q[i],q=Q[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),s2=i%2?1:-1,nx=-Math.sin(an)*s2,ny=Math.cos(an)*s2,L=11+r()*4;
+    qp([[p[0]-Math.cos(an)*3+nx*3,p[1]-Math.sin(an)*3+ny*3],[p[0]+nx*L+Math.cos(an)*4,p[1]+ny*L+Math.sin(an)*4],[p[0]+Math.cos(an)*3+nx*3,p[1]+Math.sin(an)*3+ny*3]],'#3a2b19')}
+  const h=Q[Q.length-1],pv=Q[Q.length-2],ah=Math.atan2(h[1]-pv[1],h[0]-pv[0]);for(let k=-1;k<=1;k++){const aa=ah+k*.55;qp([[h[0]-Math.sin(aa)*4,h[1]+Math.cos(aa)*4],[h[0]+Math.cos(aa)*17,h[1]+Math.sin(aa)*17],[h[0]+Math.sin(aa)*4,h[1]-Math.cos(aa)*4]],'#3a2b19')}
   X.restore()}
 function ballDraw(x,y,r,rot,t){if(r<1)return;el(x+6,y+r*.08,r*1.05,r*.22,'rgba(0,0,0,.45)');dt(x,y-r,r,'#140e08');
   for(let i=0;i<9;i++){const a=rot+i*1.7+RN(i)*2,sp=1.6+RN(i+5)*1.8,ex=.35+RN(i+2)*.5,P=[];for(let j=0;j<=12;j++){const v=j/12,q=a+v*sp,rr=r*(ex+(1-ex)*Math.sin(v*Math.PI))*(.85+.15*Math.sin(v*7+i));P.push([x+Math.cos(q)*rr,y-r+Math.sin(q)*rr*.95])}
@@ -3030,8 +3033,8 @@ function draw(t){
   decor(X,W,H,t,{});
   if(f&&fu>1.0&&fu<5){const a=1-win(fu,4.2,5);EG.forEach((E,i)=>{const q=E3(win(fu,1.0+i*.06,1.9+i*.06)),Q=[],s=[CXc-80,GY+2],e=[E.from[0],E.from[1]-4];for(let j=0;j<=12;j++){const v=j/12*q;Q.push([lerp(s[0],e[0],v),lerp(s[1],e[1],v)-Math.sin(v*Math.PI)*8])}if(Q.length>1){X.save();X.globalAlpha=a;rib(Q,7,3,'#1f160d',GREEN(.6));X.restore()}})}
   const drawEg=(E,i)=>{const q=gather,fr=E.from,to=E.to,x=lerp(fr[0],to[0],q),y=lerp(fr[1],to[1],q)-Math.sin(q*Math.PI)*40,r=lerp(fr[2],to[2],q),s=lerp(fr[3],to[3],q);
-    const lie=1-q;X.save();X.translate(x,y);X.scale(1,lerp(1-LIE_SQ,1,q));X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;
-    egareG({t,k:E.k,beat:Bt,mouth:Bt*(1-split),rage:rgm,raise:0,reach:((E.reach||0)*Math.max(reach*.35,q)*(.85+.15*Math.sin(t*2+i))+rgm*.3)*(1-split*.7),spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,eyes:Math.max(.15,eyes*(1-split*.8))});X.restore()};
+    const lie=1-q,B0=X.getTransform(),rz=raiseOf(i,t);X.save();X.translate(x,y);X.scale(1,lerp(1-LIE_SQ,1,q));X.rotate(r+Math.sin(t*1.2+i)*.02*(1+rgm*3)*(1-split));X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;
+    egareG({t,k:E.k,beat:Bt,mouth:Bt*(1-split),rage:rgm,raise:rz,reach:((E.reach||0)*Math.max(reach*.35,q)*(.85+.15*Math.sin(t*2+i))+rgm*.3)*(1-split*.7),spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,eyes:Math.max(.15,eyes*(1-split*.8))});if(rz>.05){const pt=B0.inverse().multiply(X.getTransform()).transformPoint({x:lerp(-56,-40,rz),y:lerp(-64,-176,rz)});HANDPOS[i]=[pt.x,pt.y]}X.restore()};
   let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330]};
   const drawChef=clip=>{X.save();if(clip&&lift>.05){X.beginPath();X.rect(0,0,960,lerp(GY+40,feetY-96,lift));X.clip()}
     X.translate(cxh,feetY);X.scale(sc,sc);const o=Object.assign({t},P);
