@@ -46,6 +46,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin};
   for(const sp of items)for(const x of sp.th){const th=Object.assign({},x,{ti:base+sp.start+x.dt,ser,sp:sp.nm,st:base+sp.start,res:null,src:0});th.t0=th.ti-x.lead;
+    if(S.ph===3)th.hs=x.g==='tap'?th.ti-.3:x.g==='pass'?th.ti-x.w:base+sp.start+x.from;   /* début de la tenue : l'appel visuel et sonore du tenir (40-draw.js, 64-sfx.js) */
     if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.p=0;th.t0=now+.25;S.learnTh=th}
     ser.th.push(th);S.th.push(th)}
   /* lanceurs : chaque projectile (écorce, épine, rose, liane) part d'un égaré debout tiré au hasard */
