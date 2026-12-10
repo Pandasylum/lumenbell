@@ -689,3 +689,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P2 : les deux ramures du chef partent de derrière la tête, menton et collet passent par-dessus l épaule.
 - C3 : pendant les scènes d'entrée de combat (arrivée du boss, carte de texte d'entrée), plus de musique, seulement l'ambiance de la phase ; la musique démarre au début du combat.
 - C2 : plus de musique pendant la cinématique d'entrée de phase, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer.
+- C3 P2 : la boule repoussée ne revient plus qu'une seule fois (celle du contre sur la tête du chef).
