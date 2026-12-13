@@ -9,7 +9,9 @@ const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35
 const SND_FX={
   /* le Veilleur (commun) */
   block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
-  charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
+  charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],
+  /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
+  vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.3,1.7],['clochette',.35,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
   /* les sorts : lancer, éclat, chute */
   launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.45]],
   barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.3]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.5]],
@@ -99,13 +101,14 @@ function sfxStep(){idleSfx();
   if(m==='ko')koSfx(z)}
 /* résultat d'une menace (th.res fixé par la logique) */
 function resultSfx(th,z){const r=th.res,k=th.k;
-  if(r==='miss'){sfx('hurt');return}
+  if(r==='miss'){sfx('hurt');if(th.tot!=null)sfx(BURST3[th.sp]||'barkBreak',.7);return}   /* relâché trop tôt : la boule éclate sur lui */
   if(r==='bad'){sfx('villFall');return}
   if(th.g==='pass')return;   /* passage de la Boule : tenir ne fait aucun bruit de parade */
   if(r==='err'){sfx('block');sfx('roseBurst');return}
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
-  if(th.g==='rel'){if(k==='ball')sfx('barkBreak');sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
+  if(th.g==='rel'){if(k==='ball')sfx('barkBreak');if(th.vtx)sfx(BURST3[th.sp]||'barkBreak');   /* vortex : la boule éclate, le bruit du matériau du sort */
+    sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
   sfx('block',1,S.perfects>z.perf?SND_FX.perfect[0]:null);
   if(k==='ecorce')sfx('barkBreak');
   else if(k==='thorn'||k==='back')sfx('thornStick');
@@ -173,7 +176,9 @@ function sfxStep3(){
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
     /* appel du tenir (sonore, avec son pendant visuel dans 40-draw.js) : une note au début de la tenue, puis un tic à chaque pulsation, plus aigu au moment de relâcher */
-    if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
+    if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}
+      if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   /* vortex : rien sans maintien ; la boule pleine crépite */
+      else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;

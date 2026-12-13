@@ -63,7 +63,7 @@ function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.len
 const learning=()=>S.ph===1&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
-function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;if(th.g==='rel'||th.g==='pass')S.crush={t0:gt,ser:th.ser};   /* tenir raté (relâché trop tôt, appui manqué) : le dôme s'écrase (40-draw.js, heroFeedback), commun aux trois phases */
+function hurt(th){S.hp=Math.max(0,S.hp-1);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};   /* tenir à vortex (phase III) : pas tenu = le sort frappe, sans dôme ; relâché trop tôt = la boule éclate sur lui, sans dôme (46-fx3.js) */   /* tenir raté (relâché trop tôt, appui manqué) : le dôme s'écrase (40-draw.js, heroFeedback), commun aux trois phases */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -84,6 +84,9 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */
 function releaseEvent(d){const D=dgv();let best=null;
+  /* tenir à vortex (phase III, planche c3-tenir-vortex) : lâcher pendant le vortex, avant la fenêtre de parade = trop tôt : le vortex se défait, la boule éclate sur le Veilleur (1 PV) */
+  if(S.ph===3){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
+    if(v&&gt<v.ti-D.act){v.tot=gt;v.res='miss';v.mT=gt;for(const p of S.th)if(!p.res&&p.g==='pass'&&p.ser===v.ser&&p.sp===v.sp){p.res='skip';p.okT=gt}hurt(v);return}}
   for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
   if(!best)return;
   if(best.learn){if(d>=REL.min)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
@@ -145,6 +148,8 @@ function update(dt){
   LB.hero.step(S.pl,dt,{gesture:'block'});
   if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.crush={t0:gt,ser:S.ser};$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
+  /* vortex du tenir (phase III) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */
+  if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vx==null&&gt>=v.hs)v.vx=Math.max(S.pressT+REL.min,v.hs)}
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   /* le Promeneur de l'apprentissage n'avance que tant qu'on maintient chargé, et attend devant le Veilleur */
       if(S.held&&gt-S.pressT>=REL.min&&gt>=th.t0+L.arrive)th.p=Math.min(1,(th.p||0)+dt/L.walk);

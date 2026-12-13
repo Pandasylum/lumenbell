@@ -32,3 +32,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 9 déc. 2026 : C3, voix du chef et des égarés : 16 sons Earshot (sfx3c.py), branchés dans 64-sfx.js sans toucher à la logique ; test ch3-p1/p2 faciles OK (errs []), smoke ch3 n'existe pas (ch1|ch2|all), tests lourds non lancés.
 - 13 déc. : audit performance, aucune fuite mesurée ; scène figée pendant la pause (`LB.still`, 3 chapitres) ; `docs/PRINCIPES.md` ; docs allégées (NOTES, COMMUN, CHANGEMENTS archivés). Détail : `docs/decisions/2026-12-13-audit-perf.md`.
 - 13 déc. : lag.boule .65 → 0 (C3 P2) : latence contre/renvoi supprimée ; la correction du double retour (a14b1da) était déjà en main.
+- 13 déc. : C3 P3, tenir à vortex (th.vtx, th.vx dans 30-p1.js ; dessin vortex() et table VT dans 46-fx3.js ; sons vortex / crackle dans 64-sfx.js) ; test ciblé tests/ch3-vortex.js (ok / trop tôt / pas tenu).
