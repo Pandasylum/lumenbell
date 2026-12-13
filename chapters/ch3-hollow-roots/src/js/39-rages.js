@@ -5,13 +5,14 @@
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 const RG={
-  /* le voile : il assombrit le décor, dessiné sous le boss ; veilM épargne la lune */
-  veilM(c,k){if(k<=0)return;const M=DEC.MOON;c.fillStyle='rgba(3,8,7,'+(.66*k)+')';c.beginPath();c.rect(-60,-60,W+120,H+120);c.moveTo(M[0]+M[2]+4,M[1]);c.arc(M[0],M[1],M[2]+4,0,TAU,true);c.fill('evenodd')},
+  /* le voile : il assombrit le décor, dessiné sous le boss  */
   veil(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.66*k)+')';c.fillRect(-60,-60,W+120,H+120)},
   /* un voile plus léger sur le boss (la lune ne l'éclaire plus), sous ses menaces et le Veilleur */
   dim(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.2*Math.min(1,k))+')';c.fillRect(-60,-60,W+120,H+120)},
   /* entrée et sortie : monte de a à b (s depuis le départ de la rage), se lève sur r s après le coup du contre (h, même repère) */
-  k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))}};
+  k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))},
+  /* rage ratée (phase III) : la scène est coupée .8 s après l'échec (cut3, 32-p3.js) ; le voile se lève sur ce temps au lieu de sauter. nm : sort de la rage, t : temps de jeu */
+  fade(nm,t){const sp=(S.sps||[]).find(q=>q.nm===nm&&q.cut!=null&&q.st<=t);return sp?1-RGs(RGp(t,sp.cut-.8,sp.cut)):1}};
 
 /* ---------- broussaille : ronces ou racines précalculées, qui poussent, brûlent, cassent et tombent ----------
    roots : [x, y, angle, longueur, épaisseur, départ (s)] ; o.depth : niveaux de rameaux ; o.keep : part qui reste pendue après la chute ;

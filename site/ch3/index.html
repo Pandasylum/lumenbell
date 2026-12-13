@@ -1681,7 +1681,8 @@ const DG={
   normal:{floor:.75,pause:[1.20,.80],holdReq:.6},
   hard:  {floor:1.05,pause:[.95,.60], holdReq:.6}
 };
-const RGT={tell:{lead:.9,open:.15},veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
+const RGT={tell:{lead:.9,open:.15},v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   
+  veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
   v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
 const SP={p1:{
   walk:3.6,                    
@@ -1746,7 +1747,7 @@ const SP={p1:{
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}],[5.4,{k:2,egare:1}]]},
   pool:['semis','ronde','ves','ports'],
   combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},      
-  rage1s:{fists:[1.8,2.7],port:[4.5,6.3],roots:[8.1,8.55,9],x:[430,370,310]},
+  rage1s:{fists:[1.35,2.25],port:[4.05],roots:[4.95,5.4]},   
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          
@@ -2617,10 +2618,10 @@ function sleeper(c,x,y,s,t,k,al){const cl3=VCL[(k||0)%3],br=1+.04*Math.sin(t*2.2
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 const RG={
-  veilM(c,k){if(k<=0)return;const M=DEC.MOON;c.fillStyle='rgba(3,8,7,'+(.66*k)+')';c.beginPath();c.rect(-60,-60,W+120,H+120);c.moveTo(M[0]+M[2]+4,M[1]);c.arc(M[0],M[1],M[2]+4,0,TAU,true);c.fill('evenodd')},
   veil(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.66*k)+')';c.fillRect(-60,-60,W+120,H+120)},
   dim(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.2*Math.min(1,k))+')';c.fillRect(-60,-60,W+120,H+120)},
-  k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))}};
+  k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))},
+  fade(nm,t){const sp=(S.sps||[]).find(q=>q.nm===nm&&q.cut!=null&&q.st<=t);return sp?1-RGs(RGp(t,sp.cut-.8,sp.cut)):1}};
 
 function mkTangle(seed,roots,o){o=o||{};const r=rndR(seed),B=[];
   const grow=(a,ang,L,w,t0,dep)=>{const n=12,pts=[a];let p=a,an=ang;for(let i=1;i<=n;i++){an+=(r()-.5)*(o.wig||.3)+(o.bend||0);p=[p[0]+Math.cos(an)*L/n,p[1]+Math.sin(an)*L/n];pts.push(p)}
@@ -3937,22 +3938,39 @@ reg('ports',6.4,(c,lt,T)=>{
   const Q=DF(T3.ports),H_=Q.filter(q=>!q[1].egare).map(q=>portHold(q[0])),taps=Q.filter(q=>q[1].egare).map(q=>q[0]),A=armsRest(T),dig=sm(pg(lt,.0,.4))*(1-sm(pg(lt,Q[Q.length-1][0],Q[Q.length-1][0]+.6)));A.L.fi=[A.L.fi[0]*.9,A.L.fi[1]+40*dig];A.L.dig=1;
   sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.forEach(([ti,o])=>porteur(c,lt,T,ti,Object.assign({root:1},o))),over:c=>{releaseFx(c,lt,H_,1);hitFx(c,lt,taps,77);portFlame(c,lt,H_)}}})});
 
-reg('rage1s',12,(c,lt,T)=>{
-  const R=T3.rage1s,roar=bump(lt,0,.4,1.1),RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),X=R.x;
+function slamGL(a,lt,ti){const t0=ti-.45;if(lt<t0-.65||lt>t0+.9)return 0;const up=ez(pg(lt,t0-.65,t0-.2)),dn=ei(pg(lt,t0-.2,t0)),bk=sm(pg(lt,t0+.3,t0+.9));
+  const hiE=[-200,-250],hiF=[-150,-330],gF=[-110,-4],gE=[-190,-120];let el=L2(a.el,hiE,up),fi=L2(a.fi,hiF,up);if(dn>0){el=L2(hiE,gE,dn);fi=L2(hiF,gF,dn)}if(bk>0){el=L2(gE,a.el,bk);fi=L2(gF,a.fi,bk)}
+  a.el=el;a.fi=fi;a.dir=dn>0&&bk<1?[0,1]:[-.3,1];a.open=dn>0&&bk<1?1:a.open;return 1}
+function seveSol(c,x0,x1,lt,t0,ti){const q=RGp(lt,t0,ti),f=1-RGp(lt,ti,ti+.35);if(q<=0||f<=0)return;const y=GYW+8,e=lerp(x0,x1,RGe(q)),b=lerp(x0,x1,Math.max(0,RGe(q)-.4));
+  const P=[];for(let i=0;i<=8;i++){const x=lerp(b,e,i/8);P.push([x,y+(i%2?2:-2)])}
+  c.save();c.lineCap='round';c.lineJoin='round';for(const [k,col] of[[8,'rgba(6,10,4,'+f+')'],[3.4,'rgba(156,194,58,'+f+')'],[1.3,'rgba(236,250,170,'+f+')']]){c.strokeStyle=col;c.lineWidth=k;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}c.restore()}
+reg('rage1s',9.7,(c,lt,T)=>{
+  const R=T3.rage1s,[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
   const A=armsRest(T);if(roar>0)for(const k of['L','R']){const a=A[k];a.el=L2(a.el,[a.el[0]*1.05,-210],roar*.8);a.fi=L2(a.fi,[a.fi[0]*1.2,-310],roar*.9);a.dir=[a.dir[0]*3,-1];a.open=1}
-  slamL(A.L,lt,R.fists[0]);slamR(A.R,lt,R.fists[1]);RT.forEach((ti,i)=>{const a=A[i%2?'R':'L'],q=bump(lt,ti-.4,ti-.12,ti+.15);if(q>0){a.fi=[a.fi[0],a.fi[1]-80*(1-Math.abs(q*2-1))];a.open=.2}});
-  const dig=sm(pg(lt,3.0,3.4))*(1-sm(pg(lt,6.4,7)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
-  const w=wound(lt,ca),rg=lt<ca+CT.hit?Math.max(roar,.55):.55*(1-pg(lt,ca+CT.hit,ca+2.2));
-  const cu=lt-ca,stn=cStun(cu);sceneStump(c,lt,T,{S:{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,ca+CT.hit,ca+CT.hit+.9),lean:-.07*stn,eyes:1-.8*stn,shake:roar*3+stn*2},A,vein:rg,F:{cu,piece:lt>ca+CT.hit+.9,rage:rg*(1-cStorm(cu)),shake:roar*3+contreShake(lt,ca)+bump(lt,2.24,2.25,2.5)*2,flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
-    mid:c=>{spike(c,SHIELD[0]-6,lt-R.fists[1],120);PT.forEach((ti,i)=>porteur(c,lt,T,ti,{root:1,k:i}));RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
-    over:(c,L)=>{hitFx(c,lt,taps,71);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,CROWN,'cloche',81,{gx:STX-60,r:60});{const d=lt-ca-CT.hit;shards(c,STX-70,STY-320,d,22,['#c9bd94','#8a7f61','#5e5536'],300,83);shards(c,STX-120,STY-380,d-.05,16,['#c9bd94','#7a7052'],260,84)}}}})});
+  slamL(A.L,lt,sh);slamR(A.R,lt,gr);
+  const dig=sm(pg(lt,PT[0]-1.45,PT[0]-1.05))*(1-sm(pg(lt,PT[0],PT[0]+.25)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
+  slamR(A.R,lt,RT[0]);slamGL(A.L,lt,RT[1]);
+  const vk=RG.k(lt,V[0],V[1],hit,V[2])*RG.fade('rage1s',T),sap=Math.max(...taps.map(ti=>bump(lt,ti-.75,ti-.2,ti+.1)));   
+  const w=wound(lt,ca),rg=lt<hit?Math.max(roar,.55,vk*(.6+.4*sap)):.55*(1-pg(lt,hit,ca+2.2));
+  const cu=lt-ca,stn=cStun(cu);
+  const gp=[gr-.45,RT[0]-.45,RT[1]-.45],breath=lt<hit?Math.sin(lt*2.4)*3:0,
+    lean=-.06*bump(lt,sh-.25,sh,sh+.5)-.05*Math.max(...gp.map(t=>bump(lt,t-.2,t,t+.45)))-.07*stn+.03*roar,
+    jolt=Math.max(...gp.map(t=>bump(lt,t-.02,t,t+.3)))*4+bump(lt,sh-.02,sh,sh+.3)*4;
+  sceneStump(c,lt,T,{S:{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,hit,hit+.9),lean,lift:breath+10*roar,eyes:1-.8*stn,shake:roar*3+stn*2+jolt*.5},A,vein:rg,
+   F:{cu,piece:lt>hit+.9,rage:rg*.6*(1-cStorm(cu)),shake:roar*3+contreShake(lt,ca)+jolt,flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
+    under:c=>{RG.veil(c,vk)},
+    mid:c=>{seveSol(c,STX+110,SHIELD[0]-6,lt,gp[0],gr);seveSol(c,STX+110,SHIELD[0]-6,lt,gp[1],RT[0]);seveSol(c,STX-110,SHIELD[0]-6,lt,gp[2],RT[1]);
+      groundTell(c,SHIELD[0]-6,GYW+8,lt,gr,34);RT.forEach(ti=>groundTell(c,SHIELD[0]-6,GYW+8,lt,ti,34));
+      PT.forEach((ti,i)=>porteur(c,lt,T,ti,{root:1,k:i}))},
+    over:(c,L)=>{spike(c,SHIELD[0]+14,lt-gr,130);RT.forEach((ti,i)=>spike(c,SHIELD[0]+14,lt-ti,120+i*10));hitFx(c,lt,taps,71);releaseFx(c,lt,H_,1);contre(c,lt,ca,L,CROWN,'cloche',81,{gx:STX-60,r:60});
+     gp.forEach((t,i)=>shards(c,STX+(i%2?40:-30),STY-360,lt-t,8,['#c9bd94','#8a7f61','#5e5536'],140,90+i))}}})});
 reg('rage2s',8.6,(c,lt,T)=>{
   const R=T3.rage2s,taps=R.slamL.concat(R.slamR,[R.trap]).sort((a,b)=>a-b),H_=[portHold(R.port)],ca=CA(),w=wound(lt,ca);
   const A=armsRest(T);R.slamL.forEach(t=>slamL(A.L,lt,t));R.slamR.concat([R.trap]).forEach(t=>slamR(A.R,lt,t));if(w>0)delete A.R;
-  const rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.2));
+  const rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.2)),V=RGT.v3.r2,vk=RG.k(lt,V[0],V[1],ca+CT.hit,V[2])*RG.fade('rage2s',T),gnd=R.slamR.concat([R.trap]);   
   const cu=lt-ca,stn=cStun(cu);sceneStump(c,lt,T,{S:{crown:1,crownFall:1,sh:{R:w>0?'torn':1},vein:rg,trail:rg,lean:.07*stn,eyes:1-.8*stn,shake:stn*2},A,vein:rg,F:{cu,piece:1,rage:rg*(1-cStorm(cu)),shake:contreShake(lt,ca)+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.2)*1.2,0),flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
-    under:c=>{if(w>0)armDown(c,pg(lt,ca+CT.hit,ca+CT.hit+.5))},mid:c=>{R.slamR.concat([R.trap]).forEach(t=>spike(c,SHIELD[0]-6,lt-t,120));porteur(c,lt,T,R.port,{root:1,k:2})},
-    over:(c,L)=>{hitFx(c,lt,taps,91);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,SHOULDER_R,'eclats',95,{gx:STX+150})}}})});
+    under:c=>{RG.veil(c,vk);if(w>0)armDown(c,pg(lt,ca+CT.hit,ca+CT.hit+.5))},mid:c=>{RG.dim(c,vk);gnd.forEach(t=>spike(c,SHIELD[0]-6,lt-t,120));porteur(c,lt,T,R.port,{root:1,k:2})},
+    over:(c,L)=>{gnd.forEach(t=>groundTell(c,SHIELD[0]-6,GYW+8,lt,t,34));hitFx(c,lt,taps,91);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,SHOULDER_R,'eclats',95,{gx:STX+150})}}})});
 function emergence(c,lt,T,ts,base){
   const sp=ez(pg(lt,ts,ts+1)),em=ez(pg(lt,ts+.1,ts+2.4)),rear=bump(lt,ts+2.4,ts+3,ts+4);
   drawStump(c,stumpPose({t:T,split:sp,noAnt:true,fog:.55*sp}));chunks(c,DEBRIS,lt-(ts-SPLIT_T));
@@ -3961,14 +3979,14 @@ function emergence(c,lt,T,ts,base){
   if(sp<1){c.globalAlpha=1-sp;drawStump(c,stumpPose({t:T,split:.001,antA:1-sp}));c.globalAlpha=1}
   return rear}
 reg('ults',18,(c,lt,T)=>{
-  const R=T3.ults,lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),ts=ca+CT.hit+R.split,X=R.x,tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);
+  const R=T3.ults,lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),ts=ca+CT.hit+R.split,X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);
   const A=armsRest(T);if(tk>=.5)delete A.R;const dig=sm(pg(lt,1.4,1.8))*(1-sm(pg(lt,2.9,3.2)));A.L.fi=[A.L.fi[0],A.L.fi[1]+40*dig];RT.forEach(ti=>{const q=bump(lt,ti-.4,ti-.12,ti+.15);if(q>0){A.L.fi=[A.L.fi[0],A.L.fi[1]-80*(1-Math.abs(q*2-1))];A.L.open=.2}});sweepL(A.L,lt,R.hold[1][1]);
   const e1=R.hold[0][1],u=ez(pg(lt,1.6,2.4))*(lt<e1?1:0),sq=lt>e1-.6&&lt<e1?pg(lt,e1-.6,e1):0,rg=.6;
   frame(c,T,{cu:lt-ca,big:1,piece:1,rage:lt<ca?rg:0,shake:(lt<1.6?2:0)+cShake(lt-ca,1),hero:heroCombo(lt,taps,H_,ca),
-    under:c=>{armDown(c,tk);chunks(c,CLODS,lt+2);etau(c,u,sq,T)},
+    under:c=>{RG.veil(c,vk);armDown(c,tk);chunks(c,CLODS,lt+2);etau(c,u,sq,T)},
     boss:c=>{if(lt<ts){const S=stumpPose({t:T,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1},vein:Math.max(rg,pg(lt,ts-.6,ts)),trail:rg,shake:1.2+cStun(lt-ca)*2+pg(lt,ts-.5,ts)*4});drawStump(c,S);drawArms(c,S,A,rg)}else emergence(c,lt,T,ts)},
-    mid:c=>{porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
-    over:(c,L)=>{hitFx(c,lt,taps,101);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,TRUNK,'tir',105,{big:1,r:70})}})});
+    mid:c=>{RG.dim(c,vk);porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
+    over:(c,L)=>{RT.forEach((ti,i)=>groundTell(c,X[i],GYW+8,lt,ti,30));hitFx(c,lt,taps,101);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,TRUNK,'tir',105,{big:1,r:70})}})});
 
 const ANTC=[CX-170,CY-330];
 
@@ -4757,6 +4775,8 @@ function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H
 const LAUNCH3={semis:[.5,'sprout'],ronde:[.6,'spin'],ves:[.35,'spore'],ports:[.9,'carrier'],luc:[.5,'launchBark'],bois:[.5,'launchVine'],chg:[.6,'hoof'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
 const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
+const RAGE3S={rage1s:1,rage2s:1,ults:1};
+function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
@@ -4772,7 +4792,10 @@ function sfxStep3(){
       if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   }}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
+    if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+  {const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3S[S.ser.th[0].sp]?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st+RGT.v3[r.fin?'fin':r.rage===1?'r1':'r2'][0]}
+   if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}

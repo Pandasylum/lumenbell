@@ -202,6 +202,9 @@ function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H
 const LAUNCH3={semis:[.5,'sprout'],ronde:[.6,'spin'],ves:[.35,'spore'],ports:[.9,'carrier'],luc:[.5,'launchBark'],bois:[.5,'launchVine'],chg:[.6,'hoof'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
 const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
+/* les taps de rage de la souche qui sortent du sol (mêmes temps que les scènes de 46-fx3.js) */
+const RAGE3S={rage1s:1,rage2s:1,ults:1};
+function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
@@ -219,7 +222,11 @@ function sfxStep3(){
       if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   /* vortex : rien sans maintien ; la boule pleine crépite */
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
+    if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* rages de la souche : le sol gronde sous la racine (annonce commune, 39-rages.js) */
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+  /* rages de la souche : la nuit tombe sur le décor (voile) */
+  {const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3S[S.ser.th[0].sp]?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st+RGT.v3[r.fin?'fin':r.rage===1?'r1':'r2'][0]}
+   if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
