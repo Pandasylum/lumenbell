@@ -692,3 +692,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : le chef aux ramures et les égarés ont enfin une voix : efforts à chaque geste, grognements quand le contre les touche, rugissements de rage, cri puis gémissement à la chute.
 - C3 : à son entrée, le chef appelle quand il plante son bâton ; au réveil de la souche il l'arrache en grondant puis s'éloigne en appelant. Les égarés soupirent en tombant.
 - C3 P2 : la boule repoussée ne revient plus qu'une seule fois (celle du contre sur la tête du chef).
+
+## 2026-12-13 · perf/audit
+- Une partie mise en pause (ou dont la fenêtre perd le focus) ne fait plus travailler l'appareil pour rien : l'image se fige sous le voile de pause, ce qui doit éviter que le jeu ramollisse quand il reste ouvert longtemps.
+- Rien d'autre ne change à l'écran ; les menus des chapitres II et III restent plus lourds que celui du Chapitre I (piste notée, à décider).

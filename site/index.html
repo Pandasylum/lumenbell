@@ -175,7 +175,8 @@ LB.LOOP_T={
   capHz:100,   
   tol:.95,     
   off:12,      
-  gap:250      
+  gap:250,     
+  still:400    
 };
 LB.loop=(()=>{
   const T=LB.LOOP_T,subs=new Map();
@@ -204,6 +205,9 @@ LB.loop=(()=>{
     get capped(){return cap}
   };
 })();
+LB.still=(()=>{let t0=0;return{
+  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  reset(){t0=0}}})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 

@@ -1,0 +1,33 @@
+# Principes communs à garder pour les prochains chapitres
+
+Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne se redemandent pas : un nouveau chapitre les applique d'office. `CLAUDE.md` reste la loi courte ; ce fichier en est le détail.
+
+## Cohérence
+- Le Chapitre I fait foi : valeurs de jeu, rythme des attaques, rendu, technique. Tout écart est écrit dans `docs/decisions`.
+- Ce qui est commun reste dans `shared/`. Une mutualisation supprime les anciennes copies locales ; on ne corrige pas chapitre par chapitre.
+- Une planche ne fait pas foi pour les valeurs communes. Le Veilleur se place comme au C1 (échelle 1, pieds sur le sol du décor, x 230). Un audit d'alignement couvre placements, échelles, sol et HUD, pas seulement le code partagé.
+- Aucune accélération par difficulté ni par rage. Seule exception : la durée d'un contre suit son animation.
+- Rage : elle se relance tant que le boss n'a pas été touché. Une rage déjà validée ne se retouche pas sans Kevin.
+- Tenir / relâcher : commun à tous (`LB.HERO_T.release`). Le visuel du sort porte le timing (condensation puis éclatement) ; fatigue 3 / 2,5 / 2 s par difficulté.
+
+## Sorts, rages, contres, rendu
+- Un sort vient du boss, un geste = une chose qui arrive. Le joueur doit comprendre vite s'il faut taper, tenir ou relâcher, par l'image et par le son.
+- Aucune aide ajoutée : pas de halo, d'arc, d'anneau, de repère sur le Veilleur ou sa lanterne. Le signal est porté par le sort lui-même.
+- Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire.
+- L'échec d'un « tenir » est la continuité du sort en cours, jamais un effet ajouté.
+- Tout visuel nouveau : planche validée par Kevin avant le code (un lot par session). Vérifier à l'œil contre le C1, la salle des miroirs C2 et le décor C3 validé.
+- Aucun texte d'aide à l'écran. Tout texte en deux langues.
+
+## Performance (ce qui a été mesuré le 13 déc. 2026)
+Aucune fuite sur les trois chapitres : tas stable (~5 Mo) après 8 minutes dans un même écran, canvas, intervalles et écouteurs constants. La lenteur d'une fenêtre laissée ouverte venait de ce qui se redessine pour rien. Règles :
+1. Une seule boucle `requestAnimationFrame` (`LB.loop`). Rien ne tourne caché ; un menu fermé arrête sa scène et libère ses calques.
+2. Pause affichée : la scène est figée (`LB.still`, `shared/js/10-loop.js`). Un nouveau chapitre l'appelle dans sa boucle et le remet à zéro quand le canevas est redimensionné.
+3. Calques pré-rendus : créés une fois, libérés quand ils ne servent plus ; jamais de canvas créé dans une boucle d'image.
+4. Coût de dessin de référence (Mpx copiés par image, mesuré au bureau) : menu C1 1,3 ; menus C2 et C3 environ 7 à 11 ; combats 5 à 14. Un menu ne doit pas coûter plus que celui du C1 : voir `docs/decisions/2026-12-13-audit-perf.md`.
+5. Sons hors de la page, un seul contexte audio, lectures programmées à l'avance, plafond de voix. Les `setInterval` ne sont permanents que pour la musique.
+6. Mesurer sans console : `node tests/mem-probe.js ch1|ch2|ch3` (boucles menu/phases), `node tests/soak-probe.js ch3 3 150` (un écran, longue durée), `node tests/pause-still.js` (pause figée). À lancer sur tout nouveau chapitre et à comparer au C1.
+
+## Façon de travailler
+- Un lot = une session = une PR ; fil neuf pour le lot suivant. Pas de polling CI.
+- Kevin teste sur APK (Redmi Note 13 Pro) : ne jamais lui demander console ni DevTools. Grouper les correctifs visuels avant un build Android.
+- Texte, lore, design : proposer avant de modifier. Écrire « conforme » seulement pour un élément réellement comparé.

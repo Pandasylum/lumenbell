@@ -4,10 +4,10 @@ function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;rt+=dt;
   humStep();   // the hum of the dome follows the dome, also over the menu or a pause (then it is stopped)
-  if(!$('menu').hidden)return;
+  if(!$('menu').hidden){LB.still.reset();return}
   if(!S.paused&&['play','ko','dead','cine','prologue','epilogue'].includes(S.mode))gt+=dt;
   ctx=ctxMain;SC=SCm;
-  update(dt);gameUpdate(dt);draw();wardRing();
+  update(dt);gameUpdate(dt);if(!LB.still.skip(S.paused&&S.mode==='play',now))draw();wardRing();   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
 }
 /* the menu of the series (LB.menu, shared/js/28-ui.js) around this chapter's scene (page/body.html): sea spray, ▶ Intro, ▶ Outro
    (after the true ending), fullscreen, languages, difficulties, Trial by Water; no start screen any more (the chapter starts directly; the

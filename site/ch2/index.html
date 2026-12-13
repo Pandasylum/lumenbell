@@ -164,7 +164,8 @@ LB.LOOP_T={
   capHz:100,   
   tol:.95,     
   off:12,      
-  gap:250      
+  gap:250,     
+  still:400    
 };
 LB.loop=(()=>{
   const T=LB.LOOP_T,subs=new Map();
@@ -193,6 +194,9 @@ LB.loop=(()=>{
     get capped(){return cap}
   };
 })();
+LB.still=(()=>{let t0=0;return{
+  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  reset(){t0=0}}})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 
@@ -7227,7 +7231,7 @@ function applyLang(){
 const ward=$('ward'),cvm=$('c'),ctxMain=cvm.getContext('2d');let SCm=1;
 LB.quality.attach(ctxMain);
 const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
-function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));SCm=cvm.width/W}
+function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));SCm=cvm.width/W;LB.still.reset()}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 function skip(){if(S.mode==='prologue'||S.mode==='epilogue')LB.cine.skip();else if(S.mode==='cine'&&S.cine&&cineSeen(S.phase,S.cine.k))endCine()}
 $('skip').addEventListener('click',skip);
@@ -7253,10 +7257,10 @@ function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;rt+=dt;
   humStep();   // the hum of the dome follows the dome, also over the menu or a pause (then it is stopped)
-  if(!$('menu').hidden)return;
+  if(!$('menu').hidden){LB.still.reset();return}
   if(!S.paused&&['play','ko','dead','cine','prologue','epilogue'].includes(S.mode))gt+=dt;
   ctx=ctxMain;SC=SCm;
-  update(dt);gameUpdate(dt);draw();wardRing();
+  update(dt);gameUpdate(dt);if(!LB.still.skip(S.paused&&S.mode==='play',now))draw();wardRing();   
 }
 LB.menu.mount(CHAPTER,{
   onDiff:dk=>{ensureAudio();LB.help.use(DIFFS[dk]);startRun(dk)},

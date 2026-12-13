@@ -6,6 +6,7 @@ Jeu canvas HTML5, combats de boss. Ne lis rien d'office : seulement les fichiers
 Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le rendu du C1 (masses mates avec assises et touches, liseré clair, une lumière chaude, calques pré-rendus). Critères et fichiers de référence : `docs/DA-REGLES.md`. Aucun graphique codé sans planche validée par Kevin ; la CI (`tests/da-static.js`) interdit d'ajouter de grands halos. Rendus validés par Kevin = références (voir DA-REGLES). Ne jamais écrire « conforme » sans avoir comparé à la référence. L'esprit prime sur la liste : comparer à l'œil avec le C1, la salle des miroirs C2 et le décor C3 validé avant de cocher les critères.
 
 ## Règles
+0. Principes communs déjà tranchés (cohérence, rendu, performance, façon de travailler) : `docs/PRINCIPES.md`. Ne pas les redemander à Kevin ; un nouveau chapitre les applique d'office.
 1. Le dépôt est la seule référence : pars de la dernière version de la branche.
 2. Un périmètre par session. Besoin touchant le moteur ou le héros : l'écrire dans `DEMANDES.md`.
 3. Lore : `docs/LORE.md` est la référence unique, jamais modifié sans demande explicite. Lire `LORE.md` et `docs/GLOSSAIRE.md` seulement si un texte à l'écran change. `CHANGEMENTS.md` : grep « À faire » si le prompt touche un texte ; appliquer, puis statut « Fait (PR fusionnée) ». N'invente aucun texte.
