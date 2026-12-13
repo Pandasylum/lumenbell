@@ -5125,11 +5125,12 @@ WX.elder=function(){const E=WX.E;if(S.phase!==1||S.cine)return;
   const rt_=WX.retrait();
   if(rt_.k>.01){const R=E.retrait,e=lerp(-20,R.x1,rt_.k/R.max),a=R.a*Math.min(1,rt_.k/.2)*wxRM();
     if(rt_.deep&&!WX.pulled){WX.pulled=gt;WX.cloches(1,R.cloche)}
-    ctx.save();ctx.fillStyle=`rgba(24,15,11,${a})`;ctx.fillRect(0,GY+1,Math.max(0,e),34);
-    ctx.strokeStyle=`rgba(0,0,0,${.45*Math.min(1,rt_.k/.2)})`;ctx.lineWidth=1.4;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x,GY+1);ctx.lineTo(x+5,GY+35)}ctx.moveTo(0,GY+12);ctx.lineTo(e,GY+12);ctx.moveTo(0,GY+24);ctx.lineTo(e,GY+24);ctx.stroke();
-    ctx.strokeStyle=`rgba(180,245,222,${.2*Math.min(1,rt_.k/.2)})`;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x+2,GY+1);ctx.lineTo(x+7,GY+35)}ctx.stroke();
+    const s0=HX+50;   // le sol sous le Veilleur ne change pas : les planches ne sont découvertes qu'au-delà de lui
+    ctx.save();ctx.fillStyle=`rgba(24,15,11,${a})`;ctx.fillRect(s0,GY+1,Math.max(0,e-s0),34);
+    ctx.strokeStyle=`rgba(0,0,0,${.45*Math.min(1,rt_.k/.2)})`;ctx.lineWidth=1.4;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){if(x<s0)continue;ctx.moveTo(x,GY+1);ctx.lineTo(x+5,GY+35)}if(e>s0){ctx.moveTo(s0,GY+12);ctx.lineTo(e,GY+12);ctx.moveTo(s0,GY+24);ctx.lineTo(e,GY+24)}ctx.stroke();
+    ctx.strokeStyle=`rgba(180,245,222,${.2*Math.min(1,rt_.k/.2)})`;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){if(x<s0)continue;ctx.moveTo(x+2,GY+1);ctx.lineTo(x+7,GY+35)}ctx.stroke();
     if(rt_.deep)for(const x of R.ep){if(x>e-20)continue;ctx.strokeStyle=`rgba(8,4,4,${.8*Math.min(1,rt_.k/.3)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-28,GY+30);ctx.quadraticCurveTo(x-18,GY+6,x-4,GY+14);ctx.moveTo(x-4,GY+30);ctx.quadraticCurveTo(x+4,GY+4,x+22,GY+12);ctx.moveTo(x+14,GY+32);ctx.lineTo(x+30,GY+20);ctx.stroke()}   // épaves au fond
-    ctx.restore();wxHalo(e,GY+14,16,22,WX.eau,.5*Math.min(1,rt_.k/.2));
+    ctx.restore();if(e>s0)wxHalo(e,GY+14,16,22,WX.eau,.5*Math.min(1,rt_.k/.2));
   }else WX.pulled=null;
   for(const th of S.threats){
     if((th.k==='wave'||th.k==='lame')&&gt>=th.ti+.05){const u=(gt-th.ti-.05)/E.ruisselle.dur;
@@ -6580,7 +6581,7 @@ function P1(stage,f,b,final,rage){
       else T.push({k:'sweep',t0:i?tis[i-1]:t0,ti:tis[i],cb})}
     if(!hw)t=tis[n-1]+Z.after*f;sp='sweep'});
   const wv=G(big=>rafter(wave(big))),dwave=()=>{wv();wv(true);harpoon();sp='dwave'};
-  const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
+  const rust=()=>{const R=SP.rust;if(S.rust){t+=R.pause*f;if(S.rust.clr==null)S.rust.clr=t}else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
   const lame=G(()=>{const Z=LAME,s=t,o=Z.o[K],th=[],add=(k,a,b)=>th.push({k,t0:s+a*f,ti:s+b*f}),ch=SP.glas.chain,P1=Z.plank1[K];
     add('lame',Z.t0[0],Z.ti[0]);if(P1)add('lame',P1.throw,P1.ti);if(Z.chain1[K])add('dchain',Z.chain1[K]-ch,Z.chain1[K]);
     add('lame',Z.t0[1]+o,Z.ti[1]+o);add('lame',Z.t0[2]+o,Z.ti[2]+o);if(Z.chain2[K]){const e=Z.ti[2]+o+Z.chain2[K];add('dchain',e-ch,e)}
@@ -6598,7 +6599,7 @@ function P1(stage,f,b,final,rage){
       prev=Math.max(prev,...re.map(x=>x.ti))}
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return T};
   if(rage){(rage>1?dwave:lame)();return fin()}
-  if(!final&&S.rageN>=1&&!S.rust){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, cast once, never in the rotation
+  if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
   const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
   const p0=K==='easy'?one:K==='hard'?duo:[...one,...duo],p1=K==='easy'?one:K==='hard'?((S.rageN||0)>=2?trio:duo):[...duo,trio[0]];
@@ -6832,7 +6833,7 @@ function kingCounterFx(c){
   if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
   const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',lame:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
-  if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust&&S.rust.clr==null)S.rust.clr=gt;   // the flash: his half stays clear from now on
+  if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust){S.rust.won=1;if(S.rust.clr==null)S.rust.clr=gt}   // the flash: his half stays clear from now on
   if(sp==='dwave'&&k>=.2&&!c.s2){c.s2=1;MUSIC.fx('plant')}
   const hk=c.hitAt/c.dur;
   if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'||sp==='lame'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)

@@ -180,11 +180,12 @@ WX.elder=function(){const E=WX.E;if(S.phase!==1||S.cine)return;
   const rt_=WX.retrait();
   if(rt_.k>.01){const R=E.retrait,e=lerp(-20,R.x1,rt_.k/R.max),a=R.a*Math.min(1,rt_.k/.2)*wxRM();
     if(rt_.deep&&!WX.pulled){WX.pulled=gt;WX.cloches(1,R.cloche)}
-    ctx.save();ctx.fillStyle=`rgba(24,15,11,${a})`;ctx.fillRect(0,GY+1,Math.max(0,e),34);
-    ctx.strokeStyle=`rgba(0,0,0,${.45*Math.min(1,rt_.k/.2)})`;ctx.lineWidth=1.4;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x,GY+1);ctx.lineTo(x+5,GY+35)}ctx.moveTo(0,GY+12);ctx.lineTo(e,GY+12);ctx.moveTo(0,GY+24);ctx.lineTo(e,GY+24);ctx.stroke();
-    ctx.strokeStyle=`rgba(180,245,222,${.2*Math.min(1,rt_.k/.2)})`;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){ctx.moveTo(x+2,GY+1);ctx.lineTo(x+7,GY+35)}ctx.stroke();
+    const s0=HX+50;   // le sol sous le Veilleur ne change pas : les planches ne sont découvertes qu'au-delà de lui
+    ctx.save();ctx.fillStyle=`rgba(24,15,11,${a})`;ctx.fillRect(s0,GY+1,Math.max(0,e-s0),34);
+    ctx.strokeStyle=`rgba(0,0,0,${.45*Math.min(1,rt_.k/.2)})`;ctx.lineWidth=1.4;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){if(x<s0)continue;ctx.moveTo(x,GY+1);ctx.lineTo(x+5,GY+35)}if(e>s0){ctx.moveTo(s0,GY+12);ctx.lineTo(e,GY+12);ctx.moveTo(s0,GY+24);ctx.lineTo(e,GY+24)}ctx.stroke();
+    ctx.strokeStyle=`rgba(180,245,222,${.2*Math.min(1,rt_.k/.2)})`;ctx.beginPath();for(let x=R.seam/2;x<e;x+=R.seam){if(x<s0)continue;ctx.moveTo(x+2,GY+1);ctx.lineTo(x+7,GY+35)}ctx.stroke();
     if(rt_.deep)for(const x of R.ep){if(x>e-20)continue;ctx.strokeStyle=`rgba(8,4,4,${.8*Math.min(1,rt_.k/.3)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-28,GY+30);ctx.quadraticCurveTo(x-18,GY+6,x-4,GY+14);ctx.moveTo(x-4,GY+30);ctx.quadraticCurveTo(x+4,GY+4,x+22,GY+12);ctx.moveTo(x+14,GY+32);ctx.lineTo(x+30,GY+20);ctx.stroke()}   // épaves au fond
-    ctx.restore();wxHalo(e,GY+14,16,22,WX.eau,.5*Math.min(1,rt_.k/.2));
+    ctx.restore();if(e>s0)wxHalo(e,GY+14,16,22,WX.eau,.5*Math.min(1,rt_.k/.2));
   }else WX.pulled=null;
   for(const th of S.threats){
     /* 2. après le passage de la vague : l'eau ruisselle entre les planches ; les cloches oscillent au passage de la crête */
