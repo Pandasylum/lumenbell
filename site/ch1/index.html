@@ -200,7 +200,8 @@ LB.LOOP_T={
   capHz:100,   
   tol:.95,     
   off:12,      
-  gap:250      
+  gap:250,     
+  still:400    
 };
 LB.loop=(()=>{
   const T=LB.LOOP_T,subs=new Map();
@@ -229,6 +230,9 @@ LB.loop=(()=>{
     get capped(){return cap}
   };
 })();
+LB.still=(()=>{let t0=0;return{
+  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  reset(){t0=0}}})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 
@@ -6785,7 +6789,7 @@ let last=performance.now(),menuDrawn=false;
 function frame(now){
   perfWatch(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;
   if(RUN.on&&!paused&&el.ov.hidden&&menuEl.hidden){const S=R||Q||G;if(S&&S.mode==='play'){RUN.t+=dt;RUN.pt[R?2:Q?1:0]+=dt}}
-  const drawOk=menuEl.hidden||!menuDrawn;menuDrawn=!menuEl.hidden; 
+  const drawOk=(menuEl.hidden||!menuDrawn)&&!LB.still.skip(paused&&!pauseEl.hidden&&menuEl.hidden,now); menuDrawn=!menuEl.hidden; 
   if(R){if(!paused)rStep(dt);if(drawOk)renderR()}else if(Q){if(!paused)qStep(dt);if(drawOk)renderQ()}else{if(!paused)step(dt);if(drawOk)render()}
 }
 LB.loop.add(frame);

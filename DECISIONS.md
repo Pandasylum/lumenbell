@@ -195,3 +195,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-09 : C3, pas de musique sur l'entrée de combat (scène + carte), ambiance seule ; revient sur #279 et la musique continue de la carte d'entrée
 - 2026-12-09 : entrée de combat sans musique (ambiance seule) au C2 et au C3, le C1 inchangé (combat direct après le panneau)
 - 2026-12-09 : C3, voix du chef aux ramures et des égarés (efforts, douleur, rugissements, chute, entrées), 16 sons Earshot, complète #297 (docs/decisions/2026-12-09-son-c3-voix.md)
+- 2026-12-13 : audit performance, aucune fuite mesurée (3 chapitres, 8 min dans un écran) ; scène figée pendant la pause (LB.still, 3 chapitres) ; docs allégées (NOTES, COMMUN, CHANGEMENTS archivés) ; docs/PRINCIPES.md = principes communs à ne plus redemander ; menus C2/C3 plus lourds que le C1 : à trancher (docs/decisions/2026-12-13-audit-perf.md)

@@ -30,7 +30,8 @@ Variable `PW_CHROMIUM` : chemin d'un Chromium déjà installé (sinon celui de P
 | `docs/LORE.md` | Lore et arc long terme (secret, vocabulaire) |
 | `docs/GLOSSAIRE.md` | Vocabulaire et termes officiels |
 | `docs/CH2-SPEC.md` | Cahier des charges du Chapitre II (lu par les tests) |
-| `docs/COMMUN.md` | Éléments communs entre chapitres : inventaire restant, API commune, plan des sessions moteur |
+| `docs/COMMUN.md` | Où vit le commun (`shared/`) |
+| `docs/PRINCIPES.md` | Principes communs à garder pour les prochains chapitres (cohérence, sorts et rendu, performance, façon de travailler) |
 | `docs/decisions/` | Décisions détaillées datées (une par fichier) |
 | `archives/docs/AUDIT-2026-10-30.md` | Audit de la documentation (30 octobre 2026) |
 | `docs/DEVLOG-NOTES.md` | Notes de communication : ce que le joueur verra |

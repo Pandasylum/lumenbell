@@ -164,7 +164,8 @@ LB.LOOP_T={
   capHz:100,   
   tol:.95,     
   off:12,      
-  gap:250      
+  gap:250,     
+  still:400    
 };
 LB.loop=(()=>{
   const T=LB.LOOP_T,subs=new Map();
@@ -193,6 +194,9 @@ LB.loop=(()=>{
     get capped(){return cap}
   };
 })();
+LB.still=(()=>{let t0=0;return{
+  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  reset(){t0=0}}})();
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
   const nbs=new Map(); 
@@ -4402,7 +4406,7 @@ function applyLang(){
 const cvm=$('c'),ctxMain=cvm.getContext('2d');
 LB.quality.attach(ctxMain);
 const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
-function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d))}
+function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));LB.still.reset()}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
 LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey});
@@ -4419,9 +4423,10 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  if(!$('menu').hidden)return;
+  if(!$('menu').hidden){LB.still.reset();return}
   if(!S.paused)gt+=dt;
   if(!S.paused){update(dt);sfxStep()}
+  if(LB.still.skip(S.paused&&S.mode==='play',now))return;   
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
