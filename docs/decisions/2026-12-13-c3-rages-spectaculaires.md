@@ -22,7 +22,15 @@ Planche validée par Kevin le 13 déc. 2026 : `planches/c3-rages.html` (fichiers
 - Ultime « Double Ramure » : ramure en entier, voile plus noir ; temps refaits sur la pulsation par P2.finalAt (Normal : fouets 1,8 · 2,25 · 3,15, racines 4,95 · 5,85, boule tenue 6,3 à 6,9 puis relâcher 9,0, fouets 9,9 · 10,35 · 11,25). Les racines de l'ultime s'annoncent par le sol commun (groundTell) et la sève file du bâton planté.
 - Le chef reste assis sur sa masse (aucun décollage) ; tout élément part d'un appui (masse, ramure, sol). Contres de la grande foudre et branche inchangés.
 
+## Lot C : phase III, la souche
+- Rage 1 refaite « La souche se réveille » : un geste net par coup. Poing levé puis abattu sur le bouclier (tap 1,35) ; poing droit dans le sol, la sève court sous terre, racine sous le Veilleur (tap 2,25) ; main gauche plantée qui pousse le Porteur (tenir puis relâcher 4,05, sans boule) ; poing droit puis gauche dans le sol (taps 4,95 et 5,4). Attaque 5,4 s au lieu de 9 (`SP.p3a.rage1s`, pas de 0,45 s conservé, aucune accélération). Vie : respiration, il se penche dans chaque coup, secousse, éclats de couronne à chaque poing planté.
+- Plus aucune ramure d'os (refusée) ; la nuit tombe sur le décor seulement, la souche reste à sa lumière (`RGT.v3`, `RG.veil` sous le boss, `RG.dim`). Rage ratée : le voile se lève sur les 0,8 s de la coupe (`RG.fade`).
+- Rage 2 « La plaie repousse » et ultime « Il s'arrache » : combos et temps validés inchangés ; ajout du voile et de l'annonce du sol (`groundTell`) devant les poings au sol et les racines.
+- Son : le sol gronde 0,9 s avant chaque racine (`sol`), la nuit tombe (`veil`).
+- Retiré : l'orbe de tenue à l'arrivée du Porteur en rage 1 (bras d'ambre du dôme seulement, comme au sort des Porteurs) ; `RG.veilM` (voile qui épargne la lune, plus utilisé).
+
 ## À valider par Kevin
 - Ultime en Facile et Difficile : listes déduites de la planche (Normal) avec le nombre d'éléments de la fiche (Facile 7 menaces, Difficile 14).
 - Sorts de l'ultime (écorce, épines, liane, villageois) : dessin du jeu (planche c3-p1-sorts), temps de la planche des rages.
 - Ultime de la phase II en Facile et Difficile : mêmes écarts que la planche (P2.finalAt), nombre de sorts de la fiche ; Difficile décalé d'un pas (0,45 s) pour tenir le plancher entre impacts.
+- Rage 1 de la souche : 5,4 s d'attaque au lieu de 9, cinq menaces (tap, tap, Porteur, tap, tap), écarts de 0,45 s au plus serré (plancher du Chapitre I).

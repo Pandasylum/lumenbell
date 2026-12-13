@@ -16,7 +16,8 @@ const DG={
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
 /* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol (lead s avant l'impact ; open : la fente s'ouvre en grand) ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.9,open:.15},veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
+const RGT={tell:{lead:.9,open:.15},v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
+  veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
   /* phase II : voile [début, plein, levée après la foudre] depuis le départ de la série ; r1 : s'assombrit avec les bras plantés (w = poids du voile d'entrée, des bras) ; fin : plus noir (k) ; ram : décalage de pousse de la ramure */
   v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
 const SP={p1:{
@@ -122,7 +123,7 @@ const SP={p1:{
   combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
-  rage1s:{fists:[1.8,2.7],port:[4.5,6.3],roots:[8.1,8.55,9],x:[430,370,310]},
+  rage1s:{fists:[1.35,2.25],port:[4.05],roots:[4.95,5.4]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
