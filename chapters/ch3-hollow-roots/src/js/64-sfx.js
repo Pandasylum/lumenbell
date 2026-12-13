@@ -162,6 +162,7 @@ function sfxStep2(){
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
+    if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* ultime : le sol gronde sous la racine (annonce commune, 39-rages.js) */
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}
     /* la voix du chef : un effort au geste de chaque sort, la masse pousse avec lui */
     if(th.st!=null){const key=th.st+th.sp,cs=CAST2[th.sp],ch=CASTH2[th.sp];
@@ -171,6 +172,10 @@ function sfxStep2(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar){sfx('rage');sfx('chefRoar')}}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
+  /* rages : la nuit tombe (voile), la cage de bras ou la ramure casse après la foudre */
+  {const r=S.ser&&S.ser.rage&&S.ser.b0!=null?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.b0+RGT.v2[r.fin?'fin':r.rage===1?'r1':'r2'][0]+.4}
+   if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}
+   const c=S.cfx;if(c&&c.ser&&c.ser.rage&&!c.ser.fin&&z.rf!==c&&gt>=c.t0+SP.p2.big.hit+.4){z.rf=c;sfx('rootsBreak')}}
   ctrSfx2(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}

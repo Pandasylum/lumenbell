@@ -16,6 +16,13 @@ Planche validée par Kevin le 13 déc. 2026 : `planches/c3-rages.html` (fichiers
 - Ultime « La forêt entière » : temps refaits (`SP.p1.ultime`, liste fixe par difficulté, liane sans retour) ; contre = bouclier immense (cinématique de fin validée), charge de la lanterne et foudre pleine sur le meneur au moment de l'explosion.
 - Contres de rage P1 : la foudre touche à 1,25 s (`SP.p1.riposte.hitRage`, comme `P2.big.hit`), contre 2,4 s (`durRage`) ; ultime : `hitFin` 0, la cinématique de fin est le contre.
 
+## Lot B : phase II (le chef)
+- Rage 1 « La masse se dresse » : un bras-racine par coup d'Étreinte (P2.etreinte.arch, jusqu'à 5 en Difficile), il part de la masse, passe devant la lune, s'abat au sol ; plantés, les bras font une cage ; la nuit tombe avec eux (RGT.v2.r1). Contre : la cage s'embrase, la grande foudre la brise, la lune revient. Temps de l'Étreinte inchangés.
+- Rage 2 (Difficile) « La pluie de glands » : la ramure couvre la lune, la masse s'assombrit ; à chaque coup il secoue la tête et un gland se détache de la ramure, monte, retombe sur le bouclier. Temps inchangés (P2.glands).
+- Ultime « Double Ramure » : ramure en entier, voile plus noir ; temps refaits sur la pulsation par P2.finalAt (Normal : fouets 1,8 · 2,25 · 3,15, racines 4,95 · 5,85, boule tenue 6,3 à 6,9 puis relâcher 9,0, fouets 9,9 · 10,35 · 11,25). Les racines de l'ultime s'annoncent par le sol commun (groundTell) et la sève file du bâton planté.
+- Le chef reste assis sur sa masse (aucun décollage) ; tout élément part d'un appui (masse, ramure, sol). Contres de la grande foudre et branche inchangés.
+
 ## À valider par Kevin
 - Ultime en Facile et Difficile : listes déduites de la planche (Normal) avec le nombre d'éléments de la fiche (Facile 7 menaces, Difficile 14).
 - Sorts de l'ultime (écorce, épines, liane, villageois) : dessin du jeu (planche c3-p1-sorts), temps de la planche des rages.
+- Ultime de la phase II en Facile et Difficile : mêmes écarts que la planche (P2.finalAt), nombre de sorts de la fiche ; Difficile décalé d'un pas (0,45 s) pour tenir le plancher entre impacts.
