@@ -73,7 +73,7 @@ const SP={p1:{
   rest:{hard:.6},
   final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
-  lag:{marcheur:.25,fouet:.25,racine:.25,boule:0,rage:.25},   /* départ du contre après la dernière menace résolue (planche : 3,85 / 2,5 / 2,5 / 5,3 / 4,75) */
+  lag:{marcheur:.25,fouet:.25,racine:.25,boule:0,bouleRate:.65,rage:.25},   /* départ du contre après la dernière menace résolue (planche : 3,85 / 2,5 / 2,5 / 5,3 / 4,75) */
   fx:{keep:2.2,len:{boule:1.6,onde:1.6,ray:1.4,eclats:1.4,rage:3.2,ult:3.4}},
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
