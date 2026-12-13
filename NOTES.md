@@ -33,3 +33,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 13 déc. : audit performance, aucune fuite mesurée ; scène figée pendant la pause (`LB.still`, 3 chapitres) ; `docs/PRINCIPES.md` ; docs allégées (NOTES, COMMUN, CHANGEMENTS archivés). Détail : `docs/decisions/2026-12-13-audit-perf.md`.
 - 13 déc. : lag.boule .65 → 0 (C3 P2) : latence contre/renvoi supprimée ; la correction du double retour (a14b1da) était déjà en main.
 - 13 déc. : C3 P3, tenir à vortex (th.vtx, th.vx dans 30-p1.js ; dessin vortex() et table VT dans 46-fx3.js ; sons vortex / crackle dans 64-sfx.js) ; test ciblé tests/ch3-vortex.js (ok / trop tôt / pas tenu).
+- 13 déc. : C3 P3, contres simples (CTR, ctrLayer dans 46-fx3.js ; tables SP.p3a.ctr / SP.p3b.ctr ; cn des sorts renommés ronce, ronde, vesse, bougies, essaim, arche, fleur, rafale ; sons CTR3 dans 64-sfx.js) ; coup porté commun shared/js/27-impact.js (arrêt sur image dans 96-loop.js, déclenché par S.cnt.stop).

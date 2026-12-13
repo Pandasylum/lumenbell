@@ -5,16 +5,16 @@ const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
 const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1});   /* vtx : tenir à vortex (46-fx3.js, planche c3-tenir-vortex) */
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0});   /* porteur : un villageois à repousser, pas d'éléments à aspirer (comme les phases I et II) */
 const SPELLS3={
-  semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'eclats'}},
-  ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'rayon'}},
-  ves(dk){const Q=SP.p3a.ves[dk];return{th:Q.o.map(o=>tp3(o[1])).concat(Q.G?[rl3(Q.G[2],Q.G[1])]:[]),kind:'att',cn:'eclats'}},
-  ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'cloche'}},
-  luc(dk){const Q=SP.p3b.luc[dk];return{th:Q.s.concat(Q.a).map(tp3).concat(Q.E?[rl3(Q.E[1],Q.E[0])]:[]),kind:'att',cn:'eclats'}},
-  bois(dk){return{th:SP.p3b.bois[dk].map(e=>e[0]==='b'?tp3(e[1]):rl3(e[2],e[1])),kind:'att',cn:'rayon'}},
-  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>rl3(b,a-.25)).concat(Q.f.map(tp3)),kind:'att',cn:'rayon'}},
+  semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
+  ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'ronde'}},
+  ves(dk){const Q=SP.p3a.ves[dk];return{th:Q.o.map(o=>tp3(o[1])).concat(Q.G?[rl3(Q.G[2],Q.G[1])]:[]),kind:'att',cn:'vesse'}},
+  ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'bougies'}},
+  luc(dk){const Q=SP.p3b.luc[dk];return{th:Q.s.concat(Q.a).map(tp3).concat(Q.E?[rl3(Q.E[1],Q.E[0])]:[]),kind:'att',cn:'essaim'}},
+  bois(dk){return{th:SP.p3b.bois[dk].map(e=>e[0]==='b'?tp3(e[1]):rl3(e[2],e[1])),kind:'att',cn:'arche'}},
+  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>rl3(b,a-.25)).concat(Q.f.map(tp3)),kind:'att',cn:'fleur'}},
   /* Brame : tenir de brameFrom à la grande rafale sans relâcher (dans les silences aussi), puis relâcher sur elle */
   brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom[dk],end=Q.big-dgv().act-.05;
-    return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end},rl3(Q.big,from)],kind:'att',cn:'cloche'}},
+    return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end},rl3(Q.big,from)],kind:'att',cn:'rafale'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(pt3),R.roots.map(tp3)),kind:'att',cn:'rage'}},
   rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([pt3(R.port)]),kind:'att',cn:'rage'}},
   ults(){const R=SP.p3a.ults;return{th:[rl3(R.hold[0][1],R.hold[0][0]),pt3(R.port)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
@@ -33,11 +33,13 @@ function turn3(){
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan([RAGES3[9][part3()]],S.roar.t1,{fin:true,rage:9});return}
   comboSeries()}
 /* contre d'une série (fin de série réussie) : touche à riposte.hit ; rages et ultime : la grande scène (orage, foudre) */
-function counter3(ser){const Z=PHs(),last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n);
-  S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:Z.riposte.dmg,hit:false,hitAt:Z.riposte.hit,dur:big?Z.riposte.durBig:Z.riposte.dur};
-  S.cfx={t0,kind:ser.cn||'cloche',ser,len:big?Z.riposte.durBig:Z.riposte.dur};
-  /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; les autres scènes s'effacent après leur dernier geste */
-  if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+1.8}
+function counter3(ser){const Z=PHs(),last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n),ct=big?null:D3.ctrTime(ser.cn);
+  /* sort simple : son contre propre (46-fx3.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
+  const hitAt=ct?ct.hit:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig:Z.riposte.dur;
+  S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:Z.riposte.dmg,hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};
+  S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};
+  /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; un sort simple laisse la place à son contre dès que la lanterne se lève */
+  if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+(ct?Z.lag.n-Z.ctr.off:1.8)}
 /* la série a échoué : ses scènes s'arrêtent vite */
 function cut3(ser){for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+.8}
 /* le contre touche : les blessures qui restent (couronne, bras, poitrail, bois) ; le dernier PV de la partie 1 ouvre la transition, celui de la partie 2 la chute */

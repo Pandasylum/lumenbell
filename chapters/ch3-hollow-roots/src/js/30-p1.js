@@ -161,7 +161,7 @@ function update(dt){
   for(const th of S.th)if(th.learn&&th.res&&!th.seen){th.seen=1;if(th.res==='ok'||(S.learnN||0)>=P1.learn.tries)S.learnDone=true}
   if(S.mode!=='play')return;
   if(S.ser&&S.ser.th.every(x=>x.res))endSeries();
-  if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg)}
+  if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg);if(S.cnt.stop)LB.impact.stop(S.cnt.stop)}
     if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=gt+dgv().pause[0]+restOf(S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt){if(S.ph===3)turn3();else if(S.ph===2)turn2();else turn()}
   /* ménage : un effet résolu reste à l'écran (P1.fx.keep), et jusqu'à la fin du contre de sa série (épines plantées, liane tombée, dormeurs, ronces) ; puis il s'efface (gone) */

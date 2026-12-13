@@ -10,7 +10,7 @@ Version allégée le 13 décembre 2026. L'audit d'octobre (tableaux d'écarts C1
 | `12-audio` | contexte audio unique, groupes de sons, musiques en fichiers |
 | `14-quality` | lueurs adaptatives, compteur `?fps=1` |
 | `16-hero`, `18-boss-diff` | états du Veilleur (`LB.HERO_T`, tenir / relâcher), PV, seuils et rages par difficulté |
-| `20-watcher`, `22-da-kit`, `26-foudre` | dessin du Veilleur, outils de calques, foudre |
+| `20-watcher`, `22-da-kit`, `26-foudre`, `27-impact` | dessin du Veilleur, outils de calques, foudre, coup porté des contres simples |
 | `24-cine`, `28-ui`, `30-tuto` | cinématiques, menu / cartes / pause / HUD / aide, tuto |
 
 ## Règle
