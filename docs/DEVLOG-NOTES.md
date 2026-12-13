@@ -691,3 +691,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : plus de musique pendant la cinématique d'entrée de phase, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer.
 - C3 : le chef aux ramures et les égarés ont enfin une voix : efforts à chaque geste, grognements quand le contre les touche, rugissements de rage, cri puis gémissement à la chute.
 - C3 : à son entrée, le chef appelle quand il plante son bâton ; au réveil de la souche il l'arrache en grondant puis s'éloigne en appelant. Les égarés soupirent en tombant.
+- C3 P2 : la boule repoussée ne revient plus qu'une seule fois (celle du contre sur la tête du chef).

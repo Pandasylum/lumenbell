@@ -31,7 +31,7 @@ const hurtK=(u,at)=>bmp(u-at,.04,.8);
 
 
 const BR=36,DOME=LB.DOME_FX.r+BR;
-function ballAt(u,top){
+function ballAt(u,top,hold){
   /* la chaîne traverse par-dessus le Veilleur (passage), le chef rappelle la boule vers le haut, puis la relance au ras du sol : choc sur le dôme à P2.boule.contact, retour au bout de la chaîne */
   const R=[VX+DOME,VY],Lf=[VX-DOME,VY],T=[top[0],top[1]],[pa,pb]=P2.boule.pass[0],C=P2.boule.contact[0],F=P2.boule.fly,K=P2.boule.back,tm=pa-.6;
   if(u<tm)return{p:T,r:BR*E3(u/(tm-.1)),tether:0,air:1};
@@ -39,6 +39,7 @@ function ballAt(u,top){
   if(u<pb){const a=Math.PI*(u-pa)/(pb-pa);return{p:[VX+Math.cos(a)*DOME,VY-Math.sin(a)*DOME*.95],r:BR,tether:.2,pass:1}}
   if(u<C-F){const q=E3((u-pb)/(C-F-pb));return{p:[lerp(Lf[0],T[0],q),lerp(Lf[1],T[1],q)-Math.sin(Math.PI*q)*70],r:BR,tether:1,air:q>.85}}
   if(u<C){const q=(u-(C-F))/F,x=lerp(T[0],R[0],q*q*(2.2-1.2*q)),y=lerp(T[1],VY,E3(Math.min(1,q*2.4)));return{p:[x,y],r:BR,tether:Math.min(1,.3+q*.7)}}
+  if(hold)return{p:R,r:BR,tether:1};   /* contre réussi : la boule repoussée reste contre le dôme, le contre la reprend d'ici et la renvoie une seule fois */
   if(u<C+K){const q=E3((u-C)/K);return{p:L2(R,T,q),r:BR*(1-q*.3),tether:1}}
   return{p:T,r:BR*.7*(1-clp((u-C-K)/.3,0,1)),tether:1,air:1}}
 /* ---------- état de l'instant ---------- */
@@ -232,7 +233,7 @@ function draw(t){
       else if(th.k==='gland'){const x0=VX+10+((th.i*47)%110),x1=VX+60+(th.i%2?18:-18),q=clp((t-(th.ti-.5))/.5,0,1);
         if(q>0&&d<0)gland(lerp(x0,x1,q),lerp(-20,VY-150,q*q),q*5+th.i);
         if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x1,VY-150],d,cols,70+th.i);eclats(X,x1,VY-150,d,8,['#5a3d1c','#2b1e12',AMB[2]],200,17+th.i,VY+2)}}}
-    if(gr&&gr.sp==='boule'){const u=gr.u;let B=ballAt(u,CR.top);
+    if(gr&&gr.sp==='boule'&&!(S.cfx&&S.cfx.kind==='boule'&&t>=S.cfx.t0)){const u=gr.u,bt=S.th.find(x=>x.k==='ball');let B=ballAt(u,CR.top,bt&&bt.res==='ok');
       /* garde lâchée pendant le passage : la boule ne contourne plus le dôme, elle l'écrase sur le Veilleur */
       const ms=S.th.find(x=>(x.k==='pass'||x.k==='ball')&&x.res==='miss'&&x.mT!=null&&t>=x.mT),Cb=P2.boule.contact[0];
       if(ms&&(ms.k==='pass'?B.pass:u>=Cb-.1&&u<Cb+P2.boule.back+.9)){const um=u-(t-ms.mT),B0=ballAt(um,CR.top),q=E3(clp((t-ms.mT)/.14,0,1)),tg=[VX+8,VY-30];B={p:[lerp(B0.p[0],tg[0],q),lerp(B0.p[1],tg[1],q)],r:BR*(1+.25*q),tether:1};if(t-ms.mT>.05)impactV(X,[VX+8,VY-70],t-ms.mT-.05,[VE[3],'#c33',BK[2]],85)}
