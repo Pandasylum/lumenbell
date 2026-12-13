@@ -5,7 +5,7 @@
    Rien n'est lancé depuis la logique des sorts : sfxStep() (appelée par la boucle) lit l'état S (menaces, contre, rages, chute) et joue ce qui vient de changer ; les cinématiques
    d'intro et d'outro lancent leurs sons par `cue` (LB.cine), aux secondes de CUE3 (table ci-dessous : aucun temps en dur ailleurs). */
 const SFX_MASTER=.7;
-const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8};
+const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8};
 const SND_FX={
   /* le Veilleur (commun) */
   block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
@@ -18,6 +18,13 @@ const SND_FX={
   /* les égarés : arrivée, éveil, rage, douleur, chute */
   roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
   hum:[['murmure',.3,1.2]],
+  /* voix (lot 3, 9 déc., tools/son-c3/sfx3c.py : bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
+  egareEffort:[['egare-effort-1',.4,[.9,1.1]]],egareEffort2:[['egare-effort-2',.4,[.9,1.1]]],egareHurt:[['egare-souffre',.45,[.9,1.1]]],fallSigh:[['egares-soupirent',.4]],
+  /* le chef aux ramures (phase II) : efforts de ses gestes, appel, douleur, cris de rage et de chute, gémissement à genoux ; la masse d'égarés sous lui pousse et souffre */
+  chefEffort1:[['chef-effort-1',.45,[.92,1.08]]],chefEffort2:[['chef-effort-2',.45,[.92,1.08]]],chefCall:[['chef-appel',.5]],chefRoar:[['chef-rugit',.55]],chefHurt:[['chef-souffre',.5,[.92,1.08]]],chefCry:[['chef-hurle',.6]],chefMoan:[['chef-gemit',.45]],
+  massEffort:[['masse-effort',.35,[.9,1.1]]],massHurt:[['masse-souffre',.4,[.9,1.1]]],
+  /* le chef au réveil de la souche (phase III) */
+  chefGrab:[['chef-saisit',.45]],chefPull:[['chef-arrache',.5]],chefPart:[['chef-part',.4]],
   /* les contres, un par sort : départ commun, puis le coup selon le sort */
   cGo:[['riposte',.35]],cBell:[['cloche',.4],['cloche-resonance',.3,1,.04]],cShards:[['verre-brise',.35]],domeBreak:[['verre-brise',.6],['bouclier-brise',.4,1.1,.03],['encaisser',.35,.8,.05]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
   cR1:[['braises',.4],['allumage',.35]],cR2:[['contre-onde',.45],['grondement',.35]],cFin:[['explosion',.5]],
@@ -72,7 +79,7 @@ function sfxStep(){idleSfx();
   /* les menaces : lancer, pas des villageois, résultat */
   for(const th of S.th){
     const lc=LAUNCH[th.k];
-    if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(th.seed?'seed':lc[1])}
+    if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3){sfx(th.seed?'seed':lc[1]);if(!th.seed&&th.k!=='bram'&&th.k!=='brose')sfx((z.vn=(z.vn||0)+1)%2?'egareEffort':'egareEffort2')}}   /* l'égaré qui lance pousse un effort (une voix sur deux) */
     if(!th.res&&(th.k==='vill'||th.k==='hid')){
       const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
       if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
@@ -87,7 +94,7 @@ function sfxStep(){idleSfx();
     if(!z.ag[i]&&gt>=a+A.walk+A.roots){z.ag[i]=1;sfx('awaken')}}
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);sfx('bossHit')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);sfx('bossHit');sfx('egareHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')koSfx(z)}
 /* résultat d'une menace (th.res fixé par la logique) */
@@ -108,31 +115,43 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='gland')sfx('barkBreak')}
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
+/* gestes du chef aux ramures (temps de la planche, ceux de 42-draw2.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
+const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:5.8};
+/* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
+const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
+const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
 const COUNTER2={boule:'cShards',onde:'cWave',ray:'cRay',eclats:'cShards',rage:'cR1',ult:'cFin'};
 const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) ; en phase III tous les contres portent une foudre, donc tous tonnent (9 déc.) */
 function sfxStep2(){
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0,gs:{},q:[]});
   const m=S.mode,I=SP.p2.intro;
   if(m==='intro'){const ct=gt-S.cineT0;
     if(ct<3.4&&ct>=z.steps){z.steps=ct+.9;sfx('stepLeaf')}
     /* le chef plante son bâton (arrive), les égarés gémissent, puis la fusion (fusion) : craquements, râles, rugissement */
-    [[3.8,'moan'],[I.arrive,'staff'],[I.arrive+.4,'mob'],[I.fusion,'merge'],[I.fusion+.9,'roots'],[I.fusion+2.1,'roots'],[I.fusion+3.3,'moan'],[I.fusion+4.3,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
+    [[3.8,'moan'],[CUE2.lift,'chefEffort2'],[CUE2.plant,'staff'],[CUE2.call,'chefCall'],[I.arrive+.4,'mob'],[I.arrive+CUE2.raise,'chefEffort1'],[I.fusion,'merge'],[I.fusion+.9,'roots'],[I.fusion+2.1,'roots'],[I.fusion+3.3,'moan'],[I.arrive+CUE2.roar,'chefRoar'],[I.fusion+4.3,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
-    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}
+    /* la voix du chef : un effort au geste de chaque sort, la masse pousse avec lui */
+    if(th.st!=null){const key=th.st+th.sp,cs=CAST2[th.sp],ch=CASTH2[th.sp];
+      if(cs&&!z.gs[key]&&gt>=th.st){z.gs[key]=1;cs.forEach(([a,k])=>z.q.push([th.st+a,k]))}
+      if(ch&&!th.vc&&!th.res&&gt>=th.ti+ch[0]){th.vc=1;const n=z.gs[key]=(z.gs[key]||0)+1;if(gt<th.ti+.2&&(n-1)%ch[2]===0)sfx(ch[1]);if(n===1&&th.sp==='racine')sfx('massEffort')}}}
+  for(let i=z.q.length-1;i>=0;i--)if(gt>=z.q[i][0]){const k=z.q[i][1];z.q.splice(i,1);sfx(k)}
   if(S.perfects>z.perf)z.perf=S.perfects;
-  if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
+  if(S.roar!==z.roar){z.roar=S.roar;if(S.roar){sfx('rage');sfx('chefRoar')}}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn])sfx('thunder');sfx('bossHit')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
     if(u>=H0&&!(z.ko&4)){z.ko|=4;sfx('thunder')}
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('massTear');sfx('rootsBreak')}
+    if(u>=H0+.05&&!(z.ko&32)){z.ko|=32;sfx('chefCry')}   /* le cri du chef frappé par la grande foudre */
     if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}
+    if(u>=H0+1.4&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
     if(u>=H0+2&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
     if(u>=SP.p2.ko.end-1.5&&!(z.ko&16)){z.ko|=16;sfx('deep')}}}   /* le bruit sourd sous les profondeurs (texte de la carte de fin) */
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
@@ -146,7 +165,7 @@ function sfxStep3(){
   const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
   if(m==='intro'){const ct=gt-S.cineT0;
     /* le chef ramasse son bâton, invoque (chant), trois coups de cloche fêlée, plante le bâton (cercle de racines), la souche jaillit, le chef s'éloigne, la souche rugit */
-    [[R.eyes,'awaken'],[R.grab,'fist'],[R.inv,'chant'],[R.r[0],'crack'],[R.r[1],'crack'],[R.r[2],'crack'],[R.slam,'fist'],[R.slam,'circle'],[R.rise0,'stump'],[R.arms,'roots'],[R.roar,'stumpRoar']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});
+    [[R.eyes,'awaken'],[R.grab,'fist'],[R.grab,'chefGrab'],[R.inv,'chant'],[R.r[0],'crack'],[R.r[1],'crack'],[R.r[2],'crack'],[R.slam,'fist'],[R.slam,'circle'],[R.pull,'chefPull'],[R.exit0,'chefPart'],[R.rise0,'stump'],[R.arms,'roots'],[R.roar,'stumpRoar']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});
     if(ct>=R.exit0&&ct<R.exit1&&ct>=(z.is||0)){z.is=ct+.6;sfx('stepLeaf')}
     return}
   if(m!=='play'&&m!=='ko'&&m!=='dead'&&m!=='trans')return;
@@ -173,6 +192,7 @@ function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
   if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom')}
   for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
+  if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
 /* cinématique d'entrée de la phase : trois villageois entrent, leurs racines jaillissent, le meneur fredonne (temps de SP.p1.intro) */
 function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;

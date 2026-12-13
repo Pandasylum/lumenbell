@@ -7,3 +7,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Checklis
 - Écart assumé : `page/style.css` est la coque commune C1/C2 copiée (palette changée) en attendant `shared/css` (DEMANDES.md).
 - Lot P1 (7 déc.) : `js/06-da.js` décor et contres (planches validées), `js/08-boss.js` la bande (planche `docs/planches/c3-boss-p1.html`), `js/30-p1.js` sorts, séries, rages, gestes (état S, tables SP.p1 et DG), `js/40-draw.js` dessin de la phase, `js/72-flow.js` flux (cartes provisoires), `js/96-loop.js` boucle. Décision : `docs/decisions/2026-12-07-c3-p1-en-jeu.md`. Test : `tests/ch3-p1.js`.
 - Lot P2 (8 déc.) : `js/10-chef.js`, `js/42-draw2.js`, SP.p2, sorts dans `30-p1.js` (branche S.ph===2), flux `72-flow.js`. Test : `tests/ch3-p2.js`. Décision : `docs/decisions/2026-12-08-c3-p2-agglomerat-en-jeu.md`.
+- 9 déc. 2026 : C3 lot 3 des bruitages : 16 sons, voix du chef (phase II et réveil de la phase III). Détail docs/decisions/2026-12-09-son-c3-voix.md.

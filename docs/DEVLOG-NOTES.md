@@ -689,3 +689,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P2 : les deux ramures du chef partent de derrière la tête, menton et collet passent par-dessus l épaule.
 - C3 : pendant les scènes d'entrée de combat (arrivée du boss, carte de texte d'entrée), plus de musique, seulement l'ambiance de la phase ; la musique démarre au début du combat.
 - C2 : plus de musique pendant la cinématique d'entrée de phase, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer.
+- C3 : le chef aux ramures et les égarés ont enfin une voix : efforts à chaque geste, grognements quand le contre les touche, rugissements de rage, cri puis gémissement à la chute.
+- C3 : à son entrée, le chef appelle quand il plante son bâton ; au réveil de la souche il l'arrache en grondant puis s'éloigne en appelant. Les égarés soupirent en tombant.
