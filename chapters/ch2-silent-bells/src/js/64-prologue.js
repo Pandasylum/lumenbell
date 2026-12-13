@@ -567,9 +567,9 @@ function P1(stage,f,b,final,rage){
     if(!hw)t=tis[n-1]+Z.after*f;sp='sweep'});
   // rage 2 (Hard), double wave: foot 1 -> wave + plank, foot 2 -> wave + plank, then a harpoon (counted in the series, no counter of its own)
   const wv=G(big=>rafter(wave(big))),dwave=()=>{wv();wv(true);harpoon();sp='dwave'};
-  // the Rust (decision of 1 Dec 2026: no longer a rage): cast as the first spell after the first rage and relaunched (anchor combo, no new cloud, Watcher's half cleared) until its counter passes (S.rust.won)
+  // the Rust (decision of 1 Dec 2026: no longer a rage): cast as the first spell after the first rage and relaunched (anchor combo, no new cloud, cloud kept) until its counter passes (S.rust.won)
   // he strikes the hull, the cloud grows and stays until the ship collapses; then a sweep
-  const rust=()=>{const R=SP.rust;if(S.rust){t+=R.pause*f;if(S.rust.clr==null)S.rust.clr=t}else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
+  const rust=()=>{const R=SP.rust;if(S.rust)t+=R.pause*f;else{const st=t+R.strike*f,tc=st+R.grow*f;S.rust={t0:t,st,tc,end:Infinity};t=tc+R.pause*f}sweep();sp='rust'};
   // rage 1, « Lame de fond » (LAME): the fist strikes the hull, the crack, a wave (block); second blow, the great blade carrying the plank (block), the plank thrown (block). No anchor.
   const lame=G(()=>{const Z=LAME,s=t,o=Z.o[K],th=[],add=(k,a,b)=>th.push({k,t0:s+a*f,ti:s+b*f}),ch=SP.glas.chain,P1=Z.plank1[K];
     add('lame',Z.t0[0],Z.ti[0]);if(P1)add('lame',P1.throw,P1.ti);if(Z.chain1[K])add('dchain',Z.chain1[K]-ch,Z.chain1[K]);
