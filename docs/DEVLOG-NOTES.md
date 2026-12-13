@@ -696,3 +696,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-13 · perf/audit
 - Une partie mise en pause (ou dont la fenêtre perd le focus) ne fait plus travailler l'appareil pour rien : l'image se fige sous le voile de pause, ce qui doit éviter que le jeu ramollisse quand il reste ouvert longtemps.
 - Rien d'autre ne change à l'écran ; les menus des chapitres II et III restent plus lourds que celui du Chapitre I (piste notée, à décider).
+- C3 P2, Boule : le contre part dès l'impact réussi, sans pause, depuis la boule posée contre le dôme (plus de second retour).
