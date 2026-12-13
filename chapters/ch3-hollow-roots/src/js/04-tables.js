@@ -16,7 +16,9 @@ const DG={
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
 /* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol (lead s avant l'impact ; open : la fente s'ouvre en grand) ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.9,open:.15},veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1}};
+const RGT={tell:{lead:.9,open:.15},veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
+  /* phase II : voile [début, plein, levée après la foudre] depuis le départ de la série ; r1 : s'assombrit avec les bras plantés (w = poids du voile d'entrée, des bras) ; fin : plus noir (k) ; ram : décalage de pousse de la ramure */
+  v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
 const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
@@ -75,11 +77,18 @@ const SP={p1:{
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
   boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      /* la chaîne traverse (tenir, passage), le chef la rappelle vers le haut puis la relance en glissant au sol : relâcher à l'impact (contact, sur la berceuse), fly = durée de la glissade, back = retour ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
-  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8},          /* Rage 1 : racines alternées G/D au pas de PULSE, puis un villageois vill s après la dernière */
-  glands:{hit:[1.35,1.8,2.7,3.6,4.05]},                                      /* Rage 2 (Difficile) : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse */
+  /* Rage 1 « La masse se dresse » (planche c3-rages) : un bras-racine par coup, au pas de PULSE, puis un villageois vill s après le dernier. Temps inchangés.
+     arch : [départ sur la masse, courbe (monte devant la lune), pied au sol = x depuis le Veilleur] ; le bras pousse de ti-grow[0] à ti-grow[1], s'abat jusqu'à ti ; les bras plantés font une cage */
+  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8,grow:[.95,.25],
+    arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
+  /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
+  glands:{hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:-30,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
   rest:{hard:.6},
+  /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
+     passe à 6,3, relâcher à 9,0 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
+  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,4.05,6.3,11.25,13.95]},
   final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
   lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   /* départ du contre (lanterne levée) après la dernière menace résolue ; sorts simples : comme la P3 (dessin du contre dès .25 s, ctr.off) */
