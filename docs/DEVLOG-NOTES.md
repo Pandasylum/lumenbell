@@ -699,3 +699,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P2, Boule : le contre part dès l'impact réussi, sans pause, depuis la boule posée contre le dôme (plus de second retour).
 - C3 phase III : quand on tient un sort, ses éléments (épines, feuilles, spores, lucioles, écorce, rafales) sont aspirés en spirale et forment une boule devant le Veilleur ; pleine, elle se fend et crépite : on relâche, elle éclate et le sort est dissipé.
 - Lâcher trop tôt défait le vortex : la boule éclate sur le Veilleur. Ne pas tenir laisse le sort frapper, sans boule.
+- C2, Ancien de Rouille : après la première rage, le combo d'ancre revient dans la rouille tant que le contre n'est pas passé ; au premier contre réussi, la rouille se nettoie côté Veilleur pour le reste du combat.
