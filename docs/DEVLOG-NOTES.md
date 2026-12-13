@@ -701,3 +701,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Lâcher trop tôt défait le vortex : la boule éclate sur le Veilleur. Ne pas tenir laisse le sort frapper, sans boule.
 - C3 phase III : chaque sort repoussé a son propre contre. La ronce, les feuilles, les spores, les bougies, les lucioles, le grand bois, les pétales et les rafales reviennent en ambre et frappent la souche ou le cerf.
 - Le coup porté se sent : un court arrêt sur image, l'écran tremble, une étoile d'ambre éclate et le boss plie. La foudre et le tonnerre sont gardés pour les rages.
+- C2, Ancien de Rouille : après la première rage, le combo d'ancre revient dans la rouille tant que le contre n'est pas passé ; au premier contre réussi, la rouille se nettoie côté Veilleur pour le reste du combat.
