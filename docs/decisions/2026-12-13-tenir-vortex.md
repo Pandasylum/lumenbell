@@ -12,11 +12,10 @@ Planche validée par Kevin le 13 déc. (« parfait ») : fichier projet `planche
 
 ## En jeu (lot du 13 déc.)
 - Les six sorts de la planche ont leurs éléments : la ronce (épines, la tige nue reste et casse au bon relâcher), la ronde (feuilles mortes), la vesse géante (spores, Difficile), l'essaim de lucioles (Difficile), la branche du Bois-racines (feuilles et écorce, la branche nue reste et casse), le brame (chaque rafale grossit la boule, la grande la remplit).
-- Les autres tenues de la phase III (charge fleurie, rages, ultimes) ont le même vortex, avec leurs débris (poussière, écorce) qui n'existent que dans le vortex.
+- Les autres tenues de la phase III (charge fleurie, rages, ultimes) ont le même vortex, avec leurs débris (poussière, écorce) qui n'existent que dans le vortex. Validé par Kevin le 13 déc. (« si c'est en adéquation, ça me va ») : même code que la planche (spirale, boule, fentes, quatre issues), seuls les éléments changent ; la planche prévoit déjà le cas d'un élément sans chemin propre.
 - Les porteurs (villageois à repousser, en sort comme en rage) gardent leur règle : pas d'éléments à aspirer, comme les villageois des phases I et II.
 - Son (fichiers existants, aucun nouveau) : souffle à la naissance du vortex, crépitement quand la boule est pleine, bruit du matériau du sort quand elle éclate (réussite ou trop tôt). L'appel du tenir au début de la tenue reste.
 - Valeurs : aucune nouvelle valeur de jeu ; fenêtres, fatigue et charge viennent du bloc commun (C1 = référence). Durées du dessin dans la table `VT` (46-fx3.js).
 
 ## À valider par Kevin
-- Vortex simple (sans éléments propres) sur la charge fleurie, les rages et les ultimes : à confirmer en jeu, ou à faire passer par une planche.
 - Phases I et II (villageois, Boule) : hors de ce lot, règle inchangée.
