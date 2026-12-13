@@ -110,3 +110,4 @@ Une session = un périmètre = une branche. Elle lit `BIBLE.md`, ce fichier et l
 - 2026-12-09 : BALANCE, PERF-MOBILE et C3-FICHE-MODELE déplacés dans archives/docs (accord Kevin).
 
 - 9 déc. 2026 : C3 P3, tailles de séries recalées sur PHARE_COMBO du C2 (forme I : normal [1],[1,2], difficile [2],[2] ; forme II : normal [2],[2,3], difficile [2,3],[3] ; facile 1). Cause : le C3 tirait 2 à 3 sorts dès le début, avec des sorts de 4 à 6 s. Pauses inchangées. Tonnerre sur tous les contres de P3 (64-sfx.js), plus seulement rages/ultimes.
+- 9 déc. 2026 : C3, voix du chef et des égarés : 16 sons Earshot (sfx3c.py), branchés dans 64-sfx.js sans toucher à la logique ; test ch3-p1/p2 faciles OK (errs []), smoke ch3 n'existe pas (ch1|ch2|all), tests lourds non lancés.

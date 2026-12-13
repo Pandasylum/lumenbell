@@ -54,7 +54,7 @@ const SP={p1:{
   intro:{dur:10,from:2.8,step:.6,walk:1.8,wait:.2,roots:.45,grow:.55,hum:[7.1,7.4,8.3],cam:[[0,1.6,50,382],[2.8,1.55,190,382],[3.4,1.3,700,340],[7,1.3,700,340],[8.6,1,480,270]],bars:[8.4,.7]},
   /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
      (speed px/s) les repousse (push px) et les couche (lie s) ; glas de la cloche de la tour ; plan final (zoom de z à 1 en camT s) */
-  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.1,glas:3.7,plan:4.5,camT:3.6,z:1.75},
+  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.1,glas:3.7,sigh:1.2,plan:4.5,camT:3.6,z:1.75},
 },p2:{
   /* Phase II · La Ramure : l'agglomérat (le chef hissé sur la masse des égarés). Sorts et temps de la planche validée c3-boss-p2 v2 et de la fiche § 4
      (secondes réelles depuis le départ du sort, tous sur PULSE) ; skin de la planche c3-boss-p2-agglomerat. Aucune de ces valeurs ne change un rythme selon la difficulté. */
