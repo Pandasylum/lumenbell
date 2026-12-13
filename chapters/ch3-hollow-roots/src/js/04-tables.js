@@ -99,6 +99,13 @@ const SP={p1:{
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
   lag:{n:.5,rage:.55},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
+  /* contres des sorts simples (planche c3-contres v3 validée, 13 déc. 2026) : temps u de la planche, u = gt - départ du contre + off (la lanterne se lève à u .25) ;
+     hit = le coup porté (1 PV, arrêt sur image LB.impact) ; d = durée du dessin ; tail = temps après le coup avant la suite. Aucune foudre, aucune accélération par difficulté. */
+  ctr:{off:.25,tail:1.3,
+    ronce:{run:[.62,1.1],climb:[1.1,1.55],hit:1.62,ash:[1.9,2.8],d:3.6},
+    ronde:{rise:[.4,.8],fly:[.8,1.3],ring:[1.3,1.62],hit:1.62,d:3.8},
+    vesse:{grow:[.35,.85],fly:[.85,1.4],hit:1.4,echo:[1.85,2.3],d:3.6},
+    bougies:{grow:[.3,.6],fly:.62,dur:.55,gap:.14,n:{easy:1,normal:2,hard:2},d:3.6}},   /* comètes à la file : trois par bougie, le coup porté = la dernière */
   /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
   reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:11,pull:9.3,exit0:9.9,exit1:12.9,eyesS:11.2,arms:11.8,roar:13,d:14.6},
   intro:{dur:14.6},ko:{end:6.2},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
@@ -119,4 +126,9 @@ const SP={p1:{
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.5,rage:.55},
   fx:{keep:2.2},
+  ctr:{off:.25,tail:1.3,
+    essaim:{gath:[.35,.7],fly:[.7,1.3],pop:[1.4,1.9],hit:1.6,d:3.6},
+    arche:{run:[.35,.8],sink:[.8,1.15],hit:1.32,d:3.6},
+    fleur:{lift:[.38,.75],fly:[.75,1.25],ring:[1.25,1.45],hit:1.45,d:3.6},
+    rafale:{suck:[.35,.7],go:[.7,1.12],hit:1.12,d:3.6}},
   intro:{dur:.6},ko:{end:11.6}}};

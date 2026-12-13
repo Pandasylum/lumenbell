@@ -29,6 +29,7 @@ const SND_FX={
   chefGrab:[['chef-saisit',.45]],chefPull:[['chef-arrache',.5]],chefPart:[['chef-part',.4]],
   /* les contres, un par sort : départ commun, puis le coup selon le sort */
   cGo:[['riposte',.35]],cBell:[['cloche',.4],['cloche-resonance',.3,1,.04]],cShards:[['verre-brise',.35]],domeBreak:[['verre-brise',.6],['bouclier-brise',.4,1.1,.03],['encaisser',.35,.8,.05]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
+  cImpact:[['explosion',.3,.7],['ecorce-eclat',.35,.8]],   /* le coup porté des contres simples (LB.impact) : sourd et boisé, jamais de tonnerre */
   cR1:[['braises',.4],['allumage',.35]],cR2:[['contre-onde',.45],['grondement',.35]],cFin:[['explosion',.5]],
   /* fin de phase : bouclier immense, explosion, glas de la tour */
   shieldCharge:[['charge',.4,.8]],shieldBoom:[['explosion',.6],['bouclier-brise',.45]],knell:[['glas-court',.5],['clochette',.2,.8]],
@@ -158,7 +159,16 @@ function sfxStep2(){
     if(u>=H0+2&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
     if(u>=SP.p2.ko.end-1.5&&!(z.ko&16)){z.ko|=16;sfx('deep')}}}   /* le bruit sourd sous les profondeurs (texte de la carte de fin) */
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
-const COUNTER3={n:'cShards',rage:'cR1',ult:'cFin'};
+const COUNTER3={rage:'cR1',ult:'cFin'};
+/* contres des sorts simples (planche c3-contres v3) : [temps de la planche (s), effet] ; le coup porté (cImpact) part de lui-même à chaque impact (D3.ctrHits) */
+const CTR3={ronce:[[.62,'sprout'],[1.1,'idleWood'],[1.62,'vineWhip'],[1.64,'barkBreak']],ronde:[[.4,'spin'],[.8,'stepLeaf'],[1.3,'spin']],
+  vesse:[[.35,'chime'],[.85,'spore'],[1.4,'sporeBig'],[1.85,'spore'],[2.3,'spore']],bougies:[[.62,'ignite'],[.82,'burn'],[1.17,'barkBreak']],
+  essaim:[[.35,'chime'],[.7,'swarm'],[1.4,'spark'],[1.6,'chime'],[1.8,'spark']],arche:[[.35,'idleWood'],[.8,'roots'],[1.32,'rootsBreak']],
+  fleur:[[.38,'cPetals'],[.75,'swarm'],[1.45,'chime']],rafale:[[.35,'spin'],[.7,'wind'],[1.14,'wind']]};
+function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H=D3.ctrHits(cf.kind);if(!H)return;
+  if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+H.off;
+  (CTR3[cf.kind]||[]).forEach(([a,k],j)=>{if(u>=a&&!z.cf['s'+j]){z.cf['s'+j]=1;if(u-a<.25)sfx(k)}});
+  H.hits.forEach(([a,,k],j)=>{if(u>=a&&!z.cf['h'+j]){z.cf['h'+j]=1;if(u-a<.25)sfx('cImpact',k||1)}})}
 /* sorts de la phase III : [avance sur le contact (s), effet] par sort (th.sp) ; une menace n'a pas de lanceur, le bruit part de la scène */
 const LAUNCH3={semis:[.5,'sprout'],ronde:[.6,'spin'],ves:[.35,'spore'],ports:[.9,'carrier'],luc:[.5,'launchBark'],bois:[.5,'launchVine'],chg:[.6,'hoof'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
@@ -184,7 +194,8 @@ function sfxStep3(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k)sfx(k);sfx('thunder');sfx('bossHit')}
+  ctrSfx(z);
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit')}   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='trans'){const u=gt-S.transT;   /* la souche se fend (rootsBreak d'avant + éclats), le cerf brame en sortant */
     if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}

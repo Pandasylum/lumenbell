@@ -699,3 +699,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P2, Boule : le contre part dès l'impact réussi, sans pause, depuis la boule posée contre le dôme (plus de second retour).
 - C3 phase III : quand on tient un sort, ses éléments (épines, feuilles, spores, lucioles, écorce, rafales) sont aspirés en spirale et forment une boule devant le Veilleur ; pleine, elle se fend et crépite : on relâche, elle éclate et le sort est dissipé.
 - Lâcher trop tôt défait le vortex : la boule éclate sur le Veilleur. Ne pas tenir laisse le sort frapper, sans boule.
+- C3 phase III : chaque sort repoussé a son propre contre. La ronce, les feuilles, les spores, les bougies, les lucioles, le grand bois, les pétales et les rafales reviennent en ambre et frappent la souche ou le cerf.
+- Le coup porté se sent : un court arrêt sur image, l'écran tremble, une étoile d'ambre éclate et le boss plie. La foudre et le tonnerre sont gardés pour les rages.

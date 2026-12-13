@@ -27,7 +27,7 @@ function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   if(!$('menu').hidden){LB.still.reset();return}
-  if(!S.paused)gt+=dt;
+  if(!S.paused&&!LB.impact.hold(dt))gt+=dt;   /* arrêt sur image du coup porté (LB.impact, shared/js/27-impact.js) */
   if(!S.paused){update(dt);sfxStep()}
   /* tests : window.__lbTest.skip = n ne dessine qu'une image sur n (le bot simule des centaines de secondes ; le dessin y coûte presque tout le temps) */
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
