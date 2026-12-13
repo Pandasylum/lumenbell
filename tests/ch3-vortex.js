@@ -1,0 +1,42 @@
+// Test du tenir à vortex (phase III du Chapitre III, planche c3-tenir-vortex, 13 déc. 2026) sur site/ch3/index.html, en Normal.
+// Usage : node tests/ch3-vortex.js [ok|tot|none ...] [--shots dossier] (défaut : les trois). Pour chaque cas, le bot attend une tenue à vortex (th.vtx) et joue :
+//   ok   : tient chargé puis relâche dans la fenêtre de parade -> réussite, aucun PV perdu ;
+//   tot  : tient chargé puis relâche bien avant la fenêtre -> 1 PV, le dôme ne casse pas (la boule éclate sur lui) ;
+//   none : ne tient pas -> aucun vortex, 1 PV, le dôme ne casse pas (le sort frappe).
+// Sortie attendue : une ligne par cas avec pass true, puis errs [].
+const path=require('path');const launch=require('./launch');
+const args=process.argv.slice(2),si=args.indexOf('--shots'),shots=si>=0?args[si+1]:null;
+(async()=>{const b=await launch();const errs=[],out=[];
+for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.filter(a=>!a.startsWith('--')&&a!==shots):['ok','tot','none'])){
+  const pg=await (await b.newContext({viewport:{width:960,height:540}})).newPage();
+  pg.on('pageerror',e=>errs.push(cas+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(cas+' : console '+m.text())});
+  await pg.clock.install({time:0});
+  await pg.addInitScript(()=>{window.__lbTest={};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
+  await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await pg.clock.runFor(800);
+  await pg.click('#menu [data-diff=normal]');await pg.clock.runFor(36000);
+  await pg.click('#phases [data-ph="3"]');await pg.clock.runFor(2500);
+  await pg.click('#go');await pg.clock.runFor(300);
+  await pg.evaluate(cas=>{const T=window.__lbTest.c3;let tg=null,st='idle',done=null,hp0=0,cr0=null,shot=0;window.__vr=null;window.__shot=0;
+    window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt(),act=.333;if(window.__vr)return;if(!tg)S.hp=Math.max(S.hp,3);   // le bot ne meurt pas (PV remontés hors du cas mesuré)
+      if(!tg){if(st!=='idle'){T.up();st='idle'}
+        const open=S.th.filter(t=>!t.res).sort((a,c)=>a.ti-c.ti),nx=open[0];if(!nx)return;
+        if(nx.g==='rel'&&nx.vtx&&gt>=nx.hs-.05&&gt<nx.ti-act-.5){tg=nx;hp0=S.hp;cr0=S.crush;if(cas!=='none'){T.down();st='hold'}return}
+        /* le reste : joué proprement, pour avancer jusqu'à une tenue à vortex */
+        const start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:t.ti-.6;
+        if(st==='tap'&&gt-window.__since>.08){T.up();st='idle';return}
+        if(st==='hold2'&&gt>=window.__until){T.up();st='idle';return}
+        if(st!=='idle'||gt<start(nx)||nx===window.__last)return;window.__last=nx;window.__since=gt;
+        if(nx.g==='tap'){T.down();st='tap'}else{T.down();st='hold2';window.__until=nx.g==='pass'?((S.th.find(t=>t.g==='rel'&&t.ser===nx.ser&&t.ti>nx.ti)||{ti:nx.ti+.03}).ti-.005):nx.ti-.005}
+        return}
+      if(st==='hold'&&tg.vx!=null&&!shot&&gt>=tg.ti-act+.05){shot=1;window.__shot=1}
+      if(cas==='tot'&&st==='hold'&&tg.vx!=null&&gt>=tg.vx+.2){T.up();st='idle'}
+      if(cas==='ok'&&st==='hold'&&gt>=tg.ti-act*.5){T.up();st='idle'}
+      if(tg.res&&!done){done=gt}
+      if(done&&gt>=done+.05)window.__vr={sp:tg.sp,res:tg.res,tot:tg.tot!=null,vx:tg.vx!=null,dhp:hp0-S.hp,crush:S.crush!==cr0&&!!S.crush&&S.crush.ser===tg.ser}},8)},cas);
+  let r=null,shotDone=false;for(let i=0;i<400&&!r;i++){await pg.clock.runFor(100);
+    if(shots&&!shotDone&&await pg.evaluate(()=>window.__shot)){shotDone=true;await pg.locator('#c').screenshot({path:path.join(shots,'vortex-plein.png')})}
+    r=await pg.evaluate(()=>window.__vr)}
+  if(shots&&r){await pg.clock.runFor(150);await pg.locator('#c').screenshot({path:path.join(shots,'vortex-'+cas+'.png')})}
+  const want={ok:x=>x.res==='ok'&&x.vx&&x.dhp===0,tot:x=>x.res==='miss'&&x.tot&&x.vx&&x.dhp===1&&!x.crush,none:x=>x.res==='miss'&&!x.vx&&x.dhp===1&&!x.crush}[cas];
+  out.push(cas+' '+JSON.stringify(r)+' pass '+!!(r&&want(r)));if(!(r&&want(r)))errs.push(cas+' : résultat inattendu');await pg.close()}
+console.log(out.join('\n'));console.log('errs',errs);await b.close();process.exit(errs.length?1:0)})();
