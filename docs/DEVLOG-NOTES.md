@@ -702,3 +702,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 phase III : chaque sort repoussé a son propre contre. La ronce, les feuilles, les spores, les bougies, les lucioles, le grand bois, les pétales et les rafales reviennent en ambre et frappent la souche ou le cerf.
 - Le coup porté se sent : un court arrêt sur image, l'écran tremble, une étoile d'ambre éclate et le boss plie. La foudre et le tonnerre sont gardés pour les rages.
 - C2, Ancien de Rouille : après la première rage, le combo d'ancre revient dans la rouille tant que le contre n'est pas passé ; au premier contre réussi, la rouille se nettoie côté Veilleur pour le reste du combat.
+- C3 phase II : le Marcheur, le Fouet et la Racine ont chacun leur contre. La flamme d'une bougie remonte les ronces de la masse et les fait casser, le fouet repart claquer au visage du chef, les racines éclatent en une pluie de lumière qui retombe sur lui.
+- La foudre de la première rage fend la grande branche au-dessus du chef : elle lui balaie la tête et reste pendue. Elle finit par lui tomber dessus, et on la retrouve brisée au pied de l'arbre en phase III.

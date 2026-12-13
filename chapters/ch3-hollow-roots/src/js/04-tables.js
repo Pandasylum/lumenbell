@@ -73,8 +73,19 @@ const SP={p1:{
   rest:{hard:.6},
   final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
-  lag:{marcheur:.25,fouet:.25,racine:.25,boule:0,bouleRate:.65,rage:.25},   /* départ du contre après la dernière menace résolue (planche : 3,85 / 2,5 / 2,5 / 5,3 / 4,75) */
-  fx:{keep:2.2,len:{boule:1.6,onde:1.6,ray:1.4,eclats:1.4,rage:3.2,ult:3.4}},
+  lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   /* départ du contre (lanterne levée) après la dernière menace résolue ; sorts simples : comme la P3 (dessin du contre dès .25 s, ctr.off) */
+  fx:{keep:2.2,len:{boule:1.6,onde:1.6,rage:3.2,ult:3.4}},
+  /* contres des sorts simples (planche c3-contres v3 validée, 13 déc. 2026) : temps u de la planche, u = gt - départ du contre + off (la lanterne se lève à u .25) ;
+     hit = le coup porté (1 PV, arrêt sur image LB.impact) ; d = durée du dessin ; tail = temps après le coup avant la suite. Aucune foudre, aucune accélération par difficulté.
+     liens (Marcheur) : la flamme grandit (fl), court au sol (run), l'ambre remonte les trois ronces (amb), elles cassent (cut), repoussent (grow).
+     fouet : l'ambre remonte le fouet (amb), il se relève (up), claque (hit), retombe (fall). pluie (Racine) : les racines s'allument (lit), la gerbe monte (up), reste suspendue (hang), retombe (rain) ; n échardes. */
+  ctr:{off:.25,tail:1.3,
+    liens:{fl:.55,run:[.6,1.15],amb:[1.15,1.45],cut:[1.5,1.65,1.8],grow:[2.5,3.6],hit:1.8,d:4.2},
+    fouet:{amb:[.45,.8],up:[.8,1.08],hit:1.08,fall:[1.25,1.9],d:3.8},
+    pluie:{lit:[.4,.55],up:[.55,1],hang:[1,1.15],rain:[1.15,1.9],hit:1.3,n:70,d:3.9}},
+  /* branche maîtresse (contre de décor) : temps depuis l'impact de la grande foudre (big.hit). swing = bascule (rage 1) ; whack = elle frappe sa tête [rage 1, chute] ;
+     fall = durée de la chute (rage 2 en Difficile ; Facile et Normal : pendant l'ultime, ult s après l'impact, quand la masse se déchire) */
+  branch:{swing:.5,whack:[.24,.32],fall:.85,ult:.1},
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */

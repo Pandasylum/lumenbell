@@ -124,7 +124,20 @@ const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:5.8};
 /* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
-const COUNTER2={boule:'cShards',onde:'cWave',ray:'cRay',eclats:'cShards',rage:'cR1',ult:'cFin'};
+const COUNTER2={boule:'cShards',onde:'cWave',rage:'cR1',ult:'cFin'};
+/* contres des sorts simples (planche c3-contres v3) : [temps de la planche (s), effet], fichiers de la racine de sounds/ seulement ; le coup porté (cImpact) part de lui-même à chaque impact ; aucun tonnerre */
+const CTR2S={liens:[[.55,'ignite'],[1.15,'burn'],[1.5,'rootsBreak'],[1.65,'rootsBreak'],[1.8,'rootsBreak'],[1.82,'barkBreak'],[2.5,'sprout']],
+  fouet:[[.45,'burn'],[.8,'launchVine'],[1.08,'vineWhip'],[1.09,'barkBreak']],
+  pluie:[[.55,'rootsBreak'],[.6,'chime'],[1.25,'chime'],[1.45,'chime'],[1.65,'chime']]};
+/* la branche maîtresse (contres de rage, ultime en Facile et Normal) : [secondes après l'impact de la foudre, effet] ; whack / fall : P2.branch */
+const BR2S={r1:[[.03,'barkBreak'],['w0','staff'],[.8,'vineDrop']],r2:[[.03,'barkBreak'],['w1','staff'],['f','staff'],['f','rootsBreak']],ult:[['u','barkBreak'],['uf','staff'],['uf','rootsBreak']]};   /* sons de la racine et de phase2/ (chargés en phase II) */
+function ctrSfx2(z){const cf=S.cfx,B=SP.p2.branch,H=SP.p2.big.hit;
+  if(cf&&S.mode==='play'&&CTR2S[cf.kind]){const H2=D2.ctrHits(cf.kind);if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+SP.p2.ctr.off;
+    CTR2S[cf.kind].forEach(([a,k],j)=>{if(u>=a&&!z.cf['s'+j]){z.cf['s'+j]=1;if(u-a<.25)sfx(k)}});
+    H2.forEach(([a,,k],j)=>{if(u>=a&&!z.cf['h'+j]){z.cf['h'+j]=1;if(u-a<.25)sfx('cImpact',k||1)}})}
+  const at=a=>a==='w0'?B.whack[0]:a==='w1'?B.whack[1]:a==='f'?B.fall:a==='u'?B.ult:a==='uf'?B.ult+B.fall:a;
+  const run=(key,t0,L)=>{if(t0==null)return;const u=gt-t0-H;L.forEach(([a,k],j)=>{const id=key+j,v=at(a);if(u>=v&&!z.br[id]){z.br[id]=1;if(u-v<.25)sfx(k)}})};
+  z.br=z.br||{};run('a',S.brk.r1,BR2S.r1);run('b',S.brk.r2,BR2S.r2);if(S.mode==='ko'&&S.brk.r2==null)run('c',S.koT,BR2S.ult)}
 const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) ; en phase III tous les contres portent une foudre, donc tous tonnent (9 déc.) */
 function sfxStep2(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0,gs:{},q:[]});
@@ -148,6 +161,7 @@ function sfxStep2(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar){sfx('rage');sfx('chefRoar')}}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
+  ctrSfx2(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
