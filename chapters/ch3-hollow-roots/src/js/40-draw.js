@@ -84,6 +84,8 @@ function walkerOf(th,t){
     return{x:lerp(L.stop,CONTACT,p),y:lerp(WK1,HYF,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=REL.min)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
   const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(WK0,HYF,u),s:lerp(.9,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
+/* contre « Les liens » (phase II) : la flamme de la bougie du dernier Marcheur repoussé part vers la masse, la bougie reste éteinte jusqu'à ce que les ronces repoussent */
+const candleOut=(th,t)=>{const c=S.cfx;if(!c||c.kind!=='liens'||c.src!==th)return false;const u=t-c.t0+P2.ctr.off,Z=P2.ctr.liens;return u>=Z.fl&&u<Z.grow[0]};
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
@@ -92,7 +94,7 @@ function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hi
     if(!hid&&t>th.ti-1.6&&LB.help.on()){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
   if(r==='ok'&&!hid){const dx=46*ezo(d/.5),lie=ezo((d-.08)/.55),cf=clp((lie-.55)/.35,0,1);
     if(cf<1)villageois(X,x+dx,y,s,t,{k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:lie>.5,a:1-cf});
-    if(cf>0)sleeper(X,x+dx+30*s,y,s,t,k,cf);if(lie>.5)candle(X,x+dx-14*s,y-1,t,false,0,k);flowers(X,x+dx+40*s,y,d-.3,k);return}
+    if(cf>0)sleeper(X,x+dx+30*s,y,s,t,k,cf);if(lie>.5)candle(X,x+dx-14*s,y-1,t,candleOut(th,t),0,k);flowers(X,x+dx+40*s,y,d-.3,k);return}
   if(r==='bad'){villageois(X,x+8*ezo(d/.3),y,s,t,{k,ph:0,still:1,fall:ezo(d/.45),out:1});return}
   if(!hid){const g=d<.9?bump(d,0,.12,.9):0;villageois(X,lerp(x,x-30,g),y,s,t,{k,ph:0,still:1,grab:g,out:d>.5?1:0});return}
   /* égaré caché bloqué : choc sur la garde, il est rejeté en arrière, ses racines se brisent en éclats, une étoile d'ambre */
@@ -308,6 +310,7 @@ function heroPose(t){const p=S.pl;
       r1:[1.5,u=>({pose:u<1.2?'counter':'raise',o:{k:u<1.2?Math.sin(Math.min(1,u/KI)*Math.PI/2):1-ez((u-1.2)/.3)}})],
       r2:[1.6,u=>({pose:u<.35?'raise':'counter',o:{k:u<.35?ez(u/.15):Math.sin(Math.min(1,(u-.35)/.1)*Math.PI/2)*(1-clp((u-1.2)/.4,0,1))}})],
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
+      liens:[1.8,CNT2],fouet:[1.8,CNT2],pluie:[1.8,CNT2],   /* contres simples de la phase II (planche c3-contres) : lanterne levée 1,8 s, comme en phase III */
       rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
@@ -315,6 +318,7 @@ function heroPose(t){const p=S.pl;
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}
+const CNT2=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});
 /* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = arc ambré devant le Veilleur (parfaite : plus grand, blanc, étincelles),
    tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
 function heroFeedback(t){const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
@@ -357,7 +361,7 @@ function drawScene(ctx2,now){
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);if(S.ph!==3)decor(X,W,H,now,{});
+  X.save();X.translate(sh,0);if(S.ph===1)decor(X,W,H,now,{});   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
   else if(S.ph===3){D3.draw(X,now)}

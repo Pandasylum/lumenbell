@@ -9,7 +9,7 @@
    les calques sont peints directement, nets à toute échelle. Renvoie la ligne de sol GY.
    Options de scène (menu, intro, outro ; planche validée docs/planches/c3-cine-da.html) : o.far(c,t) dessine derrière la forêt, dans la brume ;
    o.back(c,t) devant la forêt, derrière la tour et les troncs ; o.noCortege, o.noSonneur (le Sonneur peint et ses notes) ; o.noVig retire la
-   vignette, que DEC.front(c) pose après les personnages. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
+   vignette, que DEC.front(c) pose après les personnages. o.branch(c,t) : la branche maîtresse est cassée (BRANCH, plus bas) ; le calque fixe la perd et o.branch la peint. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
 const rng=LB.da.rn;   /* générateur à graine commun (shared/js/22-da-kit.js) */
 const DEC_T={k:LB.coarse?1.5:2,zoom:1.3,mist:[.012,.009,.015],sway:[[.37,.29,4.6,2.2],[.43,.31,6.4,2.8]],berceuse:1.8,pas:.45,
   vie:{bell:[1.15,.075,2.7,.018],cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},luc:12,brume:[8,3]}};   /* vie du fond (planche validée docs/planches/c3-profondeur.html, 8 déc.) : cloche [pas, amplitude, 2e pas, 2e amplitude], cortège sur le chemin (échelle selon la distance), lucioles, brume basse */
@@ -92,7 +92,7 @@ const DEC=(()=>{
       poly(c,A.concat(B.slice().reverse()),'#0c1610');c.strokeStyle=RIM(.2);c.lineWidth=1;c.beginPath();B.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
     for(let i=0;i<6;i++){const sx=TX+(i-2.5)*22,ex=sx+(i-2.5)*20;c.fillStyle='#0c1610';c.beginPath();c.moveTo(sx-8,TB-6);c.quadraticCurveTo((sx+ex)/2,TB-2,ex,TB+6+i%3*3);c.quadraticCurveTo((sx+ex)/2,TB+4,sx+8,TB-6);c.fill()}
   }
-  function paintTrunks(c){
+  function paintTrunks(c,noBr){
     const trunk=(pts,col,seed)=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();c.fillStyle=col;c.fill(p);
       let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
       brush(c,p,[x0,y0,x1-x0,y1-y0],Math.round((x1-x0)*(y1-y0)/260),'rgba(36,52,40,.5)',seed,-1.57,30,3.2);
@@ -108,10 +108,12 @@ const DEC=(()=>{
     /* la branche maîtresse passe devant la lune */
     const br=(pts,w0,w1)=>{const N=pts.length,A=[],B=[];for(let i=0;i<N;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(N-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(N-1))/2;A.push([pts[i][0]-dy/l*w,pts[i][1]+dx/l*w]);B.push([pts[i][0]+dy/l*w,pts[i][1]-dx/l*w])}
       poly(c,A.concat(B.reverse()),PAL.trunk[0]);edge(A,.22,1.1)};
-    br([[892,150],[840,128],[790,104],[742,92],[700,84],[664,70],[640,56]],22,3);
+    /* noBr : la partie extérieure (au-dessus du chef) n'est pas peinte ; BRANCH la dessine en direct une fois cassée (P2 rage 1, puis P3) */
+    if(noBr){br([[892,150],[840,128],[790,104]],22,12.6)}
+    else{br([[892,150],[840,128],[790,104],[742,92],[700,84],[664,70],[640,56]],22,3);
+      br([[742,92],[726,112],[716,128]],5,1.2);
+      br([[700,84],[684,66],[676,50]],4,1)}
     br([[790,104],[772,80],[760,58],[752,40]],7,1.5);
-    br([[742,92],[726,112],[716,128]],5,1.2);
-    br([[700,84],[684,66],[676,50]],4,1);
     br([[884,240],[846,232],[818,214]],10,2);
     /* avant-plan gauche : tronc presque noir */
     trunk([[-30,-10],[54,-10],[48,180],[56,360],[78,H+10],[-30,H+10]],'#060b08',71);
@@ -192,7 +194,8 @@ const DEC=(()=>{
     const sw=DEC_T.sway;
     const cb=[Math.sin(t*sw[0][0])*sw[0][2],Math.sin(t*sw[0][1])*sw[0][3]];lay(L.can[0],cc=>paintCanopy(cc,0),cb[0],cb[1],W+40,230,-20);
     if(o.back)o.back(c,t);if(nb){if(live)paintTrunks(c);else c.drawImage(L.midNB||(L.midNB=LB.cacheLayer(W,H,paintTrunks,{k:DEC_T.k})),0,0,W,H)}
-    else{lay(L.mid,cc=>{paintTower(cc);paintTrunks(cc)},0,0,W,H);bell2(c,t);
+    else{const brk=!!o.branch;   /* branche maîtresse cassée : calque sans sa partie extérieure (construit au premier besoin), puis la branche en direct */
+      lay(brk?L.midBr||(L.midBr=LB.cacheLayer(W,H,cc=>{paintTower(cc);paintTrunks(cc,true)},{k:DEC_T.k})):L.mid,cc=>{paintTower(cc);paintTrunks(cc,brk)},0,0,W,H);if(brk)o.branch(c,t);bell2(c,t);
       /* seul le pied de la tour faiblit en vert, au pas de la berceuse */
       const b=Math.pow(.5+.5*Math.sin(t*TAU/DEC_T.berceuse),2);c.fillStyle='rgba(185,207,90,'+(.05+.05*b)+')';c.beginPath();c.moveTo(TX-9*TK,TB);c.lineTo(TX-9*TK,TB-58*TK);c.quadraticCurveTo(TX,TB-74*TK,TX+9*TK,TB-58*TK);c.lineTo(TX+9*TK,TB);c.fill()}
     ROOTS.forEach(([x,y0,len],i)=>{const s=Math.sin(t*.55+i*1.4)*5,pts=[];for(let q=0;q<=10;q++){const u=q/10;pts.push([x+s*u*u+Math.sin(u*4+i)*4,y0+u*len])}
@@ -244,5 +247,39 @@ const DEC=(()=>{
   return{draw,front:c=>{if(!L)build();c.drawImage(L.vig,0,0,W,H)},RIM,MOON,TX,TP};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
+/* ---------- la branche maîtresse du grand arbre (contre de décor, principe du creuset du C1 ; planche validée docs/planches/c3-contres.html v3, 13 déc. 2026) ----------
+   Entière, elle est dans le calque fixe (paintTrunks). Cassée, le calque perd sa partie extérieure et BRANCH la peint en aplats, comme le calque.
+   État posé par la scène à chaque image (BRANCH.set) : 'fendue' (rage 1 de la P2 : elle pivote sur la fourche et pend, a = angle) ;
+   'tombe' (rage 2 en Difficile, ultime en Facile et Normal : f = chute 0 à 1, a0 = angle de départ, puis elle reste couchée devant la masse) ;
+   'sol' (P3 : moignon sur l'arbre, branche couchée au pied du grand arbre, derrière le boss). back = crochet o.branch du décor ; front, ground : dessinés par la scène. */
+const BRANCH=(()=>{const COL='#0a110d',RIM=a=>DEC.RIM(a),TAU2=Math.PI*2,lp=(a,b,u)=>a+(b-a)*u;
+  const OUT=[[790,104],[742,92],[700,84],[664,70],[640,56]],SUBO=[[[[742,92],[726,112],[716,128]],5,1.2],[[[700,84],[684,66],[676,50]],4,1]];
+  const PIV=[790,104],HANG=-1.885,LIE=HANG+1.571;   /* fourche ; angle où la partie cassée pend droit ; angle couché */
+  const rot=(p,a,o)=>{const x=p[0]-o[0],y=p[1]-o[1];return[o[0]+x*Math.cos(a)-y*Math.sin(a),o[1]+x*Math.sin(a)+y*Math.cos(a)]};
+  function br(c,pts,w0,w1,rimA,col){const N=pts.length,A=[],B=[];for(let i=0;i<N;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(N-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(N-1))/2;A.push([pts[i][0]-dy/l*w,pts[i][1]+dx/l*w]);B.push([pts[i][0]+dy/l*w,pts[i][1]-dx/l*w])}
+    c.fillStyle=col||COL;c.beginPath();A.concat(B.reverse()).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
+    c.strokeStyle=RIM(rimA==null?.22:rimA);c.lineWidth=1.1;c.beginPath();A.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
+  /* la partie extérieure, placée par f(p) : bout cassé à vif, touffes de feuillage au bout des rameaux */
+  function outer(c,f,rimA,col){br(c,OUT.map(f),15,5,rimA,col);SUBO.forEach(([P,a,b])=>br(c,P.map(f),a+1.5,b+.5,rimA,col));
+    const a=f(OUT[0]),b=f(OUT[1]),an=Math.atan2(a[1]-b[1],a[0]-b[0]);c.save();c.translate(a[0],a[1]);c.rotate(an);c.fillStyle='#8a7f61';c.beginPath();c.moveTo(-2,-7);c.lineTo(9,-4);c.lineTo(4,-1);c.lineTo(12,2);c.lineTo(3,4);c.lineTo(8,7);c.lineTo(-2,7);c.closePath();c.fill();c.restore();
+    [[OUT[4],13],[SUBO[0][0][2],9],[SUBO[1][0][2],10],[OUT[3],8]].forEach(([p,r],i)=>{const q=f(p);c.fillStyle=i%2?'#15281e':'#0e1c15';c.beginPath();c.ellipse(q[0],q[1],r*1.3,r,i,0,TAU2);c.fill();c.fillStyle='#284030';c.beginPath();c.ellipse(q[0]-2,q[1]-3,r*.8,r*.5,i,0,TAU2);c.fill()})}
+  /* fibres d'écorce qui la retiennent encore à la fourche */
+  function fibres(c,a){const P=rot(OUT[1],a,PIV);for(let i=0;i<4;i++){const s=(i-1.5)*3,m=[(PIV[0]+P[0])/2+s*2,(PIV[1]+P[1])/2+10+i*2];c.strokeStyle=i%2?'#1b2a22':COL;c.lineWidth=2.2-i*.3;c.beginPath();c.moveTo(PIV[0]+s,PIV[1]+2);c.quadraticCurveTo(m[0],m[1],P[0]+s*.6,P[1]);c.stroke()}}
+  const scar=c=>{c.fillStyle='#8a7f61';c.beginPath();c.ellipse(PIV[0]-4,PIV[1]+2,5,3.4,.4,0,TAU2);c.fill()};   /* la cassure : bois clair à vif */
+  const st={k:'entier'};
+  const ezc=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+  /* chute : les fibres cèdent ; elle tombe en tournant (le bas balaie sa tête), puis se couche au sol devant la masse */
+  function fallP(p,f,a0){const e=f*f,TP=[lp(PIV[0],812,f),lp(PIV[1],490,e)],a=a0+(LIE-a0)*ezc(f*1.2)+(f>.92?Math.sin((f-.92)*60)*.02*(1-f)*12:0),r=rot(p,a,PIV);return[r[0]-PIV[0]+TP[0],r[1]-PIV[1]+TP[1]]}
+  const a0=()=>st.a0==null?HANG:st.a0;
+  /* le crochet du décor (après le calque fixe) */
+  function back(c){if(st.k==='fendue'){const a=st.a||0;fibres(c,a);outer(c,p=>rot(p,a,PIV));scar(c)}
+    else if(st.k==='tombe'){if((st.f||0)<.08&&a0()<-1)fibres(c,a0());scar(c)}
+    else if(st.k==='sol')scar(c)}
+  /* tombée : dessinée par la scène après le boss (devant la masse) */
+  function front(c){if(st.k!=='tombe')return;const f=st.f||0;outer(c,p=>fallP(p,f,a0()),.45,f>.6?'#2a2419':COL)}
+  /* P3 : couchée au pied du grand arbre, en partie derrière le boss (dessinée après le décor, avant lui) */
+  function ground(c){if(st.k!=='sol')return;const f=p=>{const q=rot(p,LIE-.04,PIV);return[q[0]-PIV[0]+958,q[1]-PIV[1]+486]};
+    c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(880,490,90,6,0,0,TAU2);c.fill();outer(c,f,.7,'#4d4433')}
+  return{st,back,front,ground,PIV,HANG,set:o=>{for(const k in st)delete st[k];Object.assign(st,o)},broken:()=>st.k!=='entier'}})();
 const hx=230,GYc=432,HY=470,SX=750,HEART=[SX,250];
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=u=>1-Math.pow(1-cl(u,0,1),3),pr=(T,a,b)=>cl((T-a)/(b-a),0,1);
