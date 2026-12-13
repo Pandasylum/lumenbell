@@ -5,7 +5,7 @@
    Rien n'est lancé depuis la logique des sorts : sfxStep() (appelée par la boucle) lit l'état S (menaces, contre, rages, chute) et joue ce qui vient de changer ; les cinématiques
    d'intro et d'outro lancent leurs sons par `cue` (LB.cine), aux secondes de CUE3 (table ci-dessous : aucun temps en dur ailleurs). */
 const SFX_MASTER=.7;
-const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8};
+const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8,sol:.3,slap:.2};
 const SND_FX={
   /* le Veilleur (commun) */
   block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
@@ -36,6 +36,9 @@ const SND_FX={
   /* phase II : le chef plante son bâton, les égarés gémissent puis fusionnent ; la grande foudre ; la masse se déchire (fichiers de phase2/) */
   staff:[['baton-plante',.5]],mob:[['egares-gemissent',.45]],moan:[['egares-rales',.4,[.92,1.08]]],merge:[['fusion-egares',.55]],massTear:[['masse-dechire',.5]],kneel:[['chef-genoux',.45]],deep:[['sourd-profond',.4]],
   thunder:[['foudre',.5],['tonnerre',.3,1,.12]],
+  /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (39-rages.js, groundTell), la main de l'égaré
+     qui frappe la terre, la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
+  sol:[['grondement',.35,1.25],['racines',.22,.8,.25],['egare-tombe',.16,.7,.55]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
@@ -86,6 +89,8 @@ function sfxStep(){idleSfx();
     if(!th.res&&(th.k==='vill'||th.k==='hid')){
       const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
       if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
+    /* rage 1 : la main de l'égaré frappe le sol, puis le sol gronde sous la ronce qui vient (planche c3-rages) */
+    if((th.k==='bram'||th.k==='brose')&&!th.res){const R=P1.rage1;if(!th.seed&&!th.ss1&&gt>=th.ti-R.slap){th.ss1=1;if(gt<th.ti)sfx('slap')}if(!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}}
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;
   /* Semis (Difficile) : une épine bloquée parfaitement brûle sa graine */
@@ -97,7 +102,12 @@ function sfxStep(){idleSfx();
     if(!z.ag[i]&&gt>=a+A.walk+A.roots){z.ag[i]=1;sfx('awaken')}}
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);sfx('bossHit');sfx('egareHurt')}
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);if(S.cfx&&(S.cfx.kind==='r1'||S.cfx.kind==='r2'))sfx('thunder');if(m!=='ko'){sfx('bossHit');sfx('egareHurt')}}   /* tonnerre : contres de rage (foudre) seulement */
+  /* rage : la nuit tombe (voile ; procession : la cloche fêlée sonne), la voûte de ronces casse et tombe après la foudre */
+  {const r=S.ser&&S.ser.rage?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st;z.rvB=r.rage===2&&!r.fin}
+   if(z.rvT!=null&&gt>=z.rvT+RGT.veil.r2[0]){if(z.rvB)sfx('towerBell');z.rvB=false}
+   if(z.rvT!=null&&gt>=z.rvT+RGT.veil.r1[0]+.6){z.rvT=null;sfx('veil')}
+   const c=S.cfx;if(c&&c.ser&&c.ser.rage&&!c.ser.fin&&z.rf!==c&&gt>=c.t0+P1.riposte.hitRage+.4){z.rf=c;sfx('rootsBreak')}}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')koSfx(z)}
 /* résultat d'une menace (th.res fixé par la logique) */
@@ -220,7 +230,7 @@ function sfxStep3(){
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
-  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom')}
+  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('thunder');sfx('bossHit');sfx('egareHurt')}   /* la foudre pleine du dernier assaut (planche c3-rages) */
   for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
   if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}

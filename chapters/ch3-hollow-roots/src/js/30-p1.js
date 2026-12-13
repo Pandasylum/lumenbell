@@ -21,7 +21,10 @@ const SPELLS={
   liane(dk){const c=P1.liane,o=[];for(let j=0;j<c.n[dk];j++){o.push({k:j?'lianeB':'liane',g:'tap',dt:c.at+j*c.again,lead:c.at,pj:j});o.push({k:'lianeR',g:'tap',dt:c.at+j*c.again+c.pull,lead:c.at+c.pull,pj:j})}return{th:o,kind:'att',cn:'ray'}},
   cortege(dk){const c=P1.cortege,o=[],n=c.n[dk]-(S.cortN++<1?1:0);for(let i=0;i<n;i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   promeneur(dk){const c=P1.promeneur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
-  sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step,lead:1,i,n});return{th:o,kind:'att',cn:'ray'}},
+  sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step,lead:c.lead,i,n});return{th:o,kind:'att',cn:'ray'}},
+  /* dernier assaut « La forêt entière » : temps fixes de la planche c3-rages (SP.p1.ultime) ; chaque élément part du geste d'un égaré (40-draw.js) ; la liane n'y a pas de retour */
+  foret(dk){const U={e:['ecorce','tap',1.3],v:['vill','rel',P1.walk],h:['hid','tap',P1.walk],t:['thorn','tap',1.5],r:['rose','rose',1.5],l:['liane','tap',1.8]};
+    return{th:P1.ultime[dk].map(([q,dt],i)=>{const [k,g,lead]=U[q];return{k,g,dt,lead,i,pj:0,ult:true}}),kind:'att',cn:'fin'}},
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   /* ---- phase II · La Ramure (SP.p2) : chaque menace garde dt = temps de l'impact depuis le départ du sort ; lead = avance de son apparition ---- */
   marcheur(dk){const c=P2.marcheur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P2.gap*(i+1),lead:P2.walk,i})}return{th:o,kind:'vill',cn:'liens'}},
@@ -107,7 +110,7 @@ function turn(){
   const n=LB.rageState.check(S,thrKeys(),true);
   if(n){arrive(n);S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});return}
-  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(P1.final[S.dk],S.roar.t1,{fin:true,rage:9});return}
+  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(['foret'],S.roar.t1,{fin:true,rage:9});return}
   if(learning()){S.learnN=(S.learnN||0)+1;plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
   comboSeries()}
 /* le tour du chef (phase II) : rage, dernier assaut ou série tirée au hasard */
@@ -132,9 +135,10 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
     if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (42-draw2.js) */
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
-  S.cnt={t0:gt,cn:kind,ser,dmg:P1.riposte.dmg,hit:false,hitAt:P1.riposte.hit,dur:ser.rage&&!ser.fin?P1.riposte.durRage:P1.riposte.dur};
+  const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:R.dmg,hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
   S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
-function damage(n){S.bossHp=Math.max(0,S.bossHp-n);S.flashHit=1;S.shake=Math.max(S.shake,13);
+function damage(n){S.bossHp=Math.max(0,S.bossHp-n);if(!(S.ph===1&&S.cnt&&S.cnt.cn==='fin'))S.flashHit=1;   /* dernier assaut de la phase I : l'éclat vient avec l'explosion du bouclier (drawOver) */
+  S.shake=Math.max(S.shake,13);
   hud();
   /* la chute : cinématique de fin (40-draw.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   /* phase III : blessures durables, transition souche → cerf, chute du cerf */

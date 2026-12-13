@@ -39,7 +39,12 @@ function bossOv(t){const ov={};
       addO(ov,i,{raise:Math.max(ezo((t-(L-.9))/.4)*(1-ezo((t-L-.2)/.3)),0)*(1-rc*.35),reach:rc*.22})}
     else if(th.k==='liane'||th.k==='lianeB'){if(t<A-1.8||t>A+1.2)continue;const o={raise:ezo((t-(A-1.75))/.35)*(1-.35*bump(t,A-.5,A-.38,A+.3))*(1-ezo((t-A-.4)/.4)),reach:.22*bump(t,A-.5,A-.38,A+.3)};
       if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}
-    else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}}
+    else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
+    /* rage 1 (planche c3-rages) : il lève le bras, puis frappe le sol de la main ; la sève court jusqu'à la ronce */
+    else if((th.k==='bram'||th.k==='brose')&&!th.seed){const R=P1.rage1;if(t<A-R.lift-.1||t>A+.2)continue;const sl=bump(t,A-R.slap-.1,A-R.slap,A-R.sap);
+      addO(ov,i,{raise:Math.max(.55*S.rgE,bump(t,A-R.lift,A-R.lift+.3,A-R.slap+.02))*(1-.6*sl),reach:.35*sl,bow:.28*sl,lung:-16*sl})}
+    /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
+    else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
   const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser,L0=feetOf(LD);
     const srcOf=k=>{const o=ser.th.filter(x=>x.k===k&&x.res==='ok');return o.length?o[o.length-1].src:LD};
     if(c.kind==='bell')addO(ov,srcOf('ecorce'),hurtO(u-KI));
@@ -47,9 +52,8 @@ function bossOv(t){const ov={};
     else if(c.kind==='shards'){for(const th of ser.th)if((th.k==='thorn'||th.k==='back')&&th.res==='ok')addO(ov,th.src,hurtO(u-KI))}
     else if(c.kind==='wave'){const v=u-KI;if(v>0&&v<1.4){const b=bump(v,0,.2,1.4);for(const i of IDS)addO(ov,i,{nod:.35*b,eyes:1-.7*b})}}
     else if(c.kind==='petals'){const v=u-KI;if(v>0&&v<1.6){const b=bump(v,0,.25,1.6);addO(ov,LD,{bow:.25*b,nod:.3*b,eyes:1-.7*b})}}
-    else if(c.kind==='r1'){for(const i of IDS){const F=feetOf(i),at=i===LD?KI:KI+Math.hypot(F[0]-L0[0],F[1]-L0[1])/700+.22;addO(ov,i,hurtO(u-at))}}
-    else if(c.kind==='r2'){for(const i of IDS){const at=KI+1.1*invEz((SL[i].x-40-250)/750),v=u-at,b=bump(v,0,.25,2.2),o=hurtO(v);o.bow=(o.bow||0)+.22*b;o.nod=.4*b;o.eyes=Math.min(o.eyes==null?1:o.eyes,1-.7*b);addO(ov,i,o)}}
-    else if(c.kind==='fin'){for(const i of IDS){const F=feetOf(i),at=i===LD?KI:KI+.12+Math.hypot(F[0]-L0[0],F[1]-L0[1])/900,o=hurtO(u-at,.8);if(u>at){o.eyes=.25;o.mouth=0}addO(ov,i,o)}}}
+    else if(c.kind==='r1'){const HR=P1.riposte.hitRage;for(const i of IDS){const F=feetOf(i),at=i===LD?HR:HR+Math.hypot(F[0]-L0[0],F[1]-L0[1])/700+.22;addO(ov,i,hurtO(u-at))}}
+    else if(c.kind==='r2'){const HR=P1.riposte.hitRage;for(const i of IDS)addO(ov,i,hurtO(u-HR-(i===LD?0:.3)))}}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
   /* fin : l'onde du bouclier les repousse et les couche à son passage ; ils restent dans la mousse */
   if(S.mode==='ko'){const E=P1.end,u=t-S.koT;for(const i of IDS){const p=t-S.fall[i];
     if(u<E.boom){addO(ov,i,{bow:-.08*clp((u-E.channel)/.6,0,1),stag:u>E.channel?Math.sin(t*40+i)*1.5*clp((u-E.channel)/(E.boom-E.channel),0,1):0})}
@@ -58,8 +62,8 @@ function bossOv(t){const ov={};
   else{ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0)}
   return ov}
 /* ---------- la bande (dessin de la maquette validée, inchangé), triée en profondeur avec les villageois ---------- */
-function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0;
-  X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
+function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=S.mode==='intro'?null:rageOf(t),nk=1-.85*(RR?Math.min(1,RR.vk):0);   /* nk : la lueur de la clairière s'éteint sous le voile des rages */
+  X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)*nk+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
   web(t,tellK,rgE,IDS.filter(i=>!arrivalOf(i,t)));
   const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
   for(const it of ord){if(it.fn){it.fn();continue}const i=it.i,Q=SL[i],o=ov[i]||{},lie=o.lie||0,a=arrivalOf(i,t);let gk=1;
@@ -110,15 +114,66 @@ function actors(t){const held=S.held&&!S.tired&&t-S.pressT>.06,out=[];
   return out}
 /* ---------- les sorts ---------- */
 function lianePath(th){const Q=SL[th.src],end=[Q.x-40,Q.y-2],p=[];for(let i=0;i<=12;i++){const u=i/12;p.push([lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)+Math.sin(u*9)*4])}return p}
-function bramPos(th){if(th.px!=null)return[th.px,HYF+14];const n=Math.max(2,th.n||5),i=th.i||0;return[HXF+282-i*152/(n-1),lerp(HYF+46,HYF+16,i/(n-1))]}
+function bramPos(th){if(th.px!=null)return[th.px,HYF+14];const R=P1.rage1,n=Math.max(2,th.n||5),i=th.i||0;return[HXF+R.x0-i*R.span/(n-1),HYF+4]}   /* rage 1 : de x0 vers le Veilleur, sur la ligne du sol (planche c3-rages) */
 function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[HXF+130+n*26,HYF+3],1.95+n*.25]}
 /* derrière la bande : la liane tombée dans la mousse (elle brûle au contre) */
-function drawBack(t){
+function drawBack(t){rageBack(t);
   for(const th of S.th){if((th.k!=='liane'&&th.k!=='lianeB')||th.res!=='ok'||t-th.ti<.4)continue;const R=S.th.find(x=>x.par===th);
     if(R&&R.res!=='skip'&&t>=R.ti-.45&&!(R.res==='ok'&&t>=R.ti+.5))continue;   /* le retour la dessine pendant qu'elle est tirée */
     const c=cfxOf(th.ser,'ray'),burnt=c&&t>c.t0+KI;
     liana(X,lianePath(th),(burnt?1-clp((t-c.t0-KI)/.5,0,1):1)*fadeOf(th,t),burnt)}
   if(S.roar){const u=pg(t,S.roar.t0,S.roar.t0+1.3);if(u>0&&u<1){X.save();X.globalCompositeOperation='screen';for(let k2=0;k2<2;k2++){const r=(u-k2*.12)*520;if(r<=0)continue;X.strokeStyle='rgba(200,240,120,'+(.5*(1-u))+')';X.lineWidth=4-k2;X.beginPath();X.ellipse(700,505,r,r*.2,0,0,TAU);X.stroke()}X.restore()}}}
+/* ---------- rages de la phase I (planche validée c3-rages, grammaire commune 39-rages.js) : la nuit tombe sur le décor, la forêt se referme en profondeur
+   (ronces fines du fond qui sortent du sol derrière les égarés, deux énormes ronces de premier plan, pieds hors champ), la foudre du contre lève le voile ---------- */
+const VT1=mkTangle(111,[],{depth:1,dur:.4,wig:.18,keep:0,kidL:36,kidF:[.55],keepArc:0,
+  arcs:[[[250,438],[230,300],[330,190],12,0,.9],[[330,436],[370,320],[300,230],9,.12,.8],[[610,436],[580,300],[660,170],12,.06,.9],[[900,438],[930,300],[840,180],13,.18,.9],[[960,440],[990,330],[1000,250],10,.24,.8]]});
+const VT1B=[[250,438],[330,436],[610,436],[900,438],[960,440]];
+const VT1F=mkTangle(119,[],{depth:1,dur:.4,wig:.14,keep:0,kidL:90,kidF:[.5,.78],keepArc:0,
+  arcs:[[[-20,580],[70,280],[330,-50],86,.2,1.0],[[60,590],[130,420],[20,220],46,.35,.8],[[985,580],[900,270],[650,-50],86,.28,1.0],[[905,590],[850,420],[950,230],46,.42,.8]]});
+const VT1Fo={col:'#0b0e08',rim:'rgba(214,214,160,.34)',vc:'120,150,60'};
+/* la rage en cours ou qui vient de finir : sa série, son départ (st), sa sorte (r1, r2, fin), le départ du contre (cv) et son coup (hit), ou la fin d'une rage ratée (end) */
+function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
+  if(c&&c.ser&&c.ser.rage){ser=c.ser;cv=c.t0;hit=c.t0+(ser.fin?P1.end.boom:P1.riposte.hitRage)}
+  else if(S.ser&&S.ser.rage)ser=S.ser;
+  else if(S.last&&S.last.rage&&S.last.fail){ser=S.last;end=Math.max(...ser.th.map(resT))}
+  if(!ser||!ser.th.length)return null;const kind=ser.fin?'fin':ser.rage===1?'r1':'r2',st=ser.th[0].st,V=RGT.veil[kind],F=RGT.veil.fail;
+  if((hit!=null&&t>hit+V[2]+1.2)||(end!=null&&t>end+F[0]+F[1]))return null;
+  let k=RGs(RGp(t-st,V[0],V[1]));if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
+  return{ser,kind,st,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?1.2:1)}}
+const rageBurn=R=>b=>{if(R.cv==null)return 0;const v=TN-R.cv;return R.kind==='fin'?(v<.8?0:RGc((v-.8-b.t0*.4)/.5,0,1.5)):(v<.7?0:RGc((v-.7-b.t0*.55)/.32,0,1.5))};
+/* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
+function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
+  RG.veil(X,R.vk);
+  if(R.kind==='r2')for(const q of[.1,.55]){const u=lt-q;for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;X.strokeStyle='rgba(226,220,160,'+(.6*(1-v))+')';X.lineWidth=1.6;X.beginPath();X.arc(TOWER[0],TOWER[1],14+v*60,0,TAU);X.stroke()}}
+  X.save();X.globalAlpha*=R.fade;
+  drawTangle(X,VT1,g,{col:'#28321f',rim:'rgba(214,214,160,.36)',rg:.2+.3*Math.min(1,R.vk)*(R.kind==='r1'?.6+.4*beat(t):1),burn:rageBurn(R),fall});
+  if(fall==null||fall<.8)VT1B.forEach(([x,y],i)=>{const k=RGe(RGc(g*1.6-i*.1,0,1));if(k<=0)return;X.fillStyle='#161a12';X.beginPath();X.ellipse(x,y+2,20*k,7*k,0,Math.PI,0);X.fill()});   /* le pied de chaque ronce : terre soulevée */
+  X.restore();if(R.kind!=='r1')RG.dim(X,R.vk)}
+/* devant la bande, avant le Veilleur : la nuit sur les égarés (rage 1), les ronces de la rage 1 et du Semis, la racine qui pousse les villageois des rages */
+function rageMid(t){const R=rageOf(t);if(R&&R.kind==='r1')RG.dim(X,R.vk);
+  for(const th of S.th){if(th.k==='bram'||th.k==='brose')drawBramR(th,t);
+    else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage&&th.src!=null&&!th.learn){const s0=th.ti-P1.walk,rk=bump(t,s0-.2,s0+.2,s0+1.2);if(rk<=0)continue;
+      const w=walkerOf(th,t),Q=SL[th.src],P=[];for(let j=0;j<=12;j++){const v=j/12;P.push([lerp(Q.x-20,w.x+16,v*rk),lerp(Q.y,w.y,v*rk)-Math.sin(v*Math.PI)*14])}
+      ribbonR(X,P,14,4,'#1b140c','rgba(214,214,160,.3)','rgba(185,207,90,.5)',false,0)}}}
+/* par-dessus le Veilleur : les deux énormes ronces du premier plan */
+function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.fade;
+  drawTangle(X,VT1F,t-R.st+RGT.tangle[R.kind],Object.assign({rg:.25*Math.min(1,R.vk),burn:rageBurn(R),fall:R.hit!=null&&t>R.hit?t-R.hit:null},VT1Fo));X.restore()}
+/* une ronce de la rage 1 : l'annonce du sol, la main de l'égaré qui frappe la terre, la sève qui court, la ronce qui jaillit (×k) et fouette le bouclier ; la rose (ne rien faire) éclot */
+function drawBramR(th,t){const R=P1.rage1,[x,y]=bramPos(th),ti=th.ti,d=t-ti,i=th.i||0,al=fadeOf(th,t);if(al<=0)return;
+  const c=cfxOf(th.ser,'r1'),v=c?t-c.t0:-1,hitT=c?c.t0+P1.riposte.hitRage:null,n=th.n||5,bu=v>.3?RGc((v-.3-(n-1-i)*.07)/.3,0,1.5):0,gone=hitT!=null&&t>hitT?RGp(t,hitT+.1,hitT+.9):0;
+  X.save();X.globalAlpha*=al;
+  groundTell(X,x,y+4,t,ti,30);
+  if(!th.seed&&th.src!=null){const Q0=SL[th.src],a=[Q0.x-60*Q0.s,Q0.y+2],q=RGp(t,ti-R.slap,ti-R.sap),f=1-RGp(t,ti,ti+.4);solImpact(X,a[0],a[1],t-(ti-R.slap),320+i,.7,HYF+10);
+    if(q>0&&f>0){const e=[lerp(a[0],x,RGe(q)),lerp(a[1],y+4,RGe(q))],b=[lerp(a[0],x,Math.max(0,RGe(q)-.35)),lerp(a[1],y+4,Math.max(0,RGe(q)-.35))];strk(X,[b,e],[[6,'rgba(6,10,4,'+f+')'],[2.6,'rgba(156,194,58,'+f+')'],[1,'rgba(230,248,160,'+f+')']])}}
+  if(th.k==='brose'){const top=[x+2,y-58];
+    if(th.res==='err'&&t>=th.okT){roseBurst(X,top,t-th.okT,31+i);X.restore();return}
+    const g=ez(RGp(t,ti-.35,ti)),wl=RGp(t,ti+.4,ti+1.2);if(g>0){X.save();X.globalAlpha*=1-gone;X.strokeStyle='#3d5a26';X.lineWidth=3;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-6,y-30*g,x+2,y-56*g);X.stroke();rose2(X,x+2,y-58*g,-.2,1.5*g,wl,1);X.restore()}
+    X.restore();return}
+  let h=ez(RGp(t,ti-R.rise,ti))*(1-.2*RGp(t,ti+.1,ti+.5));if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
+  if(h>0){solImpact(X,x,y+4,d,300+i,1.2,HYF+10);X.save();X.globalAlpha*=1-gone;X.translate(x,y);X.scale(R.k,R.k);X.translate(-x,-y);ronce(X,x,y,h,t*2+i,40+i,bu>1?1:bu);X.restore();
+    if(d>-.12&&d<.18){const k=1-Math.abs(d)/.18,u=RGe(RGp(t,ti-.12,ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   /* la pointe fouette le bouclier */
+  if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
+  X.restore()}
 function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW(i,ov[i]||{},TN),d=t-A;
   if(t>A-1.15&&t<A-.42){const k=ezo((t-(A-1.15))/.65),hp=[H[0]+4,H[1]-16];
     for(let j=0;j<5;j++){const st=[Q.x+(20+j*9)*sQ,Q.y-(130+j*16)*sQ],q=clp((t-(A-1.15)-j*.07)/.45,0,1);if(q<=0||q>=1)continue;const p=bz2(st,[lerp(st[0],hp[0],.5),Math.min(st[1],hp[1])-40],hp,ez(q));slab(X,p[0],p[1],11,q*8+j,1)}
@@ -165,30 +220,13 @@ function drawLianeR(th,t){if(th.res==='skip'||!th.par||th.par.res!=='ok')return;
     for(let i=0;i<=12;i++)pts.push(bz2(tip,m,end,i/12));liana(X,pts,1);for(let j=1;j<4;j++)strk(X,[[tip[0]+j*10,tip[1]+j*2],[tip[0]+j*10+20,tip[1]+j*3]],[[3-j*.6,'rgba(185,207,90,'+(.6-j*.15)+')']])}
   if(d>=0&&th.res==='ok'){shieldHit(X,d);impactV(X,foot,d,[VE[3],'#5f8a2a',BK[2]],63);if(d<.5){const q=ez(d/.5),tip=[lerp(foot[0],P0[0][0],q),lerp(foot[1],P0[0][1],q)],pts=[];for(let i=0;i<=12;i++)pts.push(bz2(tip,[lerp(tip[0],end[0],.5),Math.min(tip[1],end[1])-20*(1-q)],end,i/12));liana(X,pts,1)}}
   if(d>=0&&th.res==='miss'&&d<1){impactV(X,foot,d,[VE[3],'#c33'],64);const pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([foot[0]-40+Math.cos(a)*26,foot[1]+18+Math.sin(a)*8])}liana(X,pts,1-clp((d-.6)/.4,0,1))}}
-function drawBram(th,t){const [x,y]=bramPos(th),A=th.ti,d=t-A,c=cfxOf(th.ser,'r1'),burn=c?t-c.t0:-1,al=fadeOf(th,t);
-  if(al<=0)return;X.save();X.globalAlpha*=al;
-  if(th.seed&&d<-.55){const gk=pg(t,th.t0,th.ti);X.fillStyle='rgba(185,207,90,'+(.6+.4*Math.sin(t*8))+')';X.beginPath();X.arc(x,y+6,5+gk*5,0,7);X.fill()}
-  if(t>A-.55&&t<A+.1&&(th.k==='bram'||d<0))crack(X,x,y,ez(clp((t-(A-.55))/.3,0,1))*(d<0?1:1-d/.1),18);
-  if(th.k==='brose'){if(th.res==='err'&&t>=th.okT){const q=clp((th.okT-(A-.4))/.4,0,1),p=lp2([x,y-20],PIMP,ez(q));roseBurst(X,[p[0],p[1]-Math.sin(q*Math.PI)*40],t-th.okT,31+(th.i||0));X.restore();return}
-    if(t>A-.4&&d<0){const q=(t-(A-.4))/.4,p=lp2([x,y-20],PIMP,ez(q));rose2(X,p[0],p[1]-Math.sin(q*Math.PI)*40,t*2,lerp(.5,1.45,clp(q*3,0,1)),0,1)}
-    if(d>=0&&th.res==='ok'){if(d<.35){const p=lp2([x,y-20],PIMP,1+d*1.2);rose2(X,p[0],p[1],t*2,1.05,d/.35*.6,1)}else{rose2(X,HXF-50,HYF-80+(d-.35)*120,t,1.05,1,1-clp((d-.35)/.5,0,1));petalsFall(X,HXF-50,HYF-80,d-.35,15,['#8a7058','#6d5844'])}}
-    X.restore();return}
-  if(t>=A-.14){const g=ez(clp((t-(A-.14))/.14,0,1));let h=g,bu=0;const ii=th.i||0;
-    if(burn>=0){const ar=clp((burn-(x-HXF)/(SL[LD].x-HXF)*KI)/.4,0,1);bu=ar;h=g*(1-ez(clp((ar-.5)/.5,0,1)))}
-    else if(th.res==='miss')h=g*(1-clp(d/.6,0,1));
-    ronce(X,x,y,h,t*3+ii,90+ii,bu);
-    if(bu>0&&bu<1)for(let j=-1;j<=1;j++)flammeA(X,x+j*10,y,8,(40+20*Math.sin(TN*16+j))*Math.sin(bu*Math.PI),j*4,TN*14+j);
-    if(d>-.14&&d<.25){const k=d<0?ez((d+.14)/.14):1-ez(d/.25),top=[x-6,y-120*g],tip=lp2(top,PIMP,k),m=[lerp(top[0],tip[0],.5),Math.min(top[1],tip[1])-30],pts=[];for(let i=0;i<=10;i++)pts.push(bz2(top,m,tip,i/10));
-      strk(X,pts,[[15,INK],[10,BK[1]],[4,BK[3]],[1.6,VE[2]]]);for(let i=2;i<10;i+=2){P(X,[[pts[i][0]-4,pts[i][1]-3],[pts[i][0]+2,pts[i][1]-15],[pts[i][0]+5,pts[i][1]-3]],VE[1]);diamond(X,pts[i][0]+2,pts[i][1]-15,2.2,VE[3])}}
-    if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+ii)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}}
-  X.restore()}
 function drawThreats(t,ov){
   for(const th of S.th){const k=th.k;
     if(k==='ecorce')drawEcorce(th,t,ov);
     else if(k==='thorn'||k==='rose'||k==='back')drawThorn(th,t);
     else if(k==='liane'||k==='lianeB')drawLiane(th,t,ov);
     else if(k==='lianeR')drawLianeR(th,t);
-    else if(k==='bram'||k==='brose')drawBram(th,t)}
+}   /* ronces de la rage 1 et du Semis : rageMid (39-rages.js, avant le Veilleur) */
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
   drawGesture(t)}
 /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
@@ -248,30 +286,19 @@ const CTR={
       else{const v=u-KI,rr=lerp(90,30,clp(v/.8,0,1)),aa=i/30*TAU+v*5;p=[T0[0]+Math.cos(aa)*rr,T0[1]+Math.sin(aa)*rr*.45];if(v>.9)continue}
       X.save();X.translate(p[0],p[1]);X.rotate(a);X.fillStyle=i%3?AMB[2]:AMB[1];X.beginPath();X.ellipse(0,0,9,4.5,0,0,7);X.fill();X.fillStyle=AMB[3];X.beginPath();X.ellipse(-1.5,-.8,4,1.8,0,0,7);X.fill();X.restore()}
     if(u>=KI){const v=u-KI;X.save();X.globalCompositeOperation='screen';gl(X,T0[0],T0[1],120*(1-v*.5),'255,214,120',.6*(1-clp(v,0,1)));X.restore();for(let i=0;i<2;i++){const q=clp((v-i*.15)/.7,0,1);if(q>0&&q<1){X.strokeStyle='rgba(255,236,180,'+(1-q)+')';X.lineWidth=3;X.beginPath();X.arc(T0[0],T0[1],24+80*ez(q),0,TAU);X.stroke()}}}},
-  /* rage 1, spectaculaire : rayon au sol le long du sentier de ronces, puis tout le réseau de racines s'embrase d'ambre et la lueur de la rage leur est arrachée */
-  r1(u,L,ser){const Q=SL[LD],path=[[HXF+40,HYF+4]].concat(ser.th.filter(x=>x.k==='bram'||x.k==='brose').map(bramPos).sort((a,b)=>a[0]-b[0]).map(p=>[p[0],p[1]+2]),[[Q.x-30,Q.y]]);
-    groundRay(X,path,u);if(u>=KI){const v=u-KI;column(X,Q.x-30,Q.y,v);hitStar(X,chest(LD),v,170);groundRings(X,feetOf(LD),v,3,420)}
-    rageSpread(u,KI,5);rageRip(u,.6)},
-  /* rage 2 (Difficile) : les bougies des dormeurs forment un soleil d'ambre, une immense vague traverse le bois */
-  r2(u,L,ser){const V=okOf(ser,x=>x.k==='vill').map(sleepAt),Sun=[HXF+70,170],grow=clp(u/.35,0,1);
-    V.forEach(([vx,vy,s],i)=>{const q=clp((u-i*.04)/.33,0,1);if(q>0&&q<1){const a=[vx-14*s,vy-18],m=[lerp(vx,Sun[0],.5),Sun[1]-80],p=bz2(a,m,Sun,ez(q));X.save();X.globalCompositeOperation='screen';gl(X,p[0],p[1],26,'255,214,120',.9);X.restore();diamond(X,p[0],p[1],4,'#fffbea');amberLine(X,[bz2(a,m,Sun,Math.max(0,ez(q)-.12)),p],2,.8)}});
-    if(u<KI+.2){const k=grow*(u>KI?1-(u-KI)/.2:1);X.save();X.globalCompositeOperation='screen';gl(X,Sun[0],Sun[1],60+90*k,'255,200,110',.9*k);X.restore();star(X,Sun[0],Sun[1],50*k,12,u*3,'rgba(255,214,120,.8)',.45);star(X,Sun[0],Sun[1],26*k,12,-u*3,'#fffbea',.45);
-      for(let i=0;i<2;i++){const q=((u*2.4)+i*.5)%1;X.strokeStyle='rgba(255,226,150,'+(.7*(1-q)*k)+')';X.lineWidth=3;X.beginPath();X.arc(Sun[0],Sun[1],90*(1-q)+10,0,TAU);X.stroke()}}
-    if(u>=KI){const v=u-KI,f=ez(clp(v/1.1,0,1)),xf=lerp(250,1000,f),fade=1-clp((v-.9)/.6,0,1);
-      X.save();X.globalCompositeOperation='screen';gl(X,xf-60,330,260,'255,200,110',.35*fade);X.restore();
-      for(let k=0;k<4;k++){const r=lerp(220,300,f)-k*34,xx=xf-k*30;X.save();X.globalAlpha=fade*(1-k*.18);X.translate(xx,HYF+30);croissant(X,0,-r*.5,0,r,'rgba(255,190,80,.35)',.5);croissant(X,0,-r*.5,0,r*.9,'rgba(255,224,138,.7)',.42);croissant(X,0,-r*.5,0,r*.7,'rgba(255,251,234,.85)',.3);X.restore()}
-      petalsFall(X,xf-80,120,v,3,['#ffe08a','#fffbea','#ffae2a']);petalsFall(X,xf-40,260,v-.1,4,['#ffe08a','#ffae2a']);rageRip(u,KI+.35)}},
-  /* contre final : la lumière se rassemble dans la lanterne, le tir part, la foudre pleine (ambre) tombe sur le meneur puis court dans tout le réseau */
-  fin(u,L,ser){const T0=chest(LD),Q=SL[LD],ch=.3;
-    if(u<ch+.05){const k=clp(u/ch,0,1);for(let i=0;i<12;i++){const a=i/12*TAU+u*2,r0=120*(1-k)+14,r1=r0+40*(1-k);amberLine(X,[[L[0]+Math.cos(a)*r1,L[1]+Math.sin(a)*r1],[L[0]+Math.cos(a)*r0,L[1]+Math.sin(a)*r0]],2.4,k)}
-      for(let i=0;i<2;i++){const q=(k*2+i*.5)%1;X.strokeStyle='rgba(255,226,150,'+(1-q)*k+')';X.lineWidth=3;X.beginPath();X.arc(L[0],L[1],80*(1-q)+8,0,TAU);X.stroke()}
-      X.save();X.globalCompositeOperation='screen';gl(X,L[0],L[1],40+50*k,'255,214,120',.95);X.restore();star(X,L[0],L[1],22*k,8,u*6,'#fffbea',.4)}
-    if(u>=ch&&u<KI+.15){const q=clp((u-ch)/(KI-ch),0,1),p=lp2(L,T0,ez(q));LB.lanternBeam(X,L,p,7,u<KI?1:1-(u-KI)/.15);X.save();X.globalCompositeOperation='screen';gl(X,p[0],p[1],50,'255,226,150',1);X.restore()}
-    if(u>=KI&&u<KI+.6){const v=u-KI,al=v<.08?1:1-clp((v-.08)/.5,0,1),fl=Math.sin(v*90)>-.3?1:.5;bolt(X,[T0[0]+30,-10],[T0[0],T0[1]],77,12,al*fl);bolt(X,[T0[0]+30,-10],[T0[0],T0[1]],78,6,al*.7*fl);bolt(X,[T0[0],T0[1]],[Q.x-20,Q.y],79,7,al*fl)}
-    if(u>=KI){const v=u-KI;hitStar(X,T0,v,240);groundRings(X,feetOf(LD),v,3,520);eclats(X,T0[0],T0[1],v,30,[AMB[2],AMB[1],BK[2],BK[3]],380,99,Q.y)}
-    const F0=feetOf(LD);IDS.forEach(i=>{if(i===LD)return;const F=feetOf(i),st=KI+.12+Math.hypot(F[0]-F0[0],F[1]-F0[1])/900,v=u-st;if(v>-.15&&v<.45){bolt(X,[F0[0],F0[1]-4],[F[0],F[1]-4],i*7+3,5,v<0?1:1-v/.45);if(v>=0)hitStar(X,chest(i),v,110)}})}};
+  /* rage 1 « La forêt se referme » (planche c3-rages) : la lanterne se charge, l'ambre court le long du sentier jusqu'au meneur, la foudre tombe sur lui ;
+     la voûte brûle et tombe, la nuit se lève (rageBack, rageFront) */
+  r1(u,L,ser){counterP1(u,L,false)},
+  /* rage 2 « La procession » : même foudre ; l'ambre rallume d'abord les bougies des villageois couchés */
+  r2(u,L,ser){okOf(ser,x=>x.k==='vill').map(sleepAt).forEach(([x,y,s2],j)=>{const k=RGp(u,.2+j*.08,.4+j*.08);if(k>0&&k<1)hitStar(X,[x-14*s2,y-6],(1-k)*.3,40)});counterP1(u,L,false)},
+  fin(){}};   /* dernier assaut : son contre est la cinématique de fin (drawEnd), qui part tout de suite (SP.p1.riposte.hitFin) */
+/* contre de rage de la phase I : charge sur la lanterne, ambre au sol jusqu'au meneur (pas à l'ultime), éclat et foudre sur lui ; t = s depuis le départ, hit = l'impact */
+function counterP1(u,L,ult){const Q=SL[LD],tgt=[Q.x-14,Q.y-200*Q.s],hit=ult?P1.end.boom:P1.riposte.hitRage,run=ult?P1.end.channel:BIGR.run;GF1.charge(X,u,L,run);
+  if(!ult&&u>.3&&u<.75){const q=RGe((u-.3)/.45),a=[L[0]+10,HYF+4];amberLine(X,[a,[lerp(a[0],Q.x-40,q),HYF+4]],5,1)}
+  GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4);eclats(X,tgt[0],tgt[1],u-hit,26,[BK[2],BK[3],VE[2],AMB[2]],320,61,HYF+10)}
+const BIGR={run:.7};   /* la charge de la lanterne : 0,7 s (comme P2.big.run, planche c3-rages) */
 /* ---------- cinématique de fin : le bouclier immense, canalisé puis qui explose ; ils tombent ; le glas ; le plan final ---------- */
-function drawEnd(t){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;
+function drawEnd(t,L){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1(u,L,true);
   if(u>E.channel&&u<E.boom+.1){const v=clp((u-E.channel)/(E.boom-E.channel),0,1),r=lerp(E.r0,E.r1,ez(v)),sh=Math.sin(t*50)*2*v;
     /* la lumière converge vers la lanterne, le dôme d'ambre enfle */
     for(let i=0;i<14;i++){const a=Math.PI+i/13*Math.PI,q=((u*1.6+i*.137)%1),r1=lerp(r+260,r*.4,q);amberLine(X,[[HXF+Math.cos(a)*r1,HYF-60+Math.sin(a)*r1*.8],[HXF+Math.cos(a)*(r1-40),HYF-60+Math.sin(a)*(r1-40)*.8]],2.2,(1-q)*v)}
@@ -307,8 +334,7 @@ function heroPose(t){const p=S.pl;
     return{pose:u<E.plan?'raise':'idle',o:{k:u<E.plan?1-ez((u-E.boom-.6)/.6):1}}}
   if(t-S.hurtT>=0&&t-S.hurtT<.45)return{pose:'hurt',o:{k:1-(t-S.hurtT)/.45}};
   const c=S.cfx;if(c){const u=t-c.t0,cp={bell:[1.1,u=>({pose:'raise',o:{k:u<.15?ez(u/.15):1-ez((u-.7)/.4)}})],
-      r1:[1.5,u=>({pose:u<1.2?'counter':'raise',o:{k:u<1.2?Math.sin(Math.min(1,u/KI)*Math.PI/2):1-ez((u-1.2)/.3)}})],
-      r2:[1.6,u=>({pose:u<.35?'raise':'counter',o:{k:u<.35?ez(u/.15):Math.sin(Math.min(1,(u-.35)/.1)*Math.PI/2)*(1-clp((u-1.2)/.4,0,1))}})],
+      r1:[P1.riposte.durRage,CNTR],r2:[P1.riposte.durRage,CNTR],
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
       liens:[1.8,CNT2],fouet:[1.8,CNT2],pluie:[1.8,CNT2],   /* contres simples de la phase II (planche c3-contres) : lanterne levée 1,8 s, comme en phase III */
       rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
@@ -319,6 +345,7 @@ function heroPose(t){const p=S.pl;
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}
 const CNT2=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});
+const CNTR=u=>({pose:'counter',o:{k:u<.3?ez(u/.3):1-ez(clp((u-(P1.riposte.durRage-.6))/.6,0,1))}});   /* contre de rage (planche c3-rages) */
 /* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = arc ambré devant le Veilleur (parfaite : plus grand, blanc, étincelles),
    tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
 function heroFeedback(t){const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
@@ -369,8 +396,8 @@ function drawScene(ctx2,now){
   drawBack(now);
   drawBoss(now,ov,actors(now));
   if(S.mode==='ko'){const E=P1.end,u=now-S.koT;if(u>E.plan-.3){X.fillStyle='rgba(2,10,8,'+(.5*ez(clp((u-E.plan+.3)/1.5,0,1)))+')';X.fillRect(-W,-H,3*W,3*H)}}   /* la nuit tombe derrière le Veilleur, jamais sur lui */
-  const L=drawHero(now);
-  drawThreats(now,ov);drawEnd(now);drawCounter(now,L)}
+  rageMid(now);const L=drawHero(now);rageFront(now);
+  drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg)+')';X.fillRect(0,0,W,H)}
   if(S.flashHit>0){X.fillStyle='rgba(255,251,227,'+(.35*S.flashHit)+')';X.fillRect(0,0,W,H)}
