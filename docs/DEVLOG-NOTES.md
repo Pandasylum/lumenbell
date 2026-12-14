@@ -722,3 +722,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-14 · c3/p1-rage-timing
 - Chapitre III, phase I, rage « La forêt se referme » : chaque ronce met maintenant une pulsation à pousser et atteint sa hauteur pile au coup, au lieu de jaillir d'un trait ; le geste de l'égaré, la sève sous terre et la ronce se suivent au même pas, on voit le coup arriver.
+- Toutes les attaques qui sortent du sol (racines de la souche, ultime du chef) s'annoncent par une fente de sève plus lumineuse dès le début, puis la racine pousse sur une pulsation et culmine au coup, au lieu d'apparaître d'un coup.

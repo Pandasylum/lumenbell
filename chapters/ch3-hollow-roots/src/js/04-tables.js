@@ -16,7 +16,8 @@ const DG={
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
 /* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol (lead s avant l'impact ; open : la fente s'ouvre en grand) ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.9,open:.15},v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
+const RGT={tell:{lead:.9,open:.15,floor:.4},grow:.45,sap:[.9,.45],   /* grow : tout ce qui sort du sol pousse pendant une pulsation et culmine à l'impact (retour Kevin 14 déc. : l'annonce du sol doit être claire) ; sap : la sève part de l'ordre à sap[0] s de l'impact et arrive sous la racine à sap[1] ; tell.floor : éclat minimal de l'annonce dès son début */
+  v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
   bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
   vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6},   /* vc : voile du cerf (même lecture que v3) ; bond : un cerf de la harde part bond s avant le coup de sabot qu'il porte */
   veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},

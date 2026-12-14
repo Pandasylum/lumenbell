@@ -28,9 +28,8 @@ function hitFx(c,lt,hits,seed){hits.forEach((ti,i)=>{const d=lt-ti;if(d>=0&&d<.6
 function amber(c,pts,w,al){if(al<=0)return;c.lineCap='round';c.lineJoin='round';for(const [k,col] of [[3.2,'rgba(255,190,80,'+.28*al+')'],[1,'rgba(255,214,120,'+.92*al+')'],[.38,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=w*k;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}}
 function bolt(a,b,n,amp,seed){const r=rnd(seed),P=[a];for(let i=1;i<n;i++){const u=i/n,q=L2(a,b,u);P.push([q[0]+(r()-.5)*amp,q[1]+(r()-.5)*amp*.4])}P.push(b);return P}
 /* pointe de racine qui jaillit (racines surgies, en série) : fêlure de sève avant, puis la racine */
-function spike(c,x,d,h){if(d<-.8||d>.9)return;const y=GYW+8;
-  if(d<0){const u=1+d/.8;c.strokeStyle='rgba(185,207,90,'+(.85*u)+')';c.lineWidth=2.4;c.beginPath();c.moveTo(x-20,y+4);c.lineTo(x-6,y-2);c.lineTo(x+4,y+6);c.lineTo(x+20,y);c.stroke();return}
-  const g=d<.12?ez(d/.12):d<.55?1:1-sm((d-.55)/.35),H=h*g;if(H<=1)return;
+function spike(c,x,d,h){if(d<-RGT.grow||d>.9)return;const y=GYW+8;   /* la racine pousse pendant RGT.grow s, en accélérant, et culmine pile à l'impact (l'annonce du sol la précède, 39-rages.js) */
+  const g=d<0?Math.pow(1+d/RGT.grow,2):d<.55?1:1-sm((d-.55)/.35),H=h*g;if(H<=1)return;
   for(const [dx,s] of [[-14,.62],[13,.74],[0,1]]){const p=polyP([[x+dx-12*s,y+4],[x+dx-3*s,y-H*s*.6],[x+dx+2,y-H*s],[x+dx+6*s,y-H*s*.55],[x+dx+12*s,y+4]]);c.fillStyle=s<1?'#14170e':'#1e2116';c.fill(p);c.strokeStyle=B3.BARK.lit;c.lineWidth=1.6;c.beginPath();c.moveTo(x+dx+2,y-H*s);c.lineTo(x+dx+6*s,y-H*s*.55);c.lineTo(x+dx+12*s,y+4);c.stroke()}
   c.fillStyle=B3.VE[2];c.beginPath();c.moveTo(x+2,y-H);c.lineTo(x+5,y-H+12);c.lineTo(x-1,y-H+10);c.fill();shards(c,x,y,d,8,['#141a10','#2a2a1a'],160,x|0)}
 /* onde de racines sous la terre (poing) : le sol se soulève et court jusqu'au Veilleur */

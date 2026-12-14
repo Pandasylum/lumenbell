@@ -50,16 +50,16 @@ function drawTangle(c,TG,g,o){o=o||{};const col=o.col||'#14180f',rim=o.rim||'rgb
 /* ---------- annonce de ce qui sort du sol (commune à tous les sorts « par-dessous ») ----------
    RGT.tell.lead s avant le coup, à l'endroit où ça sort (jamais sur le Veilleur) : la terre tremble et se bombe, une fente de sève en étoile s'ouvre,
    sa lueur bat de plus en plus vite, des mottes sautent ; au dernier instant (RGT.tell.open) la fente s'ouvre en grand. Son : grondement qui monte (« sol », 64-sfx.js). */
-function groundTell(c,x,y,lt,ti,w){const G=RGT.tell,d=ti-lt;if(d<0||d>G.lead)return;const u=1-d/G.lead,W2=Math.max(w||40,46)*(.55+.65*RGe(u)),op=d<G.open?1-d/G.open:0,sh=Math.sin(lt*70)*2.4*u;
+function groundTell(c,x,y,lt,ti,w){const G=RGT.tell,d=ti-lt;if(d<0||d>G.lead)return;const u=1-d/G.lead,ua=G.floor+(1-G.floor)*u,W2=Math.max(w||40,46)*(.55+.65*RGe(u)),op=d<G.open?1-d/G.open:0,sh=Math.sin(lt*70)*2.4*u;
   c.save();c.translate(sh,0);
   const Hh=20*u+12*op;   /* la terre se bombe */
   c.fillStyle='#0e120a';c.beginPath();c.moveTo(x-W2*1.6,y+4);c.quadraticCurveTo(x,y-Hh*1.15,x+W2*1.6,y+4);c.closePath();c.fill();
-  c.strokeStyle='rgba(214,214,160,'+(.5*u)+')';c.lineWidth=2;c.beginPath();c.moveTo(x-W2*1.3,y);c.quadraticCurveTo(x,y-Hh,x+W2*1.3,y);c.stroke();
+  c.strokeStyle='rgba(214,214,160,'+(.5*ua)+')';c.lineWidth=2;c.beginPath();c.moveTo(x-W2*1.3,y);c.quadraticCurveTo(x,y-Hh,x+W2*1.3,y);c.stroke();
   /* la fente de sève : battement de plus en plus rapide, fentes en étoile */
   const pulse=.55+.45*Math.sin(lt*(10+40*u)),L=[],P0=[];for(let i=0;i<=10;i++){const v=i/10,b=Math.sin(v*Math.PI);P0.push([x-W2+2*W2*v,y-Hh*.55*b+(i%2?4:-3)*(1+op*2)])}L.push(P0);
   for(const a of[-2.3,-1.6,-.9,-.35]){const R=W2*(.35+.45*u)*(a<-1.2?.8:1),Q=[[x+(a+1.3)*8,y-Hh*.5]];for(let k=1;k<=3;k++)Q.push([Q[0][0]+Math.cos(a)*R*k/3+(k%2?4:-4),Q[0][1]+Math.sin(a)*R*k/3*.55]);L.push(Q)}
   c.lineCap='round';c.lineJoin='round';
-  for(const [k,col] of[[10+8*op,'rgba(6,10,4,.95)'],[5+4*op,'rgba(74,110,28,'+(.8*u)+')'],[3+3*op,'rgba(156,194,58,'+(u*pulse)+')'],[1.4+1.4*op,'rgba(236,250,170,'+(u*pulse)+')']])L.forEach((Q,j)=>{c.strokeStyle=col;c.lineWidth=j?k*.55:k;c.beginPath();Q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
+  for(const [k,col] of[[10+8*op,'rgba(6,10,4,.95)'],[5+4*op,'rgba(74,110,28,'+(.8*ua)+')'],[3+3*op,'rgba(156,194,58,'+(ua*pulse)+')'],[1.4+1.4*op,'rgba(236,250,170,'+(ua*pulse)+')']])L.forEach((Q,j)=>{c.strokeStyle=col;c.lineWidth=j?k*.55:k;c.beginPath();Q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
   /* mottes qui sautent au rythme */
   for(let i=0;i<7;i++){const ph=((lt*(2.2+u*3)+i*.19)%1),hop=Math.sin(ph*Math.PI)*(10+26*u+20*op),px=x-W2*1.1+(i+.5)*W2*.32;c.fillStyle=i%2?'#2a2014':'#1b160e';c.beginPath();c.ellipse(px,y-Hh*.4-hop,4+u*2.5,3,ph*3,0,TAU);c.fill();c.strokeStyle='rgba(214,214,160,.35)';c.lineWidth=1;c.stroke()}
   c.restore()}
