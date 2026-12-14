@@ -34,3 +34,4 @@ Planche validée par Kevin le 13 déc. 2026 : `planches/c3-rages.html` (fichiers
 - Sorts de l'ultime (écorce, épines, liane, villageois) : dessin du jeu (planche c3-p1-sorts), temps de la planche des rages.
 - Ultime de la phase II en Facile et Difficile : mêmes écarts que la planche (P2.finalAt), nombre de sorts de la fiche ; Difficile décalé d'un pas (0,45 s) pour tenir le plancher entre impacts.
 - Rage 1 de la souche : 5,4 s d'attaque au lieu de 9, cinq menaces (tap, tap, Porteur, tap, tap), écarts de 0,45 s au plus serré (plancher du Chapitre I).
+- 14 déc. : recalage P2 sur la planche : fouet de l'ultime depuis la masse (pose lash, P2.ultWhip) ; la lueur verte de rage (drawScene) s'éteint sous le voile de nuit de la P2.

@@ -204,3 +204,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-13 : C3 rages, grammaire commune (nuit sur le décor, matière du boss, annonce du sol, contre qui lève la nuit) ; lot A en jeu : commun + P1 égarés (docs/decisions/2026-12-13-c3-rages-spectaculaires.md)
 - 2026-12-13 : C3 rages, lot B en jeu : P2 du chef (cage de bras, pluie de glands, Double Ramure aux temps refaits) (docs/decisions/2026-12-13-c3-rages-spectaculaires.md)
 - 2026-12-13 : C3 rages, lot C en jeu : P3 souche (rage 1 « La souche se réveille » en 5,4 s, voile et annonce du sol sur les trois rages, plus de ramure d'os) (docs/decisions/2026-12-13-c3-rages-spectaculaires.md)
+- 2026-12-14 : C3 rages P2, recalage sur la planche validée : fouet de l'ultime qui part de la masse, nuit de rage sans lueur verte par-dessus (docs/decisions/2026-12-13-c3-rages-spectaculaires.md)
