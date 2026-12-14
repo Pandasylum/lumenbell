@@ -307,9 +307,9 @@ reg('semis',5.4,(c,lt,T)=>{
       return[lerp(p[0]+(R[0]-.5)*10,HB[0]+(R[1]-.5)*40,sq),lerp(p[1]-6+(R[2]-.5)*10,HB[1]+(R[3]-.5)*60,sq),R[0]*6,V.sz[i],ez(pg(t,V.tb[i],V.tb[i]+.12))]}},
     end=vEnd(vstOf(R1)),rb=lt-end;
   sceneStump(c,lt,T,{S:{shake:sh*2.5},A,hits:hits.concat(R1),F:{hero:heroCombo(lt,hits,H_),
-    mid:c=>{Q.h.forEach(([ti,k],i)=>{const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-RGT.grow,ti),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
+    mid:c=>{Q.h.forEach(([ti,k],i)=>{   /* Semis : la pousse grandit depuis son gland sur 0,55 s, comme avant la PR 332 (retour APK de Kevin : « c'était mieux quand elles grandissaient ») */
+      const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-.7,ti-.15),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
       if(fall>0&&fall<1)acorn(c,lerp(STX-80+i*20,x,fall),lerp(STY-300,GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
-      groundTell(c,x,GYW+8,lt,ti,28,RG.lead(ti,Q.h.map(h=>h[0])));   /* un seul signe : la poche de sève sous la pousse (39-rages.js), qui jaillit et culmine au coup */
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       /* le gland noir de la ronce */const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(STX-60,VX+40,fr),lerp(STY-300,GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
       const cv=CRX();   /* tenir raté : la ronce ne se dénoue pas, elle se resserre sur le dôme jusqu'à ce qu'il casse */
@@ -382,13 +382,17 @@ reg('ports',6.4,(c,lt,T)=>{
 function slamGL(a,lt,ti){const t0=ti-.45;if(lt<t0-.65||lt>t0+.9)return 0;const up=ez(pg(lt,t0-.65,t0-.2)),dn=ei(pg(lt,t0-.2,t0)),bk=sm(pg(lt,t0+.3,t0+.9));
   const hiE=[-200,-250],hiF=[-150,-330],gF=[-110,-4],gE=[-190,-120];let el=L2(a.el,hiE,up),fi=L2(a.fi,hiF,up);if(dn>0){el=L2(hiE,gE,dn);fi=L2(hiF,gF,dn)}if(bk>0){el=L2(gE,a.el,bk);fi=L2(gF,a.fi,bk)}
   a.el=el;a.fi=fi;a.dir=dn>0&&bk<1?[0,1]:[-.3,1];a.open=dn>0&&bk<1?1:a.open;return 1}
+/* la sève court sous terre du poing planté jusqu'au Veilleur */
+function seveSol(c,x0,x1,lt,t0,ti){const q=RGp(lt,t0,ti),f=1-RGp(lt,ti,ti+.35);if(q<=0||f<=0)return;const y=GYW+8,e=lerp(x0,x1,RGe(q)),b=lerp(x0,x1,Math.max(0,RGe(q)-.4));
+  const P=[];for(let i=0;i<=8;i++){const x=lerp(b,e,i/8);P.push([x,y+(i%2?2:-2)])}
+  c.save();c.lineCap='round';c.lineJoin='round';for(const [k,col] of[[8,'rgba(6,10,4,'+f+')'],[3.4,'rgba(156,194,58,'+f+')'],[1.3,'rgba(236,250,170,'+f+')']]){c.strokeStyle=col;c.lineWidth=k;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}c.restore()}
 reg('rage1s',9.7,(c,lt,T)=>{
   const R=T3.rage1s,[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
   const A=armsRest(T);if(roar>0)for(const k of['L','R']){const a=A[k];a.el=L2(a.el,[a.el[0]*1.05,-210],roar*.8);a.fi=L2(a.fi,[a.fi[0]*1.2,-310],roar*.9);a.dir=[a.dir[0]*3,-1];a.open=1}
   slamL(A.L,lt,sh);slamR(A.R,lt,gr);
   const dig=sm(pg(lt,PT[0]-1.45,PT[0]-1.05))*(1-sm(pg(lt,PT[0],PT[0]+.25)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
   slamR(A.R,lt,RT[0]);slamGL(A.L,lt,RT[1]);
-  const vk=RG.k(lt,V[0],V[1],hit,V[2])*RG.fade('rage1s',T),sap=.5;   /* veines de rage stables : plus de sève qui bat dans le bras à chaque coup (une seule annonce, au sol) */
+  const vk=RG.k(lt,V[0],V[1],hit,V[2])*RG.fade('rage1s',T),sap=Math.max(...taps.map(ti=>bump(lt,ti-.75,ti-.2,ti+.1)));   /* la sève descend le bras avant le coup, puis court sous terre (seveSol) */
   const w=wound(lt,ca),rg=lt<hit?Math.max(roar,.55,vk*(.6+.4*sap)):.55*(1-pg(lt,hit,ca+2.2));
   const cu=lt-ca,stn=cStun(cu);
   /* vie : respiration, il se penche dans chaque coup, craque à chaque poing planté */
@@ -398,7 +402,8 @@ reg('rage1s',9.7,(c,lt,T)=>{
   sceneStump(c,lt,T,{S:{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,hit,hit+.9),lean,lift:breath+10*roar,eyes:1-.8*stn,shake:roar*3+stn*2+jolt*.5},A,vein:rg,
    F:{cu,piece:lt>hit+.9,rage:rg*.6*(1-cStorm(cu)),shake:roar*3+contreShake(lt,ca)+jolt,flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk)},
-    mid:c=>{const G=[gr].concat(RT);G.forEach(ti=>groundTell(c,SHIELD[0]-6,GYW+8,lt,ti,34,RG.lead(ti,G)));   /* le poing planté ouvre la poche de sève, un seul signe par coup (plus de sève qui court) */
+    mid:c=>{seveSol(c,STX+110,SHIELD[0]-6,lt,gp[0],gr);seveSol(c,STX+110,SHIELD[0]-6,lt,gp[1],RT[0]);seveSol(c,STX-110,SHIELD[0]-6,lt,gp[2],RT[1]);   /* le sillon de sève court du poing planté jusqu'au Veilleur (remis le 14 déc. 2026) */
+      const G=[gr].concat(RT);G.forEach(ti=>groundTell(c,SHIELD[0]-6,GYW+8,lt,ti,34,RG.lead(ti,G)));
       PT.forEach((ti,i)=>porteur(c,lt,T,ti,{root:1,k:i}))},
     over:(c,L)=>{spike(c,SHIELD[0]+14,lt-gr,130);RT.forEach((ti,i)=>spike(c,SHIELD[0]+14,lt-ti,120+i*10));hitFx(c,lt,taps,71);releaseFx(c,lt,H_,1);contre(c,lt,ca,L,CROWN,'cloche',81,{gx:STX-60,r:60});
      /* chaque poing planté fait tomber des éclats de la couronne */

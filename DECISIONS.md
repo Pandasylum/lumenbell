@@ -214,3 +214,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-14 : lore et textes du C3 : outro « la lumière est revenue aux égarés », défaite P2 alignée, titre C4 Frostbound, définitions Égarés / Ramure / Bois-Sourd / chef / villageois (docs/decisions/2026-12-14-lore-c3-textes.md)
 - 2026-12-14 : C3, annonces du sol : un seul signe par coup (poche de sève qui grandit sur une pulsation et crève au coup, principe du geyser du C1 adapté), une poche à la fois dans une série ; éléments de rage inchangés (docs/decisions/2026-12-14-c3-annonce-sol.md).
 - 2026-12-14 : C3, rage 1 des égarés : ronce en colimaçon qui lance épines et rose, tirs à 0,675 s (validée sur planche avant/après ; docs/decisions/2026-12-14-c3-annonce-sol.md).
+- 2026-12-14 : C3, attaques du sol : pousse du Semis et sillons de sève remis (retour APK) ; règle « sillon ou pousse qui progresse, jamais de surgissement » dans docs/PRINCIPES.md.

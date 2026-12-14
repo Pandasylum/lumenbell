@@ -16,3 +16,8 @@ Règle de Kevin : un sort doit être lisible et anticipable, pas « paf dans ta 
 - À chaque coup, une épine (ou la rose : ne rien faire) se pose sur sa tête, puis vole une pulsation (0,45 s) et arrive pile au coup. Un seul projectile en vol à la fois. Plus d'annonce au sol pour cette rage.
 - Tirs espacés d'une demi-pulsation (`P1.rage1.step` 0,45 → 0,675 s, demande de Kevin) : la ronce grimpe entre deux tirs. Écart plus large qu'avant, aucun plancher du C1 franchi.
 - Sons : la main de l'égaré au sol (une fois), puis un son de lancer par épine ou par rose.
+
+## Retour APK du soir (14 déc. 2026)
+- Semis de la souche : la pousse grandit de nouveau depuis son gland (0,55 s, comme avant la PR 332), sans poche. « C'était mieux quand elles grandissaient. »
+- Sillons de sève remis comme avant la PR 332 : ultime P2 (du bâton à la racine, `RGT.furrow`) et rage 1 de la souche (du poing planté au Veilleur, sève qui descend le bras). « On voyait venir. » La poche de sève reste au bout du sillon.
+- Règle ajoutée à docs/PRINCIPES.md : une attaque du sol s'annonce par un sillon visible ou une pousse qui progresse jusqu'à l'impact, jamais par un surgissement.
