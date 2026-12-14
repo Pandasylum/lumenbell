@@ -372,7 +372,7 @@ function renderR(){
   drawCn3();
   for(const s of R.steam){ctx.fillStyle='rgba(235,245,255,'+(.35*clamp01(s.life/s.max))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,6.283);ctx.fill()}
   drawHints3();
-  drawFx2();
+  drawFx2();drawPfx();
   BEL3.neige(ctx,reduce?0:R.time);
   ctx.restore();
   BEL3.vig(ctx);

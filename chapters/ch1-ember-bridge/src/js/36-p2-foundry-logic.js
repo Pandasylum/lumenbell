@@ -34,7 +34,7 @@ function setPhaseUI(n){
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
 function beginP2(noLore){
-  if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs}}
+  if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs,f:G.pfs||0}}
   R=null;Q=qNew();setPhaseUI(2);lastP=-1;lastB=-1;
   el.ov.hidden=true;if(!noLore)showLore(2);
   say(_('Phase II. The Foundry. The button now dodges.','Phase II. La Fonderie. Le bouton sert maintenant à esquiver.'));
@@ -117,7 +117,7 @@ function qResolve(h){
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
-    stoppedPf(p);
+    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1],null);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
     sDodge();
   }else{
@@ -159,7 +159,7 @@ function qCounter(k){
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
   Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
-  say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));
+  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
 }
 function qFinal(){
   const b=Q.boss,p=Q.pl;
@@ -245,7 +245,7 @@ function qEnd(){
   if(win&&RUN.on){setTimeout(()=>beginP3(true),0);return} /* épreuve : pas de carte entre les phases */
   const o={onGo:start,onMenu:toMenu,eye:win?_('Transition','Transition'):_('Defeat · Phase II','Défaite · Phase II'),
   title:win?_('Phase II cleared','Phase II terminée'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
-  stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
+  stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace swallows the Colossus. Rekindled, he bursts out and flies up the chimney.',"Le grand four engloutit le Colosse. Ravivé, il jaillit du four et s'envole par la cheminée."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Start Phase III','Lancer la phase III'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));

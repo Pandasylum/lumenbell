@@ -32,10 +32,10 @@ function drawHero(){
   // the dome bursts when the hold is too long (fatigue): shards of the outline fly off
   if(ph===3&&S.domeBurst!=null&&gt-S.domeBurst<.3){const u=(gt-S.domeBurst)/.3;ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgba(191,240,255,.9)';ctx.lineWidth=2;ctx.setLineDash([14,10]);ctx.beginPath();ctx.arc(x,y,LB.DOME_FX.r+60*u,Math.PI,0);ctx.stroke();ctx.restore()}
   // phase III, tap: an arc of light (yellow-white of the lantern) in front of the Watcher, turned towards the threat
-  if(ph===3&&S.arc&&gt-S.arc.t0<GUARD_FX.arc.dur){const G=GUARD_FX.arc,u=(gt-S.arc.t0)/G.dur,cx=x+16,cy=y-80,r=G.r*(.85+.15*eout(u));
+  if(ph===3&&S.arc&&gt-S.arc.t0<GUARD_FX.arc.dur){const G=GUARD_FX.arc,u=(gt-S.arc.t0)/G.dur,cx=x+16,cy=y-80,r=G.r*(.85+.15*eout(u))*(S.arc.perfect?1.25:1);
     ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
     ctx.strokeStyle=`rgba(${COUNTER3.col},${.35*(1-u)})`;ctx.lineWidth=G.w*2.2;ctx.beginPath();ctx.arc(cx,cy,r,S.arc.a-G.span,S.arc.a+G.span);ctx.stroke();
-    ctx.strokeStyle=`rgba(${COUNTER3.col},${1-u})`;ctx.lineWidth=G.w*(1-.5*u);ctx.stroke();ctx.restore()}
+    ctx.strokeStyle=S.arc.perfect?`rgba(255,251,234,${1-u})`:`rgba(${COUNTER3.col},${1-u})`;ctx.lineWidth=G.w*(S.arc.perfect?1.4:1)*(1-.5*u);ctx.stroke();ctx.restore()}   /* parfait : plus grand et blanc */
   // recovery bar under the Watcher: a help cue, only with the Help box ticked (the lantern turns red for a refused press)
   if(play&&!S.cine&&LB.help.on())LB.drawRecoveryBar(ctx,x,y,S.pl);
   // stamina bar, above the lantern of the Watcher (y - 206, the height of Ember Bridge's help bar)

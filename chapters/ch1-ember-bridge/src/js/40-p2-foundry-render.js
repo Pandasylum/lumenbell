@@ -763,7 +763,7 @@ function renderQ(){
   drawCnFx();
   fdRipFx();
   drawHints2();
-  drawFx2();
+  drawFx2();drawPfx();
   ctx.restore();
   ctx.drawImage(vig,0,0,W,H);
   if(Q.flash>0){ctx.fillStyle='rgba(255,255,255,'+Q.flash*(Q.mode==='lake'?.22:1)+')';ctx.fillRect(0,0,W,H)}

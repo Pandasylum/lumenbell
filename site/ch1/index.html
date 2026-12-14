@@ -2057,7 +2057,20 @@ T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55;
 const HD=g=>LB.hero.dur(g); 
 const PF={n:0,p:0};
 function stopsPf(p,o){const ok=LB.hero.stops(p,o);p.pfq=ok&&LB.hero.perfect(p);return ok}
-function stoppedPf(p,h){PF.n++;if(p.pfq){p.pfq=false;PF.p++;LB.feats.perfect()}LB.hero.stopped(p,h)}
+function stoppedPf(p,h,S){const pf=!!p.pfq;PF.n++;if(pf){p.pfq=false;PF.p++;LB.feats.perfect();if(S)S.pfs=(S.pfs||0)+1}   
+  LB.hero.stopped(p,h);return pf}   
+const PFX=[],PF_T={dur:1.6,arc:{r:97,span:.55,w:9.8,t:.28},star:{r:26,t:.3},sparks:{n:16,v:260,g:260,sz:5},ember:{t0:.2,t1:1.4}};
+function pfFx(px,py,gy,arc){PFX.push({t:performance.now(),px,py,gy,arc,seed:Math.random()*1e5|0})}
+function drawPfx(){
+  const now=performance.now(),A=PF_T.arc;
+  for(let i=PFX.length-1;i>=0;i--){const f=PFX[i],u=(now-f.t)/1000;if(u>PF_T.dur){PFX.splice(i,1);continue}
+    if(f.arc&&u<A.t){const k=u/A.t,d=f.px>f.arc[0]?0:Math.PI;ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(255,251,234,'+(1-k)+')';ctx.lineWidth=A.w*(1-.5*k);ctx.beginPath();ctx.arc(f.arc[0],f.arc[1],A.r,d-A.span,d+A.span);ctx.stroke();ctx.restore()}
+    if(u<PF_T.star.t){ctx.save();ctx.globalAlpha=1-u/PF_T.star.t;COLFX.etoile(ctx,f.px,f.py,PF_T.star.r*(1-u/PF_T.star.t),8,u*2,'#fffbea',.38);ctx.restore()}
+    if(!reduce){let s=f.seed;const rn=()=>(s=(s*16807)%2147483647)/2147483647,S=PF_T.sparks,cols=['#ffc15a','#ff7a2b','#fffbea'];
+      for(let j=0;j<S.n;j++){const a=rn()*6.283,v=S.v*(.4+rn()*.6),L=.4+rn()*.4,z=S.sz*(.6+rn()*.8);if(u>L)continue;
+        ctx.globalAlpha=1-u/L;ctx.fillStyle=cols[j%3];ctx.fillRect(f.px+Math.cos(a)*v*u,Math.min(f.gy-2,f.py+Math.sin(a)*v*u-60*u+S.g*u*u),z,z)}ctx.globalAlpha=1}
+    if(u>PF_T.ember.t0&&u<PF_T.ember.t1){const a=1-(u-PF_T.ember.t0)/(PF_T.ember.t1-PF_T.ember.t0);ctx.fillStyle='rgba(255,122,43,'+a+')';ctx.fillRect(f.px-5,f.gy-3,10,3);ctx.fillStyle='rgba(255,217,138,'+a+')';ctx.fillRect(f.px-2,f.gy-3,4,2)}}
+}
 function pfDmg(base,hp,rages){const n=LB.bossDmg(hp,rages,LB.hitDmg(base,LB.perfSeries(PF.n,PF.p)));PF.n=PF.p=0;return n}
 const DMG_GRAB=1,DMG_BLOCK=1,DMG_SWORD=1,DMG_ORB=1,DMG_FLAME=1,DMG_STAB=1,LIFT_MAX=170;
 const DISPLAY=LB.FONT.display;
@@ -2248,7 +2261,7 @@ function showEnd(){
   const win=G.mode==='won';
   const o={onGo:start,onMenu:toMenu,eye:win?(G.p2?_('Transition','Transition'):_('Phase I cleared','Phase I terminée')):_('Defeat','Défaite'),
   title:win?(G.p2?_('Phase I cleared','Phase I terminée'):_('Phase I cleared','Phase I terminée')):_('Crushed on the stone.','Écrasé sur la pierre.'),
-  stats:_('Blocks ','Blocages ')+G.blocks+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
+  stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
   go:win?(G.p2?_('Start Phase II','Lancer la phase II'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
   LB.card.show(win?o:deathCard(o));
@@ -2307,7 +2320,7 @@ function resolveStrike(){
   }
   b.dbl=false;b.sk=0;
   if(warded){
-    stoppedPf(p); 
+    if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK,[PX+16,DECK-80]); 
     if(b.combo)startComboFlame('head');else{b.s='rebound';b.t=0}
     G.blocks++;G.hitstop=.08;G.flash=.35;G.shake=Math.max(G.shake,reduce?0:5);
     ring(BAR[0],BAR[1]);
@@ -2365,7 +2378,7 @@ function blockSuccess(x,y){
   ring(x,y);burst(x,y,26,['#bfeaff','#6fd3ff','#ffffff']);
   
   sBlock();
-  stoppedPf(p);
+  if(stoppedPf(p,undefined,G))pfFx(x,y,DECK,[PX+16,DECK-80]);
 }
 function resolveSword(n){
   const b=G.boss,p=G.pl,pt=n===2?VHIT:BAR;
@@ -2411,7 +2424,7 @@ function dblTell(){snd('chaine',.7)}
 function startComboFlame(pend){
   const b=G.boss,p=G.pl;
   b.pend=pend;b.s='fl_in';b.t=0;b.fli=.35;b.dbf=true;b.second=false;
-  stoppedPf(p);
+  if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK,[PX+16,DECK-80]);
   chainTell();
   say(pend==='head'?_('Hit blocked. Flames follow!','Coup bloqué. Des souffles enchaînent !'):_('Combo blocked. Flames follow!','Combo bloqué. Des souffles enchaînent !'));
 }
@@ -3791,7 +3804,7 @@ function render(){
   drawEmbers(0,70,1);
   ctx.drawImage(bgBridge,0,0,W,H);
   BRD.archGlow(G.time);drawSombre();
-  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbf&&G.boss.s==='fl_in')drawChainTell(colMouthW[0]-4,colMouthW[1]-2,G.boss.t);if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();
+  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbf&&G.boss.s==='fl_in')drawChainTell(colMouthW[0]-4,colMouthW[1]-2,G.boss.t);if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   ctx.restore();
   ctx.drawImage(vig,0,0,W,H);
@@ -3832,7 +3845,7 @@ function setPhaseUI(n){
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
 function beginP2(noLore){
-  if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs}}
+  if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs,f:G.pfs||0}}
   R=null;Q=qNew();setPhaseUI(2);lastP=-1;lastB=-1;
   el.ov.hidden=true;if(!noLore)showLore(2);
   say(_('Phase II. The Foundry. The button now dodges.','Phase II. La Fonderie. Le bouton sert maintenant à esquiver.'));
@@ -3912,7 +3925,7 @@ function qResolve(h){
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; 
-    stoppedPf(p);
+    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1],null);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
     sDodge();
   }else{
@@ -3952,7 +3965,7 @@ function qCounter(k){
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
   Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
-  say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));
+  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   
 }
 function qFinal(){
   const b=Q.boss,p=Q.pl;
@@ -4036,7 +4049,7 @@ function qEnd(){
   if(win&&RUN.on){setTimeout(()=>beginP3(true),0);return} 
   const o={onGo:start,onMenu:toMenu,eye:win?_('Transition','Transition'):_('Defeat · Phase II','Défaite · Phase II'),
   title:win?_('Phase II cleared','Phase II terminée'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
-  stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
+  stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace swallows the Colossus. Rekindled, he bursts out and flies up the chimney.',"Le grand four engloutit le Colosse. Ravivé, il jaillit du four et s'envole par la cheminée."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Start Phase III','Lancer la phase III'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));
@@ -4754,7 +4767,7 @@ function renderQ(){
   drawCnFx();
   fdRipFx();
   drawHints2();
-  drawFx2();
+  drawFx2();drawPfx();
   ctx.restore();
   ctx.drawImage(vig,0,0,W,H);
   if(Q.flash>0){ctx.fillStyle='rgba(255,255,255,'+Q.flash*(Q.mode==='lake'?.22:1)+')';ctx.fillRect(0,0,W,H)}
@@ -4809,7 +4822,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,introHx:-20,iclash:false,roared:false};
 }
 function beginP3(noLore){
-  if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken}}
+  if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
   Q=null;R=rNew();BEL3.build();el.ov.classList.remove('clear');setPhaseUI(3);lastP=-1;lastB=-1;
   el.ov.hidden=true;if(!noLore)showLore(3);
   say(_('Phase III. The Bell Tower. The button raises your guard to block.','Phase III. Le Clocher. Le bouton lève ta garde pour bloquer.'));
@@ -4923,7 +4936,7 @@ function rResolve(h){
     qRing(gx,GUARD[1]);qBurst(gx,GUARD[1],26,['#bfeaff','#6fd3ff','#ffffff','#ffc15a']);
     
     sBlock();
-    stoppedPf(p);
+    if(stoppedPf(p,undefined,R))pfFx(gx,GUARD[1],DECK,[heroFlip()?PX-16:PX+16,DECK-80]);
     rMelt(px);
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{
@@ -4943,7 +4956,7 @@ function rAtkEnd(){
   if(a.miss===0){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   
     R.cn={k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
-    snd('riposte');say(a.ult?_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'):_('Perfect block. Riposte!','Blocage parfait. Riposte !'));
+    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   
   }else{b.s='fail';b.t=0}
 }
 function startFinale(){
@@ -5031,10 +5044,10 @@ function fmtT(t){const m=Math.floor(t/60),r=t-m*60;return m+':'+(r<10?'0':'')+r.
 function runTable(){
   const tot=RUN.t,key=LB.key('best-'+RUN.name);let best=parseFloat(LB.store.get(key,'0'))||0,rec=false;
   if(!best||tot<best){rec=true;best=tot;LB.store.set(key,String(tot))}
-  const a=RUN.st[1]||{p:0,h:0},b=RUN.st[2]||{p:0,h:0};
+  const a=RUN.st[1]||{p:0,h:0,f:0},b=RUN.st[2]||{p:0,h:0,f:0};
   const C=[[_('Total time','Temps total'),fmtT(tot)],[_('Hits taken','Coups subis'),a.h+b.h+R.taken],[_('Attempts','Essais'),RUN.n],
     [_('Phase I','Phase I'),fmtT(RUN.pt[0])],[_('Phase II','Phase II'),fmtT(RUN.pt[1])],[_('Phase III','Phase III'),fmtT(RUN.pt[2])],
-    [_('Blocks','Blocages'),a.p+R.blocks],[_('Dodges','Esquives'),b.p],[rec?_('New record!','Nouveau record !'):_('Best time','Meilleur temps'),fmtT(best),rec]];
+    [_('Blocks','Blocages'),a.p+R.blocks],[_('Dodges','Esquives'),b.p],[_('Perfects','Parfaits'),(a.f||0)+(b.f||0)+(R.pfs||0)],[rec?_('New record!','Nouveau record !'):_('Best time','Meilleur temps'),fmtT(best),rec]];
   return C;   
 }
 function rEnd(){
@@ -5042,7 +5055,7 @@ function rEnd(){
   if(sp&&!R.apercu){LB.store.set(LB.key('end'),'1');LB.menu.update()}   
   const o={onGo:start,onMenu:sp?null:toMenu,clear:sp,eye:sp?_('End of Chapter I · Next: Silent Bells','Fin du chapitre I · À suivre : Silent Bells'):win?_('Victory · Phase III','Victoire · Phase III'):_('Defeat · Phase III','Défaite · Phase III'),
   title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down atop the tower.','Terrassé au sommet du Clocher.'),
-  stats:_('Blocks ','Blocages ')+R.blocks+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
+  stats:_('Blocks ','Blocages ')+R.blocks+_(' · Perfects ',' · Parfaits ')+(R.pfs||0)+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
   desc:sp?_(`The Colossus is frozen in black stone, facing the bell. In his open hand lies a chain ring engraved with an erased name. In the beacon's light, the Watcher gazes at him for a long while.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. Atop the Bell Tower, the Colossus rules alone, and his fire will never die again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
   go:sp?_('Back to menu','Retour au menu'):win?_('Replay from Phase I','Rejouer depuis la phase I'):_('Retry Phase III','Réessayer la phase III')};
   if(sp&&RUN.on){o.eye=_('Trial by Fire · Complete','Épreuve du feu · Terminée');o.stats='';o.table=runTable()}
@@ -6211,7 +6224,7 @@ function renderR(){
   drawCn3();
   for(const s of R.steam){ctx.fillStyle='rgba(235,245,255,'+(.35*clamp01(s.life/s.max))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,6.283);ctx.fill()}
   drawHints3();
-  drawFx2();
+  drawFx2();drawPfx();
   BEL3.neige(ctx,reduce?0:R.time);
   ctx.restore();
   BEL3.vig(ctx);

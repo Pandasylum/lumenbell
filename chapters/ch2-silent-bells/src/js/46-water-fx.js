@@ -61,12 +61,13 @@ function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top=
    l'arc lui-même reste celui du jeu (28-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
 WX.garde=function(){const Z=WX.G,A=S.arc;
   if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
-    if(k<1){const a=1-k,cx=HX+16,cy=GY-80,px=cx+Math.cos(A.a)*GUARD_FX.arc.r,py=cy+Math.sin(A.a)*GUARD_FX.arc.r;glowC(px,py,Z.sparkR,Z.spark,.95*a);
+    if(k<1){const a=1-k,cx=HX+16,cy=GY-80,R=GUARD_FX.arc.r*(A.perfect?1.25:1),px=cx+Math.cos(A.a)*R,py=cy+Math.sin(A.a)*R;glowC(px,py,Z.sparkR,Z.spark,.95*a);
+      if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 28-hero-draw.js) */
       ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(226,248,255,${a})`;ctx.lineWidth=2.2;ctx.beginPath();
       for(let i=0;i<Z.rays;i++){const an=i*Math.PI/2+.4,r=(8+14*eout(k))*a+3;ctx.moveTo(px-Math.cos(an)*r,py-Math.sin(an)*r);ctx.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r)}
       ctx.stroke();ctx.restore()}
     wxRide(HX,u/Z.ride.dur,Z.ride.w,Z.ride.a,Z.spark);
-    if(A.perfect)wxCrater(HX,u/Z.crater.dur,Z.crater.w,Z.crater.seed,Z.spark)}
+    if(A.perfect)wxCrater(HX+16+Math.cos(A.a)*GUARD_FX.arc.r*1.25,u/Z.crater.dur,Z.crater.w,Z.crater.seed,Z.spark)}   /* parfait : le cratère d'eau sous la parade, au point d'impact (comme la braise du Chapitre I et la sève du Chapitre III) */
   if(S.domeBurst!=null&&gt-S.domeBurst<1)wxCrater(HX,gt-S.domeBurst,Z.burst.w,Z.burst.seed,Z.spark)};
 /* d'où vient la menace, pour l'arc des phases I et II (le jeu ne l'a que pour la phase III) : angle de l'arc à partir de la lanterne */
 WX.angle=function(th){const k=th&&th.k;

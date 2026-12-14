@@ -6,7 +6,7 @@ const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HE
 /* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 30-p1.js), identiques au C1 et au C2.
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée],    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
-const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1};
+const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   /* sap : signature du parfait (planche c-parfait validée le 14 déc.) : gouttes de sève au point d'impact, mottes et sillon sur le sol dessous */
 const DG={
   easy:  {floor:.6, pause:[1.45,.95],holdReq:.6},
   normal:{floor:.75,pause:[1.20,.80],holdReq:.6},

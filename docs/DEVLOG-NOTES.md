@@ -736,3 +736,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Un blocage ou une esquive parfaite se joue maintenant dans les 0,13 s avant l'impact, pareil dans les trois difficultés ; en Difficile la fenêtre normale passe à 0,25 s.
 - Une série entière arrêtée en parfait (critique) fait 2 dégâts au boss, sans jamais sauter une rage.
 - Nouveaux hauts faits : cloche des parfaits à paliers et une cloche « 10 parfaits » par phase de boss.
+- Un blocage ou une esquive parfaite se voit maintenant dans les trois chapitres : un arc blanc plus grand, puis la signature du monde au point d'impact (braise au I, eau au II, sève et terre au III).
+- Au Chapitre I, le tableau de fin compte aussi les « Parfaits ».
