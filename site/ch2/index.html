@@ -158,6 +158,30 @@ LB.lang={cur:'en',
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l)}};
 LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB.MEM_T={idle:1500};   
+LB.mem=(()=>{
+  const sets=new Map();let scr=null;
+  const zero=c=>{if(c){c.width=c.height=0}};
+  const mkTrack=()=>{
+    let refs=[];
+    return{
+      add(c){if(refs.length>=256)refs=refs.filter(r=>r.deref());refs.push(new WeakRef(c));return c},
+      free(){for(const r of refs){const c=r.deref();if(c)zero(c)}refs=[]}}};
+  function free(s){if(!s.built)return;s.built=false;if(s.timer){clearTimeout(s.timer);s.timer=0}s.free()}
+  function arm(s){
+    if(s.timer)return;
+    const go=()=>{s.timer=0;const left=LB.MEM_T.idle-(performance.now()-s.last);
+      if(left>5){s.timer=setTimeout(go,left);return}
+      if(s.built&&!s.uses.has(scr))free(s)};
+    s.timer=setTimeout(go,LB.MEM_T.idle)}
+  return{
+    set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
+    use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
+    enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
+    screen:()=>scr,
+    tracker:mkTrack,zero,
+    stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}
+})();
 LB.LOOP_T={
   win:30,      
   every:10,    
@@ -2286,7 +2310,7 @@ const SCENES=['menu','intro','p1','p2','p3','outro'];
 const PLANES=['source','far','structure','floor','air'];
 let cur=null,store={};
 function leave(){store={};LB.da.free()}
-function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene}
+function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene;LB.mem.enter(scene)}
 function plane(scene,id,sc,make){enter(scene);let e=store[id];if(!e||e.s!==sc)e=store[id]={s:sc,c:make()};return e.c}
 return Object.assign({},LB.da,{PAL,SCENES,PLANES,enter,leave,plane,scene:()=>cur});
 })();
@@ -2866,7 +2890,8 @@ let B1,B2,R1,T1,T2;const CROWN={ok:false,x:0,y:0};
 const mk=()=>{const e=document.createElement('canvas');e.width=Math.round(RW*K);e.height=Math.round(RH*K);return e};
 const tex=(n,col,seed,ang,len,w)=>{const e=mk(),x=e.getContext('2d');x.setTransform(K,0,0,K,-RX0*K,-RY0*K);const r=rnd(seed);x.strokeStyle=col;x.lineCap='round';
   for(let i=0;i<n;i++){const px=RX0+r()*RW,py=RY0+r()*RH,a=ang+(r()-.5)*.7,l=len*(.5+r());x.lineWidth=w*(.5+r());x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}return e};
-function init(){if(B1)return;B1=mk();B2=mk();R1=mk();T1=tex(1150,'rgba(224,132,80,.10)',201,1.5,14,3);T2=tex(900,'rgba(2,6,10,.20)',207,1.6,16,3.4)}
+LB.mem.set('ancien',{uses:['p2','menu'],free:()=>{for(const e of [B1,B2,R1,T1,T2])LB.mem.zero(e);B1=B2=R1=T1=T2=null}});
+function init(){LB.mem.use('ancien');if(B1)return;B1=mk();B2=mk();R1=mk();T1=tex(1150,'rgba(224,132,80,.10)',201,1.5,14,3);T2=tex(900,'rgba(2,6,10,.20)',207,1.6,16,3.4)}
 function layer(e,fn){const x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,e.width,e.height);
   x.setTransform(K,0,0,K,-RX0*K,-RY0*K);x.save();fn(x);x.restore();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(T1,0,0);x.drawImage(T2,0,0);x.globalCompositeOperation='source-over'}
 function rim(src,dx,dy,col){const x=R1.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,R1.width,R1.height);x.drawImage(src,0,0);
@@ -3616,8 +3641,8 @@ function reefSpikes(x,k,a){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;
   ctx.restore()}
 function beamShape(bx,a,side){const o=lampPoses(LX,LY,1)[side<0?0:1];if(o.cast)a*=o.w;if(a<=0)return;const nx=-o.m.y*9,ny=o.m.x*9,g=ctx.createLinearGradient(o.x,o.y,bx,GY);g.addColorStop(0,`rgba(220,252,255,${.85*a})`);g.addColorStop(1,`rgba(110,230,255,${.28*a})`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(o.x+nx,o.y+ny);ctx.lineTo(o.x-nx,o.y-ny);ctx.lineTo(bx+80,GY+16);ctx.lineTo(bx-80,GY+16);ctx.closePath();ctx.fill();ell(bx,GY+4,90,12,`rgba(200,250,255,${.25*a})`)}
 
-const DA3=(()=>{let L=null;const bati=()=>{
-const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
+const DA3=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
+const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 const W=960,H=540,G=424,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const S=d=>new Path2D(d);
@@ -3978,7 +4003,11 @@ const BANDE_Y=356,BANDE_SY=Math.round(BANDE_Y*K),BANDE_RECIFS=Math.round((440-BA
 const COUCHE={ciel:c=>{img(c,BG2);luneD(c)},mer:phare=>c=>{if(phare)img(c,pharePose(872,402,.7));epavesD(c);merFond(c)},recifs:recifsD,coque:coqueD,rivage:c=>{img(c,BR2);amarresD(c)}};
 const bande=(y0,h,fns)=>{const e=nouvCalque();e.width=1600;e.height=h;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,-y0);fns.forEach(f=>{x.save();f(x);x.restore()});return e};
 const BANDES={};
-function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');if(BANDES[k])return BANDES[k];
+const BSET={sr:'phare-menu','s-':'phare-menu','p-':'phare-coque'};
+const dropB=ks=>()=>{for(const k of ks){const v=BANDES[k];if(v){LB.mem.zero(v.haut);LB.mem.zero(v.mer);LB.mem.zero(v.fin);delete BANDES[k]}}};
+LB.mem.set('phare-menu',{uses:['menu'],free:dropB(['sr','s-'])});
+LB.mem.set('phare-coque',{uses:[],free:dropB(['p-'])});
+function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');LB.mem.use(BSET[k]||'phare');if(BANDES[k])return BANDES[k];
   const mer=COUCHE.mer(phare),fin=rivage?[COUCHE.coque,COUCHE.rivage]:[COUCHE.coque],n=900-BANDE_SY;
   if(!BANDES.ciel)BANDES.ciel=bande(0,900,[COUCHE.ciel]);if(!BANDES.recifs)BANDES.recifs=bande(BANDE_SY,BANDE_RECIFS,[COUCHE.recifs]);
   return BANDES[k]={haut:bande(0,BANDE_SY,[mer,COUCHE.recifs,...fin]),mer:bande(BANDE_SY,n,[mer]),fin:bande(BANDE_SY,n,fin)}}
@@ -4190,10 +4219,13 @@ function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%
   for(let k=0;k<WOUND_FX.gouttes;k++){const u=((t*.35+k/WOUND_FX.gouttes+i*.13)%1),px=P[P.length-1][0]+Math.sin(k*2.1)*3,py=P[P.length-1][1]+u*26;c.fillStyle=`rgba(${col},${.8*(1-u)*a})`;c.beginPath();c.arc(px,py,1.6*(1-u)+.4,0,TAU);c.fill()}
   c.restore()}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
+const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque:()=>document.createElement('canvas'),mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
 return{ride,gouttes,cratere,traceEclair,reflet,lisiere,braises,haloU,OC,fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
-};return()=>L||(L=bati())})();
+};
+const get=()=>{LB.mem.use('phare');return L||(L=bati())};
+LB.mem.set('phare',{uses:['menu','intro','outro','p3'],free:()=>{L=null;TR.free();CDA.free()}});
+return get})();
 const P3DA=(()=>{
   const MX0=686,MG=424,NOMS=['rL0','rR0','rL1','rR1','rL2','rR2'];
   const dx=()=>LX-MX0,dy=()=>GY-MG;
@@ -4322,8 +4354,8 @@ const P3DA=(()=>{
     ctx.restore()}
   function garde(){ctx.save();ctx.translate(-dx(),-dy());WX.garde();ctx.restore()}
   return{ok,decor,tour,fx,garde}})();
-const DA4=(()=>{let L=null;const bati=()=>{
-const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
+const DA4=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
+const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 const W=960,H=540,G=424,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const S=d=>new Path2D(d);
@@ -4907,7 +4939,10 @@ const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q)},naissance,mort,planFinal,CHUTE,CLOCHE,brisure,SOL,LAMP,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,grandeCloche,chair,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,POSE1,orbAbs,anneau,etatLune,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,tempeteFile,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt,IM_};
 
 
-};return()=>L||(L=bati())})();
+};
+const get=()=>{LB.mem.use('sansfond');return L||(L=bati())};
+LB.mem.set('sansfond',{uses:['p3','menu'],free:()=>{L=null;TR.free()}});
+return get})();
 const P4DA=(()=>{
   const MX0=686,MG=424;
   const dx=()=>LX-MX0,dy=()=>GY-MG;

@@ -419,7 +419,13 @@ const BANDE_Y=356,BANDE_SY=Math.round(BANDE_Y*K),BANDE_RECIFS=Math.round((440-BA
 const COUCHE={ciel:c=>{img(c,BG2);luneD(c)},mer:phare=>c=>{if(phare)img(c,pharePose(872,402,.7));epavesD(c);merFond(c)},recifs:recifsD,coque:coqueD,rivage:c=>{img(c,BR2);amarresD(c)}};
 const bande=(y0,h,fns)=>{const e=nouvCalque();e.width=1600;e.height=h;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,-y0);fns.forEach(f=>{x.save();f(x);x.restore()});return e};
 const BANDES={};
-function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');if(BANDES[k])return BANDES[k];
+/* variantes de bandes par usage : menu (sans Phare lointain, avec rivage), brèche de la coque des phases I et II (avec Phare, sans rivage) ; le combat (avec Phare et rivage) reste dans l'ensemble « phare ».
+   Chaque variante est libérée hors de son écran (LB.mem) et refaite au prochain accès. */
+const BSET={sr:'phare-menu','s-':'phare-menu','p-':'phare-coque'};
+const dropB=ks=>()=>{for(const k of ks){const v=BANDES[k];if(v){LB.mem.zero(v.haut);LB.mem.zero(v.mer);LB.mem.zero(v.fin);delete BANDES[k]}}};
+LB.mem.set('phare-menu',{uses:['menu'],free:dropB(['sr','s-'])});
+LB.mem.set('phare-coque',{uses:[],free:dropB(['p-'])});
+function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');LB.mem.use(BSET[k]||'phare');if(BANDES[k])return BANDES[k];
   const mer=COUCHE.mer(phare),fin=rivage?[COUCHE.coque,COUCHE.rivage]:[COUCHE.coque],n=900-BANDE_SY;
   if(!BANDES.ciel)BANDES.ciel=bande(0,900,[COUCHE.ciel]);if(!BANDES.recifs)BANDES.recifs=bande(BANDE_SY,BANDE_RECIFS,[COUCHE.recifs]);
   return BANDES[k]={haut:bande(0,BANDE_SY,[mer,COUCHE.recifs,...fin]),mer:bande(BANDE_SY,n,[mer]),fin:bande(BANDE_SY,n,fin)}}

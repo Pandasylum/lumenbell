@@ -249,7 +249,9 @@ let B1,B2,R1,T1,T2;const CROWN={ok:false,x:0,y:0};
 const mk=()=>{const e=document.createElement('canvas');e.width=Math.round(RW*K);e.height=Math.round(RH*K);return e};
 const tex=(n,col,seed,ang,len,w)=>{const e=mk(),x=e.getContext('2d');x.setTransform(K,0,0,K,-RX0*K,-RY0*K);const r=rnd(seed);x.strokeStyle=col;x.lineCap='round';
   for(let i=0;i<n;i++){const px=RX0+r()*RW,py=RY0+r()*RH,a=ang+(r()-.5)*.7,l=len*(.5+r());x.lineWidth=w*(.5+r());x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}return e};
-function init(){if(B1)return;B1=mk();B2=mk();R1=mk();T1=tex(1150,'rgba(224,132,80,.10)',201,1.5,14,3);T2=tex(900,'rgba(2,6,10,.20)',207,1.6,16,3.4)}
+/* mémoire (LB.mem) : les calques de l'Ancien ne servent qu'à la phase II (et au menu ouvert pendant elle) ; libérés ailleurs, init() les refait au prochain dessin */
+LB.mem.set('ancien',{uses:['p2','menu'],free:()=>{for(const e of [B1,B2,R1,T1,T2])LB.mem.zero(e);B1=B2=R1=T1=T2=null}});
+function init(){LB.mem.use('ancien');if(B1)return;B1=mk();B2=mk();R1=mk();T1=tex(1150,'rgba(224,132,80,.10)',201,1.5,14,3);T2=tex(900,'rgba(2,6,10,.20)',207,1.6,16,3.4)}
 function layer(e,fn){const x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,e.width,e.height);
   x.setTransform(K,0,0,K,-RX0*K,-RY0*K);x.save();fn(x);x.restore();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(T1,0,0);x.drawImage(T2,0,0);x.globalCompositeOperation='source-over'}
 function rim(src,dx,dy,col){const x=R1.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,R1.width,R1.height);x.drawImage(src,0,0);

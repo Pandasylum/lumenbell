@@ -4,6 +4,7 @@ function trialOpen(){return TRIAL_OPEN||endSeen()} /* TRIAL_OPEN : 00-core.js */
 try{document.querySelector('#menu [data-diff=normal]').focus({preventScroll:true})}catch(e){}   /* démarrage direct : focus sur « Normal », posé en dernier */
 let last=performance.now(),menuDrawn=false;
 function frame(now){
+  LB.mem.enter(!menuEl.hidden?'menu':R?'p3':Q?'p2':'p1');   /* écran courant pour LB.mem : les calques d'une autre phase sont libérés, refaits au prochain accès */
   perfWatch(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;
   if(RUN.on&&!paused&&el.ov.hidden&&menuEl.hidden){const S=R||Q||G;if(S&&S.mode==='play'){RUN.t+=dt;RUN.pt[R?2:Q?1:0]+=dt}}
   const drawOk=(menuEl.hidden||!menuDrawn)&&!LB.still.skip(paused&&!pauseEl.hidden&&menuEl.hidden,now); /* pause affichée : scène figée (LB.still) */menuDrawn=!menuEl.hidden; /* menu ouvert : une seule image, puis la scène (en pause, donc figée) reste telle quelle sous le voile */
