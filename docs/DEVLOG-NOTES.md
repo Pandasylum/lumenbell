@@ -723,5 +723,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-14 · c3/p1-rage-timing
 ## 2026-12-14 · memoire-calques
 - Le jeu garde moins d'images en mémoire : seules celles de l'écran en cours restent, surtout au Chapitre II (phases I et II). Rien ne change à l'écran ; l'onglet a moins de chances d'être fermé sur un téléphone modeste.
+
+## 2026-12-14 · lore-c3-textes
+- À l'outro du Chapitre III, on lit « la lumière est revenue aux égarés ». La carte de défaite de la phase II reprend la forme des deux autres phases.
 ## 2026-12-14 · c3-annonce-sol
 - Chapitre III : tout ce qui sort du sol s'annonce d'un seul signe, une poche de sève qui s'ouvre sous le point d'impact, grandit sur un temps et crève pile au coup, avec un seul grondement. Dans la rage des égarés, une seule poche à la fois avance vers le Veilleur ; la rose, elle, monte sans poche.
