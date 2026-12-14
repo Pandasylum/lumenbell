@@ -36,7 +36,7 @@ function turn3(){
 function counter3(ser){const Z=PHs(),last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n),ct=big?null:D3.ctrTime(ser.cn);
   /* sort simple : son contre propre (46-fx3.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
   const hitAt=ct?ct.hit:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig:Z.riposte.dur;
-  S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:Z.riposte.dmg,hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};
+  S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:Z.riposte.dmg,hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
   S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};
   /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; un sort simple laisse la place à son contre dès que la lanterne se lève */
   if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+(ct?Z.lag.n-Z.ctr.off:1.8)}

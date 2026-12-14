@@ -712,3 +712,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - La souche fendue ne reste plus derrière le cerf : elle s'enfonce dans la brume. Les rages de la souche s'ouvrent sur un coup de la cloche fêlée.
 - C3 : le chef aux ramures montre enfin son bras droit, qui pend de l'épaule sous son manteau. La souche respire, son poids passe d'un poing sur l'autre et elle se penche dans chacun de ses coups. Pendant les rages des égarés, la nuit reste vraiment noire.
 - Le menu du Chapitre II et le combat du Phare tournent bien plus légers (l'image et le mouvement sont les mêmes) ; le menu du Chapitre III aussi, un peu moins que le II.
+- Nouveau dans le hub : les Hauts faits, un carillon de cloches à rallumer. Toucher une cloche la fait sonner et dévoile son indice. En combat, une petite cloche sonne au bas de l'arène quand un haut fait est gagné.

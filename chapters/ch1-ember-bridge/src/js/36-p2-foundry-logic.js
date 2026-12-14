@@ -156,7 +156,7 @@ function qCounter(k){
   const b=Q.boss,p=Q.pl;
   /* rg : numéro de la rage que cette riposte termine (0 = riposte ordinaire) ; le dernier assaut (qFinal) garde la sienne */
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
-  Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;
+  Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
   say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));
 }

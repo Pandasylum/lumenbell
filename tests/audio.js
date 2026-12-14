@@ -35,10 +35,13 @@ async function page(b,file,init,q){const ctx=await b.newContext({viewport:{width
 // fichiers de groupes demandes par la page (balises script sounds/<groupe>.js), dans l'ordre
 const packsAsked=p=>p.evaluate(()=>window.__scripts.slice().sort());
 // sons du Chapitre I par groupe, lus dans les dossiers : racine = commun
-function groupsOf(SD){const G={};for(const e of fs.readdirSync(SD,{withFileTypes:true})){
- if(e.isDirectory())G[e.name]=fs.readdirSync(path.join(SD,e.name)).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();
- else if(e.name.endsWith('.mp3'))(G.commun=G.commun||[]).push(e.name.slice(0,-4))}
+// sons communs (shared/sounds/, meme rangement) ajoutes avant ceux du chapitre, comme build/build_chapter.py (meme nom : celui du chapitre)
+function groupsOf(SD){const G={},SH=path.join(ROOT,'shared/sounds'),ents=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).map(e=>({e,d})):[];
+ for(const {e,d} of ents(SH).concat(ents(SD))){
+ if(e.isDirectory())G[e.name]=fs.readdirSync(path.join(d,e.name)).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort();
+ else if(e.name.endsWith('.mp3')){const n=e.name.slice(0,-4);G.commun=G.commun||[];if(!G.commun.includes(n))G.commun.push(n)}}
  if(G.commun)G.commun.sort();return G}
+const SHARED_SND=fs.existsSync(path.join(ROOT,'shared/sounds'))?fs.readdirSync(path.join(ROOT,'shared/sounds')).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)):[];
 const GR=groupsOf(path.join(ROOT,'chapters/ch1-ember-bridge/sounds'));
 // sons du Chapitre II (Earshot), meme rangement
 const GR2=groupsOf(path.join(ROOT,'chapters/ch2-silent-bells/sounds'));
@@ -73,7 +76,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  }
  { // chaque fichier de SND_FX (Chapitre II, 04-audio-sfx.js) existe dans chapters/ch2-silent-bells/sounds/, et chaque fichier y sert
   const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-audio-sfx.js'),'utf8');
-  const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n));
+  const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n)&&!SHARED_SND.includes(n));   // sons communs (shared/sounds/) : joues par shared/
   ok(used.length>0&&!miss.length&&!idle.length,'ch2 src : chaque fichier de SND_FX existe et chaque bruitage sert ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+(idle.length?', inutilise '+idle.join(','):'')+')');
  }
  { // chaque snd('nom') du Chapitre I a son fichier

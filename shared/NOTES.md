@@ -20,6 +20,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/sha
 | `js/20-watcher.js` | `LB.WATCHER_T`, `LB.WATCHER_POSES`, `LB.drawWatcher`, `drawWatcherBody`, `drawLantern`, `drawScepter`, `lanternBeam`, `drawBlock`, `watcherLanternCol`, `WATCHER_SIL`, `drawWatcherSil` |
 | `js/24-cine.js` | `LB.CINE_T`, `LB.CINE_CSS`, `LB.cine`, `LB.TITLE_T`, `LB.title`, `LB.rgba`, `LB.CH_COL`, `LB.BRAND`, `LB.NEXT_T`, `LB.nextCard` |
 | `js/28-ui.js` | `LB.MENU_T`, `LB.UI_CSS`, `LB.tx`, `LB.menu`, `LB.card`, `LB.pause`, `LB.motion`, `LB.hubEnd`, `LB.input`, `LB.hud`, `LB.help`, `LB.helpOffer`, `LB.CUE_T`, `LB.cue`, `LB.settings` / `LB.SETTINGS_T`, `LB.HUB`, `LB.fromHub`, `LB.toHub`, `LB.VERSION` |
+| `js/31-feats.js` | `LB.FEATS`, `LB.feats.unlock(id)`, `.add(compteur,n)`, `.state()`, `.gesture(geste)`, `.toast(id)`, `.busy`, `.hall(canvas,info)` : hauts faits (table, état `lb-feats`, cloche en combat, carillon du hub) ; son commun `shared/sounds/haut-fait.mp3` |
 | `js/18-boss-diff.js` | `LB.BOSS_DIFF` (PV et seuils des boss), `LB.BOSS_OVERRIDE`, `LB.BOSS_RULES`, `LB.rageState`, `LB.healFor` (règles de `CLAUDE.md` « Difficulté et chapitres ») |
 | `css/gate.css` | Source unique de l'écran de démarrage et du voile de premier rendu : injecté par `build/assemble.py` (`@gate`, `@gate-js`) ; ne jamais recopier ces règles à la main (le build échoue) |
 | `svg/watcher-menu.svg` | Silhouette du Veilleur des menus (hors `parts.txt` : ligne `@svg watcher-menu.svg <encre>`, `{ink}` = encre du décor) |
