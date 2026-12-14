@@ -28,6 +28,8 @@ const BEL3=(()=>{
   const blob=(rgb,a)=>LB.cacheLayer(64,64,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(0,0,64,64)},LAYER);
   const MOON=[700,200];
   let L=null;
+  /* mémoire (LB.mem) : calques du sommet libérés hors de la phase III (et du menu ouvert pendant elle : la reprise ne rebâtit rien en combat) ; build() les refait au besoin */
+  LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(L){for(const k in L){const v=L[k];if(Array.isArray(v))v.forEach(LB.mem.zero);else LB.mem.zero(v)}L=null}}});
   /* nuages, brumes et neige : tirages de la maquette, faits une fois */
   const NUAGES=[0,1,2,3,4].map(i=>{const r=rnd(60+i),y=96+i*38+r()*10,x=r()*1300;return{y,x,v:5+i*2,a:.3+r()*.2}});
   const brume=y=>Array.from({length:9},(_,i)=>{const r=rnd(100+i*7+(y|0)),x=r()*1200,w=110+r()*190;return{x,w,dy:(r()-.5)}});
@@ -35,7 +37,7 @@ const BEL3=(()=>{
   const FL=(()=>{const r=rnd(77),a=[];for(let i=0;i<70;i++)a.push({x:r()*1000,vx:18+r()*30,y:r()*560,vy:12+r()*26,a:.2+r()*.55,s:.6+r()*1.5});return a})();
   const CL_D='M-24 14Q-34 40 -40 72Q-46 90 -62 102H62Q46 90 40 72Q34 40 24 14Q0 4 -24 14Z',CL_P=P(CL_D),CL_O=P('M-62 14H-18Q-30 60 -34 104H-62Z');
   function build(){
-    if(L)return L;
+    LB.mem.use('c1-belfry');if(L)return L;
     L={};
     /* plan 1 : ciel, étoiles, lune */
     L.ciel=calq(c=>{const r=rnd(5);

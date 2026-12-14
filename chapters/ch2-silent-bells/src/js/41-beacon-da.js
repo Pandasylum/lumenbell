@@ -2,8 +2,8 @@
    Le code de dessin est celui des maquettes, repris tel quel (lignes copiées, noms inchangés) ; le jeu garde ses règles, ses temps et ses poses.
    Tout ce qui ne bouge pas est pré-calculé une fois (ciel, mer, plancher, bâton, pièces, chaînes, racines, fenêtres), au premier appel (DA3()).
    Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (41-beacon-da-game.js). */
-const DA3=(()=>{let L=null;const bati=()=>{
-const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
+const DA3=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
+const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */
 const W=960,H=540,G=424,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -419,7 +419,13 @@ const BANDE_Y=356,BANDE_SY=Math.round(BANDE_Y*K),BANDE_RECIFS=Math.round((440-BA
 const COUCHE={ciel:c=>{img(c,BG2);luneD(c)},mer:phare=>c=>{if(phare)img(c,pharePose(872,402,.7));epavesD(c);merFond(c)},recifs:recifsD,coque:coqueD,rivage:c=>{img(c,BR2);amarresD(c)}};
 const bande=(y0,h,fns)=>{const e=nouvCalque();e.width=1600;e.height=h;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,-y0);fns.forEach(f=>{x.save();f(x);x.restore()});return e};
 const BANDES={};
-function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');if(BANDES[k])return BANDES[k];
+/* variantes de bandes par usage : menu (sans Phare lointain, avec rivage), brèche de la coque des phases I et II (avec Phare, sans rivage) ; le combat (avec Phare et rivage) reste dans l'ensemble « phare ».
+   Chaque variante est libérée hors de son écran (LB.mem) et refaite au prochain accès. */
+const BSET={sr:'phare-menu','s-':'phare-menu','p-':'phare-coque'};
+const dropB=ks=>()=>{for(const k of ks){const v=BANDES[k];if(v){LB.mem.zero(v.haut);LB.mem.zero(v.mer);LB.mem.zero(v.fin);delete BANDES[k]}}};
+LB.mem.set('phare-menu',{uses:['menu'],free:dropB(['sr','s-'])});
+LB.mem.set('phare-coque',{uses:[],free:dropB(['p-'])});
+function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');LB.mem.use(BSET[k]||'phare');if(BANDES[k])return BANDES[k];
   const mer=COUCHE.mer(phare),fin=rivage?[COUCHE.coque,COUCHE.rivage]:[COUCHE.coque],n=900-BANDE_SY;
   if(!BANDES.ciel)BANDES.ciel=bande(0,900,[COUCHE.ciel]);if(!BANDES.recifs)BANDES.recifs=bande(BANDE_SY,BANDE_RECIFS,[COUCHE.recifs]);
   return BANDES[k]={haut:bande(0,BANDE_SY,[mer,COUCHE.recifs,...fin]),mer:bande(BANDE_SY,n,[mer]),fin:bande(BANDE_SY,n,fin)}}
@@ -676,7 +682,12 @@ function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%
   c.restore()}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (63-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
-const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque,mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
+const X={sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,calque,nouvCalque:()=>document.createElement('canvas'),mettre,PC,LISTE,SOUCHE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG};
 return{ride,gouttes,cratere,traceEclair,reflet,lisiere,braises,haloU,OC,fente,WOUNDS:WOUND_FX.chute,entree,X,AV,TX,G,IMP,LAMP,SOMMET,pleinCadre,faisceau,vague,zap:bolt,ln,ring,dot,sparks,cl,lp,eo,pts,decor,ciel,phare:pharePose,tour:sceneTour,eclair,eclairNuit,balai,recifs,fouet,pierre,vagueP,riposte,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
 
-};return()=>L||(L=bati())})();
+};
+/* mémoire (LB.mem) : tout ce que bati() construit (ciel, bandes, pièces, Phare, halos) est libéré hors du menu, des cinématiques et de la phase III ; le prochain DA3() le reconstruit.
+   Les cinématiques (CDA) gardent une référence : elles sont libérées avec lui. nouvCalque exporté (X) reste un canvas libre, que le menu et les cinématiques possèdent. */
+const get=()=>{LB.mem.use('phare');return L||(L=bati())};
+LB.mem.set('phare',{uses:['menu','intro','outro','p3'],free:()=>{L=null;TR.free();CDA.free()}});
+return get})();
