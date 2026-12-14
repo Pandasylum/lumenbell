@@ -49,7 +49,22 @@ const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâ
 /* Série en cours (arrêts, parfaits) : un parfait = arrêt dans la fenêtre perf du geste ; un critique (série entière parfaite) fait 2 au contre (LB.hitDmg), jamais sous le PV d'une rage (LB.bossDmg). Remise à zéro au début de chaque tour du Colosse. */
 const PF={n:0,p:0};
 function stopsPf(p,o){const ok=LB.hero.stops(p,o);p.pfq=ok&&LB.hero.perfect(p);return ok}
-function stoppedPf(p,h){PF.n++;if(p.pfq){p.pfq=false;PF.p++;LB.feats.perfect()}LB.hero.stopped(p,h)}
+function stoppedPf(p,h,S){const pf=!!p.pfq;PF.n++;if(pf){p.pfq=false;PF.p++;LB.feats.perfect();if(S)S.pfs=(S.pfs||0)+1}   /* S : l'état de la phase (G, Q, R), pour la ligne « Parfaits » de fin */
+  LB.hero.stopped(p,h);return pf}   /* renvoie vrai si l'arrêt est parfait (retour visuel : pfFx) */
+/* Retour visuel du parfait (planche c-parfait validée le 14 déc., même base qu'aux Chapitres II et III) : l'arc blanc plus grand devant le Veilleur, puis la signature du chapitre,
+   la braise, posée sur le point d'impact : étoile blanche, étincelles carrées de forge, une braise qui reste au sol. Aplats nets, aucun halo ; rien sur le Veilleur ni la lanterne. */
+const PFX=[],PF_T={dur:1.6,arc:{r:97,span:.55,w:9.8,t:.28},star:{r:26,t:.3},sparks:{n:16,v:260,g:260,sz:5},ember:{t0:.2,t1:1.4}};
+function pfFx(px,py,gy,arc){PFX.push({t:performance.now(),px,py,gy,arc,seed:Math.random()*1e5|0})}
+function drawPfx(){
+  const now=performance.now(),A=PF_T.arc;
+  for(let i=PFX.length-1;i>=0;i--){const f=PFX[i],u=(now-f.t)/1000;if(u>PF_T.dur){PFX.splice(i,1);continue}
+    if(f.arc&&u<A.t){const k=u/A.t,d=f.px>f.arc[0]?0:Math.PI;ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(255,251,234,'+(1-k)+')';ctx.lineWidth=A.w*(1-.5*k);ctx.beginPath();ctx.arc(f.arc[0],f.arc[1],A.r,d-A.span,d+A.span);ctx.stroke();ctx.restore()}
+    if(u<PF_T.star.t){ctx.save();ctx.globalAlpha=1-u/PF_T.star.t;COLFX.etoile(ctx,f.px,f.py,PF_T.star.r*(1-u/PF_T.star.t),8,u*2,'#fffbea',.38);ctx.restore()}
+    if(!reduce){let s=f.seed;const rn=()=>(s=(s*16807)%2147483647)/2147483647,S=PF_T.sparks,cols=['#ffc15a','#ff7a2b','#fffbea'];
+      for(let j=0;j<S.n;j++){const a=rn()*6.283,v=S.v*(.4+rn()*.6),L=.4+rn()*.4,z=S.sz*(.6+rn()*.8);if(u>L)continue;
+        ctx.globalAlpha=1-u/L;ctx.fillStyle=cols[j%3];ctx.fillRect(f.px+Math.cos(a)*v*u,Math.min(f.gy-2,f.py+Math.sin(a)*v*u-60*u+S.g*u*u),z,z)}ctx.globalAlpha=1}
+    if(u>PF_T.ember.t0&&u<PF_T.ember.t1){const a=1-(u-PF_T.ember.t0)/(PF_T.ember.t1-PF_T.ember.t0);ctx.fillStyle='rgba(255,122,43,'+a+')';ctx.fillRect(f.px-5,f.gy-3,10,3);ctx.fillStyle='rgba(255,217,138,'+a+')';ctx.fillRect(f.px-2,f.gy-3,4,2)}}
+}
 function pfDmg(base,hp,rages){const n=LB.bossDmg(hp,rages,LB.hitDmg(base,LB.perfSeries(PF.n,PF.p)));PF.n=PF.p=0;return n}
 const DMG_GRAB=1,DMG_BLOCK=1,DMG_SWORD=1,DMG_ORB=1,DMG_FLAME=1,DMG_STAB=1,LIFT_MAX=170;
 const DISPLAY=LB.FONT.display;
