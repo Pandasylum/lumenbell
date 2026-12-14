@@ -1,7 +1,7 @@
 // L'Epreuve dans le menu commun, les deux chapitres (session menu/common ; decisions du 1er novembre et du 31 octobre).
 // dist publies, FR et EN :
 //  1. noms et sous-titres : Facile « Respire », Normal « À la loyale », Difficile « Sans pitié », Epreuve + element du chapitre
-//     (« Épreuve du feu », « Épreuve de l'eau ») « Challenge ultime » ; anglais provisoire (Breathe, Fair and square, No mercy,
+//     (« Épreuve du feu », « Épreuve de l'eau ») « Défi ultime » ; anglais provisoire (Breathe, Fair and square, No mercy,
 //     Ultimate challenge, Trial by Fire, Trial by Water : a valider par le projet Lore) ;
 //  2. sous-menu de l'Epreuve : Normal, Difficile (record ou « Pas encore de record »), Retour ; note identique dans les deux chapitres (quatre regles, texte du Chapitre I), avec « Tu récupères 1 PV entre
 //     les phases. » / « You recover all your life between phases. » (14 decembre) ;
@@ -16,7 +16,7 @@
 const fs=require('fs'),path=require('path'),os=require('os');const launch=require('./launch');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html'),ch3:path.resolve(__dirname,'../site/ch3/index.html')};
 const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"},ch3:{en:'Trial by Earth',fr:'Épreuve de la terre'}};
-const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Challenge ultime']};
+const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Défi ultime']};
 const RULES={en:['The three phases in a row, with no pause and no visual help.','A single death sends you back to Phase I.','One stats table at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la run.']};
 const HEAL={en:'You recover all your life between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
@@ -60,7 +60,7 @@ for(const ch of ['ch1','ch2','ch3'])for(const end of [false,true]){
  await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await pg.waitForTimeout(100);   // aria-disabled : Playwright refuse le clic
  const open=await pg.evaluate(()=>!document.getElementById('mphT').hidden);
  if(!end)check(s0.b==='🔒 '+NAME[ch].fr&&s0.s==='À débloquer'&&s0.dis==='true'&&!open&&!s0.outro,tag+': '+JSON.stringify([s0,open]));
- else check(s0.b===NAME[ch].fr&&s0.s==='Challenge ultime'&&s0.dis==='false'&&open&&s0.outro,tag+': '+JSON.stringify([s0,open]));
+ else check(s0.b===NAME[ch].fr&&s0.s==='Défi ultime'&&s0.dis==='false'&&open&&s0.outro,tag+': '+JSON.stringify([s0,open]));
  console.log(tag,JSON.stringify(s0),'sous-menu',open);
  await ctx.close()}
 }

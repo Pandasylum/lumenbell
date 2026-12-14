@@ -57,6 +57,11 @@ Les Veilleurs croient garder la lumière du monde ; ils gardent en réalité le 
 | La Rémanence | Afterglow | L'évaporation du Lumen une fois la Sans-Fond terrassée (animation de fin du chapitre II) : il ne retourne pas dans la lanterne, il retourne à son état principal. La couleur du lumen s’éclaircit vers le blanc en montant : le blanc est l’état principal du Lumen, montré sans être dit. À l'image, une fêlure naît alors sur la cloche de tête : elle ne peut plus être rechargée. | Fil général |
 | Le murmure | (à définir) | Le son de l'Umbryn, un retour au son qui fait perdre la lumière des vivants : c'est la corruption. Elle peut être consentie. Les cloches la repoussent. Il s'entend, sans jamais être nommé, à la naissance de la forme II de la Sans-Fond (chapitre II). | Secret, jamais nommé à l'écran |
 | Les Sonneurs | The Bellringers | Rang de l'ordre : ceux qui réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang utilisé au chapitre III. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.  | À voir |
+| Les villageois | The villagers | Les gens du village de la forêt (chapitre III) : ils vénèrent et entretiennent la tour par tradition (elle apporterait prospérité et éloignerait la malchance), sans savoir pourquoi. Ils chantent la berceuse | Chapitre III |
+| Les Égarés | The Lost | Villageois qui se sont perdus dans la forêt la nuit où la cloche s'est tue : ils ont perdu leur lumière, yeux verts fixes, sans qu'on dise pourquoi. Ils la retrouvent quand le Veilleur rallume la lanterne de la tour et rentrent au village | Chapitre III, phase I ; jamais expliqués à l'écran |
+| Le chef du village | The village chief | Le villageois qui porte le bâton de chef. Il revient de la forêt à la tête des égarés qu'il agglomère autour de lui (la Ramure), puis quitte le champ. Il ne porte ni cloche ni lanterne | Chapitre III, phase II |
+| La Ramure | The Boughs | Le chef du village et la masse d'égarés agglomérés autour de lui, aux ramures de bois. Titre de la phase II | Chapitre III, phase II |
+| Le Bois-Sourd | The Deafwood | La forêt qui n'entend plus : la souche qui s'éveille sous la tour, puis le cerf de bois qui s'en arrache, avec la lanterne éteinte du Lié en son cœur. Titre de la phase III | Chapitre III, phase III |
 | Les Doyens | The Priors | Les plus anciens de l'ordre, vivants, qui connaissent la vérité et se taisent | À voir |
  
 ## 4. Histoire ancienne
@@ -154,8 +159,8 @@ Sept chapitres, une tour et un Lié par chapitre. Seuls les chapitres I et II ex
 | --- | --- | --- | --- | --- |
 | I | Ember Bridge (existe) | Pont, Fonderie, Clocher | Le Colosse de braise | Orange chaud |
 | II | Silent Bells (existe) | Le Phare Noyé, récifs | La Voix Creuse, l’Ancien de Rouille, le Phare Noyé (la Sans-Fond, EN The Bottomless) | Turquoise |
-| III | Hollow Roots | La forêt et son village | Le Lié de racines (provisoire) | Vert mousse tirant sur le jaune |
-| IV | Givre | La tour du nord | Le Lié de givre (provisoire) | Bleu-blanc pâle |
+| III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, le Lié de racines (phase III) | Vert mousse tirant sur le jaune |
+| IV | Frostbound (anciennement Givre) | La tour du nord | Le Lié de givre (provisoire) | Bleu-blanc pâle |
 | V | La tour vide | Tour désertée | Le Lié de cendre (provisoire) | Gris argenté |
 | VI | La brèche | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
 | VII | Le cœur | Au centre du cercle | Le Premier Lié et l'Umbryn | Blanc |
@@ -385,3 +390,8 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 - Rémanence : une fêlure naît sur la cloche de tête gisant dans les décombres pendant l'évaporation du Lumen ; ni texte ni bruitage.
 - Naissance de la forme II de la Sans-Fond : le murmure (sans être nommé), et la lanterne du Veilleur pâlit un instant.
 - Le mot « Couronne » n'est visible qu'au gros plan de l'outro, plus pendant l'animation de fin de phase III.
+
+### 14 décembre 2026
+- Chapitre III : définitions ajoutées au vocabulaire (§ 3) pour Les villageois, Les Égarés, Le chef du village, La Ramure, Le Bois-Sourd ; ils restent à valider par le projet Lore.
+- Chapitre IV : titre **Frostbound** (EN et FR : « Chapitre IV · Frostbound », remplace « Givre »), tel que montré à l'outro du chapitre III.
+- Outro du chapitre III, plan 2 : « la lumière est revenue aux égarés » (plus de « visage »), en accord avec la perte de lumière du murmure.

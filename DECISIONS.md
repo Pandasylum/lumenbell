@@ -211,3 +211,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-14 : hauts faits, lot 2 : conditions et compteurs des chapitres I à III, cumulatifs, Veillées, bouton « Réinitialiser les hauts faits » ; Épreuve de la terre absente (docs/decisions/2026-12-14-hauts-faits.md)
 - 2026-12-14 : Épreuve de la terre (C3) créée sur le modèle de l'Épreuve de l'eau, connectée aux hauts faits ; dans les trois Épreuves, toute la vie est rendue entre les phases (docs/decisions/2026-12-14-epreuve-terre.md)
 - 2026-12-14 : mémoire des calques : LB.mem libère les calques pré-rendus hors de leur écran (C1, C2, C3), reconstruits à l'accès ; rendu identique, C2 phase III 105 → 55 Mo (docs/decisions/2026-12-14-memoire-calques.md)
+- 2026-12-14 : lore et textes du C3 : outro « la lumière est revenue aux égarés », défaite P2 alignée, titre C4 Frostbound, définitions Égarés / Ramure / Bois-Sourd / chef / villageois (docs/decisions/2026-12-14-lore-c3-textes.md)
