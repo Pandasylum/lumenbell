@@ -9,3 +9,4 @@ Validé par Kevin le 14 déc. :
 - Glossaire : Trial by Earth renseigné.
 - Sous-titre de l'Épreuve, commun aux trois chapitres : « Challenge ultime » (franglais) devient « Défi ultime » ; EN inchangé (Ultimate challenge).
 - Menu : le titre de l'Épreuve passe à la ligne au lieu de déborder du cadre (FR et EN, les trois chapitres) ; les titres courts ne changent pas.
+- tests/trial.js : attendu « Défi ultime ».
