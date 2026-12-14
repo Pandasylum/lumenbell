@@ -200,6 +200,30 @@ LB.lang={cur:'en',
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l)}};
 LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB.MEM_T={idle:1500};   
+LB.mem=(()=>{
+  const sets=new Map();let scr=null;
+  const zero=c=>{if(c){c.width=c.height=0}};
+  const mkTrack=()=>{
+    let refs=[];
+    return{
+      add(c){if(refs.length>=256)refs=refs.filter(r=>r.deref());refs.push(new WeakRef(c));return c},
+      free(){for(const r of refs){const c=r.deref();if(c)zero(c)}refs=[]}}};
+  function free(s){if(!s.built)return;s.built=false;if(s.timer){clearTimeout(s.timer);s.timer=0}s.free()}
+  function arm(s){
+    if(s.timer)return;
+    const go=()=>{s.timer=0;const left=LB.MEM_T.idle-(performance.now()-s.last);
+      if(left>5){s.timer=setTimeout(go,left);return}
+      if(s.built&&!s.uses.has(scr))free(s)};
+    s.timer=setTimeout(go,LB.MEM_T.idle)}
+  return{
+    set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
+    use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
+    enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
+    screen:()=>scr,
+    tracker:mkTrack,zero,
+    stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}
+})();
 LB.LOOP_T={
   win:30,      
   every:10,    

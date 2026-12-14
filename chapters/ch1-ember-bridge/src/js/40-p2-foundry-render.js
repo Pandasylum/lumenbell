@@ -25,8 +25,10 @@ function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*
 /* calque en cache : repère « monde » de la maquette, posé sur l'écran (le rebord de la maquette, y = 592, tombe sur QFLOOR) */
 function fdCalque(){const e=document.createElement('canvas');e.width=Math.round(W*FD.S);e.height=Math.round(H*FD.S);const c=e.getContext('2d');c.setTransform(FD.S*FD.ZW,0,0,FD.S*FD.ZW,0,FD.S*(QFLOOR-592*FD.ZW));return [e,c]}
 const FD_WW=1230,FD_WH=692,FD_LAVE=600;
+/* mémoire (LB.mem) : calques de la fonderie et sprites d'ailes libérés hors de la phase II (et du menu ouvert pendant elle) ; refaits au prochain accès */
+LB.mem.set('c1-foundry',{uses:['p2','menu'],free:()=>{for(const k of ['back','reb','front']){LB.mem.zero(FD[k]);FD[k]=null}for(const k in FD_WS){LB.mem.zero(FD_WS[k].e);delete FD_WS[k]}}});
 function fdBuild(){
-  let [e,c]=fdCalque(),r=fdRnd(7);FD.back=e;
+  LB.mem.use('c1-foundry');let [e,c]=fdCalque(),r=fdRnd(7);FD.back=e;
   /* fond : la roche de la montagne, éclairée par le bas */
   c.fillStyle=fdLg(c,0,-20,0,FD_LAVE,[[0,'#1a1030'],[.45,'#3a2046'],[.75,'#6a3250'],[1,'#c0604a']]);c.fillRect(-10,-30,FD_WW+20,FD_WH+60);
   for(let i=0;i<46;i++){const x=r()*1260-30,y=60+r()*380,w=40+r()*90,h=26+r()*46;fdP(c,[[x,y+h*.4],[x+w*.3,y],[x+w,y+h*.25],[x+w*.82,y+h],[x+w*.2,y+h*.9]],i%2?'rgba(24,10,40,.22)':'rgba(190,100,110,.10)')}
@@ -122,7 +124,7 @@ function fdRebordAnim(t){
   ctx.restore();
 }
 function qBackground(){
-  if(!FD.back)fdBuild();
+  if(!FD.back)fdBuild();else LB.mem.use('c1-foundry');
   const t=reduce?0:Q.time;
   ctx.drawImage(FD.back,0,0,W,H);
   QR.geo=fdCrGeo(t);
@@ -181,7 +183,7 @@ function wingAngle(){
    dessin par image : un drawImage et, en rage, des flammes aux pointes. */
 const FD_WK=1.5,FD_WS={};
 function fdWingSprite(loin){
-  const k=loin?1:0;if(FD_WS[k])return FD_WS[k];
+  LB.mem.use('c1-foundry');const k=loin?1:0;if(FD_WS[k])return FD_WS[k];
   const e=document.createElement('canvas');e.width=Math.round(380*FD_WK);e.height=Math.round(250*FD_WK);
   const c=e.getContext('2d');c.setTransform(FD_WK,0,0,FD_WK,10*FD_WK,194*FD_WK);
   const d='M0 -6L70 -96L148 -148L330 -178C318 -150 312 -118 322 -84C292 -96 262 -84 250 -46C228 -70 192 -66 176 -24C158 -48 122 -46 106 -6C90 -22 60 -20 44 12L6 44Z',p=new Path2D(d);

@@ -173,6 +173,11 @@ const DEC=(()=>{
 
   /* ---------- calques (construits au premier appel) ---------- */
   let L=null;
+  /* variantes du décor construites à la demande (sans la tour : menu et scènes ; branche cassée : combat) : libérées hors de leurs écrans (LB.mem), reconstruites au prochain besoin */
+  const VAR=(k,set,make)=>{LB.mem.use(set);return L[k]||(L[k]=make())};
+  const dropVar=ks=>()=>{if(L)for(const k of ks){LB.mem.zero(L[k]);L[k]=null}};
+  LB.mem.set('c3-nb',{uses:['menu','intro','outro'],free:dropVar(['midNB','groundNB'])});
+  LB.mem.set('c3-br',{uses:[],free:dropVar(['midBr'])});
   function build(){const k=DEC_T.k;L={
     far:LB.cacheLayer(W,H,paintFar,{k}),
     mid:LB.cacheLayer(W,H,c=>{paintTower(c);paintTrunks(c)},{k}),
@@ -193,16 +198,16 @@ const DEC=(()=>{
     mist(c,(t*DEC_T.mist[0])%1,0);mist(c,(t*DEC_T.mist[1])%1,1);if(o.far)o.far(c,t);mist(c,(t*DEC_T.mist[2])%1,2);
     const sw=DEC_T.sway;
     const cb=[Math.sin(t*sw[0][0])*sw[0][2],Math.sin(t*sw[0][1])*sw[0][3]];lay(L.can[0],cc=>paintCanopy(cc,0),cb[0],cb[1],W+40,230,-20);
-    if(o.back)o.back(c,t);if(nb){if(live)paintTrunks(c);else c.drawImage(L.midNB||(L.midNB=LB.cacheLayer(W,H,paintTrunks,{k:DEC_T.k})),0,0,W,H)}
+    if(o.back)o.back(c,t);if(nb){if(live)paintTrunks(c);else c.drawImage(VAR('midNB','c3-nb',()=>LB.cacheLayer(W,H,paintTrunks,{k:DEC_T.k})),0,0,W,H)}
     else{const brk=!!o.branch;   /* branche maîtresse cassée : calque sans sa partie extérieure (construit au premier besoin), puis la branche en direct */
-      lay(brk?L.midBr||(L.midBr=LB.cacheLayer(W,H,cc=>{paintTower(cc);paintTrunks(cc,true)},{k:DEC_T.k})):L.mid,cc=>{paintTower(cc);paintTrunks(cc,brk)},0,0,W,H);if(brk)o.branch(c,t);bell2(c,t);
+      lay(brk?VAR('midBr','c3-br',()=>LB.cacheLayer(W,H,cc=>{paintTower(cc);paintTrunks(cc,true)},{k:DEC_T.k})):L.mid,cc=>{paintTower(cc);paintTrunks(cc,brk)},0,0,W,H);if(brk)o.branch(c,t);bell2(c,t);
       /* seul le pied de la tour faiblit en vert, au pas de la berceuse */
       const b=Math.pow(.5+.5*Math.sin(t*TAU/DEC_T.berceuse),2);c.fillStyle='rgba(185,207,90,'+(.05+.05*b)+')';c.beginPath();c.moveTo(TX-9*TK,TB);c.lineTo(TX-9*TK,TB-58*TK);c.quadraticCurveTo(TX,TB-74*TK,TX+9*TK,TB-58*TK);c.lineTo(TX+9*TK,TB);c.fill()}
     ROOTS.forEach(([x,y0,len],i)=>{const s=Math.sin(t*.55+i*1.4)*5,pts=[];for(let q=0;q<=10;q++){const u=q/10;pts.push([x+s*u*u+Math.sin(u*4+i)*4,y0+u*len])}
       const A=[],B=[];pts.forEach((p,q)=>{const w=(13-q*1.1)/2;A.push([p[0]-w,p[1]]);B.push([p[0]+w,p[1]])});poly(c,A.concat(B.reverse()),PAL.leaf[0]);
       c.strokeStyle=RIM(.18);c.lineWidth=1;c.beginPath();pts.forEach((p,q)=>{const w=(13-q*1.1)/2,X2=p[0]+(x<MOON[0]?w:-w);q?c.lineTo(X2,p[1]):c.moveTo(X2,p[1])});c.stroke()});
     const cf=[Math.sin(t*sw[1][0]+1.3)*sw[1][2],Math.sin(t*sw[1][1]+.7)*sw[1][3]];lay(L.can[1],cc=>paintCanopy(cc,1),cf[0],cf[1],W+40,230,-20);
-    if(nb){if(live)paintGround(c);else c.drawImage(L.groundNB||(L.groundNB=LB.cacheLayer(W,H-GY+6,cc=>{cc.translate(0,-(GY-6));paintGround(cc)},{k:DEC_T.k})),0,GY-6,W,H-GY+6)}
+    if(nb){if(live)paintGround(c);else c.drawImage(VAR('groundNB','c3-nb',()=>LB.cacheLayer(W,H-GY+6,cc=>{cc.translate(0,-(GY-6));paintGround(cc)},{k:DEC_T.k})),0,GY-6,W,H-GY+6)}
     else if(live){paintGround(c);paintOffer(c,o.noSonneur)}else c.drawImage(L.ground,0,GY-6,W,H-GY+6);
     /* veines des racines du sol : elles battent au pas de la berceuse */
     VEINS.forEach((pts,i)=>{const pu=Math.pow(.5+.5*Math.sin(t*TAU/DEC_T.pas-i*.7),3),u=(pts[pts.length-1][1]-GY)/(H-GY);c.strokeStyle='rgba('+PAL.vein+','+(.08+.32*pu)+')';c.lineWidth=1.3+u;c.lineCap='round';c.beginPath();pts.forEach((p,j)=>j?c.lineTo(p[0],p[1]-1):c.moveTo(p[0],p[1]-1));c.stroke()});

@@ -26,7 +26,8 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  if(!$('menu').hidden){LB.still.reset();return}
+  if(!$('menu').hidden){LB.mem.enter('menu');LB.still.reset();return}
+  LB.mem.enter('p'+(S.ph||1));   /* écran courant pour LB.mem : les calques qui ne servent pas à cette phase sont libérés (reconstruits à la demande) */
   if(!S.paused&&!LB.impact.hold(dt))gt+=dt;   /* arrêt sur image du coup porté (LB.impact, shared/js/27-impact.js) */
   if(!S.paused){update(dt);sfxStep()}
   /* tests : window.__lbTest.skip = n ne dessine qu'une image sur n (le bot simule des centaines de secondes ; le dessin y coûte presque tout le temps) */

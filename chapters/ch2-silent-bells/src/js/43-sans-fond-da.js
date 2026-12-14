@@ -3,8 +3,8 @@
    noms inchangés) ; le jeu garde ses règles, ses temps et ses poses. Tout ce qui ne bouge pas est pré-calculé une fois (calques de pièce, au premier
    appel de DA4()). Décor : celui de la forme I (DA3, 41-beacon-da.js), non redessiné ici. Repère de maquette : sol G = 424, centre en TX = 686 ;
    le jeu décale le tout (43-sans-fond-da-game.js). */
-const DA4=(()=>{let L=null;const bati=()=>{
-const nouvCalque=()=>document.createElement('canvas');   // un seul point de création des calques de cette phase
+const DA4=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
+const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */
 const W=960,H=540,G=424,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -675,4 +675,8 @@ const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q)},naissance,mort,planFinal,CHUTE,CLOCHE,brisure,SOL,LAMP,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,grandeCloche,chair,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,POSE1,orbAbs,anneau,etatLune,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,tempeteFile,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt,IM_};
 
 
-};return()=>L||(L=bati())})();
+};
+/* mémoire (LB.mem) : les pièces de la Sans-Fond ne servent qu'à la phase III (et au menu ouvert pendant elle) ; libérées ailleurs, reconstruites au prochain DA4(). */
+const get=()=>{LB.mem.use('sansfond');return L||(L=bati())};
+LB.mem.set('sansfond',{uses:['p3','menu'],free:()=>{L=null;TR.free()}});
+return get})();

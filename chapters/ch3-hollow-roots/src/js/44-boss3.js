@@ -19,7 +19,8 @@ const PET=['#cfe0b0','#e3d2c4','#b8c99a'],WILT=['#5a4630','#46382a','#6b5638'];
 const AMB=['rgba(255,190,80,.5)','#ffae2a','#ffe08a','#fffbea'];
 
 /* ---------- outils ---------- */
-const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+const TR=LB.mem.tracker();   /* calques des sprites du boss : suivis, libérés hors de la phase III (LB.mem) */
+const mk=(w,h)=>{const e=TR.add(document.createElement('canvas'));e.width=w;e.height=h;return e};
 function spr(x0,y0,x1,y1,paint,k){k=k||2.5;const w=x1-x0,h=y1-y0,e=mk(Math.ceil(w*k),Math.ceil(h*k)),c=e.getContext('2d');c.setTransform(k,0,0,k,-x0*k,-y0*k);paint(c);return{e,x0,y0,w,h}}
 const put=(c,s)=>c.drawImage(s.e,s.x0,s.y0,s.w,s.h);
 function smooth(pts){const p=new Path2D(),n=pts.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const s=m(pts[n-1],pts[0]);p.moveTo(s[0],s[1]);
@@ -96,7 +97,9 @@ const NECK_PTS=[[40,-12],[24,-40],[-8,-80],[-46,-108],[-72,-118],[-98,-98],[-106
 const SKULL_PTS=[[14,-4],[2,-16],[-22,-19],[-42,-9],[-60,10],[-76,30],[-88,46],[-90,57],[-81,63],[-64,60],[-44,50],[-24,40],[-6,32],[10,20],[17,6]];
 const PLATE_PTS=[[-2,-15],[-22,-18],[-41,-9],[-59,10],[-77,32],[-89,49],[-84,52],[-68,38],[-50,24],[-32,13],[-14,3]];
 let SP=null;
-function build(){const s={};
+const need=()=>{LB.mem.use('c3-boss');if(!SP)build()};   /* chaque accès : reconstruit si LB.mem a libéré les sprites */
+LB.mem.set('c3-boss',{uses:['p3','menu'],free:()=>{SP=null;TR.free()}});
+function build(){LB.mem.use('c3-boss');const s={};
   const lT=nrm([.12,-1]),lN=nrm([.45,-1]),lH=nrm([.7,-.75]);
   /* torse : racines tressées en côtes, épaule et cuisse en masses, mousse sur l'échine */
   const torso=(open)=>spr(-185,-335,190,-150,c=>{const p=smooth(TORSO_PTS),box=[-172,-320,350,156];
@@ -190,7 +193,7 @@ function leg(c,A,F,D,far,S,t){const P=far?BARKF:BARK,l=[.15,-1];const r=ik(A,[F[
 
 /* pose par défaut du cerf ; tout est surchargé par les scènes */
 function stagPose(o){return Object.assign({x:700,y:498,sc:SC,bx:0,drop:0,pitch:0,neck:0,head:0,feet:{},pal:2,bloom:0,open:0,grow:0,eyes:1,vein:0,rage:0,jaw:0,ear:0,antN:null,lie:0,t:0,ink:0,moss:1,trail:0},o||{})}
-function drawStag(c,S){if(!SP)build();const t=S.t;
+function drawStag(c,S){need();const t=S.t;
   c.save();c.translate(S.x,S.y);c.scale(S.sc,S.sc);
   /* ombre au sol */
   c.fillStyle='rgba(0,0,0,.34)';c.beginPath();c.ellipse(10+S.bx,4,190,16,0,0,TAU);c.fill();
@@ -266,7 +269,7 @@ function arm(c,sh,el,fi,dir,open,P,t,vein,dig){const sd=fi[0]<sh[0]?-1:1,K=armIK
   c.restore()}
 function stumpPose(o){return Object.assign({x:700,y:474,t:0,lift:0,shake:0,lean:0,rise:0,antRise:0,eyes:1,vein:0,crack:0,split:0,armL:null,armR:null,trail:0,tear:0,alpha:1},o||{})}
 const CRACKS=(()=>{const r=rnd(909),C=[];for(let i=0;i<6;i++){let x=-90+i*36+r()*10,y=-200+r()*20;const P=[[x,y]];for(let k=0;k<8;k++){x+=(r()-.5)*26;y+=18+r()*10;P.push([x,y])}C.push(P)}return C})();
-function drawStump(c,S){if(!SP)build();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos(t*47)*S.shake*.6;
+function drawStump(c,S){need();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos(t*47)*S.shake*.6;
   c.save();c.translate(S.x+sx,S.y+sy-S.lift+S.rise);
   /* sort de terre : coupé au niveau du sol */
   if(S.rise>0){c.beginPath();c.rect(-400,-900,800,900-S.rise+8);c.clip()}
@@ -301,9 +304,9 @@ function breakEdge(c){const r=rnd(515);
   /* la sève suinte de la plaie */
   [[2,26],[5,40],[8,22],[11,34]].forEach(([i,l])=>{const q=lo[i];if(!q)return;c.strokeStyle='rgba(150,176,70,.75)';c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.moveTo(q[0],q[1]);c.quadraticCurveTo(q[0]+3,q[1]+l*.5,q[0]+1,q[1]+l);c.stroke();c.fillStyle='rgba(185,207,90,.85)';c.beginPath();c.arc(q[0]+1,q[1]+l+1,2.2,0,TAU);c.fill()});
   c.strokeStyle=RIM(.55);c.lineWidth=1.4;c.beginPath();zig.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
-function piece(c){/* le morceau arraché : coin de couronne et bois gauche */c.save();c.clip(WEDGE);put(c,SP.stump);c.restore();c.save();c.beginPath();c.moveTo(-8,-150);c.lineTo(-30,-262);c.lineTo(-52,-246);c.lineTo(-64,-276);c.lineTo(-96,-250);c.lineTo(-90,-150);c.closePath();c.clip();put(c,SP.frontAntL);c.restore();/* le bois s'est brisé au ras : il ne reste qu'un chicot */
+function piece(c){need();/* le morceau arraché : coin de couronne et bois gauche */c.save();c.clip(WEDGE);put(c,SP.stump);c.restore();c.save();c.beginPath();c.moveTo(-8,-150);c.lineTo(-30,-262);c.lineTo(-52,-246);c.lineTo(-64,-276);c.lineTo(-96,-250);c.lineTo(-90,-150);c.closePath();c.clip();put(c,SP.frontAntL);c.restore();/* le bois s'est brisé au ras : il ne reste qu'un chicot */
   c.save();c.beginPath();EDGE.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.strokeStyle='#5a4c33';c.lineWidth=4;c.stroke();c.strokeStyle=RIM(.4);c.lineWidth=1.2;c.stroke();c.restore()}
-function stumpPiece(c,x,y){if(!SP)build();/* le morceau au sol (repère du monde) : il y reste */c.save();c.translate(x,y);c.rotate(PROT);c.translate(-WP[0],-WP[1]);piece(c);c.restore()}
+function stumpPiece(c,x,y){need();/* le morceau au sol (repère du monde) : il y reste */c.save();c.translate(x,y);c.rotate(PROT);c.translate(-WP[0],-WP[1]);piece(c);c.restore()}
 const PROT=-1.5;const SHO={L:[-118,-150],R:[122,-140]};
 function shoulders(c,S){for(const k of['L','R']){const p=SHO[k],sd=k==='L'?-1:1,st=(S.sh||{})[k];if(st===0)continue;
   if(st==='torn'){/* épaule arrachée : bois blanc à vif, échardes */fillP(c,[[p[0]-sd*6,p[1]-30],[p[0]+sd*18,p[1]-22],[p[0]+sd*26,p[1]],[p[0]+sd*16,p[1]+24],[p[0]-sd*8,p[1]+28]],'#0a0806');

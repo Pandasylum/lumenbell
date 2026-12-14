@@ -10,7 +10,7 @@ const PLANES=['source','far','structure','floor','air'];
 let cur=null,store={};
 function leave(){store={};LB.da.free()}
 /* entrer dans une scène : quitter la précédente libère ses plans */
-function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene}
+function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene;LB.mem.enter(scene)}
 /* plan hors écran de la scène : make(sc) -> canvas ; refait si l'échelle sc change */
 function plane(scene,id,sc,make){enter(scene);let e=store[id];if(!e||e.s!==sc)e=store[id]={s:sc,c:make()};return e.c}
 return Object.assign({},LB.da,{PAL,SCENES,PLANES,enter,leave,plane,scene:()=>cur});

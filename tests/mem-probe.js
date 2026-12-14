@@ -7,7 +7,7 @@ const which=process.argv[2]||'all',list=which==='all'?['ch1','ch2','ch3']:[which
 const CH={
   ch1:{dir:'ch1',keys:{},phases:[1,2,3]},
   ch2:{dir:'ch2',keys:{'db-unl':'3'},phases:[1,2,3]},
-  ch3:{dir:'ch3',keys:{'lb-ch3-unl':'2'},phases:[1,2]}};
+  ch3:{dir:'ch3',keys:{"lb-ch3-unl":"3"},phases:[1,2,3]}};
 const LOOPS=+process.env.LOOPS||3,PLAY=+process.env.PLAY||4000;
 const SEUIL={heap:12,canvas:10};   // Mo de dérive tolérés entre la 1re et la dernière boucle
 const inst=()=>{
