@@ -136,7 +136,7 @@ const CINE3=(()=>{
      ['The bell fell silent. That night, villagers lost themselves in the forest.','La cloche s\'est tue. Cette nuit-là, des villageois se sont perdus dans la forêt.'],
      ['','']],
    outro:[["The Watcher has relit the light in the tower's dead lantern.",'Dans la lanterne éteinte de la tour, le Veilleur a rallumé la lumière.'],
-     ['By morning, the lost ones have their faces back. They walk home to the village.','Au matin, les égarés ont retrouvé leur visage. Ils rentrent au village.'],
+     ['By morning, the light has returned to the lost ones. They walk home to the village.','Au matin, la lumière est revenue aux égarés. Ils rentrent au village.'],
      ['They closed a ring around the enemy, so that it would never flee.',"Ils firent cercle autour de l'ennemi, pour qu'il ne s'enfuie jamais.",1],
      ['The one who sang was a Bellringer. He rings the bell, and will never leave the tower.','Celui qui chantait était un Sonneur. Il sonne la cloche, et ne quittera plus la tour.'],
      ['Deep in a land the cold has sealed off from the world, another tower is failing.',"Tout au fond d'une contrée que le froid a fermée au monde, une autre tour faiblit."],

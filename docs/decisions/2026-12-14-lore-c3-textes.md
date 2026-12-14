@@ -1,0 +1,9 @@
+# 2026-12-14 · Lore et textes du C3
+
+Validé par Kevin le 14 déc. :
+- Outro plan 2 : « Au matin, la lumière est revenue aux égarés. Ils rentrent au village. » (plus de « visage »).
+- Titre du Chapitre IV : Frostbound (EN et FR), remplace « Givre » dans LORE.md et le glossaire.
+- Défaite de la phase II : « La Ramure garde le dernier son du Veilleur. » (comme P1 et P3).
+- Carte de fin P2 inchangée (« sous les profondeurs » conservé).
+- Définitions ajoutées (LORE § 3, glossaire) : villageois, Égarés, chef du village, Ramure, Bois-Sourd. À confirmer par le projet Lore.
+- Glossaire : Trial by Earth renseigné.
