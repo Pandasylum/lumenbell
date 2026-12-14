@@ -46,6 +46,11 @@ T.sw3g=.32;T.sw3w=.4;T.sw3=.3;
 T.fyt=.45;T.fyg=.15; /* fureur : annonce d'un jet, pause entre deux jets */
 T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; /* phase I : étourdissement fixe après un coup de marteau (non dernier / dernier), un souffle, une fureur ; le Veilleur a le temps de bloquer le coup suivant */
 const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâce) pour la difficulté en cours */
+/* Série en cours (arrêts, parfaits) : un parfait = arrêt dans la fenêtre perf du geste ; un critique (série entière parfaite) fait 2 au contre (LB.hitDmg), jamais sous le PV d'une rage (LB.bossDmg). Remise à zéro au début de chaque tour du Colosse. */
+const PF={n:0,p:0};
+function stopsPf(p,o){const ok=LB.hero.stops(p,o);p.pfq=ok&&LB.hero.perfect(p);return ok}
+function stoppedPf(p,h){PF.n++;if(p.pfq){p.pfq=false;PF.p++;LB.feats.perfect()}LB.hero.stopped(p,h)}
+function pfDmg(base,hp,rages){const n=LB.bossDmg(hp,rages,LB.hitDmg(base,LB.perfSeries(PF.n,PF.p)));PF.n=PF.p=0;return n}
 const DMG_GRAB=1,DMG_BLOCK=1,DMG_SWORD=1,DMG_ORB=1,DMG_FLAME=1,DMG_STAB=1,LIFT_MAX=170;
 const DISPLAY=LB.FONT.display;
 

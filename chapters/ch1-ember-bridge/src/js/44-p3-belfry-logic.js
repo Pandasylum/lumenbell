@@ -131,6 +131,7 @@ function rUlt(lv){
   rLaunch(rPickFrom(R.healed?allPool():BASE),{ult:u,lv});
 }
 function rNext(){
+  PF.n=PF.p=0;
   if(R.bhp<=LB.BOSS_RULES.finalHp&&!R.u1)return rUlt(1);
   if(R.bhp<=DIFF.bd.rages3[0]&&!R.u5)return rUlt(5);
   if(DIFF.bd.rages3[1]&&R.u5&&!R.u55&&R.bhp<=DIFF.bd.rages3[1])return rUlt(55);
@@ -156,7 +157,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=LB.hero.stops(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
+  const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
   h.ok=ok;if(h.k!=='bomb')sSpell(h.k);
   const gx=heroFlip()?PX-116:GUARD[0];
   const bi=h.k==='bomb'?a.hits.filter(x=>x.k==='bomb').indexOf(h):0;
@@ -168,7 +169,7 @@ function rResolve(h){
     qRing(gx,GUARD[1]);qBurst(gx,GUARD[1],26,['#bfeaff','#6fd3ff','#ffffff','#ffc15a']);
     
     sBlock();
-    LB.hero.stopped(p);
+    stoppedPf(p);
     rMelt(px);
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{
@@ -217,13 +218,13 @@ function rDamage(k,c){
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
     }
-    R.bhp=Math.max(1,R.bhp-1);
+    R.bhp=Math.max(1,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));
     if(c&&c.lv===5)R.u5=true;
     if(c&&c.lv===55)R.u55=true;
     say(_('The bell calls down the lightning on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
     return;
   }
-  R.bhp=Math.max(0,R.bhp-1);R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
+  R.bhp=Math.max(0,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
   if(k==='bell')R.dizzy=R.time+1.3;
   /* Pas de mot : l'effet se voit et s'entend, propre à chaque contre. Le rayon et les comètes frappent le torse, là où le rendu les dessine ;
      l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 56-p3-belfry-render.js). */

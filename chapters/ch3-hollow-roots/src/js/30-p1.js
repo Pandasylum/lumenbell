@@ -73,7 +73,7 @@ function hurt(th){S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=g
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (40-draw.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
-  if(perfect)S.perfects++;
+  th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
   /* Semis (Difficile) : épine ou liane bloquée = une graine ; blocage parfait = elle brûle ; 2 graines au plus */
   if(S.dk==='hard'&&(th.k==='thorn'||th.k==='liane'||th.k==='lianeB')){
     if(perfect)S.burn={t:gt,x:hx+70};
@@ -131,15 +131,16 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   if(S.ph===3){counter3(ser);return}
   if(S.ph===2){const last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'ult':ser.rage?'rage':CN2[last.sp]||'onde',big=kind==='rage'||kind==='ult',R=P2.riposte,t0=(last.sp==='boule'&&!big?Math.max(gt,last.ti):gt)+(big?P2.lag.rage:(last.sp==='boule'&&ser.th.some(x=>x.res==='miss')?P2.lag.bouleRate:P2.lag[last.sp])||.25);
     const ct=big?null:D2.ctrTime(kind);   /* sort simple : son contre touche à ct.hit, avec le coup porté commun (arrêt sur image) */
-    S.cnt={t0,cn:kind,ser,dmg:R.dmg,hit:false,hitAt:ct?ct.hit:big?R.hitBig:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
+    S.cnt={t0,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ct?ct.hit:big?R.hitBig:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
     S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]};
     if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (40-draw.js) */
     if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (42-draw2.js) */
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
-  const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:R.dmg,hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
+  const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
   S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
-function damage(n){S.bossHp=Math.max(0,S.bossHp-n);if(!(S.ph===1&&S.cnt&&S.cnt.cn==='fin'))S.flashHit=1;   /* dernier assaut de la phase I : l'éclat vient avec l'explosion du bouclier (drawOver) */
+function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);S.bossHp=Math.max(0,S.bossHp-n);   /* jamais sous le PV d'une rage */
+  if(!(S.ph===1&&S.cnt&&S.cnt.cn==='fin'))S.flashHit=1;   /* dernier assaut de la phase I : l'éclat vient avec l'explosion du bouclier (drawOver) */
   S.shake=Math.max(S.shake,13);
   hud();
   /* la chute : cinématique de fin (40-draw.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */

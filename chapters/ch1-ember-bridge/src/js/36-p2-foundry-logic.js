@@ -66,6 +66,7 @@ function qPick(){
 function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=DIFF.hard?rand(DIFF.waitMin,DIFF.waitMax):rand(.8,1.4)}
 function qTurn(){
   const b=Q.boss;
+  PF.n=PF.p=0;
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=DIFF.q2?['claws','wings','rocks','roar']:['claws','wings','rocks'];Q.chainMiss=false;
     qRage(1.3,'chain');
@@ -111,12 +112,12 @@ function qRoar(label,n){
 function qResolve(h){
   const p=Q.pl,a=Q.atk;
   /* Difficile : les rochers (cris et attaque) laissent une marge de plus pour esquiver, car leur rythme est irrégulier */
-  const ok=LB.hero.stops(p,{graceAdd:DIFF.hard&&(h.k==='fall'||h.k==='rock')?DG.wide:0});
+  const ok=stopsPf(p,{graceAdd:DIFF.hard&&(h.k==='fall'||h.k==='rock')?DG.wide:0});
   h.ok=ok;sSpell(h.k);
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
-    LB.hero.stopped(p);
+    stoppedPf(p);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
     sDodge();
   }else{
@@ -166,7 +167,7 @@ function qFinal(){
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
-  Q.bhp=Math.max(0,Q.bhp-1);Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
+  Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
   const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
   if(k==='beam')sOrbHit();

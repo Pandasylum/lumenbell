@@ -6,14 +6,14 @@
    l'attaque suivante : min(base, max(min, écart − marge)).
    Gestes : block (bloquer, tapoter), dodge (esquiver), hold (bloquer tenu : la garde dure tant que le bouton est tenu, avec une
    endurance drain / regen par seconde ; épuisée, récupération broken). L'action dure act × m, la récupération rec × rm (m, rm :
-   difficulté, LB.diff.cur) ; un arrêt appuyé moins de perf × m avant l'impact est parfait.
+   difficulté, LB.diff.cur) ; un arrêt appuyé moins de perf avant l'impact est parfait (perf = 0,13 s, le même dans les trois difficultés : décision Kevin du 14 déc. 2026 ; Difficile : fenêtre 0,25 s, m = 0,75).
    Réglages propres à une attaque (fenêtre courte du souffle, marge de plus en Difficile) : jamais ici, le chapitre les passe à
    LB.hero.stops(p, {win, grace, graceAdd}) et LB.hero.hurt(p, écart, {dur, min}). Noms d'état gardés (p.s, p.t, p.rd, p.rk, p.deny,
    p.at) : lus par le dessin et par les tests. Durées en secondes, reprises telles quelles des deux chapitres. */
 LB.HERO_T={
-  block:{act:.333,rec:.7,grace:.06,perf:.08},
-  dodge:{act:.333,rec:.7,grace:.05,perf:.08},
-  hold:{act:.333,rec:.7,grace:.06,perf:.08,drain:.36,regen:.38,broken:.9},
+  block:{act:.333,rec:.7,grace:.06,perf:.13},
+  dodge:{act:.333,rec:.7,grace:.05,perf:.13},
+  hold:{act:.333,rec:.7,grace:.06,perf:.13,drain:.36,regen:.38,broken:.9},
   release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   /* tenir puis relâcher (Chapitre III) : tenir min s charge la lumière ; une fois chargé, on relâche à tout moment jusqu'à la fatigue (fatigue s de tenue continue, la même table dans tous les chapitres, selon la difficulté : le dôme cède, il faut relâcher). Un relâcher plus court ne repousse rien */
   deny:.25,                                         /* appui refusé : durée du retour rouge */
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
@@ -23,7 +23,7 @@ LB.HERO_T={
 LB.HERO_DIFF={
   easy:{hp:6,m:2,rm:1},
   normal:{hp:4,m:1,rm:1},
-  hard:{hp:3,m:.6,rm:1.2},
+  hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
 };
 LB.diff={
@@ -38,7 +38,7 @@ LB.hero={
   create(){return{s:'ready',t:0,deny:0,at:-9,rd:0,rk:'',g:'block',held:false,stam:1}},
   /* durées du geste g pour la difficulté en cours */
   dur(g){const H=LB.HERO_T[g||'block'],d=LB.diff.cur,m=d.m,rm=d.rm||1;
-    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf*m,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
+    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   /* appui : en ready, lance l'action (renvoie vrai, `now` = date de l'appui pour le parfait) ; sinon deny */
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}
