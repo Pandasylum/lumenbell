@@ -17,7 +17,8 @@ const DG={
 /* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol = une seule poche de sève qui grandit pendant tell.lead s et crève à l'impact
    (principe du geyser du C1, retour Kevin 14 déc. 2026) ; pale : part de l'annonce après laquelle son cœur pâlit ; grow : la racine ou la ronce jaillit en grow s et culmine pile au coup ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.45,pale:.66},grow:.12,
+const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sillon de sève de l'ultime P2, du bâton à la racine, de furrow[0] à furrow[1] s avant l'impact (remis le 14 déc. 2026 : « on voyait venir ») */
+  
   v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
   bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
   vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6},   /* vc : voile du cerf (même lecture que v3) ; bond : un cerf de la harde part bond s avant le coup de sabot qu'il porte */

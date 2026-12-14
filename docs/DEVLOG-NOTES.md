@@ -730,3 +730,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-14 · c3-annonce-sol
 - Chapitre III : chaque attaque qui sort du sol a désormais un seul signe, une poche de sève qui s'ouvre sous le point d'impact et crève pile au coup.
 - Rage des égarés : une ronce tressée sort de terre et monte en colimaçon, puis lance ses épines (et une rose à laisser passer) une à une vers le Veilleur, avec le temps de la voir grimper entre deux tirs.
+- Chapitre III : les pousses du Semis grandissent de nouveau depuis leur gland, et la sève qui court sous terre jusqu'au point d'impact est revenue (ultime du chef, réveil de la souche).

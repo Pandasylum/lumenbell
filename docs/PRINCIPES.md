@@ -12,6 +12,7 @@ Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne 
 
 ## Sorts, rages, contres, rendu
 - Un sort vient du boss, un geste = une chose qui arrive. Le joueur doit comprendre vite s'il faut taper, tenir ou relâcher, par l'image et par le son.
+- Attaque qui sort du sol : elle s'annonce par un sillon visible ou une pousse qui progresse jusqu'au point d'impact et culmine au coup (on la voit venir), jamais par un surgissement d'un coup (Kevin, 14 déc. 2026).
 - Aucune aide ajoutée : pas de halo, d'arc, d'anneau, de repère sur le Veilleur ou sa lanterne. Le signal est porté par le sort lui-même.
 - Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire.
 - L'échec d'un « tenir » est la continuité du sort en cours, jamais un effet ajouté.
