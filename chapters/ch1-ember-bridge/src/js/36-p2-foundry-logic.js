@@ -18,7 +18,7 @@ const QAH={
   wings:{hits:[{k:'wave',at:.95},{k:'wave',at:1.5},{k:'wave',at:1.85},{k:'wave',at:2.6},{k:'wave',at:2.95}],cn:'head',get name(){return _('Wing barrage','Barrage d\'ailes')}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.6},{k:'fire',at:2.2}],cn:'beam',get name(){return _('Debris and fireball','Débris et boule de feu')}}
 };
-function qNew(){
+function qNew(){LB.feats.phase(1,2,featRun());
   return{mode:'intro',t:0,time:0,lt:0,php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
     enraged:false,rn:0,rend:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
@@ -126,7 +126,7 @@ function qResolve(h){
 }
 function qHurt(k){
   const p=Q.pl;Q.sideT=-9; /* un coup reçu interrompt le pas de côté (dessin seulement) */
-  Q.php=Math.max(0,Q.php-1);Q.taken++;Q.shake=reduce?0:13;Q.hurt=.35;Q.hitstop=.07;sHurt();
+  Q.php=Math.max(0,Q.php-1);Q.taken++;LB.feats.hit(k);Q.shake=reduce?0:13;Q.hurt=.35;Q.hitstop=.07;sHurt();
   qBurst(QH[0],QH[1],26,['#ff8a4a','#ffc15a','#ff5252']);
   if(Q.php<=0){p.s='down';p.t=0;Q.mode='lost';sFall();Q.endIn=1.3;say(_('Struck down at the bottom of the Foundry. Defeat.','Terrassé au fond de la Fonderie. Défaite.'))}
   else{
@@ -208,7 +208,7 @@ function qFinalStep(c){
       qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
     }
   });
-  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';Q.lt=0;say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
+  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
 }
 function qBoss(dt){
   const b=Q.boss;b.t+=dt;

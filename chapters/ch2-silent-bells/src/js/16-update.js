@@ -78,6 +78,8 @@ function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?
 function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};LB.feats.unlock('k-riposte');S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
   const p=S.pat;S.pat=null;
+  // hauts faits : un sort marqué fx (Marée montante, Tempête de cloches) dont tous les éléments sont arrêtés, sans coup (« sans être touché », Normal ou plus)
+  for(const id of new Set(p.ths.map(x=>x.fx).filter(Boolean)))if(p.ths.filter(x=>x.fx===id).every(x=>x.res==='ok'))LB.feats.award(id);
   // final assault of phase II (glas): no riposte; the Finish comes once enough glas are countered (total count), otherwise the glas start again
   if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(1);return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before

@@ -37,7 +37,9 @@ function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,pa
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
 const learnFresh=()=>({ok:false,misses:0,th:null,t:0,first:false});
 function resetPhaseState(){Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,p4glas:null,wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
-function enterPhase(id,o){o=o||{};
+/* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase (rang gpOf : 1 la Voix, 2 le Roi de rouille, 3 le Phare) */
+const featRun=()=>({dk:S.dk==='easy'?'easy':S.d.hard?'hard':'normal',trial:!!S.d.trial});
+function enterPhase(id,o){o=o||{};LB.feats.phase(2,gpOf(id),featRun());
   S.phase=id;S.form=1;S.bossMax=id===3?S.d.bd.hp3:S.d.bd.hp;S.bossHp=S.bossMax;S.hp=o.first?S.hpMax:LB.healFor(S.d.heal,S.hpMax,S.hp);   // heal rule shared: true = full refill, a number = that many HP capped at the starting HP (trial: +1)
  resetPhaseState();S.learn=learnFresh();   // learning the hold: only when phase III starts after the intro or through the Phase button (never at a retry)
   hud();playCine(id,'in',()=>introCard(id));
@@ -46,7 +48,8 @@ function introCard(id){S.mode='card';const P=PH[id];showCard({eye:P.eye(),title:
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.nextAt=gt+1.1;setTheme(S.phase);try{$('ward').focus({preventScroll:true})}catch(e){};hud();say(PH[S.phase].head())}
 function phaseCleared(){
   MUSIC.stop();const id=S.phase;
-  if(id===3&&S.form===1){playCine(3,'p2',()=>{S.form=2;S.bossHp=S.bossMax;resetPhaseState();hud();beginPlay()});return}
+  if(id===3&&S.form===1){if(!LB.feats.hits())LB.feats.award('2-head');playCine(3,'p2',()=>{S.form=2;S.bossHp=S.bossMax;resetPhaseState();hud();beginPlay()});return}
+  LB.feats.won(2,gpOf(id),{hp:S.hp,final:id===3});   // phase gagnée : « sans être touché », une seule vie, défaites, fin du chapitre et Épreuve (la phase III : forme II)
   LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1),Math.min(3,gpOf(id)+1))));
   if(id===3){playCine(3,'out',()=>clearedCard(3));return}
   const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (CINE_V.ko)
@@ -84,7 +87,7 @@ function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   showCard(o);
 }
 /* retry: from the start of the phase; in phase III that is form I, even after a defeat in form II (as in Ember Bridge) */
-function retryPhase(){S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=null;S.form=1;S.mode='card';hud();beginPlay()}
+function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=null;S.form=1;S.mode='card';hud();beginPlay()}
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();

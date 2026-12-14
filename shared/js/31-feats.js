@@ -6,6 +6,11 @@
    API : LB.feats.unlock(id) (renvoie vrai au premier déblocage, puis la cloche en combat), LB.feats.add(compteur,n), LB.feats.state(),
    LB.feats.gesture(geste) (appelé par LB.hero.stopped et le « reflet laissé passer » du Chapitre II), LB.feats.toast(id),
    LB.feats.busy (fonction du chapitre : vrai pendant ses cinématiques de combat ; la cloche attend), LB.feats.hall(canvas, info) (carillon du hub).
+   Conditions (lot 2) : suivi de l'essai en cours en mémoire de la page (rien d'écrit avant un déblocage ou un compteur). Le chapitre annonce :
+   phase(chap,n,{dk,trial}) à chaque départ d'essai d'une phase (dk easy/normal/hard ; n = rang de la phase dans le chapitre) ; hit(genre) à chaque coup reçu ;
+   spoil(genre) pour un raté qui n'est pas un coup (reflet esquivé) ; award(id) quand il a jugé lui-même une condition propre (sort ou rage traversé sans coup) ;
+   lost(chap,n) à une défaite ; won(chap,n,{hp,final}) à la victoire d'une phase (final : dernière phase du chapitre) ; hits() = coups reçus depuis phase().
+   Tables : PHF (phases et genres de coups exclus), CHF (fin, Difficile, Épreuve par chapitre) ; un chapitre de plus = une entrée dans CHAPS, CHF, PHF.
    Rendu dans la DA du C1 : aplats mats (base, assise claire, ombre, lèvre), liseré clair côté lumière, touches de pinceau clippées dans la forme,
    aucune lueur. Seule chaleur : le bronze des cloches rallumées. Rien ne tourne au repos. */
 LB.FEATS=[
@@ -260,16 +265,60 @@ function hall(cv,info){const cx=cv.getContext('2d'),SL=[],sw={};let sel=-1,raf=0
     close(){on=false;cancelAnimationFrame(raf);raf=0;for(const k in sw)delete sw[k];bg=null;cv.width=cv.height=1},   // calques libérés
     layout(){if(on)layout()},texts,
     count(){const s=read();return{got:LB.FEATS.reduce((n,f)=>n+tiersOf(f,s),0),all:LB.FEATS.reduce((n,f)=>n+(f.tiers?f.tiers.length:1),0)}}}}
+/* ---------- conditions : suivi de l'essai en cours (décision docs/decisions/2026-12-14-hauts-faits.md) ----------
+   « Sans être touché » ne compte qu'en Normal ou plus (award, won) ; un haut fait se gagne toujours en réessayant : phase() remet les coups à zéro. */
+const CHAPS=[1,2,3];   // chapitres sortis
+const CHF={1:{end:'1-flame',hard:'1-horns',trial:'1-trialF'},2:{end:'2-tower',hard:'2-jelly',trial:'2-trialW'},3:{end:'3-antlers',hard:'3-roots',trial:'3-trialE'}};   // fin, fin en Difficile, Épreuve ; l'Épreuve du Chapitre III n'existe pas encore
+/* victoire de la phase n du chapitre c : [haut fait, genres de coups exclus] ; sans genre : aucun coup reçu de la phase ; avec : aucun de ces genres (coup reçu ou raté déclaré par spoil) */
+const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible']],'1:3':[['1-bell']],
+  '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[],
+  '3:1':[['3-nine']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump']]};
+const CNT={tally:[100,500,1000],streak:50,relit:20};   // coups arrêtés (paliers), série d'affilée, défaites avant la victoire
+const RUN={ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,fell3:false};
+const flag=k=>{const s=read();if(s.n[k]!==1){s.n[k]=1;save(s)}};
+const flags=p=>{const n=read().n;return CHAPS.filter(c=>n[p+c]===1).length};
+function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
+  F.unlock(C.end);flag('fin'+c);F.unlock('L-spires',flags('fin'));
+  if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
+  if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
+    if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
+/* Toutes les cloches : tous les autres hauts faits (sauf Carillon de nuit), tous paliers. Se rééteint quand un chapitre en ajoute (grant faux : sans la rallumer) */
+function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
+  const full=LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'||tiersOf(f,s)>=(f.tiers?f.tiers.length:1)),was=litOf(f0,s);
+  if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 /* ---------- API ---------- */
 LB.feats={MT,NT,
   state(){return read()},
   /* premier déblocage (ou palier suivant d'un cumulatif, tier = paliers atteints) : mémorise, émet FT.ev, sonne la cloche en combat */
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
     if(now<=was)return false;s.got[id]=now;save(s);
-    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);return true},
+    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);if(id!=='L-allbells')syncAll(true);return true},
   add(k,n){const s=read();s.n[k]=(+s.n[k]||0)+(n==null?1:n);save(s);return s.n[k]},
-  gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id)},
+  /* geste réussi (LB.hero.stopped) : haut fait de compétence, compteur de coups arrêtés (paliers), série d'affilée (Normal ou plus) ; un reflet laissé passer n'est ni l'un ni l'autre */
+  gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
+    const t=LB.feats.add('tally',1),i=CNT.tally.indexOf(t);if(i>=0)LB.feats.unlock('L-tally',i+1);
+    if(RUN.dk!=='easy'&&++RUN.streak>=CNT.streak)LB.feats.unlock('V-series')},
+  phase(chap,n,o){o=o||{};RUN.ph=n;RUN.dk=o.dk||'normal';RUN.trial=!!o.trial;RUN.hits=0;RUN.kinds={};if(n===1){RUN.runHits=0;RUN.denied=0}},
+  newRun(){RUN.fell3=false},   // nouvelle partie choisie dans le menu (pas un « Recommencer » d'Épreuve) : « Revenant » repart de zéro
+  hit(kind){RUN.hits++;RUN.runHits++;RUN.streak=0;if(kind)RUN.kinds[kind]=(RUN.kinds[kind]||0)+1},
+  spoil(kind){if(kind)RUN.kinds[kind]=(RUN.kinds[kind]||0)+1},
+  hits(){return RUN.hits},
+  denied(){if(RUN.trial&&RUN.ph)RUN.denied++},   // appui refusé (lanterne rouge), appelé par LB.hero.press
+  award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
+  lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
+  won(chap,n,o){o=o||{};
+    if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
+    if(o.hp===1)LB.feats.unlock('V-thread');
+    if((+read().n['def-'+chap+'-'+n]||0)>=CNT.relit)LB.feats.unlock('L-relit');
+    if(o.final)finish(chap)},
+  /* intro ou outro vu jusqu'au bout (LB.cine, sans Passer) : kind 'intro' ou 'outro', chapitre = LB.id */
+  tale(kind){const c=+(/\d+/.exec(LB.id)||[0])[0];if(!CHAPS.includes(c))return;flag('tale'+c+kind);const n=read().n;
+    if(CHAPS.every(x=>n['tale'+x+'intro']===1&&n['tale'+x+'outro']===1))LB.feats.unlock('V-tale')},
+  /* « Réinitialiser les hauts faits » (réglages du hub) : efface cloches et compteurs ; la progression du jeu reste */
+  reset(){save({got:{},n:{}});RUN.streak=0;try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{reset:true}}))}catch(e){}},
+  sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
   busy:null,hall,
   title(id){const f=byId(id);return f?say(titleOf(f,read())):''}};
+LB.feats.sync();   // une cloche « Toutes les cloches » rallumée avant l'ajout d'un chapitre se rééteint dès le chargement
 }

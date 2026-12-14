@@ -203,6 +203,7 @@ jobs:
           t node help.js
           t node announce.js --shared
           t node cine.js
+          t node feats.js
       - name: menu-layout
         working-directory: tests
         run: |

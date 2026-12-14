@@ -358,7 +358,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
     T.push(th)}}/* a dodge aimed at a reflection: no extra recovery; the reflection turns round behind the Watcher, becomes solid and
    comes back as a real attack once he can dodge again (action + recovery + DG.backWin). Dodging a reflection is not a fault:
    the series stays clean unless the Watcher takes the returning blow (the 'hit' branches of update() set pat.ok=false) */
-function fooled(th){th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool');say(_('You dodged a reflection.','Tu as esquivé un reflet.'));
+function fooled(th){LB.feats.spoil('fooled');th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool');say(_('You dodged a reflection.','Tu as esquivé un reflet.'));
   S.pl.fr=1;   // the recovery after this action is halved (plStep)
   S.dodgeFlash=gt;const c=PT(),nt={k:'back',t0:gt,tl:gt+VOICE_FX.ring.t,ti:gt+c.act+c.rec*DG.foolRec+DG.backWin,real:true,pat:th.pat};th.pat.ths.push(nt);S.threats.push(nt);
   // the returning reflection is a real impact like the others: never closer than VX.gap to one still to come (pushed back, never dropped)
@@ -936,7 +936,7 @@ function P3(stage,f,b,final,rage){
   // the King's wave (hold), crossing the reef like the beam
   const kwave=()=>{const K=SP.kwave,ts=t+K.ts*TL*f,D=K.D*f,th={k:'kwave',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+R)/1000,real:true,hold:true};T.push(th);t=ts+D+K.after*f;sp='kwave';return th};
   // rage, the rising tide: the wave (hold), then reef spikes rise in its wake as it ebbs (taps) (kept in the rotation)
-  const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1});T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1});t=e+P.spike2*f+P.after*f;sp='tide'};
+  const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;w.fx='2-lowtide';T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});t=e+P.spike2*f+P.after*f;sp='tide'};
   // rage 1, Night of the Lighthouse (refonte 1 Dec 2026, BEACON_FX.night): he dives (`dive`), black; the lamps prowl under the water and leap out one by one,
   // each lights `lit` s before its bolt (taps, as before); then a sweep skimming the water (hold) and a wall of water (new hold, crossing like the wave); he rises during the wall
   const wall=(Z,t00)=>{const ts=t+Z.ts*TL*f,D=Z.D*f;T.push({k:'wall',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+R)/1000,real:true,hold:true,night:1,dive:t00});t=ts+D+Z.after*f};

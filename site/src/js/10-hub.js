@@ -77,7 +77,9 @@ const HUB_T={
 const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
-  {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()}
+  {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
+  /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
+  {id:'resetFeats',type:'hold',label:['Reset feats','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
    difficultés terminées et déblocages, records, drapeaux « intro vue », tours fêtées. Gardées : langue (lb-lang), réglages (lb-snd,
@@ -318,10 +320,15 @@ function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('
   else{featHall.close();try{$('featBtn').focus({preventScroll:true})}catch(e){}}}
 /* Veille : HUB_T.feats.vigil s sans aucun appui (doigt, souris, clavier, molette), hub affiché et page visible */
 let idleAt=performance.now();
-function vigil(){const F=HUB_T.feats,poke=()=>{idleAt=performance.now()};
+let vigilId=0;
+function vigilStart(){const F=HUB_T.feats;if(vigilId)return;
+  vigilId=setInterval(()=>{if(document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0},F.poll*1000)}
+function vigil(){const poke=()=>{idleAt=performance.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,poke,{capture:true,passive:true});
   document.addEventListener('visibilitychange',poke);
-  const id=setInterval(()=>{if(document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;if(LB.feats.state().got['V-vigil']){clearInterval(id);return}LB.feats.unlock('V-vigil');clearInterval(id)},F.poll*1000)}
+  if(!LB.feats.state().got['V-vigil'])vigilStart()}
+/* efface les hauts faits seuls (réglages) : la Veille peut se regagner, le panneau se referme comme pour la progression */
+function resetFeats(){LB.feats.reset();featTexts();vigilStart();settings(false)}
 /* efface la progression (RESET_T), garde la langue et les réglages ; le hub se réaffiche à l'état vierge */
 function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p));
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
