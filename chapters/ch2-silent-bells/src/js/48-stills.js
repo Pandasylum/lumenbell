@@ -11,12 +11,6 @@ function drawStill(id){
     ctx.save();ctx.translate(BELL_REST.x,BELL_REST.y);ctx.rotate(BELL_REST.r);pHead(.85,bellMarks());ctx.restore();
     const hx=BELL_REST.x-78;ell(hx,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(hx,GY,'idle',{},0)}}
 /* ---- phase II end: the hull collapsing, the opened deck, the moon ---- */
-/* the hole torn in the deck and the hull's side: the night sky, the moon, the reefs outside (k 0..1) */
-function hullHole(k){ctx.beginPath();ctx.moveTo(300,-2);const R=mulberry(29),n=9;for(let i=0;i<=n;i++){const x=lerp(300,W+2,i/n),y=k*(160+Math.sin(i*1.7)*40+R()*40);ctx.lineTo(x,y)}ctx.lineTo(W+2,-2);ctx.closePath()}
-function hullSky(k){ctx.save();hullHole(k);ctx.clip();
-  DA3().ciel(ctx,rt,0,-110);   // décor A19 (lune, nuages, Phare de pierre…) vu par la brèche
-  ctx.restore();
-  ctx.strokeStyle='#0d0907';ctx.lineWidth=6;hullHole(k);ctx.stroke()}
 /* the moonlight falling through the hole onto the King */
 /* the King on his knees (sink 0..45) */
 function kingKneel(sink){ctx.save();ctx.translate(700,GY);ctx.rotate(.08*sink/45);ctx.translate(-700,-GY);ctx.translate(0,sink);drawBoss1();ctx.restore()}

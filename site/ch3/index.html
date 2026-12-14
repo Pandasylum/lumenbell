@@ -2836,13 +2836,6 @@ function bell(c,x,y,s,al,jig){c.save();c.translate(x,y);c.scale(s*(1+(jig||0)),s
  c.fillStyle='rgba(120,60,10,.45)';c.beginPath();c.ellipse(0,90,50,6,0,0,7);c.fill();c.fillStyle='#ffe08a';c.beginPath();c.arc(Math.sin(TN*30)*6*(jig?1:0),94,7,0,7);c.fill();
  c.restore()}
 
-const feet=i=>[SL[i].x-10,SL[i].y];
-function rageSpread(u,t0,w){const L=feet(LD),hit={};IDS.forEach(i=>{if(i===LD)return;const F=feet(i),st=t0+Math.hypot(F[0]-L[0],F[1]-L[1])/700,q=clp((u-st)/.22,0,1);if(q<=0)return;
- const m=[lerp(L[0],F[0],.5),Math.min(L[1],F[1])-18],pts=[];for(let k=0;k<=12;k++){const p=bz2(L,m,F,k/12*q);pts.push([p[0],p[1]+((k*37)%7-3)*1.4])}
- amberLine(X,pts,w||4,1-clp((u-st-.7)/.5,0,1));if(q>=1){const v=u-st-.22;column(X,F[0],F[1],v);hitStar(X,chest(i),v,90);hit[i]=st+.22}});return hit}
-function rageRip(u,t0){IDS.forEach((i,j)=>{const S=SL[i],s=S.s*SZ[i],v=u-t0-j*.07;if(v<0||v>1.5)return;const a=1-v/1.5;
- for(let k=0;k<12;k++){const r=RN(i*13+k),x=S.x+(r-.5)*110*s+Math.sin(v*5+k)*10,y=S.y-(70+RN(k+i*3)*220)*s-v*(120+120*r);
-  if(v<.35)diamond(X,x,y,3+2*r,'rgba(185,207,90,'+a+')');else flammeA(X,x,y,4+3*r,(16+14*r)*a,Math.sin(v*4+k)*4,TN*14+k,a)}})}
 function groundRings(c,p,u,n,R){for(let i=0;i<n;i++){const q=clp((u-i*.15)/.9,0,1);if(q>0&&q<1){c.save();c.strokeStyle='rgba(255,214,120,'+(1-q)+')';c.lineWidth=10*(1-q)+1;c.beginPath();c.ellipse(p[0],p[1],40+R*q,8+R*.16*q,0,0,TAU);c.stroke();c.restore()}}}
 function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;k<n;k++){const q=k/n;pts.push([lerp(a[0],b[0],q)+(r()-.5)*46,lerp(a[1],b[1],q)+(r()-.5)*12])}pts.push(b);
  strk(c,pts,[[w*2.6,'rgba(255,190,80,'+.35*al+')'],[w,'rgba(255,224,138,'+al+')'],[w*.4,'rgba(255,255,244,'+al+')']]);return pts}
@@ -2974,7 +2967,6 @@ let IDS=[3,4,5],LD=3;
 const resT=th=>th.okT||th.mT||th.ti;
 const fadeOf=(th,t)=>th.gone==null?1:1-clp((t-th.gone)/.6,0,1);
 const cfxOf=(ser,kind)=>S.cfx&&S.cfx.ser===ser&&(!kind||S.cfx.kind===kind)?S.cfx:null;
-const invEz=y=>1-Math.cbrt(1-clp(y,0,1));
 const feetOf=i=>[SL[i].x-10,SL[i].y];
 function bandIds(t){
   if(S.mode==='intro')IDS=P1.groups[0].slice();

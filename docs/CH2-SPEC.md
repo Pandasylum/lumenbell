@@ -1,6 +1,6 @@
 # Chapitre II · Silent Bells : cahier des charges de l'harmonisation
 
-Décisions de Kevin, 27 octobre 2026. Elles priment sur le contenu actuel de `chapters/ch2-silent-bells/legacy/silent-bells.source.html` (version du 25 octobre, page complète autonome). Lore de référence : `docs/LORE.md` + ce fichier. En cas de doute : **ne pas deviner, proposer.**
+Décisions de Kevin, 27 octobre 2026. Elles priment sur l'import d'origine du 25 octobre (tag `ch2-import`, page complète autonome ; fichier retiré du dépôt). Lore de référence : `docs/LORE.md` + ce fichier. En cas de doute : **ne pas deviner, proposer.**
 
 ## Règles qui s'appliquent (identiques au Chapitre I)
 - Tout texte existe en FR et EN. **Aucun mot d'annonce à l'écran** (« Parfait ! », « Paré », « Esquivé », « Touché », « Contré », « Un reflet ! », « Trop tard », « FRAPPE ! », « TIENS ! », « Coup de grâce »…). Seules les onomatopées et les titres de phase s'affichent. Les phrases descriptives servent au lecteur d'écran.
