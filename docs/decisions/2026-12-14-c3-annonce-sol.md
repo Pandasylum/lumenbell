@@ -10,3 +10,9 @@ Règle de Kevin : un sort doit être lisible et anticipable, pas « paf dans ta 
 - Cerf : l'onde du sabot qui court jusqu'au Veilleur est le seul signe (la poche en double est retirée).
 - Concerne : rage 1 et Semis (P1), racines de l'ultime (P2), racines des rages de la souche et pousses du Semis (P3), sabots du cerf. Temps d'impact inchangés.
 - Remplace la PR 329.
+
+## Rage 1 de la phase I : la ronce en colimaçon (validée par Kevin, 14 déc. 2026, planche planches/c3-annonces-avant-apres.html)
+- Idée de Kevin : au début de la rage, l'égaré frappe le sol une fois et une seule ronce sort de terre, plantée au sol devant les égarés. Elle est faite de deux tiges tressées, au pinceau des ronces du jeu, et monte en colimaçon pendant la préparation.
+- À chaque coup, une épine (ou la rose : ne rien faire) se pose sur sa tête, puis vole une pulsation (0,45 s) et arrive pile au coup. Un seul projectile en vol à la fois. Plus d'annonce au sol pour cette rage.
+- Tirs espacés d'une demi-pulsation (`P1.rage1.step` 0,45 → 0,675 s, demande de Kevin) : la ronce grimpe entre deux tirs. Écart plus large qu'avant, aucun plancher du C1 franchi.
+- Sons : la main de l'égaré au sol (une fois), puis un son de lancer par épine ou par rose.

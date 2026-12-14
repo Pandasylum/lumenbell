@@ -37,7 +37,7 @@ const SND_FX={
   staff:[['baton-plante',.5]],mob:[['egares-gemissent',.45]],moan:[['egares-rales',.4,[.92,1.08]]],merge:[['fusion-egares',.55]],massTear:[['masse-dechire',.5]],kneel:[['chef-genoux',.45]],deep:[['sourd-profond',.4]],
   thunder:[['foudre',.5],['tonnerre',.3,1,.12]],
   /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (39-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
-     qui frappe la terre (slap, plus utilisée par la rage 1), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
+     qui frappe la terre (slap : la ronce en colimaçon de la rage 1 sort), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
@@ -62,7 +62,7 @@ function sfx(k,vol,extra){
     if(A.play(c[0],{vol:c[1]*SFX_MASTER*(vol==null?1:vol),rate:r,when:t+(c[3]||0)}))ok=true}
   return ok}
 /* quand : décalage (s) avant l'impact où le geste se voit, par sorte de menace (lancer de l'égaré) */
-const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[.6,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[RGT.grow,'sprout'],brose:[RGT.tell.lead,'launchRose']};
+const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[.6,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[P1.rage1.fly,'launchThorn'],brose:[P1.rage1.fly,'launchRose']};
 const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPetals',r1:'cR1',r2:'cR2',fin:'cFin'};
 /* la garde cède (tenue trop longue) : le verre du dôme se brise, comme au C2 */
 function guardSfx(z){if(S.crush!==z.db){z.db=S.crush;if(S.crush)sfx('domeBreak')}}   /* tout tenir qui casse (raté ou fatigue) : le dôme se brise, un seul son */
@@ -91,8 +91,9 @@ function sfxStep(){idleSfx();
     if(!th.res&&(th.k==='vill'||th.k==='hid')){
       const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
       if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
-    /* rage 1 et Semis : un seul son d'annonce par ronce, le sol gronde quand la poche de sève s'ouvre (la rose n'a pas de poche : son éclosion seule) ; la ronce jaillit (LAUNCH) */
-    if(th.k==='bram'&&!th.res&&!th.ss2&&gt>=th.ti-bramLead(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}
+    /* Semis : le sol gronde quand la poche de sève s'ouvre. Rage 1 : l'égaré frappe le sol, la ronce en colimaçon sort (une fois) ; chaque épine ou la rose part de sa tête (LAUNCH) */
+    if(th.k==='bram'&&th.seed&&!th.res&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}
+    if(th.k==='bram'&&!th.seed&&!th.i&&!th.ss1&&gt>=th.st+P1.rage1.coil.t0){th.ss1=1;if(gt<th.ti)sfx('slap')}
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;
   /* Semis (Difficile) : une épine bloquée parfaitement brûle sa graine */

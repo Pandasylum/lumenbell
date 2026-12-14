@@ -727,4 +727,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-14 · lore-c3-textes
 - À l'outro du Chapitre III, on lit « la lumière est revenue aux égarés ». La carte de défaite de la phase II reprend la forme des deux autres phases.
 ## 2026-12-14 · c3-annonce-sol
-- Chapitre III : tout ce qui sort du sol s'annonce d'un seul signe, une poche de sève qui s'ouvre sous le point d'impact, grandit sur un temps et crève pile au coup, avec un seul grondement. Dans la rage des égarés, une seule poche à la fois avance vers le Veilleur ; la rose, elle, monte sans poche.
+- Chapitre III : chaque attaque qui sort du sol a désormais un seul signe, une poche de sève qui s'ouvre sous le point d'impact et crève pile au coup.
+- Rage des égarés : une ronce tressée sort de terre et monte en colimaçon, puis lance ses épines (et une rose à laisser passer) une à une vers le Veilleur, avec le temps de la voir grimper entre deux tirs.

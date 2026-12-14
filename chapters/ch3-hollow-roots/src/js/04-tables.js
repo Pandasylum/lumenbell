@@ -49,11 +49,12 @@ const SP={p1:{
      aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jamais au « Réessayer la phase » ; on = difficultés concernées. */
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
   /* rages et dernier assaut, planche validée c3-rages (13 déc. 2026, docs/decisions/2026-12-13-c3-rages-spectaculaires.md) : chaque attaque part d'un geste d'égaré.
-     Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) : l'égaré lève le bras (lift s avant l'impact) et frappe le sol de la main (slap) au moment où la poche
-     de sève s'ouvre sous la ronce qui vient (une poche à la fois, RGT.tell) ; la ronce jaillit en RGT.grow s, sa pointe fouette le bouclier (whip = [avant, après] l'impact) ;
-     la rose (ne rien faire) n'a pas de poche : sa tige monte pendant la même pulsation et elle éclot au coup. lead = apparition du geste.
-     Lisibilité (14 déc. 2026, retour APK de Kevin) : un seul signe par coup, plus de sève qui court, de terre qui éclate sous la main ni d'annonces superposées. Ronces posées de x0 à x0-span (depuis le Veilleur), taille k. */
-  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:.9,slap:.45,whip:[.12,.18],x0:300,span:176,k:1.45},
+     Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) — proposition de Kevin (14 déc. 2026, planche c3-rage1-colimacon) :
+     au début de la rage, l'égaré frappe le sol (coil.t0) et UNE ronce sort de terre devant eux, plantée au sol à x0 du Veilleur ; elle monte en colimaçon
+     (deux tiges tressées, coil.turns tours, rayon coil.r, penchée de coil.lean vers le Veilleur) jusqu'à coil.f0 de sa hauteur coil.h à coil.t1, avant le premier coup, puis continue de grimper jusqu'au dernier tir.
+     Chaque épine (ou la rose) se pose sur sa tête load s avant de partir, puis sa tête lance une épine (ou la rose : ne rien faire) qui vole fly s et arrive pile au coup ; step = fly + une demi-pulsation
+     (Kevin : « espacer très légèrement les tirs pour laisser la ronce grimper ») : un seul projectile en vol à la fois. Plus d'annonce du sol pour la rage 1. lead = apparition. */
+  rage1:{at:1.35,step:.675,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.45,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */
