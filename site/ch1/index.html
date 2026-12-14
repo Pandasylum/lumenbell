@@ -1259,7 +1259,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mcard .tnote ul{margin:0;padding-left:18px;display:grid;gap:3px}\n'+
  '.mph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}\n'+
  '.mph button{min-width:0;display:grid;gap:0;justify-items:center;padding:8px 6px;color:var(--fg);cursor:pointer;font:inherit}\n'+
- '.mph button b{font-family:var(--font-display);font-weight:800;font-size:'+M.btnFs+';line-height:1;white-space:nowrap;color:'+c+';letter-spacing:.03em}\n'+
+ '.mph button b{font-family:var(--font-display);font-weight:800;font-size:'+M.btnFs+';line-height:1;white-space:nowrap;max-width:100%;color:'+c+';letter-spacing:.03em}\n'+
  '.mph button span{font-size:14px;color:var(--muted)}\n'+
  '.mph button:disabled{opacity:.45;cursor:not-allowed}\n'+
  '.mph[hidden]{display:none}\n'+
@@ -1494,11 +1494,13 @@ LB.menu=(()=>{
     $('mphM').setAttribute('aria-label',LB._('Choose difficulty','Choisir la difficulté'));$('mphT').setAttribute('aria-label',LB.tx(C.trial.name));
     document.querySelectorAll('#langs').forEach(e=>e.setAttribute('aria-label',LB._('Language','Langue')));
     document.querySelectorAll('#langs button[data-lang]').forEach(bt=>bt.setAttribute('aria-pressed',String(bt.dataset.lang===LB.lang.cur)));
-    LB.pause.lang();LB.settings.lang();
+    LB.pause.lang();LB.settings.lang();fitLabels();
   }
-  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;
+  function fitLabels(){if(!m)return;m.querySelectorAll('.mph button b').forEach(b=>{b.style.fontSize='';const bt=b.parentNode,cs=getComputedStyle(bt),av=bt.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>av&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}})}
+  addEventListener('resize',()=>fitLabels());
+  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
-  function show(resume){m.hidden=false;LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
+  function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
     $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;
     try{(resume?$('mResume'):m.querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
