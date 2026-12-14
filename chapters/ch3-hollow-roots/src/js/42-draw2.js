@@ -11,7 +11,7 @@ const L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
 
 const loc=(g,P)=>{const a=P.lean,x=g[0]-P.hip[0],y=g[1]-P.hip[1];return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]};
 const mk=P=>{for(const k of Object.keys(P))if(k.endsWith('G')){P[k.slice(0,-1)]=loc(P[k],P);delete P[k]}return P};
-const IDLE={hip:[0,-150],lean:.14,kN:[-40,-76],fN:[-52,0],kF:[26,-80],fF:[36,0],eN:[-70,-44],hN:[-100,-14],eF:[62,-56],hF:[64,4],hd:0,jaw:.3,eyes:1,rg:0,kneel:0,cape:0,sa:-1.72,pl:1};
+const IDLE={hip:[0,-150],lean:.14,kN:[-40,-76],fN:[-52,0],kF:[26,-80],fF:[36,0],eN:[-70,-44],hN:[-100,-14],eF:[52,-54],hF:[46,6],hd:0,jaw:.3,eyes:1,rg:0,kneel:0,cape:0,sa:-1.72,pl:1};
 const PO={
   raise:mk({hip:[0,-152],lean:.04,kN:[-44,-76],fN:[-52,0],eN:[-30,-160],hN:[20,-226],eF:[60,-70],hF:[44,-12],hd:-.12,jaw:.5,sa:-.75,pl:0}),
   lash:mk({hip:[-8,-138],lean:.34,kN:[-56,-70],fN:[-62,0],eN:[-100,-80],hN:[-150,-40],eF:[70,-40],hF:[84,10],hd:.1,jaw:.85,cape:1,sa:-2.55,pl:0}),

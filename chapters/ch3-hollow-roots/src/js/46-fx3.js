@@ -54,13 +54,24 @@ function glas(c,u){for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;c
 const SHL=[-118,-150],SHR=[122,-140];   /* épaule = le nœud de racines au flanc du tronc (pivot du bras) */
 const W2=p=>[STX+p[0],STY+p[1]];
 function armsRest(T,o){o=o||{};const f=Math.sin(T*1.1)*.15+.55;return{L:{sh:SHL,el:[-220,-100],fi:[-264,-4],dir:[-.3,1],open:f},R:{sh:SHR,el:[224,-92],fi:[268,-4],dir:[.3,1],open:f}}}
-function drawArms(c,S,A,vein){c.save();c.translate(STX+Math.sin(S.t*61)*S.shake,STY-S.lift+S.rise);c.rotate(S.lean);for(const k of['R','L']){const a=A[k];if(a)arm(c,a.sh,a.el,a.fi,a.dir,a.open,B3.BARK,S.t,vein||0,a.dig||0)}B3.shoulders(c,S);c.restore()}
+function drawArms(c,S,A,vein){c.save();c.translate(STX+Math.sin(S.t*61)*S.shake,STY-S.lift+S.rise);c.rotate(S.lean);if(S.bs)c.scale(S.bs[0],S.bs[1]);for(const k of['R','L']){const a=A[k];if(a)arm(c,a.sh,a.el,a.fi,a.dir,a.open,B3.BARK,S.t,vein||0,a.dig||0)}B3.shoulders(c,S);c.restore()}
 /* le poing vise le bouclier : coordonnées du monde → repère de la souche */
 const toS=p=>[p[0]-STX,p[1]-STY];
 
 /* la souche, scène des sorts : les blessures qui restent (couronne, bras) sont ajoutées à la pose du sort */
+/* la souche vit (SP.p3a.life) : elle respire, son poids passe d'un poing sur l'autre, elle se penche dans chaque coup (hits) puis se rassied ;
+   les poings posés au sol restent plantés dans le monde (le tronc bouge au-dessus d'eux, le coude suit par l'IK) */
+function stumpLife(S,A,T,lt,hits){const L=SP.p3a.life,b=Math.sin(T*L.br[0]),H=L.hit,R=L.rec;let dl=Math.sin(T*L.sway[0])*L.sway[1];
+  for(const ti of hits||[])dl+=-H[3]*bump(lt,ti-H[0],ti-H[1],ti+H[2])+R[2]*bump(lt,ti+H[2],ti+R[0],ti+R[1]);
+  const sx=1+b*L.br[2],sy=1+b*L.br[1],lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
+  S.lean=lean;S.bs=[sx,sy];
+  for(const k of['L','R']){const a=A[k],pl=a?cl((a.fi[1]+80)/60,0,1):0;if(!pl)continue;   /* poing levé : il suit le corps (passage fondu entre 80 et 20 px du sol) */
+    /* point du monde où le poing était posé (sans la vie), ramené dans le repère vivant : rotation inverse puis échelle inverse */
+    const w=[a.fi[0]*Math.cos(lean-dl)-a.fi[1]*Math.sin(lean-dl),a.fi[0]*Math.sin(lean-dl)+a.fi[1]*Math.cos(lean-dl)],q=[w[0]*c2+w[1]*s2,-w[0]*s2+w[1]*c2];
+    a.fi=L2(a.fi,[q[0]/sx,q[1]/sy],pl)}
+  return S}
 function sceneStump(c,lt,T,o){o=o||{};const wd=GS().wd||{},A=o.A||armsRest(T);if(wd.armR)delete A.R;
-  const S=stumpPose(Object.assign({t:T},wd.crown?{crown:1,crownFall:1}:{},wd.armR?{sh:{R:'torn'}}:{},o.S||{}));
+  const S=stumpLife(stumpPose(Object.assign({t:T},wd.crown?{crown:1,crownFall:1}:{},wd.armR?{sh:{R:'torn'}}:{},o.S||{})),A,T,lt,o.hits);
   frame(c,T,Object.assign({piece:!!wd.crown||undefined,under:wd.armR?c=>armDown(c,1):null,boss:c=>{drawStump(c,S);drawArms(c,S,A,o.vein)}},o.F||{}))}
 
 /* ---------- forme II : marche, galop, poses ---------- */
@@ -296,7 +307,7 @@ reg('semis',5.4,(c,lt,T)=>{
     nat(i,t,V){const R=V.rr[i],P=IVY[i%2],p=P[Math.max(2,Math.round(30*gr(V.tb[i])))],sq=ez(pg(t,R1-.22,R1));
       return[lerp(p[0]+(R[0]-.5)*10,HB[0]+(R[1]-.5)*40,sq),lerp(p[1]-6+(R[2]-.5)*10,HB[1]+(R[3]-.5)*60,sq),R[0]*6,V.sz[i],ez(pg(t,V.tb[i],V.tb[i]+.12))]}},
     end=vEnd(vstOf(R1)),rb=lt-end;
-  sceneStump(c,lt,T,{S:{shake:sh*2.5},A,F:{hero:heroCombo(lt,hits,H_),
+  sceneStump(c,lt,T,{S:{shake:sh*2.5},A,hits:hits.concat(R1),F:{hero:heroCombo(lt,hits,H_),
     mid:c=>{Q.h.forEach(([ti,k],i)=>{const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-.7,ti-.15),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
       if(fall>0&&fall<1)acorn(c,lerp(STX-80+i*20,x,fall),lerp(STY-300,GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
@@ -311,7 +322,7 @@ reg('semis',5.4,(c,lt,T)=>{
 reg('ronde',5.6,(c,lt,T)=>{
   const Q=DF(T3.ronde),H_=Q.H,sw=sm(pg(lt,.2,.9))*(1-sm(pg(lt,1.2,1.8))),A=armsRest(T);A.L.fi=L2(A.L.fi,[-300,-30],sw);A.R.fi=L2(A.R.fi,[290,-30],sw);
   if(H_[1]){const s2=bump(lt,H_[1][0]-.8,H_[1][0]-.4,H_[1][0]);A.R.fi=L2(A.R.fi,[300,-60],s2)}
-  sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,Q.sw?[Q.sw]:[],H_),over:c=>{
+  sceneStump(c,lt,T,{A,hits:H_.map(h=>h[1]).concat(Q.sw?[Q.sw]:[]),F:{hero:heroCombo(lt,Q.sw?[Q.sw]:[],H_),over:c=>{
     /* les feuilles mortes se lèvent et tournent autour du Veilleur en se resserrant ; tenir : la ronde quitte son cercle et s'enroule en boule (vortex) */
     H_.forEach(([a,b],w)=>vortex(c,lt,'ronde'+w,{mat:'leaf',N:40,seed:12+w*5,a:a-.45,b,birth:i=>(w?a-.6:.5)+(i%8)*.07,
       nat(i,t,V){const R=V.rr[i],lift=pg(t,V.tb[i],V.tb[i]+.6),tight=ez(pg(t,w?a-.4:1.1,b)),a0=R[0]*TAU,sp=2.2+R[1],hh=R[2]*170,Rr=lerp(300,34,tight),an=a0+t*sp*(1+tight),
@@ -327,7 +338,7 @@ reg('ronde',5.6,(c,lt,T)=>{
 reg('ves',5.4,(c,lt,T)=>{
   const Q=DF(T3.ves),taps=Q.o.map(o=>o[1]),H_=Q.G?[[Q.G[1],Q.G[2]]]:[],A=armsRest(T),dig=sm(pg(lt,.2,.7))*(1-sm(pg(lt,3.8,4.6)));for(const k of['L','R']){const a=A[k];a.fi=[a.fi[0]*.9,a.fi[1]+44*dig];a.open=lerp(a.open,.15,dig);a.dig=1}
   const burst=i=>{const o=Q.o.find(o=>o[0]===i);return o?o[1]:Q.G&&Q.G[0]===i?Q.G[1]:99};
-  sceneStump(c,lt,T,{S:{vein:dig*.4},A,vein:dig*.5,F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.X.forEach((x,i)=>{const ti=burst(i),g=pg(lt,.6+i*.08,1.0+i*.08),giant=Q.G&&Q.G[0]===i,sw=pg(lt,ti-(ti>3?.9:.5),ti)*(giant?1.6:1)*(1+.08*Math.sin(lt*30)*(ti-lt<.45?1:0));puffball(c,x,GYW+6,g,sw,lt-ti)}),
+  sceneStump(c,lt,T,{S:{vein:dig*.4},A,vein:dig*.5,hits:taps.concat(H_.map(h=>h[1])),F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.X.forEach((x,i)=>{const ti=burst(i),g=pg(lt,.6+i*.08,1.0+i*.08),giant=Q.G&&Q.G[0]===i,sw=pg(lt,ti-(ti>3?.9:.5),ti)*(giant?1.6:1)*(1+.08*Math.sin(lt*30)*(ti-lt<.45?1:0));puffball(c,x,GYW+6,g,sw,lt-ti)}),
     over:c=>{Q.X.forEach((x,i)=>{const ti=burst(i),giant=Q.G&&Q.G[0]===i;if(giant){const G1=Q.G[1],G2=Q.G[2];   /* la géante crève : le nuage de spores roule sur le Veilleur ; tenir : il est aspiré et se tasse en boule (vortex) */
         vortex(c,lt,'ves',{mat:'spore',N:46,seed:13,a:G1,b:G2,birth:()=>G1,nat(k,t,V){const R=V.rr[k],d=t-G1,v=ez(pg(t,G1,G2)),cx=lerp(x,HB[0]+10,v),cy=lerp(GYW-40,HB[1],v),sp=(20+90*Math.min(1,d*2.5))*(1-.75*pg(t,G2-.3,G2))*(.3+R[0]*.7),a=R[1]*TAU+t*(R[2]<.5?-.8:.8);
           return[cx+Math.cos(a)*sp,cy+Math.sin(a)*sp*.6,0,V.sz[k],.85]}})}
@@ -363,7 +374,7 @@ const T3x=e=>e*12;
 
 reg('ports',6.4,(c,lt,T)=>{
   const Q=DF(T3.ports),H_=Q.filter(q=>!q[1].egare).map(q=>portHold(q[0])),taps=Q.filter(q=>q[1].egare).map(q=>q[0]),A=armsRest(T),dig=sm(pg(lt,.0,.4))*(1-sm(pg(lt,Q[Q.length-1][0],Q[Q.length-1][0]+.6)));A.L.fi=[A.L.fi[0]*.9,A.L.fi[1]+40*dig];A.L.dig=1;
-  sceneStump(c,lt,T,{A,F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.forEach(([ti,o])=>porteur(c,lt,T,ti,Object.assign({root:1},o))),over:c=>{releaseFx(c,lt,H_,1);hitFx(c,lt,taps,77);portFlame(c,lt,H_)}}})});
+  sceneStump(c,lt,T,{A,hits:taps.concat(H_.map(h=>h[1])),F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.forEach(([ti,o])=>porteur(c,lt,T,ti,Object.assign({root:1},o))),over:c=>{releaseFx(c,lt,H_,1);hitFx(c,lt,taps,77);portFlame(c,lt,H_)}}})});
 
 /* 7 · Rage 1 de la souche « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup (poing levé puis abattu sur le bouclier ; poing au sol, sève sous terre, racine sous le Veilleur ;
    main plantée qui pousse le Porteur ; deux poings au sol), la souche respire, se penche dans chaque coup, craque et lâche des éclats de couronne ; la nuit tombe sur le décor seulement ; contre (cloche) : la couronne est arrachée */
