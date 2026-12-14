@@ -28,7 +28,7 @@ function drawArrival(i,a,t){if(a.u<0)return 0;const Q=SL[i],vs=Q.s*1.25,x0=Q.x-1
 function addO(ov,i,o){const p=ov[i]||(ov[i]={});for(const k in o){const v=o[k];if(v==null)continue;
   if(k==='raise'||k==='reach')p[k]=Math.max(p[k]||0,v);else if(k==='eyes')p[k]=Math.min(p[k]==null?1:p[k],v);else if(k==='lie'||k==='mouth'||k==='dx')p[k]=v;else p[k]=(p[k]||0)+v}}
 const hurtO=(u,dur)=>{const o={};bossHurt(o,u/(dur||.9));return o};
-function tellOf(t){let k=0;for(const th of S.th){if(th.res||!(th.k==='ecorce'||th.k==='thorn'||th.k==='liane'||th.k==='lianeB'||th.k==='bram'))continue;
+function tellOf(t){let k=0;for(const th of S.th){if(th.res||!(th.k==='ecorce'||th.k==='thorn'||th.k==='liane'||th.k==='lianeB'))continue;
   const c=t-(th.ti-1),v=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(v>k)k=v}return k}
 function bossOv(t){const ov={};
   for(const th of S.th){const A=th.ti,i=th.src;if(i==null)continue;
@@ -39,8 +39,8 @@ function bossOv(t){const ov={};
     else if(th.k==='liane'||th.k==='lianeB'){if(t<A-1.8||t>A+1.2)continue;const o={raise:ezo((t-(A-1.75))/.35)*(1-.35*bump(t,A-.5,A-.38,A+.3))*(1-ezo((t-A-.4)/.4)),reach:.22*bump(t,A-.5,A-.38,A+.3)};
       if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}
     else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
-    /* rage 1 (planche c3-rages) : il lève le bras, puis frappe le sol de la main ; la sève court jusqu'à la ronce */
-    else if((th.k==='bram'||th.k==='brose')&&!th.seed){const R=P1.rage1;if(t<A-R.lift-.1||t>A+.2)continue;const sl=bump(t,A-R.slap-.1,A-R.slap,A-R.sap);
+    /* rage 1 (planche c3-rages) : il lève le bras, puis frappe le sol de la main quand la poche de sève s'ouvre sous la ronce */
+    else if((th.k==='bram'||th.k==='brose')&&!th.seed){const R=P1.rage1;if(t<A-R.lift-.1||t>A+.2)continue;const sl=bump(t,A-R.slap-.1,A-R.slap,A-R.slap+.35);
       addO(ov,i,{raise:Math.max(.55*S.rgE,bump(t,A-R.lift,A-R.lift+.3,A-R.slap+.02))*(1-.6*sl),reach:.35*sl,bow:.28*sl,lung:-16*sl})}
     /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
     else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
@@ -157,18 +157,18 @@ function rageMid(t){const R=rageOf(t);if(R&&R.kind==='r1')RG.dim(X,R.vk);
 /* par-dessus le Veilleur : les deux énormes ronces du premier plan */
 function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.fade;
   drawTangle(X,VT1F,t-R.st+RGT.tangle[R.kind],Object.assign({rg:.25*Math.min(1,R.vk),burn:rageBurn(R),fall:R.hit!=null&&t>R.hit?t-R.hit:null},VT1Fo));X.restore()}
-/* une ronce de la rage 1 : l'annonce du sol, la main de l'égaré qui frappe la terre, la sève qui court, la ronce qui jaillit (×k) et fouette le bouclier ; la rose (ne rien faire) éclot */
+/* une ronce de la rage 1 (ou du Semis) : un seul signe, la poche de sève sous la ronce qui vient (groundTell), puis la ronce jaillit (×k), culmine au coup et sa pointe
+   fouette le bouclier ; la rose (ne rien faire) n'a pas de poche : sa tige monte pendant la même pulsation et elle éclot au coup */
+function bramLead(th){if(th.seed)return RGT.tell.lead;return RG.lead(th.ti,th.ser?th.ser.th.filter(q=>q.k==='bram'||q.k==='brose').map(q=>q.ti):null)}
 function drawBramR(th,t){const R=P1.rage1,[x,y]=bramPos(th),ti=th.ti,d=t-ti,i=th.i||0,al=fadeOf(th,t);if(al<=0)return;
-  const c=cfxOf(th.ser,'r1'),v=c?t-c.t0:-1,hitT=c?c.t0+P1.riposte.hitRage:null,n=th.n||5,bu=v>.3?RGc((v-.3-(n-1-i)*.07)/.3,0,1.5):0,gone=hitT!=null&&t>hitT?RGp(t,hitT+.1,hitT+.9):0;
+  const c=cfxOf(th.ser,'r1'),v=c?t-c.t0:-1,hitT=c?c.t0+P1.riposte.hitRage:null,n=th.n||5,bu=v>.3?RGc((v-.3-(n-1-i)*.07)/.3,0,1.5):0,gone=hitT!=null&&t>hitT?RGp(t,hitT+.1,hitT+.9):0,ld=bramLead(th);
   X.save();X.globalAlpha*=al;
-  groundTell(X,x,y+4,t,ti,30);
-  if(!th.seed&&th.src!=null){const Q0=SL[th.src],a=[Q0.x-60*Q0.s,Q0.y+2],q=RGp(t,ti-R.slap,ti-R.sap),f=1-RGp(t,ti,ti+.4);solImpact(X,a[0],a[1],t-(ti-R.slap),320+i,.7,HYF+10);
-    if(q>0&&f>0){const e=[lerp(a[0],x,RGe(q)),lerp(a[1],y+4,RGe(q))],b=[lerp(a[0],x,Math.max(0,RGe(q)-.35)),lerp(a[1],y+4,Math.max(0,RGe(q)-.35))];strk(X,[b,e],[[6,'rgba(6,10,4,'+f+')'],[2.6,'rgba(156,194,58,'+f+')'],[1,'rgba(230,248,160,'+f+')']])}}
   if(th.k==='brose'){const top=[x+2,y-58];
     if(th.res==='err'&&t>=th.okT){roseBurst(X,top,t-th.okT,31+i);X.restore();return}
-    const g=ez(RGp(t,ti-.35,ti)),wl=RGp(t,ti+.4,ti+1.2);if(g>0){X.save();X.globalAlpha*=1-gone;X.strokeStyle='#3d5a26';X.lineWidth=3;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-6,y-30*g,x+2,y-56*g);X.stroke();rose2(X,x+2,y-58*g,-.2,1.5*g,wl,1);X.restore()}
+    const g=ez(RGp(t,ti-ld,ti)),wl=RGp(t,ti+.4,ti+1.2);if(g>0){X.save();X.globalAlpha*=1-gone;X.strokeStyle='#3d5a26';X.lineWidth=3;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-6,y-30*g,x+2,y-56*g);X.stroke();rose2(X,x+2,y-58*g,-.2,1.5*g,wl,1);X.restore()}
     X.restore();return}
-  let h=Math.pow(RGp(t,ti-R.rise,ti),2)*(1-.2*RGp(t,ti+.1,ti+.5));   /* la pousse accélère : vitesse maximale, hauteur pleine à l'impact (le coup se lit à l'œil) */if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
+  groundTell(X,x,y+4,t,ti,30,ld);
+  let h=Math.pow(RGp(t,ti-RGT.grow,ti),2)*(1-.2*RGp(t,ti+.1,ti+.5));   /* elle crève la poche et jaillit : hauteur pleine pile à l'impact */if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
   if(h>0){solImpact(X,x,y+4,d,300+i,1.2,HYF+10);X.save();X.globalAlpha*=1-gone;X.translate(x,y);X.scale(R.k,R.k);X.translate(-x,-y);ronce(X,x,y,h,t*2+i,40+i,bu>1?1:bu);X.restore();
     if(d>-R.whip[0]&&d<R.whip[1]){const k=1-Math.abs(d)/R.whip[d<0?0:1],u=RGe(RGp(t,ti-R.whip[0],ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   /* la pointe fouette le bouclier */
   if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
