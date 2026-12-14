@@ -715,3 +715,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouveau dans le hub : les Hauts faits, un carillon de cloches à rallumer. Toucher une cloche la fait sonner et dévoile son indice. En combat, une petite cloche sonne au bas de l'arène quand un haut fait est gagné.
 - Les hauts faits des trois chapitres se gagnent en jeu : passer une phase ou une rage sans être touché (en Normal ou plus), finir un chapitre, le terminer en Difficile, réussir une Épreuve, cumuler les coups arrêtés. Rien n'est manquable : tout se refait en réessayant.
 - Dans les Réglages du hub, un second bouton maintenu efface les hauts faits seuls, sans toucher à la progression.
+
+## 2026-12-14 · c3/epreuve-terre
+- Le Chapitre III a enfin son Épreuve de la terre : les trois phases d'affilée, une seule mort te ramène à la phase I, un tableau de fin avec ton temps et ton record. Elle allume « Passé par la terre » et les défis d'Épreuve.
+- Dans les trois Épreuves (feu, eau, terre), tu récupères maintenant toute ta vie entre les phases.

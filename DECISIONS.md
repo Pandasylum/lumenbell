@@ -209,3 +209,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-14 : C3, bras droit du chef sous le collet du manteau, souche qui respire et se penche dans ses coups, lueur verte éteinte sous la nuit des rages P1 (docs/decisions/2026-12-14-c3-cheffe-souche.md)
 - 2026-12-14 : hauts faits, règles validées et socle commun (carillon du hub, cloche en combat, 7 compétences + Veille) (docs/decisions/2026-12-14-hauts-faits.md)
 - 2026-12-14 : hauts faits, lot 2 : conditions et compteurs des chapitres I à III, cumulatifs, Veillées, bouton « Réinitialiser les hauts faits » ; Épreuve de la terre absente (docs/decisions/2026-12-14-hauts-faits.md)
+- 2026-12-14 : Épreuve de la terre (C3) créée sur le modèle de l'Épreuve de l'eau, connectée aux hauts faits ; dans les trois Épreuves, toute la vie est rendue entre les phases (docs/decisions/2026-12-14-epreuve-terre.md)

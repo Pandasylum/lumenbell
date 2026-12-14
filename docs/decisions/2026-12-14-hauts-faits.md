@@ -27,6 +27,6 @@ Planche validée par Kevin le 14 déc. 2026 (planches/missions.html du projet) :
 - La lanterne se rallume toujours : les défaites sont comptées par phase de chaque chapitre (un boss = une phase) et jamais remises à zéro ; la victoire de cette phase, après 20 défaites, allume la cloche.
 - Épreuve : la cape intacte et la lanterne sans rouge se jugent sur la dernière traversée (une mort ramène à la phase I) ; Revenant = tomber en phase III puis réussir la même Épreuve, sans repasser par le menu.
 - Toute l'histoire : intro et outro de chaque chapitre vus jusqu'au bout (Passer ne compte pas ; rejouer depuis le menu compte). Toutes les cloches : allumée seulement si tous les autres (sauf Carillon de nuit) sont complets ; rééteinte au chargement quand un chapitre en ajoute.
-- Épreuve de la terre (C3) : elle n'existe pas encore. Tant qu'elle manque, Passé par la terre, le 3e palier d'Une épreuve et Toutes les cloches ne peuvent pas s'allumer ; le suivi est prêt (`CHF[3].trial`).
+- Épreuve de la terre (C3) : créée le 14 déc. (docs/decisions/2026-12-14-epreuve-terre.md) ; elle passe `trial:true` au suivi (`CHF[3].trial`), donc Passé par la terre, le 3e palier d'Une épreuve et Toutes les cloches peuvent s'allumer.
 - Réglages du hub : bouton « Réinitialiser les hauts faits » / « Reset feats » sous « Réinitialiser la progression » (même appui maintenu 2 s, efface `lb-feats` seul). Test : `tests/feats.js` (règles) et `tests/hub.js` (bouton).
 

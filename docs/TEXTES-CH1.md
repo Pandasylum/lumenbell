@@ -8,7 +8,7 @@ Règle : tout texte existe dans les deux langues. `SC` = carton d'intro/outro (d
 |---|---|---|---|---|
 | shared/js/24-cine.js:75 | _() |  | Skip › | Passer › |
 | shared/js/28-ui.js:15 | _() |  | The three phases in a row, with no pause and no visual help. | Les trois phases d'affilée, sans pause et sans aide visuelle. |
-| shared/js/28-ui.js:16 | _() |  | You recover 1 life between phases. | Tu récupères 1 PV entre les phases. |
+| shared/js/28-ui.js:16 | _() |  | You recover all your life between phases. | Tu récupères toute ta vie entre les phases. |
 | shared/js/28-ui.js:17 | _() |  | A single death sends you back to Phase I. | Une seule mort te renvoie à la phase I. |
 | shared/js/28-ui.js:18 | _() |  | One stats table at the end of the run. | Un seul tableau de stats à la fin de la run. |
 | shared/js/28-ui.js:41 | _() |  | Chapters | Chapitres |
