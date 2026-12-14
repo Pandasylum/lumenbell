@@ -722,3 +722,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-14 · memoire-calques
 - Le jeu garde moins d'images en mémoire : seules celles de l'écran en cours restent, surtout au Chapitre II (phases I et II). Rien ne change à l'écran ; l'onglet a moins de chances d'être fermé sur un téléphone modeste.
+- Pause : la carte « Combat en pause » ne peut plus rester bloquée sur une cinématique ; Reprendre et Menu marchent toujours (C1, C2, C3).
