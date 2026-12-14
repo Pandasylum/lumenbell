@@ -4454,11 +4454,11 @@ const MSC3=(()=>{
     const fade=(src,blur,y0,y1,y2,y3)=>LB.cacheLayer(W,H,x=>{if(blur&&!FILTRE){x.setTransform(1,0,0,1,0,0);x.drawImage(FX3blur(src,blur*2),0,0);x.setTransform(2,0,0,2,0,0)}else{x.filter=blur?'blur('+blur+'px)':'none';x.drawImage(src,0,0,W,H);x.filter='none'}x.globalCompositeOperation='destination-in';
       const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,'+(y0==null?1:0)+')');if(y0!=null)g.addColorStop(y0/H,'rgba(0,0,0,0)');g.addColorStop(y1/H,'#000');g.addColorStop(y2/H,'#000');g.addColorStop(y3/H,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)},{k:2});
     return MS3_T.ramure.calques.map(q=>fade(sil,...q))}
-  function calculer(){ram=ramure()}
+  function calculer(){const [a,b,d]=ramure();ram=LB.cacheLayer(W,H,x=>{x.globalAlpha=MS3_T.ramure.a;x.drawImage(a,0,0,W,H);x.globalAlpha=1;x.drawImage(b,0,0,W,H);x.drawImage(d,0,0,W,H)},{k:a.width/W,round:Math.round})}
   function image(t,fixe){
     const R=MS3_T.ramure,Y=MS3_T.yeux,B=MS3_T.brume,T=MS3_T.troncs;
     c.setTransform(S,0,0,S,0,0);
-    scene(c,t,{noBoss:true,far:(c,t)=>{c.globalAlpha=R.a;c.drawImage(ram[0],0,0,W,H);c.globalAlpha=1;c.drawImage(ram[1],0,0,W,H);c.drawImage(ram[2],0,0,W,H);
+    scene(c,t,{noBoss:true,far:(c,t)=>{c.drawImage(ram,0,0,W,H);
       eyes(c,MOON[0],Y.y,Y.s,fixe?1:FX3.oeil(t+Y.decal,Y.mont,Y.desc),Y.d);
       mist(c,t,B.y,B.n,B.a,B.graine,B.sp);
       WOOD.forEach((e,i)=>eyes(c,e[0],e[1],e[2],T.a*(fixe?1:FX3.oeil(t*T.k+i*T.pas+T.decal)),12))}});
