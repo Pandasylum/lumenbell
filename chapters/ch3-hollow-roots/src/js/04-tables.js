@@ -17,6 +17,8 @@ const DG={
 /* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol (lead s avant l'impact ; open : la fente s'ouvre en grand) ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
 const RGT={tell:{lead:.9,open:.15},v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
+  bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
+  vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6},   /* vc : voile du cerf (même lecture que v3) ; bond : un cerf de la harde part bond s avant le coup de sabot qu'il porte */
   veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
   /* phase II : voile [début, plein, levée après la foudre] depuis le départ de la série ; r1 : s'assombrit avec les bras plantés (w = poids du voile d'entrée, des bras) ; fin : plus noir (k) ; ram : décalage de pousse de la ramure */
   v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
@@ -159,6 +161,7 @@ const SP={p1:{
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.5,rage:.55},
   fx:{keep:2.2},
+  sink:[.4,2.8],   /* la souche fendue et ses éclats s'enfoncent dans la brume derrière le cerf, en s depuis le début de la partie 2 */
   ctr:{off:.25,tail:1.3,
     essaim:{gath:[.35,.7],fly:[.7,1.3],pop:[1.4,1.9],hit:1.6,d:3.6},
     arche:{run:[.35,.8],sink:[.8,1.15],hit:1.32,d:3.6},

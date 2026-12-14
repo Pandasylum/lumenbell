@@ -41,6 +41,8 @@ const SND_FX={
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25],['egare-tombe',.16,.7,.55]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
+  /* rages du cerf (planche c3-rages), mélanges du stock : la harde qui galope (sabots en grappe, sol qui gronde), le cerf de la harde qui se défait en feuilles */
+  harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
@@ -204,6 +206,17 @@ const LAUNCH3={semis:[.5,'sprout'],ronde:[.6,'spin'],ves:[.35,'spore'],ports:[.9
 const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
 /* les taps de rage de la souche qui sortent du sol (mêmes temps que les scènes de 46-fx3.js) */
 const RAGE3S={rage1s:1,rage2s:1,ults:1};
+/* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 46-fx3.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),
+   puis pour le cerf le brame, la harde qui sort, la nuit qui tombe, les cerfs qui bondissent et se brisent en feuilles, la harde qui charge, le sol qui gronde sous le coup de sabot */
+const RAGE3CUE={rage1s:()=>[[RGT.bell.r1,'towerBell']],rage2s:()=>[[RGT.bell.r2,'towerBell']],ults:()=>[[RGT.bell.fin,'towerBell']],
+  rage1c:()=>{const R=SP.p3b.rage1c,V=RGT.vc,ch=R.hold[1];return[[.3,'deerCall'],[HARDE3[0],'harde'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
+    .concat(R.stomps.map(t=>[t-V.bond,'harde']),R.stomps.map(t=>[t,'feuilles']),[[ch[0],'harde'],[ch[0]+.5,'harde'],[ch[1],'feuilles']])},
+  rage2c:()=>{const R=SP.p3b.rage2c;return[[0,'deerCall'],[HARDE3[1],'harde'],[RGT.vc.r2[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]},
+  ultc:()=>{const R=SP.p3b.ultc;return[[0,'deerCall'],[HARDE3[1],'harde'],[HARDE3[2],'harde'],[RGT.vc.fin[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]}};
+const HARDE3=[.6,.4,1];   /* la harde sort du fond : rage 1, rage 2 et ultime (deuxième vague) */
+function rageCue3(z){const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3CUE[S.ser.th[0].sp]?S.ser:null;if(!r)return;
+  if(z.rq!==r){z.rq=r;z.rqL=RAGE3CUE[r.th[0].sp]();z.rqD={}}const u=gt-r.th[0].st;
+  z.rqL.forEach(([a,k],j)=>{if(u>=a&&!z.rqD[j]){z.rqD[j]=1;if(u-a<.25)sfx(k)}})}
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
@@ -227,11 +240,12 @@ function sfxStep3(){
   /* rages de la souche : la nuit tombe sur le décor (voile) */
   {const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3S[S.ser.th[0].sp]?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st+RGT.v3[r.fin?'fin':r.rage===1?'r1':'r2'][0]}
    if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}
+  rageCue3(z);   /* rages : cloche fêlée de la souche, harde du cerf */
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
   ctrSfx(z);
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit')}   /* tonnerre : rages et ultime seulement (contres avec foudre) */
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='trans'){const u=gt-S.transT;   /* la souche se fend (rootsBreak d'avant + éclats), le cerf brame en sortant */
     if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}
