@@ -1,11 +1,10 @@
 /* ---------- dessin de la phase I : décor (calques fixes de 06-da.js), la bande (dessin validé c3-boss-p1), les sorts et les contres
    (planche validée c3-p1-sorts, pinceau 38-fx.js), le Veilleur commun, cinématiques d'entrée et de fin. Dessin seul : l'état vient de S (30-p1.js). ---------- */
 const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
-let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours (rageSpread, rageRip) */
+let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
 const resT=th=>th.okT||th.mT||th.ti;
 const fadeOf=(th,t)=>th.gone==null?1:1-clp((t-th.gone)/.6,0,1);
 const cfxOf=(ser,kind)=>S.cfx&&S.cfx.ser===ser&&(!kind||S.cfx.kind===kind)?S.cfx:null;
-const invEz=y=>1-Math.cbrt(1-clp(y,0,1));
 const feetOf=i=>[SL[i].x-10,SL[i].y];
 /* ---------- la bande : qui est là, qui arrive ---------- */
 function bandIds(t){

@@ -1,7 +1,4 @@
 /* ---------- particles ---------- */
-/* Remanence (end of phase III): the turquoise light of the Bottomless evaporates, going up and brightening towards white
-   (a particle goes from c to c2 over its life; no text, no sound). REMANENCE = number, spread, rise speed, life, colours. */
-const REMANENCE={n:60,spread:30,up:[.7,1.5],life:3.8,c:[111,232,255],c2:[255,255,255]};
 /* ceiling on live particles: far above any fight (about 400 at the most: two big bursts plus dust), it only guards against a pile-up.
    The random draws are made before the check, so the sequence is unchanged. */
 const PARTS_MAX=1500;
