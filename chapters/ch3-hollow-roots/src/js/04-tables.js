@@ -92,6 +92,9 @@ const SP={p1:{
   /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
      passe à 6,3, relâcher à 9,0 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
   finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,4.05,6.3,11.25,13.95]},
+  /* Double Ramure, fouet (planche c3-rages) : il lance le bras (pose lash de ti-lash[0] à ti+lash[2], pic à ti-lash[1]), la ronce-fouet part de la masse (from) et claque sur le bouclier ;
+     win = [départ avant ti, durée du claquement après ti, fin du retour] ; arc = creux de la courbe [au départ, au coup] */
+  ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
   final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
   lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   /* départ du contre (lanterne levée) après la dernière menace résolue ; sorts simples : comme la P3 (dessin du contre dès .25 s, ctr.off) */
