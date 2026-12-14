@@ -4184,8 +4184,9 @@ reg('semis',5.4,(c,lt,T)=>{
       return[lerp(p[0]+(R[0]-.5)*10,HB[0]+(R[1]-.5)*40,sq),lerp(p[1]-6+(R[2]-.5)*10,HB[1]+(R[3]-.5)*60,sq),R[0]*6,V.sz[i],ez(pg(t,V.tb[i],V.tb[i]+.12))]}},
     end=vEnd(vstOf(R1)),rb=lt-end;
   sceneStump(c,lt,T,{S:{shake:sh*2.5},A,hits:hits.concat(R1),F:{hero:heroCombo(lt,hits,H_),
-    mid:c=>{Q.h.forEach(([ti,k],i)=>{const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-.7,ti-.15),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
+    mid:c=>{Q.h.forEach(([ti,k],i)=>{const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-RGT.grow,ti-.1),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
       if(fall>0&&fall<1)acorn(c,lerp(STX-80+i*20,x,fall),lerp(STY-300,GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
+      groundTell(c,x,GYW+8,lt,ti,28);   
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(STX-60,VX+40,fr),lerp(STY-300,GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
       const cv=CRX();   
