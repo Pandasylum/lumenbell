@@ -376,9 +376,9 @@ function draw(t){
   if(play){
     for(const th of S.th){if(th.res==='skip')continue;const d=t-th.ti,cols=th.res==='ok'?[VE[3],BK[2],BK[3]]:[VE[3],'#c33',BK[2]];
       if(th.k==='fouet'){if(th.ser.fin)whipU(th,t);if(d>=0&&d<.5){shieldHit(X,d);impactV(X,[VX+86,VY-70],d,cols,40+th.j)}}
-      else if(th.k==='racine'&&th.ser.fin){const j=th.j||0,x=VX+46+j*22,ti=th.ti;   /* ultime : il plante son bâton, la sève file sous terre, le sol s'annonce, la racine jaillit (planche c3-rages) */
-        groundTell(X,x,VY+4,t,ti,30);const q=RGp(t,ti-.95,ti-.6),P=[];if(q>0&&t<ti){for(let k=0;k<=10;k++){const v2=k/10*q;P.push([lerp(CXc-120,x,v2),VY+4+Math.sin(v2*14)*2])}strk(X,P,[[5,'rgba(6,10,4,.9)'],[2.4,'rgba(156,194,58,.9)']])}
-        spike2(X,x,VY+4,ez(RGp(t,ti-.1,ti))*(1-RGp(t,ti+.4,ti+.9))*130,24,-.18,0);solImpact(X,x,VY+4,d,90+j,.9,VY+10);
+      else if(th.k==='racine'&&th.ser.fin){const j=th.j||0,x=VX+46+j*22,ti=th.ti;   /* ultime : il plante son bâton ; un seul signe, la poche de sève sous la racine (39-rages.js), qui jaillit et culmine au coup */
+        groundTell(X,x,VY+4,t,ti,30);
+        spike2(X,x,VY+4,Math.pow(RGp(t,ti-RGT.grow,ti),2)*(1-RGp(t,ti+.4,ti+.9))*130,24,-.18,0);solImpact(X,x,VY+4,d,90+j,.9,VY+10);
         if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
       else if(th.k==='racine'||th.k==='trap'){const j=th.j||0,x=VX+46+j*22;ronceJet(HAND_EG(th),[VX+80,VY-50],d,3);spike(x,VY,d+.06,1,j*7);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
       else if(th.k==='etr'){if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[SHQ[0]+10,SHQ[1]+(th.i%2?-18:14)],d,[cols[0],'#5f8a2a',cols[2]],60+th.i)}}   /* le bras plante (rageMid2) et frappe le bouclier */

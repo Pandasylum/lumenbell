@@ -720,9 +720,13 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Chapitre III a enfin son Épreuve de la terre : les trois phases d'affilée, une seule mort te ramène à la phase I, un tableau de fin avec ton temps et ton record. Elle allume « Passé par la terre » et les défis d'Épreuve.
 - Dans les trois Épreuves (feu, eau, terre), tu récupères maintenant toute ta vie entre les phases.
 
+## 2026-12-14 · c3/p1-rage-timing
 ## 2026-12-14 · memoire-calques
 - Le jeu garde moins d'images en mémoire : seules celles de l'écran en cours restent, surtout au Chapitre II (phases I et II). Rien ne change à l'écran ; l'onglet a moins de chances d'être fermé sur un téléphone modeste.
 - Pause : la carte « Combat en pause » ne peut plus rester bloquée sur une cinématique ; Reprendre et Menu marchent toujours (C1, C2, C3).
 
 ## 2026-12-14 · lore-c3-textes
 - À l'outro du Chapitre III, on lit « la lumière est revenue aux égarés ». La carte de défaite de la phase II reprend la forme des deux autres phases.
+## 2026-12-14 · c3-annonce-sol
+- Chapitre III : chaque attaque qui sort du sol a désormais un seul signe, une poche de sève qui s'ouvre sous le point d'impact et crève pile au coup.
+- Rage des égarés : une ronce tressée sort de terre et monte en colimaçon, puis lance ses épines (et une rose à laisser passer) une à une vers le Veilleur, avec le temps de la voir grimper entre deux tirs.

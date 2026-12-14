@@ -14,9 +14,11 @@ const DG={
 };
 /* SP : sorts, rages et dernier assaut par phase (p1, p2, p3a, p3b), valeurs de la fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md (secondes réelles
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
-/* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol (lead s avant l'impact ; open : la fente s'ouvre en grand) ;
+/* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol = une seule poche de sève qui grandit pendant tell.lead s et crève à l'impact
+   (principe du geyser du C1, retour Kevin 14 déc. 2026) ; pale : part de l'annonce après laquelle son cœur pâlit ; grow : la racine ou la ronce jaillit en grow s et culmine pile au coup ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.9,open:.15},v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
+const RGT={tell:{lead:.45,pale:.66},grow:.12,
+  v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
   bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
   vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6},   /* vc : voile du cerf (même lecture que v3) ; bond : un cerf de la harde part bond s avant le coup de sabot qu'il porte */
   veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
@@ -47,9 +49,12 @@ const SP={p1:{
      aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jamais au « Réessayer la phase » ; on = difficultés concernées. */
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
   /* rages et dernier assaut, planche validée c3-rages (13 déc. 2026, docs/decisions/2026-12-13-c3-rages-spectaculaires.md) : chaque attaque part d'un geste d'égaré.
-     Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) : l'égaré lève le bras (lift s avant l'impact), frappe le sol de la main (slap), la sève court
-     sous terre jusqu'à la ronce (de slap à sap), la ronce jaillit (rise) ; lead = apparition du geste. Ronces posées de x0 à x0-span (depuis le Veilleur), taille k. */
-  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:1.45,slap:.95,sap:.6,rise:.14,x0:300,span:176,k:1.45},
+     Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) — proposition de Kevin (14 déc. 2026, planche c3-rage1-colimacon) :
+     au début de la rage, l'égaré frappe le sol (coil.t0) et UNE ronce sort de terre devant eux, plantée au sol à x0 du Veilleur ; elle monte en colimaçon
+     (deux tiges tressées, coil.turns tours, rayon coil.r, penchée de coil.lean vers le Veilleur) jusqu'à coil.f0 de sa hauteur coil.h à coil.t1, avant le premier coup, puis continue de grimper jusqu'au dernier tir.
+     Chaque épine (ou la rose) se pose sur sa tête load s avant de partir, puis sa tête lance une épine (ou la rose : ne rien faire) qui vole fly s et arrive pile au coup ; step = fly + une demi-pulsation
+     (Kevin : « espacer très légèrement les tirs pour laisser la ronce grimper ») : un seul projectile en vol à la fois. Plus d'annonce du sol pour la rage 1. lead = apparition. */
+  rage1:{at:1.35,step:.675,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.45,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */

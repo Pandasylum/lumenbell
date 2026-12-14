@@ -12,6 +12,8 @@ const RG={
   /* entrée et sortie : monte de a à b (s depuis le départ de la rage), se lève sur r s après le coup du contre (h, même repère) */
   k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))},
   /* rage ratée (phase III) : la scène est coupée .8 s après l'échec (cut3, 32-p3.js) ; le voile se lève sur ce temps au lieu de sauter. nm : sort de la rage, t : temps de jeu */
+  /* durée de l'annonce du sol pour le coup ti d'une série L (temps des coups) : RGT.tell.lead, bornée à l'écart avec le coup précédent */
+  lead(ti,L){let g=RGT.tell.lead;for(const q of L||[])if(q<ti-.01)g=Math.min(g,ti-q);return g},
   fade(nm,t){const sp=(S.sps||[]).find(q=>q.nm===nm&&q.cut!=null&&q.st<=t);return sp?1-RGs(RGp(t,sp.cut-.8,sp.cut)):1}};
 
 /* ---------- broussaille : ronces ou racines précalculées, qui poussent, brûlent, cassent et tombent ----------
@@ -47,21 +49,24 @@ function drawTangle(c,TG,g,o){o=o||{};const col=o.col||'#14180f',rim=o.rim||'rgb
     if(fd>0&&b.keep){cc='#0b0a07';vein=null;amb=0}
     ribbonR(c,P,b.w0*(.6+.4*rv),b.w1,cc,rim,vein,b.thorn,amb)}}
 
-/* ---------- annonce de ce qui sort du sol (commune à tous les sorts « par-dessous ») ----------
-   RGT.tell.lead s avant le coup, à l'endroit où ça sort (jamais sur le Veilleur) : la terre tremble et se bombe, une fente de sève en étoile s'ouvre,
-   sa lueur bat de plus en plus vite, des mottes sautent ; au dernier instant (RGT.tell.open) la fente s'ouvre en grand. Son : grondement qui monte (« sol », 64-sfx.js). */
-function groundTell(c,x,y,lt,ti,w){const G=RGT.tell,d=ti-lt;if(d<0||d>G.lead)return;const u=1-d/G.lead,W2=Math.max(w||40,46)*(.55+.65*RGe(u)),op=d<G.open?1-d/G.open:0,sh=Math.sin(lt*70)*2.4*u;
-  c.save();c.translate(sh,0);
-  const Hh=20*u+12*op;   /* la terre se bombe */
-  c.fillStyle='#0e120a';c.beginPath();c.moveTo(x-W2*1.6,y+4);c.quadraticCurveTo(x,y-Hh*1.15,x+W2*1.6,y+4);c.closePath();c.fill();
-  c.strokeStyle='rgba(214,214,160,'+(.5*u)+')';c.lineWidth=2;c.beginPath();c.moveTo(x-W2*1.3,y);c.quadraticCurveTo(x,y-Hh,x+W2*1.3,y);c.stroke();
-  /* la fente de sève : battement de plus en plus rapide, fentes en étoile */
-  const pulse=.55+.45*Math.sin(lt*(10+40*u)),L=[],P0=[];for(let i=0;i<=10;i++){const v=i/10,b=Math.sin(v*Math.PI);P0.push([x-W2+2*W2*v,y-Hh*.55*b+(i%2?4:-3)*(1+op*2)])}L.push(P0);
-  for(const a of[-2.3,-1.6,-.9,-.35]){const R=W2*(.35+.45*u)*(a<-1.2?.8:1),Q=[[x+(a+1.3)*8,y-Hh*.5]];for(let k=1;k<=3;k++)Q.push([Q[0][0]+Math.cos(a)*R*k/3+(k%2?4:-4),Q[0][1]+Math.sin(a)*R*k/3*.55]);L.push(Q)}
-  c.lineCap='round';c.lineJoin='round';
-  for(const [k,col] of[[10+8*op,'rgba(6,10,4,.95)'],[5+4*op,'rgba(74,110,28,'+(.8*u)+')'],[3+3*op,'rgba(156,194,58,'+(u*pulse)+')'],[1.4+1.4*op,'rgba(236,250,170,'+(u*pulse)+')']])L.forEach((Q,j)=>{c.strokeStyle=col;c.lineWidth=j?k*.55:k;c.beginPath();Q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
-  /* mottes qui sautent au rythme */
-  for(let i=0;i<7;i++){const ph=((lt*(2.2+u*3)+i*.19)%1),hop=Math.sin(ph*Math.PI)*(10+26*u+20*op),px=x-W2*1.1+(i+.5)*W2*.32;c.fillStyle=i%2?'#2a2014':'#1b160e';c.beginPath();c.ellipse(px,y-Hh*.4-hop,4+u*2.5,3,ph*3,0,TAU);c.fill();c.strokeStyle='rgba(214,214,160,.35)';c.lineWidth=1;c.stroke()}
+/* ---------- annonce de ce qui sort du sol (commune à tous les sorts « par-dessous » du C3) ----------
+   Principe du geyser du C1 (k3boue), adapté à la matière du C3 : UN seul signe par coup, à l'endroit où ça sort (jamais sur le Veilleur).
+   Une poche de sève s'ouvre dans la terre, s'élargit et s'éclaircit sans à-coup sur une pulsation (RGT.tell.lead), ses bulles s'agitent de plus en plus ;
+   son cœur pâlit au dernier tiers ; elle crève à l'impact, quand la racine (ou la ronce) jaillit en RGT.grow s et culmine pile au coup.
+   Rien d'autre : ni secousse, ni étoile, ni mottes, ni battement (retour Kevin 14 déc. 2026 : « 10 000 annonces, on ne sait pas quoi lire »).
+   lead : durée de l'annonce (défaut RGT.tell.lead) ; dans une série serrée, RG.lead la borne à l'écart avec le coup précédent : une seule poche à la fois.
+   Son : un seul grondement par coup, au début de la poche (« sol », 64-sfx.js). */
+function groundTell(c,x,y,lt,ti,w,lead){const L=lead||RGT.tell.lead,d=ti-lt;if(d<=0||d>L)return;const u=1-d/L,e=RGe(u),s=(w||30)/30,r=rndR(17+(x|0)),
+  rx=(14+40*e)*s,ry=(3+7*e)*s;
+  c.save();c.fillStyle='#0b0f08';c.beginPath();c.ellipse(x,y,rx*1.22,ry*1.3,0,0,TAU);c.fill();   /* la terre ouverte */
+  c.strokeStyle='rgba(214,214,160,.4)';c.lineWidth=1.4;c.beginPath();c.ellipse(x,y-1,rx*1.22,ry*1.3,0,Math.PI,TAU);c.stroke();   /* liseré clair, côté lune */
+  c.fillStyle='#2c4016';c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();
+  c.fillStyle='#5f8a2a';c.beginPath();c.ellipse(x,y,rx*.74,ry*.72,0,0,TAU);c.fill();
+  c.fillStyle=u>RGT.tell.pale?'#ecfaaa':'#9cc23a';c.beginPath();c.ellipse(x,y,rx*.42,ry*.42,0,0,TAU);c.fill();
+  c.strokeStyle='#0b0f08';c.lineWidth=2;c.lineCap='round';
+  for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x+i*rx*.36,y+ry*.55);c.lineTo(x+i*rx*.66,y+ry+3+Math.abs(i)*2);c.stroke()}   /* la terre se fend autour */
+  for(let i=0;i<8;i++){const ph=(lt*(1.6+2.4*u)+i*.37+r())%1,bx=x+(r()-.5)*rx*1.4,by=y-ph*(6+16*e)*s,br=(1.2+3*e*Math.sin(ph*Math.PI))*s;   /* bulles de sève, de plus en plus vives */
+    c.fillStyle=i%2?'#ecfaaa':'#b9cf5a';c.beginPath();c.arc(bx,by,br,0,TAU);c.fill()}
   c.restore()}
 /* ---------- impact au sol : la terre éclate, fente en étoile, poussière ; d = s depuis le coup, k = taille, gy = sol des éclats ---------- */
 function solImpact(c,x,y,d,seed,k,gy){if(d<0||d>.8)return;k=k||1;const r=rndR(seed),f=1-d/.8;c.save();c.lineCap='round';
