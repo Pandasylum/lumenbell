@@ -168,9 +168,9 @@ function drawBramR(th,t){const R=P1.rage1,[x,y]=bramPos(th),ti=th.ti,d=t-ti,i=th
     if(th.res==='err'&&t>=th.okT){roseBurst(X,top,t-th.okT,31+i);X.restore();return}
     const g=ez(RGp(t,ti-.35,ti)),wl=RGp(t,ti+.4,ti+1.2);if(g>0){X.save();X.globalAlpha*=1-gone;X.strokeStyle='#3d5a26';X.lineWidth=3;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-6,y-30*g,x+2,y-56*g);X.stroke();rose2(X,x+2,y-58*g,-.2,1.5*g,wl,1);X.restore()}
     X.restore();return}
-  let h=ez(RGp(t,ti-R.rise,ti))*(1-.2*RGp(t,ti+.1,ti+.5));if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
+  let h=Math.pow(RGp(t,ti-R.rise,ti),2)*(1-.2*RGp(t,ti+.1,ti+.5));   /* la pousse accélère : vitesse maximale, hauteur pleine à l'impact (le coup se lit à l'œil) */if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
   if(h>0){solImpact(X,x,y+4,d,300+i,1.2,HYF+10);X.save();X.globalAlpha*=1-gone;X.translate(x,y);X.scale(R.k,R.k);X.translate(-x,-y);ronce(X,x,y,h,t*2+i,40+i,bu>1?1:bu);X.restore();
-    if(d>-.12&&d<.18){const k=1-Math.abs(d)/.18,u=RGe(RGp(t,ti-.12,ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   /* la pointe fouette le bouclier */
+    if(d>-R.whip[0]&&d<R.whip[1]){const k=1-Math.abs(d)/R.whip[d<0?0:1],u=RGe(RGp(t,ti-R.whip[0],ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   /* la pointe fouette le bouclier */
   if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
   X.restore()}
 function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW(i,ov[i]||{},TN),d=t-A;

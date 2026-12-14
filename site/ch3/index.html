@@ -1995,7 +1995,7 @@ const SP={p1:{
   rest:{hard:.6},
   cortegeFrom:4,                
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
-  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:1.45,slap:.95,sap:.6,rise:.14,x0:300,span:176,k:1.45},
+  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:1.35,slap:.9,sap:.45,rise:.45,whip:[.3,.18],x0:300,span:176,k:1.45},
   rage2:{at:1.8,n:4,hid:2},                                      
   ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['t',6.3],['r',6.75],['e',8.1],['v',9.9]],
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]],
@@ -3107,9 +3107,9 @@ function drawBramR(th,t){const R=P1.rage1,[x,y]=bramPos(th),ti=th.ti,d=t-ti,i=th
     if(th.res==='err'&&t>=th.okT){roseBurst(X,top,t-th.okT,31+i);X.restore();return}
     const g=ez(RGp(t,ti-.35,ti)),wl=RGp(t,ti+.4,ti+1.2);if(g>0){X.save();X.globalAlpha*=1-gone;X.strokeStyle='#3d5a26';X.lineWidth=3;X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-6,y-30*g,x+2,y-56*g);X.stroke();rose2(X,x+2,y-58*g,-.2,1.5*g,wl,1);X.restore()}
     X.restore();return}
-  let h=ez(RGp(t,ti-R.rise,ti))*(1-.2*RGp(t,ti+.1,ti+.5));if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
+  let h=Math.pow(RGp(t,ti-R.rise,ti),2)*(1-.2*RGp(t,ti+.1,ti+.5));   if(th.res==='miss')h*=1-RGp(t,ti+.2,ti+.8);
   if(h>0){solImpact(X,x,y+4,d,300+i,1.2,HYF+10);X.save();X.globalAlpha*=1-gone;X.translate(x,y);X.scale(R.k,R.k);X.translate(-x,-y);ronce(X,x,y,h,t*2+i,40+i,bu>1?1:bu);X.restore();
-    if(d>-.12&&d<.18){const k=1-Math.abs(d)/.18,u=RGe(RGp(t,ti-.12,ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   
+    if(d>-R.whip[0]&&d<R.whip[1]){const k=1-Math.abs(d)/R.whip[d<0?0:1],u=RGe(RGp(t,ti-R.whip[0],ti));thorn2(X,lerp(x-40,PIMP[0]+10,u),lerp(y-110,PIMP[1]+(i%2?12:34),u),Math.PI+.15,1.1,k)}}   
   if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
   X.restore()}
 function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW(i,ov[i]||{},TN),d=t-A;

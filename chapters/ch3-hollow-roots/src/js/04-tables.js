@@ -48,8 +48,9 @@ const SP={p1:{
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
   /* rages et dernier assaut, planche validée c3-rages (13 déc. 2026, docs/decisions/2026-12-13-c3-rages-spectaculaires.md) : chaque attaque part d'un geste d'égaré.
      Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) : l'égaré lève le bras (lift s avant l'impact), frappe le sol de la main (slap), la sève court
-     sous terre jusqu'à la ronce (de slap à sap), la ronce jaillit (rise) ; lead = apparition du geste. Ronces posées de x0 à x0-span (depuis le Veilleur), taille k. */
-  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:1.45,slap:.95,sap:.6,rise:.14,x0:300,span:176,k:1.45},
+     sous terre jusqu'à la ronce (de slap à sap), la ronce pousse pendant rise s et atteint sa hauteur à l'impact, sa pointe fouette le bouclier (whip = [avant, après] l'impact) ; lead = apparition du geste.
+     Recalage lisibilité (14 déc. 2026, retour APK de Kevin « impossible de timer ») : geste à 2 pulsations de l'impact (slap .9), sève sur une pulsation (sap .45), pousse sur une pulsation (rise .45), pointe .3 s avant ; le pic de chaque ronce tombe sur le coup. Ronces posées de x0 à x0-span (depuis le Veilleur), taille k. */
+  rage1:{at:1.35,step:.45,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,lift:1.35,slap:.9,sap:.45,rise:.45,whip:[.3,.18],x0:300,span:176,k:1.45},
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */
