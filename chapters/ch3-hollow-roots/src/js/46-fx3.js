@@ -496,23 +496,55 @@ function stagCombo(lt,T,o){const P={t:T,x:CX,pal:o.pal,bloom:o.bloom||0,open:o.o
     P.x=lt<b?lerp(CX,CX-232,ei(run)):lerp(lerp(CX-232,CX-170,rec),CX,ret);P.neck=-.9*l2;P.head=-.45*l2;P.pitch=-.06*l2+rec*(1-ret)*.12;P.bx=0;
     const ph=lt<b?run*5:(lt-b-.9)*1.6,amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(amp>0)P.feet=gallop(ph,amp);else P.feet={}}}
   return P}
-/* 12 · Rage 1 du cerf : cabrage (tenir), 2 pas, 3 coups de bois, charge ; contre (rayon au sol) : le poitrail s'ouvre ; la ramure fleurit → palier 3 */
+/* ---------- la harde (rages du cerf, planche c3-rages) : cerfs de brume et de feuilles, silhouettes mates du cerf avec un liseré clair côté lune ;
+   un calque par foulée, peint une fois (pré-rendu). Ils galopent sur l'horizon, devant la lune ; au contre ils se défont en feuilles qui montent ---------- */
+let GHOST=null;
+function ghosts(){if(GHOST)return GHOST;GHOST=[0,.25,.5,.75].map(ph=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  drawStag(g,stagPose({t:0,x:CX,pal:2,feet:gallop(ph,34),neck:-.35,head:-.15,pitch:-.04}));
+  g.globalCompositeOperation='source-atop';g.fillStyle='#2f3a30';g.fillRect(0,0,W,H);
+  const cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const h=cv2.getContext('2d');h.drawImage(cv,3,-3);h.globalCompositeOperation='source-in';h.fillStyle='rgba(214,214,160,.55)';h.fillRect(0,0,W,H);h.globalCompositeOperation='source-over';h.drawImage(cv,0,0);
+  return cv2});return GHOST}
+/* un cerf de la harde : pieds au sol en (x, y), échelle s ; ph : phase du galop */
+function ghost(c,x,y,s,ph,al){if(al<=0||s<=0)return;const G=ghosts(),f=G[((Math.floor(ph*4)%4)+4)%4];c.save();c.globalAlpha*=al;c.drawImage(f,x-CX*s,y-CY*s,W*s,H*s);c.restore()}
+/* les feuilles d'un cerf de la harde qui se défait (sur le dôme, ou vers le ciel au contre) */
+function leafBurst(c,x,y,d,n,seed,up){if(d<0||d>1.1)return;const r=rnd(seed);for(let i=0;i<n;i++){const a=up?-Math.PI/2+(r()-.5)*2.2:-Math.PI*(.2+r()*1.1),v=(120+r()*260),px=x+Math.cos(a)*v*d+Math.sin(d*6+i)*8,py=y+Math.sin(a)*v*d+(up?-40*d:300*d*d),al=1-RGp(d,.6,1.1);
+  c.save();c.globalAlpha*=al;leaf(c,px,py,6+r()*5,d*7+i,LEAF[i%4]);c.restore()}}
+/* la harde : position sur l'horizon (y, échelle s, arrivée de x0 à x1 à partir de t s, phase du galop) */
+const HARDE=[{y:GYW-40,s:.4,x0:1060,x1:640,t:.5,ph:.1},{y:GYW-26,s:.46,x0:1100,x1:800,t:.75,ph:.6},{y:GYW-52,s:.34,x0:1040,x1:520,t:1.0,ph:.35},{y:GYW-18,s:.5,x0:1120,x1:900,t:1.2,ph:.85},{y:GYW-60,s:.3,x0:1020,x1:420,t:1.4,ph:.2}];
+/* la harde en toile de fond (rage 2 et ultime) ; k : présence */
+function hardeBack(c,lt,T,k){if(k<=0)return;HARDE.forEach((g,i)=>{const inn=RGe(RGp(lt,g.t*.6,g.t*.6+1)),x=lerp(g.x0,g.x1,inn)+Math.sin(T*1.3+i)*10;ghost(c,x,g.y,g.s,T*1.9+g.ph,.72*inn*k)})}
+/* au contre, la harde se défait en feuilles qui montent ; d : s depuis le coup du contre */
+function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60*g.s*3,d-i*.06,18,seed+i,true);if(far)leafBurst(c,g.x1-260-i*40,g.y-50,d-.1-i*.05,14,seed+50+i,true)})}
+/* 12 · Rage 1 du cerf « La harde » (temps inchangés) : il se cabre et brame, la harde sort du fond ; l'onde (tenir) ; à chaque coup de sabot un cerf de la harde bondit et se brise
+   en feuilles sur le bouclier ; le villageois couronné ; il charge, la harde entière avec lui. Contre (tornade) : le poitrail s'ouvre, la harde se défait en feuilles ; la ramure fleurit → palier 3 */
 reg('rage1c',11,(c,lt,T)=>{
-  const R=T3.rage1c,H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.4));
-  const P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.4,1.8],stomps:R.stomps,charge:[R.hold[1][0]+.1,R.hold[1][1]]});
+  const R=T3.rage1c,H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
+  const ch=[R.hold[1][0]+.1,R.hold[1][1]],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.4,1.8],stomps:taps,charge:ch});
   if(w>0&&w<1){P.pitch+=.12*Math.sin(w*Math.PI);P.jaw=1}
-  frame(c,T,{cu:lt-ca,shell:1,debris:99,rage:rg*(1-cStorm(lt-ca)),shake:bump(lt,1.78,1.8,2.2)*5+contreShake(lt,ca)+bump(lt,7.18,7.2,7.5)*4,hero:heroCombo(lt,taps,H_,ca),
-    under:c=>{armDown(c,1);chunks(c,makeChunks(1201,14,CHEST[0],CHEST[1],420,480,ca+CT.hit,'#2a2a1a'),lt)},boss:c=>stag(c,P),
-    mid:c=>{if(lt>1.8&&lt<2.25)onde(c,lerp(CX-150,SHIELD[0]+10,pg(lt,1.8,2.25)));R.stomps.forEach(ti=>stompOnde(c,lt,ti,CX-140));porteur(c,lt,T,R.port,{crown:1,k:2})},
-    over:(c,L)=>{hitFx(c,lt,taps,121);releaseFx(c,lt,H_,'dust');contre(c,lt,ca,L,CHEST,'tornade',125,{gy:CY+4,gx:CX-60});if(lt>ca+1.2&&lt<ca+2.6)petals(c,T*2,0,.25,[520,140],0)}})});
+  const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];
+  frame(c,T,{cu:lt-ca,rage:rg*(1-cStorm(lt-ca)),shake:bump(lt,e1-.47,e1-.45,e1-.05)*5+contreShake(lt,ca)+bump(lt,ch[1]-.02,ch[1],ch[1]+.4)*6+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.25)*3,0),hero:heroCombo(lt,taps,H_,ca),
+    under:c=>{RG.veil(c,vk);armDown(c,1);
+      /* la harde sur l'horizon ; elle fond sur le dôme avec la charge ; les deux premiers cerfs partent aux coups de sabot */
+      if(lt<ch[1]-.02&&gone<0)HARDE.forEach((g,i)=>{const inn=RGe(RGp(lt,g.t,g.t+1.1)),run=RGp(lt,ch[0]+.1*i,ch[1]),pre=lt<ch[0],x=pre?lerp(g.x0,g.x1,inn)+Math.sin(T*1.3+i)*10:lerp(g.x1,SHIELD[0]+60,ei(run)),y=pre?g.y:lerp(g.y,GYW+4,run*run),s=pre?g.s:lerp(g.s,.5,run*run);
+        if(i<2&&lt>taps[i]-V.bond)return;ghost(c,x,y,s,T*1.9+g.ph,.78*inn)});
+      chunks(c,makeChunks(1201,14,CHEST[0],CHEST[1],420,480,hit,'#2a2a1a'),lt)},
+    boss:c=>stag(c,P),
+    mid:c=>{RG.dim(c,vk);groundTell(c,SHIELD[0]+10,GYW+8,lt,e1,36);if(lt>e1-.45&&lt<e1)onde(c,lerp(CX-150,SHIELD[0]+10,pg(lt,e1-.45,e1)));porteur(c,lt,T,R.port,{crown:1,k:2});
+      taps.forEach((ti,j)=>{const g=HARDE[j],v=RGp(lt,ti-V.bond,ti);if(v>0&&v<1)ghost(c,lerp(g.x1,SHIELD[0]+40,ei(v)),lerp(g.y,SHIELD[1]+70,v)-Math.sin(v*Math.PI)*120,lerp(g.s,.46,v),T*2.4,.8);
+        leafBurst(c,SHIELD[0]+20,SHIELD[1],lt-ti,26,300+j,false)});
+      if(lt>=ch[1]-.02&&lt<ch[1]+1.2)leafBurst(c,VX+DOME*.6,GYW-80,lt-ch[1],60,333,false)},
+    over:(c,L)=>{hitFx(c,lt,taps,121);releaseFx(c,lt,H_,'dust');contre(c,lt,ca,L,CHEST,'tornade',125,{gy:CY+4,gx:CX-60});
+      if(gone>0)HARDE.forEach((g,i)=>leafBurst(c,lerp(g.x1,g.x0,.2),g.y-40*g.s*3,gone-i*.06,18,400+i,true));
+      if(lt>ca+1.2&&lt<ca+2.6)petals(c,T*2,0,.25,[520,140],0)}})});
 /* 13 · Rage 2 du cerf (Difficile) : pétales (tenir), rafale de 6, un pas ; contre (éclats) : un bois se brise et reste au sol → palier 4 */
 reg('rage2c',10,(c,lt,T)=>{
   const R=T3.rage2c,H_=R.hold,raf=R.raf,taps=raf.concat([R.stomp]),ca=CA(),w=wound(lt,ca),p4=lt>ca+CT.hit,rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.4));
   const P=stagCombo(lt,T,{pal:p4?4:3,bloom:1,open:1,grow:p4?1:0,trail:p4?.6:.2,vein:rg,antN:breakAnt(lt,p4?ca+CT.hit:null),jabs:raf,stomps:[R.stomp],low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.5,5.9)))});
   if(lt<2.3){const r=bump(lt,.2,.6,2.2);P.head+=.15*r;P.jaw=r*.6}
-  frame(c,T,{cu:lt-ca,shell:1,debris:99,mute:p4,rage:rg*(1-cStorm(lt-ca)),shake:contreShake(lt,ca),hero:heroCombo(lt,taps,H_,ca),under:c=>armDown(c,1),boss:c=>stag(c,P),
-    mid:c=>{stompOnde(c,lt,R.stomp,CX-140);porteur(c,lt,T,H_[0][1],{crown:1,k:1})},
-    over:(c,L)=>{hitFx(c,lt,taps,131);releaseFx(c,lt,H_,'dust');if(lt>.6&&lt<2.3){c.globalAlpha=pg(lt,.6,1)*(1-pg(lt,2,2.3));petals(c,T*1.6,0,1,[520,150],0);petals(c,T*1.6+.37,0,1,[540,190],0);c.globalAlpha=1}
+  const V=RGT.vc,hit=ca+CT.hit,vk=RG.k(lt,V.r2[0],V.r2[1],hit,V.r2[2])*RG.fade('rage2c',T);   /* la nuit tombe, la harde revient sur l'horizon ; au contre elle se défait en feuilles */
+  frame(c,T,{cu:lt-ca,mute:p4,rage:rg*(1-cStorm(lt-ca)),shake:contreShake(lt,ca),hero:heroCombo(lt,taps,H_,ca),under:c=>{RG.veil(c,vk);armDown(c,1);if(lt<hit)hardeBack(c,lt,T,1)},boss:c=>stag(c,P),
+    mid:c=>{RG.dim(c,vk);groundTell(c,SHIELD[0]+10,GYW+8,lt,R.stomp,36);stompOnde(c,lt,R.stomp,CX-140);porteur(c,lt,T,H_[0][1],{crown:1,k:1})},
+    over:(c,L)=>{if(lt>hit)hardeLeaves(c,lt-hit,500,false);hitFx(c,lt,taps,131);releaseFx(c,lt,H_,'dust');if(lt>.6&&lt<2.3){c.globalAlpha=pg(lt,.6,1)*(1-pg(lt,2,2.3));petals(c,T*1.6,0,1,[520,150],0);petals(c,T*1.6+.37,0,1,[540,190],0);c.globalAlpha=1}
       contre(c,lt,ca,L,ANTW,'tornade',135,{gy:CY+4,gx:CX-60});if(p4&&lt<ca+2)shards(c,ANTW[0],ANTW[1],lt-ca-CT.hit,16,['#c9bd94','#7a7052'],220,137);if(p4)petals(c,T,0,.25,[520,150],1)}})});
 /* 14 · Dernier assaut du cerf « Le chant s'arrête » ; contre (tir de lanterne + foudre pleine) ; chute ; la lanterne tombe ; plan final */
 const F14={};const setF14=ca=>{F14.ca=ca;for(const k in T3.ultc.f)F14[k]=ca+T3.ultc.f[k]};
@@ -529,13 +561,14 @@ reg('ultc',21,(c,lt,T)=>{
   const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,stomps:[R.stomp],low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[R.hold[1][0]+.1,R.hold[1][1]]});
   if(u<2.3){const r=bump(u,.2,.6,2.2);base.head+=.15*r;base.jaw=r*.6}
   if(u<F14.coupe){const S=u<imp?base:kneelStag(T,u,base),fo=u-imp;
-    frame(c,T,{shell:1,debris:99,mute:1,cu:u-ca,big:1,rage:u<ca?.55:0,glas:u>F14.glas?pg(u,F14.glas,F14.glas+1.5):null,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1)+bump(u,F14.genou+.6,F14.genou+.65,F14.genou+1)*4,
-      hero:heroCombo(u,taps,H_,ca),under:c=>armDown(c,1),boss:c=>{stag(c,S);lanternFall(c,u)},
-      mid:c=>{stompOnde(c,u,R.stomp,CX-140);porteur(c,u,T,H_[0][1],{crown:1,k:0})},
-      over:(c,L)=>{hitFx(c,u,taps,141);releaseFx(c,u,H_,'dust');contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56});if(fo>=0&&fo<.5)shards(c,CHEST[0],CHEST[1],fo,22,[B3.AMB[2],B3.AMB[3],'#2a2a1a'],320,9)
+    const V=RGT.vc,vk=Math.min(1,RG.k(u,V.fin[0],V.fin[1],imp,V.fin[2]))*RG.fade('ultc',T)*V.finK;   /* la harde entière couvre l'horizon, la nuit plus noire ; au contre elle se défait en feuilles, la lune revient pour la chute */
+    frame(c,T,{mute:1,cu:u-ca,big:1,rage:u<ca?.55:0,glas:u>F14.glas?pg(u,F14.glas,F14.glas+1.5):null,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1)+bump(u,F14.genou+.6,F14.genou+.65,F14.genou+1)*4,
+      hero:heroCombo(u,taps,H_,ca),under:c=>{RG.veil(c,vk);armDown(c,1);if(u<imp){hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))}},boss:c=>{stag(c,S);lanternFall(c,u)},
+      mid:c=>{RG.dim(c,vk);groundTell(c,SHIELD[0]+10,GYW+8,u,R.stomp,36);stompOnde(c,u,R.stomp,CX-140);porteur(c,u,T,H_[0][1],{crown:1,k:0})},
+      over:(c,L)=>{if(fo>0&&fo<1.5)hardeLeaves(c,fo,600,true);hitFx(c,u,taps,141);releaseFx(c,u,H_,'dust');contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56});if(fo>=0&&fo<.5)shards(c,CHEST[0],CHEST[1],fo,22,[B3.AMB[2],B3.AMB[3],'#2a2a1a'],320,9)
         if(u>=F14.coupe-.3){c.globalAlpha=pg(u,F14.coupe-.3,F14.coupe);c.fillStyle='#000';c.fillRect(-50,-50,W+100,H+100);c.globalAlpha=1}}})}
   else{const rc=ez(pg(u,F14.recul,F14.fin)),z=lerp(2.8,1,rc),fx=lerp(LANT_REST[0],480,rc),fy=lerp(LANT_REST[1]-30,270,rc),S=kneelStag(T,99,base);
-    frame(c,T,{cam:[z,Math.max(480/z,Math.min(W-480/z,fx)),Math.max(270/z,Math.min(H-270/z,fy))],shell:1,debris:99,mute:1,bars:1,hero:{pose:'idle'},under:c=>armDown(c,1),boss:c=>{stag(c,S);lanternFall(c,99)},
+    frame(c,T,{cam:[z,Math.max(480/z,Math.min(W-480/z,fx)),Math.max(270/z,Math.min(H-270/z,fy))],mute:1,bars:1,hero:{pose:'idle'},under:c=>armDown(c,1),boss:c=>{stag(c,S);lanternFall(c,99)},
       post:c=>{c.fillStyle='rgba(2,10,8,'+(.32*sm(pg(u,F14.recul,F14.fin)))+')';c.fillRect(0,0,W,H);c.globalAlpha=1-sm(pg(u,F14.coupe,F14.detail+.2));c.fillStyle='#000';c.fillRect(0,0,W,H);c.globalAlpha=1},
       over:c=>{const r=rnd(8);for(let i=0;i<14;i++){const yy=((T*10+r()*400)%420)+40;c.fillStyle=B3.WILT[i%3];c.beginPath();c.ellipse(380+r()*500+Math.sin(T+i)*10,yy,3,1.6,T+i,0,TAU);c.fill()}}})}
 });
@@ -768,9 +801,10 @@ function draw(c,t){const g=GS(),F=Fs(t),cu=F.reduce((m,f)=>f.cu!=null&&(m==null|
   for(const f of F)if(f.glas!=null)glas(c,f.glas);
   const stK=F.reduce((m,f)=>Math.max(m,f.storm||0,f.cu!=null?cStorm(f.cu)*(f.big?1:.9):0),0);if(stK>0)storm(c,t,stK);
   CH.brokenTine(c,TINE[0],TINE[1],.12,1);
-  if(F.some(f=>f.piece||f.shell))B3.stumpPiece(c,PIECE[0],PIECE[1]);
-  const sh_=F.find(f=>f.shell);if(sh_)drawStump(c,stumpPose({t,split:1,noAnt:true,fog:.55}));
-  const db=F.find(f=>f.debris);if(db)chunks(c,DEBRIS,db.debris);
+  /* la souche fendue, sa couronne et ses éclats s'enfoncent dans la brume au début de la partie 2 (SP.p3b.sink), puis ne sont plus derrière le cerf */
+  const sk=(g.part||1)===2?(g.p2T==null?1:sm(pg(t-g.p2T,SP.p3b.sink[0],SP.p3b.sink[1]))):0;
+  if(sk<1){const pc=F.some(f=>f.piece||f.shell),sh_=F.find(f=>f.shell),db=F.find(f=>f.debris);if(pc||db){c.save();if(sk>0){c.beginPath();c.rect(-60,-60,W+120,STY+66);c.clip();c.globalAlpha=1-sk;c.translate(0,160*sk)}
+    if(pc)B3.stumpPiece(c,PIECE[0],PIECE[1]);if(sh_)drawStump(c,stumpPose({t,split:1,noAnt:true,fog:1}));if(db)chunks(c,DEBRIS,db.debris);c.restore()}}
   for(const f of F)if(f.under){VXS=f.vxs||[];f.under(c)}
   /* perspective : tout ce qui est au niveau du Veilleur (y 432) est derrière les bras de la souche, posés au sol à y 474 : en forme I, Porteurs, racines et champignons passent derrière le bras (retour de Kevin, 8 déc.) */
   const bf=F.filter(f=>f.boss).pop(),behind=(g.part||1)!==2;
