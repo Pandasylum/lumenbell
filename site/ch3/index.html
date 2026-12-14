@@ -420,7 +420,7 @@ LB.HERO_DIFF={
   easy:{hp:6,m:2,rm:1},
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.6,rm:1.2},
-  trial:{hp:4,heal:1}
+  trial:{hp:4,heal:true}
 };
 LB.diff={
   cur:null,
@@ -1084,7 +1084,7 @@ LB.impact=(()=>{
     hold:dt=>{if(left<=0)return false;left-=dt;return true}}})();
 LB.VERSION='0.2.0';
 LB.TRIAL_RULES=[()=>LB._('The three phases in a row, with no pause and no visual help.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
- ()=>LB._('You recover 1 life between phases.','Tu récupères 1 PV entre les phases.'),
+ ()=>LB._('You recover all your life between phases.','Tu récupères toute ta vie entre les phases.'),
  ()=>LB._('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'),
  ()=>LB._('One stats table at the end of the run.',"Un seul tableau de stats à la fin de la run.")];
 LB.ROMAN=['','I','II','III','IV','V','VI','VII'];
@@ -1945,20 +1945,24 @@ const $=LB.$;
 LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
 const endSeen=LB.endSeen;
+const TRIAL_OPEN=true;
 const READY=3;
 const CHAPTER={n:3,id:'ch3',
   title:'Hollow Roots',
   color:'#8fbf5a',color2:'#cfe7a8',rgb:'143,191,90',
   menu:{bg:'#050905',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
-  trial:{name:()=>''},
+  trial:{name:()=>_('Trial by Earth',"Épreuve de la terre")},
   player:()=>_('The Watcher','Le Veilleur'),help:{},
-  trialOpen:()=>false,endSeen,   
-  best:()=>0,fmt:t=>String(t)
+  trialOpen:()=>TRIAL_OPEN||endSeen(),endSeen,   
+  best:n=>+LB.store.get(LB.key('best-'+n),0)||0,fmt:t=>fmt(t)   
 };
 const W=960,H=540;
-const DIFFS={easy:{heal:true,fr:'Facile',en:'Easy'},normal:{heal:true,fr:'Normal',en:'Normal'},hard:{heal:true,hard:true,fr:'Difficile',en:'Hard'}};
-for(const k of Object.keys(DIFFS)){DIFFS[k]=LB.diff.apply(k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(k,'ch3')}
-let S={dk:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],part:1,wd:{},sps:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
+const DIFFS={easy:{heal:true,fr:'Facile',en:'Easy'},normal:{heal:true,fr:'Normal',en:'Normal'},hard:{heal:true,hard:true,fr:'Difficile',en:'Hard'},
+  tn:{trial:true,fr:'Épreuve · Normal',en:'Trial · Normal'},th:{hard:true,trial:true,fr:'Épreuve · Difficile',en:'Trial · Hard'}};
+const BASE={tn:'normal',th:'hard'};
+for(const k of Object.keys(DIFFS)){const b=BASE[k]||k;DIFFS[k]=LB.diff.apply(b,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(b,'ch3')}
+function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
+let S={dk:'normal',key:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],part:1,wd:{},sps:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
 LB.feats.busy=()=>['intro','trans','ko'].includes(S.mode);   // cloche de haut fait (31-feats.js) : attend la fin des cinématiques du chapitre
 let gt=0;
 const PULSE=.45;
@@ -2575,9 +2579,9 @@ const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
 function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.length-1),sz=C[st],n=sz[Math.floor(Math.random()*sz.length)];
   S.sn=(S.sn||0)+1;const pool=Z.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);
   return plan(pool.map(nm=>[Math.random(),nm]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]),gt)}
-const learning=()=>S.ph===1&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
+const learning=()=>S.ph===1&&!S.d.trial&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
-function hurt(th){S.hp=Math.max(0,S.hp-1);LB.feats.hit(th.sp);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};      
+function hurt(th){S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};      
   S.shake=Math.max(S.shake,12);th.ser.fail=true;
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -2656,6 +2660,7 @@ function update(dt){
   S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&(S.cnt.cn==='fin'||S.cnt.cn==='ult'))?dt/.7:-dt/1.2)));
   if(S.mode==='ko'){if(gt-S.koT>PHs().ko.end&&!S.cleared){S.cleared=true;endKo()}return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
+  S.runT+=dt;   
   LB.hero.step(S.pl,dt,{gesture:'block'});
   if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.crush={t0:gt,ser:S.ser};$('ward').classList.remove('down')}   
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
@@ -5195,15 +5200,16 @@ const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois
   dead:()=>_("The Deafwood keeps the Watcher's last sound.",'Le Bois-Sourd garde le dernier son du Veilleur.')};
 const PHT={1:PH1,2:PH2,3:PH3};
 const PHN=()=>PHT[S.ph||1];
-function fresh(dk,ph){const d=LB.diff.use(DIFFS[dk]);
+function fresh(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]);
   if(ph===3)D3.build();   
-  return Object.assign({ph:ph||1,dk,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:ph===3?d.bd.hp3:d.bd.hp,bossMax:ph===3?d.bd.hp3:d.bd.hp,part:1,wd:{},sps:[],pl:LB.hero.create(),held:false,tired:false,pressT:-9,
-    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[1e9,1e9,1e9,-99,-99,-99,1e9,1e9,1e9],learnN:0,cfx:null,sid:0,rc:0,di:{},g0:0,
+  return Object.assign({ph:ph||1,dk,key,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:ph===3?d.bd.hp3:d.bd.hp,bossMax:ph===3?d.bd.hp3:d.bd.hp,part:1,wd:{},sps:[],pl:LB.hero.create(),held:false,tired:false,pressT:-9,
+    hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[1e9,1e9,1e9,-99,-99,-99,1e9,1e9,1e9],learnN:0,runT:0,hits:0,cfx:null,sid:0,rc:0,di:{},g0:0,
     cortN:0,brk:{},learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,S.ph===3?3:1),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:PHN().boss(),head:PHN().eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
-  LB.hud.track(S.ph||1)}
+  LB.hud.track(S.ph||1,{trial:!!S.d.trial})}   
+const featRun=()=>({dk:S.dk,trial:!!S.d.trial});
 let lastCard=null;
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide();lastCard=null}
@@ -5214,7 +5220,7 @@ function showMenu(){
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
 const cineKey=k=>LB.key('cine-p'+(S.ph||1)+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
-function startRun(dk){S=fresh(dk);LB.feats.phase(3,1,{dk});hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
+function startRun(key,noIntro){S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(noIntro||INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
 function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   
   LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));$('skip').hidden=true;clearedCard()}
@@ -5222,19 +5228,26 @@ function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cle
 function introCard(){S.mode='card';S.introCard=true;showCard({eye:PHN().eye(),title:PHN().boss(),desc:PHN().desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
 function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
-function deathCard(){const o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead(),go:_('Retry phase','Réessayer la phase'),onGo:retryPhase,onMenu:showMenu};
-  if(LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   
+function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
+    go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
+  if(!tr&&LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   
   showCard(o)}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},
     next?{go:_('Continue','Continuer'),onGo:()=>enterPhase(ph+1),onMenu:showMenu}
-    :ph===3?{go:_('Continue','Continuer'),onGo:playOutro,onMenu:showMenu}:{go:_('Menu','Menu'),onGo:showMenu}))}
+    :ph===3?{go:_('Continue','Continuer'),onGo:S.d.trial?victory:playOutro,onMenu:showMenu}:{go:_('Menu','Menu'),onGo:showMenu}))}
+function victory(){LB.menu.update();
+  const t=S.runT,key=LB.key('best-'+S.key),rec=+LB.store.get(key,0)||0,isRec=!rec||t<rec;if(isRec)LB.store.set(key,String(t));
+  showCard({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:_('Chapter III · Hollow Roots','Chapitre III · Hollow Roots'),
+    table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),fmt(isRec?t:rec),true]],
+    desc:isRec?_('New record. ','Nouveau record. '):'',go:_('Play again','Rejouer'),onGo:()=>startRun(S.key,true),onMenu:showMenu});
+  lastCard=null}   
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
-function enterPhase(n,o){o=o||{};const dk=S.dk,hp=S.hp,hm=S.hpMax;S=fresh(dk,n);LB.feats.phase(3,n,{dk});if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
+function enterPhase(n,o){o=o||{};const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   
-function jumpPhase(n){if(S.mode==='menu'||n>READY)return;const dk=S.dk;LB.pause.hide();enterPhase.call(null,n,{first:true})}
-function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.dk,ph);S.learnDone=keep;if(!(ph===3&&part===2))LB.feats.phase(3,ph,{dk:S.dk});   
+function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}
+function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.key,ph);S.learnDone=keep;if(!(ph===3&&part===2))LB.feats.phase(3,ph,featRun());   
   if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   
   hideCard();hideMenu();hud();beginPlay()}
 function setPause(p){if(S.mode!=='play')return;S.paused=p;if(p){up();LB.pause.show()}else LB.pause.hide()}
@@ -5249,7 +5262,7 @@ function up(){
   const was=S.held;S.held=false;
   if(S.tired){S.tired=false;return}
   if(was&&S.mode==='play'&&!S.paused)releaseEvent(gt-S.pressT)}
-function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();retryPhase()}
+function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();S.d.trial?startRun(S.key,true):retryPhase()}   
 function applyLang(){
   document.documentElement.lang=LB.lang.cur;
   $('retryBtn').textContent=_('Retry','Réessayer');
@@ -5284,7 +5297,7 @@ function loop(now){
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
-if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up};
+if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up,enterPhase,startRun,die,victory,retryKey,LB};
 LB.menu.show(false);
 applyLang();LB.loop.add(loop);
 

@@ -13,7 +13,7 @@
 LB.VERSION='0.2.0';
 /* Règles de l'Épreuve, identiques dans tous les chapitres (texte d'origine du Chapitre I) : note du menu. Le nom de l'Épreuve est propre au chapitre. */
 LB.TRIAL_RULES=[()=>LB._('The three phases in a row, with no pause and no visual help.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
- ()=>LB._('You recover 1 life between phases.','Tu récupères 1 PV entre les phases.'),
+ ()=>LB._('You recover all your life between phases.','Tu récupères toute ta vie entre les phases.'),
  ()=>LB._('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'),
  ()=>LB._('One stats table at the end of the run.',"Un seul tableau de stats à la fin de la run.")];
 LB.ROMAN=['','I','II','III','IV','V','VI','VII'];

@@ -198,6 +198,7 @@ jobs:
           t node keys.js
           t node audio.js
           t node trial.js menu
+          t node ch3-trial.js
           t node input.js ch1
           t node inputs.js
           t node help.js

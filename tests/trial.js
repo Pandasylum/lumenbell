@@ -4,21 +4,21 @@
 //     (« Épreuve du feu », « Épreuve de l'eau ») « Challenge ultime » ; anglais provisoire (Breathe, Fair and square, No mercy,
 //     Ultimate challenge, Trial by Fire, Trial by Water : a valider par le projet Lore) ;
 //  2. sous-menu de l'Epreuve : Normal, Difficile (record ou « Pas encore de record »), Retour ; note identique dans les deux chapitres (quatre regles, texte du Chapitre I), avec « Tu récupères 1 PV entre
-//     les phases. » / « You recover 1 life between phases. » (texte d'origine) ;
+//     les phases. » / « You recover all your life between phases. » (14 decembre) ;
 //  3. en Epreuve (Normal) : frise des phases masquee, case « Aide » desactivee et decochee, lb-help inchangee ; retour en Normal :
 //     case rendue, valeur memorisee ;
 //  4. ouverte pendant les tests (TRIAL_OPEN) ; copie avec TRIAL_OPEN=false : « 🔒 », « À débloquer », aria-disabled, le clic
 //     n'ouvre rien ; avec la vraie fin vue (lb-chN-end) : ouverte.
 //  5. Chapitre II, bot C2 (copie de test a crochets, ch2-lib.js ; ex ch2-trial.js) : PV du Veilleur par difficulte (6 / 4 / 3, Epreuve 4 PV),
-//     multiplicateurs m / rm, drapeaux trial/heal ; Epreuve : +1 PV rendu entre les phases (plafond 4 PV), chute = phase I a 4 PV ; Normal : PV pleins.
+//     multiplicateurs m / rm, drapeaux trial/heal ; Epreuve : PV rendus en entier entre les phases, chute = phase I a 4 PV ; Normal : PV pleins.
 // Usage : node trial.js [menu|ch2] ; sans argument : tout. La CI lance « menu » (tests-commun) et « ch2 » (tests-ch2-1), jamais deux fois la meme verification.
 // Sortie attendue : errs []
 const fs=require('fs'),path=require('path'),os=require('os');const launch=require('./launch');
-const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html')};
-const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"}};
+const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html'),ch3:path.resolve(__dirname,'../site/ch3/index.html')};
+const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"},ch3:{en:'Trial by Earth',fr:'Épreuve de la terre'}};
 const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Challenge ultime']};
 const RULES={en:['The three phases in a row, with no pause and no visual help.','A single death sends you back to Phase I.','One stats table at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la run.']};
-const HEAL={en:'You recover 1 life between phases.',fr:'Tu récupères 1 PV entre les phases.'};
+const HEAL={en:'You recover all your life between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 function locked(ch){const h=fs.readFileSync(F[ch],'utf8'),a='const TRIAL_OPEN=true;';if(h.split(a).length!==2)throw new Error(ch+' : TRIAL_OPEN introuvable');
  const out=path.join(os.tmpdir(),'trial-locked-'+ch+'.html');fs.writeFileSync(out,h.replace(a,'const TRIAL_OPEN=false;'));return out}
@@ -26,7 +26,7 @@ const MODE=process.argv[2]||'all';
 if(!['all','menu','ch2'].includes(MODE)){console.log('usage : node trial.js [menu|ch2]');process.exit(2)}
 (async()=>{const b=await launch();
 if(MODE!=='ch2'){
-for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
+for(const ch of ['ch1','ch2','ch3'])for(const lang of ['fr','en']){
  const tag=ch+' '+lang,ctx=await b.newContext({viewport:{width:1100,height:760},locale:lang==='fr'?'fr-FR':'en-US'});
  await ctx.addInitScript(()=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem('lb-help','1')}});
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));
@@ -51,7 +51,7 @@ for(const ch of ['ch1','ch2'])for(const lang of ['fr','en']){
  console.log(tag,JSON.stringify({difficultes:m.join(' / '),note:t.lines.length+' lignes',epreuve:r,normal:n}));
  await ctx.close()}
 // verrou (TRIAL_OPEN=false), puis vraie fin vue
-for(const ch of ['ch1','ch2'])for(const end of [false,true]){
+for(const ch of ['ch1','ch2','ch3'])for(const end of [false,true]){
  const tag=ch+' verrou'+(end?' + vraie fin':''),ctx=await b.newContext({viewport:{width:1100,height:760},locale:'fr-FR'});
  if(end)await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem(k,'1')}},'lb-'+ch+'-end');
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));
@@ -65,14 +65,14 @@ for(const ch of ['ch1','ch2'])for(const end of [false,true]){
  await ctx.close()}
 }
 if(MODE!=='menu'){
-// Chapitre II : PV par difficulte et +1 PV entre les phases, via le bot C2 (ex ch2-trial.js)
+// Chapitre II : PV par difficulte et PV rendus en entier entre les phases, via le bot C2 (ex ch2-trial.js)
 const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await open(b);
  // [PV, multiplicateur de l'action m (x2 / x1 / x0,6), multiplicateur de la recuperation rm (x1,2 en Difficile, comme au Chapitre I)]
  const want={easy:[6,2,1],normal:[4,1,1],hard:[3,.6,1.2],tn:[4,1,1],th:[4,.6,1.2]};
  const d=await pg.evaluate(()=>Object.fromEntries(Object.entries(__t.DIFFS).map(([k,v])=>[k,[v.hp,v.m,v.rm,!!v.trial,v.heal]])));
  console.log('ch2 DIFFS [PV, m, rm, epreuve, soin]',JSON.stringify(d));
  for(const k in want){if(d[k][0]!==want[k][0])e2.push(k+': PV '+d[k][0]+' au lieu de '+want[k][0]);if(d[k][1]!==want[k][1]||d[k][2]!==want[k][2])e2.push(k+': m '+d[k][1]+' rm '+d[k][2]+' au lieu de '+want[k][1]+' / '+want[k][2])}
- if(!d.tn[3]||!d.th[3]||d.tn[4]!==1||d.th[4]!==1)e2.push('Epreuve : drapeaux trial/heal (heal = 1 attendu)');
+ if(!d.tn[3]||!d.th[3]||d.tn[4]!==true||d.th[4]!==true)e2.push('Epreuve : drapeaux trial/heal (heal = true attendu)');
  for(const dk of ['tn','th','normal']){
   // phase I (interne 2) gagnee, puis arret au debut de la phase II (interne 1)
   const r1=await run(pg,{dk,sigma:.03,seed:7,miss:1,untilPhase:1});
@@ -81,8 +81,7 @@ const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await 
   if(r1.res!=='phase')e2.push(dk+': phase II non atteinte ('+r1.res+')');
   if(r1.hpMax!==want[dk][0])e2.push(dk+': PV max '+r1.hpMax);
   if(!(end<r1.hpMax))e2.push(dk+': au moins un coup recu attendu en phase I (PV '+end+')');
-  if(dk==='normal'){if(start!==r1.hpMax)e2.push('normal: PV non rendus entre les phases')}
-  else if(start!==Math.min(r1.hpMax,end+1))e2.push(dk+': PV '+end+' -> '+start+' entre les phases (+1 PV, plafond '+r1.hpMax+' attendus)');
+  if(start!==r1.hpMax)e2.push(dk+': PV '+end+' -> '+start+' entre les phases (PV pleins, '+r1.hpMax+', attendus)');
   // chute en phase II
   const r2=await run(pg,{cont:true,sloppy:true,sigma:.25,seed:9});
   if(r2.res!=='dead')e2.push(dk+': pas de chute ('+r2.res+')');
