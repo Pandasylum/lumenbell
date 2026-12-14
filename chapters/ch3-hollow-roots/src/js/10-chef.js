@@ -77,10 +77,6 @@ const CH=(()=>{
   function draw(c,o){X=c;HZ=0;const t=o.t,rg=o.rg||0,lean=o.lean,hip=o.hip,B=beat(t),br=Math.sin(t*1.6)*1.6*(1-(o.kneel||0)*.7);
     const toG=p=>{const r=rot(p,-lean);return[hip[0]+r[0],hip[1]+br+r[1]]};
     el(-6,2,120,13,'rgba(0,0,0,.5)');
-    /* bras de derrière (griffes de racines) */
-    const sF=toG([30,-108]),eF=toG(o.eF),hF=toG(o.hF);
-    seg(sF,eF,36,27,BARK[0],null,-6);seg(eF,hF,27,19,BARK[1],RIM(.3),5);
-    claws(hF,o.dF||[-.3,1],22,BARK[2],1.25);
     /* manteau de chef : écorce et mousse, il pend dans le dos jusqu'aux mollets */
     X.save();X.translate(hip[0],hip[1]+br);X.rotate(-lean);
     const hem=[];for(let i=0;i<=9;i++){const x=58-i*8.4,sw=Math.sin(t*1.1+i*.8)*3+(o.cape||0)*i*2;hem.push([x+sw,96+(i%2?16+RN(i+40)*14:-2)+Math.abs(sw)])}
@@ -108,6 +104,10 @@ const CH=(()=>{
     line([[-40,6],[44,0]],'#120c07',6);line([[-40,4],[44,-2]],'#4a3b24',1.4);
     qp([[-30,8],[-16,8],[-14,26],[-28,28]],'#3a2b19','#120c07',1.4);line([[-29,10],[-28,26]],WRM(.25),1);   /* bourse de cuir */
     X.restore();
+    /* bras de derrière (bras droit, griffes de racines) : attaché à l'épaule, sous le collet du manteau (dessiné après), côté ombre du torse */
+    const sF=toG([24,-110]),eF=toG(o.eF),hF=toG(o.hF);
+    seg(sF,eF,34,26,BARK[0],null,-6);seg(eF,hF,26,19,BARK[1],RIM(.3),5);
+    claws(hF,o.dF||[-.3,1],22,BARK[2],1.25);
     /* bras de devant : il tient le fouet de racine */
     const sN=toG([-30,-104]),eN=toG(o.eN),hN=toG(o.hN);
     seg(sN,eN,38,28,BARK[2],WRM(.18),6);seg(eN,hN,28,20,BARK[2],WRM(.22),-5);

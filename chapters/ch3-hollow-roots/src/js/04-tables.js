@@ -134,6 +134,10 @@ const SP={p1:{
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
   lag:{n:.5,rage:.55},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
+  /* la souche vit (retours Kevin 13 déc. 2026, esprit de la rage 1 « La souche se réveille ») : br = respiration [pulsation rad/s, étirement vertical, élargissement] ;
+     sway = poids qui passe d'un poing sur l'autre [rad/s, angle] ; hit = elle se penche dans chaque coup [début avant, plein avant, retour après, angle] ; rec = elle se rassied [plein, fin, angle].
+     Les poings posés au sol restent plantés : le tronc bouge au-dessus d'eux. Aucun rythme d'attaque n'en dépend. */
+  life:{br:[1.85,.018,.009],sway:[.55,.014],hit:[.75,.4,.15,.05],rec:[.3,.85,.018]},
   /* contres des sorts simples (planche c3-contres v3 validée, 13 déc. 2026) : temps u de la planche, u = gt - départ du contre + off (la lanterne se lève à u .25) ;
      hit = le coup porté (1 PV, arrêt sur image LB.impact) ; d = durée du dessin ; tail = temps après le coup avant la suite. Aucune foudre, aucune accélération par difficulté. */
   ctr:{off:.25,tail:1.3,

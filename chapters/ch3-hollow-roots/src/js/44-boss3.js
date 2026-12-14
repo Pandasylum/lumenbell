@@ -270,7 +270,7 @@ function drawStump(c,S){if(!SP)build();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=
   c.save();c.translate(S.x+sx,S.y+sy-S.lift+S.rise);
   /* sort de terre : coupé au niveau du sol */
   if(S.rise>0){c.beginPath();c.rect(-400,-900,800,900-S.rise+8);c.clip()}
-  c.rotate(S.lean);
+  c.rotate(S.lean);if(S.bs)c.scale(S.bs[0],S.bs[1]);   /* respiration (46-fx3.js stumpLife) : étirement depuis le pied */
   const sway=Math.sin(t*.7)*.012;
   /* la ramure, sur la lune (celle du menu) */
   if(!S.noAnt){c.save();c.translate(8,-212+S.antRise);c.rotate(sway);c.translate(-8,212);c.globalAlpha=S.antA==null?1:S.antA;put(c,SP.frontAntR);if(!(S.crown>0))put(c,SP.frontAntL);c.restore()}
