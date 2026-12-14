@@ -144,6 +144,6 @@ const CINE3=(()=>{
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{
     intro:LB.cine.create({key:'intro',scenes:mkScenes('intro',intro)}),
-    outro:LB.cine.create({scenes:mkScenes('outro',outro)})}
+    outro:LB.cine.create({tale:'outro',scenes:mkScenes('outro',outro)})}   /* tale : « Toute l'histoire » (shared/js/31-feats.js), l'outro n'a pas de clé de vue */
 })();
 const INTRO3=CINE3.intro,OUTRO3=CINE3.outro;

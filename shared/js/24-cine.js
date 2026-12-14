@@ -69,8 +69,9 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
+      if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
     }
@@ -82,7 +83,7 @@ LB.cine=(()=>{
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
-    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:finish,
+    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:()=>{if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     return self;
   }

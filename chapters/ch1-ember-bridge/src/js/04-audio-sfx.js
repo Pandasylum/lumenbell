@@ -69,7 +69,7 @@ function sBlock(){snd('bloquer');snd('veilleur-blocage',.6)}
 function sDodgeUp(){snd('veilleur-esquive')}
 function sDodge(){snd('esquiver');snd('veilleur-esquive',.6)}
 function sHurt(){snd('encaisser');snd('veilleur-touche')}
-function sFall(){LB.feats.unlock('k-fall');snd('veilleur-chute',1,{when:LB.audio.now()+SFX_T.fallDelay})}
+function sFall(){LB.feats.lost(1,R?3:Q?2:1);snd('veilleur-chute',1,{when:LB.audio.now()+SFX_T.fallDelay})}
 function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){tone(220,.5,'sawtooth',.09,700);noise(.25,.14,900,4000)}

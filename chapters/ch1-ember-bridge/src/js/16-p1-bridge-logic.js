@@ -42,7 +42,7 @@ function headHit(){
 }
 function ballHit(){
   const b=G.boss,p=G.pl;
-  G.php=Math.max(0,G.php-DMG_GRAB);G.grabs++;G.shake=reduce?0:15;G.hurt=.35;G.hitstop=.1;sHurt();
+  G.php=Math.max(0,G.php-DMG_GRAB);G.grabs++;LB.feats.hit('ball');G.shake=reduce?0:15;G.hurt=.35;G.hitstop=.1;sHurt();
   dust(PX,DECK);burst(PX+10,DECK-60,24,['#ffc15a','#ff7a2b','#ffffff']);
   p.s='down';p.t=0;p.downT=.9;b.s='release';b.t=0;
   if(G.php<=0){G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
@@ -92,7 +92,7 @@ function resolveSword(n){
     blockSuccess(pt[0],pt[1]);
     say([_('First','Premier'),_('Second','Second'),_('Third','Troisième')][n-1]+_(' hit blocked.',' coup bloqué.'));
   }else{
-    G.php=Math.max(0,G.php-DMG_SWORD);G.grabs++;
+    G.php=Math.max(0,G.php-DMG_SWORD);G.grabs++;LB.feats.hit('sword');
     G.shake=reduce?0:13;G.hurt=.3;G.hitstop=.07;sHurt();
     burst(PX+10,DECK-70,16,['#ffc15a','#ff7a2b','#ffffff']);dust(PX,DECK);
     LB.hero.hurt(p,99,{dur:n<(DIFF.hard?3:2)?T.hitSw:T.hitSwLast}); /* un coup suit : on se relève assez vite pour bloquer */
@@ -151,7 +151,7 @@ function resolveFlame(){
     snd('feu-jet');
     say(_('Breath blocked. The Watcher rushes the Colossus.','Souffle bloqué. Le Veilleur fonce sur le Colosse.'));
   }else{
-    G.php=Math.max(0,G.php-DMG_FLAME);G.grabs++;
+    G.php=Math.max(0,G.php-DMG_FLAME);G.grabs++;LB.feats.hit('flame');
     G.shake=reduce?0:13;G.hurt=.4;G.hitstop=.08;sHurt();
     burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);
     LB.hero.hurt(p,99,{dur:T.hitFl});b.s='fl_rec';b.t=0;
@@ -182,7 +182,7 @@ function startFury(lvl){
 }
 function hurtPlayer(){
   const p=G.pl;
-  G.php=Math.max(0,G.php-1);G.grabs++;G.shake=reduce?0:13;G.hurt=.35;G.hitstop=.07;sHurt();
+  G.php=Math.max(0,G.php-1);G.grabs++;LB.feats.hit('fury');G.shake=reduce?0:13;G.hurt=.35;G.hitstop=.07;sHurt();
   burst(PX+10,DECK-70,22,['#ffc15a','#ff7a2b','#ff4d1a']);dust(PX,DECK);
   LB.hero.hurt(p,99,{dur:T.hitFy});
   say(_('Hit.','Touché.'));
@@ -325,7 +325,7 @@ function step(dt){
   for(let i=G.rings.length-1;i>=0;i--){G.rings[i].life-=dt;if(G.rings[i].life<=0)G.rings.splice(i,1)}
   for(let i=G.floats.length-1;i>=0;i--){G.floats[i].life-=dt;if(G.floats[i].life<=0)G.floats.splice(i,1)}
   G.shake=Math.max(0,G.shake-dt*45);G.flash=Math.max(0,G.flash-dt*2.2);G.hurt=Math.max(0,G.hurt-dt*1.6);G.recoil=Math.max(0,G.recoil-dt*3.5);G.kick=Math.max(0,G.kick-dt*5);G.wound=Math.max(0,G.wound-dt*.5);
-  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
+  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); /* ready / action / récupération / coup reçu : LB.hero ; le reste (prise, riposte, coup de lanterne) est animation */
   if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||.9)){p.s='ready';p.t=0}

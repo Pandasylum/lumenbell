@@ -1,5 +1,6 @@
 /* ================= PHASE III : le Clocher ================= */
 let R=null;
+LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   /* cloche de haut fait (31-feats.js) : attend la chute du Colosse, le plongeon (phase II) et le final */
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
 const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
@@ -43,7 +44,7 @@ Object.assign(ULT,{
    debut : le final démarre à la foudre du contre ultime (0 à 1,7 s de la maquette : la cloche, l'orage et le Colosse sonné sont déjà ceux du contre, la cinématique reprend sans coupure) */
 const FIN={debut:1.72,cloche:.3,foudre:1.7,genou:2.1,jet:2.4,saut:[3.15,3.65],coupe:[4.0,4.6],charge:5.1,coup:5.75,chute:7.1,faisc:9.45,feu:9.85,pierre:10.2,glas:12.2,large:14.6,fin:18.4,carte:7,
   echo:[.8,.35],spires:[.5,.55]};   /* echo : écart du premier écho du glas et entre deux échos ; spires : la première Flèche répond (depuis large), puis une toutes les .55 s */
-function rNew(){
+function rNew(){LB.feats.phase(1,3,featRun());
   return{mode:'intro',t:0,time:0,php:startHP(),bhp:DIFF.bd.hp3,blocks:0,taken:0,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.9},atk:null,cn:null,last:'',n:0,
     sparks:[],floats:[],rings:[],exps:[],fbs:[],melts:[],steam:[],
@@ -172,7 +173,7 @@ function rResolve(h){
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{
     a.miss++;
-    R.php=Math.max(0,R.php-1);R.taken++;R.shake=reduce?0:15;R.hurt=.35;R.hitstop=.07;sHurt();
+    R.php=Math.max(0,R.php-1);R.taken++;LB.feats.hit(h.k);R.shake=reduce?0:15;R.hurt=.35;R.hitstop=.07;sHurt();
     qBurst(PX+20,DECK-70,26,['#ff8a4a','#ffc15a','#ff5252']);
     rMelt(px);
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
@@ -186,11 +187,13 @@ function rAtkEnd(){
   const a=R.atk,b=R.boss;R.atk=null;
   if(a.chain&&a.chain.length&&R.mode==='play'){rLaunch(a.chain[0],{chain:a.chain.slice(1),fixed:a.fixed,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
+    if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
     R.cn={k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
     snd('riposte');say(a.ult?_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'):_('Perfect block. Riposte!','Blocage parfait. Riposte !'));
   }else{b.s='fail';b.t=0}
 }
 function startFinale(){
+  if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
   R.mode='finale';R.fin={t:FIN.debut};R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */

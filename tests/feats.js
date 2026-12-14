@@ -1,0 +1,75 @@
+// Hauts faits, lot 2 (shared/js/31-feats.js) : conditions, compteurs et cumulatifs. Usage : node feats.js (python3 build/build_test.py avant). Sortie attendue : errs []
+// Page : build/out/test.html (Chapitre I, LB exposé par window.__t) ; chaque cas repart de LB.feats.reset(). Les règles viennent de docs/decisions/2026-12-14-hauts-faits.md :
+//  - « sans être touché » : Normal ou plus seulement ; un essai remet les coups à zéro (tout se refait en réessayant) ; genres de coups (boule, vague, reflet) ;
+//  - cumulatifs à paliers (flèches, coups arrêtés 100 / 500 / 1 000, Difficile, Épreuves) ; série de 50 coups d'affilée (Normal ou plus, brisée par un coup reçu) ;
+//  - Épreuve : sans être touché, sans appui refusé, Revenant (tomber en phase III puis réussir la même Épreuve) ; défaites cumulées (20) avant la victoire ;
+//  - Toute l'histoire (intro et outro vus sans Passer) ; Toutes les cloches se rééteint quand un chapitre ajoute des hauts faits ; état vidé par reset().
+const path=require('path');const launch=require('./launch');
+(async()=>{const b=await launch(),errs=[];
+const pg=await (await b.newContext({viewport:{width:1100,height:760}})).newPage();pg.on('pageerror',e=>errs.push(e.message));
+await pg.goto('file://'+path.resolve(__dirname,'../build/out/test.html'));await pg.waitForTimeout(300);
+const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)=>out.push([!!c,m]);
+  const got=id=>F.state().got[id]||0,n=k=>F.state().n[k]||0,fresh=()=>{F.reset();F.newRun()};
+  const stops=(k,g)=>{for(let i=0;i<k;i++)F.gesture(g||'block')};
+  // « sans être touché » : Normal ou plus, remis à zéro à chaque essai
+  fresh();F.phase(1,1,{dk:'normal'});F.won(1,1,{hp:4});ck(got('1-arch')&&got('1-spiked'),'P1 propre en Normal : Pas une égratignure et Touche pas à ma boule');
+  fresh();F.phase(1,1,{dk:'normal'});F.hit('ball');F.won(1,1,{hp:3});ck(!got('1-arch')&&!got('1-spiked'),'un coup de boule ruine les deux');
+  fresh();F.phase(1,1,{dk:'normal'});F.hit('sword');F.won(1,1,{hp:3});ck(!got('1-arch')&&got('1-spiked'),'un coup de marteau ruine Pas une égratignure seulement');
+  fresh();F.phase(1,1,{dk:'easy'});F.won(1,1,{hp:6});ck(!got('1-arch')&&!got('1-spiked'),'Facile : rien');
+  fresh();F.phase(1,1,{dk:'hard'});F.won(1,1,{hp:3});ck(got('1-arch'),'Difficile compte');
+  fresh();F.phase(1,1,{dk:'normal'});F.hit();F.phase(1,1,{dk:'normal'});F.won(1,1,{hp:4});ck(got('1-arch'),'un nouvel essai remet les coups à zéro');
+  fresh();F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:4});F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:4});ck(got('1-crucible')&&got('1-bell'),'Fonderie et Clocher propres');
+  fresh();F.phase(2,1,{dk:'normal'});F.spoil('fooled');F.won(2,1,{hp:4});ck(!got('2-eye'),'Pas dupe : un reflet esquivé la ruine');
+  fresh();F.phase(2,1,{dk:'normal'});F.hit('orb');F.won(2,1,{hp:3});ck(got('2-eye'),'Pas dupe : un coup reçu ne la ruine pas');
+  fresh();F.phase(2,2,{dk:'normal'});F.hit('wave');F.won(2,2,{hp:3});ck(!got('2-nowet')&&!got('2-harpoon'),'une vague ruine Même pas mouillé et Pas une tache de rouille');
+  fresh();F.phase(2,2,{dk:'normal'});F.hit('harpoon');F.won(2,2,{hp:3});ck(got('2-nowet')&&!got('2-harpoon'),'un harpon ruine seulement Pas une tache de rouille');
+  fresh();F.phase(3,2,{dk:'normal'});F.hit('fouet');F.won(3,2,{hp:3});ck(!got('3-staff')&&!got('3-nostaff')&&got('3-ball'),'un fouet ruine Élagué et Pas de bras, pas Pas de strike');
+  fresh();F.phase(3,2,{dk:'normal'});F.hit('boule');F.won(3,2,{hp:3});ck(!got('3-ball')&&!got('3-staff')&&got('3-nostaff'),'une boule ruine Pas de strike');
+  fresh();F.phase(3,1,{dk:'normal'});F.won(3,1,{hp:4});F.phase(3,3,{dk:'normal'});F.won(3,3,{hp:4,final:true});ck(got('3-nine')&&got('3-stump')&&got('3-antlers'),'Neuf ombres, Bois mort et fin du chapitre III');
+  fresh();F.phase(2,3,{dk:'normal'});F.award('2-head');F.award('2-lowtide');ck(got('2-head')&&got('2-lowtide'),'award : Normal');
+  fresh();F.phase(2,3,{dk:'easy'});F.award('2-head');ck(!got('2-head'),'award : pas en Facile');
+  // une seule vie
+  fresh();F.phase(1,1,{dk:'easy'});F.won(1,1,{hp:1});ck(got('V-thread'),'À un souffle : toute difficulté');
+  // défaites cumulées
+  fresh();F.add('def-1-2',19);F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:3});ck(!got('L-relit'),'19 défaites : pas encore');
+  F.lost(1,2);ck(got('k-fall')&&n('def-1-2')===20,'une défaite : Même les Veilleurs tombent, compteur à 20');F.phase(1,2,{dk:'easy'});F.won(1,2,{hp:3});ck(got('L-relit'),'la lanterne se rallume toujours : après 20 défaites, toute difficulté');
+  fresh();F.add('def-1-1',25);F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:3});ck(!got('L-relit'),'les défaites comptent contre le même boss seulement');
+  // coups arrêtés : cumulatif et série
+  fresh();F.phase(1,1,{dk:'normal'});stops(99);ck(!got('L-tally')&&n('tally')===99,'99 coups : pas de palier');F.gesture('block');ck(got('L-tally')===1,'100 coups : palier 1');
+  F.gesture('still');ck(n('tally')===100,'un reflet laissé passer ne compte pas');ck(got('k-mirror'),'… mais il valide sa compétence');
+  F.add('tally',399);F.gesture('dodge');ck(got('L-tally')===2,'500 coups : palier 2');F.add('tally',499);F.gesture('hold');ck(got('L-tally')===3,'1 000 coups : palier 3');
+  fresh();F.phase(1,1,{dk:'normal'});stops(49);ck(!got('V-series'),'49 d\'affilée : non');F.gesture('block');ck(got('V-series'),'50 d\'affilée : Longue série');
+  fresh();F.phase(1,1,{dk:'normal'});stops(30);F.hit();stops(49);ck(!got('V-series'),'un coup reçu remet la série à zéro');stops(1);ck(got('V-series'),'… 50 depuis ce coup');
+  fresh();F.phase(1,1,{dk:'easy'});stops(60);ck(!got('V-series'),'série : pas en Facile');
+  fresh();F.phase(1,1,{dk:'normal'});stops(30);F.phase(1,2,{dk:'normal'});stops(20);ck(got('V-series'),'la série continue d\'une phase à l\'autre');
+  // fins de chapitre et cumulatifs
+  fresh();F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:4,final:true});ck(got('1-flame')&&got('L-spires')===1&&!got('1-horns')&&!got('L-glass'),'fin du chapitre I en Normal : fanal et une flèche');
+  F.phase(2,3,{dk:'hard'});F.won(2,3,{hp:3,final:true});ck(got('2-tower')&&got('2-jelly')&&got('L-spires')===2&&got('L-glass')===1,'fin du chapitre II en Difficile : deux flèches, un palier de Difficile');
+  F.phase(2,3,{dk:'hard'});F.won(2,3,{hp:3,final:true});ck(got('L-spires')===2&&got('L-glass')===1,'finir deux fois le même chapitre ne monte pas les paliers');
+  F.phase(3,3,{dk:'hard'});F.won(3,3,{hp:3,final:true});ck(got('L-spires')===3&&got('L-glass')===2&&got('3-roots'),'chapitre III en Difficile : trois flèches, deux paliers');
+  // Épreuves
+  fresh();F.phase(1,1,{dk:'normal',trial:true});F.phase(1,2,{dk:'normal',trial:true});F.phase(1,3,{dk:'normal',trial:true});F.won(1,3,{hp:2,final:true});
+  ck(got('1-trialF')&&got('L-trials')===1&&got('L-cloak')&&got('L-lantern')&&!got('V-revenant'),'Épreuve du feu propre : épreuve, cape intacte, lanterne sans rouge');
+  fresh();F.phase(1,1,{dk:'normal',trial:true});F.hit('ball');F.phase(1,2,{dk:'normal',trial:true});F.denied();F.phase(1,3,{dk:'normal',trial:true});F.won(1,3,{hp:1,final:true});
+  ck(got('1-trialF')&&!got('L-cloak')&&!got('L-lantern')&&got('V-thread'),'Épreuve avec un coup et un appui refusé : ni cape intacte ni lanterne');
+  fresh();F.phase(1,1,{dk:'normal',trial:true});F.phase(1,3,{dk:'normal',trial:true});F.hit('x');F.lost(1,3);F.phase(1,1,{dk:'normal',trial:true});F.phase(1,3,{dk:'normal',trial:true});F.won(1,3,{hp:2,final:true});
+  ck(got('V-revenant')&&got('L-cloak'),'Revenant : tomber en phase III, repartir, réussir ; la dernière traversée seule compte pour la cape');
+  fresh();F.phase(1,3,{dk:'normal',trial:true});F.lost(1,3);F.newRun();F.phase(1,1,{dk:'normal',trial:true});F.phase(1,3,{dk:'normal',trial:true});F.won(1,3,{hp:2,final:true});ck(!got('V-revenant'),'Revenant : une nouvelle partie du menu repart de zéro');
+  fresh();F.phase(1,3,{dk:'normal'});F.lost(1,3);F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:2,final:true});ck(!got('V-revenant')&&!got('1-trialF'),'hors Épreuve : ni Revenant ni épreuve');
+  fresh();F.phase(1,1,{dk:'normal',trial:true});F.phase(1,3,{dk:'normal',trial:true});F.denied();F.won(1,3,{hp:2,final:true});ck(!got('L-lantern'),'appui refusé en Épreuve compté');
+  fresh();F.phase(1,1,{dk:'normal'});F.denied();F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:2,final:true});ck(!n('denied'),'appui refusé hors Épreuve : sans effet');
+  // Toute l'histoire : intro et outro vus sans Passer
+  fresh();F.tale('intro');F.tale('outro');ck(!got('V-tale')&&n('tale1intro')===1&&n('tale1outro')===1,'un seul chapitre : pas encore Toute l\'histoire');
+  F.add('tale2intro',1);F.add('tale2outro',1);F.add('tale3intro',1);ck(!got('V-tale'),'il manque l\'outro du chapitre III');F.add('tale3outro',1);F.tale('outro');ck(got('V-tale'),'tout vu : Toute l\'histoire');
+  fresh();{const c=LB.cine.create({tale:'outro',scenes:[{d:.2,draw(){}}]});c.play();c.skip();ck(!n('tale1outro'),'Passer : l\'outro n\'est pas compté');
+   c.play();c.step(100,false);ck(n('tale1outro')===1,'vu jusqu\'au bout : compté')}
+  // Toutes les cloches : tous les autres, tous paliers ; se rééteint quand un chapitre en ajoute
+  fresh();{const s={got:{},n:{}};for(const f of LB.FEATS)if(f.id!=='L-allbells'&&f.id!=='V-chimes'&&f.id!=='V-vigil')s.got[f.id]=f.tiers?f.tiers.length:1;localStorage.setItem('lb-feats',JSON.stringify(s));
+   ck(!got('L-allbells'),'toutes sauf Veille : pas Toutes les cloches');F.unlock('V-vigil');ck(got('L-allbells'),'la dernière allume Toutes les cloches (Carillon de nuit exclu)');
+   LB.FEATS.push({id:'9-test',grp:3,g:'flame',t:{en:'t',fr:'t'},h:{en:'t',fr:'t'}});F.sync();ck(!got('L-allbells')&&got('V-vigil'),'un chapitre de plus : elle se rééteint, le reste est gardé');
+   F.unlock('9-test');ck(got('L-allbells'),'… et se rallume avec le nouveau haut fait');LB.FEATS.pop();F.sync()}
+  // réinitialisation
+  fresh();stops(5);F.reset();ck(!Object.keys(F.state().got).length&&!Object.keys(F.state().n).length,'reset : cloches et compteurs effacés');
+  return out});
+let bad=0;for(const [ok,m] of R){if(!ok){bad++;errs.push(m)}console.log(ok?'OK ':'KO ',m)}
+console.log(R.length-bad+' / '+R.length);console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

@@ -396,6 +396,7 @@ LB.menu=(()=>{
       if(bt.dataset.diff==='trial'&&!C.trialOpen()){bt.blur();return}   /* verrouillée : aucun message, le cadenas suffit */
       if(bt.dataset.diff==='trial'){trial(true);return}
       m.querySelectorAll('.mph button').forEach(o=>o.setAttribute('aria-pressed',String(o===bt)));
+      if(LB.feats)LB.feats.newRun();   /* nouvelle partie : l'Épreuve en cours (Revenant) repart de zéro */
       if(h.onDiff)h.onDiff(bt.dataset.diff);
     }));
     $('mBackT').addEventListener('click',()=>trial(false));

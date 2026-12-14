@@ -1,6 +1,7 @@
 /* ---------- state ---------- */
 function makeEmbers(){return Array.from({length:70},()=>({x:rand(0,W),y:rand(0,H),v:rand(14,48),s:rand(1,2.6),ph:rand(0,6.28)}))}
 function newGame(){
+  LB.feats.phase(1,1,featRun());
   const emb=G?G.embers:makeEmbers();
   G={mode:'title',time:0,php:startHP(),bhp:DIFF.bd.hp,blocks:0,grabs:0,
      boss:{s:'idle',t:0,wait:1.5},pl:Object.assign(LB.hero.create(),{x:PX}),
