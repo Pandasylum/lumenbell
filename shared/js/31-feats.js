@@ -66,7 +66,7 @@ const NT={in:.3,hold:3.6,out:.55,rise:10,delay:.4,wait:.5,swing:{dur:1.8,amp:.38
   bell:{w:60,x:30,y:3,s:.86}};   // mini-cloche : largeur du repère, point d'attache, échelle
 const FT={snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
 const CH={   // teintes : gravure allumée (= --lis du chapitre), repère de poutre
-  k:{lis:'#ffe066',mark:'lantern',name:{en:'Skills',fr:'Compétences'},matter:'#2a3150'},
+  k:{lis:LB.BRAND.lantern,mark:'lantern',name:{en:'Skills',fr:'Compétences'},matter:'#2a3150'},
   1:{lis:'#f3b072',num:'I',name:{en:'Chapter I · Ember Bridge',fr:'Chapitre I · Ember Bridge'},matter:'#34233c'},
   2:{lis:'#a6e3cc',num:'II',name:{en:'Chapter II · Silent Bells',fr:'Chapitre II · Silent Bells'},matter:'#1c2f33'},
   3:{lis:'#cfe7a8',num:'III',name:{en:'Chapter III · Hollow Roots',fr:'Chapitre III · Hollow Roots'},matter:'#1d2a1c'},
