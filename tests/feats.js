@@ -37,7 +37,18 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   // coups arrêtés : cumulatif et série
   fresh();F.phase(1,1,{dk:'normal'});stops(99);ck(!got('L-tally')&&n('tally')===99,'99 coups : pas de palier');F.gesture('block');ck(got('L-tally')===1,'100 coups : palier 1');
   F.gesture('still');ck(n('tally')===100,'un reflet laissé passer ne compte pas');ck(got('k-mirror'),'… mais il valide sa compétence');
-  F.add('tally',399);F.gesture('dodge');ck(got('L-tally')===2,'500 coups : palier 2');F.add('tally',499);F.gesture('hold');ck(got('L-tally')===3,'1 000 coups : palier 3');
+  F.add('tally',399);F.gesture('dodge');ck(got('L-tally')===2,'500 coups : palier 2');F.add('tally',499);F.gesture('hold');ck(got('L-tally')===3,'1 000 coups : palier 3');F.add('tally',1499);F.gesture('block');ck(got('L-tally')===4,'2 500 coups : palier 4');
+  // parfaits : cumulatif (25 / 100 / 250 / 500), 10 dans la même phase (Normal ou plus), dégâts du critique plafonnés au seuil de rage
+  fresh();F.phase(1,1,{dk:'normal'});for(let i=0;i<9;i++)F.perfect();ck(!got('P-1a')&&n('perfects')===9,'9 parfaits : pas encore Pile sur le pont');F.perfect();ck(got('P-1a')&&!got('P-1b'),'10 parfaits dans la phase : Pile sur le pont seulement');
+  fresh();F.phase(3,2,{dk:'hard'});for(let i=0;i<10;i++)F.perfect();ck(got('P-3b'),'Difficile compte : Pile face au chef');
+  fresh();F.phase(2,3,{dk:'easy'});for(let i=0;i<10;i++)F.perfect();ck(!got('P-2c'),'Facile : pas de haut fait de phase');
+  fresh();F.phase(1,2,{dk:'normal'});for(let i=0;i<6;i++)F.perfect();F.phase(1,2,{dk:'normal'});for(let i=0;i<6;i++)F.perfect();ck(!got('P-1b'),'un nouvel essai remet les parfaits de la phase à zéro');
+  fresh();F.phase(1,1,{dk:'normal'});for(let i=0;i<25;i++)F.perfect();ck(got('L-perfect')===1,'25 parfaits : palier 1');F.add('perfects',74);F.perfect();ck(got('L-perfect')===2,'100 parfaits : palier 2');
+  F.add('perfects',149);F.perfect();F.add('perfects',249);F.perfect();ck(got('L-perfect')===4,'500 parfaits : palier 4');
+  ck(LB.perfSeries(3,3)&&!LB.perfSeries(3,2)&&!LB.perfSeries(0,0),'critique = série entière parfaite');
+  ck(LB.hitDmg(1,true)===2&&LB.hitDmg(1,false)===1,'critique : 2 dégâts, sinon 1');
+  ck(LB.bossDmg(6,[5],2)===1&&LB.bossDmg(7,[5],2)===2&&LB.bossDmg(5,[5],2)===2&&LB.bossDmg(2,[5],2)===1&&LB.bossDmg(1,[5],2)===1&&LB.bossDmg(11,[10,5],2)===1&&LB.bossDmg(10,[10,5],2)===2,'les dégâts s\'arrêtent au PV de la rage, jamais en dessous');
+
   fresh();F.phase(1,1,{dk:'normal'});stops(49);ck(!got('V-series'),'49 d\'affilée : non');F.gesture('block');ck(got('V-series'),'50 d\'affilée : Longue série');
   fresh();F.phase(1,1,{dk:'normal'});stops(30);F.hit();stops(49);ck(!got('V-series'),'un coup reçu remet la série à zéro');stops(1);ck(got('V-series'),'… 50 depuis ce coup');
   fresh();F.phase(1,1,{dk:'easy'});stops(60);ck(!got('V-series'),'série : pas en Facile');

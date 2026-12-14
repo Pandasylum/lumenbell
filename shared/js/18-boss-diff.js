@@ -19,7 +19,13 @@ LB.bossDiff=(name,chap,boss)=>{
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 /* LB.BOSS_RULES : valeurs communes des rages (référence : le Chapitre I). finalHp = PV du boss où part le dernier assaut ;
    rageDur / rageDur2 = durée du rugissement de la première rage / des suivantes (s). */
-LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8};
+LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
+/* Dégâts d'un contre : perfectDmg (2) si un arrêt de la série était parfait (fenêtre perf du geste), sinon base (1). Décision Kevin du 14 déc. 2026 (docs/decisions/2026-12-14-parfait-2-degats.md). */
+/* Un « critique » = toute la série arrêtée en parfait : n arrêts, p parfaits. LB.perfSeries(n,p) dit si le contre fait 2 (Kevin, 14 déc. : le critique, pas chaque parfait). */
+LB.perfSeries=(n,p)=>n>0&&p===n;
+LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
+/* Dégâts réellement infligés à hp PV : jamais sous le PV d'un seuil de rage (rages = LB.rageHp(...)) ni du dernier assaut (finalHp), pour qu'aucune rage ne saute. */
+LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};
 /* LB.rageState : relance de rage (état dans S : rageN, rageHp0, rageNext, finalDone). Une rage dont le contre a échoué (PV du boss pas plus bas
    qu'au début du rugissement) repart à chaque attaque ; dès que le boss est touché, les attaques normales reprennent jusqu'au seuil suivant.
    Un seuil déjà passé ne repart jamais ; le dernier assaut repart tant que le boss n'est pas tombé.

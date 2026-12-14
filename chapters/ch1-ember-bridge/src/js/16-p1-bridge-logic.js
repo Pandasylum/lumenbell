@@ -8,7 +8,7 @@ function liftAmt(){
   return 0;
 }
 /* Le bouclier est levé (ou vient juste de retomber : grâce du geste, LB.HERO_T.block). */
-function blocked(){return LB.hero.stops(G.pl)}
+function blocked(){return stopsPf(G.pl)}
 function resolveStrike(){
   const p=G.pl,b=G.boss;
   const warded=blocked();
@@ -21,7 +21,7 @@ function resolveStrike(){
   }
   b.dbl=false;b.sk=0;
   if(warded){
-    LB.hero.stopped(p); /* une attaque bloquée renvoie à ready, comme partout (décision du 28 octobre) */
+    stoppedPf(p); /* une attaque bloquée renvoie à ready, comme partout (décision du 28 octobre) */
     if(b.combo)startComboFlame('head');else{b.s='rebound';b.t=0}
     G.blocks++;G.hitstop=.08;G.flash=.35;G.shake=Math.max(G.shake,reduce?0:5);
     ring(BAR[0],BAR[1]);
@@ -35,7 +35,7 @@ function resolveStrike(){
 }
 function headHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-DMG_BLOCK);G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();ring(HEAD[0],HEAD[1]);
+  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_BLOCK,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();ring(HEAD[0],HEAD[1]);
   burst(HEAD[0],HEAD[1],22,['#ffffff','#ffc15a','#ff7a2b']);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='stagger';b.t=0;b.stagT=0}
@@ -49,6 +49,7 @@ function ballHit(){
 }
 function startAttack(){
   const b=G.boss,a=G.atk;
+  PF.n=PF.p=0;
   if(DIFF.fury[G.bhp]){startFury(DIFF.fury[G.bhp]);return}
   const kinds=['whip','sword','flame'];
   let k=a.last===''?'whip':kinds[Math.floor(Math.random()*3)];
@@ -80,7 +81,7 @@ function blockSuccess(x,y){
   ring(x,y);burst(x,y,26,['#bfeaff','#6fd3ff','#ffffff']);
   
   sBlock();
-  LB.hero.stopped(p);
+  stoppedPf(p);
 }
 function resolveSword(n){
   const b=G.boss,p=G.pl,pt=n===2?VHIT:BAR;
@@ -116,7 +117,7 @@ function startOrb(){
 }
 function orbHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-DMG_ORB);G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
+  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_ORB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   ring(ORB_T[0],ORB_T[1]);
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
@@ -128,14 +129,14 @@ function dblTell(){snd('chaine',.7)}
 function startComboFlame(pend){
   const b=G.boss,p=G.pl;
   b.pend=pend;b.s='fl_in';b.t=0;b.fli=.35;b.dbf=true;b.second=false;
-  LB.hero.stopped(p);
+  stoppedPf(p);
   chainTell();
   say(pend==='head'?_('Hit blocked. Flames follow!','Coup bloqué. Des souffles enchaînent !'):_('Combo blocked. Flames follow!','Combo bloqué. Des souffles enchaînent !'));
 }
 function chainTell(){snd('feu-annonce');G.flash=Math.max(G.flash,.2)}
 function resolveFlame(){
   const b=G.boss,p=G.pl;
-  const warded=LB.hero.stops(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
+  const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
   sSpell('breath');
   if(warded&&b.dbf&&!b.second){ /* premier souffle bloqué : le second arrive 0,3 s plus tard */
     b.second=true;b.s='fl_in';b.t=0;b.fli=.3;
@@ -161,7 +162,7 @@ function resolveFlame(){
 }
 function legHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-DMG_STAB);G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;G.wound=1.6;
+  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_STAB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;G.wound=1.6;
   burst(BX-62,DECK-58,26,['#ffc15a','#ff7a2b','#ffffff']);
   sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:BX-62+rand(-14,14),y:DECK-58,vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
@@ -213,7 +214,7 @@ function resolveJet(){
 }
 function resolveFuryBreath(){
   const p=G.pl,F=G.fy;
-  const warded=LB.hero.stops(p,{win:T.flwin+.03,grace:0});sSpell('breath');
+  const warded=stopsPf(p,{win:T.flwin+.03,grace:0});sSpell('breath');
   F.ok[F.i]=warded;
   if(warded){blockSuccess(BAR[0],BAR[1]);}
   else{F.miss++;burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);hurtPlayer()}
@@ -245,7 +246,7 @@ function startFinal(){
 }
 function ringHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-1);G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
+  G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
   sRock();sOrbHit();cry1(true);
   b.s='hurt';b.t=0;b.hurtT=1.25;b.fury=0;

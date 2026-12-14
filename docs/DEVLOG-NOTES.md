@@ -731,3 +731,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre III : chaque attaque qui sort du sol a désormais un seul signe, une poche de sève qui s'ouvre sous le point d'impact et crève pile au coup.
 - Rage des égarés : une ronce tressée sort de terre et monte en colimaçon, puis lance ses épines (et une rose à laisser passer) une à une vers le Veilleur, avec le temps de la voir grimper entre deux tirs.
 - Chapitre III : les pousses du Semis grandissent de nouveau depuis leur gland, et la sève qui court sous terre jusqu'au point d'impact est revenue (ultime du chef, réveil de la souche).
+
+## 2026-12-14 · parfait-2-degats
+- Un blocage ou une esquive parfaite se joue maintenant dans les 0,13 s avant l'impact, pareil dans les trois difficultés ; en Difficile la fenêtre normale passe à 0,25 s.
+- Une série entière arrêtée en parfait (critique) fait 2 dégâts au boss, sans jamais sauter une rage.
+- Nouveaux hauts faits : cloche des parfaits à paliers et une cloche « 10 parfaits » par phase de boss.
