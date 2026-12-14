@@ -352,7 +352,6 @@ const VAGUES=(()=>{const Y=382,r=rnd(63),o=[];for(let i=0;i<190;i++){const d=r()
 function merVagues(c,t){c.lineCap='round';
  for(const w of VAGUES){const{i,d,y,l,v,reflet}=w,xx=reflet?668+(w.rr-.5)*(60+d*260)+Math.sin(t*1.7+i)*5:(((w.x0+v*t)%1040)+1040)%1040-40;
   c.strokeStyle=reflet?`rgba(206,255,234,${.3+.35*Math.abs(Math.sin(t*1.9+i))})`:`rgba(150,222,208,${.12+d*.2})`;c.lineWidth=.8+d*1.3;c.beginPath();c.moveTo(xx,y);c.quadraticCurveTo(xx+l/2,y-1.5-d*2*Math.sin(t*2+i),xx+l,y);c.stroke()}}
-const calqueFixe=fn=>{const e=mk(),x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);fn(x);return e};
 /* >>> A19 : le décor complet (lune, restes de la coque, récifs, épaves, nuages, brume, écume, Phare de pierre). Dessins repris tels quels de la maquette. */
 /* le Phare de pierre : UNE seule fonction de dessin (maquette A19, const PHARE), partagée par les fonds de combat et le décor de fin */
 function phare(x,o={}){const r=rnd(12);
@@ -412,21 +411,30 @@ function nuages(c,t){for(const n of NUAGES){c.save();c.translate(((n.x0+t*n.v)%1
 const BRUMES=[];for(let i=0;i<9;i++){const r=rnd(130+i),a=r()*1300,v=7+r()*6;BRUMES.push({a,v,y:380+r()*22,rx:90+r()*120,ry:8+r()*9})}
 function brumeVie(c,t){for(const b of BRUMES)halo(c,((b.a+t*b.v)%1300)-170,b.y,b.rx,b.ry,'160,225,208',.2)}
 function ecume(c,t){[40,222,470,850,952].forEach((px,i)=>{const k=(t*.45+i*.27)%1;haloU(c,px,398,40+60*k,3+7*Math.sin(Math.PI*k),'214,255,244',.55*Math.sin(Math.PI*k))})}
-/* couches fixes, pré-rendues une fois : seuls nuages, vagues, écume et brume bougent */
-const D1=calqueFixe(c=>{img(c,BG2);luneD(c)});
-const D2=calqueFixe(c=>{img(c,pharePose(872,402,.7));epavesD(c);merFond(c)});
-/* le même fond de mer sans le Phare de pierre lointain (menu), calculé seulement si le menu le demande */
-let D2s=null;const D2sans=()=>D2s||(D2s=calqueFixe(c=>{epavesD(c);merFond(c)}));
-const D3=calqueFixe(recifsD);
-const D4=calqueFixe(coqueD);
-const D5=calqueFixe(c=>{img(c,BR2);amarresD(c)});
+/* couches fixes (ciel, Phare lointain, mer, récifs, coque, rivage), pré-rendues une fois en BANDES : seuls nuages, vagues, écume et brume bougent.
+   Avant : cinq calques plein cadre (1600 x 900) recopiés à chaque image. Maintenant : le ciel, puis tout ce qui est au-dessus de la ligne BANDE_Y
+   (mer, récifs, coque, rivage) fondu en un seul calque ; sous la ligne (là où vivent vagues, écume et brume), trois bandes basses (mer, récifs, coque + rivage)
+   gardent l'ordre des couches. Même rendu, moins de pixels recopiés et moins de mémoire. Chaque variante (avec ou sans Phare lointain, avec ou sans rivage) n'est calculée qu'à la demande. */
+const BANDE_Y=356,BANDE_SY=Math.round(BANDE_Y*K),BANDE_RECIFS=Math.round((440-BANDE_Y)*K);
+const COUCHE={ciel:c=>{img(c,BG2);luneD(c)},mer:phare=>c=>{if(phare)img(c,pharePose(872,402,.7));epavesD(c);merFond(c)},recifs:recifsD,coque:coqueD,rivage:c=>{img(c,BR2);amarresD(c)}};
+const bande=(y0,h,fns)=>{const e=nouvCalque();e.width=1600;e.height=h;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,-y0);fns.forEach(f=>{x.save();f(x);x.restore()});return e};
+const BANDES={};
+function bandes(phare,rivage){const k=(phare?'p':'s')+(rivage?'r':'-');if(BANDES[k])return BANDES[k];
+  const mer=COUCHE.mer(phare),fin=rivage?[COUCHE.coque,COUCHE.rivage]:[COUCHE.coque],n=900-BANDE_SY;
+  if(!BANDES.ciel)BANDES.ciel=bande(0,900,[COUCHE.ciel]);if(!BANDES.recifs)BANDES.recifs=bande(BANDE_SY,BANDE_RECIFS,[COUCHE.recifs]);
+  return BANDES[k]={haut:bande(0,BANDE_SY,[mer,COUCHE.recifs,...fin]),mer:bande(BANDE_SY,n,[mer]),fin:bande(BANDE_SY,n,fin)}}
+/* pose les rangées [sy, sy+h) d'une bande, à leur place exacte (mêmes pixels que l'ancien calque plein cadre) */
+function pose(c,e,sy,h){c.drawImage(e,0,0,1600,h,0,sy/K,W,h/K)}
 /* le ciel de la maquette A19 (toutes couches sauf le plancher) ; (dx,dy) = décalage de l'ensemble */
-/* o (menu seulement) : {sansPhare:1} omet le Phare lointain ; {ombre:(c,t)=>…} dessine entre les nuages et la mer */
-function ciel(c,t,dx,dy,o){c.save();c.translate(dx,dy);img(c,D1);nuages(c,t);if(o&&o.ombre)o.ombre(c,t);img(c,o&&o.sansPhare?D2sans():D2);merVagues(c,t);img(c,D3);ecume(c,t);halo(c,480,404,620,44,'140,214,198',.26);brumeVie(c,t);img(c,D4);c.restore()}
+/* o (menu seulement) : {sansPhare:1} omet le Phare lointain ; {ombre:(c,t)=>…} dessine entre les nuages et la mer ; {rivage:1} (decor) ajoute le rivage dans les bandes */
+function ciel(c,t,dx,dy,o){c.save();c.translate(dx,dy);const B=bandes(!(o&&o.sansPhare),!!(o&&o.rivage));
+ pose(c,BANDES.ciel,0,900);nuages(c,t);if(o&&o.ombre)o.ombre(c,t);
+ pose(c,B.haut,0,BANDE_SY);pose(c,B.mer,BANDE_SY,900-BANDE_SY);merVagues(c,t);pose(c,BANDES.recifs,BANDE_SY,BANDE_RECIFS);
+ ecume(c,t);halo(c,480,404,620,44,'140,214,198',.26);brumeVie(c,t);pose(c,B.fin,BANDE_SY,900-BANDE_SY);c.restore()}
 /* le décor entier ; dy = décalage vertical (l'horizon remonte de AV : les personnages sont sur le plancher, comme en A18) */
 /* plein cadre : un fond sombre sous tout le décor, en repère écran (tremblement, zoom et décalage compris : aucun bord nu) */
 function pleinCadre(c,col){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
-function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0,o);img(c,D5);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
+function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0,Object.assign({rivage:1},o));if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
 
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
