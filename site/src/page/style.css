@@ -93,3 +93,27 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 /* écran de démarrage : un seul bouton */
 @gate gate gatebtnbare
 /* mouvement réduit (LB.motion : préférence du système seule ; classe .lb-rm sur <html>) : le canvas ne bouge plus (js/10-hub.js) */
+
+/* ---------- Hauts faits (planche missions.html validée le 14 déc. 2026) : bouton en haut à gauche, miroir de la roue ; carte sous le titre, jamais par-dessus ---------- */
+#featBtn{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));left:max(var(--pad),env(safe-area-inset-left,0px))}
+#hfeat{padding-top:var(--ftop,16px);place-items:start center}
+#hfeat .fbox{width:min(820px,100%);gap:6px;padding:14px 18px 14px;max-height:calc(100dvh - var(--ftop,16px) - 8px)}
+#hfeat .fbox h2{display:flex;align-items:baseline;gap:14px}
+#hfeat .fbox h2 small{font:700 15px var(--font-display);color:var(--muted);letter-spacing:.04em}
+#hfeat .fbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:center}
+#hfeat .fscroll{max-height:calc(100dvh - var(--ftop,16px) - 140px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--lis) 40%,transparent) transparent}
+#hfCv{display:block;width:100%;touch-action:pan-y;cursor:pointer}
+#hfeat .finfo{display:grid;gap:6px;align-content:center;border-left:3px solid var(--mc,var(--lis));padding:4px 0 4px 14px;min-height:150px}
+#hfeat .finfo .mie{font:700 14px var(--font-display);letter-spacing:.04em;color:var(--muted)}
+#hfeat .finfo h3{margin:0;font:800 23px/1.15 var(--font-display);letter-spacing:.03em;color:var(--mc,var(--lis));text-wrap:balance}
+#hfeat .finfo p{margin:0;font-size:16px;line-height:1.45;color:var(--fg);text-wrap:pretty}
+#hfeat .finfo.off{border-left-color:color-mix(in srgb,var(--lis) 30%,transparent)}
+#hfeat .finfo.off h3{color:color-mix(in srgb,var(--lis) 70%,var(--muted))}
+#hfeat .finfo.off p{color:var(--muted)}
+#hfeat .mti{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 14px var(--font-display);letter-spacing:.03em;color:var(--muted)}
+#hfeat .mti span.on{color:var(--mc)}
+#hfeat .mti[hidden]{display:none}
+@media (max-height:460px){#hfeat .fscroll{max-height:calc(100dvh - var(--ftop,16px) - 70px)}#hfeat{padding:8px;padding-top:var(--ftop,8px)}#hfeat .fbox{padding:10px 16px}#hfeat .fbox h2{font-size:22px}#hfeat .finfo h3{font-size:20px}#hfeat .finfo p{font-size:15px}#hfeat .fbody{gap:12px;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+@media (max-width:620px){#hfeat .fbody{grid-template-columns:1fr}#hfeat .finfo{min-height:0}}
+#featBtn.ico{padding:0;width:var(--touch)}
+#featBtn.ico span{display:none}

@@ -109,7 +109,7 @@ function resolveSword(n){
 /* Combo bloqué : le Veilleur lance l'orbe de lumière. */
 function startOrb(){
   const b=G.boss,p=G.pl;
-  b.s='orb';b.t=0;p.s='cast';p.t=0;
+  b.s='orb';b.t=0;p.s='cast';p.t=0;LB.feats.unlock('k-riposte');
   
   snd('orbe');
   say(_('Combo blocked. The Watcher hurls an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
@@ -147,7 +147,7 @@ function resolveFlame(){
   b.pend=null;
   if(warded){
     blockSuccess(BAR[0],BAR[1]);
-    p.s='dash';p.t=0;b.s='fl_stab';b.t=0;
+    p.s='dash';p.t=0;b.s='fl_stab';b.t=0;LB.feats.unlock('k-riposte');
     snd('feu-jet');
     say(_('Breath blocked. The Watcher rushes the Colossus.','Souffle bloqué. Le Veilleur fonce sur le Colosse.'));
   }else{

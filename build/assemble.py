@@ -40,11 +40,12 @@ def _read(p, name):
 
 SVG_DIR = SHARED_DIR / "svg"
 GATE_CSS = SHARED_DIR / "css" / "gate.css"
+SOUND_DIR = SHARED_DIR / "sounds"  # sons communs : integres par build/build_chapter.py (sounds), pas par parts.txt
 
 def _no_stray(base, listed):
     stray = [f.relative_to(ROOT).as_posix() for f in base.rglob("*")
              if f.is_file() and f.name != "parts.txt" and f.name != "NOTES.md"
-             and SVG_DIR not in f.parents and f != GATE_CSS
+             and SVG_DIR not in f.parents and SOUND_DIR not in f.parents and f != GATE_CSS
              and f.relative_to(ROOT).as_posix() not in listed]
     assert not stray, f"morceaux absents de {base.relative_to(ROOT).as_posix()}/parts.txt : {stray}"
 
