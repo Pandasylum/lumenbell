@@ -24,7 +24,7 @@ LB.help.mount();   /* aide visuelle : LB.help (lb-help) ; Musique, Bruitages, Ai
 const pauseEl=$('pause');
 const menuEl=$('menu');
 function setPause(on){
-  if(on){if(paused||!el.ov.hidden)return;paused=true;LB.pause.show()}
+  if(on){if(paused||!el.ov.hidden)return;LB.pause.show();paused=LB.pause.visible()}
   else{LB.pause.hide();paused=false;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 }
 LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{pauseEl.hidden=true;showMenu(false)}});
