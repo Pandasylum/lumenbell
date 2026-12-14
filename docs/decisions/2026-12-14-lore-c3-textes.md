@@ -7,3 +7,4 @@ Validé par Kevin le 14 déc. :
 - Carte de fin P2 inchangée (« sous les profondeurs » conservé).
 - Définitions ajoutées (LORE § 3, glossaire) : villageois, Égarés, chef du village, Ramure, Bois-Sourd. À confirmer par le projet Lore.
 - Glossaire : Trial by Earth renseigné.
+- Sous-titre de l'Épreuve, commun aux trois chapitres : « Challenge ultime » (franglais) devient « Défi ultime » ; EN inchangé (Ultimate challenge).
