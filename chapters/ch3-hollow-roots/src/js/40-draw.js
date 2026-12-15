@@ -197,7 +197,7 @@ function drawBramR(th,t){const R=P1.rage1,ti=th.ti,d=t-ti,i=th.i||0,al=fadeOf(th
   if(th.seed){const [x,y]=bramPos(th);X.save();X.globalAlpha*=al;groundTell(X,x,y+4,t,ti,30);
     const h=Math.pow(RGp(t,ti-RGT.grow,ti),2)*(1-.2*RGp(t,ti+.1,ti+.5))*(th.res==='miss'?1-RGp(t,ti+.2,ti+.8):1);
     if(h>0){solImpact(X,x,y+4,d,300+i,1.2,HYF+10);ronce(X,x,y,h,t*2+i,40+i,0)}
-    if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
+    if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')missFx(X,PIMP,d,[VE[3],'#c33'],82)}
     X.restore();return}
   const c=cfxOf(th.ser,'r1'),v=c?t-c.t0:-1,hitT=c?c.t0+P1.riposte.hitRage:null,bu=v>.3?RGc((v-.3)/.4,0,1.5):0,gone=hitT!=null&&t>hitT?RGp(t,hitT+.1,hitT+.9):0,
     bx=HXF+R.x0,by=HYF+4,st=th.st,C=R.coil,lastL=Math.max(...th.ser.th.filter(q=>q.k==='bram'||q.k==='brose').map(q=>q.ti))-R.fly,
@@ -213,7 +213,7 @@ function drawBramR(th,t){const R=P1.rage1,ti=th.ti,d=t-ti,i=th.i||0,al=fadeOf(th
     X.restore();return}
   if(t>=L-R.coil.load&&t<L)thorn2(X,H[0],H[1]-4,Math.atan2(mid[1]-H[1],mid[0]-H[0]),1.4*RGe(RGp(t,L-R.coil.load,L-R.coil.load*.4)));   /* l'épine se pose sur sa tête, pointée vers le Veilleur */
   if(t>=L&&t<ti){const p=bz2(H,mid,PIMP,q),p2=bz2(H,mid,PIMP,Math.min(1,q+.03));thorn2(X,p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),1.4)}
-  if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],82)}
+  if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')missFx(X,PIMP,d,[VE[3],'#c33'],82)}
   X.restore()}
 function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW(i,ov[i]||{},TN),d=t-A;
   if(t>A-1.15&&t<A-.42){const k=ezo((t-(A-1.15))/.65),hp=[H[0]+4,H[1]-16];
@@ -226,7 +226,7 @@ function drawEcorce(th,t,ov){const A=th.ti,i=th.src,Q=SL[i],sQ=Q.s*SZ[i],H=handW
     [[46,VE[0]],[32,VE[1]],[18,VE[2]],[7,VE[3]]].forEach(([w,col])=>{const g=[],e=[];pts.forEach((p,j)=>{const a=pts[Math.max(0,j-1)],b=pts[Math.min(pts.length-1,j+1)],an=Math.atan2(b[1]-a[1],b[0]-a[0]),ww=w*.5*(1-j/pts.length)*(j%2?1.15:.8);g.push([p[0]-Math.sin(an)*ww,p[1]+Math.cos(an)*ww]);e.push([p[0]+Math.sin(an)*ww,p[1]-Math.cos(an)*ww])});P(X,g.concat(e.reverse()),col)});
     slab(X,pos[0],pos[1],40,t*14,1)}
   if(th.res==='ok'&&d>=0){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3],VE[2]],11);slabBits(X,PIMP[0],PIMP[1],d,7,(d<2?1:Math.max(0,1-(d-2)/.5))*fadeOf(th,t))}
-  if(th.res==='miss'&&d>=0)impactV(X,[HXF+20,HYF-90],d,[VE[3],BK[2],'#c33'],12)}
+  if(th.res==='miss'&&d>=0){if(d<HITG){const p=hitGlide(PIMP,d);slab(X,p[0],p[1],40,t*14,1)}missFx(X,PIMP,d,[VE[3],BK[2],'#c33'],12)}}
 function drawThorn(th,t){const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97;
   if(k==='back'){const q=clp((t-(A-.6))/.6,0,1);if(q>0&&q<1){const p=bz2([HXF-10,HYF-120],[HXF+40,HYF-300],PIMP,q),p2=bz2([HXF-10,HYF-120],[HXF+40,HYF-300],PIMP,Math.min(1,q+.02));thorn2(X,p[0],p[1],Math.atan2(p2[1]-p[1],p2[0]-p[0]),1.1)}}
   else{const L=A-.55,H=handW(th.src,{raise:1,reach:0},TN),h0=[H[0]-10,H[1]-12];
@@ -241,7 +241,7 @@ function drawThorn(th,t){const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97;
   if(d<0)return;
   if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],21+sd);const [land,an]=thornLand(th),q=clp(d/.45,0,1),p=bz2(PIMP,[PIMP[0]+30,PIMP[1]-40],land,q),c=cfxOf(th.ser,'shards');
     thorn2(X,p[0],p[1],lerp(Math.PI,an,q),1.3,(c&&t>c.t0+.05?0:1)*fadeOf(th,t))}
-  else if(th.res==='miss')impactV(X,[HXF+20,HYF-90],d,[VE[3],'#c33'],22)}
+  else if(th.res==='miss'){if(d<HITG){const p=hitGlide(PIMP,d);thorn2(X,p[0],p[1],Math.PI,1.4)}missFx(X,PIMP,d,[VE[3],'#c33'],22)}}
 function drawLiane(th,t,ov){const A=th.ti,H=handW(th.src,ov[th.src]||{},TN),d=t-A;
   if(t>A-1.55&&t<A-.5){const C=[H[0]+8,H[1]-44],ph=t*13,pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([C[0]+Math.cos(a)*62,C[1]+Math.sin(a)*17])}
     const kn=[C[0]+Math.cos(ph)*62,C[1]+Math.sin(ph)*17];liana(X,[H,[lerp(H[0],kn[0],.5)+6,lerp(H[1],kn[1],.5)],kn],1);liana(X,pts,1);
@@ -252,7 +252,7 @@ function drawLiane(th,t,ov){const A=th.ti,H=handW(th.src,ov[th.src]||{},TN),d=t-
     const rope=[];for(let i=0;i<=10;i++){const u=i/10;rope.push([lerp(H[0],C[0]+rx,u),lerp(H[1],C[1],u)+Math.sin(u*Math.PI)*40*(1-q)])}liana(X,rope,1);liana(X,pts,1)}
   if(th.res==='ok'&&d>=0&&d<.45){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],'#5f8a2a',BK[2]],61);const q=ez(d/.45),Q=SL[th.src],end=[Q.x-40,Q.y-2],rope=[];
     for(let i=0;i<=12;i++){const u=i/12,air=[lerp(PIMP[0],H[0],u),lerp(PIMP[1],H[1],u)+Math.sin(u*Math.PI)*30],gr=[lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)];rope.push(lp2(air,gr,q))}liana(X,rope,1)}
-  if(th.res==='miss'&&d>=0&&d<1){const pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([HXF+20+Math.cos(a)*30*(1-d*.2),HYF-70+Math.sin(a)*12])}liana(X,pts,1)}}
+  if(th.res==='miss'&&d>=0&&d<1){const g=hitGlide(PIMP,d),cx=g[0],cy=g[1]+20,q=clp(d/HITG,0,1),rx=lerp(26,30*(1-d*.2),q),ry=lerp(48,12,q),pts=[];for(let i=0;i<=24;i++){const a=i/24*TAU;pts.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}liana(X,pts,1)}}
 /* le piège : la liane tombée frémit (signal), l'égaré la retire d'un coup sec, elle balaie la garde au ras du sol (second blocage) */
 function drawLianeR(th,t){if(th.res==='skip'||!th.par||th.par.res!=='ok')return;const A=th.ti,d=t-A,P0=lianePath(th.par),end=P0[P0.length-1],foot=[HXF+70,HYF-34];
   if(t>A-.8&&t<A-.45){const k=(t-(A-.8))/.35,pts=P0.map((p,i)=>[p[0],p[1]+Math.sin(t*60+i)*2.5*k]);liana(X,pts,1);for(let i=1;i<pts.length;i+=3)diamond(X,pts[i][0],pts[i][1]-6,2.4*k,VE[3]);

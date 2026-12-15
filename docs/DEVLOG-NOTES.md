@@ -759,3 +759,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Feuilles : dans une série, la Ronde laisse maintenant le temps de recharger après le coup précédent.
 - Tenir à vortex : la boule n'a l'air pleine qu'au moment où l'on peut relâcher (plus de boule complète trop tôt qui pousse à lâcher avant l'heure).
 - Vortex : si l'on commence à tenir tard, la boule se forme plus vite et reste pleine au bon moment pour relâcher.
+- Phases I et II : un coup manqué glisse aussi jusqu'au Veilleur au lieu d'apparaître sur lui, et le bouclier ne s'allume plus sur un coup raté ; les ronces lancées de la phase II touchent pile au coup.
