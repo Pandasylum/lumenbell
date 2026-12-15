@@ -738,3 +738,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouveaux hauts faits : cloche des parfaits à paliers et une cloche « 10 parfaits » par phase de boss.
 - Un blocage ou une esquive parfaite se voit maintenant dans les trois chapitres : un arc blanc plus grand, puis la signature du monde au point d'impact (braise au I, eau au II, sève et terre au III).
 - Au Chapitre I, le tableau de fin compte aussi les « Parfaits ».
+- Sur la carte d'entrée de la phase I du Chapitre III, les gerbes sont maintenant laissées « au pied de la tour » (et non de l'arbre).
