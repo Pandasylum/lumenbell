@@ -100,7 +100,7 @@ const HANDPOS={},THROWERS=[1,2,6];   /* les trois égarés de devant, têtes à 
 const throwerOf=th=>{if(th.eg==null)th.eg=THROWERS[Math.floor(Math.random()*THROWERS.length)];return th.eg};
 const raiseOf=(i,t)=>{if(S.ph!==2||S.mode!=='play')return 0;let r=0;for(const th of S.th){if(th.k!=='racine'&&th.k!=='trap'||(th.k==='racine'&&th.ser&&th.ser.fin)||th.res==='skip'||throwerOf(th)!==i)continue;const d=t-th.ti;if(d>-1.2&&d<.4)r=Math.max(r,E3(clp((d+1.2)/.42,0,1))*(1+.05*Math.sin(d*40)*clp((d+1.2)/.4,0,1))*(1-E3(clp((d+.7)/.3,0,1))*.9))   /* annonce : le bras monte en tremblant de -1,2 à -0,8, se détend au jet (-0,7) */}return r};
 const HAND_EG=th=>HANDPOS[throwerOf(th)]||[EG[0].to[0]-30,EG[0].to[1]-90];
-function ronceJet(src,tgt,d,seed){if(d<-1||d>.35)return;const r=rndS(seed),u=clp((d+.75)/.75,0,1),e=E3(u),ret=d>0?clp(d/.3,0,1):0,a=1-ret;
+function ronceJet(src,tgt,d,seed){if(d<-1||d>.35)return;const r=rndS(seed),u=clp((d+.75)/.75,0,1),e=u*(.55+.45*u),ret=d>0?clp(d/.3,0,1):0,a=1-ret;
   const mid=[lerp(src[0],tgt[0],.5),Math.min(src[1],tgt[1])-70];
   if(d<-.7){const g=clp((d+1)/.3,0,1);X.save();X.translate(src[0],src[1]);X.scale(.4*g,.4*g);ronce(X,0,0,g,d*8,seed,0);X.restore();return}
   const Q=[],n=22,tail=ret;for(let i=0;i<=n;i++){const v=lerp(tail,1,i/n)*e,p=bz2(src,mid,tgt,v),w=Math.sin(i*.8+d*26)*4*(1-v*.6);Q.push([p[0],p[1]+w])}
@@ -375,16 +375,17 @@ function draw(t){
   /* les sorts : impacts, sillons, racines, boule, glands */
   if(play){
     for(const th of S.th){if(th.res==='skip')continue;const d=t-th.ti,cols=th.res==='ok'?[VE[3],BK[2],BK[3]]:[VE[3],'#c33',BK[2]];
-      if(th.k==='fouet'){if(th.ser.fin)whipU(th,t);if(d>=0&&d<.5){shieldHit(X,d);impactV(X,[VX+86,VY-70],d,cols,40+th.j)}}
+      if(th.k==='fouet'){if(th.ser.fin)whipU(th,t);if(d>=0&&d<.5){if(th.res==='miss')missFx(X,[VX+86,VY-70],d,cols,40+th.j);else{shieldHit(X,d);impactV(X,[VX+86,VY-70],d,cols,40+th.j)}}}
       else if(th.k==='racine'&&th.ser.fin){const j=th.j||0,x=VX+46+j*22,ti=th.ti;   /* ultime : il plante son bâton, la sève file sous terre jusqu'à la racine (sillon), la poche de sève s'ouvre, la racine jaillit au coup */
         groundTell(X,x,VY+4,t,ti,30);const q=RGp(t,ti-RGT.furrow[0],ti-RGT.furrow[1]),P=[];if(q>0&&t<ti){for(let k=0;k<=10;k++){const v2=k/10*q;P.push([lerp(CXc-120,x,v2),VY+4+Math.sin(v2*14)*2])}strk(X,P,[[5,'rgba(6,10,4,.9)'],[2.4,'rgba(156,194,58,.9)']])}
         spike2(X,x,VY+4,Math.pow(RGp(t,ti-RGT.grow,ti),2)*(1-RGp(t,ti+.4,ti+.9))*130,24,-.18,0);solImpact(X,x,VY+4,d,90+j,.9,VY+10);
-        if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
-      else if(th.k==='racine'||th.k==='trap'){const j=th.j||0,x=VX+46+j*22;ronceJet(HAND_EG(th),[VX+80,VY-50],d,3);spike(x,VY,d+.06,1,j*7);if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}
-      else if(th.k==='etr'){if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[SHQ[0]+10,SHQ[1]+(th.i%2?-18:14)],d,[cols[0],'#5f8a2a',cols[2]],60+th.i)}}   /* le bras plante (rageMid2) et frappe le bouclier */
+        if(d>=0&&d<.6){if(th.res==='miss')missFx(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j);else{shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}}
+      else if(th.k==='racine'||th.k==='trap'){const j=th.j||0,x=VX+46+j*22;ronceJet(HAND_EG(th),[VX+80,VY-50],d,3);spike(x,VY,d+.06,1,j*7);if(d>=0&&d<.6){if(th.res==='miss')missFx(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j);else{shieldHit(X,d);impactV(X,[x,VY-40],d,[cols[0],'#5f8a2a',cols[2]],90+j)}}}
+      else if(th.k==='etr'){if(d>=0&&d<.6){const p=[SHQ[0]+10,SHQ[1]+(th.i%2?-18:14)];if(th.res==='miss')missFx(X,p,d,[cols[0],'#5f8a2a',cols[2]],60+th.i);else{shieldHit(X,d);impactV(X,p,d,[cols[0],'#5f8a2a',cols[2]],60+th.i)}}}   /* le bras plante (rageMid2) et frappe le bouclier */
       else if(th.k==='gland'){const G=GLD,i=th.i,ti=th.ti,p0=[G.from[0]+i*G.dx,G.from[1]],top=[lerp(p0[0],SHQ[0],.35),G.top+i*G.dtop],up=clp((t-(ti-G.up[0]))/(G.up[0]-G.up[1]),0,1),dn=clp((t-(ti-G.up[1]))/G.up[1],0,1);
         if(t>=ti-G.up[0]&&t<ti){const p=dn>0?[lerp(top[0],SHQ[0]+16,dn),lerp(top[1],SHQ[1],dn*dn)]:[lerp(p0[0],top[0],E3(up)),lerp(p0[1],top[1],E3(up))];acornQ(X,p[0],p[1],1.6,t*5+i,dn>0?.5+.5*dn:.3)}   /* un gland se détache de la ramure, monte, retombe sur le bouclier */
-        if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[SHQ[0]+16,SHQ[1]],d,cols,70+i);eclats(X,SHQ[0]+16,SHQ[1],d,18,['#3a2a16','#5a4126','#1f160d',VE[2]],260,80+i,VY+2)}}}
+        if(d>=0&&d<.6&&th.res==='miss'){if(d<HITG){const p=hitGlide([SHQ[0]+16,SHQ[1]],d);acornQ(X,p[0],p[1],1.6,t*5+i,1)}missFx(X,[SHQ[0]+16,SHQ[1]],d,cols,70+i)}
+        else if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[SHQ[0]+16,SHQ[1]],d,cols,70+i);eclats(X,SHQ[0]+16,SHQ[1],d,18,['#3a2a16','#5a4126','#1f160d',VE[2]],260,80+i,VY+2)}}}
     if(gr&&gr.sp==='boule'&&!(S.cfx&&S.cfx.kind==='boule'&&t>=S.cfx.t0&&t<S.cfx.t0+S.cfx.len&&S.cfx.ser.th.some(x=>x.k==='ball'&&S.th.includes(x)))){const u=gr.u,bt=S.th.find(x=>x.k==='ball');let B=ballAt(u,CR.top,bt&&bt.res==='ok');
       /* garde lâchée pendant le passage : la boule ne contourne plus le dôme, elle l'écrase sur le Veilleur */
       const ms=S.th.find(x=>(x.k==='pass'||x.k==='ball')&&x.res==='miss'&&x.mT!=null&&t>=x.mT),Cb=P2.boule.contact[0];

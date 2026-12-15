@@ -29,6 +29,9 @@ function handW(i,o,t){const S=SL[i],sw=Math.sin(t*1.1+i*1.7),rs=o.raise||0,rc=o.
 const chest=i=>{const S=SL[i],s=S.s*SZ[i];return[S.x-30*s,S.y-150*s]};
 
 function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.strokeStyle='rgba(205,238,255,'+(1-u)+')';c.lineWidth=6*(1-u)+1;c.beginPath();c.ellipse(HXF+82*HS,HYF-76*HS,(34+14*u)*HS,(92+10*u)*HS,0,-1.3,1.3);c.stroke();c.restore()}
+/* coup reçu (principe commun, docs/PRINCIPES.md) : il ne surgit pas sur le Veilleur, il part du point de blocage p et glisse jusqu'à lui en HITG s, l'impact le suit */
+const HITG=.14,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp(d/HITG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]};
+function missFx(c,p,d,cols,seed){if(d<0)return;impactV(c,hitGlide(p,d),d,cols,seed)}
 function impactV(c,p,d,cols,seed){if(d<0)return;if(d<.2){star(c,p[0],p[1],46*(1-d*3),8,.3,cols[0],.4);star(c,p[0],p[1],22*(1-d*4),8,.7,'#fffbea',.4)}eclats(c,p[0],p[1],d,16,cols,240,seed,HYF+4)}
 /* le halo qui se referme sur le Veilleur : il atteint le bord du dôme à l'instant où il faut relâcher */
 function closingRing(c,A,tau){const w=A-tau;if(w<0||w>1.5)return;const r=DOMER+150*ez(w/1.5),al=(1-w/1.5)*.9+.1;

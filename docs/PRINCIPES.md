@@ -16,6 +16,12 @@ Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne 
 - Aucune aide ajoutée : pas de halo, d'arc, d'anneau, de repère sur le Veilleur ou sa lanterne. Le signal est porté par le sort lui-même.
 - Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire.
 - L'échec d'un « tenir » est la continuité du sort en cours, jamais un effet ajouté.
+- Fluidité (Kevin, 15 déc. 2026, tous les chapitres) : tout doit être fluide et agréable, de l'arrivée du sort au contre.
+  - Le dessin réagit au geste du joueur, au moment du geste (heure réelle du blocage ou du relâcher), jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
+  - Un projectile suit un trajet continu (jamais d'échantillons qui sautent) et touche pile à l'impact : il accélère vers le coup, il n'arrive pas avant pour attendre devant le Veilleur.
+  - Un coup reçu ne surgit pas sur le Veilleur : il part du point de blocage et glisse jusqu'à lui (≈ 0,14 s), l'impact le suit. Un coup bloqué repart loin de lui.
+  - Ce qui annonce le moment d'agir (boule pleine, contact) arrive exactement à l'ouverture de la fenêtre, ni avant ni après.
+  - Une tenue garde le temps de recharger : au moins le garde-fou du villageois (1,4 s Normal, 1,5 s Difficile) entre le coup précédent et son contact.
 - Tout visuel nouveau : planche validée par Kevin avant le code (un lot par session). Vérifier à l'œil contre le C1, la salle des miroirs C2 et le décor C3 validé.
 - Aucun texte d'aide à l'écran. Tout texte en deux langues.
 
