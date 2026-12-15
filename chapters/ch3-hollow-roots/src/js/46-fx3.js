@@ -271,7 +271,8 @@ function vset(key,o){const k=key+'|'+S.dk;let V=VC[k];if(V)return V;const r=rnd(
 /* remplissage de la boule (0 à 1) : du début du sort (o.a) jusqu'à la boule pleine, seulement depuis que le vortex tourne */
 function vk(o,st,t){if(!st||st.ch==null||t<st.ch)return 0;if(st.rt!=null)t=Math.min(t,st.rt);return pg(t,o.a,o.b-vAct())*ez(pg(t,st.ch,st.ch+VT.inn))}
 function vballC(o,t){const f=o.b-vAct(),full=t>=f;return{C:full?[BALL[0]+Math.sin(t*70)*1.6,BALL[1]+Math.cos(t*83)*1.1]:BALL,sc:1-.14*ez(pg(t,f,f+VT.full)),cr:full?.45+.55*pg(t,f,o.b+vGrace()):0,full}}
-function vpos(V,N,i,t,k,C,sc){const q=ez(cl(k*1.35-(i/N)*.35)),rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr,R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
+function vpos(V,N,i,t,k,C,sc){const q=sm(cl((k-(i/N)*.5)/.5)),   /* chaque élément se range à son tour ; le dernier pile quand la fenêtre s'ouvre (boule pleine = on peut relâcher, jamais avant) */
+  rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr,R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
   return[C[0]+Math.cos(an)*R_,C[1]+Math.sin(an)*R_*.8,q,an]}
 /* position d'un élément avant l'issue : son chemin naturel (o.nat), aspiré par le vortex pendant le tenir ; sans chemin, il n'existe que dans le vortex */
 function vposA(o,V,st,i,t){const n=o.nat?o.nat(i,t,V):null;if(t<V.tb[i])return null;if(!st||st.ch==null||t<st.ch)return n;
@@ -282,12 +283,12 @@ function vposA(o,V,st,i,t){const n=o.nat?o.nat(i,t,V):null;if(t<V.tb[i])return n
 /* une tenue : o = {mat, N, seed, a, b, birth(i), nat(i,t,V), te(i)} ; renvoie son état (vstOf) */
 function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;const V=vset(key,o),M=VMAT[o.mat]||VMAT.dust,N=o.N,res=st&&st.res,d=res?lt-st.rt:-1;
   if(!res){/* avant l'issue */
-    const k=vk(o,st,lt),on=!!st&&st.ch!=null&&lt>=st.ch,B=vballC(o,lt);if(on&&k>0)vball(c,M,B.C[0],B.C[1],VT.rb*B.sc*ez(cl(k*1.25-.15)),0);
+    const k=vk(o,st,lt),on=!!st&&st.ch!=null&&lt>=st.ch,B=vballC(o,lt);if(on&&k>0)vball(c,M,B.C[0],B.C[1],VT.rb*B.sc*(.3+.7*k),0);
     for(let i=0;i<N;i++){const p=vposA(o,V,st,i,lt);if(p)vchip(c,M,i,p[0],p[1],p[3],p[2],p[4])}
     if(on&&B.full)vball(c,{cols:M.cols},B.C[0],B.C[1],VT.rb*B.sc,B.cr,o.seed);
     return st}
   if(d>1)return st;
-  const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=VT.rb*B0.sc*ez(cl(k0*1.25-.15)),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
+  const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=VT.rb*B0.sc*(.3+.7*k0),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
   for(let i=0;i<N;i++){const p=vposA(o,V,st,i,t0),rv=q(),ra=q();if(!p)continue;
     if(res==='ok'){const a=Math.atan2(p[1]-HB[1],p[0]-HB[0])+(ra-.5)*1.4,v=260+rv*300;   /* dissipé : les éléments partent loin du Veilleur, jamais sur lui */
       vchip(c,M,i,p[0]+Math.cos(a)*v*d,p[1]+Math.sin(a)*v*d*.8+380*d*d,p[3],p[2]+d*9*(rv-.5),1-pg(d,.45,.9))}
