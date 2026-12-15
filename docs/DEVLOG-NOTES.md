@@ -747,3 +747,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-15 · c3-egares-bond
 - Au Chapitre III, l'égaré à taper marche puis se transforme plus loin et bondit de haut sur le Veilleur, avec un grondement du sol puis un claquement au départ du saut : on le reconnaît à son bond, on tape à l'atterrissage (phases I et II).
 - Rage de la phase I : les épines partent de la ronce et arrivent plus vite sur le Veilleur.
+
+## 2026-12-15 · c3-parfait-relacher
+- Au Chapitre III, relâcher le dôme compte comme parfait seulement dans les 0,13 s avant le contact (avant, aussi juste après) : les critiques sont moins fréquents, comme aux Chapitres I et II.
