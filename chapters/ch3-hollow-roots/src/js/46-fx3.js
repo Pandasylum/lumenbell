@@ -24,8 +24,9 @@ const heroCombo=()=>null;            /* le Veilleur est celui du jeu (40-draw.js
 function shards(c,x,y,d,n,cols,v,seed,dir,spr){if(d<0||d>.6)return;const r=rnd(seed),a0=dir==null?-Math.PI/2:dir,sp=spr==null?4:spr;for(let i=0;i<n;i++){const a=a0+(r()-.5)*sp,s=v*(.4+r()),px=x+Math.cos(a)*s*d,py=y+Math.sin(a)*s*d+420*d*d,z=(3+r()*6)*(1-d/.6),q=r()*6+d*9;
   c.fillStyle=cols[i%cols.length];c.beginPath();c.moveTo(px+Math.cos(q)*z,py+Math.sin(q)*z);c.lineTo(px+Math.cos(q+2.2)*z,py+Math.sin(q+2.2)*z);c.lineTo(px+Math.cos(q+4)*z*.6,py+Math.sin(q+4)*z*.6);c.fill()}}
 /* l'issue réelle d'une menace de la scène (posée par layers) : arrêtée sur le bouclier, ou reçue par le Veilleur (les éclats tombent sur lui, pas sur le bouclier) */
+const HITG=.14;   /* coup reçu : il glisse du bouclier au Veilleur en HITG s (pas d'éclats qui apparaissent sur lui d'un coup) */
 let THS=[];const thAt=(b,g)=>THS.find(h=>Math.abs(h.b-b)<.03&&(!g||h.g===g))||null;const gotHit=b=>{const h=thAt(b,'tap');return!!h&&h.res==='miss'};
-function hitFx(c,lt,hits,seed){hits.forEach((ti,i)=>{const d=lt-ti;if(d>=0&&d<.6&&gotHit(ti)){shards(c,HB[0],HB[1],d,12,['#5a4630','#3a2b19','#2c2c1d'],220,seed+i);return}if(d>=0&&d<.6){shards(c,SHIELD[0]+14,SHIELD[1]+(i%2?-20:16),d,12,[B3.AMB[1],B3.AMB[2],B3.AMB[3],'#5a4630'],260,seed+i);
+function hitFx(c,lt,hits,seed){hits.forEach((ti,i)=>{const d=lt-ti;if(d>=0&&d<.6&&gotHit(ti)){const k=sm(d/HITG),o=[lerp(SHIELD[0]+14,HB[0],k),lerp(SHIELD[1]+(i%2?-20:16),HB[1],k)];shards(c,o[0],o[1],d,12,['#5a4630','#3a2b19','#2c2c1d'],220,seed+i);return}if(d>=0&&d<.6){shards(c,SHIELD[0]+14,SHIELD[1]+(i%2?-20:16),d,12,[B3.AMB[1],B3.AMB[2],B3.AMB[3],'#5a4630'],260,seed+i);
   if(d<.12){c.fillStyle='rgba(255,236,170,'+(.5*(1-d/.12))+')';c.beginPath();c.arc(SHIELD[0]+10,SHIELD[1],22,0,TAU);c.fill()}}})}
 function amber(c,pts,w,al){if(al<=0)return;c.lineCap='round';c.lineJoin='round';for(const [k,col] of [[3.2,'rgba(255,190,80,'+.28*al+')'],[1,'rgba(255,214,120,'+.92*al+')'],[.38,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=w*k;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}}
 /* point continu d'une courbe de Bézier (a, m, b) : un projectile suit sa courbe sans sauts d'un échantillon à l'autre */
@@ -238,7 +239,7 @@ function bramble(c,u,T,sq,bare){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{cons
    pas tenu = le sort suit son chemin et frappe ; trop tard ou fatigue = la boule retombe sur le dôme qui cède (LB.domeCrush, 40-draw.js). Aucun repère sur le Veilleur ni sa lanterne.
    VT : durées et mesures du dessin (s, px) : inn = entrée d'un élément dans la spirale, spin = tours par seconde, R0 / Rs / Rr = rayons de départ, rb = rayon de la boule,
    full = tassement de la boule pleine, tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
-const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,full:.08,tot:.16,tard:.18};
+const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,full:.08,tot:.24,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
 const HB=[VX+18,GYW-80];   /* là où le sort touche le Veilleur */
 const VMAT={
   thorn:{cols:['#c9bd94','#22200f','#a89a6e','#3a3320'],sh:'tri',core:'#22200f',mid:'#3a3320',sz:8},
@@ -290,15 +291,15 @@ function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;const
   for(let i=0;i<N;i++){const p=vposA(o,V,st,i,t0),rv=q(),ra=q();if(!p)continue;
     if(res==='ok'){const a=Math.atan2(p[1]-HB[1],p[0]-HB[0])+(ra-.5)*1.4,v=260+rv*300;   /* dissipé : les éléments partent loin du Veilleur, jamais sur lui */
       vchip(c,M,i,p[0]+Math.cos(a)*v*d,p[1]+Math.sin(a)*v*d*.8+380*d*d,p[3],p[2]+d*9*(rv-.5),1-pg(d,.45,.9))}
-    else if(res==='tot'){if(d<VT.tot){const u=ez(d/VT.tot);vchip(c,M,i,lerp(p[0],HB[0]+(ra-.5)*30,u),lerp(p[1],HB[1]+(rv-.5)*50,u),p[3],p[2],1)}
+    else if(res==='tot'){if(d<VT.tot){const u=sm(d/VT.tot);vchip(c,M,i,lerp(p[0],HB[0]+(ra-.5)*30,u),lerp(p[1],HB[1]+(rv-.5)*50,u),p[3],p[2],1)}
       else{const e=d-VT.tot,a=-Math.PI*.5+(ra-.5)*3.2,v=160+rv*220;vchip(c,M,i,HB[0]+Math.cos(a)*v*e,HB[1]+Math.sin(a)*v*e+420*e*e,p[3],p[2]+e*8,1-pg(e,.3,.6))}}
-    else if(res==='tard'){const tg=[VX+(p[0]-VX)*.35,GYW-DOME*.75+(rv-.5)*30];if(d<VT.tard){const u=ez(d/VT.tard);vchip(c,M,i,lerp(p[0],tg[0],u),lerp(p[1],tg[1],u),p[3],p[2],1)}
+    else if(res==='tard'){const tg=[VX+(p[0]-VX)*.35,GYW-DOME*.75+(rv-.5)*30];if(d<VT.tard){const u=sm(d/VT.tard);vchip(c,M,i,lerp(p[0],tg[0],u),lerp(p[1],tg[1],u),p[3],p[2],1)}
       else{const e=d-VT.tard;vchip(c,M,i,tg[0]+(ra-.5)*160*e,tg[1]+520*e*e,p[3],p[2]+e*6,1-pg(e,.35,.7))}}
     else{const a=-Math.PI*.5+(ra-.5)*3.4,v=140+rv*200;vchip(c,M,i,p[0]+Math.cos(a)*v*d,p[1]+Math.sin(a)*v*d+420*d*d,p[3],p[2]+d*8,1-pg(d,.3,.6))}}
   /* la boule elle-même */
   if(st.ch!=null){const cs=[M.core,M.mid,M.cols[0]];if(res==='ok')shards(c,BALL[0],BALL[1],d,16,cs,320,o.seed|0,-.45,2.2);
-    else if(res==='tot'){if(d<VT.tot){const u=ez(d/VT.tot);vball(c,M,lerp(BALL[0],HB[0],u),lerp(BALL[1],HB[1],u),r0*(1-u*.5),0)}else shards(c,HB[0],HB[1],d-VT.tot,16,cs,260,o.seed|0)}
-    else if(res==='tard'){if(d<VT.tard){const u=ez(d/VT.tard);vball(c,M,lerp(BALL[0],dm[0],u),lerp(BALL[1],dm[1],u),r0,B0.cr,o.seed)}else shards(c,dm[0],dm[1],d-VT.tard,18,cs,260,o.seed|0)}}
+    else if(res==='tot'){if(d<VT.tot){const u=sm(d/VT.tot);vball(c,M,lerp(BALL[0],HB[0],u),lerp(BALL[1],HB[1],u),r0*(1-u*.5),0)}else shards(c,HB[0],HB[1],d-VT.tot,16,cs,260,o.seed|0)}
+    else if(res==='tard'){if(d<VT.tard){const u=sm(d/VT.tard);vball(c,M,lerp(BALL[0],dm[0],u),lerp(BALL[1],dm[1],u),r0,B0.cr,o.seed)}else shards(c,dm[0],dm[1],d-VT.tard,18,cs,260,o.seed|0)}}
   if(res==='none'&&o.nat)shards(c,HB[0],HB[1],d,18,[M.core,M.mid].concat(M.cols),240,(o.seed|0)+3);
   return st}
 
@@ -336,7 +337,7 @@ reg('ronde',5.6,(c,lt,T)=>{
         return[x,y,an*2+i,V.sz[i],1]}}));
     /* l'essaim serré qui revient de derrière la souche */
     if(Q.sw){const ti=Q.sw,v=pg(lt,ti-1.1,ti),r2=rnd(33);if(v>0&&v<1){const q=bzAt([STX+60,STY-260],[STX-120,-40],[SHIELD[0]+14,SHIELD[1]-6],fly(v));for(let i=0;i<34;i++)leaf(c,q[0]+(r2()-.5)*60*(1-v*.6),q[1]+(r2()-.5)*40*(1-v*.6),8+r2()*5,T*6+i,LEAF[i%4])}
-      if(lt>ti&&lt<ti+.5){if(gotHit(ti))shards(c,HB[0],HB[1],lt-ti,16,LEAF,220,44);else shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44,-.35,2.6)}}
+      if(lt>ti&&lt<ti+.5){if(gotHit(ti)){const d=lt-ti,k=sm(d/HITG),q=[lerp(SHIELD[0]+14,HB[0],k),lerp(SHIELD[1]-6,HB[1],k)],r3=rnd(33);if(d<HITG)for(let i=0;i<34;i++)leaf(c,q[0]+(r3()-.5)*24,q[1]+(r3()-.5)*16,8+r3()*5,T*6+i,LEAF[i%4]);shards(c,q[0],q[1],d,16,LEAF,220,44)}else shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44,-.35,2.6)}}
     hitFx(c,lt,Q.sw?[Q.sw]:[],45)}}})});
 
 /* --- forme I · 3 : Vesses-de-loup (ordre à lire : celle qui enfle le plus crève la première ; une en retard ; la géante à tenir en Difficile) --- */
@@ -363,10 +364,10 @@ function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;c
   if(o.egare){rt_=pg(lt,ti-.8,ti-.35);
     if(lt>ti){still=true;const d=lt-ti;
       if(res==='ok'){const q=ez(cl(d/.7,0,1));px=x+60*q;rot=.9*q;rt_=1-q;grab=0;al=a*(1-cl((d-.4)/.3,0,1))}
-      else{grab=bump(d,0,.1,.7);if(d>.7){fall=ez(pg(d,.7,1.15));px=x+18*fall}}}}
+      else{grab=bump(d,0,.2,.8);if(d>.7){fall=ez(pg(d,.7,1.15));px=x+18*fall}}}}
   else{const L=res==='ok'?rt:ti;lit=lt<L?(S.held&&gt-S.pressT>=REL.min?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,L,L+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
     if(res==='ok'&&lt>rt){const k=ez(pg(lt,rt,rt+.5));px=x+80*k;lie=ez(pg(lt,rt+.08,rt+.7));still=true}   /* repoussé dès le relâcher, là où il était */
-    else if(lt>ti){still=true;if(res==='bad')fall=ez(pg(lt,ti,ti+.4))*.5;else if(res==='miss')grab=bump(lt,ti,ti+.1,ti+.7)}}   /* tap : il tombe mal ; manqué : il saisit le Veilleur */
+    else if(lt>ti){still=true;if(res==='bad')fall=ez(pg(lt,ti,ti+.4))*.5;else if(res==='miss')grab=bump(lt,ti,ti+.2,ti+.8)}}   /* tap : il tombe mal ; manqué : il saisit le Veilleur */
   if(rot){c.save();c.translate(px,y);c.rotate(rot);c.translate(-px,-y)}
   /* la racine de la souche qui le pousse */
   if(o.root){const rk=lt<ti?Math.min(1,(lt-st+.1)/.4):1-pg(lt,ti,ti+.5);if(rk>0){const tip=[px+16,y-40],b=[STX-160,STY+4],P=bzp(b,[lerp(b[0],tip[0],.5),y-4],tip,16).slice(0,Math.max(2,Math.round(17*rk)));const p=polyP(strip(P,26,6,1));c.fillStyle='#1b1e14';c.fill(p);c.strokeStyle=DEC.RIM(.4);c.lineWidth=1.4;c.stroke(p);

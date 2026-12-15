@@ -755,3 +755,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-15 · c3-p3-contres-fluides
 - Phase III du Chapitre III : les Porteurs réagissent au moment où l'on relâche (repoussés là où ils sont), l'égaré bloqué est rejeté en arrière comme en phase I, et un coup manqué se voit sur le Veilleur, pas sur le bouclier.
 - L'essaim de la Ronde de feuilles et les lucioles volent d'un trait jusqu'au bouclier et touchent pile à l'impact, sans saut ni arrêt devant le visage ; un vortex bien relâché éclate loin du Veilleur.
+- Un coup reçu glisse désormais jusqu'au Veilleur avant d'éclater (plus d'éclats qui apparaissent sur lui d'un coup) ; relâcher pour un Porteur ne fait plus éclater le vortex d'un autre sort dans la figure.

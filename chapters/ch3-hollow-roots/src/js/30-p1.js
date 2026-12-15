@@ -89,9 +89,10 @@ function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.t
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */
 function releaseEvent(d){const D=dgv();let best=null;
   /* tenir à vortex (phase III, planche c3-tenir-vortex) : lâcher pendant le vortex, avant la fenêtre de parade = trop tôt : le vortex se défait, la boule éclate sur le Veilleur (1 PV) */
-  if(S.ph===3){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
-    if(v&&gt<v.ti-D.act){v.tot=gt;v.res='miss';v.mT=gt;for(const p of S.th)if(!p.res&&p.g==='pass'&&p.ser===v.ser&&p.sp===v.sp){p.res='skip';p.okT=gt}hurt(v);return}}
   for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
+  /* sauf si ce relâcher vise une autre tenue dans sa fenêtre (un Porteur au contact pendant qu'un vortex tourne) : celle-là est jugée, le vortex attend la tenue suivante */
+  if(S.ph===3&&!best){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
+    if(v&&gt<v.ti-D.act){v.tot=gt;v.res='miss';v.mT=gt;for(const p of S.th)if(!p.res&&p.g==='pass'&&p.ser===v.ser&&p.sp===v.sp){p.res='skip';p.okT=gt}hurt(v);return}}
   if(!best)return;
   if(best.learn){if(d>=REL.min)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
   const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
