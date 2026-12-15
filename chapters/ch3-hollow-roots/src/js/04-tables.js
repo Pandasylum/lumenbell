@@ -135,7 +135,7 @@ const SP={p1:{
   combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
-  rage1s:{fists:[1.35,2.25],port:[4.05],roots:[4.95,5.4]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
+  rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
@@ -165,7 +165,7 @@ const SP={p1:{
   brameFrom:{easy:1.2,normal:1.35,hard:1.35},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; la tenue reste sous la fatigue commune (Normal 2,25 s, Difficile 1,8 s) */
   pool:['luc','bois','chg','brame'],
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2,3],[3]]},rest:{hard:.6},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
-  rage1c:{hold:[[1.35,2.25],[5.9,7.2]],stomps:[3.15,3.6],port:5.4},
+  rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la chute, en secondes après le départ du contre (genou, lanterne qui tombe, glas, coupe, détail, recul, fin du plan) */
   ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],stomp:8.1,f:{genou:1.7,lant:2.2,glas:4,coupe:5.6,detail:5.9,recul:7.5,fin:10.5}},
