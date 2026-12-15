@@ -2657,7 +2657,7 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(best.learn){if(d>=REL.min)okTh(best,true);return}   
   const j=LB.hero.judgeRelease(d,S.dk);   
   if(j==='late')return;   
-  if(j==='ok')okTh(best,Math.abs(gt-best.ti)<=D.perfect);
+  if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   
 function passStep(th){const pa=th.ti-th.w,B=P2.boule;
   if(gt<pa+B.slack)return;

@@ -96,7 +96,7 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(best.learn){if(d>=REL.min)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
   const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
   if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
-  if(j==='ok')okTh(best,Math.abs(gt-best.ti)<=D.perfect);
+  if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   /* parfait = relâché dans les 0,13 s AVANT le contact, comme l'appui des autres gestes (avant : |écart| ≤ 0,13, donc aussi après le contact, fenêtre doublée) */
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + slack) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
    Ne touche pas à l'état du bouclier (S.pl) : tenir n'est pas parer. */
