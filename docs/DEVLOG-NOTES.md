@@ -751,3 +751,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-15 · c3-parfait-relacher
 - Au Chapitre III, relâcher le dôme compte comme parfait seulement dans les 0,13 s avant le contact (avant, aussi juste après) : les critiques sont moins fréquents, comme aux Chapitres I et II.
 - Dans le hub en anglais, le bouton et le titre disent « Achievements » au lieu de « Feats ».
+
+## 2026-12-15 · c3-p3-contres-fluides
+- Phase III du Chapitre III : les Porteurs réagissent au moment où l'on relâche (repoussés là où ils sont), l'égaré bloqué est rejeté en arrière comme en phase I, et un coup manqué se voit sur le Veilleur, pas sur le bouclier.
+- L'essaim de la Ronde de feuilles et les lucioles volent d'un trait jusqu'au bouclier et touchent pile à l'impact, sans saut ni arrêt devant le visage ; un vortex bien relâché éclate loin du Veilleur.
