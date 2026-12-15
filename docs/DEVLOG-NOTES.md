@@ -739,3 +739,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Un blocage ou une esquive parfaite se voit maintenant dans les trois chapitres : un arc blanc plus grand, puis la signature du monde au point d'impact (braise au I, eau au II, sève et terre au III).
 - Au Chapitre I, le tableau de fin compte aussi les « Parfaits ».
 - Sur la carte d'entrée de la phase I du Chapitre III, les gerbes sont maintenant laissées « au pied de la tour » (et non de l'arbre).
+
+## 2026-12-15 · lore-c4
+- Chapitre IV · Frostbound : textes validés (intro en 5 plans, cartes des trois phases, outro avec la page des carnets lisible au gros plan), pas encore en jeu.
+- Le Grand Blanc, requin de glace et de feuillets, naîtra d'un aileron d'encre dessiné par la plume du Scribe, sans carton.

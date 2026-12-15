@@ -79,15 +79,15 @@ Cinq temps, jamais racontés d'un bloc : le joueur en reconstitue des morceaux a
  
 ### 5.1 Les sept Liés
  
-Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre. Les noms des boss des chapitres IV et V sont provisoires.
+Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre. Le nom du boss du chapitre V est provisoire.
  
 | Tour | Le Lié | Ce qu'il gardait | Corruption | Ce qu'il en reste |
 | --- | --- | --- | --- | --- |
 | 1 · La montagne | Le Colosse de braise (I) | Le feu de la fonderie sous le pont, oubliée de l'ordre | Braise, chaînes devenues armes. Pas totalement transformé : scellé avant | Il remonte vers la lumière ; le fanal veille sur lui |
 | 2 · Le Phare Noyé | L'Ancien de Rouille (II) | Les navires et la veille de nuit | Marée, silence. Habité par la Sans-Fond, qui a mangé son Lumen | Lambeau de cape bleue, cage de lanterne éteinte, anneau de chaîne ; la cloche du Phare sur la tête |
 | 3 · Hollow Roots | Le Lié du Bois-Sourd (III) : la souche, puis le cerf de bois | Les villages d'alentour | Racines, végétation | La berceuse du village |
-| 4 · Le givre | Le Lié de givre (IV, nom provisoire) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
-| 5 · La tour vide | Le Lié de cendre (V, nom provisoire) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
+| 4 · Perdue (le givre) | Le Scribe de givre (IV) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
+| 5 · Ashen Vigil | Le Lié de cendre (V, à écrire) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
 | 6 · La brèche | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
 | 7 · Le cœur | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
  
@@ -162,8 +162,8 @@ Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III exi
 | I | Ember Bridge (existe) | Pont, Fonderie, Clocher | Le Colosse de braise | Orange chaud |
 | II | Silent Bells (existe) | Le Phare Noyé, récifs | La Voix Creuse, l’Ancien de Rouille, le Phare Noyé (la Sans-Fond, EN The Bottomless) | Turquoise |
 | III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, avec le Lié en son cœur (phase III) | Vert mousse tirant sur le jaune |
-| IV | Frostbound (anciennement Givre) | La tour du nord | Le Lié de givre (provisoire) | Bleu-blanc pâle |
-| V | La tour vide | Tour désertée | Le Lié de cendre (provisoire) | Gris argenté |
+| IV | Frostbound (anciennement Givre) | La tour du nord, « Perdue » | Les Frères de givre (phase I), la Sentinelle (phase II), le Scribe de givre puis le Grand Blanc (phase III) | Bleu-blanc pâle mat, jamais de blanc pur |
+| V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | Le Lié de cendre (provisoire, à écrire) | Gris argenté |
 | VI | La brèche | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
 | VII | Le cœur | Au centre du cercle | Le Premier Lié et l'Umbryn | Blanc |
  
@@ -223,11 +223,29 @@ La lanterne qui se rallume. La lanterne du Lié de la tour, éteinte, est rallum
 - **Outro** : berceuse en deux parties ; le Sonneur révélé en train de sonner ; lanterne rallumée par le héros, puis résonance à la clochette ; tour gardée. Le froid de la fin annonce le chapitre IV (Frostbound), sans dire « nord ».
 - **Style** : aucun mot d'annonce à l'écran, « braise » absent des textes du chapitre, « bloquer » employé, « Sonneur » jamais nom de boss.
 
-### Chapitre IV · Frostbound (à écrire)
- 
-La tour du nord, perdue. Fragment principal : une page des carnets de la Forge sur un pupitre dans la tour, où l'on lit que les Scellés « se disent aussi les Liés ». C'est le milieu du jeu et le seul endroit où le mot apparaît avant la fin. Thème : l'oubli.
- 
-### Chapitre V · La tour vide (à écrire)
+### Chapitre IV · Frostbound (existe en texte, à construire)
+
+**La tour IV, « Perdue »**, au nord : une contrée fermée par le froid, plus aucune route. Le gel est l'oubli ; plus personne ne veille. Thème : l'oubli. La Forge est la fonderie du chapitre I. Teinte : bleu-blanc pâle mat, jamais de blanc pur (réservé au Premier Lié et à la Rémanence) ; code exact à fixer avec Q19 (#bfe4ff ou #9fd2f0), à tester sur plaque.
+
+**Le Lié : le Scribe de givre** (EN The Frost Scribe), archiviste du Serment. Il recopie la même page depuis des siècles. Sa lanterne à la ceinture reste éteinte : son Lumen a été mangé par le parasite (écho avec le VI). Il retrouve son nom à la fin, sans que le jeu le dise.
+
+**Fragment principal.** Une page des carnets de la Forge, restée sur le pupitre, lisible au gros plan de l'outro. En-tête : une enclume et une chaîne. Au bas : un nom en signes anguleux (écriture ancienne, la même que sur la cloche du II). Texte : « …sept Scellés sous sept tours. Ils se disent aussi les Liés. » / "…seven Sealed beneath seven towers. They also call themselves the Bound." C'est le milieu du jeu et le seul endroit où le mot apparaît avant la fin.
+
+**Phases.**
+- **Phase I · Les Frères de givre** (EN The Frost Brethren). Des novices (pas un nouveau rang) aux petites lanternes de glace, immobiles sur la terrasse ; ils ne savent plus ce que la tour garde. Avant le combat, une image sans texte : un Frère tend la main, paume ouverte, vers la lanterne du Veilleur, puis elle retombe (« Tu es déjà venu ici »). Rien ne révèle le passé du héros, qui reste inconnu.
+- **Phase II · La Sentinelle** (EN The Sentinel). Une armure de Veilleur soudée au sol par le gel, heaume vide. « Cerbère » est abandonné. Passage à la seconde moitié : aucun carton, la foudre fend le heaume et les reflets tombent en éclats.
+- **Phase III · Le Scribe de givre, puis Le Grand Blanc** (EN The Great White). Le Grand Blanc est le parasite du chapitre : un requin de glace et de feuillets, ambiance cosmique comme la Sans-Fond (II). Il naît des feuillets des archives, jamais de la page du pupitre, et mange les souvenirs libérés du Scribe. Lueur fixe, pâle, mate. Aucun carton à sa naissance : la plume du Scribe dessine seule un aileron d'encre dans la marge d'un feuillet, le murmure monte, la lanterne du Veilleur pâlit, le corps se déchire hors des feuillets. Lecteur d'écran : « Un aileron fend la neige des archives. » Explication cachée : il suit le Lumen comme le sang. Fil des bêtes des profondeurs : méduse (II), requin (IV) ; le III n'en montre aucun (on ne sait pas, on ne le voit jamais).
+- **Rémanence au IV.** À la mort du Grand Blanc, il se défait en feuillets qui tombent en neige, l'encre s'efface, et son Lumen s'évapore en s'éclaircissant vers le blanc, comme au II. Le visage du Scribe revient, le gel le reprend, apaisé.
+
+**Tour.** La tour IV se voit à trois endroits : intro plan 1 (le même plan que l'outro du III, lueur éteinte), outro plan 3 (recul de la page à la tour), outro plan 4 (la tour V).
+
+**Outro.** Plan 4 : la tour V, cendre sur la neige, lueur gris argenté qui faiblit. Plan 5 : « Chapitre V · Ashen Vigil. À suivre. » en gris argenté.
+
+**Ouvert.** La cloche de la tour IV se fêle-t-elle comme celle du II ? Proposé : non, la fêlure reste la signature du II.
+
+Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
+
+### Chapitre V · Ashen Vigil (à écrire)
  
 Tour désertée, perdue. Fragment principal : deux lanternes, un seul lit. Un Veilleur vivant a volontairement libéré un ancien camarade ; ce qui reste tu : qui a libéré qui. Premier signe que le serment peut être rompu par amitié.
  
@@ -250,7 +268,7 @@ Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'a
 | --- | --- | --- |
 | Les Scellés étaient des Veilleurs | I : chaîne en bandoulière, anneau au nom effacé, lanterne faible près des chaînes, cloche qui le reconnaît. II : lambeau de cape bleue, cage de lanterne éteinte, anneau de chaîne, bâton sans lanterne. VI : lanterne éteinte à la ceinture | Objets portés par les boss |
 | Les tours forment un ensemble qui retient quelque chose | I : la pierre tremble sous chaque tour. II : « Couronne » gravé sur la cloche, vallée dont les tours vacillent. Menu : la Couronne, six points autour d'un septième | Gravure, image, menu |
-| Un Lié ne reste scellé que si un Veilleur veille | I : le fanal veille sur le Colosse. II : la gardienne est tombée, l'Ancien reste libre. III : le village tient la tour | Scènes, décors |
+| Un Lié ne reste scellé que si un Veilleur veille | I : le fanal veille sur le Colosse. II : la gardienne est tombée, l'Ancien reste libre. III : le village tient la tour. IV : plus personne ne veille, la Sentinelle n'est plus qu'un heaume vide | Scènes, décors |
 | Une présence se sert des Liés | I : « les profondeurs » imposent le silence. II : la Sans-Fond habite l'Ancien de Rouille et imite sa lumière | Créature, lumière imitée |
 | Les Liés ont un nom, et le serment peut se rompre | IV : page des carnets (« se disent aussi les Liés »). V : deux lanternes, un seul lit | Texte écrit, image |
 | Certains se donnent | VI : lanterne éteinte à la ceinture, choix sceller ou sacrifier | Objet, choix |
@@ -265,7 +283,7 @@ Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'a
 | I | Dilué de l'intro à l'outro (canon) | Objets, décor, son | Intro, phases II et III, fin, outro | Qui il était |
 | II | Le mot « Couronne » | Texte gravé | Cloche du Phare, gros plan de l'outro | Ce que la Couronne retient |
 | III | La berceuse du village | Voix chantée, en deux parties | Intro et outro | Ce que la tour tient |
-| IV | Page des carnets : « … se disent aussi les Liés » | Texte écrit | Pupitre dans la tour | Qui sont les Liés |
+| IV | Page des carnets : « … se disent aussi les Liés » | Texte écrit | Gros plan de l'outro, page restée sur le pupitre | Qui sont les Liés |
 | V | Deux lanternes, un seul lit | Image, objets | Intérieur de la tour | Qui a libéré qui |
 | VI | Lanterne de Veilleur éteinte à la ceinture | Objet | Armure du Roi Spectral | Qu'il commandait l'ordre |
 | VII | Sept noms sur la grande cloche, un effacé | Texte gravé | Le cœur | À qui est le nom effacé |
@@ -406,6 +424,8 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 
 ### 15 décembre 2026
 - Audit du chapitre III : LORE.md mis à jour (chapitres I à III existants, section III écrite, Frostbound, « Racines » et « Lié de racines » retirés). Le chef revient brièvement en phase III. « Flèche » = mot des Veilleurs, « tour » = mot neutre. Carte d'entrée P1 : « au pied de la tour ». Voir docs/decisions/2026-12-15-audit-lore-c3.md.
+
+- Chapitre IV · Frostbound : lore et textes validés (tour « Perdue », Scribe de givre, Frères de givre, Sentinelle, Grand Blanc, Rémanence au IV). Le chapitre V s'appelle Ashen Vigil (remplace La tour vide). Fragment du IV : la page restée sur le pupitre, au gros plan de l'outro. Voir docs/decisions/2026-12-15-lore-c4.md.
 
 ### 14 décembre 2026
 - Chapitre III : définitions ajoutées au vocabulaire (§ 3) pour Les villageois, Les Égarés, Le chef du village, La Ramure, Le Bois-Sourd ; ils restent à valider par le projet Lore.

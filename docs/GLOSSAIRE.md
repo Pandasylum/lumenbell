@@ -59,10 +59,15 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | L'Ancien de Rouille | The Rust Elder | — | Boss de la phase II du Chapitre II. « Ancien » est un indice : il nomme un ancien Veilleur. Voir « À trancher » (Roi de Rouille) | `CHANGEMENTS.md:54-56` ; `docs/LORE.md:80,326` |
 | Le Phare Noyé | The Drowned Lighthouse | `40-boss-drowned-beacon.js`, `drawBeacon`, `beaconState` (ch2) | Boss de la phase III du Chapitre II, deux formes ; aussi la tour | `docs/CH2-SPEC.md:59` ; `CHANGEMENTS.md:70` |
 | La Sans-Fond | The Bottomless | — | Titre de la forme II ; parasite en forme de méduse. Le mot « parasite » n'est jamais employé à l'écran | `CHANGEMENTS.md:49` ; `docs/LORE.md:52,155` |
+| Le Scribe de givre | The Frost Scribe | — | Lié de la tour IV, archiviste du Serment, phase III du Chapitre IV (avec Le Grand Blanc). Lanterne éteinte à la ceinture ; retrouve son nom sans que le jeu le dise | `docs/LORE.md` (Chapitre IV) ; `docs/decisions/2026-12-15-lore-c4.md` |
+| Les Frères de givre | The Frost Brethren | — | Novices (pas un nouveau rang), petites lanternes de glace ; phase I du Chapitre IV | `docs/LORE.md` (Chapitre IV) |
+| La Sentinelle | The Sentinel | — | Armure de Veilleur soudée au sol par le gel, heaume vide ; phase II du Chapitre IV. « Cerbère » abandonné | `docs/LORE.md` (Chapitre IV) |
+| Le Grand Blanc | The Great White | — | Titre de la forme II de la phase III du Chapitre IV ; requin de glace et de feuillets, parasite. Le mot « parasite » n'est jamais employé à l'écran | `docs/LORE.md` (Chapitre IV) |
 | Les Scellés | The Sealed | — | Nom courant des anciens Veilleurs enchaînés sous les tours. Aucun texte ne formule « les Scellés étaient des Veilleurs » | `BIBLE.md:21,23` ; `docs/LORE.md:50` |
 | Les Liés | The Bound | — | Vrai nom des Scellés ; secret ; textes écrits seulement, à partir du chapitre IV | `BIBLE.md:21` ; `docs/LORE.md:42,51` |
 | Les parasites | (jamais définis) | — | Lore seulement ; jamais nommés à l'écran | lore (`docs/LORE.md:52`) |
 | L'Umbryn | The Umbryn | — | Présence ancienne endormie au centre. Secret | `BIBLE.md:21` ; `docs/LORE.md:53` |
+| Ashen Vigil | Ashen Vigil | — | Titre du Chapitre V (remplace « La tour vide »), en anglais y compris en français ; tour V, gris argenté, cendre sur la neige | `docs/LORE.md` (§ 9) |
 | Les Doyens | The Priors | — | Plus anciens de l’ordre, vivants. Chapitre VI, pas dans le jeu | lore (docs/LORE.md) |
 | Les Sonneurs | The Bellringers | — | Rang de l'ordre, jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
 | Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, pas dans le jeu. Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
@@ -86,7 +91,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Fonderie | Foundry | `Q`, `drawLake` | Décor de la phase II du Chapitre I | `BIBLE.md:9,53` |
 | Pont de pierre | stone bridge | `G` | Décor de la phase I du Chapitre I | `BIBLE.md:9,52` |
 | La salle des reflets / La cale / Les récifs | The Mirror Hall / The Hold / The Reefs | `ORDER=[2,1,3]` | Titres des trois phases du Chapitre II | `docs/CH2-SPEC.md:43,45,47,59` ; `chapters/ch2-silent-bells/src/js/64-prologue.js:112,119,124,130` |
-| Rémanence | Afterglow | — | Évaporation du Lumen à la fin de la phase III du Chapitre II, sans texte ni bruitage ; une fêlure naît alors sur la cloche de tête gisant dans les décombres | lore (`docs/LORE.md:57`) ; `CHANGEMENTS.md:131-133` |
+| Rémanence | Afterglow | — | Évaporation du Lumen à la fin de la phase III du Chapitre II, sans texte ni bruitage ; reprise au Chapitre IV (le Lumen mangé du Grand Blanc s'évapore en s'éclaircissant vers le blanc, sans fêlure) ; une fêlure naît alors sur la cloche de tête gisant dans les décombres | lore (`docs/LORE.md:57`) ; `CHANGEMENTS.md:131-133` |
 | Masse | mace (flail), two-handed hammer | `demonBody`, `COLOSSE` | Deux armes du Colosse : la boule hérissée à la chaîne (au poing au repos) et le marteau à deux mains (rangé dans le dos, tête visible) | `BIBLE.md:47` ; `docs/decisions/2026-11-27-colosse-armes.md` |
 | Rage | rage | `rages`, `LB.rage(name)` (proposé) | Aucun nom à l'écran ; nom au lecteur d'écran. Chapitre I : Râle d'agonie, Fureur, Embrasement ; Difficile : Fureur de braise, Danse des chaînes, Embrasement final | `BIBLE.md:48` ; `archives/COMMUN-inventaire.md#s1-4` |
 
