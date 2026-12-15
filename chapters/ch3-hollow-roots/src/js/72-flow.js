@@ -1,7 +1,7 @@
 /* ---------- flux de la phase I : carte d'entrée, combat, fin, défaite ---------- */
 /* Textes d'écran (validés par Kevin le 7 déc., récit seul, aucune aide de jeu ; titres « Les Égarés » / « The Lost » à confirmer par le projet Lore). */
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
-  desc:()=>_('The village still leaves wreaths at the foot of the tree. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de l'arbre. La cloche s'est tue."),
+  desc:()=>_('The village still leaves wreaths at the foot of the tower. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de la tour. La cloche s'est tue."),
   end:()=>_('Where the silence of the lost is heard, a sound echoes far away.','Là où le silence des égarés se fait entendre, un bruit au loin résonne.'),
   dead:()=>_("The forest smothers the Watcher's last sounds.",'La forêt étouffe les derniers sons du Veilleur.')};
 /* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; textes de cartes validés par Kevin le 8 déc. */

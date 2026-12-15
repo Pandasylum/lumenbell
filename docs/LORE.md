@@ -1,10 +1,10 @@
 # Lumenbell – Lore définitif
  
-Version consolidée du 5 novembre 2026 · Kevin
+Version consolidée du 15 décembre 2026 · Kevin
  
 Ce document ne contient que le lore **validé**. Il prime sur `docs/CH2-SPEC.md` pour tout ce qui touche au lore. Il se lit avec deux autres documents :
  
-- `CHANGEMENTS.md` : ce qu'il faut modifier dans le jeu existant (chapitres I et II);
+- `CHANGEMENTS.md` : ce qu'il faut modifier dans le jeu existant (chapitres I, II et III);
 - Lumenbell · À valider : les questions ouvertes, conflits et options non tranchées ;
  
 ## Comment tenir ce document à jour
@@ -37,6 +37,8 @@ Les Veilleurs croient garder la lumière du monde ; ils gardent en réalité le 
 - **Pourquoi ça tient avec le jeu** : le Colosse de braise est le premier Lié à se réveiller. Le battre, c'est le figer à nouveau dans la pierre, sous le fanal qui veille sur lui : un Veilleur qui veille sur un ancien Veilleur.
 ## 3. Vocabulaire du monde
  
+**Flèche et tour** : « Flèche » est le mot des Veilleurs (chapitres I et II, voix de l'ordre) ; « tour » est le mot neutre, celui du héros et des écrans du chapitre III. Variation voulue, pas une erreur.
+
 **Trois mots à ne pas mélanger** : la *tour* (ou flèche) est le lieu ; le *Scellé* (le *Lié*) est l'ancien Veilleur qu'elle retient ; la *Couronne d'ancrage* est le cercle de tours dans son ensemble. Le mot « ancre » seul ne désigne plus rien dans le lore ; ce que la Couronne tient fermé s'appelle « le sceau ». (L'ancre géante du chapitre II est un simple accessoire.)
  
 **Double sens des Flèches liées** : les Veilleurs croient que ce sont les tours qui sont liées entre elles. Le sens caché : ce sont les anciens Veilleurs qui sont liés, par la chaîne et par le serment. Le mot « Lié » n'existe que dans des textes écrits, à partir du chapitre IV ; tout le monde continue de dire les Scellés. Il rejoint le héros de la fin, qui devient à son tour un Lié.
@@ -59,7 +61,7 @@ Les Veilleurs croient garder la lumière du monde ; ils gardent en réalité le 
 | Les Sonneurs | The Bellringers | Rang de l'ordre : ceux qui réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang utilisé au chapitre III. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.  | À voir |
 | Les villageois | The villagers | Les gens du village de la forêt (chapitre III) : ils vénèrent et entretiennent la tour par tradition (elle apporterait prospérité et éloignerait la malchance), sans savoir pourquoi. Ils chantent la berceuse | Chapitre III |
 | Les Égarés | The Lost | Villageois qui se sont perdus dans la forêt la nuit où la cloche s'est tue : ils ont perdu leur lumière, yeux verts fixes, sans qu'on dise pourquoi. Ils la retrouvent quand le Veilleur rallume la lanterne de la tour et rentrent au village | Chapitre III, phase I ; jamais expliqués à l'écran |
-| Le chef du village | The village chief | Le villageois qui porte le bâton de chef. Il revient de la forêt à la tête des égarés qu'il agglomère autour de lui (la Ramure), puis quitte le champ. Il ne porte ni cloche ni lanterne | Chapitre III, phase II |
+| Le chef du village | The village chief | Le villageois qui porte le bâton de chef. Il revient de la forêt à la tête des égarés qu'il agglomère autour de lui (la Ramure), puis quitte le champ après la phase II, et ne revient que brièvement en phase III pour réveiller la souche. Il ne porte ni cloche ni lanterne | Chapitre III, phase II |
 | La Ramure | The Boughs | Le chef du village et la masse d'égarés agglomérés autour de lui, aux ramures de bois. Titre de la phase II | Chapitre III, phase II |
 | Le Bois-Sourd | The Deafwood | La forêt qui n'entend plus : la souche qui s'éveille sous la tour, puis le cerf de bois qui s'en arrache, avec la lanterne éteinte du Lié en son cœur. Titre de la phase III | Chapitre III, phase III |
 | Les Doyens | The Priors | Les plus anciens de l'ordre, vivants, qui connaissent la vérité et se taisent | À voir |
@@ -77,13 +79,13 @@ Cinq temps, jamais racontés d'un bloc : le joueur en reconstitue des morceaux a
  
 ### 5.1 Les sept Liés
  
-Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre. Les noms des boss des chapitres III à V sont provisoires.
+Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre. Les noms des boss des chapitres IV et V sont provisoires.
  
 | Tour | Le Lié | Ce qu'il gardait | Corruption | Ce qu'il en reste |
 | --- | --- | --- | --- | --- |
 | 1 · La montagne | Le Colosse de braise (I) | Le feu de la fonderie sous le pont, oubliée de l'ordre | Braise, chaînes devenues armes. Pas totalement transformé : scellé avant | Il remonte vers la lumière ; le fanal veille sur lui |
 | 2 · Le Phare Noyé | L'Ancien de Rouille (II) | Les navires et la veille de nuit | Marée, silence. Habité par la Sans-Fond, qui a mangé son Lumen | Lambeau de cape bleue, cage de lanterne éteinte, anneau de chaîne ; la cloche du Phare sur la tête |
-| 3 · Les racines | Le Lié de racines (III, nom provisoire) | Les villages d'alentour | Racines, végétation | La berceuse du village |
+| 3 · Hollow Roots | Le Lié du Bois-Sourd (III) : la souche, puis le cerf de bois | Les villages d'alentour | Racines, végétation | La berceuse du village |
 | 4 · Le givre | Le Lié de givre (IV, nom provisoire) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
 | 5 · La tour vide | Le Lié de cendre (V, nom provisoire) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
 | 6 · La brèche | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
@@ -114,8 +116,8 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 | --- | --- | --- |
 | I · Montagne | Braise | Orange chaud |
 | II · Phare Noyé | Marée | Turquoise |
-| III · Racines | Racine | Vert mousse tirant sur le jaune |
-| IV · Givre | Givre | Bleu-blanc pâle |
+| III · Hollow Roots | Racine | Vert mousse tirant sur le jaune |
+| IV · Frostbound | Givre | Bleu-blanc pâle |
 | V · Tour vide | Cendre | Gris argenté |
 | VI · La brèche | Ombre | Violet clair (le Lumen du Lié), virant au violet profond à mesure que le Roi le corrompt |
 | VII · Le cœur | Vide | Blanc, retenu par le Premier Lié : l'Umbryn le dévore |
@@ -143,8 +145,8 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | --- | --- | --- | --- |
 | I | Montagne | Gardée | Le héros a allumé le fanal puis est parti : le fanal tient lieu de Veilleur. |
 | II | Phare Noyé | Perdue | La gardienne est tombée avant lui : personne pour veiller |
-| III | Racines | Gardée | Un village la tient sans savoir pourquoi : la tour tient par les vivants. Il en était le gardien sans le savoir ; un Sonneur reste ensuite pour veiller |
-| IV | Givre | Perdue | L'oubli : plus personne ne sait ce que la tour retient |
+| III | Hollow Roots | Gardée | Un village la tient sans savoir pourquoi : la tour tient par les vivants. Il en était le gardien sans le savoir ; un Sonneur reste ensuite pour veiller |
+| IV | Frostbound | Perdue | L'oubli : plus personne ne sait ce que la tour retient |
 | V | Tour vide | Perdue | Un serment rompu par amitié |
 | VI | La brèche | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
 | VII | Le cœur | Dénouement | La place du centre : le héros succède au Premier Lié |
@@ -153,13 +155,13 @@ Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois
  
 ## 9. Les sept chapitres
  
-Sept chapitres, une tour et un Lié par chapitre. Seuls les chapitres I et II existent. Le moteur ne change pas : un bouton, trois familles de contres (cloche, éclats, rayon). Tous les chapitres ont trois phases : un même boss peut les traverser, ou plusieurs entités s'y succéder. Chaque chapitre n'ajoute qu'une mécanique propre à son élément. Les actes servent à définir le rythme de l'histoire et la manière de faire avancer les chapitres : de la structure, pas du contenu. Découpage validé : acte 1 · Veiller (I–III), acte 2 · Savoir (IV–VI), acte 3 · Porter (VII).
+Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III existent. Le moteur ne change pas : un bouton, trois familles de contres (cloche, éclats, rayon). Tous les chapitres ont trois phases : un même boss peut les traverser, ou plusieurs entités s'y succéder. Chaque chapitre n'ajoute qu'une mécanique propre à son élément. Les actes servent à définir le rythme de l'histoire et la manière de faire avancer les chapitres : de la structure, pas du contenu. Découpage validé : acte 1 · Veiller (I–III), acte 2 · Savoir (IV–VI), acte 3 · Porter (VII).
  
 | Ch. | Titre | Lieu | Boss | Teinte |
 | --- | --- | --- | --- | --- |
 | I | Ember Bridge (existe) | Pont, Fonderie, Clocher | Le Colosse de braise | Orange chaud |
 | II | Silent Bells (existe) | Le Phare Noyé, récifs | La Voix Creuse, l’Ancien de Rouille, le Phare Noyé (la Sans-Fond, EN The Bottomless) | Turquoise |
-| III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, le Lié de racines (phase III) | Vert mousse tirant sur le jaune |
+| III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, avec le Lié en son cœur (phase III) | Vert mousse tirant sur le jaune |
 | IV | Frostbound (anciennement Givre) | La tour du nord | Le Lié de givre (provisoire) | Bleu-blanc pâle |
 | V | La tour vide | Tour désertée | Le Lié de cendre (provisoire) | Gris argenté |
 | VI | La brèche | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
@@ -202,15 +204,26 @@ Le Colosse de braise, premier Lié à se réveiller, atteint le pont. Le Veilleu
  
 **La cloche** : la cloche de tête est la cloche du Phare. Signes anguleux sur le bord (écriture ancienne inventée, dessinée une seule fois et réutilisée) ; le mot **Couronne** (EN : **Crown**) est gravé en clair au centre, visible en gros plan dans l'outro. Le joueur peut croire que c'est lié à la tête de l'Ancien : fausse piste voulue. C'est le fragment principal du chapitre. Elle était nourrie par le Lumen de l’Ancien : la Sans-Fond l’ayant mangé puis évaporé, la cloche se tait et se fêle, et rien ne peut plus la recharger.
  
-**Outro** : le Phare muet au matin ; gros plan de la cloche ; la vallée du chapitre I, la terre tremble, une tour s'éteint, les autres vacillent ; une Flèche de la forêt, dont la lumière vert mousse faiblit (la tour des Racines, chapitre III) ; « Chapitre III. À suivre. » en vert mousse. Le chapitre II est **perdu**.
+**Outro** : le Phare muet au matin ; gros plan de la cloche ; la vallée du chapitre I, la terre tremble, une tour s'éteint, les autres vacillent ; une Flèche de la forêt, dont la lumière vert mousse faiblit (la tour de Hollow Roots, chapitre III) ; « Chapitre III. À suivre. » en vert mousse. Le chapitre II est **perdu**.
  
-### Chapitre III · Hollow Roots (à écrire)
+### Chapitre III · Hollow Roots (existe)
  
 La tour de la forêt, gardée : un village l'entretient sans savoir pourquoi. Fragment principal : la berceuse du village, dont les paroles racontent l’histoire de sept vaillants unis contre l’adversité, une belle aventure dont on ne connaît pas la fin ; elle s’achève sur le plus fort, que les six acceptent de suivre à jamais (formulation à écrire à l’écriture du chapitre. Elle est chantée en deux parties, sans mots intelligibles, ses paroles s’écrivant à l’écran en sous-titres synchronisés : la première dans l’intro (sept vaillants unis, qui suivent le plus fort), la seconde dans l’outro (ils encerclent leurs ennemis pour les empêcher de fuir). Piste retenue : sur la dernière page de l'outro (avant l'annonce du chapitre IV), on découvre que celui qui chante est un Sonneur, pendant qu'il sonne la cloche du chapitre. Le chant du village raconte une histoire ancienne qui ne semble rien dire et porte une partie de l’histoire des Flèches liées. : il ne repousse rien, c'est l'usage de la cloche qui est efficace. Teinte vert mousse tirant sur le jaune, annoncée par la fin du chapitre II. Ici, « fixer » veut dire catalyser : le Sonneur fait résonner le Lumen déjà présent dans la cloche. Il chante en la sonnant.
 
 La lanterne qui se rallume. La lanterne du Lié de la tour, éteinte, est rallumée par le héros : son sceptre contient un fragment du Lumen d’origine (§ 6), lié à celui de toutes les lanternes. Elle résonne ensuite à la clochette du Sonneur, comme un nouveau-né reconnaît un parent. Le Sonneur en devient le propriétaire et Veilleur de la tour : il assume son rôle et ne la quitte plus. Le village vénère et protège la tour par tradition (croyance : elle apporte prospérité et éloigne la malchance) ; la tour tient par lui sans qu’il sache pourquoi. Le Lumen n’est pas injecté par le Sonneur : c’est celui du héros qui rallume. La clochette (même modèle que celle des sceptres) est un catalyseur de la lumière, comme la grande cloche du chapitre I : elle fait résonner le Lumen, elle n’en fournit pas.
  
-### Chapitre IV · Givre (à écrire)
+
+**Résumé du chapitre (intro, combat, outro).**
+
+- **Indices en chaîne** : la cloche s'est tue (fin du chapitre II) ; des villageois se sont perdus dans la forêt (intro) ; « un bruit au loin » (fin de la phase I) ; « un bruit sourd sous les profondeurs » (fin de la phase II, formule conservée) ; le cerf et la lanterne au pied de la tour (fin de la phase III).
+- **Phase I · Les Égarés.** Les villageois perdus la nuit où la cloche s'est tue. Le village laisse encore des gerbes au pied de la tour. Ils retrouvent leur lumière quand le héros rallume la lanterne, puis rentrent au village.
+- **Phase II · La Ramure.** Le chef du village, à la tête des égarés agglomérés autour de lui, aux ramures de bois. Il quitte ensuite le champ.
+- **Phase III · Le Bois-Sourd.** Le chef revient brièvement réveiller la souche, qui s'éveille sous la tour ; le cerf de bois s'en arrache avec la lanterne éteinte du Lié en son cœur.
+- **Défaites** des phases I, II et III : même fin, « garde le dernier son du Veilleur ».
+- **Outro** : berceuse en deux parties ; le Sonneur révélé en train de sonner ; lanterne rallumée par le héros, puis résonance à la clochette ; tour gardée. Le froid de la fin annonce le chapitre IV (Frostbound), sans dire « nord ».
+- **Style** : aucun mot d'annonce à l'écran, « braise » absent des textes du chapitre, « bloquer » employé, « Sonneur » jamais nom de boss.
+
+### Chapitre IV · Frostbound (à écrire)
  
 La tour du nord, perdue. Fragment principal : une page des carnets de la Forge sur un pupitre dans la tour, où l'on lit que les Scellés « se disent aussi les Liés ». C'est le milieu du jeu et le seul endroit où le mot apparaît avant la fin. Thème : l'oubli.
  
@@ -390,6 +403,9 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 - Rémanence : une fêlure naît sur la cloche de tête gisant dans les décombres pendant l'évaporation du Lumen ; ni texte ni bruitage.
 - Naissance de la forme II de la Sans-Fond : le murmure (sans être nommé), et la lanterne du Veilleur pâlit un instant.
 - Le mot « Couronne » n'est visible qu'au gros plan de l'outro, plus pendant l'animation de fin de phase III.
+
+### 15 décembre 2026
+- Audit du chapitre III : LORE.md mis à jour (chapitres I à III existants, section III écrite, Frostbound, « Racines » et « Lié de racines » retirés). Le chef revient brièvement en phase III. « Flèche » = mot des Veilleurs, « tour » = mot neutre. Carte d'entrée P1 : « au pied de la tour ». Voir docs/decisions/2026-12-15-audit-lore-c3.md.
 
 ### 14 décembre 2026
 - Chapitre III : définitions ajoutées au vocabulaire (§ 3) pour Les villageois, Les Égarés, Le chef du village, La Ramure, Le Bois-Sourd ; ils restent à valider par le projet Lore.
