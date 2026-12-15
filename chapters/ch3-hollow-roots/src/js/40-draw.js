@@ -81,19 +81,27 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
 const WK0=436,WK1=456;
 /* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (08-boss/42-draw2) suivent LIE_SQ */
 const LIE_SQ=.08;
+/* égaré à taper (phases I et II) : transformation puis bond ; pre/air bornés par la marche de la phase (P2 : marche courte) */
+const leapOn=th=>!th.learn&&(S.ph===1||S.ph===2);
+function leapT(){const L=P1.leap,w=PHs().walk;return{pre:Math.min(L.pre,w*.75),air:Math.min(L.air,w*.5),h:L.h,at:L.at,crouch:L.crouch}}
 function walkerOf(th,t){
   if(th.learn){const L=P1.learn,xw=v=>clp((v-th.t0)/L.arrive,0,1);
     const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(WK0,WK1,u),s:lerp(.9,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
     return{x:lerp(L.stop,CONTACT,p),y:lerp(WK1,HYF,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=REL.min)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
+  if(th.k==='hid'&&leapOn(th)){const Lp=leapT(),Z=PHs(),fr=S.ph===2?Z.walkFrom:FX.walkFrom,st=th.ti-Z.walk,tr=th.ti-Lp.pre,ta=th.ti-Lp.air,xs=lerp(fr,CONTACT,Lp.at),ys=lerp(WK0,HYF,Lp.at),ss=lerp(.9,1.25,Lp.at);
+    if(t<tr){const u=clp((t-st)/(tr-st),0,1);return{x:lerp(fr,xs,u),y:lerp(WK0,ys,u),s:lerp(.9,ss,u),fade:clp((t-st)/.35,0,1),hide:t<st,leap:0}}
+    if(t<ta)return{x:xs,y:ys,s:ss,still:true,fade:1,leap:0,crouch:bump(t,ta-Lp.crouch*2.2,ta,ta+.01)};   /* transformé sur place, il se ramasse */
+    const v=clp((t-ta)/Lp.air,0,1);return{x:lerp(xs,CONTACT,v),y:lerp(ys,HYF,v),s:lerp(ss,1.25,v),still:true,fade:1,leap:v,jy:Lp.h*4*v*(1-v)}}
   const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(WK0,HYF,u),s:lerp(.9,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
 /* contre « Les liens » (phase II) : la flamme de la bougie du dernier Marcheur repoussé part vers la masse, la bougie reste éteinte jusqu'à ce que les ronces repoussent */
 const candleOut=(th,t)=>{const c=S.cfx;if(!c||c.kind!=='liens'||c.src!==th)return false;const u=t-c.t0+P2.ctr.off,Z=P2.ctr.liens;return u>=Z.fl&&u<Z.grow[0]};
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
-    if(hid){const c2=t-(th.ti-1);o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=t>th.ti-.3?1:o.still}   /* il lève les bras pour saisir : le moment du tap */
-    villageois(X,x,y,s,t,o);
+    if(hid){const lp=w.leap!=null,c2=t-(th.ti-(lp?leapT().pre:1));o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=lp?ez(clp(w.leap*2.2,0,1))*(1-bump(w.leap,.97,1,1.01)*.0):bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=lp||t>th.ti-.3?1:o.still}   /* il lève les bras pour saisir : le moment du tap */
+    if(hid&&w.jy){X.fillStyle='rgba(0,0,0,'+(.3*(1-w.jy/leapT().h*.6))+')';X.beginPath();X.ellipse(x,y+1,26*s*(1-w.jy/leapT().h*.35),4.5*s,0,0,7);X.fill()}
+    villageois(X,x,y-(w.jy||0)+(w.crouch||0)*7,s*(1+(w.crouch||0)*.04),t,o);
     if(!hid&&t>th.ti-1.6&&LB.help.on()){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
   if(r==='ok'&&!hid){const dx=46*ezo(d/.5),lie=ezo((d-.08)/.55),cf=clp((lie-.55)/.35,0,1);
     if(cf<1)villageois(X,x+dx,y,s,t,{k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:lie>.5,a:1-cf});

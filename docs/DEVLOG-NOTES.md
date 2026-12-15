@@ -743,3 +743,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-15 · lore-c4
 - Chapitre IV · Frostbound : textes validés (intro en 5 plans, cartes des trois phases, outro avec la page des carnets lisible au gros plan), pas encore en jeu.
 - Le Grand Blanc, requin de glace et de feuillets, naîtra d'un aileron d'encre dessiné par la plume du Scribe, sans carton.
+
+## 2026-12-15 · c3-egares-bond
+- Au Chapitre III, l'égaré à taper marche puis se transforme plus loin et bondit de haut sur le Veilleur, avec un grondement du sol puis un claquement au départ du saut : on le reconnaît à son bond, on tape à l'atterrissage (phases I et II).
+- Rage de la phase I : les épines partent de la ronce et arrivent plus vite sur le Veilleur.
