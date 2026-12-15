@@ -269,7 +269,9 @@ function vset(key,o){const k=key+'|'+S.dk;let V=VC[k];if(V)return V;const r=rnd(
   for(let i=0;i<o.N;i++){V.r.push(r());V.rr.push([r(),r(),r(),r()]);V.sz.push(M.sz*(.8+r()*.5))}
   for(let i=0;i<o.N;i++){V.tb.push(o.birth?o.birth(i):-99);if(V.te)V.te.push(o.te(i))}return V}
 /* remplissage de la boule (0 à 1) : du début du sort (o.a) jusqu'à la boule pleine, seulement depuis que le vortex tourne */
-function vk(o,st,t){if(!st||st.ch==null||t<st.ch)return 0;if(st.rt!=null)t=Math.min(t,st.rt);return pg(t,o.a,o.b-vAct())*ez(pg(t,st.ch,st.ch+VT.inn))}
+/* entrée dans la spirale : VT.inn, raccourcie si la tenue commence tard, pour que la boule soit toujours pleine à l'ouverture de la fenêtre (jamais d'éclatement avant d'avoir pu charger) */
+const vInn=(o,st)=>Math.max(.12,Math.min(VT.inn,o.b-vAct()-st.ch));
+function vk(o,st,t){if(!st||st.ch==null||t<st.ch)return 0;if(st.rt!=null)t=Math.min(t,st.rt);return pg(t,o.a,o.b-vAct())*ez(pg(t,st.ch,st.ch+vInn(o,st)))}
 function vballC(o,t){const f=o.b-vAct(),full=t>=f;return{C:full?[BALL[0]+Math.sin(t*70)*1.6,BALL[1]+Math.cos(t*83)*1.1]:BALL,sc:1-.14*ez(pg(t,f,f+VT.full)),cr:full?.45+.55*pg(t,f,o.b+vGrace()):0,full}}
 function vpos(V,N,i,t,k,C,sc){const q=sm(cl((k-(i/N)*.5)/.5)),   /* chaque élément se range à son tour ; le dernier pile quand la fenêtre s'ouvre (boule pleine = on peut relâcher, jamais avant) */
   rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr,R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
@@ -277,7 +279,7 @@ function vpos(V,N,i,t,k,C,sc){const q=sm(cl((k-(i/N)*.5)/.5)),   /* chaque élé
 /* position d'un élément avant l'issue : son chemin naturel (o.nat), aspiré par le vortex pendant le tenir ; sans chemin, il n'existe que dans le vortex */
 function vposA(o,V,st,i,t){const n=o.nat?o.nat(i,t,V):null;if(t<V.tb[i])return null;if(!st||st.ch==null||t<st.ch)return n;
   const cs=Math.max(st.ch,V.tb[i]);if(V.te&&cs>V.te[i])return n;
-  const w=ez(pg(t,cs,cs+VT.inn)),k=vk(o,st,t),B=vballC(o,t),v=vpos(V,o.N,i,t,k,B.C,B.sc),s=V.sz[i];
+  const w=ez(pg(t,cs,cs+vInn(o,st))),k=vk(o,st,t),B=vballC(o,t),v=vpos(V,o.N,i,t,k,B.C,B.sc),s=V.sz[i];
   if(!n)return[v[0],v[1],v[3]*2,s*.8,1];
   return[lerp(n[0],v[0],w),lerp(n[1],v[1],w),lerp(n[2],v[3]*2+i,w),lerp(n[3],s*(1-.25*v[2]),w),lerp(n[4],1,w)]}
 /* une tenue : o = {mat, N, seed, a, b, birth(i), nat(i,t,V), te(i)} ; renvoie son état (vstOf) */

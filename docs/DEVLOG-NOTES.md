@@ -758,3 +758,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Un coup reçu glisse désormais jusqu'au Veilleur avant d'éclater (plus d'éclats qui apparaissent sur lui d'un coup) ; relâcher pour un Porteur ne fait plus éclater le vortex d'un autre sort dans la figure.
 - Feuilles : dans une série, la Ronde laisse maintenant le temps de recharger après le coup précédent.
 - Tenir à vortex : la boule n'a l'air pleine qu'au moment où l'on peut relâcher (plus de boule complète trop tôt qui pousse à lâcher avant l'heure).
+- Vortex : si l'on commence à tenir tard, la boule se forme plus vite et reste pleine au bon moment pour relâcher.
