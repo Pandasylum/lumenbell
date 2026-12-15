@@ -220,3 +220,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-15 : audit lore C3 : LORE.md à jour (C3 écrit, Frostbound, Racines retirées), carte P1 « au pied de la tour » (docs/decisions/2026-12-15-audit-lore-c3.md).
 - 2026-12-15 : lore et textes du Chapitre IV · Frostbound validés (Scribe de givre, Frères de givre, Sentinelle, Grand Blanc ; C5 = Ashen Vigil) : LORE.md, GLOSSAIRE.md, textes prêts à intégrer (docs/decisions/2026-12-15-lore-c4.md).
 - 2026-12-15 : anglais de « Hauts faits » = « Achievements » (bouton du hub, titre, « Reset achievements » ; docs/decisions/2026-12-14-hauts-faits.md).
+- 2026-12-15 : C3 P3, une tenue placée dans un combo garde le même délai qu'un villageois des phases I et II après le coup précédent (garde-fou P1.guard : 1,4 s N, 1,5 s D) ; rythme interne des sorts inchangé (PR 341, à valider sur APK).
