@@ -79,7 +79,7 @@ const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
   /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
-  {id:'resetFeats',type:'hold',label:['Reset feats','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
+  {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
    difficultés terminées et déblocages, records, drapeaux « intro vue », tours fêtées. Gardées : langue (lb-lang), réglages (lb-snd,
@@ -312,7 +312,7 @@ function settings(on){if(on===setOpen)return;setOpen=on;$('hset').hidden=!on;$('
 function featFit(){const b=$('featBtn');b.classList.remove('ico');const rg=document.createRange();rg.selectNodeContents($('brand'));
   const q=b.getBoundingClientRect(),t=rg.getBoundingClientRect();if(q.width&&t.width&&q.right+HUB_T.feats.gap>t.left&&q.top<t.bottom&&q.bottom>t.top)b.classList.add('ico')}
 function featTop(){$('hfeat').style.setProperty('--ftop',Math.round($('brand').getBoundingClientRect().bottom+HUB_T.feats.gap)+'px')}
-function featTexts(){const t=LB._('Feats','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
+function featTexts(){const t=LB._('Achievements','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
   $('hfClose').setAttribute('aria-label',LB._('Close','Fermer'));if(n)$('hfCount').textContent=n.got+' / '+n.all;if(featHall)featHall.texts()}
 function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('featBtn').setAttribute('aria-expanded',String(on));
   if(!featHall)featHall=LB.feats.hall($('hfCv'),$('hfInfo'));

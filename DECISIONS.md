@@ -219,3 +219,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-14 : retour visuel du parfait aligné C1/C2/C3 (arc blanc plus grand commun, signature braise / eau / sève au point d'impact), ligne « Parfaits » au C1 (docs/decisions/2026-12-14-parfait-retour-visuel.md).
 - 2026-12-15 : audit lore C3 : LORE.md à jour (C3 écrit, Frostbound, Racines retirées), carte P1 « au pied de la tour » (docs/decisions/2026-12-15-audit-lore-c3.md).
 - 2026-12-15 : lore et textes du Chapitre IV · Frostbound validés (Scribe de givre, Frères de givre, Sentinelle, Grand Blanc ; C5 = Ashen Vigil) : LORE.md, GLOSSAIRE.md, textes prêts à intégrer (docs/decisions/2026-12-15-lore-c4.md).
+- 2026-12-15 : anglais de « Hauts faits » = « Achievements » (bouton du hub, titre, « Reset achievements » ; docs/decisions/2026-12-14-hauts-faits.md).

@@ -13,7 +13,7 @@ Planche validée par Kevin le 14 déc. 2026 (planches/missions.html du projet) :
 
 ## Socle (lot 1)
 - Module commun `shared/js/31-feats.js` : table `LB.FEATS` (48 cloches, 56 succès), état dans la clé commune `lb-feats` (jamais effacé, même par « Réinitialiser la progression »), API `LB.feats.unlock / add / state`.
-- Hub : bouton « Hauts faits / Feats » en haut à gauche (miroir de la roue) ; carte sous le titre LumenBell ; carillon de 6 poutres ; appui = la cloche se balance et sonne, titre + indice à droite. Sur téléphone en portrait, le bouton perd son libellé (cloche seule) s'il toucherait le titre.
+- Hub : bouton « Hauts faits / Achievements » en haut à gauche (miroir de la roue) ; carte sous le titre LumenBell ; carillon de 6 poutres ; appui = la cloche se balance et sonne, titre + indice à droite. Sur téléphone en portrait, le bouton perd son libellé (cloche seule) s'il toucherait le titre.
 - Combat : plaque aux couleurs du chapitre, en bas de l'arène, mini-cloche qui sonne + titre seul, environ 4,5 s, en file, jamais pendant une cinématique. Son : la cloche du hub (`shared/sounds/haut-fait.mp3`).
 - Branchés : les 7 compétences (premier blocage, esquive, dôme tenu jusqu'au bout, relâcher, reflet laissé passer, première riposte, première défaite) et Veille (hub trois minutes sans rien toucher). Les autres sont affichés éteints, sans déclencheur (lot 2).
 
@@ -28,5 +28,5 @@ Planche validée par Kevin le 14 déc. 2026 (planches/missions.html du projet) :
 - Épreuve : la cape intacte et la lanterne sans rouge se jugent sur la dernière traversée (une mort ramène à la phase I) ; Revenant = tomber en phase III puis réussir la même Épreuve, sans repasser par le menu.
 - Toute l'histoire : intro et outro de chaque chapitre vus jusqu'au bout (Passer ne compte pas ; rejouer depuis le menu compte). Toutes les cloches : allumée seulement si tous les autres (sauf Carillon de nuit) sont complets ; rééteinte au chargement quand un chapitre en ajoute.
 - Épreuve de la terre (C3) : créée le 14 déc. (docs/decisions/2026-12-14-epreuve-terre.md) ; elle passe `trial:true` au suivi (`CHF[3].trial`), donc Passé par la terre, le 3e palier d'Une épreuve et Toutes les cloches peuvent s'allumer.
-- Réglages du hub : bouton « Réinitialiser les hauts faits » / « Reset feats » sous « Réinitialiser la progression » (même appui maintenu 2 s, efface `lb-feats` seul). Test : `tests/feats.js` (règles) et `tests/hub.js` (bouton).
+- Réglages du hub : bouton « Réinitialiser les hauts faits » / « Reset achievements » sous « Réinitialiser la progression » (même appui maintenu 2 s, efface `lb-feats` seul). Test : `tests/feats.js` (règles) et `tests/hub.js` (bouton).
 
