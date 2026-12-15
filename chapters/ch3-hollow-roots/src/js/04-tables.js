@@ -28,6 +28,7 @@ const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sill
 const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
+  leap:{pre:1.5,air:.85,h:150,at:.45,crouch:.22},   /* égaré caché (à taper), phase I : il marche jusqu'à at du trajet, se transforme (racines) pre s avant le contact, s'accroupit, puis BONDIT de haut sur le Veilleur pendant air s (arc de hauteur h, vol à vitesse horizontale constante) ; le tap se joue à l'atterrissage (Kevin, 15 déc.) */
   guard:{normal:1.4,hard:1.5}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
   /* min et fatigue de la tenue : LB.HERO_T.release (commun, shared/js/16-hero.js) ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
@@ -55,7 +56,7 @@ const SP={p1:{
      (deux tiges tressées, coil.turns tours, rayon coil.r, penchée de coil.lean vers le Veilleur) jusqu'à coil.f0 de sa hauteur coil.h à coil.t1, avant le premier coup, puis continue de grimper jusqu'au dernier tir.
      Chaque épine (ou la rose) se pose sur sa tête load s avant de partir, puis sa tête lance une épine (ou la rose : ne rien faire) qui vole fly s et arrive pile au coup ; step = fly + une demi-pulsation
      (Kevin : « espacer très légèrement les tirs pour laisser la ronce grimper ») : un seul projectile en vol à la fois. Plus d'annonce du sol pour la rage 1. lead = apparition. */
-  rage1:{at:1.35,step:.675,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.45,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
+  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */

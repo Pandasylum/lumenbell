@@ -2027,6 +2027,7 @@ const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],
 const SP={p1:{
   walk:3.6,                    
   gap:1.8,                     
+  leap:{pre:1.5,air:.85,h:150,at:.45,crouch:.22},   
   guard:{normal:1.4,hard:1.5}, 
   tell:.8,press:.2,            
   ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
@@ -2040,7 +2041,7 @@ const SP={p1:{
   rest:{hard:.6},
   cortegeFrom:4,                
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
-  rage1:{at:1.35,step:.675,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.45,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
+  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      
   ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['t',6.3],['r',6.75],['e',8.1],['v',9.9]],
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]],
@@ -3084,18 +3085,25 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
     X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,Q.y+4,70*Q.s*lie,8*Q.s,'rgba(60,92,42,'+.4*lie+')');X.restore()}}
 const WK0=436,WK1=456;
 const LIE_SQ=.08;
+const leapOn=th=>!th.learn&&(S.ph===1||S.ph===2);
+function leapT(){const L=P1.leap,w=PHs().walk;return{pre:Math.min(L.pre,w*.75),air:Math.min(L.air,w*.5),h:L.h,at:L.at,crouch:L.crouch}}
 function walkerOf(th,t){
   if(th.learn){const L=P1.learn,xw=v=>clp((v-th.t0)/L.arrive,0,1);
     const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(WK0,WK1,u),s:lerp(.9,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
     return{x:lerp(L.stop,CONTACT,p),y:lerp(WK1,HYF,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=REL.min)||p>=1,fade:1}}
   if(th.res)t=Math.min(t,resT(th));   
+  if(th.k==='hid'&&leapOn(th)){const Lp=leapT(),Z=PHs(),fr=S.ph===2?Z.walkFrom:FX.walkFrom,st=th.ti-Z.walk,tr=th.ti-Lp.pre,ta=th.ti-Lp.air,xs=lerp(fr,CONTACT,Lp.at),ys=lerp(WK0,HYF,Lp.at),ss=lerp(.9,1.25,Lp.at);
+    if(t<tr){const u=clp((t-st)/(tr-st),0,1);return{x:lerp(fr,xs,u),y:lerp(WK0,ys,u),s:lerp(.9,ss,u),fade:clp((t-st)/.35,0,1),hide:t<st,leap:0}}
+    if(t<ta)return{x:xs,y:ys,s:ss,still:true,fade:1,leap:0,crouch:bump(t,ta-Lp.crouch*2.2,ta,ta+.01)};   
+    const v=clp((t-ta)/Lp.air,0,1);return{x:lerp(xs,CONTACT,v),y:lerp(ys,HYF,v),s:lerp(ss,1.25,v),still:true,fade:1,leap:v,jy:Lp.h*4*v*(1-v)}}
   const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(WK0,HYF,u),s:lerp(.9,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
 const candleOut=(th,t)=>{const c=S.cfx;if(!c||c.kind!=='liens'||c.src!==th)return false;const u=t-c.t0+P2.ctr.off,Z=P2.ctr.liens;return u>=Z.fl&&u<Z.grow[0]};
 const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y,w.s]};
 function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065;
   if(!r){const o={k,ph,still:w.still?1:0,lit:0};if(held&&!hid&&th.ti-t<1.6)o.lit=clp(1-(th.ti-t)/1.6,0,1);
-    if(hid){const c2=t-(th.ti-1);o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=t>th.ti-.3?1:o.still}   
-    villageois(X,x,y,s,t,o);
+    if(hid){const lp=w.leap!=null,c2=t-(th.ti-(lp?leapT().pre:1));o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=lp?ez(clp(w.leap*2.2,0,1))*(1-bump(w.leap,.97,1,1.01)*.0):bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=lp||t>th.ti-.3?1:o.still}   
+    if(hid&&w.jy){X.fillStyle='rgba(0,0,0,'+(.3*(1-w.jy/leapT().h*.6))+')';X.beginPath();X.ellipse(x,y+1,26*s*(1-w.jy/leapT().h*.35),4.5*s,0,0,7);X.fill()}
+    villageois(X,x,y-(w.jy||0)+(w.crouch||0)*7,s*(1+(w.crouch||0)*.04),t,o);
     if(!hid&&t>th.ti-1.6&&LB.help.on()){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
   if(r==='ok'&&!hid){const dx=46*ezo(d/.5),lie=ezo((d-.08)/.55),cf=clp((lie-.55)/.35,0,1);
     if(cf<1)villageois(X,x+dx,y,s,t,{k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:lie>.5,a:1-cf});
@@ -5095,6 +5103,7 @@ function sfxStep(){idleSfx();
   for(const th of S.th){
     const lc=LAUNCH[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3){sfx(th.seed?'seed':lc[1]);if(!th.seed&&th.k!=='bram'&&th.k!=='brose')sfx((z.vn=(z.vn||0)+1)%2?'egareEffort':'egareEffort2')}}   
+    if(th.k==='hid'&&leapOn(th)&&!th.res){const Lp=leapT();if(!th.sT&&gt>=th.ti-Lp.pre){th.sT=1;if(gt<th.ti)sfx('sol')}if(!th.sJ&&gt>=th.ti-Lp.air){th.sJ=1;if(gt<th.ti)sfx('slap')}}   
     if(!th.res&&(th.k==='vill'||th.k==='hid')){
       const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
       if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
