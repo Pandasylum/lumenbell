@@ -750,3 +750,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-15 · c3-parfait-relacher
 - Au Chapitre III, relâcher le dôme compte comme parfait seulement dans les 0,13 s avant le contact (avant, aussi juste après) : les critiques sont moins fréquents, comme aux Chapitres I et II.
+- Dans le hub en anglais, le bouton et le titre disent « Achievements » au lieu de « Feats ».

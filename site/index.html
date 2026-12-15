@@ -121,7 +121,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
     <h1 class="brand" id="brand"><span>Lumen</span><i>Bell</i></h1>
   </header>
   <button class="gear" id="setBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg></button>
-  <button class="tpill mbtn" id="featBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2v1.6M8.2 7.2Q12 3.6 15.8 7.2Q16.4 12.5 19 16.6H5Q7.6 12.5 8.2 7.2zM4 16.6h16M10.6 19.2a1.6 1.6 0 0 0 2.8 0"/></svg><span id="featLbl">Feats</span></button>
+  <button class="tpill mbtn" id="featBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2v1.6M8.2 7.2Q12 3.6 15.8 7.2Q16.4 12.5 19 16.6H5Q7.6 12.5 8.2 7.2zM4 16.6h16M10.6 19.2a1.6 1.6 0 0 0 2.8 0"/></svg><span id="featLbl">Achievements</span></button>
   <div class="figwrap" id="figwrap">
     <div class="fig" id="fig" role="group" aria-label="Chapters">
       <span class="core" id="core" aria-hidden="true"></span>
@@ -154,7 +154,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
   </div>
   <div class="hset" id="hfeat" role="dialog" aria-modal="true" aria-labelledby="hfTitle" tabindex="-1" hidden>
     <div class="hsbox fbox">
-      <h2><span id="hfTitle">Feats</span><small id="hfCount"></small></h2>
+      <h2><span id="hfTitle">Achievements</span><small id="hfCount"></small></h2>
       <button class="hsx" id="hfClose" type="button" aria-label="Close">×</button>
       <div class="fbody"><div class="fscroll"><canvas id="hfCv" aria-hidden="true"></canvas></div><div class="finfo" id="hfInfo"><small class="mie"></small><h3></h3><div class="mti"></div><p></p></div></div>
     </div>
@@ -2059,7 +2059,7 @@ const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
-  {id:'resetFeats',type:'hold',label:['Reset feats','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
+  {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
 ];
 const RESET_T={
   keys:['lb-hub-lit',     // tours fêtées du hub
@@ -2256,7 +2256,7 @@ function settings(on){if(on===setOpen)return;setOpen=on;$('hset').hidden=!on;$('
 function featFit(){const b=$('featBtn');b.classList.remove('ico');const rg=document.createRange();rg.selectNodeContents($('brand'));
   const q=b.getBoundingClientRect(),t=rg.getBoundingClientRect();if(q.width&&t.width&&q.right+HUB_T.feats.gap>t.left&&q.top<t.bottom&&q.bottom>t.top)b.classList.add('ico')}
 function featTop(){$('hfeat').style.setProperty('--ftop',Math.round($('brand').getBoundingClientRect().bottom+HUB_T.feats.gap)+'px')}
-function featTexts(){const t=LB._('Feats','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
+function featTexts(){const t=LB._('Achievements','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
   $('hfClose').setAttribute('aria-label',LB._('Close','Fermer'));if(n)$('hfCount').textContent=n.got+' / '+n.all;if(featHall)featHall.texts()}
 function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('featBtn').setAttribute('aria-expanded',String(on));
   if(!featHall)featHall=LB.feats.hall($('hfCv'),$('hfInfo'));
