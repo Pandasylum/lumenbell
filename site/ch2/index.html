@@ -6231,7 +6231,6 @@ const MSC2=(()=>{
     ['masse','floue','nette'].forEach(k=>{const q=Q[k];o.globalAlpha=q.a;o.drawImage(fondu(q.flou?flou(sil,q.flou):copie(sil),q.fondu),0,0)});
     veil=mk(CW,CH);const v=veil.getContext('2d'),V=MS2_T.veilleur;
     v.setTransform(S,0,0,S,0,0);v.fillStyle=V.ombre;v.beginPath();v.ellipse(V.x,GY+1,30,5,0,0,6.283);v.fill();
-    LB.drawWatcher(v,V.x,GY,V.pose,0,{glow:.25});
     const B=MS2_T.brume;sp={brume:[]};
     for(let j=0;j<4;j++){const w=B.w+j*B.dw;
       sp.brume.push({w,e:rond(2*w,2*w*B.ech,x=>{x.setTransform(S,0,0,S*B.ech,w*S,w*B.ech*S);const r=x.createRadialGradient(0,0,0,0,0,w);r.addColorStop(0,'rgba('+B.c+','+B.a+')');r.addColorStop(1,'rgba('+B.c+',0)');x.fillStyle=r;x.fillRect(-w,-w,2*w,2*w)})})}
@@ -6271,7 +6270,8 @@ const MSC2=(()=>{
   function image(t){
     c.setTransform(S,0,0,S,0,0);
     DA3().decor(c,t,0,true,{sansPhare:1,ombre:sousNuages});
-    c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0)}
+    c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0);
+    c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS2_T.veilleur.x,GY,MS2_T.veilleur.pose,t,{glow:.25})}
   function boucle(ts){
     if(ts-last<1000/MS2_T.fps)return;
     last=ts;image((ts-t0)/1000)}

@@ -6582,7 +6582,6 @@ const MS_T={
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
     n.fillStyle='rgba(0,0,0,.38)';n.beginPath();n.ellipse(V.x,DECK+1,30,5,0,0,6.283);n.fill();
-    LB.drawWatcher(n,V.x,DECK,V.pose,0,{glow:.25});
     n.restore();
     bandes=MS_T.brume.map(b=>{
       const h=Math.round((b.h+60)*S),e=mk(CW,h),x=e.getContext('2d'),r=graine(b.graine);
@@ -6620,6 +6619,7 @@ const MS_T={
       const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
       c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
     c.drawImage(near,0,0);
+    c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
     yeux(fixe?1:oeil(t))}
   function boucle(ts){
     if(ts-last<1000/MS_T.fps)return;

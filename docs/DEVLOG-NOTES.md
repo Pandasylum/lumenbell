@@ -769,3 +769,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Marche : le Veilleur garde son bâton droit, comme un bâton de marche ; il arrive aussi en marchant à l'entrée du pont (C1, phase I), au Clocher (C1, phase III) et dans la clairière (C3, phase I).
 - Hub : la musique boucle sans coupure (raccord fondu de 0,4 s dans le fichier, boucle du fichier entier).
 - C3 : la cloche de la tour, en fond, a la belle forme de celle du C1 ; son battant reste dedans et frappe le bord quand elle sonne au réveil du dernier boss.
+- Au repos sur les menus du C1 et du C2, le Veilleur respire, sa cape bouge et sa lanterne oscille doucement (comme dans le hub et le C3).
