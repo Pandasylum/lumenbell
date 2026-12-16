@@ -94,7 +94,8 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     /* chute (fin de la phase II du Chapitre I) ; k = secondes écoulées */
     fall:k=>({hand:[34,-8],sa:-.12,L:80,body:{dy:44,s:.8},shoulder:[18.5,-18.5],armR:5.2,dx:-k*40,dy:k*140,rot:-k*5,glow:.35}),
     /* marche (arrivée sur le Clocher, prologue) : sceptre tenu devant, rebond des pas */
-    walk:(k,o,t)=>({hand:[40,-66],sa:-.3,L:76,dy:-Math.abs(Math.sin(t*W.walk.f))*W.walk.bob,glow:.25}),
+    /* marche : le bâton reste droit, il s'en sert pour marcher (talon au sol devant lui, lanterne en haut ; 16 déc.) */
+    walk:(k,o,t)=>({hand:[42,-70],staff:[[40,0],[45,-140]],dy:-Math.abs(Math.sin(t*W.walk.f))*W.walk.bob,glow:.25}),
     /* gestes de lumière de la référence (exposés, branchés par les chapitres) ; k = secondes écoulées depuis le début du geste,
        W.moves donne l'instant d'effet T et la durée. Le corps suit les courbes de MOVES, les effets sont dessinés sauf opt.fx === false. */
     orb:k=>Object.assign(staffIdle(),{glow:.25}),     /* orbe : lève la lanterne, rassemble la lumière, la lance */
