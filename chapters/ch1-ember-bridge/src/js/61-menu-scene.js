@@ -61,7 +61,7 @@ const MS_T={
     n.drawImage(bgBridge,0,0,CW,CH);
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
-    n.fillStyle='rgba(0,0,0,.38)';n.beginPath();n.ellipse(V.x,DECK+1,30,5,0,0,6.283);n.fill();
+    LB.watcherShadow(n,V.x,DECK);
     n.restore();
     /* bancs de brume : bandes sans couture, dessinées une fois, seulement décalées ensuite */
     bandes=MS_T.brume.map(b=>{

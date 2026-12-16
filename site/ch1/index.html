@@ -847,6 +847,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     if(pose==='dodgeDown'){const A=dodgeA(acc,0),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
     return br===false?Object.assign(A0(),{vent:0}):idleA(t);
   }
+  LB.watcherShadow=(c,x,y,a)=>{c.save();c.fillStyle='rgba(0,0,0,'+(a==null?.38:a)+')';c.beginPath();c.ellipse(x,y+1,30,5,0,0,6.283);c.fill();c.restore()};
   LB.drawWatcher=(c,x,y,pose,t,opt)=>{
     const o=opt||{},k=o.k==null?1:o.k,P=LB.WATCHER_POSES[pose]||LB.WATCHER_POSES.idle,g=Object.assign({},P(k,o,t||0));
     t=t||0;clk=t;
@@ -6581,7 +6582,7 @@ const MS_T={
     n.drawImage(bgBridge,0,0,CW,CH);
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
-    n.fillStyle='rgba(0,0,0,.38)';n.beginPath();n.ellipse(V.x,DECK+1,30,5,0,0,6.283);n.fill();
+    LB.watcherShadow(n,V.x,DECK);
     n.restore();
     bandes=MS_T.brume.map(b=>{
       const h=Math.round((b.h+60)*S),e=mk(CW,h),x=e.getContext('2d'),r=graine(b.graine);
