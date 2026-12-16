@@ -215,7 +215,7 @@ function draw(){const R=rm(),cen=geo.cen;
     cx.globalAlpha=M.a[0]+M.a[1]*r();cx.fillRect(x+Math.sin(T*.6+i)*M.sway,y,2,2)}cx.globalAlpha=1}
   cx.setTransform(1,0,0,1,0,0);cx.drawImage(fgL,0,0);cx.scale(D,D);
   const vp=geo.vp,S2=vp.s;glow(cx,vp.x+face*60*S2,vp.y-140*S2,120*S2,rgbOf(LB.BRAND.lantern),.5);   // le Veilleur, lanterne levée
-  cx.save();cx.translate(vp.x,vp.y);cx.scale(face*S2,S2);LB.drawWatcher(cx,0,0,'idle',T,{glow:1,breath:!R});cx.restore();
+  cx.save();cx.translate(vp.x,vp.y);cx.scale(face*S2,S2);LB.drawWatcher(cx,0,0,'idle',T,{glow:1,breath:!R,far:face<0});cx.restore();
   drawnAt=performance.now()}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;

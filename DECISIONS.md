@@ -223,3 +223,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-15 : C3 P3, une tenue placée dans un combo garde le même délai qu'un villageois des phases I et II après le coup précédent (garde-fou P1.guard : 1,4 s N, 1,5 s D) ; rythme interne des sorts inchangé (PR 341, à valider sur APK).
 - 2026-12-15 : principe commun « fluidité » (réaction au geste réel, trajets continus, coup reçu qui glisse, signal à l'ouverture de la fenêtre, temps de recharger) : docs/decisions/2026-12-15-fluidite.md, PRINCIPES.md.
 - 2026-12-15 : C3 P3, rage 1 avancée d'une pulsation, rugissement sonore (docs/decisions/2026-12-15-c3-p3-rage1-delai.md)
+- 2026-12-16 : Veilleur, épaule au bord du mantelet, second bras discret, miroir du hub avec le bâton dans la même main (docs/decisions/2026-12-16-veilleur-epaule-miroir.md).
