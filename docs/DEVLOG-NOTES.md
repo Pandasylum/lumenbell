@@ -762,3 +762,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Phases I et II : un coup manqué glisse aussi jusqu'au Veilleur au lieu d'apparaître sur lui, et le bouclier ne s'allume plus sur un coup raté ; les ronces lancées de la phase II touchent pile au coup.
 
 - C3 P3 : les rages 1 (souche et cerf) démarrent une pulsation plus tôt (0,45 s), sans changer l'écart entre les coups. Le rugissement de rage fait entendre la souche (rugit) ou le cerf (brame).
+- Hub : calques redessinés si le navigateur en reprend les pixels (itch, longue attente devant Start) ; cause non reproduite en local, hypothèse perte de contexte canvas.
