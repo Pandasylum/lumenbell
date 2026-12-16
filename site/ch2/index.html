@@ -312,8 +312,8 @@ LB.audio=(()=>{
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
-      let end=false;
-      return {stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+      let end=false;s.onended=()=>{end=true};
+      return {get ended(){return end},stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
     }catch(e){return null}
   }
   const packed=g=>{try{return Array.isArray(window.LB_PACKS)&&window.LB_PACKS.includes(g)}catch(e){return false}};

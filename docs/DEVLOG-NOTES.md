@@ -763,3 +763,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C3 P3 : les rages 1 (souche et cerf) démarrent une pulsation plus tôt (0,45 s), sans changer l'écart entre les coups. Le rugissement de rage fait entendre la souche (rugit) ou le cerf (brame).
 - Hub : calques redessinés si le navigateur en reprend les pixels (itch, longue attente devant Start) ; cause non reproduite en local, hypothèse perte de contexte canvas.
+- Hub : la musique et la Veille sont surveillées en continu (relance si le son s'endort ou s'arrête après une longue attente).

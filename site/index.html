@@ -354,8 +354,8 @@ LB.audio=(()=>{
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
-      let end=false;
-      return {stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+      let end=false;s.onended=()=>{end=true};
+      return {get ended(){return end},stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
     }catch(e){return null}
   }
   const packed=g=>{try{return Array.isArray(window.LB_PACKS)&&window.LB_PACKS.includes(g)}catch(e){return false}};
@@ -2164,8 +2164,8 @@ function lit(c,t){const {x,y,s,n}=t,st=shown[n],col=LB.CH_COL[n]||'#8a8a9a',a=li
   c.translate(0,-114);c.rotate(sw);c.fillStyle=a>0?'#141a2c':'#2c3450';c.fill(P.bell);c.restore();
   if(a>0)glow(c,x,y-106*s,(sel?105:75)*s,rgbOf(col),(sel?.85:.6)*a);
   if(st==='done')glow(c,x,y,60*s,rgbOf(col),.25*a)}
-let drawnAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){requestAnimationFrame(frame);T=now/1000;if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
+let drawnAt=0,wdAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
+function frame(now){requestAnimationFrame(frame);T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
 function draw(){const R=rm(),cen=geo.cen;
   cx.globalAlpha=1;cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
   const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
@@ -2266,7 +2266,10 @@ function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('
 let idleAt=performance.now();
 let vigilId=0;
 function vigilStart(){const F=HUB_T.feats;if(vigilId)return;
-  vigilId=setInterval(()=>{if(document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0},F.poll*1000)}
+  vigilId=setInterval(vigilTick,F.poll*1000)}
+function vigilTick(){const F=HUB_T.feats;if(!vigilId||document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0}
+function watchdog(){if(document.hidden||!$('gate').hidden)return;vigilTick();
+  if(amb.on){const c=LB.audio.ctx;if(c&&c.state!=='running')LB.audio.ensure();else if(c&&amb.src.length&&amb.src.some(s=>s.ended)){amb.src=[];amb.play()}}}
 function vigil(){const poke=()=>{idleAt=performance.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,poke,{capture:true,passive:true});
   document.addEventListener('visibilitychange',poke);

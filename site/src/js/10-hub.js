@@ -204,8 +204,8 @@ function lit(c,t){const {x,y,s,n}=t,st=shown[n],col=LB.CH_COL[n]||'#8a8a9a',a=li
   if(a>0)glow(c,x,y-106*s,(sel?105:75)*s,rgbOf(col),(sel?.85:.6)*a);
   if(st==='done')glow(c,x,y,60*s,rgbOf(col),.25*a)}
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
-let drawnAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){requestAnimationFrame(frame);T=now/1000;if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
+let drawnAt=0,wdAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
+function frame(now){requestAnimationFrame(frame);T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
 function draw(){const R=rm(),cen=geo.cen;
   cx.globalAlpha=1;cx.setTransform(1,0,0,1,0,0);cx.drawImage(bgL,0,0);cx.drawImage(twL,0,0);cx.scale(D,D);
   const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
@@ -323,7 +323,11 @@ function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('
 let idleAt=performance.now();
 let vigilId=0;
 function vigilStart(){const F=HUB_T.feats;if(vigilId)return;
-  vigilId=setInterval(()=>{if(document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0},F.poll*1000)}
+  vigilId=setInterval(vigilTick,F.poll*1000)}
+function vigilTick(){const F=HUB_T.feats;if(!vigilId||document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0}
+/* veille technique (page visible, hub affiché) : musique relancée si le contexte audio s'est endormi ou si ses sons se sont arrêtés ; Veille aussi vérifiée à chaque image */
+function watchdog(){if(document.hidden||!$('gate').hidden)return;vigilTick();
+  if(amb.on){const c=LB.audio.ctx;if(c&&c.state!=='running')LB.audio.ensure();else if(c&&amb.src.length&&amb.src.some(s=>s.ended)){amb.src=[];amb.play()}}}
 function vigil(){const poke=()=>{idleAt=performance.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,poke,{capture:true,passive:true});
   document.addEventListener('visibilitychange',poke);
