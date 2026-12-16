@@ -60,3 +60,5 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 2026-12-15 (PR 341) : C3 P1/P2 : coup manqué glissé (38-fx.js missFx/hitGlide/HITG, global ; 46-fx3 a son propre HITG dans D3), plus de shieldHit sur un raté en P2 ; ronceJet accélère vers l'impact. Vérifié : 90 s sans jouer par phase (P1, P2, P3 Difficile, tout raté), aucune erreur.
 - 2026-12-16 : Veilleur (20-watcher.js) : arm.sh / arm.len (épaule), arm.far (bras du fond), option far + arm.free / arm.hold (miroir, utilisée par le hub seul). Combat inchangé côté poses ; poses hold/block vérifiées à l'œil.
 - 2026-12-16 : Veilleur, marche animée (walkA, LB.WATCHER_T.walk : pas des bottes, roulis, bras, lanterne, cape) ; poses qui translatent en 'idle' non couvertes.
+
+2026-12-16 · Hub : coupure de musique = raccord de boucle (queue coupée net, tête relancée à 0,05 s au milieu d une attaque). Fichier musique.mp3 refait avec fondu enchaîné de 0,4 s fin→début, boucle du fichier entier. Relance de la PR 346 mise hors de cause.

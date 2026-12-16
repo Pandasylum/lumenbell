@@ -767,3 +767,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Veilleur a enfin deux bras : l'épaule est à sa place, et tourné vers l'autre côté sur le rempart du hub, il garde son bâton dans la même main.
 - Quand il marche (cinématiques), le Veilleur avance vraiment : pas alternés, lanterne et cape qui se balancent.
 - Marche : le Veilleur garde son bâton droit, comme un bâton de marche ; il arrive aussi en marchant à l'entrée du pont (C1, phase I), au Clocher (C1, phase III) et dans la clairière (C3, phase I).
+- Hub : la musique boucle sans coupure (raccord fondu de 0,4 s dans le fichier, boucle du fichier entier).

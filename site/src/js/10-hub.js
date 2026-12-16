@@ -65,7 +65,7 @@ const HUB_T={
      bell niveau d'une cloche (× HUB_CH[].bell.vol), enter le même à « Entrer » ; breath souffle d'« Entrer » (niveau, retard s) ;
      leave délai avant d'ouvrir le chapitre (s), le temps d'entendre cloche et souffle ; btn niveau du son des boutons ;
      wait attente maxi d'un son pas encore décodé (s) */
-  snd:{mus:{vol:.42,loopStart:.05,loopEnd:.05+64*30/66},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
+  snd:{mus:{vol:.42},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
        bell:.5,enter:.6,breath:{vol:.55,delay:.25},leave:1,btn:.28,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart sous le titre de la carte (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
