@@ -765,3 +765,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hub : calques redessinés si le navigateur en reprend les pixels (itch, longue attente devant Start) ; cause non reproduite en local, hypothèse perte de contexte canvas.
 - Hub : la musique et la Veille sont surveillées en continu (relance si le son s'endort ou s'arrête après une longue attente).
 - Le Veilleur a enfin deux bras : l'épaule est à sa place, et tourné vers l'autre côté sur le rempart du hub, il garde son bâton dans la même main.
+- Quand il marche (cinématiques), le Veilleur avance vraiment : pas alternés, lanterne et cape qui se balancent.

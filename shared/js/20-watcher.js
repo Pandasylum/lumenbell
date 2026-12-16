@@ -38,7 +38,9 @@
    retour au repos : retombée (fondu depuis la dernière image). Mouvement réduit : ni repos vivant, ni élan, ni vent, ni particules.
    Renvoie {lx, ly, shake} : centre de la lanterne dans le repère de l'appelant (départ des tirs), secousse d'écran suggérée (px). */
 LB.WATCHER_T={
-  walk:{bob:4,f:9.8},                               /* marche : rebond (px), fréquence */
+  walk:{bob:4,f:9.8,step:4.5,lift:2.5,swing:.07,lean:.05,lamp:.14,cape:.07,vent:1.8},
+    /* marche : rebond (px), fréquence (rad/s, un pas par demi-période) ; pas des bottes (px), levée du pied (px), balancement du bras (rad),
+       penché en avant (rad), balancement de la lanterne (rad), cape qui flotte, vent (16 déc. : marche vivante) */
   raise:.08,                                        /* montée du sceptre (s) au début d'une garde */
   block:{ramp:.07,fade:.45},                        /* bouclier : apparition (s), affaiblissement sur la durée de l'action */
   lantern:{idle:'#ffe066',lit:'#fffbe3',recover:'#a88f4a',dark:[58,48,34]},
@@ -114,6 +116,10 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     o.souffle=r*1.5;o.sy=1+.008*r;o.tete=.07*(ez((tt-1.2)/.4)-ez((tt-2.6)/.4))+.012*Math.sin(t*2.9-.8);o.bras=.028*Math.sin(t*1.45);o.by=.8*Math.sin(t*2.9-.5);
     o.vent=1.5+.8*Math.sin(t*1.1);o.cape=.04*Math.sin(t*2.2);o.lampe=.09*Math.sin(t*2.9-1.2);o.flamme=1+.07*Math.sin(t*11)+.05*Math.sin(t*23);o.clin=arc((tt-3.1)/.35);return o}
   /* garde : appui planté (a = élan, 0 à 1), choc reçu (h, 0 à 1, passé par le chapitre dans opt.choc) */
+  /* marche (16 déc.) : pas alternés des bottes, haut du corps qui roule, bras et lanterne qui se balancent, cape qui flotte */
+  function walkA(t){const o=A0(),M=W.walk,ph=t*M.f,c1=Math.cos(ph),b=Math.abs(Math.sin(ph));
+    o.step=c1;o.lift=M.lift;o.stepL=M.step;o.lean=M.lean+.015*Math.sin(2*ph);o.souffle=-1.2*b;o.tete=.025*Math.sin(ph+.5);
+    o.bras=M.swing*c1;o.by=1.5*b;o.lampe=M.lamp*Math.sin(ph+.7);o.cape=M.cape*(.5+b);o.capeUp=.03+.03*b;o.vent=M.vent;o.flamme=1.1;return o}
   function guardA(a,h){const o=A0();
     o.sy=1-.07*a;o.lean=.06*a-.14*h;o.x=-13*Math.min(1,h*1.5);o.bras=.28*a-.1*h;o.bx=5*a;o.tete=.08*a-.14*h;o.capeUp=.1*h;o.cape=.12*h;o.vent=1+2.5*h;o.flamme=1+.5*a+.8*h;o.lampe=-.2*h;return o}
   /* esquive : ramassé (acc), en l'air (air) */
@@ -209,9 +215,10 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     c.restore();
     if(fla){for(const [d,col] of[[B9.farBoot,P.far],[B9.robe,P.robe],[B9.boot,P.boot],[B9.tab,tg],[B9.belt,P.belt]])pc(c,d,col);
       c.save();hautT(c,A);for(const [d,col] of[[B9.mant,P.mant],[B9.hood,P.hood],[B9.visor,P.visor]])pc(c,d,col);c.restore();return}
-    pc(c,B9.farBoot,P.far);
+    const st=o.step||0,sl=o.stepL||0,lf=o.lift||0,foot=(d,planes,col,k)=>{const u=st*k;if(u){c.save();c.translate(u*sl,-Math.max(0,u)*lf)}pc(c,d,col,planes);if(u)c.restore()};
+    foot(B9.farBoot,null,P.far,-1);
     pc(c,B9.robe,P.robe,[B9.robeSh,P.sh,B9.robeLit,P.lit]);
-    pc(c,B9.boot,P.boot,[B9.bootLit,P.lit]);
+    foot(B9.boot,[B9.bootLit,P.lit],P.boot,1);
     pc(c,B9.tab,tg,[B9.tabSh,P.tsh]);tr(c,B9.fold,P.fold,.9);tr(c,B9.emb,P.emb,1.6);
     pc(c,B9.belt,P.belt,[B9.beltHi,P.beltHi]);pc(c,B9.buckle,P.buckle);pc(c,B9.pouch,P.pouch);
     if(o.far)farArm(c,P,W.arm.free,P.arm,P.armLit);else farArm(c,P,W.arm.far,P.far,P.sh);
@@ -410,6 +417,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     const mv=MOVES[pose];if(mv)return mv(k);
     const br=o.breath!=null?o.breath:pose==='idle';
     if(rm)return Object.assign(A0(),{vent:0});
+    if(pose==='walk'&&o.anim!==false)return walkA(t);
     if(!s)return br?idleA(t):Object.assign(A0(),{vent:br===false?0:1});
     if(pose==='block'||pose==='hold')return guardA(ez(u/W.anim.rise)*(W.anim.guard[pose]||1),+o.choc||0);
     const acc=arc(u/(2*W.anim.crouch));
@@ -471,7 +479,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
       gr.addColorStop(0,'rgba(255,255,255,'+(.7*au)+')');gr.addColorStop(.5,'rgba(255,226,140,'+(.3*au)+')');gr.addColorStop(1,'rgba(255,217,102,0)');
       c.fillStyle=gr;c.beginPath();c.arc(0,-10,r,0,6.283);c.fill()}
     /* corps (voile blanc : une seconde couche, opacité white) */
-    const sub=G.bdy!==0||G.bs!==1,bo={far:!!g.far,fl:o.fl,cw,cv,rim,souffle:G.souffle,tete:G.tete,cape:G.cape,capeUp:G.capeUp,clin:G.clin};
+    const sub=G.bdy!==0||G.bs!==1,bo={far:!!g.far,step:A.step||0,stepL:A.stepL||0,lift:A.lift||0,fl:o.fl,cw,cv,rim,souffle:G.souffle,tete:G.tete,cape:G.cape,capeUp:G.capeUp,clin:G.clin};
     const body=w=>{bo.white=w;if(sub){c.save();c.translate(0,G.bdy);c.scale(G.bs,G.bs);LB.drawWatcherBody(c,bo);c.restore()}else LB.drawWatcherBody(c,bo)};
     const wv=g.white,wa=wv===true?1:+wv||0,FAR=!!g.far;
     /* le bras sort de sous le mantelet : le mantelet est repeint sur la naissance du bras (disque autour de l'épaule), dans le repère du corps */
