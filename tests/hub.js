@@ -245,7 +245,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await ctx.close()}
  // 3c. son : fichiers (HUB_T.snd), table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
  {const near=(x,y)=>Math.abs(x-y)<=.002,N=HT.snd,tag='table son';
-  check(N.mus.vol===.42&&N.wind.vol===.13&&N.breath.vol===.55&&near(N.mus.loopStart,.05)&&near(N.mus.loopEnd,.05+64*30/66)&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
+  check(N.mus.vol===.42&&N.wind.vol===.13&&N.breath.vol===.55&&N.mus.loopStart==null&&N.mus.loopEnd==null&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
   check(JSON.stringify(HC.map(c=>c.bell.rate))==='[1,0.841,0.749]'&&HC.every((c,i)=>!i||c.bell.lp<HC[i-1].bell.lp&&c.bell.vol<HC[i-1].bell.vol),tag+' : cloches (vitesse, plus sourdes au loin) '+JSON.stringify(HC.map(c=>c.bell)));
   check(!('bed' in HT)&&!/HUB_T\.bed|partials/.test(SRC),tag+' : fond et cloche synthetises retires');
   for(const k of ['cloche','vent','souffle','bouton','musique'])check(new RegExp('"'+k+'":"[A-Za-z0-9+/=]{1000,}"').test(SRC),tag+' : son '+k+' absent de window.LB_SND');
@@ -254,7 +254,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   let A=await pg.evaluate(()=>({osc:window.__osc,src:window.__src,flt:window.__flt.map(f=>[f.type,f.frequency.value])}));
   const mus=A.src.find(s=>s.loop&&s.dur>20),wind=A.src.find(s=>s.loop&&s.dur>5&&s.dur<20),bl=A.src.filter(s=>!s.loop&&s.dur>5);
   check(A.osc===0,'son : '+A.osc+' oscillateurs (aucun attendu)');
-  check(!!mus&&near(mus.ls,.05)&&(near(mus.le,.05+64*30/66)||near(mus.le,mus.dur)),'son : musique en boucle '+JSON.stringify(mus));
+  check(!!mus&&mus.ls===0&&(mus.le===0||near(mus.le,mus.dur)),'son : musique en boucle '+JSON.stringify(mus));
   check(!!wind&&near(wind.ls,.05)&&near(wind.le,wind.dur-.05),'son : vent en boucle '+JSON.stringify(wind));
   check(bl.length===1&&near(bl[0].rate,1)&&A.flt.some(f=>f[0]==='lowpass'&&f[1]===12000),'son : cloche de la tour I '+JSON.stringify([bl,A.flt]));
   await pg.click('.tw[data-n="2"]');await pg.waitForTimeout(300);A=await pg.evaluate(()=>({src:window.__src,flt:window.__flt.map(f=>[f.type,f.frequency.value])}));
