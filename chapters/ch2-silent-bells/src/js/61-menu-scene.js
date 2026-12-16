@@ -8,7 +8,7 @@ const MS2_T={
   fps:30,                                  /* cadence maximale */
   libere:3,                                /* secondes de menu fermé avant de libérer les calques du menu (mémoire) */
   fixe:7,                                  /* instant montré en mouvement réduit (s) */
-  veilleur:{x:124,pose:'idle',ombre:'rgba(0,0,0,.4)'},   /* pieds au sol (GY) ; lanterne et cloche viennent du Veilleur commun */
+  veilleur:{x:124,pose:'idle'},   /* pieds au sol (GY) ; lanterne et cloche viennent du Veilleur commun */
   phare:{x:786,y:441,s:.9,couleur:'rgb(7,34,45)'},        /* silhouette du Phare de pierre du jeu, agrandie à droite du titre */
   calques:{                                /* [flou en unités, fondu vertical] ; 2 repères = plein puis effacé, 4 = apparaît, plein, s'efface ; a = opacité */
     masse:{flou:14,fondu:[150,260,360,440],a:.55},
@@ -51,10 +51,9 @@ const MSC2=(()=>{
     /* ombre : les trois calques (masse diffuse, silhouette floue, silhouette nette) fondus en un seul, une fois */
     ombre=mk(CW,CH);const o=ombre.getContext('2d');
     ['masse','floue','nette'].forEach(k=>{const q=Q[k];o.globalAlpha=q.a;o.drawImage(fondu(q.flou?flou(sil,q.flou):copie(sil),q.fondu),0,0)});
-    /* Veilleur seul, pieds au sol, avec son ombre : dessiné une fois (pose fixe) */
+    /* ombre du Veilleur : dessinée une fois ; le Veilleur lui-même est dessiné à chaque image (image) */
     veil=mk(CW,CH);const v=veil.getContext('2d'),V=MS2_T.veilleur;
-    v.setTransform(S,0,0,S,0,0);v.fillStyle=V.ombre;v.beginPath();v.ellipse(V.x,GY+1,30,5,0,0,6.283);v.fill();
-    LB.drawWatcher(v,V.x,GY,V.pose,0,{glow:.25});
+    v.setTransform(S,0,0,S,0,0);LB.watcherShadow(v,V.x,GY,.4);
     /* sprites des éléments animés : bancs de brume, halo de la lampe, barre de lumière */
     const B=MS2_T.brume;sp={brume:[]};
     for(let j=0;j<4;j++){const w=B.w+j*B.dw;
@@ -98,7 +97,9 @@ const MSC2=(()=>{
   function image(t){
     c.setTransform(S,0,0,S,0,0);
     DA3().decor(c,t,0,true,{sansPhare:1,ombre:sousNuages});
-    c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0)}
+    c.setTransform(1,0,0,1,0,0);c.drawImage(veil,0,0);
+    /* le Veilleur vit au repos (respiration, cape, lanterne) : dessiné à chaque image, l'ombre reste dans le calque */
+    c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS2_T.veilleur.x,GY,MS2_T.veilleur.pose,t,{glow:.25})}
   function boucle(ts){
     if(ts-last<1000/MS2_T.fps)return;
     last=ts;image((ts-t0)/1000)}

@@ -43,7 +43,7 @@ const SC3=(()=>{
       c.fillStyle='#f4ffc4';c.beginPath();c.moveTo(-4,1);c.quadraticCurveTo(0,-3.5,4.5,-2);c.quadraticCurveTo(1,2,-4,1);c.fill();c.restore()}
     c.restore()}
   const WOOD=[[338,377,.5],[398,391,.42],[560,384,.5],[606,398,.55],[812,388,.5],[148,368,.42]];
-  function veil(c,x,pose,t,o){c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(x,GY+1,30,5,0,0,TAU);c.fill();return LB.drawWatcher(c,x,GY,pose,t,o||{})}
+  function veil(c,x,pose,t,o){LB.watcherShadow(c,x,GY);return LB.drawWatcher(c,x,GY,pose,t,o||{})}
   const vill=(c,x,y,s,t,o,flip)=>{c.save();c.translate(x,0);if(flip)c.scale(-1,1);villageois(c,0,y,s,t,o);c.restore()};
   function sheaf(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(0,1,10,2.5,0,0,TAU);c.fill();c.strokeStyle='#b39f63';c.lineWidth=1.6;c.lineCap='round';
     for(let q=-3;q<=3;q++){c.beginPath();c.moveTo(q*1.2,0);c.lineTo(q*3.2,-22);c.stroke();c.fillStyle='#cdbb7c';c.beginPath();c.ellipse(q*3.2,-24,1.4,3,q*.15,0,TAU);c.fill()}

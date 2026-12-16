@@ -56,13 +56,12 @@ const MS_T={
     f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
     f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
     f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
-    /* premier plan : pont, lueur des arches, Veilleur seul (le décor du jeu, sans le Colosse) */
+    /* premier plan : pont, lueur des arches, ombre du Veilleur (le décor du jeu, sans le Colosse) */
     near=mk(CW,CH);const n=near.getContext('2d');
     n.drawImage(bgBridge,0,0,CW,CH);
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
-    n.fillStyle='rgba(0,0,0,.38)';n.beginPath();n.ellipse(V.x,DECK+1,30,5,0,0,6.283);n.fill();
-    LB.drawWatcher(n,V.x,DECK,V.pose,0,{glow:.25});
+    LB.watcherShadow(n,V.x,DECK);
     n.restore();
     /* bancs de brume : bandes sans couture, dessinées une fois, seulement décalées ensuite */
     bandes=MS_T.brume.map(b=>{
@@ -103,6 +102,8 @@ const MS_T={
       const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
       c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
     c.drawImage(near,0,0);
+    /* le Veilleur vit au repos (respiration, cape, lanterne) : dessiné à chaque image, l'ombre reste dans le calque */
+    c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
     yeux(fixe?1:oeil(t))}
   function boucle(ts){
     if(ts-last<1000/MS_T.fps)return;
