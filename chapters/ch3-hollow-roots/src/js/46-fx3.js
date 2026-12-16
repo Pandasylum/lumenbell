@@ -659,7 +659,8 @@ reg('reveil',RV.d,(c,lt,T)=>{
       const sv=pg(lt,RV.slam,RV.slam+.5);if(sv>0&&sv<1){c.strokeStyle='rgba(205,226,120,'+(1-sv)+')';c.lineWidth=3*(1-sv)+1;c.beginPath();c.ellipse(foot[0],foot[1],20+sv*240,(20+sv*240)*.12,0,0,TAU);c.stroke()}
       if(lt>RV.slam&&lt<RV.rise1+1){const L_=pg(lt,RV.slam,RV.slam+.35);for(let i=0;i<3;i++){c.strokeStyle='rgba(185,207,90,'+(.8*(1-pg(lt,RV.rise1,RV.rise1+1)))+')';c.lineWidth=2.4-i*.5;c.beginPath();for(let d=0;d<=L_*140;d+=7){const x=foot[0]-d,y=CHY+4+i*6+Math.sin(d*.07+i*1.7)*3;d?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
       const top=drawChef(c,cx_,CHY,T,P,st);
-      /* la cloche fêlée sonne trois fois */
+      /* la cloche fêlée sonne trois fois : le fond la fait balancer, le battant frappe */
+      DEC.ringBell(RV.r.map(ti=>lt-ti));
       },
     boss:c=>{if(lt>RV.rise0-.1){drawStump(c,S);drawArms(c,S,A,roar*.6)}}})});
 

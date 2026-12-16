@@ -12,7 +12,7 @@
    vignette, que DEC.front(c) pose après les personnages. o.branch(c,t) : la branche maîtresse est cassée (BRANCH, plus bas) ; le calque fixe la perd et o.branch la peint. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
 const rng=LB.da.rn;   /* générateur à graine commun (shared/js/22-da-kit.js) */
 const DEC_T={k:LB.coarse?1.5:2,zoom:1.3,mist:[.012,.009,.015],sway:[[.37,.29,4.6,2.2],[.43,.31,6.4,2.8]],berceuse:1.8,pas:.45,
-  vie:{bell:[1.15,.075,2.7,.018],cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},luc:12,brume:[8,3]}};   /* vie du fond (planche validée docs/planches/c3-profondeur.html, 8 déc.) : cloche [pas, amplitude, 2e pas, 2e amplitude], cortège sur le chemin (échelle selon la distance), lucioles, brume basse */
+  vie:{bell:[1.15,.075,2.7,.018],cloche:{amp:.4,decay:.55,om:3.1,g:26,damp:.35,rmax:.62,dt:1/240,dy:-4},cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},luc:12,brume:[8,3]}};   /* vie du fond (planche validée docs/planches/c3-profondeur.html, 8 déc.) : cloche [pas, amplitude, 2e pas, 2e amplitude], cortège sur le chemin (échelle selon la distance), lucioles, brume basse */
 const DEC=(()=>{
   const W=960,H=540,GY=432,TAU=Math.PI*2;
   const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
@@ -228,14 +228,31 @@ const DEC=(()=>{
     if(!o.noCortege){fire2(c,t);lowMist2(c,t)}if(!o.noVig)c.drawImage(L.vig,0,0,W,H);
     return GY}
   /* ---------- vie du fond : cloche, cortège en profondeur, lucioles, brume basse (planche validée docs/planches/c3-profondeur.html) ---------- */
-  /* cloche : pivot en haut, elle oscille ; le battant la suit avec retard (un seul reflet côté lune, aucun halo) */
-  function bell2(c,t){const V=DEC_T.vie.bell,p=TP(TX,-152),a=Math.sin(t*V[0])*V[1]+Math.sin(t*V[2]+1)*V[3];
-    c.save();c.translate(p[0],p[1]);c.rotate(a);c.translate(-p[0],-p[1]);
-    const b0=TP(TX-7,-130),b1=TP(TX-7,-150),b2=TP(TX,-152),b3=TP(TX+7,-150),b4=TP(TX+7,-130),b5=TP(TX+9,-127),b6=TP(TX-9,-127);
-    c.fillStyle='#6a5e2e';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.quadraticCurveTo(...b3,...b4);c.lineTo(...b5);c.lineTo(...b6);c.closePath();c.fill();
-    c.fillStyle='#4a4020';c.beginPath();c.moveTo(...b0);c.quadraticCurveTo(...b1,...b2);c.lineTo(b2[0],b6[1]);c.lineTo(...b6);c.closePath();c.fill();
-    c.fillStyle='rgba(226,220,160,.3)';const h0=TP(TX+4,-146);c.fillRect(h0[0],h0[1],2.4,26);
-    const k0=TP(TX,-131);c.translate(k0[0],k0[1]);c.rotate(Math.sin(t*V[0]-.8)*.4-a*.5);c.fillStyle='#08110d';c.fillRect(-2,-1,4,9);c.restore()}
+  /* cloche (planche validée planches/c3-cloche.html, 16 déc.) : silhouette et plans du C1, laiton désaturé, liseré côté lune, aucun halo ;
+     le battant pend dans la bouche, borné par la paroi, il frappe la lèvre ; la sonnerie (ages des coups, en s) vient de DEC.ringBell */
+  const CL_P=new Path2D('M-24 14Q-34 40 -40 72Q-46 90 -62 102H62Q46 90 40 72Q34 40 24 14Q0 4 -24 14Z'),CL_O=new Path2D('M-62 14H-18Q-30 60 -34 104H-62Z');
+  const BL=DEC_T.vie.cloche,BS={th:0,w:0,t:null,hit:-9},BRG={ages:null,ts:0};
+  const ringAng=a=>{let s=0;for(const u of a)if(u>0)s+=BL.amp*Math.exp(-u*BL.decay)*Math.sin(u*BL.om);return s};
+  function bell2(c,t){const V=DEC_T.vie.bell,live=BRG.ages&&performance.now()-BRG.ts<120,ag=live?BRG.ages:[],p=TP(TX,-152),
+      ang=tt=>Math.sin(tt*V[0])*V[1]+Math.sin(tt*V[2]+1)*V[3]+(live?ringAng(ag.map(u=>u+tt-t)):0),a=ang(t);
+    if(BS.t==null||t<BS.t||t-BS.t>.25){BS.th=a;BS.w=0;BS.t=t}
+    for(let n=Math.ceil((t-BS.t)/BL.dt);n>0;n--){const t1=BS.t+BL.dt,a1=ang(t1),da=(ang(t1+.002)-a1)/.002;BS.w+=(-BL.g*BS.th-BL.damp*BS.w)*BL.dt;BS.th+=BS.w*BL.dt;
+      const r=BS.th-a1;if(Math.abs(r)>BL.rmax){const sg=Math.sign(r),vr=BS.w-da;if(vr*sg>0){if(Math.abs(vr)>.9)BS.hit=t1;BS.w=da-vr*.35}BS.th=a1+sg*BL.rmax}BS.t=t1}
+    const rel=Math.max(-BL.rmax,Math.min(BL.rmax,BS.th-a));
+    c.save();c.translate(p[0],p[1]+BL.dy);c.rotate(a);c.scale(.36,.36);
+    c.fillStyle='#0b130f';c.fillRect(-5,-6,10,22);c.fillStyle='rgba(232,226,170,.35)';c.fillRect(2,-6,2,22);
+    const g=c.createLinearGradient(-60,0,60,0);g.addColorStop(0,'#2e2a16');g.addColorStop(.5,'#6a5e2e');g.addColorStop(.8,'#a39348');g.addColorStop(1,'#c9bd78');c.fillStyle=g;c.fill(CL_P);
+    c.save();c.clip(CL_P);c.fillStyle='rgba(6,10,6,.5)';c.fill(CL_O);c.fillStyle='rgba(36,30,12,.6)';c.fillRect(-62,66,124,5);c.fillStyle='rgba(232,226,170,.4)';c.fillRect(-62,86,124,3);
+    c.strokeStyle='rgba(232,226,170,.6)';c.lineWidth=2.2;c.stroke(new Path2D('M40 20Q44 60 56 98'));c.restore();
+    c.strokeStyle='#2a2512';c.lineWidth=2;c.beginPath();c.arc(0,46,8,0,6.2832);c.stroke();
+    c.fillStyle='#07100c';c.beginPath();c.ellipse(0,102,60,8,0,0,6.2832);c.fill();
+    const bx=Math.sin(rel)*66,by=36+Math.cos(rel)*66;
+    c.save();c.beginPath();c.ellipse(0,102,60,8,0,0,6.2832);c.clip();c.strokeStyle='#3c3a22';c.lineWidth=3;c.beginPath();c.moveTo(0,36);c.lineTo(bx,by);c.stroke();c.restore();
+    c.strokeStyle='#d6cb8c';c.lineWidth=3;c.beginPath();c.moveTo(-62,102);c.lineTo(62,102);c.stroke();
+    c.fillStyle='#4a4422';c.beginPath();c.arc(bx,by+4,8,0,6.2832);c.fill();c.fillStyle='#a39348';c.beginPath();c.arc(bx+2.5,by+1.5,3.2,0,6.2832);c.fill();
+    c.restore();
+    /* sonnerie : ondes fines autour de la cloche seulement */
+    for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1){c.strokeStyle='rgba(226,220,160,'+(.7*(1-q))+')';c.lineWidth=1.2;c.beginPath();c.ellipse(p[0],p[1]+BL.dy+12,22+q*40,30+q*50,0,0,6.2832);c.stroke()}}}
   /* cortège : villageois du jeu (38-fx.js) sur le chemin dallé, loin du combat ; échelle selon la distance, grisés par la brume */
   const pathX=y=>{const u=(y-GY)/(H-GY);return[TX-26+(210-TX+26)*u,TX+26+(430-TX-26)*u]};
   let vOff=null,vCtx=null;
@@ -249,7 +266,7 @@ const DEC=(()=>{
     c.globalAlpha=.75*bl;c.drawImage(L.warm,x-9*z,y-9*z,18*z,18*z);c.globalAlpha=bl;c.fillStyle='rgba(255,240,170,.95)';c.fillRect(x-.8,y-.8,1.6*z,1.6*z)}c.globalAlpha=1}
   /* brume basse qui glisse devant le pied de la tour et le chemin (sprite L.mist, aucune lueur) */
   function lowMist2(c,t){const B=DEC_T.vie.brume;for(let k=0;k<6;k++){const x=((k*230+t*(B[0]+k%B[1]*3))%1400)-220,y=GY+8+Math.sin(t*.2+k)*6+(k%2)*14;c.globalAlpha=.2;c.drawImage(L.mist,x-180,y-34,360,72)}c.globalAlpha=1}
-  return{draw,front:c=>{if(!L)build();c.drawImage(L.vig,0,0,W,H)},RIM,MOON,TX,TP};
+  return{draw,front:c=>{if(!L)build();c.drawImage(L.vig,0,0,W,H)},ringBell:a=>{BRG.ages=a;BRG.ts=performance.now()},RIM,MOON,TX,TP};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
 /* ---------- la branche maîtresse du grand arbre (contre de décor, principe du creuset du C1 ; planche validée docs/planches/c3-contres.html v3, 13 déc. 2026) ----------
