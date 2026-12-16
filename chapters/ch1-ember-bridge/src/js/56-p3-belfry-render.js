@@ -87,7 +87,7 @@ function drawHero3(){
     LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:0,rot2:low?.12:0,sx:1,sy:low?.82:1,
       breath:pose==='idle'&&play,hand:Q.hand,staff:Q.staff,glow:up?1:.25,lanternCol:LB.watcherLanternCol(p,up)})}
   else LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:h.sy,
-    breath:pose==='idle'&&play,hand:h.hand,staff:baton3(h.hand,h.sa),
+    breath:pose==='idle'&&play,hand:pose==='walk'?undefined:h.hand,staff:pose==='walk'?undefined:baton3(h.hand,h.sa),   /* entrée : bâton droit de la marche */
     glow:p.s==='act'?1:Math.max(.3,h.glow||0),
     lanternCol:LB.watcherLanternCol(p,p.s!=='recover'&&(p.s==='act'||h.glow>0))});
   if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act,{plain:true});

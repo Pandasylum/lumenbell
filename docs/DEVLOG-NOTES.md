@@ -764,3 +764,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 P3 : les rages 1 (souche et cerf) démarrent une pulsation plus tôt (0,45 s), sans changer l'écart entre les coups. Le rugissement de rage fait entendre la souche (rugit) ou le cerf (brame).
 - Hub : calques redessinés si le navigateur en reprend les pixels (itch, longue attente devant Start) ; cause non reproduite en local, hypothèse perte de contexte canvas.
 - Hub : la musique et la Veille sont surveillées en continu (relance si le son s'endort ou s'arrête après une longue attente).
+- Le Veilleur a enfin deux bras : l'épaule est à sa place, et tourné vers l'autre côté sur le rempart du hub, il garde son bâton dans la même main.
+- Quand il marche (cinématiques), le Veilleur avance vraiment : pas alternés, lanterne et cape qui se balancent.
+- Marche : le Veilleur garde son bâton droit, comme un bâton de marche ; il arrive aussi en marchant à l'entrée du pont (C1, phase I), au Clocher (C1, phase III) et dans la clairière (C3, phase I).

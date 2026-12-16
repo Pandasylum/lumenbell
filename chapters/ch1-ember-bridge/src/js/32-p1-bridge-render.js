@@ -404,7 +404,8 @@ function drawPlayer(){
   const dashing=p.s==='dash'||p.s==='stab'||p.s==='back',low=p.s==='down'||p.s==='hurt';
   /* garde commune (LB.WATCHER_REST) : géométrie de la pose partagée « block » (garde levée, r = levée) ; les poses de lumière portent la leur */
   const Q=LB.WATCHER_POSES.block(r),hand=Q.hand,sb=Q.staff[0],st=Q.staff[1];
-  const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?'counter':low?(p.s==='down'?'down':'hurt'):'idle');
+  const iw=G.mode==='intro'&&G.it<2.2;   /* entrée : il arrive en marchant (pose walk, bâton droit) */
+  const pose=iw?'walk':mvn||(up?(p.s==='act'?'block':'cast'):dashing?'counter':low?(p.s==='down'?'down':'hurt'):'idle');
   const b=G.boss,ring=(b.s==='lift'&&b.t>=.12)||b.s==='hold'||b.s==='slam';
   const wo=LB.drawWatcher(ctx,p.x,DECK-lift-(G.ib||0),pose,G.time,{
     k:mvn?mvk:undefined,
@@ -412,7 +413,7 @@ function drawPlayer(){
     rot:lift>0||p.s==='grabbed'?.42*lift/LIFT_MAX+(p.s==='grabbed'?Math.sin(G.time*22)*.03:0):0,
     rot2:low?.12:0,sy:low?.82:1,
     breath:pose==='idle'&&G.mode!=='intro'&&lift<=0&&p.s!=='grabbed',
-    hand:mvn?undefined:hand,staff:mvn?undefined:[sb,st],glow:mvn?undefined:up?1:.25,
+    hand:mvn||iw?undefined:hand,staff:mvn||iw?undefined:[sb,st],glow:mvn?undefined:up?1:.25,
     lanternCol:mvn?undefined:LB.watcherLanternCol(p,up),
     fx:mvn==='lunge'||mvn==='halo', /* l'orbe et l'onde de la bague sont dessinées par la phase (drawOrb, drawRing), à leurs vraies cibles */
     anim:mvn==='lunge'?{x:0}:undefined, /* l'estoc déplace déjà le Veilleur (p.x) : la pose ne le déplace pas une seconde fois */

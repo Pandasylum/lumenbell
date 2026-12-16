@@ -24,6 +24,8 @@
      breath        repos vivant (respiration, regard, cape, hampe, lanterne, flamme, visière ; décision n° 5 du 28 octobre, référence du
                    27 novembre) : vrai par défaut pour idle seulement ; false fige aussi le vent dans la cape
      staffAlpha    opacité du sceptre (0 à 1)
+     far           bâton dans la main du fond (Veilleur retourné en miroir : la même main tient le bâton) ; le bras qui tient passe
+                   derrière le corps, le bras libre pend devant (16 déc.)
      flat          silhouette lointaine (aplats, lanterne simple) ;  ink  contre-jour de dos, d'une seule encre
      inFrame(ctx, g)  dessin du chapitre dans le repère du Veilleur, après lui (rayon d'un contre, anneau de prise)
      anim          false : ni suivi ni retombée ; objet : remplace des valeurs des courbes du corps (x, y, sx, sy, lean, souffle, tete,
@@ -36,7 +38,9 @@
    retour au repos : retombée (fondu depuis la dernière image). Mouvement réduit : ni repos vivant, ni élan, ni vent, ni particules.
    Renvoie {lx, ly, shake} : centre de la lanterne dans le repère de l'appelant (départ des tirs), secousse d'écran suggérée (px). */
 LB.WATCHER_T={
-  walk:{bob:4,f:9.8},                               /* marche : rebond (px), fréquence */
+  walk:{bob:4,f:9.8,step:4.5,lift:2.5,swing:.07,lean:.05,lamp:.14,cape:.07,vent:1.8},
+    /* marche : rebond (px), fréquence (rad/s, un pas par demi-période) ; pas des bottes (px), levée du pied (px), balancement du bras (rad),
+       penché en avant (rad), balancement de la lanterne (rad), cape qui flotte, vent (16 déc. : marche vivante) */
   raise:.08,                                        /* montée du sceptre (s) au début d'une garde */
   block:{ramp:.07,fade:.45},                        /* bouclier : apparition (s), affaiblissement sur la durée de l'action */
   lantern:{idle:'#ffe066',lit:'#fffbe3',recover:'#a88f4a',dark:[58,48,34]},
@@ -46,7 +50,8 @@ LB.WATCHER_T={
      l'horloge que le chapitre donne déjà, sans toucher aux états, fenêtres ni durées de LB.hero */
   idle:{loop:9},                                    /* repos vivant : boucle du regard et de l'éclat de visière (s) */
   wind:{f:5.2,ph:1.9},                              /* vent dans la cape : fréquence (rad/s), déphasage des deux pans */
-  arm:{len:23,pivot:[12,-76]},                      /* bras : deux segments fixes (px, à l'échelle de armR), pivot du geste près de l'épaule */
+  arm:{len:34,pivot:[12,-76],sh:[-34,2],far:{S:[17,-84],E:[29,-63],H:[28,-45],w:7.5},free:{S:[-12,-80],E:[-16,-59],H:[-5,-48],w:10},hold:{S:[17,-84],len:22}},           /* bras : deux segments fixes (px, à l'échelle de armR), pivot du geste près de l'épaule ;
+                                                       sh = naissance du bras depuis l'épaule donnée (au bord du mantelet, côté spectateur : 16 déc.) */
   anim:{rise:.1,crouch:.08,into:.06,fall:.3,land:.26,dust:.8,guard:{block:1,hold:.5}},
     /* élan d'une garde (rise), ramassé d'une esquive (crouch), fondu vers une garde ou une esquive (into), retombée vers le repos (fall),
        tassement de réception (land), poussière (dust) ; guard = force de l'élan par pose de garde (s) */
@@ -89,7 +94,8 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     /* chute (fin de la phase II du Chapitre I) ; k = secondes écoulées */
     fall:k=>({hand:[34,-8],sa:-.12,L:80,body:{dy:44,s:.8},shoulder:[18.5,-18.5],armR:5.2,dx:-k*40,dy:k*140,rot:-k*5,glow:.35}),
     /* marche (arrivée sur le Clocher, prologue) : sceptre tenu devant, rebond des pas */
-    walk:(k,o,t)=>({hand:[40,-66],sa:-.3,L:76,dy:-Math.abs(Math.sin(t*W.walk.f))*W.walk.bob,glow:.25}),
+    /* marche : le bâton reste droit, il s'en sert pour marcher (talon au sol devant lui, lanterne en haut ; 16 déc.) */
+    walk:(k,o,t)=>({hand:[42,-70],staff:[[40,0],[45,-140]],dy:-Math.abs(Math.sin(t*W.walk.f))*W.walk.bob,glow:.25}),
     /* gestes de lumière de la référence (exposés, branchés par les chapitres) ; k = secondes écoulées depuis le début du geste,
        W.moves donne l'instant d'effet T et la durée. Le corps suit les courbes de MOVES, les effets sont dessinés sauf opt.fx === false. */
     orb:k=>Object.assign(staffIdle(),{glow:.25}),     /* orbe : lève la lanterne, rassemble la lumière, la lance */
@@ -111,6 +117,10 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     o.souffle=r*1.5;o.sy=1+.008*r;o.tete=.07*(ez((tt-1.2)/.4)-ez((tt-2.6)/.4))+.012*Math.sin(t*2.9-.8);o.bras=.028*Math.sin(t*1.45);o.by=.8*Math.sin(t*2.9-.5);
     o.vent=1.5+.8*Math.sin(t*1.1);o.cape=.04*Math.sin(t*2.2);o.lampe=.09*Math.sin(t*2.9-1.2);o.flamme=1+.07*Math.sin(t*11)+.05*Math.sin(t*23);o.clin=arc((tt-3.1)/.35);return o}
   /* garde : appui planté (a = élan, 0 à 1), choc reçu (h, 0 à 1, passé par le chapitre dans opt.choc) */
+  /* marche (16 déc.) : pas alternés des bottes, haut du corps qui roule, bras et lanterne qui se balancent, cape qui flotte */
+  function walkA(t){const o=A0(),M=W.walk,ph=t*M.f,c1=Math.cos(ph),b=Math.abs(Math.sin(ph));
+    o.step=c1;o.lift=M.lift;o.stepL=M.step;o.lean=M.lean+.015*Math.sin(2*ph);o.souffle=-1.2*b;o.tete=.025*Math.sin(ph+.5);
+    o.bras=M.swing*c1;o.by=1.5*b;o.lampe=M.lamp*Math.sin(ph+.7);o.cape=M.cape*(.5+b);o.capeUp=.03+.03*b;o.vent=M.vent;o.flamme=1.1;return o}
   function guardA(a,h){const o=A0();
     o.sy=1-.07*a;o.lean=.06*a-.14*h;o.x=-13*Math.min(1,h*1.5);o.bras=.28*a-.1*h;o.bx=5*a;o.tete=.08*a-.14*h;o.capeUp=.1*h;o.cape=.12*h;o.vent=1+2.5*h;o.flamme=1+.5*a+.8*h;o.lampe=-.2*h;return o}
   /* esquive : ramassé (acc), en l'air (air) */
@@ -156,6 +166,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
        t0:'#ffffff',t1:'#dfe3f2',tsh:'rgba(150,160,200,.22)',fold:'rgba(160,170,210,.5)',emb:'#9aa6cc',belt:'#d6dcef',beltHi:'rgba(255,255,255,.7)',
        buckle:'#f4ecd0',pouch:'#c3cbe6',mant:'#f2f5ff',hem:'rgba(170,180,220,.6)',hood:'#e6ebfa',hoodSh:'rgba(130,140,190,.35)',trim:'#ffffff',
        visor:'#ffffff',vg:'255,255,255',arm:'#dfe5fa',armLit:'rgba(255,255,255,.7)',cuff:'#c3cbe6',rim:'255,255,255'}};
+  PAL.f=Object.assign({},PAL.n,{arm:PAL.n.far,armLit:'rgba(116,132,208,.3)'});   /* bras du fond qui tient le bâton (miroir) : dans l'ombre */
   /* tracés du corps (repère du Veilleur, pieds en 0) ; la cape seule bouge avec les pans (f) */
   const B9={
     robe:'M-14 -90Q2 -96 16 -90C19 -64 23 -38 30 -13Q20 -8 12 -9Q0 -4 -17 -7C-13 -34 -15 -62 -14 -90Z',
@@ -205,13 +216,23 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     c.restore();
     if(fla){for(const [d,col] of[[B9.farBoot,P.far],[B9.robe,P.robe],[B9.boot,P.boot],[B9.tab,tg],[B9.belt,P.belt]])pc(c,d,col);
       c.save();hautT(c,A);for(const [d,col] of[[B9.mant,P.mant],[B9.hood,P.hood],[B9.visor,P.visor]])pc(c,d,col);c.restore();return}
-    pc(c,B9.farBoot,P.far);
+    const st=o.step||0,sl=o.stepL||0,lf=o.lift||0,foot=(d,planes,col,k)=>{const u=st*k;if(u){c.save();c.translate(u*sl,-Math.max(0,u)*lf)}pc(c,d,col,planes);if(u)c.restore()};
+    foot(B9.farBoot,null,P.far,-1);
     pc(c,B9.robe,P.robe,[B9.robeSh,P.sh,B9.robeLit,P.lit]);
-    pc(c,B9.boot,P.boot,[B9.bootLit,P.lit]);
+    foot(B9.boot,[B9.bootLit,P.lit],P.boot,1);
     pc(c,B9.tab,tg,[B9.tabSh,P.tsh]);tr(c,B9.fold,P.fold,.9);tr(c,B9.emb,P.emb,1.6);
     pc(c,B9.belt,P.belt,[B9.beltHi,P.beltHi]);pc(c,B9.buckle,P.buckle);pc(c,B9.pouch,P.pouch);
+    if(o.far)farArm(c,P,W.arm.free,P.arm,P.armLit);else farArm(c,P,W.arm.far,P.far,P.sh);
     c.save();hautT(c,A);mantle(c,P);hood(c,P,o.clin||0);c.restore();
   };
+  /* bras du fond (16 déc.) : discret, dans l'ombre, il sort de sous le mantelet et pend le long du flanc, main au bord de la ceinture
+     (W.arm.far : épaule, coude, main, largeur) ; seulement pour qu'il ne paraisse pas manchot */
+  function farArm(c,P,F,col,pl){const S=F.S,E=F.E,H=F.H;c.lineCap='round';c.lineJoin='round';
+    c.strokeStyle=col;c.lineWidth=F.w;c.beginPath();c.moveTo(S[0],S[1]);c.lineTo(E[0],E[1]);c.lineTo(H[0],H[1]);c.stroke();
+    c.strokeStyle=pl;c.lineWidth=F.w*.3;c.beginPath();c.moveTo(E[0]-1.5,E[1]);c.lineTo(H[0]-1.5,H[1]);c.stroke();
+    const l=Math.hypot(H[0]-E[0],H[1]-E[1])||1,ux=(H[0]-E[0])/l,uy=(H[1]-E[1])/l,cx=H[0]-5*ux,cy=H[1]-5*uy,n=F.w*.43;
+    c.strokeStyle=P.cuff;c.lineWidth=F.w*.45;c.beginPath();c.moveTo(cx+uy*n,cy-ux*n);c.lineTo(cx-uy*n,cy+ux*n);c.stroke();
+    c.fillStyle=col===P.far?(P===PAL.w?P.cuff:'#8a6650'):'#d4ac86';c.beginPath();c.ellipse(H[0]+ux*2.2,H[1]+uy*2.2,F.w*.38,F.w*.45,Math.atan2(uy,ux),0,6.283);c.fill()}
   /* capuche-heaume et visière (lueur douce en dégradé fixe, plus faible que la lanterne) ; cl = éclat de visière (0 à 1, sans flou) */
   function hood(c,P,cl){
     pc(c,B9.hood,P.hood,[B9.hoodLit,P.lit,B9.hoodSh,P.hoodSh]);tr(c,B9.trim,P.trim,3);
@@ -223,8 +244,8 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
   /* bras proche, de l'épaule S à la main h : deux segments de longueur fixe (W.arm.len, à l'échelle de r = rayon de l'épaule), l'épaule ne
      bouge pas, le coude plie (sous la ligne épaule-main quand la main est devant). Il sort de sous le mantelet, en arrière sur le flanc, et
      passe devant le torse. Main hors d'atteinte : elle s'arrête au bout du bras tendu. Renvoie l'épaule S, le coude E et la main H. */
-  function sleeve(c,S,h,r,P,rim){
-    const k=r/6.5,L=W.arm.len*k,dx=h[0]-S[0],dy=h[1]-S[1],a=Math.atan2(dy,dx),d=Math.min(2*L-.1,Math.max(.5,Math.hypot(dx,dy))),b=Math.acos(d/(2*L)),
+  function sleeve(c,S,h,r,P,rim,len){
+    const k=r/6.5,L=(len||W.arm.len)*k,dx=h[0]-S[0],dy=h[1]-S[1],a=Math.atan2(dy,dx),d=Math.min(2*L-.1,Math.max(.5,Math.hypot(dx,dy))),b=Math.acos(d/(2*L)),
       E=[S[0]+L*Math.cos(a+b),S[1]+L*Math.sin(a+b)],H=[S[0]+d*Math.cos(a),S[1]+d*Math.sin(a)],w=10*k;
     const path=(ox,oy)=>{c.beginPath();c.moveTo(S[0]+ox,S[1]+oy);c.lineTo(E[0]+ox,E[1]+oy);c.lineTo(H[0]+ox,H[1]+oy)};
     c.lineCap='round';c.lineJoin='round';
@@ -397,6 +418,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     const mv=MOVES[pose];if(mv)return mv(k);
     const br=o.breath!=null?o.breath:pose==='idle';
     if(rm)return Object.assign(A0(),{vent:0});
+    if(pose==='walk'&&o.anim!==false)return walkA(t);
     if(!s)return br?idleA(t):Object.assign(A0(),{vent:br===false?0:1});
     if(pose==='block'||pose==='hold')return guardA(ez(u/W.anim.rise)*(W.anim.guard[pose]||1),+o.choc||0);
     const acc=arc(u/(2*W.anim.crouch));
@@ -432,7 +454,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     const sc=g.scale||1,bd=g.body,bs=bd?(bd.s||1):1,bdy=bd?(bd.dy||0):0,ar=g.armR||6.5,ka=ar/6.5,pv=[W.arm.pivot[0]*bs,W.arm.pivot[1]*bs+bdy],
       cb=Math.cos(A.bras),sn=Math.sin(A.bras),M=p=>{const dx=p[0]-pv[0],dy=p[1]-pv[1];return[pv[0]+dx*cb-dy*sn+A.bx,pv[1]+dx*sn+dy*cb+A.by+A.souffle]},sh=g.shoulder||[23,-78];
     const F={X:x+(g.dx||0)+A.x*sc,Y:y+(g.dy||0)+A.y*sc,R:nr((g.rot||0)+(g.rot2||0)+A.lean),SX:(g.sx==null?1:g.sx)*sc*A.sx,SY:(g.sy==null?1:g.sy)*sc*A.sy,
-      S:[sh[0]-13*ka,sh[1]+2*ka+A.souffle],ar,bs,bdy,h:M(g.hand||[26,-62])};
+      S:[sh[0]+W.arm.sh[0]*ka,sh[1]+W.arm.sh[1]*ka+A.souffle],ar,bs,bdy,h:M(g.hand||[26,-62])};
     for(const n of MIXN.slice(0,8))F[n]=A[n];
     if(g.staff){F.sb=M(g.staff[0]);F.st=M(g.staff[1])}
     else{const a=(g.sa==null?-.45:g.sa)+A.bras,Ln=g.L||76,ux=Math.cos(a),uy=Math.sin(a);F.sa=a;F.Ln=Ln;F.sb=[F.h[0]-ux*18,F.h[1]-uy*18];F.st=[F.h[0]+ux*Ln,F.h[1]+uy*Ln]}
@@ -458,11 +480,13 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
       gr.addColorStop(0,'rgba(255,255,255,'+(.7*au)+')');gr.addColorStop(.5,'rgba(255,226,140,'+(.3*au)+')');gr.addColorStop(1,'rgba(255,217,102,0)');
       c.fillStyle=gr;c.beginPath();c.arc(0,-10,r,0,6.283);c.fill()}
     /* corps (voile blanc : une seconde couche, opacité white) */
-    const sub=G.bdy!==0||G.bs!==1,bo={fl:o.fl,cw,cv,rim,souffle:G.souffle,tete:G.tete,cape:G.cape,capeUp:G.capeUp,clin:G.clin};
+    const sub=G.bdy!==0||G.bs!==1,bo={far:!!g.far,step:A.step||0,stepL:A.stepL||0,lift:A.lift||0,fl:o.fl,cw,cv,rim,souffle:G.souffle,tete:G.tete,cape:G.cape,capeUp:G.capeUp,clin:G.clin};
     const body=w=>{bo.white=w;if(sub){c.save();c.translate(0,G.bdy);c.scale(G.bs,G.bs);LB.drawWatcherBody(c,bo);c.restore()}else LB.drawWatcherBody(c,bo)};
-    const wv=g.white,wa=wv===true?1:+wv||0;if(wa>=1)body(true);else{body(false);if(wa>0){c.save();c.globalAlpha*=wa;body(true);c.restore()}}
+    const wv=g.white,wa=wv===true?1:+wv||0,FAR=!!g.far;
     /* le bras sort de sous le mantelet : le mantelet est repeint sur la naissance du bras (disque autour de l'épaule), dans le repère du corps */
     const root=(S,Pl)=>{c.save();c.beginPath();c.arc(S[0],S[1],11*G.ar/6.5,0,6.283);c.clip();if(sub){c.translate(0,G.bdy);c.scale(G.bs,G.bs)}hautT(c,G);mantle(c,Pl);hood(c,Pl,0);c.restore()};
+    /* sceptre, bras qui le tient et poing : devant le corps, ou derrière lui quand le bâton est dans la main du fond (far) */
+    const staffArm=()=>{
     const sa=g.staffAlpha==null?1:g.staffAlpha;if(sa<1){c.save();c.globalAlpha*=Math.max(0,sa)}
     let fa=0;
     if(G.sa==null){
@@ -482,9 +506,16 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
       c.restore();fa=a;
     }
     if(sa<1)c.restore();
-    /* le bras passe devant le bâton (il le tient de la main droite, côté spectateur), puis le poing */
-    let arm=null;if(wa<1){arm=sleeve(c,G.S,G.h,G.ar,PAL.n,rim);root(arm.S,PAL.n)}if(wa>0){c.save();if(wa<1)c.globalAlpha*=wa;arm=sleeve(c,G.S,G.h,G.ar,PAL.w,0);root(arm.S,PAL.w);c.restore()}
+    /* le bras passe devant le bâton (il le tient de la main droite, côté spectateur), puis le poing ; en miroir (far), main du fond */
+    let arm=null;
+    if(FAR){const Hd=W.arm.hold,S=[Hd.S[0]*G.bs,Hd.S[1]*G.bs+G.bdy+G.souffle];
+      if(wa<1)arm=sleeve(c,S,G.h,G.ar,PAL.f,0,Hd.len);if(wa>0){c.save();if(wa<1)c.globalAlpha*=wa;arm=sleeve(c,S,G.h,G.ar,PAL.w,0,Hd.len);c.restore()}}
+    else{if(wa<1){arm=sleeve(c,G.S,G.h,G.ar,PAL.n,rim);root(arm.S,PAL.n)}if(wa>0){c.save();if(wa<1)c.globalAlpha*=wa;arm=sleeve(c,G.S,G.h,G.ar,PAL.w,0);root(arm.S,PAL.w);c.restore()}}
     if(sa<1){c.save();c.globalAlpha*=Math.max(0,sa)}fist(c,arm.H,fa,arm.E);if(sa<1)c.restore();
+    };
+    if(FAR)staffArm();
+    if(wa>=1)body(true);else{body(false);if(wa>0){c.save();c.globalAlpha*=wa;body(true);c.restore()}}
+    if(!FAR)staffArm();
     if(o.inFrame)o.inFrame(c,g);
     c.restore();
     if(fxOn)fxF((Lx,Ly)=>fxFront(c,pose,A,k,Lx,Ly,(G.X-x)/sc,rm));
