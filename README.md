@@ -26,7 +26,7 @@ Variable `PW_CHROMIUM` : chemin d'un Chromium déjà installé (sinon celui de P
 | `DECISIONS.md` | Décisions de design en vigueur (une ligne par sujet) |
 | `DEMANDES.md` | Ce qu'un chapitre demande au moteur/héros |
 | `CHANGEMENTS.md` | Ce qu'il faut apporter comme modification au chapitre I et II pour rendre cohérent avec le lore |
-| `ROADMAP.md`, `archives/CHANGELOG.md` | Suite prévue ; versions (journal archivé, plus tenu) |
+| `ROADMAP.md`, `docs/archive/CHANGELOG.md` | Suite prévue ; versions (journal archivé, plus tenu) |
 | `docs/LORE.md` | Lore et arc long terme (secret, vocabulaire) |
 | `docs/GLOSSAIRE.md` | Vocabulaire et termes officiels |
 | `docs/CH2-SPEC.md` | Cahier des charges du Chapitre II (lu par les tests) |

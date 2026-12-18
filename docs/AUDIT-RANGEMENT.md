@@ -36,3 +36,4 @@
   - BIBLE « Direction artistique » double `docs/DA-REGLES.md` ; « Tout est dessiné par le code » est périmé (calques pré-rendus, sons en fichiers).
   - BIBLE cite `com.emberbridge.game` ; README cite le même nom d'appli : à vérifier contre `com.lumenbell.game` (AGENTS.md / CHANGELOG).
   - BIBLE ne couvre que C1 (phases, contres P3, scène de fin) : ce contenu serait mieux dans `chapters/ch1-ember-bridge/NOTES.md`.
+- 18 déc. (plan) : `CHANGELOG.md` déplacé de `archives/` vers `docs/archive/`. Plan d'ensemble et lots : `docs/ARCHITECTURE-CIBLE.md`.
