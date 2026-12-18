@@ -30,3 +30,7 @@ rep("function cloche(c,ang){c.save();","function cloche(c,ang){if(DEC.on()){DEC.
 rep("ctx.drawImage(FD.reb,0,0,W,H);","ctx.drawImage(DEC.on()?DEC.P2.reb():FD.reb,0,0,W,H);")
 rep("c.drawImage(L.beffroi,0,0,W,H);if(DEC.on())","c.drawImage(DEC.on()?DEC.P3.beff():L.beffroi,0,0,W,H);if(DEC.on())")
 rep("c.drawImage(L.sol,0,0,W,H);\n","c.drawImage(DEC.on()?DEC.P3.sol():L.sol,0,0,W,H);\n")
+
+# v4 : le beffroi et sa cloche reculent (plateforme plus profonde)
+rep("c.drawImage(DEC.on()?DEC.P3.beff():L.beffroi,0,0,W,H);","c.save();if(DEC.on())DEC.P3.recul(c);c.drawImage(DEC.on()?DEC.P3.beff():L.beffroi,0,0,W,H);")
+rep("    cloche(c,bellAng());\n","    cloche(c,bellAng());c.restore();\n")
