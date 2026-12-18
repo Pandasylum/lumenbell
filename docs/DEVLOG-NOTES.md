@@ -237,3 +237,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I : les coups ne blanchissent plus l'écran, la nuit se referme un instant et seul l'impact reste clair. Étincelles taillées qui tombent et refroidissent sur le pont.
 - Phase I : le Veilleur ne quitte plus sa place pour contrer le souffle, trois comètes partent de sa lanterne. La boule du crochet lui est renvoyée en plein visage. Plus de « ! » : la gueule se fend de braise, la boule s'embrase.
 - Coup reçu : le Veilleur recule sans s'écraser. Phase II : le Colosse remonte de la lave ailes devant le creuset.
+- Hub : boucle commune LB.loop (60 i/s max sur écran > 100 Hz), comme les combats.
