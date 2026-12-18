@@ -1,8 +1,8 @@
 /* ---------- Phase III · Le Bois-Sourd : sorts, rages, dernier assaut, blessures et passage souche → cerf (planche validée c3-boss-p3 v7, SP.p3a / SP.p3b) ----------
-   Même moteur que les phases I et II (30-p1.js : séries, plan, gestes) : une menace = {k:'p3', g:'tap'|'rel'|'pass', dt}. Le dessin de chaque sort est une scène de la planche (46-fx3.js), jouée depuis
+   Même moteur que les phases I et II (20-p1-logic.js : séries, plan, gestes) : une menace = {k:'p3', g:'tap'|'rel'|'pass', dt}. Le dessin de chaque sort est une scène de la planche (48-p3-fx.js), jouée depuis
    le départ du sort ; ici seulement le jeu. Tenir puis relâcher = 'rel' (une fois chargé, relâcher jusqu'à la fatigue commune) ; la Brame tient jusqu'à la grande rafale (Relâche piégée, 'pass'). */
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
-const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1});   /* vtx : tenir à vortex (46-fx3.js, planche c3-tenir-vortex) */
+const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1});   /* vtx : tenir à vortex (48-p3-fx.js, planche c3-tenir-vortex) */
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0});   /* porteur : un villageois à repousser, pas d'éléments à aspirer (comme les phases I et II) */
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
@@ -34,7 +34,7 @@ function turn3(){
   comboSeries()}
 /* contre d'une série (fin de série réussie) : touche à riposte.hit ; rages et ultime : la grande scène (orage, foudre) */
 function counter3(ser){const Z=PHs(),last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n),ct=big?null:D3.ctrTime(ser.cn);
-  /* sort simple : son contre propre (46-fx3.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
+  /* sort simple : son contre propre (48-p3-fx.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
   const hitAt=ct?ct.hit:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig:Z.riposte.dur;
   S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:LB.hitDmg(Z.riposte.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
   S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};

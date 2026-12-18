@@ -1,5 +1,5 @@
 /* ---------- Phase III · Le Bois-Sourd : dessin des sorts, des rages, des contres, des blessures, de la transition et de la chute (planche validée c3-boss-p3 v7, 8 déc. 2026) ----------
-   Le boss (souche puis cerf de bois) est dans 44-boss3.js. Les sorts sont les scènes de la planche, jouées à l'heure du jeu : chaque sort de S.sps (30-p1.js, plan) est une scène
+   Le boss (souche puis cerf de bois) est dans 44-p3-boss.js. Les sorts sont les scènes de la planche, jouées à l'heure du jeu : chaque sort de S.sps (20-p1-logic.js, plan) est une scène
    (SC, temps local lt depuis son départ) qui ne fait que déclarer ses calques (collecteur frame / sceneStump) ; draw() les superpose au décor, au Veilleur du jeu et aux blessures
    qui restent (S.wd). Les temps de jeu viennent de SP.p3a / SP.p3b (06-tables.js). Les contres de rage et d'ultime sont ceux de la planche (orage, foudre bleu-blanc, sol fendu, tornade) ;
    le contre d'un sort simple est propre à son sort (planche c3-contres v3, 13 déc. 2026), sans foudre, avec le coup porté commun (LB.impact). ---------- */
@@ -19,7 +19,7 @@ const reg=(nm,d,fn)=>{SC[nm]={d,fn,rage:/^(rage|ult)/.test(nm)}};
 const CRX=()=>CRV;   /* tenir raté : départ de la casse du dôme, en secondes depuis le départ de la scène (999 : pas de casse) ; le sort continue son geste sur le Veilleur */
 const CA=()=>CAV;                    /* départ du contre de la scène, en secondes depuis son départ (999 : pas de contre) */
 function frame(c,T,F){LY={F}}
-const heroCombo=()=>null;            /* le Veilleur est celui du jeu (40-draw.js) */
+const heroCombo=()=>null;            /* le Veilleur est celui du jeu (28-p1-render.js) */
 /* ---------- effets (aplats du C1, ambre = Veilleur, sève = Bois-Sourd) ---------- */
 function shards(c,x,y,d,n,cols,v,seed,dir,spr){if(d<0||d>.6)return;const r=rnd(seed),a0=dir==null?-Math.PI/2:dir,sp=spr==null?4:spr;for(let i=0;i<n;i++){const a=a0+(r()-.5)*sp,s=v*(.4+r()),px=x+Math.cos(a)*s*d,py=y+Math.sin(a)*s*d+420*d*d,z=(3+r()*6)*(1-d/.6),q=r()*6+d*9;
   c.fillStyle=cols[i%cols.length];c.beginPath();c.moveTo(px+Math.cos(q)*z,py+Math.sin(q)*z);c.lineTo(px+Math.cos(q+2.2)*z,py+Math.sin(q+2.2)*z);c.lineTo(px+Math.cos(q+4)*z*.6,py+Math.sin(q+4)*z*.6);c.fill()}}
@@ -35,7 +35,7 @@ const bzAt=(a,m,b,u)=>{u=cl(u,0,1);const v=1-u;return[v*v*a[0]+2*v*u*m[0]+u*u*b[
 const fly=u=>{u=cl(u,0,1);return u*(.55+.45*u)};
 function bolt(a,b,n,amp,seed){const r=rnd(seed),P=[a];for(let i=1;i<n;i++){const u=i/n,q=L2(a,b,u);P.push([q[0]+(r()-.5)*amp,q[1]+(r()-.5)*amp*.4])}P.push(b);return P}
 /* pointe de racine qui jaillit (racines surgies, en série) : fêlure de sève avant, puis la racine */
-function spike(c,x,d,h){if(d<-RGT.grow||d>.9)return;const y=GYW+8;   /* la racine pousse pendant RGT.grow s, en accélérant, et culmine pile à l'impact (l'annonce du sol la précède, 39-rages.js) */
+function spike(c,x,d,h){if(d<-RGT.grow||d>.9)return;const y=GYW+8;   /* la racine pousse pendant RGT.grow s, en accélérant, et culmine pile à l'impact (l'annonce du sol la précède, 27-rages.js) */
   const g=d<0?Math.pow(1+d/RGT.grow,2):d<.55?1:1-sm((d-.55)/.35),H=h*g;if(H<=1)return;
   for(const [dx,s] of [[-14,.62],[13,.74],[0,1]]){const p=polyP([[x+dx-12*s,y+4],[x+dx-3*s,y-H*s*.6],[x+dx+2,y-H*s],[x+dx+6*s,y-H*s*.55],[x+dx+12*s,y+4]]);c.fillStyle=s<1?'#14170e':'#1e2116';c.fill(p);c.strokeStyle=B3.BARK.lit;c.lineWidth=1.6;c.beginPath();c.moveTo(x+dx+2,y-H*s);c.lineTo(x+dx+6*s,y-H*s*.55);c.lineTo(x+dx+12*s,y+4);c.stroke()}
   c.fillStyle=B3.VE[2];c.beginPath();c.moveTo(x+2,y-H);c.lineTo(x+5,y-H+12);c.lineTo(x-1,y-H+10);c.fill();shards(c,x,y,d,8,['#141a10','#2a2a1a'],160,x|0)}
@@ -232,11 +232,11 @@ function bramble(c,u,T,sq,bare){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{cons
   c.strokeStyle=DEC.RIM(.45);c.lineWidth=1.2;c.stroke();if(!bare)for(let i=2;i<Q.length;i+=2){const q=Q[i],sd=i%4?1:-1;c.fillStyle='#c9bd94';c.beginPath();c.moveTo(q[0]-3,q[1]);c.lineTo(q[0]+sd*4,q[1]-11);c.lineTo(q[0]+3,q[1]);c.fill()}})}
 
 /* ===================== le tenir et son vortex (planche validée c3-tenir-vortex, Kevin 13 déc. 2026 ; docs/decisions/2026-12-13-tenir-vortex.md) =====================
-   Le vortex n'existe que pendant le tenir chargé : th.vx (30-p1.js) est posé dès que la tenue atteint LB.HERO_T.release.min, pas avant le début de la tenue du sort (th.hs).
+   Le vortex n'existe que pendant le tenir chargé : th.vx (20-p1-logic.js) est posé dès que la tenue atteint LB.HERO_T.release.min, pas avant le début de la tenue du sort (th.hs).
    Les éléments du sort quittent leur chemin, aspirés en spirale (un sens, trois bras), et se rangent un à un sur une boule nette devant le Veilleur (BALL).
-   Boule pleine (fenêtre de parade avant le contact, dgv().act) : elle se tasse, tremble, se fend et crépite (le signal, image ; le son : 64-sfx.js).
+   Boule pleine (fenêtre de parade avant le contact, dgv().act) : elle se tasse, tremble, se fend et crépite (le signal, image ; le son : 84-sfx.js).
    Issues : relâcher dans la fenêtre = la boule éclate, le sort est dissipé (pas de renvoi au boss) ; trop tôt = le vortex se défait, la boule éclate sur lui ;
-   pas tenu = le sort suit son chemin et frappe ; trop tard ou fatigue = la boule retombe sur le dôme qui cède (LB.domeCrush, 40-draw.js). Aucun repère sur le Veilleur ni sa lanterne.
+   pas tenu = le sort suit son chemin et frappe ; trop tard ou fatigue = la boule retombe sur le dôme qui cède (LB.domeCrush, 28-p1-render.js). Aucun repère sur le Veilleur ni sa lanterne.
    VT : durées et mesures du dessin (s, px) : inn = entrée d'un élément dans la spirale, spin = tours par seconde, R0 / Rs / Rr = rayons de départ, rb = rayon de la boule,
    full = tassement de la boule pleine, tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
 const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,full:.08,tot:.24,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
@@ -354,12 +354,12 @@ reg('ves',5.4,(c,lt,T)=>{
           return[cx+Math.cos(a)*sp,cy+Math.sin(a)*sp*.6,0,V.sz[k],.85]}})}
       else spores(c,x,GYW-14,lt-ti,SHIELD[0]+10);});hitFx(c,lt,taps,57)}}})});
 
-/* ===================== le Porteur : villageois envoûté (dessin du jeu, 38-fx.js), à relâcher ===================== */
+/* ===================== le Porteur : villageois envoûté (dessin du jeu, 26-fx.js), à relâcher ===================== */
 /* il marche 1,8 s jusqu'au contact (ti) ; on maintient pendant l'approche, on relâche au contact : repoussé, il se couche et y reste.
    o.root : une racine de la souche le pousse dans le dos (forme I) ; o.crown : couronne de fleurs (forme II) ; o.egare : égaré caché, ses racines jaillissent (tap) ; o.k : manteau */
 const PORT={walk:1.8,x0:575,s:.95};
 const portHold=ti=>[ti-1.0,ti];
-/* comme aux phases I et II (40-draw.js, drawWalker) : il réagit au geste du joueur, au moment du geste (th.okT), pas à l'heure prévue du contact.
+/* comme aux phases I et II (28-p1-render.js, drawWalker) : il réagit au geste du joueur, au moment du geste (th.okT), pas à l'heure prévue du contact.
    Repoussé : il s'arrête là où il était au relâcher et se couche ; égaré bloqué : rejeté en arrière, ses racines se rétractent ; manqué : il saisit le Veilleur. */
 function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;const h=thAt(ti,o.egare?'tap':'rel'),res=h&&h.res,rt=res?Math.min(h.rt,ti+.2):ti,
     v=pg(Math.min(lt,res==='ok'?rt:ti),st,ti),x=lerp(PORT.x0,SHIELD[0]+34,v),a=Math.min(1,(lt-st+.1)/.3),y=GYW+2;
@@ -428,7 +428,7 @@ reg('rage1s',9.7,(c,lt,T)=>{
 reg('rage2s',8.6,(c,lt,T)=>{
   const R=T3.rage2s,taps=R.slamL.concat(R.slamR,[R.trap]).sort((a,b)=>a-b),H_=[portHold(R.port)],ca=CA(),w=wound(lt,ca);
   const A=armsRest(T);R.slamL.forEach(t=>slamL(A.L,lt,t));R.slamR.concat([R.trap]).forEach(t=>slamR(A.R,lt,t));if(w>0)delete A.R;
-  const rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.2)),V=RGT.v3.r2,vk=RG.k(lt,V[0],V[1],ca+CT.hit,V[2])*RG.fade('rage2s',T),gnd=R.slamR.concat([R.trap]);   /* la nuit tombe sur le décor seulement ; le sol s'annonce (39-rages.js) */
+  const rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.2)),V=RGT.v3.r2,vk=RG.k(lt,V[0],V[1],ca+CT.hit,V[2])*RG.fade('rage2s',T),gnd=R.slamR.concat([R.trap]);   /* la nuit tombe sur le décor seulement ; le sol s'annonce (27-rages.js) */
   const cu=lt-ca,stn=cStun(cu);sceneStump(c,lt,T,{S:{crown:1,crownFall:1,sh:{R:w>0?'torn':1},vein:rg,trail:rg,lean:.07*stn,eyes:1-.8*stn,shake:stn*2},A,vein:rg,F:{cu,piece:1,rage:rg*(1-cStorm(cu)),shake:contreShake(lt,ca)+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.2)*1.2,0),flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk);if(w>0)armDown(c,pg(lt,ca+CT.hit,ca+CT.hit+.5))},mid:c=>{RG.dim(c,vk);gnd.forEach(t=>groundTell(c,SHIELD[0]-6,GYW+8,lt,t,34,RG.lead(t,gnd)));gnd.forEach(t=>spike(c,SHIELD[0]-6,lt-t,120));porteur(c,lt,T,R.port,{root:1,k:2})},
     over:(c,L)=>{hitFx(c,lt,taps,91);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,SHOULDER_R,'eclats',95,{gx:STX+150})}}})});
@@ -604,7 +604,7 @@ reg('ultc',21,(c,lt,T)=>{
 /* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
 const CHX=700,CHY=474,CHR=800;            /* il est tombé à x 700 (fin de la P2) ; il recule jusqu'à x 800 avant l'invocation */
 const STAFF_L=390;
-/* le chef de la phase II (34-p2-boss.js, poses de 42-draw2.js) */
+/* le chef de la phase II (34-p2-boss.js, poses de 38-p2-render.js) */
 const CHEF={IDLE:D2.IDLE,PO:D2.PO,lp:D2.lp,loc:D2.loc,toG:CH.toG,staffAt:(c,x,y,b,tp,t)=>{c.save();c.translate(x,y);CH.staffDown(c,b,tp,t);c.restore()},
   draw:(c,x,y,o)=>{c.save();c.translate(x,y);const r=CH.draw(c,o);c.restore();return r}};
 const kneelP=CHEF.PO.kneel;
@@ -817,7 +817,7 @@ CTR.rafale={Q:CTB.rafale,hits:()=>[[CTB.rafale.hit,[MOUTH[0]+20,MOUTH[1]-10],1]]
     pop3(c,MOUTH[0]+20,MOUTH[1]-10,d,60);
     /* la mousse arrachée de la ramure */
     if(d>0&&d<1.2){const r2=rnd(9);for(let i=0;i<10;i++){const p0=ANTP[i%ANTP.length],e=d-r2()*.15;if(e<0)continue;c.fillStyle=i%2?'#3d5630':'#2b3f24';c.save();c.globalAlpha=Math.max(0,1-pg(e,.6,1.1));c.translate(p0[0]+e*(260+r2()*200),p0[1]+20-e*60+e*e*140);c.rotate(e*8);c.fillRect(-5,-1.5,10,3);c.restore()}}}})}};
-/* temps du contre d'un sort simple, en secondes depuis son départ (32-p3.js) : hit = le coup porté (1 PV), dur = jusqu'à la suite */
+/* temps du contre d'un sort simple, en secondes depuis son départ (40-p3-logic.js) : hit = le coup porté (1 PV), dur = jusqu'à la suite */
 function ctrTime(kind){const K=CTR[kind];if(!K)return null;const h=(K.hit?K.hit():K.Q.hit),Z=K.Q===CTA[kind]?CTA:CTB;return{hit:h-Z.off,dur:h-Z.off+Z.tail}}
 /* le calque du contre en cours (sorts simples seulement : rages et ultime sont dans leur scène) ; u = temps de la planche */
 function ctrLayer(t){const g=GS(),cf=g.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return null;const K=CTR[cf.kind];if(!K)return null;

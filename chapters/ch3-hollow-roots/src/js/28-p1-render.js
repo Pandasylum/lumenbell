@@ -1,5 +1,5 @@
 /* ---------- dessin de la phase I : décor (calques fixes de 12-da.js), la bande (dessin validé c3-boss-p1), les sorts et les contres
-   (planche validée c3-p1-sorts, pinceau 38-fx.js), le Veilleur commun, cinématiques d'entrée et de fin. Dessin seul : l'état vient de S (30-p1.js). ---------- */
+   (planche validée c3-p1-sorts, pinceau 26-fx.js), le Veilleur commun, cinématiques d'entrée et de fin. Dessin seul : l'état vient de S (20-p1-logic.js). ---------- */
 const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
 let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
 const resT=th=>th.okT||th.mT||th.ti;
@@ -79,7 +79,7 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
 const WK0=436,WK1=456;
-/* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (24-p1-boss/42-draw2) suivent LIE_SQ */
+/* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (24-p1-boss/38-p2-render) suivent LIE_SQ */
 const LIE_SQ=.08;
 /* égaré à taper (phases I et II) : transformation puis bond ; pre/air bornés par la marche de la phase (P2 : marche courte) */
 const leapOn=th=>!th.learn&&(S.ph===1||S.ph===2);
@@ -130,7 +130,7 @@ function drawBack(t){rageBack(t);
     const c=cfxOf(th.ser,'ray'),burnt=c&&t>c.t0+KI;
     liana(X,lianePath(th),(burnt?1-clp((t-c.t0-KI)/.5,0,1):1)*fadeOf(th,t),burnt)}
   if(S.roar){const u=pg(t,S.roar.t0,S.roar.t0+1.3);if(u>0&&u<1){X.save();X.globalCompositeOperation='screen';for(let k2=0;k2<2;k2++){const r=(u-k2*.12)*520;if(r<=0)continue;X.strokeStyle='rgba(200,240,120,'+(.5*(1-u))+')';X.lineWidth=4-k2;X.beginPath();X.ellipse(700,505,r,r*.2,0,0,TAU);X.stroke()}X.restore()}}}
-/* ---------- rages de la phase I (planche validée c3-rages, grammaire commune 39-rages.js) : la nuit tombe sur le décor, la forêt se referme en profondeur
+/* ---------- rages de la phase I (planche validée c3-rages, grammaire commune 27-rages.js) : la nuit tombe sur le décor, la forêt se referme en profondeur
    (ronces fines du fond qui sortent du sol derrière les égarés, deux énormes ronces de premier plan, pieds hors champ), la foudre du contre lève le voile ---------- */
 const VT1=mkTangle(111,[],{depth:1,dur:.4,wig:.18,keep:0,kidL:36,kidF:[.55],keepArc:0,
   arcs:[[[250,438],[230,300],[330,190],12,0,.9],[[330,436],[370,320],[300,230],9,.12,.8],[[610,436],[580,300],[660,170],12,.06,.9],[[900,438],[930,300],[840,180],13,.18,.9],[[960,440],[990,330],[1000,250],10,.24,.8]]});
@@ -168,7 +168,7 @@ function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.f
 /* une ronce du Semis : un seul signe, la poche de sève sous la ronce qui vient (groundTell), puis la ronce jaillit et culmine au coup */
 /* rage 1 (proposition de Kevin, 14 déc. 2026) : une seule ronce plantée au sol monte en colimaçon pendant la préparation, puis sa tête lance à chaque coup
    une épine (ou la rose : ne rien faire) qui vole une pulsation et arrive pile au coup. Un seul projectile en vol à la fois ; aucune annonce au sol. */
-/* la ronce en colimaçon : deux tiges tressées qui s'enroulent l'une sur l'autre et se rejoignent en pointe, même pinceau que les ronces du jeu (ronce, 38-fx.js) :
+/* la ronce en colimaçon : deux tiges tressées qui s'enroulent l'une sur l'autre et se rejoignent en pointe, même pinceau que les ronces du jeu (ronce, 26-fx.js) :
    aplat d'écorce, côté éclairé, filet de sève, épines vertes à pointe claire ; brins de l'arrière plus sombres ; racines plantées au sol */
 function coilPts(x,y,g,t,j){const C=P1.rage1.coil,H=C.h*g,n=Math.max(4,Math.round(48*g)),P=[];
   for(let k=0;k<=n;k++){const s=k/n,a=s*C.turns*TAU+j*Math.PI,rr=C.r*Math.pow(1-s,.7)*(.45+.55*Math.min(1,g*1.6))*(1+.18*Math.sin(s*11+j*2)),sw=Math.sin(t*1.3+s*3)*3*s-C.lean*s*s*g;P.push([x+Math.sin(a)*rr+sw,y-s*H,Math.cos(a),s])}return P}
@@ -267,7 +267,7 @@ function drawThreats(t,ov){
     else if(k==='thorn'||k==='rose'||k==='back')drawThorn(th,t);
     else if(k==='liane'||k==='lianeB')drawLiane(th,t,ov);
     else if(k==='lianeR')drawLianeR(th,t);
-}   /* ronces de la rage 1 et du Semis : rageMid (39-rages.js, avant le Veilleur) */
+}   /* ronces de la rage 1 et du Semis : rageMid (27-rages.js, avant le Veilleur) */
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
   drawGesture(t)}
 /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
@@ -292,7 +292,7 @@ function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
   for(let i=0;i<8;i++){const q=(t*1.3+i/8)%1,a=Math.PI+(i*.41%1)*Math.PI,r0=DOMER*(1-q*.75);diamond(X,lerp(HXF+Math.cos(a)*r0,L[0],q*q),lerp(HYF+Math.sin(a)*r0,L[1],q*q),2.6*(1-q)+.8,i%2?AMB[2]:AMB[3])}}
-const relT=noBall=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r&&!(noBall&&th.k==='ball'))r=th.okT;return r};   /* noBall : la Boule vient de la gauche, son relâcher a son propre croissant (42-draw2.js) */
+const relT=noBall=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.res==='ok'&&th.okT>r&&!(noBall&&th.k==='ball'))r=th.okT;return r};   /* noBall : la Boule vient de la gauche, son relâcher a son propre croissant (38-p2-render.js) */
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser)}
 const okOf=(ser,f)=>ser.th.filter(x=>x.res==='ok'&&f(x));

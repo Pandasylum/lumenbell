@@ -181,3 +181,4 @@ Les 5 points sont validés, décision : `docs/decisions/2026-12-18-architecture-
 3. Fiche `CLAUDE.md` par chapitre en plus de `NOTES.md`.
 4. Lot 7 (dossier de sons unique, liste par chapitre) : fait, `site/chN/` identique à l'octet.
 5. Lot 12 (déplacements du C2) : à faire, en dernier des chapitres.
+6. Lot 11 (C3) : fait. Le numéro suit l'ordre d'exécution, donc quatre noms diffèrent du tableau de la section 2 : `26-fx` et `27-rages` (lus au chargement par `28-p1-render`), `60-da-scenes` (avant `61-menu-scene`), `84-sfx` (après `80-cine`, dont il lit la table `CT`). Le C2 (lot 12) applique la même règle. Décision : `docs/decisions/2026-12-18-lot11-c3-deplacements.md`.

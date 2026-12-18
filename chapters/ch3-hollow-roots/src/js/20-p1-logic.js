@@ -1,7 +1,7 @@
 /* ---------- Phase I · Les Égarés : sorts, séries, rages, gestes (fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md) ----------
    Gestes : tap (arrêt avant l'impact), relâcher (tenir ≥ holdMin puis relâcher au contact), ne rien faire (rose). Les fenêtres viennent de DG
    (identiques au héros commun : LB.hero.dur), les temps de SP.p1, tous multiples de PULSE. La difficulté ne change jamais un rythme interne. */
-const P1=SP.p1,P2=SP.p2,GRID=PULSE;
+const GRID=PULSE;
 const PHs=()=>S.ph===3?(S.part===2?SP.p3b:SP.p3a):S.ph===2?P2:P1;   /* la table de la phase en cours (SP.p1, SP.p2, SP.p3a ou SP.p3b) */
 const ceilG=x=>Math.ceil(x/GRID-1e-6)*GRID;
 const dgv=()=>{const c=LB.hero.dur('block');return Object.assign({act:c.act,win:c.act+c.grace,perfect:c.perf},DG[S.dk])};   /* act, win, perfect : le héros commun (LB.hero.dur) */
@@ -22,21 +22,10 @@ const SPELLS={
   cortege(dk){const c=P1.cortege,o=[],n=c.n[dk]-(S.cortN++<1?1:0);for(let i=0;i<n;i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   promeneur(dk){const c=P1.promeneur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step,lead:c.lead,i,n});return{th:o,kind:'att',cn:'ray'}},
-  /* dernier assaut « La forêt entière » : temps fixes de la planche c3-rages (SP.p1.ultime) ; chaque élément part du geste d'un égaré (40-draw.js) ; la liane n'y a pas de retour */
+  /* dernier assaut « La forêt entière » : temps fixes de la planche c3-rages (SP.p1.ultime) ; chaque élément part du geste d'un égaré (28-p1-render.js) ; la liane n'y a pas de retour */
   foret(dk){const U={e:['ecorce','tap',1.3],v:['vill','rel',P1.walk],h:['hid','tap',P1.walk],t:['thorn','tap',1.5],r:['rose','rose',1.5],l:['liane','tap',1.8]};
     return{th:P1.ultime[dk].map(([q,dt],i)=>{const [k,g,lead]=U[q];return{k,g,dt,lead,i,pj:0,ult:true}}),kind:'att',cn:'fin'}},
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
-  /* ---- phase II · La Ramure (SP.p2) : chaque menace garde dt = temps de l'impact depuis le départ du sort ; lead = avance de son apparition ---- */
-  marcheur(dk){const c=P2.marcheur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P2.gap*(i+1),lead:P2.walk,i})}return{th:o,kind:'vill',cn:'liens'}},
-  vfinal(dk){return{th:[{k:'vill',g:'rel',dt:P2.gap,lead:P2.walk,i:0}],kind:'vill',cn:'onde'}},
-  fouet(dk){const c=P2.fouet;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:1,j})),kind:'att',cn:'fouet'}},
-  racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:1,j})),kind:'att',cn:'pluie'}},
-  /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour un villageois. Difficile : Relâche piégée, un tap à trap entre les deux */
-  boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j}));
-    if(dk==='hard')o.push({k:'trap',g:'tap',dt:c.trap,lead:c.trap});return{th:o,kind:'att',cn:'onde'}},
-  etreinte(dk){const c=P2.etreinte,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:'etr',g:'tap',dt:c.at+i*c.step,lead:1,i,n,side:i%2?1:-1});
-    o.push({k:'vill',g:'rel',dt:c.at+(n-1)*c.step+c.vill,lead:P2.walk,i:0});return{th:o,kind:'att',cn:'rage'}},
-  glands(dk){return{th:P2.glands.hit.map((h,i)=>({k:'gland',g:'tap',dt:h,lead:1,i,n:P2.glands.hit.length})),kind:'att',cn:'rage'}}
 };
 /* ---------- planification d'une série : sorts mis bout à bout sur la grille, plancher et garde-fou respectés (jamais d'impact supprimé) ---------- */
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
@@ -52,14 +41,14 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin,b0:base};   /* b0 : début de la série (voile et ramure des rages) */
   for(const sp of items)for(const x of sp.th){const th=Object.assign({},x,{ti:base+sp.start+x.dt,ser,sp:sp.nm,st:base+sp.start,res:null,src:0});th.t0=th.ti-x.lead;
-    if(S.ph===3)th.hs=x.g==='tap'?th.ti-.3:x.g==='pass'?th.ti-x.w:base+sp.start+x.from;   /* début de la tenue : l'appel visuel et sonore du tenir (40-draw.js, 64-sfx.js) */
+    if(S.ph===3)th.hs=x.g==='tap'?th.ti-.3:x.g==='pass'?th.ti-x.w:base+sp.start+x.from;   /* début de la tenue : l'appel visuel et sonore du tenir (28-p1-render.js, 84-sfx.js) */
     if(o.learn&&th.k==='vill'&&!ser.th.some(x=>x.learn)){th.learn=true;th.p=0;th.t0=now+.25;S.learnTh=th}
     ser.th.push(th);S.th.push(th)}
   /* lanceurs : chaque projectile (écorce, épine, rose, liane) part d'un égaré debout tiré au hasard */
   for(const th of ser.th)th.src=pickA();
   for(const th of ser.th)if(th.k==='lianeR'){th.par=ser.th.find(x=>(x.k==='liane'||x.k==='lianeB')&&x.pj===th.pj&&x.sp===th.sp&&Math.abs(x.ti+P1.liane.pull-th.ti)<1e-6);if(th.par)th.src=th.par.src}   /* le retour : le même égaré tire sa liane */
   ser.combo=names.length>1&&!o.rage&&!o.fin;S.ser=ser;
-  if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   /* phase III : chaque sort est une scène dessinée depuis son départ (46-fx3.js) */
+  if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   /* phase III : chaque sort est une scène dessinée depuis son départ (48-p3-fx.js) */
   return ser}
 const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
 /* une série comme au C2 : taille tirée dans P1.combo[dk][étape], puis autant de sorts différents tirés au hasard (comboOf du C2) */
@@ -69,11 +58,11 @@ function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.len
 const learning=()=>S.ph===1&&!S.d.trial&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.learnN||0)<P1.learn.tries;
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
-function hurt(th){S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};   /* tenir à vortex (phase III) : pas tenu = le sort frappe, sans dôme ; relâché trop tôt = la boule éclate sur lui, sans dôme (46-fx3.js) */   /* tenir raté (relâché trop tôt, appui manqué) : le dôme s'écrase (40-draw.js, heroFeedback), commun aux trois phases */
+function hurt(th){S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};   /* tenir à vortex (phase III) : pas tenu = le sort frappe, sans dôme ; relâché trop tôt = la boule éclate sur lui, sans dôme (48-p3-fx.js) */   /* tenir raté (relâché trop tôt, appui manqué) : le dôme s'écrase (28-p1-render.js, heroFeedback), commun aux trois phases */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
-function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (40-draw.js) : l'arc de lumière devant le Veilleur */
+function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
   th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
   /* Semis (Difficile) : épine ou liane bloquée = une graine ; blocage parfait = elle brûle ; 2 graines au plus */
@@ -101,12 +90,6 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
   if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   /* parfait = relâché dans les 0,13 s AVANT le contact, comme l'appui des autres gestes (avant : |écart| ≤ 0,13, donc aussi après le contact, fenêtre doublée) */
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
-/* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + slack) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
-   Ne touche pas à l'état du bouclier (S.pl) : tenir n'est pas parer. */
-function passStep(th){const pa=th.ti-th.w,B=P2.boule;
-  if(gt<pa+B.slack)return;
-  if(!S.held||S.pressT>pa+B.slack){th.res='miss';th.mT=gt;hurt(th);return}
-  if(gt>=th.ti){th.res='ok';th.okT=gt;S.fb={t0:gt,perfect:false,dome:1}}}
 /* ---------- tours du boss ---------- */
 function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,S.ph===3?3:1);
@@ -117,17 +100,7 @@ function turn(){
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(['foret'],S.roar.t1,{fin:true,rage:9});return}
   if(learning()){S.learnN=(S.learnN||0)+1;plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
   comboSeries()}
-/* le tour du chef (phase II) : rage, dernier assaut ou série tirée au hasard */
-function turn2(){
-  const n=LB.rageState.check(S,thrKeys(),true);
-  if(n){S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
-  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'etreinte':'glands'],gt,{rage:r});return}
-  if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(P2.final[S.dk],S.roar.t1,{fin:true,rage:9,starts:P2.finalAt[S.dk]});return}
-  comboSeries()}
-const restOf=ser=>S.dk==='hard'&&ser&&ser.combo?P1.rest.hard:0;
-/* le contre d'une série : celui de son dernier sort ; rages et dernier assaut ont le leur */
 const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
-const CN2={marcheur:'liens',fouet:'fouet',racine:'pluie',boule:'boule',vfinal:'onde'};   /* liens, fouet, pluie : contres propres (planche c3-contres v3, 42-draw2.js) */
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=gt+dgv().pause[1]+restOf(ser);return}
   if(S.ph===3&&ser.th.some(x=>x.vtx===1&&x.res==='ok'))LB.feats.award('3-spiral');   /* un tenir à vortex traversé, la série entière sans coup */
@@ -136,8 +109,8 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
     const ct=big?null:D2.ctrTime(kind);   /* sort simple : son contre touche à ct.hit, avec le coup porté commun (arrêt sur image) */
     S.cnt={t0,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ct?ct.hit:big?R.hitBig:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
     S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]};
-    if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (40-draw.js) */
-    if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (42-draw2.js) */
+    if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (28-p1-render.js) */
+    if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (38-p2-render.js) */
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
   const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
@@ -146,7 +119,7 @@ function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);S.bossHp=Math.max(0,S.boss
   if(!(S.ph===1&&S.cnt&&S.cnt.cn==='fin'))S.flashHit=1;   /* dernier assaut de la phase I : l'éclat vient avec l'explosion du bouclier (drawOver) */
   S.shake=Math.max(S.shake,13);
   hud();
-  /* la chute : cinématique de fin (40-draw.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
+  /* la chute : cinématique de fin (28-p1-render.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   /* phase III : blessures durables, transition souche → cerf, chute du cerf */
   if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grande foudre, la masse se déchire), comptée depuis son départ */
   if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');

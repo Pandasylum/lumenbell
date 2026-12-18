@@ -1,6 +1,6 @@
 /* ---------- bruitages du Chapitre III : fichiers Earshot de sounds/ (tools/son-c3/sfx3.py ; le reste est le stock C1 / C2 copié tel quel), docs/decisions/2026-12-07-son-c3-bruitages.md ----------
    Même modèle que le C2 (04-audio-sfx.js) : SND_FX = nom d'un effet -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)] ;
-   LB.audio.limiter (écart minimal par effet, 4 départs au plus en 0,1 s) ; réglage général SFX_MASTER ; rangés par scène (commun / phase1 / intro / outro : LB.audio.sceneIf, 62-music.js).
+   LB.audio.limiter (écart minimal par effet, 4 départs au plus en 0,1 s) ; réglage général SFX_MASTER ; rangés par scène (commun / phase1 / intro / outro : LB.audio.sceneIf, 64-music.js).
    Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse de repli). Les bruitages restent sous la musique (bus sfx .9, musique .6 × .3 comme au C2, SFX_MASTER .7).
    Rien n'est lancé depuis la logique des sorts : sfxStep() (appelée par la boucle) lit l'état S (menaces, contre, rages, chute) et joue ce qui vient de changer ; les cinématiques
    d'intro et d'outro lancent leurs sons par `cue` (LB.cine), aux secondes de CUE3 (table ci-dessous : aucun temps en dur ailleurs). */
@@ -36,7 +36,7 @@ const SND_FX={
   /* phase II : le chef plante son bâton, les égarés gémissent puis fusionnent ; la grande foudre ; la masse se déchire (fichiers de phase2/) */
   staff:[['baton-plante',.5]],mob:[['egares-gemissent',.45]],moan:[['egares-rales',.4,[.92,1.08]]],merge:[['fusion-egares',.55]],massTear:[['masse-dechire',.5]],kneel:[['chef-genoux',.45]],deep:[['sourd-profond',.4]],
   thunder:[['foudre',.5],['tonnerre',.3,1,.12]],
-  /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (39-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
+  /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (27-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
      qui frappe la terre (slap : la ronce en colimaçon de la rage 1 sort), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
@@ -133,7 +133,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='gland')sfx('barkBreak')}
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
-/* gestes du chef aux ramures (temps de la planche, ceux de 42-draw2.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
+/* gestes du chef aux ramures (temps de la planche, ceux de 38-p2-render.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
 const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:5.8};
 /* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
@@ -166,7 +166,7 @@ function sfxStep2(){
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
-    if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* ultime : le sol gronde sous la racine (annonce commune, 39-rages.js) */
+    if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* ultime : le sol gronde sous la racine (annonce commune, 27-rages.js) */
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}
     /* la voix du chef : un effort au geste de chaque sort, la masse pousse avec lui */
     if(th.st!=null){const key=th.st+th.sp,cs=CAST2[th.sp],ch=CASTH2[th.sp];
@@ -206,9 +206,9 @@ function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H
 const LAUNCH3={semis:[.5,'sprout'],ronde:[.6,'spin'],ves:[.35,'spore'],ports:[.9,'carrier'],luc:[.5,'launchBark'],bois:[.5,'launchVine'],chg:[.6,'hoof'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
 const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
-/* les taps de rage de la souche qui sortent du sol (mêmes temps que les scènes de 46-fx3.js) */
+/* les taps de rage de la souche qui sortent du sol (mêmes temps que les scènes de 48-p3-fx.js) */
 const RAGE3S={rage1s:1,rage2s:1,ults:1};
-/* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 46-fx3.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),
+/* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 48-p3-fx.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),
    puis pour le cerf le brame, la harde qui sort, la nuit qui tombe, les cerfs qui bondissent et se brisent en feuilles, la harde qui charge, le sol qui gronde sous le coup de sabot */
 const RAGE3CUE={rage1s:()=>[[RGT.bell.r1,'towerBell']],rage2s:()=>[[RGT.bell.r2,'towerBell']],ults:()=>[[RGT.bell.fin,'towerBell']],
   rage1c:()=>{const R=SP.p3b.rage1c,V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
@@ -232,12 +232,12 @@ function sfxStep3(){
   if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
-    /* appel du tenir (sonore, avec son pendant visuel dans 40-draw.js) : une note au début de la tenue, puis un tic à chaque pulsation, plus aigu au moment de relâcher */
+    /* appel du tenir (sonore, avec son pendant visuel dans 28-p1-render.js) : une note au début de la tenue, puis un tic à chaque pulsation, plus aigu au moment de relâcher */
     if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}
       if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   /* vortex : rien sans maintien ; la boule pleine crépite */
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
-    if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* rages de la souche : le sol gronde sous la racine (annonce commune, 39-rages.js) */
+    if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* rages de la souche : le sol gronde sous la racine (annonce commune, 27-rages.js) */
     if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
   /* rages de la souche : la nuit tombe sur le décor (voile) */
   {const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3S[S.ser.th[0].sp]?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st+RGT.v3[r.fin?'fin':r.rage===1?'r1':'r2'][0]}

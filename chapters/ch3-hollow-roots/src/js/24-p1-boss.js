@@ -1,4 +1,4 @@
-/* ---------- Boss de la P1 : les neuf égarés, de trois quarts, reliés par des racines (planche validée docs/planches/c3-boss-p1.html, 7 déc. 2026). Dessin seul : l'état vient de S (30-p1.js). ---------- */
+/* ---------- Boss de la P1 : les neuf égarés, de trois quarts, reliés par des racines (planche validée docs/planches/c3-boss-p1.html, 7 déc. 2026). Dessin seul : l'état vient de S (20-p1-logic.js). ---------- */
 let X=null;
 const TAU=6.2832,FOG=[30,58,44];let HZ=0;
 const RN=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};

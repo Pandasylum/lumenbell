@@ -1,4 +1,4 @@
-/* ---------- DA du C3 : décor (égarés : 24-p1-boss.js ; villageois, sorts, contres : 38-fx.js) ----------
+/* ---------- DA du C3 : décor (égarés : 24-p1-boss.js ; villageois, sorts, contres : 26-fx.js) ----------
    Décor du Bois-Sourd repeint dans la DA du C1 (planche validée docs/planches/c3-decor-c1.html, 7 déc. 2026 ;
    décision docs/decisions/2026-12-07-c3-decor-da-c1.md). Même méthode que le pont du C1 (22-p1-decor.js) :
    - le fixe est peint une fois dans des calques hors écran (LB.cacheLayer, construits au premier appel) ; en direct, seulement ce qui vit ;
@@ -42,7 +42,7 @@ const DEC=(()=>{
     p.lineTo(W+30,H+20);p.closePath();c.fillStyle=col;c.fill(p);return p};
   /* géométrie partagée entre calques et effets en direct */
   const MOON=[708,182,118];
-  const TX=451,TB=430,TK=2.1;                       /* tour des Racines (dessin de la planche DA validée, échelle 2,1 ; cloche en TOWER de 40-draw.js) */
+  const TX=451,TB=430,TK=2.1;                       /* tour des Racines (dessin de la planche DA validée, échelle 2,1 ; cloche en TOWER de 28-p1-render.js) */
   const TP=(x,y)=>[TX+(x-TX)*TK,TB+y*TK];
   const HOLLOW=[910,436];
   const CANDLES=[[872,452],[896,446],[921,449],[944,455],[858,466],[934,470],[905,462]];
@@ -215,7 +215,7 @@ const DEC=(()=>{
       const fh=.85+.15*Math.sin(t*7.3);c.globalAlpha=.55*fh;c.drawImage(L.warm,HOLLOW[0]-60,HOLLOW[1]-70,120,110);c.globalAlpha=1;
       CANDLES.forEach(([x,y],i)=>{const f=.75+.25*Math.sin(t*9+i*2.3);c.globalAlpha=.6*f;c.drawImage(L.warm,x-16,y-32,32,32);c.globalAlpha=1;
         c.fillStyle='rgba(255,226,150,'+f+')';c.beginPath();c.ellipse(x,y-18,1.8,4*f,Math.sin(t*5+i)*.15,0,TAU);c.fill();c.fillStyle='#fffbe6';c.fillRect(x-.5,y-19,1,2)});
-      /* cortège : trois villageois (dessin du jeu, 38-fx.js), bougie à la main, qui montent vers la tour */
+      /* cortège : trois villageois (dessin du jeu, 26-fx.js), bougie à la main, qui montent vers la tour */
       if(!o.noCortege)cortege2(c,t);
       /* notes de lumière du Sonneur, au pas de la berceuse */
       if(!o.noSonneur)for(let n=0;n<5;n++){const u=((t/DEC_T.berceuse)+n*.2)%1,nx=912+Math.sin(u*6+n)*19,ny=GY+52-61-u*95;c.fillStyle='rgba(234,244,186,'+(.75*(1-u))+')';c.beginPath();c.ellipse(nx,ny,4.4,3.1,-.5,0,TAU);c.fill();c.fillRect(nx+3.2,ny-15,1.6,15)}
@@ -253,7 +253,7 @@ const DEC=(()=>{
     c.restore();
     /* sonnerie : ondes fines autour de la cloche seulement */
     for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1){c.strokeStyle='rgba(226,220,160,'+(.7*(1-q))+')';c.lineWidth=1.2;c.beginPath();c.ellipse(p[0],p[1]+BL.dy+12,22+q*40,30+q*50,0,0,6.2832);c.stroke()}}}
-  /* cortège : villageois du jeu (38-fx.js) sur le chemin dallé, loin du combat ; échelle selon la distance, grisés par la brume */
+  /* cortège : villageois du jeu (26-fx.js) sur le chemin dallé, loin du combat ; échelle selon la distance, grisés par la brume */
   const pathX=y=>{const u=(y-GY)/(H-GY);return[TX-26+(210-TX+26)*u,TX+26+(430-TX-26)*u]};
   let vOff=null,vCtx=null;
   function cortege2(c,t){const C=DEC_T.vie.cort;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}

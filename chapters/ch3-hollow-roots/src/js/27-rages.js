@@ -11,7 +11,7 @@ const RG={
   dim(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.2*Math.min(1,k))+')';c.fillRect(-60,-60,W+120,H+120)},
   /* entrée et sortie : monte de a à b (s depuis le départ de la rage), se lève sur r s après le coup du contre (h, même repère) */
   k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))},
-  /* rage ratée (phase III) : la scène est coupée .8 s après l'échec (cut3, 32-p3.js) ; le voile se lève sur ce temps au lieu de sauter. nm : sort de la rage, t : temps de jeu */
+  /* rage ratée (phase III) : la scène est coupée .8 s après l'échec (cut3, 40-p3-logic.js) ; le voile se lève sur ce temps au lieu de sauter. nm : sort de la rage, t : temps de jeu */
   /* durée de l'annonce du sol pour le coup ti d'une série L (temps des coups) : RGT.tell.lead, bornée à l'écart avec le coup précédent */
   lead(ti,L){let g=RGT.tell.lead;for(const q of L||[])if(q<ti-.01)g=Math.min(g,ti-q);return g},
   fade(nm,t){const sp=(S.sps||[]).find(q=>q.nm===nm&&q.cut!=null&&q.st<=t);return sp?1-RGs(RGp(t,sp.cut-.8,sp.cut)):1}};
@@ -55,7 +55,7 @@ function drawTangle(c,TG,g,o){o=o||{};const col=o.col||'#14180f',rim=o.rim||'rgb
    son cœur pâlit au dernier tiers ; elle crève à l'impact, quand la racine (ou la ronce) jaillit en RGT.grow s et culmine pile au coup.
    Rien d'autre : ni secousse, ni étoile, ni mottes, ni battement (retour Kevin 14 déc. 2026 : « 10 000 annonces, on ne sait pas quoi lire »).
    lead : durée de l'annonce (défaut RGT.tell.lead) ; dans une série serrée, RG.lead la borne à l'écart avec le coup précédent : une seule poche à la fois.
-   Son : un seul grondement par coup, au début de la poche (« sol », 64-sfx.js). */
+   Son : un seul grondement par coup, au début de la poche (« sol », 84-sfx.js). */
 function groundTell(c,x,y,lt,ti,w,lead){const L=lead||RGT.tell.lead,d=ti-lt;if(d<=0||d>L)return;const u=1-d/L,e=RGe(u),s=(w||30)/30,r=rndR(17+(x|0)),
   rx=(14+40*e)*s,ry=(3+7*e)*s;
   c.save();c.fillStyle='#0b0f08';c.beginPath();c.ellipse(x,y,rx*1.22,ry*1.3,0,0,TAU);c.fill();   /* la terre ouverte */
