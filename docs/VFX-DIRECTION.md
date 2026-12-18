@@ -13,7 +13,7 @@ Proposée le 18 déc. 2026 après un retour externe (finition des effets et des 
 8. **Mobile d'abord.** Aucun canvas ni tableau créé pendant une image, particules plafonnées et recyclées, fixe en calques, moins de 3 Mpx recopiés par image, mouvement au temps réel (120 Hz comme 60), mouvement réduit respecté. Chaque lot donne son coût avant / après (`tests/draw-cost.js`).
 
 ## Méthode
-Une planche animée avant / après par lot, au rendu du jeu (dessin repris du dépôt), validée par Kevin, puis un lot de code, une PR. Planche du lot 1 : `docs/planches/hub-vfx.html`.
+Une planche animée avant / après par lot, faite dans le vrai écran du jeu (la proposition est glissée dans la page construite, pas redessinée à côté), validée par Kevin, puis un lot de code, une PR. Planche du lot 1 : `docs/planches/hub-vfx.html`.
 
 ## Lots, dans l'ordre
 | Lot | Contenu | Classe | Modèle | Tests |
