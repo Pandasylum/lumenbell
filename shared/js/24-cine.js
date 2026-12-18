@@ -4,7 +4,7 @@
    Le chapitre ne donne que ses scènes : LB.cine.create({key, scenes, onStart, onTick, onEnd}) → {play(done), replay(done),
    seen(), playing(), skip()}.
    - scenes : tableau (ou fonction qui le rend au moment de jouer) de cartons {d, en, fr, draw} ; à la place de en/fr, txt()
-     peut rendre le texte déjà traduit (le Chapitre II garde ainsi sa fonction de texte, relue par tests/ch2-texts.js) ; song = true : paroles chantées, légende en graphie de chanson (italique, ♪ ; Chapitre III) ; col = couleur de la
+     peut rendre le texte déjà traduit (le Chapitre II garde ainsi sa fonction de texte, relue par tests/texts.js) ; song = true : paroles chantées, légende en graphie de chanson (italique, ♪ ; Chapitre III) ; col = couleur de la
      légende (annonce du chapitre suivant) ; enter(st) au début du carton ; cue = [[p, fn], …] : fn une seule fois quand
      l'avancement p du carton dépasse le seuil. draw(p, t, lt, st, cx) : p avancement du carton (0 à 1), t temps depuis le
      début, lt temps dans le carton, st état de la lecture (drapeaux libres), cx contexte du canvas (repère 960 x 540).

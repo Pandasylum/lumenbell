@@ -1,6 +1,6 @@
 # Chapitre II · Silent Bells (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `docs/CH2-SPEC.md`. Sons : `SONS.md`. Textes : `TEXTES.md`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-silent-bells/CH2-SPEC.md`. Sons : `SONS.md`. Textes : `docs/textes/ch2.md`.
 
 ## Boss et phases
 - Roi Rouille (`32-boss-rust-king`), Voix Creuse (`36-boss-hollow-voice`), Phare Noyé (`40` à `43`), forme 2 (`56-form2-render`, `68-form2-logic`).
@@ -14,7 +14,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `docs/CH2-SPEC
 - Ordre d'assemblage : `src/parts.txt`.
 
 ## Tests
-`node tests/smoke.js ch2`, `tests/trial.js ch2` (logique), `tests/ch2-texts.js` (texte), `tests/da-static.js` (graphique). `ch2-bot.js` seulement avec accord de Kevin.
+`node tests/smoke.js ch2`, `tests/trial.js ch2` (logique), `tests/texts.js` (texte), `tests/da-static.js` (graphique). `ch2-bot.js` seulement avec accord de Kevin.
 
 ## Pièges
 - Retoucher une pièce de la tour change aussi l'Ancien.

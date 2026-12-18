@@ -227,3 +227,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-16 : C3, cloche du décor de fond refaite (silhouette du C1) et battant qui ne traverse plus la cloche, carillon du réveil P3 (docs/decisions/2026-12-16-c3-cloche-fond.md).
 - 2026-12-18 · AGENTS.md source unique, audit de rangement validé, doc seule = aucun test ni CI : docs/decisions/2026-12-18-agents-rangement.md
 - 2026-12-18 · Architecture cible validée (découpage par phase, docs/textes/, fiche CLAUDE.md par chapitre, stock de sons, C2 en dernier) : docs/decisions/2026-12-18-architecture-cible.md
+- 2026-12-18 · Lot 5 textes : commande unique `node tests/texts.js ch1|ch2|ch3|commun [--write]`, listes dans docs/textes/ (sans fichier:ligne), CH2-SPEC.md dans le dossier du C2 ; aucun texte du jeu changé : docs/decisions/2026-12-18-lot5-textes.md

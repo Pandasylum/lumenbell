@@ -1,4 +1,4 @@
-/* ---------- Epilogue (docs/CH2-SPEC.md, outro) ---------- */
+/* ---------- Epilogue (chapters/ch2-silent-bells/CH2-SPEC.md, outro) ---------- */
 /* outro in the series frame (LB.cine), carton durations in CINE_D.outro (6 to 7 s, as in Chapter I). Cartons 1 to 4 have one
    shot each (mock-up A17): 1 morning, the Lighthouse mute; 2 close-up of the bell, the word CROWN revealed by the light; 3 the valley
    of Chapter I, the earth trembling, one tower going dark; 4 the forest, the Spire's light failing. Carton 5 announces the next

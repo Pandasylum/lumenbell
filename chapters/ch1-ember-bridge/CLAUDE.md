@@ -1,6 +1,6 @@
 # Chapitre I · Ember Bridge (fiche)
 
-Référence de la série : le rendu, les valeurs et les timings du C1 font foi. Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Textes : `docs/TEXTES-CH1.md`.
+Référence de la série : le rendu, les valeurs et les timings du C1 font foi. Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Textes : `docs/textes/ch1.md`.
 
 ## Boss et phases
 - P1 pont (`G`), P2 Fonderie (`Q`), P3 Clocher (`R`, `ringBell`, `FIN`).
