@@ -218,3 +218,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 ## 2026-12-18 · docs/bible-readme
 - Rien de visible : `BIBLE.md` rangée dans `docs/` sans doublons, README raccourci ; aucun fichier du jeu touché.
 - 2026-12-18 : Ce que le joueur verra : rien (fiches CLAUDE.md et SONS.md par chapitre, docs seules).
+- 2026-12-18 : Ce que le joueur verra : rien (listes de textes et outils de test, aucun texte ni rendu changé).

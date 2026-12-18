@@ -3,7 +3,7 @@
 - **État** : v1.0 publié. Source découpée dans `src/` (27 octobre 2026, branche `ch1/split`) ; `legacy/` n'existe plus. `site/ch1/index.html` = référence construite par `python3 build/build_site.py` (plus de `dist/` de chapitre), inchangée par le découpage.
 - **Assemblage** : `build/assemble.py` colle les morceaux listés dans `src/parts.txt`, **dans cet ordre, octet pour octet, sans rien ajouter**. Le résultat est l'ancien fragment (sans doctype, une IIFE unique) ; `build_chapter.py` et `build_test.py` le transforment comme avant. Pas de modules JS : tous les fichiers JS partagent la portée de l'IIFE ouverte dans `00-core.js` et fermée dans `84-loop.js`.
 - **Structure du code** : phases `G` (P1 pont), `Q` (P2 Fonderie, `drawLake`, `lakeY()`), `R` (P3 Clocher, `ringBell`, `FIN`, `finaleScore`) ; cinématiques `SC` (cartons `{d,en,fr}`) et `DRAW=[sStatue,sValley,sTowers,sSea,sDawn,sTitle]` ; panneaux `CARD1`, `LORE`, `showEnd`, `qEnd`, `rEnd` ; i18n `_(en,fr)`.
-- **Textes** : `docs/TEXTES-CH1.md` (régénérable, colonne `fichier:ligne`). Lore : `docs/LORE.md`.
+- **Textes** : `docs/textes/ch1.md` (`node tests/texts.js ch1 --write`) ; textes du code partagé : `docs/textes/commun.md`. Lore : `docs/LORE.md`.
 - **Cartes de transition** (fin de phase I : `showEnd`, cas `G.p2` ; fin de phase II : `qEnd`) : ligne du haut « Transition », titre neutre « Phase I/II terminée », le récit dans le texte seulement (voir `DECISIONS.md`, 28 octobre 2026).
 - **Tests** : `tests/smoke.js ch1` et `tests/keys.js` doivent afficher `errs []`.
 - **Sauvegarde** (28 octobre 2026, `engine/shared`) : `lb-lang`, `lb-snd`, `lb-mus`, `lb-help`, `lb-ch1-intro`, `lb-ch1-end`, `lb-ch1-best-<mode>` par `LB.store` / `LB.key` ; anciennes `eb-…` lues si la nouvelle manque. Son, Musique et Aide mémorisés ; l'aide reprend sa valeur mémorisée à chaque choix de difficulté, coupée là où la case est masquée (`noHelp`).
@@ -41,7 +41,7 @@
 | `js/84-loop.js` | `endSeen`, `trialOpen`, boucle `frame`, **fermeture de l'IIFE** |
 | `page/end.html` | `</script>` |
 
-Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien déplacé) : chercher dans `docs/TEXTES-CH1.md` pour trouver le fichier.
+Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien déplacé) : grep le texte dans `chapters/ch1-ember-bridge/src/` pour trouver le fichier (`docs/textes/ch1.md` n'indique plus fichier:ligne).
 
 ## Pièges du découpage
 - **L'ordre de `parts.txt` est l'ordre d'exécution.** Une seule IIFE : déplacer un morceau peut casser une `const` utilisée avant sa déclaration (TDZ) même si le build « passe ». Ne pas réordonner sans raison.
@@ -126,7 +126,7 @@ Référence C1 déplacée telle quelle ; le tableau des difficultés vit dans `s
 | II | La Fonderie (chaînes, lac de lave) | Le grand four engloutit le Colosse ; ravivé, il s'envole par la cheminée |
 | III | Le sommet du Clocher | Scène de fin |
 
-Textes exacts : `docs/TEXTES-CH1.md`.
+Textes exacts : `docs/textes/ch1.md`.
 
 ### Les contres de la phase III
 **Le physique se contre à la cloche, la distance avec des comètes, les armes avec le rayon du sceptre, la rage avec la cloche puis la foudre.**

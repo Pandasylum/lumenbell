@@ -25,7 +25,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 
 ## Tests par type de changement (détail : `docs/PROMPTS.md`)
 - doc (.md seuls), visuel : aucun test, vérif à l'œil. La CI ignore déjà les PR de docs seules (`paths-ignore` de `tests.yml`) : ne rien lancer, ne pas ajouter de test.
-- Texte, lore : `tests/ch2-texts.js` ou `build/extract_texts.py`, et `tests/announce.js`.
+- Texte, lore : `node tests/texts.js chN` (ch1, ch2, ch3, commun ; `--write` régénère `docs/textes/chN.md`), et `tests/announce.js`.
 - Logique d'un chapitre : `tests/smoke.js` + un test ciblé (`ch3-p1/p2/p3.js`, `ch2-bot.js`…).
 - `shared/` : les deux chapitres + `tests/keys.js` + `tests/audio.js` ; PV, rages : `tests/boss-diff-static.js`.
 - Graphique : `tests/da-static.js` (interdit les grands halos).
@@ -36,11 +36,11 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 | Je touche | À lire | Réutiliser | Tester |
 |---|---|---|---|
 | Boss C1 | `chapters/ch1-ember-bridge/CLAUDE.md`, `NOTES.md` | `shared/js/18-boss-diff.js` | smoke ch1 |
-| Boss / décor C2 | `chapters/ch2-silent-bells/CLAUDE.md`, `docs/CH2-SPEC.md` | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
+| Boss / décor C2 | `chapters/ch2-silent-bells/CLAUDE.md`, `chapters/ch2-silent-bells/CH2-SPEC.md` | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
 | Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `04-tables.js`, `06-da.js` | `ch3-p1/p2/p3.js` |
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
-| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `68-texts-ui.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | ch2-texts / extract_texts, announce |
+| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `68-texts-ui.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md`, `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |

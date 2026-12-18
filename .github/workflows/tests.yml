@@ -7,11 +7,10 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     paths-ignore:
       # Documentation seule : pas de CI. Les .md lus par un test ou un build ne sont PAS listes
-      # (docs/CH2-SPEC.md, chapters/ch2-silent-bells/TEXTES.md) et declenchent donc la CI.
-      # docs/** est ignore sauf docs/CH2-SPEC.md et docs/textes/** (lus par un test) : exclusions « ! » placees apres le motif large.
+      # (chapters/ch2-silent-bells/CH2-SPEC.md) et declenchent donc la CI.
+      # docs/** est ignore sauf docs/textes/** (lus par un test) : exclusion « ! » placee apres le motif large.
       - '*.md'
       - 'docs/**'
-      - '!docs/CH2-SPEC.md'
       - '!docs/textes/**'
       - 'chapters/*/NOTES.md'
       - 'chapters/*/CLAUDE.md'
@@ -24,7 +23,6 @@ on:
       - 'docs/DEVLOG-NOTES.md'
       - 'docs/GLOSSAIRE.md'
       - 'docs/LORE.md'
-      - 'docs/TEXTES-CH1.md'
       - 'docs/decisions/**'
   workflow_dispatch:
     inputs:
@@ -205,6 +203,9 @@ jobs:
           t node input.js ch1
           t node inputs.js
           t node help.js
+          t node texts.js commun
+          t node texts.js ch1
+          t node texts.js ch3
           t node announce.js --shared
           t node cine.js
           t node feats.js
@@ -257,7 +258,7 @@ jobs:
         working-directory: tests
         run: |
           t(){ local s=$SECONDS rc=0; "$@" || rc=$?; echo "[duree] $* : $((SECONDS-s)) s (code $rc)"; return $rc; }
-          t node ch2-texts.js
+          t node texts.js ch2
           t node smoke.js ch2
           t node trial.js ch2
       - name: Cles (keys.js, une seule fois, périmètre ch2 sans shared)

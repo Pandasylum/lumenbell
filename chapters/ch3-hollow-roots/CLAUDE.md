@@ -1,6 +1,6 @@
 # Chapitre III · Hollow Roots (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`. Textes : `docs/textes/ch3.md`.
 
 ## Boss et phases
 - P1 la bande (`08-boss`, `30-p1`), P2 l'agglomérat (`10-chef`, `42-draw2`), P3 le Bois-Sourd : la souche, puis le cerf de bois (`32-p3`, `44-boss3`, `46-fx3` ; tenir à vortex).

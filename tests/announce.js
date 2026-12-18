@@ -7,7 +7,7 @@
 //  3. Chapitre II, statique : premiers arguments de pop(), fillText(), strokeText(), caption(), title(), bossBar() dans le dist ;
 //  4. canvas du Chapitre II (copie de test a crochets, ch2-lib / ch2-bot) : tout texte dessine pendant un parcours complet
 //     (prologue, phases I a III, forme II, fin, outro) avec un joueur parfait, puis chaque phase avec un bot maladroit, Normal
-//     et Difficile, FR et EN : aucun mot interdit, et chaque texte est valide d'apres docs/CH2-SPEC.md (intro, outro, titres,
+//     et Difficile, FR et EN : aucun mot interdit, et chaque texte est valide d'apres chapters/ch2-silent-bells/CH2-SPEC.md (intro, outro, titres,
 //     noms de boss, mot grave sur la cloche), le nom de la serie, une ligne coupee en deux ou le titre
 //     « a suivre » de l'outro (LB.nextCard).
 // Drapeaux (CI : une seule etape par verification) : --shared = 1 et 2 (DOM, canvas du Chapitre I) ; --ch2 = 3 et 4 (statique et canvas du Chapitre II) ; sans drapeau : tout.

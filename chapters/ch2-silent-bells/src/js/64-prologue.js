@@ -1,4 +1,4 @@
-/* ---------- Prologue: the silent coast (docs/CH2-SPEC.md, intro) ---------- */
+/* ---------- Prologue: the silent coast (chapters/ch2-silent-bells/CH2-SPEC.md, intro) ---------- */
 /* intro in the series frame (LB.cine, shared/js/24-cine.js, as in Ember Bridge): one shot per carton, durations in CINE_D
    (6 to 7 s, as in Chapter I); the module fades each carton in and out (LB.CINE_T.fade), shows the caption under the image
    and the Skip button; then the title shot (no caption). Shots (mock-up A17): A the coast in the mist, B the dark Lighthouse out at sea,
@@ -30,7 +30,7 @@ function lerpC(a,b,k){const r=Math.round(lerp(a[0],b[0],k)),g=Math.round(lerp(a[
 /* ================= GAME: Silent Bells (Ember Bridge, chapter II) ================= */
 const ORDER=[2,1,3];               // phase I = the Voice, II = the King, III = the Beacon
 const gpOf=id=>ORDER.indexOf(id)+1;
-/* phase texts (docs/CH2-SPEC.md): eye = phase title, boss = name (card title), desc = entry panel, end = end panel */
+/* phase texts (chapters/ch2-silent-bells/CH2-SPEC.md): eye = phase title, boss = name (card title), desc = entry panel, end = end panel */
 const PH=[null,
  {eye:()=>_('Phase II · The Hold','Phase II · La cale'),
   desc:()=>_('Beneath the Lighthouse, the hull of a stranded ship. The iron, eaten away by salt, seems to have lain here for centuries.',"Sous le Phare, la coque d'un navire échoué. Le fer rongé par le sel semble reposer ici depuis des siècles."),
@@ -76,7 +76,7 @@ function rageBanner(n){
    shorter, so the rhythm is slower), not scaled by the attack speed; in Hard, `grace` s more after the impact (irregular
    rhythm); a shard that hits stuns only `hurt` s. PROVISIONAL, from Ember Bridge. */
 const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
-/* new spells (docs/CH2-SPEC.md, « Sorts et rages »): times in seconds, multiplied by f (Normal's rhythm, see RHY: the same in every difficulty).
+/* new spells (chapters/ch2-silent-bells/CH2-SPEC.md, « Sorts et rages »): times in seconds, multiplied by f (Normal's rhythm, see RHY: the same in every difficulty).
    PROVISIONAL values, taken from the neighbouring spells they replace or extend; to be set in the balancing session.
    wave  (II): stomp lands at `land` (the anchor's strike of the Hard sweep too), the wave reaches the Watcher at `hit` (= old stomp), the beam falls twice,
                `fall1` / `fall2` after the wave (= old stones .8 / 1.15), next attack `after` later (= old stomp 1.6);
