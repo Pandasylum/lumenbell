@@ -7,7 +7,7 @@ def rep(a,b):
   global s
   assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
 # éclair d'impact : blanc pur -> crème chaude ; phase I plus discret (l'étoile d'ambre porte le coup)
-for v,f in [('G.flash*.5','*.4'),("Q.flash*(Q.mode==='lake'?.22:1)",''),('R.flash','')]:
+for v,f in [('G.flash*.5','*(G.ringFx?1:.4)'),("Q.flash*(Q.mode==='lake'?.22:1)",''),('R.flash','')]:
   rep("ctx.fillStyle='rgba(255,255,255,'+"+v+"+')'","ctx.fillStyle=window.__vB?'rgba(255,236,196,'+"+v+f+"+')':'rgba(255,255,255,'+"+v+"+')'")
 # coup reçu : voile rouge vif -> voile lie-de-vin
 for S in 'GQR':

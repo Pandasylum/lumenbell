@@ -77,21 +77,8 @@ const OUT={
     if(!charge){for(let i=1;i<=4;i++){const qq=Math.max(0,q-i*.045),tp=lerp2(cr,ORB_T,es(qq));tp[1]-=70*Math.sin(Math.PI*qq);ctx.globalAlpha=.7-i*.15;octo(tp[0],tp[1],r*(.75-i*.13),qq*6,AMB[i%2?2:1])}ctx.globalAlpha=1;
       if(!reduce){const n=Math.random()<.85?2:1;emettre(G.sparks,pos[0],pos[1],n,AMB.slice(0,3),-60)}}
     orbe(pos[0],pos[1],r,G.time*3)},
-  drawRing(){const RF=G.ringFx;if(!RF)return;
-    const t=RF.t,tm=reduce?0:t,x0=G.pl.x+34,xe=BX-80,e=es(clamp01(t/.55)),xf=x0+(xe-x0)*e,fade=1-clamp01((t-.55)/.75);
-    if(t<.3){const u=t/.3;COLFX.etoile(ctx,x0,DECK-8,80*(1-u*.6),12,.2,AMB[3],.36);COLFX.etoile(ctx,x0,DECK-8,36*(1-u),12,.5,AMB[0],.4);
-      for(let i=0;i<9;i++){const a=-3.14+i*.39+.2,L=(50+30*(i%3))*(1-u*.5);fdEnt(ctx,x0,DECK-4,x0+Math.cos(a)*L,DECK-4+Math.sin(a)*L*.9,6,i%2?AMB[1]:AMB[3])}}
-    /* la fissure de lumière court dans le tablier, puis refroidit en braise */
-    if(t<1.3&&fade>0){ctx.save();ctx.globalAlpha=fade;ctx.lineJoin='round';ctx.lineCap='round';const ch=t>.55?1-fade:0;
-      for(const [col,w] of [['#2a0f1c',9],[ch>.5?'#d4501f':AMB[3],5],[ch>.5?'#ff9a35':AMB[0],1.8]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,DECK-2);for(let x=x0+26,i=1;x<xf;x+=26,i++)ctx.lineTo(x,DECK-2+((i*37)%7-3)*1.6);ctx.lineTo(xf,DECK-2);ctx.stroke()}
-      ctx.restore()}
-    for(let k=0;k<3;k++){const q=clamp01((t-k*.07)/.55);if(q<=0||q>=1)continue;const x=x0+(xe-x0)*es(q),rad=20+(48+18*k)*q,cy=DECK-rad*.62;
-      ctx.save();ctx.globalAlpha=1-q*q*q;fdCroissant(ctx,x,cy,0,rad,AMB[3],.16);fdCroissant(ctx,x,cy,0,rad*.97,AMB[1],.09);fdCroissant(ctx,x,cy,0,rad*.95,AMB[0],.035);ctx.restore()}
-    if(t>=.55){const u=clamp01((t-.55)/.55),ga=1-u;
-      ctx.save();ctx.globalAlpha=.8*ga;COLFX.poly(ctx,[[xe-16*ga,DECK],[xe-5*ga,-10],[xe+5*ga,-10],[xe+16*ga,DECK]],AMB[3]);COLFX.poly(ctx,[[xe-6*ga,DECK],[xe-2*ga,-10],[xe+2*ga,-10],[xe+6*ga,DECK]],AMB[0]);ctx.restore();
-      ctx.save();ctx.globalAlpha=ga;for(let i=0;i<12;i++){const a=i*6.283/12+.2,L=(60+50*(i%3))*es(clamp01(u*2.2));fdEnt(ctx,xe,DECK-120,xe+Math.cos(a)*L,DECK-120+Math.sin(a)*L,7,i%2?AMB[1]:FEU[1])}ctx.restore();
-      for(let i=0;i<8;i++){const fx=BX-120+i*30+Math.sin(tm*9+i)*10*u,fy=DECK-30-(i%3)*55-u*(120+40*(i%2)),f=1-u;COLFX.flamme(ctx,fx,fy,12+(i%3)*3,(70+30*(i%3))*f,(i%2?9:-9),tm*14+i*1.9,Math.max(0,f))}
-      if(!reduce){COLFX.eclats(ctx,xe,DECK-2,t-.55,26,['#ffd27a','#654055','#ff9a35','#2c1534'],360,17,DECK+2,800*.38);COLFX.eclats(ctx,x0,DECK-2,t,12,['#ffd27a','#654055'],220,19,DECK+2,800*.38)}}}
+  /* contre de la 1re rage : le dessin du jeu est gardé tel quel (sa puissance), seul l'éclair passe au crème */
+  drawRing(){A.drawRing()}
 };
 /* événements de la planche (rocher bloqué ou reçu : éclats de pierre qui retombent) */
 const EV=[];
@@ -107,6 +94,15 @@ window.__vfxSet=b=>{window.__vB=b;const S=b?OUT:A;drawFx=S.drawFx;drawFx2=S.draw
 window.__vfxSet(true);
 /* boutons de la planche (phase I en cours) : lancer un sort précis sans attendre le tirage */
 window.__vfxSort={chaine:()=>{if(G.mode==='play')startComboFlame('head')},fureur:()=>{if(G.mode==='play')startFury(1)},orbe:()=>{if(G.mode==='play')startOrb()},crochet:()=>{if(G.mode==='play'){const b=G.boss;b.t=0;clearMods(b);b.s='windup';b.dbl=true;snd('chaine');dblTell()}},marteau:()=>{if(G.mode==='play'){const b=G.boss;b.t=0;clearMods(b);b.s='sw1w';G.sw.p1=G.sw.p2=G.sw.p3=false;snd('epee')}}};
+const PV0={b:null};
+window.__vfxDemo={
+  reset(){if(PV0.b==null)PV0.b=G.bhp;G.bhp=PV0.b;G.php=99;G.fy=null;G.ringFx=null;G.jf=null;G.sparks.length=0;G.rings.length=0;G.recoil=0;G.wound=0;G.flash=0;G.hurt=0;
+    const b=G.boss;b.t=0;clearMods(b);b.s='idle';b.wait=99;b.fury=0;b.dbl=false;b.dbf=false;b.fyb=false;const p=G.pl;p.s='ready';p.t=0;EV.length=0},
+  garde(on){stopsPf=on?()=>true:SP0},
+  play(k){({chaine:()=>startComboFlame('head'),crochet:()=>window.__vfxSort.crochet(),marteau:()=>window.__vfxSort.marteau(),orbe:()=>startOrb(),
+    rage:()=>startFury(5),rocher:()=>startFury(1),souffle:()=>{const b=G.boss;b.t=0;clearMods(b);b.s='fl_in';snd('feu-preparation')},recu:()=>{window.__vfxSort.marteau()}})[k]()},
+  ok:()=>G.mode==='play'&&!Q&&!R};
+const SP0=stopsPf;
 window.__ev=s=>eval(s);
 window.__dbg=()=>({G,Q,R,T,goPhase,applyDiff});
 })();
