@@ -1,6 +1,6 @@
 # Architecture cible (plan du 18 déc. 2026)
 
-Plan seulement : aucun code déplacé par ce document. Suite de `docs/AUDIT-RANGEMENT.md`. Chaque lot ci-dessous = un fil = une PR vers `main`, comportement du jeu identique, fusion seulement sur « fusionne » de Kevin. `docs/LORE.md` n'est touché par aucun lot.
+Carte du dépôt : les 13 lots sont faits (18 déc. 2026). Plan d'origine gardé ci-dessous ; l'état réel est la section 1 et la section 8. Suite de `docs/AUDIT-RANGEMENT.md`. Chaque lot ci-dessous = un fil = une PR vers `main`, comportement du jeu identique, fusion seulement sur « fusionne » de Kevin. `docs/LORE.md` n'est touché par aucun lot.
 
 But : qu'un agent trouve la même chose au même endroit dans chaque chapitre, lise deux fichiers au plus, et qu'un ajout (son, texte, sort, scène, boss, chapitre) suive toujours la même recette.
 
@@ -31,7 +31,8 @@ docs/
   textes/                 ch1.md ch2.md ch3.md : référence des textes, générée
   planches/               planches validées
   archive/                tout ce qui ne se lit plus (ancien archives/ compris)
-build/  tests/  tools/  site/  apk/
+build/  tests/  site/  apk/
+tools/son/                outils de génération des sons (Earshot), hors jeu : eslib.py, mus.py communs ; ch2/ et ch3/ = scripts et README du chapitre
 ```
 
 Changements par rapport à aujourd'hui :
@@ -127,7 +128,7 @@ Cible (changée le 18 déc. sur idée de Kevin, lot 7) : un seul dossier de sons
 - Noms en conflit (même nom, fichiers différents selon le chapitre : les 9 musiques, `cloche-sourde`) : fichier suffixé par chapitre (`musique-c1-p1`, `cloche-sourde-c1`), le jeu garde son nom (clé `fichier`). Aucun code de chapitre touché.
 - Les 8 sons de `shared/sounds/` d'avant (7 du Veilleur + `haut-fait`) sont listés `commun` dans les trois chapitres. Le hub garde son propre dossier `site/src/sounds/`.
 - Rangement racine ou dossier de scène : pas de lot. Déplacer un son d'un groupe à l'autre change son moment de chargement, donc le comportement.
-- `tools/son-c2`, `tools/son-c3` : `tools/son/ch2`, `tools/son/ch3`, bibliothèque commune (`eslib.py`, `mus.py`) en un exemplaire.
+- `tools/son-c2`, `tools/son-c3` : `tools/son/ch2`, `tools/son/ch3`, bibliothèque commune (`eslib.py`, `mus.py`) en un exemplaire (lot 13, fait).
 
 ## 5. Recettes d'ajout
 
@@ -182,3 +183,4 @@ Les 5 points sont validés, décision : `docs/decisions/2026-12-18-architecture-
 4. Lot 7 (dossier de sons unique, liste par chapitre) : fait, `site/chN/` identique à l'octet.
 5. Lot 12 (C2) : fait. Même règle que le lot 11, noms et écarts dans `docs/decisions/2026-12-18-lot12-c2-deplacements.md`.
 6. Lot 11 (C3) : fait. Le numéro suit l'ordre d'exécution, donc quatre noms diffèrent du tableau de la section 2 : `26-fx` et `27-rages` (lus au chargement par `28-p1-render`), `60-da-scenes` (avant `61-menu-scene`), `84-sfx` (après `80-cine`, dont il lit la table `CT`). Le C2 (lot 12) applique la même règle. Décision : `docs/decisions/2026-12-18-lot11-c3-deplacements.md`.
+7. Lot 13 (outils son) : fait. `tools/son/` : `eslib.py` et `mus.py` en un exemplaire, scripts dans `ch2/` et `ch3/` ; AGENTS.md et ce document à jour. Aucun fichier de jeu touché, `site/` identique.

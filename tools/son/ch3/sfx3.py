@@ -1,4 +1,4 @@
-"""Bruitages propres au Chapitre III (P1, intro, outro) : Earshot 7a7f7c5, seed 3, comme tools/son-c2/sfx.py (eslib.py vient de là).
+"""Bruitages propres au Chapitre III (P1, intro, outro) : Earshot 7a7f7c5, seed 3, comme tools/son/ch2/sfx.py (eslib.py : tools/son/).
 Sortie : /opt/es/out/sfx3/<nom>.mp3 (mono 48 kHz, crête -1 dB, 64 kbit/s). Les autres bruitages du C3 sont repris du stock C1 / C2 (copiés tels quels)."""
 import sys, numpy as np
 sys.path.insert(0, '/opt/es/work')

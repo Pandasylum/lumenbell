@@ -1,6 +1,6 @@
 """Ambiances du Chapitre III (P1, P2, P3) : boucles de 24 s faites avec les sons déjà dans sounds/ (aucun son neuf), ffmpeg + numpy.
 Boucle sans couture (tout est posé en circulaire). Sortie : sounds/<phase>/ambiance-pN.mp3 (mono 48 kHz, 40 kbit/s).
-Usage : python3 tools/son-c3/amb3.py   (depuis la racine du dépôt)"""
+Usage : python3 tools/son/ch3/amb3.py   (depuis la racine du dépôt)"""
 import subprocess, numpy as np, soundfile as sf, os, io
 from scipy.signal import butter, sosfilt
 SR = 48000; L = 24.0; N = int(L * SR); S = 'shared/sounds/'
