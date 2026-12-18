@@ -37,3 +37,6 @@ rep("    cloche(c,bellAng());\n","    cloche(c,bellAng());c.restore();\n")
 
 # v7 : le calque du beffroi a une marge en haut (toit entier)
 rep("c.drawImage(DEC.on()?DEC.P3.beff():L.beffroi,0,0,W,H);","if(DEC.on())DEC.P3.drawBeff(c);else c.drawImage(L.beffroi,0,0,W,H);")
+
+# v8 : brume vivante sur la mer de nuages (après le lointain)
+rep("brumes(c,0,388,40,(tm*.012)%1);","if(DEC.on())DEC.P3.sea(c,tm);brumes(c,0,388,40,(tm*.012)%1);")
