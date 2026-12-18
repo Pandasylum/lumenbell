@@ -287,21 +287,40 @@ const P3=(()=>{const K=DEC_T.p3;let N=null;
     c.restore()}
   /* le beffroi recule : même dessin, plus petit autour d'un point proche de la cloche (elle reste à sa place à l'écran, les ondes partent toujours d'elle) */
   const recul=c=>{const Q=K.recul;c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1])};
-  const ciel=()=>{if(!N)build();return N.ciel},loin=()=>{if(!N)build();return N.loin},beff=()=>{if(!N)build();return N.beff||build2().beff},sol=()=>{if(!N)build();return N.sol||build2().sol};
+  const ciel=()=>{if(!N)build();return N.ciel},loin=()=>{if(!N)build();return N.loin},drawBeff=c=>{if(!N)build();c.drawImage(N.beff||build2().beff,0,-80,W,H+80)},sol=()=>{if(!N)build();return N.sol||build2().sol};
   /* pierre du sommet : assises à joints décalés, pierres une à une (claires ou sombres), flanc d'ombre à gauche, liseré de lune à droite */
   function mur(c,x,y,w,h,seed,hc){const r=rnd(seed);hc=hc||17;rect(c,x,y,w,h,'#2b2a4c');c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
     for(let j=0,yy=y;yy<y+h;j++,yy+=hc){let xx=x-r()*30;while(xx<x+w){const ww=24+r()*26;c.fillStyle='rgba('+(r()<.5?'128,120,180':'8,6,28')+','+(.1+r()*.2)+')';c.beginPath();c.roundRect(xx+1.2,yy+1.2,ww-2.4,hc-2.4,2.5);c.fill();xx+=ww}rect(c,x,yy+hc-1,w,1,'rgba(8,6,26,.5)')}
     B(c,null,[x,y,w,h],Math.max(4,w*h/900|0),'rgba(214,200,244,.06)',seed+3,1.5,34,5);rect(c,x,y,w*.26,h,'rgba(8,6,26,.34)');rect(c,x+w-3,y,3,h,'rgba(214,200,244,.55)');c.restore()}
   function build2(){const NE='#cfd8f2',LI='rgba(214,200,244,.55)',PC='#47466e',PO='#1a1934';
-    N.beff=LB.cacheLayer(W,H,c=>{
+    N.beff=LB.cacheLayer(W,H+80,c=>{c.translate(0,80);   /* 80 px de marge en haut : le toit dépasse l'écran avant le recul */
       /* le beffroi est un vrai pavillon : deux piliers et une poutre au fond (plus petits, dans l'ombre), sablière qui file vers eux, dessous du toit */
       poly(c,[[276,88],[520,88],[529,100],[291,100]],'#120d1c');
       [[291,33,71],[496,33,73]].forEach(([x,w,sd])=>{mur(c,x,105,w,330,sd,16);rect(c,x,105,w,330,'rgba(10,8,30,.42)');rect(c,x-4,100,w+8,8,'#34335a');rect(c,x-4,100,w+8,1.5,'rgba(214,200,244,.4)')});
       rect(c,291,94,238,15,'#1c1320');rect(c,291,94,238,2,'rgba(255,196,150,.16)');
       poly(c,[[297,72],[324,95],[324,108],[297,90]],'#231726');poly(c,[[297,72],[324,95],[324,97],[297,75]],'rgba(255,196,150,.25)');
       c.save();c.translate(-42,DY3);const pa=(d,col)=>{c.fillStyle=col;c.fill(P(d))};
-      pa('M304 128Q318 40 440 8Q562 40 576 128L542 132Q528 66 440 40Q352 66 338 132Z','#2b2a4c');pa('M440 8Q562 40 576 128L566 129Q552 52 440 18Z',LI);
-      pa('M282 118L440 -22L598 118L576 128Q556 46 440 14Q324 46 304 128Z',PO);pa('M440 -22L598 118L588 122L440 -9Z',NE);pa('M440 -22L282 118L292 122L440 -9Z','rgba(207,216,242,.45)');
+      /* le haut : un vrai toit. Pignon de pierre percé d'une ogive (claveaux, intrados visible côté gauche), rampants d'ardoise épais coiffés de neige,
+         et, vu par l'ogive, le pignon du fond et le dessous du toit (plus petits, dans l'ombre) */
+      {const OG='M338 124Q352 62 440 38Q528 62 542 124Z',O=P(OG),T=new Path2D('M284 124L440 -4L596 124Z '+OG);
+        c.save();c.clip(T,'evenodd');mur(c,284,-6,312,132,97,15);rect(c,440,-6,156,132,'rgba(214,200,244,.07)');c.restore();
+        /* intrados : l'épaisseur de l'arc, éclairée, visible à gauche et en haut */
+        c.save();c.clip(O);c.fillStyle='#5a5990';c.fillRect(330,30,220,100);rect(c,330,30,220,100,'rgba(8,6,26,.0)');c.globalCompositeOperation='destination-out';c.translate(9,4);c.fillStyle='#000';c.fill(O);c.restore();
+        /* claveaux */
+        const q=(a,b,d,t)=>{const u=1-t;return[u*u*a[0]+2*u*t*b[0]+t*t*d[0],u*u*a[1]+2*u*t*b[1]+t*t*d[1]]},SG=[[[338,124],[352,62],[440,38]],[[440,38],[528,62],[542,124]]];
+        SG.forEach((g,k)=>{for(let n=0;n<6;n++){const t0=n/6+.012,t1=(n+1)/6-.012,A=q(...g,t0),Bq=q(...g,t1),nr=(t,pt)=>{const e=q(...g,Math.min(1,t+.01)),d=q(...g,Math.max(0,t-.01)),dx=e[0]-d[0],dy=e[1]-d[1],l=Math.hypot(dx,dy);return[pt[0]+dy/l*12,pt[1]-dx/l*12]},A2=nr(t0,A),B2=nr(t1,Bq);
+            poly(c,[A,A2,B2,Bq],['#4a4974','#3c3b62','#525080'][(n+k)%3]);c.strokeStyle='rgba(226,214,250,'+(k?.55:.3)+')';c.lineWidth=1.2;c.beginPath();c.moveTo(A2[0],A2[1]);c.lineTo(B2[0],B2[1]);c.stroke()}});
+        poly(c,[[432,40],[448,40],[452,20],[428,20]],'#5a5990');rect(c,428,20,24,2,NE);
+        /* rampants : chant d'ardoise, neige dessus, liseré de lune à droite, about des rives */
+        poly(c,[[262,122],[440,-15],[440,-3],[282,128]],'#1e1a38');poly(c,[[618,122],[440,-15],[440,-3],[598,128]],'#2a2648');
+        poly(c,[[258,120],[440,-21],[440,-14],[264,125]],NE);poly(c,[[622,120],[440,-21],[440,-14],[616,125]],'#e4eafc');
+        poly(c,[[262,122],[282,128],[282,136],[262,131]],'#131229');poly(c,[[618,122],[598,128],[598,136],[618,131]],'#3a3862');
+        [[300,96,16],[352,56,12],[540,64,14],[588,102,15]].forEach(([x,y,w])=>{c.fillStyle=NE;c.beginPath();c.ellipse(x,y,w,4.5,x<440?-.66:.66,0,TAU);c.fill()});
+        /* derrière (dessiné sous ce qui existe) : pignon du fond et dessous du toit, ramenés vers le point de fuite */
+        c.globalCompositeOperation='destination-over';
+        c.save();c.translate(522,278);c.scale(.853,.853);c.translate(-522,-278);c.fillStyle='#17142c';c.fill(T,'evenodd');c.save();c.clip(O);c.fillStyle='#24214a';c.fillRect(330,30,220,100);c.globalCompositeOperation='destination-out';c.translate(7,3);c.fill(O);c.restore();c.restore();
+        const bk=p=>[522+(p[0]-522)*.853,278+(p[1]-278)*.853];poly(c,[[282,128],[440,-3],bk([440,-3]),bk([282,128])],'#0f0c20');poly(c,[[598,128],[440,-3],bk([440,-3]),bk([598,128])],'#1a1730');
+        c.globalCompositeOperation='source-over'}
       /* poutre de chêne : dessous sombre, fil du bois, ferrures */
       rect(c,318,112,244,20,'#2a1b2c');rect(c,318,112,244,4,'rgba(255,196,150,.3)');rect(c,318,127,244,5,'rgba(8,4,16,.5)');B(c,null,[318,114,244,14],16,'rgba(255,190,150,.1)',5,0,60,1.6);
       [326,398,478,546].forEach(x=>{rect(c,x,109,9,26,'#150d1c');rect(c,x+7,109,2,26,'rgba(214,170,170,.5)')});
@@ -313,7 +332,7 @@ const P3=(()=>{const K=DEC_T.p3;let N=null;
       poly(c,[[297,95],[308,95],[308,440],[297,440]],'#55548a');rect(c,307,95,1.5,345,'rgba(226,214,250,.5)');for(let y=101;y<440;y+=19)rect(c,297,y,11,1,'rgba(14,12,40,.4)');
       poly(c,[[499,95],[488,95],[488,440],[499,440]],'#131229');for(let y=101;y<440;y+=19)rect(c,488,y,11,1,'rgba(90,86,140,.25)');
       /* plan moyen : léger voile, pied noyé dans la brume des nuages */
-      c.globalCompositeOperation='source-atop';c.fillStyle='rgba(120,100,168,.1)';c.fillRect(0,0,W,H);c.fillStyle=lg(c,0,300,0,440,[[0,'rgba(108,86,144,0)'],[1,'rgba(108,86,144,.8)']]);c.fillRect(0,300,W,240);c.globalCompositeOperation='source-over'},LAYER);
+      c.globalCompositeOperation='source-atop';c.fillStyle='rgba(120,100,168,.1)';c.fillRect(0,-80,W,H+80);c.fillStyle=lg(c,0,300,0,440,[[0,'rgba(108,86,144,0)'],[1,'rgba(108,86,144,.8)']]);c.fillRect(0,300,W,240);c.globalCompositeOperation='source-over'},LAYER);
     N.sol=LB.cacheLayer(W,H,c=>{const r=rnd(23),FY=362,NY=454,VP=[480,236],fx=(x,y)=>VP[0]+(x-VP[0])*(y-VP[1])/(NY-VP[1]),fx2=(x,y)=>VP[0]+(x-VP[0])*(y-VP[1])/(FY-VP[1]);
       /* parapet du fond, d'un bord à l'autre : dessus enneigé, face, créneaux à trois faces (le beffroi s'élève derrière lui) */
       mur(c,0,344,W,20,40,10);rect(c,0,339,W,5,'#8f93c0');rect(c,0,338,W,2.5,NE);
@@ -360,7 +379,7 @@ const P3=(()=>{const K=DEC_T.p3;let N=null;
     fanion(c,F.x,F.y+1,F,t,.6,'#5a4a86');
     const a=R&&R.bellAt!=null?R.time-R.bellAt:99;K.crows.forEach((o,i)=>corbeau(c,o,t,a-i*.12<0?0:a-i*.12,i));
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,al]=K.wisps[i],span=W+w*2,x=span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=al;c.drawImage(N.wisp,x-w/2,y-8,w,16)}c.globalAlpha=1}
-  return{sky,mid,front,sway,cloche,ciel,loin,beff,sol,recul}})();
+  return{sky,mid,front,sway,cloche,ciel,loin,drawBeff,sol,recul}})();
 
 BELL[0]=398+DEC_T.p3.recul.dx;
 return{on:()=>on,set(b){on=!!b;BELL[0]=398+(on?DEC_T.p3.recul.dx:0);if(on)P1.swap();else P1.unswap()},T:DEC_T,P1,P2,P3};
