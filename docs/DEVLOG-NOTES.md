@@ -211,3 +211,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-18 · docs/fusions
 - Rien de visible : documentation rangée (docs fusionnées, journal de notes archivé par mois).
+
+## 2026-12-18 · docs/architecture-cible
+- Rien de visible : plan de rangement du dépôt écrit, aucun fichier du jeu touché.
