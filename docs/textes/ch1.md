@@ -57,7 +57,7 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 51 | Burned by the flame breath. | Brûlé par le souffle de flamme. |
 | 52 | You are down. Defeat. | Tu es à terre. Défaite. |
 | 53 | Phase I cleared. | Phase I terminée. |
-| 54 | The lantern flares: the Colossus's leg goes dark. | La lanterne éclate : la jambe du Colosse noircit. |
+| 54 | The lantern rises, three comets strike the Colossus's chest. | La lanterne se lève, trois comètes frappent le torse du Colosse. |
 | 55 | The Colossus flies into a fury. | Le Colosse entre en fureur. |
 | 56 | Hit. | Touché. |
 | 57 | You are down. Defeat. | Tu es à terre. Défaite. |
