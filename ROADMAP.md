@@ -5,13 +5,13 @@
 - Chapitre II : import, harmonisation avec le C1 (technique, gameplay, textes, visuels), nouveaux sorts, menu animé, planches P1/P2/P3 appliquées, son Earshot.
 - Moteur commun `shared/` : langue, clés `lb-…`, audio, Veilleur et états, cinématiques, menu, cartes « à suivre », couleur du titre. Cadres « A · Estampe » et polices Alegreya (`docs/decisions/2026-11-28-cadres-polices.md`).
 - Hub « La Couronne » (`site/`, `build/build_site.py`) ; package `com.lumenbell.game` ; zip itch.io unique.
-- Nettoyages : 5 nov. (`archives/docs/AUDIT-NETTOYAGE.md`), 6 déc. (code mort C2), 7 déc. (docs et dépôt).
+- Nettoyages : 5 nov. (`docs/archive/docs/AUDIT-NETTOYAGE.md`), 6 déc. (code mort C2), 7 déc. (docs et dépôt).
 - Chapitre III : fiche validée (PR #265), squelette, phase I, menu/intro/outro, son, relié au hub (détail : `docs/decisions/2026-12-07-c3-*.md`).
 
 ## Prochaines étapes
 1. Fin du Chapitre I (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, PR #157 fusionnée, maquette `docs/decisions/da/ch1-fin.js`) et intro et outro du Chapitre I (`da/ch1-intro-outro`, PR #165 fusionnée, maquette `docs/decisions/da/ch1-intro-outro.js`) : faites. Puis, dans l'ordre : cadres et polices, menu, son (et onomatopées, C1 puis C2 ; le son Earshot des deux séquences, à venir en jeu, remplacera les repères synthétisés actuels), Chapitre II, hub.
 2. Test sur téléphone (ressenti, lisibilité, fluidité), dont l'APK du hub (`apk/hub-package`).
-3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Où vit le commun et principes à garder : `docs/PRINCIPES.md` ; ancien plan en sessions : `archives/docs/COMMUN-audit-2026-10-28.md` §4.
+3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Où vit le commun et principes à garder : `docs/PRINCIPES.md` ; ancien plan en sessions : `docs/archive/docs/COMMUN-audit-2026-10-28.md` §4.
 4. ch2/perf : optimisation du Chapitre II, après la fusion des deux jeux : mesure des images par seconde, poids, minification ; build identique à chaque étape, comme pour le Chapitre I.
 5. **Renommage LumenBell** : règle d'écriture du titre tranchée. Menu en majuscules « LUMENBELL » (fait) ; dans les titres, « LUMEN » en couleur du chapitre et « BELL » en crème ; au hub, « LUMEN » en jaune lanterne (#ffe066). Reste « LumenBell » dans les textes affichés, le titre de page, le nom d'app Android et les documents.
 6. Plus tard : modules ES, Google Play, iOS ; chapitre III (Racines).

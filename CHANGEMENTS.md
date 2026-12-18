@@ -1,6 +1,6 @@
 Lumenbell · Changements à faire
 
-Version allégée le 13 décembre 2026. Les sections A à Q (lore et textes des chapitres I et II, du 28 octobre au 6 novembre 2026) sont toutes faites et fusionnées ; le texte complet est archivé : `archives/CHANGEMENTS-2026-10-30.md`.
+Version allégée le 13 décembre 2026. Les sections A à Q (lore et textes des chapitres I et II, du 28 octobre au 6 novembre 2026) sont toutes faites et fusionnées ; le texte complet est archivé : `docs/archive/CHANGEMENTS-2026-10-30.md`.
 
 Suivi
 

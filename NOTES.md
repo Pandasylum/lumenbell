@@ -1,6 +1,6 @@
 # Notes de travail (racine)
 
-Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage détaillé, pièges, journal d'octobre à décembre) est dans `archives/NOTES-2026-12-13-complet.md`. Principes à garder pour les chapitres : `docs/PRINCIPES.md`.
+Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage détaillé, pièges, journal d'octobre à décembre) est dans `docs/archive/NOTES-2026-12-13-complet.md`. Principes à garder pour les chapitres : `docs/PRINCIPES.md`.
 
 ## Règles
 1. **Une seule référence** : le dépôt. Jamais de travail sur une copie ancienne ni dans un dossier qu'on ne possède pas.
@@ -27,7 +27,7 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 ## Journal récent
 - 9 déc. (C3, tenir/relâcher) : LB.HERO_T.release (shared/js/16-hero.js) = charge 0,25 s + fatigue 3 / 2,5 / 2 s par difficulté (table commune, plus de DG.hold ni de cap par sort ; Brame : brameFrom par difficulté) ; une fois chargé on relâche jusqu’à la fatigue ; jugement = LB.hero.judgeRelease. Appui refusé inchangé. C2 aligné (fatMax = valeur commune).
 - 2026-12-09 · nettoyage : retrait de 4 fonctions mortes du C3 (bone, knot, ivy, restPose) ; site/ régénéré. Candidats docs/fichiers listés à Kevin, non touchés.
-- 2026-12-09 : BALANCE, PERF-MOBILE et C3-FICHE-MODELE déplacés dans archives/docs (accord Kevin).
+- 2026-12-09 : BALANCE, PERF-MOBILE et C3-FICHE-MODELE déplacés dans docs/archive/docs (accord Kevin).
 - 9 déc. 2026 : C3 P3, tailles de séries recalées sur PHARE_COMBO du C2 (forme I : normal [1],[1,2], difficile [2],[2] ; forme II : normal [2],[2,3], difficile [2,3],[3] ; facile 1). Cause : le C3 tirait 2 à 3 sorts dès le début, avec des sorts de 4 à 6 s. Pauses inchangées. Tonnerre sur tous les contres de P3 (64-sfx.js), plus seulement rages/ultimes.
 - 9 déc. 2026 : C3, voix du chef et des égarés : 16 sons Earshot (sfx3c.py), branchés dans 64-sfx.js sans toucher à la logique ; test ch3-p1/p2 faciles OK (errs []), smoke ch3 n'existe pas (ch1|ch2|all), tests lourds non lancés.
 - 13 déc. : audit performance, aucune fuite mesurée ; scène figée pendant la pause (`LB.still`, 3 chapitres) ; `docs/PRINCIPES.md` ; docs allégées (NOTES, COMMUN, CHANGEMENTS archivés). Détail : `docs/decisions/2026-12-13-audit-perf.md`.

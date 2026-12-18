@@ -32,12 +32,12 @@ Variable `PW_CHROMIUM` : chemin d'un Chromium déjà installé (sinon celui de P
 | `docs/CH2-SPEC.md` | Cahier des charges du Chapitre II (lu par les tests) |
 | `docs/PRINCIPES.md` | Principes communs à garder pour les prochains chapitres (cohérence, sorts et rendu, performance, façon de travailler) |
 | `docs/decisions/` | Décisions détaillées datées (une par fichier) |
-| `archives/docs/AUDIT-2026-10-30.md` | Audit de la documentation (30 octobre 2026) |
+| `docs/archive/docs/AUDIT-2026-10-30.md` | Audit de la documentation (30 octobre 2026) |
 | `docs/DEVLOG-NOTES.md`, `docs/archive/` | Notes de communication (ce que le joueur verra) ; mois archivés |
 | `docs/TEXTES-CH1.md` | Tous les textes FR/EN du Chapitre I (extrait auto) |
 | `chapters/ch2-silent-bells/` | Chapitre II : `src/`, `dist/`, `TEXTES.md` (textes validés, testés), `NOTES.md` |
 | `shared/` | Code commun aux chapitres (`LB.*` : langue, clés, audio), collé à la ligne `@shared` ; voir `shared/NOTES.md` |
-| `archives/` | Texte intégral des entrées archivées (décisions, demandes fermées, inventaire commun) ; ne se lit que sur demande |
+| `docs/archive/` | Texte intégral des entrées archivées (décisions, demandes fermées, inventaire commun) ; ne se lit que sur demande |
 | `chapters/ch1-ember-bridge/src/` | Source découpée (ordre d'assemblage : `src/parts.txt`) |
 | `chapters/ch1-ember-bridge/dist/` | Jeu construit (référence v1.0) |
 | `build/` | Scripts de construction |
