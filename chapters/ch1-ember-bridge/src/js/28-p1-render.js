@@ -202,7 +202,7 @@ function drawDust(){
 /* ===== Ripostes de la phase I (référence ripostes-reference.js, 27/11) : visuel seul — durées, impacts, dégâts et logique inchangés =====
    Réactions de dégâts du Colosse (arrêt sur image = G.hitstop du jeu, éclair à moitié transparent sur sa silhouette, éclats, secousse = G.shake du jeu),
    rage (fissures dans chaque pièce, flammes découpées ; l'ancienne aura de flammes disparaît), fin de rage (il ploie sur ses jambes), crochet bloqué,
-   gestes de lumière du Veilleur (orbe, élan, bague, halo de LB.drawWatcher). Les dessins réutilisables sont dans COLFX (28-boss-body.js). */
+   gestes de lumière du Veilleur (orbe, élan, bague, halo de LB.drawWatcher). Les dessins réutilisables sont dans COLFX (26-boss-body.js). */
 /* Réaction à un coup reçu, par type de coup : d / hold = retour et tenue (s, courbe COLFX.choc), le reste = amplitude à l'impact (rad, unités de pose) :
    lean penché, dx recul, tete tête, plie jambes, dN épaule proche, ff main lointaine, nn main proche, eteint ; fis fissure (fd, fh : sa courbe, keep : reste ensuite),
    fl éclair (0,07 s), ec éclats [nombre, couleurs, vitesse, graine], st étoile d'impact [rayon, durée], pt point d'impact */

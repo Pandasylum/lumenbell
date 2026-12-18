@@ -7,7 +7,7 @@
 const DY3=DECK-452;                 /* maquette -> jeu (vertical) */
 const BELL=[398,150+DY3];           /* la cloche de la maquette : pivot en BELL[1]-18 ; ondes, contres et final partent de là */
 const FANAL3=[68,470+DY3];          /* fanal : socle posé au premier plan, à gauche */
-/* tours de l'ordre (x, sommet, largeur ; repère maquette) : leurs silhouettes sont cuites dans le calque LOIN ; leurs lanternes répondent dans le final (58-p3-belfry-fin.js) */
+/* tours de l'ordre (x, sommet, largeur ; repère maquette) : leurs silhouettes sont cuites dans le calque LOIN ; leurs lanternes répondent dans le final (49-p3-end.js) */
 const TOWERS3=[[74,226,9],[884,238,10],[596,300,5],[196,268,6]];
 const BEL3=(()=>{
   const TAU=6.283185307179586,MW=960,MH=540;
@@ -102,7 +102,7 @@ const BEL3=(()=>{
     c.save();c.clip(CL_P);c.fillStyle='rgba(20,8,30,.45)';c.fill(CL_O);rect(c,-62,66,124,5,'rgba(60,30,24,.55)');rect(c,-62,86,124,3,'rgba(255,226,170,.45)');c.restore();
     tr(c,'M-62 102H62','#f2d8a0',3);c.strokeStyle='#4a2c20';c.lineWidth=2;c.beginPath();c.arc(0,46,8,0,TAU);c.moveTo(0,32);c.lineTo(0,38);c.stroke();
     c.fillStyle='#2a1b24';c.beginPath();c.arc(-ang*14,107,8,0,TAU);c.fill();c.restore()}
-  /* fanal : calque éteint (le final y dessine sa flamme, 58-p3-belfry-fin.js) */
+  /* fanal : calque éteint (le final y dessine sa flamme, 49-p3-end.js) */
   function fanal(c){c.drawImage(L.fanal,0,0,W,H);rect(c,FANAL3[0]-24,FANAL3[1]-84,48,3,'#6e5a82')}
   function draw(c,tm){build();
     c.drawImage(L.ciel,0,0,W,H);

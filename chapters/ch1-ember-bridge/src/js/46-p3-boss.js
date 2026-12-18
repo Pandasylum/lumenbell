@@ -1,5 +1,5 @@
 /* ================= PHASE III : le Colosse du Clocher (rendu et poses seulement) =================
-   Poses et effets de la maquette validée colosse-clocher.js (27/11) : le Colosse de la phase I (COLOSSE, 28-boss-body.js) remplace l'ancienne silhouette ;
+   Poses et effets de la maquette validée colosse-clocher.js (27/11) : le Colosse de la phase I (COLOSSE, 26-boss-body.js) remplace l'ancienne silhouette ;
    marteau à deux mains, boule enchaînée, griffes, charge-piétinement-geyser, souffle et vagues d'ailes en tornades de feu.
    Les images clés sont calées sur les instants d'impact du jeu (R.atk.hits) : timings, dégâts et positions de jeu ne bougent pas.
    Lot 2 (même maquette, scènes 1 à 9) : contres (rayon du sceptre, comètes, cloche et KO auditif, cloche et foudre), cri de rage, ailes rongées, corne brisée.
@@ -312,7 +312,7 @@ function col3Pose(ob){
   return o;
 }
 /* ===== lot 2 : contres, cri de rage, ailes rongées, corne brisée (maquette validée colosse-clocher.js, scènes 1 à 9) =====
-   Les instants viennent du jeu : R_CN (44-p3-belfry-logic.js) pour le coup porté et la cloche, R.dizzy pour la fin du KO, R.hornAt pour la corne. */
+   Les instants viennent du jeu : R_CN (40-p3-logic.js) pour le coup porté et la cloche, R.dizzy pour la fin du KO, R.hornAt pour la corne. */
 const CN3={
   charge:.45,                 /* la lanterne se charge, avant le coup (s) */
   rayon:.07,rayonD:.6,        /* le rayon part avant le coup, durée (s) */
@@ -360,7 +360,7 @@ function col3CnMarteau(u,T){
   const o={...k3keys(u,[[0,K3_ARME],[T-F.arme,K3_ARME],[T,mi,'i'],[T+F.recul,K3_ARME,'o'],[T+.6,K3_ARME],[T+.9,K3_SAISIE],[T+1.3,K3_DOS]])};
   const h=k3enc(o,u-T,1);if(u>T){o.P=[o.P[0]+34*h,o.P[1]-14*h];o.a+=16*h}
   return o}
-/* point d'impact du contre en cours, pour les éclats du coup porté (44-p3-belfry-logic.js) : le marteau pour les contres du marteau */
+/* point d'impact du contre en cours, pour les éclats du coup porté (40-p3-logic.js) : le marteau pour les contres du marteau */
 function col3CibleCn(){const S=COL3.cs,k=COL3.k;if(!k)return null;return S&&S.k==='plant'&&S.kind!=='whip'?k.head.slice():null}
 /* contre des armes, boule enchaînée : le rayon cueille la boule au sol et la lui plante en plein torse ; elle retombe, il la raccroche */
 function col3CnBoule(u,T){

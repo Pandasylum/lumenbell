@@ -59,7 +59,7 @@ function hud(){
 /* ================= spells, anger and final assaults ================= */
 /* rages and final assaults: nothing written on screen (the sound and the attacks tell it); the screen reader gets the name */
 function banner(txt,sub){say(sub?txt+'. '+sub:txt);MUSIC.fx('sting');MUSIC.fx('rumble')}
-/* rages, as in Ember Bridge (shared/js/18-boss-diff.js LB.BOSS_DIFF, 36-p2-foundry-logic.js qTurn / qRage): when the boss's HP has
+/* rages, as in Ember Bridge (shared/js/18-boss-diff.js LB.BOSS_DIFF, 30-p2-logic.js qTurn / qRage): when the boss's HP has
    reached a threshold of S.d.bd.rages (rages3 in phase III), his next turn is a roar (LB.BOSS_RULES.rageDur, rageDur2 for the next ones: shake, flash, sting),
    then his rage spell (the signature spell of the phase), then the second-half patterns; the final assault comes at
    LB.BOSS_RULES.finalHp. The boss bar marks the thresholds (pips underlined, as in Ember Bridge). */
@@ -71,7 +71,7 @@ function rageBanner(n){
   else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns fire rings in turn, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
-/* shard rain (phase I), aligned on Ember Bridge's stone rain (36-p2-foundry-logic.js qRoar / qResolve / qHurt):
+/* shard rain (phase I), aligned on Ember Bridge's stone rain (30-p2-logic.js qRoar / qResolve / qHurt):
    spacing between two shards drawn at random in [lo, hi] s (Normal and Easy .32-.62, Hard .55-.9: the Hard window is
    shorter, so the rhythm is slower), not scaled by the attack speed; in Hard, `grace` s more after the impact (irregular
    rhythm); a shard that hits stuns only `hurt` s. PROVISIONAL, from Ember Bridge. */

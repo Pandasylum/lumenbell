@@ -1,5 +1,5 @@
 /* ================= FIN DU CHAPITRE I : cinématique, plan large des Flèches, plan final =================
-   Portage de la maquette validée par Kevin le 28/11/2026 (« Ok go », v5) : docs/decisions/da/ch1-fin.js. Mêmes temps (table FIN, 44-p3-belfry-logic.js), mêmes poses, même ordre.
+   Portage de la maquette validée par Kevin le 28/11/2026 (« Ok go », v5) : docs/decisions/da/ch1-fin.js. Mêmes temps (table FIN, 40-p3-logic.js), mêmes poses, même ordre.
    Tout est une fonction pure du temps R.fin.t (puis de FIN.fin + R.st au plan final) : aucun état de dessin n'est gardé d'une image à l'autre ; les sons sont dans rFinale.
    Les aides de dessin sont celles du Clocher (k3*, COLFX, BEL3) ; le Colosse, ses ailes et le marteau sont les dessins actuels (COLOSSE.aile, COLOSSE.marteauSeul) : les ailes
    coupées et le marteau lâché restent au sol. Aucun mot d'annonce. Le repère de la maquette (sol à 452) est décalé de DY3, comme tout le décor de la phase III.

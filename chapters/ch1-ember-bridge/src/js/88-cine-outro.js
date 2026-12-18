@@ -1,6 +1,6 @@
 /* Outro de la vraie fin : le lore après la bataille, jusqu'au lien avec Silent Bells. Rejouable depuis le menu une fois débloquée.
    Nouvelle direction artistique (maquette docs/decisions/da/ch1-intro-outro.js, décision 2026-11-28-ch1-intro-outro.md) : mêmes six plans, mêmes durées.
-   Aides de dessin communes : DA (76-cine-intro.js). La statue est calculée une seule fois (au lancement de l'outro), les calques une seule fois. */
+   Aides de dessin communes : DA (80-cine-intro.js). La statue est calculée une seule fois (au lancement de l'outro), les calques une seule fois. */
 const OUTRO=(()=>{
   const cx=LB.cine.mount().cx;   /* cadre commun LB.cine (shared/js/24-cine.js) ; pas de drapeau : rejouée depuis le menu */
   const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village,cam}=DA;
@@ -142,7 +142,7 @@ function oSuite(c,p,t,lt){
   LB.nextCard(c,lt,{n:2,name:'Silent Bells',col:LB.CH_COL[2]});
 }
   const DRAW=[(p,t,lt,st,c)=>oStatue(c,p,t),(p,t,lt,st,c)=>oVal(c,p,t),(p,t,lt,st,c,d)=>oFleches(c,p,t,lt,d),(p,t,lt,st,c)=>oPhare(c,p,t),(p,t,lt,st,c)=>oAube(c,p,t),(p,t,lt,st,c)=>oSuite(c,p,t,lt)];
-  /* bande-son : un seul fichier (sounds/musique-outro.mp3), du début à la fin ou à « Passer » (bandeSon : 64-audio-music.js) */
+  /* bande-son : un seul fichier (sounds/musique-outro.mp3), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-outro');
   return LB.cine.create({key:'outro',onStart:()=>{statue();BEL3.build();SON.start()},onEnd:()=>{SON.stop();STAT=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>DRAW[i](p,t,lt,st,c,s.d)},s))});
 })();
