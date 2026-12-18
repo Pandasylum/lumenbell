@@ -3,8 +3,13 @@
 import sys,pathlib
 a=[x for x in sys.argv[1:] if not x.startswith('--')];cap='--cap' in sys.argv
 R=pathlib.Path(a[0] if a else '/home/user/lumenbell');H=pathlib.Path(__file__).parent;O=pathlib.Path(a[1]) if len(a)>1 else H.parent
-def page(n,reps,end,title):
+def page(n,reps,end,title,fns=()):
   s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8')
+  for st,rr in fns:   # remplacements bornés à une fonction (du nom jusqu'à la fonction suivante)
+    assert s.count('\n'+st)==1,(n,st);i=s.index('\n'+st);j=s.index('\nfunction ',i+5);f=s[i:j]
+    for x,y in rr:
+      assert f.count(x)>=1,(n,st,x);f=f.replace(x,y)
+    s=s[:i]+f+s[j:]
   for x,y in reps:
     assert s.count(x)==1,(n,x,s.count(x));s=s.replace(x,y)
   add=(H/f'c{n}.js').read_text(encoding='utf-8')+'\n'+(H/'bar.js').read_text(encoding='utf-8')+'\n'+('window.__ev=s=>eval(s);' if cap else '')
@@ -13,7 +18,7 @@ def page(n,reps,end,title):
   s=s.replace('<title>','<title>Planche · '+title+' · ',1)
   o=O/(f'sorts-decor-c{n}'+('-cap' if cap else '')+'.html');o.write_text(s,encoding='utf-8');print(o,len(s))
 # ---- C2, phase II (l'Ancien de Rouille) : planche, clous, éclats, chaîne ----
-page(2,[
+if '--c3' not in sys.argv:page(2,[  # --c3 : C3 seul (le C2 est codé en jeu depuis la PR 378, sa planche se construit sur le site d'avant)
  ("function plancheCale(x,y,a,L,al){","function plancheCale(x,y,a,L,al){if(VD.on)return VD.planche(x,y,a,L,al);"),
  ("function clouCale(x,y,a,lit){","function clouCale(x,y,a,lit){if(VD.on)return VD.clou(x,y,a,lit);"),
  ("function sparkM(x,y,k,n,d,col,seed){","function sparkM(x,y,k,n,d,col,seed){if(VD.on)return VD.copeaux(x,y,k,n,d,col,seed);"),
@@ -36,6 +41,13 @@ page(3,[
  ("[[3-j*.6,'rgba(185,207,90,'+(.6-j*.15)+')']]","[[3-j*.6,'rgba('+(VD.on?VDT.filet:'185,207,90')+','+(.6-j*.15)+')']]"),
  ("function vineS(P,w0,w1,front,burn,thorn){","function vineS(P,w0,w1,front,burn,thorn){if(VD.on)return VD.tige(P,w0,w1,front,burn,thorn);"),
  ("Pz([[0,0],[sd*10,-5],[sd*18,0],[sd*10,4]],burn?lerpC(VE[1],'#ffae2a',burn):VE[1]);Pz([[0,0],[sd*10,-5],[sd*18,0]],burn?'#ffd25e':VE[2])","Pz([[0,0],[sd*10,-5],[sd*18,0],[sd*10,4]],burn?lerpC(VE[1],'#ffae2a',burn):VD.on?VDT.feuille[1]:VE[1]);Pz([[0,0],[sd*10,-5],[sd*18,0]],burn?'#ffd25e':VD.on?VDT.feuille[2]:VE[2])"),
+ ("rib(Q,11-i*.6,7,i%2?'#1f160d':'#2b2014','rgba(214,214,160,.3)');line(Q.filter((q,j)=>j%2===0),GREEN(.2+.5*rgm),1.2)","if(VD.on)VD.brin(Q,11-i*.6,7,{back:i%2,sap:.5*rgm});else{rib(Q,11-i*.6,7,i%2?'#1f160d':'#2b2014','rgba(214,214,160,.3)');line(Q.filter((q,j)=>j%2===0),GREEN(.2+.5*rgm),1.2)}"),
  # comparateur : garde automatique (rien de cela ne va dans le jeu)
  ("if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}","if(inwin||(VD.garde&&VD.run))okTh(th,false);else missTh(th)}"),
-],"applyLang();LB.loop.add(loop);","Sorts de décor C3")
+],"applyLang();LB.loop.add(loop);","Sorts de décor C3",[
+ ("function binds(",[("rib(Q,13-i*2,8-i*2,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN((.25+.55*rg)*(.6+.4*beat(t-i*.1))),1.6);for(let j=2;j<Q.length;j+=3)","if(VD.on)return VD.brin(Q,13-i*2,8-i*2,{thorn:1,sap:.55*rg*(.6+.4*beat(t-i*.1))});rib(Q,13-i*2,8-i*2,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN((.25+.55*rg)*(.6+.4*beat(t-i*.1))),1.6);for(let j=2;j<Q.length;j+=3)")]),
+ ("function mound(",[("rib(Q,12-RN(i)*5,5,i%2?'#1f160d':'#2b2014','rgba(214,214,160,.2)');line(","if(VD.on){VD.brin(Q,12-RN(i)*5,5,{back:i%2,sap:.5*rg*(.5+.5*beat(t-i*.06))});continue}rib(Q,12-RN(i)*5,5,i%2?'#1f160d':'#2b2014','rgba(214,214,160,.2)');line(")]),
+ ("function ronceJet(",[("rib(Q,14,7,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.55),1.6);","if(VD.on)VD.brin(Q,14,7,{});else{rib(Q,14,7,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.55),1.6)}"),("'#3a2b19'","(VD.on?VDT.os[1]:'#3a2b19')")]),
+ ("function whip2(",[("rib(Q,12,5,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.5),1.4);","if(VD.on)VD.brin(Q,12,5,{});else{rib(Q,12,5,'#241a10','rgba(214,214,160,.35)');line(Q,GREEN(.5),1.4)}"),("'#3a2b19'","(VD.on?VDT.os[1]:'#3a2b19')")]),
+ ("function ballDraw(",[("rib(P,9-i*.6,3,i%2?'#2e2214':'#3a2b19','rgba(214,214,160,.35)')","(VD.on?VD.brin(P,9-i*.6,3,{back:i%2}):rib(P,9-i*.6,3,i%2?'#2e2214':'#3a2b19','rgba(214,214,160,.35)'))"),("]],'#3a2b19')","]],VD.on?VDT.os[1]:'#3a2b19')")]),
+])

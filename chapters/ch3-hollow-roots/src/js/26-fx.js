@@ -2,6 +2,10 @@
 const INK='#060a04';
 const BK=['#120c07','#2b1e12','#4a3420','#7a5a38'];
 const VE=['#14240a','#4a6e1c','#9cc23a','#e6f8a0'];
+/* Sorts faits d'éléments du bois (Kevin, 18 déc. 2026, planche docs/planches/sorts-decor-c3.html) : écorce, épine, liane et ronces se dessinent comme le décor :
+   tons du tronc et de la mousse, tige sombre, liseré de lune, épines pâles ; plus de contour noir ni de vert fluo ; la sève ne reste que là où elle signale le danger. Réglages : RONCE_FX. */
+const RONCE_FX={sous:'#0b0805',mousse:['#2b3d22','#3d5630','#4f6b3a'],os:['#5a5338','#8f8662','#c9bd94','#e8e0bc'],tige:['#14140a','#2b2a14','#3d3a1c'],sec:['#16110a','#33271a','#4a3a24'],
+  feuille:['#203427','#34493a','#4f6b3a'],traine:[[34,'#0e1a12'],[22,'#1b2a22'],[10,'#34493a'],[3,'rgba(214,214,160,.55)']],filet:'214,214,160'};
 const AMB=['rgba(255,190,80,.5)','#ffae2a','#ffe08a','#fffbea'];
 const HXF=hx,HYF=HY,HS=1,DOMER=LB.DOME_FX.r,PIMP=[HXF+98,HYF-98],KI=SP.p1.riposte.hit;let TN=0;
 function P(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
@@ -43,25 +47,33 @@ function relFx(c,tau,t0){const d=tau-t0;if(d<0||d>.7)return;const u=d/.7;
  if(d<.2){star(X,HXF+DOMER,HYF-60,40*(1-d*4),10,.2,'rgba(255,214,120,.8)',.4)}}
 
 /* plaque d'écorce veinée de sève (Écorce vive) */
-function slab(c,x,y,r,rot,gk){c.save();c.translate(x,y);c.rotate(rot);
- const S=[[-1,-.25],[-.55,-.95],[.25,-1],[1,-.35],[.9,.45],[.2,1],[-.7,.75]].map(p=>[p[0]*r,p[1]*r*.64]);
- P(c,S.map(p=>[p[0]*1.13,p[1]*1.18]),INK);P(c,S,BK[1]);
- P(c,[S[0],S[1],S[2],[r*.05,-r*.08],[-r*.6,r*.02]],BK[2]);P(c,[S[1],S[2],[r*.1,-r*.42],[-r*.45,-r*.36]],BK[3]);
- P(c,[S[3],S[4],S[5],[r*.15,r*.1]],'rgba(6,4,2,.55)');
- c.strokeStyle='rgba(8,5,2,.75)';c.lineWidth=1.4;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-r*.75+i*r*.4,-r*.45);c.lineTo(-r*.68+i*r*.42,r*.42);c.stroke()}
- c.lineJoin='miter';c.lineCap='round';[[5.5,VE[1]],[2.6,VE[2]],[1,VE[3]]].forEach(([w,col])=>{c.strokeStyle=col;c.lineWidth=w*(.5+.5*gk);c.beginPath();c.moveTo(-r*.72,-r*.05);c.lineTo(-r*.2,r*.1);c.lineTo(r*.12,-r*.28);c.lineTo(r*.6,-r*.1);c.moveTo(-r*.2,r*.1);c.lineTo(r*.04,r*.44);c.moveTo(r*.12,-r*.28);c.lineTo(r*.02,-r*.55);c.stroke()});
- c.restore()}
-function slabBits(c,x0,y0,d,seed,al){const r=rndS(seed);for(let i=0;i<4;i++){const vx=(r()-.3)*170,vy=-80-r()*120,tm=Math.min(d,.55),gx=x0+vx*tm,gy=Math.min(HYF+6-i*2,y0+vy*tm+700*tm*tm),rot=r()*6+tm*9*(i%2?1:-1);
- c.save();c.globalAlpha=al;c.translate(gx,gy);c.rotate(rot);const s=14+r()*8;P(c,[[-s,-s*.5],[s*.2,-s*.7],[s,-s*.1],[s*.4,s*.6],[-s*.7,s*.4]],INK);P(c,[[-s*.85,-s*.4],[s*.2,-s*.58],[s*.85,-s*.1],[s*.35,s*.48],[-s*.6,s*.3]],BK[2]);c.strokeStyle=VE[2];c.lineWidth=1.6;c.beginPath();c.moveTo(-s*.5,0);c.lineTo(s*.4,-s*.1);c.stroke();c.restore()}}
+function slab(c,x,y,r,rot,gk){const T=RONCE_FX;c.save();c.translate(x,y);c.rotate(rot);
+  const S=[[-1,-.2],[-.78,-.7],[-.5,-.98],[-.05,-.86],[.3,-1],[.72,-.74],[1,-.3],[.86,.32],[.6,.56],[.22,1],[-.3,.8],[-.72,.86],[-.94,.3]].map(p=>[p[0]*r,p[1]*r*.64]);
+  P(c,S.map(p=>[p[0]+r*.05,p[1]+r*.11]),T.sous);P(c,S,BK[1]);
+  P(c,[S[0],S[1],S[2],S[3],S[4],S[5],[r*.5,-r*.2],[r*.1,-r*.3],[-r*.3,-r*.12],[-r*.7,-r*.04]],BK[2]);   /* face tournée vers la lune */
+  P(c,[S[1],S[2],S[3],[-r*.2,-r*.38],[-r*.6,-r*.3]],BK[3]);P(c,[S[4],S[5],[r*.52,-r*.34],[r*.3,-r*.44]],BK[3]);
+  P(c,[S[7],S[8],S[9],[r*.16,r*.3],[r*.6,r*.1]],'rgba(6,4,2,.5)');
+  for(let i=0;i<5;i++){const u=-.72+i*.36,w=r*(.03+.02*(i%2));P(c,[[u*r-w,-r*.5],[u*r+w,-r*.46],[u*r+w*2.2+r*.05,r*.1],[u*r+w+r*.02,r*.5],[u*r-w*.6+r*.03,r*.12]],'rgba(8,5,2,.62)')}   /* sillons de l'écorce */
+  P(c,[[-r*.82,-r*.36],[-r*.5,-r*.6],[-r*.2,-r*.5],[-r*.34,-r*.3],[-r*.62,-r*.22]],T.mousse[1]);P(c,[[-r*.76,-r*.4],[-r*.5,-r*.56],[-r*.3,-r*.48],[-r*.5,-r*.4]],T.mousse[2]);   /* mousse */
+  P(c,[[r*.3,r*.2],[r*.56,r*.12],[r*.6,r*.34],[r*.36,r*.42]],T.mousse[0]);
+  c.strokeStyle=DEC.RIM(.55);c.lineWidth=Math.max(1,r*.045);c.lineJoin='round';c.beginPath();for(let i=0;i<=5;i++)i?c.lineTo(S[i][0],S[i][1]):c.moveTo(S[i][0],S[i][1]);c.stroke();   /* liseré de lune */
+  if(gk>0){const o=c.globalAlpha;c.globalAlpha=o*Math.min(1,gk);c.lineCap='round';[[r*.075,VE[1]],[r*.04,VE[2]],[r*.014,VE[3]]].forEach(([w,col])=>{c.strokeStyle=col;c.lineWidth=Math.max(.8,w*(.5+.5*gk));c.beginPath();c.moveTo(-r*.34,r*.02);c.lineTo(-r*.06,r*.12);c.lineTo(r*.14,-r*.12);c.lineTo(r*.4,-r*.04);c.stroke()});c.globalAlpha=o}   /* la fente de sève */
+  c.restore()}
+function slabBits(c,x0,y0,d,seed,al){const r=rndS(seed),T=RONCE_FX;for(let i=0;i<4;i++){const vx=(r()-.3)*170,vy=-80-r()*120,tm=Math.min(d,.55),gx=x0+vx*tm,gy=Math.min(HYF+6-i*2,y0+vy*tm+700*tm*tm),rot=r()*6+tm*9*(i%2?1:-1);
+  c.save();c.globalAlpha=al;c.translate(gx,gy);c.rotate(rot);const s=14+r()*8,Q=[[-s*.85,-s*.4],[-s*.2,-s*.62],[s*.3,-s*.5],[s*.85,-s*.1],[s*.35,s*.48],[-s*.2,s*.36],[-s*.6,s*.3]];
+  P(c,Q.map(p=>[p[0]+1.2,p[1]+2]),T.sous);P(c,Q,BK[1]);P(c,[Q[0],Q[1],Q[2],Q[3],[s*.2,-s*.1],[-s*.5,-s*.05]],BK[2]);P(c,[[-s*.5,-s*.3],[-s*.1,-s*.5],[s*.1,-s*.34],[-s*.3,-s*.2]],T.mousse[1]);
+  c.strokeStyle=DEC.RIM(.5);c.lineWidth=1;c.beginPath();c.moveTo(Q[0][0],Q[0][1]);c.lineTo(Q[1][0],Q[1][1]);c.lineTo(Q[2][0],Q[2][1]);c.stroke();c.restore()}}
 /* épine : base d'écorce, crochet, pointe de sève qui luit */
-function thorn2(c,x,y,ang,s,al,amber){c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.globalAlpha*=al==null?1:al;
- const O=[[-28,-10],[-8,-8],[10,-5],[22,-3],[32,2],[18,3],[0,8],[-20,10],[-30,4]];
- P(c,O.map(p=>[p[0]*1.08,p[1]*1.4]),amber?'rgba(255,190,80,.55)':INK);P(c,O,amber?AMB[1]:BK[2]);
- P(c,[[-28,-10],[-8,-8],[10,-5],[22,-3],[32,2],[12,-1],[-6,-3],[-24,-4]],amber?AMB[2]:BK[3]);
- P(c,[[-20,10],[0,8],[18,3],[32,2],[10,5],[-8,7]],amber?'#c9701c':BK[0]);
- P(c,[[14,-3.4],[32,2],[13,3.4],[17,0]],amber?AMB[3]:VE[2]);P(c,[[22,-1.6],[32,2],[22,2.4],[25,.4]],amber?'#fff':VE[3]);
- c.strokeStyle=amber?'rgba(255,251,234,.8)':'rgba(8,5,2,.6)';c.lineWidth=1.2;c.beginPath();c.moveTo(-24,-1);c.lineTo(6,0);c.stroke();
- c.restore();if(!amber){X.save();X.globalCompositeOperation='screen';gl(X,x+Math.cos(ang)*30*s,y+Math.sin(ang)*30*s,16*s,'185,207,90',.55*(al==null?1:al));X.restore()}}
+function thorn2(c,x,y,ang,s,al,amber){const T=RONCE_FX,O=amber?['#c9701c',AMB[1],AMB[2],AMB[3]]:T.os;c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.globalAlpha*=al==null?1:al;
+  P(c,[[-31,-7],[-25,-12],[-15,-11],[-12,0],[-15,11],[-25,13],[-32,7],[-28,1]],amber?'#8a4a12':T.tige[0]);P(c,[[-30,-7],[-25,-11],[-15,-10],[-13,-2],[-27,-1]],amber?AMB[1]:T.tige[2]);   /* moignon arraché */
+  P(c,[[-17,-9.5],[-4,-8.2],[10,-5.6],[22,-2],[34,4],[21,3.4],[8,5.6],[-5,8.6],[-18,10]],O[0]);   /* dessous, dans l'ombre */
+  P(c,[[-17,-9.5],[-4,-8.2],[10,-5.6],[22,-2],[34,4],[20,1.2],[7,1.6],[-6,2.6],[-17,3]],O[1]);
+  P(c,[[-16,-9],[-4,-7.8],[10,-5.2],[22,-1.7],[31,2.6],[18,-1.6],[5,-3],[-8,-4],[-16,-4.6]],O[2]);
+  P(c,[[-12,-8.4],[-2,-7.4],[10,-5],[19,-2.4],[8,-4.4],[-4,-5.8]],O[3]);
+  if(amber)P(c,[[24,-.6],[34,4],[23,2.6]],'#fff');
+  else{P(c,[[23,-1.4],[34,4],[22,3.2],[25.5,1]],VE[2]);P(c,[[28,1.4],[34,4],[27.6,3.3]],VE[3])}   /* la goutte de sève : le danger */
+  c.strokeStyle=amber?'rgba(255,251,234,.8)':DEC.RIM(.5);c.lineWidth=1;c.lineCap='round';c.beginPath();c.moveTo(-29,-7.4);c.lineTo(-25,-11.4);c.lineTo(-16,-10.4);c.stroke();
+  c.restore()}
 /* rose : pâle, pétales en trois couronnes, aucune lueur verte (elle ne blesse pas) ; w = fanée */
 function rose2(c,x,y,rot,s,w,al){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.globalAlpha*=al==null?1:al;
  if(w<.5){const g=c.createRadialGradient(0,0,0,0,0,30);g.addColorStop(0,'rgba(255,244,236,'+.35*(1-w*2)+')');g.addColorStop(1,'rgba(255,244,236,0)');c.fillStyle=g;c.fillRect(-30,-30,60,60)}
@@ -75,11 +87,13 @@ function rose2(c,x,y,rot,s,w,al){c.save();c.translate(x,y);c.rotate(rot);c.scale
 function petalsFall(c,x,y,d,seed,cols){if(d<0||d>1.2)return;const r=rndS(seed);for(let i=0;i<7;i++){const vx=(r()-.5)*70,tm=d,px=x+vx*tm+Math.sin(tm*6+i)*8,py=Math.min(HYF+4,y+20*tm+90*tm*tm*r());
  c.save();c.globalAlpha=d>.8?1-(d-.8)/.4:1;c.translate(px,py);c.rotate(tm*4+i);c.fillStyle=cols[i%cols.length];c.beginPath();c.ellipse(0,0,4.5,2.4,0,0,7);c.fill();c.restore()}}
 /* liane : corde de vigne épaisse, feuilles et épines */
-function liana(c,pts,al,dry){c.save();c.globalAlpha=al==null?1:al;strk(c,pts,[[9,INK],[6,dry?'#3a2c18':'#2c4318'],[3.2,dry?'#5a4426':'#5f8a2a'],[1.1,dry?'#7a6038':'#b9cf5a']]);
- let acc=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=L;if(acc>24){acc=0;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),sd=i%2?1:-1,nx=-Math.sin(an)*sd,ny=Math.cos(an)*sd;
-  P(c,[[b[0],b[1]],[b[0]+nx*9+Math.cos(an)*6,b[1]+ny*9+Math.sin(an)*6],[b[0]+nx*4+Math.cos(an)*12,b[1]+ny*4+Math.sin(an)*12]],dry?'#4a3a22':'#3f6a24');
-  P(c,[[b[0],b[1]],[b[0]+nx*6+Math.cos(an)*6,b[1]+ny*6+Math.sin(an)*6],[b[0]+nx*2+Math.cos(an)*10,b[1]+ny*2+Math.sin(an)*10]],dry?'#6a5434':'#86ad3c');
-  P(c,[[b[0]-Math.cos(an)*3,b[1]-Math.sin(an)*3],[b[0]-nx*7,b[1]-ny*7],[b[0]+Math.cos(an)*3,b[1]+Math.sin(an)*3]],BK[2])}}c.restore()}
+function liana(c,pts,al,dry){const T=RONCE_FX,G=dry?T.sec:T.tige;c.save();c.globalAlpha=al==null?1:al;strk(c,pts,[[7.5,G[0]],[5,G[1]],[2.2,G[2]]]);
+  strk(c,pts.map(p=>[p[0]-.6,p[1]-2]),[[1.1,DEC.RIM(dry?.22:.5)]]);
+  let acc=0,n=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=L;if(acc>20){acc=0;n++;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),sd=n%2?1:-1,nx=-Math.sin(an)*sd,ny=Math.cos(an)*sd,cx=Math.cos(an),cy=Math.sin(an);
+    if(n%3===0){P(c,[[b[0]-cx*2,b[1]-cy*2],[b[0]+nx*11+cx*5,b[1]+ny*11+cy*5],[b[0]+nx*12+cx*13,b[1]+ny*12+cy*13],[b[0]+nx*3+cx*11,b[1]+ny*3+cy*11]],dry?'#3a2c18':T.feuille[0]);
+      P(c,[[b[0],b[1]],[b[0]+nx*8+cx*6,b[1]+ny*8+cy*6],[b[0]+nx*10+cx*12,b[1]+ny*10+cy*12]],dry?'#5a4426':T.feuille[sd>0?1:2])}
+    else P(c,[[b[0]-cx*3.2,b[1]-cy*3.2],[b[0]+nx*10+cx*3,b[1]+ny*10+cy*3],[b[0]+cx*3.2,b[1]+cy*3.2]],dry?'#8a7c5c':T.os[2])}}
+  c.restore()}
 /* ronce : tiges tordues qui jaillissent d'une fente du sol, crochets, liseré vert côté lumière ; h hauteur (0..1), ph balancement */
 function ronce(c,x,y,h,ph,seed,burn){if(h<=0)return;const r=rndS(seed);c.save();c.translate(x,y);
  c.fillStyle='#0a0704';c.beginPath();c.ellipse(0,1,30,6,0,0,7);c.fill();
@@ -220,3 +234,14 @@ function sleeper(c,x,y,s,t,k,al){const cl3=VCL[(k||0)%3],br=1+.04*Math.sin(t*2.2
  P(c,[[36,-12],[39,-19],[46,-19],[48,-13],[44,-9]],'#d9b08a');P(c,[[36,-12],[39,-19],[42,-19],[40,-12]],'#c69a74');
  c.strokeStyle='#3a2616';c.lineWidth=1;c.beginPath();c.moveTo(41,-15.5);c.quadraticCurveTo(43,-14.5,45,-15.6);c.stroke();
  c.restore()}
+/* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.
+   Plus de brun chaud ni de filet vert permanent : la sève ne court que pendant la rage (o.sap). o.back : brin de l'arrière (plus sombre, liseré discret) ; o.thorn : épines le long du brin */
+function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const A=[],B=[];let sa=0,sb=0;
+  for(let i=0;i<L;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(L-1))/2;A.push([Q[i][0]-dy/l*w,Q[i][1]+dx/l*w]);B.push([Q[i][0]+dy/l*w,Q[i][1]-dx/l*w]);sa+=A[i][1];sb+=B[i][1]}
+  const U=sb<sa?B:A;
+  P(X,A.concat(B.slice().reverse()),o.back?T.tige[0]:T.tige[1]);P(X,U.concat(Q.slice().reverse()),o.back?T.tige[1]:T.tige[2]);
+  if(!o.back)for(let i=1;i<L-2;i+=3){const p=Q[i],q=Q[i+2];strk(X,[[p[0],p[1]+1],[q[0],q[1]+1.5]],[[1,'rgba(6,5,2,.45)']])}   /* touches d'écorce */
+  strk(X,U,[[o.back?1:1.5,DEC.RIM(o.back?.16:.5)]]);
+  if(o.sap>0)strk(X,Q,[[1.3,'rgba(185,207,90,'+Math.min(1,o.sap)+')']]);
+  if(o.thorn)for(let j=2;j<L-1;j+=3){const p=Q[j],q=Q[j+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),cx=Math.cos(an),cy=Math.sin(an),u=U[j],nx=u[0]-p[0],ny=u[1]-p[1],nl=Math.hypot(nx,ny)||1,tp=[u[0]+nx/nl*10+cx*4,u[1]+ny/nl*10+cy*4];
+    P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0]+cx*3.5,u[1]+cy*3.5]],T.os[1]);P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0],u[1]]],T.os[2])}}
