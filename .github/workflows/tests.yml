@@ -8,11 +8,15 @@ on:
     paths-ignore:
       # Documentation seule : pas de CI. Les .md lus par un test ou un build ne sont PAS listes
       # (docs/CH2-SPEC.md, chapters/ch2-silent-bells/TEXTES.md) et declenchent donc la CI.
-      # docs/** est ignore sauf docs/CH2-SPEC.md (exclusion « ! » placee apres le motif large).
+      # docs/** est ignore sauf docs/CH2-SPEC.md et docs/textes/** (lus par un test) : exclusions « ! » placees apres le motif large.
       - '*.md'
       - 'docs/**'
       - '!docs/CH2-SPEC.md'
+      - '!docs/textes/**'
       - 'chapters/*/NOTES.md'
+      - 'chapters/*/CLAUDE.md'
+      - 'chapters/*/SONS.md'
+      - 'shared/CLAUDE.md'
       - 'shared/NOTES.md'
       - 'site/NOTES.md'
       - 'docs/AUDIT-*.md'
@@ -22,7 +26,6 @@ on:
       - 'docs/LORE.md'
       - 'docs/TEXTES-CH1.md'
       - 'docs/decisions/**'
-      - 'archives/**'
   workflow_dispatch:
     inputs:
       scopes:

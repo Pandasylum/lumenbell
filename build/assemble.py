@@ -44,7 +44,7 @@ SOUND_DIR = SHARED_DIR / "sounds"  # sons communs : integres par build/build_cha
 
 def _no_stray(base, listed):
     stray = [f.relative_to(ROOT).as_posix() for f in base.rglob("*")
-             if f.is_file() and f.name != "parts.txt" and f.name != "NOTES.md"
+             if f.is_file() and f.name not in ("parts.txt", "NOTES.md", "CLAUDE.md")
              and SVG_DIR not in f.parents and SOUND_DIR not in f.parents and f != GATE_CSS
              and f.relative_to(ROOT).as_posix() not in listed]
     assert not stray, f"morceaux absents de {base.relative_to(ROOT).as_posix()}/parts.txt : {stray}"
