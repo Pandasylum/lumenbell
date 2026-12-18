@@ -10,7 +10,7 @@
 const VB={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},
   sol:{vie:[.5,.95],glisse:.15},
   coup:{k:1.3},
-  cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],cible:[BX-62,DECK-58]},
+  cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],cible:ORB_T},
   blesse2:{sy:0,damp:11},
   fendu:{vie:.3,haut:[14,-128],bas:[34,70]},
   ferme:{jet:.22,faille:.3},
@@ -43,7 +43,7 @@ function parades(L){for(const r of L){if(r.x>PX+260)continue;const u=1-r.life/r.
   ctx.save();ctx.globalAlpha=1-u;COLFX.etoile(ctx,r.x,r.y,24+90*u,8,u*1.5,'#ffe9a0',.38);COLFX.etoile(ctx,r.x,r.y,10+40*u,8,-u,'#fffbea',.4);ctx.restore()}}
 /* ---- coup porté d'un contre : le contact de la phase III (k3contact : étoile courte, éclats de lumière et de pierre qui retombent) ; R = ligne de COL_H ---- */
 function coup(x,y,u,R,sc){k3contact(ctx,[x,y],u,R.st[0]*VB.coup.k*sc,R.ec[3],CN3_COUPS)}
-/* ---- contre du souffle : trois comètes de la lanterne à la jambe (celles du contre du souffle en phase III), le Veilleur reste à sa place ---- */
+/* ---- contre du souffle : trois comètes de la lanterne au torse (celles du contre du souffle en phase III), le Veilleur reste à sa place ---- */
 let cm={t:9,mark:0};
 function cometes(){const b=G.boss,C=VB.cometes;if(b.s==='fl_stab'){cm.t=b.t;cm.mark=G.time;cm.bt=b.t}else if(cm.t<2)cm.t=cm.bt+(G.time-cm.mark);if(cm.t>1.4)return;
   const A=cm.A=(b.s==='fl_stab'&&WL)?WL.slice():(cm.A||WL||[PX+48,DECK-166]),t=cm.t,tmm=tm();
@@ -85,6 +85,7 @@ const OUT={
     A.drawJets();if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu()},
   drawRock(){const b=G.boss;A.drawRock();if(b.s==='rk_j'&&b.t<VB.ferme.faille)faille(RKX[b.rki||0],1-b.t/VB.ferme.faille,tm())}
 };
+const lh=legHit;legHit=function(){const n=G.sparks.length;lh.apply(this,arguments);if(vOn){G.wound=0;for(let i=n;i<G.sparks.length;i++){G.sparks[i].x+=ORB_T[0]-(BX-62);G.sparks[i].y+=ORB_T[1]-(DECK-58)}}};
 const rr=resolveRock;resolveRock=function(){EV.push({k:'pierre',x:RK[0],y:RK[1],t0:G.time});if(EV.length>6)EV.shift();return rr.apply(this,arguments)};
 /* points du rendu lus par les remplacements de texte de build.py */
 const PT={tip:null,on,nuit,blesse,coup,face:()=>[colMouthW[0]-(G.ix||0)+2,colMouthW[1]-10]};window.__vfxP=PT;

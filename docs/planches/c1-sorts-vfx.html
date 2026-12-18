@@ -3467,7 +3467,7 @@ function drawRpEvents(rig,toW,X0,Y0,s){
       if(!reduce)COLFX.eclats(ctx,x,y,u,18,['#ffe9a0','#dcae5c','#fff6d8'],230,5,DECK+4);
     }else if(e.k==='hit'){
       const R=COL_H[e.kind];
-      if(!e.p)e.p=R.pt==='coeur'?toW(rig.coeur):R.pt==='gueule'?toW(rig.gueule):toW([-20,-53]);
+      if(!e.p)e.p=(R.pt==='coeur'||(window.__vfxP.on()&&R.pt==='jambe'))?toW(rig.coeur):R.pt==='gueule'?toW(rig.gueule):toW([-20,-53]);
       const x=e.p[0],y=e.p[1];
       if(window.__vfxP.on())window.__vfxP.coup(x,y,u,R,sc);else if(u<R.st[1]){const v=u/R.st[1];COLFX.etoile(ctx,x,y,R.st[0]*sc*(.5+v*.5)*(1-v*.6),10,.2,'#ffd66a',.4);COLFX.etoile(ctx,x,y,R.st[0]*.55*sc*(1-v),10,.5,'#fffbea')}
       if(!reduce)COLFX.eclats(ctx,x,y,u,R.ec[0],R.ec[1],R.ec[2],R.ec[3],DECK+4);
@@ -4389,7 +4389,7 @@ function fdCr1(t,sw){
   const G_=rot(X-52,Y-46,tour),C=rot(X,Y,tour),bord=(dx,dy)=>[X+dx*Math.cos(bal)-dy*Math.sin(bal),Y+dx*Math.sin(bal)+dy*Math.cos(bal)];
   const A=[X-48,175],Bp=[X+48,175],cab=[[Bp,w<0?bord(52,-46):P,1]];
   if(w<0)cab.push([A,bord(-52,-46),1]);else{const s_=Math.sin(w*9)*.5*Math.exp(-w*1.5);cab.push([A,[X-48+Math.sin(s_)*34,175+Math.cos(s_)*34],0]);cab.push([G_,[G_[0],G_[1]+34],0])}
-  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:t>1.1&&(t<90||window.__vfxP.on()),filet:0,bec:rot(X-66*S-12,Y-40,tour),bump:[X+58,Y+6],cut:[X-50,Y-68]};
+  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:t>1.1&&t<(window.__vfxP.on()?5:90),filet:0,bec:rot(X-66*S-12,Y-40,tour),bump:[X+58,Y+6],cut:[X-50,Y-68]};
 }
 function fdCr2(t){
   const B_=1.75,T=2.5,S=.86;
@@ -4398,7 +4398,7 @@ function fdCr2(t){
   const Bp=[X+48,175],A=[X-48,175],P=[Bp[0]+Math.sin(phi)*102,Bp[1]+Math.cos(phi)*102],pend=-.85-phi;
   const centre=a=>[P[0]-52*Math.cos(a)-46*Math.sin(a),P[1]-52*Math.sin(a)+46*Math.cos(a)];
   const cab=[[A,[A[0],209],0],[Bp,t<T?P:[Bp[0]+Math.sin((t-T)*9)*8*Math.exp(-(t-T)*1.5),211],t<T?1:0]];
-  return {X,Y:300,cab,cuve:t<T?{C:centre(pend),ang:pend,S,plein:false}:null,devant:t>1.1&&(t<90||window.__vfxP.on()),filet:0,centre,pend,bump:[X+58,306],cut:[X+49,219]};
+  return {X,Y:300,cab,cuve:t<T?{C:centre(pend),ang:pend,S,plein:false}:null,devant:t>1.1&&t<(window.__vfxP.on()?5.05:90),filet:0,centre,pend,bump:[X+58,306],cut:[X+49,219]};
 }
 function fdCrGeo(tt){
   if(QR.rg&&Q.cn)return QR.rg===1?fdCr1(fdRef(Q.cn)):fdCr2(fdRef(Q.cn));
@@ -4478,7 +4478,7 @@ function fdFx2(c,t,tt,g,F0,K,LF){
 function fdCroissant(c,x,y,a,R,col,ep){const p=[];for(let i=0;i<=10;i++){const q=a-1.15+2.3*i/10;p.push([x+Math.cos(q)*R,y+Math.sin(q)*R])}
   const bx=x-Math.cos(a)*R*ep,by=y-Math.sin(a)*R*ep;for(let i=10;i>=0;i--){const q=a-1.15+2.3*i/10;p.push([bx+Math.cos(q)*R*.78,by+Math.sin(q)*R*.78])}COLFX.poly(c,p,col)}
 function fdRipFx(){
-  const c0=Q.cn,g=QR.geo;if(window.__vfxP.on()&&g&&g.devant&&!(c0&&QR.rg&&QR.front)){ctx.save();ctx.translate(0,fdFY());ctx.scale(FD.ZW,FD.ZW);fdCrDraw(ctx,g);ctx.restore();return}if(!c0||!QR.rg||!g||!QR.front)return;
+  const c0=Q.cn,g=QR.geo;if(!c0||!QR.rg||!g||!QR.front)return;
   const t=fdRef(c0),tt=reduce?0:Q.time;
   ctx.save();ctx.translate(0,fdFY());ctx.scale(FD.ZW,FD.ZW);
   if(g.devant)fdCrDraw(ctx,g);
@@ -7252,7 +7252,7 @@ function frame(now){
 const VB={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},
   sol:{vie:[.5,.95],glisse:.15},
   coup:{k:1.3},
-  cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],cible:[BX-62,DECK-58]},
+  cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],cible:ORB_T},
   blesse2:{sy:0,damp:11},
   fendu:{vie:.3,haut:[14,-128],bas:[34,70]},
   ferme:{jet:.22,faille:.3},
@@ -7285,7 +7285,7 @@ function parades(L){for(const r of L){if(r.x>PX+260)continue;const u=1-r.life/r.
   ctx.save();ctx.globalAlpha=1-u;COLFX.etoile(ctx,r.x,r.y,24+90*u,8,u*1.5,'#ffe9a0',.38);COLFX.etoile(ctx,r.x,r.y,10+40*u,8,-u,'#fffbea',.4);ctx.restore()}}
 /* ---- coup porté d'un contre : le contact de la phase III (k3contact : étoile courte, éclats de lumière et de pierre qui retombent) ; R = ligne de COL_H ---- */
 function coup(x,y,u,R,sc){k3contact(ctx,[x,y],u,R.st[0]*VB.coup.k*sc,R.ec[3],CN3_COUPS)}
-/* ---- contre du souffle : trois comètes de la lanterne à la jambe (celles du contre du souffle en phase III), le Veilleur reste à sa place ---- */
+/* ---- contre du souffle : trois comètes de la lanterne au torse (celles du contre du souffle en phase III), le Veilleur reste à sa place ---- */
 let cm={t:9,mark:0};
 function cometes(){const b=G.boss,C=VB.cometes;if(b.s==='fl_stab'){cm.t=b.t;cm.mark=G.time;cm.bt=b.t}else if(cm.t<2)cm.t=cm.bt+(G.time-cm.mark);if(cm.t>1.4)return;
   const A=cm.A=(b.s==='fl_stab'&&WL)?WL.slice():(cm.A||WL||[PX+48,DECK-166]),t=cm.t,tmm=tm();
@@ -7327,6 +7327,7 @@ const OUT={
     A.drawJets();if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu()},
   drawRock(){const b=G.boss;A.drawRock();if(b.s==='rk_j'&&b.t<VB.ferme.faille)faille(RKX[b.rki||0],1-b.t/VB.ferme.faille,tm())}
 };
+const lh=legHit;legHit=function(){const n=G.sparks.length;lh.apply(this,arguments);if(vOn){G.wound=0;for(let i=n;i<G.sparks.length;i++){G.sparks[i].x+=ORB_T[0]-(BX-62);G.sparks[i].y+=ORB_T[1]-(DECK-58)}}};
 const rr=resolveRock;resolveRock=function(){EV.push({k:'pierre',x:RK[0],y:RK[1],t0:G.time});if(EV.length>6)EV.shift();return rr.apply(this,arguments)};
 /* points du rendu lus par les remplacements de texte de build.py */
 const PT={tip:null,on,nuit,blesse,coup,face:()=>[colMouthW[0]-(G.ix||0)+2,colMouthW[1]-10]};window.__vfxP=PT;

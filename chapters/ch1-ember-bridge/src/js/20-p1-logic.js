@@ -35,8 +35,8 @@ function resolveStrike(){
 }
 function headHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_BLOCK,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();ring(HEAD[0],HEAD[1]);
-  burst(HEAD[0],HEAD[1],22,['#ffffff','#ffc15a','#ff7a2b']);
+  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_BLOCK,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();
+  burst(colFace()[0]+(G.ix||0),colFace()[1],22,['#ffffff','#ffc15a','#ff7a2b']);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='stagger';b.t=0;b.stagT=0}
 }
@@ -118,7 +118,6 @@ function startOrb(){
 function orbHit(){
   const b=G.boss;
   G.bhp=Math.max(0,G.bhp-pfDmg(DMG_ORB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
-  ring(ORB_T[0],ORB_T[1]);
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
@@ -160,12 +159,13 @@ function resolveFlame(){
     if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
   }
 }
+/* contre du souffle : les comètes de la lanterne frappent le torse (le Veilleur ne quitte plus sa place ; l'état fl_stab et ses durées sont gardés) */
 function legHit(){
   const b=G.boss;
-  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_STAB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;G.wound=1.6;
-  burst(BX-62,DECK-58,26,['#ffc15a','#ff7a2b','#ffffff']);
+  G.bhp=Math.max(0,G.bhp-pfDmg(DMG_STAB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;
+  burst(ORB_T[0],ORB_T[1],26,['#ffc15a','#ff7a2b','#ffffff']);
   sRock();cry1(false);
-  for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:BX-62+rand(-14,14),y:DECK-58,vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
+  for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:ORB_T[0]+rand(-14,14),y:ORB_T[1],vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1;say(_(`The lantern flares: the Colossus's leg goes dark.`,`La lanterne éclate : la jambe du Colosse noircit.`))}
 }
@@ -224,6 +224,7 @@ function resolveRock(){
   const F=G.fy;
   const warded=blocked();
   F.ok[F.i]=warded;
+  G.pierre={x:RK[0],y:RK[1],t0:G.time};
   burst(RK[0],RK[1],warded?20:34,['#ff9a3c','#ffc15a','#6b5a63','#ffffff']);
   if(warded){blockSuccess(RK[0],RK[1]);say(_('Rock blocked.','Rocher bloqué.'))}
   else{F.miss++;hurtPlayer()}
@@ -335,12 +336,8 @@ function step(dt){
   else if(p.s==='stab'&&p.t>=.3){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
   else if(p.s==='ring'&&p.t>=T.ringAt+.55){p.s='ready';p.t=0}
-  if(p.s==='dash')p.x=PX+(STAB_X-PX)*eo(clamp01(p.t/T.dash));
-  else if(p.s==='stab')p.x=STAB_X;
-  else if(p.s==='back')p.x=STAB_X-(STAB_X-PX)*es(clamp01(p.t/T.back));
-  else if(p.s==='final')p.x=p.t<2.9?PX:PX+(HOLE_X-PX)*es(clamp01((p.t-2.9)/.6));
+  if(p.s==='final')p.x=p.t<2.9?PX:PX+(HOLE_X-PX)*es(clamp01((p.t-2.9)/.6));
   else p.x=PX;
-  if(p.s==='dash')G.sparks.push({x:p.x,y:DECK-3,vx:rand(-60,-10),vy:-rand(10,60),g:200,life:.4,max:.4,col:'#9a8a9e',sz:rand(2,4)});
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
     snd('orbe',1,{rate:.8});
