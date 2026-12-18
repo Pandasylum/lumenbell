@@ -7,9 +7,9 @@ Référence de la série : le rendu, les valeurs et les timings du C1 font foi. 
 - Cinématiques `SC` et `DRAW` ; difficulté sur `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`).
 
 ## Fichiers (`src/js/`)
-- Cœur : `00-core`, `08-state`, `12-effects`, `84-loop`, `72-boot`.
-- P1 : `16-p1-bridge-logic`, `20-p1-bridge-decor`, `32-p1-bridge-render`. P2 : `36`, `40`. P3 : `44` à `58`.
-- Héros et boss : `24-hero-draw`, `28-boss-body`. UI et textes : `60-ui-menu`, `68-texts-ui`. Son : `04-audio-sfx`, `64-audio-music`. Cinés : `76`, `80`.
+- Cœur : `02-core`, `08-state`, `10-effects`, `96-loop`, `72-boot`.
+- P1 : `20-p1-logic`, `22-p1-decor`, `28-p1-render`. P2 : `30-p2-logic`, `38-p2-render`. P3 : `40` à `49` (`40-p3-logic`…`49-p3-end`).
+- Héros et boss : `24-hero-draw`, `26-boss-body`. UI et textes : `60-menu`, `70-texts`. Son : `04-sfx`, `64-music`. Cinés : `80-cine-intro`, `88-cine-outro`.
 - Ordre d'assemblage : `src/parts.txt` (tout fichier doit y figurer).
 
 ## Tests

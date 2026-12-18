@@ -224,7 +224,7 @@ const CINE=(()=>{
   ];
   /* plans : dessinés par les fonctions de DA, sur le contexte du cadre (repère 960 x 540) */
   const DRAW=[(p,t,lt,st,c)=>DA.iMont(c,p,t),(p,t,lt,st,c)=>DA.iVal(c,p,t),(p,t,lt,st,c)=>DA.iVeil(c,p,t),(p,t,lt,st,c)=>DA.iChaine(c,p,t,lt),(p,t,lt,st,c)=>DA.iFace(c,p,t,lt)];
-  /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-audio-music.js) */
+  /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-intro');
   return LB.cine.create({key:'intro',onStart:()=>SON.start(),onEnd:()=>{SON.stop();OL=OS=OR=null;LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:DRAW[i]},s))});
 })();

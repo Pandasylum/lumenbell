@@ -4,7 +4,7 @@ LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode===
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
 const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
-/* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (54-p3-belfry-colosse.js) pour caler les images */
+/* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
   greatsword:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4},{k:'gs',at:2.05}],cn:'plant',get name(){return _('War hammer','Marteau de guerre')}},
@@ -38,7 +38,7 @@ Object.assign(ULT,{
   danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
   dernier:{get name(){return _('Final blaze','Embrasement final')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
 });
-/* Final (cinématique validée le 28/11, maquette docs/decisions/da/ch1-fin.js) : tous les instants, en secondes depuis le début du final ; la scène, le plan large et le plan final sont dessinés par 58-p3-belfry-fin.js.
+/* Final (cinématique validée le 28/11, maquette docs/decisions/da/ch1-fin.js) : tous les instants, en secondes depuis le début du final ; la scène, le plan large et le plan final sont dessinés par 49-p3-end.js.
    cloche : la cloche sonne · foudre : la foudre frappe le Colosse · genou/jet : il tombe à genoux, la masse lui échappe · saut : le Veilleur saute sur lui · coupe : un tir de lanterne dans chaque aile · charge, coup : l'arme du Veilleur, le coup au cœur
    chute : le Colosse s'écroule · faisc, feu : le rayon vers le fanal, le fanal s'allume · pierre : la lumière le change en pierre · glas : la cloche sonne le glas · large : plan large des Flèches · fin : plan final · carte : carte de fin (ou début de l'outro, la première fois, puis carte à sa fin), en secondes après le début du plan final
    debut : le final démarre à la foudre du contre ultime (0 à 1,7 s de la maquette : la cloche, l'orage et le Colosse sonné sont déjà ceux du contre, la cinématique reprend sans coupure) */
@@ -204,7 +204,7 @@ function apercuFin(){
   startFinale();hud()}
 function rDamage(k,c){
   if(k==='bolt'){
-    const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 56-p3-belfry-render.js) */
+    const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 48-p3-render.js) */
     R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();sOrbHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
@@ -227,7 +227,7 @@ function rDamage(k,c){
   R.bhp=Math.max(0,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
   if(k==='bell')R.dizzy=R.time+1.3;
   /* Pas de mot : l'effet se voit et s'entend, propre à chaque contre. Le rayon et les comètes frappent le torse, là où le rendu les dessine ;
-     l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 56-p3-belfry-render.js). */
+     l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 48-p3-render.js). */
   const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : sur le marteau */
   if(k!=='bell'){qBurst(tg[0],tg[1],32,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);R.flash=.6;qRing(tg[0],tg[1])}else R.flash=Math.max(R.flash,.2);
   if(k==='bell'){ringBell(.55);tone(70,.9,'sine',.12,-20)}
@@ -357,7 +357,7 @@ function rStep(dt){
   hud();
 }
 
-/* Sons du final, aux instants de FIN ; le dessin est une fonction pure de R.fin.t (58-p3-belfry-fin.js) */
+/* Sons du final, aux instants de FIN ; le dessin est une fonction pure de R.fin.t (49-p3-end.js) */
 function rFinale(dt){
   const f=R.fin;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   at(2.75,'gn',()=>{thud(1.2);boom(.4,.1)});   /* le genou touche la pierre */

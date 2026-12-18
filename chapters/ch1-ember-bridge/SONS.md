@@ -1,13 +1,13 @@
 # Inventaire des sons — Chapitre I (Pont de braise)
 
-Doc seule, aucun code modifié. Sources : `chapters/ch1-ember-bridge/src/js/04-audio-sfx.js` et `64-audio-music.js` (lus en entier), appels repérés par extraits dans `08-state.js`, `12-effects.js`, `16-p1-bridge-logic.js`, `36-p2-foundry-logic.js`, `44-p3-belfry-logic.js`, `52-p3-belfry-decor.js`, `76-cine-intro.js`, `80-cine-outro.js`.
+Doc seule, aucun code modifié. Sources : `chapters/ch1-ember-bridge/src/js/04-sfx.js` et `64-music.js` (lus en entier), appels repérés par extraits dans `08-state.js`, `10-effects.js`, `20-p1-logic.js`, `30-p2-logic.js`, `40-p3-logic.js`, `44-p3-decor.js`, `80-cine-intro.js`, `88-cine-outro.js`.
 
 Tout passe par `LB.audio`. **Correction (audit du 2026-12-06, voir `docs/archive/docs/AUDIT-SON.md`) : les tableaux ci-dessous décrivent l'ancien code synthétisé.** Aujourd'hui effets, cris, souffles, glas, musiques de combat, intro, outro et menu sont des fichiers `sounds/*.mp3` ; restent synthétisés : cri de la foudre, `ringBell`, `stoneHit`, finale (`finaleScore`), plan large (`spaceStep`), montées de rage.
-Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier audio : tout est synthétisé. **Correction** : la musique (menu, combat, intro, outro) est jouée depuis des fichiers `sounds/musique-*.mp3` (`64-audio-music.js`) ; seuls les effets sont synthétiques. La colonne « Synthétique » en tient compte.
+Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier audio : tout est synthétisé. **Correction** : la musique (menu, combat, intro, outro) est jouée depuis des fichiers `sounds/musique-*.mp3` (`64-music.js`) ; seuls les effets sont synthétiques. La colonne « Synthétique » en tient compte.
 
 **Onomatopée** = texte flottant affiché au même moment ; « — » = aucun dans le code vu. **Remplacement** : catégorie de la liste cible ; « à créer » si aucune ne convient ; « (à valider) » = rattachement déduit, pas écrit dans le code.
 
-## Briques communes (04-audio-sfx.js, 12-effects.js)
+## Briques communes (04-sfx.js, 10-effects.js)
 
 | Fonction | Moment | Onomatopée | Remplacement | Synthétique |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier 
 | `dblTell()` | Hard : chaîne double annoncée | — | chaîne | oui |
 | `chainTell()` | Annonce des souffles enchaînés | — | souffles (blocage) (à valider) | oui |
 
-## Phase 1 — Pont (16-p1-bridge-logic.js, 08-state.js)
+## Phase 1 — Pont (20-p1-logic.js, 08-state.js)
 
 | Fonction | Moment | Onomatopée | Remplacement | Synthétique |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier 
 | `bossStep` (F.s, F.j, F.c) | Pont brisé, Colosse plonge | — | à créer | oui |
 | Esquive | Pas d'esquive en P1 | — | — | oui |
 
-## Phase 2 — Fonderie (36-p2-foundry-logic.js)
+## Phase 2 — Fonderie (30-p2-logic.js)
 
 | Fonction | Moment | Onomatopée | Remplacement | Synthétique |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier 
 | `qDamage` | Boss touché | — | toucher le boss | oui |
 | `qFinalStep` | Dernier assaut, rayon, explosions | COUP ULTIME ! | cris du Colosse : chute | oui |
 
-## Phase 3 — Beffroi (44-p3-belfry-logic.js, 52-p3-belfry-decor.js)
+## Phase 3 — Beffroi (40-p3-logic.js, 44-p3-decor.js)
 
 | Fonction | Moment | Onomatopée | Remplacement | Synthétique |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ Tout passe par `LB.audio` (`tone`, `noise`, contextes partagés). Aucun fichier 
 | `CUE` (intro) `boom`+`roar` | Plan 3 | — | cris du Colosse : entrée | oui |
 | Outro (`tone` accords) | Fin du chapitre | — | à créer | oui |
 
-## Musique (64-audio-music.js)
+## Musique (64-music.js)
 
 Fichiers `musique-*.mp3` programmés par `musTick` (toutes les 90 ms) ; synthèse seulement pour finale, plan large et montées de rage. Le niveau `lvl` est calculé dans `musTick` ; le tempo vient de `bpm=[0,100,112,124,142,150,160][lvl]`. Pas de rampe : le tempo change par paliers.
 

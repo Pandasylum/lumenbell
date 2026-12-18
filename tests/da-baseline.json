@@ -1,32 +1,32 @@
 {
- "ch1-ember-bridge/00-core.js": {
+ "ch1-ember-bridge/02-core.js": {
   "halo": 1
  },
- "ch1-ember-bridge/20-p1-bridge-decor.js": {
+ "ch1-ember-bridge/22-p1-decor.js": {
   "halo": 3
  },
- "ch1-ember-bridge/28-boss-body.js": {
+ "ch1-ember-bridge/26-boss-body.js": {
   "halo": 10
  },
- "ch1-ember-bridge/32-p1-bridge-render.js": {
+ "ch1-ember-bridge/28-p1-render.js": {
   "halo": 5
  },
- "ch1-ember-bridge/40-p2-foundry-render.js": {
+ "ch1-ember-bridge/38-p2-render.js": {
   "halo": 2
  },
- "ch1-ember-bridge/52-p3-belfry-decor.js": {
+ "ch1-ember-bridge/44-p3-decor.js": {
   "halo": 4
  },
- "ch1-ember-bridge/56-p3-belfry-render.js": {
+ "ch1-ember-bridge/48-p3-render.js": {
   "halo": 2
  },
- "ch1-ember-bridge/58-p3-belfry-fin.js": {
+ "ch1-ember-bridge/49-p3-end.js": {
   "halo": 7
  },
- "ch1-ember-bridge/76-cine-intro.js": {
+ "ch1-ember-bridge/80-cine-intro.js": {
   "halo": 18
  },
- "ch1-ember-bridge/80-cine-outro.js": {
+ "ch1-ember-bridge/88-cine-outro.js": {
   "halo": 11
  },
  "ch2-silent-bells/20-draw-helpers.js": {

@@ -101,7 +101,7 @@ function hurt(th){
   burst(HX,GY-70,18,'#ff6a5a',5,.55);play('hurt');MUSIC.fx('chunk');hud();
   if(S.hp<=0){LB.feats.lost(2,gpOf(S.phase));S.mode='dead';S.deadT=gt;S.holding=false;say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
 }
-/* the riposte's impact, taken from Ember Bridge (36-p2-foundry-logic.js qDamage, and qFinalStep for the last blow of a
+/* the riposte's impact, taken from Ember Bridge (30-p2-logic.js qDamage, and qFinalStep for the last blow of a
    phase): screen shake (Ember Bridge amplitude; this chapter shakes ±shake/2, hence x2 when applied), hitstop (game time
    stops, s), white flash (fading flashDecay per s), dull impact sound, a ring (ringLife s) and sparks tinted by phase
    (white turquoise for the Voice, violet for the King, turquoise for the tower), the boss pushed back recoilPx (recovering

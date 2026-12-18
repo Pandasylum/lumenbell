@@ -40,7 +40,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 | Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `04-tables.js`, `06-da.js` | `ch3-p1/p2/p3.js` |
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
-| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `68-texts-ui.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | `texts.js`, announce |
+| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `70-texts.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md`, `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |

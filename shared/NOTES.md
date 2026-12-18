@@ -4,7 +4,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Principe
 - Pas de modules JS. Les morceaux de `shared/js/`, dans l'ordre de `shared/parts.txt`, sont collés par `build/assemble.py` à la ligne `@shared` du `src/parts.txt` de chaque chapitre, **dans l'IIFE du chapitre**, juste après `js/00-open.js`. Un seul nom ajouté à la portée du chapitre : `LB`.
-- Le chapitre appelle `LB.setup({…})` en tête (`js/00-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
+- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
 - Un changement ici change les deux chapitres : tests des deux chapitres (voir règle 10 de `CLAUDE.md`) et, pour le Chapitre II, `python3 build/build_site.py` puis commit de `site/`.
 
 ## Contenu

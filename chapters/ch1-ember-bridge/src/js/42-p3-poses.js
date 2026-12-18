@@ -1,4 +1,4 @@
-/* ---------- rendu phase III ---------- (le final : 58-p3-belfry-fin.js) */
+/* ---------- rendu phase III ---------- (le final : 49-p3-end.js) */
 function heroX3(){
   const p=R.pl;
   if((p.s==='down'||p.s==='hurt')&&p.lasso){const d=p.rd||R_T.lasso,k=es(clamp01(p.t/.3))*(1-es(clamp01((p.t-(d-.35))/.35)));return PX-30*k}
@@ -104,7 +104,7 @@ function bossPose3(){
           if(q>=4.1&&q<4.95){const u=q<4.4?eo((q-4.1)/.3):1-es(clamp01((q-4.7)/.2));o.hands=[lerp2(rest[0],[o.x-110,DECK-300],u),lerp2(rest[1],[o.x+110,DECK-300],u)];o.jaw=10}
         }
       }else if(K==='greatsword'||K==='sword2'){
-        /* la pose du marteau est dans 54-p3-belfry-colosse.js ; ici, seul le son de la charge avant l'explosion */
+        /* la pose du marteau est dans 46-p3-boss.js ; ici, seul le son de la charge avant l'explosion */
         if(a.h&&a.kind==='greatsword'&&q>=3.35&&q<4.0&&!a.chg){a.chg=true;tone(160,.55,'sawtooth',.05,520)}
       }else if(a.kind==='avalanche'){
         const u=q<.25?eo(q/.25):1-es(clamp01((q-.45)/.4));
@@ -129,7 +129,7 @@ function bossPose3(){
         }
       }else if(K==='breath'){
         const bq=a.hq||a.cf!=null?aq(a,'breath',1.0):q;
-        o.warm=1.3+.4*es(clamp01(bq/.6)); /* le reste du souffle (pose, jet) est dans 54-p3-belfry-colosse.js */
+        o.warm=1.3+.4*es(clamp01(bq/.6)); /* le reste du souffle (pose, jet) est dans 46-p3-boss.js */
       }else if(a.kind==='rocks'){
         let ri=0;
         a.hits.forEach(h=>{
