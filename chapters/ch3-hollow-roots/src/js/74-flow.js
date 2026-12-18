@@ -36,9 +36,9 @@ function showMenu(){
   hideCard2();LB.pause.hide();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
-/* cinématiques d'entrée et de fin (40-draw.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
+/* cinématiques d'entrée et de fin (28-p1-render.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
 const cineKey=k=>LB.key('cine-p'+(S.ph||1)+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
-/* intro du chapitre (66-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
+/* intro du chapitre (80-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
 function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(noIntro||INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
 function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   /* vraie fin vue : ouvre ▶ Outro */
@@ -63,12 +63,12 @@ function victory(){LB.menu.update();
     table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),fmt(isRec?t:rec),true]],
     desc:isRec?_('New record. ','Nouveau record. '):'',go:_('Play again','Rejouer'),onGo:()=>startRun(S.key,true),onMenu:showMenu});
   lastCard=null}   /* la carte n'est pas reprise depuis le menu (pas de « Reprendre ») */
-/* fin de la phase III : l'outro du chapitre (66-cine.js), puis le menu */
+/* fin de la phase III : l'outro du chapitre (80-cine.js), puis le menu */
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
 /* entrée dans une phase : PV du Veilleur soignés selon la règle commune (LB.healFor), cinématique d'entrée obligatoire la première fois */
 function enterPhase(n,o){o=o||{};LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
-  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   /* phase III : l'entrée est le réveil par le chef (46-fx3.js) */
+  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.key,ph);S.learnDone=keep;if(!(ph===3&&part===2))LB.feats.phase(3,ph,featRun());   /* la partie 2 (le cerf) repart sans remettre les coups de la souche à zéro */
   if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   /* la partie 2 reprend au cerf : la souche et son bras restent au sol */

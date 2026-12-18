@@ -222,3 +222,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 2026-12-18 : Ce que le joueur verra : rien (7 sons du Veilleur rangés au même endroit pour les trois chapitres, mêmes sons, même chargement).
 - Lot 7 : aucun changement pour le joueur (mêmes sons, même chargement).
 - Rien de changé pour le joueur (rangement du code du Chapitre I).
+- Lot 11 : aucun changement pour le joueur (rangement du code du Chapitre III).

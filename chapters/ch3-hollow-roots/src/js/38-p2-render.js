@@ -1,7 +1,7 @@
 /* ---------- Phase II · La Ramure : dessin de l'agglomérat (le chef hissé sur la masse des égarés), ses sorts, ses contres, l'entrée et la chute.
    Planches validées par Kevin : c3-boss-p2-agglomerat (skin, fusion, ultime) et c3-boss-p2 v2 (sorts, poses, contres). Le chef (34-p2-boss.js), les égarés (24-p1-boss.js),
-   le pinceau des contres (38-fx.js) et le Veilleur (40-draw.js) sont ceux du jeu ; la grande foudre est celle de la série (LB.foudre, shared/js/26-foudre.js), teinte ambre.
-   Dessin seul : l'état vient de S (30-p1.js, branche S.ph===2). ---------- */
+   le pinceau des contres (26-fx.js) et le Veilleur (28-p1-render.js) sont ceux du jeu ; la grande foudre est celle de la série (LB.foudre, shared/js/26-foudre.js), teinte ambre.
+   Dessin seul : l'état vient de S (20-p1-logic.js, branche S.ph===2). ---------- */
 const D2=(()=>{
 const GY=474,CXc=712,VX=HXF,VY=HYF,RI=P2.riposte.hit,BIG=P2.big,GF=LB.foudre.make('255,232,170');
 const E3=ez,EIO=u=>{u=clp(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2},win=pg;
@@ -197,9 +197,9 @@ function whip2(c,Q,ambK){if(Q.length<2)return;rib(Q.map(q=>[q[0]-2,q[1]+5]),13,5
 /* feuilles et écorce qui pleuvent d'une cassure (branche) */
 function leafRain(c,x,y,d,n,seed){if(d<0||d>1.6)return;const r=rndS(seed*131+7);for(let i=0;i<n;i++){const vx=(r()-.6)*90,tt=d-r()*.3,k=.5+r();if(tt<0)continue;const px=x+vx*tt+Math.sin(tt*5+i)*10,py=y+40*tt+170*tt*tt*k,a=1-pg(d,1.1,1.6);if(py>GY+8)continue;
   c.save();c.globalAlpha=a;c.translate(px,py);c.rotate(tt*6+i);c.fillStyle=i%3?(i%2?'#2c3a22':'#3d5630'):'#3a2b19';c.beginPath();c.ellipse(0,0,i%3?6:4,i%3?2.6:3,0,0,TAU);c.fill();c.restore()}}
-/* la bougie du dernier Marcheur repoussé (couché devant le Veilleur, 40-draw.js) : sa flamme part au contre */
+/* la bougie du dernier Marcheur repoussé (couché devant le Veilleur, 28-p1-render.js) : sa flamme part au contre */
 const candleOf=th=>{if(!th)return[VX+176,VY-17];const w=walkerOf(th,resT(th));return[w.x+46-14*w.s,w.y-17]};
-/* les racines plantées devant le bouclier (position des racines du sort, 42-draw2 : x = VX + 46 + j × 22) */
+/* les racines plantées devant le bouclier (position des racines du sort, 38-p2-render : x = VX + 46 + j × 22) */
 const rootXs=ser=>{const J=ser.th.filter(x=>x.k==='racine').map(x=>x.j||0);return(J.length?[...new Set(J)]:[0,1,2]).map(j=>VX+46+j*22)};
 const CTR2={
   /* ---------- Marcheur : « Les liens » (la flamme de sa bougie court au sol, remonte les trois ronces de la masse, qui cassent ; elles repoussent ensuite) ---------- */
@@ -242,7 +242,7 @@ const CTR2={
         c.strokeStyle='rgba(255,190,80,.45)';c.lineWidth=5*d.sz;c.beginPath();c.moveTo(p[0]-dx,p[1]-dy);c.lineTo(p[0],p[1]);c.stroke();
         c.strokeStyle='#ffd27a';c.lineWidth=2.4*d.sz;c.stroke();c.strokeStyle='#fffbea';c.lineWidth=1*d.sz;c.beginPath();c.moveTo(p[0]-dx*.4,p[1]-dy*.4);c.lineTo(p[0],p[1]);c.stroke();c.restore()});
       rootXs(cf.ser).forEach((x,j)=>eclats(c,x+4,VY-20,u-Z.up[0],10,[AMB[2],AMB[1],'#1f160d'],260,80+j,VY+6))}}};
-/* temps du contre d'un sort simple, en secondes depuis son départ (30-p1.js) : hit = le coup porté (1 PV), dur = jusqu'à la suite, len = durée du dessin */
+/* temps du contre d'un sort simple, en secondes depuis son départ (20-p1-logic.js) : hit = le coup porté (1 PV), dur = jusqu'à la suite, len = durée du dessin */
 function ctrTime(kind){const K=CTR2[kind];if(!K)return null;return{hit:K.Q.hit-CA2,dur:K.Q.hit-CA2+CT2.tail,len:K.Q.d-CA2}}
 /* le contre simple en cours : {K, u, cf} ou null */
 function ctrNow(t){const cf=S.cfx;if(!cf||S.mode!=='play')return null;const K=CTR2[cf.kind];if(!K)return null;const u=t-cf.t0+CA2;return u<0||u>K.Q.d?null:{K,u,cf}}

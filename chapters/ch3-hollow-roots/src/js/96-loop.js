@@ -1,10 +1,4 @@
 /* ---------- entrées, boucle et menu de la série ---------- */
-function applyLang(){
-  document.documentElement.lang=LB.lang.cur;
-  $('retryBtn').textContent=_('Retry','Réessayer');
-  $('ward').textContent=_('Block','Bloquer');
-  $('skip').textContent=_('Skip ›','Passer ›');
-  if(S.mode!=='menu')hud()}
 const cvm=$('c'),ctxMain=cvm.getContext('2d');
 LB.quality.attach(ctxMain);
 const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;

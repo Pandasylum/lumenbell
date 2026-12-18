@@ -3,7 +3,7 @@
    décor dans la DA du C1 (lune mate grande source, égarés et Sonneur à contre-jour, une touche chaude ; pas de halo ni de rayon). Intro : 5 plans,
    le dernier porte le titre (LB.title). Outro : 6 plans ; le 5 (le nord) et le carton « à suivre » (LB.nextCard) sont inchangés. Une légende par
    plan (HTML sous l'image), les paroles de la berceuse en graphie de chanson (song:true). Durées dans CINE3_D, autres temps dans CT (les sons de
-   64-sfx.js les lisent). Décor, Veilleur et villageois du combat (DEC et SC3, 60-da-scenes.js). Aucun Math.random.
+   84-sfx.js les lisent). Décor, Veilleur et villageois du combat (DEC et SC3, 60-da-scenes.js). Aucun Math.random.
    Drapeaux « vue » : lb-ch3-intro (écrit à la fin ou au passage) ; l'outro n'a pas de drapeau (rejouable depuis le menu). */
 const CINE3_D={intro:[6,7,7,7,6],outro:[6,7,6,7,7,7]};
 const CT={

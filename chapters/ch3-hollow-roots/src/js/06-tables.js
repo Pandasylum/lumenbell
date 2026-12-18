@@ -3,7 +3,7 @@
 const PULSE=.45;
 const REL=LB.HERO_T.release;
 const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
-/* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 30-p1.js), identiques au C1 et au C2.
+/* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 20-p1-logic.js), identiques au C1 et au C2.
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée],    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
 const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   /* sap : signature du parfait (planche c-parfait validée le 14 déc.) : gouttes de sève au point d'impact, mottes et sillon sur le sol dessous */
@@ -14,7 +14,7 @@ const DG={
 };
 /* SP : sorts, rages et dernier assaut par phase (p1, p2, p3a, p3b), valeurs de la fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md (secondes réelles
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
-/* RGT : rages du C3, grammaire commune (39-rages.js, planche c3-rages) : annonce du sol = une seule poche de sève qui grandit pendant tell.lead s et crève à l'impact
+/* RGT : rages du C3, grammaire commune (27-rages.js, planche c3-rages) : annonce du sol = une seule poche de sève qui grandit pendant tell.lead s et crève à l'impact
    (principe du geyser du C1, retour Kevin 14 déc. 2026) ; pale : part de l'annonce après laquelle son cœur pâlit ; grow : la racine ou la ronce jaillit en grow s et culmine pile au coup ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
 const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sillon de sève de l'ultime P2, du bâton à la racine, de furrow[0] à furrow[1] s avant l'impact (remis le 14 déc. 2026 : « on voyait venir ») */
@@ -179,3 +179,5 @@ const SP={p1:{
     fleur:{lift:[.38,.75],fly:[.75,1.25],ring:[1.25,1.45],hit:1.45,d:3.6},
     rafale:{suck:[.35,.7],go:[.7,1.12],hit:1.12,d:3.6}},
   intro:{dur:.6},ko:{end:11.6}}};
+
+const P1=SP.p1,P2=SP.p2;   /* tables des phases I et II (lot 11 : déclarées ici, lues dès le chargement par 04-sfx.js) */

@@ -89,16 +89,16 @@
  "ch3-hollow-roots/24-p1-boss.js": {
   "halo": 1
  },
- "ch3-hollow-roots/38-fx.js": {
+ "ch3-hollow-roots/26-fx.js": {
   "halo": 3
  },
- "ch3-hollow-roots/40-draw.js": {
+ "ch3-hollow-roots/28-p1-render.js": {
   "halo": 21
  },
  "ch3-hollow-roots/60-da-scenes.js": {
   "halo": 1
  },
- "ch3-hollow-roots/66-cine.js": {
+ "ch3-hollow-roots/80-cine.js": {
   "halo": 5
  }
 }
