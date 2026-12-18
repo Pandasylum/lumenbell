@@ -11,7 +11,7 @@
 ## Prochaines étapes
 1. Fin du Chapitre I (cinématique de fin, plan large des Flèches, plan final ; `da/ch1-fin`, PR #157 fusionnée, maquette `docs/decisions/da/ch1-fin.js`) et intro et outro du Chapitre I (`da/ch1-intro-outro`, PR #165 fusionnée, maquette `docs/decisions/da/ch1-intro-outro.js`) : faites. Puis, dans l'ordre : cadres et polices, menu, son (et onomatopées, C1 puis C2 ; le son Earshot des deux séquences, à venir en jeu, remplacera les repères synthétisés actuels), Chapitre II, hub.
 2. Test sur téléphone (ressenti, lisibilité, fluidité), dont l'APK du hub (`apk/hub-package`).
-3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Où vit le commun : `docs/COMMUN.md` ; principes à garder : `docs/PRINCIPES.md` ; ancien plan en sessions : `archives/docs/COMMUN-audit-2026-10-28.md` §4.
+3. Moteur commun, tests (`engine/tests`) : suite des tests du moteur. Où vit le commun et principes à garder : `docs/PRINCIPES.md` ; ancien plan en sessions : `archives/docs/COMMUN-audit-2026-10-28.md` §4.
 4. ch2/perf : optimisation du Chapitre II, après la fusion des deux jeux : mesure des images par seconde, poids, minification ; build identique à chaque étape, comme pour le Chapitre I.
 5. **Renommage LumenBell** : règle d'écriture du titre tranchée. Menu en majuscules « LUMENBELL » (fait) ; dans les titres, « LUMEN » en couleur du chapitre et « BELL » en crème ; au hub, « LUMEN » en jaune lanterne (#ffe066). Reste « LumenBell » dans les textes affichés, le titre de page, le nom d'app Android et les documents.
 6. Plus tard : modules ES, Google Play, iOS ; chapitre III (Racines).

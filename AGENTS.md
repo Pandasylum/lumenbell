@@ -43,5 +43,5 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 | Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `68-texts-ui.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | ch2-texts / extract_texts, announce |
 | Son | `docs/SONS-C1.md`, `docs/SONS-C2.md`, `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
-| Hub, APK | `site/NOTES.md`, `docs/COMMUN.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |
+| Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |
 | Besoin moteur/héros | — | — | l'écrire dans `DEMANDES.md` |

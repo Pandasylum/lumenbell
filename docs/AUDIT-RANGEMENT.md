@@ -23,3 +23,16 @@
 - 36 noms identiques dans plusieurs chapitres (bloquer, encaisser, riposte, toucher, veilleur-*, pas, cloche…), 37 groupes de fichiers strictement identiques (md5) : candidats à `shared/sounds/`.
 - Docs sons : SONS-C1, SONS-C2, tools/son-c2 et son-c3 (scripts de génération parallèles).
 - Dossiers par phase (phase1/2/3, intro, outro, menu) communs aux trois, mais C2/C3 gardent beaucoup de sons à la racine.
+
+## Suite du 18 déc. (lot fusions docs)
+- Fait : COMMUN → PRINCIPES ; AUDIT-DA-C2 → NOTES du C2 ; CHANGELOG → `archives/CHANGELOG.md` (non tenu, v0.2.0, sans C3) ; DEVLOG-NOTES : octobre et novembre → `docs/archive/DEVLOG-NOTES-2026-10.md` et `-11.md`, décembre gardé en place.
+- Pas fait : `docs/CH2-SPEC.md` reste en place. Il est lu par `tests/ch2-lib.js` (`specTexts`, titres de section exacts) et par la CI (`tests.yml`) : le fusionner demande de changer test et CI (lot logique à part).
+- Pas fait : commentaires de code qui citent encore `docs/COMMUN.md` (`shared/js/28-ui.js`, `ch1 00-core.js`, `ch2 02-core.js`) ou `CHANGELOG.md` (`28-ui.js`) : les toucher oblige à régénérer les builds. Les `docs/decisions/` et le DEVLOG archivé gardent les anciens chemins (historique).
+- Doublons BIBLE.md / README.md (comparaison seule, rien changé) :
+  - README « Où est quoi » recoupe AGENTS.md (tableau « Ce que je touche ») et la liste des docs de ROADMAP.
+  - README décrit le C2 « importé, en cours d'harmonisation » et le C1 « v1.0 » : périmé face à ROADMAP (C1-C3 faits).
+  - BIBLE « Lore de fond » (l. 20-28) double `docs/LORE.md`, qui prime ; BIBLE « Univers et ton » (aucun mot d'annonce, Veilleur muet, épuré) double AGENTS.md règle 4 et GLOSSAIRE.
+  - BIBLE « Difficultés » et « Rages » doublent `shared/js/18-boss-diff.js` et `docs/decisions` (règle 7).
+  - BIBLE « Direction artistique » double `docs/DA-REGLES.md` ; « Tout est dessiné par le code » est périmé (calques pré-rendus, sons en fichiers).
+  - BIBLE cite `com.emberbridge.game` ; README cite le même nom d'appli : à vérifier contre `com.lumenbell.game` (AGENTS.md / CHANGELOG).
+  - BIBLE ne couvre que C1 (phases, contres P3, scène de fin) : ce contenu serait mieux dans `chapters/ch1-ember-bridge/NOTES.md`.
