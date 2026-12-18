@@ -274,7 +274,7 @@ function drawBoss3(cine){
   for(let i=0;i<6;i++){const k=(rt*.05+i/6)%1;ell(LX-160+k*320,GY-6,70,14,`rgba(160,230,240,${.08*Math.sin(k*Math.PI)})`)}
   ctx.restore();
 }
-/* the screen reader line of the phase III entry (also said by the maquette A16 entry, pharEntree in 52-cine-phases.js) */
+/* the screen reader line of the phase III entry (also said by the maquette A16 entry, pharEntree in 84-cine-phases.js) */
 function tfSay(t){
   const cap=t<2?_('The parasite wakes in his heart','Le parasite se réveille dans son cœur'):t<3.3?_('The jellyfish bursts from the Elder',"La méduse jaillit du corps de l'Ancien"):t<8.6?_('Its tentacles rebuild the pieces','Ses tentacules réassemblent les morceaux'):_('The Drowned Lighthouse lights up','Le Phare Noyé s\'allume');
   if(S.tfCap!==cap){S.tfCap=cap;say(cap+'.')}

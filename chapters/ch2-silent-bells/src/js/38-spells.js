@@ -1,28 +1,3 @@
-/* ---------- Prologue: the silent coast (chapters/ch2-silent-bells/CH2-SPEC.md, intro) ---------- */
-/* intro in the series frame (LB.cine, shared/js/24-cine.js, as in Ember Bridge): one shot per carton, durations in CINE_D
-   (6 to 7 s, as in Chapter I); the module fades each carton in and out (LB.CINE_T.fade), shows the caption under the image
-   and the Skip button; then the title shot (no caption). Shots (mock-up A17): A the coast in the mist, B the dark Lighthouse out at sea,
-   C the beach with the boats that no longer go out, D the Lighthouse's empty belfry, a turquoise glimmer up there; E (title) the
-   Watcher seen from behind on the shore. */
-/* carton durations of this chapter (s): intro A to E, outro (epilogue) 1 to 5 */
-const CINE_D={intro:[6,7,7,7,6],outro:[7,6,6,7,7]};
-const PRO_T={walk:1.4,titleAt:.6};
-const PRO_SHOTS=CINE_D.intro.slice(0,4).reduce((a,d)=>(a.push(a[a.length-1]+d),a),[0]);   // starts of A, B, C, D, E
-const PRO_TITLE=PRO_SHOTS[4]+PRO_T.titleAt;
-const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, la brume ne se lève plus.'),
-  _('Out at sea, the Drowned Lighthouse stands dark. No bell answers it.','Au large, le Phare Noyé se dresse, éteint. Aucune cloche ne lui répond.'),
-  _('The ships no longer return. The fishermen say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend."),
-  _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
-const PSFX=[[0,'swell'],[2,'foghorn'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[1]+1.5,'crackedBell'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[2]+.8,'boats'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[3]+1.5,'lanternHum'],
-  [PRO_SHOTS[4]+.35,'sandStep'],[PRO_SHOTS[4]+.85,'sandStep'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];   // A : corne de brume au loin ; B : « aucune cloche ne lui répond » (cloche fêlée) ; C : bateaux qui grincent ; D : la lueur vibre ; E : pas du Veilleur sur le sable
-/* the shots are drawn by CDA.intro (63-cine-da.js, mock-up A17): the Stone Lighthouse of the game, the Watcher seen from behind in the title shot */
-function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can come with a slightly negative time (rAF stamp earlier than play()): no shot -1, no NaN
-  const shot=PRO_SHOTS.filter(s=>t>=s).length-1;
-  CDA.intro(shot,t-PRO_SHOTS[shot]);
-  // the series title (LB.title, as in Chapter I); captions, fades and cuts are the frame's (LB.cine)
-  LB.title(ctx,t,PRO_TITLE,{col:CH_COL[2],sub:_('Chapter II · Silent Bells','Chapitre II · Silent Bells')});
-  PSFX.forEach((c,i)=>{if(t>=c[0]&&once('pfx'+i))MUSIC.fx(c[1])});
-}
 /* colour between a and b (3 channels): the string only depends on the three rounded values, so it is looked up in a small table (no array or string per particle and frame) */
 const LERPC_CACHE=new Map();
 function lerpC(a,b,k){const r=Math.round(lerp(a[0],b[0],k)),g=Math.round(lerp(a[1],b[1],k)),bl=Math.round(lerp(a[2],b[2],k)),key=((r+512)*2048+(g+512))*2048+(bl+512);
@@ -145,7 +120,7 @@ const SP={
                after leaving (= old toll 1.0), next attack `after` later; `chain` = the falling chain between two glas (one block);
                `need` = glas to counter before the Finish (total count, not a series);
      finish: `strikes` resonance strikes from `first`, `step` apart, the Elder falls `hit` after the last, `tail` of calm after. */
-  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.75,gap:HARPOON_FX.gap,back:.9,after:.8},   // stick -25 % and gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 32-boss-rust-king.js)
+  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.75,gap:HARPOON_FX.gap,back:.9,after:.8},   // stick -25 % and gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
   sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.7,1,.85]},long:.7,ts:.72,after:.5},
   floor:{easy:.6,normal:.75,hard:1.05},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
   rest:{hard:.6},                          // Hard: pause before a series that follows a combo
@@ -175,7 +150,7 @@ const SP={
      speed of the boss (VOICE_SPEED stays 1); the real impacts keep VX.gap whatever happens here (a gap too short shifts an impact).
      orb    three flights (tl -> ti) per type: slow / normal (= the old flight) / fast, the charge at the face (`charge`) is the same;
             `w` = draw weights of a volley's orbs (the type is independent of real / illusory); col / halo / spark = halo of the charge
-            at the face (colour, size, crackling sparks), fx = crackle note (80-sfx-combat.js, 60-music.js);
+            at the face (colour, size, crackling sparks), fx = crackle note (04-sfx.js, 64-music.js);
      volley size, constant (no stage): n orbs [min, max], ill illusions; never more than `maxRun` illusions in a row, at least one real;
             cad = pauses (s) between two shots, one row drawn per volley (tight pair then delay, speeding up then pause...), tail after it;
      tear   drawing only: where tears are born on the face (eyes, mouth), seconds of the run down the face (`run`) and of the fall
@@ -297,7 +272,7 @@ function P2(stage,f,b,final,rage){
   if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);
-  {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (36-boss-hollow-voice.js) is laid on the first release
+  {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (24-p1-boss.js) is laid on the first release
   // the spell the riposte shows: the echo rage (its own counter), a wail, a rain of fragments, otherwise a volley (dance included)
   T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
@@ -647,7 +622,7 @@ function anim1(){
       else{const q=plankPos(hp,hp.p2),k=eio(clamp((gt-hp.p2)/(hp.ret-hp.p2),0,1));pos={x:lerp(q.x-700,hand.x,k),y:lerp(q.y,hand.y,k)}}
       r.harp={x:pos.x,y:pos.y};
       if(!hp.sf&&gt>=w){hp.sf=1;MUSIC.fx('whoosh');MUSIC.fx('chainSlip')}}}
-  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f,L.dt)}}   // « Lame de fond »: the fist behind him, the lean, the heart (32-boss-rust-king.js)
+  {const L=lameLive();if(L){r.lunge=0;r.lame=lamePose((gt-lameT0(L))/L.f,L.dt)}}   // « Lame de fond »: the fist behind him, the lean, the heart (34-p2-boss.js)
   if(S.rust&&gt>=S.rust.t0&&gt<S.rust.st+.3)r.toll=Math.max(r.toll,.8);   // he strikes the hull, the bell shakes
   const kc=S.cnt&&S.cnt.k===1?S.cnt:null;   // counters: the Elder's bell shakes (sweep: the echo; finish: the resonance, louder and louder)
   if(kc&&kc.spell==='sweep'){const q=(gt-kc.t)/kc.dur;if(q>.3&&q<.8)r.toll=Math.max(r.toll,.5)}
@@ -686,7 +661,7 @@ function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
     if(k>0&&k<1){sparkM(Ip.x+8,Ip.y,k,i===n-1?24:15,i===n-1?105:70,'#ffd6a0',51+i);
       if(i!==1||n===2){ctx.save();ctx.globalAlpha=(1-k)*.7;for(const dd of[-1,1])glowC(mqX(330)+dd*(30+(i?150:90)*k),mqY(416),22+26*k,'176,140,110',1);ctx.restore()}}})}
 /* a breaking wave, crest towards the Watcher (left): front at x, height h, opacity a */
-function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (32-boss-rust-king.js): foam lip, curl, spray
+function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (34-p2-boss.js): foam lip, curl, spray
 /* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
    lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
    Style of the hold behind it (BOIS / FER). */

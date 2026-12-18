@@ -361,7 +361,7 @@ function drawToll(){   // the glas (maquette `Glas funèbre`): rings leave the h
 }
 
 /* ---------- « Lame de fond » (grand spell of the Elder, rage 1): the drawing of maquette c2-grands-sorts-fx (SC.p2), carried as it is on the game's scenery and characters ----------
-   Times = the maquette's, in seconds from the start of the spell (the table LAME, 64-prologue.js, places the blocks on them; /f when the rhythm is scaled).
+   Times = the maquette's, in seconds from the start of the spell (the table LAME, 38-spells.js, places the blocks on them; /f when the rhythm is scaled).
    World coordinates: the maquette's, moved to the game's Watcher (x -32, y +6, as the board of the hold) for what lies on his side, to the game's Elder (boss at 700, fist 22 px shorter) for what lies on the hull side.
    Differences with the maquette: see docs/decisions/2026-11-30-c2-grands-sorts.md. */
 const lameT0=L=>L.o.t0-LAME.t0[0]*L.f;

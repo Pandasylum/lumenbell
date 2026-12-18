@@ -3,15 +3,16 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-silent-bells/CH2-SPEC.md`. Sons : `SONS.md`. Textes : `docs/textes/ch2.md`.
 
 ## Boss et phases
-- Roi Rouille (`32-boss-rust-king`), Voix Creuse (`36-boss-hollow-voice`), Phare Noyé (`40` à `43`), forme 2 (`56-form2-render`, `68-form2-logic`).
+- Phase I : Voix Creuse (`24-p1-boss`). Phase II : Roi Rouille (`34-p2-boss`). Phase III : Phare Noyé (`40` à `46`), forme 2 (`47-p3-form2-logic`, `87-p3-form2-render`, rangé après les cinés qu'il lit).
+- Sorts et motifs des trois boss, table `RHY` : `38-spells`.
 - Numéros de phase internes ≠ affichés (voir `NOTES.md`, section Tests).
 
 ## Fichiers (`src/js/`)
 - Cœur : `02-core` (clés, `DIFFS`), `11-hero-states`, `12-update`, `74-flow`, `96-loop`.
-- Rythme : table `RHY` dans `64-prologue.js` ; sorts : table `SP`. Jamais de `d.sp` (le smoke échoue).
-- Dessin : `14-draw-helpers`, `15-da`, `16-backgrounds`, `18-hero-draw`. Cinés : `52` à `54`, `63`, `64`, `76`.
-- Son : `04-sfx`, `60-music`, `80-sfx-combat`. Textes : `88-lang`.
-- Ordre d'assemblage : `src/parts.txt`.
+- Rythme : table `RHY` dans `38-spells.js` ; sorts : table `SP`. Jamais de `d.sp` (le smoke échoue).
+- Dessin : `14-draw-helpers`, `15-da`, `16-backgrounds`, `18-hero-draw`. Cinés (bande 80, après `74-flow`) : `80-cine-intro`, `82-cine-da`, `84-cine-phases`, `85-cine-voix`, `86-cine-ancien`, `88-cine-outro`.
+- Son : `04-sfx` (sons de combat compris), `64-music`. Textes : `70-texts`. `12-update` porte `gameUpdate`.
+- Ordre d'assemblage = ordre d'exécution : `src/parts.txt` (le numéro suit l'ordre).
 
 ## Tests
 `node tests/smoke.js ch2`, `tests/trial.js ch2` (logique), `tests/texts.js` (texte), `tests/da-static.js` (graphique). `ch2-bot.js` seulement avec accord de Kevin.

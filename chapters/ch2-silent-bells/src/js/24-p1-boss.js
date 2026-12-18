@@ -178,7 +178,7 @@ const REL=1.25;   // instant of the release inside the G.plainte keys: aligned o
 /* which threats belong to which body (slots: 0 the Voice, 1-2 rage reflections, 3 permanent echo, 4 responding clone, 5 clone of the final assault) */
 const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='cri'?th.w===0:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:(th.k==='orb'&&th.src===i)||(th.k==='cri'&&th.w===i);
 function pose(i,cast,ko,ill){
-  if(i===0&&!ill&&S.vPose)return S.vPose;   // cinematics of phase I (52-cine-phases.js): the pose comes from the maquette keys, not from the threats
+  if(i===0&&!ill&&S.vPose)return S.vPose;   // cinematics of phase I (84-cine-phases.js): the pose comes from the maquette keys, not from the threats
   const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
  
   for(const th of S.threats){if(!mine(th,i,ill))continue;
@@ -214,7 +214,7 @@ function body(x,y,alpha,i,cast,ko,ill){
 const parity=th=>th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
 return{body,pose,par:parity}})();
 /* ---------- the grand spell « Le Cri » (1st rage of the Voice): drawing code of the maquette c2-grands-sorts-fx (SC.p1), carried over as is ----------
-   Instants: CRI (64-prologue.js); threats {k:'cri', w: who (0 the Voice, 1-2 reflections), t0: start of the breath in, tl: the shout, ti: impact, big: the last, bigger one}.
+   Instants: CRI (38-spells.js); threats {k:'cri', w: who (0 the Voice, 1-2 reflections), t0: start of the breath in, tl: the shout, ti: impact, big: the last, bigger one}.
    No word, no visual aid (no outline, no dotted line, no gauge). */
 const criLin=(t,a,d)=>clamp((t-a)/d,0,1),criH=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const criLn=(p,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()};

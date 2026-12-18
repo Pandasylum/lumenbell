@@ -14,7 +14,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 5. Texte, lore, design : proposer avant de modifier si l'utilisateur dit « on discute ».
 6. Timings dans des tables (`T`, `R_T`, `DG`, `DIFFS`…), jamais en dur ; ne touche pas aux phases non demandées.
 7. Difficulté : elle ne multiplie jamais le rythme interne des attaques (secondes du Normal). Elle joue sur fenêtres, PV, seuils, rages, pauses, éléments par sort. PV, seuils et rages communes viennent de `LB.BOSS_DIFF` / `LB.BOSS_RULES` (`shared/js/18-boss-diff.js`) ; tout écart est listé dans `docs/decisions`. Chapitre I = référence ; Chapitre II : `RHY`.
-   Planchers d'écart entre impacts : ceux du Chapitre I, aucune accélération par difficulté ni par rage. Accélérateur de rage par boss (défaut 1) : toute valeur différente figure dans `docs/decisions`. `tests/boss-diff-static.js` échoue si un chapitre recode `finalHp`, `rageDur`, `LB.rageState` ou `LB.healFor` ; `smoke.js ch2` échoue si `d.sp` réapparaît dans `RHY` (`64-prologue.js`).
+   Planchers d'écart entre impacts : ceux du Chapitre I, aucune accélération par difficulté ni par rage. Accélérateur de rage par boss (défaut 1) : toute valeur différente figure dans `docs/decisions`. `tests/boss-diff-static.js` échoue si un chapitre recode `finalHp`, `rageDur`, `LB.rageState` ou `LB.healFor` ; `smoke.js ch2` échoue si `d.sp` réapparaît dans `RHY` (`38-spells.js`).
 8. Source du Chapitre II modifiée : `python3 build/build_site.py` et commiter `site/` (build reproductible).
 9. Jamais de clés (`*.jks`, mots de passe, keystore) dans le dépôt, logs ou messages.
 10. Commits courts ; une branche par sujet ; PR vers `main`. Pas de polling CI : terminer après le push.
@@ -40,7 +40,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 | Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `06-tables.js`, `12-da.js` | `ch3-p1/p2/p3.js` |
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
-| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `70-texts.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | `texts.js`, announce |
+| Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `70-texts.js`, C2 `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md`, `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |

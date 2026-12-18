@@ -12,7 +12,7 @@ function drawHero(){
   const tap3=ph===3&&play&&p.s==='act'&&!S.held;   // phase III, tap: the same block as in phase II (pose + shield, HERO_T act); the hold (button down) keeps its pose and its dome
   if(ph===3&&S.holding){if(tap3){pose='block';o={k:clamp(p.t/LB.WATCHER_T.raise,0,1)}}else{pose='hold';o={}}}
   if(ph===3&&gt<S.broken){pose='hurt';o={k:1}}
-  if(S.cnt){pose='cast';o={rot:.06}}   // the counters of the Elder (spells of the Elder: 64-prologue.js, counterKing) and of the other bosses: the sceptre raised
+  if(S.cnt){pose='cast';o={rot:.06}}   // the counters of the Elder (spells of the Elder: 38-spells.js, counterKing) and of the other bosses: the sceptre raised
   if(S.heroPose){pose='raise';o={staffA:S.heroPose.staffA,rot:S.heroPose.lean||0,breath:true}}
   const x=HX+ox,y=GY;
   if(S.ghost){for(let i=1;i<4;i++){ctx.globalAlpha=.2/i;heroShape(x-i*34,y,pose,o,0,true)}ctx.globalAlpha=1}

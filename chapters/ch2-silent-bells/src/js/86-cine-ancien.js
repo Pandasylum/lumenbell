@@ -1,7 +1,7 @@
 /* ---------- phase II cinematics: drawing of maquette A15 (docs/decisions/da/maquette-a15-ancien.html) ----------
-   Entry and death of the Rust Elder. Drawing only: the game's beats (CINE_P2, CSFX, steps, impacts) are unchanged; the maquette's instants are in CINE_A (52-cine-phases.js).
+   Entry and death of the Rust Elder. Drawing only: the game's beats (CINE_P2, CSFX, steps, impacts) are unchanged; the maquette's instants are in CINE_A (84-cine-phases.js).
    The ceiling and its hatch (seen from below, in perspective) are drawn all through phase II: the leaf opens for the Watcher's drop, shuts behind him and stays shut for the fight.
-   The Elder himself is AN15 (32-boss-rust-king.js); the anchor on the floor and the pieces that fall off in the death are AN15's own pieces (AN15.place). */
+   The Elder himself is AN15 (34-p2-boss.js); the anchor on the floor and the pieces that fall off in the death are AN15's own pieces (AN15.place). */
 const CA=(()=>{
 const TAU=Math.PI*2,sm=k=>k*k*(3-2*k),sg=(t,a,d)=>clamp((t-a)/d,0,1),rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const DX=-32;   // the maquette's hall is 32 px to the right of the game's (its Watcher stands at 262, the game's at HX)

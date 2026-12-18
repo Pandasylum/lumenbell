@@ -92,3 +92,15 @@ function closePat(){
   }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt}   // series failed: the golden pieces hanging in the air fade out
 }
 
+
+/* ---------- per-frame game logic on top of the engine ---------- */
+function gameUpdate(dt){
+  if(S.mode==='cine'&&S.cine&&gt-S.cine.t0>=CINE_LEN[S.phase][S.cine.k])endCine();
+  combatSfx();
+  // phase I: the muffled bell under the hatch
+  if(S.phase===2&&(S.mode==='play'||(S.mode==='cine'&&S.cine&&S.cine.k==='in'))&&!S.paused){if(!S.hatchRing||gt-S.hatchRing>HATCH.toll){S.hatchRing=gt;MUSIC.fx('bellMuffled')}}
+  if(S.phase===3&&S.form===2&&(S.mode==='play'||S.mode==='ko')&&!S.paused){
+    S.ecPhi+=(S.bossHp<=S.bossMax/2?1.05:.7)*dt;
+  }
+  if(S.mode==='ko'&&!S.koShown&&gt>S.koT+.45){S.koShown=true;phaseCleared()}
+}

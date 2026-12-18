@@ -1,6 +1,6 @@
 /* ---------- phase I cinematics: drawing of maquette A13 (docs/decisions/da/maquette-a13-voix.html) ----------
    Entry and death of the Hollow Voice. Drawing only: the game's beats (CINE_P1, CSFX, impacts, lantern fall) are unchanged; the instants of the
-   maquette are in CINE_V / VPOSE_IN / VPOSE_OUT (52-cine-phases.js). The Voice is the game's articulated body (VA, 36-boss-hollow-voice.js) driven by the
+   maquette are in CINE_V / VPOSE_IN / VPOSE_OUT (84-cine-phases.js). The Voice is the game's articulated body (VA, 24-p1-boss.js) driven by the
    maquette's keys (S.vPose); the mirrors of the hall are the game's SHARDS. Maquette coordinates (Voice at x 684, face at y 122) are laid on the game's
    by a translation (see `at`). */
 const CV=(()=>{

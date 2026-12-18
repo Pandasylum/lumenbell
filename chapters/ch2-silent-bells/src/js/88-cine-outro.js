@@ -11,7 +11,7 @@ const ECAP_TXT=()=>[_('By morning, the Drowned Lighthouse still stands, mute. It
   _('Chapter III · Hollow Roots. To be continued.','Chapitre III · Hollow Roots. À suivre.')];
 const EPI_SHOTS=CINE_D.outro.slice(0,3).reduce((a,d)=>(a.push(a[a.length-1]+d),a),[0]);   // starts of shots 1 to 4
 const EPI_TITLE=EPI_SHOTS[3]+CINE_D.outro[3];   // carton 5 (next chapter)
-/* the valley's tower goes dark at EPI_DARK (carton 3); the shots themselves are drawn by CDA.outro (63-cine-da.js, mock-up A17) */
+/* the valley's tower goes dark at EPI_DARK (carton 3); the shots themselves are drawn by CDA.outro (82-cine-da.js, mock-up A17) */
 const EPI_DARK=EPI_SHOTS[2]+1.3;
 const EFXL=[[.4,'tideFar'],[EPI_SHOTS[1],'glints'],[EPI_SHOTS[2],'rumble'],[EPI_SHOTS[2]+.6,'rumble'],[EPI_DARK,'crackRun'],[EPI_DARK,'plant'],[EPI_DARK+.1,'crackedBell'],[EPI_SHOTS[2]+2.1,'rumble'],[EPI_SHOTS[2]+2.1,'plant'],[EPI_SHOTS[2]+2.2,'chunk'],[EPI_SHOTS[3],'glints'],[EPI_SHOTS[3]+2.3,'heart'],[EPI_TITLE+.6,'sting']];
 /* le sol tremble (carton 3) : tremblement qui monte dès le début du plan, plus une secousse à chaque coup (la tour qui s'éteint, puis le choc final du plan) ; la scène bouge, aucun repère ajouté */

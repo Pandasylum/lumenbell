@@ -2,7 +2,7 @@
    Le code de dessin est celui de la maquette (fonctions copiées, noms inchangés), dans une fermeture pour ne pas heurter les noms du jeu.
    Écarts voulus : le Phare de pierre est celui du jeu (DA3().phare, 41-beacon-da.js, lisere et épave en option) ; les éléments qui ne bougent
    pas (maisons, récifs, tissu) sont mémorisés ; le titre de l'intro est LB.title et le carton « à suivre » LB.nextCard (séries) ; la police est
-   celle du jeu (LB.FONT.display) ; fondus, légendes et coupes sont ceux de LB.cine. Les durées (CINE_D) et les textes sont ceux de 64-prologue.js / 76-epilogue.js.
+   celle du jeu (LB.FONT.display) ; fondus, légendes et coupes sont ceux de LB.cine. Les durées (CINE_D) et les textes sont ceux de 80-cine-intro.js / 88-cine-outro.js.
    Entrée : CDA.intro(i,t) (plans A à E) et CDA.outro(i,t) (cartons 1 à 5), t en secondes depuis le début du plan, dans le contexte courant (ctx). */
 const CDA=(()=>{let M=null;const bati=()=>{
 const D=DA3(),{sansFond,K,P,W,H,G,TAU,TX,glow,lisere,pc,tr,touches,ridge,lg,rnd,chaine,nouvCalque,mettre,PC,SOUCHE,LISTE,abs,P_,riv,berniques,coul,RLIT,ARM_,VG}=D.X;
