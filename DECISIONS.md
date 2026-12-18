@@ -237,3 +237,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-18 · Veilleur : passage d'une pose à l'autre sans saut (glissé, coup reçu, inertie de la lanterne), validé sur planche : docs/decisions/2026-12-18-veilleur-poses-vfx.md
 - 2026-12-18 : éléments des tours II eau, III ronce, IV givre validés sur planche (docs/planches/hub-elements.html), détail dans docs/decisions/2026-12-18-hub-revu-vfx.md.
 - 2026-12-18 · Sorts et contres du C1 (lot 5 VFX) : la phase III fait foi, plus de voile blanc, contre du souffle sans dash, boule renvoyée au visage, signaux par le feu : docs/decisions/2026-12-18-sorts-c1-vfx.md
+- 2026-12-18 · Sorts de décor du C3 (lot 7 VFX) : écorce, épine, liane et ronces (phases I et II) dessinées comme le bois, sans contour noir ni vert fluo, validé sur planche : docs/decisions/2026-12-18-sorts-decor-c3.md
