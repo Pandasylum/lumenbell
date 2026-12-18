@@ -234,3 +234,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-18 · Lot 12 C2 : fichiers dans l'ordre d'exécution, boss par phase, `80-sfx-combat` fondu, `70-texts`, `64-prologue` coupé (`80-cine-intro` / `38-spells`), mêmes textes, code identique ; écarts au plan à valider : docs/decisions/2026-12-18-lot12-c2-deplacements.md
 - 2026-12-18 · Hub revu validé sur planche (tour I en feu, étincelle 3 fois, tours et rempart redessinés, habit du Veilleur corps seul, tête inchangée, décor vivant) : docs/decisions/2026-12-18-hub-revu-vfx.md
 - 2026-12-18 · Changements d'écran glissés validés sur planche (panneaux 0,26 s / 0,18 s, noir 0,3 s puis 0,55 s) : docs/decisions/2026-12-18-ecrans-glisses-vfx.md
+- 2026-12-18 · Veilleur : passage d'une pose à l'autre sans saut (glissé, coup reçu, inertie de la lanterne), validé sur planche : docs/decisions/2026-12-18-veilleur-poses-vfx.md

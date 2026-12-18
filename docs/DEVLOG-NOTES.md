@@ -230,3 +230,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Rien ne change à l'écran : la flamme, la fumée, les braises et l'étincelle du hub et du Colosse viennent maintenant d'un même kit commun (lot 2 de la refonte VFX).
 
 - Les panneaux (réglages, pause, résultat, menus) montent en fondu au lieu de surgir, et le noir entre le hub et les chapitres glisse au lieu de couper (lot 3 de la refonte VFX).
+
+- Le Veilleur ne saute plus d'une pose à l'autre : garde, esquive, coup reçu et retour au repos glissent, il recule sous un coup et sa lanterne bat (lot 4 de la refonte VFX).
+- En phase III du Chapitre I, il ne marche plus sur place une fois arrivé.
