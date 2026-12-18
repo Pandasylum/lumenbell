@@ -226,3 +226,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Lot 12 : aucun changement pour le joueur (rangement du code du Chapitre II).
 - 2026-12-18 : Ce que le joueur verra : le hub change. La tour du Chapitre I brûle, une étincelle de la lanterne la désigne trois fois puis se tait, la carte sort de la tour, l'entrée avance vers elle, le fil s'allume de proche en proche. Tours et rempart redessinés, Veilleur posé sur les dalles, brume, nuages, oiseaux et fanions.
 - 2026-12-18 : Ce que le joueur verra : le Veilleur porte son nouvel habit dans les trois chapitres et le hub : mantelet festonné bordé de laiton, fermail au col, tabard plus long bordé de laiton, ourlet au bas de la robe, bleu plus profond. Tête, cape et lanterne inchangées.
+
+- Rien ne change à l'écran : la flamme, la fumée, les braises et l'étincelle du hub et du Colosse viennent maintenant d'un même kit commun (lot 2 de la refonte VFX).

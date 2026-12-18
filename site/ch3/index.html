@@ -970,6 +970,22 @@ const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
 return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
 })();
+LB.fx=(()=>{
+const cl=v=>v<0?0:v>1?1:v,TAU=Math.PI*2;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function flamme(c,x,y,w,h,l,ph,a){if(h<2)return;c.save();c.globalAlpha=a==null?1:a;
+  [[1,'#8e2418'],[.7,'#d4501f'],[.38,'#ff9a35'],[.16,'#ffe08a']].forEach(([s,col],j)=>{const q=Math.sin(ph+j)*w*.5,hh=h*(s*.75+.25),ww=w*s;
+    c.fillStyle=col;c.beginPath();c.moveTo(x-ww,y);c.lineTo(x-ww*.85+q*.2,y-hh*.38);c.lineTo(x-ww*.25,y-hh*.34);c.lineTo(x+l*s+q,y-hh);c.lineTo(x+ww*.3+l*.4*s,y-hh*.55);c.lineTo(x+ww*.95,y-hh*.62);c.lineTo(x+ww*.7,y-hh*.3);c.lineTo(x+ww,y);c.closePath();c.fill()});
+  c.restore()}
+function fumee(c,K,t,x0,y0,f){for(let i=0;i<K.n;i++){const v=((t/K.life+i/K.n)%1),r=K.r[0]+v*(K.r[1]-K.r[0]),sx=x0+Math.pow(v,1.4)*K.drift+Math.sin(t*.7+i*2)*3*v,sy=y0-v*K.rise,a=Math.min(1,v*6)*(1-v)*f;
+  c.globalAlpha=.75*a;c.fillStyle='#161a2b';c.beginPath();c.arc(sx,sy,r,0,TAU);c.fill();c.globalAlpha=.5*a;c.fillStyle='#39405c';c.beginPath();c.arc(sx-r*.25,sy-r*.3,r*.55,0,TAU);c.fill()}}
+function braises(c,K,t,x0,y0,f,px,seed){const r=rnd(seed||31);for(let i=0;i<K.n;i++){const v=((t/K.life+r())%1),ex=x0+(r()-.5)*K.spread+Math.sin(t*1.3+i)*4*v+v*10,ey=y0-v*K.rise-r()*24;
+  c.globalAlpha=(1-v)*f;c.fillStyle=i%2?'#ffe08a':'#ff9a35';c.fillRect(ex,ey,px,px)}}
+function point(c,glow,x,y,r,halo,rgb,a){glow(c,x,y,halo,rgb,.55*a);c.globalAlpha=a;c.fillStyle='rgb('+rgb+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.globalAlpha=1}
+function etincelle(c,glow,A,B,Cx,Cy,e,K,U,rgb,fade){for(let i=K.tail;i>=0;i--){const v=e-i*.012;if(v<0)continue;const q=1-v,px=q*q*A.x+2*q*v*Cx+v*v*B.x,py=q*q*A.y+2*q*v*Cy+v*v*B.y;
+  if(i)point(c,glow,px,py,K.r*U*(1-i/K.tail)*.8,0,rgb,.5*(1-i/K.tail)*fade);else point(c,glow,px,py,K.r*U,K.halo*U,rgb,fade)}}
+return {flamme,fumee,braises,point,etincelle,rnd,cl};
+})();
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' ']};
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+

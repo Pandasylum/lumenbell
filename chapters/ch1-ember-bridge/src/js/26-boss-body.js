@@ -476,10 +476,7 @@ const COLFX=(()=>{
     for(let i=0;i<n;i++){const a=-Math.PI*.5+(r()-.5)*4,s=v*(.4+r()),px=x+Math.cos(a)*s*t,py=Math.min(sol==null?1e9:sol,y+Math.sin(a)*s*t+g*t*t),d=(3+r()*7)*(1-t/.8),q=r()*6+t*9;
       c.fillStyle=Array.isArray(col)?col[i%col.length]:col;c.beginPath();c.moveTo(px+Math.cos(q)*d,py+Math.sin(q)*d);c.lineTo(px+Math.cos(q+2.2)*d,py+Math.sin(q+2.2)*d);c.lineTo(px+Math.cos(q+4)*d*.7,py+Math.sin(q+4)*d*.7);c.closePath();c.fill()}}
   /* flamme découpée, trois tons et un cœur clair, sans flou : (x, y) pied, w largeur, h hauteur, l inclinaison, ph phase du vacillement */
-  function flamme(c,x,y,w,h,l,ph,a){if(h<2)return;c.save();c.globalAlpha=a==null?1:a;
-    [[1,'#8e2418'],[.7,'#d4501f'],[.38,'#ff9a35'],[.16,'#ffe08a']].forEach(([s,col],j)=>{const q=Math.sin(ph+j)*w*.5,hh=h*(s*.75+.25),ww=w*s;
-      c.fillStyle=col;c.beginPath();c.moveTo(x-ww,y);c.lineTo(x-ww*.85+q*.2,y-hh*.38);c.lineTo(x-ww*.25,y-hh*.34);c.lineTo(x+l*s+q,y-hh);c.lineTo(x+ww*.3+l*.4*s,y-hh*.55);c.lineTo(x+ww*.95,y-hh*.62);c.lineTo(x+ww*.7,y-hh*.3);c.lineTo(x+ww,y);c.closePath();c.fill()});
-    c.restore()}
+  const flamme=LB.fx.flamme;   /* kit commun shared/js/23-fx-kit.js */
   /* flammes de rage : derrière le Colosse (x, y du haut du torse, w, h, inclinaison), puis petites flammes devant, au ras du sol */
   const DERRIERE=[[-92,-300,24,96,-34],[-54,-330,30,150,-40],[0,-338,34,178,-14],[52,-334,30,146,22],[96,-318,24,112,40],[130,-276,20,84,44],[-120,-250,18,70,-40]];
   const SOL=[-170,-128,-92,88,124,170];
