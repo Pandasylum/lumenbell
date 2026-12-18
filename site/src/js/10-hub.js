@@ -171,7 +171,7 @@ function lightOf(n,st){const R=rm();if(st==='done')return R||lightAt[n]==null?1:
 /* ===== VFX du hub (décision docs/decisions/2026-12-18-hub-revu-vfx.md). Tout réglage dans VFX_T. Mouvement réduit : tout est fixe (pas d'étincelle, de fil, de vie, feu figé). =====
    Vocabulaire repris du hub en jeu : point + petit halo (comme le point VII), fil, cloche en ombre, carte Estampe. Seul le feu vient du C1. */
 const VFX_T={
-  el:{1:'fire'},                                      // élément par tour ; II et suivantes : projet Lore (rien ici = pulsation actuelle)
+  el:{1:'fire',2:'eau',3:'ronce'},                                      // élément par tour (IV givre : avec le C4 ; V, VI : rien ici = pulsation actuelle)
   fire:{base:.6,grow:.4,growIn:8,flick:[9,5.3],
     /* flammes (x, y du pied, largeur, hauteur, inclinaison, seuil d'intensité), repère du pied de la tour.
        back : derrière la tour (cachées par sa silhouette), elles montent de la chambre de la cloche de part et d'autre du toit ;
@@ -217,7 +217,7 @@ const vfxWireK=n=>vfx.wire[n]==null?null:(T-vfx.wire[n])/VFX_T.wire.dur;
 function vfxHold(n){const k=vfxWireK(n);return k!=null&&k<1}
 function vfxLit(c,t){const n=t.n,st=shown[n];
   if(n>1&&vfxHold(n-1)){shown[n]='closed';lit(c,t);shown[n]=st;return}   // la tour suivante attend le fil
-  if(VFX_T.el[n]!=='fire'){lit(c,t);return}
+  if(VFX_T.el[n]!=='fire'){if(!elDraw(c,t))lit(c,t);return}
   const T0=T;if(rm())T=0;   // mouvement réduit : feu figé
   try{if(st==='play')vfxFire(c,t,vfxF(n,st));else{lit(c,t);if(st==='done')vfxFire(c,t,vfxF(n,st))}}finally{T=T0}}
 function vfxLantern(){const vp=geo.vp;return{x:vp.x+face*60*vp.s,y:vp.y-140*vp.s}}
@@ -233,6 +233,67 @@ function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==nu
     c.strokeStyle='rgba('+rgbOf(col)+',.55)';c.lineWidth=1.8;c.beginPath();let px=a.x,py=a.y;
     for(let i=0;i<=24;i++){const v=i/24*e,q=1-v;px=q*q*a.x+2*q*v*mx+v*v*b.x;py=q*q*a.y+2*q*v*my+v*v*b.y;i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();
     vfxDot(c,px,py,VFX_T.wire.r*u,VFX_T.wire.halo*u,rgbOf(col),1)}}
+/* ===== Éléments des tours II (eau) et III (ronce) (décision docs/decisions/2026-12-18-hub-revu-vfx.md ; planche docs/planches/hub-elements.html, tour IV givre : planche seule, en jeu avec le C4).
+   Même grammaire que le feu : un plan derrière la silhouette, un dans la baie, un devant ; l'élément enfle si rien n'est touché, répond au doigt, retombe à la victoire. Réglages : EL_T. ===== */
+const EL_T={
+  eau:{c:['#0f4852','#1f8f8f','#4fe0cc','#d6fff6'],rgb:'79,224,204',fall:[[-21,-90,-5,2.6,62],[21,-90,7,3,84]],front:{w:[6,10],dash:7,v:46},drops:9,foam:6},
+  ronce:{c:['#121a0e','#33471f','#6f8a35','#cfe07a'],rgb:'185,207,90',turns:.082,w:[6,2.2],thorn:4.2,every:4,leaves:7,reach:[-150,-176]}
+};
+const elHw=(y,h)=>y>-7?26:y>-80?21+(y+7)/73*6:y>-93?22:y>-122?15:y>-128?20:20*Math.pow(Math.max(0,1-(-128-y)/(50+h)),1.5);
+function elBell(c,n,col,frozen,bump){const SW=HUB_T.swing,sw=frozen?Math.sin(T*42)*.035*bump:(ringAt[n]!=null&&T>=ringAt[n]?Math.sin((T-ringAt[n])*SW.speed)*SW.amp*Math.max(0,1-(T-ringAt[n])/SW.dur):0);
+  c.save();c.translate(0,-118);c.rotate(sw);c.fillStyle=col;c.fill(P.bell);c.restore()}
+const elBump=n=>{const re=vfx.react[n]==null?null:T-vfx.react[n];return re==null||re<0?0:Math.max(0,1-re/VFX_T.react.dur)};
+function elGlow(t,rgb,f,a0){const F=VFX_T.fire,sel=card===t.n,k=vcl(f/F.base),b=elBump(t.n);glow(cx,t.x,t.y-108*t.s,(sel?F.glowSel:F.glow)*t.s*(1+VFX_T.react.swell*b),rgb,(sel?.85:.6)*k*a0);glow(cx,t.x,t.y,F.foot*t.s,rgb,.2*k*a0)}
+const elOut=p=>{const o=new Path2D();o.rect(-90,-330,180,400);o.addPath(p);return o};
+/* ---------- II · l'eau : la tour déborde. Chutes aux deux bouts de la galerie (derrière), eau qui monte dans la baie, nappe qui dévale le fût, écume au pied ---------- */
+function elEau(c,t,f){const E=EL_T.eau,C=E.c,{x,y,s,n}=t,p=spire(n),b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4);
+  c.save();c.translate(x,y);c.scale(s,s);
+  c.save();c.clip(elOut(p),'evenodd');
+  E.fall.forEach(([x0,y0,dx,w,L],i)=>{const ww=w*k*(1+.5*big)*(1-.4*b),N=10;for(let j=0;j<3;j++){const q=[1,.5,.14][j];c.fillStyle=C[j+1>3?3:j+(j?1:0)];c.beginPath();
+      for(let m=0;m<=N;m++){const u=m/N,yy=y0+u*u*L,xx=x0+dx*Math.sqrt(u)+Math.sin(T*5+u*7+i)*.8;c.lineTo(xx-ww*q*Math.pow(1-u,.6),yy)}
+      for(let m=N;m>=0;m--){const u=m/N,yy=y0+u*u*L,xx=x0+dx*Math.sqrt(u)+Math.sin(T*5+u*7+i)*.8;c.lineTo(xx+ww*q*Math.pow(1-u,.6),yy)}c.closePath();c.fill()}});
+  c.restore();
+  /* la pierre mouillée : bandes mates dans la silhouette, liseré clair */
+  c.save();c.clip(p);c.fillStyle='rgba(31,143,143,'+(.2*k)+')';c.fillRect(-30,-126,60,140);c.fillStyle='rgba(79,224,204,'+(.12*k)+')';c.fillRect(-30,-96,60,110);c.restore();
+  c.save();c.beginPath();c.rect(-40,-130,80,140);c.clip();c.strokeStyle='rgba(200,255,244,'+(.42*k)+')';c.lineWidth=1.1;c.stroke(p);c.restore();
+  /* baie : l'eau monte dedans, sa surface clapote ; la cloche en ombre devant */
+  c.save();c.clip(P2.win);c.fillStyle=C[0];c.fill(P2.win);const lv=-97-(13+8*big)*k;c.fillStyle=C[1];c.beginPath();c.moveTo(-10,-94);for(let i=0;i<=10;i++){const xx=-10+i*2;c.lineTo(xx,lv+Math.sin(T*3+i*.9)*1.1)}c.lineTo(10,-94);c.closePath();c.fill();
+  c.fillStyle=C[2];c.beginPath();for(let i=0;i<=10;i++){const xx=-10+i*2;c.lineTo(xx,lv+Math.sin(T*3+i*.9)*1.1)}for(let i=10;i>=0;i--){const xx=-10+i*2;c.lineTo(xx,lv+1.6+Math.sin(T*3+i*.9)*1.1)}c.closePath();c.fill();c.restore();
+  elBell(c,n,'#0a1c26');
+  /* nappe qui sort de la baie, passe la galerie et dévale le fût */
+  const F=E.front,rib=(q,col)=>{c.fillStyle=col;c.beginPath();const N=16,pt=(u,sd)=>{const yy=-95+u*99,w=(F.w[0]+(F.w[1]-F.w[0])*u)*k*(1+.35*big)*(1-.3*b)*q*(yy>-93&&yy<-84?1.25:1),xx=Math.sin(T*2.4+u*9)*1.1*u;return[xx+sd*w,yy]};
+    for(let m=0;m<=N;m++){const a=pt(m/N,-1);c.lineTo(a[0],a[1])}for(let m=N;m>=0;m--){const a=pt(m/N,1);c.lineTo(a[0],a[1])}c.closePath();c.fill()};
+  rib(1,C[1]);rib(.62,C[2]);
+  c.fillStyle=C[3];for(let i=0;i<F.dash;i++){const u=((T*F.v/99+i/F.dash)%1),yy=-95+u*99,xx=(i%3-1)*2.2*k+Math.sin(T*2.4+u*9)*1.1*u;c.globalAlpha=k*(.9-.5*u);c.fillRect(xx-.6,yy,1.3,5+u*4)}c.globalAlpha=1;
+  /* écume au pied, gouttes qui sautent */
+  for(let i=0;i<E.foam;i++){const a=i/E.foam*TAU,xx=Math.cos(a)*(9+3*Math.sin(T*2+i))+(i-2.5)*2,yy=4+Math.sin(T*3+i*2)*1.2;c.fillStyle=i%2?C[3]:C[2];c.globalAlpha=k;c.beginPath();c.ellipse(xx,yy,3.4*k,1.5,0,0,TAU);c.fill()}
+  {const r=rnd(23);for(let i=0;i<E.drops;i++){const v=((T/1.1+r())%1),sd=r()<.5?-1:1,x0=r()<.5?sd*26:sd*4,vx=sd*(6+r()*10),xx=x0+vx*v,yy=(r()<.5?2:6)-(18+r()*12)*v+44*v*v;c.globalAlpha=(1-v)*k;c.fillStyle=i%2?C[3]:C[2];c.fillRect(xx,yy,2/Math.max(.6,s),2/Math.max(.6,s))}}
+  c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.85+.15*Math.sin(T*2.2))}
+/* ---------- III · la ronce : deux tiges épineuses montent en hélice autour du fût (derrière puis devant), entrent dans la baie, gagnent le toit ---------- */
+function elRonce(c,t,f){const E=EL_T.ronce,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%3)*5,b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4);
+  const top=8+(E.reach[0]-8)*vcl(k)+(E.reach[1]-E.reach[0])*big,sq=1-.035*Math.sin(T*1.4)+.14*b;
+  c.save();c.translate(x,y);c.scale(s,s);
+  const vine=i=>{const fr=new Path2D(),bk=new Path2D(),th=[];let pf=0,pb=0,j=0;for(let yy=8;yy>=top;yy-=2.5,j++){const u=(8-yy)/(8-top),a=i*Math.PI+(8-yy)*E.turns+Math.sin(T*.8+yy*.05)*.07*(.3+u),X=(elHw(yy,h)+3.2)*sq,xx=Math.sin(a)*X,front=Math.cos(a)>-.12;
+      if(front){pf?fr.lineTo(xx,yy):fr.moveTo(xx,yy);pf=1;pb=0;if(j%E.every===2)th.push([xx,yy,Math.sin(a)>=0?1:-1,1-u])}else{pb?bk.lineTo(xx,yy):bk.moveTo(xx,yy);pb=1;pf=0}}return{fr,bk,th}};
+  const V=[vine(0),vine(1)],st=(pa,col,w,ox,oy)=>{c.save();c.translate(ox||0,oy||0);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(pa);c.restore()};
+  /* derrière : les tiges qui passent dans le dos de la tour débordent de la silhouette */
+  c.save();c.clip(elOut(p),'evenodd');V.forEach(v=>{st(v.bk,C[0],E.w[0]*1.05);st(v.bk,C[1],E.w[0]*.5,-.5,-.5)});c.restore();
+  /* la pierre verdit, la baie garde la lueur du chapitre */
+  c.save();c.clip(p);c.fillStyle='rgba(111,138,53,'+(.16*k)+')';c.fillRect(-30,top-6,60,20-top);c.restore();
+  c.save();c.clip(P2.win);c.fillStyle='#1a2410';c.fill(P2.win);c.globalAlpha=.5*k*(.75+.25*Math.sin(T*1.8));c.fillStyle='#b9cf5a';c.fill(P2.win);c.globalAlpha=1;
+  if(top<-100){const g=vcl((-100-top)/20);st(new Path2D('M-10 -97Q-2 -104 2 -112Q5 -118 '+(1+3*Math.sin(T*.9))+' '+(-112-8*g)),C[0],3.4);st(new Path2D('M10 -99Q4 -103 0 -100'),C[0],2.8)}c.restore();
+  c.globalAlpha=.5*k;c.fillStyle='#b9cf5a';c.fill(P2.slit);c.globalAlpha=1;
+  elBell(c,n,'#0d120a');
+  /* devant : tige sombre, corps, liseré clair côté lune, épines */
+  const side=x<W/2?1:-1;V.forEach(v=>{st(v.fr,C[0],E.w[0]);st(v.fr,C[1],E.w[0]*.62,side*.5,-.4);st(v.fr,C[2],E.w[0]*.2,side*1.5,-1.1);
+    v.th.forEach(([tx,ty,sd,u])=>{const z=E.thorn*(.6+.4*u);c.fillStyle=C[1];c.beginPath();c.moveTo(tx,ty-z*.45);c.lineTo(tx+sd*z*1.5,ty-z*1.1);c.lineTo(tx,ty+z*.45);c.closePath();c.fill();c.fillStyle=C[3];c.beginPath();c.moveTo(tx+sd*z*.7,ty-z*.72);c.lineTo(tx+sd*z*1.5,ty-z*1.1);c.lineTo(tx+sd*z*.8,ty-z*.35);c.closePath();c.fill()})});
+  /* racines au pied, feuilles qui tombent */
+  [[-24,6,-34,-6,-40,4],[22,5,34,-8,42,2],[-8,7,-16,14,-28,12]].forEach(q=>{const d=new Path2D('M'+q[0]+' '+q[1]+'Q'+q[2]+' '+q[3]+' '+q[4]+' '+q[5]);c.globalAlpha=k;st(d,C[0],4.2);st(d,C[1],2,0,-.6)});c.globalAlpha=1;
+  {const r=rnd(61);for(let i=0;i<E.leaves;i++){const v=((T/4.2+r())%1),xx=(r()-.5)*56+Math.sin(T*1.2+i*2)*5,yy=top+10+v*(-top)*.9,z=2.6/Math.max(.6,s)*.8;c.globalAlpha=Math.sin(v*Math.PI)*k;c.fillStyle=i%2?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T*1.5+i);c.beginPath();c.moveTo(-z,0);c.lineTo(0,-z*.5);c.lineTo(z,0);c.lineTo(0,z*.5);c.closePath();c.fill();c.restore()}}
+  c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.6)}
+const EL_FN={eau:elEau,ronce:elRonce};
+function elDraw(c,t){const n=t.n,st=shown[n],fn=EL_FN[VFX_T.el[n]];if(!fn)return false;const T0=T;if(rm())T=0;
+  try{if(st==='play'){fn(c,t,vfxF(n,st));return true}if(st==='done'){lit(c,t);const f=vfxF(n,st);if(f>.01)fn(c,t,f);return true}}finally{T=T0}return false}
 /* vue : avancée vers la tour pendant la seconde d'« Entrer » */
 function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
   const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-108*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
