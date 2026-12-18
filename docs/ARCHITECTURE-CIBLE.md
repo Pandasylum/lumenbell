@@ -173,10 +173,12 @@ Ordre voulu : la doc d'abord (sans risque), la CI avant les fiches (sinon chaque
 - PR en parallèle : un renommage de chapitre entre en conflit avec toute PR ouverte sur ce chapitre. Un chapitre en cours de lot = pas d'autre fil dessus.
 - Ancres : `DECISIONS.md` pointe vers des ancres dans `archives/…` ; le lot 1 les réécrit une à une.
 
-## 8. À valider par Kevin
+## 8. Validé par Kevin (18 déc. 2026)
+
+Les 5 points sont validés, décision : `docs/decisions/2026-12-18-architecture-cible.md`.
 
 1. Découpage par phase et bandes de la section 2.
 2. Référence des textes dans `docs/textes/` (et non dans chaque chapitre).
 3. Fiche `CLAUDE.md` par chapitre en plus de `NOTES.md`.
-4. Lot 7 (stock de sons) : gain de rangement seulement, rien pour le joueur ; à faire ou à laisser.
-5. Lot 12 (déplacements du C2) : le plus risqué ; à faire ou s'arrêter au renommage.
+4. Lot 7 (stock de sons) : à faire.
+5. Lot 12 (déplacements du C2) : à faire, en dernier des chapitres.

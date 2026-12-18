@@ -226,3 +226,4 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 2026-12-16 : Veilleur, épaule au bord du mantelet, second bras discret, miroir du hub avec le bâton dans la même main (docs/decisions/2026-12-16-veilleur-epaule-miroir.md).
 - 2026-12-16 : C3, cloche du décor de fond refaite (silhouette du C1) et battant qui ne traverse plus la cloche, carillon du réveil P3 (docs/decisions/2026-12-16-c3-cloche-fond.md).
 - 2026-12-18 · AGENTS.md source unique, audit de rangement validé, doc seule = aucun test ni CI : docs/decisions/2026-12-18-agents-rangement.md
+- 2026-12-18 · Architecture cible validée (découpage par phase, docs/textes/, fiche CLAUDE.md par chapitre, stock de sons, C2 en dernier) : docs/decisions/2026-12-18-architecture-cible.md
