@@ -519,7 +519,11 @@ LB.WATCHER_T={
   idle:{loop:9},                                    
   wind:{f:5.2,ph:1.9},                              
   arm:{len:34,pivot:[12,-76],sh:[-34,2],far:{S:[17,-84],E:[29,-63],H:[28,-45],w:7.5},free:{S:[-12,-80],E:[-16,-59],H:[-5,-48],w:10},hold:{S:[17,-84],len:22}},           
-  anim:{rise:.1,crouch:.08,into:.06,fall:.3,land:.26,dust:.8,guard:{block:1,hold:.5}},
+  anim:{rise:.1,crouch:.08,land:.26,dust:.8,guard:{block:1,hold:.5},
+    to:{idle:.3,block:.06,hold:.08,dodgeSide:.06,dodgeDown:.06,hurt:.07,counter:.07,cast:.1,raise:.12,victory:.3,down:.25,walk:.2,def:.12},
+    cut:60,
+    hurt:{x:-10,lean:-.13,tete:-.16,sy:.05,cape:.2,capeUp:.18,vent:2.5,lampe:.34,hold:.06,d:.34,f:21,damp:6},
+    swing:{k:.0032,max:.32,w:13,z:.32}},
   moves:{orb:{T:1.1,dur:2.4},lunge:{T:.68,dur:2.2},ring:{T:.85,dur:2.2},halo:{T:.9,dur:2.6}}
 };
 LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
@@ -561,6 +565,9 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     o.bras=M.swing*c1;o.by=1.5*b;o.lampe=M.lamp*Math.sin(ph+.7);o.cape=M.cape*(.5+b);o.capeUp=.03+.03*b;o.vent=M.vent;o.flamme=1.1;return o}
   function guardA(a,h){const o=A0();
     o.sy=1-.07*a;o.lean=.06*a-.14*h;o.x=-13*Math.min(1,h*1.5);o.bras=.28*a-.1*h;o.bx=5*a;o.tete=.08*a-.14*h;o.capeUp=.1*h;o.cape=.12*h;o.vent=1+2.5*h;o.flamme=1+.5*a+.8*h;o.lampe=-.2*h;return o}
+  function hurtA(u){const o=A0(),H=W.anim.hurt,h=choc(u,0,H.d,H.hold);
+    o.x=H.x*h;o.lean=H.lean*h;o.tete=H.tete*h;o.sy=1-H.sy*h;o.cape=H.cape*h;o.capeUp=H.capeUp*h;o.vent=1+H.vent*h;
+    o.lampe=H.lampe*Math.sin(u*H.f)*Math.exp(-u*H.damp);o.flamme=1+.4*h;return o}
   function dodgeA(acc,air){const o=A0();
     o.y=-22*air;o.sy=1-.18*acc+.07*air;o.sx=1+.1*acc-.05*air;o.lean=-.1*air+.05*acc;o.cape=-.22*air;o.capeUp=-.22*air;o.vent=1+2*air;o.lampe=.35*air;o.bras=.14*air;o.tete=.08*acc;return o}
   const MOVES={
@@ -799,9 +806,9 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
         for(let i=0;i<3;i++){const rx=(40+u*700-i*12)*ZR;c.strokeStyle=S[i][0];c.lineWidth=S[i][1]*ZR;c.beginPath();c.ellipse(x0,4*ZR,rx,rx*.12,0,0,2*PI);c.stroke()}c.restore()}
       if(!rm)shards(c,x0,0,t-T,18,['#ffe58a','#654055'],340*ZR,17,800*ZR)}
   }
-  const MEM=new WeakMap(),AUTO={idle:1,block:1,hold:1,dodgeSide:1,dodgeDown:1},DODGE={dodgeSide:1,dodgeDown:1};
+  const MEM=new WeakMap(),AUTO={idle:1,block:1,hold:1,dodgeSide:1,dodgeDown:1,hurt:1},DODGE={dodgeSide:1,dodgeDown:1};
   function slot(c,id){let m=MEM.get(c);if(!m){m=new Map();MEM.set(c,m)}let s=m.get(id);
-    if(!s){if(m.size>8)m.clear();s={pose:'',t0:0,lt:-1e9,lk:0,dir:0,fin:null,bl:null,ev:[]};m.set(id,s)}return s}
+    if(!s){if(m.size>8)m.clear();s={pose:'',t0:0,lt:-1e9,lk:0,dir:0,fin:null,bl:null,ev:[],sw:0,sv:0,px:null};m.set(id,s)}return s}
   const nr=a=>a-2*PI*Math.round(a/(2*PI)),mx=(a,b,e)=>a+(b-a)*e,mx2=(a,b,e)=>[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e],
     MIXN=['souffle','tete','cape','capeUp','vent','lampe','flamme','clin','X','Y','SX','SY','ar','bs','bdy'],MIX2=['S','h','sb','st'];
   function curves(pose,k,t,o,s,rm,u){
@@ -813,6 +820,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     if(pose==='block'||pose==='hold')return guardA(ez(u/W.anim.rise)*(W.anim.guard[pose]||1),+o.choc||0);
     const acc=arc(u/(2*W.anim.crouch));
     if(pose==='dodgeSide')return dodgeA(acc,arc(k)*(s.dir<0?.35:1));
+    if(pose==='hurt')return hurtA(u);
     if(pose==='dodgeDown'){const A=dodgeA(acc,0),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
     return br===false?Object.assign(A0(),{vent:0}):idleA(t);
   }
@@ -829,9 +837,9 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
       if(o.glow==null)g.glow=up>.3?1:.25;if(o.lit==null)g.lit=up>.3?1:0}
     const rm=still();let s=null;
     if(o.anim!==false){s=slot(c,o.id!=null?o.id:Math.round(x/64));const nf=t>s.lt+1e-6;
-      if(t<s.lt-1e-6||t-s.lt>.25){s.pose=pose;s.t0=t;s.bl=null;s.ev.length=0;s.dir=0;s.lk=k}
+      if(t<s.lt-1e-6||t-s.lt>.25){s.pose=pose;s.t0=t;s.bl=null;s.ev.length=0;s.dir=0;s.lk=k;s.sw=s.sv=0;s.px=null}
       else if(nf&&pose!==s.pose){
-        if(s.fin&&!rm&&AUTO[s.pose]){s.bl={f:s.fin,t0:t,d:pose==='idle'?W.anim.fall:W.anim.into,land:!!DODGE[s.pose]&&pose==='idle'};if(s.bl.land)s.ev.push([t,s.fin.fx])}
+        if(s.fin&&!rm){const TO=W.anim.to;s.bl={f:s.fin,t0:t,d:TO[pose]!=null?TO[pose]:TO.def,cut:1,land:!!DODGE[s.pose]&&pose==='idle'}}
         if(DODGE[pose]&&!rm)s.ev.push([t,s.fin?s.fin.fx:0]);
         s.pose=pose;s.t0=t;s.dir=0;s.lk=k}
       else if(nf&&pose==='dodgeSide'){const dk=k-s.lk;if(dk>1e-4)s.dir=1;else if(dk<-1e-4){if(s.dir===1&&s.fin&&!rm)s.ev.push([t,s.fin.fx]);s.dir=-1}s.lk=k}
@@ -846,8 +854,12 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     if(g.staff){F.sb=M(g.staff[0]);F.st=M(g.staff[1])}
     else{const a=(g.sa==null?-.45:g.sa)+A.bras,Ln=g.L||76,ux=Math.cos(a),uy=Math.sin(a);F.sa=a;F.Ln=Ln;F.sb=[F.h[0]-ux*18,F.h[1]-uy*18];F.st=[F.h[0]+ux*Ln,F.h[1]+uy*Ln]}
     let G=F;
+    if(s&&s.bl&&s.bl.cut){const b=s.bl;b.cut=0;if(Math.abs(F.X-b.f.X)>W.anim.cut*sc||Math.abs(F.Y-b.f.Y)>W.anim.cut*sc)s.bl=null;else if(b.land)s.ev.push([t,b.f.fx])}
     if(s&&s.bl){const b=s.bl,f=b.f,e=ez((t-b.t0)/b.d);
-      if(e<1){G={R:f.R+nr(F.R-f.R)*e};for(const n of MIXN)G[n]=mx(f[n],F[n],e);for(const n of MIX2)G[n]=mx2(f[n],F[n],e)}
+      if(e<1){G={R:f.R+nr(F.R-f.R)*e};for(const n of MIXN)G[n]=mx(f[n],F[n],e);G.S=mx2(f.S,F.S,e);G.h=mx2(f.h,F.h,e);
+        const pa=q=>Math.atan2(q.st[1]-q.h[1],q.st[0]-q.h[0]),ln=(q,p)=>Math.hypot(q[p][0]-q.h[0],q[p][1]-q.h[1]),
+          a=pa(f)+nr(pa(F)-pa(f))*e,lt=mx(ln(f,'st'),ln(F,'st'),e),lb=mx(ln(f,'sb'),ln(F,'sb'),e),ux=Math.cos(a),uy=Math.sin(a);
+        G.st=[G.h[0]+ux*lt,G.h[1]+uy*lt];G.sb=[G.h[0]-ux*lb,G.h[1]-uy*lb]}
       const r=b.land?arc((t-b.t0)/W.anim.land):0;
       if(r>0){if(G===F)G=Object.assign({},F);G.SY*=1-.14*r;G.SX*=1+.08*r;G.cape+=.2*r;G.capeUp+=.1*r;G.lampe-=.22*r}
       if(e>=1&&(!b.land||t-b.t0>=W.anim.land))s.bl=null}
@@ -855,6 +867,11 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     const col=g.lanternCol||(g.lit?W.lantern.lit:W.lantern.idle),glow=g.glow==null?.25:g.glow,lamp=g.lamp==null?1:g.lamp,gl=glow*Math.max(0,Math.min(2,G.flamme));
     const rim=(.35+.65*cl(glow))*cl(lamp)*(g.staffAlpha==null?1:cl(g.staffAlpha));
     const L=G.st,u0=L[0]*G.SX,v0=L[1]*G.SY,cr=Math.cos(G.R),sr=Math.sin(G.R),lx=G.X+u0*cr-v0*sr,ly=G.Y+u0*sr+v0*cr;
+    if(s&&!rm){const Q=W.anim.swing,dt=t-(s.pt==null?t:s.pt);
+      if(dt>1e-4&&dt<.1&&s.px!=null){const v=(lx-G.X-s.px)/dt/sc,tg=Math.max(-Q.max,Math.min(Q.max,-v*Q.k));
+        s.sv+=((tg-s.sw)*Q.w*Q.w-2*Q.z*Q.w*s.sv)*dt;s.sw+=s.sv*dt;if(Math.abs(s.sw)>Q.max)s.sw=Math.sign(s.sw)*Q.max}
+      if(dt>1e-4||s.px==null){s.px=lx-G.X;s.pt=t}
+      if(s.sw){if(G===F)G=Object.assign({},F);G.lampe+=s.sw}}
     const fxOn=MOVES[pose]&&o.fx!==false,fxF=fn=>{c.save();c.translate(x,y);if(sc!==1)c.scale(sc,sc);fn((lx-x)/sc,(ly-y)/sc);c.restore()};
     if(fxOn)fxF((Lx,Ly)=>fxBack(c,pose,A,k,Lx,Ly));
     const vt=G.vent,cw=o.fl!=null?undefined:Math.sin(t*W.wind.f)*vt,cv=o.fl!=null?undefined:Math.sin(t*W.wind.f+W.wind.ph)*vt;
