@@ -35,13 +35,13 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 ## Ce que je touche → à lire / réutiliser / tester
 | Je touche | À lire | Réutiliser | Tester |
 |---|---|---|---|
-| Boss C1 | `chapters/ch1-ember-bridge/NOTES.md`, `docs/SONS-C1.md` | `shared/js/18-boss-diff.js` | smoke ch1 |
-| Boss / décor C2 | `chapters/ch2-silent-bells/NOTES.md`, `docs/CH2-SPEC.md` | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
-| Boss / décor C3 | `chapters/ch3-hollow-roots/NOTES.md` | tables `04-tables.js`, `06-da.js` | smoke ch3, `ch3-p*.js` |
+| Boss C1 | `chapters/ch1-ember-bridge/CLAUDE.md`, `NOTES.md` | `shared/js/18-boss-diff.js` | smoke ch1 |
+| Boss / décor C2 | `chapters/ch2-silent-bells/CLAUDE.md`, `docs/CH2-SPEC.md` | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
+| Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `04-tables.js`, `06-da.js` | `ch3-p1/p2/p3.js` |
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
 | Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `68-texts-ui.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | ch2-texts / extract_texts, announce |
-| Son | `docs/SONS-C1.md`, `docs/SONS-C2.md`, `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
-| Moteur, héros | `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
+| Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
+| Moteur, héros | `shared/CLAUDE.md`, `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |
 | Besoin moteur/héros | — | — | l'écrire dans `DEMANDES.md` |
