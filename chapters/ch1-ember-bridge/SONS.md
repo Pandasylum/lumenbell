@@ -118,3 +118,5 @@ Hors combat :
 | Espace / fin | Plan large puis fin du chapitre | Ré majeur, harpe/violoncelle, chœur doux, écho (4 s par pas) | `spaceStep` | oui (plan large) ; outro non (fichier mp3) |
 
 Aucune musique pendant la pause ni les écrans de texte. Les paliers de rage du chapitre II sont hors périmètre.
+
+> Fichiers : tous dans `shared/sounds/` ; la liste des sons du chapitre est la clé `sounds` de `chapters/ch1-ember-bridge/chapter.json` (lot 7).

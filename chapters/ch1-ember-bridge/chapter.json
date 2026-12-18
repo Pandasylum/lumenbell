@@ -2,5 +2,77 @@
   "id": "ch1-ember-bridge",
   "title": "LumenBell",
   "dist": "build/out/chapters/ch1-ember-bridge/index.html",
-  "zip": "build/out/ember-bridge-itch.zip"
+  "zip": "build/out/ember-bridge-itch.zip",
+  "sounds": {
+    "bloquer": "commun",
+    "bombe": "phase3",
+    "chaine": "commun",
+    "cloche-sourde": {
+      "fichier": "cloche-sourde-c1",
+      "groupe": "phase3"
+    },
+    "coup-sourd": "commun",
+    "cri-chute": "commun",
+    "cri-entree": "commun",
+    "cri-rage": "commun",
+    "cri-touche": "commun",
+    "elan-masse": "phase1",
+    "encaisser": "commun",
+    "epee": "commun",
+    "esquiver": "phase2",
+    "feu-annonce": "commun",
+    "feu-jet": "commun",
+    "feu-preparation": "commun",
+    "frappe": "commun",
+    "glas": "outro",
+    "grand-elan": "commun",
+    "haut-fait": "commun",
+    "impact": "commun",
+    "musique-intro": {
+      "fichier": "musique-c1-intro",
+      "groupe": "intro"
+    },
+    "musique-menu": {
+      "fichier": "musique-c1-menu",
+      "groupe": "menu"
+    },
+    "musique-outro": {
+      "fichier": "musique-c1-outro",
+      "groupe": "outro"
+    },
+    "musique-p1": {
+      "fichier": "musique-c1-p1",
+      "groupe": "phase1"
+    },
+    "musique-p2": {
+      "fichier": "musique-c1-p2",
+      "groupe": "phase2"
+    },
+    "musique-p3-1": {
+      "fichier": "musique-c1-p3-1",
+      "groupe": "phase3"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c1-p3-2",
+      "groupe": "phase3"
+    },
+    "musique-p3-3": {
+      "fichier": "musique-c1-p3-3",
+      "groupe": "phase3"
+    },
+    "musique-p3-4": {
+      "fichier": "musique-c1-p3-4",
+      "groupe": "phase3"
+    },
+    "orbe": "commun",
+    "pas": "commun",
+    "plongeon": "phase2",
+    "pont-brise": "phase1",
+    "riposte": "commun",
+    "toucher": "commun",
+    "veilleur-blocage": "commun",
+    "veilleur-chute": "commun",
+    "veilleur-esquive": "phase2",
+    "veilleur-touche": "commun"
+  }
 }

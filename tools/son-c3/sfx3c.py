@@ -1,7 +1,7 @@
 """Bruitages du Chapitre III, lot 3 (9 déc.) : la voix du chef aux ramures et des égarés (efforts, douleur, cris de rage, chute, entrées et sorties).
 Voix organiques : bois et sève (grognements, meuglements et soupirs très ralentis, passe-bas, craquements d'écorce), jamais de métal ni de cloche.
 Earshot 7a7f7c5, seed 3 ; eslib.py vient de tools/son-c2 (chemins /opt/es/...). Sortie : /opt/es/out/sfx3c/<groupe>/<nom>.mp3 (mono 48 kHz, 64 kbit/s),
-à copier dans chapters/ch3-hollow-roots/sounds/<groupe>/. Usage : python3 sfx3c.py [nom ...]"""
+à copier dans shared/sounds/ (+ ligne dans la liste sounds de chapters/ch3-hollow-roots/chapter.json). Usage : python3 sfx3c.py [nom ...]"""
 import sys, numpy as np
 sys.path.insert(0, '/opt/es/work')
 from eslib import *

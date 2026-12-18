@@ -143,3 +143,5 @@ Trois pistes (BPM 84, 96, 118 ; basse, mélodie `bell`, `choir` ou `arp`), lanc�
 1. Le module `MUSIC` (60-music.js) et `musTick` (04-audio-sfx.js) font deux musiques. Lequel est vivant ?
 2. Le grep n'a pas tracé le site d'appel de plusieurs FX (dynamiques) : `shatter`, `glassRain`, `land`, `burst`, `creature`, `jellyHit`, `dissolve`, `zap`, `refill`, `stars`, `scream`, `step`, `weepFar`, `lanternHum`. Moments « non tracés » tant qu'on ne lit pas les appels.
 3. La colonne « réutilisable C1 » est une estimation de rôle, pas une écoute.
+
+> Fichiers : tous dans `shared/sounds/` ; la liste des sons du chapitre est la clé `sounds` de `chapters/ch2-silent-bells/chapter.json` (lot 7).

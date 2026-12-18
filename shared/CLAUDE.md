@@ -9,12 +9,12 @@ Pas de modules : `shared/js/` (ordre de `parts.txt`) est collé dans l'IIFE de c
 - Moteur : `00-lb`, `04-store`, `08-lang`, `10-loop`, `12-audio`, `14-quality`.
 - Héros et Veilleur : `16-hero`, `20-watcher`. Difficulté : `18-boss-diff` (PV, seuils, rages).
 - DA et ciné : `22-da-kit`, `24-cine`, `26-foudre`, `27-impact`. UI : `28-ui`, `30-tuto`, `31-feats`.
-- `sounds/` : sons joués dans tous les chapitres. `css/`, `svg/` : coque commune.
+- `sounds/` : tous les sons du jeu (un seul dossier, sans doublon) ; chaque chapitre liste les siens dans `chapter.json`. `css/`, `svg/` : coque commune.
 
 ## Tests
 Les trois chapitres (`smoke.js ch1`, `smoke.js ch2`, `ch3-p1/p2/p3.js`) + `tests/keys.js` + `tests/audio.js` ; PV et rages : `tests/boss-diff-static.js`.
 
 ## Pièges
 - Tout fichier de `shared/js/` doit figurer dans `parts.txt`.
-- Tout fichier de `shared/sounds/` part dans tous les chapitres (poids, chargement).
+- Un son de `shared/sounds/` ne part que dans les chapitres dont `chapter.json` (`sounds`) le liste ; groupe `commun` = toujours chargé.
 - Régénérer `site/` après changement.

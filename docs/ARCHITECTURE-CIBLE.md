@@ -15,15 +15,13 @@ shared/                   tout ce qui sert à 2 chapitres ou plus
   NOTES.md                journal du commun
   parts.txt               ordre d'assemblage
   js/                     moteur, héros, audio, kit DA, ciné, UI, aides de textes (08-lang.js)
-  sounds/                 sons communs à tous les chapitres
-  sounds-stock/           sons partagés par quelques chapitres, pris par liste (lot 7)
+  sounds/                 tous les sons du jeu, un seul dossier, sans doublon ; chaque chapitre liste ceux qu'il prend (chapter.json)
   css/  svg/
 chapters/chN-nom/         même disposition pour tous
   CLAUDE.md               fiche courte (40 lignes au plus), chargée d'office quand on travaille dans le dossier
   NOTES.md                journal du chapitre
   SONS.md                 table des sons du chapitre
   chapter.json
-  sounds/                 racine (joué partout dans le chapitre), menu/ intro/ phase1/ phase2/ phase3/ outro/
   src/parts.txt  src/page/  src/js/
 docs/
   BIBLE.md  GLOSSAIRE.md  LORE.md  PRINCIPES.md  DA-REGLES.md  PROMPTS.md
@@ -123,10 +121,11 @@ Preuve : `docs/textes/ch2.md` doit redonner les mêmes lignes que l'actuel `TEXT
 
 Aujourd'hui : 260 mp3, 37 groupes de fichiers identiques (md5). Le build prend `shared/sounds/` puis `chapters/chN/sounds/` ; la racine forme le groupe « commun » (toujours chargé), chaque sous-dossier un groupe chargé par scène. Tout fichier de `shared/sounds/` part donc dans tous les chapitres.
 
-Cible en deux niveaux :
-- Niveau 1, sons du Veilleur présents à la racine des trois chapitres (7 groupes : `veilleur-touche`, `veilleur-chute`, `veilleur-blocage`, `toucher`, `riposte`, `encaisser`, `bloquer`) : déplacés dans `shared/sounds/`. Les paquets `site/chN/sounds/commun.js` doivent ressortir identiques.
-- Niveau 2, sons partagés par deux chapitres (29 groupes : C1 + C2 `pas`, `orbe`, `impact`, `frappe`, `chaine`, `esquiver`… ; C2 + C3 `tonnerre`, `foudre`, `cloche`, `explosion`, `carillon`…) : `shared/sounds-stock/` + une liste par chapitre (`"sounds"` dans `chapter.json` : nom, groupe de destination). Le build copie le son dans le groupe demandé. Sans cette liste, les mettre dans `shared/sounds/` alourdirait le chapitre qui ne les joue pas et changerait le moment de chargement (mémoire sur téléphone).
-- Le 37e groupe (`shared/sounds/haut-fait.mp3` = `site/src/sounds/cloche.mp3`) reste tel quel : le hub a son propre build.
+Cible (changée le 18 déc. sur idée de Kevin, lot 7) : un seul dossier de sons pour tout le jeu, `shared/sounds/`, un `.mp3` mono par son, sans doublon, noms clairs pour retrouver un son à réutiliser.
+- Chaque chapitre a sa liste dans `chapter.json` : `"sounds": {"nom joué": "groupe"}` ou `{"nom joué": {"fichier": "nom du mp3", "groupe": "groupe"}}`. Groupe `commun` = toujours chargé ; sinon groupe de scène (`menu`, `intro`, `phase1`…).
+- Le build n'emballe que les sons listés : le jeu ne grossit pas, le moment de chargement ne change pas. Un son non listé reste dans le dossier sans partir dans aucun chapitre.
+- Noms en conflit (même nom, fichiers différents selon le chapitre : les 9 musiques, `cloche-sourde`) : fichier suffixé par chapitre (`musique-c1-p1`, `cloche-sourde-c1`), le jeu garde son nom (clé `fichier`). Aucun code de chapitre touché.
+- Les 8 sons de `shared/sounds/` d'avant (7 du Veilleur + `haut-fait`) sont listés `commun` dans les trois chapitres. Le hub garde son propre dossier `site/src/sounds/`.
 - Rangement racine ou dossier de scène : pas de lot. Déplacer un son d'un groupe à l'autre change son moment de chargement, donc le comportement.
 - `tools/son-c2`, `tools/son-c3` : `tools/son/ch2`, `tools/son/ch3`, bibliothèque commune (`eslib.py`, `mus.py`) en un exemplaire.
 
@@ -134,7 +133,7 @@ Cible en deux niveaux :
 
 Toutes : planche ou texte validé par Kevin d'abord ; commun réutilisé, jamais recopié ; build de `site/` commité ; une ligne dans `NOTES.md` du dossier.
 
-- Son : 1. chercher dans `shared/sounds/` et `shared/sounds-stock/` ; 2. sinon mp3 mono dans `chapters/chN/sounds/<scène>/` (racine seulement s'il sonne dans toutes les scènes) ; 3. appel par `LB.audio` depuis `04-sfx` ou `64-music`, nulle part ailleurs ; 4. ligne dans `SONS.md` ; 5. `tests/audio.js`. Servi à un 2e chapitre : il monte dans `shared/`.
+- Son : 1. chercher dans `shared/sounds/` (un seul dossier, noms clairs) ; 2. sinon y ajouter le mp3 mono ; 3. dans tous les cas, une ligne dans la liste `sounds` de `chapters/chN/chapter.json` (groupe `commun` seulement s'il sonne dans toutes les scènes) ; 3. appel par `LB.audio` depuis `04-sfx` ou `64-music`, nulle part ailleurs ; 4. ligne dans `SONS.md` ; 5. `tests/audio.js`. Servi à un 2e chapitre : il monte dans `shared/`.
 - Texte : 1. proposer, attendre la validation ; 2. `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` ; 3. `_('anglais','français')`, interface dans `70-texts`, narratif dans la table de la scène ; 4. `node tests/texts.js chN --write`, relire le diff de `docs/textes/chN.md` ; 5. `tests/announce.js`.
 - Mécanique (sort, contre, rage) : 1. planche validée ; 2. durées dans `06-tables`, jamais en dur ; 3. logique dans `pN-logic`, rendu dans `pN-render` avec `shared/js/22-da-kit.js` ; 4. PV, seuils, rages par `LB.BOSS_DIFF` / `LB.BOSS_RULES`, écart listé dans `docs/decisions` ; 5. utile à un autre chapitre : `DEMANDES.md`, puis `shared/` ; 6. `smoke` + test ciblé de la phase.
 - Scène (menu, cinématique, décor) : 1. planche validée ; 2. calques pré-rendus, `shared/js/24-cine.js`, `61-menu-scene` ; 3. fichier dans la bande 60 ou 80 ; 4. sons dans le dossier de la scène ; 5. `tests/da-static.js`.
@@ -152,7 +151,7 @@ Toutes : planche ou texte validé par Kevin d'abord ; commun réutilisé, jamais
 | 4 | Fiches `CLAUDE.md` (3 chapitres + `shared/`), `SONS.md` par chapitre, tableau d'AGENTS.md | doc | Sonnet | aucun | aucun fichier hors `.md` |
 | 5 | Textes : commande unique, `docs/textes/`, `CH2-SPEC.md` vers le dossier du C2 | logique | Sonnet | `texts.js` ×3, `announce.js` | lignes de `ch2.md` = `TEXTES.md` actuel |
 | 6 | Sons communs niveau 1 (7 sons) | moteur | Haiku | `audio.js`, `smoke` ×3 | `site/chN/sounds/*.js` identiques |
-| 7 | Sons communs niveau 2 (stock + liste) | moteur | Sonnet | `audio.js`, `smoke` ×3 | `site/chN/sounds/*.js` identiques |
+| 7 | Dossier de sons unique + liste par chapitre | moteur | Sonnet | `audio.js`, `smoke` ×3 | `site/chN/sounds/*.js` identiques |
 | 8 | C1 : renommage pur | logique | Haiku | `smoke ch1`, `da-static.js` | `site/ch1/` identique à l'octet |
 | 9 | C3 : renommage pur | logique | Haiku | `smoke ch3`, `da-static.js` | `site/ch3/` identique |
 | 10 | C2 : renommage pur | logique | Haiku | `smoke ch2`, `da-static.js` | `site/ch2/` identique |
@@ -180,5 +179,5 @@ Les 5 points sont validés, décision : `docs/decisions/2026-12-18-architecture-
 1. Découpage par phase et bandes de la section 2.
 2. Référence des textes dans `docs/textes/` (et non dans chaque chapitre).
 3. Fiche `CLAUDE.md` par chapitre en plus de `NOTES.md`.
-4. Lot 7 (stock de sons) : à faire.
+4. Lot 7 (dossier de sons unique, liste par chapitre) : fait, `site/chN/` identique à l'octet.
 5. Lot 12 (déplacements du C2) : à faire, en dernier des chapitres.

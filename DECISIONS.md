@@ -229,3 +229,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-18 · Architecture cible validée (découpage par phase, docs/textes/, fiche CLAUDE.md par chapitre, stock de sons, C2 en dernier) : docs/decisions/2026-12-18-architecture-cible.md
 - 2026-12-18 · Lot 5 textes : commande unique `node tests/texts.js ch1|ch2|ch3|commun [--write]`, listes dans docs/textes/ (sans fichier:ligne), CH2-SPEC.md dans le dossier du C2 ; aucun texte du jeu changé : docs/decisions/2026-12-18-lot5-textes.md
 - 2026-12-18 · Lot 6 sons communs niveau 1 : 7 sons du Veilleur dans `shared/sounds/`, paquets `site/chN/sounds/` identiques, aucun changement pour le joueur : docs/decisions/2026-12-18-sons-communs-niveau1.md
+- 2026-12-18 · Lot 7 : un seul dossier de sons `shared/sounds/`, liste `sounds` par chapitre dans `chapter.json`, build n’emballe que la liste, `site/` identique : docs/decisions/2026-12-18-dossier-sons-unique.md

@@ -1,6 +1,6 @@
 """Bruitages du Chapitre III, lot 2 (8 déc.) : entrées de phase (égarés qui fusionnent, invocation du chef), cloche qui résonne, sorts et chutes P2 / P3.
 Earshot 7a7f7c5, seed 3 ; eslib.py vient de tools/son-c2 (chemins /opt/es/...). Sortie : /opt/es/out/sfx3b/<groupe>/<nom>.mp3 (mono 48 kHz, crête -1 dB, 64 kbit/s),
-à copier dans chapters/ch3-hollow-roots/sounds/<groupe>/ (phase1 / phase2 / phase3 : ne se décodent qu'avec leur phase). Usage : python3 sfx3b.py [nom ...]"""
+à copier dans shared/sounds/ (+ ligne dans la liste sounds de chapters/ch3-hollow-roots/chapter.json) (phase1 / phase2 / phase3 : ne se décodent qu'avec leur phase). Usage : python3 sfx3b.py [nom ...]"""
 import sys, numpy as np
 sys.path.insert(0, '/opt/es/work')
 from eslib import *
