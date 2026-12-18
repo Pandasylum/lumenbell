@@ -24,7 +24,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 `NOTES.md` et `DECISIONS.md` : ajout en fin de fichier. 1 à 3 lignes « ce que le joueur verra » dans `docs/DEVLOG-NOTES.md`. Rapport final en 15 lignes max : fait / pas fait / décisions à valider, sans code ni diff.
 
 ## Tests par type de changement (détail : `docs/PROMPTS.md`)
-- doc, visuel : aucun test, vérif à l'œil.
+- doc (.md seuls), visuel : aucun test, vérif à l'œil. La CI ignore déjà les PR de docs seules (`paths-ignore` de `tests.yml`) : ne rien lancer, ne pas ajouter de test.
 - Texte, lore : `tests/ch2-texts.js` ou `build/extract_texts.py`, et `tests/announce.js`.
 - Logique d'un chapitre : `tests/smoke.js` + un test ciblé (`ch3-p1/p2/p3.js`, `ch2-bot.js`…).
 - `shared/` : les deux chapitres + `tests/keys.js` + `tests/audio.js` ; PV, rages : `tests/boss-diff-static.js`.
