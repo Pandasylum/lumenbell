@@ -214,3 +214,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-18 · docs/architecture-cible
 - Rien de visible : plan de rangement du dépôt écrit, aucun fichier du jeu touché.
+
+## 2026-12-18 · docs/bible-readme
+- Rien de visible : `BIBLE.md` rangée dans `docs/` sans doublons, README raccourci ; aucun fichier du jeu touché.
