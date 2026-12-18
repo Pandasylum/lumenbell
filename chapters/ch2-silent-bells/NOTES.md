@@ -6,7 +6,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/ch2
 - **Pièges** : numéros de phase internes ≠ affichés (voir `## Tests`) ; plus d'écran de démarrage (retiré le 5 novembre), les tests ouvrent le chapitre directement ; une retouche d'une pièce de la tour change aussi l'Ancien (voir « Visuels ») ; `smoke.js ch2` échoue si `d.sp` réapparaît (rythme : `RHY`, `64-prologue.js`, règle de `CLAUDE.md`).
 
 ## Fichiers et build
-- `src/` : **la source à modifier**, en morceaux. `src/parts.txt` donne l'ordre d'assemblage (= ordre d'exécution ; une IIFE ouverte dans `js/00-open.js`, fermée dans `js/96-loop.js`) ; `build/assemble.py` colle octet pour octet. Ancienne page unique `src/silent-bells.html` retirée (les `ch2:NNN` de `docs/COMMUN.md` y renvoient).
+- `src/` : **la source à modifier**, en morceaux. `src/parts.txt` donne l'ordre d'assemblage (= ordre d'exécution ; une IIFE ouverte dans `js/00-open.js`, fermée dans `js/96-loop.js`) ; `build/assemble.py` colle octet pour octet. Ancienne page unique `src/silent-bells.html` retirée (les `ch2:NNN` de `docs/PRINCIPES.md` y renvoient).
 - Carte : `page/head.html`, `page/style.css`, `page/body.html`, `page/end.html` ; `js/` : `00-open`, `02-core` (clés, constantes, `DIFFS`, canvas, état, `CHAPTER`), `04-audio-sfx`, `08-effects` (particules, motifs, `evaporate`), `12-hero-states`, `16-update`, `20-draw-helpers`, `24-backgrounds`, `28-hero-draw` (`drawHero`, `heroShape`), `32-boss-rust-king`, `36-boss-hollow-voice`, `40-boss-drowned-beacon`, `44-counters-help-frame`, `48-stills`, `52-cine-phases`, `56-form2-render`, `60-music`, `64-prologue`, `68-form2-logic`, `72-flow`, `76-epilogue`, `80-sfx-combat`, `88-lang`, `92-events`, `96-loop`.
 - Plus de `dist/` : `python3 build/build_site.py` construit le chapitre en intermédiaire (`build/out/chapters/`, hors git) et écrit `site/ch2/index.html`, **à committer avec la source** (règle 18). Commande, sorties et vérification CI : `NOTES.md:Outillage`. Chaque remplacement du build exige une occurrence unique : si la source change à cet endroit, le build échoue.
 - Écarts entre `site/ch2/index.html` et `src/` (les seuls) : retrait de `<meta name="claude:viewport-fit-sides" content="cover">` ; retrait des trois `<link>` Google Fonts ; contenu de `build/fonts.css` inséré au début du `<style>` (Big Shoulders Display 700–800, DM Sans 400–700). La source garde la meta et les liens pour rester affichable telle quelle.
@@ -22,9 +22,9 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/ch2
 - Vocabulaire : bloquer / esquiver (`docs/GLOSSAIRE.md`) ; clé gardée `S.guardT` ; durées dans `LB.HERO_T` (`block`, `hold`).
 
 ## Gameplay
-- **Difficultés** : PV et `m` / `rm` : `docs/COMMUN.md` et `tests/trial.js ch2` (Veilleur 6 / 4 / 3 PV, Épreuve 4 PV, tous les PV rendus entre phases). PV et seuils des boss : `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`) ; rages et soin : `LB.BOSS_RULES`, `LB.rageState`, `LB.healFor`. Rythme interne identique dans les trois difficultés (`RHY`).
+- **Difficultés** : PV et `m` / `rm` : `docs/PRINCIPES.md` et `tests/trial.js ch2` (Veilleur 6 / 4 / 3 PV, Épreuve 4 PV, tous les PV rendus entre phases). PV et seuils des boss : `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`) ; rages et soin : `LB.BOSS_RULES`, `LB.rageState`, `LB.healFor`. Rythme interne identique dans les trois difficultés (`RHY`).
 - **États du Veilleur** (`LB.hero`, `shared/js/16-hero.js` ; ici `S.pl`, `down()`, `plStep()`, `PT()`, `gest()`) : `ready` → `act` → `recover` → `ready`. Geste par phase (`GESTURE`, numéros internes) : pas de côté en phase I (`dodge`), blocage en phase II (`block`), garde en phase III (`hold` : tenue, endurance `S.pl.stam`, `broken` 0,9 s). Durées 0,333 s puis 0,7 s × `m`, `rm` ; les tables `T` et `R_T` n'existent plus, `DG` ne garde que `backTurn`, `backWin` (valeurs provisoires). Appui refusé (`deny` 0,25 s) : lanterne rouge (`LB.DENY_COL`, `LB.watcherLanternCol` dans `heroShape`) ; barre `LB.drawRecoveryBar` seulement si « Aide » cochée.
-- **Résolution à l'impact** (arrêt, `grace`, `perf`, `hurt`, reflet esquivé) : valeurs dans `docs/COMMUN.md` ; cas vérifiés par l'en-tête de `tests/input.js ch2`. Animation : `S.dodgeT` et `S.guardT` datés au seul passage de `ready` à l'action ; `S.holding` = garde en cours (dôme).
+- **Résolution à l'impact** (arrêt, `grace`, `perf`, `hurt`, reflet esquivé) : valeurs dans `docs/PRINCIPES.md` ; cas vérifiés par l'en-tête de `tests/input.js ch2`. Animation : `S.dodgeT` et `S.guardT` datés au seul passage de `ready` à l'action ; `S.holding` = garde en cours (dôme).
 - **Riposte** (`closePat`, table `R_CNT`) : une série sans faute déclenche la riposte automatique (2 dégâts si tous les blocages sont parfaits et la série compte au moins deux attaques à toucher). Phase III : foudre renvoyée vers la lanterne (forme I) ou la méduse (forme II). Plus de contre « touche pour frapper » (`strike`) ni de fenêtre d'orbite (forme II) : l'orbite tourne sans s'arrêter ; le barrage (rester appuyé) reste la mécanique de la phase. La contre-attaque à jauge de fatigue n'existe pas dans le code (réservée à un chapitre suivant).
 - **Écrit à l'écran** : titres, noms de boss, cartons, onomatopées `ONO` (`block` `CLANG`, `final` `KRAKOOM`, `crush` `KRAAAK` ; `CLANG` aussi à la garde de la phase III ; phase I aucun mot ; phase II aucun mot pour les attaques de l'Ancien). Rages et derniers assauts : sting + `say()` seulement. Aide des faisceaux : demi-cercle (pointillé : se préparer ; plein : tenir).
 - **Rages** : `DIFFS[..].u` (seuils), `RAGE` (cri, dernier assaut), `rageMarks()`, `S.rageN` / `S.rageNext` / `S.roarT` ; `spawn()` lance le cri puis le sort de rage (`gen(stage, f, b, false, rage)`) ; `rageBanner()` donne le nom au lecteur d'écran. `retryPhase()` repart toujours de la forme I.
@@ -100,3 +100,26 @@ La fenêtre n'est plus symétrique : il faut avoir lancé l'action avant l'impac
 ## DA2 (socle graphique, `src/js/22-da-c2.js`)
 - `DA2` reprend `LB.da` par référence, ajoute la palette de la cale (haut #04141c, milieu #0d4750, source #a6e3cc, matière #22262a, accent #6a3a24, lanterne #ffe066 / #fffbe3) et l'ordre des cinq plans à venir : source, far, structure, floor, air (rien n'y est encore dessiné).
 - Cache de plans par scène (menu, intro, p1 p2 p3, outro) : `DA2.plane(scène,id,échelle,fabrique)`, refait si l'échelle change, libéré en quittant la scène (avec `LB.da.free()`) ; les décors actuels (`bgLayer`, `cloudSprite`) passent par lui, rendu identique.
+
+## Recensement DA du Chapitre II (7 déc. 2026) : écarts avec le C1
+
+Lecture du code seulement (pas de capture, pas de comparaison à l'écran) : « écart » = critère de `docs/DA-REGLES.md` absent du code ; à confirmer à l'œil par Kevin. Rien n'est corrigé : aucun graphique sans planche validée.
+
+### Décors
+Corrigé le 7 déc. après retour de Kevin : la **salle des miroirs actuelle (phase II) lui plaît** et est proche de l'esprit voulu ; elle est **conforme, validée par Kevin**. Mes critères de départ étaient trop stricts (dégradés).
+| # | Lieu | Constat (code) |
+|---|---|---|
+| D1 | Phase II, salle des miroirs (`mirFrame`, sol, brume, trappe) | Conforme, validée par Kevin. Seul point technique : brume et trappe redessinées à chaque image (perf, pas DA) |
+| D4 | Phase I, cale | Pas comparée à l'œil ; calques et liseré présents |
+| D6 | Menu et cinématiques | À vérifier |
+| D7 | Code mort | `bg3` : tout ce qui suit `return` est inatteignable ; à retirer au prochain lot |
+
+Conforme (structure comparée au C1) : phase III, décor A19 (`41-beacon-da.js`).
+
+### Sorts et contres : à comparer à l'œil, pas des écarts établis
+Indice grossier : halos par fichier (`glow…(`), le C1 en a quelques-uns aussi. Fichiers à regarder en premier : contres (`44-counters-help-frame.js`, 21), sorts de la Voix (`64-prologue.js`, 39), de l'Ancien (`32-boss-rust-king.js`, 14), du Phare (`40-boss-drowned-beacon.js`, 18), réactions dans l'eau (`46-water-fx.js`, 6), forme II (`56-form2-render.js`, 8). Hors C2 : C3 `06-da.js` (pas de calque).
+
+### Suite
+Aucun lot décidé : Kevin dit ce qui lui paraît hors DA au C2, avec ses mots ; planche d'abord, un lot par session, Opus sur accord.
+
+(Ex `docs/AUDIT-DA-C2.md`, fusionné le 18 déc. 2026.)

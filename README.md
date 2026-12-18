@@ -26,15 +26,14 @@ Variable `PW_CHROMIUM` : chemin d'un Chromium déjà installé (sinon celui de P
 | `DECISIONS.md` | Décisions de design en vigueur (une ligne par sujet) |
 | `DEMANDES.md` | Ce qu'un chapitre demande au moteur/héros |
 | `CHANGEMENTS.md` | Ce qu'il faut apporter comme modification au chapitre I et II pour rendre cohérent avec le lore |
-| `ROADMAP.md`, `CHANGELOG.md` | Suite prévue, versions |
+| `ROADMAP.md`, `archives/CHANGELOG.md` | Suite prévue ; versions (journal archivé, plus tenu) |
 | `docs/LORE.md` | Lore et arc long terme (secret, vocabulaire) |
 | `docs/GLOSSAIRE.md` | Vocabulaire et termes officiels |
 | `docs/CH2-SPEC.md` | Cahier des charges du Chapitre II (lu par les tests) |
-| `docs/COMMUN.md` | Où vit le commun (`shared/`) |
 | `docs/PRINCIPES.md` | Principes communs à garder pour les prochains chapitres (cohérence, sorts et rendu, performance, façon de travailler) |
 | `docs/decisions/` | Décisions détaillées datées (une par fichier) |
 | `archives/docs/AUDIT-2026-10-30.md` | Audit de la documentation (30 octobre 2026) |
-| `docs/DEVLOG-NOTES.md` | Notes de communication : ce que le joueur verra |
+| `docs/DEVLOG-NOTES.md`, `docs/archive/` | Notes de communication (ce que le joueur verra) ; mois archivés |
 | `docs/TEXTES-CH1.md` | Tous les textes FR/EN du Chapitre I (extrait auto) |
 | `chapters/ch2-silent-bells/` | Chapitre II : `src/`, `dist/`, `TEXTES.md` (textes validés, testés), `NOTES.md` |
 | `shared/` | Code commun aux chapitres (`LB.*` : langue, clés, audio), collé à la ligne `@shared` ; voir `shared/NOTES.md` |

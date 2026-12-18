@@ -1,0 +1,44 @@
+# Notes de communication, 2026-10 (archivées le 18 déc. ; texte inchangé)
+
+## 2026-10-30 · docs/glossaire
+- Rien ne change à l'écran : cette session ne touche que la documentation (`docs/GLOSSAIRE.md`).
+- Le vocabulaire de référence (bloquer / esquiver, Veilleur / Veilleure, braise, mots interdits à l'écran) est maintenant écrit au même endroit pour les prochaines sessions de texte.
+
+## 2026-10-30 · docs/audit-coherence
+- Rien ne change à l'écran : cette session ne produit qu'un rapport d'audit de la documentation (`archives/docs/AUDIT-2026-10-30.md`).
+- Il prépare un nettoyage qui réduira d'environ 40 % ce qu'il faut relire avant chaque session.
+
+## 2026-10-30 · docs/decisions-30-oct
+- Rien ne change à l'écran : cette session n'enregistre que des décisions (documentation).
+- À venir au Chapitre II : le bouton de la phase III s'appellera « Bloquer » / « Block », et esquiver une illusion ne cassera plus la série tant que le coup de retour n'est pas reçu.
+
+## 2026-10-30 · docs/archive-decisions
+- Rien ne change à l'écran : cette session ne déplace que de la documentation (`archives/`).
+- Les décisions en vigueur tiennent maintenant en quelques lignes dans `DECISIONS.md`, avec les trois points encore à valider en tête.
+
+## 2026-10-30 · docs/commun-ch2-spec
+- Rien ne change à l'écran : cette session ne met à jour que de la documentation (`docs/COMMUN.md`, `docs/CH2-SPEC.md`).
+- Le lore et les textes du Chapitre II ne sont plus recopiés dans le cahier des charges : `docs/LORE.md` et `TEXTES.md` font foi.
+- Rien ne change à l'écran : la correction ne touche que la documentation du cahier des charges (textes de référence rétablis pour le test).
+- Rien ne change à l'écran : la décision porte sur la documentation (`DECISIONS.md` renvoie au journal du lore).
+- Les entrées Lore des 28 et 29 octobre se lisent dans `docs/LORE.md` §15, pas de copie dans `DECISIONS.md`.
+- Rien ne change à l'écran : diagnostic de la CI de la PR #19, aucun correctif nécessaire (déjà résolu par les commits suivants).
+
+## 2026-10-30 · docs/ch2-notes-compression
+- Rien ne change à l'écran : cette session ne touche que la documentation (`chapters/ch2-silent-bells/NOTES.md` allégé) et le déclencheur du workflow de tests.
+
+## 2026-10-31 · docs/rangement-final
+- Rien ne change à l'écran : cette session ne range que de la documentation (`archives/`, liens du `README.md`, `ROADMAP.md`, `docs/COMMUN.md`).
+- Les parties de l'inventaire commun déjà faites sont archivées : il reste à relire ce qui concerne les prochaines sessions moteur.
+- Rien ne change à l'écran : cette session ne corrige que des renvois de documentation (`docs/GLOSSAIRE.md`, `NOTES.md`).
+- Le Veilleur du Chapitre II reste celui de la demande ouverte dans `DEMANDES.md` : aucune puce à lire à ce sujet dans `NOTES.md`.
+
+## 2026-10-31 · ch2/lore-changements
+- Chapitre II : nouveaux textes d'entrée et de fin des trois phases, boss de la phase II nommé « L'Ancien de Rouille », bouton « Bloquer » en phase III, plus de carton à la forme II (titre « La Sans-Fond »).
+- Le cœur de l'Ancien brille d'un turquoise fixe, aussi par les jointures de l'armure ; les lueurs de la Sans-Fond ne pulsent plus ; à sa mort, la lueur s'évapore en montant vers le blanc.
+- Esquiver une illusion ne casse plus la série : seul le coup de retour reçu la casse.
+
+## 2026-10-31 · engine/hero-states
+- Un appui refusé fait passer la lanterne du Veilleur au rouge, dans les trois phases des deux chapitres ; la barre de récupération sous ses pieds n'apparaît plus que si l'aide est cochée (au Chapitre II, elle ne s'affiche plus d'office).
+- Chapitre I : le bouton dit « Bloquer » aussi en phase III ; fin de partie « Blocages » ; une attaque bloquée au pont rend la main tout de suite (à sentir en phase I, au pont, après un coup simple bloqué) ; l'Épreuve du feu est ouverte, à 4 PV sans soin entre les phases.
+- L'Épreuve du feu rend 1 PV à chaque changement de phase (jamais au-delà de 4), dans les deux chapitres.
