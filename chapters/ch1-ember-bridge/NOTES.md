@@ -105,3 +105,46 @@ Les textes `_()` restent là où ils sont utilisés (le découpage n'a rien dép
 - Vie de la phase II (27 novembre) : `fdBossFx` (entrée, chute, sortie), idle dans `fdPose`, contres par attaque et coup ultime dans `drawCnFx` ; voir `docs/decisions/2026-11-27-vie-phase-ii.md`.
 - Clocher, lot 4 (28 novembre) : grêle, bombes, pierres, boule de feu et cri de la maquette `clocher-pluie.js` ; poses `col3Pluie` (54), dessins `drawHits3a` (56), coups ice/bomb/rock/fire/fall seulement, en temps de pose (`a.pt`, `h.at - a.off`). `drawBombs` et `drawIce3` retirés. Voir docs/decisions/2026-11-28-clocher-pluie.md.
 - Sons par scène (29 novembre, `engine/sons-hors-page`) : les `.mp3` sont rangés par dossier dans `sounds/` (`menu`, `intro`, `phase1`, `phase2`, `phase3`, `outro` ; la racine = commun : les 22 bruitages qui servent dans plusieurs scènes) ; le build en tire un `.js` par groupe à côté de la page (`site/ch1/sounds/`), plus aucun son dans `index.html`. `64-audio-music.js` : `sceneNow` (intro, outro, menu, sinon phase du jeu ; fin du combat et plan large = `outro`), `sceneAhead` (scène suivante en avance ; depuis le menu : la partie reprenable et l'intro tant qu'elle n'est pas vue, sinon phase1), `sceneTick` (appelé par `musTick`, aussi sans contexte audio : ouverture par `?fin=1`), `whenSound` (▶ Intro / ▶ Outro du menu attendent la bande son, 2 s au plus). Un nouveau son : le ranger dans le dossier de la seule scène qui s'en sert, à la racine s'il sert dans plusieurs ; `tests/audio.js` relit les dossiers. Décision : `docs/decisions/2026-11-28-charger-par-scene.md`.
+
+## Fiche du boss et de la phase III (venue de `BIBLE.md`, 18 déc. 2026)
+
+Référence C1 déplacée telle quelle ; le tableau des difficultés vit dans `shared/js/18-boss-diff.js` (règle 7).
+
+**Épreuve du feu** : les trois phases d'affilée, 4 PV au départ, tous les PV rendus entre les phases, une mort ramène à la phase I. Normal et Difficile.
+
+### Le Colosse de braise
+- **Silhouette** : le `COLOSSE` (`chapters/ch1-ember-bridge/src/js/28-boss-body.js`), dessiné une seule fois et partagé par les trois phases (direction artistique du 2026-11-27 : `docs/decisions/2026-11-27-direction-artistique.md` ; phase III : `docs/decisions/2026-11-27-clocher.md`).
+- **Équipement** : bandoulière de chaîne, épaulettes en enclume, boule hérissée à la chaîne (la boule enchaînée), marteau à deux mains, queue. En phase III, marteau rangé dans le dos et boule en bandoulière hors de leurs attaques.
+- **Boule enchaînée** : la chaîne du torse ne se déroule plus, dans aucune phase ; en phase III, il décroche la boule de sa bandoulière, la fait tournoyer et la lance (attaque « La boule enchaînée » ; en Difficile « Double lancer », « Quatre lancers »).
+- **Blessures (phase III)** : à la première foudre, la grande enclume de l'épaule cède (le bec tombe, cassure de braise) ; à la foudre qui le ramène à la vie, les ailes sont rongées (trous au liseré de braise, membrane déchirée, os à nu) et retombent ; à la première foudre de la seconde vie, la grande corne (à droite de l'écran) se brise et tombe. Tout reste brisé jusqu'à la fin ; fissures de braise ; la scène de fin coupe ensuite les ailes. Les ailes sont les mêmes en phases I et III.
+- **Rages** : Râle d'agonie, Fureur, Embrasement ; en Difficile : Fureur de braise, Danse des chaînes, Embrasement final.
+
+### Les trois phases
+| Phase | Décor | Fin de phase |
+|---|---|---|
+| I | Le pont de pierre | Il plonge par la brèche dans la fonderie cachée sous l'arche ; le Veilleur saute à sa poursuite |
+| II | La Fonderie (chaînes, lac de lave) | Le grand four engloutit le Colosse ; ravivé, il s'envole par la cheminée |
+| III | Le sommet du Clocher | Scène de fin |
+
+Textes exacts : `docs/TEXTES-CH1.md`.
+
+### Les contres de la phase III
+**Le physique se contre à la cloche, la distance avec des comètes, les armes avec le rayon du sceptre, la rage avec la cloche puis la foudre.**
+
+| Famille | Contre du Veilleur | Attaques concernées |
+|---|---|---|
+| Physique | La grande cloche sonne : ses ondes roulent jusqu'à sa tête, KO auditif mains sur la tête (1,3 s), sans étoiles ni éclats d'impact (le son étourdit) | Griffes ; charge, piétinement, geyser ; cri (Difficile) |
+| Distance | Cinq comètes de lumière, de la lanterne à son cœur | Grêle de braise, chute de pierres, souffle de flamme, ondes d'ailes |
+| Armes | Le rayon du sceptre frappe le marteau qui retombe sur un faux coup de plus et le repousse, il encaisse ; la boule enchaînée, cueillie au sol, lui est renvoyée en plein torse | Marteau de guerre, combo, boule enchaînée |
+| Rage | La cloche l'étourdit dans sa furie, puis la foudre s'abat (tête et cœur ; la grande corne à la première foudre de la seconde vie) | Toutes les rages |
+
+Rage : il se ramasse, pousse son cri (ondes et éclats de braise au sol, la nuit rougit), fissures de braise et flammes jusqu'à la foudre, comme en phase I.
+
+Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deux mains ; les noms affichés « marteau » sont corrects. Le nom affiché d'une attaque doit toujours correspondre à l'arme et au contre réellement utilisés.
+
+### La scène de fin
+1. Le Colosse lève sa masse. 2. La grande cloche répond et le désarme. 3. Un tir de lanterne dans chaque aile. 4. Coup final, effondrement, cloche, fondu, invitation à appuyer sur Espace. Puis l'outro (cartons) : le Colosse est une statue de pierre noire face à la cloche, les Flèches répondent, le Phare Noyé reste muet, le Veilleur part vers la côte. La musique suit la séquence.
+
+### Réglages sensibles (ne pas toucher sans validation)
+- Fenêtre de blocage du souffle de flamme : 0,2 s ; préparation du souffle phase III Normal : 0,9 s ; phase I inchangée en Normal.
+- Garde en phase III : 0,333 s avec 0,06 s de grâce.

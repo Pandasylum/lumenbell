@@ -2,46 +2,26 @@
 
 Série de combats de boss à un seul bouton en HTML5 canvas (960 × 540) : le Veilleur, sa lanterne, des créatures plus grandes que lui. Sorties : itch.io (zip HTML5) et Android (APK/AAB via Capacitor).
 
-- **Chapitre I – Ember Bridge** : v1.0, terminé. `chapters/ch1-ember-bridge/`
-- **Chapitre II – Silent Bells** : importé, en cours d'harmonisation (voir `ROADMAP.md`). `chapters/ch2-silent-bells/`
+Trois chapitres : I Ember Bridge, II Silent Bells, III Hollow Roots, sous `chapters/`. Le code commun est dans `shared/`. Le hub est dans `site/`.
 
-## Démarrage rapide
+## Construire et tester
 
 ```bash
-python3 build/build_chapter.py ch1-ember-bridge # construit chapters/ch1-ember-bridge/dist/index.html + build/out/ember-bridge-itch.zip
-python3 build/build_test.py     # construit build/out/test.html (avec les crochets window.__t)
-cd tests && npm install && npx playwright install chromium
-node smoke.js [ch1|ch2|all]    # défaut : all ; doit afficher "errs []"
+python3 build/build_site.py                      # hub + chapitres dans site/ (à commiter)
+python3 build/build_chapter.py ch1-ember-bridge  # un chapitre seul, version itch
+cd tests && npm install && node smoke.js [ch1|ch2|ch3|all]   # doit afficher "errs []"
 ```
 
-Variable `PW_CHROMIUM` : chemin d'un Chromium déjà installé (sinon celui de Playwright).
+`PW_CHROMIUM` : chemin d'un Chromium déjà installé. Tests par type de changement : `docs/PROMPTS.md`.
 
-## Où est quoi
+## Où lire
 
-| Dossier / fichier | Rôle |
+| Besoin | Fichier |
 |---|---|
-| `CLAUDE.md` | Consignes lues automatiquement par Claude Code |
-| `BIBLE.md` | Ce qui ne change pas (univers, héros, règles, ton) |
-| `NOTES.md` | Règles de travail, outillage, pièges connus (un `NOTES.md` par chapitre et par dossier : `chapters/*/`, `shared/`) |
-| `DECISIONS.md` | Décisions de design en vigueur (une ligne par sujet) |
-| `DEMANDES.md` | Ce qu'un chapitre demande au moteur/héros |
-| `CHANGEMENTS.md` | Ce qu'il faut apporter comme modification au chapitre I et II pour rendre cohérent avec le lore |
-| `ROADMAP.md`, `docs/archive/CHANGELOG.md` | Suite prévue ; versions (journal archivé, plus tenu) |
-| `docs/LORE.md` | Lore et arc long terme (secret, vocabulaire) |
-| `docs/GLOSSAIRE.md` | Vocabulaire et termes officiels |
-| `docs/CH2-SPEC.md` | Cahier des charges du Chapitre II (lu par les tests) |
-| `docs/PRINCIPES.md` | Principes communs à garder pour les prochains chapitres (cohérence, sorts et rendu, performance, façon de travailler) |
-| `docs/decisions/` | Décisions détaillées datées (une par fichier) |
-| `docs/archive/docs/AUDIT-2026-10-30.md` | Audit de la documentation (30 octobre 2026) |
-| `docs/DEVLOG-NOTES.md`, `docs/archive/` | Notes de communication (ce que le joueur verra) ; mois archivés |
-| `docs/TEXTES-CH1.md` | Tous les textes FR/EN du Chapitre I (extrait auto) |
-| `chapters/ch2-silent-bells/` | Chapitre II : `src/`, `dist/`, `TEXTES.md` (textes validés, testés), `NOTES.md` |
-| `shared/` | Code commun aux chapitres (`LB.*` : langue, clés, audio), collé à la ligne `@shared` ; voir `shared/NOTES.md` |
-| `docs/archive/` | Texte intégral des entrées archivées (décisions, demandes fermées, inventaire commun) ; ne se lit que sur demande |
-| `chapters/ch1-ember-bridge/src/` | Source découpée (ordre d'assemblage : `src/parts.txt`) |
-| `chapters/ch1-ember-bridge/dist/` | Jeu construit (référence v1.0) |
-| `build/` | Scripts de construction |
-| `tests/` | Bots et tests (Playwright) |
-| `apk/` | Projet Capacitor (Android) |
-| `.github/workflows/` | `tests.yml` (tests) et `android.yml` (APK/AAB) |
-
+| Règles de travail, tableau « ce que je touche » | `AGENTS.md` |
+| Ce qui ne change pas (identité, ton, héros) | `docs/BIBLE.md` |
+| Lore, vocabulaire | `docs/LORE.md`, `docs/GLOSSAIRE.md` |
+| Rendu, principes communs | `docs/DA-REGLES.md`, `docs/PRINCIPES.md` |
+| Suite prévue, décisions | `ROADMAP.md`, `DECISIONS.md`, `docs/decisions/` |
+| Un chapitre ou le commun | `NOTES.md` dans `chapters/chN-nom/` et `shared/` |
+| Refonte du rangement | `docs/ARCHITECTURE-CIBLE.md` |
