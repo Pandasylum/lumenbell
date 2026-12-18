@@ -40,7 +40,7 @@ def _read(p, name):
 
 SVG_DIR = SHARED_DIR / "svg"
 GATE_CSS = SHARED_DIR / "css" / "gate.css"
-SOUND_DIR = SHARED_DIR / "sounds"  # sons communs : integres par build/build_chapter.py (sounds), pas par parts.txt
+SOUND_DIR = SHARED_DIR / "sounds"  # tous les sons du jeu : integres par build/build_chapter.py selon la liste "sounds" de chapter.json, pas par parts.txt
 
 def _no_stray(base, listed):
     stray = [f.relative_to(ROOT).as_posix() for f in base.rglob("*")

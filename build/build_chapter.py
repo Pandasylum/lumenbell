@@ -3,9 +3,10 @@ Usage : python3 build/build_chapter.py <id>      ex. ch1-ember-bridge, ch2-silen
 Parametres : chapters/<id>/chapter.json = {id, title, dist, zip} (chemins relatifs a la racine).
 Ecarts avec la source : meta propre a l'hebergeur d'artefacts retiree, polices Google remplacees par build/fonts.css inlinees,
 commentaires JS/CSS/HTML retires de la sortie (build/strip.py ; les sources gardent les leurs).
-Sons : les .mp3 mono de shared/sounds/ puis de chapters/<id>/sounds/ (meme nom : celui du chapitre l'emporte) sortent de la page :
+Sons : un seul dossier pour tout le jeu, shared/sounds/ (un .mp3 mono par son, sans doublon). Chaque chapitre liste ceux qu'il prend dans
+chapters/<id>/chapter.json ("sounds": {nom joue: groupe} ou {nom joue: {"fichier": nom du .mp3, "groupe": groupe}}) ; seuls les sons listes sortent de la page :
 un petit .js par groupe, a cote de index.html (<sortie>/sounds/<groupe>.js, base64 dedans), charge a la demande par LB.audio (balise script
-ajoutee par shared/js/12-audio.js). Groupe = sous-dossier de sounds/ ; les .mp3 a la racine de sounds/ forment le groupe commun ("commun").
+ajoutee par shared/js/12-audio.js). Groupe "commun" = toujours charge ; sinon un groupe par scene (menu, intro, phase1...).
 La page ne porte que la liste des groupes (window.LB_PACKS). Aucun dossier ou aucun .mp3 : sortie identique, aucun fichier ajoute.
 Le zip itch.io du chapitre embarque index.html et ces fichiers. Voir docs/decisions/2026-11-28-charger-par-scene.md.
 """
@@ -58,30 +59,37 @@ def sounds(cid=None, dirs=None):
 COMMON = "commun"  # groupe de la racine de sounds/ (toujours charge et garde par LB.audio)
 
 
+def sound_entries(cid):
+    """[(nom, fichier, groupe)] de la liste "sounds" de chapters/<id>/chapter.json : {nom: groupe} ou {nom: {"fichier": ..., "groupe": ...}}
+    (fichier = nom du .mp3 dans shared/sounds/ quand il differe du nom joue par le jeu). Groupe "commun" = racine, charge d'office."""
+    cfg = json.loads((ROOT / "chapters" / cid / "chapter.json").read_text(encoding="utf-8"))
+    out = []
+    for n, v in sorted(cfg.get("sounds", {}).items()):
+        g, fich = (v, n) if isinstance(v, str) else (v["groupe"], v.get("fichier", n))
+        out.append((n, fich, g))
+    return out
+
+
 def sound_groups(cid):
-    """{groupe: {nom: base64}} des .mp3 mono de shared/sounds/ puis de chapters/<id>/sounds/ : racine = groupe COMMON, sous-dossier = groupe de ce nom.
-    Meme nom dans le meme groupe : celui du chapitre l'emporte ; meme nom dans deux groupes : erreur. Groupes et noms tries (sortie reproductible)."""
+    """{groupe: {nom: base64}} : les .mp3 mono de shared/sounds/ (un seul dossier pour tout le jeu) que chapters/<id>/chapter.json liste.
+    Un son non liste n'est pas emballe. Groupe COMMON = toujours charge ; sinon groupe charge par scene. Meme nom dans deux groupes : erreur.
+    Groupes et noms tries (sortie reproductible)."""
     found, where = {}, {}
-    for base in (ROOT / "shared/sounds", ROOT / "chapters" / cid / "sounds"):
-        if not base.is_dir():
-            continue
-        for f in sorted(base.rglob("*.mp3")):
-            rel = f.relative_to(base).parts
-            if len(rel) > 2:
-                sys.exit(f"sons : un seul niveau de sous-dossier (groupe) : {f}")
-            g = rel[0] if len(rel) == 2 else COMMON
-            if len(rel) == 2 and (g == COMMON or not re.fullmatch(r"[a-z0-9_-]+", g)):
-                sys.exit(f"nom de groupe invalide ({COMMON!r} est reserve a la racine ; a-z 0-9 _ -) : {f}")
-            n = f.stem
-            if not re.fullmatch(r"[a-z0-9_-]+", n):
-                sys.exit(f"nom de son invalide (a-z 0-9 _ -) : {f}")
-            if n in where and where[n] != g:
-                sys.exit(f"le son {n!r} est dans deux groupes ({where[n]}, {g}) : un seul groupe par son")
-            data = f.read_bytes()
-            if not mono(data, f):
-                sys.exit(f"son non mono (attendu : mp3 mono) : {f}")
-            where[n] = g
-            found.setdefault(g, {})[n] = base64.b64encode(data).decode("ascii")
+    for n, fich, g in sound_entries(cid):
+        f = ROOT / "shared/sounds" / (fich + ".mp3")
+        if not f.is_file():
+            sys.exit(f"liste de sons de {cid} : {fich}.mp3 absent de shared/sounds/")
+        if g != COMMON and not re.fullmatch(r"[a-z0-9_-]+", g):
+            sys.exit(f"nom de groupe invalide (a-z 0-9 _ -) : {g} ({n})")
+        if not re.fullmatch(r"[a-z0-9_-]+", n) or not re.fullmatch(r"[a-z0-9_-]+", fich):
+            sys.exit(f"nom de son invalide (a-z 0-9 _ -) : {n} / {fich}")
+        if n in where and where[n] != g:
+            sys.exit(f"le son {n!r} est dans deux groupes ({where[n]}, {g}) : un seul groupe par son")
+        data = f.read_bytes()
+        if not mono(data, f):
+            sys.exit(f"son non mono (attendu : mp3 mono) : {f}")
+        where[n] = g
+        found.setdefault(g, {})[n] = base64.b64encode(data).decode("ascii")
     return {g: dict(sorted(found[g].items())) for g in sorted(found)}
 
 

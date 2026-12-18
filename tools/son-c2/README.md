@@ -1,6 +1,6 @@
 # Son du Chapitre II (Earshot)
 
-Scripts de rendu, à relancer pour régénérer les fichiers de `chapters/ch2-silent-bells/sounds/`.
+Scripts de rendu, à relancer pour régénérer les fichiers de `shared/sounds/`.
 Earshot github.com/Leonxlnx/earshot, commit 7a7f7c5 (licence MIT), seed 3 : `pip install ./src 'librosa>=0.10' scipy soundfile soxr`.
 Chemins à adapter en tête de `eslib.py` (venv, cache) et des scripts (sorties).
 

@@ -3,7 +3,7 @@ Boucle sans couture (tout est posé en circulaire). Sortie : sounds/<phase>/ambi
 Usage : python3 tools/son-c3/amb3.py   (depuis la racine du dépôt)"""
 import subprocess, numpy as np, soundfile as sf, os, io
 from scipy.signal import butter, sosfilt
-SR = 48000; L = 24.0; N = int(L * SR); S = 'chapters/ch3-hollow-roots/sounds/'
+SR = 48000; L = 24.0; N = int(L * SR); S = 'shared/sounds/'
 def load(f):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', S + f, '-f', 'wav', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     return sf.read(io.BytesIO(p))[0]

@@ -9,3 +9,5 @@ Origine : Earshot (seed 3), scripts dans `tools/son-c3/` (voir son `README.md`).
 - Décisions : `docs/decisions/2026-12-09-son-c3-voix.md`.
 
 Table détaillée (son, moment, scène) : à faire quand on touche aux sons du C3.
+
+> Fichiers : tous dans `shared/sounds/` ; la liste des sons du chapitre est la clé `sounds` de `chapters/ch3-hollow-roots/chapter.json` (lot 7).
