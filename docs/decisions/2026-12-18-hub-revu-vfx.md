@@ -10,6 +10,7 @@ Validé par Kevin sur la planche `docs/planches/hub-vfx.html` (le vrai hub, prop
 - **Tours redessinées** (même idée : six clochers en ellipse, fût effilé, galerie, baie de la cloche, toit en pointe, rocher) : assises de pierre, touches au pinceau clippées, liseré côté lune.
 - **Rempart** : chemin de ronde en dalles dont on voit le dessus, le Veilleur posé dessus avec son ombre, parapet ébréché derrière lui.
 - **Habit du Veilleur, corps seul** : mantelet festonné à ourlet de laiton, fermail au col, tabard plus long et bordé, ourlet au bas de la robe, bleu plus profond.
+- **Décor vivant** (validé le soir même, bouton « Décor vivant » de la planche) : brume qui dérive sur trois plans dont un devant le pied des tours, nuages mats devant la lune, vol d'oiseaux au loin de temps en temps, fanion au vent sur chaque tour (couleur du chapitre si elle est ouverte), étoiles qui scintillent, liseré de lune sur les crêtes et touches très discrètes dans les masses (trop marquées, elles font de la pluie). Images recopiées seulement ; coût mobile à mesurer dans le lot.
 
 ## Refusé
 - Toute retouche de la tête du Veilleur (deux essais refusés : volume à l'arrière « champignon », pointe vers l'avant). La capuche-heaume ronde et la visière en T restent telles quelles.
