@@ -625,10 +625,11 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     if(RGB.size>200)RGB.clear();RGB.set(col,v);return v};
   const mixA=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k],css=a=>'rgb('+Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2])+')';
   const PAL={
-    n:{c0:'#2b346c',c1:'#161a40',robe:'#222a5a',far:'#171c42',boot:'#171a38',lit:'rgba(116,132,208,.36)',sh:'rgba(5,4,24,.55)',
-       t0:'#fbeecb',t1:'#bb9e8a',tsh:'rgba(120,80,90,.24)',fold:'rgba(140,102,72,.5)',emb:'#6a4428',belt:'#40261f',beltHi:'rgba(255,196,130,.55)',
-       buckle:'#dcae5c',pouch:'#33201f',mant:'#2d356a',hem:'rgba(190,150,200,.5)',hood:'#1d2146',hoodSh:'rgba(4,3,18,.6)',trim:'#3b4280',
-       visor:'#ffedae',vg:'255,229,138',arm:'#242b58',armLit:'rgba(130,142,215,.6)',cuff:'#40261f',rim:'255,227,160'},
+    n:{c0:'#283170',c1:'#0f1234',robe:'#1e2552',far:'#171c42',boot:'#171a38',lit:'rgba(116,132,208,.36)',sh:'rgba(5,4,24,.55)',
+       t0:'#f8ecd2',t1:'#b79d88',tsh:'rgba(120,80,90,.24)',fold:'rgba(140,102,72,.5)',emb:'#7a4f2a',belt:'#40261f',beltHi:'rgba(255,196,130,.55)',
+       buckle:'#e6bd6a',pouch:'#33201f',mant:'#28306a',hem:'rgba(226,190,120,.85)',hood:'#1d2146',hoodSh:'rgba(4,3,18,.6)',trim:'#343b78',
+       visor:'#ffedae',vg:'255,229,138',arm:'#242b58',armLit:'rgba(130,142,215,.6)',cuff:'#5a3a22',rim:'255,227,160',
+       orn:'rgba(226,190,120,.7)',ornLo:'rgba(226,190,120,.55)',ornHem:'rgba(226,190,120,.4)',glint:'#fff3c8'},
     w:{c0:'#ffffff',c1:'#cfd7f2',robe:'#e9edfa',far:'#c6cfec',boot:'#b9c2e0',lit:'rgba(255,255,255,.55)',sh:'rgba(120,132,186,.3)',
        t0:'#ffffff',t1:'#dfe3f2',tsh:'rgba(150,160,200,.22)',fold:'rgba(160,170,210,.5)',emb:'#9aa6cc',belt:'#d6dcef',beltHi:'rgba(255,255,255,.7)',
        buckle:'#f4ecd0',pouch:'#c3cbe6',mant:'#f2f5ff',hem:'rgba(170,180,220,.6)',hood:'#e6ebfa',hoodSh:'rgba(130,140,190,.35)',trim:'#ffffff',
@@ -639,12 +640,14 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     robeSh:'M-14 -90L-3 -90C-2 -58 -4 -30 -8 -6L-17 -7C-13 -34 -15 -62 -14 -90Z',robeLit:'M15 -90C19 -64 23 -38 30 -13L23 -11C18 -36 13 -62 9 -90Z',
     farBoot:'M7 -22L9 -9Q8 -4 14 -4L28 -4Q28 -10 18 -11L17 -22Z',
     boot:'M-14 -19L-14 -6Q-23 -4 -21 1L-2 1L-1 -18Z',bootLit:'M-14 -6Q-23 -4 -21 1L-12 1Q-12 -4 -4 -6Z',
-    tab:'M0 -89Q8 -86 15 -89C17 -64 20 -40 27 -13L19 -18L12 -10C11 -36 7 -62 0 -89Z',tabSh:'M0 -89Q2.5 -88 5 -88C8 -62 10 -36 12 -10C11 -36 7 -62 0 -89Z',
-    fold:'M7 -85C11 -60 13 -38 18 -19',emb:'M9.6 -70.5a3.8 3.8 0 1 0 .1 0M10 -70.5V-76',
+    tab:'M0 -89Q8 -86 15 -89C17 -64 20 -40 28 -9L20 -15L12 -5C11 -34 7 -62 0 -89Z',tabSh:'M0 -89Q2.5 -88 5 -88C8 -62 10 -34 12 -5C11 -34 7 -62 0 -89Z',
+    fold:'M7 -85C11 -60 13 -36 18 -15',emb:'M9.6 -70.5a3.8 3.8 0 1 0 .1 0M10 -70.5V-76',
     belt:'M-14 -57Q3 -47 19 -55L20 -49Q3 -40 -13 -50Z',beltHi:'M-14 -57Q3 -47 19 -55L19 -53Q3 -45 -14 -55Z',
-    buckle:'M7 -50.5L14 -52L15 -45.5L8 -44Z',pouch:'M-9 -50Q-12 -40 -16 -34Q-11 -31 -6 -35Q-4 -43 -3 -49Z',
-    mant:'M-17 -91C-4 -99 15 -98 23 -87C22 -81 18 -78 13 -80Q0 -70 -15 -74C-23 -77 -23 -86 -17 -91Z',
-    mantLit:'M-17 -91C-4 -99 15 -98 23 -87Q4 -94 -18 -84Z',mantSh:'M8 -94L24 -86L14 -79L6 -80Z',hem:'M-15 -75Q0 -71 13 -80',
+    buckle:'M6.5 -51L11 -55L15.5 -51.5L11 -44Z',pouch:'M-9 -50Q-12 -40 -16 -34Q-11 -31 -6 -35Q-4 -43 -3 -49Z',
+    mant:'M-18 -91C-4 -100 15 -99 24 -87C24 -80 20 -75 14 -77Q8 -66 2 -68Q-6 -64 -16 -72C-24 -76 -24 -86 -18 -91Z',
+    mantLit:'M-18 -91C-4 -100 15 -99 24 -87Q4 -94 -19 -84Z',mantSh:'M8 -94L24 -86L14 -79L6 -80Z',hem:'M-16 -72.5Q-6 -65 2 -68.5Q8 -66.5 14 -77.5',
+    tabEdge:'M2.6 -86C9 -62 12.6 -36 14 -9M13.6 -87C16 -64 19 -40 26 -12',tabChev:'M13.2 -17L20 -24L26.6 -19',robeHem:'M-16 -11Q-3 -8 9 -12',
+    clasp:'M12 -84.5L15 -88L18 -84.5L15 -80Z',
     hood:'M-11 -92C-15 -119 -3 -130 8 -130C23 -128 29 -113 25 -93Q15 -84 4 -85Q-7 -86 -11 -92Z',
     hoodLit:'M-9 -96C-12 -116 -3 -126 8 -127Q-2 -113 -1 -96Q-3 -90 -7 -91Z',hoodSh:'M7 -125C20 -123 26 -112 23 -94Q14 -87 5 -88C1 -103 1 -115 7 -125Z',
     trim:'M-10 -94Q-16 -126 7 -130.5Q23 -130 27.5 -113',visor:'M9 -112L23 -110.5L22 -106.5L10 -107.5Z',
@@ -657,7 +660,8 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
   function capeP(w,v){w=q8(w);v=q8(v);const mk=!w&&!v?Pd:d=>new Path2D(d);return[mk(capeD(w,v)),mk(capeLit(w,v)),mk(capeSh(w,v))]}
   function capeT(c,A){c.translate(6,-96+(A.souffle||0));if(A.capeUp)c.rotate(A.capeUp);if(A.cape)c.scale(1+A.cape,1);c.translate(-6,96)}
   function hautT(c,A){if(A.souffle)c.translate(0,A.souffle);if(A.tete){c.translate(5,-90);c.rotate(A.tete);c.translate(-5,90)}}
-  function mantle(c,P){pc(c,B9.mant,P.mant,[B9.mantLit,P.lit,B9.mantSh,P.sh]);tr(c,B9.hem,P.hem,1)}
+  function mantle(c,P){pc(c,B9.mant,P.mant,[B9.mantLit,P.lit,B9.mantSh,P.sh]);tr(c,B9.hem,P.hem,1);
+    if(P.orn){pc(c,B9.clasp,P.buckle);c.fillStyle=P.glint;c.fillRect(14.3,-85.4,1.4,1.4)}}
   function pc(c,d,fill,planes){const p=Pd(d);c.fillStyle=fill;c.fill(p);if(planes){c.save();c.clip(p);for(let i=0;i<planes.length;i+=2){c.fillStyle=planes[i+1];c.fill(Pd(planes[i]))}c.restore()}}
   function tr(c,d,col,w){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(Pd(d))}
   const RIM=[1.3,-.9];   
@@ -678,7 +682,8 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     foot(B9.farBoot,null,P.far,-1);
     pc(c,B9.robe,P.robe,[B9.robeSh,P.sh,B9.robeLit,P.lit]);
     foot(B9.boot,[B9.bootLit,P.lit],P.boot,1);
-    pc(c,B9.tab,tg,[B9.tabSh,P.tsh]);tr(c,B9.fold,P.fold,.9);tr(c,B9.emb,P.emb,1.6);
+    pc(c,B9.tab,tg,[B9.tabSh,P.tsh]);tr(c,B9.fold,P.fold,.9);tr(c,B9.emb,P.emb,1.1);
+    if(P.orn){tr(c,B9.tabEdge,P.orn,.8);tr(c,B9.tabChev,P.ornLo,.8);tr(c,B9.robeHem,P.ornHem,.9)}
     pc(c,B9.belt,P.belt,[B9.beltHi,P.beltHi]);pc(c,B9.buckle,P.buckle);pc(c,B9.pouch,P.pouch);
     if(o.far)farArm(c,P,W.arm.free,P.arm,P.armLit);else farArm(c,P,W.arm.far,P.far,P.sh);
     c.save();hautT(c,A);mantle(c,P);hood(c,P,o.clin||0);c.restore();

@@ -108,3 +108,5 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Plan de `docs/archive/docs/COMMUN-audit-2026-10-28.md` § 4
 Faits : `LB.hero`, `LB.drawWatcher`, `LB.cine` / `LB.title`, menu / HUD / cartes / entrées, hub. Suite : tests communs (voir `docs/decisions/2026-11-29-tests-communs.md`).
+
+- 18 déc. 2026 : habit du Veilleur validé (docs/decisions/2026-12-18-hub-revu-vfx.md) appliqué dans `shared/js/20-watcher.js` : tracés B9 (mant, mantLit, hem, tab, tabSh, fold, buckle) et teintes PAL.n ; ornements de laiton (B9.tabEdge, tabChev, robeHem, clasp ; PAL.n.orn…) tracés seulement en palette nuit (PAL.n, PAL.f), jamais en blanc ni en silhouette (flat). Tête (hood, trim, visor) intacte.
