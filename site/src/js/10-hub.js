@@ -243,6 +243,8 @@ function vfxIdle(){if(rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpe
 function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
   const E=vfx.enter;let a=0;if(E)a=Math.max(a,vcl(((T-E.at)/S.leave-(1-VFX_T.enter.fade))/VFX_T.enter.fade));
   if(a>0){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.fillStyle='#05060b';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
+/* panneaux et carte qui glissent (LB.fx.glide, lot 3 VFX) : l'entrée de la carte reste celle du lot 1 */
+['hset','htuto','hfeat'].forEach(id=>LB.fx.glide($(id)));LB.fx.glide($('hcard'),{noIn:true});
 const vfxPoke=()=>{vfx.idle=performance.now()/1000;vfx.next=0};
 addEventListener('pointerdown',vfxPoke,true);addEventListener('keydown',vfxPoke,true);
 function vfxCardIn(hc,n){hc.classList.remove('vfx-in','vfx-out');if(rm())return;vfx.react[n]=performance.now()/1000;void hc.offsetWidth;hc.classList.add('vfx-in')}
