@@ -7295,7 +7295,7 @@ const DEC_T={
     clouds:[[92,360,5,.6,0],[168,460,3,.66,1],[40,280,8,.42,0]],
     crows:[{x:68,y:345,s:1.15},{x:137,y:341,s:.9}],crow:{out:1.5,away:5.2,back:1.3},
     wisps:[[372,180,70,.2],[398,260,96,.16],[436,220,84,.18]],
-    flag:{x:113,y:306,len:24,h:8,f:5.5,amp:3},recul:{s:.74,o:[398,165],dx:34},win:{f:2.1,a:.3}}};
+    flag:{x:113,y:306,len:24,h:8,f:5.5,amp:3},recul:{s:.74,o:[398,165],dx:34},tours:[[92,.5],[862,.46],[604,.3],[212,.36]],toursY:306,win:{f:2.1,a:.3}}};
 const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const poly=(c,p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};
@@ -7522,16 +7522,13 @@ const P3=(()=>{const K=DEC_T.p3;let N=null;
       /* banc de nuages : dessus en bosses, liseré de lune, dessous plat ; les plus proches sont les plus sombres */
       const banc=(y,amp,seed,col,k)=>{const r=rnd(seed),p=new Path2D();p.moveTo(-60,540);p.lineTo(-60,y);let x=-60;while(x<1010){const w=50+r()*90,h=amp*(.35+r()*.65);p.quadraticCurveTo(x+w*.5,y-h*2,x+w,y+(r()-.5)*3);x+=w}p.lineTo(1010,540);p.closePath();c.fillStyle=col;c.fill(p);
         c.save();c.clip(p);B(c,null,[0,y-amp,960,amp*1.6],18,'rgba('+HI+','+(.1*k)+')',seed*3,.02,90,3);B(c,null,[0,y+amp*.6,960,26],18,'rgba('+LO+','+(.12*k)+')',seed*5,.02,110,6);c.strokeStyle='rgba('+HI+','+(.42*k)+')';c.lineWidth=2.4;c.stroke(p);c.restore()};
-      pics(304,92,3,'#7a5886',.7);pics(316,54,17,'#62487a',.9);
-      banc(298,9,5,'#9274a0',.7);
-      c.save();c.translate(0,D3);
-      TW.forEach(([x,top,w])=>{const st=top-54,fz=w>=9?.45:.3,k=w>=9?1:.7,p=P('M'+(x-w)+' 470L'+(x-w*.78)+' '+(st+62)+'L'+(x-w*1.15)+' '+(st+56)+'L'+(x-w*.55)+' '+(st+42)+'Q'+(x-w*.15)+' '+(st+22)+' '+x+' '+st+'Q'+(x+w*.15)+' '+(st+22)+' '+(x+w*.55)+' '+(st+42)+'L'+(x+w*1.15)+' '+(st+56)+'L'+(x+w*.78)+' '+(st+62)+'L'+(x+w)+' 470Z'),lit=x<700?1:-1;
-        c.fillStyle='#372a52';c.fill(p);c.save();c.clip(p);
-        rect(c,lit>0?x+w*.2:x-w*1.4,st,w*1.2,470-st,'rgba('+HI+','+(.13*k)+')');rect(c,lit>0?x+w*.62:x-w*1.22,st,w*.6,470-st,'rgba('+HI+','+(.2*k)+')');rect(c,lit>0?x-w*1.3:x+w*.55,st,w*.75,470-st,'rgba('+LO+','+(.4*k)+')');
-        for(let y=st+66;y<470;y+=Math.max(5,w*.9)){rect(c,x-w*1.3,y,w*2.6,1,'rgba('+LO+','+(.34*k)+')')}
-        rect(c,x-w*1.3,st+56,w*2.6,1.6,'rgba('+HI+','+(.5*k)+')');rect(c,x-w*1.3,st+61,w*2.6,2.5,'rgba('+LO+','+(.45*k)+')');c.restore();
-        colGlow(c,x,st+84,30,'255,205,130',fz);c.fillStyle='rgba(255,214,150,'+(fz+.2)+')';c.fill(P('M'+(x-4)+' '+(st+96)+'V'+(st+80)+'Q'+x+' '+(st+70)+' '+(x+4)+' '+(st+80)+'V'+(st+96)+'Z'))});
-      c.restore();
+      pics(304,92,3,'#7a5886',.7);
+      /* tours de l'ordre, vraiment au loin : petites, pâles, le pied dans la mer de nuages (K.tours : x, échelle) */
+      K.tours.forEach(([x,k])=>{const w=9,st=0,lit=x<700?1:-1,p=P('M'+(x-w)+' 470L'+(x-w*.78)+' '+(st+62)+'L'+(x-w*1.15)+' '+(st+56)+'L'+(x-w*.55)+' '+(st+42)+'Q'+(x-w*.15)+' '+(st+22)+' '+x+' '+st+'Q'+(x+w*.15)+' '+(st+22)+' '+(x+w*.55)+' '+(st+42)+'L'+(x+w*1.15)+' '+(st+56)+'L'+(x+w*.78)+' '+(st+62)+'L'+(x+w)+' 470Z');
+        c.save();c.translate(x,K.toursY);c.scale(k,k);c.translate(-x,-160);c.fillStyle='#6a5488';c.fill(p);c.save();c.clip(p);
+        rect(c,lit>0?x+w*.3:x-w*1.3,st,w,470,'rgba('+HI+',.16)');rect(c,lit>0?x-w*1.3:x+w*.4,st,w*.9,470,'rgba('+LO+',.2)');rect(c,x-w*1.3,st+56,w*2.6,2,'rgba('+HI+',.4)');c.restore();
+        c.fillStyle='rgba(255,220,160,.85)';c.fill(P('M'+(x-3)+' '+(st+96)+'V'+(st+82)+'Q'+x+' '+(st+74)+' '+(x+3)+' '+(st+82)+'V'+(st+96)+'Z'));c.restore()});
+      banc(298,9,5,'#9274a0',.7);pics(316,54,17,'#62487a',.9);
       banc(313,12,11,'#6c5690',.85);banc(328,15,23,'#483a6c',1)},LAYER)}
   /* la grande cloche en volume : mouton de bois ferré, anse, robe à quatre tons qui suivent le galbe, filets courbes, lèvre épaisse, dedans sombre vu de dessous ;
      le battant pend dans la bouche et balance à son propre rythme (en retard sur la cloche, il bute sur la lèvre) */
@@ -7631,7 +7628,7 @@ const P3=(()=>{const K=DEC_T.p3;let N=null;
   /* devant : fanion sur le parapet, corbeaux, neige soufflée qui file sur les dalles */
   function front(c,t){if(!N)build();const F=K.flag;rect(c,F.x-1,F.y,2,38,'#17112a');
     /* fenêtres des tours de l'ordre : la flamme vacille */
-    TW.forEach(([x,top],i)=>{const st=top-54+DY3,w=.5+.5*Math.sin(t*K.win.f+i*1.9)*Math.sin(t*K.win.f*2.7+i);c.fillStyle='rgba(255,240,200,'+(K.win.a*w)+')';c.fillRect(x-3,st+80,6,15)});
+    K.tours.forEach(([x,k],i)=>{const w=.5+.5*Math.sin(t*K.win.f+i*1.9)*Math.sin(t*K.win.f*2.7+i);c.fillStyle='rgba(255,244,210,'+(K.win.a*w)+')';c.fillRect(x-3*k,K.toursY-78*k,6*k,14*k)});
     fanion(c,F.x,F.y+1,F,t,.6,'#5a4a86');
     const a=R&&R.bellAt!=null?R.time-R.bellAt:99;K.crows.forEach((o,i)=>corbeau(c,o,t,a-i*.12<0?0:a-i*.12,i));
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,al]=K.wisps[i],span=W+w*2,x=span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=al;c.drawImage(N.wisp,x-w/2,y-8,w,16)}c.globalAlpha=1}
