@@ -98,10 +98,12 @@ const MS_T={
   function image(t,fixe){
     c.setTransform(1,0,0,1,0,0);
     c.drawImage(far,0,0);
+    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.sky(t,c);c.restore()}   /* la vie du pont, comme en jeu : nuages, oiseaux, fumée, fanion */
     MS_T.brume.forEach((b,i)=>{
       const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
       c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
     c.drawImage(near,0,0);
+    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.front(t,0,c,true);c.restore()}   /* fanions, chaînes, cendre, braises des arches */
     /* le Veilleur vit au repos (respiration, cape, lanterne) : dessiné à chaque image, l'ombre reste dans le calque */
     c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
     yeux(fixe?1:oeil(t))}

@@ -123,3 +123,4 @@ Indice grossier : halos par fichier (`glow…(`), le C1 en a quelques-uns aussi.
 Aucun lot décidé : Kevin dit ce qui lui paraît hors DA au C2, avec ses mots ; planche d'abord, un lot par session, Opus sur accord.
 
 (Ex `docs/AUDIT-DA-C2.md`, fusionné le 18 déc. 2026.)
+- 18 déc. 2026 : planche, clous, éclats, trou du pont et manille de la chaîne redessinés dans la DA de la cale (CALE_FX, 38-spells.js), décision docs/decisions/2026-12-18-sorts-decor-c2.md. Aucun timing changé.

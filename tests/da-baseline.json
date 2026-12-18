@@ -3,7 +3,7 @@
   "halo": 1
  },
  "ch1-ember-bridge/22-p1-decor.js": {
-  "halo": 3
+  "halo": 1
  },
  "ch1-ember-bridge/26-boss-body.js": {
   "halo": 10
@@ -13,9 +13,6 @@
  },
  "ch1-ember-bridge/38-p2-render.js": {
   "halo": 2
- },
- "ch1-ember-bridge/44-p3-decor.js": {
-  "halo": 4
  },
  "ch1-ember-bridge/48-p3-render.js": {
   "halo": 2
@@ -42,7 +39,7 @@
   "halo": 14
  },
  "ch2-silent-bells/38-spells.js": {
-  "halo": 39
+  "halo": 36
  },
  "ch2-silent-bells/40-p3-logic.js": {
   "halo": 18
