@@ -1,4 +1,4 @@
-/* ---------- DA du C3 : décor (égarés : 08-boss.js ; villageois, sorts, contres : 38-fx.js) ----------
+/* ---------- DA du C3 : décor (égarés : 24-p1-boss.js ; villageois, sorts, contres : 38-fx.js) ----------
    Décor du Bois-Sourd repeint dans la DA du C1 (planche validée docs/planches/c3-decor-c1.html, 7 déc. 2026 ;
    décision docs/decisions/2026-12-07-c3-decor-da-c1.md). Même méthode que le pont du C1 (22-p1-decor.js) :
    - le fixe est peint une fois dans des calques hors écran (LB.cacheLayer, construits au premier appel) ; en direct, seulement ce qui vit ;

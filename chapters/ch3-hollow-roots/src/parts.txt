@@ -5,10 +5,10 @@ page/body.html
 js/00-open.js
 @shared
 js/02-core.js
-js/04-tables.js
-js/06-da.js
-js/08-boss.js
-js/10-chef.js
+js/06-tables.js
+js/12-da.js
+js/24-p1-boss.js
+js/34-p2-boss.js
 js/30-p1.js
 js/32-p3.js
 js/38-fx.js

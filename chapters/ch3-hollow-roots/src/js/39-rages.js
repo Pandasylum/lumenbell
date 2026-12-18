@@ -1,7 +1,7 @@
 /* ---------- rages du C3 : grammaire commune « la lune se voile » (planche validée c3-rages, 13 déc. 2026 ; docs/decisions/2026-12-13-c3-rages-spectaculaires.md) ----------
    À l'entrée d'une rage, la matière du boss prend la lune : la nuit tombe sur le décor (voile), on ne lit plus que le boss, ses menaces (sève, bougies)
    et le Veilleur. Ce qui sort du sol s'annonce toujours de la même façon (groundTell). Le contre (foudre et tonnerre, réservés aux rages) lève le voile.
-   Commun aux trois phases : voile (RG), broussaille en ruban (mkTangle, drawTangle), annonce du sol (groundTell), terre qui éclate (solImpact). Temps : RGT (04-tables.js). Dessin seul. */
+   Commun aux trois phases : voile (RG), broussaille en ruban (mkTangle, drawTangle), annonce du sol (groundTell), terre qui éclate (solImpact). Temps : RGT (06-tables.js). Dessin seul. */
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 const RG={

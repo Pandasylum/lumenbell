@@ -2,7 +2,7 @@
    Planche validée le 8 déc. 2026 : docs/planches/c3-cine-da.html (menu, intro, outro recalés sur le décor dans la DA du C1 ;
    décision docs/decisions/2026-12-08-c3-menu-cines-da-c1.md). Aucun Math.random (rng à graine).
    FX3 : caméra, clignement des yeux, et ce que gardent l'outro 5 (le nord) et le carton (inchangés).
-   SC3 : le décor du combat (DEC, 06-da.js) avec ses options de scène, une touche chaude en petit sprite, des ondes en traits fins,
+   SC3 : le décor du combat (DEC, 12-da.js) avec ses options de scène, une touche chaude en petit sprite, des ondes en traits fins,
    personnages à contre-jour (liseré côté lune). Pas de halo additif ni de rayon. Veilleur du combat : échelle 1, pieds à y 432, x 230.
    Villageois : 0,42 au pied de la tour ; sur le chemin des offrandes, de 0,42 (y 436) à 1,3 (bord bas de l'image). */
 const FX3=(()=>{

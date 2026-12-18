@@ -1,11 +1,11 @@
 /* ---------- Phase III · Le Bois-Sourd : dessin des sorts, des rages, des contres, des blessures, de la transition et de la chute (planche validée c3-boss-p3 v7, 8 déc. 2026) ----------
    Le boss (souche puis cerf de bois) est dans 44-boss3.js. Les sorts sont les scènes de la planche, jouées à l'heure du jeu : chaque sort de S.sps (30-p1.js, plan) est une scène
    (SC, temps local lt depuis son départ) qui ne fait que déclarer ses calques (collecteur frame / sceneStump) ; draw() les superpose au décor, au Veilleur du jeu et aux blessures
-   qui restent (S.wd). Les temps de jeu viennent de SP.p3a / SP.p3b (04-tables.js). Les contres de rage et d'ultime sont ceux de la planche (orage, foudre bleu-blanc, sol fendu, tornade) ;
+   qui restent (S.wd). Les temps de jeu viennent de SP.p3a / SP.p3b (06-tables.js). Les contres de rage et d'ultime sont ceux de la planche (orage, foudre bleu-blanc, sol fendu, tornade) ;
    le contre d'un sort simple est propre à son sort (planche c3-contres v3, 13 déc. 2026), sans foudre, avec le coup porté commun (LB.impact). ---------- */
 const D3=(()=>{
 const {drawStag,stagPose,drawStump,stumpPose,arm,chunks,makeChunks,pg,bump,sm,ez,ei,cl,L2,rnd,beat,polyP,strip,bzp,fillP}=B3;
-const W=960,H=540,VX=hx,GYW=HY,SHIELD=[hx+82,HY-76],DOME=LB.DOME_FX.r;   /* position du Veilleur : hx, HY (06-da.js) ; SHIELD en dépend (bouclier) */
+const W=960,H=540,VX=hx,GYW=HY,SHIELD=[hx+82,HY-76],DOME=LB.DOME_FX.r;   /* position du Veilleur : hx, HY (12-da.js) ; SHIELD en dépend (bouclier) */
 const STX=700,STY=474;              /* pied de la souche */
 const CX=700,CY=498;                /* sol sous le cerf */
 const BELL=[451,136];               /* cloche de la tour (glas) */
@@ -604,7 +604,7 @@ reg('ultc',21,(c,lt,T)=>{
 /* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
 const CHX=700,CHY=474,CHR=800;            /* il est tombé à x 700 (fin de la P2) ; il recule jusqu'à x 800 avant l'invocation */
 const STAFF_L=390;
-/* le chef de la phase II (10-chef.js, poses de 42-draw2.js) */
+/* le chef de la phase II (34-p2-boss.js, poses de 42-draw2.js) */
 const CHEF={IDLE:D2.IDLE,PO:D2.PO,lp:D2.lp,loc:D2.loc,toG:CH.toG,staffAt:(c,x,y,b,tp,t)=>{c.save();c.translate(x,y);CH.staffDown(c,b,tp,t);c.restore()},
   draw:(c,x,y,o)=>{c.save();c.translate(x,y);const r=CH.draw(c,o);c.restore();return r}};
 const kneelP=CHEF.PO.kneel;

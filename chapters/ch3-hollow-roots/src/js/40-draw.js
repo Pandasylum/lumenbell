@@ -1,4 +1,4 @@
-/* ---------- dessin de la phase I : décor (calques fixes de 06-da.js), la bande (dessin validé c3-boss-p1), les sorts et les contres
+/* ---------- dessin de la phase I : décor (calques fixes de 12-da.js), la bande (dessin validé c3-boss-p1), les sorts et les contres
    (planche validée c3-p1-sorts, pinceau 38-fx.js), le Veilleur commun, cinématiques d'entrée et de fin. Dessin seul : l'état vient de S (30-p1.js). ---------- */
 const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
 let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
@@ -79,7 +79,7 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
 const WK0=436,WK1=456;
-/* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (08-boss/42-draw2) suivent LIE_SQ */
+/* couchés : presque pas d'écrasement (le corps garde son volume), l'ombre au sol et le dessin de P2 (24-p1-boss/42-draw2) suivent LIE_SQ */
 const LIE_SQ=.08;
 /* égaré à taper (phases I et II) : transformation puis bond ; pre/air bornés par la marche de la phase (P2 : marche courte) */
 const leapOn=th=>!th.learn&&(S.ph===1||S.ph===2);

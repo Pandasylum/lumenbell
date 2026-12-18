@@ -37,7 +37,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 |---|---|---|---|
 | Boss C1 | `chapters/ch1-ember-bridge/CLAUDE.md`, `NOTES.md` | `shared/js/18-boss-diff.js` | smoke ch1 |
 | Boss / décor C2 | `chapters/ch2-silent-bells/CLAUDE.md`, `chapters/ch2-silent-bells/CH2-SPEC.md` | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
-| Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `04-tables.js`, `06-da.js` | `ch3-p1/p2/p3.js` |
+| Boss / décor C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | tables `06-tables.js`, `12-da.js` | `ch3-p1/p2/p3.js` |
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
 | Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `70-texts.js`, C2 `88-lang.js`, `shared/js/08-lang.js` | `texts.js`, announce |
