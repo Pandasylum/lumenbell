@@ -130,7 +130,7 @@ Cible en deux niveaux :
 - Rangement racine ou dossier de scène : pas de lot. Déplacer un son d'un groupe à l'autre change son moment de chargement, donc le comportement.
 - `tools/son-c2`, `tools/son-c3` : `tools/son/ch2`, `tools/son/ch3`, bibliothèque commune (`eslib.py`, `mus.py`) en un exemplaire.
 
-## 5. Recettes d'ajout (futur `docs/RECETTES.md`)
+## 5. Recettes d'ajout
 
 Toutes : planche ou texte validé par Kevin d'abord ; commun réutilisé, jamais recopié ; build de `site/` commité ; une ligne dans `NOTES.md` du dossier.
 
