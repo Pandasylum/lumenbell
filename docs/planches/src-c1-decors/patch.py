@@ -12,3 +12,11 @@ rep("c.drawImage(L.beffroi,0,0,W,H);\n    cloche(c,bellAng());","c.drawImage(L.b
 rep("    fanal(c)}\n","    fanal(c);if(DEC.on())DEC.P3.front(c,tm)}\n")
 rep("function bellAng(){if(R.bellAt==null)return 0;","function bellAng(){const s0=DEC.on()&&!reduce?DEC.P3.sway(R.time):0;if(R.bellAt==null)return s0;")
 rep("*Math.exp(-a*.9)*Math.sin(a*5.2)}","*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}")
+
+# Menu du chapitre : même pont en volume (calques refaits à la bascule), vie légère
+rep("f.drawImage(bgFar,0,0,CW,CH);","if(DEC.on())DEC.P1.swap();else DEC.P1.unswap();f.drawImage(bgFar,0,0,CW,CH);")
+rep("n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);","n.save();n.setTransform(S,0,0,S,0,0);if(DEC.on())DEC.P1.glow(n,.9);else BRD.archGlow(0,n);")
+rep("if(!far)decor();","if(!far||far.__d!==DEC.on()){decor();far.__d=DEC.on()}")
+rep("last=ts;image((ts-t0)/1000,false)}","last=ts;if(far&&far.__d!==DEC.on()){decor();far.__d=DEC.on()}image((ts-t0)/1000,false)}")
+rep("    c.drawImage(far,0,0);\n    MS_T.brume","    c.drawImage(far,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.sky(t,c);c.restore()}\n    MS_T.brume")
+rep("    c.drawImage(near,0,0);\n","    c.drawImage(near,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.front(t,0,c,true);c.restore()}\n")

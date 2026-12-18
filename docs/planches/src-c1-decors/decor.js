@@ -150,7 +150,7 @@ const P1=(()=>{const K=DEC_T.p1,VP=K.vp,FY=K.far,NY=K.near;
   function swap(){if(!N)build();if(bgFar!==N.far){O={far:bgFar,bridge:bgBridge};bgFar=N.far;bgBridge=N.bridge}}
   function unswap(){if(O&&bgFar===N.far){bgFar=O.far;bgBridge=O.bridge}}
   /* derrière le pont : étoiles qui scintillent, nuages devant la lune, oiseaux, fumée des cheminées, fenêtre et fanion de la tour */
-  function sky(t){swap();const c=ctx,DY=DECK-424;
+  function sky(t,c){swap();c=c||ctx;const DY=DECK-424;
     {const r=rnd(77);c.fillStyle='#fff0dc';for(let i=0;i<K.stars.n;i++){const x=r()*W,y=r()*r()*200,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     nuages(c,K.clouds,spr.cl,t);
     if(!reduce)oiseaux(c,K.birds,t,'rgba(22,12,34,.85)');
@@ -158,14 +158,14 @@ const P1=(()=>{const K=DEC_T.p1,VP=K.vp,FY=K.far,NY=K.near;
     const w=.5+.5*Math.sin(t*K.win.f)*Math.sin(t*K.win.f*2.7+1);c.fillStyle='rgba(255,236,190,'+(K.win.a*w)+')';c.fillRect(108,192+DY,8,16);
     c.strokeStyle='#1c1226';c.lineWidth=1.2;c.beginPath();c.moveTo(112,112+DY);c.lineTo(112,96+DY);c.stroke();fanion(c,112,96+DY,K.flag,t,0,'#6a4a62')}
   /* devant le pont : lueur des arches (celle d'avant, déplacée), braises qui montent des arches, chaînes et fanions des pylônes, cendre qui glisse sur le tablier, ombres au sol */
-  function front(t,ix){const c=ctx,h=reduce?.9:.9+.1*Math.sin(t*4.2);
-    ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()});
+  function glow(c,h){ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()})}
+  function front(t,ix,c,menu){c=c||ctx;if(!menu)glow(c,reduce?.9:.9+.1*Math.sin(t*4.2));
     PYL.forEach(([x],i)=>{const s=x<VP[0]?1:-1,top=258;c.strokeStyle='#1c1226';c.lineWidth=1.3;c.beginPath();c.moveTo(x,top-38);c.lineTo(x,top-56);c.stroke();fanion(c,x,top-56,K.flag,t,2+i*1.7,'#6a4a62');
       const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*15;fdChaine(c,[[x0,top+60],[x0,top+78],[x0+sw*.5,top+96],[x0+sw,top+112]],6,4.2,'#3a2540','rgba(255,206,176,.4)')});
-    c.fillStyle='rgba(14,6,22,.34)';c.beginPath();c.ellipse(PX+4,DECK+5,50,7,0,0,TAU);c.fill();c.beginPath();c.ellipse(BX+ix-10,DECK+7,150,12,0,0,TAU);c.fill();
+    if(!menu){c.fillStyle='rgba(14,6,22,.34)';c.beginPath();c.ellipse(PX+4,DECK+5,50,7,0,0,TAU);c.fill();c.beginPath();c.ellipse(BX+ix-10,DECK+7,150,12,0,0,TAU);c.fill()}
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,a]=K.wisps[i],span=W+w*2,x=span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=a;c.drawImage(spr.wisp,x-w/2,y-9,w,18)}c.globalAlpha=1;
     if(!reduce)ARCH.forEach((p,i)=>LB.fx.braises(c,K.sparks,t+i*1.3,(p[0][0]+p[3][0])/2,H-6,.9,2.5,31+i));c.globalAlpha=1}
-  return{sky,front,swap,unswap}})();
+  return{sky,front,glow,swap,unswap}})();
 
 /* ================= PHASE II : la Fonderie tourne encore toute seule (repère « monde » de la maquette, dans la transformation de fdAmbiance) ================= */
 const P2=(()=>{const K=DEC_T.p2;let cog=null;

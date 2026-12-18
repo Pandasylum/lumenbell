@@ -6,7 +6,7 @@
   const S=()=>R||Q||G,phase=()=>R?3:Q?2:1;
   let calme=true,run=0;
   const bar=document.createElement('div');bar.id='dcBar';
-  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="c" class="on">Contempler</button><button data-m="x">Masquer</button></div><div><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button><button data-m="s">Sonner la cloche</button></div>';
+  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="c" class="on">Contempler</button><button data-m="x">Masquer</button></div><div><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button><button data-m="s">Sonner la cloche</button><button data-m="m">Menu du chapitre</button></div>';
   const st=document.createElement('style');st.textContent='#dcBar{position:fixed;left:6px;bottom:6px;z-index:99999;display:flex;flex-direction:column;gap:3px;opacity:.92;font:12px/1 system-ui,sans-serif;max-width:calc(100vw - 12px)}#dcBar div{display:flex;flex-wrap:wrap;gap:3px}#dcBar button{font:inherit;padding:8px 10px;border:1px solid #556;border-radius:4px;background:#0b0d16cc;color:#cdd;cursor:pointer}#dcBar button.on{background:#e8ecf8;color:#111;border-color:#fff}#dcBar.min div:not(:first-child),#dcBar.min button:not([data-m=x]){display:none}';
   document.head.appendChild(st);document.body.appendChild(bar);
   const stop=e=>e.stopPropagation();for(const ev of['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click','keydown','keyup'])bar.addEventListener(ev,stop);
@@ -21,6 +21,7 @@
     const m=b.dataset.m;
     if(m==='c'){calme=!calme;b.classList.toggle('on',calme);b.textContent=calme?'Contempler':'Combat';if(!calme){const s=S();if(s&&s.boss)s.boss.wait=.6}}
     else if(m==='x'){bar.classList.toggle('min');b.textContent=bar.classList.contains('min')?'Boutons':'Masquer'}
+    else if(m==='m'){run++;try{showMenu(true)}catch(e){}}
     else if(m==='s'){if(R&&R.mode==='play')ringBell(.5);else aller(3)}
     else setAB(m==='b')});
 })();

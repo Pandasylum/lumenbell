@@ -6654,13 +6654,13 @@ const MS_T={
   function decor(){
     const sil=silhouette(),C=MS_T.colosse;
     far=mk(CW,CH);const f=far.getContext('2d');
-    f.drawImage(bgFar,0,0,CW,CH);
+    if(DEC.on())DEC.P1.swap();else DEC.P1.unswap();f.drawImage(bgFar,0,0,CW,CH);
     f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
     f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
     f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
     near=mk(CW,CH);const n=near.getContext('2d');
     n.drawImage(bgBridge,0,0,CW,CH);
-    n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
+    n.save();n.setTransform(S,0,0,S,0,0);if(DEC.on())DEC.P1.glow(n,.9);else BRD.archGlow(0,n);
     const V=MS_T.veilleur;
     LB.watcherShadow(n,V.x,DECK);
     n.restore();
@@ -6695,22 +6695,22 @@ const MS_T={
     c.restore()}
   function image(t,fixe){
     c.setTransform(1,0,0,1,0,0);
-    c.drawImage(far,0,0);
+    c.drawImage(far,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.sky(t,c);c.restore()}
     MS_T.brume.forEach((b,i)=>{
       const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
       c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
-    c.drawImage(near,0,0);
+    c.drawImage(near,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.front(t,0,c,true);c.restore()}
     c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
     yeux(fixe?1:oeil(t))}
   function boucle(ts){
     if(ts-last<1000/MS_T.fps)return;
-    last=ts;image((ts-t0)/1000,false)}
+    last=ts;if(far&&far.__d!==DEC.on()){decor();far.__d=DEC.on()}image((ts-t0)/1000,false)}
   let vide=0;
   const libere=()=>{vide=0;if(vivant)return;far=near=bandes=halo=null;cv.width=cv.height=1};   
   function marche(){
     if(vide){clearTimeout(vide);vide=0}
     if(cv.width!==CW){cv.width=CW;cv.height=CH}
-    if(!far)decor();
+    if(!far||far.__d!==DEC.on()){decor();far.__d=DEC.on()}
     if(LB.motion.reduced()){image(0,true);return}
     if(raf)return;
     t0=performance.now();last=0;raf=LB.loop.add(boucle)}
@@ -7422,7 +7422,7 @@ const P1=(()=>{const K=DEC_T.p1,VP=K.vp,FY=K.far,NY=K.near;
   function swap(){if(!N)build();if(bgFar!==N.far){O={far:bgFar,bridge:bgBridge};bgFar=N.far;bgBridge=N.bridge}}
   function unswap(){if(O&&bgFar===N.far){bgFar=O.far;bgBridge=O.bridge}}
   /* derrière le pont : étoiles qui scintillent, nuages devant la lune, oiseaux, fumée des cheminées, fenêtre et fanion de la tour */
-  function sky(t){swap();const c=ctx,DY=DECK-424;
+  function sky(t,c){swap();c=c||ctx;const DY=DECK-424;
     {const r=rnd(77);c.fillStyle='#fff0dc';for(let i=0;i<K.stars.n;i++){const x=r()*W,y=r()*r()*200,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     nuages(c,K.clouds,spr.cl,t);
     if(!reduce)oiseaux(c,K.birds,t,'rgba(22,12,34,.85)');
@@ -7430,14 +7430,14 @@ const P1=(()=>{const K=DEC_T.p1,VP=K.vp,FY=K.far,NY=K.near;
     const w=.5+.5*Math.sin(t*K.win.f)*Math.sin(t*K.win.f*2.7+1);c.fillStyle='rgba(255,236,190,'+(K.win.a*w)+')';c.fillRect(108,192+DY,8,16);
     c.strokeStyle='#1c1226';c.lineWidth=1.2;c.beginPath();c.moveTo(112,112+DY);c.lineTo(112,96+DY);c.stroke();fanion(c,112,96+DY,K.flag,t,0,'#6a4a62')}
   /* devant le pont : lueur des arches (celle d'avant, déplacée), braises qui montent des arches, chaînes et fanions des pylônes, cendre qui glisse sur le tablier, ombres au sol */
-  function front(t,ix){const c=ctx,h=reduce?.9:.9+.1*Math.sin(t*4.2);
-    ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()});
+  function glow(c,h){ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()})}
+  function front(t,ix,c,menu){c=c||ctx;if(!menu)glow(c,reduce?.9:.9+.1*Math.sin(t*4.2));
     PYL.forEach(([x],i)=>{const s=x<VP[0]?1:-1,top=258;c.strokeStyle='#1c1226';c.lineWidth=1.3;c.beginPath();c.moveTo(x,top-38);c.lineTo(x,top-56);c.stroke();fanion(c,x,top-56,K.flag,t,2+i*1.7,'#6a4a62');
       const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*15;fdChaine(c,[[x0,top+60],[x0,top+78],[x0+sw*.5,top+96],[x0+sw,top+112]],6,4.2,'#3a2540','rgba(255,206,176,.4)')});
-    c.fillStyle='rgba(14,6,22,.34)';c.beginPath();c.ellipse(PX+4,DECK+5,50,7,0,0,TAU);c.fill();c.beginPath();c.ellipse(BX+ix-10,DECK+7,150,12,0,0,TAU);c.fill();
+    if(!menu){c.fillStyle='rgba(14,6,22,.34)';c.beginPath();c.ellipse(PX+4,DECK+5,50,7,0,0,TAU);c.fill();c.beginPath();c.ellipse(BX+ix-10,DECK+7,150,12,0,0,TAU);c.fill()}
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,a]=K.wisps[i],span=W+w*2,x=span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=a;c.drawImage(spr.wisp,x-w/2,y-9,w,18)}c.globalAlpha=1;
     if(!reduce)ARCH.forEach((p,i)=>LB.fx.braises(c,K.sparks,t+i*1.3,(p[0][0]+p[3][0])/2,H-6,.9,2.5,31+i));c.globalAlpha=1}
-  return{sky,front,swap,unswap}})();
+  return{sky,front,glow,swap,unswap}})();
 
 /* ================= PHASE II : la Fonderie tourne encore toute seule (repère « monde » de la maquette, dans la transformation de fdAmbiance) ================= */
 const P2=(()=>{const K=DEC_T.p2;let cog=null;
@@ -7519,7 +7519,7 @@ return{on:()=>on,set(b){on=!!b;if(on)P1.swap();else P1.unswap()},T:DEC_T,P1,P2,P
   const S=()=>R||Q||G,phase=()=>R?3:Q?2:1;
   let calme=true,run=0;
   const bar=document.createElement('div');bar.id='dcBar';
-  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="c" class="on">Contempler</button><button data-m="x">Masquer</button></div><div><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button><button data-m="s">Sonner la cloche</button></div>';
+  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="c" class="on">Contempler</button><button data-m="x">Masquer</button></div><div><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button><button data-m="s">Sonner la cloche</button><button data-m="m">Menu du chapitre</button></div>';
   const st=document.createElement('style');st.textContent='#dcBar{position:fixed;left:6px;bottom:6px;z-index:99999;display:flex;flex-direction:column;gap:3px;opacity:.92;font:12px/1 system-ui,sans-serif;max-width:calc(100vw - 12px)}#dcBar div{display:flex;flex-wrap:wrap;gap:3px}#dcBar button{font:inherit;padding:8px 10px;border:1px solid #556;border-radius:4px;background:#0b0d16cc;color:#cdd;cursor:pointer}#dcBar button.on{background:#e8ecf8;color:#111;border-color:#fff}#dcBar.min div:not(:first-child),#dcBar.min button:not([data-m=x]){display:none}';
   document.head.appendChild(st);document.body.appendChild(bar);
   const stop=e=>e.stopPropagation();for(const ev of['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click','keydown','keyup'])bar.addEventListener(ev,stop);
@@ -7534,6 +7534,7 @@ return{on:()=>on,set(b){on=!!b;if(on)P1.swap();else P1.unswap()},T:DEC_T,P1,P2,P
     const m=b.dataset.m;
     if(m==='c'){calme=!calme;b.classList.toggle('on',calme);b.textContent=calme?'Contempler':'Combat';if(!calme){const s=S();if(s&&s.boss)s.boss.wait=.6}}
     else if(m==='x'){bar.classList.toggle('min');b.textContent=bar.classList.contains('min')?'Boutons':'Masquer'}
+    else if(m==='m'){run++;try{showMenu(true)}catch(e){}}
     else if(m==='s'){if(R&&R.mode==='play')ringBell(.5);else aller(3)}
     else setAB(m==='b')});
 })();
