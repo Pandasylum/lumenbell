@@ -30,7 +30,7 @@ LB.fromHub=(()=>{try{return new URLSearchParams(location.search).get('from')===L
 LB.hubIcon=()=>{const I=LB.HUB_ICON,c=I.size/2;let s='<svg class="hubico" aria-hidden="true" focusable="false" width="'+I.size+'" height="'+I.size+'" viewBox="0 0 '+I.size+' '+I.size+'">';
   for(let n=1;n<=6;n++){const a=-Math.PI/2+(n-1)*Math.PI/3;s+='<circle cx="'+(c+I.r*Math.cos(a)).toFixed(2)+'" cy="'+(c+I.r*Math.sin(a)).toFixed(2)+'" r="'+I.dot+'" fill="'+(LB.CH_COL[n]||I.off)+'"/>'}
   return s+'<circle cx="'+c+'" cy="'+c+'" r="'+I.core+'" fill="'+I.core0+'" opacity=".55"/></svg>'};
-LB.toHub=(()=>{let gone=false;return n=>{if(gone)return false;gone=true;try{location.replace(LB.HUB.path+'?'+LB.HUB.back+'='+n)}catch(e){gone=false}return true}})();
+LB.toHub=(()=>{let gone=false;return n=>{if(gone)return false;gone=true;const go=()=>{try{location.replace(LB.HUB.path+'?'+LB.HUB.back+'='+n)}catch(e){gone=false}};try{LB.fx.leave(go)}catch(e){go()}return true}})();   /* noir qui glisse (LB.fx.leave) puis la page du hub */
 /* Vraie fin d'un chapitre ouvert depuis le hub (outro terminé, hors Épreuve) : le bouton de la dernière carte ramène au hub
    (« Chapitres »), qui allume la tour avec sa cloche. Épreuve ou chapitre ouvert seul : carte inchangée. o : options de LB.card.show.
    again : l'outro était déjà vue (drapeau lb-chN-outro lu avant la fin) : la carte garde aussi « Menu » (menu = sa fonction) ; sinon « Chapitres » seul.
@@ -277,7 +277,7 @@ LB.card=(()=>{
   function mount(stage,before){
     if(el.ov)return el;
     const ov=LB.ui.mk('div',{class:'ov',id:'ov',hidden:''},'<div class="card"><p class="eyebrow" id="ovEye"></p><h2 id="ovTitle"></h2><p class="stats" id="ovStats" hidden></p><div class="rtab" id="ovTable" hidden></div><p id="ovDesc" hidden></p><p class="how2" id="ovHow" hidden></p><div class="cbtns"><button class="btn" id="go" type="button"></button><button class="btn ghost" id="goMenu" type="button" hidden></button></div><button class="btn ghost" id="go2" type="button" hidden></button></div>');
-    stage.insertBefore(ov,before||null);
+    LB.fx.glide(ov);stage.insertBefore(ov,before||null);
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
     el.go.addEventListener('click',()=>{if(onGo)onGo()});
@@ -324,7 +324,7 @@ LB.pause=(()=>{
   function mount(stage,after,hh){
     h=hh||{};if(ov)return ov;
     ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
-    stage.insertBefore(ov,after?after.nextSibling:null);
+    LB.fx.glide(ov);stage.insertBefore(ov,after?after.nextSibling:null);
     q('#pResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
     q('#pMenu').addEventListener('click',()=>setView('confirm',true));
     q('#pStay').addEventListener('click',()=>setView('main',true));
@@ -345,7 +345,7 @@ LB.pause=(()=>{
 /* ---------- Premier rendu : le voile CSS (style.css de la page : html:not(.lb-go) body * masqué, sauf #gate du hub) est levé ici, dès que
    l'écran de démarrage #gate du hub est masqué ou absent (chapitres : toujours absent, levée immédiate).
    Décision docs/decisions/2026-11-04-premier-rendu.md ---------- */
-(()=>{const R=document.documentElement,g=document.getElementById('gate'),go=LB.lift=()=>R.classList.add('lb-go');   /* LB.lift : levée immédiate, avant un focus() (un élément masqué ne prend pas le focus) */
+(()=>{const R=document.documentElement,g=document.getElementById('gate'),go=LB.lift=()=>{if(R.classList.contains('lb-go'))return;R.classList.add('lb-go');try{LB.fx.arrive()}catch(e){}};   /* LB.lift : levée immédiate, avant un focus() (un élément masqué ne prend pas le focus) */
   
   if(!g||g.hidden){go();return}
   const mo=new MutationObserver(()=>{if(g.hidden){go();mo.disconnect()}});mo.observe(g,{attributes:true,attributeFilter:['hidden']})})();
@@ -369,7 +369,7 @@ LB.menu=(()=>{
   function mount(CH,hh){
     C=CH;h=hh||{};if(m)return m;
     LB.ui.style(C);
-    m=$('menu');const stage=m.parentNode;
+    m=LB.fx.glide($('menu'));const stage=m.parentNode;
     if(!LB.card.el.ov)LB.card.mount(stage,m);
     if(LB.fromHub)LB.audio.prime();else LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; depuis le hub (geste déjà fait) : prime() décode tout de suite la musique du menu ; après la fin du démarrage du chapitre */
     if(!LB.pause.el)LB.pause.mount(stage,m);
