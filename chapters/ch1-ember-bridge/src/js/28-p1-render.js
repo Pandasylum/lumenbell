@@ -673,9 +673,9 @@ const BREACH=(()=>{
     /* éclair de braise au point de frappe */
     if(q<.3){const u=q/.3,rr=40+260*es(u);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=1-u;ctx.drawImage(sprGl,HOLE_X-rr,DECK-rr,rr*2,rr*2);ctx.restore()}
     if(hw<2)return;
-    /* 2. rien de l'ancien pont au-dessus du vide : le fond lointain recouvre le parapet */
-    const sk=bgFar.width/W;
-    ctx.drawImage(bgFar,x0*sk,(DECK-52)*sk,(x1-x0)*sk,52*sk,x0,DECK-52,x1-x0,52);
+    /* 2. rien de l'ancien pont au-dessus du vide : le fond lointain recouvre le parapet et le fond du tablier (BH px au-dessus de DECK) */
+    const sk=bgFar.width/W,BH=76;
+    ctx.drawImage(bgFar,x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
     /* 3. vide : aplat sombre qui devient braise en bas, bords irréguliers par courses de maçonnerie */
     ctx.save();
     const g=ctx.createLinearGradient(0,DECK,0,H);g.addColorStop(0,'#160b14');g.addColorStop(.55,'#3a1418');g.addColorStop(1,'#7a2c12');
@@ -777,10 +777,10 @@ function render(){
   ctx.save();
   if(G.shake>0&&!reduce)ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);
   ctx.drawImage(bgFar,0,0,W,H);
-  BRD.mist(reduce?0:(G.time*.012)%1);
+  BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);
   drawEmbers(0,70,1);
   ctx.drawImage(bgBridge,0,0,W,H);
-  BRD.archGlow(G.time);drawSombre();fxNuit(G.flash);
+  BRD.front(reduce?0:G.time,G.ix||0);drawSombre();fxNuit(G.flash);
   drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbf&&G.boss.s==='fl_in')drawChainTell(colMouthW[0]-4,colMouthW[1]-2,G.boss.t);if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   ctx.restore();

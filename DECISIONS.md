@@ -238,3 +238,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-18 : éléments des tours II eau, III ronce, IV givre validés sur planche (docs/planches/hub-elements.html), détail dans docs/decisions/2026-12-18-hub-revu-vfx.md.
 - 2026-12-18 · Sorts et contres du C1 (lot 5 VFX) : la phase III fait foi, plus de voile blanc, contre du souffle sans dash, boule renvoyée au visage, signaux par le feu : docs/decisions/2026-12-18-sorts-c1-vfx.md
 - 2026-12-18 · Sorts de décor du C2 (lot 6 VFX) : planche, clous, éclats et chaîne dessinés comme la cale, sans halo, validé sur planche : docs/decisions/2026-12-18-sorts-decor-c2.md
+- 2026-12-18 · Décors du C1 refaits en volume et vivants (pont, Fonderie, Clocher, menu), méthode réutilisable pour C2 et C3 : docs/decisions/2026-12-18-decors-c1-vivants.md
