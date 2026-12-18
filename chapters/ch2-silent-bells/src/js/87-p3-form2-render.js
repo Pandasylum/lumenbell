@@ -54,7 +54,7 @@ const EFALL=(()=>{const O=ecPose(ePhi(5)/.55),R=mulberry(73),out={};let rank=0;
     out[i]={x,y,r,ft:p.k==='head'?3:2.2+rank*.08};rank++});return out})();
 const EHEAD=TOWER.findIndex(p=>p.k==='head');
 /* the bell after the last blow: lying in the wreckage;
-   the word « Crown » is no longer engraved here: it only shows in the close-up of the outro (76-epilogue.js) */
+   the word « Crown » is no longer engraved here: it only shows in the close-up of the outro (88-cine-outro.js) */
 const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
 
 /* the Watcher's finisher: a chain of lightning, then a pillar through the window */
@@ -191,7 +191,7 @@ function cineBoss(){
     S.heroDY=0;S.heroPose=null;
     return}
   /* ===== Drowned Beacon (Phase III) ===== */
-  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (52-cine-phases.js, 41-beacon-da.js) ; le geste appris reste celui du jeu
+  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 41-beacon-da.js) ; le geste appris reste celui du jeu
   if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (43-sans-fond-da.js)
   if(ph===3&&k==='p2'){pharNaissance(t);return}   // une seule scène : le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (43-sans-fond-da.js)
 }

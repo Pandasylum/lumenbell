@@ -223,3 +223,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Lot 7 : aucun changement pour le joueur (mêmes sons, même chargement).
 - Rien de changé pour le joueur (rangement du code du Chapitre I).
 - Lot 11 : aucun changement pour le joueur (rangement du code du Chapitre III).
+- Lot 12 : aucun changement pour le joueur (rangement du code du Chapitre II).

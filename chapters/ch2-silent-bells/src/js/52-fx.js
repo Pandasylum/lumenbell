@@ -147,7 +147,7 @@ WX.voice=function(){const V=WX.V;if(S.phase!==2||S.cine)return;
     else{const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
   for(const q of WX.st().cd){const u=gt-q.t;if(u<0||u>=V.cadre.dur)continue;const m=shardPos(q.si),f=1-clamp((u-V.cadre.dur+.8)/.8,0,1);   // le cadre vide du miroir ruisselle quelques secondes
     for(let i=0;i<V.cadre.n;i++){const w=(u*V.cadre.v+i/V.cadre.n)%1,px=m.x+(i-1)*m.s*.45,py=lerp(m.y+m.s*.4,GY+2,w*w);ctx.strokeStyle=`rgba(${V.froid},${.55*f*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(px,py-7*w);ctx.lineTo(px,py);ctx.stroke();wxRide(px,(w-.9)*10,10,.6*f,V.froid)}}
-  /* un reflet de la rage se lève de l'eau (S.echoT : début de l'apparition, 36-boss-hollow-voice.js) */
+  /* un reflet de la rage se lève de l'eau (S.echoT : début de l'apparition, 24-p1-boss.js) */
   if(S.echoT!=null&&gt-S.echoT<V.echo.rise)for(const i of[1,2]){const p=voicePos(i),u=(gt-S.echoT)/V.echo.rise;wxRide(p.x,u,V.echo.w,.8,V.vio);wxRide(p.x,u-.25,V.echo.w*.7,.6,V.vio)}
   WX.voiceCounter()};
 /* trace des contres dans l'eau : ambre, sans flash ni voile */

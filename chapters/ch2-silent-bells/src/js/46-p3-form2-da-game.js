@@ -1,7 +1,7 @@
 /* Phase III · forme II : le combat de la Sans-Fond dans la direction artistique des maquettes (c2-combats « P3 · la Sans-Fond » + retouches du 28/11).
    Le dessin est dans 43-sans-fond-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé, les temps, fenêtres,
    rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt). Les instants du jeu sont rejoués dans le temps de la maquette
-   (DA4().warp) ; les sons, secousses et gerbes de l'ancien rendu (drawEclGame, 68-form2-logic.js) sont conservés ici, aux mêmes instants et aux mêmes valeurs.
+   (DA4().warp) ; les sons, secousses et gerbes de l'ancien rendu (drawEclGame, 47-p3-form2-logic.js) sont conservés ici, aux mêmes instants et aux mêmes valeurs.
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une seule translation autour du dessin). */
 const P4DA=(()=>{
   const MX0=686,MG=424;

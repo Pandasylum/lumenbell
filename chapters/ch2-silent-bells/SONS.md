@@ -1,6 +1,6 @@
 # Inventaire des sons et musiques — Chapitre II (`chapters/ch2-silent-bells`)
 
-Doc seule, aucun code modifié. Sources lues : `src/js/04-audio-sfx.js` (sons du garde, `sfx`, dôme, musique `MUS`/`musTick`), `src/js/60-music.js` (module `MUSIC` : thèmes, ambiances, FX), `src/js/80-sfx-combat.js` (tables `SFX_START` / `SFX_MID` / `SFX_HIT` / `ORB_FX`). Moments : appels repérés par grep (`MUSIC.fx`, `MUSIC.play`, `MUSIC.bed`, `play(`) ; « appel dynamique » = nom passé par variable, sans site d'appel direct tracé.
+Doc seule, aucun code modifié. Sources lues : `src/js/04-audio-sfx.js` (sons du garde, `sfx`, dôme, musique `MUS`/`musTick`), `src/js/64-music.js` (module `MUSIC` : thèmes, ambiances, FX), `src/js/04-sfx.js` (tables `SFX_START` / `SFX_MID` / `SFX_HIT` / `ORB_FX`). Moments : appels repérés par grep (`MUSIC.fx`, `MUSIC.play`, `MUSIC.bed`, `play(`) ; « appel dynamique » = nom passé par variable, sans site d'appel direct tracé.
 
 **Mise à jour du 6 décembre 2026 : bruitages et musiques passés aux fichiers Earshot (voir docs/decisions/2026-12-06-son-c2-earshot.md) ; l'inventaire ci-dessous décrit la synthèse d'origine, gardée en repli.**
 
@@ -18,7 +18,7 @@ Phases : P1 = Le Roi de Rouille (thème 1), P2 = La Voix Creuse (thème 2), P3 =
 | `dodge(p)` | Esquive (`play('dodge')`, 12-hero-states.js:89) | synthétique | non |
 | `hurt()` | Héros touché (`play('hurt')`, 12-hero-states.js:100) | synthétique | oui (`thud`) |
 | `whiff()` | Coup dans le vide (appel dynamique) | synthétique | non |
-| `fool()` | Leurre / tromperie (`play('fool')`, 16-update.js:22 et 64-prologue.js:360) | synthétique | non |
+| `fool()` | Leurre / tromperie (`play('fool')`, 16-update.js:22 et 38-spells.js:360) | synthétique | non |
 | `bossHit()` | Boss touché (appel dynamique) | synthétique | oui (`thud`) |
 | `thud(p)` | Impact générique (appel dynamique) | synthétique | oui (`thud`) |
 | `squelch(p)` | Chair / éclaboussure (appel dynamique) | synthétique | non |
@@ -44,7 +44,7 @@ Table de correspondance : `SFX_START` (attaque annoncée), `SFX_MID` (milieu de 
 | `whoosh` | Élan (`SFX_MID` sring, ring, shard, sweep, slam) ; 42/43/64/68 | synthétique | oui (`whoosh`) |
 | `whooshDown` | Piège qui descend (`SFX_MID` trap) | synthétique | oui (`whoosh`) |
 | `draw` | Armement, tirage (`SFX_START` slam, sweep) | synthétique | non |
-| `heart` | Battement de cœur (prologue, 64-prologue.js:69) | synthétique | non |
+| `heart` | Battement de cœur (prologue, 38-spells.js:69) | synthétique | non |
 | `glints` | Scintillements (`SFX_START` shard ; 44:196 ; 64:472, 530) | synthétique | non |
 | `orbSlow` | Orbe lente chargée sur le visage de la Voix (`ORB_FX` slow) | synthétique | non |
 | `orbNorm` | Orbe normale (`ORB_FX` normal) | synthétique | non |
@@ -52,7 +52,7 @@ Table de correspondance : `SFX_START` (attaque annoncée), `SFX_MID` (milieu de 
 | `swell` | Montée (`SFX_START` kwave, back, trap ; 16:78 ; 42:106 ; 43:76) | synthétique | non |
 | `crackGlass` | Verre qui craque (`SFX_HIT` spike ; 36:47, 244, 276 ; 64:492) | synthétique | non |
 | `shatter` (FX) | Verre brisé (appel dynamique, non tracé) | synthétique | non |
-| `sting` | Accroche (prologue, 64-prologue.js:60) | synthétique | non |
+| `sting` | Accroche (prologue, 38-spells.js:60) | synthétique | non |
 | `charge` (FX) | Charge de l'éclair (`SFX_START` bolt ; 16:86) | synthétique | non |
 | `throw` | Lancer d'orbe (`SFX_MID` orb ; contre P2) | synthétique | non |
 | `impactLight` | Contre P1 | synthétique | non |
@@ -69,9 +69,9 @@ Table de correspondance : `SFX_START` (attaque annoncée), `SFX_MID` (milieu de 
 | `flameDim` | Flamme de la lanterne du héros qui baisse | synthétique | non |
 | `hatchGroan` | Trappe rouillée et chaînée qui cède | synthétique | non |
 | `bilge` | Gouttes et écho du fond de cale (tenue) | synthétique | non |
-| `chainStep` | Chaînes du Roi à chaque pas (appel dynamique, 60-music.js THEMES 1) | synthétique | non |
-| `anchorDrag` | Ancre traînée sur le bois (64-prologue.js:661, `th.anchor`) | synthétique | non |
-| `bellDull` | Cloche du Roi, sourde et hors temps (60-music.js THEMES 1) | synthétique | oui (`ringBell`) |
+| `chainStep` | Chaînes du Roi à chaque pas (appel dynamique, 64-music.js THEMES 1) | synthétique | non |
+| `anchorDrag` | Ancre traînée sur le bois (38-spells.js:661, `th.anchor`) | synthétique | non |
+| `bellDull` | Cloche du Roi, sourde et hors temps (64-music.js THEMES 1) | synthétique | oui (`ringBell`) |
 | `hush` | Silence : l'ambiance s'éteint (`bedStop`) | synthétique | non |
 | `lanternHum` | Seule la lanterne du héros vibre (sans écho, dry) | synthétique | non |
 | `crackedBell` | Cloche fêlée, une note cassée | synthétique | oui (`ringBell`, à valider) |
@@ -98,7 +98,7 @@ Table de correspondance : `SFX_START` (attaque annoncée), `SFX_MID` (milieu de 
 | `dissolve` | Dissolution (appel dynamique, non tracé) | synthétique | non |
 | `bellHit` | Cloche frappée (42:122 ; 43:33 ; 64:972 ; 68:87) | synthétique | oui (`ringBell`) |
 | `bellBig` | Grosse cloche (43:33, 76, 137 ; 68:87 ; variable `th.big`) | synthétique | oui (`ringBell`) |
-| `bellMuffled` | Cloche étouffée, phase I, sous la trappe (80-sfx-combat.js:22) | synthétique | oui (`ringBell` sourd) |
+| `bellMuffled` | Cloche étouffée, phase I, sous la trappe (04-sfx.js:22) | synthétique | oui (`ringBell` sourd) |
 | `bellSoft` | Cloche douce (`SFX_START` sring, ring) | synthétique | oui (`ringBell`) |
 | `bellChime` | Carillon (44-counters-help-frame.js:195) | synthétique | non |
 | `bellCascade` | Cascade de cloches (43:57, 74 ; 68:68, 105) | synthétique | oui (`ringBell`) |
@@ -107,9 +107,9 @@ Table de correspondance : `SFX_START` (attaque annoncée), `SFX_MID` (milieu de 
 | `stars` | Étoiles, notes aiguës (appel dynamique, non tracé) | synthétique | non |
 | `knell` (variable `th.knell`) | Glas (43:79, 85 ; 68:160) | synthétique | oui (`ringBell`) |
 
-## C. Musique (60-music.js, module `MUSIC`)
+## C. Musique (64-music.js, module `MUSIC`)
 
-Une piste par thème (`MUSIC.play(id)`, lancé par 72-flow.js:3 et 60-music.js:203). Ambiance de fond par thème (`MUSIC.bed`, 72-flow.js:16, 27, 36). Tempo par thème : BPM fixe sauf thème 3.
+Une piste par thème (`MUSIC.play(id)`, lancé par 72-flow.js:3 et 64-music.js:203). Ambiance de fond par thème (`MUSIC.bed`, 72-flow.js:16, 27, 36). Tempo par thème : BPM fixe sauf thème 3.
 
 | Piste | Moment | Contenu | Type | Réutilisable C1 |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Une piste par thème (`MUSIC.play(id)`, lancé par 72-flow.js:3 et 60-music.js:2
 
 ## D. Musique `MUS` / `musTick` (04-audio-sfx.js) — possiblement inutilisée
 
-Trois pistes (BPM 84, 96, 118 ; basse, mélodie `bell`, `choir` ou `arp`), lancées par `musTick` (04-audio-sfx.js). Cette version semble doublonnée par `MUSIC` (60-music.js) : aucun appel à `musTick` de ce fichier n'a été tracé dans le grep. **À vérifier avant de supprimer.**
+Trois pistes (BPM 84, 96, 118 ; basse, mélodie `bell`, `choir` ou `arp`), lancées par `musTick` (04-audio-sfx.js). Cette version semble doublonnée par `MUSIC` (64-music.js) : aucun appel à `musTick` de ce fichier n'a été tracé dans le grep. **À vérifier avant de supprimer.**
 
 | Piste | Moment | Type | Réutilisable C1 |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Trois pistes (BPM 84, 96, 118 ; basse, mélodie `bell`, `choir` ou `arp`), lanc�
 
 ## Points à valider
 
-1. Le module `MUSIC` (60-music.js) et `musTick` (04-audio-sfx.js) font deux musiques. Lequel est vivant ?
+1. Le module `MUSIC` (64-music.js) et `musTick` (04-audio-sfx.js) font deux musiques. Lequel est vivant ?
 2. Le grep n'a pas tracé le site d'appel de plusieurs FX (dynamiques) : `shatter`, `glassRain`, `land`, `burst`, `creature`, `jellyHit`, `dissolve`, `zap`, `refill`, `stars`, `scream`, `step`, `weepFar`, `lanternHum`. Moments « non tracés » tant qu'on ne lit pas les appels.
 3. La colonne « réutilisable C1 » est une estimation de rôle, pas une écoute.
 
