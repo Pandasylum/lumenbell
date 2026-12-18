@@ -208,3 +208,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hub : la musique boucle sans coupure (raccord fondu de 0,4 s dans le fichier, boucle du fichier entier).
 - C3 : la cloche de la tour, en fond, a la belle forme de celle du C1 ; son battant reste dedans et frappe le bord quand elle sonne au réveil du dernier boss.
 - Au repos sur les menus du C1 et du C2, le Veilleur respire, sa cape bouge et sa lanterne oscille doucement (comme dans le hub et le C3).
+
+## 2026-12-18 · docs/fusions
+- Rien de visible : documentation rangée (docs fusionnées, journal de notes archivé par mois).
