@@ -54,13 +54,25 @@ VD.tige=function(P0,w0,w1,front,burn,thorn){const T=VDT,n=P0.length;if(n<2)retur
   strk(X,B,[[front?1.6:1,burn?'rgba(255,240,200,'+(.5+.5*burn)+')':DEC.RIM(front?.6:.16)]]);
   if(thorn)for(let i=1;i<n-1;i+=2){const p=P0[i],q=P0[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),s2=i%4<2?1:-1,nx=-Math.sin(an)*s2,ny=Math.cos(an)*s2,w=(w0+(w1-w0)*i/(n-1))*.5,L=w+9,cx=Math.cos(an),cy=Math.sin(an),tp=[p[0]+nx*L+cx*6,p[1]+ny*L+cy*6];
     P(X,[[p[0]+cx*4,p[1]+cy*4],tp,[p[0]-cx*4,p[1]-cy*4]],burn?'#ffd25e':T.os[1]);P(X,[[p[0]+cx*4,p[1]+cy*4],tp,[p[0]+cx*.5,p[1]+cy*.5]],burn?'#fffbea':T.os[2])}};
+/* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.
+   Plus de brun chaud ni de filet vert permanent : la sève ne court que pendant la rage (o.sap). o.back : brin de l'arrière (plus sombre, liseré discret) ; o.thorn : épines le long du brin */
+VD.brin=function(Q,w0,w1,o){o=o||{};const T=VDT,L=Q.length;if(L<2)return;const A=[],B=[];let sa=0,sb=0;
+  for(let i=0;i<L;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(L-1))/2;A.push([Q[i][0]-dy/l*w,Q[i][1]+dx/l*w]);B.push([Q[i][0]+dy/l*w,Q[i][1]-dx/l*w]);sa+=A[i][1];sb+=B[i][1]}
+  const U=sb<sa?B:A;
+  P(X,A.concat(B.slice().reverse()),o.back?T.tige[0]:T.tige[1]);P(X,U.concat(Q.slice().reverse()),o.back?T.tige[1]:T.tige[2]);
+  if(!o.back)for(let i=1;i<L-2;i+=3){const p=Q[i],q=Q[i+2];strk(X,[[p[0],p[1]+1],[q[0],q[1]+1.5]],[[1,'rgba(6,5,2,.45)']])}   /* touches d'écorce */
+  strk(X,U,[[o.back?1:1.5,DEC.RIM(o.back?.16:.5)]]);
+  if(o.sap>0)strk(X,Q,[[1.3,'rgba(185,207,90,'+Math.min(1,o.sap)+')']]);
+  if(o.thorn)for(let j=2;j<L-1;j+=3){const p=Q[j],q=Q[j+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),cx=Math.cos(an),cy=Math.sin(an),u=U[j],nx=u[0]-p[0],ny=u[1]-p[1],nl=Math.hypot(nx,ny)||1,tp=[u[0]+nx/nl*10+cx*4,u[1]+ny/nl*10+cy*4];
+    P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0]+cx*3.5,u[1]+cy*3.5]],T.os[1]);P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0],u[1]]],T.os[2])}};
 window.__vd=VD;
-/* comparateur (planche seule) : phase I, sorts forcés par plan() */
+/* comparateur (planche seule) : sorts forcés par plan(), phase par sort */
 {const f=(n,o)=>()=>plan([n],gt,o);
-VD.cfg={titre:'C3 · Phase I · les égarés',
-  pret:()=>S.mode==='play'&&S.ph===1&&!S.paused,
-  pas:()=>{if(S.mode==='menu')startRun('normal',true);else if(S.ph!==1)jumpPhase(1);else if(S.mode==='intro')endIntro();else if(S.mode==='card')beginPlay();else if(S.paused)S.paused=false},
+VD.cfg={titre:'C3',phases:{1:'Phase I · les égarés',2:'Phase II · la masse'},
+  pret:p=>S.mode==='play'&&S.ph===p&&!S.paused,
+  pas:p=>{if(S.mode==='menu')startRun('normal',true);else if(S.ph!==p)enterPhase(p,{first:true});else if(S.mode==='intro')endIntro();else if(S.mode==='card')beginPlay();else if(S.paused)S.paused=false},
   calme:()=>!S.ser&&!S.cnt&&!S.roar,
   soin:()=>{S.hp=S.hpMax;S.bossHp=S.bossMax},
   tenir:()=>{S.nextAt=gt+99},reprise:()=>{S.nextAt=gt+1.2},
-  sorts:[['ecorce','Écorce',f('ecorce')],['roses','Roses · épines',f('roses')],['liane','Liane',f('liane')],['sentier','Rage · sentier de ronces',f('sentier',{rage:1})]]}}
+  sorts:[['ecorce','Écorce',f('ecorce'),,1],['roses','Roses · épines',f('roses'),,1],['liane','Liane',f('liane'),,1],['sentier','Rage · sentier de ronces',f('sentier',{rage:1}),,1],
+    ['masse','La masse (ceintures)',()=>{},,2],['racine','Ronce jetée',f('racine'),,2],['fouet','Fouet',f('fouet'),,2],['boule','Boule',f('boule'),,2]]}}
