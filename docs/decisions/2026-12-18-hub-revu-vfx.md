@@ -20,3 +20,10 @@ Validé par Kevin sur la planche `docs/planches/hub-vfx.html` (le vrai hub, prop
 - Lot hub (visuel) : `site/src/js/10-hub.js`, flamme du Colosse sortie vers `shared/`. Sources de la planche : dossier projet `planches/src-hub-vfx/` (`vfx.js`, tables `VFX_T`).
 - Lot habit (moteur, héros) : `shared/js/20-watcher.js` (tracés `B9`, palette `PAL.n` ; valeurs dans `skin.js` de la planche), à vérifier dans toutes les poses et les trois chapitres.
 - Direction et ordre des lots : `docs/VFX-DIRECTION.md`, encore à valider.
+
+## Éléments des tours II, III, IV (validé par Kevin, 18 déc. 21 h 39, « ok »)
+Planche : `docs/planches/hub-elements.html` (sources `docs/planches/src-hub-elements/`).
+- II eau : l'eau sort de la baie de la cloche, dévale le fût, déborde de la galerie en filets effilés, écume au pied.
+- III ronce : deux tiges épineuses en hélice jusqu'au toit, racines au pied, feuilles qui tombent.
+- IV givre : cristaux derrière le toit, stalactites sous galerie et égout, cloche prise dans la glace, neige. À brancher à l'arrivée du C4.
+- Même grammaire que le feu : trois plans, intensité qui enfle, réponse au doigt, retombée en 1,6 s à la victoire.
