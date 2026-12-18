@@ -10,6 +10,7 @@ js/04-sfx.js
 js/08-state.js
 js/10-effects.js
 js/20-p1-logic.js
+js/21-decor-kit.js
 js/22-p1-decor.js
 js/24-hero-draw.js
 js/26-boss-body.js
