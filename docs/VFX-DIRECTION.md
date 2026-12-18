@@ -30,5 +30,5 @@ Une planche animée avant / après par lot, faite dans le vrai écran du jeu (la
 | 10 | **Mesure finale mobile** : coût par écran contre le C1, réglage de `LB.quality`. | logique | Sonnet | `draw-cost.js` |
 
 ## Ouvert
-- Hub, tours II et suivantes : même règle (la tour souffre de l'élément de son chapitre, la victoire l'apaise). Les éléments sont à fixer par le projet Lore ; seul le feu du C1 est proposé.
+- Hub, tours II et suivantes : même règle (la tour souffre de l'élément de son chapitre, la victoire l'apaise). Éléments (Kevin, 18 déc.) : II l'eau, III la ronce, IV le givre, V la cendre, VI l'ombre. Seul le feu du C1 est dessiné ; une planche par élément avant le code.
 - Son du feu et de l'étincelle : lot son, à part.

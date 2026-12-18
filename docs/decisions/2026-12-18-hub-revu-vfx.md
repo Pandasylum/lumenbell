@@ -3,7 +3,7 @@
 Validé par Kevin sur la planche `docs/planches/hub-vfx.html` (le vrai hub, proposition glissée dedans ; boutons Avant / Après et Habit). Rien n'est encore codé dans le jeu.
 
 ## Validé
-- **Tour à jouer = tour qui souffre** de l'élément de son chapitre ; la victoire l'apaise. C1 : le feu (flammes découpées du Colosse, fumée mate, braises). Chapitres II et suivants : élément à fixer par le projet Lore, pulsation actuelle en attendant.
+- **Tour à jouer = tour qui souffre** de l'élément de son chapitre ; la victoire l'apaise. C1 : le feu (flammes découpées du Colosse, fumée mate, braises). Éléments des autres tours, donnés par Kevin le 18 déc. (déjà fixés dans le lore) : II l'eau, III la ronce, IV le givre, V la cendre, VI l'ombre. Seul le feu est dessiné sur la planche ; chaque autre élément demande sa planche avant le code, pulsation actuelle en attendant.
 - **Feu en trois plans** : grandes flammes derrière le toit (cachées par la silhouette), feu dans la baie derrière la cloche, petites langues sur la galerie et le bord du toit. Lueurs : tailles actuelles du hub, aucun grand halo.
 - **Geste guidé** : une étincelle (point + petit halo, couleur lanterne) part de la lanterne vers la tour après 3 s sans geste, trois fois (3, 8, 13 s), puis se tait. Cloche douce à la première seulement. Le hub reste calme ensuite (haut fait Veille : 3 min).
 - **Tout glisse** : la tour répond au doigt, la carte sort de la tour (0,22 s), l'entrée avance vers la tour pendant la seconde existante, le fil s'allume de proche en proche et la tour suivante sonne à son arrivée. Aucune durée de jeu changée.
