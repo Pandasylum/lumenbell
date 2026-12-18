@@ -20,3 +20,13 @@ rep("if(!far)decor();","if(!far||far.__d!==DEC.on()){decor();far.__d=DEC.on()}")
 rep("last=ts;image((ts-t0)/1000,false)}","last=ts;if(far&&far.__d!==DEC.on()){decor();far.__d=DEC.on()}image((ts-t0)/1000,false)}")
 rep("    c.drawImage(far,0,0);\n    MS_T.brume","    c.drawImage(far,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.sky(t,c);c.restore()}\n    MS_T.brume")
 rep("    c.drawImage(near,0,0);\n","    c.drawImage(near,0,0);if(DEC.on()&&!fixe){c.save();c.setTransform(S,0,0,S,0,0);DEC.P1.front(t,0,c,true);c.restore()}\n")
+
+# Phase III, v2 : arrière-plan refait, grande cloche en volume, battant indépendant
+rep("c.drawImage(L.ciel,0,0,W,H);\n    if(DEC.on())DEC.P3.sky(c,tm);","c.drawImage(DEC.on()?DEC.P3.ciel():L.ciel,0,0,W,H);\n    if(DEC.on())DEC.P3.sky(c,tm);")
+rep("c.drawImage(L.loin,0,0,W,H);\n","c.drawImage(DEC.on()?DEC.P3.loin():L.loin,0,0,W,H);\n")
+rep("function cloche(c,ang){c.save();","function cloche(c,ang){if(DEC.on()){DEC.P3.cloche(c,ang);return}c.save();")
+
+# v3 : rebord de la Fonderie, beffroi et sol du Clocher refaits (perspective et pierre du pont)
+rep("ctx.drawImage(FD.reb,0,0,W,H);","ctx.drawImage(DEC.on()?DEC.P2.reb():FD.reb,0,0,W,H);")
+rep("c.drawImage(L.beffroi,0,0,W,H);if(DEC.on())","c.drawImage(DEC.on()?DEC.P3.beff():L.beffroi,0,0,W,H);if(DEC.on())")
+rep("c.drawImage(L.sol,0,0,W,H);\n","c.drawImage(DEC.on()?DEC.P3.sol():L.sol,0,0,W,H);\n")
