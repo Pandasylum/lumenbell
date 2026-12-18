@@ -59,7 +59,7 @@ LB.WATCHER_T={
        nouvelle en to[pose] s (def sinon). Court vers ce que le geste du joueur déclenche (garde, esquive, riposte), plus long vers le repos. */
     cut:60,
     /* saut des pieds (px, à l'échelle 1) au-delà duquel un changement de pose est une coupe de plan : pas de glissé */
-    hurt:{x:-10,lean:-.13,tete:-.16,sy:.05,cape:.2,capeUp:.18,vent:2.5,lampe:.34,hold:.06,d:.34,f:21,damp:6},
+    hurt:{x:-10,lean:-.13,tete:-.16,sy:0,cape:.2,capeUp:.18,vent:2.5,lampe:.34,hold:.06,d:.34,f:21,damp:11},
     /* coup reçu : recul (px), penché et tête en arrière (rad), tassement, cape soulevée, vent ; la lanterne bat (lampe, rad) à f rad/s,
        amortie en damp /s ; le choc monte en 80 ms, tient hold, retombe en d (s) */
     swing:{k:.0032,max:.32,w:13,z:.32}},
@@ -92,7 +92,7 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     /* sceptre levé (garde de la phase III du Chapitre I, appel de la cloche, cinématiques) ; k = levée */
     raise:k=>({hand:[RS.hand[0]-14*k,RS.hand[1]-28*k],sa:RS.sa-.11*k,L:76,glow:k>0?1:.3,lit:k>0?1:0}),
     /* coup reçu : plié, sceptre baissé ; k = intensité */
-    hurt:k=>({hand:[RS.hand[0]-6*k,RS.hand[1]+4*k],sa:RS.sa+2*k,L:76,rot:.12*k,sy:1-.18*k,glow:.3}),
+    hurt:k=>({hand:[RS.hand[0]-6*k,RS.hand[1]+4*k],sa:RS.sa+2*k,L:76,rot:.12*k,sy:1,glow:.3}),
     /* à terre (défaite, prise relâchée) */
     down:k=>Object.assign(staffIdle(),{rot2:.12,sy:.82,glow:.25}),
     /* appel de la lumière (orbe, cloche) : comme la garde, lanterne allumée */
