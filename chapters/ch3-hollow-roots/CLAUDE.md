@@ -3,12 +3,12 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`. Textes : `docs/textes/ch3.md`.
 
 ## Boss et phases
-- P1 la bande (`08-boss`, `30-p1`), P2 l'agglomérat (`10-chef`, `42-draw2`), P3 le Bois-Sourd : la souche, puis le cerf de bois (`32-p3`, `44-boss3`, `46-fx3` ; tenir à vortex).
+- P1 la bande (`24-p1-boss`, `30-p1`), P2 l'agglomérat (`34-p2-boss`, `42-draw2`), P3 le Bois-Sourd : la souche, puis le cerf de bois (`32-p3`, `44-boss3`, `46-fx3` ; tenir à vortex).
 - Phase III verrouillée tant que la I n'est pas finie (`unlocked()`, clé `lb-ch3-unl`).
 
 ## Fichiers (`src/js/`)
-- Tables de timings : `04-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `39-rages`.
-- DA : `06-da`, `60-da-scenes`. Dessin : `40-draw`, `42-draw2`. Effets : `38-fx`.
+- Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `39-rages`.
+- DA : `12-da`, `60-da-scenes`. Dessin : `40-draw`, `42-draw2`. Effets : `38-fx`.
 - Son : `62-music`, `64-sfx`. Ciné : `66-cine`. Flux et boucle : `72-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 

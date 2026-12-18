@@ -117,7 +117,7 @@ Corrigé le 7 déc. après retour de Kevin : la **salle des miroirs actuelle (ph
 Conforme (structure comparée au C1) : phase III, décor A19 (`41-beacon-da.js`).
 
 ### Sorts et contres : à comparer à l'œil, pas des écarts établis
-Indice grossier : halos par fichier (`glow…(`), le C1 en a quelques-uns aussi. Fichiers à regarder en premier : contres (`44-counters-help-frame.js`, 21), sorts de la Voix (`64-prologue.js`, 39), de l'Ancien (`32-boss-rust-king.js`, 14), du Phare (`40-boss-drowned-beacon.js`, 18), réactions dans l'eau (`46-water-fx.js`, 6), forme II (`56-form2-render.js`, 8). Hors C2 : C3 `06-da.js` (pas de calque).
+Indice grossier : halos par fichier (`glow…(`), le C1 en a quelques-uns aussi. Fichiers à regarder en premier : contres (`44-counters-help-frame.js`, 21), sorts de la Voix (`64-prologue.js`, 39), de l'Ancien (`32-boss-rust-king.js`, 14), du Phare (`40-boss-drowned-beacon.js`, 18), réactions dans l'eau (`46-water-fx.js`, 6), forme II (`56-form2-render.js`, 8). Hors C2 : C3 `12-da.js` (pas de calque).
 
 ### Suite
 Aucun lot décidé : Kevin dit ce qui lui paraît hors DA au C2, avec ses mots ; planche d'abord, un lot par session, Opus sur accord.

@@ -1,5 +1,5 @@
 /* ---------- Boss de la P2 : le chef aux ramures (planche validée c3-boss-p2, v2). De trois quarts, tourné vers le Veilleur (gauche). Origine : le sol sous ses pieds.
-   Même pinceau que les égarés (08-boss.js : limb, qp, line, rib) : aplats 3 à 4 tons, liseré de lune côté ciel, touche chaude de la lanterne
+   Même pinceau que les égarés (24-p1-boss.js : limb, qp, line, rib) : aplats 3 à 4 tons, liseré de lune côté ciel, touche chaude de la lanterne
    côté Veilleur, sève verte dans les veines. Les lueurs restent petites (yeux, bourgeons). ---------- */
 const CH=(()=>{
   const BARK=['#0b0705','#170f09','#251a10','#3a2b19'],MOSS=['#1a2614','#28391f','#3a522c','#52703a'],FACE=['#2e291d','#4d4634','#6a624b','#8a7f61'];
