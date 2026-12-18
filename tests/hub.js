@@ -59,7 +59,8 @@ async function open(b,o){o=o||{};const ctx=await b.newContext({viewport:o.vp||{w
  if(o.lit)await ctx.addInitScript(v=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__l')){localStorage.setItem('__l','1');localStorage.setItem('lb-hub-lit',v)}},o.lit);
  const pg=await ctx.newPage(),tag=o.tag||'';
  pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});
- await pg.goto((o.url||HUB)+(o.q||''));await pg.waitForTimeout(150);return{ctx,pg}}
+ await pg.goto((o.url||HUB)+(o.q||''));await pg.addStyleTag({content:'.hcard.vfx-in,.hcard.vfx-out{animation:none!important;transition:none!important}'});   // glissement de la carte (0,22 s) : les mesures de zone sont prises sans lui
+ await pg.waitForTimeout(150);return{ctx,pg}}
 const towers=pg=>pg.evaluate(()=>[...document.querySelectorAll('.tw')].map(b=>({n:+b.dataset.n,st:['closed','play','done','soon'].find(k=>b.classList.contains(k)),dis:b.disabled,label:b.getAttribute('aria-label'),hid:b.getAttribute('aria-hidden')})));
 const secret=pg=>pg.evaluate(()=>{const t=[document.title,document.body.innerText];document.querySelectorAll('[aria-label],[title],[alt]').forEach(e=>t.push(e.getAttribute('aria-label')||'',e.getAttribute('title')||'',e.getAttribute('alt')||''));return t.join(' | ')});
 const cardInfo=pg=>pg.evaluate(()=>{const c=document.getElementById('hcard'),g=document.getElementById('hcGo');return{open:!c.hidden,name:document.getElementById('hcName').textContent,

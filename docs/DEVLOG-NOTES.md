@@ -224,3 +224,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Rien de changé pour le joueur (rangement du code du Chapitre I).
 - Lot 11 : aucun changement pour le joueur (rangement du code du Chapitre III).
 - Lot 12 : aucun changement pour le joueur (rangement du code du Chapitre II).
+- 2026-12-18 : Ce que le joueur verra : le hub change. La tour du Chapitre I brûle, une étincelle de la lanterne la désigne trois fois puis se tait, la carte sort de la tour, l'entrée avance vers elle, le fil s'allume de proche en proche. Tours et rempart redessinés, Veilleur posé sur les dalles, brume, nuages, oiseaux et fanions.
