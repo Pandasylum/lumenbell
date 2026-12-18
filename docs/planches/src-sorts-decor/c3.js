@@ -45,6 +45,15 @@ VD.liane=function(c,pts,al,dry){const T=VDT,G=dry?T.sec:T.tige;c.save();c.global
       P(c,[[b[0],b[1]],[b[0]+nx*8+cx*6,b[1]+ny*8+cy*6],[b[0]+nx*10+cx*12,b[1]+ny*10+cy*12]],dry?'#5a4426':T.feuille[sd>0?1:2])}
     else P(c,[[b[0]-cx*3.2,b[1]-cy*3.2],[b[0]+nx*10+cx*3,b[1]+ny*10+cy*3],[b[0]+cx*3.2,b[1]+cy*3.2]],dry?'#8a7c5c':T.os[2])}}
   c.restore()};
+/* tige de la ronce en colimaçon (rage 1) : même tracé que le jeu, rendue comme les ronces du décor : tige sombre sans contour noir, liseré de lune côté éclairé, épines pâles ; brins de l'arrière plus sombres et sans liseré ; la brûlure du contre est gardée */
+VD.tige=function(P0,w0,w1,front,burn,thorn){const T=VDT,n=P0.length;if(n<2)return;const A=[],B=[];
+  for(let i=0;i<n;i++){const o=P0[Math.max(0,i-1)],q=P0[Math.min(n-1,i+1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(n-1))/2;A.push([P0[i][0]-dy/l*w,P0[i][1]+dx/l*w]);B.push([P0[i][0]+dy/l*w,P0[i][1]-dx/l*w])}
+  const b1=front?T.tige[1]:T.tige[0],b2=front?T.tige[2]:T.tige[1];
+  P(X,A.concat(B.slice().reverse()),burn?lerpC(b1,'#ffae2a',burn):b1);P(X,B.concat(P0.slice().reverse()),burn?lerpC(b2,'#ffe08a',burn):b2);
+  if(front&&!burn)for(let i=1;i<n-1;i+=3){const p=P0[i],q=P0[i+1],w=(w0+(w1-w0)*i/(n-1))*.2;P(X,[[lerp(p[0],A[i][0],.5),lerp(p[1],A[i][1],.5)],[lerp(q[0],A[i+1][0],.35),lerp(q[1],A[i+1][1],.35)],[lerp(q[0],A[i+1][0],.35)+w,lerp(q[1],A[i+1][1],.35)+w*.4]],'rgba(6,5,2,.5)')}   /* touches d'écorce */
+  strk(X,B,[[front?1.6:1,burn?'rgba(255,240,200,'+(.5+.5*burn)+')':DEC.RIM(front?.6:.16)]]);
+  if(thorn)for(let i=1;i<n-1;i+=2){const p=P0[i],q=P0[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),s2=i%4<2?1:-1,nx=-Math.sin(an)*s2,ny=Math.cos(an)*s2,w=(w0+(w1-w0)*i/(n-1))*.5,L=w+9,cx=Math.cos(an),cy=Math.sin(an),tp=[p[0]+nx*L+cx*6,p[1]+ny*L+cy*6];
+    P(X,[[p[0]+cx*4,p[1]+cy*4],tp,[p[0]-cx*4,p[1]-cy*4]],burn?'#ffd25e':T.os[1]);P(X,[[p[0]+cx*4,p[1]+cy*4],tp,[p[0]+cx*.5,p[1]+cy*.5]],burn?'#fffbea':T.os[2])}};
 window.__vd=VD;
 /* comparateur (planche seule) : phase I, sorts forcés par plan() */
 {const f=(n,o)=>()=>plan([n],gt,o);

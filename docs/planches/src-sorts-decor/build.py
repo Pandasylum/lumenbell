@@ -34,6 +34,8 @@ page(3,[
  ("X.save();X.globalCompositeOperation='screen';gl(X,hp[0],hp[1],40+30*k,'185,207,90',.5*k);X.restore();","if(!VD.on){X.save();X.globalCompositeOperation='screen';gl(X,hp[0],hp[1],40+30*k,'185,207,90',.5*k);X.restore()}"),
  ("[[2.4-j*.5,'rgba(156,194,58,'+(.6-j*.15)+')']]","[[2.4-j*.5,'rgba('+(VD.on?VDT.filet:'156,194,58')+','+(.6-j*.15)+')']]"),
  ("[[3-j*.6,'rgba(185,207,90,'+(.6-j*.15)+')']]","[[3-j*.6,'rgba('+(VD.on?VDT.filet:'185,207,90')+','+(.6-j*.15)+')']]"),
+ ("function vineS(P,w0,w1,front,burn,thorn){","function vineS(P,w0,w1,front,burn,thorn){if(VD.on)return VD.tige(P,w0,w1,front,burn,thorn);"),
+ ("Pz([[0,0],[sd*10,-5],[sd*18,0],[sd*10,4]],burn?lerpC(VE[1],'#ffae2a',burn):VE[1]);Pz([[0,0],[sd*10,-5],[sd*18,0]],burn?'#ffd25e':VE[2])","Pz([[0,0],[sd*10,-5],[sd*18,0],[sd*10,4]],burn?lerpC(VE[1],'#ffae2a',burn):VD.on?VDT.feuille[1]:VE[1]);Pz([[0,0],[sd*10,-5],[sd*18,0]],burn?'#ffd25e':VD.on?VDT.feuille[2]:VE[2])"),
  # comparateur : garde automatique (rien de cela ne va dans le jeu)
  ("if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}","if(inwin||(VD.garde&&VD.run))okTh(th,false);else missTh(th)}"),
 ],"applyLang();LB.loop.add(loop);","Sorts de décor C3")
