@@ -1,19 +1,21 @@
-/* Planche lot 5 VFX (C1, sorts et contres), version Fable. Glissé dans l'IIFE du vrai Chapitre I : Avant = jeu actuel, Après = ces fonctions.
-   Direction « la nuit et la lanterne » :
-   - la puissance vient du contraste, pas du blanc : à l'impact la nuit se referme derrière les personnages (voile de nuit sous le Colosse et le Veilleur),
-     le coup est la seule chose claire. Plus de voile blanc qui grise tout l'écran. Même mécanique que le voile sombre du cri de rage (drawSombre) ;
-   - une seule langue pour tous les coups : celle du contre de la rage (étoile d'or découpée, lames, éclats de pierre), à trois tailles : parade, contre, rage ;
-   - le feu du Colosse annonce le feu : la fissure de braise des jets de fureur sert aussi au souffle enchaîné et à la boule du double crochet (plus de « ! » ni de « !! », plus de bleu) ;
-   - rien ne disparaît en une image : le souffle paré s'écrase et se fend sur la garde, les fissures se referment, les étincelles tombent, se posent et refroidissent.
+/* Planche lot 5 VFX (C1, sorts et contres), version Fable v2. Glissé dans l'IIFE du vrai Chapitre I : Avant = jeu actuel, Après = ces fonctions.
+   Direction (retours de Kevin du 18 déc. : seule la phase III plaît) : toute la phase I parle la langue de la phase III.
+   - impacts : l'étoile courte et les éclats de matière de la phase III (k3contact), plus d'anneau bleu, de lames ni de rayons ;
+   - contre du souffle : le Veilleur ne quitte plus sa place, trois comètes partent de la lanterne (le contre du souffle de la phase III) ;
+   - crochet : la boule rebondit sur la garde et accélère jusqu'à son visage, un seul impact ;
+   - coup reçu : le Veilleur recule sans s'écraser (plus d'effet caoutchouc) ;
+   - la nuit se referme derrière les personnages à l'impact (plus de voile blanc qui grise l'écran) ;
+   - le feu annonce le feu (fissure de braise, boule qui s'embrase : plus de « ! » ni de « !! »), le souffle paré se fend sur la garde, les étincelles se posent.
    Aucune durée de combat touchée. Réglages dans VB. */
 const VB={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},
   sol:{vie:[.5,.95],glisse:.15},
-  parade:{r:[26,74],lames:5,L:[58,34]},
-  coup:{k:1.45,vie:.36,lames:10},
+  coup:{k:1.3},
+  cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],cible:[BX-62,DECK-58]},
+  blesse2:{sy:0,damp:11},
   fendu:{vie:.3,haut:[14,-128],bas:[34,70]},
   ferme:{jet:.22,faille:.3},
   boule:{temps:[.28,.7],larg:.22}};
-const A={drawFx,drawFx2,drawChainTell,drawDblTell,drawFlame,drawJets,drawRock,drawOrb};
+const A={drawFx,drawFx2,drawChainTell,drawDblTell,drawFlame,drawJets,drawRock};
 const OR=['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],FEU=['#ffe08a','#ff9a35','#d4501f','#8e2418'],PIERRE=['#654055','#2c1534','#3a1b38'];
 let vOn=true;const on=()=>vOn;
 const tm=()=>reduce?0:(R||Q||G).time||0;
@@ -31,20 +33,24 @@ function poser(S,sol){for(const s of S){if(s.ld||!(s.g>100)||s.col==='#9a8a9e'||
   s.ld=1;s.y=sol-1;s.vy=0;s.g=0;s.vx*=VB.sol.glisse;s.life=s.max=rand(VB.sol.vie[0],VB.sol.vie[1])}}
 function etincelles(S,pas){let n=0;for(const s of S){if(pas&&(n++%pas))continue;const a=clamp01(s.life/s.max);ctx.globalAlpha=a;
   if(s.ld){const w=s.sz*1.6,h=Math.max(1.5,s.sz*.55);ctx.fillStyle=a>.7?FEU[0]:a>.38?FEU[1]:'#a83418';ctx.beginPath();ctx.moveTo(s.x-w,s.y);ctx.lineTo(s.x,s.y-h);ctx.lineTo(s.x+w,s.y);ctx.lineTo(s.x,s.y+h*.5);ctx.fill()}
-  else if(s.col==='#9a8a9e'){ctx.fillStyle=s.col;ctx.fillRect(s.x-s.sz/2,s.y-s.sz/2,s.sz,s.sz)}
+  else if(s.col==='#9a8a9e'){if(sansDash())continue;ctx.fillStyle=s.col;ctx.fillRect(s.x-s.sz/2,s.y-s.sz/2,s.sz,s.sz)}
   else{const d=s.sz*1.15,q=s.x*.07+s.life*11;ctx.fillStyle=teinte(s.col);ctx.beginPath();ctx.moveTo(s.x+Math.cos(q)*d,s.y+Math.sin(q)*d);ctx.lineTo(s.x+Math.cos(q+2.3)*d*.8,s.y+Math.sin(q+2.3)*d*.8);ctx.lineTo(s.x+Math.cos(q+4.1)*d*.6,s.y+Math.sin(q+4.1)*d*.6);ctx.fill()}}
   ctx.globalAlpha=1}
+const sansDash=()=>{const p=G.pl;return !Q&&!R&&(p.s==='dash'||p.s==='stab'||p.s==='back')};
 function semer(S,x,y,n,vx){for(let i=0;i<n;i++){const L=rand(.5,.9);addSpark(S,{x:x+rand(-4,4),y:y+rand(-4,4),vx:(vx||0)+rand(-40,40),vy:rand(-90,10),g:420,life:L,max:L,col:OR[1+i%3],sz:rand(2.5,4.5)})}}
-/* ---- parade (coup bloqué, phase I) : l'étoile d'or et de crème des phases II et III, et des lames qui renvoient le coup loin du Veilleur ---- */
-function parades(L){const P=VB.parade;for(const r of L){const u=1-r.life/r.max,garde=r.x<PX+260,o=eo(clamp01(u*3.2)),f=1-u*u*u,R0=(P.r[0]+P.r[1]*o)*f;
-  if(garde)for(let i=0;i<P.lames;i++){const a=(i-(P.lames-1)/2)*.42,l=((P.L[0]+P.L[1]*(i%2))*o+14),d=l*(1-f)*.8;fdEnt(ctx,r.x+8+Math.cos(a)*d,r.y+Math.sin(a)*d,r.x+8+Math.cos(a)*l,r.y+Math.sin(a)*l,6*f,i%2?OR[1]:OR[4])}
-  COLFX.etoile(ctx,r.x,r.y,R0,8,u*1.5,u>.6?OR[3]:OR[1],.38);COLFX.etoile(ctx,r.x,r.y,R0*.45,8,-u,OR[0],.4)}}
-/* ---- coup porté d'un contre : la langue du contre de la rage, à sa taille (R = ligne de COL_H : st = [rayon, durée]) ; les éclats de pierre du Colosse retombent ---- */
-function coup(x,y,u,R,sc,seed){const C=VB.coup,S=R.st[0]*C.k*sc;
-  if(u<C.vie){const v=u/C.vie;
-    const f=1-v*v*v;for(let i=0;i<C.lames;i++){const a=i*6.283/C.lames+.3,l=S*(.75+.35*(i%3))*es(clamp01(v*2.6)),d=l*(1-f)*.85;fdEnt(ctx,x+Math.cos(a)*d,y+Math.sin(a)*d,x+Math.cos(a)*l,y+Math.sin(a)*l,7*sc*f,i%2?OR[1]:FEU[1])}
-    COLFX.etoile(ctx,x,y,S*(1-v*.6),12,.2,OR[2],.4);COLFX.etoile(ctx,x,y,S*.5*(1-v),12,.5,OR[0],.4)}
-  if(!reduce)COLFX.eclats(ctx,x,y,u,Math.round(R.ec[0]*.7),PIERRE,R.ec[2]*1.25,(seed||R.ec[3])+3,DECK+4)}
+/* ---- parade (coup bloqué, phase I) : l'étoile d'or et de crème des phases II et III (même dessin que drawFx2), rien d'autre ---- */
+function parades(L){for(const r of L){if(r.x>PX+260)continue;const u=1-r.life/r.max;
+  ctx.save();ctx.globalAlpha=1-u;COLFX.etoile(ctx,r.x,r.y,24+90*u,8,u*1.5,'#ffe9a0',.38);COLFX.etoile(ctx,r.x,r.y,10+40*u,8,-u,'#fffbea',.4);ctx.restore()}}
+/* ---- coup porté d'un contre : le contact de la phase III (k3contact : étoile courte, éclats de lumière et de pierre qui retombent) ; R = ligne de COL_H ---- */
+function coup(x,y,u,R,sc){k3contact(ctx,[x,y],u,R.st[0]*VB.coup.k*sc,R.ec[3],CN3_COUPS)}
+/* ---- contre du souffle : trois comètes de la lanterne à la jambe (celles du contre du souffle en phase III), le Veilleur reste à sa place ---- */
+let cm={t:9,mark:0};
+function cometes(){const b=G.boss,C=VB.cometes;if(b.s==='fl_stab'){cm.t=b.t;cm.mark=G.time;cm.bt=b.t}else if(cm.t<2)cm.t=cm.bt+(G.time-cm.mark);if(cm.t>1.4)return;
+  const A=cm.A=(b.s==='fl_stab'&&WL)?WL.slice():(cm.A||WL||[PX+48,DECK-166]),t=cm.t,tmm=tm();
+  k3charge(ctx,A,t/(C.depart+C.ecart*C.n),tmm);
+  for(let i=0;i<C.n;i++){const u=(t-C.depart-i*C.ecart)/C.vol;if(u<0)continue;const pos=v=>[A[0]+(C.cible[0]+(i-1)*10-A[0])*v*v*(3-2*v)*.999+0,A[1]+(C.cible[1]+(i-1)*14-A[1])*v+C.arc[i]*Math.sin(v*Math.PI)];
+    if(u<1){for(let j=6;j>0;j--){const v=u-j*.05;if(v>0){const q=pos(v);COLFX.etoile(ctx,q[0],q[1],13-j*1.5,4,j+tmm*9,'rgba(255,224,130,'+(.8-j*.11)+')',.4)}}const q=pos(u);COLFX.etoile(ctx,q[0],q[1],17,6,tmm*11,'#f2b640',.55);COLFX.etoile(ctx,q[0],q[1],9,6,-tmm*9,'#fffbea',.6)}
+    else if(i<C.n-1){const d=(t-C.depart-i*C.ecart-C.vol),q=pos(1);if(d<.18)COLFX.etoile(ctx,q[0],q[1],42*(1-d*4),8,i,'#fff3b0',.4);if(!reduce)COLFX.eclats(ctx,q[0],q[1],d,9,['#ffe58a','#ff9a35','#6a3a50'],230,30+i,DECK+5)}}}
 /* ---- fissure de braise à k décroissant : elle se referme au lieu de disparaître ---- */
 function faille(x,k,t){if(k<=0)return;const w=40+120*k;let sd=23;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const P=[];for(let i=0;i<=8;i++)P.push([x-w+2*w*i/8,10+(i%2?14:-2)*k+rn()*6]);
@@ -63,7 +69,7 @@ const OUT={
   drawFx(){poser(G.sparks,DECK);const p=G.pl;
     const R0=G.rings,S0=G.sparks;G.rings=[];G.sparks=[];A.drawFx();G.rings=R0;G.sparks=S0;
     for(const e of EV)if(e.k==='pierre'&&!reduce)COLFX.eclats(ctx,e.x,e.y,G.time-e.t0,18,[PIERRE[0],PIERRE[1],FEU[1],PIERRE[2]],270,7,DECK+2);
-    etincelles(G.sparks);parades(G.rings)},
+    etincelles(G.sparks);parades(G.rings);cometes()},
   drawFx2(){const S=R||Q;if(!S)return A.drawFx2();if(R)poser(R.sparks,DECK);const s0=S.sparks;S.sparks=[];A.drawFx2();S.sparks=s0;etincelles(s0,S===Q&&Q.mode==='lake'?3:0)},
   /* souffles enchaînés : la gueule se fend de braise et aspire les braises, comme un jet de fureur (plus de « ! » ni de halo bleu) */
   drawChainTell(x,y,t){jetCharge([x+4,y+2],clamp01(t/.28),tm())},
@@ -77,27 +83,12 @@ const OUT={
     if(G.jf&&G.jf!==jfPrev&&F&&F.ok[F.i-1])fendre(G.time,false);jfPrev=G.jf;
     if(F&&b.s==='fy_j'&&b.t<VB.ferme.jet){const k=1-b.t/VB.ferme.jet;ctx.save();ctx.globalAlpha=k;jetCharge(JET_O[F.i%4],k,tm());ctx.restore()}
     A.drawJets();if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu()},
-  drawRock(){const b=G.boss;A.drawRock();if(b.s==='rk_j'&&b.t<VB.ferme.faille)faille(RKX[b.rki||0],1-b.t/VB.ferme.faille,tm())},
-  /* orbe de la lanterne : la lumière se rassemble en éclats taillés, l'orbe laisse un ruban d'ambre et sème des braises qui retombent sur le pont */
-  drawOrb(){const p=G.pl;if(p.s!=='cast')return;
-    const charge=p.t<T.cast,cr=charge||!RP.orbO?(WL||[PX+48,DECK-166]):RP.orbO;if(charge)RP.orbO=cr;
-    const at=q=>{const v=lerp2(cr,ORB_T,es(q));v[1]-=70*Math.sin(Math.PI*q);return v};
-    if(charge){const a=eo(p.t/T.cast),r=4+20*a;
-      if(!reduce){let sd=4;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
-        for(let i=0;i<12;i++){const an=rn()*6.283,ph=(p.t*1.6+rn())%1,d=(1-ph)*72,x=cr[0]+Math.cos(an)*d,y=cr[1]+Math.sin(an)*d,s=2+3.5*ph;ctx.globalAlpha=a*ph;
-          COLFX.poly(ctx,[[x+Math.cos(an)*s*2.2,y+Math.sin(an)*s*2.2],[x-Math.sin(an)*s*.6,y+Math.cos(an)*s*.6],[x-Math.cos(an)*s,y-Math.sin(an)*s],[x+Math.sin(an)*s*.6,y-Math.cos(an)*s*.6]],OR[1+i%3])}ctx.globalAlpha=1}
-      orbeFlat(cr[0],cr[1],r,G.time*7);return}
-    const q=clamp01((p.t-T.cast)/T.orb),pos=at(q),r=24;
-    const pts=[];for(let i=0;i<=8;i++)pts.push(at(Math.max(0,q-i*.045)));
-    [[r*.95,OR[4]],[r*.62,OR[2]],[r*.3,OR[0]]].forEach(([w,col])=>{const g=[],d=[];
-      pts.forEach((pp,i)=>{const nx=pts[Math.max(0,i-1)],pv=pts[Math.min(pts.length-1,i+1)],an=Math.atan2(pv[1]-nx[1],pv[0]-nx[0]),ww=w*(1-i/pts.length)*(i%2?1.1:.8);
-        g.push([pp[0]-Math.sin(an)*ww,pp[1]+Math.cos(an)*ww]);d.push([pp[0]+Math.sin(an)*ww,pp[1]-Math.cos(an)*ww])});
-      COLFX.poly(ctx,[...g,...d.reverse()],col)});
-    if(!reduce&&!LB.impact.hold(0))semer(G.sparks,pos[0],pos[1],Math.random()<.7?2:1,-70);
-    orbeFlat(pos[0],pos[1],r,G.time*7)}
+  drawRock(){const b=G.boss;A.drawRock();if(b.s==='rk_j'&&b.t<VB.ferme.faille)faille(RKX[b.rki||0],1-b.t/VB.ferme.faille,tm())}
 };
 const rr=resolveRock;resolveRock=function(){EV.push({k:'pierre',x:RK[0],y:RK[1],t0:G.time});if(EV.length>6)EV.shift();return rr.apply(this,arguments)};
 /* points du rendu lus par les remplacements de texte de build.py */
-const PT={tip:null,on,nuit,blesse,coup};window.__vfxP=PT;
-function vfxSet(b){vOn=b;const S=b?OUT:A;drawFx=S.drawFx;drawFx2=S.drawFx2;drawChainTell=S.drawChainTell;drawDblTell=S.drawDblTell;drawFlame=S.drawFlame;drawJets=S.drawJets;drawRock=S.drawRock;drawOrb=S.drawOrb}
+const PT={tip:null,on,nuit,blesse,coup,face:()=>[colMouthW[0]-(G.ix||0)+2,colMouthW[1]-10]};window.__vfxP=PT;
+const H0=Object.assign({},LB.WATCHER_T.anim.hurt),P0=LB.WATCHER_POSES.hurt;
+function vfxSet(b){vOn=b;const S=b?OUT:A;drawFx=S.drawFx;drawFx2=S.drawFx2;drawChainTell=S.drawChainTell;drawDblTell=S.drawDblTell;drawFlame=S.drawFlame;drawJets=S.drawJets;drawRock=S.drawRock;
+  const H=LB.WATCHER_T.anim.hurt;H.sy=b?VB.blesse2.sy:H0.sy;H.damp=b?VB.blesse2.damp:H0.damp;LB.WATCHER_POSES.hurt=b?(k=>Object.assign(P0(k),{sy:1})):P0}
 vfxSet(true);

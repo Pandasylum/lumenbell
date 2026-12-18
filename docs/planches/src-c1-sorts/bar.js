@@ -12,13 +12,14 @@
   /* [id, nom, phase, durée (s), lancement, garde] */
   const b1=()=>{const b=G.boss;b.t=0;clearMods(b);return b};
   const SORTS=[
-    ['souffle','Souffle · estoc',1,3.3,()=>{b1().s='fl_in';snd('feu-preparation')}],
+    ['souffle','Souffle · comètes',1,3.3,()=>{b1().s='fl_in';snd('feu-preparation')}],
     ['chaine','Souffles enchaînés',1,4.3,()=>startComboFlame('head')],
     ['crochet','Double crochet · boule renvoyée',1,3.9,()=>{const b=b1();b.s='windup';b.dbl=true;snd('chaine');dblTell()}],
     ['marteau','Marteau · orbe',1,5.2,()=>{b1().s='sw1w';G.sw.p1=G.sw.p2=G.sw.p3=false;snd('epee')}],
     ['rage','Rage (jets, rocher) · contre',1,7.6,()=>{startFury(5);G.fy.seq=['j','j','j','r'];G.fy.ok=[false,false,false,false]}],
     ['recu','Coups reçus',1,6.4,()=>{b1().s='sw1w';G.sw.p1=G.sw.p2=G.sw.p3=false;snd('epee');setTimeout(()=>{if(!Q&&!R&&G.mode==='play'){b1().s='fl_in';snd('feu-preparation')}},3300/k)},false],
     ['griffes2','Griffes · estoc',2,4.6,()=>qLaunch('claws')],
+    ['creuset2','Rage · creuset · sortie de lave',2,11.5,()=>{Q.enraged=true;Q.rend=0;QR.cr=0;qLaunch('claws')}],
     ['ailes2','Ailes · riposte',2,5.6,()=>qLaunch('wings')],
     ['debris2','Débris · rayon',2,5.4,()=>qLaunch('rocks')],
     ['marteau3','Marteau · bâton planté',3,5.2,()=>rLaunch('greatsword')],
