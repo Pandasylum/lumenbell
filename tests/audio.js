@@ -74,8 +74,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(html.includes('window.LB_PACKS='+JSON.stringify(want).replace(/,/g,', ')),'ch2 dist : la page liste les groupes (LB_PACKS)');
    ok(want.every(g=>{const t=fs.readFileSync(path.join(sdir,g+'.js'),'utf8');return GR2[g].every(n=>t.includes('"'+n+'":"'))}),'ch2 dist : chaque fichier de groupe porte ses sons')}
  }
- { // chaque fichier de SND_FX (Chapitre II, 04-audio-sfx.js) existe dans chapters/ch2-silent-bells/sounds/, et chaque fichier y sert
-  const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-audio-sfx.js'),'utf8');
+ { // chaque fichier de SND_FX (Chapitre II, 04-sfx.js) existe dans chapters/ch2-silent-bells/sounds/, et chaque fichier y sert
+  const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-sfx.js'),'utf8');
   const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n)&&!SHARED_SND.includes(n));   // sons communs (shared/sounds/) : joues par shared/
   ok(used.length>0&&!miss.length&&!idle.length,'ch2 src : chaque fichier de SND_FX existe et chaque bruitage sert ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+(idle.length?', inutilise '+idle.join(','):'')+')');
  }

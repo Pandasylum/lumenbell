@@ -7,10 +7,10 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-
 - Numéros de phase internes ≠ affichés (voir `NOTES.md`, section Tests).
 
 ## Fichiers (`src/js/`)
-- Cœur : `02-core` (clés, `DIFFS`), `12-hero-states`, `16-update`, `72-flow`, `96-loop`.
+- Cœur : `02-core` (clés, `DIFFS`), `11-hero-states`, `12-update`, `74-flow`, `96-loop`.
 - Rythme : table `RHY` dans `64-prologue.js` ; sorts : table `SP`. Jamais de `d.sp` (le smoke échoue).
-- Dessin : `20-draw-helpers`, `22-da-c2`, `24-backgrounds`, `28-hero-draw`. Cinés : `52` à `54`, `63`, `64`, `76`.
-- Son : `04-audio-sfx`, `60-music`, `80-sfx-combat`. Textes : `88-lang`.
+- Dessin : `14-draw-helpers`, `15-da`, `16-backgrounds`, `18-hero-draw`. Cinés : `52` à `54`, `63`, `64`, `76`.
+- Son : `04-sfx`, `60-music`, `80-sfx-combat`. Textes : `88-lang`.
 - Ordre d'assemblage : `src/parts.txt`.
 
 ## Tests
