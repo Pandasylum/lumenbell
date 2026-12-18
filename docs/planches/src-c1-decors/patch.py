@@ -1,0 +1,14 @@
+# Points d'accroche dans le chapitre construit (exécuté par build.py : rep, D)
+# Phase I
+rep("ctx.drawImage(bgFar,0,0,W,H);\n  BRD.mist(reduce?0:(G.time*.012)%1);","ctx.drawImage(bgFar,0,0,W,H);\n  if(DEC.on())DEC.P1.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);")
+rep("ctx.drawImage(bgBridge,0,0,W,H);\n  BRD.archGlow(G.time);","ctx.drawImage(bgBridge,0,0,W,H);\n  if(DEC.on())DEC.P1.front(reduce?0:G.time,G.ix||0);else BRD.archGlow(G.time);")
+rep("ctx.drawImage(bgFar,x0*sk,(DECK-52)*sk,(x1-x0)*sk,52*sk,x0,DECK-52,x1-x0,52);","{const hh=DEC.on()?76:52;ctx.drawImage(bgFar,x0*sk,(DECK-hh)*sk,(x1-x0)*sk,hh*sk,x0,DECK-hh,x1-x0,hh)}")
+
+# Phase II
+rep("fdAmbiance(ctx,t);ctx.restore();","fdAmbiance(ctx,t);if(DEC.on())DEC.P2.back(ctx,t);ctx.restore();")
+# Phase III
+rep("for(const n of NUAGES){","if(DEC.on())DEC.P3.sky(c,tm);for(const n of (DEC.on()?[]:NUAGES)){")
+rep("c.drawImage(L.beffroi,0,0,W,H);\n    cloche(c,bellAng());","c.drawImage(L.beffroi,0,0,W,H);if(DEC.on())DEC.P3.mid(c,tm);\n    cloche(c,bellAng());")
+rep("    fanal(c)}\n","    fanal(c);if(DEC.on())DEC.P3.front(c,tm)}\n")
+rep("function bellAng(){if(R.bellAt==null)return 0;","function bellAng(){const s0=DEC.on()&&!reduce?DEC.P3.sway(R.time):0;if(R.bellAt==null)return s0;")
+rep("*Math.exp(-a*.9)*Math.sin(a*5.2)}","*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}")
