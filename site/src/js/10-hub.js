@@ -433,7 +433,7 @@ function vfxLife1(c){if(!lifeOn())return;const F=LIFE_T.flag;
   LIFE_T.mist.forEach((m,i)=>{if(m[4])lifePuffs(c,m,20+i*9)})}
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){requestAnimationFrame(frame);T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
+function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||!bgL||!twL||!fgL)return;try{draw()}catch(e){}}
 function draw(){const R=rm(),cen=geo.cen;
   cx.globalAlpha=1;vfxBase();cx.drawImage(bgL,0,0);vfxLife0();cx.drawImage(twL,0,0);cx.scale(D,D);vfxLife1(cx);vfxWire(cx);
   const k=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(cx,cen.x,cen.y,26*cen.u,'255,255,255',.08+.14*k);   // VII
@@ -652,6 +652,7 @@ document.addEventListener('pointerdown',()=>document.documentElement.classList.r
 addEventListener('resize',layout);cv.addEventListener('contextlost',()=>{stale=true});cv.addEventListener('contextrestored',()=>{stale=true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)stale=true});   // retour sur l'onglet : calques redessinés
 addEventListener('pageshow',e=>{if(e.persisted){leaving=false;vfx.enter=null;vfx.spark=null;$('hcard').classList.remove('vfx-out');$('hub').classList.remove('vfx-leave');$('hcGo').disabled=false;if($('gate').hidden){amb.src=[];amb.start()}}});   // retour arrière du navigateur (page gardée en mémoire)
-safely(lang);requestAnimationFrame(frame);document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
+safely(lang);LB.loop.add(frame);   // boucle commune : 60 i/s max sur écran > 100 Hz, comme les combats
+document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
 if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
