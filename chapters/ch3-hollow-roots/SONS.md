@@ -2,7 +2,7 @@
 
 44 mp3 à la racine (joués partout) + dossiers de scène `menu/ intro/ phase1/ phase2/ phase3/ outro/`. Un fichier = un nom de groupe ; la racine est toujours chargée, chaque dossier l'est par scène.
 
-Origine : Earshot (seed 3), scripts dans `tools/son-c3/` (voir son `README.md`).
+Origine : Earshot (seed 3), scripts dans `tools/son/ch3/` (voir son `README.md`).
 - `mus3.py` : musiques (menu, P1, P2, P3 en 4 paliers cumulatifs, intro, outro), pulsation fixe 0,45 s.
 - `sfx3.py` : bruitages P1, intro, outro (le reste copié du stock C2).
 - `sfx3b.py`, `sfx3c.py` : entrées P2/P3, sorts, chutes, voix du chef.

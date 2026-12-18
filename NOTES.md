@@ -69,3 +69,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 2026-12-18 · Lot 7 sons : tous les mp3 vont dans shared/sounds/ ; chaque chapitre liste les siens (chapter.json, clé sounds). Ajouter un son = déposer le mp3 + une ligne dans la liste.
 - 18 déc. : lot 8 de l'architecture, fichiers du C1 renommés selon les bandes de numéros (pur renommage, ordre du build inchangé, site/ identique à l'octet).
 - 18 déc. : lot 12 de l'architecture, fichiers du C2 déplacés dans l'ordre d'exécution (boss par phase, cinés en bande 80, 70-texts) ; code identique, voir docs/decisions/2026-12-18-lot12-c2-deplacements.md.
+- 18 déc. 2026 : lot 13 (architecture) : `tools/son-c2`, `tools/son-c3` → `tools/son/ch2`, `tools/son/ch3`, `eslib.py` et `mus.py` communs dans `tools/son/`. Refonte en 13 lots terminée. `site/` identique.

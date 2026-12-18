@@ -41,7 +41,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 | Nouveau chapitre | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `shared/`, `chapter.json` | smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, planches `docs/planches/` | `shared/js/22-da-kit.js` | `da-static.js` |
 | Texte à l'écran | `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()` ; C1 `70-texts.js`, C2 `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
-| Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son-c3/README.md` | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
+| Son | `SONS.md` du chapitre (`chapters/chN-…/`), `tools/son/` (eslib.py, mus.py ; ch2/, ch3/ : scripts et README) | `shared/sounds/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md`, `shared/NOTES.md` | `shared/js/` | les deux chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md`, `docs/PRINCIPES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |
 | Besoin moteur/héros | — | — | l'écrire dans `DEMANDES.md` |

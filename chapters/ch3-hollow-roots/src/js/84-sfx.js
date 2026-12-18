@@ -1,4 +1,4 @@
-/* ---------- bruitages du Chapitre III : fichiers Earshot de sounds/ (tools/son-c3/sfx3.py ; le reste est le stock C1 / C2 copié tel quel), docs/decisions/2026-12-07-son-c3-bruitages.md ----------
+/* ---------- bruitages du Chapitre III : fichiers Earshot de sounds/ (tools/son/ch3/sfx3.py ; le reste est le stock C1 / C2 copié tel quel), docs/decisions/2026-12-07-son-c3-bruitages.md ----------
    Même modèle que le C2 (04-audio-sfx.js) : SND_FX = nom d'un effet -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)] ;
    LB.audio.limiter (écart minimal par effet, 4 départs au plus en 0,1 s) ; réglage général SFX_MASTER ; rangés par scène (commun / phase1 / intro / outro : LB.audio.sceneIf, 64-music.js).
    Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse de repli). Les bruitages restent sous la musique (bus sfx .9, musique .6 × .3 comme au C2, SFX_MASTER .7).
@@ -20,7 +20,7 @@ const SND_FX={
   /* les égarés : arrivée, éveil, rage, douleur, chute */
   roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
   hum:[['murmure',.3,1.2]],
-  /* voix (lot 3, 9 déc., tools/son-c3/sfx3c.py : bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
+  /* voix (lot 3, 9 déc., tools/son/ch3/sfx3c.py : bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
   egareEffort:[['egare-effort-1',.4,[.9,1.1]]],egareEffort2:[['egare-effort-2',.4,[.9,1.1]]],egareHurt:[['egare-souffre',.45,[.9,1.1]]],fallSigh:[['egares-soupirent',.4]],
   /* le chef aux ramures (phase II) : efforts de ses gestes, appel, douleur, cris de rage et de chute, gémissement à genoux ; la masse d'égarés sous lui pousse et souffre */
   chefEffort1:[['chef-effort-1',.45,[.92,1.08]]],chefEffort2:[['chef-effort-2',.45,[.92,1.08]]],chefCall:[['chef-appel',.5]],chefRoar:[['chef-rugit',.55]],chefHurt:[['chef-souffre',.5,[.92,1.08]]],chefCry:[['chef-hurle',.6]],chefMoan:[['chef-gemit',.45]],
