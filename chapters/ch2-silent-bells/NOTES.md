@@ -1,6 +1,6 @@
 # Chapitre II · Silent Bells (notes du dossier)
 
-Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/ch2-silent-bells-NOTES-2026-11-29.md`. Décisions datées : `docs/decisions/` (index dans `DECISIONS.md`).
+Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes/ch2-silent-bells-NOTES-2026-11-29.md`. Décisions datées : `docs/decisions/` (index dans `DECISIONS.md`).
 
 - **Cahier des charges** : `docs/CH2-SPEC.md`. Lore : `docs/LORE.md`. Import d'origine du 25 octobre : tag `ch2-import` (fichier retiré du dépôt).
 - **Pièges** : numéros de phase internes ≠ affichés (voir `## Tests`) ; plus d'écran de démarrage (retiré le 5 novembre), les tests ouvrent le chapitre directement ; une retouche d'une pièce de la tour change aussi l'Ancien (voir « Visuels ») ; `smoke.js ch2` échoue si `d.sp` réapparaît (rythme : `RHY`, `64-prologue.js`, règle de `CLAUDE.md`).

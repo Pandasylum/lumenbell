@@ -4,15 +4,15 @@ Journal daté. Une décision validée n'est pas remise en question dans une autr
 
 ## À valider (restés ouverts)
 Trois points attendent encore Kevin ; les autres « à valider » des entrées archivées sont tranchés (bouton de la phase III, illusion, onomatopées, carte de défaite : validés le 30 octobre, `docs/decisions/2026-10-30-ch2-validations.md`).
-- **Valeurs provisoires** pour la session d'équilibrage : table `SP` (nouveaux sorts), `DG.backWin` (retour de l'illusion), `HULL` (décor de la phase III), `SHOCK.form` (chocs par forme). Voir [sorts](archives/DECISIONS-2026-10-27-28.md#sorts), [deuxième passe](archives/DECISIONS-2026-10-27-28.md#deuxieme-passe), [retouches 3](archives/decisions/2026-10-28-ch2-retouches-3.md).
-- **Difficile du Chapitre II « nettement plus dur »** (fenêtre asymétrique, deux rages, dernier assaut à 1 PV) : à reprendre en équilibrage. Voir [états du Veilleur](archives/DECISIONS-2026-10-27-28.md#etats-veilleur), [retouches](archives/DECISIONS-2026-10-27-28.md#retouches).
+- **Valeurs provisoires** pour la session d'équilibrage : table `SP` (nouveaux sorts), `DG.backWin` (retour de l'illusion), `HULL` (décor de la phase III), `SHOCK.form` (chocs par forme). Voir [sorts](docs/archive/DECISIONS-2026-10-27-28.md#sorts), [deuxième passe](docs/archive/DECISIONS-2026-10-27-28.md#deuxieme-passe), [retouches 3](docs/archive/decisions/2026-10-28-ch2-retouches-3.md).
+- **Difficile du Chapitre II « nettement plus dur »** (fenêtre asymétrique, deux rages, dernier assaut à 1 PV) : à reprendre en équilibrage. Voir [états du Veilleur](docs/archive/DECISIONS-2026-10-27-28.md#etats-veilleur), [retouches](docs/archive/DECISIONS-2026-10-27-28.md#retouches).
 - **Hypothèses des sessions sans surveillance** (décors C1, sorts, intro/outro, retouches) : choix faits sans pouvoir demander, jamais confirmés en bloc.
 
 ## Index des fichiers de décision (`docs/decisions/`)
 Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier ici.
 - [2026-10-28 · `engine/shared` : décisions sur l'audit des éléments communs, `shared/`, `LB`, clés `lb-…`](docs/decisions/2026-10-28-engine-shared.md)
-- [2026-10-28 · `engine/audio` : `LB.audio` à contexte unique, réglages `lb-snd` / `lb-mus`, sons inchangés](archives/decisions/2026-10-28-engine-audio.md)
-- [2026-10-28 · Chapitre II, troisième passe de retouches (`ch2/retouches-3`) : phase III, onomatopées, chocs par forme](archives/decisions/2026-10-28-ch2-retouches-3.md)
+- [2026-10-28 · `engine/audio` : `LB.audio` à contexte unique, réglages `lb-snd` / `lb-mus`, sons inchangés](docs/archive/decisions/2026-10-28-engine-audio.md)
+- [2026-10-28 · Chapitre II, troisième passe de retouches (`ch2/retouches-3`) : phase III, onomatopées, chocs par forme](docs/archive/decisions/2026-10-28-ch2-retouches-3.md)
 - [2026-10-30 · Chapitre II, validations de Kevin : « Bloquer », illusions, onomatopées, carte de défaite](docs/decisions/2026-10-30-ch2-validations.md)
 - [2026-10-31 · Chapitre II, application de `CHANGEMENTS.md` A, B, C, H, J(a), J(b)](docs/decisions/2026-10-31-ch2-lore-changements.md)
 - [2026-10-30 · entrées Lore des 28 et 29 octobre : renvoi au journal de `docs/LORE.md` §15](docs/decisions/2026-10-30-decisions-lore-renvoi.md)
@@ -33,7 +33,7 @@ Les nouvelles décisions ont chacune leur fichier daté ; une ligne par fichier 
 - [2026-11-02 · package Android `com.lumenbell.game`, hub unique `site/`, déblocage par la vraie fin du précédent](docs/decisions/2026-11-02-apk-hub-package.md)
 
 ## Entrées rédigées du 26 oct. au 1er nov. 2026
-Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et textes C1, organisation GitHub, C2 import / écarts / gameplay / décors / sorts / intro-outro / retouches, audit commun, Phare d'avant C1). Toujours en vigueur.
+Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et textes C1, organisation GitHub, C2 import / écarts / gameplay / décors / sorts / intro-outro / retouches, audit commun, Phare d'avant C1). Toujours en vigueur.
 
 ## Index (suite)
 - [2026-11-01 · `engine/lantern-color` : lanterne jaune neutre, tirs jaune-blanc, Chapitre I relié à `LB.watcherLanternCol`](docs/decisions/2026-11-01-lanterne-couleur-releve.md)
@@ -68,7 +68,7 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - [2026-11-05 · `c2/rythme-uniforme` : Chapitre II, rythme interne identique dans les trois difficultés, règle dans CLAUDE.md](docs/decisions/2026-11-05-rythme-uniforme.md)
 - [2026-11-06 · `shared/boss-rules` : `LB.BOSS_RULES`, `LB.rageState` et `LB.healFor` communs, Chapitre I non réécrit](docs/decisions/2026-11-06-boss-rules.md)
 - [2026-11-05 · chapitres I et II sans écran « Commencer » (le hub le garde)](docs/decisions/2026-11-05-chapitres-sans-commencer.md)
-- [2026-11-05 · nettoyage pré-P3 : archivage dans `archives/`, `store/` et `build/promo*` retirés, code mort supprimé](docs/decisions/2026-11-05-nettoyage-pre-p3.md)
+- [2026-11-05 · nettoyage pré-P3 : archivage dans `docs/archive/`, `store/` et `build/promo*` retirés, code mort supprimé](docs/decisions/2026-11-05-nettoyage-pre-p3.md)
 - [2026-11-06 · `c2/voix-x1` : la Voix perd son accélérateur de boss (`VOICE_SPEED` 1,1 → 1)](docs/decisions/2026-11-06-voix-vitesse-x1.md)
 - [2026-11-06 · `c2/voix-refonte` : La Voix Creuse plus menaçante sans accélérer ; valeurs provisoires dans `SP`](docs/decisions/2026-11-06-voix-refonte.md)
 - [2026-11-06 · `feat/ch2-lisibilite-voix-ancien-phare` : lisibilité de la Voix, de l'Ancien et du Phare](docs/decisions/2026-11-06-ch2-lisibilite-voix-ancien-phare.md)
@@ -178,7 +178,7 @@ Archivées, inchangées : `archives/DECISIONS-2026-10-26-11-01.md` (lore et text
 - 7 déc. : C3, la musique P1 démarre pendant la cinématique d'entrée de la phase (comme le C1), plus après elle.
 - 2026-12-07 : C3, décor du Bois-Sourd repeint dans la DA du C1, lune mate en grande source (docs/decisions/2026-12-07-c3-decor-da-c1.md).
 
-- 2026-12-07 : nettoyage docs : entrées longues de DECISIONS (26 oct.–1er nov.) et journal NOTES du 3 au 6 déc. archivés tels quels dans `archives/` ; AUDIT-SON et perf-audit archivés ; captures du hub retirées. Aucune règle ni décision modifiée.
+- 2026-12-07 : nettoyage docs : entrées longues de DECISIONS (26 oct.–1er nov.) et journal NOTES du 3 au 6 déc. archivés tels quels dans `docs/archive/` ; AUDIT-SON et perf-audit archivés ; captures du hub retirées. Aucune règle ni décision modifiée.
 - 2026-12-08 : C3, menu, intro et outro recalés sur le décor dans la DA du C1, planche suivie à la lettre (docs/decisions/2026-12-08-c3-menu-cines-da-c1.md).
 - 2026-12-08 : C3, phase II en jeu : le chef aux ramures sur l'agglomérat d'égarés, grande foudre commune LB.foudre (docs/decisions/2026-12-08-c3-p2-agglomerat-en-jeu.md).
 - 2026-12-08 : mémoire, les calques du menu et des cinématiques sont libérés quand on n'en a plus besoin et recalculés à la demande (aucune perte de rendu), mesure par tests/mem-probe.js.

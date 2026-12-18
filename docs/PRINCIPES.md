@@ -42,7 +42,7 @@ Aucune fuite sur les trois chapitres : tas stable (~5 Mo) après 8 minutes dans 
 - Texte, lore, design : proposer avant de modifier. Écrire « conforme » seulement pour un élément réellement comparé.
 
 ## Où vit le commun (ex `docs/COMMUN.md`, fusionné le 18 déc. 2026)
-Version allégée le 13 décembre 2026. L'audit d'octobre (tableaux d'écarts C1 / C2, plan de sessions moteur, tout appliqué depuis) est archivé : `archives/docs/COMMUN-audit-2026-10-28.md`. Détail de l'API : `shared/NOTES.md`.
+Version allégée le 13 décembre 2026. L'audit d'octobre (tableaux d'écarts C1 / C2, plan de sessions moteur, tout appliqué depuis) est archivé : `docs/archive/docs/COMMUN-audit-2026-10-28.md`. Détail de l'API : `shared/NOTES.md`.
 
 ### Où vit le commun (`shared/js/`, collé dans chaque chapitre à la ligne `@shared`)
 | Fichier | Rôle |
