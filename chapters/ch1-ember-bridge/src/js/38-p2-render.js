@@ -246,6 +246,8 @@ function fdFilet(c,t){
   for(let i=0;i<9;i++){const u=(t*1.3+i*.11)%1,x=456+(i-4)*9*u,y=568-Math.sin(u*Math.PI)*(18+(i%3)*13);fdP(c,[[x,y-4],[x+3,y],[x,y+3],[x-3,y]],i%2?'#ffe08a':'#ff9a35')}
 }
 /* géométrie du chariot, des câbles et du creuset, scène 1 (t = temps de la maquette ; sw = balancement au repos) */
+/* riposte du creuset : instant où le Colosse remonte de la lave (le « leve » de fdPoseRip) ; le creuset repasse alors derrière lui, ses ailes passent devant */
+const FD_LEVE={1:5,2:5.05};
 function fdCr1(t,sw){
   const B_=1.75,T=2.55,Y=300,S=.86;
   const X=fdKv(t,[[0,584],[1.05,584],[1.2,566],[B_,FD_XB],[B_+.2,FD_XB-26],[B_+.5,FD_XB],[4.2,FD_XB],[5.1,584]]);
@@ -256,7 +258,7 @@ function fdCr1(t,sw){
   const G_=rot(X-52,Y-46,tour),C=rot(X,Y,tour),bord=(dx,dy)=>[X+dx*Math.cos(bal)-dy*Math.sin(bal),Y+dx*Math.sin(bal)+dy*Math.cos(bal)];
   const A=[X-48,175],Bp=[X+48,175],cab=[[Bp,w<0?bord(52,-46):P,1]];
   if(w<0)cab.push([A,bord(-52,-46),1]);else{const s_=Math.sin(w*9)*.5*Math.exp(-w*1.5);cab.push([A,[X-48+Math.sin(s_)*34,175+Math.cos(s_)*34],0]);cab.push([G_,[G_[0],G_[1]+34],0])}
-  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:t>1.1&&t<90,filet:0,bec:rot(X-66*S-12,Y-40,tour),bump:[X+58,Y+6],cut:[X-50,Y-68]};
+  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:t>1.1&&t<FD_LEVE[1],filet:0,bec:rot(X-66*S-12,Y-40,tour),bump:[X+58,Y+6],cut:[X-50,Y-68]};
 }
 /* scène 2 : le creuset vide pend à un seul câble, arrive en pendouillant, cogne ; le rayon coupe le câble */
 function fdCr2(t){
@@ -266,7 +268,7 @@ function fdCr2(t){
   const Bp=[X+48,175],A=[X-48,175],P=[Bp[0]+Math.sin(phi)*102,Bp[1]+Math.cos(phi)*102],pend=-.85-phi;
   const centre=a=>[P[0]-52*Math.cos(a)-46*Math.sin(a),P[1]-52*Math.sin(a)+46*Math.cos(a)];
   const cab=[[A,[A[0],209],0],[Bp,t<T?P:[Bp[0]+Math.sin((t-T)*9)*8*Math.exp(-(t-T)*1.5),211],t<T?1:0]];
-  return {X,Y:300,cab,cuve:t<T?{C:centre(pend),ang:pend,S,plein:false}:null,devant:t>1.1&&t<90,filet:0,centre,pend,bump:[X+58,306],cut:[X+49,219]};
+  return {X,Y:300,cab,cuve:t<T?{C:centre(pend),ang:pend,S,plein:false}:null,devant:t>1.1&&t<FD_LEVE[2],filet:0,centre,pend,bump:[X+58,306],cut:[X+49,219]};
 }
 function fdCrGeo(tt){
   if(QR.rg&&Q.cn)return QR.rg===1?fdCr1(fdRef(Q.cn)):fdCr2(fdRef(Q.cn));
@@ -640,9 +642,8 @@ function drawHero2(){
 }
 function drawFx2(){
   const S=R||Q;
-  let sn=0;for(const s of S.sparks){if(S===Q&&Q.mode==='lake'&&(sn++%3))continue; /* fin de phase II : une étincelle sur trois */
-    ctx.globalAlpha=clamp01(s.life/s.max);ctx.fillStyle=s.col;ctx.fillRect(s.x-s.sz/2,s.y-s.sz/2,s.sz,s.sz);
-  }
+  if(R)fxPoser(R.sparks,DECK);
+  fxEtincelles(S.sparks,S===Q&&Q.mode==='lake'?3:0); /* fin de phase II : une étincelle sur trois */
   ctx.globalAlpha=1;
   /* effets d'impact dans la DA actuelle : aplats nets (étoiles d'or et de crème, flammes découpées), plus d'anneaux, de dégradés ni de bleu ; mêmes effets pour les phases II et III */
   for(const r of S.rings){
@@ -754,6 +755,7 @@ function renderQ(){
   qBackground();
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
+  fxNuit(Q.flash*(Q.mode==='lake'?.3:1));
   ctx.save();ctx.translate(0,qDive());
   drawBoss2();
   ctx.restore();
@@ -766,8 +768,7 @@ function renderQ(){
   drawFx2();drawPfx();
   ctx.restore();
   ctx.drawImage(vig,0,0,W,H);
-  if(Q.flash>0){ctx.fillStyle='rgba(255,255,255,'+Q.flash*(Q.mode==='lake'?.22:1)+')';ctx.fillRect(0,0,W,H)}
-  if(Q.hurt>0){ctx.fillStyle='rgba(255,40,30,'+(Q.hurt*.45)+')';ctx.fillRect(0,0,W,H)}
+  fxBlesse(Q.hurt);
   let fade=0;
   if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);
   if(Q.mode==='lake'&&Q.splash)fade=clamp01((Q.lt-Q.splash-1.9)/.9);

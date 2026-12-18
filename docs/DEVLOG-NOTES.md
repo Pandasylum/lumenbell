@@ -234,4 +234,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Veilleur ne saute plus d'une pose à l'autre : garde, esquive, coup reçu et retour au repos glissent, il recule sous un coup et sa lanterne bat (lot 4 de la refonte VFX).
 - En phase III du Chapitre I, il ne marche plus sur place une fois arrivé.
 - Hub : la tour du Chapitre II déborde d'eau (nappe qui dévale, écume au pied), celle du III s'enroule de ronces épineuses ; elles enflent si on ne touche rien et retombent à la victoire, comme le feu de la tour I.
+- Chapitre I : les coups ne blanchissent plus l'écran, la nuit se referme un instant et seul l'impact reste clair. Étincelles taillées qui tombent et refroidissent sur le pont.
+- Phase I : le Veilleur ne quitte plus sa place pour contrer le souffle, trois comètes partent de sa lanterne. La boule du crochet lui est renvoyée en plein visage. Plus de « ! » : la gueule se fend de braise, la boule s'embrase.
+- Coup reçu, tous chapitres : le Veilleur recule sans s'écraser. Phase II : le Colosse remonte de la lave ailes devant le creuset.
 - Hub : boucle commune LB.loop (60 i/s max sur écran > 100 Hz), comme les combats.
