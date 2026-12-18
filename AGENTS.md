@@ -25,6 +25,7 @@ Décors, sorts, contres, boss, cinématiques : tous les chapitres reprennent le 
 
 ## Tests par type de changement (détail : `docs/PROMPTS.md`)
 - doc (.md seuls), visuel : aucun test, vérif à l'œil. La CI ignore déjà les PR de docs seules (`paths-ignore` de `tests.yml`) : ne rien lancer, ne pas ajouter de test.
+- CI ciblée (`tests.yml`, job « changes ») : un chapitre ne lance ses tests que si `chapters/chN-*/` ou `tests/*chN*` change ; `shared/`, `build/`, `tests/` communs et `tests.yml` lancent tout (sauf ch3, à la demande) ; `**/*.md` et `tools/` sont toujours ignorés (exceptions : `CH2-SPEC.md`, `docs/textes/`). Nouveau chapitre ou nouveau test : ajouter son périmètre dans `changes`.
 - Texte, lore : `node tests/texts.js chN` (ch1, ch2, ch3, commun ; `--write` régénère `docs/textes/chN.md`), et `tests/announce.js`.
 - Logique d'un chapitre : `tests/smoke.js` + un test ciblé (`ch3-p1/p2/p3.js`, `ch2-bot.js`…).
 - `shared/` : les deux chapitres + `tests/keys.js` + `tests/audio.js` ; PV, rages : `tests/boss-diff-static.js`.
