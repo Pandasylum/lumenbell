@@ -2,7 +2,7 @@
 const ensureAudio=LB.audio.ensure,tone=LB.audio.tone,noise=LB.audio.noise;
 /* sounds of the Lighthouse's guard (phase III), synthesised, to tune by ear. snap = the dry crack of a tap; hum = the continuous drone of the held dome,
    a loop of oscillators (no sample): it fades in over `in` s and out over `out` s, and is stopped as soon as the dome is gone (humStep, every frame). */
-const GUARD_SND={snap:{vol:.2},hum:{f:[82,123.5,165.5],vol:.055,lp:520,in:.15,out:.1}};
+const GUARD_SND={snap:{vol:.2},hum:{vol:.5,in:.15,out:.1}};
 const sfx={
   block(p){tone(p?1046:880,.5,'sine',.22);tone(p?1568:1318,.35,'sine',.1);tone(2217,.2,'triangle',.05);if(p)tone(2093,.6,'sine',.07)},
   dodge(p){noise(.22,.25,'bandpass',600,2,null,null,2600);if(p)tone(1760,.25,'sine',.06)},
@@ -30,7 +30,7 @@ const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wa
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
   whiff:[['coup-vide',.3]],fool:[['leurre',.4]],bossHit:[['toucher',.55]],thud:[['impact',.4]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
-  charge:[['charge',.35]],bolt:[['foudre',.55]],snap:[['garde-claque',.35]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.25]],
+  charge:[['charge',.35]],bolt:[['foudre',.8]],snap:[['garde-claque',.35]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.25]],
   counter:[['riposte',.5]],ko:[['veilleur-chute',.6]],win:[['victoire',.5]],
   step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['armement',.3]],heart:[['coeur',.5]],
   glints:[['scintille',.3]],orbSlow:[['orbe',.5,.8]],orbNorm:[['orbe',.5]],orbFast:[['orbe',.45,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.4,1.5]],
@@ -49,6 +49,7 @@ const SND_FX={
   cryIn:[['voix-inspire',.45]],cryVoice:[['voix-rage',.7]],cryEcho:[['voix-rage',.3,1.05,.05]],rageVoice:[['voix-rage',.55,1.08]],rageElder:[['ancien-rage',.6]],rageBeacon:[['phare-rage',.6]],rageDeep:[['sansfond-rage',.6]],
   /* lot 3 : sorts de la P3 (planche) */
   lampOut:[['lampe-eteinte',.45]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.2]],waterTrail:[['trainee-eau',.35]],
+  humDome:[['bourdon-c2',.5]],   /* bourdon du dôme : boucle lancée par humSet (volume : GUARD_SND.hum.vol) */
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
@@ -70,10 +71,10 @@ let hum=null;
 function humSet(on){
   const A=LB.audio,c=A.ctx,Z=GUARD_SND.hum;
   if(hum&&(hum.c!==c||!on||!A.sound)){const h=hum;hum=null;
-    try{const t=h.c.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+Z.out);h.os.forEach(o=>o.stop(t+Z.out+.02))}catch(e){}}
-  if(!on||hum||!c||!A.sound||!A.sfx||c.state!=='running')return;
-  try{const t=c.currentTime,g=c.createGain(),lp=c.createBiquadFilter(),os=Z.f.map((f,i)=>{const o=c.createOscillator();o.type=i?'sine':'sawtooth';o.frequency.value=f*(1+i*.002);o.detune.value=i*3;o.connect(lp);o.start(t);return o});
-    lp.type='lowpass';lp.frequency.value=Z.lp;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(Z.vol,t+Z.in);lp.connect(g);g.connect(A.sfx);hum={c,g,os}}catch(e){hum=null}}
+    try{const t=h.c.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+Z.out);h.src.stop(t+Z.out+.02)}catch(e){}}
+  if(!on||hum||!c||!A.sound||!A.sfx||c.state!=='running'||!A.has('bourdon-c2'))return;
+  try{const t=c.currentTime,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(Z.vol,t+Z.in);g.connect(A.sfx);
+    const src=A.play('bourdon-c2',{bus:g,loop:true,loopStart:.05,loopEnd:-.05});if(!src){g.disconnect();return}hum={c,g,src}}catch(e){hum=null}}
 function humStep(){humSet($('menu').hidden&&(S.mode==='play'||S.mode==='cine')&&!S.paused&&domeAlpha()>0)}
 
 

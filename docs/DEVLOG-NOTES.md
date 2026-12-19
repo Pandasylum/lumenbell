@@ -256,5 +256,10 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
 - Barres de vie refaites dans les trois chapitres : chaque case est une pierre taillée ; au coup elle se fend en deux et tombe, la barre sursaute. Les cases glissent en place au début du combat, la dernière vie du Veilleur respire, le repère de rage est une petite dent qui s'allume au seuil.
+- Chapitres II et III : coups, blocages, esquives, foudre, verre brisé, ancre, bois et feuilles sonnent en vrais enregistrements, plus discrets que l'ambiance. Les musiques et les voix ne changent pas.
+- Chapitre I : la grande cloche, les piétinements, les chocs de pierre, la corne et les souffles de charge sonnent en vrais enregistrements ; Chapitre II : le bourdon du dôme aussi.
 - Chapitre I plus nerveux sans être plus dur : le Colosse ne reste plus planté entre deux attaques (il balance sa boule, plane, se ramasse), il repart plus vite sur le pont, et la caméra se resserre quand un contre le touche.
 - Clocher : après sa charge, le Colosse enfonce le pied et pousse lui-même le geyser hors des dalles.
+- Chapitre II plus vivant sans être plus dur : entre deux séries, la Voix glisse vers le Veilleur, l'Ancien se remonte cran par cran, les tentacules du Phare ondulent et la Sans-Fond respire.
+- Chapitre II : la caméra se resserre quand un contre touche le boss et pendant un cri de rage, comme au Chapitre I.
+- Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.

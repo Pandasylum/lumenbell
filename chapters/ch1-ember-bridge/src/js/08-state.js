@@ -50,7 +50,7 @@ function introStep(dt){
   G.sx=1;
   G.ib=T<2.2?Math.abs(Math.sin(T*7.5))*4*(1-es(clamp01((T-1.7)/.5))):0;
   if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
-  if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);tone(200,.3,'sine',.06,-100);tone(660,.5,'sine',.04,200)}
+  if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);snd('tintement-c1',.5,{rate:1.15})}
   if(T>=COL_V.entree.cri&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
   if(T>=COL_V.entree.fin){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
 }

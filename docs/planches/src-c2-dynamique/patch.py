@@ -1,0 +1,19 @@
+# Points d'accroche dans le chapitre construit (exécuté par build.py : rep). Chaque remplacement exige le nombre d'occurrences attendu.
+# ---- commun : un pas par image, caméra des temps forts après la secousse, gerbe avant de refermer la scène ----
+rep("function draw(){\n  ctx.setTransform(SC,0,0,SC,0,0);","function draw(){\n  ctx.setTransform(SC,0,0,SC,0,0);DYN.pas();")
+rep("if(S.shake>.3)ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);\n  const ph=S.phase;","if(S.shake>.3)ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);\n  DYN.cam();\n  const ph=S.phase;")
+rep("if(S.punchT!=null&&!S.cine)","if(S.punchT!=null&&!S.cine&&!DYN.tfOn())")
+rep("  drawHelp();\n  ctx.globalAlpha=1;ctx.restore();ctx.restore();","  DYN.braises();\n  drawHelp();\n  ctx.globalAlpha=1;ctx.restore();ctx.restore();")
+# ---- Phase I · la Voix ----
+rep("function voicePos(i){const v=VPOS[i];return{x:v.x,y:v.y+Math.sin(rt*1.6+i*2)*8}}","function voicePos(i){const v=VPOS[i],d=i?0:DYN.voix();return{x:v.x+d*DYN_T.voix.dx,y:v.y+Math.sin(rt*1.6+i*2)*8+d*DYN_T.voix.dy}}")
+rep("  if(cast&&!found){add('bg'","  if(i===0&&!ill){const d=DYN.voix(),V=DYN_T.voix;if(d>0){add('serre',V.serre*d);add('tete',V.tete*d);add('vent',V.vent*d);add('bg',V.bg*d);add('bd',V.bd*d);add('buste',V.buste*d)}}\n  if(cast&&!found){add('bg'")
+rep("const a=rt*.7+k*Math.PI*2/7","const a=rt*.7+DYN.tour()+k*Math.PI*2/7",2)
+# ---- Phase II · l'Ancien ----
+rep("const w=rm;","const w=rm*(1+DYN.k()*DYN_T.ancien.meca);")
+rep("hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)","hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)+(idle?DYN.ancien().hr:0)")
+rep("bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)","bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(idle?DYN.ancien().bb:0)")
+rep("flare:LM?Math.max(rf,LM.coeur):rf","flare:Math.max(LM?Math.max(rf,LM.coeur):rf,idle?DYN.ancien().coeur:0)")
+# ---- Phase III · le Phare (forme I) ----
+rep("const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2;","const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2+DYN_T.phare.ondule*DYN.phare()*Math.sin(t*DYN_T.phare.f+i*1.7);")
+# ---- Phase III · la Sans-Fond (forme II) ----
+rep("s.med=m=>meds.forEach(f=>f(m));","{const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));")

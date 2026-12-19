@@ -207,7 +207,7 @@ function qFinalStep(c){
       c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:FIN2.eclat[0]+i*FIN2.eclat[1]});
       Q.flash=.75;Q.shake=reduce?0:14+i*4;Q.hitstop=.06;
       qBurst(chest[0],chest[1],30,['#ffffff','#fff2b8','#bfeaff']);
-      tone(120+i*40,.6,'sine',.12,-60);tone(700+i*150,.5,'sine',.06,500);
+      snd('impact-lourd-c1',.9,{rate:.9-i*.05,layer:true});snd('tintement-c1',.6,{rate:1.3+i*.2,layer:true});
       qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
     }
   });
@@ -272,7 +272,7 @@ function qStep(dt){
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
-    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;tone(90,.7,'sawtooth',.09,60);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
+    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
     if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
     hud();return;
   }
