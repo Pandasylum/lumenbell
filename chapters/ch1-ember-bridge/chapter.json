@@ -4,9 +4,15 @@
   "dist": "build/out/chapters/ch1-ember-bridge/index.html",
   "zip": "build/out/ember-bridge-itch.zip",
   "sounds": {
-    "bloquer": "commun",
+    "bloquer": {
+      "fichier": "bloquer-c1",
+      "groupe": "commun"
+    },
     "bombe": "phase3",
-    "chaine": "commun",
+    "chaine": {
+      "fichier": "chaine-c1",
+      "groupe": "commun"
+    },
     "cloche-sourde": {
       "fichier": "cloche-sourde-c1",
       "groupe": "phase3"
@@ -15,14 +21,30 @@
     "cri-chute": "commun",
     "cri-entree": "commun",
     "cri-rage": "commun",
-    "cri-touche": "commun",
-    "elan-masse": "phase1",
-    "encaisser": "commun",
+    "cri-touche": {
+      "fichier": "cri-touche-c1",
+      "groupe": "commun"
+    },
+    "elan-masse": {
+      "fichier": "elan-masse-c1",
+      "groupe": "phase1"
+    },
+    "encaisser": {
+      "fichier": "encaisser-c1",
+      "groupe": "commun"
+    },
     "epee": "commun",
-    "esquiver": "phase2",
+    "esquiver": {
+      "fichier": "esquiver-c1",
+      "groupe": "phase2"
+    },
     "feu-annonce": "commun",
     "feu-jet": "commun",
     "feu-preparation": "commun",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "phase2"
+    },
     "frappe": "commun",
     "glas": "outro",
     "grand-elan": "commun",
@@ -69,7 +91,10 @@
     "plongeon": "phase2",
     "pont-brise": "phase1",
     "riposte": "commun",
-    "toucher": "commun",
+    "toucher": {
+      "fichier": "toucher-c1",
+      "groupe": "commun"
+    },
     "veilleur-blocage": "commun",
     "veilleur-chute": "commun",
     "veilleur-esquive": "phase2",
