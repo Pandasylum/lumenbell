@@ -19,6 +19,7 @@ js/38-p2-render.js
 js/40-p3-logic.js
 js/44-p3-boss.js
 js/48-p3-fx.js
+js/49-transitions.js
 js/60-da-scenes.js
 js/61-menu-scene.js
 js/64-music.js

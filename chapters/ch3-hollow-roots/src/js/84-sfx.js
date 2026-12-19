@@ -134,7 +134,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
 /* gestes du chef aux ramures (temps de la planche, ceux de 38-p2-render.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
-const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:5.8};
+const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:6.4};
 /* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
@@ -187,9 +187,9 @@ function sfxStep2(){
     if(u>=H0&&!(z.ko&4)){z.ko|=4;sfx('thunder')}
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('massTear');sfx('rootsBreak')}
     if(u>=H0+.05&&!(z.ko&32)){z.ko|=32;sfx('chefCry')}   /* le cri du chef frappé par la grande foudre */
-    if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}
-    if(u>=H0+1.4&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
-    if(u>=H0+2&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
+    if(u>=H0+SP.p2.split.fall[1]-.2&&!(z.ko&2)){z.ko|=2;sfx('fall')}   /* les deux moitiés touchent le sol */
+    if(u>=H0+1.7&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
+    if(u>=H0+2.9&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
     if(u>=SP.p2.ko.end-1.5&&!(z.ko&16)){z.ko|=16;sfx('deep')}}}   /* le bruit sourd sous les profondeurs (texte de la carte de fin) */
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const COUNTER3={rage:'cR1',ult:'cFin'};
@@ -258,7 +258,7 @@ function sfxStep3(){
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
-  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('thunder');sfx('bossHit');sfx('egareHurt')}   /* la foudre pleine du dernier assaut (planche c3-rages) */
+  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   /* l'onde de choc du dôme seule, plus de foudre (planche c3-boss-transitions) */
   for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
   if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
