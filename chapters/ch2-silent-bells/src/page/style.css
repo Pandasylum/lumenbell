@@ -2,7 +2,7 @@
 @gate veil
 /* Layout: the Ember Bridge shell, one centered column: header with the phase track, two health bars,
    the 16:9 arena, then the single action button. The accent follows the boss:
-   Chapter II colour code: tide turquoise in every phase (docs/CH2-SPEC.md). Single dark look by choice. */
+   Chapter II colour code: tide turquoise in every phase (chapters/ch2-silent-bells/CH2-SPEC.md). Single dark look by choice. */
 :root{
   /* palette du chapitre (cadres « A · Estampe », shared/js/28-ui.js : LB.FRAME_CSS) : seules ces couleurs changent d'un chapitre à l'autre */
   --acc:#4fc9b4;--sky:#0d3c44;--night:#061116;--matter:#1c2f33;--lis:#a6e3cc;--ink:#06201c;

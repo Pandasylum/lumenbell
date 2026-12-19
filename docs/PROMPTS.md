@@ -2,7 +2,7 @@
 
 ## TESTS
 
-doc, visuel → aucun test, vérif à l'œil. Texte, lore → ch2-texts ou extract_texts, et announce. Logique → smoke + test ciblé. shared/ → les deux chapitres + keys et audio. visual-shots.js, bot.js, ch2-bot.js, trial-* : seulement si le changement touche ce qu'ils vérifient, raison nommée ; plus d'un test lourd = accord de Kevin avec coût estimé. Échec : lire toute la sortie, relancer ce seul test ; keys.js intermittent : une relance, signaler. Une seule vérification par résultat. Source d'un chapitre modifiée : régénérer les builds (build_chapter.py, build_site.py), même sans test.
+doc, visuel → aucun test, vérif à l'œil. Texte, lore → `node tests/texts.js chN` (+ `--write`), et announce. Logique → smoke + test ciblé. shared/ → les deux chapitres + keys et audio. visual-shots.js, bot.js, ch2-bot.js, trial-* : seulement si le changement touche ce qu'ils vérifient, raison nommée ; plus d'un test lourd = accord de Kevin avec coût estimé. Échec : lire toute la sortie, relancer ce seul test ; keys.js intermittent : une relance, signaler. Une seule vérification par résultat. Source d'un chapitre modifiée : régénérer les builds (build_chapter.py, build_site.py), même sans test.
 
 ## CI
 

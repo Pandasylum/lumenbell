@@ -1,0 +1,22 @@
+# Chapitre I · Ember Bridge (fiche)
+
+Référence de la série : le rendu, les valeurs et les timings du C1 font foi. Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Textes : `docs/textes/ch1.md`.
+
+## Boss et phases
+- P1 pont (`G`), P2 Fonderie (`Q`), P3 Clocher (`R`, `ringBell`, `FIN`).
+- Cinématiques `SC` et `DRAW` ; difficulté sur `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`).
+
+## Fichiers (`src/js/`)
+- Cœur : `02-core`, `08-state`, `10-effects`, `96-loop`, `72-boot`.
+- P1 : `20-p1-logic`, `22-p1-decor`, `28-p1-render`. P2 : `30-p2-logic`, `38-p2-render`. P3 : `40` à `49` (`40-p3-logic`…`49-p3-end`).
+- Héros et boss : `24-hero-draw`, `26-boss-body`. UI et textes : `60-menu`, `70-texts`. Son : `04-sfx`, `64-music`. Cinés : `80-cine-intro`, `88-cine-outro`.
+- Ordre d'assemblage : `src/parts.txt` (tout fichier doit y figurer).
+
+## Tests
+`node tests/smoke.js ch1` (attendu `errs []`), `tests/da-static.js` si graphique, `tests/keys.js` si clés. Texte : `tests/announce.js`.
+
+## Pièges
+- Un seul IIFE : tous les fichiers partagent la portée.
+- Source modifiée : régénérer `site/` (`python3 build/build_site.py`) et commiter.
+- Sauvegarde : clés `lb-ch1-…`, anciennes `eb-…` lues en repli ; ne rien renommer.
+- Le moteur et le héros sont dans `shared/` : besoin = `DEMANDES.md`.

@@ -2,7 +2,7 @@
  
 Version consolidée du 15 décembre 2026 · Kevin
  
-Ce document ne contient que le lore **validé**. Il prime sur `docs/CH2-SPEC.md` pour tout ce qui touche au lore. Il se lit avec deux autres documents :
+Ce document ne contient que le lore **validé**. Il prime sur `chapters/ch2-silent-bells/CH2-SPEC.md` pour tout ce qui touche au lore. Il se lit avec deux autres documents :
  
 - `CHANGEMENTS.md` : ce qu'il faut modifier dans le jeu existant (chapitres I, II et III);
 - Lumenbell · À valider : les questions ouvertes, conflits et options non tranchées ;

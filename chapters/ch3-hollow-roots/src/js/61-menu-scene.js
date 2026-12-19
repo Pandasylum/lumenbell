@@ -1,7 +1,7 @@
 /* ---------- scène du menu du Chapitre III : le Veilleur seul, la ramure du Bois-Sourd sur la lune ----------
    Planche validée le 8 déc. 2026 (docs/planches/c3-cine-da.html) : la ramure de cerf se découpe nette sur la lune mate, floue plus bas,
    mangée par la brume (comme le Colosse devant la lune au menu du Chapitre I). Plus de halo vert. Regards dans le bois, derrière les troncs.
-   Fond = décor du combat (DEC, 06-da.js) sans la tour, le cortège ni la vignette, posée après le Veilleur (échelle 1, x 230, pieds y 432).
+   Fond = décor du combat (DEC, 12-da.js) sans la tour, le cortège ni la vignette, posée après le Veilleur (échelle 1, x 230, pieds y 432).
    Calques calculés une seule fois au premier affichage du menu ; 30 images/s au plus ; boucle arrêtée dès que le menu se ferme.
    Mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. Titre et boutons : menu commun (LB.menu), rien n'est dessiné ici. */
 const MS3_T={

@@ -1,10 +1,10 @@
 # Commun à la série (notes du dossier)
 
-Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/shared-NOTES-2026-11-29.md`. Les décisions datées sont dans `docs/decisions/` (index dans `DECISIONS.md`).
+Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes/shared-NOTES-2026-11-29.md`. Les décisions datées sont dans `docs/decisions/` (index dans `DECISIONS.md`).
 
 ## Principe
 - Pas de modules JS. Les morceaux de `shared/js/`, dans l'ordre de `shared/parts.txt`, sont collés par `build/assemble.py` à la ligne `@shared` du `src/parts.txt` de chaque chapitre, **dans l'IIFE du chapitre**, juste après `js/00-open.js`. Un seul nom ajouté à la portée du chapitre : `LB`.
-- Le chapitre appelle `LB.setup({…})` en tête (`js/00-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
+- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
 - Un changement ici change les deux chapitres : tests des deux chapitres (voir règle 10 de `CLAUDE.md`) et, pour le Chapitre II, `python3 build/build_site.py` puis commit de `site/`.
 
 ## Contenu
@@ -72,7 +72,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/sha
 
 ## Cinématiques (`LB.cine`, `LB.title`)
 - **Un seul cadre** pour intro et outro : canvas 960 × 540 plein écran (`#cine`, `#cineC`), légende HTML (`#cineCap`), bouton « Passer › » (`#cineSkip`). Boîte et style (`LB.CINE_CSS`) créés par `LB.cine.mount()` au premier `create`.
-- `LB.cine.create({key, scenes, onStart, onTick, onEnd})` → `{play(done), replay(done), seen(), playing(), skip(), step(dt, dessiner)}`. Cartons `{d, en, fr, draw}` ; `txt()` peut rendre le texte déjà traduit (Chapitre II : `_()` dans le chapitre, relu par `tests/ch2-texts.js`) ; `col` teinte la légende ; `enter(st)` au début ; `cue:[[p, fn]]` une fois quand l'avancement dépasse `p`. `draw(p, t, lt, st, cx)`.
+- `LB.cine.create({key, scenes, onStart, onTick, onEnd})` → `{play(done), replay(done), seen(), playing(), skip(), step(dt, dessiner)}`. Cartons `{d, en, fr, draw}` ; `txt()` peut rendre le texte déjà traduit (Chapitre II : `_()` dans le chapitre, relu par `tests/texts.js`) ; `col` teinte la légende ; `enter(st)` au début ; `cue:[[p, fn]]` une fois quand l'avancement dépasse `p`. `draw(p, t, lt, st, cx)`.
 - **`LB.CINE_T`** : fondu au noir 0,8 s à chaque bout ; légende 0,5 s après le début, en 0,6 s ; carton 6 s minimum ; pas borné à 0,1 s ; touches Échap, Entrée, Espace. Durées dans la table du chapitre (Chapitre I `SC[i].d` ; Chapitre II `CINE_D`).
 - **Drapeau** : `key` → `LB.key(key)` (`lb-ch1-intro`, `lb-ch2-intro`), écrit à la fin ou au passage ; `play` ne le lit pas (le chapitre décide avec `seen()`) ; sans `key` (outros) : aucun drapeau. Depuis le hub, la vraie fin n'enchaîne l'outro qu'une fois (`lb-chN-outro`).
 - **Clavier** : un seul `keydown` en capture sur `window` ; pendant la lecture il avale toutes les touches sauf Échap, Entrée, Espace. **Horloge** : `requestAnimationFrame` du module ; `LB.cine.manual = true` (copies de test) : `LB.cine.step(dt, dessiner)` fait avancer.
@@ -82,7 +82,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/sha
 - **Carte « à suivre »** : `LB.nextCard(ctx, s, {n, name, col, decor})` (« LUMENBELL · CHAPITRE N+1 », réglages `LB.NEXT_T`) ; couleurs dans `LB.CH_COL` (aucune valeur en dur dans les chapitres). Chapitre I : carte de fin teintée turquoise ; Chapitre II : dernier carton de l'épilogue.
 
 ## Cadre commun : menu, cartes, pause, entrées, HUD, aide (`js/28-ui.js`)
-- **Table `CHAPTER`** (une par chapitre ; `docs/COMMUN.md` § 3.1) : `n`, `id`, `title`, `color`, `color2`, `rgb`, `menu` {`bg`, `glowA`, `titleA`, `particles` : `embers` / `spray`, `t`}, `trial` {`name`}, `player`, `boss`, facultatifs `tag`, `how`, `help.offer` ; fonctions `trialOpen()`, `endSeen()`, `best(n)`, `fmt(t)`. Un texte est une fonction qui rend la chaîne traduite (`_()`, relue par `extract_texts.py` et `ch2-texts.js`) ou `{en, fr}` (`LB.tx`). `CHAPTER.next` (`{n, title, open?}`) retiré des deux chapitres, plus lu (couleur du lien suivant dérivée de `LB.CH_COL`).
+- **Table `CHAPTER`** (une par chapitre ; `docs/archive/docs/COMMUN-audit-2026-10-28.md` § 3.1) : `n`, `id`, `title`, `color`, `color2`, `rgb`, `menu` {`bg`, `glowA`, `titleA`, `particles` : `embers` / `spray`, `t`}, `trial` {`name`}, `player`, `boss`, facultatifs `tag`, `how`, `help.offer` ; fonctions `trialOpen()`, `endSeen()`, `best(n)`, `fmt(t)`. Un texte est une fonction qui rend la chaîne traduite (`_()`, relue par `extract_texts.py` et `ch2-texts.js`) ou `{en, fr}` (`LB.tx`). `CHAPTER.next` (`{n, title, open?}`) retiré des deux chapitres, plus lu (couleur du lien suivant dérivée de `LB.CH_COL`).
 - **Fixe pour toute la série** : `LB.TRIAL_RULES` (note de l'Épreuve) ; `LB.VERSION` (affichée « v… » sous les difficultés) ; `LB.MENU_T` : `cardW` (`min(94vw, 580px)`), `nextW`, `nextFs`, `btnFs`, `raiseMinH` (700), `tinyH` (340), `tagH` (42), `howH` (18), `btnH` (44), `btnHLow` (34), `raise` (−9vh), `raiseLow` (−4vh), `glow` 3,2 s, `glowMin` (0,55 ; Chapitre II 0,5), `blink` 5 s, `top`, `back`, `embers` (26, 5 + 7 s, avance 10 s, 2 + 3 px, dérive 160 px, montée −80vh), `spray` (34, 7 + 8 s, avance 12 s, 1,5 + 2,5 px, dérive 120 px, montée −45vh). Test : `tests/menu-layout.js`.
 - **`LB.menu.mount(CHAPTER, {onDiff, onIntro, onOutro, onResume, onLang, onStart})`** : la page ne garde que `<div class="ov menu" id="menu" hidden>` et sa scène SVG (`.mscene`) ; le module ajoute particules (`#mEmbers` / `#mSnow`, `Math.random` tiré à l'appel : appeler `mount` là où le chapitre créait ses particules), « ▶ Intro », « ▶ Outro » (si `endSeen()`), langues `#langs`, puis `.mcard` (`h2` « **Lumen**bell », `#mEye`, `.tag`, `#mResume`, `#mphM` (Facile, Normal, Difficile, Épreuve), `#mphT`, `#trialNote`, `.how`, `.ver`, `.mfoot`). Épreuve verrouillée (`trialOpen()` faux) : « 🔒 », « À débloquer ». `update()` : records, verrou, « ▶ Outro ». `show(reprendre)` : focus sur Reprendre ou Normal. Depuis le hub : écran de démarrage masqué, `LB.audio.prime()` puis `onStart` ; `#mHub` (« Retour ») seulement depuis le hub.
 - **Textes communs** (dans `28-ui.js`) : sous-titres Facile « Respire », Normal « À la loyale », Difficile « Sans pitié », Épreuve « Challenge ultime » (anglais provisoire Breathe, Fair and square, No mercy, Ultimate challenge, à valider) ; Retour, Reprendre, plein écran retiré. Propre au chapitre : nom de l'Épreuve, note, ligne du chapitre.
@@ -106,5 +106,8 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `archives/notes/sha
 - `tests/title.js` (titre de fin d'intro, de 360 px au bureau ; la CI le lance sans argument pour les deux chapitres), `tests/cine.js` (touches de passage, drapeau, outro sans drapeau, rejeu, garde `LB.BRAND`).
 - `tests/visual-shots.js` (jamais par défaut ; `--poses`, `--no-breath`, `--cine`, `--hub`) ; `tests/ch1-bot.js` (bots du Chapitre I).
 
-## Plan de `docs/COMMUN.md` § 4
+## Plan de `docs/archive/docs/COMMUN-audit-2026-10-28.md` § 4
 Faits : `LB.hero`, `LB.drawWatcher`, `LB.cine` / `LB.title`, menu / HUD / cartes / entrées, hub. Suite : tests communs (voir `docs/decisions/2026-11-29-tests-communs.md`).
+
+- 18 déc. 2026 : habit du Veilleur validé (docs/decisions/2026-12-18-hub-revu-vfx.md) appliqué dans `shared/js/20-watcher.js` : tracés B9 (mant, mantLit, hem, tab, tabSh, fold, buckle) et teintes PAL.n ; ornements de laiton (B9.tabEdge, tabChev, robeHem, clasp ; PAL.n.orn…) tracés seulement en palette nuit (PAL.n, PAL.f), jamais en blanc ni en silhouette (flat). Tête (hood, trim, visor) intacte.
+- 2026-12-18 · Coup reçu (PR 376, demande de Kevin) : plus de tassement (`anim.hurt.sy` 0, `damp` 11, pose `hurt` sy 1). Recul, buste, cape et lanterne gardés.

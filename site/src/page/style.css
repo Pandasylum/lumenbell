@@ -117,3 +117,10 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 @media (max-width:620px){#hfeat .fbody{grid-template-columns:1fr}#hfeat .finfo{min-height:0}}
 #featBtn.ico{padding:0;width:var(--touch)}
 #featBtn.ico span{display:none}
+/* VFX du hub (VFX_T, 10-hub.js) : la carte sort de la tour et y rentre ; à « Entrer », l'interface s'efface (le Veilleur reste) */
+@keyframes vfxIn{from{opacity:0;transform:translateY(-10px) scale(.6)}}
+@keyframes vfxInUp{from{opacity:0;transform:translateY(10px) scale(.6)}}
+.hcard.vfx-in{transform-origin:var(--tipX,50%) 0;animation:vfxIn .22s cubic-bezier(.2,.8,.3,1)}
+.hcard.up.vfx-in{transform-origin:var(--tipX,50%) 100%;animation-name:vfxInUp}
+.hcard.vfx-out{transform-origin:var(--tipX,50%) 0;transition:opacity .18s,transform .18s;opacity:0;transform:translateY(-10px) scale(.6)}
+.hub>*:not(canvas){transition:opacity .4s}.hub.vfx-leave>*:not(canvas):not(.figwrap){opacity:0}
