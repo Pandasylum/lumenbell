@@ -256,3 +256,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
 - Chapitres II et III : coups, blocages, esquives, foudre, verre brisé, ancre, bois et feuilles sonnent en vrais enregistrements, plus discrets que l'ambiance. Les musiques et les voix ne changent pas.
+- Chapitre I : la grande cloche, les piétinements, les chocs de pierre, la corne et les souffles de charge sonnent en vrais enregistrements ; Chapitre II : le bourdon du dôme aussi.

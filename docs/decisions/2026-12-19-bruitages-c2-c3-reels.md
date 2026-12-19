@@ -7,3 +7,9 @@ Suite de la décision C1 (PR 386) : même recette, sans réverb, sous l'ambiance
 - Volume : chaque fichier recalé à −5 dB sous l'ancien (RMS), pic ≤ −1 dBFS ; mono, 64 kb/s. À juger sur APK.
 - Licences CC0 : Verre 221528 unfa · Éclaboussure 867462 qubodup · Ancre 199282 qubodup · Bois 400653 LampEight · Souche 354104 Bini_trns · Pas 179339 lolamadeus · Claquement 885624 mat_cook · Fouet 615761 JayRom01.
 - Restent synthétisés ou Earshot : voix (Voix, chef, égarés, cerf), cloches, dôme, magie. Hors périmètre.
+
+## Ajout : derniers sons synthétisés (Kevin : « gère tous les sons »)
+- **C1** : les `tone()`/`noise()` du jeu passent en fichiers : grande cloche (`ringBell`), tintement, corne, impact lourd (piétinements, atterrissages, ronce), fracas (pierre, marteau), grondement, souffle (charges, flèche de queue). Fichiers `shared/sounds/*-c1.mp3`, groupe commun, tables `SFX` ; hauteurs jouées par `rate`.
+- **C2** : le bourdon du dôme (phase III) devient une boucle réelle (`bourdon-c2`, fondu en boucle) au lieu d'oscillateurs.
+- Licences CC0 : Cloche 73678 daytripper · Tintement 353233 Sojan · Corne 482686 jocmusic · Impact lourd 332058 qubodup · Fracas 522098 magnuswaker · Grondement 856174 brktkrgll · Souffle 244926 hnhnh · Bourdon 72091 JoeDinesSound.
+- Restent synthétiques : musiques (inchangées) et les replis de `sfx` du C2 si un fichier n'est pas décodé.

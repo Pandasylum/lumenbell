@@ -337,7 +337,7 @@ function drawHitsX(){
     const d=a.t-h.at;
     if(h.k==='blast'){
       const gsh=a.h&&a.kind==='greatsword'&&!h.flap&&!h.pre;
-      if(h.flap){if(d>-.22&&!h.sw){h.sw=true;tone(200,.2,'sawtooth',.06,-160)}drawQueueFx(a,h,d,fi++)}   /* coup de queue : sa vraie queue (pose), ici la traînée et l'impact */
+      if(h.flap){if(d>-.22&&!h.sw){h.sw=true;snd('souffle-c1',.4,{rate:1.4,layer:true})}drawQueueFx(a,h,d,fi++)}   /* coup de queue : sa vraie queue (pose), ici la traînée et l'impact */
       else if(gsh)drawMarteauOnde(d);   /* Difficile : la frappe du marteau reste, l'explosion devient une onde de flammes */
       else drawOnde(a,h,d);
     }
