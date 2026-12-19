@@ -2,7 +2,7 @@
    Le combat se joue vraiment (Normal) ; le Veilleur ne meurt pas tant que « Sans mort » est allumé. Avant / Après : bascule libre, à tout moment.
    1, 2 : chaque piste s'allume ou s'éteint seule. Tenir la pause : le boss reste 5 s sans attaquer, pour voir sa pause en entier. Voir : joue le temps fort seul. */
 (function(){
-  const VER='v1',on={0:true,1:true,2:true};let immortel=true,run=0;
+  const VER='v2',on={0:true,1:true,2:true};let immortel=true,run=0;
   try{LB.feats.unlock=LB.feats.award=LB.feats.won=LB.feats.lost=LB.feats.phase=()=>{}}catch(e){}
   const regle=()=>{DY3_T.k=on[0]&&on[1]?1:0;LB.fx.TEMPS.k=on[0]&&on[2]?1:0};
   const bar=document.createElement('div');bar.id='dcBar';
