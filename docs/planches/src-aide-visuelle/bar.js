@@ -1,7 +1,7 @@
 /* Planche « Aide visuelle sort par sort » : bandeau en bas à gauche (dans l'IIFE du chapitre). Rien de cela ne va dans le jeu.
    Avant = l'aide d'aujourd'hui ; Après = la frise proposée. On joue vraiment ; « Sans dégâts » garde le Veilleur en vie pour regarder. */
 const PL=(()=>{
-  const VER='v1';let safe=true,dk='normal',ph=1;
+  const VER='v2';let safe=true,dk='normal',ph=1;
   try{LB.feats.unlock=LB.feats.award=LB.feats.won=LB.feats.lost=LB.feats.phase=()=>{}}catch(e){}
   try{LB.store.set=()=>{}}catch(e){}
   const GO={
