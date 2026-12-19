@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche C4 · P1 · les Frères de givre · à valider</title>
+<style>
+:root{--bg:#0a0e14;--line:#24313f;--tx:#e2eaf2;--mut:#8fa2b4;--acc:#9fd2f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:16px;max-width:1040px;margin-inline:auto}
+h1{font-size:20px;margin:0 0 4px}p{color:var(--mut);margin:6px 0}p b{color:var(--tx)}
+canvas#cv{display:block;width:100%;aspect-ratio:16/9;background:#06090e;border:1px solid var(--line);margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.bar button{background:#111821;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
+.bar button.on{background:#1f3242;border-color:var(--acc);color:#f2f7fb}.bar span{color:var(--mut);font-size:13px;margin:0 4px 0 8px}
+#note{color:var(--mut);margin:8px 0;min-height:48px}#note b{color:var(--tx)}
+#tl{height:4px;background:#17212b;margin-top:4px}#tl i{display:block;height:100%;background:var(--acc);width:0}
+</style></head><body>
+<h1>Chapitre IV · Phase I · les Frères de givre (la terrasse)</h1>
+<p>Planche <b>v2 (19 déc.)</b>, à valider. Mise au niveau des décors du Chapitre I : dessus de la terrasse dallé en fuite (un point de fuite, la terrasse défile), piles à trois faces, tours basses de l'ordre dans la mer de nuages, nuages devant la lune, merlons sombres et chaîne au premier plan. Frères plus effrayants : capuche en gueule de glaçons, deux points pâles fixes, cristaux qui percent le dos, fissures de glace dans la robe, ourlet pris dans la glace. Gestes, plans et durées inchangés. <b>Pas de PV ennemis</b> : chaque contre fait avancer le Veilleur d'un cran.</p>
+<div class="bar" id="plans"></div>
+<div class="bar"><span>Lecture</span><button data-l="suite" class="on">Enchaîner</button><button data-l="boucle">Ce plan en boucle</button><span>Avancée</span><button data-h="1" class="on">Repère en haut</button><button data-h="0">Sans repère</button></div>
+<canvas id="cv" width="960" height="540"></canvas>
+<div id="tl"><i></i></div>
+<div id="note"></div>
+<script>/*JS*/</script>
+</body></html>
