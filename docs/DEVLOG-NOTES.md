@@ -253,3 +253,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, Fonderie : les flammes ajoutées dans la gueule du four et les ateliers du fond sont retirées ; le reste du décor (braises, gouttes, wagonnet, reflets, roue) ne change pas.
 - Chapitre I, Fonderie : le fond est refait. Un haut fourneau en pierre cerclé de fer, sa gueule à herse, des ateliers de forge, et un grand portail qui ouvre sur une nef où coule la lave.
 - Chapitre I, Fonderie : le Veilleur se tient sur un vrai morceau du pont effondré (tablier dallé, départ d'arche, éboulis au pied) au lieu d'un cube sombre.
+
+- Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
