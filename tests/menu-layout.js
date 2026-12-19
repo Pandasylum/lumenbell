@@ -17,6 +17,7 @@ const SEL={intro:'#introBtn',outro:'#outroBtn',langEn:'#langs [data-lang=en]',la
  trial:'#mphM [data-diff=trial]',resume:'#mResume',hub:'#mHub',ver:'.mcard .ver',h2:'.mcard h2',chap:'#mEye',tn:'#mphT [data-diff=tn]',th:'#mphT [data-diff=th]',back:'#mBackT',note:'#trialNote'};
 async function grab(pg,names){return pg.evaluate(([S,names])=>{const o={};for(const n of names){const e=document.querySelector(S[n]);if(!e||e.hidden||getComputedStyle(e).display==='none'){o[n]=null;continue}
   const r=e.getBoundingClientRect();o[n]=[r.left,r.top,r.width,r.height].map(v=>Math.round(v*10)/10)}return o},[SEL,names])}
+async function settle(pg,ms){await pg.waitForTimeout(ms);await pg.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.ov')&&a.effect.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>0))));await pg.waitForTimeout(50)}   // attend la fin du fondu du menu (ch2 le demarre plus tard : mesure sinon decalee de 1 a 2 px)
 (async()=>{const b=await launch();const all={};
 for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of ['ch1','ch2']){
  const tag=nm+' '+lang,ctx=await b.newContext({viewport:{width:w,height:h},isMobile:touch,hasTouch:touch,locale:lang==='fr'?'fr-FR':'en-US'});
@@ -34,9 +35,9 @@ for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of 
  await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(500);
  if(ch==='ch2'&&await pg.evaluate(()=>!document.getElementById('skip').hidden)){await pg.keyboard.press('Enter');await pg.waitForTimeout(400)}   // cinematique d'entree de phase : passee, la carte s'affiche
  if(touch&&(nm==='phone'||nm==='l640')&&lang==='fr')await require('./lockscroll')(ctx,pg,ch+' '+tag+' (scene de jeu)',errs);
- await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(300);
+ await pg.evaluate(()=>document.getElementById('menuBtn').click());await settle(pg,300);
  R.resume=await grab(pg,['intro','outro','langEn','langFr','easy','normal','hard','trial','resume','hub','ver','h2','chap']);
- await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await pg.waitForTimeout(200);
+ await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await settle(pg,200);
  R.trial=await grab(pg,['intro','outro','langEn','langFr','tn','th','back','note','hub','ver','h2','chap']);
  if(touch&&(nm==='phone'||nm==='l640')&&lang==='fr')await require('./lockscroll')(ctx,pg,ch+' '+tag+' (menu)',errs);
  (all[tag]=all[tag]||{})[ch]=R;all[tag].size=[w,h];await ctx.close()}
