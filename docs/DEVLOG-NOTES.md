@@ -242,3 +242,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, l'Ancien de Rouille : la planche arrachée est un vrai bordé de la cale, les clous chauffent avant de frapper, le harpon laisse un trou dans le pont.
 - Chapitre I, décors refaits : le pont a du volume (on voit le dessus du tablier, le Veilleur et le Colosse se battent au milieu), des oiseaux passent, la fumée monte des cheminées, les fanions claquent. Même pont dans le menu.
 - Fonderie : le four flambe, les stalactites gouttent dans la lave, un wagonnet passe au fond. Clocher : beffroi derrière le parapet, pics et mer de nuages au loin, la cloche se balance et son battant suit, les corbeaux s'envolent quand elle sonne.
+- Chapitre III : les boss gagnent en volume et en menace. Égarés au visage creusé, chef aux ramures d'os et au masque de crâne, souche et cerf plus contrastés sous la lune.
