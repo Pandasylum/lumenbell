@@ -1,7 +1,7 @@
 /* Planches « VFX des boss, lot 8 » : bandeau en bas à gauche (dans l'IIFE du chapitre). Rien de cela ne va dans le jeu.
    Avant = le jeu d'aujourd'hui ; Après = la proposition. Chaque bouton joue un moment dans le vrai jeu ; Avant / Après le rejoue. */
 const PL=(()=>{
-  const VER='v1';let k=1,kOld=1,frozen=false,cur=null,run=0,apres=true;
+  const VER='v2';let k=1,kOld=1,frozen=false,cur=null,run=0,apres=true;
   try{LB.LOOP_T.capHz=1e9}catch(e){}
   try{LB.feats.unlock=LB.feats.award=LB.feats.won=LB.feats.lost=LB.feats.phase=()=>{}}catch(e){}   /* la planche n'ouvre aucun haut fait */
   try{LB.store.set=()=>{}}catch(e){}                                                               /* ni aucune progression */
