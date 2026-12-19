@@ -1,4 +1,4 @@
-# Difficile du Chapitre I (19 déc. 2026)
+# Difficile du Chapitre I, et seconde vie du Clocher en Facile (19 déc. 2026)
 
 Application de `2026-12-19-tuto-difficulte.md` au C1. Proposition validée par Kevin le 19 décembre (boule de feu : « il faut qu'elle fasse partie du combo, mais ok »).
 
@@ -22,3 +22,10 @@ Le Difficile garde le rythme, les pauses (`T.wait`, 0,8 à 1,4 s) et les séries
 
 ## Boule de feu : table `FEU`
 Annonce à la gueule 0,75 s (étoile qui grandit, son d'annonce), vol 0,3 s, soit 1,05 s après le dernier coup du sort. Avant : 0,32 s visible à la Fonderie, sans annonce.
+
+## Facile : la P3 garde ses deux parties
+Décision de Kevin du 19 décembre : la phase III a deux parties dans tous les modes. En Facile, le Colosse se relève donc au Clocher, en version raccourcie :
+- il retrouve 6 PV (`DIFFS.easy.life2`), au lieu de toute sa vie ;
+- séries raccourcies (`DIFFS.easy.cut3` : grêle à 3 blocs, charge sans geyser, 2 ondes) ;
+- une seule rage, toujours le râle (un sort par série), jamais de second coup de queue.
+La première partie garde les 8 PV communs du Facile (`LB.BOSS_DIFF`, non modifié).

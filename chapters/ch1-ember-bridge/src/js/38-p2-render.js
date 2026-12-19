@@ -187,6 +187,7 @@ function drawWing(S,ang,sc,col,wo0,fire,side){
 const fdE=u=>es(clamp01(u));
 const FD_S=.85;            /* échelle de pose : le cœur du Colosse reste à (Q.bx-17, Q.by), comme les cibles du jeu */
 const FD_HAM={P:[94,-256],a:-62,g:50,wN:0,wF:0,s:1,r:1}; /* masse dans le dos, boule en bandoulière */
+const Q_FEU=[-32,-26];   /* gueule du Colosse, d'où part la boule de feu (depuis Q.bx, Q.by) */
 const QR={q:null,kind:'',cr:0,rg:0,cnO:null,geo:null,front:null,coeur:null};
 /* courbe par morceaux, adoucie : K = [[temps, valeur], ...] */
 function fdKv(x,K){if(x<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(x<=K[i][0])return K[i-1][1]+(K[i][1]-K[i-1][1])*fdE((x-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[K.length-1][1]}
@@ -556,7 +557,7 @@ function drawHits2(){
     }else if(h.k==='fire'){
       /* boule de feu (Difficile) : même style que les tornades, aplats découpés ; annoncée à la gueule (FEU.tell) par une étoile qui grandit, puis vol (FEU.fly) */
       if(d<-(FEU.tell+FEU.fly)||d>.04)continue;
-      const s0=[Q.bx-62,Q.by-98];
+      const s0=[Q.bx+Q_FEU[0],Q.by+Q_FEU[1]];
       if(d<-FEU.fly){const g=clamp01((d+FEU.tell+FEU.fly)/FEU.tell);COLFX.etoile(ctx,s0[0],s0[1],10+36*g,10,tt*7,'#ff9a35',.5);COLFX.etoile(ctx,s0[0],s0[1],(10+36*g)*.5,8,-tt*9,'#ffe08a',.55);continue}
       const u=clamp01((d+FEU.fly)/FEU.fly),e0=[QH[0]+26,QH[1]-2],pos=lerp2(s0,e0,u);
       for(let i=5;i>=1;i--){const q=lerp2(s0,e0,Math.max(0,u-i*.06));ctx.fillStyle='rgba(255,150,50,'+(.34-i*.05)+')';ctx.beginPath();ctx.arc(q[0],q[1],15-i*2,0,6.283);ctx.fill()}

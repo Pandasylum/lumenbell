@@ -6,11 +6,11 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
 /* Difficulté. m : multiplicateur des fenêtres de blocage et d'esquive ; bd : PV du Colosse et PV où partent ses rages, de LB.BOSS_DIFF (shared/js/18-boss-diff.js : hp, hp3, rages, rages3) ;
    jets : jets de feu de la Fureur ; fury : PV du Colosse → type de fureur en phase I ; les repères de la jauge du Colosse sont calculés
    depuis les rages (LB.rageHp, LB.hud.marks) ; l'aide visuelle est disponible partout sauf en Épreuve (LB.help) ;
-   easy : aides et allègements, repères en cercle, pas de seconde vie en phase III (la foudre mène droit à la vraie fin) ;
+   easy : aides et allègements, repères en cercle, seconde vie de la phase III raccourcie (life2 : PV qu'il y retrouve ; cut3 : coups gardés par sort au Clocher ; une seule rage, sans coup de queue en plus) ;
    hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie, seconde vie du Clocher : FEU), rages propres à la seconde vie du Clocher ;
    fm : fenêtre du souffle ; fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
 const DIFFS={
-  easy:{jets:2,easy:true,fury:{4:5,1:1}},
+  easy:{jets:2,easy:true,fury:{4:5,1:1},life2:6,cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
   hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };

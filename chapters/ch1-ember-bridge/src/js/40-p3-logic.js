@@ -103,9 +103,9 @@ function rUlt(lv){
     if(lv===55)return rLaunch('whip',{ult:'danse',lv:55,n:4});
     return rLaunch('waves',{ult:'dernier',lv:1,chain:['roar','charge'],fixed:true});
   }
-  const u=(R.healed?['rale','fureur','embrasement']:['rale'])[R.healed?Math.floor(Math.random()*3):0];
+  const u=(R.healed&&!DIFF.easy?['rale','fureur','embrasement']:['rale'])[R.healed&&!DIFF.easy?Math.floor(Math.random()*3):0];   /* Facile : le râle seul, un sort par série */
   if(lv===55)R.rage=Math.min(R.healed?3:2,Math.max(1,R.rage)+1); /* rage à 5 PV (Difficile) : un coup de queue de plus */
-  else if(lv===5&&u==='rale'&&R.stacked!==R.cycle){R.stacked=R.cycle;R.rage=Math.min(2,R.rage+1)}
+  else if(lv===5&&u==='rale'&&R.stacked!==R.cycle&&!(DIFF.easy&&R.rage)){   /* Facile : jamais de second coup de queue */R.stacked=R.cycle;R.rage=Math.min(2,R.rage+1)}
   else if(!R.rage)R.rage=1;
   rLaunch(rPickFrom(R.healed?allPool():BASE),{ult:u,lv});
 }
@@ -120,8 +120,8 @@ function rLaunch(kind,opts){
   let d=(DIFF.hard&&R.healed&&RATKH[kind])||RATK[kind];if(d.gen)d=Object.assign({},d,d.gen(opts));
   const b=R.boss,u=opts&&opts.ult?ULT[opts.ult]:null,off=u?u.off:0,hits=[];
   if(u)u.pre.forEach(h=>hits.push({k:h.k,at:h.at,pre:!!h.pre,ok:null,done:false}));
-  /* Facile : grêle de braise réduite à 3 blocs, la charge ne finit pas par un geyser */
-  const src=DIFF.easy?(kind==='avalanche'?d.hits.slice(0,3):kind==='charge'?d.hits.slice(0,2):d.hits):d.hits;
+  /* Facile : séries raccourcies (DIFFS.easy.cut3 : grêle à 3 blocs, charge sans geyser, 2 ondes) */
+  const src=DIFF.cut3&&DIFF.cut3[kind]?d.hits.slice(0,DIFF.cut3[kind]):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
   /* Difficile, seconde vie : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
   const feu=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&FEU.p3.includes(kind)&&!R.feu&&Math.random()<FEU.p;if(!(opts&&(opts.ult||opts.carry)))R.feu=feu;
@@ -182,7 +182,7 @@ function startFinale(){
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
   pendingLore=false;el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
-  Q=null;R=rNew();R.apercu=true;R.healed=!DIFF.easy;R.u1=true;R.bhp=0;BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
+  Q=null;R=rNew();R.apercu=true;R.healed=true;R.u1=true;R.bhp=0;BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
   startFinale();hud()}
 function rDamage(k,c){
   if(k==='bolt'){
@@ -193,7 +193,7 @@ function rDamage(k,c){
     snd('impact-lourd-c1',.9,{rate:.8});snd('tintement-c1',.5,{rate:1.8,layer:true});
     if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
     if(R.bhp<=LB.BOSS_RULES.finalHp){
-      if(!R.healed&&!DIFF.easy){ /* Facile : pas de seconde vie, la vraie fin suit directement (la fausse fin est supprimée, 1er novembre) */
+      if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.life2) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
         qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
         R.boss.s='heal';R.boss.t=0;say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
@@ -251,7 +251,7 @@ function rBoss(dt){
       if(t>=.5&&!b.ro){b.ro=true;roar(true);R.shake=reduce?0:12;R.flash=.5}
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
-        const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
+        const n=Math.min((DIFF.life2||DIFF.bd.hp3)-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n){R.bhp++;snd('tintement-c1',.5,{rate:1+R.bhp*.12,layer:true})}
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
