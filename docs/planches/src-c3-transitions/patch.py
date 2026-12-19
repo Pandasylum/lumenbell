@@ -19,3 +19,17 @@ rep("kn=EIO(win(uu,.9,1.9));","kn=EIO(win(uu,TRZ.on?1.2:.9,TRZ.on?2.9:1.9));")
 rep("drop=ko?EIO(win(uu,1.25,1.95)):0;","drop=ko?EIO(win(uu,TRZ.on?2.1:1.25,TRZ.on?3.1:1.95)):0;")
 # --- P3 : le réveil (la souche sort de terre d'un seul mouvement) ---
 rep("const rise=430*(1-ez(pg(lt,RV.rise0,RV.rise1))),","const rise=TRZ.on?TRZ.rise(lt,RV):430*(1-ez(pg(lt,RV.rise0,RV.rise1))),")
+# ===== retours de Kevin (19 déc.) =====
+# --- P1 chute : ils tombent avec l'onde de choc du dôme (plus de délai) ---
+rep("S.fall[i]=gt+E.boom+(SL[i].x-hx)/E.speed","S.fall[i]=gt+E.boom+(TRZ.on?TRZ.fallD(SL[i].x-hx,E):(SL[i].x-hx)/E.speed)")
+# --- P2 : du volume dans la masse (butte à trois tons, liseré de lune, ombre portée de chaque égaré, lointains voilés) ---
+rep("X.lineTo(940,GY+12);X.closePath();X.fillStyle='#120c07';X.fill();","X.lineTo(940,GY+12);X.closePath();X.fillStyle='#120c07';X.fill();if(TRZ.on)TRZ.moundVol(X,P,GY);")
+rep("X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;","X.scale(s*(E.m===1?1:lerp(1,E.m,clp(q*6,0,1))),s);HZ=0;if(TRZ.on){TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}")
+rep("X.rotate(sd*.14*split);X.scale(1,1-.55*split);","X.rotate(sd*(TRZ.on?.42:.14)*split);X.scale(1,1-(TRZ.on?.2:.55)*split);")
+# --- P3 : souche vers cerf, nouvelle version (la ramure rentre dans la souche, le cerf force la fente et se hisse dehors) ---
+rep("function emergence(c,lt,T,ts,base){","function emergence(c,lt,T,ts,base){if(TRZ.on)return TRZ.emerge(c,lt,T,ts,{drawStump,stumpPose,chunks,DEBRIS,SPLIT_T,stag,W,CY});")
+rep("const S=stumpPose({t:T,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1},","const S=stumpPose({t:T,antRise:TRZ.on?TRZ.antSink(lt,ts):0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1},")
+# les égarés hissés ne sont plus des silhouettes rigides : ils se cambrent, lèvent les bras, passent devant (un peu plus grands à mi-course)
+rep("rage:rgm,raise:rz,reach:((E.reach||0)","rage:rgm,raise:Math.max(rz,TRZ.on&&f?TRZ.hoist(q)*.85:0),reach:((E.reach||0)")
+rep("spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,","spk:lerp(.12,.35,q),lie,bow:TRZ.on&&f?-.32*TRZ.hoist(q):0,nod:lie*.5,")
+rep("HZ=0;if(TRZ.on){TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}","HZ=0;if(TRZ.on){if(f){const z=1+.14*TRZ.hoist(q);X.scale(z,z)}TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}")

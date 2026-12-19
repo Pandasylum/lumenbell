@@ -10,7 +10,7 @@ const PL=(()=>{
   const M=[
     ['Phase I · les égarés',[['p1in','Entrée'],['p1re','Renforts'],['p1ko','Chute']]],
     ['Phase II · le chef',[['p2in','Entrée'],['p2ko','Chute']]],
-    ['Phase III · souche et cerf',[['p3in','Entrée'],['p3tr','Souche → cerf (modèle, inchangé)'],['p3ko','Chute']]]];
+    ['Phase III · souche et cerf',[['p3in','Entrée'],['p3tr','Souche → cerf'],['p3ko','Chute']]]];
   const bar=document.createElement('div');bar.id='plBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Rejouer</button><button data-m="r">Ralenti ×½</button><button data-m="f">Figer</button><button data-m="x">Masquer</button></div>'+
     M.map(([n,L])=>'<div><span>'+n+'</span>'+L.map(([id,t])=>'<button data-g="'+id+'">'+t+'</button>').join('')+'</div>').join('');
@@ -23,7 +23,7 @@ const PL=(()=>{
   const G={
     p1in(){startRun('normal',true)},
     p1re(){enJeu(1);const my=run;setTimeout(()=>{if(my===run&&S.mode==='play'){S.ga=1;arrive(1)}},900)},
-    p1ko(){enJeu(1);S.arr=S.arr.map(()=>-99);const my=run;setTimeout(()=>{if(my!==run||S.mode!=='play')return;const E=SP.p1.end;S.th=[];S.ser=null;S.cnt=null;S.bossHp=0;hud();S.mode='ko';S.koT=gt;for(let i=0;i<9;i++)S.fall[i]=gt+E.boom+(SL[i].x-HXF)/E.speed},900)},
+    p1ko(){enJeu(1);S.arr=S.arr.map(()=>-99);const my=run;setTimeout(()=>{if(my!==run||S.mode!=='play')return;const E=SP.p1.end;S.th=[];S.ser=null;S.cnt=null;S.bossHp=0;hud();S.mode='ko';S.koT=gt;for(let i=0;i<9;i++)S.fall[i]=gt+E.boom+(TRZ.on?TRZ.fallD(SL[i].x-HXF,E):(SL[i].x-HXF)/E.speed)},900)},
     p2in(){enterPhase(2,{first:true})},
     p2ko(){enJeu(2);const my=run;setTimeout(()=>{if(my!==run||S.mode!=='play')return;S.th=[];S.ser=null;S.cnt=null;S.bossHp=0;hud();S.mode='ko';S.koT=gt},900)},
     p3in(){enterPhase(3,{first:true})},
