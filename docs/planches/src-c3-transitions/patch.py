@@ -38,3 +38,58 @@ rep("HZ=0;if(TRZ.on){TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}","HZ=0;if(TRZ.o
 rep("X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,","X.restore();HZ=0;if(tz)TRZ.cocoon(i,gk,t,{X,SL,rib,eclats},1);if(lie>.3)el(Q.x-40*Q.s*lie,")
 # --- P1 chute : une onde de choc seule, plus de foudre ---
 rep("GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4);eclats(X,tgt[0],tgt[1],u-hit,26,","if(!(ult&&TRZ.on)){GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4)}if(!(ult&&TRZ.on))eclats(X,tgt[0],tgt[1],u-hit,26,")
+# ===== 3e tour (19 déc. 6 h 24) : métamorphose à vue. egareM = copie du dessin de l'égaré (FIN.egare) pilotée par o.mo (0 = villageois, 1 = égaré) =====
+_a=s.index("  function egare(o){");_b=s.index("  const ANT=['#2c2619'")
+_e=s[_a:_b]
+def er(x,y,n=1):
+  global _e
+  assert _e.count(x)==n,(x[:70],_e.count(x));_e=_e.replace(x,y)
+er("  function egare(o){","  function egareM(o){const MO=o.mo,ms=(a,b)=>{const v=Math.max(0,Math.min(1,(MO-a)/(b-a)));return v*v*(3-2*v)},gHem=ms(.08,.5),gCol=ms(.04,.6),gArm=ms(.22,.66),gClaw=ms(.42,.82),gP1=Math.max(.001,ms(.3,.52)),gP2=Math.max(.001,ms(.4,.62)),gP3=Math.max(.001,ms(.5,.72)),gTear=Math.max(.001,ms(.46,.7)),gHood=ms(.16,.56),gRoot=Math.max(.001,ms(.5,.9)),HEMX=74*(1-gHem),\n      grow=(cx,cy,g)=>{X.save();X.translate(cx,cy);X.scale(g,g);X.translate(-cx,-cy)},V3=VCL[(o.k||0)%3],hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mixc=(a,b,u)=>{const p=hx(a),q=hx(b);return'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*u)).join(',')+')'};")
+er("CL=CLO[k%5],SK=SKN[k%3];","CL0=CLO[k%5],CL=[mixc(V3[1],CL0[0],gCol),mixc(V3[0],CL0[1],gCol),mixc(V3[2],CL0[2],gCol)],SK=SKN[k%3];")
+# pieds en racines : ils sortent de sous la robe
+er("for(let f=0;f<2;f++){const fx=f?20:-15;for(let j=0;j<3;j++)vl([fx,-4],[fx-12-j*6,2+j],[fx-28-j*8-(f?0:6),3+j*2],9-j,1.2,f?BKF:BK,{n:6,rim:f?0:.3,sh:.3})}",
+   "for(let f=0;f<2;f++){const fx=f?20:-15;grow(fx,-2,Math.max(.001,gHem));for(let j=0;j<3;j++)vl([fx,-4],[fx-12-j*6,2+j],[fx-28-j*8-(f?0:6),3+j*2],9-j,1.2,f?BKF:BK,{n:6,rim:f?0:.3,sh:.3});X.restore()}")
+# main de l'arrière
+er("hand(hFar,[-1,.35+rs*-.5],17,[SK[0],SK[0],SK[1]],.8,0);","hand(hFar,[-1,.35+rs*-.5],17,[SK[0],SK[0],SK[1]],.8*lerp(.3,1,gClaw),0);")
+# racines du dos : elles poussent
+er("    for(let i=0;i<4;i++){const u=i/3,a=[14-u*6,-38-u*40],","    grow(12,-56,gRoot);for(let i=0;i<4;i++){const u=i/3,a=[14-u*6,-38-u*40],")
+er("      disc(e,1.5+2.6*rg,SAPH(.3+.6*rg))}","      disc(e,1.5+2.6*rg,SAPH(.3+.6*rg))}X.restore();")
+# la robe : longue jusqu'aux pieds, elle se déchire en remontant
+er("hem.push([-28+i*8.6,4+(i%2?10+RN(k+i)*8:-2)]);","hem.push([-28+i*8.6,4+HEMX+(i%2?10+RN(k+i)*8:-2)*gHem]);")
+er("poly([[16,-98],[34,-86],[38,-40],[32,4],[18,2],[21,-42]],CL[0]);","poly([[16,-98],[34,-86],[38,-40],[32,4+HEMX],[18,2+HEMX],[21,-42]],CL[0]);")
+er("poly([[-26,-88],[-15,-95],[-13,-52],[-19,-10],[-28,-6],[-24,-50]],CL[2]);","poly([[-26,-88],[-15,-95],[-13,-52],[-19,-10+HEMX],[-28,-6+HEMX],[-24,-50]],CL[2]);")
+er("line([[-26,-88],[-24,-50],[-28,-6]],WRM(.22),1.3);","line([[-26,-88],[-24,-50],[-28,-6+HEMX]],WRM(.22),1.3);")
+er("line([[34,-86],[38,-40],[32,4]],RIMc(.5),1.8);","line([[34,-86],[38,-40],[32,4+HEMX]],RIMc(.5),1.8);")
+er("poly([[x,-10],[x+3,-10],[x+2+RN(k+i+20)*3,2+(i%2?6:0)]],'rgba(0,0,0,.32)')}","poly([[x,-10],[x+3,-10],[x+2+RN(k+i+20)*3,2+HEMX+(i%2?6:0)]],'rgba(0,0,0,.32)')}")
+# la déchirure de la poitrine s'ouvre
+er("    poly([[-17,-76],[-5,-82],[5,-64],[1,-40],[-11,-31],[-20,-52]],'#0a0705');","    grow(-8,-58,gTear);poly([[-17,-76],[-5,-82],[5,-64],[1,-40],[-11,-31],[-20,-52]],'#0a0705');")
+er("    vein([[-12,-44],[-8,-39],[-9,-33]],.2+.7*rg*(.6+.4*b),1.2);","    vein([[-12,-44],[-8,-39],[-9,-33]],.2+.7*rg*(.6+.4*b),1.2);X.restore();")
+# l'écorce gagne : les trois plaques poussent l'une après l'autre
+er("    poly([[6,-102],[34,-94],[46,-62],[26,-50],[4,-72]],BK[1]);","    grow(25,-76,gP1);poly([[6,-102],[34,-94],[46,-62],[26,-50],[4,-72]],BK[1]);")
+er("    for(let q=0;q<3;q++)line([[13+q*8,-99+q*2.4],[16+q*8,-88+q*3]],'rgba(0,0,0,.4)',1.3);","    for(let q=0;q<3;q++)line([[13+q*8,-99+q*2.4],[16+q*8,-88+q*3]],'rgba(0,0,0,.4)',1.3);X.restore();")
+er("    poly([[18,-56],[38,-48],[36,-18],[18,-14],[12,-38]],BK[0]);","    grow(27,-34,gP2);poly([[18,-56],[38,-48],[36,-18],[18,-14],[12,-38]],BK[0]);")
+er("line([[18,-56],[38,-48],[36,-18]],RIMc(.42),1.5);","line([[18,-56],[38,-48],[36,-18]],RIMc(.42),1.5);X.restore();")
+er("    poly([[-26,-90],[-8,-102],[2,-92],[-10,-80]],BKL[1]);","    grow(-12,-92,gP3);poly([[-26,-90],[-8,-102],[2,-92],[-10,-80]],BKL[1]);")
+er("line([[-26,-90],[-8,-102],[2,-92]],RIMc(.32),1.4);","line([[-26,-90],[-8,-102],[2,-92]],RIMc(.32),1.4);X.restore();")
+# tête : plus petite au départ, cornes qui poussent, capuche de laine qui glisse en arrière et tombe
+er("X.save();X.translate(-22,-108);X.scale(1.22,1.22);X.rotate(-.34-nod);","X.save();X.translate(-22,-108);X.scale(.94+.28*gHood,.94+.28*gHood);X.rotate(-.34-nod);")
+er("    if(k%3===0){vl([6,-36],[10,-46],[16,-58],6,1,BKL,{n:5,rim:.5,rw:1});vl([0,-37],[0,-50],[-4,-60],5,1,BKL,{n:5,rim:.45,rw:1})}","    if(k%3===0){grow(3,-37,gP3);vl([6,-36],[10,-46],[16,-58],6,1,BKL,{n:5,rim:.5,rw:1});vl([0,-37],[0,-50],[-4,-60],5,1,BKL,{n:5,rim:.45,rw:1});X.restore()}")
+er("    eyeLeaf(-13.4,-13.2,2.5,1.7,eg*.9,rg);eyeLeaf(.6,-13.4,3.7,2.4,eg,rg);\n    X.restore();",
+   "    eyeLeaf(-13.4,-13.2,2.5,1.7,eg*.9,rg);eyeLeaf(.6,-13.4,3.7,2.4,eg,rg);\n    if(gHood<1){const hk=1-gHood;X.save();X.translate(20,2);X.rotate(1.25*gHood);X.scale(lerp(.55,1,hk),hk);X.translate(-20,-2);\n      poly([[-24,-36],[-10,-46],[8,-47],[24,-34],[29,-10],[24,10],[8,16],[-14,13],[-24,2],[-27,-14]],'#120c07');poly([[-22,-34],[-9,-44],[8,-45],[22,-33],[27,-10],[22,8],[8,14],[-13,11],[-22,1],[-25,-14]],'#463826');\n      poly([[8,-45],[22,-33],[27,-10],[22,8],[8,14],[12,-12]],'#2f2518');poly([[-22,-34],[-9,-44],[-2,-42],[-12,-28],[-22,-12],[-25,-14]],'#5e4c34');\n      poly([[-24,-20],[-20,-30],[-10,-33],[-2,-26],[-1,-8],[-8,4],[-20,2],[-25,-8]],'#1c130c');\n      if(hk>.5)poly([[-18,-15],[-13,-17],[-11,-13],[-16,-11]],EYE);X.restore()}\n    X.restore();")
+# bras de devant : court, puis il s'allonge ; la main devient une longue main de racines
+er("    const hN=[lerp(-62,-44,rs)-rc*128,","    let hN=[lerp(-62,-44,rs)-rc*128,")
+er("    vl([-20,-86],[eN[0]-8,eN[1]-14],eN,23,14,CL,{rim:.22,warm:.16,sh:.46,li:.22});","    {const AK=lerp(.55,1,gArm);hN=[-20+(hN[0]+20)*AK,-86+(hN[1]+86)*AK];eN=[-20+(eN[0]+20)*AK,-86+(eN[1]+86)*AK]}\n    vl([-20,-86],[eN[0]-8,eN[1]-14],eN,23,14,CL,{rim:.22,warm:.16,sh:.46,li:.22});")
+er("    {const q=bz(eN,mid,hN,.5),qc=bz(eN,mid,hN,.25);vl(eN,qc,q,17,11,BKL,","    if(gP2>.05){const q=bz(eN,mid,hN,.5),qc=bz(eN,mid,hN,.25);vl(eN,qc,q,17*gP2,11*gP2,BKL,")
+er("    hand(hN,[-1,.2+rs*-.6+rc*-.1],21,SK,1.1,.4);","    hand(hN,[-1,.2+rs*-.6+rc*-.1],21,SK,1.1*lerp(.28,1,gClaw),.4);")
+rep("  const ANT=['#2c2619'",_e+"  const ANT=['#2c2619'")
+rep("return{egare,chef,webRim,","return{egareM,egare,chef,webRim,")
+rep("const egareG=FIN.egare;","const egareG=o=>o.mo!=null?FIN.egareM(o):FIN.egare(o);")
+rep("egareG({t,k:i,beat:Bt,mouth:o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,","egareG({mo:tz?TRZ.mo(gk):null,t,k:i,beat:Bt,mouth:tz?TRZ.mouth(gk,Bt):o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,")
+
+# ===== 3e tour : la masse du chef en volume (tout le tas ombré d'un bloc) =====
+rep("mound(gather,t,rgm);EG.forEach((E,i)=>{if(!E.top)drawEg(E,i)});ch=drawChef(true);collar();EG.forEach((E,i)=>{if(E.top)drawEg(E,i)});binds(bind,t,rgm,Bs);X.restore()}",
+    "TRZ.volIn(X);mound(gather,t,rgm);EG.forEach((E,i)=>{if(!E.top)drawEg(E,i)});TRZ.volOut(X,GY,TRZ.volK(gather));ch=drawChef(true);TRZ.volIn(X);collar();EG.forEach((E,i)=>{if(E.top)drawEg(E,i)});TRZ.bindSh(X,bindPts,bind,TRZ.volK(gather));binds(bind,t,rgm,Bs);TRZ.volOut(X,GY,TRZ.volK(gather));X.restore()}")
+rep("mound(gather,t,rgm*(1-split));EG.forEach((E,i)=>drawEg(E,i));binds(bind,t,rgm*(1-split));collar();",
+    "mound(gather,t,rgm*(1-split));EG.forEach((E,i)=>drawEg(E,i));TRZ.bindSh(X,bindPts,bind,1-.45*split);binds(bind,t,rgm*(1-split));collar();TRZ.volShade(X,GY,1-.45*split);")
+rep("    [-1,1].forEach(sd=>{X.save();X.beginPath();const tear=y=>CXc","    TRZ.volIn(X);[-1,1].forEach(sd=>{X.save();X.beginPath();const tear=y=>CXc")
+rep("      X.restore()});\n    if(split<.6)eclats(X,CXc,GY-120","      X.restore()});TRZ.volEnd(X);\n    if(split<.6)eclats(X,CXc,GY-120")

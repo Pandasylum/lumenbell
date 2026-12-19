@@ -12,10 +12,10 @@ const TRZ=(()=>{
   const P1t=SP.p1,P2t=SP.p2,RVt=SP.p3a.reveil;
   const TB=[
     /* P1 entrée : racines .45 → .6, croissance .55 → 1.5 ; le reste glisse de 1,1 s ; la caméra glisse du Veilleur au cortège au lieu de sauter */
-    [P1t.intro,'roots',.5],[P1t.intro,'grow',2.1],[P1t.intro,'hum',[8.7,9.0,9.9]],[P1t.intro,'bars',[10,.7]],[P1t.intro,'dur',11.6],
+    [P1t.intro,'roots',.4],[P1t.intro,'grow',2.2],[P1t.intro,'hum',[8.7,9.0,9.9]],[P1t.intro,'bars',[10,.7]],[P1t.intro,'dur',11.6],
     [P1t.intro,'cam',[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.6,1.3,700,340],[10.2,1,480,270]]],
     /* P1 renforts : même durée totale (1,3 s), la croissance prend la place de la marche */
-    [P1t.arrive,'walk',.25],[P1t.arrive,'roots',.15],[P1t.arrive,'grow',.9],
+    [P1t.arrive,'walk',.22],[P1t.arrive,'roots',.12],[P1t.arrive,'grow',.96],
     /* P1 chute : ils tombent avec l'onde du dôme (fallD), la bascule est un peu plus longue pour être lue */
     [P1t.end,'lie',1.0],
     /* P2 entrée : la fusion dure 0,6 s de plus */
@@ -31,33 +31,24 @@ const TRZ=(()=>{
   const OLD=TB.map(([o,k])=>o[k]);
   const T={on:false,
     set(v){T.on=!!v;TB.forEach(([o,k,n],i)=>{o[k]=v?n:OLD[i]})},
-    /* ---- P1 : le villageois devient égaré, une vraie métamorphose en quatre temps, sans aucun fondu :
-       1. les racines sortent de terre et le ceinturent, anneau après anneau, des pieds à la tête ; il se débat, sa bougie s'éteint ;
-       2. le cocon de racines enfle et s'étire jusqu'à la taille d'un égaré (le villageois est dedans, on ne le voit plus) ;
-       3. le cocon craque du haut vers le bas : la tête, le bras, les racines du dos de l'égaré le percent, l'écorce vole en éclats ;
-       4. il se redresse, ses yeux s'allument. ---- */
-    G1:.3,G2:.52,G3:.84,
-    pod(g){const a=sm(g/T.G1),b=sm((g-T.G1*.7)/(T.G2-T.G1*.7));return{h:mix(132,214,b),w:mix(30,60,b),up:a}},
-    rings(K,i,g,t,top){const Q=K.SL[i],s=Q.s,P=T.pod(g),n=21,cx=Q.x-14,sh=Math.sin(t*38+i)*1.6*(g<T.G2?1:0),COL=['#3a2c1a','#2a2014','#1f160d','#33261a'];
-      for(let k=0;k<n;k++){const u=(k+.5)/n;if(u>P.up||u>top)break;const born=sm((P.up-u)*n/2.2),y=Q.y-u*P.h*s,w=P.w*s*(.46+.66*Math.sin(Math.pow(u,.85)*Math.PI))*born,x=cx+sh*u+Math.sin(k*1.9+i)*3*s,
-          tl=(k%2?1:-1)*(5+3*Math.sin(k*2.7))*s,sag=(7+3*Math.cos(k*1.7))*s,th=(10+3.5*Math.sin(k*2.1+i))*s*born,pt=v=>[x-w+2*w*v,y+tl*(v-.5)*2+Math.sin(v*Math.PI)*sag+Math.sin(v*9+k)*1.4*s-Math.pow(Math.abs(v-.5)*2,3)*6*s];
-        for(const d of[0,1]){const Pts=[];for(let j=0;j<=6;j++)Pts.push(pt(d?.5+j/12:.5-j/12));K.rib(Pts,th,2.5*s,COL[k%4],'rgba(206,214,170,.34)')}}},
+    /* ---- P1 : le villageois devient égaré À VUE (3e tour : ni fondu, ni cocon, ni trait de coupe). C'est le même corps qui change :
+       FIN.egareM (patch.py) est le dessin de l'égaré piloté par mo, de 0 (silhouette du villageois : petit, droit, robe de laine jusqu'aux pieds, capuche, bras court)
+       à 1 (l'égaré). Dans l'ordre : il se voûte et grandit ; la laine fonce et se déchire en remontant, les jambes et les pieds de racines sortent ;
+       la capuche glisse en arrière et tombe, le crâne d'écorce est dessous ; le bras s'allonge, la main devient une longue main de racines ;
+       les plaques d'écorce poussent l'une après l'autre, la poitrine se déchire ; les racines du dos jaillissent ; la mâchoire tombe, les yeux s'allument. ---- */
+    SK0:.6,
     arrival(i,a,t,K){if(a.u<0)return 0;const X=K.X,Q=K.SL[i],vs=Q.s*1.25,x0=Q.x-10,v1=a.u-a.wd-a.wt,v2=v1-a.r,g=c01(v2/a.g);
       if(a.u<a.wd){const q=c01(a.u/a.wd);K.villageois(X,x0+a.dx*(1-sm(q)),Q.y,vs,t,{k:i,ph:a.u*7,a:c01(a.u/.3)});return 0}
-      if(v2<0){const r=sm(v1/a.r);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:v1<0?0:r,grab:v1<0?0:.25*r});return 0}
-      K.puff(Q.x-30,Q.y,c01(g*1.3),Q.s*1.2);K.puff(Q.x+10,Q.y,c01(g*1.5-.1),Q.s*.9);
-      if(g<T.G2){const st=sm(g/T.G1),sq=Math.sin(t*34+i)*2.2*st;
-        if(g<T.G1*1.25){X.save();X.translate(x0+sq,Q.y);X.scale(1+.06*st,1+.12*st);X.translate(-x0,-Q.y);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:1,grab:.25+.5*st});X.restore()}
-        T.rings(K,i,g,t,1);return 0}
-      return g},
-    cocoon(i,g,t,K){if(g>=T.G3+.12)return;const Q=K.SL[i],pe=sm((g-T.G2)/(T.G3-T.G2)),top=1-pe;
-      T.rings(K,i,T.G2,t,top);
-      const P=T.pod(T.G2),y=Q.y-top*P.h*Q.s;for(let k=0;k<3;k++){const v=(g-T.G2-k*.08)*2.6;if(v>0&&v<.8)K.eclats(K.X,Q.x-14+(k-1)*18*Q.s,y+k*14*Q.s,v,9,['#2a2014','#3a2c1a','#1f160d','#4a3a22'],230,41+i*7+k,Q.y+4)}},
-    clip(){},
-    sk:g=>mix(.93,1,back((g-T.G2)/.3)),
-    spk:g=>mix(.08,1,back((g-T.G2-.05)/.3)),
-    bow:g=>.3*(1-sm((g-T.G2-.08)/.34)),
-    eyes:g=>sm((g-.82)/.18),
+      if(v2<0){const r=sm(v1/a.r);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:0,grab:.5*r,noCandle:r>.5});return 0}
+      K.puff(Q.x-30,Q.y,c01(g*1.3),Q.s*1.2);
+      return Math.max(g,.001)},
+    cocoon(){},clip(){},
+    mo:g=>c01(g/.92),
+    sk:g=>mix(T.SK0,1,eio(g/.8))*(1+.035*Math.sin(c01((g-.8)/.2)*Math.PI)),
+    spk:g=>mix(.3,1,back((g-.55)/.4)),
+    bow:g=>-.2*(1-sm(g/.3))+.2*Math.sin(c01((g-.15)/.7)*Math.PI),
+    eyes:g=>sm((g-.8)/.2),
+    mouth:(g,Bt)=>sm((g-.62)/.2)*(g>.95?Bt:1),
     /* ---- P1 : la chute. Les genoux plient, puis il bascule comme un arbre (lent, puis de plus en plus vite) ; ses yeux s'éteignent en tombant. ---- */
     lie(p,d){const w=c01(p/d);if(w<.1)return .35*(1-Math.pow(1-w/.1,2));const A=Math.pow((w-.1)/.9,1.45);return .35+.65*(1-Math.cbrt(1-A))},
     /* l'onde part du bord du dôme chargé (r1) : ceux qui sont dessous tombent à l'explosion même, les autres à son passage */
@@ -73,6 +64,22 @@ const TRZ=(()=>{
       band(1,n-1,0,.46,'#1c140b');band(Math.round(n*.5),n-2,0,.13,'#2b2215');
       X.strokeStyle='rgba(222,228,190,.5)';X.lineWidth=1.8;X.lineJoin='round';X.beginPath();for(let i=Math.round(n*.34);i<=n-1;i++){i===Math.round(n*.34)?X.moveTo(P[i][0],P[i][1]):X.lineTo(P[i][0],P[i][1])}X.stroke();
       X.fillStyle='rgba(0,0,0,.4)';X.beginPath();X.ellipse(715,GY+10,236,13,0,0,6.2832);X.fill()},
+    /* 3e tour : la masse du chef en VOLUME. Tout le tas (butte, égarés, chef, ronces) est dessiné seul sur la toile, puis ombré d'un bloc comme une seule boule :
+       grand plan d'ombre net côté sol et côté Veilleur, plan clair étroit côté lune, assise sombre au sol, ombre portée de chaque ronce. Aplats nets, aucun halo. Au code : à cuire en calque. */
+    volK:q=>sm((q-.55)/.45),
+    volIn(X){if(!T.on)return;const c=X.canvas;let B=T._B;if(!B||B.width!==c.width||B.height!==c.height){B=T._B=document.createElement('canvas');B.width=c.width;B.height=c.height}
+      const g=B.getContext('2d');g.clearRect(0,0,B.width,B.height);g.drawImage(c,0,0);X.save();X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,c.width,c.height);X.restore()},
+    bindSh(X,pts,g,k){if(!T.on||g<=0||k<=0)return;X.save();X.globalCompositeOperation='source-atop';X.lineCap='round';X.lineJoin='round';
+      for(let i=0;i<3;i++){const Q=pts(i).slice(0,Math.floor(16*g+1e-6)+1);if(Q.length<2)continue;X.strokeStyle='rgba(4,7,5,'+.5*k+')';X.lineWidth=13-i*2;X.beginPath();Q.forEach((p,j)=>j?X.lineTo(p[0]-3,p[1]+9-i):X.moveTo(p[0]-3,p[1]+9-i));X.stroke()}X.restore()},
+    volOut(X,GY,k){if(!T.on)return;T.volShade(X,GY,k);T.volEnd(X)},
+    volEnd(X){if(!T.on)return;X.save();X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='destination-over';X.drawImage(T._B,0,0);X.restore()},
+    volShade(X,GY,k){if(!T.on)return;const cx=715,cy=GY-84;X.save();
+      if(k>0){X.globalCompositeOperation='source-atop';
+        const cres=(dx,dy,rx,ry,col)=>{X.beginPath();X.rect(380,GY-176,680,202);X.ellipse(cx+dx,cy+dy,rx,ry,0,0,6.2832);X.fillStyle=col;X.fill('evenodd')};
+        cres(-58,-66,250,236,'rgba(5,10,9,'+.36*k+')');cres(-104,-112,262,252,'rgba(4,8,7,'+.3*k+')');
+        X.save();X.beginPath();X.rect(380,GY-200,680,226);X.clip();X.beginPath();X.ellipse(cx+6,cy,246,226,0,0,6.2832);X.ellipse(cx-12,cy+34,244,226,0,0,6.2832);X.fillStyle='rgba(216,224,178,'+.17*k+')';X.fill('evenodd');X.restore();
+        const lg=X.createLinearGradient(0,GY-34,0,GY+12);lg.addColorStop(0,'rgba(3,6,4,0)');lg.addColorStop(1,'rgba(3,6,4,'+.62*k+')');X.fillStyle=lg;X.fillRect(380,GY-34,680,50)}
+      X.restore()},
     /* chaque égaré pose une ombre mate sur ce qu'il recouvre ; ceux du haut, plus loin, sont un peu voilés */
     egShadow(X,q,split,E){if(E.top||E.to[1]>480)return;const a=.55*sm((q-.6)/.4)*(1-(split||0));if(a<=0)return;X.save();X.translate(16,12);X.fillStyle='rgba(3,5,2,'+a+')';X.beginPath();X.ellipse(-8,-92,44,96,0,0,6.2832);X.fill();X.restore()},
     egHz:(E,q)=>q*c01((.86-E.to[3])/.26)*.42,

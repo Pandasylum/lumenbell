@@ -12,7 +12,7 @@ const PL=(()=>{
     ['Phase II · le chef',[['p2in','Entrée'],['p2ko','Chute']]],
     ['Phase III · souche et cerf',[['p3in','Entrée'],['p3tr','Souche → cerf'],['p3ko','Chute']]]];
   const bar=document.createElement('div');bar.id='plBar';
-  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Rejouer</button><button data-m="r">Ralenti ×½</button><button data-m="f">Figer</button><button data-m="x">Masquer</button><span style="min-width:0">v3</span></div>'+
+  bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Rejouer</button><button data-m="r">Ralenti ×½</button><button data-m="f">Figer</button><button data-m="x">Masquer</button><span style="min-width:0">v4</span></div>'+
     M.map(([n,L])=>'<div><span>'+n+'</span>'+L.map(([id,t])=>'<button data-g="'+id+'">'+t+'</button>').join('')+'</div>').join('');
   const st=document.createElement('style');st.textContent='#plBar{position:fixed;left:6px;bottom:6px;z-index:99999;display:flex;flex-direction:column;gap:3px;opacity:.94;font:12px/1 system-ui,sans-serif;max-width:calc(100vw - 12px)}#plBar div{display:flex;flex-wrap:wrap;gap:3px;align-items:center}#plBar span{color:#cdd;background:#0b0d16cc;padding:7px 6px;border-radius:4px;min-width:150px}#plBar button{font:inherit;padding:7px 9px;border:1px solid #556;border-radius:4px;background:#0b0d16cc;color:#cdd;cursor:pointer}#plBar button.on{background:#e8ecf8;color:#111;border-color:#fff}#plBar button.run{background:#d9a23c;color:#111}#plBar.min div:not(:first-child),#plBar.min button:not([data-m=x]){display:none}#skip{display:none!important}';
   document.head.appendChild(st);document.body.appendChild(bar);
