@@ -243,3 +243,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, décors refaits : le pont a du volume (on voit le dessus du tablier, le Veilleur et le Colosse se battent au milieu), des oiseaux passent, la fumée monte des cheminées, les fanions claquent. Même pont dans le menu.
 - Fonderie : le four flambe, les stalactites gouttent dans la lave, un wagonnet passe au fond. Clocher : beffroi derrière le parapet, pics et mer de nuages au loin, la cloche se balance et son battant suit, les corbeaux s'envolent quand elle sonne.
 - Chapitre III : les boss gagnent en volume et en menace. Égarés au visage creusé, chef aux ramures d'os et au masque de crâne, souche et cerf plus contrastés sous la lune.
+- Chapitre II, décors refaits : la salle des miroirs a un quai, un escalier et une galerie en volume, des reflets passent sur les miroirs. La cale est une vraie cale (membrures, échelle, tonneaux, hamac), on voit le large par la brèche.
+- Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
