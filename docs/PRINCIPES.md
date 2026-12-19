@@ -26,6 +26,7 @@ Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne 
   - Pauses habitées : entre deux attaques, et entre deux coups d'une même attaque, le boss prépare ou porte le coup (arme, vol, posture). Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
   - Temps forts communs (`LB.fx.temps`) : caméra resserrée quand le boss est touché et pendant un cri de rage, gerbe de braises au contre.
   - Pause entre deux attaques en Facile et Normal : 0,8 à 1,4 s (C1, les trois phases). Dynamiser ne touche jamais fenêtres, annonces ni dégâts.
+- Parfait et critique (Kevin, 19 déc. 2026, `docs/decisions/2026-12-19-parfait-critique.md`) : ils se voient et s'entendent sans un mot (`LB.parfait`). Un parfait laisse un éclat gardé en l'air ; une série entière en parfaits les envoie frapper le boss une seconde fois (2 PV). Une leçon ne compte jamais comme parfait.
 - Tout visuel nouveau : planche validée par Kevin avant le code (un lot par session). Vérifier à l'œil contre le C1, la salle des miroirs C2 et le décor C3 validé.
 - Aucun texte d'aide à l'écran. Tout texte en deux langues.
 

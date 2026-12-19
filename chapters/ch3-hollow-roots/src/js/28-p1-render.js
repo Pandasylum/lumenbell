@@ -386,7 +386,7 @@ function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)retu
   for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=i%2?'#3a2a1c':'#241a12';c.save();c.translate(x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t));c.rotate(t*6+i);c.fillRect(-z/2,-z/2,z,z*.8);c.restore()}
   if(t<.6){c.globalAlpha=1-t/.6;c.strokeStyle='#1a100a';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x-50,sol-1);c.quadraticCurveTo(x,sol+4-6*Math.sin(t*5),x+50*(.4+.6*ez(t/.3)),sol-1);c.stroke()}
   c.globalAlpha=1}
-function heroFeedback(t){const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
+function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
   const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5});
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;

@@ -16,6 +16,7 @@ function toIdle(){
 }
 
 function start(){
+  LB.parfait.reset();
   el.go2.hidden=true;el.table.hidden=true;
   if(RUN.on&&!R&&!Q&&G&&G.mode==='lost'){restartRun();return}
   if(pendingLore){pendingLore=false;paused=false;el.ov.hidden=true;ensureAudio();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();return}

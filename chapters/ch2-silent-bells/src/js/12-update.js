@@ -89,7 +89,7 @@ function closePat(){
    
     S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.dur+R_CNT.rest[vdk()];play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
-  }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt}   // series failed: the golden pieces hanging in the air fade out
+  }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out
 }
 
 

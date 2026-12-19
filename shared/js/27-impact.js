@@ -15,7 +15,7 @@ LB.impact=(()=>{
     for(let i=0;i<2;i++){const q=Math.min(1,Math.max(0,(d-i*.08)/.5));if(q>0&&q<1){c.strokeStyle='rgba(255,226,150,'+(1-q)+')';c.lineWidth=(7-i*3)*(1-q)+1;c.beginPath();c.ellipse(p[0],p[1],(30+150*q)*k,(20+90*q)*k,0,0,Math.PI*2);c.stroke()}}
     const r=rnd(311+(seed||0)*17);for(let i=0;i<T.shards*k;i++){const a=r()*Math.PI*2,v=(220+r()*300)*k,x=p[0]+Math.cos(a)*v*d,y=p[1]+Math.sin(a)*v*d*.8+520*d*d,z=(3+r()*6)*(1-d/T.life);
       c.fillStyle=i%3?(i%2?'#1e2116':'#3a2b19'):(i%2?'#ffd27a':'#fffbea');c.beginPath();c.moveTo(x+z,y);c.lineTo(x-z*.6,y+z*.7);c.lineTo(x-z*.4,y-z*.8);c.fill()}}
-  return{T,draw,
+  return{T,draw,star,
     shake:(d,k)=>bmp(d,.02,.45)*T.shake*(k||1),
     flash:(d,k)=>bmp(d,.015,.12)*T.flash*(k||1),
     stop:d=>{left=Math.max(left,d==null?T.stop:d)},
