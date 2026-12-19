@@ -259,4 +259,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I : la grande cloche, les piétinements, les chocs de pierre, la corne et les souffles de charge sonnent en vrais enregistrements ; Chapitre II : le bourdon du dôme aussi.
 - Chapitre I plus nerveux sans être plus dur : le Colosse ne reste plus planté entre deux attaques (il balance sa boule, plane, se ramasse), il repart plus vite sur le pont, et la caméra se resserre quand un contre le touche.
 - Clocher : après sa charge, le Colosse enfonce le pied et pousse lui-même le geyser hors des dalles.
+- Chapitre II plus vivant sans être plus dur : entre deux séries, la Voix glisse vers le Veilleur, l'Ancien se remonte cran par cran, les tentacules du Phare ondulent et la Sans-Fond respire.
+- Chapitre II : la caméra se resserre quand un contre touche le boss et pendant un cri de rage, comme au Chapitre I.
 - Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.
