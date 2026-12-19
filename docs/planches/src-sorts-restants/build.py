@@ -1,5 +1,6 @@
 # Planche « sorts restants » (C2 éclats de miroir de la Voix ; C3 bras de la rage de la masse, ronces du Semis) :
 # le vrai chapitre construit (site/chN/index.html = Avant) + cN.js (Après) + bar.js (comparateur).
+# Les accroches visent le jeu d'AVANT la PR 388 : reconstruire sur un site antérieur (les sorts sont en jeu depuis).
 # Usage : python3 build.py [dépôt] [dossier de sortie] [--cap]   (--cap : horloge pas à pas et __ev pour capturer, jamais dans la planche livrée)
 import sys,pathlib
 a=[x for x in sys.argv[1:] if not x.startswith('--')];cap='--cap' in sys.argv

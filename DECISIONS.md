@@ -245,3 +245,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-19 · Boss du C3 : entrées, sorties et transitions refaites (métamorphose à vue des égarés, onde de choc sans foudre, masse en volume, cerf qui sort de la souche), validées sur planche : docs/decisions/2026-12-19-boss-c3-transitions.md
 - 2026-12-19 · Décors du C2 refaits en volume et vivants (salle des miroirs, cale, récifs), méthode du C1, validés sur planche : docs/decisions/2026-12-19-decors-c2-vivants.md
 - 2026-12-19 · Décors du C3 refaits en volume et vivants (un seul lieu qui change d'état par phase : parvis en fuite, tour à pans, village, muret, vie), validés sur planche : docs/decisions/2026-12-19-decors-c3-vivants.md
+- 2026-12-19 · Sorts restants du C2 et du C3 (éclats de miroir de la Voix en verre peint, bras-racines de la rage de la masse en volume, ronces du Semis), validés sur planche : docs/decisions/2026-12-19-sorts-restants.md

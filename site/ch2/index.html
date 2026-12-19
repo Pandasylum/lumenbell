@@ -2546,11 +2546,9 @@ function bg2(){
   salleVie();   // winch, ropes, drips (live)
   for(const b of MIR_MIST)if(b.y<400)mirMist(b);
   roomTick();   // the hall closes in (24-p1-boss.js): the mirrors count the rages
-  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const dk=false,ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;const cv=S.cine&&S.phase===2?CV.shard(si):null;   // cinematics of phase I (85-cine-voix.js): the mirrors light up, then go out one by one
+  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;const cv=S.cine&&S.phase===2?CV.shard(si):null;   // cinematics of phase I (85-cine-voix.js): the mirrors light up, then go out one by one
     ctx.save();ctx.globalAlpha*=ra*(cv?1-CINE_V.die.off*cv.off:1);ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);
-    g=s.g||(s.g=ctx.createLinearGradient(-s.s,-s.s,s.s,s.s),s.g.addColorStop(0,'rgba(225,248,245,.19)'),s.g.addColorStop(.5,'rgba(100,170,170,.05)'),s.g.addColorStop(1,'rgba(225,248,245,.14)'),s.g);
-    ctx.fillStyle=dk?'#05030a':g;ctx.beginPath();ctx.moveTo(0,-s.s);ctx.lineTo(s.s*.6,0);ctx.lineTo(s.s*.1,s.s*.8);ctx.lineTo(-s.s*.5,s.s*.1);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=dk?'rgba(120,100,160,.35)':'rgba(235,252,250,.22)';ctx.lineWidth=1;ctx.stroke();roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
+    mirSalle(s.s);roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
   DEC.SALLE.sol(ctx);
   for(const b of MIR_MIST)if(b.y>=400)mirMist(b);
   drawHatch(S.hatchK||0);
@@ -3426,7 +3424,7 @@ function sinkGlow(t){
     if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK);
   if(t<CINE_P1.drop+CINE_P1.fall)return;const vp=voicePos(0),q=lanternPos(t,vp.x,vp.y-96),p=.5+.5*Math.sin(t*3.4);
   ctx.save();ctx.globalCompositeOperation='lighter';glow(q.x,q.y,60+20*p,'rgba(79,224,204,.9)',.35+.3*p);ell(q.x,q.y-1,2.5,4,`rgba(220,255,248,${.5+.4*p})`);ctx.restore()}
-function shard(x,y,s,a){ctx.save();ctx.translate(x,y);ctx.rotate(a*1.5);const g=ctx.createLinearGradient(-s,-s,s,s);g.addColorStop(0,'rgba(235,225,255,.75)');g.addColorStop(1,'rgba(90,70,140,.4)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s*.5,s*.2);ctx.lineTo(-s*.3,s*.7);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
+function shard(x,y,s,a){ctx.save();ctx.translate(x,y);ctx.rotate(a*1.5);mirLame(s*.8,0);ctx.restore()}
 
 const HARPOON_FX={stick:.75,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},rafter:[.5,.8],rdir:{x:-.35,y:.94},glow:34,lead:.35}};
 function bronze(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#0c1714');g.addColorStop(.38,'#3f7466');g.addColorStop(.55,'#2a5148');g.addColorStop(1,'#09120f');return g}
@@ -4037,14 +4035,51 @@ const GLC={};
 function glowC(x,y,r,rgb,a){if(a<=0||r<=0)return;let s=GLC[rgb];
   if(!s){s=GLC[rgb]=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${rgb},1)`);q.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=q;g.fillRect(0,0,64,64)}
   const o=ctx.globalAlpha;ctx.globalAlpha=o*a;ctx.drawImage(s,x-r,y-r,r*2,r*2);ctx.globalAlpha=o}
-let SHARD_SP=null;
-function shardSprite(){if(SHARD_SP)return SHARD_SP;const c=document.createElement('canvas');c.width=72;c.height=84;const g=c.getContext('2d'),s=34;g.translate(36,42);
-  const P=()=>{g.beginPath();g.moveTo(0,-s);g.lineTo(s*.5,-s*.1);g.lineTo(s*.14,s*.85);g.lineTo(-s*.46,s*.18);g.closePath()};
-  g.lineJoin='round';P();g.strokeStyle='rgba(20,6,50,.75)';g.lineWidth=5;g.stroke();   // dark underlay: the shard stands out from any background
-  P();{const q=g.createLinearGradient(-s*.4,-s,s*.5,s*.85);q.addColorStop(0,'#ffffff');q.addColorStop(.38,'#9ff0ff');q.addColorStop(.72,'#c9a2ff');q.addColorStop(1,'#ff9ee0');g.fillStyle=q;g.fill()}
-  g.save();P();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.2,-s*.1);g.lineTo(-s*.12,s*.3);g.lineTo(-s*.46,s*.18);g.closePath();g.fill();g.restore();
-  P();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();   // clear edge
-  return SHARD_SP=c}
+const MIR_FX={verre:['#0e2f38','#25666c','#5fa6a4','#a6e3cc','#e4fff4'],tranche:'#06161c',voix:['#3a2a66','#7a5ab0','#c9a2ff','#f1e6ff'],
+  lame:[[0,-1.3],[.44,-.22],[.22,.72],[-.06,1.05],[-.4,.3],[-.3,-.38]],          
+  unite:1.3,vrille:7,                                                           
+  sillage:{long:3.1,large:.3,paillettes:3},                                      
+  plonge:{dx:58,dur:.3},                                                         
+  bris:{n:14,v:230,g:420,vie:.95,miroir:[5,11]},                                 
+  felure:[[[0,0],[6,-14],[2,-26],[9,-38]],[[0,0],[13,-3],[22,-10],[34,-8]],[[0,0],[9,11],[12,24],[20,34]],[[0,0],[-11,7],[-24,12],[-30,22]],[[0,0],[-10,-9],[-17,-22],[-28,-26]]],
+  salle:{a:[.42,.16,.2,.14,.5]}};                                                 
+let MIR_B=[];
+function mirP(P,col,k){k=k||1;ctx.fillStyle=col;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]*k,p[1]*k):ctx.moveTo(p[0]*k,p[1]*k));ctx.closePath();ctx.fill()}
+function mirL(P,col,w,k){k=k||1;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]*k,p[1]*k):ctx.moveTo(p[0]*k,p[1]*k));ctx.stroke()}
+function mirLame(u,fil){const T=MIR_FX,L=T.lame,V=T.verre;
+  mirL(L.concat([L[0]]),T.tranche,3.2,u);mirP(L.map(p=>[p[0]+.1,p[1]+.11]),T.tranche,u);mirP(L,V[2],u);
+  mirP([L[0],L[5],L[4],L[3],[.03,.12]],V[3],u);mirP([L[0],L[5],[-.02,-.3]],V[4],u);                 
+  mirP([L[1],L[2],[.05,.2]],T.voix[fil>0?1:0],u);mirP([L[2],L[3],[.03,.12],[.05,.2]],V[1],u);       
+  mirL([L[4],L[5],L[0]],V[4],1.2,u);
+  if(fil>0){const a=L[2],b=L[1],c=L[0],q=Math.min(1,fil)*2,P=[a,q<1?[lerp(a[0],b[0],q),lerp(a[1],b[1],q)]:b];if(q>1)P.push([lerp(b[0],c[0],q-1),lerp(b[1],c[1],q-1)]);
+    mirL(P,T.voix[2],2,u);mirL(P,T.voix[3],.8,u);
+    if(fil>=1){const e=u*.34,g=e*.22,y=c[1]*u;mirP([[0,y-e],[g,y-g],[e,y],[g,y+g],[0,y+e],[-g,y+g],[-e,y],[-g,y-g]],T.voix[3])}}}
+function mirDard(th,s){const T=MIR_FX,u=s*T.unite,parti=gt>=th.tl;
+  if(th.fly&&!parti){const kf=clamp((gt-th.t0)/th.fd,0,1);ctx.rotate((1-kf)*(1-kf)*T.vrille*(th.fi%2?-1:1))}   
+  if(parti&&!(th.done&&th.res==='hit')){const Z=T.sillage,p=clamp((gt-th.tl)/(th.ti-th.tl),0,1),l=u*(1+Z.long*Math.min(1,p*1.6)),w=u*Z.large;
+    mirP([[-w,u*.5],[w*.8,u*.6],[0,l]],'rgba(95,166,164,.42)');mirP([[-w*.5,u*.5],[w*.2,u*.6],[-w*.2,l*.78]],'rgba(228,255,244,.62)');
+    for(let i=0;i<Z.paillettes;i++){const q=((gt*2.6+i/Z.paillettes+th.fi*.37)%1),y=u*.8+(l-u*.4)*q,x=(i%2?1:-1)*w*(1.1+q),e=2.6*(1-q);mirP([[x,y-e],[x+e*.6,y],[x,y+e],[x-e*.6,y]],'rgba(228,255,244,'+(.8*(1-q))+')')}}
+  mirLame(u,parti?1:(th.vk||0))}
+function mirPlonge(th,o,tx,ty){const Z=MIR_FX.plonge;if(th.vp==null){const p=clamp((th.okT-th.tl)/(th.ti-th.tl),0,1);th.vp=[lerp(o.x,tx,ein(p)),lerp(o.y,ty,ein(p))];th.vlx=tx+Z.dx}
+  const u=clamp((gt-th.okT)/Z.dur,0,1),x=lerp(th.vp[0],th.vlx,u),y=lerp(th.vp[1],GY+3,u*u);
+  return{x,y,a:u<1?1:0,ang:Math.atan2((GY+3-th.vp[1])*2*u+1e-3,th.vlx-th.vp[0])}}
+function mirCasse(x,y,n,v){let s=(x*13+y*7|0)+11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<(n||MIR_FX.bris.n);i++)MIR_B.push({x,y,t:gt,a:r()*Math.PI*2,v:(v||MIR_FX.bris.v)*(.35+r()*.65),s:MIR_FX.bris.miroir[0]+r()*(MIR_FX.bris.miroir[1]-MIR_FX.bris.miroir[0]),w:(r()-.5)*14,c:i%4})}
+function mirMorceaux(){const Z=MIR_FX.bris,V=MIR_FX.verre;MIR_B=MIR_B.filter(q=>gt-q.t<Z.vie&&gt>=q.t);
+  for(const q of MIR_B){const u=gt-q.t,x=q.x+Math.cos(q.a)*q.v*u*(1-.45*u),y=q.y+Math.sin(q.a)*q.v*u*(1-.45*u)+Z.g*u*u;if(y>GY+2)continue;
+    ctx.save();ctx.globalAlpha*=clamp((Z.vie-u)/.25,0,1);ctx.translate(x,y);ctx.rotate(q.a+q.w*u);const s=q.s*(1-.3*u),P=[[0,-s],[s*.55,s*.5],[-s*.5,s*.35]];
+    mirP(P.map(p=>[p[0]+1,p[1]+1.2]),MIR_FX.tranche);mirP(P,q.c===3?MIR_FX.voix[1]:V[1+q.c]);mirP([P[0],P[2],[0,s*.1]],V[3]);mirL([P[2],P[0]],V[4],1);ctx.restore()}}
+function mirFelures(x,y,k){if(k<=0)return;const T=MIR_FX;ctx.save();ctx.translate(x,y);
+  T.felure.forEach((F,i)=>{const q=clamp(k*1.25-i*.06,0,1)*(F.length-1),P=[F[0]];for(let j=1;j<F.length;j++){const w=clamp(q-(j-1),0,1);if(w<=0)break;P.push([lerp(F[j-1][0],F[j][0],w),lerp(F[j-1][1],F[j][1],w)])}
+    if(P.length<2)return;mirL(P,T.tranche,3.2);mirL(P,T.voix[1],1.8);mirL(P,T.verre[4],.9);
+    if(q>1.4){const a=F[1],b=F[2],w=clamp(q-1.4,0,1),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=[m[0]+(b[1]-a[1])*.5*w,m[1]-(b[0]-a[0])*.5*w];mirL([m,e],T.tranche,2.4);mirL([m,e],T.verre[4],.8)}});
+  const e=5*k;mirP([[0,-e],[e*.7,0],[0,e],[-e*.7,0]],T.voix[2]);ctx.restore()}
+const MIR_FORME=[[0,-1],[.62,-.15],[.28,.8],[-.3,.62],[-.55,.05]];
+function mirSalle(s){const F=MIR_FORME,A=MIR_FX.salle.a;
+  mirP(F.map(p=>[p[0]+.06,p[1]+.08]),'rgba(6,22,28,'+A[0]+')',s);mirP(F,'rgba(95,166,164,'+A[1]+')',s);
+  mirP([F[0],F[4],F[3],[.02,.12]],'rgba(166,227,204,'+A[2]+')',s);mirP([[-.2,-.62],[.02,-.78],[-.22,.5],[-.4,.36]],'rgba(228,255,244,'+A[3]+')',s);
+  mirL([F[3],F[4],F[0]],'rgba(228,255,244,'+A[4]+')',1.2,s);mirL([F[0],F[1],F[2]],'rgba(6,22,28,.4)',1,s)}
+function mirAllume(si,m,a){if(a<=0)return;const s=SHARDS[si],F=MIR_FORME;ctx.save();ctx.globalAlpha*=a;ctx.translate(m.x,m.y);ctx.rotate(s.r+rt*s.v);
+  mirP(F,'rgba(122,90,176,.55)',s.s);mirP([F[0],F[F.length-1],[.02,.1]],'rgba(201,162,255,.5)',s.s);mirL(F.concat([F[0]]),MIR_FX.voix[3],1.6,s.s);ctx.restore()}
 const ORB_MENACE={n:9,in:1.05,out:1.7,spin:2.6,open:.6,ease:1.45,jitter:1.6,wisps:6,spd:{slow:.7,normal:1,fast:1.5}};
 function orbMenace(x,y,r,ty,ill,open,ang,al){if(al<=0)return;const Z=ORB_MENACE,OT=SP.orb.type[ty||'normal'],rg=OT.col.match(/\d+,\d+,\d+/)[0],sp=gt*Z.spin*(Z.spd[ty||'normal']||1);
   ctx.save();ctx.globalAlpha*=al;
@@ -4074,17 +4109,16 @@ function tearWave(x,h,ill,al,t){if(al<=0||h<4)return;const sc=h/100,d=ill?-1:1;c
   for(let i=0;i<9;i++){const u=i/8;glassShard(75-u*110+Math.sin(t*11+i)*3,-100*(.82+Math.sin(u*Math.PI)*.3)+Math.cos(t*9+i*2)*3,3.5+(i%3)*1.8,-.9+u*.5+Math.sin(t*6+i)*.2,1)}
   for(let i=0;i<10;i++){const k=(t*1.8+i*.137)%1;glassShard(-100*(.35+k*.7)+(i%3)*9,-100*(.95+(i%4)*.1)+k*k*105,3+(i%2)*1.8,-.6+k*3,1-k*.5)}
   ctx.restore()}
-function craquelure(x,y,k){if(k<=0)return;ctx.save();ctx.globalAlpha*=clamp(k,0,1);ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=2;
-  [[0,-34],[26,-8],[14,28],[-24,16],[-22,-20]].forEach(([dx,dy],i)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*.5+(i%2?5:-5),y+dy*.5);ctx.lineTo(x+dx,y+dy);ctx.stroke()});glowC(x,y,44,'200,160,255',.8);ctx.restore()}
+function craquelure(x,y,k){mirFelures(x,y,k)}
 function mirrorTells(){
   const lit={};
   for(const th of S.threats){if(th.k==='orb'&&th.vsi!=null){const e=lit[th.vsi]||(lit[th.vsi]={on:99,off:th.ti+.3});e.on=Math.min(e.on,th.t0-.6)}}
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
     if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
-    ctx.save();ctx.globalAlpha*=a;glowC(m.x,m.y,50,'190,150,255',.7);ctx.strokeStyle='#bfeee2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x,m.y,26,38,0,0,Math.PI*2);ctx.stroke();ctx.restore();WX.miroir(m,a,false)}}   // planche C2 P1 : son reflet apparaît dans l'eau en même temps
+    mirAllume(+si,m,a);WX.miroir(m,a,false)}}   // planche C2 P1 : son reflet apparaît dans l'eau en même temps
 function drawOrbs(){
-  mirrorTells();frzDraw();
+  mirrorTells();frzDraw();mirMorceaux();
   for(const th of S.threats){
     if(gt<th.t0)continue;
     if(th.k==='back'&&gt<th.tl){   // a dodged illusion is gone: a ring tightens on the point where it will land, the orb reappears when the ring ends
@@ -4099,7 +4133,7 @@ function drawOrbs(){
         if(th.vsi!=null){   // mirror dance: the orb goes into a mirror of the hall and comes out of it
           const m=shardPos(th.vsi),q=SP.dance.split,pp=Math.min(p,1.15);
           if(pp<q){x=lerp(h.x,m.x,pp/q);y=lerp(h.y,m.y,pp/q)}else{x=lerp(m.x,tx,(pp-q)/(1-q));y=lerp(m.y,ty,(pp-q)/(1-q))}
-          if(Math.abs(pp-q)<.15){glowC(m.x,m.y,46,'200,170,255',.6*(1-Math.abs(pp-q)/.15));WX.miroir(m,1-Math.abs(pp-q)/.15,true)}   // planche C2 P1 : le miroir traversé s'allume en violet, avec son reflet dans l'eau
+          if(Math.abs(pp-q)<.15){mirAllume(th.vsi,m,1-Math.abs(pp-q)/.15);WX.miroir(m,1-Math.abs(pp-q)/.15,true)}   // planche C2 P1 : le miroir traversé s'allume en violet, avec son reflet dans l'eau
          
           if(pp>=q&&!th.pv){th.pv=1;burst(m.x,m.y,10,'#ece4ff',4,.4);MUSIC.fx('glints')}}
         else{const arc=q=>Math.sin(Math.PI*Math.min(q,1))*(th.k==='back'?20:40),ev=q=>th.k==='orb'?Math.pow(Math.min(q,1),ORB_MENACE.ease)*(q>1?q:1):q,pv=ev(p);   // the orb hesitates, then rushes (visual only: impact time unchanged)
@@ -4120,16 +4154,15 @@ function drawOrbs(){
     }else if(th.k==='shard'){
       if(th.fly){   // the mirror explodes (once), hidden from the hall until its fragments are gone
         if(!th.fa)(S.shardGone||(S.shardGone={}))[th.si]=Math.max(S.shardGone[th.si]||0,th.ti+1.2);
-        if(!th.bk0){th.bk0=1;if(!th.fi){const m=th.fa?faceMirror():shardPos(th.si);burst(m.x,m.y,22,'#ece4ff',6,.9,.2);burst(m.x,m.y,12,'#9a86c8',4,1,.3);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
+        if(!th.bk0){th.bk0=1;if(!th.fi){const m=th.fa?faceMirror():shardPos(th.si);mirCasse(m.x,m.y);MUSIC.fx('crackGlass');S.shake=Math.max(S.shake,7);if(th.rb)roomBreak()}}}
       const o=th.from!=null?{x:voicePos(th.from).x,y:voicePos(th.from).y-90,s:24}:th.fly?{...fragPos(th,Math.min(gt,th.t0+th.fd)),s:SP.mirror.size}:shardPos(th.si),tx=HX+16,ty=HY-10;let x,y,a=1,ang;
-      if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);glowC(x,y,30*SP.mirror.draw,'220,200,255',.8*k)}
-      else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);if(!th.sf){th.sf=1;burst(tx+30,ty-20,10,'#f2ecff',5,.4)}}}
-        p=Math.min(p,1);x=lerp(o.x,tx,ein(p));y=lerp(o.y,ty,ein(p));ang=Math.atan2(ty-o.y,tx-o.x)}
+      if(gt<th.tl){const k=th.fly?clamp(1-(th.tl-gt)/th.tw,0,1):(gt-th.t0)/(th.tl-th.t0);x=o.x;y=o.y;ang=Math.atan2(ty-y,tx-x);th.vk=k}   // while it aims, its edge lights up (mirDard)
+      else{let p=(gt-th.tl)/(th.ti-th.tl);if(th.done){if(th.res==='hit'){if(gt-th.okT>.05)continue;p=1}else{a=Math.max(0,1-(gt-th.okT)/.3);}}
+        p=Math.min(p,1);x=lerp(o.x,tx,ein(p));y=lerp(o.y,ty,ein(p));ang=Math.atan2(ty-o.y,tx-o.x);if(th.done&&th.res!=='hit'){const Q=mirPlonge(th,o,tx,ty);x=Q.x;y=Q.y;a=Q.a;ang=Q.ang}}   // dodged: it dives into the water in front of the Watcher
       if(a<=0)continue;
       WX.shard(th,x,y,ang,o,a);   // planche C2 P1 : un fil de lumière froide pendant la descente ; l'éclat paré tombe dans l'eau
-      ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw,f=s/30;
-      if(gt>=th.tl){ctx.strokeStyle='rgba(220,245,255,.5)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,s*.9);ctx.lineTo(0,s*2.7);ctx.stroke();glowC(0,0,s*1.4,'230,245,255',.35)}   // lit, point at the Watcher: a short tail
-      glowC(0,0,s*2.2,'170,225,255',.62);ctx.drawImage(shardSprite(),-36*f,-42*f,72*f,84*f);ctx.restore();
+      ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const s=o.s*.8*SP.mirror.draw;
+      mirDard(th,s);ctx.restore();
     }else if(th.k==='cri'){
       criDraw(th)
     }else if(th.k==='cwave'){
@@ -6781,9 +6814,7 @@ WX.orb=function(th,x,y,r,a){const V=WX.V;
   for(let j=1;j<=V.sillage.n;j++)glowC(x+dx/l*j*V.sillage.pas,y+dy/l*j*V.sillage.pas,r*(1.1-.18*j),'190,150,255',V.sillage.a*(1-j/(V.sillage.n+1))*a*wxRM());
   const sh=clamp(1-(GY-y)/400,.25,1);wxHalo(x,GY+clamp(V.reflet.min+(GY-y)*V.reflet.k,V.reflet.min,V.reflet.max),r*1.9*sh,r*.5*sh,V.vio,V.reflet.a*a)};
 WX.shard=function(th,x,y,ang,o,a){const V=WX.V;
-  if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}
-  if(gt>=th.tl){const l=44,tx=Math.cos(ang),ty=Math.sin(ang);ctx.save();ctx.lineCap='round';ctx.globalAlpha=a*wxRM();ctx.strokeStyle=`rgba(${V.froid},.5)`;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-tx*l,y-ty*l);ctx.lineTo(x,y);ctx.stroke();
-    ctx.strokeStyle='rgba(246,252,255,.7)';ctx.lineWidth=.8;ctx.stroke();ctx.restore()}};
+  if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x:th.vlx!=null?th.vlx:x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}};
 WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)return;
   wxHalo(x,GY+7,hw*.95,10,V.pale,V.crete.a*al);
   ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(240,234,255,${.6*al*wxRM()})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-hw*.8,GY+3);ctx.quadraticCurveTo(x,GY-3,x+hw*.8,GY+3);ctx.stroke();
@@ -6817,8 +6848,7 @@ WX.voice=function(){const V=WX.V;if(S.phase!==2||S.cine)return;
           if(q<Z.frem*2)for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si);glowC(m.x,m.y,36,V.vio,.3*(1-q/(Z.frem*2))*(.5+.5*Math.sin(gt*42+si))*wxRM())}}}}   // les miroirs frémissent
   }
   for(const q of WX.st().sp){const u=gt-q.t,Z=V.plouf,x=q.x;if(u<0||u>Z.fall+Z.glint)continue;   // un éclat paré ou esquivé : plouf, ride, luit au fond, s'éteint en 2 s
-    if(u<Z.fall){ctx.fillStyle=`rgba(${V.froid},.9)`;ctx.beginPath();ctx.arc(x,lerp(q.y,GY+3,(u/Z.fall)*(u/Z.fall)),2.2,0,Math.PI*2);ctx.fill()}
-    else{const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
+    if(u>=Z.fall){const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
   for(const q of WX.st().cd){const u=gt-q.t;if(u<0||u>=V.cadre.dur)continue;const m=shardPos(q.si),f=1-clamp((u-V.cadre.dur+.8)/.8,0,1);   // le cadre vide du miroir ruisselle quelques secondes
     for(let i=0;i<V.cadre.n;i++){const w=(u*V.cadre.v+i/V.cadre.n)%1,px=m.x+(i-1)*m.s*.45,py=lerp(m.y+m.s*.4,GY+2,w*w);ctx.strokeStyle=`rgba(${V.froid},${.55*f*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(px,py-7*w);ctx.lineTo(px,py);ctx.stroke();wxRide(px,(w-.9)*10,10,.6*f,V.froid)}}
   if(S.echoT!=null&&gt-S.echoT<V.echo.rise)for(const i of[1,2]){const p=voicePos(i),u=(gt-S.echoT)/V.echo.rise;wxRide(p.x,u,V.echo.w,.8,V.vio);wxRide(p.x,u-.25,V.echo.w*.7,.6,V.vio)}

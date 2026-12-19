@@ -280,13 +280,16 @@ function rageOf2(t){if(S.ph!==2)return null;const c=S.cfx,ko=S.mode==='ko'||(S.m
 /* sous la masse : le voile et la ramure (rages 2 et ultime) */
 function rageUnder(t){const R=rageOf2(t);if(!R)return;RG.veil(X,R.vk);
   if(R.kind!=='r1'){X.save();X.globalAlpha*=R.fade;drawTangle(X,TG2,R.lt+V2.ram[R.kind],Object.assign({rg:.3+.5*Math.min(1,R.vk)*(.6+.4*beat(t)),fall:R.hit!=null&&t>R.hit?t-R.hit:null},TG2o));X.restore()}}
-/* un bras-racine : tige effilée courbe qui part de la masse, passe devant la lune et s'abat au sol ; plantée, trois doigts griffent la terre ; fall : s'est brisée en deux */
-function armQ(c,a,i,u,sap,amb,fall,t){if(u<=0)return;const E=[VX+a.E,GY+2],pts=u2=>{const P=[],n=26;for(let j=0;j<=n*u2+1e-6;j++)P.push(bz2(a.S,a.C,E,Math.min(u2,j/n)));if(P.length<2)P.push(bz2(a.S,a.C,E,u2));return P};
-  let P=pts(u);const tr=Math.sin(t*30+i)*1.2*(u>=1?1:0);P=P.map((q,j)=>[q[0]+tr*j/P.length,q[1]]);
-  if(fall>0){const al=1-RGp(fall,.5,.95);if(al<=0)return;c.save();c.globalAlpha*=al;const half=Math.floor(P.length/2);[P.slice(0,half+1),P.slice(half)].forEach((Q,k)=>{const p0=Q[k?0:Q.length-1];c.save();c.translate(0,520*fall*fall*(k?1:.7));c.translate(p0[0],p0[1]);c.rotate((k?-1:1)*(.6+i*.1)*fall);c.translate(-p0[0],-p0[1]);
-    ribbonR(c,Q,k?22:38,k?10:22,'#0b0a07','rgba(214,214,160,.2)',null,true,amb*.5);c.restore()});c.restore();return}
-  ribbonR(c,P,40,12,'#1b140c','rgba(214,214,160,.32)',sap>0?'rgba(185,207,90,'+sap+')':null,true,amb);
-  if(u>=.98){const e=P[P.length-1];for(let k=-1;k<=1;k++)ribbonR(c,[e,[e[0]+k*18,e[1]+2],[e[0]+k*34,e[1]+8]],10,2,'#1b140c',null,null,false,amb)}}
+/* un bras-racine en volume (rubanV, 26-fx.js) : part de la masse, passe devant la lune et s'abat au sol ; la fissure de sève avance vers la pointe ; plantée, trois doigts soulèvent la terre ; fall : brisée en deux, bois clair à la cassure */
+function armQ(c,a,i,u,sap,amb,fall,t){if(u<=0)return;const Z=RACINE_FX.bras,E=[VX+a.E,GY+2],pts=u2=>{const Pp=[],n=26;for(let j=0;j<=n*u2+1e-6;j++)Pp.push(bz2(a.S,a.C,E,Math.min(u2,j/n)));if(Pp.length<2)Pp.push(bz2(a.S,a.C,E,u2));return Pp}
+  let Q=pts(u);const tr=Math.sin(t*30+i)*1.2*(u>=1?1:0);Q=Q.map((q,j)=>[q[0]+tr*j/Q.length,q[1]]);const back=i%2===1;
+  if(fall>0){const al=1-RGp(fall,.5,.95);if(al<=0)return;c.save();c.globalAlpha*=al;const half=Math.floor(Q.length/2);[Q.slice(0,half+1),Q.slice(half)].forEach((H,k)=>{const p0=H[k?0:H.length-1];c.save();c.translate(0,520*fall*fall*(k?1:.7));c.translate(p0[0],p0[1]);c.rotate((k?-1:1)*(.6+i*.1)*fall);c.translate(-p0[0],-p0[1]);
+    rubanV(c,H,k?22:38,k?10:22,{back:true,epines:1,noeuds:1,amb:amb*.5});
+    for(let m=-1;m<=1;m++)P(c,[[p0[0]-5+m*6,p0[1]],[p0[0]+m*8,p0[1]+(k?-1:1)*(9+3*Math.abs(m))],[p0[0]+5+m*6,p0[1]]],RACINE_FX.clair[m?0:1]);c.restore()});c.restore();return}   /* bois clair de la cassure */
+  if(u>=.98){const e=Q[Q.length-1];P(c,[[e[0]-44,e[1]+3],[e[0]-20,e[1]-2],[e[0]+22,e[1]-2],[e[0]+46,e[1]+3],[e[0]+20,e[1]+7],[e[0]-22,e[1]+7]],'rgba(3,5,2,.55)');}                          /* ombre de contact */
+  rubanV(c,Q,Z.w[0],Z.w[1],{back,epines:1,noeuds:1,seve:sap,sq:u<.72?u/.72*.8:.8+.2*(u-.72)/.28,amb});
+  if(u>=.98){const e=Q[Q.length-1],r=rndS(31+i*7);for(let k=-1;k<=1;k++)rubanV(c,[[e[0]+k*3,e[1]-6],[e[0]+k*17,e[1]-3],[e[0]+k*30,e[1]+3],[e[0]+k*38,e[1]+9]],Z.doigt[0],Z.doigt[1],{back,amb});
+    for(let k=0;k<5;k++){const x=e[0]+(k-2)*15+(r()-.5)*8,y=e[1]+4+r()*3,s=4+r()*4;P(c,[[x-s,y+2],[x-s*.3,y-s*.8],[x+s*.7,y-s*.5],[x+s,y+2]],RACINE_FX.terre[1]);P(c,[[x-s*.3,y-s*.8],[x+s*.7,y-s*.5],[x+s*.2,y-s*.1]],RACINE_FX.terre[2])}}};   /* mottes soulevées */
 /* devant la masse, avant le Veilleur : la nuit sur le chef, la cage de bras de la rage 1 */
 function rageMid2(t){const R=rageOf2(t);if(!R)return;RG.dim(X,R.vk);if(R.kind!=='r1')return;
   const E=R.ser.th.filter(x=>x.k==='etr'),v=R.cv==null?-1:t-R.cv;X.save();X.globalAlpha*=R.fade;

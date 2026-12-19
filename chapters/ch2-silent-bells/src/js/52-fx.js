@@ -104,9 +104,7 @@ WX.orb=function(th,x,y,r,a){const V=WX.V;
   for(let j=1;j<=V.sillage.n;j++)glowC(x+dx/l*j*V.sillage.pas,y+dy/l*j*V.sillage.pas,r*(1.1-.18*j),'190,150,255',V.sillage.a*(1-j/(V.sillage.n+1))*a*wxRM());
   const sh=clamp(1-(GY-y)/400,.25,1);wxHalo(x,GY+clamp(V.reflet.min+(GY-y)*V.reflet.k,V.reflet.min,V.reflet.max),r*1.9*sh,r*.5*sh,V.vio,V.reflet.a*a)};
 WX.shard=function(th,x,y,ang,o,a){const V=WX.V;
-  if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}
-  if(gt>=th.tl){const l=44,tx=Math.cos(ang),ty=Math.sin(ang);ctx.save();ctx.lineCap='round';ctx.globalAlpha=a*wxRM();ctx.strokeStyle=`rgba(${V.froid},.5)`;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-tx*l,y-ty*l);ctx.lineTo(x,y);ctx.stroke();
-    ctx.strokeStyle='rgba(246,252,255,.7)';ctx.lineWidth=.8;ctx.stroke();ctx.restore()}};
+  if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x:th.vlx!=null?th.vlx:x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}};
 /* la crête d'une plainte : l'eau se soulève sous la vague, le reflet des miroirs ondule, les fêlures proches luisent en violet (appelé par drawOrbs avec la position de la vague) */
 WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)return;
   wxHalo(x,GY+7,hw*.95,10,V.pale,V.crete.a*al);
@@ -143,8 +141,7 @@ WX.voice=function(){const V=WX.V;if(S.phase!==2||S.cine)return;
           if(q<Z.frem*2)for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si);glowC(m.x,m.y,36,V.vio,.3*(1-q/(Z.frem*2))*(.5+.5*Math.sin(gt*42+si))*wxRM())}}}}   // les miroirs frémissent
   }
   for(const q of WX.st().sp){const u=gt-q.t,Z=V.plouf,x=q.x;if(u<0||u>Z.fall+Z.glint)continue;   // un éclat paré ou esquivé : plouf, ride, luit au fond, s'éteint en 2 s
-    if(u<Z.fall){ctx.fillStyle=`rgba(${V.froid},.9)`;ctx.beginPath();ctx.arc(x,lerp(q.y,GY+3,(u/Z.fall)*(u/Z.fall)),2.2,0,Math.PI*2);ctx.fill()}
-    else{const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
+    if(u>=Z.fall){const v=(u-Z.fall)/Z.u;wxDrops(x,v,Z.n,Z.w,34,q.s,V.froid);wxRide(x,v,30,.9,V.froid);const l=1-(u-Z.fall)/Z.glint;if(l>0)wxHalo(x,GY+Z.y,18,6,V.froid,.8*l*(.75+.25*Math.sin(gt*9+x)))}}
   for(const q of WX.st().cd){const u=gt-q.t;if(u<0||u>=V.cadre.dur)continue;const m=shardPos(q.si),f=1-clamp((u-V.cadre.dur+.8)/.8,0,1);   // le cadre vide du miroir ruisselle quelques secondes
     for(let i=0;i<V.cadre.n;i++){const w=(u*V.cadre.v+i/V.cadre.n)%1,px=m.x+(i-1)*m.s*.45,py=lerp(m.y+m.s*.4,GY+2,w*w);ctx.strokeStyle=`rgba(${V.froid},${.55*f*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(px,py-7*w);ctx.lineTo(px,py);ctx.stroke();wxRide(px,(w-.9)*10,10,.6*f,V.froid)}}
   /* un reflet de la rage se lève de l'eau (S.echoT : début de l'apparition, 24-p1-boss.js) */

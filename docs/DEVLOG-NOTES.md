@@ -248,4 +248,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
 - Chapitre III, décor refait : le parvis fuit vers la porte de la tour, la tour a du volume, un village fume au loin sous la lune, un hibou s'envole quand la cloche sonne. Le lieu change à chaque phase : le vent se lève, puis le sol se soulève autour de la souche.
 
-- Planche « sorts restants » (à valider, rien en jeu) : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
+- Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
