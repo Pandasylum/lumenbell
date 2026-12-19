@@ -12,12 +12,12 @@ const TRZ=(()=>{
   const P1t=SP.p1,P2t=SP.p2,RVt=SP.p3a.reveil;
   const TB=[
     /* P1 entrée : racines .45 → .6, croissance .55 → 1.5 ; le reste glisse de 1,1 s ; la caméra glisse du Veilleur au cortège au lieu de sauter */
-    [P1t.intro,'roots',.6],[P1t.intro,'grow',1.5],[P1t.intro,'hum',[8.2,8.5,9.4]],[P1t.intro,'bars',[9.5,.7]],[P1t.intro,'dur',11.1],
-    [P1t.intro,'cam',[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.1,1.3,700,340],[9.7,1,480,270]]],
+    [P1t.intro,'roots',.5],[P1t.intro,'grow',2.1],[P1t.intro,'hum',[8.7,9.0,9.9]],[P1t.intro,'bars',[10,.7]],[P1t.intro,'dur',11.6],
+    [P1t.intro,'cam',[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.6,1.3,700,340],[10.2,1,480,270]]],
     /* P1 renforts : même durée totale (1,3 s), la croissance prend la place de la marche */
-    [P1t.arrive,'walk',.3],[P1t.arrive,'roots',.3],[P1t.arrive,'grow',.7],
+    [P1t.arrive,'walk',.25],[P1t.arrive,'roots',.15],[P1t.arrive,'grow',.9],
     /* P1 chute : ils tombent avec l'onde du dôme (fallD), la bascule est un peu plus longue pour être lue */
-    [P1t.end,'lie',1.25],
+    [P1t.end,'lie',1.0],
     /* P2 entrée : la fusion dure 0,6 s de plus */
     [P2t.intro,'dur',13.9],
     /* P2 chute : la masse s'ouvre en 2 s au lieu de 0,9 s (visible après l'éclair) */
@@ -31,24 +31,35 @@ const TRZ=(()=>{
   const OLD=TB.map(([o,k])=>o[k]);
   const T={on:false,
     set(v){T.on=!!v;TB.forEach(([o,k,n],i)=>{o[k]=v?n:OLD[i]})},
-    /* ---- P1 : le villageois devient égaré. L'écorce monte de ses pieds à sa tête (trait de coupe : dessous l'égaré, dessus le villageois,
-       tous deux à la même taille), puis l'égaré se déplie et grandit d'un seul mouvement, ses racines du dos poussent en dernier, ses yeux s'allument. ---- */
-    SK0:.62,HV:170,
+    /* ---- P1 : le villageois devient égaré, une vraie métamorphose en quatre temps, sans aucun fondu :
+       1. les racines sortent de terre et le ceinturent, anneau après anneau, des pieds à la tête ; il se débat, sa bougie s'éteint ;
+       2. le cocon de racines enfle et s'étire jusqu'à la taille d'un égaré (le villageois est dedans, on ne le voit plus) ;
+       3. le cocon craque du haut vers le bas : la tête, le bras, les racines du dos de l'égaré le percent, l'écorce vole en éclats ;
+       4. il se redresse, ses yeux s'allument. ---- */
+    G1:.3,G2:.52,G3:.84,
+    pod(g){const a=sm(g/T.G1),b=sm((g-T.G1*.7)/(T.G2-T.G1*.7));return{h:mix(132,214,b),w:mix(30,60,b),up:a}},
+    rings(K,i,g,t,top){const Q=K.SL[i],s=Q.s,P=T.pod(g),n=21,cx=Q.x-14,sh=Math.sin(t*38+i)*1.6*(g<T.G2?1:0),COL=['#3a2c1a','#2a2014','#1f160d','#33261a'];
+      for(let k=0;k<n;k++){const u=(k+.5)/n;if(u>P.up||u>top)break;const born=sm((P.up-u)*n/2.2),y=Q.y-u*P.h*s,w=P.w*s*(.46+.66*Math.sin(Math.pow(u,.85)*Math.PI))*born,x=cx+sh*u+Math.sin(k*1.9+i)*3*s,
+          tl=(k%2?1:-1)*(5+3*Math.sin(k*2.7))*s,sag=(7+3*Math.cos(k*1.7))*s,th=(10+3.5*Math.sin(k*2.1+i))*s*born,pt=v=>[x-w+2*w*v,y+tl*(v-.5)*2+Math.sin(v*Math.PI)*sag+Math.sin(v*9+k)*1.4*s-Math.pow(Math.abs(v-.5)*2,3)*6*s];
+        for(const d of[0,1]){const Pts=[];for(let j=0;j<=6;j++)Pts.push(pt(d?.5+j/12:.5-j/12));K.rib(Pts,th,2.5*s,COL[k%4],'rgba(206,214,170,.34)')}}},
     arrival(i,a,t,K){if(a.u<0)return 0;const X=K.X,Q=K.SL[i],vs=Q.s*1.25,x0=Q.x-10,v1=a.u-a.wd-a.wt,v2=v1-a.r,g=c01(v2/a.g);
       if(a.u<a.wd){const q=c01(a.u/a.wd);K.villageois(X,x0+a.dx*(1-sm(q)),Q.y,vs,t,{k:i,ph:a.u*7,a:c01(a.u/.3)});return 0}
       if(v2<0){const r=sm(v1/a.r);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:v1<0?0:r,grab:v1<0?0:.25*r});return 0}
-      const cl_=T.climb(g);
-      if(cl_<1){X.save();X.beginPath();X.rect(-60,-60,1080,Q.y-cl_*T.HV*Q.s+60);X.clip();K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:1,grab:.25});X.restore()}
       K.puff(Q.x-30,Q.y,c01(g*1.3),Q.s*1.2);K.puff(Q.x+10,Q.y,c01(g*1.5-.1),Q.s*.9);
-      return Math.max(g,.001)},
-    climb:g=>sm(g/.42),
-    clip(X,Q,g){const k=T.climb(g);if(k<1){X.beginPath();X.rect(-60,Q.y-k*T.HV*Q.s,1080,700);X.clip()}},
-    sk:g=>mix(T.SK0,1,back((g-.38)/.55)),
-    spk:g=>mix(.1,1,back((g-.55)/.45)),
-    bow:g=>.16*sm((g-.38)/.12)*(1-sm((g-.55)/.35)),
-    eyes:g=>sm((g-.7)/.3),
+      if(g<T.G2){const st=sm(g/T.G1),sq=Math.sin(t*34+i)*2.2*st;
+        if(g<T.G1*1.25){X.save();X.translate(x0+sq,Q.y);X.scale(1+.06*st,1+.12*st);X.translate(-x0,-Q.y);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:1,grab:.25+.5*st});X.restore()}
+        T.rings(K,i,g,t,1);return 0}
+      return g},
+    cocoon(i,g,t,K){if(g>=T.G3+.12)return;const Q=K.SL[i],pe=sm((g-T.G2)/(T.G3-T.G2)),top=1-pe;
+      T.rings(K,i,T.G2,t,top);
+      const P=T.pod(T.G2),y=Q.y-top*P.h*Q.s;for(let k=0;k<3;k++){const v=(g-T.G2-k*.08)*2.6;if(v>0&&v<.8)K.eclats(K.X,Q.x-14+(k-1)*18*Q.s,y+k*14*Q.s,v,9,['#2a2014','#3a2c1a','#1f160d','#4a3a22'],230,41+i*7+k,Q.y+4)}},
+    clip(){},
+    sk:g=>mix(.93,1,back((g-T.G2)/.3)),
+    spk:g=>mix(.08,1,back((g-T.G2-.05)/.3)),
+    bow:g=>.3*(1-sm((g-T.G2-.08)/.34)),
+    eyes:g=>sm((g-.82)/.18),
     /* ---- P1 : la chute. Les genoux plient, puis il bascule comme un arbre (lent, puis de plus en plus vite) ; ses yeux s'éteignent en tombant. ---- */
-    lie(p,d){const w=c01(p/d);if(w<.14)return .35*(1-Math.pow(1-w/.14,2));const A=Math.pow((w-.14)/.86,2);return .35+.65*(1-Math.cbrt(1-A))},
+    lie(p,d){const w=c01(p/d);if(w<.1)return .35*(1-Math.pow(1-w/.1,2));const A=Math.pow((w-.1)/.9,1.45);return .35+.65*(1-Math.cbrt(1-A))},
     /* l'onde part du bord du dôme chargé (r1) : ceux qui sont dessous tombent à l'explosion même, les autres à son passage */
     fallD:(dx,E)=>Math.max(0,dx-E.r1)/E.speed,
     eyeOut:p=>p<=0?1:mix(1,.25,sm(p/1.1)),

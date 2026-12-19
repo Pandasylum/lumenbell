@@ -1,6 +1,6 @@
 # Points d'accroche dans le chapitre construit (exécuté par build.py : rep). TRZ.on = Après.
 # --- P1 : le villageois devient égaré (entrée et renforts) ---
-rep("function drawArrival(i,a,t){if(a.u<0)return 0;","function drawArrival(i,a,t){if(TRZ.on)return TRZ.arrival(i,a,t,{X,SL,villageois,puff});if(a.u<0)return 0;")
+rep("function drawArrival(i,a,t){if(a.u<0)return 0;","function drawArrival(i,a,t){if(TRZ.on)return TRZ.arrival(i,a,t,{X,SL,villageois,puff,rib,eclats});if(a.u<0)return 0;")
 rep("const sk=lerp(.5,1,ez(gk));X.save();X.globalAlpha=ez(gk);","const tz=TRZ.on&&a,sk=tz?TRZ.sk(gk):lerp(.5,1,ez(gk));X.save();if(tz)TRZ.clip(X,Q,gk);else X.globalAlpha=ez(gk);")
 rep("spk:lie?clp(1-lie*1.4,.12,1):1,lie,bow:o.bow||0,nod:(o.nod||0)+lie*.5,eyes:o.eyes==null?1:o.eyes});","spk:lie?clp(1-lie*1.4,.12,1):tz?TRZ.spk(gk):1,lie,bow:(o.bow||0)+(tz?TRZ.bow(gk):0),nod:(o.nod||0)+lie*.5,eyes:(o.eyes==null?1:o.eyes)*(tz?TRZ.eyes(gk):1)});")
 # --- P1 : la chute (l'onde les couche l'un après l'autre, la caméra glisse) ---
@@ -33,3 +33,8 @@ rep("const S=stumpPose({t:T,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn'
 rep("rage:rgm,raise:rz,reach:((E.reach||0)","rage:rgm,raise:Math.max(rz,TRZ.on&&f?TRZ.hoist(q)*.85:0),reach:((E.reach||0)")
 rep("spk:lerp(.12,.35,q),lie,bow:0,nod:lie*.5,","spk:lerp(.12,.35,q),lie,bow:TRZ.on&&f?-.32*TRZ.hoist(q):0,nod:lie*.5,")
 rep("HZ=0;if(TRZ.on){TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}","HZ=0;if(TRZ.on){if(f){const z=1+.14*TRZ.hoist(q);X.scale(z,z)}TRZ.egShadow(X,q,split,E);HZ=TRZ.egHz(E,q)}")
+# ===== 2e tour de retours (19 déc. 6 h 17) =====
+# --- P1 : le cocon de racines passe devant l'égaré, puis se défait ---
+rep("X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,","X.restore();HZ=0;if(tz)TRZ.cocoon(i,gk,t,{X,SL,rib,eclats},1);if(lie>.3)el(Q.x-40*Q.s*lie,")
+# --- P1 chute : une onde de choc seule, plus de foudre ---
+rep("GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4);eclats(X,tgt[0],tgt[1],u-hit,26,","if(!(ult&&TRZ.on)){GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4)}if(!(ult&&TRZ.on))eclats(X,tgt[0],tgt[1],u-hit,26,")
