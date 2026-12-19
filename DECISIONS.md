@@ -246,3 +246,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-19 · Décors du C2 refaits en volume et vivants (salle des miroirs, cale, récifs), méthode du C1, validés sur planche : docs/decisions/2026-12-19-decors-c2-vivants.md
 - 2026-12-19 · Décors du C3 refaits en volume et vivants (un seul lieu qui change d'état par phase : parvis en fuite, tour à pans, village, muret, vie), validés sur planche : docs/decisions/2026-12-19-decors-c3-vivants.md
 - 2026-12-19 · Bruitages du C1 en vrais enregistrements CC0 (8 sons, sans réverb, sous l'ambiance) : docs/decisions/2026-12-19-bruitages-c1-reels.md
+- 2026-12-19 · Fonderie (C1 P2) : flammes ajoutées retirées, mur du fond et four refaits en volume (nef, ateliers, haut fourneau), validés sur planche : docs/decisions/2026-12-19-fonderie-fond.md

@@ -248,3 +248,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
 - Chapitre III, décor refait : le parvis fuit vers la porte de la tour, la tour a du volume, un village fume au loin sous la lune, un hibou s'envole quand la cloche sonne. Le lieu change à chaque phase : le vent se lève, puis le sol se soulève autour de la souche.
 - Chapitre I : parer, esquiver, être touché, la chaîne, l'élan de la masse, le cri du Colosse et la foudre ont de vrais sons enregistrés, plus discrets que l'ambiance.
+- Chapitre I, Fonderie : les flammes ajoutées dans la gueule du four et les ateliers du fond sont retirées ; le reste du décor (braises, gouttes, wagonnet, reflets, roue) ne change pas.
+- Chapitre I, Fonderie : le fond est refait. Un haut fourneau en pierre cerclé de fer, sa gueule à herse, des ateliers de forge, et un grand portail qui ouvre sur une nef où coule la lave.
+- Chapitre I, Fonderie : le Veilleur se tient sur un vrai morceau du pont effondré (tablier dallé, départ d'arche, éboulis au pied) au lieu d'un cube sombre.
