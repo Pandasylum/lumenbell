@@ -436,62 +436,23 @@ function drawBarrier(){
   LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act);
 }
 
-/* Repère d'aide commun (LB.cue, shared/js/28-ui.js) : barre au-dessus du Veilleur en Normal et en Difficile (orange tant que le
-   blocage n'est pas ouvert, bleue pendant la fenêtre), cercle qui se resserre en Facile. Approche affichée : LB.CUE_T.lead. */
+/* Repère d'aide commun : la frise (LB.cue.track, shared/js/28-ui.js). Le pont est une machine à états : les coups à venir de l'attaque en cours
+   (combo de marteau, jets de la fureur, flamme, frappe) sont déduits de l'état et des durées de T. cueTap : un appui à t secondes, fenêtre w. */
+const cueTap=(t,w)=>({a:t,b:t,g:'tap',w});
 function drawHints(){
   if(G.mode!=='play'||!LB.help.on())return;
-  const b=G.boss,p=G.pl;
-  /* repère de timing : barre au-dessus de la tête, ou en Facile un cercle qui se resserre autour du Veilleur (bleu = fenêtre de blocage) */
-  const cue=(k,blue)=>{
-    if(DIFF.easy){LB.cue.ring(ctx,PX+10,DECK-100,blue?40+22*clamp01(k):110-48*clamp01(k),blue);return}
-    LB.cue.bar(ctx,PX,DECK-206,k,blue);
-  };
-  if(['sw1w','sw1','swgap','sw2w','sw2'].includes(b.s)){
-    const hit=+b.s.charAt(2),wait=[T.sw1w,T.sw2w][hit-1],strike=[T.sw1,T.sw2][hit-1];
-    if(b.s!=='swgap'){
-      const tl=wait+strike;
-      const ela=b.s.endsWith('w')?b.t:wait+b.t;
-      const rem=Math.max(0,tl-ela),inWin=rem<=HD('block').act;
-      const k=inWin?rem/HD('block').act:ela/(tl-HD('block').act);
-      cue(k,inWin);
-    }
-    const nsw=2;
-    for(let i=0;i<nsw;i++){
-      const ok=[G.sw.p1,G.sw.p2][i],x=PX+(i-(nsw-1)/2)*18,y=DECK-220;
-      ctx.beginPath();ctx.arc(x,y,5,0,6.283);
-      if(ok){ctx.fillStyle='#6fd3ff';ctx.fill()}
-      else{ctx.strokeStyle='rgba(240,232,223,.6)';ctx.lineWidth=2;ctx.stroke()}
-    }
-  }
-  if(b.s==='fl_in'||b.s==='fl_out'){
-    const fli=b.fli||T.fli,tl=fli+T.flo,ela=b.s==='fl_in'?b.t:fli+b.t;
-    const rem=Math.max(0,tl-ela),inWin=rem<=T.flwin;
-    const k=inWin?rem/T.flwin:ela/(tl-T.flwin);
-    cue(k,inWin);
-  }
-  if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(b.s)||b.fyb)){
-    const F=G.fy,n=F.seq.length;
-    if(b.s==='fy_t'||b.s==='fy_j'||b.s==='rk_t'||b.s==='rk_j'){
-      const rk=b.s==='rk_t'||b.s==='rk_j',t1=rk?.5:T.fyt,tl=t1+(rk?.55:.3);
-      const ela=(b.s==='fy_t'||b.s==='rk_t')?b.t:t1+b.t;
-      const rem=Math.max(0,tl-ela),inWin=rem<=HD('block').act;
-      const k=inWin?rem/HD('block').act:ela/(tl-HD('block').act);
-      cue(k,inWin);
-    }
-    for(let i=0;i<n;i++){
-      const x=PX+(i-(n-1)/2)*18,y=DECK-220;
-      ctx.beginPath();ctx.arc(x,y,5,0,6.283);
-      if(i<F.i&&F.ok[i]){ctx.fillStyle='#6fd3ff';ctx.fill()}
-      else if(i<F.i){ctx.fillStyle='#ff5252';ctx.fill()}
-      else{ctx.strokeStyle='rgba(240,232,223,.6)';ctx.lineWidth=2;ctx.stroke()}
-    }
-  }
-  if(b.s==='windup'||b.s==='strike'){
-    const k=b.s==='windup'?b.t/T.windup:1-b.t/(b.sk||T.strike);
-    const col=b.s==='windup'?'rgba(255,122,43,.85)':'#6fd3ff';
-    cue(k,b.s==='strike');
-  }
-  LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération : repère d'aide, jamais rouge (la lanterne l'est) */
+  const b=G.boss,s=b.s,A=HD('block').act,m=[];
+  const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
+  if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
+  else if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(s)||b.fyb)){
+    const q=G.fy.seq,win=c=>c==='j'||c==='r'?A:T.flwin,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
+    let k=G.fy.i,t=s==='fy_roar'?1-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+.3:s==='fy_t'?T.fyt-b.t+.3:s==='fy_j'?.3-b.t:s==='rk_t'?.5-b.t+.55:s==='rk_j'?.55-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
+    if(s==='fy_roar')k=-1;
+    if(t!=null){if(k>=0)m.push(cueTap(t,win(q[k])));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,win(q[j])))}}}
+  else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,T.flwin));
+  else if(s==='windup'||s==='strike'){const sk=b.sk||T.strike;m.push(cueTap(s==='windup'?T.windup-b.t+sk:sk-b.t,A))}
+  LB.cue.track(ctx,PX,DECK-LB.CUE_T.y,m,A,false);
+  LB.drawRecoveryBar(ctx,PX,DECK,G.pl); /* barre de récupération : repère d'aide, jamais rouge (la lanterne l'est) */
 }
 
 /* contre du souffle : trois comètes de la lanterne au torse (celles du contre du souffle en phase III) ; le temps suit fl_stab puis l'horloge du jeu */

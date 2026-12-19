@@ -80,3 +80,5 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 2026-12-19 : `tests/menu-layout.js` attend la fin du glissement du menu (rectangles stables sur 3 images) avant de mesurer ; fini les écarts de 1 à 2 px.
 - 2026-12-19 : gerbe du contre : teinte par chapitre (`temps(teinte)`, table `teinte` de DYN_T C2 et DY3_T C3 ; C1 braise inchangé). Planche gerbe-teinte validée par Kevin.
 - 2026-12-19 : code mort des variantes a.h du Clocher C1 retiré ; site/ régénéré ; smoke ch1 vert, ch1-bot non lancé.
+- 19 déc. 2026 : aide visuelle = frise commune `LB.cue.track` (`shared/js/28-ui.js`, `LB.CUE_T`) ; branchée dans `drawHints`/`drawHints2`/`drawHints3` (C1, `cueTap`), `drawHelp` (C2), `drawCue` (C3, `28-p1-render.js`). `LB.cue.bar`/`ring` et `closingRing` supprimés. Voir docs/decisions/2026-12-19-aide-visuelle-frise.md.
+- 19 déc. : menu-layout.js intermittent = mesure pendant le fondu du menu (ch2 le démarre plus tard). Test corrigé (settle), aucun changement de rendu, site/ inchangé.

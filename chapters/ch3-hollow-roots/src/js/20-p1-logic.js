@@ -14,7 +14,7 @@ const pickA=()=>{const A=standing();return A.length?A[Math.floor(Math.random()*A
 function roseSeq(dk,forced){const T=P1.roses.seq;
   if(dk==='easy')return forced?['t','r']:T.easy;
   if(dk==='normal')return forced||(S.rc++)%2?T.normal:['t','t','t'];
-  return forced||(S.rc++)%2?T.hard:['t','t','r','t']}
+  return forced||(S.rc++)%2?T.hard:['t','t','t']}
 const SPELLS={
   ecorce(dk){const c=P1.ecorce,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:'ecorce',g:'tap',dt:c.at+j*c.again,lead:1});return{th:o,kind:'att',cn:'clo'}},
   roses(dk,forced){const c=P1.roses;return{th:roseSeq(dk,forced).map((q,i)=>({k:q==='t'?'thorn':'rose',g:q==='t'?'tap':'rose',dt:c.at+i*c.step,lead:c.at,i})),kind:'att',cn:'ecl'}},
