@@ -9,8 +9,10 @@ function liftAmt(){
 }
 /* Le bouclier est levé (ou vient juste de retomber : grâce du geste, LB.HERO_T.block). */
 function blocked(){return stopsPf(G.pl)}
+/* Leçon du premier bloquer : Facile et Normal, premier essai de la phase, jamais en Épreuve ni à une reprise. */
+function LEARN_BLOCK(){return !DIFF.hard&&!RUN.on&&(tries[1]||0)<=1}
 function resolveStrike(){
-  const p=G.pl,b=G.boss;
+  const p=G.pl,b=G.boss;b.learn=false;
   const warded=blocked();
   if(warded&&b.dbl){ /* chaîne double : premier coup bloqué, le second arrive 0,5 s plus tard */
     b.dbl=false;b.sk=.32;
@@ -60,8 +62,9 @@ function startAttack(){
     const c=DIFF.chain.find(x=>G.bhp<=x[0]);
     combo=!!c&&(a.plain>=2||Math.random()<c[1]);
   }
+  const learn=a.last===''&&k==='whip'&&LEARN_BLOCK();   /* le tout premier coup du combat : il attend le blocage */
   a.n=(k===a.last)?a.n+1:1;a.last=k;
-  b.t=0;clearMods(b);b.combo=combo;
+  b.t=0;clearMods(b);b.combo=combo;b.learn=learn;
   /* Difficile : « plain » compte les attaques simples d'affilée (crochet simple, souffle normal) pour que les variantes reviennent régulièrement. */
   const was=a.plain;
   a.plain=(k==='sword'||combo)?0:was+1;
@@ -259,7 +262,9 @@ function bossStep(dt){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
     case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('frappe')}break;
     case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('frappe')}break;
-    case 'strike':if(b.t>=(b.sk||T.strike))resolveStrike();break;
+    case 'strike':
+      if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   /* leçon du bloquer : le coup reste armé jusqu'à l'appui du joueur */
+      if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
     case 'release':if(b.t>=.6)toIdle();break;
