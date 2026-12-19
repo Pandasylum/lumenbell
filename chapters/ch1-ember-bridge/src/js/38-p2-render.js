@@ -14,9 +14,7 @@ const FD_BORD='rgba(255,160,110,.55)';
 function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function fdRiv(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
-function fdOg(c,x,w,y,fl,bas,col){fdP(c,[[x,bas],[x,y],[x+w*.14,y-fl*.55],[x+w*.32,y-fl*.86],[x+w*.5,y-fl],[x+w*.68,y-fl*.86],[x+w*.86,y-fl*.55],[x+w,y],[x+w,bas]],col)}
 function fdRnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-function fdLg(c,x0,y0,x1,y1,st){const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
 /* chaîne simple : maillons alternés de face et de profil, le long d'une courbe de Bézier */
 function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);
   for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
@@ -24,47 +22,13 @@ function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*
     c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,3.3,5.5);c.stroke();c.restore();q=r}}
 /* calque en cache : repère « monde » de la maquette, posé sur l'écran (le rebord de la maquette, y = 592, tombe sur QFLOOR) */
 function fdCalque(){const e=document.createElement('canvas');e.width=Math.round(W*FD.S);e.height=Math.round(H*FD.S);const c=e.getContext('2d');c.setTransform(FD.S*FD.ZW,0,0,FD.S*FD.ZW,0,FD.S*(QFLOOR-592*FD.ZW));return [e,c]}
-const FD_WW=1230,FD_WH=692,FD_LAVE=600;
+const FD_WW=1230,FD_WH=692;
 /* mémoire (LB.mem) : calques de la fonderie et sprites d'ailes libérés hors de la phase II (et du menu ouvert pendant elle) ; refaits au prochain accès */
 LB.mem.set('c1-foundry',{uses:['p2','menu'],free:()=>{for(const k of ['back','reb','front','cog']){LB.mem.zero(FD[k]);FD[k]=null}for(const k in FD_WS){LB.mem.zero(FD_WS[k].e);delete FD_WS[k]}}});
 function fdBuild(){
-  LB.mem.use('c1-foundry');let [e,c]=fdCalque(),r=fdRnd(7);FD.back=e;
-  /* fond : la roche de la montagne, éclairée par le bas */
-  c.fillStyle=fdLg(c,0,-20,0,FD_LAVE,[[0,'#1a1030'],[.45,'#3a2046'],[.75,'#6a3250'],[1,'#c0604a']]);c.fillRect(-10,-30,FD_WW+20,FD_WH+60);
-  for(let i=0;i<46;i++){const x=r()*1260-30,y=60+r()*380,w=40+r()*90,h=26+r()*46;fdP(c,[[x,y+h*.4],[x+w*.3,y],[x+w,y+h*.25],[x+w*.82,y+h],[x+w*.2,y+h*.9]],i%2?'rgba(24,10,40,.22)':'rgba(190,100,110,.10)')}
-  /* tout au fond : galeries minuscules et leurs feux, passerelle */
-  for(let x=14;x<FD_WW;x+=74){const w=34+r()*14,y=474+r()*14;fdOg(c,x,w,y,26,556,'#51284a');fdOg(c,x+w*.3,w*.4,y+34,13,540,'#e08a58')}
-  for(let x=30;x<FD_WW;x+=112)fdR(c,x,360,9,196,'#5e3254');fdR(c,0,356,FD_WW,9,'#6e3a5a');fdR(c,0,338,FD_WW,3,'#6e3a5a');for(let x=8;x<FD_WW;x+=22)fdR(c,x,340,2,16,'#6e3a5a');
-  c.fillStyle=fdLg(c,0,200,0,556,[[0,'rgba(150,84,124,.10)'],[.7,'rgba(180,98,118,.42)'],[1,'rgba(232,140,104,.55)']]);c.fillRect(0,0,FD_WW,556);
-  /* ateliers lointains taillés dans la roche */
-  [[196,96],[318,96],[666,110]].forEach(([x,w])=>{fdOg(c,x-10,w+20,448,92,FD_LAVE,'#8a4660');fdOg(c,x,w,452,78,FD_LAVE,'#331a3c');fdOg(c,x+w*.26,w*.48,516,34,556,'#e8804a');fdOg(c,x+w*.36,w*.28,524,22,556,'#ffc078');fdR(c,x+w*.22,556,w*.56,7,'#53284a')});
-  /* le lac s'enfonce vers le fond : bandes de plus en plus fines et pâles */
-  [[548,'#e9a070'],[556,'#e5875a'],[568,'#e07040'],[584,'#e4622c']].forEach(([y,col],j)=>{const p=[[0,FD_LAVE+20]];for(let x=0;x<=FD_WW+30;x+=30)p.push([x,y+Math.sin(x*.07+j*2)*(1+j)]);p.push([FD_WW,FD_LAVE+20]);fdP(c,p,col)});
-  /* le haut fourneau, sa cheminée et sa gueule : derrière le Colosse */
-  fdP(c,[[880,0],[1012,0],[1022,156],[870,156]],'#4a2444');fdP(c,[[880,0],[902,0],[894,156],[870,156]],FD_BORD);
-  const four=[[870,150],[1022,150],[1110,300],[1132,FD_LAVE],[760,FD_LAVE],[782,300]];
-  fdP(c,four,'#6a2f46');fdP(c,[[870,150],[896,150],[816,300],[798,FD_LAVE],[760,FD_LAVE],[782,300]],'rgba(255,150,100,.4)');fdP(c,[[1022,150],[1110,300],[1132,FD_LAVE],[1058,FD_LAVE],[1048,300],[992,150]],'rgba(24,8,30,.38)');
-  c.save();c.beginPath();four.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.clip();for(let j=0;j<20;j++){const y=162+j*22;fdR(c,740,y,420,2.5,'rgba(28,8,26,.45)');for(let x=750+(j%2)*26;x<1150;x+=52)fdR(c,x,y,2.5,22,'rgba(28,8,26,.45)')}c.restore();
-  [[162,858,1032],[300,776,1116],[430,764,1124]].forEach(([y,x0,x1])=>{fdR(c,x0,y,x1-x0,17,'#2c1532');fdR(c,x0,y,x1-x0,4,FD_BORD);for(let x=x0+14;x<x1;x+=42)fdRiv(c,x,y+10,3.5,'#c8786a')});
-  [20,86].forEach(y=>{fdR(c,866,y,160,13,'#2c1532');fdR(c,866,y,160,3.5,FD_BORD)});
-  fdOg(c,848,196,470,100,FD_LAVE,'#2c1532');fdOg(c,862,168,474,84,FD_LAVE,'#b8482c');fdOg(c,878,136,484,70,FD_LAVE,'#f07a30');fdOg(c,900,92,502,52,FD_LAVE,'#ffae48');fdOg(c,922,48,528,32,FD_LAVE,'#ffe09a');
-  for(let x=884;x<1020;x+=34)fdR(c,x,398,7,FD_LAVE-398,'rgba(60,20,34,.85)');fdR(c,862,500,168,8,'#3c1830');
-  /* le rail du pont roulant et son palan */
-  fdR(c,180,96,700,26,'#3a1c40');fdR(c,180,96,700,6,FD_BORD);fdR(c,180,118,700,5,'#1c0c24');for(let x=196;x<872;x+=38)fdRiv(c,x,109,3.5,'#b06a68');
-  for(let x=190;x<842;x+=76)fdP(c,[[x,122],[x+10,122],[x+48,148],[x+38,148]],'#2c1536');fdR(c,180,146,700,7,'#2c1536');
-  /* piliers de fer qui portent le rail ; la roue du mécanisme est fixée au pilier de gauche (ambiance) */
-  r=fdRnd(19);
-  [[166,34],[776,32]].forEach(([x,w])=>{fdR(c,x,96,w,FD_LAVE-96,'#2a1438');fdR(c,x,96,7,FD_LAVE-96,FD_BORD);for(let y=130;y<560;y+=46){fdP(c,[[x+7,y],[x+w,y+40],[x+w,y+46],[x+7,y+6]],'#44204a');fdRiv(c,x+w*.5,y+23,3,'#a8606a')}fdR(c,x-8,FD_LAVE-22,w+16,22,'#1e0e2a')});
-  /* voûte de roche et stalactites : on est sous la montagne */
-  const v=[[-10,-30],[FD_WW+10,-30]];for(let x=FD_WW+10;x>=-10;x-=44)v.push([x,48+r()*30+(x>840&&x<1060?-34:0)]);fdP(c,v,'#160b26');
-  for(let i=0;i<22;i++){const x=20+r()*1190,w=14+r()*22,h=24+r()*52;if(x>830&&x<1070)continue;fdP(c,[[x-w,40],[x+w,40],[x+w*.3,66+h*.4],[x,66+h],[x-w*.4,64+h*.3]],'#160b26');fdP(c,[[x-w*.4,64+h*.3],[x,66+h],[x-w*.1,60]],'rgba(255,150,110,.22)')}
-  /* le mur où l'homme était enchaîné : plaque, équerres, scellement, pierre fendue */
-  fdP(c,[[-10,250],[136,250],[150,272],[150,592],[-10,592]],'#3a1a2c');fdP(c,[[-10,250],[136,250],[150,272],[-10,272]],'#6a3444');
-  for(let j=0;j<9;j++){const y=276+j*35;for(let i=-1;i<3;i++){const x=i*64+(j%2)*32,w=Math.min(60,146-x);if(w>8)fdP(c,[[Math.max(-8,x),y],[x+w,y],[x+w,y+30],[Math.max(-8,x),y+30]],(i+j)%3?'#42202f':'#321728')}}
-  [[10,300],[122,300]].forEach(([x,y])=>{fdP(c,[[x,y],[x+16,y],[x+16,y+62],[x,y+62]],'#1d0b18');fdP(c,[[x+2,y+6],[x+14,y+6],[x+14,y+12],[x+2,y+12]],'#7a4250');fdP(c,[[x+2,y+48],[x+14,y+48],[x+14,y+54],[x+2,y+54]],'#7a4250')});
-  fdP(c,[[46,310],[102,310],[114,326],[114,368],[102,382],[46,382],[34,368],[34,326]],'#1a0914');fdP(c,[[46,310],[102,310],[114,326],[34,326]],'#8a4a52');
-  [[46,328],[102,328],[46,366],[102,366]].forEach(([x,y])=>fdRiv(c,x,y,4.5,'#b06a60'));
-  c.strokeStyle='#14060f';c.lineWidth=2.5;c.beginPath();c.moveTo(34,326);c.lineTo(18,312);c.lineTo(22,296);c.moveTo(114,368);c.lineTo(132,384);c.lineTo(128,404);c.moveTo(60,382);c.lineTo(52,400);c.stroke();
+  LB.mem.use('c1-foundry');let e,c;
+  /* fond fixe (roche, nef, mur du fond, ateliers, haut fourneau, pont roulant, voûte, mur de la chaîne) : FDN, 36-p2-decor.js */
+  FD.back=FDN.build();
   /* rebord en volume (dessus dallé en fuite, bloc du pont à trois faces) et roue dentée d'avant-plan : FDV, plus bas */
   FD.reb=FDV.reb();FD.cog=FDV.cog();
   /* avant-plan : deux masses de roche sombres, liseré de braise */
