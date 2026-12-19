@@ -69,7 +69,7 @@ function dessineCol(c,t,o,f){c.save();
   brise:t>=T_F+.05||(R.hornAt!=null&&R.time>=R.hornAt+CN3.brise),enclume:COL3.foudre1!=null&&R.time>=COL3.foudre1+CN3.enclume,warm:Math.max(.05,1-(o.out||0)),kneel:o.kneel||0,kdk:KD,out:o.out||0,sansMarteau:t>=JET,
   ham:t<JET?{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r}:{P:[94,-256],a:-62,g:50,wN:0,wF:0,s:1,r:1},tip:[o.tx,o.ty],sag:20,
   back:()=>{const g=new DOMMatrix().translate(0,-124+o.drop+o.plie*26).rotate(o.lean*180/Math.PI).scale(o.sx,1).translate(0,124);
-   const rg=!!R.healed,tb=rg?1:0;   /* ailes rongées et retombées après le regain de vie (le cas de la maquette) ; intactes en Facile, sans seconde vie */
+   const rg=!!R.healed,tb=rg?1:0;   /* ailes rongées et retombées après le regain de vie (le cas de la maquette) ; la seconde vie existe dans tous les modes */
    [1,-1].forEach(sd=>{if(t>=COUPE[sd<0?0:1])return;c.save();const p=g.transformPoint(new DOMPoint(sd*34,-238));c.translate(p.x,p.y);c.scale(sd,1);c.rotate(.14+(reduce?0:Math.sin(t*1.7)*.05)+tb*(sd>0?.5:.62));const k=sd>0?.66:.68;c.scale(k,k*(1-.1*tb));c.drawImage(COLOSSE.aile(sd<0,rg),-20,-200,420,280);c.restore()});
    if(o.rage>0)COLFX.rageDerriere(c,reduce?0:t,o.fl)}});
  c.restore();
