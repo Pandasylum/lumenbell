@@ -41,5 +41,24 @@ function leave(fn){if(still()||!document.body||!document.body.animate){fn();retu
 /* voile de nuit : à l'impact la nuit se referme derrière les personnages, à la place d'un éclair blanc plein écran (C1, lot 5 ; C2, lot 8). À appeler après le décor, avant les personnages.
    a force de l'éclair (0 à 1), N = {k, max, rgb} dans la table de l'appelant. En repère écran : couvre le cadre quels que soient la caméra et le tremblement. */
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
-return {flamme,fumee,braises,point,etincelle,nuit,rnd,cl,SCR,glide,arrive,leave};
+/* temps forts (commun, décision du 19 déc. 2026, planche docs/planches/c1-dynamique.html) : la caméra se resserre d'un coup sec quand le boss est touché (coup),
+   lentement pendant un cri de rage (rage), et une gerbe de braises mates jaillit du boss au contre. Dessin seul, heure réelle (ils vivent pendant l'arrêt sur image).
+   TEMPS : z = resserrement (part de l'échelle), att / tenue / dec en secondes, k = force d'ensemble (0 coupe tout) ; gerbe : nombre, vie (s), vitesse (px/s), poids, rayon (px), vent.
+   Un chapitre crée son objet une fois (LB.fx.temps()), appelle cam(c, fx, fy, fixe) après la secousse de son rendu (fx, fy : point visé, entre les deux combattants)
+   et braises(c) avant de refermer la scène ; fixe = mouvement réduit (ni caméra ni gerbe). */
+const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90}};
+function temps(){const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9;
+  return {
+    reset(){tc=tr=-9;P.length=0},
+    coup(x,y,fixe){if(!(TEMPS.k>0))return;tc=now();if(fixe)return;const g=TEMPS.gerbe;
+      for(let i=0;i<g.n;i++){const an=-Math.PI*(.12+.76*Math.random()),v=g.v[0]+(g.v[1]-g.v[0])*Math.random();
+        P.push({x:x+(Math.random()-.5)*50,y:y+(Math.random()-.5)*60,vx:Math.cos(an)*v+g.vent,vy:Math.sin(an)*v,t0:tc,vie:g.vie[0]+(g.vie[1]-g.vie[0])*Math.random(),s:g.r[0]+(g.r[1]-g.r[0])*Math.random(),c:140+(i%5)*18})}},
+    rage(){tr=now()},
+    cam(c,fx,fy,fixe){if(fixe||!(TEMPS.k>0))return;const C=TEMPS.coup,R=TEMPS.rage,n=now(),e=n-tc,q=n-tr;
+      const z=1+TEMPS.k*(C.z*(e<0?0:e<C.att?e/C.att:Math.exp(-(e-C.att)/C.dec*3.2))+R.z*(q<0?0:sm(q/R.att)*(1-sm((q-R.att-R.tenue)/R.dec))));
+      if(z<1.0005)return;c.translate(fx,fy);c.scale(z,z);c.translate(-fx,-fy)},
+    braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
+      for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
+        const u=e/p.vie;c.fillStyle='rgba(255,'+p.c+',60,'+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
+return {flamme,fumee,braises,point,etincelle,nuit,rnd,cl,SCR,glide,arrive,leave,temps,TEMPS};
 })();

@@ -455,7 +455,7 @@ function fdBossFx(P,X0,Y0,s,tt){
 /* il vole : jambes pendantes qui balancent un peu, plus nettement à l'entrée */
 function fdLegs(tt){const k=Q.mode==='intro'?1.6:1,w=Math.sin(tt*2.4);return {f:[-5-4*k*w,(16+6*w)*k,.05],n:[5+3*k*w,(14+6*Math.sin(tt*2.4+1))*k,-.04]}}
 function drawBoss2(){
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=fdPose(),s=FD_S;
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdPose(),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;
   QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
   const wa=wingAngle(),fire=Q.enraged,wo=Q.mode==='intro'?1:(Q.mode==='lake'&&(!Q.splash||Q.lt-Q.splash<1.0))?(Q.splash?1-.7*fdE((Q.lt-Q.splash)/.5):1):Q.wo; /* à la chute les ailes restent ouvertes (elles se replient seulement dans la lave) */
@@ -729,6 +729,7 @@ function renderQ(){
   ctx.save();
   if(Q.shake>0&&!reduce){const sk=Q.mode==='lake'?.35:1;ctx.translate(rand(-1,1)*Q.shake*sk,rand(-1,1)*Q.shake*sk)} /* fin de phase II : secousse adoucie */
   if(Q.cn&&Q.cn.k==='final'&&!reduce){const k=COLFX.choc(Q.cn.t,1.55,1,.2)*7;ctx.translate(rand(-1,1)*k,rand(-1,1)*k)} /* le coup ultime secoue l'écran en plus */
+  DYN.cam(Q,2);
   fdRec();
   qBackground();
   /* rage : voile sombre pendant le cri */
@@ -744,6 +745,7 @@ function renderQ(){
   fdRipFx();
   drawHints2();
   drawFx2();drawPfx();
+  DYN.braises();
   ctx.restore();
   ctx.drawImage(vig,0,0,W,H);
   fxBlesse(Q.hurt);

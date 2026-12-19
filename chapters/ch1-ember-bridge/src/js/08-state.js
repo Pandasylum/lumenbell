@@ -12,7 +12,7 @@ function newGame(){
 function clearMods(b){b.fli=0;b.fyb=false;b.sk=0;b.dbl=false;b.dbf=false;b.second=false;b.combo=false;b.pend=null}
 function toIdle(){
   const b=G.boss;b.s='idle';b.t=0;b.fury=0;clearMods(b);
-  b.wait=DIFF.hard?rand(DIFF.waitMin,DIFF.waitMax):rand(1.2,2.2);
+  b.wait=DIFF.hard?rand(DIFF.waitMin,DIFF.waitMax):rand(T.wait[0],T.wait[1]);
 }
 
 function start(){
