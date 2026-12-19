@@ -247,3 +247,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, décors refaits : la salle des miroirs a un quai, un escalier et une galerie en volume, des reflets passent sur les miroirs. La cale est une vraie cale (membrures, échelle, tonneaux, hamac), on voit le large par la brèche.
 - Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
 - Chapitre III, décor refait : le parvis fuit vers la porte de la tour, la tour a du volume, un village fume au loin sous la lune, un hibou s'envole quand la cloche sonne. Le lieu change à chaque phase : le vent se lève, puis le sol se soulève autour de la souche.
+- Chapitre I, Fonderie : les flammes ajoutées dans la gueule du four et les ateliers du fond sont retirées ; le reste du décor (braises, gouttes, wagonnet, reflets, roue) ne change pas.

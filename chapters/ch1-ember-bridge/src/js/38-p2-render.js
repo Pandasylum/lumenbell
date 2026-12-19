@@ -126,9 +126,7 @@ const FDV=(()=>{const {TAU,rnd,P,B,lg,rect,poly,nuage,puff,nuages,fanion,oiseaux
     if(!reduce){const tt=t%K.cart.every;if(tt<K.cart.dur){const x=190+(tt/K.cart.dur)*610,y=K.cart.y+18,j=Math.sin(t*22)*.6;c.save();c.beginPath();c.rect(200,300,576,70);c.clip();
       poly(c,[[x-15,y-13+j],[x+15,y-13+j],[x+11,y-2+j],[x-11,y-2+j]],'#2a1432');poly(c,[[x-12,y-13+j],[x-6,y-19+j],[x+2,y-16+j],[x+8,y-20+j],[x+12,y-13+j]],'#e08a58');poly(c,[[x-6,y-19+j],[x+2,y-16+j],[x-2,y-14+j]],'#ffd08a');
       rect(c,x-15,y-13+j,30,1.5,'rgba(255,150,110,.6)');c.fillStyle='#14091a';c.beginPath();c.arc(x-8,y-1,3.2,0,TAU);c.arc(x+8,y-1,3.2,0,TAU);c.fill();c.restore()}}
-    /* feux des ateliers et de la gueule du haut fourneau : flammes découpées du kit commun */
-    K.fires.forEach(([x,y,w,h],i)=>LB.fx.flamme(c,x,y,w,h*(.8+.2*Math.sin(t*3.1+i*2)),0,t*K.flame.f+i*1.7,.9));
-    LB.fx.flamme(c,912,598,20,58+8*Math.sin(t*2.3),4,t*K.flame.f+1,.95);LB.fx.flamme(c,982,598,20,52+8*Math.sin(t*2.9+2),-4,t*K.flame.f+3,.95);LB.fx.flamme(c,946,598,30,92+12*Math.sin(t*1.9),0,t*K.flame.f,.95);
+    /* braises qui sortent de la gueule du haut fourneau */
     if(!reduce)LB.fx.braises(c,{n:7,life:2.6,rise:150,spread:90},t,946,520,.9,3.4,53);c.globalAlpha=1;
     /* stalactites qui gouttent : la goutte gonfle à la pointe, tombe, fait un rond sur la lave */
     K.drip.forEach(([x,y,per,off],i)=>{poly(c,[[x-15,60],[x+15,60],[x+5,y-28],[x,y],[x-6,y-34]],'#160b26');poly(c,[[x-6,y-34],[x,y],[x-1,y-40]],'rgba(255,150,110,.3)');

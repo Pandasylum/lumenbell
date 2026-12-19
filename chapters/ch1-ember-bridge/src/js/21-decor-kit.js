@@ -16,8 +16,8 @@ const T={
     wisps:[[388,170,20,.16],[419,230,31,.13],[443,190,25,.15]],               /* y, largeur, vitesse, opacité */
     sparks:{n:4,life:3.4,rise:64,spread:110},
     chain:{f:1.2,amp:5}},
-  p2:{flame:{f:7},drip:[[404,128,6.5,0],[604,112,9,2.2],[1098,150,7.5,4.1]],  /* x, y de la pointe, période (s), décalage */
-    cart:{every:26,dur:15,y:338},shimmer:{n:7,v:9},fires:[[244,556,12,30],[366,556,12,30],[721,556,14,34]]},
+  p2:{drip:[[404,128,6.5,0],[604,112,9,2.2],[1098,150,7.5,4.1]],  /* x, y de la pointe, période (s), décalage */
+    cart:{every:26,dur:15,y:338},shimmer:{n:7,v:9}},
   p3:{sway:{a:.03,f:.9,a2:.012,f2:1.7},
     clap:{lag:.2,gain:1.7,max:.5,len:44,idle:.05},                          /* battant : retard (s), ampleur, butée (rad), longueur, souffle du vent */
     clouds:[[92,360,5,.6,0],[168,460,3,.66,1],[40,280,8,.42,0]],
