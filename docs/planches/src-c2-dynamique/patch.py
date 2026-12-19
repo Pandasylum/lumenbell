@@ -17,4 +17,4 @@ rep("flare:LM?Math.max(rf,LM.coeur):rf","flare:Math.max(LM?Math.max(rf,LM.coeur)
 rep("    s.pose3=E_pose3;","    s.pose3=E_pose3;s.dyn=DYN.phare();")
 rep("    D.tour(ctx,rt,e);ctx.restore();","    {const d=e.dyn||0;if(d){ctx.translate(D.TX,MG);ctx.rotate(DYN_T.phare.penche*d);ctx.translate(-D.TX,-MG)}}\n    D.tour(ctx,rt,e);ctx.restore();")
 # ---- Phase III · la Sans-Fond (forme II) ----
-rep("s.med=m=>meds.forEach(f=>f(m));","{const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){meds.unshift(m=>{m.r*=1+Z.r*d*(.6+.4*Math.sin(rt*Z.f));m.x+=Z.x*d;m.y+=Z.y*d;m.o+=Z.o*d});s.tent=Math.max(s.tent,.75+Z.tent*d)}}s.med=m=>meds.forEach(f=>f(m));")
+rep("s.med=m=>meds.forEach(f=>f(m));","{const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));")

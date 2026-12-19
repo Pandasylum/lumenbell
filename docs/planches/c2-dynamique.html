@@ -6348,7 +6348,7 @@ const P4DA=(()=>{
           D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
         if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
-    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){meds.unshift(m=>{m.r*=1+Z.r*d*(.6+.4*Math.sin(rt*Z.f));m.x+=Z.x*d;m.y+=Z.y*d;m.o+=Z.o*d});s.tent=Math.max(s.tent,.75+Z.tent*d)}}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
+    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
   function tour(){const D=DA4();ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';ctx.translate(dx(),dy());pts(D);
@@ -8163,14 +8163,14 @@ LB.menu.show(false);try{document.querySelector('#menu [data-diff=normal]').focus
    ancien (cale) : mécanisme, pas de souffle : il se remonte cran par cran (crans : instants en s depuis le début de la pause) : la tête tourne vers le Veilleur (tete, rad), le buste descend (bb, px),
      le cœur claque à chaque cran (coeur), les crans du repos s'amplifient (meca). Les pieds ne bougent pas.
    phare (récifs, forme I) : la tour se penche d'un seul bloc vers le Veilleur, cran par cran (penche, rad autour de son pied) ; aucune pièce ne bouge par rapport aux autres.
-   sansfond (forme II) : la méduse enfle par battements (r, pulsation f), descend vers le Veilleur (x, y px), s'éclaire (o), tentacules tendus (tent).
+   sansfond (forme II) : une simple respiration : la méduse respire plus ample (r, part du rayon ; o, lueur ; T, période en s, celle de son repos). Elle ne se déplace pas.
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
 const DYN_T={k:1,lisse:.16,
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
   phare:{crans:[.25,.55,.85],penche:-.04},
-  sansfond:{monte:.9,r:.1,x:-18,y:16,o:.16,tent:.25,f:6},
+  sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
   const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps();
@@ -8204,7 +8204,7 @@ const DYN=(()=>{
    Avant / Après : bascule libre, à tout moment. 1, 2 : chaque piste s'allume ou s'éteint seule. Sans mort : le Veilleur ne perd pas de vie.
    Pauses longues : le boss attend 4 s entre deux séries, pour regarder sa pause (éteint = le vrai rythme du jeu). */
 (function(){
-  const VER='v2',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
+  const VER='v3',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
   const regle=()=>{DYN_T.k=on[0]&&on[1]?1:0;LB.fx.TEMPS.k=on[0]&&on[2]?1:0};
   const bar=document.createElement('div');bar.id='dcBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-n="1" class="on">1 Pauses habitées</button><button data-n="2" class="on">2 Temps forts</button><button data-m="l">Pauses longues</button></div><div><button data-p="1">I · la Voix</button><button data-p="2">II · l’Ancien</button><button data-p="3">III · le Phare</button><button data-p="4">III · la Sans-Fond</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div>';

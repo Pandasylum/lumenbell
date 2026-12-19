@@ -4,14 +4,14 @@
    ancien (cale) : mécanisme, pas de souffle : il se remonte cran par cran (crans : instants en s depuis le début de la pause) : la tête tourne vers le Veilleur (tete, rad), le buste descend (bb, px),
      le cœur claque à chaque cran (coeur), les crans du repos s'amplifient (meca). Les pieds ne bougent pas.
    phare (récifs, forme I) : la tour se penche d'un seul bloc vers le Veilleur, cran par cran (penche, rad autour de son pied) ; aucune pièce ne bouge par rapport aux autres.
-   sansfond (forme II) : la méduse enfle par battements (r, pulsation f), descend vers le Veilleur (x, y px), s'éclaire (o), tentacules tendus (tent).
+   sansfond (forme II) : une simple respiration : la méduse respire plus ample (r, part du rayon ; o, lueur ; T, période en s, celle de son repos). Elle ne se déplace pas.
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
 const DYN_T={k:1,lisse:.16,
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
   phare:{crans:[.25,.55,.85],penche:-.04},
-  sansfond:{monte:.9,r:.1,x:-18,y:16,o:.16,tent:.25,f:6},
+  sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
   const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps();
