@@ -65,11 +65,11 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
 const PHARE_DIFF={
   easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,rest:.6},
   normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
-  hard:{ring:[3,5],storm:5,rain:5,tell:.7,holdTol:0,tapInBubble:false,night:{n:5,lit:.2},crossDark:.25,salvo:[3,4],spike:[0,1.05,1.45,2.0],blows:4,sonic:{n:[5,6],shrink:.88},glas:7,sig:true,rest:1.2}};
+  hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 /* COMBOS of the Phare (decision of 17 Nov 2026, docs/decisions/2026-11-17-phare-c2-equilibrage.md): size of the series of spells (one counter each) per difficulty, part (1 = form I, 2 = form II)
    and stage (0 before the first rage, 1 after). Each entry lists the sizes the draw picks from at random, all equiprobable: [1,2] = a single spell or a combo of 2, one time in two;
    [2,3] = always a combo, 2 or 3 spells, heads or tails. Easy: no combo. No speed multiplier: the rhythm inside a spell and between spells stays Normal's. */
-const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[2],[2]],[[2,3],[3]]]};
+const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[1],[1,2]],[[2],[2,3]]]};   // Hard = Normal's combos; it keeps the signature and the 4th spike (decision of 19 Dec 2026)
 const comboSize=(part,stage)=>pick(PHARE_COMBO[vdk()][part-1][stage]);
 // a series of n different spells of the pool, one after the other (the pool is kept as is)
 const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);

@@ -59,7 +59,6 @@ function pose(){
 
 /* Signal du souffle enchaîné : halo blanc-bleu pulsant sur la tête et grand « ! » à gauche du Colosse (le souffle normal n'a que les flammes orange). */
 /* Souffles enchaînés : la gueule se fend de braise et aspire les braises, comme un jet de fureur (plus de « ! » ni de halo bleu). */
-function drawChainTell(x,y,t){ctx.save();ctx.translate(x+4,y+2);ctx.scale(VFX.gueuleK,VFX.gueuleK);jetCharge([0,0],clamp01(t/VFX.gueule),reduce?0:G.time);ctx.restore()}
 /* Double crochet : la boule à pointes s'embrase deux fois pendant l'élan, un embrasement par coup à venir (plus de « !! »). */
 function drawDblTell(t){
   const b=G.boss,P=colTip;if(!P)return;const B=VFX.boule,ph=(reduce?0:G.time)*14;let k=.75;
@@ -107,26 +106,23 @@ function mkSeq(from,seq,u){const io=x=>x*x*(3-2*x);let prev=from,u0=0;
 function hamKey(toP){
   const b=G.boss,t=b.t,tm=G.time,inQ=x=>x*x*x;
   /* coup i : bloqué (parade réussie, ou barrière levée pendant le coup) -> sur la barrière ; sinon -> sur le Veilleur */
-  const par=[G.sw.p1,G.sw.p2,G.sw.p3];
+  const par=[G.sw.p1,G.sw.p2];
   const hit=(i,live)=>{const blk=par[i]||(live&&G.pl.s==='act'),x=blk?MK_HIT.bar+MK_HIT.pointe*COL_S:MK_HIT.x;return mkHit(toP([PX+x,DECK+(i===1?MK_HIT.haut:MK_HIT.bas)]),MK.K4.P)};
-  const last=DIFF.hard?hit(2,false):hit(1,false);let k=null;
+  const last=hit(1,false);let k=null;
   switch(b.s){
     case 'sw1w':k=mkSeq(MK.K0,MK_SEQ.sortie,clamp01(t/T.sw1w));k.P=[k.P[0],k.P[1]+Math.sin(tm*50)*1.5*(t/T.sw1w)];break;
     case 'sw1':k=mkMix(MK.K3,hit(0,true),inQ(clamp01(t/T.sw1)));break;
     case 'swgap':k=mkSeq(hit(0,false),MK_SEQ.gap,clamp01(t/T.swgap));if(!G.sw.p1)k.P=[k.P[0]-90/COL_S*Math.sin(Math.PI*clamp01(t/.24)),k.P[1]];break;
     case 'sw2w':k={...MK.K3,P:[MK.K3.P[0]+Math.sin(tm*50)*1.5,MK.K3.P[1]]};break;
     case 'sw2':k=mkMix(MK.K3,hit(1,true),inQ(clamp01(t/T.sw2)));break;
-    case 'sw3g':k=mkSeq(hit(1,false),MK_SEQ.gap,clamp01(t/T.sw3g));if(!G.sw.p2)k.P=[k.P[0]-60/COL_S*Math.sin(Math.PI*clamp01(t/.24)),k.P[1]];break;
-    case 'sw3w':k={...MK.K3,P:[MK.K3.P[0],MK.K3.P[1]+Math.sin(tm*50)*1.5]};break;
-    case 'sw3':k=mkMix(MK.K3,hit(2,true),inQ(clamp01(t/T.sw3)));break;
     case 'swrec':k=mkSeq(last,MK_SEQ.range,clamp01(t/T.swrec));
-      if(!(DIFF.hard?G.sw.p3:G.sw.p2)){const q=Math.sin(Math.PI*clamp01(t/.24));k.P=[k.P[0]-60/COL_S*q,k.P[1]+60/COL_S*q]}break;
+      if(!G.sw.p2){const q=Math.sin(Math.PI*clamp01(t/.24));k.P=[k.P[0]-60/COL_S*q,k.P[1]+60/COL_S*q]}break;
     case 'orb':k=mkSeq(last,MK_SEQ.range,clamp01(t/.6));break;
     case 'fin':{if(t<1.5)break;
       const HF=mkHit(toP([HOLE_X,DECK-232+SW_LEN]),MK.Pfin);
       k=t<1.85?mkSeq(MK.K0,MK_SEQ.finSortie,clamp01((t-1.5)/.35)):t<2.0?mkMix(MK.K3,HF,inQ(clamp01((t-1.85)/.15))):HF;break;}
   }
-  if(k&&G.kick&&(b.s==='swgap'||b.s==='sw3g'||b.s==='swrec'||b.s==='orb'))k.P=[k.P[0]+G.kick*30/COL_S,k.P[1]];
+  if(k&&G.kick&&(b.s==='swgap'||b.s==='swrec'||b.s==='orb'))k.P=[k.P[0]+G.kick*30/COL_S,k.P[1]];
   return k;
 }
 function colBody(toP){
@@ -197,7 +193,7 @@ function colWalk(){
   /* menace au repos, yeux qui s'embrasent avant l'attaque */
   const ease=x=>1-Math.exp(-dt/V.lisse*x);
   CW.menace+=((idle?1:0)-CW.menace)*ease(1);
-  const tell=['windup','sw1w','sw2w','sw3w','fl_in','fy_roar','fy_t','rk_t'].includes(b.s);
+  const tell=['windup','sw1w','sw2w','fl_in','fy_roar','fy_t','rk_t'].includes(b.s);
   CW.eyes+=((tell?1:0)-CW.eyes)*ease(1.6);
   /* corps porté par les pieds (il suit l'entrée avec un léger retard) */
   const wx=Math.max(-1.3*S,Math.min(1.3*S,(CW.fF+CW.fN)/2-ix));
@@ -446,8 +442,8 @@ const cueTap=(t,w)=>({a:t,b:t,g:'tap',w});
 function drawHints(){
   if(G.mode!=='play'||!LB.help.on())return;
   const b=G.boss,s=b.s,A=HD('block').act,m=[];
-  const SW=['sw1w','sw1','swgap','sw2w','sw2','sw3g','sw3w','sw3'],i=SW.indexOf(s);
-  if(i>=0){let t=-b.t;const max=DIFF.hard?3:2;for(let j=i;j<SW.length;j++){t+=T[SW[j]]||0;const hit=/^sw\d$/.test(SW[j])?+SW[j][2]:0;if(hit&&hit<=max)m.push(cueTap(t,A))}}
+  const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
+  if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
   else if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(s)||b.fyb)){
     const q=G.fy.seq,win=c=>c==='j'||c==='r'?A:T.flwin,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
     let k=G.fy.i,t=s==='fy_roar'?1-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+.3:s==='fy_t'?T.fyt-b.t+.3:s==='fy_j'?.3-b.t:s==='rk_t'?.5-b.t+.55:s==='rk_j'?.55-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
@@ -762,7 +758,7 @@ function render(){
   drawEmbers(0,70,1);
   ctx.drawImage(bgBridge,0,0,W,H);
   BRD.front(reduce?0:G.time,G.ix||0);drawSombre();fxNuit(G.flash);
-  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbf&&G.boss.s==='fl_in')drawChainTell(colMouthW[0]-4,colMouthW[1]-2,G.boss.t);if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
+  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
   ctx.restore();
