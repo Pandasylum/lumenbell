@@ -79,3 +79,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 19 déc. C3 plus dynamique : pauses habitées (`DY3`, `DY3_T`) et temps forts communs branchés, dessin seul. Voir docs/decisions/2026-12-19-c3-dynamique.md.
 - 2026-12-19 : `tests/menu-layout.js` attend la fin du glissement du menu (rectangles stables sur 3 images) avant de mesurer ; fini les écarts de 1 à 2 px.
 - 2026-12-19 : gerbe du contre : teinte par chapitre (`temps(teinte)`, table `teinte` de DYN_T C2 et DY3_T C3 ; C1 braise inchangé). Planche gerbe-teinte validée par Kevin.
+- 2026-12-19 : code mort des variantes a.h du Clocher C1 retiré ; site/ régénéré ; smoke ch1 vert, ch1-bot non lancé.

@@ -75,7 +75,6 @@ const BATON3=(()=>{const R=LB.WATCHER_REST,h=R.hand,s=R.staff;return {bas:Math.h
 function baton3(hand,sa){const c=Math.cos(sa),n=Math.sin(sa);return [[hand[0]-c*BATON3.bas,hand[1]-n*BATON3.bas],[hand[0]+c*BATON3.haut,hand[1]+n*BATON3.haut]]}
 function drawHero3(){
   const p=R.pl,h=heroPose3(),t=R.time;
-  const hf=heroFlip();if(hf){ctx.save();ctx.translate(h.x,0);ctx.scale(-1,1);ctx.translate(-h.x,0)}
   if(!h.y)ctx.fillStyle='rgba(0,0,0,.35)',ctx.beginPath(),ctx.ellipse(h.x,DECK+2,30,5,0,0,6.283),ctx.fill();
   /* le Veilleur commun (LB.drawWatcher) ; la phase donne sa géométrie : sceptre en main, garde levée, contres */
   const c3=R.cn;
@@ -91,10 +90,9 @@ function drawHero3(){
     glow:p.s==='act'?1:Math.max(.3,h.glow||0),
     lanternCol:LB.watcherLanternCol(p,p.s!=='recover'&&(p.s==='act'||h.glow>0))});
   if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act,{plain:true});
-  if(hf)ctx.restore();
 }
-/* ===== grêle de braise, bombes, chute de pierres et boule de feu, cri (maquette validée clocher-pluie.js, 28/11) =====
-   Instants du jeu : coups ice, bomb, rock, fire et fall seulement (h.at - a.off en temps de pose a.pt ; bombes : bombPos et bombL). Aplats nets, ni filtre ni ombre portée,
+/* ===== grêle de braise, chute de pierres et boule de feu, cri (maquette validée clocher-pluie.js, 28/11) =====
+   Instants du jeu : coups ice, rock, fire et fall seulement (h.at - a.off en temps de pose a.pt ). Aplats nets, ni filtre ni ombre portée,
    aucun calque en combat. Mouvement réduit : flammes, nuée et poussière figées, ni éclats ni gravats, ni secousse. L'état propre au dessin (trou, blocs en main)
    vit sur l'attaque (a.c3) et repart donc à chaque attaque. Le dôme de la garde reste celui du jeu (LB.drawBlock, garde tenue) ; ici, l'éclat sur le dôme d'un coup paré. */
 const K3P_PIERRE=['#8d90bc','#5d6092','#37375f','#2b2a4c'],K3P_FEU=['#ffe08a','#ff9a35','#d4501f','#8e2418'];
@@ -141,25 +139,6 @@ function k3grele(c,a,H,q,off,tm){const fin=H[H.length-1].at-off,M=COL3.mouth;
     k3impact(c,p,d,50,11+i,['#ffe08a','#ff9a35','#2c1534','#fff6d8']);
     k3domeTouche(c,p,d,h);
   });
-}
-/* ---- 2. bombes de braise (Difficile) : cœurs de braise crachés en cloche, posés, ils clignotent puis éclatent ---- */
-function k3coeur(c,x,y,rot,chaud,t,seed){c.save();c.translate(x,y);c.rotate(rot);
-  const p=[[-23,-4],[-14,-22],[8,-25],[24,-9],[20,15],[-2,24],[-21,15]];
-  k3poly(c,p.map(v=>[v[0]*1.12,v[1]*1.12]),'#12040e');k3poly(c,p,'#2c1534');k3poly(c,[p[0],p[1],p[2],[-2,-6]],'#6a3a50');k3poly(c,[p[3],p[4],p[5],[2,6]],'#1a0820');
-  const w=2.6+5*chaud;[[w+3,'#d4501f'],[w,'#ff9a35'],[w*.4,'#fff6d8']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='miter';c.beginPath();c.moveTo(-18,-8);c.lineTo(-5,-1);c.lineTo(-9,12);c.moveTo(-5,-1);c.lineTo(7,-8);c.lineTo(8,-21);c.moveTo(7,-8);c.lineTo(18,8);c.moveTo(-5,-1);c.lineTo(5,18);c.stroke()});
-  c.restore();k3flame(c,x-6,y-20,7,16+26*chaud+5*Math.sin(t*14+seed),-6,t*15+seed)}
-function k3bombes(c,a,H,q,tm){const M=COL3.mouth||[R.bx-84,DECK-228];
-  H.forEach((h,i)=>{const B=bombPos(i),Lt=bombL(i),d=a.t-h.at,u=(q-(Lt-.55))/.55,y=DECK-20;
-    if(d>=0){k3impact(c,[B[0],y],d,95,31+i,['#ffe08a','#ff9a35','#d4501f','#2c1534']);k3colonne(c,B[0],d,tm);k3poussiere(c,B[0],DECK,d,70+i,6,.6);return}
-    if(u<0)return;
-    if(u<1){const x=k3l(M[0],B[0],u),yy=k3l(M[1],y,u)-170*Math.sin(Math.PI*u);
-      for(let j=5;j>0;j--){const v=u-j*.05;if(v>0)k3star(c,k3l(M[0],B[0],v),k3l(M[1],y,v)-170*Math.sin(Math.PI*v),16-j*2,5,j+tm*9,'rgba(255,140,50,'+(.8-j*.13)+')',.5)}
-      k3coeur(c,x,yy,u*9,.4,tm,i);return}
-    /* posée : elle clignote de plus en plus vite (instants de l'ancien clignotement) ; mouvement réduit : lueur fixe */
-    const w=d>-.7?1+d/.7:0,pl=reduce?.75:.5+.5*Math.sin(R.time*(30+30*w));
-    c.fillStyle='rgba(233,86,27,'+(.2+.35*w)+')';c.beginPath();c.ellipse(B[0],DECK+3,24+16*w,5+3*w,0,0,K3TAU);c.fill();
-    if(w>0){k3star(c,B[0],y,28+30*w*(.55+.45*pl),10,tm*2,'rgba(255,154,53,'+(.35+.5*w*pl)+')',.55);if(pl>.6)k3star(c,B[0],y,22+22*w,10,-tm*2,'rgba(255,246,216,'+(.5*w+.2)+')',.55)}
-    k3coeur(c,B[0],y+(reduce?0:Math.sin(tm*50+i)*2*w),reduce?0:Math.sin(tm*44)*.08*w,w*pl,tm,i)});
 }
 /* ---- 3. chute de pierres : il arrache un bloc du dallage, le hisse à deux mains et le lance haut ; le bloc retombe. Difficile : boule de feu crachée ---- */
 function k3trou(c,x,u){if(u<0)return;const a=u<2?1:1-k3cl((u-2)/.6);if(a<=0)return;c.save();c.globalAlpha=a;
@@ -216,10 +195,10 @@ function drawHits3a(){
   const H=col3PluieH(a);if(!H.length)return;
   const c=ctx,off=a.off||0,q=a.pt,tm=reduce?0:R.time;if(!a.c3)a.c3={};
   /* secousses de la maquette : à chaque impact, et pendant le cri (rendu seulement ; nulles en mouvement réduit) */
-  if(!reduce){H.forEach(h=>{if(!h.c3s&&a.t>=h.at){h.c3s=1;R.shake=Math.max(R.shake,h.k==='bomb'||h.k==='fall'?11:8)}});
+  if(!reduce){H.forEach(h=>{if(!h.c3s&&a.t>=h.at){h.c3s=1;R.shake=Math.max(R.shake,h.k==='fall'?11:8)}});
     if(a.kind==='roar'&&q>.34&&a.t<H[H.length-1].at)R.shake=Math.max(R.shake,4)}
   c.save();
-  if(a.kind==='avalanche'){if(a.h)k3bombes(c,a,H,q,tm);else k3grele(c,a,H.filter(h=>h.k!=='fire'),q,off,tm)}
+  if(a.kind==='avalanche'){k3grele(c,a,H.filter(h=>h.k!=='fire'),q,off,tm)}
   else if(a.kind==='rocks')k3pierres(c,a,H,tm);
   else k3cri(c,a,H,q,off,tm);
   H.forEach(h=>{if(h.k==='fire')k3feu(c,a,h,tm)});
@@ -325,22 +304,13 @@ function drawOnde(a,h,d){
   }
   k3contact(c,[PX+118,DECK-62],d,96,63,['#ff9a35','#ffe08a','#fff6d8']);
 }
-/* Difficile, seconde vie : la frappe du marteau planté, puis une onde courte de la tête du marteau jusqu'à la garde */
-function drawMarteauOnde(d){
-  const k=COL3.k;if(!k||d<-.15||d>.9)return;const c=ctx,tm=reduce?0:R.time,x0=k.head[0],x1=PX+122,u=(d+.15)/.15;
-  k3ondeSol(c,x0,d+.15,x1,u,1-k3ez((d-.4)/.5),71);
-  k3vague(c,x0-6,x1,u,d,tm);
-  k3contact(c,[PX+118,DECK-62],d,96,73,['#ff9a35','#ffe08a','#fff6d8']);
-}
 function drawHitsX(){
   const a=R.atk;if(!a)return;
   let fi=0;
   for(const h of a.hits){
     const d=a.t-h.at;
     if(h.k==='blast'){
-      const gsh=a.h&&a.kind==='greatsword'&&!h.flap&&!h.pre;
       if(h.flap){if(d>-.22&&!h.sw){h.sw=true;snd('souffle-c1',.4,{rate:1.4,layer:true})}drawQueueFx(a,h,d,fi++)}   /* coup de queue : sa vraie queue (pose), ici la traînée et l'impact */
-      else if(gsh)drawMarteauOnde(d);   /* Difficile : la frappe du marteau reste, l'explosion devient une onde de flammes */
       else drawOnde(a,h,d);
     }
   }
