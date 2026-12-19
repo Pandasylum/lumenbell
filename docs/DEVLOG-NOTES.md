@@ -255,3 +255,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, Fonderie : le Veilleur se tient sur un vrai morceau du pont effondré (tablier dallé, départ d'arche, éboulis au pied) au lieu d'un cube sombre.
 
 - Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
+- Chapitres II et III : coups, blocages, esquives, foudre, verre brisé, ancre, bois et feuilles sonnent en vrais enregistrements, plus discrets que l'ambiance. Les musiques et les voix ne changent pas.
