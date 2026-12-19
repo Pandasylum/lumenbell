@@ -18,14 +18,15 @@ function sched(list){const pat={ths:list,ok:true,perf:0,nReal:list.filter(t=>t.r
    sansfond (forme II) : une simple respiration : la méduse respire plus ample (r, part du rayon ; o, lueur ; T, période en s, celle de son repos). Elle ne se déplace pas.
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
-const DYN_T={k:1,lisse:.16,
+const DYN_T={k:1,lisse:.16,teinte:[110,[190,235],205],   /* gerbe du contre : écume (planche gerbe-teinte, 19 déc.) */
+
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
   phare:{monte:.7,ondule:6,f:3.4},
   sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
-  const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps();
+  const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps(T.teinte);
   const fixe=()=>LB.motion.reduced();
   /* un cran = .14 s puis un court frisson quand il se verrouille (comme le repos de l'Ancien, meca) ; rend 0 à 1 */
   const cran=(t,L)=>{let v=0;for(const h of L){const u=t-h;if(u<=0)break;const r=u-.14;v+=r<0?(u/.14)*(u/.14):1+(r<.3?Math.sin(r*42)*.14*(1-r/.3):0)}return v/L.length};

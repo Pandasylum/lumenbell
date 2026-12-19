@@ -270,7 +270,7 @@ function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const
     P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0]+cx*3.5,u[1]+cy*3.5]],T.os[1]);P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0],u[1]]],T.os[2])}}
 /* ---------- pauses habitées et temps forts (table DY3_T, 06-tables.js) : dessin seul ; accroches dans 28-p1-render (bossOv, drawScene), 38-p2-render (draw), 48-p3-fx (stumpLife, stag) ---------- */
 const DY3=(()=>{
-  const T=DY3_T,TF=LB.fx.temps(),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+  const T=DY3_T,TF=LB.fx.temps(T.teinte),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
   let k=0,idT=0,lt=-1,St=null,hp=0,rg=false;
   let rmAt=-9e9,rmV=false;const fixe=()=>{const n=performance.now();if(n-rmAt>1000){rmAt=n;rmV=!!(LB.motion&&LB.motion.reduced())}return rmV};   /* mouvement réduit : relu une fois par seconde, comme le décor */
   /* horloge : une fois par image ; nouvelle partie (autre état, ou horloge revenue en arrière) = remis à zéro */

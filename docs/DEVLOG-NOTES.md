@@ -264,3 +264,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II : la caméra se resserre quand un contre touche le boss et pendant un cri de rage, comme au Chapitre I.
 - Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.
 - Chapitre I : le tout premier coup du Colosse (Facile et Normal) reste levé tant que tu n'as pas bloqué ; plus de piège pour apprendre le bouclier.
+- Contre : la gerbe d'étincelles prend la couleur du chapitre (braise au C1, écume bleutée au C2, sève verte au C3).

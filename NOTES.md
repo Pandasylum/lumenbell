@@ -78,3 +78,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 19 déc. 2026 : HUD de combat (VFX lot 9) : `LB.HUD_T`, `LB.HUD_CSS`, `LB.hud.pips` (`shared/js/28-ui.js`) ; `LB.FRAME_T.pip` retiré ; la hauteur des cases vient de `LB.HUD_T.h` (les `.pips span{height}` des pages de chapitre ne s'appliquent plus). Voir docs/decisions/2026-12-19-hud-vfx.md.
 - 19 déc. C3 plus dynamique : pauses habitées (`DY3`, `DY3_T`) et temps forts communs branchés, dessin seul. Voir docs/decisions/2026-12-19-c3-dynamique.md.
 - 2026-12-19 : `tests/menu-layout.js` attend la fin du glissement du menu (rectangles stables sur 3 images) avant de mesurer ; fini les écarts de 1 à 2 px.
+- 2026-12-19 : gerbe du contre : teinte par chapitre (`temps(teinte)`, table `teinte` de DYN_T C2 et DY3_T C3 ; C1 braise inchangé). Planche gerbe-teinte validée par Kevin.

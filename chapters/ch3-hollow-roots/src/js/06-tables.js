@@ -189,7 +189,8 @@ const P1=SP.p1,P2=SP.p2;   /* tables des phases I et II (lot 11 : déclarées ic
    cerf (III) : il baisse l'encolure, bois pointés, et encense (coups de tête), les oreilles couchées.
    Aucune ne déplace des pieds ou des poings posés. monte : temps pour atteindre la pose (s). k : force d'ensemble (0 = comme avant).
    Temps forts : LB.fx.temps (commun, shared/js/23-fx-kit.js) ; cam = point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol), gerbe = d'où jaillit la gerbe par boss. */
-const DY3_T={k:1,monte:.7,lisse:.18,
+const DY3_T={k:1,monte:.7,lisse:.18,teinte:[[150,225],225,90],   /* gerbe du contre : sève (planche gerbe-teinte, 19 déc.) */
+
   bande:{bow:.1,onde:.07,nod:.2,f:2.4,kx:.012},
   chef:{hip:[-10,14],lean:.13,hd:.16,tete:.1,f:2.2,cape:.7,sa:-.1,jaw:.3},
   souche:{vein:.9,dig:1,coude:[26,14],open:.5,f:3.1},
