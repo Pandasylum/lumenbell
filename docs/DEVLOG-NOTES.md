@@ -272,3 +272,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Menus C1/C2 : plus de décalage de 1 à 2 px sous charge (test menu-layout attend la fin du fondu).
 - Chapitre III, Difficile : même rythme et mêmes séries que le Normal ; chaque boss garde un seul piège de plus (graines des égarés, relâche piégée du chef, vesse géante de la souche, essaim du cerf).
 - Facile : la phase III de chaque chapitre est plus courte (6 PV par partie au lieu de 8).
+- Chapitres II et III : les boss ne restent plus plantés au milieu de leurs sorts. Les égarés poussent les villageois de la main, le chef guette, la souche respire et soulève un poing, l'Ancien se remonte, les tentacules du Phare ondulent.

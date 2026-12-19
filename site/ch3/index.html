@@ -2300,7 +2300,8 @@ const SP={p1:{
   intro:{dur:.6},ko:{end:11.6}}};
 
 const P1=SP.p1,P2=SP.p2;   
-const DY3_T={k:1,monte:.7,lisse:.18,teinte:[[150,225],225,90],   
+const DY3_T={k:1,monte:.7,lisse:.18,
+  creux:{k:1,monte:.5,bande:.9,dep:.3,fin:.45,meneur:{raise:.6,reach:.32,f:3.5},chef:.85,chefDe:1.2,souche:1,soucheDe:{ports:.3,ves:1.7,ronde:2.1,semis:1.7},poing:{h:46,dx:10,open:.5,f:3.5},souffle:1.6},teinte:[[150,225],225,90],   
 
   bande:{bow:.1,onde:.07,nod:.2,f:2.4,kx:.012},
   chef:{hip:[-10,14],lean:.13,hd:.16,tete:.1,f:2.2,cape:.7,sa:-.1,jaw:.3},
@@ -3343,27 +3344,37 @@ function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const
     P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0]+cx*3.5,u[1]+cy*3.5]],T.os[1]);P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0],u[1]]],T.os[2])}}
 const DY3=(()=>{
   const T=DY3_T,TF=LB.fx.temps(T.teinte),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
-  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false;
+  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false,c=0,cT=0,kk=0,mar=null;
+  function creux(t){const Z=T.creux;mar=null;if(!(Z.k>0)||S.mode!=='play'||S.cnt||S.roar||!S.ser||S.ser.rage||S.ser.fin||S.ser.fail||fixe())return 0;
+    if(S.ph===1){for(const th of S.th){if(th.res||th.ser!==S.ser||!(th.k==='vill'||th.k==='hid'))continue;if((th.learn||t>th.ti-P1.walk+Z.dep)&&t<th.ti-Z.fin&&(!mar||th.ti<mar.ti))mar=th}return mar?Z.bande:0}
+    if(S.ph===2){let st=-1,sp=null;for(const th of S.th){if(th.st==null||th.st>t)continue;if(th.st>=st){st=th.st;sp=th.sp}}
+      return (sp==='marcheur'||sp==='vfinal')&&t-st>Z.chefDe&&S.th.some(x=>x.st===st&&x.sp===sp&&!x.res&&t<x.ti-Z.fin)?Z.chef:0}
+    if(S.ph===3&&S.part!==2){let sp=null;for(const x of S.sps||[])if(x.ser===S.ser&&!x.cut&&x.st<=t&&(!sp||x.st>=sp.st))sp=x;if(!sp)return 0;const de=Z.soucheDe[sp.nm];
+      return de!=null&&t-sp.st>de&&S.ser.th.some(x=>!x.res&&x.sp===sp.nm)?Z.souche:0}
+    return 0}
   let rmAt=-9e9,rmV=false;const fixe=()=>{const n=performance.now();if(n-rmAt>1000){rmAt=n;rmV=!!(LB.motion&&LB.motion.reduced())}return rmV};   
-  function pas(t){if(St!==S||t<lt){St=S;lt=t;k=0;idT=0;hp=S.bossHp;rg=false;TF.reset()}
+  function pas(t){if(St!==S||t<lt){St=S;lt=t;k=0;c=0;cT=0;idT=0;hp=S.bossHp;rg=false;TF.reset()}
     const dt=Math.min(.05,t-lt);lt=t;const idle=S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&!fixe();
-    idT=idle?idT+dt:0;k+=((idle?T.k*sm(idT/T.monte):0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002&&!idle)k=0}
+    idT=idle?idT+dt:0;k+=((idle?T.k*sm(idT/T.monte):0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002&&!idle)k=0;
+    {const cz=creux(t);cT=cz>0?cT+dt:0;c+=((cz>0?T.creux.k*cz*sm(cT/T.creux.monte):0)-c)*(1-Math.exp(-dt/T.lisse));if(c<.002&&!(cz>0))c=0;kk=Math.max(k,c)}}
   const quel=()=>S.ph===3?(S.part===2?4:3):S.ph||1;
   function cam(c,t){pas(t);const f=fixe(),g=T.gerbe[quel()];
     if(S.bossHp<hp)TF.coup(g[0],g[1],f);hp=S.bossHp;
     const r=!!S.roar;if(r&&!rg)TF.rage();rg=r;
     TF.cam(c,HXF+(g[0]-HXF)*T.cam.vers,HYF-T.cam.haut,f)}
-  function bande(ov,t){if(k<=0||S.mode!=='play')return;const B=T.bande;
+  function bande(ov,t){if(kk<=0||S.mode!=='play')return;const B=T.bande,k=kk;
+    if(c>0&&mar){const M=T.creux.meneur,w=.5+.5*Math.sin(t*M.f);addO(ov,LD,{raise:c*M.raise*(.75+.25*w),reach:c*M.reach*w})}   
     for(const i of IDS){const w=Math.sin(t*B.f-SL[i].x*B.kx);addO(ov,i,{bow:k*(B.bow+B.onde*w),nod:k*B.nod*(.5+.5*Math.sin(t*B.f*.5-SL[i].x*B.kx+1))})}}
-  function chef(P,t){if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
+  function chef(P,t){const k=kk;if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
     const G=Object.assign({},I,{hip:[I.hip[0]+C.hip[0],I.hip[1]+C.hip[1]],lean:I.lean+C.lean,hd:I.hd+C.hd+C.tete*w,cape:C.cape*(.7+.3*w),sa:I.sa+C.sa,jaw:I.jaw+C.jaw});
     const j=P.jaw,Q=D2.lp(P,G,k);Q.jaw=j+C.jaw*k;return Q}
-  function souche(S2,A,t){if(k<=0)return;const Z=T.souche,w=.5+.5*Math.sin(t*Z.f);S2.vein=Math.max(S2.vein||0,k*Z.vein*(.6+.4*w));
+  function souche(S2,A,t){const k=kk;if(k<=0)return;
+    if(c>0){const Q=T.creux.poing;for(const n of['L','R']){const a=A[n];if(!a||a.fi[1]<-20||a.dig>=1)continue;const v=Math.max(0,Math.sin(t*Q.f+(n==='L'?0:Math.PI)));a.fi=[a.fi[0]-c*Q.dx*v*(n==='L'?-1:1),a.fi[1]-c*Q.h*v*v];a.open=Math.min(1,(a.open||0)+c*Q.open*v)}}const Z=T.souche,w=.5+.5*Math.sin(t*Z.f);S2.vein=Math.max(S2.vein||0,k*Z.vein*(.6+.4*w));
     for(const n of['L','R']){const a=A[n];if(!a)continue;const v=.5+.5*Math.sin(t*Z.f+(n==='L'?0:Math.PI));   
       a.dig=Math.max(a.dig||0,k*Z.dig);a.open=(a.open||0)-k*Z.open*v;a.el=[a.el[0],a.el[1]-k*(Z.coude[0]+Z.coude[1]*v)]}}
   function cerf(o){if(k<=0)return o;const Z=T.cerf,w=Math.sin(o.t*Z.f),e=Math.max(0,w);
     return Object.assign({},o,{neck:(o.neck||0)+k*Z.neck,head:(o.head||0)+k*(Z.head-Z.toss*e*e),drop:(o.drop||0)+k*Z.drop,bx:(o.bx||0)+k*Z.bx,ear:Math.max(o.ear||0,k*Z.ear),jaw:Math.max(o.jaw||0,k*Z.jaw*e),vein:Math.max(o.vein||0,k*Z.vein)})}
-  return{cam,bande,chef,souche,cerf,braises:c=>TF.braises(c)};
+  return{souffle:()=>c*T.creux.souffle,cam,bande,chef,souche,cerf,braises:c=>TF.braises(c)};
 })();
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
@@ -4641,7 +4652,7 @@ const toS=p=>[p[0]-STX,p[1]-STY];
 
 function stumpLife(S,A,T,lt,hits){const L=SP.p3a.life,b=Math.sin(T*L.br[0]),H=L.hit,R=L.rec;let dl=Math.sin(T*L.sway[0])*L.sway[1];DY3.souche(S,A,T);
   for(const ti of hits||[])dl+=-H[3]*bump(lt,ti-H[0],ti-H[1],ti+H[2])+R[2]*bump(lt,ti+H[2],ti+R[0],ti+R[1]);
-  const sx=1+b*L.br[2],sy=1+b*L.br[1],lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
+  const bk=1+DY3.souffle(),sx=1+b*L.br[2]*bk,sy=1+b*L.br[1]*bk,lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
   S.lean=lean;S.bs=[sx,sy];
   for(const k of['L','R']){const a=A[k],pl=a?cl((a.fi[1]+80)/60,0,1):0;if(!pl)continue;   
     const w=[a.fi[0]*Math.cos(lean-dl)-a.fi[1]*Math.sin(lean-dl),a.fi[0]*Math.sin(lean-dl)+a.fi[1]*Math.cos(lean-dl)],q=[w[0]*c2+w[1]*s2,-w[0]*s2+w[1]*c2];

@@ -191,7 +191,13 @@ const P1=SP.p1,P2=SP.p2;   /* tables des phases I et II (lot 11 : déclarées ic
    cerf (III) : il baisse l'encolure, bois pointés, et encense (coups de tête), les oreilles couchées.
    Aucune ne déplace des pieds ou des poings posés. monte : temps pour atteindre la pose (s). k : force d'ensemble (0 = comme avant).
    Temps forts : LB.fx.temps (commun, shared/js/23-fx-kit.js) ; cam = point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol), gerbe = d'où jaillit la gerbe par boss. */
-const DY3_T={k:1,monte:.7,lisse:.18,teinte:[[150,225],225,90],   /* gerbe du contre : sève (planche gerbe-teinte, 19 déc.) */
+/* Creux des sorts (décision docs/decisions/2026-12-19-temps-morts-sorts.md, planche docs/planches/temps-morts-c3.html) : dessin seul. Quand le boss n'a aucun geste à faire pendant que son sort court,
+   son repos habité se prolonge à la force donnée (bande, chef, souche) et s'éteint en glissant dès qu'un geste reprend. Rages et dernier assaut : jamais.
+   bande : pendant la marche d'un villageois ou d'un égaré caché (de dep s après son départ à fin s avant le contact) ; meneur : il lève le bras et lui fait signe d'avancer (raise, reach, pulsation f).
+   chef : Marcheur, chefDe s après le départ du sort (bâton planté). souche : soucheDe = à partir de quand par sort (s) ; elle respire plus fort (souffle, en plus de 1) et son poing libre
+   se soulève de h px puis se replante (dx, open, pulsation f) ; jamais un poing levé par le sort ni la main enfoncée. La base ne bouge pas. */
+const DY3_T={k:1,monte:.7,lisse:.18,
+  creux:{k:1,monte:.5,bande:.9,dep:.3,fin:.45,meneur:{raise:.6,reach:.32,f:3.5},chef:.85,chefDe:1.2,souche:1,soucheDe:{ports:.3,ves:1.7,ronde:2.1,semis:1.7},poing:{h:46,dx:10,open:.5,f:3.5},souffle:1.6},teinte:[[150,225],225,90],   /* gerbe du contre : sève (planche gerbe-teinte, 19 déc.) */
 
   bande:{bow:.1,onde:.07,nod:.2,f:2.4,kx:.012},
   chef:{hip:[-10,14],lean:.13,hd:.16,tete:.1,f:2.2,cape:.7,sa:-.1,jaw:.3},
