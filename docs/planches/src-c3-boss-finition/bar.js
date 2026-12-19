@@ -24,7 +24,7 @@ const PL=(()=>{
   const BOSS=[
     {id:'p1',nom:'Phase I · les égarés',ph:1,att:'ecorce',rage:['sentier',1],plus:['n9','Les neuf']},
     {id:'p2',nom:'Phase II · le chef',ph:2,att:'fouet',rage:['etreinte',1]},
-    {id:'p3a',nom:'Phase III · la souche',ph:3,part:1,att:'semis',rage:['rage1s',1]},
+    {id:'p3a',nom:'Phase III · la souche',ph:3,part:1,att:'semis',rage:['rage1s',1],plus:['trans','Transition vers le cerf']},
     {id:'p3b',nom:'Phase III · le cerf',ph:3,part:2,att:'chg',rage:['rage1c',1]}];
   const bar=document.createElement('div');bar.id='plBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="s">Comparer</button><input type="range" min="5" max="95" value="62" aria-label="Trait du comparateur"><button data-m="r">Ralenti ×¼</button><button data-m="f">Figer</button><button data-m="x">Masquer</button></div>'+
@@ -55,13 +55,19 @@ const PL=(()=>{
     if(B.ph===1&&all9)S.arr=S.arr.map(()=>-99);
     S.nextAt=gt+99;
     if(p==='repos')return;
+    if(p==='trans'){/* le dernier assaut de la souche, passé en accéléré jusqu'au contre ; la transition se joue à vitesse normale */
+      for(let i=0;i<80&&my===run&&!calme();i++)await wait(.1);if(my!==run)return;S.wd={crown:1,armR:1};S.finalDone=true;S.bossHp=1;
+      try{plan(['ults'],gt+.2,{fin:true,rage:9})}catch(e){console.log(e)}
+      setK(3);for(let i=0;i<300&&my===run&&!S.cnt&&S.mode==='play';i++)await wait(.1);setK(frozen?0:kOld);
+      for(let i=0;i<300&&my===run&&(S.part||1)!==2;i++)await wait(.1);
+      if(my===run){cur=BOSS[3];pose='repos';S.nextAt=gt+99;btn.classList.remove('run')}return}
     for(let i=0;i<80&&my===run&&!calme();i++)await wait(.1);if(my!==run)return;
     const a=p==='rage'?B.rage:[B.att];try{plan([a[0]],gt+.3,a[1]?{rage:a[1]}:undefined)}catch(e){console.log(e)}
     await wait(1.5);for(let i=0;i<400&&my===run&&!calme();i++)await wait(.1);
     if(my===run){S.nextAt=gt+99;btn.classList.remove('run')}}
   /* garde automatique (le joueur des tests) et vie tenue pleine */
   let bst='idle',since=0,last=null,until=0;
-  setInterval(()=>{try{if(!cur||S.mode!=='play')return;S.hp=S.hpMax;if(S.bossHp<S.bossMax*.6)S.bossHp=S.bossMax;if(pose==='repos'&&calme())S.nextAt=gt+99;
+  setInterval(()=>{try{if(!cur||S.mode!=='play')return;S.hp=S.hpMax;if(pose!=='trans'&&S.bossHp<S.bossMax*.6)S.bossHp=S.bossMax;if(pose==='repos'&&calme())S.nextAt=gt+99;
     const act=.33,open=S.th.filter(t=>!t.res),start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:t.ti-.6,nx=open.slice().sort((a,c)=>start(a)-start(c))[0];
     if(bst==='tap'&&gt-since>.08){up();bst='idle';return}
     if(bst==='hold'&&gt>=until){up();bst='idle';return}
