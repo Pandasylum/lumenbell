@@ -22,6 +22,10 @@ Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne 
   - Un coup reçu ne surgit pas sur le Veilleur : il part du point de blocage et glisse jusqu'à lui (≈ 0,14 s), l'impact le suit. Un coup bloqué repart loin de lui.
   - Ce qui annonce le moment d'agir (boule pleine, contact) arrive exactement à l'ouverture de la fenêtre, ni avant ni après.
   - Une tenue garde le temps de recharger : au moins le garde-fou du villageois (1,4 s Normal, 1,5 s Difficile) entre le coup précédent et son contact.
+- Rythme (Kevin, 19 déc. 2026, tous les chapitres, `docs/decisions/2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
+  - Pauses habitées : entre deux attaques, et entre deux coups d'une même attaque, le boss prépare ou porte le coup (arme, vol, posture). Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
+  - Temps forts communs (`LB.fx.temps`) : caméra resserrée quand le boss est touché et pendant un cri de rage, gerbe de braises au contre.
+  - Pause entre deux attaques en Facile et Normal : 0,8 à 1,4 s (C1, les trois phases). Dynamiser ne touche jamais fenêtres, annonces ni dégâts.
 - Tout visuel nouveau : planche validée par Kevin avant le code (un lot par session). Vérifier à l'œil contre le C1, la salle des miroirs C2 et le décor C3 validé.
 - Aucun texte d'aide à l'écran. Tout texte en deux langues.
 

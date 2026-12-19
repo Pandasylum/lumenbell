@@ -105,17 +105,22 @@ function col3Charge(a){
      Sa position vient de R.bx (chargeX / chargeXH) : seuls les membres bougent ici. */
   const q=a.pt,off=a.off||0,hard=!!a.h,D=K3_DOS,m=COL3.m;
   const PREP={...D,lean:-.18,drop:14,off:[-30,86],nn:[26,6],tete:-.2,jaw:7},CORS={...D,lean:-.42,drop:6,tete:-.24,jaw:12,sx:1.04},DOSUP={...D,lean:.05},
-    REAR={...D,lean:.2,off:[-90,20],nn:[10,-60],tete:.1},SLAM={...D,lean:-.2,drop:18,off:[-96,60],nn:[-30,0]};
+    REAR={...D,lean:.2,off:[-90,20],nn:[10,-60],tete:.1},SLAM={...D,lean:-.2,drop:18,off:[-96,60],nn:[-30,0]},
+    PRESSE={...D,lean:-.27,drop:23,plie:.3,off:[-98,70],nn:[-34,10],tete:-.18,jaw:8,yeux:.8},LEVE={...D,lean:.2,off:[-94,-6],nn:[34,-78],tete:.3,jaw:15,sx:1.05,yeux:1},GY=DYN_T.geyser;   /* pied enfoncé, il pousse la braise sous les dalles ; bras levés quand la colonne jaillit */
   const winds=hard?[[0,.35],[2.6,2.95]]:[[0,.35]],runs=hard?[[.35,1.45],[2.95,3.7]]:[[.35,1.02]];
   const hq=k=>a.hits.filter(h=>h.k===k).map(h=>h.at-off),stomps=hq('stomp'),gey=hq('geyser'),sl=stomps.map(x=>x-.34);
   gey.forEach(g=>{if(!stomps.some(s=>g-s>0&&g-s<1))sl.push(g-.34)});sl.sort((x,y)=>x-y);
-  const ev=[...winds.map(w=>[w[0],'w',w]),...runs.map(r=>[r[0],'r',r]),...sl.map(s=>[s-.3,'s',s])].sort((x,y)=>x[0]-y[0]),ks=[[0,D]];let last=0;
+  const pr=[],ev=[...winds.map(w=>[w[0],'w',w]),...runs.map(r=>[r[0],'r',r]),...sl.map(s=>[s-.3,'s',s])].sort((x,y)=>x[0]-y[0]),ks=[[0,D]];let last=0;
   ev.forEach(([,k,v])=>{
     if(k==='w'){ks.push([Math.max(last+.05,v[0]+.1),PREP],[v[1],PREP]);last=v[1]}
     else if(k==='r'){ks.push([Math.max(last+.05,v[0]+.08),CORS],[v[1],CORS]);last=v[1]}
-    else{ks.push([Math.max(last+.08,v-.3),REAR],[v,SLAM],[v+.35,DOSUP]);last=v+.35}
+    else{const g=GY.k>0?gey.find(g=>g-v>.2&&g-v<1.4):null;ks.push([Math.max(last+.08,v-.3),REAR],[v,SLAM]);
+      if(g!=null){ks.push([Math.min(v+.3,g-GY.avant-.05),PRESSE],[g-GY.avant,PRESSE],[g+GY.apres,LEVE],[g+GY.tenue,LEVE]);last=g+GY.tenue;pr.push([v,g])}
+      else{ks.push([v+.35,DOSUP]);last=v+.35}}
   });
   const o={...k3keys(q,ks)};
+  /* il pousse : le buste et les mains tremblent de plus en plus jusqu'au geyser */
+  pr.forEach(([v,g])=>{if(q>v&&q<g&&!reduce){const u=(q-v)/(g-v),s=Math.sin(q*46)*GY.tremble*u;o.off=[o.off[0]+s,o.off[1]];o.nn=[o.nn[0]-s,o.nn[1]];o.drop+=Math.abs(s)*.5}});
   /* il gratte la pierre avant de partir */
   winds.forEach(w=>{if(q>w[0]+.05&&q<w[1]){const s=Math.sin((q-w[0])*21);o.na=.3*s;o.nl=Math.max(0,s)*26}});
   /* course : jambes et bras en opposition, le buste rebondit */
