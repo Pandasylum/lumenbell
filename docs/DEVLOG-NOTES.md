@@ -268,3 +268,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, Difficile : le Colosse frappe au même rythme qu'en Normal. Ce qui change : moins de vie, une fenêtre plus courte, deux rages, le double lancer de chaîne sur le pont, et une boule de feu annoncée à la gueule qui vient parfois conclure un sort à la Fonderie et au Clocher.
 - Chapitre I, Facile : au Clocher, le Colosse se relève aussi, pour une seconde partie aux séries allégées.
 - Menus C1/C2 : plus de décalage de 1 à 2 px sous charge (test menu-layout attend la fin du fondu).
+- Chapitre III, Difficile : même rythme et mêmes séries que le Normal ; chaque boss garde un seul piège de plus (graines des égarés, relâche piégée du chef, vesse géante de la souche, essaim du cerf).
+- Facile : la phase III de chaque chapitre est plus courte (6 PV par partie au lieu de 8).

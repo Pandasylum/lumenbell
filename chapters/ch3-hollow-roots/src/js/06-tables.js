@@ -7,10 +7,12 @@ const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HE
    floor = plancher entre impacts réels de sorts différents, pause = [après série réussie, ratée],    holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
 const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   /* sap : signature du parfait (planche c-parfait validée le 14 déc.) : gouttes de sève au point d'impact, mottes et sillon sur le sol dessous */
+/* Difficile (décision du 19 déc. 2026, docs/decisions/2026-12-19-c3-difficile.md) : rythme, pauses, combos et nombre d'éléments du Normal. Une seule signature par boss :
+   égarés = Semis (20-p1-logic.js), chef = Relâche piégée de la boule (boule.trap), souche = vesse géante (ves.hard.G), cerf = essaim à tenir (luc.hard.E). Rage 2 : commune. */
 const DG={
   easy:  {floor:.6, pause:[1.45,.95],holdReq:.6},
   normal:{floor:.75,pause:[1.20,.80],holdReq:.6},
-  hard:  {floor:1.05,pause:[.95,.60], holdReq:.6}
+  hard:  {floor:.75,pause:[1.20,.80],holdReq:.6}
 };
 /* SP : sorts, rages et dernier assaut par phase (p1, p2, p3a, p3b), valeurs de la fiche docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md (secondes réelles
    depuis le départ du sort, toutes sur la pulsation PULSE). Les trois valeurs d'une ligne {easy, normal, hard} ne changent jamais le rythme : seulement le nombre d'éléments. */
@@ -29,22 +31,22 @@ const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
   leap:{pre:1.5,air:.85,h:150,at:.45,crouch:.22},   /* égaré caché (à taper), phase I : il marche jusqu'à at du trajet, se transforme (racines) pre s avant le contact, s'accroupit, puis BONDIT de haut sur le Veilleur pendant air s (arc de hauteur h, vol à vitesse horizontale constante) ; le tap se joue à l'atterrissage (Kevin, 15 déc.) */
-  guard:{normal:1.4,hard:1.5}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
+  guard:{normal:1.4,hard:1.4}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
   /* min et fatigue de la tenue : LB.HERO_T.release (commun, shared/js/16-hero.js) ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
-  ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
-  roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
-  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:2}},   /* pull : piège (Kevin, 7 déc.) : bloquée, la liane tombe au sol ; pull s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage */
-  cortege:{n:{easy:2,normal:3,hard:4},hid:{easy:[],normal:[1],hard:[1,3]}},
-  promeneur:{n:{easy:1,normal:1,hard:2},hid:{easy:[],normal:[],hard:[1]}},
+  ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:1}},
+  roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t']},rose:{burst:.45,back:.9}},
+  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:1}},   /* pull : piège (Kevin, 7 déc.) : bloquée, la liane tombe au sol ; pull s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage */
+  cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
+  promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
   /* séries, même mécanique que le C2 (PHARE_COMBO, 40-boss-drowned-beacon.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
      au hasard dans la liste de l'étape (0 avant la rage 1, 1 après, 2 après la rage 2), puis autant de sorts différents tirés au hasard ; un contre par série.
-     Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : combos de 2, de 3 après la rage 2.
-     rest : Difficile, pause de plus avant la série qui suit un combo (comme SP.rest.hard du C2). Aucun multiplicateur de vitesse. */
+     Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : comme le Normal (décision du 19 déc. 2026).
+     rest : pause de plus avant la série qui suit un combo, à 0 depuis cette décision. Aucun multiplicateur de vitesse. */
   pool:['ecorce','roses','liane','cortege','promeneur'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
-  rest:{hard:.6},
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
+  rest:{hard:0},
   cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
   /* apprentissage du relâcher (comme BEACON_LEARN du C2) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
      que tant qu'on maintient chargé (walk s de marche en tout), s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ;
@@ -56,13 +58,13 @@ const SP={p1:{
      (deux tiges tressées, coil.turns tours, rayon coil.r, penchée de coil.lean vers le Veilleur) jusqu'à coil.f0 de sa hauteur coil.h à coil.t1, avant le premier coup, puis continue de grimper jusqu'au dernier tir.
      Chaque épine (ou la rose) se pose sur sa tête load s avant de partir, puis sa tête lance une épine (ou la rose : ne rien faire) qui vole fly s et arrive pile au coup ; step = fly + une demi-pulsation
      (Kevin : « espacer très légèrement les tirs pour laisser la ronce grimper ») : un seul projectile en vol à la fois. Plus d'annonce du sol pour la rage 1. lead = apparition. */
-  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
+  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:5},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */
   ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['t',6.3],['r',6.75],['e',8.1],['v',9.9]],
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]],
-          hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['t',10.35],['r',10.8],['t',11.25],['v',13.05],['h',14.85],['v',16.65]]},
+          hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]]},
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; contres de rage (foudre, planche c3-rages) : la lanterne se charge, la foudre touche à hitRage, durRage = durée de l'animation (pause, jamais un rythme) ; dernier assaut : hitFin = 0, la cinématique de fin (end) est le contre */
   ko:{end:8.4},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
@@ -83,26 +85,26 @@ const SP={p1:{
   walk:1.5,                    /* le Marcheur de la ramure apparaît walk s avant le contact et avance jusqu'au Veilleur */
   gap:1.8,                     /* écart entre deux contacts d'un cortège de Marcheurs */
   tell:.8,press:.2,            /* racines tendues (tell), enfoncées (press) juste avant le premier coup */
-  marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   /* Difficile : le dernier porte une racine tendue (tap) */
-  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                /* tap à contretemps */
-  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
+  marcheur:{n:{easy:1,normal:2,hard:2},hid:{easy:[],normal:[],hard:[]}},   /* Difficile : le dernier porte une racine tendue (tap) */
+  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                /* tap à contretemps */
+  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
   boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      /* la chaîne traverse (tenir, passage), le chef la rappelle vers le haut puis la relance en glissant au sol : relâcher à l'impact (contact, sur la berceuse), fly = durée de la glissade, back = retour ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
   /* Rage 1 « La masse se dresse » (planche c3-rages) : un bras-racine par coup, au pas de PULSE, puis un villageois vill s après le dernier. Temps inchangés.
      arch : [départ sur la masse, courbe (monte devant la lune), pied au sol = x depuis le Veilleur] ; le bras pousse de ti-grow[0] à ti-grow[1], s'abat jusqu'à ti ; les bras plantés font une cage */
-  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8,grow:[.95,.25],
+  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:4},vill:1.8,grow:[.95,.25],
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
   glands:{hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:-30,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
-  rest:{hard:.6},
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
+  rest:{hard:0},
   /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
      passe à 6,3, relâcher à 9,0 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
-  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,4.05,6.3,11.25,13.95]},
+  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,3.6,4.5,9.0]},
   /* Double Ramure, fouet (planche c3-rages) : il lance le bras (pose lash de ti-lash[0] à ti+lash[2], pic à ti-lash[1]), la ronce-fouet part de la masse (from) et claque sur le bouclier ;
      win = [départ avant ti, durée du claquement après ti, fin du retour] ; arc = creux de la courbe [au départ, au coup] */
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
-  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
+  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet']},   /* Double Ramure : F 3 sorts, N 4, D 4 (Fouet à 4 coups) et un villageois final */
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
   lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   /* départ du contre (lanterne levée) après la dernière menace résolue ; sorts simples : comme la P3 (dessin du contre dès .25 s, ctr.off) */
   fx:{keep:2.2,len:{boule:1.6,onde:1.6,rage:3.2,ult:3.4}},
@@ -127,12 +129,12 @@ const SP={p1:{
      (secondes réelles depuis le départ du sort, tous sur PULSE ; la difficulté ne change que le nombre d'éléments, les pièges et les tenues, jamais le rythme). Gestes : tap, ou tenir puis relâcher
      au contact (h/R/H : [début de la tenue, relâcher]). semis : h = pousses [temps, bas|haut], R = ronce à tenir. ronde : H = rondes, sw = essaim (tap). ves : o = [champignon, temps de l'éclatement],
      G = vesse géante [champignon, début, fin]. ports : [contact du Porteur, options] ; egare = égaré caché (tap). */
-  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[1.8,'haut'],[2.7,'bas'],[3.15,'haut']],R:[3.6,4.5]}},
-  ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7],[3.15,4.05]],sw:4.95}},
+  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]}},
+  ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7]],sw:3.6}},
   ves:{easy:{X:[430,385,340],o:[[1,1.35],[0,1.8],[2,2.25]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
-  ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}],[5.4,{k:2,egare:1}]]},
+  ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
+  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
@@ -159,12 +161,12 @@ const SP={p1:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim à tenir. bois : ['b' dessous (tap) | 'h' dessus (tenir, relâcher)]. chg : C = charges (tenir, relâcher), f = fleur qui éclate (tap).
      brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */
   luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
-  bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.35],['h',1.8,2.7],['b',3.15],['h',3.6,4.5]]},
-  chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8],[2.7,3.6]],f:[4.95]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.15}},
+  bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.8],['h',2.25,3.15],['b',3.6]]},
+  chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.6}},
   brameFrom:{easy:1.2,normal:1.35,hard:1.35},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; la tenue reste sous la fatigue commune (Normal 2,25 s, Difficile 1,8 s) */
   pool:['luc','bois','chg','brame'],
-  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2,3],[3]]},rest:{hard:.6},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
+  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
   rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la chute, en secondes après le départ du contre (genou, lanterne qui tombe, glas, coupe, détail, recul, fin du plan) */

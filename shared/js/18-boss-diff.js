@@ -5,7 +5,7 @@
    Écart propre à un chapitre ou à un boss : seulement dans LB.BOSS_OVERRIDE[chapitre][boss ou '*'][difficulté] = {hp, hp3, rages, rages3}
    (partiel), et seulement s'il est listé dans docs/decisions. Vide aujourd'hui : les smokes des deux chapitres échouent s'il ne l'est plus. */
 LB.BOSS_DIFF={
-  easy:{hp:8,rages:[4],rages3:[4]},
+  easy:{hp:8,hp3:6,rages:[4],rages3:[3]},   /* phase III en Facile : 6 PV par partie, rage à 3 (décision du 19 déc. 2026, docs/decisions/2026-12-19-c3-difficile.md) */
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
