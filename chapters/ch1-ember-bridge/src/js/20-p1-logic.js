@@ -12,8 +12,8 @@ function blocked(){return stopsPf(G.pl)}
 /* Leçon du premier bloquer : Facile et Normal, premier essai de la phase, jamais en Épreuve ni à une reprise. */
 function LEARN_BLOCK(){return !DIFF.hard&&!RUN.on&&(tries[1]||0)<=1}
 function resolveStrike(){
-  const p=G.pl,b=G.boss;b.learn=false;
-  const warded=blocked();
+  const p=G.pl,b=G.boss,lecon=b.learn;b.learn=false;
+  const warded=blocked();if(lecon)p.pfq=false;   /* leçon du premier bloquer : le coup attend l'appui, cet arrêt ne compte jamais comme parfait (pas de critique offert) */
   if(warded&&b.dbl){ /* chaîne double : premier coup bloqué, le second arrive 0,5 s plus tard */
     b.dbl=false;b.sk=.32;
     blockSuccess(BAR[0],BAR[1]);
@@ -51,7 +51,7 @@ function ballHit(){
 }
 function startAttack(){
   const b=G.boss,a=G.atk;
-  PF.n=PF.p=0;
+  PF.n=PF.p=0;LB.parfait.fin();
   if(DIFF.fury[G.bhp]){startFury(DIFF.fury[G.bhp]);return}
   const kinds=['whip','sword','flame'];
   let k=a.last===''?'whip':kinds[Math.floor(Math.random()*3)];

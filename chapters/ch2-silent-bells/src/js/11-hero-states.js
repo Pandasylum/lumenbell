@@ -83,6 +83,8 @@ function success(th,perfect){
   th.done=true;th.res='ok';th.okT=gt;th.perfect=perfect;S.okT=gt;
   th.pat.ns=(th.pat.ns||0)+1;if(perfect){th.pat.perf++;S.perfects++;LB.feats.perfect()}
   const ph=S.phase;
+  {const s=ph===3?threatSrc(th):null,a=s?Math.atan2(s.y-(GY-80),s.x-(HX+16)):0,r=ph===3?GUARD_FX.arc.r:ph===1?39:54;   /* parfait et critique lisibles (commun : LB.parfait), au point d'impact de la garde */
+   LB.parfait.arret(HX+16+Math.cos(a)*r,GY-80+Math.sin(a)*r,GY,!!perfect,th.pat.perf===th.pat.ns)}
   // glas (final assault of phase II): a blocked echo is sent back at the Elder; a glas is countered when all its echoes are blocked (S.glasN: total, not a series)
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
   if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (46-water-fx.js), l'arc du héros reste celui de la phase III
@@ -93,6 +95,7 @@ function success(th,perfect){
     S.arc={t0:gt,a,perfect:!!perfect};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}
 }
 function hurt(th){
+  LB.parfait.fin();
   if(S.mode!=='play')return;
   S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th&&th.k);S.hurtT=gt;S.shake=12;
   // stun, cut short so that the next attack can still be stopped (LB.hero.hurt: min(base, max(.14, gap - .2)))
@@ -120,7 +123,7 @@ const SHOCK={shake:13,hitstop:.16,flash:.45,   // hitstop .11 -> .16 and flash .
   form:{1:{snd:'thud',fx:'bellHit',tint:['#ffffff','#ffd9a0','#ff9a4a'],n:[10,16,10],spd:9,life:.6,g:.5},
         2:{snd:'squelch',fx:'jellyHit',tint:['rgba(210,250,255,.55)','rgba(120,225,255,.45)','rgba(90,190,235,.4)'],n:[8,14,14],spd:5,life:.9,g:.9}}};
 function damageBoss(n){
-  n=LB.bossDmg(S.bossHp,rageAt(),n);   // never below a rage's HP (a perfect counter deals 2: LB.hitDmg)
+  n=LB.bossDmg(S.bossHp,rageAt(),n);LB.parfait.contre(n>=2);   // 2 PV = critique (série entière en parfaits) : les éclats gardés frappent une seconde fois   // never below a rage's HP (a perfect counter deals 2: LB.hitDmg)
   S.bossHp=Math.max(0,S.bossHp-n);S.bossFlash=gt;
   const F=S.bossHp<=0?SHOCK.final:S.cnt&&S.cnt.big?SHOCK.rage:SHOCK,col=SHOCK.tint[S.phase],VH=S.phase===2&&S.cnt?SHOCK.hit[S.cnt.spell]:null;
   S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;S.punchT=gt;if(S.cnt)MUSIC.fx(RIPOSTE_FX.tail[S.phase]);if(S.phase===3&&S.cnt&&S.cnt.big&&S.bossHp>0){S.wounds=(S.wounds||0)+1;S.woundT=gt;(S.woundTs||(S.woundTs=[])).push(gt)}   // phase III: a big counter leaves a wound that stays (WOUND_FX)   // punch zoom and the boss's resonance (RIPOSTE_FX)
@@ -133,5 +136,9 @@ function damageBoss(n){
     say([null,_('The Rust Elder collapses.',"L'Ancien de Rouille s'effondre."),_('The Hollow Voice\'s mirror shatters.','Le miroir de la Voix Creuse éclate.'),_('The lantern goes dark.','La lanterne s\'éteint.')][S.phase]);
     }
 }
+/* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre II ; le point visé est le cœur du boss. */
+const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:16};
+LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>{S.hitstop=Math.max(S.hitstop||0,d)},choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
+  cible:()=>{const c=bossCore();return[c.x,c.y]},fixe:()=>LB.motion.reduced()});
 function bossCore(){return S.phase===1?{x:700,y:GY-160}:S.phase===2?{x:730,y:150}:S.form===2?{x:LX,y:ECY}:{x:LX,y:LY}}
 

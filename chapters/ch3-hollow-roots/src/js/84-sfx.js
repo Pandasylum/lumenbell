@@ -123,8 +123,8 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
   if(th.g==='rel'){if(k==='ball')sfx('barkBreak');if(th.vtx)sfx(BURST3[th.sp]||'barkBreak');   /* vortex : la boule éclate, le bruit du matériau du sort */
-    sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
-  sfx('block',1,S.perfects>z.perf?SND_FX.perfect[0]:null);
+    sfx('release');sfx('sleep');return}
+  sfx('block');   /* le tintement du parfait est commun (LB.parfait) */
   if(k==='ecorce')sfx('barkBreak');
   else if(k==='thorn'||k==='back')sfx('thornStick');
   else if(k==='liane'||k==='lianeB')sfx('vineDrop');

@@ -79,3 +79,4 @@ Version allégée le 13 décembre 2026. L'ancien contenu complet (outillage dét
 - 19 déc. C3 plus dynamique : pauses habitées (`DY3`, `DY3_T`) et temps forts communs branchés, dessin seul. Voir docs/decisions/2026-12-19-c3-dynamique.md.
 - 19 déc. 2026 : aide visuelle = frise commune `LB.cue.track` (`shared/js/28-ui.js`, `LB.CUE_T`) ; branchée dans `drawHints`/`drawHints2`/`drawHints3` (C1, `cueTap`), `drawHelp` (C2), `drawCue` (C3, `28-p1-render.js`). `LB.cue.bar`/`ring` et `closingRing` supprimés. Voir docs/decisions/2026-12-19-aide-visuelle-frise.md.
 - 19 déc. : menu-layout.js intermittent = mesure pendant le fondu du menu (ch2 le démarre plus tard). Test corrigé (settle), aucun changement de rendu, site/ inchangé.
+- 19 déc. : parfait et critique lisibles (`LB.parfait`, shared) branchés aux trois chapitres ; leçons du C1 et du C3 jamais parfaites ; sons non écoutés (volumes à juger sur APK).
