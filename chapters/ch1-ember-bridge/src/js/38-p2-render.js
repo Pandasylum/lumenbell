@@ -9,7 +9,7 @@ function qflame(x,y,w,h,ph,col){
    Décor fixe dessiné UNE fois dans trois calques en cache (fond, rebord, avant-plan) ; à chaque image : seulement les mouvements (roue, creuset et coulée,
    brumes, lave, braises, chaîne qui se balance, lanterne qui pulse). Aucun canvas créé par image, aucun filter, aucun shadowBlur par image.
    Le monde de la maquette (1230 x 692) est posé sur l'écran du jeu (ZW) ; le rebord est calé sur QFLOOR, la lave sur QLAKE : rien ne bouge côté jeu. */
-const FD={S:1.25,ZW:.78,back:null,reb:null,front:null};
+const FD={S:1.25,ZW:.78,back:null,reb:null,front:null,cog:null};
 const FD_BORD='rgba(255,160,110,.55)';
 function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -26,7 +26,7 @@ function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*
 function fdCalque(){const e=document.createElement('canvas');e.width=Math.round(W*FD.S);e.height=Math.round(H*FD.S);const c=e.getContext('2d');c.setTransform(FD.S*FD.ZW,0,0,FD.S*FD.ZW,0,FD.S*(QFLOOR-592*FD.ZW));return [e,c]}
 const FD_WW=1230,FD_WH=692,FD_LAVE=600;
 /* mémoire (LB.mem) : calques de la fonderie et sprites d'ailes libérés hors de la phase II (et du menu ouvert pendant elle) ; refaits au prochain accès */
-LB.mem.set('c1-foundry',{uses:['p2','menu'],free:()=>{for(const k of ['back','reb','front']){LB.mem.zero(FD[k]);FD[k]=null}for(const k in FD_WS){LB.mem.zero(FD_WS[k].e);delete FD_WS[k]}}});
+LB.mem.set('c1-foundry',{uses:['p2','menu'],free:()=>{for(const k of ['back','reb','front','cog']){LB.mem.zero(FD[k]);FD[k]=null}for(const k in FD_WS){LB.mem.zero(FD_WS[k].e);delete FD_WS[k]}}});
 function fdBuild(){
   LB.mem.use('c1-foundry');let [e,c]=fdCalque(),r=fdRnd(7);FD.back=e;
   /* fond : la roche de la montagne, éclairée par le bas */
@@ -65,17 +65,8 @@ function fdBuild(){
   fdP(c,[[46,310],[102,310],[114,326],[114,368],[102,382],[46,382],[34,368],[34,326]],'#1a0914');fdP(c,[[46,310],[102,310],[114,326],[34,326]],'#8a4a52');
   [[46,328],[102,328],[46,366],[102,366]].forEach(([x,y])=>fdRiv(c,x,y,4.5,'#b06a60'));
   c.strokeStyle='#14060f';c.lineWidth=2.5;c.beginPath();c.moveTo(34,326);c.lineTo(18,312);c.lineTo(22,296);c.moveTo(114,368);c.lineTo(132,384);c.lineTo(128,404);c.moveTo(60,382);c.lineTo(52,400);c.stroke();
-  /* rebord (repère de l'écran) : pavés, bord éclairé par la lave, bloc du pont tombé où se tient le Veilleur */
-  [e,c]=fdCalque();FD.reb=e;c.setTransform(FD.S,0,0,FD.S,0,0);
-  const E=QEDGE,F=QFLOOR,L=QLAKE,top=QH[1]+44,x0=QH[0]-52,x1=QH[0]+64;
-  fdP(c,[[-6,F],[E-20,F],[E,F+9],[E-12,L],[E+8,H+6],[-6,H+6]],'#26111f');
-  fdP(c,[[E-20,F],[E,F+9],[E-12,L],[E+8,H+6],[E-34,H+6],[E-30,L]],'#8e3a2a');
-  for(let j=0;j<5;j++){const y=F+7+j*17,lw=[48,58,44,62];let x=-((j*29)%40);for(let i=0;x<E-22-j*3;i++){const w=lw[(i+j)%4],xe=Math.min(x+w-4,E-22-j*3);if(xe>x+6)fdP(c,[[Math.max(0,x),y],[xe,y],[xe,y+13],[Math.max(0,x),y+13]],(i+j)%3?'#351827':'#41202f');x+=w}}
-  fdP(c,[[-6,F],[E-20,F],[E,F+9],[E-20,F+3],[-6,F+3]],'#b8656a');
-  fdP(c,[[x0+4,top],[x1-6,top-2],[x1,top+8],[x1+3,F],[x0-4,F],[x0,top+10]],'#3c1e30');fdP(c,[[x0+4,top],[x1-6,top-2],[x1,top+8],[x0,top+10]],'#8a4c4a');
-  fdP(c,[[x0-4,top+10],[x0+44,top+10],[x0+40,F],[x0-4,F]],'rgba(7,0,18,.35)');
-  c.strokeStyle='rgba(12,8,7,.7)';c.lineWidth=1.5;for(const yy of [top+36,top+73]){c.beginPath();c.moveTo(x0-1,yy);c.lineTo(x1+1,yy);c.stroke()}
-  c.strokeStyle='#1d0c18';c.lineWidth=2;c.beginPath();c.moveTo(x1-24,top+4);c.lineTo(x1-30,top+18);c.lineTo(x1-22,top+34);c.stroke();
+  /* rebord en volume (dessus dallé en fuite, bloc du pont à trois faces) et roue dentée d'avant-plan : FDV, plus bas */
+  FD.reb=FDV.reb();FD.cog=FDV.cog();
   /* avant-plan : deux masses de roche sombres, liseré de braise */
   [e,c]=fdCalque();FD.front=e;
   fdP(c,[[1120,FD_WH+20],[1134,650],[1160,632],[1174,600],[1196,590],[1210,612],[FD_WW+10,600],[FD_WW+10,FD_WH+20]],'#12081c');fdP(c,[[1160,632],[1174,600],[1196,590],[1184,622]],'rgba(255,130,80,.30)');
@@ -123,12 +114,66 @@ function fdRebordAnim(t){
   ctx.strokeStyle='#2a141c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(434,568);ctx.lineTo(435,590);ctx.moveTo(442,568);ctx.lineTo(441,590);ctx.stroke();
   ctx.restore();
 }
+/* vie et volume de la Fonderie (18 décembre, planche docs/planches/c1-decors-vivants.html ; réglages DK.T.p2) */
+const FDV=(()=>{const {TAU,rnd,P,B,lg,rect,poly,nuage,puff,nuages,fanion,oiseaux}=DK,K=DK.T.p2;
+  /* grande roue dentée d'avant-plan (sprite, tourne lentement) */
+  function cog(){return LB.cacheLayer(256,256,c=>{c.translate(128,128);c.fillStyle='#170b22';for(let i=0;i<14;i++){c.rotate(TAU/14);c.fillRect(-13,-126,26,30)}c.beginPath();c.arc(0,0,104,0,TAU);c.arc(0,0,70,0,TAU,true);c.fill();for(let i=0;i<5;i++){c.rotate(TAU/5);c.fillRect(-11,-74,22,74)}c.beginPath();c.arc(0,0,24,0,TAU);c.fill();
+      c.strokeStyle='rgba(255,140,90,.34)';c.lineWidth=3;c.beginPath();c.arc(0,0,103,0,TAU);c.stroke();c.strokeStyle='rgba(255,140,90,.2)';c.lineWidth=2;c.beginPath();c.arc(0,0,71,0,TAU);c.stroke();c.fillStyle='#6a3a52';c.beginPath();c.arc(0,0,9,0,TAU);c.fill()},{k:1})}
+  function back(c,t){
+    /* reflets qui glissent sur le lac du fond */
+    for(let i=0;i<K.shimmer.n;i++){const x=((i*211+t*K.shimmer.v*(1+i%3*.4))%1300)-30,y=551+(i*13)%40,a=.5+.5*Math.sin(t*1.3+i*2);c.globalAlpha=.5*a;c.fillStyle='#ffe0a8';c.fillRect(x,y,26+(i%3)*14,2)}c.globalAlpha=1;
+    /* wagonnet de minerai sur la passerelle du fond, entre les deux piliers */
+    if(!reduce){const tt=t%K.cart.every;if(tt<K.cart.dur){const x=190+(tt/K.cart.dur)*610,y=K.cart.y+18,j=Math.sin(t*22)*.6;c.save();c.beginPath();c.rect(200,300,576,70);c.clip();
+      poly(c,[[x-15,y-13+j],[x+15,y-13+j],[x+11,y-2+j],[x-11,y-2+j]],'#2a1432');poly(c,[[x-12,y-13+j],[x-6,y-19+j],[x+2,y-16+j],[x+8,y-20+j],[x+12,y-13+j]],'#e08a58');poly(c,[[x-6,y-19+j],[x+2,y-16+j],[x-2,y-14+j]],'#ffd08a');
+      rect(c,x-15,y-13+j,30,1.5,'rgba(255,150,110,.6)');c.fillStyle='#14091a';c.beginPath();c.arc(x-8,y-1,3.2,0,TAU);c.arc(x+8,y-1,3.2,0,TAU);c.fill();c.restore()}}
+    /* feux des ateliers et de la gueule du haut fourneau : flammes découpées du kit commun */
+    K.fires.forEach(([x,y,w,h],i)=>LB.fx.flamme(c,x,y,w,h*(.8+.2*Math.sin(t*3.1+i*2)),0,t*K.flame.f+i*1.7,.9));
+    LB.fx.flamme(c,912,598,20,58+8*Math.sin(t*2.3),4,t*K.flame.f+1,.95);LB.fx.flamme(c,982,598,20,52+8*Math.sin(t*2.9+2),-4,t*K.flame.f+3,.95);LB.fx.flamme(c,946,598,30,92+12*Math.sin(t*1.9),0,t*K.flame.f,.95);
+    if(!reduce)LB.fx.braises(c,{n:7,life:2.6,rise:150,spread:90},t,946,520,.9,3.4,53);c.globalAlpha=1;
+    /* stalactites qui gouttent : la goutte gonfle à la pointe, tombe, fait un rond sur la lave */
+    K.drip.forEach(([x,y,per,off],i)=>{poly(c,[[x-15,60],[x+15,60],[x+5,y-28],[x,y],[x-6,y-34]],'#160b26');poly(c,[[x-6,y-34],[x,y],[x-1,y-40]],'rgba(255,150,110,.3)');
+      if(reduce)return;const u=((t+off)%per),fall=1.15,sw=1.4;
+      if(u<sw){const k=u/sw;c.fillStyle='#ffb060';c.beginPath();c.arc(x,y+2*k,1+3*k,0,TAU);c.fill()}
+      else if(u<sw+fall){const k=(u-sw)/fall,yy=y+3+(600-y-3)*k*k;poly(c,[[x,yy-12-10*k],[x+3.4,yy],[x,yy+4],[x-3.4,yy]],'#ff9a35');poly(c,[[x,yy-5],[x+1.8,yy],[x,yy+2.5],[x-1.8,yy]],'#ffe08a')}
+      else if(u<sw+fall+.7){const k=(u-sw-fall)/.7;c.strokeStyle='rgba(255,224,138,'+(1-k)+')';c.lineWidth=2.5*(1-k)+.5;c.beginPath();c.ellipse(x,600,6+34*k,1.5+6*k,0,0,TAU);c.stroke();
+        for(let j=-1;j<=1;j+=2){const dx=j*(6+18*k),dy=-22*Math.sin(k*Math.PI);c.fillStyle='#ffd070';c.fillRect(x+dx,598+dy,3,3)}}});
+    /* avant-plan : grande roue dentée dans l'ombre, qui tourne lentement (plan le plus proche, liseré de braise) */
+    c.save();c.translate(34,168);c.rotate(-t*.16);c.drawImage(FD.cog,-128,-128,256,256);c.restore()}
+  /* rebord refait (repère de l'écran) : dessus dallé en fuite, bloc du pont à trois faces (le Veilleur au milieu du dessus), flanc éclairé par la lave, face maçonnée */
+  function reb(){const E=QEDGE,F=QFLOOR,L=QLAKE,N0=F+40,VP=[520,300],x0=QH[0]-52,x1=QH[0]+64,ty=QH[1]+44;
+    const fx=(x,y)=>VP[0]+(x-VP[0])*(y-VP[1])/(N0-VP[1]);
+    return LB.cacheLayer(W,H,c=>{const r=rnd(61);
+      /* dessus : dalles en fuite, plus chaudes vers la lave */
+      const top=P('M-6 '+F+'H'+(E-4)+'L'+(E-22)+' '+N0+'H-6Z');c.fillStyle=lg(c,0,F,0,N0,[[0,'#6a3446'],[.3,'#4e2638'],[1,'#371a2a']]);c.fill(top);c.save();c.clip(top);
+      const rg=[F,F+7,F+16,F+27,N0];for(let j=0;j<4;j++){const y0=rg[j],y1=rg[j+1],pas=50+j*9;for(let x=-((j*31)%pas)-pas*4;x<E+pas*3;x+=pas){const a=fx(x,y0),b=fx(x+pas,y0),d=fx(x+pas,y1),e=fx(x,y1);
+          poly(c,[[a+1,y0+1],[b-1,y0+1],[d-1.5,y1-1],[e+1.5,y1-1]],['rgba(255,170,130,.08)','rgba(16,4,18,.2)','rgba(150,80,100,.1)','rgba(16,4,18,.06)'][r()*4|0]);c.strokeStyle='rgba(18,6,20,.6)';c.lineWidth=1+j*.25;c.beginPath();c.moveTo(a,y0);c.lineTo(e,y1);c.stroke()}
+        rect(c,-6,y1-1,E+20,1+j*.25,'rgba(18,6,20,.6)');rect(c,-6,y1+j*.25,E+20,1,'rgba(255,160,120,.14)')}
+      c.fillStyle=lg(c,90,0,E,0,[[0,'rgba(255,120,60,0)'],[1,'rgba(255,120,60,.26)']]);c.fillRect(90,F,E,N0-F);rect(c,-6,F,E,5,'rgba(10,2,14,.42)');c.restore();
+      /* flanc tourné vers la lave (éclairé), face du rebord : lèvre claire, maçonnerie */
+      poly(c,[[E-22,N0],[E-4,F],[E-2,L+3],[E-16,H+6],[E-22,H+6]],'#9a4430');poly(c,[[E-22,N0],[E-4,F],[E-3,F+5],[E-20,N0+5]],'rgba(255,190,130,.6)');
+      rect(c,-6,N0,E-16,H+6-N0,'#24101e');let y=N0+5;for(let row=0;row<4;row++){let x=-r()*40;const h=11+r()*3;while(x<E-24){const w=Math.min(34+r()*40,E-22-x);c.fillStyle='rgba('+(r()<.5?'120,60,84':'8,2,12')+','+(.14+r()*.22)+')';c.beginPath();c.roundRect(x+1.5,y+1.5,w-3,h-3,3);c.fill();x+=w}y+=h}
+      rect(c,-6,N0,E-16,4,'#c06e6e');rect(c,-6,N0,E-16,1.5,'rgba(255,206,170,.6)');rect(c,-6,N0+4,E-16,2,'rgba(10,2,14,.55)');
+      c.fillStyle=lg(c,0,N0+6,0,H,[[0,'rgba(8,2,12,0)'],[1,'rgba(8,2,12,.6)']]);c.fillRect(-6,N0+6,E-16,H-N0);
+      /* gravats et ombre du bloc sur les dalles */
+      c.fillStyle='rgba(10,2,14,.4)';c.beginPath();c.ellipse((x0+x1)/2+4,F+22,78,9,0,0,TAU);c.fill();
+      [[x0-22,F+20,6],[x0-10,F+27,4],[x1+26,F+24,5],[x1+38,F+16,3.5],[120,F+30,4]].forEach(([x,yy,q])=>{poly(c,[[x-q,yy],[x-q*.5,yy-q*.9],[x+q*.6,yy-q*.8],[x+q,yy]],'#2a1220');poly(c,[[x-q*.5,yy-q*.9],[x+q*.6,yy-q*.8],[x+q*.2,yy-q*.4]],'rgba(255,170,130,.45)')});
+      /* bloc du pont tombé : dessus (le Veilleur s'y tient au milieu), face à assises, flanc vers la lave */
+      const by=F+20,t0=ty-10,t1=ty+10;
+      poly(c,[[x1,t1],[x1+11,t0+1],[x1+12,by-14],[x1+2,by]],'#8a3e36');for(let yy=t1+30;yy<by-6;yy+=34)poly(c,[[x1,yy],[x1+11.5,yy-15],[x1+11.5,yy-13.5],[x1,yy+1.5]],'rgba(20,6,16,.5)');rect(c,x1+10.5,t0+1,1.5,by-14-t0,'rgba(255,200,150,.5)');
+      poly(c,[[x0-3,by],[x0,t1],[x1,t1],[x1+2,by]],'#3c1e30');c.save();c.beginPath();c.rect(x0-3,t1,x1-x0+5,by-t1);c.clip();
+      for(let yy=t1+30,j=0;yy<by;yy+=34,j++){rect(c,x0-3,yy,x1-x0+6,1.6,'rgba(12,4,12,.7)');rect(c,x0-3,yy+1.6,x1-x0+6,1,'rgba(255,170,130,.12)');for(let x=x0+18+(j%2)*26;x<x1;x+=52)rect(c,x,yy-32,1.4,32,'rgba(12,4,12,.5)')}
+      B(c,null,[x0,t1,x1-x0,by-t1],14,'rgba(255,160,130,.07)',19,1.5,40,5);rect(c,x0-3,t1,40,by-t1,'rgba(7,0,18,.3)');c.restore();
+      poly(c,[[x0,t1],[x0+9,t0],[x1+11,t0+1],[x1,t1]],'#935452');poly(c,[[x0,t1],[x1,t1],[x1,t1-1.6],[x0+1,t1-1.6]],'rgba(255,214,180,.6)');
+      c.strokeStyle='#1d0c18';c.lineWidth=2;c.beginPath();c.moveTo(x1-24,t0+3);c.lineTo(x1-29,t1);c.lineTo(x1-32,t1+16);c.lineTo(x1-24,t1+32);c.stroke();
+      poly(c,[[x1-40,t0+2],[x1-30,t0+2],[x1-34,t1-3]],'rgba(20,6,16,.35)');
+    },LAYER)}
+  return{back,reb,cog}})();
 function qBackground(){
   if(!FD.back)fdBuild();else LB.mem.use('c1-foundry');
   const t=reduce?0:Q.time;
   ctx.drawImage(FD.back,0,0,W,H);
   QR.geo=fdCrGeo(t);
-  ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);fdAmbiance(ctx,t);ctx.restore();
+  ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);fdAmbiance(ctx,t);FDV.back(ctx,t);ctx.restore();
   fdRecul();
   /* chariot, câbles, creuset (selon son état) et sa coulée : après le voile de chaleur, pour que sa couleur ne change pas quand il passe devant le Colosse */
   ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);fdCrBack(ctx,t);ctx.restore();

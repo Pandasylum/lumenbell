@@ -664,13 +664,68 @@ function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
 function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (34-p2-boss.js): foam lip, curl, spray
 /* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
    lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
-   Style of the hold behind it (BOIS / FER). */
-const BOIS={out:'#05090d',a:'#3a3434',b:'#443835',rim:'rgba(180,245,222,.34)',pat:'rgba(79,170,150,.30)',riv:'#0a0f12'};
+   Style of the hold behind it (CALE_FX / FER). */
 const FER={dark:'#1e1216',mid:'#6a3a24',hi:'#a06a50',out:'#0a0f12',plate:'#33201a',rim:'rgba(176,244,220,.55)'};
 const mqX=x=>x-32,mqY=y=>y+6;
-function sparkM(x,y,k,n,d,col,seed){if(k<=0||k>=1)return;ctx.save();ctx.lineCap='round';ctx.strokeStyle=col;
-  for(let i=0;i<n;i++){const a=(i*2.399+seed)%(Math.PI*2),r=d*eout(k)*(.45+((i*7+seed)%10)/18),y0=y+Math.sin(a)*r*.8+k*k*24;ctx.lineWidth=2.4*(1-k)+.4;
-    ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y0);ctx.lineTo(x+Math.cos(a)*(r+9*(1-k)),y+Math.sin(a)*(r+9*(1-k))*.8+k*k*24);ctx.stroke()}ctx.restore()}
+/* Sorts faits d'éléments de la cale (Kevin, 18 déc. 2026, planche docs/planches/sorts-decor-c2.html) : planche = bordé arraché au pinceau, clous forgés qui chauffent en aplats,
+   éclats de bois, trou laissé dans le pont, manille au bout de la chaîne du plafond. Aucun halo. Réglages : CALE_FX. */
+const CALE_FX={bois:['#262423','#3d3935','#514941','#695c4d'],frais:['#7a6552','#9c8468'],rim:'rgba(190,245,224,.6)',patine:'rgba(79,170,150,.26)',rouille:'rgba(150,80,40,.4)',
+  fer:['#1e1216','#33201a','#6a3a24','#a06a50'],ferRim:'rgba(176,244,220,.55)',chaud:['#ff9a35','#ffcf86','#fff3d0'],
+  clou:{eclat:9},trou:{in:.12,out:.3,prof:5},copeau:{g:30,len:[4,9]},entree:.15,k:2};
+const cfR=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const CFS={};
+/* silhouette d'un bordé arraché : bouts en échardes (seed), léger voile du dessus */
+function cfBord(L,seed){const r=cfR(seed),h=9,P=[];P.push([-L/2+2,-h]);for(let i=1;i<6;i++)P.push([-L/2+L*i/6,-h+(r()-.5)*1.2]);P.push([L/2-3,-h]);
+  P.push([L/2+4+r()*4,-h*.55],[L/2-1,-h*.25],[L/2+7+r()*4,h*.1],[L/2+1,h*.45],[L/2+4+r()*3,h*.8],[L/2-2,h]);
+  for(let i=5;i>0;i--)P.push([-L/2+L*i/6,h+(r()-.5)*1]);
+  P.push([-L/2+1,h],[-L/2-5-r()*3,h*.7],[-L/2,h*.35],[-L/2-8-r()*4,0],[-L/2-1,-h*.4],[-L/2-4-r()*3,-h*.75]);return P}
+function cfPlanche(L){const key=L|0;if(CFS[key])return CFS[key];const k=CALE_FX.k,w=L+36,h=40,c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);g.translate(w/2,h/2);
+  const T=CALE_FX,P=cfBord(L,key*7+3),r=cfR(key*13+5),path=new Path2D();P.forEach((p,i)=>i?path.lineTo(p[0],p[1]):path.moveTo(p[0],p[1]));path.closePath();
+  g.fillStyle=T.bois[0];g.save();g.translate(0,1.6);g.fill(path);g.restore();   /* chant du dessous, dans l'ombre */
+  g.fillStyle=T.bois[2];g.fill(path);g.save();g.clip(path);
+  g.fillStyle=T.bois[3];g.fillRect(-L,-10,2*L,6.5);g.fillStyle=T.bois[1];g.fillRect(-L,3.5,2*L,3.5);g.fillStyle=T.bois[0];g.fillRect(-L,6.6,2*L,4);
+  g.lineCap='round';   /* fil du bois, au pinceau */
+  for(let i=0;i<Math.round(L/9);i++){const x=-L/2+r()*L,y=-8+r()*15,l=14+r()*34;g.strokeStyle=r()<.55?'rgba(8,10,14,.34)':'rgba(132,104,84,.3)';g.lineWidth=.6+r()*1.1;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.5,y+(r()-.5)*2.4,x+l,y+(r()-.5)*1.4);g.stroke()}
+  {const x=-L*.18+r()*L*.1;g.strokeStyle='rgba(8,10,14,.45)';g.lineWidth=1;for(const q of[4.6,2.6]){g.beginPath();g.ellipse(x,.5,q*1.5,q*.75,0,0,7);g.stroke()}g.fillStyle='rgba(8,10,14,.5)';g.beginPath();g.ellipse(x,.5,1.6,.9,0,0,7);g.fill()}   /* un nœud */
+  for(let i=0;i<4;i++){const x=-L/2+L*(.12+.25*i)+r()*12,l=L*(.07+r()*.09);g.strokeStyle=T.patine;g.lineWidth=2+r()*1.6;g.beginPath();g.moveTo(x,-5+r()*9);g.lineTo(x+l,-5+r()*9);g.stroke()}   /* patine d'eau de cale */
+  for(const u of[-L*.35,L*.3]){g.fillStyle=T.rouille;g.beginPath();g.moveTo(u-2.4,1);g.lineTo(u+2.4,1);g.lineTo(u+1,9.5);g.lineTo(u-1.4,9.5);g.fill()}   /* coulure de rouille sous chaque ferrure */
+  for(const sx of[-1,1]){g.fillStyle=T.frais[0];g.beginPath();g.moveTo(sx*(L/2-6),-9);g.lineTo(sx*(L/2+12),-2);g.lineTo(sx*(L/2-2),9);g.fill();g.fillStyle=T.frais[1];g.beginPath();g.moveTo(sx*(L/2-1),-6);g.lineTo(sx*(L/2+12),-1);g.lineTo(sx*(L/2),2);g.fill()}   /* bois frais aux cassures */
+  g.restore();
+  for(const u of[-L*.35,L*.3]){g.fillStyle=T.fer[0];g.fillRect(u-3.2,-2.2,6.4,6.4);g.fillStyle=T.fer[2];g.fillRect(u-3.2,-2.2,6.4,2.4);g.fillStyle=T.ferRim;g.fillRect(u-3.2,-2.2,6.4,.9)}   /* têtes de ferrure */
+  g.strokeStyle=T.rim;g.lineWidth=1.3;g.lineJoin='round';g.beginPath();for(let i=0;i<=6;i++){const p=P[i];i?g.lineTo(p[0],p[1]+.6):g.moveTo(p[0],p[1]+.6)}g.stroke();   /* liseré froid, côté lune */
+  return CFS[key]={c,w,h}}
+function plancheCale(x,y,a,L,al){const s=cfPlanche(L);ctx.save();ctx.translate(x,y);ctx.rotate(a);if(al!=null)ctx.globalAlpha*=al;ctx.drawImage(s.c,-s.w/2,-s.h/2,s.w,s.h);ctx.restore()}
+/* clou forgé : origine = pied (dans le bois), direction +x ; lit = le fer chauffe avant le coup (même instant que la lueur d'avant) */
+function cfPoly(P,col){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<P.length;i+=2)i?ctx.lineTo(P[i],P[i+1]):ctx.moveTo(P[i],P[i+1]);ctx.closePath();ctx.fill()}
+function clouCale(x,y,a,lit){const T=CALE_FX,F=T.fer,C=T.chaud;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.2,1.2);
+  cfPoly([-1,-4.6,9,-3.6,21,-2,28,.4,20,2.4,9,4.2,-1,5],F[0]);   /* fût, face dans l'ombre */
+  cfPoly([-1,-4.6,9,-3.6,21,-2,28,.4,19,.2,8,-.4,-1,-.2],F[2]);  /* face éclairée */
+  cfPoly([1,-4.2,9,-3.4,20,-1.8,24,-.8,9,-2.2,1,-2.8],F[3]);
+  ctx.fillStyle='#c08a60';ctx.fillRect(6,-1.6,1.6,1.3);ctx.fillRect(13,.9,1.4,1.1);ctx.fillStyle=F[0];ctx.fillRect(10,-2.6,1.5,1.1);   /* piqûres de rouille */
+  cfPoly([-6,-8.4,.6,-7.4,1.4,7.6,-5.4,8.4,-7,2],F[1]);cfPoly([-6,-8.4,.6,-7.4,.9,-2.4,-6.6,-3],F[2]);   /* tête martelée */
+  ctx.strokeStyle=T.ferRim;ctx.lineWidth=1.1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5.6,-8);ctx.lineTo(.4,-7.2);ctx.moveTo(3,-3.9);ctx.lineTo(23,-1.2);ctx.stroke();
+  if(lit>0){const o=ctx.globalAlpha;ctx.globalAlpha=o*lit;   /* le fer chauffe de la pointe vers la tête : aplats, sans halo */
+    cfPoly([4,-4,9,-3.6,21,-2,28,.4,20,2.4,9,4.2,4,4.6],C[0]);cfPoly([11,-3,21,-1.8,28,.4,20,2,11,3],C[1]);cfPoly([18,-1.4,28,.4,19,1.5],C[2]);
+    const e=T.clou.eclat*lit,q=e*.24;cfPoly([28,.4-e,28+q,.4-q,28+e,.4,28+q,.4+q,28,.4+e,28-q,.4+q,28-e,.4,28-q,.4-q],C[2]);ctx.globalAlpha=o}
+  ctx.restore()}
+/* éclats : échardes de bois qui partent, tournent et retombent (les éclats dorés d'un clou paré restent en ambre) */
+function sparkM(x,y,k,n,d,col,seed){if(k<=0||k>=1)return;const T=CALE_FX,or=col==='#ffd6a0',e=1-(1-k)*(1-k),a0=1-k*k;ctx.save();ctx.globalAlpha*=a0;
+  for(let i=0;i<n;i++){const a=(i*2.399+seed)%(Math.PI*2),r=d*e*(.45+((i*7+seed)%10)/18),px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.8+k*k*T.copeau.g,l=T.copeau.len[0]+((i*5+seed)%7)/7*(T.copeau.len[1]-T.copeau.len[0]),w=1.2+(i%3)*.5,rot=a+k*(i%2?5:-4);
+    ctx.save();ctx.translate(px,py);ctx.rotate(rot);cfPoly([-l,0,-l*.2,-w,l,0,-l*.1,w],or&&i%3===0?T.chaud[1]:i%3===1?T.frais[1]:i%3===2?T.frais[0]:T.bois[3]);ctx.restore()}
+  ctx.restore()}
+/* le trou laissé dans le pont par la planche arrachée : il s'ouvre quand le harpon la rappelle (hp.rc) et se referme avec le sort */
+function trouCale(hp){const T=CALE_FX,Z=T.trou,P=PLANK,u=gt-hp.rc;if(u<0)return;const k=clamp(u/Z.in,0,1)*(1-clamp((gt-hp.p2-.7+Z.out)/Z.out,0,1));if(k<=0)return;const L=P.len,x=P.q.x,y=P.q.y+3,r=cfR(91);
+  ctx.save();ctx.globalAlpha*=k;ctx.translate(x,y);const pts=[];for(let i=0;i<=10;i++)pts.push(-L/2+L*i/10,-2.2-r()*1.4);for(let i=10;i>=0;i--)pts.push(-L/2+L*i/10+(r()-.5)*5,Z.prof*(.6+.4*Math.sin(i/10*Math.PI))+r()*1.5);
+  cfPoly(pts,'#04080b');ctx.strokeStyle='rgba(180,245,222,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-L*.34,3.4);ctx.lineTo(-L*.08,3.9);ctx.moveTo(L*.1,3.2);ctx.lineTo(L*.3,3.6);ctx.stroke();   /* l'eau de cale au fond */
+  for(const sx of[-1,1]){cfPoly([sx*L/2,-3,sx*(L/2-11),-.5,sx*(L/2-3),1.5,sx*(L/2-14),3.5,sx*L/2,5],T.frais[0]);cfPoly([sx*L/2,-2,sx*(L/2-8),0,sx*L/2,1.5],T.frais[1])}
+  ctx.restore()}
+/* manille au bout de la chaîne du plafond ; hot = elle chauffe pendant l'annonce (remplace le halo) */
+function manilleCale(x,y,hot){const T=CALE_FX,F=T.fer,C=T.chaud;ctx.save();ctx.translate(x,y);ctx.lineCap='round';
+  const ring=(col,w,dx,dy)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(dx,5+dy,6.2,8.6,0,0,Math.PI*2);ctx.stroke()};
+  ring(F[0],5.4,0,1);ring(F[2],3.6,0,0);ctx.strokeStyle=F[3];ctx.lineWidth=1.3;ctx.beginPath();ctx.ellipse(0,5,6.2,8.6,0,3.5,5.4);ctx.stroke();ctx.strokeStyle=T.ferRim;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(.8,4.6,7.6,10,0,5.2,6.4);ctx.stroke();
+  if(hot>0){const o=ctx.globalAlpha;ctx.globalAlpha=o*hot;ring(C[0],3.6,0,0);ctx.strokeStyle=C[1];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,5,6.2,8.6,0,.3,2.9);ctx.stroke();
+    const e=T.clou.eclat*hot,q=e*.24,cy=13.6;cfPoly([0,cy-e,q,cy-q,e,cy,q,cy+q,0,cy+e,-q,cy+q,-e,cy,-q,cy-q],C[2]);ctx.globalAlpha=o}
+  ctx.restore()}
 function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2);if(!r1||!r2)return;
   if(S.threats.some(t=>t.k==='dchain'&&!t.done&&t.t0<r1.t0))return;   // a chain falls first: the plank scheduled after it is not shown yet
   if(gt<r1.t0||gt>r2.ti+.4)return;
@@ -687,21 +742,7 @@ function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.t
 const lueurM=ti=>gt>=ti-N_LEAD&&gt<ti+.06?clamp(.4+.6*(gt-ti+N_LEAD)/N_LEAD,0,1):0;
 const N_LEAD=HARPOON_FX.nail.lead;
 /* a board, from the maquette (`planche`) in the colours of the hold: dark slab, cold rim light, teal patina; centred on (x, y), angle a, length L */
-function plancheCale(x,y,a,L,al){ctx.save();ctx.translate(x,y);ctx.rotate(a);if(al!=null)ctx.globalAlpha*=al;
-  ctx.fillStyle=BOIS.out;ctx.fillRect(-L/2-2,-11,L+4,22);ctx.fillStyle=BOIS.a;ctx.fillRect(-L/2,-9,L,18);ctx.fillStyle=BOIS.b;ctx.fillRect(-L/2,0,L,9);
-  ctx.fillStyle=BOIS.pat;ctx.fillRect(-L*.42,-7,L*.2,3);ctx.fillRect(-L*.05,2,L*.26,3);ctx.fillRect(L*.26,-6,L*.14,3);
-  ctx.fillStyle=BOIS.rim;ctx.fillRect(-L/2,-9,L,3);
-  for(const u of[-L*.35,L*.3]){ctx.fillStyle=BOIS.riv;ctx.beginPath();ctx.arc(u,1,3,0,Math.PI*2);ctx.fill()}ctx.restore()}
 /* a nail fixed in a board (maquette `clouFixe`), rusted iron with a cold edge like the bells of the hold; lit = glow before the shock. Origin = foot of the nail, angle = its direction */
-function clouCale(x,y,a,lit){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.2,1.2);
-  const g=ctx.createLinearGradient(0,-6,0,6);g.addColorStop(0,FER.hi);g.addColorStop(.45,FER.mid);g.addColorStop(1,FER.dark);
-  ctx.beginPath();ctx.moveTo(-2,-5.5);ctx.lineTo(10,-4);ctx.lineTo(27,0);ctx.lineTo(10,4);ctx.lineTo(-2,5.5);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=FER.out;ctx.lineWidth=2.2;ctx.stroke();
-  ctx.fillStyle=FER.plate;ctx.fillRect(-5,-8,6,16);ctx.strokeRect(-5,-8,6,16);
-  ctx.strokeStyle=FER.rim;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(3,-3);ctx.lineTo(26,0);ctx.stroke();
-  if(lit>0){ctx.save();ctx.globalCompositeOperation='lighter';glow(27,0,30,'rgba(255,214,150,1)',lit);glow(14,0,18,'rgba(255,207,134,1)',lit*.7);ctx.restore();
-    ctx.lineCap='round';ctx.strokeStyle=`rgba(255,207,134,${lit})`;ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(3,0);ctx.lineTo(26,0);ctx.stroke();
-    ctx.strokeStyle=`rgba(255,243,208,${lit})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(5,-1);ctx.lineTo(27,0);ctx.stroke();ell(27,0,2.6*lit,2.6*lit,'#fff3d0')}
-  ctx.restore()}
 /* the plank torn out by the harpoon: stuck in the wood with the harpoon, then flown at the Watcher (upper then lower block), broken after the second */
 function drawPlank(){
   for(const hp of S.threats){if(hp.k!=='hpOut'||gt<hp.ti+.2||gt>hp.p2+.7)continue;
@@ -709,7 +750,7 @@ function drawPlank(){
     if(!hp.sf2){hp.sf2=1;burst(P.q.x,P.q.y,10,'#cdb69a',4,.5,.3);burst(P.q.x,P.q.y,8,'#c9a07a',3,.4,.3);MUSIC.fx('chunk')}
     if(gt>=hp.rc&&!hp.rf){hp.rf=1;S.shake=Math.max(S.shake,5);MUSIC.fx('crackRun')}
     if(gt>=hp.rc&&dt<=0)ell(q.x+12,GY+3,34,4,'rgba(0,0,0,.3)');
-    if(dt<.1)plancheCale(q.x,q.y,an,L,1);
+    trouCale(hp);if(dt<.1)plancheCale(q.x,q.y,an,L,clamp((gt-hp.ti-.2)/CALE_FX.entree,0,1));
     else{const u=clamp((dt-.1)/.4,0,1),al=1-u*u;   // after the second shock the board breaks in two
       for(const d of[-1,1]){const cx=q.x-18*u+d*8*u,cy=q.y+d*38+110*u*u,a2=P.ang2+d*u*1.6;plancheCale(cx,cy,a2,70,al)}}
     // two rusty nails fixed on the face turned towards the Watcher (upper one first, then the lower one); each lights up just before its shock
@@ -722,7 +763,7 @@ function drawPlank(){
     for(const th of pk)if(th.done&&th.res==='ok'){const u=(gt-th.okT)/.2;   // the guard turned to the back: its arc of light (maquette: hits `dos`)
       if(u>=0&&u<1){ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=8*(1-.5*u);ctx.beginPath();ctx.arc(HX-18,HY-6,66+10*u,Math.PI-.58,Math.PI+.58);ctx.stroke();ctx.restore()}}}}
 /* look of the falling chain of the Elder's glas, visual only (provisional values): lighter chain and end link, dark outline, pale rim, shadow on the ground (same grammar as the board) */
-const DCHAIN_FX={chain:'#8a6a48',link:'#4a3320',outline:'rgba(18,12,8,.9)',outW:9,rim:'rgba(200,160,110,.45)',rimW:1.5,rimDx:3,tell:.35,enter:.4,tellY:90,swSpd:14,swAmp:6,glowR:46,glowA:.8,endR:5,outPad:2,shadow:{rx0:14,rx:26,ry0:3,ry:3,a0:.12,a:.33}};
+const DCHAIN_FX={chain:'#8a6a48',link:'#4a3320',outline:'rgba(18,12,8,.9)',outW:9,rim:'rgba(200,160,110,.45)',rimW:1.5,rimDx:3,tell:.35,enter:.4,tellY:90,swSpd:14,swAmp:6,shadow:{rx0:14,rx:26,ry0:3,ry:3,a0:.12,a:.33}};
 /* a chain falling from the ceiling on the Watcher (between two glas): one block */
 function drawDChain(){
   for(const th of S.threats){if(th.k!=='dchain'||gt<th.t0)continue;
@@ -731,8 +772,8 @@ function drawDChain(){
     if(!th.done&&k>0)ell(x,GY+3,F.shadow.rx0+F.shadow.rx*k,F.shadow.ry0+F.shadow.ry*k,`rgba(0,0,0,${F.shadow.a0+F.shadow.a*k})`);   // shadow on the ground, grows as the chain comes down (like the board)
     ctx.save();ctx.globalAlpha*=al;ctx.lineCap='round';
     CALE.chaine(ctx,[[x+6,-40],[x+4,lerp(-40,y1,.35)],[x+2,lerp(-40,y1,.65)],[x,y1]],Math.max(4,Math.round(Math.hypot(6,y1+40)/11)),6.5,'#4a2c24','#a06a50');   // the chains of the hold (same links as the bells)
-    if(u<FT&&!th.done){ctx.globalCompositeOperation='lighter';glow(x,y1,F.glowR,'rgba(255,214,150,.95)',F.glowA*clamp(u/(FT*F.enter),0,1));ctx.globalCompositeOperation='source-over'}   // warning: it hangs at the top, swaying, with a glow
-    ell(x,y1,F.endR+F.outPad,F.endR*1.4+F.outPad,FER.out);ell(x,y1,F.endR,F.endR*1.4,FER.mid);ctx.restore();
+    manilleCale(x,y1,th.done?0:clamp(u/(FT*F.enter),0,1));   // warning: it hangs at the top, swaying, and its shackle heats up (no halo)
+   ctx.restore();
     if(th.done&&!th.bf){th.bf=1;burst(HX+20,HY-60,10,'#b9a48c',4,.4,.3)}}}
 /* the blocked glas sent back at the Elder: an echo from the Watcher's bell to the Elder's head bell */
 function echoWave(x0,y0,x1,y1,u,a,sc){const x=lerp(x0,x1,eout(u)),y=lerp(y0,y1,eout(u)),ang=Math.atan2(y1-y0,x1-x0);

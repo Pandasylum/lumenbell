@@ -238,4 +238,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Phase I : le Veilleur ne quitte plus sa place pour contrer le souffle, trois comètes partent de sa lanterne. La boule du crochet lui est renvoyée en plein visage. Plus de « ! » : la gueule se fend de braise, la boule s'embrase.
 - Coup reçu, tous chapitres : le Veilleur recule sans s'écraser. Phase II : le Colosse remonte de la lave ailes devant le creuset.
 - Hub : boucle commune LB.loop (60 i/s max sur écran > 100 Hz), comme les combats.
+- Chapitre III : écorce, épines, lianes et ronces ont les tons du bois sous la lune. Les ronces qui ceinturent la masse de la phase II aussi.
+- Chapitre II, l'Ancien de Rouille : la planche arrachée est un vrai bordé de la cale, les clous chauffent avant de frapper, le harpon laisse un trou dans le pont.
+- Chapitre I, décors refaits : le pont a du volume (on voit le dessus du tablier, le Veilleur et le Colosse se battent au milieu), des oiseaux passent, la fumée monte des cheminées, les fanions claquent. Même pont dans le menu.
+- Fonderie : le four flambe, les stalactites gouttent dans la lave, un wagonnet passe au fond. Clocher : beffroi derrière le parapet, pics et mer de nuages au loin, la cloche se balance et son battant suit, les corbeaux s'envolent quand elle sonne.
 - Chapitre III : les boss gagnent en volume et en menace. Égarés au visage creusé, chef aux ramures d'os et au masque de crâne, souche et cerf plus contrastés sous la lune.
