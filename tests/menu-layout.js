@@ -15,7 +15,10 @@ const TOL=1,errs=[];
 const SIZES=[['desk',1100,760,false],['p320',320,568,true],['p360',360,640,true],['p375',375,667,true],['phone',390,844,true],['l568',568,320,true],['l640',640,360,true],['land',860,400,true]];
 const SEL={intro:'#introBtn',outro:'#outroBtn',langEn:'#langs [data-lang=en]',langFr:'#langs [data-lang=fr]',easy:'#mphM [data-diff=easy]',normal:'#mphM [data-diff=normal]',hard:'#mphM [data-diff=hard]',
  trial:'#mphM [data-diff=trial]',resume:'#mResume',hub:'#mHub',ver:'.mcard .ver',h2:'.mcard h2',chap:'#mEye',tn:'#mphT [data-diff=tn]',th:'#mphT [data-diff=th]',back:'#mBackT',note:'#trialNote'};
-async function grab(pg,names){return pg.evaluate(([S,names])=>{const o={};for(const n of names){const e=document.querySelector(S[n]);if(!e||e.hidden||getComputedStyle(e).display==='none'){o[n]=null;continue}
+// Attend la fin du glissement du menu : les rectangles de tous les elements mesures restent identiques sur 3 images de suite (10 s max).
+async function settle(pg){await pg.evaluate(S=>new Promise(res=>{const q=()=>Object.values(S).map(s=>{const e=document.querySelector(s);if(!e)return '';const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].join()}).join('|');
+ let last=q(),n=0;const t0=performance.now();const f=()=>{const c=q();n=c===last?n+1:0;last=c;if(n>=3||performance.now()-t0>10000)res();else requestAnimationFrame(f)};requestAnimationFrame(f)}),SEL)}
+async function grab(pg,names){await settle(pg);return pg.evaluate(([S,names])=>{const o={};for(const n of names){const e=document.querySelector(S[n]);if(!e||e.hidden||getComputedStyle(e).display==='none'){o[n]=null;continue}
   const r=e.getBoundingClientRect();o[n]=[r.left,r.top,r.width,r.height].map(v=>Math.round(v*10)/10)}return o},[SEL,names])}
 (async()=>{const b=await launch();const all={};
 for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of ['ch1','ch2']){
