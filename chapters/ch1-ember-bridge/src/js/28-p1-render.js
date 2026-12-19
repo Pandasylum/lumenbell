@@ -157,13 +157,32 @@ function colBody(toP){
 /* Présence du Colosse au pont (visuel seul, logique inchangée) : décalage sur le pont (ox, il laisse de l'air au bord droit du cadre),
    pas lourds entre deux attaques (foulée, durée d'un pas, levée du pied ; instants depuis le début du repos : pied lointain puis proche en avant,
    proche puis lointain en arrière), secousse et poussière à chaque pied posé ; penché menaçant au repos ; lissages (s). */
-const COL_V={ox:-40,foulee:26,pas:.42,lever:13,av:[.3,.75],ar:[2.6,3.0],secousse:2.5,menace:[-.07,3,.015],lisse:.25,regard:[-.22,.16,.6]};
+/* entree : l'arrivée au pont (visuel et son du pas ; rien du combat) : distance, nombre de pas, durée d'un pas, part du pas où le pied bouge, courbe du pied (il tombe d'un coup),
+   levée, tassement et son retour (s), secousse, instants du cri et du début du combat. Cinq pas lents, un arrêt entre chaque : lourd, jamais vif. */
+const COL_V={entree:{dist:320,pas:5,duree:.72,appui:.6,lourd:1.9,lever:10,tasse:9,retour:.5,secousse:8,cri:4.0,fin:5.0},ox:-40,foulee:26,pas:.42,lever:13,av:[.3,.75],ar:[2.6,3.0],secousse:2.5,menace:[-.07,3,.015],lisse:.25,regard:[-.22,.16,.6]};
 const CW={G:null,fF:0,fN:0,mv:null,m0:0,lt:null,lix:null,menace:0,eyes:0,look:0,dust:[],pose:0};
+/* Entrée : pied lointain puis pied proche, demi-pas au début et à la fin ; le corps est porté par les pieds (G.ix = leur milieu) */
+function colPieds(t){
+  const P=COL_V.entree,h=P.dist/(P.pas-1),o={f:P.dist,n:P.dist,lift:{f:0,n:0},pose:-1,k:null};
+  for(let i=0;i<P.pas;i++){const k=i%2?'n':'f',d=(i===0||i===P.pas-1)?h:2*h,u=clamp01((t-i*P.duree)/(P.duree*P.appui));
+    o[k]-=d*Math.pow(u,P.lourd);if(u>0&&u<1){o.lift[k]=P.lever*Math.sin(Math.PI*Math.pow(u,.7));o.k=k}if(u>=1)o.pose=i}
+  return o}
+function colEntreeX(t){const p=colPieds(t);return(p.f+p.n)/2}
+function colEntree(tm,ix){
+  const P=COL_V.entree,V=COL_V,t=G.it,p=colPieds(t);
+  if(CW.eG!==G){CW.eG=G;CW.eN=-1;CW.eT=null}
+  if(p.pose>CW.eN){CW.eN=p.pose;const k=p.pose%2?'n':'f';CW.pose=tm;CW.eT=tm;
+    CW.dust.push({x:BX+V.ox+p[k]+(k==='f'?-44:46),t:tm});if(!reduce)G.shake=Math.max(G.shake||0,P.secousse);footfall(true)}
+  CW.dust=CW.dust.filter(q=>tm-q.t<.6);
+  Object.assign(CW,{fF:p.f,fN:p.n,mv:null,lt:tm,lix:ix,menace:1,eyes:clamp01(t/(P.pas*P.duree))});   /* corps bas et penché, les yeux s'embrasent à mesure qu'il approche */
+  const dip=CW.eT!=null?P.tasse*Math.pow(Math.max(0,1-(tm-CW.eT)/P.retour),2):0;
+  return{lift:p.lift,wx:0,dip,walking:p.k?1:0,leg:k=>(k==='f'?p.f:p.n)-ix}}
 /* pieds posés au sol (repère du pont, entrée G.ix comprise) : un pied à la fois se lève et rattrape sa place, le corps est porté par les pieds */
 function colWalk(){
   const b=G.boss,V=COL_V,tm=G.time,ix=G.ix||0;
   /* nouvelle partie (nouvel état, ou horloge revenue en arrière) : pieds remis sous le corps */
   if(CW.G!==G||(CW.lt!=null&&tm<CW.lt-.2)){Object.assign(CW,{G,fF:ix,fN:ix,mv:null,lt:null,lix:ix,menace:0,eyes:0,look:0,dust:[],pose:-1})}
+  if(G.mode==='intro')return colEntree(tm,ix);
   const dt=CW.lt==null?0:Math.max(0,Math.min(.05,tm-CW.lt));CW.lt=tm;
   const vix=dt>0?(ix-CW.lix)/dt:0;CW.lix=ix;
   const idle=b.s==='idle'&&G.mode==='play',S=V.foulee,t=b.t,lead=Math.max(-40,Math.min(40,vix*.18));
@@ -326,7 +345,7 @@ function drawBoss(){
   const warm=(b.s==='windup'||b.s==='strike'||b.s.startsWith('sw')||b.s.startsWith('fl_'))?1.25:(b.fury?1.7:1);
   /* état de la chaîne conservé (hookStep) : la masse reste au poing, la bandoulière reste sur le torse */
   const hkT=(b.s==='windup'||b.s==='strike'||b.s==='rebound'||b.s==='rewind'||b.s==='lift'||b.s==='hold'||b.s==='slam'||b.s==='release')?1:0;hookStep(b,hkT,t);
-  const jaw=(G.mode==='intro'&&G.it>3.0&&G.it<3.9)?14:b.s==='fl_in'?14*clamp01(b.t/Math.min(T.fli,b.fli||T.fli)):(b.s==='fl_out'||b.s==='fy_roar')?14:0;
+  const jaw=(G.mode==='intro'&&G.it>COL_V.entree.cri&&G.it<COL_V.entree.cri+.9)?14:b.s==='fl_in'?14*clamp01(b.t/Math.min(T.fli,b.fli||T.fli)):(b.s==='fl_out'||b.s==='fy_roar')?14:0;
   const wk=colWalk(),wx=wk.wx;
   const X0=BX+COL_V.ox+wx+dx,Y0=DECK+dy,s=COL_S,toP=q=>[(q[0]-X0)/s,(q[1]-Y0)/s],toW=q=>[X0+q[0]*s,Y0+q[1]*s];
   const cb=colBody(toP),p=cb.p,tip=[pz.tip[0]+dx,pz.tip[1]+dy],MN=COL_V.menace,m=CW.menace;

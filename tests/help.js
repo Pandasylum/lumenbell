@@ -45,7 +45,7 @@ const SPY=()=>{const L=window.__t.LB;window.__c={bar:0,ring:0,cue:0,easy:0};cons
   // repere : Normal et Facile, aide cochee puis decochee
   await pg.evaluate(SPY);
   for(const [d,on] of [['normal',true],['easy',true],['normal',false],['hard',true]]){
-   await pg.evaluate(([d,on])=>{const T=window.__t;T.applyDiff(d==='hard'?'normal':d);if(T.LB.help.on()!==on){T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v='+on+']').click();T.LB.settings.toggle(false)}if(d==='hard')T.applyDiff('hard');T.goPhase(1);T.start();T.adv(4.2);T.getG().php=99;window.__c={bar:0,ring:0,cue:0,easy:0}},[d,on]);
+   await pg.evaluate(([d,on])=>{const T=window.__t;T.applyDiff(d==='hard'?'normal':d);if(T.LB.help.on()!==on){T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v='+on+']').click();T.LB.settings.toggle(false)}if(d==='hard')T.applyDiff('hard');T.goPhase(1);T.start();T.adv(5.2);T.getG().php=99;window.__c={bar:0,ring:0,cue:0,easy:0}},[d,on]);
    await pg.waitForTimeout(3500);const c=await pg.evaluate(()=>window.__c);
    if(!on||d==='hard')check(c.bar+c.ring===0,'ch1 '+(on?'Difficile (lb-help oui)':'sans aide')+' : repere dessine '+JSON.stringify(c));else if(d==='normal')check(c.bar>0&&c.ring===0,'ch1 Normal : '+JSON.stringify(c));else check(c.ring>0&&c.bar===0,'ch1 Facile : '+JSON.stringify(c));
    console.log('ch1 repere',d,on?'aide':'sans aide',JSON.stringify(c))}

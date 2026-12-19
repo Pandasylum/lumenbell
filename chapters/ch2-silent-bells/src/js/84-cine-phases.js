@@ -11,7 +11,11 @@ const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,dim:3.8,dimD:1.1};
    it bursts at `go` (fragments fly off for `goD`) and the Voice unfolds (`birth`); the water shows the keeper late (`lag`: fade in / out) and rings at `ripple`.
    Death: the mirrors of the hall go out one by one from `die.t` (stagger, duration, order of the mirrors), the Voice comes apart from `undo.t`.
    Poses of the Voice = keys [instant, value] smoothed, as maquette poseVoixT (angles in rad, x / y in px at the maquette's scale). */
-const CINE_V={born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
+/* voile de nuit des entrées et fins de phase (LB.fx.nuit) : il remplace tout éclair blanc plein écran. ko, coup : [force, durée] du coup final et d'un coup de cinématique */
+const CINE_NUIT={k:1.15,max:.62,rgb:'3,10,14',ko:[.5,.5],coup:[.55,.45]};
+/* entree : la Voix approche dans la glace (t0, hold s insérées avant l'éclatement, taille loin puis près), la traverse (cross s), teinte de la glace sur elle.
+   chute : la robe vide retombe (t0, durée, hauteur et largeur finales), puis s'enfonce [instant, durée, profondeur] ; fin du dessin. */
+const CINE_V={entree:{t0:2.2,hold:.6,loin:.34,pres:.66,cross:.6,teinte:.62},chute:{t0:3.45,d:1.25,plat:.13,large:.24,coule:[4.75,1.3,52],fin:6.2},born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
   lit:{step:.07,d:.3,dimT:2.6,dimD:1,dim:.82,keep:.18},birth:{t:2.4,d:.7,from:.55},rings:{t:3.05,d:1.15},
   lag:{on:3.35,onD:.3,off:4.15,offD:.35,ripple:4.1,rippleD:.7},
   die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4},ko:{blend:.45}};   // ko.blend: the Voice's pose at the final blow melts into the cinematic's over this time
@@ -70,7 +74,9 @@ const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/21474836
   function foudre(c,x0,y0,x1,y1,w,a,seed){if(a<=0)return;const r=rnd(seed+1),n=7,pts=[];for(let i=0;i<=n;i++){const u=i/n,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,j=(i&&i<n)?(r()-.5)*44:0;pts.push([x0+dx*u-dy/l*j,y0+dy*u+dx/l*j])}
     c.save();c.globalAlpha*=a;c.lineJoin='miter';c.lineCap='butt';[[w*3.2,'rgba(255,214,110,.35)'],[w,GOR],[w*.42,CRM]].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()});c.restore()}
   /* l'éclair (flash plein écran) : en repère écran, pour couvrir tout le cadre quels que soient caméra et tremblement */
-  function eclair(c,a,col='220,250,255'){if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(${col},${a})`;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+  let ecl=0,eclN=0;
+  function eclair(c,a){if(a>eclN)eclN=a}   /* plus de voile blanc : la force est gardée pour le voile de nuit de l'image suivante (cineNuit) */
+  function eclairLu(){const a=ecl;ecl=eclN;eclN=0;return a}
   function air(c,t){const r=rnd(8);for(let i=0;i<30;i++){const x=(r()*960+t*(3+r()*5))%960,y=60+(r()*360+t*5)%360;c.fillStyle=`rgba(200,255,236,${.1+r()*.25})`;c.fillRect(x,y,1.5,1.5)}}
   /* la fêlure de la grande cloche (A12 fele) */
   function fele(c,q,k){if(k<=0||!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.translate(0,30);
@@ -82,7 +88,10 @@ const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/21474836
     const px=x+(r()-.5)*90+Math.sin(u*1.4+i)*16*k,py=y-v*u-(r()*14),w=cl(k*2.1),col=`${Math.round(lp(111,255,w))},${Math.round(lp(240,255,w))},255`;c.fillStyle=`rgba(${col},${(1-k)*.95})`;c.beginPath();c.arc(px,py,1+r()*2.4*(1-k*.5),0,TAU);c.fill();if(i%11===0)glow(c,px,py,14,col,.6*(1-k))}}
   /* bandes cinéma (repère du jeu, appelées après tout le reste) */
   function bandes(c,k){if(k<=0)return;c.fillStyle='#000';c.fillRect(0,0,W,52*k);c.fillRect(0,H-52*k,W,52*k)}
-  return{glow,etoile,eclats,poussiere,foudre,eclair,air,fele,remanence,bandes,rnd}})();
+  return{glow,etoile,eclats,poussiere,foudre,eclair,eclairLu,air,fele,remanence,bandes,rnd}})();
+/* la nuit se referme derrière les personnages : coup final (S.koT), coup d'une cinématique (S.flashT), éclairs du Phare (CFX.eclair). Appelé après le décor, avant le boss. */
+function cineNuit(){const N=CINE_NUIT,fk=gt-(S.flashT||-9),kk=S.mode==='ko'?gt-S.koT:9;
+  LB.fx.nuit(ctx,Math.max(S.cine&&fk>=0&&fk<N.coup[1]?N.coup[0]*(1-fk/N.coup[1]):0,kk>=0&&kk<N.ko[1]?N.ko[0]*(1-kk/N.ko[1]):0,CFX.eclairLu()),N)}
 /* temps des cinématiques du Phare (s).
    in   : 13.8 s, celle de la maquette A16 (instants de la maquette, inchangés) ; le geste appris (CINE_P3.guard) et le titre restent ceux du jeu.
    p2   : passage forme I -> forme II, une seule scène : `fall` les pièces du Phare s'effondrent [début, étalement entre deux pièces, durée de chute] et restent au sol ;
