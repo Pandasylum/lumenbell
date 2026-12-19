@@ -324,7 +324,7 @@ function draw(t){
     if(ku<H0){shake=Math.max(...BIG.bind.map(b=>bmp(ku-b,.02,.2)*2.5))}
     else{const sg=E3(win(uu,RI,RI+.3))*(1-win(uu,.9,1.3)),kn=EIO(win(uu,1.2,2.9));P=lp(lp(P,PO.stagger,sg),PO.kneel,kn);P.eyes=1-win(uu,1.8,3.6)*.85;P.rg=(1-win(uu,0,.6))*.5;P.brk=true;
       shake=bmp(ku-H0,.03,.9)*10+bmp(ku-H0-.85,.04,.4)*5}}
-  else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P.rg=Math.max(rgm,.25)}
+  else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
   if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const play=!arr&&!f&&!ko;
   const lift=gather*(1-fall),feetY=lerp(GY,372,lift),sc=ko?lerp(.82,1,fall):arr?.88:lerp(.88,.82,lift),cxh=ko?lerp(CXc,700,fall):arr?CXc+480*(1-EIO(clp(ci/3.6*.9+.1,0,1))):CXc;

@@ -67,7 +67,7 @@ const toS=p=>[p[0]-STX,p[1]-STY];
 /* la souche, scène des sorts : les blessures qui restent (couronne, bras) sont ajoutées à la pose du sort */
 /* la souche vit (SP.p3a.life) : elle respire, son poids passe d'un poing sur l'autre, elle se penche dans chaque coup (hits) puis se rassied ;
    les poings posés au sol restent plantés dans le monde (le tronc bouge au-dessus d'eux, le coude suit par l'IK) */
-function stumpLife(S,A,T,lt,hits){const L=SP.p3a.life,b=Math.sin(T*L.br[0]),H=L.hit,R=L.rec;let dl=Math.sin(T*L.sway[0])*L.sway[1];
+function stumpLife(S,A,T,lt,hits){const L=SP.p3a.life,b=Math.sin(T*L.br[0]),H=L.hit,R=L.rec;let dl=Math.sin(T*L.sway[0])*L.sway[1];DY3.souche(S,A,T);
   for(const ti of hits||[])dl+=-H[3]*bump(lt,ti-H[0],ti-H[1],ti+H[2])+R[2]*bump(lt,ti+H[2],ti+R[0],ti+R[1]);
   const sx=1+b*L.br[2],sy=1+b*L.br[1],lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
   S.lean=lean;S.bs=[sx,sy];
@@ -84,7 +84,7 @@ function sceneStump(c,lt,T,o){o=o||{};const wd=GS().wd||{},A=o.A||armsRest(T);if
 const FEET=B3.LEGS;
 function gallop(ph,amp){const f={};[['fn',0],['ff',.5],['hn',.25],['hf',.75]].forEach(([k,o])=>{const a=(ph+o)*TAU,b=FEET[k].foot;f[k]=[b[0]+Math.sin(a)*amp,b[1]-Math.max(0,Math.cos(a))*amp*.9]});return f}
 /* le cerf : les blessures déjà reçues (poitrail ouvert, ramure fleurie puis brisée) s'ajoutent à la pose, sauf dans les rages et l'ultime qui les jouent eux-mêmes */
-function stag(c,o){if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
+function stag(c,o){o=DY3.cerf(o);if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
     o=Object.assign({},o,{pal:Math.max(o.pal||2,p4?4:p3?3:2),bloom:Math.max(o.bloom||0,p3?1:0),open:Math.max(o.open||0,p3?1:0),grow:Math.max(o.grow||0,p4?1:0),trail:Math.max(o.trail||0,p4?.6:0),antN:o.antN||(p4?ANT_REST:null)})}
   drawStag(c,stagPose(o))}
 

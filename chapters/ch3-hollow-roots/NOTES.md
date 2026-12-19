@@ -13,3 +13,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Checklis
 - 19 déc. Finition des boss (lot 8 VFX) : `25-boss-fin.js` (kit `FIN`, égaré, chef), retouche des sprites P3 (`decorate`). Voir docs/decisions/2026-12-19-boss-c3-finition.md.
 - 19 déc. Entrées, sorties, transitions des boss : `49-transitions.js` (kit `TRZ`), `FIN.egare` avec `o.mo` (0 = villageois, 1 = égaré), temps dans `06-tables.js`. Voir docs/decisions/2026-12-19-boss-c3-transitions.md.
 - 19 déc. Décor refait en volume et vivant : `13-decor.js` (`DV`, table `DV_T`, états par phase) ; `12-da.js` ne garde que les pièces validées (`DEC.kit`) et `BRANCH`. Voir docs/decisions/2026-12-19-decors-c3-vivants.md.
+- 19 déc. Pauses habitées et temps forts : table `DY3_T` (`06-tables.js`), module `DY3` (`26-fx.js`), accroches dans `bossOv`, `drawScene`, `D2.draw`, `stumpLife`, `stag`. La base de la souche ne bouge jamais. Voir docs/decisions/2026-12-19-c3-dynamique.md.
