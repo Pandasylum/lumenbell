@@ -17,13 +17,7 @@ function arrivalOf(i,t){let a;
   else{const A=P1.arrive;if(S.arr[i]<-50)return null;a={u:t-S.arr[i],wd:A.walk,wt:0,r:A.roots,g:A.grow,dx:120}}
   return a.u>=a.wd+a.wt+a.r+a.g?null:a}
 /* dessine le villageois de l'arrivée ; renvoie l'avancée de la croissance de l'égaré (0 : pas encore là) */
-function drawArrival(i,a,t){if(a.u<0)return 0;const Q=SL[i],vs=Q.s*1.25,x0=Q.x-10,v1=a.u-a.wd-a.wt,v2=v1-a.r,g=clp(v2/a.g,0,1);
-  if(a.u<a.wd){const q=clp(a.u/a.wd,0,1);villageois(X,x0+a.dx*(1-ez(q)),Q.y,vs,t,{k:i,ph:a.u*7,a:clp(a.u/.3,0,1)})}
-  else if(v2<0)villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:v1<0?0:ez(clp(v1/a.r,0,1)),grab:v1<0?0:.25*ez(clp(v1/a.r,0,1))});
-  else{if(g<1)villageois(X,x0,Q.y,vs*(1+.5*g),t,{k:i,ph:0,still:1,roots:1,a:1-ez(clp(g*1.6,0,1))});
-    puff(Q.x-30,Q.y,g,Q.s*1.2);puff(Q.x+10,Q.y,clp(g*1.2-.1,0,1),Q.s*.9);
-    X.save();X.globalCompositeOperation='screen';gl(X,Q.x-20,Q.y-120*Q.s,170*Q.s,'185,207,90',.6*bump(g,0,.25,1));X.restore()}
-  return v2<0?0:g}
+function drawArrival(i,a,t){return TRZ.arrival(i,a,t,{X,SL,villageois,puff})}   /* le villageois marche, s'arrête, puis se transforme à vue (49-transitions.js) */
 /* ---------- l'élan des lanceurs, la douleur des contres ---------- */
 function addO(ov,i,o){const p=ov[i]||(ov[i]={});for(const k in o){const v=o[k];if(v==null)continue;
   if(k==='raise'||k==='reach')p[k]=Math.max(p[k]||0,v);else if(k==='eyes')p[k]=Math.min(p[k]==null?1:p[k],v);else if(k==='lie'||k==='mouth'||k==='dx')p[k]=v;else p[k]=(p[k]||0)+v}}
@@ -56,7 +50,7 @@ function bossOv(t){const ov={};
   /* fin : l'onde du bouclier les repousse et les couche à son passage ; ils restent dans la mousse */
   if(S.mode==='ko'){const E=P1.end,u=t-S.koT;for(const i of IDS){const p=t-S.fall[i];
     if(u<E.boom){addO(ov,i,{bow:-.08*clp((u-E.channel)/.6,0,1),stag:u>E.channel?Math.sin(t*40+i)*1.5*clp((u-E.channel)/(E.boom-E.channel),0,1):0})}
-    else addO(ov,i,{dx:E.push*SL[i].s/1.3*ez(clp(p/.3,0,1)),lie:ezo((p-.1)/E.lie),eyes:.25,mouth:0,stag:p>0&&p<.35?Math.sin(p*60)*4*(1-p/.35):0})}}
+    else addO(ov,i,{dx:E.push*SL[i].s/1.3*ez(clp(p/.3,0,1)),lie:TRZ.lie(p,E.lie),eyes:TRZ.eyeOut(p),mouth:0,stag:p>0&&p<.35?Math.sin(p*60)*4*(1-p/.35):0})}}
   if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,b=bump(ct,I.hum[0],I.hum[1],I.hum[2]);addO(ov,LD,{raise:Math.max(RS0[LD],b),mouth:b>0?b:undefined});ov.rg=.6*bump(ct,I.hum[0]+.1,I.hum[1]+.1,I.hum[2]+.3);ov.tellK=bump(ct,I.hum[0]-1.3,I.hum[0]-1,I.hum[0]-.2)}
   else{ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0)}
   return ov}
@@ -67,14 +61,14 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
   const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
   for(const it of ord){if(it.fn){it.fn();continue}const i=it.i,Q=SL[i],o=ov[i]||{},lie=o.lie||0,a=arrivalOf(i,t);let gk=1;
     if(a){gk=drawArrival(i,a,t);if(gk<=0)continue}
-    const sk=lerp(.5,1,ez(gk));X.save();X.globalAlpha=ez(gk);X.translate(o.dx||0,o.dy||0);
+    const tz=!!a,sk=tz?TRZ.sk(gk):lerp(.5,1,ez(gk));X.save();if(!tz)X.globalAlpha=ez(gk);X.translate(o.dx||0,o.dy||0);
     HZ=clp((488-Q.y)/150,0,.9)*.55;
     el(Q.x-10,Q.y+3,58*Q.s*sk*(1+.5*lie),9*Q.s,'rgba(0,0,0,.55)');
     X.save();X.translate(Q.x+(o.stag||0),Q.y);X.scale(Q.s*SZ[i]*sk,Q.s*SZ[i]*sk);
     if(lie>0){const kn=clp(lie*2.2,0,1),tp=clp((lie-.35)/.65,0,1);X.scale(1,1-LIE_SQ*kn);X.rotate((i%2?1:-1)*-1.5*ezo(tp))}
     const raise=o.raise!=null?o.raise:Math.max(RS0[i],tellK*(i===LD?1:.55)+.55*rgE*(1-tellK*.2));
     X.translate(o.lung||0,0);
-    egareG({t,k:i,beat:Bt,mouth:o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,raise:lie?0:Math.min(1,raise),reach:lie?0:o.reach||0,spk:lie?clp(1-lie*1.4,.12,1):1,lie,bow:o.bow||0,nod:(o.nod||0)+lie*.5,eyes:o.eyes==null?1:o.eyes});
+    egareG({mo:tz?TRZ.mo(gk):null,t,k:i,beat:Bt,mouth:tz?TRZ.mouth(gk,Bt):o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,raise:lie?0:Math.min(1,raise),reach:lie?0:o.reach||0,spk:lie?clp(1-lie*1.4,.12,1):tz?TRZ.spk(gk):1,lie,bow:(o.bow||0)+(tz?TRZ.bow(gk):0),nod:(o.nod||0)+lie*.5,eyes:(o.eyes==null?1:o.eyes)*(tz?TRZ.eyes(gk):1)});
     X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,Q.y+4,70*Q.s*lie,8*Q.s,'rgba(60,92,42,'+.4*lie+')');X.restore()}}
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
@@ -336,7 +330,7 @@ const CTR={
 /* contre de rage de la phase I : charge sur la lanterne, ambre au sol jusqu'au meneur (pas à l'ultime), éclat et foudre sur lui ; t = s depuis le départ, hit = l'impact */
 function counterP1(u,L,ult){const Q=SL[LD],tgt=[Q.x-14,Q.y-200*Q.s],hit=ult?P1.end.boom:P1.riposte.hitRage,run=ult?P1.end.channel:BIGR.run;GF1.charge(X,u,L,run);
   if(!ult&&u>.3&&u<.75){const q=RGe((u-.3)/.45),a=[L[0]+10,HYF+4];amberLine(X,[a,[lerp(a[0],Q.x-40,q),HYF+4]],5,1)}
-  GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4);eclats(X,tgt[0],tgt[1],u-hit,26,[BK[2],BK[3],VE[2],AMB[2]],320,61,HYF+10)}
+  if(!ult){GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4)}if(!ult)eclats(X,tgt[0],tgt[1],u-hit,26,[BK[2],BK[3],VE[2],AMB[2]],320,61,HYF+10)}
 const BIGR={run:.7};   /* la charge de la lanterne : 0,7 s (comme P2.big.run, planche c3-rages) */
 /* ---------- cinématique de fin : le bouclier immense, canalisé puis qui explose ; ils tombent ; le glas ; le plan final ---------- */
 function drawEnd(t,L){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1(u,L,true);
@@ -422,12 +416,12 @@ function camOf(t){
   if(S.ph===3)return D3.cam(t);
   if(S.mode==='intro'&&S.ph!==2){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
     const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
-  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT,k=TRZ.camK(u);return k<=0?null:[lerp(1,1.45,k),lerp(480,HXF+40,k),lerp(270,HYF-90,k)]}   /* la caméra glisse vers la chute et revient, sans coupe */
   return null}
 function drawOver(t){
   if(S.ph===3){D3.over(X,t);return}
   if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
-  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.3*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
     if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
