@@ -209,12 +209,12 @@ function rDamage(k,c){
     R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();sOrbHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
-    tone(90,.6,'sawtooth',.14,-40);tone(1200,.3,'sine',.07,-600);
-    if(R.healed&&R.hornAt==null){R.hornAt=R.time;noise(.3,.22,5000,900);tone(900,.25,'square',.06,-600);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
+    snd('impact-lourd-c1',.9,{rate:.8});snd('tintement-c1',.5,{rate:1.8,layer:true});
+    if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
     if(R.bhp<=LB.BOSS_RULES.finalHp){
       if(!R.healed&&!DIFF.easy){ /* Facile : pas de seconde vie, la vraie fin suit directement (la fausse fin est supprimée, 1er novembre) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
-        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);noise(.6,.16,3200,500);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
+        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
         R.boss.s='heal';R.boss.t=0;say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
@@ -231,7 +231,7 @@ function rDamage(k,c){
      l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 48-p3-render.js). */
   const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : sur le marteau */
   if(k!=='bell'){qBurst(tg[0],tg[1],32,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);R.flash=.6;qRing(tg[0],tg[1])}else R.flash=Math.max(R.flash,.2);
-  if(k==='bell'){ringBell(.55);tone(70,.9,'sine',.12,-20)}
+  if(k==='bell'){ringBell(.55);snd('grondement-c1',.5,{layer:true})}
   else stoneHit();   /* contre du marteau (modèle) et de la chauve-souris : même recette de pierre */
   if(k!=='bell')qFlameBurst(tg[0],tg[1],1.2);
   if(R.bhp<=0){
@@ -245,13 +245,13 @@ function rCnStep(dt){
   const c=R.cn,b=R.boss,p=R.pl;c.t+=dt;
   const sp=R_CN[c.k];
   if(c.k==='bell'){
-    if(!c.d1&&c.t>=.1){c.d1=true;tone(1568,.5,'triangle',.06,0);tone(2093,.35,'sine',.035,0);tone(2637,.25,'sine',.02,0)}
+    if(!c.d1&&c.t>=.1){c.d1=true;snd('tintement-c1',.7,{rate:2})}
     if(!c.d2&&c.t>=sp.ring){c.d2=true;ringBell(.55);R.flash=.2}
   }
-  if(c.k==='plant'&&!c.pl&&c.t>=.3){c.pl=true;tone(160,.4,'sine',.1,-60);R.flash=.2}
+  if(c.k==='plant'&&!c.pl&&c.t>=.3){c.pl=true;snd('impact-lourd-c1',.7,{rate:.9});R.flash=.2}
   if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;snd('orbe',1,{rate:.85});R.flash=.2;const L=lant3();qRing(L[0],L[1])}
   if(c.k==='bolt'&&!c.rb&&c.t>=sp.ring){c.rb=true;ringBell(.32)}
-  if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;tone(55,.9,'sawtooth',.08,-15)}
+  if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;snd('grondement-c1',.9)}
   if(!c.hit&&c.t>=sp.hit){c.hit=true;rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
   if(c.t>=sp.end){R.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
@@ -271,7 +271,7 @@ function rBoss(dt){
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
-        while(R.bhp<1+n){R.bhp++;tone(260+R.bhp*55,.18,'triangle',.05,120)}
+        while(R.bhp<1+n){R.bhp++;snd('tintement-c1',.5,{rate:1+R.bhp*.12,layer:true})}
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
@@ -366,16 +366,16 @@ function rFinale(dt){
   at(FIN.jet+.55,'ml',()=>{anvil();thud(1.3);boom(.5,.14)});   /* la masse retombe au sol et y reste */
   at(FIN.saut[0],'sa',()=>whoosh(.7,.1,false));
   FIN.coupe.forEach((T,i)=>at(T+.07,'c'+i,()=>{thud(1);roar(true)}));
-  at(FIN.charge,'ch',()=>tone(200,1,'sawtooth',.06,600));
+  at(FIN.charge,'ch',()=>snd('souffle-c1',.9,{rate:.8}));
   at(FIN.coup,'co',()=>{thud(1.8);painCry(2.0,.2)});
   for(let i=0;i<5;i++)at(FIN.coup+.2+i*.2,'e'+i,()=>{boom(.6+.1*i,.12+.03*i);if(i===1||i===4)roar(true)});
   at(FIN.chute,'cl',()=>{boom(1.1,.12);whoosh(1,.07,false)});
   at(FIN.chute+.55,'im',()=>{boom(1.2,.22)});
   at(FIN.chute+1.55,'im2',()=>thud(.8));
-  at(FIN.faisc,'fn',()=>{tone(520,.8,'sine',.05,200);noise(.4,.08,1200,400);say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
+  at(FIN.faisc,'fn',()=>{snd('souffle-c1',.6,{rate:1.1});snd('tintement-c1',.6,{rate:1.4,layer:true});say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
   at(FIN.pierre,'pi',()=>painCry(2.6,.12));
   at(FIN.glas,'gl',()=>snd('glas'));
-  [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{tone(n,1.6,'sine',.05,0);if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
+  [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
   if(t>=FIN.fin){R.mode='space';R.st=0;R.cardAt=FIN.carte;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
     R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */

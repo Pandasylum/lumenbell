@@ -35,7 +35,7 @@ const SND_FX={
   shieldCharge:[['charge',.4,.8]],shieldBoom:[['explosion',.6],['bouclier-brise',.45]],knell:[['glas-court',.5],['clochette',.2,.8]],
   /* phase II : le chef plante son bâton, les égarés gémissent puis fusionnent ; la grande foudre ; la masse se déchire (fichiers de phase2/) */
   staff:[['baton-plante',.5]],mob:[['egares-gemissent',.45]],moan:[['egares-rales',.4,[.92,1.08]]],merge:[['fusion-egares',.55]],massTear:[['masse-dechire',.5]],kneel:[['chef-genoux',.45]],deep:[['sourd-profond',.4]],
-  thunder:[['foudre',.5],['tonnerre',.3,1,.12]],
+  thunder:[['foudre',.8],['tonnerre',.3,1,.12]],
   /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (27-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
      qui frappe la terre (slap : la ronce en colimaçon de la rage 1 sort), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],

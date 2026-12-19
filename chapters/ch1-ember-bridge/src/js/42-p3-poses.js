@@ -83,8 +83,8 @@ function bossPose3(){
         for(let i=0;i<5;i++){
           const L=bombL(i),T=L-.55,d=q-T;
           const b2=d<-.25?0:d<0?eo((d+.25)/.25):1-es(clamp01(d/.35));if(b2>u)u=b2;
-          if(q>=T&&!a['th'+i]){a['th'+i]=1;qBurst(x+30,DECK-390,12,['#bfeaff','#ffffff','#ff9a3c']);tone(110,.2,'sawtooth',.05,-40)}
-          if(q>=L&&!a['ld'+i]){a['ld'+i]=1;const P=bombPos(i);R.shake=reduce?0:Math.max(R.shake,4);tone(80,.2,'sine',.1,-30);qBurst(P[0],DECK-16,10,['#bfeaff','#ffffff'])}
+          if(q>=T&&!a['th'+i]){a['th'+i]=1;qBurst(x+30,DECK-390,12,['#bfeaff','#ffffff','#ff9a3c']);snd('fracas-c1',.5,{rate:1.1})}
+          if(q>=L&&!a['ld'+i]){a['ld'+i]=1;const P=bombPos(i);R.shake=reduce?0:Math.max(R.shake,4);snd('impact-lourd-c1',.6,{rate:1.1});qBurst(P[0],DECK-16,10,['#bfeaff','#ffffff'])}
         }
         o.hands=[rest[0],lerp2(rest[1],[x+50,DECK-395],u)];o.lean=-.05*u;
       }else if(a.h&&a.kind==='charge'){
@@ -97,7 +97,7 @@ function bossPose3(){
           o.lean=.14*(1-es(clamp01((q-1.5)/.4)));
           if(q>=1.65&&q<2.0)o.dy+=-16*es((q-1.65)/.35);
           else if(q>=2.0&&q<2.2)o.dy+=-16*(1-ei(clamp01((q-2.0)/.05)))+5*Math.sin(Math.PI*clamp01((q-2.05)/.15));
-          if(q>=2.05&&!a.stomped){a.stomped=true;R.shake=reduce?0:9;tone(70,.4,'sine',.14,-30);
+          if(q>=2.05&&!a.stomped){a.stomped=true;R.shake=reduce?0:9;snd('impact-lourd-c1',1,{rate:.8});
             for(let i=0;i<12;i++)R.steam.push({x:o.x+62+rand(-30,30),y:DECK-4,vx:rand(-90,90),vy:-rand(20,90),life:.7,max:.7,s:rand(10,20)})}
         }else if(q>=3.7){
           o.lean=0;
@@ -105,11 +105,11 @@ function bossPose3(){
         }
       }else if(K==='greatsword'||K==='sword2'){
         /* la pose du marteau est dans 46-p3-boss.js ; ici, seul le son de la charge avant l'explosion */
-        if(a.h&&a.kind==='greatsword'&&q>=3.35&&q<4.0&&!a.chg){a.chg=true;tone(160,.55,'sawtooth',.05,520)}
+        if(a.h&&a.kind==='greatsword'&&q>=3.35&&q<4.0&&!a.chg){a.chg=true;snd('souffle-c1',.6,{rate:.9})}
       }else if(a.kind==='avalanche'){
         const u=q<.25?eo(q/.25):1-es(clamp01((q-.45)/.4));
         o.hands=[rest[0],lerp2(rest[1],[x+50,DECK-395],u)];o.lean=-.05*u;
-        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);tone(110,.3,'sawtooth',.08,-40)}
+        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);snd('fracas-c1',.9,{rate:.85})}
       }else if(a.kind==='charge'){
         if(q<1.0){
           const u=clamp01(q/.35);
@@ -120,7 +120,7 @@ function bossPose3(){
           o.lean=.14*(1-es(clamp01((q-1.0)/.4)));
           if(q>=1.35&&q<1.7)o.dy+=-16*es((q-1.35)/.35);
           else if(q>=1.7&&q<1.9)o.dy+=-16*(1-ei(clamp01((q-1.7)/.05)))+5*Math.sin(Math.PI*clamp01((q-1.75)/.15));
-          if(q>=1.75&&!a.stomped){a.stomped=true;R.shake=reduce?0:9;tone(70,.4,'sine',.14,-30);
+          if(q>=1.75&&!a.stomped){a.stomped=true;R.shake=reduce?0:9;snd('impact-lourd-c1',1,{rate:.8});
             for(let i=0;i<12;i++)R.steam.push({x:o.x-62+rand(-30,30),y:DECK-4,vx:rand(-90,90),vy:-rand(20,90),life:.7,max:.7,s:rand(10,20)})}
           if(q>=2.0&&q<2.8&&!DIFF.easy){
             const u=q<2.3?eo((q-2.0)/.3):1-es(clamp01((q-2.6)/.2));

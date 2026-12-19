@@ -230,7 +230,7 @@ const BEL3=(()=>{
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}
 function ringBell(amp,v){
   v=v==null?1:v;R.bellAt=R.time;R.bellA=amp;(R.bellW=R.bellW||[]).push(R.time);if(amp>.4)R.bellW.push(R.time+.35);
-  tone(196,3.2,'sine',.16*v,0);tone(392,2.4,'sine',.08*v,0);tone(587,1.6,'triangle',.04*v,0);tone(784,1.1,'sine',.025*v,0);
+  snd('cloche-c1',v,{layer:true});
 }
 /* bouche de la cloche (pivot en BELL[1]-18, bord à 104 px grandeur maquette, réduit comme le beffroi) : départ des ondes */
 function bellMouth(){const a=bellAng(),l=104*DK.T.p3.recul.s;return[BELL[0]-Math.sin(a)*l,BELL[1]-18+Math.cos(a)*l]}

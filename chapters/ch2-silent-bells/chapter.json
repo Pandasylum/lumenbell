@@ -7,18 +7,28 @@
     "accroche": "commun",
     "allumage": "phase3",
     "ancien-rage": "phase2",
-    "ancre": "phase2",
+    "ancre": {
+      "fichier": "ancre-c2",
+      "groupe": "phase2"
+    },
     "anneau-tinte": "phase3",
     "armement": "commun",
     "atterrit": "commun",
     "bateaux": "intro",
-    "bloquer": "commun",
+    "bloquer": {
+      "fichier": "bloquer-c1",
+      "groupe": "commun"
+    },
     "bouclier-brise": "commun",
+    "bourdon-c2": "phase3",
     "braises": "phase3",
     "cale": "commun",
     "carillon": "commun",
     "cascade-cloches": "phase3",
-    "chaine": "commun",
+    "chaine": {
+      "fichier": "chaine-c1",
+      "groupe": "commun"
+    },
     "charge": "commun",
     "chute-bloc": "commun",
     "chute-siffle": "commun",
@@ -41,14 +51,26 @@
     "descente": "commun",
     "dissolution": "phase3",
     "echo": "commun",
-    "eclabousse": "commun",
+    "eclabousse": {
+      "fichier": "eclabousse-c2",
+      "groupe": "commun"
+    },
     "eclat": "commun",
-    "encaisser": "commun",
-    "esquiver": "commun",
+    "encaisser": {
+      "fichier": "encaisser-c1",
+      "groupe": "commun"
+    },
+    "esquiver": {
+      "fichier": "esquiver-c1",
+      "groupe": "commun"
+    },
     "etoiles": "phase3",
     "explosion": "commun",
     "flamme-baisse": "phase1",
-    "foudre": "commun",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "commun"
+    },
     "frappe": "commun",
     "garde-claque": "commun",
     "gerbe": "phase3",
@@ -119,14 +141,20 @@
     "scintille": "commun",
     "surcharge": "commun",
     "tonnerre": "commun",
-    "toucher": "commun",
+    "toucher": {
+      "fichier": "toucher-c1",
+      "groupe": "commun"
+    },
     "trainee-eau": "phase3",
     "trappe": "phase1",
     "veilleur-blocage": "commun",
     "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
-    "verre-brise": "commun",
+    "verre-brise": {
+      "fichier": "verre-brise-c23",
+      "groupe": "commun"
+    },
     "victoire": "commun",
     "voix-cri": "phase1",
     "voix-dernier": "phase1",
