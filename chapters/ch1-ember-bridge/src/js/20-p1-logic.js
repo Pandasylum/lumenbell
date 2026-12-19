@@ -9,8 +9,10 @@ function liftAmt(){
 }
 /* Le bouclier est levé (ou vient juste de retomber : grâce du geste, LB.HERO_T.block). */
 function blocked(){return stopsPf(G.pl)}
+/* Leçon du premier bloquer : Facile et Normal, premier essai de la phase, jamais en Épreuve ni à une reprise. */
+function LEARN_BLOCK(){return !DIFF.hard&&!RUN.on&&(tries[1]||0)<=1}
 function resolveStrike(){
-  const p=G.pl,b=G.boss;
+  const p=G.pl,b=G.boss;b.learn=false;
   const warded=blocked();
   if(warded&&b.dbl){ /* chaîne double : premier coup bloqué, le second arrive 0,5 s plus tard */
     b.dbl=false;b.sk=.32;
@@ -22,7 +24,7 @@ function resolveStrike(){
   b.dbl=false;b.sk=0;
   if(warded){
     if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK,[PX+16,DECK-80]); /* une attaque bloquée renvoie à ready, comme partout (décision du 28 octobre) */
-    if(b.combo)startComboFlame('head');else{b.s='rebound';b.t=0}
+    b.s='rebound';b.t=0;
     G.blocks++;G.hitstop=.08;G.flash=.35;G.shake=Math.max(G.shake,reduce?0:5);
     ring(BAR[0],BAR[1]);
     burst(BAR[0],BAR[1],26,['#bfeaff','#6fd3ff','#ffffff']);
@@ -54,22 +56,17 @@ function startAttack(){
   const kinds=['whip','sword','flame'];
   let k=a.last===''?'whip':kinds[Math.floor(Math.random()*3)];
   if(k===a.last&&a.n>=2){const o=kinds.filter(x=>x!==k);k=o[Math.floor(Math.random()*2)]}
-  /* Difficile : un crochet ou un marteau peut être suivi de souffles sans respiration ; le contre n'arrive qu'après les avoir bloqués. */
-  let combo=false;
-  if(DIFF.hard&&k!=='flame'){
-    const c=DIFF.chain.find(x=>G.bhp<=x[0]);
-    combo=!!c&&(a.plain>=2||Math.random()<c[1]);
-  }
+  const learn=a.last===''&&k==='whip'&&LEARN_BLOCK();   /* le tout premier coup du combat : il attend le blocage */
   a.n=(k===a.last)?a.n+1:1;a.last=k;
-  b.t=0;clearMods(b);b.combo=combo;
-  /* Difficile : « plain » compte les attaques simples d'affilée (crochet simple, souffle normal) pour que les variantes reviennent régulièrement. */
+  b.t=0;clearMods(b);b.learn=learn;
+  /* Difficile : « plain » compte les attaques d'affilée sans double lancer, pour qu'il revienne régulièrement. */
   const was=a.plain;
-  a.plain=(k==='sword'||combo)?0:was+1;
+  a.plain=was+1;
   if(k==='whip'){
     b.s='windup';snd('chaine');
     if(DIFF.hard&&(Math.random()<.5||was>=1)){b.dbl=true;dblTell()} /* chaîne double (garantie après une attaque « simple ») */
   }
-  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;G.sw.p3=false;snd('epee')}
+  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;snd('epee')}
   else{
     b.s='fl_in';snd('feu-preparation');
   }
@@ -91,21 +88,18 @@ function resolveSword(n){
   G.kick=warded?1:0;
   if(warded){
     blockSuccess(pt[0],pt[1]);
-    say([_('First','Premier'),_('Second','Second'),_('Third','Troisième')][n-1]+_(' hit blocked.',' coup bloqué.'));
+    say([_('First','Premier'),_('Second','Second')][n-1]+_(' hit blocked.',' coup bloqué.'));
   }else{
     G.php=Math.max(0,G.php-DMG_SWORD);G.grabs++;LB.feats.hit('sword');
     G.shake=reduce?0:13;G.hurt=.3;G.hitstop=.07;sHurt();
     burst(PX+10,DECK-70,16,['#ffc15a','#ff7a2b','#ffffff']);dust(PX,DECK);
-    LB.hero.hurt(p,99,{dur:n<(DIFF.hard?3:2)?T.hitSw:T.hitSwLast}); /* un coup suit : on se relève assez vite pour bloquer */
+    LB.hero.hurt(p,99,{dur:n<2?T.hitSw:T.hitSwLast}); /* un coup suit : on se relève assez vite pour bloquer */
     say(_(`Struck by the hammer.`,`Frappé par le marteau.`));
     if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
   }
-  const last=DIFF.hard?3:2;
   if(n===1){b.s='swgap';b.t=0}
-  else if(n<last){b.s='sw3g';b.t=0}
-  else if(G.sw.p1&&G.sw.p2&&(!DIFF.hard||G.sw.p3)){
-    if(b.combo)startComboFlame('orb');else startOrb();
-  }else{b.s='swrec';b.t=0}
+  else if(G.sw.p1&&G.sw.p2)startOrb();
+  else{b.s='swrec';b.t=0}
 }
 /* Combo bloqué : le Veilleur lance l'orbe de lumière. */
 function startOrb(){
@@ -124,27 +118,10 @@ function orbHit(){
   else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
 function dblTell(){snd('chaine',.7)}
-/* Après un crochet ou un marteau bloqué : deux souffles sans respiration ; le contre (pend) n'est donné qu'une fois les deux bloqués. */
-function startComboFlame(pend){
-  const b=G.boss,p=G.pl;
-  b.pend=pend;b.s='fl_in';b.t=0;b.fli=.35;b.dbf=true;b.second=false;
-  if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK,[PX+16,DECK-80]);
-  chainTell();
-  say(pend==='head'?_('Hit blocked. Flames follow!','Coup bloqué. Des souffles enchaînent !'):_('Combo blocked. Flames follow!','Combo bloqué. Des souffles enchaînent !'));
-}
-function chainTell(){snd('feu-annonce');G.flash=Math.max(G.flash,.2)}
 function resolveFlame(){
   const b=G.boss,p=G.pl;
   const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
   sSpell('breath');
-  if(warded&&b.dbf&&!b.second){ /* premier souffle bloqué : le second arrive 0,3 s plus tard */
-    b.second=true;b.s='fl_in';b.t=0;b.fli=.3;
-    blockSuccess(BAR[0],BAR[1]);chainTell();
-    say(_('Breath blocked. A second breath is coming!','Souffle bloqué. Un second souffle arrive !'));
-    return;
-  }
-  b.dbf=false;
-  b.pend=null;
   if(warded){
     blockSuccess(BAR[0],BAR[1]);
     p.s='dash';p.t=0;b.s='fl_stab';b.t=0;LB.feats.unlock('k-riposte');
@@ -169,9 +146,9 @@ function legHit(){
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
 }
-/* j = jet de feu, b = souffle, r = rocher. Normal : jets (+ rocher à 1 PV). Difficile : séquences propres à chaque rage. */
+/* j = jet de feu, b = souffle, r = rocher. Jets (+ rocher à 1 PV). Difficile : la 2e rage (lvl 6) glisse un souffle entre les jets (DIFFS.hard.fury2), au rythme des jets. */
 function furySeq(lvl){
-  if(DIFF.hard)return {5:'jjjjjj',6:'jjbbjj',1:'jjbbrrr'}[lvl].split('');
+  if(lvl===6&&DIFF.fury2)return DIFF.fury2.split('');
   return ('j'.repeat(DIFF.jets)+(lvl===1?'r':'')).split('');
 }
 function startFury(lvl){
@@ -195,7 +172,7 @@ function fyEnter(c){
   b.t=0;clearMods(b);
   if(c==='j')b.s=F.i?'fy_gap':'fy_t';
   else if(c==='r'){b.s='rk_t';b.rki=F.rocks++%RKX.length}
-  else{b.s='fl_in';b.fyb=true;b.fli=F.seq[F.i-1]==='b'?.3:.45;snd('feu-preparation')}
+  else{b.s='fl_in';b.fyb=true;snd('feu-preparation')}
 }
 function fyDone(){
   const F=G.fy;
@@ -259,7 +236,9 @@ function bossStep(dt){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
     case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('frappe')}break;
     case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('frappe')}break;
-    case 'strike':if(b.t>=(b.sk||T.strike))resolveStrike();break;
+    case 'strike':
+      if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   /* leçon du bloquer : le coup reste armé jusqu'à l'appui du joueur */
+      if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
     case 'release':if(b.t>=.6)toIdle();break;
@@ -268,9 +247,6 @@ function bossStep(dt){
     case 'swgap':if(b.t>=T.swgap){b.s='sw2w';b.t=0}break;
     case 'sw2w':if(b.t>=T.sw2w){b.s='sw2';b.t=0;snd('elan-masse')}break;
     case 'sw2':if(b.t>=T.sw2)resolveSword(2);break;
-    case 'sw3g':if(b.t>=T.sw3g){b.s='sw3w';b.t=0}break;
-    case 'sw3w':if(b.t>=T.sw3w){b.s='sw3';b.t=0;snd('elan-masse')}break;
-    case 'sw3':if(b.t>=T.sw3)resolveSword(3);break;
     case 'swrec':if(b.t>=T.swrec)toIdle();break;
     case 'orb':if(b.t>=T.cast+T.orb)orbHit();break;
     case 'fl_in':if(b.t>=(b.fli||T.fli)){b.s='fl_out';b.t=0;snd('feu-jet')}break;
