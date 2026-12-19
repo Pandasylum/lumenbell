@@ -23,7 +23,8 @@ const DV_T={
   owl:{x:203,y:163,blink:4.3,turn:.23,out:1.5,away:6.5,back:1.4},
   herbe:{f:1.1,amp:.16},mare:{n:4,v:7},luc:1,feuilles:7,pous:30,
   berceuse:1.8,pas:.45,cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},
-  ph:{1:{vent:1,brume:1,feuilles:1,nuage:1},2:{vent:1.7,brume:1.35,feuilles:2.2,nuage:1.5},3:{vent:1.3,brume:1.6,feuilles:1.4,nuage:1.9}}};
+  ph:{1:{vent:1,brume:1,feuilles:1,nuage:1},2:{vent:1.7,brume:1.35,feuilles:2.2,nuage:1.5},3:{vent:1.3,brume:1.6,feuilles:1.4,nuage:1.9}},
+  voile:[[700,392,680,250,.62,5],[560,270,380,400,.5,-4],[500,330,300,300,.4,3],[830,430,560,150,.5,7],[690,476,820,96,.5,-6],[640,452,560,70,.4,4]]};   /* phase III : brume pâle levée derrière la souche et le cerf, pour qu'ils se détachent (x, y, largeur, hauteur, opacité, dérive en px) */
 const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
 const poly=(c,pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
 const pth=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};
@@ -352,6 +353,7 @@ function draw(c,t,o){o=o||{};if(!L)build();lastT=t;const nb=!!o.noBoss,ph=(typeo
       c.fillStyle='rgba(255,226,150,'+f+')';c.beginPath();c.ellipse(x,y-18,1.8,4*f,Math.sin(t*5+i)*.15,0,TAU);c.fill();c.fillStyle='#fffbe6';c.fillRect(x-.5,y-19,1,2)});
     if(!o.noCortege)cortege(c,tr);
     if(!o.noSonneur)for(let n=0;n<5;n++){const u=((t/DV_T.berceuse)+n*.2)%1,nx=912+Math.sin(u*6+n)*19,ny=GY+52-61-u*95;c.fillStyle='rgba(234,244,186,'+(.75*(1-u))+')';c.beginPath();c.ellipse(nx,ny,4.4,3.1,-.5,0,TAU);c.fill();c.fillRect(nx+3.2,ny-15,1.6,15)}}
+  if(ph===3&&!nb){DV_T.voile.forEach(([x,y,w,h,a,dr],i)=>{c.globalAlpha=a;c.drawImage(L.mist,x-w/2+Math.sin(t*.11+i*1.9)*dr,y-h/2,w,h)});c.globalAlpha=1}
   /* air : poussières dans le clair de lune, feuilles qui tombent */
   const r=rn(99);for(let i=0;i<DV_T.pous;i++){const px=(r()*W+t*(4+r()*8))%W,py=(r()*GY+Math.sin(t*.7+i)*14+H)%GY,near=Math.max(0,1-Math.hypot(px-MOON[0],py-MOON[1])/420);c.fillStyle='rgba(226,230,180,'+(.1+.4*near)+')';c.fillRect(px,py,1.4,1.4)}
   const nf=rmV?0:Math.round(DV_T.feuilles*PH.feuilles);for(let i=0;i<nf;i++){const s=rn(300+i),x0=s()*W,sp=12+s()*10,u=((t*sp/600)+s())%1,x=x0+Math.sin(t*.9+i)*30+u*60*v,y=u*(GY+70)-30,a=t*2+i;
