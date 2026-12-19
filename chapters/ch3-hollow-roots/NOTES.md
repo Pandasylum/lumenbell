@@ -9,3 +9,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Checklis
 - Lot P2 (8 déc.) : `js/34-p2-boss.js`, `js/42-draw2.js`, SP.p2, sorts dans `30-p1.js` (branche S.ph===2), flux `72-flow.js`. Test : `tests/ch3-p2.js`. Décision : `docs/decisions/2026-12-08-c3-p2-agglomerat-en-jeu.md`.
 - 9 déc. 2026 : C3 lot 3 des bruitages : 16 sons, voix du chef (phase II et réveil de la phase III). Détail docs/decisions/2026-12-09-son-c3-voix.md.
 - 18 déc. Lot 11 : fichiers rangés dans l'ordre d'exécution (fiche CLAUDE.md), coupe P1 / P2, `70-texts`. Voir docs/decisions/2026-12-18-lot11-c3-deplacements.md.
+- 19 déc. Finition des boss (lot 8 VFX) : `25-boss-fin.js` (kit `FIN`, égaré, chef), retouche des sprites P3 (`decorate`). Voir docs/decisions/2026-12-19-boss-c3-finition.md.

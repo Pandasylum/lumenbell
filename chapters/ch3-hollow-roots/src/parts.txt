@@ -9,6 +9,7 @@ js/06-tables.js
 js/12-da.js
 js/20-p1-logic.js
 js/24-p1-boss.js
+js/25-boss-fin.js
 js/26-fx.js
 js/27-rages.js
 js/28-p1-render.js
