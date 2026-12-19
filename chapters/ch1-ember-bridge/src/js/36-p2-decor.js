@@ -299,6 +299,64 @@ const FDN=(()=>{const {TAU,rnd,P,B,lg,rect,poly}=DK,T=DK.T.p2.fond,VP=T.vp,LV=T.
     /* pied du mur : plinthe et ombre de contact sur les dalles */
     rect(c,-10,y1-16,x1+14,16,'#4c2238');rect(c,-10,y1-16,x1+14,1.5,'rgba(255,200,160,.4)');rect(c,-10,y1-1,x1+30,3,'rgba(8,2,12,.5)')}
 
+  /* ---------- rebord et appui du Veilleur (repère de l'écran). Dessus dallé en fuite, flanc éclairé par la lave, face maçonnée.
+     Le Veilleur se tient sur un tronçon du pont de la phase I : tablier dallé, bandeau, départ d'arche à claveaux, cassure en harpe, éboulis qui le relie au sol, dalles fendues sous lui,
+     pierre prise dans la lumière de la lave (flanc éclairé, face réchauffée par le bas). Planche validée le 19 décembre. ---------- */
+  function reb(){const E=QEDGE,F=QFLOOR,L=QLAKE,N0=F+40,V=[520,300],x0=QH[0]-52,x1=QH[0]+64,ty=QH[1]+44;
+    const fx=(x,y)=>V[0]+(x-V[0])*(y-V[1])/(N0-V[1]);
+    return LB.cacheLayer(W,H,c=>{const r=rnd(61);
+      const top=P('M-6 '+F+'H'+(E-4)+'L'+(E-22)+' '+N0+'H-6Z');c.fillStyle=lg(c,0,F,0,N0,[[0,'#6a3446'],[.3,'#4e2638'],[1,'#371a2a']]);c.fill(top);c.save();c.clip(top);
+      const rg=[F,F+7,F+16,F+27,N0];for(let j=0;j<4;j++){const y0=rg[j],y1=rg[j+1],pas=50+j*9;for(let x=-((j*31)%pas)-pas*4;x<E+pas*3;x+=pas){const a=fx(x,y0),b=fx(x+pas,y0),d=fx(x+pas,y1),e=fx(x,y1);
+          poly(c,[[a+1,y0+1],[b-1,y0+1],[d-1.5,y1-1],[e+1.5,y1-1]],['rgba(255,170,130,.08)','rgba(16,4,18,.2)','rgba(150,80,100,.1)','rgba(16,4,18,.06)'][r()*4|0]);c.strokeStyle='rgba(18,6,20,.6)';c.lineWidth=1+j*.25;c.beginPath();c.moveTo(a,y0);c.lineTo(e,y1);c.stroke()}
+        rect(c,-6,y1-1,E+20,1+j*.25,'rgba(18,6,20,.6)');rect(c,-6,y1+j*.25,E+20,1,'rgba(255,160,120,.14)')}
+      c.fillStyle=lg(c,90,0,E,0,[[0,'rgba(255,120,60,0)'],[1,'rgba(255,120,60,.26)']]);c.fillRect(90,F,E,N0-F);rect(c,-6,F,E,5,'rgba(10,2,14,.42)');
+      /* dalles fendues par la chute du tronçon */
+      c.strokeStyle='rgba(10,2,14,.7)';c.lineWidth=1.4;c.lineJoin='round';[[[x0+30,F+18],[x0-8,F+24],[x0-40,F+20],[x0-78,F+30]],[[x1-20,F+22],[x1+14,F+28],[x1+30,F+38]],[[x0+60,F+24],[x0+52,F+34],[x0+70,F+40]],[[x0-40,F+20],[x0-52,F+10],[x0-70,F+8]]].forEach(l=>{c.beginPath();l.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()});
+      c.strokeStyle='rgba(255,170,130,.22)';c.lineWidth=.8;c.beginPath();c.moveTo(x0+30,F+19.4);c.lineTo(x0-8,F+25.4);c.lineTo(x0-40,F+21.4);c.stroke();c.restore();
+      poly(c,[[E-22,N0],[E-4,F],[E-2,L+3],[E-16,H+6],[E-22,H+6]],'#9a4430');poly(c,[[E-22,N0],[E-4,F],[E-3,F+5],[E-20,N0+5]],'rgba(255,190,130,.6)');
+      rect(c,-6,N0,E-16,H+6-N0,'#24101e');let y=N0+5;for(let row=0;row<4;row++){let x=-r()*40;const h=11+r()*3;while(x<E-24){const w=Math.min(34+r()*40,E-22-x);c.fillStyle='rgba('+(r()<.5?'120,60,84':'8,2,12')+','+(.14+r()*.22)+')';c.beginPath();c.roundRect(x+1.5,y+1.5,w-3,h-3,3);c.fill();x+=w}y+=h}
+      rect(c,-6,N0,E-16,4,'#c06e6e');rect(c,-6,N0,E-16,1.5,'rgba(255,206,170,.6)');rect(c,-6,N0+4,E-16,2,'rgba(10,2,14,.55)');
+      c.fillStyle=lg(c,0,N0+6,0,H,[[0,'rgba(8,2,12,0)'],[1,'rgba(8,2,12,.6)']]);c.fillRect(-6,N0+6,E-16,H-N0);
+      /* ---- le tronçon du pont ---- */
+      const by=F+20,t0=ty-10,t1=ty+10,q=rnd(77);
+      c.fillStyle='rgba(10,2,14,.42)';c.beginPath();c.ellipse((x0+x1)/2-10,F+23,104,10,0,0,TAU);c.fill();
+      /* pierre tombée : bloc à facettes, dessus et côté lave éclairés */
+      const caillou=(x,yy,w,h,sd)=>{const k=rnd(sd),p=[[x-w,yy],[x-w*(.7+k()*.2),yy-h*(.5+k()*.3)],[x-w*.2,yy-h*(.9+k()*.2)],[x+w*(.4+k()*.3),yy-h*(.8+k()*.2)],[x+w,yy-h*(.2+k()*.3)],[x+w*.9,yy]];
+        poly(c,p,'#3c2036');poly(c,[p[1],p[2],p[3],[x+w*.1,yy-h*.45]],'#7e4a5a');poly(c,[p[3],p[4],p[5],[x+w*.1,yy-h*.45]],'#a3523e');poly(c,[p[0],p[1],[x+w*.1,yy-h*.45],p[5]],'#2c1428');c.strokeStyle='rgba(255,206,170,.45)';c.lineWidth=1;c.beginPath();c.moveTo(p[1][0],p[1][1]);c.lineTo(p[2][0],p[2][1]);c.lineTo(p[3][0],p[3][1]);c.stroke()};
+      /* éboulis derrière le tronçon (plus loin : plus petit, plus pâle) */
+      [[x0-30,F+8,13,12,3],[x1+26,F+9,10,9,4],[x0-58,F+7,8,7,5]].forEach(a=>caillou(...a));
+      /* flanc tourné vers la lave : c'est lui qui prend la lumière */
+      const fl=[[x1,t1],[x1+11,t0+1],[x1+12,by-14],[x1+2,by]];poly(c,fl,'#8e4238');c.save();c.beginPath();fl.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.clip();
+      c.fillStyle=lg(c,0,t0,0,by,[[0,'rgba(60,20,50,.45)'],[.5,'rgba(0,0,0,0)'],[1,'rgba(255,150,80,.45)']]);c.fillRect(x1,t0,14,by-t0);for(let yy=t1+30;yy<by-6;yy+=20)poly(c,[[x1,yy],[x1+11.5,yy-15],[x1+11.5,yy-13.5],[x1,yy+1.5]],'rgba(30,8,20,.5)');c.restore();rect(c,x1+10.6,t0+1,1.5,by-14-t0,'rgba(255,214,160,.6)');
+      /* face : cassure en harpe à gauche, départ d'arche (intrados) en bas à gauche */
+      const A0=[x0-6,t1+52],A1=[x0+44,t1+58],A2=[x0+48,by],arc=u=>qb(A0,A1,A2,u);
+      const face=new Path2D();face.moveTo(x1+2,by);face.lineTo(x1,t1);face.lineTo(x0,t1);[[x0-2,t1+12],[x0+7,t1+12],[x0+7,t1+32],[x0-6,t1+32]].forEach(p=>face.lineTo(p[0],p[1]));face.lineTo(A0[0],A0[1]);face.quadraticCurveTo(A1[0],A1[1],A2[0],A2[1]);face.closePath();
+      c.fillStyle=lg(c,0,t1,0,by,[[0,'#4a2a44'],[.55,'#42223a'],[1,'#532634']]);c.fill(face);c.save();c.clip(face);
+      assises(c,x0-8,t1+12,x1+3,by,20,24,46,q,{cl:'255,176,150',a:.11,j:.6});B(c,null,[x0,t1,x1-x0,by-t1],16,'rgba(255,160,130,.07)',19,1.5,40,5);
+      /* claveaux du départ d'arche, un à un */
+      for(let i=0;i<5;i++){const u0=i/5,u1=(i+1)/5,pt=u=>{const p=arc(u),e=arc(Math.min(1,u+.02)),f=arc(Math.max(0,u-.02)),dx=e[0]-f[0],dy=e[1]-f[1],l=Math.hypot(dx,dy)||1;return[p,[p[0]+dy/l*15,p[1]-dx/l*15]]},a=pt(u0),b=pt(u1);
+        poly(c,[a[0],b[0],b[1],a[1]],i%2?'#6a3c54':'#583048');c.strokeStyle='rgba(12,4,14,.65)';c.lineWidth=1.2;c.beginPath();c.moveTo(a[0][0],a[0][1]);c.lineTo(a[1][0],a[1][1]);c.lineTo(b[1][0],b[1][1]);c.stroke()}
+      /* la lumière de la lave monte sur la face, l'ombre reste côté mur */
+      c.fillStyle=lg(c,x0,0,x1,0,[[0,'rgba(7,0,18,.34)'],[.45,'rgba(7,0,18,0)'],[1,'rgba(255,130,70,.14)']]);c.fillRect(x0-10,t1,x1-x0+14,by-t1);
+      c.fillStyle=lg(c,0,by-60,0,by,[[0,'rgba(255,120,60,0)'],[1,'rgba(255,120,60,.2)']]);c.fillRect(x0-10,by-60,x1-x0+14,60);
+      /* fissure qui descend du tablier */
+      c.strokeStyle='#1d0c18';c.lineWidth=2;c.beginPath();c.moveTo(x1-29,t1);c.lineTo(x1-33,t1+18);c.lineTo(x1-25,t1+36);c.lineTo(x1-30,t1+58);c.stroke();c.strokeStyle='rgba(255,170,130,.25)';c.lineWidth=.8;c.beginPath();c.moveTo(x1-27.4,t1);c.lineTo(x1-31.4,t1+18);c.lineTo(x1-23.4,t1+36);c.stroke();
+      c.restore();
+      /* intrados de l'arche : liseré de braise comme sous le pont */
+      c.strokeStyle='rgba(255,150,90,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(A0[0],A0[1]);c.quadraticCurveTo(A1[0],A1[1],A2[0],A2[1]);c.stroke();
+      /* bandeau du pont sous le tablier (le rebord proche du pont de la phase I), cassé à gauche */
+      poly(c,[[x0-1,t1+2],[x1+2,t1+2],[x1+2,t1+11],[x0+3,t1+11],[x0+1,t1+7]],'#6a3e56');rect(c,x0+3,t1+11,x1-x0-1,2,'rgba(10,2,14,.5)');poly(c,[[x1+2,t1+2],[x1+13,t0+3],[x1+13,t0+12],[x1+2,t1+11]],'#b06050');
+      /* tablier : dalles du pont en fuite, lèvre claire ; le Veilleur s'y tient au milieu */
+      const dessus=[[x0,t1],[x0+9,t0],[x1+11,t0+1],[x1,t1]];poly(c,dessus,'#8a5260');c.save();c.beginPath();dessus.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.clip();
+      for(let i=1;i<4;i++){const xa=x0+i*29,xb=x0+9+i*29.6;c.strokeStyle='rgba(18,8,26,.55)';c.lineWidth=1.1;c.beginPath();c.moveTo(xa,t1);c.lineTo(xb,t0);c.stroke();if(i%2)poly(c,[[xa+1,t1],[xa+28,t1],[xb+28.6,t0],[xb+1,t0]],'rgba(255,196,180,.1)')}
+      rect(c,x0,t0+9,x1-x0+12,1,'rgba(18,8,26,.45)');c.fillStyle=lg(c,x0,0,x1,0,[[0,'rgba(7,0,18,.3)'],[1,'rgba(255,140,80,.16)']]);c.fillRect(x0,t0,x1-x0+12,20);c.restore();
+      poly(c,[[x0,t1],[x1,t1],[x1,t1-1.6],[x0+1,t1-1.6]],'rgba(255,214,180,.6)');poly(c,[[x1-40,t0+2],[x1-30,t0+2],[x1-34,t1-3]],'rgba(20,6,16,.35)');
+      /* éboulis sous l'arche et au pied : il relie le tronçon au sol */
+      [[x0+2,by-6,20,30,21],[x0+30,by-4,18,26,22],[x0-22,by+1,17,18,23]].forEach(a=>caillou(...a));
+      [[x0+20,by+4,15,16,11],[x0-4,by+7,13,13,12],[x0+46,by+6,10,10,13],[x0-40,by+8,11,9,14],[x0+18,by+9,8,6,15],[x1+16,by+3,7,6,16],[x1-8,by+7,6,5,17],[x0-58,by+8,6,5,18],[x1+34,by+10,5,4,19]].forEach(a=>caillou(...a));
+      /* poussière de pierre au pied */
+      c.fillStyle='rgba(150,96,110,.16)';c.beginPath();c.ellipse(x0+20,by+10,58,5,0,0,TAU);c.fill();
+    },LAYER)}
   function build(){const [e,c]=fdCalque();
     roche(c);nef(c);murFond(c);
     /* brume de chaleur entre le mur du fond et le reste : le lointain pâlit */
@@ -306,4 +364,4 @@ const FDN=(()=>{const {TAU,rnd,P,B,lg,rect,poly}=DK,T=DK.T.p2.fond,VP=T.vp,LV=T.
     passerelle(c);ateliers(c);
     c.fillStyle=lg(c,0,300,0,560,[[0,'rgba(170,92,120,0)'],[1,'rgba(236,146,108,.3)']]);c.fillRect(0,300,1230,260);
     lac(c);four(c);pont(c);voute(c);murGauche(c);return e}
-  return{build}})();
+  return{build,reb}})();
