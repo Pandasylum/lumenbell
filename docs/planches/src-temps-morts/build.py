@@ -1,4 +1,4 @@
-# Planche « Temps morts dans les sorts » (C2 et C3) : le vrai chapitre construit (site/chN/index.html = Avant) + patch-cN.py (l'Après, accroché dans la page) + bar.js (bandeau).
+# Planche « Temps morts dans les sorts » (C2 et C3) : le vrai chapitre construit (site/chN/index.html, où l'Après est codé) + patch-cN.py (sort forcé) + bar.js (bandeau : Avant = table creux à zéro).
 # Usage : python3 build.py [dépôt] [dossier de sortie] [--cap]   (--cap : horloge pas à pas et __ev pour capturer, jamais dans la planche livrée)
 import sys,pathlib,re
 a=[x for x in sys.argv[1:] if not x.startswith('--')];cap='--cap' in sys.argv

@@ -2,7 +2,7 @@
    Un bouton par sort concerné : le sort tourne en boucle (Normal ; « Difficile » = les versions longues). Avant / Après : bascule libre, à tout moment.
    Garde auto : la planche pare à ta place, pour regarder le boss. Sans mort : le Veilleur ne perd pas de vie ; le boss non plus (pas de rage). */
 (function(){
-  const VER='v1',C3=typeof DY3_T!=='undefined',TB=C3?DY3_T:DYN_T;let apres=true,immortel=true,auto=true,dur=false,cur=null,run=0;
+  const VER='v2',C3=typeof DY3_T!=='undefined',TB=C3?DY3_T:DYN_T;let apres=true,immortel=true,auto=true,dur=false,cur=null,run=0;
   try{LB.feats.unlock=LB.feats.award=LB.feats.won=LB.feats.lost=LB.feats.phase=LB.feats.spoil=()=>{}}catch(e){}
   const SORTS=C3?[[1,'promeneur','I Promeneur'],[1,'cortege','I Cortège'],[2,'marcheur','II Marcheur'],[3,'ports','III Porteurs'],[3,'ves','III Vesses'],[3,'ronde','III Ronde'],[3,'semis','III Semis']]
     :[[2,'surge','II Vague et poutre'],[2,'harpoon','II Harpon'],[3,'spike','III Pics du récif'],[3,'kwave','III Vague']];

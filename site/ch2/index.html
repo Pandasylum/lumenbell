@@ -2345,7 +2345,8 @@ function burst(x,y,n,col,spd,life,g){for(let i=0;i<n;i++){const a=Math.random()*
 
 function sched(list){const pat={ths:list,ok:true,perf:0,nReal:list.filter(t=>t.real!==false&&!t.hold).length};list.forEach(th=>{if(th.real===undefined)th.real=true;th.pat=pat;S.threats.push(th)});S.pat=pat;return pat}
 
-const DYN_T={k:1,lisse:.16,teinte:[110,[190,235],205],   
+const DYN_T={k:1,lisse:.16,
+  creux:{k:1,ancien:1.6,hale:.2,phare:1.5,sorts:['harpoon','wave','sweep','spike','kwave','bolt','chunk','whip','beam']},teinte:[110,[190,235],205],   
 
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
@@ -2358,12 +2359,16 @@ const DYN=(()=>{
   const cran=(t,L)=>{let v=0;for(const h of L){const u=t-h;if(u<=0)break;const r=u-.14;v+=r<0?(u/.14)*(u/.14):1+(r<.3?Math.sin(r*42)*.14*(1-r/.3):0)}return v/L.length};
   const claq=(t,L)=>{for(const h of L){const d=t-h-.14;if(d>=0&&d<.35)return 1-d/.35}return 0};
   let Sx=null,lt=0,k=0,t0=0,was=false,tour=0,hp=0,roar=null;
+  const creux=()=>{const Z=T.creux,p=S.pat;if(!(Z.k>0)||!p||!p.ok||p.ths.rage||Z.sorts.indexOf(p.ths.spell)<0)return 0;
+    if(S.phase===1)return gt-(S.dynCreux==null?-9:S.dynCreux)<.1?Z.ancien:0;
+    if(S.phase===3&&S.form!==2)return S.threats.some(th=>!th.done&&(th.k==='spike'||th.k==='kwave')&&!th.tide&&gt>=th.t0)?Z.phare:0;
+    return 0};
   function pas(){
     const dt=clamp(rt-lt,0,.05);lt=rt;
     if(Sx!==S){Sx=S;k=0;was=false;hp=S.bossHp;roar=S.roarT;TF.reset()}
-    const idle=S.mode==='play'&&!S.paused&&!S.pat&&!S.cnt&&!fixe()&&T.k>0;
+    const cz=S.mode==='play'&&S.pat?creux():0,idle=S.mode==='play'&&!S.paused&&(!S.pat||cz>0)&&!S.cnt&&!fixe()&&T.k>0;
     if(idle&&!was)t0=gt;was=idle;
-    k+=((idle?T.k:0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002)k=0;
+    k+=((idle?T.k*(S.pat?T.creux.k*cz:1):0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002)k=0;
     tour+=dt*T.voix.tour*k;
     if(S.mode==='play'||S.mode==='ko'){if(S.bossHp<hp){const c=bossCore();TF.coup(c.x-20,c.y,fixe())}if(S.roarT!==roar&&S.roarT!=null&&gt-S.roarT<.5)TF.rage()}
     hp=S.bossHp;roar=S.roarT}
@@ -3895,7 +3900,8 @@ function drawBoss1(){
   const hT=S.kingHitT==null?-1:gt-S.kingHitT,rk=hT>=0?keyK(hT,[[0,0],[.1,1],[.5,.55],[1.2,0]]):0,rf=hT>=0?keyK(hT,[[-.1,0],[0,1],[.8,0]]):0;
   S.kingHeart={x:X+sh-12,y:GY-192};S.kingTop={x:X+sh-36,y:GY-252};   // where the Watcher's light strikes: the heart (cage) and the head bell
   const LM=A.lame;ctx.save();if(rk||LM){ctx.translate(0,GY);ctx.rotate(.055*rk+(LM?LM.lean:0));ctx.translate(0,-GY)}
-  AN15.draw({rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:Math.max(LM?Math.max(rf,LM.coeur):rf,idle?DYN.ancien().coeur:0),bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(idle?DYN.ancien().bb:0),legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)+(idle?DYN.ancien().hr:0),fistH:LM?LM.h:null,
+  const hale=!!S.pat&&S.threats.some(t=>t.k==='hpOut'&&gt>=t.ti+DYN_T.creux.hale&&gt<=t.ret),dz=idle||hale;if(dz&&S.pat&&S.mode==='play')S.dynCreux=gt;
+  AN15.draw({rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:Math.max(LM?Math.max(rf,LM.coeur):rf,dz?DYN.ancien().coeur:0),bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(dz?DYN.ancien().bb:0),legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)+(dz?DYN.ancien().hr:0),fistH:LM?LM.h:null,
     onBack:A.onBack,noAnchor:!!S.noAnchor,omit:S.omit,bras:S.cineBras,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
     larm:A.larm||0,dth,chainOn:!!A.chain,thrown:thrown?{tip:{x:tip.x,y:tip.y-GY},a:ha}:null});
   if(AN15.CROWN.ok)S.clapTip={x:AN15.CROWN.x+X+sh,y:GY+AN15.CROWN.y};   // where the anchor really strikes (trail, warm rim)

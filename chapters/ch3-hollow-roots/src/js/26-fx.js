@@ -268,26 +268,38 @@ function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const
 /* ---------- pauses habitées et temps forts (table DY3_T, 06-tables.js) : dessin seul ; accroches dans 28-p1-render (bossOv, drawScene), 38-p2-render (draw), 48-p3-fx (stumpLife, stag) ---------- */
 const DY3=(()=>{
   const T=DY3_T,TF=LB.fx.temps(T.teinte),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
-  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false;
+  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false,c=0,cT=0,kk=0,mar=null;
+  /* creux d'un sort : le boss n'a aucun geste à faire pendant que son sort court (0 = aucun) */
+  function creux(t){const Z=T.creux;mar=null;if(!(Z.k>0)||S.mode!=='play'||S.cnt||S.roar||!S.ser||S.ser.rage||S.ser.fin||S.ser.fail||fixe())return 0;
+    if(S.ph===1){for(const th of S.th){if(th.res||th.ser!==S.ser||!(th.k==='vill'||th.k==='hid'))continue;if((th.learn||t>th.ti-P1.walk+Z.dep)&&t<th.ti-Z.fin&&(!mar||th.ti<mar.ti))mar=th}return mar?Z.bande:0}
+    if(S.ph===2){let st=-1,sp=null;for(const th of S.th){if(th.st==null||th.st>t)continue;if(th.st>=st){st=th.st;sp=th.sp}}
+      return (sp==='marcheur'||sp==='vfinal')&&t-st>Z.chefDe&&S.th.some(x=>x.st===st&&x.sp===sp&&!x.res&&t<x.ti-Z.fin)?Z.chef:0}
+    if(S.ph===3&&S.part!==2){let sp=null;for(const x of S.sps||[])if(x.ser===S.ser&&!x.cut&&x.st<=t&&(!sp||x.st>=sp.st))sp=x;if(!sp)return 0;const de=Z.soucheDe[sp.nm];
+      return de!=null&&t-sp.st>de&&S.ser.th.some(x=>!x.res&&x.sp===sp.nm)?Z.souche:0}
+    return 0}
   let rmAt=-9e9,rmV=false;const fixe=()=>{const n=performance.now();if(n-rmAt>1000){rmAt=n;rmV=!!(LB.motion&&LB.motion.reduced())}return rmV};   /* mouvement réduit : relu une fois par seconde, comme le décor */
   /* horloge : une fois par image ; nouvelle partie (autre état, ou horloge revenue en arrière) = remis à zéro */
-  function pas(t){if(St!==S||t<lt){St=S;lt=t;k=0;idT=0;hp=S.bossHp;rg=false;TF.reset()}
+  function pas(t){if(St!==S||t<lt){St=S;lt=t;k=0;c=0;cT=0;idT=0;hp=S.bossHp;rg=false;TF.reset()}
     const dt=Math.min(.05,t-lt);lt=t;const idle=S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&!fixe();
-    idT=idle?idT+dt:0;k+=((idle?T.k*sm(idT/T.monte):0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002&&!idle)k=0}
+    idT=idle?idT+dt:0;k+=((idle?T.k*sm(idT/T.monte):0)-k)*(1-Math.exp(-dt/T.lisse));if(k<.002&&!idle)k=0;
+    {const cz=creux(t);cT=cz>0?cT+dt:0;c+=((cz>0?T.creux.k*cz*sm(cT/T.creux.monte):0)-c)*(1-Math.exp(-dt/T.lisse));if(c<.002&&!(cz>0))c=0;kk=Math.max(k,c)}}
   const quel=()=>S.ph===3?(S.part===2?4:3):S.ph||1;
   function cam(c,t){pas(t);const f=fixe(),g=T.gerbe[quel()];
     if(S.bossHp<hp)TF.coup(g[0],g[1],f);hp=S.bossHp;
     const r=!!S.roar;if(r&&!rg)TF.rage();rg=r;
     TF.cam(c,HXF+(g[0]-HXF)*T.cam.vers,HYF-T.cam.haut,f)}
-  function bande(ov,t){if(k<=0||S.mode!=='play')return;const B=T.bande;
+  function bande(ov,t){if(kk<=0||S.mode!=='play')return;const B=T.bande,k=kk;
+    if(c>0&&mar){const M=T.creux.meneur,w=.5+.5*Math.sin(t*M.f);addO(ov,LD,{raise:c*M.raise*(.75+.25*w),reach:c*M.reach*w})}   /* le meneur fait signe au villageois d'avancer */
     for(const i of IDS){const w=Math.sin(t*B.f-SL[i].x*B.kx);addO(ov,i,{bow:k*(B.bow+B.onde*w),nod:k*B.nod*(.5+.5*Math.sin(t*B.f*.5-SL[i].x*B.kx+1))})}}
-  function chef(P,t){if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
+  function chef(P,t){const k=kk;if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
     const G=Object.assign({},I,{hip:[I.hip[0]+C.hip[0],I.hip[1]+C.hip[1]],lean:I.lean+C.lean,hd:I.hd+C.hd+C.tete*w,cape:C.cape*(.7+.3*w),sa:I.sa+C.sa,jaw:I.jaw+C.jaw});
     const j=P.jaw,Q=D2.lp(P,G,k);Q.jaw=j+C.jaw*k;return Q}
-  function souche(S2,A,t){if(k<=0)return;const Z=T.souche,w=.5+.5*Math.sin(t*Z.f);S2.vein=Math.max(S2.vein||0,k*Z.vein*(.6+.4*w));
+  function souche(S2,A,t){const k=kk;if(k<=0)return;
+    /* creux d'un sort : le poing libre se soulève un peu et se replante, lentement, doigts qui s'ouvrent (jamais un poing levé par le sort, ni la main enfoncée qui pousse un Porteur) */
+    if(c>0){const Q=T.creux.poing;for(const n of['L','R']){const a=A[n];if(!a||a.fi[1]<-20||a.dig>=1)continue;const v=Math.max(0,Math.sin(t*Q.f+(n==='L'?0:Math.PI)));a.fi=[a.fi[0]-c*Q.dx*v*(n==='L'?-1:1),a.fi[1]-c*Q.h*v*v];a.open=Math.min(1,(a.open||0)+c*Q.open*v)}}const Z=T.souche,w=.5+.5*Math.sin(t*Z.f);S2.vein=Math.max(S2.vein||0,k*Z.vein*(.6+.4*w));
     for(const n of['L','R']){const a=A[n];if(!a)continue;const v=.5+.5*Math.sin(t*Z.f+(n==='L'?0:Math.PI));   /* un bras après l'autre */
       a.dig=Math.max(a.dig||0,k*Z.dig);a.open=(a.open||0)-k*Z.open*v;a.el=[a.el[0],a.el[1]-k*(Z.coude[0]+Z.coude[1]*v)]}}
   function cerf(o){if(k<=0)return o;const Z=T.cerf,w=Math.sin(o.t*Z.f),e=Math.max(0,w);
     return Object.assign({},o,{neck:(o.neck||0)+k*Z.neck,head:(o.head||0)+k*(Z.head-Z.toss*e*e),drop:(o.drop||0)+k*Z.drop,bx:(o.bx||0)+k*Z.bx,ear:Math.max(o.ear||0,k*Z.ear),jaw:Math.max(o.jaw||0,k*Z.jaw*e),vein:Math.max(o.vein||0,k*Z.vein)})}
-  return{cam,bande,chef,souche,cerf,braises:c=>TF.braises(c)};
+  return{souffle:()=>c*T.creux.souffle,cam,bande,chef,souche,cerf,braises:c=>TF.braises(c)};
 })();

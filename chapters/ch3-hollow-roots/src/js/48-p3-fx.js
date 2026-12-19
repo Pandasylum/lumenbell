@@ -69,7 +69,7 @@ const toS=p=>[p[0]-STX,p[1]-STY];
    les poings posés au sol restent plantés dans le monde (le tronc bouge au-dessus d'eux, le coude suit par l'IK) */
 function stumpLife(S,A,T,lt,hits){const L=SP.p3a.life,b=Math.sin(T*L.br[0]),H=L.hit,R=L.rec;let dl=Math.sin(T*L.sway[0])*L.sway[1];DY3.souche(S,A,T);
   for(const ti of hits||[])dl+=-H[3]*bump(lt,ti-H[0],ti-H[1],ti+H[2])+R[2]*bump(lt,ti+H[2],ti+R[0],ti+R[1]);
-  const sx=1+b*L.br[2],sy=1+b*L.br[1],lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
+  const bk=1+DY3.souffle(),sx=1+b*L.br[2]*bk,sy=1+b*L.br[1]*bk,lean=(S.lean||0)+dl,c2=Math.cos(lean),s2=Math.sin(lean);
   S.lean=lean;S.bs=[sx,sy];
   for(const k of['L','R']){const a=A[k],pl=a?cl((a.fi[1]+80)/60,0,1):0;if(!pl)continue;   /* poing levé : il suit le corps (passage fondu entre 80 et 20 px du sol) */
     /* point du monde où le poing était posé (sans la vie), ramené dans le repère vivant : rotation inverse puis échelle inverse */
