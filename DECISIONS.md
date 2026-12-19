@@ -245,5 +245,6 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-19 · Boss du C3 : entrées, sorties et transitions refaites (métamorphose à vue des égarés, onde de choc sans foudre, masse en volume, cerf qui sort de la souche), validées sur planche : docs/decisions/2026-12-19-boss-c3-transitions.md
 - 2026-12-19 · Décors du C2 refaits en volume et vivants (salle des miroirs, cale, récifs), méthode du C1, validés sur planche : docs/decisions/2026-12-19-decors-c2-vivants.md
 - 2026-12-19 · Décors du C3 refaits en volume et vivants (un seul lieu qui change d'état par phase : parvis en fuite, tour à pans, village, muret, vie), validés sur planche : docs/decisions/2026-12-19-decors-c3-vivants.md
+- 2026-12-19 · VFX lot 8, boss du C1 et du C2 : le Colosse entre en cinq pas lourds, étoile et gros éclats retirés en P2, la Voix traverse le miroir et sa robe tombe à l'eau, nuit à la place du voile blanc dans les cinés du C2, validés sur planche : docs/decisions/2026-12-19-boss-c1-c2-vfx.md
 - 2026-12-19 · Bruitages du C1 en vrais enregistrements CC0 (8 sons, sans réverb, sous l'ambiance) : docs/decisions/2026-12-19-bruitages-c1-reels.md
 - 2026-12-19 · Fonderie (C1 P2) : flammes ajoutées retirées, mur du fond et four refaits en volume (nef, ateliers, haut fourneau), validés sur planche : docs/decisions/2026-12-19-fonderie-fond.md

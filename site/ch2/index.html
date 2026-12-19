@@ -1015,7 +1015,8 @@ function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o|
 let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cssText='position:fixed;inset:0;background:#05060b;opacity:0;pointer-events:none;z-index:9999';document.body.appendChild(vl)}return vl};
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
-return {flamme,fumee,braises,point,etincelle,rnd,cl,SCR,glide,arrive,leave};
+function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+return {flamme,fumee,braises,point,etincelle,nuit,rnd,cl,SCR,glide,arrive,leave};
 })();
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' ']};
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
@@ -6665,6 +6666,7 @@ function draw(){
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,bg2,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
+  cineNuit();
   if(S.cine)cineBoss();
   else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
     const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
@@ -6679,7 +6681,7 @@ function draw(){
   if(ph===1){CA.rim();finishFall()}
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
-  if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(gt-S.cine.t0,voicePos(0))}
+  if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(CV.tm(gt-S.cine.t0),voicePos(0))}
   if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
   if(ph===2){DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
@@ -6696,7 +6698,6 @@ function draw(){
   if(S.flashHit>0){ctx.fillStyle=`rgba(255,255,255,${S.flashHit})`;ctx.fillRect(0,0,W,H)}
   if(S.mode==='play'&&gt-S.roarT<.35){ctx.fillStyle=`rgba(230,250,245,${.3*(1-(gt-S.roarT)/.35)})`;ctx.fillRect(0,0,W,H)}
   const hk=gt-S.hurtT;if(hk<.3){ctx.fillStyle=`rgba(255,40,30,${.25*(1-hk/.3)})`;ctx.fillRect(0,0,W,H)}
-  if(S.mode==='ko'){const k=gt-S.koT;if(k<.5){ctx.fillStyle=`rgba(255,255,255,${.5*(1-k/.5)})`;ctx.fillRect(0,0,W,H)}}
 }
 
 const WX={
@@ -7650,7 +7651,8 @@ return(nom,i,t)=>{i=Math.max(0,Math.min(4,i|0));const c=ctx;c.save();   // t < 0
 return{intro:(i,t)=>(M||(M=bati()))('intro',i,t),outro:(i,t)=>(M||(M=bati()))('outro',i,t),free:()=>{M=null}}})();   
 const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,dim:3.8,dimD:1.1};
-const CINE_V={born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
+const CINE_NUIT={k:1.15,max:.62,rgb:'3,10,14',ko:[.5,.5],coup:[.55,.45]};
+const CINE_V={entree:{t0:2.2,hold:.6,loin:.34,pres:.66,cross:.6,teinte:.62},chute:{t0:3.45,d:1.25,plat:.13,large:.24,coule:[4.75,1.3,52],fin:6.2},born:{t:.9,step:.055,d:.8,go:2.4,goD:1.3},crack:{t:1.9,d:.5},lum:{t:1.2,d:1.2,off:.6},
   lit:{step:.07,d:.3,dimT:2.6,dimD:1,dim:.82,keep:.18},birth:{t:2.4,d:.7,from:.55},rings:{t:3.05,d:1.15},
   lag:{on:3.35,onD:.3,off:4.15,offD:.35,ripple:4.1,rippleD:.7},
   die:{t:3.9,step:.18,d:.28,off:.78,order:[6,10,12,9,1,11,5,4,7,0,8,13,3,2,14,15]},undo:{t:3.15,d:1.35,fadeT:3.5,fadeD:1,gone:3.2,goneD:1.4},ko:{blend:.45}};   // ko.blend: the Voice's pose at the final blow melts into the cinematic's over this time
@@ -7692,7 +7694,9 @@ const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/21474836
   function poussiere(c,x,y,k,w,seed){if(k<=0||k>=1)return;const r=rnd(seed);for(let i=0;i<9;i++){const s=(i/8-.5)*2,px=x+s*w*eo(k)+(r()-.5)*14,py=y-r()*16*k,rr=(8+r()*13)*(.4+eo(k)*.6);c.fillStyle=`rgba(${i%2?'112,150,148':'70,104,108'},${.7*(1-k)})`;c.beginPath();c.moveTo(px-rr,py);c.quadraticCurveTo(px-rr*.7,py-rr,px,py-rr*.8);c.quadraticCurveTo(px+rr*.8,py-rr*1.1,px+rr,py);c.closePath();c.fill()}}
   function foudre(c,x0,y0,x1,y1,w,a,seed){if(a<=0)return;const r=rnd(seed+1),n=7,pts=[];for(let i=0;i<=n;i++){const u=i/n,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,j=(i&&i<n)?(r()-.5)*44:0;pts.push([x0+dx*u-dy/l*j,y0+dy*u+dx/l*j])}
     c.save();c.globalAlpha*=a;c.lineJoin='miter';c.lineCap='butt';[[w*3.2,'rgba(255,214,110,.35)'],[w,GOR],[w*.42,CRM]].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()});c.restore()}
-  function eclair(c,a,col='220,250,255'){if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(${col},${a})`;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+  let ecl=0,eclN=0;
+  function eclair(c,a){if(a>eclN)eclN=a}   
+  function eclairLu(){const a=ecl;ecl=eclN;eclN=0;return a}
   function air(c,t){const r=rnd(8);for(let i=0;i<30;i++){const x=(r()*960+t*(3+r()*5))%960,y=60+(r()*360+t*5)%360;c.fillStyle=`rgba(200,255,236,${.1+r()*.25})`;c.fillRect(x,y,1.5,1.5)}}
   function fele(c,q,k){if(k<=0||!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.translate(0,30);
     const pts=[[2,-80],[10,-68],[22,-58],[16,-44],[30,-34],[24,-18],[36,-4]];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
@@ -7701,7 +7705,9 @@ const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/21474836
   function remanence(c,x,y,t){if(t<=0)return;const r=rnd(61);for(let i=0;i<150;i++){const d=r()*2.2,v=34+r()*62,u=t-d;if(u<=0)continue;const k=cl(u/4.6);if(k>=1)continue;
     const px=x+(r()-.5)*90+Math.sin(u*1.4+i)*16*k,py=y-v*u-(r()*14),w=cl(k*2.1),col=`${Math.round(lp(111,255,w))},${Math.round(lp(240,255,w))},255`;c.fillStyle=`rgba(${col},${(1-k)*.95})`;c.beginPath();c.arc(px,py,1+r()*2.4*(1-k*.5),0,TAU);c.fill();if(i%11===0)glow(c,px,py,14,col,.6*(1-k))}}
   function bandes(c,k){if(k<=0)return;c.fillStyle='#000';c.fillRect(0,0,W,52*k);c.fillRect(0,H-52*k,W,52*k)}
-  return{glow,etoile,eclats,poussiere,foudre,eclair,air,fele,remanence,bandes,rnd}})();
+  return{glow,etoile,eclats,poussiere,foudre,eclair,eclairLu,air,fele,remanence,bandes,rnd}})();
+function cineNuit(){const N=CINE_NUIT,fk=gt-(S.flashT||-9),kk=S.mode==='ko'?gt-S.koT:9;
+  LB.fx.nuit(ctx,Math.max(S.cine&&fk>=0&&fk<N.coup[1]?N.coup[0]*(1-fk/N.coup[1]):0,kk>=0&&kk<N.ko[1]?N.ko[0]*(1-kk/N.ko[1]):0,CFX.eclairLu()),N)}
 const CINE_PH={p2:{fall:[.3,.07,.55],push:[2.2,.7],haul:[3.0,3.2,3.45,3.7,3.95],snap:4.0,open:4.05,rise:[4.5,.9],pick:[5.6,.17,.25,.6],back:11.2,bars:[.5,.6]},
   out:{from:0,fade:.5,final:8}};   // from 0: the whole death of A12, the Watcher's lightning included (the real finish), starting from the Glas's ride
 const outMortLen=()=>12.3-CINE_PH.out.from;
@@ -7786,7 +7792,34 @@ function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c
 function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)return;const q=sg(t,L.ripple,L.rippleD);
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}
 function mix(a,b,k){const o=Object.assign({},b);for(const n of['bg','bd','serre','tete','buste','vent','choc','x','y'])o[n]=lerp(a[n]||0,b[n]||0,k);o.mains=k<.5?!!a.mains:b.mains;return o}
-return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
+function tm(t){const V=CINE_V.entree;if(t<V.t0)return t;const d=.2+V.hold;return t<V.t0+d?V.t0+(t-V.t0)*.2/d:t-V.hold}
+function glace(cx,cy,k){ctx.beginPath();OG.forEach((p,i)=>i?ctx.lineTo(cx+p[0]*k,cy+p[1]*k):ctx.moveTo(cx+p[0]*k,cy+p[1]*k));ctx.closePath()}
+function entree(t,vp,ox,oy){
+  const V=CINE_V.entree,B=CINE_V.birth,m=tm(t),cx=MX+ox,cy=MMY+oy;
+  lagSnap(m,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
+  fadeAll(.8*(1-clamp((m-2.4)/1.2,0,1)));
+  if(m<CINE_V.born.go+CINE_V.born.goD)mirrorBirth(m,ox,oy);
+  birthFx(m,ox,oy);
+  if(t<V.t0)return;
+  const ap=sm(sg(t,V.t0,.2+V.hold)),cr=sg(m,B.t,V.cross),P=pose('in',m),fp=facePos(P,vp),k2=cr>0?eout(cr):0;
+  const sc=cr>0?lerp(V.pres,1,k2):lerp(V.loin,V.pres,ap),ax=lerp(cx,fp.x,k2),ay=lerp(cy-22,fp.y,k2);   // in the glass her face is at the mirror's centre
+  if(cr>0&&once('b')){burst(cx,cy,60,'#e2d2ff',8,1.3,.12);S.shake=8}
+  ctx.save();
+  if(cr<1){glace(cx,cy,1+cr*cr*7);ctx.clip()}   // the glass cuts her out; the passage opens from the centre
+  S.vPose=P;ctx.save();ctx.translate(ax,ay);ctx.scale(sc,sc);ctx.translate(-fp.x,-fp.y);drawVoice(0,1,m<3.6&&cr>.5?1:0,0);ctx.restore();S.vPose=null;
+  const tn=V.teinte*(1-ap*.45)*(1-clamp(cr*2.2,0,1));
+  if(tn>0){ctx.fillStyle=`rgba(37,102,108,${tn})`;ctx.fillRect(cx-70,cy-140,140,260);
+    ctx.fillStyle=`rgba(214,250,238,${tn*.5})`;ctx.fill(P2(`M${cx-40} ${cy+70}L${cx-20} ${cy+70}L${cx+34} ${cy-96}L${cx+22} ${cy-104}Z`));ctx.fill(P2(`M${cx+6} ${cy+92}L${cx+14} ${cy+92}L${cx+50} ${cy-30}L${cx+46} ${cy-40}Z`))}
+  ctx.restore()}
+function chute(t,vp,PU){
+  const V=CINE_V.chute;if(t>=V.fin)return;
+  const f=sg(t,V.t0,V.d),e=f*f,s=eio(sg(t,V.coule[0],V.coule[1]));
+  ctx.save();ctx.beginPath();ctx.rect(-40,-200,W+80,GY+200);ctx.clip();
+  ctx.translate(vp.x,GY+s*V.coule[2]);ctx.scale(1+V.large*e,1-(1-V.plat)*e);ctx.rotate(-.05*Math.sin(f*Math.PI));ctx.translate(-vp.x,-GY);
+  S.vPose=PU;drawVoice(0,1,0,0);S.vPose=null;ctx.restore();
+  const q=(t-(V.t0+V.d*.86))/1.5;
+  if(q>0&&q<1){ctx.lineWidth=2;ctx.strokeStyle=`rgba(200,250,240,${.6*(1-q)})`;for(let i=0;i<3;i++){const r=60+q*150+i*24;ctx.beginPath();ctx.ellipse(vp.x,GY+3,r,r*.1,0,0,TAU);ctx.stroke()}}}
+return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm,tm,entree,chute}})();
 const CA=(()=>{
 const TAU=Math.PI*2,sm=k=>k*k*(3-2*k),sg=(t,a,d)=>clamp((t-a)/d,0,1),rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const DX=-32;   // the maquette's hall is 32 px to the right of the game's (its Watcher stands at 262, the game's at HX)
@@ -7932,16 +7965,9 @@ const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10
 function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
-  cineSfx(t,ph+':'+k);
+  cineSfx(ph===2&&k==='in'?CV.tm(t):t,ph+':'+k);   
   if(ph===2&&k==='in'){
-    const vp=voicePos(0),B=CINE_V.birth,fp=CV.facePos(CV.pose('in',B.t),vp),ox=vp.x-684,oy=(vp.y+VOICE_ART.oy-95*VOICE_ART.s)-122;
-    CV.lagSnap(t,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
-    fadeAll(.8*(1-clamp((t-2.4)/1.2,0,1)));
-    if(t<CINE_V.born.go+CINE_V.born.goD)CV.mirrorBirth(t,ox,oy);
-    CV.birthFx(t,ox,oy);
-    if(t>=B.t){if(once('b')){burst(vp.x,fp.y,60,'#e2d2ff',8,1.3,.12);S.shake=8}
-      const app=CV.sm(CV.sg(t,B.t,B.d)),P=CV.pose('in',t),kk=B.from+(1-B.from)*app;
-      S.vPose=P;ctx.save();ctx.translate(vp.x,vp.y+18);ctx.scale(kk,kk);ctx.translate(-vp.x,-(vp.y+18));drawVoice(0,app,t<3.6?1:0,0);ctx.restore();S.vPose=null}
+    const vp=voicePos(0);CV.entree(t,vp,vp.x-684,(vp.y+VOICE_ART.oy-95*VOICE_ART.s)-122);
     return}
   if(ph===2&&k==='out'){
     const vp=voicePos(0);
@@ -7981,7 +8007,7 @@ function cineBoss(){
         ctx.strokeStyle=`rgba(180,140,255,${.7*(1-q)})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx,fy,q*480,0,Math.PI*2);ctx.stroke();glow(fx,fy,260*(1-q*.5),'rgba(220,250,255,.9)',1-q);ctx.restore()}
       CV.sparks(fx,fy,q,90,9,420,'235,248,255');CV.sparks(fx,fy,q,60,11,300,'180,140,255');
       const U=CINE_V.undo,e=eio(clamp((t-U.gone)/U.goneD,0,1)),PU=CV.pose('out',t);S.noFace=true;
-      if(t<U.fadeT+U.fadeD){S.vPose=PU;ctx.save();ctx.globalAlpha=1-CV.sm(CV.sg(t,U.fadeT,U.fadeD));drawVoice(0,1,0,0);ctx.restore();S.vPose=null}
+      CV.chute(t,vp,PU);   // lot 8: the empty robe falls on the water like cloth, then sinks (no fade)
       if(e>.6)ell(vp.x,GY+2,80*e,7,`rgba(200,190,220,${.35*(1-clamp((t-5.4)/1,0,1))})`)}
     if(boom){const q=lanternPos(t,fx,fy);if(q.splash&&once('splash')){burst(q.x,GY,26,'#cff7ef',5,.7,.35);S.ripT=gt;S.ripX=q.x}
       ctx.save();ctx.globalAlpha=1-.3*(q.sub||0);keeperLantern(q.x,q.y,q.a,t);ctx.restore();if(S.ripT)CV.sparks(S.ripX,GY,gt-S.ripT,24,3,120,'207,247,238')}
@@ -8032,9 +8058,7 @@ function cineBoss(){
 }
 function cineOverlay(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
-  const fk=gt-(S.flashT||-9);if(fk<.45&&!(ph===3&&k==='in'&&t>1.5&&t<11.5))fadeAll((LB.motion.reduced()?.25:.55)*(1-fk/.45),'235,245,255');   // mouvement réduit : flash adouci (moitié), pas supprimé
-  if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
-  if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
+  if(ph===2&&k==='in')title(CV.tm(t),3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
   if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));

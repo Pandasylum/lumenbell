@@ -187,6 +187,8 @@ function qCnStep(dt){
   if(!c.hit&&c.t>=sp.hit){c.hit=true;qDamage(c.k)}
   if(c.t>=sp.end){if(c.rg)Q.rend=c.rg;Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
+/* coup final : taille des trois éclats (ils restent sur le torse : on voit le Colosse se briser, rien n'est caché) */
+const FIN2={eclat:[.4,.09]};
 function qFinalStep(c){
   const chest=[Q.bx-20,Q.by-4];
   if(!c.a&&c.t>=.15){c.a=true;snd('orbe')}
@@ -202,7 +204,7 @@ function qFinalStep(c){
   }
   [1.95,2.55,3.15].forEach((tt,i)=>{
     if(!c['e'+i]&&c.t>=tt){
-      c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:1+i*.45});
+      c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:FIN2.eclat[0]+i*FIN2.eclat[1]});
       Q.flash=.75;Q.shake=reduce?0:14+i*4;Q.hitstop=.06;
       qBurst(chest[0],chest[1],30,['#ffffff','#fff2b8','#bfeaff']);
       tone(120+i*40,.6,'sine',.12,-60);tone(700+i*150,.5,'sine',.06,500);

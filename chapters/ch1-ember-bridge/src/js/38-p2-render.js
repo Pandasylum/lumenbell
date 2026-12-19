@@ -435,7 +435,6 @@ function fdBossFx(P,X0,Y0,s,tt){
     const t=Q.t,sp=1-eo(clamp01(t/2.0));
     if(sp>.03)for(let i=0;i<10;i++)COLFX.flamme(ctx,cx+(i-5)*22+Math.sin(tt*9+i)*6,cy-70-i*34*sp,16,(60+50*sp),(i%2?6:-6),tt*13+i,sp*(1-i/12));
     [.9,1.25,1.7,2.25].forEach((b,k)=>{const u=(t-b)/.45;if(u>0&&u<1&&!reduce)COLFX.eclats(ctx,cx,LV,u*.5,10,['#ff9a35','#8a4c4a'],200,41+k,LV+4,420)}); /* chaque battement soulève des braises */
-    if(t>=1.35&&t<1.85){const u=(t-1.35)/.5;COLFX.etoile(ctx,cx,cy,170*(1-u*.7),14,.2,'rgba(255,214,110,.6)',.4);COLFX.etoile(ctx,cx,cy,80*(1-u),14,.5,'#fffbea',.4)}
     if(t>=2.0&&t<2.9&&!reduce){COLFX.eclats(ctx,QH[0]-10,QH[1]+46,t-2.0,16,['#8a4c4a','#3c1e30','#ff9a35'],190,31,QH[1]+50,420);fdPuff(ctx,QH[0]+10,QH[1]+46,t-2.0,6,23)}
   }
   if(Q.mode==='lake'){
