@@ -26,5 +26,7 @@ Décision de Kevin du 19 décembre 2026, sur proposition (état des lieux lu dan
 - C2, Facile : aucun allègement propre aujourd'hui. À proposer.
 - Par boss : trier les ajouts du Difficile (à garder, à simplifier, à retirer) selon la règle de modération. Liste à valider par Kevin avant tout code.
 
-## 4. Question ouverte
-- Option « Aide visuelle » (`LB.help`, `LB.cue` : barre ou cercle au-dessus du Veilleur, proposée à la 3e défaite en Facile). Elle contredit « aucun repère sur le Veilleur » (`docs/PRINCIPES.md`). Retrait proposé, pas encore tranché.
+## 4. Aide visuelle : gardée, adaptée à chaque sort
+- L'option « Aide visuelle » (`LB.help`, `LB.cue`) reste disponible en Facile et en Normal, décochée par défaut, verrouillée en Difficile et en Épreuve (règle du 4 novembre inchangée).
+- Elle doit être adaptée à chaque sort : le repère dit le bon geste (bloquer, esquiver, tenir, relâcher, rester en place) et le bon instant pour ce sort. Recensement sort par sort aux trois chapitres à proposer avant tout code.
+- C'est la seule exception à « aucun repère sur le Veilleur » (`docs/PRINCIPES.md`) : un choix du joueur, jamais actif d'office.
