@@ -11,8 +11,14 @@
     "anneau-tinte": "outro",
     "armement": "commun",
     "baton-plante": "phase2",
-    "bloquer": "commun",
-    "bois-craque": "phase1",
+    "bloquer": {
+      "fichier": "bloquer-c1",
+      "groupe": "commun"
+    },
+    "bois-craque": {
+      "fichier": "bois-craque-c3",
+      "groupe": "phase1"
+    },
     "bouclier-brise": "commun",
     "bougie-allume": "outro",
     "bougie-eteinte": "intro",
@@ -58,7 +64,10 @@
     "egares-rage": "commun",
     "egares-rales": "phase2",
     "egares-soupirent": "phase1",
-    "encaisser": "commun",
+    "encaisser": {
+      "fichier": "encaisser-c1",
+      "groupe": "commun"
+    },
     "endormi": "commun",
     "epine-lance": "commun",
     "epine-plante": "commun",
@@ -66,15 +75,24 @@
     "etincelle": "outro",
     "explosion": "commun",
     "foret-vent": "intro",
-    "foudre": "commun",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "commun"
+    },
     "fusion-egares": "phase2",
     "gerbe-pose": "intro",
     "glas-court": "commun",
     "graine": "commun",
     "grondement": "commun",
     "haut-fait": "commun",
-    "liane-claque": "commun",
-    "liane-fouet": "commun",
+    "liane-claque": {
+      "fichier": "liane-claque-c3",
+      "groupe": "commun"
+    },
+    "liane-fouet": {
+      "fichier": "liane-fouet-c3",
+      "groupe": "commun"
+    },
     "liane-sol": "commun",
     "livre-glace": "outro",
     "masse-dechire": "phase2",
@@ -120,7 +138,10 @@
       "fichier": "musique-c3-p3-4",
       "groupe": "phase3"
     },
-    "pas-feuilles": "commun",
+    "pas-feuilles": {
+      "fichier": "pas-feuilles-c3",
+      "groupe": "commun"
+    },
     "poing-sol": "phase3",
     "porteur-marche": "phase3",
     "racines": "commun",
@@ -132,20 +153,29 @@
     "rose-eclat": "commun",
     "rose-lance": "commun",
     "scintille": "commun",
-    "souche-craque": "phase3",
+    "souche-craque": {
+      "fichier": "souche-craque-c3",
+      "groupe": "phase3"
+    },
     "souche-fend": "phase3",
     "souche-jaillit": "phase3",
     "souche-rugit": "phase3",
     "sourd-profond": "phase2",
     "tonnerre": "commun",
-    "toucher": "commun",
+    "toucher": {
+      "fichier": "toucher-c1",
+      "groupe": "commun"
+    },
     "tour-lumiere": "outro",
     "transformation": "intro",
     "veilleur-blocage": "commun",
     "veilleur-chute": "commun",
     "veilleur-touche": "commun",
     "vent-froid": "outro",
-    "verre-brise": "commun",
+    "verre-brise": {
+      "fichier": "verre-brise-c23",
+      "groupe": "commun"
+    },
     "vesse-eclat": "phase3",
     "vesse-geante": "phase3",
     "villageois-tombe": "commun",

@@ -291,7 +291,7 @@ function bossStep(dt){
       if(!F.a&&b.t>=.5){
         F.a=true;G.shake=reduce?0:8;G.flash=.35;
         dust(PX,DECK);burst(PX,DECK,24,['#ffffff','#fff2b8','#bfeaff']);
-        tone(110,.5,'sine',.12,-50);tone(700,.6,'sine',.06,500);
+        snd('impact-lourd-c1',.9,{rate:.85});snd('tintement-c1',.6,{rate:1.3,layer:true});
       }
       if(!F.b&&b.t>=1.1){
         /* gros impact : le rayon explose sur le torse du Colosse, qui recule sous le choc */
