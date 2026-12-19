@@ -554,9 +554,11 @@ function drawHits2(){
         ctx.save();ctx.fillStyle=red?'rgba(255,45,40,'+al+')':'rgba(255,150,50,'+al+')';ctx.beginPath();ctx.moveTo(x-12,26);ctx.lineTo(x+12,26);ctx.lineTo(x,52);ctx.closePath();ctx.fill();ctx.restore();
       }
     }else if(h.k==='fire'){
-      /* boule de feu (Difficile) : même style que les tornades, aplats découpés */
-      if(d<-.32||d>.04)continue;
-      const u=clamp01((d+.32)/.32),s0=[Q.bx-62,Q.by-98],e0=[QH[0]+26,QH[1]-2],pos=lerp2(s0,e0,u);
+      /* boule de feu (Difficile) : même style que les tornades, aplats découpés ; annoncée à la gueule (FEU.tell) par une étoile qui grandit, puis vol (FEU.fly) */
+      if(d<-(FEU.tell+FEU.fly)||d>.04)continue;
+      const s0=[Q.bx-62,Q.by-98];
+      if(d<-FEU.fly){const g=clamp01((d+FEU.tell+FEU.fly)/FEU.tell);COLFX.etoile(ctx,s0[0],s0[1],10+36*g,10,tt*7,'#ff9a35',.5);COLFX.etoile(ctx,s0[0],s0[1],(10+36*g)*.5,8,-tt*9,'#ffe08a',.55);continue}
+      const u=clamp01((d+FEU.fly)/FEU.fly),e0=[QH[0]+26,QH[1]-2],pos=lerp2(s0,e0,u);
       for(let i=5;i>=1;i--){const q=lerp2(s0,e0,Math.max(0,u-i*.06));ctx.fillStyle='rgba(255,150,50,'+(.34-i*.05)+')';ctx.beginPath();ctx.arc(q[0],q[1],15-i*2,0,6.283);ctx.fill()}
       colGlow(ctx,pos[0],pos[1],40,'255,170,80',.6);
       COLFX.flamme(ctx,pos[0]+8,pos[1]+4,14,38,-10,tt*14);
