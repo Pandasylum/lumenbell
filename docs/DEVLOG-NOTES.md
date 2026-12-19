@@ -262,3 +262,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II plus vivant sans être plus dur : entre deux séries, la Voix glisse vers le Veilleur, l'Ancien se remonte cran par cran, les tentacules du Phare ondulent et la Sans-Fond respire.
 - Chapitre II : la caméra se resserre quand un contre touche le boss et pendant un cri de rage, comme au Chapitre I.
 - Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.
+- Chapitre III, Difficile : même rythme et mêmes séries que le Normal ; chaque boss garde un seul piège de plus (graines des égarés, relâche piégée du chef, vesse géante de la souche, essaim du cerf).
