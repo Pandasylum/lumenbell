@@ -267,3 +267,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I : le tout premier coup du Colosse (Facile et Normal) reste levé tant que tu n'as pas bloqué ; plus de piège pour apprendre le bouclier.
 - Chapitre I, Difficile : le Colosse frappe au même rythme qu'en Normal. Ce qui change : moins de vie, une fenêtre plus courte, deux rages, le double lancer de chaîne sur le pont, et une boule de feu annoncée à la gueule qui vient parfois conclure un sort à la Fonderie et au Clocher.
 - Chapitre I, Facile : au Clocher, le Colosse se relève aussi, pour une seconde partie aux séries allégées.
+- Menus C1/C2 : plus de décalage de 1 à 2 px sous charge (test menu-layout attend la fin du fondu).
