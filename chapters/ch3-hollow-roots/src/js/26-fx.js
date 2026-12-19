@@ -37,9 +37,6 @@ function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.strokeStyle=
 const HITG=.14,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp(d/HITG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]};
 function missFx(c,p,d,cols,seed){if(d<0)return;impactV(c,hitGlide(p,d),d,cols,seed)}
 function impactV(c,p,d,cols,seed){if(d<0)return;if(d<.2){star(c,p[0],p[1],46*(1-d*3),8,.3,cols[0],.4);star(c,p[0],p[1],22*(1-d*4),8,.7,'#fffbea',.4)}eclats(c,p[0],p[1],d,16,cols,240,seed,HYF+4)}
-/* le halo qui se referme sur le Veilleur : il atteint le bord du dôme à l'instant où il faut relâcher */
-function closingRing(c,A,tau){const w=A-tau;if(w<0||w>1.5)return;const r=DOMER+150*ez(w/1.5),al=(1-w/1.5)*.9+.1;
- c.save();for(const [lw,col] of [[7,'rgba(255,190,80,'+.25*al+')'],[2.6,'rgba(255,214,120,'+.85*al+')'],[1,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.arc(HXF,HYF,r,Math.PI,0);c.stroke()}c.restore()}
 /* l'effet du relâcher : le dôme s'ouvre en croissants d'ambre qui poussent doucement */
 function relFx(c,tau,t0){const d=tau-t0;if(d<0||d>.7)return;const u=d/.7;
  c.save();c.globalAlpha=1-u;c.strokeStyle='rgba(255,214,120,.9)';c.lineWidth=5*(1-u)+1;c.beginPath();c.arc(HXF,HYF,DOMER+40*u,Math.PI,0);c.stroke();c.restore();

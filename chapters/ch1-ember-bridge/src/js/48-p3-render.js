@@ -351,10 +351,8 @@ function drawHints3(){
   if(!LB.help.on()||R.mode!=='play')return;
   const a=R.atk,p=R.pl;
   if(a&&p.s!=='counter'){
-    const h=a.hits.find(x=>!x.done);
-    if(h){
-      LB.cue(ctx,{x:PX,y:DECK-206,cx:GUARD[0],cy:GUARD[1],r:60,tt:h.at-a.t,act:HD('block').act,easy:DIFF.easy});
-    }
+    const A=HD('block').act;   /* la frise : toute la série (LB.cue.track) */
+    LB.cue.track(ctx,PX,DECK-LB.CUE_T.y,a.hits.filter(x=>!x.done).map(h=>cueTap(h.at-a.t,A)),A,false);
   }
   LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération sous les pieds : repère d'aide, jamais rouge (la lanterne l'est) */
 }
