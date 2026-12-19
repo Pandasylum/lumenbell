@@ -17,7 +17,7 @@ function drawAura3(o,t){
    (cris, secousses, vapeur) et donne les mains des attaques absentes de la maquette. Les blessures de la seconde vie sont les fissures peintes du COLOSSE. */
 function drawBoss3(){
   const ob=bossPose3(),t=R.time;
-  const o=col3Pose(ob);
+  const o=DYN.garde(col3Pose(ob));
   if(R.mode==='intro')col3Warm(ctx);
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
   const fm=(o.face||1)*(o.etr||1);   /* pivot du coup de queue : retourné en miroir (face -1), écrasé en largeur (etr) */
@@ -362,6 +362,7 @@ function renderR(){
   ctx.clearRect(0,0,W,H);
   ctx.save();
   if(R.shake>0&&!reduce)ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
+  DYN.cam(R,3);
   r3Background();
   r3Ground();
   drawBellWaves();
@@ -374,6 +375,7 @@ function renderR(){
   drawHints3();
   drawFx2();drawPfx();
   BEL3.neige(ctx,reduce?0:R.time);
+  DYN.braises();
   ctx.restore();
   BEL3.vig(ctx);
   fxBlesse(R.hurt);

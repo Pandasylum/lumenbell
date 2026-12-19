@@ -249,3 +249,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-19 · Bruitages du C1 en vrais enregistrements CC0 (8 sons, sans réverb, sous l'ambiance) : docs/decisions/2026-12-19-bruitages-c1-reels.md
 - 2026-12-19 · Fonderie (C1 P2) : flammes ajoutées retirées, mur du fond et four refaits en volume (nef, ateliers, haut fourneau), validés sur planche : docs/decisions/2026-12-19-fonderie-fond.md
 - 2026-12-19 · Sorts restants du C2 et du C3 (éclats de miroir de la Voix en verre peint, bras-racines de la rage de la masse en volume, ronces du Semis), validés sur planche : docs/decisions/2026-12-19-sorts-restants.md
+- 2026-12-19 · C1 plus dynamique sans être plus dur : pauses habitées, pause du pont à 0,8-1,4 s en Facile et Normal, temps forts communs (caméra, gerbe de braises), le Colosse pousse le geyser au Clocher ; pauses habitées et temps forts pour tous les chapitres : docs/decisions/2026-12-19-c1-dynamique.md
