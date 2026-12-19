@@ -526,22 +526,74 @@ LB.help=(()=>{
 })();
 LB.helpOffer=()=>LB._('Enable visual help',"Activer l'aide visuelle");
 
-/* ---------- LB.cue : repère d'aide (décision n° 8 du 28 octobre : celui du Chapitre I) ----------
-   Normal et Difficile : barre au-dessus de la tête, orange à l'approche, bleue pendant la fenêtre d'action ; Facile : cercle
-   qui se resserre autour du Veilleur pendant la fenêtre. LB.cue(ctx, {x, y, cx, cy, r, tt, act, easy}) : x, y = barre (centre,
-   haut) ; cx, cy, r = cercle (rayon à l'ouverture) ; tt = temps jusqu'à l'impact ; act = durée de l'action. Le Chapitre II garde
-   ses aides propres : demi-cercle des faisceaux (hold), pointillé des reflets (fake). Table LB.CUE_T. */
-LB.CUE_T={lead:.8,bar:{w:68,h:6},shrink:20,open:'#6fd3ff',near:'rgba(255,122,43,.85)',ring:'rgba(111,211,255,.9)'};
-LB.cue=function(ctx,o){const T=LB.CUE_T,tt=o.tt,act=o.act;
-  if(!o.easy){if(tt>0&&tt<=act+T.lead)LB.cue.bar(ctx,o.x,o.y,tt<=act?tt/act:1-(tt-act)/T.lead,tt<=act);return}
-  if(tt<=act&&tt>0){ctx.strokeStyle=T.ring;ctx.lineWidth=3;ctx.beginPath();ctx.arc(o.cx,o.cy,o.r-T.shrink*(1-tt/act),0,6.283);ctx.stroke()}};
-LB.cue.bar=function(ctx,cx,y,k,open){const T=LB.CUE_T,w=T.bar.w,h=T.bar.h,x=cx-w/2;
-  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x-1,y-1,w+2,h+2);
-  ctx.fillStyle=open?T.open:T.near;ctx.fillRect(x,y,w*(k<0?0:k>1?1:k),h)};
-/* cercle d'approche (phase I du Chapitre I) : orange qui se resserre, puis bleu lumineux pendant la fenêtre */
-LB.cue.ring=function(ctx,cx,cy,r,open){const T=LB.CUE_T;
-  ctx.save();ctx.lineWidth=open?5:3;ctx.strokeStyle=open?T.open:T.near;if(open){ctx.shadowColor=T.open;ctx.shadowBlur=12}
-  ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke();ctx.restore()};
+/* ---------- LB.cue : repère d'aide, la frise (décision docs/decisions/2026-12-19-aide-visuelle-frise.md ; planche docs/planches/aide-visuelle-c1|c2|c3.html) ----------
+   Une seule pièce pour tous les chapitres, dessinée seulement quand LB.help.on(). Une frise au-dessus du Veilleur : les marques glissent
+   de la droite vers l'aiguille, toute la série est visible d'avance. Chaque marque dit le geste : éclat plein = appuyer (bloquer, esquiver) ;
+   éclat puis lame = tenir tant que la lame passe l'aiguille ; lame puis étoile = relâcher à l'étoile ; éclat creux = ne rien faire.
+   La dalle claire à droite de l'aiguille = la fenêtre du geste (plus large en Facile).
+   LB.cue.track(ctx, cx, y, marks, act, held) : cx = centre, y = haut de la frise ; marks = [{a, b, g, w}] : a = secondes avant le début du geste,
+   b = avant sa fin (a = b pour un appui), g = 'tap' | 'hold' | 'rel' | 'still', w = fenêtre propre (s, sinon act) ; act = fenêtre du geste ;
+   held = le Veilleur tient. Rendu : monture taillée, éclats à facettes (assise, masse, touche), liseré, aucun halo. Table LB.CUE_T (y = hauteur au-dessus des pieds). */
+LB.CUE_T={lead:1.35,L:190,h:12,pad:36,tail:.22,cap:9,capIn:11,fade:.18,y:208,skew:5,
+  pale:'#fff3d6',paleLo:'#d9c08e',still:'#8f88a8',lis:'rgba(255,226,190,.55)'};
+LB.cue=(()=>{
+  const T=LB.CUE_T;let P=null;
+  const cl=(v,a,b)=>v<a?a:v>b?b:v;
+  const rgb=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+  const mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+  const pal=()=>{if(P)return P;const cs=getComputedStyle(document.documentElement),g=(n,d)=>{const v=(cs.getPropertyValue(n)||'').trim();return /^#[0-9a-f]{3,6}$/i.test(v)?rgb(v):rgb(d)};
+    const w=g('--ward','#ffc15a'),n=g('--night','#0b0d16'),m=g('--matter','#2a2740');
+    return P={w:mix(w,n,0),wLo:mix(w,n,.45),wHi:mix(w,[255,255,255],.5),
+      bed:mix(m,n,.72),bedHi:mix(m,n,.35),bedLo:mix(n,[0,0,0],.35),zone:mix(m,[255,255,255],.16),zoneIn:mix(w,m,.55)}};
+  /* formes taillées */
+  const para=(c,x,y,w,h,k)=>{c.beginPath();c.moveTo(x+k,y);c.lineTo(x+w+k,y);c.lineTo(x+w-k,y+h);c.lineTo(x-k,y+h);c.closePath()};
+  const gem=(c,x,y,r,lo,mid,hi)=>{const q=r*.7;
+    c.fillStyle=lo;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+q,y);c.lineTo(x,y+r);c.lineTo(x-q,y);c.closePath();c.fill();             /* assise */
+    c.fillStyle=mid;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+q,y);c.lineTo(x,y+r*.3);c.lineTo(x-q,y);c.closePath();c.fill();          /* masse */
+    c.fillStyle=hi;c.beginPath();c.moveTo(x,y-r);c.lineTo(x-q,y);c.lineTo(x-q*.2,y-r*.1);c.closePath();c.fill()};                      /* touche, côté lanterne */
+  const burst=(c,x,y,r,lo,mid,hi)=>{const st=(R,f)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?R*.34:R*(i%4?0.8:1);c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fill()};
+    st(r+2,lo);st(r,mid);c.fillStyle=hi;c.beginPath();c.moveTo(x,y-r);c.lineTo(x-r*.24,y-r*.24);c.lineTo(x-r*.8,y);c.lineTo(x,y);c.closePath();c.fill()};
+  /* marks : [{a, b, g, w}] a = secondes avant le début du geste, b = avant sa fin (a = b pour un appui), g = tap | hold | rel | still, w = fenêtre (s) */
+  function track(c,cx,y,marks,act,held){
+    const C=pal(),v=(T.L-T.pad)/T.lead,x0=cx-T.L/2,xl=x0+T.pad,xr=x0+T.L,h=T.h,my=y+h/2,k=T.skew;
+    const M=marks.filter(m=>m.b>-T.tail&&m.a<T.lead).sort((p,q)=>p.a-q.a);if(!M.length)return;
+    const pt=m=>m.g==='rel'?m.b:m.a;
+    const nx=M.find(m=>pt(m)>=0&&m.g!=='still')||M[0],w=nx.w||act,zw=Math.min(w*v,T.L-T.pad);
+    const inZ=M.some(m=>m.g!=='still'&&pt(m)>=0&&pt(m)<=(m.w||act));
+    const first=Math.min(...M.map(m=>m.a)),last=Math.max(...M.map(m=>m.b));
+    const al=cl((T.lead-first)/T.fade,0,1)*cl((last+T.tail)/T.fade,0,1);
+    c.save();c.globalAlpha=al;
+    /* la monture : pierre sombre en biseau, bouts en pointe, assise dessous, liseré dessus */
+    c.fillStyle=C.bedLo;c.beginPath();c.moveTo(x0-10,my+1);c.lineTo(x0+k,y-2);c.lineTo(xr+k,y-2);c.lineTo(xr+10,my+1);c.lineTo(xr-k,y+h+3);c.lineTo(x0-k,y+h+3);c.closePath();c.fill();
+    para(c,x0,y,T.L,h,k);c.fillStyle=C.bed;c.fill();
+    c.save();para(c,x0,y,T.L,h,k);c.clip();
+    c.fillStyle=C.bedHi;c.fillRect(x0-k,y,T.L+2*k,3);                                           /* touche haute */
+    for(let i=0;i<7;i++){const tx=x0+12+i*27+(i%2)*6;c.fillStyle=i%3?'rgba(255,255,255,.05)':'rgba(0,0,0,.22)';c.fillRect(tx,y+3+(i%3)*2,9+(i%2)*5,1.5)}   /* touches de pinceau */
+    /* la fenêtre du geste : dalle plus claire, s'allume quand une marque y entre */
+    para(c,xl,y+1,zw,h-2,k*.8);c.fillStyle=inZ?C.zoneIn:C.zone;c.fill();
+    c.restore();
+    c.fillStyle=T.lis;para(c,x0,y,T.L,1.2,0);c.fill();                                           /* liseré clair, bord tourné vers la lanterne */
+    /* les bandes de tenue : une lame mate, assise dessous, liseré dessus */
+    for(const m of M){if(m.g!=='hold'&&m.g!=='rel')continue;
+      const xa=Math.max(xl+m.a*v,x0+3),xb=Math.min(xl+m.b*v,xr-2);if(xb<=xa)continue;const live=m.a<=0&&m.b>=0&&held;
+      c.fillStyle=live?T.paleLo:C.wLo;para(c,xa,my-3.5,xb-xa,7,2);c.fill();
+      c.fillStyle=live?T.pale:C.w;para(c,xa+.8,my-3.5,xb-xa,4.5,1.3);c.fill();
+      c.fillStyle=live?'#fff':C.wHi;para(c,xa+1.6,my-3.5,xb-xa,1.2,.4);c.fill()}
+    /* le trait : une aiguille taillée, pointe en bas */
+    c.fillStyle=C.bedLo;c.beginPath();c.moveTo(xl-4.5,y-8);c.lineTo(xl+4.5,y-8);c.lineTo(xl+4.5,y-3);c.lineTo(xl,y+h+6);c.lineTo(xl-4.5,y-3);c.closePath();c.fill();
+    c.fillStyle=T.paleLo;c.beginPath();c.moveTo(xl-2.5,y-6.5);c.lineTo(xl+2.5,y-6.5);c.lineTo(xl+2.5,y-3);c.lineTo(xl,y+h+3);c.lineTo(xl-2.5,y-3);c.closePath();c.fill();
+    c.fillStyle=T.pale;c.beginPath();c.moveTo(xl-2.5,y-6.5);c.lineTo(xl,y-6.5);c.lineTo(xl,y+h+3);c.lineTo(xl-2.5,y-3);c.closePath();c.fill();
+    /* les marques */
+    const edge=x=>cl((xr-x)/18,0,1);
+    for(const m of M){const t=pt(m),x=xl+t*v;if(x>xr+4)continue;
+      const f=t<0?cl(1+t/T.tail,0,1):edge(x),zin=t>=0&&t<=(m.w||act);if(f<=0||x<x0-2)continue;
+      c.globalAlpha=al*f;const r=zin?T.capIn:T.cap;
+      if(m.g==='still'){gem(c,x,my,T.cap+1.5,C.bedLo,C.bedLo,C.bedLo);gem(c,x,my,T.cap-1,C.bed,C.bed,C.bedHi);          /* creux : la pierre évidée, un filet froid */
+        c.strokeStyle=T.still;c.lineWidth=1.3;c.beginPath();c.moveTo(x,my-T.cap);c.lineTo(x+T.cap*.7,my);c.lineTo(x,my+T.cap);c.lineTo(x-T.cap*.7,my);c.closePath();c.stroke();continue}
+      if(m.g==='rel'){if(zin)burst(c,x,my,r+1,C.bedLo,T.pale,'#fff');else burst(c,x,my,r+1,C.bedLo,C.w,C.wHi)}
+      else{gem(c,x,my,r+2.2,C.bedLo,C.bedLo,C.bedLo);if(zin)gem(c,x,my,r,T.paleLo,T.pale,'#fff');else gem(c,x,my,r,C.wLo,C.w,C.wHi)}}
+    c.restore()}
+  return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
    Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd,
