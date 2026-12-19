@@ -265,3 +265,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.
 - Chapitre I : le tout premier coup du Colosse (Facile et Normal) reste levé tant que tu n'as pas bloqué ; plus de piège pour apprendre le bouclier.
 - Contre : la gerbe d'étincelles prend la couleur du chapitre (braise au C1, écume bleutée au C2, sève verte au C3).
+- Chapitre I, Difficile : le Colosse frappe au même rythme qu'en Normal. Ce qui change : moins de vie, une fenêtre plus courte, deux rages, le double lancer de chaîne sur le pont, et une boule de feu annoncée à la gueule qui vient parfois conclure un sort à la Fonderie et au Clocher.
+- Chapitre I, Facile : au Clocher, le Colosse se relève aussi, pour une seconde partie aux séries allégées.
