@@ -1,4 +1,5 @@
 # Planche « décors vivants du C2 » : le vrai Chapitre II construit (site/ch2/index.html = Avant) + les fichiers NN-*.js (Après) + bar.js (bandeau).
+# Les décors sont en jeu depuis la PR 384 (17-decors.js) : la planche se construit sur le site d'avant cette PR.
 # Usage : python3 build.py [dépôt] [sortie] [--cap]   (--cap : horloge pas à pas et __ev pour capturer, jamais dans la planche livrée)
 import sys,pathlib
 a=[x for x in sys.argv[1:] if not x.startswith('--')];cap='--cap' in sys.argv
