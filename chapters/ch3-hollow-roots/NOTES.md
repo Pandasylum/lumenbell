@@ -11,3 +11,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Checklis
 - 18 déc. Lot 11 : fichiers rangés dans l'ordre d'exécution (fiche CLAUDE.md), coupe P1 / P2, `70-texts`. Voir docs/decisions/2026-12-18-lot11-c3-deplacements.md.
 - 18 déc. 2026 : écorce, épine, liane, ronce du sentier (phase I) et ronces de la masse, ronce jetée, fouet, boule (phase II) redessinés dans la DA du bois (RONCE_FX et brin(), 26-fx.js), décision docs/decisions/2026-12-18-sorts-decor-c3.md. Aucun timing changé.
 - 19 déc. Finition des boss (lot 8 VFX) : `25-boss-fin.js` (kit `FIN`, égaré, chef), retouche des sprites P3 (`decorate`). Voir docs/decisions/2026-12-19-boss-c3-finition.md.
+- 19 déc. Décor refait en volume et vivant : `13-decor.js` (`DV`, table `DV_T`, états par phase) ; `12-da.js` ne garde que les pièces validées (`DEC.kit`) et `BRANCH`. Voir docs/decisions/2026-12-19-decors-c3-vivants.md.
