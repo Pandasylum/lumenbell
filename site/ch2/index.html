@@ -1016,20 +1016,20 @@ let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cs
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
-const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90}};
-function temps(){const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9;
+const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   
+function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v==='number'?v:Math.round(v[0]+(v[1]-v[0])*u);const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9;
   return {
     reset(){tc=tr=-9;P.length=0},
     coup(x,y,fixe){if(!(TEMPS.k>0))return;tc=now();if(fixe)return;const g=TEMPS.gerbe;
       for(let i=0;i<g.n;i++){const an=-Math.PI*(.12+.76*Math.random()),v=g.v[0]+(g.v[1]-g.v[0])*Math.random();
-        P.push({x:x+(Math.random()-.5)*50,y:y+(Math.random()-.5)*60,vx:Math.cos(an)*v+g.vent,vy:Math.sin(an)*v,t0:tc,vie:g.vie[0]+(g.vie[1]-g.vie[0])*Math.random(),s:g.r[0]+(g.r[1]-g.r[0])*Math.random(),c:140+(i%5)*18})}},
+        P.push({x:x+(Math.random()-.5)*50,y:y+(Math.random()-.5)*60,vx:Math.cos(an)*v+g.vent,vy:Math.sin(an)*v,t0:tc,vie:g.vie[0]+(g.vie[1]-g.vie[0])*Math.random(),s:g.r[0]+(g.r[1]-g.r[0])*Math.random(),u:(i%5)/4})}},
     rage(){tr=now()},
     cam(c,fx,fy,fixe){if(fixe||!(TEMPS.k>0))return;const C=TEMPS.coup,R=TEMPS.rage,n=now(),e=n-tc,q=n-tr;
       const z=1+TEMPS.k*(C.z*(e<0?0:e<C.att?e/C.att:Math.exp(-(e-C.att)/C.dec*3.2))+R.z*(q<0?0:sm(q/R.att)*(1-sm((q-R.att-R.tenue)/R.dec))));
       if(z<1.0005)return;c.translate(fx,fy);c.scale(z,z);c.translate(-fx,-fy)},
     braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
       for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
-        const u=e/p.vie;c.fillStyle='rgba(255,'+p.c+',60,'+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
+        const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
 return {flamme,fumee,braises,point,etincelle,nuit,rnd,cl,SCR,glide,arrive,leave,temps,TEMPS};
 })();
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' ']};
@@ -2293,14 +2293,15 @@ function burst(x,y,n,col,spd,life,g){for(let i=0;i<n;i++){const a=Math.random()*
 
 function sched(list){const pat={ths:list,ok:true,perf:0,nReal:list.filter(t=>t.real!==false&&!t.hold).length};list.forEach(th=>{if(th.real===undefined)th.real=true;th.pat=pat;S.threats.push(th)});S.pat=pat;return pat}
 
-const DYN_T={k:1,lisse:.16,
+const DYN_T={k:1,lisse:.16,teinte:[110,[190,235],205],   
+
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
   phare:{monte:.7,ondule:6,f:3.4},
   sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
-  const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps();
+  const T=DYN_T,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},TF=LB.fx.temps(T.teinte);
   const fixe=()=>LB.motion.reduced();
   const cran=(t,L)=>{let v=0;for(const h of L){const u=t-h;if(u<=0)break;const r=u-.14;v+=r<0?(u/.14)*(u/.14):1+(r<.3?Math.sin(r*42)*.14*(1-r/.3):0)}return v/L.length};
   const claq=(t,L)=>{for(const h of L){const d=t-h-.14;if(d>=0&&d<.35)return 1-d/.35}return 0};
