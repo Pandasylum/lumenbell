@@ -256,3 +256,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
 - Barres de vie refaites dans les trois chapitres : chaque case est une pierre taillée ; au coup elle se fend en deux et tombe, la barre sursaute. Les cases glissent en place au début du combat, la dernière vie du Veilleur respire, le repère de rage est une petite dent qui s'allume au seuil.
+- Chapitre I plus nerveux sans être plus dur : le Colosse ne reste plus planté entre deux attaques (il balance sa boule, plane, se ramasse), il repart plus vite sur le pont, et la caméra se resserre quand un contre le touche.
+- Clocher : après sa charge, le Colosse enfonce le pied et pousse lui-même le geyser hors des dalles.

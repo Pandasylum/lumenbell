@@ -149,3 +149,4 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 - Fenêtre de blocage du souffle de flamme : 0,2 s ; préparation du souffle phase III Normal : 0,9 s ; phase I inchangée en Normal.
 - Garde en phase III : 0,333 s avec 0,06 s de grâce.
 - 18 déc. 2026 · Lot 5 VFX : réglages de dessin des sorts dans `VFX` (`10-effects.js`), outils `fxNuit`, `fxBlesse`, `fxEtincelles` communs aux trois phases ; les impacts de la phase I passent par `k3contact` (phase III). `G.wound` n'est plus allumé (contre du souffle au torse).
+- 19 déc. 2026 · C1 plus dynamique : `DYN_T` et `DYN` (`10-effects.js`) pour les pauses habitées (chaine, vol, garde) et la caméra des temps forts (`LB.fx.temps`) ; `T.wait` = pause du pont Facile et Normal (0,8-1,4 s) ; `col3Charge` : poses PRESSE et LEVE autour du geyser. Piège : `tests/boss-diff-static.js` refuse tout champ écrit `u:0` dans le chapitre.
