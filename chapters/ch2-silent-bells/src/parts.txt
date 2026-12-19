@@ -12,6 +12,7 @@ js/12-update.js
 js/14-draw-helpers.js
 js/15-da.js
 js/16-backgrounds.js
+js/17-decors.js
 js/18-hero-draw.js
 js/24-p1-boss.js
 js/34-p2-boss.js

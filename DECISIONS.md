@@ -242,4 +242,5 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-18 · Décors du C1 refaits en volume et vivants (pont, Fonderie, Clocher, menu), méthode réutilisable pour C2 et C3 : docs/decisions/2026-12-18-decors-c1-vivants.md
 - 2026-12-19 · Boss du C3 (lot 8 VFX) : finition façon Colosse (trois tons, liseré de lune, sève rare), validée sur planche ; nouveau design souche et cerf refusé : docs/decisions/2026-12-19-boss-c3-finition.md
 - 2026-12-19 · Chapitre IV : planches des trois phases validées (décors au niveau du C1, boss plus effrayants, parasite dans la plume, Scribe qui disparaît et revient avec la salle, Grand Blanc plus horrible) : docs/decisions/2026-12-19-c4-planches.md
+- 2026-12-19 · Décors du C2 refaits en volume et vivants (salle des miroirs, cale, récifs), méthode du C1, validés sur planche : docs/decisions/2026-12-19-decors-c2-vivants.md
 - 2026-12-19 · Décors du C3 refaits en volume et vivants (un seul lieu qui change d'état par phase : parvis en fuite, tour à pans, village, muret, vie), validés sur planche : docs/decisions/2026-12-19-decors-c3-vivants.md
