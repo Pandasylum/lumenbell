@@ -483,7 +483,7 @@ LB.drawRecoveryBar=(ctx,x,y,p)=>{
   ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x-31,y+8,62,6);ctx.fillStyle='#6fd3ff';ctx.fillRect(x-30,y+9,60*k,4)};
 LB.DENY_COL='#ff6b6b';
 LB.BOSS_DIFF={
-  easy:{hp:8,rages:[4],rages3:[4]},
+  easy:{hp:8,hp3:6,rages:[4],rages3:[3]},   
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
@@ -2189,7 +2189,7 @@ const GUARD_FX={dur:.28,r:78,span:.55,w:7,sparks:10,dome:60,perfect:1,sap:{n:14,
 const DG={
   easy:  {floor:.6, pause:[1.45,.95],holdReq:.6},
   normal:{floor:.75,pause:[1.20,.80],holdReq:.6},
-  hard:  {floor:1.05,pause:[.95,.60], holdReq:.6}
+  hard:  {floor:.75,pause:[1.20,.80],holdReq:.6}
 };
 const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   
   
@@ -2202,24 +2202,24 @@ const SP={p1:{
   walk:3.6,                    
   gap:1.8,                     
   leap:{pre:1.5,air:.85,h:150,at:.45,crouch:.22},   
-  guard:{normal:1.4,hard:1.5}, 
+  guard:{normal:1.4,hard:1.4}, 
   tell:.8,press:.2,            
-  ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:2}},
-  roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t','t']},rose:{burst:.45,back:.9}},
-  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:2}},   
-  cortege:{n:{easy:2,normal:3,hard:4},hid:{easy:[],normal:[1],hard:[1,3]}},
-  promeneur:{n:{easy:1,normal:1,hard:2},hid:{easy:[],normal:[],hard:[1]}},
+  ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:1}},
+  roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t']},rose:{burst:.45,back:.9}},
+  liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:1}},   
+  cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
+  promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
   pool:['ecorce','roses','liane','cortege','promeneur'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
-  rest:{hard:.6},
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
+  rest:{hard:0},
   cortegeFrom:4,                
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
-  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:6},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
+  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:5},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      
   ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['t',6.3],['r',6.75],['e',8.1],['v',9.9]],
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]],
-          hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['t',10.35],['r',10.8],['t',11.25],['v',13.05],['h',14.85],['v',16.65]]},
+          hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]]},
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   
   ko:{end:8.4},                 
   band:9,
@@ -2232,19 +2232,19 @@ const SP={p1:{
   walk:1.5,                    
   gap:1.8,                     
   tell:.8,press:.2,            
-  marcheur:{n:{easy:1,normal:2,hard:3},hid:{easy:[],normal:[],hard:[2]}},   
-  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:4}},                
-  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:3}},                 
+  marcheur:{n:{easy:1,normal:2,hard:2},hid:{easy:[],normal:[],hard:[]}},   
+  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                
+  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 
   boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      
-  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:5},vill:1.8,grow:[.95,.25],
+  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:4},vill:1.8,grow:[.95,.25],
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   glands:{hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:-30,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[2],[2],[3]]},
-  rest:{hard:.6},
-  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,4.05,6.3,11.25,13.95]},
+  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
+  rest:{hard:0},
+  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,3.6,4.5,9.0]},
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
-  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet','vfinal']},   
+  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet']},   
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   
   lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   
   fx:{keep:2.2,len:{boule:1.6,onde:1.6,rage:3.2,ult:3.4}},
@@ -2257,12 +2257,12 @@ const SP={p1:{
   intro:{arrive:5.8,fusion:7.5,dur:13.9},
   ko:{end:10},                 
   split:{from:.1,to:2.1,fall:[.5,2.2]}},p3a:{
-  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[1.8,'haut'],[2.7,'bas'],[3.15,'haut']],R:[3.6,4.5]}},
-  ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7],[3.15,4.05]],sw:4.95}},
+  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]}},
+  ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7]],sw:3.6}},
   ves:{easy:{X:[430,385,340],o:[[1,1.35],[0,1.8],[2,2.25]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
-  ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}],[5.4,{k:2,egare:1}]]},
+  ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[2],[2]]},rest:{hard:.6},      
+  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},      
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
@@ -2279,12 +2279,12 @@ const SP={p1:{
   intro:{dur:15.4},ko:{end:6.9},                           
 },p3b:{
   luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
-  bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.35],['h',1.8,2.7],['b',3.15],['h',3.6,4.5]]},
-  chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8],[2.7,3.6]],f:[4.95]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.15}},
+  bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.8],['h',2.25,3.15],['b',3.6]]},
+  chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.6}},
   brameFrom:{easy:1.2,normal:1.35,hard:1.35},   
   pool:['luc','bois','chg','brame'],
-  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2,3],[3]]},rest:{hard:.6},   
+  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   
   rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],stomp:8.1,f:{genou:1.7,lant:2.2,glas:4,coupe:5.6,detail:5.9,recul:7.5,fin:10.5}},
@@ -2730,7 +2730,7 @@ const pickA=()=>{const A=standing();return A.length?A[Math.floor(Math.random()*A
 function roseSeq(dk,forced){const T=P1.roses.seq;
   if(dk==='easy')return forced?['t','r']:T.easy;
   if(dk==='normal')return forced||(S.rc++)%2?T.normal:['t','t','t'];
-  return forced||(S.rc++)%2?T.hard:['t','t','r','t']}
+  return forced||(S.rc++)%2?T.hard:['t','t','t']}
 const SPELLS={
   ecorce(dk){const c=P1.ecorce,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:'ecorce',g:'tap',dt:c.at+j*c.again,lead:1});return{th:o,kind:'att',cn:'clo'}},
   roses(dk,forced){const c=P1.roses;return{th:roseSeq(dk,forced).map((q,i)=>({k:q==='t'?'thorn':'rose',g:q==='t'?'tap':'rose',dt:c.at+i*c.step,lead:c.at,i})),kind:'att',cn:'ecl'}},
