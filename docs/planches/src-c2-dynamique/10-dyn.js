@@ -3,14 +3,14 @@
    voix (salle des miroirs) : elle glisse vers le Veilleur et descend (dx, dy px en « monte » s), griffes qui se ferment, tête penchée, lambeaux au vent ; ses éclats de miroir tournent plus vite (tour, rad/s).
    ancien (cale) : mécanisme, pas de souffle : il se remonte cran par cran (crans : instants en s depuis le début de la pause) : la tête tourne vers le Veilleur (tete, rad), le buste descend (bb, px),
      le cœur claque à chaque cran (coeur), les crans du repos s'amplifient (meca). Les pieds ne bougent pas.
-   phare (récifs, forme I) : la tour se penche d'un seul bloc vers le Veilleur, cran par cran (penche, rad autour de son pied) ; aucune pièce ne bouge par rapport aux autres.
+   phare (récifs, forme I) : la tour ne bouge pas ; seuls les tentacules qui l'enserrent ondulent un peu plus (ondule px, pulsation f, atteint en « monte » s).
    sansfond (forme II) : une simple respiration : la méduse respire plus ample (r, part du rayon ; o, lueur ; T, période en s, celle de son repos). Elle ne se déplace pas.
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
 const DYN_T={k:1,lisse:.16,
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
-  phare:{crans:[.25,.55,.85],penche:-.04},
+  phare:{monte:.7,ondule:6,f:3.4},
   sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
@@ -34,7 +34,7 @@ const DYN=(()=>{
   const e=()=>Math.max(0,gt-t0);
   const voix=()=>k*sm(e()/T.voix.monte);
   const ancien=()=>{const A=T.ancien,c=k*cran(e(),A.crans);return{hr:A.tete*c,bb:A.bb*c,coeur:k>0?A.coeur*claq(e(),A.crans)*k:0}};
-  const phare=()=>k*cran(e(),T.phare.crans);
+  const phare=()=>k*sm(e()/T.phare.monte);
   const sansfond=()=>k*sm(e()/T.sansfond.monte);
   const tfOn=()=>LB.fx.TEMPS.k>0&&!fixe();
   function cam(){if(S.cine||S.mode==='card')return;const c=bossCore(),d=ACT_DY[S.phase]||0;TF.cam(ctx,HX+(c.x-HX)*T.cam.vers,GY-T.cam.haut+d,fixe())}

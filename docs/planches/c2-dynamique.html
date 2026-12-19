@@ -5168,7 +5168,7 @@ function tourne(c,th){const yc=G-286;
   for(let k=0;k<14;k++){const a=th+k*TAU/14,z=Math.cos(a);if(z<=0)continue;const x=TX+55*Math.sin(a),w=3+6*z;c.fillStyle='#7c4c38';c.fillRect(x-w/2,y-2+7*z,w,8);ln(c,[[x-w/2,y-2+7*z],[x+w/2,y-2+7*z]],'rgba(255,196,146,.8)',1.2)}
   c.restore()}
 const TOURS=[{y:G-96,w:104,d:1,e:19},{y:G-168,w:86,d:-1,e:17},{y:G-232,w:68,d:1,e:15}];
-const wrapPts=(W_,t,i)=>{const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2;return[[TX+d*(w+6),y-20],[TX+d*w*.45,y+22+o],[TX-d*w*.45,y+30-o],[TX-d*(w+14),y-4+o]]};
+const wrapPts=(W_,t,i)=>{const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2+DYN_T.phare.ondule*DYN.phare()*Math.sin(t*DYN_T.phare.f+i*1.7);return[[TX+d*(w+6),y-20],[TX+d*w*.45,y+22+o],[TX-d*w*.45,y+30-o],[TX-d*(w+14),y-4+o]]};
 function chair(c,p,w,fin=.1,al=1,tour=false){const[p0,p1,p2,p3]=p,f=u=>{const v=1-u;return[0,1].map(k=>v*v*v*p0[k]+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k])};
   const n=30,P=[];for(let i=0;i<=n;i++){const u=i/n,q=f(u),a=f(Math.min(1,u+.015)),b=f(Math.max(0,u-.015)),l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;let nx=-(a[1]-b[1])/l,ny=(a[0]-b[0])/l;if(ny<0){nx=-nx;ny=-ny}P.push({q,nx,ny,e:w*lp(1,fin,u*u)/2})}
   const bord=k=>P.map(o=>[o.q[0]+o.nx*o.e*k,o.q[1]+o.ny*o.e*k]),chemin_=(A_,B_)=>{c.beginPath();c.moveTo(...A_[0]);A_.forEach(q=>c.lineTo(...q));B_.slice().reverse().forEach(q=>c.lineTo(...q));c.closePath()};
@@ -5546,7 +5546,7 @@ const P3DA=(()=>{
       else if(th.k==='chunk'&&gt>=th.t0&&(!th.done||gt<th.okT+.8))pierres.push(nomPierre(th.ri));
       if(th.night&&th.k==='bolt'){E_nA=Math.min(E_nA,th.t0);E_nZ=Math.max(E_nZ,th.ti)}}
     const c=E_c=contre();
-    s.pose3=E_pose3;s.dyn=DYN.phare();
+    s.pose3=E_pose3;
     if(fouets.length){const f=fouets[0];s.sansTour=1;s.tw=[RT(f.t0),RT(f.ti+.7)]}
     if(E_nZ>0)s.nuit=E_nuit;
     if(s.cast.length)s.gueule=E_gueule;
@@ -5589,7 +5589,6 @@ const P3DA=(()=>{
     if(sk>0){ctx.beginPath();ctx.rect(-200,-400,1400,MG+10+400);ctx.clip();ctx.translate(0,sk*380)}   // Nuit : il plonge sous la ligne d'eau (le voile est posé après, plein cadre)
     if(sp){const k=Math.cos(sp);ctx.translate(D.TX,0);ctx.scale(Math.abs(k)<.06?.06*Math.sign(k||1):k,1);ctx.translate(-D.TX,0)}   // Morse : il tourne tout entier
     if(gk>0){ctx.translate(D.TX,MG);ctx.scale(1+.08*gk,1+.24*gk);ctx.translate(-D.TX,-MG)}   // ultime : il se dresse
-    {const d=e.dyn||0;if(d){ctx.translate(D.TX,MG);ctx.rotate(DYN_T.phare.penche*d);ctx.translate(-D.TX,-MG)}}
     D.tour(ctx,rt,e);ctx.restore();
     const nv=nightVeil();if(nv>0)D.pleinCadre(ctx,`rgba(0,4,9,${.72*nv})`)}
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
@@ -8162,14 +8161,14 @@ LB.menu.show(false);try{document.querySelector('#menu [data-diff=normal]').focus
    voix (salle des miroirs) : elle glisse vers le Veilleur et descend (dx, dy px en « monte » s), griffes qui se ferment, tête penchée, lambeaux au vent ; ses éclats de miroir tournent plus vite (tour, rad/s).
    ancien (cale) : mécanisme, pas de souffle : il se remonte cran par cran (crans : instants en s depuis le début de la pause) : la tête tourne vers le Veilleur (tete, rad), le buste descend (bb, px),
      le cœur claque à chaque cran (coeur), les crans du repos s'amplifient (meca). Les pieds ne bougent pas.
-   phare (récifs, forme I) : la tour se penche d'un seul bloc vers le Veilleur, cran par cran (penche, rad autour de son pied) ; aucune pièce ne bouge par rapport aux autres.
+   phare (récifs, forme I) : la tour ne bouge pas ; seuls les tentacules qui l'enserrent ondulent un peu plus (ondule px, pulsation f, atteint en « monte » s).
    sansfond (forme II) : une simple respiration : la méduse respire plus ample (r, part du rayon ; o, lueur ; T, période en s, celle de son repos). Elle ne se déplace pas.
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
 const DYN_T={k:1,lisse:.16,
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
-  phare:{crans:[.25,.55,.85],penche:-.04},
+  phare:{monte:.7,ondule:6,f:3.4},
   sansfond:{monte:.9,r:.05,o:.08,T:2.4},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
@@ -8193,7 +8192,7 @@ const DYN=(()=>{
   const e=()=>Math.max(0,gt-t0);
   const voix=()=>k*sm(e()/T.voix.monte);
   const ancien=()=>{const A=T.ancien,c=k*cran(e(),A.crans);return{hr:A.tete*c,bb:A.bb*c,coeur:k>0?A.coeur*claq(e(),A.crans)*k:0}};
-  const phare=()=>k*cran(e(),T.phare.crans);
+  const phare=()=>k*sm(e()/T.phare.monte);
   const sansfond=()=>k*sm(e()/T.sansfond.monte);
   const tfOn=()=>LB.fx.TEMPS.k>0&&!fixe();
   function cam(){if(S.cine||S.mode==='card')return;const c=bossCore(),d=ACT_DY[S.phase]||0;TF.cam(ctx,HX+(c.x-HX)*T.cam.vers,GY-T.cam.haut+d,fixe())}
@@ -8204,7 +8203,7 @@ const DYN=(()=>{
    Avant / Après : bascule libre, à tout moment. 1, 2 : chaque piste s'allume ou s'éteint seule. Sans mort : le Veilleur ne perd pas de vie.
    Pauses longues : le boss attend 4 s entre deux séries, pour regarder sa pause (éteint = le vrai rythme du jeu). */
 (function(){
-  const VER='v3',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
+  const VER='v4',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
   const regle=()=>{DYN_T.k=on[0]&&on[1]?1:0;LB.fx.TEMPS.k=on[0]&&on[2]?1:0};
   const bar=document.createElement('div');bar.id='dcBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-n="1" class="on">1 Pauses habitées</button><button data-n="2" class="on">2 Temps forts</button><button data-m="l">Pauses longues</button></div><div><button data-p="1">I · la Voix</button><button data-p="2">II · l’Ancien</button><button data-p="3">III · le Phare</button><button data-p="4">III · la Sans-Fond</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div>';
