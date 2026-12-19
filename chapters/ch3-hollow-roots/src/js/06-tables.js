@@ -181,3 +181,17 @@ const SP={p1:{
   intro:{dur:.6},ko:{end:11.6}}};
 
 const P1=SP.p1,P2=SP.p2;   /* tables des phases I et II (lot 11 : déclarées ici, lues dès le chargement par 04-sfx.js) */
+/* C3 plus dynamique sans être plus dur (décision du 19 déc. 2026, planche docs/planches/c3-dynamique.html) : dessin seul, aucune valeur de jeu.
+   Pauses habitées : entre deux séries (ni série, ni contre, ni cri), chaque boss fait quelque chose, et tout s'éteint en glissant (lisse, s) dès que la série suivante part.
+   bande (I) : les égarés se penchent vers le Veilleur et se balancent en vague, la tête qui roule.
+   chef (II) : il se ramasse sur son bâton, bois baissés vers le Veilleur, la tête qui balaie, le manteau qui s'ouvre.
+   souche (III) : enracinée, sa base ne bouge jamais (Kevin, 19 déc.) ; elle enfonce ses doigts dans la terre, hausse un coude après l'autre, la sève monte.
+   cerf (III) : il baisse l'encolure, bois pointés, et encense (coups de tête), les oreilles couchées.
+   Aucune ne déplace des pieds ou des poings posés. monte : temps pour atteindre la pose (s). k : force d'ensemble (0 = comme avant).
+   Temps forts : LB.fx.temps (commun, shared/js/23-fx-kit.js) ; cam = point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol), gerbe = d'où jaillit la gerbe par boss. */
+const DY3_T={k:1,monte:.7,lisse:.18,
+  bande:{bow:.1,onde:.07,nod:.2,f:2.4,kx:.012},
+  chef:{hip:[-10,14],lean:.13,hd:.16,tete:.1,f:2.2,cape:.7,sa:-.1,jaw:.3},
+  souche:{vein:.9,dig:1,coude:[26,14],open:.5,f:3.1},
+  cerf:{neck:-.24,head:-.12,toss:-.2,f:3.4,drop:9,bx:-10,ear:.8,jaw:.5,vein:.4},
+  cam:{vers:.7,haut:130},gerbe:{1:[690,400],2:[720,300],3:[690,300],4:[640,330]}};
