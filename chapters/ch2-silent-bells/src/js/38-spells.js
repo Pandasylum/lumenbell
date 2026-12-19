@@ -50,7 +50,7 @@ function rageBanner(n){
    spacing between two shards drawn at random in [lo, hi] s (Normal and Easy .32-.62, Hard .55-.9: the Hard window is
    shorter, so the rhythm is slower), not scaled by the attack speed; in Hard, `grace` s more after the impact (irregular
    rhythm); a shard that hits stuns only `hurt` s. PROVISIONAL, from Ember Bridge. */
-const RAIN={normal:[.32,.62],hard:[.55,.9],grace:.13,hurt:.14};
+const RAIN={normal:[.32,.62],hard:[.32,.62],grace:.13,hurt:.14};   // Hard = Normal's spacing (decision of 19 Dec 2026, docs/decisions/2026-12-19-c2-difficile-facile.md)
 /* new spells (chapters/ch2-silent-bells/CH2-SPEC.md, « Sorts et rages »): times in seconds, multiplied by f (Normal's rhythm, see RHY: the same in every difficulty).
    PROVISIONAL values, taken from the neighbouring spells they replace or extend; to be set in the balancing session.
    wave  (II): stomp lands at `land` (the anchor's strike of the Hard sweep too), the wave reaches the Watcher at `hit` (= old stomp), the beam falls twice,
@@ -86,9 +86,9 @@ const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9,   // tail:
   /* extra elements by difficulty (the number of elements of a spell, not its rhythm): plank1 = Hard, a plank is carried by the 1st wave too (thrown at `throw`, lands at `ti`);
      chain1 = a chain falls from the ceiling after the 1st wave and its plank (Hard), impact at that time; chain2 = after the 2nd wave and its plank, `chain2` s after the plank (Normal, Hard);
      o = Hard: the 2nd blow comes `o` s later, to leave room for the plank and the chain of the 1st wave (the whole 2nd blow is moved) */
-  o:{easy:0,normal:0,hard:2.4},plank1:{hard:{throw:3.2,ti:4.2}},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
+  o:{easy:0,normal:0,hard:0},plank1:{},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
 const VX={
-  gap:{easy:.6,normal:.75,hard:1.05},
+  gap:{easy:.75,normal:.75,hard:.75},   // the Normal's floor in every difficulty (decision of 19 Dec 2026)
   rain:{easy:2,normal:3,hard:3},
   echoOrbs:{easy:1,normal:2,hard:2},
   echoShards:{easy:1,normal:2,hard:2},
@@ -121,9 +121,8 @@ const SP={
                `need` = glas to counter before the Finish (total count, not a series);
      finish: `strikes` resonance strikes from `first`, `step` apart, the Elder falls `hit` after the last, `tail` of calm after. */
   harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.75,gap:HARPOON_FX.gap,back:.9,after:.8},   // stick -25 % and gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
-  sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.7,1,.85]},long:.7,ts:.72,after:.5},
-  floor:{easy:.6,normal:.75,hard:1.05},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
-  rest:{hard:.6},                          // Hard: pause before a series that follows a combo
+  sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.6,.95,.85]},long:.7,ts:.72,after:.5},
+  floor:{easy:.75,normal:.75,hard:.75},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
   rust:{strike:.7,grow:1.4,pause:.4},
   glas:{n:2,bell:.55,gap:.5,hit:1,after:.8,chain:1.1,need:{easy:3,normal:4,hard:5}},
   finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
@@ -170,16 +169,16 @@ const SP={
   tear:{src:[[-9,6],[9,4],[0,22]],run:.42,drop:.38,fall:{voice:-20,pe:-20,rp:-20,ill:20}},
   room:{crack:1.2,fade:1,breakFade:.25,trace:.09},
   pres:{len:[0,180,360],ease:1.6},
-  rageEcho:{easy:null,normal:{n:2},hard:{n:3},at:[1,2.6,4.2],tell:.2},
+  rageEcho:{easy:null,normal:{n:2},hard:{n:2},at:[1,2.6,4.2],tell:.2},
   /* ECHO_REPLY: the responding clone (Normal and Hard; none in Easy), per spell and difficulty. rage = rage count from which it answers
      (Normal 1, Hard 0), delay = s after the end of the spell (the last release; after the last fall for the rain), drawn at random.
      volley: replays the last real orb (same type), from the other side of the face, never illusory;
      wail:   `tl` of cast, then a run of `run` s from farther away (wailEcho);
      rain:   one mirror fragment answers late: wanders `fly` s, `tw` of glow, darts `dart` s.
      Hard: the permanent echo answers first, the clone after it (at least VX.gap later); never during a wail of the Voice. */
-  reply:{volley:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:0,delay:[.7,1]}},
-    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:0,delay:[.7,1]},tl:.8,run:1.4},
-    rain:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:0,delay:[.7,1]},fly:.6,tw:.42,dart:.53}}
+  reply:{volley:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]}},
+    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4},
+    rain:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},fly:.6,tw:.42,dart:.53}}
 };
 const ECHO_REPLY=SP.reply;
 /* the mirrors of the hall are the floating shards of the background (SHARDS): n distinct ones, in the right-hand half of the hall */
@@ -265,7 +264,7 @@ function P2(stage,f,b,final,rage){
   else{
     const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
     const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
-    pick(stage?p1:p0)();
+    pick(K==='easy'?[volley,wail,rain]:stage?p1:p0)();   // Easy: one spell per series (decision of 19 Dec 2026)
     // the echo only comes during the rages, never in this rotation
   }
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
@@ -566,7 +565,6 @@ function P1(stage,f,b,final,rage){
   const T=[],K=vdk();let t=b,sp='',gi=0;
   // every spell is a group (g): its inside rhythm is kept, the floor applies between groups (see `space` below)
   const G=fn=>(...a)=>{const n=T.length,g=gi++;fn(...a);for(let i=n;i<T.length;i++)T[i].g=T[i].g==null?g:T[i].g};
-  if(K==='hard'&&S.lastCombo)t+=SP.rest.hard;   // not two combos in a row without a pause
   // harpoon: pierces the Watcher (block), sticks in the wood behind him, then is recalled tearing out a plank: two blocks, upper then lower
   const harpoon=G(()=>{const H=SP.harpoon,ti=t+H.fly*f,rc=ti+H.stick*f,p1=rc+H.pl1*f,p2=p1+H.gap*f,ret=p2+H.back*f,hp={k:'hpOut',t0:t,ti,rc,p1,p2,tb:ret,ret};
     T.push(hp);T.push({k:'plank',n:1,t0:rc,ti:p1,hp});T.push({k:'plank',n:2,t0:rc,ti:p2,hp});t=ret+H.after*f;sp='harpoon'});
@@ -613,7 +611,7 @@ function P1(stage,f,b,final,rage){
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
   // one counter per series: Easy = one spell per series; Normal = 3 single spells and 3 combos, then only combos after the rage; Hard = combos of 2 spells, of 3 after the second rage
   const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
-  const p0=K==='easy'?one:K==='hard'?duo:[...one,...duo],p1=K==='easy'?one:K==='hard'?((S.rageN||0)>=2?trio:duo):[...duo,trio[0]];
+  const p0=K==='easy'?one:[...one,...duo],p1=K==='easy'?one:[...duo,trio[0]];   // Hard = Normal's combos (decision of 19 Dec 2026)
   pick(stage?p1:p0)();return fin();
 }
 /* the plank torn out by the harpoon (phase II): stuck in the wood behind the Watcher (q), then flown to his head (a: first block) and
