@@ -25,7 +25,7 @@ Annonce à la gueule 0,75 s (étoile qui grandit, son d'annonce), vol 0,3 s, soi
 
 ## Facile : la P3 garde ses deux parties
 Décision de Kevin du 19 décembre : la phase III a deux parties dans tous les modes. En Facile, le Colosse se relève donc au Clocher, en version raccourcie :
-- il retrouve 6 PV (`DIFFS.easy.life2`), au lieu de toute sa vie ;
+- il retrouve les PV communs de la phase III (`LB.BOSS_DIFF`, aucune valeur propre au C1) ;
 - séries raccourcies (`DIFFS.easy.cut3` : grêle à 3 blocs, charge sans geyser, 2 ondes) ;
 - une seule rage, toujours le râle (un sort par série), jamais de second coup de queue.
-La première partie garde les 8 PV communs du Facile (`LB.BOSS_DIFF`, non modifié).
+Les PV par partie se règlent en commun (`LB.BOSS_DIFF`), pas ici.

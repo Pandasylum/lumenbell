@@ -2113,7 +2113,7 @@ LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},old
 const _=LB._;
 const W=960,H=540,DECK=410,PX=250,BX=730;
 const DIFFS={
-  easy:{jets:2,easy:true,fury:{4:5,1:1},life2:6,cut3:{avalanche:3,charge:2,waves:2}},
+  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
   hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
@@ -5479,7 +5479,7 @@ function rBoss(dt){
       if(t>=.5&&!b.ro){b.ro=true;roar(true);R.shake=reduce?0:12;R.flash=.5}
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
-        const n=Math.min((DIFF.life2||DIFF.bd.hp3)-1,Math.floor((t-.9)/.2)+1);
+        const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n){R.bhp++;snd('tintement-c1',.5,{rate:1+R.bhp*.12,layer:true})}
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}

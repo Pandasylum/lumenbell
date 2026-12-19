@@ -193,7 +193,7 @@ function rDamage(k,c){
     snd('impact-lourd-c1',.9,{rate:.8});snd('tintement-c1',.5,{rate:1.8,layer:true});
     if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
     if(R.bhp<=LB.BOSS_RULES.finalHp){
-      if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.life2) */
+      if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
         qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
         R.boss.s='heal';R.boss.t=0;say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
@@ -251,7 +251,7 @@ function rBoss(dt){
       if(t>=.5&&!b.ro){b.ro=true;roar(true);R.shake=reduce?0:12;R.flash=.5}
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
-        const n=Math.min((DIFF.life2||DIFF.bd.hp3)-1,Math.floor((t-.9)/.2)+1);
+        const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n){R.bhp++;snd('tintement-c1',.5,{rate:1+R.bhp*.12,layer:true})}
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
