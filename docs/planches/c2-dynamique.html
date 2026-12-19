@@ -5305,11 +5305,10 @@ const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
 function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
-  const dm=1+(s.dyn||0)*DYN_T.phare.meca,d1=meca(t,K_D1)*dm,d2=meca(t,K_D2)*dm,d3=meca(t,K_D3)*dm;
+  const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);
   mv('t1','x',d1);mv('t2','x',d2);N_D3.forEach(n=>mv(n,'x',d3));
   mv('epL','r',meca(t,K_EL));mv('epR','r',meca(t,K_ER));
   const pi_=meca(t,K_PI);mv('brasLH','y',pi_);mv('brasRH','y',-pi_*.6);mv('brasLB','x',meca(t,K_LB));
-  if(s.dyn)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=DYN_T.phare.penche*s.dyn*h*h;pose[n].r=(pose[n].r||0)+DYN_T.phare.penche*.0022*s.dyn*h}
   if(s.pose3)s.pose3(t,pose);
   (s.woundTs||[]).forEach((w0,i)=>{const C=WOUND_FX.chute[i];if(!C||!pose[C.n])return;const q=pose[C.n],g=abs({x:C.x,y:C.y,r:C.r,sx:C.s||q.sx,sy:C.s||q.sy}),e=cl((t-w0)/C.d),b=e>=1?Math.max(0,Math.sin(Math.PI*cl((t-w0-C.d)/.3)))*8:0;
     pose[C.n]={...q,x:lp(q.x,g.x,e),y:lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:lp(q.sx,g.sx,e),sy:lp(q.sy,g.sy,e)};if(e>=1&&t-w0-C.d<.6)CFX.poussiere(c,g.x,G+3,(t-w0-C.d)/.6,50,90+i)});
@@ -5590,6 +5589,7 @@ const P3DA=(()=>{
     if(sk>0){ctx.beginPath();ctx.rect(-200,-400,1400,MG+10+400);ctx.clip();ctx.translate(0,sk*380)}   // Nuit : il plonge sous la ligne d'eau (le voile est posé après, plein cadre)
     if(sp){const k=Math.cos(sp);ctx.translate(D.TX,0);ctx.scale(Math.abs(k)<.06?.06*Math.sign(k||1):k,1);ctx.translate(-D.TX,0)}   // Morse : il tourne tout entier
     if(gk>0){ctx.translate(D.TX,MG);ctx.scale(1+.08*gk,1+.24*gk);ctx.translate(-D.TX,-MG)}   // ultime : il se dresse
+    {const d=e.dyn||0;if(d){ctx.translate(D.TX,MG);ctx.rotate(DYN_T.phare.penche*d);ctx.translate(-D.TX,-MG)}}
     D.tour(ctx,rt,e);ctx.restore();
     const nv=nightVeil();if(nv>0)D.pleinCadre(ctx,`rgba(0,4,9,${.72*nv})`)}
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
@@ -8162,14 +8162,14 @@ LB.menu.show(false);try{document.querySelector('#menu [data-diff=normal]').focus
    voix (salle des miroirs) : elle glisse vers le Veilleur et descend (dx, dy px en « monte » s), griffes qui se ferment, tête penchée, lambeaux au vent ; ses éclats de miroir tournent plus vite (tour, rad/s).
    ancien (cale) : mécanisme, pas de souffle : il se remonte cran par cran (crans : instants en s depuis le début de la pause) : la tête tourne vers le Veilleur (tete, rad), le buste descend (bb, px),
      le cœur claque à chaque cran (coeur), les crans du repos s'amplifient (meca). Les pieds ne bougent pas.
-   phare (récifs, forme I) : la tour se penche vers le Veilleur cran par cran (penche, px au sommet ; le pied ne bouge pas), ses crans de repos s'amplifient (meca).
+   phare (récifs, forme I) : la tour se penche d'un seul bloc vers le Veilleur, cran par cran (penche, rad autour de son pied) ; aucune pièce ne bouge par rapport aux autres.
    sansfond (forme II) : la méduse enfle par battements (r, pulsation f), descend vers le Veilleur (x, y px), s'éclaire (o), tentacules tendus (tent).
    Temps forts : commun (LB.fx.temps, shared/js/23-fx-kit.js). cam : point visé (part du trajet Veilleur vers boss, hauteur au-dessus du sol). Le petit zoom de riposte propre au C2 (RIPOSTE_FX.punch) cède la place au commun.
    k : force d'ensemble (0 = comme avant). */
 const DYN_T={k:1,lisse:.16,
   voix:{monte:.9,dx:-46,dy:14,serre:.9,tete:.32,vent:.6,bg:.4,bd:-.5,buste:.07,tour:2.2},
   ancien:{crans:[.22,.5,.8],tete:-.1,bb:4,meca:.8,coeur:.55},
-  phare:{crans:[.25,.55,.85],penche:-24,meca:1.5},
+  phare:{crans:[.25,.55,.85],penche:-.04},
   sansfond:{monte:.9,r:.1,x:-18,y:16,o:.16,tent:.25,f:6},
   cam:{vers:.7,haut:130}};
 const DYN=(()=>{
@@ -8204,7 +8204,7 @@ const DYN=(()=>{
    Avant / Après : bascule libre, à tout moment. 1, 2 : chaque piste s'allume ou s'éteint seule. Sans mort : le Veilleur ne perd pas de vie.
    Pauses longues : le boss attend 4 s entre deux séries, pour regarder sa pause (éteint = le vrai rythme du jeu). */
 (function(){
-  const VER='v1',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
+  const VER='v2',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
   const regle=()=>{DYN_T.k=on[0]&&on[1]?1:0;LB.fx.TEMPS.k=on[0]&&on[2]?1:0};
   const bar=document.createElement('div');bar.id='dcBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-n="1" class="on">1 Pauses habitées</button><button data-n="2" class="on">2 Temps forts</button><button data-m="l">Pauses longues</button></div><div><button data-p="1">I · la Voix</button><button data-p="2">II · l’Ancien</button><button data-p="3">III · le Phare</button><button data-p="4">III · la Sans-Fond</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div>';

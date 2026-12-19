@@ -2,7 +2,7 @@
    Avant / Après : bascule libre, à tout moment. 1, 2 : chaque piste s'allume ou s'éteint seule. Sans mort : le Veilleur ne perd pas de vie.
    Pauses longues : le boss attend 4 s entre deux séries, pour regarder sa pause (éteint = le vrai rythme du jeu). */
 (function(){
-  const VER='v1',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
+  const VER='v2',on={0:true,1:true,2:true};let immortel=true,longue=false,run=0,vu=null;
   const regle=()=>{DYN_T.k=on[0]&&on[1]?1:0;LB.fx.TEMPS.k=on[0]&&on[2]?1:0};
   const bar=document.createElement('div');bar.id='dcBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-n="1" class="on">1 Pauses habitées</button><button data-n="2" class="on">2 Temps forts</button><button data-m="l">Pauses longues</button></div><div><button data-p="1">I · la Voix</button><button data-p="2">II · l’Ancien</button><button data-p="3">III · le Phare</button><button data-p="4">III · la Sans-Fond</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div>';

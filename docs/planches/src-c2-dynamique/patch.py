@@ -15,7 +15,6 @@ rep("bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)","bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(
 rep("flare:LM?Math.max(rf,LM.coeur):rf","flare:Math.max(LM?Math.max(rf,LM.coeur):rf,idle?DYN.ancien().coeur:0)")
 # ---- Phase III · le Phare (forme I) ----
 rep("    s.pose3=E_pose3;","    s.pose3=E_pose3;s.dyn=DYN.phare();")
-rep("const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);","const dm=1+(s.dyn||0)*DYN_T.phare.meca,d1=meca(t,K_D1)*dm,d2=meca(t,K_D2)*dm,d3=meca(t,K_D3)*dm;")
-rep("  if(s.pose3)s.pose3(t,pose);","  if(s.dyn)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=DYN_T.phare.penche*s.dyn*h*h;pose[n].r=(pose[n].r||0)+DYN_T.phare.penche*.0022*s.dyn*h}\n  if(s.pose3)s.pose3(t,pose);")
+rep("    D.tour(ctx,rt,e);ctx.restore();","    {const d=e.dyn||0;if(d){ctx.translate(D.TX,MG);ctx.rotate(DYN_T.phare.penche*d);ctx.translate(-D.TX,-MG)}}\n    D.tour(ctx,rt,e);ctx.restore();")
 # ---- Phase III · la Sans-Fond (forme II) ----
 rep("s.med=m=>meds.forEach(f=>f(m));","{const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){meds.unshift(m=>{m.r*=1+Z.r*d*(.6+.4*Math.sin(rt*Z.f));m.x+=Z.x*d;m.y+=Z.y*d;m.o+=Z.o*d});s.tent=Math.max(s.tent,.75+Z.tent*d)}}s.med=m=>meds.forEach(f=>f(m));")
