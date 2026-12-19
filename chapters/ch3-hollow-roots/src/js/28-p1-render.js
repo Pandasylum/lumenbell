@@ -423,15 +423,15 @@ function drawOver(t){
     if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
 /* aide visuelle (LB.help, décochée par défaut) : la frise commune (LB.cue.track, shared/js/28-ui.js), les trois phases. Appui (tap, block) ;
-   rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs en phase III, sinon CUE3.hold s avant). */
-const CUE3={hold:.3,dy:14};
+   rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs en phase III, sinon AIDE3.hold s avant). */
+const AIDE3={hold:.3,dy:14};
 function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().act;
   for(const th of S.th){if(th.res)continue;const d=th.ti-t;
     if(th.g==='rose')m.push({a:d,b:d,g:'still'});
     else if(th.g==='pass')m.push({a:(th.hs!=null?th.hs:th.ti-(th.w||.6))-t,b:d,g:'hold'});
-    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs:th.ti-A-REL.min-CUE3.hold)-t,b:d,g:'rel'});
+    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs:th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
     else m.push({a:d,b:d,g:'tap'})}
-  LB.cue.track(X,HXF,HYF-LB.CUE_T.y-CUE3.dy,m,A,!!S.held)}
+  LB.cue.track(X,HXF,HYF-LB.CUE_T.y-AIDE3.dy,m,A,!!S.held)}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
