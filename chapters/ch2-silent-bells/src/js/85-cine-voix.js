@@ -82,4 +82,35 @@ function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)ret
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}
 /* mix of two poses (numbers blended, flags of the target) */
 function mix(a,b,k){const o=Object.assign({},b);for(const n of['bg','bd','serre','tete','buste','vent','choc','x','y'])o[n]=lerp(a[n]||0,b[n]||0,k);o.mains=k<.5?!!a.mains:b.mains;return o}
-return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
+/* ---- lot 8 : rien de caché sous un éclair ni dans un fondu ---- */
+/* temps de la maquette pour un temps réel de l'entrée : l'approche dans la glace s'insère entre t0 et l'éclatement, la suite est décalée de hold */
+function tm(t){const V=CINE_V.entree;if(t<V.t0)return t;const d=.2+V.hold;return t<V.t0+d?V.t0+(t-V.t0)*.2/d:t-V.hold}
+function glace(cx,cy,k){ctx.beginPath();OG.forEach((p,i)=>i?ctx.lineTo(cx+p[0]*k,cy+p[1]*k):ctx.moveTo(cx+p[0]*k,cy+p[1]*k));ctx.closePath()}
+/* entrée : le grand miroir se forme (maquette), la Voix y grandit, découpée par la glace et teintée par elle, puis elle la crève et sort jusqu'à sa place, opaque */
+function entree(t,vp,ox,oy){
+  const V=CINE_V.entree,B=CINE_V.birth,m=tm(t),cx=MX+ox,cy=MMY+oy;
+  lagSnap(m,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
+  fadeAll(.8*(1-clamp((m-2.4)/1.2,0,1)));
+  if(m<CINE_V.born.go+CINE_V.born.goD)mirrorBirth(m,ox,oy);
+  birthFx(m,ox,oy);
+  if(t<V.t0)return;
+  const ap=sm(sg(t,V.t0,.2+V.hold)),cr=sg(m,B.t,V.cross),P=pose('in',m),fp=facePos(P,vp),k2=cr>0?eout(cr):0;
+  const sc=cr>0?lerp(V.pres,1,k2):lerp(V.loin,V.pres,ap),ax=lerp(cx,fp.x,k2),ay=lerp(cy-22,fp.y,k2);   // in the glass her face is at the mirror's centre
+  if(cr>0&&once('b')){burst(cx,cy,60,'#e2d2ff',8,1.3,.12);S.shake=8}
+  ctx.save();
+  if(cr<1){glace(cx,cy,1+cr*cr*7);ctx.clip()}   // the glass cuts her out; the passage opens from the centre
+  S.vPose=P;ctx.save();ctx.translate(ax,ay);ctx.scale(sc,sc);ctx.translate(-fp.x,-fp.y);drawVoice(0,1,m<3.6&&cr>.5?1:0,0);ctx.restore();S.vPose=null;
+  const tn=V.teinte*(1-ap*.45)*(1-clamp(cr*2.2,0,1));
+  if(tn>0){ctx.fillStyle=`rgba(37,102,108,${tn})`;ctx.fillRect(cx-70,cy-140,140,260);
+    ctx.fillStyle=`rgba(214,250,238,${tn*.5})`;ctx.fill(P2(`M${cx-40} ${cy+70}L${cx-20} ${cy+70}L${cx+34} ${cy-96}L${cx+22} ${cy-104}Z`));ctx.fill(P2(`M${cx+6} ${cy+92}L${cx+14} ${cy+92}L${cx+50} ${cy-30}L${cx+46} ${cy-40}Z`))}
+  ctx.restore()}
+/* chute : le visage-miroir a éclaté, la robe est vide ; elle s'aplatit sur l'eau comme une étoffe (les pièces se défont : pose de la maquette), trois rides, puis elle s'enfonce */
+function chute(t,vp,PU){
+  const V=CINE_V.chute;if(t>=V.fin)return;
+  const f=sg(t,V.t0,V.d),e=f*f,s=eio(sg(t,V.coule[0],V.coule[1]));
+  ctx.save();ctx.beginPath();ctx.rect(-40,-200,W+80,GY+200);ctx.clip();
+  ctx.translate(vp.x,GY+s*V.coule[2]);ctx.scale(1+V.large*e,1-(1-V.plat)*e);ctx.rotate(-.05*Math.sin(f*Math.PI));ctx.translate(-vp.x,-GY);
+  S.vPose=PU;drawVoice(0,1,0,0);S.vPose=null;ctx.restore();
+  const q=(t-(V.t0+V.d*.86))/1.5;
+  if(q>0&&q<1){ctx.lineWidth=2;ctx.strokeStyle=`rgba(200,250,240,${.6*(1-q)})`;for(let i=0;i<3;i++){const r=60+q*150+i*24;ctx.beginPath();ctx.ellipse(vp.x,GY+3,r,r*.1,0,0,TAU);ctx.stroke()}}}
+return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm,tm,entree,chute}})();

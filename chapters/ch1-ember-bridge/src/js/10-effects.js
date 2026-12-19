@@ -11,7 +11,7 @@ const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},sol
   coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96]},fendu:{vie:.3,haut:[14,-128],bas:[34,70]},ferme:{jet:.22,faille:.3},
   boule:{temps:[.28,.7],larg:.22,k:1.6},rebond:1.8,gueule:.28,gueuleK:1.7,
   or:['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],feu:['#ffe08a','#ff9a35','#d4501f','#8e2418']};
-function fxNuit(f){if(!(f>0))return;ctx.fillStyle='rgba('+VFX.nuit.rgb+','+Math.min(VFX.nuit.max,f*VFX.nuit.k)+')';ctx.fillRect(-30,-30,W+60,H+60)}
+function fxNuit(f){LB.fx.nuit(ctx,f,VFX.nuit)}   /* dessin commun (shared/js/23-fx-kit.js) */
 let fxBL=null; /* bords de braise, pré-rendus une fois (petit calque étiré) */
 function fxBlesse(h){if(!(h>0))return;
   if(!fxBL){fxBL=document.createElement('canvas');fxBL.width=240;fxBL.height=135;const x=fxBL.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),c=VFX.blesse.rgb;

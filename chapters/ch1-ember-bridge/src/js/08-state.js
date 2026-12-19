@@ -33,7 +33,7 @@ function start(){
   if(G.mode==='play'||G.mode==='intro')return;
   const fresh=G.mode==='title';
   if(!fresh)newGame();
-  if(fresh){G.mode='intro';G.it=0;G.ix=530;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60}
+  if(fresh){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60}
   else{G.mode='play';G.boss.wait=1.2}
   el.ov.hidden=true;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -44,17 +44,15 @@ function introStep(dt){
   G.it+=dt;const T=G.it,p=G.pl;
   if(!G.i0){G.i0=true;boom(1.6,.1);whoosh(1.2,.05,true)}
   if(T<2.2){const h=Math.floor(T*7.5/Math.PI);if(h!==G.ih){G.ih=h;footfall(false)}}
-  if(T<1.9){const b=Math.floor(T/.42);if(b!==G.ibf){G.ibf=b;footfall(true);G.shake=reduce?0:Math.max(G.shake,3)}}
   /* le Veilleur arrive par la gauche et prend position ; le Colosse arrive par la droite */
   p.x=T<2.2?-60+(PX+60)*es(T/2.2):PX;
-  G.ix=T<1.8?530*(1-eo(T/1.8)):0;
+  G.ix=colEntreeX(T);   /* il entre à pas lents (28-p1-render.js : colPieds), le pas sonne quand le pied se pose */
   G.sx=1;
   G.ib=T<2.2?Math.abs(Math.sin(T*7.5))*4*(1-es(clamp01((T-1.7)/.5))):0;
   if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
-  if(T<1.8&&Math.random()<.5)G.sparks.push({x:BX+G.ix+rand(-20,60),y:DECK-2,vx:rand(20,110),vy:-rand(10,70),g:200,life:.5,max:.5,col:'#9a8a9e',sz:rand(3,6)});
   if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);tone(200,.3,'sine',.06,-100);tone(660,.5,'sine',.04,200)}
-  if(T>=3.0&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
-  if(T>=4.0){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
+  if(T>=COL_V.entree.cri&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
+  if(T>=COL_V.entree.fin){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
 }
 function press(){
   if(paused)return;
