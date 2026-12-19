@@ -110,7 +110,7 @@ function rUlt(lv){
   rLaunch(rPickFrom(R.healed?allPool():BASE),{ult:u,lv});
 }
 function rNext(){
-  PF.n=PF.p=0;
+  PF.n=PF.p=0;LB.parfait.fin();
   if(R.bhp<=LB.BOSS_RULES.finalHp&&!R.u1)return rUlt(1);
   if(R.bhp<=DIFF.bd.rages3[0]&&!R.u5)return rUlt(5);
   if(DIFF.bd.rages3[1]&&R.u5&&!R.u55&&R.bhp<=DIFF.bd.rages3[1])return rUlt(55);

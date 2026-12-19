@@ -66,7 +66,7 @@ function victory(){LB.menu.update();
 /* fin de la phase III : l'outro du chapitre (80-cine.js), puis le menu */
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
 /* entrée dans une phase : PV du Veilleur soignés selon la règle commune (LB.healFor), cinématique d'entrée obligatoire la première fois */
-function enterPhase(n,o){o=o||{};LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
+function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}

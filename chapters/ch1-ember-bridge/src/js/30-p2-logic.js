@@ -63,7 +63,7 @@ function qPick(){
 function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}
 function qTurn(){
   const b=Q.boss;
-  PF.n=PF.p=0;
+  PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
     qRage(1.3,'chain');

@@ -59,7 +59,7 @@ function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top=
 /* ---------- la garde partagée (planche C2 P3 section 3, reprise en P1 et P2) ---------- */
 /* un éclat bleu bref à la pointe de l'arc, une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
    l'arc lui-même reste celui du jeu (28-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
-WX.garde=function(){const Z=WX.G,A=S.arc;
+WX.garde=function(){const Z=WX.G,A=S.arc;LB.parfait.draw(ctx);
   if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
     if(k<1){const a=1-k,cx=HX+16,cy=GY-80,R=GUARD_FX.arc.r*(A.perfect?1.25:1),px=cx+Math.cos(A.a)*R,py=cy+Math.sin(A.a)*R;glowC(px,py,Z.sparkR,Z.spark,.95*a);
       if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 28-hero-draw.js) */

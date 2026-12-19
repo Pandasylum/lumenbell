@@ -53,7 +53,7 @@ const SND_FX={
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
 SND_FX['fx:shatter']=[['verre-brise',.5]];SND_FX['fx:charge']=[['charge',.35]];   // MUSIC.fx du même nom qu'un effet de play() : verre brisé, charge de l'éclair
-const SND_PERFECT={block:['clochette',.22,1.2],dodge:['scintille',.15]};
+const SND_PERFECT={};   /* le tintement du parfait est commun (LB.parfait, branché dans 11-hero-states.js) : plus de couche propre au chapitre */
 const sndFire=LB.audio.limiter();   // écart minimal et limite de départs : outil commun (shared/js/12-audio.js), le même que snd() du C1
 /* joue les couches de l'effet k ; true si au moins un fichier est parti (sinon la synthèse prend le relais) ; extra = couche en plus (parfait) */
 function sndFx(k,extra){
