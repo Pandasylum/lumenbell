@@ -23,3 +23,6 @@ Valeurs communes (`LB.BOSS_DIFF`, `LB.HERO_DIFF`) : 14 PV (12 en phase III), 2 r
 Seconde écorce, seconde liane, 4e épine des Roses, 4e villageois du Cortège, second Promeneur, 3e Marcheur, 4e coup de Fouet, 3e Racine, 5e bras de l'Étreinte, villageois final de la Double Ramure, 4e pousse du Semis de la souche, seconde Ronde, 3e Porteur, 4e coup de Bois, seconde Charge, grande rafale avancée du Brame, 6e tir de la rage 1 des égarés, dernier assaut allongé des égarés.
 
 Fichiers : `chapters/ch3-hollow-roots/src/js/06-tables.js`, `20-p1-logic.js` (`roseSeq`).
+
+## Facile, phase III : 6 PV par partie (valeur commune)
+Décision de Kevin du 19 décembre 2026 : la phase III garde ses deux parties dans tous les modes ; en Facile, chaque partie est raccourcie. `LB.BOSS_DIFF.easy` : `hp3` à 6 (était 8), rage à 3 PV (était 4). Valeur commune, donc aussi au C2 (deux parties) et à la phase III du C1 (une partie). Phases I et II du Facile : 8 PV, inchangé. Fichier : `shared/js/18-boss-diff.js`.
