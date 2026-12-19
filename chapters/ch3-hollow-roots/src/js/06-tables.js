@@ -68,14 +68,14 @@ const SP={p1:{
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
      arrive : renforts, ils entrent en villageois (walk), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; delay, step = départs */
-  groups:[[3,4,5],[6,7,8],[0,1,2]], arrive:{delay:.35,step:.4,walk:.5,roots:.4,grow:.4,dur:1.3},
+  groups:[[3,4,5],[6,7,8],[0,1,2]], arrive:{delay:.35,step:.4,walk:.22,roots:.12,grow:.96,dur:1.3},
   /* rendu (planche c3-p1-sorts) : villageois qui entrent à walkFrom (x) ; keep = un effet résolu reste à l'écran ; len = durée visuelle de chaque contre */
   fx:{walkFrom:690,keep:2.2,len:{bell:2,shards:2,ray:2,wave:2,petals:2,r1:3.4,r2:3.4,fin:1.3}},
   /* cinématique d'entrée (s) : arr(j) = from + j*step, ils marchent walk s en villageois, puis roots et grow ; meneur qui fredonne (hum), recul (cam) */
-  intro:{dur:10,from:2.8,step:.6,walk:1.8,wait:.2,roots:.45,grow:.55,hum:[7.1,7.4,8.3],cam:[[0,1.6,50,382],[2.8,1.55,190,382],[3.4,1.3,700,340],[7,1.3,700,340],[8.6,1,480,270]],bars:[8.4,.7]},
+  intro:{dur:11.6,from:2.8,step:.6,walk:1.8,wait:.2,roots:.4,grow:2.2,hum:[8.7,9.0,9.9],cam:[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.6,1.3,700,340],[10.2,1,480,270]],bars:[10,.7]},
   /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
      (speed px/s) les repousse (push px) et les couche (lie s) ; glas de la cloche de la tour ; plan final (zoom de z à 1 en camT s) */
-  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.1,glas:3.7,sigh:1.2,plan:4.5,camT:3.6,z:1.75},
+  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.0,glas:3.7,sigh:1.2,plan:4.5,camT:3.6,z:1.75},
 },p2:{
   /* Phase II · La Ramure : l'agglomérat (le chef hissé sur la masse des égarés). Sorts et temps de la planche validée c3-boss-p2 v2 et de la fiche § 4
      (secondes réelles depuis le départ du sort, tous sur PULSE) ; skin de la planche c3-boss-p2-agglomerat. Aucune de ces valeurs ne change un rythme selon la difficulté. */
@@ -120,9 +120,9 @@ const SP={p1:{
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
-  intro:{arrive:5.8,fusion:7.5,dur:13.3},
+  intro:{arrive:5.8,fusion:7.5,dur:13.9},
   ko:{end:10},                 /* chute : grande foudre, la masse se déchire en deux, le chef finit à genoux (planche « chute » de l'agglomérat) */
-  split:{from:.1,to:1.0,fall:[.25,.85]}},p3a:{
+  split:{from:.1,to:2.1,fall:[.5,2.2]}},p3a:{
   /* Phase III · partie 1 : la souche du Bois-Sourd (planche validée c3-boss-p3 v7, 8 déc. 2026 ; décision docs/decisions/2026-12-08-c3-p3-boss.md). Quatre sorts et leurs temps par difficulté
      (secondes réelles depuis le départ du sort, tous sur PULSE ; la difficulté ne change que le nombre d'éléments, les pièges et les tenues, jamais le rythme). Gestes : tap, ou tenir puis relâcher
      au contact (h/R/H : [début de la tenue, relâcher]). semis : h = pousses [temps, bas|haut], R = ronce à tenir. ronde : H = rondes, sw = essaim (tap). ves : o = [champignon, temps de l'éclatement],
@@ -153,8 +153,8 @@ const SP={p1:{
     vesse:{grow:[.35,.85],fly:[.85,1.4],hit:1.4,echo:[1.85,2.3],d:3.6},
     bougies:{grow:[.3,.6],fly:.62,dur:.55,gap:.14,n:{easy:1,normal:2,hard:2},d:3.6}},   /* comètes à la file : trois par bougie, le coup porté = la dernière */
   /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
-  reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:11,pull:9.3,exit0:9.9,exit1:12.9,eyesS:11.2,arms:11.8,roar:13,d:14.6},
-  intro:{dur:14.6},ko:{end:6.2},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
+  reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:12,pull:9.3,exit0:9.9,exit1:12.9,eyesS:12.1,arms:12.6,roar:13.8,d:15.4},
+  intro:{dur:15.4},ko:{end:6.9},                           /* la transition vers le cerf : de la touche de l'ultime à la sortie du cerf (comptée depuis le départ du contre) */
 },p3b:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim à tenir. bois : ['b' dessous (tap) | 'h' dessus (tenir, relâcher)]. chg : C = charges (tenir, relâcher), f = fleur qui éclate (tap).
      brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */
