@@ -36,12 +36,18 @@ rep("c.fillStyle='#020302';for(const g of[-1,1]){c.beginPath();c.ellipse(BX+g*14
       /* racines qui quittent le tronc et plongent sous les dalles */
       for(const [a,m,b,w0] of [[[-176,-8],[-214,-6],[-246,12],22],[[-120,-2],[-146,4],[-164,16],18],[[-44,2],[-52,8],[-66,18],16],[[52,2],[62,8],[78,18],16],[[124,-2],[152,4],[172,16],18],[[180,-8],[220,-6],[252,12],22]]){
         const P=bzp(a,m,b,10);mass(c,polyP(LIS3.cw(strip(P,w0,4,.9))),[Math.min(a[0],b[0])-30,-30,Math.abs(b[0]-a[0])+60,60],lS,BARK,{d1:2,d2:6,brush:false,rw:1.4,ra:.45})}
-      /* dalles du parvis soulevées par la poussée, et terre retournée entre elles : le bord du tronc disparaît dessous */
+}""")
+# l'ombre propre de la souche (décalage de 70) laissait une bande sombre à bord net au tiers bas du tronc : décalage court, le pied s'assombrit par le contact ;
+# sprite élargi pour que le bourrelet et les contreforts ne soient pas coupés
+rep("s.stump=spr(-240,-260,250,30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:70,","s.stump=spr(LIS3.on?-300:-240,-260,LIS3.on?300:250,LIS3.on?40:30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:LIS3.on?16:70,")
+# le sol (dalles soulevées, terre retournée, mousse) ne suit pas la souche : calque à part, posé au sol, dessiné devant le pied sans balancement ni secousse
+rep("  });\n  decorate(s);","""  });
+  if(LIS3.on){const E={sh:'#0b100a',base:'#182016',lit:'#2f3a29',tch:'rgba(80,96,70,.3)',dk:'rgba(0,0,0,.35)'},ST={sh:'#1a2019',base:'#2e372c',lit:'#4f5a49',tch:'rgba(120,130,110,.25)',dk:'rgba(0,0,0,.3)'};
+    s.pied=spr(-300,-30,300,40,c=>{      /* dalles du parvis soulevées par la poussée, et terre retournée entre elles : le bord du tronc disparaît dessous */
       const r=rnd(77);
       for(let i=0;i<11;i++){const u=i/10,x=-250+u*500+(r()-.5)*16,cx=Math.abs(x)/250,y=12-6*(1-cx),w=26+r()*16,h=9+r()*4;
         fillP(c,[[x-w*.7,y+6],[x-w*.4,y-5-r()*6],[x+w*.3,y-6-r()*5],[x+w*.75,y+5],[x+w*.1,y+9]],r()<.5?E.base:E.sh)}
       for(const [x,y,w,h,a] of [[-236,4,40,11,-.38],[-196,10,34,10,.22],[-150,12,30,9,-.12],[-96,14,28,8,.16],[100,14,28,8,-.18],[150,12,30,9,.14],[200,10,34,10,-.24],[240,4,40,11,.4]]){const k=Math.cos(a),s2=Math.sin(a),q=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[x+u*k-v*s2,y+u*s2+v*k]);mass(c,polyP(q),[x-w,y-w,2*w,2*w],lS,ST,{d1:2,d2:5,brush:false,rw:1.3,ra:.45})}
-      for(let i=0;i<9;i++){const x=-210+r()*420,y=10+r()*4,w=6+r()*9;fillP(c,[[x-w,y+2],[x-w*.5,y-3-r()*3],[x+w*.4,y-2-r()*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}}""")
-# l'ombre propre de la souche (décalage de 70) laissait une bande sombre à bord net au tiers bas du tronc : décalage court, le pied s'assombrit par le contact ;
-# sprite élargi pour que le bourrelet et les contreforts ne soient pas coupés
-rep("s.stump=spr(-240,-260,250,30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:70,","s.stump=spr(LIS3.on?-300:-240,-260,LIS3.on?300:250,LIS3.on?40:30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:LIS3.on?16:70,")
+      for(let i=0;i<9;i++){const x=-210+r()*420,y=10+r()*4,w=6+r()*9;fillP(c,[[x-w,y+2],[x-w*.5,y-3-r()*3],[x+w*.4,y-2-r()*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}})}
+  decorate(s);""")
+rep("c.fillRect(-14,-240,30,250);c.restore()}}\n  c.restore()}","c.fillRect(-14,-240,30,250);c.restore()}}\n  c.restore();if(LIS3.on&&SP.pied&&S.split<=0){c.save();c.translate(S.x,S.y);put(c,SP.pied);c.restore()}}")

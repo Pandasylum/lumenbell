@@ -4586,13 +4586,15 @@ function build(){LB.mem.use('c3-boss');const s={};
       /* racines qui quittent le tronc et plongent sous les dalles */
       for(const [a,m,b,w0] of [[[-176,-8],[-214,-6],[-246,12],22],[[-120,-2],[-146,4],[-164,16],18],[[-44,2],[-52,8],[-66,18],16],[[52,2],[62,8],[78,18],16],[[124,-2],[152,4],[172,16],18],[[180,-8],[220,-6],[252,12],22]]){
         const P=bzp(a,m,b,10);mass(c,polyP(LIS3.cw(strip(P,w0,4,.9))),[Math.min(a[0],b[0])-30,-30,Math.abs(b[0]-a[0])+60,60],lS,BARK,{d1:2,d2:6,brush:false,rw:1.4,ra:.45})}
-      /* dalles du parvis soulevées par la poussée, et terre retournée entre elles : le bord du tronc disparaît dessous */
+}
+  });
+  if(LIS3.on){const E={sh:'#0b100a',base:'#182016',lit:'#2f3a29',tch:'rgba(80,96,70,.3)',dk:'rgba(0,0,0,.35)'},ST={sh:'#1a2019',base:'#2e372c',lit:'#4f5a49',tch:'rgba(120,130,110,.25)',dk:'rgba(0,0,0,.3)'};
+    s.pied=spr(-300,-30,300,40,c=>{      /* dalles du parvis soulevées par la poussée, et terre retournée entre elles : le bord du tronc disparaît dessous */
       const r=rnd(77);
       for(let i=0;i<11;i++){const u=i/10,x=-250+u*500+(r()-.5)*16,cx=Math.abs(x)/250,y=12-6*(1-cx),w=26+r()*16,h=9+r()*4;
         fillP(c,[[x-w*.7,y+6],[x-w*.4,y-5-r()*6],[x+w*.3,y-6-r()*5],[x+w*.75,y+5],[x+w*.1,y+9]],r()<.5?E.base:E.sh)}
       for(const [x,y,w,h,a] of [[-236,4,40,11,-.38],[-196,10,34,10,.22],[-150,12,30,9,-.12],[-96,14,28,8,.16],[100,14,28,8,-.18],[150,12,30,9,.14],[200,10,34,10,-.24],[240,4,40,11,.4]]){const k=Math.cos(a),s2=Math.sin(a),q=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[x+u*k-v*s2,y+u*s2+v*k]);mass(c,polyP(q),[x-w,y-w,2*w,2*w],lS,ST,{d1:2,d2:5,brush:false,rw:1.3,ra:.45})}
-      for(let i=0;i<9;i++){const x=-210+r()*420,y=10+r()*4,w=6+r()*9;fillP(c,[[x-w,y+2],[x-w*.5,y-3-r()*3],[x+w*.4,y-2-r()*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}}
-  });
+      for(let i=0;i<9;i++){const x=-210+r()*420,y=10+r()*4,w=6+r()*9;fillP(c,[[x-w,y+2],[x-w*.5,y-3-r()*3],[x+w*.4,y-2-r()*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}})}
   decorate(s);
   {const f=s.stump,e=mk(f.e.width,f.e.height),x=e.getContext('2d');x.drawImage(f.e,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(30,48,40,.55)';x.fillRect(0,0,e.width,e.height);s.stumpFog={e,x0:f.x0,y0:f.y0,w:f.w,h:f.h}}
   SP=s}
@@ -4687,7 +4689,7 @@ function drawStump(c,S){need();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos
     const k=S.split;for(const sd of[-1,1]){c.save();c.translate(sd*190,0);c.rotate(sd*k*.5);c.translate(-sd*190,0);
       c.beginPath();if(sd<0){c.moveTo(-400,60);c.lineTo(-400,-500);c.lineTo(-6,-500);c.lineTo(10,-210);c.lineTo(-8,-150);c.lineTo(12,-80);c.lineTo(-4,60)}else{c.moveTo(400,60);c.lineTo(400,-500);c.lineTo(-6,-500);c.lineTo(10,-210);c.lineTo(-8,-150);c.lineTo(12,-80);c.lineTo(-4,60)}c.closePath();c.clip();
       put(c,S.fog?SP.stumpFog:SP.stump);c.fillStyle='rgba(4,6,3,'+(.6*k)+')';c.fillRect(-14,-240,30,250);c.restore()}}
-  c.restore()}
+  c.restore();if(LIS3.on&&SP.pied&&S.split<=0){c.save();c.translate(S.x,S.y);put(c,SP.pied);c.restore()}}
 const WEDGE=polyP([[-260,-320],[2,-320],[-2,-232],[-30,-196],[-58,-166],[-100,-138],[-140,-122],[-260,-110]]),WP=[-124,-128];
 const EDGE=[[-2,-232],[-30,-196],[-58,-166],[-100,-138],[-126,-126]];
 function breakEdge(c){const r=rnd(515);
@@ -6177,7 +6179,7 @@ const PL_LIS={mk(PH,set,ver,loupe){
   setInterval(()=>{try{if(S.mode==='intro')endIntro();else if(S.mode==='card'&&S.introCard&&!S.cleared)beginPlay();if(S.mode==='play')S.hp=S.hpMax}catch(e){}},120);
   const enJeu=n=>{try{LB.menu.hide();LB.pause.hide();hideCard()}catch(e){}if(n===1)startRun('normal',true);else enterPhase(n,{first:true});try{endIntro()}catch(e){}beginPlay()};
   PL_LIS.mk([['Les égarés',()=>enJeu(1),[66,52]],['Le chef',()=>enJeu(2),[70,42]],['La souche',()=>enJeu(3),[64,48]],['Le cerf',()=>{enJeu(3);S.wd={crown:1,armR:1};startPart2();beginPlay()},[64,42]]],
-    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v3',{el:()=>document.getElementById('c')});
+    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v4',{el:()=>document.getElementById('c')});
 })();
 
 applyLang();LB.loop.add(loop);
