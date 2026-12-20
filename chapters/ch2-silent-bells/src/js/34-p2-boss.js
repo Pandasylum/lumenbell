@@ -199,6 +199,9 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   const ring=[T.tip.x+(116*co+212*si)*sc,T.tip.y+(116*si-212*co)*sc],n=Math.max(4,Math.round(Math.hypot(ring[0]-h[0],ring[1]-h[1])/9)),sag=st.chainOn?6:10;
   chaine(c,[h,[lerp(h[0],ring[0],.33),lerp(h[1],ring[1],.33)+sag*1.3],[lerp(h[0],ring[0],.66),lerp(h[1],ring[1],.66)+sag*1.3],ring],n,5.4,'#4a2c24','#a06a50');   // the chain in the colours of the hold (as the bell chains)
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
+/* lambeau de cape d'un Veilleur, pendu à l'épaule (v : balancement du bas) ; pièce à part pour tomber avec l'épaule (mort, `OM.cape`) */
+function cape(c,v){c.save();c.translate(-24,24);
+  pc(c,`M-100 -262C-118 -232 -112 -196 ${-122+v} -150L${-110+v} -164L${-106+v} -138L-98 -166L${-88+v} -146L-90 -182C-86 -210 -84 -236 -76 -258Z`,lg(c,0,-262,0,-140,[[0,'#2c3668'],[1,'#151a3c']]),[['M-100 -262C-118 -232 -112 -196 -120 -154L-111 -166C-106 -204 -104 -232 -90 -258Z','rgba(130,148,220,.35)']],7);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
   jambe(c,-48+L[0].dx,FEET[0]-L[0].dy,.98,true);
@@ -239,9 +242,7 @@ function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   tr(c,'M-6 2L-4 20','#12090c',6);pc(c,'M-4 10L1 16L11 18L4 23L6 31L-2 26L-9 33L-9 24L-17 21L-9 17Z','#1c1014',[['M-4 10L-9 17L-17 21L-5 21Z',RLIT]],5);
   berniques(c,32,-14,26,22,6,23);coul(c,[[-22,-66,40,5],[2,-56,34,3,VG],[26,-48,34,4]]);
   c.restore();
-  /* lambeau de cape d'un Veilleur, pendu à l'épaule */
-  const v=Math.sin(st.rt*1.3)*4;c.save();c.translate(-24,24);
-  pc(c,`M-100 -262C-118 -232 -112 -196 ${-122+v} -150L${-110+v} -164L${-106+v} -138L-98 -166L${-88+v} -146L-90 -182C-86 -210 -84 -236 -76 -258Z`,lg(c,0,-262,0,-140,[[0,'#2c3668'],[1,'#151a3c']]),[['M-100 -262C-118 -232 -112 -196 -120 -154L-111 -166C-106 -204 -104 -232 -90 -258Z','rgba(130,148,220,.35)']],7);c.restore();
+  if(!OM.cape)cape(c,Math.sin(st.rt*1.3)*4);   // lambeau de cape : pendu à l'épaule gauche, il tombe avec elle
   lancee(c,st,h);
   if(!st.tient)brasProche(c,st.T);
   c.restore()}
@@ -284,10 +285,10 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   ctx.restore()}
 /* the pieces that fall off in the cinematic of the death (and the anchor of the entry) drawn on their own, in world coordinates: same art, same layers, same rims as the body.
    `A` = centre of the piece in its art frame; `BODY` = where its art frame sits on the body (so that it leaves from its place); place(id, centre x, y, angle, scale, squash) */
-const PCS={ep0:{a:c=>epaule(c,0,0,0,1,true),A:[0,-25]},ep1:{a:c=>epaule(c,0,0,0,1,false),A:[0,-25]},
+const PCS={cape:{a:c=>cape(c,0),A:[-130,-176]},ep0:{a:c=>epaule(c,0,0,0,1,true),A:[0,-25]},ep1:{a:c=>epaule(c,0,0,0,1,false),A:[0,-25]},
   harp:{a:c=>{harponArt(c);chaine(c,[[-214,-66],[-238,-130],[-150,-96],[-170,-132]],13,5.4,'#6e4636','#e2a07a')},A:[-190,-110]},
   armUp:{a:farUp,A:[-100,-228]},armLow:{a:c=>{farLowA(c);farLowB(c)},A:[-165,-140]},fist:{a:nearFist,A:[127,-70]},anchor:{a:ancre,A:[20,-190]}};
-const BODY={ep0:[-106,-250,-.46,.96],ep1:[102,-250,.34,1.22],harp:[0,0,0,1],armUp:[0,0,0,1],armLow:[0,0,0,1],fist:[0,0,0,1],anchor:[0,0,0,1]};
+const BODY={cape:[0,0,0,1],ep0:[-106,-250,-.46,.96],ep1:[102,-250,.34,1.22],harp:[0,0,0,1],armUp:[0,0,0,1],armLow:[0,0,0,1],fist:[0,0,0,1],anchor:[0,0,0,1]};
 function place(id,x,y,r,s,q){init();const P=PCS[id];layer(B2,c=>{c.translate(x-700,y-GY);c.scale(1,q==null?1:q);c.rotate(r);c.scale(s,s);c.translate(-P.A[0],-P.A[1]);P.a(c)});
   ctx.save();ctx.translate(700,GY);blit(B2,1);ctx.restore()}
 function bodyPose(id){const[x,y,r,s]=BODY[id],A=PCS[id].A,co=Math.cos(r),si=Math.sin(r);return{x:x+s*(A[0]*co-A[1]*si),y:y+s*(A[0]*si+A[1]*co),r,s}}

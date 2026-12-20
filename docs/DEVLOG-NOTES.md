@@ -281,3 +281,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouveau haut fait « Je suis un grand garçon » (Chapitre I) : gagner le pont, la Fonderie et le Clocher sans aide visuelle, dans l'ordre et le mode qu'on veut ; chaque phase reste acquise.
 - Hauts faits : 5 « sans tel sort » (Fonderie, Clocher, Phare, égarés C3, souche C3) et « Coup double » (contres critiques 1/10/50) ; les « Pile… » par phase disparaissent.
 - Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.
+- Chapitre II, mort de l'Ancien de rouille : les pièces tombent de haut en bas (épaule et son tissu, bras, poing) ; plus rien ne reste suspendu, le tissu tombe en flottant et finit à plat au sol.

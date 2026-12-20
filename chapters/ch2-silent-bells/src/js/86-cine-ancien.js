@@ -88,12 +88,14 @@ const FALLEN=Object.keys(CINE_A.fallen);
 /* start pose of a piece in the world, from its place on the kneeling body (same transform as kingKneel, once the King has sunk) */
 function startPose(id,sink){const b=AN15.bodyPose(id),th=.08*sink/45,co=Math.cos(th),si=Math.sin(th),lx=b.x,ly=b.y+sink;return{x:700+lx*co-ly*si,y:GY+lx*si+ly*co,r:b.r+th,s:b.s}}
 function fallenPose(id,t,sink){const f=CINE_A.fallen[id],[t0,d,x1,y1,r1,s1]=f,k=sg(t,t0,d),r=t-t0-d,a=startPose(id,sink);
+  if(id==='cape'){const w=Math.sin((t-t0)*7)*.22*Math.sin(Math.PI*k);   // cloth: slow, sways, ends flat on the floor
+    return{x:lerp(a.x,700+x1,k)+w*40,y:lerp(a.y,GY+y1,k*Math.sqrt(k)),r:lerp(a.r,r1,k)+w,s:lerp(a.s,s1,k),q:lerp(1,.3,k),k,t0,d,x1,y1}}
   return{x:lerp(a.x,700+x1,k),y:lerp(a.y,GY+y1,k*k)-(r>0&&r<.3?Math.sin(Math.PI*r/.3)*14:0),r:lerp(a.r,r1,k),s:lerp(a.s,s1,k),k,t0,d,x1,y1}}
 /* which pieces have left the body at instant t (S.omit, read by AN15) */
 function omitAt(t){const o={};for(const id of FALLEN)if(t>=CINE_A.fallen[id][0])o[id]=1;return o}
 function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];if(t<f[0])return;const q=fallenPose(id,t,sink);
     if(q.k>=1){ctx.fillStyle='rgba(1,8,12,.55)';ctx.beginPath();ctx.ellipse(700+q.x1,GY+Math.max(4,q.y1+28),56,8,0,0,TAU);ctx.fill();gl(700+q.x1,GY+q.y1,70,'170,225,245',.2*moon)}
-    AN15.place(id,q.x,q.y,q.r,q.s);
+    AN15.place(id,q.x,q.y,q.r,q.s,q.q);
     dust(700+q.x1,GY+q.y1+26,sg(t,q.t0+q.d,.8),90,20+i);
     const p=sm(sg(t,q.t0+q.d,.12))*(1-sg(t,q.t0+q.d+.12,.6));gl(700+q.x1,GY+q.y1,80,'220,245,255',.55*p)})}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
