@@ -16,7 +16,7 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 10 | Volley dodged. The Watcher sends the light back. | Volée esquivée. Le Veilleur renvoie la lumière. |
 | 11 | Attacks countered. The Watcher sends the lightning back. | Attaques contrées. Le Veilleur renvoie la foudre. |
 | 12 | Phase II · The Hold | Phase II · La cale |
-| 13 | Beneath the Lighthouse, the hull of a stranded ship. The iron, eaten away by salt, seems to have lain here for centuries. | Sous le Phare, la coque d'un navire échoué. Le fer rongé par le sel semble reposer ici depuis des siècles. |
+| 13 | Beneath the Lighthouse, the hold of a stranded ship is wedged into the foundations. The iron, eaten away by salt, looks centuries old. A giant anchor lies at the far end. | Sous le Phare, la cale d'un navire échoué est coincée dans les fondations. Le fer, rongé par le sel, semble là depuis des siècles. Au fond repose une ancre géante. |
 | 14 | After years of waiting, by the light of the moon, only silence answers him. | Après des années d'attente, à la lueur de la lune, seul le silence lui répond. |
 | 15 | Phase II of III · The Hold | Phase II sur III · La cale |
 | 16 | The Rust Elder | L'Ancien de Rouille |
@@ -74,7 +74,7 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 68 | Play again | Rejouer |
 | 69 | Defeat · Phase I | Défaite · Phase I |
 | 70 | Lost in the Mirror Hall. | Perdu dans la salle des reflets. |
-| 71 | Troubled by the echoes, he followed a light with no shadow. The water closes over his own. | Troublé par les échos, il a suivi une lueur sans ombre. L'eau se referme sur la sienne. |
+| 71 | The echoes confused him. He followed a light with no shadow, a reflection, and the water closed over him. | Les échos l'ont troublé. Il a suivi une lueur sans ombre, un reflet, et l'eau s'est refermée sur lui. |
 | 72 | Defeat · Phase II | Défaite · Phase II |
 | 73 | Struck down in the Hold. | Terrassé dans la cale. |
 | 74 | Swept into the rust, he hears only the Elder's toll. | Emporté dans la rouille, il n'entend plus que le glas de l'Ancien. |
@@ -85,8 +85,8 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 79 | Restart | Recommencer |
 | 80 | Retry phase | Réessayer la phase |
 | 81 | On the coast, the mist no longer lifts. | Sur la côte, la brume ne se lève plus. |
-| 82 | Out at sea, the Drowned Lighthouse stands dark. No bell answers it. | Au large, le Phare Noyé se dresse, éteint. Aucune cloche ne lui répond. |
-| 83 | The ships no longer return. The fishermen say the sea keeps what it takes. | Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend. |
+| 82 | Out at sea, the Drowned Lighthouse stands dark. For centuries, its light guided the ships. | Au large, le Phare Noyé se dresse, éteint. Pendant des siècles, sa lumière a guidé les navires. |
+| 83 | The ships no longer return. The fishermen have dragged their boats onto the sand. They say the sea keeps what it takes. | Les navires ne reviennent plus. Les pêcheurs ont tiré leurs barques sur le sable. Ils disent que la mer garde ce qu'elle prend. |
 | 84 | They say its keeper still watches up there. | On dit que sa gardienne veille encore là-haut. |
 | 85 | Chapter II · Silent Bells | Chapitre II · Silent Bells |
 | 86 | CROWN | COURONNE |

@@ -1,19 +1,19 @@
 /* ---------- flux de la phase I : carte d'entrée, combat, fin, défaite ---------- */
 /* Textes d'écran (validés par Kevin le 7 déc., récit seul, aucune aide de jeu ; titres « Les Égarés » / « The Lost » à confirmer par le projet Lore). */
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
-  desc:()=>_('The village still leaves wreaths at the foot of the tower. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de la tour. La cloche s'est tue."),
-  end:()=>_('Where the silence of the lost is heard, a sound echoes far away.','Là où le silence des égarés se fait entendre, un bruit au loin résonne.'),
-  dead:()=>_("The forest smothers the Watcher's last sounds.",'La forêt étouffe les derniers sons du Veilleur.')};
+  desc:()=>_("Every year, the villagers leave wreaths at the foot of the tower. They hope it will keep bringing them good fortune. But the bell no longer rings. Those who entered the forest have not come back.","Chaque année, les villageois déposent des gerbes au pied de la tour. Ils espèrent qu'elle continuera de leur porter chance. Mais la cloche ne sonne plus. Ceux qui sont entrés dans la forêt ne sont pas revenus."),
+  end:()=>_("The lost ones can no longer hear anything. Not even their own names. Somewhere in the distance, a sound echoes.","Les égarés n'entendent plus rien. Pas même leur nom. Au loin, un bruit résonne."),
+  dead:()=>_("In this forest, no sound carries far. The Watcher's last sounds fade among the trees, just like those of the lost ones before him.","Dans cette forêt, aucun son ne porte bien loin. Les derniers sons du Veilleur se perdent parmi les arbres, comme ceux des égarés avant lui.")};
 /* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; textes de cartes validés par Kevin le 8 déc. */
 const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),
-  desc:()=>_('Through the foliage, known by his staff, the chief of the village steps forward.',"À travers les feuillages, reconnaissable à son bâton, le chef du village s'avance."),
-  end:()=>_('After the chief falls, a dull sound echoes from the depths below.','Après la chute du chef, un bruit sourd résonne sous les profondeurs.'),
-  dead:()=>_("The Boughs keep the Watcher's last sound.",'La Ramure garde le dernier son du Veilleur.')};
+  desc:()=>_("The village chief appears between the trees, his staff in hand. The lost ones gather around him. Now, they follow the chief.","Le chef du village apparaît entre les arbres, son bâton à la main. Les égarés se rassemblent autour de lui. Maintenant, ils suivent le chef."),
+  end:()=>_("Beneath the Watcher's feet, the roots begin to move. After the chief falls, a dull sound echoes from the depths below.","Sous les pieds du Veilleur, les racines bougent. Après la chute du chef, un bruit sourd résonne sous les profondeurs."),
+  dead:()=>_("The Boughs close around the Watcher. They keep his last sound, just as they keep the sound of every lost one.","La Ramure se referme sur le Veilleur. Elle garde son dernier son, comme elle garde celui de chaque égaré.")};
 /* Phase III · Le Bois-Sourd : titres provisoires (à confirmer par le projet Lore, liste « à signaler » : Bois-Sourd / Deafwood) ; textes de cartes validés par Kevin le 8 déc. */
 const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois-Sourd'),
-  desc:()=>_('Where the forest hears nothing any more, the stump awakens.',"Là où la forêt n'entend plus rien, la souche s'éveille."),
-  end:()=>_('The stag kneels. The lantern rolls to the foot of the tower.',"Le cerf s'agenouille. La lanterne roule au pied de la tour."),
-  dead:()=>_("The Deafwood keeps the Watcher's last sound.",'Le Bois-Sourd garde le dernier son du Veilleur.')};
+  desc:()=>_("The chief struck the ground with his staff, at the foot of the tower. Where the forest can no longer hear anything, the stump rises. It kept watch here long before the village.","Le chef a frappé le sol de son bâton, au pied de la tour. Là où la forêt n'entend plus rien, la souche se dresse. Elle veillait ici bien avant le village."),
+  end:()=>_("The stag kneels. An unlit lantern falls from its wooden heart and rolls to the foot of the tower.","Le cerf s'agenouille. Une lanterne éteinte tombe de son cœur de bois et roule jusqu'au pied de la tour."),
+  dead:()=>_("The Deafwood keeps the Watcher's last sound. Above, the bell remains silent.","Le Bois-Sourd garde le dernier son du Veilleur. Là-haut, la cloche reste muette.")};
 const PHT={1:PH1,2:PH2,3:PH3};
 const PHN=()=>PHT[S.ph||1];
 function fresh(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]);

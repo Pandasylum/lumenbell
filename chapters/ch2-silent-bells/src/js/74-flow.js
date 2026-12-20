@@ -73,7 +73,7 @@ function victory(){S.mode='won';if(MUSIC.cur!==4)setTheme(4);
 /* one defeat card per phase (decision of Kevin, 5 November 2026): eye, title and body are all shown, as in Chapter I; keyed by the game number 1..3 */
 const DEFEAT=[null,
  {eye:()=>_('Defeat · Phase I','Défaite · Phase I'),title:()=>_('Lost in the Mirror Hall.','Perdu dans la salle des reflets.'),
-  body:()=>_('Troubled by the echoes, he followed a light with no shadow. The water closes over his own.',"Troublé par les échos, il a suivi une lueur sans ombre. L'eau se referme sur la sienne.")},
+  body:()=>_('The echoes confused him. He followed a light with no shadow, a reflection, and the water closed over him.',"Les échos l'ont troublé. Il a suivi une lueur sans ombre, un reflet, et l'eau s'est refermée sur lui.")},
  {eye:()=>_('Defeat · Phase II','Défaite · Phase II'),title:()=>_('Struck down in the Hold.','Terrassé dans la cale.'),
   body:()=>_("Swept into the rust, he hears only the Elder's toll.","Emporté dans la rouille, il n'entend plus que le glas de l'Ancien.")},
  {eye:()=>_('Defeat · Phase III','Défaite · Phase III'),title:()=>_('Swept away on the Reefs.','Emporté sur les récifs.'),
