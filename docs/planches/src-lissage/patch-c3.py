@@ -20,3 +20,9 @@ rep("let SP=null;","let SP=null;LIS3.rs=()=>{SP=null};")
 rep("  mass(c,p,box,l,P,o){o=o||{};","  cw(P){if(!LIS3.on)return P;let a=0;for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q[0]*r[1]-r[0]*q[1]}return a<0?P.slice().reverse():P},\n  mass(c,p,box,l,P,o){o=o||{};")
 rep("path.addPath(polyP(strip(Q1,58,40,1)));path.addPath(polyP(strip(Q2,40,24,1)));","path.addPath(polyP(LIS3.cw(strip(Q1,58,40,1))));path.addPath(polyP(LIS3.cw(strip(Q2,40,24,1))));")
 rep("for(const sg of G.segs)addPts(p,strip(sg.P,sg.w0,sg.w1,.8));","for(const sg of G.segs)addPts(p,LIS3.cw(strip(sg.P,sg.w0,sg.w1,.8)));")
+# Plus clair (retour de Kevin, 20 déc.) : l'écorce sombre (souche, cerf) remonte vers un gris-vert de lune, pour se lire sur le décor ; l'os ne bouge pas
+rep("  mass(c,p,box,l,P,o){o=o||{};","""  clair:{ton:[169,174,146],sh:.14,base:.25,lit:.28,rim:.15,seuil:70},
+  pal(P){const K=LIS3.clair,h=s=>{const m=/^#([0-9a-f]{6})$/i.exec(s);return m?[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)):null},b=h(P.base);
+    if(!b||b[0]+b[1]+b[2]>3*K.seuil)return P;const mx=(s,k)=>{const v=h(s);return v?'rgb('+v.map((x,i)=>Math.round(x+(K.ton[i]-x)*k)).join(',')+')':s};
+    return Object.assign({},P,{sh:mx(P.sh,K.sh),base:mx(P.base,K.base),lit:mx(P.lit,K.lit),_r:K.rim})},
+  mass(c,p,box,l,P,o){o=o||{};P=LIS3.pal(P);if(P._r)o=Object.assign({},o,{ra:(o.ra||.55)+P._r});""")

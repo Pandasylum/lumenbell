@@ -4418,7 +4418,11 @@ const LIS3=window.LIS3={on:true,rs(){},T:null,
     const x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,e.width,e.height);x.setTransform(c.getTransform());return x},
   put(c){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(LIS3.T,0,0);c.restore()},
   cw(P){if(!LIS3.on)return P;let a=0;for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q[0]*r[1]-r[0]*q[1]}return a<0?P.slice().reverse():P},
-  mass(c,p,box,l,P,o){o=o||{};const d1=o.d1||5,d2=o.d2||30,[bx,by,bw,bh]=box,big=[bx-300,by-300,bw+600,bh+600];
+  clair:{ton:[169,174,146],sh:.14,base:.25,lit:.28,rim:.15,seuil:70},
+  pal(P){const K=LIS3.clair,h=s=>{const m=/^#([0-9a-f]{6})$/i.exec(s);return m?[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)):null},b=h(P.base);
+    if(!b||b[0]+b[1]+b[2]>3*K.seuil)return P;const mx=(s,k)=>{const v=h(s);return v?'rgb('+v.map((x,i)=>Math.round(x+(K.ton[i]-x)*k)).join(',')+')':s};
+    return Object.assign({},P,{sh:mx(P.sh,K.sh),base:mx(P.base,K.base),lit:mx(P.lit,K.lit),_r:K.rim})},
+  mass(c,p,box,l,P,o){o=o||{};P=LIS3.pal(P);if(P._r)o=Object.assign({},o,{ra:(o.ra||.55)+P._r});const d1=o.d1||5,d2=o.d2||30,[bx,by,bw,bh]=box,big=[bx-300,by-300,bw+600,bh+600];
     c.save();c.clip(p);
     c.fillStyle=P.lit;c.fillRect(bx-4,by-4,bw+8,bh+8);
     c.save();c.translate(-l[0]*d1,-l[1]*d1);c.fillStyle=P.base;c.fill(p);c.restore();
@@ -6161,7 +6165,7 @@ const PL_LIS={mk(PH,set,ver,loupe){
   setInterval(()=>{try{if(S.mode==='intro')endIntro();else if(S.mode==='card'&&S.introCard&&!S.cleared)beginPlay();if(S.mode==='play')S.hp=S.hpMax}catch(e){}},120);
   const enJeu=n=>{try{LB.menu.hide();LB.pause.hide();hideCard()}catch(e){}if(n===1)startRun('normal',true);else enterPhase(n,{first:true});try{endIntro()}catch(e){}beginPlay()};
   PL_LIS.mk([['Les égarés',()=>enJeu(1),[66,52]],['Le chef',()=>enJeu(2),[70,42]],['La souche',()=>enJeu(3),[64,48]],['Le cerf',()=>{enJeu(3);S.wd={crown:1,armR:1};startPart2();beginPlay()},[64,42]]],
-    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v1',{el:()=>document.getElementById('c')});
+    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v2',{el:()=>document.getElementById('c')});
 })();
 
 applyLang();LB.loop.add(loop);

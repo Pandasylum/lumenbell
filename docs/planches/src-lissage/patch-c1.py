@@ -26,3 +26,16 @@ rep("  function core(c,o,g){","""  /* lissage : le corps entier dans un calque, 
     if(fr)fr(rig);return rig}
   function core(c,o,g){""")
 rep("return {draw,ik,L1,L2,cuireAile,","return {LIS,rebuild(){SP=null},draw,ik,L1,L2,cuireAile,")
+# Vie du haut du corps pendant l'entrée (Après) : épaules qui roulent, bras en balancier opposé aux jambes, buste qui tombe dans le pas, tête qui suit le choc
+rep("return{lift:p.lift,wx:0,dip,walking:p.k?1:0,leg:k=>(k==='f'?p.f:p.n)-ix}}",
+"""const H=COL_VIE,D=P.duree;let sw=0;for(let i=0;i<P.pas;i++){const g=i===P.pas-1?0:(i%2?-1:1),u=clamp01((t-i*D-H.retard)/(D*H.glisse)),e=u*u*(3-2*u);sw+=(g-sw)*e}
+  const imp=CW.eT!=null?Math.pow(Math.max(0,1-(tm-CW.eT)/H.choc),2):0,air=(p.lift.f+p.lift.n)/P.lever;
+  return{lift:p.lift,wx:0,dip,walking:p.k?1:0,leg:k=>(k==='f'?p.f:p.n)-ix,sw,imp,air}}
+const COL_VIE={on:true,retard:.08,glisse:.95,choc:.7,epaule:9,bras:20,leve:6,tord:.03,pique:.05,tete:.07,porte:.02};""")
+rep("p[0]+=MN[0]*m;p[1]+=MN[1]*m",
+"""let vn=[0,0],vt=0;if(COL_VIE.on&&wk.sw!=null){const V2=COL_VIE,sw=wk.sw,im=wk.imp;
+    p[3]+=V2.epaule*sw;p[4]-=V2.epaule*sw;p[2]+=V2.tord*sw;p[5]+=V2.bras*sw;p[6]-=V2.leve*Math.max(0,-sw);vn=[-V2.bras*sw,-V2.leve*Math.max(0,sw)];
+    p[0]-=V2.pique*im+V2.porte*wk.air;vt=-V2.tete*im}
+  p[0]+=MN[0]*m;p[1]+=MN[1]*m""")
+rep("nn:[R.nn[0]+RU.nn[0],R.nn[1]+RU.nn[1]]","nn:[R.nn[0]+RU.nn[0]+vn[0],R.nn[1]+RU.nn[1]+vn[1]]")
+rep("tete:R.tete+RU.tete","tete:R.tete+RU.tete+vt")
