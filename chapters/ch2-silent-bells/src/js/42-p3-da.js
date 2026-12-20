@@ -416,7 +416,7 @@ function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
-const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});let JON=false;   /* jonctions du Phare (41-p3-jonctions.js) */
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});let JON=false;   /* jonctions du Phare (44-p3-jonctions.js) */
 function sceneTour(c,t,s){JON=true;try{sceneTour0(c,t,s)}finally{JON=false}}
 function sceneTour0(c,t,s){const pose=poseImage(),mv=mv_;
   const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);

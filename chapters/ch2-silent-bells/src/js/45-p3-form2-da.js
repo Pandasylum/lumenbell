@@ -277,7 +277,7 @@ const ORB=T=>{const cx=0,cy=-282,o={};let i=0,j=0;
   o.cape={x:-216,y:cy+20+Math.sin(T)*7,r:.5,sx:.8,sy:.8,z:.2};o.veilleuse={x:210,y:cy+30+Math.cos(T)*7,r:-.4,sx:.9,sy:.9,z:.2};
   return o};
 const MED={x:TX,y:G-270,r:80};
-const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});   /* jonctions du Phare (41-p3-jonctions.js) */
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});   /* jonctions du Phare (44-p3-jonctions.js) */
 function eclatee(c,pose,med,t,tent,jonc){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
   const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;SF.lien(c,n,q,med,tent,0,t)};   // le bras et le tour arrière (41-sans-fond.js)
   const une=n=>{une0(n);if(tent>0&&!SOUCHE.has(n)&&pose[n])SF.lien(c,n,pose[n],med,tent,1,t)};   // puis le tour avant, sur la pièce
