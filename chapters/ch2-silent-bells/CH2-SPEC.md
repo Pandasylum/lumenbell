@@ -36,11 +36,11 @@ La cloche de tête du Roi est la cloche du Phare. Signes anguleux sur le bord (�
 ## Textes validés (français ; l'anglais est à écrire dans le même esprit)
 
 Référence lue par tests/texts.js et tests/ch2-lib.js ; titres de section exacts. Les nouveaux textes en attente sont dans CHANGEMENTS.md:A.
-**Intro** : 1. « Sur la côte, la brume ne se lève plus. » 2. « Au large, le Phare Noyé se dresse, éteint. Aucune cloche ne lui répond. » 3. « Les navires ne reviennent plus. Les pêcheurs disent que la mer garde ce qu'elle prend. » 4. « On dit que sa gardienne veille encore là-haut. » 5. Titre : « Chapitre II · Silent Bells ».
+**Intro** : 1. « Sur la côte, la brume ne se lève plus. » 2. « Au large, le Phare Noyé se dresse, éteint. Pendant des siècles, sa lumière a guidé les navires. » 3. « Les navires ne reviennent plus. Les pêcheurs ont tiré leurs barques sur le sable. Ils disent que la mer garde ce qu'elle prend. » 4. « On dit que sa gardienne veille encore là-haut. » 5. Titre : « Chapitre II · Silent Bells ».
 
 **Phase I · La salle des reflets** (boss : la Voix Creuse) : entrée « Une étrange pesanteur enveloppe le pied du Phare. Des sonorités cristallines résonnent dans l'immensité. Parmi ces échos suspendus, une voix flotte dans l'air, empreinte d'une profonde tristesse. » ; fin « La Voix s'éteint dans un dernier murmure, familier au Veilleur. » (l'animation de la lanterne du Veilleur qui faiblit, la trappe, la chute de la lanterne turquoise et le miroir brisé sont montrés, pas écrits)
 
-**Phase II · La cale** (boss : l'Ancien de Rouille) : entrée « Sous le Phare, la coque d'un navire échoué. Le fer rongé par le sel semble reposer ici depuis des siècles. » ; fin « Après des années d'attente, à la lueur de la lune, seul le silence lui répond. » (le sol ne cède pas : c'est le navire qui s'écroule, la lueur turquoise vient de son cœur et se voit)
+**Phase II · La cale** (boss : l'Ancien de Rouille) : entrée « Sous le Phare, la cale d'un navire échoué est coincée dans les fondations. Le fer, rongé par le sel, semble là depuis des siècles. Au fond repose une ancre géante. » ; fin « Après des années d'attente, à la lueur de la lune, seul le silence lui répond. » (le sol ne cède pas : c'est le navire qui s'écroule, la lueur turquoise vient de son cœur et se voit)
 
 **Phase III · Les récifs** (boss : le Phare Noyé ; forme II : la Sans-Fond, sans carton) : entrée « La mer s'est retirée. Les navires qu'elle a pris dorment sur le récif, leurs carcasses livrées à une présence qui ne connaît ni repos ni oubli. » ; fin « Dans les décombres gît la cloche du Phare, fêlée et muette. »
 
