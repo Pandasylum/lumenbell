@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><title>Gravures des nouveaux hauts faits</title><body style="margin:0;background:#0e1120;color:#c9d4f0;font:14px sans-serif;padding:16px"><h3>Nouvelles gravures (même tracé que le jeu), éteinte / rallumée</h3><div id=r style="display:flex;gap:18px;flex-wrap:wrap"></div><script>
+const BELL=(()=>{const p=new Path2D();p.moveTo(-10,16);p.bezierCurveTo(-10.5,10.5,10.5,10.5,10,16);p.bezierCurveTo(12,30,15,44,21,51);p.quadraticCurveTo(26,55,26.5,58);p.quadraticCurveTo(0,62.5,-26.5,58);p.quadraticCurveTo(-26,55,-21,51);p.bezierCurveTo(-15,44,-12,30,-10,16);p.closePath();return p})();
+function glyph(c,g){c.beginPath();
+  const fl=(x,y,s)=>{c.moveTo(x,y-9*s);c.bezierCurveTo(x+6*s,y-3*s,x+6.5*s,y+3*s,x+2.5*s,y+7*s);c.quadraticCurveTo(x,y+8.5*s,x-2.5*s,y+7*s);c.bezierCurveTo(x-6.5*s,y+3*s,x-4*s,y-2*s,x,y-9*s)},
+    ring=r=>{c.moveTo(r,34);c.arc(0,34,r,0,6.283)},
+    wv=(y,a)=>{c.moveTo(-a,y);c.quadraticCurveTo(-a/2,y-5,0,y);c.quadraticCurveTo(a/2,y+5,a,y)},
+    leaf=(x,y,s)=>{c.moveTo(x,y-7*s);c.quadraticCurveTo(x+6*s,y,x,y+7*s);c.quadraticCurveTo(x-6*s,y,x,y-7*s);c.moveTo(x,y-5*s);c.lineTo(x,y+7*s)},
+    bl=(x,y,s)=>{c.moveTo(x-2.5*s,y-4*s);c.quadraticCurveTo(x,y-7*s,x+2.5*s,y-4*s);c.lineTo(x+4.5*s,y+3*s);c.lineTo(x-4.5*s,y+3*s);c.closePath()},
+    lan=(fx)=>{c.moveTo(-3,24);c.lineTo(3,24);c.moveTo(-5.5,28);c.lineTo(5.5,28);c.lineTo(4.5,41);c.lineTo(-4.5,41);c.closePath();c.moveTo(0,21);c.lineTo(0,24);if(fx)fl(0,35,.42)};
+  switch(g){
+   case'guard':c.moveTo(-2,24);c.lineTo(-2,44);c.moveTo(4,25);c.quadraticCurveTo(10,34,4,43);break;
+   case'dodge':c.moveTo(-9,40);c.quadraticCurveTo(-8,26,6,27);c.moveTo(2,23.5);c.lineTo(6.5,27);c.lineTo(2.5,31);break;
+   case'dome':c.moveTo(-11,41);c.lineTo(11,41);c.moveTo(-9,41);c.arc(0,41,9,Math.PI,0);break;
+   case'return':c.moveTo(9,40);c.lineTo(-3,40);c.quadraticCurveTo(-10,40,-10,33);c.quadraticCurveTo(-10,26,-2,26);c.lineTo(7,26);c.moveTo(3,22.5);c.lineTo(7,26);c.lineTo(3,29.5);break;
+   case'mirror':c.ellipse(0,34,6.5,9.5,0,0,6.283);c.moveTo(0,25);c.lineTo(0,43);break;
+   case'riposte':for(let i=0;i<8;i++){const a=i*.785;c.moveTo(Math.cos(a)*3.5,34+Math.sin(a)*3.5);c.lineTo(Math.cos(a)*(i%2?7:10),34+Math.sin(a)*(i%2?7:10))}break;
+   case'fall':c.save();c.translate(0,34);c.rotate(.5);c.translate(0,-34);lan(false);c.restore();c.moveTo(-11,44);c.lineTo(11,44);break;
+   case'perfect':ring(10);c.moveTo(3,34);c.arc(0,34,3,0,6.283);c.moveTo(0,20.5);c.lineTo(0,24);break;
+   case'flame':fl(0,34,1.1);break;
+   case'wave':c.moveTo(-11,43);c.quadraticCurveTo(-9,28,1,27);c.quadraticCurveTo(10,27,10,35);c.quadraticCurveTo(6,32,3,35);c.moveTo(-11,43);c.lineTo(11,43);break;
+   case'whip':c.moveTo(-10,43);c.quadraticCurveTo(-9,25,3,29);c.quadraticCurveTo(10,32,5,38);c.moveTo(8,26);c.lineTo(12,23);c.moveTo(10,31);c.lineTo(14,31);break;
+   case'beam':c.moveTo(-10,34);c.lineTo(11,25);c.moveTo(-10,34);c.lineTo(11,34);c.moveTo(-10,34);c.lineTo(11,43);c.moveTo(-6,34);c.arc(-8,34,2,0,6.283);break;
+   case'vine':c.moveTo(0,21);c.bezierCurveTo(-10,27,10,35,0,42);c.quadraticCurveTo(-3,45,-4,48);leaf(7,28,.6);leaf(-7,36,.6);break;
+   case'seed':c.moveTo(-9,44);c.lineTo(9,44);c.moveTo(-5,44);c.quadraticCurveTo(0,38,5,44);c.moveTo(0,40);c.lineTo(0,32);c.moveTo(0,32);c.quadraticCurveTo(-8,31,-9,23);c.quadraticCurveTo(-1,24,0,32);c.moveTo(0,32);c.quadraticCurveTo(8,31,9,23);c.quadraticCurveTo(1,24,0,32);break;
+   case'crit':c.moveTo(-9,44);c.lineTo(-1,24);c.moveTo(1,44);c.lineTo(9,24);c.moveTo(-4,24);c.lineTo(-1,24);c.lineTo(-2,27);c.moveTo(6,24);c.lineTo(9,24);c.lineTo(8,27);break;
+   case'grown':c.moveTo(-11,44);c.lineTo(11,44);c.moveTo(3,44);c.lineTo(0,41);c.lineTo(-3,44);c.lineTo(0,47);c.closePath();lan(false);break;
+   case'arch':c.moveTo(-11,28);c.lineTo(11,28);c.moveTo(-9,42);c.lineTo(-9,33);c.quadraticCurveTo(0,24,9,33);c.lineTo(9,42);break;
+   case'crucible':c.moveTo(-8,28);c.lineTo(8,28);c.lineTo(6,40);c.quadraticCurveTo(0,44,-6,40);c.closePath();c.moveTo(8,28);c.lineTo(11,26);fl(0,24.5,.3);break;
+   case'bell':bl(0,35,1.6);c.moveTo(1.6,42.5);c.arc(0,42.5,1.6,0,6.283);break;
+   case'flames':fl(-7.5,36,.55);fl(0,32,.7);fl(7.5,36,.55);break;
+   case'chain':c.ellipse(-4,31,4.5,3,-.6,0,6.283);c.moveTo(8.5,37);c.ellipse(4,37,4.5,3,-.6,0,6.283);break;
+   case'horns':c.moveTo(-3,36);c.quadraticCurveTo(-11,33,-9,23);c.moveTo(3,36);c.quadraticCurveTo(11,33,9,23);c.moveTo(-3,36);c.quadraticCurveTo(0,44,3,36);break;
+   case'trialF':ring(11);fl(0,35,.65);break;
+   case'trialW':ring(11);wv(31,6.5);wv(37.5,6.5);break;
+   case'trialE':ring(11);leaf(0,34,.95);break;
+   case'tower':c.moveTo(-4.5,43);c.lineTo(-2.6,29);c.lineTo(2.6,29);c.lineTo(4.5,43);c.closePath();c.moveTo(-3.5,29);c.lineTo(0,23.5);c.lineTo(3.5,29);c.moveTo(-10,27);c.lineTo(-6,28);c.moveTo(10,27);c.lineTo(6,28);break;
+   case'eye':c.moveTo(-11,34);c.quadraticCurveTo(0,24,11,34);c.quadraticCurveTo(0,44,-11,34);c.moveTo(3,34);c.arc(0,34,3,0,6.283);break;
+   case'harpoon':c.moveTo(-8,42);c.lineTo(7,25);c.moveTo(1,25);c.lineTo(7,25);c.lineTo(7,31);c.moveTo(-3,36);c.lineTo(-6,33);break;
+   case'head':c.moveTo(3,29);c.arc(0,29,3,0,6.283);wv(38,10);break;
+   case'lowtide':wv(40,10);c.moveTo(0,24);c.lineTo(0,34);c.moveTo(-3.5,30.5);c.lineTo(0,34);c.lineTo(3.5,30.5);break;
+   case'bells3':bl(-7,31,.75);bl(7,31,.75);bl(0,40,.75);break;
+   case'jelly':c.moveTo(-8,32);c.quadraticCurveTo(0,20,8,32);c.closePath();for(const x of[-5,0,5]){c.moveTo(x,33);c.quadraticCurveTo(x+2,38,x,43)}break;
+   case'antlers':c.moveTo(0,44);c.lineTo(0,37);for(const k of[-1,1]){c.moveTo(0,37);c.quadraticCurveTo(k*7,34,k*8,24);c.moveTo(k*4.5,33);c.lineTo(k*10.5,31);c.moveTo(k*7.4,28);c.lineTo(k*3.5,25)}break;
+   case'nine':for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=(i-1)*6,y=34+(j-1)*6;c.moveTo(x+1.5,y);c.arc(x,y,1.5,0,6.283)}break;
+   case'staff':c.moveTo(-3,44);c.lineTo(3,26);c.moveTo(3,26);c.quadraticCurveTo(6,22,9,24);c.moveTo(3,26);c.quadraticCurveTo(-1,22,-4,24);c.moveTo(4.5,29);c.lineTo(9,29);break;
+   case'ball':c.moveTo(7,35);c.arc(0,35,7,0,6.283);c.moveTo(-5,30);c.lineTo(5,40);c.moveTo(5,30);c.lineTo(-5,40);c.moveTo(-11,26);c.lineTo(-8,26);c.moveTo(-12,30);c.lineTo(-9,30);break;
+   case'spiral':for(let a=0;a<14.5;a+=.25){const r=.75*a,x=Math.cos(a)*r,y=34+Math.sin(a)*r;a?c.lineTo(x,y):c.moveTo(x,y)}break;
+   case'stump':c.moveTo(-6,40);c.lineTo(-5,28);c.lineTo(5,28);c.lineTo(6,40);c.moveTo(-5,28);c.quadraticCurveTo(0,25,5,28);c.moveTo(-6,40);c.quadraticCurveTo(-9,42,-11,44);c.moveTo(6,40);c.quadraticCurveTo(9,42,11,44);c.moveTo(-1,40);c.lineTo(-1,44);break;
+   case'roots':c.moveTo(-11,27);c.lineTo(11,27);c.moveTo(0,27);c.lineTo(0,34);c.quadraticCurveTo(-6,38,-8,44);c.moveTo(0,34);c.quadraticCurveTo(6,38,8,44);c.moveTo(0,34);c.lineTo(0,44);break;
+   case'spires':for(const[x,h]of[[-7,13],[0,18],[7,13]]){c.moveTo(x-2.6,43);c.lineTo(x,43-h);c.lineTo(x+2.6,43)}c.moveTo(-11,43);c.lineTo(11,43);break;
+   case'tally':for(const x of[-7,-3.5,0,3.5])  {c.moveTo(x,26);c.lineTo(x,42)}c.moveTo(-10,39);c.lineTo(7,28);break;
+   case'glass':c.moveTo(-6.5,25);c.lineTo(6.5,25);c.lineTo(-6.5,43);c.lineTo(6.5,43);c.closePath();break;
+   case'trials':for(const x of[-7,0,7]){c.moveTo(x+3.2,34);c.arc(x,34,3.2,0,6.283)}c.moveTo(-11,40);c.lineTo(11,40);break;
+   case'cloak':c.moveTo(0,23);c.quadraticCurveTo(-4,24,-5,29);c.lineTo(-10,43);c.lineTo(10,43);c.lineTo(5,29);c.quadraticCurveTo(4,24,0,23);c.moveTo(-1,30);c.lineTo(1,30);break;
+   case'lantern':lan(true);break;
+   case'relit':lan(true);c.moveTo(-10,25);c.lineTo(-8,27);c.moveTo(10,25);c.lineTo(8,27);c.moveTo(-11,33);c.lineTo(-8.5,33);c.moveTo(11,33);c.lineTo(8.5,33);break;
+   case'spiked':c.moveTo(5.5,35);c.arc(0,35,5.5,0,6.283);for(let i=0;i<8;i++){const a=i*.785;c.moveTo(Math.cos(a)*5.5,35+Math.sin(a)*5.5);c.lineTo(Math.cos(a)*9,35+Math.sin(a)*9)}c.moveTo(-6,28);c.lineTo(-10,23);break;
+   case'nowet':c.moveTo(0,24);c.bezierCurveTo(6,32,6,40,0,41);c.bezierCurveTo(-6,40,-6,32,0,24);c.moveTo(-10,25);c.lineTo(10,43);break;
+   case'nostaff':c.moveTo(-3,44);c.lineTo(3,26);c.moveTo(3,26);c.quadraticCurveTo(6,22,9,24);c.moveTo(3,26);c.quadraticCurveTo(-1,22,-4,24);c.moveTo(-10,25);c.lineTo(10,43);break;
+   case'thread':c.moveTo(0,40);c.bezierCurveTo(-11,32,-6,23,0,29);c.bezierCurveTo(6,23,11,32,0,40);c.moveTo(0,40);c.lineTo(0,45);break;
+   case'series':for(let i=0;i<5;i++){const x=-10+i*5;c.moveTo(x+1.6,34);c.arc(x,34,1.6,0,6.283)}c.moveTo(-11,39);c.lineTo(11,39);break;
+   case'revenant':c.moveTo(-9,44);c.lineTo(9,44);c.moveTo(-4,44);c.lineTo(-4,30);c.quadraticCurveTo(-4,24,2,24);c.quadraticCurveTo(8,24,8,30);c.lineTo(8,36);c.moveTo(4.5,33);c.lineTo(8,36.5);c.lineTo(11,33);break;
+   case'onego':c.moveTo(-11,34);c.lineTo(10,34);c.moveTo(5,29);c.lineTo(10,34);c.lineTo(5,39);for(const x of[-8,-3,2]){c.moveTo(x,31.5);c.lineTo(x,36.5)}break;
+   case'vigil':c.moveTo(6,25);c.arc(0,34,10,-1,1);c.arc(4.5,34,7.6,.85,-.85,true);break;
+   case'chimes':for(let i=0;i<6;i++){const a=i*1.047+.3,x=Math.cos(a)*9,y=34+Math.sin(a)*5;c.moveTo(x+1.6,y);c.arc(x,y,1.6,0,6.283)}c.moveTo(1,34);c.arc(0,34,1,0,6.283);break;
+   case'tale':c.moveTo(0,27);c.quadraticCurveTo(-5,24,-11,26);c.lineTo(-11,41);c.quadraticCurveTo(-5,39,0,42);c.quadraticCurveTo(5,39,11,41);c.lineTo(11,26);c.quadraticCurveTo(5,24,0,27);c.lineTo(0,42);break;
+   case'allbells':bl(0,33,1.8);c.moveTo(-11,43);c.lineTo(11,43);break}
+}
+const N={wave:['Pas de vague','#f3b072'],whip:['Le fouet claque dans le vide','#f3b072'],beam:['Hors du faisceau','#a6e3cc'],vine:['Lâche-moi les lianes','#cfe7a8'],seed:['Rien n’a germé','#cfe7a8'],crit:['Coup double (cumulatif)','#c9d4f0'],grown:['Je suis un grand garçon','#f3b072']};
+function bell(k,lit,col){const cv=document.createElement('canvas');cv.width=cv.height=130;const c=cv.getContext('2d');c.translate(65,4);c.scale(1.6,1.6);c.fillStyle=lit?'#8a5a2c':'#2a3048';c.fill(BELL);c.save();c.clip(BELL);c.fillStyle=lit?'#b07a40':'#353c58';c.fillRect(-30,16,12,50);c.restore();c.lineJoin=c.lineCap='round';
+ c.save();c.translate(0,.9);glyph(c,k);c.strokeStyle=lit?'rgba(255,214,160,.32)':'rgba(201,212,240,.13)';c.lineWidth=2.2;c.stroke();c.restore();glyph(c,k);c.strokeStyle='#181c2b';c.lineWidth=2.4;c.stroke();if(lit){glyph(c,k);c.strokeStyle=col;c.lineWidth=1.3;c.stroke()}return cv}
+for(const k in N){const d=document.createElement('div');d.innerHTML='<b>'+N[k][0]+'</b><br>';d.append(bell(k,0),bell(k,1,N[k][1]));r.append(d)}
+</script>
