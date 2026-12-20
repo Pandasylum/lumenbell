@@ -30,6 +30,7 @@ LB.parfait=(()=>{
     if(serie){H.push({px:x,py:y,gy:sol,t:now(),m:'garde'});son('ting',G.vol,G.gamme[Math.min(H.filter(h=>h.m==='garde').length,G.gamme.length)-1])}
     else son('ting',G.rompu,1)}
   function contre(crit){if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
+    if(crit&&LB.feats&&LB.feats.crit)LB.feats.crit();
     if(!crit||!O.cible){rompre();return}
     const n=now(),c=O.cible();g.forEach((h,i)=>{const p=place(H.indexOf(h),H.length);h.m='file';h.x=p[0];h.y=p[1];h.t=n+i*T.crit.ecart;h.c=c});
     hudAt=n+T.crit.vol+(g.length-1)*T.crit.ecart+.5}
