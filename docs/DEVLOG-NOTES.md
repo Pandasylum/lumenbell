@@ -299,3 +299,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Outro C1 : le beffroi entier du Clocher P3 (pavillon, piliers, poutre) porte la cloche, calque du jeu repris tel quel (BEL3.beffroi).
 - La chaîne du Colosse sonne enfin lourde, les cloches qui se balancent donnent un seul coup grave, et les cris des boss s'arrêtent avec l'image au lieu de hurler dans le vide.
 - Outro C1 et fin de la P3 : les Flèches ont la forme des tours du hub, en ombre avec la lueur en haut, et le Phare a le sommet plein.
+
+- Aide visuelle : bouton centré sur la carte de défaite, proposée après 3 défaites en Normal (Facile : à chaque défaite). Nouveau réglage de volume dans l engrenage.

@@ -75,7 +75,7 @@ function applyDiff(name){
   T.flwin=BASEW.flwin*fm;BRW=BASEW.breath*fm;
   LB.hud.track(R?3:Q?2:1,{trial:!!d.trial});   /* Épreuve : frise masquée, phases fermées */
   lastP=lastB=-1;
-  LB.help.use(d);tries=[0,0,0,0];cntS=null;   /* aide mémorisée (lb-help), décochée et désactivée en Épreuve ; défaites remises à zéro */
+  LB.help.use(d,name);tries=[0,0,0,0];cntS=null;   /* aide mémorisée (lb-help), décochée et désactivée en Épreuve ; défaites remises à zéro */
 }
 $('menuBtn').addEventListener('click',e=>{showMenu(true);e.currentTarget.blur()});
 /* Espace, flèche haut, W, Z, toucher : action ; relâchement ; P / Échap : pause ; R : réessayer (arène seule, sans carte) ;

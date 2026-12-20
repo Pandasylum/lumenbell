@@ -35,9 +35,10 @@ const SPY=()=>{const L=window.__t.LB;window.__c={track:0,marks:0};const K=L.cue.
    await pg.evaluate(d=>{const T=window.__t;T.applyDiff(d);T.goPhase(1);T.start()},d);const seq=[];
    for(let i=0;i<4;i++){await lose();seq.push(await pg.evaluate(card))}
    const offers=seq.map(s=>s.go2===OFFER.fr);
-   if(d==='easy'||d==='normal'){check(offers.every(x=>x)&&/repères visuels/.test(seq[0].desc),'ch1 '+d+' : proposition '+JSON.stringify(seq));
+   const want=d==='easy'?[1,1,1,1]:[0,0,1,1],n=d==='easy'?1:3;   // Facile : chaque défaite ; Normal : à partir de la 3e
+   if(d==='easy'||d==='normal'){check(offers.every((x,i)=>x===!!want[i])&&/repères visuels/.test(seq[3].desc),'ch1 '+d+' : proposition '+JSON.stringify(seq));
     // on accepte des la 1re defaite
-    await pg.evaluate(d=>{const T=window.__t;T.applyDiff(d);T.goPhase(1);T.start()},d);await lose();
+    await pg.evaluate(d=>{const T=window.__t;T.applyDiff(d);T.goPhase(1);T.start()},d);for(let i=0;i<n;i++)await lose();
     await pg.click('#go2');await pg.waitForTimeout(200);const s=await pg.evaluate(card);check(s.help&&s.key==='1'&&!s.vis,'ch1 Facile : « Activer l\'aide » '+JSON.stringify(s));
     for(let i=0;i<3;i++)await lose();check((await pg.evaluate(card)).go2===null,'ch1 Facile : proposition alors que l\'aide est active');
     await pg.evaluate(()=>{const T=window.__t;T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v=false]').click();T.LB.settings.toggle(false)})}
@@ -56,11 +57,12 @@ const SPY=()=>{const L=window.__t.LB;window.__c={track:0,marks:0};const K=L.cue.
   await pg.goto('file://'+testPage());await pg.waitForTimeout(300);
   const step=(s,draw)=>pg.evaluate(([s,draw])=>{for(let i=0;i<Math.round(s*60);i++)window.__t.step(1/60,draw&&i%3===0)},[s,!!draw]);
   for(const d of ['easy','normal','tn']){
-   await pg.evaluate(d=>{const T=window.__t;T.LB.help.use(T.DIFFS[d]);T.startRun(d,true)},d);const seq=[];
+   await pg.evaluate(d=>{const T=window.__t;T.LB.help.use(T.DIFFS[d],d);T.startRun(d,true)},d);const seq=[];
    for(let i=0;i<4;i++){await pg.evaluate(()=>window.__t.deathCard());seq.push(await pg.evaluate(card))}
    const offers=seq.map(s=>s.go2===OFFER.fr);
-   if(d==='easy'||d==='normal'){check(offers.every(x=>x),'ch2 '+d+' : proposition '+JSON.stringify(seq.map(s=>s.go2)));
-    await pg.evaluate(d=>{const T=window.__t;T.LB.help.use(T.DIFFS[d]);T.startRun(d,true);T.deathCard()},d);
+   const want=d==='easy'?[1,1,1,1]:[0,0,1,1],n=d==='easy'?1:3;
+   if(d==='easy'||d==='normal'){check(offers.every((x,i)=>x===!!want[i]),'ch2 '+d+' : proposition '+JSON.stringify(seq.map(s=>s.go2)));
+    await pg.evaluate(d=>{const T=window.__t;T.LB.help.use(T.DIFFS[d],d);T.startRun(d,true);for(let i=0;i<(d==='easy'?1:3);i++)T.deathCard()},d);
     await pg.click('#go2');await pg.waitForTimeout(100);const s=await pg.evaluate(card);check(s.help&&s.key==='1'&&!s.vis&&await pg.evaluate(()=>window.__t.S.mode)==='play','ch2 Facile : « Activer l\'aide » '+JSON.stringify(s));
     await pg.evaluate(()=>{for(let i=0;i<3;i++)window.__t.deathCard()});check((await pg.evaluate(card)).go2!==OFFER.fr,'ch2 Facile : proposition alors que l\'aide est active');
     await pg.evaluate(()=>{const T=window.__t;T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v=false]').click();T.LB.settings.toggle(false)})}
@@ -68,7 +70,7 @@ const SPY=()=>{const L=window.__t.LB;window.__c={track:0,marks:0};const K=L.cue.
    console.log('ch2',d,'propositions',JSON.stringify(offers))}
   await pg.evaluate(SPY);
   for(const [d,on] of [['normal',true],['easy',true],['normal',false],['hard',true]]){
-   await pg.evaluate(([d,on])=>{const T=window.__t;T.LB.help.use(T.DIFFS[d==='hard'?'normal':d]);if(T.LB.help.on()!==on){T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v='+on+']').click();T.LB.settings.toggle(false)}if(d==='hard')T.LB.help.use(T.DIFFS.hard);T.startRun(d,true)},[d,on]);
+   await pg.evaluate(([d,on])=>{const T=window.__t;T.LB.help.use(T.DIFFS[d==='hard'?'normal':d],d==='hard'?'normal':d);if(T.LB.help.on()!==on){T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v='+on+']').click();T.LB.settings.toggle(false)}if(d==='hard')T.LB.help.use(T.DIFFS.hard);T.startRun(d,true)},[d,on]);
    for(let i=0;i<30&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++)await step(.5);await pg.evaluate(()=>window.__t.go());
    await pg.evaluate(()=>{const S=window.__t.S;S.hp=S.hpMax=99;window.__c={track:0,marks:0}});await step(12,true);const c=await pg.evaluate(()=>window.__c);
    if(!on||d==='hard')check(c.track===0,'ch2 '+(on?'Difficile (lb-help oui)':'sans aide')+' : repere dessine '+JSON.stringify(c));else check(c.marks>0,'ch2 '+d+' : '+JSON.stringify(c));

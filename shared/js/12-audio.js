@@ -3,7 +3,7 @@
    Niveaux par chapitre : LB.setup({audio:{master,sfx,mus}}), 1 par défaut. LB.audio.dest = sortie brute (musique qui a sa propre chaîne).
    Teinte par chapitre (fonte des bruitages dans l'ambiance, tools/son/fonte/) : LB.setup({audio:{teinte:{grave:[Hz,dB],aigu:[Hz,dB],lp:Hz}}}) ; le bus sfx passe alors par
    étagère basse → étagère haute → passe-bas → compresseur doux (TEINTE_COMP) avant le master. Sans teinte (hub) : sfx → master, comme avant. La musique n'y passe jamais.
-   Réglages Son / Musique : lb-snd, lb-mus lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
+   Réglages Son / Musique / Volume : lb-snd, lb-mus, lb-vol lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
    Arrière-plan (onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
    Fichiers son : window.LB_SND = {nom: mp3 en base64}, écrit par build/build_chapter.py (absent des sources et des copies de test) ; LB.audio.add(nom, base64 | ArrayBuffer) en ajoute.
    Décodés une seule fois, au premier geste (ou à l'ajout s'il a déjà eu lieu) ; cache vidé si le contexte est recréé. Voir shared/NOTES.md (LB.audio.play).
@@ -50,9 +50,9 @@ LB.audio=(()=>{
     }catch(e){try{sfx.disconnect()}catch(e2){}tch.forEach(n=>{try{n.disconnect()}catch(e2){}});tch=[]}
     sfx.connect(master);
   }
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,vol:1,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
-  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx:0;
+  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master*A.vol;sfx.gain.value=A.sound?lv.sfx:0;
     const m=A.music?lv.mus:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
@@ -203,8 +203,9 @@ LB.audio=(()=>{
       return ok||tr.t>=now+ahead},
     sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){o=Object.assign({},o||{});if('teinte' in o){tei=o.teinte||null;delete o.teinte;wire()}Object.assign(lv,o);apply()},
-    load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
+    load(){const v=parseFloat(LB.store.get(LB.key('vol'),'1'));A.vol=v>=.25&&v<=1?v:1;A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
+    setVolume(v){A.vol=Math.min(1,Math.max(.25,+v||1));LB.store.set(LB.key('vol'),String(A.vol));apply()},   /* volume général (roue), lb-vol : .25 à 1 */
     setMusic(on){A.music=!!on;LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
     now(){return ctx?ctx.currentTime:0}
   });

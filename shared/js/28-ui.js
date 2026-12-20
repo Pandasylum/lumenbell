@@ -200,6 +200,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
  '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:center;width:100%}\n'+
+ '#ov #go2{display:block;justify-self:center;margin:10px auto 0}   /* offre d\'aide : centrée sous les boutons */\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
  '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
  '.ov.menu{position:fixed;inset:0;z-index:50;padding:24px;place-items:start center;background:radial-gradient(ellipse 80% 70% at 50% 110%,rgba('+rgb+','+C.menu.glowA+'),transparent 62%),'+C.menu.bg+'}\n'+
@@ -591,11 +592,11 @@ LB.hud={
 /* ---------- LB.help : aide visuelle (décision n° 3 du 28 octobre ; réglage de la roue, LB.SETTINGS_T) ----------
    Désactivée par défaut, mémorisée (lb-help), activable en Facile et Normal ; verrouillée (et décochée à l'écran, sans
    toucher à lb-help) en Difficile et en Épreuve (décision docs/decisions/2026-11-04-aide-difficile.md). mount() lit lb-help ; use(d) au choix de la difficulté ; set(v) : réglage de la roue ; defeat() :
-   true à chaque défaite sans aide, en Facile et en Normal (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
+   true à chaque défaite sans aide en Facile, à partir de la 3e en Normal (LB.HELP_AFTER ; décisions du 20 déc. 2026) (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
    enable() active et mémorise ; on() : l'aide est active (aucun repère LB.cue quand elle est verrouillée) ; locked() : Difficile ou Épreuve.
    Point de règle unique : LB.help.LOCKED(d). */
 LB.help=(()=>{
-  let deaths=0,lock=false,val=false;const stored=()=>LB.store.get(LB.key('help'),'0')==='1';
+  let deaths=0,lock=false,val=false,soft=false;const stored=()=>LB.store.get(LB.key('help'),'0')==='1';
   const LOCKED=d=>!!(d&&(d.trial||d.hard));   /* la règle : Épreuve (trial) et Difficile (hard) */
   return{
     LOCKED,
@@ -603,12 +604,13 @@ LB.help=(()=>{
     on(){return val&&!lock},
     locked(){return lock},
     set(v){if(lock)return;val=!!v;LB.store.set(LB.key('help'),val?'1':'0')},
-    use(d){deaths=0;if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
-    defeat(){if(lock||LB.help.on())return false;deaths++;return true},
+    use(d,dk){deaths=0;soft=dk==='easy'||!!(d&&d.easy);if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
+    defeat(){if(lock||LB.help.on())return false;deaths++;return soft||deaths>=LB.HELP_AFTER},
     enable(){lock=false;val=true;LB.store.set(LB.key('help'),'1')},
     get deaths(){return deaths}
   };
 })();
+LB.HELP_AFTER=3;   /* Normal : l'aide est proposée à la 3e défaite ; Facile : à chaque défaite (Kevin, 20 déc. 2026 soir) */
 LB.helpOffer=()=>LB._('Enable visual help',"Activer l'aide visuelle");
 
 /* ---------- LB.cue : repère d'aide, la frise (décision docs/decisions/2026-12-19-aide-visuelle-frise.md ; planche docs/planches/aide-visuelle-c1|c2|c3.html) ----------
@@ -681,13 +683,14 @@ LB.cue=(()=>{
   return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
-   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd,
+   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd, Volume lb-vol (type steps : opts),
    Aide visuelle lb-help), au même format que SETTINGS_T du hub (type toggle : get, set) ; off() : ligne verrouillée (aide en Difficile et en Épreuve,
    affichée Off sans toucher à lb-help). La roue est dans #langs du menu (LB.gearBtn). mount(stage, bouton, onSet) ; onSet(id) après
    un changement. Échap ferme, Tab reste dans le panneau, le focus revient à la roue. */
 LB.SETTINGS_T=[
   {id:'mus',type:'toggle',label:['Music','Musique'],get:()=>LB.audio.music,set:v=>LB.audio.setMusic(v)},
   {id:'snd',type:'toggle',label:['Sound effects','Bruitages'],get:()=>LB.audio.sound,set:v=>LB.audio.setSound(v)},
+  {id:'vol',type:'steps',label:['Volume','Volume'],opts:[[.25,'25 %','25 %'],[.5,'50 %','50 %'],[.75,'75 %','75 %'],[1,'100 %','100 %']],get:()=>LB.audio.vol,set:v=>LB.audio.setVolume(v)},
   {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()}
 ];
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -702,8 +705,8 @@ LB.settings=(()=>{
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
-      const off=!!(S.off&&S.off()),v=String(off?false:S.get());row.firstChild.textContent=LB._(S.label[0],S.label[1]);
-      row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(OPTS[i][1],OPTS[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
+      const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
+      row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
   function lang(){if(!box)return;const st=LB._('Settings','Réglages');
     box.querySelector('#lbSetT').textContent=st;box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
     for(const g of [gear].concat(extra))if(g){g.setAttribute('aria-label',st);g.title=st}sync()}
@@ -715,7 +718,7 @@ LB.settings=(()=>{
     const rows=box.querySelector('.hsrows');
     for(const S of LB.SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
-      for(const o of OPTS){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
+      for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
         b.addEventListener('click',()=>{S.set(o[0]);sync();if(hook)hook(S.id)});row.lastChild.appendChild(b)}
       rows.appendChild(row)}
     stage.appendChild(box);
