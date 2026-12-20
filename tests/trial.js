@@ -67,8 +67,8 @@ for(const ch of ['ch1','ch2','ch3'])for(const end of [false,true]){
 if(MODE!=='menu'){
 // Chapitre II : PV par difficulte et PV rendus en entier entre les phases, via le bot C2 (ex ch2-trial.js)
 const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await open(b);
- // [PV, multiplicateur de l'action m (x2 / x1 / x0,6), multiplicateur de la recuperation rm (x1,2 en Difficile, comme au Chapitre I)]
- const want={easy:[6,2,1],normal:[4,1,1],hard:[3,.75,1.2],tn:[4,1,1],th:[4,.75,1.2]};
+ // [PV, multiplicateur de l'action m (x2 / x1 / x0,6), multiplicateur de la recuperation rm (x0,72 en Facile, décision du 20 déc. 2026 ; x1,2 en Difficile, comme au Chapitre I)]
+ const want={easy:[6,2,.72],normal:[4,1,1],hard:[3,.75,1.2],tn:[4,1,1],th:[4,.75,1.2]};
  const d=await pg.evaluate(()=>Object.fromEntries(Object.entries(__t.DIFFS).map(([k,v])=>[k,[v.hp,v.m,v.rm,!!v.trial,v.heal]])));
  console.log('ch2 DIFFS [PV, m, rm, epreuve, soin]',JSON.stringify(d));
  for(const k in want){if(d[k][0]!==want[k][0])e2.push(k+': PV '+d[k][0]+' au lieu de '+want[k][0]);if(d[k][1]!==want[k][1]||d[k][2]!==want[k][2])e2.push(k+': m '+d[k][1]+' rm '+d[k][2]+' au lieu de '+want[k][1]+' / '+want[k][2])}
