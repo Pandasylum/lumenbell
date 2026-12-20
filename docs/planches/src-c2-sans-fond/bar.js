@@ -2,7 +2,7 @@
    Avant = le jeu actuel ; Après = la Sans-Fond refaite (apres.js, drapeau SFP.fix). Bascule libre en plein combat.
    Les boutons de sort font rejouer en boucle un seul sort de la forme II (temps du jeu inchangés) ; « Au hasard » rend la main au jeu. */
 (function(){
-  const VER='v2';let immortel=true,run=0;
+  const VER='v3';let immortel=true,run=0;
   const SORTS=[['','Au hasard'],['cross','Faisceaux'],['ring','Anneaux'],['moon','Ancre'],['trap','Cloches'],['shard','Éclat'],['reform','Recomposition'],['storm','Tempête'],['gulf','Gouffre'],['rain','Ronde'],['glas','Glas']];
   const bar=document.createElement('div');bar.id='sfBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="1">Forme I</button><button data-m="2">Forme II</button><button data-m="n">Naissance</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div><div class="s">'+SORTS.map(([k,l])=>'<button data-s="'+k+'"'+(k?'':' class="on"')+'>'+l+'</button>').join('')+'</div>';
