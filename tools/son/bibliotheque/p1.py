@@ -29,9 +29,8 @@ def render(lead):
             for name,g in lead:
                 x=note(name,m); r0=np.sqrt((x[:SR]**2).mean())+1e-9; put(L,t,x/r0*.1,g,dur=3.6*e,rel=.5)
         # harpe : accord roulé sur le 1er temps, écho aigu au temps 3 (une mesure sur deux plus ouvert)
-        if pos==0:
-            for i,nn in enumerate(ch): put(H,t+.05*i,note('harpe',nn+12+(12 if bar%2 else 0)),.32)
-        if pos==4: put(H,t,note('harpe',ch[2]+24),.18)
+        if pos==0:   # accord roulé grave et rond (pas d'écho aigu : il sonnait comme un « gling » hors mélodie)
+            for i,nn in enumerate(ch): put(H,t+.06*i,lowpass(note('harpe',nn+12),1800),.32)
         # basse (pédale d'orgue, tenue) et nappe (orgue doux), une paire de mesures
         if pos==0 and bar%2==0:
             put(B,t,note('orgue-pedale',r),.30,dur=bl*2-.1,rel=1.2)
