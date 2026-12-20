@@ -5166,17 +5166,17 @@ function applyLang(){
   $('skip').textContent=_('Skip ›','Passer ›');
   if(S.mode!=='menu')hud()}
 const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
-  desc:()=>_('The village still leaves wreaths at the foot of the tower. The bell has fallen silent.',"Le village laisse encore des gerbes au pied de la tour. La cloche s'est tue."),
-  end:()=>_('Where the silence of the lost is heard, a sound echoes far away.','Là où le silence des égarés se fait entendre, un bruit au loin résonne.'),
-  dead:()=>_("The forest smothers the Watcher's last sounds.",'La forêt étouffe les derniers sons du Veilleur.')};
+  desc:()=>_("Every year, the villagers leave wreaths at the foot of the tower. They hope it will keep bringing them good fortune. But the bell no longer rings. Those who entered the forest have not come back.","Chaque année, les villageois déposent des gerbes au pied de la tour. Ils espèrent qu'elle continuera de leur porter chance. Mais la cloche ne sonne plus. Ceux qui sont entrés dans la forêt ne sont pas revenus."),
+  end:()=>_("The lost ones can no longer hear anything. Not even their own names. Somewhere in the distance, a sound echoes.","Les égarés n'entendent plus rien. Pas même leur nom. Au loin, un bruit résonne."),
+  dead:()=>_("In this forest, no sound carries far. The Watcher's last sounds fade among the trees, just like those of the lost ones before him.","Dans cette forêt, aucun son ne porte bien loin. Les derniers sons du Veilleur se perdent parmi les arbres, comme ceux des égarés avant lui.")};
 const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),
-  desc:()=>_('Through the foliage, known by his staff, the chief of the village steps forward.',"À travers les feuillages, reconnaissable à son bâton, le chef du village s'avance."),
-  end:()=>_('After the chief falls, a dull sound echoes from the depths below.','Après la chute du chef, un bruit sourd résonne sous les profondeurs.'),
-  dead:()=>_("The Boughs keep the Watcher's last sound.",'La Ramure garde le dernier son du Veilleur.')};
+  desc:()=>_("The village chief appears between the trees, his staff in hand. The lost ones gather around him. Now, they follow the chief.","Le chef du village apparaît entre les arbres, son bâton à la main. Les égarés se rassemblent autour de lui. Maintenant, ils suivent le chef."),
+  end:()=>_("Beneath the Watcher's feet, the roots begin to move. After the chief falls, a dull sound echoes from the depths below.","Sous les pieds du Veilleur, les racines bougent. Après la chute du chef, un bruit sourd résonne sous les profondeurs."),
+  dead:()=>_("The Boughs close around the Watcher. They keep his last sound, just as they keep the sound of every lost one.","La Ramure se referme sur le Veilleur. Elle garde son dernier son, comme elle garde celui de chaque égaré.")};
 const PH3={eye:()=>_('Phase III','Phase III'),boss:()=>_('The Deafwood','Le Bois-Sourd'),
-  desc:()=>_('Where the forest hears nothing any more, the stump awakens.',"Là où la forêt n'entend plus rien, la souche s'éveille."),
-  end:()=>_('The stag kneels. The lantern rolls to the foot of the tower.',"Le cerf s'agenouille. La lanterne roule au pied de la tour."),
-  dead:()=>_("The Deafwood keeps the Watcher's last sound.",'Le Bois-Sourd garde le dernier son du Veilleur.')};
+  desc:()=>_("The chief struck the ground with his staff, at the foot of the tower. Where the forest can no longer hear anything, the stump rises. It kept watch here long before the village.","Le chef a frappé le sol de son bâton, au pied de la tour. Là où la forêt n'entend plus rien, la souche se dresse. Elle veillait ici bien avant le village."),
+  end:()=>_("The stag kneels. An unlit lantern falls from its wooden heart and rolls to the foot of the tower.","Le cerf s'agenouille. Une lanterne éteinte tombe de son cœur de bois et roule jusqu'au pied de la tour."),
+  dead:()=>_("The Deafwood keeps the Watcher's last sound. Above, the bell remains silent.","Le Bois-Sourd garde le dernier son du Veilleur. Là-haut, la cloche reste muette.")};
 const PHT={1:PH1,2:PH2,3:PH3};
 const PHN=()=>PHT[S.ph||1];
 function fresh(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]);
@@ -5353,16 +5353,16 @@ const CINE3=(()=>{
     for(let i=0;i<46;i++){const q=rng(121+i),x=q()*W,u=(q()+t*(.04+q()*.07))%1,y=560-u*580;c.fillStyle='rgba(225,240,255,'+(.4*Math.sin(u*Math.PI))+')';c.beginPath();c.arc(x+Math.sin(t*1.4+i)*8,y,1+q()*2,0,7);c.fill()}
     mist(c,t,520,6,'60,120,160',.4,8,4);vig(c,.55)}
   const CAP={
-   intro:[['In the heart of the forest, a village keeps a tower without knowing why.','Au cœur de la forêt, un village garde une tour sans savoir pourquoi.'],
+   intro:[["In the heart of the forest, a village looks after a tower. No one remembers why. They only say it brings good fortune, and that abandoning it would bring bad luck.","Au cœur de la forêt, un village garde une tour. Personne ne sait plus pourquoi. On dit seulement qu'elle porte chance et que l'abandonner porterait malheur."],
      ['Seven brave souls stood united against adversity.',"Sept vaillants s'unirent contre l'adversité.",1],
      ['And the six followed the strongest, forever.','Et les six suivirent le plus fort, à jamais.',1],
-     ['The bell fell silent. That night, villagers lost themselves in the forest.','La cloche s\'est tue. Cette nuit-là, des villageois se sont perdus dans la forêt.'],
+     ["Every evening, the tower bell called the villagers home. But one night, it fell silent. Some were in the forest. They did not find their way back.","Chaque soir, la cloche de la tour appelait les villageois à rentrer. Mais une nuit, elle s'est tue. Certains étaient dans la forêt. Ils n'ont pas retrouvé leur chemin."],
      ['','']],
-   outro:[["The Watcher has relit the light in the tower's dead lantern.",'Dans la lanterne éteinte de la tour, le Veilleur a rallumé la lumière.'],
-     ['By morning, the light has returned to the lost ones. They walk home to the village.','Au matin, la lumière est revenue aux égarés. Ils rentrent au village.'],
+   outro:[["The Watcher relights the tower's dead lantern with the flame from his own. Both burn with the same flame.","Le Veilleur rallume la lanterne éteinte de la tour avec la flamme de sa propre lanterne. Les deux brûlent de la même flamme."],
+     ["By morning, the light has returned to the lost ones. They remember nothing and return to the village. There, people will say the tower brought them good fortune.","Au matin, la lumière est revenue aux égarés. Ils ne se souviennent de rien et rentrent au village. Là-bas, on dira que la tour leur a porté chance."],
      ['They closed a ring around the enemy, so that it would never flee.',"Ils firent cercle autour de l'ennemi, pour qu'il ne s'enfuie jamais.",1],
-     ['The one who sang was a Bellringer. He rings the bell, and will never leave the tower.','Celui qui chantait était un Sonneur. Il sonne la cloche, et ne quittera plus la tour.'],
-     ['Deep in a land the cold has sealed off from the world, another tower is failing.',"Tout au fond d'une contrée que le froid a fermée au monde, une autre tour faiblit."],
+     ["The one who sang was a Bellringer. He rings the tower bell and sings what the village repeats without understanding. He will never leave it.","Celui qui chantait était un Sonneur. Il fait sonner la cloche de la tour et chante ce que le village répète sans le comprendre. Il ne la quittera plus."],
+     ["Far to the north, in a land the cold has cut off from the world, another tower is failing. No one climbs it to keep watch anymore. People have forgotten why it stands there.","Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là."],
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{
