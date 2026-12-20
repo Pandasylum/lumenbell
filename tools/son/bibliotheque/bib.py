@@ -17,7 +17,10 @@ INST = {
     'marimba':     ('Idiophones/Struck Idiophones/Marimba', r'Marimba_hit_.*_loud_', 12),
     'saxophone':   ('Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato', r'Vib_Main', 12),
     'harpe-folk':  ('Chordophones/Composite Chordophones/Folk Harp', r'EWHarp_Normal_.*_v3_', 12),
-    'cloche':      ('Idiophones/Struck Idiophones/Tubular Bells 1', r'', 0),
+    'caisse-claire': ('Membranophones/Struck Membranophones/Snare Drum, Modern 1', r'HitNS_v4_rr1', 0),
+    'tom':         ('Membranophones/Struck Membranophones/Tom 1/Mallet', r'HitM_v3_rr1', 0),
+    'cymbale':     ('Idiophones/Struck Idiophones/Suspended Cymbal 1', r'hit_mp1', 0),
+    'cloche':      ('Idiophones/Struck Idiophones/Tubular Bells 1', r'_ff_', 0),
 }
 _idx, _mem = {}, {}
 def _index(name):

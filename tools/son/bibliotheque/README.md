@@ -5,3 +5,4 @@
 - `p1.py` : thème P1 du C1 avec les notes exactes (MCH3 Dm·Si♭·Sol m·La, mélodie MLEAD3, 100 BPM, 8 mesures = 19,2 s, boucle repliée sans queue). Variantes de mélodie : verre, vibraphone, piano.
 - Piano d'essai de la planche : Splendid Grand (Akai, domaine public), pas utilisé ici.
 - Instruments absents de VCSL (cordes frottées, chœur, contrebasse) : orgue doux et pédale d'orgue les remplacent pour la nappe et la basse.
+- `musique_c1.py` : menu (66 BPM), P2 (112), P3 en 4 paliers (124/142/150/160) avec les notes exactes (recettes de l'export ; la P2 du fichier suit la même mélodie MLEAD3). Mélodie = harpe de folk + saxophone ténor (choix de Kevin, 20 déc.). Périodes identiques aux fichiers du jeu. Pas refaits : intro et outro (partition introuvable).
