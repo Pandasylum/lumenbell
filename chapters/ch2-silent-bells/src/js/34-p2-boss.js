@@ -68,11 +68,11 @@ function crop(e,x){const W=e.width,H=e.height,d=new Uint32Array(x.getImageData(0
     if(a<x0)x0=a;if(b>x1)x1=b;if(y<y0)y0=y;y1=y}
   if(x1<0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);
   return{e:o,x:SPR.BX+x0/K,y:SPR.BY+y0/K,w:o.width/K,h:o.height/K}}
-function bake(fn){const e=document.createElement('canvas');e.width=Math.round(SPR.BW*K);e.height=Math.round(SPR.BH*K);const x=e.getContext('2d');
+function bake(fn){const e=document.createElement('canvas');e.width=Math.round(SPR.BW*K);e.height=Math.round(SPR.BH*K);const x=e.getContext('2d',{willReadFrequently:true});
   const one=px=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,e.width,e.height);x.setTransform(K,0,0,K,-SPR.BX*K,-SPR.BY*K);x.save();fn(px?atopOnly(x):x);x.restore();x.setTransform(1,0,0,1,0,0);return crop(e,x)};
   const s={g:one(false),a:one(true)};e.width=e.height=1;return s}
-function put(c,key,fn){if(!SPR.on||(SPR.skip&&SPR.skip.has(key))){c.save();fn(c);c.restore();return}let s=SPR.m.get(key);if(!s){s=bake(fn);SPR.m.set(key,s)}
-  if(s.a&&!SPR.noA){const o=c.globalCompositeOperation;c.globalCompositeOperation='source-atop';c.drawImage(s.a.e,s.a.x,s.a.y,s.a.w,s.a.h);c.globalCompositeOperation=o}
+function put(c,key,fn){if(!SPR.on){c.save();fn(c);c.restore();return}let s=SPR.m.get(key);if(!s){s=bake(fn);SPR.m.set(key,s)}
+  if(s.a){const o=c.globalCompositeOperation;c.globalCompositeOperation='source-atop';c.drawImage(s.a.e,s.a.x,s.a.y,s.a.w,s.a.h);c.globalCompositeOperation=o}
   if(s.g)c.drawImage(s.g.e,s.g.x,s.g.y,s.g.w,s.g.h);
   if(SPR.sh)SPR.sh.push([c.getTransform(),s]);
   const b=SPR.bb;if(b){const m=c.getTransform();for(const q of [s.g,s.a])if(q)for(const[u,v]of[[q.x,q.y],[q.x+q.w,q.y],[q.x,q.y+q.h],[q.x+q.w,q.y+q.h]]){const X=m.a*u+m.c*v+m.e,Y=m.b*u+m.d*v+m.f;
@@ -294,7 +294,7 @@ function layerS(e,fn){const x=e.getContext('2d'),W=e.width,H=e.height,o=e._r;x.s
   if(o)x.clearRect(o[0],o[1],o[2],o[3]);else x.clearRect(0,0,W,H);
   SPR.bb=[1e9,1e9,-1e9,-1e9];SPR.full=false;x.setTransform(K,0,0,K,-RX0*K,-RY0*K);x.save();fn(x);x.restore();x.setTransform(1,0,0,1,0,0);
   const b=SPR.bb;SPR.bb=null;let r;
-  if(SPR.full||SPR.skip||b[2]<b[0])r=[0,0,W,H];else{const p=48*K,x0=Math.max(0,Math.floor(b[0]-p)),y0=Math.max(0,Math.floor(b[1]-p)),x1=Math.min(W,Math.ceil(b[2]+p)),y1=Math.min(H,Math.ceil(b[3]+p));r=[x0,y0,Math.max(1,x1-x0),Math.max(1,y1-y0)]}
+  if(SPR.full||b[2]<b[0])r=[0,0,W,H];else{const p=48*K,x0=Math.max(0,Math.floor(b[0]-p)),y0=Math.max(0,Math.floor(b[1]-p)),x1=Math.min(W,Math.ceil(b[2]+p)),y1=Math.min(H,Math.ceil(b[3]+p));r=[x0,y0,Math.max(1,x1-x0),Math.max(1,y1-y0)]}
   e._r=r;x.globalCompositeOperation='source-atop';x.drawImage(TT,r[0],r[1],r[2],r[3],r[0],r[1],r[2],r[3]);x.globalCompositeOperation='source-over'}
 function blitS(e){const r=e._r||[0,0,e.width,e.height],xb=e.getContext('2d'),xr=R1.getContext('2d');xr.setTransform(1,0,0,1,0,0);xr.globalAlpha=1;
   for(const[dx,dy,col,a]of RIMS){xr.globalCompositeOperation='copy';xr.drawImage(e,r[0],r[1],r[2],r[3],r[0]+dx*K,r[1]+dy*K,r[2],r[3]);
