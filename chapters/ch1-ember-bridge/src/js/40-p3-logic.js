@@ -64,7 +64,7 @@ function rPickFrom(pool){
   return k;
 }
 /* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »),
-   le cri de la rage « dernier », et la boule de feu qui conclut un sort à distance (FEU, rLaunch). */
+   le cri de la rage « dernier », et la bombe de braise qui conclut un sort à distance (BOMBE, rLaunch). */
 const RATKH={
   whip:{cn:'plant',gen(opts){
     const four=opts&&opts.n===4;
@@ -122,9 +122,9 @@ function rLaunch(kind,opts){
   /* Facile : séries raccourcies (DIFFS.easy.cut3 : grêle à 3 blocs, charge sans geyser, 2 ondes) */
   const src=DIFF.cut3&&DIFF.cut3[kind]?d.hits.slice(0,DIFF.cut3[kind]):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
-  /* Difficile, seconde vie : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
-  const feu=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&FEU.p3.includes(kind)&&!R.feu&&Math.random()<FEU.p;if(!(opts&&(opts.ult||opts.carry)))R.feu=feu;
-  if(feu)hits.push({k:'fire',at:hits[hits.length-1].at+FEU.gap,ok:null,done:false});
+  /* Difficile, seconde vie : une bombe de braise peut conclure un sort à distance (BOMBE), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
+  const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
+  if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
