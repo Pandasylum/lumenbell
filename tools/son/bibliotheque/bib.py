@@ -14,6 +14,9 @@ INST = {
     'orgue-pedale':('Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet Pedal', r'', 12),
     'tambour':     ('Membranophones/Struck Membranophones/Frame Drum', r'HDrumL_Hit_v3', 0),
     'timbale':     ('Membranophones/Struck Membranophones/Timpani 1/Hit', r'Timpani1_Hit_v3', 0),
+    'marimba':     ('Idiophones/Struck Idiophones/Marimba', r'Marimba_hit_.*_loud_', 12),
+    'saxophone':   ('Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato', r'Vib_Main', 12),
+    'harpe-folk':  ('Chordophones/Composite Chordophones/Folk Harp', r'EWHarp_Normal_.*_v3_', 12),
     'cloche':      ('Idiophones/Struck Idiophones/Tubular Bells 1', r'', 0),
 }
 _idx, _mem = {}, {}

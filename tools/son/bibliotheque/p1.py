@@ -49,9 +49,10 @@ def final(parts,name):
     sf.write(f'{OUT}/{name}.wav',x,SR,subtype='PCM_16')
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'{OUT}/{name}.wav','-ac','1','-t','19.2','-b:a','128k',f'{OUT}/{name}.mp3'],check=True)
 os.makedirs(OUT,exist_ok=True)
-V={'verre':[('verre',1.0)],'vibraphone':[('vibraphone',1.0),('verre',.0)],'piano':[('piano',1.0)]}
+V={'verre':[('verre',1.0)],'vibraphone':[('vibraphone',1.0)],'piano':[('piano',1.0)],'marimba':[('marimba',1.0)],'saxophone':[('saxophone',1.0)],'harpe-folk':[('harpe-folk',1.0)]}
+ONLY=sys.argv[2].split(',') if len(sys.argv)>2 else list(V)
 res={}
-for k,lead in V.items():
+for k,lead in [(k,V[k]) for k in ONLY]:
     L,H,B,D=render(lead)
     # niveaux relatifs mélodie / harpe / basse
     lg=rms(L)+1e-9
