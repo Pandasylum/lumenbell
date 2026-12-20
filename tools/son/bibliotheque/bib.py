@@ -7,7 +7,7 @@ NN = {'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'G#': 8
 # 3e valeur : décalage (demi-tons) entre la note écrite dans le nom du fichier et la hauteur réelle (vérifié au spectre)
 INST = {
     'harpe':       ('Chordophones/Composite Chordophones/Concert Harp', r'_mf\d', 0),
-    'piano':       ('Chordophones/Zithers/Grand Piano, Steinway B/Sus', r'_Close_.*_vl2_', 0),
+    'piano':       ('Chordophones/Zithers/Grand Piano, Steinway B/Sus', r'_Close_.*_vl4_', 0),
     'vibraphone':  ('Idiophones/Struck Idiophones/Vibraphone/Soft Mallets', r'_v1_', 12),
     'verre':       ('Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast', r'', 12),
     'orgue':       ('Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet', r'', 12),

@@ -55,5 +55,5 @@ for k,lead in V.items():
     L,H,B,D=render(lead)
     # niveaux relatifs mélodie / harpe / basse
     lg=rms(L)+1e-9
-    final([L/lg*.20,H/(rms(H)+1e-9)*.07,B/(rms(B)+1e-9)*.11,D/(rms(D)+1e-9)*.08],f'musique-c1-p1-bib-{k}')
+    final([L/lg*(.26 if k=='piano' else .20),H/(rms(H)+1e-9)*.07,B/(rms(B)+1e-9)*.11,D/(rms(D)+1e-9)*.08],f'musique-c1-p1-bib-{k}')
     print(k,'ok')
