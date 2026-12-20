@@ -17,7 +17,7 @@ var SFP=window.SFP={fix:true,sort:null};
   const bz=(p,u)=>{const v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,d=u*u*u;return[a*p[0][0]+b*p[1][0]+c*p[2][0]+d*p[3][0],a*p[0][1]+b*p[1][1]+c*p[2][1]+d*p[3][1]]};
   /* palette de marée, désaturée : nuit (assise), fond, base, mi, clair, touche ; os des crocs ; ventouses */
   const C={nuit:'#061a1f',fond:'#0e2f35',base:'#174549',mi:'#245a5b',clair:'#367369',touche:'#4f8a80',
-    lis:'rgba(196,242,228,.62)',chaud:'rgba(255,196,150,.32)',os:'#b3b8a2',osO:'#69705f',osB:'#2b302a',vent:'#55877f',ventC:'#1d4846',lum:'111,240,230'};
+    lis:'rgba(196,242,228,.45)',chaud:'rgba(255,196,150,.32)',os:'#b3b8a2',osO:'#69705f',osB:'#2b302a',vent:'#55877f',ventC:'#1d4846',lum:'111,240,230'};
   const LUM='#8ff5ea';
   SFP.C=C;
 
@@ -25,6 +25,11 @@ var SFP=window.SFP={fix:true,sort:null};
      p : 4 points de Bézier ; w : largeur à la racine ; al : opacité ; crocs : épines d'os sur le dos ; fin : part de largeur à la pointe ;
      tour : les deux bouts s'enfoncent dans une ombre (tentacule qui ceinture la tour) */
   function tent(c,p,w,al=1,crocs=0,fin=.12,tour=false,curl=0){if(al<=0||w<=.5)return;
+    /* une tentacule qui part du corps (bras d'attaque, liaison) sort de SOUS le manteau, sur le côté, jamais du visage :
+       sa racine est ramenée sous le bord, et un pli de chair (collerette) la recouvre */
+    let col=null;const M=SFP.M;if(M&&!SFP.dansCorps){const dx=p[0][0]-M.x,dy=p[0][1]-M.y;if(Math.abs(dx)<1.4*M.r&&dy>-1.3*M.r&&dy<.5*M.r){
+      const sg=(Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1,nx=M.x+sg*Math.min(1.05*M.r,Math.abs(dx)*.4+.55*M.r),ny=M.y+.3*M.r,ox=nx-p[0][0],oy=ny-p[0][1];
+      p=[[nx,ny],[p[1][0]+ox*.6,p[1][1]+oy*.6+.2*M.r],[p[2][0]+ox*.2,p[2][1]+oy*.2],p[3]];col={x:nx,y:ny,sg,r:M.r}}}
     const L=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])+Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1])+Math.hypot(p[3][0]-p[2][0],p[3][1]-p[2][1]);
     const n=Math.max(6,Math.min(18,Math.round(L/13))),Q=[];
     for(let i=0;i<=n;i++){const u=i/n,q=bz(p,u),a=bz(p,Math.min(1,u+.02)),b=bz(p,Math.max(0,u-.02));let nx=-(a[1]-b[1]),ny=a[0]-b[0];const l=Math.hypot(nx,ny)||1;
@@ -44,12 +49,18 @@ var SFP=window.SFP={fix:true,sort:null};
     if(w>14){const k=Math.ceil(n*.7);c.beginPath();poly(off(.72).slice(0,k),off(.5).slice(0,k));c.fillStyle=C.clair;c.fill()}
     c.beginPath();for(let i=1;i<n;i++){const o=lit[i];i===1?c.moveTo(o[0],o[1]):c.lineTo(o[0],o[1])}c.strokeStyle=C.lis;c.lineWidth=Math.max(.8,w*.06);c.stroke();   // liseré
     /* ventouses : sur le ventre, petites et mates ; une rangée, de plus en plus petites vers la pointe */
-    if(w>=6){c.beginPath();const cs=[];for(let i=2;i<n;i+=(n>12?2:1)){const o=Q[i],r=o.e*.46;if(r<.9)continue;const x=o.q[0]-o.nx*o.e*.5*s,y=o.q[1]-o.ny*o.e*.5*s;c.moveTo(x+r,y);c.ellipse(x,y,r,r*.78,Math.atan2(o.ny,o.nx),0,TAU);cs.push([x,y,r])}
-      c.fillStyle=C.vent;c.fill();c.beginPath();for(const[x,y,r]of cs){c.moveTo(x+r*.32,y+r*.08);c.ellipse(x,y+r*.08,r*.32,r*.22,0,0,TAU)}c.fillStyle=C.ventC;c.fill()}
+    /* ventouses : de petites coupes posées sur le bord du ventre (à moitié hors de la silhouette), comme vues de côté */
+    if(w>=6){const cs=[];for(let i=2;i<n-1;i++){const o=Q[i],r=o.e*.38;if(r<1)continue;const x=o.q[0]-o.nx*o.e*.86*s,y=o.q[1]-o.ny*o.e*.86*s,a=Math.atan2(o.ny*s,o.nx*s);cs.push([x,y,r,a])}
+      c.beginPath();for(const[x,y,r,a]of cs){c.moveTo(x+Math.cos(a)*r*.5,y+Math.sin(a)*r*.5);c.ellipse(x,y,r*.62,r,a,0,TAU)}c.fillStyle=C.mi;c.fill();c.strokeStyle=C.nuit;c.lineWidth=.9;c.stroke();
+      c.beginPath();for(const[x,y,r,a]of cs){const cx=x-Math.cos(a)*r*.22,cy=y-Math.sin(a)*r*.22;c.moveTo(cx+r*.3,cy);c.ellipse(cx,cy,r*.3,r*.55,a,0,TAU)}c.fillStyle=C.fond;c.fill()}
     if(crocs){c.beginPath();for(let i=3;i<n-1;i+=3){const o=Q[i],b=lit[i],h=o.e*1.1+3,tx=o.nx*s,ty=o.ny*s,ax=-ty,ay=tx;
         c.moveTo(b[0]+ax*o.e*.35,b[1]+ay*o.e*.35);c.quadraticCurveTo(b[0]+tx*h*.7+ax*o.e*.2,b[1]+ty*h*.7+ay*o.e*.2,b[0]+tx*h-ax*h*.45,b[1]+ty*h-ay*h*.45);c.lineTo(b[0]-ax*o.e*.35,b[1]-ay*o.e*.35);c.closePath()}
       c.fillStyle=C.os;c.fill();c.strokeStyle=C.osB;c.lineWidth=1;c.stroke()}
     if(tour){c.beginPath();const k=Math.max(2,Math.round(n*.16));poly(lit.slice(0,k),dark.slice(0,k));poly(lit.slice(n-k),dark.slice(n-k));c.fillStyle='rgba(2,10,14,.6)';c.fill()}
+    if(col){const fw=Math.max(w*.95,.16*col.r),x=col.x,y=col.y-.06*col.r;   // le pli de chair du bord du manteau, par-dessus la racine
+      c.beginPath();c.moveTo(x-fw,y-.05*col.r);c.quadraticCurveTo(x-fw*.9,y+fw*.55,x,y+fw*.62);c.quadraticCurveTo(x+fw*.9,y+fw*.55,x+fw,y-.05*col.r);c.quadraticCurveTo(x,y-.12*col.r,x-fw,y-.05*col.r);c.closePath();
+      c.fillStyle=C.fond;c.fill();c.strokeStyle=C.nuit;c.lineWidth=1.4;c.stroke();
+      c.beginPath();c.moveTo(x-fw*.8,y);c.quadraticCurveTo(x-fw*.5,y+fw*.4,x,y+fw*.45);c.strokeStyle=C.base;c.lineWidth=fw*.18;c.stroke()}
     c.restore()}
   SFP.tent=tent;
 
@@ -142,7 +153,8 @@ var SFP=window.SFP={fix:true,sort:null};
   /* le Gouffre : la gueule verticale distendue (r : rayon de la maquette, 34 fermée à 138 grande ouverte) ; le centre du gouffre reste au point de la maquette */
   SFP.gouffre=(c,t,r,a,M)=>{const R=r*1.45;c.save();c.globalAlpha*=cl(a);c.translate(M[0],M[1]+.34*R);gueule(c,R,cl(a),0,1);c.restore()};
   /* ---------- le corps entier : filaments, bras, manteau, gueule, barbe ---------- */
-  SFP.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{if(a<=0||r<2)return;if(!CAL)CAL=cuire();const pli=Q.pli||0,clos=Q.clos||0,lum=Q.lum??1;
+  SFP.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{if(a<=0||r<2)return;if(!CAL)CAL=cuire();SFP.M=r>=60?{x,y,r}:null;SFP.dansCorps=true;try{corps0(c,x,y,r,t,a,o,Q)}finally{SFP.dansCorps=false}};
+  const corps0=(c,x,y,r,t,a,o,Q)=>{const pli=Q.pli||0,clos=Q.clos||0,lum=Q.lum??1;
     c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(Q.rot||0);c.scale(lp(1,.52,pli),lp(1,1.34,pli));
     const w=(k,m=1)=>Math.sin(t*1.5*m+k)*r*.16,s=r/R0;
     /* filaments, derrière : fins, longs, qui dérivent */
