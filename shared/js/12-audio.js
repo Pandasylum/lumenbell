@@ -123,7 +123,7 @@ LB.audio=(()=>{
   }
   /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop,
      loopStart, loopEnd (bornes de la boucle, s ; loopEnd négatif = compté depuis la fin du fichier ; absentes : le fichier entier)}
-     renvoie {stop(when)} ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
+     renvoie {stop(when, fondu)} (fondu : constante de temps de l'extinction, s ; 0,015 par défaut) ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
   function play(n,o){
     o=o||{};
     if(!ctx||bg)return null;
@@ -137,7 +137,7 @@ LB.audio=(()=>{
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
       let end=false;s.onended=()=>{end=true};
-      return {get ended(){return end},stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+      return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
   }
   /* fichiers de groupes : le groupe g existe-t-il dans cette page ? (liste écrite par le build ; absente des sources, des copies de test et du hub : rien à charger) */

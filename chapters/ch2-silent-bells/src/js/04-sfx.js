@@ -26,6 +26,8 @@ const sfx={
    SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
    SND_PERFECT : couche ajoutée au blocage / à l'esquive parfaits. SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
    SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
+/* SND_MAX : durée (s) au-delà de laquelle un cri s'éteint en fondu (constante fade) : il ne hurle pas plus longtemps que l'image */
+const SND_MAX={'voix-rage':1.6,'ancien-rage':1.6,'phare-rage':1.6,'sansfond-rage':1.8,'voix-cri':.9,fade:.12};
 const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
@@ -62,7 +64,7 @@ function sndFx(k,extra){
   if(!sndFire(k,SND_GAP[k.replace('fx:','')]||SND_GAP.def))return true;   // trop rapproché : rien (ni fichier ni synthèse)
   let ok=false;
   for(const c of extra?L.concat([extra]):L){const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
-    if(A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)}))ok=true}
+    const h=A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)});if(h){ok=true;const m=SND_MAX[c[0]];if(m)h.stop(t+(c[3]||0)+m,SND_MAX.fade)}}
   return ok;
 }
 function play(k,a){if(LB.audio.ctx&&LB.audio.sound&&!sndFx(k,a&&SND_PERFECT[k]))sfx[k](a)}

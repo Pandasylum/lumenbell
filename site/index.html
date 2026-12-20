@@ -378,7 +378,7 @@ LB.audio=(()=>{
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
       let end=false;s.onended=()=>{end=true};
-      return {get ended(){return end},stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+      return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
   }
   const packed=g=>{try{return Array.isArray(window.LB_PACKS)&&window.LB_PACKS.includes(g)}catch(e){return false}};
@@ -2105,7 +2105,7 @@ const MT={   // carillon du hub (unités logiques du canvas) : une poutre par gr
   swing:{dur:1.8,amp:.32,speed:9},snd:{rate:1.7,vol:.45,off:{rate:.7,vol:.35}}};
 const NT={in:.3,hold:3.6,out:.55,rise:10,delay:.4,wait:.5,swing:{dur:1.8,amp:.38,speed:10},snd:{rate:1.15,vol:.8},   // cloche en combat (s, px) ; wait : nouvel essai pendant une cinématique (s)
   bell:{w:60,x:30,y:3,s:.86}};   // mini-cloche : largeur du repère, point d'attache, échelle
-const FT={snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
+const FT={ring:{len:1.4,fade:.3},snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // ring : un seul coup court par balancement (s avant l'extinction, constante du fondu) ; sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
 const CH={   // teintes : gravure allumée (= --lis du chapitre), repère de poutre
   k:{lis:LB.BRAND.lantern,mark:'lantern',name:{en:'Skills',fr:'Compétences'},matter:'#2a3150'},
   1:{lis:'#f3b072',num:'I',name:{en:'Chapter I · Ember Bridge',fr:'Chapitre I · Ember Bridge'},matter:'#34233c'},
@@ -2236,7 +2236,7 @@ const tiersOf=(f,s)=>Math.max(0,Math.min(f.tiers?f.tiers.length:1,+(s.got[f.id]|
 const litOf=(f,s)=>tiersOf(f,s)>0;
 const titleOf=(f,s)=>f.tiers?f.tiers[Math.max(0,tiersOf(f,s)-1)]:f.t;   // cumulatif : dernier palier atteint (ou le premier)
 const say=o=>LB._(o.en,o.fr);
-function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));if(n)LB.audio.play(n,{vol:o.vol,rate:o.rate})}
+function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));const h=n&&LB.audio.play(n,{vol:o.vol,rate:o.rate});if(h)h.stop(LB.audio.now()+FT.ring.len,FT.ring.fade)}
 const CSS='.lbfeatw{position:absolute;inset:0;z-index:30;container-type:inline-size;pointer-events:none;overflow:hidden}\n'+
  '.lbfeatw.fix{position:fixed;z-index:40}\n'+
  '#lbFeat{position:absolute;left:50%;top:79.5%;display:flex;align-items:center;gap:.5cqw;padding:.35cqw 1.6cqw .35cqw .6cqw;opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+

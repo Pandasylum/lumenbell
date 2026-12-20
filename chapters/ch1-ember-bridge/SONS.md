@@ -6,3 +6,4 @@
 - Appels : par `LB.audio`, depuis `04-sfx` et `64-music` seulement. Son ajouté : `node tests/audio.js` (après `python3 build/build_test.py`).
 - Ancien inventaire (ère synthétique, noms de fonctions d'époque) : `docs/archive/docs/SONS-C1-earshot.md`.
 - Fonte dans l'ambiance (20 déc.) : tout bruitage passe par `tools/son/fonte/fonte.py` (saturation douce, assise chaude, aigus coupés, volume calé sous la musique par famille ; relevé `tools/son/fonte/RELEVE.md`). En jeu, teinte du bus des bruitages dans `LB.setup` (`02-core.js`) : C1 : chaude (forge). Changer un son : `cc0.py make <nom>` refait aussi la fonte.
+- Cohérence avec l'image (20 déc. soir) : cri du Colosse coupé en fondu (`CRY.dur`, `CRY.pain`), grosse chaîne grave ; `docs/decisions/2026-12-20-sons-coherents.md`.

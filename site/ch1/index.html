@@ -366,7 +366,7 @@ LB.audio=(()=>{
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
       let end=false;s.onended=()=>{end=true};
-      return {get ended(){return end},stop(w){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime);g.gain.setTargetAtTime(0,u,.015);s.stop(u+.1)}catch(e){}}};
+      return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
   }
   const packed=g=>{try{return Array.isArray(window.LB_PACKS)&&window.LB_PACKS.includes(g)}catch(e){return false}};
@@ -2093,7 +2093,7 @@ const MT={   // carillon du hub (unités logiques du canvas) : une poutre par gr
   swing:{dur:1.8,amp:.32,speed:9},snd:{rate:1.7,vol:.45,off:{rate:.7,vol:.35}}};
 const NT={in:.3,hold:3.6,out:.55,rise:10,delay:.4,wait:.5,swing:{dur:1.8,amp:.38,speed:10},snd:{rate:1.15,vol:.8},   // cloche en combat (s, px) ; wait : nouvel essai pendant une cinématique (s)
   bell:{w:60,x:30,y:3,s:.86}};   // mini-cloche : largeur du repère, point d'attache, échelle
-const FT={snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
+const FT={ring:{len:1.4,fade:.3},snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // ring : un seul coup court par balancement (s avant l'extinction, constante du fondu) ; sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
 const CH={   // teintes : gravure allumée (= --lis du chapitre), repère de poutre
   k:{lis:LB.BRAND.lantern,mark:'lantern',name:{en:'Skills',fr:'Compétences'},matter:'#2a3150'},
   1:{lis:'#f3b072',num:'I',name:{en:'Chapter I · Ember Bridge',fr:'Chapitre I · Ember Bridge'},matter:'#34233c'},
@@ -2224,7 +2224,7 @@ const tiersOf=(f,s)=>Math.max(0,Math.min(f.tiers?f.tiers.length:1,+(s.got[f.id]|
 const litOf=(f,s)=>tiersOf(f,s)>0;
 const titleOf=(f,s)=>f.tiers?f.tiers[Math.max(0,tiersOf(f,s)-1)]:f.t;   // cumulatif : dernier palier atteint (ou le premier)
 const say=o=>LB._(o.en,o.fr);
-function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));if(n)LB.audio.play(n,{vol:o.vol,rate:o.rate})}
+function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));const h=n&&LB.audio.play(n,{vol:o.vol,rate:o.rate});if(h)h.stop(LB.audio.now()+FT.ring.len,FT.ring.fade)}
 const CSS='.lbfeatw{position:absolute;inset:0;z-index:30;container-type:inline-size;pointer-events:none;overflow:hidden}\n'+
  '.lbfeatw.fix{position:fixed;z-index:40}\n'+
  '#lbFeat{position:absolute;left:50%;top:79.5%;display:flex;align-items:center;gap:.5cqw;padding:.35cqw 1.6cqw .35cqw .6cqw;opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+
@@ -2501,7 +2501,8 @@ const SFX={
   'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
-const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}};
+const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
+  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
 const RIP_SND={
@@ -2532,11 +2533,12 @@ function snd(n,m,o){
   if(!sfxFire(n,c.g))return null;
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
-function cry(n,m){
+function cry(n,m,d){
   m=m==null?1:m;
   const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate});if(!a)return;
-  snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
+  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
   snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true});
+  d=d||CRY.dur[n];if(d){const t=LB.audio.now()+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
 }
 const clampM=(x,a,b)=>Math.max(a,Math.min(b,x));
 function sBlockUp(){snd('veilleur-blocage')}
@@ -2557,7 +2559,7 @@ function footfall(big){snd('pas',big?1:.6)}
 function anvil(){snd('frappe')}
 function boom(d,v){snd('coup-sourd',clampM((v||.1)/.14,.4,1.3))}
 function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
-function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2))}
+function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2),clampM(d||CRY.pain.max,CRY.pain.min,CRY.pain.max))}
 function roar(rage){cry(rage?'cri-rage':'cri-entree')}
 function forgeSparks(S,x,y,n){for(let i=0;i<(n||24);i++){const a=rand(-3.0,-.15),v=rand(160,520),L=rand(.25,.7);S.sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:900,life:L,max:L,col:i%3?'#ffd27a':(i%2?'#ffffff':'#ff9a3c'),sz:rand(2,4.5)})}}
 function makeEmbers(){return Array.from({length:70},()=>({x:rand(0,W),y:rand(0,H),v:rand(14,48),s:rand(1,2.6),ph:rand(0,6.28)}))}
@@ -2699,7 +2701,7 @@ function ring(x,y){G.rings.push({x,y,life:.35,max:.35})}
 const ONO={'PHASE II':'PHASE II','PHASE III':'PHASE III'};
 function ono(t){return ONO[t]||null}
 function thud(p){snd('impact',clampM(p,.4,1.4))}
-function hurtCry(){snd('cri-touche')}
+function hurtCry(){const h=snd('cri-touche');if(h)h.stop(LB.audio.now()+CRY.touche,CRY.fade)}   
 function megaCry(){snd('foudre')}
 function cry1(heavy){hurtCry(heavy,G.bhp)}
 function liftAmt(){

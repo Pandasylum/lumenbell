@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Remplace les sons Earshot par de vrais enregistrements CC0 (Freesound), recette des PR 386 et 392.
 
-python3 tools/son/cc0/cc0.py cand [nom ...]  : candidats à relire ; puis choix.py (nom -> id Freesound, ou (id, début en s))
+python3 tools/son/cc0/cc0.py cand [nom ...]  : candidats à relire ; puis choix.py (nom -> id Freesound, ou (id, début en s[, durée en s]))
 python3 tools/son/cc0/cc0.py [make] [nom ...] : fabrique (sans nom : toute la liste de liste.py, plus le hub)
 - recherche Freesound filtrée CC0, aperçu hq (cdn.freesound.org) ; écarte réverb, musique, boucles pour les coups courts ;
 - coupe dès l'attaque, à la durée de l'ancien fichier, fondu de sortie ; boucles : fondu enchaîné fin -> début ;
@@ -172,7 +172,9 @@ def main(args):
             continue
         old = old_of(name, path)
         dur = len(old) / SR
-        sid, off = (C[name], 0.0) if isinstance(C[name], int) else C[name]
+        sid, off, *dd = (C[name], 0.0) if isinstance(C[name], int) else C[name]
+        if dd:  # (id, début, durée) : durée choisie pour l'image, au lieu de celle de l'ancien fichier
+            dur = dd[0]
         info = cred.get(name) if cred.get(name, {}).get('id') == sid and cred[name].get('user') else None
         info = info or sound_info(sid)
         src = os.path.join(DL, '%d.mp3' % sid)
