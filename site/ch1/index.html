@@ -7792,6 +7792,7 @@ function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.
   c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}glow(c,0,0,40,'255,226,150',.4);c.restore()}
 function flamme(c,x,y,t,s){glow(c,x,y-14*s,150*s,'255,180,90',.6+.05*Math.sin(t*9));[[1,'#e9761f'],[.68,'#ffb84a'],[.38,'#fff0b8']].forEach(([k,col])=>{const w=17*k*s,h=52*k*s*(1+.12*Math.sin(t*11+k*7)),q=Math.sin(t*8)*4*k*s;poly(c,[[x-w,y-h*.22],[x-w*.55,y-h*.62],[x+q,y-h],[x+w*.6,y-h*.55],[x+w,y-h*.22],[x+w*.5,y],[x-w*.5,y]],col)})}
 const aube=(c,k)=>{rect(c,-200,-200,1360,940,lg(c,0,-20,0,440,[[0,'#232c55'],[.45,'#565884'],[.74,'#a4849c'],[1,'#ecb89a']]))};
+function bellSwing(c,t){const o=R;R={time:t};BEL3.bell(c,reduce?0:BEL3.sway(t));R=o}
 function oStatue(c,p,t){
   const S=statue(),SX=600,SY=452,SS=1.16,h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS;
   const u=ez((p-.36)/.56),z=lp(3.3,1,u);
@@ -7801,7 +7802,7 @@ function oStatue(c,p,t){
   rect(c,-100,SY,1160,300,lg(c,0,SY,0,560,[[0,'#3a3860'],[1,'#12102a']]));rect(c,-100,SY,1160,4,'#dfe4f6');
   for(let x=-20;x<1000;x+=74){rect(c,x,SY+16,40,30,'rgba(14,10,34,.6)');rect(c,x,SY+16,40,2,'rgba(214,220,250,.45)')}
   rect(c,52,-60,30,SY+60,'#1c1834');rect(c,52,60,420,20,'#1c1834');rect(c,52,58,420,4,'#dfe4f6');
-  c.save();c.translate(306,78);c.scale(1.5,1.5);c.translate(-BELL[0],-BELL[1]+18);BEL3.bell(c,0);c.restore();
+  c.save();c.translate(306,78);c.scale(1.5,1.5);c.translate(-BELL[0],-BELL[1]+18);bellSwing(c,t);c.restore();
   const F=[150,SY];path(c,`M${F[0]-10} ${F[1]}L${F[0]-6} ${F[1]-62}H${F[0]+6}L${F[0]+10} ${F[1]}Z M${F[0]-26} ${F[1]-80}H${F[0]+26}L${F[0]+14} ${F[1]-62}H${F[0]-14}Z`,'#1a1430');flamme(c,F[0],F[1]-78,t,1);
   c.fillStyle='rgba(10,6,24,.5)';c.beginPath();c.ellipse(SX,SY+3,170,7,0,0,TAU);c.fill();
   drawStatue(c,SX,SY,SS);anneau(c,HX-4,HY+4,.9);

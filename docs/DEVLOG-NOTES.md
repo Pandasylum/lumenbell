@@ -295,3 +295,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, Difficile : au Clocher, le Colosse s'arrache un cœur de braise du poitrail et te le lance aux pieds ; il scintille de plus en plus vite avant d'exploser, à toi de lever ta garde au bon moment.
 - La Sans-Fond, au Phare Noyé, est refaite : une créature des profondeurs plus monstrueuse, avec une gueule verticale hérissée de crocs et des tentacules qui saisissent vraiment les cloches, l'ancre et les anneaux.
 - Phare noyé (C2 P3) : une chaîne noue le harpon, la jambe, un piton sur la souche et l'ancre ; ombre commune au sol, ancre plantée assise dans le bordage fendu. Si l'ancre tombe, la chaîne la suit.
+- Outro C1 : la cloche (dessin commun BEL3) se balance et son battant bouge, comme en P3.
