@@ -1,0 +1,7 @@
+# Bibliothèque d'instruments libres (rendu des musiques)
+
+- Source : VCSL (Versilian Community Sample Library), licence CC0, https://github.com/sgossner/VCSL. Non copiée dans le dépôt (3 Go) : `git clone --depth 1 --filter=blob:none --sparse https://github.com/sgossner/VCSL.git` puis `git sparse-checkout set` sur les dossiers de `INST` (`bib.py`).
+- `bib.py` : table `INST` (nom français → dossier, filtre, décalage d'octave) ; `note(nom, midi)` rend l'échantillon le plus proche recalé sur la note ; `hit(nom)` pour les percussions. Le décalage d'octave de vibraphone, verre et orgue est vérifié au spectre (le nom du fichier est écrit une octave sous le son).
+- `p1.py` : thème P1 du C1 avec les notes exactes (MCH3 Dm·Si♭·Sol m·La, mélodie MLEAD3, 100 BPM, 8 mesures = 19,2 s, boucle repliée sans queue). Variantes de mélodie : verre, vibraphone, piano.
+- Piano d'essai de la planche : Splendid Grand (Akai, domaine public), pas utilisé ici.
+- Instruments absents de VCSL (cordes frottées, chœur, contrebasse) : orgue doux et pédale d'orgue les remplacent pour la nappe et la basse.
