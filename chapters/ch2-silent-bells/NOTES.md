@@ -93,3 +93,4 @@ Mesures d'octobre (bots, entrées) et recensement DA du 7 déc. : `docs/archive/
 - 20 déc. 2026 : lueur des cloches gardée dans la pièce (`LIS2.glowIn`, 34-p2-boss.js), Ancien et Phare ; décision docs/decisions/2026-12-20-lissage-personnages.md.
 - 20 déc. Pré-rendu de l'Ancien : `SPR`, `put`, `layerS`, `blitS`, `dropSh` (34-p2-boss.js) ; décision docs/decisions/2026-12-20-boss-pre-rendus.md.
 - 20 déc. : bras lointain (`farUp`, `farLowA`, 34-p2-boss.js) : `seg` local comme `brasProche`, sinon les segments ne se dessinent pas ; décision docs/decisions/2026-12-20-bras-lointain-ancien.md.
+- 20 déc. 2026 : la Sans-Fond refaite (`41-sans-fond.js`, objet `SF` : corps, tent, lien, gouffre) ; `sansFond`, `tentacule`, `chair` de 42 et 45 n'en sont plus que des renvois ; décision docs/decisions/2026-12-20-sans-fond-refonte.md.
