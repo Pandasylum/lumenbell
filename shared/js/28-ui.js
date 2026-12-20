@@ -164,28 +164,34 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
  '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
  LB.LAND_CSS()};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
-/* ---------- paysage sur téléphone : le combat prend tout l'écran (planche docs/planches/mobile-paysage.html, validée 19 déc.) ----------
-   Même seuil que le reste du paysage bas (max-height:520px, paysage). L'arène couvre l'écran ; son canvas garde le 16:9 et déborde
-   en haut et en bas (part rognée en haut : crop). Vie du Veilleur et du boss en haut à gauche, Pause, Réessayer, phases, Menu et
-   réglages en haut à droite, sur un voile sombre (veil) ; bouton d'action transparent en bas à droite. Toucher l'arène agit déjà. */
-LB.LAND_T={lowH:520,crop:.75,veilH:76,veilA:.78,veilB:.45,padL:12,padR:10,padT:4,gap:16,barP:[120,19,176],barB:[150,24,220],
-  rowTop:8,rowGap:6,gearPad:40,wardW:150,wardH:60,wardM:16,wardA:.42,wardDown:.75,pip:9};
-LB.LAND_CSS=()=>{const T=LB.LAND_T,cl=a=>'clamp('+a[0]+'px,'+a[1]+'vw,'+a[2]+'px)',sl='env(safe-area-inset-left,0px)',sr='env(safe-area-inset-right,0px)',sb='env(safe-area-inset-bottom,0px)',
-  cw='max(100vw,calc(100dvh * 16 / 9))',ch='max(56.25vw,100dvh)';
+/* ---------- paysage sur téléphone (planche docs/planches/mobile-paysage-v4.html, validée par Kevin le 20 déc.) ----------
+   Même seuil que le reste du paysage bas (max-height:520px, paysage). Le décor reste entier dans son cadre taillé : l'arène 16:9 prend toute
+   la hauteur, centrée (aw = sa largeur). Posés sur le haut de l'arène : vie du Veilleur et vie du boss, chacune au-dessus de son personnage
+   (centres à fx de la largeur de l'arène), frise des phases au centre ; Menu et réglages en haut à droite de l'écran. Menu met en pause
+   (LB.menu : Reprendre, puis Réessayer) : plus de ligne Pause / Réessayer. Bouton d'action rond, plein, taillé (ward), en bas à droite. */
+LB.LAND_T={lowH:520,padV:7,side:12,top:4,phTop:8,barP:{w:170,fx:.175},barB:{w:210,fx:.785},menuR:10,gearW:46,pip:9,
+  ward:{d:112,m:16,fs:15,ls:.06,down:.93,cut:'polygon(50.0% 1.5%,64.1% 2.0%,75.7% 10.0%,87.8% 17.3%,95.5% 29.2%,96.0% 43.4%,99.5% 57.1%,94.1% 70.1%,85.1% 80.5%,77.0% 92.1%,63.1% 94.6%,50.0% 100.0%,35.9% 98.0%,23.0% 92.1%,14.1% 81.1%,6.8% 69.7%,0.5% 57.1%,0.5% 42.9%,4.5% 29.2%,14.9% 19.5%,24.3% 10.0%,35.9% 2.0%)'}};
+LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',sb='env(safe-area-inset-bottom,0px)',
+  bar=(b,sel)=>'html '+sel+'{position:absolute;top:0;margin:0;width:'+b.w+'px;left:calc(50vw - var(--aw) / 2 + var(--aw) * '+b.fx+' - '+(b.w/2)+'px)}\n';
  return '@media (max-height:'+T.lowH+'px) and (orientation:landscape){\n'+
+ 'html{--aw:min(calc(100vw - '+2*T.side+'px),calc((100dvh - '+2*T.padV+'px) * 16 / 9))}\n'+
  'html body:has(.wrap>.stage){padding:0;overflow:hidden}\n'+
- 'html .wrap{position:fixed;inset:0;width:auto;max-width:none;min-height:0;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:auto 1fr auto;grid-template-areas:none;gap:0;align-items:start}\n'+
- 'html .wrap::before{content:"";position:fixed;left:0;right:0;top:0;height:'+T.veilH+'px;z-index:1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--night) '+T.veilA*100+'%,transparent),color-mix(in srgb,var(--night) '+T.veilB*100+'%,transparent) 60%,transparent)}\n'+
- 'html .wrap>.stage{grid-area:1/1/4/5;position:relative;align-self:stretch;justify-self:stretch;width:auto;height:auto;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden}\n'+
- 'html .stage>canvas#c{position:absolute;width:'+cw+';height:'+ch+';max-width:none;left:calc((100vw - '+cw+') / 2);top:calc((100dvh - '+ch+') * '+T.crop+');clip-path:none;border:0;border-radius:0}\n'+
- 'html .wrap>.bars{grid-area:1/1;z-index:2;display:flex;flex-direction:row;gap:'+T.gap+'px;width:auto;margin:'+T.padT+'px 0 0 max('+T.padL+'px,'+sl+')}\n'+
- 'html .bars .bar{width:'+cl(T.barP)+';margin:0}html .bars .bar.boss{width:'+cl(T.barB)+'}html .bars .pips span{height:'+T.pip+'px}\n'+
- 'html .wrap>.controls{display:contents}\n'+
- 'html .controls>.mrow{grid-area:1/3;z-index:2;order:0;display:flex;gap:'+T.rowGap+'px;margin:'+T.rowTop+'px '+T.rowGap+'px 0 0;width:auto}\n'+
- 'html .controls>.mrow>*{flex:none;width:auto;min-width:0}\n'+
- 'html .wrap>.top{grid-area:1/4;z-index:2;width:auto;margin:'+T.rowTop+'px 0 0 0;padding-right:calc(max('+T.padR+'px,'+sr+') + '+T.gearPad+'px)}\n'+
- 'html .controls>.ward{grid-area:3/4;z-index:2;justify-self:end;align-self:end;width:'+T.wardW+'px;min-width:0;min-height:'+T.wardH+'px;height:'+T.wardH+'px;margin:0 max('+T.wardM+'px,'+sr+') max('+T.wardM+'px,'+sb+') 0;opacity:'+T.wardA+';transition:opacity .12s}\n'+
- 'html .controls>.ward:active,html .controls>.ward.down{opacity:'+T.wardDown+'}\n'+
+ 'html .wrap{position:fixed;inset:0;width:auto;max-width:none;min-height:0;margin:0;padding:0;display:grid;grid-template:1fr/1fr;grid-template-areas:none;gap:0}\n'+
+ 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:var(--aw);height:auto;aspect-ratio:16/9;margin:0}\n'+
+ 'html .wrap>.bars{position:fixed;left:0;right:0;top:'+T.top+'px;z-index:2;display:block;width:auto;margin:0;pointer-events:none}\n'+
+ bar(T.barP,'.bars .bar:not(.boss)')+bar(T.barB,'.bars .bar.boss')+
+ 'html .bars .bar.boss{text-align:left}html .bars .pips span{height:'+T.pip+'px}\n'+
+ 'html .controls>.mrow{display:none}\n'+
+ 'html .wrap>.top{position:fixed;inset:0 0 auto 0;z-index:2;width:auto;margin:0;padding:0;pointer-events:none}\n'+
+ 'html .top .hright{display:block}html .top .hright>*{pointer-events:auto}\n'+
+ 'html .top #phases{position:fixed;left:50%;top:'+T.phTop+'px;transform:translateX(-50%)}\n'+
+ 'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:calc(max('+T.menuR+'px,'+sr+') + '+T.gearW+'px)}\n'+
+ 'html .top #gearMenu{position:fixed;top:'+T.phTop+'px;right:max(6px,'+sr+')}\n'+
+ 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s}\n'+
+ 'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
+ 'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
+ 'html .controls>.ward:active,html .controls>.ward.down{transform:scale('+W.down+')}\n'+
+ 'html .controls>.ward:active::after,html .controls>.ward.down::after{background:color-mix(in srgb,var(--ward) 45%,var(--night))}\n'+
  '}\n'};
 LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
@@ -442,7 +448,7 @@ LB.menu=(()=>{
     LB.gameGear();
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
     card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell'+LB.TITLE_SVG+'</h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
-      '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button>'+
+      '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button><button class="btn ghost" id="mRetry" type="button" hidden>Retry</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+
       '<div class="tnote" id="trialNote" hidden><b></b><ul>'+LB.TRIAL_RULES.map(()=>'<li></li>').join('')+'</ul></div>'+
@@ -461,6 +467,10 @@ LB.menu=(()=>{
     }));
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
+    /* Réessayer (combat en pause) : reprend, puis passe par le bouton Réessayer du chapitre (caché en paysage bas). Si le chapitre demande
+       une confirmation (Épreuve : « Abandonner ? »), le menu se rouvre avec ce libellé ; un second appui confirme. */
+    $('mRetry').addEventListener('click',()=>{const rb=$('retryBtn');if(h.onResume)h.onResume();if(!rb)return;rb.click();
+      if(rb.textContent!==LB._('Retry','Réessayer')){const mb=$('menuBtn');if(mb)mb.click();$('mRetry').textContent=rb.textContent}});
     $('introBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onIntro)h.onIntro()});
     $('outroBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onOutro)h.onOutro()});
     if(LB.fromHub)$('mHub').addEventListener('click',e=>{e.currentTarget.blur();LB.toHub(C.n)});   /* une seule navigation, même au double appui */
@@ -481,7 +491,7 @@ LB.menu=(()=>{
     update();
     $('mEye').textContent=LB.chapterName(C.n,C.title);
     m.querySelector('.mcard .tag').textContent=LB.tx(C.tag);
-    $('mResume').textContent=LB._('Resume','Reprendre');
+    $('mResume').textContent=LB._('Resume','Reprendre');$('mRetry').textContent=LB._('Retry','Réessayer');
     for(const dk of DK){const bt=m.querySelector('#mphM [data-diff='+dk+']');bt.querySelector('b').textContent=TX[dk]();bt.querySelector('span').textContent=TX['s'+dk[0].toUpperCase()+dk.slice(1)]()}
     m.querySelector('#mphT [data-diff=tn] b').textContent=TX.normal();m.querySelector('#mphT [data-diff=th] b').textContent=TX.hard();
     $('mBackT').querySelector('b').textContent=LB._('‹ Back','‹ Retour');$('mBackT').querySelector('span').textContent=LB._('Difficulties','Difficultés');
@@ -498,10 +508,12 @@ LB.menu=(()=>{
   /* titres des boutons : une seule ligne, police réduite seulement si le titre dépasse (ex. « Épreuve de la terre ») */
   function fitLabels(){if(!m)return;m.querySelectorAll('.mph button b').forEach(b=>{b.style.fontSize='';const bt=b.parentNode,cs=getComputedStyle(bt),av=bt.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>av&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}})}
   addEventListener('resize',()=>fitLabels());
-  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;fitLabels();
+  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;$('mRetry').hidden=on||$('mResume').hidden;   /* vue Épreuve : Réessayer s'efface (place des règles) */
+    fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
-    $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;
+    $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
+    {const rb=$('retryBtn');$('mRetry').textContent=rb&&rb.textContent.trim()?rb.textContent:LB._('Retry','Réessayer')}
     try{(resume?$('mResume'):m.querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
