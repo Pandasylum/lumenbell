@@ -24,8 +24,8 @@ const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
-const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation'};
-const SPELL_I={fire:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
+const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
+const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
 /* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */
 const RIP_SND={
   1:[ /* 1re rage : le creuset plein cogne, le rayon tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */

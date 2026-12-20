@@ -92,7 +92,7 @@ function drawHero3(){
   if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act,{plain:true});
 }
 /* ===== grêle de braise, chute de pierres et boule de feu, cri (maquette validée clocher-pluie.js, 28/11) =====
-   Instants du jeu : coups ice, rock, fire et fall seulement (h.at - a.off en temps de pose a.pt ). Aplats nets, ni filtre ni ombre portée,
+   Instants du jeu : coups ice, rock et fall seulement (h.at - a.off en temps de pose a.pt ). Aplats nets, ni filtre ni ombre portée,
    aucun calque en combat. Mouvement réduit : flammes, nuée et poussière figées, ni éclats ni gravats, ni secousse. L'état propre au dessin (trou, blocs en main)
    vit sur l'attaque (a.c3) et repart donc à chaque attaque. Le dôme de la garde reste celui du jeu (LB.drawBlock, garde tenue) ; ici, l'éclat sur le dôme d'un coup paré. */
 const K3P_PIERRE=['#8d90bc','#5d6092','#37375f','#2b2a4c'],K3P_FEU=['#ffe08a','#ff9a35','#d4501f','#8e2418'];
@@ -140,22 +140,46 @@ function k3grele(c,a,H,q,off,tm){const fin=H[H.length-1].at-off,M=COL3.mouth;
     k3domeTouche(c,p,d,h);
   });
 }
-/* ---- 3. chute de pierres : il arrache un bloc du dallage, le hisse à deux mains et le lance haut ; le bloc retombe. Difficile : boule de feu crachée ---- */
+/* ---- 3. chute de pierres : il arrache un bloc du dallage, le hisse à deux mains et le lance haut ; le bloc retombe ---- */
 function k3trou(c,x,u){if(u<0)return;const a=u<2?1:1-k3cl((u-2)/.6);if(a<=0)return;c.save();c.globalAlpha=a;
   k3poly(c,[[x-46,DECK+2],[x-24,DECK-4],[x+6,DECK+1],[x+30,DECK-3],[x+48,DECK+5],[x+22,DECK+13],[x-10,DECK+9],[x-34,DECK+12]],'#12040e');
   c.strokeStyle='#e9561b';c.lineWidth=3;c.beginPath();c.moveTo(x-34,DECK+6);c.lineTo(x-8,DECK+4);c.lineTo(x+14,DECK+8);c.lineTo(x+36,DECK+5);c.moveTo(x-46,DECK+2);c.lineTo(x-74,DECK+9);c.moveTo(x+48,DECK+5);c.lineTo(x+70,DECK-1);c.stroke();
   for(let i=0;i<5;i++)k3poly(c,[[x-62+i*31,DECK+3],[x-52+i*31,DECK-8-(i%3)*5],[x-42+i*31,DECK+3]],i%2?'#5d6092':'#37375f');c.restore()}
-/* boule de feu qui conclut un sort (Difficile, FEU) : étoile qui grandit à la gueule pendant l'annonce, vol, impact sur le dôme */
-function k3feu(c,a,h,tm){const d=a.t-h.at,M=COL3.mouth||[R.bx-84,DECK-228],t0=-(FEU.tell+FEU.fly);
-  if(d>t0&&d<-FEU.fly){const g=k3cl((d-t0)/FEU.tell);k3star(c,M[0],M[1],10+36*g,10,tm*7,'#ff9a35',.5);k3star(c,M[0],M[1],(10+36*g)*.5,8,-tm*9,'#ffe08a',.55)}
-  if(d>=-FEU.fly&&d<0){const u=k3ez((d+FEU.fly)/FEU.fly),p=k3dome(PX+80),x=k3l(M[0],p[0],u),y=k3l(M[1],p[1],u),an=Math.atan2(p[1]-M[1],p[0]-M[0]);
-    k3braise(c,x,y,26,an,tm,9);k3star(c,x,y,40,11,tm*13,'#ff9a35',.6);k3star(c,x,y,24,9,-tm*11,'#ffe08a',.6);k3star(c,x,y,11,8,tm*9,'#fffbea',.6)}
-  if(d>=0){const p=k3dome(PX+80);k3impact(c,p,d,96,55,['#ffe08a','#ff9a35','#d4501f','#6a3a50']);k3colonne(c,PX+150,d*1.1,tm);k3colonne(c,PX-132,d*1.3,tm);k3domeTouche(c,p,d,h)}}
+/* bombe de braise qui conclut un sort (Difficile, BOMBE ; cœur de braise de l'ancien sort, 65383e77) : la braise éclate au poitrail, le cœur s'allume dans sa main,
+   vole en cloche en grossissant (ombre au sol), rebondit, se pose aux pieds du Veilleur, scintille de plus en plus vite et éclate en colonne de feu.
+   Un seul signe qui grandit jusqu'au coup ; mouvement réduit : lueur qui monte sans clignoter. sc : taille (profondeur) */
+function k3coeur(c,x,y,rot,chaud,t,seed,sc){sc=sc||1;c.save();c.translate(x,y);c.scale(sc,sc);c.rotate(rot);
+  const p=[[-23,-4],[-14,-22],[8,-25],[24,-9],[20,15],[-2,24],[-21,15]];
+  k3poly(c,p.map(v=>[v[0]*1.12,v[1]*1.12]),'#12040e');k3poly(c,p,'#2c1534');k3poly(c,[p[0],p[1],p[2],[-2,-6]],'#6a3a50');k3poly(c,[p[3],p[4],p[5],[2,6]],'#1a0820');
+  const w=2.6+5*chaud;[[w+3,'#d4501f'],[w,'#ff9a35'],[w*.4,'#fff6d8']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='miter';c.beginPath();c.moveTo(-18,-8);c.lineTo(-5,-1);c.lineTo(-9,12);c.moveTo(-5,-1);c.lineTo(7,-8);c.lineTo(8,-21);c.moveTo(7,-8);c.lineTo(18,8);c.moveTo(-5,-1);c.lineTo(5,18);c.stroke()});
+  c.restore();k3flame(c,x-6*sc,y-20*sc,7*sc,(12+20*chaud+4*Math.sin(t*14+seed))*sc,-6,t*15+seed)}
+function k3bombe(c,a,h,tm){const d=a.t-h.at,T=bombeT(),k=COL3.k,B=BOMBE,L=B.L,L1=B.L1;if(!h.bm)h.bm={};const S=h.bm;
+  if(d>=0){if(!S.boom){S.boom=1;if(!reduce)R.shake=Math.max(R.shake,11)}const p=k3dome(L[0]);
+    k3impact(c,[L[0],L[1]],d,95,31,['#ffe08a','#ff9a35','#d4501f','#2c1534']);k3colonne(c,L[0],d,tm);k3poussiere(c,L[0],DECK,d,70,6,.6);k3eclats(c,L[0],DECK-6,d,14,K3P_FEU,240,77,DECK+5);k3domeTouche(c,p,d,h);return}
+  if(d<T.t1-.02||!k)return;
+  if(d<T.t4){const main=k.proche,rc=k3cl((d-T.t1)/(T.t4-T.t1));
+    if(d<T.t1+.22){const u=(d-T.t1+.02)/.24;k3star(c,k.coeur[0],k.coeur[1],10+26*k3ez(u),9,tm*6,'rgba(255,154,53,'+(.85*(1-u))+')',.5);k3eclats(c,k.coeur[0],k.coeur[1],u*.5,9,K3P_FEU,160,51,DECK+5)}
+    if(d>=T.t1+.05){const p=[main[0]-4,main[1]-10];S.rel=p;if(rc>.4)k3star(c,p[0],p[1],14+16*rc,9,tm*5,'rgba(255,154,53,'+(.3+.3*rc)+')',.55);k3coeur(c,p[0],p[1],reduce?0:Math.sin(tm*20)*.1,.25+.35*rc,tm,1,.55+.15*rc)}
+    return}
+  const P0=S.rel||[R.bx-130,DECK-300];
+  if(d<T.t5){const u=(d-T.t4)/B.vol,e=u*u*.35+u*.65,x=k3l(P0[0],L1[0],e),yy=k3l(P0[1],L1[1],e)-170*Math.sin(Math.PI*e),sc=.62+.5*e;
+    const sh=k3cl((yy-(DECK-330))/310);c.fillStyle='rgba(8,4,22,'+(.12+.3*sh)+')';c.beginPath();c.ellipse(x,DECK+3,(9+18*e)*(.6+.4*sh),2.5+2.5*e,0,0,K3TAU);c.fill();
+    for(let j=6;j>0;j--){const v=e-j*.04;if(v>0){const xx=k3l(P0[0],L1[0],v),yv=k3l(P0[1],L1[1],v)-170*Math.sin(Math.PI*v);k3star(c,xx,yv,(15-j*2)*(.62+.5*v),5,j+tm*9,'rgba(255,140,50,'+(.75-j*.11)+')',.5)}}
+    k3coeur(c,x,yy,u*7,.55,tm,1,sc);return}
+  k3eclats(c,L1[0],DECK-4,(d-T.t5)*1.4,8,['#ff9a35','#ffe08a','#2c1534'],150,63,DECK+5);
+  if(d<T.t6){const u=(d-T.t5)/B.rebond,x=k3l(L1[0],L[0],u),y=k3l(L1[1],L[1],u)-34*Math.sin(Math.PI*u);
+    c.fillStyle='rgba(8,4,22,.4)';c.beginPath();c.ellipse(x,DECK+3,26,5,0,0,K3TAU);c.fill();
+    k3coeur(c,x,y,7+u*1.4,.6,tm,1,1.12);return}
+  const W=k3cl((d-T.t6)/(0-T.t6)),pl=reduce?.5+.5*W:.5+.5*Math.sin(R.time*(18+46*W*W)),rot=8.4+(reduce?0:Math.sin(tm*44)*.07*W);
+  c.fillStyle='rgba(233,86,27,'+(.18+.4*W)+')';c.beginPath();c.ellipse(L[0],DECK+3,24+22*W,5+4*W,0,0,K3TAU);c.fill();
+  k3star(c,L[0],L[1],26+34*W*(.55+.45*pl),10,tm*2,'rgba(255,154,53,'+(.3+.5*W*pl)+')',.55);if(pl>.6)k3star(c,L[0],L[1],20+24*W,10,-tm*2,'rgba(255,246,216,'+(.25+.5*W)+')',.55);
+  if(!reduce){const r=k3rnd(90+((R.time*(10+22*W))|0));for(let i=0;i<2+Math.round(4*W);i++){const an=-Math.PI*(.15+.7*r()),q=r(),x=L[0]+Math.cos(an)*(16+30*q),y=L[1]+Math.sin(an)*(16+30*q);k3poly(c,[[x,y-4],[x+2,y],[x,y+4],[x-2,y]],r()<.5?'#fff6d8':'#ffe08a')}}   /* étincelles qui crépitent */
+  k3coeur(c,L[0],L[1]+(reduce?0:Math.sin(tm*50)*1.6*W),rot,W*pl,tm,1,1.12+.08*W)}
+function k3bombes(){const a=R.atk;if(!a||R.mode!=='play')return;const tm=reduce?0:R.time;ctx.save();a.hits.forEach(h=>{if(h.k==='bomb')k3bombe(ctx,a,h,tm)});ctx.restore()}
 function k3pierres(c,a,H,tm){const k=COL3.k,M=COL3.mouth||[R.bx-84,DECK-228],S=a.c3;
   if(S.trou==null)S.trou=R.bx-190;const x0=S.trou;
   let n=0;
   H.forEach(h=>{const d=a.t-h.at;
-    if(h.k==='fire')return;   /* dessinée par k3feu */
     if(h.k!=='rock')return;const i=n++,s=d+.95;if(s<0)return;
     k3trou(c,x0+i*26,s-.18);
     k3poussiere(c,x0+i*26,DECK,s-.18,20+i,8);k3eclats(c,x0+i*26,DECK-4,s-.18,14,K3P_PIERRE,260,80+i,DECK+5);
@@ -198,10 +222,9 @@ function drawHits3a(){
   if(!reduce){H.forEach(h=>{if(!h.c3s&&a.t>=h.at){h.c3s=1;R.shake=Math.max(R.shake,h.k==='fall'?11:8)}});
     if(a.kind==='roar'&&q>.34&&a.t<H[H.length-1].at)R.shake=Math.max(R.shake,4)}
   c.save();
-  if(a.kind==='avalanche'){k3grele(c,a,H.filter(h=>h.k!=='fire'),q,off,tm)}
+  if(a.kind==='avalanche')k3grele(c,a,H,q,off,tm);
   else if(a.kind==='rocks')k3pierres(c,a,H,tm);
   else k3cri(c,a,H,q,off,tm);
-  H.forEach(h=>{if(h.k==='fire')k3feu(c,a,h,tm)});
   c.restore();
 }
 /* débris arraché (corne, bec d'enclume) : il part de p (point du corps au moment du coup), tombe, roule et s'efface ; u = secondes depuis la cassure */
@@ -255,7 +278,7 @@ function col3Ciel(){
   if(col3CriA(a)){const n=.45*k3ez(a.t/.7)*(1-k3ez((a.t-2)/.5));if(n>.01){ctx.fillStyle='rgba(30,4,20,'+n+')';ctx.fillRect(-40,-40,W+80,H+80)}}
   if(S&&S.k==='bolt'&&!a){const u=R.time-S.t0;k3orage(ctx,tm,k3bump(u,R_CN.bolt.ring,S.T+1.1,.3))}
 }
-function drawHits3(){col3Fx();drawHits3a();drawHitsX()}
+function drawHits3(){col3Fx();drawHits3a();k3bombes();drawHitsX()}
 /* ===== coup de queue en pivot et onde de flammes (maquette validée colosse-queue-onde.js) : aplats nets, ni flou ni ombre ===== */
 /* traînée de feu derrière la pointe de la queue */
 function k3sillage(c,pts,al){if(pts.length<3||al<=0)return;c.save();c.globalAlpha=al;

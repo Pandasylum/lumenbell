@@ -115,9 +115,6 @@ function bossPose3(){
           else if(d>=-.3&&d<.25)tg=lerp2(THR,rest[idx],es((d+.3)/.55));
           if(tg)o.hands[idx]=tg;
         });
-        a.hits.forEach(h=>{if(h.k!=='fire')return;const d=a.t-h.at;
-          if(d>-.7&&d<.35){const k=es(clamp01((d+.7)/.4))*(1-es(clamp01((d-.05)/.3)));o.jaw=Math.max(o.jaw,14*k);o.warm=Math.max(o.warm,1.4+.4*k);o.lean=.05*k;
-            o.hands=[lerp2(o.hands[0],[x-80,DECK-150],k),lerp2(o.hands[1],[x+80,DECK-150],k)]}});
       }else if(a.roar){
         const last=a.hits[a.hits.length-1].at-(a.off||0),k=es(clamp01(q/.5))*(1-es(clamp01((q-(last+.1))/.4)));
         o.jaw=Math.max(o.jaw,14*k);o.warm=Math.max(o.warm,1.4+.4*k);o.wa+=.6*k;o.ws+=.9*k;

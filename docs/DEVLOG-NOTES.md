@@ -291,4 +291,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : le décor de la première phase demande moins de calcul à chaque image (même rendu), pour un combat plus fluide sur téléphone.
 - Les combats contre l'Ancien de rouille et contre le chef du Chapitre III sont plus fluides, surtout sur téléphone : même dessin, peint une fois puis seulement posé.
 - Les bruitages se fondent dans la musique : plus de tintements cristallins ni de sons « de jeu vidéo » (laser, power-up), des coups qu'on entend enfin sur téléphone, et chaque chapitre a sa couleur de son (forge chaude, mer sourde, forêt mate).
+- Le bras lointain de l'Ancien de rouille a enfin son bras et son avant-bras : plus de poing qui flotte, y compris quand il s'effondre.
+- Chapitre I, Difficile : au Clocher, le Colosse s'arrache un cœur de braise du poitrail et te le lance aux pieds ; il scintille de plus en plus vite avant d'exploser, à toi de lever ta garde au bon moment.
 - La Sans-Fond, au Phare Noyé, est refaite : une créature des profondeurs plus monstrueuse, avec une gueule verticale hérissée de crocs et des tentacules qui saisissent vraiment les cloches, l'ancre et les anneaux.
