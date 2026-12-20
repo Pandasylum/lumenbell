@@ -282,3 +282,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hauts faits : 5 « sans tel sort » (Fonderie, Clocher, Phare, égarés C3, souche C3) et « Coup double » (contres critiques 1/10/50) ; les « Pile… » par phase disparaissent.
 - Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.
 - Sur téléphone en paysage, le décor de chaque combat va maintenant jusqu'aux bords de l'écran, sans rien rogner ; le boss peut déborder de l'arène dans le décor.
+- Les boss se lisent d'une seule pièce : plus de liserés aux jointures du Colosse, qui bouge aussi le haut du corps en arrivant ; la souche et le cerf du C3 sont plus clairs, et la souche sort d'un sol qui se fend et s'écarte.

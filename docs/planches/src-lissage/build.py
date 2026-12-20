@@ -1,6 +1,7 @@
 # Planche « personnages d'une seule pièce » (lissage des jointures), un fichier par chapitre : le vrai chapitre construit
 # (site/chN/index.html) + patch-cN.py (accroches : l'Après, aucune forme redessinée) + bar-cN.js (bandeau Avant / Après, phases, loupe).
 # Usage : python3 build.py c1|c2|c3 [dépôt] [sortie] [--cap]   (--cap : __ev pour capturer, jamais dans la planche livrée)
+# Depuis l'intégration au jeu (20 déc.), ces accroches ne s'appliquent plus au site actuel : reconstruire depuis le site du commit 1b6e0c6.
 import sys,pathlib,re
 a=[x for x in sys.argv[1:] if not x.startswith('--')];cap='--cap' in sys.argv
 ch=a[0];n=ch[1]
