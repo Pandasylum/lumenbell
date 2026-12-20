@@ -276,3 +276,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Un blocage ou une esquive parfaits se sentent enfin : l'image se fige, une étoile blanche éclate, un tintement sonne, et un éclat reste en l'air.
 - Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
 - Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
+- Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.

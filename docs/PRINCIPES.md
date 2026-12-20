@@ -1,6 +1,6 @@
 # Principes communs à garder pour les prochains chapitres
 
-Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne se redemandent pas : un nouveau chapitre les applique d'office. `CLAUDE.md` reste la loi courte ; ce fichier en est le détail.
+Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne se redemandent pas : un nouveau chapitre les applique d'office. `AGENTS.md` reste la loi courte ; ce fichier en est le détail.
 
 ## Cohérence
 - Le Chapitre I fait foi : valeurs de jeu, rythme des attaques, rendu, technique. Tout écart est écrit dans `docs/decisions`.
@@ -38,7 +38,7 @@ Aucune fuite sur les trois chapitres : tas stable (~5 Mo) après 8 minutes dans 
 4. Coût de dessin de référence (Mpx copiés par image, mesuré au bureau) : menu C1 1,3 ; menus C2 et C3 environ 7 à 11 ; combats 5 à 14. Un menu ne doit pas coûter plus que celui du C1 : voir `docs/decisions/2026-12-13-audit-perf.md`.
 5. Sons hors de la page, un seul contexte audio, lectures programmées à l'avance, plafond de voix. Les `setInterval` ne sont permanents que pour la musique.
 6. Mesurer sans console : `node tests/mem-probe.js ch1|ch2|ch3` (boucles menu/phases), `node tests/soak-probe.js ch3 3 150` (un écran, longue durée), `node tests/pause-still.js` (pause figée). À lancer sur tout nouveau chapitre et à comparer au C1.
-7. Budget d'un nouveau chapitre (décidé le 14 déc. 2026, PR 323) : menu et combat proches du C1, soit environ 20 Mo de calques et moins de 3 Mpx recopiés par image (`node tests/draw-cost.js chN menu|1|2|3`). Les couches statiques d'un décor sont fondues et pré-rendues (ciel, puis bandes : tout ce qui est au-dessus des éléments vivants en un seul calque, comme `bandes` dans `41-beacon-da.js`) ; seuls les éléments vivants sont redessinés, jamais cinq calques plein cadre par image. Un calque plein cadre n'est créé que s'il sert ; les variantes se construisent à la demande. Tout changement de ce genre se prouve par une comparaison d'images avant/après (`node tests/da3-compare.js`, écart moyen sous 0,05 sur 255).
+7. Budget d'un nouveau chapitre (décidé le 14 déc. 2026, PR 323) : menu et combat proches du C1, soit environ 20 Mo de calques et moins de 3 Mpx recopiés par image (`node tests/draw-cost.js chN menu|1|2|3`). Les couches statiques d'un décor sont fondues et pré-rendues (ciel, puis bandes : tout ce qui est au-dessus des éléments vivants en un seul calque, comme `bandes` dans `42-p3-da.js`) ; seuls les éléments vivants sont redessinés, jamais cinq calques plein cadre par image. Un calque plein cadre n'est créé que s'il sert ; les variantes se construisent à la demande. Tout changement de ce genre se prouve par une comparaison d'images avant/après (`node tests/da3-compare.js`, écart moyen sous 0,05 sur 255).
 8. Calques qui ne servent qu'à un écran (phase, menu, cinématique) : un ensemble `LB.mem` (`shared/js/09-mem.js`), libéré hors de son écran et reconstruit à l'accès (décision du 14 déc. 2026, `docs/decisions/2026-12-14-memoire-calques.md`). Un module garde un accesseur, jamais une référence ; le menu ouvert pendant un combat garde les calques du combat. Preuves : `node tests/mem-ab.js` (empreintes avant/après), `node tests/mem-roundtrip.js` (allers-retours rapides).
 
 ## Façon de travailler
@@ -46,19 +46,20 @@ Aucune fuite sur les trois chapitres : tas stable (~5 Mo) après 8 minutes dans 
 - Kevin teste sur APK (Redmi Note 13 Pro) : ne jamais lui demander console ni DevTools. Grouper les correctifs visuels avant un build Android.
 - Texte, lore, design : proposer avant de modifier. Écrire « conforme » seulement pour un élément réellement comparé.
 
-## Où vit le commun (ex `docs/COMMUN.md`, fusionné le 18 déc. 2026)
-Version allégée le 13 décembre 2026. L'audit d'octobre (tableaux d'écarts C1 / C2, plan de sessions moteur, tout appliqué depuis) est archivé : `docs/archive/docs/COMMUN-audit-2026-10-28.md`. Détail de l'API : `shared/NOTES.md`.
+## Où vit le commun
+Détail de l'API : `shared/NOTES.md`. Audit d'octobre archivé : `docs/archive/docs/COMMUN-audit-2026-10-28.md`.
 
 ### Où vit le commun (`shared/js/`, collé dans chaque chapitre à la ligne `@shared`)
 | Fichier | Rôle |
 |---|---|
 | `00-lb`, `04-store`, `08-lang` | espace `LB`, clés `lb-…`, langue `_('en','fr')` |
+| `09-mem` | calques d'un écran libérés hors de lui (`LB.mem`) |
 | `10-loop` | boucle unique `LB.loop`, `LB.still` (scène figée en pause) |
 | `12-audio` | contexte audio unique, groupes de sons, musiques en fichiers |
 | `14-quality` | lueurs adaptatives, compteur `?fps=1` |
 | `16-hero`, `18-boss-diff` | états du Veilleur (`LB.HERO_T`, tenir / relâcher), PV, seuils et rages par difficulté |
-| `20-watcher`, `22-da-kit`, `26-foudre`, `27-impact` | dessin du Veilleur, outils de calques, foudre, coup porté des contres simples |
-| `24-cine`, `28-ui`, `30-tuto` | cinématiques, menu / cartes / pause / HUD / aide, tuto |
+| `20-watcher`, `22-da-kit`, `23-fx-kit`, `26-foudre`, `27-impact` | dessin du Veilleur, outils de calques, feu et temps forts (`LB.fx`), foudre, coup porté des contres simples |
+| `24-cine`, `28-ui`, `29-parfait`, `30-tuto`, `31-feats` | cinématiques, menu / cartes / pause / HUD / aide visuelle, parfait et critique, tuto, hauts faits |
 
 ### Règle
 Un besoin commun se code dans `shared/` une fois ; le chapitre qui le reprend supprime sa copie locale. Un besoin qui touche le moteur ou le Veilleur depuis une session de chapitre : l'écrire dans `DEMANDES.md`.
