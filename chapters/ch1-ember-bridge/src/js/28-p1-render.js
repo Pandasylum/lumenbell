@@ -438,7 +438,10 @@ function drawPlayer(){
 }
 
 function drawBarrier(){
-  const p=G.pl;if(p.s!=='act')return;
+  const p=G.pl,hint=p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
+  if(el.ward.classList.contains('hint')!==hint)el.ward.classList.toggle('hint',hint);
+  if(hint)LB.drawBlockHint(ctx,PX,DECK,G.time);
+  if(p.s!=='act')return;
   LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act);
 }
 
