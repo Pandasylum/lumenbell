@@ -1,13 +1,6 @@
-# Sons du Chapitre III (Hollow Roots)
+# Sons du Chapitre III · Hollow Roots
 
-44 mp3 à la racine (joués partout) + dossiers de scène `menu/ intro/ phase1/ phase2/ phase3/ outro/`. Un fichier = un nom de groupe ; la racine est toujours chargée, chaque dossier l'est par scène.
-
-Origine : Earshot (seed 3), scripts dans `tools/son/ch3/` (voir son `README.md`).
-- `mus3.py` : musiques (menu, P1, P2, P3 en 4 paliers cumulatifs, intro, outro), pulsation fixe 0,45 s.
-- `sfx3.py` : bruitages P1, intro, outro (le reste copié du stock C2).
-- `sfx3b.py`, `sfx3c.py` : entrées P2/P3, sorts, chutes, voix du chef.
-- Décisions : `docs/decisions/2026-12-09-son-c3-voix.md`.
-
-Table détaillée (son, moment, scène) : à faire quand on touche aux sons du C3.
-
-> Fichiers : tous dans `shared/sounds/` ; la liste des sons du chapitre est la clé `sounds` de `chapters/ch3-hollow-roots/chapter.json` (lot 7).
+- Fichiers : `shared/sounds/` (un seul dossier pour tout le jeu, sans doublon). Le chapitre prend ceux de la clé `sounds` de `chapters/ch3-hollow-roots/chapter.json` : `{nom: groupe}` ou `{nom: {fichier, groupe}}` ; groupe `commun` = toujours chargé, sinon par scène (`menu`, `intro`, `phase1` à `phase3`, `outro`).
+- Bruitages, voix, cloches, ambiances : enregistrements CC0 (Freesound, PR 392, 407). Sans réverb, sous l'ambiance. Changer un son : son id dans `tools/son/cc0/choix.py`, puis `python3 tools/son/cc0/cc0.py make <nom>` ; crédits : `tools/son/cc0/credits.json`.
+- Musiques gardées (Kevin, 19 déc.) : Earshot et synthèse, `tools/son/ch3/`.
+- Appels : par `LB.audio`, depuis `84-sfx` et `64-music` seulement. Son ajouté : `node tests/audio.js` (après `python3 build/build_test.py`).

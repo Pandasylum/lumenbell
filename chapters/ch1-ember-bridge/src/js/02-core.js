@@ -26,7 +26,7 @@ for(const k of Object.keys(DIFFS))DIFFS[k]=LB.diff.apply({tn:'normal',th:'hard'}
 /* Épreuve du feu ouverte pendant les tests (décision du 28 octobre) ; false rétablit le verrou par la vraie fin (96-loop.js) */
 const TRIAL_OPEN=true;
 const endSeen=LB.endSeen; /* vraie fin vue : shared/js/04-store.js */
-/* Table du chapitre pour le cadre commun (menu, écran de démarrage, cartes, HUD : shared/js/28-ui.js, docs/COMMUN.md § 3.1) */
+/* Table du chapitre pour le cadre commun (menu, écran de démarrage, cartes, HUD : shared/js/28-ui.js, docs/PRINCIPES.md) */
 const CHAPTER={n:1,id:'ch1',
   title:'Ember Bridge',
   color:'#ff7a2b',color2:'#ffc15a',rgb:'255,122,43',

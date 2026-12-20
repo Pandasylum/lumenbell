@@ -1,8 +1,8 @@
 /* Phase III · forme II (combat de la Sans-Fond) : dessin des maquettes « c2-combats » (P3 · la Sans-Fond, retouches du 28/11, ripostes revues,
-   contres de rage). Même méthode que la forme I (41-beacon-da.js) : le code de dessin des maquettes est repris tel quel (plages de lignes copiées,
+   contres de rage). Même méthode que la forme I (42-p3-da.js) : le code de dessin des maquettes est repris tel quel (plages de lignes copiées,
    noms inchangés) ; le jeu garde ses règles, ses temps et ses poses. Tout ce qui ne bouge pas est pré-calculé une fois (calques de pièce, au premier
-   appel de DA4()). Décor : celui de la forme I (DA3, 41-beacon-da.js), non redessiné ici. Repère de maquette : sol G = 424, centre en TX = 686 ;
-   le jeu décale le tout (43-sans-fond-da-game.js). */
+   appel de DA4()). Décor : celui de la forme I (DA3, 42-p3-da.js), non redessiné ici. Repère de maquette : sol G = 424, centre en TX = 686 ;
+   le jeu décale le tout (46-p3-form2-da-game.js). */
 const DA4=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
 const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */
@@ -335,7 +335,7 @@ const gripPt=q=>{const[dx,dy]=rot(q[2],80*q[3],-92*q[3]);return[q[0]+dx,q[1]+dy]
 function grandeCloche(c,x,levre,s,al,r=0){c.save();c.globalAlpha=al;mettreP(c,PCs.tete,{x,y:levre-30*s,r,sx:s*1.05,sy:s});c.restore()}
 const POSTE=[[TX-188,G-292],[TX+190,G-292]];
 /* >>> la Sans-Fond (c2-combats « P3 · la Sans-Fond » + retouches du 28/11) : repère, état de scène, sorts.
-   Les fonctions de sort prennent le temps de SCÈNE (celui de la maquette) ; la liaison au jeu (43-sans-fond-da-game.js) le déduit du temps
+   Les fonctions de sort prennent le temps de SCÈNE (celui de la maquette) ; la liaison au jeu (46-p3-form2-da-game.js) le déduit du temps
    de jeu avec warp() : les instants du jeu l'emportent, le dessin de la maquette est rejoué à leur rythme. */
 const PCs=PC,mettreP=mettre;
 const IM_=()=>[MED.x,MED.y-27],GUEULE=IM_,L0=()=>[LAMP.x,LAMP.y],H0=()=>[IMP.x,IMP.y],SOMMET=[TX,G-280];

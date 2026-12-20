@@ -22,7 +22,7 @@ const MUSIC3=(()=>{
     const go=()=>{if(score!==sc)return;const h=LB.audio.play(n,{bus:'mus',vol:VOL.score});
       if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT.wait){clearInterval(sc.iv);sc.iv=0}};
     go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
-  /* ambiance du combat : boucle de 24 s par phase (tools/son/ch3/amb3.py, faite des sons déjà présents), sur le bus des bruitages, bien sous la musique */
+  /* ambiance du combat : boucle de 24 s par phase (enregistrement CC0, tools/son/cc0/), sur le bus des bruitages, bien sous la musique */
   let amb=null,ambK=null;const AMB={p1:'ambiance-p1',p2:'ambiance-p2',p3:'ambiance-p3'},AMB_VOL=.3;
   function ambStop(){if(amb){try{amb.stop()}catch(e){}}amb=null;ambK=null}
   function ambStep(w){if(!AMB[w]){if(amb)ambStop();return}

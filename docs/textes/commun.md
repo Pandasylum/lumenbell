@@ -31,30 +31,33 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 25 | Fair and square | À la loyale |
 | 26 | No mercy | Sans pitié |
 | 27 | Ultimate challenge | Défi ultime |
-| 28 | No record yet | Pas encore de record |
-| 29 | To unlock | À débloquer |
-| 30 | Resume | Reprendre |
-| 31 | ‹ Back | ‹ Retour |
-| 32 | Difficulties | Difficultés |
-| 33 | Chapters | Chapitres |
-| 34 | Back to the chapters | Retour aux chapitres |
-| 35 | Choose difficulty | Choisir la difficulté |
-| 36 | Language | Langue |
-| 37 | Not available in the trial | Indisponible dans l'épreuve |
-| 38 | Enable visual help | Activer l'aide visuelle |
-| 39 | `S.label[0]` | `S.label[1]` |
-| 40 | `OPTS[i][1]` | `OPTS[i][2]` |
-| 41 | Settings | Réglages |
-| 42 | Close | Fermer |
-| 43 | Block | Bloquer |
-| 44 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
-| 45 | Dodge | Esquiver |
-| 46 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
-| 47 | Hold | Tenir |
-| 48 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
-| 49 | Release | Relâcher |
-| 50 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
-| 51 | Stand still | Rester en place |
-| 52 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
-| 53 | Watch the animation | Voir l’animation |
-| 54 | `o.en` | `o.fr` |
+| 28 | Retry | Réessayer |
+| 29 | No record yet | Pas encore de record |
+| 30 | To unlock | À débloquer |
+| 31 | Resume | Reprendre |
+| 32 | Retry | Réessayer |
+| 33 | ‹ Back | ‹ Retour |
+| 34 | Difficulties | Difficultés |
+| 35 | Chapters | Chapitres |
+| 36 | Back to the chapters | Retour aux chapitres |
+| 37 | Choose difficulty | Choisir la difficulté |
+| 38 | Language | Langue |
+| 39 | Retry | Réessayer |
+| 40 | Not available in the trial | Indisponible dans l'épreuve |
+| 41 | Enable visual help | Activer l'aide visuelle |
+| 42 | `S.label[0]` | `S.label[1]` |
+| 43 | `OPTS[i][1]` | `OPTS[i][2]` |
+| 44 | Settings | Réglages |
+| 45 | Close | Fermer |
+| 46 | Block | Bloquer |
+| 47 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
+| 48 | Dodge | Esquiver |
+| 49 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
+| 50 | Hold | Tenir |
+| 51 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
+| 52 | Release | Relâcher |
+| 53 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
+| 54 | Stand still | Rester en place |
+| 55 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
+| 56 | Watch the animation | Voir l’animation |
+| 57 | `o.en` | `o.fr` |
