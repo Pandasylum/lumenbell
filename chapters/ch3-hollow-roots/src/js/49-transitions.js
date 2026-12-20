@@ -40,12 +40,18 @@ const TRZ=(()=>{
     /* la masse du chef en VOLUME. Tout le tas (butte, égarés, chef, ronces) est dessiné seul sur la toile, puis ombré d'un bloc comme une seule boule :
        grand plan d'ombre net côté sol et côté Veilleur, plan clair étroit côté lune, assise sombre au sol, ombre portée de chaque ronce. Aplats nets, aucun halo. Au code : à cuire en calque. */
     volK:q=>sm((q-.55)/.45),
-    volIn(X){const c=X.canvas;let B=T._B;const cw=LB.ailes.rw(c);if(!B||B.width!==cw||B.height!==c.height){B=T._B=document.createElement('canvas');B.width=cw;B.height=c.height}
-      const g=B.getContext('2d');g.clearRect(0,0,B.width,B.height);g.drawImage(c,0,0);X.save();LB.ailes.raw(X);X.clearRect(0,0,cw,c.height);X.restore()},
+    /* r (unités, repère courant) : seule zone mise à part ; dehors, le tas se pose directement sur le décor, même résultat puisque seuls volShade et bindSh
+       (source-atop) ont besoin de l'isolement, et ils restent dans r (rectangle et ellipses de volShade, liens). Sans r : toute la toile (déchirure, qui tourne). Perf : 4 recopies plein écran → 4 de la zone. */
+    volR:[340,16,740,624],
+    volIn(X,r){const c=X.canvas;let B=T._B;const cw=LB.ailes.rw(c);if(!B||B.width!==cw||B.height!==c.height){B=T._B=document.createElement('canvas');B.width=cw;B.height=c.height}
+      let R=[0,0,cw,c.height];if(r){const m=CanvasRenderingContext2D.prototype.getTransform.call(X),P=[[r[0],r[1]],[r[0]+r[2],r[1]],[r[0],r[1]+r[3]],[r[0]+r[2],r[1]+r[3]]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]),
+        x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(cw,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(c.height,Math.ceil(Math.max(...P.map(p=>p[1])))+2);
+        R=x1>x0&&y1>y0?[x0,y0,x1-x0,y1-y0]:null}
+      T._R=R;if(!R)return;const g=B.getContext('2d');g.clearRect(...R);g.drawImage(c,...R,...R);X.save();LB.ailes.raw(X);X.clearRect(...R);X.restore()},
     bindSh(X,pts,g,k){if(g<=0||k<=0)return;X.save();X.globalCompositeOperation='source-atop';X.lineCap='round';X.lineJoin='round';
       for(let i=0;i<3;i++){const Q=pts(i).slice(0,Math.floor(16*g+1e-6)+1);if(Q.length<2)continue;X.strokeStyle='rgba(4,7,5,'+.5*k+')';X.lineWidth=13-i*2;X.beginPath();Q.forEach((p,j)=>j?X.lineTo(p[0]-3,p[1]+9-i):X.moveTo(p[0]-3,p[1]+9-i));X.stroke()}X.restore()},
     volOut(X,GY,k){T.volShade(X,GY,k);T.volEnd(X)},
-    volEnd(X){X.save();LB.ailes.raw(X);X.globalCompositeOperation='destination-over';X.drawImage(T._B,0,0);X.restore()},
+    volEnd(X){const R=T._R;if(!R)return;X.save();LB.ailes.raw(X);X.globalCompositeOperation='destination-over';X.drawImage(T._B,...R,...R);X.restore()},
     volShade(X,GY,k){const cx=715,cy=GY-84;X.save();
       if(k>0){X.globalCompositeOperation='source-atop';
         const cres=(dx,dy,rx,ry,col)=>{X.beginPath();X.rect(380,GY-176,680,202);X.ellipse(cx+dx,cy+dy,rx,ry,0,0,6.2832);X.fillStyle=col;X.fill('evenodd')};

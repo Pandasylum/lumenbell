@@ -268,3 +268,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 20 déc. : haut fait « Je suis un grand garçon » (C1, 3 phases sans aide, tous modes). Voir docs/decisions/2026-12-20-grand-garcon.md
 - 2026-12-20 · Paysage mobile : décor de chaque phase vraiment prolongé jusqu'aux bords de l'écran (jamais de miroir), arène inchangée, LB.ailes : docs/decisions/2026-12-20-decors-larges-paysage.md
 - 2026-12-20 · Personnages d'une seule pièce : un liseré de silhouette pour le Colosse, lueur des cloches du C2 gardée dans la pièce, souche et cerf sans trous ni zébrures, plus clairs, souche qui sort d'un sol qui s'ouvre, haut du corps vivant à l'entrée du Colosse : docs/decisions/2026-12-20-lissage-personnages.md
+- 2026-12-20 · Perf : boss lourds (Ancien C2 P2, chef C3 P2) à pré-rendre en pièces (planche d'abord) ; gains au rendu identique livrés : docs/decisions/2026-12-20-perf-boss-lourds.md
