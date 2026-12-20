@@ -197,14 +197,14 @@ const CARD={};
    await pg.goto(page+'?from=hub');await pg.waitForTimeout(200);
    const R=await pg.evaluate(ch=>{const T=window.__t,LB=T.LB,q=s=>document.querySelector(s),vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0,mn=q('#mHub'),cs=getComputedStyle(mn);
     const nxt={gate:vis(q('#gate')),vis:vis(mn),txt:mn.querySelector('.nm').textContent,dots:mn.querySelectorAll('svg.hubico circle').length,look:[cs.color,cs.borderTopColor,cs.backgroundColor,cs.fontFamily,cs.fontSize,cs.width,cs.minHeight].join(' ; '),label:mn.getAttribute('aria-label')};
-    if(ch==='ch1'){T.getG().mode='lost';T.showEnd()}else T.deathCard();
+    for(let i=0;i<3;i++){if(ch==='ch1'){T.getG().mode='lost';T.showEnd()}else T.deathCard()}
     const ov=q('#ov'),ids=[...ov.querySelectorAll('button')].filter(vis).map(e=>e.id),g=q('#go').getBoundingClientRect(),m=q('#goMenu').getBoundingClientRect(),
      empt=['ovStats','ovDesc','ovHow'].map(i=>{const e=q('#'+i);return[i,e.textContent===''&&!e.hidden]}).filter(x=>x[1]).map(x=>x[0]);
     return{nxt,ids,menuTxt:q('#goMenu').textContent,side:m.left>g.left&&Math.abs(m.top-g.top)<2,go2:vis(q('#go2')),empt,
      bg:[getComputedStyle(q('#go')).backgroundColor,getComputedStyle(q('#goMenu')).color,getComputedStyle(q('#goMenu')).borderTopColor],chc:getComputedStyle(document.documentElement).getPropertyValue('--chc').trim(),own:LB.CH_COL[LB.menu.C.n],lis:LB.lis(LB.CH_COL[LB.menu.C.n])}},ch);
    const tag=ch+' ui',N=R.nxt;
    check(N.vis&&!N.gate&&N.txt==='Chapitres'&&N.dots===7&&!/couronne|crown/i.test(N.label+N.txt),tag+' : lien Chapitres '+JSON.stringify(N));
-   // go2 = « Activer l'aide visuelle », proposee a chaque defaite sans aide en Normal (decision 2026-12-20-facile-doux)
+   // go2 = « Activer l'aide visuelle », proposee des la 3e defaite sans aide en Normal (LB.HELP_AFTER)
    check(JSON.stringify(R.ids)==='["go","goMenu","go2"]'&&R.menuTxt==='Menu',tag+' : boutons de la carte '+JSON.stringify(R.ids)+' « '+R.menuTxt+' »');
    check(R.side&&R.go2,tag+' : Menu a droite du bouton principal '+R.side+', go2 (aide) visible '+R.go2);
    check(!R.empt.length,tag+' : zones vides non masquees '+R.empt);
