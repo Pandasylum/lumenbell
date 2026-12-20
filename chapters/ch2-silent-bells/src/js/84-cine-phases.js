@@ -63,8 +63,8 @@ const FALL=(()=>{const R=mulberry(91);let rank=0;const ids=TOWER.map((p,i)=>i).f
     out[i]={x,y,r,ft:2.2+rank*.22};rank++});return out})();
 
 /* ---------- les trois cinématiques du Phare (refonte du 1er décembre 2026, docs/decisions/2026-12-01-c2-phare-rages.md) ----------
-   Dessin porté des maquettes A16 (entrée : la Sans-Fond sort de la carcasse et bâtit le Phare) et A12 (mort, plan final), dans DA3 (41-beacon-da.js)
-   et DA4 (43-sans-fond-da.js) ; ici les effets communs des maquettes (CFX), les temps et la liaison avec le jeu (repère, caméra, secousses, voix d'écran).
+   Dessin porté des maquettes A16 (entrée : la Sans-Fond sort de la carcasse et bâtit le Phare) et A12 (mort, plan final), dans DA3 (42-p3-da.js)
+   et DA4 (45-p3-form2-da.js) ; ici les effets communs des maquettes (CFX), les temps et la liaison avec le jeu (repère, caméra, secousses, voix d'écran).
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une translation), sous ACT_DY. */
 const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,k)=>a+(b-a)*k,eo=k=>1-(1-k)*(1-k),GOR='#ffe9a0',CRM='#fffbea';
   function glow(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
