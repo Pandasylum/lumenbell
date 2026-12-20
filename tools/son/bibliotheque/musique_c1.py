@@ -10,7 +10,7 @@ MCH3 = [(38, [50, 53, 57]), (34, [58, 62, 65]), (31, [55, 58, 62]), (33, [57, 61
 LEAD = [[69, 0, 74, 77, 76, 74, 72, 74], [70, 74, 77, 74, 79, 77, 74, 70], [70, 0, 74, 79, 77, 74, 70, 67], [69, 73, 76, 0, 79, 76, 73, 69]]
 HORN = [[62, 65], [65, 62], [62, 67], [64, 61]]
 BPM3 = {1: 124, 2: 142, 3: 150, 4: 160}
-LEADV = [('harpe-folk', 1.0), ('saxophone', .55, .10)]
+LEADV = [('harpe-folk', 1.0), ('saxophone', .22, .12)]   # saxophone en soutien discret (Kevin : « trop présent »)
 rng = np.random.default_rng(3)
 def lowpass(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
 class Song:
@@ -26,7 +26,9 @@ class Song:
         if i < len(s.O): x = x[:len(s.O) - i]; s.O[i:i + len(x)] += g * x
     def lead(s, t, m, g, dur=None):
         for ln in LEADV:
-            x = note(ln[0], m); s.put(t, x, g * ln[1], dur=dur or 3.6 * s.e, rel=.5, fi=ln[2] if len(ln) > 2 else .004)
+            x = note(ln[0], m)
+            if ln[0] == 'saxophone': x = lowpass(x, 2200, 2)   # aigus de l'anche adoucis
+            s.put(t, x, g * ln[1], dur=dur or 3.6 * s.e, rel=.5, fi=ln[2] if len(ln) > 2 else .004)
     def pad(s, t, ch, d, g, root=None, rg=0):
         for nn in ch: s.put(t, note('orgue', nn), g, dur=d, rel=1.5, fi=.7)
         if root: s.put(t, note('orgue-pedale', root), rg, dur=d, rel=1.2, fi=.3)
@@ -81,7 +83,6 @@ def p3(L):
                 if bar % 4 == 0: S.put(t, hit('cymbale'), .13)
                 S.pad(t, [nn + 12 * (i > 0) for i, nn in enumerate(ch)], bl * .98, .16, root=r + 12, rg=.2)
             if pos in (2, 6): small(t)
-            if m: S.put(t, note('saxophone', m - 12), .09, dur=e * 3.4, fi=.05)
         if L >= 4:
             if pos % 2 == 1: small(t)
             if pos == 0 and bar % 2 == 0: S.put(t, hit('cymbale'), .11)
@@ -93,7 +94,7 @@ def p3(L):
         # arpège de harpe (croches)
         S.put(t, note('harpe', ch[[0, 1, 2, 1, 2, 1, 0, 1][pos]] + 12), .16)
         if m: S.lead(t, m, .36)
-        if pos == 0: S.put(t, note('saxophone', HORN[ci][bar % 2] - 12), .10, dur=bl * .96, rel=.6, fi=.12)
+        if pos == 0: S.put(t, lowpass(note('orgue', HORN[ci][bar % 2] - 12), 1200), .06, dur=bl * .96, rel=.6, fi=.12)   # contre-chant à l'orgue doux (plus de saxophone)
     return S.loop(), f'musique-c1-p3-{L}'
 def rms(x): return np.sqrt((x ** 2).mean())
 def ref_rms(name):

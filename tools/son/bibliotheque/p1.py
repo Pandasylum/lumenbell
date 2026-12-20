@@ -28,7 +28,9 @@ def render(lead):
         if m:
             for ln in lead:
                 name,g=ln[0],ln[1]; fi=ln[2] if len(ln)>2 else .004
-                x=note(name,m); r0=np.sqrt((x[:SR]**2).mean())+1e-9; put(L,t,x/r0*.1,g,dur=3.6*e,rel=.5,fi=fi)
+                x=note(name,m)
+                if name=='saxophone': x=lowpass(x,2200)
+                r0=np.sqrt((x[:SR]**2).mean())+1e-9; put(L,t,x/r0*.1,g,dur=3.6*e,rel=.5,fi=fi)
         # harpe : accord roulé sur le 1er temps, écho aigu au temps 3 (une mesure sur deux plus ouvert)
         if pos==0:   # accord roulé grave et rond (pas d'écho aigu : il sonnait comme un « gling » hors mélodie)
             for i,nn in enumerate(ch): put(H,t+.06*i,lowpass(note('harpe',nn+12),1800),.32)
@@ -52,7 +54,7 @@ def final(parts,name):
 os.makedirs(OUT,exist_ok=True)
 V={'verre':[('verre',1.0)],'vibraphone':[('vibraphone',1.0)],'piano':[('piano',1.0)],'marimba':[('marimba',1.0)],'saxophone':[('saxophone',1.0)],'harpe-folk':[('harpe-folk',1.0)],
    # mélanges : attaque pincée + corps tenu (le saxophone entre en fondu pour ne pas masquer l'attaque)
-   'harpe-sax':[('harpe-folk',1.0),('saxophone',.55,.10)],'marimba-sax':[('marimba',1.0),('saxophone',.5,.10)]}
+   'harpe-sax':[('harpe-folk',1.0),('saxophone',.22,.12)],'marimba-sax':[('marimba',1.0),('saxophone',.5,.10)]}
 ONLY=sys.argv[2].split(',') if len(sys.argv)>2 else list(V)
 res={}
 for k,lead in [(k,V[k]) for k in ONLY]:
