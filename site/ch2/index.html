@@ -3882,6 +3882,8 @@ function lancee(c,st,h){const T=st.thrown;if(!T)return;const sc=.55,rot=T.a-2.05
   const ring=[T.tip.x+(116*co+212*si)*sc,T.tip.y+(116*si-212*co)*sc],n=Math.max(4,Math.round(Math.hypot(ring[0]-h[0],ring[1]-h[1])/9)),sag=st.chainOn?6:10;
   chaine(c,[h,[lerp(h[0],ring[0],.33),lerp(h[1],ring[1],.33)+sag*1.3],[lerp(h[0],ring[0],.66),lerp(h[1],ring[1],.66)+sag*1.3],ring],n,5.4,'#4a2c24','#a06a50');   // the chain in the colours of the hold (as the bell chains)
   c.save();c.translate(T.tip.x,T.tip.y);c.rotate(rot);c.scale(sc,sc);c.translate(248,6);harponArt(c);c.restore()}
+function cape(c,v){c.save();c.translate(-24,24);
+  pc(c,`M-100 -262C-118 -232 -112 -196 ${-122+v} -150L${-110+v} -164L${-106+v} -138L-98 -166L${-88+v} -146L-90 -182C-86 -210 -84 -236 -76 -258Z`,lg(c,0,-262,0,-140,[[0,'#2c3668'],[1,'#151a3c']]),[['M-100 -262C-118 -232 -112 -196 -120 -154L-111 -166C-106 -204 -104 -232 -90 -258Z','rgba(130,148,220,.35)']],7);c.restore()}
 function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   if(st.dos){c.save();c.translate(0,br);c.translate(60,-240);c.rotate(st.ancre||0);c.translate(-60,240);ancreTenue(c,G0,{phi:PHI_BACK,s:1});c.restore()}
   jambe(c,-48+L[0].dx,FEET[0]-L[0].dy,.98,true);
@@ -3916,8 +3918,7 @@ function corps(c,st){const br=st.bb,L=st.legs||[{dx:0,dy:0},{dx:0,dy:0}];
   tr(c,'M-6 2L-4 20','#12090c',6);pc(c,'M-4 10L1 16L11 18L4 23L6 31L-2 26L-9 33L-9 24L-17 21L-9 17Z','#1c1014',[['M-4 10L-9 17L-17 21L-5 21Z',RLIT]],5);
   berniques(c,32,-14,26,22,6,23);coul(c,[[-22,-66,40,5],[2,-56,34,3,VG],[26,-48,34,4]]);
   c.restore();
-  const v=Math.sin(st.rt*1.3)*4;c.save();c.translate(-24,24);
-  pc(c,`M-100 -262C-118 -232 -112 -196 ${-122+v} -150L${-110+v} -164L${-106+v} -138L-98 -166L${-88+v} -146L-90 -182C-86 -210 -84 -236 -76 -258Z`,lg(c,0,-262,0,-140,[[0,'#2c3668'],[1,'#151a3c']]),[['M-100 -262C-118 -232 -112 -196 -120 -154L-111 -166C-106 -204 -104 -232 -90 -258Z','rgba(130,148,220,.35)']],7);c.restore();
+  if(!OM.cape)cape(c,Math.sin(st.rt*1.3)*4);   // lambeau de cape : pendu à l'épaule gauche, il tombe avec elle
   lancee(c,st,h);
   if(!st.tient)brasProche(c,st.T);
   c.restore()}
@@ -3955,10 +3956,10 @@ const m=ctx.getTransform?ctx.getTransform():null,sc=m?Math.hypot(m.a,m.b):1,ga=c
   {const r=rnd(51);for(let i=0;i<12;i++){const x=-90+r()*180,k=(st.rt*.42+r())%1,y=-110+k*104;ctx.fillStyle=`rgba(190,250,240,${.55*(1-k)})`;ctx.beginPath();ctx.ellipse(x,y,1.2,2+k*4,0,0,TAU);ctx.fill()}}
   if(st.tient){layer(B2,x=>{x.translate(0,st.bb);brasProche(x,st.T)});ctx.save();ctx.shadowColor='rgba(2,4,10,.65)';ctx.shadowBlur=9*sc;ctx.shadowOffsetX=5*sc;ctx.shadowOffsetY=5*sc;blit(B2,ga);ctx.restore()}
   ctx.restore()}
-const PCS={ep0:{a:c=>epaule(c,0,0,0,1,true),A:[0,-25]},ep1:{a:c=>epaule(c,0,0,0,1,false),A:[0,-25]},
+const PCS={cape:{a:c=>cape(c,0),A:[-130,-176]},ep0:{a:c=>epaule(c,0,0,0,1,true),A:[0,-25]},ep1:{a:c=>epaule(c,0,0,0,1,false),A:[0,-25]},
   harp:{a:c=>{harponArt(c);chaine(c,[[-214,-66],[-238,-130],[-150,-96],[-170,-132]],13,5.4,'#6e4636','#e2a07a')},A:[-190,-110]},
   armUp:{a:farUp,A:[-100,-228]},armLow:{a:c=>{farLowA(c);farLowB(c)},A:[-165,-140]},fist:{a:nearFist,A:[127,-70]},anchor:{a:ancre,A:[20,-190]}};
-const BODY={ep0:[-106,-250,-.46,.96],ep1:[102,-250,.34,1.22],harp:[0,0,0,1],armUp:[0,0,0,1],armLow:[0,0,0,1],fist:[0,0,0,1],anchor:[0,0,0,1]};
+const BODY={cape:[0,0,0,1],ep0:[-106,-250,-.46,.96],ep1:[102,-250,.34,1.22],harp:[0,0,0,1],armUp:[0,0,0,1],armLow:[0,0,0,1],fist:[0,0,0,1],anchor:[0,0,0,1]};
 function place(id,x,y,r,s,q){init();const P=PCS[id];layer(B2,c=>{c.translate(x-700,y-GY);c.scale(1,q==null?1:q);c.rotate(r);c.scale(s,s);c.translate(-P.A[0],-P.A[1]);P.a(c)});
   ctx.save();ctx.translate(700,GY);blit(B2,1);ctx.restore()}
 function bodyPose(id){const[x,y,r,s]=BODY[id],A=PCS[id].A,co=Math.cos(r),si=Math.sin(r);return{x:x+s*(A[0]*co-A[1]*si),y:y+s*(A[0]*si+A[1]*co),r,s}}
@@ -7979,7 +7980,7 @@ const VPOSE_OUT={bg:[[.3,0],[.9,.45],[1.4,.6],[1.72,-.35],[2.15,1.0],[3.05,1.1],
 const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8};
 const CINE_A={len:2.7,fade:.5,fall:{t:.5,d:1.15,h:392},cam:{t:1,d:1.7,z:1.75,vx:270,vy:154},suit:{t:.7,d:1.1},land:{t:1.65,d:.8},leaf:{open:[0,.55],shut:[1.3,.45]},
   sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:4.5,fi:.35,hold:1.0,fo:.35,grow:.9},
-  fallen:{harp:[3.0,.55,-250,20,1.0,.95],ep0:[3.5,.55,-146,34,-1.62,.9],ep1:[4.0,.55,186,36,1.68,.9],armLow:[4.4,.5,-60,52,1.2,1],armUp:[4.55,.5,-4,24,.7,1],fist:[4.9,.5,78,50,-1.35,.9]}};
+  fallen:{cape:[3.02,1.05,-212,62,1.5,1],ep0:[3.0,.55,-146,34,-1.62,.9],ep1:[3.3,.55,186,36,1.68,.9],armUp:[3.6,.5,-4,24,.7,1],armLow:[3.66,.5,-60,52,1.2,1],harp:[3.72,.55,-250,20,1.0,.95],fist:[4.5,.5,78,50,-1.35,.9]}};
 const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,revealY:GY-60,
   guard:{pulse:11.5,on:11.95,off:13.2}};
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
@@ -8204,11 +8205,13 @@ function anchor(t,hand,front){const p=anchorPose(t),sol=1-clamp(p.k/.5,0,1);
 const FALLEN=Object.keys(CINE_A.fallen);
 function startPose(id,sink){const b=AN15.bodyPose(id),th=.08*sink/45,co=Math.cos(th),si=Math.sin(th),lx=b.x,ly=b.y+sink;return{x:700+lx*co-ly*si,y:GY+lx*si+ly*co,r:b.r+th,s:b.s}}
 function fallenPose(id,t,sink){const f=CINE_A.fallen[id],[t0,d,x1,y1,r1,s1]=f,k=sg(t,t0,d),r=t-t0-d,a=startPose(id,sink);
+  if(id==='cape'){const w=Math.sin((t-t0)*7)*.22*Math.sin(Math.PI*k);   // cloth: slow, sways, ends flat on the floor
+    return{x:lerp(a.x,700+x1,k)+w*40,y:lerp(a.y,GY+y1,k*Math.sqrt(k)),r:lerp(a.r,r1,k)+w,s:lerp(a.s,s1,k),q:lerp(1,.3,k),k,t0,d,x1,y1}}
   return{x:lerp(a.x,700+x1,k),y:lerp(a.y,GY+y1,k*k)-(r>0&&r<.3?Math.sin(Math.PI*r/.3)*14:0),r:lerp(a.r,r1,k),s:lerp(a.s,s1,k),k,t0,d,x1,y1}}
 function omitAt(t){const o={};for(const id of FALLEN)if(t>=CINE_A.fallen[id][0])o[id]=1;return o}
 function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];if(t<f[0])return;const q=fallenPose(id,t,sink);
     if(q.k>=1){ctx.fillStyle='rgba(1,8,12,.55)';ctx.beginPath();ctx.ellipse(700+q.x1,GY+Math.max(4,q.y1+28),56,8,0,0,TAU);ctx.fill();gl(700+q.x1,GY+q.y1,70,'170,225,245',.2*moon)}
-    AN15.place(id,q.x,q.y,q.r,q.s);
+    AN15.place(id,q.x,q.y,q.r,q.s,q.q);
     dust(700+q.x1,GY+q.y1+26,sg(t,q.t0+q.d,.8),90,20+i);
     const p=sm(sg(t,q.t0+q.d,.12))*(1-sg(t,q.t0+q.d+.12,.6));gl(700+q.x1,GY+q.y1,80,'220,245,255',.55*p)})}
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}AN15.held(q.x,q.y,q.a);ctx.restore()}
