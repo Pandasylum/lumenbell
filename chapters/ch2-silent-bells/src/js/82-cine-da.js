@@ -1,6 +1,6 @@
 /* ---------- Intro et outro du Chapitre II : plans de la maquette A17 (docs/decisions/da/maquette-a17-intro-outro.html) ----------
    Le code de dessin est celui de la maquette (fonctions copiées, noms inchangés), dans une fermeture pour ne pas heurter les noms du jeu.
-   Écarts voulus : le Phare de pierre est celui du jeu (DA3().phare, 41-beacon-da.js, lisere et épave en option) ; les éléments qui ne bougent
+   Écarts voulus : le Phare de pierre est celui du jeu (DA3().phare, 42-p3-da.js, lisere et épave en option) ; les éléments qui ne bougent
    pas (maisons, récifs, tissu) sont mémorisés ; le titre de l'intro est LB.title et le carton « à suivre » LB.nextCard (séries) ; la police est
    celle du jeu (LB.FONT.display) ; fondus, légendes et coupes sont ceux de LB.cine. Les durées (CINE_D) et les textes sont ceux de 80-cine-intro.js / 88-cine-outro.js.
    Entrée : CDA.intro(i,t) (plans A à E) et CDA.outro(i,t) (cartons 1 à 5), t en secondes depuis le début du plan, dans le contexte courant (ctx). */
@@ -149,7 +149,7 @@ function p1(c,t){const k=eio(seg(t,0,6));ciel(c,NUIT,90);
   brume(c,t,486,50,.3,8,'120,180,176',3)}
 /* ombre vague du Sans-nom (decisions/2026-12-06-intro-c2-p2-ombre-sans-nom) : silhouette sans visage, fondu 0 -> 35 % sur le dernier tiers de l'intro (22 s -> 33 s, plans 4 et 5), avant le titre ; fixe à 35 % en mouvement réduit */
 const OMBRE_A=.35,INTRO_T=[0,6,13,20,27,33],OMBRE_DEB=INTRO_T[5]*2/3,OMBRE_DUR=INTRO_T[5]/3;
-/* l'ombre est la silhouette de la Sans-Fond (sansFond, 41-beacon-da.js), d'une seule encre, tirée dans A2 (calque existant) puis posée en une image derrière le phare : sans lueur (lum:0), sans yeux ni détail */
+/* l'ombre est la silhouette de la Sans-Fond (sansFond, 42-p3-da.js), d'une seule encre, tirée dans A2 (calque existant) puis posée en une image derrière le phare : sans lueur (lum:0), sans yeux ni détail */
 function ombreSN(c,plan,t,px,py,r){const T=INTRO_T[plan]+t;if(T<OMBRE_DEB)return;const a=OMBRE_A*(LB.motion.reduced()?1:eio(seg(T,OMBRE_DEB,OMBRE_DUR)));if(a<=0)return;
   const x=net(A2);x.save();sansFond(x,px,py,r,LB.motion.reduced()?0:T,1,1,{lum:0});x.restore();
   x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#02080b';x.fillRect(0,0,1600,900);x.globalCompositeOperation='source-over';
@@ -230,7 +230,6 @@ function o2(c,t){const k=eio(seg(t,.5,4.6)),rev=eio(seg(t,2,2.2));ciel(c,AUBE);
     tr(x,'M20 -74L26 -58L18 -48L31 -36L24 -20L34 -6L29 4','#0a0406',2.6);tr(x,'M31 -36L40 -30M24 -20L14 -15','#0a0406',1.4)},'#ffcf9a',2,1.4);
   const bx=lp(cx-60*z,cx+60*z,seg(t,1.6,3));if(t>1.6&&t<4.6)glow(c,bx,cy-30*z,34*z,'255,220,170',.35*Math.sin(Math.PI*seg(t,1.6,3)));
   ourle(c,x=>{x.fillStyle='#120d18';x.fill(P(recif(110,556,190,120)));x.fill(P(recif(880,560,170,100)))},'#ffcf9a',2,1.4,A2)}
-const fleche=(c,x,base,top,w,col)=>{const h=base-top;c.fillStyle=col;c.fill(P(`M${x-w} ${base}L${x-w*.78} ${top+h*.2}L${x-w*1.15} ${top+h*.18}L${x-w*.55} ${top+h*.13}Q${x-w*.15} ${top+h*.07} ${x} ${top}Q${x+w*.15} ${top+h*.07} ${x+w*.55} ${top+h*.13}L${x+w*1.15} ${top+h*.18}L${x+w*.78} ${top+h*.2}L${x+w} ${base}Z`))};
 /* Flèche reprise de l'outro du Chapitre I : fût effilé, collerette, pointe courbe, une fenêtre */
 const flecheC1=(c,x,base,top,col)=>{const h=base-top,X=k=>x+k*h,Y=k=>base-k*h;c.fillStyle=col;
   c.fill(P(`M${X(-.121)} ${base}L${X(-.083)} ${Y(.574)}L${X(-.121)} ${Y(.605)}L${X(-.056)} ${Y(.69)}Q${X(-.018)} ${Y(.82)} ${x} ${top}Q${X(.018)} ${Y(.82)} ${X(.056)} ${Y(.69)}L${X(.121)} ${Y(.605)}L${X(.083)} ${Y(.574)}L${X(.121)} ${base}Z`))};

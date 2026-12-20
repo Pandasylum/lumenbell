@@ -8,7 +8,7 @@ const _=LB._;
    written at the victory, which also shows « ▶ Outro » in the menu). */
 const TRIAL_OPEN=true;
 const endSeen=LB.endSeen; /* true ending seen: shared/js/04-store.js */
-/* the chapter's table for the series frame (menu, start screen, cards, HUD: shared/js/28-ui.js, docs/COMMUN.md § 3.1) */
+/* the chapter's table for the series frame (menu, start screen, cards, HUD: shared/js/28-ui.js, docs/PRINCIPES.md) */
 const CHAPTER={n:2,id:'ch2',
   title:'Silent Bells',
   color:'#4fe0cc',color2:'#9fe4ff',rgb:'79,224,204',

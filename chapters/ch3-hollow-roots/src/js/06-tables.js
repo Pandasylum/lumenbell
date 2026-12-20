@@ -40,7 +40,7 @@ const SP={p1:{
   cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
   promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
-  /* séries, même mécanique que le C2 (PHARE_COMBO, 40-boss-drowned-beacon.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
+  /* séries, même mécanique que le C2 (PHARE_COMBO, 40-p3-logic.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
      au hasard dans la liste de l'étape (0 avant la rage 1, 1 après, 2 après la rage 2), puis autant de sorts différents tirés au hasard ; un contre par série.
      Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : comme le Normal (décision du 19 déc. 2026).
      rest : pause de plus avant la série qui suit un combo, à 0 depuis cette décision. Aucun multiplicateur de vitesse. */

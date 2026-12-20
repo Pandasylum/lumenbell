@@ -78,7 +78,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - **Clavier** : un seul `keydown` en capture sur `window` ; pendant la lecture il avale toutes les touches sauf Échap, Entrée, Espace. **Horloge** : `requestAnimationFrame` du module ; `LB.cine.manual = true` (copies de test) : `LB.cine.step(dt, dessiner)` fait avancer.
 - **`LB.title(ctx, t, t0, {col, sub})`** (`LB.TITLE_T`) : « LUMEN » couleur du chapitre + « BELL » crème, 96 px, halo (opacité 0,85, flou 30), espacement 4 ; ligne du chapitre Big Shoulders 26 px (opacité 0,88), capitales ; apparition 1,75 s ; ligne de base du nom y = 118, du chapitre y = 160 (plus bas si les boîtes l'exigent, 8 unités d'écart minimum) ; nom réduit s'il dépasse 840 unités.
 - **Couleur du titre** : `LB.BRAND.bell` (crème) est la seule source (`TITLE_T.cream` et `NEXT_T.cream` n'existent plus) ; lue par le titre d'intro, le carton « à suivre » et le menu (`<h2><span>Lumen</span><i>bell</i></h2>`) ; ne pas écrire le crème en dur (garde dans `tests/cine.js`). `LB.BRAND.lantern` : jaune lanterne du hub. Nom affiché « LumenBell » (B majuscule), menu en capitales « LUMENBELL ».
-- Le Chapitre I passe ses scènes, sons (`cue`, `enter`) et durées. Le Chapitre II dessine ses plans dans le canvas du module (`cineScene`, `72-flow.js` : `ctx` échangé le temps du dessin ; `gt` calé sur le module seulement quand la boucle du jeu est arrêtée).
+- Le Chapitre I passe ses scènes, sons (`cue`, `enter`) et durées. Le Chapitre II dessine ses plans dans le canvas du module (`cineScene`, `74-flow.js` : `ctx` échangé le temps du dessin ; `gt` calé sur le module seulement quand la boucle du jeu est arrêtée).
 - **Carte « à suivre »** : `LB.nextCard(ctx, s, {n, name, col, decor})` (« LUMENBELL · CHAPITRE N+1 », réglages `LB.NEXT_T`) ; couleurs dans `LB.CH_COL` (aucune valeur en dur dans les chapitres). Chapitre I : carte de fin teintée turquoise ; Chapitre II : dernier carton de l'épilogue.
 
 ## Cadre commun : menu, cartes, pause, entrées, HUD, aide (`js/28-ui.js`)
@@ -106,8 +106,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - `tests/title.js` (titre de fin d'intro, de 360 px au bureau ; la CI le lance sans argument pour les deux chapitres), `tests/cine.js` (touches de passage, drapeau, outro sans drapeau, rejeu, garde `LB.BRAND`).
 - `tests/visual-shots.js` (jamais par défaut ; `--poses`, `--no-breath`, `--cine`, `--hub`) ; `tests/ch1-bot.js` (bots du Chapitre I).
 
-## Plan de `docs/archive/docs/COMMUN-audit-2026-10-28.md` § 4
-Faits : `LB.hero`, `LB.drawWatcher`, `LB.cine` / `LB.title`, menu / HUD / cartes / entrées, hub. Suite : tests communs (voir `docs/decisions/2026-11-29-tests-communs.md`).
+## Journal
 
 - 18 déc. 2026 : habit du Veilleur validé (docs/decisions/2026-12-18-hub-revu-vfx.md) appliqué dans `shared/js/20-watcher.js` : tracés B9 (mant, mantLit, hem, tab, tabSh, fold, buckle) et teintes PAL.n ; ornements de laiton (B9.tabEdge, tabChev, robeHem, clasp ; PAL.n.orn…) tracés seulement en palette nuit (PAL.n, PAL.f), jamais en blanc ni en silhouette (flat). Tête (hood, trim, visor) intacte.
 - 2026-12-18 · Coup reçu (PR 376, demande de Kevin) : plus de tassement (`anim.hurt.sy` 0, `damp` 11, pose `hurt` sy 1). Recul, buste, cape et lanterne gardés.

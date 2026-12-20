@@ -3,7 +3,7 @@
    Dessin seulement : aucun temps, aucune fenêtre, aucune valeur de combat ne change ; tout se lit sur les menaces (S.threats) et le contre (S.cnt).
    Les contres de la Voix restent en ambre, sans flash ni voile (décision du 30/11) : on ajoute seulement leur trace dans l'eau. Le glas ne laisse rien dans l'eau.
    Les orbes réelles et les illusions sont dessinées de la même façon. Mobile : aucun calque ni dégradé créé par image (sprites de glowC), nombres plafonnés ; mouvement réduit : tout est atténué.
-   Les constantes visuelles sont dans WX (une table par phase). La garde (WX.garde) est la même fonction pour les phases I, II et III (42-beacon-da-game.js l'appelle aussi). */
+   Les constantes visuelles sont dans WX (une table par phase). La garde (WX.garde) est la même fonction pour les phases I, II et III (43-p3-da-game.js l'appelle aussi). */
 const WX={
   eau:'214,255,244',
   /* garde partagée : la même pour les trois phases (reprise de la P3, PR 259) */
@@ -58,11 +58,11 @@ function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top=
     else wxRide(px,(v-1)/.6,16,.9,rgb||WX.eau)}}
 /* ---------- la garde partagée (planche C2 P3 section 3, reprise en P1 et P2) ---------- */
 /* un éclat bleu bref à la pointe de l'arc, une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
-   l'arc lui-même reste celui du jeu (28-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
+   l'arc lui-même reste celui du jeu (18-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
 WX.garde=function(){const Z=WX.G,A=S.arc;LB.parfait.draw(ctx);
   if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
     if(k<1){const a=1-k,cx=HX+16,cy=GY-80,R=GUARD_FX.arc.r*(A.perfect?1.25:1),px=cx+Math.cos(A.a)*R,py=cy+Math.sin(A.a)*R;glowC(px,py,Z.sparkR,Z.spark,.95*a);
-      if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 28-hero-draw.js) */
+      if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 18-hero-draw.js) */
       ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(226,248,255,${a})`;ctx.lineWidth=2.2;ctx.beginPath();
       for(let i=0;i<Z.rays;i++){const an=i*Math.PI/2+.4,r=(8+14*eout(k))*a+3;ctx.moveTo(px-Math.cos(an)*r,py-Math.sin(an)*r);ctx.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r)}
       ctx.stroke();ctx.restore()}
@@ -90,7 +90,7 @@ WX.drawFl=function(){const L=WX.fl(),E=WX.E;if(!L.length)return;
       ctx.strokeStyle='#8a6a48';ctx.lineWidth=1.3;for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(q.x+(j-1)*E.chaine.pas,y+(j%2)*1.5,5,j%2?2.2:3.6,j*.5,0,Math.PI*2);ctx.stroke()}}
     ctx.restore();
     if(((gt-q.t0)*.45+q.seed)%1<.5)wxRide(q.x,((gt-q.t0)*.45+q.seed)%1*2,14,.35*f,WX.eau)}};
-/* les cloches rouillées de la cale (24-backgrounds.js) sont des pendules : on leur donne une poussée (sens > 0 : vers la droite, vers l'Ancien) */
+/* les cloches rouillées de la cale (16-backgrounds.js) sont des pendules : on leur donne une poussée (sens > 0 : vers la droite, vers l'Ancien) */
 WX.cloches=function(sens,k){if(typeof cloKick==='function')cloKick(sens,k*wxRM())};
 /* ================================ PHASE I · la Voix ================================ */
 /* positions mémorisées d'une orbe ou d'un éclat quand le joueur l'a paré / esquivé (th.wxp), lues par WX.voice */
@@ -237,5 +237,5 @@ WX.film=function(){const R=S.rust,E=WX.E.film;if(S.phase!==1||S.cine||!R||gt<R.s
   for(let i=0;i<wxN(E.n);i++){const x=((i*115+gt*(4+(i%3)*2.5))%(W+240))-120,d=Math.abs(x-HX),q=1-cl*(1-clamp(d/E.hole,0,1));if(q<.03)continue;
     wxHalo(x,GY+6+(i%3)*8,70+(i%4)*24,7+(i%2)*3,WX.E.rouille,E.a*a*q)}
   if(cl>0){ctx.strokeStyle=`rgba(255,214,130,${.4*cl*wxRM()})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(HX,GY+5,E.hole,E.hole*.07,0,0,Math.PI*2);ctx.stroke()}};
-/* point d'entrée de la phase : appelé par draw() (44-counters-help-frame.js) */
+/* point d'entrée de la phase : appelé par draw() (50-counters.js) */
 WX.water=function(ph){if(ph===1)WX.elder();else if(ph===2)WX.voice()};
