@@ -60,7 +60,7 @@ function lagSnap(t,vp){const k=lagK(t);S.lagRef=null;if(k<=0)return;
   const nw=Math.ceil(BAND*sc);if(!snap||snap.width!==nw){snap=LB.cacheLayer(BAND,SRC,()=>{},{k:sc});keep=LB.cacheLayer(BAND,SRC,()=>{},{k:sc})}   // (LB.cacheLayer: the page's one canvas factory)
   const w=snap.width,h=snap.height;
   const s=snap.getContext('2d');s.setTransform(1,0,0,1,0,0);s.clearRect(0,0,w,h);
-  try{s.drawImage(cv,Math.round(x0*sc),Math.round((GY-SRC)*sc),w,h,0,0,w,h)}catch(e){return}
+  try{s.drawImage(cv,Math.round((x0+(LB.ailes.E||0))*sc),Math.round((GY-SRC)*sc),w,h,0,0,w,h)}catch(e){return}
   /* the keeper: the Watcher turned towards the Voice's place, tinted turquoise, lantern a pale flame */
   const q=keep.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(sc,0,0,sc,-x0*sc,-(GY-SRC)*sc);
   const xh=vp.x+23;q.save();q.translate(2*xh,0);q.scale(-1,1);LB.drawWatcher(q,xh,GY,'idle',rt,{lamp:1,breath:true});q.restore();
@@ -69,9 +69,9 @@ function lagSnap(t,vp){const k=lagK(t);S.lagRef=null;if(k<=0)return;
   s.drawImage(keep,0,0);
   S.lagRef={img:snap,x0,w:BAND,h:SRC,k,lx,t}}
 /* inside mirrorFloor (already clipped to the water, transform = the reflection): draws the lagging band over the live reflection */
-function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c.width/W,h=SRC;
-  ctx.save();ctx.beginPath();ctx.rect(0,GY,W,H-GY);ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip('evenodd');
-  ctx.globalAlpha=a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),c.width,Math.round(h*sc),0,-h,W,h)}catch(e){}ctx.restore();
+function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c.width/W,h=SRC,E=LB.ailes.E||0;   /* E : ailes (LB.ailes) */
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip('evenodd');
+  ctx.globalAlpha=a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),LB.ailes.rw(c),Math.round(h*sc),-E,-h,W+2*E,h)}catch(e){}ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip();
   ctx.translate(0,GY);ctx.scale(1,-.5);ctx.globalAlpha=a*(1-L.k);try{ctx.drawImage(c,Math.round(L.x0*sc),Math.round((GY-h)*sc),Math.round(L.w*sc),Math.round(h*sc),L.x0,-h,L.w,h)}catch(e){}
   ctx.globalAlpha=LAG_A*L.k;ctx.drawImage(L.img,0,0,L.img.width,L.img.height,L.x0,-h,L.w,h);ctx.restore();

@@ -39,15 +39,17 @@ const DEC=(()=>{
   /* voûte : masses de feuillage en paliers (le même tracé décalé : bord éclairé près de la lune, ton moyen, masse sombre), pinceau */
   const CANOPY=[[81,['#0e1c15','#15281e','#284030','#3a5440'],[[-20,400,30,92],[360,630,-14,40],[770,990,26,112]]],
                 [91,PAL.leaf,[[-40,290,10,78],[860,1000,4,86]]]];
-  function paintCanopy(c,n){const [seed,cols,spans]=CANOPY[n],r=rng(seed),edge=[],body=new Path2D();
+  function paintCanopy(c,n){const [seed,cols,sp0]=CANOPY[n],r=rng(seed),edge=[],body=new Path2D(),AX=LB.ailes.X;
+    /* ailes (LB.ailes, paysage sur téléphone) : la voûte se prolonge au-dessus des bois des ailes */
+    const spans=AX?sp0.concat(n?[[-40-AX,-20,6,74],[980,W+40+AX,8,80]]:[[-30-AX,-10,22,86],[970,W+30+AX,24,100]]):sp0;
     spans.forEach(([x0,x1,y0,dep])=>{let x=x0;const pts=[];while(x<x1){const st=16+r()*30,u=(x-x0)/(x1-x0),env=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(.04,u))),.5);pts.push([x,y0+dep*env*(.5+r()*.7),st]);x+=st}
       body.moveTo(x0,-40);body.lineTo(x0,pts[0][1]);pts.forEach(([x,y,st],i)=>{const ny=i<pts.length-1?pts[i+1][1]:y;body.quadraticCurveTo(x+st*.25,y+st*.5,x+st*.5,(y+ny)/2+st*.32);body.quadraticCurveTo(x+st*.75,ny+st*.45,x+st,ny);edge.push([x+st*.5,(y+ny)/2+st*.32])});body.lineTo(x,-40);body.closePath();
       for(let i=0;i<Math.round((x1-x0)/90);i++){const e=pts[(r()*pts.length)|0],w=14+r()*20,h=18+r()*30,cx=e[0]+e[2]*.5;body.moveTo(cx-w,e[1]+4);body.quadraticCurveTo(cx-w*.9,e[1]+h*.8,cx-w*.3,e[1]+h*.75);body.quadraticCurveTo(cx,e[1]+h*1.15,cx+w*.35,e[1]+h*.7);body.quadraticCurveTo(cx+w*.95,e[1]+h*.7,cx+w,e[1]+4);body.closePath()}});
     c.save();c.beginPath();c.arc(MOON[0],MOON[1],470,0,TAU);c.clip();c.translate(0,7);c.fillStyle=cols[2];c.fill(body);c.restore();
     c.save();c.translate(0,3.5);c.fillStyle=cols[1];c.fill(body);c.restore();
     c.fillStyle=cols[0];c.fill(body);
-    brush(c,body,[-30,-30,W+60,260],420,cols[1],seed+3,.5,13,3);
-    brush(c,body,[-30,-30,W+60,260],160,'rgba(0,0,0,.5)',seed+4,-.7,10,3);
+    brush(c,body,[-30-AX,-30,W+60+2*AX,260],420,cols[1],seed+3,.5,13,3);
+    brush(c,body,[-30-AX,-30,W+60+2*AX,260],160,'rgba(0,0,0,.5)',seed+4,-.7,10,3);
     edge.forEach(e=>{const l=Math.hypot(MOON[0]-e[0],MOON[1]-e[1]);if(l<400&&r()<.55){c.fillStyle=cols[3];c.beginPath();c.ellipse(e[0]+(MOON[0]>e[0]?3:-3),e[1]+4,4+r()*5,1.6+r()*1.4,(r()-.5)*.6,0,TAU);c.fill()}});
   }
   /* offrandes au pied du grand arbre (gerbes liées, fleurs pâles, bougies) et le Sonneur assis, que rien ne désigne */
