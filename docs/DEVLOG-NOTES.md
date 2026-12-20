@@ -274,3 +274,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Facile : la phase III de chaque chapitre est plus courte (6 PV par partie au lieu de 8).
 - Un blocage ou une esquive parfaits se sentent enfin : l'image se fige, une étoile blanche éclate, un tintement sonne, et un éclat reste en l'air.
 - Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
+- Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
