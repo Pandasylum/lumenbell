@@ -37,7 +37,23 @@ function brush(c,box,n,col,seed,ang,len,w){const r=rnd(seed*97+13);c.save();c.li
     c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*L*.5+(r()-.5)*5,y+Math.sin(a)*L*.5,x+Math.cos(a)*L,y+Math.sin(a)*L);c.stroke()}c.restore()}
 const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return[v[0]/l,v[1]/l]};
 /* une masse du C1 : plan éclairé étroit côté lumière (l), aplat, grand plan d'ombre à l'opposé, touches clippées, liseré clair */
-function mass(c,p,box,l,P,o){o=o||{};const d1=o.d1||5,d2=o.d2||30,[bx,by,bw,bh]=box,big=[bx-300,by-300,bw+600,bh+600];
+const LIS3={on:true,rs(){},
+  cw(P){if(!LIS3.on)return P;let a=0;for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q[0]*r[1]-r[0]*q[1]}return a<0?P.slice().reverse():P},
+  clair:{ton:[169,174,146],sh:.14,base:.25,lit:.28,rim:.15,seuil:70},
+  pal(P){const K=LIS3.clair,h=s=>{const m=/^#([0-9a-f]{6})$/i.exec(s);return m?[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)):null},b=h(P.base);
+    if(!b||b[0]+b[1]+b[2]>3*K.seuil)return P;const mx=(s,k)=>{const v=h(s);return v?'rgb('+v.map((x,i)=>Math.round(x+(K.ton[i]-x)*k)).join(',')+')':s};
+    return Object.assign({},P,{sh:mx(P.sh,K.sh),base:mx(P.base,K.base),lit:mx(P.lit,K.lit),_r:K.rim})},
+  mass(c,p,box,l,P,o){o=o||{};P=LIS3.pal(P);if(P._r)o=Object.assign({},o,{ra:(o.ra||.55)+P._r});const d1=o.d1||5,d2=o.d2||30,[bx,by,bw,bh]=box,big=[bx-300,by-300,bw+600,bh+600],rw=o.rw||2.4;
+    /* sans calque ni pair-impair : l'ombre est tout ce qui sort de la forme décalée (on peint l'ombre, puis le clair DANS la forme décalée),
+       le liseré est tout ce qui sort de la forme décalée vers la lune (on pose le liseré sur toute la forme, puis on repeint la matière DANS la forme décalée) ;
+       les découpes en règle non nulle unissent les morceaux (même sens de tracé : LIS3.cw) */
+    const sh=(k)=>{const q=new Path2D();q.addPath(p,new DOMMatrix([1,0,0,1,l[0]*k,l[1]*k]));return q},S2=sh(d2),SR=sh(-rw);
+    const matiere=()=>{c.fillStyle=P.sh;c.fillRect(...big);c.save();c.clip(S2);c.fillStyle=P.lit;c.fillRect(bx-4,by-4,bw+8,bh+8);
+      c.save();c.translate(-l[0]*d1,-l[1]*d1);c.fillStyle=P.base;c.fill(p);c.restore();c.restore();
+      if(o.brush!==false){const a=o.ang==null?-1.57:o.ang;brush(c,box,o.n||Math.round(bw*bh/200),P.tch,o.seed||1,a,o.len||18,o.w||2.4);brush(c,box,o.n2||Math.round(bw*bh/420),P.dk,(o.seed||1)+7,a,o.len||16,o.w||2.4)}
+      if(o.paint)o.paint(c)};
+    c.save();c.clip(p);matiere();c.fillStyle=RIM(o.ra||.55);c.fillRect(...big);c.clip(SR);matiere();c.restore()}};
+function mass(c,p,box,l,P,o){if(LIS3.on)return LIS3.mass(c,p,box,l,P,o);o=o||{};const d1=o.d1||5,d2=o.d2||30,[bx,by,bw,bh]=box,big=[bx-300,by-300,bw+600,bh+600];
   c.save();c.clip(p);
   c.fillStyle=P.lit;c.fillRect(bx-4,by-4,bw+8,bh+8);
   c.save();c.translate(-l[0]*d1,-l[1]*d1);c.fillStyle=P.base;c.fill(p);c.restore();
@@ -66,7 +82,7 @@ function antlerGeo(base,s,ax,back,len,wk,grow){const g=grow?1.22:1,segs=[],tips=
     const r=rnd(base[0]*7+s*3+11);for(let k=0;k<9;k++){const sg=segs[k%segs.length],i=2+((r()*(sg.P.length-4))|0),q=sg.P[i],nb=sg.P[i+1],dx=nb[0]-q[0],dy=nb[1]-q[1],l=Math.hypot(dx,dy)||1,sd=k%2?1:-1;
       const e=[q[0]-dy/l*sd*(12+r()*10)+dx/l*8,q[1]+dx/l*sd*(12+r()*10)+dy/l*8];segs.push({P:bzp(q,L2(q,e,.5),e,3),w0:4*wk,w1:.8*wk,thorn:1})}}
   return{segs,tips,beam}}
-function antlerPath(G){const p=new Path2D();for(const sg of G.segs)addPts(p,strip(sg.P,sg.w0,sg.w1,.8));
+function antlerPath(G){const p=new Path2D();for(const sg of G.segs)addPts(p,LIS3.cw(strip(sg.P,sg.w0,sg.w1,.8)));
   /* meule (couronne) à la base */
   const b=G.beam[0];p.moveTo(b[0]+11,b[1]);p.ellipse(b[0],b[1],11,7,0,0,TAU);return p}
 function antlerSprite(G,pal,l,bark){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;G.segs.forEach(s=>s.P.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}));
@@ -96,7 +112,7 @@ const TORSO_PTS=[[-158,-262],[-136,-302],[-98,-318],[-50,-308],[0,-298],[60,-296
 const NECK_PTS=[[40,-12],[24,-40],[-8,-80],[-46,-108],[-72,-118],[-98,-98],[-106,-78],[-80,-50],[-58,-20],[-42,12],[0,16]];
 const SKULL_PTS=[[14,-4],[2,-16],[-22,-19],[-42,-9],[-60,10],[-76,30],[-88,46],[-90,57],[-81,63],[-64,60],[-44,50],[-24,40],[-6,32],[10,20],[17,6]];
 const PLATE_PTS=[[-2,-15],[-22,-18],[-41,-9],[-59,10],[-77,32],[-89,49],[-84,52],[-68,38],[-50,24],[-32,13],[-14,3]];
-let SP=null;
+let SP=null;LIS3.rs=()=>{SP=null};
 const need=()=>{LB.mem.use('c3-boss');if(!SP)build()};   /* chaque accès : reconstruit si LB.mem a libéré les sprites */
 LB.mem.set('c3-boss',{uses:['p3','menu'],free:()=>{SP=null;TR.free()}});
 /* finition (planche c3-boss-finition) : les sprites sont retouchés DANS leur silhouette (source-atop : rien ne dépasse) :
@@ -202,7 +218,7 @@ function build(){LB.mem.use('c3-boss');const s={};
   const STUMP=[[-200,6],[-172,-6],[-150,-30],[-132,-70],[-124,-120],[-122,-170],[-118,-200],[-104,-218],[-92,-206],[-80,-236],[-62,-214],[-44,-226],[-30,-206],[-14,-218],
     [30,-218],[44,-206],[56,-240],[70,-212],[88,-226],[100,-200],[114,-214],[120,-180],[124,-130],[132,-76],[150,-34],[176,-8],[206,6]];
   s.stumpPts=STUMP;
-  s.stump=spr(-240,-260,250,30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:70,ang:-1.57,len:28,w:3,seed:71,ra:.6,paint:c=>{
+  s.stump=spr(LIS3.on?-300:-240,-260,LIS3.on?300:250,LIS3.on?40:30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:LIS3.on?16:70,ang:-1.57,len:28,w:3,seed:71,ra:.6,paint:c=>{
       /* contreforts et fibres verticales */
       for(let i=0;i<9;i++){const x=-110+i*28,P=bzp([x+(i-4)*3,-206],[x+(i-4)*6,-100],[x+(i-4)*22,4],10);c.strokeStyle='rgba(3,5,2,.75)';c.lineWidth=4.5;c.lineCap='round';c.beginPath();P.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
         c.strokeStyle='rgba(90,90,60,.4)';c.lineWidth=1.4;c.beginPath();P.forEach((q,j)=>j?c.lineTo(q[0]+3.5,q[1]):c.moveTo(q[0]+3.5,q[1]));c.stroke()}
@@ -218,7 +234,29 @@ function build(){LB.mem.use('c3-boss');const s={};
     const pl=smooth([[BX-22,BY-6],[BX-20,BY+28],[BX-8,BY+76],[BX,BY+84],[BX+8,BY+76],[BX+20,BY+28],[BX+22,BY-6],[BX,BY-14]]);mass(c,pl,[BX-24,BY-16,48,102],lS,BONE,{d1:2.4,d2:10,seed:81,ang:-1.5,len:10,w:1.6,rw:1.6,ra:.6,paint:c=>{c.strokeStyle='rgba(40,34,20,.6)';c.lineWidth=1.1;c.beginPath();c.moveTo(BX,BY-8);c.lineTo(BX-3,BY+40);c.lineTo(BX+2,BY+70);c.stroke()}});
     for(const g of[-1,1]){const p=new Path2D();p.moveTo(BX+g*24,BY+2);p.quadraticCurveTo(BX+g*44,BY-12,BX+g*66,BY-4);p.quadraticCurveTo(BX+g*48,BY+14,BX+g*24,BY+16);p.closePath();mass(c,p,[BX+g*24-(g<0?44:0),BY-14,44,32],lS,BARK,{d1:2,d2:6,brush:false,rw:1.3})}
     c.fillStyle='#020302';for(const g of[-1,1]){c.beginPath();c.ellipse(BX+g*14,BY+22,11,7,g*.35,0,TAU);c.fill()}
+    if(LIS3.on){const E={sh:'#0b100a',base:'#182016',lit:'#2f3a29',tch:'rgba(80,96,70,.3)',dk:'rgba(0,0,0,.35)'},ST={sh:'#1a2019',base:'#2e372c',lit:'#4f5a49',tch:'rgba(120,130,110,.25)',dk:'rgba(0,0,0,.3)'};
+      /* contact : le bas du tronc s'assombrit en entrant dans la terre */
+      c.save();c.clip(polyP(STUMP));const gr=c.createLinearGradient(0,-60,0,8);gr.addColorStop(0,'rgba(6,10,6,0)');gr.addColorStop(1,'rgba(6,10,6,.75)');c.fillStyle=gr;c.fillRect(-260,-70,520,80);c.restore();
+      /* racines qui quittent le tronc et plongent sous les dalles */
+      for(const [a,m,b,w0] of [[[-176,-8],[-214,-6],[-246,12],22],[[-120,-2],[-146,4],[-164,16],18],[[-44,2],[-52,8],[-66,18],16],[[52,2],[62,8],[78,18],16],[[124,-2],[152,4],[172,16],18],[[180,-8],[220,-6],[252,12],22]]){
+        const P=bzp(a,m,b,10);mass(c,polyP(LIS3.cw(strip(P,w0,4,.9))),[Math.min(a[0],b[0])-30,-30,Math.abs(b[0]-a[0])+60,60],lS,BARK,{d1:2,d2:6,brush:false,rw:1.4,ra:.45})}
+}
   });
+  /* le pied (dalles soulevées, terre retournée, mousse) : u = ouverture du sol (0 fermé, 1 ouvert), hw = demi-largeur du trou (celle du tronc au ras du sol) */
+  if(LIS3.on){const E={sh:'#0b100a',base:'#182016',lit:'#2f3a29',tch:'rgba(80,96,70,.3)',dk:'rgba(0,0,0,.35)'},ST={sh:'#1a2019',base:'#2e372c',lit:'#4f5a49',tch:'rgba(120,130,110,.25)',dk:'rgba(0,0,0,.3)'};
+    LIS3.pied=(c,u,hw)=>{const r=rnd(77),f=hw/205;
+      /* fissures qui partent du trou */
+      c.strokeStyle='rgba(4,6,3,.8)';c.lineCap='round';for(let i=0;i<8;i++){const sd=i%2?1:-1,x0=sd*(hw-6),L=36+r()*40,y0=6+r()*8;c.lineWidth=2.4-i*.15;c.beginPath();c.moveTo(x0,y0);c.lineTo(x0+sd*L*.5,y0+(r()-.4)*8);c.lineTo(x0+sd*L,y0+(r()-.4)*12);c.stroke()}
+      /* dalles poussées : à plat dans le parvis, puis soulevées et basculées vers l'extérieur à mesure que le tronc passe */
+      for(const [x,y,w,h,a] of [[-236,4,40,11,-.38],[-196,10,34,10,.22],[-150,12,30,9,-.12],[-96,14,28,8,.16],[100,14,28,8,-.18],[150,12,30,9,.14],[200,10,34,10,-.24],[240,4,40,11,.4]]){
+        const X=Math.sign(x)*Math.max(Math.abs(x)*(.72+.28*u),hw+w*.3),Y=12+(y-12)*u-7*Math.sin(Math.PI*u),A=a*u+(x<0?-.5:.5)*Math.sin(Math.PI*u)*.5,k=Math.cos(A),s2=Math.sin(A);
+        const q=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([p0,p1])=>[X+p0*k-p1*s2,Y+p0*s2+p1*k]);mass(c,polyP(q),[X-w,Y-w,2*w,2*w],lS,ST,{d1:2,d2:5,brush:false,rw:1.3,ra:.45})}
+      /* terre retournée : la lèvre du trou, qui cache la coupe du tronc */
+      for(let i=0;i<11;i++){const v=i/10,x=(-1+2*v)*(hw+40)+(r()-.5)*16,cx=Math.min(1,Math.abs(x)/(hw+40)),y=12-6*(1-cx),w=(26+r()*16)*(.55+.45*u),h=9+r()*4,a1=r(),a2=r(),cl=r()<.5?E.base:E.sh;
+        fillP(c,[[x-w*.7,y+6],[x-w*.4,y-5-a1*6],[x+w*.3,y-6-a2*5],[x+w*.75,y+5],[x+w*.1,y+9]],cl)}
+      for(let i=0;i<9;i++){const x=(-1+2*r())*hw,y=10+r()*4,w=(6+r()*9)*u,b1=r(),b2=r();if(w>1)fillP(c,[[x-w,y+2],[x-w*.5,y-3-b1*3],[x+w*.4,y-2-b2*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}};
+    LIS3.hw=rise=>{if(rise>218)return 30+92*Math.max(0,(430-rise)/212);const T=[[-218,118],[-170,122],[-120,124],[-70,132],[-30,150],[-6,172],[6,200]],y=-rise;for(let i=1;i<T.length;i++)if(y<=T[i][0]){const a=T[i-1],b=T[i],q=(y-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,q))}return 200};
+    s.pied=spr(-300,-30,300,40,c=>LIS3.pied(c,1,200))}
   decorate(s);
   {const f=s.stump,e=mk(f.e.width,f.e.height),x=e.getContext('2d');x.drawImage(f.e,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(30,48,40,.55)';x.fillRect(0,0,e.width,e.height);s.stumpFog={e,x0:f.x0,y0:f.y0,w:f.w,h:f.h}}
   SP=s}
@@ -304,7 +342,7 @@ function armIK(sh,fi,hint){let dx=fi[0]-sh[0],dy=fi[1]-sh[1],d=Math.hypot(dx,dy)
 function limb(c,sh,el,fi,sd,P,vein,dir){const bz=(a,b,bow)=>{const m=L2(a,b,.5),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return bzp(a,[m[0]-dy/l*bow,m[1]+dx/l*bow],b,10)},
   Q1=bz(sh,el,sd*6),Q2=bz(el,fi,-sd*5),a0=Math.atan2(dir[1],dir[0]),kn=[];
   for(let i=0;i<9;i++){const a=i/9*TAU+(sd>0?1.3:.4),q=30*(.9+.16*Math.sin(i*2.3+a));kn.push([el[0]+Math.cos(a)*q,el[1]+Math.sin(a)*q*.92])}
-  const path=new Path2D();path.addPath(polyP(strip(Q1,58,40,1)));path.addPath(polyP(strip(Q2,40,24,1)));path.addPath(smooth(kn));path.ellipse(fi[0],fi[1],21,17,a0,0,TAU);
+  const path=new Path2D();path.addPath(polyP(LIS3.cw(strip(Q1,58,40,1))));path.addPath(polyP(LIS3.cw(strip(Q2,40,24,1))));path.addPath(smooth(kn));path.ellipse(fi[0],fi[1],21,17,a0,0,TAU);
   const xs=[sh[0],el[0],fi[0]],ys=[sh[1],el[1],fi[1]],x0=Math.min(...xs)-62,y0=Math.min(...ys)-62,x1=Math.max(...xs)+62,y1=Math.max(...ys)+62;
   mass(c,path,[x0,y0,x1-x0,y1-y0],[.1,-1],P,{d1:3,d2:12,brush:false,rw:1.8,ra:.5,paint:c=>{c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2.2;c.lineCap='round';
     for(const [Q,w0,o2] of [[Q1,58,1],[Q2,40,2]])for(let k=-1;k<=1;k+=2){c.beginPath();Q.forEach((q,j)=>{const n=Q[Math.min(Q.length-1,j+1)],m=Q[Math.max(0,j-1)],dx=n[0]-m[0],dy=n[1]-m[1],l=Math.hypot(dx,dy)||1,o=k*w0*.18*(1-j/12)+Math.sin(j*1.1+o2)*2;j?c.lineTo(q[0]-dy/l*o,q[1]+dx/l*o):c.moveTo(q[0]-dy/l*o,q[1]+dx/l*o)});c.stroke()}
@@ -322,6 +360,7 @@ function arm(c,sh,el,fi,dir,open,P,t,vein,dig){const sd=fi[0]<sh[0]?-1:1,K=armIK
 function stumpPose(o){return Object.assign({x:700,y:474,t:0,lift:0,shake:0,lean:0,rise:0,antRise:0,eyes:1,vein:0,crack:0,split:0,armL:null,armR:null,trail:0,tear:0,alpha:1},o||{})}
 const CRACKS=(()=>{const r=rnd(909),C=[];for(let i=0;i<6;i++){let x=-90+i*36+r()*10,y=-200+r()*20;const P=[[x,y]];for(let k=0;k<8;k++){x+=(r()-.5)*26;y+=18+r()*10;P.push([x,y])}C.push(P)}return C})();
 function drawStump(c,S){need();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos(t*47)*S.shake*.6;
+  if(LIS3.on&&SP.pied&&S.split<=0&&S.rise>0){const hw=LIS3.hw(S.rise);c.save();c.translate(S.x,S.y);c.fillStyle='#050704';c.beginPath();c.ellipse(8,6,hw+8,9,0,0,TAU);c.fill();c.fillStyle='#10150d';c.beginPath();c.ellipse(8,3,hw+2,4,0,Math.PI,TAU);c.fill();c.restore()}
   c.save();c.translate(S.x+sx,S.y+sy-S.lift+S.rise);
   /* sort de terre : coupé au niveau du sol */
   if(S.rise>0){c.beginPath();c.rect(-400,-900,800,900-S.rise+8);c.clip()}
@@ -337,7 +376,7 @@ function drawStump(c,S){need();const t=S.t,sx=Math.sin(t*61)*S.shake,sy=Math.cos
     const k=S.split;for(const sd of[-1,1]){c.save();c.translate(sd*190,0);c.rotate(sd*k*.5);c.translate(-sd*190,0);
       c.beginPath();if(sd<0){c.moveTo(-400,60);c.lineTo(-400,-500);c.lineTo(-6,-500);c.lineTo(10,-210);c.lineTo(-8,-150);c.lineTo(12,-80);c.lineTo(-4,60)}else{c.moveTo(400,60);c.lineTo(400,-500);c.lineTo(-6,-500);c.lineTo(10,-210);c.lineTo(-8,-150);c.lineTo(12,-80);c.lineTo(-4,60)}c.closePath();c.clip();
       put(c,S.fog?SP.stumpFog:SP.stump);c.fillStyle='rgba(4,6,3,'+(.6*k)+')';c.fillRect(-14,-240,30,250);c.restore()}}
-  c.restore()}
+  c.restore();if(LIS3.on&&SP.pied&&S.split<=0){c.save();c.translate(S.x,S.y);if(S.rise>0){const hw=LIS3.hw(S.rise);LIS3.pied(c,Math.max(0,Math.min(1,(hw-30)/170)),hw)}else put(c,SP.pied);c.restore()}}
 /* dégâts de la souche : le coin de la couronne arraché (avec le bois gauche), bois mis à nu, écorce brûlée ; épaules nouées ; épaule arrachée */
 const WEDGE=polyP([[-260,-320],[2,-320],[-2,-232],[-30,-196],[-58,-166],[-100,-138],[-140,-122],[-260,-110]]),WP=[-124,-128];
 const EDGE=[[-2,-232],[-30,-196],[-58,-166],[-100,-138],[-126,-126]];

@@ -172,7 +172,10 @@ function colEntree(tm,ix){
   CW.dust=CW.dust.filter(q=>tm-q.t<.6);
   Object.assign(CW,{fF:p.f,fN:p.n,mv:null,lt:tm,lix:ix,menace:1,eyes:clamp01(t/(P.pas*P.duree))});   /* corps bas et penché, les yeux s'embrasent à mesure qu'il approche */
   const dip=CW.eT!=null?P.tasse*Math.pow(Math.max(0,1-(tm-CW.eT)/P.retour),2):0;
-  return{lift:p.lift,wx:0,dip,walking:p.k?1:0,leg:k=>(k==='f'?p.f:p.n)-ix}}
+  const H=COL_VIE,D=P.duree;let sw=0;for(let i=0;i<P.pas;i++){const g=i===P.pas-1?0:(i%2?-1:1),u=clamp01((t-i*D-H.retard)/(D*H.glisse)),e=u*u*(3-2*u);sw+=(g-sw)*e}
+  const imp=CW.eT!=null?Math.pow(Math.max(0,1-(tm-CW.eT)/H.choc),2):0,air=(p.lift.f+p.lift.n)/P.lever;
+  return{lift:p.lift,wx:0,dip,walking:p.k?1:0,leg:k=>(k==='f'?p.f:p.n)-ix,sw,imp,air}}
+const COL_VIE={on:true,retard:.08,glisse:.95,choc:.7,epaule:9,bras:20,leve:6,tord:.03,pique:.05,tete:.07,porte:.02};
 /* pieds posés au sol (repère du pont, entrée G.ix comprise) : un pied à la fois se lève et rattrape sa place, le corps est porté par les pieds */
 function colWalk(){
   const b=G.boss,V=COL_V,tm=G.time,ix=G.ix||0;
@@ -346,6 +349,9 @@ function drawBoss(){
   const X0=BX+COL_V.ox+wx+dx,Y0=DECK+dy,s=COL_S,toP=q=>[(q[0]-X0)/s,(q[1]-Y0)/s],toW=q=>[X0+q[0]*s,Y0+q[1]*s];
   const cb=colBody(toP),p=cb.p,tip=[pz.tip[0]+dx,pz.tip[1]+dy],MN=COL_V.menace,m=CW.menace;
   p[0]+=R.lean+RU.lean;p[2]+=RU.sx;p[3]+=RU.dF;p[4]+=R.dN+RU.dN;p[5]+=R.ff[0]+RU.ff[0];p[6]+=R.ff[1]+RU.ff[1];
+  let vn=[0,0],vt=0;if(COL_VIE.on&&wk.sw!=null){const V2=COL_VIE,sw=wk.sw,im=wk.imp;
+    p[3]+=V2.epaule*sw;p[4]-=V2.epaule*sw;p[2]+=V2.tord*sw;p[5]+=V2.bras*sw;p[6]-=V2.leve*Math.max(0,-sw);vn=[-V2.bras*sw,-V2.leve*Math.max(0,sw)];
+    p[0]-=V2.pique*im+V2.porte*wk.air;vt=-V2.tete*im}
   p[0]+=MN[0]*m;p[1]+=MN[1]*m+Math.sin(t*2.2)*1.4*m-(wk.lift.f+wk.lift.n)*.3/s+wk.dip/s;p[0]-=.035*wk.walking*Math.sign(-(G.ix||0)||1);p[2]+=MN[2]*m*Math.sin(t*2.2);
   /* regard : la tête se tourne vers le Veilleur (il le suit quand il est soulevé) */
   {const R=COL_V.regard,hx=X0-40*s,hy=Y0-236*s,vx=G.pl.x,vy=DECK-liftAmt()-90,d=Math.hypot(vx-hx,vy-hy)||1;
@@ -358,7 +364,7 @@ function drawBoss(){
   if(Math.abs(dy)<60)COLOSSE.ombres(ctx,{fx:legs.f[0],fl:legs.f[1],fa:legs.f[2],nx:legs.n[0],nl:legs.n[1],na:legs.n[2],plie:R.plie+RU.plie},X0,DECK,s,1-Math.min(1,Math.abs(dy)/60));   /* ombres de contact : ses deux pieds pèsent sur le pont */
   ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);
   const rig=COLOSSE.draw(ctx,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],ham:cb.ham,legs,look:CW.look,eyes:CW.eyes,breath:t,smoke:.8+.6*CW.menace,
-    plie:R.plie+RU.plie,tete:R.tete+RU.tete,nn:[R.nn[0]+RU.nn[0],R.nn[1]+RU.nn[1]],fissure:R.fissure,rage:RP.rage,eteint:R.eteint,flash:R.flash,
+    plie:R.plie+RU.plie,tete:R.tete+RU.tete+vt,nn:[R.nn[0]+RU.nn[0]+vn[0],R.nn[1]+RU.nn[1]+vn[1]],fissure:R.fissure,rage:RP.rage,eteint:R.eteint,flash:R.flash,
     tip:toP(tip),sag:pz.sag/s,heat:pz.heat,t,warm,jaw,hurt:G.recoil>.3,wound:G.wound,
     back:applyM=>{
       /* ailes dans le dos : celles de la phase III (maquette colosse-clocher.js, calques cuits à la première image), attachées au buste */

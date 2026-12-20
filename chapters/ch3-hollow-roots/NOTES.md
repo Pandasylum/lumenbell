@@ -15,3 +15,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 19 déc. Pauses habitées et temps forts : table `DY3_T` (`06-tables.js`), module `DY3` (`26-fx.js`), accroches dans `bossOv`, `drawScene`, `D2.draw`, `stumpLife`, `stag`. La base de la souche ne bouge jamais. Voir docs/decisions/2026-12-19-c3-dynamique.md.
 - 19 déc. Difficile ramené au rythme du Normal (`DG.hard`, `combo.hard`, `rest.hard` à 0, éléments par sort), une signature par boss. Voir docs/decisions/2026-12-19-c3-difficile.md.
 - 19 déc. Creux des sorts : `DY3_T.creux` (`06-tables.js`), `creux(t)` et facteur `c` dans `DY3` (`26-fx.js`), `DY3.souffle` dans `stumpLife`. Voir docs/decisions/2026-12-19-temps-morts-sorts.md.
+- 20 déc. Lissage (docs/decisions/2026-12-20-lissage-personnages.md) : `LIS3` (44-p3-boss.js) : `mass` sans pair-impair ni calque, `cw`, `clair`, pied de la souche `SP.pied` fixe au sol, `LIS3.pied`/`hw` pendant la sortie de terre.

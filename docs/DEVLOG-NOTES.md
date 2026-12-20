@@ -283,3 +283,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.
 - Chapitre II, mort de l'Ancien de rouille : les pièces tombent de haut en bas (épaule et son tissu, bras, poing) ; plus rien ne reste suspendu, le tissu tombe en flottant et finit à plat au sol.
 - Sur téléphone en paysage, le décor de chaque combat va maintenant jusqu'aux bords de l'écran, sans rien rogner ; le boss peut déborder de l'arène dans le décor.
+- Les boss se lisent d'une seule pièce : plus de liserés aux jointures du Colosse, qui bouge aussi le haut du corps en arrivant ; la souche et le cerf du C3 sont plus clairs, et la souche sort d'un sol qui se fend et s'écarte.
