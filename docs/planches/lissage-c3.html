@@ -4569,7 +4569,7 @@ function build(){LB.mem.use('c3-boss');const s={};
   const STUMP=[[-200,6],[-172,-6],[-150,-30],[-132,-70],[-124,-120],[-122,-170],[-118,-200],[-104,-218],[-92,-206],[-80,-236],[-62,-214],[-44,-226],[-30,-206],[-14,-218],
     [30,-218],[44,-206],[56,-240],[70,-212],[88,-226],[100,-200],[114,-214],[120,-180],[124,-130],[132,-76],[150,-34],[176,-8],[206,6]];
   s.stumpPts=STUMP;
-  s.stump=spr(-240,-260,250,30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:70,ang:-1.57,len:28,w:3,seed:71,ra:.6,paint:c=>{
+  s.stump=spr(LIS3.on?-300:-240,-260,LIS3.on?300:250,LIS3.on?40:30,c=>{const p=polyP(STUMP);mass(c,p,[-210,-245,420,255],lS,BARK,{d1:7,d2:LIS3.on?16:70,ang:-1.57,len:28,w:3,seed:71,ra:.6,paint:c=>{
       for(let i=0;i<9;i++){const x=-110+i*28,P=bzp([x+(i-4)*3,-206],[x+(i-4)*6,-100],[x+(i-4)*22,4],10);c.strokeStyle='rgba(3,5,2,.75)';c.lineWidth=4.5;c.lineCap='round';c.beginPath();P.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
         c.strokeStyle='rgba(90,90,60,.4)';c.lineWidth=1.4;c.beginPath();P.forEach((q,j)=>j?c.lineTo(q[0]+3.5,q[1]):c.moveTo(q[0]+3.5,q[1]));c.stroke()}
       fillP(c,[[BX-34,-214],[BX-40,-180],[BX-30,-120],[BX-14,-96],[BX,-88],[BX+14,-96],[BX+30,-120],[BX+40,-180],[BX+34,-214]],'#040603');
@@ -4580,6 +4580,18 @@ function build(){LB.mem.use('c3-boss');const s={};
     const pl=smooth([[BX-22,BY-6],[BX-20,BY+28],[BX-8,BY+76],[BX,BY+84],[BX+8,BY+76],[BX+20,BY+28],[BX+22,BY-6],[BX,BY-14]]);mass(c,pl,[BX-24,BY-16,48,102],lS,BONE,{d1:2.4,d2:10,seed:81,ang:-1.5,len:10,w:1.6,rw:1.6,ra:.6,paint:c=>{c.strokeStyle='rgba(40,34,20,.6)';c.lineWidth=1.1;c.beginPath();c.moveTo(BX,BY-8);c.lineTo(BX-3,BY+40);c.lineTo(BX+2,BY+70);c.stroke()}});
     for(const g of[-1,1]){const p=new Path2D();p.moveTo(BX+g*24,BY+2);p.quadraticCurveTo(BX+g*44,BY-12,BX+g*66,BY-4);p.quadraticCurveTo(BX+g*48,BY+14,BX+g*24,BY+16);p.closePath();mass(c,p,[BX+g*24-(g<0?44:0),BY-14,44,32],lS,BARK,{d1:2,d2:6,brush:false,rw:1.3})}
     c.fillStyle='#020302';for(const g of[-1,1]){c.beginPath();c.ellipse(BX+g*14,BY+22,11,7,g*.35,0,TAU);c.fill()}
+    if(LIS3.on){const E={sh:'#0b100a',base:'#182016',lit:'#2f3a29',tch:'rgba(80,96,70,.3)',dk:'rgba(0,0,0,.35)'},ST={sh:'#1a2019',base:'#2e372c',lit:'#4f5a49',tch:'rgba(120,130,110,.25)',dk:'rgba(0,0,0,.3)'};
+      /* contact : le bas du tronc s'assombrit en entrant dans la terre */
+      c.save();c.clip(polyP(STUMP));const gr=c.createLinearGradient(0,-60,0,8);gr.addColorStop(0,'rgba(6,10,6,0)');gr.addColorStop(1,'rgba(6,10,6,.75)');c.fillStyle=gr;c.fillRect(-260,-70,520,80);c.restore();
+      /* racines qui quittent le tronc et plongent sous les dalles */
+      for(const [a,m,b,w0] of [[[-176,-8],[-214,-6],[-246,12],22],[[-120,-2],[-146,4],[-164,16],18],[[-44,2],[-52,8],[-66,18],16],[[52,2],[62,8],[78,18],16],[[124,-2],[152,4],[172,16],18],[[180,-8],[220,-6],[252,12],22]]){
+        const P=bzp(a,m,b,10);mass(c,polyP(LIS3.cw(strip(P,w0,4,.9))),[Math.min(a[0],b[0])-30,-30,Math.abs(b[0]-a[0])+60,60],lS,BARK,{d1:2,d2:6,brush:false,rw:1.4,ra:.45})}
+      /* dalles du parvis soulevées par la poussée, et terre retournée entre elles : le bord du tronc disparaît dessous */
+      const r=rnd(77);
+      for(let i=0;i<11;i++){const u=i/10,x=-250+u*500+(r()-.5)*16,cx=Math.abs(x)/250,y=12-6*(1-cx),w=26+r()*16,h=9+r()*4;
+        fillP(c,[[x-w*.7,y+6],[x-w*.4,y-5-r()*6],[x+w*.3,y-6-r()*5],[x+w*.75,y+5],[x+w*.1,y+9]],r()<.5?E.base:E.sh)}
+      for(const [x,y,w,h,a] of [[-236,4,40,11,-.38],[-196,10,34,10,.22],[-150,12,30,9,-.12],[-96,14,28,8,.16],[100,14,28,8,-.18],[150,12,30,9,.14],[200,10,34,10,-.24],[240,4,40,11,.4]]){const k=Math.cos(a),s2=Math.sin(a),q=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[x+u*k-v*s2,y+u*s2+v*k]);mass(c,polyP(q),[x-w,y-w,2*w,2*w],lS,ST,{d1:2,d2:5,brush:false,rw:1.3,ra:.45})}
+      for(let i=0;i<9;i++){const x=-210+r()*420,y=10+r()*4,w=6+r()*9;fillP(c,[[x-w,y+2],[x-w*.5,y-3-r()*3],[x+w*.4,y-2-r()*3],[x+w,y+2],[x+w*.2,y+4],[x-w*.4,y+4]],MOSS[i%3])}}
   });
   decorate(s);
   {const f=s.stump,e=mk(f.e.width,f.e.height),x=e.getContext('2d');x.drawImage(f.e,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(30,48,40,.55)';x.fillRect(0,0,e.width,e.height);s.stumpFog={e,x0:f.x0,y0:f.y0,w:f.w,h:f.h}}
@@ -6165,7 +6177,7 @@ const PL_LIS={mk(PH,set,ver,loupe){
   setInterval(()=>{try{if(S.mode==='intro')endIntro();else if(S.mode==='card'&&S.introCard&&!S.cleared)beginPlay();if(S.mode==='play')S.hp=S.hpMax}catch(e){}},120);
   const enJeu=n=>{try{LB.menu.hide();LB.pause.hide();hideCard()}catch(e){}if(n===1)startRun('normal',true);else enterPhase(n,{first:true});try{endIntro()}catch(e){}beginPlay()};
   PL_LIS.mk([['Les égarés',()=>enJeu(1),[66,52]],['Le chef',()=>enJeu(2),[70,42]],['La souche',()=>enJeu(3),[64,48]],['Le cerf',()=>{enJeu(3);S.wd={crown:1,armR:1};startPart2();beginPlay()},[64,42]]],
-    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v2',{el:()=>document.getElementById('c')});
+    on=>{window.LIS3.on=on;window.LIS3.rs()},'C3 · v3',{el:()=>document.getElementById('c')});
 })();
 
 applyLang();LB.loop.add(loop);
