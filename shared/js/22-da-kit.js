@@ -28,8 +28,9 @@ const moon=(c,x,y,R,cols,halo,seed=9)=>{glow(c,x,y,R*2.4,halo,.45);const m=new P
 const embers=(c,t,n,x0,w,y0,h,seed,a=1)=>{const r=rn(seed);for(let i=0;i<n;i++){const x=x0+r()*w,v=.03+r()*.07,ph=r(),u=(ph+t*v)%1;c.fillStyle=`rgba(255,${150+r()*70|0},80,${a*Math.sin(u*Math.PI)*.85})`;const s=1+r()*1.8;c.fillRect(x+Math.sin(t*.8+i)*12,y0-u*h,s,s)}};
 const cam=(c,z,fx,fy,tx=480,ty=270)=>{c.translate(tx,ty);c.scale(z,z);c.translate(-fx,-fy)};
 const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h,q=>{const g=q.createRadialGradient(480*k,260*k,200*k,480*k,270*k,640*k);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,'rgba(4,2,10,1)');q.fillStyle=g;q.fillRect(0,0,w,h)});
-  if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,0,0,960,540);c.globalAlpha=o;return}
-  const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,0,0,960,540,g)};
+  const E=LB.cine?LB.cine.wing():0;   /* ailes de l'image de cinématique (paysage bas) : la vignette s'étire jusqu'aux bords */
+  if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,-E,0,960+2*E,540);c.globalAlpha=o;return}
+  const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,-E,0,960+2*E,540,g)};
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
 return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
 })();
