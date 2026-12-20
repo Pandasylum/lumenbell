@@ -226,8 +226,10 @@ const BEL3=(()=>{
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
   /* pour le final : le ciel et le lointain seuls (plan large), la cloche grandeur maquette qui pend à sa poutre (plan final, outro) */
   function plans(c){build();c.drawImage(L.ciel,0,0,W,H);c.drawImage(L.loin,0,0,W,H)}
+  /* le beffroi entier (pavillon, toit, piliers, poutre), le calque du jeu tel quel, grandeur maquette : pivot de la cloche en (398,108) de ce calque (outro) */
+  function beffroi(c){build();c.drawImage(L.beff,0,-80,W,H+80)}
   function bell(c,ang){build();cloche(c,ang,1)}
-  return{build,draw,neige,vig,plans,bell,sway};
+  return{build,draw,neige,vig,plans,bell,sway,beffroi};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}

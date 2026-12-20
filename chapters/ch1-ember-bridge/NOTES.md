@@ -104,3 +104,5 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 - 19 déc. 2026 · Facile : seconde vie du Clocher (`DIFFS.easy.cut3` = coups gardés par sort, râle seul ; PV communs) ; la ligne « Facile : sans seconde vie » plus haut est caduque.
 - 20 déc. 2026 · Lissage (docs/decisions/2026-12-20-lissage-personnages.md) : `COLOSSE.LIS` (pièces sans liseré, passe silhouette `LIS.px` décalée `LIS.d`, marteau, boule et paulRP via `bakeK`), `COL_VIE` (haut du corps à l'entrée, 28-p1-render.js).
 - 20 déc. 2026 · Bombe de braise (docs/decisions/2026-12-20-bombe-braise-c1.md) : coup `bomb` (table `BOMBE`, `bombeT()` dans 02-core.js ; `col3Bombe` superposé à la pose du sort dans 46 ; `k3bombe`/`k3bombes` dans 48, dessiné pour tout sort). `FEU` ne sert plus qu'à la Fonderie (`FEU.p3`, `K3_CRACHE`, `k3feu` retirés). Planche : docs/planches/c1-bombes.html.
+
+- 20 déc. : outro C1, cloche de l'amorce balancée (vent + battant) ; elle utilisait déjà le dessin commun BEL3, seulement figée (R nul hors jeu, angle 0).
