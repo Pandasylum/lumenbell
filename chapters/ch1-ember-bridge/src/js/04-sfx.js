@@ -24,7 +24,7 @@ const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
   /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini ; painCry donne la sienne (d, bornée par min et max) */
-  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},fade:.12};
+  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};

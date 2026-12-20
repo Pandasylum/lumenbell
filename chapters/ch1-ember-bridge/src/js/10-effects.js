@@ -79,7 +79,7 @@ function ono(t){return ONO[t]||null}
 /* Son d'impact : un coup sourd grave et un claquement de bruit ; p = puissance (0,3 léger, 1 lourd, 1,5 coup fatal). */
 function thud(p){snd('impact',clampM(p,.4,1.4))}
 /* Cri du Colosse touché : le fichier cri-touche (vrai enregistrement, une seule voix), sans texte. */
-function hurtCry(){snd('cri-touche')}
+function hurtCry(){const h=snd('cri-touche');if(h)h.stop(LB.audio.now()+CRY.touche,CRY.fade)}   /* cri court : il ne dure pas plus que le recul (CRY.touche, 04-sfx.js) */
 /* Cri de la foudre : le fichier foudre (vrai enregistrement), sans réverb. */
 function megaCry(){snd('foudre')}
 /* Cri du Colosse en phase I. */

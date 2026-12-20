@@ -2480,7 +2480,7 @@ const SFX={
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
-  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},fade:.12};
+  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
 const RIP_SND={
@@ -2679,7 +2679,7 @@ function ring(x,y){G.rings.push({x,y,life:.35,max:.35})}
 const ONO={'PHASE II':'PHASE II','PHASE III':'PHASE III'};
 function ono(t){return ONO[t]||null}
 function thud(p){snd('impact',clampM(p,.4,1.4))}
-function hurtCry(){snd('cri-touche')}
+function hurtCry(){const h=snd('cri-touche');if(h)h.stop(LB.audio.now()+CRY.touche,CRY.fade)}   
 function megaCry(){snd('foudre')}
 function cry1(heavy){hurtCry(heavy,G.bhp)}
 function liftAmt(){
