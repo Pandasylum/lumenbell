@@ -47,7 +47,7 @@ function bras(x,p0,p1,p2,w){const f=u=>[0,1].map(k=>(1-u)*(1-u)*p0[k]+2*(1-u)*u*
 function shadow(t){const A=CINE_A.shadow,v=sm(sg(t,A.t,A.fi))*(1-sm(sg(t,A.t+A.fi+A.hold,A.fo)));if(v<=0)return;
   const g=sm(sg(t,A.t,A.grow)),w=i=>Math.sin(t*7+i*1.9)*30,AX=700,GR=GY-205;
   ctx.save();ctx.translate(AX,GR);ctx.scale(1,.7);const n=ctx.createRadialGradient(0,0,60,0,0,370);n.addColorStop(0,`rgba(190,250,234,${.95*v})`);n.addColorStop(.7,`rgba(120,214,202,${.7*v})`);n.addColorStop(1,'rgba(110,200,190,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(0,0,370,0,TAU);ctx.fill();ctx.restore();
-  const cv=ctx.canvas,sc=cv.width/W;if(!TENT||TENT.width!==Math.ceil(W*sc))TENT=LB.cacheLayer(W,H,()=>{},{k:sc});
+  const cv=ctx.canvas,sc=cv.width/W;if(!TENT||TENT.width!==Math.ceil(W*sc))TENT=LB.ailes.actor(LB.cacheLayer(W,H,()=>{},{k:sc}));
   const x=TENT.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,TENT.width,TENT.height);x.setTransform(sc,0,0,sc,0,0);x.fillStyle='#010a10';const o=[AX,GR];
   [[-170,-130,-300,-40,48],[-190,10,-290,60,44],[-120,100,-230,135,38],[170,-130,265,-30,48],[180,20,250,70,44],[110,110,215,140,38]].forEach(([a,b,d,e,l],i)=>
     bras(x,o,[o[0]+a*g+w(i),o[1]+b*g],[o[0]+d*g,o[1]+e*g+w(i+2)],l));

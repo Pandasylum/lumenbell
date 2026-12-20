@@ -278,3 +278,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Sur téléphone, le jeu se tient en paysage : l'arène prend toute la hauteur sans rien perdre du décor, chaque vie flotte au-dessus de son personnage, et un gros bouton rond attend le pouce en bas à droite.
 - Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
 - Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.
+- Sur téléphone en paysage, le décor de chaque combat va maintenant jusqu'aux bords de l'écran, sans rien rogner ; le boss peut déborder de l'arène dans le décor.

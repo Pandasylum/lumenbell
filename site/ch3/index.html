@@ -1322,7 +1322,9 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html{--aw:min(calc(100vw - '+2*T.side+'px),calc((100dvh - '+2*T.padV+'px) * 16 / 9))}\n'+
  'html body:has(.wrap>.stage){padding:0;overflow:hidden}\n'+
  'html .wrap{position:fixed;inset:0;width:auto;max-width:none;min-height:0;margin:0;padding:0;display:grid;grid-template:1fr/1fr;grid-template-areas:none;gap:0}\n'+
- 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:var(--aw);height:auto;aspect-ratio:16/9;margin:0}\n'+
+ 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:calc(100vw - '+2*T.side+'px);height:calc(100dvh - '+2*T.padV+'px);aspect-ratio:auto;margin:0}\n'+
+ 'html .wrap>.stage>#c{width:100%;height:100%}\n'+   
+
  'html .wrap>.bars{position:fixed;left:0;right:0;top:'+T.top+'px;z-index:2;display:block;width:auto;margin:0;pointer-events:none}\n'+
  bar(T.barP,'.bars .bar:not(.boss)')+bar(T.barB,'.bars .bar.boss')+
  'html .bars .bar.boss{text-align:left}html .bars .pips span{height:'+T.pip+'px}\n'+
@@ -2238,6 +2240,55 @@ LB.feats={MT,NT,
   title(id){const f=byId(id);return f?say(titleOf(f,read())):''}};
 LB.feats.sync();   // une cloche « Toutes les cloches » rallumée avant l'ajout d'un chapitre se rééteint dès le chargement
 }
+LB.AILES_T={m:5,tol:12,vigTol:14};
+LB.ailes=(()=>{
+  const W=960,H=540,T=LB.AILES_T,A={E:0},DEC=new WeakSet(),ACT=new WeakSet(),vigC=new WeakMap();
+  const cL=LB.cacheLayer;LB.cacheLayer=(...a)=>{const c=cL(...a);DEC.add(c);return c};
+  const P=CanvasRenderingContext2D.prototype,o={dI:P.drawImage,fR:P.fillRect,cR:P.clearRect,sT:P.setTransform,gT:P.getTransform},
+    wd=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),gb=Element.prototype.getBoundingClientRect;
+  let cv=null,cx=null,bw=0,u=1,E=0,off=0,ar=null;   
+  const snap=document.createElement('canvas'),sx=snap.getContext('2d');let fr=0,sfr=-1,drew=0,dec=0;
+  function geo(){const st=cv&&cv.parentElement;if(!st)return;const s=gb.call(st),aw=Math.min(s.width,s.height*16/9);   
+    const on=s.width>aw+4;ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?(s.width-aw)/2*W/aw:0}
+  function apply(){const want=Math.round(bw+2*E*u);if(wd.get.call(cv)!==want)wd.set.call(cv,want);off=E*u}
+  function full(x,y,w,h){const m=o.gT.call(cx),a=m.a/u,b=m.b/u,c=m.c/u,d=m.d/u,e=(m.e-off)/u,f=m.f/u,X0=a*x+c*y+e,X1=a*(x+w)+c*y+e,Y0=b*x+d*y+f,Y1=b*x+d*(y+h)+f;
+    return Math.min(X0,X1)<T.tol&&Math.max(X0,X1)>W-T.tol&&Math.abs(Y1-Y0)>T.tol?{l:Math.min(X0,X1),r:Math.max(X0,X1),hh:Math.abs(Y1-Y0)}:null}
+  function wings(draw){dec=1;const m=o.gT.call(cx),cw=wd.get.call(cv),ch=cv.height;
+    if(sfr!==fr){sfr=fr;if(snap.width!==cw||snap.height!==ch){snap.width=cw;snap.height=ch}o.cR.call(sx,0,0,cw,ch)}
+    sx.globalAlpha=cx.globalAlpha;sx.globalCompositeOperation=cx.globalCompositeOperation;sx.fillStyle=cx.fillStyle;sx.filter=cx.filter||'none';
+    for(const c of [cx,sx])for(const s of [-1,1]){c.save();o.sT.call(c,1,0,0,1,0,0);c.beginPath();s<0?c.rect(0,0,off+1,ch):c.rect(off+W*u-1,0,cw,ch);c.clip();
+      o.sT.call(c,-u,0,0,u,s<0?off+2*T.m*u:off+2*(W-T.m)*u,0);c.transform(m.a/u,m.b/u,m.c/u,m.d/u,(m.e-off)/u,m.f/u);draw(c);c.restore()}}
+  function vig(img){if(!(img.width>200))return false;const k=vigC.get(img);if(k&&k.w===img.width)return k.v;let v=false;
+    try{const t=document.createElement('canvas');t.width=t.height=1;const g=t.getContext('2d');
+      o.dI.call(g,img,img.width*.5,img.height*.5,1,1,0,0,1,1);const c=g.getImageData(0,0,1,1).data[3];o.cR.call(g,0,0,1,1);
+      o.dI.call(g,img,img.width*.02,img.height*.5,1,1,0,0,1,1);const e=g.getImageData(0,0,1,1).data[3];v=c<8&&e>20}catch(e){}
+    vigC.set(img,{w:img.width,v});return v}
+  function attach(){cv=LB.$('c');if(!cv)return;cx=cv.getContext('2d');bw=wd.get.call(cv);u=bw/W;
+    Object.defineProperty(cv,'width',{configurable:true,get(){return bw||wd.get.call(cv)},set(v){bw=v;u=v/W;geo();apply()}});
+    cv.getBoundingClientRect=()=>{geo();return ar||gb.call(cv)};
+    cx.setTransform=function(a,...r){if(!off)return o.sT.call(cx,a,...r);if(typeof a==='object'&&a)return o.sT.call(cx,a.a,a.b,a.c,a.d,a.e+off,a.f);return o.sT.call(cx,a,r[0],r[1],r[2],r[3]+off,r[4])};
+    cx.resetTransform=()=>o.sT.call(cx,1,0,0,1,off,0);
+    cx.getTransform=()=>{const m=o.gT.call(cx);m.e-=off;return m};
+    cx.clearRect=(x,y,w,h)=>{if(off&&full(x,y,w,h)){cx.save();o.sT.call(cx,1,0,0,1,0,0);o.cR.call(cx,0,0,wd.get.call(cv),cv.height);cx.restore();return}o.cR.call(cx,x,y,w,h)};
+    cx.fillRect=(x,y,w,h)=>{drew=1;o.fR.call(cx,x,y,w,h);if(off&&full(x,y,w,h))wings(c=>o.fR.call(c,x,y,w,h))};
+    cx.drawImage=(img,...a)=>{drew=1;
+      if(off&&img&&!ACT.has(img)){let dx,dy,dw,dh;if(a.length===2){[dx,dy]=a;dw=img.width;dh=img.height}else if(a.length===4)[dx,dy,dw,dh]=a;else[,,,,dx,dy,dw,dh]=a;
+        let f=full(dx,dy,dw,dh);
+        if(f&&!DEC.has(img)&&(img.width===bw||img.width===wd.get.call(cv)||f.l<-T.vigTol||f.r>W+T.vigTol||img instanceof HTMLVideoElement))f=null;
+        if(f){if(f.l>-T.vigTol&&f.r<W+T.vigTol&&f.hh>H-20&&vig(img)){cx.save();o.sT.call(cx,u,0,0,u,0,0);o.dI.call(cx,img,0,0,W+2*E,H);cx.restore();return}   
+          o.dI.call(cx,img,...a);wings(c=>o.dI.call(c,img,...a));return}}
+      o.dI.call(cx,img,...a)};
+    (function tick(){requestAnimationFrame(()=>{
+      if(off&&drew&&!dec&&sfr>=0){cx.save();o.sT.call(cx,1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='destination-over';
+        cx.beginPath();cx.rect(0,0,off+1,cv.height);cx.rect(off+W*u-1,0,wd.get.call(cv),cv.height);cx.clip();o.dI.call(cx,snap,0,0);cx.restore()}
+      drew=dec=0;fr++;tick()})})();
+    const re=()=>{geo();apply()};addEventListener('resize',re);addEventListener('orientationchange',re);re()}
+  attach();
+  A.actor=c=>{if(c)ACT.add(c);return c};
+  A.raw=X=>o.sT.call(X,1,0,0,1,0,0);
+  A.rw=c=>c===cv?wd.get.call(cv):c.width;
+  return A;
+})();
 const $=LB.$;
 LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
 const _=LB._;
@@ -5411,12 +5462,12 @@ const TRZ=(()=>{
       X.strokeStyle='rgba(222,228,190,.5)';X.lineWidth=1.8;X.lineJoin='round';X.beginPath();for(let i=Math.round(n*.34);i<=n-1;i++){i===Math.round(n*.34)?X.moveTo(P[i][0],P[i][1]):X.lineTo(P[i][0],P[i][1])}X.stroke();
       X.fillStyle='rgba(0,0,0,.4)';X.beginPath();X.ellipse(715,GY+10,236,13,0,0,6.2832);X.fill()},
     volK:q=>sm((q-.55)/.45),
-    volIn(X){const c=X.canvas;let B=T._B;if(!B||B.width!==c.width||B.height!==c.height){B=T._B=document.createElement('canvas');B.width=c.width;B.height=c.height}
-      const g=B.getContext('2d');g.clearRect(0,0,B.width,B.height);g.drawImage(c,0,0);X.save();X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,c.width,c.height);X.restore()},
+    volIn(X){const c=X.canvas;let B=T._B;const cw=LB.ailes.rw(c);if(!B||B.width!==cw||B.height!==c.height){B=T._B=document.createElement('canvas');B.width=cw;B.height=c.height}
+      const g=B.getContext('2d');g.clearRect(0,0,B.width,B.height);g.drawImage(c,0,0);X.save();LB.ailes.raw(X);X.clearRect(0,0,cw,c.height);X.restore()},
     bindSh(X,pts,g,k){if(g<=0||k<=0)return;X.save();X.globalCompositeOperation='source-atop';X.lineCap='round';X.lineJoin='round';
       for(let i=0;i<3;i++){const Q=pts(i).slice(0,Math.floor(16*g+1e-6)+1);if(Q.length<2)continue;X.strokeStyle='rgba(4,7,5,'+.5*k+')';X.lineWidth=13-i*2;X.beginPath();Q.forEach((p,j)=>j?X.lineTo(p[0]-3,p[1]+9-i):X.moveTo(p[0]-3,p[1]+9-i));X.stroke()}X.restore()},
     volOut(X,GY,k){T.volShade(X,GY,k);T.volEnd(X)},
-    volEnd(X){X.save();X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='destination-over';X.drawImage(T._B,0,0);X.restore()},
+    volEnd(X){X.save();LB.ailes.raw(X);X.globalCompositeOperation='destination-over';X.drawImage(T._B,0,0);X.restore()},
     volShade(X,GY,k){const cx=715,cy=GY-84;X.save();
       if(k>0){X.globalCompositeOperation='source-atop';
         const cres=(dx,dy,rx,ry,col)=>{X.beginPath();X.rect(380,GY-176,680,202);X.ellipse(cx+dx,cy+dy,rx,ry,0,0,6.2832);X.fillStyle=col;X.fill('evenodd')};
