@@ -77,7 +77,7 @@ const MT={   // carillon du hub (unités logiques du canvas) : une poutre par gr
   swing:{dur:1.8,amp:.32,speed:9},snd:{rate:1.7,vol:.45,off:{rate:.7,vol:.35}}};
 const NT={in:.3,hold:3.6,out:.55,rise:10,delay:.4,wait:.5,swing:{dur:1.8,amp:.38,speed:10},snd:{rate:1.15,vol:.8},   // cloche en combat (s, px) ; wait : nouvel essai pendant une cinématique (s)
   bell:{w:60,x:30,y:3,s:.86}};   // mini-cloche : largeur du repère, point d'attache, échelle
-const FT={snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
+const FT={ring:{len:1.4,fade:.3},snd:['haut-fait','cloche'],ev:'lb-feat',gest:{block:'k-guard',dodge:'k-dodge',hold:'k-dome',release:'k-return',still:'k-mirror'}};   // ring : un seul coup court par balancement (s avant l'extinction, constante du fondu) ; sons essayés dans l'ordre ; événement émis au déblocage ; geste -> haut fait
 const CH={   // teintes : gravure allumée (= --lis du chapitre), repère de poutre
   k:{lis:LB.BRAND.lantern,mark:'lantern',name:{en:'Skills',fr:'Compétences'},matter:'#2a3150'},
   1:{lis:'#f3b072',num:'I',name:{en:'Chapter I · Ember Bridge',fr:'Chapitre I · Ember Bridge'},matter:'#34233c'},
@@ -215,7 +215,7 @@ const tiersOf=(f,s)=>Math.max(0,Math.min(f.tiers?f.tiers.length:1,+(s.got[f.id]|
 const litOf=(f,s)=>tiersOf(f,s)>0;
 const titleOf=(f,s)=>f.tiers?f.tiers[Math.max(0,tiersOf(f,s)-1)]:f.t;   // cumulatif : dernier palier atteint (ou le premier)
 const say=o=>LB._(o.en,o.fr);
-function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));if(n)LB.audio.play(n,{vol:o.vol,rate:o.rate})}
+function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));const h=n&&LB.audio.play(n,{vol:o.vol,rate:o.rate});if(h)h.stop(LB.audio.now()+FT.ring.len,FT.ring.fade)}
 /* ---------- cloche en combat : plaque .mbtn en bas de l'arène, centrée ; mini-cloche qui sonne + titre seul ; une à la fois, en file ----------
    Dans un chapitre : dans #stage, aux couleurs du chapitre (--lis, --matter de la page). Ailleurs (hub) : en bas de l'écran, aux couleurs du groupe.
    Jamais pendant une cinématique (LB.cine, ou LB.feats.busy du chapitre) : la cloche attend la fin. */

@@ -1,5 +1,6 @@
 # 20 déc. (fonte) : 23 sons hors sujet ou trop cristallins rechoisis sur mesures (centroïde, queue, téléchargements) et titres, à juger sur APK.
 # Enregistrement retenu pour chaque son (id Freesound, CC0 vérifié à la fabrication), ou (id, début en s). Choix sur titres et durées, à juger sur APK.
+# 20 déc. soir (cohérence avec l'image) : chaîne = vraie grosse chaîne, grave ; haut fait = un seul coup de cloche (celui du carillon du hub), plus de carillon de 10 s.
 C = {
  'veilleur-blocage':370203,'veilleur-chute':504626,'veilleur-esquive':391448,'veilleur-touche':276600,'armement':581594,'charge':558736,'riposte':507466,
  'coup-vide':420668,'grand-elan':523230,'descente':325256,'lancer':346373,'impact':841274,'coup-sourd':342535,'frappe':270588,'atterrit':669714,
@@ -9,9 +10,9 @@ C = {
  'planches':183451,'montee':403003,'accroche':718005,'contre-leger':321477,'surcharge':582631,'decharge':840628,'rayon':260554,'recharge':668375,
  'etoiles':86342,'scintille':377989,'etincelle':232841,'allumage':524306,'braises':714566,'flamme-baisse':155660,'leurre':877979,'dissolution':467301,
  'echo':326041,'masse-molle':649982,'gerbe':320330,'trainee-eau':321489,'renvoi-dore':697758,'coeur':75623,'victoire':534263,
- 'cloche':549897,'clochette':452379,'carillon':536731,'cascade-cloches':259191,'grosse-cloche':147913,'cloche-felee':76405,'cloche-fendue':78971,
+ 'cloche':(554655,0,1.6),'clochette':452379,'carillon':536731,'cascade-cloches':259191,'grosse-cloche':147913,'cloche-felee':76405,'cloche-fendue':78971,
  'cloche-resonance':29671,'cloche-allume':611113,'cloche-sourde-c1':805156,'cloche-sourde-c2':824588,'cloche-sourde-c3':802078,'glas':329324,
- 'glas-court':55044,'anneau-tinte':767613,'haut-fait':266499,
+ 'glas-court':55044,'anneau-tinte':767613,'haut-fait':(554655,0,3.0),
  'voix-cri':618193,'voix-dernier':438801,'voix-inspire':826714,'voix-pleur':238501,'voix-pleurs-loin':172738,'voix-rage':319258,'cri':402861,
  'creature':699932,'ancien-rage':665881,'phare-rage':616350,'sansfond-rage':837799,'corne-brume':371290,'bateaux':113362,'cale':113361,'trappe':590950,
  'maree':222468,'lanterne-eau':451126,'lanterne-coule':539823,'lanterne-vibre':516739,'lampe-eteinte':242867,'garde-claque':319230,'murmure':193811,
@@ -26,6 +27,6 @@ C = {
  'ronde-tourne':434875,'porteur-marche':383724,'poing-sol':587384,'relache':60013,'endormi':121801,'yeux':567723,'transformation':481882,
  'tour-lumiere':386385,'livre-glace':399669,'bougie-allume':256804,'bougie-eteinte':656818,
  'foret-vent':606960,'vent-froid':454365,'matin':701356,'ambiance-p1':662095,'ambiance-p2':719558,'ambiance-p3':563572,
- 'chaine-c1':849963,
+ 'chaine-c1':(199282,7.04,1.3),
  'hub:bouton':704935,'hub:cloche':554655,'hub:souffle':349698,'hub:vent':438886,
 }

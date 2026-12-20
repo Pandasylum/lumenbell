@@ -22,7 +22,9 @@ const SFX={
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
-const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}};
+const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
+  /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini ; painCry donne la sienne (d, bornée par min et max) */
+  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},fade:.12};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
 const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
@@ -56,11 +58,12 @@ function snd(n,m,o){
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
 /* cri du Colosse : trois couches (voix grave, voix plus grave décalée de 15 ms, choc), m = poids */
-function cry(n,m){
+function cry(n,m,d){
   m=m==null?1:m;
   const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate});if(!a)return;
-  snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
+  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
   snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true});
+  d=d||CRY.dur[n];if(d){const t=LB.audio.now()+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
 }
 const clampM=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Veilleur / Veilleure : mêmes sons. */
@@ -83,6 +86,6 @@ function footfall(big){snd('pas',big?1:.6)}
 function anvil(){snd('frappe')}
 function boom(d,v){snd('coup-sourd',clampM((v||.1)/.14,.4,1.3))}
 function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
-function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2))}
+function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2),clampM(d||CRY.pain.max,CRY.pain.min,CRY.pain.max))}
 function roar(rage){cry(rage?'cri-rage':'cri-entree')}
 function forgeSparks(S,x,y,n){for(let i=0;i<(n||24);i++){const a=rand(-3.0,-.15),v=rand(160,520),L=rand(.25,.7);S.sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:900,life:L,max:L,col:i%3?'#ffd27a':(i%2?'#ffffff':'#ff9a3c'),sz:rand(2,4.5)})}}
