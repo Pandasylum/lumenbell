@@ -189,43 +189,9 @@ const eclat=(e,i,k=1)=>{const dx=e.x-HC.x,dy=e.y-HC.y,l=Math.hypot(dx,dy)||1;ret
 const SOUCHE=new Set(['t0','t1','t2','poing','harpon','piedL','piedR','rL0','rL1','rL2','rR0']);  // restent au récif quand la tour éclate
 
 /* ---------- la Sans-Fond : une cloche vivante, un gouffre au milieu, la lumière volée au fond (fixe : elle ne pulse pas) ---------- */
-function tentacule(c,p0,p1,p2,p3,w,a,crocs){const f=u=>{const v=1-u;return[0,1].map(k=>v*v*v*p0[k]+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k])};
-  const n=18,L=[],Rr=[];for(let i=0;i<=n;i++){const u=i/n,q=f(u),q2=f(Math.min(1,u+.02)),q1=f(Math.max(0,u-.02));const dx=q2[0]-q1[0],dy=q2[1]-q1[1],l=Math.hypot(dx,dy)||1,e=w*(1-u*.9)/2;L.push([q[0]-dy/l*e,q[1]+dx/l*e]);Rr.push([q[0]+dy/l*e,q[1]-dx/l*e])}
-  c.save();c.globalAlpha*=a;c.beginPath();c.moveTo(...L[0]);L.forEach(p=>c.lineTo(...p));Rr.reverse().forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle='#04202b';c.fill();c.strokeStyle='rgba(134,240,232,.55)';c.lineWidth=1.1;c.stroke();
-  for(let i=2;i<n-1;i+=3){const q=f(i/n);c.fillStyle='rgba(160,248,255,.85)';c.beginPath();c.arc(q[0],q[1],Math.max(.8,w*.09*(1-i/n)),0,TAU);c.fill();
-    if(crocs){const o=L[i],dx=o[0]-q[0],dy=o[1]-q[1];c.fillStyle='#d4f6ee';c.beginPath();c.moveTo(o[0]-dy*.5,o[1]+dx*.5);c.lineTo(o[0]+dx*1.5,o[1]+dy*1.5+4);c.lineTo(o[0]+dy*.5,o[1]-dx*.5);c.fill()}}
-  c.restore()}
-function sansFond(c,x,y,r,t,a=1,ouvert=1,Q={}){if(a<=0||r<2)return;const pli=Q.pli||0,clos=Q.clos||0,lum=Q.lum??1;c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(Q.rot||0);
-  if(lum>0)glow(c,0,0,r*2.6,'70,215,255',.34*lum);c.scale(lp(1,.52,pli),lp(1,1.34,pli));
-  const w=(k,m=1)=>Math.sin(t*1.7*m+k)*r*.18;
-  /* filaments du fond */
-  for(let k=0;k<9;k++){const u=(k-4)/4;tentacule(c,[u*r*.95,r*.18],[u*r*1.5+w(k),r*.9],[u*r*1.1-w(k+2),r*1.7],[u*r*1.65+w(k+4),r*(2.3+(k%3)*.3)*(.5+.5*ouvert)],r*.13,.85,false)}
-  /* quatre bras à crochets */
-  [-1,-.42,.42,1].forEach((u,k)=>tentacule(c,[u*r*.5,r*.15],[u*r*1.9+w(k,.7),r*.2],[u*r*2.1-w(k+1,.8),r*(1.2+(k%2)*.4)],[u*r*1.35+w(k+3),r*(1.7+(k%2)*.3)*(.4+.6*ouvert)],r*.34,1,ouvert>.6));
-  /* le manteau */
-  const dome=new Path2D(`M${-r*1.28} ${r*.2}C${-r*1.34} ${-r*.82} ${-r*.66} ${-r*1.16} 0 ${-r*1.18}C${r*.66} ${-r*1.16} ${r*1.34} ${-r*.82} ${r*1.28} ${r*.2}`
-    +`L${r*1.06} ${r*.1}L${r*.94} ${r*.56}L${r*.7} ${r*.16}L${r*.44} ${r*.44}L${r*.24} ${r*.18}L0 ${r*.6}L${-r*.24} ${r*.18}L${-r*.44} ${r*.44}L${-r*.7} ${r*.16}L${-r*.94} ${r*.56}L${-r*1.06} ${r*.1}Z`);
-  c.fillStyle=lg(c,0,-r*1.18,0,r*.5,[[0,'#0f5a68'],[.5,'#083440'],[1,'#03161f']]);c.fill(dome);
-  c.save();c.clip(dome);c.fillStyle='rgba(150,240,226,.2)';c.fill(new Path2D(`M${-r*1.3} ${r*.2}C${-r*1.34} ${-r*.9} ${-r*.5} ${-r*1.2} ${r*.1} ${-r*1.18}C${-r*.5} ${-r} ${-r*.96} ${-r*.55} ${-r*.92} ${r*.2}Z`));
-    c.fillStyle='rgba(0,3,10,.45)';c.fill(new Path2D(`M${r*.4} ${-r*1.15}C${r*1.1} ${-r*.9} ${r*1.4} ${-r*.3} ${r*1.28} ${r*.5}L${r*.8} ${r*.3}C${r} ${-r*.4} ${r*.8} ${-r*.85} ${r*.4} ${-r*1.15}Z`));
-    for(let k=-4;k<=4;k++){if(!k)continue;c.strokeStyle='rgba(2,14,20,.75)';c.lineWidth=r*.045;c.beginPath();c.moveTo(0,-r*1.18);c.quadraticCurveTo(k*r*.3,-r*.7,k*r*.31,r*.4);c.stroke()}
-  c.restore();
-  c.strokeStyle='rgba(190,252,236,.8)';c.lineWidth=Math.max(1,r*.025);c.stroke(dome);
-  /* le gouffre : une gueule sans fond, la lumière volée tout au bout */
-  const gy=-r*.34,rx=r*.6*(.5+.5*ouvert),ry=r*.5*(.18+.82*ouvert);
-  c.fillStyle='#000409';c.beginPath();c.ellipse(0,gy,rx,ry,0,0,TAU);c.fill();
-  c.save();c.beginPath();c.ellipse(0,gy,rx,ry,0,0,TAU);c.clip();c.globalAlpha*=lum;
-    for(let k=3;k>0;k--){c.strokeStyle=`rgba(60,200,255,${.1+.08*(3-k)})`;c.lineWidth=r*.03;c.beginPath();c.ellipse(0,gy+(3-k)*r*.035,rx*k/3.6,ry*k/3.6,0,0,TAU);c.stroke()}
-    const g=c.createRadialGradient(0,gy+r*.07,0,0,gy+r*.07,r*.2);g.addColorStop(0,'#f2ffff');g.addColorStop(.4,'#6ff0ff');g.addColorStop(1,'rgba(10,90,130,0)');c.fillStyle=g;c.fillRect(-r,gy-r,r*2,r*2);c.restore();
-  const nd=16;for(let k=0;k<nd;k++){const a2=k/nd*TAU+.1,bx=Math.cos(a2)*rx,by=gy+Math.sin(a2)*ry,l=(k%2?.36:.52)*ouvert;const px=-Math.sin(a2),py=Math.cos(a2)*.8;
-    c.fillStyle='#dffaf2';c.beginPath();c.moveTo(bx+px*r*.07,by+py*r*.07);c.lineTo(bx*(1-l),gy+(by-gy)*(1-l));c.lineTo(bx-px*r*.07,by-py*r*.07);c.fill()}
-  c.strokeStyle='rgba(130,240,255,.8)';c.lineWidth=r*.03;c.beginPath();c.ellipse(0,gy,rx*1.04,ry*1.08,0,0,TAU);c.stroke();
-  /* la gueule close : des pétales de chair qui se rabattent sur le gouffre */
-  if(clos>0){const np=6;for(let k=0;k<np;k++){const a0=k/np*TAU-.52,a1=(k+1)/np*TAU-.52,am=(a0+a1)/2;const P0=[Math.cos(a0)*rx*1.08,gy+Math.sin(a0)*ry*1.12],P1=[Math.cos(a1)*rx*1.08,gy+Math.sin(a1)*ry*1.12],M=[Math.cos(am)*rx*1.1,gy+Math.sin(am)*ry*1.15];const T2=[M[0]*(1-clos),gy+(M[1]-gy)*(1-clos)];
-      c.beginPath();c.moveTo(...P0);c.quadraticCurveTo(...M,...P1);c.lineTo(...T2);c.closePath();c.fillStyle=k%2?'#0b4350':'#082f3b';c.fill();c.strokeStyle='rgba(150,240,236,.55)';c.lineWidth=r*.022;c.stroke()}}
-  /* les quatre boucles (le dessin d'origine) */
-  [[-.86,-.52,-.7],[-.46,-.88,-.35],[.46,-.88,.35],[.86,-.52,.7]].forEach(([u,v,an])=>{c.strokeStyle='rgba(170,250,255,.8)';c.lineWidth=r*.04;c.beginPath();c.ellipse(u*r*.98,v*r*.95,r*.13,r*.07,an,0,TAU);c.stroke()});
-  c.restore()}
+/* la Sans-Fond et ses tentacules : dessin commun aux deux formes (41-sans-fond.js) */
+function tentacule(c,p0,p1,p2,p3,w,a,crocs){SF.tent(c,[p0,p1,p2,p3],w,a,crocs?1:0,.12,false)}
+function sansFond(c,x,y,r,t,a=1,ouvert=1,Q={}){SF.corps(c,x,y,r,t,a,ouvert,Q)}
 
 const abs=q=>({...q,x:TX+q.x,y:G+q.y});
 const P_={};LISTE.forEach(l=>P_[l[0]]=l);
@@ -257,16 +223,7 @@ const OC=a=>`rgba(${OR},${cl(a)})`;
 const bouche=q=>{const[dx,dy]=rot(q.r,0,27*q.sy);return[q.x+dx,q.y+dy]};
 function oeil(c,q,al){const[x,y]=bouche(q);gl(c,x,y,40,'190,250,255',.85*al);c.save();c.translate(x,y);c.rotate(q.r);c.fillStyle=`rgba(228,254,255,${al})`;c.beginPath();c.ellipse(0,0,15*q.sx,6*q.sy,0,0,TAU);c.fill();c.restore()}
 /* tentacule en chair : mêmes teintes que le manteau de la méduse, volume, ventouses, lisière */
-function chair(c,p,w,fin=.1,al=1,tour=false){const[p0,p1,p2,p3]=p,f=u=>{const v=1-u;return[0,1].map(k=>v*v*v*p0[k]+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k])};
-  const n=30,P=[];for(let i=0;i<=n;i++){const u=i/n,q=f(u),a=f(Math.min(1,u+.015)),b=f(Math.max(0,u-.015)),l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;let nx=-(a[1]-b[1])/l,ny=(a[0]-b[0])/l;if(ny<0){nx=-nx;ny=-ny}P.push({q,nx,ny,e:w*lp(1,fin,u*u)/2})}
-  const bord=k=>P.map(o=>[o.q[0]+o.nx*o.e*k,o.q[1]+o.ny*o.e*k]),chemin_=(A_,B_)=>{c.beginPath();c.moveTo(...A_[0]);A_.forEach(q=>c.lineTo(...q));B_.slice().reverse().forEach(q=>c.lineTo(...q));c.closePath()};
-  c.save();c.globalAlpha*=al;c.lineCap='round';c.lineJoin='round';
-  chemin_(bord(-1),bord(1));c.fillStyle='#0d5666';c.fill();c.strokeStyle='#010a10';c.lineWidth=3;c.stroke();
-  chemin_(bord(.15),bord(1));c.fillStyle='#05303c';c.fill();
-  ln(c,bord(-.55),'rgba(120,226,222,.45)',w*.2);ln(c,bord(-.93),'rgba(196,255,242,.9)',1.4);
-  for(let i=2;i<n-1;i+=2){const o=P[i],r=o.e*.3;if(r<1)continue;const x=o.q[0]+o.nx*o.e*.55,y=o.q[1]+o.ny*o.e*.55;c.fillStyle='#8fdfda';c.beginPath();c.ellipse(x,y,r,r*.8,Math.atan2(-o.nx,o.ny),0,TAU);c.fill();dot(c,x,y,r*.42,'#0a3a46')}
-  if(tour)for(const o of[P[0],P[n]]){const g=c.createRadialGradient(o.q[0],o.q[1],0,o.q[0],o.q[1],w*1.5);g.addColorStop(0,'rgba(1,8,12,.9)');g.addColorStop(1,'rgba(1,8,12,0)');c.fillStyle=g;c.beginPath();c.ellipse(o.q[0],o.q[1],w*1.5,w*.9,0,0,TAU);c.save();chemin_(bord(-1),bord(1));c.clip();c.fillRect(o.q[0]-w*2,o.q[1]-w*2,w*4,w*4);c.restore()}
-  c.restore()}
+function chair(c,p,w,fin=.1,al=1,tour=false){SF.tent(c,p,w,al,0,fin,tour)}
 function brin(c,p,e,al=1){c.save();c.globalAlpha=.55*al;c.strokeStyle='rgba(0,4,8,.9)';c.lineWidth=e*.9;c.lineCap='round';c.beginPath();c.moveTo(p[0][0],p[0][1]+9);c.bezierCurveTo(p[1][0],p[1][1]+9,p[2][0],p[2][1]+9,p[3][0],p[3][1]+9);c.stroke();c.restore();chair(c,p,e*1.15,.8,al,true)}
 /* ---------- le lambeau de cape coincé sous un pied ---------- */
 function lambeau(c,t){const w=Math.sin(t*1.6)*3,x=TX-150;c.save();c.translate(x,G);
@@ -321,8 +278,9 @@ const ORB=T=>{const cx=0,cy=-282,o={};let i=0,j=0;
   return o};
 const MED={x:TX,y:G-270,r:80};
 function eclatee(c,pose,med,t,tent){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
-  const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;tentacule(c,[med.x,med.y],[(med.x+q.x)/2,med.y+(q.z>=0?40:-60)],[(med.x+q.x)/2,q.y+20],[q.x,q.y],7,tent*.8,false)};
-  const une=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
+  const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;SF.lien(c,n,q,med,tent,0,t)};   // le bras et le tour arrière (41-sans-fond.js)
+  const une=n=>{une0(n);if(tent>0&&!SOUCHE.has(n)&&pose[n])SF.lien(c,n,pose[n],med,tent,1,t)};   // puis le tour avant, sur la pièce
+  const une0=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
   derriere.filter(n=>SOUCHE.has(n)).forEach(une);derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});
   if(med.dessin)med.dessin();else if(med.a!==0)sansFond(c,med.x,med.y,med.r,t,med.a??1,med.o??1);
   devant.forEach(n=>{lien(n);une(n)});if(pose.tete&&pose.tete.z===-2)une('tete')}
@@ -504,10 +462,8 @@ function bronze(c,x,y,s,rot,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.transl
  c.strokeStyle='rgba(160,236,216,.75)';c.lineWidth=.9;c.stroke(new Path2D('M-19 16C-12 9 -13 -6 -9 -12Q-6 -17 0 -17'));
  c.fillStyle='#5a3224';c.fillRect(-20,15,40,3.4);c.fillStyle='#d99a63';c.fillRect(-20,15,40,1);c.restore()}
 function planche(c,x,y,a,L){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#1b1210';c.fillRect(-L/2-2,-11,L+4,22);c.fillStyle='#4e3226';c.fillRect(-L/2,-9,L,18);c.fillStyle='rgba(226,150,96,.55)';c.fillRect(-L/2,-9,L,3);c.restore()}
-/* la gueule ouverte au milieu de la méduse : trois couronnes de dents qui tournent en sens contraires */
-function gueule(c,t,r,a){if(a<=0||r<3)return;const M_=IM_();c.save();c.globalAlpha*=cl(a);c.translate(...M_);gl(c,0,0,r*1.9,'90,220,220',.5);
- const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'#bff8ff');g.addColorStop(.12,'#2c9db0');g.addColorStop(.3,'#06303e');g.addColorStop(.75,'#01090f');g.addColorStop(1,'#0a2e3a');dot(c,0,0,r,g);
- for(const[k,n,sens]of[[1,22,1],[.68,16,-1],[.42,11,1]]){for(let i=0;i<n;i++){const an=i/n*TAU+t*.5*sens,d=TAU/n*.34,rr=r*k;c.fillStyle=k>.9?'#b9dcd2':k>.5?'#6fa8a4':'#3d7a82';c.beginPath();c.moveTo(Math.cos(an-d)*rr,Math.sin(an-d)*rr);c.lineTo(Math.cos(an)*rr*.74,Math.sin(an)*rr*.74);c.lineTo(Math.cos(an+d)*rr,Math.sin(an+d)*rr);c.fill()}ring(c,0,0,r*k,r*k,'rgba(134,240,232,.55)',2)}c.restore()}
+/* la gueule ouverte du Gouffre : la gueule verticale de la Sans-Fond, distendue (41-sans-fond.js) */
+function gueule(c,t,r,a){if(a<=0||r<3)return;SF.gouffre(c,t,r,a,IM_())}
 /* le Gouffre, phase d'aspiration (temps de scène de la maquette : ouverture .4, aspiration de 1,4 à 4,92, cloches avalées à 2,5 / 3,5 / 4,75, la gueule claque à 5) */
 const GOUFFRE_B=[[1.5,2.5,110,90,1.9],[2.5,3.5,430,385,1.9],[3.4,4.75,925,345,4.2]];
 function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.09)),asp=S01(t,1.4,.6)*(1-S01(t,4.92,.09)),R_=34+104*ouv;
