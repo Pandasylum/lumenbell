@@ -1825,6 +1825,7 @@ LB.parfait=(()=>{
     if(serie){H.push({px:x,py:y,gy:sol,t:now(),m:'garde'});son('ting',G.vol,G.gamme[Math.min(H.filter(h=>h.m==='garde').length,G.gamme.length)-1])}
     else son('ting',G.rompu,1)}
   function contre(crit){if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
+    if(crit&&LB.feats&&LB.feats.crit)LB.feats.crit();
     if(!crit||!O.cible){rompre();return}
     const n=now(),c=O.cible();g.forEach((h,i)=>{const p=place(H.indexOf(h),H.length);h.m='file';h.x=p[0];h.y=p[1];h.t=n+i*T.crit.ecart;h.c=c});
     hudAt=n+T.crit.vol+(g.length-1)*T.crit.ecart+.5}
@@ -1964,6 +1965,8 @@ LB.FEATS=[
  {id:"1-horns",grp:1,g:"horns",t:{en:"The Colossus Kneels",fr:"Le Colosse à genoux"},h:{en:"No mercy, and still he knelt.",fr:"Sans pitié, et pourtant il a plié."}},   // Finir le Chapitre I en Difficile.
  {id:"1-trialF",grp:1,g:"trialF",t:{en:"Tried by Fire",fr:"Passé par le feu"},h:{en:"Three fights in one breath, and the ember was not enough.",fr:"Trois combats d’un seul souffle, et la braise n’a pas suffi."}},   // Réussir l’Épreuve du feu.
  {id:"1-grown",grp:1,g:"grown",t:{en:"Big Boy Now",fr:"Je suis un grand garçon"},h:{en:"The bridge, the Foundry, the Bell Tower: no track to guide you.",fr:"Le pont, la Fonderie, le Clocher : sans frise pour te guider."}},   // Gagner chacune des 3 phases du Chapitre I sans aide visuelle pendant l’essai, dans l’ordre et le mode qu’on veut (chaque phase acquise reste acquise).
+ {id:"1-wave",grp:1,g:"lowtide",t:{en:"Make No Waves",fr:"Pas de vague"},h:{en:"The Foundry overflows. Not onto you.",fr:"La Fonderie déborde. Pas sur toi."}},   // Phase II (la Fonderie) sans une seule vague reçue, Normal ou plus.
+ {id:"1-whip",grp:1,g:"chain",t:{en:"The Whip Cracks on Nothing",fr:"Le fouet claque dans le vide"},h:{en:"It struck everywhere but where you stood.",fr:"Il a frappé partout, sauf là où tu étais."}},   // Phase III (le Clocher) sans un coup de fouet reçu, Normal ou plus.
  {id:"2-tower",grp:2,g:"tower",t:{en:"Last Tide",fr:"La dernière marée"},h:{en:"Beneath the reefs, a drowned light waits for its last tide.",fr:"Sous les récifs, une lumière noyée attend sa dernière marée."}},   // Finir le Chapitre II.
  {id:"2-eye",grp:2,g:"eye",t:{en:"Not Fooled",fr:"Pas dupe"},h:{en:"In the Mirror Hall, not one reflection made you move.",fr:"Dans la salle des reflets, aucun ne t’a fait bouger."}},   // Phase I sans mordre à un seul reflet, Normal ou plus.
  {id:"2-harpoon",grp:2,g:"harpoon",t:{en:"Not a Speck of Rust",fr:"Pas une tache de rouille"},h:{en:"In the Hold, the Elder left nothing on your cloak.",fr:"Dans la cale, l’Ancien n’a rien laissé sur ta cape."}},   // Phase II (l’Ancien de Rouille) sans être touché, Normal ou plus.
@@ -1973,6 +1976,7 @@ LB.FEATS=[
  {id:"2-nowet",grp:2,g:"nowet",t:{en:"Not Even Wet",fr:"Même pas mouillé"},h:{en:"In the Hold, the water rises twice. You stay dry.",fr:"Dans la cale, l’eau se lève deux fois. Tu restes au sec."}},   // Phase II (la cale) sans une seule vague reçue (lame de fond, double vague), Normal ou plus.
  {id:"2-jelly",grp:2,g:"jelly",t:{en:"Rock Bottom",fr:"Toucher le fond"},h:{en:"No mercy, all the way down.",fr:"Sans pitié, jusqu’au fond."}},   // Finir le Chapitre II en Difficile.
  {id:"2-trialW",grp:2,g:"trialW",t:{en:"Tried by Water",fr:"Passé par l’eau"},h:{en:"Three fights in one breath, and the tide was not enough.",fr:"Trois combats d’un seul souffle, et la marée n’a pas suffi."}},   // Réussir l’Épreuve de l’eau.
+ {id:"2-beam",grp:2,g:"eye",t:{en:"Out of the Beam",fr:"Hors du faisceau"},h:{en:"The Lighthouse searches. It never finds you.",fr:"Le Phare cherche. Il ne te trouve pas."}},   // Phase III (le Phare) sans un faisceau reçu, Normal ou plus.
  {id:"3-antlers",grp:3,g:"antlers",t:{en:"The Wood Falls Silent",fr:"Le bois se tait"},h:{en:"At the heart of the wood, something still bears antlers.",fr:"Au cœur du bois, quelque chose porte encore des bois."}},   // Finir le Chapitre III.
  {id:"3-nine",grp:3,g:"nine",t:{en:"Nine Shadows",fr:"Neuf ombres"},h:{en:"Three, then six, then nine. And not one shadow on your cloak.",fr:"Trois, puis six, puis neuf. Et pas une ombre sur ta cape."}},   // Phase I (les égarés) sans être touché, Normal ou plus.
  {id:"3-staff",grp:3,g:"staff",t:{en:"Pruned",fr:"Élagué"},h:{en:"The chief raised his staff. It struck nothing.",fr:"Le chef a levé son bâton. Il n’a rien touché."}},   // Phase II (le chef) sans être touché, Normal ou plus.
@@ -1982,19 +1986,12 @@ LB.FEATS=[
  {id:"3-nostaff",grp:3,g:"nostaff",t:{en:"No Arms, No Candy",fr:"Pas de bras, pas de chocolat"},h:{en:"The whip cracks so often, and never once on you.",fr:"Le fouet claque tant de fois, et jamais sur toi."}},   // Phase II sans un seul coup de Fouet reçu, Normal ou plus.
  {id:"3-roots",grp:3,g:"roots",t:{en:"Uprooted",fr:"Déraciné"},h:{en:"No mercy, down to the root.",fr:"Sans pitié, jusqu’à la racine."}},   // Finir le Chapitre III en Difficile.
  {id:"3-trialE",grp:3,g:"trialE",t:{en:"Tried by Earth",fr:"Passé par la terre"},h:{en:"Three fights in one breath, and the earth was not enough.",fr:"Trois combats d’un seul souffle, et la terre n’a pas suffi."}},   // Réussir l’Épreuve de la terre.
+ {id:"3-vine",grp:3,g:"roots",t:{en:"Let Go of the Vines",fr:"Lâche-moi les lianes"},h:{en:"The vines reach for an ankle. Never yours.",fr:"Les lianes cherchent une cheville. Pas la tienne."}},   // Phase I (les égarés) sans une liane reçue, Normal ou plus.
+ {id:"3-seed",grp:3,g:"trialE",t:{en:"Nothing Took Root",fr:"Rien n’a germé"},h:{en:"Seeds fall. None take hold of you.",fr:"Les graines tombent. Aucune ne prend sur toi."}},   // Phase III (la souche, puis le cerf) sans un semis reçu, Normal ou plus.
  {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"}],h:{en:"One by one, the spires light again.",fr:"Une à une, les flèches se rallument."}},   // Chapitres finis, dans n’importe quel ordre ; un palier de plus par nouveau chapitre.
  {id:"L-tally",grp:"L",g:"tally",tiers:[{en:"A Hundred Blows",fr:"Cent coups"},{en:"Five Hundred Blows",fr:"Cinq cents coups"},{en:"A Thousand Blows",fr:"Mille coups"},{en:"Twenty-Five Hundred Blows",fr:"Deux mille cinq cents coups"}],h:{en:"Every blow stopped leaves a mark on the lantern.",fr:"Chaque coup arrêté laisse une trace sur la lanterne."}},   // Coups bloqués ou esquivés, au total : 100, 500, 1 000, 2 500.
  {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"}],h:{en:"The same fight, without one more second to breathe.",fr:"Le même combat, sans une seconde de plus pour respirer."}},   // Chapitres finis en Difficile : 1, 2, 3 ; un palier de plus par nouveau chapitre.
  {id:"L-trials",grp:"L",g:"trials",tiers:[{en:"One Trial",fr:"Une épreuve"},{en:"Two Trials",fr:"Deux épreuves"},{en:"Three Trials",fr:"Trois épreuves"}],h:{en:"In one breath, with no going back.",fr:"D’un seul souffle, sans retour en arrière."}},   // Épreuves réussies : 1, 2, 3 ; un palier de plus par nouveau chapitre.
- {id:"P-1a",grp:"P",g:"perfect",t:{en:"On the Dot: the Bridge",fr:"Pile sur le pont"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-1b",grp:"P",g:"perfect",t:{en:"On the Dot: the Foundry",fr:"Pile à la Fonderie"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-1c",grp:"P",g:"perfect",t:{en:"On the Dot: the Belfry",fr:"Pile au Clocher"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-2a",grp:"P",g:"perfect",t:{en:"On the Dot: the Mirrors",fr:"Pile aux reflets"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-2b",grp:"P",g:"perfect",t:{en:"On the Dot: the Hold",fr:"Pile dans la cale"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-2c",grp:"P",g:"perfect",t:{en:"On the Dot: the Lighthouse",fr:"Pile au Phare"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-3a",grp:"P",g:"perfect",t:{en:"On the Dot: the Strays",fr:"Pile chez les égarés"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-3b",grp:"P",g:"perfect",t:{en:"On the Dot: the Chief",fr:"Pile face au chef"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
- {id:"P-3c",grp:"P",g:"perfect",t:{en:"On the Dot: the Stump",fr:"Pile sur la souche"},h:{en:"Ten blows stopped at the last breath, in a single fight.",fr:"Dix coups arrêtés au dernier souffle, en un seul combat."}},   // 10 parfaits dans la même phase, Normal ou plus.
  {id:"L-perfect",grp:"L",g:"perfect",tiers:[{en:"On the Beat",fr:"Pile au temps"},{en:"Split Second",fr:"À la seconde près"},{en:"Clockwork",fr:"Comme une horloge"},{en:"Time Stands Still",fr:"Le temps suspendu"}],h:{en:"Stop the blow at the last breath.",fr:"Arrête le coup au dernier souffle."}},   // Parfaits (arrêt dans la fenêtre parfaite du geste), au total : 25, 100, 250, 500.
  {id:"L-cloak",grp:"L",g:"cloak",t:{en:"Unscathed",fr:"Sans une égratignure"},h:{en:"A whole Trial, and the cloak untouched.",fr:"Toute une Épreuve, et la cape intacte."}},   // Réussir une Épreuve sans être touché (une mort ramène à la phase I).
  {id:"L-lantern",grp:"L",g:"lantern",t:{en:"The Lantern Never Wavers",fr:"La lanterne ne vacille pas"},h:{en:"A whole Trial, and not once did the lantern turn red.",fr:"Toute une Épreuve, et pas une fois la lanterne n’a rougi."}},   // Réussir une Épreuve sans un seul appui refusé.
@@ -2005,6 +2002,7 @@ LB.FEATS=[
  {id:"V-vigil",grp:"V",g:"vigil",t:{en:"Vigil",fr:"Veille"},h:{en:"Sometimes a Watcher simply watches.",fr:"Parfois, un Veilleur se contente de veiller."}},   // Laisser le hub trois minutes sans rien toucher.
  {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."}},   // Plus tard : faire sonner les six tours du hub, une fois les six chapitres sortis. D’ici là, cloche éteinte, hors de Toutes les cloches et pas encore publié sur Steam.
  {id:"V-tale",grp:"V",g:"tale",t:{en:"The Whole Tale",fr:"Toute l’histoire"},h:{en:"Some stories are best heard to the end.",fr:"Certaines histoires s’écoutent jusqu’au bout."}},   // Voir l’intro et l’outro de chaque chapitre sans les passer (rejouables depuis le menu du chapitre).
+ {id:"L-crit",grp:"L",g:"riposte",tiers:[{en:"Double Strike",fr:"Coup double"},{en:"Double Helping",fr:"Double ration"},{en:"Double or Nothing",fr:"Quitte ou double"}],h:{en:"A whole series on the beat, and the answer strikes twice.",fr:"Toute une série pile, et la réponse frappe deux fois."}},   // Contres critiques (toute la série en parfaits), au total : 1, 10, 50.
  {id:"L-allbells",grp:"L",g:"allbells",t:{en:"Every Bell",fr:"Toutes les cloches"},h:{en:"The whole carillon rings.",fr:"Le carillon entier sonne."}}    // Tous les autres hauts faits sortis. Un nouveau chapitre en ajoute : la cloche se rééteint jusqu’à ce qu’ils soient faits. Sur Steam : un palier de plus par chapitre (le succès déjà gagné reste).
 ];
 {
@@ -2019,10 +2017,10 @@ const CH={   // teintes : gravure allumée (= --lis du chapitre), repère de pou
   1:{lis:'#f3b072',num:'I',name:{en:'Chapter I · Ember Bridge',fr:'Chapitre I · Ember Bridge'},matter:'#34233c'},
   2:{lis:'#a6e3cc',num:'II',name:{en:'Chapter II · Silent Bells',fr:'Chapitre II · Silent Bells'},matter:'#1c2f33'},
   3:{lis:'#cfe7a8',num:'III',name:{en:'Chapter III · Hollow Roots',fr:'Chapitre III · Hollow Roots'},matter:'#1d2a1c'},
-  P:{lis:'#f2dfa8',mark:'perfect',name:{en:'Perfects',fr:'Parfaits'},matter:'#2a3150'},
   L:{lis:'#c9d4f0',mark:'spires',name:{en:'The long road',fr:'Longue haleine'},matter:'#2a3150'},
   V:{lis:'#d9c7a6',mark:'vigil',name:{en:'Vigils',fr:'Veillées'},matter:'#2a3150'}};
-const GROUPS=['k',1,2,3,'P','L','V'];
+const GROUPS=['k',1,2,3,'L','V'];
+const ROWS=[];GROUPS.forEach(g=>{const it=LB.FEATS.map((f,i)=>i).filter(i=>LB.FEATS[i].grp===g);for(let i=0;i<it.length;i+=9)ROWS.push({g,it:it.slice(i,i+9),first:i===0})});   // une poutre porte 9 cloches au plus : un groupe plus long continue sur une poutre de plus (repère sur la première)
 const byId=id=>LB.FEATS.find(f=>f.id===id)||null;
 const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const brush=(c,path,box,n,col,seed,ang,len,w)=>{const r=rnd(seed);c.save();c.clip(path);c.lineCap='round';
@@ -2171,11 +2169,11 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
   tRaf=requestAnimationFrame(step)}
 function mark(c,g,x,y){const C=CH[g];if(C.num)return numeral(c,C.num,x,y,C.lis);c.save();c.translate(x,y-34*.75);c.scale(.75,.75);glyph(c,C.mark);c.strokeStyle=C.lis;c.globalAlpha=.75;c.lineWidth=1.6;c.lineJoin='round';c.lineCap='round';c.stroke();c.restore()}
 function hall(cv,info){const cx=cv.getContext('2d'),SL=[],sw={};let sel=-1,raf=0,scale=1,dpr=1,bg=null,st=read(),on=false;
-  GROUPS.forEach((g,gi)=>{const it=LB.FEATS.map((f,i)=>i).filter(i=>LB.FEATS[i].grp===g),off=(9-it.length)*MT.dx/2;
+  ROWS.forEach((R,gi)=>{const it=R.it,off=(9-it.length)*MT.dx/2;
     it.forEach((fi,j)=>SL.push({fi,x:MT.x0+off+j*MT.dx,y:MT.top+gi*MT.row+MT.hang}))});
-  const H=MT.top+(GROUPS.length-1)*MT.row+MT.hang+68;
+  const H=MT.top+(ROWS.length-1)*MT.row+MT.hang+68;
   function frame(c){post(c,MT.posts[0],6,H-4);post(c,MT.posts[1],6,H-4);
-    GROUPS.forEach((g,gi)=>{const y=MT.top+gi*MT.row;beam(c,MT.posts[0]-8,MT.posts[1]+8,y);mark(c,g,MT.x0+4*MT.dx,y-15)})}
+    ROWS.forEach((R,gi)=>{const y=MT.top+gi*MT.row;beam(c,MT.posts[0]-8,MT.posts[1]+8,y);if(R.first)mark(c,R.g,MT.x0+4*MT.dx,y-15)})}
   function layout(){const r=cv.getBoundingClientRect();if(!(r.width>0))return;dpr=LB.dpr;scale=r.width/MT.W;
     cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/MT.W*dpr);bg=LB.cacheLayer(MT.W,H,frame,{k:dpr*scale});draw(performance.now())}
   function draw(now){if(!on)return;const c=cx;c.setTransform(dpr*scale,0,0,dpr*scale,0,0);c.clearRect(0,0,MT.W,H);if(bg)c.drawImage(bg,0,0,MT.W,H);
@@ -2200,11 +2198,11 @@ function hall(cv,info){const cx=cv.getContext('2d'),SL=[],sw={};let sel=-1,raf=0
     count(){const s=read();return{got:LB.FEATS.reduce((n,f)=>n+tiersOf(f,s),0),all:LB.FEATS.reduce((n,f)=>n+(f.tiers?f.tiers.length:1),0)}}}}
 const CHAPS=[1,2,3];   // chapitres sortis
 const CHF={1:{end:'1-flame',hard:'1-horns',trial:'1-trialF'},2:{end:'2-tower',hard:'2-jelly',trial:'2-trialW'},3:{end:'3-antlers',hard:'3-roots',trial:'3-trialE'}};   // fin, fin en Difficile, Épreuve ; l'Épreuve du Chapitre III n'existe pas encore
-const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible']],'1:3':[['1-bell']],
-  '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[],
-  '3:1':[['3-nine']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump']]};
-const CNT={tally:[100,500,1000,2500],perf:[25,100,250,500],pf:10,streak:50,relit:20};   // coups arrêtés (paliers), série d'affilée, défaites avant la victoire
-const RUN={help:false,ch:0,pf:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,fell3:false};
+const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible'],['1-wave','wave']],'1:3':[['1-bell'],['1-whip','whip']],
+  '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[['2-beam','beam','lbeam']],
+  '3:1':[['3-nine'],['3-vine','liane']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump'],['3-seed','semis']]};
+const CNT={tally:[100,500,1000,2500],perf:[25,100,250,500],crit:[1,10,50],streak:50,relit:20};   // coups arrêtés (paliers), série d'affilée, défaites avant la victoire
+const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
 const flag=k=>{const s=read();if(s.n[k]!==1){s.n[k]=1;save(s)}};
 const flags=p=>{const n=read().n;return CHAPS.filter(c=>n[p+c]===1).length};
@@ -2225,10 +2223,10 @@ LB.feats={MT,NT,
   gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
     const t=LB.feats.add('tally',1),i=CNT.tally.indexOf(t);if(i>=0)LB.feats.unlock('L-tally',i+1);
     if(RUN.dk!=='easy'&&++RUN.streak>=CNT.streak)LB.feats.unlock('V-series')},
-  phase(chap,n,o){o=o||{};RUN.ch=chap;RUN.help=helpOn();RUN.pf=0;RUN.ph=n;RUN.dk=o.dk||'normal';RUN.trial=!!o.trial;RUN.hits=0;RUN.kinds={};if(n===1){RUN.runHits=0;RUN.denied=0}},
+  phase(chap,n,o){o=o||{};RUN.ch=chap;RUN.help=helpOn();RUN.ph=n;RUN.dk=o.dk||'normal';RUN.trial=!!o.trial;RUN.hits=0;RUN.kinds={};if(n===1){RUN.runHits=0;RUN.denied=0}},
   newRun(){RUN.fell3=false},   // nouvelle partie choisie dans le menu (pas un « Recommencer » d'Épreuve) : « Revenant » repart de zéro
-  perfect(){const t=LB.feats.add('perfects',1),i=CNT.perf.indexOf(t);if(i>=0)LB.feats.unlock('L-perfect',i+1);
-    if(RUN.dk!=='easy'&&RUN.ch&&++RUN.pf===CNT.pf)LB.feats.unlock('P-'+RUN.ch+'abc'[RUN.ph-1])},
+  perfect(){const t=LB.feats.add('perfects',1),i=CNT.perf.indexOf(t);if(i>=0)LB.feats.unlock('L-perfect',i+1);},
+  crit(){const t=LB.feats.add('crits',1),i=CNT.crit.indexOf(t);if(i>=0)LB.feats.unlock('L-crit',i+1)},   // contre critique réussi (2 PV retirés)
   hit(kind){RUN.hits++;RUN.runHits++;RUN.streak=0;if(kind)RUN.kinds[kind]=(RUN.kinds[kind]||0)+1},
   spoil(kind){if(kind)RUN.kinds[kind]=(RUN.kinds[kind]||0)+1},
   hits(){return RUN.hits},

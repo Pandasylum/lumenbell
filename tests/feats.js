@@ -23,6 +23,15 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   fresh();F.phase(1,3,{dk:'easy'});F.won(1,3,{hp:6});F.phase(1,1,{dk:'hard'});F.won(1,1,{hp:3});ck(!got('1-grown'),'grand garçon : 2 phases sur 3');
   F.phase(1,2,{dk:'normal'});LB.help.enable();F.won(1,2,{hp:4});ck(!got('1-grown'),'grand garçon : aide allumée en plein essai, ne compte pas');
   LB.store.set(LB.key('help'),'0');LB.help.mount();LB.help.use({});F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:4});ck(got('1-grown'),'grand garçon : 3 phases acquises (en réessayant)');
+  // sorts par phase (Normal ou Difficile, jamais Facile) et critiques cumulés
+  fresh();F.phase(1,2,{dk:'normal'});F.hit('rock');F.won(1,2,{hp:3});ck(got('1-wave')&&!got('1-crucible'),'Fonderie : un rocher ruine Pas même roussi, pas Pas de vague');
+  fresh();F.phase(1,2,{dk:'hard'});F.hit('wave');F.won(1,2,{hp:3});ck(!got('1-wave'),'Fonderie : une vague ruine Pas de vague');
+  fresh();F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:4});ck(got('1-whip'),'Clocher propre : le fouet claque dans le vide');
+  fresh();F.phase(2,3,{dk:'hard'});F.hit('lbeam');F.won(2,3,{hp:3});ck(!got('2-beam'),'Phare : un faisceau ruine Hors du faisceau');
+  fresh();F.phase(3,1,{dk:'normal'});F.hit('liane');F.won(3,1,{hp:3});ck(!got('3-vine'),'C3 : une liane ruine Lâche-moi les lianes');
+  fresh();F.phase(3,3,{dk:'easy'});F.won(3,3,{hp:6});ck(!got('3-seed'),'Facile : pas de haut fait de sort');
+  fresh();F.phase(3,3,{dk:'normal'});F.hit('ronce');F.won(3,3,{hp:4});ck(got('3-seed'),'C3 souche : un autre sort ne ruine pas Rien n’a germé');
+  fresh();F.crit();ck(got('L-crit')===1,'1er critique : Coup double');for(let i=0;i<9;i++)F.crit();ck(got('L-crit')===2,'10 critiques : Double ration');for(let i=0;i<40;i++)F.crit();ck(got('L-crit')===3,'50 critiques : Quitte ou double');
   fresh();F.phase(2,1,{dk:'normal'});F.spoil('fooled');F.won(2,1,{hp:4});ck(!got('2-eye'),'Pas dupe : un reflet esquivé la ruine');
   fresh();F.phase(2,1,{dk:'normal'});F.hit('orb');F.won(2,1,{hp:3});ck(got('2-eye'),'Pas dupe : un coup reçu ne la ruine pas');
   fresh();F.phase(2,2,{dk:'normal'});F.hit('wave');F.won(2,2,{hp:3});ck(!got('2-nowet')&&!got('2-harpoon'),'une vague ruine Même pas mouillé et Pas une tache de rouille');
@@ -43,10 +52,6 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   F.gesture('still');ck(n('tally')===100,'un reflet laissé passer ne compte pas');ck(got('k-mirror'),'… mais il valide sa compétence');
   F.add('tally',399);F.gesture('dodge');ck(got('L-tally')===2,'500 coups : palier 2');F.add('tally',499);F.gesture('hold');ck(got('L-tally')===3,'1 000 coups : palier 3');F.add('tally',1499);F.gesture('block');ck(got('L-tally')===4,'2 500 coups : palier 4');
   // parfaits : cumulatif (25 / 100 / 250 / 500), 10 dans la même phase (Normal ou plus), dégâts du critique plafonnés au seuil de rage
-  fresh();F.phase(1,1,{dk:'normal'});for(let i=0;i<9;i++)F.perfect();ck(!got('P-1a')&&n('perfects')===9,'9 parfaits : pas encore Pile sur le pont');F.perfect();ck(got('P-1a')&&!got('P-1b'),'10 parfaits dans la phase : Pile sur le pont seulement');
-  fresh();F.phase(3,2,{dk:'hard'});for(let i=0;i<10;i++)F.perfect();ck(got('P-3b'),'Difficile compte : Pile face au chef');
-  fresh();F.phase(2,3,{dk:'easy'});for(let i=0;i<10;i++)F.perfect();ck(!got('P-2c'),'Facile : pas de haut fait de phase');
-  fresh();F.phase(1,2,{dk:'normal'});for(let i=0;i<6;i++)F.perfect();F.phase(1,2,{dk:'normal'});for(let i=0;i<6;i++)F.perfect();ck(!got('P-1b'),'un nouvel essai remet les parfaits de la phase à zéro');
   fresh();F.phase(1,1,{dk:'normal'});for(let i=0;i<25;i++)F.perfect();ck(got('L-perfect')===1,'25 parfaits : palier 1');F.add('perfects',74);F.perfect();ck(got('L-perfect')===2,'100 parfaits : palier 2');
   F.add('perfects',149);F.perfect();F.add('perfects',249);F.perfect();ck(got('L-perfect')===4,'500 parfaits : palier 4');
   ck(LB.perfSeries(3,3)&&!LB.perfSeries(3,2)&&!LB.perfSeries(0,0),'critique = série entière parfaite');

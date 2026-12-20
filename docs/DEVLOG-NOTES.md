@@ -277,3 +277,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
 - Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
 - Nouveau haut fait « Je suis un grand garçon » (Chapitre I) : gagner le pont, la Fonderie et le Clocher sans aide visuelle, dans l'ordre et le mode qu'on veut ; chaque phase reste acquise.
+- Hauts faits : 5 « sans tel sort » (Fonderie, Clocher, Phare, égarés C3, souche C3) et « Coup double » (contres critiques 1/10/50) ; les « Pile… » par phase disparaissent.
