@@ -24,7 +24,8 @@ const DV_T={
   sway:[[.37,.29,4.6,2.2],[.43,.31,6.4,2.8]],lianes:[[150,0,210],[566,0,150],[826,0,120],[330,0,96],[42,0,250]],
   owl:{x:203,y:163,blink:4.3,turn:.23,out:1.5,away:6.5,back:1.4},
   herbe:{f:1.1,amp:.16},mare:{n:4,v:7},luc:1,feuilles:7,pous:30,
-  berceuse:1.8,pas:.45,cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},
+  berceuse:1.8,pas:.45,cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76],box:[-80,-132,68,16]},   /* box : rectangle du villageois à l'échelle 1 (x0, y0, x1, y1 ; aura comprise) */
+
   ph:{1:{vent:1,brume:1,feuilles:1,nuage:1},2:{vent:1.7,brume:1.35,feuilles:2.2,nuage:1.5},3:{vent:1.3,brume:1.6,feuilles:1.4,nuage:1.9}},
   voile:[[700,392,680,250,.62,5],[560,270,380,400,.5,-4],[500,330,300,300,.4,3],[830,430,560,150,.5,7],[690,476,820,96,.5,-6],[640,452,560,70,.4,4]]};   /* phase III : brume pâle levée derrière la souche et le cerf, pour qu'ils se détachent (x, y, largeur, hauteur, opacité, dérive en px) */
 const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
@@ -303,13 +304,31 @@ function oiseaux(c,K,t,col){const tt=t%K.every;if(tt>=K.dur)return;const k=tt/K.
   for(let i=0;i<K.n;i++){const x=bx-dir*(i*13+(i%2)*5),y=by+((i*7)%11-5)*1.6+Math.sin(t*1.3+i)*2,z=K.size*(.8+(i%3)*.15),a=.25+.5*Math.sin(t*K.flap+i*1.7);
     c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.1,x,y);c.quadraticCurveTo(x+z*.4,y-z*.1,x+z,y-z*a);c.stroke()}}
 let vOff=null,vCtx=null;
-function cortege(c,t){const C=DV_T.cort;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}
+/* chaque villageois est peint déjà retourné dans son tampon, et seul le rectangle qui le contient (DV_T.cort.box, à l'échelle s) est effacé, teinté et posé :
+   même image, sans copie retournée de tout le tampon */
+let vBox=[0,0,240,240];
+function cortege(c,t){const C=DV_T.cort,X=C.box;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}
   for(let i=0;i<C.n;i++){const u=((t*C.v+i/C.n)%1),y=C.y0+(GY+2-C.y0)*u,s=C.s0+C.ds*(y-GY),v=(y-GY)/(C.y0-GY),a=gx(300,y),b=gx(600,y),x=a+(b-a)*C.lane[i%C.lane.length];
-    vCtx.setTransform(1,0,0,1,0,0);vCtx.clearRect(0,0,240,240);vCtx.save();vCtx.translate(120,220);villageois(vCtx,0,0,s,t+i*2,{ph:t*4+i*1.3,k:i});vCtx.restore();
-    vCtx.globalCompositeOperation='source-atop';vCtx.fillStyle='rgba(56,84,68,'+(.62*(1-clp(v,0,1)))+')';vCtx.fillRect(0,0,240,240);vCtx.globalCompositeOperation='source-over';
-    c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*7);c.translate(x,y);c.scale(-1,1);c.drawImage(vOff,-120,-220);c.restore()}}
+    const x0=Math.max(0,Math.floor(120-X[2]*s)-2),x1=Math.min(240,Math.ceil(120-X[0]*s)+2),y0=Math.max(0,Math.floor(220+X[1]*s)-2),y1=Math.min(240,Math.ceil(220+X[3]*s)+2),bw=x1-x0,bh=y1-y0;
+    vCtx.setTransform(1,0,0,1,0,0);vCtx.clearRect(vBox[0],vBox[1],vBox[2],vBox[3]);vCtx.clearRect(x0,y0,bw,bh);vBox=[x0,y0,bw,bh];
+    vCtx.save();vCtx.translate(120,220);vCtx.scale(-1,1);villageois(vCtx,0,0,s,t+i*2,{ph:t*4+i*1.3,k:i});vCtx.restore();
+    vCtx.globalCompositeOperation='source-atop';vCtx.fillStyle='rgba(56,84,68,'+(.62*(1-clp(v,0,1)))+')';vCtx.fillRect(x0,y0,bw,bh);vCtx.globalCompositeOperation='source-over';
+    c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*7);c.translate(x,y);c.drawImage(vOff,x0,y0,bw,bh,x0-120,y0-220,bw,bh);c.restore()}}
 const TUFTS=(()=>{const r=rn(611),V=[];[[118,470],[340,492],[540,500],[610,462],[820,506],[468,448],[172,446],[700,524],[400,528],[868,478]].forEach(([x,y])=>V.push({x,y,n:5+(r()*3|0),ph:r()*6,k:.8+r()*.5}));return V})();
 const CANDLES=[[872,452],[896,446],[921,449],[944,455],[858,466],[934,470],[905,462]],HOLLOW=[910,436];
+
+/* ---------- calques fixes posés pixel pour pixel (planche boss-pre-rendus, 20 déc.) ----------
+   Sur l'arène (#c), sans zoom ni secousse, les calques fixes (ciel, bois, tour et arbres, sol) sont peints une fois à la finesse exacte de l'écran
+   et posés tels quels (copie sans rééchantillonnage) ; sinon, les calques d'avant (DEC_T.k) comme avant. Libérés hors des combats (LB.mem). */
+const DEVL={on:true,m:{}};
+LB.mem.set('c3-devl',{uses:['p1','p2','p3'],free:()=>{for(const k in DEVL.m)LB.mem.zero(DEVL.m[k].e);DEVL.m={}}});
+function dev(c,key,clip,paint){if(!DEVL.on||!c.canvas||c.canvas!==LB.$('c'))return false;const m=c.getTransform();if(Math.abs(m.b)>1e-9||Math.abs(m.c)>1e-9)return false;
+  const cv=c.canvas,cw=LB.ailes.rw(cv),ch=cv.height,ex=m.e+(LB.ailes.E||0)*cv.width/W,ey=m.f,rx=Math.round(ex),ry=Math.round(ey);
+  if(Math.abs(ex-rx)>1e-3||Math.abs(ey-ry)>1e-3)return false;
+  LB.mem.use('c3-devl');const sig=m.a+','+m.d+','+cw+','+ch;let D=DEVL.m[key];
+  if(!D||D.sig!==sig){if(D)LB.mem.zero(D.e);const e=document.createElement('canvas');e.width=cw;e.height=ch;const x=e.getContext('2d');x.setTransform(m.a,0,0,m.d,rx,ry);
+    x.beginPath();x.rect(clip[0],clip[1],clip[2],clip[3]);x.clip();paint(x);D=DEVL.m[key]={e,sig,rx,ry}}
+  c.save();LB.ailes.raw(c);c.drawImage(D.e,rx-D.rx,ry-D.ry);c.restore();return true}
 
 /* ---------- une image ---------- */
 let rmV=false,rmAt=-1e9;
@@ -317,7 +336,7 @@ function draw(c,t,o){o=o||{};if(!L)build();lastT=t;const nb=!!o.noBoss,ph=(typeo
   const now=performance.now();if(now-rmAt>1000){rmAt=now;rmV=!!(LB.motion&&LB.motion.reduced())}if(rmV)t=0;   /* mouvement réduit : le décor se fige (la cloche et les scènes gardent leur horloge) */
   const m=c.getTransform(),zoom=c.canvas&&c.canvas.width?m.a/(c.canvas.width/W):1,live=zoom>DEC_T.zoom;
   const can=(n,x,y)=>{if(live){c.save();c.translate(x,y);DX.paintCanopy(c,n);c.restore()}else c.drawImage(L.can[n],x-20,y,W+40,230)};
-  if(live){paintSky(c);paintFar(c)}else c.drawImage(L.sky,0,0,W,H);   /* ciel, lune, crêtes et village : un seul calque (les nuages passent au-dessus des crêtes) */
+  if(live){paintSky(c);paintFar(c)}else if(!dev(c,'sky',[XL,0,XW,H],x=>{paintSky(x);paintFar(x)}))c.drawImage(L.sky,0,0,W,H);   /* ciel, lune, crêtes et village : un seul calque (les nuages passent au-dessus des crêtes) */
   /* étoiles qui scintillent, nuages mats devant la lune, vol d'oiseaux */
   const rs=rn(7);for(let i=0;i<DV_T.stars.n;i++){const x=40+XL+rs()*(880+2*AX),y=14+rs()*150,f=DV_T.stars.f[0]+rs()*(DV_T.stars.f[1]-DV_T.stars.f[0]),a=.35+.65*Math.pow(.5+.5*Math.sin(t*f+i*2.1),2);if(Math.hypot(x-MOON[0],y-MOON[1])<MOON[2]+20)continue;c.fillStyle='rgba(236,240,214,'+a+')';c.fillRect(x-.5,y-2,1,4);c.fillRect(x-2,y-.5,4,1)}
   DV_T.clouds.forEach(([y,w,sp,a,k],i)=>{const h=w*.3,span=W+2*AX+w*1.4,x=span-((i*span*.37+t*sp*PH.nuage)%span)-w*1.2-AX;c.globalAlpha=Math.min(.85,a*(.8+.2*PH.nuage));c.drawImage(L.nu[k],x,y-h*.6,w,h)});c.globalAlpha=1;
@@ -329,10 +348,10 @@ function draw(c,t,o){o=o||{};if(!L)build();lastT=t;const nb=!!o.noBoss,ph=(typeo
   mist(c,t,1,PH.brume);
   const sw=DV_T.sway,v=PH.vent;
   can(0,Math.sin(t*sw[0][0]*v)*sw[0][2]*v,Math.sin(t*sw[0][1]*v)*sw[0][3]*v);
-  if(live){paintWoodA(c);paintWoodB(c)}else c.drawImage(L.wood,0,0,W,F2);mist(c,t,2,PH.brume);
+  if(live){paintWoodA(c);paintWoodB(c)}else if(!dev(c,'wood',[XL,0,XW,F2],x=>{paintWoodA(x);paintWoodB(x)}))c.drawImage(L.wood,0,0,W,F2);mist(c,t,2,PH.brume);
   if(o.back)o.back(c,tr);
   if(nb){if(live)paintTrees(c);else c.drawImage(VAR('midNB','c3-nb',()=>LB.ailes.layer(W,H,cc=>paintTrees(cc),{k:DEC_T.k})),0,0,W,H)}
-  else{const brk=!!o.branch;if(live){paintTower(c);paintTrees(c,brk)}else c.drawImage(brk?VAR('midBr','c3-br',()=>LB.ailes.layer(W,H,cc=>{paintTower(cc);paintTrees(cc,true)},{k:DEC_T.k})):L.mid,0,0,W,H);
+  else{const brk=!!o.branch;if(live){paintTower(c);paintTrees(c,brk)}else if(!dev(c,brk?'midBr':'mid',[XL,0,XW,H],x=>{paintTower(x);paintTrees(x,brk)}))c.drawImage(brk?VAR('midBr','c3-br',()=>LB.ailes.layer(W,H,cc=>{paintTower(cc);paintTrees(cc,true)},{k:DEC_T.k})):L.mid,0,0,W,H);
     if(brk)o.branch(c,tr);DX.bell2(c,tr);
     const b=Math.pow(.5+.5*Math.sin(t*TAU/DV_T.berceuse),2);c.fillStyle='rgba(185,207,90,'+((ph===3?.1:.05)+.06*b)+')';c.fill(NICHE)}
   hibou(c,rmV?ringT+DV_T.owl.away+DV_T.owl.back+1:tr);
@@ -342,7 +361,7 @@ function draw(c,t,o){o=o||{};if(!L)build();lastT=t;const nb=!!o.noBoss,ph=(typeo
     c.strokeStyle=RIM(.18);c.lineWidth=1;c.beginPath();pts.forEach((p,q)=>{const w=(13-q*1.1)/2*(i>2?.6:1),X2=p[0]+(x<MOON[0]?w:-w);q?c.lineTo(X2,p[1]):c.moveTo(X2,p[1])});c.stroke()});
   can(1,Math.sin(t*sw[1][0]*v+1.3)*sw[1][2]*v,Math.sin(t*sw[1][1]*v+.7)*sw[1][3]*v);
   /* le sol */
-  c.drawImage(nb?VAR('groundNB','c3-nb',()=>gLay(cc=>paintGround(cc,true))):L.ground,0,G0,W,H-G0);   /* le sol reste un calque, même en gros plan (trop de pierres pour une image) */
+  if(nb||!dev(c,'ground',[XL,G0,XW,H-G0],x=>paintGround(x)))c.drawImage(nb?VAR('groundNB','c3-nb',()=>gLay(cc=>paintGround(cc,true))):L.ground,0,G0,W,H-G0);   /* le sol reste un calque, même en gros plan (trop de pierres pour une image) */
   if(ph===3&&!nb){c.drawImage(VAR('heave','c3-br',()=>gLay(paintHeave)),0,G0,W,H-G0);
     const pu=Math.pow(.5+.5*Math.sin(t*TAU/DV_T.pas),3);c.lineCap='round';CRACKS.forEach((P,i)=>line(c,P.slice(0,4),'rgba('+PAL.vein+','+(.1+.3*Math.pow(.5+.5*Math.sin(t*TAU/DV_T.pas-i*.5),3))+')',1.2))}
   /* veines des racines, au pas de la berceuse */
@@ -367,4 +386,4 @@ function draw(c,t,o){o=o||{};if(!L)build();lastT=t;const nb=!!o.noBoss,ph=(typeo
   if(!o.noVig)DEC.front(c);
   return GY}
 const NICHE=nichePath();
-return{draw,ring:a=>{if(a&&a.length&&Math.min.apply(null,a.filter(u=>u>=0).concat([9]))<.08&&lastT-ringT>DV_T.owl.away+DV_T.owl.back)ringT=lastT},T:DV_T}})();
+return{DEVL,draw,ring:a=>{if(a&&a.length&&Math.min.apply(null,a.filter(u=>u>=0).concat([9]))<.08&&lastT-ringT>DV_T.owl.away+DV_T.owl.back)ringT=lastT},T:DV_T}})();
