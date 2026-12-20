@@ -4,7 +4,9 @@ const TAU=6.2832,FOG=[30,58,44];let HZ=0;
 const RN=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const beat=t=>Math.pow(.5+.5*Math.sin(t*Math.PI*2/.45),3);
 /* brume : mélange de toute couleur vers le vert profond (profondeur des rangées) */
-function mx(c){if(!HZ||!c)return c;let r,g,b,a=1,m;
+const MXC=new Map();   /* mx mémorisé par (brume, couleur) : même résultat, sans relire la couleur à chaque tracé */
+function mx(c){if(!HZ||!c||typeof c!=='string')return c;const key=HZ+'|'+c;let v=MXC.get(key);if(v===undefined){v=mx0(c);if(MXC.size>4000)MXC.clear();MXC.set(key,v)}return v}
+function mx0(c){let r,g,b,a=1,m;
   if(c[0]==='#'){const n=c.length===4?c.replace(/./g,(d,i)=>i?d+d:'#'):c;r=parseInt(n.slice(1,3),16);g=parseInt(n.slice(3,5),16);b=parseInt(n.slice(5,7),16)}
   else if((m=c.match(/rgba?\(([^)]+)\)/))){const p=m[1].split(',');r=+p[0];g=+p[1];b=+p[2];if(p.length>3)a=+p[3]}else return c;
   const h=HZ;return'rgba('+Math.round(r+(FOG[0]-r)*h)+','+Math.round(g+(FOG[1]-g)*h)+','+Math.round(b+(FOG[2]-b)*h)+','+a+')'}
