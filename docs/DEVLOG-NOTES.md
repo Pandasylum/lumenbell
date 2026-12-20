@@ -287,3 +287,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Les boss se lisent d'une seule pièce : plus de liserés aux jointures du Colosse, qui bouge aussi le haut du corps en arrivant ; la souche et le cerf du C3 sont plus clairs, et la souche sort d'un sol qui se fend et s'écarte.
 - Textes C2 : intro 2 et 3, défaite de la salle des reflets et carte de la cale réécrites (le phare guidait les navires, les pêcheurs ont tiré leurs barques, la cale est coincée sous le Phare).
 - Textes C3 : cinématiques d'intro et d'outro et cartes des 3 phases réécrites (la tour porte chance, les égarés suivent le chef, la souche veillait avant le village, le Sonneur chante ce que le village répète).
+- Les combats contre l'Ancien de rouille et contre le chef du Chapitre III sont plus fluides, surtout sur téléphone : même dessin, peint une fois puis seulement posé.
