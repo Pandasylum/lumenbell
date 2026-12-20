@@ -104,7 +104,7 @@ jobs:
           grep -n 'versionName' android/app/build.gradle
           grep -n 'versionCode' android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's|<activity|<activity android:screenOrientation="sensorLandscape"|' $M
+          sed -i 's|<activity|<activity android:screenOrientation="landscape"|' $M
           sed -i 's|android:allowBackup="true"|android:allowBackup="false"|' $M
           sed -i 's|<application|<application android:usesCleartextTraffic="false"|' $M
           grep -n 'allowBackup\|usesCleartext' $M
