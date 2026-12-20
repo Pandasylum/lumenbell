@@ -69,7 +69,7 @@ function press(){
    d'activer l'aide visuelle (LB.help, décision n° 3 du 28 octobre). */
 function deathCard(o){
   if(RUN.on){o.go=_('Start over from Phase I','Reprendre à la phase I');o.desc+=_(' In the trial, one death sends you back to the very beginning, at full health.'," Dans l'épreuve, une mort te renvoie au tout début, en pleine forme.");return o}
-  if(LB.help.defeat(DIFF.easy)){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
+  if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
 function showEnd(){

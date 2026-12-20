@@ -276,3 +276,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Un blocage ou une esquive parfaits se sentent enfin : l'image se fige, une étoile blanche éclate, un tintement sonne, et un éclat reste en l'air.
 - Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
 - Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
+- Le mode Facile pardonne plus : après un appui raté, le Veilleur se remet plus vite, et la garde tient plus longtemps. Le Phare et les boss du Chapitre III enchaînent moins de coups à la file, et le jeu propose l'aide visuelle après chaque défaite.

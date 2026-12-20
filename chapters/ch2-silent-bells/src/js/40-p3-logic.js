@@ -62,8 +62,9 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
    in the series (s from the first; Hard: a fourth, off the beat); blows = knells of the held bell; sonic = waves (n, shrink 1 = constant pace); glas = knells; sig = Hard signature.
    Fatigue of the hold (FATIGUE below, max = fatMax); rest = s without guard once the dome bursts. */
 /* ring = rings of the tower thrown in Part 2 [before, after the first rage]; storm = rings fired by the side lanterns in the bell storm (Part 2): number of elements only, the rhythm stays Normal's (decision of 1 Dec 2026: Easy 3 and 3, too many before) */
+/* Facile : moins de coups rapides dans un sort (anneaux 2, tempête 2, pluie 4, onde 2-3), rythme du Normal (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
 const PHARE_DIFF={
-  easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,rest:.6},
+  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
   normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
   hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 /* COMBOS of the Phare (decision of 17 Nov 2026, docs/decisions/2026-11-17-phare-c2-equilibrage.md): size of the series of spells (one counter each) per difficulty, part (1 = form I, 2 = form II)
