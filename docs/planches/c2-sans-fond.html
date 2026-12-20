@@ -5671,11 +5671,11 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   pieces(c,sans,{x:TX,y:G-278,r:31*(1+.04*Math.sin(t*1.3)),t,o:.62+(s.gueule?s.gueule(t):0)});
   tourne(c,LQ.th);
   const nuit=s.nuit?s.nuit(t):0;
-  TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});
+  const brins=()=>TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});const brinsApres=SFP.fix&&!nuit;if(!brinsApres)brins();
   LQ.forEach((q,i)=>{if(q.z>=-.08){if(q.z>.5)joug(q);mettre(c,i?PC.epR:PC.epL,q)}});
   if(nuit>0)pleinCadre(c,`rgba(0,4,9,${.72*nuit})`);   // voile de la Nuit en repère écran : la tour est décalée (LX, GY, ACT_DY) et l'écran tremble, un rectangle du repère maquette laissait une bande nue en haut et à gauche
   const bas=s.baisse?.65*s.baisse():0;   // la tour baisse d'un cran quand une lampe est éteinte par le contre (planche C2 P3)
-  poseRogne(c,FENS,(1-nuit)*(1-bas));LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,(1-nuit)*(1-bas*.5))});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit)*(1-bas));
+  poseRogne(c,FENS,(1-nuit)*(1-bas));if(brinsApres)brins();LQ.forEach((q,i)=>{if(q.z>=-.08&&!(s.eteinte&&s.eteinte(t,i)))oeil(c,q,(1-nuit)*(1-bas*.5))});gl(c,TX,G-280,112,'111,240,255',.34*(1-nuit)*(1-bas));
   const u=(t/1.6)%1;if(!nuit){c.save();c.globalAlpha=Math.sin(Math.PI*u)*.75;c.fillStyle='#eafeff';c.fillRect(TX-22+44*u-2,G-306,4,44);c.restore()}
   for(const[h,x,y]of ROUILLES)rouille(c,x,y,S01(t%4.8,h+.14,.6))}
 
@@ -8704,7 +8704,7 @@ var SFP=window.SFP={fix:true,sort:null};
    Avant = le jeu actuel ; Après = la Sans-Fond refaite (apres.js, drapeau SFP.fix). Bascule libre en plein combat.
    Les boutons de sort font rejouer en boucle un seul sort de la forme II (temps du jeu inchangés) ; « Au hasard » rend la main au jeu. */
 (function(){
-  const VER='v3';let immortel=true,run=0;
+  const VER='v4';let immortel=true,run=0;
   const SORTS=[['','Au hasard'],['cross','Faisceaux'],['ring','Anneaux'],['moon','Ancre'],['trap','Cloches'],['shard','Éclat'],['reform','Recomposition'],['storm','Tempête'],['gulf','Gouffre'],['rain','Ronde'],['glas','Glas']];
   const bar=document.createElement('div');bar.id='sfBar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="1">Forme I</button><button data-m="2">Forme II</button><button data-m="n">Naissance</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div><div class="s">'+SORTS.map(([k,l])=>'<button data-s="'+k+'"'+(k?'':' class="on"')+'>'+l+'</button>').join('')+'</div>';

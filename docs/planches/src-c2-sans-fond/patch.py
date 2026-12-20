@@ -11,3 +11,7 @@ rep("if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}",
     "if(SFP.sort){const m={ring:()=>ring(Q.ring[1]),moon,trap,cross:()=>cross(),shard:burstOut,reform,storm,gulf,rain:bellRain,glas};m[SFP.sort]();T.spell=sp;if(SFP.sort==='gulf')T.rage=1;if(SFP.sort==='rain')T.rage=2;return T}\n  if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}")
 # le Gouffre (rage 1) et les cloches recrachées : la gueule de la Sans-Fond elle-même, distendue (plus de disque à couronnes de dents)
 rep("function gueule(c,t,r,a){if(a<=0||r<3)return;","function gueule(c,t,r,a){if(a<=0||r<3)return;if(SFP.fix)return SFP.gouffre(c,t,r,a,IM_());")
+# forme I : les tentacules qui ceinturent la tour passent par-dessus ses fenêtres (sauf pendant la Nuit, où l'ordre du jeu reste)
+rep("TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});",
+    "const brins=()=>TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});const brinsApres=SFP.fix&&!nuit;if(!brinsApres)brins();")
+rep("poseRogne(c,FENS,(1-nuit)*(1-bas));","poseRogne(c,FENS,(1-nuit)*(1-bas));if(brinsApres)brins();")
