@@ -49,7 +49,7 @@ function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=fals
 function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
-  if(!tr&&LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à la 3e défaite en Facile, proposer l'aide visuelle */
+  if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à chaque défaite sans aide (Facile, Normal), proposer l'aide visuelle */
   showCard(o)}
 /* fin de phase : la I mène à la II (comme au C2, « Continuer ») tant que la II est ouverte ; sinon retour au menu */
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;
@@ -66,7 +66,7 @@ function victory(){LB.menu.update();
 /* fin de la phase III : l'outro du chapitre (80-cine.js), puis le menu */
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
 /* entrée dans une phase : PV du Veilleur soignés selon la règle commune (LB.healFor), cinématique d'entrée obligatoire la première fois */
-function enterPhase(n,o){o=o||{};LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
+function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}

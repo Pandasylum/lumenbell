@@ -67,7 +67,7 @@ const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.9
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
   for(let i=0;i<5;i++){L['1:in'].push([.3+.8*(i+1),'step']);L['1:in'].push([.33+.8*(i+1),'chainStep'])}
   for(let j=0;j<9;j++)L['1:out'].push([3.3+j*.17,'chunk']);
-  /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 41-beacon-da.js) ; ajoutés au premier son de la scène (cineSfx) */
+  /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 42-p3-da.js) ; ajoutés au premier son de la scène (cineSfx) */
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
 CINE_V.die.order.forEach((si,o)=>CSFX['2:out'].push([CINE_V.die.t+o*CINE_V.die.step,o%2?'glints':'crackGlass']));   // la Voix meurt : chaque miroir qui s'éteint a son éclat (avant, le silence)
@@ -78,18 +78,11 @@ const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10
 function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
-  cineSfx(t,ph+':'+k);
+  cineSfx(ph===2&&k==='in'?CV.tm(t):t,ph+':'+k);   /* entrée de la Voix : les sons suivent le temps de la maquette (l'approche dans la glace s'y insère) */
   /* ===== Voice (shown as Phase I) ===== */
   if(ph===2&&k==='in'){
-    // maquette A13: the hall's mirrors light up one after the other, ten fragments gather into the great mirror, violet cracks, it bursts, the Voice unfolds
-    const vp=voicePos(0),B=CINE_V.birth,fp=CV.facePos(CV.pose('in',B.t),vp),ox=vp.x-684,oy=(vp.y+VOICE_ART.oy-95*VOICE_ART.s)-122;
-    CV.lagSnap(t,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
-    fadeAll(.8*(1-clamp((t-2.4)/1.2,0,1)));
-    if(t<CINE_V.born.go+CINE_V.born.goD)CV.mirrorBirth(t,ox,oy);
-    CV.birthFx(t,ox,oy);
-    if(t>=B.t){if(once('b')){burst(vp.x,fp.y,60,'#e2d2ff',8,1.3,.12);S.shake=8}
-      const app=CV.sm(CV.sg(t,B.t,B.d)),P=CV.pose('in',t),kk=B.from+(1-B.from)*app;
-      S.vPose=P;ctx.save();ctx.translate(vp.x,vp.y+18);ctx.scale(kk,kk);ctx.translate(-vp.x,-(vp.y+18));drawVoice(0,app,t<3.6?1:0,0);ctx.restore();S.vPose=null}
+    // maquette A13: the hall's mirrors light up one after the other, ten fragments gather into the great mirror, violet cracks; then (lot 8) the Voice comes closer inside the glass and walks through it
+    const vp=voicePos(0);CV.entree(t,vp,vp.x-684,(vp.y+VOICE_ART.oy-95*VOICE_ART.s)-122);
     return}
   if(ph===2&&k==='out'){
     const vp=voicePos(0);
@@ -136,7 +129,7 @@ function cineBoss(){
         ctx.strokeStyle=`rgba(180,140,255,${.7*(1-q)})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx,fy,q*480,0,Math.PI*2);ctx.stroke();glow(fx,fy,260*(1-q*.5),'rgba(220,250,255,.9)',1-q);ctx.restore()}
       CV.sparks(fx,fy,q,90,9,420,'235,248,255');CV.sparks(fx,fy,q,60,11,300,'180,140,255');
       const U=CINE_V.undo,e=eio(clamp((t-U.gone)/U.goneD,0,1)),PU=CV.pose('out',t);S.noFace=true;
-      if(t<U.fadeT+U.fadeD){S.vPose=PU;ctx.save();ctx.globalAlpha=1-CV.sm(CV.sg(t,U.fadeT,U.fadeD));drawVoice(0,1,0,0);ctx.restore();S.vPose=null}
+      CV.chute(t,vp,PU);   // lot 8: the empty robe falls on the water like cloth, then sinks (no fade)
       if(e>.6)ell(vp.x,GY+2,80*e,7,`rgba(200,190,220,${.35*(1-clamp((t-5.4)/1,0,1))})`)}
     // the keeper's lantern drops from the shattered face into the water and sinks, pulsing
     if(boom){const q=lanternPos(t,fx,fy);if(q.splash&&once('splash')){burst(q.x,GY,26,'#cff7ef',5,.7,.35);S.ripT=gt;S.ripX=q.x}
@@ -191,15 +184,14 @@ function cineBoss(){
     S.heroDY=0;S.heroPose=null;
     return}
   /* ===== Drowned Beacon (Phase III) ===== */
-  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 41-beacon-da.js) ; le geste appris reste celui du jeu
-  if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (43-sans-fond-da.js)
-  if(ph===3&&k==='p2'){pharNaissance(t);return}   // une seule scène : le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (43-sans-fond-da.js)
+  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 42-p3-da.js) ; le geste appris reste celui du jeu
+  if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (45-p3-form2-da.js)
+  if(ph===3&&k==='p2'){pharNaissance(t);return}   // une seule scène : le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (45-p3-form2-da.js)
 }
 function cineOverlay(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
-  const fk=gt-(S.flashT||-9);if(fk<.45&&!(ph===3&&k==='in'&&t>1.5&&t<11.5))fadeAll((LB.motion.reduced()?.25:.55)*(1-fk/.45),'235,245,255');   // mouvement réduit : flash adouci (moitié), pas supprimé
-  if(ph===2&&k==='in'){const f2=t-CINE_V.birth.t;if(f2>=0&&f2<.45)fadeAll(.2*(1-f2/.45),'166,227,204')}   // maquette A13: the pale flash of the birth
-  if(ph===2&&k==='in')title(t,3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
+  /* lot 8 : plus d'éclair blanc plein écran ; la nuit se referme derrière les personnages (cineNuit, 84-cine-phases.js) */
+  if(ph===2&&k==='in')title(CV.tm(t),3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
   if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
   if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));

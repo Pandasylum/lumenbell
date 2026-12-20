@@ -204,8 +204,9 @@ const CARD={};
      bg:[getComputedStyle(q('#go')).backgroundColor,getComputedStyle(q('#goMenu')).color,getComputedStyle(q('#goMenu')).borderTopColor],chc:getComputedStyle(document.documentElement).getPropertyValue('--chc').trim(),own:LB.CH_COL[LB.menu.C.n],lis:LB.lis(LB.CH_COL[LB.menu.C.n])}},ch);
    const tag=ch+' ui',N=R.nxt;
    check(N.vis&&!N.gate&&N.txt==='Chapitres'&&N.dots===7&&!/couronne|crown/i.test(N.label+N.txt),tag+' : lien Chapitres '+JSON.stringify(N));
-   check(JSON.stringify(R.ids)==='["go","goMenu"]'&&R.menuTxt==='Menu',tag+' : boutons de la carte '+JSON.stringify(R.ids)+' « '+R.menuTxt+' »');
-   check(R.side&&!R.go2,tag+' : Menu a droite du bouton principal '+R.side+', go2 visible '+R.go2);
+   // go2 = « Activer l'aide visuelle », proposee a chaque defaite sans aide en Normal (decision 2026-12-20-facile-doux)
+   check(JSON.stringify(R.ids)==='["go","goMenu","go2"]'&&R.menuTxt==='Menu',tag+' : boutons de la carte '+JSON.stringify(R.ids)+' « '+R.menuTxt+' »');
+   check(R.side&&R.go2,tag+' : Menu a droite du bouton principal '+R.side+', go2 (aide) visible '+R.go2);
    check(!R.empt.length,tag+' : zones vides non masquees '+R.empt);
    check(hex(R.bg[1])===R.lis&&hex(R.bg[2])===R.lis&&R.chc===R.own,tag+' : couleurs des boutons (--lis du chapitre ; le fond est dans ::after) '+JSON.stringify(R.bg)+' --chc '+R.chc+' attendu '+R.own+' / '+R.lis);
    SIG[ch]=JSON.stringify([R.ids,R.menuTxt,R.side,R.go2,N.txt,N.dots,String(N.look).replace(/rgba?\([^)]*\)/g,'c'),N.label]);console.log(tag.padEnd(12),N.txt,'|',N.look,'|',R.ids.join(','));await ctx.close()}

@@ -1,9 +1,9 @@
 /* ---------- Cadre commun des chapitres (session menu/common, 1er novembre 2026) ----------
    LB.menu (menu de la série), LB.card (cartes #ov), LB.pause, LB.input (entrées), LB.hud
    (barres, nom du boss, sourcil, frise), LB.cue (repère d'aide), LB.help (case « Aide »), LB.motion (mouvement réduit), LB.hubEnd, LB.MENU_T.
-   Référence par élément (docs/COMMUN.md § 1) : le Chapitre I pour ce que le joueur voit (structure, ordre du titre, polices,
+   Référence par élément (docs/PRINCIPES.md) : le Chapitre I pour ce que le joueur voit (structure, ordre du titre, polices,
    tailles, écran de démarrage, boutons de rejeu, Entrée / Espace au menu, repère d'aide), le Chapitre II pour l'outillage
-   (carte déclarative, relâchement, zones sûres). Le chapitre ne déclare qu'une table CHAPTER (docs/COMMUN.md § 3.1) :
+   (carte déclarative, relâchement, zones sûres). Le chapitre ne déclare qu'une table CHAPTER (docs/PRINCIPES.md) :
    n, id, title, color (code couleur), color2 (clair : ligne du chapitre, note de l'Épreuve), rgb (halos), menu {bg, glowA,
    titleA, particles, t}, trial {name}, player, tag? (accroche), how? (mode d'emploi), next {n, title, open?} (plus affiché depuis le hub : remplacé par « Chapitres », voir LB.HUB), help {offer?},
    et les fonctions trialOpen(), endSeen(), best(n), fmt(t). Un texte est une fonction qui rend la chaîne déjà traduite
@@ -77,9 +77,49 @@ LB.tx=o=>o==null?'':typeof o==='function'?o():typeof o==='string'?o:LB._(o.en,o.
 LB.FRAME_T={
   cut:'polygon(0 7px,9% 2px,33% 6px,57% 0,84% 5px,100% 0,calc(100% - 5px) 46%,100% calc(100% - 6px),81% 100%,54% calc(100% - 6px),26% calc(100% - 1px),3px calc(100% - 5px),6px 52%)',   /* contour irrégulier des boutons et des cartes */
   cv:'polygon(0 3px,14% 0,40% 3px,66% 1px,88% 4px,100% 0,calc(100% - 2px) 52%,100% 100%,72% calc(100% - 3px),45% 100%,19% calc(100% - 2px),0 100%,3px 47%)',   /* contour du canvas de l'arène */
-  pip:'polygon(4px 0,100% 1px,calc(100% - 4px) 100%,0 calc(100% - 1px))',   /* case de vie */
   top:2,right:1,wardTop:4,   /* décalage du fond par rapport au contour (px) */
   touch:44,phMinH:40};   /* cible tactile ; frise des phases : hauteur mini, largeur mini = touch */
+/* ---------- Cases de vie (VFX lot 9, planche docs/planches/hud-vfx-c1.html validée ; décision docs/decisions/2026-12-19-hud-vfx.md) ----------
+   Une case = une monture sombre (le span) et une masse taillée en deux moitiés jointives (::before, ::after) : trois tons (assise sombre, masse, touche
+   claire) et un liseré clair, aux couleurs du chapitre (--ward Veilleur, --acc boss). Perdue : éclair bref, les deux moitiés basculent et tombent, un éclat
+   reste au fond de la monture. Rendue (soin, début de combat) : elle glisse d'en haut, l'une après l'autre. La barre sursaute, le nombre saute.
+   Dernière vie du Veilleur : la case respire. Repère de rage : une dent au-dessus de la case (<i>), allumée au seuil, éteinte une fois dépassée.
+   Durées en secondes dans LB.HUD_T, jamais en dur. Aucun mot, aucune valeur de jeu. Mouvement réduit (.lb-rm) : les états seuls. */
+LB.HUD_T={h:14,skew:-12,gap:5,
+  lose:.46,flash:.18,lag:.04,     /* case perdue : éclair pâle (part de la durée), puis les deux moitiés tombent, la seconde lag s après */
+  gain:.28,step:.035,             /* case rendue : glisse d'en haut ; step = écart entre deux cases */
+  jolt:.28,joltPx:3,tick:.3,      /* la barre sursaute, le nombre saute */
+  low:1.7,lowK:1.4,               /* dernière vie du Veilleur : respiration lente */
+  lit:.5};                        /* repère de rage atteint : la dent s'allume */
+LB.HUD_CSS=()=>{const T=LB.HUD_T,s='.bars .pips span',sock='color-mix(in srgb,var(--matter) 80%,var(--night))';
+ return '.bars .pips{gap:'+T.gap+'px;padding:0 3px}\n'+
+ s+'{position:relative;height:'+T.h+'px;transform:skewX('+T.skew+'deg);--c:var(--ward);--tx:22%;'+
+   'background:linear-gradient(180deg,rgba(0,0,0,.42) 0 2px,transparent 2px calc(100% - 1px),rgba(255,255,255,.12) calc(100% - 1px)),linear-gradient(100deg,color-mix(in srgb,var(--c) 30%,var(--night)) 0 13%,transparent 13%) 0 100%/100% 45% no-repeat,'+sock+'}\n'+
+ '.bars .bar.boss .pips span{--c:var(--acc)}\n'+
+ s+'.on{background:'+sock+'}\n'+
+ s+':nth-child(3n+2){--tx:48%}\n'+s+':nth-child(3n){--tx:9%}\n'+s+':nth-child(4n+1){--tx:64%}\n'+
+ s+'::before,'+s+'::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;'+
+   'background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff) 0 2px,transparent 2px),linear-gradient(105deg,transparent 0 var(--tx),color-mix(in srgb,var(--c) 58%,#fff) var(--tx) calc(var(--tx) + 13%),transparent calc(var(--tx) + 13%)) 0 0/100% 58% no-repeat,linear-gradient(180deg,var(--c) 0 64%,color-mix(in srgb,var(--c) 60%,var(--night)) 64%)}\n'+
+ s+'::before{clip-path:polygon(0 0,61% 0,48% 46%,59% 100%,0 100%);transform-origin:20% 100%}\n'+
+ s+'::after{clip-path:polygon(58% 0,100% 0,100% 100%,56% 100%,45% 46%);transform-origin:80% 100%}\n'+
+ s+'.on::before,'+s+'.on::after{opacity:1}\n'+
+ s+'.lose::before{animation:hudL '+T.lose+'s cubic-bezier(.45,0,.9,.55) both}\n'+
+ s+'.lose::after{animation:hudR '+T.lose+'s cubic-bezier(.45,0,.9,.55) '+T.lag+'s both}\n'+
+ '@keyframes hudL{0%{opacity:1;filter:brightness(2.4) saturate(.25)}'+(T.flash*100)+'%{opacity:1;filter:none;transform:none}100%{opacity:0;transform:translate(-4px,17px) rotate(-20deg)}}\n'+
+ '@keyframes hudR{0%{opacity:1;filter:brightness(2.4) saturate(.25)}'+(T.flash*100)+'%{opacity:1;filter:none;transform:none}100%{opacity:0;transform:translate(5px,21px) rotate(24deg)}}\n'+
+ s+'.gain::before,'+s+'.gain::after{animation:hudIn '+T.gain+'s cubic-bezier(.2,.8,.3,1) calc(var(--k,0)*'+T.step+'s) both}\n'+
+ '@keyframes hudIn{0%{opacity:0;transform:translateY(-10px)}70%{opacity:1;transform:none;filter:brightness(1.7)}100%{opacity:1;filter:none}}\n'+
+ '.bars .bar.jolt .pips{animation:hudJ '+T.jolt+'s ease-out}\n'+
+ '@keyframes hudJ{0%{transform:none}20%{transform:translateX(-'+T.joltPx+'px)}50%{transform:translateX('+(T.joltPx*.6)+'px)}75%{transform:translateX(-1px)}100%{transform:none}}\n'+
+ '.bars .bar span b{display:inline-block}\n.bars .bar span b.tick{animation:hudT '+T.tick+'s cubic-bezier(.2,.8,.3,1)}\n'+
+ '@keyframes hudT{0%{transform:translateY(6px);opacity:.15;color:#fff}60%{color:#fff}100%{transform:none;opacity:1}}\n'+
+ '.bars .pips.low span.on::before,.bars .pips.low span.on::after{animation:hudLow '+T.low+'s ease-in-out infinite}\n'+
+ '@keyframes hudLow{0%,100%{filter:none}50%{filter:brightness('+T.lowK+')}}\n'+
+ s+'>i{position:absolute;left:50%;top:-8px;width:9px;height:7px;margin-left:-4.5px;transform:skewX('+(-T.skew)+'deg);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);background:var(--lis);opacity:.8}\n'+
+ s+'>i.lit{opacity:1;background:color-mix(in srgb,var(--c) 30%,#fff);animation:hudM '+T.lit+'s cubic-bezier(.2,.8,.3,1)}\n'+
+ s+'>i.spent{opacity:.3}\n'+
+ '@keyframes hudM{0%{transform:skewX('+(-T.skew)+'deg) translateY(-5px) scale(1.9)}100%{transform:skewX('+(-T.skew)+'deg)}}\n'+
+ '.lb-rm .bars .pips span::before,.lb-rm .bars .pips span::after,.lb-rm .bars .bar .pips,.lb-rm .bars .bar span b,.lb-rm .bars .pips span>i{animation:none!important}\n'};
 LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
   OUT='.mbtn:not(.gear),.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
   CARD='.card,.mcard .tnote,.hsbox',   /* contour --lis, fond dégradé */
@@ -119,14 +159,42 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.ward{letter-spacing:.1em}\n'+
  /* écran de jeu : fond, cases de vie, arène */
  'html,body{background:radial-gradient(120% 70% at 70% 0%,var(--sky),var(--night) 70%) var(--night)}\n'+
- '.pips span{background:rgba(255,255,255,.13);clip-path:'+T.pip+'}\n'+
- '.pips span.on{background:var(--ward)}\n'+
- '.bar.boss .pips span.on{background:var(--acc)}\n'+
- '.pips span.mark{box-shadow:inset 0 -3px 0 var(--lis)}   /* repère de rage : gardé (le contour de la case n\'existe plus) */\n'+
+ LB.HUD_CSS()+
  '.stage canvas{clip-path:'+T.cv+'}\n'+
  '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
  '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
- ''};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
+ LB.LAND_CSS()};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
+/* ---------- paysage sur téléphone (planche docs/planches/mobile-paysage-v4.html, validée par Kevin le 20 déc.) ----------
+   Même seuil que le reste du paysage bas (max-height:520px, paysage). Le décor reste entier dans son cadre taillé : l'arène 16:9 prend toute
+   la hauteur, centrée (aw = sa largeur). Posés sur le haut de l'arène : vie du Veilleur et vie du boss, chacune au-dessus de son personnage
+   (centres à fx de la largeur de l'arène), frise des phases au centre ; Menu et réglages en haut à droite de l'écran. Menu met en pause
+   (LB.menu : Reprendre, puis Réessayer) : plus de ligne Pause / Réessayer. Bouton d'action rond, plein, taillé (ward), en bas à droite. */
+LB.LAND_T={lowH:520,padV:7,side:12,top:4,phTop:8,barP:{w:170,fx:.175},barB:{w:210,fx:.785},menuR:10,gearW:46,pip:9,
+  ward:{d:112,m:16,fs:15,ls:.06,down:.93,cut:'polygon(50.0% 1.5%,64.1% 2.0%,75.7% 10.0%,87.8% 17.3%,95.5% 29.2%,96.0% 43.4%,99.5% 57.1%,94.1% 70.1%,85.1% 80.5%,77.0% 92.1%,63.1% 94.6%,50.0% 100.0%,35.9% 98.0%,23.0% 92.1%,14.1% 81.1%,6.8% 69.7%,0.5% 57.1%,0.5% 42.9%,4.5% 29.2%,14.9% 19.5%,24.3% 10.0%,35.9% 2.0%)'}};
+LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',sb='env(safe-area-inset-bottom,0px)',
+  bar=(b,sel)=>'html '+sel+'{position:absolute;top:0;margin:0;width:'+b.w+'px;left:calc(50vw - var(--aw) / 2 + var(--aw) * '+b.fx+' - '+(b.w/2)+'px)}\n';
+ return '@media (max-height:'+T.lowH+'px) and (orientation:landscape){\n'+
+ 'html{--aw:min(calc(100vw - '+2*T.side+'px),calc((100dvh - '+2*T.padV+'px) * 16 / 9))}\n'+
+ 'html body:has(.wrap>.stage){padding:0;overflow:hidden}\n'+
+ 'html .wrap{position:fixed;inset:0;width:auto;max-width:none;min-height:0;margin:0;padding:0;display:grid;grid-template:1fr/1fr;grid-template-areas:none;gap:0}\n'+
+ 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:calc(100vw - '+2*T.side+'px);height:calc(100dvh - '+2*T.padV+'px);aspect-ratio:auto;margin:0}\n'+
+ 'html .wrap>.stage>#c{width:100%;height:100%}\n'+   /* décor élargi jusqu\'aux bords (LB.ailes, 32-ailes.js) : l\'arène reste var(--aw), centrée */
+
+ 'html .wrap>.bars{position:fixed;left:0;right:0;top:'+T.top+'px;z-index:2;display:block;width:auto;margin:0;pointer-events:none}\n'+
+ bar(T.barP,'.bars .bar:not(.boss)')+bar(T.barB,'.bars .bar.boss')+
+ 'html .bars .bar.boss{text-align:left}html .bars .pips span{height:'+T.pip+'px}\n'+
+ 'html .controls>.mrow{display:none}\n'+
+ 'html .wrap>.top{position:fixed;inset:0 0 auto 0;z-index:2;width:auto;margin:0;padding:0;pointer-events:none}\n'+
+ 'html .top .hright{display:block}html .top .hright>*{pointer-events:auto}\n'+
+ 'html .top #phases{position:fixed;left:50%;top:'+T.phTop+'px;transform:translateX(-50%)}\n'+
+ 'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:calc(max('+T.menuR+'px,'+sr+') + '+T.gearW+'px)}\n'+
+ 'html .top #gearMenu{position:fixed;top:'+T.phTop+'px;right:max(6px,'+sr+')}\n'+
+ 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s}\n'+
+ 'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
+ 'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
+ 'html .controls>.ward:active,html .controls>.ward.down{transform:scale('+W.down+')}\n'+
+ 'html .controls>.ward:active::after,html .controls>.ward.down::after{background:color-mix(in srgb,var(--ward) 45%,var(--night))}\n'+
+ '}\n'};
 LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
@@ -382,7 +450,7 @@ LB.menu=(()=>{
     LB.gameGear();
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
     card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell'+LB.TITLE_SVG+'</h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
-      '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button>'+
+      '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button><button class="btn ghost" id="mRetry" type="button" hidden>Retry</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+
       '<div class="tnote" id="trialNote" hidden><b></b><ul>'+LB.TRIAL_RULES.map(()=>'<li></li>').join('')+'</ul></div>'+
@@ -401,6 +469,10 @@ LB.menu=(()=>{
     }));
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
+    /* Réessayer (combat en pause) : reprend, puis passe par le bouton Réessayer du chapitre (caché en paysage bas). Si le chapitre demande
+       une confirmation (Épreuve : « Abandonner ? »), le menu se rouvre avec ce libellé ; un second appui confirme. */
+    $('mRetry').addEventListener('click',()=>{const rb=$('retryBtn');if(h.onResume)h.onResume();if(!rb)return;rb.click();
+      if(rb.textContent!==LB._('Retry','Réessayer')){const mb=$('menuBtn');if(mb)mb.click();$('mRetry').textContent=rb.textContent}});
     $('introBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onIntro)h.onIntro()});
     $('outroBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onOutro)h.onOutro()});
     if(LB.fromHub)$('mHub').addEventListener('click',e=>{e.currentTarget.blur();LB.toHub(C.n)});   /* une seule navigation, même au double appui */
@@ -421,7 +493,7 @@ LB.menu=(()=>{
     update();
     $('mEye').textContent=LB.chapterName(C.n,C.title);
     m.querySelector('.mcard .tag').textContent=LB.tx(C.tag);
-    $('mResume').textContent=LB._('Resume','Reprendre');
+    $('mResume').textContent=LB._('Resume','Reprendre');$('mRetry').textContent=LB._('Retry','Réessayer');
     for(const dk of DK){const bt=m.querySelector('#mphM [data-diff='+dk+']');bt.querySelector('b').textContent=TX[dk]();bt.querySelector('span').textContent=TX['s'+dk[0].toUpperCase()+dk.slice(1)]()}
     m.querySelector('#mphT [data-diff=tn] b').textContent=TX.normal();m.querySelector('#mphT [data-diff=th] b').textContent=TX.hard();
     $('mBackT').querySelector('b').textContent=LB._('‹ Back','‹ Retour');$('mBackT').querySelector('span').textContent=LB._('Difficulties','Difficultés');
@@ -438,10 +510,12 @@ LB.menu=(()=>{
   /* titres des boutons : une seule ligne, police réduite seulement si le titre dépasse (ex. « Épreuve de la terre ») */
   function fitLabels(){if(!m)return;m.querySelectorAll('.mph button b').forEach(b=>{b.style.fontSize='';const bt=b.parentNode,cs=getComputedStyle(bt),av=bt.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>av&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}})}
   addEventListener('resize',()=>fitLabels());
-  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;fitLabels();
+  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;$('mRetry').hidden=on||$('mResume').hidden;   /* vue Épreuve : Réessayer s'efface (place des règles) */
+    fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
-    $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;
+    $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
+    {const rb=$('retryBtn');$('mRetry').textContent=rb&&rb.textContent.trim()?rb.textContent:LB._('Retry','Réessayer')}
     try{(resume?$('mResume'):m.querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
@@ -488,12 +562,23 @@ LB.input=(()=>{
    set({boss, head, ward}) ; track(n, {trial}) : phase en cours, frise masquée en Épreuve ; les phases sont toujours ouvertes. */
 LB.hud={
   pips(box,n,max,marks){
-    if(box.children.length!==max){box.textContent='';for(let i=0;i<max;i++)box.appendChild(document.createElement('span'))}
-    for(let i=0;i<max;i++){box.children[i].classList.toggle('on',i<n);box.children[i].classList.toggle('mark',!!marks&&marks.includes(i))}
+    const fresh=box.children.length!==max,prev=fresh||box.__n==null?0:box.__n,mk=marks&&marks.length?marks.join():'';
+    if(!fresh&&n===prev&&mk===box.__m)return;   /* rien n'a changé : aucun coût */
+    if(fresh){box.textContent='';for(let i=0;i<max;i++)box.appendChild(document.createElement('span'))}
+    const c=n<0?0:n>max?max:n,p0=prev<0?0:prev>max?max:prev;box.__m=mk;box.__n=n;const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+    for(let i=0;i<max;i++){const sp=box.children[i],m=!!marks&&marks.includes(i);let t=sp.firstChild;
+      sp.classList.toggle('on',i<n);sp.classList.toggle('mark',m);
+      if(m&&!t)t=sp.appendChild(document.createElement('i'));else if(!m&&t){sp.removeChild(t);t=null}
+      if(t){t.classList.toggle('lit',i===n-1);t.classList.toggle('spent',i>n-1)}}   /* dent du repère de rage */
+    if(n===prev&&!fresh)return;
+    if(c<p0){for(let i=c;i<p0;i++){box.children[i].classList.remove('gain');again(box.children[i],'lose')}again(box.parentNode,'jolt')}
+    else for(let i=p0;i<c;i++){const sp=box.children[i];sp.classList.remove('lose');sp.style.setProperty('--k',i-p0);again(sp,'gain')}
+    box.classList.toggle('low',box.id==='hpP'&&n===1&&max>1);
+    const b=box.parentNode.querySelector('span b');if(b&&!fresh)again(b,'tick')
   },
   marks(rages,final){return[...(final===null?[]:[(final||1)-1]),...rages.map(x=>x-1)]},
   player(n,max){LB.hud.pips(document.getElementById('hpP'),n,max,[]);document.getElementById('hpPn').textContent=n+'/'+max},
-  boss(n,max,marks){LB.hud.pips(document.getElementById('hpB'),n,max,marks);document.getElementById('hpBn').textContent=n+'/'+max},
+  boss(n,max,marks){if(LB.parfait)n=LB.parfait.hud(n,max,marks);LB.hud.pips(document.getElementById('hpB'),n,max,marks);document.getElementById('hpBn').textContent=n+'/'+max},
   set(o){const s=(id,v)=>{if(v==null)return;const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
     /* nom dans la barre : #nmP / #nmB (Chapitre II), sinon le texte en tête de la barre (Chapitre I : « nom » + espace, puis le compteur) */
     const nm=(id,sel,v)=>{if(v==null)return;if(document.getElementById(id))return s(id,v);const t=(document.querySelector(sel)||{}).firstChild;if(t&&t.nodeType===3&&t.textContent!==v+' ')t.textContent=v+' '};
@@ -505,8 +590,8 @@ LB.hud={
 
 /* ---------- LB.help : aide visuelle (décision n° 3 du 28 octobre ; réglage de la roue, LB.SETTINGS_T) ----------
    Désactivée par défaut, mémorisée (lb-help), activable en Facile et Normal ; verrouillée (et décochée à l'écran, sans
-   toucher à lb-help) en Difficile et en Épreuve (décision docs/decisions/2026-11-04-aide-difficile.md). mount() lit lb-help ; use(d) au choix de la difficulté ; set(v) : réglage de la roue ; defeat(facile) :
-   true à la 3e défaite en Facile sans aide (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
+   toucher à lb-help) en Difficile et en Épreuve (décision docs/decisions/2026-11-04-aide-difficile.md). mount() lit lb-help ; use(d) au choix de la difficulté ; set(v) : réglage de la roue ; defeat() :
+   true à chaque défaite sans aide, en Facile et en Normal (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
    enable() active et mémorise ; on() : l'aide est active (aucun repère LB.cue quand elle est verrouillée) ; locked() : Difficile ou Épreuve.
    Point de règle unique : LB.help.LOCKED(d). */
 LB.help=(()=>{
@@ -519,29 +604,81 @@ LB.help=(()=>{
     locked(){return lock},
     set(v){if(lock)return;val=!!v;LB.store.set(LB.key('help'),val?'1':'0')},
     use(d){deaths=0;if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
-    defeat(easy){if(!easy||LB.help.on())return false;return++deaths===3},
+    defeat(){if(lock||LB.help.on())return false;deaths++;return true},
     enable(){lock=false;val=true;LB.store.set(LB.key('help'),'1')},
     get deaths(){return deaths}
   };
 })();
 LB.helpOffer=()=>LB._('Enable visual help',"Activer l'aide visuelle");
 
-/* ---------- LB.cue : repère d'aide (décision n° 8 du 28 octobre : celui du Chapitre I) ----------
-   Normal et Difficile : barre au-dessus de la tête, orange à l'approche, bleue pendant la fenêtre d'action ; Facile : cercle
-   qui se resserre autour du Veilleur pendant la fenêtre. LB.cue(ctx, {x, y, cx, cy, r, tt, act, easy}) : x, y = barre (centre,
-   haut) ; cx, cy, r = cercle (rayon à l'ouverture) ; tt = temps jusqu'à l'impact ; act = durée de l'action. Le Chapitre II garde
-   ses aides propres : demi-cercle des faisceaux (hold), pointillé des reflets (fake). Table LB.CUE_T. */
-LB.CUE_T={lead:.8,bar:{w:68,h:6},shrink:20,open:'#6fd3ff',near:'rgba(255,122,43,.85)',ring:'rgba(111,211,255,.9)'};
-LB.cue=function(ctx,o){const T=LB.CUE_T,tt=o.tt,act=o.act;
-  if(!o.easy){if(tt>0&&tt<=act+T.lead)LB.cue.bar(ctx,o.x,o.y,tt<=act?tt/act:1-(tt-act)/T.lead,tt<=act);return}
-  if(tt<=act&&tt>0){ctx.strokeStyle=T.ring;ctx.lineWidth=3;ctx.beginPath();ctx.arc(o.cx,o.cy,o.r-T.shrink*(1-tt/act),0,6.283);ctx.stroke()}};
-LB.cue.bar=function(ctx,cx,y,k,open){const T=LB.CUE_T,w=T.bar.w,h=T.bar.h,x=cx-w/2;
-  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x-1,y-1,w+2,h+2);
-  ctx.fillStyle=open?T.open:T.near;ctx.fillRect(x,y,w*(k<0?0:k>1?1:k),h)};
-/* cercle d'approche (phase I du Chapitre I) : orange qui se resserre, puis bleu lumineux pendant la fenêtre */
-LB.cue.ring=function(ctx,cx,cy,r,open){const T=LB.CUE_T;
-  ctx.save();ctx.lineWidth=open?5:3;ctx.strokeStyle=open?T.open:T.near;if(open){ctx.shadowColor=T.open;ctx.shadowBlur=12}
-  ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke();ctx.restore()};
+/* ---------- LB.cue : repère d'aide, la frise (décision docs/decisions/2026-12-19-aide-visuelle-frise.md ; planche docs/planches/aide-visuelle-c1|c2|c3.html) ----------
+   Une seule pièce pour tous les chapitres, dessinée seulement quand LB.help.on(). Une frise au-dessus du Veilleur : les marques glissent
+   de la droite vers l'aiguille, toute la série est visible d'avance. Chaque marque dit le geste : éclat plein = appuyer (bloquer, esquiver) ;
+   éclat puis lame = tenir tant que la lame passe l'aiguille ; lame puis étoile = relâcher à l'étoile ; éclat creux = ne rien faire.
+   La dalle claire à droite de l'aiguille = la fenêtre du geste (plus large en Facile).
+   LB.cue.track(ctx, cx, y, marks, act, held) : cx = centre, y = haut de la frise ; marks = [{a, b, g, w}] : a = secondes avant le début du geste,
+   b = avant sa fin (a = b pour un appui), g = 'tap' | 'hold' | 'rel' | 'still', w = fenêtre propre (s, sinon act) ; act = fenêtre du geste ;
+   held = le Veilleur tient. Rendu : monture taillée, éclats à facettes (assise, masse, touche), liseré, aucun halo. Table LB.CUE_T (y = hauteur au-dessus des pieds). */
+LB.CUE_T={lead:1.35,L:190,h:12,pad:36,tail:.22,cap:9,capIn:11,fade:.18,y:208,skew:5,
+  pale:'#fff3d6',paleLo:'#d9c08e',still:'#8f88a8',lis:'rgba(255,226,190,.55)'};
+LB.cue=(()=>{
+  const T=LB.CUE_T;let P=null;
+  const cl=(v,a,b)=>v<a?a:v>b?b:v;
+  const rgb=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+  const mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+  const pal=()=>{if(P)return P;const cs=getComputedStyle(document.documentElement),g=(n,d)=>{const v=(cs.getPropertyValue(n)||'').trim();return /^#[0-9a-f]{3,6}$/i.test(v)?rgb(v):rgb(d)};
+    const w=g('--ward','#ffc15a'),n=g('--night','#0b0d16'),m=g('--matter','#2a2740');
+    return P={w:mix(w,n,0),wLo:mix(w,n,.45),wHi:mix(w,[255,255,255],.5),
+      bed:mix(m,n,.72),bedHi:mix(m,n,.35),bedLo:mix(n,[0,0,0],.35),zone:mix(m,[255,255,255],.16),zoneIn:mix(w,m,.55)}};
+  /* formes taillées */
+  const para=(c,x,y,w,h,k)=>{c.beginPath();c.moveTo(x+k,y);c.lineTo(x+w+k,y);c.lineTo(x+w-k,y+h);c.lineTo(x-k,y+h);c.closePath()};
+  const gem=(c,x,y,r,lo,mid,hi)=>{const q=r*.7;
+    c.fillStyle=lo;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+q,y);c.lineTo(x,y+r);c.lineTo(x-q,y);c.closePath();c.fill();             /* assise */
+    c.fillStyle=mid;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+q,y);c.lineTo(x,y+r*.3);c.lineTo(x-q,y);c.closePath();c.fill();          /* masse */
+    c.fillStyle=hi;c.beginPath();c.moveTo(x,y-r);c.lineTo(x-q,y);c.lineTo(x-q*.2,y-r*.1);c.closePath();c.fill()};                      /* touche, côté lanterne */
+  const burst=(c,x,y,r,lo,mid,hi)=>{const st=(R,f)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?R*.34:R*(i%4?0.8:1);c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fill()};
+    st(r+2,lo);st(r,mid);c.fillStyle=hi;c.beginPath();c.moveTo(x,y-r);c.lineTo(x-r*.24,y-r*.24);c.lineTo(x-r*.8,y);c.lineTo(x,y);c.closePath();c.fill()};
+  /* marks : [{a, b, g, w}] a = secondes avant le début du geste, b = avant sa fin (a = b pour un appui), g = tap | hold | rel | still, w = fenêtre (s) */
+  function track(c,cx,y,marks,act,held){
+    const C=pal(),v=(T.L-T.pad)/T.lead,x0=cx-T.L/2,xl=x0+T.pad,xr=x0+T.L,h=T.h,my=y+h/2,k=T.skew;
+    const M=marks.filter(m=>m.b>-T.tail&&m.a<T.lead).sort((p,q)=>p.a-q.a);if(!M.length)return;
+    const pt=m=>m.g==='rel'?m.b:m.a;
+    const nx=M.find(m=>pt(m)>=0&&m.g!=='still')||M[0],w=nx.w||act,zw=Math.min(w*v,T.L-T.pad);
+    const inZ=M.some(m=>m.g!=='still'&&pt(m)>=0&&pt(m)<=(m.w||act));
+    const first=Math.min(...M.map(m=>m.a)),last=Math.max(...M.map(m=>m.b));
+    const al=cl((T.lead-first)/T.fade,0,1)*cl((last+T.tail)/T.fade,0,1);
+    c.save();c.globalAlpha=al;
+    /* la monture : pierre sombre en biseau, bouts en pointe, assise dessous, liseré dessus */
+    c.fillStyle=C.bedLo;c.beginPath();c.moveTo(x0-10,my+1);c.lineTo(x0+k,y-2);c.lineTo(xr+k,y-2);c.lineTo(xr+10,my+1);c.lineTo(xr-k,y+h+3);c.lineTo(x0-k,y+h+3);c.closePath();c.fill();
+    para(c,x0,y,T.L,h,k);c.fillStyle=C.bed;c.fill();
+    c.save();para(c,x0,y,T.L,h,k);c.clip();
+    c.fillStyle=C.bedHi;c.fillRect(x0-k,y,T.L+2*k,3);                                           /* touche haute */
+    for(let i=0;i<7;i++){const tx=x0+12+i*27+(i%2)*6;c.fillStyle=i%3?'rgba(255,255,255,.05)':'rgba(0,0,0,.22)';c.fillRect(tx,y+3+(i%3)*2,9+(i%2)*5,1.5)}   /* touches de pinceau */
+    /* la fenêtre du geste : dalle plus claire, s'allume quand une marque y entre */
+    para(c,xl,y+1,zw,h-2,k*.8);c.fillStyle=inZ?C.zoneIn:C.zone;c.fill();
+    c.restore();
+    c.fillStyle=T.lis;para(c,x0,y,T.L,1.2,0);c.fill();                                           /* liseré clair, bord tourné vers la lanterne */
+    /* les bandes de tenue : une lame mate, assise dessous, liseré dessus */
+    for(const m of M){if(m.g!=='hold'&&m.g!=='rel')continue;
+      const xa=Math.max(xl+m.a*v,x0+3),xb=Math.min(xl+m.b*v,xr-2);if(xb<=xa)continue;const live=m.a<=0&&m.b>=0&&held;
+      c.fillStyle=live?T.paleLo:C.wLo;para(c,xa,my-3.5,xb-xa,7,2);c.fill();
+      c.fillStyle=live?T.pale:C.w;para(c,xa+.8,my-3.5,xb-xa,4.5,1.3);c.fill();
+      c.fillStyle=live?'#fff':C.wHi;para(c,xa+1.6,my-3.5,xb-xa,1.2,.4);c.fill()}
+    /* le trait : une aiguille taillée, pointe en bas */
+    c.fillStyle=C.bedLo;c.beginPath();c.moveTo(xl-4.5,y-8);c.lineTo(xl+4.5,y-8);c.lineTo(xl+4.5,y-3);c.lineTo(xl,y+h+6);c.lineTo(xl-4.5,y-3);c.closePath();c.fill();
+    c.fillStyle=T.paleLo;c.beginPath();c.moveTo(xl-2.5,y-6.5);c.lineTo(xl+2.5,y-6.5);c.lineTo(xl+2.5,y-3);c.lineTo(xl,y+h+3);c.lineTo(xl-2.5,y-3);c.closePath();c.fill();
+    c.fillStyle=T.pale;c.beginPath();c.moveTo(xl-2.5,y-6.5);c.lineTo(xl,y-6.5);c.lineTo(xl,y+h+3);c.lineTo(xl-2.5,y-3);c.closePath();c.fill();
+    /* les marques */
+    const edge=x=>cl((xr-x)/18,0,1);
+    for(const m of M){const t=pt(m),x=xl+t*v;if(x>xr+4)continue;
+      const f=t<0?cl(1+t/T.tail,0,1):edge(x),zin=t>=0&&t<=(m.w||act);if(f<=0||x<x0-2)continue;
+      c.globalAlpha=al*f;const r=zin?T.capIn:T.cap;
+      if(m.g==='still'){gem(c,x,my,T.cap+1.5,C.bedLo,C.bedLo,C.bedLo);gem(c,x,my,T.cap-1,C.bed,C.bed,C.bedHi);          /* creux : la pierre évidée, un filet froid */
+        c.strokeStyle=T.still;c.lineWidth=1.3;c.beginPath();c.moveTo(x,my-T.cap);c.lineTo(x+T.cap*.7,my);c.lineTo(x,my+T.cap);c.lineTo(x-T.cap*.7,my);c.closePath();c.stroke();continue}
+      if(m.g==='rel'){if(zin)burst(c,x,my,r+1,C.bedLo,T.pale,'#fff');else burst(c,x,my,r+1,C.bedLo,C.w,C.wHi)}
+      else{gem(c,x,my,r+2.2,C.bedLo,C.bedLo,C.bedLo);if(zin)gem(c,x,my,r,T.paleLo,T.pale,'#fff');else gem(c,x,my,r,C.wLo,C.w,C.wHi)}}
+    c.restore()}
+  return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
    Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd,

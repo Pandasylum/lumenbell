@@ -18,7 +18,7 @@ const SFX={
   'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
   'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas':{v:.22,g:.15},
   'feu-preparation':{v:.65,g:.3},'feu-jet':{v:.65,g:.2},'feu-annonce':{v:.65,g:.2},'orbe':{v:.8,g:.3},'riposte':{v:.5,g:.3},
-  'bombe':{v:.55,g:.15},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
+  'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
@@ -72,7 +72,7 @@ function sHurt(){snd('encaisser');snd('veilleur-touche')}
 function sFall(){LB.feats.lost(1,R?3:Q?2:1);snd('veilleur-chute',1,{when:LB.audio.now()+SFX_T.fallDelay})}
 function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
-function stoneHit(){tone(220,.5,'sawtooth',.09,700);noise(.25,.14,900,4000)}
+function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
 function sLaunch(kind){snd(SPELL_L[kind]||'frappe')}
 function sSpell(k){const n=SPELL_I[k];if(n)snd(n,.9)}

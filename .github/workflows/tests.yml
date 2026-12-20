@@ -14,18 +14,6 @@ on:
       - 'tools/**'
       - 'docs/**'
       - '!docs/textes/**'
-      - 'chapters/*/NOTES.md'
-      - 'chapters/*/CLAUDE.md'
-      - 'chapters/*/SONS.md'
-      - 'shared/CLAUDE.md'
-      - 'shared/NOTES.md'
-      - 'site/NOTES.md'
-      - 'docs/AUDIT-*.md'
-      - 'docs/COMMUN.md'
-      - 'docs/DEVLOG-NOTES.md'
-      - 'docs/GLOSSAIRE.md'
-      - 'docs/LORE.md'
-      - 'docs/decisions/**'
       # Exceptions : lus par un build ou un test (doivent rester APRES les motifs larges).
       - '!chapters/ch2-silent-bells/CH2-SPEC.md'
   workflow_dispatch:

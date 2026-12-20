@@ -1,7 +1,7 @@
 /* Phase III · forme I (combat du Phare) : dessin des maquettes « c2-combats » (P3 · le Phare, retouches du 28/11) et « A18 » (décor).
    Le code de dessin est celui des maquettes, repris tel quel (lignes copiées, noms inchangés) ; le jeu garde ses règles, ses temps et ses poses.
    Tout ce qui ne bouge pas est pré-calculé une fois (ciel, mer, plancher, bâton, pièces, chaînes, racines, fenêtres), au premier appel (DA3()).
-   Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (41-beacon-da-game.js). */
+   Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (43-p3-da-game.js). */
 const DA3=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
 const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */
@@ -66,7 +66,7 @@ function jambe(c,x,y,s,loin){c.save();c.translate(x,y);c.scale(s,s);const f=loin
 function etage(c,cx,y,w,h,col,seed){
   const bot=`M${cx-w} ${y}Q${cx} ${y-26} ${cx+w} ${y}`;
   pc(c,`${bot}Q${cx} ${y+17} ${cx-w} ${y}Z`,'#0b0609',[],10);                      /* le creux */
-  c.save();c.globalCompositeOperation='source-atop';glow(c,cx-12,y,w*.7,'80,225,255',.38);c.restore();
+  c.save();c.globalCompositeOperation='source-atop';(LIS2.on?LIS2.glowIn:glow)(c,cx-12,y,w*.7,'80,225,255',.38);c.restore();
   const r=rnd(seed);let dents=`L${cx+w-6} ${y+3}`;const n=9;for(let i=n-1;i>0;i--){const x=cx-w+2*w*i/n,yy=y-26*(1-Math.pow(2*i/n-1,2))*.5;dents+=`L${x+6} ${yy-4}L${x} ${yy+1+r()*4.5}L${x-7} ${yy-5}`}
   const d=`M${cx-w} ${y}C${cx-w+9} ${y-12} ${cx-w*.82} ${y-h*.62} ${cx-w*.64} ${y-h}Q${cx} ${y-h-24} ${cx+w*.64} ${y-h}C${cx+w*.82} ${y-h*.62} ${cx+w-9} ${y-12} ${cx+w} ${y}${dents}L${cx-w+5} ${y+3}Z`;
   const p=pc(c,d,lg(c,cx-w,y-h,cx+w*.7,y,[[0,col],[.5,'#2a1b1f'],[1,'#150d13']]),
@@ -118,7 +118,7 @@ function gCageFace(c){
 function gTete(c){
   tr(c,'M-13 -76a13 13 0 0 1 26 0','#120a0c',13);tr(c,'M-13 -76a13 13 0 0 1 26 0','#4a2c24',7);
   pc(c,'M-54 2Q0 -24 54 2Q0 26 -54 2Z','#08040a',[],12);
-  c.save();c.globalCompositeOperation='source-atop';glow(c,-8,6,42,'255,196,120',.75);c.restore();
+  c.save();c.globalCompositeOperation='source-atop';(LIS2.on?LIS2.glowIn:glow)(c,-8,6,42,'255,196,120',.75);c.restore();
   const lev='M-60 5C-46 -6 -46 -28 -38 -52Q-28 -80 0 -80Q28 -80 38 -52C46 -28 46 -6 60 5L48 4L42 19L32 3L20 6L12 -4L0 4L-10 -5L-18 8L-26 1L-34 22L-44 4Z';
   pc(c,lev,lg(c,-52,-70,42,10,[[0,'#7a442e'],[.5,'#38211f'],[1,'#180e14']]),[['M-60 5C-46 -6 -46 -28 -38 -52Q-28 -80 0 -80Q-20 -68 -26 -44C-30 -24 -30 -10 -34 -2Z',RLIT],['M16 -78Q32 -72 38 -52C46 -28 46 -6 60 5L24 -4C30 -32 26 -58 16 -78Z',ARM_]],16);
   tr(c,'M-47 -13Q0 -34 47 -13','rgba(8,3,6,.9)',3.6);tr(c,'M-47 -16Q0 -37 47 -16','rgba(255,174,122,.45)',1.3);tr(c,'M-37 -52Q0 -68 37 -52','rgba(8,3,6,.8)',2.8);
@@ -127,7 +127,7 @@ function gTete(c){
   tr(c,'M-6 2L-4 20','#12090c',6);pc(c,'M-4 10L1 16L11 18L4 23L6 31L-2 26L-9 33L-9 24L-17 21L-9 17Z','#1c1014',[],5);
   berniques(c,32,-14,26,22,6,23);coul(c,[[-22,-66,40,5],[2,-56,34,3,VG],[26,-48,34,4]])}
 
-const PC={
+const PC=LIS2.PC={
   ancre:piece(c=>ancre(c),20,-190,470,440),
   pied:piece(gPied,0,-14,150,100),
   anneau:piece(c=>gAnneau(c,30),0,0,90,70),
@@ -292,7 +292,7 @@ function tourne(c,th){const yc=G-286;
   for(let k=0;k<14;k++){const a=th+k*TAU/14,z=Math.cos(a);if(z<=0)continue;const x=TX+55*Math.sin(a),w=3+6*z;c.fillStyle='#7c4c38';c.fillRect(x-w/2,y-2+7*z,w,8);ln(c,[[x-w/2,y-2+7*z],[x+w/2,y-2+7*z]],'rgba(255,196,146,.8)',1.2)}
   c.restore()}
 const TOURS=[{y:G-96,w:104,d:1,e:19},{y:G-168,w:86,d:-1,e:17},{y:G-232,w:68,d:1,e:15}];
-const wrapPts=(W_,t,i)=>{const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2;return[[TX+d*(w+6),y-20],[TX+d*w*.45,y+22+o],[TX-d*w*.45,y+30-o],[TX-d*(w+14),y-4+o]]};
+const wrapPts=(W_,t,i)=>{const{y,w,d}=W_,o=Math.sin(t*1.3+i*2)*2+DYN_T.phare.ondule*DYN.phare()*Math.sin(t*DYN_T.phare.f+i*1.7);return[[TX+d*(w+6),y-20],[TX+d*w*.45,y+22+o],[TX-d*w*.45,y+30-o],[TX-d*(w+14),y-4+o]]};
 /* tentacule en chair : mêmes teintes que le manteau de la méduse, volume, ventouses, lisière */
 function chair(c,p,w,fin=.1,al=1,tour=false){const[p0,p1,p2,p3]=p,f=u=>{const v=1-u;return[0,1].map(k=>v*v*v*p0[k]+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k])};
   const n=30,P=[];for(let i=0;i<=n;i++){const u=i/n,q=f(u),a=f(Math.min(1,u+.015)),b=f(Math.max(0,u-.015)),l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;let nx=-(a[1]-b[1])/l,ny=(a[0]-b[0])/l;if(ny<0){nx=-nx;ny=-ny}P.push({q,nx,ny,e:w*lp(1,fin,u*u)/2})}
@@ -440,7 +440,7 @@ function ciel(c,t,dx,dy,o){c.save();c.translate(dx,dy);const B=bandes(!(o&&o.san
 /* le décor entier ; dy = décalage vertical (l'horizon remonte de AV : les personnages sont sur le plancher, comme en A18) */
 /* plein cadre : un fond sombre sous tout le décor, en repère écran (tremblement, zoom et décalage compris : aucun bord nu) */
 function pleinCadre(c,col){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
-function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20,-60,W+40,70);ciel(c,t,0,0,Object.assign({rivage:1},o));if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
+function decor(c,t,dy,sansBaton,o){pleinCadre(c,'#04141c');c.save();c.translate(0,dy);c.fillStyle='#04141c';c.fillRect(-20-LB.ailes.X,-60,W+40+2*LB.ailes.X,70);if(o)ciel(c,t,0,0,Object.assign({rivage:1},o));else DEC.RECIFS.decor(c,t);if(!sansBaton){c.save();c.translate(0,AV);img(c,BATON);c.restore()}c.fillStyle='#05090d';c.fillRect(-20,H-1,W+40,90);c.restore()}
 
 /* >>> la tour : pièces, tentacules, optique (retouches du 28/11), calques fixes pré-calculés */
 let LQ=null;const boucheL=i=>bouche(LQ[i]);
@@ -689,5 +689,5 @@ return{ride,gouttes,cratere,traceEclair,reflet,lisiere,braises,haloU,OC,fente,WO
 /* mémoire (LB.mem) : tout ce que bati() construit (ciel, bandes, pièces, Phare, halos) est libéré hors du menu, des cinématiques et de la phase III ; le prochain DA3() le reconstruit.
    Les cinématiques (CDA) gardent une référence : elles sont libérées avec lui. nouvCalque exporté (X) reste un canvas libre, que le menu et les cinématiques possèdent. */
 const get=()=>{LB.mem.use('phare');return L||(L=bati())};
-LB.mem.set('phare',{uses:['menu','intro','outro','p3'],free:()=>{L=null;TR.free();CDA.free()}});
+LIS2.fr.push(()=>{L=null;TR.free();CDA.free()});LB.mem.set('phare',{uses:['menu','intro','outro','p3'],free:()=>{L=null;TR.free();CDA.free()}});
 return get})();

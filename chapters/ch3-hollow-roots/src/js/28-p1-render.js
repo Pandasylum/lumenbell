@@ -17,13 +17,7 @@ function arrivalOf(i,t){let a;
   else{const A=P1.arrive;if(S.arr[i]<-50)return null;a={u:t-S.arr[i],wd:A.walk,wt:0,r:A.roots,g:A.grow,dx:120}}
   return a.u>=a.wd+a.wt+a.r+a.g?null:a}
 /* dessine le villageois de l'arrivée ; renvoie l'avancée de la croissance de l'égaré (0 : pas encore là) */
-function drawArrival(i,a,t){if(a.u<0)return 0;const Q=SL[i],vs=Q.s*1.25,x0=Q.x-10,v1=a.u-a.wd-a.wt,v2=v1-a.r,g=clp(v2/a.g,0,1);
-  if(a.u<a.wd){const q=clp(a.u/a.wd,0,1);villageois(X,x0+a.dx*(1-ez(q)),Q.y,vs,t,{k:i,ph:a.u*7,a:clp(a.u/.3,0,1)})}
-  else if(v2<0)villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:v1<0?0:ez(clp(v1/a.r,0,1)),grab:v1<0?0:.25*ez(clp(v1/a.r,0,1))});
-  else{if(g<1)villageois(X,x0,Q.y,vs*(1+.5*g),t,{k:i,ph:0,still:1,roots:1,a:1-ez(clp(g*1.6,0,1))});
-    puff(Q.x-30,Q.y,g,Q.s*1.2);puff(Q.x+10,Q.y,clp(g*1.2-.1,0,1),Q.s*.9);
-    X.save();X.globalCompositeOperation='screen';gl(X,Q.x-20,Q.y-120*Q.s,170*Q.s,'185,207,90',.6*bump(g,0,.25,1));X.restore()}
-  return v2<0?0:g}
+function drawArrival(i,a,t){return TRZ.arrival(i,a,t,{X,SL,villageois,puff})}   /* le villageois marche, s'arrête, puis se transforme à vue (49-transitions.js) */
 /* ---------- l'élan des lanceurs, la douleur des contres ---------- */
 function addO(ov,i,o){const p=ov[i]||(ov[i]={});for(const k in o){const v=o[k];if(v==null)continue;
   if(k==='raise'||k==='reach')p[k]=Math.max(p[k]||0,v);else if(k==='eyes')p[k]=Math.min(p[k]==null?1:p[k],v);else if(k==='lie'||k==='mouth'||k==='dx')p[k]=v;else p[k]=(p[k]||0)+v}}
@@ -56,10 +50,10 @@ function bossOv(t){const ov={};
   /* fin : l'onde du bouclier les repousse et les couche à son passage ; ils restent dans la mousse */
   if(S.mode==='ko'){const E=P1.end,u=t-S.koT;for(const i of IDS){const p=t-S.fall[i];
     if(u<E.boom){addO(ov,i,{bow:-.08*clp((u-E.channel)/.6,0,1),stag:u>E.channel?Math.sin(t*40+i)*1.5*clp((u-E.channel)/(E.boom-E.channel),0,1):0})}
-    else addO(ov,i,{dx:E.push*SL[i].s/1.3*ez(clp(p/.3,0,1)),lie:ezo((p-.1)/E.lie),eyes:.25,mouth:0,stag:p>0&&p<.35?Math.sin(p*60)*4*(1-p/.35):0})}}
+    else addO(ov,i,{dx:E.push*SL[i].s/1.3*ez(clp(p/.3,0,1)),lie:TRZ.lie(p,E.lie),eyes:TRZ.eyeOut(p),mouth:0,stag:p>0&&p<.35?Math.sin(p*60)*4*(1-p/.35):0})}}
   if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,b=bump(ct,I.hum[0],I.hum[1],I.hum[2]);addO(ov,LD,{raise:Math.max(RS0[LD],b),mouth:b>0?b:undefined});ov.rg=.6*bump(ct,I.hum[0]+.1,I.hum[1]+.1,I.hum[2]+.3);ov.tellK=bump(ct,I.hum[0]-1.3,I.hum[0]-1,I.hum[0]-.2)}
   else{ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0)}
-  return ov}
+  DY3.bande(ov,t);return ov}
 /* ---------- la bande (dessin de la maquette validée, inchangé), triée en profondeur avec les villageois ---------- */
 function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=S.mode==='intro'?null:rageOf(t),nk=1-.85*(RR?Math.min(1,RR.vk):0);   /* nk : la lueur de la clairière s'éteint sous le voile des rages */
   X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.2+.16*rgE)*nk+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
@@ -67,14 +61,14 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
   const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
   for(const it of ord){if(it.fn){it.fn();continue}const i=it.i,Q=SL[i],o=ov[i]||{},lie=o.lie||0,a=arrivalOf(i,t);let gk=1;
     if(a){gk=drawArrival(i,a,t);if(gk<=0)continue}
-    const sk=lerp(.5,1,ez(gk));X.save();X.globalAlpha=ez(gk);X.translate(o.dx||0,o.dy||0);
+    const tz=!!a,sk=tz?TRZ.sk(gk):lerp(.5,1,ez(gk));X.save();if(!tz)X.globalAlpha=ez(gk);X.translate(o.dx||0,o.dy||0);
     HZ=clp((488-Q.y)/150,0,.9)*.55;
     el(Q.x-10,Q.y+3,58*Q.s*sk*(1+.5*lie),9*Q.s,'rgba(0,0,0,.55)');
     X.save();X.translate(Q.x+(o.stag||0),Q.y);X.scale(Q.s*SZ[i]*sk,Q.s*SZ[i]*sk);
     if(lie>0){const kn=clp(lie*2.2,0,1),tp=clp((lie-.35)/.65,0,1);X.scale(1,1-LIE_SQ*kn);X.rotate((i%2?1:-1)*-1.5*ezo(tp))}
     const raise=o.raise!=null?o.raise:Math.max(RS0[i],tellK*(i===LD?1:.55)+.55*rgE*(1-tellK*.2));
     X.translate(o.lung||0,0);
-    egareG({t,k:i,beat:Bt,mouth:o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,raise:lie?0:Math.min(1,raise),reach:lie?0:o.reach||0,spk:lie?clp(1-lie*1.4,.12,1):1,lie,bow:o.bow||0,nod:(o.nod||0)+lie*.5,eyes:o.eyes==null?1:o.eyes});
+    egareG({mo:tz?TRZ.mo(gk):null,t,k:i,beat:Bt,mouth:tz?TRZ.mouth(gk,Bt):o.mouth==null?Bt:o.mouth,rage:lie?0:rgE,raise:lie?0:Math.min(1,raise),reach:lie?0:o.reach||0,spk:lie?clp(1-lie*1.4,.12,1):tz?TRZ.spk(gk):1,lie,bow:(o.bow||0)+(tz?TRZ.bow(gk):0),nod:(o.nod||0)+lie*.5,eyes:(o.eyes==null?1:o.eyes)*(tz?TRZ.eyes(gk):1)});
     X.restore();HZ=0;if(lie>.3)el(Q.x-40*Q.s*lie,Q.y+4,70*Q.s*lie,8*Q.s,'rgba(60,92,42,'+.4*lie+')');X.restore()}}
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
@@ -102,7 +96,7 @@ function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hi
     if(hid){const lp=w.leap!=null,c2=t-(th.ti-(lp?leapT().pre:1));o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=lp?ez(clp(w.leap*2.2,0,1))*(1-bump(w.leap,.97,1,1.01)*.0):bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=lp||t>th.ti-.3?1:o.still}   /* il lève les bras pour saisir : le moment du tap */
     if(hid&&w.jy){X.fillStyle='rgba(0,0,0,'+(.3*(1-w.jy/leapT().h*.6))+')';X.beginPath();X.ellipse(x,y+1,26*s*(1-w.jy/leapT().h*.35),4.5*s,0,0,7);X.fill()}
     villageois(X,x,y-(w.jy||0)+(w.crouch||0)*7,s*(1+(w.crouch||0)*.04),t,o);
-    if(!hid&&t>th.ti-1.6&&LB.help.on()){const a=clp(1-(th.ti-t)/1.6,0,1);X.save();X.strokeStyle='rgba(255,214,120,'+(.25+.5*a)*(held?1:.5)+')';X.lineWidth=2;X.beginPath();X.ellipse(x,y+2,22*s,4.5*s,0,0,7);X.stroke();X.restore()}return}
+    return}
   if(r==='ok'&&!hid){const dx=46*ezo(d/.5),lie=ezo((d-.08)/.55),cf=clp((lie-.55)/.35,0,1);
     if(cf<1)villageois(X,x+dx,y,s,t,{k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:lie>.5,a:1-cf});
     if(cf>0)sleeper(X,x+dx+30*s,y,s,t,k,cf);if(lie>.5)candle(X,x+dx-14*s,y-1,t,candleOut(th,t),0,k);flowers(X,x+dx+40*s,y,d-.3,k);return}
@@ -272,9 +266,6 @@ function drawThreats(t,ov){
   drawGesture(t)}
 /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
 function drawGesture(t){
-  /* aide visuelle (LB.help, désactivée par défaut, comme au C1 et au C2) : le halo se referme sur le dôme quand le villageois entre à portée (fenêtre de parade DG.act avant le contact) ; il reste allumé tant qu'on peut relâcher */
-  const D=dgv(),nx=S.th.filter(th=>!th.res&&th.g==='rel').sort((a,b)=>a.ti-b.ti)[0];
-  if(nx&&LB.help.on()){const A=nx.ti-D.act;closingRing(X,A,t);if(t>=A){const b=.5+.5*Math.sin(t*14),al=S.held&&t-S.pressT>=REL.min&&t-S.pressT<=FAT()?1:.55;X.save();for(const [lw2,col] of [[10,'rgba(255,190,80,'+.25*al+')'],[3,'rgba(255,224,138,'+(.6+.4*b)*al+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke()}X.restore()}}
   const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=REL.min));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
   relFx(X,t,relT())}
 /* rose bloquée par erreur : elle explose sur la garde en gerbe de pétales (lisible : c'est elle qui renvoie l'épine) */
@@ -336,7 +327,7 @@ const CTR={
 /* contre de rage de la phase I : charge sur la lanterne, ambre au sol jusqu'au meneur (pas à l'ultime), éclat et foudre sur lui ; t = s depuis le départ, hit = l'impact */
 function counterP1(u,L,ult){const Q=SL[LD],tgt=[Q.x-14,Q.y-200*Q.s],hit=ult?P1.end.boom:P1.riposte.hitRage,run=ult?P1.end.channel:BIGR.run;GF1.charge(X,u,L,run);
   if(!ult&&u>.3&&u<.75){const q=RGe((u-.3)/.45),a=[L[0]+10,HYF+4];amberLine(X,[a,[lerp(a[0],Q.x-40,q),HYF+4]],5,1)}
-  GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4);eclats(X,tgt[0],tgt[1],u-hit,26,[BK[2],BK[3],VE[2],AMB[2]],320,61,HYF+10)}
+  if(!ult){GF1.apotheose(X,u,hit,tgt,HYF+4);GF1.foudre(X,u,hit,tgt,ult,HYF+4)}if(!ult)eclats(X,tgt[0],tgt[1],u-hit,26,[BK[2],BK[3],VE[2],AMB[2]],320,61,HYF+10)}
 const BIGR={run:.7};   /* la charge de la lanterne : 0,7 s (comme P2.big.run, planche c3-rages) */
 /* ---------- cinématique de fin : le bouclier immense, canalisé puis qui explose ; ils tombent ; le glas ; le plan final ---------- */
 function drawEnd(t,L){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1(u,L,true);
@@ -395,7 +386,7 @@ function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)retu
   for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=i%2?'#3a2a1c':'#241a12';c.save();c.translate(x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t));c.rotate(t*6+i);c.fillRect(-z/2,-z/2,z,z*.8);c.restore()}
   if(t<.6){c.globalAlpha=1-t/.6;c.strokeStyle='#1a100a';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x-50,sol-1);c.quadraticCurveTo(x,sol+4-6*Math.sin(t*5),x+50*(.4+.6*ez(t/.3)),sol-1);c.stroke()}
   c.globalAlpha=1}
-function heroFeedback(t){const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
+function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
   const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5});
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
@@ -422,21 +413,31 @@ function camOf(t){
   if(S.ph===3)return D3.cam(t);
   if(S.mode==='intro'&&S.ph!==2){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
     const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
-  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u<E.plan)return null;const q=ez(clp((u-E.plan)/E.camT,0,1));return[lerp(E.z,1,q),lerp(HXF+40,480,q),lerp(HYF-90,270,q)]}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT,k=TRZ.camK(u);return k<=0?null:[lerp(1,1.45,k),lerp(480,HXF+40,k),lerp(270,HYF-90,k)]}   /* la caméra glisse vers la chute et revient, sans coupe */
   return null}
 function drawOver(t){
   if(S.ph===3){D3.over(X,t);return}
   if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
-  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.55*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.3*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
     if(u<E.glas)return;const k=ez(clp((u-E.glas)/.8,0,1));
     if(u>E.plan-.3){const d=ez(clp((u-E.plan+.3)/1.5,0,1));X.save();X.globalCompositeOperation='screen';gl(X,749,248,340,'235,255,180',.4*d);X.restore()}
     X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k)}}
+/* aide visuelle (LB.help, décochée par défaut) : la frise commune (LB.cue.track, shared/js/28-ui.js), les trois phases. Appui (tap, block) ;
+   rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs en phase III, sinon AIDE3.hold s avant). */
+const AIDE3={hold:.3,dy:14};
+function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().act;
+  for(const th of S.th){if(th.res)continue;const d=th.ti-t;
+    if(th.g==='rose')m.push({a:d,b:d,g:'still'});
+    else if(th.g==='pass')m.push({a:(th.hs!=null?th.hs:th.ti-(th.w||.6))-t,b:d,g:'hold'});
+    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs:th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
+    else m.push({a:d,b:d,g:'tap'})}
+  LB.cue.track(X,HXF,HYF-LB.CUE_T.y-AIDE3.dy,m,A,!!S.held)}
 function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);if(S.ph===1)decor(X,W,H,now,{});   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
+  X.save();X.translate(sh,0);DY3.cam(X,now);if(S.ph===1)decor(X,W,H,now,{});   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
   else if(S.ph===3){D3.draw(X,now)}
@@ -450,7 +451,7 @@ function drawScene(ctx2,now){
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */
   if(S.flashHit>0){X.fillStyle='rgba(255,251,227,'+(.35*S.flashHit)+')';X.fillRect(0,0,W,H)}
   if(now-S.hurtT<.3){X.fillStyle='rgba(255,90,70,'+(.22*(1-(now-S.hurtT)/.3))+')';X.fillRect(0,0,W,H)}
-  X.restore();
+  drawCue(now);DY3.braises(X);X.restore();
   X.setTransform(k,0,0,k,0,0);
   const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');X.fillStyle=vg;X.fillRect(0,0,W,H);
   drawOver(now)}

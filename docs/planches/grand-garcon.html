@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>Je suis un grand garçon : icône</title>
+<body style="margin:0;background:#0e1120;color:#c9d4f0;font:14px sans-serif;padding:16px">
+<h3>« Je suis un grand garçon » : 3 gravures, éteinte / rallumée (bronze + liseré C1)</h3>
+<div id=r style="display:flex;gap:28px;flex-wrap:wrap"></div>
+<script>
+const BELL=(()=>{const p=new Path2D();p.moveTo(-10,16);p.bezierCurveTo(-10.5,10.5,10.5,10.5,10,16);p.bezierCurveTo(12,30,15,44,21,51);p.quadraticCurveTo(26,55,26.5,58);p.quadraticCurveTo(0,62.5,-26.5,58);p.quadraticCurveTo(-26,55,-21,51);p.bezierCurveTo(-15,44,-12,30,-10,16);p.closePath();return p})();
+const lan=c=>{c.moveTo(-3,24);c.lineTo(3,24);c.moveTo(-5.5,28);c.lineTo(5.5,28);c.lineTo(4.5,41);c.lineTo(-4.5,41);c.closePath();c.moveTo(0,21);c.lineTo(0,24)};
+const dia=(c,x,y,s)=>{c.moveTo(x,y-s);c.lineTo(x+s,y);c.lineTo(x,y+s);c.lineTo(x-s,y);c.closePath()};
+const G={
+A:c=>{c.moveTo(-11,38);c.lineTo(11,38);dia(c,0,38,4.5);c.moveTo(-9,28);c.lineTo(9,46)},   // frise barrée
+B:c=>{c.moveTo(-11,44);c.lineTo(11,44);dia(c,0,44,3);lan(c)},                              // lanterne seule sur la frise
+C:c=>{c.moveTo(-11,41);c.lineTo(-4,41);dia(c,0,41,4);c.moveTo(4,41);c.lineTo(11,41);c.moveTo(-6,26);c.lineTo(6,26);c.moveTo(-3,26);c.lineTo(-3,31);c.moveTo(3,26);c.lineTo(3,31)}   // frise + roulettes retirées
+};
+function bell(k,lit){const cv=document.createElement('canvas');cv.width=cv.height=160;const c=cv.getContext('2d');c.translate(80,6);c.scale(2,2);
+ c.fillStyle=lit?'#8a5a2c':'#2a3048';c.fill(BELL);c.save();c.clip(BELL);c.fillStyle=lit?'#b07a40':'#353c58';c.fillRect(-30,16,12,50);c.restore();
+ const g=()=>{c.beginPath();G[k](c)};c.lineJoin=c.lineCap='round';
+ c.save();c.translate(0,.9);g();c.strokeStyle=lit?'rgba(255,214,160,.32)':'rgba(201,212,240,.13)';c.lineWidth=2.2;c.stroke();c.restore();
+ g();c.strokeStyle='#181c2b';c.lineWidth=2.4;c.stroke();if(lit){g();c.strokeStyle='#ffb35a';c.lineWidth=1.3;c.stroke()}return cv}
+for(const k of 'ABC'){const d=document.createElement('div');d.innerHTML='<b>'+k+'</b> '+{A:'frise barrée',B:'lanterne seule sur la frise',C:'frise sans appui'}[k]+'<br>';d.append(bell(k,0),bell(k,1));r.append(d)}
+</script>

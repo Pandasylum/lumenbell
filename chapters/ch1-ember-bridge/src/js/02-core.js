@@ -6,15 +6,19 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
 /* Difficulté. m : multiplicateur des fenêtres de blocage et d'esquive ; bd : PV du Colosse et PV où partent ses rages, de LB.BOSS_DIFF (shared/js/18-boss-diff.js : hp, hp3, rages, rages3) ;
    jets : jets de feu de la Fureur ; fury : PV du Colosse → type de fureur en phase I ; les repères de la jauge du Colosse sont calculés
    depuis les rages (LB.rageHp, LB.hud.marks) ; l'aide visuelle est disponible partout sauf en Épreuve (LB.help) ;
-   easy : aides et allègements, repères en cercle, pas de seconde vie en phase III (la foudre mène droit à la vraie fin) ;
-   hard : attaques en plus (double fouet, épée à 3 coups, souffles enchaînés, rages à séquences) ; fm : fenêtre du souffle ;
-   t : durées de la phase I remplacées ; waitMin/waitMax : pause entre attaques ; chain : [PV, chance] d'un souffle enchaîné ; q2 : phase II Difficile (attaques à 4 griffes, 5 vagues, boulette de feu, cris avec éboulement, balayage de queue). */
+   easy : aides et allègements, repères en cercle, seconde vie de la phase III raccourcie (PV communs de la phase III ; cut3 : coups gardés par sort au Clocher ; une seule rage, sans coup de queue en plus) ;
+   hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie, seconde vie du Clocher : FEU), rages propres à la seconde vie du Clocher ;
+   fm : fenêtre du souffle ; fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
 const DIFFS={
-  easy:{jets:2,easy:true,fury:{4:5,1:1}},
+  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
-  hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},
-        t:{windup:.5,strike:.42,sw1w:.75,sw1:.26,swgap:.22,sw2w:.15,sw2:.26,sw3g:.27,sw3w:.34,sw3:.26,fli:.5,stagger:.6,swrec:.65,flrec:.65,fyt:.36,fyg:.05},waitMin:.5,waitMax:.9,chain:[[5,.75],[10,.4]]}
+  hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
+/* Boule de feu du Difficile : elle conclut un sort à distance et fait partie de sa série. gap : s après le dernier coup du sort ; tell : annonce à la gueule (s) ; fly : vol (s) ;
+   p : chance par sort, jamais deux sorts de suite ; p2, p3 : sorts qu'elle peut suivre à la Fonderie et au Clocher. */
+const FEU={gap:1.05,tell:.75,fly:.3,p:.5,p2:['rocks','wings'],p3:['rocks','avalanche']};
+/* son de l'annonce, au début de l'étoile à la gueule */
+function feuTell(a,h){if(h.k==='fire'&&!h.tl&&a.t>=h.at-FEU.tell-FEU.fly){h.tl=true;snd(SPELL_L.fire)}}
 for(const k of ['easy','normal','hard'])DIFFS[k].bd=LB.bossDiff(k,'ch1','colossus');
 DIFFS.tn=Object.assign({},DIFFS.normal,{trial:true});DIFFS.th=Object.assign({},DIFFS.hard,{trial:true});
 /* PV du Veilleur (hp), multiplicateurs m et rm : LB.HERO_DIFF (shared/js/16-hero.js), fusionnés ici ; l'Épreuve (tn, th) prend 4 PV au départ et tous ses PV entre les phases (heal:true) */
@@ -22,7 +26,7 @@ for(const k of Object.keys(DIFFS))DIFFS[k]=LB.diff.apply({tn:'normal',th:'hard'}
 /* Épreuve du feu ouverte pendant les tests (décision du 28 octobre) ; false rétablit le verrou par la vraie fin (96-loop.js) */
 const TRIAL_OPEN=true;
 const endSeen=LB.endSeen; /* vraie fin vue : shared/js/04-store.js */
-/* Table du chapitre pour le cadre commun (menu, écran de démarrage, cartes, HUD : shared/js/28-ui.js, docs/COMMUN.md § 3.1) */
+/* Table du chapitre pour le cadre commun (menu, écran de démarrage, cartes, HUD : shared/js/28-ui.js, docs/PRINCIPES.md) */
 const CHAPTER={n:1,id:'ch1',
   title:'Ember Bridge',
   color:'#ff7a2b',color2:'#ffc15a',rgb:'255,122,43',
@@ -41,8 +45,7 @@ let DIFF=LB.diff.use(DIFFS.normal),BRW=.2;
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase */
 const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on});
 const RKX=[PX+330,PX+190,PX+440];
-const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flwin:.2,flrec:.8,dash:.28,back:.5,ringAt:.5};
-T.sw3g=.32;T.sw3w=.4;T.sw3=.3;
+const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flwin:.2,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   /* wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
 T.fyt=.45;T.fyg=.15; /* fureur : annonce d'un jet, pause entre deux jets */
 T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; /* phase I : étourdissement fixe après un coup de marteau (non dernier / dernier), un souffle, une fureur ; le Veilleur a le temps de bloquer le coup suivant */
 const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâce) pour la difficulté en cours */
@@ -50,12 +53,18 @@ const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâ
 const PF={n:0,p:0};
 function stopsPf(p,o){const ok=LB.hero.stops(p,o);p.pfq=ok&&LB.hero.perfect(p);return ok}
 function stoppedPf(p,h,S){const pf=!!p.pfq;PF.n++;if(pf){p.pfq=false;PF.p++;LB.feats.perfect();if(S)S.pfs=(S.pfs||0)+1}   /* S : l'état de la phase (G, Q, R), pour la ligne « Parfaits » de fin */
-  LB.hero.stopped(p,h);return pf}   /* renvoie vrai si l'arrêt est parfait (retour visuel : pfFx) */
+  if(!pf)LB.parfait.arret(0,0,0,false);LB.hero.stopped(p,h);return pf}   /* renvoie vrai si l'arrêt est parfait (retour visuel : pfFx) */
 /* Retour visuel du parfait (planche c-parfait validée le 14 déc., même base qu'aux Chapitres II et III) : l'arc blanc plus grand devant le Veilleur, puis la signature du chapitre,
    la braise, posée sur le point d'impact : étoile blanche, étincelles carrées de forge, une braise qui reste au sol. Aplats nets, aucun halo ; rien sur le Veilleur ni la lanterne. */
 const PFX=[],PF_T={dur:1.6,arc:{r:97,span:.55,w:9.8,t:.28},star:{r:26,t:.3},sparks:{n:16,v:260,g:260,sz:5},ember:{t0:.2,t1:1.4}};
-function pfFx(px,py,gy,arc){PFX.push({t:performance.now(),px,py,gy,arc,seed:Math.random()*1e5|0})}
+function pfFx(px,py,gy,arc){PFX.push({t:performance.now(),px,py,gy,arc,seed:Math.random()*1e5|0});LB.parfait.arret(px,py,gy,true,PF.n===PF.p)}
+/* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js). PF_C : sons, secousse et voile du Chapitre I ; le point visé est le visage du Colosse. */
+const PF_C={ting:['tintement-c1',1.5],cloche:['cloche-c1',1.2],flash:.6,shake:15};let pfStop=0;
+LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];snd(s[0],v,{rate:s[1]*r,layer:true})},stop:d=>{pfStop=Math.max(pfStop,d)},
+  choc:k=>{const s=R||Q||G;if(!s)return;s.flash=Math.max(s.flash||0,PF_C.flash*k);if(!reduce)s.shake=Math.max(s.shake||0,PF_C.shake*k)},
+  cible:()=>R?[R.bx-10,DECK-235]:Q?[Q.bx,Q.by+20]:[colFace()[0]+(G.ix||0),colFace()[1]],fixe:()=>reduce});
 function drawPfx(){
+  if(pfStop){const s=R||Q||G;if(s)s.hitstop=Math.max(s.hitstop||0,pfStop);pfStop=0}
   const now=performance.now(),A=PF_T.arc;
   for(let i=PFX.length-1;i>=0;i--){const f=PFX[i],u=(now-f.t)/1000;if(u>PF_T.dur){PFX.splice(i,1);continue}
     if(f.arc&&u<A.t){const k=u/A.t,d=f.px>f.arc[0]?0:Math.PI;ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(255,251,234,'+(1-k)+')';ctx.lineWidth=A.w*(1-.5*k);ctx.beginPath();ctx.arc(f.arc[0],f.arc[1],A.r,d-A.span,d+A.span);ctx.stroke();ctx.restore()}
@@ -64,8 +73,9 @@ function drawPfx(){
       for(let j=0;j<S.n;j++){const a=rn()*6.283,v=S.v*(.4+rn()*.6),L=.4+rn()*.4,z=S.sz*(.6+rn()*.8);if(u>L)continue;
         ctx.globalAlpha=1-u/L;ctx.fillStyle=cols[j%3];ctx.fillRect(f.px+Math.cos(a)*v*u,Math.min(f.gy-2,f.py+Math.sin(a)*v*u-60*u+S.g*u*u),z,z)}ctx.globalAlpha=1}
     if(u>PF_T.ember.t0&&u<PF_T.ember.t1){const a=1-(u-PF_T.ember.t0)/(PF_T.ember.t1-PF_T.ember.t0);ctx.fillStyle='rgba(255,122,43,'+a+')';ctx.fillRect(f.px-5,f.gy-3,10,3);ctx.fillStyle='rgba(255,217,138,'+a+')';ctx.fillRect(f.px-2,f.gy-3,4,2)}}
+  LB.parfait.draw(ctx);
 }
-function pfDmg(base,hp,rages){const n=LB.bossDmg(hp,rages,LB.hitDmg(base,LB.perfSeries(PF.n,PF.p)));PF.n=PF.p=0;return n}
+function pfDmg(base,hp,rages){const c=LB.perfSeries(PF.n,PF.p),n=LB.bossDmg(hp,rages,LB.hitDmg(base,c));PF.n=PF.p=0;LB.parfait.contre(c&&n>=2);return n}   /* critique montré seulement si 2 PV tombent vraiment */
 const DMG_GRAB=1,DMG_BLOCK=1,DMG_SWORD=1,DMG_ORB=1,DMG_FLAME=1,DMG_STAB=1,LIFT_MAX=170;
 const DISPLAY=LB.FONT.display;
 

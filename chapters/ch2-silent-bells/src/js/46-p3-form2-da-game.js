@@ -1,5 +1,5 @@
 /* Phase III · forme II : le combat de la Sans-Fond dans la direction artistique des maquettes (c2-combats « P3 · la Sans-Fond » + retouches du 28/11).
-   Le dessin est dans 43-sans-fond-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé, les temps, fenêtres,
+   Le dessin est dans 45-p3-form2-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé, les temps, fenêtres,
    rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt). Les instants du jeu sont rejoués dans le temps de la maquette
    (DA4().warp) ; les sons, secousses et gerbes de l'ancien rendu (drawEclGame, 47-p3-form2-logic.js) sont conservés ici, aux mêmes instants et aux mêmes valeurs.
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une seule translation autour du dessin). */
@@ -150,7 +150,7 @@ const P4DA=(()=>{
           D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
         if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
-    s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
+    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
     return{gt,s,fxs}}
   function tour(){const D=DA4();ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';ctx.translate(dx(),dy());pts(D);
