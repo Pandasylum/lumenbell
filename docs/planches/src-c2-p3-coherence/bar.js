@@ -1,7 +1,7 @@
 /* Planche « P3 cohérence » : bandeau en bas à gauche (dans l'IIFE du chapitre). Rien de ce fichier ne va dans le jeu.
    Avant = le jeu actuel ; Après = les cinq retouches (apres.js, drapeau P3C.fix). Bascule libre en plein combat ; Forme I / Forme II sautent au combat du Phare. */
 (function(){
-  const VER='v1';let immortel=true,run=0;
+  const VER='v2';let immortel=true,run=0;
   const bar=document.createElement('div');bar.id='p3Bar';
   bar.innerHTML='<div><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="1">Forme I</button><button data-m="2">Forme II</button><button data-m="i" class="on">Sans mort</button><button data-m="x">Masquer</button><span>'+VER+'</span></div>';
   const st=document.createElement('style');st.textContent='#p3Bar{position:fixed;left:6px;bottom:6px;z-index:99999;opacity:.92;font:12px/1 system-ui,sans-serif}#p3Bar div{display:flex;gap:3px;align-items:center}#p3Bar span{color:#99a;padding:0 6px}#p3Bar button{font:inherit;padding:8px 10px;border:1px solid #556;border-radius:4px;background:#0b0d16cc;color:#cdd;cursor:pointer}#p3Bar button.on{background:#e8ecf8;color:#111;border-color:#fff}#p3Bar.min button:not([data-m=x]),#p3Bar.min span{display:none}';

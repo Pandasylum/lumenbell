@@ -6,7 +6,7 @@
    4. dôme et gueule gardés monstrueux, valeur ramenée vers la rouille, un seul liseré clair ;
    5. l'ancre plantée : planches fendues, motte, ombre au sol.
    Coût : pièces cuites une fois (piece()) + quelques tracés par image ; aucun calque plein écran. */
-var P3C={fix:true,f1:false,f2:false,EP:1.32,DENT:'#e2d3b2'};
+var P3C={fix:true,sf:false,f1:false,f2:false,EP:1.32,DENT:'#e2d3b2'};
 (function(){
   const TAU=Math.PI*2;
   const rot=(r,x,y)=>[x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)];
@@ -37,11 +37,11 @@ var P3C={fix:true,f1:false,f2:false,EP:1.32,DENT:'#e2d3b2'};
     c.restore()}
   const anse=(q,d)=>{const[dx,dy]=rot(q.r||0,0,d*(q.sy||1));return[q.x+dx,q.y+dy]};
   /* 1 · forme I : la tentacule part du plateau tournant, monte et s'enroule au col de la cloche (k 0 : corps, derrière ; 1 : tours, devant) */
-  P3C.epaule=(c,H,q,k)=>{const A=anse(q,-36),z=q.z??0,s=Math.sin(q.al||0),o=[H.TX+46*s,H.G-250+6*z];
+  P3C.epaule=(c,H,q,k)=>{return;const A=anse(q,-36),z=q.z??0,s=Math.sin(q.al||0),o=[H.TX+46*s,H.G-250+6*z];
     if(!k){tent(c,o,[o[0]+s*10,o[1]-34],[A[0]-s*34,A[1]-46],A,8.5,1,false,true);return}
     tours(c,...anse(q,-24),q.r||0,q.sx||1,q.sy||1,22,5,2)};
   /* la lanterne pendue (forme I) : prise au crochet par une tentacule issue du haut de la tour */
-  P3C.lanterne=(c,H,q,k)=>{if(!H)return;const A=anse(q,-31);
+  P3C.lanterne=(c,H,q,k)=>{return;if(!H)return;const A=anse(q,-31);
     if(!k){tent(c,[H.TX+28,H.G-262],[H.TX+50,H.G-300],[A[0]+6,A[1]-34],A,7,1,false,true);return}
     tours(c,A[0],A[1]+2,q.r||0,1,1,6.5,3.6,2)};
   /* 1 + 3 · forme II : les liens partent du bord du dôme (assise) ; cloches et lanterne : la tentacule les tient au col */
@@ -49,7 +49,7 @@ var P3C={fix:true,f1:false,f2:false,EP:1.32,DENT:'#e2d3b2'};
   const TENU={epL:-36,epR:-36,veilleuse:-31};
   P3C.lien=(c,H,n,q,med,tent_)=>{const dev=(q.z??-1)>=0,o=dev?BORDDOME(med,q):[med.x,med.y],end=TENU[n]!=null?anse(q,TENU[n]):[q.x,q.y];
     const m=[(o[0]+end[0])/2,(o[1]+end[1])/2];tent(c,o,[lp_(o[0],m[0],.6),o[1]+(dev?28:-50)],[m[0],end[1]+(TENU[n]!=null?-26:20)],end,TENU[n]!=null?9:9.5,Math.min(1,tent_*1.25),false,true)};
-  P3C.tient=(c,H,n,q,med,tent_)=>{if(TENU[n]==null||!q||tent_<=0)return;const A=anse(q,TENU[n]+6);if(n==='veilleuse')tours(c,A[0],A[1]-2,q.r||0,q.sx||1,q.sy||1,6.5,3.6,2,Math.min(1,tent_*1.25));else tours(c,...anse(q,-24),q.r||0,q.sx||1,q.sy||1,22,5,2,Math.min(1,tent_*1.25))};
+  P3C.tient=(c,H,n,q,med,tent_)=>{return;if(TENU[n]==null||!q||tent_<=0)return;const A=anse(q,TENU[n]+6);if(n==='veilleuse')tours(c,A[0],A[1]-2,q.r||0,q.sx||1,q.sy||1,6.5,3.6,2,Math.min(1,tent_*1.25));else tours(c,...anse(q,-24),q.r||0,q.sx||1,q.sy||1,22,5,2,Math.min(1,tent_*1.25))};
   const lp_=(a,b,k)=>a+(b-a)*k;
   /* 2 + 5 · ombre commune : une seule tache plate sous la souche, l'ancre et les étais (aplats, pas de halo) */
   P3C.ombre=(c,H)=>{const{TX,G}=H;c.save();c.fillStyle='rgba(1,8,12,.42)';c.beginPath();c.ellipse(TX+6,G+7,300,14,0,0,TAU);c.fill();

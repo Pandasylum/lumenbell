@@ -16,17 +16,17 @@ rep("mettre(c,PC[cal],q)}}","if(P3C.f1&&nom==='veilleuse')P3C.lanterne(c,P3K1,q,
 rep("tourne(c,LQ.th);","tourne(c,LQ.th);if(P3H)P3C.ceinture(c,P3H);")
 # --- forme II ---
 rep("function eclatee(c,pose,med,t,tent){","let P3K2=null;const P3H2=()=>P3K2||(P3K2=P3C.bake("+AIDES+",2));\nfunction eclatee(c,pose,med,t,tent){const P3H=P3C.f2?P3H2():null;")
-rep("const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;","const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;if(P3H)return P3C.lien(c,P3H,n,q,med,tent);")
+rep("const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;","const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;if(P3H&&P3C.sf)return P3C.lien(c,P3H,n,q,med,tent);")
 rep("const une=n=>{","const une=n=>{une0(n);if(P3H)P3C.tient(c,P3H,n,pose[n],med,tent)};const une0=n=>{")
 rep("derriere.filter(n=>SOUCHE.has(n)).forEach(une);","derriere.filter(n=>SOUCHE.has(n)).forEach(une);if(P3H)P3C.ceinture(c,P3H);")
 rep("ST.last=pose;c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();",
     "ST.last=pose;P3C.f2=P3C.fix;if(P3C.f2)P3C.ombre(c,P3H2());else{c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();}")
 rep("eclatee(c,pose,med,t,s.tent!=null?s.tent:.75)}","try{eclatee(c,pose,med,t,s.tent!=null?s.tent:.75)}finally{P3C.f2=false}}")
 # la Sans-Fond (fonctions jumelles, seulement pendant la scène de la forme II) : tentacules mats et épais, gueule et dôme ramenés vers la rouille
-rep("function tentacule(c,p0,p1,p2,p3,w,a,crocs){","function tentacule(c,p0,p1,p2,p3,w,a,crocs){if(P3C.f2)return P3C.tent(c,p0,p1,p2,p3,w*P3C.EP,a,crocs,1);",2)
-rep("c.strokeStyle='rgba(190,252,236,.8)';c.lineWidth=Math.max(1,r*.025);c.stroke(dome);","if(P3C.f2)P3C.dome(c,r);else{c.strokeStyle='rgba(190,252,236,.8)';c.lineWidth=Math.max(1,r*.025);c.stroke(dome);}",2)
-rep("c.fillStyle='#dffaf2';","c.fillStyle=P3C.f2?P3C.DENT:'#dffaf2';",2)
-rep("c.strokeStyle='rgba(130,240,255,.8)';c.lineWidth=r*.03;","if(P3C.f2)P3C.levre(c,r,gy,rx,ry);c.strokeStyle=P3C.f2?'rgba(0,0,0,0)':'rgba(130,240,255,.8)';c.lineWidth=r*.03;",2)
-rep("c.strokeStyle='rgba(170,250,255,.8)';c.lineWidth=r*.04;","if(P3C.f2){c.strokeStyle='#120a0c';c.lineWidth=r*.075;c.beginPath();c.ellipse(u*r*.98,v*r*.95,r*.13,r*.07,an,0,TAU);c.stroke()}c.strokeStyle=P3C.f2?'#a8684a':'rgba(170,250,255,.8)';c.lineWidth=r*.04;",2)
+rep("function tentacule(c,p0,p1,p2,p3,w,a,crocs){","function tentacule(c,p0,p1,p2,p3,w,a,crocs){if(P3C.f2&&P3C.sf)return P3C.tent(c,p0,p1,p2,p3,w*P3C.EP,a,crocs,1);",2)
+rep("c.strokeStyle='rgba(190,252,236,.8)';c.lineWidth=Math.max(1,r*.025);c.stroke(dome);","if(P3C.f2&&P3C.sf)P3C.dome(c,r);else{c.strokeStyle='rgba(190,252,236,.8)';c.lineWidth=Math.max(1,r*.025);c.stroke(dome);}",2)
+rep("c.fillStyle='#dffaf2';","c.fillStyle=P3C.f2&&P3C.sf?P3C.DENT:'#dffaf2';",2)
+rep("c.strokeStyle='rgba(130,240,255,.8)';c.lineWidth=r*.03;","if(P3C.f2&&P3C.sf)P3C.levre(c,r,gy,rx,ry);c.strokeStyle=P3C.f2&&P3C.sf?'rgba(0,0,0,0)':'rgba(130,240,255,.8)';c.lineWidth=r*.03;",2)
+rep("c.strokeStyle='rgba(170,250,255,.8)';c.lineWidth=r*.04;","if(P3C.f2&&P3C.sf){c.strokeStyle='#120a0c';c.lineWidth=r*.075;c.beginPath();c.ellipse(u*r*.98,v*r*.95,r*.13,r*.07,an,0,TAU);c.stroke()}c.strokeStyle=P3C.f2&&P3C.sf?'#a8684a':'rgba(170,250,255,.8)';c.lineWidth=r*.04;",2)
 # le faisceau redessine la cloche qui tire : ses tours de tentacule aussi
 rep("if(t>=B.ts-B.pre&&t<B.ts+B.D){mettre(c,B.side?PC.epR:PC.epL,LQ[B.side]);","if(t>=B.ts-B.pre&&t<B.ts+B.D){mettre(c,B.side?PC.epR:PC.epL,LQ[B.side]);if(P3C.fix&&P3K1)P3C.epaule(c,P3K1,LQ[B.side],1);")
