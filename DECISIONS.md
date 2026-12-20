@@ -263,3 +263,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-19 · Temps morts dans les sorts C2-C3 : le repos habité se prolonge dans les creux des sorts (égarés, chef, souche ; Ancien, Phare), rien pendant les rages, aucun timing changé : docs/decisions/2026-12-19-temps-morts-sorts.md
 - 2026-12-19 · Parfait et critique lisibles, sans texte : étoile à rayons, arrêt plus long et tintement au parfait ; éclats gardés en l'air qui frappent une seconde fois au critique (2 cases, cloche) ; la leçon ne compte jamais comme parfait ; commun `LB.parfait` : docs/decisions/2026-12-19-parfait-critique.md
 - 2026-12-20 · Tous les bruitages restants (169 sons des chapitres + 4 du hub) en vrais enregistrements CC0, même recette que les PR 386 et 392 ; musiques gardées : docs/decisions/2026-12-20-tous-les-sons-cc0.md
+- 20 déc. : haut fait « Je suis un grand garçon » (C1, 3 phases sans aide, tous modes). Voir docs/decisions/2026-12-20-grand-garcon.md

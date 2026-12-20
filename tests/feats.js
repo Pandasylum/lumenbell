@@ -19,6 +19,10 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   fresh();F.phase(1,1,{dk:'hard'});F.won(1,1,{hp:3});ck(got('1-arch'),'Difficile compte');
   fresh();F.phase(1,1,{dk:'normal'});F.hit();F.phase(1,1,{dk:'normal'});F.won(1,1,{hp:4});ck(got('1-arch'),'un nouvel essai remet les coups à zéro');
   fresh();F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:4});F.phase(1,3,{dk:'normal'});F.won(1,3,{hp:4});ck(got('1-crucible')&&got('1-bell'),'Fonderie et Clocher propres');
+  // Je suis un grand garçon : les 3 phases du C1 sans aide, dans le désordre, tous modes ; aide allumée en cours d'essai = l'essai ne compte pas
+  fresh();F.phase(1,3,{dk:'easy'});F.won(1,3,{hp:6});F.phase(1,1,{dk:'hard'});F.won(1,1,{hp:3});ck(!got('1-grown'),'grand garçon : 2 phases sur 3');
+  F.phase(1,2,{dk:'normal'});LB.help.enable();F.won(1,2,{hp:4});ck(!got('1-grown'),'grand garçon : aide allumée en plein essai, ne compte pas');
+  LB.store.set(LB.key('help'),'0');LB.help.mount();LB.help.use({});F.phase(1,2,{dk:'normal'});F.won(1,2,{hp:4});ck(got('1-grown'),'grand garçon : 3 phases acquises (en réessayant)');
   fresh();F.phase(2,1,{dk:'normal'});F.spoil('fooled');F.won(2,1,{hp:4});ck(!got('2-eye'),'Pas dupe : un reflet esquivé la ruine');
   fresh();F.phase(2,1,{dk:'normal'});F.hit('orb');F.won(2,1,{hp:3});ck(got('2-eye'),'Pas dupe : un coup reçu ne la ruine pas');
   fresh();F.phase(2,2,{dk:'normal'});F.hit('wave');F.won(2,2,{hp:3});ck(!got('2-nowet')&&!got('2-harpoon'),'une vague ruine Même pas mouillé et Pas une tache de rouille');

@@ -30,6 +30,7 @@ LB.FEATS=[
  {id:"1-spiked",grp:1,g:"spiked",t:{en:"Hands Off the Ball",fr:"Touche pas à ma boule"},h:{en:"The chain swings wide. The ball never finds you.",fr:"La chaîne fouette large. La boule ne te trouve jamais."}},   // Phase I sans un seul coup de boule à chaîne reçu, Normal ou plus.
  {id:"1-horns",grp:1,g:"horns",t:{en:"The Colossus Kneels",fr:"Le Colosse à genoux"},h:{en:"No mercy, and still he knelt.",fr:"Sans pitié, et pourtant il a plié."}},   // Finir le Chapitre I en Difficile.
  {id:"1-trialF",grp:1,g:"trialF",t:{en:"Tried by Fire",fr:"Passé par le feu"},h:{en:"Three fights in one breath, and the ember was not enough.",fr:"Trois combats d’un seul souffle, et la braise n’a pas suffi."}},   // Réussir l’Épreuve du feu.
+ {id:"1-grown",grp:1,g:"grown",t:{en:"Big Boy Now",fr:"Je suis un grand garçon"},h:{en:"The bridge, the Foundry, the Bell Tower: no track to guide you.",fr:"Le pont, la Fonderie, le Clocher : sans frise pour te guider."}},   // Gagner chacune des 3 phases du Chapitre I sans aide visuelle pendant l’essai, dans l’ordre et le mode qu’on veut (chaque phase acquise reste acquise).
  {id:"2-tower",grp:2,g:"tower",t:{en:"Last Tide",fr:"La dernière marée"},h:{en:"Beneath the reefs, a drowned light waits for its last tide.",fr:"Sous les récifs, une lumière noyée attend sa dernière marée."}},   // Finir le Chapitre II.
  {id:"2-eye",grp:2,g:"eye",t:{en:"Not Fooled",fr:"Pas dupe"},h:{en:"In the Mirror Hall, not one reflection made you move.",fr:"Dans la salle des reflets, aucun ne t’a fait bouger."}},   // Phase I sans mordre à un seul reflet, Normal ou plus.
  {id:"2-harpoon",grp:2,g:"harpoon",t:{en:"Not a Speck of Rust",fr:"Pas une tache de rouille"},h:{en:"In the Hold, the Elder left nothing on your cloak.",fr:"Dans la cale, l’Ancien n’a rien laissé sur ta cape."}},   // Phase II (l’Ancien de Rouille) sans être touché, Normal ou plus.
@@ -120,6 +121,7 @@ function glyph(c,g){c.beginPath();
    case'fall':c.save();c.translate(0,34);c.rotate(.5);c.translate(0,-34);lan(false);c.restore();c.moveTo(-11,44);c.lineTo(11,44);break;
    case'perfect':ring(10);c.moveTo(3,34);c.arc(0,34,3,0,6.283);c.moveTo(0,20.5);c.lineTo(0,24);break;
    case'flame':fl(0,34,1.1);break;
+   case'grown':c.moveTo(-11,44);c.lineTo(11,44);c.moveTo(3,44);c.lineTo(0,41);c.lineTo(-3,44);c.lineTo(0,47);c.closePath();lan(false);break;
    case'arch':c.moveTo(-11,28);c.lineTo(11,28);c.moveTo(-9,42);c.lineTo(-9,33);c.quadraticCurveTo(0,24,9,33);c.lineTo(9,42);break;
    case'crucible':c.moveTo(-8,28);c.lineTo(8,28);c.lineTo(6,40);c.quadraticCurveTo(0,44,-6,40);c.closePath();c.moveTo(8,28);c.lineTo(11,26);fl(0,24.5,.3);break;
    case'bell':bl(0,35,1.6);c.moveTo(1.6,42.5);c.arc(0,42.5,1.6,0,6.283);break;
@@ -286,7 +288,8 @@ const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible']],'1:3':[
   '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[],
   '3:1':[['3-nine']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump']]};
 const CNT={tally:[100,500,1000,2500],perf:[25,100,250,500],pf:10,streak:50,relit:20};   // coups arrêtés (paliers), série d'affilée, défaites avant la victoire
-const RUN={ch:0,pf:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,fell3:false};
+const RUN={help:false,ch:0,pf:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,fell3:false};
+const helpOn=()=>!!(LB.help&&LB.help.on());
 const flag=k=>{const s=read();if(s.n[k]!==1){s.n[k]=1;save(s)}};
 const flags=p=>{const n=read().n;return CHAPS.filter(c=>n[p+c]===1).length};
 function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
@@ -310,7 +313,7 @@ LB.feats={MT,NT,
   gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
     const t=LB.feats.add('tally',1),i=CNT.tally.indexOf(t);if(i>=0)LB.feats.unlock('L-tally',i+1);
     if(RUN.dk!=='easy'&&++RUN.streak>=CNT.streak)LB.feats.unlock('V-series')},
-  phase(chap,n,o){o=o||{};RUN.ch=chap;RUN.pf=0;RUN.ph=n;RUN.dk=o.dk||'normal';RUN.trial=!!o.trial;RUN.hits=0;RUN.kinds={};if(n===1){RUN.runHits=0;RUN.denied=0}},
+  phase(chap,n,o){o=o||{};RUN.ch=chap;RUN.help=helpOn();RUN.pf=0;RUN.ph=n;RUN.dk=o.dk||'normal';RUN.trial=!!o.trial;RUN.hits=0;RUN.kinds={};if(n===1){RUN.runHits=0;RUN.denied=0}},
   newRun(){RUN.fell3=false},   // nouvelle partie choisie dans le menu (pas un « Recommencer » d'Épreuve) : « Revenant » repart de zéro
   /* arrêt parfait (appui dans la fenêtre perf du geste) : compteur cumulé (paliers) et 10 dans la même phase, Normal ou plus. Compte même si le seuil de rage plafonne les dégâts */
   perfect(){const t=LB.feats.add('perfects',1),i=CNT.perf.indexOf(t);if(i>=0)LB.feats.unlock('L-perfect',i+1);
@@ -323,6 +326,7 @@ LB.feats={MT,NT,
   lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
   won(chap,n,o){o=o||{};
     if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
+    if(chap===1&&n<=3&&!RUN.help&&!helpOn()){flag('nohelp'+n);const f=read().n;if(f.nohelp1===1&&f.nohelp2===1&&f.nohelp3===1)LB.feats.unlock('1-grown')}   // sans aide, tous modes ; une phase gagnée reste acquise
     if(o.hp===1)LB.feats.unlock('V-thread');
     if((+read().n['def-'+chap+'-'+n]||0)>=CNT.relit)LB.feats.unlock('L-relit');
     if(o.final)finish(chap)},
@@ -335,5 +339,6 @@ LB.feats={MT,NT,
   toast(id){Q.push(id);pump()},
   busy:null,hall,
   title(id){const f=byId(id);return f?say(titleOf(f,read())):''}};
+if(LB.help)for(const k of['set','enable'])if(LB.help[k]){const f=LB.help[k];LB.help[k]=function(){const r=f.apply(this,arguments);if(helpOn())RUN.help=true;return r}}   // aide allumée en plein essai : l'essai ne compte pas pour « Je suis un grand garçon »
 LB.feats.sync();   // une cloche « Toutes les cloches » rallumée avant l'ajout d'un chapitre se rééteint dès le chargement
 }
