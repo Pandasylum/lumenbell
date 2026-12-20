@@ -20,9 +20,10 @@ function leaf(t){const A=CINE_A.leaf,m=mt(t);return sm(sg(m,A.open[0],A.open[1])
 /* ---- the ceiling seen from below, vanishing lines towards the middle of the hold ---- */
 const FX=480,FY=250,fuite=(x,y0,y1)=>FX+(x-FX)*(FY-y1)/(FY-y0);
 const T0=84,T1=348,P1=56,Q=[[T0,0],[T1,0],[fuite(T1,0,P1),P1],[fuite(T0,0,P1),P1]];
-function plafond(){poly([[-80,0],[W+120,0],[W+120,58],[-80,58]],'#070f13');
-  for(let x=-80;x<=1100;x+=95)poly([[x,0],[x+14,0],[fuite(x+14,0,58),58],[fuite(x,0,58),58]],'#0e1d22');
-  poly([[-80,56],[W+120,56],[W+120,70],[-80,70]],'#13262b');poly([[-80,56],[W+120,56],[W+120,58.5],[-80,58.5]],'rgba(176,244,220,.28)')}
+function plafond(){const a=LB.ailes.X,l=-80-a,r=W+120+a;   /* prolongé dans les ailes (LB.ailes, paysage sur téléphone) */
+  poly([[l,0],[r,0],[r,58],[l,58]],'#070f13');
+  for(let x=-80-95*Math.ceil(a/95);x<=1100+a;x+=95)poly([[x,0],[x+14,0],[fuite(x+14,0,58),58],[fuite(x,0,58),58]],'#0e1d22');
+  poly([[l,56],[r,56],[r,70],[l,70]],'#13262b');poly([[l,56],[r,56],[r,58.5],[l,58.5]],'rgba(176,244,220,.28)')}
 /* the leaf in the hole: hinged on its left edge, it swings up into the hall above (seen from below it folds towards the hinge) */
 function battant(o){const w=1-o*.9,up=o*9,A=Q[0],D=Q[3],B=[A[0]+(Q[1][0]-A[0])*w,Q[1][1]-up],C=[D[0]+(Q[2][0]-D[0])*w,Q[2][1]-up];
   const g=ctx.createLinearGradient(0,0,0,P1);g.addColorStop(0,'#5a2e16');g.addColorStop(1,'#33190d');
@@ -60,7 +61,7 @@ function ceiling(){const t=S.cine&&S.phase===1&&S.cine.k==='in'?gt-S.cine.t0:nul
 function rim(){if(!(S.cine&&S.phase===1&&S.cine.k==='in'))return;const o=S.p2Open;
   ctx.save();ctx.translate(DX,0);
   if(o>0){const g=ctx.createLinearGradient(0,P1,0,GY);g.addColorStop(0,`rgba(166,227,204,${.2*o})`);g.addColorStop(1,`rgba(166,227,204,${.03*o})`);ctx.save();ctx.globalCompositeOperation='screen';poly([Q[3],Q[2],[372,GY],[170,GY]],g);ctx.restore()}
-  ctx.save();const m=new Path2D();m.rect(-10-DX,-10,W+20,66);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();ctx.restore();
+  ctx.save();const m=new Path2D();m.rect(-10-DX-LB.ailes.X,-10,W+20+2*LB.ailes.X,66);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();ctx.restore();
   poly([[T0-14,0],[T1+14,0],[T1+9,9],[T0-9,9]],'#0e1d22');poly([[T0-9,9],[T1+9,9],[T1+9,11],[T0-9,11]],'rgba(176,244,220,.4)');
   ctx.restore()}
 function dust(x,y,k,w,seed){if(k<=0||k>=1)return;const r=rn(seed),e=1-(1-k)*(1-k);for(let i=0;i<14;i++){const s=(i/13-.5)*2;ctx.fillStyle=`rgba(150,190,180,${.35*(1-k)*r()})`;ctx.beginPath();ctx.arc(x+s*w*e,y-r()*26*k,4+r()*10*k,0,TAU);ctx.fill()}}

@@ -266,3 +266,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-20 · Tous les bruitages restants (169 sons des chapitres + 4 du hub) en vrais enregistrements CC0, même recette que les PR 386 et 392 ; musiques gardées : docs/decisions/2026-12-20-tous-les-sons-cc0.md
 - 2026-12-20 · Facile plus doux : récupération 0,5 s, tenue 4 s avant fatigue, aide visuelle proposée à chaque défaite (Facile et Normal), moins de coups à la file au Phare et aux 4 boss du C3 ; PV inchangés : docs/decisions/2026-12-20-facile-doux.md
 - 20 déc. : haut fait « Je suis un grand garçon » (C1, 3 phases sans aide, tous modes). Voir docs/decisions/2026-12-20-grand-garcon.md
+- 2026-12-20 · Paysage mobile : décor de chaque phase vraiment prolongé jusqu'aux bords de l'écran (jamais de miroir), arène inchangée, LB.ailes : docs/decisions/2026-12-20-decors-larges-paysage.md
