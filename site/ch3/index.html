@@ -436,12 +436,12 @@ LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.13},
   dodge:{act:.333,rec:.7,grace:.05,perf:.13},
   hold:{act:.333,rec:.7,grace:.06,perf:.13,drain:.36,regen:.38,broken:.9},
-  release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   
+  release:{min:.25,fatigue:{easy:4,normal:2.5,hard:2}},                   
   deny:.25,                                         
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:1},
+  easy:{hp:6,m:2,rm:.72},     
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
@@ -1689,7 +1689,7 @@ LB.help=(()=>{
     locked(){return lock},
     set(v){if(lock)return;val=!!v;LB.store.set(LB.key('help'),val?'1':'0')},
     use(d){deaths=0;if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
-    defeat(easy){if(!easy||LB.help.on())return false;return++deaths===3},
+    defeat(){if(lock||LB.help.on())return false;deaths++;return true},
     enable(){lock=false;val=true;LB.store.set(LB.key('help'),'1')},
     get deaths(){return deaths}
   };
@@ -2304,9 +2304,10 @@ const SP={p1:{
   rest:{hard:0},
   cortegeFrom:4,                
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
-  rage1:{at:1.35,step:.6,n:{easy:4,normal:5,hard:5},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
+  rage1:{at:1.35,step:.6,n:{easy:3,normal:5,hard:5},rose:2,lead:1.5,fly:.3,coil:{t0:.35,t1:.9,f0:.45,h:250,r:30,turns:2.5,w:24,load:.3,lean:46},x0:235},
   rage2:{at:1.8,n:4,hid:2},                                      
-  ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['t',6.3],['r',6.75],['e',8.1],['v',9.9]],
+  ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['e',8.1],['v',9.9]],   
+         
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]],
           hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.2],['l',8.1],['e',9.0],['v',10.8]]},
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   
@@ -2325,15 +2326,15 @@ const SP={p1:{
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 
   boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      
-  etreinte:{at:1.35,step:.45,n:{easy:3,normal:4,hard:4},vill:1.8,grow:[.95,.25],
+  etreinte:{at:1.35,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,grow:[.95,.25],
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   glands:{hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:-30,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
-  finalAt:{easy:[.9,2.7,3.6],normal:[.9,3.6,4.5,9.0],hard:[.9,3.6,4.5,9.0]},
+  finalAt:{easy:[.9,2.7],normal:[.9,3.6,4.5,9.0],hard:[.9,3.6,4.5,9.0]},
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
-  final:{easy:['fouet','racine','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet']},   
+  final:{easy:['fouet','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet']},   
   riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   
   lag:{marcheur:.5,fouet:.5,racine:.5,boule:0,bouleRate:.65,rage:.25},   
   fx:{keep:2.2,len:{boule:1.6,onde:1.6,rage:3.2,ult:3.4}},
@@ -2348,13 +2349,13 @@ const SP={p1:{
   split:{from:.1,to:2.1,fall:[.5,2.2]}},p3a:{
   semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.05]}},
   ronde:{easy:{H:[[1.35,2.7]],sw:null},normal:{H:[[1.35,2.7]],sw:3.6},hard:{H:[[1.35,2.7]],sw:3.6}},
-  ves:{easy:{X:[430,385,340],o:[[1,1.35],[0,1.8],[2,2.25]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
+  ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.5]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
   combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},      
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
-  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],x:[430,370,310],split:1.15},
+  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310],split:1.15},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          
   lag:{n:.5,rage:.55},                                   
   fx:{keep:2.2},
@@ -2367,7 +2368,7 @@ const SP={p1:{
   reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:12,pull:9.3,exit0:9.9,exit1:12.9,eyesS:12.1,arms:12.6,roar:13.8,d:15.4},
   intro:{dur:15.4},ko:{end:6.9},                           
 },p3b:{
-  luc:{easy:{s:[1.35,1.8,2.25],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
+  luc:{easy:{s:[1.35,1.8],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
   bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.8],['h',2.25,3.15],['b',3.6]]},
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
   brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.6}},
@@ -2376,7 +2377,7 @@ const SP={p1:{
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   
   rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
-  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],stomp:8.1,f:{genou:1.7,lant:2.2,glas:4,coupe:5.6,detail:5.9,recul:7.5,fin:10.5}},
+  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05]},stomp:8.1,f:{genou:1.7,lant:2.2,glas:4,coupe:5.6,detail:5.9,recul:7.5,fin:10.5}},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.5,rage:.55},
   fx:{keep:2.2},
@@ -4341,6 +4342,7 @@ return{draw,IDLE,PO,lp,loc,ctrTime,ctrHits:k=>CTR2[k]?CTR2[k].hits():null,veilK:
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
 const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1});   
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0});   
+const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'ronde'}},
@@ -4353,10 +4355,10 @@ const SPELLS3={
     return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end},rl3(Q.big,from)],kind:'att',cn:'rafale'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(pt3),R.roots.map(tp3)),kind:'att',cn:'rage'}},
   rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([pt3(R.port)]),kind:'att',cn:'rage'}},
-  ults(){const R=SP.p3a.ults;return{th:[rl3(R.hold[0][1],R.hold[0][0]),pt3(R.port)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
+  ults(){const R=dk3(SP.p3a.ults);return{th:[rl3(R.hold[0][1],R.hold[0][0]),pt3(R.port)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
   rage1c(){const R=SP.p3b.rage1c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.stomps.map(tp3),[pt3(R.port),rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
   rage2c(){const R=SP.p3b.rage2c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[tp3(R.stomp)]),kind:'att',cn:'rage'}},
-  ultc(){const R=SP.p3b.ultc;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[rl3(R.hold[1][1],R.hold[1][0]),tp3(R.stomp)]),kind:'att',cn:'rage'}}
+  ultc(){const R=dk3(SP.p3b.ultc);return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[rl3(R.hold[1][1],R.hold[1][0]),tp3(R.stomp)]),kind:'att',cn:'rage'}}
 };
 Object.assign(SPELLS,SPELLS3);
 const RAGES3={1:['rage1s','rage1c'],2:['rage2s','rage2c'],9:['ults','ultc']};
@@ -5041,7 +5043,7 @@ reg('rage2s',8.6,(c,lt,T)=>{
     over:(c,L)=>{hitFx(c,lt,taps,91);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,SHOULDER_R,'eclats',95,{gx:STX+150})}}})});
 function emergence(c,lt,T,ts,base){return TRZ.emerge(c,lt,T,ts,{drawStump,stumpPose,chunks,DEBRIS,SPLIT_T,stag,W,CY})}
 reg('ults',18,(c,lt,T)=>{
-  const R=T3.ults,lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),ts=ca+CT.hit+R.split,X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);
+  const R=dk3(T3.ults),lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),ts=ca+CT.hit+R.split,X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);
   const A=armsRest(T);if(tk>=.5)delete A.R;const dig=sm(pg(lt,1.4,1.8))*(1-sm(pg(lt,2.9,3.2)));A.L.fi=[A.L.fi[0],A.L.fi[1]+40*dig];RT.forEach(ti=>{const q=bump(lt,ti-.4,ti-.12,ti+.15);if(q>0){A.L.fi=[A.L.fi[0],A.L.fi[1]-80*(1-Math.abs(q*2-1))];A.L.open=.2}});sweepL(A.L,lt,R.hold[1][1]);
   const e1=R.hold[0][1],u=ez(pg(lt,1.6,2.4))*(lt<e1?1:0),sq=lt>e1-.6&&lt<e1?pg(lt,e1-.6,e1):0,rg=.6;
   frame(c,T,{cu:lt-ca,big:1,piece:1,rage:lt<ca?rg:0,shake:(lt<1.6?2:0)+cShake(lt-ca,1),hero:heroCombo(lt,taps,H_,ca),
@@ -5166,7 +5168,7 @@ function lanternFall(c,u){if(u<F14.lant)return;const k=pg(u,F14.lant,F14.lant+.6
   c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(x,LANT_REST[1]+4,16*k,3,0,0,TAU);c.fill();B3.lantern(c,x,y-14,1.1,r,{})}
 reg('ultc',1e9,(c,lt,T)=>{   
 
-  setF14(CA());const R=T3.ultc,u=lt,H_=R.hold,raf=R.raf,taps=raf.concat([R.stomp]),ca=F14.ca,imp=ca+CT.hit;
+  setF14(CA());const R=dk3(T3.ultc),u=lt,H_=R.hold,raf=R.raf,taps=raf.concat([R.stomp]),ca=F14.ca,imp=ca+CT.hit;
   const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,stomps:[R.stomp],low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[R.hold[1][0]+.1,R.hold[1][1]]});
   if(u<2.3){const r=bump(u,.2,.6,2.2);base.head+=.15*r;base.jaw=r*.6}
   if(u<F14.coupe){const S=u<imp?base:kneelStag(T,u,base),fo=u-imp;
@@ -5683,7 +5685,7 @@ function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=fals
 function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
-  if(!tr&&LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   
+  if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   
   showCard(o)}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},

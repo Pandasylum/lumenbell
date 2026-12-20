@@ -277,6 +277,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
 - Sur téléphone, le jeu se tient en paysage : l'arène prend toute la hauteur sans rien perdre du décor, chaque vie flotte au-dessus de son personnage, et un gros bouton rond attend le pouce en bas à droite.
 - Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
+- Le mode Facile pardonne plus : après un appui raté, le Veilleur se remet plus vite, et la garde tient plus longtemps. Le Phare et les boss du Chapitre III enchaînent moins de coups à la file, et le jeu propose l'aide visuelle après chaque défaite.
 - Nouveau haut fait « Je suis un grand garçon » (Chapitre I) : gagner le pont, la Fonderie et le Clocher sans aide visuelle, dans l'ordre et le mode qu'on veut ; chaque phase reste acquise.
 - Hauts faits : 5 « sans tel sort » (Fonderie, Clocher, Phare, égarés C3, souche C3) et « Coup double » (contres critiques 1/10/50) ; les « Pile… » par phase disparaissent.
 - Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.

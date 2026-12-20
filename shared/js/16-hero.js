@@ -14,14 +14,14 @@ LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.13},
   dodge:{act:.333,rec:.7,grace:.05,perf:.13},
   hold:{act:.333,rec:.7,grace:.06,perf:.13,drain:.36,regen:.38,broken:.9},
-  release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   /* tenir puis relâcher (Chapitre III) : tenir min s charge la lumière ; une fois chargé, on relâche à tout moment jusqu'à la fatigue (fatigue s de tenue continue, la même table dans tous les chapitres, selon la difficulté : le dôme cède, il faut relâcher). Un relâcher plus court ne repousse rien */
+  release:{min:.25,fatigue:{easy:4,normal:2.5,hard:2}},                   /* tenir puis relâcher (Chapitre III) : tenir min s charge la lumière ; une fois chargé, on relâche à tout moment jusqu'à la fatigue (fatigue s de tenue continue, la même table dans tous les chapitres, selon la difficulté : le dôme cède, il faut relâcher). Un relâcher plus court ne repousse rien */
   deny:.25,                                         /* appui refusé : durée du retour rouge */
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
 /* Difficulté du Veilleur : PV (hp), multiplicateurs de l'action (m) et de la récupération (rm). trial : Épreuve, 4 PV au départ, tous les PV rendus entre les
    phases (heal:true, décision du 14 décembre ; le +1 PV du 31 octobre est remplacé) ; elle s'ajoute à la difficulté de base (m et rm de Normal ou de Difficile). */
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:1},
+  easy:{hp:6,m:2,rm:.72},     /* Facile : récupération 0,5 s au lieu de 0,7 s, une erreur coûte moins (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}

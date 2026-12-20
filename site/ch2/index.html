@@ -436,12 +436,12 @@ LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.13},
   dodge:{act:.333,rec:.7,grace:.05,perf:.13},
   hold:{act:.333,rec:.7,grace:.06,perf:.13,drain:.36,regen:.38,broken:.9},
-  release:{min:.25,fatigue:{easy:3,normal:2.5,hard:2}},                   
+  release:{min:.25,fatigue:{easy:4,normal:2.5,hard:2}},                   
   deny:.25,                                         
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:1},
+  easy:{hp:6,m:2,rm:.72},     
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
@@ -1689,7 +1689,7 @@ LB.help=(()=>{
     locked(){return lock},
     set(v){if(lock)return;val=!!v;LB.store.set(LB.key('help'),val?'1':'0')},
     use(d){deaths=0;if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
-    defeat(easy){if(!easy||LB.help.on())return false;return++deaths===3},
+    defeat(){if(lock||LB.help.on())return false;deaths++;return true},
     enable(){lock=false;val=true;LB.store.set(LB.key('help'),'1')},
     get deaths(){return deaths}
   };
@@ -4852,7 +4852,7 @@ const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
   win:{bolt:[.2,.55],beam:[.2,.5],chunk:[.2,.7],spike:[.2,.7],anchor:[.2,.8],bell:[.2,.75],shard:[.2,.6],sonic:[.2,.75],dazzle:[.06,.3]},
   lampOut:1};   // s the lamp that fired a countered bolt stays out
 const PHARE_DIFF={
-  easy:{ring:[3,3],storm:3,rain:6,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[3,4],shrink:1},glas:5,sig:false,rest:.6},
+  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
   normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
   hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[1],[1,2]],[[2],[2,3]]]};   // Hard = Normal's combos; it keeps the signature and the 4th spike (decision of 19 Dec 2026)
@@ -7571,7 +7571,7 @@ function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   const o={eye:DF.eye(),title:DF.title(),
     desc:DF.body()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.dk,true):retryPhase(),onMenu:showMenu};
-  if(!tr&&LB.help.defeat(S.dk==='easy')){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}
+  if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}
   showCard(o);
 }
 function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=null;S.form=1;S.mode='card';hud();beginPlay()}

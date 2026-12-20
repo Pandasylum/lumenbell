@@ -588,8 +588,8 @@ LB.hud={
 
 /* ---------- LB.help : aide visuelle (décision n° 3 du 28 octobre ; réglage de la roue, LB.SETTINGS_T) ----------
    Désactivée par défaut, mémorisée (lb-help), activable en Facile et Normal ; verrouillée (et décochée à l'écran, sans
-   toucher à lb-help) en Difficile et en Épreuve (décision docs/decisions/2026-11-04-aide-difficile.md). mount() lit lb-help ; use(d) au choix de la difficulté ; set(v) : réglage de la roue ; defeat(facile) :
-   true à la 3e défaite en Facile sans aide (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
+   toucher à lb-help) en Difficile et en Épreuve (décision docs/decisions/2026-11-04-aide-difficile.md). mount() lit lb-help ; use(d) au choix de la difficulté ; set(v) : réglage de la roue ; defeat() :
+   true à chaque défaite sans aide, en Facile et en Normal (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) (le chapitre propose alors « Activer l'aide visuelle » sur la carte de défaite) ;
    enable() active et mémorise ; on() : l'aide est active (aucun repère LB.cue quand elle est verrouillée) ; locked() : Difficile ou Épreuve.
    Point de règle unique : LB.help.LOCKED(d). */
 LB.help=(()=>{
@@ -602,7 +602,7 @@ LB.help=(()=>{
     locked(){return lock},
     set(v){if(lock)return;val=!!v;LB.store.set(LB.key('help'),val?'1':'0')},
     use(d){deaths=0;if(LOCKED(d))lock=true;else{lock=false;val=stored()}},
-    defeat(easy){if(!easy||LB.help.on())return false;return++deaths===3},
+    defeat(){if(lock||LB.help.on())return false;deaths++;return true},
     enable(){lock=false;val=true;LB.store.set(LB.key('help'),'1')},
     get deaths(){return deaths}
   };
