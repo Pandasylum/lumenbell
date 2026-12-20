@@ -7,18 +7,24 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
    jets : jets de feu de la Fureur ; fury : PV du Colosse → type de fureur en phase I ; les repères de la jauge du Colosse sont calculés
    depuis les rages (LB.rageHp, LB.hud.marks) ; l'aide visuelle est disponible partout sauf en Épreuve (LB.help) ;
    easy : aides et allègements, repères en cercle, seconde vie de la phase III raccourcie (PV communs de la phase III ; cut3 : coups gardés par sort au Clocher ; une seule rage, sans coup de queue en plus) ;
-   hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie, seconde vie du Clocher : FEU), rages propres à la seconde vie du Clocher ;
+   hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie : FEU), bombe de braise qui conclut un sort à distance (seconde vie du Clocher : BOMBE), rages propres à la seconde vie du Clocher ;
    fm : fenêtre du souffle ; fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
 const DIFFS={
   easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
   hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
-/* Boule de feu du Difficile : elle conclut un sort à distance et fait partie de sa série. gap : s après le dernier coup du sort ; tell : annonce à la gueule (s) ; fly : vol (s) ;
-   p : chance par sort, jamais deux sorts de suite ; p2, p3 : sorts qu'elle peut suivre à la Fonderie et au Clocher. */
-const FEU={gap:1.05,tell:.75,fly:.3,p:.5,p2:['rocks','wings'],p3:['rocks','avalanche']};
-/* son de l'annonce, au début de l'étoile à la gueule */
-function feuTell(a,h){if(h.k==='fire'&&!h.tl&&a.t>=h.at-FEU.tell-FEU.fly){h.tl=true;snd(SPELL_L.fire)}}
+/* Boule de feu du Difficile (Fonderie) : elle conclut un sort à distance et fait partie de sa série. gap : s après le dernier coup du sort ; tell : annonce à la gueule (s) ; fly : vol (s) ;
+   p : chance par sort, jamais deux sorts de suite ; p2 : sorts qu'elle peut suivre. */
+const FEU={gap:1.05,tell:.75,fly:.3,p:.5,p2:['rocks','wings']};
+/* Bombe de braise du Difficile (seconde vie du Clocher, planche docs/planches/c1-bombes.html) : elle conclut un sort à distance et fait partie de sa série.
+   apres : départ du geste après le dernier coup du sort, par sort qu'elle peut suivre ; prend, tire, arme, lance : main au poitrail, cœur arraché, bras armé, lâcher ;
+   vol, rebond, pose : en l'air, rebond, posée jusqu'à l'explosion (le temps de se préparer) ; p : chance par sort, jamais deux sorts de suite ; L1, L : premier contact et point où elle se pose (px). */
+const BOMBE={apres:{rocks:.1,avalanche:.25,waves:.15,breath:.55},prend:.2,tire:.16,arme:.24,lance:.1,vol:.5,rebond:.16,pose:.6,p:.5,L1:[PX+150,DECK-16],L:[PX+96,DECK-18]};
+/* instants du geste, en s avant l'explosion : t0 début, t1 main au poitrail, t2 cœur arraché, t3 bras armé, t4 lâcher, t5 premier contact, t6 posée */
+function bombeT(){const B=BOMBE,t6=-B.pose,t5=t6-B.rebond,t4=t5-B.vol,t3=t4-B.lance,t2=t3-B.arme,t1=t2-B.tire;return{t0:t1-B.prend,t1,t2,t3,t4,t5,t6}}
+/* son de l'annonce : au début de l'étoile à la gueule (boule de feu), au lâcher (bombe) */
+function feuTell(a,h){if(h.tl)return;if(h.k==='fire'&&a.t>=h.at-FEU.tell-FEU.fly||h.k==='bomb'&&a.t>=h.at+bombeT().t4){h.tl=true;snd(SPELL_L[h.k])}}
 for(const k of ['easy','normal','hard'])DIFFS[k].bd=LB.bossDiff(k,'ch1','colossus');
 DIFFS.tn=Object.assign({},DIFFS.normal,{trial:true});DIFFS.th=Object.assign({},DIFFS.hard,{trial:true});
 /* PV du Veilleur (hp), multiplicateurs m et rm : LB.HERO_DIFF (shared/js/16-hero.js), fusionnés ici ; l'Épreuve (tn, th) prend 4 PV au départ et tous ses PV entre les phases (heal:true) */

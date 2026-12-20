@@ -227,9 +227,9 @@ function col3Life(o,t){
   o.tete+=.06*s(t*.8)+.03*s(t*2.3);o.jaw+=Math.max(0,s(t*2.2))*2.5;o.yeux+=.06*s(t*3.1);o.wa+=.05*s(t*1.3);
 }
 /* ===== grêle de braise, chute de pierres et boule de feu, cri (maquette validée clocher-pluie.js, 28/11) =====
-   Poses calées sur les coups du jeu en temps de pose (a.pt, h.at - a.off ; ). Seuls les coups ice, rock, fire et fall comptent :
+   Poses calées sur les coups du jeu en temps de pose (a.pt, h.at - a.off ; ). Seuls les coups ice, rock et fall comptent :
    le cri et les coups de queue d'une rage gardent leur propre pose, et la fin de l'attaque ne les compte pas. */
-const K3_PLUIE=['ice','rock','fire','fall'];
+const K3_PLUIE=['ice','rock','fall'];
 const col3PluieA=a=>!!a&&(a.kind==='avalanche'||a.kind==='rocks'||a.kind==='roar');
 const col3PluieH=a=>a.hits.filter(h=>K3_PLUIE.includes(h.k));
 const k3keysL=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<=K[i][0])return k3mix(K[i-1][1],K[i][1],k3ez((t-K[i-1][0])/(K[i][0]-K[i-1][0])));return K[K.length-1][1]};
@@ -238,27 +238,33 @@ const K3_APPEL={...K3_DOS,lean:.24,tete:.46,jaw:16,off:[-96,34],nn:[52,-70],sx:1
   K3_PLONGE={...K3_DOS,lean:-.46,drop:30,plie:.7,tete:-.22,off:[-118,150],nn:[-196,62],jaw:6,yeux:.6},   /* il arrache un bloc du dallage */
   K3_HAUT={...K3_DOS,lean:.24,tete:.14,off:[8,-118],nn:[-56,-222],jaw:12,yeux:.8,ws:1.2},                   /* le bloc hissé à deux mains */
   K3_JETTE={...K3_DOS,lean:-.36,drop:14,tete:-.1,off:[-150,6],nn:[-218,-92],jaw:9,yeux:.8},
-  K3_CRACHE={...K3_DOS,lean:-.26,tete:-.16,jaw:15,off:[-84,60],nn:[20,-10],yeux:1},
   K3_ARC={...K3_DOS,lean:-.34,drop:26,plie:.55,tete:-.3,jaw:5,off:[-70,96],nn:[-34,26],yeux:.9,ws:.9},       /* il se ramasse avant le cri */
   K3_CRIP={...K3_DOS,lean:-.2,drop:10,tete:.06,jaw:17,off:[-116,10],nn:[66,-40],sx:1.08,yeux:1,ws:1.42,wa:-.5};
 function col3Pluie(a){
   const q=a.pt,off=a.off||0,H=col3PluieH(a),D=K3_DOS;if(!H.length)return null;
   const fin=H[H.length-1].at-off;let o;
-  /* boule de feu (FEU) : il inspire pendant l'annonce, crache au départ du vol */
-  const feuK=at=>[[at-FEU.tell-FEU.fly,K3_INSPIRE],[at-FEU.fly,K3_CRACHE],[at-.05,K3_CRACHE]];
-  if(a.kind==='avalanche'){const F=H.find(h=>h.k==='fire'),G_=H.filter(h=>h.k!=='fire'),fg=G_[G_.length-1].at-off;
-    o=k3keysL(q,[[0,D],[.14,K3_INSPIRE],[.36,K3_APPEL],[fg-.15,K3_APPEL]].concat(F?feuK(F.at-off):[],[[fin+.45,D]]))}
+  if(a.kind==='avalanche')o=k3keysL(q,[[0,D],[.14,K3_INSPIRE],[.36,K3_APPEL],[fin-.15,K3_APPEL],[fin+.45,D]]);
   else if(a.kind==='rocks'){const K=[[0,D]];H.forEach(h=>{const at=h.at-off;
-      if(h.k==='rock')K.push([at-.82,K3_PLONGE],[at-.72,K3_PLONGE],[at-.52,K3_HAUT],[at-.45,K3_HAUT],[at-.3,K3_JETTE],[at-.14,K3_JETTE]);
-      else K.push(...feuK(at))});
-    K.push([fin+.45,D]);K.sort((x,y)=>x[0]-y[0]);o=k3keysL(q,K)}
+      K.push([at-.82,K3_PLONGE],[at-.72,K3_PLONGE],[at-.52,K3_HAUT],[at-.45,K3_HAUT],[at-.3,K3_JETTE],[at-.14,K3_JETTE])});
+    K.push([fin+.45,D]);o=k3keysL(q,K)}
   else{o=k3keysL(q,[[0,D],[.12,K3_ARC],[.24,K3_ARC],[.38,K3_CRIP],[fin-.1,K3_CRIP],[fin+.45,D]]);
     const cri=k3bump(q,.32,fin,.14);if(!reduce&&cri>0){o.dx=(o.dx||0)+Math.sin(R.time*61)*3.5*cri;o.tete+=Math.sin(R.time*37)*.05*cri}}   /* la voix le secoue */
   return o;
 }
-function col3Atk(a){
+/* bombe de braise (Difficile, BOMBE) : geste propre, sans feu craché ; il plonge la main proche dans son poitrail, en arrache le cœur de braise,
+   arme le bras au-dessus de l'épaule (l'autre main vise) et le lance en cloche, tout le buste suit ; il reprend la pose du sort en cours */
+const K3B_POI={...K3_DOS,lean:.1,tete:.16,jaw:2,yeux:.8,off:[-74,64],nn:[-126,-72]},
+  K3B_TIRE={...K3_DOS,lean:.18,tete:.06,jaw:3,yeux:1,off:[-96,44],nn:[-30,-70],sx:1.02},
+  K3B_ARME={...K3_DOS,lean:.3,drop:4,tete:-.04,jaw:3,yeux:1,off:[-160,-14],nn:[52,-250],sx:1.05,ws:1.14,wa:-.12},
+  K3B_LANCE={...K3_DOS,lean:-.4,drop:18,tete:-.12,jaw:5,yeux:1,off:[-20,96],nn:[-262,-150],sx:1.03};
+function col3Bombe(a,o){const h=a.hits.find(x=>x.k==='bomb');if(!h)return o;
+  const r=a.t-h.at,T=bombeT();if(r<T.t0)return o;
+  const g=k3keys(r,[[T.t0,o||K3_DOS],[T.t1,K3B_POI],[T.t1+.05,K3B_POI],[T.t2,K3B_TIRE],[T.t3,K3B_ARME,'o'],[T.t3+.04,K3B_ARME],[T.t4,K3B_LANCE,'i'],[T.t4+.2,K3B_LANCE],[T.t4+.65,K3_DOS]]);
+  if(!reduce&&r>T.t3-.1&&r<T.t3+.04)g.dx=(g.dx||0)+Math.sin(R.time*50)*2;   /* il bande le bras */
+  return g}
+function col3Atk(a){return a.pt<0?null:col3Bombe(a,col3AtkSort(a))}
+function col3AtkSort(a){
   const q=a.pt,K=(a.cf!=null&&q>=a.cf)?'breath':a.kind;
-  if(q<0)return null;
   if(K==='charge')return col3Charge(a);
   if(K==='greatsword'||K==='sword2')return col3Hammer(a);
   if(K==='whip')return col3Whip(a);
