@@ -177,7 +177,9 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html{--aw:min(calc(100vw - '+2*T.side+'px),calc((100dvh - '+2*T.padV+'px) * 16 / 9))}\n'+
  'html body:has(.wrap>.stage){padding:0;overflow:hidden}\n'+
  'html .wrap{position:fixed;inset:0;width:auto;max-width:none;min-height:0;margin:0;padding:0;display:grid;grid-template:1fr/1fr;grid-template-areas:none;gap:0}\n'+
- 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:var(--aw);height:auto;aspect-ratio:16/9;margin:0}\n'+
+ 'html .wrap>.stage{grid-area:1/1;justify-self:center;align-self:center;width:calc(100vw - '+2*T.side+'px);height:calc(100dvh - '+2*T.padV+'px);aspect-ratio:auto;margin:0}\n'+
+ 'html .wrap>.stage>#c{width:100%;height:100%}\n'+   /* décor élargi jusqu\'aux bords (LB.ailes, 32-ailes.js) : l\'arène reste var(--aw), centrée */
+
  'html .wrap>.bars{position:fixed;left:0;right:0;top:'+T.top+'px;z-index:2;display:block;width:auto;margin:0;pointer-events:none}\n'+
  bar(T.barP,'.bars .bar:not(.boss)')+bar(T.barB,'.bars .bar.boss')+
  'html .bars .bar.boss{text-align:left}html .bars .pips span{height:'+T.pip+'px}\n'+
