@@ -277,11 +277,12 @@ const ORB=T=>{const cx=0,cy=-282,o={};let i=0,j=0;
   o.cape={x:-216,y:cy+20+Math.sin(T)*7,r:.5,sx:.8,sy:.8,z:.2};o.veilleuse={x:210,y:cy+30+Math.cos(T)*7,r:-.4,sx:.9,sy:.9,z:.2};
   return o};
 const MED={x:TX,y:G-270,r:80};
-function eclatee(c,pose,med,t,tent){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});   /* jonctions du Phare (44-p3-jonctions.js) */
+function eclatee(c,pose,med,t,tent,jonc){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
   const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;SF.lien(c,n,q,med,tent,0,t)};   // le bras et le tour arrière (41-sans-fond.js)
   const une=n=>{une0(n);if(tent>0&&!SOUCHE.has(n)&&pose[n])SF.lien(c,n,pose[n],med,tent,1,t)};   // puis le tour avant, sur la pièce
   const une0=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
-  derriere.filter(n=>SOUCHE.has(n)).forEach(une);derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});
+  derriere.filter(n=>SOUCHE.has(n)).forEach(une);if(jonc)JC.ceinture2(c);derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});
   if(med.dessin)med.dessin();else if(med.a!==0)sansFond(c,med.x,med.y,med.r,t,med.a??1,med.o??1);
   devant.forEach(n=>{lien(n);une(n)});if(pose.tete&&pose.tete.z===-2)une('tete')}
 function chaineS(c,a,b,sag){const n=18;for(let i=0;i<=n;i++){const q=bez(a,[(a[0]+b[0])/2,(a[1]+b[1])/2+sag],b,i/n);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#120a0c',4.5);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#a8684a',2)}}
@@ -312,9 +313,9 @@ function scene(c,t,s){const pose=POSE1(s.T);let med={x:MED.x+Math.sin(t*TAU/4.8)
   const ko=s.riposte!=null?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.6],[s.riposte+1.4,0]]):0;
   if(ko){med.clos=Math.max(med.clos||0,ko*.7);med.x+=34*ko;med.y-=12*ko;med.rot=(med.rot||0)+.18*ko;for(const n in pose)if(!SOUCHE.has(n)){pose[n].x+=(pose[n].x-MED.x)*.12*ko;pose[n].y+=(pose[n].y-MED.y)*.12*ko;pose[n].r+=ko*.35}}
   if(med.clos||med.rot)med.dessin=()=>sansFond(c,med.x,med.y,med.r,t,1,med.o,{clos:med.clos,rot:med.rot});
-  ST.last=pose;c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();
+  ST.last=pose;JC.ombre(c);
   delete pose.cape;lambeau(c,t);
-  eclatee(c,pose,med,t,s.tent!=null?s.tent:.75)}
+  eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true)}
 
 /* ---------- Anneaux : les anneaux de la tour deviennent des projectiles (un seul exemplaire de chacun : il part, rebondit, est rattrapé) ----------
    o = {t0 (la tentacule saisit), tl (départ), ti (impact), okT (blocage ou null), i, orb(g) (pose de l'anneau dans son orbite à l'instant g)} */

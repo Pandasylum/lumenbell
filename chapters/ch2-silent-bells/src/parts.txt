@@ -21,6 +21,7 @@ js/40-p3-logic.js
 js/41-sans-fond.js
 js/42-p3-da.js
 js/43-p3-da-game.js
+js/44-p3-jonctions.js
 js/45-p3-form2-da.js
 js/46-p3-form2-da-game.js
 js/47-p3-form2-logic.js

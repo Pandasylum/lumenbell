@@ -204,7 +204,7 @@ function pieces(c,pose,coeur,ordre){for(const [nom,cal] of LISTE){const q=pose[n
   if(nom==='cage'){mettre(c,PC.cageFond,q);if(coeur){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-40*q.sx,-40*q.sy,80*q.sx,76*q.sy);c.clip();c.translate(-q.x,-q.y);
         if(coeur.ancien){glow(c,q.x,q.y,52,'111,240,255',.95);glow(c,q.x,q.y,18,'242,255,255',1)}else sansFond(c,coeur.x,coeur.y,coeur.r,coeur.t,1,coeur.o??.6);c.restore()}
       mettre(c,PC.cageFace,q);continue}
-  mettre(c,PC[cal],q)}}
+  mettre(c,PC[cal],q);if(JON&&nom==='ancre')JC.assise(c,q)}}
 function chaines(c,k,a=1){if(a<=0)return;c.save();c.globalAlpha*=a;  /* bandoulière -> amarres vers les récifs */
   const m=(p,q)=>[lp(p[0],q[0],k),lp(p[1],q[1],k)];
   chaine(c,[m([TX+76,G-266],[TX-20,G-150]),m([TX+48,G-196],[TX-90,G-96]),m([TX-20,G-142],[TX-140,G-92]),m([TX-84,G-126],[TX-212,G+2])],17,7,'#7c4c38','#eaa47c');
@@ -416,7 +416,9 @@ function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
-function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});let JON=false;   /* jonctions du Phare (44-p3-jonctions.js) */
+function sceneTour(c,t,s){JON=true;try{sceneTour0(c,t,s)}finally{JON=false}}
+function sceneTour0(c,t,s){const pose=poseImage(),mv=mv_;
   const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);
   mv('t1','x',d1);mv('t2','x',d2);N_D3.forEach(n=>mv(n,'x',d3));
   mv('epL','r',meca(t,K_EL));mv('epR','r',meca(t,K_ER));
@@ -428,7 +430,7 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   const ko=s.riposte?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.5],[s.riposte+1.3,0]]):0;
   if(ko)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=26*ko*h;pose[n].r+=.05*ko*h}
   LQ=lampes(t,s,{epL:pose.epL,epR:pose.epR});
-  c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
+  JC.ombre(c);
   poseRogne(c,STAT);
   /* le haut du phare est un seul bloc tournant : joug, lampes, cage, cloche */
   const y0=pose.yL,dx=Math.abs(y0.x-TX),joug=q=>{const s_=Math.sin(q.al),z=q.z;mettre(c,PC.yL,{x:TX+dx*s_,y:y0.y+8*z,r:y0.r*(-s_),sx:(s_<0?1:-1)*y0.sx*1.1*Math.max(.28,Math.abs(s_)),sy:y0.sy*(1+.15*z)})};
@@ -437,7 +439,7 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   lambeau(c,t);
   
   pieces(c,sans,{x:TX,y:G-278,r:31*(1+.04*Math.sin(t*1.3)),t,o:.62+(s.gueule?s.gueule(t):0)});
-  tourne(c,LQ.th);
+  tourne(c,LQ.th);JC.ceinture(c,pose.ancre);
   const nuit=s.nuit?s.nuit(t):0;
   const brins=()=>TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});if(nuit)brins();   // les tentacules passent devant les fenêtres de la tour, sauf pendant la Nuit (son voile les couvre)
   LQ.forEach((q,i)=>{if(q.z>=-.08){if(q.z>.5)joug(q);mettre(c,i?PC.epR:PC.epL,q)}});
