@@ -271,3 +271,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-20 · Textes C2 et C3 validés par Kevin (4 textes C2, cinés et 9 cartes C3, FR+EN) : PR 415 ; relevé dans docs/textes/ch2.md et ch3.md
 - 2026-12-20 · Boss pré-rendus : Ancien (C2 P2), égarés et décor (C3 P2) peints une fois puis posés, même dessin : docs/decisions/2026-12-20-boss-pre-rendus.md
 - 2026-12-20 · Bruitages fondus dans l'ambiance (saturation, aigus coupés, volume par famille sous la musique, teinte par chapitre), 23 sons hors sujet ou cristallins rechoisis : docs/decisions/2026-12-20-fonte-sons.md
+- 2026-12-20 · Bras lointain de l'Ancien (C2 P2) : segments enfin dessinés, y compris à sa chute : docs/decisions/2026-12-20-bras-lointain-ancien.md
