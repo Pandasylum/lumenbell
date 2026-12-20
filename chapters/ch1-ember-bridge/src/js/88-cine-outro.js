@@ -3,7 +3,7 @@
    Aides de dessin communes : DA (80-cine-intro.js). La statue est calculée une seule fois (au lancement de l'outro), les calques une seule fois. */
 const OUTRO=(()=>{
   const cx=LB.cine.mount().cx;   /* cadre commun LB.cine (shared/js/24-cine.js) ; pas de drapeau : rejouée depuis le menu */
-  const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village,cam}=DA;
+  const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village,cam}=DA,fleche_=LB.da.fleche;
   const SC=[
     {d:9.5,en:"The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
     {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
@@ -65,8 +65,8 @@ function oVal(c,p,t){
 /* 3 : de sommet en sommet, les Flèches répondent, la pierre tremble */
 const SPIRES=[[300,250,13],[720,196,17],[1150,262,11],[1580,180,19],[2010,236,14]];
 function fleche(c,x,top,w,lit,t){const M=new Path2D(`M${x-w*11} 560L${x-w*8} ${top+w*22}L${x-w*6.4} ${top+w*20}L${x-w*4.6} ${top+w*13}L${x-w*2.6} ${top+w*10.6}L${x+w*2.8} ${top+w*10.2}L${x+w*4} ${top+w*14}L${x+w*5.8} ${top+w*15.5}L${x+w*8} ${top+w*23}L${x+w*12} 560Z`);c.fillStyle='#2c2348';c.fill(M);brush(c,M,[x-w*10,top+w*10,w*22,330],70,'rgba(190,170,230,.2)',w*3,1.3,34,4);brush(c,M,[x-w*10,top+w*10,w*22,330],40,'rgba(8,4,24,.55)',w*5,1.9,44,6);rect(c,x-w*2.6,top+w*10.5,w*5.4,3,'rgba(220,226,255,.6)');
-  path(c,`M${x-w*1.5} ${top+w*11}L${x-w} ${top+w*4}L${x-w*1.5} ${top+w*3.6}L${x-w*.7} ${top+w*2.6}Q${x-w*.2} ${top+w} ${x} ${top-w*1.4}Q${x+w*.2} ${top+w} ${x+w*.7} ${top+w*2.6}L${x+w*1.5} ${top+w*3.6}L${x+w} ${top+w*4}L${x+w*1.5} ${top+w*11}Z`,'#1a1432');
-  if(lit>0){glow(c,x,top+w*5,w*9,'255,214,130',.9*lit);rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#fff3c8')}else rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#3a3050')}
+  fleche_(c,x,top+w*11,top-w*1.4,'#1a1432','#2a2244');
+  if(lit>0)glow(c,x,top+w*3.3,w*9,'255,214,130',.9*lit)}
 function oFleches(c,p,t,lt,d){
   const trem=ez((p-.68)/.08),sec=reduce?0:trem*(p<.97?3.5:0);
   c.save();c.translate(Math.sin(t*61)*sec,Math.cos(t*53)*sec);
@@ -96,8 +96,8 @@ function oPhare(c,p,t){
   /* le phare : sa lampe faiblit puis s'éteint */
   const lamp=(1-ez((p-.4)/.42))*(Math.sin(t*5.2)>-.6?1:.35);
   c.save();c.translate(646,HZ+8);c.scale(1.15,1.15);c.rotate(.12);
-  poly(c,[[-15,4],[-8,-86],[8,-86],[15,4]],'#0b1022');rect(c,-12,-95,24,9,'#0b1022');rect(c,-8,-112,16,17,'#141c36');poly(c,[[-12,-112],[0,-128],[12,-112]],'#0b1022');
-  if(lamp>.02){glow(c,0,-103,74,'120,255,225',.8*lamp);rect(c,-5,-109,10,11,`rgba(190,255,240,${lamp})`)}rect(c,3,-86,2,86,'rgba(150,170,210,.35)');c.restore();
+  poly(c,[[-15,4],[-8,-86],[8,-86],[15,4]],'#0b1022');rect(c,-12,-95,24,9,'#0b1022');rect(c,-8,-112,16,17,'#0b1022');poly(c,[[-12,-112],[0,-128],[12,-112]],'#0b1022');
+  if(lamp>.02){glow(c,0,-103,74,'120,255,225',.8*lamp)}rect(c,-5,-109,10,11,'#5c6074');rect(c,3,-86,2,86,'rgba(150,170,210,.35)');c.restore();
   if(lamp>.02){for(let i=0;i<16;i++)rect(c,628+Math.sin(t*3+i)*6-(14-i*.5)/2,HZ+14+i*7,14-i*.5,1.6,`rgba(120,255,225,${.35*lamp*(1-i/16)})`)}
   poly(c,[[590,HZ+14],[618,HZ-2],[640,HZ+8],[676,HZ+1],[706,HZ+14]],'#0b1022');
   mist(c,HZ+14,16,'130,150,185',.6,-t*7,2);c.restore();

@@ -275,3 +275,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-20 · C1 P3 Difficile : bombe de braise lancée à la main (geste propre, sans feu craché) au lieu de la boule de feu, après pierres, grêle, ondes, souffle, une fois sur deux : docs/decisions/2026-12-20-bombe-braise-c1.md
 - 2026-12-20 · La Sans-Fond refaite au rendu du C1 (gueule verticale, tentacules liés aux pièces et aux attaques) : docs/decisions/2026-12-20-sans-fond-refonte.md
 - 2026-12-20 · Bruitages cohérents avec l'image : grosse chaîne grave, un seul coup de cloche par balancement, cris coupés avec l'image : docs/decisions/2026-12-20-sons-coherents.md
+- 2026-12-20 · Tours des cinés du C1 en ombre (Flèches à la forme du hub, Phare sommet rempli), fonction commune LB.da.fleche : docs/decisions/2026-12-20-tours-ombres-c1.md

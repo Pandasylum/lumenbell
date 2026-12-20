@@ -1043,8 +1043,10 @@ const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h
   const E=LB.cine?LB.cine.wing():0;   
   if(s){const o=c.globalAlpha;c.globalAlpha=o*a;c.drawImage(s,-E,0,960+2*E,540);c.globalAlpha=o;return}
   const g=c.createRadialGradient(480,260,200,480,270,640);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);rect(c,-E,0,960+2*E,540,g)};
+const FLECHE=new Path2D('M-27 8L-26 -4L-21 -7L-15 -80L-22 -86L-22 -92L-15 -93L-15 -122L-20 -125L-20 -128Q-6 -141 -1.5 -170L0 -178L1.5 -170Q6 -141 20 -128L20 -125L15 -122L15 -93L22 -92L22 -86L15 -80L21 -7L26 -4L27 8Z'),FLECHE_BAIE=new Path2D('M-9 -95V-112Q-9 -122 0 -122Q9 -122 9 -112V-95Z');
+const fleche=(c,x,by,ty,col,win)=>{const s=(by-ty)/186;c.save();c.translate(x,by-8*s);c.scale(s,s);c.fillStyle=col;c.fill(FLECHE);if(win){c.fillStyle=win;c.fill(FLECHE_BAIE)}c.restore()};
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
-return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,free};
+return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,fleche,free};
 })();
 LB.fx=(()=>{
 const cl=v=>v<0?0:v>1?1:v,TAU=Math.PI*2;
@@ -7108,7 +7110,7 @@ function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.transl
  mist(c,388,40,'206,168,204',.5,((reduce?0:t)*.012)%1,DY3);mist(c,424,44,'178,150,196',.65,1-((reduce?0:t)*.016)%1,DY3);
  c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);
  c.save();c.translate(0,DY3);
- path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#1c1834');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#2f3552');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
+ path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#2f3552');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
  c.restore();
  mist(c,456,26,'90,80,130',.6,((reduce?0:t)*.01)%1,DY3);c.restore();air(c,t)}
 
@@ -7142,7 +7144,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  const m=new Path2D();m.arc(LUNE[0],LUNE[1],212,0,TAU);c.fillStyle=lg(c,0,50,0,474,[[0,'#fffaff'],[.55,'#e8d2ec'],[1,'#c18fac']]);c.fill(m);brush(c,m,[416,50,424,424],150,'rgba(140,110,166,.2)',9,0,86,12);
  c.save();c.translate(LUNE[0],LUNE[1]);c.rotate(tm*.012);for(let i=0;i<9;i++){c.rotate(TAU/9);poly(c,[[0,0],[760,-34],[760,34]],'rgba(236,214,244,.045)')}c.restore();
  ridge(c,388,30,3,'#5e4066');
- [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{path(c,'M'+(x-w*4)+' 470L'+(x-w)+' '+(top+70)+'L'+(x-w*.8)+' '+(top+14)+'L'+x+' '+(top-w*2.4)+'L'+(x+w*.8)+' '+(top+14)+'L'+(x+w)+' '+(top+70)+'L'+(x+w*4)+' 470Z','#2b2048');glow(c,x,top+24,22+w*5,'255,214,130',.85);rect(c,x-w*.25,top+19,w*.5,w*1.1,'#fff0c0')});
+ [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{LB.da.fleche(c,x,470,top-w*2.4,'#2b2048');glow(c,x,top+24,22+w*5,'255,214,130',.85)});
  path(c,'M416 440L421 360H431L436 440Z M418 360h16v-14h-16Z M416 346L426 335L436 346Z','#221a3c');
  mist(c,404,46,'214,170,200',.55,(tm*.014)%1,0);mist(c,440,40,'150,120,180',.7,1-(tm*.019)%1,0);
  ridge(c,452,12,11,'#171030');
@@ -7771,7 +7773,7 @@ const CINE=(()=>{
 })();
 const OUTRO=(()=>{
   const cx=LB.cine.mount().cx;   
-  const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village,cam}=DA;
+  const {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,snow,vign,village,cam}=DA,fleche_=LB.da.fleche;
   const SC=[
     {d:9.5,en:"The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
     {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
@@ -7825,8 +7827,8 @@ function oVal(c,p,t){
 }
 const SPIRES=[[300,250,13],[720,196,17],[1150,262,11],[1580,180,19],[2010,236,14]];
 function fleche(c,x,top,w,lit,t){const M=new Path2D(`M${x-w*11} 560L${x-w*8} ${top+w*22}L${x-w*6.4} ${top+w*20}L${x-w*4.6} ${top+w*13}L${x-w*2.6} ${top+w*10.6}L${x+w*2.8} ${top+w*10.2}L${x+w*4} ${top+w*14}L${x+w*5.8} ${top+w*15.5}L${x+w*8} ${top+w*23}L${x+w*12} 560Z`);c.fillStyle='#2c2348';c.fill(M);brush(c,M,[x-w*10,top+w*10,w*22,330],70,'rgba(190,170,230,.2)',w*3,1.3,34,4);brush(c,M,[x-w*10,top+w*10,w*22,330],40,'rgba(8,4,24,.55)',w*5,1.9,44,6);rect(c,x-w*2.6,top+w*10.5,w*5.4,3,'rgba(220,226,255,.6)');
-  path(c,`M${x-w*1.5} ${top+w*11}L${x-w} ${top+w*4}L${x-w*1.5} ${top+w*3.6}L${x-w*.7} ${top+w*2.6}Q${x-w*.2} ${top+w} ${x} ${top-w*1.4}Q${x+w*.2} ${top+w} ${x+w*.7} ${top+w*2.6}L${x+w*1.5} ${top+w*3.6}L${x+w} ${top+w*4}L${x+w*1.5} ${top+w*11}Z`,'#1a1432');
-  if(lit>0){glow(c,x,top+w*5,w*9,'255,214,130',.9*lit);rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#fff3c8')}else rect(c,x-w*.3,top+w*4.2,w*.6,w*1.6,'#3a3050')}
+  fleche_(c,x,top+w*11,top-w*1.4,'#1a1432','#2a2244');
+  if(lit>0)glow(c,x,top+w*3.3,w*9,'255,214,130',.9*lit)}
 function oFleches(c,p,t,lt,d){
   const trem=ez((p-.68)/.08),sec=reduce?0:trem*(p<.97?3.5:0);
   c.save();c.translate(Math.sin(t*61)*sec,Math.cos(t*53)*sec);
@@ -7853,8 +7855,8 @@ function oPhare(c,p,t){
   const r=rn(66);c.lineCap='round';for(let i=0;i<170;i++){const k=r(),y=HZ+4+k*k*230,l=8+k*60,x=((r()*1200+t*(5+k*22))%1200)-120;c.strokeStyle=`rgba(190,210,240,${.05+.1*r()})`;c.lineWidth=.8+k*2.4;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l/2,y-2-k*3,x+l,y);c.stroke()}
   const lamp=(1-ez((p-.4)/.42))*(Math.sin(t*5.2)>-.6?1:.35);
   c.save();c.translate(646,HZ+8);c.scale(1.15,1.15);c.rotate(.12);
-  poly(c,[[-15,4],[-8,-86],[8,-86],[15,4]],'#0b1022');rect(c,-12,-95,24,9,'#0b1022');rect(c,-8,-112,16,17,'#141c36');poly(c,[[-12,-112],[0,-128],[12,-112]],'#0b1022');
-  if(lamp>.02){glow(c,0,-103,74,'120,255,225',.8*lamp);rect(c,-5,-109,10,11,`rgba(190,255,240,${lamp})`)}rect(c,3,-86,2,86,'rgba(150,170,210,.35)');c.restore();
+  poly(c,[[-15,4],[-8,-86],[8,-86],[15,4]],'#0b1022');rect(c,-12,-95,24,9,'#0b1022');rect(c,-8,-112,16,17,'#0b1022');poly(c,[[-12,-112],[0,-128],[12,-112]],'#0b1022');
+  if(lamp>.02){glow(c,0,-103,74,'120,255,225',.8*lamp)}rect(c,-5,-109,10,11,'#5c6074');rect(c,3,-86,2,86,'rgba(150,170,210,.35)');c.restore();
   if(lamp>.02){for(let i=0;i<16;i++)rect(c,628+Math.sin(t*3+i)*6-(14-i*.5)/2,HZ+14+i*7,14-i*.5,1.6,`rgba(120,255,225,${.35*lamp*(1-i/16)})`)}
   poly(c,[[590,HZ+14],[618,HZ-2],[640,HZ+8],[676,HZ+1],[706,HZ+14]],'#0b1022');
   mist(c,HZ+14,16,'130,150,185',.6,-t*7,2);c.restore();

@@ -157,7 +157,7 @@ function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.transl
  c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);
  /* le Phare Noyé : silhouette éteinte, les pieds dans la brume */
  c.save();c.translate(0,DY3);
- path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#1c1834');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#2f3552');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
+ path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#2f3552');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
  c.restore();
  mist(c,456,26,'90,80,130',.6,((reduce?0:t)*.01)%1,DY3);c.restore();air(c,t)}
 
@@ -197,7 +197,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  c.save();c.translate(LUNE[0],LUNE[1]);c.rotate(tm*.012);for(let i=0;i<9;i++){c.rotate(TAU/9);poly(c,[[0,0],[760,-34],[760,34]],'rgba(236,214,244,.045)')}c.restore();
  /* chaînes de crêtes, Flèches allumées, Phare Noyé muet, mer de nuages */
  ridge(c,388,30,3,'#5e4066');
- [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{path(c,'M'+(x-w*4)+' 470L'+(x-w)+' '+(top+70)+'L'+(x-w*.8)+' '+(top+14)+'L'+x+' '+(top-w*2.4)+'L'+(x+w*.8)+' '+(top+14)+'L'+(x+w)+' '+(top+70)+'L'+(x+w*4)+' 470Z','#2b2048');glow(c,x,top+24,22+w*5,'255,214,130',.85);rect(c,x-w*.25,top+19,w*.5,w*1.1,'#fff0c0')});
+ [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{LB.da.fleche(c,x,470,top-w*2.4,'#2b2048');glow(c,x,top+24,22+w*5,'255,214,130',.85)});
  path(c,'M416 440L421 360H431L436 440Z M418 360h16v-14h-16Z M416 346L426 335L436 346Z','#221a3c');
  mist(c,404,46,'214,170,200',.55,(tm*.014)%1,0);mist(c,440,40,'150,120,180',.7,1-(tm*.019)%1,0);
  ridge(c,452,12,11,'#171030');
