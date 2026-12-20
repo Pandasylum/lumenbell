@@ -650,7 +650,7 @@ const BREACH=(()=>{
     if(q<.3){const u=q/.3,rr=40+260*es(u);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=1-u;ctx.drawImage(sprGl,HOLE_X-rr,DECK-rr,rr*2,rr*2);ctx.restore()}
     if(hw<2)return;
     /* 2. rien de l'ancien pont au-dessus du vide : le fond lointain recouvre le parapet et le fond du tablier (BH px au-dessus de DECK) */
-    const sk=bgFar.width/W,BH=76;
+    const sk=LB.ailes.k(bgFar),BH=76;
     ctx.drawImage(bgFar,x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
     /* 3. vide : aplat sombre qui devient braise en bas, bords irréguliers par courses de maçonnerie */
     ctx.save();

@@ -161,15 +161,15 @@ function bg2(){
 /* the water of the mirror hall reflects what stands above it (copied from the frame itself, flipped and squashed) */
 const MIRROR={src:220,a:.42};
 function mirrorFloor(){
-  const c=ctx.canvas,sc=c.width/W,h=MIRROR.src;
-  ctx.save();ctx.beginPath();ctx.rect(0,GY,W,H-GY);ctx.clip();
-  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),c.width,Math.round(h*sc),0,-h,W,h)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
+  const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,E=LB.ailes.E||0;   /* E : ailes de l'écran (LB.ailes) ; l'eau reflète tout le canvas */
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
+  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),LB.ailes.rw(c),Math.round(h*sc),-E,-h,W+2*E,h)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
   
-  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,82,.18)');g.addColorStop(1,'rgba(2,8,9,.75)');ctx.fillStyle=g;ctx.fillRect(0,GY,W,H-GY);
-  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20+o,y);ctx.lineTo(W+20+o,y);ctx.stroke()}
+  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,82,.18)');g.addColorStop(1,'rgba(2,8,9,.75)');ctx.fillStyle=g;ctx.fillRect(-E,GY,W+2*E,H-GY);
+  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20-E+o,y);ctx.lineTo(W+20+E+o,y);ctx.stroke()}
   voiceStretch();
   ctx.restore();
-  ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,GY+.5);ctx.lineTo(W,GY+.5);ctx.stroke();
+  ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-E,GY+.5);ctx.lineTo(W+E,GY+.5);ctx.stroke();
 }
 
 /* Phase III · the reefs at night: low clouds, the open sea, black reef rock with foam and spray */
