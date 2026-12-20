@@ -289,3 +289,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Textes C3 : cinématiques d'intro et d'outro et cartes des 3 phases réécrites (la tour porte chance, les égarés suivent le chef, la souche veillait avant le village, le Sonneur chante ce que le village répète).
 - C3 : le décor de la première phase demande moins de calcul à chaque image (même rendu), pour un combat plus fluide sur téléphone.
 - Les combats contre l'Ancien de rouille et contre le chef du Chapitre III sont plus fluides, surtout sur téléphone : même dessin, peint une fois puis seulement posé.
+- Les bruitages se fondent dans la musique : plus de tintements cristallins ni de sons « de jeu vidéo » (laser, power-up), des coups qu'on entend enfin sur téléphone, et chaque chapitre a sa couleur de son (forge chaude, mer sourde, forêt mate).

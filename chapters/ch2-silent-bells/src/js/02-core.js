@@ -1,7 +1,7 @@
 const $=LB.$;
 /* save keys and language: common to the series (shared/, LB.store, LB.key, LB.lang). Common keys lb-lang, lb-snd, lb-mus,
    lb-help (old pn-lang, eb-lang, db-opt*: LB.OLD_KEYS); this chapter's keys lb-ch2-* (unlock, records), old db-unl, db-best-*. */
-LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:.675,mus:1}});
+LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:.675,mus:1,teinte:{grave:[200,1],aigu:[2800,-4],lp:5500}}});   /* teinte des bruitages (shared/js/12-audio.js) : mer et brume, plus sourde */
 /* Les trois phases sont ouvertes dès le départ (frise LB.hud.track), comme au C1 et au C3 ; lb-ch2-unl reste écrite à chaque phase terminée (compatibilité). */
 const _=LB._;
 /* TRIAL_OPEN: true = the Trial is open from the start (testing, as in Chapter I); false = opened by the true ending (lb-ch2-end,
