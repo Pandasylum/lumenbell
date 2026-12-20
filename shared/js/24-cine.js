@@ -18,7 +18,7 @@
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
-  land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.35}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
+  land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.55}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
  '.cbox{width:min(100%,calc((100dvh - 120px)*16/9));aspect-ratio:16/9}\n'+
@@ -66,12 +66,14 @@ LB.cine=(()=>{
       return true;
     }
     function render(){
-      cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,960+2*E,540);
+      cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.clearRect(0,0,960+2*E,540);
       cx.setTransform(K,0,0,K,E*K,0);st.sc[st.i].draw(st.p,st.t,st.lt,st,cx);
-      if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height;   /* ailes : le bord de l'image, reflété et assombri vers l'extérieur */
-        cx.setTransform(1,0,0,1,0,0);cx.save();cx.translate(e,0);cx.scale(-1,1);cx.drawImage(cvs,e,0,e,h,0,0,e,h);cx.restore();
-        cx.save();cx.translate(e+w+e,0);cx.scale(-1,1);cx.drawImage(cvs,w,0,e,h,0,0,e,h);cx.restore();
-        for(const x0 of [0,e+w]){const g=cx.createLinearGradient(x0,0,x0+e,0),a=x0?[0,T.land.dim]:[T.land.dim,0];g.addColorStop(0,'rgba(0,0,0,'+a[0]+')');g.addColorStop(1,'rgba(0,0,0,'+a[1]+')');cx.fillStyle=g;cx.fillRect(x0,0,e,h)}}
+      if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height,n=Math.max(2,Math.round(2*K));   /* ailes : ce que le décor n'a pas prolongé prend la couleur du bord (colonne étirée, sans reflet), assombri vers l'extérieur */
+        cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';
+        cx.drawImage(cvs,e,0,n,h,0,0,e,h);cx.drawImage(cvs,e+w-n,0,n,h,e+w,0,e,h);
+        cx.globalCompositeOperation='source-over';
+        for(const x0 of [0,e+w]){const g=cx.createLinearGradient(x0,0,x0+e,0),a=x0?[0,T.land.dim]:[T.land.dim,0];g.addColorStop(0,'rgba(0,0,0,'+a[0]+')');g.addColorStop(1,'rgba(0,0,0,'+a[1]+')');cx.fillStyle=g;cx.fillRect(x0,0,e,h)}
+        cx.globalCompositeOperation='destination-over';cx.fillStyle='#000';cx.fillRect(0,0,e*2+w,h);cx.globalCompositeOperation='source-over'}
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1-st.al;cx.fillStyle='#000';cx.fillRect(0,0,960+2*E,540);cx.globalAlpha=1;
     }
     function frame(now){
