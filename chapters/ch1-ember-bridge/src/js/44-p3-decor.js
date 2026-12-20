@@ -160,9 +160,14 @@ const BEL3=(()=>{
         c.save();c.translate(522,278);c.scale(.853,.853);c.translate(-522,-278);c.fillStyle='#17142c';c.fill(T,'evenodd');c.save();c.clip(O);c.fillStyle='#24214a';c.fillRect(330,30,220,100);c.globalCompositeOperation='destination-out';c.translate(7,3);c.fill(O);c.restore();c.restore();
         const bk=p=>[522+(p[0]-522)*.853,278+(p[1]-278)*.853];poly(c,[[282,128],[440,-3],bk([440,-3]),bk([282,128])],'#0f0c20');poly(c,[[598,128],[440,-3],bk([440,-3]),bk([598,128])],'#1a1730');
         c.globalCompositeOperation='source-over'}
-      poutre(c,318,244);
+      /* poutre de chêne : dessous sombre, fil du bois, ferrures */
+      rect(c,318,112,244,20,'#2a1b2c');rect(c,318,112,244,4,'rgba(255,196,150,.3)');rect(c,318,127,244,5,'rgba(8,4,16,.5)');B(c,null,[318,114,244,14],16,'rgba(255,190,150,.1)',5,0,60,1.6);
+      {const r=rnd(13);for(let x=322;x<560;x+=7+r()*16){const h=4+r()*13;poly(c,[[x-1.8,132],[x+1.8,132],[x,132+h]],'rgba(207,216,242,.78)')}[[268,126],[276,128],[606,128],[612,126]].forEach(([x,y])=>poly(c,[[x-2,y+4],[x+2,y+4],[x,y+16]],'rgba(207,216,242,.78)'))}
+      [326,398,478,546].forEach(x=>{rect(c,x,109,9,26,'#150d1c');rect(c,x+7,109,2,26,'rgba(214,170,170,.5)')});
       pa('M338 132L370 132L338 176Z','#241828');pa('M542 132L510 132L542 176Z','#241828');
-      [[300,31],[541,67]].forEach(([x,sd])=>pilier(c,x,124,360,sd));c.restore();
+      [[300,31],[541,67]].forEach(([x,sd])=>{mur(c,x,124,39,360,sd,19);
+        rect(c,x-7,118,53,13,PC);rect(c,x-7,118,53,3,NE);rect(c,x-7,129,53,2,'rgba(8,6,26,.5)');
+        });c.restore();
       /* flancs des piliers de façade, tournés vers le milieu */
       poly(c,[[297,95],[308,95],[308,440],[297,440]],'#55548a');rect(c,307,95,1.5,345,'rgba(226,214,250,.5)');for(let y=101;y<440;y+=19)rect(c,297,y,11,1,'rgba(14,12,40,.4)');
       poly(c,[[499,95],[488,95],[488,440],[499,440]],'#131229');for(let y=101;y<440;y+=19)rect(c,488,y,11,1,'rgba(90,86,140,.25)');
@@ -221,15 +226,10 @@ const BEL3=(()=>{
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
   /* pour le final : le ciel et le lointain seuls (plan large), la cloche grandeur maquette qui pend à sa poutre (plan final, outro) */
   function plans(c){build();c.drawImage(L.ciel,0,0,W,H);c.drawImage(L.loin,0,0,W,H)}
-  /* poutre de chêne (x, largeur ; grandeur maquette, sous la sablière) : dessous sombre, fil du bois, ferrures, neige en glaçons ; partagée avec l'outro */
-  function poutre(c,x,w){
-    rect(c,x,112,w,20,'#2a1b2c');rect(c,x,112,w,4,'rgba(255,196,150,.3)');rect(c,x,127,w,5,'rgba(8,4,16,.5)');B(c,null,[x,114,w,14],16,'rgba(255,190,150,.1)',5,0,60,1.6);
-    {const r=rnd(13);for(let u=x+4;u<x+w-4;u+=7+r()*16){const h=4+r()*13;poly(c,[[u-1.8,132],[u+1.8,132],[u,132+h]],'rgba(207,216,242,.78)')}}
-    [8,80,160,228].filter(d=>d<w-12).forEach(d=>{rect(c,x+d,109,9,26,'#150d1c');rect(c,x+d+7,109,2,26,'rgba(214,170,170,.5)')})}
-  /* pilier de pierre à chapiteau enneigé (x, haut, hauteur, graine) */
-  function pilier(c,x,y,h,sd){mur(c,x,y,39,h,sd,19);rect(c,x-7,y-6,53,13,PC);rect(c,x-7,y-6,53,3,NE);rect(c,x-7,y+5,53,2,'rgba(8,6,26,.5)')}
+  /* le beffroi entier (pavillon, toit, piliers, poutre), le calque du jeu tel quel, grandeur maquette : pivot de la cloche en (398,108) de ce calque (outro) */
+  function beffroi(c){build();c.drawImage(L.beff,0,-80,W,H+80)}
   function bell(c,ang){build();cloche(c,ang,1)}
-  return{build,draw,neige,vig,plans,bell,sway,poutre,pilier};
+  return{build,draw,neige,vig,plans,bell,sway,beffroi};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}

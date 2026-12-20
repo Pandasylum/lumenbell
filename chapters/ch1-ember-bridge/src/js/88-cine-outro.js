@@ -39,8 +39,8 @@ function oStatue(c,p,t){
   ridge(c,360,28,91,'#8a7394');mist(c,376,44,'228,190,204',.6,t*8,1);ridge(c,404,20,97,'#5a4c72');mist(c,422,40,'170,150,190',.7,-t*9,2);ridge(c,452,10,103,'#2c2748');
   rect(c,-100,SY,1160,300,lg(c,0,SY,0,560,[[0,'#3a3860'],[1,'#12102a']]));rect(c,-100,SY,1160,4,'#dfe4f6');
   for(let x=-20;x<1000;x+=74){rect(c,x,SY+16,40,30,'rgba(14,10,34,.6)');rect(c,x,SY+16,40,2,'rgba(214,220,250,.45)')}
-  /* la cloche, en amorce */
-  c.save();c.translate(306,78);c.scale(1.5,1.5);c.translate(-440,-108);BEL3.poutre(c,318,233);BEL3.pilier(c,300,124,(SY-78)/1.5+108-124,31);c.restore();
+  /* le beffroi du Clocher (calque du jeu) et la cloche, en amorce */
+  c.save();c.beginPath();c.rect(-100,-100,1160,SY+100);c.clip();c.translate(306,78);c.scale(1.5,1.5);c.translate(-398,-108);BEL3.beffroi(c);c.restore();
   c.save();c.translate(306,78);c.scale(1.5,1.5);c.translate(-BELL[0],-BELL[1]+18);bellSwing(c,t);c.restore();
   const F=[150,SY];path(c,`M${F[0]-10} ${F[1]}L${F[0]-6} ${F[1]-62}H${F[0]+6}L${F[0]+10} ${F[1]}Z M${F[0]-26} ${F[1]-80}H${F[0]+26}L${F[0]+14} ${F[1]-62}H${F[0]-14}Z`,'#1a1430');flamme(c,F[0],F[1]-78,t,1);
   c.fillStyle='rgba(10,6,24,.5)';c.beginPath();c.ellipse(SX,SY+3,170,7,0,0,TAU);c.fill();

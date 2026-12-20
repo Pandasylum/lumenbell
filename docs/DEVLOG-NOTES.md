@@ -296,4 +296,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - La Sans-Fond, au Phare Noyé, est refaite : une créature des profondeurs plus monstrueuse, avec une gueule verticale hérissée de crocs et des tentacules qui saisissent vraiment les cloches, l'ancre et les anneaux.
 - Phare noyé (C2 P3) : une chaîne noue le harpon, la jambe, un piton sur la souche et l'ancre ; ombre commune au sol, ancre plantée assise dans le bordage fendu. Si l'ancre tombe, la chaîne la suit.
 - Outro C1 : la cloche (dessin commun BEL3) se balance et son battant bouge, comme en P3.
-- Outro C1 : la charpente de la cloche (poutre de chêne ferrée, glaçons, pilier de pierre) reprend celle du Clocher P3 (BEL3.poutre, BEL3.pilier, partagés).
+- Outro C1 : le beffroi entier du Clocher P3 (pavillon, piliers, poutre) porte la cloche, calque du jeu repris tel quel (BEL3.beffroi).
