@@ -18,7 +18,7 @@
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
 LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
-  land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.35}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
+  land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.55,tol:24}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
  '.cbox{width:min(100%,calc((100dvh - 120px)*16/9));aspect-ratio:16/9}\n'+
@@ -34,7 +34,7 @@ LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:fl
  'html.cine-land .ccap.song{position:absolute;transform:none;margin:0;padding:calc(var(--cap-pad,10px) + 22px) 124px var(--cap-pad,10px)}\n';
 LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
-  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0;   /* E : ailes de l'image (unités), 0 hors paysage bas */
+  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null;   /* E : ailes de l'image (unités), 0 hors paysage bas */
   function wings(){const L=T.land,mm=matchMedia('(max-height:'+L.low+'px) and (orientation:landscape)').matches;E=0;
     if(mm){const sw=innerWidth,sh=innerHeight,aw=Math.min(sw,sh*16/9);if(sw>aw+4)E=Math.min(L.max,Math.ceil((sw-aw)/2*960/aw)+2)}
     document.documentElement.classList.toggle('cine-land',!!E);return E}
@@ -46,6 +46,22 @@ LB.cine=(()=>{
     document.body.appendChild(box);if(LB.hdr)LB.hdr.watch(box);
     cvs=box.querySelector('canvas');cap=box.querySelector('.ccap');sk=box.querySelector('button');cx=cvs.getContext('2d');if(LB.quality)LB.quality.attach(cx);   /* mêmes lueurs réduites sur tactile que le jeu */
     K=LB.coarse?Math.min(LB.dpr,T.kCoarse):LB.dpr;wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
+    /* aplat pleine largeur de l'image (teinte, brume, fondu) : il couvre aussi les ailes ; mêmes couleurs, rectangle élargi (comme LB.ailes sur l'arène) */
+    const fr=cx.fillRect.bind(cx),tol=T.land.tol;
+    cx.fillRect=(x,y,w,h)=>{if(E&&w>0){const m=cx.getTransform();
+      if(Math.abs(m.a/K-1)<.01&&Math.abs(m.d/K-1)<.01&&Math.abs(m.b)<1e-6&&Math.abs(m.c)<1e-6){const ox=m.e/K-E;
+        if(x+ox<=tol&&x+w+ox>=960-tol){const l=Math.min(x,-E-ox),r=Math.max(x+w,960+E-ox);return fr(l,y,r-l,h)}}}
+      return fr(x,y,w,h)};
+    /* vignette d'un chapitre (image à centre transparent, posée sur tout le cadre) : étirée jusqu'aux bords, comme sur l'arène (LB.ailes) */
+    const di=cx.drawImage.bind(cx),vc=new WeakMap();
+    const isVig=img=>{if(!(img.width>200))return false;const k=vc.get(img);if(k&&k.w===img.width)return k.v;let v=false;
+      try{const t=document.createElement('canvas');t.width=t.height=1;const g=t.getContext('2d');
+        g.drawImage(img,img.width*.5,img.height*.5,1,1,0,0,1,1);const c0=g.getImageData(0,0,1,1).data[3];g.clearRect(0,0,1,1);
+        g.drawImage(img,img.width*.02,img.height*.5,1,1,0,0,1,1);const e0=g.getImageData(0,0,1,1).data[3];v=c0<8&&e0>20}catch(e){}
+      vc.set(img,{w:img.width,v});return v};
+    cx.drawImage=(img,...a)=>{if(E&&img&&a.length===4&&!img.__ax){const m=cx.getTransform();
+      if(Math.abs(m.a/K-1)<.01&&Math.abs(m.d/K-1)<.01&&Math.abs(m.e/K-E)<1&&Math.abs(a[0])<=tol&&Math.abs(a[2]-960)<=tol&&Math.abs(a[1])<=tol&&a[3]>540-2*tol&&isVig(img))return di(img,-E,a[1],960+2*E,a[3])}
+      return di(img,...a)};
     sk.addEventListener('click',()=>{if(cur)cur.skip()});
     window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
     return{cx,K};
@@ -66,12 +82,15 @@ LB.cine=(()=>{
       return true;
     }
     function render(){
-      cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,960+2*E,540);
+      cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.clearRect(0,0,960+2*E,540);
       cx.setTransform(K,0,0,K,E*K,0);st.sc[st.i].draw(st.p,st.t,st.lt,st,cx);
-      if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height;   /* ailes : le bord de l'image, reflété et assombri vers l'extérieur */
-        cx.setTransform(1,0,0,1,0,0);cx.save();cx.translate(e,0);cx.scale(-1,1);cx.drawImage(cvs,e,0,e,h,0,0,e,h);cx.restore();
-        cx.save();cx.translate(e+w+e,0);cx.scale(-1,1);cx.drawImage(cvs,w,0,e,h,0,0,e,h);cx.restore();
-        for(const x0 of [0,e+w]){const g=cx.createLinearGradient(x0,0,x0+e,0),a=x0?[0,T.land.dim]:[T.land.dim,0];g.addColorStop(0,'rgba(0,0,0,'+a[0]+')');g.addColorStop(1,'rgba(0,0,0,'+a[1]+')');cx.fillStyle=g;cx.fillRect(x0,0,e,h)}}
+      if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height,n=Math.max(2,Math.round(2*K));   /* ailes : ce que le décor n'a pas prolongé prend la couleur du bord (colonne étirée, sans reflet), assombri vers l'extérieur */
+        if(!wc)wc=document.createElement('canvas');if(wc.width!==e||wc.height!==h){wc.width=e;wc.height=h}const wx=wc.getContext('2d');   /* l'assombrissement ne touche que ce fond étiré, jamais le décor prolongé */
+        cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';
+        for(const side of [0,1]){wx.globalCompositeOperation='source-over';wx.clearRect(0,0,e,h);wx.drawImage(cvs,side?e+w-n:e,0,n,h,0,0,e,h);
+          const g=wx.createLinearGradient(0,0,e,0);g.addColorStop(0,'rgba(0,0,0,'+(side?0:T.land.dim)+')');g.addColorStop(1,'rgba(0,0,0,'+(side?T.land.dim:0)+')');wx.fillStyle=g;wx.fillRect(0,0,e,h);
+          cx.drawImage(wc,side?e+w:0,0)}
+        cx.fillStyle='#000';cx.fillRect(0,0,e*2+w,h);cx.globalCompositeOperation='source-over'}
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1-st.al;cx.fillStyle='#000';cx.fillRect(0,0,960+2*E,540);cx.globalAlpha=1;
     }
     function frame(now){
