@@ -5411,6 +5411,38 @@ const SF={};
       tent(c,[P,[P[0]+side*10*s,P[1]+2*s],[tip[0]+side*6*s,tip[1]-6*s],tip],ew,1,0,.15)}
     c.restore()};
 })();
+const JONC=H=>{
+  const{pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd}=H,TAU_=Math.PI*2,CH=['#6e4636','#e2a07a'];
+  const noeud=(c,x,y,w,h,a)=>{c.save();c.translate(x,y);c.rotate(a);for(let k=0;k<3;k++){const yy=(k-1)*h*.36;pc(c,`M${-w} ${yy-2}Q0 ${yy+4} ${w} ${yy-2}L${w} ${yy+3}Q0 ${yy+9} ${-w} ${yy+3}Z`,'#4e3024',[[`M${-w} ${yy-2}Q0 ${yy+4} ${w} ${yy-2}L${w} ${yy}Q0 ${yy+6} ${-w} ${yy}Z`,'rgba(255,170,118,.35)']],4)}c.restore()};
+  const piton=(c,x,y)=>{pc(c,`M${x-9} ${y-8}L${x+9} ${y-8}L${x+8} ${y+7}L${x-8} ${y+7}Z`,'#3a2420',[[`M${x-9} ${y-8}L${x+9} ${y-8}L${x+8} ${y-4}L${x-8} ${y-4}Z`,RLIT]],5);riv(c,[[x-4,y-1],[x+4,y-1]],1.8)};
+  const etai=(c,x0,x1,y1,w)=>{const a=Math.atan2(y1-G,x1-x0),nx=-Math.sin(a)*w/2,ny=Math.cos(a)*w/2,l=(u,v,k)=>u+(v-u)*k;
+    pc(c,`M${x0+nx} ${G+6+ny}L${x1+nx} ${y1+ny}L${x1-nx+3} ${y1-ny-2}L${x1-nx} ${y1-ny+4}L${x0-nx} ${G+6-ny}Z`,lg(c,x0,G,x1,y1,[[0,'#2a1d1c'],[1,'#4a3026']]),[[`M${x0+nx} ${G+6+ny}L${x1+nx} ${y1+ny}L${x1+nx*.3} ${y1+ny*.3}L${x0+nx*.3} ${G+6+ny*.3}Z`,RLIT]],8);
+    tr(c,`M${l(x0,x1,.35)} ${l(G+6,y1,.35)}L${l(x0,x1,.7)} ${l(G+6,y1,.7)}`,'rgba(8,3,6,.7)',1.6);riv(c,[[l(x0,x1,.86),l(G+6,y1,.86)]],2)};
+  const ceintureD=forme=>c=>{
+    if(forme===1)etai(c,930,864,G-74,12);
+    piton(c,686,G-26);
+    chaine(c,[[500,G-58],[526,G-8],[612,G-4],[683,G-20]],14,5.4,...CH);
+    if(forme===2){chaine(c,[[689,G-20],[740,G-4],[790,G-8],[826,G-30]],10,5.4,...CH);piton(c,830,G-32)}
+    noeud(c,499,G-60,8,13,-.06)};
+  const assiseD=c=>{const r=rnd(77);
+    c.fillStyle='#02060a';c.beginPath();c.ellipse(866,G+3,58,7,0,0,TAU_);c.fill();
+    pc(c,`M800 ${G+5}Q834 ${G-20} 872 ${G-18}Q912 ${G-22} 946 ${G+5}Z`,lg(c,0,G-22,0,G+5,[[0,'#4a3328'],[.45,'#2a1f1a'],[1,'#120e0c']]),[[`M800 ${G+5}Q834 ${G-20} 872 ${G-18}L870 ${G-13}Q836 ${G-14} 810 ${G+5}Z`,'rgba(206,112,66,.3)']],6);
+    const lame=(x0,y0,x1,y1,w,col)=>{const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a)*w/2,ny=Math.cos(a)*w/2;pc(c,`M${x0+nx} ${y0+ny}L${x1+nx} ${y1+ny}L${x1+nx*.2} ${y1-ny*1.6}L${x1-nx} ${y1-ny}L${x0-nx} ${y0-ny}Z`,col,[[`M${x0-nx} ${y0-ny}L${x1-nx} ${y1-ny}L${x1-nx*.4} ${y1-ny*.4}L${x0-nx*.4} ${y0-ny*.4}Z`,'rgba(150,210,196,.3)']],6)};
+    lame(958,G+5,894,G-26,17,lg(c,958,G,894,G-26,[[0,'#1d2b31'],[1,'#34484f']]));
+    lame(978,G+6,926,G-12,14,lg(c,978,G,926,G-12,[[0,'#18252b'],[1,'#2c3e44']]));
+    lame(796,G+6,836,G-18,14,lg(c,796,G,836,G-18,[[0,'#18252b'],[1,'#2e4046']]));
+    for(let i=0;i<9;i++){const x=812+r()*140,y=G-2+r()*7,s=2+r()*3.5;pc(c,`M${x-s} ${y+s*.5}L${x-s*.2} ${y-s}L${x+s} ${y+s*.3}Z`,i%3?'#1a1512':'#2b3a40',[],2)}
+    tr(c,`M884 ${G-12}L900 ${G-26}M902 ${G-10}L916 ${G-19}M826 ${G-8}L816 ${G-20}`,'rgba(196,232,220,.5)',1.2)};
+  const LOC=[-21,57.6];
+  const attache=q=>{const s=q.sx??q.s??1,t=q.sy??q.s??1,a=q.r||0,x=LOC[0]*s,y=LOC[1]*t;return[q.x+x*Math.cos(a)-y*Math.sin(a),q.y+x*Math.sin(a)+y*Math.cos(a)]};
+  const P={ceinture:piece(ceintureD(1),686,G-40,560,150),ceinture2:piece(ceintureD(2),686,G-40,560,150),assise:piece(assiseD,886,G-8,220,60),noeud:piece(c=>noeud(c,0,0,8,13,.05),0,0,40,40)};
+  return{
+    ombre:c=>{c.save();c.fillStyle='rgba(1,8,12,.42)';c.beginPath();c.ellipse(TX+6,G+7,300,14,0,0,TAU_);c.fill();
+      c.fillStyle='rgba(1,6,10,.5)';c.beginPath();c.ellipse(TX-6,G+5,232,9,0,0,TAU_);c.fill();c.beginPath();c.ellipse(TX+214,G+5,74,7,0,0,TAU_);c.fill();c.restore()},
+    ceinture:(c,q)=>{mettre(c,P.ceinture,{x:686,y:G-40,r:0,sx:1,sy:1});if(!q)return;const e=attache(q);
+      chaine(c,[[689,G-20],[752,G-4],[Math.min(812,(e[0]+752)/2+30),G-6],e],13,5.4,...CH);mettre(c,P.noeud,{x:e[0],y:e[1]-2,r:.05,sx:1,sy:1})},
+    ceinture2:c=>mettre(c,P.ceinture2,{x:686,y:G-40,r:0,sx:1,sy:1}),
+    assise:(c,q)=>{if(Math.abs(q.y-(G-104))>30||Math.abs((q.r||0)+.5)>.25)return;mettre(c,P.assise,{x:886,y:G-8,r:0,sx:1,sy:1})}}};
 const DA3=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
 const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 const W=960,H=540,G=424,TAU=Math.PI*2;
@@ -5591,7 +5623,7 @@ function pieces(c,pose,coeur,ordre){for(const [nom,cal] of LISTE){const q=pose[n
   if(nom==='cage'){mettre(c,PC.cageFond,q);if(coeur){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-40*q.sx,-40*q.sy,80*q.sx,76*q.sy);c.clip();c.translate(-q.x,-q.y);
         if(coeur.ancien){glow(c,q.x,q.y,52,'111,240,255',.95);glow(c,q.x,q.y,18,'242,255,255',1)}else sansFond(c,coeur.x,coeur.y,coeur.r,coeur.t,1,coeur.o??.6);c.restore()}
       mettre(c,PC.cageFace,q);continue}
-  mettre(c,PC[cal],q)}}
+  mettre(c,PC[cal],q);if(JON&&nom==='ancre')JC.assise(c,q)}}
 function chaines(c,k,a=1){if(a<=0)return;c.save();c.globalAlpha*=a;  
   const m=(p,q)=>[lp(p[0],q[0],k),lp(p[1],q[1],k)];
   chaine(c,[m([TX+76,G-266],[TX-20,G-150]),m([TX+48,G-196],[TX-90,G-96]),m([TX-20,G-142],[TX-140,G-92]),m([TX-84,G-126],[TX-212,G+2])],17,7,'#7c4c38','#eaa47c');
@@ -5765,7 +5797,9 @@ function calqueRogne(ox,oy,w,h,fn){const e=nouvCalque();e.width=Math.round(w*K);
 const poseRogne=(c,b,a=1)=>{c.save();c.globalAlpha*=a;c.drawImage(b.e,b.ox,b.oy,b.w,b.h);c.restore()};
 const STAT=calqueRogne(TX-260,G-330,520,360,x=>{racines(x,0);chaines(x,1)});
 const FENS=calqueRogne(TX-110,G-260,220,240,x=>fen(x,1));
-function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});let JON=false;   
+function sceneTour(c,t,s){JON=true;try{sceneTour0(c,t,s)}finally{JON=false}}
+function sceneTour0(c,t,s){const pose=poseImage(),mv=mv_;
   const d1=meca(t,K_D1),d2=meca(t,K_D2),d3=meca(t,K_D3);
   mv('t1','x',d1);mv('t2','x',d2);N_D3.forEach(n=>mv(n,'x',d3));
   mv('epL','r',meca(t,K_EL));mv('epR','r',meca(t,K_ER));
@@ -5776,7 +5810,7 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   const ko=s.riposte?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.5],[s.riposte+1.3,0]]):0;
   if(ko)for(const n in pose)if(!SOUCHE.has(n)){const h=(G-pose[n].y)/360;pose[n].x+=26*ko*h;pose[n].r+=.05*ko*h}
   LQ=lampes(t,s,{epL:pose.epL,epR:pose.epR});
-  c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
+  JC.ombre(c);
   poseRogne(c,STAT);
   const y0=pose.yL,dx=Math.abs(y0.x-TX),joug=q=>{const s_=Math.sin(q.al),z=q.z;mettre(c,PC.yL,{x:TX+dx*s_,y:y0.y+8*z,r:y0.r*(-s_),sx:(s_<0?1:-1)*y0.sx*1.1*Math.max(.28,Math.abs(s_)),sy:y0.sy*(1+.15*z)})};
   for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z<-.08){joug(q);mettre(c,PC.epL,q)}}for(let i=0;i<LQ.length;i++){const q=LQ[i];if(q.z>=-.08&&q.z<=.5)joug(q)}
@@ -5784,7 +5818,7 @@ function sceneTour(c,t,s){const pose=poseImage(),mv=mv_;
   lambeau(c,t);
   
   pieces(c,sans,{x:TX,y:G-278,r:31*(1+.04*Math.sin(t*1.3)),t,o:.62+(s.gueule?s.gueule(t):0)});
-  tourne(c,LQ.th);
+  tourne(c,LQ.th);JC.ceinture(c,pose.ancre);
   const nuit=s.nuit?s.nuit(t):0;
   const brins=()=>TOURS.forEach((w,i)=>{if(s.sansTour===i&&t>s.tw[0]&&t<s.tw[1])return;brin(c,wrapPts(w,t,i),w.e)});if(nuit)brins();   // les tentacules passent devant les fenêtres de la tour, sauf pendant la Nuit (son voile les couvre)
   LQ.forEach((q,i)=>{if(q.z>=-.08){if(q.z>.5)joug(q);mettre(c,i?PC.epR:PC.epL,q)}});
@@ -6333,11 +6367,12 @@ const ORB=T=>{const cx=0,cy=-282,o={};let i=0,j=0;
   o.cape={x:-216,y:cy+20+Math.sin(T)*7,r:.5,sx:.8,sy:.8,z:.2};o.veilleuse={x:210,y:cy+30+Math.cos(T)*7,r:-.4,sx:.9,sy:.9,z:.2};
   return o};
 const MED={x:TX,y:G-270,r:80};
-function eclatee(c,pose,med,t,tent){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
+const JC=JONC({pc,tr,riv,lg,chaine,piece,mettre,TX,G,RLIT,rnd});   
+function eclatee(c,pose,med,t,tent,jonc){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
   const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;SF.lien(c,n,q,med,tent,0,t)};   // le bras et le tour arrière (41-sans-fond.js)
   const une=n=>{une0(n);if(tent>0&&!SOUCHE.has(n)&&pose[n])SF.lien(c,n,pose[n],med,tent,1,t)};   // puis le tour avant, sur la pièce
   const une0=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
-  derriere.filter(n=>SOUCHE.has(n)).forEach(une);derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});
+  derriere.filter(n=>SOUCHE.has(n)).forEach(une);if(jonc)JC.ceinture2(c);derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});
   if(med.dessin)med.dessin();else if(med.a!==0)sansFond(c,med.x,med.y,med.r,t,med.a??1,med.o??1);
   devant.forEach(n=>{lien(n);une(n)});if(pose.tete&&pose.tete.z===-2)une('tete')}
 function chaineS(c,a,b,sag){const n=18;for(let i=0;i<=n;i++){const q=bez(a,[(a[0]+b[0])/2,(a[1]+b[1])/2+sag],b,i/n);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#120a0c',4.5);ring(c,q[0],q[1],i%2?6:3.5,i%2?3.5:6,'#a8684a',2)}}
@@ -6363,9 +6398,9 @@ function scene(c,t,s){const pose=POSE1(s.T);let med={x:MED.x+Math.sin(t*TAU/4.8)
   const ko=s.riposte!=null?key(t,[[s.riposte,0],[s.riposte+.1,1],[s.riposte+.6,.6],[s.riposte+1.4,0]]):0;
   if(ko){med.clos=Math.max(med.clos||0,ko*.7);med.x+=34*ko;med.y-=12*ko;med.rot=(med.rot||0)+.18*ko;for(const n in pose)if(!SOUCHE.has(n)){pose[n].x+=(pose[n].x-MED.x)*.12*ko;pose[n].y+=(pose[n].y-MED.y)*.12*ko;pose[n].r+=ko*.35}}
   if(med.clos||med.rot)med.dessin=()=>sansFond(c,med.x,med.y,med.r,t,1,med.o,{clos:med.clos,rot:med.rot});
-  ST.last=pose;c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();
+  ST.last=pose;JC.ombre(c);
   delete pose.cape;lambeau(c,t);
-  eclatee(c,pose,med,t,s.tent!=null?s.tent:.75)}
+  eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true)}
 
 function anneau(c,t,o){const I=[IMP.x,IMP.y],B=[MED.x-10,MED.y+14],vol=(a,b,k,h)=>[lp(a[0],b[0],k),lp(a[1],b[1],k)-Math.sin(Math.PI*k)*h];
   const un=(q,spin,tient,or)=>{if(tient>0){const b=[lp(B[0],q[0],tient),lp(B[1],q[1],tient)];chair(c,[B,[B[0]-70,B[1]+80],[b[0]+60,b[1]+50],b],22,.3)}cerceau(c,q[0],q[1],or.r+spin,1,or)};

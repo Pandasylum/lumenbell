@@ -19,6 +19,7 @@ js/34-p2-boss.js
 js/38-spells.js
 js/40-p3-logic.js
 js/41-sans-fond.js
+js/41-p3-jonctions.js
 js/42-p3-da.js
 js/43-p3-da-game.js
 js/45-p3-form2-da.js
