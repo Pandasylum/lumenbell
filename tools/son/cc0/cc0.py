@@ -6,7 +6,8 @@ python3 tools/son/cc0/cc0.py [make] [nom ...] : fabrique (sans nom : toute la li
 - recherche Freesound filtrée CC0, aperçu hq (cdn.freesound.org) ; écarte réverb, musique, boucles pour les coups courts ;
 - coupe dès l'attaque, à la durée de l'ancien fichier, fondu de sortie ; boucles : fondu enchaîné fin -> début ;
 - volume : RMS de l'ancien − 5 dB (coups), égal à l'ancien (boucles), crêtes rabotées par un limiteur (−3 dBFS, 9 dB au plus ; au-delà le son reste plus bas) ; mono 44,1 kHz, 64 kb/s ;
-- écrit le fichier à la même place (mêmes noms : aucun code ni chapter.json à changer) et la licence dans credits.json.
+- écrit le son brut dans /tmp/cc0dl/brut-<nom>.mp3, puis tools/son/fonte/fonte.py le fond dans l'ambiance (saturation, filtres, volume sous la musique)
+  et l'écrit à la même place (mêmes noms : aucun code ni chapter.json à changer) ; licence dans credits.json.
 """
 import html, json, math, os, re, subprocess, sys, time, urllib.parse, urllib.request
 import numpy as np
@@ -14,8 +15,11 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from liste import L, HUB  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonte'))
+import fonte  # noqa: E402
 
 DL = '/tmp/cc0dl'
+OLD_REV = '6658bad^'  # les sons Earshot d'avant la PR 407 : durée et volume de référence
 CRED = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.json')
 SR = 44100
 BAD = re.compile(r'reverb|music|melod|song|remix|beat|vocal ?chop|synth|8.?bit|chiptune|game ?over|jingle|loop|ambien|pack|compilation|sequence|cartoon|comic|funny|toy|video ?game|arcade|retro|ui ', re.I)
@@ -142,8 +146,8 @@ def jobs_all():
 
 def old_of(name, path):
     old_path = os.path.join(DL, 'old-' + name.replace(':', '-') + '.mp3')
-    if not os.path.exists(old_path):  # l'ancien (Earshot) sert de mesure : durée et volume
-        subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + os.path.relpath(path, ROOT)], stdout=open(old_path, 'wb'), check=True)
+    if not os.path.exists(old_path):  # l'ancien (Earshot, avant la PR 407) sert de mesure : durée et volume
+        subprocess.run(['git', '-C', ROOT, 'show', OLD_REV + ':' + os.path.relpath(path, ROOT)], stdout=open(old_path, 'wb'), check=True)
     return decode(old_path)
 
 
@@ -182,12 +186,14 @@ def main(args):
         target = act_rms(old) * (1.0 if kind == 'loop' else 10 ** (-5 / 20))
         cap = 2.0 / (np.abs(x).max() + 1e-9)  # le limiteur rabote au plus 9 dB de crête ; au-delà le son reste plus bas
         x = x * min(target / act_rms(x), cap)
+        bp = os.path.join(DL, 'brut-' + name.replace(':', '-') + '.mp3')
         for _ in range(2):  # 2e passe : le passe-haut et le limiteur changent le volume, on recale sur le fichier écrit
-            write(x, path)
-            k = target / act_rms(decode(path))
+            write(x, bp)
+            k = target / act_rms(decode(bp))
             if abs(20 * math.log10(k)) < 1 or np.abs(x).max() * k > 2.0:
                 break
             x = x * k
+        fonte.fond(name, path, bp)
         cred[name] = {'id': sid, 'user': info['user'], 'title': info['title'], 'mp3': info['mp3'], 'url': 'https://freesound.org/s/%d/' % sid}
         print('%-20s %6d %-16s %s' % (name, sid, info['user'][:16], info['title'][:50]))
         json.dump(cred, open(CRED, 'w'), ensure_ascii=False, indent=1, sort_keys=True)

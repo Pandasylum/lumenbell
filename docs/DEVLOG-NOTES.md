@@ -243,6 +243,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, décors refaits : le pont a du volume (on voit le dessus du tablier, le Veilleur et le Colosse se battent au milieu), des oiseaux passent, la fumée monte des cheminées, les fanions claquent. Même pont dans le menu.
 - Fonderie : le four flambe, les stalactites gouttent dans la lave, un wagonnet passe au fond. Clocher : beffroi derrière le parapet, pics et mer de nuages au loin, la cloche se balance et son battant suit, les corbeaux s'envolent quand elle sonne.
 - Chapitre III : les boss gagnent en volume et en menace. Égarés au visage creusé, chef aux ramures d'os et au masque de crâne, souche et cerf plus contrastés sous la lune.
+- APK : orientation fixe paysage (capture d'écran ne le fait plus pivoter). À juger sur Redmi.
 - Chapitre III : les villageois se transforment en égarés sous vos yeux, l'onde du dôme les couche, la masse du chef a du volume et le cerf s'arrache de la souche d'un seul élan.
 - Chapitre II, décors refaits : la salle des miroirs a un quai, un escalier et une galerie en volume, des reflets passent sur les miroirs. La cale est une vraie cale (membrures, échelle, tonneaux, hamac), on voit le large par la brèche.
 - Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
@@ -287,3 +288,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Textes C2 : intro 2 et 3, défaite de la salle des reflets et carte de la cale réécrites (le phare guidait les navires, les pêcheurs ont tiré leurs barques, la cale est coincée sous le Phare).
 - Textes C3 : cinématiques d'intro et d'outro et cartes des 3 phases réécrites (la tour porte chance, les égarés suivent le chef, la souche veillait avant le village, le Sonneur chante ce que le village répète).
 - Cinés d'intro et d'outro sur téléphone en paysage : l'image remplit tout l'écran, sans bandes noires, et la légende se lit sur le bas de l'image.
+- C3 : le décor de la première phase demande moins de calcul à chaque image (même rendu), pour un combat plus fluide sur téléphone.
+- Les combats contre l'Ancien de rouille et contre le chef du Chapitre III sont plus fluides, surtout sur téléphone : même dessin, peint une fois puis seulement posé.
+- Les bruitages se fondent dans la musique : plus de tintements cristallins ni de sons « de jeu vidéo » (laser, power-up), des coups qu'on entend enfin sur téléphone, et chaque chapitre a sa couleur de son (forge chaude, mer sourde, forêt mate).

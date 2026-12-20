@@ -4,3 +4,4 @@
 - Bruitages, voix, cloches, ambiances : enregistrements CC0 (Freesound, PR 392, 407). Sans réverb, sous l'ambiance. Changer un son : son id dans `tools/son/cc0/choix.py`, puis `python3 tools/son/cc0/cc0.py make <nom>` ; crédits : `tools/son/cc0/credits.json`.
 - Musiques gardées (Kevin, 19 déc.) : Earshot et synthèse, `tools/son/ch3/`.
 - Appels : par `LB.audio`, depuis `84-sfx` et `64-music` seulement. Son ajouté : `node tests/audio.js` (après `python3 build/build_test.py`).
+- Fonte dans l'ambiance (20 déc.) : tout bruitage passe par `tools/son/fonte/fonte.py` (saturation douce, assise chaude, aigus coupés, volume calé sous la musique par famille ; relevé `tools/son/fonte/RELEVE.md`). En jeu, teinte du bus des bruitages dans `LB.setup` (`02-core.js`) : C3 : mate (bois, terre). Changer un son : `cc0.py make <nom>` refait aussi la fonte.

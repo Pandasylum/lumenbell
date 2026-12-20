@@ -66,6 +66,17 @@ const DEC=(()=>{
     g=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 
   /* ---------- calques (construits au premier appel) ---------- */
+  /* vignette posée pixel pour pixel : sur l'arène (#c), au repère du combat (sans secousse ni caméra), elle est copiée une fois à la finesse de l'écran
+     (même image, étirée sur les ailes comme LB.ailes le fait) puis posée telle quelle chaque image ; sinon, le calque d'avant. Libérée hors des combats (LB.mem). */
+  let VD=null;LB.mem.set('c3-vig',{uses:['p1','p2','p3'],free:()=>{if(VD)LB.mem.zero(VD.e);VD=null}});
+  function front(c){if(!L)build();if(!vigDev(c))c.drawImage(L.vig,0,0,W,H)}
+  function vigDev(c){const cv=c.canvas;if(!cv||cv!==LB.$('c'))return false;const m=c.getTransform(),u=cv.width/W,E=LB.ailes.E||0;
+    if(Math.abs(m.b)>1e-6||Math.abs(m.c)>1e-6||Math.abs(m.e)>1e-4||Math.abs(m.f)>1e-4||Math.abs(m.a/u-1)>1e-5||Math.abs(m.d/u-1)>1e-5)return false;   /* getTransform rend des flottants simples */
+    const cw=LB.ailes.rw(cv),ch=cv.height,sig=u+','+E+','+cw+','+ch;LB.mem.use('c3-vig');
+    if(!VD||VD.sig!==sig){if(VD)LB.mem.zero(VD.e);const e=document.createElement('canvas');e.width=cw;e.height=ch;const x=e.getContext('2d');
+      x.setTransform(m.a,0,0,m.d,E*u,0);if(E)x.drawImage(L.vig,-E,0,W+2*E,H);else x.drawImage(L.vig,0,0,W,H);VD={e,sig}}
+    c.save();LB.ailes.raw(c);c.drawImage(VD.e,0,0);c.restore();return true}
+
   let L=null;
   function build(){L={
     vig:LB.cacheLayer(W,H,paintVig,{k:.5}),
@@ -99,7 +110,7 @@ const DEC=(()=>{
   /* lucioles : petites lumières chaudes au ras du champ et de la lisière (sprite L.warm) */
   function fire2(c,t){for(let i=0;i<DEC_T.vie.luc;i++){const r=rng(500+i),x=(r()*W+Math.sin(t*(.25+r()*.2)+i*2)*46+t*(2+r()*3))%W,y=GY-50+r()*(H-GY+30)+Math.sin(t*(.6+r()*.5)+i)*10,bl=Math.max(0,Math.sin(t*(.9+r()*.8)+i*1.9)),z=.55+.6*(y-GY+50)/(H-GY+80);
     c.globalAlpha=.75*bl;c.drawImage(L.warm,x-9*z,y-9*z,18*z,18*z);c.globalAlpha=bl;c.fillStyle='rgba(255,240,170,.95)';c.fillRect(x-.8,y-.8,1.6*z,1.6*z)}c.globalAlpha=1}
-  return{kit:{bell2,fire2,paintCanopy,paintOffer},draw:(c,t,o)=>DV.draw(c,t,o),front:c=>{if(!L)build();c.drawImage(L.vig,0,0,W,H)},warm:()=>{if(!L)build();return L.warm},ringBell:a=>{BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP};
+  return{kit:{bell2,fire2,paintCanopy,paintOffer},draw:(c,t,o)=>DV.draw(c,t,o),front,warm:()=>{if(!L)build();return L.warm},ringBell:a=>{BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
 /* ---------- la branche maîtresse du grand arbre (contre de décor, principe du creuset du C1 ; planche validée docs/planches/c3-contres.html v3, 13 déc. 2026) ----------
