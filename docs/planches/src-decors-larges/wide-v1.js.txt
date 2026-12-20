@@ -1,0 +1,75 @@
+/* Planche « décors élargis » : l'arène 16:9 reste telle quelle ; derrière elle, un canvas d'ailes (#wide) prolonge le décor à gauche et à droite
+   jusqu'aux bords de l'écran paysage. Les ailes reprennent les calques plein cadre que la phase dessine (relevés sur le contexte de #c),
+   prolongés au-delà du bord, puis les éléments propres aux ailes (AIL.props) et l'ombre vers l'extérieur. Rien de la logique du combat ne change. */
+window.AIL=(()=>{
+  const W=960,H=540,M=5,FE=46,A={on:true,props:null,rec:[],last:[],sig:'',n:0,dbg:false};
+  const P=CanvasRenderingContext2D.prototype,dI=P.drawImage;
+  let cv=null,wide=null,wx=null,top=null,tx=null;
+  function isMain(c){return c&&c.canvas&&c.canvas.id==='c'}
+  /* un dessin plein cadre sur l'arène ? (coordonnées du jeu, tolérance des secousses) */
+  /* relevé : chaque image posée sur l'arène qui en couvre toute la largeur (calque plein cadre ou bande : ciel, sol, eau), avec sa transformation */
+  P.drawImage=function(img,...a){
+    if(A.on&&isMain(this)&&img){
+      const m=this.getTransform(),u=this.canvas.width/W;let dx,dy,dw,dh;
+      if(a.length===2){[dx,dy]=a;dw=img.width;dh=img.height}else if(a.length===4)[dx,dy,dw,dh]=a;else[,,,,dx,dy,dw,dh]=a;
+      const X0=(m.a*dx+m.c*dy+m.e)/u,X1=(m.a*(dx+dw)+m.c*dy+m.e)/u,Y0=(m.b*dx+m.d*dy+m.f)/u,Y1=(m.b*dx+m.d*(dy+dh)+m.f)/u,
+        l=Math.min(X0,X1),r=Math.max(X0,X1),hh=Math.abs(Y1-Y0);
+      if(l<12&&r>W-12&&hh>12){
+        A.rec.push({img,a,m:[m.a/u,m.b/u,m.c/u,m.d/u,m.e/u,m.f/u],al:this.globalAlpha,op:this.globalCompositeOperation,f:this.filter||'none'});
+        if(l>-14&&r<W+14&&hh>H-20&&vig(img))return}}   /* la vignette de l'arène passe sur toute la largeur (#wtop), plus au bord de l'arène */
+    return dI.call(this,img,...a)};
+  /* aplats et dégradés sur toute la largeur (brume, teinte de la phase, fondus au noir) : rejoués dans les ailes */
+  const fR=P.fillRect;
+  P.fillRect=function(x,y,w,h){
+    if(A.on&&isMain(this)){const m=this.getTransform(),u=this.canvas.width/W,X0=(m.a*x+m.e)/u,X1=(m.a*(x+w)+m.e)/u,l=Math.min(X0,X1),r=Math.max(X0,X1);
+      if(l<12&&r>W-12&&Math.abs(m.d*h/u)>12&&Math.abs(m.b)<1e-6)
+        A.rec.push({fill:[x,y,w,h],st:this.fillStyle,m:[m.a/u,m.b/u,m.c/u,m.d/u,m.e/u,m.f/u],al:this.globalAlpha,op:this.globalCompositeOperation,f:this.filter||'none'})}
+    return fR.call(this,x,y,w,h)};
+  function vig(img){if(img.__vig!==undefined&&img.__vw===img.width)return img.__vig;
+    let v=false;try{const t=document.createElement('canvas');t.width=t.height=1;const g=t.getContext('2d');
+      dI.call(g,img,img.width*.5,img.height*.5,1,1,0,0,1,1);const c=g.getImageData(0,0,1,1).data[3];
+      g.clearRect(0,0,1,1);dI.call(g,img,img.width*.02,img.height*.5,1,1,0,0,1,1);const e=g.getImageData(0,0,1,1).data[3];
+      v=c<8&&e>20}catch(e){}
+    img.__vig=v;img.__vw=img.width;return v}
+  function size(){const st=document.getElementById('stage');if(!st||!cv)return;
+    const r=st.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);
+    if(wide.width!==w||wide.height!==h){wide.width=top.width=w;wide.height=top.height=h;A.sig=''}}
+  function paint(){size();const w=wide.width,h=wide.height;if(!w||!h)return;
+    const cr=cv.getBoundingClientRect(),sr=wide.getBoundingClientRect(),d=w/sr.width,k=cr.height*d/H,x0=(cr.left-sr.left)*d;
+    A.E=x0/k;   /* largeur d'une aile, en unités du jeu */
+    wx.setTransform(1,0,0,1,0,0);wx.clearRect(0,0,w,h);wx.fillStyle=A.base||'#07080c';wx.fillRect(0,0,w,h);
+    for(const side of [-1,1]){
+      wx.save();wx.beginPath();side<0?wx.rect(0,0,x0+2,h):wx.rect(x0+W*k-2,0,w,h);wx.clip();
+      for(const L of A.last){if(L.img&&L.img.width>W*.5&&vig(L.img))continue;
+        wx.save();wx.globalAlpha=L.al;wx.globalCompositeOperation=L.op;wx.filter=L.f;
+        wx.setTransform(-k,0,0,k,side<0?x0+2*M*k:x0+2*(W-M)*k,0);wx.transform(...L.m);if(L.fill){wx.fillStyle=L.st;fR.call(wx,...L.fill)}else dI.call(wx,L.img,...L.a);wx.restore()}
+      /* couture : le bord vivant de l'arène (lumière de la lanterne, brume, teinte) se prolonge et s'efface sur FE unités */
+      {const cw=cv.width/W,sw=Math.round(FE*cw);if(!A.tmp)A.tmp=document.createElement('canvas');const t=A.tmp;if(t.width!==sw||t.height!==cv.height){t.width=sw;t.height=cv.height}
+       const g=t.getContext('2d');g.globalCompositeOperation='copy';dI.call(g,cv,side<0?0:cv.width-sw,0,sw,cv.height,0,0,sw,cv.height);
+       g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,0,sw,0);
+       gr.addColorStop(side<0?0:1,'rgba(0,0,0,1)');gr.addColorStop(side<0?1:0,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,sw,t.height);
+       wx.setTransform(-k/cw,0,0,k/cw,side<0?x0:x0+W*k,0);dI.call(wx,t,side<0?0:-sw,0)}
+      wx.setTransform(k,0,0,k,x0,0);
+      if(A.props)try{A.props(wx,side,A.E,A.t||0)}catch(e){if(A.dbg)console.log(e)}
+      /* ombre vers l'extérieur : l'aile s'éteint doucement, l'arène reste le centre de la lumière */
+      const ex=side<0?-A.E:W+A.E,ix=side<0?0:W,g=wx.createLinearGradient(ix,0,ex,0);
+      g.addColorStop(0,'rgba(4,5,9,0)');g.addColorStop(.55,'rgba(4,5,9,.18)');g.addColorStop(1,'rgba(4,5,9,.62)');
+      wx.fillStyle=g;wx.fillRect(Math.min(ix,ex),0,A.E,H);
+      wx.restore()}
+    /* vignette : celle de la phase, étirée sur toute la largeur de l'écran */
+    tx.setTransform(1,0,0,1,0,0);tx.clearRect(0,0,w,h);
+    for(const L of A.last)if(L.img&&L.img.width>W*.5&&vig(L.img)){tx.globalAlpha=L.al;dI.call(tx,L.img,0,0,w,h)}tx.globalAlpha=1}
+  function tick(ts){A.t=ts/1000;
+    if(A.rec.length){A.last=A.rec;A.rec=[]}
+    /* ailes vivantes : repeintes une image sur deux (brume, fondus, caméra) */
+    if(A.on&&(A.f=(A.f||0)+1)%2===0)paint()
+    requestAnimationFrame(tick)}
+  function mount(){cv=document.getElementById('c');const st=document.getElementById('stage');if(!cv||!st){setTimeout(mount,50);return}
+    wide=document.createElement('canvas');wide.id='wide';st.insertBefore(wide,cv);wx=wide.getContext('2d');
+    top=document.createElement('canvas');top.id='wtop';st.appendChild(top);tx=top.getContext('2d');
+    addEventListener('resize',()=>{A.sig=''});requestAnimationFrame(tick)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+  A.set=on=>{A.on=on;document.documentElement.classList.toggle('ail',on);A.sig=''};
+  A.set(true);
+  return A;
+})();

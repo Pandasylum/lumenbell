@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planche · teinte de la gerbe du contre</title>
+<style>body{margin:0;background:#0d0c10;color:#d8d0c0;font:14px system-ui;padding:10px}h1{font-size:16px;margin:4px 0 10px}.r{display:flex;flex-wrap:wrap;gap:10px}.b{flex:1 1 220px}canvas{width:100%;background:#17141a;display:block}p{margin:4px 0;font-size:12px}</style>
+<h1>Gerbe du contre : Avant (braise partout) / Après (une teinte par chapitre)</h1>
+<div class="r" id="r"></div>
+<script>
+const D=[['C1 · braise (inchangé)','255,{g},60',[140,212]],['C2 · écume de cloche','110,{g},205',[190,235]],['C3 · sève de la souche','{g},225,90',[150,225]]];
+const r=document.getElementById('r'),G={n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90};
+const V=D.map(([t,f,gr])=>{const b=document.createElement('div');b.className='b';b.innerHTML='<canvas width=300 height=220></canvas><p>'+t+'</p>';r.appendChild(b);return {c:b.firstChild.getContext('2d'),f,gr,P:[],t0:-9}});
+function boom(v,n){v.t0=n;v.P=[];for(let i=0;i<G.n;i++){const an=-Math.PI*(.12+.76*Math.random()),s=G.v[0]+(G.v[1]-G.v[0])*Math.random();v.P.push({x:150+(Math.random()-.5)*50,y:150+(Math.random()-.5)*60,vx:Math.cos(an)*s+G.vent,vy:Math.sin(an)*s,vie:G.vie[0]+(G.vie[1]-G.vie[0])*Math.random(),s:G.r[0]+(G.r[1]-G.r[0])*Math.random(),g:v.gr[0]+(i%5)*(v.gr[1]-v.gr[0])/4})}}
+function f(ms){const n=ms/1000;for(const v of V){if(n-v.t0>2.2)boom(v,n);const c=v.c;c.clearRect(0,0,300,220);c.fillStyle='#2a2630';c.fillRect(0,170,300,50);c.fillStyle='#3a3340';c.fillRect(120,70,60,100);
+ for(const p of v.P){const e=n-v.t0;if(e>p.vie)continue;const u=e/p.vie;c.fillStyle='rgba('+v.f.replace('{g}',Math.round(p.g))+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*G.g*e*e,p.s*(1-.5*u),0,6.283);c.fill()}}
+ requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></html>
