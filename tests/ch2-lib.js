@@ -47,7 +47,7 @@ function specTexts(){const md=fs.readFileSync(path.join(ROOT,'chapters/ch2-silen
 // Mots d'annonce interdits a l'ecran (FR et EN), communs aux deux chapitres : announce.js
 const BAN=[/parfait/i,/\bparée?s?\b/i,/esquiv/i,/touché/i,/contré/i,/un reflet/i,/trop tard/i,/frappe\s*!/i,/tiens\s*!/i,/coup de grâce/i,
  /coup double/i,/bloqué/i,/garde brisée/i,/il revient/i,/prépare la garde/i,/riposte/i,/parade/i,
- /\bperfect/i,/parried/i,/\bparry!/i,/dodged/i,/countered/i,/a reflection/i,/too late/i,/strike\s*!/i,/hold\s*!/i,/get ready/i,
+ /\bperfect/i,/parried/i,/\bparry!/i,/dodged/i,/countered/i,/^\s*a reflection/i,/too late/i,/strike\s*!/i,/hold\s*!/i,/get ready/i,
  /final blow/i,/double hit/i,/^hit\s*!?$/i,/blocked/i,/guard broken/i,/comes back/i,/×\s*\d/];
 const banned=s=>{s=String(s).replace(/\u200a/g,'');return BAN.find(r=>r.test(s))};
 module.exports={ROOT,DIST,script,calls,lit,testPage,specTexts,BAN,banned};

@@ -297,3 +297,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Phare noyé (C2 P3) : une chaîne noue le harpon, la jambe, un piton sur la souche et l'ancre ; ombre commune au sol, ancre plantée assise dans le bordage fendu. Si l'ancre tombe, la chaîne la suit.
 - Outro C1 : la cloche (dessin commun BEL3) se balance et son battant bouge, comme en P3.
 - Outro C1 : le beffroi entier du Clocher P3 (pavillon, piliers, poutre) porte la cloche, calque du jeu repris tel quel (BEL3.beffroi).
+- La chaîne du Colosse sonne enfin lourde, les cloches qui se balancent donnent un seul coup grave, et les cris des boss s'arrêtent avec l'image au lieu de hurler dans le vide.
