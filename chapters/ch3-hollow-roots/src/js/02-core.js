@@ -1,7 +1,7 @@
 const $=LB.$;
 /* Squelette du Chapitre III (lot 1, docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md) : coque commune, menu et boucle de la série, rien de plus.
    Aucun héros, sort ni texte de combat ici : ils viennent des lots suivants, sur le moteur commun (voir DEMANDES.md). Clés de sauvegarde lb-ch3-*. */
-LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1}});
+LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1,teinte:{grave:[250,2],aigu:[3200,-3],lp:6500}}});   /* teinte des bruitages (shared/js/12-audio.js) : bois et terre, mate */
 const _=LB._;
 const endSeen=LB.endSeen;
 /* TRIAL_OPEN : true = l'Épreuve est ouverte d'emblée (tests, comme aux Chapitres I et II) ; false = ouverte par la vraie fin (lb-ch3-end, écrite à la chute du cerf, qui ouvre aussi ▶ Outro). */

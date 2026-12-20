@@ -1,6 +1,8 @@
 /* ---------- audio : un seul contexte pour toute la série ----------
    LB.audio.ctx : l'unique AudioContext (créé au premier ensure(), recréé s'il est fermé). Chaîne : sources → bus sfx / mus → master → sortie.
    Niveaux par chapitre : LB.setup({audio:{master,sfx,mus}}), 1 par défaut. LB.audio.dest = sortie brute (musique qui a sa propre chaîne).
+   Teinte par chapitre (fonte des bruitages dans l'ambiance, tools/son/fonte/) : LB.setup({audio:{teinte:{grave:[Hz,dB],aigu:[Hz,dB],lp:Hz}}}) ; le bus sfx passe alors par
+   étagère basse → étagère haute → passe-bas → compresseur doux (TEINTE_COMP) avant le master. Sans teinte (hub) : sfx → master, comme avant. La musique n'y passe jamais.
    Réglages Son / Musique : lb-snd, lb-mus lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
    Arrière-plan (onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
    Fichiers son : window.LB_SND = {nom: mp3 en base64}, écrit par build/build_chapter.py (absent des sources et des copies de test) ; LB.audio.add(nom, base64 | ArrayBuffer) en ajoute.
@@ -29,6 +31,25 @@ LB.audio=(()=>{
     for(const [g,pats] of grp)if(hit(pats,n)){any=true;if(cur.includes(g)||ahead.includes(g))return true}
     return !any;
   }
+  /* compresseur doux commun à toutes les teintes : les couches qui s'empilent restent fondues, sans pompage audible (seuil dBFS, rapport, attaque et relâche en s) */
+  const TEINTE_COMP={threshold:-20,knee:10,ratio:3,attack:.004,release:.2};
+  let tei=null,tch=[]; /* teinte du chapitre ; nœuds de la chaîne en place */
+  /* relie sfx au master, à travers la teinte s'il y en a une ; un échec (navigateur sans ces nœuds) revient au lien direct */
+  function wire(){
+    if(!ctx)return;
+    try{sfx.disconnect()}catch(e){}
+    tch.forEach(n=>{try{n.disconnect()}catch(e){}});tch=[];
+    if(tei)try{
+      let last=sfx;const add=n=>{last.connect(n);last=n;tch.push(n)};
+      const bq=(type,f,g)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(g!=null)b.gain.value=g;else b.Q.value=.707;add(b)};
+      if(tei.grave)bq('lowshelf',tei.grave[0],tei.grave[1]);
+      if(tei.aigu)bq('highshelf',tei.aigu[0],tei.aigu[1]);
+      if(tei.lp)bq('lowpass',tei.lp);
+      const c=ctx.createDynamicsCompressor();for(const k in TEINTE_COMP)c[k].value=TEINTE_COMP[k];add(c);
+      last.connect(master);return;
+    }catch(e){try{sfx.disconnect()}catch(e2){}tch.forEach(n=>{try{n.disconnect()}catch(e2){}});tch=[]}
+    sfx.connect(master);
+  }
   const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx:0;
@@ -40,7 +61,7 @@ LB.audio=(()=>{
       if(!ctx){
         const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
         try{ctx=new C({latencyHint:'playback'})}catch(e){ctx=new C()}
-        try{master=ctx.createGain();master.connect(ctx.destination);sfx=ctx.createGain();sfx.connect(master);mus=ctx.createGain();mus.connect(master);apply();A.stat.made++}
+        try{master=ctx.createGain();master.connect(ctx.destination);sfx=ctx.createGain();mus=ctx.createGain();mus.connect(master);wire();apply();A.stat.made++}
         catch(e){ctx=null;return null}
       }
       if(!bg&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); /* suspended, ou « interrupted » sur Safari */
@@ -181,7 +202,7 @@ LB.audio=(()=>{
       while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
       return ok||tr.t>=now+ahead},
     sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
-    config(o){Object.assign(lv,o||{});apply()},
+    config(o){o=Object.assign({},o||{});if('teinte' in o){tei=o.teinte||null;delete o.teinte;wire()}Object.assign(lv,o);apply()},
     load(){A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
     setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
     setMusic(on){A.music=!!on;LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
@@ -189,7 +210,7 @@ LB.audio=(()=>{
   });
   /* défini à part : Object.assign recopierait la valeur des accesseurs au lieu de les garder */
   loadPack(COMMON); /* sons communs du chapitre (s'il en a) : dès le départ */
-  Object.defineProperties(A,{ctx:{get:()=>ctx},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
+  Object.defineProperties(A,{ctx:{get:()=>ctx},teinte:{get:()=>tei},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
     state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg}});
   return A;
 })();
