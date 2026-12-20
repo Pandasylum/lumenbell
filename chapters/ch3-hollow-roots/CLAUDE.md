@@ -8,7 +8,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapit
 
 ## Fichiers (`src/js/`)
 - Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
-- DA : `12-da`, `60-da-scenes`. Finition des boss (kit `FIN`, égaré, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Effets : `26-fx`.
+- DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `60-da-scenes`. Finition des boss (kit `FIN`, égaré, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 

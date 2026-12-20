@@ -14,7 +14,7 @@ const pickA=()=>{const A=standing();return A.length?A[Math.floor(Math.random()*A
 function roseSeq(dk,forced){const T=P1.roses.seq;
   if(dk==='easy')return forced?['t','r']:T.easy;
   if(dk==='normal')return forced||(S.rc++)%2?T.normal:['t','t','t'];
-  return forced||(S.rc++)%2?T.hard:['t','t','r','t']}
+  return forced||(S.rc++)%2?T.hard:['t','t','t']}
 const SPELLS={
   ecorce(dk){const c=P1.ecorce,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:'ecorce',g:'tap',dt:c.at+j*c.again,lead:1});return{th:o,kind:'att',cn:'clo'}},
   roses(dk,forced){const c=P1.roses;return{th:roseSeq(dk,forced).map((q,i)=>({k:q==='t'?'thorn':'rose',g:q==='t'?'tap':'rose',dt:c.at+i*c.step,lead:c.at,i})),kind:'att',cn:'ecl'}},
@@ -59,12 +59,13 @@ const learning=()=>S.ph===1&&!S.d.trial&&!S.learnDone&&!!P1.learn.on[S.dk]&&(S.l
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
 function hurt(th){S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if((th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))||th.g==='pass')S.crush={t0:gt,ser:th.ser};   /* tenir à vortex (phase III) : pas tenu = le sort frappe, sans dôme ; relâché trop tôt = la boule éclate sur lui, sans dôme (48-p3-fx.js) */   /* tenir raté (relâché trop tôt, appui manqué) : le dôme s'écrase (28-p1-render.js, heroFeedback), commun aux trois phases */
-  S.shake=Math.max(S.shake,12);th.ser.fail=true;
+  S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
-  th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
+  th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}
+  LB.parfait.arret(hx+16+GUARD_FX.r,HY-80,HY+4,!!perfect,(th.ser.np||0)===th.ser.ns);   /* parfait et critique lisibles (commun : LB.parfait), au point d'impact de la parade */   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
   /* Semis (Difficile) : épine ou liane bloquée = une graine ; blocage parfait = elle brûle ; 2 graines au plus */
   if(S.dk==='hard'&&(th.k==='thorn'||th.k==='liane'||th.k==='lianeB')){
     if(perfect)S.burn={t:gt,x:hx+70};
@@ -85,11 +86,11 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(S.ph===3&&!best){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
     if(v&&gt<v.ti-D.act){v.tot=gt;v.res='miss';v.mT=gt;for(const p of S.th)if(!p.res&&p.g==='pass'&&p.ser===v.ser&&p.sp===v.sp){p.res='skip';p.okT=gt}hurt(v);return}}
   if(!best)return;
-  if(best.learn){if(d>=REL.min)okTh(best,true);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
+  if(best.learn){if(d>=REL.min)okTh(best,false);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
   const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
   if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
   if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   /* parfait = relâché dans les 0,13 s AVANT le contact, comme l'appui des autres gestes (avant : |écart| ≤ 0,13, donc aussi après le contact, fenêtre doublée) */
-  else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
+  else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false;LB.parfait.fin()}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
 function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,S.ph===3?3:1);
@@ -115,7 +116,11 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
   const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
   S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
-function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);S.bossHp=Math.max(0,S.bossHp-n);   /* jamais sous le PV d'une rage */
+/* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre III ; le point visé est celui de la gerbe du boss (DY3_T.gerbe). */
+const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:14};
+LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>LB.impact.stop(d),choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
+  cible:()=>DY3_T.gerbe[S.ph===3?(S.part===2?4:3):S.ph||1],fixe:()=>!!(LB.motion&&LB.motion.reduced())});
+function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);   /* 2 PV = critique */S.bossHp=Math.max(0,S.bossHp-n);   /* jamais sous le PV d'une rage */
   if(!(S.ph===1&&S.cnt&&S.cnt.cn==='fin'))S.flashHit=1;   /* dernier assaut de la phase I : l'éclat vient avec l'explosion du bouclier (drawOver) */
   S.shake=Math.max(S.shake,13);
   hud();
@@ -123,7 +128,7 @@ function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);S.bossHp=Math.max(0,S.boss
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   /* phase III : blessures durables, transition souche → cerf, chute du cerf */
   if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grande foudre, la masse se déchire), comptée depuis son départ */
   if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');
-    for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+(SL[i].x-hx)/E.speed}}
+    for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+TRZ.fallD(SL[i].x-hx,E)}}
 function update(dt){
   if(S.mode==='intro'){if(gt-S.cineT0>PHs().intro.dur)endIntro();return}
   if(S.mode==='trans'){S.shake=Math.max(0,S.shake-dt*40);if(gt-S.transT>SP.p3a.ko.end)startPart2();return}   /* la souche se fend, le cerf en sort (planche) */

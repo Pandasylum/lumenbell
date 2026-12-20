@@ -9,7 +9,7 @@ Trois chapitres : I Ember Bridge, II Silent Bells, III Hollow Roots, sous `chapt
 ```bash
 python3 build/build_site.py                      # hub + chapitres dans site/ (à commiter)
 python3 build/build_chapter.py ch1-ember-bridge  # un chapitre seul, version itch
-cd tests && npm install && node smoke.js [ch1|ch2|ch3|all]   # doit afficher "errs []"
+cd tests && npm install && node smoke.js [ch1|ch2|all]   # C3 : node ch3-p1.js (p2, p3)   # doit afficher "errs []"
 ```
 
 `PW_CHROMIUM` : chemin d'un Chromium déjà installé. Tests par type de changement : `docs/PROMPTS.md`.
@@ -23,5 +23,5 @@ cd tests && npm install && node smoke.js [ch1|ch2|ch3|all]   # doit afficher "er
 | Lore, vocabulaire | `docs/LORE.md`, `docs/GLOSSAIRE.md` |
 | Rendu, principes communs | `docs/DA-REGLES.md`, `docs/PRINCIPES.md` |
 | Suite prévue, décisions | `ROADMAP.md`, `DECISIONS.md`, `docs/decisions/` |
-| Un chapitre ou le commun | `NOTES.md` dans `chapters/chN-nom/` et `shared/` |
-| Refonte du rangement | `docs/ARCHITECTURE-CIBLE.md` |
+| Un chapitre ou le commun | fiche `CLAUDE.md` puis `NOTES.md`, dans `chapters/chN-nom/` et `shared/` |
+| Ajouter un son, un texte, un sort, un chapitre | `docs/RECETTES.md` |

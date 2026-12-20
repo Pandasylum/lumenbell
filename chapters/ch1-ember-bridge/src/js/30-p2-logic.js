@@ -13,11 +13,8 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-const QAH={
-  claws:{hits:[{k:'clawA',at:.8},{k:'clawB',at:1.15},{k:'clawA',at:1.95},{k:'clawB',at:2.3}],cn:'stab',get name(){return _('Claw flurry','Rafale de griffes')}},
-  wings:{hits:[{k:'wave',at:.95},{k:'wave',at:1.5},{k:'wave',at:1.85},{k:'wave',at:2.6},{k:'wave',at:2.95}],cn:'head',get name(){return _('Wing barrage','Barrage d\'ailes')}},
-  rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.6},{k:'fire',at:2.2}],cn:'beam',get name(){return _('Debris and fireball','Débris et boule de feu')}}
-};
+/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. */
+const Q_T={tail:.85,fall:[.55,.9]};   /* fall : écart entre deux rochers du cri */
 function qNew(){LB.feats.phase(1,2,featRun());
   return{mode:'intro',t:0,time:0,lt:0,php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
@@ -63,12 +60,12 @@ function qPick(){
   Q.n=(k===Q.last)?Q.n+1:1;Q.last=k;
   return k;
 }
-function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=DIFF.hard?rand(DIFF.waitMin,DIFF.waitMax):rand(.8,1.4)}
+function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}
 function qTurn(){
   const b=Q.boss;
-  PF.n=PF.p=0;
+  PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
-    Q.chain=DIFF.q2?['claws','wings','rocks','roar']:['claws','wings','rocks'];Q.chainMiss=false;
+    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
     qRage(1.3,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
@@ -83,31 +80,32 @@ function qRage(dur,after){
   b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
-  say(Q.bhp===LB.BOSS_RULES.finalHp?(DIFF.q2?_('Final assault: claws, wings, debris, then a final roar.','Dernier assaut : griffes, ailes, débris, puis un dernier cri.'):_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.')):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
+  say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
-  if(kind==='roar'){qRoar();return}
-  const d=(DIFF.q2?QAH:QA)[kind],b=Q.boss;
+  const d=QA[kind],b=Q.boss;
   const hits=d.hits.map(h=>({k:h.k,at:h.at,ok:null,done:false}));
   const nt=Q.enraged?(DIFF.q2&&Q.rage2?2:1):0;
   let L=hits[hits.length-1].at;
-  if(nt>=1){L+=.85;hits.push({k:'tail',at:L,ok:null,done:false})}
-  if(nt>=2){L+=.55;hits.push({k:'tail',at:L,ok:null,done:false})}
+  /* Difficile : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais au dernier assaut, jamais deux sorts de suite */
+  const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;
+  if(feu){L+=FEU.gap;hits.push({k:'fire',at:L,ok:null,done:false})}
+  for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
   sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
-/* Cri du Colosse (Difficile, phase II) : un éboulement de 6 rochers à rythme aléatoire. */
+/* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
 function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
   const hits=[];let tt=.9+rand(0,.2);
-  for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(DIFF.hard?.55:.32,DIFF.hard?.9:.62)}
+  for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
-  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):n===1?_('The Colossus roars: the bridge debris rains down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'):_('A final roar: the bridge debris rains down!','Un dernier cri : les débris du pont pleuvent d\'en haut !'));
+  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):_('The Colossus roars: the bridge debris rains down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'));
 }
 function qResolve(h){
   const p=Q.pl,a=Q.atk;
@@ -138,7 +136,7 @@ function qHurt(k){
 }
 function qAtkStep(dt){
   const a=Q.atk;a.t+=dt;
-  for(const h of a.hits){if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){
@@ -187,6 +185,8 @@ function qCnStep(dt){
   if(!c.hit&&c.t>=sp.hit){c.hit=true;qDamage(c.k)}
   if(c.t>=sp.end){if(c.rg)Q.rend=c.rg;Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
+/* coup final : taille des trois éclats (ils restent sur le torse : on voit le Colosse se briser, rien n'est caché) */
+const FIN2={eclat:[.4,.09]};
 function qFinalStep(c){
   const chest=[Q.bx-20,Q.by-4];
   if(!c.a&&c.t>=.15){c.a=true;snd('orbe')}
@@ -202,10 +202,10 @@ function qFinalStep(c){
   }
   [1.95,2.55,3.15].forEach((tt,i)=>{
     if(!c['e'+i]&&c.t>=tt){
-      c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:1+i*.45});
+      c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:FIN2.eclat[0]+i*FIN2.eclat[1]});
       Q.flash=.75;Q.shake=reduce?0:14+i*4;Q.hitstop=.06;
       qBurst(chest[0],chest[1],30,['#ffffff','#fff2b8','#bfeaff']);
-      tone(120+i*40,.6,'sine',.12,-60);tone(700+i*150,.5,'sine',.06,500);
+      snd('impact-lourd-c1',.9,{rate:.9-i*.05,layer:true});snd('tintement-c1',.6,{rate:1.3+i*.2,layer:true});
       qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
     }
   });
@@ -270,7 +270,7 @@ function qStep(dt){
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
-    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;tone(90,.7,'sawtooth',.09,60);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
+    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
     if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
     hud();return;
   }

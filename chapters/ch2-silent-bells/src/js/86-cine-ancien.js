@@ -20,9 +20,10 @@ function leaf(t){const A=CINE_A.leaf,m=mt(t);return sm(sg(m,A.open[0],A.open[1])
 /* ---- the ceiling seen from below, vanishing lines towards the middle of the hold ---- */
 const FX=480,FY=250,fuite=(x,y0,y1)=>FX+(x-FX)*(FY-y1)/(FY-y0);
 const T0=84,T1=348,P1=56,Q=[[T0,0],[T1,0],[fuite(T1,0,P1),P1],[fuite(T0,0,P1),P1]];
-function plafond(){poly([[-80,0],[W+120,0],[W+120,58],[-80,58]],'#070f13');
-  for(let x=-80;x<=1100;x+=95)poly([[x,0],[x+14,0],[fuite(x+14,0,58),58],[fuite(x,0,58),58]],'#0e1d22');
-  poly([[-80,56],[W+120,56],[W+120,70],[-80,70]],'#13262b');poly([[-80,56],[W+120,56],[W+120,58.5],[-80,58.5]],'rgba(176,244,220,.28)')}
+function plafond(){const a=LB.ailes.X,l=-80-a,r=W+120+a;   /* prolongé dans les ailes (LB.ailes, paysage sur téléphone) */
+  poly([[l,0],[r,0],[r,58],[l,58]],'#070f13');
+  for(let x=-80-95*Math.ceil(a/95);x<=1100+a;x+=95)poly([[x,0],[x+14,0],[fuite(x+14,0,58),58],[fuite(x,0,58),58]],'#0e1d22');
+  poly([[l,56],[r,56],[r,70],[l,70]],'#13262b');poly([[l,56],[r,56],[r,58.5],[l,58.5]],'rgba(176,244,220,.28)')}
 /* the leaf in the hole: hinged on its left edge, it swings up into the hall above (seen from below it folds towards the hinge) */
 function battant(o){const w=1-o*.9,up=o*9,A=Q[0],D=Q[3],B=[A[0]+(Q[1][0]-A[0])*w,Q[1][1]-up],C=[D[0]+(Q[2][0]-D[0])*w,Q[2][1]-up];
   const g=ctx.createLinearGradient(0,0,0,P1);g.addColorStop(0,'#5a2e16');g.addColorStop(1,'#33190d');
@@ -60,7 +61,7 @@ function ceiling(){const t=S.cine&&S.phase===1&&S.cine.k==='in'?gt-S.cine.t0:nul
 function rim(){if(!(S.cine&&S.phase===1&&S.cine.k==='in'))return;const o=S.p2Open;
   ctx.save();ctx.translate(DX,0);
   if(o>0){const g=ctx.createLinearGradient(0,P1,0,GY);g.addColorStop(0,`rgba(166,227,204,${.2*o})`);g.addColorStop(1,`rgba(166,227,204,${.03*o})`);ctx.save();ctx.globalCompositeOperation='screen';poly([Q[3],Q[2],[372,GY],[170,GY]],g);ctx.restore()}
-  ctx.save();const m=new Path2D();m.rect(-10-DX,-10,W+20,66);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();ctx.restore();
+  ctx.save();const m=new Path2D();m.rect(-10-DX-LB.ailes.X,-10,W+20+2*LB.ailes.X,66);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();ctx.restore();
   poly([[T0-14,0],[T1+14,0],[T1+9,9],[T0-9,9]],'#0e1d22');poly([[T0-9,9],[T1+9,9],[T1+9,11],[T0-9,11]],'rgba(176,244,220,.4)');
   ctx.restore()}
 function dust(x,y,k,w,seed){if(k<=0||k>=1)return;const r=rn(seed),e=1-(1-k)*(1-k);for(let i=0;i<14;i++){const s=(i/13-.5)*2;ctx.fillStyle=`rgba(150,190,180,${.35*(1-k)*r()})`;ctx.beginPath();ctx.arc(x+s*w*e,y-r()*26*k,4+r()*10*k,0,TAU);ctx.fill()}}
@@ -88,12 +89,14 @@ const FALLEN=Object.keys(CINE_A.fallen);
 /* start pose of a piece in the world, from its place on the kneeling body (same transform as kingKneel, once the King has sunk) */
 function startPose(id,sink){const b=AN15.bodyPose(id),th=.08*sink/45,co=Math.cos(th),si=Math.sin(th),lx=b.x,ly=b.y+sink;return{x:700+lx*co-ly*si,y:GY+lx*si+ly*co,r:b.r+th,s:b.s}}
 function fallenPose(id,t,sink){const f=CINE_A.fallen[id],[t0,d,x1,y1,r1,s1]=f,k=sg(t,t0,d),r=t-t0-d,a=startPose(id,sink);
+  if(id==='cape'){const w=Math.sin((t-t0)*7)*.22*Math.sin(Math.PI*k);   // cloth: slow, sways, ends flat on the floor
+    return{x:lerp(a.x,700+x1,k)+w*40,y:lerp(a.y,GY+y1,k*Math.sqrt(k)),r:lerp(a.r,r1,k)+w,s:lerp(a.s,s1,k),q:lerp(1,.3,k),k,t0,d,x1,y1}}
   return{x:lerp(a.x,700+x1,k),y:lerp(a.y,GY+y1,k*k)-(r>0&&r<.3?Math.sin(Math.PI*r/.3)*14:0),r:lerp(a.r,r1,k),s:lerp(a.s,s1,k),k,t0,d,x1,y1}}
 /* which pieces have left the body at instant t (S.omit, read by AN15) */
 function omitAt(t){const o={};for(const id of FALLEN)if(t>=CINE_A.fallen[id][0])o[id]=1;return o}
 function fallen(t,sink,moon){FALLEN.forEach((id,i)=>{const f=CINE_A.fallen[id];if(t<f[0])return;const q=fallenPose(id,t,sink);
     if(q.k>=1){ctx.fillStyle='rgba(1,8,12,.55)';ctx.beginPath();ctx.ellipse(700+q.x1,GY+Math.max(4,q.y1+28),56,8,0,0,TAU);ctx.fill();gl(700+q.x1,GY+q.y1,70,'170,225,245',.2*moon)}
-    AN15.place(id,q.x,q.y,q.r,q.s);
+    AN15.place(id,q.x,q.y,q.r,q.s,q.q);
     dust(700+q.x1,GY+q.y1+26,sg(t,q.t0+q.d,.8),90,20+i);
     const p=sm(sg(t,q.t0+q.d,.12))*(1-sg(t,q.t0+q.d+.12,.6));gl(700+q.x1,GY+q.y1,80,'220,245,255',.55*p)})}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */

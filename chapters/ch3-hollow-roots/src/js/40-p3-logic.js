@@ -4,6 +4,8 @@
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
 const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1});   /* vtx : tenir à vortex (48-p3-fx.js, planche c3-tenir-vortex) */
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0});   /* porteur : un villageois à repousser, pas d'éléments à aspirer (comme les phases I et II) */
+/* table d'une rage avec ses écarts du Facile (clé easy : moins de coups à la file, même rythme ; décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) ; lue aussi par 48-p3-fx.js */
+const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([a,b])=>rl3(b,a)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'ronde'}},
@@ -17,10 +19,10 @@ const SPELLS3={
     return{th:[{k:'p3',g:'pass',dt:end,w:end-from,lead:end},rl3(Q.big,from)],kind:'att',cn:'rafale'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(pt3),R.roots.map(tp3)),kind:'att',cn:'rage'}},
   rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([pt3(R.port)]),kind:'att',cn:'rage'}},
-  ults(){const R=SP.p3a.ults;return{th:[rl3(R.hold[0][1],R.hold[0][0]),pt3(R.port)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
+  ults(){const R=dk3(SP.p3a.ults);return{th:[rl3(R.hold[0][1],R.hold[0][0]),pt3(R.port)].concat(R.roots.map(tp3),[rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
   rage1c(){const R=SP.p3b.rage1c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.stomps.map(tp3),[pt3(R.port),rl3(R.hold[1][1],R.hold[1][0])]),kind:'att',cn:'rage'}},
   rage2c(){const R=SP.p3b.rage2c;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[tp3(R.stomp)]),kind:'att',cn:'rage'}},
-  ultc(){const R=SP.p3b.ultc;return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[rl3(R.hold[1][1],R.hold[1][0]),tp3(R.stomp)]),kind:'att',cn:'rage'}}
+  ultc(){const R=dk3(SP.p3b.ultc);return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[rl3(R.hold[1][1],R.hold[1][0]),tp3(R.stomp)]),kind:'att',cn:'rage'}}
 };
 Object.assign(SPELLS,SPELLS3);
 const RAGES3={1:['rage1s','rage1c'],2:['rage2s','rage2c'],9:['ults','ultc']};

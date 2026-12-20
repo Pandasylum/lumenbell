@@ -30,42 +30,9 @@ const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(...q));return g};
 const gl=(c,x,y,r,rgb,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
 function brush(c,path,box,n,col,seed,ang,len,w){const r=rnd(seed);c.save();c.clip(path);c.lineCap='round';for(let i=0;i<n;i++){const x=box[0]+r()*box[2],y=box[1]+r()*box[3],l=len*(.4+r()),a=ang+(r()-.5)*.5;c.strokeStyle=col;c.globalAlpha=.25+r()*.75;c.lineWidth=w*(.4+r());c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+(r()-.5)*5,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}c.restore()}
-function ridge(c,base,amp,seed,col){const r=rnd(seed),p=new Path2D();p.moveTo(0,H);let y=base,x=0;p.lineTo(0,y);while(x<W){const step=22+r()*46,ny=base+(r()-.6)*amp*2.6;p.quadraticCurveTo(x+step*.55,(y+ny)/2+(r()-.35)*10,x+step,ny);x+=step;y=ny}p.lineTo(W+40,H);p.closePath();c.fillStyle=col;c.fill(p);return p}
 function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
  c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,TAU);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,Math.PI*1.05,Math.PI*1.75);c.stroke();c.restore();q=r}}
-const brume=(c,y,h,a,k)=>{const q=rnd(k);for(let i=0;i<8;i++){const x=q()*1100-60,w=90+q()*170;c.save();c.translate(x,y+q()*h*.4);c.scale(w,h*.6);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${a})`);g.addColorStop(1,'rgba(140,214,198,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}};
-const grain=(c,seed,n)=>{const q=rnd(seed);for(let i=0;i<n;i++){c.fillStyle=q()<.5?'rgba(220,255,240,.04)':'rgba(0,0,0,.075)';c.fillRect(q()*W,q()*H,1.2,1.2)}};
-/* BG2: the breach plays the part of the moon (a great cold source behind the boss), the hull torn open around it */
-function coque(c,fin){const G=MG,r=rnd(22);   // fin : ne change plus rien au dessin (même ciel A19), gardé pour les deux calques 1a / 1e
- DA3().ciel(c,0,0,0);   // la brèche montre le décor A19 (lune, Phare de pierre, récifs, épaves : fonction partagée 41-beacon-da.js), comme l'écran de fin de phase II et la phase III
- const trou='M526 106L520 62L584 84L628 52L668 78L724 50L770 74L842 54L866 84L912 74L898 118L934 134L884 154L920 192L896 262L934 300L902 372L930 424H500L486 372L452 384L476 316L428 290L470 236L440 188L492 170L470 112Z';const co=S('M-10 -22H970V434H-10Z'+trou);
- c.fillStyle=lg(c,0,0,0,G,[[0,'#070d12'],[.6,'#132028'],[1,'#22262a']]);c.fill(co,'evenodd');
- c.save();c.clip(co,'evenodd');for(let y=34;y<G;y+=27){let x=-r()*80;while(x<W){const w=230+r()*260;c.fillStyle=`rgba(${r()<.5?'96,74,70':'4,8,14'},${.12+r()*.22})`;c.beginPath();c.roundRect(x,y+r()*2,w-2,24,2);c.fill();c.fillStyle='rgba(140,200,190,.07)';c.fillRect(x+4,y+1,w-12,1.4);x+=w}}
- for(let i=0;i<260;i++){const x=r()*960,y=r()*G;c.strokeStyle='rgba(120,70,48,.10)';c.lineWidth=6;c.beginPath();c.moveTo(x,y);c.lineTo(x+r()*4,y+14+r()*30);c.stroke()}
- c.restore();c.strokeStyle='rgba(176,244,220,.5)';c.lineWidth=1.6;c.stroke(S(trou));
- [[96,296],[232,252]].forEach(([x,y])=>{gl(c,x,y,44,'90,220,200',.28);c.fillStyle='#2a1c18';c.beginPath();c.arc(x,y,21,0,TAU);c.fill();c.fillStyle=lg(c,0,y-15,0,y+15,[[0,'#8fe6d2'],[1,'#14585a']]);c.beginPath();c.arc(x,y,15,0,TAU);c.fill()})}
-/* FAR2: frames in three planes, deck beams, the rusted bells (still, as in the maquette) */
-function membrures(c){const G=MG,r=rnd(33);
- const couple=(x,ep,dx,col,rim)=>{const p=S(`M${x-ep} -10L${x+ep} -10C${x+ep+dx} 130 ${x+ep+dx*1.2} 290 ${x+ep+dx*.3} ${G}L${x-ep+dx*.3} ${G}C${x-ep+dx*1.2} 290 ${x-ep+dx} 130 ${x-ep} -10Z`);c.save();c.translate(1.8,0);c.fillStyle=rim;c.fill(p);c.restore();c.fillStyle=col;c.fill(p)};
- [150,330].forEach(x=>couple(x,8,24,'#16262e','rgba(130,210,196,.22)'));
- couple(56,17,40,'#0a121a','rgba(120,200,188,.3)');couple(426,15,34,'#0b151d','rgba(176,244,220,.55)');couple(936,19,-36,'#080f16','rgba(150,220,204,.35)');
- couple(606,5,-14,'rgba(8,28,34,.7)','rgba(176,244,220,.25)');
- c.fillStyle='#060b11';c.fill(S('M-10 -22H970V34Q480 8 -10 38Z'));c.strokeStyle='rgba(150,220,204,.22)';c.lineWidth=1.4;c.beginPath();c.moveTo(-10,38);c.quadraticCurveTo(480,8,970,34);c.stroke();
- for(let x=20;x<W;x+=150){c.fillStyle='#050a0f';c.fillRect(x,-12,24,60)}
- /* the rusted bells are no longer drawn here: they swing live (drawCloches) */}
-/* BR2: flooded planks, the reflection of the breach, the wreck in the foreground */
-function sol(c){const G=MG,r=rnd(17);
- c.fillStyle=lg(c,0,G,0,H,[[0,'#27363a'],[.35,'#121b20'],[1,'#05090d']]);c.fillRect(0,G,W,H-G+12);
- c.save();c.globalCompositeOperation='screen';for(let i=0;i<150;i++){const y=G+4+r()*r()*(H-G),x=668+(r()-.5)*(300+(y-G)*2);c.strokeStyle=`rgba(130,230,206,${.08+r()*.28*(1-(y-G)/140)})`;c.lineWidth=1+r()*1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+14+r()*50,y);c.stroke()}c.restore();
- c.strokeStyle='rgba(2,4,8,.7)';c.lineWidth=2;for(let x=-480;x<W+480;x+=74){c.beginPath();c.moveTo(W/2+(x-W/2)*.62,G+10);c.lineTo(x,H+12);c.stroke()}
- let x=-10;while(x<W){const w=46+r()*60;c.fillStyle=['#3a3434','#312f33','#443835'][r()*3|0];c.beginPath();c.roundRect(x+1,G+r()*2,w-2,13,3);c.fill();c.fillStyle='rgba(180,245,222,.28)';c.fillRect(x+4,G+1+r()*2,w-9,1.5);x+=w}
- c.fillStyle='#04080c';c.fill(S('M0 552V462L58 484L74 456L96 498L190 512L214 552ZM960 552V448L918 478L902 452L884 506L792 522L772 552Z'))}
-/* streaks of water that drip from the deck, fixed (maquette: after the figures; the positions are the maquette's) */
-function gouttes(c){const r=rnd(77);for(let i=0;i<104;i++)r();for(let i=0;i<9;i++){const x=70+i*108+r()*30,y=40+r()*340;c.strokeStyle='rgba(180,240,224,.45)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+7+r()*9);c.stroke()}}
-/* cached layers: the whole maquette scene is translated so that its ground G meets the game's GY */
 const dy=()=>GY-MG;
-function layerA(fin){const c=ctx;c.save();c.translate(0,dy());coque(c,fin);membrures(c);brume(c,404,44,.26,4);gouttes(c);c.restore();c.save();grain(c,8,11000);c.restore()}
-function layerC(){const c=ctx;c.save();c.translate(0,dy());sol(c);brume(c,448,30,.14,9);brume(c,514,40,.09,12);c.restore();grain(c,9,9000)}
 /* live: the pool of lantern light that repaints the stone, and the red of the Elder on the floor (maquette draw(): overlay + screen on the ground row) */
 const LANT={x:327,y:MG-166};
 function lights(hx,bx,f){const c=ctx;c.save();c.beginPath();c.rect(0,GY-2,W,H);c.clip();
@@ -77,7 +44,7 @@ function clocheSprite(x,l,s,i){const w=110,h=Math.ceil(l+92);
   return DA2.plane('p1','cloche'+i,SC,()=>bgCache(w,h,()=>{const c=ctx;c.translate(55,10);chaine(c,[[0,0],[2,l*.35],[-2,l*.65],[0,l]],Math.round(l/11),5*s+2,'#4a2c24','#a06a50');c.save();c.translate(0,l);c.rotate((i%2?1:-1)*.07);c.scale(s,s);
   const b=S('M-28 46C-22 36 -22 6 -9 1Q0 -3 9 1C22 6 22 36 28 46Z');c.save();c.translate(2.5,0);c.fillStyle='rgba(150,225,205,.55)';c.fill(b);c.restore();c.fillStyle=lg(c,-26,0,26,0,[[0,'#2a1611'],[.45,'#6a3a24'],[1,'#33201a']]);c.fill(b);
   brush(c,b,[-28,0,56,46],26,'rgba(79,170,150,.38)',90+i,1.6,12,3);c.fillStyle='#1a0e0a';c.fillRect(-30,43,60,6);c.beginPath();c.arc(0,53,4.5,0,TAU);c.fill();c.restore()},{k:SC}))}
-return{layerA,layerAFin:()=>layerA(true),layerC,lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
+return{lights,LANT,chaine,CLOCHES,clocheSprite,dy}})();
 /* heavy slow pendulums: each bell is a damped spring (own period) that a screen shake kicks the moment it starts, so the swing
    begins with the impact, in step with it, then dies down by itself (decay, s). Looks only: nothing in the game reads it. */
 const CLOCHE_T={per:[6.3,8.1,5.2,7.2],ph:[0,2.1,4.0,5.3],dir:[1,-1,1,-1],base:.02,kick:.34,full:14,min:.8,decay:4.2,max:.4,vmax:1.1};   // max = swing the bell approaches (soft limit, never a stop), vmax = speed cap (x max x w) so that the shocks of the entry do not pile up
@@ -96,12 +63,12 @@ function drawCloches(t){const K=CLOCHE_T,dt=cloT==null?0:clamp(t-cloT,0,.1);cloT
     ctx.save();ctx.translate(x,20+CALE.dy());ctx.rotate(a);ctx.drawImage(c,-55,-10,c.width/SC,c.height/SC);ctx.restore()})}
 
 function bg1(fin){
-  bgLayer(fin?'1e':'1a',0,GY+2,fin?CALE.layerAFin:CALE.layerA);   // fin : la brèche montre le décor A19 (écran de fin de phase II)
+  DEC.CALE.fond(ctx);DEC.CALE.vie(ctx,rt);   // muraille, membrures, brèche sur le large (17-decors.js) ; fin : même décor (écran de fin de phase II)
   drawCloches(rt);
   // the ceiling and its hatch seen from below (maquette A15, 86-cine-ancien.js): the leaf opens for the Watcher's drop, then stays shut all through the fight
   CA.ceiling();
   ctx.lineCap='butt';ctx.lineWidth=3;
-  bgLayer('1c',GY-4,H,CALE.layerC);
+  DEC.CALE.haut(ctx);DEC.CALE.sol(ctx);   // courbes sous le pont (après le plafond), plancher noyé
   CALE.lights(HX+64.7,692,1+.05*Math.sin(rt*Math.PI*6)+.03*Math.sin(rt*Math.PI*14));
 }
 
@@ -143,124 +110,12 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
    WINCH: x / y of the axle, r of the wheel, drum = radius of the drum the chains leave, sag = slack of the chains at rest (px), q = where on each leaf they hold (0 hinge .. 1 free edge),
    turns = turns of the wheel over the whole opening, jolt = jolt of a big attack (px, shake rise needed `min`, `full` = rise for the full jolt, decay s), vib = vibration of the chains (px).
    ROPES = [x, length, period s, amplitude px]; HALL_DRIPS = [x, period s]; HALL_DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
-const DECOR={pil:[351,585],pw:14,vault:{cx:468,y0:36,spring:130,in0:70,in1:150},beam:{y0:98,y1:112,x0:352,x1:584},
-  mir:{x0:240,x1:320,y0:150,y1:396},mir2:{x0:906,x1:944,y0:200,y1:292},
-  deb:[[64,5,2.2],[132,7,1.3],[286,4,3.1],[640,6,.7],[904,7,2.6],[702,4,1.9]]};
 const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
-const ROPES=[[118,92,7.3,5],[292,64,8.6,4],[884,84,6.7,5],[934,60,9.1,4],[420,46,7.9,3]];
 const HALL_DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],HALL_DRIP={fall:.55,ring:.9};
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
 const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>{const q=mulberry(k);
   return{y,h,a,b:[...Array(8)].map(()=>({px:q()*1100-60,w:90+q()*170,py:q()*h*.4,ph:q()*6}))}});
 const MIR_G=424,OUV_P=new Path2D(`M548 ${MIR_G-22}L548 218C550 134 604 70 ${MIR_MX} 38C748 70 802 134 804 218L804 ${MIR_G-22}Z`);
-/* an ogive between x0 and x1, from the springing y s to the apex y a (as a path, open at the bottom up to y b) */
-const ogive=(x0,x1,s,a,b)=>{const m=(x0+x1)/2;return new Path2D(`M${x0} ${b}V${s}Q${x0} ${(s+a)/2} ${m} ${a}Q${x1} ${(s+a)/2} ${x1} ${s}V${b}`)};
-/* a stone pillar with base and capital, pre-rendered in the fixed layer */
-function pilier(x){const w=DECOR.pw,g=ctx.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,'#22464f');g.addColorStop(.45,'#183840');g.addColorStop(1,'#0a1e24');
-  ctx.fillStyle=g;ctx.fillRect(x-w,96,2*w,308);ctx.fillStyle='rgba(190,235,215,.38)';ctx.fillRect(x-w,96,1.8,308);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+w-5,96,5,308);
-  ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1.2;for(let y=130;y<400;y+=44){ctx.beginPath();ctx.moveTo(x-w,y);ctx.lineTo(x+w,y);ctx.stroke()}
-  // capital: slab, flared neck; base: moulding, plinth
-  ctx.fillStyle='#1a3a42';ctx.beginPath();ctx.moveTo(x-w,98);ctx.lineTo(x-w-9,86);ctx.lineTo(x+w+9,86);ctx.lineTo(x+w,98);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#244850';ctx.fillRect(x-w-12,78,2*w+24,9);ctx.fillStyle='rgba(200,245,228,.4)';ctx.fillRect(x-w-12,78,2*w+24,1.4);
-  ctx.fillStyle='#1a3a42';ctx.fillRect(x-w-5,396,2*w+10,8);ctx.fillStyle='#21444c';ctx.fillRect(x-w-9,404,2*w+18,20);ctx.fillStyle='rgba(200,245,228,.32)';ctx.fillRect(x-w-9,404,2*w+18,1.4)}
-/* a mirror in an ogive frame, dark, cracked from a point */
-function miroirFele(m,seed,warm){const r=mulberry(seed),P=ogive(m.x0,m.x1,m.y0+(m.x1-m.x0)*.9,m.y0,m.y1),cx=(m.x0+m.x1)/2,w=m.x1-m.x0;
-  const F=new Path2D();F.addPath(P);F.closePath();
-  const g=ctx.createLinearGradient(m.x0,m.y0,m.x1,m.y1);g.addColorStop(0,'#17383f');g.addColorStop(1,'#071a1e');ctx.fillStyle=g;ctx.fill(F);
-  if(warm){const q=ctx.createLinearGradient(m.x0,m.y0,m.x1,m.y1);q.addColorStop(0,'rgba(255,190,100,.5)');q.addColorStop(1,'rgba(255,150,70,.12)');ctx.fillStyle=q;ctx.fill(F)}   // the lantern's warm reflection
-  ctx.save();ctx.clip(F);ctx.fillStyle='rgba(160,225,210,.05)';ctx.fillRect(m.x0+w*.18,m.y0,w*.14,m.y1-m.y0);
-  const ox=cx+(r()-.5)*w*.3,oy=(m.y0+m.y1)*.5;ctx.lineCap='round';
-  for(let i=0;i<7;i++){const a=i/7*Math.PI*2+r()*.5;let px=ox,py=oy;ctx.beginPath();ctx.moveTo(px,py);for(let k=0;k<3;k++){const l=w*(.25+r()*.4);px+=Math.cos(a+(r()-.5)*.6)*l;py+=Math.sin(a+(r()-.5)*.6)*l*1.3;ctx.lineTo(px,py)}
-    ctx.strokeStyle='rgba(2,10,12,.7)';ctx.lineWidth=2.2;ctx.stroke();ctx.strokeStyle=warm?'rgba(255,224,170,.55)':'rgba(200,240,230,.3)';ctx.lineWidth=.9;ctx.save();ctx.translate(1,-.8);ctx.stroke();ctx.restore()}
-  ctx.restore();ctx.strokeStyle='#0a1a1e';ctx.lineWidth=9;ctx.stroke(P);ctx.strokeStyle=warm?'rgba(230,170,100,.5)':'rgba(140,205,190,.4)';ctx.lineWidth=1.2;ctx.stroke(P)}
-/* the staircase that climbs along the left wall: a solid mass of steps, treads lit by a thread of light */
-/* the staircase: thin stone slabs set into the wall (one slab per step, a small corbel under each), nothing solid down to the floor: the wall shows between the steps.
-   First flight from the floor near the Watcher, climbing left to the edge of the screen; a landing; second flight back to the right, lost in the shadow of the vault.
-   STAIR flights: x0 / y0 first step, n steps, dx / dy per step, w slab length, fade = share of the opacity left on the last step, `cass` = broken steps (step: 1 half slab, 2 missing),
-   rail = iron handrail (height above the treads, posts every `post` steps, `rompu` = spans that are broken, `tordu` = posts that lean). Looks only; darker than the Watcher. */
-const STAIR={thick:5,cor:7,
-  vols:[{x0:196,y0:418,n:8,dx:-22,dy:-19,w:28,fade:1,cass:{3:1,6:2},rail:{h:30,post:2,rompu:[1],tordu:[2]}},
-        {x0:50,y0:244,n:11,dx:25,dy:-14,w:30,fade:.18,cass:{7:1},rail:{h:30,post:2,rompu:[3],tordu:[1,4]}}]};
-function escalier(){const q=mulberry(91);
-  STAIR.vols.forEach((F,fi)=>{const px=[],pts=[];
-    for(let i=0;i<F.n;i++){const x=F.x0+i*F.dx,y=F.y0+i*F.dy,al=lerp(1,F.fade,i/(F.n-1)),c=F.cass[i];pts.push({x,y,al,c});if(c===2)continue;
-      const w=c===1?F.w*.45:F.w;ctx.save();ctx.globalAlpha=al;
-      // the shadow cast on the wall below the slab, then the corbel, then the slab with its lit top
-      ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.moveTo(x-w/2,y+STAIR.thick);ctx.lineTo(x+w/2,y+STAIR.thick);ctx.lineTo(x+w/2+7,y+STAIR.thick+9);ctx.lineTo(x-w/2+7,y+STAIR.thick+9);ctx.closePath();ctx.fill();
-      ctx.fillStyle='#2c2016';ctx.beginPath();ctx.moveTo(x-5,y+STAIR.thick);ctx.lineTo(x+5,y+STAIR.thick);ctx.lineTo(x+1,y+STAIR.thick+STAIR.cor);ctx.closePath();ctx.fill();
-      ctx.fillStyle='#4e3d2c';ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w/2-(c===1?0:1),y+STAIR.thick);ctx.lineTo(x-w/2+(c===1?3:0),y+STAIR.thick+(c===1?3:0));ctx.lineTo(x-w/2,y+STAIR.thick);ctx.closePath();ctx.fill();
-      ctx.fillStyle='rgba(255,196,120,.55)';ctx.fillRect(x-w/2,y-.5,w,1.8);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x-w/2,y+STAIR.thick-1.2,w,1.2);
-      if(c===1){ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w/2+4,y+2);ctx.lineTo(x+w/2+1,y+STAIR.thick);ctx.closePath();ctx.fill()}   // the broken end
-      ctx.restore()}
-    // the iron handrail: thin, posts every other step, twisted and broken in places
-    const R=F.rail;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    for(let i=0,k=0;i<F.n;i+=R.post,k++){const t=pts[i];if(!t||t.c===2)continue;const lean=R.tordu.includes(k)?(q()<.5?-1:1)*7:0;
-      ctx.globalAlpha=t.al;ctx.strokeStyle='#0d0a08';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(t.x+lean,t.y-R.h);ctx.stroke();ctx.strokeStyle='#4a3022';ctx.lineWidth=1.2;ctx.stroke();t.top={x:t.x+lean,y:t.y-R.h}}
-    const tops=pts.filter((t,i)=>i%R.post===0&&t.top);
-    for(let k=0;k<tops.length-1;k++){if(R.rompu.includes(k))continue;const a=tops[k].top,b=tops[k+1].top,m={x:(a.x+b.x)/2+(q()-.5)*5,y:(a.y+b.y)/2+(q()-.5)*5};
-      ctx.globalAlpha=tops[k].al;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(m.x,m.y,b.x,b.y);ctx.strokeStyle='#0d0a08';ctx.lineWidth=2.4;ctx.stroke();ctx.strokeStyle='#5a3a26';ctx.lineWidth=1.1;ctx.stroke();ctx.strokeStyle='rgba(255,190,120,.3)';ctx.lineWidth=.6;ctx.stroke()}
-    for(const k of R.rompu){const a=tops[k]&&tops[k].top;if(!a)continue;ctx.globalAlpha=tops[k].al;ctx.strokeStyle='#4a3022';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+(F.dx>0?5:-5),a.y+7);ctx.stroke()}   // the rail ends in a hanging stub
-    ctx.restore()})}
-/* the fixed layer of the hall */
-function mirFrame(){
-  const G=424,OUV=OUV_P,r=mulberry(22),D=DECOR,V=D.vault;
-  ctx.save();ctx.translate(MIR_DX,MIR_DY);
-  // the great lit arch behind the Voice (unchanged): a cold light, the hall receding in the mirror, two glass planes
-  ctx.save();ctx.clip(OUV);
-  {const g=ctx.createLinearGradient(0,30,0,G);g.addColorStop(0,'#1c5a62');g.addColorStop(.4,'#4ea79e');g.addColorStop(.62,'#a6e3cc');g.addColorStop(1,'#2a7470');ctx.fillStyle=g}
-  ctx.fillRect(-200,-100,1400,800);
-  glow(MIR_MX,206,200,'rgba(220,255,238,1)',.8);
-  for(let i=1;i<6;i++){const k=Math.pow(.76,i),w=250*k,top=226-188*k,base=226+176*k;ctx.strokeStyle=`rgba(8,48,56,${.55-i*.07})`;ctx.lineWidth=13*k;ctx.beginPath();ctx.moveTo(MIR_MX-w/2,base);ctx.lineTo(MIR_MX-w/2,226-60*k);ctx.quadraticCurveTo(MIR_MX-w/2,top+36*k,MIR_MX,top);ctx.quadraticCurveTo(MIR_MX+w/2,top+36*k,MIR_MX+w/2,226-60*k);ctx.lineTo(MIR_MX+w/2,base);ctx.stroke()}
-  for(const[d,a]of[['M548 60L660 38L584 402L548 402Z',.12],['M742 60L804 140L718 402L690 402Z',.08]]){ctx.fillStyle=`rgba(235,255,248,${a})`;ctx.fill(new Path2D(d))}
-  ctx.restore();
-  // the stone: courses of sea rock, a wall with the lit arch cut through it, then a veil that keeps it dark
-  const MUR=new Path2D('M-80 -10H1040V440H-80Z');MUR.addPath(OUV);
-  {const g=ctx.createLinearGradient(0,0,0,G);g.addColorStop(0,'#0b1d24');g.addColorStop(.6,'#17343b');g.addColorStop(1,'#223f45');ctx.fillStyle=g}
-  ctx.fill(MUR,'evenodd');
-  ctx.save();ctx.clip(MUR,'evenodd');
-  for(let y=6;y<G;y+=31){let x=-120-r()*60;while(x<W+120){const w=44+r()*58;ctx.fillStyle=`rgba(${r()<.5?'70,112,112':'2,8,12'},${.1+r()*.2})`;ctx.beginPath();ctx.roundRect(x+1.5,y+1.5,w-3,28,3);ctx.fill();x+=w}}
-  for(let i=0;i<220;i++){const x=r()*W,y=r()*G;ctx.strokeStyle='rgba(79,150,120,.09)';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r()*3,y+14+r()*34);ctx.stroke()}
-  // left of the hall, lit by the Watcher's lantern: ochre and brown stones, verdigris moss (own generator: the courses above keep their sequence)
-  {const q=mulberry(61),c=ctx.createRadialGradient(250,310,10,250,310,360);c.addColorStop(0,'rgba(170,118,60,.5)');c.addColorStop(.6,'rgba(120,82,44,.26)');c.addColorStop(1,'rgba(90,60,34,0)');ctx.fillStyle=c;ctx.fillRect(-80,-10,700,450);
-    for(let i=0;i<46;i++){const x=q()*560,y=60+q()*360,w=20+q()*34;ctx.fillStyle=`rgba(${q()<.5?'176,124,66':'110,76,44'},${.14+q()*.2})`;ctx.beginPath();ctx.roundRect(x,y,w,12+q()*8,2);ctx.fill()}
-    for(let i=0;i<60;i++){const x=q()*470,y=130+q()*290;ctx.fillStyle=`rgba(80,168,138,${.14+q()*.2})`;ctx.beginPath();ctx.ellipse(x,y,3+q()*9,2+q()*5,0,0,Math.PI*2);ctx.fill()}}
-  ctx.restore();
-  // the voussoirs of the lit arch
-  ctx.strokeStyle='#07141a';ctx.lineWidth=26;ctx.stroke(OUV);ctx.strokeStyle='#1d3a40';ctx.lineWidth=18;ctx.setLineDash([30,3]);ctx.stroke(OUV);ctx.setLineDash([]);
-  ctx.strokeStyle='rgba(180,245,222,.6)';ctx.lineWidth=1.8;ctx.stroke(OUV);
-  // the cracks of the great mirror
-  ctx.save();ctx.clip(OUV);
-  for(const d of['M722 120L700 164L710 200L682 238L690 292L668 330L672 402','M700 164L654 142L626 150L596 124L548 118','M710 200L752 222L804 214','M682 238L636 256L612 300L548 318','M690 292L736 318L750 360L792 402','M700 164L742 150L762 112L804 96']){
-    const p=new Path2D(d);ctx.strokeStyle='rgba(4,30,36,.7)';ctx.lineWidth=2.4;ctx.stroke(p);ctx.save();ctx.translate(1.4,-1);ctx.strokeStyle='rgba(240,255,250,.55)';ctx.lineWidth=1;ctx.stroke(p);ctx.restore()}
-  ctx.restore();
-  ctx.fillStyle='#0b1b21';ctx.fill(new Path2D(`M526 ${G}L538 ${G-22}H814L826 ${G}Z`));ctx.fillStyle='rgba(180,245,222,.35)';ctx.fillRect(538,G-23,276,1.6);
-  ctx.restore();
-  // ---- the new decor, in game x (the mockup shift is undone), y in mockup units ----
-  ctx.save();ctx.translate(0,MIR_DY);
-  // the vault in depth between the two pillars: a dark alcove, two nested arches
-  {const x0=D.pil[0]+D.pw,x1=D.pil[1]-D.pw,al=new Path2D(`M${x0} 404V${V.spring}Q${x0} ${(V.spring+V.y0)/2} ${V.cx} ${V.y0}Q${x1} ${(V.spring+V.y0)/2} ${x1} ${V.spring}V404Z`);
-    const g=ctx.createLinearGradient(0,V.y0,0,404);g.addColorStop(0,'#0b1d22');g.addColorStop(.7,'#16313a');g.addColorStop(1,'#2a4a4c');ctx.fillStyle=g;ctx.fill(al);
-    ctx.save();ctx.clip(al);{const q=mulberry(77);for(let y=V.y0;y<404;y+=24){let x=x0-20-q()*30;while(x<x1){const w=30+q()*40;ctx.fillStyle=`rgba(${q()<.5?'110,150,140':'4,14,18'},${.1+q()*.18})`;ctx.beginPath();ctx.roundRect(x+1,y+1,w-2,22,2);ctx.fill();x+=w}}}
-    ctx.fillStyle='rgba(130,200,185,.07)';ctx.fillRect(x0,330,x1-x0,74);ctx.restore();
-    const ix0=x0+22,ix1=x1-22,inner=ogive(ix0,ix1,V.in1,V.in0,404);ctx.save();ctx.clip(al);
-    ctx.fillStyle='rgba(2,10,14,.34)';ctx.fill(new Path2D(`M${ix0} 404V${V.in1}Q${ix0} ${(V.in1+V.in0)/2} ${V.cx} ${V.in0}Q${ix1} ${(V.in1+V.in0)/2} ${ix1} ${V.in1}V404Z`));
-    ctx.strokeStyle='#0d2228';ctx.lineWidth=10;ctx.stroke(inner);ctx.strokeStyle='rgba(150,215,198,.36)';ctx.lineWidth=1.2;ctx.stroke(inner);ctx.restore();
-    const outer=ogive(x0,x1,V.spring,V.y0,404);ctx.strokeStyle='#14303a';ctx.lineWidth=12;ctx.stroke(outer);ctx.strokeStyle='rgba(160,225,208,.4)';ctx.lineWidth=1.3;ctx.stroke(outer)}
-  D.pil.forEach(pilier);
-  escalier();
-  miroirFele(D.mir,41,1);miroirFele(D.mir2,43,0);
-  // the beam and the supports of the winch (the wheel itself is live)
-  {const B=D.beam,W0=WINCH;ctx.fillStyle='#1a110d';ctx.fillRect(B.x0,B.y0,B.x1-B.x0,B.y1-B.y0);ctx.fillStyle='rgba(255,190,130,.12)';ctx.fillRect(B.x0,B.y0,B.x1-B.x0,1.4);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(B.x0,B.y1-3,B.x1-B.x0,3);
-    ctx.fillStyle='#0b0706';for(const sx of[B.x0+22,W0.x-52,W0.x+52,B.x1-22])ctx.fillRect(sx-4,B.y0-1,8,B.y1-B.y0+2);
-    ctx.fillStyle='#1a110d';for(const sx of[W0.x-42,W0.x+42])ctx.fillRect(sx-5,B.y1,10,W0.y-B.y1+6);
-    ctx.fillStyle='#0b0706';ctx.fillRect(W0.x-47,W0.y-4,94,8);ctx.fillStyle='rgba(200,150,110,.2)';ctx.fillRect(W0.x-47,W0.y-4,94,1.2)}
-  // debris on the floor: planks and stones, kept low
-  for(const[x,s,a]of D.deb){ctx.save();ctx.translate(x,424-s*.4);ctx.rotate(a*.12);ctx.fillStyle='#3a2a20';ctx.beginPath();ctx.moveTo(-s*2.4,s*.6);ctx.lineTo(-s*1.6,-s*.9);ctx.lineTo(s*.4,-s*1.1);ctx.lineTo(s*2.2,s*.2);ctx.lineTo(s*1.6,s*.8);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(214,124,70,.55)';ctx.fillRect(-s*1.6,-s*.9,s*2,1.4);ctx.restore()}
-  // the large warm halo of the Watcher's lantern on the wall (amber, fixed): stairs, stones, the mirror and the left pillar catch it
-  {ctx.save();ctx.globalCompositeOperation='screen';ctx.translate(262,318);ctx.scale(1,.8);const h=ctx.createRadialGradient(0,0,0,0,0,330);h.addColorStop(0,'rgba(255,176,80,.5)');h.addColorStop(.4,'rgba(230,140,60,.26)');h.addColorStop(1,'rgba(200,110,40,0)');ctx.fillStyle=h;ctx.fillRect(-330,-330,660,660);ctx.restore()}
-  // the fringe of the vault: very dark falls of stone along the top of the screen
-  ctx.fillStyle='#050f13';ctx.fill(new Path2D('M-80 -10H1040V46Q900 34 862 82Q830 26 676 8Q520 26 496 110Q462 32 384 78Q340 22 212 86Q170 30 40 92Q20 52 -80 58Z'));
-  ctx.restore()}
 /* ---- live: the winch, the ropes, the drips (sprites made once, moved each frame) ---- */
 const vspr=(id,w,h,fn)=>DA2.plane('p2','vue'+id,SC,()=>bgCache(w,h,fn,{k:SC}));
 function wheelSprite(){const R=WINCH.r,w=2*R+14;return vspr('wheel',w,w,()=>{ctx.translate(w/2,w/2);
@@ -279,9 +134,6 @@ function winchChain(ax,ay,bx,by,side){const Z=WINCH,sag=Z.sag*(1-TRE.taut),mx=(a
   ctx.save();ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(mx,my,bx,by);ctx.strokeStyle='#0a0605';ctx.lineWidth=5.2;ctx.setLineDash([]);ctx.stroke();
   ctx.setLineDash([5,3.5]);ctx.strokeStyle='#4a2e1c';ctx.lineWidth=3.2;ctx.stroke();ctx.strokeStyle='rgba(220,160,110,.28)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
 function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
-  // ropes: they hang from the vault and sway slowly
-  ctx.save();ctx.lineCap='round';for(const[x,l,per,am]of ROPES){const s=Math.sin(rt*2*Math.PI/per+x)*am,y0=y+(x===420?112:78);
-    ctx.beginPath();ctx.moveTo(x,y0);ctx.quadraticCurveTo(x+s*.35,y0+l*.55,x+s,y0+l);ctx.strokeStyle='#120804';ctx.lineWidth=4.2;ctx.stroke();ctx.strokeStyle='#8a4a26';ctx.lineWidth=2.4;ctx.stroke();ctx.strokeStyle='rgba(235,150,90,.45)';ctx.lineWidth=.8;ctx.stroke()}ctx.restore();
   // drips: a drop falls, a ring opens on the water
   for(const[x,per]of HALL_DRIPS){const u=(rt+x*.013)%per,f=u/HALL_DRIP.fall;
     if(f<1)ell(x,50+y+f*f*(GY-y-50),1.3,3,'rgba(170,235,230,.32)');
@@ -291,44 +143,33 @@ function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
 /* the mist of the mirror hall: it drifts low on the water */
 function mirMist(b){for(const m of b.b){ctx.save();ctx.translate(m.px+Math.sin(rt*.9+m.ph)*20,b.y+MIR_DY+m.py);ctx.scale(m.w,b.h*.6);
   const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(140,214,198,${b.a})`);g.addColorStop(1,'rgba(140,214,198,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore()}}
-/* the flooded floor of the mockup (its slabs and streaks); the reflection of the frame is laid on it by mirrorFloor */
-function mirFloor(){const G=424;ctx.save();ctx.translate(0,MIR_DY);
-  ctx.fillStyle='#061418';ctx.fillRect(0,G,W,H-G);
-  let g=ctx.createLinearGradient(0,G,0,H);g.addColorStop(0,'rgba(13,71,80,.15)');g.addColorStop(1,'rgba(2,8,10,.82)');ctx.fillStyle=g;ctx.fillRect(0,G,W,H-G);
-  ctx.strokeStyle='rgba(2,6,9,.4)';ctx.lineWidth=1.4;for(let x=-480;x<W+480;x+=88){ctx.beginPath();ctx.moveTo(W/2+(x-W/2)*.6,G);ctx.lineTo(x+(x-W/2)*.5,H);ctx.stroke()}
-  for(const y of[G+16,G+40,G+76]){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-  const r=mulberry(17);ctx.save();ctx.globalCompositeOperation='screen';
-  for(let i=0;i<110;i++){const y=G+3+r()*r()*(H-G),x=MIR_CX+(r()-.5)*(280+(y-G)*2);ctx.strokeStyle=`rgba(130,230,206,${.06+r()*.22})`;ctx.lineWidth=1+r();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+12+r()*44,y);ctx.stroke()}
-  ctx.restore();ctx.fillStyle='rgba(200,250,236,.4)';ctx.fillRect(0,G,W,1.4);ctx.restore()}
 function bg2(){
   let g;
-  bgLayer('2a',0,GY+2,mirFrame);
+  DEC.SALLE.fond(ctx);DEC.SALLE.vie(ctx,rt);   // mur, quai, piliers, escalier, galerie, grand miroir (17-decors.js) ; reflets, poussière, chaînes
   salleVie();   // winch, ropes, drips (live)
   for(const b of MIR_MIST)if(b.y<400)mirMist(b);
   // floating mirror shards (same positions as the shard rain)
   roomTick();   // the hall closes in (24-p1-boss.js): the mirrors count the rages
-  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const dk=false,ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;const cv=S.cine&&S.phase===2?CV.shard(si):null;   // cinematics of phase I (85-cine-voix.js): the mirrors light up, then go out one by one
+  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;const cv=S.cine&&S.phase===2?CV.shard(si):null;   // cinematics of phase I (85-cine-voix.js): the mirrors light up, then go out one by one
     ctx.save();ctx.globalAlpha*=ra*(cv?1-CINE_V.die.off*cv.off:1);ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);
-    g=s.g||(s.g=ctx.createLinearGradient(-s.s,-s.s,s.s,s.s),s.g.addColorStop(0,'rgba(225,248,245,.19)'),s.g.addColorStop(.5,'rgba(100,170,170,.05)'),s.g.addColorStop(1,'rgba(225,248,245,.14)'),s.g);
-    ctx.fillStyle=dk?'#05030a':g;ctx.beginPath();ctx.moveTo(0,-s.s);ctx.lineTo(s.s*.6,0);ctx.lineTo(s.s*.1,s.s*.8);ctx.lineTo(-s.s*.5,s.s*.1);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=dk?'rgba(120,100,160,.35)':'rgba(235,252,250,.22)';ctx.lineWidth=1;ctx.stroke();roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
+    mirSalle(s.s);roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
   // the flooded floor, then the mist over the water
-  bgLayer('2c',GY-4,H,mirFloor);
+  DEC.SALLE.sol(ctx);
   for(const b of MIR_MIST)if(b.y>=400)mirMist(b);
   drawHatch(S.hatchK||0);
 }
 /* the water of the mirror hall reflects what stands above it (copied from the frame itself, flipped and squashed) */
 const MIRROR={src:220,a:.42};
 function mirrorFloor(){
-  const c=ctx.canvas,sc=c.width/W,h=MIRROR.src;
-  ctx.save();ctx.beginPath();ctx.rect(0,GY,W,H-GY);ctx.clip();
-  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),c.width,Math.round(h*sc),0,-h,W,h)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
+  const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,E=LB.ailes.E||0;   /* E : ailes de l'écran (LB.ailes) ; l'eau reflète tout le canvas */
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
+  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),LB.ailes.rw(c),Math.round(h*sc),-E,-h,W+2*E,h)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
   
-  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,82,.18)');g.addColorStop(1,'rgba(2,8,9,.75)');ctx.fillStyle=g;ctx.fillRect(0,GY,W,H-GY);
-  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20+o,y);ctx.lineTo(W+20+o,y);ctx.stroke()}
+  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,82,.18)');g.addColorStop(1,'rgba(2,8,9,.75)');ctx.fillStyle=g;ctx.fillRect(-E,GY,W+2*E,H-GY);
+  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20-E+o,y);ctx.lineTo(W+20+E+o,y);ctx.stroke()}
   voiceStretch();
   ctx.restore();
-  ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,GY+.5);ctx.lineTo(W,GY+.5);ctx.stroke();
+  ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-E,GY+.5);ctx.lineTo(W+E,GY+.5);ctx.stroke();
 }
 
 /* Phase III · the reefs at night: low clouds, the open sea, black reef rock with foam and spray */

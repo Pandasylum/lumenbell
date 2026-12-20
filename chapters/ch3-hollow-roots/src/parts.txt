@@ -7,6 +7,7 @@ js/00-open.js
 js/02-core.js
 js/06-tables.js
 js/12-da.js
+js/13-decor.js
 js/20-p1-logic.js
 js/24-p1-boss.js
 js/25-boss-fin.js
@@ -19,6 +20,7 @@ js/38-p2-render.js
 js/40-p3-logic.js
 js/44-p3-boss.js
 js/48-p3-fx.js
+js/49-transitions.js
 js/60-da-scenes.js
 js/61-menu-scene.js
 js/64-music.js

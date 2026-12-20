@@ -1,5 +1,5 @@
 /* ---------- LB.foudre : la grande foudre des contres de rage et de l'ultime (commun à la série) ----------
-   Reprise de celle du Chapitre II (41-beacon-da.js : charge, apotheose, foudreRage), teinte et sol en paramètres : le Chapitre III s'en sert en ambre
+   Reprise de celle du Chapitre II (42-p3-da.js : charge, apotheose, foudreRage), teinte et sol en paramètres : le Chapitre III s'en sert en ambre
    (LB.foudre.make('255,232,170')). Le ciel se charge sur la lanterne, puis quatre frappes d'or et de blanc tombent sur le point d'impact.
    charge(c, t, L, run) : assombrit et rassemble la lumière sur la lanterne L jusqu'à run ; apotheose(c, t, hit, p, G) : l'éclat sur p ;
    foudre(c, t, hit, p, ult, G) : les frappes (ult : plus grande) ; G = y du sol. t = secondes depuis le début du contre, hit = l'impact.

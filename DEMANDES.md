@@ -1,16 +1,14 @@
 # Demandes au moteur / au héros
 
-Une demande par entrée : date, chapitre demandeur, besoin, statut.
+Une demande par entrée : date, chapitre demandeur, besoin, statut. Une demande faite passe dans « Faites » en une ligne. Anciennes demandes fermées : `docs/archive/DEMANDES-fermees.md`.
 
-## 2026-11-02 · hub (`site/`) · reprendre `LB.SETTINGS_T` et `LB.settings` — partiel (lignes faites ; CSS du panneau à valider)
-- Demande de `menu/chapter-settings` : `SETTINGS_T` du hub (`site/src/js/10-hub.js`) répète les lignes Musique et Bruitages de `LB.SETTINGS_T` (`shared/js/28-ui.js`), et le panneau du hub (CSS `hset…`) répète celui de `LB.settings`. Faire lire au hub les lignes communes (puis ajouter « Réinitialiser » seul), pour qu'il n'y ait qu'une copie. Périmètre `site/` non touché par cette session.
+## Ouvertes
 
-## 2026-11-28 · Chapitre I · brancher les groupes de sons par scène — fait (PR `engine/sons-hors-page`, à fusionner)
-- Demande de `engine/son-par-scene` : `LB.audio.group / common / scene / preload` existent (voir `shared/NOTES.md`). Le Chapitre I doit déclarer un groupe par scène (menu, intro, phase 1, phase 2, phase 3, outro) pour musiques et bruitages, garder en commun les sons qui servent partout (Veilleur, menus), appeler `LB.audio.scene(courante, suivante)` à chaque changement de scène et `preload` de la suivante en avance. Session `ch1/…` : la liste des noms de sons est dans `chapters/ch1-ember-bridge/sounds/`.
+- 2026-11-02 · hub (`site/`) · panneau de réglages : les lignes Musique et Bruitages viennent déjà de `LB.SETTINGS_T` (`SET_COMMON`, `site/src/js/10-hub.js`). Reste : le CSS du panneau (`hset…`) répète celui de `LB.settings` (`shared/js/28-ui.js`). Statut : partiel, CSS à valider.
+- 2026-12-06 · mutualisation C1/C2/C3 vers `shared/` (un lot par famille, à valider à l'œil) : helpers de dessin (glow, poly, brush, ring, ombre, halo, dust, burst), brume, cloche, menu-scene, `deathCard` / `retryPhase` / `showMenu` / `hideMenu` / `setPause`, `applyLang`. `deathCard` existe encore dans chaque chapitre (C1 `08-state`, C2 `74-flow`, C3 `74-flow`). Supprimer les copies locales après chaque lot. Statut : à faire.
+- 2026-12-08 · C3 P3 (Kevin) · `LB.gesture` commun : la mécanique tap / tenir / relâcher (fenêtres, charge, cap, appel visuel et sonore, verdict ok/bad/miss) identique dans tous les chapitres. Déjà commun : la pose (`LB.hero`), la charge et la fatigue (`LB.HERO_T.release`, `LB.hero.judgeRelease`). Encore dans le C3 : `releaseEvent` (`20-p1-logic.js`, `74-flow.js`), l'appel visuel et ses sons. Touche le moteur : lot à part, tests des 3 chapitres. Statut : à faire.
 
-- 2026-12-06 · Mutualisation C1/C2 vers shared/ (moteur/rendu, un lot par famille, à valider à l'œil) : helpers de dessin (glow, poly, brush, ring, ombre, halo, dust, burst), brume, cloche, menu-scene, hero-draw, deathCard/retryPhase/showMenu/hideMenu/setPause, applyLang. Supprimer les copies locales après chaque lot.
-
-- 2026-12-07 · Chapitre III (lot 1) · besoin du moteur commun avant les sorts : (1) héros dessiné et ses états, (2) lecture des appuis (tap, tenir, relâcher) et fenêtres de la table `DG`, (3) coque CSS de la page (`style.css` copiée de C2). Le C3 n'en copie rien : le lot de mutualisation C1/C2 (hero-draw, helpers de dessin, deathCard/retryPhase) doit passer dans `shared/` avant le lot P1. Le « relâcher » reste dans le chapitre (fiche § 2). Statut : à faire.
-
-- 8 déc. (Kevin, C3 P3) : la mécanique tap / tenir / relâcher (fenêtres, charge holdMin + charge, cap, appel visuel et sonore, verdict ok/bad/miss) doit vivre dans un bloc commun `LB.gesture` (shared/), identique dans tous les chapitres. Aujourd'hui seule la pose du héros est commune (`LB.hero`) ; `releaseEvent`, `holdCue` et les sons d'appel sont dans le C3 (30-p1.js, 40-draw.js, 64-sfx.js). Touche le moteur : lot à part, tests des 3 chapitres.
-- 2026-12-18 · Veilleur, coup reçu (lot 5 VFX, validé sur planche) : retirer le tassement commun qui donne l'effet « caoutchouc » : `LB.WATCHER_T.anim.hurt.sy` à 0 (au lieu de .05), `damp` à 11 (au lieu de 6), et `sy` de la pose `hurt` à 1 (au lieu de 1-.18k). Le C1 a déjà retiré le sien (phases I et III). Voir docs/decisions/2026-12-18-sorts-c1-vfx.md. **Fait (PR 376)** : appliqué dans `shared/js/20-watcher.js`, vaut pour tous les chapitres.
+## Faites
+- 2026-11-28 · C1 · groupes de sons par scène (`LB.audio.scene`, `preload`) : fait ; depuis le 18 déc., un seul dossier `shared/sounds/` et une liste par chapitre (`chapter.json`).
+- 2026-12-07 · C3 lot 1 · héros dessiné, lecture des appuis, coque CSS : fait (le C3 tourne sur `shared/`).
+- 2026-12-18 · Veilleur, coup reçu sans effet « caoutchouc » : fait (PR 376, `shared/js/20-watcher.js`).

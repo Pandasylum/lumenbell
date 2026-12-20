@@ -1,8 +1,8 @@
 /* Phase III · forme II (combat de la Sans-Fond) : dessin des maquettes « c2-combats » (P3 · la Sans-Fond, retouches du 28/11, ripostes revues,
-   contres de rage). Même méthode que la forme I (41-beacon-da.js) : le code de dessin des maquettes est repris tel quel (plages de lignes copiées,
+   contres de rage). Même méthode que la forme I (42-p3-da.js) : le code de dessin des maquettes est repris tel quel (plages de lignes copiées,
    noms inchangés) ; le jeu garde ses règles, ses temps et ses poses. Tout ce qui ne bouge pas est pré-calculé une fois (calques de pièce, au premier
-   appel de DA4()). Décor : celui de la forme I (DA3, 41-beacon-da.js), non redessiné ici. Repère de maquette : sol G = 424, centre en TX = 686 ;
-   le jeu décale le tout (43-sans-fond-da-game.js). */
+   appel de DA4()). Décor : celui de la forme I (DA3, 42-p3-da.js), non redessiné ici. Repère de maquette : sol G = 424, centre en TX = 686 ;
+   le jeu décale le tout (46-p3-form2-da-game.js). */
 const DA4=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
 const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */
@@ -67,7 +67,7 @@ function jambe(c,x,y,s,loin){c.save();c.translate(x,y);c.scale(s,s);const f=loin
 function etage(c,cx,y,w,h,col,seed){
   const bot=`M${cx-w} ${y}Q${cx} ${y-26} ${cx+w} ${y}`;
   pc(c,`${bot}Q${cx} ${y+17} ${cx-w} ${y}Z`,'#0b0609',[],10);                      /* le creux */
-  c.save();c.globalCompositeOperation='source-atop';glow(c,cx-12,y,w*.7,'80,225,255',.38);c.restore();
+  c.save();c.globalCompositeOperation='source-atop';(LIS2.on?LIS2.glowIn:glow)(c,cx-12,y,w*.7,'80,225,255',.38);c.restore();
   const r=rnd(seed);let dents=`L${cx+w-6} ${y+3}`;const n=9;for(let i=n-1;i>0;i--){const x=cx-w+2*w*i/n,yy=y-26*(1-Math.pow(2*i/n-1,2))*.5;dents+=`L${x+6} ${yy-4}L${x} ${yy+1+r()*4.5}L${x-7} ${yy-5}`}
   const d=`M${cx-w} ${y}C${cx-w+9} ${y-12} ${cx-w*.82} ${y-h*.62} ${cx-w*.64} ${y-h}Q${cx} ${y-h-24} ${cx+w*.64} ${y-h}C${cx+w*.82} ${y-h*.62} ${cx+w-9} ${y-12} ${cx+w} ${y}${dents}L${cx-w+5} ${y+3}Z`;
   const p=pc(c,d,lg(c,cx-w,y-h,cx+w*.7,y,[[0,col],[.5,'#2a1b1f'],[1,'#150d13']]),
@@ -119,7 +119,7 @@ function gCageFace(c){
 function gTete(c){
   tr(c,'M-13 -76a13 13 0 0 1 26 0','#120a0c',13);tr(c,'M-13 -76a13 13 0 0 1 26 0','#4a2c24',7);
   pc(c,'M-54 2Q0 -24 54 2Q0 26 -54 2Z','#08040a',[],12);
-  c.save();c.globalCompositeOperation='source-atop';glow(c,-8,6,42,'255,196,120',.75);c.restore();
+  c.save();c.globalCompositeOperation='source-atop';(LIS2.on?LIS2.glowIn:glow)(c,-8,6,42,'255,196,120',.75);c.restore();
   const lev='M-60 5C-46 -6 -46 -28 -38 -52Q-28 -80 0 -80Q28 -80 38 -52C46 -28 46 -6 60 5L48 4L42 19L32 3L20 6L12 -4L0 4L-10 -5L-18 8L-26 1L-34 22L-44 4Z';
   pc(c,lev,lg(c,-52,-70,42,10,[[0,'#7a442e'],[.5,'#38211f'],[1,'#180e14']]),[['M-60 5C-46 -6 -46 -28 -38 -52Q-28 -80 0 -80Q-20 -68 -26 -44C-30 -24 -30 -10 -34 -2Z',RLIT],['M16 -78Q32 -72 38 -52C46 -28 46 -6 60 5L24 -4C30 -32 26 -58 16 -78Z',ARM_]],16);
   tr(c,'M-47 -13Q0 -34 47 -13','rgba(8,3,6,.9)',3.6);tr(c,'M-47 -16Q0 -37 47 -16','rgba(255,174,122,.45)',1.3);tr(c,'M-37 -52Q0 -68 37 -52','rgba(8,3,6,.8)',2.8);
@@ -128,7 +128,7 @@ function gTete(c){
   tr(c,'M-6 2L-4 20','#12090c',6);pc(c,'M-4 10L1 16L11 18L4 23L6 31L-2 26L-9 33L-9 24L-17 21L-9 17Z','#1c1014',[],5);
   berniques(c,32,-14,26,22,6,23);coul(c,[[-22,-66,40,5],[2,-56,34,3,VG],[26,-48,34,4]])}
 
-const PC={
+const PC=LIS2.PC={
   ancre:piece(c=>ancre(c),20,-190,470,440),
   pied:piece(gPied,0,-14,150,100),
   anneau:piece(c=>gAnneau(c,30),0,0,90,70),
@@ -335,7 +335,7 @@ const gripPt=q=>{const[dx,dy]=rot(q[2],80*q[3],-92*q[3]);return[q[0]+dx,q[1]+dy]
 function grandeCloche(c,x,levre,s,al,r=0){c.save();c.globalAlpha=al;mettreP(c,PCs.tete,{x,y:levre-30*s,r,sx:s*1.05,sy:s});c.restore()}
 const POSTE=[[TX-188,G-292],[TX+190,G-292]];
 /* >>> la Sans-Fond (c2-combats « P3 · la Sans-Fond » + retouches du 28/11) : repère, état de scène, sorts.
-   Les fonctions de sort prennent le temps de SCÈNE (celui de la maquette) ; la liaison au jeu (43-sans-fond-da-game.js) le déduit du temps
+   Les fonctions de sort prennent le temps de SCÈNE (celui de la maquette) ; la liaison au jeu (46-p3-form2-da-game.js) le déduit du temps
    de jeu avec warp() : les instants du jeu l'emportent, le dessin de la maquette est rejoué à leur rythme. */
 const PCs=PC,mettreP=mettre;
 const IM_=()=>[MED.x,MED.y-27],GUEULE=IM_,L0=()=>[LAMP.x,LAMP.y],H0=()=>[IMP.x,IMP.y],SOMMET=[TX,G-280];
@@ -678,5 +678,5 @@ return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageF
 };
 /* mémoire (LB.mem) : les pièces de la Sans-Fond ne servent qu'à la phase III (et au menu ouvert pendant elle) ; libérées ailleurs, reconstruites au prochain DA4(). */
 const get=()=>{LB.mem.use('sansfond');return L||(L=bati())};
-LB.mem.set('sansfond',{uses:['p3','menu'],free:()=>{L=null;TR.free()}});
+LIS2.fr.push(()=>{L=null;TR.free()});LB.mem.set('sansfond',{uses:['p3','menu'],free:()=>{L=null;TR.free()}});
 return get})();

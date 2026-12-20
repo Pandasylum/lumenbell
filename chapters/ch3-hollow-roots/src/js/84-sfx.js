@@ -1,5 +1,5 @@
-/* ---------- bruitages du Chapitre III : fichiers Earshot de sounds/ (tools/son/ch3/sfx3.py ; le reste est le stock C1 / C2 copié tel quel), docs/decisions/2026-12-07-son-c3-bruitages.md ----------
-   Même modèle que le C2 (04-audio-sfx.js) : SND_FX = nom d'un effet -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)] ;
+/* ---------- bruitages du Chapitre III : enregistrements CC0 de shared/sounds/ (tools/son/cc0/, PR 407) ----------
+   Même modèle que le C2 (04-sfx.js) : SND_FX = nom d'un effet -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)] ;
    LB.audio.limiter (écart minimal par effet, 4 départs au plus en 0,1 s) ; réglage général SFX_MASTER ; rangés par scène (commun / phase1 / intro / outro : LB.audio.sceneIf, 64-music.js).
    Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse de repli). Les bruitages restent sous la musique (bus sfx .9, musique .6 × .3 comme au C2, SFX_MASTER .7).
    Rien n'est lancé depuis la logique des sorts : sfxStep() (appelée par la boucle) lit l'état S (menaces, contre, rages, chute) et joue ce qui vient de changer ; les cinématiques
@@ -20,7 +20,7 @@ const SND_FX={
   /* les égarés : arrivée, éveil, rage, douleur, chute */
   roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
   hum:[['murmure',.3,1.2]],
-  /* voix (lot 3, 9 déc., tools/son/ch3/sfx3c.py : bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
+  /* voix (bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
   egareEffort:[['egare-effort-1',.4,[.9,1.1]]],egareEffort2:[['egare-effort-2',.4,[.9,1.1]]],egareHurt:[['egare-souffre',.45,[.9,1.1]]],fallSigh:[['egares-soupirent',.4]],
   /* le chef aux ramures (phase II) : efforts de ses gestes, appel, douleur, cris de rage et de chute, gémissement à genoux ; la masse d'égarés sous lui pousse et souffre */
   chefEffort1:[['chef-effort-1',.45,[.92,1.08]]],chefEffort2:[['chef-effort-2',.45,[.92,1.08]]],chefCall:[['chef-appel',.5]],chefRoar:[['chef-rugit',.55]],chefHurt:[['chef-souffre',.5,[.92,1.08]]],chefCry:[['chef-hurle',.6]],chefMoan:[['chef-gemit',.45]],
@@ -35,7 +35,7 @@ const SND_FX={
   shieldCharge:[['charge',.4,.8]],shieldBoom:[['explosion',.6],['bouclier-brise',.45]],knell:[['glas-court',.5],['clochette',.2,.8]],
   /* phase II : le chef plante son bâton, les égarés gémissent puis fusionnent ; la grande foudre ; la masse se déchire (fichiers de phase2/) */
   staff:[['baton-plante',.5]],mob:[['egares-gemissent',.45]],moan:[['egares-rales',.4,[.92,1.08]]],merge:[['fusion-egares',.55]],massTear:[['masse-dechire',.5]],kneel:[['chef-genoux',.45]],deep:[['sourd-profond',.4]],
-  thunder:[['foudre',.5],['tonnerre',.3,1,.12]],
+  thunder:[['foudre',.8],['tonnerre',.3,1,.12]],
   /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (27-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
      qui frappe la terre (slap : la ronce en colimaçon de la rage 1 sort), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
@@ -123,8 +123,8 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
   if(th.g==='rel'){if(k==='ball')sfx('barkBreak');if(th.vtx)sfx(BURST3[th.sp]||'barkBreak');   /* vortex : la boule éclate, le bruit du matériau du sort */
-    sfx('release');sfx('sleep');if(S.perfects>z.perf)sfx('perfect');return}
-  sfx('block',1,S.perfects>z.perf?SND_FX.perfect[0]:null);
+    sfx('release');sfx('sleep');return}
+  sfx('block');   /* le tintement du parfait est commun (LB.parfait) */
   if(k==='ecorce')sfx('barkBreak');
   else if(k==='thorn'||k==='back')sfx('thornStick');
   else if(k==='liane'||k==='lianeB')sfx('vineDrop');
@@ -134,7 +134,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
 /* gestes du chef aux ramures (temps de la planche, ceux de 38-p2-render.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
-const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:5.8};
+const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:6.4};
 /* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
@@ -187,9 +187,9 @@ function sfxStep2(){
     if(u>=H0&&!(z.ko&4)){z.ko|=4;sfx('thunder')}
     if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('massTear');sfx('rootsBreak')}
     if(u>=H0+.05&&!(z.ko&32)){z.ko|=32;sfx('chefCry')}   /* le cri du chef frappé par la grande foudre */
-    if(u>=H0+.9&&!(z.ko&2)){z.ko|=2;sfx('fall')}
-    if(u>=H0+1.4&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
-    if(u>=H0+2&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
+    if(u>=H0+SP.p2.split.fall[1]-.2&&!(z.ko&2)){z.ko|=2;sfx('fall')}   /* les deux moitiés touchent le sol */
+    if(u>=H0+1.7&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
+    if(u>=H0+2.9&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
     if(u>=SP.p2.ko.end-1.5&&!(z.ko&16)){z.ko|=16;sfx('deep')}}}   /* le bruit sourd sous les profondeurs (texte de la carte de fin) */
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const COUNTER3={rage:'cR1',ult:'cFin'};
@@ -258,7 +258,7 @@ function sfxStep3(){
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
-  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('thunder');sfx('bossHit');sfx('egareHurt')}   /* la foudre pleine du dernier assaut (planche c3-rages) */
+  if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   /* l'onde de choc du dôme seule, plus de foudre (planche c3-boss-transitions) */
   for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
   if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}

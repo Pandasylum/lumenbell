@@ -11,7 +11,48 @@ const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},sol
   coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96]},fendu:{vie:.3,haut:[14,-128],bas:[34,70]},ferme:{jet:.22,faille:.3},
   boule:{temps:[.28,.7],larg:.22,k:1.6},rebond:1.8,gueule:.28,gueuleK:1.7,
   or:['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],feu:['#ffe08a','#ff9a35','#d4501f','#8e2418']};
-function fxNuit(f){if(!(f>0))return;ctx.fillStyle='rgba('+VFX.nuit.rgb+','+Math.min(VFX.nuit.max,f*VFX.nuit.k)+')';ctx.fillRect(-30,-30,W+60,H+60)}
+/* ---------- Pauses habitées et temps forts (décision du 19 déc. 2026, planche docs/planches/c1-dynamique.html) : dessin seul, aucune durée de combat ----------
+   Entre deux attaques le Colosse fait quelque chose de son arme ou de son corps, et tout s'éteint en glissant (lisse, s) dès qu'il annonce un coup.
+   chaine (pont) : la boule tourne autour du poing, balancement a0 puis a1 (rad) atteint en « monte » s, pulsation f.
+   vol (Fonderie) : il plane en louvoyant (dx, dy px, pulsation f), vient vers le Veilleur (approche px en « monte » s), penche dans le virage (lean).
+   garde (Clocher) : il se ramasse en « monte » s (drop px, plie, lean, ailes ws / wa, yeux), sans que ses pieds glissent.
+   geyser (Clocher) : après le piétinement il garde le pied enfoncé et pousse la braise (tremble px), puis se redresse bras levés quand la colonne jaillit (avant, apres : s autour du geyser).
+   cam : point visé par la caméra des temps forts (LB.fx.temps) : part du trajet Veilleur vers Colosse, hauteur au-dessus du sol. k : force d'ensemble (0 = comme avant). */
+const DYN_T={k:1,chaine:{a0:.1,a1:.5,monte:1.1,f:3.4,lisse:.16},vol:{dx:42,dy:14,f:1.3,approche:-30,monte:.9,lean:.05,flap:.5,lisse:.16},
+  garde:{drop:9,plie:.2,lean:-.06,ws:.08,wa:-.1,yeux:.4,monte:1.0,lisse:.18},geyser:{k:1,avant:.12,apres:.14,tenue:.42,tremble:1.6},cam:{vers:.7,haut:130}};
+const DYN=(()=>{
+  const T=DYN_T,sm=x=>{x=clamp01(x);return x*x*(3-2*x)},suit=(o,k,cible,dt,l)=>{o[k]+=(cible-o[k])*(1-Math.exp(-dt/l))};
+  /* horloge d'un suiveur : nouvelle partie (autre état, ou horloge revenue en arrière) = remis à zéro */
+  const pas=(o,S)=>{if(o.S!==S||S.time<o.lt){o.S=S;o.lt=S.time;o.k=0;o.av=0;return 0}const dt=Math.min(.05,S.time-o.lt);o.lt=S.time;return dt};
+  const CH={S:null,lt:0,k:0,av:0,ph:0},VO={S:null,lt:0,k:0,av:0},GA={S:null,lt:0,k:0,av:0},CA={S:null,hp:0,rg:false},TF=LB.fx.temps();
+  function chaine(pz,b){
+    const C=T.chaine,dt=pas(CH,G),idle=b.s==='idle'&&G.mode==='play'&&!reduce;
+    suit(CH,'k',idle?T.k*(C.a0+(C.a1-C.a0)*sm(b.t/C.monte)):0,dt,C.lisse);CH.ph+=dt*C.f;
+    if(CH.k<.002||b.s==='dead')return pz;
+    const an=CH.k*Math.sin(CH.ph),co=Math.cos(an),si=Math.sin(an),x=pz.tip[0]-pz.hand[0],y=pz.tip[1]-pz.hand[1];
+    pz.tip=[pz.hand[0]+x*co-y*si,pz.hand[1]+x*si+y*co];return pz}
+  function vol(P,b){
+    const V=T.vol,dt=pas(VO,Q),idle=b.s==='idle'&&Q.mode==='play'&&!reduce;
+    suit(VO,'k',idle?T.k:0,dt,V.lisse);suit(VO,'av',idle?T.k*sm(b.t/V.monte):0,dt,V.lisse);
+    if(VO.k<.002)return P;
+    const t=Q.time*V.f,k=VO.k;
+    P.dx+=k*V.dx*Math.sin(t)+V.approche*VO.av;P.dy+=k*V.dy*Math.sin(2*t+.6);P.lean-=k*V.lean*Math.cos(t);P.flap+=V.flap*k;return P}
+  function garde(o){
+    const K=T.garde,b=R.boss,dt=pas(GA,R),idle=!R.atk&&b.s==='idle'&&R.mode==='play'&&!reduce;
+    suit(GA,'k',idle?T.k*sm(b.t/K.monte):0,dt,K.lisse);
+    const k=GA.k;if(k<.002||o.ported)return o;
+    o.drop+=K.drop*k;o.plie+=K.plie*k;o.lean+=K.lean*k;o.ws*=1+K.ws*k;o.wa+=K.wa*k;o.yeux=Math.min(1,o.yeux+K.yeux*k);return o}
+  /* temps forts : S = état de la phase (G, Q, R) ; le Colosse perd un PV = coup ; début d'un cri de rage = rage */
+  function cam(S,ph){
+    const bx=ph===1?BX+(S.ix||0):S.bx,hx=ph===2?S.hx:PX,by=ph===2?S.by+40:DECK-T.cam.haut-20;
+    if(CA.S!==S){CA.S=S;CA.hp=S.bhp;CA.rg=false;TF.reset()}
+    if(S.bhp<CA.hp)TF.coup(bx-30,by,reduce);CA.hp=S.bhp;
+    const rg=ph===1?S.boss.s==='fy_roar':ph===2?S.boss.s==='rage':!!(S.atk&&S.atk.hits.some(h=>h.pre)&&S.atk.t<.6);
+    if(rg&&!CA.rg)TF.rage();CA.rg=rg;
+    TF.cam(ctx,hx+(bx-hx)*T.cam.vers,ph===2?(S.by+S.hy)/2:DECK-T.cam.haut,reduce)}
+  return {chaine,vol,garde,cam,braises:()=>TF.braises(ctx)};
+})();
+function fxNuit(f){LB.fx.nuit(ctx,f,VFX.nuit)}   /* dessin commun (shared/js/23-fx-kit.js) */
 let fxBL=null; /* bords de braise, pré-rendus une fois (petit calque étiré) */
 function fxBlesse(h){if(!(h>0))return;
   if(!fxBL){fxBL=document.createElement('canvas');fxBL.width=240;fxBL.height=135;const x=fxBL.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),c=VFX.blesse.rgb;
@@ -37,31 +78,9 @@ const ONO={'PHASE II':'PHASE II','PHASE III':'PHASE III'};
 function ono(t){return ONO[t]||null}
 /* Son d'impact : un coup sourd grave et un claquement de bruit ; p = puissance (0,3 léger, 1 lourd, 1,5 coup fatal). */
 function thud(p){snd('impact',clampM(p,.4,1.4))}
-/* Cri de la foudre (megaCry) : seule voix encore synthétisée, sans correspondance dans la table des sons. */
-function cryVoice(c){
-  const AC=LB.audio.ctx;if(!LB.audio.sound||!AC)return;
-  if(AC.state!=='running')ensureAudio();
-  try{
-    const n=AC.currentTime,d=c.d,g=AC.createGain(),f=AC.createBiquadFilter(),lfo=AC.createOscillator(),lg=AC.createGain();
-    f.type=c.bp?'bandpass':'lowpass';f.Q.value=c.q;
-    f.frequency.setValueAtTime(c.fa,n);f.frequency.linearRampToValueAtTime(c.fb,n+d*c.pk);f.frequency.exponentialRampToValueAtTime(c.fc,n+d);
-    g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(c.v,n+Math.min(.06,d*.15));g.gain.setValueAtTime(c.v,n+d*.3);g.gain.exponentialRampToValueAtTime(.0001,n+d);
-    lfo.frequency.setValueAtTime(c.vr,n);lg.gain.setValueAtTime(c.vd*.5,n);lg.gain.linearRampToValueAtTime(c.vd,n+d);lfo.connect(lg);
-    [[1,'sawtooth'],[1.5,'square'],[.5,'sawtooth']].forEach(([m,ty])=>{
-      const o=AC.createOscillator(),fr=c.f*m;o.type=ty;
-      o.frequency.setValueAtTime(fr*c.s0,n);o.frequency.exponentialRampToValueAtTime(fr*c.up,n+d*c.pk);o.frequency.exponentialRampToValueAtTime(fr*c.dn,n+d);
-      lg.connect(o.frequency);o.connect(f);o.start(n);o.stop(n+d);
-    });
-    lfo.start(n);lfo.stop(n+d);f.connect(g);g.connect(LB.audio.sfx);
-  }catch(e){}
-  if(c.r)noise(c.d*.7,c.v*c.r,2600,700);
-}
-/* Cri du Colosse touché : le fichier cri-touche, sans texte. */
-function hurtCry(){cry('cri-touche')}
-/* Cri de la foudre : deux voix superposées (un beuglement grave et un hurlement déchiré), très long, bien plus fort que les autres. */
-const MEGA={
-  a:{f:70,s0:1.8,up:2.3,pk:.3,dn:.35,d:2.2,v:.24,fa:900,fb:1500,fc:200,q:1.4,vr:8,vd:35,r:.5},
-  b:{f:200,s0:.9,up:2.2,pk:.35,dn:.5,d:1.7,v:.11,bp:1,fa:1300,fb:2300,fc:450,q:2.5,vr:13,vd:50,r:.6}};
-function megaCry(){cryVoice(MEGA.a);cryVoice(MEGA.b)}
+/* Cri du Colosse touché : le fichier cri-touche (vrai enregistrement, une seule voix), sans texte. */
+function hurtCry(){snd('cri-touche')}
+/* Cri de la foudre : le fichier foudre (vrai enregistrement), sans réverb. */
+function megaCry(){snd('foudre')}
 /* Cri du Colosse en phase I. */
 function cry1(heavy){hurtCry(heavy,G.bhp)}

@@ -16,5 +16,7 @@ js/24-cine.js
 js/26-foudre.js
 js/27-impact.js
 js/28-ui.js
+js/29-parfait.js
 js/30-tuto.js
 js/31-feats.js
+js/32-ailes.js

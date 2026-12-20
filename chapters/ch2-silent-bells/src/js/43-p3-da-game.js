@@ -1,5 +1,5 @@
 /* Phase III · forme I : le combat du Phare dans la direction artistique des maquettes (c2-combats « P3 · le Phare » + A18).
-   Le dessin est dans 41-beacon-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé,
+   Le dessin est dans 42-p3-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé,
    les temps, fenêtres, rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt, COUNTER3, R_CNT).
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une seule translation autour du dessin). */
 const P3DA=(()=>{
@@ -139,7 +139,7 @@ const P3DA=(()=>{
       if(c.sp==='chunk'){if(tt>=.5&&!c.tq){c.tq=1;MUSIC.fx('ringTink')}const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
     garde();
     ctx.restore()}
-  /* parade (planche C2 P3, section 3) : la garde est désormais commune aux trois phases (WX.garde, 46-water-fx.js : éclat bleu à la pointe de l'arc, ride au pied du Veilleur,
+  /* parade (planche C2 P3, section 3) : la garde est désormais commune aux trois phases (WX.garde, 52-fx.js : éclat bleu à la pointe de l'arc, ride au pied du Veilleur,
      cratère sur la parade parfaite, gerbe d'écume si la garde est brisée). Elle dessine dans le repère du jeu : on annule ici la translation de la maquette. */
   function garde(){ctx.save();ctx.translate(-dx(),-dy());WX.garde();ctx.restore()}
   return{ok,decor,tour,fx,garde}})();

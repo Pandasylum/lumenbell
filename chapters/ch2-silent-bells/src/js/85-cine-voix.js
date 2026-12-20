@@ -60,7 +60,7 @@ function lagSnap(t,vp){const k=lagK(t);S.lagRef=null;if(k<=0)return;
   const nw=Math.ceil(BAND*sc);if(!snap||snap.width!==nw){snap=LB.cacheLayer(BAND,SRC,()=>{},{k:sc});keep=LB.cacheLayer(BAND,SRC,()=>{},{k:sc})}   // (LB.cacheLayer: the page's one canvas factory)
   const w=snap.width,h=snap.height;
   const s=snap.getContext('2d');s.setTransform(1,0,0,1,0,0);s.clearRect(0,0,w,h);
-  try{s.drawImage(cv,Math.round(x0*sc),Math.round((GY-SRC)*sc),w,h,0,0,w,h)}catch(e){return}
+  try{s.drawImage(cv,Math.round((x0+(LB.ailes.E||0))*sc),Math.round((GY-SRC)*sc),w,h,0,0,w,h)}catch(e){return}
   /* the keeper: the Watcher turned towards the Voice's place, tinted turquoise, lantern a pale flame */
   const q=keep.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(sc,0,0,sc,-x0*sc,-(GY-SRC)*sc);
   const xh=vp.x+23;q.save();q.translate(2*xh,0);q.scale(-1,1);LB.drawWatcher(q,xh,GY,'idle',rt,{lamp:1,breath:true});q.restore();
@@ -69,9 +69,9 @@ function lagSnap(t,vp){const k=lagK(t);S.lagRef=null;if(k<=0)return;
   s.drawImage(keep,0,0);
   S.lagRef={img:snap,x0,w:BAND,h:SRC,k,lx,t}}
 /* inside mirrorFloor (already clipped to the water, transform = the reflection): draws the lagging band over the live reflection */
-function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c.width/W,h=SRC;
-  ctx.save();ctx.beginPath();ctx.rect(0,GY,W,H-GY);ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip('evenodd');
-  ctx.globalAlpha=a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),c.width,Math.round(h*sc),0,-h,W,h)}catch(e){}ctx.restore();
+function lagWater(a){const L=S.lagRef;if(!L)return false;const c=ctx.canvas,sc=c.width/W,h=SRC,E=LB.ailes.E||0;   /* E : ailes (LB.ailes) */
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip('evenodd');
+  ctx.globalAlpha=a;ctx.translate(0,GY);ctx.scale(1,-.5);try{ctx.drawImage(c,0,Math.round((GY-h)*sc),LB.ailes.rw(c),Math.round(h*sc),-E,-h,W+2*E,h)}catch(e){}ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(L.x0,GY,L.w,H-GY);ctx.clip();
   ctx.translate(0,GY);ctx.scale(1,-.5);ctx.globalAlpha=a*(1-L.k);try{ctx.drawImage(c,Math.round(L.x0*sc),Math.round((GY-h)*sc),Math.round(L.w*sc),Math.round(h*sc),L.x0,-h,L.w,h)}catch(e){}
   ctx.globalAlpha=LAG_A*L.k;ctx.drawImage(L.img,0,0,L.img.width,L.img.height,L.x0,-h,L.w,h);ctx.restore();
@@ -82,4 +82,35 @@ function ripple(t,vp){const L=CINE_V.lag;if(t<L.ripple||t>L.ripple+L.rippleD)ret
   ctx.strokeStyle=`rgba(200,250,240,${.8*(1-q)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const R=q*150+i*22;ctx.beginPath();ctx.ellipse(vp.x,GY+44,R,R*.16,0,0,TAU);ctx.stroke()}}
 /* mix of two poses (numbers blended, flags of the target) */
 function mix(a,b,k){const o=Object.assign({},b);for(const n of['bg','bd','serre','tete','buste','vent','choc','x','y'])o[n]=lerp(a[n]||0,b[n]||0,k);o.mains=k<.5?!!a.mains:b.mains;return o}
-return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm}})();
+/* ---- lot 8 : rien de caché sous un éclair ni dans un fondu ---- */
+/* temps de la maquette pour un temps réel de l'entrée : l'approche dans la glace s'insère entre t0 et l'éclatement, la suite est décalée de hold */
+function tm(t){const V=CINE_V.entree;if(t<V.t0)return t;const d=.2+V.hold;return t<V.t0+d?V.t0+(t-V.t0)*.2/d:t-V.hold}
+function glace(cx,cy,k){ctx.beginPath();OG.forEach((p,i)=>i?ctx.lineTo(cx+p[0]*k,cy+p[1]*k):ctx.moveTo(cx+p[0]*k,cy+p[1]*k));ctx.closePath()}
+/* entrée : le grand miroir se forme (maquette), la Voix y grandit, découpée par la glace et teintée par elle, puis elle la crève et sort jusqu'à sa place, opaque */
+function entree(t,vp,ox,oy){
+  const V=CINE_V.entree,B=CINE_V.birth,m=tm(t),cx=MX+ox,cy=MMY+oy;
+  lagSnap(m,vp);   // before anything else is drawn: the water will show this copy of the hall (+ the keeper) in place of the Voice
+  fadeAll(.8*(1-clamp((m-2.4)/1.2,0,1)));
+  if(m<CINE_V.born.go+CINE_V.born.goD)mirrorBirth(m,ox,oy);
+  birthFx(m,ox,oy);
+  if(t<V.t0)return;
+  const ap=sm(sg(t,V.t0,.2+V.hold)),cr=sg(m,B.t,V.cross),P=pose('in',m),fp=facePos(P,vp),k2=cr>0?eout(cr):0;
+  const sc=cr>0?lerp(V.pres,1,k2):lerp(V.loin,V.pres,ap),ax=lerp(cx,fp.x,k2),ay=lerp(cy-22,fp.y,k2);   // in the glass her face is at the mirror's centre
+  if(cr>0&&once('b')){burst(cx,cy,60,'#e2d2ff',8,1.3,.12);S.shake=8}
+  ctx.save();
+  if(cr<1){glace(cx,cy,1+cr*cr*7);ctx.clip()}   // the glass cuts her out; the passage opens from the centre
+  S.vPose=P;ctx.save();ctx.translate(ax,ay);ctx.scale(sc,sc);ctx.translate(-fp.x,-fp.y);drawVoice(0,1,m<3.6&&cr>.5?1:0,0);ctx.restore();S.vPose=null;
+  const tn=V.teinte*(1-ap*.45)*(1-clamp(cr*2.2,0,1));
+  if(tn>0){ctx.fillStyle=`rgba(37,102,108,${tn})`;ctx.fillRect(cx-70,cy-140,140,260);
+    ctx.fillStyle=`rgba(214,250,238,${tn*.5})`;ctx.fill(P2(`M${cx-40} ${cy+70}L${cx-20} ${cy+70}L${cx+34} ${cy-96}L${cx+22} ${cy-104}Z`));ctx.fill(P2(`M${cx+6} ${cy+92}L${cx+14} ${cy+92}L${cx+50} ${cy-30}L${cx+46} ${cy-40}Z`))}
+  ctx.restore()}
+/* chute : le visage-miroir a éclaté, la robe est vide ; elle s'aplatit sur l'eau comme une étoffe (les pièces se défont : pose de la maquette), trois rides, puis elle s'enfonce */
+function chute(t,vp,PU){
+  const V=CINE_V.chute;if(t>=V.fin)return;
+  const f=sg(t,V.t0,V.d),e=f*f,s=eio(sg(t,V.coule[0],V.coule[1]));
+  ctx.save();ctx.beginPath();ctx.rect(-40,-200,W+80,GY+200);ctx.clip();
+  ctx.translate(vp.x,GY+s*V.coule[2]);ctx.scale(1+V.large*e,1-(1-V.plat)*e);ctx.rotate(-.05*Math.sin(f*Math.PI));ctx.translate(-vp.x,-GY);
+  S.vPose=PU;drawVoice(0,1,0,0);S.vPose=null;ctx.restore();
+  const q=(t-(V.t0+V.d*.86))/1.5;
+  if(q>0&&q<1){ctx.lineWidth=2;ctx.strokeStyle=`rgba(200,250,240,${.6*(1-q)})`;for(let i=0;i<3;i++){const r=60+q*150+i*24;ctx.beginPath();ctx.ellipse(vp.x,GY+3,r,r*.1,0,0,TAU);ctx.stroke()}}}
+return{mix,pose,facePos,shard,shardLit,mirrorBirth,birthFx,sparks,lagSnap,lagWater,ripple,sg,sm,tm,entree,chute}})();

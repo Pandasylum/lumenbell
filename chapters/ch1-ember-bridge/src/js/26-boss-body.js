@@ -7,6 +7,16 @@
    DANS chaque pièce (calques cuits : torse, jambes, épaules, tête, bras), jamais par-dessus l'ensemble, donc la chaîne et la tête passent devant
    celles du torse ; jambes qui ploient (plie), tête inclinée (tete), teintes sur la silhouette (flash, eteint). */
 const COLOSSE=(()=>{
+  /* lissage (planche docs/planches/lissage-c1.html, validée le 20 déc.) : les pièces du corps sont cuites SANS leur liseré propre (sauf marteau,
+     boule, morceau d'enclume) ; le corps reçoit un seul liseré, sur sa silhouette : avant le corps, la même passe est rejouée en silhouettes
+     couleur liseré (sil : cache par calque cuit), décalée de LIS.d unités vers la lune. Les jointures entre pièces n'ont plus de liseré. Aucun calque par image. */
+  const LIS={on:true,keep:false,d:[-3,-1],col:'rgba(255,138,72,.9)',S:new WeakMap(),
+    sil(img){let e=LIS.S.get(img);if(!e){e=document.createElement('canvas');e.width=img.width;e.height=img.height;const x=e.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=LIS.col;x.fillRect(0,0,e.width,e.height);LIS.S.set(img,e)}return e},
+    /* contexte « silhouette » : images et aplats opaques en couleur liseré ; traits, teintes, halos et textes ignorés */
+    px(c){if(LIS.P&&LIS.Pc===c)return LIS.P;LIS.Pc=c;const plein=t=>t.globalCompositeOperation==='source-over'&&t.globalAlpha>.99,rien=()=>{};
+      const M={drawImage:(img,...a)=>{if(plein(c))c.drawImage(LIS.sil(img),...a)},fill:(...a)=>{if(!plein(c))return;const f=c.fillStyle;c.fillStyle=LIS.col;c.fill(...a);c.fillStyle=f},
+        stroke:rien,fillRect:rien,strokeRect:rien,fillText:rien,strokeText:rien,clearRect:rien};
+      return LIS.P=new Proxy(c,{get(t,k){let v=M[k];if(v)return v;v=t[k];if(typeof v!=='function')return v;return M[k]=v.bind(t)},set(t,k,v){t[k]=v;return true}})}};
   const TAU=6.283185307179586,P=d=>new Path2D(d),P2=P;
   let K=1; /* pixels par unité de maquette pendant la mise en cache */
   const CH='#2a1230',CH_F='#1d0c25',CL='rgba(178,82,92,.30)',CL2='rgba(205,108,102,.22)',OM='rgba(7,0,18,.46)',FER='#35223f',FER_C='rgba(176,128,150,.45)';
@@ -144,7 +154,7 @@ const COLOSSE=(()=>{
     c.lineCap='round';
     for(let i=2;i<N;i+=2){c.strokeStyle='#14081c';c.lineWidth=3;c.beginPath();c.moveTo(h[i][0],h[i][1]);c.lineTo(b[i][0],b[i][1]);c.stroke();
       const a=b[i],n=b[i+1];plg(c,[a,[(a[0]+n[0])/2+(b[i][0]-h[i][0])*.7,(a[1]+n[1])/2+(b[i][1]-h[i][1])*.7],n],'#3a1b38')}
-    c.strokeStyle='rgba(255,138,72,.55)';c.lineWidth=1.2;c.beginPath();b.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
+    c.strokeStyle=LIS.on?'rgba(0,0,0,0)':'rgba(255,138,72,.55)';c.lineWidth=1.2;c.beginPath();b.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
     const e=f(1),e0=f(.95);c.save();c.translate(e[0],e[1]);c.rotate(Math.atan2(e[1]-e0[1],e[0]-e0[0]));img(c,SP.tip);c.restore()}
   /* fissure peinte dans une pièce : tracé de braise (feu) coupé par la silhouette cuite de la pièce (destination-in), donc jamais en dehors */
   function bakeCrack(base,fn,sh){const R=SP.R,b=base.box,e=mk(base.e.width,base.e.height),x=e.getContext('2d');x.setTransform(R,0,0,R,-b[0]*R,-b[1]*R);if(sh)x.scale(sh,sh);fn(x);
@@ -157,7 +167,8 @@ const COLOSSE=(()=>{
   /* ---- calques en cache ---- */
   let SP=null;
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
-  function bake(box,fn,rim,sh){const R=SP.R,e=mk(box[2]*R,box[3]*R),x=e.getContext('2d');x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);
+  function bakeK(...a){LIS.keep=true;const r=bake(...a);LIS.keep=false;return r}
+  function bake(box,fn,rim,sh){if(LIS.on&&!LIS.keep)rim=null;const R=SP.R,e=mk(box[2]*R,box[3]*R),x=e.getContext('2d');x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);
     if(rim){const m=mk(e.width,e.height),y=m.getContext('2d');y.drawImage(e,0,0);y.globalCompositeOperation='destination-out';y.drawImage(e,sh[0]*R,sh[1]*R);y.globalCompositeOperation='source-in';y.fillStyle=rim;y.fillRect(0,0,m.width,m.height);
       x.setTransform(1,0,0,1,0,0);x.drawImage(m,0,0)}
     return {e,box}}
@@ -176,7 +187,7 @@ const COLOSSE=(()=>{
     /* grande enclume de l'épaule proche, brisée (phase III, première foudre) : le bec arraché, cassure de braise ; le morceau arraché, à part (il tombe) */
     const BEC='M150 -336L144 -318L156 -302L142 -286L158 -268L150 -250L224 -250L224 -336Z',CASSE='M150 -336L144 -318L156 -302L142 -286L158 -268L150 -250';
     SP.paulRB=bake([30,-274,144,84],Mq(x=>{paulR(x);x.save();x.globalCompositeOperation='destination-out';x.fill(P(BEC));x.restore();feu(x,CASSE,3,1)}),RIM,S3);
-    SP.paulRP=bake([30,-274,144,84],Mq(x=>{paulR(x);x.save();x.globalCompositeOperation='destination-in';x.fill(P(BEC));x.restore();feu(x,CASSE,3,1)}),RIM,S3);
+    SP.paulRP=bakeK([30,-274,144,84],Mq(x=>{paulR(x);x.save();x.globalCompositeOperation='destination-in';x.fill(P(BEC));x.restore();feu(x,CASSE,3,1)}),RIM,S3);
     /* vue de dos (coup de queue en pivot, maquette colosse-queue-onde.js) : mêmes matières, mêmes liserés */
     SP.torsoD=bake([-96,-272,200,200],Mq(torseDos),RIM,S3);
     SP.headD=bake([-130,-338,168,164],Mq(teteDos),RIM,S3);
@@ -189,10 +200,10 @@ const COLOSSE=(()=>{
     SP.fist=bake([-30,-28,62,56],x=>{pc(x,'M-26 -23Q-18 0 -26 23L-8 22Q0 0 -8 -22Z',FER,[['M-26 -23L-8 -22L-6 -12L-23 -12Z',FER_C]],6);
       pc(x,'M-7 -18C6 -24 24 -21 28 -10L29 11C24 22 6 24 -7 18Q-2 0 -7 -18Z','#3c1b42',[['M-7 -18C6 -24 24 -21 28 -10L18 -9L-5 -9Z',CL],['M-5 10L29 10C24 22 6 24 -7 18Z',OM]],8);
       tr(x,'M17 -20Q22 -12 17 -7Q23 0 17 6Q22 13 16 21','rgba(10,2,16,.8)',2)},RIM,[0,3]);
-    SP.ball=bake([-50,-50,100,100],boule,RIM,S3);
+    SP.ball=bakeK([-50,-50,100,100],boule,RIM,S3);
     /* marteau à deux mains (colosse-marteau.js) : repère de la tête, manche vers l'arrière */
     const HL=238;
-    SP.ham=bake([-HL-14,-54,HL+14+50,108],c=>{
+    SP.ham=bakeK([-HL-14,-54,HL+14+50,108],c=>{
       pc(c,'M'+(-HL)+' -8H-6V8H'+(-HL)+'Z','#2a1a26',[['M'+(-HL)+' -8H-6V-3H'+(-HL)+'Z','rgba(255,180,140,.35)']],4);
       [-HL+4,-HL+58,-HL+100,-70].forEach(x=>pc(c,'M'+x+' -10h13v20h-13Z',FER,[['M'+x+' -10h13v6h-13Z',FER_C]],3));
       pc(c,'M'+(-HL-10)+' 0L'+(-HL+4)+' -13V13Z',FER,[],3);
@@ -309,19 +320,21 @@ const COLOSSE=(()=>{
     /* ailes et traînée : derrière, sur le contexte du jeu (jamais teintées) */
     if(o.back){c.save();o.back((dx=0)=>{c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);if(dx)c.translate(dx,0)});c.restore()}
     const fl=o.flash||0,et=o.eteint||0;
-    if(!(fl>.01||et>.01))return core(c,o,g);
+    if(!(fl>.01||et>.01))return LIS.on?lisse(c,o,g):core(c,o,g);
     /* teinte : le Colosse est dessiné dans un calque, la teinte ne couvre que sa silhouette (source-atop) */
     const cv=c.canvas,T=c.getTransform();
     if(!LAY)LAY=document.createElement('canvas');
     if(LAY.width!==cv.width||LAY.height!==cv.height){LAY.width=cv.width;LAY.height=cv.height}
     const x=LAY.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LAY.width,LAY.height);x.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);
-    const rig=core(x,o,g);
+    const rig=(LIS.on?lisse:core)(x,o,g);
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';
     if(et>.01){x.fillStyle='rgba(30,22,48,'+.5*Math.min(1,et)+')';x.fillRect(0,0,LAY.width,LAY.height)}
     if(fl>.01){x.fillStyle='rgba(255,246,214,'+Math.min(1,fl)+')';x.fillRect(0,0,LAY.width,LAY.height)}
     x.globalCompositeOperation='source-over';
     c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(LAY,0,0);c.restore();
     return rig}
+  /* lissage : silhouette décalée en couleur liseré, puis le corps par-dessus */
+  function lisse(c,o,g){const x=LIS.px(c);x.save();x.translate(LIS.d[0],LIS.d[1]);core(x,Object.assign({},o,{front:null,breath:null}),g);x.restore();return core(c,o,g)}
   function core(c,o,g){
     if(o.dos)return dosCore(c,o,g);   /* vue de dos pendant le pivot du coup de queue */
     const A=g.A,pt=g.pt;
@@ -455,7 +468,7 @@ const COLOSSE=(()=>{
     c.restore()}
   /* le sprite du marteau seul, tête à l'origine, dans le repère courant de c (même tracé que dans les mains du Colosse) */
   function marteauSeul(c){if(!SP)build();img(c,SP.ham)}
-  return {draw,ik,L1,L2,cuireAile,aile,ailes,eclatEnclume,ombres,marteauSeul};
+  return {LIS,rebuild(){SP=null},draw,ik,L1,L2,cuireAile,aile,ailes,eclatEnclume,ombres,marteauSeul};
 })();
 
 /* ===== Effets du Colosse réutilisables (référence ripostes-reference.js, 27/11) : dégâts, éclats, flammes de rage =====

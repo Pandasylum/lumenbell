@@ -130,16 +130,16 @@ const CINE3=(()=>{
     mist(c,t,520,6,'60,120,160',.4,8,4);vig(c,.55)}
   /* légendes : les paroles de la berceuse (song) sont les 1re et 2e parties du chant du village ; formulations proposées, à confirmer par le projet Lore */
   const CAP={
-   intro:[['In the heart of the forest, a village keeps a tower without knowing why.','Au cœur de la forêt, un village garde une tour sans savoir pourquoi.'],
+   intro:[["In the heart of the forest, a village looks after a tower. No one remembers why. They only say it brings good fortune, and that abandoning it would bring bad luck.","Au cœur de la forêt, un village garde une tour. Personne ne sait plus pourquoi. On dit seulement qu'elle porte chance et que l'abandonner porterait malheur."],
      ['Seven brave souls stood united against adversity.',"Sept vaillants s'unirent contre l'adversité.",1],
      ['And the six followed the strongest, forever.','Et les six suivirent le plus fort, à jamais.',1],
-     ['The bell fell silent. That night, villagers lost themselves in the forest.','La cloche s\'est tue. Cette nuit-là, des villageois se sont perdus dans la forêt.'],
+     ["Every evening, the tower bell called the villagers home. But one night, it fell silent. Some were in the forest. They did not find their way back.","Chaque soir, la cloche de la tour appelait les villageois à rentrer. Mais une nuit, elle s'est tue. Certains étaient dans la forêt. Ils n'ont pas retrouvé leur chemin."],
      ['','']],
-   outro:[["The Watcher has relit the light in the tower's dead lantern.",'Dans la lanterne éteinte de la tour, le Veilleur a rallumé la lumière.'],
-     ['By morning, the light has returned to the lost ones. They walk home to the village.','Au matin, la lumière est revenue aux égarés. Ils rentrent au village.'],
+   outro:[["The Watcher relights the tower's dead lantern with the flame from his own. Both burn with the same flame.","Le Veilleur rallume la lanterne éteinte de la tour avec la flamme de sa propre lanterne. Les deux brûlent de la même flamme."],
+     ["By morning, the light has returned to the lost ones. They remember nothing and return to the village. There, people will say the tower brought them good fortune.","Au matin, la lumière est revenue aux égarés. Ils ne se souviennent de rien et rentrent au village. Là-bas, on dira que la tour leur a porté chance."],
      ['They closed a ring around the enemy, so that it would never flee.',"Ils firent cercle autour de l'ennemi, pour qu'il ne s'enfuie jamais.",1],
-     ['The one who sang was a Bellringer. He rings the bell, and will never leave the tower.','Celui qui chantait était un Sonneur. Il sonne la cloche, et ne quittera plus la tour.'],
-     ['Deep in a land the cold has sealed off from the world, another tower is failing.',"Tout au fond d'une contrée que le froid a fermée au monde, une autre tour faiblit."],
+     ["The one who sang was a Bellringer. He rings the tower bell and sings what the village repeats without understanding. He will never leave it.","Celui qui chantait était un Sonneur. Il fait sonner la cloche de la tour et chante ce que le village répète sans le comprendre. Il ne la quittera plus."],
+     ["Far to the north, in a land the cold has cut off from the world, another tower is failing. No one climbs it to keep watch anymore. People have forgotten why it stands there.","Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là."],
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{

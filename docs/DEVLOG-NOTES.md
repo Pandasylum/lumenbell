@@ -244,3 +244,46 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Fonderie : le four flambe, les stalactites gouttent dans la lave, un wagonnet passe au fond. Clocher : beffroi derrière le parapet, pics et mer de nuages au loin, la cloche se balance et son battant suit, les corbeaux s'envolent quand elle sonne.
 - Chapitre III : les boss gagnent en volume et en menace. Égarés au visage creusé, chef aux ramures d'os et au masque de crâne, souche et cerf plus contrastés sous la lune.
 - APK : orientation fixe paysage (capture d'écran ne le fait plus pivoter). À juger sur Redmi.
+- Chapitre III : les villageois se transforment en égarés sous vos yeux, l'onde du dôme les couche, la masse du chef a du volume et le cerf s'arrache de la souche d'un seul élan.
+- Chapitre II, décors refaits : la salle des miroirs a un quai, un escalier et une galerie en volume, des reflets passent sur les miroirs. La cale est une vraie cale (membrures, échelle, tonneaux, hamac), on voit le large par la brèche.
+- Récifs : on se bat sur le pont de l'épave, planches en fuite, houle qui vient de l'horizon, nuages devant la lune, une vague tape parfois le bord.
+- Chapitre III, décor refait : le parvis fuit vers la porte de la tour, la tour a du volume, un village fume au loin sous la lune, un hibou s'envole quand la cloche sonne. Le lieu change à chaque phase : le vent se lève, puis le sol se soulève autour de la souche.
+- Chapitre I : le Colosse entre sur le pont en cinq pas lourds, les yeux qui s'embrasent. En Fonderie, plus d'étoile sur sa tête ni d'éclats qui le cachent au coup final.
+- Chapitre II : la Voix approche dans la glace puis traverse le miroir ; vaincue, sa robe vide tombe à l'eau et coule. Dans les cinématiques, la nuit tombe au lieu d'un flash blanc.
+- Chapitre I : parer, esquiver, être touché, la chaîne, l'élan de la masse, le cri du Colosse et la foudre ont de vrais sons enregistrés, plus discrets que l'ambiance.
+- Chapitre I, Fonderie : les flammes ajoutées dans la gueule du four et les ateliers du fond sont retirées ; le reste du décor (braises, gouttes, wagonnet, reflets, roue) ne change pas.
+- Chapitre I, Fonderie : le fond est refait. Un haut fourneau en pierre cerclé de fer, sa gueule à herse, des ateliers de forge, et un grand portail qui ouvre sur une nef où coule la lave.
+- Chapitre I, Fonderie : le Veilleur se tient sur un vrai morceau du pont effondré (tablier dallé, départ d'arche, éboulis au pied) au lieu d'un cube sombre.
+
+- Sorts restants refaits : éclats de miroir de la Voix en verre peint qui plongent dans l'eau une fois esquivés ; bras-racines de la rage de la masse en volume, à grandes épines ; ronces du Semis aux tons des ronces du bois.
+- Barres de vie refaites dans les trois chapitres : chaque case est une pierre taillée ; au coup elle se fend en deux et tombe, la barre sursaute. Les cases glissent en place au début du combat, la dernière vie du Veilleur respire, le repère de rage est une petite dent qui s'allume au seuil.
+- Chapitres II et III : coups, blocages, esquives, foudre, verre brisé, ancre, bois et feuilles sonnent en vrais enregistrements, plus discrets que l'ambiance. Les musiques et les voix ne changent pas.
+- Chapitre I : la grande cloche, les piétinements, les chocs de pierre, la corne et les souffles de charge sonnent en vrais enregistrements ; Chapitre II : le bourdon du dôme aussi.
+- Chapitre I plus nerveux sans être plus dur : le Colosse ne reste plus planté entre deux attaques (il balance sa boule, plane, se ramasse), il repart plus vite sur le pont, et la caméra se resserre quand un contre le touche.
+- Clocher : après sa charge, le Colosse enfonce le pied et pousse lui-même le geyser hors des dalles.
+- Chapitre II plus vivant sans être plus dur : entre deux séries, la Voix glisse vers le Veilleur, l'Ancien se remonte cran par cran, les tentacules du Phare ondulent et la Sans-Fond respire.
+- Chapitre II : la caméra se resserre quand un contre touche le boss et pendant un cri de rage, comme au Chapitre I.
+- Chapitre III plus vivant sans être plus dur : entre deux sorts, les égarés se penchent en vague, le chef se ramasse sur son bâton, la souche enfonce ses doigts dans la terre, le cerf baisse ses bois ; la caméra se resserre quand un contre touche.
+- Chapitre II, Difficile : même rythme et mêmes enchaînements qu'en Normal ; chaque boss garde un ou deux tours en plus (écho permanent de la Voix, 4e coup d'ancre du Roi Rouille, éclair et 4e pic du Phare). Facile : la Voix ne lance plus qu'un sort à la fois.
+- Chapitre I : le tout premier coup du Colosse (Facile et Normal) reste levé tant que tu n'as pas bloqué ; plus de piège pour apprendre le bouclier.
+- Contre : la gerbe d'étincelles prend la couleur du chapitre (braise au C1, écume bleutée au C2, sève verte au C3).
+- Chapitre I, Difficile : le Colosse frappe au même rythme qu'en Normal. Ce qui change : moins de vie, une fenêtre plus courte, deux rages, le double lancer de chaîne sur le pont, et une boule de feu annoncée à la gueule qui vient parfois conclure un sort à la Fonderie et au Clocher.
+- Chapitre I, Facile : au Clocher, le Colosse se relève aussi, pour une seconde partie aux séries allégées.
+- Aide visuelle (option, Facile et Normal) : une frise au-dessus du Veilleur montre toute la série à venir et le geste de chaque coup : appuyer, tenir, relâcher ou ne rien faire. La même aux trois chapitres.
+- Menus C1/C2 : plus de décalage de 1 à 2 px sous charge (test menu-layout attend la fin du fondu).
+- Chapitre III, Difficile : même rythme et mêmes séries que le Normal ; chaque boss garde un seul piège de plus (graines des égarés, relâche piégée du chef, vesse géante de la souche, essaim du cerf).
+- Facile : la phase III de chaque chapitre est plus courte (6 PV par partie au lieu de 8).
+- Chapitres II et III : les boss ne restent plus plantés au milieu de leurs sorts. Les égarés poussent les villageois de la main, le chef guette, la souche respire et soulève un poing, l'Ancien se remonte, les tentacules du Phare ondulent.
+- Un blocage ou une esquive parfaits se sentent enfin : l'image se fige, une étoile blanche éclate, un tintement sonne, et un éclat reste en l'air.
+- Une série entière en parfaits : les éclats gardés filent sur le boss et frappent une seconde fois, la cloche sonne, deux cases tombent.
+- Sur téléphone, le jeu se tient en paysage : l'arène prend toute la hauteur sans rien perdre du décor, chaque vie flotte au-dessus de son personnage, et un gros bouton rond attend le pouce en bas à droite.
+- Tous les sons du jeu sont maintenant de vrais enregistrements : cris des boss, voix, cloches, magie, feu, eau, forêt, et les sons du hub. Seules les musiques restent celles d'avant.
+- Le mode Facile pardonne plus : après un appui raté, le Veilleur se remet plus vite, et la garde tient plus longtemps. Le Phare et les boss du Chapitre III enchaînent moins de coups à la file, et le jeu propose l'aide visuelle après chaque défaite.
+- Nouveau haut fait « Je suis un grand garçon » (Chapitre I) : gagner le pont, la Fonderie et le Clocher sans aide visuelle, dans l'ordre et le mode qu'on veut ; chaque phase reste acquise.
+- Hauts faits : 5 « sans tel sort » (Fonderie, Clocher, Phare, égarés C3, souche C3) et « Coup double » (contres critiques 1/10/50) ; les « Pile… » par phase disparaissent.
+- Rien ne change à l'écran : ménage dans les coulisses (restes de code inutiles retirés, notes de travail remises à jour) pour que les prochains chantiers aillent plus vite.
+- Chapitre II, mort de l'Ancien de rouille : les pièces tombent de haut en bas (épaule et son tissu, bras, poing) ; plus rien ne reste suspendu, le tissu tombe en flottant et finit à plat au sol.
+- Sur téléphone en paysage, le décor de chaque combat va maintenant jusqu'aux bords de l'écran, sans rien rogner ; le boss peut déborder de l'arène dans le décor.
+- Les boss se lisent d'une seule pièce : plus de liserés aux jointures du Colosse, qui bouge aussi le haut du corps en arrivant ; la souche et le cerf du C3 sont plus clairs, et la souche sort d'un sol qui se fend et s'écarte.
+- Textes C2 : intro 2 et 3, défaite de la salle des reflets et carte de la cale réécrites (le phare guidait les navires, les pêcheurs ont tiré leurs barques, la cale est coincée sous le Phare).
+- Textes C3 : cinématiques d'intro et d'outro et cartes des 3 phases réécrites (la tour porte chance, les égarés suivent le chef, la souche veillait avant le village, le Sonneur chante ce que le village répète).

@@ -19,15 +19,8 @@ const RATK={
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
   roar:{hits:[{k:'fall',at:1.0}],cn:'bell',get name(){return _('Roar: the tower shakes','Cri : le Clocher tremble')}}
 };
-/* Difficile : variantes des 3 attaques de base (première vie, puis aussi en seconde vie). */
-const XB=PX-170,RAM2=3.25; /* XB : où le Colosse s'arrête derrière le Veilleur */
-const RATKH={
-  greatsword:{h:true,hits:[{k:'stab',at:.85},{k:'gs',at:1.95},{k:'gs',at:2.45},{k:'gs',at:2.95},{k:'blast',at:3.9}],cn:'plant',get name(){return _('Ram, combo and blast','Coup de bélier, combo et explosion')}},
-  avalanche:{h:true,hits:[{k:'bomb',at:3.3},{k:'bomb',at:4.0},{k:'bomb',at:4.35},{k:'bomb',at:5.05},{k:'bomb',at:5.4}],cn:'bat',get name(){return _('Ember bombs','Bombes de braise')}},
-  charge:{h:true,hits:[{k:'ram',at:1.0},{k:'stomp',at:2.05},{k:'ram',at:RAM2},{k:'geyser',at:4.6}],cn:'bell',get name(){return _('Charge, stomp, recharge and geyser','Charge, piétinement, recharge et geyser')}}
-};
-const BASE=['greatsword','avalanche','charge'],ALLK=BASE.concat(['whip','sword2','breath','claws','rocks','waves']),ALLKH=BASE.concat(['whip','sword2','breath','claws','rocks','waves','roar']);
-function allPool(){return DIFF.hard?ALLKH:ALLK}
+const BASE=['greatsword','avalanche','charge'],ALLK=BASE.concat(['whip','sword2','breath','claws','rocks','waves']);
+function allPool(){return ALLK}
 const ULT={
   rale:{get name(){return _("Death rattle","Râle d'agonie")},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
   fureur:{get name(){return _('Fury','Fureur')},off:4.6,pre:[{k:'blast',at:1.1,pre:true},{k:'blast',at:2.0},{k:'blast',at:2.9},{k:'blast',at:3.8}]},
@@ -70,28 +63,18 @@ function rPickFrom(pool){
   R.n=(k===R.last)?R.n+1:1;R.last=k;
   return k;
 }
-/* Difficile, seconde vie : attaques reprises des phases I et II Difficile (mêmes rythmes). */
-Object.assign(RATKH,{
+/* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »),
+   le cri de la rage « dernier », et la boule de feu qui conclut un sort à distance (FEU, rLaunch). */
+const RATKH={
   whip:{cn:'plant',gen(opts){
-    const four=opts&&opts.n===4,hits=four?[{k:'whip',at:.92},{k:'whip',at:1.52},{k:'whip',at:2.32},{k:'whip',at:2.92}]:[{k:'whip',at:.92},{k:'whip',at:1.52}];
+    const four=opts&&opts.n===4;
+    if(!four&&Math.random()<.5)return RATK.whip;
+    const hits=four?[{k:'whip',at:.92},{k:'whip',at:1.52},{k:'whip',at:2.32},{k:'whip',at:2.92}]:[{k:'whip',at:.92},{k:'whip',at:1.52}];
     dblTell(); /* alerte sonore comme en P1 (+ « !! » à l'écran) */
     return{hits,dbl:true,tn:hits.length,name:four?_('Four Throws','Quatre lancers'):_('Double Throw','Double lancer')};
   }},
-  sword2:{cn:'plant',gen(){
-    const hits=[{k:'gs',at:1.01},{k:'gs',at:1.64},{k:'gs',at:2.51}];
-    return{hits,hard3:true,name:_('Hammer combo','Combo de marteau')};
-  }},
-  breath:{cn:'bat',gen(){return{hits:[{k:'breath',at:.75}],hq:true}},get name(){return _('Flame breath','Souffle de flamme')}},
-  claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.15},{k:'claw',at:1.95},{k:'claw',at:2.3}],cn:'bell',get name(){return _('Claw flurry','Rafale de griffes')}},
-  waves:{hits:[{k:'wave',at:.95},{k:'wave',at:1.5},{k:'wave',at:1.85},{k:'wave',at:2.6},{k:'wave',at:2.95}],cn:'bat',get name(){return _('Wing barrage','Barrage d\'ailes')}},
-  rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.6},{k:'fire',at:2.2}],cn:'bat',get name(){return _('Stones and fireball','Pierres et boule de feu')}},
-  roar:{cn:'bell',gen(opts){
-    const hits=[];
-    if(opts&&opts.fixed){[1.0,1.7,2.4].forEach(t=>hits.push({k:'fall',at:t}))}
-    else{let tt=.95+rand(0,.15);for(let i=0;i<5;i++){hits.push({k:'fall',at:tt});tt+=rand(.55,.9)}}
-    return{hits,roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')};
-  }}
-});
+  roar:{cn:'bell',gen(){return{hits:[1.0,1.7,2.4].map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
+};
 /* temps de pose recalé : le coup actif tombe à « canon », la préparation est comprimée si le coup arrive plus tôt */
 function aq(a,kind,canon){
   const off=a.off||0,pt=a.pt,hs=a.hits.filter(h=>h.k===kind);
@@ -104,12 +87,6 @@ function aq(a,kind,canon){
   if(hit==null)return pt;
   const lead=Math.max(.3,hit-prev);
   return pt>=hit?canon+(pt-hit):canon-(hit-pt)*canon/lead;
-}
-function swq(a){ /* marteau en 3 coups (P1 Difficile) : coups recalés sur l'animation de base */
-  const off=a.off||0,pt=a.pt,B=a.hits.filter(h=>h.k==='gs').map(h=>h.at-off),C=[.75,1.4,2.05];
-  let pb=0,pc=0;
-  for(let i=0;i<B.length;i++){if(pt<B[i])return pc+(pt-pb)*(C[i]-pc)/(B[i]-pb);pb=B[i];pc=C[i]}
-  return pc+(pt-pb);
 }
 function rPick(){
   if(R.last===''){R.last='greatsword';R.n=1;return 'greatsword'}
@@ -125,29 +102,32 @@ function rUlt(lv){
     if(lv===55)return rLaunch('whip',{ult:'danse',lv:55,n:4});
     return rLaunch('waves',{ult:'dernier',lv:1,chain:['roar','charge'],fixed:true});
   }
-  const u=(R.healed?['rale','fureur','embrasement']:['rale'])[R.healed?Math.floor(Math.random()*3):0];
+  const u=(R.healed&&!DIFF.easy?['rale','fureur','embrasement']:['rale'])[R.healed&&!DIFF.easy?Math.floor(Math.random()*3):0];   /* Facile : le râle seul, un sort par série */
   if(lv===55)R.rage=Math.min(R.healed?3:2,Math.max(1,R.rage)+1); /* rage à 5 PV (Difficile) : un coup de queue de plus */
-  else if(lv===5&&u==='rale'&&R.stacked!==R.cycle){R.stacked=R.cycle;R.rage=Math.min(2,R.rage+1)}
+  else if(lv===5&&u==='rale'&&R.stacked!==R.cycle&&!(DIFF.easy&&R.rage)){   /* Facile : jamais de second coup de queue */R.stacked=R.cycle;R.rage=Math.min(2,R.rage+1)}
   else if(!R.rage)R.rage=1;
   rLaunch(rPickFrom(R.healed?allPool():BASE),{ult:u,lv});
 }
 function rNext(){
-  PF.n=PF.p=0;
+  PF.n=PF.p=0;LB.parfait.fin();
   if(R.bhp<=LB.BOSS_RULES.finalHp&&!R.u1)return rUlt(1);
   if(R.bhp<=DIFF.bd.rages3[0]&&!R.u5)return rUlt(5);
   if(DIFF.bd.rages3[1]&&R.u5&&!R.u55&&R.bhp<=DIFF.bd.rages3[1])return rUlt(55);
   rLaunch(rPick());
 }
 function rLaunch(kind,opts){
-  let d=(DIFF.hard&&RATKH[kind])||RATK[kind];if(d.gen)d=Object.assign({},d,d.gen(opts));
+  let d=(DIFF.hard&&R.healed&&RATKH[kind])||RATK[kind];if(d.gen)d=Object.assign({},d,d.gen(opts));
   const b=R.boss,u=opts&&opts.ult?ULT[opts.ult]:null,off=u?u.off:0,hits=[];
   if(u)u.pre.forEach(h=>hits.push({k:h.k,at:h.at,pre:!!h.pre,ok:null,done:false}));
-  /* Facile : grêle de braise réduite à 3 blocs, la charge ne finit pas par un geyser */
-  const src=DIFF.easy?(kind==='avalanche'?d.hits.slice(0,3):kind==='charge'?d.hits.slice(0,2):d.hits):d.hits;
+  /* Facile : séries raccourcies (DIFFS.easy.cut3 : grêle à 3 blocs, charge sans geyser, 2 ondes) */
+  const src=DIFF.cut3&&DIFF.cut3[kind]?d.hits.slice(0,DIFF.cut3[kind]):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
+  /* Difficile, seconde vie : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
+  const feu=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&FEU.p3.includes(kind)&&!R.feu&&Math.random()<FEU.p;if(!(opts&&(opts.ult||opts.carry)))R.feu=feu;
+  if(feu)hits.push({k:'fire',at:hits[hits.length-1].at+FEU.gap,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
-  R.atk={kind,h:!!d.h,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
+  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
   sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
@@ -159,18 +139,16 @@ function rMelt(x){
 function rResolve(h){
   const p=R.pl,a=R.atk;
   const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
-  h.ok=ok;if(h.k!=='bomb')sSpell(h.k);
-  const gx=heroFlip()?PX-116:GUARD[0];
-  const bi=h.k==='bomb'?a.hits.filter(x=>x.k==='bomb').indexOf(h):0;
-  const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:h.k==='bomb'?bombPos(bi)[0]:gx;
+  h.ok=ok;sSpell(h.k);
+  const gx=GUARD[0];
+  const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;
   if(h.k==='gs'||h.k==='stab'){anvil();forgeSparks(R,ok?gx:PX+20,ok?GUARD[1]:DECK-70,ok?16:10)}
-  if(h.k==='bomb'){const P=bombPos(bi);qBurst(P[0],P[1]-10,22,['#ffffff','#ffc15a','#ff7a2b']);R.shake=reduce?0:Math.max(R.shake,8);snd('bombe')}
   if(ok){
     R.blocks++;R.hitstop=(h.k==='gs'||h.k==='stab')?.04:.08;R.flash=.3;R.shake=Math.max(R.shake,reduce?0:5);
     qRing(gx,GUARD[1]);qBurst(gx,GUARD[1],26,['#bfeaff','#6fd3ff','#ffffff','#ffc15a']);
     
     sBlock();
-    if(stoppedPf(p,undefined,R))pfFx(gx,GUARD[1],DECK,[heroFlip()?PX-16:PX+16,DECK-80]);
+    if(stoppedPf(p,undefined,R))pfFx(gx,GUARD[1],DECK,[PX+16,DECK-80]);
     rMelt(px);
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{
@@ -201,7 +179,7 @@ function startFinale(){
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
   pendingLore=false;el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
-  Q=null;R=rNew();R.apercu=true;R.healed=!DIFF.easy;R.u1=true;R.bhp=0;BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
+  Q=null;R=rNew();R.apercu=true;R.healed=true;R.u1=true;R.bhp=0;BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
   startFinale();hud()}
 function rDamage(k,c){
   if(k==='bolt'){
@@ -209,12 +187,12 @@ function rDamage(k,c){
     R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();sOrbHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
-    tone(90,.6,'sawtooth',.14,-40);tone(1200,.3,'sine',.07,-600);
-    if(R.healed&&R.hornAt==null){R.hornAt=R.time;noise(.3,.22,5000,900);tone(900,.25,'square',.06,-600);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
+    snd('impact-lourd-c1',.9,{rate:.8});snd('tintement-c1',.5,{rate:1.8,layer:true});
+    if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
     if(R.bhp<=LB.BOSS_RULES.finalHp){
-      if(!R.healed&&!DIFF.easy){ /* Facile : pas de seconde vie, la vraie fin suit directement (la fausse fin est supprimée, 1er novembre) */
+      if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
-        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);noise(.6,.16,3200,500);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
+        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
         R.boss.s='heal';R.boss.t=0;say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
@@ -231,7 +209,7 @@ function rDamage(k,c){
      l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 48-p3-render.js). */
   const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : sur le marteau */
   if(k!=='bell'){qBurst(tg[0],tg[1],32,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);R.flash=.6;qRing(tg[0],tg[1])}else R.flash=Math.max(R.flash,.2);
-  if(k==='bell'){ringBell(.55);tone(70,.9,'sine',.12,-20)}
+  if(k==='bell'){ringBell(.55);snd('grondement-c1',.5,{layer:true})}
   else stoneHit();   /* contre du marteau (modèle) et de la chauve-souris : même recette de pierre */
   if(k!=='bell')qFlameBurst(tg[0],tg[1],1.2);
   if(R.bhp<=0){
@@ -245,13 +223,13 @@ function rCnStep(dt){
   const c=R.cn,b=R.boss,p=R.pl;c.t+=dt;
   const sp=R_CN[c.k];
   if(c.k==='bell'){
-    if(!c.d1&&c.t>=.1){c.d1=true;tone(1568,.5,'triangle',.06,0);tone(2093,.35,'sine',.035,0);tone(2637,.25,'sine',.02,0)}
+    if(!c.d1&&c.t>=.1){c.d1=true;snd('tintement-c1',.7,{rate:2})}
     if(!c.d2&&c.t>=sp.ring){c.d2=true;ringBell(.55);R.flash=.2}
   }
-  if(c.k==='plant'&&!c.pl&&c.t>=.3){c.pl=true;tone(160,.4,'sine',.1,-60);R.flash=.2}
+  if(c.k==='plant'&&!c.pl&&c.t>=.3){c.pl=true;snd('impact-lourd-c1',.7,{rate:.9});R.flash=.2}
   if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;snd('orbe',1,{rate:.85});R.flash=.2;const L=lant3();qRing(L[0],L[1])}
   if(c.k==='bolt'&&!c.rb&&c.t>=sp.ring){c.rb=true;ringBell(.32)}
-  if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;tone(55,.9,'sawtooth',.08,-15)}
+  if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;snd('grondement-c1',.9)}
   if(!c.hit&&c.t>=sp.hit){c.hit=true;rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
   if(c.t>=sp.end){R.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
@@ -261,7 +239,7 @@ function rBoss(dt){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
       const a=R.atk;a.t+=dt;a.pt=a.t-a.off;
-      for(const h of a.hits){if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
+      for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
       if(a.t>=a.end)rAtkEnd();
       break;}
     case 'cn':rCnStep(dt);break;
@@ -271,7 +249,7 @@ function rBoss(dt){
       if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
       if(t>=.9){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
-        while(R.bhp<1+n){R.bhp++;tone(260+R.bhp*55,.18,'triangle',.05,120)}
+        while(R.bhp<1+n){R.bhp++;snd('tintement-c1',.5,{rate:1+R.bhp*.12,layer:true})}
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
@@ -307,18 +285,6 @@ function chargeX(t){
   const e=es(clamp01((t-1.0)/.5));
   return PX+215+(BX-110-PX-215)*e;
 }
-function chargeXH(t){
-  if(t<.35)return BX-5*Math.sin(t*50);
-  if(t<1.0){const u=(t-.35)/.65;return BX+(PX+215-BX)*u*u}
-  if(t<1.45){const u=(t-1.0)/.45;return PX+215+(XB-PX-215)*(1-Math.pow(1-u,1.5))}
-  if(t<2.6)return XB;
-  if(t<2.95)return XB-5*Math.sin(t*50);
-  if(t<3.6){const u=(t-2.95)/.65;return XB+(BX-XB)*u*u}
-  return BX;
-}
-function heroFlip(){const a=R&&R.atk;if(!a||!a.h||a.kind!=='charge')return false;const q=a.t-(a.off||0);return q>=1.3&&q<3.45}
-function bombPos(i){return[PX+86+i*26,DECK-26]}
-function bombL(i){return .95+[0,.7,1.05,1.75,2.1][i]} /* rythme « 1 - 1 1 - 1 1 » (temps = .35 s), identique à la chute et à l'explosion */
 function rStep(dt){
   R.time+=dt;R.t+=dt;
   for(let i=R.sparks.length-1;i>=0;i--){const s=R.sparks[i];s.life-=dt;if(s.life<=0){R.sparks.splice(i,1);continue}s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}
@@ -330,7 +296,7 @@ function rStep(dt){
   for(let i=R.exps.length-1;i>=0;i--){R.exps[i].t+=dt;if(R.exps[i].t>.9)R.exps.splice(i,1)}
   R.shake=Math.max(0,R.shake-dt*45);R.flash=Math.max(0,R.flash-dt*2.2);R.hurt=Math.max(0,R.hurt-dt*1.6);R.recoil=Math.max(0,R.recoil-dt*3.5);
   if(R.endIn>0){R.endIn-=dt;if(R.endIn<=0){R.cardShown=true;rEnd()}}
-  if(R.atk&&R.atk.kind==='charge')R.bx=(R.atk.h?chargeXH:chargeX)(Math.max(0,R.atk.pt));
+  if(R.atk&&R.atk.kind==='charge')R.bx=chargeX(Math.max(0,R.atk.pt));
   else R.bx+=(BX-R.bx)*Math.min(1,dt*3);
   if(R.hitstop>0){R.hitstop-=dt;hud();return}
   if(R.mode==='finale'){rFinale(dt);hud();return}
@@ -366,16 +332,16 @@ function rFinale(dt){
   at(FIN.jet+.55,'ml',()=>{anvil();thud(1.3);boom(.5,.14)});   /* la masse retombe au sol et y reste */
   at(FIN.saut[0],'sa',()=>whoosh(.7,.1,false));
   FIN.coupe.forEach((T,i)=>at(T+.07,'c'+i,()=>{thud(1);roar(true)}));
-  at(FIN.charge,'ch',()=>tone(200,1,'sawtooth',.06,600));
+  at(FIN.charge,'ch',()=>snd('souffle-c1',.9,{rate:.8}));
   at(FIN.coup,'co',()=>{thud(1.8);painCry(2.0,.2)});
   for(let i=0;i<5;i++)at(FIN.coup+.2+i*.2,'e'+i,()=>{boom(.6+.1*i,.12+.03*i);if(i===1||i===4)roar(true)});
   at(FIN.chute,'cl',()=>{boom(1.1,.12);whoosh(1,.07,false)});
   at(FIN.chute+.55,'im',()=>{boom(1.2,.22)});
   at(FIN.chute+1.55,'im2',()=>thud(.8));
-  at(FIN.faisc,'fn',()=>{tone(520,.8,'sine',.05,200);noise(.4,.08,1200,400);say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
+  at(FIN.faisc,'fn',()=>{snd('souffle-c1',.6,{rate:1.1});snd('tintement-c1',.6,{rate:1.4,layer:true});say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
   at(FIN.pierre,'pi',()=>painCry(2.6,.12));
   at(FIN.glas,'gl',()=>snd('glas'));
-  [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{tone(n,1.6,'sine',.05,0);if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
+  [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
   if(t>=FIN.fin){R.mode='space';R.st=0;R.cardAt=FIN.carte;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
     R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */
