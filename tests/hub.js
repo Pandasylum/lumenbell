@@ -194,12 +194,12 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Musique Oui Non','Bruitages Oui Non','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music On Off','Sound effects On Off','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
+  const W=F?['Musique Oui Non','Bruitages Oui Non','Volume 25 % 50 % 75 % 100 %','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music On Off','Sound effects On Off','Volume 25 % 50 % 75 % 100 %','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.click('.hsrow[data-id=mus] [data-v=false]');await pg.click('.hsrow[data-id=snd] [data-v=false]');await pg.waitForTimeout(50);
   const K=await pg.evaluate(()=>({mus:localStorage.getItem('lb-mus'),snd:localStorage.getItem('lb-snd'),mo:localStorage.getItem('lb-pref-motion'),pr:[...document.querySelectorAll('.hsrow [aria-pressed=true]')].map(b=>b.dataset.v).join(' ')}));
-  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='false false',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
+  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='false false 1',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
   await pg.keyboard.press('Escape');await pg.waitForTimeout(50);check(await pg.evaluate(()=>document.getElementById('hset').hidden&&document.activeElement.id==='setBtn'),tag+' : Echap ferme les reglages');
   // dans les chapitres : son et musique relus
   await settle(ctx,()=>localStorage.getItem('lb-mus')==='0'&&localStorage.getItem('lb-snd')==='0',null,tag);
