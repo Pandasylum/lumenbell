@@ -88,4 +88,6 @@ Mesures d'octobre (bots, entrées) et recensement DA du 7 déc. : `docs/archive/
 - 19 déc. 2026 : pauses habitées des quatre boss et temps forts communs (`DYN_T`, `DYN`, 10-effects.js ; `DYN.pas`, `DYN.cam`, `DYN.braises` dans draw de 50-counters.js), décision docs/decisions/2026-12-19-c2-dynamique.md. Dessin seul, aucun timing changé. `RIPOSTE_FX.punch` ne joue plus que si le commun est coupé.
 - 19 déc. 2026 : Difficile ramené au rythme et aux combos du Normal, Facile de la Voix à un sort par série (tables `VX`, `SP`, `LAME`, `RAIN`, 38-spells.js ; `PHARE_DIFF`, `PHARE_COMBO`, 40-p3-logic.js ; `R_CNT.rest`, 12-update.js), décision docs/decisions/2026-12-19-c2-difficile-facile.md.
 - 19 déc. 2026 : creux des sorts (`DYN_T.creux`, `creux()` dans `DYN`, 10-effects.js ; `S.dynCreux` posé par le dessin de l'Ancien, 34-p2-boss.js), décision docs/decisions/2026-12-19-temps-morts-sorts.md.
+
+- 2026-12-20 : chute de l'Ancien (C2) : ordre haut en bas, bras d'un bloc (écarts de 0,06 s), lambeau de cape devenu pièce (OM.cape) qui tombe avec l'épaule. Pas de valeur de difficulté touchée.
 - 20 déc. 2026 : lueur des cloches gardée dans la pièce (`LIS2.glowIn`, 34-p2-boss.js), Ancien et Phare ; décision docs/decisions/2026-12-20-lissage-personnages.md.
