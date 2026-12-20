@@ -6,3 +6,4 @@
 - Piano d'essai de la planche : Splendid Grand (Akai, domaine public), pas utilisé ici.
 - Instruments absents de VCSL (cordes frottées, chœur, contrebasse) : orgue doux et pédale d'orgue les remplacent pour la nappe et la basse.
 - `musique_c1.py` : menu (66 BPM), P2 (112), P3 en 4 paliers (124/142/150/160) avec les notes exactes (recettes de l'export ; la P2 du fichier suit la même mélodie MLEAD3). Mélodie = harpe de folk + saxophone ténor (choix de Kevin, 20 déc.). Périodes identiques aux fichiers du jeu. Pas refaits : intro et outro (partition introuvable).
+- `cinematiques_c1.py` : intro (37 s) et outro (46,5 s) du C1, notes RELEVÉES À L'ANALYSE des mp3 (partition introuvable) : similarité des harmonies avec l'original 0,70 (intro) et 0,78 (outro) en moyenne. Approchées, à juger à l'oreille.
