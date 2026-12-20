@@ -50,10 +50,10 @@ function fatStep(dt){const p=S.pl,F=S.fat||(S.fat={t:0,rel:0}),max=fatMax(vdk())
   p.stam=clamp(1-F.t/max,0,1)}
 /* the dome warns when the hold has reached FATIGUE.warn of the max */
 const domeWarn=()=>S.phase===3&&S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
-/* opacity 0..1 of the dome of the held guard: no dome for a tap (released before GUARD_FX.dome.delay; the tap draws the block, 28-hero-draw.js), then it fades in; none once released */
+/* opacity 0..1 of the dome of the held guard: no dome for a tap (released before GUARD_FX.dome.delay; the tap draws the block, 18-hero-draw.js), then it fades in; none once released */
 function domeAlpha(){return S.phase===3&&S.holding&&S.domeT0!=null?LB.domeAlpha(gt-S.domeT0):0}
 /* gauge of the action button (decision of 8 Nov 2026, drawn in code, no asset, no text): shown in phase III as soon as the hold is available; fills while the dome
-   is held (domeAlpha), pulses while the first beam waits for the hold (S.learn.th, Easy and Normal). Look: WARD_RING (40-boss-drowned-beacon.js). */
+   is held (domeAlpha), pulses while the first beam waits for the hold (S.learn.th, Easy and Normal). Look: WARD_RING (40-p3-logic.js). */
 let wardRingEl=null,wardRingBar=null;
 function wardRing(){
   const w=$('ward');if(!w)return;
@@ -87,7 +87,7 @@ function success(th,perfect){
    LB.parfait.arret(HX+16+Math.cos(a)*r,GY-80+Math.sin(a)*r,GY,!!perfect,th.pat.perf===th.pat.ns)}
   // glas (final assault of phase II): a blocked echo is sent back at the Elder; a glas is countered when all its echoes are blocked (S.glasN: total, not a series)
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
-  if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (46-water-fx.js), l'arc du héros reste celui de la phase III
+  if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (52-fx.js), l'arc du héros reste celui de la phase III
   if(ph===1){burst(HX+55,GY-80,perfect?26:14,perfect?'#f2fffb':'#8fe8d8',perfect?7:5,.5);play('block',perfect);MUSIC.fx('clank')}
   else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
   else{   // phase III, a tap: an arc of light turned towards the threat, sparks where it hits (drawHero); the dry snap; the onomatopoeia is unchanged

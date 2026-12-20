@@ -1,7 +1,7 @@
 /* Phase III · forme I (combat du Phare) : dessin des maquettes « c2-combats » (P3 · le Phare, retouches du 28/11) et « A18 » (décor).
    Le code de dessin est celui des maquettes, repris tel quel (lignes copiées, noms inchangés) ; le jeu garde ses règles, ses temps et ses poses.
    Tout ce qui ne bouge pas est pré-calculé une fois (ciel, mer, plancher, bâton, pièces, chaînes, racines, fenêtres), au premier appel (DA3()).
-   Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (41-beacon-da-game.js). */
+   Repère de maquette : sol G = 424, tour en TX = 686 ; le jeu décale le tout (43-p3-da-game.js). */
 const DA3=(()=>{let L=null;const TR=LB.mem.tracker();const bati=()=>{
 const nouvCalque=()=>TR.add(document.createElement('canvas'));   // un seul point de création des calques de cette phase (suivis : LB.mem les libère)
 /* >>> en-tête de la maquette (M3) */

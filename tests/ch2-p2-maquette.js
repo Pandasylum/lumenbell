@@ -1,5 +1,5 @@
 // Chapitre II, phase II (l'Ancien de Rouille) : lot 3b, sorts, ripostes et contres de rage de la maquette (docs/decisions/2026-11-30-c2-p2-maquette.md).
-// 1. aucun calque ajouté (nombre de createElement('canvas') du dist = 10 pour la phase II ; +1 depuis le lot P3 forme I : le point de création unique de 41-beacon-da.js ; +1 depuis le lot P3 forme II : celui de 43-sans-fond-da.js, soit 12) ;
+// 1. aucun calque ajouté (nombre de createElement('canvas') du dist = 10 pour la phase II ; +1 depuis le lot P3 forme I : le point de création unique de 42-p3-da.js ; +1 depuis le lot P3 forme II : celui de 45-p3-form2-da.js, soit 12) ;
 // 2. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; chargeFx / apotheoseFx réutilisés ;
 // 3. chaque riposte (harpon, onde, double onde, combo de l'ancre) et le contre de rage (nuage de rouille) se dessinent sans erreur, frappent à l'instant
 //    du jeu (hitAt) : S.kingHitT = début du contre + hitAt, et la durée du contre n'a pas changé ;

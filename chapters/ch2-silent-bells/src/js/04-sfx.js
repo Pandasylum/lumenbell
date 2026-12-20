@@ -22,7 +22,7 @@ const sfx={
   ko(){tone(110,2,'sine',.3,null,null,40);noise(1.4,.25,'lowpass',900,1,null,null,100)},
   win(){[523,659,784,1046].forEach((f,i)=>tone(f,1.2,'sine',.12,null,LB.audio.ctx?LB.audio.now()+i*.12:0))}
 };
-/* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (Earshot, LB.audio.play), sur le modèle du Chapitre I (04-audio-sfx.js du C1) ----------
+/* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (Earshot, LB.audio.play), sur le modèle du Chapitre I (04-sfx.js du C1) ----------
    SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
    SND_PERFECT : couche ajoutée au blocage / à l'esquive parfaits. SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
    SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
