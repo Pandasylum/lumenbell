@@ -124,6 +124,7 @@ jobs:
           public class MainActivity extends BridgeActivity {
             @Override public void onCreate(Bundle b) {
               super.onCreate(b);
+              setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
               // Musique du hub sans geste, localStorage actif (progression des chapitres).
               android.webkit.WebSettings ws = getBridge().getWebView().getSettings();
               ws.setMediaPlaybackRequiresUserGesture(false);
@@ -137,7 +138,7 @@ jobs:
             }
             @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hide(); }
             @Override public void onPause() { super.onPause(); try { getBridge().getWebView().onPause(); getBridge().getWebView().pauseTimers(); } catch (Exception e) {} }
-            @Override public void onResume() { super.onResume(); try { getBridge().getWebView().onResume(); getBridge().getWebView().resumeTimers(); } catch (Exception e) {} }
+            @Override public void onResume() { super.onResume(); setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE); try { getBridge().getWebView().onResume(); getBridge().getWebView().resumeTimers(); } catch (Exception e) {} }
             private void hide() {
               WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
               c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
