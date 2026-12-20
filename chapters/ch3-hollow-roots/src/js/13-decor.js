@@ -24,7 +24,8 @@ const DV_T={
   sway:[[.37,.29,4.6,2.2],[.43,.31,6.4,2.8]],lianes:[[150,0,210],[566,0,150],[826,0,120],[330,0,96],[42,0,250]],
   owl:{x:203,y:163,blink:4.3,turn:.23,out:1.5,away:6.5,back:1.4},
   herbe:{f:1.1,amp:.16},mare:{n:4,v:7},luc:1,feuilles:7,pous:30,
-  berceuse:1.8,pas:.45,cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76]},
+  berceuse:1.8,pas:.45,cort:{n:4,v:.02,y0:452,s0:.3,ds:.0095,lane:[.3,.62,.45,.76],box:[-80,-132,68,16]},   /* box : rectangle du villageois à l'échelle 1 (x0, y0, x1, y1 ; aura comprise) */
+
   ph:{1:{vent:1,brume:1,feuilles:1,nuage:1},2:{vent:1.7,brume:1.35,feuilles:2.2,nuage:1.5},3:{vent:1.3,brume:1.6,feuilles:1.4,nuage:1.9}},
   voile:[[700,392,680,250,.62,5],[560,270,380,400,.5,-4],[500,330,300,300,.4,3],[830,430,560,150,.5,7],[690,476,820,96,.5,-6],[640,452,560,70,.4,4]]};   /* phase III : brume pâle levée derrière la souche et le cerf, pour qu'ils se détachent (x, y, largeur, hauteur, opacité, dérive en px) */
 const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(q=>g.addColorStop(q[0],q[1]));return g};
@@ -303,11 +304,16 @@ function oiseaux(c,K,t,col){const tt=t%K.every;if(tt>=K.dur)return;const k=tt/K.
   for(let i=0;i<K.n;i++){const x=bx-dir*(i*13+(i%2)*5),y=by+((i*7)%11-5)*1.6+Math.sin(t*1.3+i)*2,z=K.size*(.8+(i%3)*.15),a=.25+.5*Math.sin(t*K.flap+i*1.7);
     c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.1,x,y);c.quadraticCurveTo(x+z*.4,y-z*.1,x+z,y-z*a);c.stroke()}}
 let vOff=null,vCtx=null;
-function cortege(c,t){const C=DV_T.cort;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}
+/* chaque villageois est peint déjà retourné dans son tampon, et seul le rectangle qui le contient (DV_T.cort.box, à l'échelle s) est effacé, teinté et posé :
+   même image, sans copie retournée de tout le tampon */
+let vBox=[0,0,240,240];
+function cortege(c,t){const C=DV_T.cort,X=C.box;if(!vOff){vOff=document.createElement('canvas');vOff.width=240;vOff.height=240;vCtx=vOff.getContext('2d')}
   for(let i=0;i<C.n;i++){const u=((t*C.v+i/C.n)%1),y=C.y0+(GY+2-C.y0)*u,s=C.s0+C.ds*(y-GY),v=(y-GY)/(C.y0-GY),a=gx(300,y),b=gx(600,y),x=a+(b-a)*C.lane[i%C.lane.length];
-    vCtx.setTransform(1,0,0,1,0,0);vCtx.clearRect(0,0,240,240);vCtx.save();vCtx.translate(120,220);villageois(vCtx,0,0,s,t+i*2,{ph:t*4+i*1.3,k:i});vCtx.restore();
-    vCtx.globalCompositeOperation='source-atop';vCtx.fillStyle='rgba(56,84,68,'+(.62*(1-clp(v,0,1)))+')';vCtx.fillRect(0,0,240,240);vCtx.globalCompositeOperation='source-over';
-    c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*7);c.translate(x,y);c.scale(-1,1);c.drawImage(vOff,-120,-220);c.restore()}}
+    const x0=Math.max(0,Math.floor(120-X[2]*s)-2),x1=Math.min(240,Math.ceil(120-X[0]*s)+2),y0=Math.max(0,Math.floor(220+X[1]*s)-2),y1=Math.min(240,Math.ceil(220+X[3]*s)+2),bw=x1-x0,bh=y1-y0;
+    vCtx.setTransform(1,0,0,1,0,0);vCtx.clearRect(vBox[0],vBox[1],vBox[2],vBox[3]);vCtx.clearRect(x0,y0,bw,bh);vBox=[x0,y0,bw,bh];
+    vCtx.save();vCtx.translate(120,220);vCtx.scale(-1,1);villageois(vCtx,0,0,s,t+i*2,{ph:t*4+i*1.3,k:i});vCtx.restore();
+    vCtx.globalCompositeOperation='source-atop';vCtx.fillStyle='rgba(56,84,68,'+(.62*(1-clp(v,0,1)))+')';vCtx.fillRect(x0,y0,bw,bh);vCtx.globalCompositeOperation='source-over';
+    c.save();c.globalAlpha=Math.min(1,u*6,(1-u)*7);c.translate(x,y);c.drawImage(vOff,x0,y0,bw,bh,x0-120,y0-220,bw,bh);c.restore()}}
 const TUFTS=(()=>{const r=rn(611),V=[];[[118,470],[340,492],[540,500],[610,462],[820,506],[468,448],[172,446],[700,524],[400,528],[868,478]].forEach(([x,y])=>V.push({x,y,n:5+(r()*3|0),ph:r()*6,k:.8+r()*.5}));return V})();
 const CANDLES=[[872,452],[896,446],[921,449],[944,455],[858,466],[934,470],[905,462]],HOLLOW=[910,436];
 
