@@ -8,3 +8,5 @@ Validé par Kevin (« on est bon, à garder pour le futur »). Planche : docs/pl
 - Aucune autre couleur ni effet modifié (contrôle pixel à pixel hors des tours).
 - Touchés : outro C1 (plans 3 et 4), fin de la P3 C1 (plan large). Non touchés : statue, ailes, marteau, Clocher de l'outro, tout le C2.
 - À venir : brancher les Flèches de l'épilogue C2 et la tour du nord du C3 sur `LB.da.fleche` quand Kevin tranchera l'harmonisation.
+
+Précision de Kevin (21 déc., 21 h 46) : la fenêtre du clocher est grise si la tour est éteinte, colorée si elle est allumée. La baie sombre des Flèches est à revoir au lot des cinématiques de la refonte, planche avant / après d'abord.
