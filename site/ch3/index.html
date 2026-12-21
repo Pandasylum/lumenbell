@@ -6185,7 +6185,8 @@ function down(){
   if(!LB.hero.press(S.pl,'block',gt))return;
   S.held=true;S.pressT=gt;S.pl.used=false}
 function up(){
-  $('ward').classList.remove('down');LB.hero.release(S.pl);
+  $('ward').classList.remove('down');if(!S.pl)return;   
+  LB.hero.release(S.pl);
   const was=S.held;S.held=false;
   if(S.tired){S.tired=false;return}
   if(was&&S.mode==='play'&&!S.paused)releaseEvent(gt-S.pressT)}
