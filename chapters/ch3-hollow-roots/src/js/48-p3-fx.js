@@ -84,7 +84,7 @@ const FEET=B3.LEGS;
 function gallop(ph,amp){const f={};[['fn',0],['ff',.5],['hn',.25],['hf',.75]].forEach(([k,o])=>{const a=(ph+o)*TAU,b=FEET[k].foot;f[k]=[b[0]+Math.sin(a)*amp,b[1]-Math.max(0,Math.cos(a))*amp*.9]});return f}
 /* le cerf : les blessures déjà reçues (poitrail ouvert, ramure fleurie puis brisée) s'ajoutent à la pose, sauf dans les rages et l'ultime qui les jouent eux-mêmes */
 function stag(c,o){o=DY3.cerf(o);if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
-    o=Object.assign({},o,{pal:Math.max(o.pal||2,p4?4:p3?3:2),bloom:Math.max(o.bloom||0,p3?1:0),open:Math.max(o.open||0,p3?1:0),grow:Math.max(o.grow||0,p4?1:0),trail:Math.max(o.trail||0,p4?.6:0),antN:o.antN||(p4?ANT_REST:null)})}
+    o=Object.assign({},o,{pal:Math.max(o.pal||2,p4?4:p3?3:2),bloom:Math.max(o.bloom||0,p3?1:0)*(o.bloomK==null?1:o.bloomK),open:Math.max(o.open||0,p3?1:0),grow:Math.max(o.grow||0,p4?1:0),trail:Math.max(o.trail||0,p4?.6:0),antN:o.antN||(p4?ANT_REST:null)})}
   drawStag(c,stagPose(o))}
 
 /* ===================== combos : outils communs ===================== */
@@ -92,7 +92,7 @@ function stag(c,o){o=DY3.cerf(o);if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p
 const BALL=[VX+DOME+14,GYW-82];
 function releaseFx(c,lt,holds,own){holds.forEach(([a,b])=>{if(own!==1){vortex(c,lt,'g'+own+b,{mat:own,N:30,seed:b*10|0,a,b});return}
   /* porteur : les flammes de sa bougie sont attirées et se condensent en petite boule de feu devant le Veilleur ; relâcher = elle éclate en braises (planche c3-vortex-relachers, 21 déc. 2026) */
-  vortex(c,lt,'pf'+b,{mat:'flame',N:12,seed:b*10|0,a,b,soft:1,birth:i=>a+.05+i*.03,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;
+  vortex(c,lt,'pf'+b,{mat:'flame',N:12,seed:b*10|0,a,b,soft:1,small:1,birth:i=>a+.05+i*.03,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;
     const x=lerp(PORT.x0,SHIELD[0]+34,pg(Math.min(t,st.res==='ok'&&st.rt!=null?st.rt:b),b-PORT.walk,b)),R=V.rr[i];return[x-22*PORT.s+(R[0]-.5)*10,GYW-64+(R[1]-.5)*12-Math.sin(t*9+i)*2,R[2]*6,2.2+R[3]*1.4,1]}})})}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 /* ===================== contre fantastique (rendu du C1 : orage, foudre bleu-blanc, sol fendu en étoile, onde) ===================== */
@@ -239,8 +239,9 @@ function bramble(c,u,T,sq,bare){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{cons
    Issues : relâcher dans la fenêtre = la boule éclate, le sort est dissipé (pas de renvoi au boss) ; trop tôt = le vortex se défait, la boule éclate sur lui ;
    pas tenu = le sort suit son chemin et frappe ; trop tard ou fatigue = la boule retombe sur le dôme qui cède (LB.domeCrush, 28-p1-render.js). Aucun repère sur le Veilleur ni sa lanterne.
    VT : durées et mesures du dessin (s, px) : inn = entrée d'un élément dans la spirale, spin = tours par seconde, R0 / Rs / Rr = rayons de départ, rb = rayon de la boule,
+   rb = grosse boule des tenir qui absorbent les éléments (lisible) ; sm = échelle des petits vortex des renvois d'ennemis (porteurs : o.small) ;
    full = tassement de la boule pleine, tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
-const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,full:.08,tot:.24,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
+const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:.24,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
 const HB=[VX+18,GYW-80];   /* là où le sort touche le Veilleur */
 const VMAT={
   thorn:{cols:['#c9bd94','#22200f','#a89a6e','#3a3320'],sh:'tri',core:'#22200f',mid:'#3a3320',sz:8},
@@ -252,7 +253,7 @@ const VMAT={
   dust:{cols:['#8a7f61','#5a4630','#b8ac84'],sh:'dot',core:'#3a2f1e',mid:'#5a4630',sz:6},
   flame:{cols:['#ffd070','#ff9a35','#ffe08a'],sh:'flame',core:'#3a1a08',mid:'#a2481a',sz:5},   /* porteurs : les flammes des bougies (planche c3-vortex-relachers) */
   petal:{cols:['#ece08c','#d8a85a','#f2e8b0'],sh:'leaf',core:'#4a3a18',mid:'#8a7a38',sz:6}};   /* charge fleurie : les fleurs semées par ses sabots */
-let VXS=[];   /* tenues de la scène en cours (posées par layers) : {b, ch, res, rt} en secondes depuis le départ de la scène */
+let VXS=[],VK=1;   /* VK : échelle du vortex en cours (1, ou VT.sm pour un renvoi d'ennemi) */   /* tenues de la scène en cours (posées par layers) : {b, ch, res, rt} en secondes depuis le départ de la scène */
 const vstOf=b=>VXS.find(h=>Math.abs(h.b-b)<.03)||null;
 /* fin de l'objet du sort (ronce, branche) : cassé net au bon relâcher, il frappe sinon */
 const vEnd=st=>!st||!st.res?99:st.res==='tot'?st.rt+VT.tot:st.res==='tard'?st.rt+VT.tard:st.rt;
@@ -261,11 +262,8 @@ function vchip(c,M,i,x,y,s,rot,al){if(al<=0)return;const col=M.cols[i%M.cols.len
   if(sh==='leaf')leaf(c,x,y,s,rot,col);else if(sh==='fly')firefly(c,x,y,1);else if(sh==='flame')flammeA(c,x,y+s*.9,s*.9,s*3,Math.sin(rot*3)*.25,rot*2+i,1);
   else{c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();if(sh==='dot')c.arc(0,0,s*.5,0,TAU);else{c.moveTo(-s,s*.5);c.lineTo(s*1.2,0);c.lineTo(-s,-s*.5)}c.fill()}
   c.restore()}
-/* la boule : aplat sombre du matériau, teinte moyenne côté lanterne, liseré clair, fentes quand elle est pleine */
-function vball(c,M,x,y,r,cr,seed){if(r<1)return;if(M.core){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=M.core;c.fill();c.clip();c.fillStyle=M.mid;c.beginPath();c.arc(x-r*.45,y-r*.32,r*.78,0,TAU);c.fill();c.restore();
-  c.strokeStyle=DEC.RIM(.6);c.lineWidth=1.5;c.beginPath();c.arc(x,y,r,Math.PI*.62,Math.PI*1.6);c.stroke()}
-  if(cr>0){const q=rnd(seed||3);c.strokeStyle=M.cols[0];c.lineWidth=1.6;c.lineCap='round';
-    for(let k=0;k<6;k++){let a=k*1.05+q()*.5,px=x+Math.cos(a)*r*.15,py=y+Math.sin(a)*r*.15;c.beginPath();c.moveTo(px,py);for(let s=0;s<3;s++){a+=(q()-.5)*.9;const L=r*.32*cr;px+=Math.cos(a)*L;py+=Math.sin(a)*L;c.lineTo(px,py)}c.stroke()}}}
+/* la boule : le noyau commun (26-fx.js, NOY), fait de la matière du sort ; fentes quand elle est pleine */
+function vball(c,m,x,y,r,cr,seed,lt){noyau(c,m,x,y,r,{seed,time:lt,gy:GYW});noyauDessus(c,m,x,y,r,cr,seed)}
 /* tirages fixes de chaque tenue (clé : scène, difficulté, tenue) ; tb = naissance de chaque élément, te = au-delà, il n'est plus aspiré (rafale déjà passée) */
 const VC={};
 function vset(key,o){const k=key+'|'+S.dk;let V=VC[k];if(V)return V;const r=rnd(o.seed|0),M=VMAT[o.mat]||VMAT.dust;V=VC[k]={r:[],rr:[],sz:[],tb:[],te:o.te?[]:null};
@@ -277,7 +275,7 @@ const vInn=(o,st)=>Math.max(.12,Math.min(VT.inn,o.b-vAct()-st.ch));
 function vk(o,st,t){if(!st||st.ch==null||t<st.ch)return 0;if(st.rt!=null)t=Math.min(t,st.rt);return pg(t,o.a,o.b-vAct())*ez(pg(t,st.ch,st.ch+vInn(o,st)))}
 function vballC(o,t){const f=o.b-vAct(),full=t>=f;return{C:full?[BALL[0]+Math.sin(t*70)*1.6,BALL[1]+Math.cos(t*83)*1.1]:BALL,sc:1-.14*ez(pg(t,f,f+VT.full)),cr:full?.45+.55*pg(t,f,o.b+vGrace()):0,full}}
 function vpos(V,N,i,t,k,C,sc){const q=sm(cl((k-(i/N)*.5)/.5)),   /* chaque élément se range à son tour ; le dernier pile quand la fenêtre s'ouvre (boule pleine = on peut relâcher, jamais avant) */
-  rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr,R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
+  rr=VT.rb*VK*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=(VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr)*(VK<1?.65:1),R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
   return[C[0]+Math.cos(an)*R_,C[1]+Math.sin(an)*R_*.8,q,an]}
 /* position d'un élément avant l'issue : son chemin naturel (o.nat), aspiré par le vortex pendant le tenir ; sans chemin, il n'existe que dans le vortex */
 function vposA(o,V,st,i,t){const n=o.nat?o.nat(i,t,V):null;if(t<V.tb[i])return null;if(!st||st.ch==null||t<st.ch)return n;
@@ -286,14 +284,15 @@ function vposA(o,V,st,i,t){const n=o.nat?o.nat(i,t,V):null;if(t<V.tb[i])return n
   if(!n)return[v[0],v[1],v[3]*2,s*.8,1];
   return[lerp(n[0],v[0],w),lerp(n[1],v[1],w),lerp(n[2],v[3]*2+i,w),lerp(n[3],s*(1-.25*v[2]),w),lerp(n[4],1,w)]}
 /* une tenue : o = {mat, N, seed, a, b, birth(i), nat(i,t,V), te(i)} ; renvoie son état (vstOf) */
-function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;const V=vset(key,o),M=VMAT[o.mat]||VMAT.dust,N=o.N,res=st&&st.res,d=res?lt-st.rt:-1;
+function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;VK=o.small?VT.sm:1;const V=vset(key,o),M=VMAT[o.mat]||VMAT.dust,N=o.N,res=st&&st.res,d=res?lt-st.rt:-1;
   if(!res){/* avant l'issue */
-    const k=vk(o,st,lt),on=!!st&&st.ch!=null&&lt>=st.ch,B=vballC(o,lt);if(on&&k>0)vball(c,M,B.C[0],B.C[1],VT.rb*B.sc*(.3+.7*k),0);
+    const k=vk(o,st,lt),on=!!st&&st.ch!=null&&lt>=st.ch,B=vballC(o,lt);
+    const rk=VT.rb*VK*B.sc*(.3+.7*k);if(on&&k>0)vball(c,o.mat,B.C[0],B.C[1],rk,0,o.seed,lt);   /* le cœur mat, puis les éléments rangés par-dessus : la boule se lit faite d'eux */
     for(let i=0;i<N;i++){const p=vposA(o,V,st,i,lt);if(p)vchip(c,M,i,p[0],p[1],p[3],p[2],p[4])}
-    if(on&&B.full)vball(c,{cols:M.cols},B.C[0],B.C[1],VT.rb*B.sc,B.cr,o.seed);
+    if(on&&k>0)noyauDessus(c,o.mat,B.C[0],B.C[1],rk,B.full?B.cr:0,o.seed);
     return st}
   if(d>1)return st;
-  const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=VT.rb*B0.sc*(.3+.7*k0),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
+  const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=VT.rb*VK*B0.sc*(.3+.7*k0),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
   for(let i=0;i<N;i++){const p=vposA(o,V,st,i,t0),rv=q(),ra=q();if(!p)continue;
     if(res==='ok'){const a=Math.atan2(p[1]-HB[1],p[0]-HB[0])+(ra-.5)*1.4,v=260+rv*300;   /* dissipé : les éléments partent loin du Veilleur, jamais sur lui */
       vchip(c,M,i,p[0]+Math.cos(a)*v*d,p[1]+Math.sin(a)*v*d*.8+380*d*d,p[3],p[2]+d*9*(rv-.5),1-pg(d,.45,.9))}
@@ -304,8 +303,8 @@ function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;const
     else{const a=-Math.PI*.5+(ra-.5)*3.4,v=140+rv*200;vchip(c,M,i,p[0]+Math.cos(a)*v*d,p[1]+Math.sin(a)*v*d+420*d*d,p[3],p[2]+d*8,1-pg(d,.3,.6))}}
   /* la boule elle-même */
   if(st.ch!=null){const cs=[M.core,M.mid,M.cols[0]];if(res==='ok')shards(c,BALL[0],BALL[1],d,16,cs,320,o.seed|0,-.45,2.2);
-    else if(res==='tot'){if(d<VT.tot){const u=sm(d/VT.tot);vball(c,M,lerp(BALL[0],HB[0],u),lerp(BALL[1],HB[1],u),r0*(1-u*.5),0)}else shards(c,HB[0],HB[1],d-VT.tot,16,cs,260,o.seed|0)}
-    else if(res==='tard'){if(d<VT.tard){const u=sm(d/VT.tard);vball(c,M,lerp(BALL[0],dm[0],u),lerp(BALL[1],dm[1],u),r0,B0.cr,o.seed)}else shards(c,dm[0],dm[1],d-VT.tard,18,cs,260,o.seed|0)}}
+    else if(res==='tot'){if(d<VT.tot){const u=sm(d/VT.tot);vball(c,o.mat,lerp(BALL[0],HB[0],u),lerp(BALL[1],HB[1],u),r0*(1-u*.5),0,o.seed,lt)}else shards(c,HB[0],HB[1],d-VT.tot,16,cs,260,o.seed|0)}
+    else if(res==='tard'){if(d<VT.tard){const u=sm(d/VT.tard);vball(c,o.mat,lerp(BALL[0],dm[0],u),lerp(BALL[1],dm[1],u),r0,B0.cr,o.seed,lt)}else shards(c,dm[0],dm[1],d-VT.tard,18,cs,260,o.seed|0)}}
   if(res==='none'&&o.nat&&!o.soft)shards(c,HB[0],HB[1],d,18,[M.core,M.mid].concat(M.cols),240,(o.seed|0)+3);
   return st}
 
@@ -491,14 +490,17 @@ reg('chg',5.6,(c,lt,T)=>{
       ph=lt<b?run*5:(lt-b-.9)*1.6;amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0}});
   const steps=[];Q.C.forEach(([a,b],j)=>{for(let i=0;i<7;i++){const tt=a+.1+i*.16;steps.push([tt,lerp(j?CX-180:CX-60,CX-232-60,ei(pg(tt,a,b)))+(i%2?10:-8),i])}});
   frame(c,T,{shell:1,debris:99,under:c=>{armDown(c,1);steps.forEach(([tt,fx,i])=>{if(lt<tt)return;const wl=pg(lt,tt+1.6,tt+2.6),near=Math.abs(fx-(CX-292))<14&&i===6;if(near&&Q.f.some(f=>lt>f))return;blossom(c,fx,CY+2-(i%3)*3,(4+ez(Math.min(1,(lt-tt)/.2))*3)*(near?1+Q.f.reduce((s,f)=>s+pg(lt,f-.6,f)*.8,0):1),1-wl*.6)})},
-    hero:heroCombo(lt,Q.f,H_),shake:Q.C.reduce((s,[a,b])=>s+bump(lt,b-.02,b,b+.3)*5,0),boss:c=>stag(c,{t:T,x,pal:3,bloom:1,pitch:-.06*low+pitch,neck:-.9*low,head:-.45*low,feet:amp>0?gallop(ph,amp):feet}),
+    hero:heroCombo(lt,Q.f,H_),shake:Q.C.reduce((s,[a,b])=>s+bump(lt,b-.02,b,b+.3)*5,0),boss:c=>stag(c,{t:T,x,pal:3,bloom:1,bloomK:chgBloom(lt,H_),pitch:-.06*low+pitch,neck:-.9*low,head:-.45*low,feet:amp>0?gallop(ph,amp):feet}),
     over:c=>{if(low>.3)petals(c,T*1.4,0,.5,[x-170,CY-330],0);Q.f.forEach(f=>{const d=lt-f;if(d>=0&&d<.7){const r=rnd(f*9|0);for(let i=0;i<30;i++){const a=r()*TAU,rr=10+r()*80*Math.min(1,d*3),px=lerp(CX-292,SHIELD[0]+12,Math.min(1,d*3))+Math.cos(a)*rr*.5,py=lerp(CY-12,SHIELD[1],Math.min(1,d*3))+Math.sin(a)*rr*.4;c.fillStyle='rgba(236,224,140,'+(1-d/.7)+')';c.beginPath();c.arc(px,py,2.4,0,TAU);c.fill()}}});
-      hitFx(c,lt,Q.f,97);chargeVortex(c,lt,Q,H_,steps)}})});
+      hitFx(c,lt,Q.f,97);chargeVortex(c,lt,Q,H_,[x-170+60*(1-low),CY-330-40*(1-low)])}})});
 
-/* la charge fleurie : les fleurs semées par ses sabots se lèvent en pétales, sont happées devant le Veilleur et forment la boule de floraison contre laquelle il se brise (planche c3-vortex-relachers, option B) */
-function chargeVortex(c,lt,Q,H_,steps){H_.forEach(([a,b],j)=>{const sj=steps.slice(j*7,j*7+7);
-  vortex(c,lt,'chgp'+j,{mat:'petal',N:14,seed:21+j,a,b,soft:1,birth:i=>sj[i%7][0]+.1,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;const s=sj[i%7],R=V.rr[i];
-    return[s[1]+(R[0]-.5)*14,CY-2-(s[2]%3)*3-R[1]*10,R[2]*6,3+R[3]*2,1]}})})}
+/* la charge fleurie : les fleurs de sa ramure sont arrachées en pétales, happées devant le Veilleur et forment la grosse boule de floraison contre laquelle il se brise
+   (Kevin, 21 déc. 2026 : grosse boule pour la lisibilité ; planche c3-vortex-da). hd = la tête du cerf à l'instant (fleurs de la ramure) */
+function chargeVortex(c,lt,Q,H_,hd){H_.forEach(([a,b],j)=>{
+  vortex(c,lt,'chgp'+j,{mat:'petal',N:24,seed:21+j,a,b,soft:1,birth:()=>a,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;const R=V.rr[i];
+    return[hd[0]+(R[0]-.5)*120,hd[1]+(R[1]-.5)*70,R[2]*6,3+R[3]*2,1]}})})}
+/* part de la floraison de la ramure déjà happée (la ramure se dégarnit pendant le tenir, refleurit après) */
+const chgBloom=(lt,H_)=>1-.85*H_.reduce((m,[a,b])=>{const st=vstOf(b);if(!st||st.ch==null)return m;return Math.max(m,ez(pg(lt,st.ch,b-vAct()))*(1-sm(pg(lt,b+1,b+2.5))))},0);
 
 /* --- forme II · 4 : Brame de la forêt (tenir, relâche piégée ; deux silences en Difficile) --- */
 const MOUTH=[CX-218,CY-232];

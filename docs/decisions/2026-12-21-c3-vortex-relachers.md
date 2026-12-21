@@ -7,3 +7,9 @@ Décision de Kevin (planche `docs/planches/c3-vortex-relachers.html` validée) :
 - Cerf, charge fleurie : option B. Les fleurs semées par ses sabots se lèvent en pétales, forment la boule de floraison contre laquelle il se brise (matière `petal`, `chargeVortex`). Le geste (tenir puis relâcher) ne change pas.
 - Écart à la planche : la boule de la phase II est une couronne de ronces, pas une boule de fer ; ses éléments sont donc des brins de ronce (pas de rouille).
 - Non repris : les tenir de rage du cerf gardent la poussière (matière `dust`), à trancher avec Kevin.
+
+## Reprise dans la DA du C1 (21 déc. 2026, planche `docs/planches/c3-vortex-da.html` v3 validée)
+Kevin : boule « trop grosse et trop moche ». Remplace les points ci-dessus sur le dessin de la boule et la charge du cerf.
+- Une seule boule pour tout le C3 : cœur mat à 4 tons (`noyau`, table `NOY`, 26-fx.js), éléments du sort rangés par-dessus et visibles, puis liseré de lune et fentes quand elle est pleine (`noyauDessus`) ; ombre posée au sol. Ni disque lisse, ni flash : elle éclate en morceaux de sa matière.
+- Deux tailles : petite pour un renvoi d'ennemi (villageois, marcheurs, boule de la phase II : `MVR` 11 px ; porteurs : `VT.sm`, 13 px), grosse pour l'absorption (tenir de la phase III et cerf : `VT.rb` 30 px), pour la lisibilité.
+- Cerf, charge fleurie : les fleurs de sa ramure sont arrachées en pétales et forment la grosse boule ; la ramure se dégarnit pendant le tenir et refleurit doucement quand il se replace (`chgBloom`, `bloomK`). Les fleurs semées au sol restent un décor du sort.

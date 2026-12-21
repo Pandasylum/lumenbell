@@ -111,29 +111,27 @@ function drawWalker(th,t,w,held){const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hi
   villageois(X,x,y,s,t,{k,ph,roots:1,still:1,grab:bump(d,0,.1,.7)});if(d>=0&&d<.5)impactV(X,[HXF+30,HYF-90],d,[VE[3],'#c33',BK[2]],57+k)}
 /* vortex du relâcher (phases I et II ; planche c3-vortex-relachers, 21 déc. 2026) : les éléments du sort quittent leur place, sont happés en spirale et se condensent en petite boule devant le Veilleur ;
    relâcher au bon moment = elle éclate. Dessin seul : th.vy (naissance), th.vyEnd (lâché avant), th.res. nat(i,t) = place naturelle de l'élément i. */
-const smv=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},MVN=10,MVR=20;
+const smv=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},MVN=16,MVR=NOY.r.p1;
 const MV={leaf:{cols:['#7a5424','#4a3418','#8a6a2e'],core:'#2a1f12',mid:'#7a5a28',rim:'#d8b050'},fibre:{cols:['#4f6a22','#8fb04a','#37501a'],core:'#1d2a10',mid:'#3a5420',rim:'#8fb04a'}};
 function mvChip(m,i,x,y,s,rot,al){X.save();X.globalAlpha*=al;X.translate(x,y);X.rotate(rot);const col=MV[m].cols[i%3];
   if(m==='leaf'){X.fillStyle=col;X.beginPath();X.ellipse(0,0,s*1.4,s*.65,0,0,7);X.fill();X.strokeStyle='#2a1f12';X.lineWidth=.8;X.beginPath();X.moveTo(-s*1.4,0);X.lineTo(s*1.4,0);X.stroke()}
   else{X.strokeStyle='#1d2a10';X.lineWidth=3.2;X.beginPath();X.moveTo(-s*1.7,0);X.quadraticCurveTo(0,-s,s*1.7,0);X.stroke();X.strokeStyle=col;X.lineWidth=1.6;X.stroke()}
   X.restore()}
-function miniVortex(th,t,m,nat){if(th.vy==null)return;const D=dgv(),M=MV[m],res=th.res,rT=res?resT(th):null;
+function miniVortex(th,t,m,nat){if(th.vy==null)return;const D=dgv(),res=th.res,rT=res?resT(th):null;
   const F=Math.max(.25,Math.min(.9,th.ti-D.act-th.vy)),k0=ez(clp((t-th.vy)/F)),full=t>=th.vy+F&&!th.vyEnd,C=[CONTACT-34,HYF-122];
   let k=k0,al=1,d=-1;
   if(th.vyEnd!=null&&!res){const u=clp((t-th.vyEnd)/.3,0,1);k=k0*(1-smv(u));al=1-u;if(u>=1)return}   /* lâché avant : le vortex se défait en douceur */
   else if(res){d=t-rT;if(d>.7)return;if(res!=='ok'){al=1-clp(d/.3,0,1)}}
+  const bw=ez(clp((t-th.vy-.12)/F)),rb=MVR*bw*(1-.12*(full?clp((t-th.vy-F)/.3,0,1):0)),sd=th.ti*100|0,sh=full?Math.sin(t*50)*1.2:0,core=rb>1&&k>0&&!(res==='ok'&&d>=0);
+  if(core)noyau(X,m,C[0]+sh,C[1],rb,{al,seed:sd,time:t,gy:HYF});   /* le cœur mat, puis les éléments rangés par-dessus : la boule se lit faite d'eux (Kevin, 21 déc.) */
   const r=rndS(th.ti*100|0);
   for(let i=0;i<MVN;i++){const a0=r()*TAU,R0=40+r()*26,rr=MVR*(.2+r()*.75),kk=r(),n=nat(i,t),q=clp(k*1.2-kk*.2),
       ang=a0+t*(3.4+kk)*(1-.5*(full?1:0)),R=lerp(R0*(1-.35*q),rr,q),sx=C[0]+Math.cos(ang)*R,sy=C[1]+Math.sin(ang)*R*.8;
     let x=lerp(n[0],sx,smv(q)),y=lerp(n[1],sy,smv(q)),sz=lerp(3.4,2.8,q),rot=ang+1.5,a=al;
     if(res==='ok'&&d>=0){const an=Math.atan2(y-C[1],x-C[0])+(kk-.5),v=200+kk*220;x+=Math.cos(an)*v*d;y+=Math.sin(an)*v*d*.8+300*d*d;a=1-clp((d-.25)/.45,0,1);rot+=d*8}
     if(a>0)mvChip(m,i,x,y,sz*(.8+kk*.5),rot,a)}
-  const bw=ez(clp((t-th.vy-.12)/F)),rb=MVR*bw*(1-.12*(full?clp((t-th.vy-F)/.3,0,1):0));
-  if(res==='ok'&&d>=0){if(d<.3){X.save();X.globalAlpha=.55*(1-d/.3);X.fillStyle=M.rim;X.beginPath();X.arc(C[0],C[1],MVR*(1+d*6),0,7);X.fill();X.restore()}return}
-  if(rb>1&&k>0){const sh=full?Math.sin(t*50)*1.4:0;X.save();X.globalAlpha=al;X.fillStyle=M.core;X.beginPath();X.arc(C[0]+sh,C[1],rb,0,7);X.fill();X.save();X.clip();X.fillStyle=M.mid;X.beginPath();X.arc(C[0]+sh-rb*.45,C[1]-rb*.32,rb*.78,0,7);X.fill();X.restore();
-    X.strokeStyle=M.rim;X.lineWidth=1.4;X.beginPath();X.arc(C[0]+sh,C[1],rb,Math.PI*.62,Math.PI*1.6);X.stroke();
-    if(full){const cr=clp((t-th.vy-F)/.5);X.strokeStyle='rgba(255,236,170,'+(.5+.5*Math.sin(t*40))*cr+')';X.lineWidth=1.3;for(let i=0;i<4;i++){const a=i*1.7+.5;X.beginPath();X.moveTo(C[0]+sh+Math.cos(a)*rb*.3,C[1]+Math.sin(a)*rb*.3);X.lineTo(C[0]+sh+Math.cos(a+.3)*rb*1.2,C[1]+Math.sin(a+.3)*rb*1.2);X.stroke()}}
-    X.restore()}}
+  if(res==='ok'&&d>=0){eclats(X,C[0],C[1],d,12,NOY.t[m],260,sd,HYF+4);return}   /* relâché à temps : la masse éclate en morceaux de sa matière */
+  if(core){X.save();X.globalAlpha*=al;noyauDessus(X,m,C[0]+sh,C[1],rb,full?clp((t-th.vy-F)/.5):0,sd);X.restore()}}
 /* éléments d'un villageois : feuilles mortes soulevées sur son passage (phase I), brins de liane qui traînent (phase II) */
 function walkerVortex(th,t){const w=walkerOf(th,t);if(w.hide||th.vy==null)return;const m=S.ph===2?'fibre':'leaf',s=w.s,rr=rndS((th.ti*10|0)+3),R=[];for(let i=0;i<MVN;i++)R.push([rr(),rr()]);
   miniVortex(th,t,m,(i,tt)=>[w.x-(m==='fibre'?10+R[i][0]*52:R[i][0]*50)*s,w.y-(m==='fibre'?4+R[i][1]*34:R[i][1]*46+Math.sin(tt*5+i)*3)*s])}
