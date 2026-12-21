@@ -87,5 +87,6 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md
 - 2026-12-21 · Nouveaux fonds du C2 (salle des miroirs, cale, récifs) ; référence des décors = P1 du C1 refaite ; mur de la rage de l'Ancien prêt en trois états · docs/decisions/2026-12-21-fonds-c2.md
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
+- 2026-12-21 · Nouvel Ancien de Rouille (C2 phase II) : corps, sorts, contres, mur de la rage, entrée et fin · docs/decisions/2026-12-21-ancien.md
 - 2026-12-21 · Nouvelles intro et outro du C2 : la lune derrière le Phare, aube chaude, Flèches lues à leur baie ; textes et durées inchangés · docs/decisions/2026-12-21-cines-c2.md
 - 2026-12-21 · C3 phase III : souche et cerf redessinés, sorts et contres, transition à vue (9,4 s), Brame avec 1 s de marge et signal avancé · docs/decisions/2026-12-21-c3-souche-cerf.md

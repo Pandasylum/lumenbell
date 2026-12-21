@@ -31,7 +31,7 @@ const WX={
     ancre:{gerbe:{n:12,w:50,h:60},ride:70,dur:.8,sill:{pre:.25,post:.4,a:.5}},
     chaine:{n:4,gicle:{n:12,w:40,h:40},pas:9},
     film:{n:9,a:.38,hole:180},
-    c:{goutte:{n:8,dur:1.7,fall:.7},lame:{a:.6},mur:{h:70,w:52,a:.35,back:70},pluie:{n:12,w:380,x:490,dur:1},gerbe:{n:7,w:26,h:34},ond:{ry:.08,n:4},fin:{n:3,w:26,g:34}},
+    c:{goutte:{n:8,dur:1.7,fall:.7}},
     cap:10,fade:.8,vie:30},
   cap:{gouttes:18}};
 const wxRM=()=>typeof LB!=='undefined'&&LB.motion&&LB.motion.reduced()?.4:1;
@@ -209,28 +209,13 @@ WX.elder=function(){const E=WX.E;if(S.phase!==1||S.cine)return;
   }
   WX.drawFl();
   WX.elderCounter()};
-/* contres de l'Ancien : l'or dans l'eau (ruisselle, sillage, mur doré, rides) */
+/* contre du harpon : l'or ruisselle de la chaîne dans l'eau (les autres contres : ANFX, 36-ancien-sorts.js) */
 WX.elderCounter=function(){const c=S.cnt,E=WX.E;if(!c||c.k!==1||S.cine)return;
-  const sp=c.spell,k=(gt-c.t)/c.dur,hk=c.hitAt/c.dur,A={x:S.orbX,y:S.orbY},H=heartPos(),Z=E.c,OR=E.or,gd=g=>clamp(g,0,1);
+  const sp=c.spell,k=(gt-c.t)/c.dur,hk=c.hitAt/c.dur,A={x:S.orbX,y:S.orbY},H=heartPos(),Z=E.c,OR=E.or;
   if(sp==='harpoon'){const tp=S.harpTip,hd=S.harpHand;   // la chaîne ruisselle : des gouttes dorées tombent dans l'eau au passage de l'or
     if(tp&&hd&&k>.04&&k<hk+1.4){const P=[tp,hd,{x:H.x-84,y:H.y-40},H],ls=[0,1,2].map(i=>Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)),L=ls[0]+ls[1]+ls[2],n=wxN(Z.goutte.n);
       for(let j=0;j<n;j++){let s=(j+.5)/n*L,i=0;while(i<2&&s>ls[i]){s-=ls[i];i++}const f=s/(ls[i]||1),px=lerp(P[i].x,P[i+1].x,f),py=lerp(P[i].y,P[i+1].y,f),kp=.1+(j+.5)/n*(hk-.1),age=(k-kp)*c.dur/Z.goutte.fall;   // age : temps écoulé depuis le passage de l'or
-        if(age<=0||age>=Z.goutte.dur/Z.goutte.fall)continue;if(age<1){ctx.fillStyle=`rgba(${OR},${.9*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(py,GY+2,age*age),2,0,Math.PI*2);ctx.fill()}else wxRide(px,(age-1)/.6,14,.9,OR)}}}
-  else if(sp==='wave'||sp==='dwave'||sp==='lame'){const lame=sp==='lame',g=gd((k-.12)/(hk-.12)/.62);   // la lame d'or fend l'eau de cale, sillage doré et gerbes ; (rage 1) l'eau se dresse en mur doré derrière elle
-    if(k>.12&&k<.85){const xb=lerp(HX+40,640,eout(g)),al=Math.max(1-gd((k-.42)/.4),.05)*(1-gd((g-.85)/.15)),h=lame?1.4:1;wxStreak(HX+40,xb,OR,Z.lame.a*al,3.4*h);wxDrops(xb,(gt*3)%1,E.c.gerbe.n,E.c.gerbe.w,E.c.gerbe.h,Math.floor(gt*3)%5,OR);wxHalo(xb,GY+6,40,8,'255,200,110',.6*al)
-      if(sp==='dwave'&&k>.2){const g2=gd((k-.2)/.3);wxStreak(HX+40,lerp(HX+40,640,eout(g2)),OR,Z.lame.a*al*.8,2.6)}
-      if(lame){const M=Z.mur,up=k<hk?eout(gd((k-.12)/(hk-.12))):1-gd((k-hk)/.18),h2=M.h*up,x2=xb-M.back;   // derrière la lame d'ambre
-        if(h2>2){ctx.save();ctx.globalAlpha=M.a*wxRM();ctx.fillStyle='rgba(255,200,100,1)';ctx.beginPath();ctx.moveTo(x2-M.w/2,GY+6);for(let i=0;i<=6;i++){const u=i/6;ctx.lineTo(x2-M.w*.4*(1-u*.4)+Math.sin(gt*11+i)*2,GY+6-h2*u)}for(let i=6;i>=0;i--){const u=i/6;ctx.lineTo(x2+M.w*.4*(1-u*.4)+Math.sin(gt*9+i)*2,GY+6-h2*u)}ctx.lineTo(x2+M.w/2,GY+6);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,244,214,.6)';ctx.fillRect(x2-4,GY+6-h2*.9,8,h2*.9);ctx.restore();wxHalo(x2,GY+4-h2*.5,40,h2*.6,'255,214,130',.4*up)}}}
-    if(lame&&k>=hk&&k<hk+.35)wxRain(Z.pluie.x,Z.pluie.w,(k-hk)/.35,Z.pluie.n,6,OR,GY-120)}   // puis l'eau retombe sur toute la cale
-  else if(sp==='rust'){const KK=KING_K,s=(k-KK.surge[0])/(KK.surge[1]-KK.surge[0]),kk=(k-.12)/(hk-.12)*.8;   // la rouille s'ouvre en cercle doré autour du Veilleur : l'onde court sur l'eau
-    if(s>0&&s<1){const rx=40+760*eout(s);ctx.strokeStyle=`rgba(255,226,140,${.7*(1-s)*wxRM()})`;ctx.lineWidth=8*(1-s)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*.07,0,0,Math.PI*2);ctx.stroke()}
-    if(kk>0&&kk<.5){const rx=800*kk;ctx.strokeStyle=`rgba(255,226,140,${.5*(1-kk*2)*wxRM()})`;ctx.lineWidth=5*(1-kk*2)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*.07,0,0,Math.PI*2);ctx.stroke()}}
-  else if(sp==='finish'){const F=SP.finish,T=gt-c.t,n=F.strikes,bx=A.x+24,hx=headPos().x;   // à chaque résonance, l'eau frissonne sous le fil, de plus en plus fort
-    for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.7)continue;const g=.4+.6*i/Math.max(1,n-1),u=age/.7;
-      for(let j=0;j<Z.fin.n;j++){const x=lerp(bx,hx,(j+1)/(Z.fin.n+1));wxRide(x,u,Z.fin.w+Z.fin.g*g,.6+.4*g,OR);
-        ctx.strokeStyle=`rgba(${WX.eau},${.3*g*(1-u)*wxRM()})`;ctx.lineWidth=1.2;ctx.beginPath();for(let q=-4;q<=4;q++){const px=x+q*8,py=GY+6+Math.sin(gt*40+q*2+j)*2.5*g*(1-u);q>-4?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}}}
-  else if(sp==='sweep'){const kk=(k-.12)/(hk-.12)*.8;   // l'écho de la clochette court aussi sur l'eau, en rides dorées, jusqu'au pied de l'Ancien
-    if(kk>0)for(let i=0;i<Z.ond.n;i++){const q=kk*1.4-i*.18;if(q>0&&q<1){const rx=430*q;ctx.strokeStyle=`rgba(255,226,150,${.8*(1-q)*wxRM()})`;ctx.lineWidth=5*(1-q)+1;ctx.beginPath();ctx.ellipse(A.x,GY+4,rx,rx*Z.ond.ry,0,0,Math.PI*2);ctx.stroke()}}}};
+        if(age<=0||age>=Z.goutte.dur/Z.goutte.fall)continue;if(age<1){ctx.fillStyle=`rgba(${OR},${.9*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(py,GY+2,age*age),2,0,Math.PI*2);ctx.fill()}else wxRide(px,(age-1)/.6,14,.9,OR)}}}};
 /* la pellicule de rouille sur l'eau : dérive lentement, s'ouvre en cercle doré autour du Veilleur après le contre de la rage 1 et reste ouverte (appelé après le nuage) */
 WX.film=function(){const R=S.rust,E=WX.E.film;if(S.phase!==1||S.cine||!R||gt<R.st)return;
   const a=clamp((gt-R.st)/(R.tc-R.st),0,1)*rustDens(),cl=rustClear();if(a<=.02)return;
