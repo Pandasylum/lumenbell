@@ -288,4 +288,5 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-21 · C4 P1 planche de gameplay validée : mur de glace en leçon (tenir, relâcher), brèches, chute à 1 PV, chœur de rage 2, ultime à double gouffre, vivant exigé au code · docs/decisions/2026-12-21-c4-p1-planche-gameplay.md
 - 2026-12-21 · C4 P2 Sentinelle : sorts en figures de 2 temps, reflets, rages et ultime, éclat renvoyé en Difficile, écart rage 1 Difficile à 8 · docs/decisions/2026-12-21-c4-p2-sorts.md
 - 2026-12-21 · Cinés intro et outro du C4 : 5 + 5 plans, tour de givre au pont, tour V grise allumée, à suivre Ashen Vigil · docs/decisions/2026-12-21-c4-cines.md
+- 2026-12-21 · Menu du C4 : aileron du Grand Blanc et yeux dans la brume devant la lune ; aileron au loin au plan 4 de l'intro · docs/decisions/2026-12-21-c4-menu.md
 - 2026-12-21 · Fin P3 C1 : lueurs des tours à la baie, glas recoupé sur l'onde, dings de la P3 retirés (parfait gardé) · NOTES.md du C1
