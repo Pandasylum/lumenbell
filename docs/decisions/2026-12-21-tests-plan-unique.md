@@ -19,4 +19,4 @@ Demande de Kevin : « Vérifier les tests pour que ça soit cohérent et le plus
 | Combats du C3, 9 au total | 94 à 348 s chacun | 19 à 40 s chacun |
 | Titre, deux chapitres | 195 s | 14 s |
 | Annonces du C2, le plus long | 256 s | 16 s |
-| Une PR qui touche `shared/` | 10 à 11 min, sans le C3 | voir la PR |
+| Une PR qui touche `shared/`, en CI | 10 à 11 min, sans le C3 | 3 min 40 s, C3 compris (PR 457) |
