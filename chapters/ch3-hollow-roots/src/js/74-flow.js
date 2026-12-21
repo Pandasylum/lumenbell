@@ -23,7 +23,7 @@ function fresh(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]);
     cortN:0,brk:{},learnDone:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,S.ph===3?3:1),LB.BOSS_RULES.finalHp));
-  LB.hud.set({boss:PHN().boss(),head:PHN().eye(),ward:_('Block','Bloquer'),player:LB.tx(CHAPTER.player)});
+  LB.hud.set({boss:PHN().boss(),head:PHN().eye(),player:LB.tx(CHAPTER.player)});
   LB.hud.track(S.ph||1,{trial:!!S.d.trial})}   /* Épreuve : frise masquée, phases fermées (comme au C1 et au C2) */
 /* hauts faits (shared/js/31-feats.js) : difficulté de base et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase */
 const featRun=()=>({dk:S.dk,trial:!!S.d.trial});

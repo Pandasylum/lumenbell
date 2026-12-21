@@ -27,7 +27,7 @@ function setPhaseUI(n){
   try{$('retryBtn').disabled=false}catch(e){}
   LB.hud.track(n,{trial:RUN.on});   /* frise : phase en cours ; masquée en Épreuve */
   LB.hud.set({head:n===1?_('Phase I of III · On the bridge','Phase I sur III · Sur le pont'):n===2?_('Phase II of III · The Foundry','Phase II sur III · La Fonderie'):_('Phase III of III · The Bell Tower','Phase III sur III · Le Clocher'),
-    ward:n===1?_('Block','Bloquer'):n===2?_('Dodge','Esquiver'):_('Block','Bloquer'),player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
+    player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
 function beginP2(noLore){

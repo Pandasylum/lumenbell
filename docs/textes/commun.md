@@ -43,21 +43,22 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 37 | Choose difficulty | Choisir la difficulté |
 | 38 | Language | Langue |
 | 39 | Retry | Réessayer |
-| 40 | Not available in the trial | Indisponible dans l'épreuve |
-| 41 | Enable visual help | Activer l'aide visuelle |
-| 42 | `S.label[0]` | `S.label[1]` |
-| 43 | `op[i][1]` | `op[i][2]` |
-| 44 | Settings | Réglages |
-| 45 | Close | Fermer |
-| 46 | Block | Bloquer |
-| 47 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
-| 48 | Dodge | Esquiver |
-| 49 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
-| 50 | Hold | Tenir |
-| 51 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
-| 52 | Release | Relâcher |
-| 53 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
-| 54 | Stand still | Rester en place |
-| 55 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
-| 56 | Watch the animation | Voir l’animation |
-| 57 | `o.en` | `o.fr` |
+| 40 | Action | Action |
+| 41 | Not available in the trial | Indisponible dans l'épreuve |
+| 42 | Enable visual help | Activer l'aide visuelle |
+| 43 | `S.label[0]` | `S.label[1]` |
+| 44 | `op[i][1]` | `op[i][2]` |
+| 45 | Settings | Réglages |
+| 46 | Close | Fermer |
+| 47 | Block | Bloquer |
+| 48 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
+| 49 | Dodge | Esquiver |
+| 50 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
+| 51 | Hold | Tenir |
+| 52 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
+| 53 | Release | Relâcher |
+| 54 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
+| 55 | Stand still | Rester en place |
+| 56 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
+| 57 | Watch the animation | Voir l’animation |
+| 58 | `o.en` | `o.fr` |
