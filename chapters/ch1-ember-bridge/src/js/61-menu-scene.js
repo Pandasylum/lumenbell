@@ -1,135 +1,37 @@
-/* ---------- scène du menu : le pont tel qu'en jeu, Veilleur seul, Colosse deviné devant la lune ----------
-   Dessinée par le code (canvas #mscene, repères 960 x 540) ; décor et silhouette calculés une seule fois, au premier affichage du menu.
-   Au rythme du menu seulement : brume qui dérive, yeux qui s'allument et s'éteignent (boucle arrêtée dès que le menu se ferme).
-   Mouvement réduit : une seule image, brume fixe, yeux allumés. Aucun Math.random : graines fixes (les braises du menu gardent leur tirage). */
+/* ---------- scène du menu : le pont tel qu'en jeu, Veilleur seul, Colosse deviné devant la lune (planche docs/planches/hub-menus.html) ----------
+   Scène commune LB.menuScene (shared/js/34-menu-scene.js). Le lointain et le tablier sont ceux de la phase I (déjà éclairés par la lune) ;
+   le Colosse n'est qu'une ombre cornue qui respire derrière un banc de nuages. La lumière chaude vient de la lanterne, dalle par dalle (BRD.lum). */
 const MS_T={
-  S:1.5,                                   /* résolution du calque : 1,5 pixel par unité, quel que soit l'écran (fluidité mobile) */
-  fps:30,                                  /* cadence maximale de la brume et des yeux */
-  libere:3,                                /* secondes de menu fermé avant de libérer les calques du menu (mémoire) */
-  veilleur:{x:124,pose:'idle'},            /* pieds au sol (DECK) ; la lanterne et la cloche viennent du Veilleur commun */
-  colosse:{x:745,y:336,s:.8,pose:COL_P.repos,k:1.18,ox:718,oy:150,couleur:'rgb(30,12,34)'},   /* silhouette du jeu, agrandie k autour de (ox,oy) */
-  nette:[165,210],                         /* calque net : plein jusqu'au premier y, effacé au second (cornes, haut de la tête) */
-  floue:{flou:6,fondu:[215,278]},          /* calque flou (rayon en unités) : plein puis effacé avant y=280 */
-  masse:{couleur:'rgb(44,20,48)',a:.5,flou:14,fondu:[200,285,340,430]},   /* masse diffuse dessous : apparaît, plein, s'efface */
-  brume:[
-    {y:235,h:70,n:9,a:.34,v:3.2,graine:11},   /* bancs rgb(128,80,112) ; v = unités par seconde, signe = sens */
-    {y:320,h:80,n:10,a:.3,v:-5,graine:23}],
-  brumeC:'128,80,112',
-  nuit:{x:480,y:225,rx:330,ry:200,c:'30,16,52',a:.62},   /* ombre du ciel derrière les textes du menu : centre, rayons, couleur, opacité */
-  yeux:{c:'#ffe282',p:[[692,146],[733,146]],halo:24,a:.55,
-    /* [allumé, éteint] en secondes ; boucle, irrégulière ; fondus lents */
-    cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}
+  colosse:{x:745,y:336,s:.8,pose:COL_P.repos,k:1.18,ox:718,oy:150},   /* silhouette du jeu, agrandie k autour de (ox,oy) */
+  nuit:{x:480,y:225,rx:330,ry:200}   /* ombre du ciel derrière les textes du menu : centre, rayons */
 };
-(()=>{
-  const S=MS_T.S,CW=Math.round(W*S),CH=Math.round(H*S),menu=document.getElementById('menu'),cv=document.getElementById('mscene');
-  if(!menu||!cv)return null;
-  cv.width=CW;cv.height=CH;
-  const c=cv.getContext('2d');
-  let far=null,near=null,bandes=null,halo=null,raf=0,last=0,t0=0,vivant=false;
-  const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
-  const graine=a=>()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  /* effacement vertical : alpha 1 -> 0 entre deux y (repères 960 x 540) ; 4 repères = montée, plein, descente */
-  function fondu(e,r){
-    const x=e.getContext('2d'),g=x.createLinearGradient(0,0,0,CH),p=y=>Math.max(0,Math.min(1,y*S/CH));
-    if(r.length===2){g.addColorStop(0,'#000');g.addColorStop(p(r[0]),'#000');g.addColorStop(p(r[1]),'rgba(0,0,0,0)')}
-    else{g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(p(r[0]),'rgba(0,0,0,0)');g.addColorStop(p(r[1]),'#000');g.addColorStop(p(r[2]),'#000');g.addColorStop(p(r[3]),'rgba(0,0,0,0)')}
-    x.globalCompositeOperation='destination-in';x.fillStyle=g;x.fillRect(0,0,CW,CH);x.globalCompositeOperation='source-over';return e}
-  /* flou sans ctx.filter (absent de Safari) : réductions puis agrandissements lissés, par moitiés */
-  function flou(src,r){
-    let w=CW,h=CH,e=src;const t=Math.max(1,Math.round(r*S)),pas=[];
-    for(let k=1;k<t;k*=2){w=Math.max(8,Math.round(w/2));h=Math.max(8,Math.round(h/2));pas.push([w,h])}
-    pas.forEach(([a,b])=>{const n=mk(a,b),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(e,0,0,a,b);e=n});
-    for(let i=pas.length-2;i>=-1;i--){const a=i<0?CW:pas[i][0],b=i<0?CH:pas[i][1],n=mk(a,b),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(e,0,0,a,b);e=n}
-    return e}
-  function teinte(e,col){const x=e.getContext('2d');x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,CW,CH);x.globalCompositeOperation='source-over';return e}
-  /* la silhouette du Colosse, dessinée par le jeu (cornes, tête ; ni ailes ni armes), à son repère de menu */
-  function silhouette(){
-    const e=mk(CW,CH),x=e.getContext('2d'),C=MS_T.colosse,p=C.pose;
-    x.setTransform(S,0,0,S,0,0);x.translate(C.ox,C.oy);x.scale(C.k,C.k);x.translate(-C.ox,-C.oy);
-    x.translate(C.x,C.y);x.scale(C.s,C.s);
-    COLOSSE.draw(x,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],t:0,warm:1,smoke:0,look:0,eyes:0});
-    return e}
-  function decor(){
-    const sil=silhouette(),C=MS_T.colosse;
-    /* lointain : ciel, lune, montagnes du jeu ; puis la masse diffuse, la silhouette floue, la silhouette nette sur les cornes */
-    far=mk(CW,CH);const f=far.getContext('2d');
-    f.drawImage(pFar(),0,0,CW,CH);
-    /* nuit douce derrière le titre et les textes : la lune y reste visible sans manger les lettres */
-    {const N=MS_T.nuit;f.save();f.scale(S,S*N.ry/N.rx);const y=N.y*N.rx/N.ry,g=f.createRadialGradient(N.x,y,N.rx*.35,N.x,y,N.rx);g.addColorStop(0,'rgba('+N.c+','+N.a+')');g.addColorStop(1,'rgba('+N.c+',0)');f.fillStyle=g;f.fillRect(N.x-N.rx,y-N.rx,N.rx*2,N.rx*2);f.restore()}
-    f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
-    f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
-    f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
-    /* premier plan : pont, lueur des arches, ombre du Veilleur (le décor du jeu, sans le Colosse) */
-    near=mk(CW,CH);const n=near.getContext('2d');
-    n.drawImage(pBridge(),0,0,CW,CH);
-    n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
-    const V=MS_T.veilleur;
-    LB.watcherShadow(n,V.x,DECK);
-    n.restore();
-    /* bancs de brume : bandes sans couture, dessinées une fois, seulement décalées ensuite */
-    bandes=MS_T.brume.map(b=>{
-      const h=Math.round((b.h+60)*S),e=mk(CW,h),x=e.getContext('2d'),r=graine(b.graine);
-      for(let i=0;i<b.n;i++){
-        const px=r()*W,py=(h/S)/2+(r()-.5)*b.h*.6,w=140+r()*220,hh=b.h*(.55+r()*.4);
-        [-W,0,W].forEach(d=>{x.save();x.setTransform(S,0,0,S,0,0);x.translate(px+d,py);x.scale(1,hh/w);
-          const g=x.createRadialGradient(0,0,0,0,0,w/2);g.addColorStop(0,'rgba('+MS_T.brumeC+','+(b.a*(.7+r()*.3))+')');g.addColorStop(1,'rgba('+MS_T.brumeC+',0)');
-          x.fillStyle=g;x.fillRect(-w/2,-w/2,w,w);x.restore()})}
-      return {e,h:h/S}});
-    /* halo des yeux */
-    const Y=MS_T.yeux,R=Math.round(Y.halo*S);halo=mk(R*2,R*2);const g=halo.getContext('2d'),gr=g.createRadialGradient(R,R,0,R,R,R);
-    gr.addColorStop(0,'rgba(255,226,130,'+Y.a+')');gr.addColorStop(.35,'rgba(255,226,130,'+Y.a*.35+')');gr.addColorStop(1,'rgba(255,226,130,0)');g.fillStyle=gr;g.fillRect(0,0,R*2,R*2)}
-  const mk2=e=>{const n=mk(CW,CH);n.getContext('2d').drawImage(e,0,0);return n};
-  /* luminosité des yeux à l'instant t : boucle irrégulière, fondus doux (lissés) */
-  const cyc=MS_T.yeux.cycle,lng=cyc.reduce((s,[a,b])=>s+a+b,0),lis=u=>u*u*(3-2*u);
-  function oeil(t){
-    t%=lng;const Y=MS_T.yeux;
-    for(const [on,off] of cyc){
-      if(t<on){return t<Y.monte&&on>Y.monte?lis(t/Y.monte):1}
-      t-=on;
-      if(t<off)return t<Y.descend?1-lis(t/Y.descend):0;
-      t-=off}
-    return 1}
-  function yeux(e){
-    if(e<=.003)return;
-    const Y=MS_T.yeux,R=Y.halo*S;
-    c.save();c.globalCompositeOperation='lighter';c.globalAlpha=e;
-    Y.p.forEach(([px,py])=>c.drawImage(halo,px*S-R,py*S-R,R*2,R*2));
-    c.restore();
-    c.save();c.setTransform(S,0,0,S,0,0);c.globalAlpha=e;c.fillStyle=Y.c;
-    Y.p.forEach(([px,py],i)=>{const m=i?-1:1;c.beginPath();c.moveTo(px-8*m,py-2.6);c.lineTo(px+9*m,py+1.6);c.lineTo(px-6*m,py+.3);c.closePath();c.fill()});
-    c.restore()}
-  function image(t,fixe){
-    c.setTransform(1,0,0,1,0,0);
-    c.drawImage(far,0,0);
-    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.sky(t,c);c.restore()}   /* la vie du pont, comme en jeu : nuages, oiseaux, fumée, fanion */
-    MS_T.brume.forEach((b,i)=>{
-      const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
-      c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
-    c.drawImage(near,0,0);
-    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.front(t,c,true);c.restore()}   /* fanions, chaînes, cendre, braises des arches */
-    /* le Veilleur vit au repos (respiration, cape, lanterne) : dessiné à chaque image, l'ombre reste dans le calque */
-    c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
-    yeux(fixe?1:oeil(t))}
-  function boucle(ts){
-    if(ts-last<1000/MS_T.fps)return;
-    last=ts;image((ts-t0)/1000,false)}
-  let vide=0;
-  const libere=()=>{vide=0;if(vivant)return;far=near=bandes=halo=null;cv.width=cv.height=1};   /* mémoire : menu fermé depuis MS_T.libere s, calques et canvas rendus ; rouvert, ils sont recalculés */
-  function marche(){
-    if(vide){clearTimeout(vide);vide=0}
-    if(cv.width!==CW){cv.width=CW;cv.height=CH}
-    if(!far)decor();
-    if(LB.motion.reduced()){image(0,true);return}
-    if(raf)return;
-    t0=performance.now();last=0;raf=LB.loop.add(boucle)}
-  function arret(){if(raf){LB.loop.remove(raf);raf=0}}
-  function maj(){
-    const ouvert=!menu.hidden&&!document.hidden;
-    if(ouvert===vivant)return;
-    vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS_T.libere*1000)}}
-  LB.mem.onLost(()=>{if(!far)return;far=near=bandes=halo=null;if(vivant){decor();if(!raf)image(0,true)}});   /* calques vidés par le navigateur : refaits */
-  new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
-  document.addEventListener('visibilitychange',maj);
-  maj();
-  return{maj};
-})();
+LB.menuScene('mscene',A=>{const {TAU,cl,lp,mk,lg,B,nuee}=LB.vol,L=[618,176,158];
+const NU=['#2a1a3a','#452c50','#6b4663','#9b6a76','#cf9c8a','#f6d6b6'];let loin,pont,ombre,banc,banc2,br,vx=124;
+function build(){const E=A.E,S=A.S;vx=lp(124,24,cl(E/120));pEns();
+  /* l'ombre : la silhouette du Colosse du jeu, liseré de lune à gauche, corps mangé par la brume */
+  const w=Math.round(960*S),h=Math.round(540*S),e=mk(w,h),x=e.getContext('2d'),C=MS_T.colosse,p=C.pose;x.setTransform(S,0,0,S,0,0);x.translate(C.ox,C.oy);x.scale(C.k,C.k);x.translate(-C.ox,-C.oy);x.translate(C.x,C.y);x.scale(C.s,C.s);
+  COLOSSE.draw(x,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],t:0,warm:1,smoke:0,look:0,eyes:0});
+  {const t=x;t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#000';t.fillRect(0,0,w,h)}
+  const o=A.lisere(e,'#26132f','#f4c9a4',-2.6*S,-1.1*S,.9),q=o.getContext('2d');q.setTransform(S,0,0,S,0,0);q.globalCompositeOperation='source-atop';
+  B(q,null,[540,40,420,260],70,'rgba(120,70,98,.2)',5,-.5,46,9);B(q,null,[620,60,340,260],60,'rgba(12,5,20,.4)',7,-.4,50,11);q.fillStyle=lg(q,0,140,0,240,[[0,'rgba(108,66,92,0)'],[1,'rgba(108,66,92,.95)']]);q.fillRect(0,100,960,300);q.fillStyle=lg(q,770,0,850,0,[[0,'rgba(52,34,76,0)'],[1,'rgba(52,34,76,.9)']]);q.fillRect(760,0,200,540);
+  q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,176,0,250,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);q.fillStyle=lg(q,776,0,838,0,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);ombre=LB.vol.serre({e:o,x:0,y:0,w:960,h:540,bx:LB.vol.decoupe(o)});
+  const fin=(q,x0,x1,m)=>{q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,x0,0,x1,0,[[0,'rgba(0,0,0,0)'],[m,'#000'],[1-m,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(x0,0,x1-x0,600)};
+  banc=A.calque(q=>{q.save();q.translate(470,146);nuee(q,{w:700,h:220,z:34,seed:21,R:NU,lx:150,larg:430,b:.34,dos:2});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,262,0,345,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,1300,540);fin(q,470,1170,.2)},{x0:470,x1:1170,y0:142,y1:356});
+  banc2=A.calque(q=>{q.save();q.translate(-E-40,246);nuee(q,{w:1040+2*E,h:110,z:22,seed:35,R:NU,lx:L[0]+E+40,larg:560,b:.24,dos:1});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,318,0,362,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(-E-40,0,1400,540)},{m:40,y0:240,y1:366});
+  /* le lointain et la nuit derrière le titre : un seul calque, un peu plus large que l'écran */
+  loin=A.calque(c=>{c.save();c.translate(480,0);c.scale(1.01,1);c.translate(-480,0);c.drawImage(pFar(),0,0,W,H);c.restore();const N=MS_T.nuit;c.save();c.scale(1,N.ry/N.rx);const y=N.y*N.rx/N.ry,g=c.createRadialGradient(N.x,y,N.rx*.3,N.x,y,N.rx);g.addColorStop(0,'rgba(30,16,52,.5)');g.addColorStop(1,'rgba(30,16,52,0)');c.fillStyle=g;c.fillRect(N.x-N.rx,y-N.rx,N.rx*2,N.rx*2);c.restore()},{m:4});pont=LB.vol.decoupe(pBridge());{loin.m=1;banc2.m=20;const F=[{e:pBridge(),x:0,y:0,w:W,h:H,m:5,n:.5}],Z=[-E,960+E];loin.bx=LB.vol.visible(loin,F,Z);banc2.bx=LB.vol.visible(banc2,[{...F[0],n:2}],Z)};
+  br=A.brume('226,164,150',3,420,70,14,.3)}
+function yeux(c,e,dy){if(e<=.01)return;for(const [i,x] of [692,733].entries()){const m=i?-1:1,y=146+dy;c.save();c.translate(x,y);c.globalAlpha=e*.5;c.fillStyle='#8e2f1c';c.beginPath();c.ellipse(0,0,15,8,m*.2,0,TAU);c.fill();c.globalAlpha=e;c.scale(m,.35+.65*e);
+    for(const [k,col] of [[1.22,'#d4501f'],[1,'#ffb347'],[.62,'#fff0b0']]){c.fillStyle=col;c.beginPath();c.moveTo(-9*k,-3.4*k);c.quadraticCurveTo(1*k,-3*k,10*k,2*k);c.quadraticCurveTo(0,3.6*k,-6*k,1.2*k);c.closePath();c.fill()}c.restore()}c.globalAlpha=1}
+function lent(c,t,R){const E=A.E,o=R?0:Math.sin(t*.13)*5,re=R?0:Math.sin(t*.85),e=R?1:A.oeil(t);
+  A.pose(loin,o*.15);c.save();c.translate(o*.15,0);BRD.sky(t,c);c.restore();
+  /* il respire : la masse se soulève, les cornes un peu après */
+  c.save();c.translate(o*.35,0);const k=1+re*.006;c.translate(718,300);c.scale(k,k*(1+re*.004));c.translate(-718,-300);A.pose(ombre);yeux(c,e,0);c.restore();
+  A.pose(banc,o*.45+(R?0:Math.sin(t*.09)*22),re*1.6);A.file(br,t,196,9,3,.5,11);A.pose(banc2,o*.55+(R?0:Math.sin(t*.07+2)*16),Math.sin(t*.4)*1.2);A.file(br,t,292,-13,4,.55,23);
+  c.save();c.translate(o,0);LB.vol.pose(c,pBridge(),pont,0,0,W,H);c.save();c.beginPath();c.rect(-E+(E?64:0)-(E?0:20),0,960+2*E-(E?128:-40),H);c.clip();BRD.archGlow(t,c);c.restore();BRD.lum(t,c,null,0,1,vx);c.restore()}
+/* ce qui vit vite : braises qui sortent de derrière le banc de nuages, cendre et braises des arches, Veilleur */
+function vif(c,t,R){const o=R?0:Math.sin(t*.13)*5;const E=A.E;
+  if(!R){c.save();c.beginPath();c.rect(560,20,400+E,160);c.clip();LB.fx.braises(c,{n:12,life:5,rise:170,spread:300},t,740,268,.8,2,17);c.restore()}
+  c.save();c.translate(o,0);BRD.front(t,c,true);LB.drawWatcher(c,vx,DECK,'idle',t,{glow:.45,breath:!R});c.restore()}
+const libere=()=>{loin=pont=ombre=banc=banc2=br=null};
+return{max:LB.ailes.X,build,libere,lent,vif}});   /* max : le lointain et le pont du jeu ne sont prolongés que de LB.ailes.X (0 sur ordinateur) */
