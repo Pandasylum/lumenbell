@@ -3,6 +3,6 @@
 function applyLang(){
   document.documentElement.lang=LB.lang.cur;
   $('retryBtn').textContent=_('Retry','Réessayer');
-  $('ward').textContent=_('Block','Bloquer');
+  LB.wardSym();
   $('skip').textContent=_('Skip ›','Passer ›');
   if(S.mode!=='menu')hud()}
