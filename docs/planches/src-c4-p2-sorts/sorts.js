@@ -310,7 +310,11 @@ let dpr=1;function fit(){dpr=Math.min(2,window.devicePixelRatio||1);cv.width=960
 let BG=null;
 const FOU=LB.foudre.make('255,232,170');
 const FL=(()=>{const r=rn(23),a=[];for(let i=0;i<80;i++)a.push([r()*W,r()*560,8+r()*16,.8+r()*1.6,r()*TAU]);return a})();
-function init(){BG=LB.cacheLayer(W,H,drawBG,{k:2});initSent();
+/* premier plan fixe : les arcs de voûte sont du décor, ils ne suivent ni le resserrement de la caméra ni les secousses (Kevin, 21 déc.) */
+let FGA=null;
+function mkFG(){return LB.cacheLayer(W,H,q=>{const a=P2('M0 0L0 214L14 214Q34 74 290 0Z'),b=P2('M960 0L960 214L946 214Q926 74 670 0Z');q.save();const u=new Path2D();u.addPath(a);u.addPath(b);q.clip(u);q.drawImage(BG,0,0,W,H);q.restore();
+  for(const sd of [1,-1]){q.save();if(sd<0){q.translate(W,0);q.scale(-1,1)}for(let k=0;k<9;k++){const u=k/9+.05,v=1-u,x=v*v*14+2*v*u*34+u*u*290,y=v*v*214+2*v*u*74,l=6+((k*7)%13);fillP(q,PP([[x-2.4,y+1],[x+2.4,y-1],[x+1,y+l]]),'rgba(160,190,210,.6)')}q.restore()}},{k:2})}
+function init(){BG=LB.cacheLayer(W,H,drawBG,{k:2});FGA=mkFG();initSent();
   SILD=paintSil(mkc(SIL.w,SIL.h),{H:PO.rest.H,A:PO.rest.A,helm:0,split:0,fx:0,chunkU:null},'#03060b');SILF=paintSil(mkc(SIL.w,SIL.h),{H:PO.rest.H,A:PO.rest.A,helm:0,split:0,fx:0,chunkU:null},'#bfe0f4');LIVE=mkc(SIL.w,SIL.h);
   RFI=mkc(RF.w*2,RF.h*2);RFS=mkc(RF.w*2,RF.h*2);RFG=mkc(RF.w*2,RF.h*2);
   LAND=ROSE.sh.map(f=>({f,p:shardAt(f,99,GRAV)})).filter(L=>L.p.land).sort((a,b)=>a.p.x-b.p.x)}
@@ -468,6 +472,7 @@ function render(c,sg,t,TT){
   c.restore();
   /* air : neige, avant-plan, brume, vignette */
   for(let i=0;i<FL.length;i++){const f=FL[i],y=((f[1]+TT*f[2])%560)-10,x=f[0]+Math.sin(TT*.6+f[4])*10;c.fillStyle='rgba(206,224,236,'+(.35+.4*(i%3)/2)+')';c.fillRect(x,y,f[3],f[3])}
+  c.drawImage(FGA,0,0,W,H);
   foreP2(c,TT);
   DA.mist(c,438,46,'150,182,206',.14,TT*10);
   DA.vign(c,.55+.2*night)}
