@@ -81,7 +81,8 @@ function mvChip(m,i,x,y,s,rot,al){X.save();X.globalAlpha*=al;X.translate(x,y);X.
   if(m==='leaf'){X.fillStyle=col;X.beginPath();X.ellipse(0,0,s*1.4,s*.65,0,0,7);X.fill();X.strokeStyle='#2a1f12';X.lineWidth=.8;X.beginPath();X.moveTo(-s*1.4,0);X.lineTo(s*1.4,0);X.stroke()}
   else{X.strokeStyle='#1d2a10';X.lineWidth=3.2;X.beginPath();X.moveTo(-s*1.7,0);X.quadraticCurveTo(0,-s,s*1.7,0);X.stroke();X.strokeStyle=col;X.lineWidth=1.6;X.stroke()}
   X.restore()}
-function miniVortex(th,t,m,nat){if(th.vy==null)return;const D=dgv(),res=th.res,rT=res?resT(th):null;
+function miniVortex(th,t,m,nat){if(th.vy==null)return;if(S.ph===2)return RAM.vortex(th,t,m,nat);   /* phase II : 37-chef-sorts.js */
+  const D=dgv(),res=th.res,rT=res?resT(th):null;
   const F=Math.max(.25,Math.min(.9,th.ti-D.act-th.vy)),k0=ez(clp((t-th.vy)/F)),full=t>=th.vy+F&&!th.vyEnd,C=[CONTACT-34,HYF-122];
   let k=k0,al=1,d=-1;
   if(th.vyEnd!=null&&!res){const u=clp((t-th.vyEnd)/.3,0,1);k=k0*(1-smv(u));al=1-u;if(u>=1)return}   /* lâché avant : le vortex se défait en douceur */

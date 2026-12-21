@@ -11,7 +11,6 @@ js/13-decor.js
 js/14-villageois.js
 js/20-p1-logic.js
 js/24-p1-boss.js
-js/25-boss-fin.js
 js/25-egares-corps.js
 js/26-fx.js
 js/26-villageois.js
@@ -21,6 +20,9 @@ js/29-egares-bande.js
 js/29-egares-sorts.js
 js/30-p2-logic.js
 js/34-p2-boss.js
+js/35-chef-corps.js
+js/36-chef-masse.js
+js/37-chef-sorts.js
 js/38-p2-render.js
 js/40-p3-logic.js
 js/44-p3-boss.js

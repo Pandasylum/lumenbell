@@ -116,8 +116,6 @@ function hitStar(c,p,u,big){if(u<0||u>.5)return;const v=u/.5;star(c,p[0],p[1],(b
 function groundRings(c,p,u,n,R){for(let i=0;i<n;i++){const q=clp((u-i*.15)/.9,0,1);if(q>0&&q<1){c.save();c.strokeStyle='rgba(255,214,120,'+(1-q)+')';c.lineWidth=10*(1-q)+1;c.beginPath();c.ellipse(p[0],p[1],40+R*q,8+R*.16*q,0,0,TAU);c.stroke();c.restore()}}}
 function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;k<n;k++){const q=k/n;pts.push([lerp(a[0],b[0],q)+(r()-.5)*46,lerp(a[1],b[1],q)+(r()-.5)*12])}pts.push(b);
  strk(c,pts,[[w*2.6,'rgba(255,190,80,'+.35*al+')'],[w,'rgba(255,224,138,'+al+')'],[w*.4,'rgba(255,255,244,'+al+')']]);return pts}
-/* tons des laines des anciens égarés, encore dessinés par la masse de la phase II (FIN.egare, 25-boss-fin.js) */
-const VCL=[['#6a5538','#4a3a26','#8a7350'],['#4d5560','#343a44','#6d7682'],['#6b4a3c','#4a3128','#8c6a58']];
 /* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.
    Plus de brun chaud ni de filet vert permanent : la sève ne court que pendant la rage (o.sap). o.back : brin de l'arrière (plus sombre, liseré discret) ; o.thorn : épines le long du brin */
 function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const A=[],B=[];let sa=0,sb=0;
