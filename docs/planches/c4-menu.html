@@ -4471,7 +4471,7 @@ ul{color:var(--mut);margin:6px 0;padding-left:20px}li b{color:var(--tx)}
 &lt;li&gt;&lt;b&gt;Couleur du Chapitre V&lt;/b&gt; : argent &lt;b&gt;#c9ced3&lt;/b&gt; (choisie par Kevin ; le violet est réservé au C6). Fond du carton : une braise sous un tas de cendre, juste devinée (comme le livre de glace annonçait le C4).&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Outro 1&lt;/b&gt; : le Veilleur s&#x27;avance jusqu&#x27;au Scribe, s&#x27;arrête devant la lanterne éteinte, puis se détourne et repart (la pose « lever la lanterne » du jeu raccourcit le bâton : notée pour le moteur).&lt;/li&gt;
 &lt;/ul&gt;
-&lt;script&gt;window.C4_FIN=true;&lt;/script&gt;&lt;script&gt;(()=&gt;{&#x27;use strict&#x27;;
+&lt;script&gt;(()=&gt;{&#x27;use strict&#x27;;
 /* ---------- shared/ : commun à la série (voir shared/NOTES.md). Un seul objet, LB, dans l&#x27;IIFE du chapitre ---------- */
 const LB={};
 /* Polices du canvas : mêmes familles que --font-display / --font-body du CSS (build/fonts.css, inlinées par le build) */
@@ -6727,7 +6727,7 @@ const CT4={
   i2:{z:1.42,fx:[520,560],fy:340,cyc:2.4},                                       /* archives : les novices copient le registre */
   i3:{z:[1.04,1.12],line:[.8,6.6]},                                              /* gros plan : la même page, l&#x27;encre qui pâlit */
   i4:{walk:[.2,6.6],from:-60,to:600,y:448,s:.82,ice:250,step:21,tw:[830,300,.26]},/* le bout des glaces : ses pas, les premiers */
-  i4fin:{t:[2.4,3.2,5.6,6.5],x:[905,705],y:392,s:.17,sillon:120},             /* l&#x27;aileron au loin (window.C4_FIN) : sort, fend la neige vers la gauche, s&#x27;enfonce ; échelle de la plume P3 ; longueur du sillon */
+  i4fin:{t:[2.4,3.2,5.6,6.5],x:[905,705],y:392,s:.17,sillon:120},             /* l&#x27;aileron au loin (validé ; window.C4_FIN=false l&#x27;éteint) : sort, fend la neige vers la gauche, s&#x27;enfonce ; échelle de la plume P3 ; longueur du sillon */
   i5:{walk:3.6,from:-70,titre:.6},                                               /* la terrasse : le Veilleur entre à sa place ; titre */
   o1:{z:1.45,fx:470,fy:322,va:[.4,2.6],x:440,part:[4.6,7]},                        /* la lanterne du Scribe reste éteinte */
   o2:{z:[1,1.07],gel:[.3,.72]},                                                  /* la page : une ligne a survécu */
@@ -6938,7 +6938,7 @@ function i4(p,t,lt,c){const A=CT4.i4,[tx,tby,tty]=A.tw,u=sg(lt,A.walk[0],A.walk[
   exterior(c,t);D.mist(c,312,26,&#x27;176,196,214&#x27;,.24,t*6,2);
   towerScene(c,t,tx,tby,tty,null,640);cloudSea(c,t,tby+24);field(c,[[352,8,41,&#x27;#62788c&#x27;,&#x27;rgba(206,222,236,.3)&#x27;]]);
   field(c,[[380,10,42,&#x27;#7a8fa3&#x27;,&#x27;rgba(214,228,240,.35)&#x27;]]);
-  if(window.C4_FIN)finFar(c,lt,t);
+  if(window.C4_FIN!==false)finFar(c,lt,t);   /* aileron validé le 21 déc. (docs/decisions/2026-12-21-c4-menu.md) */
   /* sol : la glace à gauche (facettes, fissures), la neige vierge ensuite */
   D.poly(c,[[-40,410],[1000,404],[1000,560],[-40,560]],&#x27;#b9c8d5&#x27;);
   const ice=new Path2D();ice.moveTo(-40,408);ice.lineTo(A.ice-30,410);ice.quadraticCurveTo(A.ice+20,440,A.ice-10,480);ice.quadraticCurveTo(A.ice+60,520,A.ice+20,560);ice.lineTo(-40,560);ice.closePath();

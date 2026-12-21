@@ -2,7 +2,7 @@
 # Usage : python3 build.py [chemin du dépôt] [sortie]  (défaut /home/user/lumenbell). Lit le dépôt, ne l'écrit pas (sauf la sortie).
 # Menu : vraie page de chapitre réduite au menu commun (LB.menu de shared/js/28-ui.js, page du C3 assemblée par build/assemble.py),
 #   couleurs du C4 à la place de celles du C3, scène = scene.js (seul fichier neuf) sur le décor P1 et le Grand Blanc P3 des planches validées.
-# Intro 4 : la planche validée c4-cines (src-c4-cines/build.py) avec l'aileron allumé (window.C4_FIN, éteint par défaut dans c4-cines.html).
+# Intro 4 : la planche validée c4-cines (src-c4-cines/build.py), aileron compris (validé le 21 déc.).
 import sys,pathlib,subprocess,html as H_
 R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell')
 H=pathlib.Path(__file__).parent;P=R/'docs/planches'
@@ -39,7 +39,7 @@ menu=keep+js+'\n})();\n'+end
 # --- intro 4 : la planche des cinés, aileron allumé
 tmp=H/'_cines.html'
 subprocess.run([sys.executable,str(P/'src-c4-cines/build.py'),str(R),str(tmp)],check=True,stdout=subprocess.DEVNULL)
-cines=tmp.read_text(encoding='utf-8').replace('<script>','<script>window.C4_FIN=true;</script><script>',1);tmp.unlink()
+cines=tmp.read_text(encoding='utf-8');tmp.unlink()
 page=(H/'page.html').read_text(encoding='utf-8').replace('/*MENU*/',H_.escape(menu,quote=True)).replace('/*CINES*/',H_.escape(cines,quote=True))
 out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else P/'c4-menu.html'
 out.write_text(page,encoding='utf-8');print(out,len(page))

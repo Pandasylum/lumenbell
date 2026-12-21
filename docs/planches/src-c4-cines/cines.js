@@ -11,7 +11,7 @@ const CT4={
   i2:{z:1.42,fx:[520,560],fy:340,cyc:2.4},                                       /* archives : les novices copient le registre */
   i3:{z:[1.04,1.12],line:[.8,6.6]},                                              /* gros plan : la même page, l'encre qui pâlit */
   i4:{walk:[.2,6.6],from:-60,to:600,y:448,s:.82,ice:250,step:21,tw:[830,300,.26]},/* le bout des glaces : ses pas, les premiers */
-  i4fin:{t:[2.4,3.2,5.6,6.5],x:[905,705],y:392,s:.17,sillon:120},             /* l'aileron au loin (window.C4_FIN) : sort, fend la neige vers la gauche, s'enfonce ; échelle de la plume P3 ; longueur du sillon */
+  i4fin:{t:[2.4,3.2,5.6,6.5],x:[905,705],y:392,s:.17,sillon:120},             /* l'aileron au loin (validé ; window.C4_FIN=false l'éteint) : sort, fend la neige vers la gauche, s'enfonce ; échelle de la plume P3 ; longueur du sillon */
   i5:{walk:3.6,from:-70,titre:.6},                                               /* la terrasse : le Veilleur entre à sa place ; titre */
   o1:{z:1.45,fx:470,fy:322,va:[.4,2.6],x:440,part:[4.6,7]},                        /* la lanterne du Scribe reste éteinte */
   o2:{z:[1,1.07],gel:[.3,.72]},                                                  /* la page : une ligne a survécu */
@@ -222,7 +222,7 @@ function i4(p,t,lt,c){const A=CT4.i4,[tx,tby,tty]=A.tw,u=sg(lt,A.walk[0],A.walk[
   exterior(c,t);D.mist(c,312,26,'176,196,214',.24,t*6,2);
   towerScene(c,t,tx,tby,tty,null,640);cloudSea(c,t,tby+24);field(c,[[352,8,41,'#62788c','rgba(206,222,236,.3)']]);
   field(c,[[380,10,42,'#7a8fa3','rgba(214,228,240,.35)']]);
-  if(window.C4_FIN)finFar(c,lt,t);
+  if(window.C4_FIN!==false)finFar(c,lt,t);   /* aileron validé le 21 déc. (docs/decisions/2026-12-21-c4-menu.md) */
   /* sol : la glace à gauche (facettes, fissures), la neige vierge ensuite */
   D.poly(c,[[-40,410],[1000,404],[1000,560],[-40,560]],'#b9c8d5');
   const ice=new Path2D();ice.moveTo(-40,408);ice.lineTo(A.ice-30,410);ice.quadraticCurveTo(A.ice+20,440,A.ice-10,480);ice.quadraticCurveTo(A.ice+60,520,A.ice+20,560);ice.lineTo(-40,560);ice.closePath();
