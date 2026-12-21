@@ -20,25 +20,21 @@ const T={
     wisps:[[388,170,20,.16],[419,230,31,.13],[443,190,25,.15]],               /* y, largeur, vitesse, opacité */
     sparks:{n:4,life:3.4,rise:64,spread:110},
     chain:{f:1.2,amp:5}},
-  p2:{drip:[[404,128,6.5,0],[604,112,9,2.2],[1098,150,7.5,4.1]],  /* x, y de la pointe, période (s), décalage */
-    cart:{every:26,dur:15,y:338},shimmer:{n:7,v:9},
-    /* fond fixe de la Fonderie (36-p2-decor.js), repère monde de la maquette */
-    fond:{vp:[667,384],lave:600,
-      mur:{s:.78},                                             /* plan du mur du fond (échelle par rapport au premier plan) */
-      nef:[.82,.63,.48,.36,.27,.2],                            /* doubleaux de la nef vue par le grand portail (part de la taille du portail), du plus proche au plus loin */
-      portail:{x:566,w:202,y:330,fl:100},                      /* centré sur le point de fuite */
-      ateliers:[[196,96],[318,96]],
-      four:{cx:946,socle:[350,600],gorge:132,ventre:130,haut:66,cercles:[188,262,330]},
-      piliers:[[166,34],[776,32]],rail:[180,880,96,150]}},
+  p2:{zw:.78,                                                    /* échelle du « monde » de la maquette (1230 x 692, lave à y = 600) à l'écran */
+    drip:[[556,112,6.5,0],[704,104,9,2.2],[1098,150,7.5,4.1]],  /* x, y de la pointe, période (s), décalage */
+    cart:{every:26,dur:15}},
   p3:{sway:{a:.03,f:.9,a2:.012,f2:1.7},
     clap:{lag:.2,gain:1.7,max:.5,len:44,idle:.05},                          /* battant : retard (s), ampleur, butée (rad), longueur, souffle du vent */
-    clouds:[[92,360,5,.6,0],[168,460,3,.66,1],[40,280,8,.42,0]],
-    crows:[{x:68,y:345,s:1.15},{x:137,y:341,s:.9},{x:306,y:101,s:.7}],crow:{out:1.5,away:5.2,back:1.3},
+    clouds:[[72,300,5,.8,0],[176,400,3,.96,1]],                            /* y, largeur, vitesse (px/s), opacité, sprite */
+    crows:[{x:68,y:342,s:1.15},{x:137,y:341,s:.9},{x:306,y:101,s:.7}],crow:{out:1.5,away:5.2,back:1.3},
     wisps:[[372,180,70,.2],[398,260,96,.16],[436,220,84,.18]],
     flag:{x:113,y:276,len:24,h:8,f:5.5,amp:3},flag2:[895,280],
     stars:{n:12,f:[.7,1.5]},shoot:{every:17,dur:.8},birds:{n:5,every:23,dur:13,size:4,flap:8,y:196},
-    sea:[[296,300,7,.2],[311,380,11,.2],[325,340,16,.24],[304,260,5,.16]],     /* brume qui dérive sur la mer de nuages : y, largeur, vitesse, opacité */
-    rope:{x:446,len:250,f:.8,amp:5},banner:{f:2.2,amp:3},recul:{s:.74,o:[398,165],dx:34},tours:[[92,.66],[862,.6],[604,.4],[212,.48]],toursY:306,win:{f:2.1,a:.3}}};
+    mer:[[292,360,6,.26],[312,460,-9,.24],[332,420,14,.28]],                 /* bouffées sur la mer de nuages : y, largeur, vitesse, opacité */
+    sol:{lan:{x:PX+48,rx:158,ry:46,cols:['rgba(255,178,104,.46)','rgba(246,142,98,.30)','rgba(220,116,122,.17)']},   /* lumières posées sur les dalles : lanterne, braise du Colosse */
+      bra:{x:BX-20,rx:200,ry:48,cols:['rgba(255,136,70,.30)','rgba(236,104,66,.19)','rgba(196,80,76,.10)']}},
+    neige:{n:[36,26,7],r:[[.5,1.1],[1,2],[2,2.9]],vx:[9,24,58],vy:[13,26,56],a:[.45,.75,.4]},   /* trois profondeurs : nombre, rayon, vitesses, opacité */
+    rope:{x:446,len:250,f:.8,amp:5},banner:{f:2.2,amp:3},recul:{s:.74,o:[398,165],dx:34},tours:[[92,.66],[862,.6],[604,.4],[212,.48]],toursY:306}};
 const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const poly=(c,p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};

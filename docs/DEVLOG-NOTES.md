@@ -323,3 +323,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 P1 refaite : la lune se lève derrière le Colosse et éclaire vraiment le pont, son feu roule et rebondit sur les dalles, les comètes du contre laissent un ruban de lumière.
 - Nouveau Veilleur dans tout le jeu : genoux, cape en vrai tissu, crosse de laiton à feuilles avec sa lanterne pendue ; il marche, encaisse et respire.
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
+- Fonderie refaite : une cathédrale de feu, où seule la brèche du pont effondré laisse tomber un peu de nuit sur le Veilleur.
+- Clocher refait : la lune éclaire la terrasse enneigée dalle par dalle ; au loin, les tours restent éteintes jusqu'au final, où leurs fenêtres s'allument une à une.

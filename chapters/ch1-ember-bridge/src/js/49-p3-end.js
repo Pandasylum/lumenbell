@@ -115,7 +115,7 @@ function scene(c,t){
  const {o,f}=poseFin(t),tm=reduce?0:t;
  const sec=reduce?0:Math.max(26*choc(t,T_F,.6,.1),14*choc(t,T_F+.2,.4,0),9*choc(t,JET+.55,.25,0),...COUPE.map(a=>10*choc(t,a,.25,0)),18*choc(t,COUP,.4,0),20*choc(t,CHUTE+.55,.35,0),12*choc(t,CHUTE+1.55,.3,0),5*bosse(t,.3,1.5),...[0,1,2,3,4].map(i=>9*choc(t,COUP+.2+i*.2,.2,0)),10*choc(t,2.75,.25,0));
  c.save();c.translate(Math.sin(t*91)*sec,Math.cos(t*77)*sec*.7);
- BEL3.draw(c,tm,true);   /* le fanal (premier plan) est posé après le Veilleur : sa cape passe derrière */
+ BEL3.draw(c,tm);   /* le fanal (premier plan) est posé après le Veilleur : sa cape passe derrière */
  const or_=bosse(t,.2,T_F+1,.5);if(or_)k3orage(c,tm,or_);
  fanalFeu(c,t);   /* lueur ; la flamme suit le fanal, après le Veilleur */
  ombre(c,BX3+o.dx-(f.on?40*f.r:0),150,.5);
@@ -149,19 +149,16 @@ function scene(c,t){
  [JET,...COUPE,COUP,CHUTE+.55].forEach(T=>{const v=t-T;if(v>0&&v<.18)rect(c,0,0,960,540,'rgba(255,255,255,'+.35*FL_*(1-v/.18)+')')})}
 
 /* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
-/* fenêtres des tours du décor (celles de BEL3 : DK.T.p3.tours), au droit de la baie : x, y, échelle ; la lueur s'y pose, jamais à la pointe */
-const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k}));
+/* fenêtres des tours du décor (DK.T.p3.tours) : grises tant que la tour n'a pas répondu, dorées ensuite ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
+const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY+6-110.2*k})),BAIE=new Path2D('M-8.5 12.8V-3.3Q-8.5 -12.8 0 -12.8Q8.5 -12.8 8.5 -3.3V12.8Z');
 function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
- BEL3.plans(c);
- FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k,8.4*k,26*k,'#3a2c5c'));
- FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,20+w*9,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);rect(c,x-3.5*k,y-7.5*k,7*k,15*k,'#fff3c8')});
- mist(c,388,40,'206,168,204',.5,((reduce?0:t)*.012)%1,DY3);mist(c,424,44,'178,150,196',.65,1-((reduce?0:t)*.016)%1,DY3);
- c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);
- /* le Phare Noyé : silhouette éteinte, les pieds dans la brume */
- c.save();c.translate(0,DY3);
- path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#2f3552');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
- c.restore();
- mist(c,456,26,'90,80,130',.6,((reduce?0:t)*.01)%1,DY3);c.restore();air(c,t)}
+ BEL3.plans(c,reduce?0:t,()=>{
+ /* le Phare Noyé : silhouette éteinte, vitre grise, le pied dans les nuages */
+  c.save();c.translate(0,DY3);
+  path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
+  c.restore();});
+ FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,14+w*4,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=a;c.fillStyle='#fff3c8';c.fill(BAIE);c.restore()});
+ c.restore();air(c,t)}
 
 /* ---- plan 3 : plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
 const LUNE=[628,262],SS=1.16,SPX=648,SOLF=452;
