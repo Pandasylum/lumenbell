@@ -18,7 +18,7 @@ p1+="\nbuild();SHOW_HUD=false;\nreturn{decor,drawBros,drawBro,BROS,POSE,hero,mis
 p3m=(P/'src-c4-p3/main.js').read_text(encoding='utf-8')
 p3m=p3m[:p3m.index('/* ======================= lecture')]
 p3=''.join((P/('src-c4-p3/'+f)).read_text(encoding='utf-8')+'\n' for f in ['decor.js','boss.js'])+p3m
-p3+="\nreturn{roomBack,roomFront,pupitre,scribe,breath,hero,ARCH,FRONT,VX,HY,GY,snow,leaf,PAPER,INK,COLD,WARM};"
+p3+="\nreturn{vane,roomBack,roomFront,pupitre,scribe,breath,hero,ARCH,FRONT,VX,HY,GY,snow,leaf,PAPER,INK,COLD,WARM};"
 own=(H/'cines.js').read_text(encoding='utf-8')
 js=f"""(()=>{{'use strict';
 {shared}

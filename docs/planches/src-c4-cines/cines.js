@@ -11,6 +11,7 @@ const CT4={
   i2:{z:1.42,fx:[520,560],fy:340,cyc:2.4},                                       /* archives : les novices copient le registre */
   i3:{z:[1.04,1.12],line:[.8,6.6]},                                              /* gros plan : la même page, l'encre qui pâlit */
   i4:{walk:[.2,6.6],from:-60,to:600,y:448,s:.82,ice:250,step:21,tw:[830,300,.26]},/* le bout des glaces : ses pas, les premiers */
+  i4fin:{t:[2.4,3.2,5.6,6.5],x:[905,705],y:392,s:.17,sillon:120},             /* l'aileron au loin (window.C4_FIN) : sort, fend la neige vers la gauche, s'enfonce ; échelle de la plume P3 ; longueur du sillon */
   i5:{walk:3.6,from:-70,titre:.6},                                               /* la terrasse : le Veilleur entre à sa place ; titre */
   o1:{z:1.45,fx:470,fy:322,va:[.4,2.6],x:440,part:[4.6,7]},                        /* la lanterne du Scribe reste éteinte */
   o2:{z:[1,1.07],gel:[.3,.72]},                                                  /* la page : une ligne a survécu */
@@ -221,6 +222,7 @@ function i4(p,t,lt,c){const A=CT4.i4,[tx,tby,tty]=A.tw,u=sg(lt,A.walk[0],A.walk[
   exterior(c,t);D.mist(c,312,26,'176,196,214',.24,t*6,2);
   towerScene(c,t,tx,tby,tty,null,640);cloudSea(c,t,tby+24);field(c,[[352,8,41,'#62788c','rgba(206,222,236,.3)']]);
   field(c,[[380,10,42,'#7a8fa3','rgba(214,228,240,.35)']]);
+  if(window.C4_FIN)finFar(c,lt,t);
   /* sol : la glace à gauche (facettes, fissures), la neige vierge ensuite */
   D.poly(c,[[-40,410],[1000,404],[1000,560],[-40,560]],'#b9c8d5');
   const ice=new Path2D();ice.moveTo(-40,408);ice.lineTo(A.ice-30,410);ice.quadraticCurveTo(A.ice+20,440,A.ice-10,480);ice.quadraticCurveTo(A.ice+60,520,A.ice+20,560);ice.lineTo(-40,560);ice.closePath();
@@ -233,6 +235,18 @@ function i4(p,t,lt,c){const A=CT4.i4,[tx,tby,tty]=A.tw,u=sg(lt,A.walk[0],A.walk[
   c.fillStyle='rgba(6,12,20,.35)';c.beginPath();c.ellipse(x,A.y+1,26*A.s,4,0,0,TAU);c.fill();
   c.save();c.translate(x,A.y);c.scale(A.s,A.s);try{LB.drawWatcher(c,0,0,u>0&&u<1?'walk':'idle',t,{id:3})}catch(e){console.error(e)}c.restore();
   D.mist(c,470,18,'214,228,240',.14,t*10,7);snowfall(c,t,80,.8,9);D.vign(c,.55)}
+
+/* l'aileron du Grand Blanc, au loin : la plume de la planche P3 (vane), petite et sombre, qui fend la neige sans un regard pour le Veilleur.
+   Sort de la neige, glisse vers la gauche en laissant un sillon qui se referme, s'enfonce. Aucune lueur, aucun œil. */
+function finFar(c,lt,t){const F=CT4.i4fin,[a,b,d,e]=F.t;if(lt<a||lt>e)return;
+  const u=sg(lt,a,e),x=lp(F.x[0],F.x[1],u),up=sg(lt,a,b)*(1-sg(lt,d,e)),L=104*F.s,Hh=122*F.s;
+  /* sillon : la neige ouverte derrière l'aileron, qui se referme */
+  const x0=Math.min(F.x[0],x+F.sillon);if(x0>x){const g=c.createLinearGradient(x,0,x0,0);g.addColorStop(0,'rgba(52,70,90,'+(.5*up+.2)+')');g.addColorStop(1,'rgba(52,70,90,0)');
+    c.fillStyle=g;c.beginPath();c.ellipse((x+x0)/2,F.y+1,(x0-x)/2,1.6,0,0,TAU);c.fill();c.fillStyle='rgba(226,238,248,.45)';c.fillRect(x+4,F.y-1.4,(x0-x)*.6,1)}
+  c.save();c.beginPath();c.rect(x-40,F.y-Hh-20,90,Hh+20+2);c.clip();
+  c.translate(x-L*.3,F.y+(1-up)*Hh*1.05);P3.vane(c,L,Hh,{deep:6*F.s*5,eye:0});c.restore();
+  /* neige soulevée au pied de l'aileron */
+  const r=rn(31);for(let i=0;i<9;i++){const k=((t*1.6+r())%1),px=x+L*.2+k*18+r()*6,py=F.y-2-Math.sin(k*Math.PI)*(4+r()*5);flake(c,px,py,.7+r()*.6,'rgba(226,238,248,'+(.6*up*(1-k))+')')}}
 
 /* ---------- intro 5 : la terrasse ; le Veilleur entre à sa place de combat ; titre ---------- */
 function i5(p,t,lt,c){const E=CT4.i5;P1.decor(c,t,0);
