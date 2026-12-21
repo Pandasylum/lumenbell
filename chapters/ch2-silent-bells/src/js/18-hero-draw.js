@@ -18,7 +18,7 @@ function drawHero(){
   if(S.ghost){for(let i=1;i<4;i++){ctx.globalAlpha=.2/i;heroShape(x-i*34,y,pose,o,0,true)}ctx.globalAlpha=1}
   // afterimages (dodge)
   if(ph===2&&gt-S.dodgeT<.3){ctx.globalAlpha=.25;heroShape(x+24,y,pose,o,0,true);ctx.globalAlpha=1}
-  ell(x,y+2,30,6,'rgba(0,0,0,.45)');
+  {const h=Math.max(0,-(S.heroDY||0)),q=1-Math.min(1,h/300);ell(x,y+2+h,12+18*q,3+3*q,`rgba(0,0,0,${.45*q*q})`)}   // the shadow stays on the floor while he falls
   heroShape(x,y,pose,o,tint);
   // the shield of the block (phase II, and the tap of phase III), as in Ember Bridge: it lasts as long as the action
   if(ph===1&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
@@ -47,6 +47,7 @@ function drawHero(){
 function heroShape(x,y,pose,o,tint,ghost){
   const P=LB.WATCHER_POSES[pose](o.k==null?1:o.k,o,rt),lit=P.lit||(o.staffA!=null&&o.staffA<-1.42-.135);
   const opt=Object.assign({lamp:1-(S.lampDim||0),breath:pose==='idle',lanternCol:LB.watcherLanternCol(S.mode==='play'?S.pl:null,lit)},o);
+  if(S.heroAnim)opt.anim=S.heroAnim;   // curves of a cinematic (fall and landing of phase II)
   if(S.pulse>0&&!ghost)opt.glow=PULSE_FX.base+(PULSE_FX.peak-PULSE_FX.base)*S.pulse;   // entry of phase III: the lantern pulses with the press
   const L=LB.drawWatcher(ctx,x,y,pose,rt,opt);
   if(!ghost){S.orbX=L.lx;S.orbY=L.ly}

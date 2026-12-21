@@ -128,7 +128,7 @@ function drawOrbs(){
         if(k>.05){ctx.strokeStyle=`rgba(${SP.orb.type[typ].col.match(/\d+,\d+,\d+/)[0]},${k*.9})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(h.x,h.y,32*(1-k)+19,0,TAU);ctx.stroke()}continue}
       let p=(gt-th.tl)/(th.ti-th.tl);
       if(th.done){if(th.res==='hit'||th.res==='pass'){if(gt-th.okT>.05)continue;p=1}
-        else{const u=(gt-th.okT)/(th.res==='fooled'?.3:.5),q=pos(1);if(!th.wxp)WX.orb(th,q[0],q[1],r,1);if(u<1)VS.eclatOrbe(q[0],q[1],r,Math.max(.001,u),vx,vy,typ,!th.real,(th.t0*7)%6);continue}}
+        else{const u=(gt-th.okT)/(th.res==='fooled'?.3:.5),q=pos(1);if(!back&&!th.wxp)WX.orb(th,q[0],q[1],r,1);if(u<1)VS.eclatOrbe(q[0],q[1],r,Math.max(.001,u),vx,vy,typ,!th.real,(th.t0*7)%6);continue}}
       if(th.vsi!=null){const m=shardPos(th.vsi),q=SP.dance.split,pp=Math.min(p,1.15);if(Math.abs(pp-q)<.15){mirAllume(th.vsi,m,1-Math.abs(pp-q)/.15);WX.miroir(m,1-Math.abs(pp-q)/.15,true)}
         if(pp>=q&&!th.pv){th.pv=1;mirCasse(m.x,m.y,5,150);MUSIC.fx('glints')}}
       const j=th.k==='orb'&&th.vsi==null?ORB_MENACE.jitter*Math.max(0,1-p*3):0,q=pos(p),x=q[0]+Math.sin(gt*47)*j,y=q[1],b=pos(Math.max(0,p-.02)),dl=Math.hypot(x-b[0],y-b[1])||1,ux=p>.03?(q[0]-b[0])/dl:vx,uy=p>.03?(q[1]-b[1])/dl:vy;

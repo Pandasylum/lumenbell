@@ -1,8 +1,8 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:8.9,out:7.8},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
+const CINE_LEN={1:{in:10.45,out:7.4},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
-   floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch of the ceiling and the camera pulls back (`desc` s, CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.fallen).
+   floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch, lands, and the camera pulls back while the Elder walks in (CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.tombe).
    Phase III entry: the Watcher already stands in the open hull; the camera starts close on him (`revealZ`, on (`revealX`,
    `revealY`)) and pulls back over `reveal` s. Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
 const CINE_P1={drop:3.1,fall:.65,sink:3.2,depth:70,hatch:5.5,dim:3.8,dimD:1.1};
@@ -27,17 +27,21 @@ const VPOSE_OUT={bg:[[.3,0],[.9,.45],[1.4,.6],[1.72,-.35],[2.15,1.0],[3.05,1.1],
   serre:[[.4,0],[1.4,1],[1.72,1.4],[2.2,-.6],[3.05,-.9],[3.25,1.6]],tete:[[.4,0],[1,-.2],[1.72,-.3],[1.95,.42],[3.05,.5],[3.2,.75]],
   buste:[[.4,0],[1.3,.09],[1.72,-.2],[1.95,.16],[3.05,.2],[3.2,.3]],x:[[.5,0],[1.3,18],[1.72,-40],[1.95,22],[3.1,28]],y:[[.5,0],[1.3,-6],[1.72,14],[2.4,6],[3.1,-4],[4.4,60]],
   vent:[[.4,0],[1.4,.5],[1.75,.8],[2.4,1.4],[3.1,2],[4.4,1]],choc:[[1.72,0],[1.9,1]]};
-const CINE_P2={haul:4.0,lift:4.35,slung:5.85,slam:1.0,title:7.4,desc:1.8};
-/* Phase II cinematics, drawing of maquette A15 (docs/decisions/da/maquette-a15-ancien.html). The game's beats (CINE_P2, CINE_LEN) are unchanged: the maquette's instants
-   (seconds of its own 7.8 s entry) are laid on them. Entry: `len` = maquette seconds of the fall + pull-back, played over CINE_P2.desc; `fade` black-in; `fall` the Watcher drops
-   (start, duration, height in px); `cam` pull-back (start, duration, zoom, view centre at the start); `suit` the view follows him; `land` he lands; `leaf` the hatch leaf opens, then
-   shuts behind him and stays shut (rule of 30 Nov 2026, docs/decisions/2026-11-30-c2-trappe-p2.md); `sol` / `dos` the anchor lying on the floor / on the back (x from the King's
-   centre, y from the floor, angle, scale, squash); `hand` haul: maquette instants [crouch, lift, slung, end] laid on [haul, lift, slung, slung + rec]; `shadow` the shadow of the
-   tentacles on the hull (start, fade in / hold / out in s).
-   Death: pieces that fall off the body and stay on the floor, from top to bottom: the cloth falls with its shoulder (slowly, flat on the floor), the far arm breaks off in one go (its pieces start a few frames apart, none hangs in the air), the fist last [fall instant, duration, x from the King's centre, y from the floor, angle, scale] (x, y: centre of the piece). */
-const CINE_A={len:2.7,fade:.5,fall:{t:.5,d:1.15,h:392},cam:{t:1,d:1.7,z:1.75,vx:270,vy:154},suit:{t:.7,d:1.1},land:{t:1.65,d:.8},leaf:{open:[0,.55],shut:[1.3,.45]},
-  sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:4.5,fi:.35,hold:1.0,fo:.35,grow:.9},
-  fallen:{cape:[3.02,1.05,-212,62,1.5,1],ep0:[3.0,.55,-146,34,-1.62,.9],ep1:[3.3,.55,186,36,1.68,.9],armUp:[3.6,.5,-4,24,.7,1],armLow:[3.66,.5,-60,52,1.2,1],harp:[3.72,.55,-250,20,1.0,.95],fist:[4.5,.5,78,50,-1.35,.9]}};
+const CINE_P2={haul:5.55,lift:5.9,slung:7.4,slam:1.0,title:8.95};
+/* Phase II cinematics (board of 21 Dec 2026, docs/planches/c2-ancien.html ; decision docs/decisions/2026-12-21-ancien.md), all in seconds of the cinematic.
+   Entry: `leaf` the hatch opens [start, duration], then shuts behind the Watcher (rule of 30 Nov 2026) and stays shut; `fall` he drops, carried by his cape (start, duration, time to reach
+   his speed, height in px); `cam` pull-back (start, duration, zoom); `pas` the Elder's steps (start, count, duration, share of the step in the air, distance, stride ahead, last small step);
+   `sol` / `dos` the anchor lying on the floor / on the back (x from the Elder's centre, y from the floor, angle, scale, squash); `hand` haul: instants [crouch, lift, slung, end] of the gesture
+   curves laid on [haul, lift, slung, slung + rec]; `shadow` the shadow of the tentacles on the hull (start, fade in / hold / out).
+   Death: `mort` = the anchor drags him (`ancre`, falls in `dA`), a leg gives way (`jambe`), he holds on to the harpoon (`tient`), it slips (`glisse`), he falls on his bell (`choc`), last toll (`toll`);
+   `tombe` = the pieces that come off: instant, rest on the floor [x, y, angle] from the Elder's place, drawing, centre of the piece, scale; `cape` = the same for the cloth. */
+const CINE_A={leaf:[.05,.4,1.95,.5],fall:{t:.42,d:1.3,ramp:.4,h:470},cam:{t:2.0,d:1.7,z:1.75},pas:{t:1.95,n:5,d:.72,u:.7,x:330,av:26,fin:.5},
+  sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:6.05,fi:.35,hold:1.0,fo:.35,grow:.9},
+  mort:{ancre:.38,dA:.62,jambe:1.12,tient:1.55,glisse:1.95,choc:2.42,toll:4.15}};
+{const M=CINE_A.mort;
+CINE_A.tombe={ep1:{t:M.choc+.05,o:[204,34,1.72],p:'epN',A:[0,-20],s:1.2},ep0:{t:M.choc+.42,o:[-236,52,-1.66],p:'epL',A:[0,-20],s:1},harp:{t:M.glisse+.06,o:[-262,14,Math.PI+.07],p:'harpon',A:[-20,0],s:1},
+  armUp:{t:M.choc+.95,o:[-66,30,1.25],p:'hautL',A:[0,36],s:1},armLow:{t:M.choc+.98,o:[-132,60,1.75],p:'basL',A:[0,46],s:1,main:1}};
+CINE_A.cape={t:M.choc+.5,o:[-196,12]}}
 const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,revealY:GY-60,
   /* entry, first beam (it crosses the Watcher at about 12.7 s): the lantern pulses from `pulse` (the press), the dome is held from `on` to `off` (s of the cinematic) */
   guard:{pulse:11.5,on:11.95,off:13.2}};
@@ -45,7 +49,7 @@ const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,re
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
   S.pulse=t>=G.pulse&&t<G.off?.5-.5*Math.cos(2*Math.PI*PULSE_FX.freq*(t-G.pulse)):0}
 function once(k){if(S.cineDone[k])return false;S.cineDone[k]=1;return true}
-function resetCine(s){s.hatchK=0;s.hatchPre=0;s.lampDim=0;s.ripT=0;s.cine=null;s.zapT=0;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.tfT=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
+function resetCine(s){s.cp=null;s.heroAnim=null;s.cinePas=null;s.cineVu=0;s.finN=null;s.hatchK=0;s.hatchPre=0;s.lampDim=0;s.ripT=0;s.cine=null;s.zapT=0;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.tfT=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
 function fadeAll(a,c){if(a<=0)return;ctx.fillStyle=`rgba(${c||'0,0,0'},${clamp(a,0,1)})`;ctx.fillRect(0,0,W,H)}
 /* chapter colours (chapters/ch2-silent-bells/CH2-SPEC.md): II tide turquoise, III roots moss green leaning yellow */
 const CH_COL=LB.CH_COL;   // table commune (shared/js/24-cine.js)
