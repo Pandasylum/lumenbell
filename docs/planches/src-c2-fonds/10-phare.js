@@ -94,7 +94,8 @@ PL.navire=(c,o)=>{const {B,P,poly,line,ton,rn,cl}=PL,r=rn(o.seed||5),pal=o.pal,s
   line(c,[[92,-8],[196,2]],pal[0],7);line(c,[[92,-10],[196,0]],ton(pal,.7),1.8);
   c.restore()};
 /* grand récif : facettes prises par la lumière, pied mouillé ; (x, y) milieu du pied */
-PL.recif=(c,x,y,w,h,seed,pal,lis,s,sec)=>{const {rn,pp,poly,line,ton,B,rect}=PL,r=rn(seed),n=7,T=[];for(let i=0;i<=n;i++){const u=i/n;T.push([x-w+2*w*u+(i&&i<n?(r()-.5)*w*.16:0),i===0||i===n?y:y-h*Math.pow(Math.sin(Math.PI*(u*.86+.07)),1.2)*(.5+r()*.75)])}
+/* crete : points du haut imposés (8), pour un rocher qui porte une tour */
+PL.recif=(c,x,y,w,h,seed,pal,lis,s,sec,crete)=>{const {rn,pp,poly,line,ton,B,rect}=PL,r=rn(seed),n=7,T=crete||[];if(!crete)for(let i=0;i<=n;i++){const u=i/n;T.push([x-w+2*w*u+(i&&i<n?(r()-.5)*w*.16:0),i===0||i===n?y:y-h*Math.pow(Math.sin(Math.PI*(u*.86+.07)),1.2)*(.5+r()*.75)])}
   c.save();const F=pp(T);c.fillStyle=pal[0];c.fill(F);c.clip(F);
   for(let i=0;i<n;i++){const [a,b]=T[i],[d,e]=T[i+1],up=(e-b)*s<0,mx=(a+d)/2+(r()-.5)*w*.12,my=(b+e)/2+h*(.24+r()*.2);poly(c,[[a,b],[d,e],[mx,my]],ton(pal,up?.5+r()*.16:.86+r()*.14));poly(c,[[a,b],[mx,my],[a+(r()-.5)*w*.1,y+2],[a-w*.05,y+2]],ton(pal,up?.12:.34+r()*.1));poly(c,[[d,e],[mx,my],[a+(r()-.5)*w*.1,y+2],[d,y+2]],ton(pal,up?.3+r()*.1:.55+r()*.12))}
   B(c,null,[x-w,y-h,2*w,h],Math.round(w*.7),'rgba(2,10,16,.24)',seed+2,1.1,h*.34,3);B(c,null,[x-w,y-h,2*w,h],Math.round(w*.4),'rgba('+lis+',.12)',seed+4,1.1,h*.26,2.4);if(!sec)rect(c,x-w,y-h*.13,2*w,h*.14,'rgba(2,14,20,.42)');c.restore();

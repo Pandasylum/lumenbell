@@ -84,6 +84,9 @@
   function fleche(c,x,by,ty,col,lit,s,ch){const h=by-ty,k=Math.abs(c.getTransform().a),w=h*.36,e=document.createElement('canvas');e.width=Math.ceil(w*k);e.height=Math.ceil((h+12)*k);const q=e.getContext('2d');q.scale(k,k);q.translate(w/2-x,8-ty);DA.fleche(q,x,by,ty,lit);q.globalCompositeOperation='source-atop';q.save();q.translate(-s*h*.02,h*.006);DA.fleche(q,x,by,ty,col);q.restore();
     const u=h/186;for(let i=0;i<16;i++){const y=by-(10+i*7)*u;rect(q,x-w/2,y,w,Math.max(.7,.9*u),'rgba(10,6,20,.28)');for(let j=-2;j<=2;j++)rect(q,x+(j*9+(i%2)*4.5)*u,y-7*u,Math.max(.5,.7*u),7*u,'rgba(10,6,20,.2)')}
     if(ch)rect(q,x-w/2,ty,w,h,lg(q,0,by-h*.45,0,by,[[0,'rgba('+ch+',0)'],[1,'rgba('+ch+',.5)']]));c.drawImage(e,x-w/2,ty-8,w,h+12);e.width=e.height=0}
+  /* rocher qui porte une Flèche : peint après elle, sa crête monte devant l'assise (pied à by, bas du rocher à y) */
+  const SOC=[[-1.9,.35],[-1.15,-.14],[-.45,-.34],[.3,-.12],[1.08,-.42],[1.75,.32]];
+  function socle(c,x,by,ty,y,w,seed,pal,s){const f=(by-ty)*.134,T=[[x-w,y],...SOC.map(([a,b])=>[x+a*f*s,by+b*f]),[x+w,y]];if(s<0)T.splice(1,6,...T.slice(1,7).reverse());PL.recif(c,x,y,w,y-by+f*.42,seed,pal,OR,s,1,T)}
   /* baie du clocher : allumée (couleur) ou grise (éteinte) ; la lueur reste dans la baie */
   const BAIE=new Path2D('M-9 -95V-112Q-9 -122 0 -122Q9 -122 9 -112V-95Z');
   /* cote : côté du liseré ; la baie se centre sur le fût sombre, que ce liseré décale */
@@ -92,10 +95,10 @@
   const VAL=[[372,340,214],[880,344,232],[560,350,180],[150,356,128],[742,372,118]];
   O[2]={cam:t=>[480,270,1.05+.04*seg(t,0,6)],L:{
       ciel:{dep:.4,z:1.09,k:.85,y1:470,f:(c,m)=>cielAube(c,m,330,[800,318,40],[[260,190,500,66,61],[700,228,420,46,63],[1000,150,360,52,67],[470,110,340,40,71]])},
-      loin:{dep:.6,z:1.09,y0:170,y1:480,f:(c,m)=>{PL.crete(c,-m,W+m,322,26,3,['#e2a08c','#b27688','rgba(130,88,124,.7)','rgba(255,236,200,.8)'],1,480);for(const i of[0,1]){const [x,b,ty]=VAL[i];PL.recif(c,x,b+22,44,48,i+5,['#6b4a6c','#a56e80','#e8ab90'],OR,x<800?1:-1,1);fleche(c,x,b-20,ty,'#875a78','#ffd0a4',x<800?1:-1,'236,170,150')}PL.crete(c,-m,W+m,350,9,23,['#d0908a','#a06a82','rgba(116,78,116,.7)','rgba(255,232,196,.6)'],1,480)}},
-      mi:{dep:.8,z:1.09,y0:120,y1:520,f:(c,m)=>{PL.crete(c,-m,W+m,356,22,8,['#c28086','#855a7c','rgba(92,64,104,.75)','rgba(255,226,186,.7)'],1,520);{const [x,b,ty]=VAL[2];PL.recif(c,x,b+34,64,64,9,['#4e3860','#855a7c','#d99a86'],OR,1,1);fleche(c,x,b-20,ty,'#644668','#ffc79a',1,'200,130,136')}PL.crete(c,-m,W+m,382,10,33,['#a8707e','#744e72','rgba(80,56,96,.75)','rgba(255,226,186,.6)'],1,520);
+      loin:{dep:.6,z:1.09,y0:170,y1:480,f:(c,m)=>{PL.crete(c,-m,W+m,322,26,3,['#e2a08c','#b27688','rgba(130,88,124,.7)','rgba(255,236,200,.8)'],1,480);for(const i of[0,1]){const [x,b,ty]=VAL[i];fleche(c,x,b-20,ty,'#875a78','#ffd0a4',x<800?1:-1,'236,170,150');socle(c,x,b-20,ty,b+22,44,i+5,['#6b4a6c','#a56e80','#e8ab90'],x<800?1:-1)}PL.crete(c,-m,W+m,350,9,23,['#d0908a','#a06a82','rgba(116,78,116,.7)','rgba(255,232,196,.6)'],1,480)}},
+      mi:{dep:.8,z:1.09,y0:120,y1:520,f:(c,m)=>{PL.crete(c,-m,W+m,356,22,8,['#c28086','#855a7c','rgba(92,64,104,.75)','rgba(255,226,186,.7)'],1,520);{const [x,b,ty]=VAL[2];fleche(c,x,b-20,ty,'#644668','#ffc79a',1,'200,130,136');socle(c,x,b-20,ty,b+34,64,9,['#4e3860','#855a7c','#d99a86'],1)}PL.crete(c,-m,W+m,382,10,33,['#a8707e','#744e72','rgba(80,56,96,.75)','rgba(255,226,186,.6)'],1,520);
         const r=rn(6);for(let i=0;i<70;i++){const x=-m+r()*(W+2*m),y=392+r()*20,h=7+r()*11;poly(c,[[x-h*.34,y],[x,y-h],[x+h*.34,y]],'#553a62');poly(c,[[x,y],[x,y-h],[x+h*.34,y]],'#9c6a80')}}},
-      pres:{z:1.09,y0:80,f:(c,m)=>{for(const i of[3,4]){const [x,b,ty]=VAL[i];PL.recif(c,x,b+70,116,108,i+11,['#2a2042','#523c5c','#c98a78'],OR,x<800?1:-1,1);fleche(c,x,b-22,ty,'#38294e','#ffbd8e',x<800?1:-1,'120,80,110')}
+      pres:{z:1.09,y0:80,f:(c,m)=>{for(const i of[3,4]){const [x,b,ty]=VAL[i];fleche(c,x,b-22,ty,'#38294e','#ffbd8e',x<800?1:-1,'120,80,110');socle(c,x,b-22,ty,b+70,116,i+11,['#2a2042','#523c5c','#c98a78'],x<800?1:-1);}
         PL.crete(c,-m,W+m,408,18,13,['#7f5672','#4b3558','rgba(44,32,64,.8)','rgba(255,214,174,.6)'],1,560);
         const lum=(x,y)=>cl(.16+.42*Math.pow(cl(1-Math.abs(x-800)/760),1.3)*(1-.5*cl((y-430)/110)));Q.sable(c,`M${-m-10} 600V432Q200 420 480 428T${W+m+10} 424V600Z`,[-m,418,W+2*m,182],['#191229','#523a56','#dc9a7e'],5,lum,OR);
         const r=rn(16);for(let i=0;i<34;i++){const x=-m+r()*(W+2*m),y=440+r()*96,h=(7+r()*10)*(.5+(y-420)/100);for(let j=0;j<7;j++)line(c,[[x+j*1.6,y],[x+j*4-7,y-h*(.5+r()*.6)]],j%3===1?'#9c6870':'#241833',1.2)}}}},
