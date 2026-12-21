@@ -64,10 +64,10 @@ const NOTE={
   erreur:"<b>Si on appuie sur un reflet.</b> Le bouclier se lève pour rien : l'éclat de la vitre fendue se détache à l'appui et revient sur le Veilleur après sa récupération.",
   ombre:"<b>Ombre aspirée.</b> L'ombre de l'armure se détache et rampe sur les dalles : on tient, le vortex du jeu (celui du Chapitre III) la happe en lambeaux et forme la boule devant le Veilleur ; pleine et fendue quand l'ombre touche ses pieds, on relâche, elle éclate. Puis un estoc. <b>Contre</b> : une boule de lumière lancée de la lanterne sur le heaume.",
   taille:"<b>Taille et onde.</b> L'ombre de la lame s'étale en flaque autour du Veilleur : la taille de givre tombe d'en haut, on tient. Puis l'armure plante sa lame : une onde de givre court au ras des dalles, on saute. <b>Contre</b> : coup de talon du sceptre, l'onde d'ambre repart et fait sauter la glace qui soude l'armure.",
-  p2:"<b>Partie 2 · heaume fendu.</b> Les quatre mêmes figures, sans vitres. Signe unique : le givre gagne l'ombre du Veilleur depuis ses pieds, et le geste se lit sur l'armure (estoc, fauchage, taille). Le leurre est une ombre laissée au sol : le givre la gagne, on ne fait rien. Contre du leurre : les éclats tombés de la rosace renvoient la lumière.",
+  p2:"<b>Partie 2 · heaume fendu.</b> Les quatre mêmes figures, sans vitres. Le signe devient du givre, avec les mêmes formes qu'en partie 1 : il file le long de l'ombre du Veilleur (bloquer), balaie en arc (sauter), s'étale en flaque hérissée autour de lui (tenir). Le leurre est une ombre laissée au sol : le givre la gagne, on ne fait rien. Contre du leurre : les éclats tombés de la rosace renvoient la lumière.",
   rage1:"<b>Rage 1 · La couronne se resserre</b> (seul arrêt). Les reflets quittent la rosace, descendent sur les dalles et cernent le Veilleur en ronde ; les murs s'emplissent de reflets. On tient pendant que la ronde se referme, puis quatre coups : bloquer, bloquer, sauter, bloquer (le reflet qui blanchit frappe ; l'anneau de givre qui se referme se saute). <b>Réussie</b> : la foudre fend le heaume, la rosace éclate, les reflets tombent en éclats.",
   rage2:"<b>Rage 2 du Difficile · Nuit de lune</b> (sans arrêt). La lune emplit le remplage vide, l'ombre du Veilleur s'étire, l'armure s'y fond. Six temps, trois figures : estoc croisé, leurre et vrai, taille et onde. Une fissure de plus à chaque figure, les éclats au sol s'allument en cascade.",
-  ultime:"<b>Ultime · La salle se fend</b> (dernier PV). Six temps : tenir (taille géante), sauter, relâcher (ombre happée par le vortex), bloquer, leurre (un éclat s'allume, on ne fait rien), bloquer. Les murs se fendent à chaque temps. <b>Contre final</b> : la foudre de la lanterne brise l'armure, ses pièces restent au sol. En Facile : tenir, relâcher, bloquer.",
+  ultime:"<b>Ultime · La salle se fend</b> (dernier PV). Six temps : tenir (le givre s'étale en grande flaque autour du Veilleur, la taille géante tombe), sauter, relâcher (ombre happée par le vortex), bloquer, leurre (un éclat s'allume, on ne fait rien), bloquer. Les murs se fendent à chaque temps. <b>Contre final</b> : la foudre de la lanterne brise l'armure, ses pièces restent au sol. En Facile : tenir, relâcher, bloquer.",
   renvoi:"<b>Éclat renvoyé · Difficile seulement.</b> Après un vrai coup bloqué, un morceau de givre saute dans la vitre voisine (partie 1) ou sur un éclat au sol (partie 2) : il blanchit, puis le coup repart de côté, on bloque. Dernier temps de la figure, jamais avec un leurre."
 };
 const PLANS=[
@@ -126,13 +126,18 @@ const INK=a=>'rgba(3,6,11,'+a+')';
 /* la lame de givre fauche : sa pointe suit un arc posé sur les dalles, autour des pieds du Veilleur (s : 0 côté mur, .5 sous lui, 1 côté caméra) */
 const fanE=s=>{const th=Math.PI+.56-1.12*s;return[SX+410*Math.cos(th),GY+2+66*Math.sin(th)]};
 const fanArc=(s0,s1,n)=>{const L=[];for(let i=0;i<=n;i++)L.push(fanE(lerp(s0,s1,i/n)));return L};
-function shadowFan(c,p,a){if(p<=0||a<=0)return;const e=ez(p),arc=fanArc(0,.5*e,8);
-  fillP(c,PP([[560,404],[560,411],[FAN_P[0],FAN_P[1]+3],[FAN_P[0],FAN_P[1]-3]]),INK(.7*a));
-  fillP(c,PP([[FAN_P[0],FAN_P[1]+3]].concat(arc.slice().reverse(),[[FAN_P[0],FAN_P[1]-3]])),INK(.72*a));
-  /* le bord qui avance est net : c'est lui qu'on lit */
-  const B=arc[arc.length-1];line(c,[FAN_P,B],INK(.5*a),3)}
-function shadowPool(c,p,a){if(p<=0||a<=0)return;const e=ez(p);c.fillStyle=INK(.66*a);c.beginPath();c.ellipse(PX+6,GY+7,28+124*e,6+24*e,0,0,TAU);c.fill();
-  fillP(c,PP([[560,403],[560,412],[PX+60,GY+7+10*e],[PX+60,GY+7-10*e]]),INK(.66*a));c.fillStyle=INK(.3*a);c.beginPath();c.ellipse(PX+6,GY+7,(28+124*e)*.6,(6+24*e)*.6,0,0,TAU);c.fill()}
+/* fr : version partie 2, le même signe en givre (il part des pieds du Veilleur, sur son ombre, et prend la forme du geste) */
+const SGN=(fr,a)=>fr?'rgba(206,232,246,'+(.78*a)+')':INK(.72*a);
+function shadowFan(c,p,a,fr){if(p<=0||a<=0)return;const e=ez(p),arc=fanArc(0,.5*e,8);
+  if(!fr)fillP(c,PP([[560,404],[560,411],[FAN_P[0],FAN_P[1]+3],[FAN_P[0],FAN_P[1]-3]]),INK(.7*a));
+  fillP(c,PP([[FAN_P[0],FAN_P[1]+3]].concat(arc.slice().reverse(),[[FAN_P[0],FAN_P[1]-3]])),SGN(fr,a));
+  const B=arc[arc.length-1];line(c,[FAN_P,B],fr?'rgba(240,248,252,'+a+')':INK(.5*a),fr?2:3);
+  if(fr)for(let i=1;i<arc.length;i+=2)spike(c,arc[i][0],arc[i][1],7+5*e,3.5,.4,a)}
+/* flaque : elle s'étale autour du Veilleur, on tient. burst : les pointes se dressent au coup */
+function shadowPool(c,p,a,fr,big,burst){if(p<=0||a<=0)return;const e=ez(p),K_=big?1.25:1,rx=(28+124*e)*K_,ry=(6+24*e)*K_;c.fillStyle=fr?'rgba(206,232,246,'+(.6*a)+')':INK(.66*a);c.beginPath();c.ellipse(PX+6,GY+7,rx,ry,0,0,TAU);c.fill();
+  if(!fr)fillP(c,PP([[560,403],[560,412],[PX+60,GY+7+10*e],[PX+60,GY+7-10*e]]),INK(.66*a));
+  c.fillStyle=fr?'rgba(236,246,252,'+(.45*a)+')':INK(.3*a);c.beginPath();c.ellipse(PX+6,GY+7,rx*.6,ry*.6,0,0,TAU);c.fill();
+  if(fr){ring(c,PX+6,GY+7,rx,ry,'rgba(240,248,252,'+a+')',1.6);for(let i=0;i<16;i++){const an=i/16*TAU+.2,x=PX+6+Math.cos(an)*rx,y=GY+7+Math.sin(an)*ry;spike(c,x,y,(6+4*(i%3))*e*(1+2*(burst||0)),3.5,.25*Math.cos(an),a)}}}
 /* front = partie passée devant le Veilleur ; la crête de cristaux reste un instant sur l'arc balayé */
 function frostFan(c,s,al,front){if(al<=0)return;const E=fanE(s);
   if(!front){c.save();c.globalAlpha=al*.45;fillP(c,PP([FAN_P].concat(fanArc(0,s,10))),'rgba(200,228,244,.5)');c.restore()}
@@ -322,7 +327,9 @@ function render(c,sg,t,TT){
     /* signe : ombre de la lame (partie 1) ou givre sur l'ombre du Veilleur (partie 2) */
     if(k==='estoc'||k==='ras'||k==='taille'){const d=K.sign[k],p=S01(t,T-d,d),a=1-S01(t,T,.3);
       if(part===1){if(k==='estoc')bladeShadow(c,p,a);else if(k==='ras')shadowFan(c,p,a);else shadowPool(c,p,a)}
-      else if(p>0&&a>0){c.save();c.globalAlpha=1-S01(t,T+.2,.35);if(night>0){c.translate(250,412);c.scale(1+2.1*night,1+1.5*night);c.translate(-250,-412)}frostShadow(c,p,S01(t,T,.06)*(1-S01(t,T+.06,.3)));c.restore()}}
+      else if(p>0&&a>0){const bu=S01(t,T,.06)*(1-S01(t,T+.06,.3)),a2=1-S01(t,T+.2,.35);
+        if(k==='ras')shadowFan(c,p,a2,1);else if(k==='taille')shadowPool(c,p,a2,1,b.big,bu);
+        else{c.save();c.globalAlpha=a2;if(night>0){c.translate(250,412);c.scale(1+2.1*night,1+1.5*night);c.translate(-250,-412)}frostShadow(c,p,bu);c.restore()}}}
     if(k==='ras'){const s=S01(t,T-.13,.26),al=(t>T-.13?1:0)*(1-S01(t,T+.16,.45));if(al>0){frostFan(c,s,al,false);if(s>.5)frontQ.push(()=>frostFan(c,s,al,true))}
       frontQ.push(()=>chips(c,PX-20,GY+2,t-T-.13,{n:10,v:200,s:6,seed:17,floor:GY+8,a0:-2.9,da:1.2}))}
     if(k==='onde'){const u=(t-(T-K.wave))/K.wave;if(u>0&&u<1.3){wave(c,u,false,{h:ULT?1.35:1});frontQ.push(()=>wave(c,u,true,{h:ULT?1.35:1}))}
