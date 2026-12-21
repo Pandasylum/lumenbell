@@ -8,8 +8,12 @@ const DK=(()=>{
 const TAU=Math.PI*2,rnd=LB.fx.rnd,P=d=>new Path2D(d),B=LB.da.brush;
 const T={
   p1:{vp:[480,246],far:376,near:452,
+    lune:[618,176,158],                                                        /* x, y, rayon : derrière la tête du Colosse ; toute la lumière froide du pont vient d'elle */
+    sol:{lan:{x:PX+46,rx:150,ry:46,cols:['rgba(255,206,122,.46)','rgba(250,178,104,.30)','rgba(232,146,100,.16)']},   /* lumières posées sur les dalles : centre, rayons, trois tons (lanterne, braise du Colosse, souffle) */
+      col:{x:BX-20,rx:190,ry:48,cols:['rgba(255,132,62,.30)','rgba(236,100,54,.2)','rgba(206,78,56,.11)']},
+      feu:{x:(PX+BX)/2+10,rx:300,ry:56,cols:['rgba(255,176,84,.62)','rgba(250,132,58,.44)','rgba(214,86,50,.24)']}},
     stars:{n:10,f:[.7,1.5]},
-    clouds:[[120,330,6,.62,0],[196,420,3.6,.7,1],[70,250,9,.45,0]],          /* y, largeur, vitesse (px/s), opacité, sprite */
+    clouds:[[86,300,5,.95,0],[196,360,3.2,1,1]],                             /* y, largeur, vitesse (px/s), opacité, sprite */
     birds:{n:6,every:21,dur:12,size:5,flap:8,y:140},
     smoke:[{x:196,y:314,f:.36,K:{n:10,life:15,rise:92,drift:-44,r:[4,17]}},{x:222,y:320,f:.28,K:{n:8,life:17,rise:70,drift:-34,r:[3,13]}}],
     flag:{len:18,h:6.5,f:5,amp:2.4},win:{f:2.3,a:.32},

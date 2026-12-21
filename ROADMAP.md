@@ -9,6 +9,15 @@
 - Tuto (une leçon : le premier bloquer du C1), Facile / Difficile aux trois chapitres (Difficile = rythme du Normal).
 - Chapitre IV Frostbound : lore écrit, planches des trois phases en cours de validation, rien de codé.
 
+## Refonte graphique (ordre de Kevin, 21 déc., prioritaire)
+Méthode et contrôles : `docs/decisions/2026-12-21-refonte-da.md`.
+1. Socle : P1 du C1 et commun `shared/` (en cours), puis essai sur le Redmi.
+2. C1 : P2, P3, menu, cinématiques.
+3. Hub.
+4. C2.
+5. C3.
+6. C4, codé directement à ce niveau.
+
 ## Prochaines étapes (ordre de Kevin, 19 déc.)
 1. Juger sur APK ce qui a été fusionné sans essai sur téléphone : mobile en paysage et décors élargis, sons CC0, VFX, dynamique, aide visuelle, vortex du C3.
 2. Demandes moteur ouvertes : `DEMANDES.md` (`LB.gesture` commun, mutualisation des cartes et du menu).

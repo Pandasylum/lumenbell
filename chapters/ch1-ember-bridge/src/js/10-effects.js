@@ -4,11 +4,12 @@ const FX={sparksMax:1500}; /* plafond d'étincelles vivantes (burst, dust, qBurs
    Réglages de dessin seulement, aucune durée de combat. La phase III fait foi pour les impacts (k3contact, 46-p3-boss.js).
    nuit : à l'impact la nuit se referme derrière les personnages (remplace le voile blanc plein écran) : opacité = éclair × k, plafonnée à max.
    blesse : coup reçu, la braise mord les bords de l'image (remplace le voile rouge plein écran). sol : étincelles posées (vie en s, glissade).
-   coup : taille du contact d'un contre de la phase I (× le rayon de COL_H). cometes : contre du souffle (départ, écart, vol en s, arcs en px).
-   fendu : souffle paré qui se fend sur la garde (vie en s, pointes haute et basse en px). ferme : fissures qui se referment (s).
+   coup : taille du contact d'un contre de la phase I (× le rayon de COL_H). cometes : contre du souffle (départ, écart, vol en s, arcs en px, longueur du ruban en part du trajet).
+   fendu : souffle paré qui se fend en gerbes sur la garde (vie en s ; reste : durée des flammes laissées sur les dalles ; sol : x, y, demi-largeur, hauteur, vie de chacune).
+   trainee : durée de la traînée d'une arme (s). sol2 : lumière de la lanterne sur les dalles, au repos et pendant le bloc. ferme : fissures qui se referment (s).
    boule : double crochet, les deux embrasements de la boule (instants en part de l'élan, largeur). rebond : accélération de la boule vers le visage. gueule : montée de la fissure du souffle enchaîné (s), gueuleK : sa taille ; boule.k : taille de l'embrasement (signaux accentués à la demande de Kevin). */
 const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},sol:{vie:[.5,.95],glisse:.15},
-  coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96]},fendu:{vie:.3,haut:[14,-128],bas:[34,70]},ferme:{jet:.22,faille:.3},
+  coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],ruban:.62},fendu:{vie:.34,reste:1.3,sol:[[0,2,10,40,.75],[44,7,7,33,.84],[71,-3,9,26,.93],[118,5,8,19,1.02],[160,0,6,40,.75]]},sol2:{repos:.62,act:.85},ferme:{jet:.22,faille:.3},trainee:.12,
   boule:{temps:[.28,.7],larg:.22,k:1.6},rebond:1.8,gueule:.28,gueuleK:1.7,
   or:['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],feu:['#ffe08a','#ff9a35','#d4501f','#8e2418']};
 /* ---------- Pauses habitées et temps forts (décision du 19 déc. 2026, planche docs/planches/c1-dynamique.html) : dessin seul, aucune durée de combat ----------

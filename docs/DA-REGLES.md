@@ -1,5 +1,7 @@
 # DA · le Chapitre I fait foi pour le rendu
 
+Refonte du 21 déc. 2026 : la référence de lumière et de matière est la P1 du C1 (`docs/planches/c1-p1-da-plus.html`). Méthode de chaque lot : `docs/decisions/2026-12-21-refonte-da.md`.
+
 Règle de Kevin (7 déc. 2026) : décors, sorts, contres, boss, cinématiques de **tous** les chapitres reprennent le rendu du Chapitre I. Charte d'origine : `docs/decisions/2026-11-27-charte-graphique.md`. Décision : `docs/decisions/2026-12-07-da-c1-partout.md`. Avant tout graphique neuf : planche validée par Kevin (`AGENTS.md`, section DA).
 
 ## Critères vérifiables

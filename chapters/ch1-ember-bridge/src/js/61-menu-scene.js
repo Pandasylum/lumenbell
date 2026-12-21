@@ -15,6 +15,7 @@ const MS_T={
     {y:235,h:70,n:9,a:.34,v:3.2,graine:11},   /* bancs rgb(128,80,112) ; v = unités par seconde, signe = sens */
     {y:320,h:80,n:10,a:.3,v:-5,graine:23}],
   brumeC:'128,80,112',
+  nuit:{x:480,y:225,rx:330,ry:200,c:'30,16,52',a:.62},   /* ombre du ciel derrière les textes du menu : centre, rayons, couleur, opacité */
   yeux:{c:'#ffe282',p:[[692,146],[733,146]],halo:24,a:.55,
     /* [allumé, éteint] en secondes ; boucle, irrégulière ; fondus lents */
     cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}
@@ -53,6 +54,8 @@ const MS_T={
     /* lointain : ciel, lune, montagnes du jeu ; puis la masse diffuse, la silhouette floue, la silhouette nette sur les cornes */
     far=mk(CW,CH);const f=far.getContext('2d');
     f.drawImage(pFar(),0,0,CW,CH);
+    /* nuit douce derrière le titre et les textes : la lune y reste visible sans manger les lettres */
+    {const N=MS_T.nuit;f.save();f.scale(S,S*N.ry/N.rx);const y=N.y*N.rx/N.ry,g=f.createRadialGradient(N.x,y,N.rx*.35,N.x,y,N.rx);g.addColorStop(0,'rgba('+N.c+','+N.a+')');g.addColorStop(1,'rgba('+N.c+',0)');f.fillStyle=g;f.fillRect(N.x-N.rx,y-N.rx,N.rx*2,N.rx*2);f.restore()}
     f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
     f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
     f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
@@ -103,7 +106,7 @@ const MS_T={
       const B=bandes[i],dx=fixe?0:((t*b.v%W)+W)%W,y=(b.y-B.h/2)*S,w=CW;
       c.drawImage(B.e,dx*S-w,y);c.drawImage(B.e,dx*S,y)});
     c.drawImage(near,0,0);
-    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.front(t,0,c,true);c.restore()}   /* fanions, chaînes, cendre, braises des arches */
+    if(!fixe){c.save();c.setTransform(S,0,0,S,0,0);BRD.front(t,c,true);c.restore()}   /* fanions, chaînes, cendre, braises des arches */
     /* le Veilleur vit au repos (respiration, cape, lanterne) : dessiné à chaque image, l'ombre reste dans le calque */
     c.save();c.setTransform(S,0,0,S,0,0);LB.drawWatcher(c,MS_T.veilleur.x,DECK,MS_T.veilleur.pose,t,{glow:.25});c.restore();
     yeux(fixe?1:oeil(t))}

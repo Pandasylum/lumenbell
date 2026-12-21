@@ -121,3 +121,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 - 20 déc. soir : aide visuelle proposée à la 3e défaite en Normal (LB.HELP_AFTER), à chaque défaite en Facile ; bouton centré ; réglage Volume (25/50/75/100 %, lb-vol) dans la roue des chapitres et du hub.
 - 21 déc. 2026 · `LB.mem` : réparation commune des calques vidés par le navigateur (`repair`). Un calque de `LB.cacheLayer` garde sa recette et est redessiné sur place ; un cache hors ensemble se déclare par `LB.mem.onLost(fn)` ; `{jet:true}` pour un calque de travail. Avant : décor et boss du C2 P1, décor du C3 P2 et lueurs du C1 restaient vides. Mémoire des calques inchangée (mem-probe avant et après). Contrôle : `tests/calques.js`.
+
+## 21 déc. 2026 · Refonte, lot 1
+`22-da-kit.js` : `LB.da.matiere`, `cumulus`, `banc`, `nappe`. `23-fx-kit.js` : `LB.fx.jet`, `langue`, `ruban`, `trainee`, `filet`, sans tableau créé par image ; `LB.lowMem` coupe fumée et langues détachées.
+`20-watcher.js` : Veilleur redessiné (articulé, cape simulée dans la mémoire de l'appel, `id` ou position). Options ajoutées : `vit`, `far` (bras du fond au bâton), `dos` ; retirées : `flat`, `white`, `staffAlpha`, `shoulder`, `armR`. `body` réduit le Veilleur entier, prise de la pose comprise.
