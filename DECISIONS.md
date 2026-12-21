@@ -283,3 +283,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-21 · Textes du C4 Frostbound validés, repris mot pour mot FR et EN (docs/textes/ch4.md, notes de mise en scène gardées) · docs/decisions/2026-12-21-c4-textes.md
 - 2026-12-21 · C4 P1 gameplay en marche continue : un bouton d'esquive, 4 sorts, rage 1, rage 2 et rappel en Difficile, ultime, 8/10/14 Frères · docs/decisions/2026-12-21-c4-p1-gameplay.md
 - 2026-12-21 · Un vortex à chaque relâcher du C3 (porteurs, villageois, marcheurs, boule, charge du cerf) : docs/decisions/2026-12-21-c3-vortex-relachers.md
+- 2026-12-21 · C4 P1 planche de gameplay validée : mur de glace en leçon (tenir, relâcher), brèches, chute à 1 PV, chœur de rage 2, ultime à double gouffre, vivant exigé au code · docs/decisions/2026-12-21-c4-p1-planche-gameplay.md
