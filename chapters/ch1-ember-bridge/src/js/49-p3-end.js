@@ -102,7 +102,7 @@ function heros(c,t,k){let x=PX3,y=0,hand=[28,-94],sa=-1.5,saut=false,perche=fals
  LB.drawWatcher(c,x,DECK3+y,'idle',t,{hand,sa,sy:1,rot:0,glow:t>JET&&t<FEU+.4?1:lerp(1,.4,q0),L:76,anim:false,id:1,lit:true,breath:!saut});
  return {x,y,lant:[x+(sa<-1.65?-30:100),DECK3+y-(sa<-1.65?140:sa>.2?40:88)]}}
 /* le fanal s'allume */
-function fanalFeu(c,t){const u=cl((t-FEU)/.6);if(u<=0)return;glow(c,FANAL[0],FANAL[1],260*u,'255,214,120',.75*u);[[1,'#e9761f'],[.68,'#ffb84a'],[.38,'#fff0b8']].forEach(([k,col])=>{const w=15*u*k,h=46*u*k*(1+(reduce?0:.1*Math.sin(t*13+k*7))),x=FANAL[0],y=FANAL[1]+10,q=reduce?0:Math.sin(t*9)*3*k;poly(c,[[x-w,y-h*.22],[x-w*.55,y-h*.62],[x+q,y-h],[x+w*.6,y-h*.55],[x+w,y-h*.22],[x+w*.5,y],[x-w*.5,y]],col)})}
+function fanalFeu(c,t,flamme){const u=cl((t-FEU)/.6);if(u<=0)return;if(!flamme){glow(c,FANAL[0],FANAL[1],260*u,'255,214,120',.75*u);return}[[1,'#e9761f'],[.68,'#ffb84a'],[.38,'#fff0b8']].forEach(([k,col])=>{const w=15*u*k,h=46*u*k*(1+(reduce?0:.1*Math.sin(t*13+k*7))),x=FANAL[0],y=FANAL[1]+10,q=reduce?0:Math.sin(t*9)*3*k;poly(c,[[x-w,y-h*.22],[x-w*.55,y-h*.62],[x+q,y-h],[x+w*.6,y-h*.55],[x+w,y-h*.22],[x+w*.5,y],[x-w*.5,y]],col)})}
 /* l'anneau du Veilleur à la main de pierre : le nom effacé n'est plus que quelques entailles */
 function anneau(c,p){c.save();c.translate(p[0]-4,p[1]+4);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
  c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}
@@ -115,13 +115,14 @@ function scene(c,t){
  const {o,f}=poseFin(t),tm=reduce?0:t;
  const sec=reduce?0:Math.max(26*choc(t,T_F,.6,.1),14*choc(t,T_F+.2,.4,0),9*choc(t,JET+.55,.25,0),...COUPE.map(a=>10*choc(t,a,.25,0)),18*choc(t,COUP,.4,0),20*choc(t,CHUTE+.55,.35,0),12*choc(t,CHUTE+1.55,.3,0),5*bosse(t,.3,1.5),...[0,1,2,3,4].map(i=>9*choc(t,COUP+.2+i*.2,.2,0)),10*choc(t,2.75,.25,0));
  c.save();c.translate(Math.sin(t*91)*sec,Math.cos(t*77)*sec*.7);
- BEL3.draw(c,tm);
+ BEL3.draw(c,tm,true);   /* le fanal (premier plan) est posé après le Veilleur : sa cape passe derrière */
  const or_=bosse(t,.2,T_F+1,.5);if(or_)k3orage(c,tm,or_);
- fanalFeu(c,t);
+ fanalFeu(c,t);   /* lueur ; la flamme suit le fanal, après le Veilleur */
  ombre(c,BX3+o.dx-(f.on?40*f.r:0),150,.5);
  aileSol(c,t,-1,o);aileSol(c,t,1,o);
  const k=colossePierre(c,t,o,f);
  const h=heros(c,t,k);
+ BEL3.fanal(c);fanalFeu(c,t,true);
  marteauLibre(c,t);
  /* la cloche sonne, puis la foudre pleine, comme aux rages */
  k3ondesCloche(c,t-T_F+R_CN.bolt.hit-R_CN.bolt.ring,k.tete,1.35);   /* les ondes du contre continuent là où elles en étaient à la foudre */
