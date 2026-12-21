@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--js-flags=--expose-gc']});
+ await Promise.all([false,true].map(async v=>{const c=await b.newContext({viewport:{width:915,height:412},deviceScaleFactor:2,hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300)));
+ await p.addInitScript(()=>{const ce=document.createElement.bind(document),L=new Set();document.createElement=function(t){const e=ce.apply(document,arguments);if(String(t).toLowerCase()==='canvas')L.add(new WeakRef(e));return e};if(window.OffscreenCanvas){const O=OffscreenCanvas;window.OffscreenCanvas=class extends O{constructor(){super(...arguments);L.add(new WeakRef(this))}}}
+  window.__mb=()=>{gc();let s=0;for(const r of L){const c=r.deref();if(c)s+=c.width*c.height*4/1048576}return +s.toFixed(1)}});
+ await p.goto('file:///tmp/voix/page.html');await p.waitForTimeout(600);if(!v)await p.tap('[data-m=a]');const o=[];
+ for(const s of['repos','echo','cri']){await p.tap(`[data-s=${s}]`);let m=0;for(let i=0;i<5;i++){await p.waitForTimeout(1500);m=Math.max(m,await p.evaluate(()=>__mb()))}o.push(s+' '+m)}console.log(v?'apres':'avant',o.join(' | '))}));await b.close()})()

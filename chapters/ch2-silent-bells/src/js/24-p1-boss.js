@@ -73,92 +73,11 @@ function voiceHand(i,cast,th){const p=voicePos(i);if(i===4)return{x:p.x+84,y:p.y
   if(i===1||i===2)return{x:p.x,y:p.y-96*VK[i]};
   if(i===0&&th&&th.k==='orb'&&VA.par(th))return{x:p.x,y:p.y-96};
   return cast?{x:p.x-84,y:p.y-62}:{x:p.x-46,y:p.y+30}}
-/* ---------- the Voice, articulated (DA, lot 2: maquette A14, docs/decisions/da/maquette-a14-gestes.html) ----------
-   Drawing only: same position and proportions as before (origin = the Voice's anchor, scale VOICE_ART.s), nothing about timing, values, sounds or impacts.
-   Fixed parts (robe, filaments, ribbons, arms, needles, cowl, face base) are cached once per scale as small planes (DA2.plane, scene p2, freed with the scene);
-   each frame only moves them: slices for the robe / filaments / ribbons, rotations for arms, fingers and head. Echoes and clones use the same body (whole, articulated)
-   drawn once into a shared scratch plane, then laid with their alpha (no see-through overlaps, fewer slices, no reflection of their own).
-   VOICE_ART: s scale, oy vertical offset (face on the old position), n slices per moving part (main body / ghost), flip: none */
-const VOICE_ART={s:.95,oy:-6,n:{main:18,ghost:8},box:[-260,-260,540,520]};
+/* ---------- the Voice: gestures ----------
+   The keys below are the gestures of the maquette A14 (docs/decisions/da/maquette-a14-gestes.html): instants come from the threats. The body itself is drawn by 25-voix-corps.js.
+   VOICE_ART: s scale, oy vertical offset (origin = the Voice's anchor) */
+const VOICE_ART={s:.95,oy:-6};
 const VA=(()=>{
-const TAU=Math.PI*2,rn=s=>()=>(s=(s*16807)%2147483647)/2147483647,P2=d=>new Path2D(d);
-const lgr=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
-function vglow(c,x,y,r,rgb,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
-/* a piece: flat fill, shadow only on what is under it, a few crisp planes */
-function pc(c,k,d,fill,plans,ao){const p=P2(d);c.save();c.globalCompositeOperation='source-atop';c.shadowColor='rgba(5,0,14,.9)';c.shadowBlur=ao*k;c.shadowOffsetY=2.5*k;c.fillStyle='rgba(8,0,18,.75)';c.fill(p);c.restore();
-  c.fillStyle=fill;c.fill(p);c.save();c.clip(p);for(const q of plans){c.fillStyle=q[1];c.fill(P2(q[0]))}c.restore()}
-const tr=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(P2(d))};
-function touches(c,box,n,col,seed,ang,len,w){const r=rn(seed);c.save();c.globalCompositeOperation='source-atop';c.lineCap='round';c.strokeStyle=col;
-  for(let i=0;i<n;i++){const x=box[0]+r()*box[2],y=box[1]+r()*box[3],l=len*(.4+r()),a=ang+(r()-.5)*.5;c.globalAlpha=.2+r()*.8;c.lineWidth=w*(.35+r());c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+(r()-.5)*4,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}c.restore()}
-function lisere(src,dx,dy,col){const e=document.createElement('canvas');e.width=src.width;e.height=src.height;const x=e.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';x.drawImage(src,dx*src.k,dy*src.k);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,e.width,e.height);return e}
-const w=k=>Math.sin(k)*8;
-/* drawn pieces (local coordinates, origin = the Voice's anchor); paths from the maquette */
-const RUB=[[-50,180,-22,6,'#5a4684'],[-24,206,10,4.5,'#483a70'],[6,170,-6,3.5,'#3a2e5e'],[32,192,30,2.5,'#2c2248']];
-const needle=(c,k,d)=>{c.save();c.shadowColor='#b48cff';c.shadowBlur=5*k;c.fillStyle=lgr(c,-170,-60,40,110,[[0,'#ffffff'],[1,'#cbb8ee']]);c.fill(P2(d));c.restore()};
-const MAIN_D=['M36 42L28 92L41 46Z','M40 45L44 106L46 46Z','M43 45L60 94L49 42Z'];
-const MAIN_G=['M-108 -52C-130 -66 -152 -70 -176 -60C-152 -64 -132 -58 -111 -47Z','M-111 -49C-136 -52 -160 -42 -178 -20C-156 -36 -134 -44 -111 -43Z','M-111 -45C-130 -34 -144 -16 -148 12C-136 -12 -124 -28 -107 -40Z','M-105 -50C-116 -70 -134 -88 -158 -90C-136 -80 -120 -64 -110 -47Z'];
-const FACE_O='M0 -127C16 -127 26 -112 26 -95C26 -77 14 -63 0 -63C-14 -63 -26 -77 -26 -95C-26 -112 -16 -127 0 -127Z',FACE_CR='M4 -127L0 -106L12 -94L3 -63M0 -106L-26 -99M12 -94L27 -104M-10 -102L-15 -74M6 -82L-8 -68M2 -116L-14 -124';
-let FO=null,FC=null;
-const DEFS={
- fil:{b:[-96,130,170,110],fn:(c,k)=>{for(let r=0;r<7;r++){const x=-62+r*20,l=186+(r%3)*10;pc(c,k,`M${x-6} 140C${x-14+w(r)} 165 ${x+16} 175 ${x+w(r+2)} ${l+14}C${x+4} 178 ${x-4} 165 ${x+7} 140Z`,'#0c0716',[],3)}}},
- robe:{b:[-106,-80,212,300],fn:(c,k)=>{
-  const robe=`M-22 -66C-34 0 -56 90 -92 182L-72 160L-66 ${196+w(1)*.6}L-48 150L-36 ${188+w(2)*.6}L-22 156L-4 ${204+w(3)*.6}L8 158L28 ${190+w(4)*.6}L40 150L62 ${192+w(5)*.6}L66 158L90 178C58 92 36 0 22 -66Z`;
-  pc(c,k,robe,lgr(c,0,-66,0,196,[[0,'#d6ccbc'],[.3,'#9486a6'],[.62,'#4e3a6c'],[1,'#1a1030']]),
-   [['M-22 -66C-34 0 -56 90 -92 182L-72 160C-48 90 -26 10 -12 -62Z','rgba(255,244,228,.34)'],['M8 -62C20 30 40 110 66 158L90 178C58 92 36 0 22 -66Z','rgba(18,6,34,.5)'],['M-10 -20C-18 50 -26 100 -36 188L-22 156C-16 90 -8 40 -4 -16Z','rgba(18,6,34,.34)'],['M2 -10C6 60 6 120 -4 204L8 158C16 100 12 40 8 -8Z','rgba(255,240,230,.14)'],['M10 20C22 80 24 130 28 190L40 150C34 100 24 60 16 24Z','rgba(18,6,34,.32)']],10);
-  c.fillStyle='#07030f';c.fill(P2('M0 -50C-9 -26 -13 6 -6 34L-1 14L3 52C13 18 12 -22 0 -50Z'));
-  tr(c,'M0 -50C-9 -26 -13 6 -6 34L-1 14L3 52C13 18 12 -22 0 -50','rgba(190,140,255,.7)',1.3);vglow(c,0,-4,30,'164,107,255',.3)}},
- brasD:{b:[-4,-62,66,120],fn:(c,k)=>pc(c,k,'M18 -52C46 -34 58 8 46 46L36 44C42 10 32 -20 10 -36Z','#2a2040',[['M18 -52C46 -34 58 8 46 46L42 45C52 8 40 -28 16 -46Z','rgba(160,130,210,.3)']],6)},
- brasG:{b:[-124,-64,118,74],fn:(c,k)=>pc(c,k,'M-18 -54C-44 -50 -60 -20 -80 -18L-104 -50L-112 -43C-100 -18 -90 0 -76 0C-52 0 -36 -28 -10 -34Z','#352850',[['M-18 -54C-44 -50 -60 -20 -80 -18L-104 -50L-106 -46L-80 -12C-58 -12 -42 -42 -16 -46Z','rgba(180,150,230,.35)']],7)},
- capuche:{b:[-60,-196,124,172],fn:(c,k)=>pc(c,k,'M-42 -48C-52 -86 -38 -140 -6 -174L6 -182C14 -150 46 -122 42 -48L26 -56L18 -40L4 -52L-10 -36L-18 -52L-34 -40Z',lgr(c,-40,-170,40,-40,[[0,'#33224e'],[1,'#0e0818']]),[['M-42 -48C-52 -86 -38 -140 -6 -174L2 -176C-24 -138 -34 -96 -28 -52Z','rgba(170,130,225,.32)'],['M6 -182C14 -150 46 -122 42 -48L28 -54C34 -110 16 -140 4 -168Z','rgba(3,0,10,.5)']],10)},
- visage:{b:[-36,-136,72,84],fn:(c,k)=>{c.fillStyle='#06020c';c.beginPath();c.ellipse(0,-95,31,37,0,0,TAU);c.fill();
-  const g=c.createRadialGradient(-9,-107,2,0,-95,34);g.addColorStop(0,'#a89cc8');g.addColorStop(.45,'#3a2f58');g.addColorStop(1,'#0c0816');c.fillStyle=g;c.fill(P2(FACE_O));
-  c.fillStyle='rgba(255,255,255,.22)';c.fill(P2('M-20 -104C-16 -116 -8 -122 0 -122C-10 -112 -16 -100 -18 -88Z'))},tex:0}};
-RUB.forEach(([y,e,d,ep,col],r)=>{const q=w(r),m=`C70 ${y-26+q} 118 ${y+34-q} ${e} ${y+d+q}`;
-  const y0=Math.min(y,y+d)-40,y1=Math.max(y+34+ep*2.6,y+d+ep*3)+20;
-  DEFS['rub'+r]={b:[4,y0,e+14,y1-y0],fn:(c,k)=>{pc(c,k,`M16 ${y}${m}C118 ${y+34-q+ep*2.4} 70 ${y-26+q+ep*3} 16 ${y+ep*2.6}Z`,col,[],3);tr(c,`M16 ${y}${m}`,'rgba(190,160,240,.4)',.8)}}});
-MAIN_D.forEach((d,i)=>{DEFS['mD'+i]={b:[20,36,50,80],fn:(c,k)=>needle(c,k,d)}});
-MAIN_G.forEach((d,i)=>{DEFS['mG'+i]={b:[-188,-102,92,122],fn:(c,k)=>needle(c,k,d)}});
-/* plane of a piece: art, light grain (as the maquette), then the two rim lights (mint on the right, violet below) */
-function piece(id){const D=DEFS[id];if(!D)return null;
-  return DA2.plane('p2','v'+id,SC,()=>{const k=SC,b=D.b;
-    const v=LB.cacheLayer(b[2],b[3],x=>{x.translate(-b[0],-b[1]);D.fn(x,k);if(D.tex!==0){const n=Math.min(260,Math.round(b[2]*b[3]*.0021));touches(x,b,n,'rgba(225,210,240,.08)',131,1.8,15,3);touches(x,b,Math.round(n*.75),'rgba(3,0,12,.2)',137,1.7,17,4)}},{k});
-    v.k=v.width/b[2];const e=document.createElement('canvas');e.width=v.width;e.height=v.height;e.k=v.k;const x=e.getContext('2d');x.drawImage(v,0,0);x.drawImage(lisere(v,2,.6,'#a6e3cc'),0,0);x.globalAlpha=.75;x.drawImage(lisere(v,-2,1.6,'#b48cff'),0,0);
-    return{c:e,b,k:v.k}})}
-/* the plane store hands back whatever make() returned: planes are wrapped as {c,b,k} */
-const pimg=(c,id)=>{const p=piece(id);if(p)c.drawImage(p.c,p.b[0],p.b[1],p.b[2],p.b[3])};
-const at=(c,px,py,a,fn)=>{c.save();c.translate(px,py);c.rotate(a);c.translate(-px,-py);fn();c.restore()};
-/* slices sheared in turn (continuous edges), amplitude growing towards the free end */
-function onY(c,id,amp,ph,ev,n){const p=piece(id);if(!p)return;const b=p.b,cv=p.c,h=b[3]/n,O=u=>Math.sin(ph-u*4.2)*amp*u*u;
-  for(let i=0;i<n;i++){const y=b[1]+i*h,u=i/n,o0=O(u),q=(O((i+1)/n)-o0)/h,l=1+ev*u*u;c.save();c.transform(1,0,q,1,o0-q*y,0);c.drawImage(cv,0,i*h*p.k,cv.width,Math.min((h+.8)*p.k,cv.height-i*h*p.k),b[0]*l,y,b[2]*l,h+.8);c.restore()}}
-function onX(c,id,x0,x1,amp,ph,n){const p=piece(id);if(!p)return;const b=p.b,cv=p.c,L=b[2]/n,O=x=>Math.sin(ph-(x-x0)/(x1-x0)*6)*amp*(x-x0)/(x1-x0);
-  for(let i=0;i<n;i++){const x=b[0]+i*L,o0=O(x),q=(O(x+L)-o0)/L;c.save();c.transform(1,q,0,1,0,o0-q*x);c.drawImage(cv,i*L*p.k,0,Math.min((L+.8)*p.k,cv.width-i*L*p.k),cv.height,x,b[1],L+.8,b[3]);c.restore()}}
-/* the face: cached base, live cracks / eye / ink (no blur: cheap enough for every echo) */
-function face(c,T,P,F){
-  if(!FO){FO=P2(FACE_O);FC=P2(FACE_CR)}
-  pimg(c,'visage');const hot=.8+.2*Math.sin(T*(4+P.choc*18))+P.choc*.9;
-  c.save();c.clip(FO);
-  if(F.lit>0){c.globalCompositeOperation='lighter';const g2=c.createRadialGradient(-2,-85,1,-2,-85,22);g2.addColorStop(0,`rgba(150,255,235,${F.lit*(.75+.25*Math.sin(T*3.4))})`);g2.addColorStop(1,'rgba(79,224,204,0)');c.fillStyle=g2;c.fillRect(-26,-130,52,64);c.globalCompositeOperation='source-over'}
-  c.lineCap='round';c.lineJoin='round';c.strokeStyle=`rgba(199,155,255,${Math.min(.5,.2*hot)})`;c.lineWidth=6;c.stroke(FC);c.strokeStyle='#c8a0ff';c.lineWidth=2.2;c.stroke(FC);c.strokeStyle='#f6efff';c.lineWidth=.8;c.stroke(FC);c.restore();
-  c.strokeStyle='#05030a';c.lineWidth=3;c.stroke(FO);
-  const ex=-10+Math.sin(T*1.9)*2.5,bl=(T%3.3)<.12?.15:1;vglow(c,ex,-90,10,'127,214,255',.7);c.fillStyle='#bfeaff';c.beginPath();c.ellipse(ex,-90,3+P.choc*1.5,(2.4+P.choc*2)*bl,0,0,TAU);c.fill();
-  vglow(c,0,-95,46,'180,140,255',.25*hot);
-  if(F.ko>0){c.strokeStyle='rgba(230,210,255,.9)';c.lineWidth=1.5;const m=Math.min(1,F.ko*3)*32;for(let k=0;k<9;k++){const a=k/9*TAU;c.beginPath();c.moveTo(0,-95);c.lineTo(Math.cos(a)*m,-95+Math.sin(a)*m);c.stroke()}}}
-/* the whole body for pose P at time T; n slices per moving part; F = {noFace, lit, ko} */
-function draw(c,T,P,n,F){
-  const v=1+P.vent*2.2,ph=T*(2.4+P.vent*5);
-  /* cinematic death (maquette A13, `defait`): every part drifts off its place and turns, by the square of the progress */
-  const dx=(P.defait||0)*(P.defait||0),part=(x,y,a,fn)=>{if(!dx){fn();return}c.save();c.translate(x*dx,y*dx);at(c,0,0,a*dx,fn);c.restore()};
-  const brasG=()=>part(-170,40,-1.4,()=>at(c,-14,-44,P.bg+Math.sin(T*1.7)*.07,()=>{pimg(c,'brasG');for(let i=0;i<4;i++)at(c,-108,-47,P.serre*(i-1.5)*.24+Math.sin(T*3.1-i*.9)*(.07+.1*P.vent),()=>pimg(c,'mG'+i))}));
-  const brasD=()=>part(120,90,1.1,()=>at(c,18,-48,P.bd+Math.sin(T*1.7+2.2)*.05,()=>{pimg(c,'brasD');for(let i=0;i<3;i++)at(c,42,44,P.serre*(i-1)*.3+Math.sin(T*3.6-i*1.1)*(.08+.1*P.vent),()=>pimg(c,'mD'+i))}));
-  at(c,0,40,P.buste,()=>{
-    part(0,120,0,()=>onY(c,'fil',11*v,ph*1.2,0,n));
-    for(let i=0;i<4;i++)part(190+i*25,-70+i*55,(i-1.5)*.5,()=>at(c,16,[-50,-24,6,32][i],Math.sin(T*1.3+i*1.4)*.06-P.vent*.12*(i%2?1:-.6),()=>onX(c,'rub'+i,10,263,(9+i*2.5)*v,ph+i*1.7,n)));
-    if(!P.mains)brasD();
-    part(0,150,0,()=>onY(c,'robe',7*v,ph*.9,.05+.04*Math.sin(T*1.9)+P.vent*.14,n));
-    if(!P.mains)brasG();
-    part(-30,-150,-1.2,()=>at(c,0,-52,P.tete+Math.sin(T*1.1)*.05,()=>{pimg(c,'capuche');if(!F.noFace)face(c,T,P,F)}));
-    if(P.mains){brasD();brasG()}});
-  if(!F.noFace)for(const[x,o]of[[3,0],[-13,.4],[11,.7]]){const u=(T*.8+o)%1;c.fillStyle=`rgba(8,3,14,${.9*(1-u)})`;c.beginPath();c.ellipse(x,-68+u*52,1.9,3+u*4,0,0,TAU);c.fill()}}
 /* ---- gestures (maquette A14 keys; instants come from the threats, never the other way round) ---- */
 const sm=k=>k*k*(3-2*k);
 const cle=(t,l)=>{if(t<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(t<=l[i][0])return lerp(l[i-1][1],l[i][1],sm((t-l[i-1][0])/(l[i][0]-l[i-1][0])));return l[l.length-1][1]};
@@ -201,25 +120,13 @@ function pose(i,cast,ko,ill){
   if(cast&&!found){add('bg',.55*Math.min(cast,1));add('serre',1);add('vent',.5)}
   if(ko>0){add('vent',.6+ko*1.4);add('tete',ko*.4);add('bg',ko*.8);add('bd',-ko*1.2)}
   return P}
-/* shared scratch plane for translucent bodies */
-function scratch(){const k=SC,b=VOICE_ART.box;return DA2.plane('p2','vscratch',SC,()=>{const e=document.createElement('canvas');e.width=Math.ceil(b[2]*k);e.height=Math.ceil(b[3]*k);return e})}
-/* draw one Voice at (x,y) with alpha: back/front orbiting shards stay the old ones, drawn by the caller */
-function body(x,y,alpha,i,cast,ko,ill){
-  const A=VOICE_ART,P=pose(i,cast,ko,ill),T=rt+i*1.37,F={noFace:!!S.noFace,lit:i===0?mirrorLight():0,ko},k=SC;
-  const place=(c,ox,oy)=>{c.translate(ox+P.x,oy+A.oy+P.y);c.scale(A.s,A.s)};
-  if(alpha>=.999&&!(hasFilter&&ctx.filter!=='none')){ctx.save();place(ctx,x,y);draw(ctx,T,P,A.n.main,F);ctx.restore();return}
-  const e=scratch(),sx=e.getContext('2d'),b=A.box;sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,e.width,e.height);
-  sx.setTransform(k,0,0,k,-b[0]*k,-b[1]*k);place(sx,0,0);
-  draw(sx,T,P,alpha<.999?A.n.ghost:A.n.main,F);sx.setTransform(1,0,0,1,0,0);
-  ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore()}
 const parity=th=>th.vp==null?(th.vp=(S.vpN=(S.vpN||0)+1)%2):th.vp;
-return{body,pose,par:parity}})();
+return{pose,par:parity}})();
 /* ---------- the grand spell « Le Cri » (1st rage of the Voice): drawing code of the maquette c2-grands-sorts-fx (SC.p1), carried over as is ----------
    Instants: CRI (38-spells.js); threats {k:'cri', w: who (0 the Voice, 1-2 reflections), t0: start of the breath in, tl: the shout, ti: impact, big: the last, bigger one}.
    No word, no visual aid (no outline, no dotted line, no gauge). */
 const criLin=(t,a,d)=>clamp((t-a)/d,0,1),criH=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const criLn=(p,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()};
-const criRing=(x,y,rx,ry,col,w)=>{if(rx<=0||ry<=0)return;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.stroke()};
 const criPt=()=>({x:HX+16,y:HY-10});   // where the shout lands: the Watcher (as the orbs)
 /* swelling (breath in) and shout of a body, from its threats */
 function criEtat(w){let gonf=0,cri=0,big=0;
@@ -227,11 +134,6 @@ function criEtat(w){let gonf=0,cri=0,big=0;
     if(g>gonf)gonf=g;if(k>cri)cri=k;if(th.big&&(g>0||k>0))big=1}
   return{gonf,cri,big}}
 const criSc=E=>1-.22*E.gonf+.34*E.cri;
-function criBouche(x,y,s,a){if(a<=0)return;ctx.save();ctx.globalAlpha*=clamp(a,0,1);ctx.translate(x,y);ctx.scale(s,s);glowC(0,6,74,'200,150,255',.85);const o=18+Math.sin(gt*40)*2;
-  ctx.fillStyle='#12031f';ctx.beginPath();[[0,-o*.5],[7,-3],[13,4],[8,o*.7],[2,o*1.5],[-5,o*.8],[-12,5],[-6,-2]].forEach((p,j)=>ctx[j?'lineTo':'moveTo'](p[0],p[1]));ctx.closePath();ctx.fill();
-  ctx.strokeStyle='#f1e6ff';ctx.lineWidth=1.8;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(1,o*.4,5,0,Math.PI*2);ctx.fill();ctx.restore()}
-function criAspire(o,g,s){if(g<=0||g>=.999)return;ctx.save();
-  for(let i=0;i<40;i++){const u=(gt*1.4+criH(i,2))%1,a=criH(i,3)*Math.PI*2,r=(1-u)*(60+criH(i,4)*170)*s;criLn([[o[0]+Math.cos(a)*r,o[1]+Math.sin(a)*r],[o[0]+Math.cos(a)*r*.76,o[1]+Math.sin(a)*r*.76]],`rgba(226,208,255,${u*.9})`,2.2*s+.4)}ctx.restore()}
 const criLueur=(o,g,s)=>{if(g>0)glowC(o[0],o[1],(20+90*g)*s,'210,170,255',.95*g)};
 /* the active group of the Cry (latest pattern) */
 const criGroup=()=>{let p=null;for(const th of S.threats)if(th.k==='cri')p=th.pat;return p?S.threats.filter(th=>th.k==='cri'&&th.pat===p):[]};
@@ -251,21 +153,6 @@ function criBodies(){const L=criGroup();if(!L.length)return;
     const E=criEtat(i),v=Math.max(E.gonf,E.cri),p=voicePos(i),sc=criSc(E);
     if(v>0)glowC(p.x,p.y-80*VK[i],130,'180,130,255',.55*v);
     ctx.save();ctx.translate(p.x,p.y+E.gonf*16);ctx.scale(sc,sc);ctx.translate(-p.x,-p.y);drawVoice(i,ne*(.28+.72*v),0,0);ctx.restore()}}
-/* the shout of one threat (called by drawOrbs): breath in, glow and mouth, then the wave from the face to the Watcher */
-function criDraw(th){
-  if(gt>=th.ti+.4)return;
-  const w=th.w,E=criEtat(w),vp=voicePos(w);let o,sA,sL,sB;
-  if(w===0){const P=VA.pose(0,0,0,false);o=[vp.x+P.x,vp.y-96+P.y];sA=1.2+th.big*.5;sL=1+th.big*.6;sB=1.1+.5*th.big}
-  else{o=[vp.x,vp.y+E.gonf*16-96*(VK[w]||1)*criSc(E)];sA=sL=sB=.7}
-  if(!th.skA&&gt>=th.tl){th.skA=1;const sh=th.big?14:th.n===0?9:0;if(sh)S.shake=Math.max(S.shake,sh)}
-  if(!th.skB&&gt>=th.ti){th.skB=1;S.shake=Math.max(S.shake,th.big?18:8)}
-  criAspire(o,E.gonf,sA);criLueur(o,E.gonf,sL);criBouche(o[0],o[1],sB,E.cri);
-  const e=gt-th.tl,k=e/(th.ti-th.tl),I=criPt();
-  if(e>0&&e<.4)criRing(o[0],o[1],e*380,e*320,`rgba(230,214,255,${1-e/.4})`,th.big?9:5);
-  if(k>0&&k<1.2)for(let j=0;j<(th.big?5:3);j++){const u=k-j*.09;if(u<=0)continue;const r=16+u*(th.big?135:68);
-    ctx.save();ctx.translate(lerp(o[0],I.x,u),lerp(o[1],I.y,u));ctx.rotate(Math.atan2(I.y-o[1],I.x-o[0]));
-    criRing(0,0,r*.34,r,`rgba(36,10,70,${.9-j*.15})`,th.big?19:12);criRing(0,0,r*.34,r,`rgba(165,110,255,${1-j*.18})`,th.big?12:7);criRing(0,0,r*.34,r,`rgba(244,236,255,${1-j*.2})`,th.big?4:2.2);ctx.restore()}
-  if(th.big){const a=.6-(gt-th.ti)*1.6;if(gt>=th.ti&&a>0){ctx.fillStyle=`rgba(224,206,255,${Math.min(a,.7)})`;ctx.fillRect(-40,-40,W+80,H+80)}}}
 function drawBoss2(){
   criBack();
   const A=voiceAnim();
@@ -303,20 +190,6 @@ function drawBoss2(){
   drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);
   ctx.restore();
   if(ko>0&&!S.koBurst){S.koBurst=true;const p=voicePos(0);for(let i=0;i<4;i++)burst(p.x,p.y-82,16,'#f2ecff',7,1.6,.25)}
-}
-function drawVoice(i,alpha,cast,ko,pos){
-  if(alpha<=0)return;
-  const p=pos||voicePos(i),x=p.x,y=p.y-ko*60,vk=VK[i]||1;
-  ctx.save();if(vk!==1){ctx.translate(x,y);ctx.scale(vk,vk);ctx.translate(-x,-y)}
-  // orbiting mirror shards, behind the body
-  ctx.save();ctx.globalAlpha*=alpha;
-  for(let k=0;k<7;k++){const a=rt*.7+DYN.tour()+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26,front=Math.sin(a)>0;if(front)continue;shard(ox,oy,9+k%3*3,a)}
-  ctx.restore();
-  VA.body(x,y,alpha,i,cast,ko,!!pos);
-  ctx.save();ctx.globalAlpha*=alpha;
-  if(cast)glow(x-84,y-62,36,'rgba(190,150,255,.95)',.9);
-  for(let k=0;k<7;k++){const a=rt*.7+DYN.tour()+k*Math.PI*2/7,ox=x+Math.cos(a)*78,oy=y-96+Math.sin(a)*26;if(Math.sin(a)>0)shard(ox,oy,9+k%3*3,a)}
-  ctx.restore();ctx.restore();
 }
 /* the keeper's lantern (a Watcher's lantern, turquoise flame): position after the mirror face shatters */
 function lanternPos(t,fx,fy){const C=CINE_P1,d=t-C.drop;
