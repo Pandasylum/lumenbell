@@ -340,3 +340,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - À la fin du combat, la statue du Colosse se découpe devant une lune immense, les tours allumées au loin.
 - Chapitre III, trois nouveaux fonds : la nuit s'épaissit à chaque phase, de la lune claire au bleu froid du Bois-Sourd.
 - Son intro et son outro sont repeintes, jusqu'au retour de l'aube.
+- Chapitre III, les égarés entièrement redessinés : neuf personnes différentes, avec leurs habits, leurs racines et leur visage d'écorce. On voit chaque villageois devenir un égaré sous nos yeux. La lanterne aspire la flamme de leurs bougies, la boule grossit, puis la flamme leur revient.
