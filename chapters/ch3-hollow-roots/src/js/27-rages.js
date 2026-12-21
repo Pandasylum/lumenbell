@@ -4,11 +4,12 @@
    Commun aux trois phases : voile (RG), broussaille en ruban (mkTangle, drawTangle), annonce du sol (groundTell), terre qui éclate (solImpact). Temps : RGT (06-tables.js). Dessin seul. */
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+const RV={1:{k:.62,dim:.2,col:'3,8,7'},2:{k:.52,dim:.14,col:'3,8,7'},3:{k:.4,dim:.08,col:'4,10,22'}};   /* par phase : force du voile sur le décor, sur le boss, teinte */
 const RG={
-  /* le voile : il assombrit le décor, dessiné sous le boss  */
-  veil(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.66*k)+')';c.fillRect(-60,-60,W+120,H+120)},
+  /* le voile : il assombrit le décor, dessiné sous le boss ; plus léger en II et III, dont le décor est déjà plus sombre (RV) */
+  veil(c,k){if(k<=0)return;const v=RV[S&&S.ph||1];c.fillStyle='rgba('+v.col+','+(v.k*k)+')';c.fillRect(-60,-60,W+120,H+120)},
   /* un voile plus léger sur le boss (la lune ne l'éclaire plus), sous ses menaces et le Veilleur */
-  dim(c,k){if(k<=0)return;c.fillStyle='rgba(3,8,7,'+(.2*Math.min(1,k))+')';c.fillRect(-60,-60,W+120,H+120)},
+  dim(c,k){if(k<=0)return;const v=RV[S&&S.ph||1];c.fillStyle='rgba('+v.col+','+(v.dim*Math.min(1,k))+')';c.fillRect(-60,-60,W+120,H+120)},
   /* entrée et sortie : monte de a à b (s depuis le départ de la rage), se lève sur r s après le coup du contre (h, même repère) */
   k(lt,a,b,h,r){return RGs(RGp(lt,a,b))*(h==null?1:1-RGs(RGp(lt,h+.1,h+.1+(r||.9))))},
   /* rage ratée (phase III) : la scène est coupée .8 s après l'échec (cut3, 40-p3-logic.js) ; le voile se lève sur ce temps au lieu de sauter. nm : sort de la rage, t : temps de jeu */
