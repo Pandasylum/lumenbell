@@ -1,6 +1,7 @@
 /* ---------- LB.menuScene : la scène d'un menu de chapitre (décision docs/decisions/2026-12-21-hub-menus.md) ----------
    LB.menuScene(id du canvas, A => scène) ; scène = {build(), libere(), draw(c,t,R)} ou {build(), libere(), lent(c,t,R), vif(c,t,R)}.
    Le canvas a la forme de l'écran : repère 960 x 540, prolongé de A.E unités de chaque côté en paysage large ; rien n'est rogné en haut sur téléphone.
+   max (facultatif) : prolongement que le décor de la scène sait couvrir ; au-delà le canvas est rogné par le CSS (object-fit:cover), jamais de bande vide.
    lent : décor (bouge de moins d'un pixel par image), gardé dans un calque et repeint par bandes ; vif : Veilleur, braises, à chaque image.
    30 images/s ; boucle arrêtée dès que le menu se ferme, calques rendus après `libere` s ; mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. */
 LB.MENU_SCENE_T={S:1.5,        /* pixels par unité, quel que soit l'écran (fluidité mobile) */
@@ -35,7 +36,7 @@ LB.menuScene=(id,faire)=>{
     repere();try{scene.lent(c,t,R)}finally{c.restore();c=cx}
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(fond,0,0);repere();scene.vif(c,t,R)}
   /* forme de l'écran : les calques ne sont refaits que si elle a changé */
-  function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
+  function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,scene.max==null?T.large:scene.max,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
     A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;fond=null;scene.build();pret=true}
   const libere=()=>{vide=0;if(ouvert)return;scene.libere();fond=fx=null;pret=false;cv.width=cv.height=1};
   function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}

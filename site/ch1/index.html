@@ -119,7 +119,7 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
   .controls .mrow{order:2}.controls .mrow>*{flex:1}
   .ward{width:100%;min-width:0;height:auto;min-height:clamp(110px,17dvh,160px);font-size:clamp(28px,8vw,40px);letter-spacing:.1em}
 }
-canvas.mscene{object-fit:cover;object-position:50% 100%}
+canvas.mscene{object-fit:cover;object-position:50% 45%}
 @media (max-aspect-ratio:1/1){canvas.mscene{object-position:80% 100%}}
 </style>
 <style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
@@ -2696,7 +2696,7 @@ LB.menuScene=(id,faire)=>{
     if(!tout){const a=Math.round(bande*h),b=Math.round((bande+1)*h);c.beginPath();c.rect(0,a,cv.width,b-a);c.clip()}
     repere();try{scene.lent(c,t,R)}finally{c.restore();c=cx}
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(fond,0,0);repere();scene.vif(c,t,R)}
-  function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
+  function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,scene.max==null?T.large:scene.max,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
     A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;fond=null;scene.build();pret=true}
   const libere=()=>{vide=0;if(ouvert)return;scene.libere();fond=fx=null;pret=false;cv.width=cv.height=1};
   function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}
@@ -7664,7 +7664,7 @@ function vif(c,t,R){const o=R?0:Math.sin(t*.13)*5;const E=A.E;
   if(!R){c.save();c.beginPath();c.rect(560,20,400+E,160);c.clip();LB.fx.braises(c,{n:12,life:5,rise:170,spread:300},t,740,268,.8,2,17);c.restore()}
   c.save();c.translate(o,0);BRD.front(t,c,true);LB.drawWatcher(c,vx,DECK,'idle',t,{glow:.45,breath:!R});c.restore()}
 const libere=()=>{loin=pont=ombre=banc=banc2=br=null};
-return{build,libere,lent,vif}});
+return{max:LB.ailes.X,build,libere,lent,vif}});   
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function mVoice(c,dst,t,f,d,type,v,o){
   o=o||{};

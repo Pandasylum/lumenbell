@@ -34,4 +34,4 @@ function vif(c,t,R){const o=R?0:Math.sin(t*.13)*5;const E=A.E;
   if(!R){c.save();c.beginPath();c.rect(560,20,400+E,160);c.clip();LB.fx.braises(c,{n:12,life:5,rise:170,spread:300},t,740,268,.8,2,17);c.restore()}
   c.save();c.translate(o,0);BRD.front(t,c,true);LB.drawWatcher(c,vx,DECK,'idle',t,{glow:.45,breath:!R});c.restore()}
 const libere=()=>{loin=pont=ombre=banc=banc2=br=null};
-return{build,libere,lent,vif}});
+return{max:LB.ailes.X,build,libere,lent,vif}});   /* max : le lointain et le pont du jeu ne sont prolongés que de LB.ailes.X (0 sur ordinateur) */
