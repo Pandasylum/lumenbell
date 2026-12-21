@@ -62,7 +62,7 @@ const NOTE={
   estoc:"<b>Estoc croisé.</b> L'ombre de la lame s'allonge jusqu'aux pieds du Veilleur : l'estoc arrive, on bloque. Puis l'ombre balaie au ras des dalles : la lame de givre revient en fauchant, on saute. <b>Contre</b> : l'estoc rendu, une lance de lumière en pleine cuirasse.",
   leurre:"<b>Leurre et vrai.</b> Une vitre se fend et blanchit : l'armure vise un reflet, on ne fait rien. Puis le vrai estoc, annoncé par l'ombre de la lame. L'ordre peut s'inverser. <b>Contre</b> : le Veilleur lève la lanterne, la couronne de reflets la lève avec lui et renvoie douze rayons sur le heaume.",
   erreur:"<b>Si on appuie sur un reflet.</b> Le bouclier se lève pour rien : l'éclat de la vitre fendue se détache à l'appui et revient sur le Veilleur après sa récupération.",
-  ombre:"<b>Ombre aspirée.</b> L'ombre de l'armure se détache et rampe sur les dalles : on tient, le vortex du jeu (celui du Chapitre III) la happe en lambeaux et forme la boule devant le Veilleur ; pleine et fendue quand l'ombre touche ses pieds, on relâche, elle éclate. Puis un estoc. <b>Contre</b> : une boule de lumière lancée de la lanterne sur le heaume.",
+  ombre:"<b>Ombre aspirée.</b> L'ombre de l'armure se détache et rampe sur les dalles : on tient, le vortex du jeu (celui du Chapitre III) la happe en lambeaux et forme la boule devant le Veilleur ; l'ombre rampe jusque sous la boule et y monte tout entière par une colonne ; avalée, la boule est pleine et se fend : on relâche, elle éclate. Puis un estoc. <b>Contre</b> : une boule de lumière lancée de la lanterne sur le heaume.",
   taille:"<b>Taille et onde.</b> L'ombre de la lame s'étale en flaque autour du Veilleur : la taille de givre tombe d'en haut, on tient. Puis l'armure plante sa lame : une onde de givre court au ras des dalles, on saute. <b>Contre</b> : coup de talon du sceptre, l'onde d'ambre repart et fait sauter la glace qui soude l'armure.",
   p2:"<b>Partie 2 · heaume fendu.</b> Les quatre mêmes figures, sans vitres. Le signe devient du givre, avec les mêmes formes qu'en partie 1 : il file le long de l'ombre du Veilleur (bloquer), balaie en arc (sauter), s'étale en flaque hérissée autour de lui (tenir). Le leurre est une ombre laissée au sol : le givre la gagne, on ne fait rien. Contre du leurre : les éclats tombés de la rosace renvoient la lumière.",
   rage1:"<b>Rage 1 · La couronne se resserre</b> (seul arrêt). Les reflets quittent la rosace, descendent sur les dalles et cernent le Veilleur en ronde ; les murs s'emplissent de reflets. On tient pendant que la ronde se referme, puis quatre coups : bloquer, bloquer, sauter, bloquer (le reflet qui blanchit frappe ; l'anneau de givre qui se referme se saute). <b>Réussie</b> : la foudre fend le heaume, la rosace éclate, les reflets tombent en éclats.",
@@ -168,7 +168,7 @@ function paintSil(e,st,col){const x=e.getContext('2d');x.setTransform(1,0,0,1,0,
   if(col){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.globalCompositeOperation='source-over'}return e}
 let SILD,SILF,LIVE;
 /* l'ombre détachée : couchée sur les dalles (tête vers le Veilleur), liseré de givre ; suck : aspirée vers la lanterne L */
-function crawl(c,fx,al,suck,L){if(al<=0)return;const kx=.6,ky=.2,fy=GY+4;c.save();
+function crawl(c,fx,al,suck,L,xc){if(al<=0)return;const kx=.6,ky=.2,fy=GY+4;c.save();if(xc!=null){c.beginPath();c.rect(xc,GY-60,1200,160);c.clip()}
   if(suck>0){const s=1-ez(suck);c.translate(L[0],L[1]);c.rotate(-1.5*ez(suck));c.scale(s,s);c.translate(-L[0],-L[1])}
   c.save();c.globalAlpha=al*.55;c.translate(-5,-2);c.transform(0,ky,kx,0,fx-SIL.oy*kx,fy-SIL.ox*ky);c.drawImage(SILF,0,0);c.restore();
   c.globalAlpha=al*.86;c.transform(0,ky,kx,0,fx-SIL.oy*kx,fy-SIL.ox*ky);c.drawImage(SILD,0,0);c.restore()}
@@ -185,7 +185,7 @@ function vortexOmbre(c,t,T,ch,fx){if(t<ch)return 0;const N=VX_.N,a=T-K.crawl,f=T
     k=pg(tt,a,f)*ez(pg(tt,ch,ch+inn)),full=tt>=f,C=full?[BALL[0]+Math.sin(tt*70)*1.6,BALL[1]+Math.cos(tt*83)*1.1]:BALL,sc=1-.14*ez(pg(tt,f,f+VT.full)),cr=full?.45+.55*pg(tt,f,T+.06):0,
     rk=VT.rb*sc*(.3+.7*k),w=ez(pg(tt,ch,ch+inn)),d=t-T;
   const P=i=>{const R=VR[i],q=ez(cl((k-(i/N)*.5)/.5)),rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),R0=VT.R0+(i%3)*VT.Rs+R[4]*VT.Rr,R_=lerp(R0,rr,q),an=i*2.39996+(1-q)*(tt*VT.spin+(R_-rr)/42),
-      n=[fx-30-R[0]*150,GY+4+(R[1]-.5)*30],v=[C[0]+Math.cos(an)*R_,C[1]+Math.sin(an)*R_*.8];return[lerp(n[0],v[0],w),lerp(n[1],v[1],w),an*2+i,6*(.8+.5*R[2])*(1-.25*q)]};
+      n=[BALL[0]-10+R[0]*30,GY+2+(R[1]-.5)*10],v=[C[0]+Math.cos(an)*R_,C[1]+Math.sin(an)*R_*.8];return[lerp(n[0],v[0],w),lerp(n[1],v[1],w),an*2+i,6*(.8+.5*R[2])*(1-.25*q)]};
   if(d<0){if(k>0)noyau(c,'ombre',C[0],C[1],rk,{seed:VX_.seed,time:tt,gy:GY});
     for(let i=0;i<N;i++){const p=P(i);lambeau(c,p[0],p[1],p[3],p[2],w)}
     if(k>0)noyauDessus(c,'ombre',C[0],C[1],rk,cr,VX_.seed);return k}
@@ -334,10 +334,15 @@ function render(c,sg,t,TT){
       frontQ.push(()=>chips(c,PX-20,GY+2,t-T-.13,{n:10,v:200,s:6,seed:17,floor:GY+8,a0:-2.9,da:1.2}))}
     if(k==='onde'){const u=(t-(T-K.wave))/K.wave;if(u>0&&u<1.3){wave(c,u,false,{h:ULT?1.35:1});frontQ.push(()=>wave(c,u,true,{h:ULT?1.35:1}))}
       frontQ.push(()=>chips(c,MOUND[0]-40,GY-4,t-(T-K.wave),{n:12,v:260,s:8,seed:23,floor:GY+8}))}
-    if(k==='ombre'){const p=ez(S01(t,T-K.crawl,K.crawl)),fx=lerp(648,452,p),ch=T-K.charge;let kk=0;
-      frontQ.push(()=>{vortexOmbre(c,t,T,ch,fx)});
-      {const N=VX_.N,f=T-VX_.act,inn=Math.max(.12,Math.min(VT.inn,f-ch));kk=t<ch?0:pg(Math.min(t,T),T-K.crawl,f)*ez(pg(Math.min(t,T),ch,ch+inn))}
-      crawl(c,fx,S01(t,T-K.crawl,.25)*(1-.9*kk)*(t<T?1:0),0)}
+    if(k==='ombre'){const ch=T-K.charge,f=T-VX_.act,fx=lerp(648,BALL[0]-6,ez(pg(t,T-K.crawl,f))),inn=Math.max(.12,Math.min(VT.inn,f-ch)),w=t<ch?0:ez(pg(t,ch,ch+inn)),xc=BALL[0]-14;
+      /* l'ombre rampe jusque sous la boule et y monte tout entière : ce qui passe le pied de la colonne est happé */
+      if(t<f+.04)crawl(c,fx,S01(t,T-K.crawl,.25),0,null,w>0?lerp(fx-200,xc,w):null);
+      frontQ.push(()=>{if(w>0&&t<f+.04){const left=1-pg(t,f-.25,f+.04),sw=Math.sin(t*7)*5,bx=xc+2,by=GY+6,C=BALL,wb=34*left+6;
+          /* colonne d'ombre torsadée, du sol à la boule */
+          const col=new Path2D();col.moveTo(bx-4,by);col.quadraticCurveTo(bx+6+sw,by-34,C[0]-5*left-2,C[1]+10);col.lineTo(C[0]+5*left+2,C[1]+10);col.quadraticCurveTo(bx+wb*.7+sw,by-30,bx+wb,by);col.closePath();
+          c.save();c.globalAlpha=w;fillP(c,col,'#05090f');c.strokeStyle='rgba(200,228,244,.7)';c.lineWidth=1.2;c.beginPath();c.moveTo(bx-4,by);c.quadraticCurveTo(bx+6+sw,by-34,C[0]-5*left-2,C[1]+10);c.stroke();
+          for(let i=0;i<3;i++){const u=(t*1.8+i/3)%1,y=lerp(by,C[1]+12,u),x=lerp(bx+wb*.45,C[0],u)+sw*(1-u)*Math.sin(u*3);line(c,[[x-6*(1-u)-2,y+3],[x+6*(1-u)+2,y-3]],'rgba(200,228,244,'+(.5*(1-u))+')',1)}c.restore()}
+        vortexOmbre(c,t,T,ch,fx)})}
     if(k==='leurre'&&part===2&&!b.eclat){const p=S01(t,T-K.sign.leurre,K.sign.leurre),a=S01(t,T-K.sign.leurre-.35,.35)*(1-S01(t,T+.1,.3)),dx=120*ez(S01(t,T-K.sign.leurre-.35,.4));
       if(a>0){c.save();c.translate(dx,-2);c.globalAlpha=a;fillP(c,SHP,INK(.5));frostShadow(c,p,S01(t,T,.06)*(1-S01(t,T+.06,.3)));c.restore()}
       frontQ.push(()=>chips(c,FAN_P[0],FAN_P[1],t-T,{n:12,v:220,s:7,seed:29,floor:GY+8}))}
