@@ -237,7 +237,7 @@ function sfxStep3(){
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
     /* appel du tenir (sonore, avec son pendant visuel dans 28-p1-render.js) : une note au début de la tenue, puis un tic à chaque pulsation, plus aigu au moment de relâcher */
-    if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('holdOn')}
+    if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs-(th.sig||0)){th.s1=1;sfx('holdOn')}
       if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   /* vortex : rien sans maintien ; la boule pleine crépite */
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
@@ -253,9 +253,11 @@ function sfxStep3(){
   ctrSfx(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
-  if(m==='trans'){const u=gt-S.transT;   /* la souche se fend (rootsBreak d'avant + éclats), le cerf brame en sortant */
+  if(m==='trans'){const u=gt-S.transT,N=SP.p3a.naiss,n=u-SP.p3a.riposte.hit;   /* trois battements sourds, la souche se fend (rootsBreak d'avant + éclats), le cerf retombe sur ses sabots, puis brame */
+    z.nb=z.nb||0;if(z.nb<2&&n>=N.bat[z.nb]){z.nb++;sfx('fist')}
+    if(!(z.ko&16)&&n>=N.saut[1]){z.ko|=16;sfx('hoof')}
     if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}
-    if(!(z.ko&8)&&u>=SP.p3a.ko.end-1){z.ko|=8;sfx('deerCall')}}
+    if(!(z.ko&8)&&n>=N.brame[0]){z.ko|=8;sfx('deerCall')}}
   if(m==='ko'){const u=gt-S.koT;
     if(u>=F.genou&&!(z.ko&2)){z.ko|=2;sfx('fall')}
     if(u>=F.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}}

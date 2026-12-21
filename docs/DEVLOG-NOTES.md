@@ -328,4 +328,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Fonderie refaite : une cathédrale de feu, où seule la brèche du pont effondré laisse tomber un peu de nuit sur le Veilleur.
 - Clocher refait : la lune éclaire la terrasse enneigée dalle par dalle ; au loin, les tours restent éteintes jusqu'au final, où leurs fenêtres s'allument une à une.
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
+- C3 phase III refaite : la souche et le cerf sont redessinés en racines vivantes ; quand la souche meurt, son crâne tourne et devient la tête du cerf, qui s'arrache du tronc. Le brame laisse plus de temps pour lever la lanterne, et son signal sonne plus tôt.
 - Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
