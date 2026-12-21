@@ -76,7 +76,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['mus','snd','vol'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -513,13 +513,14 @@ let setOpen=false,tutoOpen=false,tutoRender=null,featOpen=false,featHall=null;
 function setRows(){const box=$('hsRows');box.innerHTML='';
   for(const S of SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
     if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
+    else if(S.type==='slider'){row.innerHTML='<span id="hsl-'+S.id+'"></span><div></div>';LB.slider.mount(row,S)}
     else{row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       const g=row.lastChild,opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
       for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}}
     box.appendChild(row)}}
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
-  row.firstChild.textContent=tx(S.label);const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
+  row.firstChild.textContent=tx(S.label);if(S.type==='slider'){LB.slider.sync(row,S.get());continue}const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
   row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(opts[i][1],opts[i][2]);b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
 /* appui maintenu : la jauge se remplit en S.hold s ; relâcher (ou perdre le doigt, le focus) avant la fin annule ; un clic ne fait rien */
 function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',v.toFixed(3));

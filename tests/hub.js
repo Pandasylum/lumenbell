@@ -186,7 +186,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   check(/Alegreya SC/.test(F.font[0])&&/Alegreya Sans/.test(F.font[1]),tag+' : polices '+F.font);
   check(!F.upper.length,tag+' : capitales forcees '+F.upper);
   await pg.click('#setBtn');await pg.waitForTimeout(80);
-  check(await pg.evaluate(()=>['.hsbox','.hsopts button','#hs-reset'].every(s=>getComputedStyle(document.querySelector(s),'::before').clipPath!=='none')),tag+' : cadres du panneau de reglages');
+  check(await pg.evaluate(()=>['.hsbox','#hs-reset'].every(s=>getComputedStyle(document.querySelector(s),'::before').clipPath!=='none')),tag+' : cadres du panneau de reglages');
   check(!/Big Shoulders|DM Sans/.test(SRC),tag+' : anciennes polices du hub');
   console.log(tag.padEnd(36),'ok');await ctx.close()}
  // 3b. reglages
@@ -194,17 +194,17 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Musique Oui Non','Bruitages Oui Non','Volume 25 % 50 % 75 % 100 %','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music On Off','Sound effects On Off','Volume 25 % 50 % 75 % 100 %','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
+  const W=F?['Musique 100 %','Bruitages 100 %','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music 100 %','Sound effects 100 %','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
-  await pg.click('.hsrow[data-id=mus] [data-v=false]');await pg.click('.hsrow[data-id=snd] [data-v=false]');await pg.waitForTimeout(50);
+  await pg.evaluate(()=>{for(const id of ['mus','snd']){const i=document.querySelector('.hsrow[data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}))}});await pg.waitForTimeout(50);
   const K=await pg.evaluate(()=>({mus:localStorage.getItem('lb-mus'),snd:localStorage.getItem('lb-snd'),mo:localStorage.getItem('lb-pref-motion'),pr:[...document.querySelectorAll('.hsrow [aria-pressed=true]')].map(b=>b.dataset.v).join(' ')}));
-  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='false false 1',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
+  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
   await pg.keyboard.press('Escape');await pg.waitForTimeout(50);check(await pg.evaluate(()=>document.getElementById('hset').hidden&&document.activeElement.id==='setBtn'),tag+' : Echap ferme les reglages');
   // dans les chapitres : son et musique relus
   await settle(ctx,()=>localStorage.getItem('lb-mus')==='0'&&localStorage.getItem('lb-snd')==='0',null,tag);
   for(const ch of [1,2]){await pg.goto(HUB.replace('index.html','ch'+ch+'/index.html?from=hub'));await pg.waitForTimeout(400);
-   const C=await pg.evaluate(()=>({snd:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('snd').on,mus:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('mus').on}));
+   const C=await pg.evaluate(()=>({snd:((id)=>{const g=document.getElementById('mGear');g.click();const v=+document.querySelector('#lbSet [data-id='+id+'] input').value;g.click();return v>0})('snd'),mus:((id)=>{const g=document.getElementById('mGear');g.click();const v=+document.querySelector('#lbSet [data-id='+id+'] input').value;g.click();return v>0})('mus')}));
    check(!C.snd&&!C.mus,tag+' : chapitre '+ch+' : reglages appliques '+JSON.stringify(C))}
   await ctx.close()}
  // reinitialisation maintenue

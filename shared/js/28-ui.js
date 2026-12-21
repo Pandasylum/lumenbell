@@ -263,6 +263,14 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsopts{display:flex;gap:4px}\n'+
  '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
   '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
+ '.hsslide{align-items:center;gap:10px}\n'+
+ '.hsrange{-webkit-appearance:none;appearance:none;width:170px;height:'+S.touch+'px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;--p:100%}\n'+
+ '.hsrange::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--lis) var(--p),var(--line) var(--p));border:1px solid var(--lis);clip-path:polygon(0 12%,3% 0,97% 8%,100% 0,100% 88%,97% 100%,3% 92%,0 100%)}\n'+
+ '.hsrange::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--lis) var(--p),var(--line) var(--p));border:1px solid var(--lis)}\n'+
+ '.hsrange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:26px;margin-top:-10px;background:var(--lis);border:2px solid var(--ink);clip-path:polygon(50% 0,100% 30%,88% 100%,12% 100%,0 30%)}\n'+
+ '.hsrange::-moz-range-thumb{width:16px;height:24px;background:var(--lis);border:2px solid var(--ink);border-radius:0}\n'+
+ 'html.kbd .hsrange:focus-visible{outline:2px solid var(--fg);outline-offset:2px}\n'+
+ '.hsval{min-width:4.2ch;text-align:right;font-family:var(--font-display);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;color:var(--fg)}\n'+
  'html.kbd .hsx:focus-visible,html.kbd .langs button.gear:focus-visible{color:var(--fg)}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
@@ -684,14 +692,13 @@ LB.cue=(()=>{
   return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
-   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd, Volume lb-vol (type steps : opts),
+   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd, (type slider : curseur 0-100 %, lb-musv / lb-sndv),
    Aide visuelle lb-help), au même format que SETTINGS_T du hub (type toggle : get, set) ; off() : ligne verrouillée (aide en Difficile et en Épreuve,
    affichée Off sans toucher à lb-help). La roue est dans #langs du menu (LB.gearBtn). mount(stage, bouton, onSet) ; onSet(id) après
    un changement. Échap ferme, Tab reste dans le panneau, le focus revient à la roue. */
 LB.SETTINGS_T=[
-  {id:'mus',type:'toggle',label:['Music','Musique'],get:()=>LB.audio.music,set:v=>LB.audio.setMusic(v)},
-  {id:'snd',type:'toggle',label:['Sound effects','Bruitages'],get:()=>LB.audio.sound,set:v=>LB.audio.setSound(v)},
-  {id:'vol',type:'steps',label:['Volume','Volume'],opts:[[.25,'25 %','25 %'],[.5,'50 %','50 %'],[.75,'75 %','75 %'],[1,'100 %','100 %']],get:()=>LB.audio.vol,set:v=>LB.audio.setVolume(v)},
+  {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
+  {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()}
 ];
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -701,12 +708,21 @@ LB.gameGear=()=>{const mk=id=>{const b=LB.ui.mk('button',{type:'button',class:'m
     H=document.querySelector('.top h1').parentNode.firstElementChild,A=document.getElementById('menuBtn');
   if(H&&!document.getElementById('gearHead'))LB.settings.attach(mk('gearHead'),b=>H.parentNode.insertBefore(b,H));
   if(A&&!document.getElementById('gearMenu'))LB.settings.attach(mk('gearMenu'),b=>A.after(b))};
+/* curseur de réglage 0-100 % au pour cent près (une seule pièce, panneaux du hub et des chapitres) : row = ligne .hsrow, S = {get, set} ; la valeur s'affiche à droite */
+LB.slider={
+  mount(row,S,after){const g=row.lastChild;g.className='hsopts hsslide';
+    g.innerHTML='<input class="hsrange" type="range" min="0" max="100" step="1" aria-labelledby="'+row.firstChild.id+'"><output class="hsval"></output>';
+    const i=g.firstChild;i.addEventListener('input',()=>{S.set(+i.value);LB.slider.sync(row,+i.value);if(after)after()});
+    i.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()});return i},
+  sync(row,v){const i=row.querySelector('.hsrange');if(!i)return;v=Math.round(+v);i.value=v;i.style.setProperty('--p',v+'%');i.setAttribute('aria-valuetext',v+' %');row.querySelector('.hsval').textContent=v+' %'}
+};
 LB.settings=(()=>{
   let box=null,gear=null,hook=null,open=false,from=null,last=null;const extra=[];   /* extra : roues de l'en-tête et de la ligne Pause (attach) */
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
       const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
+      if(S.type==='slider'){LB.slider.sync(row,S.get());continue}
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
   function lang(){if(!box)return;const st=LB._('Settings','Réglages');
     box.querySelector('#lbSetT').textContent=st;box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
@@ -719,6 +735,7 @@ LB.settings=(()=>{
     const rows=box.querySelector('.hsrows');
     for(const S of LB.SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
+      if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
       for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
         b.addEventListener('click',()=>{S.set(o[0]);sync();if(hook)hook(S.id)});row.lastChild.appendChild(b)}
       rows.appendChild(row)}
@@ -728,7 +745,7 @@ LB.settings=(()=>{
     box.addEventListener('click',e=>{if(e.target===box)toggle(false)});
     window.addEventListener('keydown',e=>{if(!open)return;last=e;   /* last : touche prise par le panneau (LB.input l'ignore, même si le panneau vient de se fermer) */
       if(e.key==='Escape'){e.preventDefault();toggle(false)}
-      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled)')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
+      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled),input:not(:disabled)')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
     lang();
     return box;
   }

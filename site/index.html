@@ -302,9 +302,9 @@ LB.audio=(()=>{
     }catch(e){try{sfx.disconnect()}catch(e2){}tch.forEach(n=>{try{n.disconnect()}catch(e2){}});tch=[]}
     sfx.connect(master);
   }
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,vol:1,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
-  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master*A.vol;sfx.gain.value=A.sound?lv.sfx:0;
-    const m=A.music?lv.mus:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
+  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
+    const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden)bg=false; 
@@ -431,10 +431,12 @@ LB.audio=(()=>{
       return ok||tr.t>=now+ahead},
     sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){o=Object.assign({},o||{});if('teinte' in o){tei=o.teinte||null;delete o.teinte;wire()}Object.assign(lv,o);apply()},
-    load(){const v=parseFloat(LB.store.get(LB.key('vol'),'1'));A.vol=v>=.25&&v<=1?v:1;A.sound=LB.store.get(LB.key('snd'),'1')==='1';A.music=LB.store.get(LB.key('mus'),'1')==='1';apply()},
-    setSound(on){A.sound=!!on;LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
-    setVolume(v){A.vol=Math.min(1,Math.max(.25,+v||1));LB.store.set(LB.key('vol'),String(A.vol));apply()},   
-    setMusic(on){A.music=!!on;LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
+    load(){const lvl=(k,old)=>{const v=parseInt(LB.store.get(LB.key(k+'v'),''),10);return v>=0&&v<=100?v:LB.store.get(LB.key(old),'1')==='1'?100:0};
+      A.musV=lvl('mus','mus');A.sndV=lvl('snd','snd');A.music=A.musV>0;A.sound=A.sndV>0;apply()},
+    setSoundLevel(v){A.sndV=Math.min(100,Math.max(0,Math.round(+v)||0));A.sound=A.sndV>0;LB.store.set(LB.key('sndv'),String(A.sndV));LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
+    setMusicLevel(v){A.musV=Math.min(100,Math.max(0,Math.round(+v)||0));A.music=A.musV>0;LB.store.set(LB.key('musv'),String(A.musV));LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
+    setSound(on){A.setSoundLevel(on?(A.sndV||100):0)},
+    setMusic(on){A.setMusicLevel(on?(A.musV||100):0)},
     now(){return ctx?ctx.currentTime:0}
   });
   loadPack(COMMON); 
@@ -1514,6 +1516,14 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsopts{display:flex;gap:4px}\n'+
  '.hsopts button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.04em;min-width:'+S.touch+'px;min-height:'+S.touch+'px;padding:6px 12px;color:var(--fg);cursor:pointer}\n'+
   '.hsopts button:disabled{opacity:.45;cursor:not-allowed}\n'+
+ '.hsslide{align-items:center;gap:10px}\n'+
+ '.hsrange{-webkit-appearance:none;appearance:none;width:170px;height:'+S.touch+'px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;--p:100%}\n'+
+ '.hsrange::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--lis) var(--p),var(--line) var(--p));border:1px solid var(--lis);clip-path:polygon(0 12%,3% 0,97% 8%,100% 0,100% 88%,97% 100%,3% 92%,0 100%)}\n'+
+ '.hsrange::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--lis) var(--p),var(--line) var(--p));border:1px solid var(--lis)}\n'+
+ '.hsrange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:26px;margin-top:-10px;background:var(--lis);border:2px solid var(--ink);clip-path:polygon(50% 0,100% 30%,88% 100%,12% 100%,0 30%)}\n'+
+ '.hsrange::-moz-range-thumb{width:16px;height:24px;background:var(--lis);border:2px solid var(--ink);border-radius:0}\n'+
+ 'html.kbd .hsrange:focus-visible{outline:2px solid var(--fg);outline-offset:2px}\n'+
+ '.hsval{min-width:4.2ch;text-align:right;font-family:var(--font-display);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;color:var(--fg)}\n'+
  'html.kbd .hsx:focus-visible,html.kbd .langs button.gear:focus-visible{color:var(--fg)}\n'+
  '#pause [hidden]{display:none!important}\n'+
  '#pause #pBody{margin:0;color:var(--fg)}\n'+
@@ -1864,9 +1874,8 @@ LB.cue=(()=>{
   return{track}})();
 
 LB.SETTINGS_T=[
-  {id:'mus',type:'toggle',label:['Music','Musique'],get:()=>LB.audio.music,set:v=>LB.audio.setMusic(v)},
-  {id:'snd',type:'toggle',label:['Sound effects','Bruitages'],get:()=>LB.audio.sound,set:v=>LB.audio.setSound(v)},
-  {id:'vol',type:'steps',label:['Volume','Volume'],opts:[[.25,'25 %','25 %'],[.5,'50 %','50 %'],[.75,'75 %','75 %'],[1,'100 %','100 %']],get:()=>LB.audio.vol,set:v=>LB.audio.setVolume(v)},
+  {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
+  {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()}
 ];
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1875,12 +1884,20 @@ LB.gameGear=()=>{const mk=id=>{const b=LB.ui.mk('button',{type:'button',class:'m
     H=document.querySelector('.top h1').parentNode.firstElementChild,A=document.getElementById('menuBtn');
   if(H&&!document.getElementById('gearHead'))LB.settings.attach(mk('gearHead'),b=>H.parentNode.insertBefore(b,H));
   if(A&&!document.getElementById('gearMenu'))LB.settings.attach(mk('gearMenu'),b=>A.after(b))};
+LB.slider={
+  mount(row,S,after){const g=row.lastChild;g.className='hsopts hsslide';
+    g.innerHTML='<input class="hsrange" type="range" min="0" max="100" step="1" aria-labelledby="'+row.firstChild.id+'"><output class="hsval"></output>';
+    const i=g.firstChild;i.addEventListener('input',()=>{S.set(+i.value);LB.slider.sync(row,+i.value);if(after)after()});
+    i.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()});return i},
+  sync(row,v){const i=row.querySelector('.hsrange');if(!i)return;v=Math.round(+v);i.value=v;i.style.setProperty('--p',v+'%');i.setAttribute('aria-valuetext',v+' %');row.querySelector('.hsval').textContent=v+' %'}
+};
 LB.settings=(()=>{
   let box=null,gear=null,hook=null,open=false,from=null,last=null;const extra=[];   
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
       const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
+      if(S.type==='slider'){LB.slider.sync(row,S.get());continue}
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
   function lang(){if(!box)return;const st=LB._('Settings','Réglages');
     box.querySelector('#lbSetT').textContent=st;box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
@@ -1893,6 +1910,7 @@ LB.settings=(()=>{
     const rows=box.querySelector('.hsrows');
     for(const S of LB.SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
+      if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
       for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
         b.addEventListener('click',()=>{S.set(o[0]);sync();if(hook)hook(S.id)});row.lastChild.appendChild(b)}
       rows.appendChild(row)}
@@ -1902,7 +1920,7 @@ LB.settings=(()=>{
     box.addEventListener('click',e=>{if(e.target===box)toggle(false)});
     window.addEventListener('keydown',e=>{if(!open)return;last=e;   
       if(e.key==='Escape'){e.preventDefault();toggle(false)}
-      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled)')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
+      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled),input:not(:disabled)')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
     lang();
     return box;
   }
@@ -2438,7 +2456,7 @@ const HUB_T={
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart sous le titre de la carte (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
-const SET_COMMON=['mus','snd','vol'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['mus','snd'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -2807,13 +2825,14 @@ let setOpen=false,tutoOpen=false,tutoRender=null,featOpen=false,featHall=null;
 function setRows(){const box=$('hsRows');box.innerHTML='';
   for(const S of SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
     if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
+    else if(S.type==='slider'){row.innerHTML='<span id="hsl-'+S.id+'"></span><div></div>';LB.slider.mount(row,S)}
     else{row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       const g=row.lastChild,opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
       for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}}
     box.appendChild(row)}}
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
-  row.firstChild.textContent=tx(S.label);const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
+  row.firstChild.textContent=tx(S.label);if(S.type==='slider'){LB.slider.sync(row,S.get());continue}const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
   row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(opts[i][1],opts[i][2]);b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
 function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',v.toFixed(3));
   const stop=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);b.classList.remove('on');p(0)};
