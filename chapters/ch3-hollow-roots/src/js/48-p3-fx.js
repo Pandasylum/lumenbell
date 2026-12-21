@@ -530,7 +530,7 @@ function stagCombo(lt,T,o){const P={t:T,x:CX,pal:o.pal,bloom:o.bloom||0,open:o.o
   return P}
 /* ---------- la harde (rages du cerf, planche c3-rages) : cerfs de brume et de feuilles, silhouettes mates du cerf avec un liseré clair côté lune ;
    un calque par foulée, peint une fois (pré-rendu). Ils galopent sur l'horizon, devant la lune ; au contre ils se défont en feuilles qui montent ---------- */
-let GHOST=null;
+let GHOST=null;LB.mem.onLost(()=>{GHOST=null});
 function ghosts(){if(GHOST)return GHOST;GHOST=[0,.25,.5,.75].map(ph=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   drawStag(g,stagPose({t:0,x:CX,pal:2,feet:gallop(ph,34),neck:-.35,head:-.15,pitch:-.04}));
   g.globalCompositeOperation='source-atop';g.fillStyle='#2f3a30';g.fillRect(0,0,W,H);

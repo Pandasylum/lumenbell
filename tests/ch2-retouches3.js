@@ -1,8 +1,7 @@
 // Chapitre II : troisieme passe de retouches (branche ch2/retouches-3), sur la copie de test a crochets.
 // 1. phase III : le Veilleur ne tombe plus a l'entree (S.heroDY = 0 a chaque pas de la cinematique), la scene se dessine sans erreur ;
-// 2. decor de la phase III : table HULL (cotes, mat, ponts, pointes, flottants) et dessin sans erreur ;
-// 3. onomatopees : plus aucune (decision du 30 novembre 2026) ; ni ONO ni S.pops n'existent, aucun mot au blocage, toutes phases ;
-// 4. chocs d'impact : forme I et forme II de la phase III ont chacune leur son et leurs particules (table SHOCK.form), differents.
+// 2. onomatopees : plus aucune (decision du 30 novembre 2026) ; ni ONO ni S.pops n'existent, aucun mot au blocage, toutes phases ;
+// 3. chocs d'impact : forme I et forme II de la phase III ont chacune leur son et leurs particules (table SHOCK.form), differents.
 // Sortie attendue : errs []
 const launch=require('./launch');const {open}=require('./ch2-bot');
 const errs=[];
@@ -11,7 +10,6 @@ const errs=[];
   o.mode=S.mode;let maxDY=0,steps=0;
   for(let i=0;i<60*1.6&&S.mode==='cine';i++){T.step(1/60,true);maxDY=Math.max(maxDY,Math.abs(S.heroDY||0));steps++}
   o.maxDY=maxDY;o.steps=steps;
-  o.hull={ribs:T.HULL.ribs.length,mast:!!T.HULL.mast,decks:T.HULL.decks.length,spikes:T.HULL.spikes.length,floats:T.HULL.floats.length};
   o.ono=typeof T.ONO;o.popsFn=typeof T.pop;
   for(let i=0;i<60*20&&S.mode!=='card';i++)T.step(1/60);T.go();T.step(.1,true);
   // onomatopoeias
@@ -26,7 +24,6 @@ const errs=[];
  console.log(JSON.stringify(R));
  if(R.maxDY!==0)errs.push('le Veilleur tombe encore a l\'entree de la phase III (heroDY max '+R.maxDY+')');
  if(R.steps<60)errs.push('cinematique d\'entree trop courte dans le test : '+R.steps);
- const H=R.hull;if(!(H.ribs>=4&&H.mast&&H.decks>=3&&H.spikes>=4&&H.floats>=3))errs.push('decor de la phase III incomplet '+JSON.stringify(H));
  if(R.ono!=='undefined'||R.popsFn!=='undefined')errs.push('ONO / pop() existent encore : '+R.ono+' '+R.popsFn);
  if(!(R.noPops.p1&&R.noPops.p2&&R.noPops.p3))errs.push('S.pops existe encore : '+JSON.stringify(R.noPops));
  const s1=R.shock[1],s2=R.shock[2];

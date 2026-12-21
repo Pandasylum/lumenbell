@@ -12,9 +12,10 @@ Pas de modules : `shared/js/` (ordre de `parts.txt`) est collé dans l'IIFE de c
 - `sounds/` : tous les sons du jeu (un seul dossier, sans doublon) ; chaque chapitre liste les siens dans `chapter.json`. `css/`, `svg/` : coque commune.
 
 ## Tests
-Les trois chapitres (`smoke.js ch1`, `smoke.js ch2`, `ch3-p1/p2/p3.js`) + `tests/keys.js` + `tests/audio.js` ; PV et rages : `tests/boss-diff-static.js`.
+Calque pré-rendu ajouté ou déplacé : `tests/calques.js` (vide tous les calques, vérifie qu'ils reviennent). Les trois chapitres (`smoke.js ch1`, `smoke.js ch2`, `ch3-p1/p2/p3.js`) + `tests/keys.js` + `tests/audio.js` ; PV et rages : `tests/boss-diff-static.js`.
 
 ## Pièges
 - Tout fichier de `shared/js/` doit figurer dans `parts.txt`.
 - Un son de `shared/sounds/` ne part que dans les chapitres dont `chapter.json` (`sounds`) le liste ; groupe `commun` = toujours chargé.
+- Calque : `LB.cacheLayer` ou `LB.ailes.layer` (réparé d'office si le téléphone le vide), sinon un ensemble `LB.mem`, sinon `LB.mem.onLost`. Dessin fait à partir de grands calques de travail : `{jet:true}` + `onLost`, sinon la recette les garde en mémoire.
 - Régénérer `site/` après changement.

@@ -52,7 +52,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 
 ## Performance
 1. Une seule boucle (`LB.loop`). Rien ne tourne caché ; un menu fermé arrête sa scène et libère ses calques. Pause : scène figée (`LB.still`), remise à zéro quand le canevas change de taille.
-2. Calques pré-rendus, créés une fois, jamais dans une boucle d'image. Tout calque cuit passe par `LB.cacheLayer` ou un ensemble `LB.mem` (`shared/js/09-mem.js`) : libéré hors de son écran, refait tout seul si le navigateur le vide (`LB.mem.lost`). Un module garde un accesseur, jamais une référence.
+2. Calques pré-rendus, créés une fois, jamais dans une boucle d'image. Tout calque cuit passe par `LB.cacheLayer`, un ensemble `LB.mem` ou `LB.mem.onLost` (`shared/js/09-mem.js`) : libéré hors de son écran, refait tout seul si le navigateur le vide (`LB.mem.lost`). Contrôle : `node tests/calques.js [ch1|ch2|ch3|hub]`, lancé par la CI. Un module garde un accesseur, jamais une référence.
 3. Budget d'un nouveau chapitre : proche du C1, environ 20 Mo de calques et moins de 3 Mpx recopiés par image (`node tests/draw-cost.js chN menu|1|2|3`). Couches statiques fondues en bandes (`bandes`, `42-p3-da.js`), seul le vivant est redessiné.
 4. Tout lot visuel mesure avant et après, et l'écrit dans son rapport : mémoire (`DPR=2 LOOPS=1 node tests/mem-probe.js all`), temps par image, rendu en téléphone paysage.
 5. Rendu censé être identique : le prouver par images (`tests/da3-compare.js`, écart moyen sous 0,05 sur 255 ; `mem-ab.js`, `mem-roundtrip.js`).

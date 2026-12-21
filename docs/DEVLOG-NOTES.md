@@ -319,8 +319,10 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Icône appli (21 déc.) : Veilleur devant la lune + nom LumenBell au-dessus, validée par Kevin sur planche. Le joueur verra la nouvelle icône du lanceur Android.
 - C4 P3 (à venir) : le Scribe recopie sa page, puis sa plume devient un requin qui plonge dans les livres. Il lance des souvenirs dessinés : on les absorbe avec la lanterne ou on les renvoie, et il s'en nourrit.
+- 21 déc. : si le téléphone manque de mémoire en plein combat, le décor et le boss reviennent tout seuls en quelques secondes, dans les trois chapitres et le hub. Au clavier, les réglages de volume du hub se choisissent avec Tab.
 - C1 P1 refaite : la lune se lève derrière le Colosse et éclaire vraiment le pont, son feu roule et rebondit sur les dalles, les comètes du contre laissent un ruban de lumière.
 - Nouveau Veilleur dans tout le jeu : genoux, cape en vrai tissu, crosse de laiton à feuilles avec sa lanterne pendue ; il marche, encaisse et respire.
 - Hub refait : les clochers sortent d'une mer de nuages sous la lune, et la lanterne du Veilleur éclaire les dalles du rempart. La fenêtre d'une tour prend sa couleur quand elle est rallumée.
 - Menus refaits et plein écran sur téléphone : le Colosse guette derrière les nuages (C1), le Phare vole la lumière au bout du ponton (C2), le cerf attend devant la lune (C3).
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
+- C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.

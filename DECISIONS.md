@@ -77,7 +77,10 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · Fin P3 C1 : lueurs des tours à la baie, glas recoupé sur l'onde, dings de la P3 retirés (parfait gardé) · NOTES.md du C1
 - 2026-12-21 · C4 P2 Sentinelle : planche des sorts et contres validée (signe par geste, vortex officiel, entrée, cape bleue, premier plan fixe) · docs/decisions/2026-12-21-c4-p2-planche-sorts.md
 - 2026-12-21 · C4 P3 : Scribe court, Grand Blanc puis Grand Blanc avancé (regain), PV 4+8+8 en Normal, sorts à 2-3 actions, rages 4-6, souvenirs à absorber, souvenir arraché en Difficile · docs/decisions/2026-12-21-c4-p3-sorts.md
+- 2026-12-21 · Calques vidés par le téléphone : réparation commune dans `LB.mem`, contrôlée par `tests/calques.js` en CI · shared/NOTES.md
 - 2026-12-21 · Refonte graphique de tout le jeu : ordre des lots, méthode, contrôles mobiles, éléments communs, tableau des vortex · docs/decisions/2026-12-21-refonte-da.md
 - 2026-12-21 · Nouveau Veilleur commun : corps articulé, bâton dans la main de devant, crosse et lanterne refaites, même dessin partout ; demi-tours en volume pour tous les personnages · docs/decisions/2026-12-21-veilleur.md, 2026-12-21-refonte-da.md
 - 2026-12-21 · Hub et menus C1 à C3 refaits : tours en volume sur une mer de nuages, scènes de menu à la forme de l'écran, 30 i/s dans les menus et 60 au hub · docs/decisions/2026-12-21-hub-menus.md
 - 2026-12-21 · Nouvelle Voix Creuse (C2 phase I) : corps en volume, visage-miroir à facettes, gorge à cordes, sorts en filets continus, contres ambre ; aucun timing changé · docs/decisions/2026-12-21-voix.md
+- 2026-12-21 · Tests : plan unique (`tests/plan.js`), temps simulé sans attente, robots du C3 qui exigent la victoire, C3 lancé avec `shared/` · docs/decisions/2026-12-21-tests-plan-unique.md
+- 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md

@@ -25,10 +25,6 @@
    VFX (décision docs/decisions/2026-12-18-hub-revu-vfx.md) : tours, rempart et fond au rendu du C1, feu sur la tour à jouer, étincelle de la lanterne
    (trois fois puis silence), glissements de la carte, fil allumé, entrée en avancée, décor vivant ; tout réglage dans VFX_T et dans T_ (09-hub-scene.js). */
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
-/* Bouton « Commencer » : son clic est lié dès le début du script, avant tout le reste. Il masque l'écran de démarrage et lève le voile quoi qu'il arrive ;
-   la suite (son, tours : start, liée plus bas dans LB.hubStart) n'est lancée que si le script est allé jusque-là. Un script interrompu laisse donc un bouton utilisable. */
-{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
-  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 /* Chapitres du hub, un par tour (n de 1 à HUB_T.towers). path : page du chapitre, relative au hub ; soon : annoncé, pas encore
    jouable (carte « À venir », sans « Entrer ») ; bell : sa cloche, le fichier cloche joué à la vitesse rate (plus grave au loin),
    au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans
@@ -145,7 +141,7 @@ const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 let stale=false;   // un calque (ou le canvas) a perdu ses pixels (mémoire graphique reprise par le navigateur) : tout est redessiné à l'image suivante
 /* halo : un dégradé blanc dessiné une fois par couleur, posé en « screen » à l'échelle voulue */
-const sprites={};
+const sprites={};LB.mem.onLost(()=>{stale=true;for(const k in sprites)delete sprites[k]});
 function sprite(rgb){if(sprites[rgb])return sprites[rgb];const c=document.createElement('canvas'),z=128;c.width=c.height=z;const g=c.getContext('2d'),r=g.createRadialGradient(z/2,z/2,0,z/2,z/2,z/2);
   r.addColorStop(0,'rgba('+rgb+',1)');r.addColorStop(.35,'rgba('+rgb+',.4)');r.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=r;g.fillRect(0,0,z,z);return sprites[rgb]=c}
 function glow(c,x,y,r,rgb,a){if(a<=0)return;c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.min(1,a);c.drawImage(sprite(rgb),x-r,y-r,2*r,2*r);c.restore()}
@@ -407,7 +403,7 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
     else if(k==='Tab'){const f=[...$('hfeat').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
   if(setOpen){if(k==='Escape'){e.preventDefault();settings(false)}
-    else if(k==='Tab'){const f=[...$('hset').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
+    else if(k==='Tab'){const f=[...$('hset').querySelectorAll('button,input')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
   if(k==='Escape'){if(card){e.preventDefault();close(true)}return}
   const f={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[k];if(!f)return;e.preventDefault();

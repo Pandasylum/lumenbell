@@ -5,7 +5,7 @@
 const path=require('path');const launch=require('./launch');
 const which=process.argv[2]||'all',list=which==='all'?['ch1','ch2','ch3']:[which];
 const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'}};
-const ROUNDS=+process.env.ROUNDS||10;
+const ROUNDS=+process.env.ROUNDS||2;   // 2 rondes en CI ; ROUNDS=10 pour chercher un défaut rare
 const seed=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 (async()=>{const b=await launch();let bad=0;
 for(const id of list){

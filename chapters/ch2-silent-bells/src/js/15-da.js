@@ -13,5 +13,6 @@ function leave(){store={};LB.da.free()}
 function enter(scene){if(scene===cur)return;if(cur!==null)leave();cur=scene;LB.mem.enter(scene)}
 /* plan hors écran de la scène : make(sc) -> canvas ; refait si l'échelle sc change */
 function plane(scene,id,sc,make){enter(scene);let e=store[id];if(!e||e.s!==sc)e=store[id]={s:sc,c:make()};return e.c}
+LB.mem.onLost(()=>{store={}});   /* calques vidés par le navigateur : chaque plan est refait à l'accès suivant */
 return Object.assign({},LB.da,{PAL,SCENES,PLANES,enter,leave,plane,scene:()=>cur});
 })();

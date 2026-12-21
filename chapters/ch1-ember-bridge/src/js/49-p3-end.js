@@ -166,7 +166,7 @@ function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.transl
 /* ---- plan 3 : plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
 const LUNE=[628,262],SS=1.16,SPX=648,SOLF=452;
 /* la statue, calculée UNE FOIS : le Colosse de pierre, son liseré de lune, le marteau tombé et l'ombre au sol, dans un seul calque posé à chaque image */
-const BK={cv:null,x:240,y:-80,w:720,h:570,main:null};
+const BK={cv:null,x:240,y:-80,w:720,h:570,main:null};LB.mem.onLost(()=>{BK.cv=null});
 function bake(){
  if(BK.cv)return;
  const B=Math.min(2.25,Math.max(1.5,dpr*1.1)),W_=Math.ceil(BK.w*B),H_=Math.ceil(BK.h*B),{o,f}=poseFin(PIERRE_T+2.4);
