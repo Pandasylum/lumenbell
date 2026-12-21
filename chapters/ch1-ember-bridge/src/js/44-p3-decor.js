@@ -211,7 +211,7 @@ const BEL3=(()=>{
   function brumes(c,k,y,h,off){const b=L.brume[k];const AX=LB.ailes.X,S=1200+2*AX;for(const m of BR[k]){const x=((m.x+off*S)%S)-120-AX,yy=y+DY3+m.dy*h,rx=m.w,ry=h*.55;c.drawImage(b,x-rx,yy-ry,2*rx,2*ry)}}
   /* fanal : calque éteint (le final y dessine sa flamme, 49-p3-end.js) */
   function fanal(c){c.drawImage(L.fanal,0,0,W,H);rect(c,FANAL3[0]-24,FANAL3[1]-84,48,3,'#6e5a82')}
-  function draw(c,tm){build();
+  function draw(c,tm,sansFanal){build();
     c.drawImage(L.ciel,0,0,W,H);sky(c,tm);
     c.drawImage(L.loin,0,0,W,H);sea(c,tm);
     brumes(c,0,388,40,(tm*.012)%1);brumes(c,1,420,38,1-(tm*.016)%1);
@@ -220,7 +220,7 @@ const BEL3=(()=>{
     c.drawImage(L.voute,BELL[0]-200,250+DY3-240,400,480);
     c.drawImage(L.sol,0,0,W,H);
     c.save();c.beginPath();c.rect(-LB.ailes.X,404+DY3,W+2*LB.ailes.X,92);c.clip();c.drawImage(L.braise,R.bx-240,DECK-53,480,106);c.restore();
-    fanal(c);front(c,tm)}
+    if(!sansFanal)fanal(c);front(c,tm)}
   /* neige qui tombe et vignettage (par-dessus tout, hors secousse pour le vignettage) */
   function neige(c,tm){for(const f of FL){const AX=LB.ailes.X,S=1000+2*AX,x=((f.x-tm*f.vx)%S+S)%S-20-AX,y=(f.y+tm*f.vy)%560;c.fillStyle='rgba(225,234,255,'+f.a+')';c.beginPath();c.arc(x,y,f.s,0,TAU);c.fill()}}
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
@@ -229,7 +229,7 @@ const BEL3=(()=>{
   /* le beffroi entier (pavillon, toit, piliers, poutre), le calque du jeu tel quel, grandeur maquette : pivot de la cloche en (398,108) de ce calque (outro) */
   function beffroi(c){build();c.drawImage(L.beff,0,-80,W,H+80)}
   function bell(c,ang){build();cloche(c,ang,1)}
-  return{build,draw,neige,vig,plans,bell,sway,beffroi};
+  return{build,draw,fanal:c=>{build();fanal(c)},neige,vig,plans,bell,sway,beffroi};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}
@@ -248,7 +248,7 @@ function drawBellWaves(){
     ctx.strokeStyle='rgba(255,236,190,'+(.7*(1-u))+')';ctx.lineWidth=5*(1-u)+1;ctx.beginPath();ctx.ellipse(m[0],m[1]-50,30+620*u,20+380*u,0,0,6.283);ctx.stroke()}
   ctx.restore();
 }
-function r3Background(){BEL3.draw(ctx,reduce?0:R.time)}
+function r3Background(){BEL3.draw(ctx,reduce?0:R.time,true)}   /* le fanal est au premier plan : posé après le Veilleur (drawHero3) */
 /* au sol : flaque laissée par les blocs sous le Colosse, neige fondue aux impacts (la lueur de braise est dans BEL3.draw) */
 function r3Ground(){
   const bx=R.bx;

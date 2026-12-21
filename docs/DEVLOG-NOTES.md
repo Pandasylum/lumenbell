@@ -303,3 +303,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Aide visuelle : bouton centré sur la carte de défaite, proposée après 3 défaites en Normal (Facile : à chaque défaite). Nouveau réglage de volume dans l engrenage.
 
 - Tuto du premier bloquer : ellipse du bouclier en pointillés devant le Veilleur (LB.drawBlockHint) et bouton Bloquer qui scintille, sans texte, pendant que le premier coup attend.
+- C1 Clocher : la cape du Veilleur passe maintenant derrière le fanal du premier plan (il est plus près que lui).
