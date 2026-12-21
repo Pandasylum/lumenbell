@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche C4 · intro et outro · à valider</title>
+<style>
+/*FONTS*/
+:root{--bg:#0a0e13;--line:#223040;--tx:#dde7ee;--mut:#8b9cab;--acc:#9fd2f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:16px;max-width:1040px;margin-inline:auto}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 4px}p{color:var(--mut);margin:6px 0}p b{color:var(--tx)}
+.stage{background:#000;padding:10px 0 6px;margin-top:8px;border:1px solid var(--line)}
+canvas#cv{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#cap{margin:10px auto 2px;min-height:3.2em;max-width:760px;text-align:center;color:#f1e8dc;font:clamp(15px,2.2vw,20px)/1.45 "Alegreya Sans",system-ui,sans-serif;text-wrap:balance;padding:0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.bar button{background:#111820;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
+.bar button.on{background:#1d2c3a;border-color:var(--acc);color:#eef4f8}.bar span{color:var(--mut);font-size:13px;margin:0 4px 0 8px}
+#note{color:var(--mut);margin:8px 0;min-height:48px}#note b{color:var(--tx)}
+#tl{height:4px;background:#16212b;margin-top:4px}#tl i{display:block;height:100%;background:var(--acc);width:0}
+ul{color:var(--mut);margin:6px 0;padding-left:20px}li b{color:var(--tx)}
+</style></head><body>
+<h1>Chapitre IV · Frostbound · cinématiques d'intro et d'outro</h1>
+<p>Planche à valider <b>en une fois, avant tout code</b>. Même cadre que les intros et outros des Chapitres I à III (LB.cine : un plan par carton, fondu au noir à chaque bout, légende sous l'image, titre LB.title sur le dernier plan de l'intro, carton « à suivre » LB.nextCard). Textes validés le 21 déc., mot pour mot. Décors et personnages repris des planches validées P1 et P3 (terrasse, Frères, archives, Scribe), Veilleur du jeu. Aucun son ici.</p>
+<div class="bar" id="plans"></div>
+<div class="bar"><span>Lecture</span><button data-l="suite" class="on">Enchaîner</button><button data-l="boucle">Ce plan en boucle</button><button data-l="pause">Pause</button><span>Langue</span><button data-g="fr" class="on">FR</button><button data-g="en">EN</button></div>
+<div class="stage"><canvas id="cv" width="960" height="540"></canvas><p id="cap"></p></div>
+<div id="tl"><i></i></div>
+<div id="note"></div>
+<h2>Choix à valider</h2>
+<ul>
+<li><b>Découpage</b> : intro 5 plans (le texte 2 se lit sur la tour vue de loin, le titre seul sur le dernier plan, comme au C3) ; outro 5 plans (la ligne « …sept Scellés… » écrite sur la page, le texte 39 en légende).</li>
+<li><b>Tour IV</b> : forme de la tour du Hub (même dessin que le hub, LB.da.fleche), en ombre, fenêtre sombre, <b>sans aucune lueur</b>. Le nord de l'outro du C3 devra prendre ce même dessin (un objet refait remplace partout l'ancien).</li>
+<li><b>Tour V</b> (non découverte) : forme ombre de la tour du Hub, fenêtre sombre, petite lueur chaude derrière qui vacille ; cendre grise mêlée à la neige, traces de pas qui s'en éloignent, déjà recouvertes.</li>
+<li><b>Couleur du Chapitre V</b> (proposition, à trancher) : braise sous la cendre <b>#e0956a</b>. Fond du carton : une braise sous un tas de cendre, juste devinée (comme le livre de glace annonçait le C4).</li>
+<li><b>Outro 1</b> : le Veilleur lève sa lanterne vers celle du Scribe, attend, puis la baisse : rien ne passe (le contraire du C3, où la flamme passait).</li>
+</ul>
+<script>/*JS*/</script>
+</body></html>
