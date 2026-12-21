@@ -39,7 +39,7 @@ function mainH(c,h,an,z,P,ou,f){c.save();c.translate(h[0],h[1]);c.rotate(an);c.f
   if(!f){c.lineWidth=z*.08;c.strokeStyle=mx(P[3]);c.beginPath();for(let i=0;i<4;i++){const y=(i-1.5)*z*.22-z*.05;c.moveTo(z*.4,y);c.lineTo(z*(.62+.42*ou),y+(i-1.5)*z*.05*ou)}c.stroke()}c.restore()}
 /* o : comme villageois() (ph, lit, lie, fall, roots, out, grab, noCandle, still, a) + drap, fl (flamme 0 à 1), pen, id */
 function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=DRAP[o.drap||H.drap],SK=CH[k%3],rt=o.roots||0,gb=o.grab||0,lit=o.lit||0,lie=o.lie||0,fall=o.fall||0,still=o.still?1:0,m=c.getTransform(),X0=X;X=c;
-  EG.ctx(c,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(m.a,m.b)*1.3*2)/2));const HZ0=HZ;
+  EG.ctx(c,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(m.a,m.b)*1.3*2)/2));const HZ0=HZ;HZ=Math.round(HZ*16)/16;   /* brume par paliers : ses pièces se cuisent par brume, une valeur qui glisse (sortie de la masse, phase II) en cuirait à chaque image */
   c.save();if(o.a!=null)c.globalAlpha*=o.a;c.translate(px,py);c.scale(s,s);
   const l=sm(lie),fa=sm(fall);
   c.fillStyle='rgba(0,0,0,.36)';c.beginPath();c.ellipse(2+l*46-fa*42,1.5,23+(l+fa)*32,4.6,0,0,7);c.fill();
