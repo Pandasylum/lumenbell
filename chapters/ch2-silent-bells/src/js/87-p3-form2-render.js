@@ -61,12 +61,11 @@ const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[2.4,'swell'],[3.05,'bellHit'],[3.1,'sting'],[3.15,'echoArrive']],
   '2:out':[[.3,'charge'],[1.45,'throw'],[1.75,'impactLight'],[1.75,'plant'],[1.8,'overload'],[2.0,'crackGlass'],[2.5,'swell'],[3.1,'explosion'],[3.1,'shatter'],[3.1,'bellBig'],[3.15,'wailLast'],[3.3,'glassRain'],[3.6,'echoArrive'],[3.75,'lanternSplash'],[3.8,'flameDim'],[3.9,'lanternSink'],[4.4,'voice'],[4.6,'hatchGroan'],[5.4,'rumble'],[5.6,'bilge']],
-  '1:in':[[0,'rumble'],[.1,'bilge'],[.5,'anchorDrag'],[4.5,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.slung+CINE_P2.slam,'plant'],[CINE_P2.slung+CINE_P2.slam+.05,'bellBig'],[CINE_P2.title,'sting']],
-  '1:out':[[.6,'chainSlip'],[1.1,'plant'],[1.4,'tollLast'],[1.4,'bellBig'],[1.7,'heart'],[2.3,'crackRun'],[3.3,'rumble'],[3.3,'explosion'],[4.5,'explosion'],[4.75,'whooshDown'],[5.6,'iceCrack'],[5.9,'hush'],[6.4,'lanternHum']],
+  '1:in':[[0,'rumble'],[.05,'hatchGroan'],[.1,'bilge'],[CINE_A.fall.t+.1,'whoosh'],[CINE_A.fall.t+CINE_A.fall.d,'step'],[CINE_A.pas.t,'anchorDrag'],[CINE_A.shadow.t,'heart'],[CINE_P2.slung+.05,'draw'],[CINE_P2.slung+.75,'whoosh'],[CINE_P2.slung+CINE_P2.slam,'slam'],[CINE_P2.slung+CINE_P2.slam,'plant'],[CINE_P2.slung+CINE_P2.slam+.05,'bellBig'],[CINE_P2.title,'sting']],
+  '1:out':(M=>[[M.ancre,'chainSlip'],[M.ancre+M.dA,'plant'],[M.jambe,'crackRun'],[M.glisse,'chainSlip'],[M.choc,'slam'],[M.choc,'plant'],[M.choc+.03,'bellBig'],[M.choc+.1,'rumble'],[M.toll,'tollLast'],[M.toll+.9,'hush'],[M.toll+1.5,'lanternHum']])(CINE_A.mort),
   '3:in':[[1.6,'heart'],[3.5,'burst'],[3.7,'creature'],[9.2,'plant'],[9.3,'creature'],[10.1,'ignite'],[11.7,'beam'],[12.3,'sting']],
   '3:out':[[.5,'thunder'],[.7,'scream'],[4.4,'fallWhine'],[5,'stars'],[6,'dissolve'],[8.3,'sting']]};
-  for(let i=0;i<5;i++){L['1:in'].push([.3+.8*(i+1),'step']);L['1:in'].push([.33+.8*(i+1),'chainStep'])}
-  for(let j=0;j<9;j++)L['1:out'].push([3.3+j*.17,'chunk']);
+  {const P=CINE_A.pas;for(let i=0;i<P.n;i++){const u=P.t+(i+P.u)*P.d;L['1:in'].push([u,'step'],[u+.04,'chainStep'])}}
   /* 3:in : un « clank » par pièce posée, aux instants de la maquette A16 (départ + durée de LISTE, 42-p3-da.js) ; ajoutés au premier son de la scène (cineSfx) */
   Object.values(FALL).forEach(F=>L['3:out'].push([F.ft+.55,'chunk']));
   return L})();
@@ -74,7 +73,7 @@ CINE_V.die.order.forEach((si,o)=>CSFX['2:out'].push([CINE_V.die.t+o*CINE_V.die.s
 CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.7,'bellBig'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting'],[9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']];   // la mort A12 entière (le coup de grâce du Veilleur compris) ; les pièces sont déjà au sol (Glas) : seule la grande cloche tombe
 CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellBig'],[1.6,'chunk'],[2.2,'heart'],[3.0,'creature'],[3.2,'chunk'],[3.45,'chunk'],[3.7,'chunk'],[4.0,'refill'],[4.05,'burst'],[4.1,'murmur'],[5.6,'chainSlip'],[6.4,'bellSoft'],[7.2,'bellSoft'],[8.0,'bellSoft'],[8.8,'bellSoft'],[9.6,'bellChime'],[10.3,'ignite']];   // le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (CINE_PH.p2)
 /* secousse des entrées et fins de phase des Chapitres I et II de la Voix et de l'Ancien : chaque coup lourd du son secoue l'écran (celles du Phare viennent de la maquette) */
-const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'2:in':1,'2:out':1,'1:in':1,'1:out':1,'3:p2':1};
+const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'2:in':1,'2:out':1,'1:in':1,'3:p2':1};
 function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
@@ -137,52 +136,7 @@ function cineBoss(){
     if(S.ripT){const q=gt-S.ripT;if(q<1.6){ctx.strokeStyle=`rgba(200,250,240,${.6*(1-q/1.6)})`;ctx.lineWidth=2;for(let i=0;i<3;i++){const r=q*90+i*18;ctx.beginPath();ctx.ellipse(S.ripX,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}}
     return}
   /* ===== Rust King (shown as Phase II) ===== */
-  if(ph===1&&k==='in'){
-    const dust=(n,big)=>{for(let i=0;i<n;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.2+Math.random()*.4,g:.28,t0:gt,life:1.4+Math.random()*.9,c:Math.random()<.25?'#6a5a48':'#9a8a76',r:big&&Math.random()<.3?3.5:1.6+Math.random()*1.4})};
-    // five heavy steps: slow lift, hard drop, the body sinks into each landing
-    const N=5,T0=.3,TS=.8,u=clamp((t-T0)/(N*TS),0,1),si=Math.min(N-1,Math.floor(u*N)),f=u>=1?1:u*N-si;
-    const dx=lerp(330,0,u),S2=24,H2=15;
-    const lift=f<.62?eout(f/.62)*H2:(1-ein((f-.62)/.38))*H2;
-    const adv=f<.62?eio(f/.62)*.85:.85+.15*((f-.62)/.38);
-    let legs=[{dx:0,dy:0},{dx:0,dy:0}];
-    if(u<1){const sw=si%2,st=1-sw;legs[sw]={dx:lerp(S2,-S2,adv),dy:lift};legs[st]={dx:lerp(-S2,S2,f),dy:0}}
-    else{const e=eio(clamp((t-T0-N*TS)/.4,0,1)),last=(N-1)%2;legs[last]={dx:lerp(-S2,0,e),dy:0};legs[1-last]={dx:lerp(S2,0,e),dy:0}}
-    const since=u>=1?(t-T0-N*TS):(f*TS),dip=since<.28?Math.sin(since/.28*Math.PI)*7:0;
-    S.walkLegs=legs;S.bodyBob=(u<1?-lift*.25:0)+dip;const tilt=u<1?(si%2?1:-1)*.02*Math.sin(Math.PI*f):0,bob=0;
-    for(let i=0;i<N;i++){if(t>=T0+(i+1)*TS&&once('st'+i)){S.shake=17;dust(30,true);const sw=i%2,fxp=700+lerp(330,0,(i+1)/N)+(sw?38:-38)-S2;burst(fxp,GY,20,'#8a7a6a',3.5,.7,.25);burst(fxp,GY,8,'#bfe9df',3,.4,.3)}}
-    // the anchor lies flat on the floor of the hold until the King hauls it up by its chain and slings it on his back (maquette A15: drawing; the beats are CINE_P2)
-    const C=CINE_P2,hk=CA.haul(t);S.noAnchor=t<C.slung;S.cineBras=hk.bras;S.bodyBob+=hk.br;
-    const AF=ANCHOR_FLOOR,hand=CA.farHand(dx,S.bodyBob,hk.bras),mm=CA.mt(t),LD=CINE_A.land;
-    // the Watcher drops through the hatch and lands (the leaf shuts behind him: bg1)
-    S.heroDY=CA.drop(t);if(mm>=LD.t&&once('land'))S.shake=Math.max(S.shake,5);
-    CA.dust(HX,GY+2,CA.sg(mm,LD.t,LD.d),90,3);
-    if(t<C.slung)CA.anchor(t,hand,false);
-    if(t>=C.lift&&once('haul')){S.shake=8;dust(20,false);burst(AF.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}
-    // then swung down into the floor
-    if(t>=C.slung&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
-    ctx.save();ctx.translate(700+dx,GY);ctx.rotate(tilt+hk.lean);ctx.translate(-(700+dx),-GY);ctx.translate(dx,bob);drawBoss1();ctx.restore();
-    if(t<C.slung)CA.anchor(t,hand,true);
-    if(t>=C.slung+C.slam&&once('imp')){const ix=S.clapTip?S.clapTip.x:470;S.impX=ix;S.impT=gt;S.shake=22;dust(70,true);burst(ix,GY-6,50,'#cfeee6',8,1,.35);burst(ix,GY,26,'#8a7a6a',5,1,.3)}
-    if(S.impT){const q=gt-S.impT;if(q<1.1){const r=q*520;ctx.strokeStyle=`rgba(210,250,240,${.8*(1-q/1.1)})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(S.impX,GY+4,r,r*.08,0,0,Math.PI*2);ctx.stroke();
-        ctx.strokeStyle=`rgba(20,12,8,${.9*(1-q/1.1)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX-30,GY+12);ctx.lineTo(S.impX-56,GY+6);ctx.moveTo(S.impX,GY+2);ctx.lineTo(S.impX+26,GY+14);ctx.lineTo(S.impX+50,GY+8);ctx.stroke()}
-      if(q<2&&Math.random()<.5)dust(2,false)}
-    const dim=.55*(1-clamp(t/3,0,1));fadeAll(dim,'12,9,6');
-    return}
-  if(ph===1&&k==='out'){
-    // the set stays as in the fight (open to the sea): only the pieces of the Elder come down. The King kneels and tolls one last time
-    const C=CINE_P2;
-    // the anchor slips off his back and plants itself behind him
-    S.noAnchor=t>.6;
-    if(t>.6){const e=ein(clamp((t-.6)/.5,0,1));CA.planted({x:lerp(753,878,e),y:lerp(GY-280,GY-150,e),a:lerp(2.11,1.95,e),f:e});if(e>=1&&once('an')){S.shake=10;burst(862,GY,24,'#cff7ef',6,.7,.4)}}
-    // the King kneels and tolls one last time; the parasite's light shows in his heart
-    const sink=eio(clamp((t-1)/.8,0,1))*45;
-    if(t<1)S.shake=Math.max(S.shake,3);
-    S.omit=CA.omitAt(t);   // maquette A15: the harpoon, the shoulder bells, the left arm and the fist fall off and stay on the floor
-    kingKneel(sink);
-    CA.fallen(t,sink,0);
-    if(t>1.4&&t<3){const a=1-(t-1.4)/1.6;ctx.strokeStyle=`rgba(240,226,184,${a*.8})`;ctx.lineWidth=3;for(let i=0;i<4;i++){const r=30+((t-1.4)*90+i*35)%140;ctx.beginPath();ctx.arc(694,GY-226+sink,r,Math.PI*.1,Math.PI*.9,true);ctx.stroke()}S.shake=Math.max(S.shake,2)}
-    S.heroDY=0;S.heroPose=null;
-    return}
+  if(ph===1){CA[k==='in'?'entree':'mort'](t);return}   // 86-cine-ancien.js
   /* ===== Drowned Beacon (Phase III) ===== */
   if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 42-p3-da.js) ; le geste appris reste celui du jeu
   if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (45-p3-form2-da.js)
@@ -193,8 +147,7 @@ function cineOverlay(){
   /* lot 8 : plus d'éclair blanc plein écran ; la nuit se referme derrière les personnages (cineNuit, 84-cine-phases.js) */
   if(ph===2&&k==='in')title(CV.tm(t),3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);
   if(ph===2&&k==='out')fadeAll(clamp((t-6.5)/.7,0,1));
-  if(ph===1&&k==='in'){fadeAll(1-clamp(CA.mt(t)/CINE_A.fade,0,1));title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}
-  if(ph===1&&k==='out')fadeAll(clamp((t-(CINE_LEN[1].out-1.1))/.7,0,1));
+  if(ph===1)CA.voile(t,k);
   if(ph===3&&k==='in')title(t,12.3,PH[3].eye(),_('The Drowned Lighthouse','Le Phare Noyé'),CH_COL[2]);
   if(ph===3&&k==='p2'){const shat=_('The Bottomless','La Sans-Fond');title(t,CINE_PH.p2.open+.8,PH[3].eye(),shat,CH_COL[2])}
   /* bandes cinéma et fondus des cinématiques du Phare (au-dessus de tout, Veilleur compris) */

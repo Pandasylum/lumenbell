@@ -330,3 +330,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
 - C3 phase III refaite : la souche et le cerf sont redessinés en racines vivantes ; quand la souche meurt, son crâne tourne et devient la tête du cerf, qui s'arrache du tronc. Le brame laisse plus de temps pour lever la lanterne, et son signal sonne plus tôt.
 - Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
+- Chapitre II, l'Ancien de Rouille entièrement redessiné : cloches de bronze rouillé, bras et doigts articulés, lampe dans la gorge. Dans sa rage, il éventre le mur de la cale du revers du poing et la mer entre par la brèche.
+- Son entrée et sa fin sont refaites : le Veilleur descend porté par sa cape ; à la fin, l'ancre entraîne l'Ancien, il se retient à son harpon, puis s'écroule sur sa cloche.

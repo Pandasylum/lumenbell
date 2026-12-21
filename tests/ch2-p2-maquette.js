@@ -1,5 +1,5 @@
 // Chapitre II, phase II (l'Ancien de Rouille) : lot 3b, sorts, ripostes et contres de rage de la maquette (docs/decisions/2026-11-30-c2-p2-maquette.md).
-// 1. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; chargeFx / apotheoseFx réutilisés ;
+// 1. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; le contre de rage garde sa charge et son apothéose (ANFX) ;
 // 2. chaque riposte (harpon, onde, double onde, combo de l'ancre) et le contre de rage (nuage de rouille) se dessinent sans erreur, frappent à l'instant
 //    du jeu (hitAt) : S.kingHitT = début du contre + hitAt, et la durée du contre n'a pas changé ;
 // 3. 25 s de combat réel dessinées (planche, onde, poutre, ancre, glas) sans erreur ; aucun mot affiché.
@@ -10,7 +10,7 @@ const errs=[];
 const dist=fs.readFileSync(path.join(__dirname,'..','site/ch2/index.html'),'utf8');
 (async()=>{
  if(!dist.includes("meca:!S.cine&&S.mode!=='ko'"))errs.push('crans mecaniques : non appliques a toutes les scenes');
- if(!/chargeFx\(k,Z\.charge\[0\]/.test(dist)||!/apotheoseFx\(k,hk,Z\.end/.test(dist))errs.push('contre de rage : chargeFx / apotheoseFx non reutilises');
+ if(!/charge\(k,Z\.charge\[0\]/.test(dist)||!/apo\(k,hk,Z\.end/.test(dist))errs.push('contre de rage : charge / apotheose (ANFX) absentes');
  const b=await launch(),{pg,errs:perr}=await open(b,{leger:{calques:false}});
  const R=await pg.evaluate(()=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(2);const S=T.S;
   for(let i=0;i<60*30&&S.mode!=='card'&&S.mode!=='play';i++)T.step(1/60,true);if(S.mode==='card')T.go();
