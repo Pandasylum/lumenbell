@@ -3943,12 +3943,13 @@ const plein=(c,d,col,a)=>{c.save();if(a!=null)c.globalAlpha*=a;c.fillStyle=col;c
 const PAV=700;
 function paves(d,W,R,L,n){const [x0,y0,x1,y1]=R;let a=1e9,b=1e9,c=-1,e=-1;for(let y=y0;y<=y1;y++){const q=y*W;for(let x=x0;x<=x1;x++)if(d[q+x]>>>24){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;e=y}}if(c<0)return 0;const A=(c-a+1)*(e-b+1)+PAV;
   if(n<7&&A>PAV*2.4){const v=c-a>e-b,m=v?(a+c)>>1:(b+e)>>1,P=[],s=paves(d,W,v?[a,b,m,e]:[a,b,c,m],P,n+1)+paves(d,W,v?[m,b,c,e]:[a,m,c,e],P,n+1);if(s<A*.97){L.push(...P);return s}}L.push([a,b,c-a+1,e-b+1]);return A}
+const rendre=e=>{LB.mem.zero(e);LB.mem.zero(S2)};
 function cuit(key,box,fn,tout){LB.mem.use('c3-eg2');const kk=key+'|'+HZ+'|'+RES+(LT?'|'+LT:'')+(MI<0?'m':'');let s=M.get(kk);if(s!==undefined)return s;if(AM&&!tout&&performance.now()>AM){AR=true;return null}
   const e=document.createElement('canvas');e.width=Math.ceil(box[2]*RES);e.height=Math.ceil(box[3]*RES);const c=e.getContext('2d',{willReadFrequently:true});c.setTransform(RES,0,0,RES,-box[0]*RES,-box[1]*RES);fn(c);
   if(HZ){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba('+FOG+','+HZ+')';c.fillRect(0,0,e.width,e.height)}
   const W=e.width,H=e.height,d=new Uint32Array(c.getImageData(0,0,W,H).data.buffer);let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++){const q=y*W;for(let i=0;i<W;i++)if(d[q+i]>>>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y}}
-  if(x1<0){M.set(kk,null);return null}
-  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);e.width=e.height=1;
+  if(x1<0){rendre(e);M.set(kk,null);return null}
+  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);rendre(e);
   s={e:o,x:box[0]+x0/RES,y:box[1]+y0/RES,w:o.width/RES,h:o.height/RES,r:1/RES};{const L=[];paves(d,W,[x0,y0,x1,y1],L,0);if(L.length>1)s.p=L.map(q=>[q[0]-x0,q[1]-y0,q[2],q[3]]);}M.set(kk,s);return s}
 let FT=-1,BN=0;
 let AM=0,AR=false,AC=null;
