@@ -319,3 +319,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Icône appli (21 déc.) : Veilleur devant la lune + nom LumenBell au-dessus, validée par Kevin sur planche. Le joueur verra la nouvelle icône du lanceur Android.
 - C4 P3 (à venir) : le Scribe recopie sa page, puis sa plume devient un requin qui plonge dans les livres. Il lance des souvenirs dessinés : on les absorbe avec la lanterne ou on les renvoie, et il s'en nourrit.
+- C1 P1 refaite : la lune se lève derrière le Colosse et éclaire vraiment le pont, son feu roule et rebondit sur les dalles, les comètes du contre laissent un ruban de lumière.

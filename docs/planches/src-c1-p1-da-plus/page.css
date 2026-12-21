@@ -1,0 +1,28 @@
+html,body{height:auto!important;min-height:100%;overflow:auto!important;background:#0d0a17!important;touch-action:auto!important;position:static!important;user-select:text!important;-webkit-user-select:text!important}
+body{display:block!important;margin:0!important;padding:0!important}
+body>:not(#pl):not(script):not(style){display:none!important}
+#pl{--encre:#f1e4d3;--doux:#b9a7b4;--trait:#40324d;--braise:#ff9a4a;display:block;color:var(--encre);font:400 18px/1.45 "Alegreya Sans",system-ui,sans-serif;padding:20px max(16px,2vw) 48px;box-sizing:border-box;max-width:1900px;margin:0 auto}
+#pl *{box-sizing:border-box}
+#pl h1{font:700 clamp(26px,3vw,40px)/1.1 "Alegreya SC",Georgia,serif;margin:0 0 6px;text-wrap:balance;color:var(--encre)}
+#pl h2{font:700 24px/1.2 "Alegreya SC",Georgia,serif;margin:0 0 4px;color:var(--encre)}
+#pl p{margin:0;max-width:68ch;color:var(--doux)}
+#pl nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 12px}
+#pl nav div{display:flex;flex-wrap:wrap;gap:6px}
+#pl button{font:500 17px/1 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:4px;background:#171122;color:var(--encre);cursor:pointer}
+#pl button:hover{border-color:#8a6b7e}
+#pl button:focus-visible{outline:2px solid var(--braise);outline-offset:2px}
+#pl button[aria-pressed=true]{background:#e9cfae;border-color:#e9cfae;color:#1b1226}
+#pl .scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pl figure{margin:0;min-width:0}
+#pl figure div{overflow:hidden;aspect-ratio:16/9;background:#000;border-radius:3px}
+#pl canvas{display:block;width:100%;height:100%;transition:transform .35s ease-out}
+#pl figcaption{padding:8px 0 0;font-weight:700;color:var(--encre)}
+#pl[data-cadre=colosse] canvas{transform-origin:88% 12%;transform:scale(1.5)}
+#pl[data-cadre=veilleur] canvas{transform-origin:20% 78%;transform:scale(2.4)}
+#pl[data-vue=avant] .scenes,#pl[data-vue=apres] .scenes{grid-template-columns:minmax(0,calc((100vh - 60px)*16/9));justify-content:center}
+#pl[data-vue=avant] .ap,#pl[data-vue=apres] .av{display:none}
+#pl .parts,#pl .cout{margin-top:34px}
+#pl ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 28px}
+#pl li p{margin-top:10px}
+@media (max-width:760px) and (orientation:portrait){#pl[data-vue=deux] .scenes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#pl canvas{transition:none}}

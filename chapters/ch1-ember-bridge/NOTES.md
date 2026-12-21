@@ -110,3 +110,6 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 - 21 déc. : mémoire du C1 P3 (124 → ~99 Mo à dpr 2). Calques du pont (ciel, pont, vignette) = ensemble LB.mem `c1-bridge`, libérés en P3, accès par pFar()/pBridge()/pVig() ; vignettes P1 et P3 cuites au quart de la finesse (écart max 1/255) ; Colosse = ensemble `c1-colosse` (libéré seulement si calque vidé). Commun : LB.mem.lost() (événements contextlost/contextrestored des calques + calque témoin relu toutes les 2 s) libère tous les ensembles, refaits au prochain accès.
 
 - 21 déc. : fin P3 (plan large + glas) : lueurs des tours posées à la baie (DK.T.p3.tours, `FENETRES` dans 49-p3-end.js), plus à la pointe ; tableau final idem. `glas.mp3` recoupé au coup (329324, 7,5 s, 5 s) : l'ancien fichier avait son coup à 7,5 s, d'où le décalage avec l'onde. Plus de tintements à la remontée de PV du Colosse (P3 seconde vie), à la foudre contrée ni au début du contre-cloche ; tintement du parfait gardé.
+
+## 21 déc. 2026 · Refonte, lot 1 (P1)
+Lune derrière le Colosse, sol éclairé dalle par dalle (`BRD.lum`), matière du Colosse (`LB.da.matiere`), souffle et comètes sur le feu commun (`LB.fx`). Aucun timing changé. `docs/decisions/2026-12-21-refonte-da.md`.
