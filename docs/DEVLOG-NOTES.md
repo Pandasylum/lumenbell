@@ -325,5 +325,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hub refait : les clochers sortent d'une mer de nuages sous la lune, et la lanterne du Veilleur éclaire les dalles du rempart. La fenêtre d'une tour prend sa couleur quand elle est rallumée.
 - Menus refaits et plein écran sur téléphone : le Colosse guette derrière les nuages (C1), le Phare vole la lumière au bout du ponton (C2), le cerf attend devant la lune (C3).
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
+- Fonderie refaite : une cathédrale de feu, où seule la brèche du pont effondré laisse tomber un peu de nuit sur le Veilleur.
+- Clocher refait : la lune éclaire la terrasse enneigée dalle par dalle ; au loin, les tours restent éteintes jusqu'au final, où leurs fenêtres s'allument une à une.
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
 - Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
