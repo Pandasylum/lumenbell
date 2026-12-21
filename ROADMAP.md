@@ -10,15 +10,13 @@
 - Chapitre IV Frostbound : lore écrit, planches des trois phases en cours de validation, rien de codé.
 
 ## Prochaines étapes (ordre de Kevin, 19 déc.)
-1. Mobile paysage (PR 406) et hub sur mobile ; décors plus larges pour ce format (décor jamais rogné).
-2. Juger sur APK ce qui a été fusionné sans écoute ni essai sur téléphone (sons CC0, VFX, dynamique, aide visuelle).
-3. Demandes moteur ouvertes : `DEMANDES.md` (`LB.gesture` commun, mutualisation des cartes et du menu).
-4. Chapitre IV en dernier : planches validées, puis un lot par session.
+1. Juger sur APK ce qui a été fusionné sans essai sur téléphone : mobile en paysage et décors élargis, sons CC0, VFX, dynamique, aide visuelle, vortex du C3.
+2. Demandes moteur ouvertes : `DEMANDES.md` (`LB.gesture` commun, mutualisation des cartes et du menu).
+3. Chapitre IV en dernier, un lot de code par session. Validés : textes, planches des phases, sorts des phases I et II, menu, cinématiques. Planche des sorts de la phase III en pause jusqu'à la fin de la refonte graphique.
 
 ## Idées notées pour plus tard
 - **Session « sorts et équilibrage »** (après C1) : régler fenêtres et durées des nouveaux sorts du Chapitre II (codés, voir `chapters/ch2-silent-bells/CH2-SPEC.md`). En tête : la phase III en Difficile (84 / 9 / 0 victoires du bot à 40 / 70 / 100 ms), le Difficile en général, la pénalité du reflet (0,6 s).
 - **Déblocage progressif** (phases, difficultés) : à étendre à toute la série avec un écran commun ; désactivé pour les tests (constante de réglage dans le Chapitre II).
-- **Revue complète des sorts, des fenêtres de contre et des effets des boss**, chapitre par chapitre : un tableau par chapitre (attaque, préparation, fenêtre, contre, effet, durée), puis équilibrage Facile / Normal / Difficile. À faire après les visuels et le test sur téléphone (session d'équilibrage).
 - Version `.exe` pour Steam (Kevin, 13 déc.).
 - **Contre-attaque à jauge de fatigue** (chaque attaque du boss la fait monter, point faible dévoilé, contre-attaque automatique) : mécanique réservée à un chapitre suivant.
 - **Écriture ancienne** (signes anguleux de la cloche) : à définir, pour « Couronne », « Lié », « cloche ».
