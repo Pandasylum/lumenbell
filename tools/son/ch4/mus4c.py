@@ -7,7 +7,7 @@ from eslib import *
 from mus import saw, pad, choir, brass, bed, master, Track, mt
 import mus4, mus4b
 from mus4 import CH, LEAD, BAR, NB, NP, bars, melody, bass, drone
-PL = {0: .40, 1: .36, 2: .345, 3: .33, 4: .31, 5: .295, 6: .28, 7: .265}   # croche (s) : 75 -> 113 noires/min
+PL = {0: .40, 1: .36, 2: .345, 3: .33, 4: .31, 5: .295, 6: .28, 7: .25}   # croche (s) : 75 -> 113 noires/min
 HORN = mus4b.HORN; mbell = mus4b.mbell
 def below(m, ch):   # note de l'accord juste sous m
     c = [n + 12 * k for n in ch for k in range(-3, 4) if n + 12 * k < m]; return max(c)
@@ -47,6 +47,9 @@ def ladder2(L):
                 if half and pos in (1, 4): px(tt, snd('kick/deep'), .22)
             if L >= 7:
                 px(tt, snd('snare/fat'), .05)                                           # ostinato fantôme en continu
+                px(tt, snd('note/glockenspiel', ch[(q * kk + j) % 3] + 36), .1)         # course de glockenspiel à chaque demi-croche
+                px(tt, snd('hat/closed'), .06); px(tt, snd('note/pizzicato', ch[(q * kk + j + 1) % 3] + 12), .12)
+                if first: px(tt, snd('kick/deep'), .2); px(tt, snd('timpani/hit', r + 12), .22)
                 if first and pos in (0, 2, 4): px(tt, snd('kick/deep'), .22)
             # ---- basse : tenue (P2a) -> marche -> croches sautées -> galop
             if first:
@@ -96,7 +99,7 @@ def ladder2(L):
                 for u in range(max(1, round(d / (mus4.P / 2)))): px(t + u * mus4.P / 2, snd('note/kalimba', m + 12), .14 - .015 * min(u, 4))
             if L >= 4: px(t, brass(mt(m), d * .95, 1800, .04), .07); px(t, snd('note/glockenspiel', m + 24), .12)
             if L >= 6: put(t, brass(mt(m + 12), d * .9, 2200, .04), .05)   # fanfare à l'octave
-            if L >= 7: put(t, snd('note/glockenspiel', m + 36), .1)
+            if L >= 7: put(t, snd('note/glockenspiel', m + 36), .1); put(t, choir(mt(m + 12), d * .96, 'a'), .06); put(t, brass(mt(m + 7), d * .9, 2200, .04), .05)
         melody(T, bar, f)
     return T.loop() + bed('wind/trees', T.n, .05, 1800), T.n
 
