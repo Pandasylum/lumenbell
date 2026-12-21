@@ -166,7 +166,7 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  /* polices : libellés en petites capitales (Alegreya SC), texte en Alegreya Sans ; aucune capitale forcée */
  '.eyebrow,.bar span,.rtab small{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:.04em;font-size:15px}\n'+
  '.mph button b,.mlink,.mbtn,.btn,.ward,.phases,.skip{font-family:var(--font-display);text-transform:none;letter-spacing:.03em}\n'+
- '.ward{letter-spacing:.1em}\n'+
+ '.ward{letter-spacing:.1em}\n.ward .wsym{display:block;width:58%;height:58%;pointer-events:none}\n'+
  /* écran de jeu : fond, cases de vie, arène */
  'html,body{background:radial-gradient(120% 70% at 70% 0%,var(--sky),var(--night) 70%) var(--night)}\n'+
  LB.HUD_CSS()+
@@ -549,12 +549,14 @@ LB.menu=(()=>{
    Bleu au repos aux trois chapitres ; à l'appui, le doré prend tout de suite (tap) puis se charge pour de vrai pendant la tenue (LB.WARD_FX.charge, 0,7 s, bien visible ; le scintillement part dès que la charge du jeu est atteinte, LB.HERO_T.release.min) ;
    relâcher une charge pleine : le bouton scintille, relâcher avant : le doré se retire. Un clic sec à chaque changement de phase (LB.hud.track).
    Aucun repère sur le boss : ne reflète que l'appui du joueur. */
+LB.WARD_SYM='<svg class="wsym" viewBox="-30 -36 60 60" aria-hidden="true" focusable="false"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M-4-26h8v5h-8z" stroke-width="2"/><path d="M0-26v-6" fill="none" stroke-width="2.5"/><path d="M-13-19h26l-4 8h-18z" stroke-width="1.5"/><path d="M-12-11h24v22h-24z" fill="none" stroke-width="3"/><path d="M-5 8c-4-5 0-9 1-14 3 3 8 6 4 14z" stroke="none"/><path d="M-14 11h28v6h-28z" stroke-width="1.5"/></g></svg>';   /* bouton d'action : un symbole, aucun mot (planche bouton-sans-nom, A) */
+LB.wardSym=()=>{const e=document.getElementById('ward');if(!e)return;const n=LB._('Action','Action');if(!e.querySelector('.wsym'))e.innerHTML=LB.WARD_SYM;if(e.getAttribute('aria-label')!==n)e.setAttribute('aria-label',n)};
 LB.WARD_FX={tap:.6,on:.12,off:.3,hold:.1,charge:.7,spark:.55,rest:'#6fd3ff',live:'#ffc15a'};   /* secondes ; hold : délai avant la charge ; couleurs : repos, appui */
 LB.wardFx=(()=>{
   let bound=false,on=false,tm=0,t0=0;const el=()=>document.getElementById('ward'),T=LB.WARD_FX,CH=()=>(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:.25);
   const down=()=>{const e=el();if(!e||on)return;on=true;e.classList.remove('fx-spark');e.classList.add('fx-on');clearTimeout(tm);tm=setTimeout(()=>{if(on){t0=performance.now();e.classList.add('fx-hold')}},T.hold*1000)};
   const up=()=>{const e=el();if(!e||!on)return;on=false;clearTimeout(tm);const full=e.classList.contains('fx-hold')&&performance.now()-t0>=CH()*1000;e.classList.remove('fx-on','fx-hold');if(full){void e.offsetWidth;e.classList.add('fx-spark')}};
-  return{bind(){if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'],S=e.style;
+  return{bind(){LB.wardSym();if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'],S=e.style;
       S.setProperty('--wardRest',T.rest);S.setProperty('--wardOn',T.live);S.setProperty('--onT',T.on+'s');S.setProperty('--offT',T.off+'s');S.setProperty('--tapT',T.tap+'s');S.setProperty('--sparkT',T.spark+'s');S.setProperty('--chT',T.charge+'s');
       document.addEventListener('pointerdown',ev=>{if(ev.target&&(ev.target.id==='ward'||ev.target.id==='c'))down()},true);
       for(const n of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(n,up,true);
@@ -619,7 +621,7 @@ LB.hud={
   set(o){const s=(id,v)=>{if(v==null)return;const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
     /* nom dans la barre : #nmP / #nmB (Chapitre II), sinon le texte en tête de la barre (Chapitre I : « nom » + espace, puis le compteur) */
     const nm=(id,sel,v)=>{if(v==null)return;if(document.getElementById(id))return s(id,v);const t=(document.querySelector(sel)||{}).firstChild;if(t&&t.nodeType===3&&t.textContent!==v+' ')t.textContent=v+' '};
-    nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
+    nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);LB.wardSym()},
   track(n,o){o=o||{};if(LB.wardFx&&LB.hud._ph!=null&&LB.hud._ph!==n)LB.wardFx.tap();LB.hud._ph=n;const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
       if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}

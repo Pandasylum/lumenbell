@@ -308,3 +308,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le décor ou le Colosse ne reste plus noir/en morceaux si le navigateur manque de mémoire graphique : le jeu refait les calques tout seul, et la phase III pèse moins lourd.
 - Le bouton d'action reste bleu au repos et devient doré quand tu l'appuies, avec un petit clic à chaque changement de phase.
 - Si le navigateur manque de mémoire graphique, le jeu se refait tout seul, et après deux pertes il passe à une finesse plus légère au lancement suivant.
+- Le bouton d'action n'affiche plus de mot : une lanterne, bleue au repos, dorée à l'appui.
