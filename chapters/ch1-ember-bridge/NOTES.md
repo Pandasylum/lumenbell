@@ -114,3 +114,9 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 ## 21 déc. 2026 · Refonte, lot 1 (P1)
 Lune derrière le Colosse, sol éclairé dalle par dalle (`BRD.lum`), matière du Colosse (`LB.da.matiere`), souffle et comètes sur le feu commun (`LB.fx`). Aucun timing changé. `docs/decisions/2026-12-21-refonte-da.md`.
 P2 : bâton planté au repos, pointé pendant un contre (`drawHero2`).
+
+## 21 déc. 2026 · Refonte, fonds de la P2 et de la P3
+Tout le décor de la P2 est dans `36-p2-decor.js` (`FDN.back` derrière le Colosse, `FDN.dessus` devant : lave, rebord, avant-plan ; `FDN.cuve` : le creuset) ; `38-p2-render.js` garde chaînes, creuset en mouvement, ailes, Colosse. `BEL3` (`44-p3-decor.js`) garde ses entrées ; `BEL3.plans(c,t,entre)` dessine ce qui sort des nuages entre deux nappes. Matières communes : `KT` (`23-decor-matiere.js`). Tours : baie grise dans le décor, `FENETRES` l'allume au final. Mesures et reste à faire : `docs/decisions/2026-12-21-c1-fonds.md`.
+
+## 21 déc. 2026 · Menu refait
+`61-menu-scene.js` sur `LB.menuScene`, en deux parts (`lent`, `vif`) ; Colosse derrière un banc de nuages. Décision `docs/decisions/2026-12-21-hub-menus.md`.

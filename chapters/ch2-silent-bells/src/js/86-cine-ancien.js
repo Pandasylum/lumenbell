@@ -20,10 +20,7 @@ function leaf(t){const A=CINE_A.leaf,m=mt(t);return sm(sg(m,A.open[0],A.open[1])
 /* ---- the ceiling seen from below, vanishing lines towards the middle of the hold ---- */
 const FX=480,FY=250,fuite=(x,y0,y1)=>FX+(x-FX)*(FY-y1)/(FY-y0);
 const T0=84,T1=348,P1=56,Q=[[T0,0],[T1,0],[fuite(T1,0,P1),P1],[fuite(T0,0,P1),P1]];
-function plafond(){const a=LB.ailes.X,l=-80-a,r=W+120+a;   /* prolongé dans les ailes (LB.ailes, paysage sur téléphone) */
-  poly([[l,0],[r,0],[r,58],[l,58]],'#070f13');
-  for(let x=-80-95*Math.ceil(a/95);x<=1100+a;x+=95)poly([[x,0],[x+14,0],[fuite(x+14,0,58),58],[fuite(x,0,58),58]],'#0e1d22');
-  poly([[l,56],[r,56],[r,70],[l,70]],'#13262b');poly([[l,56],[r,56],[r,58.5],[l,58.5]],'rgba(176,244,220,.28)')}
+function plafond(){ctx.save();ctx.translate(-DX,0);DEC.CALE.plafond(ctx);ctx.restore()}   /* pont vu de dessous, cuit (20-decor-cale.js), ailes comprises */
 /* the leaf in the hole: hinged on its left edge, it swings up into the hall above (seen from below it folds towards the hinge) */
 function battant(o){const w=1-o*.9,up=o*9,A=Q[0],D=Q[3],B=[A[0]+(Q[1][0]-A[0])*w,Q[1][1]-up],C=[D[0]+(Q[2][0]-D[0])*w,Q[2][1]-up];
   const g=ctx.createLinearGradient(0,0,0,P1);g.addColorStop(0,'#5a2e16');g.addColorStop(1,'#33190d');
