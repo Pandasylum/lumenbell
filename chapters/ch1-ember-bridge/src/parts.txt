@@ -15,6 +15,7 @@ js/22-p1-decor.js
 js/23-decor-matiere.js
 js/24-hero-draw.js
 js/26-boss-body.js
+js/27-boss-fx.js
 js/28-p1-render.js
 js/30-p2-logic.js
 js/36-p2-decor.js
@@ -23,6 +24,7 @@ js/40-p3-logic.js
 js/42-p3-poses.js
 js/44-p3-decor.js
 js/46-p3-boss.js
+js/47-p3-contres.js
 js/48-p3-render.js
 js/49-p3-end.js
 js/60-menu.js
