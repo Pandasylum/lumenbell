@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C3 · Un vortex à chaque relâcher · planche avant/après</title>
+<style>
+body{margin:0;background:#0d110d;color:#d8cfa8;font:15px/1.45 Georgia,serif;padding:18px;max-width:1180px;margin:auto}
+h1{font-size:22px;margin:0 0 4px;color:#ffe08a}h2{font-size:17px;margin:26px 0 4px;color:#ffe08a;border-bottom:1px solid #3a3320;padding-bottom:4px}
+p{margin:4px 0;color:#b8ac84}.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.c{flex:1 1 340px;min-width:300px}
+canvas{width:100%;aspect-ratio:380/210;background:#10150f;border:1px solid #3a3320;border-radius:4px;display:block}
+.l{font-size:13px;color:#ffe08a;margin:3px 0 0}.reco{color:#9cc23a}.box{background:#171c14;border:1px solid #3a3320;padding:8px 12px;border-radius:4px}
+b{color:#e8dfb4}
+</style></head><body>
+<h1>C3 · Un vortex à chaque relâcher</h1>
+<p>Planche de principe (maquette animée, pas le rendu final : le jeu reprend le vortex commun et sa boule, en petit). Règle : le vortex est fait des éléments du sort, rien sur le Veilleur. Il naît quand la tenue est chargée, se tasse, crépite, éclate au relâcher. Boucle de 6 s.</p>
+<div class="box"><b>Recensement.</b> Au C3, le vortex existe déjà sur les tenir de la phase III (ronce, ronde, vesse, lucioles, branche, brame). Il manque : <b>1</b> les Égarés porteurs de bougies de la phase III (sort Égarés et porteurs des rages : seulement un arc d'ambre), <b>2</b> les villageois à repousser de la phase I (promeneur, cortège, procession), <b>3</b> les marcheurs de la phase II (liens), <b>4</b> la boule de la phase II, <b>5</b> la charge du cerf (vortex de poussière sans lien avec le sort). Les rages du cerf (tenir en début de rage) utilisent aussi la poussière : à trancher plus bas.</div>
+<div id="app"></div>
+<h2>Décisions demandées</h2>
+<div class="box"><p>1. Matières proposées par sort (cases 1 à 4) : ok ? Je n'invente aucun texte, uniquement du rendu.</p>
+<p>2. Cerf : <b class="reco">option B recommandée</b> (les fleurs semées par ses sabots forment la boule, il s'y brise) ou option A (la charge devient un coup à bloquer).</p>
+<p>3. Taille : petits vortex (une dizaine d'éléments, boule 16 px) pour ne pas alourdir le mobile. ok ?</p></div>
+<script>
+const W=380,H=210,GY=170,HX=60,DOME=48,BALL=[HX+DOME+14,GY-82],TAU=Math.PI*2;
+const clp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ez=t=>1-Math.pow(1-clp(t),3),sm=t=>(t=clp(t))*t*(3-2*t);
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const CYC=6,T_FULL=3.2,T_REL=4.1,T_START=.9;
+/* ---- éléments des sorts ---- */
+function shape(c,kind,x,y,s,a,al){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=al;
+ if(kind==='flame'){const g=c.createLinearGradient(0,s*1.6,0,-s*1.6);g.addColorStop(0,'#ff8a2a');g.addColorStop(.6,'#ffd070');g.addColorStop(1,'#fff3b0');c.fillStyle=g;c.beginPath();c.moveTo(0,-s*1.8);c.quadraticCurveTo(s,-s*.2,0,s);c.quadraticCurveTo(-s,-s*.2,0,-s*1.8);c.fill()}
+ else if(kind==='leaf'){c.fillStyle=['#7a5424','#4a3418','#8a6a2e'][(s*7|0)%3];c.beginPath();c.ellipse(0,0,s*1.3,s*.6,0,0,TAU);c.fill();c.strokeStyle='#2a1f12';c.lineWidth=.8;c.beginPath();c.moveTo(-s*1.3,0);c.lineTo(s*1.3,0);c.stroke()}
+ else if(kind==='fibre'){c.strokeStyle='#4f6a22';c.lineWidth=2.2;c.beginPath();c.moveTo(-s*1.6,0);c.quadraticCurveTo(0,-s,s*1.6,0);c.stroke();c.strokeStyle='#8fb04a';c.lineWidth=.9;c.stroke()}
+ else if(kind==='rust'){c.fillStyle='#8a4a22';c.fillRect(-s*.6,-s*.6,s*1.2,s*1.2);c.strokeStyle='#c9bd94';c.lineWidth=.8;c.strokeRect(-s*.6,-s*.6,s*1.2,s*1.2)}
+ else if(kind==='link'){c.strokeStyle='#8a8f8a';c.lineWidth=1.8;c.beginPath();c.ellipse(0,0,s*1.1,s*.6,0,0,TAU);c.stroke()}
+ else if(kind==='petal'){c.fillStyle='#ece08c';c.beginPath();c.ellipse(0,0,s*1.2,s*.65,0,0,TAU);c.fill();c.fillStyle='#d8a85a';c.beginPath();c.ellipse(s*.3,0,s*.5,s*.3,0,0,TAU);c.fill()}
+ else{c.fillStyle='#8a7f61';c.beginPath();c.arc(0,0,s*.8,0,TAU);c.fill()}
+ c.restore()}
+/* ---- décor commun ---- */
+function base(c,u){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e1a18');g.addColorStop(1,'#151d12');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#0a0f0a';for(let i=0;i<7;i++){const x=i*62+20;c.fillRect(x,0,10+i%3*4,GY-30)}
+ c.fillStyle='#1d2616';c.fillRect(0,GY,W,H-GY);c.fillStyle='#3a3320';c.fillRect(0,GY,W,2);
+ /* Veilleur sous dôme (repère seulement) */
+ c.fillStyle='#07090a';c.beginPath();c.moveTo(HX-12,GY);c.quadraticCurveTo(HX-14,GY-34,HX,GY-44);c.quadraticCurveTo(HX+14,GY-34,HX+12,GY);c.fill();c.beginPath();c.arc(HX,GY-46,7,0,TAU);c.fill();
+ c.fillStyle='#ffd070';c.fillRect(HX+10,GY-28,3,5);
+ c.strokeStyle='rgba(255,224,138,.38)';c.lineWidth=2.5;c.beginPath();c.arc(HX,GY,DOME,Math.PI,0);c.stroke()}
+/* ---- vortex commun, réduit ---- */
+function vortex(c,u,sp,rb){const N=sp.N,r=rnd(sp.seed),w=ez((u-T_START)/(T_FULL-T_START-.6)),full=sm((u-T_FULL)/.5),rel=u-T_REL;
+ for(let i=0;i<N;i++){const a0=r()*TAU,R0=34+r()*22,rr=rb*(.25+r()*.8),k=r(),nat=sp.nat(i,u,k);
+  let x,y,al=1,a=u*2+i;
+  if(u>=T_START){const q=clp(w*1.15-k*.15),ang=a0+u*(3.2+k)*(1-.3*full),R=lerp(R0*(1-.4*q),rr*(1-.15*full*Math.sin(u*30+i)),q);
+   const sx=BALL[0]+Math.cos(ang)*R,sy=BALL[1]+Math.sin(ang)*R*.8;x=lerp(nat[0],sx,sm(q));y=lerp(nat[1],sy,sm(q));a=ang+Math.PI/2}
+  else{x=nat[0];y=nat[1]}
+  if(rel>0){const d=rel/.55;if(d>1)continue;const ang=a0+i;x+=Math.cos(ang)*d*70;y+=Math.sin(ang)*d*50-d*10;al=1-d}
+  shape(c,sp.kind,x,y,sp.sz*(.8+k*.5),a,al)}
+ /* la boule */
+ const bw=ez((u-T_START-.4)/(T_FULL-T_START-.4));if(bw>0&&rel<.4){const sh=full*Math.sin(u*50)*1.6,rr=rb*bw*(1-.12*full);
+  c.save();c.globalAlpha=rel>0?1-rel/.4:1;c.fillStyle=sp.core;c.beginPath();c.arc(BALL[0]+sh,BALL[1],rr,0,TAU);c.fill();c.strokeStyle=sp.lisere;c.lineWidth=1.4;c.stroke();
+  if(full>0){c.strokeStyle='rgba(255,236,170,'+(.5+.5*Math.sin(u*40))*full+')';c.lineWidth=1.3;for(let i=0;i<4;i++){const a=i*1.7+.5;c.beginPath();c.moveTo(BALL[0]+Math.cos(a)*rr*.3+sh,BALL[1]+Math.sin(a)*rr*.3);c.lineTo(BALL[0]+Math.cos(a+.3)*rr*1.3+sh,BALL[1]+Math.sin(a+.3)*rr*1.3);c.stroke()}}
+  c.restore()}
+ if(rel>0&&rel<.25){c.fillStyle='rgba(255,236,170,'+(1-rel/.25)*.6+')';c.beginPath();c.arc(BALL[0],BALL[1],rb*(1+rel*5),0,TAU);c.fill()}}
+function arcOld(c,u){const d=u-T_REL;if(d>=0&&d<.5){c.strokeStyle='rgba(255,224,138,'+(1-d*2)+')';c.lineWidth=4;c.beginPath();c.arc(HX,GY,DOME+d*160,Math.PI,0);c.stroke()}}
+/* ---- sources ---- */
+const bob=(i,u)=>Math.sin(u*3+i*2)*3;
+function bearers(c,u,flames){[[250,0],[285,1],[320,2],[350,3]].forEach(([x,i])=>{const sx=x-clp(u/4)*30;c.fillStyle='#07090a';c.beginPath();c.moveTo(sx-9,GY);c.quadraticCurveTo(sx-10,GY-34,sx,GY-40);c.quadraticCurveTo(sx+10,GY-34,sx+9,GY);c.fill();c.beginPath();c.arc(sx,GY-44,6,0,TAU);c.fill();
+  c.fillStyle='#c9bd94';c.fillRect(sx+7,GY-34,3,9);if(flames&&u<T_START)shape(c,'flame',sx+8.5,GY-40,3.6+Math.sin(u*20+i),Math.sin(u*9+i)*.2,1)})}
+const natFlame=(i,u)=>{const sx=[250,285,320,350][i%4]-clp(u/4)*30+8.5;return[sx,GY-40+Math.sin(u*20+i)*1]};
+function villager(c,u,x){const sx=x-clp(u/4.2)*34;c.fillStyle='#07090a';c.beginPath();c.moveTo(sx-10,GY);c.quadraticCurveTo(sx-12,GY-30,sx,GY-40);c.quadraticCurveTo(sx+12,GY-30,sx+10,GY);c.fill();c.beginPath();c.arc(sx,GY-45,6,0,TAU);c.fill();return sx}
+function walkerVines(c,u){const sx=villager(c,u,300);c.strokeStyle='#4f6a22';c.lineWidth=2;for(let k=0;k<3;k++){c.beginPath();c.moveTo(sx-8,GY-30+k*8);c.quadraticCurveTo(sx-30,GY-20+k*10+Math.sin(u*4+k)*4,sx-52-k*8,GY-4);c.stroke()}return sx}
+function ballDraw(c,u){const x=300-clp(u/4)*70,y=GY-38+Math.sin(u*3)*2;c.strokeStyle='#6a6a62';c.lineWidth=2;c.beginPath();c.moveTo(x+60,GY-120);c.quadraticCurveTo(x+30,GY-100,x,y-26);c.stroke();c.fillStyle='#140e08';c.beginPath();c.arc(x,y,26,0,TAU);c.fill();c.strokeStyle='#3a3320';c.lineWidth=2;c.stroke();c.strokeStyle='#8a4a22';c.lineWidth=1;for(let i=0;i<5;i++){c.beginPath();c.arc(x,y,6+i*4,i,i+1.1);c.stroke()}return x}
+function stag(c,u,x,dir){c.save();c.translate(x,GY);c.fillStyle='#07090a';const s=1.15,g=Math.sin(u*9)*5;c.beginPath();c.ellipse(0,-42*s,34*s,17*s,0,0,TAU);c.fill();
+ c.fillRect(-26*s,-42*s,5,42*s+g*.2);c.fillRect(-16*s,-42*s,5,42*s-g*.2);c.fillRect(18*s,-42*s,5,42*s-g*.2);c.fillRect(28*s,-42*s,5,42*s+g*.2);
+ c.beginPath();c.moveTo(-26*s,-50*s);c.lineTo(-52*s,-76*s);c.lineTo(-62*s,-70*s);c.lineTo(-34*s,-38*s);c.fill();c.beginPath();c.ellipse(-62*s,-72*s,11*s,7*s,.5,0,TAU);c.fill();
+ c.strokeStyle='#07090a';c.lineWidth=3;for(let k=0;k<3;k++){c.beginPath();c.moveTo(-62*s,-78*s);c.lineTo(-70*s-k*8,-98*s-k*6);c.lineTo(-62*s-k*14,-114*s-k*4);c.stroke()}
+ c.fillStyle='#ece08c';for(let k=0;k<4;k++)c.fillRect(-72*s-k*7,-98*s-k*6,3,3);c.restore()}
+/* ---- les cases ---- */
+const FL={N:14,seed:11,kind:'flame',sz:4.2,core:'#3a1a08',lisere:'#ffd070',nat:(i,u)=>natFlame(i,u)};
+const LF={N:11,seed:5,kind:'leaf',sz:4.5,core:'#2a1f12',lisere:'#7a5424',nat:(i,u,k)=>[330-clp(u/4.2)*34-k*60,GY-4-k*34-Math.sin(u*3+i)*2]};
+const VN={N:11,seed:9,kind:'fibre',sz:4.2,core:'#1d2a10',lisere:'#8fb04a',nat:(i,u,k)=>[300-clp(u/4.2)*34-8-k*52,GY-30+(k*26)]};
+const BL={N:12,seed:7,kind:'rust',sz:3.4,core:'#140e08',lisere:'#8a4a22',nat:(i,u,k)=>{const x=300-clp(u/4)*70;return[x-20+k*40,GY-38+(i%3)*8-10]}};
+const PT={N:14,seed:13,kind:'petal',sz:4.2,core:'#4a3a18',lisere:'#ece08c',nat:(i,u,k)=>{const x=stagX(u);return[x+10+i*12*(i%2?-1:1)*.6+40-(i%7)*14,GY-2-(i%3)*2-k*4]}};
+const stagX=u=>330-clp(u/4.1)*220;
+const DUST={N:14,seed:3,kind:'dot',sz:4,core:'#3a2f1e',lisere:'#8a7f61',nat:(i,u,k)=>[330-k*120,GY-3-(i%3)*2]};
+function mk(id,title,draw,cap){const d=document.createElement('div');d.className='c';const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;d.appendChild(cv);const l=document.createElement('div');l.className='l';l.innerHTML=title;d.appendChild(l);if(cap){const p=document.createElement('p');p.innerHTML=cap;d.appendChild(p)}document.getElementById(id).appendChild(d);const c=cv.getContext('2d');c.scale(2,2);cases.push([c,draw])}
+const cases=[];
+function section(t,intro){const a=document.getElementById('app'),h=document.createElement('h2');h.innerHTML=t;a.appendChild(h);if(intro){const p=document.createElement('p');p.innerHTML=intro;a.appendChild(p)}const r=document.createElement('div');r.className='row';r.id='r'+a.children.length;a.appendChild(r);return r.id}
+let id=section('1 · Égarés porteurs de bougies (phase III : sort Égarés et porteurs des rages)','Avant : une flamme saute de la bougie au dôme, un arc d\'ambre au relâcher. Après : les flammes des bougies s\'étirent, sont attirées et se condensent en une petite boule de feu devant le Veilleur ; relâcher = elle éclate en braises. La flamme au sol existante est gardée.');
+mk(id,'Avant',(c,u)=>{base(c,u);bearers(c,u,1);arcOld(c,u)});
+mk(id,'Après',(c,u)=>{base(c,u);bearers(c,u,1);vortex(c,u,FL,16)});
+id=section('2 · Villageois à repousser (phase I : promeneur, cortège, procession)','Avant : rien, le dôme repousse le villageois. Après : les feuilles mortes du Bois-Sourd, soulevées sur son passage, sont happées en une petite boule de feuilles ; relâcher = elle éclate et le villageois est repoussé.');
+mk(id,'Avant',(c,u)=>{base(c,u);villager(c,u,330);arcOld(c,u)});
+mk(id,'Après',(c,u)=>{base(c,u);villager(c,u,330);vortex(c,u,LF,15)});
+id=section('3 · Marcheurs à liens (phase II)','Avant : rien. Après : les brins de liane qui traînent derrière le marcheur (les liens du sort) s\'enroulent en pelote ; relâcher = la pelote se défait.');
+mk(id,'Avant',(c,u)=>{base(c,u);walkerVines(c,u);arcOld(c,u)});
+mk(id,'Après',(c,u)=>{base(c,u);walkerVines(c,u);vortex(c,u,VN,15)});
+id=section('4 · Boule du chef (phase II)','Avant : rien, le dôme repousse la boule. Après : maillons de chaîne et écailles de rouille que la boule lâche en roulant sont happés en une boule de ferraille ; relâcher = elle éclate.');
+mk(id,'Avant',(c,u)=>{base(c,u);ballDraw(c,u);arcOld(c,u)});
+mk(id,'Après',(c,u)=>{base(c,u);ballDraw(c,u);vortex(c,u,BL,16)});
+id=section('5 · Cerf : la charge fleurie (phase III)','<b>Constat.</b> Le cerf fonce sur le Veilleur : on tient puis on relâche au contact. Le vortex actuel est un nuage de poussière qui n\'a aucun lien avec le sort, d\'où l\'incohérence. Deux options.');
+mk(id,'Avant (poussière sans raison)',(c,u)=>{base(c,u);stag(c,u,stagX(u));vortex(c,u,DUST,16)});
+mk(id,'<span class="reco">Option B (recommandée) · garde le geste</span>',(c,u)=>{base(c,u);stag(c,u,stagX(u));vortex(c,u,PT,18)},'Le sort s\'appelle « Charge fleurie » et ses sabots sèment déjà des fleurs sur sa route. Elles se lèvent en pétales, sont happées devant le Veilleur et forment la boule de floraison contre laquelle il se brise. Relâcher = elle éclate, il est stoppé. Rien de neuf à inventer : ce sont les fleurs du sort.');
+mk(id,'Option A · la charge devient un coup à bloquer',(c,u)=>{base(c,u);const x=stagX(Math.min(u,T_REL));stag(c,u,x);const d=u-T_REL;if(d>=0&&d<.6){c.strokeStyle='rgba(255,224,138,'+(1-d/.6)+')';c.lineWidth=4;c.beginPath();c.arc(HX,GY,DOME+d*120,Math.PI,0);c.stroke();for(let i=0;i<8;i++)shape(c,'petal',HX+DOME+14+Math.cos(i)*d*60,GY-50+Math.sin(i*1.7)*d*40,4,i,1-d/.6)}},'Plus de tenir ni de vortex : un seul appui au contact, un choc sur le dôme (pétales projetés). Cohérent avec « il vient me taper », mais perd un tenir à la phase III et change le jeu.');
+id=section('6 · Rages du cerf (tenir en début de rage)','Ces tenir utilisent la même poussière. Je ne propose rien ici : ils appartiennent à la scène de rage (tempête, orage). À toi de dire si on les reprend dans un second temps.');
+const t0=performance.now();let last=0;
+function frame(now){const u=((now-t0)/1000)%CYC;for(const [c,d] of cases){c.save();d(c,u);c.restore()}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

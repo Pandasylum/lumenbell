@@ -308,3 +308,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le décor ou le Colosse ne reste plus noir/en morceaux si le navigateur manque de mémoire graphique : le jeu refait les calques tout seul, et la phase III pèse moins lourd.
 - Le bouton d'action reste bleu au repos et devient doré quand tu l'appuies, avec un petit clic à chaque changement de phase.
 - Si le navigateur manque de mémoire graphique, le jeu se refait tout seul, et après deux pertes il passe à une finesse plus légère au lancement suivant.
+- C3 : chaque relâcher a maintenant son vortex, fait des éléments du sort : flammes des bougies des égarés, feuilles mortes, brins de liane ou de ronce, pétales de la charge du cerf.
+- C3 : les boules des vortex sont faites des feuilles, brins, flammes ou pétales du sort, petites quand on repousse un ennemi, grosses quand on absorbe un sort ; la ramure du cerf se dégarnit puis refleurit.
