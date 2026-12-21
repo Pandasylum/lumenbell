@@ -1,0 +1,28 @@
+name: Préparer les tests
+description: Node, builds du jeu et de la version de test, navigateur Playwright (en cache). À appeler après checkout.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: tests/package-lock.json
+    - name: Builds (jeu et version de test)
+      shell: bash
+      run: |
+        python3 build/build_site.py
+        python3 build/build_test.py
+    - name: Cache du navigateur
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+    - name: Playwright
+      shell: bash
+      working-directory: tests
+      # Les bibliothèques du système sont presque toujours déjà là : on n'installe que si le navigateur ne démarre pas.
+      run: |
+        npm ci --no-audit --no-fund
+        npx playwright install chromium
+        node -e "require('./launch')().then(b=>b.close())" || npx playwright install-deps chromium
