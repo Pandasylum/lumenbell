@@ -2,5 +2,10 @@
   "appId": "com.lumenbell.game",
   "appName": "LumenBell",
   "webDir": "www",
-  "backgroundColor": "#000000"
+  "backgroundColor": "#000000",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  }
 }
