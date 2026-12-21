@@ -84,4 +84,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · Nouvelle Voix Creuse (C2 phase I) : corps en volume, visage-miroir à facettes, gorge à cordes, sorts en filets continus, contres ambre ; aucun timing changé · docs/decisions/2026-12-21-voix.md
 - 2026-12-21 · Tests : plan unique (`tests/plan.js`), temps simulé sans attente, robots du C3 qui exigent la victoire, C3 lancé avec `shared/` · docs/decisions/2026-12-21-tests-plan-unique.md
 - 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md
+- 2026-12-21 · Nouveaux fonds du C2 (salle des miroirs, cale, récifs) ; référence des décors = P1 du C1 refaite ; mur de la rage de l'Ancien prêt en trois états · docs/decisions/2026-12-21-fonds-c2.md
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
