@@ -46,7 +46,7 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 40 | Not available in the trial | Indisponible dans l'épreuve |
 | 41 | Enable visual help | Activer l'aide visuelle |
 | 42 | `S.label[0]` | `S.label[1]` |
-| 43 | `OPTS[i][1]` | `OPTS[i][2]` |
+| 43 | `op[i][1]` | `op[i][2]` |
 | 44 | Settings | Réglages |
 | 45 | Close | Fermer |
 | 46 | Block | Bloquer |

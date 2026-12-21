@@ -27,7 +27,7 @@ function loop(now){
   /* tests : window.__lbTest.skip = n ne dessine qu'une image sur n (le bot simule des centaines de secondes ; le dessin y coûte presque tout le temps) */
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
-LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk]);startRun(dk)},
+LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
 /* crochet de test (tests/ch3-p1.js) : seulement si la page de test le pose avant le chargement */

@@ -118,3 +118,5 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - 20 déc. 2026 · `LB.audio` : teinte par chapitre (`LB.setup({audio:{teinte:{grave,aigu,lp}}})`) : bus sfx → étagères → passe-bas → compresseur doux (`TEINTE_COMP`) → master ; sans teinte (hub), lien direct. Fichiers fondus hors ligne par `tools/son/fonte/fonte.py`.
 - 20 déc. 2026 · `LB.cine` v2 (`24-cine.js`, `22-da-kit.js`) : plus de reflet. En paysage bas, les aplats pleins cadre et la vignette de chapitre (image à centre transparent) sont élargis aux ailes ; `stars`, `ridge`, `mist` du kit prolongent le décor (`LB.cine.wing()`) ; un fond étiré assombri ne comble que le vide.
 - 20 déc. 2026 · `LB.audio.play(...).stop(quand, fondu)` : constante de fondu en option ; `LB.feats` : un coup de cloche court par balancement (`FT.ring`).
+
+- 20 déc. soir : aide visuelle proposée à la 3e défaite en Normal (LB.HELP_AFTER), à chaque défaite en Facile ; bouton centré ; réglage Volume (25/50/75/100 %, lb-vol) dans la roue des chapitres et du hub.
