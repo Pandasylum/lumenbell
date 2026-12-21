@@ -20,25 +20,6 @@ const FRZ={glide:.3,halo:[26,8],cap:8,ring:.3,fadeOff:.4,
 const frzLamp=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
 /* a dodged piece of a volley (pearl) or of a rain (drawn into the lantern) is kept (called by success, phase II) */
 function frzAdd(th){const sp=th.pat&&th.pat.spell,kd=sp==='volley'&&(th.k==='orb'||th.k==='back')?'p':sp==='rain'&&th.k==='shard'?'s':null;if(!kd)return;const L=S.frz||(S.frz=[]);L.push({t:gt,i:L.length,kd})}
-/* rage counters, built in three reusable pieces (the maquette's charge / apotheose, in the riposte's own k scale, no sound):
-   chargeFx = the lantern gathers light (rays closing in, rings, white core) between ka and kb; apotheoseFx = the burst on the Voice
-   after the hit (pillar, rays, rings, spark motes) between kb and kc. Phases II and III reuse them with their own windows. */
-function chargeFx(k,ka,kb,x,y,dark){
-  const u=(k-ka)/(kb-ka);if(u<=0||u>=1)return;const o=Math.min(1,u*4,(1-u)*6+.2);
-  if(dark){ctx.save();ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(1,3,12,${dark*o})`;ctx.fillRect(0,0,W,H);ctx.restore()}   // the room darkens round the gathering light (maquette: charge)
-  glowC(x,y,150,'255,200,90',.55*o);
-  for(let i=0;i<30;i++){const a=i*2.399,q=(u*2.2+i*.137)%1,r=(1-q)*(150+(i%7)*26),r2=r+14+26*q;
-    ctx.strokeStyle=`rgba(255,214,120,${q*o})`;ctx.lineWidth=1.5+2.5*q;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke()}
-  for(let i=0;i<3;i++){const q=(u*2.4+i/3)%1,r=120*(1-q)+8;ctx.strokeStyle=`rgba(255,214,120,${.9*q*o})`;ctx.lineWidth=2+3*q;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
-  glowC(x,y,30+80*u,'255,252,230',u*o);glowC(x,y,12+16*u,'255,253,240',u)}
-function apotheoseFx(k,kb,kc,x,y,flash){
-  const u=(k-kb)/(kc-kb);if(u<0||u>1)return;const a=1-clamp((u-.1)/.5,0,1),w=130*eout(clamp(u/.1,0,1))*a;
-  if(a>0){const g=ctx.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,'rgba(255,200,90,0)');g.addColorStop(.5,`rgba(255,255,244,${a})`);g.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=g;ctx.fillRect(x-w,0,w*2,GY+10);
-    for(let i=0;i<18;i++){const an=i*Math.PI*2/18+.13,r0=22+240*u,r1=r0+(i%3?80:170)*a;ctx.strokeStyle=`rgba(255,226,140,${a})`;ctx.lineWidth=(i%3?3:6)*a;ctx.beginPath();ctx.moveTo(x+Math.cos(an)*r0,y+Math.sin(an)*r0);ctx.lineTo(x+Math.cos(an)*r1,y+Math.sin(an)*r1);ctx.stroke()}}
-  for(let i=0;i<3;i++){const v=(u-i*.12)/.6;if(v>0&&v<1){const r=30+330*eout(v);ctx.strokeStyle=`rgba(255,226,140,${1-v})`;ctx.lineWidth=14*(1-v)+1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}}
-  for(let i=0;i<30;i++){const px=x+((i*97)%300-150)+Math.sin(u*5+i)*10,py=y+80-((i*53)%140)-u*(50+(i%5)*30),al=(1-clamp((u-.6)/.4,0,1))*clamp(u/.15,0,1);glowC(px,py,5+(i%3)*2,'255,236,170',.9*al)}
-  if(u<.2)glowC(x,y,260,'255,248,220',.5*(1-u/.2));
-  if(flash&&u<.3){ctx.fillStyle=`rgba(255,248,220,${.45*(1-u/.3)})`;ctx.fillRect(-30,-30,W+60,H+60)}}   // white flash over the whole screen (maquette: apotheose); phase I only (flash = true)
 /* aftermath of the rage counters (Echoes, Cry, mirror dance), only after the series is closed: end = k at which it stops (the riposte lasts until 1) */
 const SPEC={end:.88};
 const specT=(k,a)=>(k-(a==null?KH:a))/(SPEC.end-(a==null?KH:a));
@@ -59,7 +40,7 @@ function counterVariantFx(){
 function drawCounter(){
   if(!S.cnt)return;const k0=(gt-S.cnt.t)/S.cnt.dur,k=S.cnt.k===2?cnt2k(S.cnt,k0):k0;ctx.save();ctx.globalCompositeOperation='lighter';
   {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare)glow(S.orbX,S.orbY,60+90*(e/Z.flare),'rgba(255,240,190,.95)',.9*(1-e/Z.flare))}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
-  if(S.cnt.k===1)counterKing(k);   // one counter per spell of the Elder (38-spells.js)
+  if(S.cnt.k===1)ANFX.counter(k);   // one counter per spell of the Elder (36-ancien-sorts.js)
   else if(S.cnt.k===2){
     /* phase I riposte, one variant per spell (same window and same hit moment, only the drawing and the sound change):
        see the table FRZ above: one amber counter per spell */
@@ -98,7 +79,7 @@ function draw(){
   DYN.cam();
   const ph=S.phase;
   if(S.punchT!=null&&!S.cine&&!DYN.tfOn()){const u=(gt-S.punchT)/RIPOSTE_FX.punch.d;if(u>=0&&u<1){const c=bossCore(),z=1+RIPOSTE_FX.punch.z*(1-u)*(1-u),cy=c.y+ACT_DY[ph];ctx.translate(c.x,cy);ctx.scale(z,z);ctx.translate(-c.x,-cy)}}   // the hit of a riposte: a small zoom on the boss (always >= 1: the scenery still covers the frame)
-  if(S.cine&&ph===1&&S.cine.k==='in'){const c=CA.cam(gt-S.cine.t0);if(c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.vx,-c.vy)}}   // maquette A15: the view pulls back from the hatch
+  if(S.cine&&ph===1&&S.cine.k==='in'){const c=CA.cam(gt-S.cine.t0);if(c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.vx,-c.vy)}}   // the view follows the Watcher's fall, then pulls back (86-cine-ancien.js)
   if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3,z=1+(C.revealZ-1)*(1-eio(clamp((gt-S.cine.t0)/C.reveal,0,1)));if(z>1){ctx.translate(C.revealX,C.revealY);ctx.scale(z,z);ctx.translate(-C.revealX,-C.revealY)}}
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,bg2,bg3][ph-1]();
@@ -108,21 +89,21 @@ function draw(){
   else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
     const rc=(S.mode==='play'||S.mode==='ko')?S.recoil*SHOCK.recoilPx:0,hk=gt-(S.bossHurtT==null?-9:S.bossHurtT),hu=hk>=0&&hk<SHOCK.hurt?Math.sin(Math.PI*hk/SHOCK.hurt):0;
     const body=f=>{if(!rc&&!hu){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
-    if(ph===1){body(drawBoss1);drawRust()}
+    if(ph===1){ANFX.murSol();body(drawBoss1);ANFX.rust()}
     else if(ph===2){body(drawBoss2)}
     else if(S.form===2){if(P4DA.ok()){body(P4DA.tour);P4DA.fx()}else if(S.mode==='card')body(P4DA.tour);else body(drawEclGame)}else if(P3DA.ok()){body(P3DA.tour);P3DA.fx()}else if(S.mode==='card')body(P3DA.tour);else{   // cards (phase entry, defeat): the same Lighthouse / Bottomless as the fight, never the old drawing
       beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}   // form I: the KO too is drawn with the fight's tower (as the start of the transition: no cut to the old renderer)
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
-  if(ph===1){CA.rim();finishFall()}
+  if(ph===1){CA.rim();ANFX.fall()}
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
   if(ph===2){mirrorFloor();if(S.cine&&S.cine.k==='out')sinkGlow(gt-S.cine.t0);if(S.cine&&S.cine.k==='in')CV.ripple(CV.tm(gt-S.cine.t0),voicePos(0))}
   if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
   if(ph===2){DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
-  if(ph===1&&!S.cine){drawRustHaze();WX.film();drawToll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
+  if(ph===1&&!S.cine){ANFX.haze();WX.film();ANFX.toll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
   drawCounter();
   // particles
   ctx.save();ctx.globalCompositeOperation='lighter';

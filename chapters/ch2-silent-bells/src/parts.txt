@@ -20,6 +20,8 @@ js/20-decor-cale.js
 js/24-p1-boss.js
 js/25-voix-corps.js
 js/34-p2-boss.js
+js/35-ancien-corps.js
+js/36-ancien-sorts.js
 js/38-spells.js
 js/39-voix-sorts.js
 js/40-p3-logic.js
@@ -41,6 +43,8 @@ js/74-flow.js
 js/78-events.js
 js/80-cine-intro.js
 js/82-cine-da.js
+js/83-cine-plans-intro.js
+js/83-cine-plans-outro.js
 js/84-cine-phases.js
 js/85-cine-voix.js
 js/86-cine-ancien.js
