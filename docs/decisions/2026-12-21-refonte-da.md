@@ -17,6 +17,8 @@ Décision de Kevin : « refonte totale de tout le jeu […] vivant, beau, lumine
 7. **Un personnage qui se tourne a du volume** (Kevin, 21 déc. : « le jeu est un 2.5D, on doit croire qu'il y a du volume »). Boss, petits ennemis, Anciens, Veilleur. Jamais de dessin écrasé puis retourné d'un coup.
    - Le demi-tour passe par des vues dessinées (trois quarts, face ou dos, trois quarts opposé), reliées en continu.
    - Les pièces tournent autour d'un axe vertical : épaules, tête, cornes, ailes et queue glissent chacune selon sa distance à l'axe, et passent l'une devant l'autre. Le buste part d'abord, la tête un peu avant ou après, la queue et les tissus en retard.
+   - **Toujours du 2.5D dessiné à la main** : jamais de modèle 3D ni de pièces extrudées (essai sur le Colosse refusé par Kevin, 21 déc. : « ça doit rester en 2.5D mais fluide et beau »). Le volume vient des poses intermédiaires et des pièces qui se croisent.
+   - Planche avant/après validée par Kevin avant de coder un demi-tour, à commencer par celui du Colosse.
    - La lumière ne tourne pas avec lui : le liseré reste du côté de la source, les faces passent de l'ombre au clair. Les pieds pivotent au sol, l'ombre suit.
    - Un seul pivot commun dans `shared/`, à créer au premier lot qui tourne quelqu'un (lot 2). À reprendre : le Colosse au C1 P3 (`col3Tourn`, `46-p3-boss.js`, aujourd'hui écrasé), les Frères du C4 P1, le Veilleur du Hub (`face`, `10-hub.js`, aujourd'hui retourné d'un coup).
 
