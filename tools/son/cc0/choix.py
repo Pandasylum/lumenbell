@@ -11,7 +11,7 @@ C = {
  'etoiles':86342,'scintille':377989,'etincelle':232841,'braises':714566,'flamme-baisse':155660,'leurre':877979,'dissolution':467301,
  'echo':326041,'masse-molle':649982,'gerbe':320330,'trainee-eau':321489,'renvoi-dore':697758,'coeur':75623,'victoire':534263,
  'cloche':(554655,0,1.6),'clochette':452379,'carillon':536731,'cascade-cloches':259191,'grosse-cloche':147913,'cloche-felee':76405,'cloche-fendue':78971,
- 'cloche-resonance':29671,'cloche-allume':611113,'cloche-sourde-c1':805156,'cloche-sourde-c2':824588,'cloche-sourde-c3':802078,'glas':329324,
+ 'cloche-resonance':29671,'cloche-allume':611113,'cloche-sourde-c1':805156,'cloche-sourde-c2':824588,'cloche-sourde-c3':802078,'glas':(329324,7.5,5.0),
  'glas-court':55044,'anneau-tinte':767613,'haut-fait':(554655,0,3.0),
  'voix-cri':618193,'voix-dernier':438801,'voix-inspire':826714,'voix-pleur':238501,'voix-pleurs-loin':172738,'voix-rage':319258,'cri':402861,
  'creature':699932,'ancien-rage':665881,'phare-rage':616350,'sansfond-rage':837799,'corne-brume':371290,'bateaux':113362,'cale':113361,'trappe':590950,
