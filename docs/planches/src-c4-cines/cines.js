@@ -7,10 +7,10 @@
 const D=LB.da,{cl,ez,lp,rn,TAU}=D,W=960,H=540,sg=(t,a,b)=>ez((t-a)/(b-a)),_=LB._;
 const CINE4_D={intro:[8,7,8,7,6],outro:[7,8,8,7,7]};
 const CT4={
-  i1:{z:[1,1.1],fx:[480,540],fy:[270,262],tw:[660,372,140]},                     /* la tour IV de loin, contre la lune ; route ensevelie */
+  i1:{z:[1,1.06],fx:[480,440],fy:[270,256],tw:[390,384,.94]},                     /* la tour IV de loin, contre la lune ; route ensevelie */
   i2:{z:1.42,fx:[520,560],fy:340,cyc:2.4},                                       /* archives : les novices copient le registre */
   i3:{z:[1.04,1.12],line:[.8,6.6]},                                              /* gros plan : la même page, l'encre qui pâlit */
-  i4:{walk:[.2,6.6],from:-60,to:600,y:448,s:.82,ice:250,step:21,tw:[836,330,236]},/* le bout des glaces : ses pas, les premiers */
+  i4:{walk:[.2,6.6],from:-60,to:600,y:448,s:.82,ice:250,step:21,tw:[836,332,.3]},/* le bout des glaces : ses pas, les premiers */
   i5:{walk:3.6,from:-70,titre:.6},                                               /* la terrasse : le Veilleur entre à sa place ; titre */
   o1:{z:1.5,fx:450,fy:322,lever:[1,2.2],baisse:[4.8,6]},                        /* la lanterne du Scribe reste éteinte */
   o2:{z:[1,1.07],gel:[.3,.55]},                                                  /* la page : une ligne a survécu */
@@ -37,6 +37,62 @@ function tower(c,x,by,ty,o){o=o||{};const s=(by-ty)/186,col=o.col||'#17212d';
     c.restore();D.fleche(c,x,by,ty,g);c.save();c.translate(x,by-8*s);c.scale(s,s);
     const r=rn(12);c.strokeStyle='rgba(240,250,255,.55)';c.lineWidth=1/s;for(let i=0;i<26;i++){const y=8-r()*186*k*.95,xx=(r()-.5)*30;c.beginPath();c.moveTo(xx,y);c.lineTo(xx+(r()-.5)*6,y-4-r()*8);c.stroke()}}
   c.restore()}
+/* ---------- la tour IV, découverte ici : la tour des archives prise dans le givre ----------
+   Garde la lignée de la tour du Hub (fût effilé, collerette, flèche) mais refaite au rendu du C1 : trois faces, assises, liseré côté lune (à droite),
+   terrasse en anneau (celle de la phase I), chambre de la cloche aux baies givrées (la cloche prise dans la glace), coulées de glace, glaçons,
+   cristaux qui percent la pierre, couronne de glace à la pointe. Aucune lueur. Repère : pied en 0, hauteur 330 unités ; o.rime : givre qui monte (0..1). */
+function towerIV(c,x,by,s,o){o=o||{};const r=rn(404),SIL=new Path2D();
+  c.save();c.translate(x,by);c.scale(s,s);
+  const P=(pts,col,sil)=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();c.fillStyle=col;c.fill(p);if(sil!==false)SIL.addPath(p);return p};
+  const RIM='rgba(226,238,248,.7)',ICE='rgba(176,214,236,',SNOW='#c9d6e0';
+  const rimL=(pts,w)=>{c.strokeStyle=RIM;c.lineWidth=(w||1.6);c.lineCap='round';c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()};
+  const icicles=(x0,x1,y,n,l,seed)=>{const q=rn(seed);for(let i=0;i<n;i++){const xx=x0+(x1-x0)*(i+.5)/n+(q()-.5)*3,ll=l*(.35+q()*.9);c.fillStyle=i%3?'#9fc0d6':'#c6e0ef';c.beginPath();c.moveTo(xx-2.2,y);c.lineTo(xx+2.2,y);c.lineTo(xx+(q()-.5),y+ll);c.closePath();c.fill()}};
+  const shard=(x0,y0,a,l,w)=>{c.save();c.translate(x0,y0);c.rotate(a);P([[-w,0],[w,0],[w*.25,-l]],'#7fa3bd',false);P([[0,0],[w,0],[w*.25,-l]],'#cfe6f3',false);c.strokeStyle='rgba(240,250,255,.7)';c.lineWidth=1;c.beginPath();c.moveTo(w,0);c.lineTo(w*.25,-l);c.stroke();c.restore()};
+  /* rocher et glace au pied */
+  P([[-70,14],[-52,-6],[-20,-10],[24,-8],[58,-4],[76,14]],'#2a3a4a');P([[0,-9],[24,-8],[58,-4],[76,14],[10,14]],'#3f5468',false);
+  /* la glace a pris le pied : blocs et lames qui montent contre le fût */
+  for(const [x0,w,h,a] of [[-46,22,52,-.18],[-30,16,84,-.08],[38,18,64,.14],[24,12,40,.05],[54,14,30,.3]]){c.save();c.translate(x0,4);c.rotate(a);
+    P([[-w/2,0],[w/2,0],[w*.3,-h],[-w*.15,-h*.86]],'#7c9fb9');P([[0,0],[w/2,0],[w*.3,-h],[w*.05,-h*.9]],'#bcdaeb',false);c.strokeStyle='rgba(240,250,255,.75)';c.lineWidth=1.2;c.beginPath();c.moveTo(w/2,0);c.lineTo(w*.3,-h);c.stroke();c.restore()}
+  /* fût bas : trois faces (ombre à gauche, face, flanc de lune à droite) */
+  const body=P([[-33,0],[-27,-152],[27,-152],[33,0]],'#3e5267');P([[8,0],[10,-152],[27,-152],[33,0]],'#6a849b',false);P([[-33,0],[-27,-152],[-14,-152],[-17,0]],'#2a394a',false);
+  c.save();c.clip(body);for(let y=-8,k=0;y>-152;y-=11,k++){c.fillStyle='rgba(14,22,32,.35)';c.fillRect(-34,y,68,1.1);for(let xx=-34+(k%2)*7;xx<34;xx+=14+r()*6)c.fillRect(xx,y,1,11)}
+  D.brush(c,null,[-34,-152,68,152],40,'rgba(210,226,240,.12)',41,-1.5,14,2.4);c.restore();rimL([[33,0],[27,-152]]);
+  /* coulées de glace sous la terrasse, meurtrières givrées */
+  for(const [xx,l] of [[-20,70],[4,104],[18,58]]){c.fillStyle=ICE+'.45)';c.beginPath();c.moveTo(xx-5,-150);c.quadraticCurveTo(xx-6,-150+l*.6,xx-2,-150+l);c.quadraticCurveTo(xx+4,-150+l*.5,xx+5,-150);c.fill()}
+  for(const y of [-50,-100]){c.fillStyle='#16212d';c.fillRect(-3,y-14,6,14);c.fillStyle=ICE+'.6)';c.fillRect(-3,y-3,6,3)}
+  /* terrasse en anneau (la phase I) : dalle, balustrade, neige, glaçons, statues de veilleurs */
+  P([[-50,-152],[50,-152],[46,-160],[-46,-160]],'#4b6075');P([[10,-152],[50,-152],[46,-160],[10,-160]],'#7891a7',false);
+  for(let k=-4;k<=4;k++){P([[k*10-2,-160],[k*10+2,-160],[k*10+2,-171],[k*10-2,-171]],k>0?'#7891a7':'#34465a')}
+  P([[-48,-171],[48,-171],[48,-175],[-48,-175]],'#5a7189');c.fillStyle=SNOW;c.fillRect(-49,-178,98,3.4);c.fillRect(-51,-162,102,2.4);
+  icicles(-48,48,-152,16,16,7);rimL([[50,-152],[46,-160]]);
+  for(const sx of [-40,40]){P([[sx-4,-175],[sx+4,-175],[sx+5,-196],[sx,-204],[sx-5,-196]],sx>0?'#6a849b':'#2f4053');c.fillStyle=SNOW;c.beginPath();c.ellipse(sx,-200,5,2.4,0,Math.PI,TAU);c.fill()}
+  /* fût haut et chambre de la cloche : deux baies en ogive, givre dedans, la cloche prise dans la glace */
+  const up=P([[-25,-175],[-21,-262],[21,-262],[25,-175]],'#435870');P([[6,-175],[7,-262],[21,-262],[25,-175]],'#6d879e',false);P([[-25,-175],[-21,-262],[-11,-262],[-13,-175]],'#2d3c4d',false);
+  c.save();c.clip(up);for(let y=-184,k=0;y>-262;y-=10,k++){c.fillStyle='rgba(14,22,32,.32)';c.fillRect(-26,y,52,1)}c.restore();rimL([[25,-175],[21,-262]]);
+  for(const bx of [-9,9]){const win=new Path2D();win.moveTo(bx-6,-200);win.lineTo(bx-6,-232);win.quadraticCurveTo(bx-6,-242,bx,-246);win.quadraticCurveTo(bx+6,-242,bx+6,-232);win.lineTo(bx+6,-200);win.closePath();
+    c.fillStyle='#24384b';c.fill(win);c.save();c.clip(win);c.fillStyle=ICE+'.35)';c.fillRect(bx-6,-246,12,46);c.strokeStyle='rgba(226,240,250,.45)';c.lineWidth=.8;for(let i=0;i<5;i++){c.beginPath();c.moveTo(bx-6+i*3,-200);c.lineTo(bx-4+i*2.5,-240);c.stroke()}c.restore();
+    c.strokeStyle='#1a2633';c.lineWidth=1.6;c.stroke(win)}
+  /* la cloche, entre les baies, dans un bloc de glace */
+  P([[-4,-216],[4,-216],[6,-206],[-6,-206]],'#6f8aa2',false);c.fillStyle=ICE+'.55)';c.fillRect(-7,-226,14,22);c.fillStyle='#a9c3d4';c.beginPath();c.moveTo(-3,-222);c.quadraticCurveTo(0,-227,3,-222);c.lineTo(5,-208);c.lineTo(-5,-208);c.fill();
+  icicles(-24,24,-198,9,9,11);
+  /* collerette et grands glaçons */
+  P([[-34,-262],[34,-262],[30,-272],[-30,-272]],'#53697f');P([[8,-262],[34,-262],[30,-272],[8,-272]],'#7e97ad',false);c.fillStyle=SNOW;c.fillRect(-31,-275,62,3.4);
+  icicles(-33,33,-262,14,30,13);rimL([[34,-262],[30,-272]]);
+  /* flèche : face d'ombre, face de lune enneigée, couronne de glace à la pointe */
+  P([[-28,-272],[0,-352],[28,-272]],'#33465a');P([[2,-272],[0,-352],[28,-272]],'#7a93a9',false);
+  c.fillStyle=SNOW;c.beginPath();c.moveTo(2,-280);c.lineTo(0,-346);c.lineTo(20,-286);c.lineTo(12,-292);c.lineTo(8,-284);c.closePath();c.fill();
+  for(let i=0;i<4;i++){c.strokeStyle='rgba(14,22,32,.35)';c.lineWidth=1;c.beginPath();c.moveTo(-24+i*5,-278-i*16);c.lineTo(24-i*5,-278-i*16);c.stroke()}
+  rimL([[0,-352],[28,-272]]);
+  shard(0,-350,0,26,3.4);shard(-3,-344,-.5,16,2.4);shard(3,-344,.5,18,2.4);shard(-1,-348,-.22,20,2.2);shard(2,-348,.25,21,2.2);
+  /* cristaux qui percent la pierre */
+  shard(-31,-60,-1.1,26,4);shard(-29,-110,-.9,18,3);shard(31,-84,1.05,22,3.4);shard(-23,-230,-1,16,2.6);shard(23,-188,1.1,14,2.4);shard(46,-162,1.2,12,2.2);
+  /* neige au pied */
+  c.fillStyle=SNOW;c.beginPath();c.ellipse(0,0,58,8,0,Math.PI,TAU);c.fill();
+  /* givre qui monte (outro 3) : voile pâle clippé dans la tour, dentelles */
+  if(o.rime>0){const k=o.rime,top=lp(14,-356,k);c.save();c.clip(SIL);const g=c.createLinearGradient(0,top+40,0,top);g.addColorStop(0,'rgba(222,238,248,.72)');g.addColorStop(1,'rgba(222,238,248,0)');
+    c.fillStyle='rgba(222,238,248,.72)';c.fillRect(-80,top+40,160,400);c.fillStyle=g;c.fillRect(-80,top,160,40);
+    const q=rn(12);c.strokeStyle='rgba(250,253,255,.7)';c.lineWidth=1;for(let i=0;i<80;i++){const y=14-q()*370;if(y<top)continue;const xx=(q()-.5)*70;c.beginPath();c.moveTo(xx,y);c.lineTo(xx+(q()-.5)*8,y-4-q()*9);c.stroke()}c.restore()}
+  c.restore()}
 const twWin=(x,by,ty)=>{const s=(by-ty)/186;return[x,by-8*s-108*s,s]};
 /* rocher sous la tour : masse sombre qui se perd dans la neige */
 function spur(c,x,by,w){const p=new Path2D();p.moveTo(x-w,by+26);p.quadraticCurveTo(x-w*.6,by-4,x-w*.2,by-2);p.lineTo(x+w*.3,by-4);p.quadraticCurveTo(x+w*.7,by+2,x+w*1.1,by+26);p.closePath();
@@ -50,10 +106,10 @@ const pal=(c,a,rgb)=>{if(a>0){c.fillStyle='rgba('+(rgb||'6,10,16')+','+a+')';c.f
 /* ---------- intro 1 : la tour IV de loin, sans lueur ; la route ensevelie ---------- */
 function i1(p,t,lt,c){const A=CT4.i1,[tx,tby,tty]=A.tw;c.save();D.cam(c,lp(A.z[0],A.z[1],ez(p)),lp(A.fx[0],A.fx[1],p),lp(A.fy[0],A.fy[1],p));
   exterior(c,t);D.mist(c,330,30,'176,196,214',.22,t*6,4);
-  field(c,[[352,10,31,'#62788c','rgba(206,222,236,.3)']]);spur(c,tx,tby,70);tower(c,tx,tby,tty);
+  field(c,[[352,10,31,'#62788c','rgba(206,222,236,.3)']]);towerIV(c,tx,tby,tty);
   field(c,[[392,14,32,'#7a8fa3','rgba(214,228,240,.35)'],[440,18,33,'#93a6b7','rgba(226,238,248,.4)'],[500,16,34,'#aebfcd','rgba(236,244,250,.45)']]);
   /* la route : bornes de plus en plus petites vers la tour, la neige jusqu'à mi-hauteur */
-  for(let i=0;i<7;i++){const u=i/6,x=lp(150,tx-70,Math.pow(u,.8)),y=lp(530,tby+14,Math.pow(u,.62)),s=lp(1.5,.32,Math.pow(u,.5));borne(c,x,y,s)}
+  for(let i=0;i<7;i++){const u=i/6,x=lp(760,tx+60,Math.pow(u,.8)),y=lp(530,tby+14,Math.pow(u,.62)),s=lp(1.5,.32,Math.pow(u,.5));borne(c,x,y,s)}
   D.mist(c,410,20,'206,222,236',.18,t*9,6);c.restore();snowfall(c,t,90,.8,5);D.vign(c,.55)}
 
 /* ---------- intro 2 : les archives, les novices copient le registre ---------- */
@@ -125,7 +181,7 @@ function i3(p,t,lt,c){const A=CT4.i3,z=lp(A.z[0],A.z[1],ez(p));
 /* ---------- intro 4 : le bout des glaces ; ses pas sont les premiers ---------- */
 function i4(p,t,lt,c){const A=CT4.i4,[tx,tby,tty]=A.tw,u=sg(lt,A.walk[0],A.walk[1]),x=lp(A.from,A.to,u);
   exterior(c,t);D.mist(c,312,26,'176,196,214',.24,t*6,2);
-  field(c,[[332,8,41,'#62788c','rgba(206,222,236,.3)']]);tower(c,tx,tby,tty);
+  field(c,[[332,8,41,'#62788c','rgba(206,222,236,.3)']]);towerIV(c,tx,tby,tty);
   field(c,[[372,10,42,'#7a8fa3','rgba(214,228,240,.35)']]);
   /* sol : la glace à gauche (facettes, fissures), la neige vierge ensuite */
   D.poly(c,[[-40,410],[1000,404],[1000,560],[-40,560]],'#b9c8d5');
@@ -180,10 +236,10 @@ function o2(p,t,lt,c){const O=CT4.o2;c.save();D.cam(c,lp(O.z[0],O.z[1],ez(p)),48
 function o3(p,t,lt,c){const O=CT4.o3,g=sg(lt,O.gel[0],O.gel[1]),f=sg(lt,O.fondu[0],O.fondu[1]);
   if(f<1){c.save();D.cam(c,CT4.o2.z[1],480,280);page(c,t,lt,lp(.55,1,g),1-sg(lt,1.2,2.8));c.restore()}
   if(f>0){c.save();c.globalAlpha=f;const A=CT4.i1,[tx,tby,tty]=A.tw;c.save();D.cam(c,A.z[1],A.fx[1],A.fy[1]);
-    exterior(c,t);D.mist(c,330,30,'176,196,214',.22,t*6,4);field(c,[[352,10,31,'#62788c','rgba(206,222,236,.3)']]);spur(c,tx,tby,70);
-    tower(c,tx,tby,tty,{rime:sg(lt,O.monte[0],O.monte[1])});
+    exterior(c,t);D.mist(c,330,30,'176,196,214',.22,t*6,4);field(c,[[352,10,31,'#62788c','rgba(206,222,236,.3)']]);
+    towerIV(c,tx,tby,tty,{rime:sg(lt,O.monte[0],O.monte[1])});
     field(c,[[392,14,32,'#8296a9','rgba(214,228,240,.35)'],[440,18,33,'#9cafbf','rgba(226,238,248,.4)'],[500,16,34,'#b7c7d4','rgba(236,244,250,.45)']]);
-    for(let i=0;i<7;i++){const u=i/6;if(i<3)continue;borne(c,lp(150,tx-70,Math.pow(u,.8)),lp(530,tby+14,Math.pow(u,.62)),lp(1.5,.32,Math.pow(u,.5)))}
+    for(let i=0;i<7;i++){const u=i/6;if(i<3)continue;borne(c,lp(760,tx+60,Math.pow(u,.8)),lp(530,tby+14,Math.pow(u,.62)),lp(1.5,.32,Math.pow(u,.5)))}
     c.restore();c.restore()}
   snowfall(c,t,110,.85,6,1.2);D.vign(c,.55)}
 
@@ -238,10 +294,10 @@ const CAP4={
     ["Where ash mingles with the snow, another tower is failing. Its Watchers have left it.","Là où la cendre se mêle à la neige, une autre tour faiblit. Ses Veilleurs l'ont quittée."],
     ['Chapter V · Ashen Vigil. To be continued.','Chapitre V · Ashen Vigil. À suivre.']]};
 const NOTE4={
-  intro:['<b>Intro 1 · la tour IV de loin.</b> La tour du Hub, en ombre contre la lune, fenêtre sombre, <b>sans lueur</b>. La route est ensevelie : seules dépassent les bornes, de plus en plus petites jusqu\'au rocher de la tour. Lente avancée de la caméra.',
+  intro:['<b>Intro 1 · la tour IV de loin.</b> Une vraie tour de givre, éclairée par la lune (plus en contre-jour), <b>sans lueur</b>. La route est ensevelie : seules dépassent les bornes, de plus en plus petites jusqu\'au rocher de la tour. Lente avancée de la caméra.',
     '<b>Intro 2 · les novices.</b> Les archives de la phase III. Trois Frères (dessin de la phase I) copient à leur pupitre, tournés vers le registre d\'origine, enchaîné à son lutrin de pierre et givré. Leurs lanternes de glace à la main.',
     '<b>Intro 3 · la même page.</b> Gros plan sur un pupitre : les copies des jours d\'avant, la même page, l\'encre plus pâle à chaque feuille ; la ligne du jour s\'écrit, plus pâle encore. À droite, une lanterne changée en glace, la flamme prise dedans, sans lumière.',
-    '<b>Intro 4 · le bout des glaces.</b> La glace s\'arrête, la neige commence, vierge. Le Veilleur passe de l\'une à l\'autre : derrière lui, ses pas, les seuls. La tour IV au loin, éteinte.',
+    '<b>Intro 4 · le bout des glaces.</b> La glace s\'arrête, la neige commence, vierge. Le Veilleur passe de l\'une à l\'autre : derrière lui, ses pas, les seuls. La tour de givre au loin, éteinte.',
     '<b>Intro 5 · la terrasse, titre.</b> Le décor du combat de la phase I : les Frères récitent deux à deux, le Veilleur entre à sa place de combat. Titre LB.title, couleur du chapitre, sans légende (comme au C3).'],
   outro:['<b>Outro 1 · la lanterne du Scribe.</b> Les archives revenues, le Scribe à son pupitre, visage revenu, sa lanterne éteinte à la ceinture. Le Veilleur lève la sienne vers elle, attend, la baisse : rien ne passe.',
     '<b>Outro 2 · la page.</b> Gros plan : les lignes mangées par le gel, sauf une, lisible, écrite sur la page (FR ou EN selon la langue). Le givre gagne lentement les bords.',
