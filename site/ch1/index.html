@@ -2387,7 +2387,7 @@ LB.ailes=(()=>{
   A.rw=c=>c===cv?wd.get.call(cv):c.width;
   return A;
 })();
-LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   
+LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{sfx:1.19,teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   
 const _=LB._;
 const W=960,H=540,DECK=410,PX=250,BX=730;
 const DIFFS={
@@ -2496,17 +2496,21 @@ function noise(d,v,f0,f1){LB.audio.noise(d,v*SFX_MASTER,'bandpass',f0,.9,null,nu
 const SFX={
   'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.3,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
   'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},'veilleur-chute':{v:.6,g:1},
-  'chaine':{v:.45,g:.2},'epee':{v:.45,g:.12},'frappe':{v:.4,g:.12},'elan-masse':{v:.4,g:.12},
+  'chaine':{v:.45,g:.2},'epee':{v:.45,g:.12},'frappe':{v:.4,g:.12},
   'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
-  'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas':{v:.22,g:.15},
+  'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
+  'chaine-arme':{v:.55,g:.2},'chaine-lance':{v:.5,g:.15},'masse-leve':{v:.4,g:.2},'ailes':{v:.6,g:.2},'roche-arrache':{v:.55,g:.3},'chute-bloc':{v:.5,g:.1},'embrasement':{v:.85,g:1},
   'feu-preparation':{v:.65,g:.3},'feu-jet':{v:.65,g:.2},'feu-annonce':{v:.65,g:.2},'orbe':{v:.8,g:.3},'riposte':{v:.5,g:.3},
   'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
+const FURY_SND={cri:'cri-rage',feu:'embrasement',feuVol:1,feuRate:.9};
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
   dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
-const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
-const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
+const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:['ailes',1,.8],fire:['feu-preparation'],bomb:['feu-preparation'],
+  claws:['masse-leve'],wings:['ailes',1,.75],rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
+const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan'],ice:['grand-elan'],
+  clawA:['grand-elan',1,.85],clawB:['grand-elan',1,.85],claw:['grand-elan',1,.85],rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
 const RIP_SND={
   1:[ 
     [.15,[['chaine',.8,1]]],                         
@@ -2535,12 +2539,12 @@ function snd(n,m,o){
   if(!sfxFire(n,c.g))return null;
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
-function cry(n,m,d){
-  m=m==null?1:m;
-  const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate});if(!a)return;
-  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
-  snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true});
-  d=d||CRY.dur[n];if(d){const t=LB.audio.now()+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
+function cry(n,m,d,dl){
+  m=m==null?1:m;const t0=LB.audio.now()+(dl||0);   
+  const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate,when:t0});if(!a)return;
+  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:t0+SFX_T.layerDelay});
+  snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true,when:t0});
+  d=d||CRY.dur[n];if(d){const t=t0+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
 }
 const clampM=(x,a,b)=>Math.max(a,Math.min(b,x));
 function sBlockUp(){snd('veilleur-blocage')}
@@ -2552,17 +2556,18 @@ function sFall(){LB.feats.lost(1,R?3:Q?2:1);snd('veilleur-chute',1,{when:LB.audi
 function sHit(){snd('toucher')}
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
-function sLaunch(kind){snd(SPELL_L[kind]||'frappe')}
-function sSpell(k){const n=SPELL_I[k];if(n)snd(n,.9)}
+function sLaunch(kind){const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+function sSpell(k){const c=SPELL_I[k];if(c)snd(c[0],.9*(c[1]||1),{rate:c[2]||1})}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
 function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
 function introBell(){const s=snd('cloche-sourde');if(s)s.stop(LB.audio.now()+SFX_T.bellIntro)}
-function footfall(big){snd('pas',big?1:.6)}
+function footfall(big){snd('pas-colosse',big?1:.6,{rate:big?.9:1})}
 function anvil(){snd('frappe')}
 function boom(d,v){snd('coup-sourd',clampM((v||.1)/.14,.4,1.3))}
 function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
 function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2),clampM(d||CRY.pain.max,CRY.pain.min,CRY.pain.max))}
 function roar(rage){cry(rage?'cri-rage':'cri-entree')}
+function furyRoar(){const dl=COL_R.cri0;cry(FURY_SND.cri,1,null,dl);snd(FURY_SND.feu,FURY_SND.feuVol,{rate:FURY_SND.feuRate,when:LB.audio.now()+dl})}
 function forgeSparks(S,x,y,n){for(let i=0;i<(n||24);i++){const a=rand(-3.0,-.15),v=rand(160,520),L=rand(.25,.7);S.sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:900,life:L,max:L,col:i%3?'#ffd27a':(i%2?'#ffffff':'#ff9a3c'),sz:rand(2,4.5)})}}
 function makeEmbers(){return Array.from({length:70},()=>({x:rand(0,W),y:rand(0,H),v:rand(14,48),s:rand(1,2.6),ph:rand(0,6.28)}))}
 function newGame(){
@@ -2767,10 +2772,10 @@ function startAttack(){
   const was=a.plain;
   a.plain=was+1;
   if(k==='whip'){
-    b.s='windup';snd('chaine');
+    b.s='windup';snd('chaine-arme',1,{rate:.85});
     if(DIFF.hard&&(Math.random()<.5||was>=1)){b.dbl=true;dblTell()} 
   }
-  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;snd('epee')}
+  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;snd('masse-leve')}
   else{
     b.s='fl_in';snd('feu-preparation');
   }
@@ -2787,7 +2792,7 @@ function blockSuccess(x,y){
 function resolveSword(n){
   const b=G.boss,p=G.pl,pt=n===2?VHIT:BAR;
   const warded=blocked();
-  snd('epee');forgeSparks(G,warded?pt[0]:PX+10,warded?pt[1]:DECK-70,warded?16:10);
+  snd(warded?'frappe':'coup-sourd');forgeSparks(G,warded?pt[0]:PX+10,warded?pt[1]:DECK-70,warded?16:10);
   G.sw['p'+n]=warded;
   G.kick=warded?1:0;
   if(warded){
@@ -2820,7 +2825,7 @@ function orbHit(){
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
-function dblTell(){snd('chaine',.7)}
+function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   
 function resolveFlame(){
   const b=G.boss,p=G.pl;
   const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); 
@@ -2856,7 +2861,7 @@ function startFury(lvl){
   const b=G.boss,seq=furySeq(lvl);
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
   b.s='fy_roar';b.t=0;b.fury=lvl;
-  roar(true);
+  furyRoar();
   say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
 }
 function hurtPlayer(){
@@ -2934,18 +2939,18 @@ function bossStep(dt){
   const b=G.boss;b.t+=dt;
   switch(b.s){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
-    case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('frappe')}break;
-    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('frappe')}break;
+    case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('chaine-lance')}break;
+    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('chaine-lance')}break;
     case 'strike':
       if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   
       if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
     case 'release':if(b.t>=.6)toIdle();break;
-    case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('elan-masse')}break;
+    case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw1':if(b.t>=T.sw1)resolveSword(1);break;
     case 'swgap':if(b.t>=T.swgap){b.s='sw2w';b.t=0}break;
-    case 'sw2w':if(b.t>=T.sw2w){b.s='sw2';b.t=0;snd('elan-masse')}break;
+    case 'sw2w':if(b.t>=T.sw2w){b.s='sw2';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw2':if(b.t>=T.sw2)resolveSword(2);break;
     case 'swrec':if(b.t>=T.swrec)toIdle();break;
     case 'orb':if(b.t>=T.cast+T.orb)orbHit();break;
@@ -2958,7 +2963,7 @@ function bossStep(dt){
     case 'fy_t':if(b.t>=T.fyt){b.s='fy_j';b.t=0;snd('feu-jet')}break;
     case 'fy_j':if(b.t>=.3)resolveJet();break;
     case 'fy_gap':if(b.t>=T.fyg){b.s='fy_t';b.t=0}break;
-    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('frappe')}break;
+    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
     case 'rk_j':if(b.t>=.55)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+.55)ringHit();break;
     case 'fy_fail':if(b.t>=.9)toIdle();break;
@@ -4549,7 +4554,7 @@ function qStep(dt){
     Q.speed=320+580*(1-clamp01(Q.t/2.6));
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
-    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
+    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
     if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
     hud();return;
   }

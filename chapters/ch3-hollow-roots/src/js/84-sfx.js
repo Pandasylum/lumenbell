@@ -6,11 +6,13 @@
    d'intro et d'outro lancent leurs sons par `cue` (LB.cine), aux secondes de CUE3 (table ci-dessous : aucun temps en dur ailleurs). */
 const SFX_MASTER=.7;
 /* SND_MAX : durée (s) au-delà de laquelle un cri s'éteint en fondu (constante fade) : il ne hurle pas plus longtemps que l'image */
-const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit':2.4,'cerf-brame':2.2,fade:.12};
+const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit':2.4,'cerf-brame':2.2,
+  /* 21 déc. : le chant s'arrête avant la 1re cloche fêlée (reveil.r[0] − inv), la souche jaillit sans retomber (rise1 − rise0), fusion et fente à la durée de leur image */
+  'chef-invoque':.8,'souche-jaillit':2.6,'fusion-egares':4.2,'souche-fend':2.5,'chef-part':2.4,fade:.12};
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8,sol:.3,slap:.2};
 const SND_FX={
   /* le Veilleur (commun) */
-  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
+  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.28]],
   charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],
   /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
   vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.3,1.7],['clochette',.35,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],

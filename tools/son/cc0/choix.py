@@ -4,11 +4,11 @@
 C = {
  'veilleur-blocage':370203,'veilleur-chute':504626,'veilleur-esquive':391448,'veilleur-touche':276600,'armement':581594,'charge':558736,'riposte':507466,
  'coup-vide':420668,'grand-elan':523230,'descente':325256,'lancer':346373,'impact':841274,'coup-sourd':342535,'frappe':270588,'atterrit':669714,
- 'pas':390764,'pas-sable':778568,'epee':441666,'cri-entree':476083,'cri-rage':354182,'cri-chute':748550,'feu-preparation':186374,'feu-jet':395038,
- 'feu-annonce':260555,'orbe':568438,'bombe':315826,'pont-brise':343164,'plongeon':442773,'explosion':446624,'tonnerre':234736,'grondement':719551,
+ 'pas':390764,'pas-sable':778568,'epee':441666,'cri-entree':476083,'cri-chute':748550,'feu-preparation':186374,
+ 'feu-annonce':260555,'bombe':315826,'pont-brise':343164,'plongeon':442773,'explosion':446624,'tonnerre':234736,'grondement':719551,
  'sourd-profond':539968,'bouclier-brise':721363,'pluie-verre':336425,'glace':262635,'eclat':541601,'chute-bloc':843547,'chute-siffle':842984,
  'planches':183451,'montee':403003,'accroche':718005,'contre-leger':321477,'surcharge':582631,'decharge':840628,'rayon':260554,'recharge':668375,
- 'etoiles':86342,'scintille':377989,'etincelle':232841,'allumage':524306,'braises':714566,'flamme-baisse':155660,'leurre':877979,'dissolution':467301,
+ 'etoiles':86342,'scintille':377989,'etincelle':232841,'braises':714566,'flamme-baisse':155660,'leurre':877979,'dissolution':467301,
  'echo':326041,'masse-molle':649982,'gerbe':320330,'trainee-eau':321489,'renvoi-dore':697758,'coeur':75623,'victoire':534263,
  'cloche':(554655,0,1.6),'clochette':452379,'carillon':536731,'cascade-cloches':259191,'grosse-cloche':147913,'cloche-felee':76405,'cloche-fendue':78971,
  'cloche-resonance':29671,'cloche-allume':611113,'cloche-sourde-c1':805156,'cloche-sourde-c2':824588,'cloche-sourde-c3':802078,'glas':329324,
@@ -28,5 +28,10 @@ C = {
  'tour-lumiere':386385,'livre-glace':399669,'bougie-allume':256804,'bougie-eteinte':656818,
  'foret-vent':606960,'vent-froid':454365,'matin':701356,'ambiance-p1':662095,'ambiance-p2':719558,'ambiance-p3':563572,
  'chaine-c1':(199282,7.04,1.3),
+ # 21 déc. (accord à l'image, durée du geste) : chaîne qui s'arme = cliquetis 0,7 s (T.windup .75) ; chaîne lancée = sifflement 0,55 s (T.strike .5) ; rage de la Forge :
+ # rugissement de dragon (médiums : il s'entend au téléphone) 1,5 s, embrasement = boule de feu 1,1 s ; pas du Colosse = pas de géant ; ailes ; débris arrachés ;
+ # orbe, jet de flamme, allumette coupés à la durée de leur image.
+ 'chaine-arme':(593458,0,.7),'chaine-lance':(733608,.3,.55),'embrasement':(683179,0,1.1),'pas-colosse':(721601,0,.55),'ailes':(389634,0,.6),'roche-arrache':(262118,0,.9),
+ 'cri-rage':(442964,0,1.6),'orbe':(568438,0,1.0),'feu-jet':(395038,0,1.2),'allumage':(524306,0,.8),
  'hub:bouton':704935,'hub:cloche':554655,'hub:souffle':349698,'hub:vent':438886,
 }

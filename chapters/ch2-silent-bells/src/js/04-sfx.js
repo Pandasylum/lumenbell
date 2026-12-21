@@ -26,21 +26,23 @@ const sfx={
    SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
    SND_PERFECT : couche ajoutée au blocage / à l'esquive parfaits. SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
    SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : la synthèse d'origine joue. */
+/* 21 déc. (accord à l'image) : ko = le boss s'effondre (grondement sourd, plus la chute du Veilleur) ; reflet esquivé = verre qui tinte ; l'Ancien arme son ancre = chaîne qui cliquette (plus d'épée tirée) ;
+   l'écho de la Voix arrive = souffle qui monte (plus de choc de métal). */
 /* SND_MAX : durée (s) au-delà de laquelle un cri s'éteint en fondu (constante fade) : il ne hurle pas plus longtemps que l'image */
 const SND_MAX={'voix-rage':1.6,'ancien-rage':1.6,'phare-rage':1.6,'sansfond-rage':1.8,'voix-cri':.9,fade:.12};
 const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
-  whiff:[['coup-vide',.3]],fool:[['leurre',.4]],bossHit:[['toucher',.55]],thud:[['impact',.4]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
+  whiff:[['coup-vide',.3]],fool:[['scintille',.3,1.2]],bossHit:[['toucher',.55]],thud:[['impact',.4]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
   charge:[['charge',.35]],bolt:[['foudre',.8]],snap:[['garde-claque',.35]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.25]],
-  counter:[['riposte',.5]],ko:[['veilleur-chute',.6]],win:[['victoire',.5]],
-  step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['armement',.3]],heart:[['coeur',.5]],
+  counter:[['riposte',.5]],ko:[['sourd-profond',.5]],win:[['victoire',.5]],
+  step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['chaine-arme',.55,.8]],heart:[['coeur',.5]],
   glints:[['scintille',.3]],orbSlow:[['orbe',.5,.8]],orbNorm:[['orbe',.5]],orbFast:[['orbe',.45,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.4,1.5]],
   sting:[['accroche',.5]],throw:[['lancer',.4]],impactLight:[['contre-leger',.5]],overload:[['surcharge',.4]],explosion:[['explosion',.65]],
   glassRain:[['pluie-verre',.35]],voice:[['voix-cri',.4]],wailCry:[['voix-pleur',.4,[.94,1.06]]],wailEcho:[['voix-pleur',.14,.97,.22]],
   weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',.55]],lanternSplash:[['lanterne-eau',.5]],lanternSink:[['lanterne-coule',.5]],
   flameDim:[['flamme-baisse',.4]],hatchGroan:[['trappe',.5]],bilge:[['cale',.4]],chainStep:[['chaine',.15,1.2]],anchorDrag:[['ancre',.4]],
-  bellDull:[['cloche-sourde',.22]],lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['echo',.4]],
+  bellDull:[['cloche-sourde',.22]],lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['montee',.3,1.25]],
   rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.45]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],
   chunk:[['chute-bloc',.45]],iceCrack:[['glace',.45]],land:[['atterrit',.45]],burst:[['eclat',.5]],murmur:[['murmure',.5]],creature:[['creature',.35]],
   jellyHit:[['masse-molle',.45]],clank:[['frappe',.3]],ignite:[['allumage',.45]],beam:[['rayon',.4]],thunder:[['tonnerre',.6]],scream:[['cri',.4]],

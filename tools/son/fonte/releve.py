@@ -21,6 +21,9 @@ CH = {'ch1': ('ch1-ember-bridge', '04-sfx.js', 1.0, 'musique-c1-p1', .6),
       'ch2': ('ch2-silent-bells', '04-sfx.js', .675, 'musique-c2-p1', .7),
       'ch3': ('ch3-hollow-roots', '84-sfx.js', .675, 'musique-c3-p1', .7)}
 SFX_MASTER = .7
+# 21 déc. (Kevin : bruitages un peu plus forts face à la musique, « pas beaucoup ») : en jeu, le bus sfx de LB.setup est RELIEF fois le bus de CH,
+# qui reste la référence de calage des fichiers (fonte.py) : relancer la fonte ne défait pas le relief.
+RELIEF = 10 ** (1.5 / 20)
 
 
 def usages(ch):
@@ -58,7 +61,7 @@ def main():
             if not m:
                 continue
             v = max(x[1] for x in u[n])
-            eff = m['lufs_tel'] + 20 * math.log10(v * SFX_MASTER * bus)
+            eff = m['lufs_tel'] + 20 * math.log10(v * SFX_MASTER * bus * RELIEF)
             fx = ', '.join(sorted({x[0] for x in u[n]}))[:60]
             L.append('| %s%s | %s | %s | %.2f | %.1f | %.1f | %+.1f | %d | %.2f | %.2f | %.2f |' % (
                 n, '' if fn == n else ' (%s)' % fn, famille(fn), fx, v, m['lufs_tel'], eff, eff - mref, m['cent'], m['hf'], m['ton'], m['queue']))

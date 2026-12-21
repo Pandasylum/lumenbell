@@ -41,14 +41,19 @@ FAM = {
 }
 # dB sous la musique de combat du chapitre (mesure téléphone), pour le volume le plus fort de la table
 OFF = {'cri': -5, 'evt': -6, 'coup': -9, 'cloche': -9, 'vie': -13}
+# moments forts (21 déc., Kevin : « un tout riquiqui bruit de grognement ») : cris de rage et d'entrée, chutes des boss, embrasement, explosions, foudre :
+# presque au niveau de la musique, quelle que soit leur famille
+FORT = {'cri-rage', 'cri-entree', 'cri-chute', 'embrasement', 'voix-rage', 'ancien-rage', 'phare-rage', 'sansfond-rage', 'egares-rage',
+        'chef-rugit', 'chef-hurle', 'souche-rugit', 'cerf-brame', 'explosion', 'foudre', 'foudre-c1', 'tonnerre'}
+OFF_FORT = -1.5
 SOURD = 250  # centroïde (Hz) en deçà duquel les sous-graves baissent de 4 dB
 K_MAX = 3  # dB : l'intensité pleine bande (casque) ne dépasse jamais la cible téléphone de plus de 3 dB (sons graves)
 BRILLANT = 4000  # centroïde (Hz) au-delà duquel le passe-bas descend encore (× 0,7)
 
 R = [(r'^(cri|voix-|chef-(hurle|rugit|arrache|appel)|souche-rugit|cerf-brame|egares-rage|ancien-rage|phare-rage|sansfond-rage|corne|creature)', 'cri'),
-     (r'^(explosion|bombe|foudre|tonnerre|pont-brise|plongeon|glas|grosse-cloche|gerbe$|souche-(jaillit|fend)|fusion|transformation|bouclier-brise|verre-brise|grondement|sourd-profond|impact-lourd|fracas|contre-onde|haut-fait|cascade-cloches)', 'evt'),
+     (r'^(explosion|embrasement|bombe|foudre|tonnerre|pont-brise|plongeon|glas|grosse-cloche|gerbe$|souche-(jaillit|fend)|fusion|transformation|bouclier-brise|verre-brise|grondement|sourd-profond|impact-lourd|fracas|contre-onde|haut-fait|cascade-cloches)', 'evt'),
      (r'^(cloche|clochette|carillon|victoire|tintement|anneau|renvoi-dore)', 'cloche'),
-     (r'^(pas|egares-(grogne|gemissent|rales|soupirent)|masse-grogne|murmure|braises|bougie|etincelle|scintille|etoiles|graine|essaim|endormi|racines$|lanterne|cerf-souffle|bois-craque|souche-craque|yeux|lampe|flamme-baisse|bateaux|cale$|maree|trappe|tour-lumiere|livre|gerbe-pose)', 'vie'),
+     (r'^(pas(?!-colosse)|egares-(grogne|gemissent|rales|soupirent)|masse-grogne|murmure|braises|bougie|etincelle|scintille|etoiles|graine|essaim|endormi|racines$|lanterne|cerf-souffle|bois-craque|souche-craque|yeux|lampe|flamme-baisse|bateaux|cale$|maree|trappe|tour-lumiere|livre|gerbe-pose)', 'vie'),
      (r'^(ambiance|foret-vent|vent-froid|matin|bourdon|hub:)', 'boucle')]
 
 
@@ -133,7 +138,8 @@ def garde(n, fam, U):
 
 
 def cible(n, fam, U, MUS, brut_tel):
-    req = [MUS[ch] + OFF[fam] - 20 * math.log10(g) for ch, g in U[n]]
+    off = OFF_FORT if n in FORT else OFF[fam]
+    req = [MUS[ch] + off - 20 * math.log10(g) for ch, g in U[n]]
     return min(sum(req) / len(req), min(req) + 2)
 
 
