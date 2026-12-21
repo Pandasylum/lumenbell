@@ -330,5 +330,9 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
 - C3 phase III refaite : la souche et le cerf sont redessinés en racines vivantes ; quand la souche meurt, son crâne tourne et devient la tête du cerf, qui s'arrache du tronc. Le brame laisse plus de temps pour lever la lanterne, et son signal sonne plus tôt.
 - Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
+- Chapitre II, l'Ancien de Rouille entièrement redessiné : cloches de bronze rouillé, bras et doigts articulés, lampe dans la gorge. Dans sa rage, il éventre le mur de la cale du revers du poing et la mer entre par la brèche.
+- Son entrée et sa fin sont refaites : le Veilleur descend porté par sa cape ; à la fin, l'ancre entraîne l'Ancien, il se retient à son harpon, puis s'écroule sur sa cloche.
 - Chapitre II, intro et outro repeintes : le Phare éteint se découpe devant la lune, l'aube réchauffe l'épave de l'Ancien, la cloche gravée se révèle à la lumière, et la vallée tremble sous ses Flèches.
+- Le Colosse est entièrement redessiné : cuir tanné, fer de forge, ailes et queue vivantes, et tout son feu coule au lieu de claquer.
+- Son geyser retourne le dallage du Clocher sur son passage, et ses blessures restent : l'épaule, puis les ailes, puis la corne.
 - Chapitre III, les égarés entièrement redessinés : neuf personnes différentes, avec leurs habits, leurs racines et leur visage d'écorce. On voit chaque villageois devenir un égaré sous nos yeux. La lanterne aspire la flamme de leurs bougies, la boule grossit, puis la flamme leur revient.

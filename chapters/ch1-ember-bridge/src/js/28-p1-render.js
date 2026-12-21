@@ -205,15 +205,12 @@ function colWalk(){
 }
 function drawDust(){
   const ix=G.ix||0;
-  for(const q of CW.dust){const u=(G.time-q.t)/.6,a=(1-u)*.5,x=q.x-ix;
-    ctx.fillStyle='rgba(150,110,130,'+a+')';
-    for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(x+i*(10+u*16),DECK-2-Math.abs(i)*u*5,7+u*12,3+u*4,0,0,6.283);ctx.fill()}
-    ctx.fillStyle='rgba(255,170,80,'+(1-u)+')';for(let i=0;i<5;i++)ctx.fillRect(x-18+i*9,DECK-4-u*(18+i%3*9),2,2)}
+  for(const q of CW.dust){const u=(G.time-q.t)/.6;FXN.poussiere(ctx,q.x-ix,DECK+2,u*.95,3+((q.x|0)%5),7,.42,{c:'#5a3f56',k:'#7d5c70'})}
 }
 /* ===== Ripostes de la phase I (référence ripostes-reference.js, 27/11) : visuel seul — durées, impacts, dégâts et logique inchangés =====
    Réactions de dégâts du Colosse (arrêt sur image = G.hitstop du jeu, éclair à moitié transparent sur sa silhouette, éclats, secousse = G.shake du jeu),
    rage (fissures dans chaque pièce, flammes découpées ; l'ancienne aura de flammes disparaît), fin de rage (il ploie sur ses jambes), crochet bloqué,
-   gestes de lumière du Veilleur (orbe, élan, bague, halo de LB.drawWatcher). Les dessins réutilisables sont dans COLFX (26-boss-body.js). */
+   gestes de lumière du Veilleur (orbe, élan, bague, halo de LB.drawWatcher). Les dessins réutilisables sont dans COLFX (27-boss-fx.js). */
 /* Réaction à un coup reçu, par type de coup : d / hold = retour et tenue (s, courbe COLFX.choc), le reste = amplitude à l'impact (rad, unités de pose) :
    lean penché, dx recul, tete tête, plie jambes, dN épaule proche, ff main lointaine, nn main proche, eteint ; fis fissure (fd, fh : sa courbe, keep : reste ensuite),
    fl éclair (0,07 s), ec éclats [nombre, couleurs, vitesse, graine], st étoile d'impact [rayon, durée], pt point d'impact */
@@ -321,10 +318,7 @@ if(e.k==='hit'){
     }else if(e.k==='rugi'){
       /* enragement : une gerbe de flammes jaillit autour de lui, sur le sol et le long du corps. Plus d'anneau qui s'étend (COLFX.ondes) : il ressemblait à une attaque à parer. */
       const env=es(clamp01(u/.22))*(1-es(clamp01((u-.75)/.45))),tm=reduce?0:u;
-      if(env>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);
-        [[-250,0,26,150,-14],[-205,0,30,190,-18],[-150,0,26,150,-10],[-96,0,22,110,-6],[96,0,22,110,6],[150,0,26,160,10],[205,0,30,200,18],[250,0,26,150,14],[-170,-170,20,110,-16],[170,-170,20,120,16],[-130,-290,18,90,-12],[140,-300,18,90,12]]
-          .forEach(([x,y,w,h,l],i)=>COLFX.flamme(ctx,x,y,w,h*env*(.85+.15*Math.sin(tm*18+i*1.7)),l,tm*14+i*1.9));
-        ctx.restore()}
+      if(env>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);FXN.rugi(ctx,env,tm,tm);ctx.restore()}
       if(!reduce)COLFX.eclats(ctx,X0,Y0-4,u,34,['#ff9a35','#6a3a50','#d4501f'],380*sc,21,DECK+4);
     }
   }
@@ -552,16 +546,7 @@ function drawJets(){
   if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu();
 }
 /* météore de la fureur : la nuit se fend d'une faille de braise, puis un bloc de la pierre du Colosse, veiné de feu, tombe en traînant des flammes découpées */
-function meteorRock(x,y,rot,sc){
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);
-  const S=[[-28,-8],[-16,-27],[8,-30],[27,-11],[25,14],[7,29],[-19,23]];
-  COLFX.poly(ctx,S.map(p=>[p[0]*1.12,p[1]*1.12]),'#12040e');COLFX.poly(ctx,S,'#2c1534');
-  COLFX.poly(ctx,[[-16,-27],[8,-30],[4,-6],[-12,-4]],'#3a1b38');COLFX.poly(ctx,[[-28,-8],[-16,-27],[-12,-4],[-19,23]],'rgba(178,82,92,.45)');
-  COLFX.poly(ctx,[[4,-6],[27,-11],[25,14],[7,29]],'rgba(7,0,18,.5)');
-  ctx.lineCap='round';ctx.lineJoin='round';
-  [[5,'#e9561b'],[1.8,'#ffc27a']].forEach(([w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(-14,-16);ctx.lineTo(-2,-4);ctx.lineTo(-8,8);ctx.lineTo(4,20);ctx.moveTo(-2,-4);ctx.lineTo(14,-10);ctx.moveTo(-8,8);ctx.lineTo(-20,12);ctx.stroke()});
-  ctx.restore();
-}
+const meteorRock=(x,y,rot,sc)=>FXN.pierre(ctx,x,y,29*sc,rot,'feu',1,1);
 /* la faille de braise dans le ciel (k : ouverture, 0 à 1) ; renvoie ses points */
 function rockFaille(x,k){const w=40+120*k;let sd=23;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const P=[];for(let i=0;i<=8;i++)P.push([x-w+2*w*i/8,10+(i%2?14:-2)*k+rn()*6]);
@@ -725,11 +710,8 @@ function drawCracks(){
     if(a>0){ctx.save();ctx.globalAlpha=a;COLFX.etoile(ctx,C[0],C[1],120*a,12,p.t*3,'#ffe58a',.4);COLFX.etoile(ctx,C[0],C[1],60*a,12,-p.t*2,'#fffbea',.4);ctx.restore()}
     if(!reduce)COLFX.eclats(ctx,C[0],C[1],u,40,['#ffe58a','#6a3a50','#ff9a35','#2c1534','#fffbea'],380,41,DECK+4)}
   if(p.t>1.5)return;
-  const u=es(clamp01((p.t-.5)/.6)),al=p.t<1.1?clamp01((p.t-.5)/.1):clamp01(1-(p.t-1.1)/.4),P=lerp2(L,C,u),w=5+25*u;
-  ctx.save();ctx.globalAlpha=al;
-  COLFX.poly(ctx,[[L[0],L[1]-5],[P[0],P[1]-w],[P[0],P[1]+w],[L[0],L[1]+5]],'#ffe9a0');
-  COLFX.poly(ctx,[[L[0],L[1]-2],[P[0],P[1]-w*.37],[P[0],P[1]+w*.37],[L[0],L[1]+2]],'#fffbea');
-  ctx.restore();
+  const u=es(clamp01((p.t-.5)/.6)),P=lerp2(L,C,u),w=5+25*u;
+  FXN.rayon(ctx,L,P,p.t<1.1?.4:.62+.379*clamp01((p.t-1.1)/.4),w*1.15);
 }
 /* orbe de lumière : étoile à six branches, octogone d'or et facettes claires (aplats nets) */
 function orbeFlat(x,y,r,rot){

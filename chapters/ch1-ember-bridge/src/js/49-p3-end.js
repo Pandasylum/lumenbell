@@ -1,7 +1,7 @@
 /* ================= FIN DU CHAPITRE I : cinématique, plan large des Flèches, plan final =================
    Portage de la maquette validée par Kevin le 28/11/2026 (« Ok go », v5) : docs/decisions/da/ch1-fin.js. Mêmes temps (table FIN, 40-p3-logic.js), mêmes poses, même ordre.
    Tout est une fonction pure du temps R.fin.t (puis de FIN.fin + R.st au plan final) : aucun état de dessin n'est gardé d'une image à l'autre ; les sons sont dans rFinale.
-   Les aides de dessin sont celles du Clocher (k3*, COLFX, BEL3) ; le Colosse, ses ailes et le marteau sont les dessins actuels (COLOSSE.aile, COLOSSE.marteauSeul) : les ailes
+   Les aides de dessin sont celles du Clocher (k3*, COLFX, BEL3) ; le Colosse, ses ailes et le marteau sont les dessins actuels (COLOSSE.aileV, COLOSSE.marteauSeul) : les ailes
    coupées et le marteau lâché restent au sol. Aucun mot d'annonce. Le repère de la maquette (sol à 452) est décalé de DY3, comme tout le décor de la phase III.
    Mouvement réduit : ni secousse, ni éclairs, ni clignotement du Colosse. La statue du plan final est calculée UNE FOIS (bake), puis simplement posée à chaque image. */
 const FINCINE=(()=>{
@@ -53,7 +53,7 @@ function poseFin(t){
 function aileSol(c,t,sd,o){const T=COUPE[sd<0?0:1];if(t<T)return false;const u=cl((t-T)/.85),e=u*u;
  const x0=BX3+sd*34*CS,y0=DECK3+(-238+o.drop)*CS,x1=sd<0?BX3-70:BX3+70,y1=DECK3-(sd<0?30:24);
  c.save();c.translate(lerp(x0,x1,ez(u)),lerp(y0,y1,e)-40*Math.sin(u*Math.PI));c.scale(sd,1);c.rotate(lerp(.65,sd<0?.12:.2,ez(u)));
- const k=(sd>0?.66:.68)*CS*.92;c.scale(k,k*lerp(R.healed?.9:1,.34,e));c.drawImage(COLOSSE.aile(sd<0,!!R.healed),-20,-200,420,280);c.restore();
+ const k=(sd>0?.66:.68)*CS*.92;c.scale(k,k*lerp(R.healed?.9:1,.34,e));{const w=reduce?0:1-u,z=Math.sin(u*9+sd)*.5*w;COLOSSE.aileV(c,sd<0,!!R.healed,{l1:-z,l2:z*1.5-.25*u,pli:.35*u,creux:.24+.1*w,t})}c.restore();
  k3pas(c,x1+sd*70,t-T-.85,1.2,60+sd);return true}
 /* la masse lâchée : elle vole, tombe, rebondit et RESTE au sol (le sprite actuel du marteau) */
 function marteauLibre(c,t){if(t<JET)return;const u=cl((t-JET)/.55),X=440,Y=DECK3-18,D0=[BX3-253*CS,DECK3-98*CS];let x,y,a;
@@ -70,7 +70,7 @@ function dessineCol(c,t,o,f){c.save();
   ham:t<JET?{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r}:{P:[94,-256],a:-62,g:50,wN:0,wF:0,s:1,r:1},tip:[o.tx,o.ty],sag:20,
   back:()=>{const g=new DOMMatrix().translate(0,-124+o.drop+o.plie*26).rotate(o.lean*180/Math.PI).scale(o.sx,1).translate(0,124);
    const rg=!!R.healed,tb=rg?1:0;   /* ailes rongées et retombées après le regain de vie (le cas de la maquette) ; la seconde vie existe dans tous les modes */
-   [1,-1].forEach(sd=>{if(t>=COUPE[sd<0?0:1])return;c.save();const p=g.transformPoint(new DOMPoint(sd*34,-238));c.translate(p.x,p.y);c.scale(sd,1);c.rotate(.14+(reduce?0:Math.sin(t*1.7)*.05)+tb*(sd>0?.5:.62));const k=sd>0?.66:.68;c.scale(k,k*(1-.1*tb));c.drawImage(COLOSSE.aile(sd<0,rg),-20,-200,420,280);c.restore()});
+   [1,-1].forEach(sd=>{if(t>=COUPE[sd<0?0:1])return;c.save();const p=g.transformPoint(new DOMPoint(sd*34,-238));c.translate(p.x,p.y);c.scale(sd,1);c.rotate(.14+(reduce?0:Math.sin(t*1.7)*.05)+tb*(sd>0?.5:.62));const k=sd>0?.66:.68;c.scale(k,k*(1-.1*tb));const tt=reduce?0:t;COLOSSE.aileV(c,sd<0,rg,{l1:.05*Math.sin(tt*1.7-.7)+tb*.1,l2:.08*Math.sin(tt*1.7-1.5)+tb*.18,pli:tb*.42,creux:.24-tb*.06,t:tt});c.restore()});
    if(o.rage>0)COLFX.rageDerriere(c,reduce?0:t,o.fl)}});
  c.restore();
  const base=new DOMMatrix();if(f.on){base.translateSelf(BX3,DECK3).rotateSelf(f.th*180/Math.PI).translateSelf(-BX3,-DECK3+f.lift)}
@@ -139,7 +139,7 @@ function scene(c,t){
  k3pas(c,BX3-290,t-CHUTE-.55,2,91);k3pas(c,BX3-130,t-CHUTE-.55,1.4,92);
  /* le Veilleur allume le fanal, la lumière du fanal fige le Colosse */
  if(t>FAISC&&t<FEU+.35)k3rayon(c,h.lant,FANAL,(t-FAISC)/(FEU+.35-FAISC),.55);
- if(t>PIERRE_T-.5&&t<PIERRE_T+1){const v=ez((t-PIERRE_T+.5)/.45),al=t<PIERRE_T+.5?1:1-(t-PIERRE_T-.5)/.5;c.save();c.globalAlpha=al*.85;const A=FANAL,B_=[lerp(A[0],k.coeur[0],v),lerp(A[1],k.coeur[1],v)];poly(c,[[A[0],A[1]-5],[B_[0],B_[1]-22],[B_[0],B_[1]+22],[A[0],A[1]+5]],'rgba(255,226,150,.55)');poly(c,[[A[0],A[1]-2],[B_[0],B_[1]-7],[B_[0],B_[1]+7],[A[0],A[1]+2]],'#fffbea');c.restore()}
+ if(t>PIERRE_T-.5&&t<PIERRE_T+1){const v=ez((t-PIERRE_T+.5)/.45),al=t<PIERRE_T+.5?1:1-(t-PIERRE_T-.5)/.5;c.save();const A=FANAL,B_=[lerp(A[0],k.coeur[0],v),lerp(A[1],k.coeur[1],v)];FXN.rayon(c,A,B_,al>=1?.45:.62+.379*(1-al),26);c.restore()}
  if(t>PIERRE_T+1.5)anneau(c,k.loin);
  /* une fois figé, un glas : l'onde reste autour de la cloche, rien ne part vers le Colosse ; les tours voisines s'éclairent à chaque écho */
  {const g=t-GLAS;if(g>0&&g<2.4)for(let i=0;i<4;i++){const v=(g-i*.28)/1.4;if(v>0&&v<1){c.strokeStyle='rgba(255,226,150,'+.6*(1-v)+')';c.lineWidth=11*(1-v)+2;c.beginPath();c.arc(BELL[0],BELL[1]+60,46+v*250,0,TAU);c.stroke()}}}
