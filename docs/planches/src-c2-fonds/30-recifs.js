@@ -9,7 +9,7 @@ PL.T={recifs:{lune:[700,238,150],
   voile:{x:118,y:206,f:1.1,amp:5},cordes:[[30,150,120,6.3,.06],[934,118,150,7.1,.05]],
   gerbe:{every:6.5,dur:1.7,n:16,xs:[318,598,770,150]},
   lan:{x:295,y:462,rx:210,ry:62,f:[5.1,3.3]}}};
-PL.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,mix,ton,put,spr,puff,brumes}=PL,K=PL.T.recifs,V=[480,382],HZ=382,PG=424,[MX,MY,MR]=K.lune,LIS='214,255,240';
+PL.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,mix,ton,put,bande,spr,puff,brumes}=PL,K=PL.T.recifs,V=[480,382],HZ=382,PG=424,[MX,MY,MR]=K.lune,LIS='214,255,240';
   const BOIS=['#0a1820','#27414a','#8fb5aa'],BOISC=['#3a2417','#96643a','#ffd592'];
   const lumD=(x,y)=>{const d=Math.abs(x-MX+10)/(150+(y-PG)*2.3);return cl(.13+.8*Math.pow(cl(1-d*.62),1.7)*(1-.36*(y-PG)/116))};
   const chaud=(x,y)=>{const L=K.lan,d=Math.hypot((x-L.x)/L.rx,(y-L.y)/L.ry);return d<1?.95*Math.pow(1-d,1.25):0};
@@ -39,12 +39,12 @@ PL.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,m
     PL.recif(c,206,406,60,62,8,['#0e303c','#2b636c','#90cabb'],LIS,1);PL.recif(c,60,408,92,96,3,['#0b2833','#235660','#7dbcaf'],LIS,1);if(AX){PL.recif(c,-90,408,80,70,33,['#0b2833','#235660','#7dbcaf'],LIS,1);PL.recif(c,1050,408,80,58,35,['#0b2833','#235660','#7dbcaf'],LIS,-1)}}
   /* tout le lointain : c'est aussi ce que montre la brèche de la cale (vivant) */
   const nua=()=>[PL.nuage('a',['#1b4a5c','#86c9bb','rgba(8,34,50,.4)'],3),PL.nuage('b',['#245c69','#a8dfca','rgba(8,40,54,.4)'],8)];
-  function lointain(c,t,pre){const tm=still()?0:t;put(c,(pre||'r')+'-ciel',ciel,0,HZ+4);
+  function lointain(c,t,pre,va,vb){const tm=still()?0:t;put(c,(pre||'r')+'-ciel',ciel,0,HZ+4);
     {const r=rn(77);c.fillStyle='#f2fffb';for(let i=0;i<14;i++){const x=XL+r()*XW,y=r()*170,f=.6+r()*1.4;if(Math.hypot(x-MX,y-MY)<MR+8)continue;c.globalAlpha=.15+.75*Math.pow(.5+.5*Math.sin(tm*f+i*2),2);c.fillRect(x,y,1.9,1.9)}c.globalAlpha=1}
     if(!still()){const u=(tm%19)/.9;if(u<1){const n=Math.floor(tm/19),x=160+(n*197)%420,y=30+(n*53)%70;c.strokeStyle='rgba(240,255,250,'+(.8*Math.sin(Math.PI*u))+')';c.lineWidth=1.4;c.beginPath();c.moveTo(x+u*120,y+u*42);c.lineTo(x+u*120-34,y+u*42-12);c.stroke()}}
     const S=nua();K.nuages.forEach(([y,w,v,a,k],i)=>{const h=w/3,sp=XW+w*1.3,x=XL+sp-((i*sp*.41+sp*.2+tm*v)%sp)-w*1.15;c.globalAlpha=a;c.drawImage(S[k],x,y-h*.68,w,h)});c.globalAlpha=1;
     if(!still()){const tt=tm%23;if(tt<14){const u=tt/14,d=Math.floor(tm/23)%2?1:-1,bx=d>0?-40+u*(W+80):W+40-u*(W+80),by=150-40*Math.sin(u*Math.PI);c.strokeStyle='#0a2c3a';c.lineWidth=1.5;c.lineCap='round';for(let i=0;i<6;i++){const x=bx-d*(i*13+(i%2)*5),y=by+((i*7)%11-5)*1.6+Math.sin(tm*1.3+i)*2,z=4.6*(.8+(i%3)*.15),a=.25+.5*Math.sin(tm*7+i*1.7);c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.1,x,y);c.quadraticCurveTo(x+z*.4,y-z*.1,x+z,y-z*a);c.stroke()}}}
-    PL.houle(c,tm,K.mer);put(c,(pre||'r')+'-large',large,120,HZ+34);PL.houle(c,tm,K.mer2);brumes(c,K.brume,'196,240,220',tm)}
+    PL.houle(c,tm,K.mer,va,vb);put(c,(pre||'r')+'-large',large,120,HZ+34);PL.houle(c,tm,K.mer2,va,vb);brumes(c,K.brume,'196,240,220',tm)}
   /* ---- le pont ---- */
   const YS=[PG,H+14];
   const solD=ch=>c=>{PL.solFuite(c,V,YS,62,17,{bois:1,joint:'#040b10',pal:BOIS,palC:BOISC,lis:LIS,lum:lumD,chaud:ch?chaud:null,jeu:.2});
@@ -101,7 +101,7 @@ PL.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,m
     if(!R){const Gb=K.gerbe,n=Math.floor(tm/Gb.every),u=(tm%Gb.every)/Gb.dur;if(u<1){const x0=Gb.xs[n%Gb.xs.length],q=rn(n+3),h=34*Math.sin(Math.PI*Math.min(1,u*1.25)),y=PG+1;if(h>1){const f=(z,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x0-58*z,y);c.quadraticCurveTo(x0-34*z,y-h*.3*z,x0-20*z,y-h*z);c.quadraticCurveTo(x0-12*z,y-h*.55*z,x0-4*z,y-h*1.15*z);c.quadraticCurveTo(x0+6*z,y-h*.5*z,x0+16*z,y-h*.86*z);c.quadraticCurveTo(x0+28*z,y-h*.3*z,x0+58*z,y);c.fill()};f(1,'#6fb9b0');f(.72,'#c9f2e0')}
         c.fillStyle='#eafff6';for(let i=0;i<Gb.n;i++){const vx=(q()-.5)*110,vy=40+q()*46,x=x0+vx*u,yy=y-vy*4*u*(1-u),z=(1-u)*(1.4+q()*2.4);c.beginPath();c.ellipse(x,yy,z,z*1.3,0,0,TAU);c.fill()}}}}
   const LA=[70,PG,460,H+10];
-  function lanterne(c,t,id){const dx=S.heroDX||0,a=cl(1-Math.abs(dx)/150)*(S.mode==='dead'?.4:1);if(a<=0)return;const L=K.lan,f=still()?1:.9+.1*Math.sin(t*L.f[0])*Math.sin(t*L.f[1]+1),o=c.globalAlpha;c.globalAlpha=o*a*f;put(c,id,solD(true),LA[1],LA[3],LA[0],LA[2]+90);c.globalAlpha=o}
+  function lanterne(c,t,id){const dx=S.heroDX||0,a=cl(1-Math.abs(dx)/150)*(S.mode==='dead'?.4:1);if(a<=0)return;const L=K.lan,f=still()?1:.9+.1*Math.sin(t*L.f[0])*Math.sin(t*L.f[1]+1),o=c.globalAlpha;c.globalAlpha=o*a*f;bande(c,id,solD(true),LA[1],LA[3],LA[0],LA[2]+90);c.globalAlpha=o}
   function decor(c,t){lointain(c,t);put(c,'r-sol',solD(false),PG,H+14);
     lanterne(c,t,'r-lan');
     ombre(c);put(c,'r-pont',pont,0,H+14);vieAvant(c,t)}

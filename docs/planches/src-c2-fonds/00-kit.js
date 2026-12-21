@@ -12,9 +12,19 @@ const mix=(a,b,k)=>{const x=hx(a),y=hx(b);k=cl(k);return'#'+x.map((v,i)=>Math.ro
 const ton=(pal,k)=>k<.5?mix(pal[0],pal[1],k*2):mix(pal[1],pal[2],k*2-1);          /* pal = [ombre, moyen, clair], k de 0 à 1 */
 /* calques de combat, par phase (comme DEC : libérés hors de la phase) */
 const SCN={s:'p2',c:'p1',r:'p3'};
-function put(c,id,fn,y0,y1,x0,x1){const k=SC;y0=y0||0;y1=y1||H;x0=Math.floor((x0||0)*k)/k;x1=x1||W;const full=!x0&&x1===W;
-  const e=DA2.plane(SCN[id[0]],'n-'+id,k,()=>full?LB.ailes.layer(W,y1,fn,{k,y0}):LB.cacheLayer(x1-x0,y1,q=>{q.translate(-x0,0);fn(q)},{k,y0}));
-  c.drawImage(e,full?0:x0+(x0<W/2?-AX:AX),Math.floor(y0*k)/k,full?W:e.width/k,e.height/k)}
+function put(c,id,fn,y0,y1,x0,x1){const k=SC;y0=y0||0;y1=y1||H;x0=Math.floor((x0||0)*k)/k;x1=x1||W;if(!x0&&x1===W)return bande(c,id,fn,y0,y1,XL,XR);
+  const e=DA2.plane(SCN[id[0]],'n-'+id,k,()=>LB.cacheLayer(x1-x0,y1,q=>{q.translate(-x0,0);fn(q)},{k,y0}));pose(c,e,x0+(x0<W/2?-AX:AX),Math.floor(y0*k)/k,k)}
+/* un calque cuit à l'échelle de l'écran se pose au pixel près : simple copie, sans rééchantillonnage (la pose à une fraction de pixel coûte plusieurs fois plus) ; sous un zoom de caméra, pose ordinaire */
+const GT=CanvasRenderingContext2D.prototype.getTransform,ST=CanvasRenderingContext2D.prototype.setTransform;   // le vrai repère : celui du jeu cache le décalage des ailes, qui tombe entre deux pixels
+function pose(c,e,x,y,k){const t=GT.call(c);if(!t.b&&!t.c&&Math.abs(t.a-k)<1e-4&&Math.abs(t.d-k)<1e-4){const X=Math.round(x*k+t.e),Y=Math.round(y*k+t.f),l=c.imageSmoothingEnabled;ST.call(c,1,0,0,1,0,0);c.imageSmoothingEnabled=false;for(const [a,b,w,h] of pleins(e))c.drawImage(e,a,b,w,h,X+a,Y+b,w,h);c.imageSmoothingEnabled=l;ST.call(c,t)}else c.drawImage(e,x,y,e.width/k,e.height/k)}
+/* fenêtre rectangulaire alignée sur les pixels : un bord à une fraction de pixel ferait passer tout ce qu'elle contient par un masque lissé */
+function fenetre(c,x,y,w,h){const t=GT.call(c);c.beginPath();if(t.b||t.c)c.rect(x,y,w,h);else{ST.call(c,1,0,0,1,0,0);const a=Math.floor(x*t.a+t.e),b=Math.floor(y*t.d+t.f);c.rect(a,b,Math.ceil((x+w)*t.a+t.e)-a,Math.ceil((y+h)*t.d+t.f)-b);ST.call(c,t)}c.clip()}
+/* rectangles peints d'un calque (cases de 32 px, une de marge) : le vide transparent n'est plus posé. Calculé une fois par calque, sur une copie réduite */
+const PLN=new WeakMap();function pleins(e){let L=PLN.get(e);if(L&&L.w===e.width&&L.h===e.height)return L;const N=32,Q=4,cw=Math.ceil(e.width/N),ch=Math.ceil(e.height/N),m=document.createElement('canvas');m.width=cw*Q;m.height=ch*Q;const q=m.getContext('2d',{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(e,0,0,e.width*Q/N,e.height*Q/N);const D=q.getImageData(0,0,cw*Q,ch*Q).data,O=new Uint8Array(cw*ch);m.width=m.height=0;
+  for(let y=0;y<ch*Q;y++)for(let x=0;x<cw*Q;x++)if(D[(y*cw*Q+x)*4+3]){const a=x/Q|0,b=y/Q|0;for(let v=Math.max(0,((y-1)/Q)|0);v<=Math.min(ch-1,((y+1)/Q)|0);v++)for(let u=Math.max(0,((x-1)/Q)|0);u<=Math.min(cw-1,((x+1)/Q)|0);u++)O[v*cw+u]=1;O[b*cw+a]=1}
+  L=[];const pris=new Uint8Array(cw*ch);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){if(!O[y*cw+x]||pris[y*cw+x])continue;let w=1;while(x+w<cw&&O[y*cw+x+w]&&!pris[y*cw+x+w])w++;let h=1;for(;y+h<ch;h++){let ok=1;for(let u=x;u<x+w;u++)if(!O[(y+h)*cw+u]||pris[(y+h)*cw+u]){ok=0;break}if(!ok||(x&&O[(y+h)*cw+x-1]&&!pris[(y+h)*cw+x-1])||(x+w<cw&&O[(y+h)*cw+x+w]&&!pris[(y+h)*cw+x+w]))break}
+    for(let v=y;v<y+h;v++)pris.fill(1,v*cw+x,v*cw+x+w);L.push([x*N,y*N,Math.min(w*N,e.width-x*N),Math.min(h*N,e.height-y*N)])}
+  L.w=e.width;L.h=e.height;PLN.set(e,L);return L}
 const SPR={};const spr=(id,w,h,fn,k)=>SPR[id]||(SPR[id]=LB.cacheLayer(w,h,fn,{k:k||1.5}));
 const puff=rgb=>spr('p'+rgb,64,32,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(.5,'rgba('+rgb+',.42)');g.addColorStop(1,'rgba('+rgb+',0)');c.scale(1,.5);c.fillStyle=g;c.fillRect(0,0,64,64)},1);
 /* brume basse qui dérive : [y, largeur, vitesse, opacité] */
@@ -32,18 +42,19 @@ function crete(c,x0,x1,base,amp,seed,cols,s,bas){const r=rn(seed),p=new Path2D()
   c.save();c.fillStyle=cols[0];c.fill(p);c.clip(p);c.save();c.translate(-s*amp*.6,amp*.24);c.fillStyle=cols[1];c.fill(p);c.restore();c.save();c.translate(-s*amp*1.6,amp*.8);c.fillStyle=cols[2];c.fill(p);c.restore();
   B(c,null,[x0,base-amp,x1-x0,amp*3],Math.round((x1-x0)/22),'rgba(220,255,240,.08)',seed*3,.5,amp*1.4,3);c.strokeStyle=cols[3];c.lineWidth=1.6;c.stroke(p);c.restore()}
 /* une bande d'un calque, à sa place exacte, ailes comprises : ne garder que ce qui n'est pas troué ni caché */
-function bande(c,id,fn,y0,y1,xa,xb){const k=SC;xa=Math.floor(xa*k)/k;const e=DA2.plane(SCN[id[0]],'n-'+id,k,()=>LB.cacheLayer(xb-xa,y1,q=>{q.translate(-xa,0);fn(q)},{k,y0}));c.drawImage(e,xa,Math.floor(y0*k)/k,e.width/k,e.height/k)}
+function bande(c,id,fn,y0,y1,xa,xb){const k=SC;xa=Math.floor(xa*k)/k;const e=DA2.plane(SCN[id[0]],'n-'+id,k,()=>LB.cacheLayer(xb-xa,y1,q=>{q.translate(-xa,0);fn(q)},{k,y0}));pose(c,e,xa,Math.floor(y0*k)/k,k)}
 /* la mer : rangs de houle en aplats, crêtes pointues qui avancent ; la lune se pose sur les crêtes de son chemin. Rien n'est créé par image.
    o = {x0,x1,y0 horizon,y1 bas,n rangs,far,mid,near tons,amp,lam:[loin,près],v vitesse,lune:{x,w:[loin,près],rgb,a},cr couleur des crêtes} */
 const COLS=new Map();
-function houle(c,t,o){const n=o.n;let T=COLS.get(o);if(!T){T=[];for(let i=0;i<n;i++)T.push(ton([o.near,o.mid,o.far],1-Math.pow(i/(n-1),.7)));COLS.set(o,T)}
+/* va, vb : bornes de la vue ; chaque rang n'est rempli que jusque sous le rang suivant, qui le couvre */
+function houle(c,t,o,va,vb){const n=o.n;va=va==null?o.x0:Math.max(o.x0,va);vb=vb==null?o.x1:Math.min(o.x1,vb);const RY=i=>{const d=Math.pow(i/(n-1),1.7);return o.y0+(o.y1-o.y0)*d*.94+1+(.5+d*(o.amp||9))*.22+2};let T=COLS.get(o);if(!T){T=[];for(let i=0;i<n;i++)T.push(ton([o.near,o.mid,o.far],1-Math.pow(i/(n-1),.7)));COLS.set(o,T)}
   c.lineCap='round';
   for(let i=0;i<n;i++){const u=i/(n-1),d=Math.pow(u,1.7),y=o.y0+(o.y1-o.y0)*d*.94+1,A=(.5+d*(o.amp||9)),lam=o.lam[0]+(o.lam[1]-o.lam[0])*d,ph=t*(o.v||.5)*(1.3-.6*d)*(i%2?1:.8)+i*1.9,st=lam/7,bob=Math.sin(t*.9+i*1.3)*A*.22;
-    c.fillStyle=T[i];c.beginPath();c.moveTo(o.x0,o.y1+2);
+    const xa=o.x0+Math.max(0,Math.floor((va-o.x0)/st)-1)*st,xb=vb+st*2,bas=i<n-1?Math.min(o.y1+2,RY(i+1)):o.y1+2;c.fillStyle=T[i];c.beginPath();c.moveTo(xa,bas);
     const f=x=>{const k=x/lam*Math.PI+ph;return y+bob-A*(1-Math.pow(Math.abs(Math.sin(k)),.8))*(.62+.38*Math.sin(x*.0071+i*2.1+t*.13))};
-    for(let x=o.x0;x<=o.x1+st;x+=st)c.lineTo(x,f(x));c.lineTo(o.x1+st,o.y1+2);c.fill();
+    let xe=xa;for(let x=xa;x<=Math.min(xb,o.x1+st);x+=st){c.lineTo(x,f(x));xe=x}c.lineTo(xe,bas);c.fill();
     /* crêtes : une lame claire, plus vive sur le chemin de lune */
-    const m0=Math.ceil((o.x0/lam*Math.PI+ph)/Math.PI),m1=Math.floor((o.x1/lam*Math.PI+ph)/Math.PI),Lu=o.lune;
+    const m0=Math.ceil((Math.max(o.x0,va-lam)/lam*Math.PI+ph)/Math.PI),m1=Math.floor((Math.min(o.x1,vb+lam)/lam*Math.PI+ph)/Math.PI),Lu=o.lune;
     for(let m=m0;m<=m1;m++){const x=(m*Math.PI-ph)/Math.PI*lam,yy=f(x);let k=0;if(Lu){const w=Lu.w[0]+(Lu.w[1]-Lu.w[0])*d;k=cl(1-Math.abs(x-Lu.x)/w)}
       const l=lam*(.2+.2*k),h=1+A*(.16+.3*k)*(.7+.3*Math.sin(t*2.1+m*2.3+i));c.fillStyle=k>.05?'rgba('+Lu.rgb+','+(.22+Lu.a*k)+')':o.cr;c.beginPath();c.moveTo(x-l,yy+A*.5+h*.3);c.quadraticCurveTo(x-l*.2,yy-.4,x,yy-.2);c.quadraticCurveTo(x+l*.2,yy-.2,x+l,yy+A*.5+h*.3);c.quadraticCurveTo(x,yy+h*1.1,x-l,yy+A*.5+h*.3);c.fill()}}
   if(o.lune){const Lu=o.lune;c.fillStyle='rgba('+Lu.rgb+',1)';const g=c.globalAlpha;for(let i=0;i<(Lu.n||26);i++){const q=(i*.618)%1,d=q*q,y=o.y0+2+d*(o.y1-o.y0)*.94,w=Lu.w[0]+(Lu.w[1]-Lu.w[0])*d,x=Lu.x+(((i*.377)%1)-.5)*w*1.7+Math.sin(t*.8+i*2)*4,b=Math.sin(t*1.9+i*1.7);if(b<-.35)continue;const l=(4+d*30)*(.6+.4*b),h=.7+d*2.2;c.globalAlpha=g*Lu.a*(.35+.5*b);c.beginPath();c.moveTo(x-l,y);c.quadraticCurveTo(x,y-h,x+l,y);c.quadraticCurveTo(x,y+h,x-l,y);c.fill()}c.globalAlpha=g}}
@@ -78,5 +89,5 @@ function solFuite(c,V,ys,pas,seed,o){const r=rn(seed),yb=H,fx=(x,y)=>V[0]+(x-V[0
       if(o.bois){for(let q=0;q<3;q++){const u=.15+r()*.7,v0=r()*.6,v1=v0+.2+r()*.3,X=(u,v)=>(a+(b-a)*u)*(1-v)+(e+(d-e)*u)*v;c.strokeStyle='rgba(2,8,12,.26)';c.lineWidth=.8;c.beginPath();c.moveTo(X(u,v0),ya+(yz-ya)*v0);c.lineTo(X(u,Math.min(.96,v1)),ya+(yz-ya)*Math.min(.96,v1));c.stroke()}
         c.fillStyle='rgba(2,8,12,.75)';c.fillRect(a+(b-a)*.22,ya+3,1.8,1.4);c.fillRect(a+(b-a)*.74,ya+3,1.8,1.4)}}}
   c.restore()}
-return{on:()=>on,set:b=>{on=!!b},DA,TAU,cl,ez,lp,rn,lg,rect,cumulus,B,P,AX,XL,XR,XW,still,pp,poly,line,mix,ton,put,bande,spr,puff,brumes,lune,nuage,crete,houle,pierres,borde,solFuite,N:{}};
+return{on:()=>on,set:b=>{on=!!b},DA,TAU,cl,ez,lp,rn,lg,rect,cumulus,B,P,AX,XL,XR,XW,still,pp,poly,line,mix,ton,put,bande,fenetre,spr,puff,brumes,lune,nuage,crete,houle,pierres,borde,solFuite,N:{}};
 })();
