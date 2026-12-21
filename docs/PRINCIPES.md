@@ -42,7 +42,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 
 ## Image et son
 - Critères du rendu : `docs/DA-REGLES.md`. Tout visuel nouveau : planche avant / après validée avant le code, faite dans le vrai écran du jeu.
-- Jeu en 2.5D : boss, petit ennemi, Ancien ou Veilleur qui se tourne donne du volume, jamais un dessin écrasé puis retourné.
+- Jeu en 2.5D : boss, petit ennemi, Ancien ou Veilleur qui se tourne donne du volume, par des poses intermédiaires dessinées à la main. Jamais un dessin écrasé puis retourné, jamais de modèle 3D (Kevin, 21 déc.).
 - Décor vivant (vent, oiseaux, balancements), jamais rogné, prolongé pour le paysage par un vrai dessin, jamais en miroir (`LB.ailes`). APK en paysage seul.
 - Tours : non découverte = silhouette sombre à la forme du hub (`2026-12-20-tours-ombres-c1.md`) ; celle du chapitre en cours = vraie tour dans son thème. La lueur est à la baie de la cloche ou à la fenêtre, jamais à la pointe.
 - Couleurs : V = argent `#c9ced3` ; comme couleur de chapitre, le violet est réservé au VI.
