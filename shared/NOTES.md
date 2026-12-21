@@ -125,3 +125,9 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 21 déc. 2026 · Refonte, lot 1
 `22-da-kit.js` : `LB.da.matiere`, `cumulus`, `banc`, `nappe`. `23-fx-kit.js` : `LB.fx.jet`, `langue`, `ruban`, `trainee`, `filet`, sans tableau créé par image ; `LB.lowMem` coupe fumée et langues détachées.
 `20-watcher.js` : Veilleur redessiné (articulé, cape simulée dans la mémoire de l'appel, `id` ou position). Options ajoutées : `vit`, `far` (bras du fond au bâton), `dos` ; retirées : `flat`, `white`, `staffAlpha`, `shoulder`, `armR`. `body` réduit le Veilleur entier, prise de la pose comprise.
+
+## 21 déc. 2026 · Refonte, hub et menus
+`33-volume.js` : `LB.vol` (peinture en volume ; `decoupe`, `visible`, `serre`, `pose` : les parties vides ou cachées d'un calque ne sont jamais dessinées). `34-menu-scene.js` : `LB.menuScene(id, A => scène)`, réglages `LB.MENU_SCENE_T` ; scène `{build, libere, draw}` ou `{build, libere, lent, vif}` (le `lent` est repeint par bandes). Calques rendus 3 s après la fermeture, image fixe en mouvement réduit. `max` : prolongement que le décor sait couvrir (menu C1 : `LB.ailes.X`, 0 sur ordinateur ou téléphone chargé en portrait) ; sans lui, bandes noires sur les côtés en écran large. Piège : `drawImage` à 9 arguments sur un calque `LB.ailes` ajoute seul la marge gauche (`LB.vol` s'en charge). Décision `docs/decisions/2026-12-21-hub-menus.md`.
+
+## 21 déc. 2026 · Charte des boutons et des textes
+`35-charte.js` : `LB.CHARTE_CSS()` ajoutée en fin de `LB.FRAME_CSS` (préfixe `:root `, donc plus forte que les règles d'avant), `LB.charte` (`pose` : trois textures neutres `--ch-tx`, `--ch-tl`, `--ch-tp` ; `titre` : grain et lueur sur un titre HTML ; `lettres`, `filet`, `ligne`, `legende` : canvas des cinés). `24-cine.js` : `LB.CLOCHE` (cloche séparée du filet), `LB.nomPhase`. Nouveau bouton ou panneau : réutiliser les classes d'aujourd'hui, la charte s'applique seule.

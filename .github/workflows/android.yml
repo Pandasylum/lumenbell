@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+# Outils figés : apk/package.json et apk/package-lock.json (npm ci). Capacitor 8 : Android 16 visé (API 36, exigé par Google Play), Android 7 au minimum, Node 22 et Java 21.
+permissions:
+  contents: read
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -16,21 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - name: Cache npm
-        uses: actions/cache@v4
         with:
-          path: ~/.npm
-          key: npm-${{ runner.os }}-${{ hashFiles('apk/package.json') }}
-          restore-keys: npm-${{ runner.os }}-
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apk/package-lock.json
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with: { distribution: temurin, java-version: 21 }
       - name: Construire le site (chapitres puis hub)
         working-directory: .
-        run: |
-          python3 build/build_chapter.py ch1-ember-bridge
-          python3 build/build_chapter.py ch2-silent-bells
-          python3 build/build_site.py
+        run: python3 build/build_site.py
+      - run: npm ci --no-audit --no-fund
       - name: Prepare www (site/ entier, sans site/src)
         run: |
           rm -rf www
@@ -57,10 +55,10 @@ jobs:
       - name: Minifier le JavaScript du jeu
         continue-on-error: true
         run: |
-          mkdir -p /tmp/min && cd /tmp/min && npm init -y >/dev/null && npm install terser@5 >/dev/null
+          mkdir -p /tmp/min
           cat > /tmp/min/min.js <<'JS'
           const fs = require('fs');
-          const { minify } = require('/tmp/min/node_modules/terser');
+          const { minify } = require(process.env.GITHUB_WORKSPACE + '/apk/node_modules/terser');
           (async () => {
             const files = [];
             (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(process.env.GITHUB_WORKSPACE + '/apk/www');
@@ -79,12 +77,12 @@ jobs:
           JS
           sed -i 's/^          //' /tmp/min/min.js
           node /tmp/min/min.js
-      - run: npm install
       - run: npx cap add android
       - name: Verifier le package (com.lumenbell.game, aucune trace de l'ancien)
         run: |
           grep -n 'applicationId' android/app/build.gradle
           grep -q 'applicationId "com.lumenbell.game"' android/app/build.gradle
+          grep -q 'targetSdkVersion = 36' android/variables.gradle
           ! grep -rq 'emberbridge' android/app/src android/app/build.gradle capacitor.config.json
       - name: Durcir la configuration Capacitor
         run: |
@@ -96,7 +94,7 @@ jobs:
           cp "$(find . -name icon-foreground.png -not -path './node_modules/*' | head -n 1)" /tmp/ia/icon-foreground.png
           cp "$(find . -name icon-background.png -not -path './node_modules/*' | head -n 1)" /tmp/ia/icon-background.png
           mkdir -p assets && cp /tmp/ia/*.png assets/
-          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#07050b' --iconBackgroundColorDark '#07050b'
+          npx --no-install capacitor-assets generate --android --iconBackgroundColor '#07050b' --iconBackgroundColorDark '#07050b'
       - name: Rotation libre, plein ecran, fond noir
         run: |
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle

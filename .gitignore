@@ -6,7 +6,6 @@ tests/shots/*
 apk/www/*
 !apk/www/.gitkeep
 apk/android/
-apk/package-lock.json
 *.apk
 *.aab
 *.jks
