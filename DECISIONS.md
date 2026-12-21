@@ -79,3 +79,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · C4 P3 : Scribe court, Grand Blanc puis Grand Blanc avancé (regain), PV 4+8+8 en Normal, sorts à 2-3 actions, rages 4-6, souvenirs à absorber, souvenir arraché en Difficile · docs/decisions/2026-12-21-c4-p3-sorts.md
 - 2026-12-21 · Refonte graphique de tout le jeu : ordre des lots, méthode, contrôles mobiles, éléments communs, tableau des vortex · docs/decisions/2026-12-21-refonte-da.md
 - 2026-12-21 · Nouveau Veilleur commun : corps articulé, bâton dans la main de devant, crosse et lanterne refaites, même dessin partout ; demi-tours en volume pour tous les personnages · docs/decisions/2026-12-21-veilleur.md, 2026-12-21-refonte-da.md
+- 2026-12-21 · Hub et menus C1 à C3 refaits : tours en volume sur une mer de nuages, scènes de menu à la forme de l'écran, 30 i/s dans les menus et 60 au hub · docs/decisions/2026-12-21-hub-menus.md

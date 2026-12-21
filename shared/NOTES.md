@@ -124,3 +124,6 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 21 déc. 2026 · Refonte, lot 1
 `22-da-kit.js` : `LB.da.matiere`, `cumulus`, `banc`, `nappe`. `23-fx-kit.js` : `LB.fx.jet`, `langue`, `ruban`, `trainee`, `filet`, sans tableau créé par image ; `LB.lowMem` coupe fumée et langues détachées.
 `20-watcher.js` : Veilleur redessiné (articulé, cape simulée dans la mémoire de l'appel, `id` ou position). Options ajoutées : `vit`, `far` (bras du fond au bâton), `dos` ; retirées : `flat`, `white`, `staffAlpha`, `shoulder`, `armR`. `body` réduit le Veilleur entier, prise de la pose comprise.
+
+## 21 déc. 2026 · Refonte, hub et menus
+`33-volume.js` : `LB.vol` (peinture en volume ; `decoupe`, `visible`, `serre`, `pose` : les parties vides ou cachées d'un calque ne sont jamais dessinées). `34-menu-scene.js` : `LB.menuScene(id, A => scène)`, réglages `LB.MENU_SCENE_T` ; scène `{build, libere, draw}` ou `{build, libere, lent, vif}` (le `lent` est repeint par bandes). Calques rendus 3 s après la fermeture, image fixe en mouvement réduit. Piège : `drawImage` à 9 arguments sur un calque `LB.ailes` ajoute seul la marge gauche (`LB.vol` s'en charge). Décision `docs/decisions/2026-12-21-hub-menus.md`.
