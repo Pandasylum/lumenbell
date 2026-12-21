@@ -456,7 +456,7 @@ function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().
   for(const th of S.th){if(th.res)continue;const d=th.ti-t;
     if(th.g==='rose')m.push({a:d,b:d,g:'still'});
     else if(th.g==='pass')m.push({a:(th.hs!=null?th.hs:th.ti-(th.w||.6))-t,b:d,g:'hold'});
-    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs:th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
+    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs-(th.sig||0):th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
     else m.push({a:d,b:d,g:'tap'})}
   LB.cue.track(X,HXF,HYF-LB.CUE_T.y-AIDE3.dy,m,A,!!S.held)}
 function drawScene(ctx2,now){
