@@ -172,7 +172,8 @@ LB.$=id=>document.getElementById(id);
 LB.cacheLayer=(w,h,draw,o)=>{
   o=o||{};const k=o.k||LB.dpr,rd=o.round||Math.ceil,ty=Math.floor((o.y0||0)*k);
   const c=document.createElement('canvas');c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);
-  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);if(LB.mem)LB.mem.watch(c);return c;
+  const paint=e=>{const x=e.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x)};paint(c);
+  if(LB.mem){LB.mem.watch(c);if(!o.jet)LB.mem.keep(c,paint)}return c;   
 };
 LB.COMMON=['lang','snd','mus','help','tuto','feats'];
 LB.OLD_KEYS={'lb-lang':['pn-lang','eb-lang'],'lb-snd':['db-optSnd'],'lb-mus':['db-optMus'],'lb-help':['db-optHelp']};
@@ -216,15 +217,20 @@ LB.mem=(()=>{
   const sen=document.createElement('canvas');sen.width=sen.height=8;
   const senFill=()=>{const x=sen.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8)};senFill();
   const rd=document.createElement('canvas');rd.width=rd.height=1;const rdx=rd.getContext('2d',{willReadFrequently:true});
-  let nLost=0;
+  let nLost=0,back=0,cached=[];const hooks=[];
+  function keep(c,redraw){if(typeof WeakRef!=='function')return;c.__re=redraw;if(cached.length>=512)cached=cached.filter(r=>{const e=r.deref();return e&&e.width});cached.push(new WeakRef(c))}
+  function repair(){senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
+    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){}}
+    for(const f of hooks)try{f()}catch(e){}}
   function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
     if(++nLost>=2&&!LB.lowMem){try{localStorage.setItem('lb-lowmem','1')}catch(e){}}   
-    senFill();sets.forEach(s=>{if(s.built)free(s)});return true}
-  function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',lost);return c}
+    repair();return true}
+  function restored(){if(!lost()&&!back)back=setTimeout(()=>{back=0;repair()},120)}
+  function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',restored);return c}
   function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
-    watch,lost,probe,sentinel:sen,
+    watch,keep,lost,probe,sentinel:sen,onLost(f){hooks.push(f)},
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
     enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
@@ -2888,7 +2894,7 @@ const DYN=(()=>{
   return {chaine,vol,garde,cam,braises:()=>TF.braises(ctx)};
 })();
 function fxNuit(f){LB.fx.nuit(ctx,f,VFX.nuit)}   
-let fxBL=null; 
+let fxBL=null;LB.mem.onLost(()=>{fxBL=null}); 
 function fxBlesse(h){if(!(h>0))return;
   if(!fxBL){fxBL=document.createElement('canvas');fxBL.width=240;fxBL.height=135;const x=fxBL.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),c=VFX.blesse.rgb;
     g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.55,'rgba('+c+',.35)');g.addColorStop(1,'rgba('+c+',.95)');x.fillStyle=g;x.fillRect(0,0,240,135)}
@@ -7386,7 +7392,7 @@ function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.transl
  mist(c,456,26,'90,80,130',.6,((reduce?0:t)*.01)%1,DY3);c.restore();air(c,t)}
 
 const LUNE=[628,262],SS=1.16,SPX=648,SOLF=452;
-const BK={cv:null,x:240,y:-80,w:720,h:570,main:null};
+const BK={cv:null,x:240,y:-80,w:720,h:570,main:null};LB.mem.onLost(()=>{BK.cv=null});
 function bake(){
  if(BK.cv)return;
  const B=Math.min(2.25,Math.max(1.5,dpr*1.1)),W_=Math.ceil(BK.w*B),H_=Math.ceil(BK.h*B),{o,f}=poseFin(PIERRE_T+2.4);
@@ -7632,6 +7638,7 @@ const MS_T={
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
     vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS_T.libere*1000)}}
+  LB.mem.onLost(()=>{if(!far)return;far=near=bandes=halo=null;if(vivant){decor();if(!raf)image(0,true)}});   
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();

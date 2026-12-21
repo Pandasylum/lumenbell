@@ -13,7 +13,7 @@ const FX3=(()=>{
   function cam(c,z,fx,fy){c.save();c.translate(480,270);c.scale(z,z);c.translate(-fx,-fy)}
   function vig(c,a){const g=c.createRadialGradient(480,270,200,480,270,620);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+a+')');c.fillStyle=g;c.fillRect(0,0,W,H)}
   /* bancs de brume : un sprite par couleur, posé en dérive (méthode du menu du C2) */
-  const SPR={};
+  const SPR={};LB.mem.onLost(()=>{for(const k in SPR)delete SPR[k]});
   function sprite(rgb){let e=SPR[rgb];if(e)return e;e=document.createElement('canvas');e.width=256;e.height=70;const x=e.getContext('2d');x.setTransform(1,0,0,.27,128,35);
     const g=x.createRadialGradient(0,0,0,0,0,128);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=g;x.fillRect(-128,-130,256,260);return SPR[rgb]=e}
   function mist(c,t,y,n,rgb,a,seed,sp){const r=rng(seed),e=sprite(rgb);c.save();for(let i=0;i<n;i++){const w=140+r()*160,px=((r()*1500+t*(sp||4)*(.6+r()*.8))%1500)-270,py=y+(r()-.5)*40;c.globalAlpha=Math.min(1,a*(.6+r()*.5));c.drawImage(e,px-w,py-w*.27,2*w,2*w*.27*1.0)}c.restore()}

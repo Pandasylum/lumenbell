@@ -346,7 +346,7 @@ function wailSrc(th){const Z=SP.tear.fall;
   if(th.ill){const I=SP.wail.ill;return{fx:I.x,fy:I.y+Math.sin(rt*1.6)*8-96*VK[1],x0:I.x+Z.ill,a:.6}}
   const i=th.rp?4:th.pe?3:0,p=voicePos(i);return{fx:p.x,fy:p.y-96,x0:p.x+Z[th.rp?'rp':th.pe?'pe':'voice'],a:i?.6:1}}
 /* phase I drawing kit, built once (mobile: no gradient and no canvas created per frame): glow sprites by colour, one glass shard, one tear-wave gradient */
-const GLC={};
+const GLC={};LB.mem.onLost(()=>{for(const k in GLC)delete GLC[k]});
 function glowC(x,y,r,rgb,a){if(a<=0||r<=0)return;let s=GLC[rgb];
   if(!s){s=GLC[rgb]=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${rgb},1)`);q.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=q;g.fillRect(0,0,64,64)}
   const o=ctx.globalAlpha;ctx.globalAlpha=o*a;ctx.drawImage(s,x-r,y-r,r*2,r*2);ctx.globalAlpha=o}
@@ -553,8 +553,7 @@ function comboFx(){const cb=comboAct(),H=S.clapHist||(S.clapHist=[]);
 function drawWave(x,h,a){if(a<=0||h<=1)return;lameWave(x,h,a)}   // every wave of the game is the sea blade of the maquette (34-p2-boss.js): foam lip, curl, spray
 /* the beam that falls after the wave (maquette « Onde et poutre »): a short board with two nails under it slides in from the upper left, takes the Watcher at the first shock,
    lifts and drops to the second, then falls to the deck and fades. Positions: the maquette's, moved to the game's Watcher (-32, +6); impact moments: the game's (r1.ti, r2.ti).
-   Style of the hold behind it (CALE_FX / FER). */
-const FER={dark:'#1e1216',mid:'#6a3a24',hi:'#a06a50',out:'#0a0f12',plate:'#33201a',rim:'rgba(176,244,220,.55)'};
+   Style of the hold behind it (CALE_FX). */
 const mqX=x=>x-32,mqY=y=>y+6;
 /* Sorts faits d'éléments de la cale (Kevin, 18 déc. 2026, planche docs/planches/sorts-decor-c2.html) : planche = bordé arraché au pinceau, clous forgés qui chauffent en aplats,
    éclats de bois, trou laissé dans le pont, manille au bout de la chaîne du plafond. Aucun halo. Réglages : CALE_FX. */
@@ -562,7 +561,7 @@ const CALE_FX={bois:['#262423','#3d3935','#514941','#695c4d'],frais:['#7a6552','
   fer:['#1e1216','#33201a','#6a3a24','#a06a50'],ferRim:'rgba(176,244,220,.55)',chaud:['#ff9a35','#ffcf86','#fff3d0'],
   clou:{eclat:9},trou:{in:.12,out:.3,prof:5},copeau:{g:30,len:[4,9]},entree:.15,k:2};
 const cfR=s=>()=>(s=(s*16807)%2147483647)/2147483647;
-const CFS={};
+const CFS={};LB.mem.onLost(()=>{for(const k in CFS)delete CFS[k]});
 /* silhouette d'un bordé arraché : bouts en échardes (seed), léger voile du dessus */
 function cfBord(L,seed){const r=cfR(seed),h=9,P=[];P.push([-L/2+2,-h]);for(let i=1;i<6;i++)P.push([-L/2+L*i/6,-h+(r()-.5)*1.2]);P.push([L/2-3,-h]);
   P.push([L/2+4+r()*4,-h*.55],[L/2-1,-h*.25],[L/2+7+r()*4,h*.1],[L/2+1,h*.45],[L/2+4+r()*3,h*.8],[L/2-2,h]);

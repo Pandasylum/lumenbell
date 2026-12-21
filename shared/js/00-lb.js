@@ -14,9 +14,11 @@ LB.dpr=Math.min(LB.DPR_MAX,window.devicePixelRatio||1);
 LB.$=id=>document.getElementById(id);
 /* Calque hors écran : canvas de w x h unités logiques dessiné une fois par draw(cx), puis posé par drawImage(canvas,0,0,w,h).
    o.k : rapport de pixels (défaut LB.dpr) ; o.y0 : première rangée logique conservée (calque en bande, h = bord bas) ;
-   o.round : arrondi de la taille en pixels (défaut Math.ceil). Le contexte reçu a déjà la transformation k (et le décalage de y0). */
+   o.round : arrondi de la taille en pixels (défaut Math.ceil) ; o.jet : calque de travail ou refait par son module (LB.mem.onLost), sa recette n'est pas gardée.
+   La recette gardée retient tout ce qu'elle nomme : un dessin fait à partir de grands calques de travail prend o.jet, sinon ces calques restent en mémoire. Le contexte reçu a déjà la transformation k (et le décalage de y0). */
 LB.cacheLayer=(w,h,draw,o)=>{
   o=o||{};const k=o.k||LB.dpr,rd=o.round||Math.ceil,ty=Math.floor((o.y0||0)*k);
   const c=document.createElement('canvas');c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);
-  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);if(LB.mem)LB.mem.watch(c);return c;
+  const paint=e=>{const x=e.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x)};paint(c);
+  if(LB.mem){LB.mem.watch(c);if(!o.jet)LB.mem.keep(c,paint)}return c;   /* gardé avec sa recette : redessiné si le navigateur le vide */
 };

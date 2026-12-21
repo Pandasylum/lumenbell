@@ -7,6 +7,7 @@
      Hors de ses écrans, l'usage est « de passage » : l'ensemble est libéré quand plus personne ne s'en sert depuis LB.MEM_T.idle ms.
    - LB.mem.enter(écran) : l'écran courant change ; les ensembles construits qui ne servent pas à ce nouvel écran sont libérés tout de suite.
    - LB.mem.canvas() / LB.mem.zero(c) : créer un calque suivi (libérable) / en libérer les pixels (taille 0). Les références faibles évitent de retenir les calques jetables.
+   - LB.mem.onLost(fn) : un module qui garde un calque hors ensemble et hors LB.cacheLayer (cache par clé, sprite) vide son cache dans fn ; l'accès suivant le refait.
    - LB.mem.stat() : {nom:{built,screens}} pour les sondes (tests/mem-probe.js).
    Rien ne tourne en continu : un seul setTimeout par ensemble, seulement pendant un usage de passage. */
 LB.MEM_T={idle:1500};   /* ms sans usage avant de libérer un ensemble utilisé hors de ses écrans */
@@ -25,22 +26,31 @@ LB.mem=(()=>{
       if(left>5){s.timer=setTimeout(go,left);return}
       if(s.built&&!s.uses.has(scr))free(s)};
     s.timer=setTimeout(go,LB.MEM_T.idle)}
-  /* Calque vidé par le navigateur (mémoire graphique saturée, contexte perdu) : tout ensemble construit est libéré, le prochain accès le refait.
+  /* Calque vidé par le navigateur (mémoire graphique saturée, contexte perdu). Réparation commune, dans l'ordre (repair) : tout ensemble construit est libéré, le prochain accès le refait ;
+     les images de LB.da sont rendues ; chaque calque de LB.cacheLayer encore vivant est redessiné sur place, dans son ordre de création (un calque fait à partir d'un autre le retrouve plein) ;
+     puis les caches déclarés par onLost sont vidés. Un calque neuf fait avec LB.cacheLayer ou LB.ailes.layer est donc réparé d'office (contrôle : tests/calques.js).
      Deux détections : les événements contextlost / contextrestored des calques (LB.cacheLayer les branche via watch), et un calque témoin relu toutes les 2 s
      (le navigateur peut vider un calque sans événement). Au plus une remise à neuf toutes les 3 s : si le vide persiste, le jeu ne boucle pas. */
   let lastLost=-1e9;
   const sen=document.createElement('canvas');sen.width=sen.height=8;
   const senFill=()=>{const x=sen.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8)};senFill();
   const rd=document.createElement('canvas');rd.width=rd.height=1;const rdx=rd.getContext('2d',{willReadFrequently:true});
-  let nLost=0;
+  let nLost=0,back=0,cached=[];const hooks=[];
+  /* calque de LB.cacheLayer : la recette (redraw) vit sur le calque, la liste ne le retient pas */
+  function keep(c,redraw){if(typeof WeakRef!=='function')return;c.__re=redraw;if(cached.length>=512)cached=cached.filter(r=>{const e=r.deref();return e&&e.width});cached.push(new WeakRef(c))}
+  function repair(){senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
+    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){}}
+    for(const f of hooks)try{f()}catch(e){}}
   function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
     if(++nLost>=2&&!LB.lowMem){try{localStorage.setItem('lb-lowmem','1')}catch(e){}}   /* 2 pertes : finesse tactile au prochain chargement (jamais en plein combat) */
-    senFill();sets.forEach(s=>{if(s.built)free(s)});return true}
-  function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',lost);return c}
+    repair();return true}
+  /* contexte rendu : ce qui a été redessiné pendant la perte est resté vide ; une seule réparation pour tous les calques, sans compter une perte de plus */
+  function restored(){if(!lost()&&!back)back=setTimeout(()=>{back=0;repair()},120)}
+  function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',restored);return c}
   function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
-    watch,lost,probe,sentinel:sen,
+    watch,keep,lost,probe,sentinel:sen,onLost(f){hooks.push(f)},
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
     enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
