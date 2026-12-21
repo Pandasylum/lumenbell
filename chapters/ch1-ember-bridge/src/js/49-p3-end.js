@@ -15,14 +15,6 @@ const FANAL=[68,376+DY3];                     /* le fanal : foyer de la flamme *
 const FL_=reduce?.3:1;                        /* intensité des éclairs et flashs blancs */
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
-const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
-const brush=(c,pa,box,n,col,seed,ang,len,w)=>{const r=rnd(seed);c.save();c.clip(pa);c.lineCap='round';for(let i=0;i<n;i++){const x=box[0]+r()*box[2],y=box[1]+r()*box[3],l=len*(.4+r()),a=ang+(r()-.5)*.5;c.strokeStyle=col;c.globalAlpha=.25+r()*.75;c.lineWidth=w*(.4+r());c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+(r()-.5)*5,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}c.restore()};
-const ridge=(c,base,amp,seed,col)=>{const r=rnd(seed),p=new Path2D();p.moveTo(0,540);let y=base,x=0;p.lineTo(0,y);while(x<960){const st=22+r()*46,ny=base+(r()-.6)*amp*2.6;p.quadraticCurveTo(x+st*.55,(y+ny)/2+(r()-.35)*10,x+st,ny);x+=st;y=ny}p.lineTo(1000,540);p.closePath();c.fillStyle=col;c.fill(p)};
-/* brumes : des bouffées de brume qui dérivent ; y dans le repère de la maquette + dy (DY3 hors plan final) */
-const BLOBS={},PUFFS={};
-const blob=rgb=>BLOBS[rgb]||(BLOBS[rgb]=LB.cacheLayer(64,64,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(0,0,64,64)},LAYER));
-const mist=(c,y,h,rgb,a,off,dy)=>{const P=PUFFS[y]||(PUFFS[y]=Array.from({length:9},(_,i)=>{const r=rnd(100+i*7+(y|0)),x=r()*1200,w=110+r()*190;return{x,w,d:(r()-.5)}})),b=blob(rgb);c.save();c.globalAlpha=a;
-  for(const m of P){const x=((m.x+off*1200)%1200)-120,yy=y+dy+m.d*h,rx=m.w,ry=h*.55;c.drawImage(b,x-rx,yy-ry,2*rx,2*ry)}c.restore()};
 const ombre=(c,x,rx,a)=>{c.fillStyle='rgba(3,2,10,'+a+')';c.beginPath();c.ellipse(x,DECK3+3,rx,Math.max(4,rx*.15),0,0,TAU);c.fill()};
 /* la neige et le vignettage, par-dessus tout */
 const air=(c,t)=>{BEL3.neige(c,reduce?0:t);BEL3.vig(c)};
@@ -151,17 +143,23 @@ function scene(c,t){
 /* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
 /* fenêtres des tours du décor (DK.T.p3.tours) : grises tant que la tour n'a pas répondu, dorées ensuite ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
 const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY+6-110.2*k})),BAIE=new Path2D('M-8.5 12.8V-3.3Q-8.5 -12.8 0 -12.8Q8.5 -12.8 8.5 -3.3V12.8Z');
+function phareNoye(c){path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)')}
 function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
  BEL3.plans(c,reduce?0:t,()=>{
  /* le Phare Noyé : silhouette éteinte, vitre grise, le pied dans les nuages */
-  c.save();c.translate(0,DY3);
-  path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)');
-  c.restore();});
+  c.save();c.translate(0,DY3);phareNoye(c);c.restore()});
  FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,14+w*4,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=a;c.fillStyle='#fff3c8';c.fill(BAIE);c.restore()});
  c.restore();air(c,t)}
 
 /* ---- plan 3 : plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
-const LUNE=[628,262],SS=1.16,SPX=648,SOLF=452;
+/* le sommet du Clocher de nuit (SOMMET, 78-cine-kit.js) : les mêmes pierres qu'en combat, la lune immense derrière la statue, les tours qui ont répondu ; le Phare Noyé, vitre grise, entre les piliers */
+const LUNE=[628,262,212],SS=1.16,SPX=648,SOLF=452;
+const NUIT1={beff:[318,100,1],
+ fond(c){BEL3.pieces.ciel(c,undefined,LUNE);const X0=CK.XA,XW=CK.XB-CK.XA;
+  c.save();c.translate(388,376);c.scale(.52,.52);c.translate(-738,-452);phareNoye(c);c.restore();
+  c.save();c.translate(0,40);BEL3.pieces.loin(c);
+  FENETRES.forEach(({x,y,k})=>{glow(c,x,y,14+56*k,'255,214,130',.8);c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='#fff3c8';c.fill(BAIE);c.restore()});c.restore();
+  rect(c,X0,424,XW,10,'#544a80')}};
 /* la statue, calculée UNE FOIS : le Colosse de pierre, son liseré de lune, le marteau tombé et l'ombre au sol, dans un seul calque posé à chaque image */
 const BK={cv:null,x:240,y:-80,w:720,h:570,main:null};LB.mem.onLost(()=>{BK.cv=null});
 function bake(){
@@ -173,7 +171,8 @@ function bake(){
  BK.main=[SPX+(k.loin[0]-BX3)*SS,SOLF+(k.loin[1]-DECK3)*SS];
  const cv_=document.createElement('canvas');cv_.width=W_;cv_.height=H_;const b=cv_.getContext('2d');
  /* de haut en bas : la statue grise, puis (en dessous) son liseré, l'ombre au sol et le marteau tombé */
- b.setTransform(1,0,0,1,0,0);b.filter='grayscale(1) brightness(.75) contrast(1.35)';b.drawImage(ST,0,0);b.filter='none';
+ b.setTransform(1,0,0,1,0,0);b.filter='grayscale(1) brightness(.85) contrast(1.15)';b.drawImage(ST,0,0);b.filter='none';
+ b.globalCompositeOperation='source-atop';b.fillStyle='rgba(72,58,128,.3)';b.fillRect(0,0,W_,H_);   /* ombre violette du Clocher, jamais un noir pur */
  sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='#e6d2f4';sx.fillRect(0,0,W_,H_);sx.globalCompositeOperation='source-over';
  b.globalCompositeOperation='destination-over';
  b.drawImage(ST,-2.6*B,-2.2*B);b.drawImage(ST,2.2*B,-1.8*B);
@@ -186,30 +185,8 @@ function bake(){
 function ombre_(c,x,y){c.fillStyle='rgba(3,2,10,.65)';c.beginPath();c.ellipse(x,y+3,34,5,0,0,TAU);c.fill()}
 function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm=reduce?0:t;
  const MAIN=BK.main,cx_=lerp(MAIN[0],480,v),cy=lerp(MAIN[1],316,v);
- rect(c,0,0,960,540,'#05040d');c.save();c.translate(480,270);c.scale(z,z);c.translate(-cx_,-cy);
- /* ciel et lune immense */
- c.fillStyle=lg(c,0,0,0,470,[[0,'#040716'],[.45,'#141a42'],[.75,'#4a3566'],[1,'#c8848a']]);c.fillRect(-100,-100,1160,740);
- const r=rnd(5);for(let i=0;i<190;i++){c.fillStyle='rgba(230,238,255,'+(.2+r()*.7)*(.75+.25*Math.sin(tm*1.7+i))+')';c.fillRect(r()*960,r()*r()*300,r()<.9?1.2:2.2,1.2)}
- glow(c,LUNE[0],LUNE[1],470,'232,206,232',.65);
- const m=new Path2D();m.arc(LUNE[0],LUNE[1],212,0,TAU);c.fillStyle=lg(c,0,50,0,474,[[0,'#fffaff'],[.55,'#e8d2ec'],[1,'#c18fac']]);c.fill(m);brush(c,m,[416,50,424,424],150,'rgba(140,110,166,.2)',9,0,86,12);
- /* rayons de lune, très lents */
- c.save();c.translate(LUNE[0],LUNE[1]);c.rotate(tm*.012);for(let i=0;i<9;i++){c.rotate(TAU/9);poly(c,[[0,0],[760,-34],[760,34]],'rgba(236,214,244,.045)')}c.restore();
- /* chaînes de crêtes, Flèches allumées, Phare Noyé muet, mer de nuages */
- ridge(c,388,30,3,'#5e4066');
- [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{LB.da.fleche(c,x,470,top-w*2.4,'#2b2048');glow(c,x,470-116.5*(470-top+w*2.4)/186,22+w*5,'255,214,130',.85)});
- path(c,'M416 440L421 360H431L436 440Z M418 360h16v-14h-16Z M416 346L426 335L436 346Z','#221a3c');
- mist(c,404,46,'214,170,200',.55,(tm*.014)%1,0);mist(c,440,40,'150,120,180',.7,1-(tm*.019)%1,0);
- ridge(c,452,12,11,'#171030');
- /* le sommet du Clocher en contre-jour */
- c.fillStyle=lg(c,0,SOLF,0,540,[[0,'#171232'],[1,'#05040d']]);c.fillRect(-100,SOLF,1160,300);rect(c,-100,SOLF,1160,2.5,'rgba(222,208,246,.75)');
- for(let x=-20;x<1000;x+=74){rect(c,x,SOLF+13,40,30,'rgba(6,4,18,.7)');rect(c,x,SOLF+13,40,1.5,'rgba(190,170,230,.3)')}
- /* la cloche, grande, en amorce à gauche : le Colosse lui fait face (la cloche du jeu est dessinée à sa place, décalée de DY3) */
- c.save();c.translate(-80,-42);path(c,'M200 -60H232V560H200Z','#07050f');path(c,'M232 92H520V112H232Z','#07050f');path(c,'M232 112L292 112L232 188Z','#07050f');rect(c,232,92,288,2,'rgba(222,208,246,.4)');
- c.translate(0,-DY3);BEL3.bell(c,.05*Math.exp(-u*.35)*Math.sin(u*3));c.restore();
- /* le fanal et sa lumière, seule couleur chaude du premier plan */
- const F=[146,SOLF];glow(c,F[0],F[1]-84,250,'255,190,100',.7+.05*Math.sin(tm*9));
- path(c,'M'+(F[0]-10)+' '+F[1]+'L'+(F[0]-6)+' '+(F[1]-62)+'H'+(F[0]+6)+'L'+(F[0]+10)+' '+F[1]+'Z M'+(F[0]-26)+' '+(F[1]-80)+'H'+(F[0]+26)+'L'+(F[0]+14)+' '+(F[1]-62)+'H'+(F[0]-14)+'Z','#0b0816');
- [[1,'#e9761f'],[.68,'#ffb84a'],[.38,'#fff0b8']].forEach(([k_,col])=>{const w=19*k_,h=62*k_*(1+.12*Math.sin(tm*11+k_*7)),x=F[0],y=F[1]-78,q=Math.sin(tm*8)*4*k_;poly(c,[[x-w,y-h*.22],[x-w*.55,y-h*.62],[x+q,y-h],[x+w*.6,y-h*.55],[x+w,y-h*.22],[x+w*.5,y],[x-w*.5,y]],col)});
+ CK.scene('fin');c.save();c.translate(480,270);c.scale(z,z);c.translate(-cx_,-cy);
+ NUIT1.main=MAIN;SOMMET.draw(c,tm,z,.05*Math.exp(-u*.35)*Math.sin(u*3),NUIT1);
  /* le marteau tombé, la statue (un seul calque, calculé une fois), l'anneau, le Veilleur */
  c.drawImage(BK.cv,BK.x,BK.y,BK.w,BK.h);
  anneau(c,BK.main);

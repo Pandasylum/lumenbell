@@ -56,4 +56,7 @@ function lune(c,L,C){const [x0,y0,R]=L,m=new Path2D();m.arc(x0,y0,R,0,TAU);c.fil
   [[-.4,-.3,.34,.24,.3],[-.1,-.52,.2,.12,0],[.3,-.2,.26,.2,.5],[-.52,.22,.2,.26,.1],[.05,.28,.3,.17,-.2],[.5,.34,.18,.22,.4],[-.18,.62,.24,.1,0],[.62,-.12,.1,.16,0]].forEach(([x,y,a,b,q],i)=>{c.fillStyle=i%2?C.m[0]:C.m[1];c.beginPath();c.ellipse(x0+x*R,y0+y*R,a*R,b*R,q,0,TAU);c.fill()});
   const n=Math.round(R*.75);B(c,null,[x0-R,y0-R,R*2,R*2],n,C.b[0],9,-.35,R*.34,R*.055);B(c,null,[x0-R,y0,R*2,R],Math.round(n*.6),C.b[1],19,-.35,R*.38,R*.06);
   c.strokeStyle=C.r;c.lineWidth=Math.max(1.4,R*.02);c.beginPath();c.arc(x0,y0,R-1.5,3.4,5.9);c.stroke();c.restore()}
-return{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}})();
+/* sapin : étages de branches, côté éclairé */
+function sapin(c,x,y,h,col,lit,sd,ne){const r=rnd(sd),n=5;rect(c,x-h*.02,y-h*.1,h*.04,h*.12,col);for(let i=0;i<n;i++){const u=i/n,w=h*(.24-.17*u)*(.9+r()*.2),yy=y-h*.06-h*.86*u,t=yy-h*(.32-.06*u);poly(c,[[x-w,yy+h*.02],[x-w*.45,yy-h*.03],[x,t],[x+w*.45,yy-h*.03],[x+w,yy+h*.02],[x+w*.3,yy-h*.005],[x-w*.35,yy+h*.012]],col);
+    poly(c,lit>0?[[x,t],[x+w*.45,yy-h*.03],[x+w,yy+h*.02],[x+w*.35,yy-h*.03]]:[[x,t],[x-w*.45,yy-h*.03],[x-w,yy+h*.02],[x-w*.35,yy-h*.03]],ne)}}
+return{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune,sapin}})();

@@ -6,11 +6,11 @@
    Vie : la cloche se balance et son battant suit avec retard, corbeaux qui s'envolent quand elle sonne, neige en trois profondeurs, nuages, étoile filante, oiseaux, fanions.
    Calques cuits une fois par BEL3.build() à l'entrée de la phase (beginP3), jamais en combat ; mouvement réduit : tout figé. */
 const DY3=DECK-452;                 /* maquette du final (49-p3-end.js) -> jeu (vertical) */
-/* la cloche : pivot en BELL[1]-18 ; ondes, contres et final partent de là. En jeu elle est dessinée à l'échelle du beffroi (DK.T.p3.recul.s) ; BEL3.bell la dessine grandeur maquette (final, outro). */
+/* la cloche : pivot en BELL[1]-18 ; ondes, contres et final partent de là. En jeu elle est dessinée à l'échelle du beffroi (DK.T.p3.recul.s) ; BEL3.pieces.cloche la dessine à une autre échelle (tableau final, outro). */
 const BELL=[398+DK.T.p3.recul.dx,DK.T.p3.recul.o[1]+(108-DK.T.p3.recul.o[1])*DK.T.p3.recul.s+18];
 const FANAL3=[68,470+DY3];          /* fanal : socle posé au premier plan, à gauche */
 const BEL3=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly,nuage,puff,nuages,fanion,oiseaux}=DK,{cumulus,banc,nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}=KT,K=DK.T.p3;
+  const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{cumulus,banc,nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}=KT,K=DK.T.p3;
   const X=LB.ailes.X+(LB.ailes.X%2),XL=-X,XR=W+X,XW=XR-XL,LU=[700,158,150],FY=362,NY=454,VP=[480,236],DY=DECK;
   let L=null;
   LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(!L)return;for(const k in L){const v=L[k];(Array.isArray(v)?v:[v]).forEach(q=>{if(q&&q.e)LB.mem.zero(q.e);else if(q&&q.getContext)LB.mem.zero(q)})}L=null}});
@@ -18,12 +18,12 @@ const BEL3=(()=>{
     p1:{sh:'#6a5488',mid:'rgba(94,74,124,.6)',lit:'#a785ac',ns:'#8f82b8',nl:'#dcc6e0',nm:'rgba(150,134,190,.7)',rim:'rgba(255,236,246,.75)'},p2:{sh:'#38305f',mid:'rgba(52,42,86,.75)',lit:'#75609a',ns:'#5f5c98',nl:'#cbbfe4',nm:'rgba(110,104,166,.75)',rim:'rgba(246,230,250,.7)'},
     mer:[['#a583ae','#edcfd8','rgba(126,96,148,.5)'],['#7d659a','#d9b9d2','rgba(84,66,118,.55)'],['#544a80','#b7a0ca','rgba(52,44,88,.6)']],brume:'226,170,180'};
   /* ciel et lune */
-  function ciel(c,C){c.fillStyle=lg(c,0,0,0,345,C.ciel);c.fillRect(XL,0,XW,540);
+  function ciel(c,C=NUIT,l=LU){c.fillStyle=lg(c,0,0,0,345,C.ciel);c.fillRect(XL,0,XW,540);
     B(c,null,[XL-60,10,XW+60,110],30,'rgba(104,120,214,.06)',41,-.06,260,16);B(c,null,[XL-60,110,XW+60,120],34,'rgba(196,130,176,.07)',43,-.05,240,13);B(c,null,[XL-60,215,XW+60,110],30,'rgba(255,206,196,.1)',47,-.03,220,9);
     const r=rnd(5);for(let i=0;i<190;i++){c.fillStyle='rgba(236,238,255,'+(.15+r()*.65)+')';c.fillRect(XL+r()*XW,r()*r()*230,r()<.9?1:2,1)}
-    colGlow(c,LU[0],LU[1],LU[2]*1.65,'206,150,190',.2);lune(c,LU,C.lune)}
+    colGlow(c,l[0],l[1],l[2]*1.65,'206,150,190',.2);lune(c,l,C.lune)}
   /* lointain : deux chaînes de pics, trois nappes de nuages en volume, tours pas encore découvertes en silhouette */
-  function loin(c,C){
+  function loin(c,C=NUIT){
     [[-70,232,230,31],[60,212,210,3],[196,236,190,7],[330,222,230,11],[470,244,190,13],[590,230,200,17],[760,246,220,19],[900,218,230,23],[1030,236,220,29]].forEach(([x,y,w,s])=>pic(c,x,y,w,370-y,s,LU,C.p1,.3));
     if(X)[[-170,226,220,37],[1130,222,220,41]].forEach(([x,y,w,s])=>pic(c,x,y,w,370-y,s,LU,C.p1,.3));
     c.fillStyle=lg(c,0,236,0,322,[[0,'rgba('+C.brume+',0)'],[1,'rgba('+C.brume+',.66)']]);c.fillRect(XL,230,XW,130);
@@ -197,8 +197,8 @@ const BEL3=(()=>{
     if(!L.bas1){L.bas1=nappes(320,[[364,42,41,['#4b4174','#a08cbe','rgba(44,36,80,.4)']]]);
       L.bas2=nappes(340,[[396,56,53,['#40376a','#8875ae','rgba(34,28,68,.4)']],[434,72,67,['#332b59','#6b5a94','rgba(26,20,54,.45)']],[480,92,79,['#262045','#51457a','rgba(18,14,40,.5)']],[546,124,97,['#181432','#3a315e','rgba(10,8,26,.5)']]])}
     pose(c,L.bas1);entre();pose(c,L.bas2)}
-  /* la cloche et le beffroi grandeur maquette (final, outro) : pivot de la cloche en (398,108) */
-  return{build,draw,fanal:fanalDevant,neige,vig,plans,sway,bell:(c,ang)=>{build();cloche(c,ang,1,L.clo)},beffroi:c=>{build();pose(c,L.beff)}};
+  /* pieces : les dessins du Clocher sans leurs calques, pour l'outro (88) et le tableau final (49), qui cuisent les leurs */
+  return{build,draw,fanal:fanalDevant,neige,vig,plans,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}
