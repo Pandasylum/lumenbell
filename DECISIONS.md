@@ -89,3 +89,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
 - 2026-12-21 · Nouvelles intro et outro du C2 : la lune derrière le Phare, aube chaude, Flèches lues à leur baie ; textes et durées inchangés · docs/decisions/2026-12-21-cines-c2.md
 - 2026-12-21 · C3 phase III : souche et cerf redessinés, sorts et contres, transition à vue (9,4 s), Brame avec 1 s de marge et signal avancé · docs/decisions/2026-12-21-c3-souche-cerf.md
+- 2026-12-22 · Colosse redessiné (corps, sorts, contres), cuir et fer, blessures de la phase III l'une après l'autre · docs/decisions/2026-12-22-colosse.md
