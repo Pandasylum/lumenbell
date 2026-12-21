@@ -142,7 +142,14 @@
   O[4]={cam:t=>[480,270,1+.04*seg(t,0,7)],L:{
       bois:{z:1.05,k:.9,f:(c,m)=>{rect(c,-m,-80,W+2*m,720,lg(c,0,150,0,560,[[0,'#030604'],[1,'#1f300f']]));const r=rn(31);
         /* troncs creux dans la nuit, de plus en plus proches des bords */
-        const tronc=(x,w,k,sd)=>{const q=rn(sd),s=x<480?1:-1,F=[[x-w*.5,-80],[x+w*.5,-80]],d=[];for(let y=0;y<=600;y+=60)d.push([y,(q()-.5)*w*.16+Math.pow(cl((y-420)/180),2)*w*.9]);const p=pp([[x-w*.5,-80],[x+w*.5,-80],...d.map(([y,e])=>[x+w*.5+e,y]),...d.slice().reverse().map(([y,e])=>[x-w*.5-e,y])]);c.fillStyle=mix('#040804','#16240f',k);c.fill(p);c.save();c.clip(p);rect(c,s>0?x+w*.16:x-w*1.4,-80,w*1.24,720,'rgba(120,146,62,'+(.05+.1*k)+')');B(c,null,[x-w,0,w*2,560],Math.round(w*.7),'rgba(0,0,0,.16)',sd,1.55,120,6);B(c,null,[s>0?x:x-w*.6,120,w*.6,440],Math.round(w*.3),'rgba(150,176,84,.07)',sd+3,1.55,90,4);c.restore()};
+        /* écorce en pans : chaque pan suit le tronc et prend son ton selon qu'il regarde la clairière */
+        const tronc=(x,w,k,sd)=>{const q=rn(sd),s=x<480?1:-1,pal=[mix('#040905','#0b150b',k),mix('#0a140b','#24361a',k),mix('#1b2c14','#6f8a3a',k)],n=4,d=[],f1=q()*6,f2=q()*6;for(let y=-80;y<=600;y+=20)d.push([y,1+Math.sin(y*.021+f1)*.05+Math.pow(cl((y-410)/190),2)*1.7,(Math.sin(y*.011+f2)+Math.sin(y*.027+f1)*.4)*Math.min(w*.07,4)]);
+          const C=u=>d.map(([y,e,o])=>[x+o+u*w*.5*e,y]),p=pp([...C(-1),...C(1).reverse()]);c.fillStyle=pal[0];c.fill(p);c.save();c.clip(p);
+          let u=-1;for(let i=0;i<n;i++){const v=i===n-1?1.02:u+2/n*(.7+q()*.6),a=(u+v)/2*s;poly(c,[...C(u),...C(v).reverse()],ton(pal,cl(.34+.5*a+(q()-.5)*.2-(a>.8?.16:0))));u=v}
+          B(c,null,[x-w*.9,-40,w*1.8,640],Math.round(16+w*.5),mix(pal[0],'#000000',.3)+'66',sd,1.57,70,Math.max(1.6,w*.075));B(c,null,[s>0?x-w*.05:x-w*.5,60,w*.55,500],Math.round(10+w*.22),'rgba(150,180,88,'+(.05+.13*k)+')',sd+3,1.57,60,Math.max(1.4,w*.06));
+          /* gerçures, puis éclats de lumière sur les arêtes */
+          for(let i=0;i<5;i++){const y=30+q()*500,u=-.9+q()*1.8,l=20+q()*54,X=x+u*w*.5;c.fillStyle=mix(pal[0],'#000000',.4);c.beginPath();c.moveTo(X,y);c.quadraticCurveTo(X+w*.05,y+l*.5,X+w*.01,y+l);c.quadraticCurveTo(X-w*.03,y+l*.5,X,y);c.fill();if(u*s>0)line(c,[[X+w*.05,y+l*.25],[X+w*.05,y+l*.7]],ton(pal,.9),Math.max(.8,w*.016))}
+          c.restore();line(c,C(s).slice(4).map(([a,b])=>[a-s*.6,b]),'rgba(176,204,104,'+(.16+.5*k)+')',1.4)};
         for(const [x,w,k,s] of[[330,22,1,3],[640,20,1,4],[250,34,.7,5],[720,32,.7,6],[128,62,.4,7],[846,66,.4,8],[-20,96,.12,9],[988,100,.12,10],[-150,120,.05,11],[1120,120,.05,12]])tronc(x,w,k,s);
         /* racines au sol */
         for(let i=0;i<22;i++){const s=i%2?1:-1,x=480+s*(120+r()*420),y=500+r()*46;c.strokeStyle='#060b05';c.lineWidth=7+r()*9;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-s*40,y-18-r()*16,x-s*(80+r()*50),y+10);c.stroke();c.strokeStyle='rgba(150,176,84,.2)';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y-4);c.quadraticCurveTo(x-s*40,y-22-r()*10,x-s*84,y+4);c.stroke()}

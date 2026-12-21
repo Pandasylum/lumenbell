@@ -107,9 +107,11 @@ PL.CALE=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,mix
   function avant(c){const r=rn(6);
     {const x0=-10,x1=24;poly(c,[[x1,-10],[x1+12,-10],[x1+10,H+12],[x1,H+12]],ton(BOIS,.5));rect(c,x0,-10,x1-x0,H+24,ton(BOIS,.12));B(c,null,[x0,0,x1-x0,H],60,'rgba('+LIS+',.09)',3,1.57,80,3);B(c,null,[x0,0,x1-x0,H],50,'rgba(2,8,12,.5)',4,1.57,80,3.4);line(c,[[x1+12,-10],[x1+10,H+12]],'rgba('+LIS+',.7)',1.6);line(c,[[x1,-10],[x1,H+12]],'rgba(2,8,12,.6)',1.4);
       for(const y of[92,302]){rect(c,x0,y,x1-x0,11,'#1b1210');poly(c,[[x1,y],[x1+12,y],[x1+12,y+11],[x1,y+11]],'#7a4a34');rect(c,x0,y,x1-x0+12,1.4,'rgba(255,214,176,.4)')}}
-    const bloc=(F,H_,E)=>{const p=P(F);c.fillStyle='#0a181f';c.fill(p);B(c,p,[-10,430,280,120],50,'rgba('+LIS+',.07)',5,.1,60,5);c.fillStyle='#1d3238';c.fill(P(H_));B(c,P(H_),[-10,430,280,120],44,'rgba(2,8,12,.42)',6,.32,44,2.4);B(c,P(H_),[-10,430,280,120],16,'rgba('+LIS+',.16)',8,.32,40,1.6);c.strokeStyle='rgba('+LIS+',.65)';c.lineWidth=1.5;c.stroke(P(E))};
-    c.save();if(!c.__d)bloc('M-6 552V486L48 478L104 494L112 552Z','M-6 486L48 478L104 494L122 482L66 466L-6 474Z','M-6 474L66 466L122 482L104 494L48 478');c.restore();
-    c.save();c.translate(W,0);c.scale(-1,1);bloc('M-6 552V470L52 492L176 536L182 552Z','M-6 470L52 492L176 536L186 528L62 478L-6 452Z','M-6 452L62 478L186 528');for(const u of[.2,.5,.8]){c.fillStyle='#040a0d';c.beginPath();c.arc(180*u,474+66*u+8,2.6,0,TAU);c.fill()}c.restore()}
+    /* deux morceaux de coque tout près : dessus à deux planches, tranche clouée */
+    const bloc=(dv,ha,E,sd)=>{const p=pp(ha),a=ha[0],n=dv.length;PL.rompu(c,[[-6,552],...dv,[dv[n-1][0]+6,552]],dv,{pal:BOIS,lis:LIS,seed:sd,k:.2,kt:.42,h:19,ep:5});
+      c.fillStyle=ton(BOIS,.42);c.fill(p);c.save();c.clip(p);const lo=ha.slice(0,n),up=ha.slice(n).reverse(),mi=lo.map((q,i)=>[(q[0]+up[i][0])/2,(q[1]+up[i][1])/2]);poly(c,[...up,...mi.slice().reverse()],ton(BOIS,.56));B(c,p,[-10,430,280,120],26,'rgba(2,8,12,.4)',sd+1,.3,40,1.8);B(c,p,[-10,430,280,120],16,'rgba('+LIS+',.2)',sd+2,.3,34,1.4);line(c,mi,'rgba(2,7,10,.9)',1.8);line(c,mi.map(([x,y])=>[x,y+1.6]),'rgba('+LIS+',.25)',1);c.restore();line(c,lo,'rgba(2,7,10,.8)',1.6);line(c,E,'rgba('+LIS+',.7)',1.5)};
+    bloc([[-6,486],[48,478],[104,494]],[[-6,486],[48,478],[104,494],[122,482],[66,466],[-6,474]],[[-6,474],[66,466],[122,482],[104,494]],31);
+    c.save();c.translate(W,0);c.scale(-1,1);bloc([[-6,470],[52,492],[176,536]],[[-6,470],[52,492],[176,536],[186,528],[62,478],[-6,452]],[[-6,452],[62,478],[186,528],[176,536]],37);c.restore()}
   /* ---- vie ---- */
   const E=PL.RECIFS;
   /* le large n'est peint que derrière les trous : le mur couvre le reste ; la muraille est en deux bandes, seule celle de droite change d'état */

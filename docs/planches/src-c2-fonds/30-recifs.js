@@ -88,9 +88,9 @@ PL.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,m
     c.restore();c.save();c.translate(AX,0);membrure(c,958,H+6,390,36,-38,-1,64,.7);
     poly(c,[[866,442],[974,408],[974,428],[870,456]],ton(BOIS,.16));poly(c,[[864,434],[974,400],[974,408],[866,442]],ton(BOIS,.6));line(c,[[864,434],[974,400]],'rgba('+LIS+',.65)',1.5);c.restore();
     /* coins proches : bordé arraché, en volume */
-    const coin=(F,E)=>{const p=P(F);c.fillStyle='#0a1a23';c.fill(p);c.save();c.clip(p);B(c,null,[-20,440,260,110],60,'rgba('+LIS+',.07)',5,.14,70,5);B(c,null,[-20,440,260,110],50,'rgba(2,8,12,.5)',6,.14,70,6);c.restore();c.strokeStyle='#294a54';c.lineWidth=5;c.lineJoin='round';c.save();c.clip(p);c.stroke(P(E));c.restore();c.strokeStyle='rgba('+LIS+',.5)';c.lineWidth=1.4;c.stroke(P(E))};
-    c.save();c.translate(XL,0);coin('M-6 552V476L30 480L52 496L70 474L88 512L150 520L206 530L222 552Z','M-6 476L30 480L52 496L70 474L88 512L150 520L206 530L222 552');c.restore();
-    c.save();c.translate(XR,0);c.scale(-1,1);coin('M-6 552V462L36 488L56 470L74 516L120 522L172 534L190 552Z','M-6 462L36 488L56 470L74 516L120 522L172 534L190 552');c.restore()}
+    const coin=(E,sd)=>PL.rompu(c,[[-6,552],...E,[E[E.length-1][0]+16,552]],E,{pal:BOIS,lis:LIS,seed:sd,k:.27,pente:.2,h:18});
+    c.save();c.translate(XL,0);coin([[-6,476],[30,480],[52,496],[70,474],[88,512],[150,520],[206,530]],21);c.restore();
+    c.save();c.translate(XR,0);c.scale(-1,1);coin([[-6,462],[36,488],[56,470],[74,516],[120,522],[172,534]],27);c.restore()}
   const voile=()=>spr('voile3',72,92,c=>{const F=P('M2 2L64 12L56 34L68 50L48 56L54 78L32 66L22 88L14 60L2 66Z');c.fillStyle='#2b5158';c.fill(F);c.save();c.clip(F);poly(c,[[0,0],[24,0],[16,92],[0,92]],'#16323b');poly(c,[[46,0],[72,0],[72,92],[42,92]],'#6ea39b');B(c,null,[0,0,72,92],22,'rgba(6,18,24,.24)',5,1.3,34,3);B(c,null,[20,0,52,92],16,'rgba('+LIS+',.16)',6,1.3,30,3);for(const y of[24,48])rect(c,0,y,72,1.1,'rgba(4,12,18,.45)');c.restore();c.strokeStyle='rgba('+LIS+',.75)';c.lineWidth=1.3;c.stroke(P('M2 2L64 12L56 34L68 50L48 56L54 78'))},2);
   /* ombre portée de la tour ou de la bête, posée sur les planches (la lune est derrière) */
   function ombre(c){if(!(S.phase===3&&!S.cine&&S.mode!=='card'))return;c.fillStyle='rgba(2,9,15,.34)';c.beginPath();c.moveTo(LX-122,PG+16);c.quadraticCurveTo(LX,PG+4,LX+132,PG+16);c.lineTo(LX+150,PG+50);c.quadraticCurveTo(LX+196,PG+62,LX+214,H+8);c.lineTo(LX-150,H+8);c.quadraticCurveTo(LX-146,PG+66,LX-116,PG+52);c.closePath();c.fill()}

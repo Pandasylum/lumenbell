@@ -91,3 +91,25 @@ function solFuite(c,V,ys,pas,seed,o){const r=rn(seed),yb=H,fx=(x,y)=>V[0]+(x-V[0
   c.restore()}
 return{on:()=>on,set:b=>{on=!!b},DA,TAU,cl,ez,lp,rn,lg,rect,cumulus,B,P,AX,XL,XR,XW,still,pp,poly,line,mix,ton,put,bande,fenetre,spr,puff,brumes,lune,nuage,crete,houle,pierres,borde,solFuite,N:{}};
 })();
+/* bois rompu de tout premier plan : E = arête du haut (de gauche à droite), virures parallèles, tranche claire à facettes ; pal = [ombre, moyen, clair] */
+PL.rompu=(c,F,E,o)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=PL,{pal,lis,seed}=o,r=rn(seed),h=o.h||17,p=pp(F),a=E[0],z=E[E.length-1],m=o.pente==null?(z[1]-a[1])/(z[0]-a[0])*.55:o.pente,x0=Math.min(...F.map(q=>q[0])),x1=Math.max(...F.map(q=>q[0])),yA=Math.min(...E.map(q=>q[1]-m*(q[0]-a[0]))),Y=(x,i)=>yA+m*(x-a[0])+i*h,n=Math.ceil((H+20-yA+Math.abs(m)*(x1-x0))/h);
+  c.save();c.fillStyle=pal[0];c.fill(p);c.clip(p);
+  for(let i=0;i<n;i++){let x=x0-r()*60;while(x<x1){const w=70+r()*90,b=Math.min(x+w,x1+4),k=(o.k||.3)*(1-i/n*.55)+(r()-.5)*.13,P4=[[x,Y(x,i)],[b,Y(b,i)],[b,Y(b,i+1)],[x,Y(x,i+1)]];poly(c,P4,ton(pal,cl(k)));poly(c,[[x,Y(x,i)],[b,Y(b,i)],[b,Y(b,i)+h*.3],[x,Y(x,i)+h*.3]],ton(pal,cl(k+.13)));poly(c,[[x,Y(x,i)+h*.72],[b,Y(b,i)+h*.72],[b,Y(b,i+1)],[x,Y(x,i+1)]],ton(pal,cl(k-.12)));
+      if(r()<.6){const j=r()<.5,u=x+r()*w*.7,q=h*(.25+r()*.55),l=14+r()*34;line(c,[[u,Y(u,i)+q],[u+l*.5,Y(u+l*.5,i)+q+1.2],[u+l,Y(u+l,i)+q]],j?'rgba(2,8,12,.45)':'rgba('+lis+',.2)',1.1)}
+      line(c,[[b,Y(b,i)],[b,Y(b,i+1)]],'rgba(2,7,10,.9)',1.8);for(const u of[x+6,b-7])for(const q of[.3,.72]){const v=Y(u,i)+h*q;c.fillStyle='#03090c';c.beginPath();c.arc(u,v,1.7,0,TAU);c.fill();c.fillStyle='rgba('+lis+',.45)';c.beginPath();c.arc(u-.5,v-.6,.7,0,TAU);c.fill()}x=b}
+    line(c,[[x0,Y(x0,i+1)],[x1,Y(x1,i+1)]],'rgba(2,7,10,.95)',2);line(c,[[x0,Y(x0,i+1)+1.7],[x1,Y(x1,i+1)+1.7]],'rgba('+lis+',.16)',1)}
+  B(c,p,[x0,yA-20,x1-x0,H+20-yA],Math.round((x1-x0)*.16),'rgba(2,8,12,.26)',seed+4,Math.atan(m),46,4.2);B(c,p,[x0,yA-20,x1-x0,H+20-yA],Math.round((x1-x0)*.09),'rgba('+lis+',.09)',seed+5,Math.atan(m),40,3.6);
+  /* tranche rompue : chaque pan prend son ton selon sa pente */
+  const e=o.ep||8;for(let i=0;i<E.length-1;i++){const [a,b]=E[i],[d,f]=E[i+1],q=cl(.62-(f-b)/(d-a)*.3*(o.s||1));poly(c,[[a,b],[d,f],[d-1,f+e*(.7+r()*.5)],[a+1,b+e*(.7+r()*.5)]],ton(pal,q*(o.kt||.9)))}
+  c.restore();line(c,E,'rgba('+lis+',.7)',1.5)};
+/* cloche pendue de la cale : même rouille que l'Ancien, en pans qui tournent autour de l'axe ; s = côté de la lumière */
+PL.pendue=(c,s,seed)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=PL,r=rn(seed),RO=['#17171a','#5e3c2d','#a57652'],w=y=>y<6?6+y*1.5:15+9*Math.pow((y-6)/38,2.2)+(y-6)*.09,Yh=44,N=9,ed=u=>Yh+Math.sqrt(Math.max(0,1-u*u))*4.5;
+  const cote=u=>{const L=[];for(let i=0;i<=10;i++){const y=Yh*i/10;L.push([u*w(y),y+Math.sqrt(Math.max(0,1-u*u))*4.5*i/10])}return L};
+  c.strokeStyle='#0d0b0d';c.lineWidth=5.4;c.beginPath();c.arc(0,-3,5.4,Math.PI,0);c.stroke();c.strokeStyle='#7a5844';c.lineWidth=2.6;c.stroke();
+  c.fillStyle='#08080a';c.beginPath();c.ellipse(0,Yh,w(Yh),4.8,0,0,TAU);c.fill();c.fillStyle='#120d0d';c.beginPath();c.arc(0,Yh+7,4.6,0,TAU);c.fill();c.fillStyle='#6b4534';c.beginPath();c.arc(s*1.2,Yh+5.8,2.2,0,TAU);c.fill();
+  const G=[...cote(-1),...cote(1).reverse()],T=[...cote(-1)];for(let i=1;i<=16;i++){const u=-1+i/8;T.push([u*w(Yh),ed(u)-(i%5===2?3.4:i%4===1?1.6:0)])}T.push(...cote(1).reverse());const p=pp(T);
+  c.fillStyle=RO[0];c.fill(p);c.save();c.clip(p);
+  for(let i=0;i<N;i++){const u0=-1+2*i/N,u1=u0+2/N+.02,a=(u0+u1)/2*s,k=cl(.4+.5*Math.sin((a+.12)*1.5)-(a>.82?.22:0)+(r()-.5)*.09);poly(c,[...cote(u0),...cote(u1).reverse()],ton(RO,k))}
+  B(c,null,[-28,0,56,50],22,'rgba(206,112,58,.24)',seed+1,1.55,13,2.6);B(c,null,[-28,0,56,50],20,'rgba(8,8,12,.3)',seed+2,1.55,15,2.2);B(c,null,[-26,4,52,40],6,'rgba(104,160,142,.5)',seed+3,1.57,12,1.7);
+  for(const y of[13,36]){for(const [d,col,l]of[[0,'rgba(6,6,8,.75)',3.4],[-1.2,'rgba(196,142,100,.55)',1.1]]){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.ellipse(0,y+d,w(y),4.5*y/Yh,0,0,Math.PI);c.stroke()}}
+  c.restore();c.strokeStyle='rgba(8,8,10,.85)';c.lineWidth=1.3;c.stroke(p);line(c,cote(s).map(([x,y])=>[x-s*.6,y]),'rgba('+(s>0?'255,206,146':'176,232,214')+',.75)',1.5)};

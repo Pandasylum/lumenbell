@@ -19,3 +19,7 @@ rep("free:()=>{M=null}}})();","free:()=>{M=null},X:()=>(M||(M=bati())).X}})();")
 rep("function plafond(){const a=LB.ailes.X,","function plafond(){if(PL.on()){ctx.save();ctx.translate(-DX,0);PL.CALE.plafond(ctx);ctx.restore();return}const a=LB.ailes.X,")
 # la fente en zigzag de la Lame de fond : le mur détruit la remplace (Après seulement)
 rep("d=L.dt,u=t-d,fis=sm_(t,2.0,.28)","d=L.dt,u=t-d,fis=PL.on()?0:sm_(t,2.0,.28)")
+# Phase II : les cloches pendues ont la rouille et le volume de l'Ancien redessiné
+rep("return DA2.plane('p1','cloche'+i,SC,()=>bgCache(","const N_=PL.on();return DA2.plane('p1','cloche'+(N_?'n':'')+i,SC,()=>bgCache(")
+rep("5*s+2,'#4a2c24','#a06a50')","5*s+2,N_?'#241d1f':'#4a2c24',N_?'#867060':'#a06a50')")
+rep("c.rotate((i%2?1:-1)*.07);c.scale(s,s);","c.rotate((i%2?1:-1)*.07);c.scale(s,s);if(N_){PL.pendue(c,x<LANT.x?1:-1,90+i);c.restore();return}")
