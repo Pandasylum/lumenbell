@@ -313,3 +313,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : les boules des vortex sont faites des feuilles, brins, flammes ou pétales du sort, petites quand on repousse un ennemi, grosses quand on absorbe un sort ; la ramure du cerf se dégarnit puis refleurit.
 - C3 : à la rage 2 du cerf, les pétales qu'il lance pendant le tenir forment la boule à renvoyer.
 - C4 (à venir) : la traversée de la terrasse des Frères de givre est dessinée de bout en bout : on marche sans s'arrêter, on saute, on s'écarte, on franchit des murs de glace et des brèches jusqu'à la porte.
+- C4 (à venir) : la Sentinelle frappe parfois un reflet de la salle des miroirs : si on appuie, l'éclat revient sur le Veilleur. Après la rage 1, son heaume se fend et elle ne suit plus que l'ombre du Veilleur.
