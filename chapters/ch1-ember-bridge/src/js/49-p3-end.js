@@ -143,17 +143,18 @@ function scene(c,t){
  if(t>PIERRE_T+1.5)anneau(c,k.loin);
  /* une fois figé, un glas : l'onde reste autour de la cloche, rien ne part vers le Colosse ; les tours voisines s'éclairent à chaque écho */
  {const g=t-GLAS;if(g>0&&g<2.4)for(let i=0;i<4;i++){const v=(g-i*.28)/1.4;if(v>0&&v<1){c.strokeStyle='rgba(255,226,150,'+.6*(1-v)+')';c.lineWidth=11*(1-v)+2;c.beginPath();c.arc(BELL[0],BELL[1]+60,46+v*250,0,TAU);c.stroke()}}}
- [[74,260],[884,272],[196,302],[596,334]].forEach(([x,y],i)=>{const q=choc(t,GLAS+FIN.echo[0]+i*FIN.echo[1],.9,.25);if(t>GLAS+FIN.echo[0]+i*FIN.echo[1]&&q>0)glow(c,x,y+DY3,70,'255,214,130',.8*q)});
+ FENETRES.forEach(({x,y,k},i)=>{const q=choc(t,GLAS+FIN.echo[0]+i*FIN.echo[1],.9,.25);if(t>GLAS+FIN.echo[0]+i*FIN.echo[1]&&q>0)glow(c,x,y,70*k/.66,'255,214,130',.8*q)});
  c.restore();air(c,t);
  const ecl=t>T_F&&t<T_F+.07?.42:t>T_F+.2&&t<T_F+.25?.25:0;if(ecl&&!reduce)rect(c,0,0,960,540,'rgba(228,234,255,'+ecl+')');
  [JET,...COUPE,COUP,CHUTE+.55].forEach(T=>{const v=t-T;if(v>0&&v<.18)rect(c,0,0,960,540,'rgba(255,255,255,'+.35*FL_*(1-v/.18)+')')})}
 
 /* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
-const FLECHES=[[74,226,9],[884,238,10],[196,268,6],[596,300,5]];
+/* fenêtres des tours du décor (celles de BEL3 : DK.T.p3.tours), au droit de la baie : x, y, échelle ; la lueur s'y pose, jamais à la pointe */
+const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k+DY3}));
 function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
  BEL3.plans(c);
- FLECHES.forEach(([x,top,w])=>{rect(c,x-w*.3,top+27+DY3,w*.6,w,'#241a38');rect(c,x-w*1.2,top+22+DY3,w*2.4,24,'rgba(55,42,82,.75)')});
- FLECHES.forEach(([x,top,w],i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const y=top+34+DY3;glow(c,x,y,20+w*9,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);rect(c,x-w*.3,top+28+DY3,w*.6,w,'#fff3c8')});
+ FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k+DY3,8.4*k,26*k,'#3a2c5c'));
+ FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,20+w*9,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);rect(c,x-3.5*k,y-7.5*k,7*k,15*k,'#fff3c8')});
  mist(c,388,40,'206,168,204',.5,((reduce?0:t)*.012)%1,DY3);mist(c,424,44,'178,150,196',.65,1-((reduce?0:t)*.016)%1,DY3);
  c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);
  /* le Phare Noyé : silhouette éteinte, les pieds dans la brume */
@@ -198,7 +199,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  c.save();c.translate(LUNE[0],LUNE[1]);c.rotate(tm*.012);for(let i=0;i<9;i++){c.rotate(TAU/9);poly(c,[[0,0],[760,-34],[760,34]],'rgba(236,214,244,.045)')}c.restore();
  /* chaînes de crêtes, Flèches allumées, Phare Noyé muet, mer de nuages */
  ridge(c,388,30,3,'#5e4066');
- [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{LB.da.fleche(c,x,470,top-w*2.4,'#2b2048');glow(c,x,top+24,22+w*5,'255,214,130',.85)});
+ [[78,262,8],[168,306,5],[356,338,4],[884,276,9]].forEach(([x,top,w])=>{LB.da.fleche(c,x,470,top-w*2.4,'#2b2048');glow(c,x,470-116.5*(470-top+w*2.4)/186,22+w*5,'255,214,130',.85)});
  path(c,'M416 440L421 360H431L436 440Z M418 360h16v-14h-16Z M416 346L426 335L436 346Z','#221a3c');
  mist(c,404,46,'214,170,200',.55,(tm*.014)%1,0);mist(c,440,40,'150,120,180',.7,1-(tm*.019)%1,0);
  ridge(c,452,12,11,'#171030');
