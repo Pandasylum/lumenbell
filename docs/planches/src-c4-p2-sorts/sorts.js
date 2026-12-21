@@ -23,7 +23,7 @@ const PO={rest:{H:[-20,-190],A:1.57},thW:{H:[14,-232],A:2.62,helm:-.04},thE:{H:[
   over:{H:[-28,-258],A:-.62,helm:.07},slam:{H:[-90,-186],A:2.73,helm:-.08},
   lift:{H:[-26,-238],A:1.57,helm:.04},stab:{H:[-20,-172],A:1.57,helm:-.07},
   aim:{H:[-58,-206],A:2.22,helm:-.05},salute:{H:[-36,-238],A:-1.57,helm:.05},cmd:{H:[-52,-232],A:-1.95,helm:-.04},
-  recoil:{H:[-50,-206],A:1.9,helm:.14}};
+  recoil:{H:[-50,-206],A:1.9,helm:.14},bowed:{H:[-20,-190],A:1.57,helm:.24},wake:{H:[-20,-190],A:1.57,helm:-.05},wrench:{H:[-30,-262],A:1.62,helm:.02}};
 const paneAt=deg=>PANES.findIndex(p=>p.ring===2&&Math.abs(Math.cos(p.a)-Math.cos(deg*Math.PI/180))<.02&&Math.abs(Math.sin(p.a)-Math.sin(deg*Math.PI/180))<.02);
 /* estoc vers une vitre : la pointe finit au cœur de la vitre */
 function aimAt(P){const B=[566,196],d=Math.hypot(B[0]-P[0],B[1]-P[1]),hs=[P[0]+(B[0]-P[0])/d*236,P[1]+(B[1]-P[1])/d*236],A=Math.atan2(P[1]-hs[1],P[0]-hs[0]);
@@ -36,6 +36,7 @@ function pose(keys,t,TT){let i=1;while(i<keys.length-1&&keys[i][0]<t)i++;const k
   return{H:[lerp(a.H[0],b.H[0],u)+Math.sin(TT*.9)*1.4,lerp(a.H[1],b.H[1],u)+Math.sin(TT*1.3)*2],A:lerpA(a.A,b.A,u,k1[3])+Math.sin(TT*.8)*.008,helm:lerp(g(a,'helm',0),g(b,'helm',0),u)+Math.sin(TT*.6)*.018}}
 function buildKeys(sg){const L=[[0,'rest']],add=(t,p,cv,dir)=>{if(t>L[L.length-1][0])L.push([t,p,cv,dir])},hold=t=>{const p=L[L.length-1];if(t>p[0])L.push([t,p[1]])};
   if(sg.script==='rage1'){add(.5,'rest');add(1.2,'salute',1)}
+  if(sg.script==='entree'){const E=ENT;L[0]=[0,'bowed'];add(E.stop+.3,'bowed');add(E.stop+1.3,'wake',1);add(E.pull-.5,'wake');add(E.pull-.12,'stab',1);add(E.pull+.12,'wrench',2);add(E.pull+.8,'wrench');add(E.pull+1.6,'aim',1);add(E.pull+2.9,'aim');add(E.pull+4.0,'rest',1);add(sg.len+1,'rest');return L}
   for(const b of sg.beats){const T=b.t;
     if(b.k==='estoc'){hold(T-.95);add(T-.22,'thW',1);add(T,'thE',2);add(T+.25,'thE')}
     else if(b.k==='ras'){hold(T-.8);add(T-.2,'lowB',1);add(T,'low',2);add(T+.3,'low')}
@@ -70,7 +71,10 @@ const NOTE={
   ultime:"<b>Ultime · La salle se fend</b> (dernier PV). Six temps : tenir (le givre s'étale en grande flaque autour du Veilleur, la taille géante tombe), sauter, relâcher (ombre happée par le vortex), bloquer, leurre (un éclat s'allume, on ne fait rien), bloquer. Les murs se fendent à chaque temps. <b>Contre final</b> : la foudre de la lanterne brise l'armure, ses pièces restent au sol. En Facile : tenir, relâcher, bloquer.",
   renvoi:"<b>Éclat renvoyé · Difficile seulement.</b> Après un vrai coup bloqué, un morceau de givre saute dans la vitre voisine (partie 1) ou sur un éclat au sol (partie 2) : il blanchit, puis le coup repart de côté, on bloque. Dernier temps de la figure, jamais avec un leurre."
 };
+/* entrée : le Veilleur arrive, l'armure semble une statue de plus ; elle relève le heaume, arrache sa lame à la glace, son ombre file jusqu'à lui */
+const ENT={walk:[0,3.2,-70],stop:3.2,pull:5.6,guard:[7.0,8.6]};
 const PLANS=[
+  {id:'entree',g:'Entrée',label:'Entrée de la Sentinelle',note:"<b>Entrée, sans arrêt du jeu.</b> Le Veilleur entre ; ses reflets s'allument un à un dans la rosace. L'armure a l'air d'une statue gelée de plus, heaume baissé, un lambeau de cape bleue aux épaules (carton n° 19 : « Devant la porte des archives, une armure de Veilleur est soudée au sol par le gel. Un lambeau de cape bleue pend encore à ses épaules. »). Quand il s'arrête, le heaume se relève, l'armure arrache sa lame à la glace et la pointe vers lui : l'ombre de la lame file jusqu'à ses pieds, le premier signe du combat. Le Veilleur lève sa lanterne, même cadre et mêmes places que le combat.",segs:()=>[fig({part:1,script:'entree',len:11})]},
   {id:'p1-estoc',g:'Partie 1',label:'Estoc croisé',note:NOTE.estoc,segs:()=>[F.estoc(1)]},
   {id:'p1-leurre',g:'Partie 1',label:'Leurre et vrai',note:NOTE.leurre,segs:()=>[F.leurre(1)]},
   {id:'p1-erreur',g:'Partie 1',label:'Appui sur un reflet',note:NOTE.erreur,segs:()=>[fig({part:1,press:1.55,beats:[{k:'leurre',t:2.0,pane:paneAt(-165)}],len:4.8})]},
@@ -251,15 +255,40 @@ function amberWave(c,O,u,al){if(u<=0||al<=0)return;const R=MOUND[0]-40-O[0],rx=1
   const r=rn(7);for(let i=0;i<10;i++){const an=(r()-.5)*2,q=rx-r()*50;c.fillStyle='rgba(255,226,150,'+(al*(.5+r()*.5))+')';c.fillRect(O[0]+Math.cos(an)*q,O[1]+Math.sin(an)*q*.16-r()*10*u,3,3)}}
 
 /* ---------- armure brisée (contre final) : les pièces tombent et restent au sol ---------- */
-const PIECES=[[-140,-360,140,96,-150,-260,-7,GY-18],[-30,-330,200,70,120,-200,5,GY-12],[-90,-264,150,80,-60,-120,-3,GY-22],[-80,-188,140,62,40,-60,2.4,GY-14],[-300,-230,220,90,-120,-90,-2.2,GY-8]];
-function brokenArmor(c,u){/* jambes et glace : restent debout, soudées */
-  c.save();c.beginPath();c.rect(SX-200,GY-126,400,140);c.clip();c.drawImage(LIVE,SX-SIL.ox,GY-SIL.oy);c.restore();
-  PIECES.forEach((p,i)=>{const d=Math.max(0,u-i*.05),cx=SX+p[0]+p[2]/2,cy=GY+p[1]+p[3]/2,tl=(-p[5]+Math.sqrt(p[5]*p[5]+2*GRAV*Math.max(1,p[7]-cy)))/GRAV,dd=Math.min(d,tl),
-    x=cx+p[4]*dd,y=cy+p[5]*dd+.5*GRAV*dd*dd,rot=p[6]*dd*(d>=tl?1:1);
-    c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.rect(-p[2]/2,-p[3]/2,p[2],p[3]);c.clip();c.drawImage(LIVE,SX-SIL.ox-cx,GY-SIL.oy-cy);c.restore()})}
+/* Chaque pièce est une vraie pièce du harnois (calques de la Sentinelle), jamais une découpe : heaume fendu, épaulières, canons de bras, gantelets, cuirasse, épée.
+   La taille est le joint de la ceinture : les jambes restent debout, soudées par la glace, et l'armure s'ouvre sur du vide.
+   [dessin (pivot en 0,0), départ x, y (repère : pieds de l'armure), vitesse x, y, sol y, angle de départ, angle posé, retard] */
+const limbP=(L,k)=>c=>{if(k==='u')drawLimb(c,L.upper,[-UA/2,0],0);else{drawLimb(c,L.fore,[-FA/2,0],0);fist(c,L,[FA/2+4,0],0)}};
+const PIECES=[
+  [c=>{c.drawImage(SENT.fpaul,-SB.ox-44,-SB.oy+252,SB.w,SB.h)},44,-252,190,-260,-15,0,1.15,.04],
+  [c=>limbP(SENT.far,'u')(c),42,-222,130,-90,-9,1.4,-.2,.06],
+  [c=>limbP(SENT.far,'f')(c),20,-198,236,-210,-9,2.4,3.3,.08],
+  [c=>{c.save();c.beginPath();c.rect(-110,-70,220,116);c.clip();c.drawImage(SENT.body,-SB.ox+10,-SB.oy+230,SB.w,SB.h);c.restore();   /* cuirasse et gorgerin : ouverte en bas, vide */
+       c.fillStyle='#04070b';c.beginPath();c.ellipse(0,45,46,7,0,0,TAU);c.fill();c.strokeStyle='rgba(206,228,244,.6)';c.lineWidth=1.4;c.beginPath();c.ellipse(0,45,46,7,0,Math.PI,TAU);c.stroke()},-10,-230,-96,-130,-40,0,-1.5,.1],
+  [c=>{c.drawImage(SENT.sword,-SW.ox,-SW.oy,SW.w,SW.h)},-50,-206,-150,-360,-7,1.9,1.9+TAU+1.3,0],
+  [c=>limbP(SENT.near,'u')(c),-82,-222,-150,-70,-9,1.7,.15,.05],
+  [c=>limbP(SENT.near,'f')(c),-66,-198,-250,-170,-9,2.2,-.25,.07],
+  [c=>{c.drawImage(SENT.paul,-SB.ox+70,-SB.oy+252,SB.w,SB.h)},-70,-252,-200,-230,-15,0,-1.0,.03],
+  [c=>{c.scale(.95,.95);c.drawImage(SENT.helm.broken,-HM.ox,-HM.oy+32,HM.w,HM.h)},-8,-312,-230,-400,-20,.14,-2.5,0]];
+function brokenArmor(c,u){c.save();c.translate(SX,GY);
+  /* les jambes et la braconnière restent debout ; la taille est ouverte */
+  c.save();c.beginPath();c.rect(-SB.ox,-186,SB.w,200);c.clip();c.drawImage(SENT.body,-SB.ox,-SB.oy,SB.w,SB.h);c.restore();
+  c.fillStyle='#04070b';c.beginPath();c.ellipse(-10,-186,47,7,0,0,TAU);c.fill();c.strokeStyle='rgba(206,228,244,.6)';c.lineWidth=1.4;c.beginPath();c.ellipse(-10,-186,47,7,0,0,Math.PI);c.stroke();
+  for(const p of PIECES){const d=Math.max(0,u-p[8]),tl=(-p[4]+Math.sqrt(p[4]*p[4]+2*GRAV*Math.max(1,p[5]-p[2])))/GRAV,dd=Math.min(d,tl),q=dd/tl,
+      /* posée : un petit rebond qui s'amortit, puis elle ne bouge plus */
+      bo=d>tl?-14*Math.abs(Math.sin((d-tl)*11))*Math.exp(-(d-tl)*7):0;
+    c.save();c.translate(p[1]+p[3]*dd+(d>tl?p[3]*.12*(1-Math.exp(-(d-tl)*5)):0),p[2]+p[4]*dd+.5*GRAV*dd*dd+bo);c.rotate(lerp(p[6],p[7],q*q*(3-2*q)));p[0](c);c.restore()}
+  c.restore()}
+
+/* lambeau de cape bleue aux épaules de l'armure (indice du carton n° 19) : derrière le harnois, il dépasse des deux côtés et entre les jambes ; l'ourlet bouge à peine */
+function capeScrap(c,TT){const s1=Math.sin(TT*.8)*3,s2=Math.sin(TT*1.1+1)*2.4;c.save();c.translate(SX,GY);
+  const pa=P2(`M-66 -268L50 -268Q70 -230 ${78+s1*.4} -190L${84+s1} -128L${72+s1} -140L${66+s2} -104L${54+s2} -122L${44+s1} -92L30 -118L${14+s2} -96L${2+s1*.6} -124L${-14+s2} -108L-22 -150L${-58+s2*.5} -168L${-78+s1*.5} -150L${-92+s1*.6} -176L-84 -220Q-80 -250 -66 -268Z`);
+  tone(c,pa,[-92,-268,180,180],{l:'#3f4f9c',b:'#2a3676',d:'#181f4c',t1:'rgba(150,170,236,.16)',t2:'rgba(6,8,24,.4)',rim:'rgba(196,214,250,.5)'},{seed:91,ang:-1.5,len:26,w:2,n:26,rw:2});
+  for(const [x,y,l] of [[78,-134,9],[58,-112,8],[40,-98,10],[8,-102,8],[-70,-158,9],[-88,-172,7]])fillP(c,PP([[x-2.4,y],[x+2.4,y],[x+s1*.2,y+l]]),'rgba(206,229,244,.85)');c.restore()}
 
 /* ---------- état du Veilleur ---------- */
 function vState(sg,t){const v={pose:'idle',k:1,opt:{},blockT:-1,dome:0,hits:[]};
+  if(sg.script==='entree'){const E=ENT;if(t<E.stop){v.pose='walk';v.opt={dx:lerp(E.walk[2]-PX,0,t/E.stop)}}else if(t>E.guard[0]&&t<E.guard[1]+.4){v.pose='raise';v.k=ez(S01(t,E.guard[0],.35))*(1-ez(S01(t,E.guard[1],.4)))}return v}
   for(const b of sg.beats){const T=b.t,g=GEST[b.k];
     if(g==='tap'&&t>T-K.block[0]&&t<T+K.block[1]){v.pose='block';v.k=S01(t,T-K.block[0],.08);v.blockT=t-(T-K.block[0])-.05}
     if(g==='saut'&&t>T-K.jump[0]&&t<T+K.jump[1]){const u=(t-(T-K.jump[0]))/(K.jump[0]+K.jump[1]);v.pose='idle';v.opt={dy:-K.jump[2]*Math.sin(Math.PI*u),rot:-.07*Math.sin(TAU*u)}}
@@ -287,12 +316,12 @@ function init(){BG=LB.cacheLayer(W,H,drawBG,{k:2});initSent();
   LAND=ROSE.sh.map(f=>({f,p:shardAt(f,99,GRAV)})).filter(L=>L.p.land).sort((a,b)=>a.p.x-b.p.x)}
 
 function render(c,sg,t,TT){
-  const part=sg.part,R1S=sg.script==='rage1',R2S=sg.script==='rage2',ULT=sg.script==='ultime',Th=sg.th,C=sg.contre;
+  const part=sg.part,R1S=sg.script==='rage1',R2S=sg.script==='rage2',ULT=sg.script==='ultime',ENS=sg.script==='entree',Th=sg.th,C=sg.contre;
   /* état de la salle */
   let split=part===2?1:0,chunkU=part===2?9:null,hfx=0,shU=part===2?99:-1,moon=part===2?1:0,crackAll=0;
   if(R1S&&t>=Th){split=1;chunkU=t-Th;hfx=1-S01(t,Th,.5);crackAll=S01(t,Th+.02,.3);shU=t-(Th+.35);moon=ez(S01(t,Th+.4,1.4))}
   const night=R2S?ez(S01(t,.3,1.6))*(1-ez(S01(t,Th+.5,1.2))):0;
-  const st=pose(sg.keys,t,TT);st.split=split;st.fx=hfx;st.chunkU=chunkU;
+  const st=pose(sg.keys,t,ENS&&t<ENT.stop+.3?0:TT);st.split=split;st.fx=hfx;st.chunkU=chunkU;
   const v=vState(sg,t);
   const broke=ULT&&t>Th+.12?t-Th-.12:-1;
   /* secousse, caméra */
@@ -300,6 +329,7 @@ function render(c,sg,t,TT){
   if(Th!=null)shake=Math.max(shake,LB.impact.shake(t-Th,C.k==='fin'?1.6:C.k==='foudre'?1.2:1));
   if(sg.press!=null)shake=Math.max(shake,5*(t>sg.press+1.43?1-S01(t,sg.press+1.43,.3):0));
   let z=1;if(Th!=null){const e=t-Th;z+=K.cam.z*(e<0?0:e<K.cam.att?e/K.cam.att:Math.exp(-(e-K.cam.att)/K.cam.dec*3.2))}
+  if(ENS){z+=.05*ez(S01(t,ENT.stop,1.6))*(1-ez(S01(t,ENT.pull+.6,1.4)));shake=Math.max(shake,6*(t>ENT.pull?1-S01(t,ENT.pull,.4):0))}
   if(R1S)z+=K.cam.rage*ez(S01(t,R1.close[0],1))*(1-ez(S01(t,R1.open[0],.6)));
   if(R2S)z+=K.cam.rage*ez(S01(t,.3,1.2))*(1-ez(S01(t,2.2,.8)));
   c.save();
@@ -319,7 +349,8 @@ function render(c,sg,t,TT){
     fillP(c,PP([[300,372],[500,372],[700,H],[40,H]]),'rgba(190,216,236,'+(.1*night)+')')}
   /* ---- ombres et signes au sol ---- */
   sentShadow(c);
-  watcherShadow(c,moon);
+  c.save();if(v.opt.dx)c.translate(v.opt.dx,0);watcherShadow(c,moon);c.restore();
+  if(ENS)bladeShadow(c,S01(t,ENT.pull+.9,.9),1-S01(t,ENT.pull+3,.8));
   if(night>0){c.save();c.globalAlpha=night;c.translate(250,412);c.scale(1+2.1*night,1+1.5*night);c.translate(-250,-412);fillP(c,SHP,INK(.6));c.restore()}
   const wo={lx:PX+60,ly:GY-140};
   const frontQ=[];   /* dessins à poser devant les personnages */
@@ -357,6 +388,7 @@ function render(c,sg,t,TT){
     for(const b of sg.beats){if(part!==1)break;
       if(b.k==='leurre'){const d=K.sign.leurre,kk=S01(t,b.t-d,d);if(t>b.t-d)o.targets.push({i:b.pane,k:t<b.t?kk:1,a:t<b.t?lerp(.4,1,kk):1-.8*S01(t,b.t,3),w:t<b.t?ez(kk):1-S01(t,b.t,.25),hole:t>=b.t?1-S01(t,b.t+.6,2):0})}
       if(b.k==='renvoi'){const t0=b.t-K.sign.renvoi,kk=S01(t,t0,K.sign.renvoi-.16);if(t>t0)o.targets.push({i:b.pane,k:kk,a:t<b.t?1:1-.8*S01(t,b.t,2),w:t<b.t-.16?ez(kk):1-S01(t,b.t-.16,.2),hole:t>b.t-.16?1-S01(t,b.t+.4,1.5):0})}}
+    if(ENS){const x=PX+(v.opt.dx||0);o.hide=PANES.map((q,i)=>1-S01(x,40+((i*5)%13)*12,60))}
     if(R1S){o.hide=PANES.map(()=>0);RING2.forEach((i,j)=>{o.hide[i]=S01(t,R1.detach[0]+j*R1.detach[2],.2)})}
     if(C&&C.k==='couronne')RING2.forEach((i,j)=>{o.lit.push([i,S01(t,C.t+.12+j*.04,.14)*(1-S01(t,Th+.15,.5))])});
     roseX(c,v.pose,v.k,TT,o)}
@@ -386,8 +418,9 @@ function render(c,sg,t,TT){
     for(const q of rf)if(!q.front)drawRefl(c,q)}
   /* ---- la Sentinelle ---- */
   let sr={helmW:[SX+NECK[0]-24,GY+NECK[1]-38]};
-  if(broke>=0){if(!LIVE._done){paintSil(LIVE,Object.assign({},st,PO.recoil,{split:1,fx:0,chunkU:9}));LIVE._done=1}brokenArmor(c,broke)}
-  else{LIVE._done=0;sr=drawSentinel(c,st);
+  if(broke>=0)brokenArmor(c,broke);
+  else{capeScrap(c,TT);sr=drawSentinel(c,st);
+    if(ENS){chips(c,MOUND[0],MOUND[1]-8,t-ENT.pull,{n:26,v:380,s:12,seed:61,floor:GY+8,life:1.1});chips(c,SX-10,GY-262,t-ENT.stop-.5,{n:12,v:90,s:5,seed:67,a0:0,da:Math.PI,floor:GY+6,life:1.2,g:700})}
     if(night>0){paintSil(LIVE,st,'#040810');c.save();c.globalAlpha=.72*night;c.drawImage(LIVE,SX-SIL.ox,GY-SIL.oy);c.restore()}
     /* givre sur la lame */
     for(const b of sg.beats){const T=b.t;
