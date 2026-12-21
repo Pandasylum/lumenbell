@@ -4358,16 +4358,17 @@ return{shark,spine,BOSS_T};
 /* ---------- planche C4 · scène du menu (Frostbound) : le Veilleur seul sur la terrasse, l&#x27;ombre du Grand Blanc nage dans le ciel ----------
    Même recette que le menu du C3 (chapters/ch3-hollow-roots/src/js/61-menu-scene.js) : fond = décor du combat de la phase I (planche P1 validée)
    sans les Frères, Veilleur du jeu à sa place (x 250, pieds 410), un indice du boss sans le montrer.
-   L&#x27;indice : une ombre de requin, nette sur la lune, floue plus bas, mangée par la brume et les cimes (comme la ramure du C3 et le Colosse du C1).
+   L&#x27;indice : seul l&#x27;aileron sort, net sur la lune ; le dos se devine, flou, dans un banc de brume ; ses yeux pâles percent la brume (comme la ramure du C3 et le Colosse du C1).
    C&#x27;est la silhouette exacte du Grand Blanc de la planche P3 (shark), aileron = la plume ; seuls ses yeux pâles percent l&#x27;ombre.
    Calques calculés une seule fois (MS4_T.nf images d&#x27;un cycle de nage) ; 30 images/s au plus ; mouvement réduit : une image fixe. Aucun Math.random.
    Titre et boutons : menu commun (LB.menu), rien n&#x27;est dessiné ici. */
 const MS4_T={
   S:1.5,fps:30,fixe:9,                                       /* résolution (pixels par unité), cadence max, instant montré en mouvement réduit (s) */
-  ombre:{k:.78,y:182,col:&#x27;#0d1722&#x27;,nf:16,cyc:3.125,          /* échelle du Grand Blanc, hauteur du dos, teinte de l&#x27;ombre, images du cycle de nage, durée d&#x27;un battement (spine du P3) */
-    net:[26,84],flou:[6,.6,170],                          /* net jusqu&#x27;à net[0] sous le dos, fondu jusqu&#x27;à net[1] ; flou : rayon, opacité, fondu jusqu&#x27;à (unités du requin) */
-    tour:24,passe:[830,560],plonge:[.62,.8],remonte:[.9,1],fond:150},   /* un tour = 24 s : il traverse la lune (x de passe[0] à passe[1]), plonge sous la brume, remonte à droite */
-  yeux:{a:.85,pas:7.3,clin:.35,r:.75}                        /* yeux pâles : opacité, un clignement toutes les pas s (durée clin), taille */
+  ombre:{k:.78,y:246,col:&#x27;#0d1722&#x27;,nf:16,cyc:3.125,          /* échelle du Grand Blanc, hauteur du dos, teinte de l&#x27;ombre, images du cycle de nage, durée d&#x27;un battement (spine du P3) */
+    net:[-78,-52],flou:[9,.32,0],                         /* seul l&#x27;aileron est net (fondu de net[0] à net[1] au-dessus de l&#x27;échine) ; le dos, flou et pâle, se perd dans la brume (rayon, opacité, fondu jusqu&#x27;à) */
+    tour:30,passe:[770,690],plonge:[.7,.84],remonte:[.9,1],fond:120,
+    banc:[[236,30,.6,4,12],[262,34,.75,-3,13],[290,30,.7,5,14]]}   /* banc de brume devant lui, sur le bas de la lune : y, hauteur, opacité, dérive, graine (LB.da.mist) */,   /* un tour = 24 s : il traverse la lune (x de passe[0] à passe[1]), plonge sous la brume, remonte à droite */
+  yeux:{a:1,pas:7.3,clin:.35,r:.9}                        /* yeux pâles : opacité, un clignement toutes les pas s (durée clin), taille */
 };
 const MSC4=(()=&gt;{
   const S=MS4_T.S,O=MS4_T.ombre,CW=Math.round(W*S),CH=Math.round(H*S),cv=document.getElementById(&#x27;mScene&#x27;);
@@ -4384,7 +4385,8 @@ const MSC4=(()=&gt;{
     const mask=(cv2,y0,y1)=&gt;{const m=cv2.getContext(&#x27;2d&#x27;);m.globalCompositeOperation=&#x27;destination-in&#x27;;const g=m.createLinearGradient(0,(OY+y0)*k,0,(OY+y1)*k);g.addColorStop(0,&#x27;#000&#x27;);g.addColorStop(1,&#x27;rgba(0,0,0,0)&#x27;);m.fillStyle=g;m.fillRect(0,0,FW*k,FH*k);return cv2};
     const fl=LB.da.mk(FW*k,FH*k),f=fl.getContext(&#x27;2d&#x27;);f.filter=&#x27;blur(&#x27;+(O.flou[0]*k)+&#x27;px)&#x27;;f.drawImage(sh,0,0);f.filter=&#x27;none&#x27;;
     o.globalAlpha=O.flou[1];o.drawImage(mask(fl,O.net[0],O.flou[2]),0,0);o.globalAlpha=1;
-    const net=LB.da.mk(FW*k,FH*k);net.getContext(&#x27;2d&#x27;).drawImage(sh,0,0);o.drawImage(mask(net,O.net[0],O.net[1]),0,0);
+    const net=LB.da.mk(FW*k,FH*k),nx=net.getContext(&#x27;2d&#x27;);nx.drawImage(sh,0,0);nx.clearRect((OX+SL*.2)*k,0,FW*k,FH*k);   /* net : l&#x27;aileron seul, pas la queue */
+    o.drawImage(mask(net,O.net[0],O.net[1]),0,0);
     return out}
   function calculer(){frames=[];for(let i=0;i&lt;O.nf;i++)frames.push(frame(i/O.nf*O.cyc))}
   /* position dans le tour : traverse la lune vers la gauche, plonge, repart à droite sous la brume, remonte */
@@ -4395,14 +4397,17 @@ const MSC4=(()=&gt;{
   function requin(c,t){if(!frames)calculer();const p=place(t),n=O.nf,f=((t/O.cyc)%1+1)%1*n,i=Math.floor(f)%n,j=(i+1)%n,w=f-Math.floor(f),k=O.k;
     c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(k,k);c.translate(-OX,-OY);
     c.drawImage(frames[i],0,0,FW,FH);c.globalAlpha=w;c.drawImage(frames[j],0,0,FW,FH);c.globalAlpha=1;
+    c.restore()}
+  /* les yeux, dessinés après le banc de brume : ils la percent */
+  function yeux(c,t){const p=place(t),n=O.nf,f=((t/O.cyc)%1+1)%1*n,k=O.k;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(k,k);c.translate(-OX,-OY);
     /* les yeux du Grand Blanc (rangée pâle de la planche P3) : seuls points clairs, clignent lentement */
     const Y=MS4_T.yeux,b=t%Y.pas,op=Y.a*(b&lt;Y.clin?1-Math.sin(b/Y.clin*Math.PI):1)*cl(1-(p.y-O.y)/60);
     if(op&gt;.02){const ph=f/n*O.cyc;c.fillStyle=&#x27;rgba(214,232,244,&#x27;+op+&#x27;)&#x27;;
       P3.BOSS_T.shark.eyes.forEach(([u,dy,s0])=&gt;{const ex=OX-SL*.45+u*SL,ey=OY+P3.spine(u,ph)+dy;c.beginPath();c.ellipse(ex,ey,s0*Y.r,s0*Y.r*.55,-.3,0,Math.PI*2);c.fill()})}
     c.restore()}
   /* décor de la phase I (planche P1), dans son ordre, l&#x27;ombre glissée entre le ciel et les nuages de lune */
-  function image(t){const Q=P1;c.setTransform(S,0,0,S,0,0);
-    c.drawImage(Q.L.sky,0,0,W,H);requin(c,t);Q.moonClouds(c,t);
+  function image(t){const Q=P1,O=MS4_T.ombre;c.setTransform(S,0,0,S,0,0);
+    c.drawImage(Q.L.sky,0,0,W,H);requin(c,t);O.banc.forEach(([y,h,a,v,g])=&gt;D.mist(c,y,h,&#x27;150,170,192&#x27;,a,t*v,g));yeux(c,t);Q.moonClouds(c,t);
     c.globalAlpha=.75;c.drawImage(Q.L.far,-60,0,1300,H);c.globalAlpha=1;
     Q.mist(c,t,0,0);Q.midPlane(c,t,0);c.drawImage(Q.L.deck,0,0,W,H);Q.floorP(c,0);Q.balVolume(c,0);
     Q.POSTS.forEach((px,i)=&gt;{if(px&lt;W+60)Q.lampPost(c,px,t,i)});Q.gusts(c,t,0);
@@ -4424,8 +4429,8 @@ LB.menu.mount(CHAPTER,{onDiff:()=&gt;{},onIntro:()=&gt;{},onOutro:()=&gt;{},onRe
 &lt;/html&gt;
 "></iframe></div>
 <ul>
-<li><b>L'indice</b> : l'ombre du Grand Blanc nage dans le ciel, devant la lune. C'est sa silhouette exacte (planche P3), aileron = la plume du Scribe. Nette sur la lune, floue plus bas, mangée par la brume et les cimes, comme la ramure du C3. Seuls ses yeux pâles percent l'ombre ; ils clignent lentement.</li>
-<li><b>Vivant</b> : il traverse la lune vers la gauche, plonge sous la brume, revient par la droite (un tour = 24 s) ; il ondule en nageant. Réverbères qui se balancent, rafales, neige, brume du décor P1.</li>
+<li><b>L'indice</b> (v2) : comme la ramure du C3 et le Colosse du C1, on ne voit pas la bête. Seul l'aileron sort, net et sombre sur la lune ; le dos se devine, flou, dans un banc de brume ; la rangée d'yeux pâles du Grand Blanc perce la brume et cligne lentement. L'aileron a le dessin de la plume du Scribe.</li>
+<li><b>Vivant</b> : l'aileron glisse lentement devant la lune, s'enfonce dans la brume, revient (un tour = 30 s) ; le banc de brume dérive. Réverbères qui se balancent, rafales, neige du décor P1.</li>
 <li><b>Couleurs du cadre</b> (boutons, langues, ▶ Intro) : bleu de givre du C4 (<b>#9fd2f0</b>, celle de LB.title à l'intro), au lieu du vert du C3. Nom de l'Épreuve proposé : « Épreuve du givre » / « Trial by Frost » (texte à valider).</li>
 </ul>
 <h2>2 · Intro, plan 4 : le bout des glaces</h2>
