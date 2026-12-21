@@ -336,5 +336,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, intro et outro repeintes : le Phare éteint se découpe devant la lune, l'aube réchauffe l'épave de l'Ancien, la cloche gravée se révèle à la lumière, et la vallée tremble sous ses Flèches.
 - Le Colosse est entièrement redessiné : cuir tanné, fer de forge, ailes et queue vivantes, et tout son feu coule au lieu de claquer.
 - Son geyser retourne le dallage du Clocher sur son passage, et ses blessures restent : l'épaule, puis les ailes, puis la corne.
+- Chapitre I, intro et outro repeintes : le volcan se réveille sous la lune, le Colosse se dresse derrière le pont, et l'aube se lève sur sa statue au sommet du Clocher.
+- À la fin du combat, la statue du Colosse se découpe devant une lune immense, les tours allumées au loin.
 - Chapitre III, trois nouveaux fonds : la nuit s'épaissit à chaque phase, de la lune claire au bleu froid du Bois-Sourd.
 - Son intro et son outro sont repeintes, jusqu'au retour de l'aube.
