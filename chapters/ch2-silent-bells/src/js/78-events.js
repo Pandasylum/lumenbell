@@ -12,6 +12,7 @@ $('skip').addEventListener('click',skip);
    for all; P / Escape pause; R retry; Enter / Space on a card, the pause and the menu (Normal). This chapter's phase cinematics
    (S.mode 'cine') take every key: Enter / Escape skip (the prologue and the epilogue are LB.cine's). */
 function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();S.d.trial?startRun(S.dk,true):retryPhase()}
+LB.wardFx.hold=true;   /* tenir existe : le liseré se charge (28-ui.js) */
 LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
   skip:e=>{if(S.mode!=='cine')return false;const k=e.key;if(k==='Enter'||k==='Escape'){e.preventDefault();skip()}else if(LB.input.ACT.includes(k))e.preventDefault();return true}});
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});

@@ -1369,6 +1369,13 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
+ '@property --wc{syntax:"<number>";inherits:false;initial-value:0}\n'+
+ '.ward{--wc:0;transition:--wc var(--wcT,.25s) linear}\n'+
+ '.ward.fx-h::before{background:conic-gradient(from -90deg,var(--ward) 0,var(--ward) calc(var(--wc)*1turn),color-mix(in srgb,var(--ward) calc(100% - var(--wc)*55%),var(--night)) 0)}\n'+
+ '.ward.fx-hold{--wc:1}\n'+
+ '.ward.fx-tap{animation:wardTap var(--tapT,.6s) cubic-bezier(.2,.7,.2,1)}\n@keyframes wardTap{0%{transform:scale(.94);filter:none}22%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:none;filter:none}}\n'+
+ '.ward.fx-rel{animation:wardRel var(--relT,.5s) cubic-bezier(.3,.6,.3,1)}\n@keyframes wardRel{0%{transform:scale(1);filter:brightness(1.6)}30%{transform:scale(.9);filter:brightness(1.3)}65%{transform:scale(1.06);filter:none}100%{transform:none}}\n'+
+ '@media (prefers-reduced-motion:reduce){.ward.fx-tap,.ward.fx-rel{animation:none}}\n'+
  'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
@@ -1405,7 +1412,7 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html .top #phases{position:fixed;left:50%;top:'+T.phTop+'px;transform:translateX(-50%)}\n'+
  'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:calc(max('+T.menuR+'px,'+sr+') + '+T.gearW+'px)}\n'+
  'html .top #gearMenu{position:fixed;top:'+T.phTop+'px;right:max(6px,'+sr+')}\n'+
- 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s}\n'+
+ 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s,--wc var(--wcT,.25s) linear}\n'+
  'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
  'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
  'html .controls>.ward.hint{animation:wardHint .9s steps(1,end) infinite}\n@keyframes wardHint{0%,100%{filter:none}20%{filter:brightness(1.7)}35%{filter:none}55%{filter:brightness(1.45)}70%{filter:none}}   /* scintille : le bouton Bloquer à la leçon du premier bloquer */\n'+
@@ -1705,10 +1712,27 @@ LB.menu=(()=>{
   return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
 
+LB.WARD_FX={tap:.6,rel:.5,charge:.25,delay:.12};   
+LB.wardFx=(()=>{
+  let t=0,tm=0,on=false,bound=false;const el=()=>document.getElementById('ward'),T=LB.WARD_FX;
+  const play=(c,v)=>{const e=el();if(!e)return;e.style.setProperty(v,(T[c==='fx-tap'?'tap':'rel'])+'s');e.classList.remove('fx-tap','fx-rel');void e.offsetWidth;e.classList.add(c)};
+  const down=()=>{const e=el();if(!e||!fx.hold||on)return;on=true;t=performance.now();e.style.setProperty('--wcT',(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:T.charge)+'s');clearTimeout(tm);tm=setTimeout(()=>{if(on)e.classList.add('fx-hold')},T.delay*1000)};
+  const up=()=>{const e=el();if(!e||!on)return;on=false;clearTimeout(tm);const charged=e.classList.contains('fx-hold')&&performance.now()-t>=(T.delay+(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:T.charge))*1000;e.classList.remove('fx-hold');if(charged)play('fx-rel','--relT')};
+  const fx={hold:false,
+    bind(){if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'];
+      e.classList.toggle('fx-h',!!fx.hold);
+      document.addEventListener('pointerdown',ev=>{if(ev.target&&(ev.target.id==='ward'||ev.target.id==='c'))down()},true);
+      for(const n of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(n,up,true);
+      window.addEventListener('blur',up);window.addEventListener('keydown',ev=>{if(!ev.repeat&&ACT.includes(ev.key))down()});window.addEventListener('keyup',ev=>{if(ACT.includes(ev.key))up()})},
+    setHold(v){fx.hold=!!v;const e=el();if(e)e.classList.toggle('fx-h',fx.hold);if(!fx.hold){on=false;if(e)e.classList.remove('fx-hold')}},
+    tap(){play('fx-tap','--tapT')}};
+  return fx})();
+
 LB.input=(()=>{
   const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'];let h={},bound=false;
   function bind(hh){h=hh;if(bound)return;bound=true;
     const cv=document.getElementById('c'),ward=document.getElementById('ward'),rel=()=>{if(h.release)h.release()};
+    if(LB.wardFx)LB.wardFx.bind();
     for(const t of [cv,ward]){if(!t)continue;
       t.addEventListener('pointerdown',e=>{e.preventDefault();try{t.setPointerCapture(e.pointerId)}catch(x){}if(h.press)h.press()});
       t.addEventListener('pointerup',rel);t.addEventListener('pointercancel',rel);t.addEventListener('lostpointercapture',rel)}
@@ -1757,7 +1781,7 @@ LB.hud={
   set(o){const s=(id,v)=>{if(v==null)return;const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
     const nm=(id,sel,v)=>{if(v==null)return;if(document.getElementById(id))return s(id,v);const t=(document.querySelector(sel)||{}).firstChild;if(t&&t.nodeType===3&&t.textContent!==v+' ')t.textContent=v+' '};
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);s('ward',o.ward)},
-  track(n,o){o=o||{};const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
+  track(n,o){o=o||{};if(LB.wardFx&&LB.hud._ph!=null&&LB.hud._ph!==n)LB.wardFx.tap();LB.hud._ph=n;const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
       if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
 };
@@ -6316,6 +6340,7 @@ const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
 function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));LB.still.reset()}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
+LB.wardFx.hold=true;   
 LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey});
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});

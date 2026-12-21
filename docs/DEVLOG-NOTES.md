@@ -306,3 +306,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Tuto du premier bloquer : ellipse du bouclier en pointillés devant le Veilleur (LB.drawBlockHint) et bouton Bloquer qui scintille, sans texte, pendant que le premier coup attend.
 - C1 Clocher : la cape du Veilleur passe maintenant derrière le fanal du premier plan (il est plus près que lui).
 - C1 : le décor ou le Colosse ne reste plus noir/en morceaux si le navigateur manque de mémoire graphique : le jeu refait les calques tout seul, et la phase III pèse moins lourd.
+- Le bouton d'action a trois états : un clic sec à chaque changement de phase, le liseré qui se charge quand tu tiens (C2, C3), la charge qui se vide en douceur quand tu relâches.
