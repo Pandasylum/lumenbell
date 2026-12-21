@@ -6,7 +6,7 @@ La liste par type de changement est dans `AGENTS.md` (section Tests) : une seule
 
 ## CI
 
-Rien sur push main ni sur PR brouillon (la CI part à la mise en prêt). PR de docs seules : rien. PR non brouillon : smoke + un job pour les périmètres touchés. Lancement manuel avec raison pour tests lourds, périmètres au choix (shared, ch1, ch2, ch3, hub). Android : tag v* ou manuel. timeout-minutes sur chaque job. Budget GitHub 0 $, alerte, Usage vérifié chaque semaine.
+Rien sur push main ni sur PR brouillon (la CI part à la mise en prêt). PR de docs seules : rien. PR non brouillon : le site est vérifié, puis les groupes touchés tournent en parallèle (`tests/plan.js`, seule liste). Lancement manuel avec raison, cibles au choix (shared pour tout, ch1, ch2, ch3, hub, ou un test). Android : tag v* ou manuel. timeout-minutes sur chaque job. Budget GitHub 0 $, alerte, Usage vérifié chaque semaine.
 
 ## PROMPT CLAUDE CODE
 

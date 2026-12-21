@@ -2683,7 +2683,7 @@ const SP={p1:{
   luc:{easy:{s:[1.35,1.8],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.05,4.95]}},
   bois:{easy:[['b',1.8],['h',2.25,3.15]],normal:[['b',1.8],['h',2.25,3.15],['b',3.6]],hard:[['b',1.8],['h',2.25,3.15],['b',3.6]]},
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25,2.7],big:3.6}},
+  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25,2.7],big:3.6},hard:{w:[1.35,1.8,2.25],big:3.15}},
   brameFrom:{easy:1.2,normal:1.35,hard:1.35},   
   pool:['luc','bois','chg','brame'],
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   
@@ -6185,7 +6185,8 @@ function down(){
   if(!LB.hero.press(S.pl,'block',gt))return;
   S.held=true;S.pressT=gt;S.pl.used=false}
 function up(){
-  $('ward').classList.remove('down');LB.hero.release(S.pl);
+  $('ward').classList.remove('down');if(!S.pl)return;   
+  LB.hero.release(S.pl);
   const was=S.held;S.held=false;
   if(S.tired){S.tired=false;return}
   if(was&&S.mode==='play'&&!S.paused)releaseEvent(gt-S.pressT)}

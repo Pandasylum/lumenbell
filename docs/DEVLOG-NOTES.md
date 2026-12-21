@@ -325,3 +325,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
 - Fonderie refaite : une cathédrale de feu, où seule la brèche du pont effondré laisse tomber un peu de nuit sur le Veilleur.
 - Clocher refait : la lune éclaire la terrasse enneigée dalle par dalle ; au loin, les tours restent éteintes jusqu'au final, où leurs fenêtres s'allument une à une.
+- C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
