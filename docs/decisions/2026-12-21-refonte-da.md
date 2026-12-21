@@ -21,6 +21,8 @@ Décision de Kevin : « refonte totale de tout le jeu […] vivant, beau, lumine
    - Planche avant/après validée par Kevin avant de coder un demi-tour, à commencer par celui du Colosse.
    - La lumière ne tourne pas avec lui : le liseré reste du côté de la source, les faces passent de l'ombre au clair. Les pieds pivotent au sol, l'ombre suit.
    - Un seul pivot commun dans `shared/`, à créer au premier lot qui tourne quelqu'un (lot 2). À reprendre : le Colosse au C1 P3 (`col3Tourn`, `46-p3-boss.js`, aujourd'hui écrasé), les Frères du C4 P1, le Veilleur du Hub (`face`, `10-hub.js`, aujourd'hui retourné d'un coup).
+8. **Le nouveau Veilleur est le niveau minimal** pour tout : boss, petits ennemis, décors, sorts, contres, cinématiques (Kevin, 21 déc.). Même finesse de dessin, corps articulé, matières lisibles, tissus et pièces qui vivent. Un boss qui ne tient pas à côté de lui est redessiné en entier. Constat : le Colosse ne le tient pas encore (jambes d'un bloc, bras en tubes, queue en aplats, ailes rigides), redessin à faire en planche.
+9. **Rendu : canvas 2D gardé**, pas de WebGL (essai sur le Redmi de Kevin, 21 déc. : P1 à 98 images par seconde, environ 8 ms par image en 1440 × 810, avec l'ancien Veilleur). Lumière, feu et brume restent dans les fonctions communes de `shared/`.
 
 ## Contrôles mobiles (dans le rapport de chaque lot)
 - Temps par image avant et après, mêmes conditions, dont le mode économe (`LB.lowMem`) : il doit continuer à alléger le nouveau rendu.
