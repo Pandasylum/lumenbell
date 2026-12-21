@@ -370,6 +370,13 @@ LB.WATCHER_REST={hand:[46,-66],staff:[[34,0],[60,-140]],sa:-1.39};
     }
     c.restore();
   };
+  /* incitation du premier bloquer (planche docs/planches/tuto-bloquer.html) : l'ellipse du bouclier en pointillés devant le Veilleur, qui bat doucement ; aucun texte.
+     x, y = ses pieds ; time = horloge en s. Même gabarit que LB.drawBlock, aplat et liseré (aucun halo). */
+  LB.drawBlockHint=(c,x,y,time)=>{
+    const k=.5+.5*Math.sin(time*5.2),cx=x+82,cy=y-76,rx=34,ry=92;
+    c.save();c.globalAlpha=.55+.35*k;c.fillStyle='rgba(111,211,255,'+(.07+.07*k)+')';c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.fill();
+    c.strokeStyle='#cdeeff';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.stroke();c.restore();
+  };
   /* couleur du verre selon l'état du Veilleur (LB.hero) : rouge pendant un appui refusé, allumée, en récupération, au repos */
   LB.watcherLanternCol=(p,lit)=>p&&p.deny>0?LB.DENY_COL:lit?W.lantern.lit:p&&p.s==='recover'?W.lantern.recover:W.lantern.idle;
   /* lanterne simple des cinématiques lointaines : x, y = centre, s = échelle, g = intensité du halo (même forme, aplats) */
