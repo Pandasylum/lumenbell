@@ -615,10 +615,61 @@ jobs:
           t node hub.js
           t node hub-site.js
 
+  # Calques vidés par le téléphone : tout doit revenir. Seuls les écrans touchés (shared : tous).
+  tests-calques:
+    name: Tests · calques
+    needs: changes
+    # Périmètre non demandé ou brouillon : le job ne démarre pas.
+    if: needs.changes.outputs.scopes != '' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Builds (ils alimentent la version de test)
+        run: |
+          for cfg in chapters/*/chapter.json; do
+            python3 build/build_chapter.py "$(basename "$(dirname "$cfg")")"
+          done
+          python3 build/build_site.py
+          python3 build/build_test.py
+      - name: Cache des navigateurs Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - name: Installer Playwright
+        working-directory: tests
+        run: |
+          npm ci
+          if [ "${{ steps.pw.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Calques vides puis repares
+        working-directory: tests
+        env:
+          SCOPES: ${{ needs.changes.outputs.scopes }}
+        run: |
+          IDS=""
+          case " $SCOPES " in
+            *" shared "*) ;;   # aucun argument : tous les chapitres et le hub
+            *) for s in ch1 ch2 ch3 hub; do case " $SCOPES " in *" $s "*) IDS="$IDS $s" ;; esac; done ;;
+          esac
+          node calques.js $IDS
+
   # Job final : c'est lui qui s'appelle « Tests ». Il échoue si un job amont échoue ou est annulé ; un job ignoré (périmètre non demandé) ne le fait pas échouer.
   tests:
     name: Tests
-    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2-build, tests-ch2-2, tests-ch2-2-annonces, tests-ch2-2-maquettes, tests-ch2-2-bot, tests-ch2-3, tests-ch3, tests-hub]
+    needs: [changes, tests-commun, tests-ch2-1, tests-ch2-2-build, tests-ch2-2, tests-ch2-2-annonces, tests-ch2-2-maquettes, tests-ch2-2-bot, tests-ch2-3, tests-ch3, tests-hub, tests-calques]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5

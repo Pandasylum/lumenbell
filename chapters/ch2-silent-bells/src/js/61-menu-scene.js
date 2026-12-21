@@ -117,6 +117,7 @@ const MSC2=(()=>{
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
     vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS2_T.libere*1000)}}
+  LB.mem.onLost(()=>{if(!ombre)return;ombre=veil=sp=null;if(vivant){calculer();if(!raf)image(MS2_T.fixe)}});   /* calques vidés par le navigateur : refaits */
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();

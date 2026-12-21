@@ -124,6 +124,7 @@ const MS_T={
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
     vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS_T.libere*1000)}}
+  LB.mem.onLost(()=>{if(!far)return;far=near=bandes=halo=null;if(vivant){decor();if(!raf)image(0,true)}});   /* calques vidés par le navigateur : refaits */
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();

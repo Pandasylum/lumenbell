@@ -53,7 +53,7 @@ const DYN=(()=>{
   return {chaine,vol,garde,cam,braises:()=>TF.braises(ctx)};
 })();
 function fxNuit(f){LB.fx.nuit(ctx,f,VFX.nuit)}   /* dessin commun (shared/js/23-fx-kit.js) */
-let fxBL=null; /* bords de braise, pré-rendus une fois (petit calque étiré) */
+let fxBL=null;LB.mem.onLost(()=>{fxBL=null}); /* bords de braise, pré-rendus une fois (petit calque étiré) */
 function fxBlesse(h){if(!(h>0))return;
   if(!fxBL){fxBL=document.createElement('canvas');fxBL.width=240;fxBL.height=135;const x=fxBL.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),c=VFX.blesse.rgb;
     g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.55,'rgba('+c+',.35)');g.addColorStop(1,'rgba('+c+',.95)');x.fillStyle=g;x.fillRect(0,0,240,135)}

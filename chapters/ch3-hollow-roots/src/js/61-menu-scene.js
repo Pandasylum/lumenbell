@@ -33,12 +33,12 @@ const MSC3=(()=>{
     const COL='#0c1611';
     const sil=LB.cacheLayer(W,H,s=>{s.lineCap='round';s.strokeStyle=COL;for(const{P,w}of segs)for(let i=1;i<P.length;i++){s.lineWidth=Math.max(1.4,w*(1-i/P.length*.75));s.beginPath();s.moveTo(P[i-1][0],P[i-1][1]);s.lineTo(P[i][0],P[i][1]);s.stroke()}
       s.fillStyle=COL;s.beginPath();s.moveTo(BX-27,BY-4);s.quadraticCurveTo(BX-30,BY+34,BX-11,BY+82);s.quadraticCurveTo(BX,BY+92,BX+11,BY+82);s.quadraticCurveTo(BX+30,BY+34,BX+27,BY-4);s.quadraticCurveTo(BX,BY-18,BX-27,BY-4);s.fill();
-      for(const g of[-1,1]){s.beginPath();s.moveTo(BX+g*24,BY+2);s.quadraticCurveTo(BX+g*44,BY-12,BX+g*66,BY-4);s.quadraticCurveTo(BX+g*48,BY+14,BX+g*24,BY+16);s.fill()}},{k:2});
+      for(const g of[-1,1]){s.beginPath();s.moveTo(BX+g*24,BY+2);s.quadraticCurveTo(BX+g*44,BY-12,BX+g*66,BY-4);s.quadraticCurveTo(BX+g*48,BY+14,BX+g*24,BY+16);s.fill()}},{k:2,jet:true});
     const fade=(src,blur,y0,y1,y2,y3)=>LB.cacheLayer(W,H,x=>{if(blur&&!FILTRE){x.setTransform(1,0,0,1,0,0);x.drawImage(FX3blur(src,blur*2),0,0);x.setTransform(2,0,0,2,0,0)}else{x.filter=blur?'blur('+blur+'px)':'none';x.drawImage(src,0,0,W,H);x.filter='none'}x.globalCompositeOperation='destination-in';
-      const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,'+(y0==null?1:0)+')');if(y0!=null)g.addColorStop(y0/H,'rgba(0,0,0,0)');g.addColorStop(y1/H,'#000');g.addColorStop(y2/H,'#000');g.addColorStop(y3/H,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)},{k:2});
+      const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,'+(y0==null?1:0)+')');if(y0!=null)g.addColorStop(y0/H,'rgba(0,0,0,0)');g.addColorStop(y1/H,'#000');g.addColorStop(y2/H,'#000');g.addColorStop(y3/H,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)},{k:2,jet:true});
     return MS3_T.ramure.calques.map(q=>fade(sil,...q))}
   /* les trois calques de la ramure (flou, mi-flou, net) ne bougent pas : fondus une fois en un seul, posé en une copie par image au lieu de trois */
-  function calculer(){const [a,b,d]=ramure();ram=LB.cacheLayer(W,H,x=>{x.globalAlpha=MS3_T.ramure.a;x.drawImage(a,0,0,W,H);x.globalAlpha=1;x.drawImage(b,0,0,W,H);x.drawImage(d,0,0,W,H)},{k:a.width/W,round:Math.round})}
+  function calculer(){const [a,b,d]=ramure();ram=LB.cacheLayer(W,H,x=>{x.globalAlpha=MS3_T.ramure.a;x.drawImage(a,0,0,W,H);x.globalAlpha=1;x.drawImage(b,0,0,W,H);x.drawImage(d,0,0,W,H)},{k:a.width/W,round:Math.round,jet:true})}
   function image(t,fixe){
     const R=MS3_T.ramure,Y=MS3_T.yeux,B=MS3_T.brume,T=MS3_T.troncs;
     c.setTransform(S,0,0,S,0,0);
@@ -64,6 +64,7 @@ const MSC3=(()=>{
     const ouvert=!menu.hidden&&!document.hidden;
     if(ouvert===vivant)return;
     vivant=ouvert;if(ouvert)marche();else{arret();if(!document.hidden&&!vide)vide=setTimeout(libere,MS3_T.libere*1000)}}
+  LB.mem.onLost(()=>{if(!ram)return;ram=null;if(vivant){calculer();if(!raf)image(MS3_T.fixe,true)}});   /* calques vidés par le navigateur : refaits ; mouvement réduit : l'image fixe est reposée */
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);
   maj();
