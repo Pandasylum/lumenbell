@@ -86,7 +86,8 @@
     if(ch)rect(q,x-w/2,ty,w,h,lg(q,0,by-h*.45,0,by,[[0,'rgba('+ch+',0)'],[1,'rgba('+ch+',.5)']]));c.drawImage(e,x-w/2,ty-8,w,h+12);e.width=e.height=0}
   /* baie du clocher : allumée (couleur) ou grise (éteinte) ; la lueur reste dans la baie */
   const BAIE=new Path2D('M-9 -95V-112Q-9 -122 0 -122Q9 -122 9 -112V-95Z');
-  function baie(c,x,by,ty,a,cols,halo){const s=(by-ty)/186;c.save();c.translate(x,by-8*s);c.scale(s,s);c.fillStyle='#8d8794';c.fill(BAIE);if(a>0){const o=c.globalAlpha;c.globalAlpha=o*Math.min(1,a);c.fillStyle=cols[0];c.fill(BAIE);c.fillStyle=cols[1];c.beginPath();c.ellipse(0,-105,5,8,0,0,TAU);c.fill();c.globalAlpha=o*Math.min(1,a)*.55;c.drawImage(puff(halo),-50,-133,100,50);c.globalAlpha=o}c.fillStyle='rgba(20,12,24,.85)';c.fillRect(-.9,-121,1.8,26);c.restore()}
+  /* cote : côté du liseré ; la baie se centre sur le fût sombre, que ce liseré décale */
+  function baie(c,x,by,ty,a,cols,halo,cote){const s=(by-ty)/186;c.save();c.translate(x-cote*(by-ty)*.02,by-8*s+(by-ty)*.006);c.scale(s,s);c.fillStyle='#8d8794';c.fill(BAIE);if(a>0){const o=c.globalAlpha;c.globalAlpha=o*Math.min(1,a);c.fillStyle=cols[0];c.fill(BAIE);c.fillStyle=cols[1];c.beginPath();c.ellipse(0,-105,5,8,0,0,TAU);c.fill();c.globalAlpha=o*Math.min(1,a)*.55;c.drawImage(puff(halo),-50,-133,100,50);c.globalAlpha=o}c.fillStyle='rgba(20,12,24,.85)';c.fillRect(-.9,-121,1.8,26);c.restore()}
   /* ---- plan 3 : la vallée tremble ---- */
   const VAL=[[372,340,214],[880,344,232],[560,350,180],[150,356,128],[742,372,118]];
   O[2]={cam:t=>[480,270,1.05+.04*seg(t,0,6)],L:{
@@ -100,7 +101,7 @@
         const r=rn(16);for(let i=0;i<34;i++){const x=-m+r()*(W+2*m),y=440+r()*96,h=(7+r()*10)*(.5+(y-420)/100);for(let j=0;j<7;j++)line(c,[[x+j*1.6,y],[x+j*4-7,y-h*(.5+r()*.6)]],j%3===1?'#9c6870':'#241833',1.2)}}}},
     f(c,t,G){const sh=seg(t,.4,.4)*(1-seg(t,4.4,1.4))*4,tm=G.tm,vac=i=>t<1?1:.55+.45*Math.abs(Math.sin(t*(7+i*2.3)+i)*Math.sin(t*3.1+i*2)),J=['#ffd27a','#fff3c8'],HJ='255,206,124';
       c.save();c.translate((Math.sin(t*61)+Math.sin(t*37))*sh*.5,(Math.sin(t*53)+Math.sin(t*29))*sh*.5);
-      const B_=(i,a)=>{const [x,b,ty]=VAL[i];baie(c,x,b-(i>2?22:20),ty,a,J,HJ)};
+      const B_=(i,a)=>{const [x,b,ty]=VAL[i];baie(c,x,b-(i>2?22:20),ty,a,J,HJ,x<800?1:-1)};
       G.L('ciel');G.dep(.4,()=>Q.cielVivant(G,null,[[150,420,3.2,.9,0],[262,500,2.2,.85,1]],AU_N));G.L('loin');G.dep(.6,()=>{B_(0,vac(1));B_(1,vac(4));Q.brume(G,[[340,460,40,4,.7]],BRA)});
       G.L('mi');G.dep(.8,()=>{const m=1-seg(t,2.6,.9);B_(2,(t>2.6&&t<3.5?m*Math.abs(Math.sin(t*30)):m)*vac(2));Q.brume(G,[[380,480,50,-4,.6]],'240,176,156')});
       G.L('pres');G.dep(1,()=>{B_(3,vac(0));B_(4,vac(3));Q.mouettes(G,7,470,200,260,60,5.4,'#3a2848');
@@ -130,7 +131,7 @@
         const r=rn(12);for(let i=0;i<46;i++){const x=480+(r()-.5)*760,y=486+r()*60,s=x<480?1:-1,h=9+r()*16;for(let j=0;j<5;j++){c.strokeStyle=j%2?'#0a221b':'rgba(150,176,84,.7)';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+(j-2)*h*.25,y-h*.8,x+(j-2)*h*.5+s*2,y-h*(.5+.1*j));c.stroke()}}}}},
     f(c,t,G){const tm=G.tm,faible=1-.72*seg(t,1.5,9),vac=1-.4*Math.max(0,Math.sin(t*5.3)*Math.sin(t*1.7)),a=faible*vac;G.L('ciel');G.dep(.4,()=>Q.cielVivant(G,null,[[120,420,3,.8,0]],{id:'fo',etoile:'#eef6cc',cols:['#234735','#8ea45c','rgba(12,36,32,.4)'],cols2:['#234735','#8ea45c','rgba(12,36,32,.4)']}));
       /* la lueur de la baie éclaire la brume derrière les troncs, rien d'autre */
-      G.dep(.6,()=>{c.globalAlpha=.6*a;c.drawImage(puff('214,232,120'),480-300,175,600,230);c.globalAlpha=1});G.L('r1');G.dep(.6,()=>Q.brume(G,[[366,480,46,4,.7]],'176,200,120'));G.L('tour');G.dep(.7,()=>baie(c,480,386,204,a,['#dcf07c','#fbffd8'],'214,240,130'));
+      G.dep(.6,()=>{c.globalAlpha=.6*a;c.drawImage(puff('214,232,120'),480-300,175,600,230);c.globalAlpha=1});G.L('r1');G.dep(.6,()=>Q.brume(G,[[366,480,46,4,.7]],'176,200,120'));G.L('tour');G.dep(.7,()=>baie(c,480,386,204,a,['#dcf07c','#fbffd8'],'214,240,130',1));
       G.L('r2');G.dep(.8,()=>{Q.brume(G,[[420,520,52,6,.6]],'150,180,104')});G.L('r3');
       G.dep(1,()=>{const r=rn(73);for(let i=0;i<26;i++){const x=r()*W+Math.sin(tm*.7+i)*14,y=300+r()*190+Math.cos(tm*.9+i)*8,k=.5+.5*Math.sin(tm*2.1+i*2.7);c.globalAlpha=faible*k;c.fillStyle='#e8f79a';c.beginPath();c.arc(x,y,1.5,0,TAU);c.fill();c.globalAlpha=faible*k*.3;c.drawImage(puff('214,240,130'),x-10,y-5,20,10)}c.globalAlpha=1});
       G.dep(1.2,()=>Q.brume(G,[[536,760,90,-6,.55]],'70,110,72'))}};

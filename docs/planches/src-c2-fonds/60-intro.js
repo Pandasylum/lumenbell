@@ -2,7 +2,7 @@
    La lune est derrière le Phare (comme en phase III) : elle dit où il est, il reste noir. La seule chaleur est la fenêtre du village, puis la lanterne du Veilleur. */
 (()=>{const {TAU,cl,ez,lp,rn,lg,rect,B,P,pp,poly,line,mix,ton,puff,AX}=PL,Q=PL.CINE,{seg,eio,LIS,NUIT}=Q,I=Q.PLANS.intro;
   const NC=Object.assign({},PL.NUIT_P,{pal:['#0b2530','#28545f','#8cc4b7'],toit:['#081d28','#1a434d','#62998f']}),SAB=['#0b1c2a','#355058','#a4cdbd'],BO=['#101a22','#3b4a4c','#a9bda8'],BOC=['#2c1a14','#8a5a36','#ffcf8c'],TOIT=['#0c1a26','#264856','#7fb8ac'],LI2='226,255,240';
-  const phare=(c,x,y,s,o,a0,a1,rgb)=>{const k=170*s,e=document.createElement('canvas'),z=Math.abs(c.getTransform().a);e.width=Math.ceil(2*k*z);e.height=Math.ceil(480*s*z);const q=e.getContext('2d');q.scale(z,z);q.translate(k,430*s);q.save();q.scale(s,s);PL.phare(q,o);q.restore();if(a1)PL.air(q,-k,-430*s,2*k,480*s,rgb||'120,196,186',a0,a1);c.drawImage(e,x-k,y-430*s,2*k,480*s);e.width=e.height=0};
+  const phare=(c,x,y,s,o,a0,a1,rgb)=>{const k=(o.epave?292:170)*s,e=document.createElement('canvas'),z=Math.abs(c.getTransform().a);e.width=Math.ceil(2*k*z);e.height=Math.ceil(480*s*z);const q=e.getContext('2d');q.scale(z,z);q.translate(k,430*s);q.save();q.scale(s,s);PL.phare(q,o);q.restore();if(a1)PL.air(q,-k,-430*s,2*k,480*s,rgb||'120,196,186',a0,a1);c.drawImage(e,x-k,y-430*s,2*k,480*s);e.width=e.height=0};
   /* maison de pêcheur : pignon face à nous, long pan et mur de côté pris par la lune (à droite), bardeaux rang par rang */
   function maison(c,x,b,w,h,o){o=o||{};const r=rn(Math.round(x*7+b)),d=w*.62,f=y=>y-(y-344)*.1,ch=o.chaud?1:0,ap=[x+w/2,b-h-w*.5],sd=y=>f(y);
     c.fillStyle='rgba(2,8,16,.5)';c.beginPath();c.ellipse(x+w*.45,b+2,w*1.0,7,0,0,TAU);c.fill();
@@ -60,7 +60,10 @@
   const RP=['#0a2230','#27596a','#93cdbf'];
   I[1]={cam:t=>{const k=eio(seg(t,.4,6));return[lp(480,540,k),lp(270,250,k),lp(1,1.14,k)]},L:{
       ciel:{dep:.4,k:.9,y1:470,f:(c,m)=>Q.cielNuit(c,m,384,LB_,{n:150,bancs:[[150,250,430,60,31],[900,220,360,64,23],[330,320,300,40,41]]})},
-      phare:{y0:40,b:[300,20,820,500],f:c=>{PL.recif(c,470,452,120,52,17,['#0f3240','#2c6472','#9ad4c4'],LIS,1);PL.recif(c,684,456,110,60,19,['#0f3240','#2c6472','#9ad4c4'],LIS,-1);PL.recif(c,560,470,236,72,23,RP,LIS,1);phare(c,560,410,.84,Object.assign({s:1,epave:1},NC),0,.16);
+      phare:{y0:40,b:[300,20,820,500],f:c=>{PL.recif(c,470,452,120,52,17,['#0f3240','#2c6472','#9ad4c4'],LIS,1);PL.recif(c,684,456,110,60,19,['#0f3240','#2c6472','#9ad4c4'],LIS,-1);PL.recif(c,560,470,236,72,23,RP,LIS,1);phare(c,560,410,.84,Object.assign({s:1,epave:[62,20]},NC),0,.16);
+        /* le pied est pris dans le récif : assise de blocs, puis la roche qui monte devant les deux flancs et sous la quille */
+        for(let q=0;q<2;q++){const n=9+q,w=63+q*6,y=407+q*8;for(let j=0;j<n;j++){const a0=-1.5+3*j/n,a1=-1.5+3*(j+1)/n,X=a=>560+w*Math.sin(a),Y=a=>y+5*Math.cos(a);poly(c,[[X(a0)+.6,Y(a0)],[X(a1)-.6,Y(a1)],[X(a1)-.6,Y(a1)+8],[X(a0)+.6,Y(a0)+8]],ton(NC.pal,cl(.3+.3*Math.sin((a0+a1)/2+.3)+(j*7%3)*.06-q*.06)));line(c,[[X(a0)+.6,Y(a0)],[X(a1)-.6,Y(a1)]],'rgba('+LI2+',.4)',.9)}}
+        PL.recif(c,486,446,62,44,37,RP,LIS,1,1);PL.recif(c,642,450,54,42,41,RP,LIS,1,1);PL.recif(c,722,460,74,30,29,['#0f3240','#2c6472','#9ad4c4'],LIS,-1,1);
         /* marches taillées dans le récif, de la porte à l'eau */
         for(let i=0;i<9;i++){const u=i/9,x=556-u*u*46,y=418+u*46,w=21+u*13;poly(c,[[x-w,y],[x+w,y],[x+w+2,y+5],[x-w-2,y+5]],ton(RP,.78-u*.2));poly(c,[[x-w-2,y+5],[x+w+2,y+5],[x+w+2,y+8],[x-w-2,y+8]],ton(RP,.12));line(c,[[x-w,y],[x+w,y]],'rgba('+LI2+',.7)',1)}}},
       devant:{dep:1.12,y0:400,z:1.2,f:(c,m)=>{PL.recif(c,560,494,176,44,31,RP,LIS,1);PL.recif(c,318,520,112,72,9,['#081c29','#1d4858','#7fbdb0'],LIS,1);PL.recif(c,824,512,88,54,13,['#081c29','#1d4858','#7fbdb0'],LIS,-1);PL.recif(c,-30,560,130,110,3,['#05131f','#143646','#5f9c96'],LIS,1);PL.recif(c,1004,556,120,96,7,['#05131f','#143646','#5f9c96'],LIS,-1)}}},

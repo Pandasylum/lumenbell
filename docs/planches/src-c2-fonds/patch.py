@@ -17,3 +17,5 @@ rep("c.restore();vignette(c);c.restore()}};","c.restore();vignette(c);c.restore(
 rep("free:()=>{M=null}}})();","free:()=>{M=null},X:()=>(M||(M=bati())).X}})();")
 # Phase II, entrée par la trappe : le plafond de la ciné devient celui de la cale redessinée
 rep("function plafond(){const a=LB.ailes.X,","function plafond(){if(PL.on()){ctx.save();ctx.translate(-DX,0);PL.CALE.plafond(ctx);ctx.restore();return}const a=LB.ailes.X,")
+# la fente en zigzag de la Lame de fond : le mur détruit la remplace (Après seulement)
+rep("d=L.dt,u=t-d,fis=sm_(t,2.0,.28)","d=L.dt,u=t-d,fis=PL.on()?0:sm_(t,2.0,.28)")
