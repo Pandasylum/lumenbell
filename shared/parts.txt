@@ -20,3 +20,5 @@ js/29-parfait.js
 js/30-tuto.js
 js/31-feats.js
 js/32-ailes.js
+js/33-volume.js
+js/34-menu-scene.js
