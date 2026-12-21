@@ -84,3 +84,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · Tests : plan unique (`tests/plan.js`), temps simulé sans attente, robots du C3 qui exigent la victoire, C3 lancé avec `shared/` · docs/decisions/2026-12-21-tests-plan-unique.md
 - 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
+- 2026-12-21 · Nouveau chef aux ramures (C3 phase II) : corps, masse d'égarés, entrée, sorts, contres et rage 1 redessinés ; le tas se peint en deux calques ; aucun timing changé · docs/decisions/2026-12-21-chef-ramures.md
