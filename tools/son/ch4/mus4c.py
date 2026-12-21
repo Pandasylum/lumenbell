@@ -1,5 +1,5 @@
 """C4 : P2 et P3 réécrites, écriture plus riche à chaque niveau (rythmes, basse, contre-chants, doublures) et tempo qui monte.
-Niveaux : 1 P2a · 2 P2b · 3 P3 Scribe · 4 P3 Grand Blanc · 5, 6, 7 = après rage 1, 2, 3 (boost qui reste). P1 et menu/intro/outro : mus4b.py."""
+Niveaux : 1 P2a · 2 P2b · 3 P3 Scribe · 4 P3 Grand Blanc · 5, 6, 6 = après rage 1, 2 (boost qui reste). P1 et menu/intro/outro : mus4b.py."""
 import sys, numpy as np
 sys.path.insert(0, '/opt/es/work')
 import eslib
@@ -103,9 +103,9 @@ def ladder2(L):
         melody(T, bar, f)
     return T.loop() + bed('wind/trees', T.n, .05, 1800), T.n
 
-NAMES = {1: 'p2a', 2: 'p2b', 3: 'p3-scribe', 4: 'p3-gb', 5: 'p3-gb-rage1', 6: 'p3-gb-rage2', 7: 'p3-gb-rage3'}
+NAMES = {1: 'p2a', 2: 'p2b', 3: 'p3-scribe', 4: 'p3-gb', 5: 'p3-gb-rage1', 6: 'p3-gb-rage2'}
 def render_all():
-    parts = {L: ladder2(L) for L in range(1, 8)}
+    parts = {L: ladder2(L) for L in range(1, 7)}
     mus4.P = mus4b.P = .4; ref = np.sqrt((parts[2][0] ** 2).mean()); res = {}
     for L, (x, n) in parts.items():
         x = x / ref * 10 ** (-16.0 / 20); x = np.tanh(x * 1.1) / np.tanh(1.1) * .9

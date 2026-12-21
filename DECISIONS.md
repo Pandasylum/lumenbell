@@ -283,4 +283,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-21 · Textes du C4 Frostbound validés, repris mot pour mot FR et EN (docs/textes/ch4.md, notes de mise en scène gardées) · docs/decisions/2026-12-21-c4-textes.md
 - 2026-12-21 · C4 P1 gameplay en marche continue : un bouton d'esquive, 4 sorts, rage 1, rage 2 et rappel en Difficile, ultime, 8/10/14 Frères · docs/decisions/2026-12-21-c4-p1-gameplay.md
 - 2026-12-21 · Un vortex à chaque relâcher du C3 (porteurs, villageois, marcheurs, boule, charge du cerf) : docs/decisions/2026-12-21-c3-vortex-relachers.md
-- 2026-12-21 · Musiques du C4 : thème « Givre » décliné, tempo montant, boost après chaque rage du Grand Blanc (en cours de validation) · docs/decisions/2026-12-21-c4-musiques.md
+- 2026-12-21 · Musiques du C4 : thème « Givre » décliné, tempo montant, boost après chacune des 2 rages du Grand Blanc (en cours de validation) · docs/decisions/2026-12-21-c4-musiques.md

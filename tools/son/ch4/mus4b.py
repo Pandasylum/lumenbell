@@ -148,12 +148,12 @@ def outro():
     return master(fade(O[:int((D + 2) * sr)], 1.5, 4), .85, 1.05), None
 
 PL = [.40, .38, .36, .345, .33, .315, .30, .29]   # croche (s) par niveau : tempo qui monte de 75 à 103 noires/min (écart du C1 : x1,29)
-NAMES = {0: 'p1', 1: 'p2a', 2: 'p2b', 3: 'p3-scribe', 4: 'p3-gb', 5: 'p3-gb-rage1', 6: 'p3-gb-rage2', 7: 'p3-gb-rage3'}
+NAMES = {0: 'p1', 1: 'p2a', 2: 'p2b', 3: 'p3-scribe', 4: 'p3-gb', 5: 'p3-gb-rage1', 6: 'p3-gb-rage2'}
 def render_all():
     res = {'menu': menu(), 'intro': intro(), 'outro': outro()}
     import mus4
     parts = {}
-    for L in range(8):
+    for L in range(7):
         mus4.P = globals()['P'] = PL[L]; parts[L] = ladder(L)
     mus4.P = globals()['P'] = .4
     ref = np.sqrt((parts[2][0] ** 2).mean())
