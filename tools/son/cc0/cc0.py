@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from liste import L, HUB  # noqa: E402
+from liste import L, HUB, REF  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonte'))
 import fonte  # noqa: E402
 
@@ -145,6 +145,8 @@ def jobs_all():
 
 
 def old_of(name, path):
+    if name in REF:  # son nouveau : l'ancien d'un son voisin sert de mesure de volume (la durée vient de choix.py)
+        name, path = REF[name], os.path.join(ROOT, 'shared', 'sounds', REF[name] + '.mp3')
     old_path = os.path.join(DL, 'old-' + name.replace(':', '-') + '.mp3')
     if not os.path.exists(old_path):  # l'ancien (Earshot, avant la PR 407) sert de mesure : durée et volume
         subprocess.run(['git', '-C', ROOT, 'show', OLD_REV + ':' + os.path.relpath(path, ROOT)], stdout=open(old_path, 'wb'), check=True)

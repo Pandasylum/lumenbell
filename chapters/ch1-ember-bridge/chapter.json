@@ -27,10 +27,6 @@
       "fichier": "cri-touche-c1",
       "groupe": "commun"
     },
-    "elan-masse": {
-      "fichier": "elan-masse-c1",
-      "groupe": "phase1"
-    },
     "encaisser": {
       "fichier": "encaisser-c1",
       "groupe": "commun"
@@ -92,7 +88,6 @@
       "groupe": "phase3"
     },
     "orbe": "commun",
-    "pas": "commun",
     "plongeon": "phase2",
     "pont-brise": "phase1",
     "riposte": "commun",
@@ -105,6 +100,17 @@
     "veilleur-blocage": "commun",
     "veilleur-chute": "commun",
     "veilleur-esquive": "phase2",
-    "veilleur-touche": "commun"
+    "veilleur-touche": "commun",
+    "chaine-arme": "commun",
+    "chaine-lance": "commun",
+    "embrasement": "phase1",
+    "pas-colosse": "commun",
+    "ailes": "commun",
+    "roche-arrache": "commun",
+    "chute-bloc": "commun",
+    "masse-leve": {
+      "fichier": "charge",
+      "groupe": "commun"
+    }
   }
 }

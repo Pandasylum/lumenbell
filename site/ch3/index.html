@@ -2380,7 +2380,7 @@ LB.ailes=(()=>{
   return A;
 })();
 const $=LB.$;
-LB.setup({id:'ch3',audio:{master:1,sfx:.675,mus:1,teinte:{grave:[250,2],aigu:[3200,-3],lp:6500}}});   
+LB.setup({id:'ch3',audio:{master:1,sfx:.8,mus:1,teinte:{grave:[250,2],aigu:[3200,-3],lp:6500}}});   
 const _=LB._;
 const endSeen=LB.endSeen;
 const TRIAL_OPEN=true;
@@ -6063,10 +6063,11 @@ const CINE3=(()=>{
 })();
 const INTRO3=CINE3.intro,OUTRO3=CINE3.outro;
 const SFX_MASTER=.7;
-const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit':2.4,'cerf-brame':2.2,fade:.12};
+const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit':2.4,'cerf-brame':2.2,
+  'chef-invoque':.8,'souche-jaillit':2.6,'fusion-egares':4.2,'souche-fend':2.5,'chef-part':2.4,fade:.12};
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8,sol:.3,slap:.2};
 const SND_FX={
-  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['armement',.22]],
+  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.28]],
   charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],
   vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.3,1.7],['clochette',.35,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
   launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.45]],

@@ -63,10 +63,10 @@ function startAttack(){
   const was=a.plain;
   a.plain=was+1;
   if(k==='whip'){
-    b.s='windup';snd('chaine');
+    b.s='windup';snd('chaine-arme',1,{rate:.85});
     if(DIFF.hard&&(Math.random()<.5||was>=1)){b.dbl=true;dblTell()} /* chaîne double (garantie après une attaque « simple ») */
   }
-  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;snd('epee')}
+  else if(k==='sword'){b.s='sw1w';G.sw.p1=false;G.sw.p2=false;snd('masse-leve')}
   else{
     b.s='fl_in';snd('feu-preparation');
   }
@@ -83,7 +83,7 @@ function blockSuccess(x,y){
 function resolveSword(n){
   const b=G.boss,p=G.pl,pt=n===2?VHIT:BAR;
   const warded=blocked();
-  snd('epee');forgeSparks(G,warded?pt[0]:PX+10,warded?pt[1]:DECK-70,warded?16:10);
+  snd(warded?'frappe':'coup-sourd');forgeSparks(G,warded?pt[0]:PX+10,warded?pt[1]:DECK-70,warded?16:10);
   G.sw['p'+n]=warded;
   G.kick=warded?1:0;
   if(warded){
@@ -117,7 +117,7 @@ function orbHit(){
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
-function dblTell(){snd('chaine',.7)}
+function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   /* chaîne double : un second cliquetis, plus vif */
 function resolveFlame(){
   const b=G.boss,p=G.pl;
   const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
@@ -155,7 +155,7 @@ function startFury(lvl){
   const b=G.boss,seq=furySeq(lvl);
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
   b.s='fy_roar';b.t=0;b.fury=lvl;
-  roar(true);
+  furyRoar();
   say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
 }
 function hurtPlayer(){
@@ -234,18 +234,18 @@ function bossStep(dt){
   const b=G.boss;b.t+=dt;
   switch(b.s){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
-    case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('frappe')}break;
-    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('frappe')}break;
+    case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('chaine-lance')}break;
+    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('chaine-lance')}break;
     case 'strike':
       if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   /* leçon du bloquer : le coup reste armé jusqu'à l'appui du joueur */
       if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
     case 'release':if(b.t>=.6)toIdle();break;
-    case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('elan-masse')}break;
+    case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw1':if(b.t>=T.sw1)resolveSword(1);break;
     case 'swgap':if(b.t>=T.swgap){b.s='sw2w';b.t=0}break;
-    case 'sw2w':if(b.t>=T.sw2w){b.s='sw2';b.t=0;snd('elan-masse')}break;
+    case 'sw2w':if(b.t>=T.sw2w){b.s='sw2';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw2':if(b.t>=T.sw2)resolveSword(2);break;
     case 'swrec':if(b.t>=T.swrec)toIdle();break;
     case 'orb':if(b.t>=T.cast+T.orb)orbHit();break;
@@ -258,7 +258,7 @@ function bossStep(dt){
     case 'fy_t':if(b.t>=T.fyt){b.s='fy_j';b.t=0;snd('feu-jet')}break;
     case 'fy_j':if(b.t>=.3)resolveJet();break;
     case 'fy_gap':if(b.t>=T.fyg){b.s='fy_t';b.t=0}break;
-    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('frappe')}break;
+    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
     case 'rk_j':if(b.t>=.55)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+.55)ringHit();break;
     case 'fy_fail':if(b.t>=.9)toIdle();break;

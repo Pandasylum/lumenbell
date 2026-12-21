@@ -6,6 +6,13 @@
   "url": "https://freesound.org/s/718005/",
   "user": "Johnny25225"
  },
+ "ailes": {
+  "id": 389634,
+  "mp3": "https://cdn.freesound.org/previews/389/389634_6068748-lq.mp3",
+  "title": "Wing Flap 1.wav",
+  "url": "https://freesound.org/s/389634/",
+  "user": "_stubb"
+ },
  "allumage": {
   "id": 524306,
   "mp3": "https://cdn.freesound.org/previews/524/524306_6714882-lq.mp3",
@@ -160,12 +167,26 @@
   "url": "https://freesound.org/s/475483/",
   "user": "o_ciz"
  },
+ "chaine-arme": {
+  "id": 593458,
+  "mp3": "https://cdn.freesound.org/previews/593/593458_11182796-lq.mp3",
+  "title": "Chain rattling",
+  "url": "https://freesound.org/s/593458/",
+  "user": "georgesavic"
+ },
  "chaine-c1": {
   "id": 199282,
   "mp3": "https://cdn.freesound.org/previews/199/199282_71257-lq.mp3",
   "title": "Big Metal Chain",
   "url": "https://freesound.org/s/199282/",
   "user": "qubodup"
+ },
+ "chaine-lance": {
+  "id": 733608,
+  "mp3": "https://cdn.freesound.org/previews/733/733608_2853872-lq.mp3",
+  "title": "chains_whipAndTighten",
+  "url": "https://freesound.org/s/733608/",
+  "user": "C_Sander"
  },
  "charge": {
   "id": 558736,
@@ -413,11 +434,11 @@
   "user": "icyjim"
  },
  "cri-rage": {
-  "id": 354182,
-  "mp3": "https://cdn.freesound.org/previews/354/354182_6512973-lq.mp3",
-  "title": "Creature Roar",
-  "url": "https://freesound.org/s/354182/",
-  "user": "Jofae"
+  "id": 442964,
+  "mp3": "https://cdn.freesound.org/previews/442/442964_71257-lq.mp3",
+  "title": "Dragon Roar",
+  "url": "https://freesound.org/s/442964/",
+  "user": "qubodup"
  },
  "decharge": {
   "id": 840628,
@@ -544,6 +565,13 @@
   "title": "CRWDReac_Crowd Sigh In Disappointment_ShaneVincent_GSC24_FUMA-AmbeoVR.wav",
   "url": "https://freesound.org/s/764106/",
   "user": "ShangusBurger"
+ },
+ "embrasement": {
+  "id": 683179,
+  "mp3": "https://cdn.freesound.org/previews/683/683179_2578040-lq.mp3",
+  "title": "Fireball",
+  "url": "https://freesound.org/s/683179/",
+  "user": "NearTheAtmoshphere"
  },
  "endormi": {
   "id": 121801,
@@ -895,6 +923,13 @@
   "url": "https://freesound.org/s/390764/",
   "user": "d00121058"
  },
+ "pas-colosse": {
+  "id": 721601,
+  "mp3": "https://cdn.freesound.org/previews/721/721601_2617407-lq.mp3",
+  "title": "Giant step",
+  "url": "https://freesound.org/s/721601/",
+  "user": "DasWaff"
+ },
  "pas-sable": {
   "id": 778568,
   "mp3": "https://cdn.freesound.org/previews/778/778568_8927049-lq.mp3",
@@ -999,6 +1034,13 @@
   "title": "Clean fast Swoosh.aiff",
   "url": "https://freesound.org/s/507466/",
   "user": "Danjocross"
+ },
+ "roche-arrache": {
+  "id": 262118,
+  "mp3": "https://cdn.freesound.org/previews/262/262118_4883517-lq.mp3",
+  "title": "Kirkstall Rock Crumble .wav",
+  "url": "https://freesound.org/s/262118/",
+  "user": "rokenjocu"
  },
  "ronde-tourne": {
   "id": 434875,

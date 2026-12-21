@@ -106,3 +106,4 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 - 20 déc. 2026 · Bombe de braise (docs/decisions/2026-12-20-bombe-braise-c1.md) : coup `bomb` (table `BOMBE`, `bombeT()` dans 02-core.js ; `col3Bombe` superposé à la pose du sort dans 46 ; `k3bombe`/`k3bombes` dans 48, dessiné pour tout sort). `FEU` ne sert plus qu'à la Fonderie (`FEU.p3`, `K3_CRACHE`, `k3feu` retirés). Planche : docs/planches/c1-bombes.html.
 
 - 20 déc. : outro C1, cloche de l'amorce balancée (vent + battant) ; elle utilisait déjà le dessin commun BEL3, seulement figée (R nul hors jeu, angle 0).
+- 21 déc. : sons accordés à l'image (chaîne armée et lancée, marteau, rage de la Forge avec embrasement à COL_R.cri0, pas du Colosse, lancements P2-P3 via SPELL_L/SPELL_I sans enclume par défaut) ; docs/decisions/2026-12-21-sons-accord-image.md.

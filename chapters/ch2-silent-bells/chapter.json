@@ -12,7 +12,6 @@
       "groupe": "phase2"
     },
     "anneau-tinte": "phase3",
-    "armement": "commun",
     "atterrit": "commun",
     "bateaux": "intro",
     "bloquer": {
@@ -50,7 +49,6 @@
     "decharge": "commun",
     "descente": "commun",
     "dissolution": "phase3",
-    "echo": "commun",
     "eclabousse": {
       "fichier": "eclabousse-c2",
       "groupe": "commun"
@@ -86,7 +84,6 @@
     "lanterne-coule": "phase1",
     "lanterne-eau": "phase1",
     "lanterne-vibre": "commun",
-    "leurre": "commun",
     "maree": "commun",
     "masse-molle": "commun",
     "montee": "commun",
@@ -161,6 +158,8 @@
     "voix-inspire": "phase1",
     "voix-pleur": "phase1",
     "voix-pleurs-loin": "phase1",
-    "voix-rage": "phase1"
+    "voix-rage": "phase1",
+    "chaine-arme": "commun",
+    "sourd-profond": "commun"
   }
 }

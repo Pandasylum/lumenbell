@@ -20,6 +20,9 @@ L = {
  'leurre':('whoosh flutter wings|cloth flap whoosh','one'),'dissolution':('sand sliding|sand pour','one'),'echo':('impact echo','one'),'masse-molle':('squelch','one'),
  'gerbe':('water splash big','one'),'trainee-eau':('water swoosh','one'),'renvoi-dore':('metal resonant impact','one'),'coeur':('heart beat|heartbeat','one'),'victoire':('bell chime','one'),
  'chaine-c1':('heavy chain|metal chain crash','one'),
+ # --- 21 déc. (accord à l'image) : gestes du Colosse qui n'avaient pas de son propre (enclume ou épée par défaut)
+ 'chaine-arme':('chain rattling','one'),'chaine-lance':('chains whip','one'),'embrasement':('fireball','one'),'pas-colosse':('giant step','one'),
+ 'ailes':('wing flap','one'),'roche-arrache':('rock crumble','one'),
  # --- cloches
  'cloche':('bell hit','one'),'clochette':('small bell','one'),'carillon':('bell bronze','one'),'cascade-cloches':('church bells ringing','one'),'grosse-cloche':('large bell','one'),
  'cloche-felee':('old bell|bell clank','one'),'cloche-fendue':('broken bell','one'),'cloche-resonance':('church bell strike','one'),'cloche-allume':('bell ding','one'),
@@ -51,4 +54,6 @@ L = {
  'foret-vent':('forest wind','loop'),'vent-froid':('cold wind','loop'),'matin':('birds morning','loop'),
  'ambiance-p1':('forest ambience night','loop'),'ambiance-p2':('dark forest ambience','loop'),'ambiance-p3':('forest wind ambience','loop'),
 }
+# sons nés après la PR 407 (pas d'ancien fichier Earshot) : l'ancien d'un son voisin donne le volume de référence
+REF = {'chaine-arme':'chaine-c1','chaine-lance':'grand-elan','embrasement':'feu-jet','pas-colosse':'coup-sourd','ailes':'grand-elan','roche-arrache':'chute-bloc'}
 HUB = {'bouton':('wood tap|wood click','one'),'cloche':('church bell','one'),'souffle':('breath whoosh','one'),'vent':('wind','loop')}

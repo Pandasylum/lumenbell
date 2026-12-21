@@ -14,20 +14,28 @@ function noise(d,v,f0,f1){LB.audio.noise(d,v*SFX_MASTER,'bandpass',f0,.9,null,nu
 const SFX={
   'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.3,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
   'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},'veilleur-chute':{v:.6,g:1},
-  'chaine':{v:.45,g:.2},'epee':{v:.45,g:.12},'frappe':{v:.4,g:.12},'elan-masse':{v:.4,g:.12},
+  'chaine':{v:.45,g:.2},'epee':{v:.45,g:.12},'frappe':{v:.4,g:.12},
   'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
-  'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas':{v:.22,g:.15},
+  'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
+  /* gestes du Colosse (21 déc., accordés à l'image) : la chaîne qu'il arme (cliquetis, ~0,7 s = T.windup), la chaîne lancée (sifflement, ~0,5 s = T.strike),
+     le marteau levé (montée sourde, alias du fichier 'charge'), les ailes, les débris arrachés, le rocher qui tombe, l'embrasement de la rage */
+  'chaine-arme':{v:.55,g:.2},'chaine-lance':{v:.5,g:.15},'masse-leve':{v:.4,g:.2},'ailes':{v:.6,g:.2},'roche-arrache':{v:.55,g:.3},'chute-bloc':{v:.5,g:.1},'embrasement':{v:.85,g:1},
   'feu-preparation':{v:.65,g:.3},'feu-jet':{v:.65,g:.2},'feu-annonce':{v:.65,g:.2},'orbe':{v:.8,g:.3},'riposte':{v:.5,g:.3},
   'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };
 const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
+/* rage de la Forge (P1) : le cri et l'embrasement partent quand il se redresse en rugissant et que les flammes montent (COL_R.cri0, 28-p1-render.js), pas au début du roulement */
+const FURY_SND={cri:'cri-rage',feu:'embrasement',feuVol:1,feuRate:.9};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
   /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini ; painCry donne la sienne (d, bornée par min et max) */
   dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
-const SPELL_L={avalanche:'feu-annonce',breath:'feu-preparation',waves:'feu-annonce',fire:'feu-preparation',bomb:'feu-preparation'};
-const SPELL_I={fire:'feu-jet',bomb:'feu-jet',breath:'feu-jet',geyser:'feu-jet',blast:'feu-jet',wave:'grand-elan',ice:'grand-elan'};
+/* Chaque attaque a son geste (21 déc.) : plus d'enclume par défaut au lancement. [fichier, volume, vitesse] ; null = aucun son (le geste porte déjà le sien, ex. le cri). */
+const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:['ailes',1,.8],fire:['feu-preparation'],bomb:['feu-preparation'],
+  claws:['masse-leve'],wings:['ailes',1,.75],rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
+const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan'],ice:['grand-elan'],
+  clawA:['grand-elan',1,.85],clawB:['grand-elan',1,.85],claw:['grand-elan',1,.85],rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
 /* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */
 const RIP_SND={
   1:[ /* 1re rage : le creuset plein cogne, le rayon tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */
@@ -58,12 +66,12 @@ function snd(n,m,o){
   return LB.audio.play(n,Object.assign({vol:v},o));
 }
 /* cri du Colosse : trois couches (voix grave, voix plus grave décalée de 15 ms, choc), m = poids */
-function cry(n,m,d){
-  m=m==null?1:m;
-  const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate});if(!a)return;
-  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:LB.audio.now()+SFX_T.layerDelay});
-  snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true});
-  d=d||CRY.dur[n];if(d){const t=LB.audio.now()+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
+function cry(n,m,d,dl){
+  m=m==null?1:m;const t0=LB.audio.now()+(dl||0);   /* dl : départ retardé (s), pour partir avec le geste */
+  const a=snd(n,CRY.main.vol*m,{rate:CRY.main.rate,when:t0});if(!a)return;
+  const b=snd(n,CRY.low.vol*m,{rate:CRY.low.rate,layer:true,when:t0+SFX_T.layerDelay});
+  snd('impact',CRY.thump.vol*m,{rate:CRY.thump.rate,layer:true,when:t0});
+  d=d||CRY.dur[n];if(d){const t=t0+d;a.stop(t,CRY.fade);if(b)b.stop(t,CRY.fade)}
 }
 const clampM=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Veilleur / Veilleure : mêmes sons. */
@@ -77,15 +85,17 @@ function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
-function sLaunch(kind){snd(SPELL_L[kind]||'frappe')}
-function sSpell(k){const n=SPELL_I[k];if(n)snd(n,.9)}
+function sLaunch(kind){const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+function sSpell(k){const c=SPELL_I[k];if(c)snd(c[0],.9*(c[1]||1),{rate:c[2]||1})}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
 function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
 function introBell(){const s=snd('cloche-sourde');if(s)s.stop(LB.audio.now()+SFX_T.bellIntro)}
-function footfall(big){snd('pas',big?1:.6)}
+function footfall(big){snd('pas-colosse',big?1:.6,{rate:big?.9:1})}
 function anvil(){snd('frappe')}
 function boom(d,v){snd('coup-sourd',clampM((v||.1)/.14,.4,1.3))}
 function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
 function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2),clampM(d||CRY.pain.max,CRY.pain.min,CRY.pain.max))}
 function roar(rage){cry(rage?'cri-rage':'cri-entree')}
+/* rage de la Forge : cri et embrasement au moment où il se redresse en rugissant (FURY_SND, COL_R.cri0) */
+function furyRoar(){const dl=COL_R.cri0;cry(FURY_SND.cri,1,null,dl);snd(FURY_SND.feu,FURY_SND.feuVol,{rate:FURY_SND.feuRate,when:LB.audio.now()+dl})}
 function forgeSparks(S,x,y,n){for(let i=0;i<(n||24);i++){const a=rand(-3.0,-.15),v=rand(160,520),L=rand(.25,.7);S.sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:900,life:L,max:L,col:i%3?'#ffd27a':(i%2?'#ffffff':'#ff9a3c'),sz:rand(2,4.5)})}}

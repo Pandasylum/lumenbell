@@ -1,6 +1,6 @@
 /* Sauvegarde et langue : communes à la série (shared/, clés lb-…). Anciennes clés du Chapitre I (eb-…) lues si la nouvelle manque :
    eb-lang (langue, avec pn-lang : LB.OLD_KEYS), eb-intro, eb-end, eb-best-<mode>. */
-LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   /* teinte des bruitages (shared/js/12-audio.js) : forge, chaude */
+LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{sfx:1.19,teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   /* sfx : bruitages relevés de 1,5 dB face à la musique (21 déc. ; RELIEF, tools/son/fonte/releve.py) ; teinte des bruitages (shared/js/12-audio.js) : forge, chaude */
 const _=LB._;
 const W=960,H=540,DECK=410,PX=250,BX=730;
 /* Difficulté. m : multiplicateur des fenêtres de blocage et d'esquive ; bd : PV du Colosse et PV où partent ses rages, de LB.BOSS_DIFF (shared/js/18-boss-diff.js : hp, hp3, rages, rages3) ;
