@@ -20,7 +20,8 @@ Jeu canvas HTML5, combats de boss. Ne lis rien d'office : les fichiers nommés p
 - Logique : C1, C2 `tests/smoke.js ch1|ch2` ; C3 `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js` (smoke ne connaît pas le C3) ; + un test ciblé.
 - `shared/` : les chapitres touchés + `tests/keys.js` + `tests/audio.js` (après `build/build_test.py`) ; PV, rages : `tests/boss-diff-static.js`.
 - Tests lourds (`visual-shots`, `*-bot`, `trial*`) : seulement si le changement touche ce qu'ils vérifient, raison nommée ; plus d'un = accord de Kevin avec coût estimé.
-- CI ciblée (`tests.yml`, job « changes ») : un chapitre ne lance ses tests que si `chapters/chN-*/` ou `tests/*chN*` change ; `shared/`, `build/`, tests communs et `tests.yml` lancent tout (sauf ch3). Nouveau chapitre ou test : son périmètre dans `changes`.
+- CI (`tests.yml`) : `tests/plan.js` est la seule liste de ce qui se lance et quand ; un chapitre ou un test modifié lance ses groupes, `shared/`, `build/` et les aides de test lancent tout, C3 compris. Nouveau test ou chapitre : une ligne dans ce fichier (`--verif` échoue sinon). Groupe entier en local : `node tests/plan.js --lance "Menus"`.
+- Nouveau test : temps simulé (`tests/horloge.js` au C3, copie à crochets aux C1 et C2) plutôt que `waitForTimeout`, et `tests/leger.js` si le rendu n'est pas ce qu'on vérifie. Un test échoue quand son résultat n'est pas celui attendu, il ne se contente pas de l'afficher.
 - Échec : lire toute la sortie, relancer ce seul test ; `keys.js`, `menu-layout.js` intermittents : une relance, signaler. Deux tests Playwright jamais en parallèle.
 
 ## Fin de session

@@ -53,7 +53,7 @@ const TXT=()=>{const out=[],seen=new Set();
   for(const m of code.matchAll(/(?<![\w$.])(pop|fillText|strokeText|caption|title|bossBar)\(([^;]*?)(?:\)|,)/g)){n++;const x=banned(m[2]);if(x)errs.push('ch2 statique '+m[1]+'('+m[2].slice(0,60)+') : '+x)}
   console.log('ch2 statique',n,'appels lus')}
  // 4. canvas du Chapitre II
- if(C2){const {pg,errs:perr}=await open(b),seen={};
+ if(C2){const {pg,errs:perr}=await open(b,{leger:{calques:false}}),seen={};
   for(const lang of LANGS)for(const dk of DIFFS){
    await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click()},lang);
    const R=[];

@@ -323,3 +323,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 P1 refaite : la lune se lève derrière le Colosse et éclaire vraiment le pont, son feu roule et rebondit sur les dalles, les comètes du contre laissent un ruban de lumière.
 - Nouveau Veilleur dans tout le jeu : genoux, cape en vrai tissu, crosse de laiton à feuilles avec sa lanterne pendue ; il marche, encaisse et respire.
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
+- C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.

@@ -132,7 +132,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   check(await pg.evaluate(()=>!document.getElementById('gate')&&!!document.getElementById('mHub')),tag+' : chapitre sans ecran de demarrage, avec Chapitres');
   check((await pg.textContent('#mHub .nm'))===(F?'Chapitres':'Chapters'),tag+' : texte du lien Chapitres');
   check(await pg.evaluate(()=>!document.querySelector('.fsb,.fsm')&&!/fullscreen|plein .cran/i.test(document.body.innerText.split((document.getElementById('fsBtn')||{}).innerText||'\u0000').join('')+[...document.querySelectorAll('[aria-label],[title]')].map(e=>e.getAttribute('aria-label')+e.title).join(' '))),tag+' : pas d\'autre plein ecran dans le chapitre que #fsBtn (ecran large)');
-  nav=0;await pg.dblclick('#mHub');await pg.waitForLoadState('load');await pg.waitForTimeout(400);
+  nav=0;await pg.dblclick('#mHub');await pg.waitForURL(/\?back=2$/,{timeout:15000}).catch(()=>{});await pg.waitForLoadState('load');await pg.waitForTimeout(400);
   check(nav===1,tag+' : double toucher Chapitres : '+nav+' navigations');
   check(/\/site\/index\.html\?back=2$/.test(pg.url())&&await pg.evaluate(()=>document.getElementById('gate').hidden),tag+' : Chapitres ramene au hub sans ecran '+pg.url());
   await pg.waitForTimeout(1200);check(await bells(pg)===0,tag+' : tours deja fetees : pas de cloche au retour ('+await bells(pg)+')');
