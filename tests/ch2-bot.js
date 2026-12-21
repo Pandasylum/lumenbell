@@ -61,7 +61,7 @@ function sim(o){
   const S=T.S;return{res,t:+S.runT.toFixed(1),hits:S.hits,hp:S.hp,hpMax:S.hpMax,boss:S.bossHp,phase:S.phase,form:S.form||1,forms:log.forms,hpAt:log.hpAt,dbg:log.dbg,mode:S.mode,trial:!!S.d.trial,gapMin:S.gapLog&&S.gapLog.length?+Math.min(...S.gapLog).toFixed(3):null};
 }
 
-async function open(b){const ctx=await b.newContext({viewport:{width:1100,height:760},offline:true});
+async function open(b,o){const ctx=await b.newContext({viewport:{width:1100,height:760},offline:true});if(o&&o.leger)await require('./leger')(ctx,o.leger);
   await ctx.addInitScript(()=>{window.__drawn={};const P=CanvasRenderingContext2D.prototype;
     for(const k of ['fillText','strokeText']){const f=P[k];P[k]=function(t){const s=String(t);window.__drawn[s]=(window.__drawn[s]||0)+1;return f.apply(this,arguments)}}});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push('pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text())});

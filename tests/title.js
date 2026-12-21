@@ -5,20 +5,20 @@
 // l'apparition du titre est releve avec sa boite mesuree (measureText, unites du canvas 960 x 540) ; les boites ne se chevauchent
 // pas, restent dans le canvas, « LUMEN » et « BELL » sont sur la meme ligne, bout a bout, le grand texte est au-dessus et plus
 // grand (8 unites d'ecart au moins) ; Chapitre I : lignes de base 118 et 236,35 (la ligne du chapitre passe sous le filet et la cloche) ; Chapitre II : le bloc reste au-dessus
-// du sceptre-lanterne du Veilleur ; le canvas de la cinematique tient dans la largeur de la page. Captures dans tests/shots/.
-// Usage : node title.js [ch1|ch2]   (sans argument : les deux). Sortie attendue : errs []
-const path=require('path');const launch=require('./launch');const {testPage}=require('./ch2-lib');
+// du sceptre-lanterne du Veilleur ; le canvas de la cinematique tient dans la largeur de la page. Avec --captures : images dans tests/shots/.
+// Usage : node title.js [ch1|ch2] [--captures]   (sans argument : les deux). Sortie attendue : errs []
+const path=require('path');const launch=require('./launch');const {testPage}=require('./ch2-lib'),leger=require('./leger');
 const ROOT=path.resolve(__dirname,'..');
-const errs=[],SIZES=[[360,740],[390,844],[412,915],[844,390],[768,1024],[1100,760],[1920,1080]];
+const VUES=process.argv.includes('--captures'),errs=[],SIZES=[[360,740],[390,844],[412,915],[844,390],[768,1024],[1100,760],[1920,1080]];
 const CH={
  ch1:{file:()=>path.join(ROOT,'build/out/test.html'),col:'#ff7a2b',want:{fr:'CHAPITRE I · EMBER BRIDGE',en:'CHAPTER I · EMBER BRIDGE'},base:[118,236.35],
   start:()=>{const T=__t;T.LB.cine.manual=true;T.CINE.play(()=>{});return{step:(dt,d)=>T.LB.cine.step(dt,d),at:null}}},
  ch2:{file:()=>testPage(),col:'#4fe0cc',want:{fr:'CHAPITRE II · SILENT BELLS',en:'CHAPTER II · SILENT BELLS'},lantern:265,
   start:()=>{const T=__t;T.startRun('normal',false);return{step:(dt,d)=>T.step(dt,d),at:T.PRO_TITLE}}}};
-(async()=>{const b=await launch(),only=process.argv[2];
+(async()=>{const b=await launch(),only=process.argv.slice(2).find(a=>!a.startsWith('--'));
  for(const ch of Object.keys(CH)){if(only&&only!==ch)continue;const C=CH[ch],file=C.file();
  for(const [w,h] of SIZES)for(const lang of ['fr','en']){
-  const ctx=await b.newContext({viewport:{width:w,height:h},offline:true});
+  const ctx=await b.newContext({viewport:{width:w,height:h},offline:true});if(!VUES)await leger(ctx,{calques:false});
   await ctx.addInitScript(()=>{window.__boxes=null;const P=CanvasRenderingContext2D.prototype,f=P.fillText;
    P.fillText=function(t,x,y){if(window.__boxes){const m=this.measureText(t),a=this.textAlign;const l=a==='center'?x-m.width/2:a==='right'||a==='end'?x-m.width:x;
      window.__boxes.push({t:String(t).replace(/ /g,''),y,col:String(this.fillStyle),font:this.font,top:y-m.actualBoundingBoxAscent,bot:y+m.actualBoundingBoxDescent,l,r:l+m.width,px:parseFloat(/(\d+)px/.exec(this.font)[1])})}
@@ -28,11 +28,11 @@ const CH={
   const B=await pg.evaluate(([l,start])=>{document.querySelector('#langs button[data-lang='+l+']').click();
    const r=eval('('+start+')')(),dt=1/60;let n=0;
    if(r.at!=null){for(;n<Math.round((r.at+1)*60);n++)r.step(dt,false)}
-   else{window.__boxes=[];for(;n<60*60;n++){r.step(dt,n>60*20);if(window.__boxes.some(x=>x.t==='Lumen'))break;window.__boxes=[]}window.__boxes=null;for(let i=0;i<59;i++)r.step(dt,false)}
+   else{window.__boxes=[];for(;n<60*60;n++){r.step(dt,n>60*20&&n%6===0);if(window.__boxes.some(x=>x.t==='Lumen'))break;window.__boxes=[]}window.__boxes=null;for(let i=0;i<59;i++)r.step(dt,false)}
    window.__boxes=[];r.step(dt,true);const out=window.__boxes;window.__boxes=null;
    const c=document.getElementById('cineC').getBoundingClientRect(),vis=!document.getElementById('cine').hidden;
    return{boxes:out,canvas:[c.left,c.right],vis,page:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}},[lang,C.start.toString()]);
-  await pg.screenshot({path:path.join(__dirname,'shots','title-'+ch+'-'+w+'x'+h+'-'+lang+'.png')});
+  if(VUES)await pg.screenshot({path:path.join(__dirname,'shots','title-'+ch+'-'+w+'x'+h+'-'+lang+'.png')});
   const tag=ch+' '+w+'x'+h+' '+lang,want=C.want[lang];
   const L=B.boxes.find(x=>x.t==='Lumen'),E=B.boxes.find(x=>x.t==='Bell'),S=B.boxes.find(x=>x.t.toUpperCase()===want.replace(/ /g,''));
   if(!B.vis)errs.push(tag+': cinematique invisible');
