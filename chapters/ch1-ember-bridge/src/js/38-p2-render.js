@@ -750,7 +750,7 @@ function renderQ(){
   drawFx2();drawPfx();
   DYN.braises();
   ctx.restore();
-  ctx.drawImage(vig,0,0,W,H);
+  ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(Q.hurt);
   let fade=0;
   if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);

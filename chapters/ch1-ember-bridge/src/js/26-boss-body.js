@@ -166,6 +166,8 @@ const COLOSSE=(()=>{
 
   /* ---- calques en cache ---- */
   let SP=null;
+  /* mémoire (LB.mem) : jamais libéré par écran, seulement si le navigateur vide les calques (LB.mem.lost) ; tout est refait au prochain dessin */
+  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu'],free:()=>{SP=null;for(const k in AILES3)delete AILES3[k]}});
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
   function bakeK(...a){LIS.keep=true;const r=bake(...a);LIS.keep=false;return r}
   function bake(box,fn,rim,sh){if(LIS.on&&!LIS.keep)rim=null;const R=SP.R,e=mk(box[2]*R,box[3]*R),x=e.getContext('2d');x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);
@@ -173,7 +175,7 @@ const COLOSSE=(()=>{
       x.setTransform(1,0,0,1,0,0);x.drawImage(m,0,0)}
     return {e,box}}
   function build(){
-    const R=Math.min(3.2,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=.8*R;
+    LB.mem.use('c1-colosse');const R=Math.min(3.2,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=.8*R;
     const RIM='rgba(255,138,72,.9)',S3=[3,1],Mq=f=>x=>{x.scale(.8,.8);f(x)};
     SP.legF=bake([-108,-134,112,140],Mq(jambeL),RIM,S3);
     SP.legN=bake([-4,-134,112,148],Mq(jambeP),RIM,S3);

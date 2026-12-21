@@ -659,8 +659,8 @@ const BREACH=(()=>{
     if(q<.3){const u=q/.3,rr=40+260*es(u);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=1-u;ctx.drawImage(sprGl,HOLE_X-rr,DECK-rr,rr*2,rr*2);ctx.restore()}
     if(hw<2)return;
     /* 2. rien de l'ancien pont au-dessus du vide : le fond lointain recouvre le parapet et le fond du tablier (BH px au-dessus de DECK) */
-    const sk=LB.ailes.k(bgFar),BH=76;
-    ctx.drawImage(bgFar,x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
+    const sk=LB.ailes.k(pFar()),BH=76;
+    ctx.drawImage(pFar(),x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
     /* 3. vide : aplat sombre qui devient braise en bas, bords irréguliers par courses de maçonnerie */
     ctx.save();
     const g=ctx.createLinearGradient(0,DECK,0,H);g.addColorStop(0,'#160b14');g.addColorStop(.55,'#3a1418');g.addColorStop(1,'#7a2c12');
@@ -762,16 +762,16 @@ function render(){
   ctx.save();
   if(G.shake>0&&!reduce)ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);
   DYN.cam(G,1);
-  ctx.drawImage(bgFar,0,0,W,H);
+  ctx.drawImage(pFar(),0,0,W,H);
   BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);
   drawEmbers(0,70,1);
-  ctx.drawImage(bgBridge,0,0,W,H);
+  ctx.drawImage(pBridge(),0,0,W,H);
   BRD.front(reduce?0:G.time,G.ix||0);drawSombre();fxNuit(G.flash);
   drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
   ctx.restore();
-  ctx.drawImage(vig,0,0,W,H);
+  ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(G.hurt);   /* l'éclair d'impact est la nuit qui se referme (fxNuit, sous les personnages) */
   if(G.mode==='intro'&&G.it<.7){ctx.fillStyle='rgba(0,0,0,'+(1-G.it/.7)+')';ctx.fillRect(0,0,W,H)}   /* entrée en jeu : la scène sort du noir */
   if(G.p2&&G.pl.s==='final'){const fa=clamp01((G.pl.t-2.9)/.8);if(fa>0){ctx.fillStyle='rgba(0,0,0,'+fa+')';ctx.fillRect(0,0,W,H)}}

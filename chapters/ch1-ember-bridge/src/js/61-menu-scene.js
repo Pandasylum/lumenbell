@@ -52,13 +52,13 @@ const MS_T={
     const sil=silhouette(),C=MS_T.colosse;
     /* lointain : ciel, lune, montagnes du jeu ; puis la masse diffuse, la silhouette floue, la silhouette nette sur les cornes */
     far=mk(CW,CH);const f=far.getContext('2d');
-    f.drawImage(bgFar,0,0,CW,CH);
+    f.drawImage(pFar(),0,0,CW,CH);
     f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
     f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
     f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
     /* premier plan : pont, lueur des arches, ombre du Veilleur (le décor du jeu, sans le Colosse) */
     near=mk(CW,CH);const n=near.getContext('2d');
-    n.drawImage(bgBridge,0,0,CW,CH);
+    n.drawImage(pBridge(),0,0,CW,CH);
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
     LB.watcherShadow(n,V.x,DECK);

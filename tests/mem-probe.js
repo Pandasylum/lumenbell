@@ -33,7 +33,7 @@ const inst=()=>{
 };
 (async()=>{const b=await launch();const rows={};let bad=0;
 for(const id of list){
-  const cfg=CH[id],ctx=await b.newContext({viewport:{width:1100,height:760}});
+  const cfg=CH[id],ctx=await b.newContext({viewport:{width:1100,height:760},deviceScaleFactor:+process.env.DPR||1});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.addInitScript(k=>{try{for(const a in k)localStorage.setItem(a,k[a])}catch(e){}},cfg.keys);
   await pg.addInitScript(inst);

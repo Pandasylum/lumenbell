@@ -107,3 +107,4 @@ Le Colosse a deux armes : la boule hérissée à la chaîne et le marteau à deu
 
 - 20 déc. : outro C1, cloche de l'amorce balancée (vent + battant) ; elle utilisait déjà le dessin commun BEL3, seulement figée (R nul hors jeu, angle 0).
 - 21 déc. : sons accordés à l'image (chaîne armée et lancée, marteau, rage de la Forge avec embrasement à COL_R.cri0, pas du Colosse, lancements P2-P3 via SPELL_L/SPELL_I sans enclume par défaut) ; docs/decisions/2026-12-21-sons-accord-image.md.
+- 21 déc. : mémoire du C1 P3 (124 → ~99 Mo à dpr 2). Calques du pont (ciel, pont, vignette) = ensemble LB.mem `c1-bridge`, libérés en P3, accès par pFar()/pBridge()/pVig() ; vignettes P1 et P3 cuites au quart de la finesse (écart max 1/255) ; Colosse = ensemble `c1-colosse` (libéré seulement si calque vidé). Commun : LB.mem.lost() (événements contextlost/contextrestored des calques + calque témoin relu toutes les 2 s) libère tous les ensembles, refaits au prochain accès.

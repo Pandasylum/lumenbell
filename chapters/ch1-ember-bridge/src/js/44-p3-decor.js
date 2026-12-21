@@ -203,7 +203,7 @@ const BEL3=(()=>{
       c.fillStyle='#231a34';c.fill(P('M'+(x-9)+' '+(y-17)+'L'+(x-6)+' '+(y-66)+'H'+(x+6)+'L'+(x+9)+' '+(y-17)+'Z'));rect(c,x+4,y-66,2,49,LI);
       c.fillStyle='#2c1d38';c.fill(P('M'+(x-24)+' '+(y-82)+'H'+(x+24)+'L'+(x+14)+' '+(y-66)+'H'+(x-14)+'Z'))});
     /* vignettage et lueurs (voûte du beffroi, braise du Colosse sur les dalles), brumes */
-    L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(480,270,260,480,290,620);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,18,.6)');c.fillStyle=v;c.fillRect(0,0,W,H)},LAYER);
+    L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(480,270,260,480,290,620);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,18,.6)');c.fillStyle=v;c.fillRect(0,0,W,H)},Object.assign({},LAYER,{k:Math.max(.5,LB.dpr/4)}));   /* dégradé doux : cuit au quart de la finesse, étiré */
     L.voute=blob('150,120,170',.2);L.braise=blob('255,128,60',.42);
     L.brume=[blob('206,168,204',.42),blob('178,150,196',.55)];
     return L;
