@@ -40,5 +40,30 @@ const vign=(c,a=.6)=>{const [w,h]=LB.DA_T.vign,k=w/960,s=a>1?null:sprite('v',w,h
 const FLECHE=new Path2D('M-27 8L-26 -4L-21 -7L-15 -80L-22 -86L-22 -92L-15 -93L-15 -122L-20 -125L-20 -128Q-6 -141 -1.5 -170L0 -178L1.5 -170Q6 -141 20 -128L20 -125L15 -122L15 -93L22 -92L22 -86L15 -80L21 -7L26 -4L27 8Z'),FLECHE_BAIE=new Path2D('M-9 -95V-112Q-9 -122 0 -122Q9 -122 9 -112V-95Z');
 const fleche=(c,x,by,ty,col,win)=>{const s=(by-ty)/186;c.save();c.translate(x,by-8*s);c.scale(s,s);c.fillStyle=col;c.fill(FLECHE);if(win){c.fillStyle=win;c.fill(FLECHE_BAIE)}c.restore()};
 const free=()=>{puff=null;R_={};SP.forEach(e=>{e.width=e.height=0});SP.clear()};
-return {TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,fleche,free};
+/* ---- matière et lumière de la refonte (21 déc. 2026, planche docs/planches/c1-p1-da-plus.html, méthode docs/decisions/2026-12-21-refonte-da.md) ----
+   Tout ici se cuit une fois dans un calque ; rien de plus à chaque image. */
+/* boîte englobante d'un tracé SVG simple (M L C Q) : [x, y, l, h] */
+const bornes=d=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const m of d.matchAll(/([MLCQHVA])([^MLCQHVAZ]*)/g)){if('HVA'.includes(m[1]))continue;const n=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);for(let i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}}return[x0,y0,x1-x0,y1-y0]};
+/* touches de pinceau dans une pièce (p = Path2D de d) : côté lumière, côté ombre, reflet froid, accroche. M = {lum, omb, froid, acc} (couleurs) ; la lumière vient de la gauche et du haut */
+const matiere=(c,p,d,M)=>{const b=bornes(d),S=b[2]*b[3];if(!(S>500))return;const w=Math.min(b[2],b[3]),r=rn(Math.round(Math.abs(b[0]*7+b[1]*3+S))%9973+2),s=()=>Math.floor(r()*9000)+1,
+  n=Math.min(15,Math.round(S/300)),an=b[3]>b[2]*1.3?1.35:b[2]>b[3]*1.3?.12:.8;
+  brush(c,p,[b[0],b[1],b[2]*.62,b[3]*.6],n,M.lum,s(),an,w*.6,Math.max(3,w*.13));brush(c,p,[b[0]+b[2]*.4,b[1]+b[3]*.3,b[2]*.6,b[3]*.7],n,M.omb,s(),an,w*.66,Math.max(3.4,w*.15));
+  brush(c,p,[b[0]+b[2]*.45,b[1]+b[3]*.55,b[2]*.5,b[3]*.42],Math.round(n*.4),M.froid,s(),an,w*.5,Math.max(2.4,w*.09));brush(c,p,[b[0],b[1],b[2]*.5,b[3]*.35],Math.round(n*.3),M.acc,s(),an,w*.24,Math.max(1,w*.026))};
+/* nuage à la gouache : une masse mate ; la même forme décalée à l'opposé de la lune L laisse un bord clair, puis un ventre sombre */
+const cumulus=(c,x,y,w,h,seed,col,lit,sh,L)=>{const r=rn(seed),n=Math.round(4+w/62),S=new Path2D();
+  for(let i=0;i<n;i++){const u=(i+.5)/n,e=Math.pow(Math.sin(u*Math.PI),.8),q=h*(.16+.4*e*(.55+r()*.7)),a=x+(u-.5)*w,b=y-q*.35;S.moveTo(a+q*2,b);S.ellipse(a,b,q*(1.5+r()*.7),q,0,0,TAU)}
+  const l=Math.hypot(L[0]-x,L[1]-y)||1,ux=(L[0]-x)/l*.35,uy=Math.min(-.55,(L[1]-y)/l),k=h*.1;
+  c.save();c.beginPath();c.rect(x-w,y-h*2,w*2,h*2);c.clip();c.clip(S);c.fillStyle=lit;c.fillRect(x-w,y-h*2,w*2,h*2);
+  c.save();c.translate(-ux*k,-uy*k);c.fillStyle=col;c.fill(S);c.restore();c.save();c.translate(-ux*k*3,-uy*k*3.6);c.fillStyle=sh;c.fill(S);c.restore();
+  brush(c,null,[x-w*.5,y-h*.5,w,h*.45],Math.round(w/16),sh,seed+5,.02,w*.12,h*.05);c.restore()};
+/* le même, posé dans un ciel cuit, base fondue dans la brume */
+const banc=(c,x,y,w,h,seed,col,lit,sh,L)=>{const e=LB.cacheLayer(w*1.5,h*2.4,q=>{cumulus(q,w*.75,h*1.8,w,h,seed,col,lit,sh,[L[0]-x+w*.75,L[1]-y+h*1.8]);q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,h*1.42,0,h*1.8,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,h*1.42,w*1.5,h)});
+  c.drawImage(e,x-w*.75,y-h*1.8,w*1.5,h*2.4);e.width=e.height=0};
+/* lumière posée sur un sol dallé, dalle par dalle, en trois aplats : dalles(cb) appelle cb(quadrilatère, x, y) pour chaque dalle ; (cx, cy, rx, ry) la tache ; O = {y0, y1, k} bande du sol, finesse.
+   Renvoie {e, x, y, w, h}, calque réduit à la tache, à recopier avec une opacité (lanterne, braise d'un boss, souffle) : jamais un dégradé rond */
+const nappe=(dalles,cx,cy,rx,ry,cols,O)=>{const x0=Math.floor(cx-rx-14),y0=Math.floor(Math.max(O.y0,cy-ry-8)),w=Math.ceil(2*rx+28),h=Math.ceil(Math.min(O.y1,cy+ry+8))-y0;
+  return{x:x0,y:y0,w,h,e:LB.cacheLayer(w,h,c=>{c.translate(-x0,-y0);c.beginPath();c.rect(x0,O.y0,w,O.y1-O.y0);c.clip();
+    dalles((q,x,y)=>{const N=3,a0=q[0][0],l=q[1][0]-q[0][0],e0=q[3][0],f=q[2][0]-q[3][0];for(let i=0;i<N;i++){const p0=a0+l*i/N,p1=a0+l*(i+1)/N,p2=e0+f*(i+1)/N,p3=e0+f*i/N,m=(p0+p1+p2+p3)/4,d=Math.hypot((m-cx)/rx,(y-cy)/ry);
+      if(d<1)poly(c,[[p0,q[0][1]],[p1,q[0][1]],[p2,q[2][1]],[p3,q[2][1]]],d<.42?cols[0]:d<.72?cols[1]:cols[2])}})},{k:O.k})}};
+return {bornes,matiere,cumulus,banc,nappe,TAU,cl,ez,lp,rn,mk,lg,glow,rect,poly,path,brush,ridge,mist,stars,moon,embers,cam,vign,fleche,free};
 })();
