@@ -53,14 +53,8 @@ function resetCine(s){s.cp=null;s.heroAnim=null;s.cinePas=null;s.cineVu=0;s.finN
 function fadeAll(a,c){if(a<=0)return;ctx.fillStyle=`rgba(${c||'0,0,0'},${clamp(a,0,1)})`;ctx.fillRect(0,0,W,H)}
 /* chapter colours (chapters/ch2-silent-bells/CH2-SPEC.md): II tide turquoise, III roots moss green leaning yellow */
 const CH_COL=LB.CH_COL;   // table commune (shared/js/24-cine.js)
-/* title card of a cinematic: `cap` = cap height of the name (× its font size), `gap` = space between the eyebrow and the name (px) */
-const TITLE_T={cap:.78,gap:14};
-function title(t,t0,eye,name,col,ncol){if(t<t0)return;const a=clamp((t-t0)/.5,0,1);ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
-  // the name first (its size may shrink to fit), then the eyebrow above it: its baseline clears the cap height of the name (TITLE_T.cap) whatever the size
-  ctx.font='800 64px '+LB.FONT.display;let fs=64;{const mw=ctx.measureText(name.toUpperCase()).width;if(mw>W-120){fs=Math.floor(64*(W-120)/mw);ctx.font=`800 ${fs}px ${LB.FONT.display}`}}
-  const y=H*.42+(1-a)*8;ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillText(name.toUpperCase(),W/2+3,y+3);ctx.fillStyle=ncol||'#f4eee4';ctx.fillText(name.toUpperCase(),W/2,y);
-  ctx.font='700 16px '+LB.FONT.body;ctx.fillStyle=col;ctx.fillText(eye.toUpperCase().split('').join(String.fromCharCode(8202)),W/2,y-fs*TITLE_T.cap-TITLE_T.gap);
-  ctx.fillStyle=col;ctx.fillRect(W/2-60*a,H*.42+18,120*a,3);ctx.restore()}
+/* title card of a cinematic: phase line, boss name, thread and bell (LB.nomPhase, shared/js/24-cine.js) */
+function title(t,t0,eye,name,col){LB.nomPhase(ctx,t-t0,eye,name,col)}
 const FALL=(()=>{const R=mulberry(91);let rank=0;const ids=TOWER.map((p,i)=>i).filter(i=>!FIXED(TOWER[i].k)).sort((a,b)=>TOWER[a].e.y-TOWER[b].e.y);
   const out={};ids.forEach(i=>{const p=TOWER[i],dir=rank%2?1:-1;let x=clamp(p.e.x+dir*(50+rank*20)+(R()-.5)*20,380,945),y=GY-13,r=(R()-.5)*.5;
     if(p.k==='sbell'){y=GY-34;r=dir*Math.PI/2}else if(p.k==='seg'){y=GY-10;r=(R()-.5)*.3}else if(p.k==='head'){x=470;y=GY-38;r=-Math.PI/2}

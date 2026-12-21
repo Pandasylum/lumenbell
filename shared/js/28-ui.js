@@ -120,7 +120,7 @@ LB.HUD_CSS=()=>{const T=LB.HUD_T,s='.bars .pips span',sock='color-mix(in srgb,va
  s+'>i.spent{opacity:.3}\n'+
  '@keyframes hudM{0%{transform:skewX('+(-T.skew)+'deg) translateY(-5px) scale(1.9)}100%{transform:skewX('+(-T.skew)+'deg)}}\n'+
  '.lb-rm .bars .pips span::before,.lb-rm .bars .pips span::after,.lb-rm .bars .bar .pips,.lb-rm .bars .bar span b,.lb-rm .bars .pips span>i{animation:none!important}\n'};
-LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
+LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
   OUT='.mbtn:not(.gear),.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
   CARD='.card,.mcard .tnote,.hsbox',   /* contour --lis, fond dégradé */
   SOLID='.btn:not(.ghost)',   /* plein --lis */
@@ -173,7 +173,7 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.stage canvas{clip-path:'+T.cv+'}\n'+
  '.phases button{min-height:'+T.phMinH+'px;min-width:'+T.touch+'px}\n'+
  '@media (max-height:520px) and (orientation:landscape){.phases button,.mbtn{min-height:'+T.touch+'px}.phases button{min-width:34px;padding:0 2px}.hright,.phases{gap:2px}.mbtn{padding:0 5px}}\n'+
- LB.LAND_CSS()};   /* mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
+ LB.LAND_CSS()+LB.CHARTE_CSS()};   /* charte des boutons et des textes : 35-charte.js ; mise à l'échelle de l'écran de combat : LB.fit (plus bas) */
 /* ---------- paysage sur téléphone (planche docs/planches/mobile-paysage-v4.html, validée par Kevin le 20 déc.) ----------
    Même seuil que le reste du paysage bas (max-height:520px, paysage). Le décor reste entier dans son cadre taillé : l'arène 16:9 prend toute
    la hauteur, centrée (aw = sa largeur). Posés sur le haut de l'arène : vie du Veilleur et vie du boss, chacune au-dessus de son personnage
@@ -227,7 +227,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mcard{margin-block:auto;position:relative;z-index:1;display:grid;padding:8px 0;gap:12px;justify-items:center;text-align:center;width:'+M.cardW+'}\n'+
  '.mcard h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(40px,9vw,88px);line-height:1;letter-spacing:.04em;text-wrap:balance;color:'+LB.BRAND.bell+'}\n'+
  '.mcard h2 span{color:'+c+'}\n'+
- '.tt svg{display:block;width:min(5.4em,85%);height:auto;margin:.06em auto 0}\n'+
+ '.tt .orn{display:block;position:relative;width:min(5.4em,85%);margin:.06em auto 0}.tt .orn svg{display:block;width:100%;height:auto}.tt .orn .clo{position:absolute;left:'+LB.CLOCHE.left+';top:0;width:'+LB.CLOCHE.width+';overflow:visible}\n'+
  '.tt svg path,.tt svg circle{fill:var(--lis)}\n'+
  '.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:translateY('+M.raise+')}\n'+
  '@media (max-height:'+M.raiseMinH+'px){.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:none}}   /* écran bas : pas de remontée, le titre ne sort jamais de l\'écran */\n'+
@@ -246,7 +246,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mph[hidden]{display:none}\n'+
  '@media (max-width:560px){.mcard .tag,.mcard .how{display:none}.mcard{gap:8px}.mcard h2{font-size:34px}}\n'+
  '@media (max-width:480px){.mph{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.mph button b{font-size:17px;letter-spacing:.03em}.ov.menu{padding:16px 12px}.mcard h2{font-size:clamp(34px,11vw,48px)}}\n'+
- '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt svg{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .tag,.ov.menu .mcard .how{display:none}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
+ '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt .orn{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .tag,.ov.menu .mcard .how{display:none}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
  '@media (max-height:'+M.tinyH+'px) and (orientation:landscape){.ov.menu{padding-block:4px}.mcard{gap:4px;padding:0}.mcard .tnote{line-height:1.2}.mcard h2{font-size:26px;line-height:.85}.mcard .eyebrow.chap{font-size:14px;margin-top:0}.mcard .tnote{padding:4px 10px}.mcard .tnote b{font-size:14px}.mcard .tnote ul{padding-left:14px}}\n'+
  '#mphT{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}\n'+
  '@media (max-width:480px){#mphT{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}#mphT #mBackT{grid-column:1/-1}}\n'+
@@ -469,14 +469,14 @@ LB.menu=(()=>{
     LB.settings.mount(stage,$('mGear'),h.onSet);
     LB.gameGear();
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
-    card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell'+LB.TITLE_SVG+'</h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
+    card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell<i class="orn">'+LB.TITLE_SVG+LB.CLOCHE.svg+'</i></h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
       '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button><button class="btn ghost" id="mRetry" type="button" hidden>Retry</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+
       '<div class="tnote" id="trialNote" hidden><b></b><ul>'+LB.TRIAL_RULES.map(()=>'<li></li>').join('')+'</ul></div>'+
       '<p class="how"></p><p class="ver" aria-label="Version '+LB.VERSION+'">v'+LB.VERSION+'</p>'+
       (LB.fromHub?'<div class="mfoot"><button type="button" class="mlink" id="mHub">'+LB.hubIcon()+'<span class="nm"></span></button></div>':''));
-    m.appendChild(card);
+    m.appendChild(card);LB.charte.titre(card.querySelector('.tt'),['Lumen','Bell']);
     /* scène : cadrée sur le bas en paysage, entière en portrait (comme au Chapitre I) */
     const sv=m.querySelector('.mscene');if(sv){const fit=()=>sv.setAttribute('preserveAspectRatio',innerWidth/innerHeight<1.2?'xMidYMax meet':'xMidYMax slice');fit();addEventListener('resize',fit)}
     m.querySelectorAll('.mph button').forEach(bt=>bt.addEventListener('click',()=>{
@@ -550,7 +550,7 @@ LB.menu=(()=>{
    relâcher une charge pleine : le bouton scintille, relâcher avant : le doré se retire. Un clic sec à chaque changement de phase (LB.hud.track).
    Aucun repère sur le boss : ne reflète que l'appui du joueur. */
 LB.WARD_SYM='<svg class="wsym" viewBox="-30 -36 60 60" aria-hidden="true" focusable="false"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M-4-26h8v5h-8z" stroke-width="2"/><path d="M0-26v-6" fill="none" stroke-width="2.5"/><path d="M-13-19h26l-4 8h-18z" stroke-width="1.5"/><path d="M-12-11h24v22h-24z" fill="none" stroke-width="3"/><path d="M-5 8c-4-5 0-9 1-14 3 3 8 6 4 14z" stroke="none"/><path d="M-14 11h28v6h-28z" stroke-width="1.5"/></g></svg>';   /* bouton d'action : un symbole, aucun mot (planche bouton-sans-nom, A) */
-LB.wardSym=()=>{const e=document.getElementById('ward');if(!e)return;const n=LB._('Action','Action');if(!e.querySelector('.wsym'))e.innerHTML=LB.WARD_SYM;if(e.getAttribute('aria-label')!==n)e.setAttribute('aria-label',n)};
+LB.wardSym=()=>{const e=document.getElementById('ward');if(!e)return;const n=LB._('Action','Action');if(!e.querySelector('.wsym'))e.innerHTML='<i class="wv"></i>'+LB.WARD_SYM;if(e.getAttribute('aria-label')!==n)e.setAttribute('aria-label',n)};
 LB.WARD_FX={tap:.6,on:.12,off:.3,hold:.1,charge:.7,spark:.55,rest:'#6fd3ff',live:'#ffc15a'};   /* secondes ; hold : délai avant la charge ; couleurs : repos, appui */
 LB.wardFx=(()=>{
   let bound=false,on=false,tm=0,t0=0;const el=()=>document.getElementById('ward'),T=LB.WARD_FX,CH=()=>(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:.25);
@@ -660,6 +660,7 @@ LB.helpOffer=()=>LB._('Enable visual help',"Activer l'aide visuelle");
    b = avant sa fin (a = b pour un appui), g = 'tap' | 'hold' | 'rel' | 'still', w = fenêtre propre (s, sinon act) ; act = fenêtre du geste ;
    held = le Veilleur tient. Rendu : monture taillée, éclats à facettes (assise, masse, touche), liseré, aucun halo. Table LB.CUE_T (y = hauteur au-dessus des pieds). */
 LB.CUE_T={lead:1.35,L:190,h:12,pad:36,tail:.22,cap:9,capIn:11,fade:.18,y:208,skew:5,
+  lowH:520,z:1.15,zLow:1.45,   /* agrandie, surtout sur téléphone en paysage (lowH : hauteur de fenêtre) */
   pale:'#fff3d6',paleLo:'#d9c08e',still:'#8f88a8',lis:'rgba(255,226,190,.55)'};
 LB.cue=(()=>{
   const T=LB.CUE_T;let P=null;
@@ -687,7 +688,7 @@ LB.cue=(()=>{
     const inZ=M.some(m=>m.g!=='still'&&pt(m)>=0&&pt(m)<=(m.w||act));
     const first=Math.min(...M.map(m=>m.a)),last=Math.max(...M.map(m=>m.b));
     const al=cl((T.lead-first)/T.fade,0,1)*cl((last+T.tail)/T.fade,0,1);
-    c.save();c.globalAlpha=al;
+    const z=innerHeight<=T.lowH?T.zLow:T.z;c.save();c.globalAlpha=al;c.translate(cx,y+h);c.scale(z,z);c.translate(-cx,-y-h);
     /* la monture : pierre sombre en biseau, bouts en pointe, assise dessous, liseré dessus */
     c.fillStyle=C.bedLo;c.beginPath();c.moveTo(x0-10,my+1);c.lineTo(x0+k,y-2);c.lineTo(xr+k,y-2);c.lineTo(xr+10,my+1);c.lineTo(xr-k,y+h+3);c.lineTo(x0-k,y+h+3);c.closePath();c.fill();
     para(c,x0,y,T.L,h,k);c.fillStyle=C.bed;c.fill();

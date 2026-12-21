@@ -22,3 +22,4 @@ js/31-feats.js
 js/32-ailes.js
 js/33-volume.js
 js/34-menu-scene.js
+js/35-charte.js
