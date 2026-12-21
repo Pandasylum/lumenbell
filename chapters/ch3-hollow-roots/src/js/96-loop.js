@@ -6,7 +6,6 @@ function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.deviceP
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
 /* un seul bouton (Espace, ↑, W, Z, toucher l'arène ou le bouton) : LB.input, shared/js/28-ui.js ; P pause, R réessayer */
-LB.wardFx.hold=true;   /* tenir et relâcher : le liseré se charge (28-ui.js) */
 LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey});
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});

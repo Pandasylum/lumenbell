@@ -1369,13 +1369,13 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
- '@property --wc{syntax:"<number>";inherits:false;initial-value:0}\n'+
- '.ward{--wc:0;transition:--wc var(--wcT,.25s) linear}\n'+
- '.ward.fx-h::before{background:conic-gradient(from -90deg,var(--ward) 0,var(--ward) calc(var(--wc)*1turn),color-mix(in srgb,var(--ward) calc(100% - var(--wc)*55%),var(--night)) 0)}\n'+
- '.ward.fx-hold{--wc:1}\n'+
+ '@property --wc{syntax:"<number>";inherits:true;initial-value:0}\n'+
+ '.ward{--ward:var(--wardRest,#6fd3ff);--wc:0;transition:--wc var(--offT,.3s) ease-out}\n'+
+ 'html .controls>.ward.fx-on.fx-on::before,html .ward.fx-on.fx-on::before{background:color-mix(in srgb,var(--wardOn,#ffc15a) calc(var(--wc)*100%),var(--ward))}\n'+
+ 'html .controls>.ward.fx-on.fx-on::after,html .ward.fx-on.fx-on::after{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--wardOn,#ffc15a) 42%,var(--night)) calc(var(--wc)*80%),color-mix(in srgb,var(--ward) 12%,var(--night)) calc(var(--wc)*80% + 22%))}\n'+
+ '.ward.fx-on{--wc:1;transition-duration:var(--onT,.12s);color:var(--wardOn,#ffc15a)}\n'+
  '.ward.fx-tap{animation:wardTap var(--tapT,.6s) cubic-bezier(.2,.7,.2,1)}\n@keyframes wardTap{0%{transform:scale(.94);filter:none}22%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:none;filter:none}}\n'+
- '.ward.fx-rel{animation:wardRel var(--relT,.5s) cubic-bezier(.3,.6,.3,1)}\n@keyframes wardRel{0%{transform:scale(1);filter:brightness(1.6)}30%{transform:scale(.9);filter:brightness(1.3)}65%{transform:scale(1.06);filter:none}100%{transform:none}}\n'+
- '@media (prefers-reduced-motion:reduce){.ward.fx-tap,.ward.fx-rel{animation:none}}\n'+
+ '@media (prefers-reduced-motion:reduce){.ward.fx-tap{animation:none}}\n'+
  'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
@@ -1412,7 +1412,7 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html .top #phases{position:fixed;left:50%;top:'+T.phTop+'px;transform:translateX(-50%)}\n'+
  'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:calc(max('+T.menuR+'px,'+sr+') + '+T.gearW+'px)}\n'+
  'html .top #gearMenu{position:fixed;top:'+T.phTop+'px;right:max(6px,'+sr+')}\n'+
- 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s,--wc var(--wcT,.25s) linear}\n'+
+ 'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s,--wc var(--offT,.3s) ease-out}\n'+
  'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
  'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
  'html .controls>.ward.hint{animation:wardHint .9s steps(1,end) infinite}\n@keyframes wardHint{0%,100%{filter:none}20%{filter:brightness(1.7)}35%{filter:none}55%{filter:brightness(1.45)}70%{filter:none}}   /* scintille : le bouton Bloquer à la leçon du premier bloquer */\n'+
@@ -1712,21 +1712,16 @@ LB.menu=(()=>{
   return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
 
-LB.WARD_FX={tap:.6,rel:.5,charge:.25,delay:.12};   
+LB.WARD_FX={tap:.6,on:.12,off:.3,rest:'#6fd3ff',live:'#ffc15a'};   
 LB.wardFx=(()=>{
-  let t=0,tm=0,on=false,bound=false;const el=()=>document.getElementById('ward'),T=LB.WARD_FX;
-  const play=(c,v)=>{const e=el();if(!e)return;e.style.setProperty(v,(T[c==='fx-tap'?'tap':'rel'])+'s');e.classList.remove('fx-tap','fx-rel');void e.offsetWidth;e.classList.add(c)};
-  const down=()=>{const e=el();if(!e||!fx.hold||on)return;on=true;t=performance.now();e.style.setProperty('--wcT',(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:T.charge)+'s');clearTimeout(tm);tm=setTimeout(()=>{if(on)e.classList.add('fx-hold')},T.delay*1000)};
-  const up=()=>{const e=el();if(!e||!on)return;on=false;clearTimeout(tm);const charged=e.classList.contains('fx-hold')&&performance.now()-t>=(T.delay+(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:T.charge))*1000;e.classList.remove('fx-hold');if(charged)play('fx-rel','--relT')};
-  const fx={hold:false,
-    bind(){if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'];
-      e.classList.toggle('fx-h',!!fx.hold);
+  let bound=false;const el=()=>document.getElementById('ward'),T=LB.WARD_FX;
+  const down=()=>{const e=el();if(e)e.classList.add('fx-on')},up=()=>{const e=el();if(e)e.classList.remove('fx-on')};
+  return{bind(){if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'],S=e.style;
+      S.setProperty('--wardRest',T.rest);S.setProperty('--wardOn',T.live);S.setProperty('--onT',T.on+'s');S.setProperty('--offT',T.off+'s');S.setProperty('--tapT',T.tap+'s');
       document.addEventListener('pointerdown',ev=>{if(ev.target&&(ev.target.id==='ward'||ev.target.id==='c'))down()},true);
       for(const n of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(n,up,true);
       window.addEventListener('blur',up);window.addEventListener('keydown',ev=>{if(!ev.repeat&&ACT.includes(ev.key))down()});window.addEventListener('keyup',ev=>{if(ACT.includes(ev.key))up()})},
-    setHold(v){fx.hold=!!v;const e=el();if(e)e.classList.toggle('fx-h',fx.hold);if(!fx.hold){on=false;if(e)e.classList.remove('fx-hold')}},
-    tap(){play('fx-tap','--tapT')}};
-  return fx})();
+    tap(){const e=el();if(!e)return;e.classList.remove('fx-tap');void e.offsetWidth;e.classList.add('fx-tap')}}})();
 
 LB.input=(()=>{
   const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'];let h={},bound=false;
@@ -7927,7 +7922,6 @@ new ResizeObserver(fitMain).observe($('stage'));fitMain();
 function skip(){if(S.mode==='prologue'||S.mode==='epilogue')LB.cine.skip();else if(S.mode==='cine'&&S.cine&&cineSeen(S.phase,S.cine.k))endCine()}
 $('skip').addEventListener('click',skip);
 function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();S.d.trial?startRun(S.dk,true):retryPhase()}
-LB.wardFx.hold=true;   
 LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
   skip:e=>{if(S.mode!=='cine')return false;const k=e.key;if(k==='Enter'||k==='Escape'){e.preventDefault();skip()}else if(LB.input.ACT.includes(k))e.preventDefault();return true}});
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});

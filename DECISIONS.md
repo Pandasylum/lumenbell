@@ -278,4 +278,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-20 · Tours des cinés du C1 en ombre (Flèches à la forme du hub, Phare sommet rempli), fonction commune LB.da.fleche : docs/decisions/2026-12-20-tours-ombres-c1.md
 - 2026-12-21 · Chaque bruitage accordé à son image (sujet et durée du geste), moments forts plus présents, bruitages +1,5 dB : docs/decisions/2026-12-21-sons-accord-image.md
 - 21 déc. : calques vidés par le navigateur (C1 P3, décor noir) : détection et reconstruction automatiques (LB.mem.lost), C1 P3 ~25 Mo plus léger. Cause non reproduite en local (hypothèse : mémoire graphique saturée).
-- 2026-12-21 · Bouton d'action : trois états (tap, tenir, relâcher), sans repère de timing · docs/decisions/2026-12-21-bouton-trois-etats.md
+- 2026-12-21 · Bouton d'action : bleu au repos, doré à l'appui, clic au changement de phase · docs/decisions/2026-12-21-bouton-trois-etats.md
