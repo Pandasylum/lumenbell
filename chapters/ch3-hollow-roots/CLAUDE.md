@@ -8,7 +8,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapit
 
 ## Fichiers (`src/js/`)
 - Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
-- DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `60-da-scenes`. Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois : `26-villageois` (`VI`, partout dans le chapitre). Finition des boss (kit `FIN`, ancien égaré de la masse P2, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
+- DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `14-villageois` (villageois et Sonneur du décor et des cinés, `PERSO`), `60-da-scenes` (repères communs). Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois du combat : `26-villageois` (`VI`, trois phases). Finition des boss (kit `FIN`, ancien égaré de la masse P2, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 
