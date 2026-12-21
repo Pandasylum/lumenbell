@@ -377,7 +377,7 @@ function drawEnd(t,L){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1
   if(u>E.glas&&u<E.glas+3){const v=u-E.glas,tb=TOWER;X.save();X.globalCompositeOperation='screen';gl(X,tb[0],tb[1],50,'255,214,140',.7*(1-v/3));X.restore();for(let i=0;i<3;i++){const q=clp((v-i*.9)/1.4,0,1);if(q>0&&q<1){X.strokeStyle='rgba(255,226,160,'+(.8*(1-q))+')';X.lineWidth=3*(1-q)+.6;X.beginPath();X.arc(tb[0],tb[1],12+60*ez(q),0,TAU);X.stroke()}}}}
 /* ---------- le Veilleur ---------- */
 function heroPose(t){const p=S.pl;
-  if(S.mode==='intro'){const ct=t-S.cineT0,w=S.ph<2&&ct<2.8;return{pose:w?'walk':'idle',o:{},dx:S.ph>=2?0:-280*(1-ez(clp(ct/2.8,0,1)))}}   /* il arrive en marchant */
+  if(S.mode==='intro'){const D=2.8,L=280,f=.45,ct=t-S.cineT0,w=S.ph<2&&ct<D,u=clp(ct/D,0,1);return{pose:w?'walk':'idle',o:w?{vit:L/D*(1+f*(1-2*u))}:{},dx:S.ph>=2?0:-L*(1-u-f*(u-u*u))}}   /* il arrive en marchant */
   if(S.mode==='dead')return{pose:'down',o:{k:1}};
   if(S.ph===3){   /* phase III : le contre (orage, foudre) lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
     const cnt=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});

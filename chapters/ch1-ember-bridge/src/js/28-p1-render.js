@@ -330,6 +330,9 @@ if(e.k==='hit'){
   }
 }
 function drawSombre(){const a=RP.G===G?RP.sombre:0;if(a>.01){ctx.fillStyle='rgba(40,4,14,'+a+')';ctx.fillRect(0,0,W,H)}}
+/* traînées des armes (marteau, boule) : points datés (dernière case = G.time), gardés VFX.trainee s ; elles s'effilent et s'éteignent d'elles-mêmes, à toute cadence d'écran */
+function trVieux(L,k){while(L.length&&(G.time-L[0][k]>VFX.trainee||L[0][k]>G.time))L.shift()}
+function trPose(L,k,p){const d=L[L.length-1];if(d&&d[k]===p[k])L[L.length-1]=p;else L.push(p)}
 function drawBoss(){
   const b=G.boss,pz=pose(),t=G.time;
   rpStep();
@@ -358,7 +361,7 @@ function drawBoss(){
    const tg=Math.max(R[0],Math.min(R[1],-Math.asin((vy-hy)/d)*R[2]))*(b.s==='dead'?0:1);CW.look+=(tg-CW.look)*.12}
   const lg=k=>Math.max(-45,Math.min(45,wk.leg(k)/s));
   const legs={f:[lg('f'),wk.lift.f/s,-wk.lift.f*.004],n:[lg('n'),wk.lift.n/s,-wk.lift.n*.004]};
-  const trail=b.s==='sw1'||b.s==='sw2';if(!trail)G.swTrail.length=0;
+  const trail=b.s==='sw1'||b.s==='sw2';trVieux(G.swTrail,4);
   /* flammes de rage découpées, derrière lui (l'ancienne aura disparaît) */
   if(RP.f>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,reduce?0:t,RP.f);ctx.restore()}
   if(Math.abs(dy)<60)COLOSSE.ombres(ctx,{fx:legs.f[0],fl:legs.f[1],fa:legs.f[2],nx:legs.n[0],nl:legs.n[1],na:legs.n[2],plie:R.plie+RU.plie},X0,DECK,s,1-Math.min(1,Math.abs(dy)/60));   /* ombres de contact : ses deux pieds pèsent sur le pont */
@@ -371,14 +374,10 @@ function drawBoss(){
       COLOSSE.ailes(ctx,{lean:p[0],drop:p[1],sx:p[2],plie:R.plie+RU.plie},{bat:reduce?0:Math.sin(t*1.8)*.03});
       /* traînée du marteau (main proche -> tête), dans le repère du monde */
       ctx.save();ctx.scale(1/s,1/s);ctx.translate(-X0,-Y0);
-      for(let i=1;i<G.swTrail.length;i++){
-        const A=G.swTrail[i-1],B=G.swTrail[i];
-        ctx.fillStyle='rgba(255,170,70,'+(i/G.swTrail.length*.4)+')';
-        ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(A[2],A[3]);ctx.lineTo(B[2],B[3]);ctx.lineTo(B[0],B[1]);ctx.closePath();ctx.fill();
-      }
+      if(G.swTrail.length>2)LB.fx.trainee(ctx,G.swTrail);   /* traînée de feu qui s'effile */
       ctx.restore();
     },
-    front:rig=>{if(trail){const a=toW(rig.P),h=toW(rig.head);G.swTrail.push([a[0],a[1],h[0],h[1]]);if(G.swTrail.length>7)G.swTrail.shift()}}});
+    front:rig=>{if(trail){const a=toW(rig.P),h=toW(rig.head);trPose(G.swTrail,4,[a[0],a[1],h[0],h[1],G.time])}}});
   ctx.restore();
   if(RP.f>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageSol(ctx,reduce?0:t,RP.f);ctx.restore()}
   drawDust();
@@ -393,13 +392,8 @@ function drawBoss(){
     ctx.fillStyle=rg;ctx.beginPath();ctx.arc(h[0],h[1],34,0,6.283);ctx.fill();
   }
   colTip=tip;
-  if(b.s==='strike'||b.s==='rebound'||b.s==='rewind'){
-    G.trail.push([tip[0],tip[1]]);if(G.trail.length>7)G.trail.shift();
-  }else G.trail.length=0;
-  G.trail.forEach((q,i)=>{
-    ctx.fillStyle='rgba(255,170,70,'+(i/G.trail.length*.45)+')';
-    ctx.beginPath();ctx.arc(q[0],q[1],3+i*.9,0,6.283);ctx.fill();
-  });
+  trVieux(G.trail,2);if(b.s==='strike'||b.s==='rebound'||b.s==='rewind')trPose(G.trail,2,[tip[0],tip[1],G.time]);
+  LB.fx.filet(ctx,G.trail,13);
 }
 
 function drawPlayer(){
@@ -466,6 +460,7 @@ function drawHints(){
 
 /* contre du souffle : trois comètes de la lanterne au torse (celles du contre du souffle en phase III) ; le temps suit fl_stab puis l'horloge du jeu */
 const CMT={t:9,bt:0,mark:0,A:null};
+const CM={i:0,A:null,x:v=>CM.A[0]+(ORB_T[0]+(CM.i-1)*10-CM.A[0])*v*v*(3-2*v),y:v=>CM.A[1]+(ORB_T[1]+(CM.i-1)*14-CM.A[1])*v+VFX.cometes.arc[CM.i]*Math.sin(v*Math.PI)};   /* trajet de la comète i */
 function drawComets(){
   const b=G.boss,C=VFX.cometes,tm=reduce?0:G.time;
   if(b.s==='fl_stab'){CMT.t=CMT.bt=b.t;CMT.mark=G.time;if(WL)CMT.A=WL.slice()}else if(CMT.t<2)CMT.t=CMT.bt+(G.time-CMT.mark);
@@ -473,21 +468,20 @@ function drawComets(){
   k3charge(ctx,A,t/(C.depart+C.ecart*C.n),tm);
   for(let i=0;i<C.n;i++){
     const u=(t-C.depart-i*C.ecart)/C.vol;if(u<0)continue;
-    const pos=v=>[A[0]+(ORB_T[0]+(i-1)*10-A[0])*v*v*(3-2*v),A[1]+(ORB_T[1]+(i-1)*14-A[1])*v+C.arc[i]*Math.sin(v*Math.PI)];
-    if(u<1){for(let j=6;j>0;j--){const v=u-j*.05;if(v>0){const q=pos(v);COLFX.etoile(ctx,q[0],q[1],13-j*1.5,4,j+tm*9,'rgba(255,224,130,'+(.8-j*.11)+')',.4)}}
-      const q=pos(u);COLFX.etoile(ctx,q[0],q[1],17,6,tm*11,'#f2b640',.55);COLFX.etoile(ctx,q[0],q[1],9,6,-tm*9,'#fffbea',.6)}
-    else if(i<C.n-1){const d=t-C.depart-i*C.ecart-C.vol,q=pos(1);if(d<.18)COLFX.etoile(ctx,q[0],q[1],42*(1-d*4),8,i,'#fff3b0',.4);if(!reduce)COLFX.eclats(ctx,q[0],q[1],d,9,['#ffe58a','#ff9a35','#6a3a50'],230,30+i,DECK+5)}
+    const pos=v=>[CM.x(v),CM.y(v)];
+    /* chaque comète tire un ruban d'or qui refroidit en braise et la rattrape après l'impact (LB.fx.ruban) */
+    CM.i=i;CM.A=A;LB.fx.ruban(ctx,CM.x,CM.y,Math.max(0,u-C.ruban),Math.min(1,u),u>1?Math.max(0,1-(u-1)*2.6):1,tm);
+    if(u<1){const q=pos(u);COLFX.etoile(ctx,q[0],q[1],21,6,tm*11,'#f2b640',.55);COLFX.etoile(ctx,q[0],q[1],11,6,-tm*9,'#fffbea',.6)}
+    else if(i<C.n-1){const d=t-C.depart-i*C.ecart-C.vol,q=pos(1);if(d<.18)COLFX.etoile(ctx,q[0],q[1],46*(1-d*4),8,i,'#fff3b0',.4);if(!reduce)COLFX.eclats(ctx,q[0],q[1],d,9,['#ffe58a','#ff9a35','#6a3a50'],230,30+i,DECK+5)}
   }
 }
 function drawFx(){
   fxPoser(G.sparks,DECK);
   if(G.pierre&&!reduce)COLFX.eclats(ctx,G.pierre.x,G.pierre.y,G.time-G.pierre.t0,18,['#654055','#2c1534','#ff9a35','#3a1b38'],270,7,DECK+2);   /* rocher paré ou reçu : la pierre retombe */
   fxEtincelles(G.sparks);
-  /* parade : l'étoile d'or et de crème des phases II et III (même dessin que drawFx2) */
-  for(const r of G.rings){
-    const u=1-r.life/r.max;
-    ctx.save();ctx.globalAlpha=1-u;COLFX.etoile(ctx,r.x,r.y,24+90*u,8,u*1.5,'#ffe9a0',.38);COLFX.etoile(ctx,r.x,r.y,10+40*u,8,-u,'#fffbea',.4);ctx.restore();
-  }
+  /* parade : l'étoile d'or, pleine, qui claque puis se referme (elle ne pâlit pas en transparence) */
+  for(const r of G.rings){const u=1-r.life/r.max,z=u<.22?eo(u/.22):1-es((u-.22)/.78);if(z<.03)continue;
+    COLFX.etoile(ctx,r.x,r.y,78*z,8,.2+u*.5,'#d9a23c',.36);COLFX.etoile(ctx,r.x,r.y,61*z,8,.2+u*.5,'#ffe9a0',.36);COLFX.etoile(ctx,r.x,r.y,31*z,8,-.1-u*.6,'#fffbea',.42)}
   drawComets();
   ctx.textAlign='center';ctx.lineJoin='round';
   for(const f of G.floats){
@@ -500,15 +494,26 @@ function drawFx(){
   ctx.globalAlpha=1;
 }
 
-/* jets de flammes (souffle, fureur) : le jet découpé commun (COLFX.jet), aplats nets comme le reste du Colosse */
+/* jets de flammes (souffle, fureur) : le feu qui roule commun (LB.fx.jet, shared/js/23-fx-kit.js), aplats nets comme le reste du Colosse */
 function flameShape(front,al,wide,M0){COLFX.jet(ctx,M0||colMouthW,front,20+wide*50,reduce?0:G.time,al)}
-/* souffle ou jet paré : il s'écrase sur la garde et se fend en deux langues (rien ne disparaît en une image) */
+/* lumière que les sorts posent sur les dalles (BRD.lum) : lanterne (0 à 1) selon le geste du Veilleur, souffle (0 à 1) selon le jet ; tout monte et retombe en glissant */
+function lanSol(){const s=G.pl.s,D=VFX.sol2,k=s==='dash'||s==='stab'||s==='cast'||s==='ring'||s==='final'?1:s==='act'?D.act:D.repos;return LUM.lan+=(k-LUM.lan)*(reduce?1:.14)}
+function feuSol(){const b=G.boss,f=FEN.f,F=G.fy;let k=0;
+  if(b.s==='fl_in')k=.4*es(clamp01(b.t/Math.min(T.fli,b.fli||T.fli)));else if(b.s==='fl_out')k=.4+.6*eo(clamp01(b.t/T.flo));else if(b.s==='fl_rec')k=1-clamp01(b.t/.45);
+  else if(F&&b.s==='fy_j')k=.6*eo(clamp01(b.t/.3));else if(G.jf)k=.6*clamp01(G.jf.t/.22);
+  if(f){const u=(G.time-f.t0)/.9;if(u>=0&&u<1)k=Math.max(k,(f.gros?1:.6)*(1-es(u)))}return Math.min(1,k)*(reduce?1:.92+.08*Math.sin(G.time*27))}
+const LUM={lan:.62};
+/* souffle ou jet paré : il s'ouvre en deux gerbes sur la garde, et le grand souffle laisse des flammes sur les dalles, qui s'éteignent (rien ne disparaît en une image) */
 const FEN={prev:'',f:null,jf:null};
+/* gerbes : courbes depuis la garde (4 points, 1 = grand souffle), demi-largeur, décalage du vacillement ; restes : place, hauteur, demi-largeur, retard (s) de chaque flamme */
+const GERBES=[[[0,0,-4,-70,28,-158,112,-168],21,0],[[4,-6,22,-54,64,-96,134,-92],14,2],[[0,6,6,50,50,80,150,66],16,4]],GP=[[0,0],[0,0],[0,0],[0,0]];
 function drawFendu(){
-  const f=FEN.f;if(!f)return;const F=VFX.fendu,u=(G.time-f.t0)/F.vie;if(u>=1||u<0){FEN.f=null;return}
-  const k=f.gros?1:.6,e=eo(u),a=1-u*u,o=[BAR[0]+4,BAR[1]],tm=reduce?0:G.time;
-  COLFX.jet(ctx,o,[o[0]+F.haut[0]*e*k,o[1]+F.haut[1]*e*k],(12+16*e)*k,tm,a);
-  COLFX.jet(ctx,o,[o[0]+F.bas[0]*e*k,Math.min(DECK-2,o[1]+F.bas[1]*e*k)],(10+12*e)*k,tm+3,a);
+  const f=FEN.f;if(!f)return;const F=VFX.fendu,d=G.time-f.t0,u=d/F.vie;if(d>=F.reste||d<0){FEN.f=null;return}
+  const tm=reduce?0:G.time,k=f.gros?1:.6,ox=BAR[0]+6,oy=BAR[1];
+  if(u<1){const k1=Math.min(1,.35+eo(u)*.8),k0=es(clamp01((u-.35)/.65))*.95,z=Math.pow(1-u,.7);
+    for(const [q,w,ph] of GERBES){for(let i=0;i<4;i++){GP[i][0]=ox+q[i*2]*k;GP[i][1]=Math.min(DECK-1,oy+q[i*2+1]*k)}LB.fx.langue(ctx,GP,w*k,k0,k1,z,tm+ph)}}
+  if(f.gros)for(let i=0;i<F.sol.length;i++){const S=F.sol[i],q=(d-.06-i*.035)/S[4];if(q<=0||q>=1)continue;
+    COLFX.flamme(ctx,ox+14+S[0],DECK+S[1],S[2]*(1-q*.4),S[3]*Math.sin(Math.min(1,q*5)*1.57)*(1-q),-5,tm*13+i*2.1)}
 }
 function drawFlame(){
   const b=G.boss;
@@ -563,6 +568,7 @@ function rockFaille(x,k){const w=40+120*k;let sd=23;const rn=()=>(sd=(sd*16807)%
   ctx.save();ctx.lineCap='round';ctx.lineJoin='miter';
   [[16,'#12040e'],[10,'#8e2418'],[5,'#e9561b'],[2,'#ffe08a']].forEach(([lw,col])=>{ctx.strokeStyle=col;ctx.lineWidth=lw*(.4+.6*k);ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()});
   ctx.restore();return P}
+const RKT={S:null,x:v=>RKT.S[0]+(RK[0]-RKT.S[0])*ei(v),y:v=>RKT.S[1]+(RK[1]-RKT.S[1])*ei(v)};   /* trajet du bloc */
 function drawRock(){
   const b=G.boss,t=reduce?0:G.time;
   const S=[RKX[b.rki||0],RK_S[1]];
@@ -580,12 +586,8 @@ function drawRock(){
   }
   if(b.s==='rk_j'){
     const q=clamp01(b.t/.55),pos=lerp2(S,RK,ei(q));
-    /* traînée : rubans de flammes découpées qui s'amincissent derrière le bloc */
-    const pts=[];for(let i=0;i<=9;i++){const qq=Math.max(0,q-i*.035);pts.push(lerp2(S,RK,ei(qq)))}
-    [[30,'#8e2418'],[22,'#d4501f'],[13,'#ff9a35'],[5,'#ffe08a']].forEach(([w,col])=>{const g=[],d=[];
-      pts.forEach((p,i)=>{const nx=pts[Math.max(0,i-1)],pv=pts[Math.min(pts.length-1,i+1)],an=Math.atan2(pv[1]-nx[1],pv[0]-nx[0]),ww=w*(1-i/pts.length)*(i%2?1.15:.8);
-        g.push([p[0]-Math.sin(an)*ww,p[1]+Math.cos(an)*ww]);d.push([p[0]+Math.sin(an)*ww,p[1]-Math.cos(an)*ww])});
-      COLFX.poly(ctx,[...g,...d.reverse()],col)});
+    /* traînée : ruban de feu qui s'effile derrière le bloc (LB.fx.ruban) */
+    RKT.S=S;LB.fx.ruban(ctx,RKT.x,RKT.y,Math.max(0,q-.38),q,2.3,t,LB.fx.RUBAN.feu);
     meteorRock(pos[0],pos[1],G.time*5,1);
     for(let i=0;i<3;i++)COLFX.flamme(ctx,pos[0]+(i-1)*14,pos[1]-18,8,(22+10*Math.sin(t*17+i))*(1+q*.3),-14,t*15+i,.9);
   }
@@ -737,6 +739,7 @@ function orbeFlat(x,y,r,rot){
   for(let i=0;i<8;i+=2)COLFX.poly(ctx,[[x,y],pts[i],pts[(i+1)%8]],'#ffe58a');
   COLFX.poly(ctx,[[x-r*.5,y-r*.1],[x-r*.1,y-r*.55],[x+r*.2,y-r*.1]],'#fffbea');
 }
+const ORT={A:null,x:v=>ORT.A[0]+(ORB_T[0]-ORT.A[0])*es(v),y:v=>ORT.A[1]+(ORB_T[1]-ORT.A[1])*es(v)-70*Math.sin(Math.PI*v)};   /* trajet de l'orbe */
 function drawOrb(){
   const p=G.pl;if(p.s!=='cast')return;
   /* départ : la lanterne du Veilleur au moment du jet (la pose la déplace) ; vol et cible comme avant */
@@ -749,10 +752,7 @@ function drawOrb(){
     const a=eo(p.t/T.cast);let sd=4;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
     for(let i=0;i<12;i++){const an=rn()*6.283,ph=(p.t*1.6+rn())%1,d=(1-ph)*72;COLFX.etoile(ctx,cr[0]+Math.cos(an)*d,cr[1]+Math.sin(an)*d,3+3*ph,4,an,'rgba(255,230,140,'+(a*ph)+')',.35)}
   }
-  if(!charge)for(let i=1;i<=5;i++){
-    const qq=Math.max(0,q-i*.05),tp=lerp2(cr,ORB_T,es(qq));tp[1]-=70*Math.sin(Math.PI*qq);
-    COLFX.etoile(ctx,tp[0],tp[1],Math.max(1,r*(.9-i*.14)),4,qq*5+i,'rgba(255,224,130,'+(.85-i*.14)+')',.4);
-  }
+  if(!charge){ORT.A=cr;LB.fx.ruban(ctx,ORT.x,ORT.y,Math.max(0,q-.45),q,1.35,reduce?0:G.time)}   /* même ruban d'or que les comètes : tout ce que lance la lanterne laisse la même traînée */
   orbeFlat(pos[0],pos[1],r,G.time*7);
 }
 function render(){
@@ -766,7 +766,7 @@ function render(){
   BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);
   drawEmbers(0,70,1);
   ctx.drawImage(pBridge(),0,0,W,H);
-  BRD.front(reduce?0:G.time,G.ix||0);drawSombre();fxNuit(G.flash);
+  BRD.lum(reduce?0:G.time,ctx,G.ix||0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);drawSombre();fxNuit(G.flash);
   drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();

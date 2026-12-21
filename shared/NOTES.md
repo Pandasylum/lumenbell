@@ -120,3 +120,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - 20 déc. 2026 · `LB.audio.play(...).stop(quand, fondu)` : constante de fondu en option ; `LB.feats` : un coup de cloche court par balancement (`FT.ring`).
 
 - 20 déc. soir : aide visuelle proposée à la 3e défaite en Normal (LB.HELP_AFTER), à chaque défaite en Facile ; bouton centré ; réglage Volume (25/50/75/100 %, lb-vol) dans la roue des chapitres et du hub.
+
+## 21 déc. 2026 · Refonte, lot 1
+`22-da-kit.js` : `LB.da.matiere`, `cumulus`, `banc`, `nappe`. `23-fx-kit.js` : `LB.fx.jet`, `langue`, `ruban`, `trainee`, `filet`, sans tableau créé par image ; `LB.lowMem` coupe fumée et langues détachées.
+`20-watcher.js` : Veilleur redessiné (articulé, cape simulée dans la mémoire de l'appel, `id` ou position). Options ajoutées : `vit`, `far` (bras du fond au bâton), `dos` ; retirées : `flat`, `white`, `staffAlpha`, `shoulder`, `armR`. `body` réduit le Veilleur entier, prise de la pose comprise.
