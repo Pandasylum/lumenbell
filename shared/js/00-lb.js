@@ -15,5 +15,5 @@ LB.$=id=>document.getElementById(id);
 LB.cacheLayer=(w,h,draw,o)=>{
   o=o||{};const k=o.k||LB.dpr,rd=o.round||Math.ceil,ty=Math.floor((o.y0||0)*k);
   const c=document.createElement('canvas');c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);
-  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);return c;
+  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);if(LB.mem)LB.mem.watch(c);return c;
 };

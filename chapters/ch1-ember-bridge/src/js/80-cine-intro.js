@@ -78,12 +78,12 @@ function iVal(c,p,t){
   c.restore();vign(c);
 }
 /* 3 : le Veilleur seul sur le pont */
-function pont(c,t){c.drawImage(bgFar,0,0,W,H);BRD.mist((t*.012)%1);BRD.archGlow(t);c.drawImage(bgBridge,0,0,W,H)}
+function pont(c,t){c.drawImage(pFar(),0,0,W,H);BRD.mist((t*.012)%1);BRD.archGlow(t);c.drawImage(pBridge(),0,0,W,H)}
 function onCtx(c,fn){const old=ctx;ctx=c;try{fn()}finally{ctx=old}}
 function iVeil(c,p,t){
   const u=ez(p/.82),z=lp(4.2,1.12,u);
   c.save();cam(c,z,lp(312,430,u),lp(DECK-132,DECK-150,u),480,270);
-  onCtx(c,()=>{ctx.drawImage(bgFar,0,0,W,H);BRD.mist((t*.012)%1);ctx.drawImage(bgBridge,0,0,W,H);BRD.archGlow(t)});
+  onCtx(c,()=>{ctx.drawImage(pFar(),0,0,W,H);BRD.mist((t*.012)%1);ctx.drawImage(pBridge(),0,0,W,H);BRD.archGlow(t)});
   glow(c,312,DECK-136,90,'255,224,110',.45+.1*Math.sin(t*3.1));
   c.fillStyle='rgba(6,3,12,.55)';c.beginPath();c.ellipse(PX+4,DECK+3,36,5,0,0,TAU);c.fill();
   LB.drawWatcher(c,PX,DECK,'idle',t,{id:71,glow:.7});
@@ -163,11 +163,11 @@ function arrivee(c,t,lt){
   const sec=reduce?0:choc(A4.g1,.35)*7+choc(A4.g2,.35)*8+choc(A4.impact,.8)*18+(lt>A4.pont&&lt<A4.g1?2.5*cl((lt-A4.pont)/1):0)+(lt>A4.cri&&lt<A4.cri+1?3:0);
   c.save();c.translate(Math.sin(t*91)*sec,Math.cos(t*77)*sec*.7);
   const zo=ez((lt-A4.hisse)/(A4.impact-A4.hisse));cam(c,lp(1.2,1.07,zo),lp(556,508,zo),lp(268,250,zo),480,270);
-  rect(c,-100,-100,1160,740,'#0d1229');onCtx(c,()=>{ctx.drawImage(bgFar,0,0,W,H)});
+  rect(c,-100,-100,1160,740,'#0d1229');onCtx(c,()=>{ctx.drawImage(pFar(),0,0,W,H)});
   rect(c,-100,-100,1160,740,'rgba(30,6,14,.4)');glow(c,CX,DECK+40,380,'255,100,35',.35+.5*ez((lt-A4.pont)/3));
   for(let i=0;i<9;i++){const u=(t*.16+i/9)%1;glow(c,CX-130+i*34+Math.sin(t+i)*20,DECK+70-u*230,30+u*70,'80,40,60',.5*Math.sin(u*Math.PI))}
   const devant=lt>A4.bond+.38;
-  const dessinePont=()=>{onCtx(c,()=>{BRD.archGlow(t);ctx.drawImage(bgBridge,0,0,W,H)});
+  const dessinePont=()=>{onCtx(c,()=>{BRD.archGlow(t);ctx.drawImage(pBridge(),0,0,W,H)});
     const sursaut=lt>A4.impact&&lt<A4.impact+.7?Math.sin((lt-A4.impact)/.7*Math.PI)*10:0;
     c.fillStyle='rgba(6,3,12,.55)';c.beginPath();c.ellipse(PX+4,DECK+3,36,5,0,0,TAU);c.fill();
     LB.drawWatcher(c,PX-ez((lt-A4.impact)/.35)*18,DECK-sursaut,'idle',t,{id:72,glow:.65})};

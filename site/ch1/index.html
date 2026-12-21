@@ -170,7 +170,7 @@ LB.$=id=>document.getElementById(id);
 LB.cacheLayer=(w,h,draw,o)=>{
   o=o||{};const k=o.k||LB.dpr,rd=o.round||Math.ceil,ty=Math.floor((o.y0||0)*k);
   const c=document.createElement('canvas');c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);
-  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);return c;
+  const x=c.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x);if(LB.mem)LB.mem.watch(c);return c;
 };
 LB.COMMON=['lang','snd','mus','help','tuto','feats'];
 LB.OLD_KEYS={'lb-lang':['pn-lang','eb-lang'],'lb-snd':['db-optSnd'],'lb-mus':['db-optMus'],'lb-help':['db-optHelp']};
@@ -210,7 +210,16 @@ LB.mem=(()=>{
       if(left>5){s.timer=setTimeout(go,left);return}
       if(s.built&&!s.uses.has(scr))free(s)};
     s.timer=setTimeout(go,LB.MEM_T.idle)}
+  let lastLost=-1e9;
+  const sen=document.createElement('canvas');sen.width=sen.height=8;
+  const senFill=()=>{const x=sen.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8)};senFill();
+  const rd=document.createElement('canvas');rd.width=rd.height=1;const rdx=rd.getContext('2d',{willReadFrequently:true});
+  function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;senFill();sets.forEach(s=>{if(s.built)free(s)});return true}
+  function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',lost);return c}
+  function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
+  watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
+    watch,lost,probe,sentinel:sen,
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
     enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
@@ -3214,13 +3223,17 @@ const BRD=(()=>{
   function archGlow(time,tgt){arches(tgt||ctx,reduce?.9:.9+.1*Math.sin(time*4.2))}
   return{build,mist,archGlow,sky,front};
 })();
+LB.mem.set('c1-bridge',{uses:['p1','p2','menu'],free:()=>{for(const c of [bgFar,bgBridge,vig])LB.mem.zero(c);bgFar=bgBridge=vig=null}});
+function pEns(){if(!bgFar)buildStatic();else LB.mem.use('c1-bridge')}
+const pFar=()=>{pEns();return bgFar},pBridge=()=>{pEns();return bgBridge},pVig=()=>{pEns();return vig};
 function buildStatic(){
   BRD.build();
   vig=LB.cacheLayer(W,H,c=>{
     const vg=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);
     vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');
     c.fillStyle=vg;c.fillRect(0,0,W,H);
-  },LAYER);
+  },{round:Math.floor,k:Math.max(.5,LB.dpr/4)});
+  LB.mem.use('c1-bridge');
 }
 const lanternBeam=(A,B,w,al)=>{
   if(!(al>0))return;
@@ -3365,6 +3378,7 @@ const COLOSSE=(()=>{
   function ik(S,H,side){const dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);const a=Math.atan2(dy,dx);d=Math.min(L1+L2-1,Math.max(Math.abs(L1-L2)+8,d));const b=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d));const e=a+side*b;const E=[S[0]+L1*Math.cos(e),S[1]+L1*Math.sin(e)];const W=[S[0]+d*Math.cos(a),S[1]+d*Math.sin(a)];return [E,W]}
 
   let SP=null;
+  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu'],free:()=>{SP=null;for(const k in AILES3)delete AILES3[k]}});
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
   function bakeK(...a){LIS.keep=true;const r=bake(...a);LIS.keep=false;return r}
   function bake(box,fn,rim,sh){if(LIS.on&&!LIS.keep)rim=null;const R=SP.R,e=mk(box[2]*R,box[3]*R),x=e.getContext('2d');x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);
@@ -3372,7 +3386,7 @@ const COLOSSE=(()=>{
       x.setTransform(1,0,0,1,0,0);x.drawImage(m,0,0)}
     return {e,box}}
   function build(){
-    const R=Math.min(3.2,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=.8*R;
+    LB.mem.use('c1-colosse');const R=Math.min(3.2,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=.8*R;
     const RIM='rgba(255,138,72,.9)',S3=[3,1],Mq=f=>x=>{x.scale(.8,.8);f(x)};
     SP.legF=bake([-108,-134,112,140],Mq(jambeL),RIM,S3);
     SP.legN=bake([-4,-134,112,148],Mq(jambeP),RIM,S3);
@@ -4219,8 +4233,8 @@ const BREACH=(()=>{
     ctx.restore();
     if(q<.3){const u=q/.3,rr=40+260*es(u);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=1-u;ctx.drawImage(sprGl,HOLE_X-rr,DECK-rr,rr*2,rr*2);ctx.restore()}
     if(hw<2)return;
-    const sk=LB.ailes.k(bgFar),BH=76;
-    ctx.drawImage(bgFar,x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
+    const sk=LB.ailes.k(pFar()),BH=76;
+    ctx.drawImage(pFar(),x0*sk,(DECK-BH)*sk,(x1-x0)*sk,BH*sk,x0,DECK-BH,x1-x0,BH);
     ctx.save();
     const g=ctx.createLinearGradient(0,DECK,0,H);g.addColorStop(0,'#160b14');g.addColorStop(.55,'#3a1418');g.addColorStop(1,'#7a2c12');
     ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(edgeX(0,-1,hw),DECK-1);ctx.lineTo(edgeX(0,1,hw),DECK-1);
@@ -4314,16 +4328,16 @@ function render(){
   ctx.save();
   if(G.shake>0&&!reduce)ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);
   DYN.cam(G,1);
-  ctx.drawImage(bgFar,0,0,W,H);
+  ctx.drawImage(pFar(),0,0,W,H);
   BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);
   drawEmbers(0,70,1);
-  ctx.drawImage(bgBridge,0,0,W,H);
+  ctx.drawImage(pBridge(),0,0,W,H);
   BRD.front(reduce?0:G.time,G.ix||0);drawSombre();fxNuit(G.flash);
   drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
   ctx.restore();
-  ctx.drawImage(vig,0,0,W,H);
+  ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(G.hurt);   
   if(G.mode==='intro'&&G.it<.7){ctx.fillStyle='rgba(0,0,0,'+(1-G.it/.7)+')';ctx.fillRect(0,0,W,H)}   
   if(G.p2&&G.pl.s==='final'){const fa=clamp01((G.pl.t-2.9)/.8);if(fa>0){ctx.fillStyle='rgba(0,0,0,'+fa+')';ctx.fillRect(0,0,W,H)}}
@@ -5544,7 +5558,7 @@ function renderQ(){
   drawFx2();drawPfx();
   DYN.braises();
   ctx.restore();
-  ctx.drawImage(vig,0,0,W,H);
+  ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(Q.hurt);
   let fade=0;
   if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);
@@ -6159,7 +6173,7 @@ const BEL3=(()=>{
       mur(c,x-24,y-14,48,26,91,13);rect(c,x-28,y-17,56,5,PC);rect(c,x-28,y-18,56,2,NE);
       c.fillStyle='#231a34';c.fill(P('M'+(x-9)+' '+(y-17)+'L'+(x-6)+' '+(y-66)+'H'+(x+6)+'L'+(x+9)+' '+(y-17)+'Z'));rect(c,x+4,y-66,2,49,LI);
       c.fillStyle='#2c1d38';c.fill(P('M'+(x-24)+' '+(y-82)+'H'+(x+24)+'L'+(x+14)+' '+(y-66)+'H'+(x-14)+'Z'))});
-    L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(480,270,260,480,290,620);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,18,.6)');c.fillStyle=v;c.fillRect(0,0,W,H)},LAYER);
+    L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(480,270,260,480,290,620);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,18,.6)');c.fillStyle=v;c.fillRect(0,0,W,H)},Object.assign({},LAYER,{k:Math.max(.5,LB.dpr/4)}));   
     L.voute=blob('150,120,170',.2);L.braise=blob('255,128,60',.42);
     L.brume=[blob('206,168,204',.42),blob('178,150,196',.55)];
     return L;
@@ -7330,12 +7344,12 @@ const MS_T={
   function decor(){
     const sil=silhouette(),C=MS_T.colosse;
     far=mk(CW,CH);const f=far.getContext('2d');
-    f.drawImage(bgFar,0,0,CW,CH);
+    f.drawImage(pFar(),0,0,CW,CH);
     f.globalAlpha=MS_T.masse.a;f.drawImage(fondu(teinte(flou(sil,MS_T.masse.flou),MS_T.masse.couleur),MS_T.masse.fondu),0,0);f.globalAlpha=1;
     f.drawImage(fondu(teinte(flou(sil,MS_T.floue.flou),C.couleur),MS_T.floue.fondu),0,0);
     f.drawImage(fondu(teinte(mk2(sil),C.couleur),MS_T.nette),0,0);
     near=mk(CW,CH);const n=near.getContext('2d');
-    n.drawImage(bgBridge,0,0,CW,CH);
+    n.drawImage(pBridge(),0,0,CW,CH);
     n.save();n.setTransform(S,0,0,S,0,0);BRD.archGlow(0,n);
     const V=MS_T.veilleur;
     LB.watcherShadow(n,V.x,DECK);
@@ -7668,12 +7682,12 @@ function iVal(c,p,t){
   mist(c,520,36,'90,60,100',.6,-t*14,5);ridge(c,520,16,83,'#0b0714',360);
   c.restore();vign(c);
 }
-function pont(c,t){c.drawImage(bgFar,0,0,W,H);BRD.mist((t*.012)%1);BRD.archGlow(t);c.drawImage(bgBridge,0,0,W,H)}
+function pont(c,t){c.drawImage(pFar(),0,0,W,H);BRD.mist((t*.012)%1);BRD.archGlow(t);c.drawImage(pBridge(),0,0,W,H)}
 function onCtx(c,fn){const old=ctx;ctx=c;try{fn()}finally{ctx=old}}
 function iVeil(c,p,t){
   const u=ez(p/.82),z=lp(4.2,1.12,u);
   c.save();cam(c,z,lp(312,430,u),lp(DECK-132,DECK-150,u),480,270);
-  onCtx(c,()=>{ctx.drawImage(bgFar,0,0,W,H);BRD.mist((t*.012)%1);ctx.drawImage(bgBridge,0,0,W,H);BRD.archGlow(t)});
+  onCtx(c,()=>{ctx.drawImage(pFar(),0,0,W,H);BRD.mist((t*.012)%1);ctx.drawImage(pBridge(),0,0,W,H);BRD.archGlow(t)});
   glow(c,312,DECK-136,90,'255,224,110',.45+.1*Math.sin(t*3.1));
   c.fillStyle='rgba(6,3,12,.55)';c.beginPath();c.ellipse(PX+4,DECK+3,36,5,0,0,TAU);c.fill();
   LB.drawWatcher(c,PX,DECK,'idle',t,{id:71,glow:.7});
@@ -7748,11 +7762,11 @@ function arrivee(c,t,lt){
   const sec=reduce?0:choc(A4.g1,.35)*7+choc(A4.g2,.35)*8+choc(A4.impact,.8)*18+(lt>A4.pont&&lt<A4.g1?2.5*cl((lt-A4.pont)/1):0)+(lt>A4.cri&&lt<A4.cri+1?3:0);
   c.save();c.translate(Math.sin(t*91)*sec,Math.cos(t*77)*sec*.7);
   const zo=ez((lt-A4.hisse)/(A4.impact-A4.hisse));cam(c,lp(1.2,1.07,zo),lp(556,508,zo),lp(268,250,zo),480,270);
-  rect(c,-100,-100,1160,740,'#0d1229');onCtx(c,()=>{ctx.drawImage(bgFar,0,0,W,H)});
+  rect(c,-100,-100,1160,740,'#0d1229');onCtx(c,()=>{ctx.drawImage(pFar(),0,0,W,H)});
   rect(c,-100,-100,1160,740,'rgba(30,6,14,.4)');glow(c,CX,DECK+40,380,'255,100,35',.35+.5*ez((lt-A4.pont)/3));
   for(let i=0;i<9;i++){const u=(t*.16+i/9)%1;glow(c,CX-130+i*34+Math.sin(t+i)*20,DECK+70-u*230,30+u*70,'80,40,60',.5*Math.sin(u*Math.PI))}
   const devant=lt>A4.bond+.38;
-  const dessinePont=()=>{onCtx(c,()=>{BRD.archGlow(t);ctx.drawImage(bgBridge,0,0,W,H)});
+  const dessinePont=()=>{onCtx(c,()=>{BRD.archGlow(t);ctx.drawImage(pBridge(),0,0,W,H)});
     const sursaut=lt>A4.impact&&lt<A4.impact+.7?Math.sin((lt-A4.impact)/.7*Math.PI)*10:0;
     c.fillStyle='rgba(6,3,12,.55)';c.beginPath();c.ellipse(PX+4,DECK+3,36,5,0,0,TAU);c.fill();
     LB.drawWatcher(c,PX-ez((lt-A4.impact)/.35)*18,DECK-sursaut,'idle',t,{id:72,glow:.65})};

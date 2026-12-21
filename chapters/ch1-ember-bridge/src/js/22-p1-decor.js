@@ -134,11 +134,18 @@ const BRD=(()=>{
   function archGlow(time,tgt){arches(tgt||ctx,reduce?.9:.9+.1*Math.sin(time*4.2))}
   return{build,mist,archGlow,sky,front};
 })();
+/* mémoire (LB.mem) : calques du pont (ciel, pont, vignette) libérés pendant la phase III (25 Mo à dpr 2, inutiles au sommet), refaits au prochain accès ;
+   accès toujours par pFar() / pBridge() / pVig() */
+LB.mem.set('c1-bridge',{uses:['p1','p2','menu'],free:()=>{for(const c of [bgFar,bgBridge,vig])LB.mem.zero(c);bgFar=bgBridge=vig=null}});
+function pEns(){if(!bgFar)buildStatic();else LB.mem.use('c1-bridge')}
+const pFar=()=>{pEns();return bgFar},pBridge=()=>{pEns();return bgBridge},pVig=()=>{pEns();return vig};
 function buildStatic(){
   BRD.build();
+  /* vignette : dégradé doux, cuit au quart de la finesse puis étiré (même image, un quart des octets) */
   vig=LB.cacheLayer(W,H,c=>{
     const vg=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);
     vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');
     c.fillStyle=vg;c.fillRect(0,0,W,H);
-  },LAYER);
+  },{round:Math.floor,k:Math.max(.5,LB.dpr/4)});
+  LB.mem.use('c1-bridge');
 }
