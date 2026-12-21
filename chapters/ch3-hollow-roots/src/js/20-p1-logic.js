@@ -143,6 +143,11 @@ function update(dt){
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   /* vortex du tenir (phase III) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */
   if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vx==null&&gt>=v.hs)v.vx=Math.max(S.pressT+REL.min,v.hs)}
+  /* villageois et boule (phases I et II) : le vortex du relâcher (th.vy, dessin seul : 28-p1-render.js, miniVortex) naît quand la tenue est chargée près du contact ; il se défait si on lâche (th.vyEnd) */
+  if(S.ph<3){const pend=S.th.filter(th=>!th.res&&th.g==='rel'&&(th.k==='vill'||th.k==='ball')).sort((a,b)=>a.ti-b.ti)[0];
+    if(pend){if(S.held&&!S.tired&&gt-S.pressT>=REL.min&&gt>=pend.ti-1.6){if(pend.vy==null||pend.vyEnd!=null){pend.vy=gt;pend.vyEnd=null}}else if(pend.vy!=null&&pend.vyEnd==null)pend.vyEnd=gt}}
+  /* porteur (phase III) : même naissance visuelle du vortex (th.vy, dessin seul, aucune règle de jeu) ; jamais pendant un vortex de tenir, jamais sans maintien */
+  if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min&&!S.th.some(th=>!th.res&&th.g==='rel'&&th.vx!=null)){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx===0).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vy==null&&gt>=v.hs&&gt<=v.ti)v.vy=Math.max(S.pressT+REL.min,v.hs)}
   for(const th of S.th){if(th.res)continue;
     if(th.learn){const L=P1.learn;   /* le Promeneur de l'apprentissage n'avance que tant qu'on maintient chargé, et attend devant le Veilleur */
       if(S.held&&gt-S.pressT>=REL.min&&gt>=th.t0+L.arrive)th.p=Math.min(1,(th.p||0)+dt/L.walk);
