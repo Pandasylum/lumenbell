@@ -32,7 +32,10 @@ LB.mem=(()=>{
   const sen=document.createElement('canvas');sen.width=sen.height=8;
   const senFill=()=>{const x=sen.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8)};senFill();
   const rd=document.createElement('canvas');rd.width=rd.height=1;const rdx=rd.getContext('2d',{willReadFrequently:true});
-  function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;senFill();sets.forEach(s=>{if(s.built)free(s)});return true}
+  let nLost=0;
+  function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
+    if(++nLost>=2&&!LB.lowMem){try{localStorage.setItem('lb-lowmem','1')}catch(e){}}   /* 2 pertes : finesse tactile au prochain chargement (jamais en plein combat) */
+    senFill();sets.forEach(s=>{if(s.built)free(s)});return true}
   function watch(c){c.addEventListener('contextlost',lost);c.addEventListener('contextrestored',lost);return c}
   function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);

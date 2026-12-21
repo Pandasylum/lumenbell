@@ -3,7 +3,7 @@ const ward=$('ward'),cvm=$('c'),ctxMain=cvm.getContext('2d');let SCm=1;
 /* adaptive glow quality (LB.quality, shared/js/14-quality.js), same thresholds as Chapter I: reduced from the start on touch screens, then cut if the frame rate stays low. */
 LB.quality.attach(ctxMain);
 /* pixel ratio cap: LB.DPR_COARSE_MAX on touch screens (shared/js/00-lb.js, as Chapter I), 2 on computers */
-const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
+const DPR_MAX=LB.DPR_MAX;
 function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));SCm=cvm.width/W;LB.still.reset()}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 function skip(){if(S.mode==='prologue'||S.mode==='epilogue')LB.cine.skip();else if(S.mode==='cine'&&S.cine&&cineSeen(S.phase,S.cine.k))endCine()}

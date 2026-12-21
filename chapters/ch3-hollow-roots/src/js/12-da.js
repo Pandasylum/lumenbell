@@ -7,7 +7,7 @@
    o.back(c,t) devant la forêt, derrière la tour et les troncs ; o.noCortege, o.noSonneur (le Sonneur peint et ses notes) ; o.noVig retire la
    vignette, que DEC.front(c) pose après les personnages. o.branch(c,t) : la branche maîtresse est cassée (BRANCH, plus bas) ; le calque fixe la perd et o.branch la peint. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
 const rng=LB.da.rn;   /* générateur à graine commun (shared/js/22-da-kit.js) */
-const DEC_T={k:LB.coarse?1.5:2,zoom:1.3,
+const DEC_T={k:LB.DPR_MAX,zoom:1.3,
   vie:{bell:[1.15,.075,2.7,.018],cloche:{amp:.4,decay:.55,om:3.1,g:26,damp:.35,rmax:.62,dt:1/240,dy:-4},luc:12}};   /* cloche [pas, amplitude, 2e pas, 2e amplitude] et son battant (planche validée planches/c3-cloche.html), lucioles ; le reste de la vie du décor : DV_T (13-decor.js) */
 const DEC=(()=>{
   const W=960,H=540,GY=432,TAU=Math.PI*2;

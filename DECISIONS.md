@@ -279,3 +279,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-21 · Chaque bruitage accordé à son image (sujet et durée du geste), moments forts plus présents, bruitages +1,5 dB : docs/decisions/2026-12-21-sons-accord-image.md
 - 21 déc. : calques vidés par le navigateur (C1 P3, décor noir) : détection et reconstruction automatiques (LB.mem.lost), C1 P3 ~25 Mo plus léger. Cause non reproduite en local (hypothèse : mémoire graphique saturée).
 - 2026-12-21 · Bouton d'action : bleu au repos, doré à l'appui, clic au changement de phase · docs/decisions/2026-12-21-bouton-trois-etats.md
+- 21 déc. (lot 2) : mode économe automatique : après 2 pertes de calques (LB.mem.lost) sur l'appareil, drapeau localStorage lb-lowmem ; au chargement suivant LB.DPR_MAX = 1,5 (comme le tactile) pour les trois chapitres (C3 DEC_T.k, fitMain C2/C3). Jamais de bascule en plein combat. C1 P3 mesuré 96 → 61 Mo.

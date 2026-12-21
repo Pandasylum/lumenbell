@@ -1,7 +1,7 @@
 /* ---------- entrées, boucle et menu de la série ---------- */
 const cvm=$('c'),ctxMain=cvm.getContext('2d');
 LB.quality.attach(ctxMain);
-const DPR_MAX=LB.coarse?LB.DPR_COARSE_MAX:2;
+const DPR_MAX=LB.DPR_MAX;
 function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,DPR_MAX);cvm.width=Math.max(1,Math.round(r.width*d));cvm.height=Math.max(1,Math.round(r.height*d));LB.still.reset()}
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
