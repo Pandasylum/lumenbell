@@ -7182,10 +7182,10 @@ function scene(c,t){
  const ecl=t>T_F&&t<T_F+.07?.42:t>T_F+.2&&t<T_F+.25?.25:0;if(ecl&&!reduce)rect(c,0,0,960,540,'rgba(228,234,255,'+ecl+')');
  [JET,...COUPE,COUP,CHUTE+.55].forEach(T=>{const v=t-T;if(v>0&&v<.18)rect(c,0,0,960,540,'rgba(255,255,255,'+.35*FL_*(1-v/.18)+')')})}
 
-const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k+DY3}));
+const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k}));
 function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
  BEL3.plans(c);
- FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k+DY3,8.4*k,26*k,'#3a2c5c'));
+ FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k,8.4*k,26*k,'#3a2c5c'));
  FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,20+w*9,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);rect(c,x-3.5*k,y-7.5*k,7*k,15*k,'#fff3c8')});
  mist(c,388,40,'206,168,204',.5,((reduce?0:t)*.012)%1,DY3);mist(c,424,44,'178,150,196',.65,1-((reduce?0:t)*.016)%1,DY3);
  c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);

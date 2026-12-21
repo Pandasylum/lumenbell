@@ -150,10 +150,10 @@ function scene(c,t){
 
 /* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
 /* fenêtres des tours du décor (celles de BEL3 : DK.T.p3.tours), au droit de la baie : x, y, échelle ; la lueur s'y pose, jamais à la pointe */
-const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k+DY3}));
+const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY-81.5*k}));
 function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
  BEL3.plans(c);
- FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k+DY3,8.4*k,26*k,'#3a2c5c'));
+ FENETRES.forEach(({x,k})=>rect(c,x-4.2*k,DK.T.p3.toursY-99*k,8.4*k,26*k,'#3a2c5c'));
  FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,20+w*9,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);rect(c,x-3.5*k,y-7.5*k,7*k,15*k,'#fff3c8')});
  mist(c,388,40,'206,168,204',.5,((reduce?0:t)*.012)%1,DY3);mist(c,424,44,'178,150,196',.65,1-((reduce?0:t)*.016)%1,DY3);
  c.fillStyle=lg(c,0,420+DY3,0,540+DY3,[[0,'rgba(38,30,70,.7)'],[1,'#0d0a20']]);c.fillRect(-40,420+DY3,1040,200);
