@@ -3,7 +3,7 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-silent-bells/CH2-SPEC.md`. Sons : `SONS.md`. Textes : `docs/textes/ch2.md`.
 
 ## Boss et phases
-- Phase I : Voix Creuse (`24-p1-boss`). Phase II : Roi Rouille (`34-p2-boss`). Phase III : Phare Noyé (`40` à `46`), forme 2 (`47-p3-form2-logic`, `87-p3-form2-render`, rangé après les cinés qu'il lit).
+- Phase I : Voix Creuse (`24-p1-boss`). Phase II : Ancien de Rouille (`34-p2-boss`). Phase III : Phare Noyé (`40` à `46`), forme 2 (`47-p3-form2-logic`, `87-p3-form2-render`, rangé après les cinés qu'il lit).
 - Sorts et motifs des trois boss, table `RHY` : `38-spells`.
 - Numéros de phase internes ≠ affichés (voir `NOTES.md`, section Tests).
 

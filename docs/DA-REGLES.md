@@ -14,7 +14,7 @@ Chaque point se contrôle en lisant le code ou en regardant une capture à côt�
 7. **Sol avec de la matière** : dalles, planches, racines à arête éclairée, jamais un plan lisse.
 8. **Fixe pré-rendu** : tout ce qui ne bouge pas est dessiné une fois dans un calque (`LB.cacheLayer`) puis recopié ; seul le vivant (brume, braise, lueurs) se dessine à chaque image.
 9. **Sorts et contres** (même style que le C1) : formes nettes en aplats découpés (flamme, éclat, lame, anneau), tons du chapitre, liseré clair ; lisibles sur le décor ; pas de boule de lumière floue qui remplace la forme. Le contre répond à l'attaque, dans la forme et le ton du sort.
-10. **Valeurs de jeu intactes** : un correctif visuel ne touche ni timing ni PV ni fenêtre (`AGENTS.md`, règles 6 et 7).
+10. **Valeurs de jeu intactes** : un correctif visuel ne touche ni timing ni PV ni fenêtre (`AGENTS.md`, règle 7).
 
 ## Références validées par Kevin
 En cas de doute entre ces critères et ces rendus, ces rendus gagnent : salle des miroirs actuelle du C2 (phase II), décor A19 du C2 (phase III), planches C3 validées (`docs/decisions/2026-12-07-c3-da-validee.md`). Les critères décrivent le C1 ; l'œil de Kevin tranche.
@@ -48,4 +48,4 @@ Références ajoutées par Kevin :
 Planche validée citée ? Critères 1 à 9 relus sur ce qui a changé ? Plafonds abaissés si du code a été retiré ? Sinon, ne pas écrire « conforme ».
 
 ## Alignement commun (hors rendu)
-Une planche ne fait pas foi pour une valeur commune (leçon du Veilleur du C3, 7 déc.). Un audit d'alignement couvre aussi placements, échelles, sol, HUD, pas seulement le code partagé. Ce qui est commun vit dans `shared/` (`LB.hero`, `LB.HERO_T`, `LB.hud`, `LB.healFor`, `LB.rageState`…) et les copies locales sont supprimées. Écarts connus et validés : `docs/decisions/2026-12-08-audit-coherence-chapitres.md`.
+Placements, échelles, sol, HUD : `docs/PRINCIPES.md`, « Cohérence ». Écarts connus et validés : `docs/decisions/2026-12-08-audit-coherence-chapitres.md`.
