@@ -134,14 +134,13 @@ const SHEETS={
   {n:'recover',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'idle',0,{breath:false,lanternCol:L.watcherLanternCol({deny:0,s:'recover'},0)})},
   {n:'lamp .5',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'raise',0,{lamp:.5})},
   {n:'lamp 0',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'raise',0,{lamp:0})},
-  {n:'white .6',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'idle',0,{breath:false,white:.6})},
   {n:'staffA -1.9',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'raise',0,{staffA:-1.9,rot:-.1})},
   {n:'staffA -.55',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'raise',0,{staffA:-.55,rot:.12})},
   {n:'aura .8 + beam',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'raise',0,{k:.4,aura:.8,beam:{len:30,w:14,al:.8}})},
   ],
  shapes:LB=>[
   {n:'block (bouclier)',draw:(g,x,y,L)=>{L.drawWatcher(g,x-30,y,'block',0);L.drawBlock(g,x-30,y,.1,.333)}},
-  {n:'flat .6',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'walk',0,{flat:true,dy:0,scale:.6})},
+  {n:'dos',draw:(g,x,y,L)=>L.drawWatcher(g,x,y,'idle',0,{dos:true})},
   {n:'ink (de dos)',draw:(g,x,y,L)=>{g.fillStyle='#8a90a8';g.fillRect(x-60,y-200,120,200);L.drawWatcher(g,x,y,'idle',0,{ink:'#070a18',lamp:1})}},
   {n:'silhouette',draw:(g,x,y,L)=>{g.translate(x-225,y-455);g.fillStyle='#8a90a8';g.fillRect(190,290,90,170);L.drawWatcherSil(g,'#07050a',{k:1,r:40,s:.35})}}]};
 async function poses(dir,files){fs.mkdirSync(dir,{recursive:true});const b=await launch();const errs=[];

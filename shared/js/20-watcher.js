@@ -25,6 +25,7 @@
                    27 novembre) : vrai par défaut pour idle seulement ; false fige aussi le vent dans la cape
      far           Veilleur retourné en miroir (hub) : le bâton passe au bras du fond, donc à la même main
      ink           contre-jour de dos, d'une seule encre
+     dos           vue de dos en couleurs (carton titre du Chapitre II), même bâton et même lanterne ;  scale vaut aussi pour ink et dos
      inFrame(ctx, g)  dessin du chapitre dans le repère du Veilleur, après lui (rayon d'un contre, anneau de prise)
      anim          false : ni suivi ni retombée ; objet : remplace des valeurs des courbes du corps (x, y, sx, sy, lean, souffle, tete,
                    bras, bx, by, cape, capeUp, vent, lampe, flamme, clin)

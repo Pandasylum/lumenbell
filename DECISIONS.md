@@ -293,3 +293,4 @@ Archivées, inchangées : `docs/archive/DECISIONS-2026-10-26-11-01.md` (lore et 
 - 2026-12-21 · C4 P2 Sentinelle : planche des sorts et contres validée (signe par geste, vortex officiel, entrée, cape bleue, premier plan fixe) · docs/decisions/2026-12-21-c4-p2-planche-sorts.md
 - 2026-12-21 · C4 P3 : Scribe court, Grand Blanc puis Grand Blanc avancé (regain), PV 4+8+8 en Normal, sorts à 2-3 actions, rages 4-6, souvenirs à absorber, souvenir arraché en Difficile · docs/decisions/2026-12-21-c4-p3-sorts.md
 - 2026-12-21 · Refonte graphique de tout le jeu : ordre des lots, méthode, contrôles mobiles, éléments communs, tableau des vortex · docs/decisions/2026-12-21-refonte-da.md
+- 2026-12-21 · Nouveau Veilleur commun : corps articulé, bâton dans la main de devant, crosse et lanterne refaites, même dessin partout ; demi-tours en volume pour tous les personnages · docs/decisions/2026-12-21-veilleur.md, 2026-12-21-refonte-da.md

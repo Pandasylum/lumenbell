@@ -1,0 +1,56 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nouveau Veilleur · avant / après</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0c1e;color:#efe6d4;font:15px/1.4 Georgia,serif}
+body{display:flex;flex-direction:column;height:100dvh}
+#v{flex:1;min-height:0;width:100%;display:block}
+#b{display:flex;flex-wrap:wrap;gap:6px;padding:8px max(10px,env(safe-area-inset-left)) 10px;justify-content:center;background:#121430}
+button{font:inherit;font-size:14px;color:#efe6d4;background:#20244c;border:1px solid #3a4078;border-radius:4px;padding:7px 11px;min-height:36px;cursor:pointer}
+button[aria-pressed=true]{background:#e6bd6a;color:#1c1430;border-color:#e6bd6a}
+button:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
+#b i{flex-basis:0;width:1px;background:#3a4078;margin:0 4px}
+</style>
+<canvas id="v" role="img" aria-label="Le Veilleur dans la même pose, avant à gauche, après à droite"></canvas>
+<div id="b"></div>
+<script>/*OLD*/</script>
+<script>/*NEW*/</script>
+<script>
+const P=[ /* nom, durée du cycle, états : [instant, pose, k(u)] */
+ ['Repos',9,[[0,'idle']]],
+ ['Garde',2.4,[[0,'idle'],[.6,'block',u=>Math.min(1,u/.08)],[1.25,'idle']]],
+ ['Garde tenue',4,[[0,'idle'],[.6,'hold'],[3,'idle']]],
+ ['Coup reçu',2.6,[[0,'idle'],[.6,'hurt'],[1.3,'idle']]],
+ ['Esquive',2.2,[[0,'idle'],[.6,'dodgeSide',u=>Math.sin(Math.PI*Math.min(1,u/.38))],[.98,'idle']]],
+ ['Riposte',2.2,[[0,'idle'],[.6,'counter',u=>1-Math.pow(1-Math.min(1,u/.16),3)],[1.2,'idle']]],
+ ['Appel de lumière',2.6,[[0,'idle'],[.6,'cast'],[1.7,'idle']]],
+ ['Lève la lanterne',4,[[0,'idle'],[.6,'raise'],[3,'idle']]],
+ ['Victoire',4,[[0,'idle'],[.6,'victory'],[3.2,'idle']]],
+ ['Marche',6,[[0,'walk']]],
+ ['À terre',5,[[0,'idle'],[.6,'hurt'],[.9,'down'],[4.2,'idle']]]];
+const cv=document.getElementById('v'),c=cv.getContext('2d'),B=document.getElementById('b');
+let sel=0,auto=true,lent=false,t=0,t0=0,last=0,W=0,H=0,D=1;
+const btn=(n,f)=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;B.append(b);return b};
+const bp=P.map((p,i)=>btn(p[0],()=>{sel=i;t0=t;auto=false;ui()}));B.append(document.createElement('i'));
+const ba=btn('Tout enchaîner',()=>{auto=!auto;ui()}),bl=btn('Ralenti',()=>{lent=!lent;ui()});
+function ui(){bp.forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));ba.setAttribute('aria-pressed',auto);bl.setAttribute('aria-pressed',lent)}ui();
+function size(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D}addEventListener('resize',size);size();
+const V=48;
+function moitie(L,x0,w,nom,u,p,sol){
+  c.save();c.beginPath();c.rect(x0,0,w,H);c.clip();
+  const s=Math.min((H-46)/205,w/235),gy=H-26,cx=x0+w*.44,m=p[0]==='Marche';
+  c.fillStyle='#2c2e52';c.fillRect(x0,gy,w,H-gy);c.fillStyle='#8a93c8';c.fillRect(x0,gy,w,1.5);
+  c.strokeStyle='rgba(8,8,26,.8)';c.lineWidth=2;const pas=46*s,dec=m?(u*V*s)%pas:0;
+  for(let x=x0-dec-pas;x<x0+w+pas;x+=pas){c.beginPath();c.moveTo(x,gy+2);c.lineTo(x-7*s,H);c.stroke()}
+  let e=p[2][0];for(const q of p[2])if(u>=q[0])e=q;
+  /* marche : le Veilleur avance vraiment, la vue le suit */
+  const X=m?u*V:0;
+  c.translate(cx-X*s,gy+1);c.scale(s,s);c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(X+(e[1]==='dodgeSide'?-48*e[2](u-e[0]):0),1,30,4,0,0,7);c.fill();
+  L.drawWatcher(c,X,0,e[1],t,{k:e[2]?e[2](u-e[0]):1,id:1});c.restore();
+  c.fillStyle='#efe6d4';c.font='600 '+Math.max(15,Math.min(22,W/45))+'px Georgia,serif';c.textAlign='center';c.fillText(nom,x0+w/2,26)}
+function frame(){
+  c.setTransform(D,0,0,D,0,0);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#23264a');g.addColorStop(1,'#5a5f8e');c.fillStyle=g;c.fillRect(0,0,W,H);
+  let p=P[sel],u=t-t0;if(u>=p[1]){if(auto){sel=(sel+1)%P.length;ui()}t0=t;u=0;p=P[sel]}
+  moitie(LBA,0,W/2,'Avant',u,p);moitie(LBB,W/2,W/2,'Après',u,p);
+  c.fillStyle='rgba(230,189,106,.6)';c.fillRect(W/2-.5,0,1,H)}
+window.__pose=(i,u)=>{sel=i;auto=false;const b=t+1;t0=b;for(let k=0;k<=u;k+=1/60){t=b+k;frame()}};
+if(!location.hash)(function lp(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt*(lent?.25:1);frame();requestAnimationFrame(lp)})(0);
+</script></html>
