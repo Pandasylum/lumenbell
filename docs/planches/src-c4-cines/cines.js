@@ -18,7 +18,7 @@ const CT4={
   o4:{tw:[560,368,176],flick:[2.3,.7]},                                          /* la tour V, cendre sur la neige */
   o5:{montee:2.2}                                                                /* carton « à suivre » */
 };
-const CH5='#e0956a';   /* couleur proposée du Chapitre V (braise sous la cendre) : à trancher, puis LB.CH_COL[5] */
+const CH5='#e39ab4';   /* couleur du Chapitre V, rose cendré (Kevin, 21 déc. ; le violet est pour le C6) : LB.CH_COL[5] au code */
 
 /* ---------- pièces communes ---------- */
 const flake=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
