@@ -332,3 +332,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
 - Chapitre II, l'Ancien de Rouille entièrement redessiné : cloches de bronze rouillé, bras et doigts articulés, lampe dans la gorge. Dans sa rage, il éventre le mur de la cale du revers du poing et la mer entre par la brèche.
 - Son entrée et sa fin sont refaites : le Veilleur descend porté par sa cape ; à la fin, l'ancre entraîne l'Ancien, il se retient à son harpon, puis s'écroule sur sa cloche.
+- Chapitre II, intro et outro repeintes : le Phare éteint se découpe devant la lune, l'aube réchauffe l'épave de l'Ancien, la cloche gravée se révèle à la lumière, et la vallée tremble sous ses Flèches.

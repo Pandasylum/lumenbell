@@ -10,7 +10,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-
 ## Fichiers (`src/js/`)
 - Cœur : `02-core` (clés, `DIFFS`), `11-hero-states`, `12-update`, `74-flow`, `96-loop`.
 - Rythme : table `RHY` dans `38-spells.js` ; sorts : table `SP`. Jamais de `d.sp` (le smoke échoue).
-- Dessin : `14-draw-helpers`, `15-da`, `15-decor-kit` (`DK`, trousse des décors), `16-backgrounds`, `17-decors` (`DEC`, salle, réglages `DEC.T`), `18-hero-draw`, `19-decor-recifs`, `20-decor-cale`. Cinés (bande 80, après `74-flow`) : `80-cine-intro`, `82-cine-da`, `84-cine-phases`, `85-cine-voix`, `86-cine-ancien`, `88-cine-outro`.
+- Dessin : `14-draw-helpers`, `15-da`, `15-decor-kit` (`DK`, trousse des décors), `16-backgrounds`, `17-decors` (`DEC`, salle, réglages `DEC.T`), `18-hero-draw`, `19-decor-recifs`, `20-decor-cale`. Cinés (bande 80, après `74-flow`) : `80-cine-intro`, `82-cine-da` (`CDA`, cadre commun), `83-cine-plans-intro`, `83-cine-plans-outro`, `84-cine-phases`, `85-cine-voix`, `86-cine-ancien`, `88-cine-outro`.
 - Son : `04-sfx` (sons de combat compris), `64-music`. Textes : `70-texts`. `12-update` porte `gameUpdate`.
 - Ordre d'assemblage = ordre d'exécution : `src/parts.txt` (le numéro suit l'ordre).
 

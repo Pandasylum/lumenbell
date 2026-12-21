@@ -43,6 +43,8 @@ js/74-flow.js
 js/78-events.js
 js/80-cine-intro.js
 js/82-cine-da.js
+js/83-cine-plans-intro.js
+js/83-cine-plans-outro.js
 js/84-cine-phases.js
 js/85-cine-voix.js
 js/86-cine-ancien.js
