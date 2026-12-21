@@ -27,7 +27,7 @@ const RAM={};
       for(let y=0;y<H;y++){const k=y*W;for(let i=0;i<W;i++)if(d[k+i]>>>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y}}
       if(x1<0)s=null;else{if(x0===0||y0===0||x1===W-1||y1===H-1)console.warn('pce: cadre trop petit',key);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);
         s={e:o,x:box[0]+x0/r,y:box[1]+y0/r,w:o.width/r,h:o.height/r};s.L=paves(d,W,x0,y0,o.width,o.height,Math.round(20*r))}
-      e.width=e.height=1;BK2.set(kk,s)}
+      LB.mem.zero(e);BK2.set(kk,s)}
     if(!s)return;if(s.L){const m=c.getTransform();if(Math.abs(m.b)+Math.abs(m.c)<1e-6&&m.a>0){/* bords calés au pixel : pas de couture */const kx=m.a*s.w/s.e.width,ky=m.d*s.h/s.e.height,ox=m.a*s.x+m.e,oy=m.d*s.y+m.f,R=Math.round;c.save();c.setTransform(1,0,0,1,0,0);
       for(const [x,y,w,h] of s.L){const a=R(ox+x*kx),b=R(oy+y*ky),d=R(ox+(x+w)*kx),e=R(oy+(y+h)*ky);if(d>a&&e>b)c.drawImage(s.e,x,y,w,h,a,b,d-a,e-b)}c.restore();return}}
     c.drawImage(s.e,s.x,s.y,s.w,s.h)}

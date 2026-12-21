@@ -20,7 +20,7 @@ const CH={
  for(const [w,h] of SIZES)for(const lang of ['fr','en']){
   const ctx=await b.newContext({viewport:{width:w,height:h},offline:true});if(!VUES)await leger(ctx,{calques:false});
   await ctx.addInitScript(()=>{window.__boxes=null;const P=CanvasRenderingContext2D.prototype,f=P.fillText;
-   P.fillText=function(t,x,y){if(window.__boxes){const m=this.measureText(t),a=this.textAlign;const l=a==='center'?x-m.width/2:a==='right'||a==='end'?x-m.width:x;
+   P.fillText=function(t,x,y){if(window.__boxes&&this.canvas.isConnected){const m=this.measureText(t),a=this.textAlign;const l=a==='center'?x-m.width/2:a==='right'||a==='end'?x-m.width:x;
      window.__boxes.push({t:String(t).replace(/ /g,''),y,col:String(this.fillStyle),font:this.font,top:y-m.actualBoundingBoxAscent,bot:y+m.actualBoundingBoxDescent,l,r:l+m.width,px:parseFloat(/(\d+)px/.exec(this.font)[1])})}
     return f.apply(this,arguments)}});
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ch+' '+w+'x'+h+' '+lang+': pageerror: '+e.message));

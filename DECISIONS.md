@@ -87,9 +87,12 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md
 - 2026-12-21 · Nouveaux fonds du C2 (salle des miroirs, cale, récifs) ; référence des décors = P1 du C1 refaite ; mur de la rage de l'Ancien prêt en trois états · docs/decisions/2026-12-21-fonds-c2.md
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
+- 2026-12-21 · Charte des boutons et des textes : Estampe affinée (pinceau, ombre de papier, appui qui s'enfonce), boutons des panneaux centrés, 44 px au moins ; plaques de métal refusées · docs/decisions/2026-12-21-charte-boutons-textes.md
 - 2026-12-21 · Nouvel Ancien de Rouille (C2 phase II) : corps, sorts, contres, mur de la rage, entrée et fin · docs/decisions/2026-12-21-ancien.md
 - 2026-12-21 · Nouvelles intro et outro du C2 : la lune derrière le Phare, aube chaude, Flèches lues à leur baie ; textes et durées inchangés · docs/decisions/2026-12-21-cines-c2.md
 - 2026-12-21 · C3 phase III : souche et cerf redessinés, sorts et contres, transition à vue (9,4 s), Brame avec 1 s de marge et signal avancé · docs/decisions/2026-12-21-c3-souche-cerf.md
 - 2026-12-22 · Colosse redessiné (corps, sorts, contres), cuir et fer, blessures de la phase III l'une après l'autre · docs/decisions/2026-12-22-colosse.md
+- 2026-12-22 · C1, lot 2 : intro, outro et tableau final de la phase III repeints ; textes et durées inchangés, cadre remonté sur téléphone · docs/decisions/2026-12-21-c1-fonds.md
 - 2026-12-22 · C3 : trois fonds repeints, de plus en plus sombres et lisibles, voile des rages allégé, nouvelles intro et outro ; textes et durées inchangés · docs/decisions/2026-12-22-c3-fonds-cines.md
+- 2026-12-21 · Nouveaux égarés (C3 phase I) : neuf corps en volume, villageois, transformation à vue, sorts, contres et vortex redessinés ; aucun timing changé · docs/decisions/2026-12-21-egares.md
 - 2026-12-21 · Nouveau chef aux ramures (C3 phase II) : corps, masse d'égarés, entrée, sorts, contres et rage 1 redessinés ; le tas se peint en deux calques ; aucun timing changé · docs/decisions/2026-12-21-chef-ramures.md

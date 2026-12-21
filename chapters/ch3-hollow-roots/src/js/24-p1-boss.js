@@ -33,17 +33,4 @@ const SL=[
  {x:610,y:494,s:1.1},{x:850,y:500,s:1.02},{x:720,y:474,s:.92},
  {x:815,y:458,s:.82},{x:915,y:450,s:.76},{x:660,y:462,s:.86}];
 const clp=(v,a,b)=>v<a?a:v>b?b:v,ezo=u=>1-Math.pow(1-clp(u,0,1),3),pg=(T,a,b)=>clp((T-a)/(b-a),0,1);
-/* ----- réseau de racines au sol : ils sont reliés, c'est un seul adversaire ----- */
-function web(t,tellK,rg,aliveSet){
-  const ids=aliveSet.slice().sort((a,b)=>SL[a].x-SL[b].x),links=[];
-  for(let n=0;n<ids.length;n++){for(let m=n+1;m<ids.length;m++){const A=SL[ids[n]],B=SL[ids[m]],d=Math.hypot(A.x-B.x,(A.y-B.y)*2.4);if(d<190)links.push([A,B,ids[n]+ids[m]])}}
-  for(const [A,B,seed] of links){const P=[],N=14,up=tellK*(34+RN(seed)*26);
-    for(let i=0;i<=N;i++){const u=i/N,x=lerp(A.x-12,B.x-12,u),y=lerp(A.y,B.y,u)+2,arch=Math.sin(u*Math.PI);
-      P.push([x,y-arch*up*(.7+.3*Math.sin(t*38+seed*3+i*.5)*(tellK>0?1:0))-Math.abs(Math.sin(u*7+seed))*3])}
-    HZ=Math.max(0,(488-Math.min(A.y,B.y))/150)*.5;
-    rib(P,10*(A.s+B.s)/2,3,'#2a2014',FIN.webRim(tellK,rg,t));HZ=0}
-  /* racines libres qui partent du réseau vers la tour */
-  for(const i of aliveSet){const S=SL[i];if(S.y>470)continue;const P=[];for(let j=0;j<=10;j++){const u=j/10;P.push([S.x+u*120,S.y+2-Math.sin(u*3.1)*(6+tellK*20)])}HZ=.35;rib(P,8,2,'#241a10','rgba(185,207,90,'+(.1+.3*rg)+')');HZ=0}
-}
-function puff(x,y,u,s){if(u<=0||u>=1)return;for(let i=0;i<6;i++){const a=i*1.05+RN(i)*2,d=u*(30+RN(i+4)*30)*s,sg=Math.cos(a)>0?1:-1;X.fillStyle='rgba(120,150,80,'+.35*(1-u)+')';X.beginPath();X.ellipse(x+Math.cos(a)*d,y-u*10*s-Math.abs(Math.sin(a))*d*.3,(6+u*10)*s,(3+u*5)*s,0,0,TAU);X.fill()}}
 const SPORES=Array.from({length:46},(_,i)=>({x:380+RN(i)*580,y:RN(i+7)*430+60,v:6+RN(i+3)*14,p:i}));

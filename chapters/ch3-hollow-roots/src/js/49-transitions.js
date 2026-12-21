@@ -6,16 +6,11 @@ const TRZ=(()=>{
     back=v=>{v=c01(v);const x=v-1;return 1+2.2*x*x*x+1.2*x*x},mix=(a,b,k)=>a+(b-a)*k;
   const T={
     /* ---- P1 : le villageois devient égaré À VUE (ni fondu, ni cocon, ni trait de coupe). C'est le même corps qui change :
-       FIN.egare (o.mo) est le dessin de l'égaré piloté par mo, de 0 (silhouette du villageois : petit, droit, robe de laine jusqu'aux pieds, capuche, bras court)
+       EG.egare (o.mo) est le dessin de l'égaré piloté par mo, de 0 (silhouette du villageois : petit, droit, robe de laine jusqu'aux pieds, capuche, bras court)
        à 1 (l'égaré). Dans l'ordre : il se voûte et grandit ; la laine fonce et se déchire en remontant, les jambes et les pieds de racines sortent ;
        la capuche glisse en arrière et tombe, le crâne d'écorce est dessous ; le bras s'allonge, la main devient une longue main de racines ;
        les plaques d'écorce poussent l'une après l'autre, la poitrine se déchire ; les racines du dos jaillissent ; la mâchoire tombe, les yeux s'allument. ---- */
     SK0:.6,
-    arrival(i,a,t,K){if(a.u<0)return 0;const X=K.X,Q=K.SL[i],vs=Q.s*1.25,x0=Q.x-10,v1=a.u-a.wd-a.wt,v2=v1-a.r,g=c01(v2/a.g);
-      if(a.u<a.wd){const q=c01(a.u/a.wd);K.villageois(X,x0+a.dx*(1-sm(q)),Q.y,vs,t,{k:i,ph:a.u*7,a:c01(a.u/.3)});return 0}
-      if(v2<0){const r=sm(v1/a.r);K.villageois(X,x0,Q.y,vs,t,{k:i,ph:0,still:1,roots:0,grab:.5*r,noCandle:r>.5});return 0}
-      K.puff(Q.x-30,Q.y,c01(g*1.3),Q.s*1.2);
-      return Math.max(g,.001)},
     mo:g=>c01(g/.92),
     sk:g=>mix(T.SK0,1,eio(g/.8))*(1+.035*Math.sin(c01((g-.8)/.2)*Math.PI)),
     spk:g=>mix(.3,1,back((g-.55)/.4)),

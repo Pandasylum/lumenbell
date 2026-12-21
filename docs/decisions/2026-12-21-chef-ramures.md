@@ -19,7 +19,9 @@ Gestes, instants, fenêtres, dégâts, PV, sons, textes. Rien dans `shared/`.
 ## Fluidité
 Le tas (souche, égarés, ronces) se peint dans deux calques à sa taille, au lieu de copier deux fois l'écran entier. En combat, sans coup ni geste d'égaré, un calque sur deux est repeint à chaque image ; sous 36 images par seconde, les deux le sont (`TAS`, `36-chef-masse.js`). Le chef, ses sorts et ses contres sont redessinés à chaque image.
 
-## Mesures (serveur sans carte graphique, téléphone 915 × 412, médiane avant → après, pages en alternance ; pas mesuré sur le Redmi)
-- Rage 1, fond actuel : 50,6 → 47,2 ms.
-- Sur le nouveau fond du C3 : repos 29,1 → 26,9 ; entrée 47,8 → 41,2 ; rage 1 36,4 → 31,9 ; rage 2 37 → 30,5.
-- Calques en phase II, fond actuel : 31 → 36 Mo au repos, 31 → 38 Mo en rage 1.
+## Nettoyage
+L'ancien dessin du chef et de sa masse est supprimé, avec `25-boss-fin.js` (`FIN`), que plus rien n'utilise. La masse prend les égarés de la phase I (`EG`).
+
+## Mesures (serveur sans carte graphique, téléphone 915 × 412, médiane par image, pages en alternance, avant = `main` avec les nouveaux fonds et égarés ; pas mesuré sur le Redmi)
+- Repos 31,3 → 29,1 ms ; entrée 48,2 → 47,3 ; rage 1 39,4 → 35,4 ; rage 2 37,5 → 33.
+- Calques en phase II : 28 → 32 Mo au repos, 28 → 35 Mo en rage 1.

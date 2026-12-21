@@ -32,6 +32,7 @@ js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js
 js/72-boot.js
+js/78-cine-kit.js
 js/80-cine-intro.js
 js/88-cine-outro.js
 js/96-loop.js
