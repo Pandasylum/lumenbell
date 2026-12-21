@@ -76,7 +76,7 @@ LB.cine=(()=>{
       const sc=st.sc;let acc=0,i=0;for(;i<sc.length;i++){if(st.t<acc+dur(sc[i]))break;acc+=dur(sc[i])}
       if(i>=sc.length){finish();return false}
       const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,lt/T.fade,(d-lt)/T.fade);
-      if(st.i!==i){st.i=i;cap.textContent=s.txt?s.txt():LB._(s.en,s.fr);cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);if(s.enter)s.enter(st)}
+      if(st.i!==i){st.i=i;LB.charte.legende(cap,s.txt?s.txt():LB._(s.en,s.fr));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
       cap.style.opacity=String(c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
       return true;
@@ -122,8 +122,8 @@ LB.cine=(()=>{
 })();
 
 /* ---------- LB.title : titre de fin d'intro (décision n° 6 du 28 octobre, rendu 2026-11-28-cadres-polices.md) ----------
-   « Lumen » couleur du chapitre + « bell » crème (Alegreya SC 800, 96 px, sans halo), filet et cloche en --lis (LB.TITLE_ART, le même
-   dessin que le titre du menu) ; ligne du chapitre en Alegreya SC 26 px crème dessous. LB.title(ctx, t, t0, {col, sub}) : apparaît en TITLE_T.in secondes à partir de t0. Placement :
+   « Lumen » couleur du chapitre + « bell » crème (Alegreya SC 800, 96 px, en aplat sur une ombre de papier), filet et cloche en --lis (LB.TITLE_ART, le même
+   dessin que le titre du menu) ; ligne du chapitre en Alegreya SC 26 px crème dessous. LB.title(ctx, t, t0, {col, sub}) : à partir de t0, les lettres montent l'une après l'autre (LB.charte.mots), le filet s'ouvre, la cloche balance, puis la ligne du chapitre. Placement :
    le nom a sa ligne de base à y ; la ligne du chapitre à y + subDy, plus bas si les boîtes mesurées (measureText)
    l'exigent pour garder gap entre les deux (police de repli plus haute) ; nom réduit s'il dépasse maxW. */
 /* LB.BRAND : règle de couleur unique du mot « LUMENBELL » (titre d'intro, carton « à suivre », menu des deux chapitres) :
@@ -132,27 +132,24 @@ LB.cine=(()=>{
 LB.BRAND={bell:'#f1e8dc',lantern:LB.WATCHER_T.lantern.idle};
 /* Filet et cloche du titre (viewBox 200 × 26) : une seule source pour le titre HTML du menu (LB.TITLE_SVG) et le titre dessiné (Path2D) */
 LB.TITLE_ART={w:200,h:26,paths:['M0 5 60 3 94 4.5V6L60 6.5 0 5ZM200 5 140 3 106 4.5V6L140 6.5 200 5Z','M99 2h2v6q5 1 5 8l3 5H91l3-5q0-7 5-8Z'],dot:[100,23,2.3]};
-LB.TITLE_SVG="<svg viewBox='0 0 "+LB.TITLE_ART.w+" "+LB.TITLE_ART.h+"' aria-hidden='true'>"+LB.TITLE_ART.paths.map(d=>"<path d='"+d+"'/>").join('')+"<circle cx='"+LB.TITLE_ART.dot[0]+"' cy='"+LB.TITLE_ART.dot[1]+"' r='"+LB.TITLE_ART.dot[2]+"'/></svg>";
-LB.TITLE_T={in:1.75,size:96,sub:26,y:118,subDy:42,gap:8,maxW:840,ls:4,subLs:3,subCol:'rgba(241,232,220,.88)',art:{w:5.4,dy:.26}};   /* art : largeur du filet (em du titre), distance sous la ligne de base (em) */
+{const A=LB.TITLE_ART,svg=(b,x,k)=>"<svg"+k+" viewBox='"+b+"' aria-hidden='true'>"+x+"</svg>",p=d=>"<path d='"+d+"'/>";
+ LB.TITLE_SVG=svg('0 0 '+A.w+' '+A.h,p(A.paths[0]),'');   /* le filet ; la cloche est un second dessin posé dessus, parce qu'elle balance */
+ LB.CLOCHE={svg:svg('87 0 26 '+A.h,p(A.paths[1])+"<circle cx='"+A.dot[0]+"' cy='"+A.dot[1]+"' r='"+A.dot[2]+"'/>"," class='clo'"),left:87/A.w*100+'%',width:26/A.w*100+'%'}}
+LB.TITLE_T={size:96,sub:26,y:118,subDy:42,gap:8,maxW:840,ls:4,subLs:3,subCol:'rgba(241,232,220,.88)',subAt:.8,subIn:.7,art:{w:5.4,dy:.26,at:.55}};   /* art : largeur du filet (em du titre), distance sous la ligne de base (em), départ (s) ; subAt, subIn : départ et durée de la ligne du chapitre (s) */
 LB.rgba=(hex,a)=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',')+','+a+')';
 LB.title=(c,t,t0,o)=>{
-  const T=LB.TITLE_T,A=LB.TITLE_ART,a=(t-t0)/T.in,ta=a<0?0:a>1?1:a;if(!(ta>0))return;
-  c.save();c.globalAlpha=ta;c.textAlign='left';
-  const ls=c.letterSpacing!==undefined,font=s=>'800 '+s+'px '+LB.FONT.display;let size=T.size;
-  c.font=font(size);if(ls)c.letterSpacing=T.ls+'px';
-  let w1=c.measureText('Lumen').width,w2=c.measureText('Bell').width;
-  if(w1+w2>T.maxW){size=Math.floor(T.size*T.maxW/(w1+w2));c.font=font(size);w1=c.measureText('Lumen').width;w2=c.measureText('Bell').width}
-  const x0=480-(w1+w2)/2,desc=c.measureText('LumenBell').actualBoundingBoxDescent||0;
-  c.fillStyle=o.col;c.fillText('Lumen',x0,T.y);c.fillStyle=LB.BRAND.bell;c.fillText('Bell',x0+w1,T.y);
+  const T=LB.TITLE_T,u=t-t0;if(!(u>0))return;
+  const M=LB.charte.mots(c,'titre'+o.col,[['Lumen',o.col],['Bell',LB.BRAND.bell]],T.size,480,T.y,u,{ls:T.ls,maxW:T.maxW});
   /* filet et cloche (--lis du chapitre : LB.CH_LIS), centrés sous le nom */
-  const k=T.art.w*size/A.w,ax=480-A.w*k/2,ay=T.y+Math.max(desc,T.art.dy*size);
-  c.save();c.translate(ax,ay);c.scale(k,k);c.fillStyle=LB.lis(o.col);
-  for(const d of A.paths)c.fill(new Path2D(d));
-  c.beginPath();c.arc(A.dot[0],A.dot[1],A.dot[2],0,6.283);c.fill();c.restore();
-  c.textAlign='center';if(ls)c.letterSpacing=T.subLs+'px';c.fillStyle=T.subCol;c.font='700 '+T.sub+'px '+LB.FONT.display;
-  const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;
-  c.fillText(o.sub,480,Math.max(T.y+T.subDy,ay+A.h*k+T.gap+asc));c.restore();
+  const k=T.art.w*M.size/LB.TITLE_ART.w,ay=T.y+Math.max(M.desc,T.art.dy*M.size);LB.charte.filet(c,480,ay,k,LB.lis(o.col),u-T.art.at);
+  c.save();c.font='700 '+T.sub+'px '+LB.FONT.display;const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;c.restore();
+  LB.charte.ligne(c,[[o.sub,T.subCol]],480,Math.max(T.y+T.subDy,ay+LB.TITLE_ART.h*k+T.gap+asc),T.sub,T.subLs,(u-T.subAt)/T.subIn);
 };
+/* nom du boss à l'entrée d'une phase : ligne de la phase, nom au corps size (réduit à maxW), filet et cloche. u = secondes depuis le début */
+LB.NOM_T={y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
+LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0))return;
+  LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
+  LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
 
 /* ---------- LB.nextCard : carton « à suivre » de fin d'outro, SEULE implémentation (décision du 2 novembre, 2026-11-02-cine-style-chapitres.md) ----------
    Même rendu pour toute la série : une ligne centrée en y1, « Lumen » couleur du chapitre suivant puis « Bell · chapitre N » crème (Alegreya SC)
@@ -165,15 +162,10 @@ LB.title=(c,t,t0,o)=>{
 LB.CH_LIS={1:'#f3b072',2:'#a6e3cc'};   /* « --lis » par chapitre (filet, cloche, contours des cadres) : même valeur que --lis du style du chapitre ; sans entrée : la couleur du chapitre */
 LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
 LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a',4:'#9fd2f0'};   /* code couleur par chapitre (docs/GLOSSAIRE.md, CH_COL) ; IV et suivants s'ajoutent ici */
-LB.NEXT_T={delay:1,in:1.5,y1:118,y2:182,size1:22,size2:62,x:480,ls1:2,ls2:2,
+LB.NEXT_T={delay:1,in:.6,at:.35,y1:112,y2:190,size1:26,size2:78,maxW:820,x:480,ls1:2,ls2:3,
   head:'Lumen',tail:['Bell · chapter ','Bell · chapitre '],roman:['','I','II','III','IV','V','VI','VII']};
 LB.nextCard=(c,s,o)=>{
-  const T=LB.NEXT_T;if(o.decor)o.decor(c);
-  const a=Math.max(0,Math.min(1,(s-T.delay)/T.in)),R=T.roman[o.n],ls=c.letterSpacing!==undefined;
-  c.save();c.globalAlpha=a;c.textAlign='left';
-  c.font='700 '+T.size1+'px '+LB.FONT.display;if(ls)c.letterSpacing=T.ls1+'px';
-  const tail=LB._(T.tail[0],T.tail[1])+R,w1=c.measureText(T.head).width,w2=c.measureText(tail).width,x0=T.x-(w1+w2)/2;
-  c.fillStyle=o.col;c.fillText(T.head,x0,T.y1);c.fillStyle=LB.BRAND.bell;c.fillText(tail,x0+w1,T.y1);
-  c.textAlign='center';c.fillStyle=o.col;c.font='800 '+T.size2+'px '+LB.FONT.display;if(ls)c.letterSpacing=T.ls2+'px';
-  c.fillText(o.name,T.x,T.y2);c.restore();
+  const T=LB.NEXT_T,u=s-T.delay;if(o.decor)o.decor(c);if(!(u>0))return;
+  LB.charte.ligne(c,[[T.head,o.col],[LB._(T.tail[0],T.tail[1])+T.roman[o.n],LB.BRAND.bell]],T.x,T.y1,T.size1,T.ls1,u/T.in);
+  LB.charte.mots(c,'suivre'+o.n,[[o.name,o.col]],T.size2,T.x,T.y2,u-T.at,{ls:T.ls2,maxW:T.maxW});
 };

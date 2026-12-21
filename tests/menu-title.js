@@ -29,7 +29,7 @@ for(const ch of ['ch1','ch2'])for(const [nm,w,h,lang] of [['desk',1100,760,'en']
  check(r.gate&&r.focus==='normal',tag+': au demarrage direct, focus '+r.focus);
  check(r.h2==='LumenBell'&&r.first==='h2'&&r.rchap.t>=r.rh2.b-6,tag+': ordre du titre (LumenBell puis le chapitre dessous) '+JSON.stringify([r.first,r.rh2,r.rchap]));
  check(CHAP[ch].includes(r.chap),tag+': ligne du chapitre « '+r.chap+' »');
- check(/Alegreya SC/.test(r.font)&&r.weight==='800'&&r.chapSize==='16px'&&r.lumen===COL[ch],tag+': polices et couleur '+JSON.stringify([r.font,r.weight,r.chapSize,r.lumen]));
+ check(/Alegreya SC/.test(r.font)&&r.weight==='800'&&r.chapSize==='19px'&&r.lumen===COL[ch],tag+': polices et couleur '+JSON.stringify([r.font,r.weight,r.chapSize,r.lumen]));
  check(!ov(r.rh2,r.rmph)&&!ov(r.rchap,r.rmph)&&!ov(r.rintro,r.rlangs)&&!ov(r.rintro,r.rh2)&&!ov(r.rlangs,r.rh2),tag+': chevauchement '+JSON.stringify(r));
  check(r.introVis&&r.outro&&r.langOrder==='EN,FR'&&r.wheel===1,tag+': boutons du menu '+JSON.stringify([r.introVis,r.outro,r.langOrder,r.wheel]));
  sizes[tag]=[r.size,r.chapSize,r.bSize].join(' ');
