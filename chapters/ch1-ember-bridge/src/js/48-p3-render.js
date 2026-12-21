@@ -363,6 +363,7 @@ function renderR(){
   drawBoss3();
   drawHits3();
   drawHero3();
+  BEL3.fanal(ctx);   /* socle plus proche que le Veilleur : la cape passe derrière */
   drawCn3();
   for(const s of R.steam){ctx.fillStyle='rgba(235,245,255,'+(.35*clamp01(s.life/s.max))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,6.283);ctx.fill()}
   drawHints3();
