@@ -318,3 +318,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 21 déc. : le glas de fin du C1 sonne en même temps que l'onde ; les lueurs des tours s'allument à leur fenêtre ; la P3 n'a plus de petits « ding » à la remontée de vie du Colosse.
 
 - Icône appli (21 déc.) : Veilleur devant la lune + nom LumenBell au-dessus, validée par Kevin sur planche. Le joueur verra la nouvelle icône du lanceur Android.
+- C4 P3 (à venir) : le Scribe recopie sa page, puis sa plume devient un requin qui plonge dans les livres. Il lance des souvenirs dessinés : on les absorbe avec la lanterne ou on les renvoie, et il s'en nourrit.
