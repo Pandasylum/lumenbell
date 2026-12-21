@@ -80,8 +80,15 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-21 · Calques vidés par le téléphone : réparation commune dans `LB.mem`, contrôlée par `tests/calques.js` en CI · shared/NOTES.md
 - 2026-12-21 · Refonte graphique de tout le jeu : ordre des lots, méthode, contrôles mobiles, éléments communs, tableau des vortex · docs/decisions/2026-12-21-refonte-da.md
 - 2026-12-21 · Nouveau Veilleur commun : corps articulé, bâton dans la main de devant, crosse et lanterne refaites, même dessin partout ; demi-tours en volume pour tous les personnages · docs/decisions/2026-12-21-veilleur.md, 2026-12-21-refonte-da.md
+- 2026-12-21 · Hub et menus C1 à C3 refaits : tours en volume sur une mer de nuages, scènes de menu à la forme de l'écran, 30 i/s dans les menus et 60 au hub · docs/decisions/2026-12-21-hub-menus.md
 - 2026-12-21 · Nouvelle Voix Creuse (C2 phase I) : corps en volume, visage-miroir à facettes, gorge à cordes, sorts en filets continus, contres ambre ; aucun timing changé · docs/decisions/2026-12-21-voix.md
+- 2026-12-21 · Fonderie, Clocher, intro et outro du C1 redessinés (planche validée) ; décors de P2 et P3 codés, cinématiques après le nouveau Colosse · docs/decisions/2026-12-21-c1-fonds.md
 - 2026-12-21 · Tests : plan unique (`tests/plan.js`), temps simulé sans attente, robots du C3 qui exigent la victoire, C3 lancé avec `shared/` · docs/decisions/2026-12-21-tests-plan-unique.md
 - 2026-12-21 · C3 phase III, Brame du cerf en Difficile : une rafale de moins, la grande à 3,15 s, tenue sous la fatigue · docs/decisions/2026-12-21-c3-brame-difficile.md
+- 2026-12-21 · Nouveaux fonds du C2 (salle des miroirs, cale, récifs) ; référence des décors = P1 du C1 refaite ; mur de la rage de l'Ancien prêt en trois états · docs/decisions/2026-12-21-fonds-c2.md
 - 2026-12-21 · Android : API 36 visée (Capacitor 8.7.1), outils figés, Android 7 au minimum · docs/decisions/2026-12-21-android-api36.md
+- 2026-12-21 · Nouvel Ancien de Rouille (C2 phase II) : corps, sorts, contres, mur de la rage, entrée et fin · docs/decisions/2026-12-21-ancien.md
+- 2026-12-21 · Nouvelles intro et outro du C2 : la lune derrière le Phare, aube chaude, Flèches lues à leur baie ; textes et durées inchangés · docs/decisions/2026-12-21-cines-c2.md
+- 2026-12-21 · C3 phase III : souche et cerf redessinés, sorts et contres, transition à vue (9,4 s), Brame avec 1 s de marge et signal avancé · docs/decisions/2026-12-21-c3-souche-cerf.md
+- 2026-12-22 · Colosse redessiné (corps, sorts, contres), cuir et fer, blessures de la phase III l'une après l'autre · docs/decisions/2026-12-22-colosse.md
 - 2026-12-21 · Nouveau chef aux ramures (C3 phase II) : corps, masse d'égarés, entrée, sorts, contres et rage 1 redessinés ; le tas se peint en deux calques ; aucun timing changé · docs/decisions/2026-12-21-chef-ramures.md

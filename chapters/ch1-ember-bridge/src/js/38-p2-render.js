@@ -1,69 +1,16 @@
 /* ---------- rendu phase II ---------- */
-function qflame(x,y,w,h,ph,col){
-  const t=R?R.time:Q?Q.time:G.time;
-  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-w,y);
-  ctx.quadraticCurveTo(x+Math.sin(t*8+ph)*w*.6-w*.2,y-h*.55,x+Math.sin(t*6+ph)*w*.5,y-h);
-  ctx.quadraticCurveTo(x+Math.sin(t*7+ph)*w*.4+w*.2,y-h*.5,x+w,y);ctx.closePath();ctx.fill();
-}
-/* ===== Phase II : la Fonderie au fond de la montagne (maquette fonderie-reference.js, 27/11) =====
-   Décor fixe dessiné UNE fois dans trois calques en cache (fond, rebord, avant-plan) ; à chaque image : seulement les mouvements (roue, creuset et coulée,
-   brumes, lave, braises, chaîne qui se balance, lanterne qui pulse). Aucun canvas créé par image, aucun filter, aucun shadowBlur par image.
-   Le monde de la maquette (1230 x 692) est posé sur l'écran du jeu (ZW) ; le rebord est calé sur QFLOOR, la lave sur QLAKE : rien ne bouge côté jeu. */
-const FD={S:1.25,ZW:.78,back:null,reb:null,front:null,cog:null};
+const qflame=(x,y,w,h,ph)=>{const t=R?R.time:Q?Q.time:G.time;FXN.flamme(ctx,x,y,w*.8,h,Math.sin(t*3+ph)*4,t*11+ph)};
+/* ===== Phase II : la Fonderie. Le décor (calques, lave, vie) est dans 36-p2-decor.js (FDN) ; ici, les pièces dessinées à la main par-dessus : chaînes, creuset, ailes, Colosse ===== */
+const FD={ZW:DK.T.p2.zw};
 const FD_BORD='rgba(255,160,110,.55)';
 function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function fdRiv(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
-function fdRnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 /* chaîne simple : maillons alternés de face et de profil, le long d'une courbe de Bézier */
 function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);
   for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
     c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,6.283);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();
     c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,3.3,5.5);c.stroke();c.restore();q=r}}
-/* calque en cache : repère « monde » de la maquette, posé sur l'écran (le rebord de la maquette, y = 592, tombe sur QFLOOR) */
-function fdCalque(){const X=LB.ailes.X,e=document.createElement('canvas');e.width=Math.round((W+2*X)*FD.S);e.height=Math.round(H*FD.S);const c=e.getContext('2d');c.setTransform(FD.S*FD.ZW,0,0,FD.S*FD.ZW,FD.S*X,FD.S*(QFLOOR-592*FD.ZW));if(X){e.__ax=X;e.__aw=W}return [e,c]}   /* élargi des ailes (LB.ailes) en paysage sur téléphone */
-const FD_WW=1230,FD_WH=692;
-/* mémoire (LB.mem) : calques de la fonderie et sprites d'ailes libérés hors de la phase II (et du menu ouvert pendant elle) ; refaits au prochain accès */
-LB.mem.set('c1-foundry',{uses:['p2','menu'],free:()=>{for(const k of ['back','reb','front','cog']){LB.mem.zero(FD[k]);FD[k]=null}for(const k in FD_WS){LB.mem.zero(FD_WS[k].e);delete FD_WS[k]}}});
-function fdBuild(){
-  LB.mem.use('c1-foundry');let e,c;
-  /* fond fixe (roche, nef, mur du fond, ateliers, haut fourneau, pont roulant, voûte, mur de la chaîne) : FDN, 36-p2-decor.js */
-  FD.back=FDN.build();
-  /* rebord en volume et tronçon du pont où se tient le Veilleur : FDN ; roue dentée d'avant-plan : FDV, plus bas */
-  FD.reb=FDN.reb();FD.cog=FDV.cog();
-  /* avant-plan : deux masses de roche sombres, liseré de braise */
-  [e,c]=fdCalque();FD.front=e;
-  /* en paysage sur téléphone, la masse de droite part au bord de l'écran (ailes) */
-  const fdx=Math.ceil(LB.ailes.X/FD.ZW);c.translate(fdx,0);
-  fdP(c,[[1120,FD_WH+20],[1134,650],[1160,632],[1174,600],[1196,590],[1210,612],[FD_WW+10,600],[FD_WW+10,FD_WH+20]],'#12081c');fdP(c,[[1160,632],[1174,600],[1196,590],[1184,622]],'rgba(255,130,80,.30)');c.translate(-fdx,0);
-  fdP(c,[[610,FD_WH+20],[628,668],[668,652],[690,664],[726,660],[752,FD_WH+20]],'#12081c');fdP(c,[[628,668],[668,652],[690,664],[660,668]],'rgba(255,130,80,.30)');
-}
-/* mouvements du décor (repère monde de la maquette) : roue fixée au pilier, creuset au palan et sa coulée, brumes */
-function fdBrume(c,y,h,col,a,off){for(let i=0;i<7;i++){const r=fdRnd(40+i*13+(y|0)),s=1500+2*Math.ceil(LB.ailes.X/FD.ZW),x=((r()*s+off*s)%s)-140-(s-1500)/2,w=160+r()*220;const g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');c.save();c.translate(x,y+r()*18);c.scale(1,h/w);c.fillStyle=g;c.beginPath();c.arc(0,0,w,0,6.283);c.fill();c.restore()}}
-function fdAmbiance(c,t){
-  const gx=250,gy=262;
-  fdP(c,[[198,gy-11],[gx,gy-9],[gx,gy+9],[198,gy+11]],'#3a1e44');fdP(c,[[198,gy+82],[198,gy+66],[gx-6,gy+4],[gx+6,gy+12]],'#3a1e44');fdR(c,198,gy-11,gx-198,3,FD_BORD);
-  c.save();c.translate(gx,gy);c.rotate(t*.35);for(let i=0;i<12;i++){c.rotate(6.283/12);fdR(c,-9,-72,18,18,'#4a2650')}c.fillStyle='#4a2650';c.beginPath();c.arc(0,0,58,0,6.283);c.arc(0,0,38,0,6.283,true);c.fill();for(let i=0;i<4;i++){c.rotate(1.5708);fdR(c,-7,-42,14,42,'#4a2650')}c.restore();
-  fdRiv(c,gx,gy,15,'#3a1e44');fdRiv(c,gx,gy,7,'#a8606a');c.strokeStyle=FD_BORD;c.lineWidth=3;c.beginPath();c.arc(gx,gy,57,.2,2.4);c.stroke();
-  colGlow(c,946,500,190,'255,150,70',.3+.06*Math.sin(t*5));
-  fdBrume(c,482,52,'236,140,110',.17,(t*.035)%1);fdBrume(c,552,44,'255,160,100',.22,1-(t*.05)%1);
-  /* chaînes pendues au rail */
-  [[420,150,92,0],[716,150,130,1.7],[1186,60,230,4.4]].forEach(([x,y,l,p])=>{const s=Math.sin(t*1.3+p)*9;c.save();c.globalAlpha=.9;fdChaine(c,[[x,y],[x,y+l*.35],[x+s*.5,y+l*.7],[x+s,y+l]],Math.round(l/17),10,'#4a2a44','rgba(255,150,100,.5)');c.restore()});
-}
-/* voile de chaleur, puis lueur du four qui découpe la silhouette du Colosse (repère écran) */
-function fdRecul(){
-  const g=ctx.createLinearGradient(150*FD.ZW,0,520*FD.ZW,0);g.addColorStop(0,'rgba(150,80,118,0)');g.addColorStop(1,'rgba(150,80,118,.34)');ctx.fillStyle=g;ctx.fillRect(150*FD.ZW,0,W+LB.ailes.X,QLAKE);
-  colGlow(ctx,700,QH[1]+10,300,'255,196,140',.5);colGlow(ctx,640,QLAKE+30,430,'255,120,50',.26);
-}
-/* lave : bandes qui ondulent, croûtes, bulles (repère écran, ligne de la lave = QLAKE) */
-function fdLava(t){
-  const AXL=LB.ailes.X;ctx.save();ctx.beginPath();ctx.rect(QEDGE-60,0,W+AXL,H);ctx.clip();
-  const band=(dy,amp,col,v,ph)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(QEDGE-60,H+4);for(let i=0;i<=26+Math.ceil(AXL/40);i++){const x=QEDGE-60+i*40;ctx.lineTo(x,QLAKE+dy+Math.sin(i*1.7+t*v+ph)*amp+Math.sin(i*.8-t*v*.6)*amp*.6)}ctx.lineTo(W+8+AXL,H+4);ctx.closePath();ctx.fill()};
-  band(0,3.5,'#ff9a35',2,0);band(7,3.5,'#e0561f',1.6,2);band(26,5,'#b53a1c',1.2,4);band(51,4,'#8e2418',.9,1);
-  for(let i=0;i<9;i++){const x=((i*173+t*14*(i%2?1:.6))%(1000+2*AXL))-40-AXL,y=QLAKE+14+(i*29)%46,w=26+(i*17)%32;fdP(ctx,[[x-w,y],[x-w*.5,y-5],[x+w*.3,y-6],[x+w,y-1],[x+w*.4,y+6],[x-w*.6,y+5]],'#3a1420');fdP(ctx,[[x-w,y],[x-w*.5,y-5],[x+w*.3,y-6],[x+w,y-1]],'#5e2228')}
-  for(let i=0;i<7;i++){const u=(t*.7+i*.37)%1,x=QEDGE+((i*131)%560),r=2.5+u*7;if(u<.85){ctx.fillStyle='#ffd070';ctx.beginPath();ctx.arc(x,QLAKE+11+(i*23)%30,r,Math.PI,6.283);ctx.fill()}}
-  ctx.restore();
-}
 /* chaîne rompue, anneau cédé, carcan ouvert, petite lanterne orange qui pulse : visibles tout le combat (repère monde) */
 function fdRompu(c,x,y,r,rot,ep){c.save();c.translate(x,y);c.rotate(rot);c.lineCap='butt';[['#14070f',ep+5],['#8a5260',ep]].forEach(([col,w])=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(0,0,r,r*1.15,0,.62,6.283-.62);c.stroke()});c.strokeStyle='#f0b49a';c.lineWidth=ep*.24;c.beginPath();c.ellipse(0,-2,r,r*1.15,0,Math.PI,Math.PI*1.7);c.stroke();
   [.62,-.62].forEach(a=>{const px=Math.cos(a)*r,py=Math.sin(a)*r*1.15;fdP(c,[[px-ep*.5,py-2],[px,py+(a>0?-9:9)],[px+2,py],[px+ep*.55,py+(a>0?-5:5)],[px+ep*.5,py+3]],'#f0b49a')});c.restore()}
@@ -80,73 +27,11 @@ function fdRebordAnim(t){
   ctx.strokeStyle='#2a141c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(434,568);ctx.lineTo(435,590);ctx.moveTo(442,568);ctx.lineTo(441,590);ctx.stroke();
   ctx.restore();
 }
-/* vie et volume de la Fonderie (18 décembre, planche docs/planches/c1-decors-vivants.html ; réglages DK.T.p2) */
-const FDV=(()=>{const {TAU,rnd,P,B,lg,rect,poly,nuage,puff,nuages,fanion,oiseaux}=DK,K=DK.T.p2;
-  /* grande roue dentée d'avant-plan (sprite, tourne lentement) */
-  function cog(){return LB.cacheLayer(256,256,c=>{c.translate(128,128);c.fillStyle='#170b22';for(let i=0;i<14;i++){c.rotate(TAU/14);c.fillRect(-13,-126,26,30)}c.beginPath();c.arc(0,0,104,0,TAU);c.arc(0,0,70,0,TAU,true);c.fill();for(let i=0;i<5;i++){c.rotate(TAU/5);c.fillRect(-11,-74,22,74)}c.beginPath();c.arc(0,0,24,0,TAU);c.fill();
-      c.strokeStyle='rgba(255,140,90,.34)';c.lineWidth=3;c.beginPath();c.arc(0,0,103,0,TAU);c.stroke();c.strokeStyle='rgba(255,140,90,.2)';c.lineWidth=2;c.beginPath();c.arc(0,0,71,0,TAU);c.stroke();c.fillStyle='#6a3a52';c.beginPath();c.arc(0,0,9,0,TAU);c.fill()},{k:1})}
-  function back(c,t){
-    /* reflets qui glissent sur le lac du fond */
-    for(let i=0;i<K.shimmer.n;i++){const ax=Math.ceil(LB.ailes.X/FD.ZW),x=((i*211+t*K.shimmer.v*(1+i%3*.4))%(1300+2*ax))-30-ax,y=551+(i*13)%40,a=.5+.5*Math.sin(t*1.3+i*2);c.globalAlpha=.5*a;c.fillStyle='#ffe0a8';c.fillRect(x,y,26+(i%3)*14,2)}c.globalAlpha=1;
-    /* wagonnet de minerai sur la passerelle du fond, entre les deux piliers */
-    if(!reduce){const tt=t%K.cart.every;if(tt<K.cart.dur){const x=190+(tt/K.cart.dur)*610,y=K.cart.y+18,j=Math.sin(t*22)*.6;c.save();c.beginPath();c.rect(200,300,576,70);c.clip();
-      poly(c,[[x-15,y-13+j],[x+15,y-13+j],[x+11,y-2+j],[x-11,y-2+j]],'#2a1432');poly(c,[[x-12,y-13+j],[x-6,y-19+j],[x+2,y-16+j],[x+8,y-20+j],[x+12,y-13+j]],'#e08a58');poly(c,[[x-6,y-19+j],[x+2,y-16+j],[x-2,y-14+j]],'#ffd08a');
-      rect(c,x-15,y-13+j,30,1.5,'rgba(255,150,110,.6)');c.fillStyle='#14091a';c.beginPath();c.arc(x-8,y-1,3.2,0,TAU);c.arc(x+8,y-1,3.2,0,TAU);c.fill();c.restore()}}
-    /* braises qui sortent de la gueule du haut fourneau */
-    if(!reduce)LB.fx.braises(c,{n:7,life:2.6,rise:150,spread:90},t,946,520,.9,3.4,53);c.globalAlpha=1;
-    /* stalactites qui gouttent : la goutte gonfle à la pointe, tombe, fait un rond sur la lave */
-    K.drip.forEach(([x,y,per,off],i)=>{poly(c,[[x-15,60],[x+15,60],[x+5,y-28],[x,y],[x-6,y-34]],'#160b26');poly(c,[[x-6,y-34],[x,y],[x-1,y-40]],'rgba(255,150,110,.3)');
-      if(reduce)return;const u=((t+off)%per),fall=1.15,sw=1.4;
-      if(u<sw){const k=u/sw;c.fillStyle='#ffb060';c.beginPath();c.arc(x,y+2*k,1+3*k,0,TAU);c.fill()}
-      else if(u<sw+fall){const k=(u-sw)/fall,yy=y+3+(600-y-3)*k*k;poly(c,[[x,yy-12-10*k],[x+3.4,yy],[x,yy+4],[x-3.4,yy]],'#ff9a35');poly(c,[[x,yy-5],[x+1.8,yy],[x,yy+2.5],[x-1.8,yy]],'#ffe08a')}
-      else if(u<sw+fall+.7){const k=(u-sw-fall)/.7;c.strokeStyle='rgba(255,224,138,'+(1-k)+')';c.lineWidth=2.5*(1-k)+.5;c.beginPath();c.ellipse(x,600,6+34*k,1.5+6*k,0,0,TAU);c.stroke();
-        for(let j=-1;j<=1;j+=2){const dx=j*(6+18*k),dy=-22*Math.sin(k*Math.PI);c.fillStyle='#ffd070';c.fillRect(x+dx,598+dy,3,3)}}});
-    /* avant-plan : grande roue dentée dans l'ombre, qui tourne lentement (plan le plus proche, liseré de braise) */
-    c.save();c.translate(34,168);c.rotate(-t*.16);c.drawImage(FD.cog,-128,-128,256,256);c.restore()}
-  return{back,cog}})();
-function qBackground(){
-  if(!FD.back)fdBuild();else LB.mem.use('c1-foundry');
-  const t=reduce?0:Q.time;
-  ctx.drawImage(FD.back,0,0,W,H);
-  QR.geo=fdCrGeo(t);
-  ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);fdAmbiance(ctx,t);FDV.back(ctx,t);ctx.restore();
-  fdRecul();
-  /* chariot, câbles, creuset (selon son état) et sa coulée : après le voile de chaleur, pour que sa couleur ne change pas quand il passe devant le Colosse */
-  ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);fdCrBack(ctx,t);ctx.restore();
-  /* braises qui montent du lac */
-  for(let i=0;i<30;i++){const u=(t*(.12+(i%5)*.03)+i*.137)%1,x=QEDGE+((i*97)%560)+Math.sin(u*9+i)*12,y=QLAKE-u*340,r=(1-u)*(2+(i%3));if(r>.4)fdP(ctx,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a35':'#ffe08a')}
-}
-function drawLake(front){
-  if(front){
-    /* devant : la lave engloutit le Colosse à la fin (il passe derrière la lave), puis rebord, avant-plan et chaîne */
-    fdLava(reduce?0:Q.time);
-    if(Q.mode==='lake'&&Q.splash){ctx.save();ctx.beginPath();ctx.rect(QEDGE,QLAKE,W-QEDGE+LB.ailes.X,H-QLAKE);ctx.clip();ctx.fillStyle='rgba(255,110,30,.7)';ctx.fillRect(QEDGE,QLAKE,W-QEDGE+LB.ailes.X,H-QLAKE);ctx.restore()}
-    ctx.drawImage(FD.reb,0,0,W,H);fdRebordAnim(reduce?0:Q.time);ctx.drawImage(FD.front,0,0,W,H);
-  }
-}
-
 /* rocher lancé (phases II et III) : bloc de la pierre du Colosse, à facettes (face éclairée, face d'ombre, liseré chaud), veiné de braise quand il est brûlant ;
    aplats nets, ni flou ni ombre portée. r : rayon, rot : rotation, hot : veines de braise */
-const QROCK=[[-1,-.3],[-.62,-.95],[.22,-1.06],[.95,-.5],[.92,.42],[.32,1],[-.62,.84],[-1.06,.22]];
-function qrock(x,y,r,rot,hot){
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(r,r);
-  const S=QROCK,P=(pts,col)=>COLFX.poly(ctx,pts,col);
-  P(S.map(q=>[q[0]*1.12,q[1]*1.12]),'#12040e');                                  /* contour sombre */
-  P(S,'#2c1534');                                                                 /* masse */
-  P([S[0],S[1],S[2],[.1,-.22],[-.42,-.05]],'#3e1d3c');                             /* face du dessus, éclairée */
-  P([S[0],[-.42,-.05],[-.3,.5],S[6],S[7]],'rgba(178,82,92,.42)');                  /* face avant, reflet de braise */
-  P([S[2],S[3],S[4],[.3,.3],[.1,-.22]],'rgba(7,0,18,.5)');                          /* face d'ombre */
-  P([[.1,-.22],[.3,.3],S[5],[-.3,.5],[-.42,-.05]],'rgba(205,108,102,.16)');
-  ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.strokeStyle='rgba(255,170,130,.5)';ctx.lineWidth=.07;ctx.beginPath();ctx.moveTo(S[7][0],S[7][1]);ctx.lineTo(S[0][0],S[0][1]);ctx.lineTo(S[1][0],S[1][1]);ctx.lineTo(S[2][0],S[2][1]);ctx.stroke();   /* liseré */
-  const V=[[-.5,-.62],[-.12,-.18],[-.3,.22],[.08,.66]],V2=[[-.12,-.18],[.5,-.4]],V3=[[-.3,.22],[-.74,.36]];
-  (hot?[[.2,'#e9561b'],[.075,'#ffc27a']]:[[.11,'rgba(10,2,16,.75)']]).forEach(([w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=w;
-    [V,V2,V3].forEach(L=>{ctx.beginPath();L.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()})});
-  ctx.restore();
-}
+const qrock=(x,y,r,rot,hot)=>FXN.pierre(ctx,x,y,r,rot,'feu',hot?1:0,2);
 /* traînée d'un rocher brûlant : braises découpées qui s'éteignent derrière lui (remplace les ronds flous) */
-function qrockTrail(pts,r){pts.forEach((q,i)=>{const k=1-i/pts.length,s=r*(.5*k+.12);
-  COLFX.poly(ctx,[[q[0],q[1]-s],[q[0]+s*.75,q[1]],[q[0],q[1]+s],[q[0]-s*.75,q[1]]],i%3===0?'#ffe08a':i%3===1?'#ff9a35':'#d4501f')})}
+const qrockTrail=(pts,r)=>FXN.sillage(ctx,pts,r*.95);
 function wingAngle(){
   let ang=Math.sin(Q.time*2.3)*.07;
   const a=Q.atk,b=Q.boss;
@@ -160,30 +45,6 @@ function wingAngle(){
   if(Q.mode==='lake'&&Q.erupt)ang+=Math.sin(Q.time*14)*.4-.2;
   return ang;
 }
-/* ailes dans le style de la maquette (aile() de fonderie-reference) : deux sprites dessinés une fois (ombre portée, plans de lumière, nervures, fissures de braise), partagés par les phases I et II ;
-   dessin par image : un drawImage et, en rage, des flammes aux pointes. */
-const FD_WK=1.5,FD_WS={};
-function fdWingSprite(loin){
-  LB.mem.use('c1-foundry');const k=loin?1:0;if(FD_WS[k])return FD_WS[k];
-  const e=document.createElement('canvas');e.width=Math.round(380*FD_WK);e.height=Math.round(250*FD_WK);
-  const c=e.getContext('2d');c.setTransform(FD_WK,0,0,FD_WK,10*FD_WK,194*FD_WK);
-  const d='M0 -6L70 -96L148 -148L330 -178C318 -150 312 -118 322 -84C292 -96 262 -84 250 -46C228 -70 192 -66 176 -24C158 -48 122 -46 106 -6C90 -22 60 -20 44 12L6 44Z',p=new Path2D(d);
-  c.fillStyle=loin?'#3a1430':'#521d37';c.fill(p);c.save();c.clip(p);
-  [['M0 -6L70 -96L148 -148L330 -178L148 -118L74 -70Z',loin?'rgba(205,108,102,.22)':'rgba(178,82,92,.30)'],['M148 -148L250 -46C228 -70 192 -66 176 -24Z','rgba(7,0,18,.46)'],['M148 -148L106 -6C90 -22 60 -20 44 12Z','rgba(7,0,18,.3)']].forEach(([d2,col])=>{c.fillStyle=col;c.fill(new Path2D(d2))});c.restore();
-  c.lineCap='round';c.lineJoin='round';
-  [['M0 -6L70 -96L148 -148L330 -178',11],['M148 -148Q245 -130 322 -84',5.5],['M148 -148Q220 -110 250 -46',5],['M148 -148Q170 -90 176 -24',4.5],['M148 -148Q120 -90 106 -6',4]].forEach(([o,w])=>{const q=new Path2D(o);c.strokeStyle='#1a0820';c.lineWidth=w;c.stroke(q);c.strokeStyle=loin?'rgba(200,100,90,.35)':'rgba(240,140,100,.55)';c.lineWidth=w*.25;c.stroke(q)});
-  [['M140 -146L146 -176L158 -150Z'],['M326 -178L352 -170L328 -166Z']].forEach(([o])=>{c.fillStyle='#2c1534';c.fill(new Path2D(o))});
-  const f=new Path2D('M20 -4L52 -42L62 -34L92 -80M52 -42L66 -18');c.shadowColor='#ff4a12';c.shadowBlur=9*FD_WK;c.strokeStyle='#e9561b';c.lineWidth=2;c.stroke(f);c.shadowBlur=0;c.strokeStyle='#ffc27a';c.lineWidth=.72;c.stroke(f);
-  return FD_WS[k]={e};
-}
-function drawWing(S,ang,sc,col,wo0,fire,side){
-  const wo=Math.max(.001,wo0),sp=fdWingSprite(col==='#2a0c14'||col==='#220a11');
-  ctx.save();ctx.translate(S[0],S[1]);ctx.scale(side||1,1);ctx.rotate(ang);ctx.scale(wo*sc,wo*sc);
-  ctx.drawImage(sp.e,-10,-194,380,250);
-  if(fire){const tw=R?R.time:Q?Q.time:G.time;[[148,-148],[330,-178],[322,-84],[250,-46],[176,-24]].forEach((q,j)=>qflame(q[0],q[1]+6,9,34+8*Math.sin(tw*9+j),j,j%2?'rgba(255,190,90,.85)':'rgba(255,100,40,.85)'))}
-  ctx.restore();
-}
-
 /* ===== Le Colosse en vol : le même qu'en phase I (COLOSSE, lot 2) avec ailes, griffes aux deux mains, boule en bandoulière ; la queue garde la longueur de la phase I ===== */
 /* es du jeu n'est pas borné (hors de 0 à 1 il explose) : tout lissage de ce fichier passe par fdE */
 const fdE=u=>es(clamp01(u));
@@ -213,12 +74,6 @@ const fdFY=()=>QFLOOR-592*FD.ZW;
 const fdW=p=>[p[0]/FD.ZW,(p[1]-fdFY())/FD.ZW];
 const fdG=p=>[p[0]*FD.ZW,fdFY()+p[1]*FD.ZW];
 const fdLV=()=>(QLAKE-fdFY())/FD.ZW;
-function fdCuve(c,plein){
-  fdP(c,[[-66,-42],[66,-42],[50,46],[34,60],[-34,60],[-50,46]],'#4a2142');fdP(c,[[-66,-42],[-34,-42],[-24,60],[-34,60],[-50,46]],'rgba(255,150,100,.45)');fdP(c,[[34,-42],[66,-42],[50,46],[34,60],[24,60]],'rgba(20,6,26,.4)');
-  [-24,22].forEach(y=>{fdR(c,-62+(y+42)*.17,y,124-(y+42)*.34,11,'#2a1232');fdR(c,-62+(y+42)*.17,y,124-(y+42)*.34,3,FD_BORD);[-34,0,34].forEach(x=>fdRiv(c,x,y+6,3,'#c8786a'))});
-  fdR(c,-74,-54,148,13,'#33173a');fdR(c,-74,-54,148,4,FD_BORD);fdP(c,[[-74,-54],[-96,-44],[-74,-41]],'#33173a');
-  if(plein){fdP(c,[[-90,-46],[-66,-56],[58,-56],[42,-48],[-60,-47]],'#ffc060');fdP(c,[[-60,-53],[40,-53],[26,-49],[-48,-49]],'#ffecb4')}
-}
 function fdLien(c,a,b){fdChaine(c,[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/13)),9,'#5a3250','rgba(255,170,120,.85)')}
 /* coulée du creuset plein dans la lave (repos seulement) */
 function fdFilet(c,t){
@@ -264,7 +119,7 @@ function fdCrDraw(c,g){
   fdR(c,X-56,98,112,6,'#4a2448');[-56,48].forEach(d=>{fdR(c,X+d,98,8,66,'#4a2448');fdR(c,X+d,98,3,66,FD_BORD)});
   fdR(c,X-70,153,140,24,'#4a2448');fdR(c,X-70,153,140,5,FD_BORD);[-48,48].forEach(d=>{fdRiv(c,X+d,172,11,'#2a1230');fdRiv(c,X+d,172,4,'#c8786a')});
   g.cab.forEach(([a,b,riv])=>{fdLien(c,a,b);if(riv)fdRiv(c,b[0],b[1],8,'#1c0a22')});
-  if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);fdCuve(c,q.plein);c.restore()}
+  if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);FDN.cuve(c,q.plein);c.restore()}
 }
 /* derrière le Colosse : le chariot (un seul, sur le rail), ses câbles, le creuset s'il y est, sa coulée tant qu'il est plein */
 function fdCrBack(c,t){const g=QR.geo||fdCr1(0);if(g.filet>0)fdFilet(c,t);if(!g.devant)fdCrDraw(c,g)}
@@ -291,10 +146,9 @@ function fdPoseRip(o,c){
   }
 }
 /* effets de la riposte (repère monde de la maquette) */
-function fdRayon(c,from,to,u,big){if(u<=0||u>=1)return;const a=u<.7?1:1-(u-.7)/.3,l=Math.min(1,u/.12),x=from[0]+(to[0]-from[0])*l,y=from[1]+(to[1]-from[1])*l,dx=x-from[0],dy=y-from[1],L=Math.hypot(dx,dy)||1,n=[-dy/L,dx/L];c.save();c.globalAlpha=a;
-  [[26,'rgba(255,214,110,.5)'],[16,'#ffe9a0'],[7,'#fffbea']].forEach(([w,col])=>{w*=big;COLFX.poly(c,[[from[0]+n[0]*3,from[1]+n[1]*3],[x+n[0]*w,y+n[1]*w],[x-n[0]*w,y-n[1]*w],[from[0]-n[0]*3,from[1]-n[1]*3]],col)});COLFX.etoile(c,from[0],from[1],26*big,8,u*9,'#fffbea',.4);c.restore()}
-function fdCharge(c,u,t,LF){if(u<=0||u>=1)return;COLFX.etoile(c,LF[0],LF[1],14+30*u,10,t*8,'rgba(255,214,110,.75)',.5);COLFX.etoile(c,LF[0],LF[1],8+14*u,8,-t*9,'#fffbea')}
-function fdFume(c,x,y,u,n,seed,col){if(u<0)return;const r=fdRnd(seed);for(let i=0;i<n;i++){const v=u-i*.06;if(v<0||v>.9)continue;const px=x+(r()-.5)*50+v*18,py=y-v*120,rr=8+v*28;c.fillStyle='rgba('+col+','+(.85-v*.9)+')';c.beginPath();c.arc(px,py,rr,0,6.283);c.fill()}}
+const fdRayon=(c,a,b,u,big)=>FXN.rayon(c,a,b,u,24*big);
+const fdCharge=(c,u,t,L)=>FXN.charge(c,L,u,t);
+const fdFume=(c,x,y,u,n,seed)=>FXN.fumee(c,x,y,u,n,seed,{l:58,vent:20,h:118,r0:9,r1:34,c:'#6a4c6c',k:'#977392'});
 function fdFx1(c,t,tt,g,F,K,LF){
   const B_=1.75,T=2.55,V=2.8,X=g.X,Y=g.Y,LV=fdLV(),ec=reduce?()=>{}:COLFX.eclats,fu=reduce?()=>{}:fdFume,leve=fdE((t-5)/.7),w=t-T,ip=g.bump,cut=g.cut;
   if(t>1.3&&t<B_)for(let j=-1;j<=1;j++)fdEnt(c,X-170,Y+j*30,X-84,Y+j*28,5,'rgba(255,200,160,.55)');
@@ -324,7 +178,7 @@ function fdFx2(c,t,tt,g,F0,K,LF){
   if(t>=T&&t<V)for(let j=-1;j<=1;j++)fdEnt(c,C[0]+j*30,C[1]-120,C[0]+j*28,C[1]-52,5,'rgba(255,200,160,.55)');
   if(t>1.3&&t<B_)for(let j=-1;j<=1;j++)fdEnt(c,X-170,300+j*30,X-80,300+j*28,5,'rgba(255,200,160,.55)');
   const v_=t-B_;if(v_>0&&v_<.26){COLFX.etoile(c,ip[0],ip[1],115*(1-v_*3),11,.3,'#ffe9a0',.38);COLFX.etoile(c,ip[0],ip[1],52*(1-v_*3),9,.4,'#fffbea',.4)}ec(c,ip[0],ip[1],v_,22,['#f0b49a','#ff9a35','#ffe08a'],420,190,LV+30,520);
-  if(t>=T&&t<Q_+1.4){c.save();if(t>Q_+.3){c.beginPath();c.rect(-40,-80,1400,LV+80+8);c.clip()}c.translate(C[0],C[1]);c.rotate(ang);c.scale(.86,.86);fdCuve(c,false);c.restore()}
+  if(t>=T&&t<Q_+1.4){c.save();if(t>Q_+.3){c.beginPath();c.rect(-40,-80,1400,LV+80+8);c.clip()}c.translate(C[0],C[1]);c.rotate(ang);c.scale(.86,.86);FDN.cuve(c,false);c.restore()}
   fdCharge(c,(t-2.0)/.45,tt,LF);fdRayon(c,LF,cut,(t-T+.05)/.34,.9);
   if(t>=T&&t<T+.3)COLFX.etoile(c,cut[0],cut[1],50*(1-(t-T)*3),9,.3,'#ffe9a0',.4);ec(c,cut[0],cut[1]+2,t-T,14,['#8a5260','#f0b49a','#ffe08a'],300,191,LV+30,520);
   const v=t-V;if(v>0){if(v<.28){COLFX.etoile(c,F[0],F[1],170*(1-v*2.4),12,tt*2,'#ffe9a0',.38);COLFX.etoile(c,F[0],F[1]+20,80*(1-v*2.6),9,.4,'#fffbea',.4)}
@@ -335,8 +189,7 @@ function fdFx2(c,t,tt,g,F0,K,LF){
     ec(c,x,LV,q,22,['#ffe08a','#ff9a35'],360,195,LV+10,700)}
 }
 /* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon, ep : épaisseur relative) */
-function fdCroissant(c,x,y,a,R,col,ep){const p=[];for(let i=0;i<=10;i++){const q=a-1.15+2.3*i/10;p.push([x+Math.cos(q)*R,y+Math.sin(q)*R])}
-  const bx=x-Math.cos(a)*R*ep,by=y-Math.sin(a)*R*ep;for(let i=10;i>=0;i--){const q=a-1.15+2.3*i/10;p.push([bx+Math.cos(q)*R*.78,by+Math.sin(q)*R*.78])}COLFX.poly(c,p,col)}
+const fdCroissant=(...a)=>FXN.croissant(...a);
 function fdRipFx(){
   const c0=Q.cn,g=QR.geo;if(!c0||!QR.rg||!g||!QR.front)return;
   const t=fdRef(c0),tt=reduce?0:Q.time;
@@ -346,18 +199,7 @@ function fdRipFx(){
   if(QR.rg===1)fdFx1(ctx,t,tt,g,F,K,LF);else fdFx2(ctx,t,tt,g,F,K,LF);
   ctx.restore();
 }
-/* griffes d'une main : trois lames, sur l'avant-bras */
-function fdGriffes(c,E,Wr,k){if(k<=.02)return;const a=Math.atan2(Wr[1]-E[1],Wr[0]-E[0]);c.save();c.translate(Wr[0],Wr[1]);c.rotate(a);
-  [[-14,-.3],[0,0],[14,.3]].forEach(([y,r])=>{c.save();c.translate(20,y);c.rotate(r);c.scale(k,1);COLFX.poly(c,[[-4,-6],[24,-6],[46,5],[22,2],[-4,6]],'#e7c9a2');COLFX.poly(c,[[-4,0],[24,0],[46,5],[22,2],[-4,6]],'#9a6a5e');c.restore()});c.restore()}
-/* tornade de feu (maquette) : entonnoir, spires, langues, braises emportées */
-function fdTornade(c,x,y,h,w,t,a){if(h<6)return;a=a==null?1:a;w*=1.5;h*=1.12;c.save();c.globalAlpha=a;const N=9,sx=u=>Math.sin(t*7-u*4.2)*w*.34*u,ww=u=>w*(.16+1.05*u*u+.2*u);
-  const g=[],d=[];for(let i=0;i<=N;i++){const u=i/N;g.push([x+sx(u)-ww(u)*(i%2?.92:.74),y-u*h]);d.push([x+sx(u)+ww(u)*(i%2?.74:.92),y-u*h])}
-  c.globalAlpha=a*.92;COLFX.poly(c,[...g,...d.slice().reverse()],'#8e2418');c.globalAlpha=a;
-  for(let i=0;i<N;i++){const u=(i+.5)/N,cx=x+sx(u),cy=y-u*h,r=ww(u)*1.08,ep=h/N*.72,ph=Math.sin(t*15+i*1.9)*.28;
-    const arc=(r_,dy,col,e,a0,a1)=>{const p=[];for(let k=0;k<=8;k++){const q=a0+(a1-a0)*k/8;p.push([cx+Math.cos(q)*r_,cy+dy+Math.sin(q)*r_*.26])}for(let k=8;k>=0;k--){const q=a0+(a1-a0)*k/8;p.push([cx+Math.cos(q)*r_,cy+dy+Math.sin(q)*r_*.26-e*Math.sin(k/8*Math.PI)])}COLFX.poly(c,p,col)};
-    arc(r,0,i%2?'#d4501f':'#ff7a30',ep*1.5,-.15+ph,Math.PI+.15+ph);arc(r*.82,-ep*.14,'#ffb84a',ep,.35+ph*2,2.5+ph*2);if(i%2===0)arc(r*.6,-ep*.2,'#ffe08a',ep*.55,.7+ph*2,2.1+ph*2)}
-  for(let i=0;i<5;i++){const k=(i-2)/2,tx=x+sx(1)+k*ww(1)*.9,hh=h*(.16+.1*Math.abs(Math.sin(t*11+i*1.7)));COLFX.poly(c,[[tx-w*.3,y-h+8],[tx+w*.15,y-h-hh*.45],[tx+w*.75+Math.sin(t*9+i)*w*.2,y-h-hh*.8],[tx+w*.3,y-h-hh*.25],[tx+w*.3,y-h+8]],i%2?'#ff9a35':'#d4501f')}
-  for(let i=0;i<8;i++){const q=t*10+i*1.9,u=(i*.13+t*1.2)%1,r=ww(u)*1.45,px=x+sx(u)+Math.cos(q)*r,py=y-u*h+Math.sin(q)*r*.26;COLFX.poly(c,[[px,py-6],[px+4,py],[px,py+4],[px-4,py]],i%2?'#ffe08a':'#ff9a35')}c.restore()}
+const fdTornade=(...a)=>FXN.tornade(...a);
 /* pose du Colosse : attaques (dessin seulement : les coups, les durées et les positions du jeu ne changent pas) */
 function fdPose(){
   const t=Q.time,b=Q.boss,a=Q.atk,c=Q.cn,tt=reduce?0:t;
@@ -438,7 +280,6 @@ function fdBossFx(P,X0,Y0,s,tt){
     const t=Q.t,sp=1-eo(clamp01(t/2.0));
     if(sp>.03)for(let i=0;i<10;i++)COLFX.flamme(ctx,cx+(i-5)*22+Math.sin(tt*9+i)*6,cy-70-i*34*sp,16,(60+50*sp),(i%2?6:-6),tt*13+i,sp*(1-i/12));
     [.9,1.25,1.7,2.25].forEach((b,k)=>{const u=(t-b)/.45;if(u>0&&u<1&&!reduce)COLFX.eclats(ctx,cx,LV,u*.5,10,['#ff9a35','#8a4c4a'],200,41+k,LV+4,420)}); /* chaque battement soulève des braises */
-    if(t>=2.0&&t<2.9&&!reduce){COLFX.eclats(ctx,QH[0]-10,QH[1]+46,t-2.0,16,['#8a4c4a','#3c1e30','#ff9a35'],190,31,QH[1]+50,420);fdPuff(ctx,QH[0]+10,QH[1]+46,t-2.0,6,23)}
   }
   if(Q.mode==='lake'){
     const lt=Q.lt,sp=Q.splash,d=sp?lt-sp:0;
@@ -470,16 +311,12 @@ function drawBoss2(){
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,tt,P.rageF);ctx.restore()}
   ctx.translate(X0,Y0);ctx.scale(s,s);
   COLOSSE.draw(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
-    plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,
+    plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,
     back:applyM=>{
-      ctx.save();applyM();ctx.scale(.92/s,.92/s);
-      for(const sd of [-1,1]){
-        drawWing([sd*55,-250],wa+.3+P.flap*.3+P.wA,.85*P.wS,'#2a0c14',wo,fire,sd);
-        drawWing([sd*65,-258],wa+P.flap*.3+P.wA,P.wS,'#4a1219',wo,fire,sd);
-      }
+      ctx.save();applyM();ctx.scale(.92/s,.92/s);   /* une paire d'ailes articulées */
+      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);COLOSSE.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
       ctx.restore()},
     front:rig=>{
-      fdGriffes(ctx,rig.fa.E,rig.fa.W,P.griffe);fdGriffes(ctx,rig.na.E,rig.na.W,P.griffe);
       if(P.held){const h=P.held==='A'?rig.fa.W:rig.na.W,k=.35+.65*P.heldK;QR.rel[P.held]=[X0+h[0]*s-8,Y0+h[1]*s-26];qrock(h[0]-8,h[1]-26,30*k,tt*3,true)}
     }});
   ctx.restore();
@@ -507,11 +344,10 @@ function tailTip(){
   return{tip,fire,strike};
 }
 /* entaille : fuseau effilé (trait de lame ou de lumière) */
-function fdEnt(c,x0,y0,x1,y1,w,col){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,mx=(x0+x1)/2,my=(y0+y1)/2;COLFX.poly(c,[[x0,y0],[mx+nx*w,my+ny*w],[x1,y1],[mx-nx*w*.35,my-ny*w*.35]],col)}
+const fdEnt=(...a)=>FXN.fuseau(...a);
 /* trois entailles de griffes sur le bloc du Veilleur */
-function fdTrois(c,x,y,sens,u){if(u<=0||u>=1)return;c.save();c.globalAlpha=u<.5?1:1-(u-.5)*2;const e=Math.min(1,u*3.5),L=130;
-  for(let i=0;i<3;i++){const ox=i*24-24,x0=x+ox+L*.45*sens,y0=y-L*.5+i*7,x1=x0+((x+ox-L*.45*sens)-x0)*e,y1=y0+((y+L*.5+i*7)-y0)*e;fdEnt(c,x0,y0,x1,y1,13,'#d4501f');fdEnt(c,x0,y0,x1,y1,7,'#ffb84a');fdEnt(c,x0,y0,x1,y1,2.4,'#fff6d8')}c.restore()}
-function fdPuff(c,x,y,u,n,seed){if(u<0||reduce)return;const r=fdRnd(seed);for(let i=0;i<n;i++){const v=u-i*.06;if(v<0||v>.9)continue;const px=x+(r()-.5)*40+v*14,py=y-v*100,rr=7+v*22;c.fillStyle='rgba(84,58,88,'+(.8-v*.9)+')';c.beginPath();c.arc(px,py,rr,0,6.283);c.fill()}}
+const fdTrois=(c,x,y,s,u)=>FXN.trois(c,x,y,s,u,150,17);
+const fdPuff=(c,x,y,u,n,seed)=>{if(!reduce)FXN.fumee(c,x,y,u,n,seed,{l:44,vent:16,h:96,r0:7,r1:26,c:'#54385a',k:'#7a5876'})};
 /* les coups du Colosse : griffes, tornades de feu des ailes, débris, boule de feu, cri et ses chutes */
 function drawHits2(){
   const a=Q.atk;if(!a)return;
@@ -558,7 +394,7 @@ function drawHits2(){
       }
     }else if(h.k==='fire'){
       /* boule de feu (Difficile) : même style que les tornades, aplats découpés ; annoncée à la gueule (FEU.tell) par une étoile qui grandit, puis vol (FEU.fly) */
-      if(d<-(FEU.tell+FEU.fly)||d>.04)continue;
+      if(d<-(FEU.tell+FEU.fly)||d>.04)continue;if(d>=-FEU.fly){FXN.boule(ctx,[Q.bx+Q_FEU[0],Q.by+Q_FEU[1]],[QH[0]+26,QH[1]-2],clamp01((d+FEU.fly)/FEU.fly),tt);continue}
       const s0=[Q.bx+Q_FEU[0],Q.by+Q_FEU[1]];
       if(d<-FEU.fly){const g=clamp01((d+FEU.tell+FEU.fly)/FEU.tell);COLFX.etoile(ctx,s0[0],s0[1],10+36*g,10,tt*7,'#ff9a35',.5);COLFX.etoile(ctx,s0[0],s0[1],(10+36*g)*.5,8,-tt*9,'#ffe08a',.55);continue}
       const u=clamp01((d+FEU.fly)/FEU.fly),e0=[QH[0]+26,QH[1]-2],pos=lerp2(s0,e0,u);
@@ -622,7 +458,8 @@ function drawHero2(){
   if(c||Q.mode==='lake')Object.assign(opt,{hand:WH,sa:h.sa,L:80});
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;LB.drawWatcher(ctx,h.x+DG.side.gx,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
-  LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);
+  const ent=Q.mode==='intro';if(ent)RET.entree(h,opt,Q.t);   /* il se reçoit pieds en avant et amortit */
+  LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);if(ent)RET.poussEntree(Q.t);
 }
 function drawFx2(){
   const S=R||Q;
@@ -638,12 +475,7 @@ function drawFx2(){
     const u=f.t/.7,al=Math.max(0,1-u*u),tm=reduce?0:f.t;
     ctx.save();ctx.translate(f.x,f.y);
     ctx.globalAlpha=al;COLFX.etoile(ctx,0,0,70*f.big*(1-u*.5),10,u,'rgba(255,214,110,.6)',.4);COLFX.etoile(ctx,0,0,34*f.big*(1-u),10,-u,'#fffbea',.4);
-    for(let i=0;i<11;i++){
-      const a=-3.14+(i/10)*3.14+Math.sin(i*5.3)*.12,len=(50+70*((i*7)%5)/4)*f.big*eo(clamp01(u*1.6));
-      ctx.save();ctx.rotate(a+1.5708);
-      COLFX.flamme(ctx,0,-8,11*f.big,len,0,i*1.7+tm*12);
-      ctx.restore();
-    }
+    ctx.globalAlpha=1;FXN.gerbe(ctx,u,f.big,tm);
     ctx.restore();
   }
   for(const e of S.exps){
@@ -681,8 +513,8 @@ function drawCnFx(){
   if(c.k==='beam'){
     /* contre des débris : la lumière monte vers la voûte, puis trois colonnes tombent d'en haut sur le Colosse, au moment de l'éclat de dégât */
     if(c.t>=.2&&c.t<.62){const u=fdE((c.t-.2)/.3);ctx.save();ctx.globalAlpha=u<1?1:Math.max(0,1-(c.t-.5)/.12);COLFX.poly(ctx,[[tip[0]-4,tip[1]],[tip[0]-2,tip[1]-(tip[1]+10)*u],[tip[0]+2,tip[1]-(tip[1]+10)*u],[tip[0]+4,tip[1]]],'#ffe9a0');ctx.restore()}
-    for(let k=0;k<3;k++){const t0=.5+k*.1,u=(c.t-t0)/.45;if(u<=0||u>=1)continue;const x=to[0]+(k-1)*62,fall=fdE(u/.35),a=u<.5?1:1-(u-.5)/.5,w=22*(1-u*.4),yb=to[1]+34-Math.abs(k-1)*20;
-      ctx.save();ctx.globalAlpha=a;COLFX.poly(ctx,[[x-w,-10],[x+w,-10],[x+w*.7,yb*fall],[x-w*.7,yb*fall]],'rgba(255,214,110,.55)');COLFX.poly(ctx,[[x-w*.55,-10],[x+w*.55,-10],[x+w*.4,yb*fall],[x-w*.4,yb*fall]],'#ffe9a0');COLFX.poly(ctx,[[x-w*.2,-10],[x+w*.2,-10],[x+w*.15,yb*fall],[x-w*.15,yb*fall]],'#fffbea');ctx.restore();
+    for(let k=0;k<3;k++){const t0=.5+k*.1,u=(c.t-t0)/.45;if(u<=0||u>=1)continue;const x=to[0]+(k-1)*62,w=22*(1-u*.4),yb=to[1]+34-Math.abs(k-1)*20;
+      FXN.rayon(ctx,[x+18,-30],[x,yb],.02+u*.96,w*1.5);
       if(u>.3){const v=(u-.3)/.7;COLFX.etoile(ctx,x,yb,70*(1-v),10,.2,'#ffe58a',.4);if(!reduce)COLFX.eclats(ctx,x,yb,v*.8,10,['#7a4048','#ffe58a','#4a2438'],260,71+k,null,500)}}
   }
   if(c.k==='stab'&&c.t>=.35&&c.t<1.1){
@@ -735,14 +567,14 @@ function renderQ(){
   if(Q.cn&&Q.cn.k==='final'&&!reduce){const k=COLFX.choc(Q.cn.t,1.55,1,.2)*7;ctx.translate(rand(-1,1)*k,rand(-1,1)*k)} /* le coup ultime secoue l'écran en plus */
   DYN.cam(Q,2);
   fdRec();
-  qBackground();
+  FDN.back();
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
   fxNuit(Q.flash*(Q.mode==='lake'?.3:1));
   ctx.save();ctx.translate(0,qDive());
   drawBoss2();
   ctx.restore();
-  drawLake(true);
+  FDN.dessus();
   drawHits2();
   drawHero2();
   drawCnFx();

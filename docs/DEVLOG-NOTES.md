@@ -322,6 +322,17 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 21 déc. : si le téléphone manque de mémoire en plein combat, le décor et le boss reviennent tout seuls en quelques secondes, dans les trois chapitres et le hub. Au clavier, les réglages de volume du hub se choisissent avec Tab.
 - C1 P1 refaite : la lune se lève derrière le Colosse et éclaire vraiment le pont, son feu roule et rebondit sur les dalles, les comètes du contre laissent un ruban de lumière.
 - Nouveau Veilleur dans tout le jeu : genoux, cape en vrai tissu, crosse de laiton à feuilles avec sa lanterne pendue ; il marche, encaisse et respire.
+- Hub refait : les clochers sortent d'une mer de nuages sous la lune, et la lanterne du Veilleur éclaire les dalles du rempart. La fenêtre d'une tour prend sa couleur quand elle est rallumée.
+- Menus refaits et plein écran sur téléphone : le Colosse guette derrière les nuages (C1), le Phare vole la lumière au bout du ponton (C2), le cerf attend devant la lune (C3).
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
+- Fonderie refaite : une cathédrale de feu, où seule la brèche du pont effondré laisse tomber un peu de nuit sur le Veilleur.
+- Clocher refait : la lune éclaire la terrasse enneigée dalle par dalle ; au loin, les tours restent éteintes jusqu'au final, où leurs fenêtres s'allument une à une.
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
+- C3 phase III refaite : la souche et le cerf sont redessinés en racines vivantes ; quand la souche meurt, son crâne tourne et devient la tête du cerf, qui s'arrache du tronc. Le brame laisse plus de temps pour lever la lanterne, et son signal sonne plus tôt.
+- Chapitre II, trois nouveaux fonds : le grand miroir éclaire la salle noyée et l'eau ondule ; la cale est éventrée sur la mer et la pleine lune ; aux récifs, une épave dort au large et le Phare de pierre se dresse devant la lune.
+- Chapitre II, l'Ancien de Rouille entièrement redessiné : cloches de bronze rouillé, bras et doigts articulés, lampe dans la gorge. Dans sa rage, il éventre le mur de la cale du revers du poing et la mer entre par la brèche.
+- Son entrée et sa fin sont refaites : le Veilleur descend porté par sa cape ; à la fin, l'ancre entraîne l'Ancien, il se retient à son harpon, puis s'écroule sur sa cloche.
+- Chapitre II, intro et outro repeintes : le Phare éteint se découpe devant la lune, l'aube réchauffe l'épave de l'Ancien, la cloche gravée se révèle à la lumière, et la vallée tremble sous ses Flèches.
+- Le Colosse est entièrement redessiné : cuir tanné, fer de forge, ailes et queue vivantes, et tout son feu coule au lieu de claquer.
+- Son geyser retourne le dallage du Clocher sur son passage, et ses blessures restent : l'épaule, puis les ailes, puis la corne.
 - C3 phase II, le chef aux ramures entièrement redessiné : crâne de cerf, cape de feuilles, ronces nouées à la taille. À l'entrée, ses racines prennent les égarés un par un et les hissent autour de lui. Son fouet, ses racines et sa boule de ronces partent vraiment de sa main ou de celle d'un égaré.
