@@ -4,7 +4,7 @@ Règles : `AGENTS.md`. Principes : `docs/PRINCIPES.md`. Journaux archivés : `do
 
 ## Commandes
 - Build : `python3 build/build_site.py` régénère `site/` (commité, reproductible, vérifié en CI). `build_chapter.py <id>` : un chapitre seul (version itch). `build_test.py` : copie de test à crochets `window.__t`, à lancer avant `smoke`, `input`, `audio`.
-- Tests : choix et plafonds dans `docs/PROMPTS.md`. `errs []` attendu partout. Chromium : `PW_CHROMIUM=<chemin>`. Deux tests Playwright jamais en parallèle.
+- Tests : choix et plafonds dans `AGENTS.md`. `errs []` attendu partout. Chromium : `PW_CHROMIUM=<chemin>`. Deux tests Playwright jamais en parallèle.
 - C1, C2 : `node tests/smoke.js ch1|ch2`. C3 : `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js` (smoke ne connaît pas le C3).
 - Mesure sans console : `tests/mem-probe.js ch1|ch2|ch3`, `tests/soak-probe.js <ch> <phase|menu> [s]`, `tests/pause-still.js`, `tests/draw-cost.js chN menu|1|2|3`.
 

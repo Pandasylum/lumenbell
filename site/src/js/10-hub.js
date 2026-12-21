@@ -25,10 +25,6 @@
    VFX (décision docs/decisions/2026-12-18-hub-revu-vfx.md) : tours, rempart et fond au rendu du C1, feu sur la tour à jouer, étincelle de la lanterne
    (trois fois puis silence), glissements de la carte, fil allumé, entrée en avancée, décor vivant ; tout réglage dans VFX_T et LIFE_T. */
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
-/* Bouton « Commencer » : son clic est lié dès le début du script, avant tout le reste. Il masque l'écran de démarrage et lève le voile quoi qu'il arrive ;
-   la suite (son, tours : start, liée plus bas dans LB.hubStart) n'est lancée que si le script est allé jusque-là. Un script interrompu laisse donc un bouton utilisable. */
-{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
-  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 /* Chapitres du hub, un par tour (n de 1 à HUB_T.towers). path : page du chapitre, relative au hub ; soon : annoncé, pas encore
    jouable (carte « À venir », sans « Entrer ») ; bell : sa cloche, le fichier cloche joué à la vitesse rate (plus grave au loin),
    au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans

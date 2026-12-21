@@ -1,66 +1,65 @@
-# Principes communs à garder pour les prochains chapitres
+# Principes communs à tous les chapitres
 
-Règles données par Kevin et mesures de l'audit du 13 décembre 2026. Elles ne se redemandent pas : un nouveau chapitre les applique d'office. `AGENTS.md` reste la loi courte ; ce fichier en est le détail.
+Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau chapitre les applique d'office. `AGENTS.md` est la loi courte, ce fichier le détail. À jour au 21 déc. 2026. Refonte graphique en cours : sa méthode (`docs/decisions/2026-12-21-refonte-da.md`, livrée avec le lot 1) prime pour le rendu.
 
 ## Cohérence
 - Le Chapitre I fait foi : valeurs de jeu, rythme des attaques, rendu, technique. Tout écart est écrit dans `docs/decisions`.
-- Ce qui est commun reste dans `shared/`. Une mutualisation supprime les anciennes copies locales ; on ne corrige pas chapitre par chapitre.
-- Une planche ne fait pas foi pour les valeurs communes. Le Veilleur se place comme au C1 (échelle 1, pieds sur le sol du décor, x 230). Un audit d'alignement couvre placements, échelles, sol et HUD, pas seulement le code partagé.
-- Aucune accélération par difficulté ni par rage. Seule exception : la durée d'un contre suit son animation.
-- Rage : elle se relance tant que le boss n'a pas été touché. Une rage déjà validée ne se retouche pas sans Kevin.
-- Tenir / relâcher : commun à tous (`LB.HERO_T.release`). Le visuel du sort porte le timing (condensation puis éclatement) ; fatigue 3 / 2,5 / 2 s par difficulté.
+- Un besoin commun se code une fois dans `shared/` ; les copies locales sont supprimées. Une mécanique a un seul fonctionnement partout (tenir, relâcher, vortex) : seule la matière change.
+- Un objet redessiné remplace l'ancien partout : combats, menus, cinématiques, hub. « Reprendre » un objet = reprendre l'ensemble, jamais en recomposer des morceaux. En retouche, partir du jeu actuel et ne changer que le demandé.
+- Une planche ne fait pas foi pour les valeurs communes. Le Veilleur se place comme au C1 (échelle 1, pieds sur le sol du décor, x 230). Un audit d'alignement couvre placements, échelles, sol et HUD, pas seulement le code.
 
-## Sorts, rages, contres, rendu
-- Un sort vient du boss, un geste = une chose qui arrive. Le joueur doit comprendre vite s'il faut taper, tenir ou relâcher, par l'image et par le son.
-- Attaque qui sort du sol : elle s'annonce par un sillon visible ou une pousse qui progresse jusqu'au point d'impact et culmine au coup (on la voit venir), jamais par un surgissement d'un coup (Kevin, 14 déc. 2026).
-- Aucune aide ajoutée : pas de halo, d'arc, d'anneau, de repère sur le Veilleur ou sa lanterne. Le signal est porté par le sort lui-même.
-- Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire.
-- L'échec d'un « tenir » est la continuité du sort en cours, jamais un effet ajouté.
-- Fluidité (Kevin, 15 déc. 2026, tous les chapitres) : tout doit être fluide et agréable, de l'arrivée du sort au contre.
-  - Le dessin réagit au geste du joueur, au moment du geste (heure réelle du blocage ou du relâcher), jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
-  - Un projectile suit un trajet continu (jamais d'échantillons qui sautent) et touche pile à l'impact : il accélère vers le coup, il n'arrive pas avant pour attendre devant le Veilleur.
-  - Un coup reçu ne surgit pas sur le Veilleur : il part du point de blocage et glisse jusqu'à lui (≈ 0,14 s), l'impact le suit. Un coup bloqué repart loin de lui.
-  - Ce qui annonce le moment d'agir (boule pleine, contact) arrive exactement à l'ouverture de la fenêtre, ni avant ni après.
-  - Une tenue garde le temps de recharger : au moins le garde-fou du villageois (1,4 s Normal, 1,5 s Difficile) entre le coup précédent et son contact.
-- Rythme (Kevin, 19 déc. 2026, tous les chapitres, `docs/decisions/2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
-  - Pauses habitées : entre deux attaques, et entre deux coups d'une même attaque, le boss prépare ou porte le coup (arme, vol, posture). Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
-  - Temps forts communs (`LB.fx.temps`) : caméra resserrée quand le boss est touché et pendant un cri de rage, gerbe de braises au contre.
-  - Pause entre deux attaques en Facile et Normal : 0,8 à 1,4 s (C1, les trois phases). Dynamiser ne touche jamais fenêtres, annonces ni dégâts.
-- Parfait et critique (Kevin, 19 déc. 2026, `docs/decisions/2026-12-19-parfait-critique.md`) : ils se voient et s'entendent sans un mot (`LB.parfait`). Un parfait laisse un éclat gardé en l'air ; une série entière en parfaits les envoie frapper le boss une seconde fois (2 PV). Une leçon ne compte jamais comme parfait.
-- Tout visuel nouveau : planche validée par Kevin avant le code (un lot par session). Vérifier à l'œil contre le C1, la salle des miroirs C2 et le décor C3 validé.
-- Aucun texte d'aide à l'écran. Tout texte en deux langues.
+## Difficulté (`docs/decisions/2026-12-19-tuto-difficulte.md`, `2026-12-20-facile-doux.md`)
+| | Facile | Normal | Difficile |
+|---|---|---|---|
+| Rythme interne, écarts entre impacts | ceux du Normal | référence | ceux du Normal |
+| Combos, pauses, nombre d'éléments | allégés | référence | ceux du Normal |
+| Fenêtre / PV du Veilleur | 0,666 s / 6 | 0,333 s / 4 | 0,25 s / 3 |
+| Fatigue du tenir | 4 s | 2,5 s | 2 s |
+| Boss, phases I-II (III) | 8 PV (6), 1 rage | 10 PV, 1 rage | 14 PV (12), 2 rages |
 
-## Performance (ce qui a été mesuré le 13 déc. 2026)
-Aucune fuite sur les trois chapitres : tas stable (~5 Mo) après 8 minutes dans un même écran, canvas, intervalles et écouteurs constants. La lenteur d'une fenêtre laissée ouverte venait de ce qui se redessine pour rien. Règles :
-1. Une seule boucle `requestAnimationFrame` (`LB.loop`). Rien ne tourne caché ; un menu fermé arrête sa scène et libère ses calques.
-2. Pause affichée : la scène est figée (`LB.still`, `shared/js/10-loop.js`). Un nouveau chapitre l'appelle dans sa boucle et le remet à zéro quand le canevas est redimensionné.
-3. Calques pré-rendus : créés une fois, libérés quand ils ne servent plus ; jamais de canvas créé dans une boucle d'image.
-4. Coût de dessin de référence (Mpx copiés par image, mesuré au bureau) : menu C1 1,3 ; menus C2 et C3 environ 7 à 11 ; combats 5 à 14. Un menu ne doit pas coûter plus que celui du C1 : voir `docs/decisions/2026-12-13-audit-perf.md`.
-5. Sons hors de la page, un seul contexte audio, lectures programmées à l'avance, plafond de voix. Les `setInterval` ne sont permanents que pour la musique.
-6. Mesurer sans console : `node tests/mem-probe.js ch1|ch2|ch3` (boucles menu/phases), `node tests/soak-probe.js ch3 3 150` (un écran, longue durée), `node tests/pause-still.js` (pause figée). À lancer sur tout nouveau chapitre et à comparer au C1.
-7. Budget d'un nouveau chapitre (décidé le 14 déc. 2026, PR 323) : menu et combat proches du C1, soit environ 20 Mo de calques et moins de 3 Mpx recopiés par image (`node tests/draw-cost.js chN menu|1|2|3`). Les couches statiques d'un décor sont fondues et pré-rendues (ciel, puis bandes : tout ce qui est au-dessus des éléments vivants en un seul calque, comme `bandes` dans `42-p3-da.js`) ; seuls les éléments vivants sont redessinés, jamais cinq calques plein cadre par image. Un calque plein cadre n'est créé que s'il sert ; les variantes se construisent à la demande. Tout changement de ce genre se prouve par une comparaison d'images avant/après (`node tests/da3-compare.js`, écart moyen sous 0,05 sur 255).
-9. Mémoire des calques (décidé le 21 déc. 2026) : tout lot visuel remesure la mémoire des calques avant fusion (`DPR=2 LOOPS=1 node tests/mem-probe.js all`, Mo de canvas par phase, avant et après) et donne le chiffre dans son rapport. Un calque que le navigateur vide est refait tout seul (`LB.mem.lost`) : tout calque cuit passe par `LB.cacheLayer`, un ensemble `LB.mem` ou `LB.mem.onLost`. Contrôle : `node tests/calques.js [ch1|ch2|ch3|hub]`, lancé par la CI.
-8. Calques qui ne servent qu'à un écran (phase, menu, cinématique) : un ensemble `LB.mem` (`shared/js/09-mem.js`), libéré hors de son écran et reconstruit à l'accès (décision du 14 déc. 2026, `docs/decisions/2026-12-14-memoire-calques.md`). Un module garde un accesseur, jamais une référence ; le menu ouvert pendant un combat garde les calques du combat. Preuves : `node tests/mem-ab.js` (empreintes avant/après), `node tests/mem-roundtrip.js` (allers-retours rapides).
+- Difficile se distingue par ces valeurs et par un sort plus complexe ou une mécanique par boss, avec modération.
+- Aucune accélération par difficulté ni par rage ; un accélérateur de boss ≠ 1 s'écrit dans `docs/decisions`. Seule exception : la durée d'un contre suit son animation. Planchers d'écart entre impacts : ceux du C1.
+- Rage : elle se relance tant que le boss n'a pas été touché. Une rage validée ne se retouche pas sans Kevin.
+- Leçons en combat : premier bloquer du C1, premier faisceau du C2, premier relâcher du C3 ; Facile et Normal, sans texte. Aucune pour l'esquive ni le parfait.
+
+## Sorts, rages, contres
+- Un sort vient du boss, un geste = une chose qui arrive. Une seule annonce lisible par coup, qui grandit et culmine au coup ; elle dit le geste (taper, tenir, relâcher, ne rien faire), pas seulement le moment, par l'image et par le son. Les éléments de rage (nuit, voile, ronces) sont de l'ambiance, pas une annonce.
+- Attaque du sol : un sillon ou une pousse qui progresse jusqu'au point d'impact, jamais un surgissement d'un coup.
+- Aucune aide ajoutée : ni halo, ni arc, ni anneau, ni repère sur le Veilleur ou sa lanterne. Seule exception : la frise « Aide visuelle » (`LB.cue`), option du joueur, Facile et Normal, éteinte par défaut.
+- Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire. L'échec d'un « tenir » est la continuité du sort en cours.
+- Tenir / relâcher : commun (`LB.HERO_T.release`). Tout tenir puis relâcher reprend le vortex du jeu (C3) : il absorbe l'élément réel du sort, dessiné comme en jeu ; la boule tremble et se fend = relâcher. Petite boule pour renvoyer un ennemi, grosse pour absorber.
+- Fluidité : tout glisse, de l'arrivée du sort au contre.
+  - Le dessin réagit au geste à son heure réelle, jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
+  - Un projectile suit un trajet continu et touche pile à l'impact : il accélère vers le coup, il n'attend pas devant le Veilleur.
+  - Un coup reçu part du point de blocage et glisse jusqu'au Veilleur (≈ 0,14 s) ; un coup bloqué repart loin de lui.
+  - Ce qui annonce le moment d'agir arrive exactement à l'ouverture de la fenêtre.
+  - Une tenue garde le temps de recharger : au moins 1,4 s en Normal, 1,5 s en Difficile, entre le coup précédent et son contact.
+- Rythme (`2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
+  - Pauses habitées : il prépare ou porte le coup. Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
+  - Temps forts communs (`LB.fx.temps`) : caméra resserrée au boss touché et au cri de rage, gerbe de braises au contre. Pendant un zoom ou une secousse, le premier plan du décor ne bouge pas.
+  - Pause entre deux attaques en Facile et Normal : 0,8 à 1,4 s. Dynamiser ne touche ni fenêtres, ni annonces, ni dégâts.
+- Parfait (0,13 s partout) et critique (`2026-12-19-parfait-critique.md`, `LB.parfait`) : ils se voient et s'entendent sans un mot. Une série entière en parfaits frappe le boss une seconde fois (2 PV). Une leçon ne compte jamais comme parfait.
+
+## Image et son
+- Critères du rendu : `docs/DA-REGLES.md`. Tout visuel nouveau : planche avant / après validée avant le code, faite dans le vrai écran du jeu.
+- Jeu en 2.5D : boss, petit ennemi, Ancien ou Veilleur qui se tourne donne du volume, par des poses intermédiaires dessinées à la main. Jamais un dessin écrasé puis retourné, jamais de modèle 3D (Kevin, 21 déc.).
+- Décor vivant (vent, oiseaux, balancements), jamais rogné, prolongé pour le paysage par un vrai dessin, jamais en miroir (`LB.ailes`). APK en paysage seul.
+- Tours : non découverte = silhouette sombre à la forme du hub (`2026-12-20-tours-ombres-c1.md`) ; celle du chapitre en cours = vraie tour dans son thème. L'état se lit à la seule fenêtre du clocher : grise si la tour est éteinte, colorée si elle est allumée (jaune ou couleur du chapitre) ; la tour elle-même ne devient pas grise (Kevin, 21 déc.). La lueur est à la baie de la cloche ou à la fenêtre, jamais à la pointe.
+- Couleurs : V = argent `#c9ced3` ; comme couleur de chapitre, le violet est réservé au VI.
+- Menu d'un chapitre : un fragment du boss dans la brume, jamais le boss entier.
+- Son : vrais enregistrements CC0, sans réverbération, sous l'ambiance, accordés au sujet et à la durée du geste à l'image. Un lot son revoit tous les bruitages d'un coup. Musiques actuelles gardées.
+- Textes d'un chapitre : chaque indice écrit doit être visible en jeu.
+
+## Performance
+1. Une seule boucle (`LB.loop`). Rien ne tourne caché ; un menu fermé arrête sa scène et libère ses calques. Pause : scène figée (`LB.still`), remise à zéro quand le canevas change de taille.
+2. Calques pré-rendus, créés une fois, jamais dans une boucle d'image. Tout calque cuit passe par `LB.cacheLayer`, un ensemble `LB.mem` ou `LB.mem.onLost` (`shared/js/09-mem.js`) : libéré hors de son écran, refait tout seul si le navigateur le vide (`LB.mem.lost`). Contrôle : `node tests/calques.js [ch1|ch2|ch3|hub]`, lancé par la CI. Un module garde un accesseur, jamais une référence.
+3. Budget d'un nouveau chapitre : proche du C1, environ 20 Mo de calques et moins de 3 Mpx recopiés par image (`node tests/draw-cost.js chN menu|1|2|3`). Couches statiques fondues en bandes (`bandes`, `42-p3-da.js`), seul le vivant est redessiné.
+4. Tout lot visuel mesure avant et après, et l'écrit dans son rapport : mémoire (`DPR=2 LOOPS=1 node tests/mem-probe.js all`), temps par image, rendu en téléphone paysage.
+5. Rendu censé être identique : le prouver par images (`tests/da3-compare.js`, écart moyen sous 0,05 sur 255 ; `mem-ab.js`, `mem-roundtrip.js`).
+6. Sons hors de la page, un seul contexte audio, lectures programmées, plafond de voix. `setInterval` permanent : la musique seulement.
+7. Nouveau chapitre : `mem-probe.js`, `soak-probe.js chN 3 150`, `pause-still.js`, à comparer au C1. Mesures d'origine : `docs/decisions/2026-12-13-audit-perf.md`, `2026-12-14-memoire-calques.md`.
 
 ## Façon de travailler
-- Un lot = une session = une PR ; fil neuf pour le lot suivant. Pas de polling CI.
-- Kevin teste sur APK (Redmi Note 13 Pro) : ne jamais lui demander console ni DevTools. Grouper les correctifs visuels avant un build Android.
-- Texte, lore, design : proposer avant de modifier. Écrire « conforme » seulement pour un élément réellement comparé.
-
-## Où vit le commun
-Détail de l'API : `shared/NOTES.md`. Audit d'octobre archivé : `docs/archive/docs/COMMUN-audit-2026-10-28.md`.
-
-### Où vit le commun (`shared/js/`, collé dans chaque chapitre à la ligne `@shared`)
-| Fichier | Rôle |
-|---|---|
-| `00-lb`, `04-store`, `08-lang` | espace `LB`, clés `lb-…`, langue `_('en','fr')` |
-| `09-mem` | calques d'un écran libérés hors de lui (`LB.mem`) |
-| `10-loop` | boucle unique `LB.loop`, `LB.still` (scène figée en pause) |
-| `12-audio` | contexte audio unique, groupes de sons, musiques en fichiers |
-| `14-quality` | lueurs adaptatives, compteur `?fps=1` |
-| `16-hero`, `18-boss-diff` | états du Veilleur (`LB.HERO_T`, tenir / relâcher), PV, seuils et rages par difficulté |
-| `20-watcher`, `22-da-kit`, `23-fx-kit`, `26-foudre`, `27-impact` | dessin du Veilleur, outils de calques, feu et temps forts (`LB.fx`), foudre, coup porté des contres simples |
-| `24-cine`, `28-ui`, `29-parfait`, `30-tuto`, `31-feats` | cinématiques, menu / cartes / pause / HUD / aide visuelle, parfait et critique, tuto, hauts faits |
-
-### Règle
-Un besoin commun se code dans `shared/` une fois ; le chapitre qui le reprend supprime sa copie locale. Un besoin qui touche le moteur ou le Veilleur depuis une session de chapitre : l'écrire dans `DEMANDES.md`.
+- Kevin teste sur APK (Redmi Note 13 Pro, paysage) : jamais de console ni de DevTools. Grouper les correctifs visuels avant un build Android.
+- Écrire « conforme » seulement pour un élément réellement comparé.
+- Où vit le commun : `shared/CLAUDE.md` (fiche), `shared/NOTES.md` (API).

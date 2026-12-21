@@ -173,6 +173,8 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 
 (()=>{
 'use strict';
+{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
+  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 const LB={};
 LB.FONT={display:'"Alegreya SC",Georgia,serif',body:'"Alegreya Sans",system-ui,sans-serif'};
 LB.coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
@@ -2472,8 +2474,6 @@ LB.ailes=(()=>{
   return A;
 })();
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
-{const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
-  if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}})}
 const HUB_CH=[
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
