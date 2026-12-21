@@ -334,3 +334,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II, l'Ancien de Rouille entièrement redessiné : cloches de bronze rouillé, bras et doigts articulés, lampe dans la gorge. Dans sa rage, il éventre le mur de la cale du revers du poing et la mer entre par la brèche.
 - Son entrée et sa fin sont refaites : le Veilleur descend porté par sa cape ; à la fin, l'ancre entraîne l'Ancien, il se retient à son harpon, puis s'écroule sur sa cloche.
 - Chapitre II, intro et outro repeintes : le Phare éteint se découpe devant la lune, l'aube réchauffe l'épave de l'Ancien, la cloche gravée se révèle à la lumière, et la vallée tremble sous ses Flèches.
+- Le Colosse est entièrement redessiné : cuir tanné, fer de forge, ailes et queue vivantes, et tout son feu coule au lieu de claquer.
+- Son geyser retourne le dallage du Clocher sur son passage, et ses blessures restent : l'épaule, puis les ailes, puis la corne.

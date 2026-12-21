@@ -120,3 +120,6 @@ Tout le décor de la P2 est dans `36-p2-decor.js` (`FDN.back` derrière le Colos
 
 ## 21 déc. 2026 · Menu refait
 `61-menu-scene.js` sur `LB.menuScene`, en deux parts (`lent`, `vif`) ; Colosse derrière un banc de nuages. Décision `docs/decisions/2026-12-21-hub-menus.md`.
+
+## 22 déc. 2026 · Colosse redessiné
+`26-boss-body.js` (COLOSSE), `27-boss-fx.js` (FXN, COLFX), `47-p3-contres.js` (RET). Pièce modifiée : `tools/colosse-cadres.js`. Les pièces sont recuites à chaque phase (lumière propre, table `ACC`), sur la première image, noire. Décision `docs/decisions/2026-12-22-colosse.md`.
