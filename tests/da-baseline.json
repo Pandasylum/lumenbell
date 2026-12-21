@@ -6,13 +6,10 @@
   "halo": 1
  },
  "ch1-ember-bridge/26-boss-body.js": {
-  "halo": 10
+  "halo": 8
  },
  "ch1-ember-bridge/28-p1-render.js": {
   "halo": 3
- },
- "ch1-ember-bridge/38-p2-render.js": {
-  "halo": 2
  },
  "ch1-ember-bridge/48-p3-render.js": {
   "halo": 2

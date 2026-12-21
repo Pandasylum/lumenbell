@@ -8,7 +8,8 @@ function drawAura3(o,t){
   const P=[[-110,-20],[-55,-20],[0,-20],[55,-20],[110,-20],[-130,-120],[130,-120],[-125,-230],[125,-230],[-90,-320],[90,-320]];
   P.forEach((p,i)=>{
     const f=.75+.25*Math.sin(t*9+i*1.7),h=(46+(i>6?20:34))*k*f;
-    qflame(p[0],p[1],11,h,i,i%2?'rgba(255,196,90,.55)':'rgba(255,100,40,.55)');
+    if(i<5)FXN.flamme(ctx,p[0]*1.25,p[1]+8,11,h,(i-2)*4,t*11+i*1.7);
+    else{const v=(t*.9+i*.29)%1;FXN.lambeau(ctx,p[0]+Math.sin(t*5+i)*8,p[1]+30-v*80,9*(1-v),h*1.2*Math.sin(Math.PI*(v*.8+.15)),p[0]>0?8:-8,t*8+i)}
   });
   ctx.restore();
   if(R.mode==='play'&&Math.random()<.45*k)R.sparks.push({x:o.x+rand(-120,120),y:DECK+o.dy-rand(20,330),vx:rand(-20,20),vy:-rand(50,130),g:-30,life:.9,max:.9,col:Math.random()<.5?'#ffb04a':'#ff7a2b',sz:rand(2,4)});
@@ -32,7 +33,7 @@ function drawBoss3(){
   if(R.healed&&R.boss.s!=='dead'){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);drawAura3(ob,t);ctx.restore()}
   if(R.atk&&R.atk.dbl&&R.atk.t<R.atk.hits[R.atk.hits.length-1].at+.05){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);ctx.fillStyle='rgba(255,176,74,'+(.85+.15*Math.sin(t*30))+')';ctx.shadowColor='#ff7a2b';ctx.shadowBlur=14;ctx.font='900 54px '+DISPLAY;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!'.repeat(R.atk.tn||2),-170,-300);ctx.restore()}
   ctx.save();ctx.translate(bx,DECK+dy);ctx.translate(C3X+o.dx,0);ctx.scale(C3*fm,C3);
-  const rig=COLOSSE.draw(ctx,{dos:o.dos||0,qD:o.qD,qP:o.qP||undefined,ouvre:o.dos?1-o.plie:0,rage:o.dos?Math.max(Math.min(.34,wd),o.rage||0):(o.rage||0),brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),
+  const rig=COLOSSE.draw(ctx,{griffe:o.griffe||0,dos:o.dos||0,qD:o.qD,qP:o.qP||undefined,ouvre:o.dos?1-o.plie:0,rage:o.dos?Math.max(Math.min(.34,wd),o.rage||0):(o.rage||0),brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),
     t:reduce?0:t,warm:o.rage>.5?Math.max(ob.warm,1.5):ob.warm,eyes:o.yeux,breath:reduce?null:t,smoke:1,hurt:R.recoil>.3,legs:{f:[o.fx,o.fl,o.fa],n:[o.nx,o.nl,o.na]},tip:[o.tx,o.ty],heat:o.heat,sag:20,
     ham:{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r},
     back:()=>{
@@ -41,7 +42,7 @@ function drawBoss3(){
       COLOSSE.ailes(ctx,o,{bat:o.wa+(reduce?0:Math.sin(t*1.7)*.024*(1-tombe)),env:o.ws,tombe,ronge});
       if(o.flm>.01)COLFX.rageDerriere(ctx,reduce?0:t,o.flm);
     },
-    front:r=>{if(o.griffe>.02){ctx.save();k3griffes(ctx,r.na.E,r.na.W,o.griffe);k3griffes(ctx,r.fa.E,r.fa.W,o.griffe);ctx.restore()}}});
+    });
   if(o.flm>.01)COLFX.rageSol(ctx,reduce?0:t,o.flm);
   if(col3CriA(R.atk))COLFX.ondes(ctx,R.atk.t-CN3.rage.cri);   /* l'éclat du cri : ondes de braise au sol */
   ctx.restore();
@@ -99,22 +100,15 @@ const K3P_PIERRE=['#8d90bc','#5d6092','#37375f','#2b2a4c'],K3P_FEU=['#ffe08a','#
 const k3dome=x=>{const dx=x-PX,r=LB.DOME_FX.r;return [x,DECK+4-Math.sqrt(Math.max(0,r*r-dx*dx))]};   /* point du dôme de la garde au-dessus de x */
 const k3eclats=(...v)=>{if(!reduce)k3shards(...v)};
 /* bloc de dallage arraché */
-function k3bloc(c,x,y,r,rot,seed){const q=k3rnd(seed),p=[];for(let i=0;i<7;i++){const a=i*K3TAU/7,d=r*(.82+q()*.34);p.push([Math.cos(a)*d,Math.sin(a)*d*.86])}
-  c.save();c.translate(x,y);c.rotate(rot);k3poly(c,p.map(v=>[v[0]*1.09,v[1]*1.09]),'#120d24');k3poly(c,p,'#4a4974');k3poly(c,[p[3],p[4],p[5],p[6],[0,-r*.12]],'#8d90bc');k3poly(c,[p[0],p[1],p[2],[0,r*.1]],'#2b2a4c');
-  k3poly(c,[p[4],p[5],[p[5][0]*.72,p[5][1]*.72],[p[4][0]*.74,p[4][1]*.74]],'#cfd8f2');
-  c.strokeStyle='#e9561b';c.lineWidth=2.4;c.beginPath();c.moveTo(-r*.5,r*.1);c.lineTo(-r*.1,-r*.05);c.lineTo(r*.12,r*.34);c.lineTo(r*.5,r*.26);c.stroke();c.restore()}
+const k3bloc=(c,x,y,r,rot,seed)=>FXN.pierre(c,x,y,r*.98,rot,'nuit',r>20?.8:0,seed);
 /* éclat de braise : roche noire, pointe en avant, traînée découpée */
-function k3braise(c,x,y,r,ang,t,seed){
-  c.save();c.translate(x,y);c.rotate(ang);const s=Math.sin(t*34+seed);
-  [[1,'#8e2418',1],[.72,'#d4501f',.82],[.46,'#ff9a35',.62],[.22,'#ffe08a',.42]].forEach(([w,col,l])=>k3poly(c,[[r*.4,0],[-r*.1,-r*w],[-r*(1.2+2.6*l),-r*w*.5+s*3],[-r*(1+1.4*l),-r*w*.1],[-r*(1.6+3.4*l),r*w*.28-s*3],[-r*(.8+l),r*w*.55],[-r*.1,r*w]],col));
-  k3poly(c,[[r*1.5,0],[r*.2,-r*.62],[-r*.5,-r*.3],[-r*.35,r*.42],[r*.3,r*.56]],'#1a0820');k3poly(c,[[r*1.5,0],[r*.2,-r*.62],[r*.1,-r*.08]],'#a47c8a');
-  c.strokeStyle='#ffc27a';c.lineWidth=2;c.beginPath();c.moveTo(r*.9,r*.1);c.lineTo(r*.15,r*.05);c.lineTo(-r*.2,r*.28);c.stroke();c.restore()}
+const k3braise=(c,x,y,r,ang,t,seed)=>{const D=[];for(let i=0;i<=7;i++){const d=i*r*.72,w=Math.sin(t*22+seed-i*1.1)*i*r*.045;D.push([x-Math.cos(ang)*d-Math.sin(ang)*w,y-Math.sin(ang)*d+Math.cos(ang)*w])}FXN.sillage(c,D,r*1.05);FXN.pierre(c,x+Math.cos(ang)*r*.2,y+Math.sin(ang)*r*.2,r*.78,t*6+seed,'feu',1.2,seed)};
 function k3impact(c,p,u,r,seed,cols){if(u<0)return;if(u<.2){k3star(c,p[0],p[1],r*(1-u*3),8,.3,'#ffe9a0',.4);k3star(c,p[0],p[1],r*.5*(1-u*4),8,.7,'#fffbea',.4)}k3eclats(c,p[0],p[1],u,16,cols,250,seed,DECK+5)}
 /* gravats qui rebondissent sur les dalles */
 function k3gravats(c,x,u,seed,n){if(reduce||u<0||u>2.2)return;const q=k3rnd(seed);c.save();c.globalAlpha=u<1.5?1:1-(u-1.5)/.7;
   for(let i=0;i<n;i++){const dir=i%2?1:-1,vx=dir*(60+q()*200),vy=-(80+q()*230),y0=DECK-110+q()*40,r=6+q()*9,tm=Math.min(u,(-vy+Math.sqrt(vy*vy+2*900*(DECK+2-y0)))/900),rot=q()*6+tm*8*dir;
     k3bloc(c,x+vx*tm,Math.min(DECK+2-r*.3,y0+vy*tm+450*tm*tm),r,rot,seed+i*7)}c.restore()}
-function k3poussiere(c,x,y,u,seed,n,al){if(u<0||u>.9)return;const q=k3rnd(seed);for(let i=0;i<n;i++){const k=(i/(n-1)-.5)*2,px=x+k*(24+u*120)+q()*14,py=y-q()*14-u*36,r=(9+q()*13)*(1+u*1.2),p=[];for(let j=0;j<7;j++){const a=j*.9+i;p.push([px+Math.cos(a)*r*(j%2?.8:1.2),py+Math.sin(a)*r*.6])}k3poly(c,p,'rgba(150,140,186,'+(al||.75)*(1-u/.9)+')')}}
+const k3poussiere=(c,x,y,u,seed,n)=>FXN.poussiere(c,x,y,u,seed,Math.max(4,n),.85);
 function k3colonne(c,x,u,t){if(u<0||u>.55)return;const f=u<.08?u/.08:1-(u-.08)/.47;
   for(let j=-2;j<=2;j++)k3flame(c,x+j*17,DECK+5,17-Math.abs(j)*2,(155-Math.abs(j)*40)*f,j*13,t*19+j*2)}
 /* le coup paré frappe le dôme de la garde : un éclat bleu court sur son bord */
@@ -253,7 +247,8 @@ function col3CnFx(){
     if(u>T+.8)return;
     const L=lant3();k3charge(c,L,(u-(T-CN3.charge))/.4,tm);
     if(S.kind==='whip'){const d0=T-CN3.boule-.05;if(u>d0&&u<T+.2)k3rayon(c,L,k.boule,(u-d0)/(T+.25-d0),1.05)}   /* le rayon cueille la boule et la lui renvoie */
-    else{k3rayon(c,L,k.head,(u-T+CN3.rayon)/CN3.rayonD,1.05);k3contact(c,k.head,s,120,12,['#fffbea','#ffe58a','#ff9a35','#6a4a72'])}   /* le rayon frappe le marteau qui retombe (faux coup) et le repousse */
+    else{if(s<=0||!S.hp)S.hp=k.head.slice();const e=1-Math.exp(-Math.max(0,s)*7),kh=[S.hp[0]+22*e,S.hp[1]-30*e];   /* le rayon reste là où il a pris la masse, il ne la suit pas dans son dos */
+      k3rayon(c,L,kh,(u-T+CN3.rayon)/CN3.rayonD,1.05);k3contact(c,kh,s,120,12,['#fffbea','#ffe58a','#ff9a35','#6a4a72'])}   /* le rayon frappe le marteau qui retombe (faux coup) et le repousse */
     if(S.kind==='whip')k3contact(c,k.coeur,s,150,17,CN3_COUPS);
   }else if(S.k==='bat'){if(u<T+1)k3cometes(c,lant3(),T-CN3.comete,u,k.coeur,tm)}
   else if(S.k==='bell'){k3ondesCloche(c,u-R_CN.bell.ring,k.tete,1);k3acouphene(c,k.tete,COL3.ko||0,tm)}
@@ -281,9 +276,7 @@ function col3Ciel(){
 function drawHits3(){col3Fx();drawHits3a();k3bombes();drawHitsX()}
 /* ===== coup de queue en pivot et onde de flammes (maquette validée colosse-queue-onde.js) : aplats nets, ni flou ni ombre ===== */
 /* traînée de feu derrière la pointe de la queue */
-function k3sillage(c,pts,al){if(pts.length<3||al<=0)return;c.save();c.globalAlpha=al;
-  [[17,'#8e2418'],[11,'#d4501f'],[6,'#ff9a35'],[2,'#ffe08a']].forEach(([w,col])=>{const g=[],d=[];pts.forEach((p,i)=>{const u=i/(pts.length-1),q=pts[Math.min(pts.length-1,i+1)],r=pts[Math.max(0,i-1)],an=Math.atan2(q[1]-r[1],q[0]-r[0]),ww=w*u*(i%2?1.15:.8);
-    g.push([p[0]-Math.sin(an)*ww,p[1]+Math.cos(an)*ww]);d.push([p[0]+Math.sin(an)*ww,p[1]-Math.cos(an)*ww])});k3poly(c,[...g,...d.reverse()],col)});c.restore()}
+const k3sillage=(c,pts,al)=>{if(pts.length<3||al<=0)return;const D=[];for(let i=pts.length-1;i>=Math.floor(pts.length*.4);i--)D.push(pts[i]);FXN.sillage(c,D,17*al)};
 function drawQueueFx(a,h,d,i){
   const k=COL3.k,Z=k&&k.Z;if(!Z)return;
   const c=ctx,t=a.t,H=h.at,haut=i%2===1,a0=H-(haut?.2:.16);
@@ -295,25 +288,16 @@ function drawQueueFx(a,h,d,i){
   if(H===Z.HL)k3pas(c,k.x0,t-(Z.R1-.04),1.6,46);   /* il se retourne et retombe lourdement */
 }
 /* vague de flammes découpées : de x0 (poings) à x1 (garde) ; u avancée (0 à 1), fin = secondes depuis l'arrivée */
-function k3vague(c,x0,x1,u,fin,tm){if(u<0)return;
-  const x=k3l(x0,x1,k3cl(u)),al=fin<0?1:1-k3cl(fin/.3),sg=x1<x0?-1:1;
-  if(al>0){c.save();c.globalAlpha=al;colGlow(c,x,DECK-50,170,'255,130,50',.5*al);
-    for(let i=7;i>=0;i--){const px=x-sg*(i*30+(fin>0?fin*40*i:0));if((x0-px)*sg>60)continue;const h=(214-i*24)*(fin<0?.55+.45*k3cl(u*2.4):1-k3cl(fin/.3))*(1+.13*Math.sin(tm*23+i*2));k3flame(c,px,DECK+8+(i%2)*3,40-i*2.4,h,(-34+i*3)*-sg,tm*14+i*1.7)}
-    c.restore()}
-  const r=k3rnd(52),span=Math.max(.2,ONDE.vg-ONDE.imp);for(let i=0;i<15;i++){const px=k3l(x0,x1,(i+.5)/15),v=(u*span-(i+.5)/15*span)/.55;if(v<=0||v>=1)continue;
-    const y=DECK+4-Math.sin(v*Math.PI)*(26+r()*52),R_=8+r()*9,q=v*6+i;
-    k3poly(c,[[px+Math.cos(q)*R_,y+Math.sin(q)*R_*.7],[px+Math.cos(q+1.7)*R_,y+Math.sin(q+1.7)*R_*.7],[px+Math.cos(q+3.1)*R_,y+Math.sin(q+3.1)*R_*.5],[px+Math.cos(q+4.6)*R_,y+Math.sin(q+4.6)*R_*.5]],i%2?'#5d6092':'#8d90bc')}
-  if(fin>0&&fin<.55){const v=fin/.55;[[-92,150],[-66,190],[-40,140],[-112,110],[-20,100]].forEach(([deg,L],i)=>{const an=(sg<0?deg:-180-deg)*Math.PI/180,bx=x1-4*sg,by=DECK-40;
-    c.save();c.globalAlpha=1-v*v;k3flame(c,bx+Math.cos(an)*L*v*.8,by+Math.sin(an)*L*v*.8,18*(1-v*.5),70*(1-v*.6),(deg+90)*.7*-sg,tm*17+i);c.restore()})}}
+const k3vague=(c,x0,x1,u,fin,tm)=>{if(u<0)return;const x=k3l(x0,x1,k3cl(u)),sg=x1<x0?-1:1,m=fin<0?.45+.55*k3ez(u*2):1-k3ez(fin/.34);
+    if(m>.02){colGlow(c,x,DECK-50,170,'255,130,50',.4*m);FXN.vague(c,x,DECK+6,196*m,sg,tm)}
+    const r=k3rnd(52),span=Math.max(.2,ONDE.vg-ONDE.imp);for(let i=0;i<10;i++){const q1=r(),q2=r(),px=k3l(x0,x1,(i+.5)/10)+(q2-.5)*30,v=(u*span-(i+.5)/10*span)/.55;if(v<=0||v>=1)continue;FXN.pierre(c,px-24*v*(x1<x0?-1:1),DECK+4-Math.sin(v*Math.PI)*(30+q1*80),4+q2*q2*9,v*6+i,'nuit',0,i)}
+    if(fin>0&&fin<.6){const k1=Math.min(1,.35+fin*2.6),k0=k3ez((fin-.18)/.42),z=Math.pow(1-fin/.6,.7),ox=x1-4*sg,oy=DECK-46;[[-10,-70,30,-170,120,-178,20],[10,-44,70,-96,150,-84,15],[8,14,56,40,150,40,13]].forEach((q,i)=>LB.fx.langue(c,[[ox,oy],[ox+q[0]*-sg*-1,oy+q[1]],[ox+q[2]*sg*.6,oy+q[3]],[ox+q[4]*sg*.8,Math.min(DECK,oy+q[5])]],q[6],k0,k1,z,tm+i*3))}};
 /* il aspire le feu : traits de braise qui convergent vers son cœur */
 function k3aspire(c,p,m,tm){const k=k3bump(m,.25,1.15,.2);if(k<=0)return;c.save();c.globalAlpha=k;colGlow(c,p[0],p[1],60+50*k3ez((m-.3)/.8),'255,150,60',.7*k);
   for(let i=0;i<16;i++){const v=(tm*1.5+i*.137)%1,an=i*2.4,d=210*(1-v)+14,x=p[0]+Math.cos(an)*d,y=p[1]+Math.sin(an)*d*.8,L=14+34*v,w=3+6*v;
     k3poly(c,[[x-Math.sin(an)*w,y+Math.cos(an)*w*.8],[p[0]+Math.cos(an)*Math.max(8,d-L),p[1]+Math.sin(an)*Math.max(8,d-L)*.8],[x+Math.sin(an)*w,y-Math.cos(an)*w*.8],[x+Math.cos(an)*L*.5,y+Math.sin(an)*L*.4]],i%3?'#ff9a35':'#ffe08a')}
   c.restore()}
-function k3ondeSol(c,bx,v,x1,u,fade,seed){
-  k3fente(c,bx,x1,u,fade);
-  if(v<.5){const w=v/.5;c.strokeStyle='rgba(255,170,90,'+(1-w)+')';c.lineWidth=13*(1-w)+2;c.beginPath();c.ellipse(bx,DECK+4,34+w*260,(34+w*260)*.12,0,0,K3TAU);c.stroke()}
-  k3contact(c,[bx,DECK-12],v,120,seed,['#ff9a35','#ffe08a','#fff6d8']);k3pas(c,bx+30,v,1.7,seed+1)}
+const k3ondeSol=(...a)=>RET.ondeSol(...a);
 function drawOnde(a,h,d){
   const k=COL3.k;if(!k)return;const c=ctx,tm=reduce?0:R.time,m=col3OndeM(a,h),x1=PX+122;
   if(m<.2||m>3.4)return;
@@ -365,7 +349,7 @@ function renderR(){
   drawHero3();
   BEL3.fanal(ctx);   /* socle plus proche que le Veilleur : la cape passe derrière */
   drawCn3();
-  for(const s of R.steam){ctx.fillStyle='rgba(235,245,255,'+(.35*clamp01(s.life/s.max))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,6.283);ctx.fill()}
+  for(const s of R.steam){const v=clamp01(s.life/s.max);FXN.vol(s.x,s.y,s.s*.8*Math.min(1,v*1.8))}FXN.volutes(ctx,'#7b80ab','#b3b9da',.72);
   drawHints3();
   drawFx2();drawPfx();
   BEL3.neige(ctx,reduce?0:R.time);
