@@ -3,12 +3,12 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`. Textes : `docs/textes/ch3.md`.
 
 ## Boss et phases
-- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `38-p2-render`), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss`, `48-p3-fx` ; tenir à vortex).
+- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render` ; égarés `25-egares-corps`, `29-egares-bande`, `29-egares-sorts`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `38-p2-render`), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss`, `48-p3-fx` ; tenir à vortex).
 - Phase III verrouillée tant que la I n'est pas finie (`unlocked()`, clé `lb-ch3-unl`).
 
 ## Fichiers (`src/js/`)
 - Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
-- DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `60-da-scenes`. Finition des boss (kit `FIN`, égaré, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
+- DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `60-da-scenes`. Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois : `26-villageois` (`VI`, partout dans le chapitre). Finition des boss (kit `FIN`, ancien égaré de la masse P2, chef) : `25-boss-fin`. Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 

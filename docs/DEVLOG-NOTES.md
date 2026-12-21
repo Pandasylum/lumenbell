@@ -324,3 +324,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouveau Veilleur dans tout le jeu : genoux, cape en vrai tissu, crosse de laiton à feuilles avec sa lanterne pendue ; il marche, encaisse et respire.
 - Chapitre II, la Voix Creuse entièrement redessinée : robe à plis, visage de miroir à facettes, gorge dont les cordes vibrent quand elle chante ; ses sorts coulent de sa gorge et de son miroir, et les contres partent de la lanterne en rubans de lumière.
 - C3 phase III, Difficile : le brame du cerf a une rafale de moins, on peut appuyer sur la première rafale et tenir jusqu'à la grande.
+- Chapitre III, les égarés entièrement redessinés : neuf personnes différentes, avec leurs habits, leurs racines et leur visage d'écorce. On voit chaque villageois devenir un égaré sous nos yeux. La lanterne aspire la flamme de leurs bougies, la boule grossit, puis la flamme leur revient.
