@@ -149,7 +149,7 @@ LB.FRAME_CSS=()=>{const T=LB.FRAME_T,
  '.ward{--ward:var(--wardRest,#6fd3ff);--wc:0;transition:--wc var(--offT,.3s) ease-out}\n'+
  'html .controls>.ward.fx-on.fx-on::before,html .ward.fx-on.fx-on::before{background:color-mix(in srgb,var(--wardOn,#ffc15a) calc(var(--wc)*100%),var(--ward))}\n'+
  'html .controls>.ward.fx-on.fx-on::after,html .ward.fx-on.fx-on::after{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--wardOn,#ffc15a) 42%,var(--night)) calc(var(--wc)*80%),color-mix(in srgb,var(--ward) 12%,var(--night)) calc(var(--wc)*80% + 22%))}\n'+
- '.ward.fx-on{--wc:.35;transition-duration:var(--onT,.12s);color:var(--wardOn,#ffc15a)}\n'+
+ '.ward.fx-on{--wc:.15;transition-duration:var(--onT,.12s);color:var(--wardOn,#ffc15a)}\n'+
  '.ward.fx-on.fx-hold{--wc:1;transition-duration:var(--chT,.25s);transition-timing-function:linear}\n'+
  '.ward.fx-spark{animation:wardSpark var(--sparkT,.55s) steps(1,end)}\n@keyframes wardSpark{0%{filter:brightness(2)}18%{filter:none}34%{filter:brightness(1.7)}52%{filter:none}68%{filter:brightness(1.4)}84%,100%{filter:none}}\n'+
  '.ward.fx-tap{animation:wardTap var(--tapT,.6s) cubic-bezier(.2,.7,.2,1)}\n@keyframes wardTap{0%{transform:scale(.94);filter:none}22%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:none;filter:none}}\n'+
@@ -546,16 +546,16 @@ LB.menu=(()=>{
    seul son bouton agit ; case à cocher focalisée : rien. bind({press, release, pause, retry, skip}) : skip(e) rend true si le
    chapitre a pris la touche (cinématique propre au chapitre). */
 /* ---------- LB.wardFx : le bouton d'action (décision du 21 déc. 2026, planche bouton-roles puis consignes de Kevin) ----------
-   Bleu au repos aux trois chapitres ; à l'appui, le doré prend tout de suite (tap) puis se charge pour de vrai pendant la tenue (en LB.HERO_T.release.min, la charge du jeu) ;
+   Bleu au repos aux trois chapitres ; à l'appui, le doré prend tout de suite (tap) puis se charge pour de vrai pendant la tenue (LB.WARD_FX.charge, 0,7 s, bien visible ; le scintillement part dès que la charge du jeu est atteinte, LB.HERO_T.release.min) ;
    relâcher une charge pleine : le bouton scintille, relâcher avant : le doré se retire. Un clic sec à chaque changement de phase (LB.hud.track).
    Aucun repère sur le boss : ne reflète que l'appui du joueur. */
-LB.WARD_FX={tap:.6,on:.12,off:.3,hold:.1,spark:.55,rest:'#6fd3ff',live:'#ffc15a'};   /* secondes ; hold : délai avant la charge ; couleurs : repos, appui */
+LB.WARD_FX={tap:.6,on:.12,off:.3,hold:.1,charge:.7,spark:.55,rest:'#6fd3ff',live:'#ffc15a'};   /* secondes ; hold : délai avant la charge ; couleurs : repos, appui */
 LB.wardFx=(()=>{
   let bound=false,on=false,tm=0,t0=0;const el=()=>document.getElementById('ward'),T=LB.WARD_FX,CH=()=>(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:.25);
   const down=()=>{const e=el();if(!e||on)return;on=true;e.classList.remove('fx-spark');e.classList.add('fx-on');clearTimeout(tm);tm=setTimeout(()=>{if(on){t0=performance.now();e.classList.add('fx-hold')}},T.hold*1000)};
   const up=()=>{const e=el();if(!e||!on)return;on=false;clearTimeout(tm);const full=e.classList.contains('fx-hold')&&performance.now()-t0>=CH()*1000;e.classList.remove('fx-on','fx-hold');if(full){void e.offsetWidth;e.classList.add('fx-spark')}};
   return{bind(){if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'],S=e.style;
-      S.setProperty('--wardRest',T.rest);S.setProperty('--wardOn',T.live);S.setProperty('--onT',T.on+'s');S.setProperty('--offT',T.off+'s');S.setProperty('--tapT',T.tap+'s');S.setProperty('--sparkT',T.spark+'s');S.setProperty('--chT',CH()+'s');
+      S.setProperty('--wardRest',T.rest);S.setProperty('--wardOn',T.live);S.setProperty('--onT',T.on+'s');S.setProperty('--offT',T.off+'s');S.setProperty('--tapT',T.tap+'s');S.setProperty('--sparkT',T.spark+'s');S.setProperty('--chT',T.charge+'s');
       document.addEventListener('pointerdown',ev=>{if(ev.target&&(ev.target.id==='ward'||ev.target.id==='c'))down()},true);
       for(const n of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(n,up,true);
       window.addEventListener('blur',up);window.addEventListener('keydown',ev=>{if(!ev.repeat&&ACT.includes(ev.key))down()});window.addEventListener('keyup',ev=>{if(ACT.includes(ev.key))up()})},
