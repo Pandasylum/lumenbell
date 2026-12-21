@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planche · Bouton à rôles et raté lisible</title>
+<style>
+:root{--night:#0b0d16;--matter:#2a2740;--ward:#6fd3ff;--warm:#ffc15a;--ink:#f0e8df;--red:#d9553f}
+body{background:#0d0b16;color:var(--ink);font-family:Georgia,serif;margin:0;padding:20px;max-width:1100px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 6px;color:var(--warm)}p,li{font-size:14px;line-height:1.5;color:#cfc6bb}
+.row{display:flex;gap:14px;flex-wrap:wrap}.card{background:#14111f;border:1px solid #3a3350;padding:12px;flex:1 1 300px}
+.card b{display:block;margin-bottom:6px;font-size:13px;color:var(--ink)}
+svg{width:100%;height:auto;display:block;background:#10101c}
+.cap{font-size:12px;color:#a89f94;margin-top:6px}
+.btn{transform-origin:100px 100px}
+/* ---------- P1 : un geste de forge propre à chaque rôle, 0,6 s, puis le glyphe reste ---------- */
+@keyframes loop6{0%,100%{opacity:1}}
+.blk .arc{stroke-dasharray:130;stroke-dashoffset:130;animation:arc 3s infinite}
+@keyframes arc{0%{stroke-dashoffset:130}20%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.blk .pop{animation:pop 3s infinite}
+@keyframes pop{0%{transform:scale(.88)}10%{transform:scale(1.1)}20%,100%{transform:scale(1)}}
+.dod .chev{animation:chev 3s infinite}
+@keyframes chev{0%{transform:translateX(-60px);opacity:0}8%{opacity:1}22%,100%{transform:translateX(0);opacity:1}}
+.dod .pop{animation:skew 3s infinite}
+@keyframes skew{0%{transform:scaleX(.8) translateX(-14px)}10%{transform:scaleX(1.18) translateX(6px)}20%,100%{transform:none}}
+.hld .fill{stroke-dasharray:283;stroke-dashoffset:283;animation:fill 3s infinite}
+@keyframes fill{0%{stroke-dashoffset:283}25%{stroke-dashoffset:0}40%,100%{stroke-dashoffset:283}}
+.hld .pop{animation:pop 3s infinite}
+.ring{fill:none;stroke:var(--ward);stroke-width:3;transform-origin:100px 100px;animation:ring 3s infinite;opacity:0}
+@keyframes ring{0%{transform:scale(1.5);opacity:0}6%{opacity:.9}20%{transform:scale(1);opacity:0}100%{opacity:0}}
+/* ---------- P2 : trace de l'appui sur la frise, après un raté ---------- */
+.early .tap{animation:tapE 4s infinite}.late .tap{animation:tapL 4s infinite}
+@keyframes tapE{0%,10%{opacity:0;transform:scale(0)}18%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes tapL{0%,10%{opacity:0;transform:scale(0)}18%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.gh{animation:gh 4s infinite}@keyframes gh{0%,10%{opacity:0}20%,75%{opacity:.85}100%{opacity:0}}
+.hit{animation:hit 4s infinite}@keyframes hit{0%,6%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+</style>
+<h1>Bouton à rôles et raté lisible</h1>
+<p>Retour joueur (v2, après avis de Kevin : proposition 2 abandonnée, l'aide visuelle activable couvre le raté ; bouton limité à 3 états) : « le même bouton change de métier, donne-lui une animation distincte à chaque changement de phase. Sur mobile, sait-on si on a tapé trop tôt ou trop tard après un raté ? » Aucun texte ajouté. Palette et traits du C1 : masse mate taillée, liseré clair, une seule lumière chaude. Les animations tournent en boucle ici ; en jeu elles jouent une fois.</p>
+
+<style>
+.tap2 .pop{animation:pop 3s infinite}.tap2 .arc2{stroke-dasharray:130;stroke-dashoffset:130;animation:arc 3s infinite}
+.rel .core{transform-origin:100px 100px;animation:rel 3s infinite}
+@keyframes rel{0%,30%{transform:scale(1)}40%{transform:scale(.55)}55%,100%{transform:scale(1)}}
+.rel .burst{fill:none;stroke:#ffd98a;stroke-width:6;transform-origin:100px 100px;animation:burst 3s infinite;opacity:0}
+@keyframes burst{0%,38%{transform:scale(.5);opacity:0}42%{opacity:1}75%,100%{transform:scale(1.35);opacity:0}}
+.rel .full{fill:none;stroke:#ffd98a;stroke-width:9}
+</style><h2>Constat</h2>
+<p>Un seul bouton rond taillé. Bloquer et Esquiver sont le même tap, au C3 le bouton sert aussi à tenir puis relâcher. Le raté trop tôt / trop tard est déjà couvert par l'aide visuelle activable : proposition abandonnée. Pas de glyphe qui explique le geste (risque de trop simplifier), seulement trois états du bouton qui se distinguent à l'œil.</p>
+<h2>Trois états, une animation chacun (0,6 s au changement, puis état stable)</h2>
+<div class="row">
+<div class="card tap2"><b>1 · Tap (Bloquer, Esquiver)</b>
+<svg viewBox="0 0 200 200"><g class="pop btn"><circle cx="100" cy="100" r="86" fill="#1b2438" stroke="var(--ward)" stroke-width="4"/><circle cx="100" cy="100" r="76" fill="#232c46"/><circle class="arc2" cx="100" cy="100" r="44" fill="none" stroke="var(--ward)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 100 100)"/></g><circle class="ring" cx="100" cy="100" r="86"/></svg>
+<div class="cap">Un clic sec : le bouton se contracte, un anneau se resserre, un cercle simple se ferme. Même animation pour bloquer et esquiver (même action).</div></div>
+<div class="card hld"><b>2 · Tenir (C3)</b>
+<svg viewBox="0 0 200 200"><g class="pop btn"><circle cx="100" cy="100" r="86" fill="#2a2418" stroke="#d9b36a" stroke-width="4"/><circle cx="100" cy="100" r="76" fill="#352d1c"/><circle class="fill" cx="100" cy="100" r="45" fill="none" stroke="#ffd98a" stroke-width="9" stroke-linecap="round" transform="rotate(-90 100 100)"/></g><circle class="ring" cx="100" cy="100" r="86" style="stroke:#d9b36a"/></svg>
+<div class="cap">Teinte chaude du C3, un anneau se remplit tant qu'on tient : la lumière se charge.</div></div>
+<div class="card rel"><b>3 · Relâcher (C3)</b>
+<svg viewBox="0 0 200 200"><g class="btn"><circle cx="100" cy="100" r="86" fill="#2a2418" stroke="#d9b36a" stroke-width="4"/><circle cx="100" cy="100" r="76" fill="#352d1c"/><g class="core"><circle class="full" cx="100" cy="100" r="45"/><circle cx="100" cy="100" r="16" fill="#ffd98a"/></g><circle class="burst" cx="100" cy="100" r="60"/></g></svg>
+<div class="cap">Anneau plein et lumière au centre : à lâcher. Au relâchement le centre se contracte puis une onde part vers l'extérieur.</div></div>
+</div>
+<p>Réutilisé : cadre taillé <code>LB.LAND_T.ward</code>, <code>LB.fx</code> pour l'onde, la jauge de charge du C3 pour l'anneau, durées dans une table. Aucun texte ajouté, aucun changement de logique. Couleur du bouton inchangée par chapitre.</p>
+<p><b>À valider :</b> ces trois animations, puis un lot de code (visuel, un test ciblé, une PR).</p>
