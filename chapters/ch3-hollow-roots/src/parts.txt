@@ -8,6 +8,7 @@ js/02-core.js
 js/06-tables.js
 js/12-da.js
 js/13-decor.js
+js/14-villageois.js
 js/20-p1-logic.js
 js/24-p1-boss.js
 js/25-boss-fin.js
