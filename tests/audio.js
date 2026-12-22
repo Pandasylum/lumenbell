@@ -1,7 +1,7 @@
 // LB.audio (shared/js/12-audio.js) sur les deux chapitres.
 // - un seul AudioContext pour toute la page : bruitages, musique et gestes d'amorcage compris ; aucun AudioContext dans le code des chapitres
 // - suspension a la mise en arriere-plan (onglet cache, pagehide, perte de focus) et reprise au retour ; en arriere-plan, un bruitage ne relance pas le contexte
-// - les bruitages et la musique des deux chapitres passent par LB.audio (compteurs tone / noise, musique sur le contexte commun)
+// - les bruitages et la musique des deux chapitres passent par LB.audio, en fichiers seulement (aucun son fabrique, aucun repli)
 // - reglages Son et Musique : lb-snd, lb-mus lus par LB.store, ecrits par LB.audio, relus apres rechargement ; Son coupe = aucun bruitage
 // - fichiers son (LB.audio.add / play) : un tres court son de test (tests/fixtures/audio-test-bip.mp3, jamais integre au jeu) se decode et se joue
 //   (volume, bus sfx / mus, when, rate, stop) ; nom absent ou donnee illisible : null, aucune erreur ; Son coupe : rien ; les builds n'embarquent aucun son
@@ -75,15 +75,32 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(want.every(g=>{const t=fs.readFileSync(path.join(sdir,g+'.js'),'utf8');return GR2[g].every(n=>t.includes('"'+n+'":"'))}),'ch2 dist : chaque fichier de groupe porte ses sons')}
  }
  { // chaque fichier de SND_FX (Chapitre II, 04-sfx.js) existe dans chapters/ch2-silent-bells/sounds/, et chaque fichier y sert
-  const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-sfx.js'),'utf8');
-  const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n)&&!SHARED_SND.includes(n));   // sons communs (shared/sounds/) : joues par shared/
+  const have=new Set(Object.values(GR2).flat()),src=fs.readFileSync(path.join(CH.ch2.src,'04-sfx.js'),'utf8'),
+  beds=fs.readFileSync(path.join(CH.ch2.src,'64-music.js'),'utf8').match(/const BEDS=\{([^}]*)\}/)[1];   // + les ambiances de cinematique
+  const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g),...beds.matchAll(/'([a-z0-9-]+)'/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n)&&!SHARED_SND.includes(n));   // sons communs (shared/sounds/) : joues par shared/
   ok(used.length>0&&!miss.length&&!idle.length,'ch2 src : chaque fichier de SND_FX existe et chaque bruitage sert ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+(idle.length?', inutilise '+idle.join(','):'')+')');
+ }
+ { // plafond de sortie (PLAFOND, 12-audio.js) : la musique seule passe intacte, un coup fort sur un sommet de musique n'ecrete pas
+  const src=fs.readFileSync(path.join(ROOT,'shared/js/12-audio.js'),'utf8'),i=src.indexOf('  const PLAFOND='),P=src.slice(i,src.indexOf('  const lv={master',i));let w=null;
+  const n=()=>({gain:{value:1},connect(){}}),ctx={createGain:n,createWaveShaper:()=>w=n()};new Function('ctx','master',P+';sortie()')(ctx,n());
+  const c=w.curve,m=(c.length-1)/2,y=x=>c[Math.round(m+x/2*m)];
+  ok(Math.abs(y(.7)-.7)<.001&&Math.abs(y(-.7)+.7)<.001&&y(1.35)<1&&y(2)<=1&&y(1.35)>y(1),'commun : plafond de sortie (0,7 -> '+y(.7).toFixed(3)+' ; 1,35 -> '+y(1.35).toFixed(3)+')');
  }
  { // chaque snd('nom') du Chapitre I a son fichier
   const have=new Set(Object.values(GR).flat());
   const src=fs.readdirSync(CH.ch1.src).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(CH.ch1.src,f),'utf8')).join('\n');
   const used=[...new Set([...src.matchAll(/\bsnd\('([a-z0-9_-]+)'/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n));
   ok(used.length>0&&!miss.length,'ch1 src : chaque snd(nom) a son fichier sounds/ ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+')');
+ }
+ { // un son demande par une scene est dans un groupe charge par cette scene (sinon il reste muet) : cinematiques du Chapitre II, sorts et cinematiques du Chapitre III
+  const S3=path.join(ROOT,'chapters/ch3-hollow-roots/src/js'),rd=f=>fs.readFileSync(f,'utf8'),G=d=>{const o={};for(const [g,L] of Object.entries(groupsOf(path.join(ROOT,'chapters',d))))for(const n of L)o[n]=g;return o};
+  const table=src=>{const o={};for(const m of src.slice(src.indexOf('const SND_FX={')).split('\n};')[0].matchAll(/([A-Za-z0-9]+):\[((?:\[[^\]]*(?:\[[^\]]*\][^\]]*)?\],?)+)\]/g))o[m[1]]=[...m[2].matchAll(/\['([a-z0-9-]+)'/g)].map(x=>x[1]);return o};
+  const check=(ch,T,g,list)=>{const bad=[];let n=0;for(const [grp,txt] of list){ok(!!txt,ch+' src : table de sons '+grp+' lue');for(const m of (txt||'').matchAll(/'([A-Za-z0-9]+)'\]/g)){const F=T[m[1]];if(!F)continue;n++;for(const f of F)if(g[f]!=='commun'&&g[f]!==grp)bad.push(m[1]+' ('+f+') en '+grp)}}
+   ok(n>20&&!bad.length,ch+' src : chaque son de scene est dans un groupe charge ('+n+' appels'+(bad.length?', muets : '+[...new Set(bad)].join(', '):'')+')')};
+  const c2=f=>rd(path.join(CH.ch2.src,f)),r=c2('87-p3-form2-render.js'),of=(k,s)=>s.split('\n').filter(l=>l.includes("'"+k+"':[")||l.includes("'"+k+"':(")||l.startsWith("CSFX['"+k+"']")).join('\n');
+  check('ch2',table(c2('04-sfx.js')),G('ch2-silent-bells'),[['phase1',of('2:in',r)+of('2:out',r)],['phase2',of('1:in',r)+of('1:out',r)],['phase3',of('3:in',r)+of('3:out',r)+of('3:p2',r)],['intro',c2('80-cine-intro.js').split('const PSFX=')[1].split(';')[0]],['outro',c2('88-cine-outro.js').split('const EFXL=')[1].split(';')[0]]]);
+  const s3=rd(path.join(S3,'84-sfx.js')),cut=(a,b)=>s3.split(a)[1].split(b)[0],idle=k=>(s3.match(new RegExp(k+':\\[([^\\]]*)\\]'))[1].match(/'\w+'/g)||[]).join('],')+']',cue=cut('const CUE3={','\n  ]};');
+  check('ch3',table(s3),G('ch3-hollow-roots'),[['phase1',idle('p1')],['phase2',cut('const LAUNCH2={','};')+cut('const CTR2S={','};')+idle('p2')],['phase3',cut('const LAUNCH3={','};')+cut('const CTR3={','};')+idle('p3')+idle('p3b')+cut('[[R.eyes,',']].forEach')+']'],['intro',cue.split('\n  outro:')[0]],['outro',cue.split('\n  outro:')[1]]]);
  }
  const b=await launch();
  // 2. dist publies : contexte unique, musique du menu, suspension et reprise
@@ -139,27 +156,31 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const ev=f=>p.evaluate(f);
   ok(await ev(()=>!!(__t.LB&&__t.LB.audio.ctx&&__t.LB.audio.ctx===window.__acs[0])),ch+' test : LB.audio.ctx est le contexte de la page');
   const before=await ev(()=>({...__t.LB.audio.stat}));
-  if(ch==='ch2')await ev(()=>{if(__t.sfx){__t.sfx.hurt();__t.sfx.block(1);__t.sfx.thud(1)}});
-  const after=await ev(()=>({...__t.LB.audio.stat}));
+  ok(!('tone' in before)&&!('noise' in before),ch+' test : LB.audio ne fabrique plus aucun son (ni tone ni noise)');
   if(ch==='ch1'){ // bruitages du Chapitre I = fichiers : la copie de test n'en a pas, on y ajoute le son de test sous le nom 'impact'
    await p.evaluate(b=>__t.LB.audio.add('impact',b),BIP);await sleep(600);
    const f0=await ev(()=>__t.LB.audio.stat.file);
    await ev(()=>{__t.thud(1);__t.thud(1)});
    const f1=await ev(()=>__t.LB.audio.stat.file);
    ok(f1-f0===1,ch+' test : bruitages par fichiers (thud joue 1 fois, l\'ecart minimal evite l\'empilement : '+(f1-f0)+')');
-  }else ok(after.tone>before.tone&&after.noise>before.noise,ch+' test : bruitages par LB.audio.tone / noise ('+before.tone+'/'+before.noise+' -> '+after.tone+'/'+after.noise+')');
+  }else{ // Chapitre II : fichiers seulement ; absent = silence, jamais de repli fabrique
+   await ev(()=>{__t.play('thud',1);__t.MUSIC.fx('rumble')});const q=await ev(()=>__t.LB.audio.stat.file);
+   ok(q===before.file,ch+' test : fichier absent -> silence, aucune synthese de repli');
+   await p.evaluate(b=>{for(const n of ['impact','montee','recharge','ambiance-voix'])__t.LB.audio.add(n,b)},BIP);await sleep(600);
+   await ev(()=>{__t.play('thud',1);__t.play('thud',1)});ok(await ev(()=>__t.LB.audio.stat.file)===q+1,ch+' test : bruitage par fichier, une fois (ecart minimal)');
+  }
   const srcBefore=(await state(p)).src[0];
   if(ch==='ch2'){await p.evaluate(b=>{for(const n of ['menu','p1','p2','p3-1'])__t.LB.audio.add('musique-'+n,b)},BIP);await sleep(500);await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill');__t.MUSIC.fx('swell')})}else{await p.evaluate(b=>{__t.LB.audio.add('musique-menu',b);__t.LB.audio.add('musique-p1',b)},BIP);await sleep(500);await ev(()=>__t.showMenu())}
   await sleep(700);
   const st=await state(p);
-  ok(st.n===1&&(ch==='ch1'||st.src[0]>srcBefore+3),ch+' test : musique et effets sur le meme contexte, un seul ('+st.n+' contexte, '+srcBefore+' -> '+st.src[0]+' sources)');
+  ok(st.n===1&&(ch==='ch1'||st.src[0]>=srcBefore+3),ch+' test : musique et effets sur le meme contexte, un seul ('+st.n+' contexte, '+srcBefore+' -> '+st.src[0]+' sources)');
   if(ch==='ch1'){ok(await ev(()=>__t.MUS.ctx===__t.LB.audio.ctx&&!!__t.MUS.bus.menu),ch+' test : la chaine de la musique est sur le contexte commun');
   ok(await ev(()=>__t.MUS.cur==='menu'&&__t.MUS.key==='musique-menu'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : menu = un tour du fichier musique-menu programme (sans loop)')}
   // la musique planifie des noeuds demarres apres MUSIC.play / en jeu (une regression qui la rend muette doit echouer ici)
   const started=async(f,arg)=>{const a=(await state(p)).go[0];await p.evaluate(f,arg);await sleep(1200);return (await state(p)).go[0]-a};
   if(ch==='ch2'){
    for(const [id,n] of [[1,'musique-p2'],[2,'musique-p1'],[3,'musique-p3-1'],[4,'musique-menu']]){const f0=await ev(()=>__t.LB.audio.stat.file);await p.evaluate(i=>__t.MUSIC.play(i),id);await sleep(1200);const d=await ev(()=>__t.LB.audio.stat.file)-f0;ok(d>=1&&(await ev(()=>__t.MUSIC.cur+' '+__t.MUSIC.file))===id+' '+n,ch+' test : MUSIC.play('+id+') lance le fichier '+n+' ('+d+')')}
-   const s0=(await state(p)).src[0];await ev(()=>__t.MUSIC.bed(2));await sleep(400);const d=(await state(p)).src[0]-s0;ok(d>=2,ch+' test : MUSIC.bed(2) demarre des noeuds ('+d+')');
+   const s0=(await state(p)).src[0];await ev(()=>{__t.MUSIC.stop();__t.MUSIC.bed(2)});await sleep(400);const d=(await state(p)).src[0]-s0;ok(d===1&&await ev(()=>__t.MUSIC.bedId)===2,ch+' test : MUSIC.bed(2) lance la boucle d\'ambiance ('+d+')');await ev(()=>__t.MUSIC.fx('hush'));ok(await ev(()=>__t.MUSIC.bedId)===null,ch+' test : hush coupe l\'ambiance');
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
    const d=await started(()=>{__t.hideMenu();__t.start()});
@@ -170,12 +191,15 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   await ev(()=>__t.LB.audio.setSound(false));
   const k1=await ev(()=>[localStorage.getItem('lb-snd'),__t.LB.audio.sfx.gain.value]);
   ok(k1[0]==='0'&&k1[1]===0,ch+' test : Son coupe -> lb-snd=0 et bus muet');
-  const t0=await ev(new Function('return __t.LB.audio.stat.'+(ch==='ch1'?'file':'tone')));
-  await ev(()=>{if(__t.sfx)__t.sfx.hurt();else __t.thud(1)});
-  ok(await ev(new Function('return __t.LB.audio.stat.'+(ch==='ch1'?'file':'tone')))===t0,ch+' test : Son coupe -> aucun bruitage');
-  await ev(()=>__t.LB.audio.setMusic(false));
+  const t0=await ev(new Function('return __t.LB.audio.stat.file'));
+  await ev(()=>{if(__t.play)__t.play('thud');else __t.thud(1)});
+  ok(await ev(new Function('return __t.LB.audio.stat.file'))===t0,ch+' test : Son coupe -> aucun bruitage');
+  // une source tenue sur le bus : sans rien qui joue, le navigateur fige le gain et la mesure ne voudrait rien dire
+  await ev(()=>{const c=__t.LB.audio.ctx,k=c.createConstantSource();k.connect(__t.LB.audio.mus);k.start()});await sleep(300);
+  const g0=await ev(()=>__t.LB.audio.mus.gain.value),c0=await ev(()=>__t.LB.audio.ctx.currentTime);await ev(()=>__t.LB.audio.setMusic(false));
   ok((await ev(()=>localStorage.getItem('lb-mus')))==='0',ch+' test : Musique coupee -> lb-mus=0');
-  const g0=await ev(()=>__t.LB.audio.mus.gain.value);await sleep(1500);const g1=await ev(()=>__t.LB.audio.mus.gain.value);
+  for(let i=0;i<60&&await ev(()=>__t.LB.audio.ctx.currentTime)<c0+1;i++)await sleep(250);   // une seconde a l'horloge du son : sur une machine chargee elle avance moins vite que la montre
+  const g1=await ev(()=>__t.LB.audio.mus.gain.value);
   ok(g0>0&&g1<0.001,ch+' test : le bus musique fond en 0,12 s au lieu de se couper net ('+g0.toFixed(3)+' -> '+g1.toFixed(4)+')');
   await p.reload();await sleep(500);
   const r=await ev(()=>[__t.LB.audio.sound,__t.LB.audio.music,(__t.LB.settings.toggle(true),(id=>+document.querySelector('#lbSet .hsrow[data-id="'+id+'"] input').value>0)('snd')),(id=>+document.querySelector('#lbSet .hsrow[data-id="'+id+'"] input').value>0)('mus')]);   // cases retirees : roue de reglages (LB.settings)

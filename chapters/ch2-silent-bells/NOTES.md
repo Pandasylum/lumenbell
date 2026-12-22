@@ -109,3 +109,5 @@ Mesures d'octobre (bots, entrées) et recensement DA du 7 déc. : `docs/archive/
 `64-music.js` ne programme plus que des fichiers. `MFILE2` : période de chaque boucle (doublée). `musique-montee` : son choc tombe à 1,3 s, une fois par palier gagné. `scene2Game` : groupes de sons à décoder (palier en cours et suivant). Décision `docs/decisions/2026-12-22-c2-musiques.md`.
 ## 22 déc. 2026 · Cerf de la carte de fin
 `82-cine-da.js` : ramure et crâne aux proportions du masque du C3. Décision `docs/decisions/2026-12-22-coherence-menus-cines.md`.
+## 22 déc. 2026 · Contrôle des sons
+`04-sfx.js` : `play(k)` = fichiers seulement, effet `fall` à la chute du Veilleur. `64-music.js` : `BEDS`, ambiances de cinématique en fichiers, coupées par `fx('hush')`. Décision `docs/decisions/2026-12-22-controle-sons.md`.

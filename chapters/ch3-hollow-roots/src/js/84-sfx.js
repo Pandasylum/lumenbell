@@ -23,7 +23,7 @@ const SND_FX={
   stepLeaf:[['pas-feuilles',.2,[.85,1.15]]],
   /* les égarés : arrivée, éveil, rage, douleur, chute */
   roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
-  hum:[['murmure',.3,1.2]],
+  hum:[['fredonne',.3,.95]],
   /* voix (bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
   egareEffort:[['egare-effort-1',.4,[.9,1.1]]],egareEffort2:[['egare-effort-2',.4,[.9,1.1]]],egareHurt:[['egare-souffre',.45,[.9,1.1]]],fallSigh:[['egares-soupirent',.4]],
   /* le chef aux ramures (phase II) : efforts de ses gestes, appel, douleur, cris de rage et de chute, gémissement à genoux ; la masse d'égarés sous lui pousse et souffre */
@@ -51,8 +51,9 @@ const SND_FX={
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
   /* intro et outro */
+  gust:[['charge',.35,1.2]],   /* rafale du contre (phase III) */
   wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.35]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
-  spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.3]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
+  spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.1]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
   ringClose:[['anneau-tinte',.4],['carillon',.2]],cold:[['vent-froid',.3]],book:[['livre-glace',.4]]
 };
 const sndFire=LB.audio.limiter();   // outil commun (shared/js/12-audio.js), le même que le C1 et le C2
@@ -201,7 +202,7 @@ const COUNTER3={rage:'cR1',ult:'cFin'};
 const CTR3={ronce:[[.62,'sprout'],[1.1,'idleWood'],[1.62,'vineWhip'],[1.64,'barkBreak']],ronde:[[.4,'spin'],[.8,'stepLeaf'],[1.3,'spin']],
   vesse:[[.35,'chime'],[.85,'spore'],[1.4,'sporeBig'],[1.85,'spore'],[2.3,'spore']],bougies:[[.62,'ignite'],[.82,'burn'],[1.17,'barkBreak']],
   essaim:[[.35,'chime'],[.7,'swarm'],[1.4,'spark'],[1.6,'chime'],[1.8,'spark']],arche:[[.35,'idleWood'],[.8,'roots'],[1.32,'rootsBreak']],
-  fleur:[[.38,'cPetals'],[.75,'swarm'],[1.45,'chime']],rafale:[[.35,'spin'],[.7,'wind'],[1.14,'wind']]};
+  fleur:[[.38,'cPetals'],[.75,'swarm'],[1.45,'chime']],rafale:[[.35,'spin'],[.7,'gust'],[1.14,'gust']]};
 function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H=D3.ctrHits(cf.kind);if(!H)return;
   if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+H.off;
   (CTR3[cf.kind]||[]).forEach(([a,k],j)=>{if(u>=a&&!z.cf['s'+j]){z.cf['s'+j]=1;if(u-a<.25)sfx(k)}});

@@ -126,7 +126,7 @@ def usages_tous():
     U, MUS = {}, {}
     for ch, (d, f, bus, mus, mv) in releve.CH.items():
         u, alias, bus = releve.usages(ch)
-        MUS[ch] = lufs_tel(decode(os.path.join(SND, mus + '.mp3'))) + 20 * math.log10(mv)
+        MUS[ch] = releve.REF_MUS[ch]  # niveau figé du calage (la musique a changé depuis : relief(ch) dans releve.py)
         for n, L in u.items():
             fn = alias.get(n, n)
             U.setdefault(fn, []).append((ch, max(v for _, v in L) * releve.SFX_MASTER * bus))

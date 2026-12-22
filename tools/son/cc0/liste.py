@@ -4,7 +4,7 @@ L = {
  # --- Veilleur / combat commun
  'veilleur-blocage':('shield hit|wooden shield block','one'),'veilleur-chute':('body fall ground','one'),'veilleur-esquive':('cloth whoosh','one'),'veilleur-touche':('punch hit body','one'),
  
- 'armement':('sword unsheathe','one'),'charge':('whoosh rising slow|wind rising whoosh','one'),'riposte':('sword swing whoosh','one'),'coup-vide':('swing miss whoosh','one'),
+ 'charge':('whoosh rising slow|wind rising whoosh','one'),'riposte':('sword swing whoosh','one'),
  'grand-elan':('big whoosh swing','one'),'descente':('whoosh down','one'),'lancer':('throw whoosh','one'),
  'impact':('punch impact','one'),'coup-sourd':('heavy thud','one'),'frappe':('anvil hit','one'),'atterrit':('landing thud','one'),'pas':('footstep stone','one'),
  'pas-sable':('footsteps sand|footsteps gravel','one'),'epee':('sword slash','one'),
@@ -17,7 +17,7 @@ L = {
  'montee':('rising whoosh','one'),'accroche':('impact boom hit','one'),'contre-leger':('light impact hit','one'),'surcharge':('crackle long|thunder crackle','one'),
  'decharge':('thunder strike close','one'),'rayon':('fire whoosh roar','one'),'recharge':('blow torch|lantern ignite','one'),'etoiles':('bonfire hiss crackle|embers crackle','one'),'scintille':('glasses tinkling|glass clink','one'),
  'etincelle':('spark crackle','one'),'allumage':('match ignite fire','one'),'braises':('embers crackle','one'),'flamme-baisse':('fire extinguish','one'),
- 'leurre':('whoosh flutter wings|cloth flap whoosh','one'),'dissolution':('sand sliding|sand pour','one'),'echo':('impact echo','one'),'masse-molle':('squelch','one'),
+ 'dissolution':('sand sliding|sand pour','one'),'masse-molle':('squelch','one'),
  'gerbe':('water splash big','one'),'trainee-eau':('water swoosh','one'),'renvoi-dore':('metal resonant impact','one'),'coeur':('heart beat|heartbeat','one'),'victoire':('bell chime','one'),
  'chaine-c1':('heavy chain|metal chain crash','one'),
  # --- 21 déc. (accord à l'image) : gestes du Colosse qui n'avaient pas de son propre (enclume ou épée par défaut)
@@ -54,6 +54,13 @@ L = {
  'foret-vent':('forest wind','loop'),'vent-froid':('cold wind','loop'),'matin':('birds morning','loop'),
  'ambiance-p1':('forest ambience night','loop'),'ambiance-p2':('dark forest ambience','loop'),'ambiance-p3':('forest wind ambience','loop'),
 }
+# 22 déc. (contrôle de tous les sons) : genre fond = plan d'ambiance joué une fois (fondus longs aux deux bouts, jamais de coupe nette)
+L.update({'grondement-c1':('metal rumble','one'),'souffle-c1':('fire whoosh','one'),'tintement-c1':('ship bell single','one'),'corne-c1':('war horn','one'),
+ 'verre-brise-c23':('glass break','one'),'souche-craque-c3':('splitting tree trunk','one'),'fredonne':('male hum','one'),
+ 'bourdon-c2':('singing wine glass','loop'),'ambiance-c2-voix':('wind whistling door','loop'),'ambiance-c2-ancien':('sailboat cabin','loop'),'ambiance-c2-phare':('storm sea','loop'),
+ 'foret-vent':('forest wind','fond'),'vent-froid':('cold wind','fond'),'matin':('dawn chorus','fond')})
 # sons nés après la PR 407 (pas d'ancien fichier Earshot) : l'ancien d'un son voisin donne le volume de référence
-REF = {'chaine-arme':'chaine-c1','chaine-lance':'grand-elan','embrasement':'feu-jet','pas-colosse':'coup-sourd','ailes':'grand-elan','roche-arrache':'chute-bloc'}
+REF = {'chaine-arme':'chaine-c1','chaine-lance':'grand-elan','embrasement':'feu-jet','pas-colosse':'coup-sourd','ailes':'grand-elan','roche-arrache':'chute-bloc',
+ 'grondement-c1':'grondement','souffle-c1':'feu-annonce','tintement-c1':'cloche','corne-c1':'corne-brume','verre-brise-c23':'verre-brise','souche-craque-c3':'souche-craque','fredonne':'murmure',
+ 'bourdon-c2':'ambiance-p1','ambiance-c2-voix':'ambiance-p1','ambiance-c2-ancien':'ambiance-p1','ambiance-c2-phare':'ambiance-p1'}
 HUB = {'bouton':('wood tap|wood click','one'),'cloche':('church bell','one'),'souffle':('breath whoosh','one'),'vent':('wind','loop')}

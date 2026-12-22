@@ -17,7 +17,7 @@ const errs=[];
   o.noPops={p1:blk(2),p2:blk(1),p3:blk(3)};
   // impacts
   S.phase=3;const fx=[],orig=T.MUSIC.fx;T.MUSIC.fx=n=>{fx.push(n)};const res={};
-  for(const f of [1,2]){S.form=f;S.parts=[];S.bossHp=S.bossMax;fx.length=0;T.damageBoss(1);res[f]={fx:fx.slice(),snd:T.SHOCK.form[f].snd,sndOk:typeof T.sfx[T.SHOCK.form[f].snd]==='function',n:S.parts.length,cols:[...new Set(S.parts.map(p=>p.c))],g:S.parts.map(p=>p.g)[0]};T.step(.5,true)}
+  for(const f of [1,2]){S.form=f;S.parts=[];S.bossHp=S.bossMax;fx.length=0;T.damageBoss(1);res[f]={fx:fx.slice(),snd:T.SHOCK.form[f].snd,sndOk:Array.isArray(T.SND_FX[T.SHOCK.form[f].snd]),n:S.parts.length,cols:[...new Set(S.parts.map(p=>p.c))],g:S.parts.map(p=>p.g)[0]};T.step(.5,true)}
   T.MUSIC.fx=orig;o.shock=res;
   for(const f of [1,2]){S.form=f;S.mode='play';S.bossHp=S.bossMax;for(let i=0;i<30;i++)T.step(1/60,true)}
   return o});

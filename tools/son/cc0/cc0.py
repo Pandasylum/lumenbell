@@ -91,13 +91,22 @@ def shape_one(x, dur):
     return x
 
 
-def shape_loop(x, dur):
+def shape_fond(x, dur):
+    """Plan d'ambiance joué une fois : fondu d'entrée 0,4 s, de sortie 1,5 s."""
+    x = x[:int(dur * SR)].copy()
+    a, b = int(0.4 * SR), int(1.5 * SR)
+    x[:a] *= np.linspace(0, 1, a)
+    x[-b:] *= np.linspace(1, 0, b)
+    return x
+
+
+def shape_loop(x, dur, debut=False):
     n = int(dur * SR)
     xf = int(min(1.0, dur * 0.15) * SR)
     need = n + xf
     if len(x) < need:  # trop court : on le répète avant de boucler
         x = np.tile(x, int(math.ceil(need / len(x))) + 1)
-    s = (len(x) - need) // 2
+    s = 0 if debut else (len(x) - need) // 2  # début choisi dans choix.py : pris tel quel
     seg = x[s:s + need].copy()
     t = np.linspace(0, 1, xf)
     out = seg[:n].copy()
@@ -186,8 +195,8 @@ def main(args):
             except RuntimeError:
                 open(src, 'wb').write(get(info['mp3']))
         x = decode(src)[int(off * SR):]
-        x = shape_one(x, dur) if kind == 'one' else shape_loop(x, dur)
-        target = act_rms(old) * (1.0 if kind == 'loop' else 10 ** (-5 / 20))
+        x = shape_one(x, dur) if kind == 'one' else shape_fond(x, dur) if kind == 'fond' else shape_loop(x, dur, bool(dd))
+        target = act_rms(old) * (1.0 if kind != 'one' else 10 ** (-5 / 20))
         cap = 2.0 / (np.abs(x).max() + 1e-9)  # le limiteur rabote au plus 9 dB de crête ; au-delà le son reste plus bas
         x = x * min(target / act_rms(x), cap)
         bp = os.path.join(DL, 'brut-' + name.replace(':', '-') + '.mp3')

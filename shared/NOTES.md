@@ -14,7 +14,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
 | `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; une image sur deux sautée quand l'écran mesure 100 Hz ou plus, fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
-| `js/12-audio.js` | `LB.audio` : contexte unique, `tone`, `noise`, `noiseBuf`, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
+| `js/12-audio.js` | `LB.audio` : contexte unique, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, mêmes seuils dans les deux chapitres ; `LB.FPS_T`, `LB.fps` (compteur, seulement avec `?fps=1`) |
 | `js/16-hero.js` | `LB.HERO_T`, `LB.HERO_DIFF`, `LB.diff` (`apply`, `use`, `cur`), `LB.hero`, `LB.drawRecoveryBar`, `LB.DENY_COL` |
 | `js/20-watcher.js` | `LB.WATCHER_T`, `LB.WATCHER_POSES`, `LB.drawWatcher`, `drawWatcherBody`, `drawLantern`, `drawScepter`, `lanternBeam`, `drawBlock`, `watcherLanternCol`, `WATCHER_SIL`, `drawWatcherSil` |
@@ -38,12 +38,12 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - Choix mémorisé (`lb-lang`), sinon langue de l'appareil (`navigator.languages[0]` en « fr » → français), sinon anglais. Le chapitre lit `LB.lang.cur`, appelle `LB.lang.set(l)` au clic d'un bouton de langue, puis son `applyLang()`. `const _=LB._;` en tête du chapitre.
 
 ## Audio (`LB.audio`)
-- **Un seul `AudioContext`** (`LB.audio.ctx`, créé par `ensure()` au premier geste ou premier son, recréé s'il est fermé, `latencyHint:'playback'` : `interactive` craquait sur téléphone). Chaîne : sources → bus `sfx` / `mus` → `master` → sortie. `LB.audio.dest` = sortie brute pour une musique à chaîne propre (Chapitre II : `MUSIC`, compresseur et réverbération). Les chapitres n'ont ni `AudioContext` ni `.destination` (`tests/audio.js`).
+- **Un seul `AudioContext`** (`LB.audio.ctx`, créé par `ensure()` au premier geste ou premier son, recréé s'il est fermé, `latencyHint:'playback'` : `interactive` craquait sur téléphone). Chaîne : sources → bus `sfx` / `mus` → `master` → sortie. `LB.audio.dest` = sortie brute. Les chapitres n'ont ni `AudioContext` ni `.destination` (`tests/audio.js`).
 - **Niveaux par chapitre** : `LB.setup({…, audio:{master,sfx,mus}})`, 1 par défaut (Chapitre II : `.75`, `.9`, `.3`). Son coupé → bus `sfx` à 0 ; Musique coupée → bus `mus` à 0.
-- `tone(f,dur,type,vol,dest,when,f2,o)` et `noise(dur,vol,filtre,f,q,dest,when,f2,o)` : signature du Chapitre II (`dest` vide = bus `sfx`, `when` = date du contexte). `o={atk,end,tail}` règle l'enveloppe ; le Chapitre I garde la sienne dans ses petites fonctions pour que ses sons ne changent pas. Un son sans `dest` ne joue pas si Son est coupé.
+- **Aucun son fabriqué** (22 déc.) : `tone`, `noise` et le bruit blanc sont retirés, tout son est un fichier ; un fichier absent ou pas encore décodé se tait. Les bruitages se décodent à 24 kHz (`BRUIT_HZ` : moitié moins de mémoire, rien au-dessus de 8 kHz dans les fichiers), les musiques à la fréquence de l'appareil.
 - **Réglages** : `LB.audio.sound` / `music` lus par `LB.store` ; `setSound(on)` / `setMusic(on)` les écrivent, règlent les bus, relancent le contexte (seules fonctions appelées par les cases).
 - **Arrière-plan** : `visibilitychange`, `pagehide` / `pageshow`, `blur` / `focus` suspendent puis relancent ; en arrière-plan ni son ni geste ne relance. Premier geste (`click`, `pointerup`, `mousedown`, `touchend`, `keydown`) : crée / relance le contexte, joue un son muet d'amorçage (iOS). Si la page est visible, `ensure()` remet le drapeau d'arrière-plan à faux.
-- `LB.audio.now()`, `.state`, `.bg`, `.stat` (`tone`, `noise`, `made`, `file`, `dec`, `free`, `pack`) pour les tests.
+- `LB.audio.now()`, `.state`, `.bg`, `.stat` (`made`, `file`, `dec`, `free`, `pack`) pour les tests.
 - **Fichiers son** : `.mp3` **mono** dans `shared/sounds/` et `chapters/<id>/sounds/` (chapitre prioritaire à nom égal) ; nom = fichier sans `.mp3`, en `a-z 0-9 _ -` ; stéréo ou illisible : le build échoue ; ≈ 10,7 Ko par seconde à 64 kbps mono.
   - `LB.audio.play(nom, o)` : `o.vol` (1), `o.bus` (`'sfx'`, `'mus'` ou nœud ; un nœud ne suit que l'arrière-plan), `o.when`, `o.rate` (2 = octave plus haut), `o.loop`, `o.loopStart` / `o.loopEnd` (s ; `loopEnd` négatif = depuis la fin). Renvoie `{stop(when)}` (fondu 15 ms) ou `null` (nom absent, pas encore décodé, illisible, bus coupé, arrière-plan).
   - Décodage une fois, au premier geste (ou à `add`) ; cache vidé si le contexte est recréé. `add(nom, base64|ArrayBuffer)`, `has(nom)`, `names()`.
@@ -134,3 +134,4 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## 22 déc. 2026 · Effets peints
 `23-fx-kit.js` : `onde`, `brisure`, `orage`, `eclair`, `gerbe`, `etoile`, `virgule`, `lames`, `foyer`, `coulee`, `goutte`, `manteau` (nappe de lave sur un corps), `eclabousse`. `26-foudre.js` réécrit avec elles (même interface, départ `d` en plus) ; `27-impact.js` et le halo du Veilleur (`20-watcher.js`) aussi.
+- 22 déc. 2026 · `12-audio.js` : `PLAFOND`, plafond doux entre le master et la sortie (signal inchangé sous −2,5 dBFS).
