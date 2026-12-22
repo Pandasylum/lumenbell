@@ -104,4 +104,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Effets repeints dans les trois chapitres : lave du creuset, brèche, cloche, foudre (une seule pour la série), fin de la Voix, contres de rage, carte de fin du C2 ; aucun timing changé · docs/decisions/2026-12-22-effets-peints.md
 - 2026-12-22 · Musiques du hub et du C4 à vrais instruments : violon seul au C4, violoncelle puis violon au hub ; phase III du C4 redécoupée, une seule musique pour le Grand Blanc 1 · docs/decisions/2026-12-21-c4-musiques.md
 - 2026-12-22 · Musiques du C2 à vrais instruments, flûte solo, thèmes inchangés ; plus aucune musique de synthèse ; paliers décodés un par un (`LB.audio.paliers`) · docs/decisions/2026-12-22-c2-musiques.md
+- 2026-12-22 · Menus du C1 et du C3 et cinés accordés au jeu refait : décor et cerf du combat au menu du C3, ondes peintes, légende du Veilleur dégagée sur téléphone · docs/decisions/2026-12-22-coherence-menus-cines.md
 - 2026-12-22 · Musiques du C3 à vrais instruments, cor anglais solo, berceuse et pulsation de 0,45 s inchangées ; paliers décodés un par un · docs/decisions/2026-12-22-c3-musiques.md

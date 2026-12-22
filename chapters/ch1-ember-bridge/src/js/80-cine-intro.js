@@ -118,8 +118,13 @@ const DA=(()=>{
   const sur=(c,fn)=>{const o=ctx;ctx=c;try{fn()}finally{ctx=o}};
   const FAR=c=>c.drawImage(pFar(),0,0,W,H),BRI=c=>c.drawImage(pBridge(),0,0,W,H);   /* calques élargis : LB.ailes pose les ailes */
   function pont(c,t,o){sur(c,()=>{FAR(c);BRD.sky(reduce?0:t,c);BRD.mist((t*.012)%1);if(o.sous)o.sous();BRI(c);if(o.sol)o.sol();BRD.lum(t,c,o.ix==null?null:o.ix,o.feu||0,o.lan==null?1:o.lan,o.x==null?PX:o.x);BRD.front(t,c)})}
-  function iVeil(c,p,t){CK.scene('i3');const u=ez(p/.82),z=lp(4.2,1.12,u);
-    c.save();cam(c,z,lp(312,430,u),lp(DECK-132,DECK-150,u));pont(c,t,{lan:.55+.45*u});LB.drawWatcher(c,PX,DECK,'idle',t,{id:71,glow:.7});embers(c,t,26,40,880,H,380,23);c.restore();vign(c,.5)}
+  /* téléphone paysage : la légende est posée sur l'image. Même gros plan au départ, mais le Veilleur à droite d'elle, au-dessus du bouton Passer ;
+     ses pieds passent au-dessus de la légende avant qu'il ne revienne à sa place. x : sa place à l'écran ; y : hauteur de ses pieds sous le centre */
+  const VEIL={x:226,y0:125,y1:195,z:2};
+  const doux=(a,k)=>(a+Math.sqrt(a*a+k))/2;
+  function cadreTel(z){const X=LB.ailes.X,mur=-X+(480+X)/z,x=PX-VEIL.x/z;return[mur+doux(x-mur,900),DECK-(VEIL.y0+VEIL.y1*doux(z-VEIL.z,.04))/z]}
+  function iVeil(c,p,t){CK.scene('i3');const u=ez(p/.82),z=lp(4.2,1.12,u),q=CK.legende()?cadreTel(z):[lp(312,430,u),lp(DECK-132,DECK-150,u)];
+    c.save();cam(c,z,q[0],q[1]);pont(c,t,{lan:.55+.45*u});LB.drawWatcher(c,PX,DECK,'idle',t,{id:71,glow:.7});embers(c,t,26,40,880,H,380,23);c.restore();vign(c,.5)}
   /* ---- le Colosse des plans 4 et 5 : poses et ombre ---- */
 /* phase I : la masse dans le dos, la boule pendue au poing au bout de sa chaîne (bando = 1 : boule en bandoulière) */
 const ptCol=(p,x,y)=>{const dr=p.drop+(p.plie||0)*26,co=Math.cos(p.lean),si=Math.sin(p.lean),PY=-124;return [p.sx*co*x-si*y+si*PY,p.sx*si*x+co*y+PY+dr-co*PY]};
