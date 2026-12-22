@@ -8,7 +8,10 @@ const HZ=30,T={combat:9000,cine:2000,images:12,pas:120,charge:1500};   // ms sim
 /* posé avant la page */
 function espion(){
   const vrai=performance.now.bind(performance),P=CanvasRenderingContext2D.prototype,O={};
-  Math.random=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7);   // même partie à chaque lancement
+  /* même partie à chaque lancement : une suite de tirages par fonction qui tire (son nom : ni la machine ni un ajout de lignes ne la change). Un tirage qui dépend d'un son déjà chargé ou non (hauteur d'un bruitage) ne décale pas ceux du combat */
+  const suites=new Map();Math.random=()=>{const n=Error.stackTraceLimit;Error.stackTraceLimit=2;const ou=(/at (?:async )?([\w$.]+) \(/.exec(new Error().stack.split('\n')[2])||[])[1]||'';Error.stackTraceLimit=n;
+    let s=suites.get(ou);if(s==null){s=7;for(let i=0;i<ou.length;i++)s=s*31+ou.charCodeAt(i)|0}s=s+0x6D2B79F5|0;suites.set(ou,s);
+    let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const M=window.__sq={peindre:true,compte:false,px:0,copies:0,traces:0,img:0,synth:{},pieds:[],LB:null};
   /* à l'écran, on compte tout mais on ne peint que les images regardées ; les calques hors écran sont toujours peints */
   const surface=(img,a)=>{let w,h;if(a.length>=8||a.length===4){w=a[a.length-2];h=a[a.length-1]}else{w=img.width;h=img.height}return Math.abs(w*h)};   // en unités du dessin (960 × 540), comme tests/draw-cost.js : ne dépend pas de l'écran
