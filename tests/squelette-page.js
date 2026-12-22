@@ -47,7 +47,7 @@ function espion(){
 
 function copie(html,id){const d=path.join(ROOT,'build/out/squelette',id),src=path.dirname(html);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
   const s=fs.readFileSync(html,'utf8'),n=s.split('const LB={};').length-1;if(n!==1)throw new Error(html+' : « const LB={}; » attendu une fois, vu '+n);
-  fs.writeFileSync(path.join(d,'index.html'),s.replace('const LB={};','const LB=window.__mkLB();'));
+  fs.writeFileSync(path.join(d,'index.html'),require('./ch2-lib').absolu(s).replace('const LB={};','const LB=window.__mkLB();'));
   if(fs.existsSync(path.join(src,'sounds')))fs.symlinkSync(path.join(src,'sounds'),path.join(d,'sounds'));return path.join(d,'index.html')}
 
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;

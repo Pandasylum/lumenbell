@@ -397,3 +397,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Pendant l'arrivée du boss, plus de musique : elle part quand on prend la main.
 - Quand un boss se régénère ou se transforme, la musique se tait, puis revient plus forte quand il se redresse.
 - À la fin d'une phase ou à la défaite, la musique s'éteint en douceur.
+- Le jeu pèse un peu moins lourd à installer ; rien ne change à l'écran ni à l'oreille.
