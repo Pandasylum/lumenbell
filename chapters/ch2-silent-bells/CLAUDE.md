@@ -3,7 +3,7 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-silent-bells/CH2-SPEC.md`. Sons : `SONS.md`. Textes : `docs/textes/ch2.md`.
 
 ## Boss et phases
-- Phase I : Voix Creuse (gestes `24-p1-boss`, corps `25-voix-corps`, dessin des sorts `39-voix-sorts`, dessin des contres `51-voix-contres`). Phase II : Ancien de Rouille (gestes et Lame de fond `34-p2-boss`, corps `35-ancien-corps`, dessin des sorts et des contres `36-ancien-sorts`). Phase III : Phare Noyé (`40` à `46`), forme 2 (`47-p3-form2-logic`, `87-p3-form2-render`, rangé après les cinés qu'il lit).
+- Phase I : Voix Creuse (gestes `24-p1-boss`, corps `25-voix-corps`, dessin des sorts `39-voix-sorts`, dessin des contres `51-voix-contres`). Phase II : Ancien de Rouille (gestes et Lame de fond `34-p2-boss`, corps `35-ancien-corps`, dessin des sorts et des contres `36-ancien-sorts`). Phase III : Phare Noyé (gestes et temps `40` à `46`), forme 2 (`47-p3-form2-logic`, `87-p3-form2-render`, rangé après les cinés qu'il lit) ; dessin des deux formes, objet `NV` : `48-p3-*` (outils, pièces, tentacule, tour, méduse), `49-p3-*` (sorts, contres, cinés).
 - Sorts et motifs des trois boss, table `RHY` : `38-spells`.
 - Numéros de phase internes ≠ affichés (voir `NOTES.md`, section Tests).
 
@@ -18,7 +18,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-
 `node tests/smoke.js ch2`, `tests/trial.js ch2` (logique), `tests/texts.js` (texte), `tests/da-static.js` (graphique). `ch2-bot.js` seulement avec accord de Kevin.
 
 ## Pièges
-- Retoucher une pièce de la tour change aussi l'Ancien.
+- Retoucher une pièce de l'Ancien (`ANCIEN.PIECES`, `35-ancien-corps`) change aussi le Phare, qui en est fait.
 - Source modifiée : `python3 build/build_site.py` et commiter `site/` ; chaque remplacement du build exige une occurrence unique.
 - Plus d'écran de démarrage : les tests ouvrent le chapitre direct.
 - PV, seuils, rages : `LB.BOSS_DIFF`, jamais recodés ici.

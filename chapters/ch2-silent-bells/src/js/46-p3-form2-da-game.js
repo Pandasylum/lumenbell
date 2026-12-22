@@ -131,10 +131,8 @@ const P4DA=(()=>{
       fxs.push(c=>{for(const th of KN){if(gt<th.t0||gt>th.ti+.45)continue;
           /* l'annonce (GLAS_FX) : la cloche s'embrase et se gonfle d'un anneau qui se resserre, puis l'onde part ; elle est cernée de sombre pour se lire sur tout fond */
           if(gt<th.ti){const a=D.S01(gt,th.t0,Math.max(.05,th.ti-th.t0));D.gl(c,BX,BY-40,GLAS_FX.glow*(.5+.5*a),'255,226,150',.45+.5*a);
-            const rr=GLAS_FX.ring*(1-a)+40;c.strokeStyle='rgba(10,4,2,.6)';c.lineWidth=7;c.beginPath();c.ellipse(BX,BY-40,rr,rr*.7,0,0,Math.PI*2);c.stroke();c.strokeStyle=`rgba(255,240,200,${.5+.5*a})`;c.lineWidth=3.5;c.stroke()}
-          if(gt<th.tl)continue;const k=D.S01(gt,th.tl,th.ti-th.tl),x=D.lp(BX+40,D.IMP.x+10,k),fa=1-D.S01(gt,th.ti,.45),sc=1+.5*k;   // le glas : l'onde, de la cloche au Veilleur
-          for(let j=0;j<3;j++){const ex=x-j*18,ry=(70+j*8)*sc,rx=(20+j*6)*sc;c.strokeStyle=`rgba(10,4,2,${.55*fa})`;c.lineWidth=(GLAS_FX.w-j*1.6)+4;c.beginPath();c.ellipse(ex,D.IMP.y,rx,ry,0,Math.PI*.55,Math.PI*1.45);c.stroke();
-            c.strokeStyle=`rgba(255,240,200,${(1-j*.22)*fa})`;c.lineWidth=GLAS_FX.w-j*1.6;c.stroke()}
+            NV.glasTon(c,BX,BY-40,a,GLAS_FX.ring);if(gt<th.tl)continue;}
+          if(gt<th.tl)continue;const k=D.S01(gt,th.tl,th.ti-th.tl),x=D.lp(BX+40,D.IMP.x+10,k),fa=1-D.S01(gt,th.ti,.45),sc=1+.5*k;NV.glasOnde(c,x,D.IMP.y,sc,fa,GLAS_FX.w);
           D.gl(c,x,D.IMP.y,70*sc,'255,226,150',.5*fa);if(gt>=th.ti)D.sparks(c,D.IMP.x+10,D.IMP.y,(gt-th.ti)/.45,16,90,'#fff3c4',th.ti*7|0)}
         if(GR.t0!=null&&gt>GR.t0&&post<0&&!ret){const k=D.S01(gt,GR.t0,GR.tb-GR.t0);D.ring(c,BX,BY-150,220*(1-k)+30,150*(1-k)+20,`rgba(220,255,255,${k})`,2+5*k)}   // il tient : elle aspire tout vers elle
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
@@ -151,9 +149,9 @@ const P4DA=(()=>{
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
         if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
     {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
-    const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);
+    const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);s.ripSp=c?c.sp:null;
     return{gt,s,fxs}}
-  function tour(){const D=DA4();ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';ctx.translate(dx(),dy());pts(D);
+  function tour(){const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
     cur=etat(D);D.scene(ctx,rt,cur.s);ctx.restore()}
   /* les sorts et la riposte, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){if(!cur||cur.gt!==gt)return;const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);

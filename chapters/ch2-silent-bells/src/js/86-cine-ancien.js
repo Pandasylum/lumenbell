@@ -175,4 +175,6 @@ let FA=null;function faisceau(o){if(!FA){FA=document.createElement('canvas');FA.
 /* image fixe derrière la carte de fin : même tableau, tout est au sol */
 function fige(){bg1(true);const N={};N.inv=ctx.getTransform().inverse();const ci=S.cine;S.cine={k:'out',t0:gt-99};corpsMort(99,N,()=>planted({x:880,y:GY-150,a:1.95,f:1}));S.cine=ci;S.omit=null;S.noAnchor=false;S.cp=null;S.walkLegs=null;S.bodyBob=0;
   ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'idle',{},0)}
-return{cam,ceiling,rim,entree,mort,voile,fige}})();
+/* l'épave seule, sans décor ni Veilleur : l'entrée de la phase III part d'elle (49-p3-cine.js) */
+function epave(){const N={};N.inv=ctx.getTransform().inverse();const ci=S.cine,ph=S.phase,dy=S.heroDY,hp=S.heroPose;S.cine={k:'out',t0:gt-99};S.phase=1;try{corpsMort(99,N,()=>planted({x:880,y:GY-150,a:1.95,f:1}))}finally{S.cine=ci;S.phase=ph;S.omit=null;S.noAnchor=false;S.cp=null;S.walkLegs=null;S.bodyBob=0;S.heroDY=dy;S.heroPose=hp}}
+return{cam,ceiling,rim,entree,mort,voile,fige,epave}})();

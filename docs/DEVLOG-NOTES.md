@@ -342,3 +342,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Son intro et son outro sont repeintes, jusqu'au retour de l'aube.
 - Chapitre III, les égarés entièrement redessinés : neuf personnes différentes, avec leurs habits, leurs racines et leur visage d'écorce. On voit chaque villageois devenir un égaré sous nos yeux. La lanterne aspire la flamme de leurs bougies, la boule grossit, puis la flamme leur revient.
 - C3 phase II, le chef aux ramures entièrement redessiné : crâne de cerf, cape de feuilles, ronces nouées à la taille. À l'entrée, ses racines prennent les égarés un par un et les hissent autour de lui. Son fouet, ses racines et sa boule de ronces partent vraiment de sa main ou de celle d'un égaré.
+- Le Phare Noyé est désormais bâti avec les morceaux de l'Ancien de Rouille : ses étages tournent comme une horloge et la Sans-Fond serre la tour de ses bras.
+- Quand le Phare encaisse un coup, une pièce se déboîte et un tentacule la remet en place.
+- La Sans-Fond nage au-dessus de l'épave, un bras noué autour de chaque pièce qu'elle lance.

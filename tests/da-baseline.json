@@ -57,16 +57,16 @@
   "halo": 18
  },
  "ch2-silent-bells/42-p3-da.js": {
-  "halo": 20
- },
- "ch2-silent-bells/43-p3-da-game.js": {
-  "halo": 1
+  "halo": 14
  },
  "ch2-silent-bells/45-p3-form2-da.js": {
-  "halo": 12
+  "halo": 10
  },
  "ch2-silent-bells/47-p3-form2-logic.js": {
   "halo": 9
+ },
+ "ch2-silent-bells/49-p3-sorts.js": {
+  "halo": 2
  },
  "ch2-silent-bells/50-counters.js": {
   "halo": 1
