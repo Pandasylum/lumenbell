@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapitre IV · /*TITRE*/ · avant / après</title>
+<style>/*FONTS*/
+:root{--bg:#081226;--line:#24466f;--tx:#eaf3f2;--mut:#9dbccb;--acc:#9fd2f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:14px;max-width:1500px;margin-inline:auto}
+h1{font:600 21px/1.25 Cinzel,"Alegreya Sans",serif;margin:0 0 4px;text-wrap:balance}p{color:var(--mut);margin:4px 0 8px;max-width:75ch}
+#vues{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:1000px){#vues.deux{grid-template-columns:1fr 1fr}}
+figure{margin:0}figure[hidden]{display:none}figcaption{font-size:14px;color:var(--mut);padding:2px 0}canvas{display:block;width:100%;background:#050b18;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+button{background:#0f2342;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px}button.on{background:#1f4f7c;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tl{height:22px;cursor:pointer;display:flex;align-items:center}#tl div{height:4px;background:#17325a;width:100%}#tl i{display:block;height:100%;background:var(--acc);width:0}
+#mes{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:4px 14px 4px 0;text-align:left;font-weight:400}th{color:var(--mut)}
+</style></head><body>
+<h1>Chapitre IV · /*TITRE*/</h1><p>/*INTRO*/</p>
+<div class="bar"><button data-m="deux" class="on">Avant et après</button><button data-m="ap">Après seul</button><button data-m="av">Avant seul</button><button data-f="tel" class="on">Téléphone</button><button data-f="large">16:9</button><button id="pause">Pause</button><button id="lent">Ralenti</button><button id="boucle">Plan en boucle</button></div>
+<div id="vues" class="deux"><figure id="fav"><figcaption>Avant (planche validée)</figcaption><canvas id="cav"></canvas></figure><figure id="fap"><figcaption>Après</figcaption><canvas id="cap"></canvas></figure></div>
+<div id="tl"><div><i></i></div></div>
+<div class="bar" id="plans"></div>
+<div id="mes">/*MESURES*/</div><div class="bar"><button id="mesure">Mesurer sur cet appareil</button><span id="res"></span></div>
+<script>/*JS*/</script>
+</body></html>

@@ -110,3 +110,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Contrôle de tous les sons : plus aucun son fabriqué ni repli (sauf la clochette du parfait), sources réelles, coupes, niveau face aux nouvelles musiques, bruitages décodés à 24 kHz · docs/decisions/2026-12-22-controle-sons.md
 - 2026-12-22 · Boss des menus : une ombre à moitié cachée, jamais le visage peint ; la tour du hub est un modèle commun, celles des combats peuvent différer · docs/decisions/2026-12-22-menus-boss-ombre.md
 - 2026-12-22 · Demi-tour dessiné du Veilleur au hub (2.5D, poses intermédiaires, commun `LB.watcherTour`) · docs/decisions/2026-12-22-veilleur-demi-tour.md
+- 2026-12-22 · C4 redessiné à la nouvelle DA : quatre planches validées, Scribe v2, Grand Blanc blessé à chaque rage, demi-tour en volume, sorts de la P3 v2 · docs/decisions/2026-12-22-c4-refonte-planches.md
