@@ -13,7 +13,7 @@ const BEL3=(()=>{
   const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{cumulus,nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}=KT,K=DK.T.p3;
   const X=LB.ailes.X+(LB.ailes.X%2),XL=-X,XR=W+X,XW=XR-XL,LU=[700,158,150],FY=362,NY=454,VP=[480,236],DY=DECK;
   let L=null;
-  LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(!L)return;for(const k in L){const v=L[k];(Array.isArray(v)?v:[v]).forEach(q=>{if(q&&q.e)LB.mem.zero(q.e);else if(q&&q.getContext)LB.mem.zero(q)})}L=null}});
+  LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(!L)return;for(const k in L){const v=L[k];(Array.isArray(v)?v:[v]).forEach(q=>{if(q&&q.e)LB.mem.zero(q.e);else if(q&&q.getContext)LB.mem.zero(q)})}L=IT=null}});
   const NUIT={ciel:[[0,'#080d29'],[.3,'#182050'],[.56,'#3d3870'],[.78,'#7d5887'],[.93,'#c1839a'],[1,'#dba0a0']],lune:{t:['#f0dfe6','#cfb0cd','#9b7ba6'],m:['rgba(146,112,158,.32)','rgba(132,98,150,.36)'],b:['rgba(255,244,250,.13)','rgba(120,88,142,.13)'],r:'rgba(255,248,255,.85)'},
     p1:{sh:'#6a5488',mid:'rgba(94,74,124,.6)',lit:'#a785ac',ns:'#8f82b8',nl:'#dcc6e0',nm:'rgba(150,134,190,.7)',rim:'rgba(255,236,246,.75)'},p2:{sh:'#38305f',mid:'rgba(52,42,86,.75)',lit:'#75609a',ns:'#5f5c98',nl:'#cbbfe4',nm:'rgba(110,104,166,.75)',rim:'rgba(246,230,250,.7)'},
     mer:[['#a583ae','#edcfd8','rgba(126,96,148,.5)'],['#7d659a','#d9b9d2','rgba(84,66,118,.55)'],['#544a80','#b7a0ca','rgba(52,44,88,.6)']],brume:'226,170,180'};
@@ -143,14 +143,17 @@ const BEL3=(()=>{
     poly(c,[[x-8,y-16],[x-4,y-62],[x+4,y-62],[x+8,y-16]],'#1d1730');poly(c,[[x+1,y-62],[x+4,y-62],[x+8,y-16],[x+3,y-16]],'#6d6490');[[-26,8.5],[-44,7]].forEach(([d,w])=>{rect(c,x-w,y+d,2*w,4,'#2a2342');rect(c,x+w*.2,y+d,w*.8,4,'#8b82ae')});
     poly(c,[[x-26,y-82],[x+26,y-82],[x+15,y-62],[x-15,y-62]],'#241c38');poly(c,[[x+6,y-82],[x+26,y-82],[x+15,y-62],[x+4,y-62]],'#4e466c');[-18,-9,0,9,18].forEach(d=>ligne(c,[[x+d*1.28,y-82],[x+d*.72,y-62]],'#120d20',2.4));rect(c,x-28,y-85,56,5,'#33294a');rect(c,x-28,y-85,56,1.5,'rgba(240,226,250,.6)');[-28,24].forEach(d=>poly(c,[[x+d,y-85],[x+d+2,y-94],[x+d+4,y-85]],'#33294a'));
     c.fillStyle='#171024';c.beginPath();c.ellipse(x,y-84,22,3.4,0,Math.PI,TAU);c.fill();[[-9,3],[1,4],[11,3]].forEach(([d,q])=>{c.fillStyle='#2c2136';c.beginPath();c.ellipse(x+d,y-86,6,q,0,0,TAU);c.fill()})}
-  function build(){LB.mem.use('c1-belfry');if(L)return L;L={};const k=LB.dpr,Q=K.recul;
-    L.ciel=bande(XL,0,XR,346,c=>ciel(c,NUIT),k);L.loin=bande(XL,196,XR,346,c=>loin(c,NUIT),k);
-    L.beff=bande(210,-82,588,430,beffroi,k*Q.s);L.sol=bande(XL,300,XR,540,terrasse,k);L.fan=bande(24,326,112,448,fanal,k);L.clo=spCloche();
+  let IT=null;   /* cuisson en cours (LB.prep) : build() la finit */
+  function build(){LB.mem.use('c1-belfry');if(L&&!IT)return L;for(const _ of IT||cuisson());IT=null}
+  function prepare(){if(!L)IT=cuisson();return IT||[][Symbol.iterator]()}
+  function* cuisson(){LB.mem.use('c1-belfry');L={};const k=LB.dpr,Q=K.recul;
+    yield;L.ciel=bande(XL,0,XR,346,c=>ciel(c,NUIT),k);yield;L.loin=bande(XL,196,XR,346,c=>loin(c,NUIT),k);
+    yield;L.beff=bande(210,-82,588,430,beffroi,k*Q.s);yield;L.sol=bande(XL,300,XR,540,terrasse,k);yield;L.fan=bande(24,326,112,448,fanal,k);yield;L.clo=spCloche();
     const nu=(col,lit,sh,s)=>LB.cacheLayer(340,110,q=>{cumulus(q,170,76,290,60,s,col,lit,sh,[420,-60]);q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,56,0,84,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,56,340,60)},{k:1.4});
-    L.nu=[nu('#3f3768','#a58ab4','rgba(24,20,60,.35)',3),nu('#54457a','#c9a6c0','rgba(24,20,60,.3)',8)];L.wisp=puff('226,228,252');L.mer=puff('236,200,220');
-    L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(500,262,280,480,290,640);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,24,.56)');c.fillStyle=v;c.fillRect(0,0,W,H)},{round:Math.floor,k:Math.max(.5,k/4)});
-    for(const n of ['lan','bra']){const S=K.sol[n];L[n]=nappe(dalles,S.x,DY+3,S.rx,S.ry,S.cols,{y0:FY,y1:NY})}
-    return L}
+    yield;L.nu=[nu('#3f3768','#a58ab4','rgba(24,20,60,.35)',3),nu('#54457a','#c9a6c0','rgba(24,20,60,.3)',8)];yield;L.wisp=puff('226,228,252');yield;L.mer=puff('236,200,220');
+    yield;L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(500,262,280,480,290,640);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,24,.56)');c.fillStyle=v;c.fillRect(0,0,W,H)},{round:Math.floor,k:Math.max(.5,k/4)});
+    for(const n of ['lan','bra']){yield;const S=K.sol[n];L[n]=nappe(dalles,S.x,DY+3,S.rx,S.ry,S.cols,{y0:FY,y1:NY})}
+    IT=null}
   /* ---- vie ---- */
   function sky(c,t){{const r=rnd(77);c.fillStyle='#f2f0ff';for(let i=0;i<K.stars.n;i++){const x=XL+r()*XW,y=r()*r()*170,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     if(!reduce){const S=K.shoot,n=Math.floor(t/S.every),u=(t-n*S.every)/S.dur;if(u<1){const r=rnd(11+n*7),x0=60+r()*360,y0=14+r()*70,e=1-(1-u)*(1-u),x=x0+170*e,y=y0+64*e,a=Math.sin(u*Math.PI);poly(c,[[x-60*a,y-22*a],[x,y-1.2],[x+2,y+1],[x-1,y+1.4]],'rgba(244,240,255,'+.85*a+')')}
@@ -198,7 +201,7 @@ const BEL3=(()=>{
       L.bas2=nappes(340,[[396,56,53,['#40376a','#8875ae','rgba(34,28,68,.4)']],[434,72,67,['#332b59','#6b5a94','rgba(26,20,54,.45)']],[480,92,79,['#262045','#51457a','rgba(18,14,40,.5)']],[546,124,97,['#181432','#3a315e','rgba(10,8,26,.5)']]])}
     pose(c,L.bas1);entre();pose(c,L.bas2)}
   /* pieces : les dessins du Clocher sans leurs calques, pour l'outro (88) et le tableau final (49), qui cuisent les leurs */
-  return{build,draw,fanal:fanalDevant,neige,vig,plans,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
+  return{build,prepare,draw,fanal:fanalDevant,neige,vig,plans,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}

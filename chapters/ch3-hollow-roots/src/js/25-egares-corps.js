@@ -52,14 +52,14 @@ function paves(d,W,R,L,n){const [x0,y0,x1,y1]=R;let a=1e9,b=1e9,c=-1,e=-1;for(le
   if(n<7&&A>PAV*2.4){const v=c-a>e-b,m=v?(a+c)>>1:(b+e)>>1,P=[],s=paves(d,W,v?[a,b,m,e]:[a,b,c,m],P,n+1)+paves(d,W,v?[m,b,c,e]:[a,m,c,e],P,n+1);if(s<A*.97){L.push(...P);return s}}L.push([a,b,c-a+1,e-b+1]);return A}
 /* brouillons de cuisson vidés tout de suite : ils ne retiennent aucune mémoire */
 const rendre=e=>{LB.mem.zero(e);LB.mem.zero(S2)};
-function cuit(key,box,fn,tout){LB.mem.use('c3-eg2');const kk=key+'|'+HZ+'|'+RES+(LT?'|'+LT:'')+(MI<0?'m':'');let s=M.get(kk);if(s!==undefined)return s;if(AM&&!tout&&performance.now()>AM){AR=true;return null}
+function cuit(key,box,fn,tout){LB.mem.use('c3-eg2');const kk=key+'|'+HZ+'|'+RES+(LT?'|'+LT:'')+(MI<0?'m':'');let s=M.get(kk);if(s!==undefined)return s;if(AM&&!tout&&performance.now()>AM){AR=true;return null}LB.prep.point();
   const e=document.createElement('canvas');e.width=Math.ceil(box[2]*RES);e.height=Math.ceil(box[3]*RES);const c=e.getContext('2d',{willReadFrequently:true});c.setTransform(RES,0,0,RES,-box[0]*RES,-box[1]*RES);fn(c);
   if(HZ){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba('+FOG+','+HZ+')';c.fillRect(0,0,e.width,e.height)}
   const W=e.width,H=e.height,d=new Uint32Array(c.getImageData(0,0,W,H).data.buffer);let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++){const q=y*W;for(let i=0;i<W;i++)if(d[q+i]>>>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y}}
   if(x1<0){rendre(e);M.set(kk,null);return null}
   const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);rendre(e);
   s={e:o,x:box[0]+x0/RES,y:box[1]+y0/RES,w:o.width/RES,h:o.height/RES,r:1/RES};{const L=[];paves(d,W,[x0,y0,x1,y1],L,0);if(L.length>1)s.p=L.map(q=>[q[0]-x0,q[1]-y0,q[2],q[3]]);}M.set(kk,s);return s}
-/* pas d'à-coup : deux pièces remises d'aplomb par image au plus ; en attendant son tour, la pièce garde sa lumière de repos */
+/* pas d'à-coup : deux pièces remises d'aplomb par image au plus ; en attendant son tour, la pièce garde sa lumière de repos (la préparation, LB.prep, ne cuit que celle-là) */
 let FT=-1,BN=0;
 /* cuisson d'avance (24 ms de pièces ne tombent plus dans une seule image) : EG.amorce(ms,fn) joue fn à blanc et ne cuit que pendant ms ; renvoie true quand il ne manque plus rien */
 let AM=0,AR=false,AC=null;
@@ -72,7 +72,7 @@ const dans=(P,Q)=>{for(let i=0;i<4;i++){const a=Q[i],b=Q[(i+1)&3],ex=b[0]-a[0],e
 const cache=(m,x,y,w,h)=>{const ax=m.a*x+m.c*y+m.e,ay=m.b*x+m.d*y+m.f,bx=m.a*w,by=m.b*w,cx=m.c*h,cy=m.d*h,P=[ax,ay,ax+bx,ay+by,ax+bx+cx,ay+by+cy,ax+cx,ay+cy];for(const Q of OC)if(dans(P,Q))return true;return false};
 const cacheL=(L,e)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of L){if(p[0]<a)a=p[0];if(p[0]>c)c=p[0];if(p[1]<b)b=p[1];if(p[1]>d)d=p[1]}return cache(G.getTransform(),a-e,b-e,c-a+2*e,d-b+2*e)};
 
-const pose=(key,box,fn)=>{let s;if(LT&&!M.has(key+'|'+HZ+'|'+RES+'|'+LT+(MI<0?'m':''))&&++BN>2){const z=LT;LT=0;s=cuit(key,box,fn);LT=z}else s=cuit(key,box,fn);if(!s)return;const oc=OC&&OC.length?G.getTransform():null;if(oc&&cache(oc,s.x,s.y,s.w,s.h))return;const r=s.r;if(oc&&s.w*s.h>2400){const CS=26,W=s.e.width,H=s.e.height,R=[];let vu=0,tot=0;
+const pose=(key,box,fn)=>{let s;if(LT&&!M.has(key+'|'+HZ+'|'+RES+'|'+LT+(MI<0?'m':''))&&(LB.prep.actif()||++BN>2)){const z=LT;LT=0;s=cuit(key,box,fn);LT=z}else s=cuit(key,box,fn);if(!s)return;const oc=OC&&OC.length?G.getTransform():null;if(oc&&cache(oc,s.x,s.y,s.w,s.h))return;const r=s.r;if(oc&&s.w*s.h>2400){const CS=26,W=s.e.width,H=s.e.height,R=[];let vu=0,tot=0;
       for(const q of s.p||[[0,0,W,H]]){const mx_=Math.max(1,Math.round(q[2]*r/CS)),my=Math.max(1,Math.round(q[3]*r/CS));for(let j=0;j<my;j++){let run=null;for(let i=0;i<mx_;i++){const x0=q[0]+Math.floor(q[2]*i/mx_),x1=Math.min(q[0]+q[2],q[0]+Math.floor(q[2]*(i+1)/mx_)+1),y0=q[1]+Math.floor(q[3]*j/my),y1=Math.min(q[1]+q[3],q[1]+Math.floor(q[3]*(j+1)/my)+1);tot++;if(cache(oc,s.x+x0*r,s.y+y0*r,(x1-x0)*r,(y1-y0)*r)){run=null;continue}vu++;if(run)run[2]=x1-run[0];else R.push(run=[x0,y0,x1-x0,y1-y0])}}}
       if(vu===0)return;if((tot-vu)*CS*CS/r/r>(R.length-(s.p?s.p.length:1))*PAV*1.2){for(const q of R)G.drawImage(s.e,q[0],q[1],q[2],q[3],s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r);return}}
   if(!s.p){G.drawImage(s.e,s.x,s.y,s.w,s.h);return}for(const q of s.p)if(!oc||!cache(oc,s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r))G.drawImage(s.e,q[0],q[1],q[2],q[3],s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r)};
@@ -304,7 +304,7 @@ function mainW(i,o,t){const s=SL[i].s*SZ[i]*.9,q=sq(i,o,t),d=dirM(q.en,q.hn);ret
 const dirM=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[x/l,y/l]};
 /* ---- retard des tissus, racines et tête : ressorts, un jeu par égaré dessiné ---- */
 const RS=new Map();
-function ress(id,t,q){let s=RS.get(id);const X=q.P[0]+q.an*-90,Y=q.H[0],Z=q.hn[1];if(!s||t<s.t-.001||t-s.t>.4){s={t,x:X,y:Y,z:Z,a:0,va:0,b:0,vb:0,m:0,vm:0,vx:0};RS.set(id,s);return s}
+function ress(id,t,q){let s=RS.get(id);const X=q.P[0]+q.an*-90,Y=q.H[0],Z=q.hn[1];if(!s||t<s.t-.001||t-s.t>.4){s={t,x:X,y:Y,z:Z,a:0,va:0,b:0,vb:0,m:0,vm:0,vx:0};if(!LB.prep.actif())RS.set(id,s);return s}
   let dt=t-s.t;if(dt<=0)return s;const vx=(X-s.x)/dt,vy=(Y-s.y)/dt,vz=(Z-s.z)/dt;s.x=X;s.y=Y;s.z=Z;s.t=t;const n=Math.ceil(dt/.017),h=dt/n;
   for(let i=0;i<n;i++){s.va+=(-s.a*62-s.va*7.5-cl(vx,-400,400)*2.6)*h;s.a+=s.va*h;s.vb+=(-s.b*95-s.vb*9-cl(vy,-500,500)*.055)*h;s.b+=s.vb*h;s.vm+=(-s.m*80-s.vm*8-cl(vz,-600,600)*.02)*h;s.m+=s.vm*h}
   s.a=cl(s.a,-26,26);s.b=cl(s.b,-.34,.34);s.m=cl(s.m,-.5,.5);return s}
@@ -316,7 +316,7 @@ const partL=(L,u)=>L.slice(0,Math.max(3,Math.round(u*(L.length-1))+1));
 function lambeaux(c,L,wf,P,ph,t,f,sx){if(OC&&OC.length&&cacheL([L[L.length-1]],34))return;const n=L.length,a=L[n-2],b=L[n-1],d=dirM(a,b),w=wf(1),nx=-d[1],ny=d[0];c.fillStyle=mx(P[f?1:2]);c.beginPath();const K=[-1,-.45,.1,.62,1],Q=K.map((q,i)=>[b[0]+nx*q*(q<0?-w[0]:w[0])*(q<0?-1:1),b[1]+ny*q*w[0]]);
   c.moveTo(Q[0][0]-d[0]*3,Q[0][1]-d[1]*3);for(let i=0;i<4;i++){const l=[10,15,8,13][i],m=[mix(Q[i][0],Q[i+1][0],.5)+d[0]*l*.55+sx*.3,mix(Q[i][1],Q[i+1][1],.5)+d[1]*l*.55+l*.5+Math.sin(t*2+ph+i)*1.2];c.lineTo(Q[i][0],Q[i][1]);c.lineTo(m[0],m[1])}c.lineTo(Q[4][0],Q[4][1]);c.lineTo(Q[4][0]-d[0]*3,Q[4][1]-d[1]*3);c.closePath();c.fill()}
 const res=new Map();
-function finesse(id,o){const m=G.getTransform(),mx0=LB.lowMem?1.5:2.6;let r=Math.min(mx0,o.res||Math.hypot(m.a,m.b)),p=res.get(id);if(p&&r<=p*1.12&&r>=p*.55)return p;r=Math.min(mx0,Math.ceil(r*4)/4);res.set(id,r);return r}
+function finesse(id,o){const m=G.getTransform(),mx0=LB.lowMem?1.5:2.6;let r=Math.min(mx0,o.res||Math.hypot(m.a,m.b)),p=res.get(id);if(p&&r<=p*1.12&&r>=p*.55)return p;r=Math.min(mx0,Math.ceil(r*4)/4);if(!LB.prep.actif())res.set(id,r);return r}
 /* point d'attache dans le dos, à la ceinture, dans le repère de la figure (miroir compris) */
 function ceinture(o,t){const k=o.k%9,q=sq(k,o,t==null?o.t:t),D=N9[k],p=q.L([25*D.w,D.taille-2]);return[o.mir?-p[0]:p[0],p[1]]}
 /* o.mir : tourné vers la droite, la lune reste à droite ; o.anc : l'origine est la ceinture (ceinture()) au lieu du sol */
@@ -344,7 +344,7 @@ function hatM(q,k,mo,hr){const hs=1.17*N9[k].tete*mix(.8,1,q.ma),w=sm((mo-HT[0])
 function coiffeV(c,q,k,mo,hr,o,D){if(!o.hk||!EG.coiffe)return;const mou=k%3!==2;if(mo>=(mou?.74:HT[1]))return;const h=hatM(q,k,mo,hr);let x=h[0],y=h[1],a=h[2],sx=1,sy=1;
   if(mou){const w=sm((mo-HT[0]-.03)/.24),f=sm((mo-.46)/.28),n=rot([13,2],q.an),b=hatM(q,k,0,hr);x=mix(b[0],q.N[0]+n[0],w);y=mix(b[1],q.N[1]+n[1],w)-5*Math.sin(Math.PI*w);a=mix(b[2],q.an+1.02,w);sx=mix(1,.86,w)*(1-.6*f);sy=mix(1,.62,w)*(1-.45*f)}
   c.save();c.translate(x,y);c.rotate(a);c.scale(o.hk*sx,o.hk*sy);if(o.hM)o.hM.m=c.getTransform();else EG.coiffe(k,D.drap);c.restore()}
-function corps(o){G=X;if(o.t!==FT){FT=o.t;BN=0}const k=o.k%9,id=o.id==null?'p'+k:o.id;RES=finesse(id,o);const D=N9[k],P=DRAP[D.drap],SK=PEAU[D.peau],t=o.t,rg=o.rage||0,b=o.beat||0,mo=o.mo==null?1:o.mo,q=sq(k,o,t),s=ress(id,t,q),c=G,ma=q.ma,
+function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,id=o.id==null?'p'+k:o.id;RES=finesse(id,o);const D=N9[k],P=DRAP[D.drap],SK=PEAU[D.peau],t=o.t,rg=o.rage||0,b=o.beat||0,mo=o.mo==null?1:o.mo,q=sq(k,o,t),s=ress(id,t,q),c=G,ma=q.ma,
     pousse=(a,z)=>Math.max(.001,sm((mo-a)/(z-a))),gPl=pousse(.34,.66),gPlaie=pousse(.46,.72),gTet=pousse(.2,.62),spk=o.spk==null?1:o.spk,lie=o.lie||0,L=q.L;
   const bat=.6+.4*b,vent=s.a;
   /* son propre buste et sa tête cachent aussi le pied des racines, l'épaule et le bras du fond */

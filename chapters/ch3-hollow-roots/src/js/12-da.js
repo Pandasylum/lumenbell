@@ -20,7 +20,8 @@ const DEC=(()=>{
   const CL_P=new Path2D('M-24 14Q-34 40 -40 72Q-46 90 -62 102H62Q46 90 40 72Q34 40 24 14Q0 4 -24 14Z'),CL_O=new Path2D('M-62 14H-18Q-30 60 -34 104H-62Z');
   const BL=DEC_T.vie.cloche,BS={th:0,w:0,t:null,hit:-9},BRG={ages:null,ts:0};
   const ringAng=a=>{let s=0;for(const u of a)if(u>0)s+=BL.amp*Math.exp(-u*BL.decay)*Math.sin(u*BL.om);return s};
-  function bell2(c,t){const V=DEC_T.vie.bell,live=BRG.ages&&performance.now()-BRG.ts<120,ag=live?BRG.ages:[],p=TP(TX,-152),
+  function bell2(c,t){if(LB.prep.actif())return;   /* préparation : son battant garde son élan */
+    const V=DEC_T.vie.bell,live=BRG.ages&&performance.now()-BRG.ts<120,ag=live?BRG.ages:[],p=TP(TX,-152),
       ang=tt=>Math.sin(tt*V[0])*V[1]+Math.sin(tt*V[2]+1)*V[3]+(live?ringAng(ag.map(u=>u+tt-t)):0),a=ang(t);
     if(BS.t==null||t<BS.t||t-BS.t>.25){BS.th=a;BS.w=0;BS.t=t}
     for(let n=Math.ceil((t-BS.t)/BL.dt);n>0;n--){const t1=BS.t+BL.dt,a1=ang(t1),da=(ang(t1+.002)-a1)/.002;BS.w+=(-BL.g*BS.th-BL.damp*BS.w)*BL.dt;BS.th+=BS.w*BL.dt;
@@ -40,7 +41,7 @@ const DEC=(()=>{
     c.restore();
     /* sonnerie : ondes fines autour de la cloche seulement */
     for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1){c.strokeStyle='rgba(226,220,160,'+(.7*(1-q))+')';c.lineWidth=1.2;c.beginPath();c.ellipse(p[0],p[1]+BL.dy+12,22+q*40,30+q*50,0,0,6.2832);c.stroke()}}}
-  return{bell2,draw:(c,t,o)=>DV.draw(c,t,o),front:c=>DV.front(c),warm,ringBell:a=>{BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP};
+  return{bell2,draw:(c,t,o)=>DV.draw(c,t,o),front:c=>DV.front(c),warm,ringBell:a=>{if(LB.prep.actif())return;BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
 /* ---------- la branche maîtresse du grand arbre (contre de décor, principe du creuset du C1 ; planche validée docs/planches/c3-contres.html v3, 13 déc. 2026) ----------

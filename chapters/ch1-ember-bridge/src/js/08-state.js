@@ -79,6 +79,6 @@ function showEnd(){
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
   go:win?(G.p2?_('Start Phase II','Lancer la phase II'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
-  LB.card.show(win?o:deathCard(o));
+  LB.card.show(win?o:deathCard(o));if(win&&G.p2)LB.prep.lance('p2',[()=>COLOSSE.prepare(2),FDN.prepare]);   /* la Fonderie se cuit sous la carte */
 }
 

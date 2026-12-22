@@ -243,14 +243,21 @@ const COLOSSE=(()=>{
   function epine(c){pc(c,'M-12 3C-4 -6 6 -18 17 -27C16 -14 14 -4 12 5C4 8 -6 8 -12 3Z',CO[1],[['M-12 3C-4 -6 6 -18 17 -27C10 -15 4 -5 0 5Z',CO[2]]],{ao:0,mat:0,e:1.2,ar:'rgba(255,230,206,.6)'})}
   function lame(c){fer(c,'M-10 -7C2 -12 6 -22 12 -34C24 -26 44 -14 66 0C44 14 26 24 14 32C10 20 2 11 -10 7Z',FE.n,[['M12 -34C24 -26 44 -14 66 0L4 0C10 -10 12 -20 12 -34Z',FE.n[2]],['M12 -34C24 -26 44 -14 66 0L52 -2C38 -12 24 -20 13 -24Z',FE.n[3]]],{ao:4,e:1.8});feu(c,'M2 0L42 0M20 -12L28 0M18 11L25 0',1.8,1)}
   /* ---- calques en cache ---- */
-  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu'],free:()=>{SP=null;for(const k in AIL)delete AIL[k]}});
+  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu'],free:()=>{SP=AV=null;for(const k in AIL)delete AIL[k]}});
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
   function bake(box,fn,k){const R=SP.R*(k||1),e=mk(box[2]*R,box[3]*R),x=teinte(e.getContext('2d')),K0=K;K=R;x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);K=K0;return{e,box}}
   function liser(b,col,d){const y=mk(b.e.width,b.e.height),x=y.getContext('2d'),R=SP.R;x.drawImage(b.e,0,0);x.globalCompositeOperation='destination-out';x.drawImage(b.e,d[0]*R,d[1]*R);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,y.width,y.height);const c=b.e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(y,0,0);y.width=y.height=0;return b}
   function braise(b,fn,ajuste){const R=b.e.width/b.box[2],e=mk(b.e.width,b.e.height),x=e.getContext('2d'),K0=K;K=R;x.setTransform(R,0,0,R,-b.box[0]*R,-b.box[1]*R);fn(x);K=K0;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(b.e,0,0);return{e,box:b.box}}
   const oubli=()=>{SP=null;for(const k in AIL)delete AIL[k]};
   /* changement de phase : les pièces sont recuites dans la lumière du lieu */
-  function accord(){const n=R?3:Q?2:1;if(n!==PH){PH=n;TN=new Map();LIS.d=ACC[n].d;oubli()}}
+  function accord(){const n=R?3:Q?2:1;if(n===PH)return;const A=AV;AV=null;oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A&&A.n===n){({SP,TN,LUX}=A);for(const _ of A.it);}}
+  /* jeu de la phase qui vient, cuit pièce par pièce pendant la carte de victoire (LB.prep) ; accord() l'adopte et finit ce qui manque.
+     Il a ses propres SP, PH, TN et LUX, échangés avec ceux de la phase à l'écran le temps d'une étape. */
+  let AV=null;
+  const echange=A=>{[SP,A.SP]=[A.SP,SP];[PH,A.n]=[A.n,PH];[TN,A.TN]=[A.TN,TN];[LUX,A.LUX]=[A.LUX,LUX]};
+  function* prepare(n){if(n===PH)return;const vus=new Set();if(SP)for(const k in SP)[].concat(SP[k]).forEach((q,i)=>{if(q&&q.e&&LIS.S.has(q.e))vus.add(k+i)});
+    const A=AV={n,SP:null,TN:new Map(),LUX:[-.72,-.7],it:cuisson(vus)};
+    for(let fini=false;!fini;){echange(A);try{fini=A.it.next().done}finally{echange(A)}yield;if(AV!==A)return}}
   /* nappe de lumière : le haut et le bas des pièces debout prennent la couleur du lieu */
   const DEBOUT=['han','bas','ven','poi','poi_','tet','tetB','paulL','paulR','paulRB','cui','tib','pie','chv','gen','pag','tasF','tasN','eca','lam'];
   function nappe(){const N=ACC[PH].nap,un=b=>{if(!b)return;if(Array.isArray(b)){b.forEach(un);return}const c=b.e.getContext('2d'),w=b.e.width,h=b.e.height;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';const a=c.createLinearGradient(0,0,0,h),z=N[0].replace(/[\d.]+\)$/,'0)'),y=N[1].replace(/[\d.]+\)$/,'0)');a.addColorStop(0,N[0]);a.addColorStop(.42,z);a.addColorStop(.5,y);a.addColorStop(1,N[1]);DF.set.call(c,a);c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'};DEBOUT.forEach(k=>un(SP[k]));
@@ -259,35 +266,38 @@ const COLOSSE=(()=>{
     pose(SP.poi,-44,-212,74,46,.72);pose(SP.poi,62,-232,58,30,.5);pose(SP.ven,0,-190,80,34,.7);
     SP.cui.forEach((b,i)=>{pose(b,2,-22,46,34,i?.72:.6);if(i)pose(b,0,20,60,80,.28)});SP.tib.forEach((b,i)=>{pose(b,0,-12,30,18,.55);if(i)pose(b,0,20,50,70,.25)});
     SP.br1.forEach((b,i)=>{pose(b,0,0,42,40,.6);if(i)pose(b,40,0,80,50,.25)});SP.pie.forEach(b=>pose(b,2,-8,26,14,.45))}
-  function build(){LB.mem.use('c1-colosse');const R=Math.min(3,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=R;const two=f=>[f(0),f(1)];
-    SP.cui=two(f=>bake([-44,-36,84,110],x=>cuisse(x,f?TP.f:TP.n)));SP.tib=two(f=>bake([-26,-22,60,82],x=>tibia(x,f?TP.f:TP.n,f?FE.f:FE.n)));SP.gen=two(f=>bake([-50,-24,70,48],x=>genou(x,f?TP.f:TP.n,f?FE.f:FE.n)));SP.pie=two(f=>bake([-64,-22,112,58],x=>pied(x,f?TP.f:TP.n,f?FE.f:FE.n)));SP.chv=two(f=>bake([-28,-24,58,56],x=>cheville(x,f)));
-    SP.bas=bake([-60,-160,122,60],bassin);SP.han=bake([-54,-150,108,62],hanches);SP.tasF=bake([-24,-8,48,58],x=>tassette(x,36,46,CU.f,-1));SP.tasN=bake([-28,-8,56,64],x=>tassette(x,44,50,CU.n,1));SP.pag=bake([-22,-10,42,66],pagne);
-    SP.ven=bake([-68,-196,148,82],ventre);SP.poi=bake([-96,-270,198,122],x=>{poitrine(x);cou(x)});SP.foy=bake([-76,-254,106,104],foyer);
-    SP.paulR=bake([32,-272,142,86],paulR);SP.paulL=bake([-146,-262,110,72],paulL);SP.corL=bake([-124,-326,84,84],corneL);
-    SP.tet=bake([-94,-336,174,144],x=>tete(x));SP.tetB=bake([-94,-336,174,144],x=>tete(x,true));SP.mac=bake([-92,-232,84,60],machoire);
-    LUX=[.12,.99];SP.br1=two(f=>bake([-32,-38,122,76],x=>bras1(x,f)));SP.br2=two(f=>bake([-26,-32,108,64],x=>bras2(x,f)));SP.cou=two(f=>bake([-22,-24,74,48],x=>coude(x,f)));
-    SP.poi_=two(f=>bake([-16,-28,56,58],x=>poing(x,f)));SP.pau=two(f=>bake([-16,-26,50,52],x=>paume(x,f)));SP.p1=two(f=>bake([-9,-11,32,22],x=>ph1(x,f)));SP.p2=two(f=>bake([-9,-10,46,20],x=>ph2(x,f)));LUX=[-.72,-.7];
-    const RM='rgba(255,170,104,.9)';SP.ham=liser(bake([-HL-16,-58,HL+70,116],marteau),RM,[2,2]);SP.balP=bake([-52,-52,104,104],bouleP);SP.balC=liser(bake([-30,-30,60,60],bouleC),RM,[1.6,.8]);SP.balF=bake([-30,-30,60,60],bouleF);SP.mai=[1,0].map(p=>bake([-14,-12,28,24],x=>maillon(x,p)));SP.cro=bake([-24,-8,46,52],crochet);
-    LUX=[-.25,-.97];SP.eca=[1,.6].map(k=>bake([-32,-32,66,64],ecaille,k));SP.epi=bake([-18,-32,40,44],epine);SP.lam=bake([-16,-42,90,82],lame);LUX=[-.72,-.7];
+  const build=()=>{for(const _ of cuisson());};
+  /* vus : pièces dont le liseré sert (relevées sur la phase d'avant), cuit d'avance lui aussi */
+  function* cuisson(vus){LB.mem.use('c1-colosse');const R=Math.min(3,1.1*Math.max(1,typeof dpr==='number'?dpr:1));SP={R};K=R;const two=f=>[f(0),f(1)];
+    yield;SP.cui=two(f=>bake([-44,-36,84,110],x=>cuisse(x,f?TP.f:TP.n)));yield;SP.tib=two(f=>bake([-26,-22,60,82],x=>tibia(x,f?TP.f:TP.n,f?FE.f:FE.n)));yield;SP.gen=two(f=>bake([-50,-24,70,48],x=>genou(x,f?TP.f:TP.n,f?FE.f:FE.n)));yield;SP.pie=two(f=>bake([-64,-22,112,58],x=>pied(x,f?TP.f:TP.n,f?FE.f:FE.n)));yield;SP.chv=two(f=>bake([-28,-24,58,56],x=>cheville(x,f)));
+    yield;SP.bas=bake([-60,-160,122,60],bassin);yield;SP.han=bake([-54,-150,108,62],hanches);yield;SP.tasF=bake([-24,-8,48,58],x=>tassette(x,36,46,CU.f,-1));yield;SP.tasN=bake([-28,-8,56,64],x=>tassette(x,44,50,CU.n,1));yield;SP.pag=bake([-22,-10,42,66],pagne);
+    yield;SP.ven=bake([-68,-196,148,82],ventre);yield;SP.poi=bake([-96,-270,198,122],x=>{poitrine(x);cou(x)});yield;SP.foy=bake([-76,-254,106,104],foyer);
+    yield;SP.paulR=bake([32,-272,142,86],paulR);yield;SP.paulL=bake([-146,-262,110,72],paulL);yield;SP.corL=bake([-124,-326,84,84],corneL);
+    yield;SP.tet=bake([-94,-336,174,144],x=>tete(x));yield;SP.tetB=bake([-94,-336,174,144],x=>tete(x,true));yield;SP.mac=bake([-92,-232,84,60],machoire);
+    LUX=[.12,.99];yield;SP.br1=two(f=>bake([-32,-38,122,76],x=>bras1(x,f)));yield;SP.br2=two(f=>bake([-26,-32,108,64],x=>bras2(x,f)));yield;SP.cou=two(f=>bake([-22,-24,74,48],x=>coude(x,f)));
+    yield;SP.poi_=two(f=>bake([-16,-28,56,58],x=>poing(x,f)));yield;SP.pau=two(f=>bake([-16,-26,50,52],x=>paume(x,f)));yield;SP.p1=two(f=>bake([-9,-11,32,22],x=>ph1(x,f)));yield;SP.p2=two(f=>bake([-9,-10,46,20],x=>ph2(x,f)));LUX=[-.72,-.7];
+    const RM='rgba(255,170,104,.9)';yield;SP.ham=liser(bake([-HL-16,-58,HL+70,116],marteau),RM,[2,2]);yield;SP.balP=bake([-52,-52,104,104],bouleP);yield;SP.balC=liser(bake([-30,-30,60,60],bouleC),RM,[1.6,.8]);yield;SP.balF=bake([-30,-30,60,60],bouleF);yield;SP.mai=[1,0].map(p=>bake([-14,-12,28,24],x=>maillon(x,p)));yield;SP.cro=bake([-24,-8,46,52],crochet);
+    LUX=[-.25,-.97];yield;SP.eca=[1,.6].map(k=>bake([-32,-32,66,64],ecaille,k));yield;SP.epi=bake([-18,-32,40,44],epine);yield;SP.lam=bake([-16,-42,90,82],lame);LUX=[-.72,-.7];
     /* enclume brisée (phase III) et le morceau arraché */
     const BEC='M116 -276L112 -260L122 -248L110 -236L122 -222L116 -196L190 -196L190 -280Z',CA='M116 -268L112 -260L122 -248L110 -236L122 -222L118 -204';
-    SP.paulRB=bake([32,-272,142,86],x=>{paulR(x);x.save();x.globalCompositeOperation='destination-out';x.fill(P(BEC));x.restore();
+    yield;SP.paulRB=bake([32,-272,142,86],x=>{paulR(x);x.save();x.globalCompositeOperation='destination-out';x.fill(P(BEC));x.restore();
       /* tranche du fer arraché : épaisseur sombre, cœur encore rouge, bord dentelé ; deux fêlures filent dans la plaque, un rivet a sauté */
       x.save();x.globalCompositeOperation='source-atop';x.fillStyle='#1c0a16';x.fill(P('M117 -270L108 -262L117 -249L104 -237L116 -223L112 -203L124 -200L128 -270Z'));x.fillStyle='#7c1f16';x.fill(P('M118 -270L111 -261L120 -248L107.6 -236.6L119 -222.6L115 -203L124 -200L128 -270Z'));x.restore();
       feu(x,CA,2.8,1);feu(x,'M112 -249L101 -245L95 -251L84 -247M110 -236L99 -231L96 -222M104 -228L92 -219',1.9,1);
       x.fillStyle='rgba(8,0,18,.75)';x.beginPath();x.ellipse(82,-254.4,2.6,2.6,0,0,TAU);x.fill()});
     /* la corne arrachée, à part : elle tombe et roule */
-    SP.corT=liser(bake([4,-336,76,104],x=>{corne(x,COR_P,17.5,8);x.save();x.globalCompositeOperation='destination-in';x.fill(P('M20 -300L15 -284L23 -273L14 -262L21 -250L18 -240L90 -236V-340H20Z'));x.restore();feu(x,'M16 -282L22 -273L14.6 -262L20.6 -251',2.4,1)}),RM,[1.6,1.4]);
-    SP.paulRP=liser(bake([32,-272,142,86],x=>{paulR(x);x.save();x.globalCompositeOperation='destination-in';x.fill(P(BEC));x.restore();feu(x,CA,2.6,1)}),RM,[2,1]);
+    yield;SP.corT=liser(bake([4,-336,76,104],x=>{corne(x,COR_P,17.5,8);x.save();x.globalCompositeOperation='destination-in';x.fill(P('M20 -300L15 -284L23 -273L14 -262L21 -250L18 -240L90 -236V-340H20Z'));x.restore();feu(x,'M16 -282L22 -273L14.6 -262L20.6 -251',2.4,1)}),RM,[1.6,1.4]);
+    yield;SP.paulRP=liser(bake([32,-272,142,86],x=>{paulR(x);x.save();x.globalCompositeOperation='destination-in';x.fill(P(BEC));x.restore();feu(x,CA,2.6,1)}),RM,[2,1]);
     /* fissures : dans chaque pièce, l'opacité suit la blessure ou la rage */
     const f=(d,w)=>x=>feu(x,d,w||2.8,1);
-    SP.poiC=braise(SP.poi,f('M-31 -228L-52 -232L-66 -224L-86 -230M-15 -216L12 -228L34 -222L50 -236M-22 -186L4 -180L26 -188L48 -176M-32 -200L-52 -192L-66 -178'));SP.poiR=braise(SP.poi,f('M50 -236L66 -220L60 -204L84 -190M-66 -224L-76 -206L-70 -190M8 -180L14 -166'));
-    SP.venC=braise(SP.ven,f('M-26 -174L-34 -160L-24 -150L-32 -136M-24 -166L4 -160L12 -146M30 -174L40 -160L34 -146'));
-    SP.tetC=braise(SP.tet,f('M-48 -268L-44 -256L-52 -250L-46 -242M-70 -236L-68 -226L-74 -218M-30 -262L-22 -258L-14 -262',2.1));SP.tetBC=braise(SP.tetB,f('M-48 -268L-44 -256L-52 -250L-46 -242M-70 -236L-68 -226L-74 -218M-30 -262L-22 -258L-14 -262',2.1));
-    SP.paulRC=braise(SP.paulR,f('M58 -262L66 -250L60 -240L72 -226M112 -262L104 -250L114 -240'));SP.paulLC=braise(SP.paulL,f('M-66 -252L-74 -240L-66 -230L-76 -214M-96 -252L-102 -242'));
-    SP.cuiC=two(i=>braise(SP.cui[i],f('M-20 -14L-10 6L-20 22L-8 40L-14 58M-10 6L8 14')));SP.tibC=two(i=>braise(SP.tib[i],f('M10 -8L4 8L14 22L6 40')));SP.pieC=two(i=>braise(SP.pie[i],f('M4 -8L-6 4L2 14L-8 24')));
-    SP.br1C=two(i=>braise(SP.br1[i],f('M2 -10L18 2L30 -8L44 6L62 -2M18 2L14 16')));SP.br2C=two(i=>braise(SP.br2[i],f('M2 6L10 -4L18 6M34 -14L42 -2L36 10M52 -10L58 2L54 12',2.2)));
-    SP.glow=bake([-64,-64,128,128],x=>{const g=x.createRadialGradient(0,0,0,0,0,64);g.addColorStop(0,'rgba(255,150,60,1)');g.addColorStop(.35,'rgba(255,110,40,.4)');g.addColorStop(1,'rgba(255,90,30,0)');x.fillStyle=g;x.fillRect(-64,-64,128,128)},.5);nappe();muet();if(PH===3)SP.poi.muet=1;rogne()}
+    yield;SP.poiC=braise(SP.poi,f('M-31 -228L-52 -232L-66 -224L-86 -230M-15 -216L12 -228L34 -222L50 -236M-22 -186L4 -180L26 -188L48 -176M-32 -200L-52 -192L-66 -178'));yield;SP.poiR=braise(SP.poi,f('M50 -236L66 -220L60 -204L84 -190M-66 -224L-76 -206L-70 -190M8 -180L14 -166'));
+    yield;SP.venC=braise(SP.ven,f('M-26 -174L-34 -160L-24 -150L-32 -136M-24 -166L4 -160L12 -146M30 -174L40 -160L34 -146'));
+    yield;SP.tetC=braise(SP.tet,f('M-48 -268L-44 -256L-52 -250L-46 -242M-70 -236L-68 -226L-74 -218M-30 -262L-22 -258L-14 -262',2.1));yield;SP.tetBC=braise(SP.tetB,f('M-48 -268L-44 -256L-52 -250L-46 -242M-70 -236L-68 -226L-74 -218M-30 -262L-22 -258L-14 -262',2.1));
+    yield;SP.paulRC=braise(SP.paulR,f('M58 -262L66 -250L60 -240L72 -226M112 -262L104 -250L114 -240'));yield;SP.paulLC=braise(SP.paulL,f('M-66 -252L-74 -240L-66 -230L-76 -214M-96 -252L-102 -242'));
+    yield;SP.cuiC=two(i=>braise(SP.cui[i],f('M-20 -14L-10 6L-20 22L-8 40L-14 58M-10 6L8 14')));yield;SP.tibC=two(i=>braise(SP.tib[i],f('M10 -8L4 8L14 22L6 40')));yield;SP.pieC=two(i=>braise(SP.pie[i],f('M4 -8L-6 4L2 14L-8 24')));
+    yield;SP.br1C=two(i=>braise(SP.br1[i],f('M2 -10L18 2L30 -8L44 6L62 -2M18 2L14 16')));yield;SP.br2C=two(i=>braise(SP.br2[i],f('M2 6L10 -4L18 6M34 -14L42 -2L36 10M52 -10L58 2L54 12',2.2)));
+    yield;SP.glow=bake([-64,-64,128,128],x=>{const g=x.createRadialGradient(0,0,0,0,0,64);g.addColorStop(0,'rgba(255,150,60,1)');g.addColorStop(.35,'rgba(255,110,40,.4)');g.addColorStop(1,'rgba(255,90,30,0)');x.fillStyle=g;x.fillRect(-64,-64,128,128)},.5);yield;nappe();muet();if(PH===3)SP.poi.muet=1;rogne();
+    if(vus)for(const k in SP){let i=0;for(const q of [].concat(SP[k])){if(vus.has(k+i++)&&q.e&&!q.muet){yield;LIS.sil(q.e)}}}}
   /* pièces dont le liseré ne se voit jamais (cachées par leurs voisines) : pas rejouées */
   const MUET=['chv','mac','p20','han','pau','tasF','tasN','bas','p1','eca1','cou','ven','pag','cui0','tib0','br10'],muet=()=>MUET.forEach(k=>{const m=/^(\w+?)([01])$/.exec(k),q=SP[k]?SP[k]:m&&SP[m[1]][+m[2]];(Array.isArray(q)?q:[q]).forEach(z=>{z.muet=1})});
   /* marges vides retirées : boîtes serrées relevées une fois (ROG, millièmes de la boîte dessinée) ; même image, moins de pixels et de mémoire */
@@ -591,5 +601,5 @@ const COLOSSE=(()=>{
   function ombres(c,o,x0,y0,s,k){if(!(k>0))return;const as=Math.abs(s);c.save();c.fillStyle='rgba(8,4,22,'+OMB.doux[2]*k+')';c.beginPath();c.ellipse(x0,y0,OMB.doux[0]*as,OMB.doux[1],0,0,TAU);c.fill();
     [[OMB.F,o.fx,o.fl,o.fa],[OMB.N,o.nx,o.nl,o.na]].forEach(([d,x,l,a])=>{const lv=Math.min(1,Math.max(0,(l||0)/60)),q=OMB.al*k*(1-.7*lv);if(q<=.01)return;c.fillStyle='rgba(8,4,22,'+q+')';c.beginPath();c.ellipse(x0+(d[0]+(x||0)-Math.sin(a||0)*88)*s,y0+d[1]*as,d[2]*as*(1-.3*lv),OMB.ry,0,0,TAU);c.fill()});c.restore()}
   function marteauSeul(c){if(!SP)build();img(c,SP.ham)}
-  return{draw,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
+  return{draw,prepare,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
 })();

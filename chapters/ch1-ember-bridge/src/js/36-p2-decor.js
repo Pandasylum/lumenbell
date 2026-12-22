@@ -177,8 +177,11 @@ const FDN=(()=>{
       for(let i=0;i<bras;i++){c.save();c.rotate(i/bras*TAU);poly(c,[[-R*.075,-R*.1],[R*.075,-R*.1],[R*.115,-ri*.84],[-R*.115,-ri*.84]],col);poly(c,[[-R*.03,-R*.14],[R*.03,-R*.14],[R*.05,-ri*.8],[-R*.05,-ri*.8]],'rgba(8,3,20,.35)');c.restore()}c.beginPath();c.arc(0,0,R*.21,0,TAU);c.fill();c.strokeStyle='rgba(8,3,20,.4)';c.lineWidth=R*.03;c.beginPath();c.arc(0,0,ri*.92,0,TAU);c.stroke();c.beginPath();c.arc(0,0,R*.13,0,TAU);c.stroke()},{k})}
   const croute=s=>LB.cacheLayer(130,34,c=>{const r=rnd(s),n=9,p=[],q=[];for(let i=0;i<n;i++){const a=i/n*TAU,k=.74+r()*.3;p.push([65+Math.cos(a)*56*k,15+Math.sin(a)*10*k])}q.push(...p.map(e=>[e[0],e[1]+5]));poly(c,p.map(e=>[65+(e[0]-65)*1.06,18+(e[1]-15)*1.25+3]),'rgba(255,236,170,.75)');poly(c,q,'#7a2426');poly(c,p,'#3a1628');poly(c,[p[5],p[6],p[7],p[8],[65,14]],'#5e2a3a');ligne(c,[[65-30,12],[60,15],[74,11],[96,16]],'#ff8a3a',1.4);ligne(c,[[60,15],[66,22]],'#ff8a3a',1.2);ligne(c,p.slice(5).concat([p[0]]),'rgba(255,150,104,.6)',1.2)},{k:LB.dpr});
   let L=null;
-  LB.mem.set('c1-foundry-fond',{uses:['p2','menu'],free:()=>{if(L)for(const k in L)[].concat(L[k]).forEach(q=>LB.mem.zero(q.e||q));L=null}});
-  function build(){LB.mem.use('c1-foundry-fond');if(L)return L;const k=LB.dpr;L={fond:bande(XL_,0,XR_,476,fond,Math.min(k,1.5)),reb:bande(XL_,320,370,H,reb,k),av:bande(480,452,XR_,H,devant,k),cog:roue(16,124,96,8,5,'#170d2a',k*.7),rou:roue(14,72,54,6,5,'#4a2850',k*.8),cr:[3,5,8,12].map(croute),br:DK.puff('255,176,124'),cuve:[0,1].map(cuve),sta:LB.cacheLayer(40,110,stal,{k})};return L}
+  LB.mem.set('c1-foundry-fond',{uses:['p2','menu'],free:()=>{if(L)for(const k in L)[].concat(L[k]).forEach(q=>LB.mem.zero(q.e||q));L=IT=null}});
+  let IT=null;   /* cuisson en cours (LB.prep) : build() la finit */
+  function build(){LB.mem.use('c1-foundry-fond');if(L&&!IT)return L;for(const _ of IT||cuisson());return L}
+  function prepare(){if(!L)IT=cuisson();return IT||[][Symbol.iterator]()}
+  function* cuisson(){LB.mem.use('c1-foundry-fond');const k=LB.dpr;L={};L.fond=bande(XL_,0,XR_,476,fond,Math.min(k,1.5));yield;L.reb=bande(XL_,320,370,H,reb,k);yield;L.av=bande(480,452,XR_,H,devant,k);yield;L.cog=roue(16,124,96,8,5,'#170d2a',k*.7);yield;L.rou=roue(14,72,54,6,5,'#4a2850',k*.8);yield;L.cr=[3,5,8,12].map(croute);yield;L.br=DK.puff('255,176,124');yield;L.cuve=[0,1].map(cuve);yield;L.sta=LB.cacheLayer(40,110,stal,{k});IT=null}
   /* stalactite d'où tombe la goutte */
   function stal(c){poly(c,[[2,0],[38,0],[27,58],[20,104],[13,54]],'#1a1030');poly(c,[[13,54],[20,104],[21,20],[8,20]],'#53304f');poly(c,[[27,58],[20,104],[22,40]],'#0f081f');ligne(c,[[9,30],[13,54],[20,104]],'rgba(255,160,116,.6)',1.4)}
   /* creuset : cuve de fonte cerclée, bec, bain */
@@ -222,4 +225,4 @@ const FDN=(()=>{
   function dessus(){build();const t=reduce?0:Q.time,c=ctx;lave(t);
     if(Q.mode==='lake'&&Q.splash){c.save();c.beginPath();c.rect(QEDGE,QLAKE,W-QEDGE+X,H-QLAKE);c.clip();c.fillStyle='rgba(255,110,30,.7)';c.fillRect(QEDGE,QLAKE,W-QEDGE+X,H-QLAKE);c.restore()}
     pose(c,L.reb);fdRebordAnim(t);pose(c,L.av)}
-  return{back,dessus,fond,surf,cuve:(c,p)=>{build();c.drawImage(L.cuve[p?1:0],-104,-66,200,140)}}})();
+  return{prepare,back,dessus,fond,surf,cuve:(c,p)=>{build();c.drawImage(L.cuve[p?1:0],-104,-66,200,140)}}})();

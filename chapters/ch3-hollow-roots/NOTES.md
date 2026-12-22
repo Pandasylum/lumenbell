@@ -36,3 +36,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 22 déc. 2026 · Brume au pied de l’arche de branches
 `BRUME_ARCHE` (`38-p2-render.js`, rage 1 de la P2) : profondeur sous l’arche, rien sur la tête du chef. Décision `docs/decisions/2026-12-22-accessibilite.md`.
+
+## 22 déc. 2026 · Fluidité
+`phaseQuiVient` (`74-flow.js`) cuit la phase suivante pendant la carte (`LB.prep`). Les cerfs de la harde se cuisent un par image (`hardeIm`, `hardeVient`, `47-p3-sorts.js`). Le tas du chef (`RAM.tas`) reste le plus lourd du chapitre : tout ce qui l'allégerait encore se verrait.

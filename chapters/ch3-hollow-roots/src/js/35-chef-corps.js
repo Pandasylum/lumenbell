@@ -22,7 +22,7 @@ const RAM={};
     B(q,null,b,n,os?'rgba(60,84,78,.06)':'rgba(16,44,52,.09)',s+1,.5,w,w*.22);B(q,null,[b[0],b[1],b[2],b[3]*.7],n,'rgba(232,196,132,.08)',s+5,-.45,w*.9,w*.16);q.restore()}
   RAM.peint=peint;
   function bake(c,key,box,fn){LB.mem.use('c3-ch');const r=resOf(c),kk=key+'|'+r;let s=BK2.get(kk);
-    if(s===undefined){const e=document.createElement('canvas');e.width=Math.ceil(box[2]*r);e.height=Math.ceil(box[3]*r);const q=e.getContext('2d',{willReadFrequently:true});q.setTransform(r,0,0,r,-box[0]*r,-box[1]*r);q.lineCap=q.lineJoin='round';
+    if(s===undefined){LB.prep.point();const e=document.createElement('canvas');e.width=Math.ceil(box[2]*r);e.height=Math.ceil(box[3]*r);const q=e.getContext('2d',{willReadFrequently:true});q.setTransform(r,0,0,r,-box[0]*r,-box[1]*r);q.lineCap=q.lineJoin='round';
       fn(q);peint(q,key,box,box[2]*box[3]);const W=e.width,H=e.height,d=new Uint32Array(q.getImageData(0,0,W,H).data.buffer);let x0=W,y0=H,x1=-1,y1=-1;
       for(let y=0;y<H;y++){const k=y*W;for(let i=0;i<W;i++)if(d[k+i]>>>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;y1=y}}
       if(x1<0)s=null;else{if(x0===0||y0===0||x1===W-1||y1===H-1)console.warn('pce: cadre trop petit',key);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(e,-x0,-y0);

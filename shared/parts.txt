@@ -6,6 +6,7 @@ js/05-access.js
 js/08-lang.js
 js/09-mem.js
 js/10-loop.js
+js/11-prep.js
 js/12-audio.js
 js/14-quality.js
 js/16-hero.js

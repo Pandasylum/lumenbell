@@ -269,7 +269,8 @@ function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.
     X.restore()}
     if(F.perfect&&!F.dome){X.save();seveParfait(X,HXF+16+GUARD_FX.r*1.25,HYF-80,HYF+4,t-F.t0,(F.t0*10|0)+3);X.restore()}}
   }
-function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
+function drawHero(t){if(LB.prep.actif())return[HXF+60,HYF-200];   /* préparation : sa cape garde son élan */
+  const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
   const o=S.mode==='play'&&S.pl&&S.pl.deny>0?Object.assign({},p.o,{lanternCol:LB.watcherLanternCol(S.pl)}):p.o;   /* appui refusé : même retour qu'aux chapitres I et II */
   try{r=LB.drawWatcher(X,0,0,p.pose,t,o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
