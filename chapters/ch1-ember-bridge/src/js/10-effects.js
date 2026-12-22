@@ -10,7 +10,7 @@ const FX={sparksMax:1500}; /* plafond d'étincelles vivantes (burst, dust, qBurs
    boule : double crochet, les deux embrasements de la boule (instants en part de l'élan, largeur). rebond : accélération de la boule vers le visage. gueule : montée de la fissure du souffle enchaîné (s), gueuleK : sa taille ; boule.k : taille de l'embrasement (signaux accentués à la demande de Kevin). */
 const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},sol:{vie:[.5,.95],glisse:.15},
   coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],ruban:.62},fendu:{vie:.34,reste:1.3,sol:[[0,2,10,40,.75],[44,7,7,33,.84],[71,-3,9,26,.93],[118,5,8,19,1.02],[160,0,6,40,.75]]},sol2:{repos:.62,act:.85},ferme:{jet:.22,faille:.3},trainee:.12,
-  boule:{temps:[.28,.7],larg:.22,k:1.6},rebond:1.8,gueule:.28,gueuleK:1.7,
+  boule:{temps:[.3,.78],larg:.2,prend:.18,r:37,queue:.15,langues:[[-1.25,44,15],[1.25,44,15],[-.62,66,19],[.62,66,19],[0,88,23]],tour:{cx:-78,dy:36,rx:44,ry:38,a0:1.2,a1:10.2,monte:.2,fin:.78,haut:[BX-172,126],arc:14}},rebond:1.8,gueule:.28,gueuleK:1.7,
   or:['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],feu:['#ffe08a','#ff9a35','#d4501f','#8e2418']};
 /* ---------- Pauses habitées et temps forts (décision du 19 déc. 2026, planche docs/planches/c1-dynamique.html) : dessin seul, aucune durée de combat ----------
    Entre deux attaques le Colosse fait quelque chose de son arme ou de son corps, et tout s'éteint en glissant (lisse, s) dès qu'il annonce un coup.

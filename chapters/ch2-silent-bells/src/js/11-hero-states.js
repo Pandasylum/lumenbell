@@ -42,12 +42,11 @@ function plStep(dt){
   if(f3)fatStep(dt);
 }
 /* fatigue of the hold (phase III, decision of 6 Nov 2026): continuous time of the held gesture, back to 0 once released for more than FATIGUE.reset s; past
-   fatMax(difficulty) the dome bursts and the Watcher is out of breath (no block, no hold) for PHARE_DIFF.rest s, no HP lost. S.pl.stam only feeds the bar (1 = rested). */
+   fatMax(difficulty) the dome bursts and the Watcher is out of breath (no block, no hold) for PHARE_DIFF.rest s, no HP lost. No gauge: the dome warns by itself (domeWarn). */
 function fatStep(dt){const p=S.pl,F=S.fat||(S.fat={t:0,rel:0}),max=fatMax(vdk());
   if(S.holding&&S.held){F.t+=dt;F.rel=0}else{F.rel+=dt;if(F.rel>FATIGUE.reset)F.t=0}
   if(F.t>max){const rest=PD().rest;F.t=0;F.rel=0;p.s='recover';p.t=0;p.rd=rest;p.rk='broken';S.holding=false;S.domeT0=null;S.broken=gt+rest;S.domeBurst=gt;MUSIC.fx('foamBurst');
-    burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);play('shatter');say(_('Your guard is broken.','Ta garde est brisée.'))}
-  p.stam=clamp(1-F.t/max,0,1)}
+    burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);play('shatter');say(_('Your guard is broken.','Ta garde est brisée.'))}}
 /* the dome warns when the hold has reached FATIGUE.warn of the max */
 const domeWarn=()=>S.phase===3&&S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
 /* opacity 0..1 of the dome of the held guard: no dome for a tap (released before GUARD_FX.dome.delay; the tap draws the block, 18-hero-draw.js), then it fades in; none once released */

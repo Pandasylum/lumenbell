@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le hub en affiche</title>
+<style>
+*{box-sizing:border-box}html{background:#0c0f1c}body{margin:0;color:#e9e4d6;font:400 16px/1.5 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 12px;background:#12162a;position:sticky;top:0;z-index:2}
+.g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.g span{font-size:14px;opacity:.8;margin-right:4px}
+button{font:600 14px/1 system-ui,sans-serif;color:#cfc9ba;background:#1d2340;border:1px solid #343c63;border-radius:6px;min-height:40px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1a1420}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#05070f}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;opacity:.7}
+main{max-width:980px;margin:0 auto;padding:22px 16px 50px}h2{font-size:20px;line-height:1.25;margin:28px 0 8px}p{margin:0 0 10px;max-width:68ch}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+.t{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}td,th{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid #2a3150;font-weight:400}th{opacity:.75}
+</style></head><body>
+<div id="bar">
+<div class="g" id="aa"><button data-a="0">Avant</button><button data-a="1">Après</button></div>
+<div class="g" id="fo"><button data-t="1920x1080">PC</button><button data-t="2560x1080">Écran large</button><button data-t="1366x768">Portable</button><button data-t="915x412">Téléphone</button></div>
+<div class="g" id="fi"><span>Chapitres finis</span><button data-f="0">0</button><button data-f="1">1</button><button data-f="2">2</button><button data-f="3">3</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div></div>
+<main>
+<h2>Ce qui était en retard</h2>
+<ul>
+<li>PC : le même dessin que sur téléphone, seulement agrandi. Tout est centré et à la même taille, rien ne guide l'œil, et le Veilleur cache le milieu de la couronne.</li>
+<li>PC et téléphone : les nuages ont un liseré clair tout autour, comme des écailles. Au pont du Chapitre I, la lune n'éclaire que le bord tourné vers elle.</li>
+<li>PC et téléphone : bandes vides entre les rangs de nuages, et nuages au bas coupé net devant la lune.</li>
+<li>PC et téléphone : les coups de pinceau du ciel se voient comme des bâtons.</li>
+<li>Déjà au niveau : le Veilleur, les tours, le rempart, les boutons.</li>
+</ul>
+<h2>Ce qui change sur PC</h2>
+<ul>
+<li>Le Veilleur se tient à gauche, sur un rempart rompu, face à la couronne. Le titre est grand, seul tout en haut ; Hauts faits rejoint Tutoriel en bas à droite.</li>
+<li>La lune est immense derrière les tours et trace un chemin de lumière sur les nuages.</li>
+<li>La tour I est au premier plan, les autres s'éloignent en cercle. Même ordre, même modèle de tour, même point au centre.</li>
+<li>La lanterne chauffe les dalles et le muret ; tout le reste est à la lumière froide de la lune.</li>
+</ul>
+<p>Les mots, les cartes, les sons et le fonctionnement ne changent pas.</p>
+<h2>Sur téléphone, à part</h2>
+<p>La mise en page reste la même. Seuls les nuages et le ciel sont repeints.</p>
+<h2>Mesures</h2>
+<div class="t"><table><tr><th>Écran</th><th>Temps par image, avant puis après</th><th>Mémoire des calques, avant puis après</th></tr>
+<tr><td>PC 1920 × 1080, tour I en feu</td><td>29 puis 43 ms</td><td>27 puis 37 Mo</td></tr>
+<tr><td>PC 1920 × 1080, trois chapitres finis</td><td>17 puis 24 ms</td><td>26 puis 37 Mo</td></tr>
+<tr><td>Écran large 2560 × 1080, tour I en feu</td><td>30 puis 43 ms</td><td>34 puis 45 Mo</td></tr>
+<tr><td>Téléphone 915 × 412, tour I en feu</td><td>16 puis 15 ms</td><td>12,5 puis 13,4 Mo</td></tr></table></div>
+<p style="margin-top:10px">Mesuré sur un serveur sans carte graphique : seul l'écart compte. Pas mesuré sur un vrai PC ni sur le Redmi.</p>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={a:1,f:1,t:'1920x1080'},vue=$('#vue');let fr=null;
+const pln=()=>{try{return fr&&fr.contentWindow.PLN}catch(e){return null}};
+function maj(){for(const [s,k] of [['#aa','a'],['#fi','f'],['#fo','t']])document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===String(st[k])))}
+function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(W/w,Math.max(200,innerHeight-$('#bar').offsetHeight)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+async function ouvre(){const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0));try{const h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title='Hub';fr.allow='autoplay';fr.srcdoc=h.replace('<script>','<script>window.__avant='+(st.a?0:1)+';window.__fini='+st.f+'<\/script><script>');vue.append(fr);taille()}catch(x){$('#att').textContent='Erreur : '+x.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=pln();if(d.a){st.a=+d.a;p&&p.set(st.a)}else if(d.f){st.f=+d.f;p&&p.hub&&p.hub.etat(st.f)}else if(d.t){st.t=d.t;taille()}maj()});
+addEventListener('resize',taille);maj();taille();ouvre();
+</script></body></html>
