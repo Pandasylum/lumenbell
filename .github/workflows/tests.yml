@@ -75,6 +75,8 @@ jobs:
           name: jeu-apercu
           path: |
             site/index.html
+            site/fonts.css
+            site/sons.js
             site/ch1/index.html
             site/ch1/sounds/*.js
             site/ch2/index.html
