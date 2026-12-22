@@ -11,7 +11,7 @@ Mesures en téléphone paysage 915 × 412, densité 2, serveur sans carte graphi
 
 ## Cause des arrêts
 Les pièces des boss sont cuites sur la première image où elles se dessinent : C1 `build()` (26-boss-body.js), refait à chaque phase car la lumière change (`accord`) ; C3 `bake` du chef et des égarés ; C2 pièces de l'Ancien et du Phare. Seul le C3 P1 les cuit d'avance, une à une (`PREP`).
-Pas réduits cette fois. Les cuire d'avance sans changer l'image demande un cuiseur par chapitre, tranche par tranche, pendant la carte ou le ciné d'entrée, et de garder deux jeux de pièces un moment (mémoire des calques déjà au-dessus du budget) : lot dédié, à lancer si le Redmi montre l'arrêt. Le jeu ne perd pas de temps : l'arrêt n'avance pas l'horloge du combat.
+Pas réduits cette fois. Les cuire d'avance sans changer l'image demande un cuiseur par chapitre, tranche par tranche, pendant la carte ou le ciné d'entrée, et de garder deux jeux de pièces un moment (mémoire des calques déjà au-dessus du budget) : lot dédié, à lancer si le Redmi montre l'arrêt.
 
 ## Fait
 - C3 P3 : les 12 étoiles du ciel, croix de deux rectangles, sont tracées en un seul tracé (994 tracés par image au lieu de 1004, limite 1000). Seule différence : le point central de chaque étoile n'est plus mêlé deux fois (un pixel, à peine visible) ; image sinon identique.
