@@ -1288,13 +1288,13 @@ LB.drawOrb=(c,x,y,r,o)=>{
   else{c.save();c.strokeStyle='#c9a8ff';c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke();c.restore()}
   if(o.dash>0){c.save();c.globalAlpha*=o.dash;c.setLineDash([6,5]);c.lineDashOffset=-o.t*12;c.strokeStyle='#f4ecff';c.lineWidth=3;c.beginPath();c.arc(x,y,r+3,0,Math.PI*2);c.stroke();c.restore()}
 };
-LB.DOME_FX={r:136,delay:.12,fade:.15,fill:.12,line:1.6,lineA:.85,amber:'255,190,90'};
+LB.DOME_FX={r:136,delay:.12,fade:.15,fill:.12,line:1.6,lineA:.85,amber:'255,190,90',dal:{fill:.24,line:3.4,lineA:1}};
 LB.domeAlpha=t=>Math.max(0,Math.min(1,(t-LB.DOME_FX.delay)/LB.DOME_FX.fade));
 LB.drawDome=(c,x,y,o)=>{
-  const Z=LB.DOME_FX,warn=!!o.warn,ambre=LB.access.get('dalton')?LB.access.T.violetRgb:Z.amber,jx=warn?Math.sin(o.t*70)*2.2:0,jy=warn?Math.cos(o.t*83)*1.4:0;
+  const Z=LB.DOME_FX,warn=!!o.warn,dal=warn&&LB.access.get('dalton'),ambre=dal?LB.access.T.violetRgb:Z.amber,jx=warn?Math.sin(o.t*70)*2.2:0,jy=warn?Math.cos(o.t*83)*1.4:0;
   c.save();c.globalAlpha=o.a;
-  c.fillStyle=`rgba(127,214,255,${Z.fill})`;c.beginPath();c.arc(x+jx,y+jy,Z.r,Math.PI,0);c.fill();
-  c.strokeStyle=warn?`rgba(${ambre},${Z.lineA})`:`rgba(191,240,255,${Z.lineA})`;c.lineWidth=Z.line;c.stroke();c.restore();
+  c.fillStyle=dal?`rgba(${ambre},${Z.dal.fill})`:`rgba(127,214,255,${Z.fill})`;c.beginPath();c.arc(x+jx,y+jy,Z.r,Math.PI,0);c.fill();
+  c.strokeStyle=warn?`rgba(${ambre},${dal?Z.dal.lineA:Z.lineA})`:`rgba(191,240,255,${Z.lineA})`;c.lineWidth=dal?Z.dal.line:Z.line;c.stroke();c.restore();
 };
 LB.DOME_CRUSH=.8;
 LB.domeCrush=(c,x,y,r,u,o)=>{if(u<=0||u>=1)return;o=o||{};const col=o.col||'255,214,120',al=1-u;c.save();c.lineCap='round';
