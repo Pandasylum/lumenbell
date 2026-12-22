@@ -14,7 +14,6 @@
    tampon décodé est libéré. Fichier absent ou illisible : le groupe reste muet, rien ne casse. */
 LB.audio=(()=>{
   let ctx=null,master=null,sfx=null,mus=null,bg=false;
-  const nbs=new Map(); /* tampons de bruit blanc en cache, par durée (s) ; vidés si le contexte est recréé */
   const raw=new Map(),bufs=new Map(); /* fichiers son : nom -> données brutes ; nom -> AudioBuffer, false (illisible) ou null (décodage en cours), pour le contexte actuel */
   let gest=false; /* un vrai geste a eu lieu : le décodage peut commencer */
   /* groupes : nom -> liste de motifs (« nom » exact ou « préfixe* ») ; commun = motifs toujours gardés ; scène courante et scènes en avance = noms de groupes */
@@ -50,14 +49,14 @@ LB.audio=(()=>{
     }catch(e){try{sfx.disconnect()}catch(e2){}tch.forEach(n=>{try{n.disconnect()}catch(e2){}});tch=[]}
     sfx.connect(master);
   }
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{tone:0,noise:0,made:0,file:0,dec:0,free:0,pack:0}};
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
     const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden)bg=false; /* garde-fou : l'arrière-plan ne peut pas durer quand la page est visible (un événement de retour perdu bloquerait le son) */
-      if(ctx&&ctx.state==='closed'){ctx=null;nbs.clear();bufs.clear()}
+      if(ctx&&ctx.state==='closed'){ctx=null;bufs.clear()}
       if(!ctx){
         const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
         try{ctx=new C({latencyHint:'playback'})}catch(e){ctx=new C()}
@@ -70,50 +69,22 @@ LB.audio=(()=>{
   }
   /* off=true : le contexte est suspendu et reste coupé tant qu'on n'est pas revenu */
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
-  /* enveloppe par défaut = celle du Chapitre II ; o={atk,end,tail} pour une enveloppe plus ancienne (Chapitre I) */
-  function tone(f,dur,type,vol,dest,when,f2,o){
-    if(!ctx||(!dest&&!A.sound))return;
-    if(ctx.state!=='running')ensure();
-    try{
-      const t=when||ctx.currentTime,atk=o&&o.atk!=null?o.atk:.006,end=o&&o.end||.0005,tail=o&&o.tail!=null?o.tail:.05;
-      const os=ctx.createOscillator(),g=ctx.createGain();
-      os.type=type||'sine';os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+dur);
-      if(atk>0){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+atk)}else g.gain.setValueAtTime(vol,t);
-      g.gain.exponentialRampToValueAtTime(end,t+dur);
-      os.connect(g);g.connect(dest||sfx);os.start(t);os.stop(t+dur+tail);A.stat.tone++;
-    }catch(e){}
-  }
-  function noise(dur,vol,ft,ff,q,dest,when,ff2,o){
-    if(!ctx||(!dest&&!A.sound))return;
-    if(ctx.state!=='running')ensure();
-    try{
-      const t=when||ctx.currentTime,atk=o&&o.atk||0,end=o&&o.end||.0005;
-      const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
-      s.buffer=noiseBuf(1);s.loop=true;fl.type=ft;fl.frequency.setValueAtTime(ff,t);if(ff2)fl.frequency.exponentialRampToValueAtTime(ff2,t+dur);fl.Q.value=q||1;
-      if(atk>0){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+atk)}else g.gain.setValueAtTime(vol,t);
-      g.gain.exponentialRampToValueAtTime(end,t+dur);
-      s.connect(fl);fl.connect(g);g.connect(dest||sfx);s.start(t);s.stop(t+dur+.05);A.stat.noise++;
-    }catch(e){}
-  }
-  /* tampon de bruit blanc mono de dur secondes (un seul par durée, partagé par les bruitages et les musiques) ; null sans contexte */
-  function noiseBuf(dur){
-    if(!ctx)return null;
-    let b=nbs.get(dur);
-    if(!b){b=ctx.createBuffer(1,Math.round(ctx.sampleRate*dur),ctx.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nbs.set(dur,b)}
-    return b;
-  }
   /* fichiers son : base64 -> ArrayBuffer (une copie neuve à chaque décodage : decodeAudioData consomme son tampon) */
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
     const b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
   }
+  /* bruitages décodés à 24 kHz (musiques : à la fréquence de l'appareil) : ils n'ont rien au-dessus de 8 kHz (tools/son/fonte/), la mémoire est divisée par deux ; le navigateur
+     les relit à la bonne vitesse. Navigateur sans décodage hors ligne : fréquence de l'appareil, comme avant */
+  const BRUIT_HZ=24000;let off=null;
+  function decoder(n){if(n.startsWith('musique'))return ctx;if(off==null)try{off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,BRUIT_HZ)}catch(e){off=false}return off||ctx}
   /* décode un fichier une fois pour le contexte actuel ; échec (absent, illisible, navigateur sans mp3) : false, sans erreur */
   function decode(n){
     if(!ctx||!gest||bufs.has(n)||!raw.has(n)||!wanted(n))return;
     const c=ctx;bufs.set(n,null);
     /* la scène a pu changer pendant le décodage : le tampon n'est alors pas gardé */
     const done=b=>{if(c===ctx){if(b&&!wanted(n)){bufs.delete(n);A.stat.free++;return}bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
-    try{const r=c.decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
+    try{const r=decoder(n).decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
   }
   const decodeAll=()=>raw.forEach((d,n)=>decode(n));
   /* libère les tampons décodés qui ne sont plus voulus (un décodage en cours se jette à son arrivée), puis décode ce qui manque */
@@ -179,7 +150,7 @@ LB.audio=(()=>{
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
   window.addEventListener('blur',()=>{if(document.hidden)background(true)});window.addEventListener('focus',()=>{if(!document.hidden)background(false)});
   Object.assign(A,{
-    ensure,background,tone,noise,noiseBuf,play,add,prime,
+    ensure,background,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
     /* groupes : group(nom, motifs) déclare ; common(motifs) garde ; scene(courante, enAvance) charge ces groupes et libère les autres ; preload(groupes) charge en avance sans libérer ;
        groups() liste les groupes ; ungroup() revient au comportement d'avant (tout décodé) */

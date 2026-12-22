@@ -24,6 +24,14 @@ SFX_MASTER = .7
 # 21 déc. (Kevin : bruitages un peu plus forts face à la musique, « pas beaucoup ») : en jeu, le bus sfx de LB.setup est RELIEF fois le bus de CH,
 # qui reste la référence de calage des fichiers (fonte.py) : relancer la fonte ne défait pas le relief.
 RELIEF = 10 ** (1.5 / 20)
+# 22 déc. : les musiques à vrais instruments sont plus fortes que celles sur lesquelles les fichiers sont calés. REF_MUS = niveau de la musique de combat au calage
+# (fonte.py vise toujours ce niveau : aucun fichier à refaire) ; le bus sfx de chaque chapitre rattrape l'écart en plus du RELIEF (relief(ch)).
+REF_MUS = {'ch1': -25.6, 'ch2': -24.6, 'ch3': -26.6}
+HAUSSE = {'ch1': 2.7, 'ch2': 3.3, 'ch3': 2.7}  # dB
+
+
+def relief(ch):
+    return RELIEF * 10 ** (HAUSSE[ch] / 20)
 
 
 def usages(ch):
@@ -61,7 +69,7 @@ def main():
             if not m:
                 continue
             v = max(x[1] for x in u[n])
-            eff = m['lufs_tel'] + 20 * math.log10(v * SFX_MASTER * bus * RELIEF)
+            eff = m['lufs_tel'] + 20 * math.log10(v * SFX_MASTER * bus * relief(ch))
             fx = ', '.join(sorted({x[0] for x in u[n]}))[:60]
             L.append('| %s%s | %s | %s | %.2f | %.1f | %.1f | %+.1f | %d | %.2f | %.2f | %.2f |' % (
                 n, '' if fn == n else ' (%s)' % fn, famille(fn), fx, v, m['lufs_tel'], eff, eff - mref, m['cent'], m['hf'], m['ton'], m['queue']))

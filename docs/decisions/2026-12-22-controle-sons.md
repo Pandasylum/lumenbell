@@ -1,0 +1,13 @@
+# 22 déc. 2026 · Contrôle de tous les sons
+
+Demande de Kevin (22 déc., 1 h 23) : « check tout les sons, dans le thème, bien coupé et bien choisis du jeu. Vérifier que rien de synthétique ne joue encore. » Musiques non touchées (validées).
+
+Contrôle fait au spectrogramme et à l'enveloppe, sans oreille : le choix final se juge sur téléphone.
+
+- **Plus rien de fabriqué** : `LB.audio.tone` et `LB.audio.noise` retirés, repli synthétique des bruitages et ambiances de cinématique du Chapitre II aussi. Un fichier absent = silence, jamais un son de remplacement. Seule exception, voulue par Kevin : la clochette du parfait.
+- **Sources** : les bruitages dont l'enregistrement d'origine était lui-même fabriqué (synthé, IA) ou hors sujet sont remplacés par de vrais enregistrements CC0 ; liste dans `tools/son/cc0/choix.py`, bloc du 22 déc., crédits complets.
+- **Coupe** : l'attaque tombe au déclenchement (0,02 s au plus), un seul coup par geste, fin en fondu ; ambiances en long fondu (genre `fond`).
+- **Chutes et silences** : cinq bruitages du C2 et du C3 étaient demandés dans une phase qui ne les chargeait pas ; ils passent en `commun`. `tests/audio.js` le vérifie désormais.
+- **Niveau** : les nouvelles musiques étant 2,7 à 3,3 dB plus fortes, le bus des bruitages monte d'autant (C1 1,62 ; C2 1,17 ; C3 1,095) : même équilibre qu'avant la refonte.
+- **Mémoire** : bruitages décodés à 24 kHz (`BRUIT_HZ`, `12-audio.js`), soit moitié moins ; ils sont déjà coupés dans les aigus par la fonte. Musiques à la cadence de l'appareil.
+- **Orphelins** : 21 fichiers qu'aucun chapitre ne jouait sont retirés de `shared/sounds/`.

@@ -16,7 +16,7 @@
     },
     "bois-craque": {
       "fichier": "bois-craque-c3",
-      "groupe": "phase1"
+      "groupe": "commun"
     },
     "bouclier-brise": "commun",
     "bougie-allume": "outro",
@@ -58,7 +58,7 @@
     "egare-tombe": "commun",
     "egare-touche": "commun",
     "egares-gemissent": "phase2",
-    "egares-grogne": "phase1",
+    "egares-grogne": "commun",
     "egares-grogne-2": "phase1",
     "egares-rage": "commun",
     "egares-rales": "phase2",
@@ -71,7 +71,7 @@
     "epine-lance": "commun",
     "epine-plante": "commun",
     "essaim": "phase3",
-    "etincelle": "outro",
+    "etincelle": "commun",
     "explosion": "commun",
     "foret-vent": "intro",
     "foudre": {
@@ -151,7 +151,6 @@
     "ronde-tourne": "phase3",
     "rose-eclat": "commun",
     "rose-lance": "commun",
-    "scintille": "commun",
     "souche-craque": {
       "fichier": "souche-craque-c3",
       "groupe": "phase3"
@@ -178,6 +177,7 @@
     "vesse-eclat": "phase3",
     "vesse-geante": "phase3",
     "villageois-tombe": "commun",
-    "yeux": "intro"
+    "yeux": "intro",
+    "fredonne": "phase1"
   }
 }

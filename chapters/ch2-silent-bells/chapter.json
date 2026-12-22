@@ -43,7 +43,6 @@
     "contre-leger": "commun",
     "corne-brume": "intro",
     "coup-sourd": "commun",
-    "coup-vide": "commun",
     "creature": "phase3",
     "cri": "phase3",
     "decharge": "commun",
@@ -76,7 +75,7 @@
     "glas-court": "commun",
     "grand-elan": "commun",
     "grondement": "commun",
-    "grosse-cloche": "phase3",
+    "grosse-cloche": "commun",
     "haut-fait": "commun",
     "impact": "commun",
     "lampe-eteinte": "phase3",
@@ -142,12 +141,8 @@
     "scintille": "commun",
     "surcharge": "commun",
     "tonnerre": "commun",
-    "toucher": {
-      "fichier": "toucher-c1",
-      "groupe": "commun"
-    },
     "trainee-eau": "phase3",
-    "trappe": "phase1",
+    "trappe": "commun",
     "veilleur-blocage": "commun",
     "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
@@ -164,6 +159,18 @@
     "voix-pleurs-loin": "phase1",
     "voix-rage": "phase1",
     "chaine-arme": "commun",
-    "sourd-profond": "commun"
+    "sourd-profond": "commun",
+    "ambiance-voix": {
+      "fichier": "ambiance-c2-voix",
+      "groupe": "phase1"
+    },
+    "ambiance-ancien": {
+      "fichier": "ambiance-c2-ancien",
+      "groupe": "phase2"
+    },
+    "ambiance-phare": {
+      "fichier": "ambiance-c2-phare",
+      "groupe": "phase3"
+    }
   }
 }

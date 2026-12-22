@@ -23,12 +23,12 @@ function calls(code){const out=[];const re=/(?<![\w$.])_\(/g;let m;
 function lit(a){if(!/^(['"`])[\s\S]*\1$/.test(a)||(a[0]==='`'&&a.includes('${')))return null;try{return Function('return '+a)()}catch(e){return null}}
 const END='S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);';
 const HOOK='S.d=DIFFS.normal;S.phase=2;applyLang();if(LB.cine)LB.cine.manual=true;\n'+  
- 'window.__t={LB,get S(){return S},get gt(){return gt},DIFFS,CINE_LEN,PRO_TITLE,down,up,startRun,jumpPhase,SHOCK,MUSIC,sfx,damageBoss,success,CINE_P3,'+
+ 'window.__t={LB,get S(){return S},get gt(){return gt},DIFFS,CINE_LEN,PRO_TITLE,down,up,startRun,jumpPhase,SHOCK,MUSIC,play,SND_FX,damageBoss,success,CINE_P3,'+
  'PRO:typeof PRO!=="undefined"?PRO:null,EPI:typeof EPI!=="undefined"?EPI:null,'+
  'playPrologue,playEpilogue,deathCard:typeof deathCard!=="undefined"?deathCard:null,go(){if(typeof onGo!=="undefined"){onGo&&onGo()}else LB.card.go()},step(dt,drawIt){rt+=dt;if(!S.paused&&["play","ko","dead","cine","prologue","epilogue"].includes(S.mode))gt+=dt;'+
  'update(dt);gameUpdate(dt);if(drawIt){ctx=ctxMain;SC=SCm;draw()}if(LB.cine)LB.cine.step(dt,!!drawIt)}};';
 function testPage(){const h=fs.readFileSync(DIST,'utf8');if(h.split(END).length!==2)throw new Error('fin du script introuvable dans dist');
- const out=process.env.CH2_TEST_OUT||path.join(ROOT,'build/out/ch2-test.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,h.replace(END,HOOK).replace(/window\.LB_PACKS=\[[^\]]*\];?/,''));return out}   // sons du chapitre hors de la copie (pas de dossier sounds/ a cote) : synthese de repli, comme la copie de test du Chapitre I
+ const out=process.env.CH2_TEST_OUT||path.join(ROOT,'build/out/ch2-test.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,h.replace(END,HOOK).replace(/window\.LB_PACKS=\[[^\]]*\];?/,''));return out}   // sons du chapitre hors de la copie (pas de dossier sounds/ a cote) : silence, comme la copie de test du Chapitre I
 // Textes valides du cahier des charges (chapters/ch2-silent-bells/CH2-SPEC.md), mot pour mot : phrases entre « » de la section francaise et
 // entre " " de la section anglaise (meme ordre), hors ligne « À supprimer » ; titres de phase et noms de boss (listes ci-dessous,
 // recopiees du cahier des charges, qui les donne hors guillemets).
