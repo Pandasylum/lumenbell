@@ -26,7 +26,7 @@ En cas de doute entre ces critères et ces rendus, ces rendus gagnent : ceux de 
 Références en vigueur depuis la refonte (planches validées, `docs/planches/`) :
 - **Décors** : la P1 du C1 refaite, `c1-p1-da-plus.html` ; puis `c1-fonds.html`, `c2-fonds.html`, `c3-fonds-cines.html`.
 - **Personnages et boss** : la nouvelle Voix du C2, `c2-voix.html` ; puis `veilleur.html`, `c1-colosse.html`, `c2-ancien.html`, `c2-phare-sans-fond.html`, `c3-egares.html`, `c3-chef-ramures.html`, `c3-p3-refonte.html`.
-- **Hub, menus, boutons** : `hub-menus.html`, `ui-charte.html`.
+- **Hub, menus, boutons** : `hub-affiche.html` (hub), `hub-menus.html`, `ui-charte.html`.
 - Une planche par lot, ses sources dans `src-…/`. Planches remplacées par la refonte : `docs/archive/planches/` (jamais comme référence).
 
 ## Fichiers de référence
