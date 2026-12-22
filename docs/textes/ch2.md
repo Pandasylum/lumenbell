@@ -63,9 +63,9 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 57 | Victory | Victoire |
 | 58 | Chapter II · Silent Bells | Chapitre II · Silent Bells |
 | 59 | Time | Temps |
-| 60 | Hits taken | Coups reçus |
+| 60 | Hits taken | Coups subis |
 | 61 | Perfects | Parfaits |
-| 62 | Best | Record |
+| 62 | Best time | Meilleur temps |
 | 63 | New record.  | Nouveau record.  |
 | 64 | Records only count for runs started from the beginning. | Le record ne compte que pour une partie lancée depuis le début. |
 | 65 | Play again | Rejouer |
@@ -78,7 +78,7 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 72 | Defeat · Phase III | Défaite · Phase III |
 | 73 | Swept away on the Reefs. | Emporté sur les récifs. |
 | 74 | The sea takes the Watcher, then keeps him. | La mer emporte le Veilleur, puis le garde. |
-| 75 | Trial: one fall sends you back to Phase I. | Épreuve : une chute te renvoie à la phase I. |
+| 75 | Trial: one death sends you back to Phase I. | Épreuve : une mort te renvoie à la phase I. |
 | 76 | Restart | Recommencer |
 | 77 | Retry phase | Réessayer la phase |
 | 78 | On the coast, the mist no longer lifts. | Sur la côte, la brume ne se lève plus. |

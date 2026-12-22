@@ -10,7 +10,7 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 4 | The three phases in a row, with no pause and no visual help. | Les trois phases d'affilée, sans pause et sans aide visuelle. |
 | 5 | You recover all your life between phases. | Tu récupères toute ta vie entre les phases. |
 | 6 | A single death sends you back to Phase I. | Une seule mort te renvoie à la phase I. |
-| 7 | One stats table at the end of the run. | Un seul tableau de stats à la fin de la run. |
+| 7 | One stats table at the end of the run. | Un seul tableau de stats à la fin de la partie. |
 | 8 | `'Chapter '+LB.ROMAN[n]+' · '+title` | `'Chapitre '+LB.ROMAN[n]+' · '+title` |
 | 9 | Chapters | Chapitres |
 | 10 | `o.en` | `o.fr` |

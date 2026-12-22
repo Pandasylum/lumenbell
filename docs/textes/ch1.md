@@ -13,7 +13,7 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 7 | The forge shaft plunges endlessly down. Chains too large for a man's hand hang from the walls, rusted by centuries. | Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles. |
 | 8 | Phase III · The Bell Tower | Phase III · Le Clocher |
 | 9 | The Watchers' Bell Tower. | Le Clocher des Veilleurs. |
-| 10 | After a chase up the forge chimney, the Colossus is caught atop the Watchers' Bell Tower. An echo of the past rings out. | Après une poursuite le long de la cheminée des forges, le Colosse est rattrapé au sommet du Clocher des Veilleurs. Un écho du passé résonne. |
+| 10 | Atop the Bell Tower, snow falls on the embers. Somewhere, an echo of the past awakens. | Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille. |
 | 11 | Continue | Continuer |
 | 12 | The Watcher takes his post on the bridge. The Colossus arrives. | Le Veilleur prend position sur le pont. Le Colosse arrive. |
 | 13 | Fight started. | Combat lancé. |
@@ -95,7 +95,7 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 89 | Dodges  | Esquives  |
 | 90 |  · Perfects  |  · Parfaits  |
 | 91 |  · Hits taken  |  · Coups subis  |
-| 92 | The great furnace swallows the Colossus. Rekindled, he bursts out and flies up the chimney. | Le grand four engloutit le Colosse. Ravivé, il jaillit du four et s'envole par la cheminée. |
+| 92 | The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
 | 93 | The Watcher collapses at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
 | 94 | Start Phase III | Lancer la phase III |
 | 95 | Retry Phase II | Réessayer la phase II |
@@ -164,12 +164,12 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 158 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
 | 159 | Phase I · The Bridge | Phase I · Le pont |
 | 160 | The last watch. | La dernière veille. |
-| 161 | The Colossus has reached the bridge. Behind the Watcher lies nothing but the road to the valleys. A single rule: not one step back. | Le Colosse a atteint le pont. Derrière le Veilleur, il n'y a plus que la route des vallées. Une seule règle : ne pas reculer d'un pas. |
+| 161 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
 | 162 | Start | Commencer |
 | 163 | Phase I. | Phase I. |
 | 164 | Retry | Réessayer |
 | 165 | Give up? | Abandonner ? |
-| 166 | Press Retry again to give up the run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la run et repartir de la phase I. |
+| 166 | Press Retry again to give up the run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I. |
 | 167 | Phase I. New attempt. | Phase I. Nouvel essai. |
 | 168 | `en` | `fr` |
 | 169 | `en` | `fr` |
