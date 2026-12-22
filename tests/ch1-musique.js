@@ -29,7 +29,9 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  await p.evaluate(()=>{window.__go=[];__t.startFinale()});await p.waitForFunction(()=>__t.MUS.cur==='finale'&&__t.MUS.n===3,null,{timeout:5000});
  const f=(await p.evaluate(()=>({FIN:{d:__t.FIN.debut,c:__t.FIN.coup,h:__t.FIN.chute},t0:__t.MUS.t,go:window.__go.filter(x=>x.d>2.9).slice(-3)}))),e=f.go.map(x=>x.t-f.t0),v=[f.FIN.d,f.FIN.c,f.FIN.h];
  ok(e.length===3&&e.every((x,i)=>Math.abs(x-v[i])<.12),'final : trois fichiers à '+v.join(', ')+' s ('+e.map(x=>x.toFixed(2)).join(', ')+')');
- ok(await p.evaluate(()=>Math.abs(__t.MUS.bus.finale.gain.value-.65)<.01),'final : volume plein dès la foudre');
+ // la valeur lue suit l'horloge audio (un bloc de retard) : on attend le plein volume et on mesure quand il arrive (un fondu d'entrée de 0,35 s le mettrait après 1,4 s)
+ const av=await p.evaluate(()=>new Promise(o=>{const A=__t.LB.audio,t0=A.now();(function w(){const d=A.now()-t0;if(Math.abs(__t.MUS.bus.finale.gain.value-.65)<.01)o(d);else if(d>3)o(9);else setTimeout(w,10)})()}));
+ ok(av<.6,'final : volume plein dès la foudre ('+av.toFixed(2)+' s)');
  await p.evaluate(()=>{__t.setPause(true)});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.MUS.cur===null),'pause : silence');
  await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.coup+.5;__t.setPause(false)});await p.waitForTimeout(400);
  ok((await joue()).length===1,'reprise après le coup au cœur : seul le fichier de la chute repart');
