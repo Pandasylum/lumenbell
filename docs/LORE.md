@@ -1,6 +1,6 @@
 # Lumenbell – Lore définitif
  
-Version consolidée du 15 décembre 2026 · Kevin
+Version consolidée du 22 décembre 2026 · Kevin
  
 Ce document ne contient que le lore **validé**. Il prime sur `chapters/ch2-silent-bells/CH2-SPEC.md` pour tout ce qui touche au lore. Il se lit avec deux autres documents :
  
@@ -79,7 +79,7 @@ Cinq temps, jamais racontés d'un bloc : le joueur en reconstitue des morceaux a
  
 ### 5.1 Les sept Liés
  
-Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre. Le nom du boss du chapitre V est provisoire.
+Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre. Chacun a perdu quelque chose de précis, et ce qu'il en reste fait le fragment du chapitre.
  
 | Tour | Le Lié | Ce qu'il gardait | Corruption | Ce qu'il en reste |
 | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre.
 | 2 · Le Phare Noyé | L'Ancien de Rouille (II) | Les navires et la veille de nuit | Marée, silence. Habité par la Sans-Fond, qui a mangé son Lumen | Lambeau de cape bleue, cage de lanterne éteinte, anneau de chaîne ; la cloche du Phare sur la tête |
 | 3 · Hollow Roots | Le Lié du Bois-Sourd (III) : la souche, puis le cerf de bois | Les villages d'alentour | Racines, végétation | La berceuse du village |
 | 4 · Perdue (le givre) | Le Scribe de givre (IV) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
-| 5 · Ashen Vigil | Le Lié de cendre (V, à écrire) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
+| 5 · Ashen Vigil | Le Désenchaîné (V) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
 | 6 · La brèche | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
 | 7 · Le cœur | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
  
@@ -118,7 +118,7 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 | II · Phare Noyé | Marée | Turquoise |
 | III · Hollow Roots | Racine | Vert mousse tirant sur le jaune |
 | IV · Frostbound | Givre | Bleu-blanc pâle |
-| V · Tour vide | Cendre | Gris argenté |
+| V · Ashen Vigil | Cendre | Gris argenté |
 | VI · La brèche | Ombre | Violet clair (le Lumen du Lié), virant au violet profond à mesure que le Roi le corrompt |
 | VII · Le cœur | Vide | Blanc, retenu par le Premier Lié : l'Umbryn le dévore |
  
@@ -147,7 +147,7 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | II | Phare Noyé | Perdue | La gardienne est tombée avant lui : personne pour veiller |
 | III | Hollow Roots | Gardée | Un village la tient sans savoir pourquoi : la tour tient par les vivants. Il en était le gardien sans le savoir ; un Sonneur reste ensuite pour veiller |
 | IV | Frostbound | Perdue | L'oubli : plus personne ne sait ce que la tour retient |
-| V | Tour vide | Perdue | Un serment rompu par amitié |
+| V | Ashen Vigil | Perdue | Un serment rompu par amitié |
 | VI | La brèche | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
 | VII | Le cœur | Dénouement | La place du centre : le héros succède au Premier Lié |
  
@@ -163,7 +163,7 @@ Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III exi
 | II | Silent Bells (existe) | Le Phare Noyé, récifs | La Voix Creuse, l’Ancien de Rouille, le Phare Noyé (la Sans-Fond, EN The Bottomless) | Turquoise |
 | III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, avec le Lié en son cœur (phase III) | Vert mousse tirant sur le jaune |
 | IV | Frostbound (anciennement Givre) | La tour du nord, « Perdue » | Les Frères de givre (phase I), la Sentinelle (phase II), le Scribe de givre puis le Grand Blanc (phase III) | Bleu-blanc pâle mat, jamais de blanc pur |
-| V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | Le Lié de cendre (provisoire, à écrire) | Gris argenté |
+| V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | L’Argenté (phase I), le Désenchaîné (phase II), les deux puis Cendre-Argent (phase III) | Gris argenté |
 | VI | La brèche | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
 | VII | Le cœur | Au centre du cercle | Le Premier Lié et l'Umbryn | Blanc |
  
@@ -245,10 +245,32 @@ La lanterne qui se rallume. La lanterne du Lié de la tour, éteinte, est rallum
 
 Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 
-### Chapitre V · Ashen Vigil (à écrire)
- 
-Tour désertée, perdue. Fragment principal : deux lanternes, un seul lit. Un Veilleur vivant a volontairement libéré un ancien camarade ; ce qui reste tu : qui a libéré qui. Premier signe que le serment peut être rompu par amitié.
- 
+### Chapitre V · Ashen Vigil (existe en texte, à construire)
+
+**La tour V, désertée, « Perdue »**, cendre sur la neige. Gris argenté. Thème : un serment rompu par amitié, et premier signe qu'il peut l'être. Cendre froide partout : ni feu, ni flamme, ni braise (réservés au Colosse, I). Aucun parasite au V.
+
+- **L'Argenté** (EN The Silvered) : dernier gardien de la tour V, vieux et vivant, nommé d'après la couleur de sa lanterne. Jamais appelé « Veilleur » à l'écran, pour ne pas le confondre avec le héros : les cartes disent « le vieil homme ».
+- **Le Lié : le Désenchaîné** (EN The Unchained). Géant déjà transformé, armure fondue dans la cendre durcie, de la même forme que la tenue du héros en plus grand. Yeux gris pâle, traîne de cendre. Arme : la barre de fer arrachée au mur de sa chaîne. Lanterne vide.
+- **Cendre-Argent** (EN Silvergrave) : forme II de la phase III, l'union des deux. La silhouette de L'Argenté apparaît en lumière dans la cendre du Désenchaîné et frappe avec lui. Sa lueur pulse : c'est un Lumen vivant.
+
+**Fragment principal.** Deux lanternes, un seul lit, au gros plan de l'outro. Un Veilleur vivant a volontairement libéré un ancien camarade ; ce qui reste tu : qui a libéré qui.
+
+**La cloche** de la tour V a été réduite au silence volontairement (corde coupée et nouée). Montré, jamais dit.
+
+**Phases.** Le principe de combat est le sacrifice : chacun protège l'autre, et chaque protection ouvre un point faible, dans lequel on frappe.
+- **Phase I**, sous la tour : L'Argenté protège le Désenchaîné.
+- **Phase II**, l'escalier : le Désenchaîné protège L'Argenté.
+- **Phase III, partie 1**, la chambre : les deux côte à côte, chacun couvre l'autre à son tour.
+- **Phase III, partie 2** : Cendre-Argent. Aucun carton au changement de forme.
+
+**Fin.** L'Argenté verse son Lumen dans la lanterne vide du Désenchaîné et meurt. Les deux lanternes finissent éteintes, la tour aussi.
+
+**Outro.** Plan 5 : la tour VI, silhouette d'un Doyen au sommet, violet clair qui fonce. Plan 6 : « Chapitre VI · The Breach. À suivre. » en violet.
+
+**Ouvert.** Le gameplay (détail des ouvertures, passage de la protection de l'un à l'autre, attaques de Cendre-Argent) ; le gris argenté face au givre du IV (Q19) ; la vérification des noms (TMview, INPI) : Ashen Vigil, The Silvered, The Unchained, Silvergrave.
+
+Textes à l'écran et indices de décor : docs/decisions/2026-12-22-lore-c5.md.
+
 ### Chapitre VI · La brèche (à écrire)
  
 Vharos, le Roi Spectral, principal des Doyens, a cédé au murmure de son plein gré et tué le Lié de la tour VI. Phase I : le Doyen. Entre I et II, on le voit se transformer en absorbant le Lumen de la lanterne, qui s’éteint. Phase II : Vharos. Phase III, en deux temps : Vharos sur Nocthrys, dragon d’obsidienne, la dépouille du Lié relevée par le Roi lui-même au début de la phase, que l’on voit se transformer ; puis les deux côte à côte au sol, Nocthrys blessé. Fragment principal : la lanterne éteinte à sa ceinture, sans certitude sur son propriétaire. Teinte : le violet clair du Lié qui se corrompt.
@@ -284,7 +306,7 @@ Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'a
 | II | Le mot « Couronne » | Texte gravé | Cloche du Phare, gros plan de l'outro | Ce que la Couronne retient |
 | III | La berceuse du village | Voix chantée, en deux parties | Intro et outro | Ce que la tour tient |
 | IV | Page des carnets : « … se disent aussi les Liés » | Texte écrit | Gros plan de l'outro, page restée sur le pupitre | Qui sont les Liés |
-| V | Deux lanternes, un seul lit | Image, objets | Intérieur de la tour | Qui a libéré qui |
+| V | Deux lanternes, un seul lit | Image, objets | La chambre, gros plan de l'outro | Qui a libéré qui |
 | VI | Lanterne de Veilleur éteinte à la ceinture | Objet | Armure du Roi Spectral | Qu'il commandait l'ordre |
 | VII | Sept noms sur la grande cloche, un effacé | Texte gravé | Le cœur | À qui est le nom effacé |
  
@@ -294,9 +316,9 @@ Un petit vocabulaire d'objets que le joueur peut recouper sans explication.
  
 | Motif | Apparitions | Sens non dit |
 | --- | --- | --- |
-| La chaîne | Colosse (I), amarres de l'Ancien (II) | Le serment, devenu arme |
+| La chaîne | Colosse (I), amarres de l'Ancien (II), chaîne ouverte sous la tour (V) | Le serment, devenu arme |
 | L'anneau au nom effacé | Colosse (I), anneau de chaîne au poignet de l'Ancien (II) | L'identité perdue |
-| La lanterne | Tombée dans l'eau (II), éteinte sur l'Ancien (II), éteinte à la ceinture du Roi Spectral (VI), deux dans la tour vide (V), faible, orange et pulsante près des chaînes du Colosse (I) | Le Lumen d'un Veilleur, qui ne s'éteint jamais seul, vide qui se rallume au contact d’un Lumen lié à l’origine, puis reconnue par la clochette (III) |
+| La lanterne | Tombée dans l'eau (II), éteinte sur l'Ancien (II), éteinte à la ceinture du Roi Spectral (VI), deux dans la tour V, éteintes côte à côte à la fin (V), faible, orange et pulsante près des chaînes du Colosse (I) | Le Lumen d'un Veilleur, qui ne s'éteint jamais seul, vide qui se rallume au contact d’un Lumen lié à l’origine, puis reconnue par la clochette (III) |
 | Le bâton | Sans lanterne, au pied du Phare (II) | Un gardien disparu |
 | La cape bleue | Lambeau sur l'Ancien (II) | Un Veilleur, de la même famille que le héros |
 | La cloche | Toutes les tours | Le verrou, qui reconnaît ce qu'il tient |
@@ -431,3 +453,6 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 - Chapitre III : définitions ajoutées au vocabulaire (§ 3) pour Les villageois, Les Égarés, Le chef du village, La Ramure, Le Bois-Sourd ; ils restent à valider par le projet Lore.
 - Chapitre IV : titre **Frostbound** (EN et FR : « Chapitre IV · Frostbound », remplace « Givre »), tel que montré à l'outro du chapitre III.
 - Outro du chapitre III, plan 2 : « la lumière est revenue aux égarés » (plus de « visage »), en accord avec la perte de lumière du murmure.
+
+### 22 décembre 2026
+- Chapitre V · Ashen Vigil : lore et textes validés (tour « Perdue », L'Argenté, le Désenchaîné, Cendre-Argent). Le Désenchaîné remplace « Lié de cendre » (provisoire). « Ashen Vigil » remplace « Tour vide » aux § 6 et § 8. Fragment du V : deux lanternes, un seul lit, au gros plan de l'outro. Voir docs/decisions/2026-12-22-lore-c5.md.
