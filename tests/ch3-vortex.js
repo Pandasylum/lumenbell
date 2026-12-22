@@ -8,6 +8,9 @@ const path=require('path');const launch=require('./launch'),leger=require('./leg
 const args=process.argv.slice(2),si=args.indexOf('--shots'),shots=si>=0?args[si+1]:null;
 (async()=>{const b=await launch();const errs=[],out=[];
 for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.filter(a=>!a.startsWith('--')&&a!==shots):['ok','tot','none'])){
+ /* les sorts sont tirés au hasard : une partie sur trente environ ne présente aucune tenue à vortex en 40 s de jeu. Le cas n'a alors rien mesuré : on rouvre une partie, trois au plus.
+    Un résultat obtenu n'est jamais rejoué : s'il est mauvais, le test échoue */
+ for(let partie=1,r=null;partie<=3&&!r;partie++){
   const ctx=await b.newContext({viewport:{width:960,height:540}});await horloge(ctx);if(!shots)await leger(ctx,{calques:false});const pg=await ctx.newPage();
   pg.on('pageerror',e=>errs.push(cas+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(cas+' : console '+m.text())});
   await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
@@ -32,10 +35,11 @@ for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.fil
       if(cas==='ok'&&st==='hold'&&gt>=tg.ti-act*.5){T.up();st='idle'}
       if(tg.res&&!done){done=gt}
       if(done&&gt>=done+.05)window.__vr={sp:tg.sp,res:tg.res,tot:tg.tot!=null,vx:tg.vx!=null,dhp:hp0-S.hp,crush:S.crush!==cr0&&!!S.crush&&S.crush.ser===tg.ser}},8)},cas);
-  let r=null,shotDone=false;for(let i=0;i<400&&!r;i++){await avance(pg,100);
+  let shotDone=false;for(let i=0;i<400&&!r;i++){await avance(pg,100);
     if(shots&&!shotDone&&await pg.evaluate(()=>window.__shot)){shotDone=true;await pg.evaluate(()=>{window.__lbTest.skip=0});await avance(pg,20);await pg.locator('#c').screenshot({path:path.join(shots,'vortex-plein.png')})}
     r=await pg.evaluate(()=>window.__vr)}
+  if(!r&&partie<3){console.log(cas+' : aucune tenue à vortex dans la partie '+partie+', nouvelle partie');await pg.close();continue}
   if(shots&&r){await avance(pg,150);await pg.locator('#c').screenshot({path:path.join(shots,'vortex-'+cas+'.png')})}
   const want={ok:x=>x.res==='ok'&&x.vx&&x.dhp===0,tot:x=>x.res==='miss'&&x.tot&&x.vx&&x.dhp===1&&!x.crush,none:x=>x.res==='miss'&&!x.vx&&x.dhp===1&&!x.crush}[cas];
-  out.push(cas+' '+JSON.stringify(r)+' pass '+!!(r&&want(r)));if(!(r&&want(r)))errs.push(cas+' : résultat inattendu');await pg.close()}
+  out.push(cas+' '+JSON.stringify(r)+' pass '+!!(r&&want(r)));if(!(r&&want(r)))errs.push(cas+' : résultat inattendu');await pg.close();break}}
 console.log(out.join('\n'));console.log('errs',errs);await b.close();process.exit(errs.length?1:0)})();
