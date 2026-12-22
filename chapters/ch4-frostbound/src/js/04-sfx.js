@@ -14,5 +14,10 @@ const SFX={
   /* phase II : l'armure (cuir et acier gelés), la rosace, le givre */
   ombre:['souffle-c1',1.9,1],acier:['epee',1,.9],pointe:['glace-lance-c4',.9,1.1],fauche:['givre-court-c4',1,1.15],fend:['livre-glace',.8,1.1],eclats:['verre-brise-c23',.6,1.15],couperet:['glace-dresse-c4',.8,1.25],brise:['bouclier-brise',.45,1],
   plante:['impact-lourd-c1',.95,.9],vagueG:['neige-roule-c4',1.1,1.1],rampe:['masse-dechire',.8,.8],ronde:['ronde-tourne',.45,.85],plaque:['chaine-c1',.6,.75],
-  fracas:['fracas-c1',1.1,1],pluie:['pluie-verre',.5,1],armure:['bouclier-brise',.5,.8],colere2:['cri-rage',.7,.75],dresse:['glace-dresse-c4',1.1,.9]};
+  fracas:['fracas-c1',1.1,1],pluie:['pluie-verre',.5,1],armure:['bouclier-brise',.5,.8],colere2:['cri-rage',.7,.75],dresse:['glace-dresse-c4',1.1,.9],
+  /* phase III : l'encre et la plume du Scribe, les feuillets, le Grand Blanc */
+  plume:['epine-lance',.55,1.15],fouet:['liane-claque-c3',.8,.85],froisse:['pages-c4',1.2,1.1],rafale:['pages-c4',1.5,.8],gratte:['pages-c4',.8,1.35],claque:['garde-claque',.45,.7],
+  sillage:['trainee-eau',.4,.8],gerbe:['eclabousse-c2',.45,.9],surgit:['plongeon',.8,.9],croc:['coup-sourd',.9,1.1],croque:['glace-dresse-c4',1.1,.75],ventre:['masse-dechire',.7,.7],goutte:['lanterne-eau',.7,.85],etoile:['scintille',.6,.8],queue:['souffle-c1',1.6,.85],
+  gronde:['creature',.4,.75],hurle:['sansfond-rage',.42,.9],scribe:['voix-inspire',.45,.8],casse:['masse-dechire',.9,1],brisure:['fracas-c1',.9,1.1],vide3:['grondement-c1',.8,.8],
+  appel:['murmure',.45,1.15],souvenir:['scintille',.5,1.1],renvoi:['veilleur-blocage',.35,1.3],avale:['coup-sourd',.8,.7],lettres:['cascade-cloches',.5,1.1],ecrit:['etoiles',.5,1]};
 const son=(k,v,r)=>{const s=SFX[k];return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};

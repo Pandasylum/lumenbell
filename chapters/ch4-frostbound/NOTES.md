@@ -11,3 +11,6 @@
 - Entrée : une pièce cuite par image, écran noir de 0,7 à 0,8 s sur le serveur (image la plus longue 0,17 s), puis plus rien. Les vitres entières sont libérées quand la rosace est tombée.
 - 915 x 412, serveur sans carte graphique : 23 ms, 2,5 Mpx, 21 Mo (limite 20, signalé). En pixels doublés : 33 ms, 50 pendant la ronde. Pas mesuré sur le Redmi.
 - Le cumul des images d'essai via `reessaie()` garde les calques : pour mesurer l'entrée, passer par `entre(2)`.
+- 22 déc. 2026 · Phase III. Tout est dans `S.g3` : un tour (`sg`) est une figure de la planche, avec ses coups (`beats`), leur instant `b.t` et le contre. L'image et la logique lisent le même tour. Déplacer un coup : `P3.renvoie` ou `P3.perdu`, qui recalculent les poses ; ne jamais changer `b.t` à la main sans `refait`.
+- Phase III, 915 x 412, serveur sans carte graphique : 20 ms par image chez le Scribe, 1,8 Mpx, 13 Mo (`squelette.js`). Temps simulé, menu dessiné derrière compris : 32 à 57 ms selon les tours, le plus lourd est la marée ; 40 Mo quand les deux décors se croisent. Image la plus longue de l'entrée : 0,13 s. Pas mesuré sur le Redmi.
+- Le décor de la partie suivante se cuit à partir de 2 PV du boss (`P3T.avance`), dans les moments sans coup, une pièce par image.

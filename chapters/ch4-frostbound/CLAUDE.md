@@ -1,23 +1,25 @@
 # Chapitre IV · Frostbound (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `docs/decisions/2026-12-22-c4-refonte-planches.md` (planches), `2026-12-22-c4-p1-code.md` (code de la phase I), `2026-12-22-c4-p2-code.md` (code de la phase II). Textes : `docs/textes/ch4.md`, écrits à la main, jamais `--write`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `docs/decisions/2026-12-22-c4-refonte-planches.md` (planches), `2026-12-22-c4-p1-code.md` (code de la phase I), `2026-12-22-c4-p2-code.md` (phase II), `2026-12-22-c4-p3-code.md` (phase III). Textes : `docs/textes/ch4.md`, écrits à la main, jamais `--write`.
 
-État : menu, phases I et II codés ; phase III et films encore en blocs gris (`18-socle`), un lot chacun. Chapitre fermé au hub (`HUB_ESSAI`, voir `site/NOTES.md`).
+État : menu et phases I à III codés ; films encore provisoires (`80-cine`, `10-decor`). Chapitre fermé au hub (`HUB_ESSAI`, voir `site/NOTES.md`).
 
 | Fichier | Rôle |
 |---|---|
 | `08-matieres` (`K4`), `09-givre` (`G4`) | matières peintes et glace, pour tout le chapitre : à reprendre en phases II et III |
 | `11-terrasse` (`P1D`) | décor de la phase I et du menu, en bandes sans fin ; `prepare()` cuit une pièce par appel |
-| `18-socle` | bloc gris de la phase III : à vider à son lot |
-| `20-p1-logic` | tour de jeu commun aux trois phases ; la phase I passe par `S.f`, la phase II par `S.g` |
+| `20-p1-logic` | ce que les trois phases partagent ; la phase I vit dans `S.f`, la II dans `S.g`, la III dans `S.g3` |
 | `21-p1-tables` | places, durées, combos (`RANGS`), instants des bruits (`BRUIT`) de la phase I |
 | `22-p1-logic`, `24-p1-boss`, `26-p1-sorts`, `28-p1-render` | marche et jugement, Frères, sorts, image |
 | `30-p2-tables` | places, durées, coups (`P2S`), figures (`P2F`), suites (`P2R`), bruits (`P2B`) de la phase II |
 | `31-p2-salle` (`P2D`), `34-p2-boss` (`SE4`) | salle et rosace ; armure, poses, blessures |
 | `32-p2-logic`, `36-p2-sorts` (`SO4`), `38-p2-render` | scènes, jugement et rages ; signes, coups et contres ; image |
+| `40-p3-tables` | parties, sorts, rages (`PARTIES`, `SORTS3`), durées (`P3T`), souvenirs, bruits (`BRUIT3`) |
+| `40-p3-outils` à `49-p3-scene` (`P3`) | tout le dessin de la phase III, un seul objet : archives, vide, Scribe, Grand Blanc, blessures et demi-tour, signes, sorts, contres, image d'un tour. `P3.SALLE` : la salle et le Scribe pour les films |
+| `49-p3-logic`, `49-p3-render` | tours, jugement, souvenirs, passages, calques cuits d'avance ; aide visuelle et noms |
 | `61-menu-scene` | menu : aileron net devant la lune, dos dans la brume |
 
-Reste à faire, chaque lot sur sa planche : phase III (`40` à `49`), films (`80`), musiques de `tools/son/ch4/jeu/`.
+Reste à faire : films (`80`) et leurs deux musiques (`tools/son/ch4/jeu/`).
 
 ## Tests
-`node tests/ch4-p1.js` et `ch4-p2.js [easy|normal|hard]` (parties jouées par un robot), `node tests/texts.js ch4`, `node tests/squelette.js ch4` et `statique`.
+`node tests/ch4-p1.js`, `ch4-p2.js` et `ch4-p3.js [easy|normal|hard]` (parties jouées par un robot), `node tests/texts.js ch4`, `node tests/squelette.js ch4` et `statique`.

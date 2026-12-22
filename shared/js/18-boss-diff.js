@@ -9,7 +9,7 @@ LB.BOSS_DIFF={
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
-LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}}}};   /* docs/decisions/2026-12-21-c4-p2-sorts.md : partie 1 de 6 PV, partie 2 de 8 */
+LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:4,rages3:[]}},requin:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}},lune:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,2]}}}};   /* C4 : Sentinelle, docs/decisions/2026-12-21-c4-p2-sorts.md ; les trois parties de la phase III, 2026-12-21-c4-p3-sorts.md */
 /* table résolue d'un boss : {hp, hp3, rages, rages3} (hp3 et rages3 remplis par défaut) ; name = easy, normal ou hard, chap = id du chapitre,
    boss = id du boss (l'entrée '*' vaut pour tout le chapitre) */
 LB.bossDiff=(name,chap,boss)=>{
