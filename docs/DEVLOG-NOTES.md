@@ -365,3 +365,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, Difficile : quand le Colosse prépare deux coups de chaîne, sa boule prend feu devant lui et brûle jusqu'au second.
 - Fonderie : les rochers et les tornades laissent une fumée brune derrière eux et se détachent enfin de la lave.
 - Clocher : au coup de queue, le Colosse se retourne pour de vrai. Il passe face à nous, la tête d'abord, les pieds un à un, et la queue claque en dernier. Sa corne et son enclume brisées restent du bon côté.
+- Chapitre II : dans la nuit du Phare, la foudre court d'abord sur l'eau, puis file vers le Veilleur : on voit enfin d'où vient le coup.
+- Chapitre II : les cloches de la Sans-Fond ruissellent puis fendent l'eau, et les éclats de la Voix sont du vrai verre cassé. La petite jauge au-dessus du Veilleur a disparu.

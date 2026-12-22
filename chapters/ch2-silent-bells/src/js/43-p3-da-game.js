@@ -64,12 +64,22 @@ const P3DA=(()=>{
     s.wounds=S.wounds||0;{const w=S.woundTs||E_noW;E_wt.length=w.length;for(let i=0;i<w.length;i++)E_wt[i]=RT(w[i]);s.woundTs=E_wt}
     return s}
   /* Nuit : la lampe rôde sous l'eau (lueur, rides), jaillit pendant `lit`, tire son éclair, retombe dans une gerbe */
-  function lampeNuit(D,th){const x=D.lp(D.IMP.x+190,D.TX-70,th.seed),w=Math.sin(gt*2.3+th.seed*9)*40,h0=th.ti-th.tell;
-    if(gt<h0){const a=clamp((gt-th.dive)/.8,0,1),px=x+w;D.gl(ctx,px,MG+4,46,'110,235,255',.45*a);ctx.save();ctx.globalAlpha=a*.7;D.ring(ctx,px,MG+2,18+8*Math.sin(gt*5+th.seed),3,'rgba(190,250,255,.6)',1.5);ctx.restore();return}
+  /* NUIT_T : `signe` s avant qu'elle jaillisse, la foudre court déjà sur l'eau autour d'elle (une lampe à la fois, le signe grandit jusqu'au coup) ; `fil` = part du trajet que
+     l'éclair parcourt, mince, pendant que la lampe est dehors : le coup suit le même tracé. Dessin seul, instants du jeu inchangés */
+  const NUIT_T={signe:.65,r:[16,120],fil:.62,T:['rgba(40,150,190,.55)','#8fefff','#f6ffff']};
+  function signeNuit(px,th,k,fin){if(k<=0||fin<=0)return;const Z=NUIT_T,R=lerp(Z.r[0],Z.r[1],k*k),y=MG+4,q=Math.floor(gt*13);ctx.save();ctx.globalAlpha*=Math.min(1,k*4)*fin;
+    for(const[f,col]of[[1,'#0d4a63'],[.66,'#2b9dbd'],[.32,'#d9fbff']]){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<=16;i++){const a=i/16*Math.PI*2,j=f*(i%2?.72:1)*(1+.12*Math.sin(gt*17+i*2.4)),X=px+Math.cos(a)*R*.62*j,Y=y+Math.sin(a)*R*.13*j;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.fill()}
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.5+.3*Math.sin(q+i*3),r=R*(.75+.4*((q*7+i*5)%4)/4);LB.fx.eclair(ctx,[px,y],[px+Math.cos(a)*r,y+Math.sin(a)*r*.2],{T:Z.T,w:1.1+1.7*k,seed:q*5+i,br:2,amp:1.3})}
+    for(let i=0;i<3;i++){const h=(14+50*k*k)*(.6+.4*((q*3+i)%3)/2),x=px+(i-1)*R*.24;LB.fx.eclair(ctx,[x,y],[x+(i-1)*10+Math.sin(q+i)*6,y-h],{T:Z.T,w:.9+1.3*k,seed:q*3+i+40,br:1,amp:2})}
+    ctx.restore()}
+  function lampeNuit(D,th){const x=D.lp(D.IMP.x+190,D.TX-70,th.seed),h0=th.ti-th.tell;
+    const x0=x+Math.sin(h0*2.3+th.seed*9)*40;if(gt<h0){signeNuit(x0,th,clamp((gt-h0+NUIT_T.signe)/NUIT_T.signe,0,1),1);return}
+    signeNuit(x0,th,1,1-clamp((gt-h0)/.22,0,1));
     const up=D.eo(clamp((gt-h0)/Math.max(.1,th.tell),0,1)),dn=clamp((gt-th.ti-.1)/.35,0,1),px=x+Math.sin(h0*2.3+th.seed*9)*40,py=MG-up*130+dn*dn*150;
     if(dn<1){D.gl(ctx,px,py,70,'200,252,255',.9*(1-dn));NV.leurre(ctx,px,py);}
     if(gt<h0+.3)D.sparks(ctx,px,MG,(gt-h0)/.3,14,60,'#dffcff',th.seed*7);   // la gerbe du jaillissement
     if(dn>.7&&dn<1)D.sparks(ctx,px,MG,(dn-.7)/.3,10,40,'#cff7ef',th.seed*3);
+    if(gt<th.ti)NV.foudre(ctx,[px,py],[D.IMP.x,D.IMP.y],{k:NUIT_T.fil*Math.min(1,Math.ceil(clamp((gt-h0)/Math.max(.05,th.tell-.15),0,1)*5)/5),w:2.1,al:.9,seed:th.ti*7%50|0,br:4});
     D.eclair(ctx,gt,h0,th.ti,[px,py]);D.traceEclair(ctx,D.IMP.x+6,(gt-th.ti)/.9,th.seed*10)}
   /* le mur d'eau de la Nuit : il se lève au pied de la tour pendant l'annonce, puis traverse (même course que la vague du Phare) */
   function murEau(D,th,X){if(gt>th.ts+th.D+.3)return;const s=(gt-th.ts)/th.D;
@@ -103,9 +113,9 @@ const P3DA=(()=>{
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
     {const N=nightWin();if(N){const u=(gt-N.a-.3)/.7;if(u>0&&u<1){D.sparks(ctx,D.TX,MG-10,u,30,170,'#dffcff',3);D.ring(ctx,D.TX,MG+2,60+260*u,10+30*u,`rgba(200,250,240,${1-u})`,5*(1-u)+1)}if(u>0&&!N.w.sd){N.w.sd=1;MUSIC.fx('swell');S.shake=Math.max(S.shake,10)}}}   // la gerbe de la plongée
     for(const th of S.threats){
+      if(th.k==='bolt'&&th.dive!=null){lampeNuit(D,th);continue}   // la Nuit : son signe précède t0
       if(gt<th.t0)continue;
-      if(th.k==='bolt'&&th.dive!=null)lampeNuit(D,th);
-      else if(th.k==='bolt'){if(gt<th.ti+.2){const src=D.boucheL(lampeEclair(th));D.eclair(ctx,gt,th.t0,th.ti,src)}if(th.morse!=null)colonne(D,th);else D.traceEclair(ctx,D.IMP.x+6,(gt-th.ti)/.9,th.seed*10)}   // planche : trace d'impact et voile d'eau au pied du Veilleur
+      if(th.k==='bolt'){if(gt<th.ti+.2){const src=D.boucheL(lampeEclair(th));D.eclair(ctx,gt,th.t0,th.ti,src)}if(th.morse!=null)colonne(D,th);else D.traceEclair(ctx,D.IMP.x+6,(gt-th.ti)/.9,th.seed*10)}   // planche : trace d'impact et voile d'eau au pied du Veilleur
       else if(th.k==='beam'&&th.low){if(gt<th.ts+th.D+.1){const s=(gt-th.ts)/th.D,src=[D.TX-40,MG-12],x0=X(940),bx=X(940-1000*s);
         if(gt<th.ts)D.faisceau(ctx,src,x0,false,D.S01(gt,th.t0,.3));else{D.faisceau(ctx,src,bx,true,1);D.reflet(ctx,bx,.85,gt);for(let i=0;i<8;i++){const u=(gt*3+i/8)%1;D.dot(ctx,bx+(i-4)*12,MG-u*26,3*(1-u),`rgba(230,255,248,${1-u})`)}}
         D.gl(ctx,src[0],src[1],60,'200,250,255',.7)}}   // le balayage au ras de l'eau : la lampe sous la surface, l'écume soulevée sur le passage
