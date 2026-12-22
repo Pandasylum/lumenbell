@@ -7,7 +7,7 @@
 //   (volume, bus sfx / mus, when, rate, stop) ; nom absent ou donnee illisible : null, aucune erreur ; Son coupe : rien ; les builds n'embarquent aucun son
 // - groupes de sons (LB.audio.group / common / scene / preload) : chargement par scene, liberation, chargement en avance, retour sur une scene, son pas decode = muet
 // - sons hors de la page (session engine/sons-hors-page) : aucun son dans index.html, un .js par groupe a cote de la page (site/ch1/sounds/), charge a la demande ;
-//   Chapitre I : menu, intro, phases 1 a 3, outro + commun ; scene suivante en avance, autres liberees (le fichier reste, le tampon part) ; intro passee, mort et nouvel essai,
+//   Chapitre I : menu, intro, phases 1 a 3, outro + commun ; scene suivante en avance, autres liberees ; phase III : palier en cours + suivant (le fichier reste, le tampon part) ; intro passee, mort et nouvel essai,
 //   menu depuis une partie, rejeu de l'intro, ouverture directe ?fin=1 ; fichier de groupe absent : rien ne casse ; zip itch.io et build reproductible (fichiers presents)
 // Hors ligne. Sortie attendue : errs []
 const fs=require('fs'),path=require('path');const launch=require('./launch');const lib=require('./ch2-lib');
@@ -245,25 +245,28 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok((await L())===names('commun','phase1','phase2')&&await ev(()=>__t.sceneNow())==='phase1','Chapitre I : phase I = commun + phase1 + phase2 en avance, menu libere ('+await asked()+')');
   ok(await ev(()=>__t.LB.audio.names().includes('musique-menu')&&!__t.LB.audio.has('musique-menu')&&__t.LB.audio.stat.free>0),'Chapitre I : le tampon du menu est libere, le fichier compresse reste en memoire');
   await ev(()=>__t.goPhase(2));await sleep(1800);
-  ok((await L())===names('commun','phase2','phase3')&&await ev(()=>__t.sceneNow())==='phase2','Chapitre I : phase II = commun + phase2 + phase3 en avance, phase1 liberee');
+  ok((await L())===names('commun','phase2','phase3','palier1')&&await ev(()=>__t.sceneNow())==='phase2','Chapitre I : phase II = commun + phase2 + phase3 et palier 1 en avance, phase1 liberee');
   // mort et nouvel essai : meme scene, rien n'est libere ni recharge
   const free0=await ev(()=>__t.LB.audio.stat.free),dec0=await ev(()=>__t.LB.audio.stat.dec);
   await ev(()=>{__t.getQ().mode='lost';__t.start()});await sleep(900);
-  ok((await L())===names('commun','phase2','phase3')&&await ev(()=>__t.sceneNow())==='phase2'&&(await ev(()=>__t.LB.audio.stat.free))===free0&&(await ev(()=>__t.LB.audio.stat.dec))===dec0,'Chapitre I : mort puis nouvel essai en phase II : meme scene, aucun son libere ni redecode');
+  ok((await L())===names('commun','phase2','phase3','palier1')&&await ev(()=>__t.sceneNow())==='phase2'&&(await ev(()=>__t.LB.audio.stat.free))===free0&&(await ev(()=>__t.LB.audio.stat.dec))===dec0,'Chapitre I : mort puis nouvel essai en phase II : meme scene, aucun son libere ni redecode');
   // retour sur une scene deja vue : redecode sans redemander le fichier
   await ev(()=>__t.LB.audio.scene('phase1','phase2'));await sleep(1200);
   ok(await ev(()=>__t.LB.audio.has('musique-p1')&&__t.LB.audio.has('musique-p2')),'Chapitre I : retour sur phase1 -> redecode');
   ok((await asked()).filter(n=>n==='phase1').length===1,'Chapitre I : le fichier de groupe n\'est demande qu\'une fois ('+await asked()+')');
-  await ev(()=>__t.LB.audio.scene('phase2','phase3'));await sleep(900);
+  await ev(()=>__t.LB.audio.scene('phase2',['phase3','palier1']));await sleep(900);
   // menu depuis une partie en cours : la partie reprenable et le debut du jeu en avance
   await ev(()=>{__t.getQ().mode='play';__t.showMenu(true)});await sleep(1800);
   ok((await L())===names('commun','menu','phase1','phase2')&&await ev(()=>__t.sceneNow())==='menu','Chapitre I : menu depuis la phase II = commun + menu + phase2 (reprise) + phase1 (nouvelle partie)');
   await ev(()=>__t.hideMenu());await sleep(1800);
-  ok((await L())===names('commun','phase2','phase3'),'Chapitre I : reprise de la phase II -> menu et phase1 liberes');
+  ok((await L())===names('commun','phase2','phase3','palier1'),'Chapitre I : reprise de la phase II -> menu et phase1 liberes');
   await ev(()=>__t.goPhase(3));await sleep(1800);
-  ok((await L())===names('commun','phase3','outro')&&await ev(()=>__t.sceneNow())==='phase3','Chapitre I : phase III = commun + phase3 + outro en avance (glas pret avant la fin)');
+  ok((await L())===names('commun','phase3','palier1','palier2')&&await ev(()=>__t.sceneNow())==='phase3','Chapitre I : phase III = commun + phase3 + palier en cours + palier suivant');
+  for(const [n,k,g] of [[2,'healed','palier3'],[3,'u5','palier4'],[4,'u55','final']]){await ev(k=>{const R=__t.getR();R.mode='play';R[k]=true},k);await sleep(1500);
+   ok((await L())===names('commun','phase3','palier'+n,g),'Chapitre I : palier '+n+' = lui + '+g+' en avance, les autres liberes')}
+  await ev(()=>{__t.getR().mode='lost'});await sleep(900);ok(await ev(()=>__t.LB.audio.has('musique-p3-1')),'Chapitre I : defaite en phase III, palier 1 pret pour le nouvel essai');await ev(()=>{__t.getR().mode='play'});await sleep(900);
   await ev(()=>__t.startFinale());await sleep(1800);
-  ok((await L())===names('commun','outro','menu')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + outro + menu en avance) ('+await L()+')');
+  ok((await L())===names('commun','final','outro')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + final + outro en avance) ('+await L()+')');
   ok(await ev(()=>{const h=__t.LB.audio.play('glas'),i=__t.LB.audio.play('impact');if(h)h.stop();if(i)i.stop();return !!h&&!!i}),'Chapitre I : le glas et les bruitages communs jouent pendant le final');
   // rejeu de l'intro depuis le menu : la bande son est decodee avant le lancement
   await ev(()=>__t.showMenu(false));await sleep(900);
@@ -275,7 +278,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   await ctx.close();
   { // ouverture directe d'une scene par URL (?fin=1) : la scene outro se charge sans passer par le menu
    const {ctx,p}=await page(b,f1,INIT,'?fin=1');await p.mouse.click(5,5);await sleep(2000);
-   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','outro','menu'),'Chapitre I : ?fin=1 -> scene outro, commun + outro + menu en avance ('+await packsAsked(p)+')');
+   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','final','outro'),'Chapitre I : ?fin=1 -> scene outro, commun + final + outro en avance ('+await packsAsked(p)+')');
    await ctx.close();
   }
   { // fichier de groupe absent : rien ne casse, le groupe reste muet, un nouvel appel le recharge
@@ -285,9 +288,9 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(await ev(()=>__t.LB.audio.packs().phase2)==='fail','Chapitre I : fichier de groupe absent (phase2) -> echec note, sans erreur');
    await ev(()=>__t.goPhase(2));await sleep(1500);
    ok(await ev(()=>!!__t.getQ()&&__t.sceneNow()==='phase2'&&__t.LB.audio.play('musique-p2')===null&&__t.LB.audio.has('musique-p1')===false),'Chapitre I : la phase II se joue, le groupe manquant reste muet');
-   ok(await ev(()=>__t.LB.audio.has('musique-p3-1')&&__t.LB.audio.has('esquiver')===false),'Chapitre I : les autres groupes se chargent normalement (phase3 en avance)');
+   ok(await ev(()=>__t.LB.audio.has('musique-p3-1')&&__t.LB.audio.has('esquiver')===false),'Chapitre I : les autres groupes se chargent normalement (palier 1 en avance)');
    fs.writeFileSync(path.join(D2,'sounds/phase2.js'),keep);
-   await ev(()=>__t.LB.audio.scene('phase2','phase3'));await sleep(1500);
+   await ev(()=>__t.LB.audio.scene('phase2',['phase3','palier1']));await sleep(1500);
    ok(await ev(()=>__t.LB.audio.packs().phase2==='ok'&&__t.LB.audio.has('esquiver')&&__t.LB.audio.has('musique-p2')),'Chapitre I : le fichier revenu se recharge a la scene suivante');
    await ctx.close();
   }
