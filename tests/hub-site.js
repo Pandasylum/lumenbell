@@ -15,7 +15,7 @@
 const path=require('path'),http=require('http'),fs=require('fs');const launch=require('./launch');
 const ROOT=path.resolve(__dirname,'..'),SITE=path.join(ROOT,'site'),errs=[];
 const check=(c,msg)=>{if(!c)errs.push(msg)};
-const TYPES={'.html':'text/html; charset=utf-8'};
+const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u.endsWith('/')?u+'index.html':u);
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return}
  r.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
