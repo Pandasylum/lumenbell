@@ -173,12 +173,12 @@ const FPIECES=[[[[.34,-1.2],[1.1,-1.2],[1.1,-.72],[.62,-.66],[.42,-.74],[.2,-.66
 function finBreak0(e,glow){return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H]));c.save();c.clip(pa);if(e>0)c.clip(PP(VANE.map(([u,v])=>[u*L,v*H])));vane(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});if(glow>0){c.globalAlpha*=glow;c.globalCompositeOperation='source-atop';c.restore();c.save();c.clip(pa);const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(f);c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}c.restore();if(glow>.3||e>0){const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.save();c.clip(f);c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=2.6;c.stroke(pa);c.restore()}c.restore()}}}
 function sharkDie(c,T,dis){W_.adv=1;c.save();c.globalAlpha=1-dis;drawShark(c,{X:624,Y:206+Math.sin(T*.9)*5+dis*30,a:.12*dis,jaw:.9,bite:0,gash:.86*(1-dis),tear:0,eyesK:.4*(1-dis),fl:1,fin:0},T,1-dis);c.restore();W_.adv=0}
 const FOU=LB.foudre.make('255,232,170');
-function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}if(sg.moon0)W_.bites=sg.moon0}
+function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}}
 function render(c,sg,t,T){TTG=T;BLT=t;
   world(sg);if(sg.draw){sg.draw(c,t,T);return}
   const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced();
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
-  if(sg.script==='ult2'){W_.bites=Math.max(sg.moon0||0,sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0));W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
+  if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
   const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?sampleR(sg.keys,t):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;
   /* caméra et secousses ; le premier plan reste fixe */
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));

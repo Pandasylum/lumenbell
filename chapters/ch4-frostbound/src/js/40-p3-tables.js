@@ -9,6 +9,7 @@ const P3T={
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
   entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
   reprise:2,                                  /* partie où l'on reprend après une défaite contre le Grand Blanc, avant ou après la lune */
+  ultime:2,                                   /* PV enlevés par le contre d'un ultime */
   avance:2,                                   /* PV du boss d'où l'on cuit le décor de la partie suivante */
   fin:{carte:4.2},                            /* le nom s'écrit, puis la carte */
   de:{copie:1.8,chute:2,vague:1.2},deMax:{easy:9,normal:9,hard:1.5}};   /* tenues longues : durée ; plus courtes en Difficile, où la garde se fatigue en 2 s */

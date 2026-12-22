@@ -1,6 +1,6 @@
 // Chapitre IV, phase III (le Scribe, le Grand Blanc, le Grand Blanc avancé), en temps simulé : node tests/ch4-p3.js [easy|normal|hard ...]   Sortie attendue : errs []
 // Par difficulté : 1. un joueur qui réussit tout va de la carte au nom écrit sans perdre un PV (trois barres pleines, rages, ultimes, blessures, souvenirs laissés) ; 2. un joueur qui ne touche à rien tombe,
-// et reprend chez le Scribe ; tombé contre le Grand Blanc, avant ou après la lune, il reprend au Grand Blanc 1, sans blessure ; 3. un joueur qui rate un coup sur onze finit aussi (rages et ultimes relancés) ; 4. un joueur qui renvoie chaque souvenir : le boss reprend des PV, jamais plus que sa barre, et le Veilleur ne perd rien.
+// et reprend chez le Scribe ; tombé contre le Grand Blanc, avant ou après la lune, il reprend au Grand Blanc 1, sans blessure ; 3. un joueur qui rate un coup sur onze finit aussi (rages et ultimes relancés) ; 4. un joueur qui renvoie chaque souvenir : le boss reprend des PV, jamais plus que sa barre, le contre de l'ultime l'achève même s'il vient d'en reprendre un, et le Veilleur ne perd rien.
 // L'image n'est dessinée que dans la première partie : c'est elle qui coûte.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
@@ -22,13 +22,13 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
-    const barres={easy:'3+5+4',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,fin',seul=process.env.SEUL;
+    const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,fin',seul=process.env.SEUL;
     let r;
     if(!seul||seul==='1'){r=await part({joue:1,image:!process.env.VITE,max:500});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.barres===barres&&r.bl===bl&&r.trop===0&&r.soins===0&&r.souv>0&&['r3p1','naissance','r1p2','r3p2','lune','r1p3','r3p3'].every(x=>r.tours.includes(x))&&r.tours.includes('r2p2')===(d==='hard')&&r.tours.includes('r2p3')===(d==='hard')&&r.serre>=.9);
       if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(26000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}}
     if(!seul||seul==='2'){r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0&&r.part===1);
       for(const [arret,ici] of [[0,1],[2,2],[3,2]]){if(arret)r=await part({joue:1,max:400,arret});const avant=await pg.evaluate(()=>window.__lbTest.chap.S().g3.part),q=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;for(let i=0;i<120*30&&Z.S().mode==='play';i++)await window.__avance(1000/30);const m=Z.S().mode;Z.reessaie();await window.__avance(3000);return{m,part:Z.S().g3.part,pv:Z.S().bossHp,max:Z.S().bossMax,hp:Z.S().hp,bl:Z.S().g3.bl.join()}});dit('reprise, tombé en partie '+avant,q,avant===(arret||1)&&q.m==='dead'&&q.part===ici&&q.pv===q.max&&q.hp>0&&!q.bl)}}
     if(!seul||seul==='3'){r=await part({joue:1,soigne:1,rate:11,max:700});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0)}
-    if(!seul||seul==='4'){r=await part({joue:1,renvoie:1,max:700});dit('renvoie les souvenirs',r,r.mode==='ko'&&r.perdus===0&&r.soins>0&&r.trop===0)}
+    if(!seul||seul==='4'){r=await part({joue:1,renvoie:1,max:700});dit('renvoie les souvenirs',r,r.mode==='ko'&&r.perdus===0&&r.soins>0&&r.trop===0&&[2,3].every(p=>r.tours.split('r3p'+p).length===2))}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

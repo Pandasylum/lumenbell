@@ -510,7 +510,7 @@ LB.BOSS_DIFF={
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
-LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:4,rages3:[]}},requin:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}},lune:{easy:{hp3:4,rages3:[2]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,2]}}}};   
+LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:4,rages3:[]}},requin:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}},lune:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,2]}}}};   
 LB.bossDiff=(name,chap,boss)=>{
   const O=LB.BOSS_OVERRIDE[chap]||{},o=Object.assign({},LB.BOSS_DIFF[name],(O['*']||{})[name],boss?(O[boss]||{})[name]:null);
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
@@ -4628,6 +4628,7 @@ const P3T={
   saut:.62,cast:.6,touche:.5,                 
   entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
   reprise:2,                                  
+  ultime:2,                                   
   avance:2,                                   
   fin:{carte:4.2},                            
   de:{copie:1.8,chute:2,vague:1.2},deMax:{easy:9,normal:9,hard:1.5}};   
@@ -5644,12 +5645,12 @@ const FPIECES=[[[[.34,-1.2],[1.1,-1.2],[1.1,-.72],[.62,-.66],[.42,-.74],[.2,-.66
 function finBreak0(e,glow){return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H]));c.save();c.clip(pa);if(e>0)c.clip(PP(VANE.map(([u,v])=>[u*L,v*H])));vane(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});if(glow>0){c.globalAlpha*=glow;c.globalCompositeOperation='source-atop';c.restore();c.save();c.clip(pa);const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(f);c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}c.restore();if(glow>.3||e>0){const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.save();c.clip(f);c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=2.6;c.stroke(pa);c.restore()}c.restore()}}}
 function sharkDie(c,T,dis){W_.adv=1;c.save();c.globalAlpha=1-dis;drawShark(c,{X:624,Y:206+Math.sin(T*.9)*5+dis*30,a:.12*dis,jaw:.9,bite:0,gash:.86*(1-dis),tear:0,eyesK:.4*(1-dis),fl:1,fin:0},T,1-dis);c.restore();W_.adv=0}
 const FOU=LB.foudre.make('255,232,170');
-function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}if(sg.moon0)W_.bites=sg.moon0}
+function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}}
 function render(c,sg,t,T){TTG=T;BLT=t;
   world(sg);if(sg.draw){sg.draw(c,t,T);return}
   const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced();
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
-  if(sg.script==='ult2'){W_.bites=Math.max(sg.moon0||0,sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0));W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
+  if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
   const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?sampleR(sg.keys,t):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
@@ -5730,7 +5731,7 @@ const prepare=k=>LOTS[k].some(q=>q.prepare()),vide=k=>LOTS[k].forEach(q=>q.vide(
 const SALLE={prepare:avecScribe=>(avecScribe?[A4.Q,SC4.Q,S5.Q]:[A4.Q,SC4.Q]).some(q=>q.prepare()),fond:(c,T,o)=>{wReset();Object.assign(W_,o);roomBack(c,T);if(o){W_.vx=0;W_.lan=null}},devant:roomFront,pupitre,scribe,buee:breath,lanterne:S5.LAN,vide(){for(const q of [A4.Q,SC4.Q,S5.Q])q.vide()}};
 return{SALLE,render,seg,trSeg,luneDraw,finDraw,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:PL_T.fin.d+P3T.fin.carte,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();
 const {GEST}=P3;
-const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,souvN:0,lune0:0,passage:null,plein:null,fin:0,frappe:-9});
+const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
 const temps3=()=>gt-S.g3.t0;
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
 function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
@@ -5738,7 +5739,7 @@ function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{con
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
 function lance3(o,rage,mots){const G=S.g3,P=PARTIES[G.part],s=P3T.suite,start=G.sg&&G.sg.w===P.w?P3.depart(G.sg,temps3(),gt):null;
   const sg=P3.seg(P.w,coups3(mots||mots3(o)),o.c,Object.assign({start:start||undefined,bl:G.bl.slice(),gain:o.bl||null},o.o));
-  sg.len=sg.contre?sg.th+(rage?s.rage:s.sort):sg.len;sg.rage=rage||0;if(o.im)sg.beats.forEach(b=>{if(b.k==='souv')b.im=o.im});sg.ok=sg.parf=0;if(sg.script==='ult2'){sg.moon0=G.lune0;if(G.lune0)sg.beats.forEach(b=>{if(b.k==='lune')b.deja=1})}
+  sg.len=sg.contre?sg.th+(rage?s.rage:s.sort):sg.len;sg.rage=rage||0;if(o.im)sg.beats.forEach(b=>{if(b.k==='souv')b.im=o.im});sg.ok=sg.parf=0;
   pose3(sg);return sg}
 function pose3(sg){const G=S.g3;G.sg=sg;G.t0=gt;G.act=G.act.filter(a=>gt-a.t0<1);G.charge=null}
 function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&lecon3())return;
@@ -5784,10 +5785,10 @@ function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
 function relacheP3(){const G=S.g3,c=G.charge;lache3();if(!c)return;G.charge=null;const b=c.b,t=temps3();if(b.res)return;
   if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-P3T.lacher.avance){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
   else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}
-function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?S.bossHp:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   
+function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?P3T.ultime:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
   son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
-  if(sg.script==='ult2')G.lune0=3;if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
+  if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
   if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 function passage3(k){const G=S.g3;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
   if(k==='naissance'){$('live').textContent=TXT[3].naissance();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
