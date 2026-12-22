@@ -184,7 +184,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
   if(fixe){sh=0;z=1}
-  c.save();if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(sh>0)c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
+  c.save();TF.cam(c,430,300,fixe);if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(!fixe)sh+=S.shake*.35;if(sh>0)c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
   if(arch)roomBack(c,T);else voidBack(c,T);
   if(R&&R.back)R.back(c,t,T,sg);
   if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th)}
@@ -197,7 +197,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   /* sorts : ce qui passe derrière le Veilleur se dessine ici, le reste s'empile dans front */
   if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}
   for(const b of sg.beats)if(ARMS[b.k]){const F=X.front;X.front=[];RATE=b.res==='rate';ARMS[b.k](c,b,t,X,sg);RATE=false;const N=X.front,r=b.res==='rate';X.front=F;if(N.length)F.push(()=>{RATE=r;for(const f of N)f();RATE=false})}
-  if(Rq){const seen=new Set();for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
+  if(Rq){for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
     if(X.mir>0&&!(Rq.clipL===MF))standPage(c,MF,X.mir,T);if(X.mir>0&&Rq.clipL===MF)standPage(c,MF,X.mir,T);
     if(!Rq.beh){if(sg.script==='ventre')rayons(c,Rq,T,ez(S01(t,.6,1))*(1-S01(t,Th,.3)));if(C&&C.k==='fin'){if(t>C.t)phare(c,Rq,T,t,C,Th,wo);Rq.fin=0;Rq.finFx=finBreak(t-Th,ez(S01(t,C.t+.7,Th-C.t-.75)))}drawShark(c,Rq,T)}
     BLW.scene(c,sg,t,T);
@@ -212,7 +212,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   if(Rq)for(const b of sg.beats)if(b.k==='croc'){RATE=b.res==='rate';mors(c,t-b.t);RATE=false}
   if(gt-S.g3.touche<.7)blesse(c,gt-S.g3.touche);
   /* contres */
-  if(touche&&t>C.t){const u=S01(t,C.t,Th-C.t),e=t-Th,k=C.k,hd=Rq&&sPt(Rq,T,.13,0),bd=Rq&&sPt(Rq,T,.45,0);
+  if(touche&&t>C.t){const u=S01(t,C.t,Th-C.t),e=t-Th,k=C.k,bd=Rq&&sPt(Rq,T,.45,0);
     if(k==='meche')cMeche(c,u,e,T);if(k==='oiseau')cOiseau(c,u,e,T);if(k==='rature')cRature(c,u,e,T,wo);if(k==='delie')cDelie(c,u,e,T,wo,[H.x,H.y],t);
     if(k==='colonne')cColonne(c,u,e,T,B2[0],B2[1],e<0?sPt(Rq,T,.42,.7):[540,266]);if(k==='couture')cCouture(c,u,e,T,Rq,wo);if(k==='comete')cComete(c,u,e,T,wo,e<0?sPt(Rq,T,.1,-.3):[446,176]);if(k==='livre')cLivre(c,u,e,T,bd);
     if(k==='pages')cPages(c,u,e,T,bd,wo);if(k==='hamecon')cHamecon(c,u,e,T,gueule2(Rq,T),wo);if(k==='brasier')cBrasier(c,u,e,T,bd);if(k==='const')cConst(c,u,e,T,bd,wo);
@@ -220,7 +220,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
       if(k==='fin'){star8g(c,wo.lx,wo.ly,46*ez(S01(t,C.t,.4))*(1-S01(t,Th+.3,.5)),T,1);hitFx(c,e,P,.95,12)}
       else if(tt<K.hit[k]+1.5){FOU.charge(c,tt,[wo.lx,wo.ly],run);FOU.foudre(c,tt,K.hit[k],P,k==='eclat',HY+4)}
       if(k==='eclat'&&e>0)chips(c,W_.mx-70,W_.my+40,e,{n:26,v:300,s:15,seed:53,a0:0,da:TAU,life:1.4,g:500})}}
-  if(sg.dessus)sg.dessus(c);
+  LB.parfait.draw(c);TF.braises(c);
   c.restore();
   if(arch)roomFront(c,T);else voidFront(c,T);
   vign4(c,.5+.12*(dk>0?1:0));
@@ -255,7 +255,7 @@ const seg=(w,beats,ck,o)=>{const e=pose(beats),Tc=e+K.lag;return fig(Object.assi
 const trSeg=()=>({w:A_,beats:[],len:PL_T.tr.d-1.1,draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}});
 /* fin : plan validé, puis la caméra s'approche du pupitre et le nom s'écrit, en lumière (écriture illisible : aucun mot inventé) */
 function finDraw(c,t,T){const d=PL_T.fin.d,z=ez(S01(t,d-.6,1.6));c.save();if(z>0){const q=1+3.1*z;c.translate(lp(0,480,z),lp(0,270,z));c.scale(q,q);c.translate(lp(0,-604,z),lp(0,-326,z))}
-  const lm=ez(S01(t,.2,2.4)),lv=1-ez(S01(t,3,2));W_.moon=1;W_.bel=1-S01(t,.2,.6);W_.dark=.22*(1-ez(S01(t,0,1.6)));W_.ml=ez(S01(t,.3,2.6));W_.ms=lp(.28,LM.s,lm);W_.mx=lp(618,LM.x,lm);W_.my=lp(206,LM.y,lm)-Math.sin(lm*Math.PI)*30;retourDraw(c,t,T);W_.bel=1;W_.ml=1;W_.dark=0;
+  const lm=ez(S01(t,.2,2.4));W_.moon=1;W_.bel=1-S01(t,.2,.6);W_.dark=.22*(1-ez(S01(t,0,1.6)));W_.ml=ez(S01(t,.3,2.6));W_.ms=lp(.28,LM.s,lm);W_.mx=lp(618,LM.x,lm);W_.my=lp(206,LM.y,lm)-Math.sin(lm*Math.PI)*30;retourDraw(c,t,T);W_.bel=1;W_.ml=1;W_.dark=0;
   if(z>0){const N=[];for(let i=0;i<=70;i++){const u=i/70,x=lp(590,628,u),y=lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6;N.push([x,y])}const w=S01(t,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}c.restore();if(z>0)vign4(c,.45*z)}
 /* ---------- ce que la logique demande ---------- */
 /* série perdue : plus de contre, la figure va au bout */
@@ -269,4 +269,6 @@ const cible=sg=>sg.w==='arch'?[RS.x+90,RS.y-60]:[560,220],oeil=t=>ez(S01(t,0,.5)
 const LOTS={salle:[A4.Q,SC4.Q,S5.Q],requin:[S3,GB4.Q,V4.Q,TR.Q,PAP]};
 /* cuit une pièce du lot et rend vrai, tant qu'il en manque */
 const prepare=k=>LOTS[k].some(q=>q.prepare()),vide=k=>LOTS[k].forEach(q=>q.vide());
-return{render,seg,trSeg,luneDraw,finDraw,LU,NAIT:PL_T.tr.rise.map(x=>x+.6),finLen:PL_T.fin.d+P3T.fin.carte,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();
+/* la salle et le Scribe seuls, pour les films : cuire (une pièce par appel, vrai tant qu'il en reste), fond et devant du décor, pupitre, Scribe (options de 43), buée, place de sa lanterne */
+const SALLE={prepare:avecScribe=>(avecScribe?[A4.Q,SC4.Q,S5.Q]:[A4.Q,SC4.Q]).some(q=>q.prepare()),fond:(c,T)=>{wReset();roomBack(c,T)},devant:roomFront,pupitre,scribe,buee:breath,lanterne:S5.LAN};
+return{SALLE,render,seg,trSeg,luneDraw,finDraw,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:PL_T.fin.d+P3T.fin.carte,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();

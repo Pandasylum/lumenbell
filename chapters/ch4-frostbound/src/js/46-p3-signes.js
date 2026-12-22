@@ -43,7 +43,7 @@ function souvenir(c,k,x,y,s,rot,al,T,o){if(al<=0)return;o=o||{};const L=SOUV[k],
     c.strokeStyle='rgba(6,22,58,.62)';c.lineWidth=7.4;c.stroke(pa);c.strokeStyle=o.gold?'rgba(255,200,110,.35)':'rgba(134,207,224,.5)';c.lineWidth=5;c.stroke(pa);c.strokeStyle=o.gold?'#fff3cf':o.gk>0?mixC('#e0f2f8','#ffe2a0',cl(o.gk)):o.white?'#fcfeff':'#e0f2f8';c.lineWidth=o.w||2.4;c.stroke(pa)}
   if(!(o.pull>0))for(let i=0;i<7;i++){const u=(T*.4+i/7)%1;c.fillStyle='rgba(223,241,249,'+(.7*(1-u))+')';c.fillRect(x+Math.cos(i*2.4)*s*1.05+u*14,y+Math.sin(i*2.4)*s+u*26,1.8,1.8)}
   c.restore()}
-const {noyau,noyauDessus}=VX4,VT={spin:3.4,rb:30,full:.08};   /* vortex commun : tour, rayon plein, durée où il tremble */
+const {noyau,noyauDessus,NOY}=G4.VX4,VT={spin:3.4,rb:30,full:.08};   /* vortex commun : tour, rayon plein, durée où il tremble */
 /* ---------- vortex officiel du tenir / relâcher (jeu, C3) ----------
    Mêmes noyau, réglages (VT) et trajet ; seule la matière change. Pleine, la boule se fend et tremble : on relâche, elle éclate. */
 NOY.t.encre=['#060f22','#0e203c','#244667','#d9eef6'];
@@ -56,14 +56,13 @@ function aL(S,s){const dx=S[0]-BALL[0],dy=(S[1]-BALL[1])/.86,R=Math.hypot(dx,dy)
 function ruban(c,L,w,cols){if(L.length<3)return;const A=[],B=[],n=L.length-1;L.forEach((p,i)=>{const q=L[Math.min(n,i+1)],o=L[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,z=w(i/n);A.push([p[0]-dy/l*z,p[1]+dx/l*z]);B.push([p[0]+dy/l*z,p[1]-dx/l*z])});
   const P=PP(A.concat(B.slice().reverse()));c.save();c.lineJoin='round';c.strokeStyle=cols[2];c.lineWidth=2.6;c.stroke(P);fill(c,P,cols[0]);const M=L.map((p,i)=>[lp(p[0],B[i][0],.4),lp(p[1],B[i][1],.4)]);rim(c,M.slice(1,-1),cols[1],Math.max(1.2,w(.4)*.5));c.restore()}
 const RUB={encre:['#050f26','#4f86ac','#e2f4ee'],etoile:['#9fdbe6','#ffffff','#f4fcf2']};
-function vortex(c,t,q,m,o){o=o||{};if(t<q.a)return 0;const N=26,T=q.T,f=q.a+q.d,tt=Math.min(t,T),k=ez(aP(tt,q,AS.boule)),full=tt>=f,S=o.src||[BALL[0]+90,BALL[1]-50],
+function vortex(c,t,ch,m,o){o=o||{};if(t<ch.a)return 0;const N=26,T=ch.T,f=ch.a+ch.d,tt=Math.min(t,T),k=ez(aP(tt,ch,AS.boule)),full=tt>=f,S=o.src||[BALL[0]+90,BALL[1]-50],
     C=full?[BALL[0]+Math.sin(tt*70)*1.6,BALL[1]+Math.cos(tt*83)*1.1]:BALL,sc=1-.14*ez(pg(tt,f,f+VT.full)),cr=full?.45+.55*pg(tt,f,f+.4):0,rk=VT.rb*sc*Math.pow(k,.55),d=t-T;
-  const P=i=>{const R=VR[i],s=ez(aP(tt,q,[.02+.5*i/N,.46+.5*i/N])),rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),an=i*2.39996+(tt-f)*VT.spin*(1-.8*(full?1:0)),v=[C[0]+Math.cos(an)*rr,C[1]+Math.sin(an)*rr*.8],p=aL([S[0]+(R[0]-.5)*26,S[1]+(R[1]-.5)*26],s),q=ez(pg(s,.72,1));return[lp(p[0],v[0],q),lp(p[1],v[1],q),an*2+i,6*(.8+.5*R[2])*(1-.25*q),S01(s,.01,.1)]};
+  const P=i=>{const R=VR[i],s=ez(aP(tt,ch,[.02+.5*i/N,.46+.5*i/N])),rr=VT.rb*.88*sc*Math.sqrt((i+.5)/N),an=i*2.39996+(tt-f)*VT.spin*(1-.8*(full?1:0)),v=[C[0]+Math.cos(an)*rr,C[1]+Math.sin(an)*rr*.8],p=aL([S[0]+(R[0]-.5)*26,S[1]+(R[1]-.5)*26],s),q=ez(pg(s,.72,1));return[lp(p[0],v[0],q),lp(p[1],v[1],q),an*2+i,6*(.8+.5*R[2])*(1-.25*q),S01(s,.01,.1)]};
   if(d<0){if(rk>1)noyau(c,m,C[0],C[1],rk,{seed:7,time:tt,gy:HY+8});
-    if(RUB[m]&&!full){const h=ez(aP(t,q,AS.part)),q=ez(aP(t,q,AS.queue)),L=[];if(h>q+.02){for(let i=0;i<=34;i++)L.push(aL(S,lp(q,h,i/34)));const v=aV(t,q),z=o.r||14;ruban(c,L,u=>Math.max(.4,(lp(z*(.35+.65*v),z*.5,u))*Math.min(1,u*5+(q<=0?.9:.05))*Math.min(1,(1-u)*4+.12)),RUB[m])}}
+    if(RUB[m]&&!full){const h=ez(aP(t,ch,AS.part)),q=ez(aP(t,ch,AS.queue)),L=[];if(h>q+.02){for(let i=0;i<=34;i++)L.push(aL(S,lp(q,h,i/34)));const v=aV(t,ch),z=o.r||14;ruban(c,L,u=>Math.max(.4,(lp(z*(.35+.65*v),z*.5,u))*Math.min(1,u*5+(q<=0?.9:.05))*Math.min(1,(1-u)*4+.12)),RUB[m])}}
     for(let i=0;i<N;i++){const p=P(i);morceau(c,m,p[0],p[1],p[3],p[2],p[4],i)}if(rk>1)noyauDessus(c,m,C[0],C[1],rk,cr,7);return k}
   if(d>1.3)return 1;
   for(let i=0;i<N;i++){const p=P(i),R=VR[i],an=Math.atan2(p[1]-(HY-80),p[0]-VX-18)+(R[3]-.5)*1.4,v=260+R[2]*300;morceau(c,m,p[0]+Math.cos(an)*v*d,p[1]+Math.sin(an)*v*d*.8+380*d*d,p[3],p[2]+d*9*(R[2]-.5),1-pg(d,.45,.9),i)}
   if(d<.6){const r=rn(7);for(let i=0;i<16;i++){const an=-.45+(r()-.5)*2.2,sp=320*(.4+r()),x=BALL[0]+Math.cos(an)*sp*d,y=BALL[1]+Math.sin(an)*sp*d+420*d*d,z=(3+r()*6)*(1-d/.6),q=r()*6+d*9;fill(c,PP([[x+Math.cos(q)*z,y+Math.sin(q)*z],[x+Math.cos(q+2.2)*z,y+Math.sin(q+2.2)*z],[x+Math.cos(q+4)*z*.7,y+Math.sin(q+4)*z*.7]]),NOY.t[m][i%3===2?3:i%3])}}
   return 1}
-function pips(c,x,y,n,max,flash,lab,right){c.save();{const w=max*19+16;c.fillStyle='rgba(7,17,37,.72)';c.beginPath();c.roundRect(right?x-w+6:x-8,y-27,w,42,6);c.fill()}c.font="600 13px 'Alegreya SC',serif";c.fillStyle='#bddbe5';c.textAlign=right?'right':'left';c.fillText(lab,x,y-12);for(let i=0;i<max;i++){const X=right?x-8-(max-1-i)*19:x+8+i*19,on=i<Math.floor(n+1e-6),f=flash&&i===flash[0]?flash[1]:0,s=7+4*f;const P=PP([[X-s,y],[X,y-s],[X+s,y],[X,y+s]]);fill(c,P,on?(right?'#d6eaf2':'#ffd27a'):'rgba(11,25,49,.8)');if(f>0)fill(c,P,'rgba(252,254,255,'+f+')');c.strokeStyle='rgba(187,218,230,.7)';c.lineWidth=1.2;c.stroke(P)}c.restore()}

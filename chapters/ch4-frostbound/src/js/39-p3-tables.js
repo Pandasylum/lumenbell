@@ -7,7 +7,7 @@ const P3T={
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
-  entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6},
+  entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
   fin:{carte:4.2},                            /* le nom s'écrit, puis la carte */
   de:{copie:1.8,chute:2,vague:1.2}};          /* tenues longues : durée */
 /* un tour : ses coups, son contre ; f : en Facile (deux gestes au plus) ; d : en Difficile s'il diffère */
@@ -26,3 +26,12 @@ const PARTIES={
 /* souvenirs seuls, avant le sort de ce rang (Facile : rares) ; en Difficile ils sont arrachés après un dernier coup à bloquer : toujours en partie 3, un sort sur trois en partie 2 */
 const SOUV3={easy:{2:[2],3:[1]},normal:{2:[1,3,5],3:[1,3,5]},hard:{2:[],3:[]}};
 const DESSINS=['visage','oiseau','enfant','main','maison','cloche'];
+/* bruits : [son, écart en secondes avec l'instant du coup, 1 : compté depuis le début de la tenue] ; _nom : pendant un passage, depuis son début */
+const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse',-1.1],['rafale',-.25]],dard:[['plume',-.32]],fauche:[['fouet',-.1]],
+  aileron:[['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-1.5],['rafale',-.5]],larme:[['goutte',-1.6]],gicle:[['gerbe',-.12]],livre:[['claque',-.05]],rase:[['froisse',-.4]],
+  mirF:[['froisse',-1.2],['croc',-.03]],mirB:[['froisse',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['croc',-.03]],queue:[['queue',-.4]],tempete:[['rafale',-1.4],['froisse',-.6]],etoile:[['etoile',-2],['etoile',-1]],
+  souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
+  copie:[['gratte',0,1],['gratte',1,1]],chute:[['rafale',0,1],['froisse',1,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
+  _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
+  _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],
+  _fin:[['casse',.1],['froisse',3],['rafale',4.4],['lettres',7.4],['ecrit',11.6]]};

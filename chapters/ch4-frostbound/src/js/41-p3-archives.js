@@ -109,7 +109,7 @@ const lustre=()=>LB.cacheLayer(150,140,c=>{c.translate(75,8);const f=v=>T('fer',
     c.strokeStyle=f(.1);c.lineWidth=10;c.beginPath();c.ellipse(0,56,60,13,0,0,TAU);c.stroke();c.strokeStyle=f(.3);c.lineWidth=7;c.beginPath();c.ellipse(0,56,60,13,0,0,Math.PI);c.stroke();c.strokeStyle=f(.8);c.lineWidth=1.3;c.beginPath();c.ellipse(0,53,60,13,0,.1,Math.PI-.1);c.stroke();
     for(let i=0;i<9;i++){const a=i/9*TAU+.2,x=Math.cos(a)*58,y=55+Math.sin(a)*12,h=12+((i*5)%4)*3;poly(c,[[x-3.4,y],[x+3.4,y],[x+3,y-h],[x-3,y-h]],T('neige',.34));poly(c,[[x-3.4,y],[x-.6,y],[x-.6,y-h],[x-3,y-h]],T('neige',.86));brise(c,[[x,y-h],[x+1,y-h-4]],f(.1),1.2)}
     neige(c,-52,52,46,5,161,-1);glacons(c,-58,58,66,30,163,9)},{k:Math.min(LB.dpr,1.6)});
-const Q=cuve('salle',{salle,bas,lus:lustre});
+const Q=cuve('salle',{salle,bas,lus:lustre},['p3','intro','outro']);
 return{livres,feuille,cla,travee,colonne,glac:glacons,E,X0,WW,Q,og}})();
 if(!K4.R.verre)Object.assign(K4.R,{verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4']});
 /* ---------- la vie de la salle : lustre, neige par la vitre, givre en suspens, gouttes, rouleau ---------- */

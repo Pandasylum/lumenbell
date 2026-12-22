@@ -1,7 +1,7 @@
 /* ---------- G4 : le givre du chapitre : amas, pointes, lance, éclat, sillon, poudre, souffle, neige qui tombe ----------
    Pièces cuites une fois ; en direct, une image par pièce. Formes de lumière : LB.fx. Vortex du tenir : LB.vortex (commun), matière givre. */
 const G4=(()=>{const {E,R,T,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,neige,cristal}=K4,FX=LB.fx;
-const VX4=LB.vortex.make({rim:a=>'rgba(214,240,246,'+a+')'}),NOY=VX4.NOY;NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];NOY.sh.givre='leaf';
+const VX4=LB.vortex.make({rim:a=>'rgba(214,240,246,'+a+')'}),NOY=VX4.NOY;NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];NOY.sh.givre='leaf';NOY.t.ombre=['#030a1e','#0c1f42','#1f4a78','#bfe8ea'];   /* givre : phases I à III ; ombre : la lame de la Sentinelle */
 const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]],ICE4=['#f7fffa','#86cfe0','#3f96bf','#c9f0f2'];
 let P=null;LB.mem.onLost(()=>{P=null});const k=()=>Math.min(LB.dpr,2);
 /* amas : cristaux en éventail qui percent la dalle, couche du fond sombre, couche de devant claire, neige soulevée au pied */
@@ -41,4 +41,4 @@ function tempete(c,t,a){if(a<=.02)return;for(let j=0;j<2;j++){const r=rn(321+j);
 function fleur(c,x,y,u,t){if(u<=0)return;const r=8+26*u;c.save();c.translate(x,y);c.rotate(t*.35);for(let i=0;i<6;i++){c.rotate(TAU/6);cristal(c,0,-3,0,r,2.6+1.4*u,.1);if(u>.35){cristal(c,0,-r*.5,.9,r*.42,1.8,.14);cristal(c,0,-r*.5,-.9,r*.42,1.8,.14)}}c.restore();FX.etoile(c,x,y,9+7*u,4,t*.35+.5,'#fbfff6',.3)}
 /* buée : deux coups de pinceau qui montent et s'effilent */
 function buee(c,m,d,dir){if(!m||d<0||d>1.3)return;for(let j=0;j<2;j++){const u=cl((d-j*.16)/1.1);if(u<=0||u>=1)continue;const g=c.globalAlpha;c.globalAlpha=g*.6*Math.sin(Math.PI*u);FX.virgule(c,m[0]-dir*(10+u*20+j*5),m[1]-u*15-j*3,8+u*10,4+u*5,dir>0?.4:-.2,dir>0?3.6:3.4,3.6*(1-u*.4),j?'#e9f7f2':'#9fcadb');c.globalAlpha=g}}
-return{init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,tenir,neigeAir,tempete,fleur,buee,RUB,TG,ICE4,bz}})();
+return{VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,tenir,neigeAir,tempete,fleur,buee,RUB,TG,ICE4,bz}})();

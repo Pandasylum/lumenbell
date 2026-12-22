@@ -8,8 +8,8 @@ const TAU=Math.PI*2;
 const W=960;
 const H=540;
 /* calques de la phase : cuve(nom, recettes) en cuit un à son premier usage ; prepare() en cuit un par appel, d'avance ; vide() rend le tout. Une recette = une fonction, ou une liste de fonctions. */
-function cuve(nom,REC){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
-  LB.mem.set('p3-'+nom,{uses:['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
+function cuve(nom,REC,uses){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
+  LB.mem.set('p3-'+nom,{uses:uses||['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
   for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('p3-'+nom);return Array.isArray(REC[k])?REC[k].map((_,i)=>un(k,i)):un(k,0)}});
   Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++)if(!C[k]||!C[k][i]){LB.mem.use('p3-'+nom);un(k,i);return true}return false};
   Q.vide=()=>{for(const k in C)C[k].forEach(LB.mem.zero);C={}};return Q}
