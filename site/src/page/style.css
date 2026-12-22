@@ -124,3 +124,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hcard.up.vfx-in{transform-origin:var(--tipX,50%) 100%;animation-name:vfxInUp}
 .hcard.vfx-out{transform-origin:var(--tipX,50%) 0;transition:opacity .18s,transform .18s;opacity:0;transform:translateY(-10px) scale(.6)}
 .hub>*:not(canvas){transition:opacity .4s}.hub.vfx-leave>*:not(canvas):not(.figwrap){opacity:0}
+/* composition d'affiche (grand écran, HUB_T.affiche) : titre en grand, seul en haut à gauche ; hauts faits dans la rangée du bas */
+html.affiche .hhead{left:var(--affX);right:auto;top:var(--affY);padding-top:0;text-align:left}
+html.affiche .brand{letter-spacing:.035em;padding-left:0}
+html.affiche #featBtn{position:relative;top:auto;left:auto}

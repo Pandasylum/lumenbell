@@ -44,6 +44,12 @@ const HUB_T={
      dessin de h × w unités ; horizon hz (part de la hauteur) ; Veilleur : pieds à vy (part de la hauteur), échelle vs·u */
   fig:{ref:{p:[430,800],l:[960,540]},rx:{p:.38,l:.34,max:360,rxP:1.04},ry:.15,ryK:1.15,cy:{p:.52,l:.54},ang:[120,180,240,300,0,60],
        sk:{p:.78,l:.8,sP:1.1,lo:.55,k:.6},h:150,w:38,hz:{p:.38,l:.36},vy:{p:.9,l:.965},vs:{p:1.15,l:1.05}},
+  /* composition d'affiche (décision docs/decisions/2026-12-22-hub-affiche.md) : écran d'au moins minR (largeur / hauteur) et plus haut que lowH. L = largeur utile
+     (× hauteur au plus, centrée) ; lune, centre (cen) et Veilleur (hero) : x en part de L, y et r en part de la hauteur ; rx part de L, ry part de la hauteur ; ang : angle de chaque
+     tour ; taille d'une tour : u·(lo + k·profondeur^p) ; ord : ordre de dessin, du fond vers l'avant ([étape des fils et de la brume, ou -1, indice de la tour]) ; nue : hauteur de la
+     nappe de nuages sous un pied (× taille) ; titre : place (x part de L, y part de la hauteur) et taille (part de la hauteur, part de L au plus) ; pan : largeur du panneau des hauts faits, écart (px) */
+  affiche:{minR:1.3,L:2.12,lune:{x:.655,y:.325,r:.315,max:.19},hz:.405,cen:{x:.655,y:.6},rx:.275,ry:.195,ang:[106,164,226,286,350,53],s:{lo:.42,k:1.3,p:1.6},
+    ord:[[0,3],[0,2],[1,4],[-1,1],[2,5],[-1,0]],hero:{x:.2,y:.872,s:1.32},nue:40,titre:{x:.045,y:.032,h:.112,w:.066},pan:{w:820,gap:48,top:72}},
   pulse:3.4,                                 // « à jouer » : période de la pulsation de la baie (s)
   beat:1.6,coreZ:26,                         // VII : période du battement (s) ; côté de sa zone (× u, px ; 12 px au moins), que la carte évite
   light:{dur:1.6,delay:.7,gap:.6},           // tour fêtée à l'arrivée : durée du fondu, délai après l'arrivée, écart entre deux tours (s)
@@ -145,11 +151,20 @@ function sprite(rgb){if(sprites[rgb])return sprites[rgb];const c=document.create
   r.addColorStop(0,'rgba('+rgb+',1)');r.addColorStop(.35,'rgba('+rgb+',.4)');r.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=r;g.fillRect(0,0,z,z);return sprites[rgb]=c}
 function glow(c,x,y,r,rgb,a){if(a<=0)return;c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.min(1,a);c.drawImage(sprite(rgb),x-r,y-r,2*r,2*r);c.restore()}
 /* géométrie de la figure (HUB_T.fig) : tours {n, x, y (pied), s, depth, h, w}, centre, Veilleur */
-function measure(){const F=HUB_T.fig,tall=H>W,o=tall?'p':'l',u=Math.min(W/F.ref[o][0],H/F.ref[o][1]);
+function affiche(){const A=HUB_T.affiche,F=HUB_T.fig,u=Math.min(W/F.ref.l[0],H/F.ref.l[1]),L=Math.min(W,A.L*H),ox=(W-L)/2,cen={x:ox+L*A.cen.x,y:H*A.cen.y,u};
+  const towers=A.ang.slice(0,HUB_T.towers).map((a,i)=>{const r=a*Math.PI/180,depth=(Math.sin(r)+1)/2,s=u*(A.s.lo+A.s.k*Math.pow(depth,A.s.p));return{n:i+1,x:cen.x+Math.cos(r)*L*A.rx,y:cen.y+Math.sin(r)*H*A.ry,s,depth,h:F.h*s,w:F.w*s}});
+  return{aff:true,L,ox,towers,cen,ord:A.ord,hz:H*A.hz,mx:ox+L*A.lune.x,my:H*A.lune.y,mr:Math.min(H*A.lune.r,L*A.lune.max),vp:{x:ox+L*A.hero.x,y:H*A.hero.y,s:A.hero.s*u}}}
+const estAffiche=()=>W/H>=HUB_T.affiche.minR&&H>HUB_T.lowH;
+/* titre et bouton des hauts faits selon la composition : en affiche, le titre est seul en haut à gauche et le bouton rejoint la rangée du bas */
+function placeTitre(low){const R=document.documentElement,b=$('featBtn'),f=$('tutoBtn'),a=HUB_T.affiche.titre,on=!!geo.aff;R.classList.toggle('affiche',on);
+  R.style.setProperty('--titleFs',on?Math.round(Math.min(H*a.h,geo.L*a.w))+'px':low?HUB_T.title.low:HUB_T.title.fs);
+  if(on){R.style.setProperty('--affX',Math.round(geo.ox+geo.L*a.x)+'px');R.style.setProperty('--affY',Math.round(H*a.y)+'px')}
+  if(on!==(b.parentNode===f.parentNode))on?f.before(b):$('setBtn').after(b)}
+function measure(){if(estAffiche())return affiche();const F=HUB_T.fig,tall=H>W,o=tall?'p':'l',u=Math.min(W/F.ref[o][0],H/F.ref[o][1]);
   const rx=Math.min(W*F.rx[o],F.rx.max*u)*(tall?F.rx.rxP:1),ry=H*F.ry,cen={x:W/2,y:H*F.cy[o],u};
   const towers=F.ang.slice(0,HUB_T.towers).map((a,i)=>{const r=a*Math.PI/180,depth=(Math.sin(r)+1)/2,s=F.sk[o]*u*(F.sk.lo+F.sk.k*depth)*(tall?F.sk.sP:1);
     return{n:i+1,x:cen.x+Math.cos(r)*rx,y:cen.y+Math.sin(r)*ry*F.ryK,s,depth,h:F.h*s,w:F.w*s}});
-  return{towers,cen,hz:H*F.hz[o],vp:{x:W/2,y:H*F.vy[o],s:F.vs[o]*u}}}
+  return{ord:[[0,2,3],[1,1,4],[2,0,5]],towers,cen,hz:H*F.hz[o],vp:{x:W/2,y:H*F.vy[o],s:F.vs[o]*u}}}
 /* lumière d'une tour (0 à 1) : terminée = allumée (fondu si elle vient d'être fêtée), à jouer = pulsation (fixe en mouvement réduit) */
 function lightOf(n,st){const R=rm();if(st==='done')return R||lightAt[n]==null?1:Math.min(1,Math.max(0,(T-lightAt[n])/HUB_T.light.dur));
   if(st==='play')return R?.75:.55+.4*Math.sin(T*TAU/HUB_T.pulse);return 0}
@@ -338,9 +353,10 @@ function settings(on){if(on===setOpen)return;setOpen=on;$('hset').hidden=!on;$('
   if(on){close(false);tuto(false);feats(false);setSync();try{$('hsClose').focus({preventScroll:true})}catch(e){}}else try{$('setBtn').focus({preventScroll:true})}catch(e){}}
 /* hauts faits : carte ouverte sous le titre LumenBell (jamais par-dessus), carillon LB.feats.hall ; ouverte, elle referme les réglages, le tuto et la carte */
 /* bouton des hauts faits : sans son libellé (cloche seule) s'il toucherait le titre LumenBell (téléphone en portrait) */
-function featFit(){const b=$('featBtn');b.classList.remove('ico');const rg=document.createRange();rg.selectNodeContents($('brand'));
+function featFit(){const b=$('featBtn');b.classList.remove('ico');if(geo&&geo.aff)return;const rg=document.createRange();rg.selectNodeContents($('brand'));
   const q=b.getBoundingClientRect(),t=rg.getBoundingClientRect();if(q.width&&t.width&&q.right+HUB_T.feats.gap>t.left&&q.top<t.bottom&&q.bottom>t.top)b.classList.add('ico')}
-function featTop(){$('hfeat').style.setProperty('--ftop',Math.round($('brand').getBoundingClientRect().bottom+HUB_T.feats.gap)+'px')}
+function featTop(){const A=HUB_T.affiche.pan,h=$('hfeat'),cote=!!(geo&&geo.aff)&&$('brand').getBoundingClientRect().right+A.w+A.gap<=innerWidth;h.style.placeItems=cote?'start end':'';if(cote){h.style.setProperty('--ftop',A.top+'px');return}
+  $('hfeat').style.setProperty('--ftop',Math.round($('brand').getBoundingClientRect().bottom+HUB_T.feats.gap)+'px')}
 function featTexts(){const t=LB._('Achievements','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
   $('hfClose').setAttribute('aria-label',LB._('Close','Fermer'));if(n)$('hfCount').textContent=n.got+' / '+n.all;if(featHall)featHall.texts()}
 function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('featBtn').setAttribute('aria-expanded',String(on));
@@ -379,8 +395,8 @@ function lang(){document.documentElement.lang=LB.lang.cur;
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
   if(!(w>=1&&h>=1))return;   // fenêtre pas encore dimensionnée : un calque de taille nulle ferait échouer le dessin ; le prochain resize ou le filet reprend
-  document.documentElement.style.setProperty('--titleFs',low?HUB_T.title.low:HUB_T.title.fs);
   if(w!==W||h!==H||!geo){W=w;H=h;D=LB.dpr;cv.width=Math.round(W*D);cv.height=Math.round(H*D);geo=measure()}
+  placeTitre(low);
   for(const t of geo.towers){const b=tw[t.n];if(!b)continue;const hw=Math.max(HUB_T.hit/2,t.w*.8),top=t.y-t.h-HUB_T.hitPad,bot=t.y+HUB_T.hitPad;
     Object.assign(b.style,{left:Math.round(t.x-hw)+'px',top:Math.round(top)+'px',width:Math.round(2*hw)+'px',height:Math.round(Math.max(HUB_T.hit,bot-top))+'px'})}
   const c=$('core').style,z=Math.round(Math.max(12,HUB_T.coreZ*geo.cen.u))+'px';c.left=geo.cen.x+'px';c.top=geo.cen.y+'px';c.width=c.height=z;   // zone du centre : son halo, que la carte évite
