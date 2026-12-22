@@ -1,0 +1,22 @@
+{
+  "name": "lumenbell-pc",
+  "productName": "LumenBell",
+  "version": "0.2.0",
+  "description": "LumenBell",
+  "author": "Pandasylum",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win portable --x64 --publish never" },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.lumenbell.game",
+    "productName": "LumenBell",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "www/**"],
+    "win": { "icon": "../apk/assets/icon-only.png" },
+    "portable": { "artifactName": "LumenBell.exe" }
+  }
+}

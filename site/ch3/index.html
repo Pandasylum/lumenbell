@@ -3264,6 +3264,9 @@ LB.TOUCHES_CSS=()=>`
 .lb-touches .controls>.hint{display:none}
 `;
 LB.affichage=(()=>{
+  const PC=window.LB_PC;
+  if(PC)return{utile:()=>true,MODES:[['plein','Fullscreen','Plein écran'],['bord','Borderless window','Fenêtré plein écran'],['fenetre','Windowed','Fenêtré']],
+    get:PC.screen,set:PC.setScreen,change:PC.onScreen};
   const D=document,cle=()=>LB.key('ecran'),plein=()=>!!D.fullscreenElement;
   const MODES=[['plein','Fullscreen','Plein écran'],['fenetre','Windowed','Fenêtré']];
   let voulu=false,part=false,vuE=-1e9;const suite=[];

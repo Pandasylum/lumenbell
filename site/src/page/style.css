@@ -75,6 +75,10 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
 #htuto{place-items:end center;padding-bottom:var(--tutoB,16px)}
 #htuto .hsbox{width:min(var(--setW),100%)}
+#hquit .hsbox{width:min(420px,100%);text-align:center}   /* « Quitter le jeu ? » (version PC) */
+#hquit h2{padding:0}
+#hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}
+#hquit .btn{min-width:84px}
 html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hset{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,6,13,.6);outline:none}
 .hsbox{overscroll-behavior:contain;touch-action:pan-y;position:relative;width:var(--setW);max-height:100%;overflow:auto;display:grid;gap:10px;padding:18px 20px}

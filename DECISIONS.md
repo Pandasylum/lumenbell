@@ -131,3 +131,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Son des transitions (entrée sans musique, coupure à la transformation, fondu à la fin) → docs/decisions/2026-12-22-transitions-son.md
 - 2026-12-22 · C1 : le battant de la grande cloche reste à l'intérieur, derrière le bord · docs/decisions/2026-12-22-c1-cloche-battant.md
 - 2026-12-22 · APK et site allégés des doublons (polices, sons), pas de version séparée PC / mobile · docs/decisions/2026-12-22-doublons-site.md
+- 2026-12-22 · Version PC (.exe) d'essai avec Electron, même site que l'APK · docs/decisions/2026-12-22-version-pc.md

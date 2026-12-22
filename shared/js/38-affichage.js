@@ -2,8 +2,11 @@
    Ligne « Affichage » de LB.SETTINGS_T (type 'liste', menu déroulant), à la souris seulement, chapitres et hub.
    Le choix est gardé (lb-ecran) : changer de page fait sortir le navigateur du plein écran, il est redemandé au premier geste sur la page suivante.
    En plein écran, Échap reste au jeu (keyboard.lock) ; là où le navigateur sort quand même, la sortie vaut un Échap en combat.
-   Fenêtré sans bordure : impossible dans un navigateur ; à ajouter dans MODES par la version de bureau. */
+   Version PC (window.LB_PC, pc/preload.js) : la fenêtre est à nous, avec en plus « Fenêtré plein écran » (sans bordure), impossible dans un navigateur. */
 LB.affichage=(()=>{
+  const PC=window.LB_PC;
+  if(PC)return{utile:()=>true,MODES:[['plein','Fullscreen','Plein écran'],['bord','Borderless window','Fenêtré plein écran'],['fenetre','Windowed','Fenêtré']],
+    get:PC.screen,set:PC.setScreen,change:PC.onScreen};
   const D=document,cle=()=>LB.key('ecran'),plein=()=>!!D.fullscreenElement;
   const MODES=[['plein','Fullscreen','Plein écran'],['fenetre','Windowed','Fenêtré']];
   let voulu=false,part=false,vuE=-1e9;const suite=[];
