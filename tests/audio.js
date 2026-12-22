@@ -149,7 +149,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(f1-f0===1,ch+' test : bruitages par fichiers (thud joue 1 fois, l\'ecart minimal evite l\'empilement : '+(f1-f0)+')');
   }else ok(after.tone>before.tone&&after.noise>before.noise,ch+' test : bruitages par LB.audio.tone / noise ('+before.tone+'/'+before.noise+' -> '+after.tone+'/'+after.noise+')');
   const srcBefore=(await state(p)).src[0];
-  if(ch==='ch2')await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill')});else{await p.evaluate(b=>{__t.LB.audio.add('musique-menu',b);__t.LB.audio.add('musique-p1',b)},BIP);await sleep(500);await ev(()=>__t.showMenu())}
+  if(ch==='ch2'){await p.evaluate(b=>{for(const n of ['menu','p1','p2','p3-1'])__t.LB.audio.add('musique-'+n,b)},BIP);await sleep(500);await ev(()=>{__t.MUSIC.play(1);__t.MUSIC.fx('refill');__t.MUSIC.fx('swell')})}else{await p.evaluate(b=>{__t.LB.audio.add('musique-menu',b);__t.LB.audio.add('musique-p1',b)},BIP);await sleep(500);await ev(()=>__t.showMenu())}
   await sleep(700);
   const st=await state(p);
   ok(st.n===1&&(ch==='ch1'||st.src[0]>srcBefore+3),ch+' test : musique et effets sur le meme contexte, un seul ('+st.n+' contexte, '+srcBefore+' -> '+st.src[0]+' sources)');
@@ -158,8 +158,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   // la musique planifie des noeuds demarres apres MUSIC.play / en jeu (une regression qui la rend muette doit echouer ici)
   const started=async(f,arg)=>{const a=(await state(p)).go[0];await p.evaluate(f,arg);await sleep(1200);return (await state(p)).go[0]-a};
   if(ch==='ch2'){
-   for(const id of [1,2,3,4]){const d=await started(i=>__t.MUSIC.play(i),id);ok(d>3&&(await ev(()=>__t.MUSIC.cur))===id,ch+' test : MUSIC.play('+id+') demarre des noeuds ('+d+')')}
-   const d=await started(()=>__t.MUSIC.bed(2));ok(d>3,ch+' test : MUSIC.bed(2) demarre des noeuds ('+d+')');
+   for(const [id,n] of [[1,'musique-p2'],[2,'musique-p1'],[3,'musique-p3-1'],[4,'musique-menu']]){const f0=await ev(()=>__t.LB.audio.stat.file);await p.evaluate(i=>__t.MUSIC.play(i),id);await sleep(1200);const d=await ev(()=>__t.LB.audio.stat.file)-f0;ok(d>=1&&(await ev(()=>__t.MUSIC.cur+' '+__t.MUSIC.file))===id+' '+n,ch+' test : MUSIC.play('+id+') lance le fichier '+n+' ('+d+')')}
+   const s0=(await state(p)).src[0];await ev(()=>__t.MUSIC.bed(2));await sleep(400);const d=(await state(p)).src[0]-s0;ok(d>=2,ch+' test : MUSIC.bed(2) demarre des noeuds ('+d+')');
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
    const d=await started(()=>{__t.hideMenu();__t.start()});

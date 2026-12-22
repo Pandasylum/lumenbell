@@ -384,7 +384,7 @@ LB.audio=(()=>{
       const t=Math.max(o.when||0,ctx.currentTime),s=ctx.createBufferSource(),g=ctx.createGain();
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
-      s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t);A.stat.file++;
+      s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t,Math.max(0,o.from||0));A.stat.file++;
       let end=false;s.onended=()=>{end=true};
       return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
@@ -437,6 +437,7 @@ LB.audio=(()=>{
     tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
       while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
       return ok||tr.t>=now+ahead},
+    paliers(n,max,o){return[[o.scene,'palier'+n],[n<max?'palier'+(n+1):o.fin]]},
     sceneIf(now,next){const k=arr(now).join()+'>'+arr(next).join();if(k===sceneK)return;sceneK=k;A.scene(now,next)},
     config(o){o=Object.assign({},o||{});if('teinte' in o){tei=o.teinte||null;delete o.teinte;wire()}Object.assign(lv,o);apply()},
     load(){const lvl=(k,old)=>{const v=parseInt(LB.store.get(LB.key(k+'v'),''),10);return v>=0&&v<=100?v:LB.store.get(LB.key(old),'1')==='1'?100:0};
@@ -7686,8 +7687,8 @@ function gameGroups(){
   const sc=sceneGame();
   if(sc==='outro')return[['final'],['outro']];
   if(sc!=='phase3')return[[sc],SCENE_NEXT[sc]];
-  const n=musLvl()-2,next=[n<PALIERS?'palier'+(n+1):'final'];
-  return[['phase3','palier'+n],R.mode==='lost'?['palier1']:next];
+  const g=LB.audio.paliers(musLvl()-2,PALIERS,{scene:'phase3',fin:'final'});   // outil commun (12-audio.js), comme le C2
+  return R.mode==='lost'?[g[0],['palier1']]:g;
 }
 function sceneGroups(sc){
   if(sc==='menu'){
