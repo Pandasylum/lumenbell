@@ -135,3 +135,6 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 22 déc. 2026 · Effets peints
 `23-fx-kit.js` : `onde`, `brisure`, `orage`, `eclair`, `gerbe`, `etoile`, `virgule`, `lames`, `foyer`, `coulee`, `goutte`, `manteau` (nappe de lave sur un corps), `eclabousse`. `26-foudre.js` réécrit avec elles (même interface, départ `d` en plus) ; `27-impact.js` et le halo du Veilleur (`20-watcher.js`) aussi.
 - 22 déc. 2026 · `12-audio.js` : `PLAFOND`, plafond doux entre le master et la sortie (signal inchangé sous −2,5 dBFS).
+
+## 22 déc. 2026 · Écrans PC et téléphone, consignes, touches
+`36-ecran.js` : `LB.ECRAN_CSS()` ajoutée en fin de `LB.UI_CSS` (chapitres, jamais le hub), réglages `LB.ECRAN_T` et `LB.pc` dans `00-lb.js` ; `LB.consigne(id)` à appeler à chaque image tant que la leçon attend. `37-touches.js` : `LB.touches.est(geste, e)` remplace toute liste de touches en dur (`LB.input.ACT` n'existe plus). `LB.menu.echap()` : Échap au PC. Pièges : `--wc` est la charge du bouton d'action ; `#menuBtn` et `#retryBtn` restent dans la page, cachés au PC, car Échap et Réessayer passent par eux.

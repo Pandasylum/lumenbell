@@ -43,7 +43,6 @@ ${U}.hsopts{gap:8px}${U}.hsopts button{min-width:62px;min-height:48px;font-size:
 ${U}#cineSkip{min-height:48px;font-size:17px;padding:2px 20px 3px}
 /* textes : mêmes polices, mêmes couleurs, un fond de nuit derrière pour se lire sur la lune comme sur la brume */
 ${U}.mcard .eyebrow.chap{font-size:19px;margin-top:0;text-shadow:${lum}}
-${U}.mcard .tag,${U}.mcard .how{color:var(--fg);font-size:16px;line-height:21px;text-shadow:${lum}}
 ${U}.mbtn:not(.gear),${U}.tpill{color:var(--fg)}
 ${U}.card p{font-size:16px;line-height:1.36;color:color-mix(in srgb,var(--fg) 88%,var(--matter));text-wrap:pretty}
 ${U}.card p.eyebrow{color:var(--lis);font-size:16px}

@@ -62,3 +62,18 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 56 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
 | 57 | Watch the animation | Voir l’animation |
 | 58 | `o.en` | `o.fr` |
+| 59 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 60 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 61 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 62 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 63 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
+| 64 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
+| 65 | Action | Action |
+| 66 | Pause | Pause |
+| 67 | Retry | Réessayer |
+| 68 | Menu | Menu |
+| 69 | Space | Espace |
+| 70 | Shift | Maj |
+| 71 | Keys | Touches |
+| 72 | Default | Par défaut |
+| 73 | Esc | Échap |

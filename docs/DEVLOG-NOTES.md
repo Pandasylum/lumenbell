@@ -361,3 +361,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hub : le Veilleur se retourne pour de vrai vers la tour choisie. Son bâton passe devant lui, ses bottes se replacent et sa cape glisse dans son dos.
 - Sur ordinateur, le hub devient une affiche : le Veilleur sur son rempart brisé, une lune immense, la première tour au premier plan.
 - Partout, la mer de nuages est repeinte et prend la lumière de la lune.
+- Sur ordinateur, le combat prend tout l'écran : plus aucun bouton, un clic ou Espace suffit, Échap ouvre le menu.
+- Le premier coup à bloquer, à tenir et à relâcher s'accompagne enfin d'une phrase claire, sur ordinateur comme sur téléphone.
+- Les menus des chapitres sont centrés et allégés, et sur ordinateur chacun choisit ses touches.

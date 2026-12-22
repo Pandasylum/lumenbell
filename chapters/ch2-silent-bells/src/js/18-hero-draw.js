@@ -25,6 +25,8 @@ function drawHero(){
   // phase III, hold: the blue dome, only while the gesture is held (domeAlpha: fade-in; a tap shows the block above, not the dome), thin outline, light fill, the Watcher stays visible
   const da=domeAlpha();
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
+  // the written instruction (LB.consigne): while the first beam waits; in Hard nothing waits, it shows before each held blow until the first success
+  if(ph===3&&play&&!S.d.trial&&(S.learn&&S.learn.th||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
   // the shadow of the dome (GHOST_DOME), dashed: shown while the first beam waits for the hold (BEACON_LEARN), until the Watcher holds
   if(ph===3&&S.learn&&S.learn.th&&!S.holding){const Z=GHOST_DOME;ctx.save();
     ctx.fillStyle=`rgba(127,214,255,${Z.fill})`;ctx.beginPath();ctx.arc(HX,y,Z.r,Math.PI,0);ctx.fill();

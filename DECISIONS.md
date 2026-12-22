@@ -112,3 +112,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Demi-tour dessiné du Veilleur au hub (2.5D, poses intermédiaires, commun `LB.watcherTour`) · docs/decisions/2026-12-22-veilleur-demi-tour.md
 - 2026-12-22 · C4 redessiné à la nouvelle DA : quatre planches validées, Scribe v2, Grand Blanc blessé à chaque rage, demi-tour en volume, sorts de la P3 v2 · docs/decisions/2026-12-22-c4-refonte-planches.md
 - 2026-12-22 · Hub en affiche sur grand écran (Veilleur à gauche, titre seul en haut, hauts faits en bas), ciel et nuages repeints partout · docs/decisions/2026-12-22-hub-affiche.md
+- 2026-12-22 · Menus centrés et combat plein écran au PC (Échap ouvre le menu, aucun autre bouton), consignes écrites des leçons Bloquer, Tenir, Relâcher, choix des touches · docs/decisions/2026-12-22-menus-combat-pc.md

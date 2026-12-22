@@ -11,7 +11,7 @@ LB.MENU_SCENE_T={S:1.5,        /* pixels par unité, quel que soit l'écran (flu
   libere:3,fixe:7,             /* s de menu fermé avant de rendre la mémoire ; instant montré en mouvement réduit */
   oeil:{cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}};   /* yeux dans l'ombre : [allumé, éteint] (s), fondus lents */
 LB.menuScene=(id,faire)=>{
-  const T=LB.MENU_SCENE_T,S=T.S,V=LB.vol,menu=document.getElementById('menu'),cv=document.getElementById(id);if(!menu||!cv)return null;
+  const T=LB.MENU_SCENE_T,S=LB.pc?Math.max(T.S,LB.dpr):T.S,V=LB.vol,menu=document.getElementById('menu'),cv=document.getElementById(id);if(!menu||!cv)return null;
   const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0;
   /* calque : de -E-m à 960+E+m, y0 à y1 */
   const calque=(draw,o)=>{o=o||{};const m=o.m==null?18:o.m,x0=o.x0==null?-E-m:o.x0,x1=o.x1==null?960+E+m:o.x1,y0=o.y0||0,y1=o.y1==null?540:o.y1,k=o.k||S,e=V.mk(Math.round((x1-x0)*k),Math.round((y1-y0)*k)),q=e.getContext('2d');
