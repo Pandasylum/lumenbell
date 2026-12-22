@@ -3,7 +3,7 @@
    pc : fenêtre large ; tel : téléphone en paysage (LB.ECRAN_T, 00-lb.js) ; ailleurs (portrait, fenêtre étroite), la mise en page de 28-ui.js.
    Ajoutée à la fin de LB.UI_CSS (chapitres seulement, jamais au hub). Le préfixe :root la fait passer devant la charte (35-charte.js).
    --u : échelle de l'habillage au PC (1 à 1366 x 768) ; --aw, --ah : arène 16:9 entière, centrée ; --mb, --lc, --li, --lg : marge du bas, largeurs et écart de la navigation du menu.
-   PC : en combat, aucun bouton hors les phases (Kevin, 22 déc.) : l'arène entière bloque au clic, Échap ouvre le menu, où sont Reprendre, Réessayer et les réglages. Le bouton d'action, lui, revient, rond, sur une tablette tactile, avec Menu et la roue. */
+   PC : en combat, aucun bouton hors les phases (Kevin, 22 déc.) : l'arène entière bloque au clic, Échap ouvre la fenêtre de pause (LB.pause : Reprendre, Réessayer, Options, Menu). Le bouton d'action, lui, revient, rond, sur une tablette tactile, avec Menu et la roue. */
 LB.ECRAN_CSS=()=>{const T=LB.ECRAN_T,U=':root ',PC=T.pcMq,TEL=T.telMq,A=T.pc,M=U+'.ov.menu ',
  cut=LB.LAND_T.ward.cut,
  /* menu : tout est centré sur un seul axe, titre en haut, difficultés puis navigation en bas ; le milieu reste à la scène.
@@ -42,8 +42,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}#introBtn,${M}#outroBtn{min-height:calc(52px*var(--u));font-size:calc(19px*var(--u));padding:0 0 2px}
  ${M}.ver{right:calc(18px*var(--u));bottom:calc(12px*var(--u));font-size:calc(13px*var(--u))}
  ${M}.langs{top:calc(18px*var(--u));right:calc(16px*var(--u));gap:calc(8px*var(--u))}
- ${M}.langs button:not(.gear),${M}#fsBtn{min-width:calc(52px*var(--u));min-height:calc(46px*var(--u));font-size:calc(17px*var(--u));padding:0 calc(12px*var(--u)) 1px}
- ${M}#fsBtn{position:fixed;left:calc(16px*var(--u));top:calc(18px*var(--u));white-space:nowrap}
+ ${M}.langs button:not(.gear){min-width:calc(52px*var(--u));min-height:calc(46px*var(--u));font-size:calc(17px*var(--u));padding:0 calc(12px*var(--u)) 1px}
  ${M}.langs button.gear{width:calc(46px*var(--u));height:calc(46px*var(--u))}${M}.langs button.gear svg{width:calc(26px*var(--u))!important;height:calc(26px*var(--u))!important}
  ${M}#mResume,${M}#mRetry{bottom:calc(var(--mb) + 164px*var(--u));min-height:calc(58px*var(--u));font-size:calc(22px*var(--u));padding:0 calc(28px*var(--u)) 3px}
  ${M}#mResume{right:calc(50% + 6px*var(--u))}${M}#mRetry{left:calc(50% + 6px*var(--u))}
@@ -82,7 +81,6 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  html .controls>.ward:active,html .controls>.ward.down{transform:scale(.93)}
  .lbfeatw #lbFeat{right:calc(166px*var(--u))}
 }
-@media not all and ${PC}{#fsBtn{display:none}}
 @media ${TEL}{
  ${menu}
  html{--mb:max(10px,env(safe-area-inset-bottom,0px));--lc:190px;--li:112px;--lg:10px}

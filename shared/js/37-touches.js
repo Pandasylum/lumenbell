@@ -1,12 +1,12 @@
 /* ---------- LB.touches : choisir ses touches (demande de Kevin, 22 déc. 2026 ; docs/decisions/2026-12-22-menus-combat-pc.md) ----------
    Une ligne de LB.SETTINGS_T (type 'touches'), au menu des chapitres et au hub, à la souris seulement (jamais au doigt).
-   Un clic sur une touche, puis la nouvelle touche ; Échap, un clic ailleurs ou la perte du focus annulent. Échap reste au menu, non modifiable.
+   Un clic sur une touche, puis la nouvelle touche ; Échap, un clic ailleurs ou la perte du focus annulent. Échap ouvre toujours la pause, non modifiable.
    Gardé dans lb-touches ({act:{c:code physique, l:lettre affichée}}) ; sans choix, les touches d'origine (DEF.k), toutes valables ensemble.
    Une touche déjà prise par un autre geste : les deux s'échangent. Le clic dans l'arène agit toujours.
    est(id, e) : cet événement clavier est-il ce geste ; nom(id) : nom affiché ; monte(ligne), sync(ligne) : le bloc de réglage. */
 LB.touches=(()=>{
   const DEF={act:{k:[' ','Spacebar','ArrowUp','w','W','z','Z'],c:'Space',l:' '},pause:{k:['p','P'],c:'KeyP',l:'P'},retry:{k:['r','R'],c:'KeyR',l:'R'}},IDS=Object.keys(DEF);
-  const NOM={act:()=>LB._('Action','Action'),pause:()=>LB._('Pause','Pause'),retry:()=>LB._('Retry','Réessayer'),menu:()=>LB._('Menu','Menu')};
+  const NOM={act:()=>LB._('Action','Action'),pause:()=>LB._('Pause','Pause'),retry:()=>LB._('Retry','Réessayer')};
   const cle=()=>LB.key('touches');let M=null,attente=null;
   function lit(){if(M)return M;M={};try{const o=JSON.parse(LB.store.get(cle(),'{}'))||{};for(const id of IDS){const v=o[id];if(v&&typeof v.c==='string'&&typeof v.l==='string')M[id]={c:v.c,l:v.l}}}catch(e){}marque();return M}
   const marque=()=>document.documentElement.classList.toggle('lb-touches',!!Object.keys(M).length);
@@ -26,12 +26,12 @@ LB.touches=(()=>{
   window.addEventListener('blur',fin);
   document.addEventListener('pointerdown',e=>{if(attente&&!(e.target.closest&&e.target.closest('.hstouche')===attente.b))fin()},true);
   function monte(row){row.classList.add('hstouches');row.innerHTML='<span></span><button type="button" class="hsdef mlink"></button><div class="hsgrille"></div>';const g=row.lastChild;
-    for(const id of [...IDS,'menu']){const l=document.createElement('label');l.className='hsopts';const s=document.createElement('span'),b=document.createElement('button');b.type='button';b.className='hstouche';b.dataset.t=id;b.disabled=id==='menu';
+    for(const id of IDS){const l=document.createElement('label');l.className='hsopts';const s=document.createElement('span'),b=document.createElement('button');b.type='button';b.className='hstouche';b.dataset.t=id;
       b.addEventListener('click',()=>{if(attente&&attente.b===b){fin();return}fin();attente={id,b,row};sync(row)});l.append(s,b);g.append(l)}
     row.querySelector('.hsdef').addEventListener('click',()=>{M={};ecrit();sync(row)})}
   function sync(row){row.firstChild.textContent=LB._('Keys','Touches');const d=row.querySelector('.hsdef');d.textContent=LB._('Default','Par défaut');d.disabled=!Object.keys(lit()).length;
     row.querySelectorAll('.hstouche').forEach(b=>{const id=b.dataset.t,on=!!attente&&attente.b===b;b.previousSibling.textContent=NOM[id]();
-      b.textContent=on?'…':id==='menu'?LB._('Esc','Échap'):nom(id);b.setAttribute('aria-pressed',String(on))})}
+      b.textContent=on?'…':nom(id);b.setAttribute('aria-pressed',String(on))})}
   return{est,nom,monte,sync,utile:()=>!LB.coarse,choix:()=>!!attente};
 })();
 LB.TOUCHES_CSS=()=>`

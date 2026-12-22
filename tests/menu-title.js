@@ -3,7 +3,7 @@
 //  1. plus d'ecran de demarrage : le menu est direct, focus a Normal (P, fleche haut ne changent rien) ;
 //  2. titre : « LumenBell » (h2, « Lumen » en couleur du chapitre) puis la ligne du chapitre DESSOUS ; memes polices et tailles
 //     dans les deux chapitres (h2 Alegreya SC 800, ligne du chapitre 19 px, au PC 27 px a l'echelle de l'ecran (--u, 36-ecran.js), boutons de difficulte) ; rien ne se chevauche
-//     (titre, ligne, difficultes, « ▶ Intro », langues) ; « ▶ Intro » visible, « ▶ Outro » cache sans la vraie fin ; Plein ecran au menu, au PC seulement ;
+//     (titre, ligne, difficultes, « ▶ Intro », langues) ; « ▶ Intro » visible, « ▶ Outro » cache sans la vraie fin ; plein ecran dans les reglages, jamais au menu ;
 //  3. Entree, focus hors du menu : lance Normal (intro ou carte) ;
 //  4. Chapitre II : plus de code mort du menu (renderMenu, canvas #mc).
 // Captures dans tests/shots/ (lum_<chapitre>_<taille>.png). Sortie attendue : errs []
@@ -31,7 +31,7 @@ for(const ch of ['ch1','ch2'])for(const [nm,w,h,lang] of [['desk',1100,760,'en']
  check(CHAP[ch].includes(r.chap),tag+': ligne du chapitre « '+r.chap+' »');
  check(/Alegreya SC/.test(r.font)&&r.weight==='800'&&Math.abs(parseFloat(r.chapSize)-(nm==='desk'?27*Math.min(w/1366,h/768):19))<.1&&r.lumen===COL[ch],tag+': polices et couleur '+JSON.stringify([r.font,r.weight,r.chapSize,r.lumen]));
  check(!ov(r.rh2,r.rmph)&&!ov(r.rchap,r.rmph)&&!ov(r.rintro,r.rlangs)&&!ov(r.rintro,r.rh2)&&!ov(r.rlangs,r.rh2),tag+': chevauchement '+JSON.stringify(r));
- check(r.introVis&&r.outro&&r.langOrder===(nm==='desk'?'Fullscreen,':'')+'EN,FR'&&r.wheel===1,tag+': boutons du menu '+JSON.stringify([r.introVis,r.outro,r.langOrder,r.wheel]));
+ check(r.introVis&&r.outro&&r.langOrder==='EN,FR'&&r.wheel===1,tag+': boutons du menu '+JSON.stringify([r.introVis,r.outro,r.langOrder,r.wheel]));
  sizes[tag]=[r.size,r.chapSize,r.bSize].join(' ');
  await pg.screenshot({path:__dirname+'/shots/lum_'+ch+'_'+nm+'.png'});
  // Entree, focus hors du menu : Normal

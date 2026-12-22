@@ -1,6 +1,6 @@
-// Touches au PC (LB.touches, shared/js/37-touches.js ; Échap et menu : LB.menu.echap), aux trois chapitres, à la souris.
-//  1. combat au PC : ni Menu, ni roue, ni Pause, ni Réessayer, ni bouton d'action à l'écran ; Échap ouvre le menu avec Reprendre et
-//     Réessayer, Échap reprend ; menu ouvert, réglages ouverts : Échap ne ferme que les réglages ;
+// Touches au PC (LB.touches, shared/js/37-touches.js ; Échap : LB.pause), aux trois chapitres, à la souris.
+//  1. combat au PC : ni Menu, ni roue, ni Pause, ni Réessayer, ni bouton d'action à l'écran ; Échap ouvre la pause (Reprendre, Réessayer,
+//     Options, Menu) et la referme ; Options ouvre les réglages, Échap y revient à la pause ; Menu demande confirmation ;
 //  2. réglage : F pour l'action ; F agit, Espace n'agit plus, le clic agit toujours, la touche reste après rechargement ;
 //     P donné à Réessayer : échange avec Pause ; Échap annule un choix ; Entrée et Ctrl refusées ; Par défaut rend Espace ;
 //     (le geste compte même si le Veilleur n'est pas prêt : appel à LB.hero.press) ;
@@ -23,21 +23,29 @@ const CH=process.argv[2]?[process.argv[2]]:['ch1','ch2','ch3'];
    await pg.waitForTimeout(200)};
   await pg.goto(F(ch));await pg.waitForTimeout(400);await jeu();
   for(const id of ['menuBtn','gearMenu','gearHead','pauseBtn','retryBtn','ward'])check(await cache(id),'#'+id+' visible en combat');
-  const menu=()=>pg.evaluate(()=>({m:!document.getElementById('menu').hidden,r:!document.getElementById('mResume').hidden,e:!document.getElementById('mRetry').hidden,s:LB.settings.visible()}));
-  await pg.keyboard.press('Escape');let m=await menu();check(m.m&&m.r&&m.e,'Échap en combat : menu avec Reprendre et Réessayer attendu '+JSON.stringify(m));
-  await pg.click('#mGear');await pg.keyboard.press('Escape');m=await menu();check(m.m&&!m.s,'Échap dans les réglages ferme les réglages seuls '+JSON.stringify(m));
-  await pg.keyboard.press('Escape');m=await menu();check(!m.m,'Échap au menu : combat repris '+JSON.stringify(m));
+  const etat=()=>pg.evaluate(()=>({m:!document.getElementById('menu').hidden,p:!document.getElementById('pause').hidden,b:[...document.querySelectorAll('#pause .btn')].filter(b=>!b.hidden).map(b=>b.textContent).join(),s:LB.settings.visible()}));
+  await pg.keyboard.press('Escape');let m=await etat();check(!m.m&&m.p&&m.b==='Reprendre,Réessayer,Options,Menu','Échap en combat : fenêtre de pause '+JSON.stringify(m));
+  await pg.click('#pOpt');check((await etat()).s,'Options n\'ouvre pas les réglages');await pg.keyboard.press('Escape');m=await etat();check(m.p&&!m.s,'Échap dans les réglages revient à la pause '+JSON.stringify(m));
+  await pg.click('#pMenu');m=await etat();check(m.b==='Quitter,Rester','Menu : confirmation attendue '+m.b);await pg.keyboard.press('Escape');m=await etat();check(m.p&&/^Reprendre/.test(m.b),'Échap : Rester '+JSON.stringify(m));
+  await pg.keyboard.press('Escape');m=await etat();check(!m.p&&!m.m,'Échap en pause : combat repris '+JSON.stringify(m));
+  await pg.keyboard.press('Escape');await pg.click('#pRetry');await pg.waitForTimeout(200);m=await etat();check(!m.p&&!m.m,'Réessayer : phase relancée '+JSON.stringify(m));
   // réglage
-  await pg.keyboard.press('Escape');await pg.click('#mGear');
+  await pg.keyboard.press('Escape');await pg.click('#pOpt');
   const nom=t=>pg.textContent('#lbSet .hstouche[data-t='+t+']'),met=async(t,k)=>{await pg.click('#lbSet .hstouche[data-t='+t+']');await pg.keyboard.press(k)};
+  // affichage : liste déroulante, plein écran puis fenêtré ; Échap referme la liste seule
+  const aff=()=>pg.evaluate(()=>[document.querySelector('.hschoix').textContent,!!document.fullscreenElement,document.querySelector('.hsmenu').hidden,LB.settings.visible()].join('|'));
+  check(!await pg.evaluate(()=>document.getElementById('fsBtn')),'bouton Plein écran encore au menu');check(await aff()==='Fenêtré ▾|false|true|true','affichage au départ : '+await aff());
+  await pg.click('.hschoix');await pg.keyboard.press('Escape');check(await aff()==='Fenêtré ▾|false|true|true','Échap referme la liste seule : '+await aff());
+  await pg.click('.hschoix');await pg.click('.hsmenu [data-v=plein]');await attend(()=>!!document.fullscreenElement,'plein écran refusé');await pg.waitForTimeout(100);check(await aff()==='Plein écran ▾|true|true|true','plein écran : '+await aff());
+  await pg.click('.hschoix');await pg.click('.hsmenu [data-v=fenetre]');await attend(()=>!document.fullscreenElement,'retour en fenêtre');await pg.waitForTimeout(100);check(await aff()==='Fenêtré ▾|false|true|true','fenêtré : '+await aff());
   check(await nom('act')==='Espace','action : Espace attendu');
   await met('act','f');check(await nom('act')==='F','action : F attendu, '+await nom('act'));
   await met('retry','p');check(await nom('retry')==='P'&&await nom('pause')==='R','échange P et R : '+await nom('retry')+' '+await nom('pause'));
-  await met('pause','Escape');check(await nom('pause')==='R'&&(await menu()).s,'Échap annule le choix sans fermer');
+  await met('pause','Escape');check(await nom('pause')==='R'&&(await etat()).s,'Échap annule le choix sans fermer');
   await met('pause','Enter');check(await nom('pause')==='…','Entrée refusée');await pg.keyboard.press('Control+k');check(await nom('pause')==='…','Ctrl refusée');await pg.keyboard.press('Escape');
   const est=()=>pg.evaluate(()=>{const e=(k,c)=>LB.touches.est('act',{key:k,code:c});return[e('f','KeyF'),e(' ','Space'),e('w','KeyW')].map(Number).join('')});
   check(await est()==='100','seul F agit : '+await est());
-  await pg.keyboard.press('Escape');await pg.keyboard.press('Escape');check(!(await menu()).m,'combat repris');
+  await pg.keyboard.press('Escape');await pg.keyboard.press('Escape');m=await etat();check(!m.p&&!m.m,'combat repris');
   await pg.evaluate(()=>{window.__p=0;const P=LB.hero.press;LB.hero.press=function(){window.__p++;return P.apply(this,arguments)}});
   /* le Veilleur peut être en action, en récupération ou touché : on répète le geste jusqu'à ce qu'il compte (12 s au plus) */
   const compte=()=>pg.evaluate(()=>window.__p),agit=async f=>{const a=await compte();for(let i=0;i<40;i++){await f();await pg.waitForTimeout(100);if(await compte()>a)return true;await pg.waitForTimeout(200)}return false};

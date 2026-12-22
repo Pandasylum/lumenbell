@@ -362,9 +362,9 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - En Facile, un appui raté se paie moins cher : le Veilleur se remet en garde plus vite, dans tous les chapitres.
 - Sur ordinateur, le hub devient une affiche : le Veilleur sur son rempart brisé, une lune immense, la première tour au premier plan.
 - Partout, la mer de nuages est repeinte et prend la lumière de la lune.
-- Sur ordinateur, le combat prend tout l'écran : plus aucun bouton, un clic ou Espace suffit, Échap ouvre le menu.
+- Sur ordinateur, le combat prend tout l'écran : plus aucun bouton, un clic ou Espace suffit, Échap ouvre la pause, avec Réessayer et les options.
 - Le premier coup à bloquer, à tenir et à relâcher s'accompagne enfin d'une phrase claire, sur ordinateur comme sur téléphone.
-- Les menus des chapitres sont centrés et allégés, et sur ordinateur chacun choisit ses touches.
+- Les menus des chapitres sont centrés et allégés, et sur ordinateur chacun choisit ses touches et son affichage.
 - Chapitre I, Difficile : quand le Colosse prépare deux coups de chaîne, sa boule prend feu devant lui et brûle jusqu'au second.
 - Fonderie : les rochers et les tornades laissent une fumée brune derrière eux et se détachent enfin de la lave.
 - Clocher : au coup de queue, le Colosse se retourne pour de vrai. Il passe face à nous, la tête d'abord, les pieds un à un, et la queue claque en dernier. Sa corne et son enclume brisées restent du bon côté.

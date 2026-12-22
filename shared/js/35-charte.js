@@ -52,7 +52,7 @@ ${U}.gear{color:var(--fg)!important}${U}.gear svg{width:26px!important;height:26
 ${U}.gear:active svg,${U}.gear[aria-expanded=true] svg{transform:rotate(60deg)}
 /* cartes de fin et de pause : la carte tient au milieu, textes à gauche comme aujourd'hui, boutons sur une ligne */
 ${U}.ov:not(.menu) .card{padding:22px 32px 20px;gap:9px;max-width:560px}
-${U}#pause .card{grid-template-columns:auto auto;column-gap:12px;justify-content:center}${U}#pause .card>:is(p,h2){grid-column:1/-1}${U}#pause .btn{margin-top:4px;min-width:130px}
+${U}#pause .card{grid-template-columns:1fr 1fr;column-gap:12px}${U}#pause .card>:is(p,h2){grid-column:1/-1}${U}#pause .btn{margin-top:4px;min-width:150px;width:100%}
 ${U}#ov .cbtns{gap:12px;margin-top:4px;justify-content:center}${U}#ov #go2{margin:2px auto 0}
 ${U}.rtab{display:flex;gap:26px;flex-wrap:nowrap}${U}.rtab small{white-space:nowrap}${U}.rtab b{font-size:23px}
 ${U}.wrap:has(.ov:not(.menu):not([hidden])) .ward{opacity:0;pointer-events:none}

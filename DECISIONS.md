@@ -113,7 +113,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Facile : un appui raté bloque 1,02 s au lieu de 1,17 s, moins qu'en Normal (`HERO_DIFF.easy.rm` 0,5) · docs/decisions/2026-12-22-facile-appui-rate.md
 - 2026-12-22 · C4 redessiné à la nouvelle DA : quatre planches validées, Scribe v2, Grand Blanc blessé à chaque rage, demi-tour en volume, sorts de la P3 v2 · docs/decisions/2026-12-22-c4-refonte-planches.md
 - 2026-12-22 · Hub en affiche sur grand écran (Veilleur à gauche, titre seul en haut, hauts faits en bas), ciel et nuages repeints partout · docs/decisions/2026-12-22-hub-affiche.md
-- 2026-12-22 · Menus centrés et combat plein écran au PC (Échap ouvre le menu, aucun autre bouton), consignes écrites des leçons Bloquer, Tenir, Relâcher, choix des touches · docs/decisions/2026-12-22-menus-combat-pc.md
+- 2026-12-22 · Menus centrés et combat plein écran au PC (Échap ouvre la pause, aucun autre bouton), consignes écrites des leçons Bloquer, Tenir, Relâcher, choix des touches · docs/decisions/2026-12-22-menus-combat-pc.md
 - 2026-12-22 · C1 : boule en feu pendant toute la chaîne double, fumée brune et feu plus clair pour les débris et tornades de la Fonderie, jamais de contour sombre autour d'un effet · docs/decisions/2026-12-22-c1-sorts-lisibles.md
 - 2026-12-22 · Demi-tour en volume du Colosse au coup de queue (C1 P3, 2.5D, face à nous), blessures du même côté du corps · docs/decisions/2026-12-22-colosse-demi-tour.md
 - 2026-12-22 · C2 : sorts plus lisibles (nuit du Phare, crachat, petites cloches, éclats de la Voix), jauge de fatigue du dôme retirée ; jamais de contour, passer par la matière · docs/decisions/2026-12-22-c2-sorts-lisibles.md

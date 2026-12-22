@@ -14,13 +14,13 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 8 | `'Chapter '+LB.ROMAN[n]+' · '+title` | `'Chapitre '+LB.ROMAN[n]+' · '+title` |
 | 9 | Chapters | Chapitres |
 | 10 | `o.en` | `o.fr` |
-| 11 | Exit fullscreen | Quitter le plein écran |
-| 12 | Fullscreen | Plein écran |
-| 13 | Menu | Menu |
-| 14 | Leave the fight? | Quitter le combat ? |
-| 15 | Fight paused | Combat en pause |
-| 16 | The current fight will be lost. | Le combat en cours sera perdu. |
-| 17 | Resume | Reprendre |
+| 11 | Menu | Menu |
+| 12 | Leave the fight? | Quitter le combat ? |
+| 13 | Fight paused | Combat en pause |
+| 14 | The current fight will be lost. | Le combat en cours sera perdu. |
+| 15 | Resume | Reprendre |
+| 16 | Retry | Réessayer |
+| 17 | Options | Options |
 | 18 | Menu | Menu |
 | 19 | Leave | Quitter |
 | 20 | Stay | Rester |
@@ -71,9 +71,9 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 65 | Action | Action |
 | 66 | Pause | Pause |
 | 67 | Retry | Réessayer |
-| 68 | Menu | Menu |
-| 69 | Space | Espace |
-| 70 | Shift | Maj |
-| 71 | Keys | Touches |
-| 72 | Default | Par défaut |
-| 73 | Esc | Échap |
+| 68 | Space | Espace |
+| 69 | Shift | Maj |
+| 70 | Keys | Touches |
+| 71 | Default | Par défaut |
+| 72 | `S.label[0]` | `S.label[1]` |
+| 73 | `o[1]` | `o[2]` |

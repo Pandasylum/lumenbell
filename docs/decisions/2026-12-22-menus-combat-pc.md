@@ -8,8 +8,8 @@ Kevin : « la diff PC et Mobile devient folle », puis sur la planche v2 : « pa
 - Refusé (v1) : titre décalé à gauche, boutons dans les coins.
 
 ## Combat au PC (`LB.ECRAN_T.pcMq`)
-- L'arène 16:9 entière prend l'écran, dans son cadre ; vies au-dessus des personnages, phases au centre. Titre du chapitre caché, Plein écran au menu.
-- « retire pause et ressayer et menu en fait, on a echap » : aucun autre bouton. Échap ouvre le menu (Reprendre, Réessayer, réglages) et le referme. En plein écran aussi : là où le navigateur sort du plein écran, la sortie vaut un Échap. P garde la petite carte de pause.
+- L'arène 16:9 entière prend l'écran, dans son cadre ; vies au-dessus des personnages, phases au centre. Titre du chapitre caché.
+- « retire pause et ressayer et menu en fait, on a echap » : aucun autre bouton. Échap (ou P) ouvre la fenêtre de pause, et la referme : Reprendre, Réessayer, Options (les réglages, par-dessus), Menu (avec la confirmation d'avant). Essai refusé : Échap ouvrait directement le menu du chapitre (« pas du tout ce que je voulais »). En plein écran aussi : là où le navigateur sort du plein écran, la sortie vaut un Échap.
 - Pas de bouton d'action : un clic n'importe où dans l'arène, ou la touche. Une tablette tactile garde le bouton rond, Menu et la roue.
 - Téléphone : bouton rond, Menu et roue gardés.
 - Haut fait : en bas à droite (coin au PC, à gauche du bouton rond au téléphone).
@@ -21,7 +21,10 @@ Kevin : « mettre ces textes pour toute les phases de tuto. Même mobile. […] 
 - Mots de la souris et du clavier (avec la touche choisie) ou du doigt. Au PC, « Bloquer » est validé mot pour mot ; les cinq autres phrases sont à confirmer par Kevin.
 
 ## Choix des touches
-Réglages des chapitres et du hub, à la souris seulement (`LB.touches`, `shared/js/37-touches.js`, clé `lb-touches`) : Action, Pause, Réessayer. Échap reste au menu. Une touche déjà prise : les deux s'échangent. Le clic agit toujours. Réinitialiser la progression garde les touches.
+Réglages des chapitres et du hub, à la souris seulement (`LB.touches`, `shared/js/37-touches.js`, clé `lb-touches`) : Action, Pause, Réessayer. Échap ouvre toujours la pause. Une touche déjà prise : les deux s'échangent. Le clic agit toujours. Réinitialiser la progression garde les touches.
+
+## Affichage
+Kevin : « dans réglages PC : option menu déroulant : plein écran / fenetrer / fenetré sans bordure ? et retirer celui du menu ». Ligne « Affichage » des réglages (chapitres et hub, souris seulement) : Plein écran ou Fenêtré, gardé d'une page à l'autre (`LB.affichage`, `shared/js/38-affichage.js`, clé `lb-ecran`). Fenêtré sans bordure n'existe pas dans un navigateur : à ajouter avec la version de bureau. Plus de bouton au menu.
 
 ## Mesures (serveur sans carte graphique, prises sur la planche, avant puis après)
 | PC 1920 x 1080 | Temps par image | Calques |

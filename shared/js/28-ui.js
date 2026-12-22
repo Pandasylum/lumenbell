@@ -299,7 +299,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape){#gearHead{display:none}.hright>#gearMenu{display:grid}.top>div:first-child{max-width:none}.hright{align-items:center}.phases li{height:'+G.rowH+'px;box-sizing:border-box}.phases button{height:100%;min-height:0}.hright>#menuBtn{height:'+G.rowH+'px;min-height:0;padding-inline:'+G.padMenu+'px}}\n'+
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape) and (max-width:'+G.compactW+'px){.phases button{min-width:'+G.lowMinPh+'px;padding-inline:'+G.lowPadPh+'px}.hright .mbtn:not(.gear){padding-inline:'+G.lowPadMenu+'px}}   /* colonne étroite : la frise se resserre pour ne pas toucher la zone de la roue */\n'+
  '@media (pointer:coarse){.ov.menu .mbtn{min-height:'+M.btnH+'px}}\n'+
- '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'+LB.ECRAN_CSS()+LB.TOUCHES_CSS()};
+ '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'+LB.ECRAN_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS()};
 LB.ui=(()=>{
   const $=id=>document.getElementById(id),mk=(tag,attrs,html)=>{const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e};
   let styled=false;
@@ -330,21 +330,6 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
  document.addEventListener('fullscreenchange',ask);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
  document.addEventListener('DOMContentLoaded',ask);ask();
- /* bouton plein écran : écran large et souris seulement (jamais sur mobile / APK) */
- function fsBtn(){const hr=document.querySelector('.hright'),mb=document.getElementById('menuBtn');
-  if(!hr||!mb||document.getElementById('fsBtn')||LB.coarse||!document.fullscreenEnabled||!matchMedia('(pointer:fine)').matches)return;
-  const b=document.createElement('button');b.type='button';b.className='mbtn';b.id='fsBtn';
-  const lab=()=>{b.textContent=document.fullscreenElement?LB._('Exit fullscreen','Quitter le plein écran'):LB._('Fullscreen','Plein écran')};
-  b.addEventListener('click',()=>{voulu=true;(document.fullscreenElement?document.exitFullscreen():R.requestFullscreen().then(()=>navigator.keyboard&&navigator.keyboard.lock&&navigator.keyboard.lock(['Escape']))).catch(()=>{});b.blur()});
-  /* plein écran : Échap est gardé pour le jeu (keyboard.lock) ; là où le navigateur sort quand même du plein écran, la sortie vaut un Échap */
-  let voulu=false,vuE=-1e9;addEventListener('keydown',e=>{if(e.key==='Escape')vuE=performance.now()},true);
-  document.addEventListener('fullscreenchange',()=>{const v=voulu;voulu=false;if(document.fullscreenElement||v||performance.now()-vuE<500||LB.menu.visible())return;
-    window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',cancelable:true}))});
-  document.addEventListener('fullscreenchange',lab);lab();
-  {const l=document.getElementById('langs');if(l)l.prepend(b);else hr.insertBefore(b,mb)}   /* au menu, jamais pendant le combat */
-  const css=document.createElement('style');css.textContent='@media (max-width:700px),(max-height:520px){#fsBtn{display:none}}';document.head.appendChild(css);
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(lab,50)});setTimeout(lab,0);ask()}
- document.addEventListener('DOMContentLoaded',fsBtn);if(document.readyState!=='loading')fsBtn();
  LB.fit=ask;
 })();
 
@@ -398,7 +383,8 @@ LB.hdr=(()=>{const ws=[];
   const watch=n=>{if(!n||ws.includes(n))return;ws.push(n);try{new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['hidden']})}catch(e){}sync()};
   return{watch,sync}})();
 
-/* ---------- LB.pause : carte de pause (Reprendre, Menu) ----------
+/* ---------- LB.pause : carte de pause (Reprendre, Réessayer, Options, Menu ; Kevin, 22 déc. 2026) ----------
+   Réessayer : la phase en cours (la partie en Épreuve) ; Options : le panneau de réglages, posé par-dessus, la partie reste en pause.
    « Menu » ouvre directement la confirmation (Quitter / Rester) : le combat en pause est perdu. « Quitter » mène au menu du
    chapitre (hh.onMenu), « Rester » rend la carte de pause. Vues : main, confirm (LB.pause.view). Décision docs/decisions/2026-11-04-pause-menu.md.
    stay() : Échap / P sur la confirmation = Rester (rend true s'il a pris la touche) ; enter() : Entrée / Espace sans bouton focalisé
@@ -406,16 +392,19 @@ LB.hdr=(()=>{const ws=[];
 LB.pause=(()=>{
   let ov=null,h={},view='main';
   const q=s=>ov.querySelector(s);
-  const BTN={main:['#pResume','#pMenu'],confirm:['#pLeave','#pStay']},ALL=['#pResume','#pMenu','#pLeave','#pStay'],FOCUS={main:'#pResume',confirm:'#pStay'};
+  const BTN={main:['#pResume','#pRetry','#pOpt','#pMenu'],confirm:['#pLeave','#pStay']},ALL=['#pResume','#pRetry','#pOpt','#pMenu','#pLeave','#pStay'],FOCUS={main:'#pResume',confirm:'#pStay'};
   function setView(v,focus){view=v;if(!ov)return;
     for(const id of ALL)q(id).hidden=!BTN[v].includes(id);
     q('#pBody').hidden=v!=='confirm';lang();
     if(focus)try{q(FOCUS[v]).focus({preventScroll:true})}catch(e){}}
   function mount(stage,after,hh){
     h=hh||{};if(ov)return ov;
-    ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
+    ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pRetry" type="button">Retry</button><button class="btn ghost" id="pOpt" type="button" aria-haspopup="dialog">Options</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
     LB.fx.glide(ov);stage.insertBefore(ov,after?after.nextSibling:null);
     q('#pResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
+    /* Réessayer passe par le bouton du chapitre (caché au PC) ; s'il demande une confirmation (Épreuve : « Abandonner ? »), son libellé est repris ici */
+    const rb=document.getElementById('retryBtn');q('#pRetry').addEventListener('click',()=>{if(rb)rb.click()});if(rb)new MutationObserver(lang).observe(rb,{childList:true,characterData:true,subtree:true});
+    q('#pOpt').addEventListener('click',e=>{e.stopPropagation();LB.settings.ouvre(e.currentTarget)});
     q('#pMenu').addEventListener('click',()=>setView('confirm',true));
     q('#pStay').addEventListener('click',()=>setView('main',true));
     q('#pLeave').addEventListener('click',()=>{setView('main');if(h.onMenu)h.onMenu()});
@@ -425,7 +414,7 @@ LB.pause=(()=>{
   function lang(){if(!ov)return;
     q('#pTitle').textContent=view==='confirm'?LB._('Leave the fight?','Quitter le combat ?'):LB._('Fight paused','Combat en pause');
     q('#pBody').textContent=LB._('The current fight will be lost.','Le combat en cours sera perdu.');
-    q('#pResume').textContent=LB._('Resume','Reprendre');q('#pMenu').textContent=LB._('Menu','Menu');
+    q('#pResume').textContent=LB._('Resume','Reprendre');{const b=document.getElementById('retryBtn');q('#pRetry').textContent=b&&b.textContent.trim()||LB._('Retry','Réessayer')}q('#pOpt').textContent=LB._('Options','Options');q('#pMenu').textContent=LB._('Menu','Menu');
     q('#pLeave').textContent=LB._('Leave','Quitter');q('#pStay').textContent=LB._('Stay','Rester')}
   return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden)return;setView('main');ov.hidden=false;try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;setView('main')}},
     visible(){return!!ov&&!ov.hidden},resume(){if(h.onResume)h.onResume()},get view(){return view},
@@ -537,15 +526,12 @@ LB.menu=(()=>{
     $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
     {const rb=$('retryBtn');$('mRetry').textContent=rb&&rb.textContent.trim()?rb.textContent:LB._('Retry','Réessayer')}
     try{(resume?$('mResume'):m.querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
-  /* Échap au PC : en combat, ouvre le menu avec Reprendre et Réessayer ; au menu, quitte la vue Épreuve, sinon reprend le combat */
-  function echap(){if(!m)return;if(m.hidden){const b=$('menuBtn');if(b)b.click();return}
-    if(!$('mphT').hidden)trial(false);else if(!$('mResume').hidden)$('mResume').click()}
-  return{mount,show,echap,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
+  return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
 
 /* ---------- LB.input : entrées communes ----------
    Action : Espace, flèche haut, W, Z, toucher l'arène ou le bouton d'action ; relâchement (touche, doigt, perte du focus) pour
-   tous ; P : pause ; R : réessayer (ces trois gestes se choisissent dans les réglages : LB.touches) ; Échap : pause au doigt, menu au PC ; Entrée / Espace : carte, pause (reprendre) et menu (Normal) ; écran de démarrage :
+   tous ; P : pause ; R : réessayer (ces trois gestes se choisissent dans les réglages : LB.touches) ; Échap : pause ; Entrée / Espace : carte, pause (reprendre) et menu (Normal) ; écran de démarrage :
    seul son bouton agit ; case à cocher focalisée : rien. bind({press, release, pause, retry, skip}) : skip(e) rend true si le
    chapitre a pris la touche (cinématique propre au chapitre). */
 /* ---------- LB.wardFx : le bouton d'action (décision du 21 déc. 2026, planche bouton-roles puis consignes de Kevin) ----------
@@ -584,7 +570,6 @@ LB.input=(()=>{
       if(h.skip&&h.skip(e))return;
       if(e.repeat){if(act(e)&&!LB.menu.visible())e.preventDefault();return}
       const ok=k===' '||k==='Enter',carte=ok&&(LB.pause.visible()||LB.menu.visible()||LB.card.visible());   /* sur une carte, Espace et Entrée valident toujours */
-      if(k==='Escape'&&LB.pc&&!LB.coarse&&!LB.pause.visible()){e.preventDefault();LB.menu.echap();return}   /* PC : Échap ouvre le menu (Reprendre, Réessayer, réglages) et le referme */
       if(!carte&&est('retry',e)){if(!LB.menu.visible()&&h.retry){e.preventDefault();h.retry()}return}
       if(k==='Escape'||!carte&&est('pause',e)){if(LB.pause.visible()&&LB.pause.stay()){e.preventDefault();return}   /* confirmation : Rester */
         if(!LB.menu.visible()&&h.pause){e.preventDefault();h.pause()}return}
@@ -733,7 +718,8 @@ LB.SETTINGS_T=[
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
-  {id:'touches',type:'touches'}   /* 37-touches.js ; absente au doigt */
+  {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   /* 38-affichage.js */
+  {id:'touches',type:'touches',utile:()=>LB.touches.utile()}   /* 37-touches.js ; absente au doigt */
 ];
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
 LB.gearBtn=()=>'<button class="gear" id="mGear" type="button" aria-haspopup="dialog" aria-expanded="false">'+LB.GEAR_SVG+'</button>';
@@ -755,7 +741,7 @@ LB.settings=(()=>{
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
-      if(S.type==='touches'){LB.touches.sync(row);continue}
+      if(S.type==='touches'){LB.touches.sync(row);continue}if(S.type==='liste'){LB.liste.sync(row,S);continue}
       const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
       if(S.type==='slider'){LB.slider.sync(row,S.get());continue}
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
@@ -768,8 +754,8 @@ LB.settings=(()=>{
     hook=onSet||null;if(box)return box;gear=btn;
     box=LB.ui.mk('div',{class:'hset',id:'lbSet',role:'dialog','aria-modal':'true','aria-labelledby':'lbSetT',tabindex:'-1',hidden:''},'<div class="hsbox"><h2 id="lbSetT"></h2><button class="hsx" id="lbSetX" type="button">×</button><div class="hsrows"></div></div>');
     const rows=box.querySelector('.hsrows');
-    for(const S of LB.SETTINGS_T){if(S.type==='touches'&&!LB.touches.utile())continue;const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
-      if(S.type==='touches'){LB.touches.monte(row);rows.appendChild(row);continue}
+    for(const S of LB.SETTINGS_T){if(S.utile&&!S.utile())continue;const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
+      if(S.type==='touches'||S.type==='liste'){if(S.type==='liste')LB.liste.monte(row,S);else LB.touches.monte(row);rows.appendChild(row);continue}
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
       for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
@@ -789,5 +775,5 @@ LB.settings=(()=>{
   function attach(btn,where){if(!btn||extra.includes(btn))return btn;extra.push(btn);
     btn.addEventListener('click',e=>{e.stopPropagation();from=btn;if(!open)LB.input.pause();toggle(!open)});
     if(where)where(btn);lang();return btn}
-  return{mount,attach,lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
+  return{mount,attach,ouvre(b){from=b;toggle(true)},lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
 })();
