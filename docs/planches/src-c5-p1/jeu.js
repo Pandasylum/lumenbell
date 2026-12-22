@@ -3,7 +3,21 @@
 const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,piece}=K5,{ez,H2,jour}=CD,PI=Math.PI,HX=185,HY=452,GX=505,GA=456,GARDE=[269,376];
 const S01=(t,a,d)=>cl((t-a)/d),cloche=(t,a,m,b)=>t<a||t>b?0:t<m?ez((t-a)/(m-a)):1-ez((t-m)/(b-m));
 /* piste : clés [t, {champs}, allure] ; un champ absent garde sa valeur. allure : 'in' part doucement et frappe, 'out' part vite et se pose */
-function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}return t=>{if(t<=F[0][0])return F[0][1];for(let i=0;i<F.length-1;i++){const [a,A]=F[i],[b,Z,e]=F[i+1];if(t<b){const u=(t-a)/(b-a),k=e==='in'?u*u*u:e==='vif'?u*u:e==='out'?1-(1-u)*(1-u)*(1-u):e==='lin'?u:ez(u),R={};for(const n in Z){const q=A[n],w=Z[n];R[n]=typeof w==='number'&&typeof q==='number'?lp(q,w,k):w}return R}}return F[F.length-1][1]}}
+function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */
+  const n=F.length,M=F.map((f,i)=>{const m={};if(i&&i<n-1&&!f[2]&&!F[i+1][2]){const a=F[i-1],z=F[i+1],h0=f[0]-a[0],h1=z[0]-f[0];for(const k in f[1]){const d0=(f[1][k]-a[1][k])/h0,d1=(z[1][k]-f[1][k])/h1;if(d0*d1>0)m[k]=(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1)}}return m});
+  return t=>{if(t<=F[0][0])return F[0][1];for(let i=0;i<n-1;i++){const [a,A]=F[i],[b,Z,e]=F[i+1];if(t<b){const h=b-a,u=(t-a)/h,R={},k=e==='in'?u*u*u:e==='vif'?u*u:e==='out'?1-(1-u)*(1-u)*(1-u):e==='lin'?u:-1;for(const n in Z){const q=A[n],w=Z[n];if(typeof w!=='number'||typeof q!=='number')R[n]=w;else if(k>=0)R[n]=lp(q,w,k);else{const v=u*u*(3-2*u);R[n]=q+(w-q)*v+h*u*(1-u)*((M[i][n]||0)*(1-u)-(M[i+1][n]||0)*u)}}return R}}return F[n-1][1]}}
+/* la marche : chaque pied reste où il est posé ; il ne repart que si le corps l'a trop quitté, l'autre portant le poids. f piste de pose, len durée -> piste avec les pieds et le bassin qui descend quand l'écart l'exige */
+function marcheur(f,len){const K=AV.K,DT=1/120,N=Math.ceil((len+.5)/DT),L=[],vise=(P,i)=>P.x+AV.ECART(P)[i]*K;let P=f(0);const S=[0,1].map(i=>({x:vise(P,i),v:null}));
+  for(let k=0;k<=N;k++){const t=k*DT;P=f(t);const air=(P.saut||0)>1.5,R=[];
+    if(air)S.forEach((s,i)=>{const w=vise(P,i);s.x+=(w-s.x)*.16;s.v=null});
+    else{S.forEach(s=>{if(s.v&&t>=s.v.t+s.v.d){s.x=s.v.z;s.v=null}});
+      const e=S.map((s,i)=>s.v?0:Math.abs(vise(f(t+.1),i)-s.x)),i=e[0]>e[1]?0:1,o=S[1-i],lib=!o.v||(t-o.v.t)/o.v.d>.62;
+      if(!S[i].v&&lib&&e[i]>(o.v?26:11)){const d=Math.max(.13,.34-e[i]*.0026),z=vise(f(t+d+.05),i),v=(f(t+d+.05).x-f(t+d-.05).x)/.1;S[i].v={t,d,a:S[i].x,z:z+Math.max(-16,Math.min(16,v*.1))}}}
+    S.forEach((s,i)=>{if(s.v){const u=cl((t-s.v.t)/s.v.d),w=s.v.z-s.v.a,q=u*u*(3-2*u);R[i]={x:s.v.a+w*q,h:Math.sin(PI*Math.pow(u,.85))*Math.min(13,3+Math.abs(w)*.16),r:-Math.sin(TAU*u)*(u<.5?.42:.24)*Math.min(1,Math.abs(w)/40)*(w>0?-.7:1)}}else R[i]={x:s.x,h:0,r:0}});L.push(R)}
+  const bas=(P,R)=>{const e=[-13,15];let m=0;R.forEach((q,i)=>{const d=(q.x-P.x)/K-e[i];m=Math.max(m,72-Math.sqrt(Math.max(1600,72*72-d*d))-q.h*.5)});return m};
+  return t=>{const P=f(t),z=f(t-.07),k=Math.max(0,Math.min(N-1.001,t/DT)),i=k|0,u=k-i,R=[0,1].map(j=>{const a=L[i][j],b=L[i+1][j];return{x:lp(a.x,b.x,u),h:lp(a.h,b.h,u),r:lp(a.r,b.r,u)}}),m=P.saut>1.5?0:bas(P,R);
+    /* le bassin descend avec l'écart, la lanterne et la tête suivent le corps avec un léger retard */
+    return Object.assign({},P,{pieds:R,dy:P.dy+ (m>P.dy?m-P.dy:0),la:z.la,lr:z.lr,tx:z.tx+(z.rot-P.rot)*.35,rot:P.rot+.008*Math.sin(t*1.3)})}}
 /* poses de L'Argenté */
 const PO={
   garde:{sol:1,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107-TAU,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,saut:0,lant:1},
@@ -58,11 +72,14 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
 function dessVeilleur(c,t,p,X){const v=veilleur(t,p);const dx=v.o.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}return v}
+/* le dormeur : cuit yeux clos et yeux ouverts, il respire par la forme ; il coûtait à lui seul un quart de l'image */
+let DOR=null;const dormeur=(c,t,oe)=>{const X=S1.GP[0]+18,Y=S1.GP[1]+146;if(!DOR)DOR=[0,1].map(oeil=>LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();DZ.draw(x,X,Y,3.4,{s:.86,dort:1,oeil})},{k:2}));
+  const b=Math.sin(t*.71);c.save();c.beginPath();c.rect(480,-8,660,400);c.clip();c.translate(X,392);c.rotate(.0035*Math.sin(t*.5));c.scale(1+.003*b,1+.011*b);c.translate(-X,-392);c.drawImage(DOR[0],480,-8,660,400);if(oe>.01){c.globalAlpha=oe;c.drawImage(DOR[1],480,-8,660,400)}c.restore()};
 /* secousse d'écran : S = [[instant, force]] */
 const secoue=(t,S)=>{let x=0,y=0;for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
-function rendre(c,p,t,amb){if(!p.f)p.f=piste(p.K,base0());const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};
+function rendre(c,p,t,amb){if(!p.f)p.f=marcheur(piste(p.K,base0()),p.len);const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};
   let vent=P.vent||0;vent+=cl(-v/420)*70-cl(v/420)*26;const [sx,sy]=secoue(t,p.sec),o=p.ouv,oe=o?cloche(t,o.to+.35,o.tc,o.tc+1.6):0;
-  c.save();c.translate(sx,sy);const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});S1.arriere(c,amb,1,D);
+  c.save();c.translate(sx,sy);const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});if(!D.geant)D.geant=c=>dormeur(c,amb,Math.max(D.oeil||0,.62*DZ.tic(amb*.62,9,3,2.6)));S1.arriere(c,amb,1,D);
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   /* la lanterne du Veilleur éclaire : place connue avant le dessin des sorts */
