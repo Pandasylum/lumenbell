@@ -101,3 +101,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Rangement des musiques et partitions : un seul endroit chacune, aucun double → docs/decisions/2026-12-22-rangement-musiques.md
 - 2026-12-22 · Musiques du C1 à vrais instruments, violoncelle solo, thèmes inchangés ; final, plan large et montées de rage en fichiers, plus aucune synthèse · docs/decisions/2026-12-22-c1-musiques.md
 - 2026-12-22 · Effets repeints dans les trois chapitres : lave du creuset, brèche, cloche, foudre (une seule pour la série), fin de la Voix, contres de rage, carte de fin du C2 ; aucun timing changé · docs/decisions/2026-12-22-effets-peints.md
+- 2026-12-22 · Musiques du C2 à vrais instruments, flûte solo, thèmes inchangés ; plus aucune musique de synthèse ; paliers décodés un par un (`LB.audio.paliers`) · docs/decisions/2026-12-22-c2-musiques.md

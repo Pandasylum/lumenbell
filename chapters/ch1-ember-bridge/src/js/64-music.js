@@ -48,8 +48,8 @@ function gameGroups(){
   const sc=sceneGame();
   if(sc==='outro')return[['final'],['outro']];
   if(sc!=='phase3')return[[sc],SCENE_NEXT[sc]];
-  const n=musLvl()-2,next=[n<PALIERS?'palier'+(n+1):'final'];
-  return[['phase3','palier'+n],R.mode==='lost'?['palier1']:next];
+  const g=LB.audio.paliers(musLvl()-2,PALIERS,{scene:'phase3',fin:'final'});   // outil commun (12-audio.js), comme le C2
+  return R.mode==='lost'?[g[0],['palier1']]:g;
 }
 /* groupes de la scène sc ; depuis le menu : la partie reprenable (si une est en cours) et le début du jeu (l'intro tant qu'elle n'a pas été vue) */
 function sceneGroups(sc){

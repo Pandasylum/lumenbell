@@ -96,6 +96,10 @@
       "fichier": "musique-c2-menu",
       "groupe": "menu"
     },
+    "musique-montee": {
+      "fichier": "musique-c2-montee",
+      "groupe": "phase3"
+    },
     "musique-outro": {
       "fichier": "musique-c2-outro",
       "groupe": "outro"
@@ -110,19 +114,19 @@
     },
     "musique-p3-1": {
       "fichier": "musique-c2-p3-1",
-      "groupe": "phase3"
+      "groupe": "palier1"
     },
     "musique-p3-2": {
       "fichier": "musique-c2-p3-2",
-      "groupe": "phase3"
+      "groupe": "palier2"
     },
     "musique-p3-3": {
       "fichier": "musique-c2-p3-3",
-      "groupe": "phase3"
+      "groupe": "palier3"
     },
     "musique-p3-4": {
       "fichier": "musique-c2-p3-4",
-      "groupe": "phase3"
+      "groupe": "palier4"
     },
     "orbe": "commun",
     "pas": "commun",
