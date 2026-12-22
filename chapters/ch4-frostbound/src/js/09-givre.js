@@ -23,8 +23,7 @@ function dLance(c,x,y,a,g,s){if(g<=.02)return;s=s||1;c.save();c.translate(x,y);c
 function dEclat(c,x,y,a,s){if(s<=.03)return;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.drawImage(init().eclat,-32,-17,64,34);c.restore()}
 /* sillon de gel : la dalle s'ouvre en creux, la glace monte dedans */
 function sillon(c,pts,u,w,a){if(u<=0)return;const g=c.globalAlpha;c.globalAlpha=g*(a==null?1:a);FX.brisure(c,pts.map(p=>[p[0]+1,p[1]+2]),u,w*1.9,'#0a2148',.4);FX.brisure(c,pts,u,w*1.2,'#3f96bf',.4);FX.brisure(c,pts,u,w*.5,'#f4fff8',.4);c.globalAlpha=g}
-/* poudre de neige soulevée : une vague lobée, pleine, deux tons, qui s'ouvre puis se couche (d secondes depuis le départ) */
-function poudre(c,x,y,d,l,h,seed,dur){dur=dur||.9;const u=d/dur;if(u<=0||u>=1)return;const e=1-(1-u)*(1-u),f=1-u,g=c.globalAlpha,n=6;for(let j=0;j<2;j++){const L=l*e*(j?.8:1.05),A=[];for(let i=0;i<=n;i++){const s=i/n*2-1,q=.55+.45*Math.abs(Math.sin(i*2.7+seed)),H=h*Math.sin(Math.PI*Math.min(1,u*1.35))*(1-s*s*.85)*q*(j?.62:1);A.push([x+s*L*(1+.08*(i%2)),y-H+(j?1:0)]);if(i<n)A.push([x+(s+1/n)*L,y-H*.45+(j?1:0)])}A.push([x+L*.6,y+4*f],[x-L*.6,y+4*f]);c.globalAlpha=g*Math.min(1,f*2.2)*(j?.95:.8);c.fillStyle=j?'#f8fcf1':'#9ccadb';lisse(c,A,1);c.fill()}c.globalAlpha=g*Math.min(1,f*2);FX.gerbe(c,x,y-6,Math.min(.99,u*1.15),12,l*1.1,'#f7fffa',seed);c.globalAlpha=g}
+const poudre=FX.poudre;   /* poudre de neige soulevée (commune) */
 /* bris de glace : éclats nets, puis poudre fine */
 function bris(c,x,y,d,n,r,seed,dur){dur=dur||.8;if(d<0||d>dur)return;FX.gerbe(c,x,y,Math.max(.001,d/dur),n,r,'#86cfe0',seed);FX.gerbe(c,x,y,Math.max(.001,d/dur*.92),n>>1,r*.8,'#f7fffa',seed+3);const q=rn(seed+11);for(let i=0;i<Math.min(7,n>>1);i++){const a=-Math.PI/2+(q()-.5)*4,v=r*(1.3+q()*1.4),z=.34*(.5+q())*(1-d/dur);dEclat(c,x+Math.cos(a)*v*d,y+Math.sin(a)*v*d+430*d*d,q()*6+d*(6+q()*8),z)}}
 /* souffle : flot plein, effilé au départ, qui ondule ; pts = 4 points de Bézier, front et queue de 0 à 1 */

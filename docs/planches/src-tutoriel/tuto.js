@@ -92,11 +92,8 @@ const SC={
      j=cl((u-1.28)/.62),J=cl((u-3.4)/.72),h=72*4*j*(1-j)+104*4*J*(1-J),b=(a,d)=>Math.sin(Math.PI*cl((u-a)/d)),ch=es((u-2.5)/.25)*(1-es((u-3.36)/.07)),sq=1-.1*b(1.2,.1)-.13*b(1.88,.2)-.15*ch-.13*b(4.06,.2),e=Math.sin(Math.PI*j)+Math.sin(Math.PI*J);
    const M=IMG.mur,mur=n=>{const g=es((u-1.7-.1*n)/.8);if(g>0&&M.width)c.drawImage(M,n*M.width/2,0,M.width/2,M.height,MUR.x,s+MUR.b-MUR.h*g,MUR.w,MUR.h*g)};mur(0);
    if(!(x>424&&x<526))ombre(c,x,s,1-h/130);V(c,x,s-h,u>2.75&&u<3.4?'idle':'walk',t,{vit:118,anim:{sy:sq,sx:2-sq,capeUp:.5*e,cape:.4*e}});mur(1);
-   const C=[x+62,s-92];VG.charge(c,u,{t0:2.5,tp:3.05,tr:3.36,C,src:(i,h,w)=>[MUR.x+MUR.w*(.3+.4*h),s-20-110*w],seed:3,mat:'givre',R:15,sillage:'rgba(134,207,224,.75)',puce:eclat,eclate(c,d){const v=d/.4;if(v<1)LB.fx.lames(c,C[0],C[1],4,16+58*es(v*2),11,.4,7*(1-v),['#3f96bf','#c9f0f2','#fbfff6'])}});
    for(const [a,px] of [[1.92,566],[4.12,858]]){const d=u-a;if(d>0&&d<.5){c.fillStyle='rgba(235,248,255,'+.8*(1-d/.5)+')';for(let i=0;i<9;i++){const an=-Math.PI*(i+.5)/9;c.beginPath();c.arc(px+Math.cos(an)*(14+90*d),s+Math.sin(an)*(5+44*d),4.5*(1-d/.5)+.6,0,TAU);c.fill()}}}}}};
-const VX=LB.vortex.make({rim:a=>'rgba(244,236,192,'+a+')'}),VG=LB.vortex.make({rim:a=>'rgba(214,240,246,'+a+')'});VG.NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];VG.NOY.sh.givre='leaf';
-/* éclat de givre rangé dans la boule */
-function eclat(c,x,y,r,z){c.save();c.translate(x,y);c.rotate(r);c.scale(z,z);for(const [k,col] of [[[-26,0,0,-11,26,0,0,11],'#2b77a8'],[[-26,0,0,-11,26,0,2,3],'#eafaf6'],[[-13,-1,-4,-6,16,-1,1,2],'#86cfe0']]){c.fillStyle=col;c.beginPath();c.moveTo(k[0],k[1]);for(let i=2;i<8;i+=2)c.lineTo(k[i],k[i+1]);c.closePath();c.fill()}c.restore()}
+const VX=LB.vortex.make({rim:a=>'rgba(244,236,192,'+a+')'});
 const FE=[['#4f3618','#7a5a28','#c9a050'],['#2e4418','#4f6b26','#9cb45a'],['#5a2f14','#9a5522','#dc9a48']];
 function feuille(c,x,y,r,z,a,n){if(a<=0)return;const F=FE[(n%3+3)%3],q=.35+.65*Math.abs(Math.cos(r*1.3));c.save();c.globalAlpha*=cl(a);c.translate(x,y);c.rotate(r);c.scale(z*16,z*16*q);
   c.fillStyle=F[1];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,-.75,1,0);c.quadraticCurveTo(-.2,.75,-1,0);c.fill();c.fillStyle=F[0];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,.75,1,0);c.closePath();c.fill();c.fillStyle=F[2];c.beginPath();c.moveTo(-.7,-.08);c.quadraticCurveTo(-.1,-.55,.8,-.05);c.quadraticCurveTo(0,-.24,-.7,-.08);c.fill();c.restore()}

@@ -121,7 +121,7 @@ function relacheP1(){const F=S.f,c=F.charge,d=gt-S.pressT;for(const a of F.act)i
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'&&!(c.q.lecon&&d>=LB.HERO_T.release.min)){F.act=F.act.filter(a=>a.k!=='charge'||a.t0!==c.t0);return}
   const q=c.q,A=LB.hero.dur('dodge').act,b=P1T.mur.bond;
   if(q.lecon){q.th=gt+.22;F.lecon=null;leconFaite=true;allure(1,P1T.lecon.part)}
-  if(!LB.hero.press(S.pl,'dodge',gt))return;F.act.push({k:'grand',t0:gt,rel:gt,c:c.t0});son('bond');
+  if(!LB.hero.press(S.pl,'dodge',gt))return;F.act.push({k:'grand',t0:gt,rel:gt,c:c.t0,cam:F.cam});son('bond');
   if(q.k==='mur'&&q.th-gt<=A+.02){q.saute=true;glisse(b[0]+(q.lecon?20:0),b[1],gt+.04)}}
 /* ---------- chute dans une brèche : le noir, un PV, il reprend un peu avant ---------- */
 function tombeDans(g){const F=S.f;F.chute={t0:gt,g};F.charge=null;F.act=[];S.held=false;allure(0,.1);LB.feats.hit('tap');S.hp--;S.hits++;son('vide');vies();LB.parfait.fin();if(F.cur)F.cur.parf=-9;if(S.hp<=0)meurt()}

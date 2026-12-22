@@ -48,11 +48,9 @@ function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(h.pose==='hold')LB.drawDome(c,VX,VY,{a:LB.domeAlpha(T-S.pressT),t:T});if(h.pose==='block')LB.drawBlock(c,VX,VY,h.blk,.4);
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,h.gy,S.pl);
   return r&&r.lx!=null?[r.lx,r.ly]:[x+45,h.y-140]}
-/* le vortex du tenir : le givre du mur ou de la boule se range dans la main du Veilleur ; relâché, il éclate (LB.vortex) */
-function chargeP1(c,T,cam){const F=S.f;for(const a of F.act){if(a.k!=='charge'&&a.k!=='grand')continue;const t0=a.k==='grand'?a.c:a.t0,tr=a.k==='grand'?a.t0:a.rel==null?1e9:a.rel;if(T<t0+.06)continue;
-  if(a.k==='charge'&&F.act.some(x=>x.k==='grand'&&x.c===a.t0))continue;const m=F.murs.concat(F.br.flatMap(b=>b.c.filter(q=>q.big))).sort((x,y)=>Math.abs(x.th-t0)-Math.abs(y.th-t0))[0];if(!m)continue;
-  const sx=m.k==='mur'?PG(m.u,VY,cam):VX+90+260*cl((m.th-T)/P1T.roule);
-  G4.tenir(c,T,{t0,tp:t0+.55,tr,C:[VX+62,VY-92],src:(i,u,v)=>[sx+(u-.5)*50,VY-20-v*(m.k==='mur'?120:50)],seed:3+m.n%50})}}
+/* saut chargé (mur, grosse boule) : pas de vortex, rien n'est renvoyé ; la neige se soulève à ses pieds, reste suspendue, puis part sous le bond (LB.fx.neigeSaut) */
+function chargeP1(c,T,cam,devant){const F=S.f;for(const a of F.act){if(a.k!=='charge'&&a.k!=='grand'||a.k==='charge'&&F.act.some(x=>x.k==='grand'&&x.c===a.t0))continue;const g=a.k==='grand',t0=g?a.c:a.t0;
+  LB.fx.neigeSaut(c,g?PG(Uh(a.cam,VY),VY,cam):VX,VY,T,{t0,tp:t0+P1T.charge,tr:g?a.t0:a.rel==null?1e9:a.rel,seed:1+Math.round(t0*7)%50,bond:g},devant)}}
 /* rage 1 : le souffle commun et les trois éclats */
 function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.blocs[2]+1.6)return;const ix=R.B.map(b=>S.f.br.indexOf(b));
   breathStream(c,T,ix.map(i=>out[i]&&out[i].mouth||[VX+250,VY-126]));
@@ -74,8 +72,8 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const frereA=i=>{const b=B[i],s=ST[i],o=s.o;o.warm=h.fall!=null?0:.85*Math.pow(cl(1-Math.abs(s.x-lan)/190),1.2);const u=out[i]=BR4.dessine(c,s.x,s.y,{v:b.v,s:s.k*s.sc,dy:b.dy,i:b.i},o,T);if(!u||!u.mouth)return;
     if(o.talk>0)G4.buee(c,u.mouth,((T+b.i*.7)%2.2)*o.talk,1-2*Math.round(b.yaw));else if(b.relit>.2)G4.buee(c,u.mouth,(T*1.4+b.i)%1.2,-1);else if(o.w<.05&&b.tc==null)G4.buee(c,u.mouth,(T+b.i*1.3)%(3.4+(b.i%3)*.5),1)};
   ord.filter(i=>ST[i].y<=h.gy).forEach(frereA);tide(c,T,'dos');murs(c,T,cam,'dos');sorts('dos');
-  const L0=heros(c,T,h);ord.filter(i=>ST[i].y>h.gy).forEach(frereA);
-  sorts('dev');tide(c,T,'dev');murs(c,T,cam,'dev');chargeP1(c,T,cam);
+  chargeP1(c,T,cam,false);const L0=heros(c,T,h);ord.filter(i=>ST[i].y>h.gy).forEach(frereA);
+  sorts('dev');tide(c,T,'dev');murs(c,T,cam,'dev');chargeP1(c,T,cam,true);
   /* contre en marchant : le feu passe d'une lanterne à l'autre, la glace éclate, la neige tombe des épaules */
   for(const i of ord){const b=B[i],d=b.tc==null?-9:T-b.tc;if(d<-.3||d>1.2||!out[i])continue;const l=[PT[i].lant[0]-cam,PT[i].lant[1]],g=b.bar?1.4:1;if(!b.bar)elan(c,L0,l,d);
     if(d>=0){if(d<.34)LB.fx.lames(c,l[0],l[1],4,(18+52*es(d/.12))*g,13,.3,8*(1-d/.34)*g,['#d4501f','#ffb45c','#fff3cf']);G4.bris(c,l[0],l[1],d,Math.round(18*g),150*g,90+b.i,.9);LB.fx.gerbe(c,l[0],l[1],Math.max(.001,d/.55),12,90*g,'#ffc768',95+b.i)}

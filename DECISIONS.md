@@ -134,3 +134,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Blessures visibles après chaque rage, gardées d'une phase à l'autre (C1 à C3) · docs/decisions/2026-12-22-blessures-rages.md
 - 2026-12-22 · Version PC (.exe) d'essai avec Electron, même site que l'APK · docs/decisions/2026-12-22-version-pc.md
 - 2026-12-22 · Écran Tutoriel refait : neuf gestes joués en scène, « À débloquer » et le chapitre dans les entrées fermées · docs/decisions/2026-12-22-tutoriel.md
+- 2026-12-22 · Saut chargé du C4 : la neige se soulève aux pieds, plus de vortex · docs/decisions/2026-12-22-saut-charge.md

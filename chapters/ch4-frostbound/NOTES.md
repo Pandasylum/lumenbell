@@ -16,3 +16,4 @@
 - Le décor de la partie suivante se cuit à partir de 2 PV du boss (`P3T.avance`), dans les moments sans coup, une pièce par image.
 - 22 déc. 2026 · Films. Les pièces sont composées sur 1300 unités fixes (`CI`, E = 170) ; celles de la terrasse suivent l'écran (`K4.E`) : ne pas mélanger les deux largeurs, la lune se décale. `CI.plan` rend et cuit au début de chaque plan, image noire. Intro 5 : `ds.voute` et `ds.mats` de `P1D.decor` déplacent la lune et les réverbères pour ce plan seulement.
 - Menu fermé pendant un film revu (`revoir`, `96-loop`) : de 26 à 58 images par seconde sur le serveur.
+- 22 déc. 2026 · Phase I : le saut chargé n'a plus de vortex, `chargeP1` appelle `LB.fx.neigeSaut` (derrière puis devant le Veilleur). Décision `docs/decisions/2026-12-22-saut-charge.md`.

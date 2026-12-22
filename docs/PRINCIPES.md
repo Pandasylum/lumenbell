@@ -27,7 +27,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 - Attaque du sol : un sillon ou une pousse qui progresse jusqu'au point d'impact, jamais un surgissement d'un coup.
 - Aucune aide ajoutée : ni halo, ni arc, ni anneau, ni repère sur le Veilleur ou sa lanterne. Seule exception : la frise « Aide visuelle » (`LB.cue`), option du joueur, Facile et Normal, éteinte par défaut.
 - Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire. L'échec d'un « tenir » est la continuité du sort en cours.
-- Tenir / relâcher : commun (`LB.HERO_T.release`). Tout tenir puis relâcher reprend le vortex du jeu (C3) : il absorbe l'élément réel du sort, dessiné comme en jeu ; la boule tremble et se fend = relâcher. Petite boule pour renvoyer un ennemi, grosse pour absorber.
+- Tenir / relâcher : commun (`LB.HERO_T.release`). Tout tenir puis relâcher reprend le vortex du jeu (C3) : il absorbe l'élément réel du sort, dessiné comme en jeu ; la boule tremble et se fend = relâcher. Petite boule pour renvoyer un ennemi, grosse pour absorber. Exception (22 déc. 2026) : le saut chargé du C4 n'a pas de vortex, il ne renvoie rien (`docs/decisions/2026-12-22-saut-charge.md`).
 - Fluidité : tout glisse, de l'arrivée du sort au contre.
   - Le dessin réagit au geste à son heure réelle, jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
   - Un projectile suit un trajet continu et touche pile à l'impact : il accélère vers le coup, il n'attend pas devant le Veilleur.

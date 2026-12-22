@@ -21,7 +21,7 @@ Chaque point se contrôle en lisant le code ou en regardant une capture à côt�
 Règles venues des retours de Kevin (21 et 22 déc. 2026) :
 
 11. **Demi-tour en volume** : un personnage qui se retourne passe par des poses intermédiaires dessinées (2.5D à la main). Jamais à plat (largeur écrasée ou miroir d'un coup), jamais de modèle 3D.
-12. **Tenir puis relâcher** : le vortex commun (`LB.vortex`, `shared/js/39-vortex.js`), à la teinte du chapitre. La boule grossit avec ce qu'elle absorbe, jamais d'un coup.
+12. **Tenir puis relâcher** : le vortex commun (`LB.vortex`, `shared/js/39-vortex.js`), à la teinte du chapitre. La boule grossit avec ce qu'elle absorbe, jamais d'un coup. Exception : un saut chargé (C4, phase I) ne renvoie rien, donc pas de vortex ; la neige se soulève aux pieds (`LB.fx.neigeSaut`).
 13. **Lisibilité d'un sort** : pas de contour noir, blanc ou épais, pas de couleur claire ni de traînée colorée ajoutée sur l'objet. On le lit par sa matière et ce qu'il dérange (eau, fumée, poussière, feuilles), dans la palette du fond ; il apparaît progressivement, sans découpe brusque ; un éclat reste un éclat. Jamais enlaidir le boss ou le fond pour détacher un sort.
 14. **Geste et projectile** : jamais de geste de lancer sans projectile.
 15. **Palette d'un boss** : accordée à son fond (même lumière, ombres teintées), sans s'y fondre ni perdre ses couleurs propres ; matière peinte.
