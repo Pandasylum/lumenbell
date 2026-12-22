@@ -113,3 +113,6 @@ Mesures d'octobre (bots, entrées) et recensement DA du 7 déc. : `docs/archive/
 `04-sfx.js` : `play(k)` = fichiers seulement, effet `fall` à la chute du Veilleur. `64-music.js` : `BEDS`, ambiances de cinématique en fichiers, coupées par `fx('hush')`. Décision `docs/decisions/2026-12-22-controle-sons.md`.
 ## 22 déc. 2026 · Sorts plus lisibles
 Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `49-p3-sorts`), gorge éclairée (`jour`, `48-p3-meduse`), éclats en verre (`VS.eclatNet`, `39`), jauge de fatigue retirée (`18`). Décision `docs/decisions/2026-12-22-c2-sorts-lisibles.md`.
+
+## 22 déc. 2026 · Aiguilles des échos plus lisibles
+`VS.TON.aig` et largeur 1,8 (`39-voix-sorts.js`). Décision `docs/decisions/2026-12-22-accessibilite.md`.

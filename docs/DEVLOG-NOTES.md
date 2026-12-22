@@ -382,3 +382,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Une manette branchée marche d’office : A pour agir, Start pour la pause, la croix pour les menus.
 - Le son se coupe quand on passe à une autre fenêtre.
 - Réglages, Accessibilité : secousses, éclairs réduits, tenir en deux appuis, mode daltonien. La lanterne fume quand un appui est refusé.
+- Chapitre II : les aiguilles que renvoient les échos ont un cœur de verre clair, on les suit mieux.
