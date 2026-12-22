@@ -1,19 +1,14 @@
-// Le jeu demande le plein écran comme dans un navigateur ; ici c'est la fenêtre qui passe en plein écran, et elle y reste
-// d'une page à l'autre (hub, chapitres). shared/js/38-affichage.js ne change pas.
+// Ce que la version PC ajoute au jeu : quitter, et l'affichage (la fenêtre est à nous, gardée d'une page à l'autre).
+// Le hub (site/src/js/10-hub.js) et le réglage Affichage (shared/js/38-affichage.js) s'en servent ; ailleurs window.LB_PC n'existe pas.
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.executeInMainWorld({
-  func: (depart, mets, ecoute) => {
-    let plein = depart;
-    Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, get: () => true });
-    Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => (plein ? document.documentElement : null) });
-    Element.prototype.requestFullscreen = () => mets(true);
-    document.exitFullscreen = () => mets(false);
-    ecoute(v => { if (v !== plein) { plein = v; document.dispatchEvent(new Event('fullscreenchange')); } });
-  },
-  args: [
-    ipcRenderer.sendSync('ecran-etat'),
-    v => ipcRenderer.invoke('ecran-mets', v),
-    f => { ipcRenderer.on('ecran-change', (e, v) => f(v)); }
-  ]
+let mode = ipcRenderer.sendSync('screen-get');
+const suite = [];
+ipcRenderer.on('screen-change', (e, v) => { mode = v; suite.forEach(f => f()); });
+
+contextBridge.exposeInMainWorld('LB_PC', {
+  quit: () => ipcRenderer.send('quit'),
+  screen: () => mode,
+  setScreen: v => { mode = v; ipcRenderer.send('screen-set', v); },
+  onScreen: f => { suite.push(f); }
 });

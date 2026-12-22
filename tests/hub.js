@@ -322,4 +322,11 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
    const o=await pg.evaluate(()=>{const e=document.querySelector('.hsbox');if(!e)return null;const c=getComputedStyle(e);return{oc:c.overscrollBehaviorY,ta:c.touchAction}});
    check(!o||(o.oc==='contain'&&o.ta==='pan-y'),tag+' : panneau de reglages sans overscroll contain / pan-y '+JSON.stringify(o))}
   await ctx.close()}
+ // 6. version PC (pont window.LB_PC) : « Quitter le jeu », confirmation par le bouton et par Echap ; absent ailleurs
+ {const tag='quitter',{ctx,pg}=await open(b,{tag});check(!(await pg.$('#quitBtn')),tag+' : bouton present hors version PC');
+  await ctx.addInitScript(()=>{window.LB_PC={quit:()=>{window.quitte=true}}});await pg.reload();await pg.click('#gateBtn');await pg.waitForTimeout(150);
+  const vu=()=>pg.evaluate(()=>[!document.getElementById('hquit').hidden,document.activeElement.id,!!window.quitte]).then(String);
+  await pg.keyboard.press('Escape');check(await vu()==='true,hqNo,false',tag+' : Echap n ouvre pas la confirmation');
+  await pg.keyboard.press('Enter');check(await vu()==='false,quitBtn,false',tag+' : Non ne referme pas');
+  await pg.click('#quitBtn');await pg.click('#hqYes');check(await pg.evaluate(()=>window.quitte===true),tag+' : Oui ne quitte pas');await ctx.close()}
  console.log('errs',errs);await b.close();server.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});

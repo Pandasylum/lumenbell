@@ -13,10 +13,22 @@ let fenetre = null;
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required'); // musique du hub sans clic, comme sur l'APK
 
-// Plein écran ou fenêtré : la fenêtre elle-même, gardé d'un lancement à l'autre.
+// Affichage, gardé d'un lancement à l'autre :
+//   plein   : plein écran, devant tout (notifications comprises) tant que le jeu a la main ;
+//   bord    : fenêtré plein écran (sans bordure), les autres fenêtres peuvent passer devant ;
+//   fenetre : une fenêtre ordinaire.
+const MODES = ['plein', 'bord', 'fenetre'];
 const reglage = () => path.join(app.getPath('userData'), 'ecran.json');
-const etaitPlein = () => { try { return JSON.parse(fs.readFileSync(reglage(), 'utf8')).plein === true; } catch (e) { return false; } };
-const garde = plein => { try { fs.writeFileSync(reglage(), JSON.stringify({ plein })); } catch (e) {} };
+let mode = 'fenetre', dernierPlein = 'plein';
+function lis() { try { const m = JSON.parse(fs.readFileSync(reglage(), 'utf8')).mode; if (MODES.includes(m)) mode = m; } catch (e) {} }
+function devant() { if (fenetre) fenetre.setAlwaysOnTop(mode === 'plein' && fenetre.isFocused(), 'screen-saver'); }
+function affiche(m) {
+  if (!fenetre || !MODES.includes(m)) return;
+  mode = m; if (m !== 'fenetre') dernierPlein = m;
+  try { fs.writeFileSync(reglage(), JSON.stringify({ mode })); } catch (e) {}
+  fenetre.setFullScreen(m !== 'fenetre'); devant();
+  fenetre.webContents.send('screen-change', mode);
+}
 
 async function sert(requete) {
   let chemin = path.join(WWW, decodeURIComponent(new URL(requete.url).pathname));
@@ -37,14 +49,14 @@ function ouvre() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged }
   });
   const w = fenetre, wc = w.webContents;
-  w.once('ready-to-show', () => { if (etaitPlein()) w.setFullScreen(true); else w.maximize(); w.show(); });
-  w.on('enter-full-screen', () => { garde(true); wc.send('ecran-change', true); });
-  w.on('leave-full-screen', () => { garde(false); wc.send('ecran-change', false); });
+  w.once('ready-to-show', () => { w.maximize(); w.show(); affiche(mode); });
+  w.on('leave-full-screen', () => { if (mode !== 'fenetre') affiche('fenetre'); }); // sorti du plein écran par Windows
+  w.on('focus', devant); w.on('blur', devant); // Alt+Tab reste possible
   w.on('closed', () => { fenetre = null; });
   wc.setWindowOpenHandler(() => ({ action: 'deny' }));
   wc.on('will-navigate', (e, url) => { if (!url.startsWith(ORIGINE + '/')) e.preventDefault(); });
   wc.on('before-input-event', (e, t) => { // F11 et Alt+Entrée, comme la plupart des jeux PC
-    if (t.type === 'keyDown' && !t.isAutoRepeat && (t.key === 'F11' || (t.alt && t.key === 'Enter'))) { e.preventDefault(); w.setFullScreen(!w.isFullScreen()); }
+    if (t.type === 'keyDown' && !t.isAutoRepeat && (t.key === 'F11' || (t.alt && t.key === 'Enter'))) { e.preventDefault(); affiche(mode === 'fenetre' ? dernierPlein : 'fenetre'); }
   });
   w.loadURL(ORIGINE + '/index.html');
 }
@@ -55,8 +67,10 @@ else {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     protocol.handle('app', sert);
-    ipcMain.on('ecran-etat', e => { e.returnValue = !!fenetre && (fenetre.isFullScreen() || etaitPlein()); });
-    ipcMain.handle('ecran-mets', (e, plein) => { if (fenetre) fenetre.setFullScreen(plein === true); });
+    lis();
+    ipcMain.on('screen-get', e => { e.returnValue = mode; });
+    ipcMain.on('screen-set', (e, m) => affiche(m));
+    ipcMain.on('quit', () => app.quit());
     powerSaveBlocker.start('prevent-display-sleep'); // l'écran reste allumé quand on joue à la manette
     ouvre();
   });

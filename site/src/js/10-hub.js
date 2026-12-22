@@ -308,7 +308,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   const zones=[...document.querySelectorAll('.tw,#core')].map(box),
-    boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+    boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -394,6 +394,24 @@ function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{sessionStorage.removeItem(LIT)}catch(e){}   // ancienne place des tours vues allumées
   feast++;settings(false);close(false);apply(states());try{tw[home()].focus({preventScroll:true})}catch(e){}}
+/* ---------- « Quitter le jeu » : version PC seulement (window.LB_PC, pc/preload.js ; planche docs/planches/hub-quitter.html) ---------- */
+let quitOpen=false;
+function quitMount(){if(!window.LB_PC)return;
+  const b=document.createElement('button');b.type='button';b.id='quitBtn';b.className='tpill mbtn';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 4H6v16h7M10 12h10M17 8.5l3.5 3.5-3.5 3.5" stroke-linecap="round"/></svg><span></span>';
+  $('tutoBtn').after(b);
+  const d=document.createElement('div');d.className='hset';d.id='hquit';d.hidden=true;d.tabIndex=-1;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hqTitle');
+  d.innerHTML='<div class="hsbox"><h2 id="hqTitle"></h2><div class="hqb"><button class="btn" id="hqYes" type="button"></button><button class="btn" id="hqNo" type="button"></button></div></div>';
+  $('hfeat').after(d);
+  b.addEventListener('click',e=>{e.stopPropagation();tick();quit(true)});
+  d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)quit(false)});
+  $('hqNo').addEventListener('click',()=>{tick();quit(false)});
+  $('hqYes').addEventListener('click',()=>window.LB_PC.quit())}
+function quitTexts(){if(!window.LB_PC)return;const t=LB._('Quit game','Quitter le jeu');$('quitBtn').lastChild.textContent=t;$('quitBtn').setAttribute('aria-label',t);$('quitBtn').title=t;
+  $('hqTitle').textContent=LB._('Quit the game?','Quitter le jeu ?');$('hqYes').textContent=LB._('Yes','Oui');$('hqNo').textContent=LB._('No','Non')}
+/* « Non » a le focus à l'ouverture : Entrée ne ferme pas le jeu par erreur */
+function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').hidden=!on;$('quitBtn').setAttribute('aria-expanded',String(on));
+  if(on){close(false);settings(false);tuto(false);feats(false)}try{$(on?'hqNo':'quitBtn').focus({preventScroll:true})}catch(e){}}
 /* ---------- textes ---------- */
 function lang(){document.documentElement.lang=LB.lang.cur;
   $('gateBtn').textContent=LB._('Start','Commencer');$('hcGo').textContent=LB._('Enter','Entrer');
@@ -401,7 +419,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LB.lang.cur)));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  if(tutoRender)tutoRender();featTexts();
+  if(tutoRender)tutoRender();featTexts();quitTexts();
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
@@ -422,6 +440,9 @@ function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setP
 function focusables(){const o=[];for(let n=1;n<=HUB_T.towers;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
 function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
+  if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
+    else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
+    return}
   if(tutoOpen){if(k==='Escape'){e.preventDefault();tuto(false)}
     else if(k==='Tab'){const f=[...$('htuto').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
@@ -431,7 +452,7 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
   if(setOpen){if(k==='Escape'){e.preventDefault();if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)}
     else if(k==='Tab'){const f=[...$('hset').querySelectorAll('button,input')].filter(e=>e.getClientRects().length),i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
-  if(k==='Escape'){if(card){e.preventDefault();close(true)}return}
+  if(k==='Escape'){if(card){e.preventDefault();close(true)}else if(window.LB_PC&&!e.repeat){e.preventDefault();quit(true)}return}
   const f={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[k];if(!f)return;e.preventDefault();
   const o=focusables();if(!o.length)return;const a=document.activeElement,cur=a&&a.classList&&a.classList.contains('tw')?+a.dataset.n:card||0;
   if(card)close(false);
@@ -452,7 +473,7 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());setRows();
+vars();build();apply(feastStates());setRows();quitMount();
 LB.charte.titre($('brand'),['Lumen','Bell']);
 $('langs').innerHTML=LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('');
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{LB.lang.set(b.dataset.lang);lang();b.blur()}));
