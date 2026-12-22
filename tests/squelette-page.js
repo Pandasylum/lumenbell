@@ -47,9 +47,18 @@ function espion(){
 
 function copie(html,id){const d=path.join(ROOT,'build/out/squelette',id),src=path.dirname(html);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
   const s=fs.readFileSync(html,'utf8'),n=s.split('const LB={};').length-1;if(n!==1)throw new Error(html+' : « const LB={}; » attendu une fois, vu '+n);
-  fs.writeFileSync(path.join(d,'index.html'),require('./ch2-lib').absolu(s).replace('const LB={};','const LB=window.__mkLB();'));
+  fs.writeFileSync(path.join(d,'index.html'),require('./ch2-lib').absolu(s).replace('const LB={};','const LB=window.__mkLB();window.__dedans=c=>eval(c);'));
   if(fs.existsSync(path.join(src,'sounds')))fs.symlinkSync(path.join(src,'sounds'),path.join(d,'sounds'));return path.join(d,'index.html')}
 
+/* ---------- fins et changements de phase : comment y mener chaque chapitre ----------
+   Une ligne par scène : [drapeau lb-chN-cine-<k>, phase, ce qui abat le boss (ou change de partie), dernière, ms avant que la scène parte]. Le code est lancé dans le chapitre (__dedans : la copie
+   de mesure le rend accessible). « dernière » : en Épreuve, le tableau de fin suit. Un chapitre neuf ajoute les siennes : sans elles, « scenes » échoue. */
+const FINS={
+  ch1:{vie:'(R||Q||G).php=99',va:n=>`goPhase(${n})`,fins:[['p1out',1,'startFinal()'],['p2out',2,'qFinal()',false,4600],['p3out',3,'startFinale()',true]]},
+  ch2:{vie:'S.hp=99',attente:3300,va:n=>`enterPhase(ORDER[${n}-1],{first:true})`,fins:[['2out',1,'S.bossHp=1;damageBoss(1)'],['1out',2,'S.bossHp=1;damageBoss(1)'],['3p2',3,'S.bossHp=1;damageBoss(1)'],['3out',0,'S.bossHp=1;damageBoss(1)',true]]},
+  ch3:{vie:'S.hp=99',va:n=>`enterPhase(${n},{first:true})`,fins:[['p1out',1,'S.bossHp=1;damage(1)'],['p2out',2,'S.bossHp=1;damage(1)'],['p3trans',3,'S.cnt={t0:gt};S.bossHp=1;damage(1)'],['p3out',0,'S.cnt={t0:gt};S.bossHp=1;damage(1)',true]]},
+  ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
+  ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
 async function mesure(b,html,id,seules){
@@ -85,7 +94,7 @@ async function mesure(b,html,id,seules){
         if(l.sur>4)leg['légende '+(plan+1)]=Math.max(leg['légende '+(plan+1)]||0,Math.round(l.sur));
         if(n%2===1)pal.push(await vue(pg));n++}
       const r=await fin(o,Math.max(1,n*T.cine*HZ/1000),pal,ms);r.legendes=leg;return r}]))};
-  if(!seules||!seules.length||seules.includes('scenes'))errs.push(...await regles(b,page));
+  if(!seules||!seules.length||seules.includes('scenes'))errs.push(...await regles(b,page),...await regles_fin(b,page,id));
   for(const [k,f] of Object.entries(scenes)){if(seules&&seules.length&&!seules.includes(k))continue;const o=await ouvre();const t=Date.now();try{R[k]=await f(o);R[k].s=(Date.now()-t)/1000}catch(e){errs.push(k+' : '+e.message.split('\n')[0])}await o.ctx.close()}
   return{R,errs:[...new Set(errs)]}}
 
@@ -101,6 +110,30 @@ async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déj
     if(nom==='1re fois'){dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
     else if(nom==='Épreuve'){dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue')}
     else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await pg.evaluate(()=>document.querySelector('#skip').click());await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte')}}
+    await ctx.close()}
+  return errs}
+
+/* chaque fin et chaque changement : la 1re fois sans « Passer » ; déjà vu, « Passer » ; en Épreuve, rien ne se joue */
+async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : aucune fin de phase décrite pour '+id+' (FINS, tests/squelette-page.js)'];
+  const errs=[];
+  for(const [nom,vue,boutons] of [['1re fois',0,['normal']],['déjà vue',1,['normal']],['Épreuve',1,['trial','tn']]]){const ctx=await b.newContext(TEL);
+    await ctx.addInitScript(([id,cles])=>{localStorage.setItem('lb-'+id+'-intro','1');localStorage.setItem('lb-'+id+'-outro','1');localStorage.setItem('lb-'+id+'-unl','3');for(const k of cles)localStorage.setItem('lb-'+id+'-cine-'+k,'1')},
+      [id,['p1in','p2in','p3in','1in','2in','3in'].concat(vue?F.fins.map(x=>x[0]):[])]);
+    await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('fins, '+nom+' : '+e.message));
+    await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
+    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
+    for(const d of boutons){await clic('#menu [data-diff='+d+']');await avance(pg,300)}
+    try{for(const [k,ph,abat,derniere,att] of F.fins){const dit=(ok,m)=>{if(!ok)errs.push('scène '+k+', '+nom+' : '+m)};
+      if(ph){await dedans(F.va(ph));await avance(pg,300)}
+      /* jusqu'au combat : entrée passée, carte validée */
+      for(let i=0;i<80;i++){if(await vu('#skip'))await clic('#skip');else if(await vu('#ov'))await clic('#go');else if(i>2)break;await avance(pg,250)}
+      await avance(pg,1500);await dedans(F.vie);await dedans(abat);await avance(pg,att||F.attente||700);
+      const passer=await vu('#skip');
+      if(nom==='1re fois'){dit(!passer,'« Passer » montré avant que la scène ait été vue');dit(!await vu('#ov'),'la scène ne se joue pas');for(let i=0;i<64&&!await vu('#ov');i++){await dedans(F.vie).catch(()=>{});await avance(pg,250)}}
+      else if(nom==='déjà vue'){dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await clic('#skip');await avance(pg,600);dit(!await vu('#skip'),'« Passer » ne mène pas à la fin de la scène')}}
+      else{dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');await avance(pg,4000);dit(derniere||!await vu('#ov'),'une carte en Épreuve')}
+      for(let i=0;i<3;i++){if(await vu('#ov')&&!derniere){await clic('#go');await avance(pg,400)}}}}
+    catch(e){errs.push('fins, '+nom+' : '+e.message.split('\n')[0])}
     await ctx.close()}
   return errs}
 
