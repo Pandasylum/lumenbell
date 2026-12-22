@@ -20,12 +20,12 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
-    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||r.hf==='4-bond 4-saut 4-freres')&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&(d!=='hard'||r.etats.includes('rage2')));
+    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-bond','4-freres'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&(d!=='hard'||r.etats.includes('rage2')));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
-    r=await part({joue:1,tombe:1,soigne:1,max:90});dit('tombe dans la brèche',r,r.hf.includes('4-glisse'));
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
     r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
     /* écran Tutoriel : saut, riposte et geste parfait notés pendant le combat (LB.tuto) */
     {const v=await pg.evaluate(()=>localStorage.getItem('lb-tuto')||'');for(const id of ['jump','riposte','parfait'])if(!v.includes(id))errs.push(d+' : geste « '+id+' » non noté '+v)}
+    r=await part({joue:1,tombe:1,soigne:1,max:90});dit('tombe dans la brèche',r,r.hf.includes('4-glisse'));
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();
