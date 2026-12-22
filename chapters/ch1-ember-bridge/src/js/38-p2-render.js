@@ -149,8 +149,13 @@ function fdPoseRip(o,c){
 /* la fonte sur le Colosse : une seule nappe, de l'épaule lointaine à la tête puis à l'épaule proche. Colonnes [repère (0 buste, 1 tête), dessus, bas], coulées [colonne, demi-largeur, longueur], dans le repère du corps */
 const FD_MANT=[[0,-114,-237,-112,-229],[0,-94,-245,-94,-223],[0,-80,-252,-80,-226],[1,-92,-246,-92,-228],[1,-76,-266,-74,-246],[1,-50,-279,-50,-254],[1,-22,-282,-24,-256],[1,0,-272,-4,-244],[1,10,-252,4,-228],[0,28,-222,22,-206],[0,52,-236,48,-210],[0,86,-246,82,-216],[0,120,-242,116,-214],[0,144,-232,140,-223]],
   FD_COUL=[[.7,5,26],[2.1,6,40],[3.4,4,16],[4.6,4.5,22],[6.1,4.5,18],[7.5,6,34],[9.3,6.5,44],[10.4,4.5,22],[11.3,7,46],[12.3,5,26]];
-function fdManteau(c,e,d,g,t){const a=QR.buste(0,-200),b=QR.buste(10,-200),k=Math.hypot(b[0]-a[0],b[1]-a[1])/10;
-  LB.fx.manteau(c,FD_MANT.map(([r,...p])=>{const f=r?QR.tete:QR.buste;return[...f(p[0],p[1]),...f(p[2],p[3])]}),FD_COUL,5,e,d,g,t,k)}
+/* les coulées qui touchent le lac s'y fondent : coupées à sa ligne, un bourrelet de fonte claire et un anneau plat au contact */
+const FD_BOUT=[],X0_FD=300,X1_FD=1500;
+function fdManteau(c,e,d,g,t){const a=QR.buste(0,-200),b=QR.buste(10,-200),k=Math.hypot(b[0]-a[0],b[1]-a[1])/10,Z=FD.ZW,Y=fdFY(),lac=x=>(FDN.surf(x*Z,t)-Y)/Z;
+  c.save();c.beginPath();c.moveTo(X1_FD,-400);c.lineTo(X0_FD,-400);for(let x=X0_FD;x<=X1_FD;x+=12)c.lineTo(x,lac(x)+1);c.closePath();c.clip();FD_BOUT.length=0;
+  LB.fx.manteau(c,FD_MANT.map(([r,...p])=>{const f=r?QR.tete:QR.buste;return[...f(p[0],p[1]),...f(p[2],p[3])]}),FD_COUL,5,e,d,g,t,k,(x,y,w)=>FD_BOUT.push(x,y,w));c.restore();
+  for(let i=0;i<FD_BOUT.length;i+=3){const x=FD_BOUT[i],y=lac(x)+1,q=fdE((FD_BOUT[i+1]-y)/8),w=FD_BOUT[i+2]*(1.7+.12*Math.sin(t*5+i))*q;if(q<=.02)continue;
+    for(let j=0;j<3;j++){c.fillStyle=['#b8371b','#ffa844','#ffe39a'][j];const h=[1,.72,.36][j];c.beginPath();c.moveTo(x-w*h*1.5,y+2);c.quadraticCurveTo(x-w*h*.9,y-w*.62*h,x-w*h*.25,y-w*.42*h);c.quadraticCurveTo(x+w*h*.6,y-w*.8*h,x+w*h*1.5,y+2);c.quadraticCurveTo(x,y+w*.6*h+1,x-w*h*1.5,y+2);c.fill()}}}
 /* effets de la riposte (repère monde de la maquette) */
 const fdRayon=(c,a,b,u,big)=>FXN.rayon(c,a,b,u,24*big);
 const fdCharge=(c,u,t,L)=>FXN.charge(c,L,u,t);
