@@ -145,3 +145,6 @@ Une pièce du corps qui change de forme : revoir aussi ses vues du demi-tour (`c
 
 ## 22 déc. 2026 · Fluidité
 `COLOSSE.prepare(n)`, `FDN.prepare`, `BEL3.prepare` : phase suivante cuite pendant la carte (`LB.prep`), un second jeu de pièces adopté par `accord()`. Sous un film, l'arène n'est plus dessinée (`96-loop.js`) : elle vidait et recuisait les calques de l'outro à chaque image.
+
+## 22 déc. 2026 · Battant de la cloche
+Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remontée à `Z.len+2.4` : elle ne passe plus sous le bord.
