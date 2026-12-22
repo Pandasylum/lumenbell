@@ -3,7 +3,7 @@
    Le canvas a la forme de l'écran : repère 960 x 540, prolongé de A.E unités de chaque côté en paysage large ; rien n'est rogné en haut sur téléphone.
    max (facultatif) : prolongement que le décor de la scène sait couvrir ; au-delà le canvas est rogné par le CSS (object-fit:cover), jamais de bande vide.
    lent : décor (bouge de moins d'un pixel par image), gardé dans un calque et repeint par bandes ; vif : Veilleur, braises, à chaque image.
-   30 images/s ; boucle arrêtée dès que le menu se ferme, calques rendus après `libere` s ; mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. */
+   30 images/s ; boucle arrêtée dès que le menu se ferme ou qu'un film le couvre (LB.cine.active()), calques rendus après `libere` s ; mouvement réduit : une seule image fixe, yeux allumés. Aucun Math.random. */
 LB.MENU_SCENE_T={S:1.5,        /* pixels par unité, quel que soit l'écran (fluidité mobile) */
   large:170,                   /* prolongement maximal de chaque côté (unités) */
   pas:26,                      /* écart mini entre deux images (ms) : 30 images/s à 60 et 90 Hz */
@@ -41,9 +41,9 @@ LB.menuScene=(id,faire)=>{
   const libere=()=>{vide=0;if(ouvert)return;scene.libere();fond=fx=null;pret=false;cv.width=cv.height=1};
   function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}
   function marche(){if(vide){clearTimeout(vide);vide=0}prepare();if(LB.motion.reduced()){image(T.fixe,true);return}if(raf)return;t0=performance.now()-T.fixe*1000;last=0;raf=LB.loop.add(boucle)}
-  function maj(){const o=!menu.hidden&&!document.hidden;if(o===ouvert)return;ouvert=o;if(o){marche();return}
+  function maj(){const o=!menu.hidden&&!document.hidden&&!LB.cine.active();if(o===ouvert)return;ouvert=o;if(o){marche();return}
     if(raf){LB.loop.remove(raf);raf=0}if(!document.hidden&&!vide)vide=setTimeout(libere,T.libere*1000)}
   LB.mem.onLost(()=>{if(!pret)return;scene.libere();fond=fx=null;pret=false;if(ouvert)marche()});   /* calques vidés par le navigateur : refaits (tests/calques.js) */
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);addEventListener('resize',()=>{if(ouvert)marche()});
-  maj();return{}};
+  LB.cine.guette(maj);maj();return{}};

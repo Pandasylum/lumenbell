@@ -14,6 +14,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
 | `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; une image sur deux sautée quand l'écran mesure 100 Hz ou plus, fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
+| `js/11-prep.js` | `LB.PREP_T`, `LB.prep` (`lance(écran, tâches)`, `point`, `sans`, `toile`, `actif`) : la phase suivante se cuit un peu par image pendant la carte de victoire ; rien en mémoire réduite |
 | `js/12-audio.js` | `LB.audio` : contexte unique, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, mêmes seuils dans les deux chapitres ; `LB.FPS_T`, `LB.fps` (compteur, seulement avec `?fps=1`) |
 | `js/16-hero.js` | `LB.HERO_T`, `LB.HERO_DIFF`, `LB.diff` (`apply`, `use`, `cur`), `LB.hero`, `LB.drawRecoveryBar`, `LB.DENY_COL` |
@@ -142,3 +143,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 22 déc. 2026 · Manette et son hors de la fenêtre
 `39-manette.js` : `LB.manette` rejoue les événements du clavier (rien à brancher dans un chapitre) ; hors combat, un panneau nouveau par-dessus le jeu s’ajoute à `COUCHES`. `12-audio.js` : `blur` coupe le son, un geste ou le retour du focus le relance.
 `05-access.js` : `LB.access` (get/set, voile(), foudre()) ; une secousse ou un éclair plein écran nouveau passe par là, un signal lu à la seule couleur prend `LB.access.T.violet` en mode daltonien. Sous-panneau : `page:'acc'` sur une ligne de `LB.SETTINGS_T`. `LB.input.bind` accepte `tenue()` et `tenu()`.
+
+## 22 déc. 2026 · Fluidité sur mobile
+`11-prep.js` : `LB.prep`. Un dessin à blanc ne doit rien laisser derrière lui : toute mémoire vivante (ressort, compteur d'images, finesse retenue, son) se garde par `if(!LB.prep.actif())`, sinon l'image d'entrée change.
+`09-mem.js` : `LB.mem.attend(écran)` (calques de l'écran qui vient, gardés jusqu'à son entrée), `legue:[écrans]` dans `LB.mem.set` (libéré après `MEM_T.idle` au lieu d'à l'entrée). `24-cine.js` : `LB.cine.guette(fn)`, rappel au début et à la fin d'un film ; `34-menu-scene.js` s'arrête sous un film. Décision `docs/decisions/2026-12-22-fluidite-mobile.md`.

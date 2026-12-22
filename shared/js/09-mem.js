@@ -3,16 +3,19 @@
    Il déclare les écrans qui s'en servent (uses) et une fonction free() qui REND LE MODULE RECONSTRUCTIBLE : après free(), le premier accès reconstruit
    (le module appelle LB.mem.use(nom) à chaque accès). Aucun calque libéré n'est donc jamais dessiné vide.
    - LB.mem.set(nom,{uses:[écrans],free:fn}) : déclare l'ensemble.
+   - legue:[écrans] (facultatif) : l'écran d'après s'en sert encore un moment (la dépouille du boss dans l'entrée suivante) : libéré après LB.MEM_T.idle ms sans usage, pas à la porte.
    - LB.mem.use(nom) : à appeler à chaque accès à l'ensemble (le construit s'il n'existe pas encore : c'est le module qui le fait).
      Hors de ses écrans, l'usage est « de passage » : l'ensemble est libéré quand plus personne ne s'en sert depuis LB.MEM_T.idle ms.
    - LB.mem.enter(écran) : l'écran courant change ; les ensembles construits qui ne servent pas à ce nouvel écran sont libérés tout de suite.
+   - LB.mem.attend(écran) : l'écran qui vient (LB.prep, shared/js/11-prep.js) ; ses ensembles, construits d'avance, ne sont plus « de passage ». Oublié au prochain enter.
    - LB.mem.canvas() / LB.mem.zero(c) : créer un calque suivi (libérable) / en libérer les pixels (taille 0). Les références faibles évitent de retenir les calques jetables.
    - LB.mem.onLost(fn) : un module qui garde un calque hors ensemble et hors LB.cacheLayer (cache par clé, sprite) vide son cache dans fn ; l'accès suivant le refait.
    - LB.mem.stat() : {nom:{built,screens}} pour les sondes (tests/mem-probe.js).
    Rien ne tourne en continu : un seul setTimeout par ensemble, seulement pendant un usage de passage. */
 LB.MEM_T={idle:1500};   /* ms sans usage avant de libérer un ensemble utilisé hors de ses écrans */
 LB.mem=(()=>{
-  const sets=new Map();let scr=null;
+  const sets=new Map();let scr=null,suit=null;
+  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit));
   const zero=c=>{if(c){c.width=c.height=0}};
   const mkTrack=()=>{
     let refs=[];
@@ -24,7 +27,7 @@ LB.mem=(()=>{
     if(s.timer)return;
     const go=()=>{s.timer=0;const left=LB.MEM_T.idle-(performance.now()-s.last);
       if(left>5){s.timer=setTimeout(go,left);return}
-      if(s.built&&!s.uses.has(scr))free(s)};
+      if(s.built&&!sert(s))free(s)};
     s.timer=setTimeout(go,LB.MEM_T.idle)}
   /* Calque vidé par le navigateur (mémoire graphique saturée, contexte perdu). Réparation commune, dans l'ordre (repair) : tout ensemble construit est libéré, le prochain accès le refait ;
      les images de LB.da sont rendues ; chaque calque de LB.cacheLayer encore vivant est redessiné sur place, dans son ordre de création (un calque fait à partir d'un autre le retrouve plein) ;
@@ -51,9 +54,10 @@ LB.mem=(()=>{
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
     watch,keep,lost,probe,onLost(f){hooks.push(f)},
-    set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
-    use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
-    enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},
+    set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),legue:new Set(o.legue||[]),free:o.free,built:false,last:0,timer:0});return name},
+    use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!sert(s)){s.last=performance.now();arm(s)}},
+    enter(screen){if(screen===scr)return;scr=screen;suit=null;sets.forEach(s=>{if(!s.built||s.uses.has(screen))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
+    attend(screen){suit=screen},
     screen:()=>scr,
     tracker:mkTrack,zero,
     stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}

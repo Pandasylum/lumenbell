@@ -52,7 +52,7 @@ function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=
   const u=(o.ph==null?t*5:o.ph)/TA,W=(1-still)*(1-l),A=pied(u,13),B=pied(u+.5,13),pli=Math.sin(Math.PI*l)*13+Math.sin(Math.PI*fa)*8+(o.crouch||0)*9,
     sa=o.saut||0,f1=[-3+A[0]*W+17*sa,-A[1]*W-5*sa],f2=[5+B[0]*W+27*sa,-2-B[1]*W-13*sa],br=Math.sin(t*(l>.8?1.7:2.4)+k*1.3),hy=-42+pli-1.4*W*Math.abs(Math.cos(u*TA)),hx=1+Math.sin(u*TA)*.8*W,lean=(.07+.05*W+gb*.3-rt*.02+.2*sa)*(1-l)+fa*.25;
   /* ressort du manteau */
-  const id=o.id==null?'v'+k:o.id;let R=RV.get(id);if(!R||t<R.t||t-R.t>.4){R={t,x:px,a:0,v:0};if(RV.size>60)RV.clear();RV.set(id,R)}{const dt=t-R.t;if(dt>0){const vx=(px-R.x)/dt;R.x=px;R.t=t;const n=Math.ceil(dt/.017),h=dt/n;for(let i=0;i<n;i++){R.v+=(-R.a*70-R.v*8-cl(vx,-260,260)*2.4)*h;R.a+=R.v*h}R.a=cl(R.a,-12,12)}}
+  const id=o.id==null?'v'+k:o.id;let R=RV.get(id);if(!R||t<R.t||t-R.t>.4){R={t,x:px,a:0,v:0};if(!LB.prep.actif()){if(RV.size>60)RV.clear();RV.set(id,R)}}{const dt=t-R.t;if(dt>0){const vx=(px-R.x)/dt;R.x=px;R.t=t;const n=Math.ceil(dt/.017),h=dt/n;for(let i=0;i<n;i++){R.v+=(-R.a*70-R.v*8-cl(vx,-260,260)*2.4)*h;R.a+=R.v*h}R.a=cl(R.a,-12,12)}}
   const vent=R.a*(1-l)+Math.sin(u*TA*2)*1.4*W+13*sa;
   /* jambes et bottes */
   for(const [f,j,F]of[[f2,[hx+5,hy],B],[f1,[hx-4,hy],A]]){const a=[f[0],f[1]-10],g=plie(j,a,18,18,1);membre(c,ligne(j,g,a,.3),jambe,CUIR,{f:f===f2,r:.8});c.save();c.translate(f[0],f[1]);c.rotate(F[2]*W+.75*sa);pose(f===f2?'vb2':'vb',[-22,-20,36,26],botte);c.restore()}

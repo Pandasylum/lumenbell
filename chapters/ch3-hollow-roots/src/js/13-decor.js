@@ -315,16 +315,17 @@ const VOUTE=[wing([[-10,14,96,62],[70,34,84,58],[150,30,80,54],[222,18,70,44],[3
 function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>touffe(c,x,y,rx,ry,(n?910:900)+i*13,n?C.lf:C.lb,8,n?8:7,{c:.75}))}
 
 /* ---- calques : un seul jeu, à la finesse du canvas qui dessine ; posé pixel pour pixel quand le repère le permet, sinon étiré ---- */
-let L={},SIG='';const spr={};const free=()=>{for(const k in L)LB.mem.zero(L[k].e);for(const k in spr)if(spr[k]&&spr[k].width)LB.mem.zero(spr[k]);for(const k in spr)delete spr[k];L={};SIG=''};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
+/* AV : jeu de la phase qui vient, cuit pendant la carte de victoire (LB.prep) ; adopté au premier dessin qui a sa signature */
+let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
 function lay(c,key,x0,y0,x1,y1,paint,F){const u=F.u;let D=L[key];
-  if(!D){const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0}}
+  if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0}}
   return D}
 function pose(c,D,F){if(F.net){c.save();LB.ailes.raw(c);c.imageSmoothingEnabled=false;c.drawImage(D.e,D.X0,D.Y0);c.restore()}else c.drawImage(D.e,(D.X0-F.off)/F.u,D.Y0/F.u,D.e.width/F.u,D.e.height/F.u)}
 function repere(c,o){const cv=c.canvas,ar=cv===LB.$('c')&&!o.cine,m=c.getTransform();let u,off=0,net=false;
   if(ar){u=cv.width/W;off=(LB.ailes.E||0)*u;net=Math.abs(m.b)<1e-6&&Math.abs(m.c)<1e-6&&Math.abs(m.a/u-1)<1e-5&&Math.abs(m.e)<1e-3&&Math.abs(m.f)<1e-3}
   else u=Math.min(LB.DPR_MAX||2,(o.K||cv.width/W))*(o.cine?DV_T.kCine:1);
   return{u,off,net,ar}}
-function sprites(ph){if(spr.ph===ph)return;spr.ph=ph;
+function sprites(ph){if(spr.ph===ph)return;LB.prep.point();spr.ph=ph;
   const nu=(T,s)=>LB.cacheLayer(340,110,q=>{LB.da.cumulus(q,170,76,290,64,s,T[0],T[1],T[2],[330,-60]);q.globalCompositeOperation='destination-out';q.fillStyle=lin(q,0,58,0,86,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,58,340,60)},{k:1.4});
   spr.nu0=nu(C.cl,3);spr.nu1=nu(C.cl2,8);
   spr.br=LB.cacheLayer(256,64,q=>{const r=rn(9);for(let i=0;i<9;i++){const x=50+r()*156,y=36+(r()-.5)*14,w=46+r()*34;q.save();q.translate(x,y);q.scale(1,.24);const g=q.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,BR(.5));g.addColorStop(.5,BR(.26));g.addColorStop(1,BR(0));q.fillStyle=g;q.fillRect(-w,-w,2*w,2*w);q.restore()}},{k:1});
@@ -347,9 +348,11 @@ const flamme=(c,x,y,h,t,i)=>{const f=.86+.14*Math.sin(t*9+i*2.3)*Math.sin(t*5.1+
 let rmV=false,rmAt=-1e9;
 /* couverture de la lune par les nuages (0 à 1) : le parvis respire avec elle */
 function nuages(c,t,PH,dess){let cov=0;DV_T.clouds.forEach(([y,w,v,a,k],i)=>{const h=w*.32,span=XW+w*1.3,x=span-((i*span*.41+span*.2+t*v*PH.nuage)%span)-w*1.15-AX;if(dess){c.globalAlpha=a;c.drawImage(spr['nu'+k],x,y-h*.6,w,h)}const d=Math.abs(x+w/2-MX);if(Math.abs(y-MY)<MR)cov=Math.max(cov,1-d/(w*.7))});c.globalAlpha=1;return cl(cov,0,1)}
-function draw(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]||DV_T.ph[1],tr=t;C=PALS[ph];
+function draw(c,t,o){if(!LB.prep.actif())return peint(c,t,o);
+  const G={L,SIG,spr},t0=lastT;jeu(AV);AV=null;try{return peint(c,t,o)}finally{AV={L,SIG,spr};({L,SIG,spr}=G);lastT=t0}}
+function peint(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]||DV_T.ph[1],tr=t;C=PALS[ph];
   const now=performance.now();if(now-rmAt>1000){rmAt=now;rmV=!!(LB.motion&&LB.motion.reduced())}if(rmV)t=0;
-  const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){free();SIG=sig}sprites(C===P1_?1:ph);
+  const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){const A=AV;AV=null;free();if(A&&A.SIG===sig)jeu(A);else if(A)vide(A);SIG=sig}sprites(C===P1_?1:ph);
   const eco=LB.lowMem,v=PH.vent,brk=!!o.branch;
   pose(c,lay(c,'ciel',XL,0,XR,GY+16,q=>{paintSky(q);paintFar(q)},F),F);
   const rs=rn(7);c.fillStyle='#f4f4da';for(let i=0;i<DV_T.stars;i++){const x=40+XL+rs()*(880+2*AX),y=10+rs()*130,f=.6+rs()*.9,a=.25+.75*Math.pow(.5+.5*Math.sin(t*f+i*2.1),2);if(Math.hypot(x-MX,y-MY)<MR+20)continue;c.globalAlpha=a;c.beginPath();c.rect(x-.6,y-2.4,1.2,4.8);c.rect(x-2.4,y-.6,4.8,1.2);c.fill()}   /* une croix = un seul tracé (le centre n'est plus mêlé deux fois) */c.globalAlpha=1;
@@ -371,7 +374,7 @@ function draw(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]|
   pose(c,lay(c,'sol',XL,384,XR,H,q=>paintGround(q),F),F);
   if(ph===3&&!o.calme){CRK.forEach((P,i)=>line(c,P.slice(0,4),'rgba(196,220,118,'+(.16+.4*Math.pow(.5+.5*Math.sin(t*TAU/DV_T.pas*.5-i*.5),3))+')',1.4))}
   /* la lune sur le parvis : elle baisse quand un nuage passe ; la lanterne du Veilleur chauffe ses dalles */
-  const nap=(k,cx,cy,rx,ry,cols)=>{if(!L[k]){const N=LB.da.nappe(dalles,cx,cy,rx,ry,cols,{y0:GY,y1:H,k:Math.min(1.5,F.u)});L[k]=N}return L[k]};
+  const nap=(k,cx,cy,rx,ry,cols)=>{if(!L[k]){LB.prep.point();const N=LB.da.nappe(dalles,cx,cy,rx,ry,cols,{y0:GY,y1:H,k:Math.min(1.5,F.u)});L[k]=N}return L[k]};
   const im=(N,a,dx)=>{if(a<.02)return;c.globalAlpha=Math.min(1,a);c.drawImage(N.e,N.x+(dx||0),N.y,N.w,N.h)};
   im(nap('nL',700,474,330,66,[RIM(.26),RIM(.17),RIM(.09)]),1-cov*.85);if(cov>.03){c.globalAlpha=cov*.2;c.fillStyle=C.fg[0];c.fillRect(XL,GY,XW,H-GY)}
   if(o.nappes)o.nappes.forEach(q=>im(nap(q[0],q[1],q[2],q[3],q[4],q[5]),q[6]));
@@ -387,7 +390,7 @@ function draw(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]|
   const nf=rmV?0:Math.round(DV_T.feuilles*PH.feuilles);for(let i=0;i<nf;i++){const s=rn(300+i),x0=XL+s()*XW,sp=(13+s()*12)*(.7+.3*v),u=((t*sp/600)+s())%1,x=x0+Math.sin(t*.9+i)*30+u*110*(v-.6),y=u*(GY+80)-30,a=t*2.2+i,z=.8+s()*.5,k=Math.cos(a*1.3);c.save();c.translate(((x-XL)%XW+XW)%XW+XL,y);c.rotate(Math.sin(a)*1.1);c.scale(z,z*(.35+.65*Math.abs(k)));c.fillStyle=k>0?['#8aa05a','#a8965a','#6d8a58'][i%3]:['#4f6f48','#6e6440','#3f6048'][i%3];c.beginPath();c.moveTo(-6,0);c.quadraticCurveTo(-1,-4.6,6,0);c.quadraticCurveTo(-1,4.6,-6,0);c.fill();c.restore()}
   if(o.luc!==0){const wa=DEC.warm();for(let i=0;i<(eco?7:DV_T.luc);i++){const q=rn(500+i),x=(q()*W+Math.sin(t*(.25+q()*.2)+i*2)*46+t*(2+q()*3))%W,y=GY-60+q()*(H-GY+36)+Math.sin(t*(.6+q()*.5)+i)*12,bl=Math.max(0,Math.sin(t*(.9+q()*.8)+i*1.9)),z=.6+.6*(y-GY+60)/(H-GY+90);if(bl<.04)continue;c.globalAlpha=.6*bl;c.drawImage(wa,x-8*z,y-8*z,16*z,16*z);c.globalAlpha=bl;c.fillStyle='#fff4b8';c.beginPath();c.arc(x,y,1.3*z,0,TAU);c.fill()}c.globalAlpha=1}
   bancs(2,eco?2:4);
-  if(!o.noVig)front(c);
+  if(!o.noVig&&!LB.prep.actif())front(c);
   return GY}
 /* vignette : dans l'arène elle est fixe à l'écran, ailes comprises, quelle que soit la caméra (sinon un trait net paraît au bord pendant le zoom des rugissements) ; copiée une fois à la finesse de l'écran */
 let vg=null,VD=null;LB.mem.set('c3-vig',{uses:['p1','p2','p3'],free:()=>{if(VD)LB.mem.zero(VD.e);VD=null}});

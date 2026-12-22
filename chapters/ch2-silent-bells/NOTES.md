@@ -116,3 +116,6 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 
 ## 22 déc. 2026 · Aiguilles des échos plus lisibles
 `VS.TON.aig` et largeur 1,8 (`39-voix-sorts.js`). Décision `docs/decisions/2026-12-22-accessibilite.md`.
+
+## 22 déc. 2026 · Fluidité
+`phaseQuiVient` (`74-flow.js`) cuit la phase suivante pendant la carte (`LB.prep`) ; l'ensemble `ancien` est déclaré en phase I, où l'Ancien se dessine.

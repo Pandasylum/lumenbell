@@ -21,8 +21,8 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  if(!$('menu').hidden){LB.mem.enter('menu');LB.still.reset();return}
-  const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   /* cinématique lancée depuis le combat : elle couvre tout l'écran */
+  const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
+  if(!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}
   LB.mem.enter(film||'p'+(S.ph||1));   /* écran courant pour LB.mem : les calques qui ne servent pas à cette phase sont libérés (reconstruits à la demande) */
   if(!S.paused&&!LB.impact.hold(dt))gt+=dt;   /* arrêt sur image du coup porté (LB.impact, shared/js/27-impact.js) */
   if(!S.paused){update(dt);sfxStep()}

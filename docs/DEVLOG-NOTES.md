@@ -391,3 +391,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II : les aiguilles que renvoient les échos ont un cœur de verre clair, on les suit mieux.
 - Chapitre III : pendant la première rage de la phase II, la brume prend le pied des racines et donne de la profondeur à l’arche.
 - Rien ne change à l'écran ni au jeu : ménage dans le code.
+- Le passage d'une phase à la suivante ne fige presque plus le jeu : la suite se prépare pendant la carte de victoire.
+- Les films sont plus fluides, surtout la fin du Chapitre I.

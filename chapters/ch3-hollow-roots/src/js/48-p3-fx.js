@@ -476,7 +476,7 @@ function leafBurst(c,x,y,d,n,seed,up){if(d<0||d>1.1)return;const r=rnd(seed);for
 /* la harde : position sur l'horizon (y, échelle s, arrivée de x0 à x1 à partir de t s, phase du galop) */
 const HARDE=[{y:GYW-40,s:.4,x0:1060,x1:640,t:.5,ph:.1},{y:GYW-26,s:.46,x0:1100,x1:800,t:.75,ph:.6},{y:GYW-52,s:.34,x0:1040,x1:520,t:1.0,ph:.35},{y:GYW-18,s:.5,x0:1120,x1:900,t:1.2,ph:.85},{y:GYW-60,s:.3,x0:1020,x1:420,t:1.4,ph:.2}];
 /* la harde en toile de fond (rage 2 et ultime) ; k : présence */
-function hardeBack(c,lt,T,k){if(k<=0)return;HARDE.forEach((g,i)=>{const inn=RGe(RGp(lt,g.t*.6,g.t*.6+1)),x=lerp(g.x0,g.x1,inn)+Math.sin(T*1.3+i)*10;ghost(c,x,g.y,g.s,T*1.9+g.ph,.72*inn*k)})}
+function hardeBack(c,lt,T,k){if(k<=0)return;hardeVient();HARDE.forEach((g,i)=>{const inn=RGe(RGp(lt,g.t*.6,g.t*.6+1)),x=lerp(g.x0,g.x1,inn)+Math.sin(T*1.3+i)*10;ghost(c,x,g.y,g.s,T*1.9+g.ph,.72*inn*k)})}
 /* au contre, la harde se défait en feuilles qui montent ; d : s depuis le coup du contre */
 function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60*g.s*3,d-i*.06,18,seed+i,true);if(far)leafBurst(c,g.x1-260-i*40,g.y-50,d-.1-i*.05,14,seed+50+i,true)})}
 /* 12 · Rage 1 du cerf « La harde » (temps inchangés) : il se cabre et brame, la harde sort du fond ; l'onde (tenir) ; à chaque coup de sabot un cerf de la harde bondit et se brise
@@ -487,7 +487,7 @@ reg('rage1c',11,(c,lt,T)=>{
   if(w>0&&w<1){P.pitch+=.12*Math.sin(w*Math.PI);P.jaw=1}
   const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];
   frame(c,T,{cu:lt-ca,rage:rg*(1-cStorm(lt-ca)),shake:bump(lt,e1-.47,e1-.45,e1-.05)*5+contreShake(lt,ca)+bump(lt,ch[1]-.02,ch[1],ch[1]+.4)*6+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.25)*3,0),hero:heroCombo(lt,taps,H_,ca),
-    under:c=>{RG.veil(c,vk);armDown(c,1);
+    under:c=>{RG.veil(c,vk);armDown(c,1);hardeVient();
       /* la harde sur l'horizon ; elle fond sur le dôme avec la charge ; les deux premiers cerfs partent aux coups de sabot */
       if(lt<ch[1]-.02&&gone<0)HARDE.forEach((g,i)=>{const inn=RGe(RGp(lt,g.t,g.t+1.1)),run=RGp(lt,ch[0]+.1*i,ch[1]),pre=lt<ch[0],x=pre?lerp(g.x0,g.x1,inn)+Math.sin(T*1.3+i)*10:lerp(g.x1,SHIELD[0]+60,ei(run)),y=pre?g.y:lerp(g.y,GYW+4,run*run),s=pre?g.s:lerp(g.s,.5,run*run);
         if(i<2&&lt>taps[i]-V.bond)return;ghost(c,x,y,s,T*1.9+g.ph,.78*inn)});
@@ -780,5 +780,5 @@ function draw(c,t){const g=GS(),F=Fs(t);
 function over(c,t){const F=Fs(t);for(const f of F){if(f.post)f.post(c);if(f.bars)bars(c,f.bars);if(f.flash)lift(c,f.flash)}}
 const cam=t=>{const f=Fs(t).find(f=>f.cam);return f?f.cam:null};
 /* secousse du sol des contres et des coups : ajoutée à celle du jeu */
-const SN=SORTS3({LEAF,LEAFV,IVY,BRP,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}),{shards,spike,onde,etau,petals,storm,tornado,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,branchArc,gust,ghost,leaf:leafA,vesseL,flowerA}=SN;
-return{draw,over,cam,SC,ctrTime,ctrHits:k=>{const K=CTR[k];return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:K.hits()}:null},build:()=>BN.build()}})();
+const SN=SORTS3({LEAF,LEAFV,IVY,BRP,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}),{shards,spike,onde,etau,petals,storm,tornado,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,branchArc,gust,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
+return{draw,over,cam,SC,ctrTime,ctrHits:k=>{const K=CTR[k];return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:K.hits()}:null},build:()=>BN.build(),*prepare(){yield*BN.prepare();yield;SN.pieces()}}})();

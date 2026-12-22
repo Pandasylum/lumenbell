@@ -142,3 +142,6 @@ Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/
 
 ## 22 déc. 2026 · Demi-tour en volume du Colosse
 Une pièce du corps qui change de forme : revoir aussi ses vues du demi-tour (`cuireTour`, tables `LTE`, `LBU`, `LVE`). Décision `docs/decisions/2026-12-22-colosse-demi-tour.md`.
+
+## 22 déc. 2026 · Fluidité
+`COLOSSE.prepare(n)`, `FDN.prepare`, `BEL3.prepare` : phase suivante cuite pendant la carte (`LB.prep`), un second jeu de pièces adopté par `accord()`. Sous un film, l'arène n'est plus dessinée (`96-loop.js`) : elle vidait et recuisait les calques de l'outro à chaque image.

@@ -368,7 +368,7 @@ function brasN(c,st,q){const {sp,ps,B}=q,cp=cos(ps),S=B([SN[0]*cp+30*sin(-ps),SN
   {const s=q.pend;chaine(c,u=>{const x=w[0]+(u-.5)*2*34*cos(r2),y=w[1]+(u-.5)*2*34*sin(r2)+sin(PI*u)*9;return[x,y]},8,.86);const e=[w[0]+34*cos(r2),w[1]+34*sin(r2)];chaine(c,u=>[e[0]+sin(s*1.4)*u*34,e[1]+u*34*cos(s)],5,.7)}
   if(!st.om.ep1){const p=B([100*cp-10*sin(ps),-246]);c.save();c.translate(p[0],p[1]);c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');put(c,'epN');c.restore()}}
 function mem0(){LB.mem.use('ancien');if(!SPR.m.size)SPR.k=clamp(SC,1.25,2)}
-LB.mem.set('ancien',{uses:['p2','menu'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
+LB.mem.set('ancien',{uses:['p1','menu'],legue:['p3'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
 /* cuisson d'avance, une pièce par appel (pendant l'entrée), true quand tout est prêt : aucun à-coup au premier sort */
 const DEUX=['ancre','harpon','hautN','basN','hautL','basL','paumeN','paumeL','poingN','poingL'],LISSE={omb:1,lT:1,lA:1};
 function cuire(){mem0();for(const k in PIECES){const q=PIECES[k];if(!SPR.m.has(k)){bake(k,q[0],q[1],null,LISSE[k]);return}if(DEUX.includes(k)&&!SPR.m.has(k+'*')){bake(k+'*',q[0],q[1],[-LUM[0],-LUM[1]]);return}}return true}

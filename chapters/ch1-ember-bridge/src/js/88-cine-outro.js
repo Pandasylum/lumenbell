@@ -21,7 +21,7 @@ function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext
   y.globalCompositeOperation='source-atop';y.globalCompositeOperation='multiply';y.fillStyle='#a7a2cf';y.fillRect(0,0,g.width,g.height);y.globalCompositeOperation='destination-in';y.drawImage(e,0,0);y.globalCompositeOperation='source-atop';   /* pierre noire dans l'ombre violette de l'aube, comme les murs du Clocher */
   /* liseré chaud côté fanal */
   y.fillStyle=lg(y,0,0,g.width*.62,0,[[0,'rgba(255,170,90,.35)'],[1,'rgba(255,170,90,0)']]);y.fillRect(0,0,g.width,g.height);
-  STAT={cv:g,B,main:rig.na?rig.fa.W:[0,0],rig};return STAT}
+  LB.mem.zero(e);STAT={cv:g,B,main:rig.na?rig.fa.W:[0,0],rig};return STAT}
 function drawStatue(c,x,y,s){const S=statue();c.save();c.translate(x,y);c.scale(s,s);c.drawImage(S.cv,-420,-440,720,570);c.restore()}
 const OND_F=['#f0c98c','#fff2d0'];
 function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
