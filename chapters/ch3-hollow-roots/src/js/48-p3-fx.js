@@ -12,7 +12,7 @@ const BELL=[451,136];               /* cloche de la tour (glas) */
 const SPLIT_T=3.4;
 const DEBRIS=makeChunks(404,26,STX,330,620,452,SPLIT_T,null);
 const CLODS=makeChunks(505,18,STX,470,520,440,.9,'#141a10');
-const TINE=[500,474],PIECE=[STX-250,STY-14];   /* l'andouiller cassé du chef (fin de la P2) et la couronne arrachée de la souche restent au sol */
+const PIECE=[STX-250,STY-14];   /* le côté de ramure arraché au chef (P2.ramure) et la couronne arrachée de la souche restent au sol */
 const GS=()=>S,T3=Object.assign({},SP.p3a,SP.p3b),VIL={villageois};
 const SC={};let LY=null,CAV=999,CRV=999,RAGESC=false;
 const reg=(nm,d,fn)=>{SC[nm]={d,fn,rage:/^(rage|ult)/.test(nm)}};
@@ -579,16 +579,16 @@ reg('reveil',RV.d,(c,lt,T)=>{
   /* il quitte le champ de bataille : il recule en boitant, bâton en main, et sort à droite */
   const es=ex*5,ei_=Math.min(4,Math.floor(es)),ef=es-ei_,exK=ex<=0?0:ex>=1?1:(ei_+ez(ef))/5,ebob=ex>0&&ex<1?Math.sin(ef*Math.PI):0,cx_=cx_0+330*exK;
   let P,st;const tr=lt>RV.grab&&lt<RV.up?Math.sin(T*47)*1.4*(1-upk):0;
-  if(lt<RV.grab){P=Object.assign({},kneelP,{eyes:.15+.6*ey,rg:.3*ey,brk:true,jaw:.2+.2*ey,hd:.6-.15*ey});
+  if(lt<RV.grab){P=Object.assign({},kneelP,{eyes:.15+.6*ey,rg:.3*ey,brk:2,jaw:.2+.2*ey,hd:.6-.15*ey});
     if(reach>0){const g=[GB[0]-40,-6];P.hN=CHEF.loc(L2(KH,g,reach),P);P.eN=CHEF.loc(L2(CHEF.toG(P,P.eN),[KH[0]-10,-60],reach),P)}st=null}
-  else if(lt<RV.back){const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);P=CHEF.lp(kneelP,STAND,upk);P=Object.assign(P,{eyes:.75,rg:.3,brk:true,jaw:.5+.3*(1-upk),hd:lerp(.45,.15,upk)});P.hip=[P.hip[0]+tr,P.hip[1]-bob*5];
+  else if(lt<RV.back){const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);P=CHEF.lp(kneelP,STAND,upk);P=Object.assign(P,{eyes:.75,rg:.3,brk:2,jaw:.5+.3*(1-upk),hd:lerp(.45,.15,upk)});P.hip=[P.hip[0]+tr,P.hip[1]-bob*5];
     if(bob>0){P.kN=[P.kN[0]+(si%2?8:-8)*bob,P.kN[1]-6*bob];P.fN=[P.fN[0]+(si%2?10:-10)*bob,P.fN[1]-8*bob]}
     st=onStaff(P,[GB[0],GB[1]-10*bob],lerp(-3.1,-1.75,upk),lerp(40,150,upk))}
-  else{const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);const Ps=Object.assign(CHEF.lp(kneelP,STAND,1),{eyes:.75,rg:.3,brk:true,jaw:.5,hd:.15}),sts=onStaff(Ps,GB,-1.75,150);
-    const TW=Object.assign({},CHEF.PO.twirl,{eyes:1,rg:1,brk:true,jaw:.8}),PL_=Object.assign({},CHEF.PO.plant,{eyes:1,rg:1,brk:true,jaw:1});
+  else{const STAND=CHEF.lp(CHEF.PO.plant,CHEF.IDLE,.35);const Ps=Object.assign(CHEF.lp(kneelP,STAND,1),{eyes:.75,rg:.3,brk:2,jaw:.5,hd:.15}),sts=onStaff(Ps,GB,-1.75,150);
+    const TW=Object.assign({},CHEF.PO.twirl,{eyes:1,rg:1,brk:2,jaw:.8}),PL_=Object.assign({},CHEF.PO.plant,{eyes:1,rg:1,brk:2,jaw:1});
     P=CHEF.lp(Ps,TW,inv);st={a:lerp(sts.a,TW.sa,inv),up:lerp(sts.up,205,inv),dn:lerp(sts.dn,150,inv),swing:RV.r.reduce((s,ti)=>s+bump(lt,ti-.05,ti,ti+.4)*.5,0)};
     if(sl>0){P=CHEF.lp(P,PL_,sl);const h=held(PL_);st={a:lerp(st.a,h.a,sl),up:lerp(st.up,h.up,sl),dn:lerp(st.dn,h.dn,sl)}}
-    if(pull>0){const Pw=Object.assign({},STAND,{eyes:.8,rg:.4,brk:true,jaw:.4,hd:.1});P=CHEF.lp(P,Pw,pull);const h=held(Object.assign({},Pw,{pl:.6}));st={a:lerp(st.a,h.a,pull),up:lerp(st.up,h.up,pull),dn:lerp(st.dn,h.dn,pull)};P.rg=lerp(1,.4,pull)}
+    if(pull>0){const Pw=Object.assign({},STAND,{eyes:.8,rg:.4,brk:2,jaw:.4,hd:.1});P=CHEF.lp(P,Pw,pull);const h=held(Object.assign({},Pw,{pl:.6}));st={a:lerp(st.a,h.a,pull),up:lerp(st.up,h.up,pull),dn:lerp(st.dn,h.dn,pull)};P.rg=lerp(1,.4,pull)}
     if(ebob>0){P.hip=[P.hip[0],P.hip[1]-ebob*6];P.kN=[P.kN[0]+(ei_%2?10:-10)*ebob,P.kN[1]-8*ebob];P.fN=[P.fN[0]+(ei_%2?12:-12)*ebob,P.fN[1]-10*ebob]}}
   const A=armsRest(T);for(const k of['L','R']){const a=A[k];a.fi=[a.fi[0],a.fi[1]+60*(1-ez(ua))];a.el=[a.el[0],a.el[1]+40*(1-ez(ua))];a.open=lerp(.1,a.open,ua);a.dig=1;if(roar>0){a.el=L2(a.el,[a.el[0]*1.05,-200],roar*.7);a.fi=L2(a.fi,[a.fi[0]*1.15,-300],roar*.8);a.dir=[a.dir[0]*3,-1];a.open=1}}
   const S=stumpPose({t:T,rise,eyes,shake:lt>RV.rise0&&lt<RV.rise1?2.4:roar*4,vein:Math.max(roar,fl*.6),trail:roar});
@@ -758,7 +758,7 @@ function draw(c,t){const g=GS(),F=Fs(t);
   BRANCH.set({k:'sol'});decor(c,W,H,t,{noCortege:true,noSonneur:mute,branch:BRANCH.back});BRANCH.ground(c);   /* la branche maîtresse cassée en phase II : moignon sur l'arbre, couchée à son pied, derrière le boss */
   for(const f of F)if(f.glas!=null)glas(c,f.glas);
   const stK=F.reduce((m,f)=>Math.max(m,f.storm||0,f.cu!=null?cStorm(f.cu)*(f.big?1:.9):0),0);if(stK>0)storm(c,t,stK);
-  CH.brokenTine(c,TINE[0],TINE[1],.12,1);
+  CH.morceau(c,2,...P2.ramure.sol[1],1);
   /* la souche fendue, sa couronne et ses éclats s'enfoncent dans la brume au début de la partie 2 (SP.p3b.sink), puis ne sont plus derrière le cerf */
   const sk=(g.part||1)===2?(g.p2T==null?1:sm(pg(t-g.p2T,SP.p3b.sink[0],SP.p3b.sink[1]))):0;
   if(sk<1){const pc=F.some(f=>f.piece||f.shell),sh_=F.find(f=>f.shell),db=F.find(f=>f.debris);if(pc||db){c.save();if(sk>0){c.beginPath();c.rect(-60,-60,W+120,STY+66);c.clip();c.globalAlpha=1-sk;c.translate(0,160*sk)}

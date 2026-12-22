@@ -16,7 +16,7 @@ const QA={
 /* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. */
 const Q_T={tail:.85,fall:[.55,.9]};   /* fall : écart entre deux rochers du cri */
 function qNew(){LB.feats.phase(1,2,featRun());
-  return{mode:'intro',t:0,time:0,lt:0,php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
+  return{mode:'intro',t:0,time:0,lt:0,bl:{},php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
     enraged:false,rn:0,rend:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
     streaks:Array.from({length:40},()=>({x:rand(0,W),y:rand(0,H),v:rand(500,1000),l:rand(16,56)})),
@@ -165,6 +165,7 @@ function qFinal(){
 }
 function qDamage(k){
   Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
+  if(Q.cn&&Q.cn.rg)blesse(Q,Q.cn.rg>1?'t':'b');   /* fonte du creuset : les cuirs brûlent (rage 1), sont arrachés (rage 2) */
   const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
   if(k==='beam')sOrbHit();
@@ -194,7 +195,7 @@ function qFinalStep(c){
     Q.sparks.push({x:Q.hx+Math.cos(a)*r,y:Q.hy+Math.sin(a)*r,vx:-Math.cos(a)*r*3.5,vy:-Math.sin(a)*r*3.5,g:0,life:.3,max:.3,col:Math.random()<.5?'#ffffff':'#fff0b0',sz:3});
   }
   if(!c.b&&c.t>=1.55){
-    c.b=true;Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sRock();sOrbHit();
+    c.b=true;blesse(Q,'b');blesse(Q,'t');Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sRock();sOrbHit();
     qBurst(chest[0],chest[1],44,['#ffffff','#fff2b8','#bfeaff']);
     qFlameBurst(chest[0],chest[1],1.5);
     say(_(`The lantern's beam pierces the Colossus's chest.`,`Le rayon de la lanterne transperce le torse du Colosse.`));

@@ -88,10 +88,8 @@
     st(c,'M0 -21C1 -26 4 -29 8 -31',R[2],4.4);st(c,'M1 -22C2 -26 5 -29 8 -31',R[4],1.2);st(c,'M12 -17C18 -13 20 -8 19 -3C17 10 11 22 2 31',RM(.6),1.5)};
   RAM.acornQ=(c,x,y,s,rot,sap)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(s*.84,s*.84);bake(c,'acorn',[-28,-40,56,80],acArt);if(sap>.03)sv(c,[[-3,3],[3,10],[-2,16],[1,25]],sap,2);c.restore()};
 
-  /* ---------- la chute : le bâton lui échappe, bascule et se couche devant lui (longueur gardée) ; l'andouiller brisé ---------- */
+  /* ---------- la chute : le bâton lui échappe, bascule et se couche devant lui (longueur gardée) ---------- */
   RAM.staffFall=(c,h,q,t)=>{const e=q*q,a=lerp(-1.9,-Math.PI+.02,e),b=[h[0]+10+118*sm(q),mx(h[1]+100,-7,sm(q*1.5))];b[1]=Math.min(-7,b[1]);RAM.staff(c,b,a,t,0,q<1?.5*Math.sin(q*9):0,0)};
-  const tineArt=c=>{grp(c,[{P:spl([[0,0],[24,-12],[62,-6]],8),w:wf(17,1.4,.8)},{P:spl([[26,-10],[40,-18],[47,-36]],7),w:wf(9,1.2,.8)}],C.os,{rim:.6});for(const [a,b,d] of[[0,-6,8],[0,0,11],[0,6,7]]){c.fillStyle='#f4ecc8';c.beginPath();c.moveTo(3,b-3);c.lineTo(-d,b);c.lineTo(3,b+3);c.fill()}st(c,'M10 -2C14 8 13 14 15 22',C.ma[2],3.4)};
-  RAM.tine=(c,x,y,a,s)=>{X=c;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);bake(c,'tine',[-16,-46,92,76],tineArt);c.restore()};
 })();
 /* ================= RAGE 1 : LES BRAS-RACINES (v2) =================
    Un bras = un faisceau : un tronc noueux, deux grosses racines et deux fines qui s'enroulent autour, passent devant puis derrière,

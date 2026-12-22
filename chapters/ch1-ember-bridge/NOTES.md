@@ -148,3 +148,6 @@ Une pièce du corps qui change de forme : revoir aussi ses vues du demi-tour (`c
 
 ## 22 déc. 2026 · Battant de la cloche
 Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remontée à `Z.len+2.4` : elle ne passe plus sous le bord.
+
+## 22 déc. 2026 · Blessures des rages
+`S.bl` = instants où g, s (P1), b, t (P2) cassent, posés par `blesse` (`27-boss-fx.js`), l'ultime complète. `BASE` (`26-boss-body.js`) : pièces déjà perdues à l'entrée d'une phase, cuites abîmées ; `piece()` cuit les autres à part. Chutes : `BLES`. Décision `docs/decisions/2026-12-22-blessures-rages.md`.

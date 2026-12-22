@@ -46,7 +46,7 @@ function drawBoss1(){
   // the head bell: where the counter hits it
   S.kingHead={x:X+sh-6,y:ty+20};
   if(A.toll>0)ANFX.tollTete(A.toll);
-  ctx.restore();
+  ctx.restore();if(S.phase===1)BLC.ancien();
   if(S.mode==='ko'&&S.phase===1&&!S.koBurst){S.koBurst=true;for(let i=0;i<5;i++)burst(700+(Math.random()-.5)*160,GY-120-Math.random()*120,14,i%2?'#cfeee6':'#c9925e',6,1.4,.35)}
 }
 

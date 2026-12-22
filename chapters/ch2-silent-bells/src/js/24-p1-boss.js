@@ -188,7 +188,7 @@ function drawBoss2(){
   ctx.save();
   if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.8)';
   drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);
-  ctx.restore();
+  ctx.restore();BLC.voix();
   if(ko>0&&!S.koBurst){S.koBurst=true;const p=voicePos(0);for(let i=0;i<4;i++)burst(p.x,p.y-82,16,'#f2ecff',7,1.6,.25)}
 }
 /* the keeper's lantern (a Watcher's lantern, turquoise flame): position after the mirror face shatters */
