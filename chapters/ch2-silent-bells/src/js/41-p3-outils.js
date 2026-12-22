@@ -94,7 +94,6 @@ const bouche=q=>{const[dx,dy]=rot(q.r,0,27*q.sy);return[q.x+dx,q.y+dy]};
 function oeil(c,q,al){const[x,y]=bouche(q);NV.allume(q.nom||(q.r>0?'epL':'epR'),al);return NV.oeil(c,x,y,al)}
 const POSE0=()=>{const p={};LISTE.forEach(([n,,,T])=>p[n]=abs({...T}));return p};
 const courbe=(a,m,b,n=14)=>Array.from({length:n+1},(_,i)=>bez(a,m,b,i/n));
-const zig=(c,a,b,k,seed,w=1)=>{if(k>0)NV.foudre(c,a,b,{or:1,k,seed:Math.abs(Math.floor(seed))%97,w:5*w,br:2})};
 /* la grande foudre des contres de rage et de l'ultime : celle de la série, en or (ult = l'assaut final, plus grand) */
 const foudreRage=(c,tm,hitM,p,ult)=>NV.GRF.foudre(c,tm,hitM,p,ult,G);
 return{W,H,G,TX,TAU,rnd,S,lg,glow,K,P,lisere,pc,tr,cl,lp,eio,eo,ei,seg01,piece,mettre,PC,A,LISTE,mix,SOUCHE,tentacule,sansFond,abs,P_,S01,IMP,LAMP,OR,gl,ln,ring,dot,sparks,bez,faisceau,impactBoss,key,geste,rot,aimR,OC,bouche,oeil,POSE0,courbe,foudreRage}};
