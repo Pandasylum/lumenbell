@@ -139,5 +139,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Lore et textes du Chapitre VI (The Breach) validés : vœu de silence, Sonneurs à part, paliers de Vharos, P3 en trois temps · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-22 · Lore et textes du Chapitre VII (The First Bell) validés : tour aux portraits, le Premier, P3 en trois parties ; « la Couronne garde sept places » · docs/decisions/2026-12-22-lore-c7.md
 - 2026-12-22 · Style d'écriture uniforme : voix poétique du C2, présent, anglais américain, mots de fin de partie du C1 · docs/decisions/2026-12-22-style-ecriture.md
-- 2026-12-23 · Chapitre VI, cinématiques : pas de défaite, pas de narration entre les parties d'une phase, « La porte a cédé » · docs/decisions/2026-12-22-lore-c6.md
+- 2026-12-23 · Chapitre VI, cinématiques : pas de défaite, pas de narration entre les parties d'une phase ni là où Vharos parle · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-23 · Chapitre VI, phase III : 8 PV en selle, 4 à terre, 8 en Monstre (Normal), rages et changements de musique · docs/decisions/2026-12-23-c6-p3-paliers.md
