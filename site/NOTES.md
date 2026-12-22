@@ -21,4 +21,4 @@ Dessin sorti de `10-hub.js` vers `src/js/09-hub-scene.js`. Le fil suit la courbe
 
 ## 22 déc. 2026 · Hub en affiche
 Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bastion()` (`09-hub-scene.js`). Nuages : `amas`, `bandeN`, `bancN`. Décision `docs/decisions/2026-12-22-hub-affiche.md`.
-- 22 déc. 2026 · Chapitre en chantier : une entrée du hub marquée `essai:true` reste fermée aux joueurs. `LB_ESSAI=1 python3 build/build_site.py` (case « essai » du workflow Android) l'ouvre, pour un APK d'essai seulement ; `site/` commité est toujours construit sans.
+- 22 déc. 2026 · Chapitre en chantier : son entrée du hub (`if(HUB_ESSAI)`, `10-hub.js`) reste fermée aux joueurs. `LB_ESSAI=1 python3 build/build_site.py` (case « essai » du workflow Android) l'ouvre, pour un APK d'essai seulement ; `site/` commité est toujours construit sans.
