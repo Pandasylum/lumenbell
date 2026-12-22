@@ -308,7 +308,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
  {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}",B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
    six=src.replace(A3,A3+",{n:4,title:'Test Four'"+B+",{n:5,title:'Test Five'"+B+",{n:6,title:'Test Six'"+B).replace("prev=st[n]==='done'","prev=true"),
    f=null;
-  check(six!==src&&six.includes('prev=true')&&six.includes("{n:6,title:'Test Six'"),'six tours : copie de test non construite');SIX=six;
+  check(six!==src&&six.includes('prev=true')&&six.includes("{n:6,title:'Test Six'"),'six tours : copie de test non construite');SIX=six.replace('href="fonts.css"','href="/site/fonts.css"');   // servie hors de site/
   try{for(const [w,h,touch] of SZ)for(const lang of ['fr','en']){const tag='six tours '+w+'x'+h+' '+lang,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch,lang,url:BASE+'/__six.html',tag});
     if(touch)await pg.tap('#gateBtn');else await pg.click('#gateBtn');await pg.waitForTimeout(100);const sides=[];
     for(let n=1;n<=6;n++){if(touch)await pg.tap('.tw[data-n="'+n+'"]');else await pg.click('.tw[data-n="'+n+'"]');await pg.waitForTimeout(40);const G=await cardGeo(pg);cardOk(tag+' tour '+n,G,n);sides.push(G.side)}
