@@ -581,7 +581,7 @@ LB.input=(()=>{
   }
   /* pause demandée hors clavier (roue de réglages en jeu) : comme P, sans rien faire déjà en pause, au menu ou sur l'écran de démarrage */
   function pause(){if(LB.menu.visible()||LB.pause.visible()||!h.pause)return false;h.pause();return true}
-  return{bind,act,pause};
+  return{bind,act,pause,bound:()=>bound};
 })();
 
 /* ---------- LB.hud : barres de vie, nom du boss, sourcil de phase, bouton d'action, frise ----------

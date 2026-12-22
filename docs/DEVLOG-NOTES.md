@@ -376,3 +376,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre III : la racine du chef arrache la terre en sortant, les lucioles du cerf s'envolent une à une, et la bougie éclaire le visage des villageois dans la nuit.
 
 - Chapitre V (écrit, pas encore jouable) : au pied d’une tour de cendre, un vieil homme et un géant se protègent l’un l’autre.
+- Une manette branchée marche d’office : A pour agir, Start pour la pause, la croix pour les menus.
+- Le son se coupe quand on passe à une autre fenêtre.

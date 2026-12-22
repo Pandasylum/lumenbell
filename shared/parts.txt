@@ -26,3 +26,4 @@ js/35-charte.js
 js/36-ecran.js
 js/37-touches.js
 js/38-affichage.js
+js/39-manette.js
