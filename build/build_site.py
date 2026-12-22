@@ -1,5 +1,6 @@
 """Assemble le site complet du jeu (web, itch.io, APK) : le hub et les chapitres, chacun autonome.
 Usage : python3 build/build_site.py   (lance build_chapter.py de chaque chapitre, puis recopie leurs sorties intermediaires tel quel)
+Doublons : voir dedoublonne() (site/fonts.css, site/sons.js).
 Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = shared/parts.txt, comme un chapitre ;
          sons du hub : site/src/sounds/*.mp3, integres en base64 dans window.LB_SND ; sons d'un chapitre : hors de la page, un .js par groupe
          dans site/<chN>/sounds/, recopies tels quels depuis build/out/chapters/<chapitre>/sounds/ ; les fichiers perimes de ces dossiers sont supprimes),
@@ -21,6 +22,37 @@ SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un cha
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound")]
+
+FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
+SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
+
+def dedoublonne(files):
+    """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
+    les groupes de plusieurs chapitres passe dans SONS_JS et les groupes le designent. Les zips d'un chapitre seul (build/out) restent autonomes."""
+    fonts = (ROOT / "build/fonts.css").read_text(encoding="utf-8")
+    entry = re.compile(r'"([a-z0-9_-]+)":"([A-Za-z0-9+/=]+)"')
+    packs = [r for r in files if "/sounds/" in r]
+    count = {}
+    for r in packs:
+        for _, b in entry.findall(files[r]):
+            count[b] = count.get(b, 0) + 1
+    dup = {hashlib.sha256(b.encode()).hexdigest()[:10]: b for b, n in count.items() if n > 1}
+    key = {b: k for k, b in dup.items()}
+    for r in packs:
+        files[r] = entry.sub(lambda m: f'"{m[1]}":window.LB_DUP["{key[m[2]]}"]' if m[2] in key else m[0], files[r])
+    for r in [r for r in files if r.endswith(".html")]:
+        up, s = "../" * r.count("/"), files[r]
+        assert s.count(fonts + "\n") == 1, r
+        s = s.replace(fonts + "\n", "")
+        assert s.count("<style>\n") == 1, r
+        s = s.replace("<style>\n", f'<link rel="stylesheet" href="{up}{FONTS_CSS}">\n<style>\n')
+        if any(p.startswith(r.rsplit("/", 1)[0] + "/sounds/") and "LB_DUP" in files[p] for p in packs):
+            assert s.count("<script>") == 1, r
+            s = s.replace("<script>", f'<script src="{up}{SONS_JS}"></script>\n<script>')
+        files[r] = s
+    files[FONTS_CSS] = fonts
+    if dup:
+        files[SONS_JS] = "window.LB_DUP={" + ",".join(f'"{k}":"{dup[k]}"' for k in sorted(dup)) + "};\n"
 
 def hub_source():
     out, own = [], set()
@@ -58,6 +90,7 @@ for d, cid in CHAPTERS:
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
     for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
         files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
+dedoublonne(files)
 for rel, text in files.items():
     f = SITE / rel
     f.parent.mkdir(parents=True, exist_ok=True)

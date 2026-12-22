@@ -128,3 +128,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Accessibilité : son hors fenêtre, secousses, éclairs réduits, tenir en deux appuis, mode daltonien en violet, fumée au refus · docs/decisions/2026-12-22-accessibilite.md
 - 2026-12-22 · Nettoyage : code mort retiré, copies du commun supprimées, rien ne change à l'écran · docs/decisions/2026-12-22-nettoyage.md
 - 2026-12-22 · Fluidité mobile : phase suivante préparée pendant la carte, rien ne tourne sous un film, image identique · docs/decisions/2026-12-22-fluidite-mobile.md
+- 2026-12-22 · APK et site allégés des doublons (polices, sons), pas de version séparée PC / mobile · docs/decisions/2026-12-22-doublons-site.md
