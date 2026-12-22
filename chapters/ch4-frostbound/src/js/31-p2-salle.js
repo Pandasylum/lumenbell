@@ -128,7 +128,7 @@ const bord=(c,f)=>{c.beginPath();f.q.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.move
 function eclat(c,f,p){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(1,p.sy);if(p.pose){c.save();c.translate(2,5);bord(c,f);c.fillStyle='rgba(4,14,40,.45)';c.fill();c.restore()}
   bord(c,f);c.save();c.clip();c.drawImage(Q.image,RZ.x-f.cx,RZ.y-f.cy,RZ.s,RZ.s);c.restore();c.strokeStyle='#e8fbf6';c.lineWidth=1.3;c.lineJoin='round';c.stroke();c.restore()}
 /* la rosace en morceaux, u secondes après sa chute ; posés, ils ne forment plus qu'un calque. Rend ceux qui volent encore, à dessiner devant */
-function chute(c,u){if(u>P2T.casse.pose){c.drawImage(Q.debris,X0,340,WW,90);return[]}const L=[];for(const f of ECLATS){const p=morceau(f,u);if(p.attend||p.pose)eclat(c,f,p);else L.push([f,p])}return L}
+function chute(c,u){if(u>P2T.casse.pose){c.drawImage(Q.debris,X0,340,WW,90);for(const k of ['vitres','reflet','image'])if(C[k]){LB.mem.zero(C[k]);delete C[k]}return[]}   /* les vitres entières ne servent plus */const L=[];for(const f of ECLATS){const p=morceau(f,u);if(p.attend||p.pose)eclat(c,f,p);else L.push([f,p])}return L}
 /* les éclats au sol, de gauche à droite ; vise : celui qui s'allume pour un leurre ou un renvoi ; source : ceux qui rendent la lumière du contre */
 const SOL=ECLATS.map(f=>({f,p:morceau(f,99)})).sort((a,b)=>a.p.x-b.p.x),VISE=SOL.reduce((m,L,i)=>Math.abs(L.p.x-400)<Math.abs(SOL[m].p.x-400)?i:m,0),SOURCE=[0,1,2,3,4,5,6,7,8].map(i=>Math.round((i+.5)/9*(SOL.length-1)));
 /* un éclat au sol s'allume : pâle sous la lune, ambre au contre */
