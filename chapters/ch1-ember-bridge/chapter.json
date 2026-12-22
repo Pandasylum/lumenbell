@@ -51,13 +51,33 @@
     "haut-fait": "commun",
     "impact": "commun",
     "impact-lourd-c1": "commun",
+    "musique-finale-1": {
+      "fichier": "musique-c1-finale-1",
+      "groupe": "outro"
+    },
+    "musique-finale-2": {
+      "fichier": "musique-c1-finale-2",
+      "groupe": "outro"
+    },
+    "musique-finale-3": {
+      "fichier": "musique-c1-finale-3",
+      "groupe": "outro"
+    },
     "musique-intro": {
       "fichier": "musique-c1-intro",
       "groupe": "intro"
     },
+    "musique-large": {
+      "fichier": "musique-c1-large",
+      "groupe": "outro"
+    },
     "musique-menu": {
       "fichier": "musique-c1-menu",
       "groupe": "menu"
+    },
+    "musique-montee": {
+      "fichier": "musique-c1-montee",
+      "groupe": "phase3"
     },
     "musique-outro": {
       "fichier": "musique-c1-outro",

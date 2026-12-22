@@ -99,3 +99,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Phare et Sans-Fond redessinés avec les pièces du nouvel Ancien (corps, sorts, contres, entrée, passage, mort) ; lampe de tête de l'Ancien refaite · docs/decisions/2026-12-21-phare.md
 - 2026-12-22 · Contrôle de la structure après la refonte : code mort retiré, planches remplacées archivées, relevé des effets restés dans l'ancien style ; rendu identique · docs/decisions/2026-12-22-controle-structure.md
 - 2026-12-22 · Rangement des musiques et partitions : un seul endroit chacune, aucun double → docs/decisions/2026-12-22-rangement-musiques.md
+- 2026-12-22 · Musiques du C1 à vrais instruments, violoncelle solo, thèmes inchangés ; final, plan large et montées de rage en fichiers, plus aucune synthèse · docs/decisions/2026-12-22-c1-musiques.md
