@@ -367,3 +367,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Clocher : au coup de queue, le Colosse se retourne pour de vrai. Il passe face à nous, la tête d'abord, les pieds un à un, et la queue claque en dernier. Sa corne et son enclume brisées restent du bon côté.
 - Chapitre II : dans la nuit du Phare, la foudre court d'abord sur l'eau, puis file vers le Veilleur : on voit enfin d'où vient le coup.
 - Chapitre II : les cloches de la Sans-Fond ruissellent puis fendent l'eau, et les éclats de la Voix sont du vrai verre cassé. La petite jauge au-dessus du Veilleur a disparu.
+- Chapitre III : si on touche la rose, elle éclate et son épine en jaillit. On comprend enfin pourquoi il faut la laisser passer.
+- Chapitre III : la racine du chef arrache la terre en sortant, les lucioles du cerf s'envolent une à une, et la bougie éclaire le visage des villageois dans la nuit.
