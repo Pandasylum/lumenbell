@@ -31,7 +31,7 @@
 | `js/40-p3-logic.js` | Phase III : `R`, `R_T`, `RATK`, `ULT`, `FIN`, `rEnd`, `rStep`, `rFinale` |
 | `js/42-p3-poses.js` | Phase III : poses du Veilleur et du Colosse |
 | `js/44-p3-decor.js` | Phase III : décor de la maquette (lot 3, `BEL3` : calques CIEL, LOIN, BEFFROI, SOL, fanal cuits à l'entrée par `BEL3.build()` dans `beginP3` ; brumes, nuages, cloche, neige et vignettage par image), repère décalé de `DY3` (sol de la maquette sur `DECK`), `BELL`, `FANAL3`, `TOWERS3`, cloche (`ringBell`, `bellAng`, `bellMouth`), flaque et neige fondue (`r3Ground`) ; `drawFanal` ne sert plus qu'à la scène du large |
-| `js/46-p3-boss.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue en pivot (`col3Queue`, `Q3T`, vue de dos `dosCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
+| `js/46-p3-boss.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue avec demi-tour en volume (`col3Queue`, `Q3T`, `Q3D`, dessin `tourCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
 | `js/48-p3-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
 | `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (scène, plan large, plan final ; fonction pure du temps `R.fin.t`, statue calculée une fois), sons dans `rFinale`, instants dans `FIN` ; maquette `docs/decisions/da/ch1-fin.js` |
 | `js/60-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
@@ -139,3 +139,6 @@ Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/
 `MS_T.matiere` 0,05. Décision `docs/decisions/2026-12-22-menus-boss-ombre.md`.
 
 - 22 déc. 2026 : chaîne double en feu (`feuB`, `VFX.boule`), fumée des débris et tornades (`FXN.sillage` / `tornade`, `fume`). `drawDblTell` retiré du pont. Le double lancer du Clocher (Difficile) dessine encore des « !! » (`48-p3-render.js`) : à trancher.
+
+## 22 déc. 2026 · Demi-tour en volume du Colosse
+Une pièce du corps qui change de forme : revoir aussi ses vues du demi-tour (`cuireTour`, tables `LTE`, `LBU`, `LVE`). Décision `docs/decisions/2026-12-22-colosse-demi-tour.md`.
