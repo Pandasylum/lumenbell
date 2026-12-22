@@ -12,3 +12,4 @@ Contrôle fait au spectrogramme et à l'enveloppe, sans oreille : le choix final
 - **Sortie** : plafond doux commun (`PLAFOND`, `12-audio.js`). Mesuré au pire cas (coup fort sur un sommet de musique), la somme dépassait le maximum de 2,3 dB au C1 et 1,1 dB au C2 ; elle reste désormais dessous. Sous −2,5 dB le signal est inchangé : la musique seule n’est jamais touchée.
 - **Mémoire** : bruitages décodés à 24 kHz (`BRUIT_HZ`, `12-audio.js`), soit moitié moins ; ils sont déjà coupés dans les aigus par la fonte. Musiques à la cadence de l'appareil.
 - **Orphelins** : 21 fichiers qu'aucun chapitre ne jouait sont retirés de `shared/sounds/`.
+- Hub (22 déc., retour de Kevin sur APK : « on entend rien ») : les cloches jouaient 8 à 15 dB sous la musique ; niveaux de `HUB_T.snd`, `VFX_T.spark.bell` remontés de 7,4 à 12,8 dB (cloches ; toujours plus sourdes au loin), 5 à 9 dB (souffle, boutons, vent). Musique inchangée.
