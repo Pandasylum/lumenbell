@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les boss</title>
+<style>/*FONTS*/
+:root{--bg:#120f1c;--line:#43385e;--tx:#efeaf5;--mut:#aea4c0;--acc:#bb8bff}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}p{color:var(--mut);margin:4px 0 10px;max-width:72ch;min-height:3em}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#120f1c}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#261f38;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#54407f;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<h1>Chapitre VI · les boss</h1><p id="txt"></p>
+<canvas id="cv"></canvas><div class="bar" id="vues"></div><div class="bar"><button id="bl">Blessé</button><button id="pres">De près</button><button id="pause">Pause</button></div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),TX=['Un vieil homme usé. Il lève la main à son oreille pour mieux entendre la voix. Une veine noire en sort déjà.','Il a bu la lanterne. Il flotte, son armure est cousue comme une bouche et sa barbe commence à bouger seule.','L’armure s’est ouverte. L’Umbryn sort de sa poitrine, a mangé la moitié du visage et regarde par un œil qui n’est pas le sien.','Le passage du stade 2 au stade 3, en continu.','Il n’a plus de jambes : il s’enracine dans le dos de Nocthrys. Le dragon porte la chaîne et l’anneau.','Le dragon est à terre. Vharos s’agrippe à son aile et se cache derrière. Une de ses mains n’est plus qu’un faisceau de tentacules.','Il a pris l’obsidienne et les ailes du dragon. La couture de l’armure est devenue une gueule. Un seul œil est encore humain.','L’obsidienne tombe, le parasite sèche. Il ne reste que le vieil homme.'];
+let cur=0,t=0,last=0;const o={bl:0,pres:0};let stop=false;
+const fit=()=>{const r=cv.getBoundingClientRect().width,d=Math.min(2,devicePixelRatio||1);cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
+const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,o)};
+const va=i=>{cur=i;if(i===3)t=0;document.querySelectorAll('#vues button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').textContent=TX[i];$('#bl').disabled=i===5||i===7;if(stop)dessine()};
+PL.plans.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.lab;b.onclick=()=>va(i);$('#vues').appendChild(b)});
+for(const n of ['bl','pres'])$('#'+n).onclick=e=>{o[n]=o[n]?0:1;e.currentTarget.classList.toggle('on',!!o[n]);if(stop)dessine()};$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};
+PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;t+=dt;dessine()})(0);window.PL=PL})()
+</script></body></html>
