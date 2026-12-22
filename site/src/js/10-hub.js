@@ -159,6 +159,7 @@ const estAffiche=()=>W/H>=HUB_T.affiche.minR&&H>HUB_T.lowH;
 function placeTitre(low){const R=document.documentElement,b=$('featBtn'),f=$('tutoBtn'),a=HUB_T.affiche.titre,on=!!geo.aff;R.classList.toggle('affiche',on);
   R.style.setProperty('--titleFs',on?Math.round(Math.min(H*a.h,geo.L*a.w))+'px':low?HUB_T.title.low:HUB_T.title.fs);
   if(on){R.style.setProperty('--affX',Math.round(geo.ox+geo.L*a.x)+'px');R.style.setProperty('--affY',Math.round(H*a.y)+'px')}
+  if(on)face=1;   // en affiche, toutes les tours sont à sa droite : il ne se retourne pas
   if(on!==(b.parentNode===f.parentNode))on?f.before(b):$('setBtn').after(b)}
 function measure(){if(estAffiche())return affiche();const F=HUB_T.fig,tall=H>W,o=tall?'p':'l',u=Math.min(W/F.ref[o][0],H/F.ref[o][1]);
   const rx=Math.min(W*F.rx[o],F.rx.max*u)*(tall?F.rx.rxP:1),ry=H*F.ry,cen={x:W/2,y:H*F.cy[o],u};
@@ -187,7 +188,7 @@ function vfxF(n,st){const F=VFX_T.fire;if(st==='play'){const g=vfx.next?vsm((T-v
   if(st==='done'&&lightAt[n]!=null)return(vfx.fAt[n]||F.base)*(T<lightAt[n]?1:1-vsm((T-lightAt[n])/F.out));return 0}
 const vfxWireK=n=>vfx.wire[n]==null?null:(T-vfx.wire[n])/VFX_T.wire.dur;
 function vfxHold(n){const k=vfxWireK(n);return k!=null&&k<1}
-function vfxLantern(){const vp=geo.vp;return{x:vp.x+face*60*vp.s,y:vp.y-140*vp.s}}
+function vfxLantern(){const vp=geo.vp;return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140*vp.s}}
 /* point + halo, le signe du hub (point VII) */
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
@@ -281,7 +282,8 @@ function feastStates(){const lit=readLit();return states(n=>lit.includes(n))}
 function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).filter(n=>before[n]!=='done'),id=++feast;
   LB.store.set(LIT,JSON.stringify(doneOf(now)));
   if(!fresh.length){apply(now);return}
-  apply(before);setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)}
+  /* le délai part après la première image : préparer les calques peut prendre plus longtemps que lui sur un petit appareil */
+  apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)))}
 /* ---------- carte ---------- */
 function open(n,quiet){const s=shown[n],c=CH(n);if(!c||s==='closed'||leaving)return;
   const hc=$('hcard'),col=LB.CH_COL[n]||'#8a8a9a';if(card&&tw[card])tw[card].classList.remove('sel');card=n;tw[n].classList.add('sel');if(!quiet)chime(n,0);

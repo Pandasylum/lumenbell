@@ -13,6 +13,7 @@ const PIERRE=['#0a0e1d','#161d33','#2a3452','#4c5a82','#8d9bc4','#dbe3f8'],ARDOI
 const MER=['#161e38','#212b4b','#35426a','#5a6a94','#93a2ca','#e3eafb'],LOIN=['#232c4b','#2f3a5d','#445174','#6b789d','#a0abcb','#e4e9f7'];
 const MER2=['#10172f','#1f2a50','#3b4a78','#6b7bab','#aebce2','#f1f5ff'];
 const ETEINT=['#2c3244','#4e566b','#7b8396'];                               /* fenêtre du clocher éteinte : grise */
+let VT=null;                                                              /* demi-tour du Veilleur (LB.watcherTour, shared/js/20-watcher.js) */
 let G=null,key='',sky=null,rows=null,twr=null,fg=null,nu=null,vo=null,lan={};
 const can=(w,h,draw,k)=>{k=k||D;const e=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))),c=e.getContext('2d');c.scale(k,k);draw(c);e.w=w;e.h=h;return veille(e)};
 /* calque dont le navigateur reprend les pixels : tout est refait à l'image suivante */
@@ -30,12 +31,18 @@ function amas(c,x,y,w,h,seed,R,v,k,L,F){const r=rn(seed),d=Math.hypot(L[0]-x,L[1
     c.save();c.clip(S);c.fillStyle=css(ramp(R,v+kk));c.fillRect(X-ww,Y-hh*2,ww*2,hh*3);st(1,v+kk*.6);st(2.6,v+kk*.3);st(5.2,v+kk*.1,.8);
     B(c,null,[X-ww*.5,Y-hh,ww,hh*.55],Math.round(5+ww/hh*2),css(ramp(R,v+kk*.55),.16),(r()*900|0)+3,dx*.35,hh*.34,hh*.04);B(c,null,[X-ww*.5,Y-hh*.6,ww,hh*.45],Math.round(5+ww/hh*2),css(ramp(R,v*.72),.18),(r()*900|0)+5,.04,hh*.5,hh*.05);
     if(!F)c.globalCompositeOperation='destination-out';const fo=F||'#000000';c.fillStyle=lg(c,0,Y-hh*.62,0,Y+hh*.06,[[0,css(fo,0)],[.55,css(fo,.5)],[1,css(fo,1)]]);c.fillRect(X-ww,Y-hh*.62,ww*2,hh*2);c.restore()}}
-/* bande de mer de nuages : rangs de l'arrière vers l'avant ; o = {w,h,z,seed,R,lx,ly,larg,v,k,creux}. creux : la mer se creuse sous la lune, les masses montent sur les bords */
-function bandeN(c,o){const {w,h,z,R}=o,r=rn(o.seed),K=x=>{const u=1-Math.min(1,Math.abs(o.lx-x)/o.larg);return u*u*(3-2*u)},ton=x=>ramp(R,o.v+.08+.42*o.k*K(x));let y=z*2.2,i=0;const tmp=mk(c.canvas.width,Math.ceil(z*3.4*c.getTransform().d)),qx=tmp.getContext('2d'),kk=c.getTransform().d;
-  const G=al=>{const g=c.createLinearGradient(o.lx-o.larg,0,o.lx+o.larg,0);for(let j=0;j<=8;j++)g.addColorStop(j/8,css(ton(o.lx+(j/4-1)*o.larg),al));return g};
-  for(;y<h+z*2;i++,y+=z*(1.02+r()*.3)){c.fillStyle=G(1);c.fillRect(0,y,w,h);
-    const A=[];for(let x=-z*2+r()*z*3;x<w+z*3;){const b=1-o.creux*K(x)*.5,s=.55+Math.pow(r(),1.6)*1.1,W1=z*(4.2+r()*4)*(.7+.5*s);A.push([x,W1,Math.min(z*2.05,z*(.75+.85*s)*b*(i?.85:1)),(r()*9e4|0)+1,r()]);x+=W1*(.4+r()*.34)}
-    A.sort((a,b)=>b[2]-a[2]);const y0=Math.floor((y-z*2.6)*kk)/kk;qx.setTransform(1,0,0,1,0,0);qx.clearRect(0,0,tmp.width,tmp.height);qx.setTransform(kk,0,0,kk,0,-y0*kk);A.forEach(([x,W1,h1,s,q],j)=>amas(qx,x,y+z*.3*(j/A.length),W1,h1,s,R,o.v*(.9+.16*q),o.k*(.32+.68*K(x)),[o.lx,o.ly]));c.drawImage(tmp,0,y0,tmp.width/kk,tmp.height/kk)}tmp.width=0}
+/* bande de mer de nuages : rangs de l'arrière vers l'avant ; o = {w,h,z,seed,R,lx,ly,larg,v,k,creux}. creux : la mer se creuse sous la lune, les masses montent sur les bords.
+   Au loin, des centaines de petits nuages : quelques modèles peints une fois par bande (NM.formes × NM.jours), recopiés à leur taille, retournés selon le côté de la lune. Devant, chacun est peint. */
+const NM={formes:4,jours:[0,.5,1],direct:16,l:6,h:1.5};
+function bandeN(c,o){const {w,h,z,R}=o,r=rn(o.seed),kk=c.getTransform().d,K=x=>{const u=1-Math.min(1,Math.abs(o.lx-x)/o.larg);return u*u*(3-2*u)},ton=x=>ramp(R,o.v+.08+.42*o.k*K(x)),force=k=>o.k*(.32+.68*k),A=[];
+  for(let y=z*2.2;y<h+z*.6;y+=z*(1.02+r()*.3)){const g=[];for(let x=-z*2+r()*z*3;x<w+z*3;){const b=1-o.creux*K(x)*.5,s=.55+Math.pow(r(),1.6)*1.1,W1=z*(4.2+r()*4)*(.7+.5*s);g.push([x,W1,Math.min(z*2.05,z*(.75+.85*s)*b*(A.length?.85:1)),(r()*9e4|0)+1,r()]);x+=W1*(.4+r()*.34)}g.sort((a,b)=>b[2]-a[2]);A.push([y,g])}
+  const G=c.createLinearGradient(o.lx-o.larg,0,o.lx+o.larg,0);for(let j=0;j<=8;j++)G.addColorStop(j/8,css(ton(o.lx+(j/4-1)*o.larg)));
+  const peint=(W1,h1,s,v,k,L)=>{const e=mk(Math.ceil(W1*1.5*kk),Math.ceil(h1*1.9*kk)),q=e.getContext('2d');q.scale(kk,kk);amas(q,W1*.75,h1*1.6,W1,h1,s,R,v,k,L);return e},pose=(e,x,y,W1,h1)=>c.drawImage(e,x-W1*.75,y-h1*1.6,W1*1.5,h1*1.9);
+  const lot=A.reduce((n,a)=>n+a[1].length,0)>NM.direct,S=[];if(lot)NM.jours.forEach((d,i)=>{S[i]=[];for(let f=0;f<NM.formes;f++)S[i].push(peint(z*NM.l,z*NM.h,o.seed*31+f*97+7,o.v*(.92+.05*f),force(d),[z*NM.l*(1.6-.85*d),-z*9]))});
+  for(const [y,g] of A){c.fillStyle=G;c.fillRect(0,y,w,h);g.forEach(([x,W1,h1,s,q],j)=>{const yy=y+z*.3*(j/g.length);if(yy-h1*1.6>h)return;
+    if(!lot){const e=peint(W1,h1,s,o.v*(.9+.16*q),force(K(x)),[o.lx-x+W1*.75,o.ly-yy+h1*1.6]);pose(e,x,yy,W1,h1);e.width=0;return}
+    const e=S[Math.min(NM.jours.length-1,Math.round(K(x)*(NM.jours.length-1)))][s%NM.formes];if(x>o.lx){c.save();c.translate(x,0);c.scale(-1,1);pose(e,0,yy,W1,h1);c.restore()}else pose(e,x,yy,W1,h1)})}
+  S.forEach(a=>a.forEach(e=>{e.width=0}))}
 /* banc étiré dans le ciel : sommet peint, base fondue ; il passe devant la lune sans bord coupé */
 function bancN(c,x,y,w,h,seed,R,v,k,L){const e=mk(Math.ceil(w*1.3*D),Math.ceil(h*2.4*D)),q=e.getContext('2d');q.scale(D,D);amas(q,w*.65,h*1.7,w,h,seed,R,v,k,[L[0]-x+w*.65,L[1]-y+h*1.7],ramp(R,v));q.globalCompositeOperation='destination-out';
   q.fillStyle=lg(q,0,h*1.05,0,h*1.72,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,h*1.05,w*1.3,h*2);q.fillStyle=lg(q,w*.1,0,w*1.2,0,[[0,'rgba(0,0,0,1)'],[.2,'rgba(0,0,0,0)'],[.8,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,0,w*1.3,h*3);c.drawImage(e,x-w*.65,y-h*1.7,w*1.3,h*2.4);e.width=0}
@@ -278,7 +285,7 @@ function vol(marge){const K=T_.oiseaux,tt=T%K.every;if(tt>=K.dur+(marge||0))retu
 let Vz=[-1e9,-1e9,1e9,1e9];const vu=(x0,y0,x1,y1)=>x1>Vz[0]&&x0<Vz[2]&&y1>Vz[1]&&y0<Vz[3];
 function peint(){
   const R=rm(),t=R?0:T,cen=geo.cen,A=T_.sway,o=R?0:Math.sin(T*A.f)*A.a*cen.u,c=cx,m=M();
-  c.globalAlpha=1;vfxBase();c.scale(D,D);const of=o*A.fg*.35,vp=geo.vp,S2=vp.s;if(passe<2){if(vu(0,0,W,sky.h))c.drawImage(sky,-sky.mg+o*A.ciel,0,sky.w,sky.h);
+  c.globalAlpha=1;vfxBase();c.scale(D,D);const of=o*A.fg*.35,vp=geo.vp,S2=vp.s,fl=cote();if(passe<2){if(vu(0,0,W,sky.h))c.drawImage(sky,-sky.mg+o*A.ciel,0,sky.w,sky.h);
   if(!R){const r=rn(77);c.fillStyle='#f6f2ff';for(let i=0;i<14;i++){const x=r()*W,y=r()*r()*geo.hz*.85,f=.6+r()*1.4;if(Math.hypot(x-m.x,y-m.y)<m.r*1.1)continue;c.globalAlpha=.15+.75*(.5+.5*Math.sin(T*f+i*2.1));c.beginPath();c.arc(x,y,1.25,0,TAU);c.fill()}c.globalAlpha=1}
   T_.nuages.forEach(([y,w,v,q],i)=>{const wd=W*w,h=wd*150/420,span=W+wd*1.3,x=((i*span*.37+span*.2+t*v)%span)-wd*1.15;c.globalAlpha=.94;if(vu(x,geo.hz*y-h*.5,x+wd,geo.hz*y+h*.5))c.drawImage(nu[q],x,geo.hz*y-h*.5,wd,h)});c.globalAlpha=1;
   /* un vol d'oiseaux, de temps en temps */
@@ -301,9 +308,12 @@ function peint(){
   rang(1e9);if(!R)voile(c,T_.voile[2],47,T);vfxWire(c);
   if(!R){const Mo=HUB_T.motes,r=rn(99);c.fillStyle='#dfe7fb';for(let i=0;i<14;i++){const x=r()*W,sp=Mo.speed[0]+r()*Mo.speed[1],y=H-((r()*H+T*sp)%(H*.6)),a=r();c.globalAlpha=(.12+.3*a)*(.6+.4*Math.sin(T*1.1+i));c.beginPath();c.arc(x+Math.sin(T*.6+i)*Mo.sway,y,.8+a,0,TAU);c.fill()}c.globalAlpha=1}
   /* rempart, lumière de la lanterne, Veilleur */
-  if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);const l=geo.aff?lan2:chaude(face);c.globalAlpha=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);c.drawImage(l,l.x+of,l.y,l.w,l.h);c.globalAlpha=1}
+  if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);const al=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);
+  for(const z of[1,-1]){const w=(1+fl*z)/2;if(w<.01)continue;const l=geo.aff?lan2:chaude(z);c.globalAlpha=al*w;c.drawImage(l,l.x+of,l.y,l.w,l.h)}c.globalAlpha=1}   /* pendant un demi-tour, la lumière passe d'un côté à l'autre */
   if(passe===1)return;
-  glow(c,vp.x+of+face*60*S2,vp.y-140*S2,66*S2,rgbOf(LB.BRAND.lantern),.3);
-  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H)){c.save();c.translate(vp.x+of,vp.y);c.scale(face*S2,S2);LB.drawWatcher(c,0,0,'idle',T,{glow:.55,breath:!R,far:face<0});c.restore()}
+  glow(c,vp.x+of+fl*60*S2,vp.y-140*S2,66*S2,rgbOf(LB.BRAND.lantern),.3);
+  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H))LB.drawWatcherTour(c,vp.x+of,vp.y,S2,VT,'idle',T,{glow:.55,breath:!R});
   vfxTop()}
-return{draw}})();
+/* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
+function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
+return{draw,cote}})();
