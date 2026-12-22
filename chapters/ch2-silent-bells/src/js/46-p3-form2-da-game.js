@@ -101,11 +101,11 @@ const P4DA=(()=>{
     const RD=S.threats.filter(t=>t.k==='sbl'&&t.ronde),WH=S.threats.find(t=>t.k==='wheel');
     if(RD.length||WH){const n=(RD[0]||WH).rn,a0=RD.length?Math.min(...RD.map(t=>t.t0)):WH.t0,wk=WH?D.S01(gt,WH.t0,WH.ta-WH.t0):0,al=D.S01(gt,a0-.6,.5)*(1-wk),RB=BEACON_FX.rain.back,T_=RT(gt);
       fxs.push(c=>{const skip=[],sonne=[];
-        for(const th of RD){const ret=th.done?th.okT:null;if(gt>=th.tl&&(ret==null||gt<ret+RB)){skip[th.ri]=1;const home=D.rondePos(th.ri,n,T_);let x,y,r;const vol=k=>[D.lp(home[0],D.IMP.x+20,k),D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50];
-          if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));[x,y]=vol(k);r=k*6;NV.bave(c,vol,k,19)}
+        for(const th of RD){const ret=th.done?th.okT:null;if(gt>=th.tl&&(ret==null||gt<ret+RB)){skip[th.ri]=1;const home=D.rondePos(th.ri,n,T_);let x,y,r,an;const vol=k=>[D.lp(home[0],D.IMP.x+20,k),D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50];
+          if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));[x,y]=vol(k);r=k*6;an=Math.atan2(D.IMP.y-20-home[1]-Math.PI*Math.cos(Math.PI*k)*50,D.IMP.x+20-home[0]);NV.bave(c,vol,k,19)}
           else{const k=D.eio(D.S01(gt,ret,RB));x=D.lp(D.IMP.x+20,home[0],k);y=D.lp(D.IMP.y-20,home[1],k)-Math.sin(Math.PI*k)*70;r=(1-k)*-5;D.gl(c,x,y,40,'255,225,150',.5)}
-          D.bronze(c,x,y,ret==null?1.5:1.2,r,1,ret==null?1:0)}
-          else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);skip[th.ri]=1;const b=Math.sin(gt*30)*a;sonne.push(()=>{for(const s of[-1,1])for(let j=0;j<2;j++)LB.fx.virgule(c,h[0],h[1],30+13*j+6*a,30+13*j+6*a,(s<0?Math.PI:0)-.62+.1*b,(s<0?Math.PI:0)+.62+.1*b,(5-1.6*j)*a,j?'#7fdccb':'#e2fff3');D.bronze(c,h[0],h[1],1.05+.45*a,.42*b,1,a*1.6)})}   // la cloche qui va partir sonne : elle grossit, se balance, sa lisière s'éclaire et le son bat de chaque côté
+          D.bronze(c,x,y,ret==null?1.5:1.2,r,1,ret==null?1:0,an)}
+          else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);skip[th.ri]=1;const b=Math.sin(gt*30)*a;sonne.push(()=>{D.bronze(c,h[0],h[1],1.05+.45*a,.42*b,1,a*1.6)})}   // la cloche qui va partir sonne : elle grossit, se balance, l'eau ruisselle sur elle
           if(th.done){const u=(gt-th.okT-RB)/.5;if(u>0&&u<1){const h=D.rondePos(th.ri,n,T_);D.ring(c,h[0],h[1],14+46*D.eo(u),10+28*D.eo(u),`rgba(255,236,170,${1-u})`,3*(1-u)+1)}}}   // planche : petite onde dorée à son retour
         D.ronde(c,T_,n,al,skip,1+2*wk);sonne.forEach(f=>f());
         if(WH&&gt>=WH.t0&&gt<WH.tb+.5){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),

@@ -9,9 +9,20 @@ const rub=(px,py,v0,v1,z,ton,k)=>{const A=k&&k!==1?ton.map(q=>[q[0]*k,q[1],q[2]]
 /* éclat cuit : u taille (rayon), b bascule (rad), teinte or facultative */
 const lameOr=()=>VO.cuit('lameOr',44,60,x=>{x.drawImage(VO.lame(),0,0,44,60);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,176,60,.72)';x.fillRect(0,0,44,60);x.globalCompositeOperation='lighter';x.globalAlpha=.35;x.drawImage(VO.lame(),0,0,44,60)});
 const lameVi=()=>VO.cuit('lameVi',44,60,x=>{x.drawImage(VO.lame(),0,0,44,60);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(150,110,235,.5)';x.fillRect(0,0,44,60)});
-/* l'éclat lancé : la même lame, cernée d'encre puis d'un filet de voix (il se détache du verre pâle de la salle) */
-const lameNet=()=>VO.cuit('lameNet',56,72,x=>{const P=MIR_FX.lame,tr=(w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineJoin='round';x.beginPath();P.forEach((p,i)=>i?x.lineTo(26+p[0]*22,38+p[1]*22):x.moveTo(26+p[0]*22,38+p[1]*22));x.closePath();x.stroke()};tr(10.5,'#0b0418');tr(6.6,'#b48cff');tr(3.6,'#1d0c3c');x.drawImage(VO.lame(),6,6,44,60)});
-function lame(x,y,u,a,b,al,im){if(al<=0||u<=0)return;const f=cos(b||0),o=ctx.globalAlpha;ctx.save();ctx.globalAlpha=o*al;ctx.translate(x,y);ctx.rotate(a);const k=u/22;ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);if(im==='net')ctx.drawImage(lameNet(),-26,-38,56,72);else ctx.drawImage(im||VO.lame(),-20,-32,44,60);
+/* l'éclat lancé : une esquille de miroir, longue et cassée net. Verre translucide (on voit la salle au travers), facettes vives, reflet violet de la Voix, tranches claires par endroits ; jamais de contour */
+const ESQ=[[1,-33],[7.6,-9],[5.2,-4],[9.2,6],[4.6,19],[2.6,14],[-2,27],[-8.4,8],[-5.6,3],[-9,-7]];
+const esquille=()=>VO.cuit('esquille',44,68,x=>{x.translate(22,36);const f=(P,col)=>{x.fillStyle=col;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill()},E=ESQ,C=[.4,-3],l=(P,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='miter';x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
+  f(E.map(p=>[p[0]+1.6,p[1]+1.2]),'rgba(8,14,34,.55)');f(E,'rgba(74,150,164,.6)');
+  f([E[0],C,E[9]],'#e2fff8');f([E[9],C,E[6],E[7],E[8]],'rgba(150,224,216,.72)');f([E[0],E[1],E[2],C],'rgba(110,190,196,.62)');f([C,E[2],E[3],E[4],E[5]],'rgba(134,98,214,.74)');
+  f([[-1,-22],[.6,-14],[-4.6,-4],[-6.6,-6.6]],'#ffffff');f([[-5,6],[-2.6,3],[-1.8,14],[-3.4,18]],'rgba(236,255,250,.75)');
+  l([E[0],C,E[6]],.7,'rgba(244,255,252,.8)');l([C,E[3]],.6,'rgba(226,206,255,.75)');l([E[9],E[0],E[1]],1.05,'#f6fffd');l([E[2],E[3],E[4]],.9,'#d9c4ff');l([E[6],E[7]],.8,'#c8fff2')});
+/* s taille, ang sens du vol, b bascule, fil 0 à 1 : la lumière remonte la tranche avant le départ ; trois petites esquilles l'accompagnent */
+function eclatNet(x,y,s,ang,b,fil){if(s<=0)return;const f=cos(b||0),k=s/22,q=Math.min(1,fil||0);ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);
+  for(let i=0;i<3;i++){const a=gt*(1.6+i*.5)+i*2.1,X=(i-1)*13*k+sin(a)*2.5,Y=(6+i%2*15)*k+cos(a)*3,r=(3.2+i%2*1.4)*k;ctx.fillStyle=i%2?'#b79cf0':'#c8f6ec';ctx.beginPath();ctx.moveTo(X+cos(a)*r*1.7,Y+sin(a)*r*1.7);ctx.lineTo(X-sin(a)*r*.6,Y+cos(a)*r*.6);ctx.lineTo(X-cos(a)*r,Y-sin(a)*r);ctx.closePath();ctx.fill()}
+  ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);ctx.drawImage(esquille(),-22,-36,44,68);
+  if(q>0){const u=q*6,n=Math.floor(u),P=[6,5,4,3,2,1,0];ctx.strokeStyle='#e9dcff';ctx.lineWidth=1.3;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(ESQ[6][0],ESQ[6][1]);let X=0,Y=0;for(let i=1;i<=Math.min(6,n+1);i++){const A=ESQ[P[i-1]],B=ESQ[P[i]],v=Math.min(1,u-i+1);X=A[0]+(B[0]-A[0])*v;Y=A[1]+(B[1]-A[1])*v;ctx.lineTo(X,Y)}ctx.stroke();LB.fx.etoile(ctx,X,Y,7+5*q,4,gt*2,'#fff',.3)}
+  ctx.restore()}
+function lame(x,y,u,a,b,al,im){if(al<=0||u<=0)return;const f=cos(b||0),o=ctx.globalAlpha;ctx.save();ctx.globalAlpha=o*al;ctx.translate(x,y);ctx.rotate(a);const k=u/22;ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);ctx.drawImage(im||VO.lame(),-20,-32,44,60);
   if(f>.9){ctx.globalAlpha=o*al*(f-.9)*6;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-2,-23);ctx.lineTo(4,-6);ctx.lineTo(-2,12);ctx.lineTo(-8,-4);ctx.fill()}ctx.restore()}
 /* croissant de son : bande pleine, pointes effilées, le ventre vers l'avant (repère tourné par l'appelant) */
 function croissant(r,e,av,col,fr){const j=fr?sin(gt*44+r)*fr*.012:0,R=r*(1+j),a=Math.max(1,av+e*.5),b=Math.max(.5,av-e*.5);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(-av*.35,0,a,R,0,-Math.PI/2,Math.PI/2);ctx.ellipse(-av*.35-e*.1,0,b,R,0,Math.PI/2,-Math.PI/2,true);ctx.closePath();ctx.fill()}
@@ -50,7 +61,7 @@ function eclatOrbe(x,y,r,u,vx,vy,ty,ill,sd){if(u<=0||u>=1)return;const T=TON[ty|
 /* ---- larmes ---- */
 function larme(x,y,r,vy,al){ctx.save();ctx.globalAlpha*=al;const h=r*(2+vy*2.6);ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+r*.35,y-h*.5,x+r,y-r*.7,x+r,y);ctx.arc(x,y,r,0,Math.PI);ctx.bezierCurveTo(x-r,y-r*.7,x-r*.35,y-h*.5,x,y-h);ctx.fillStyle='#4b3aa6';ctx.fill();
   ctx.beginPath();ctx.moveTo(x-r*.05,y-h*.86);ctx.bezierCurveTo(x-r*.1,y-h*.5,x-r*.82,y-r*.6,x-r*.8,y+r*.05);ctx.quadraticCurveTo(x-r*.3,y+r*.5,x+r*.1,y-r*.1);ctx.quadraticCurveTo(x+r*.2,y-h*.4,x-r*.05,y-h*.86);ctx.fillStyle='#a99cf8';ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x-r*.36,y-r*.08,r*.2,r*.36,.2,0,TAU);ctx.fill();ctx.restore()}
-return{TON,rub,lame,lameOr,lameVi,croissant,gorgeP,filets,orbe,eclatOrbe,larme}})();
+return{TON,rub,eclatNet,lame,lameOr,lameVi,croissant,gorgeP,filets,orbe,eclatOrbe,larme}})();
 /* ---- éclats de la pluie et de la danse : même départ, mêmes haltes, même arrivée, mais une courbe continue au lieu de segments ---- */
 function fragPos(th,at){const m=th.fa?faceMirror():shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,Q=th.way?(th.fa?[m,...th.way]:[m,...th.way,{x:hx,y:hy}]):[m,{x:hx,y:hy}],L=Q.length-1;
   const e=1-Math.pow(1-k,1.55),u=Math.min(e*L,L-1e-6),i=Math.floor(u),f=u-i,p0=Q[Math.max(0,i-1)],p1=Q[i],p2=Q[i+1],p3=Q[Math.min(L,i+2)],cr=(a,b,c,d)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f),r=clamp((k-.85)/.15,0,1);
@@ -150,12 +161,12 @@ function drawOrbs(){
         else g=VO.ez(k*3);
         /* il recule un peu avant de filer : le geste s'annonce */
         const rc=VO.ez((k-.45)/.55)*9;x-=Math.cos(ang)*rc;y-=Math.sin(ang)*rc;th.vk=k;WX.shard(th,x,y,ang,o,a);
-        VS.lame(x,y,s*g,ang+Math.PI/2,b,1,'net');if(k>0){ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const u=s*g/22*22,L=MIR_FX.lame,q=Math.min(1,k)*2,P=[L[2],q<1?[lerp(L[2][0],L[1][0],q),lerp(L[2][1],L[1][1],q)]:L[1]];if(q>1)P.push([lerp(L[1][0],L[0][0],q-1),lerp(L[1][1],L[0][1],q-1)]);mirL(P,MIR_FX.voix[2],2.4,u);mirL(P,MIR_FX.voix[3],1,u);ctx.restore()}continue}
+        VS.eclatNet(x,y,s*g,ang,b,k);continue}
       let p=(gt-th.tl)/(th.ti-th.tl);if(th.done&&th.res==='hit'){if(gt-th.okT>.05)continue;p=1}p=Math.min(p,1);
       const a0=Math.atan2(ty-o.y,tx-o.x),bx=o.x-Math.cos(a0)*9,by=o.y-Math.sin(a0)*9;ang=a0;x=lerp(bx,tx,ein(p));y=lerp(by,ty,ein(p));
-      if(th.done&&th.res!=='hit'){const Q=mirPlonge(th,o,tx,ty);if(Q.a<=0){WX.shard(th,Q.x,Q.y,Q.ang,o,0);continue}x=Q.x;y=Q.y;ang=Q.ang;WX.shard(th,x,y,ang,o,1);ctx.save();VS.rub(v=>lerp(th.vp[0],x,v),v=>lerp(th.vp[1],y,v*v),0,1,.9,VS.TON.verre,1.2);ctx.restore();VS.lame(x,y,s*.9,ang+Math.PI/2,gt*14,1);continue}
+      if(th.done&&th.res!=='hit'){const Q=mirPlonge(th,o,tx,ty);if(Q.a<=0){WX.shard(th,Q.x,Q.y,Q.ang,o,0);continue}x=Q.x;y=Q.y;ang=Q.ang;WX.shard(th,x,y,ang,o,1);ctx.save();VS.rub(v=>lerp(th.vp[0],x,v),v=>lerp(th.vp[1],y,v*v),0,1,.9,VS.TON.verre,1.2);ctx.restore();VS.eclatNet(x,y,s*.9,ang,gt*14,0);continue}
       WX.shard(th,x,y,ang,o,a);ctx.save();VS.rub(v=>lerp(bx,tx,ein(p*v)),v=>lerp(by,ty,ein(p*v)),Math.max(0,1-.5/Math.max(p,.05)*Math.min(1,p*1.8)),1,Math.min(1,p*4),VS.TON.verre,1.9);ctx.restore();
-      VS.lame(x,y,s,ang+Math.PI/2,.2*Math.sin(gt*20),1,'net');ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const L=MIR_FX.lame;mirL([L[2],L[1],L[0]],MIR_FX.voix[2],2.4,s);mirL([L[2],L[1],L[0]],MIR_FX.voix[3],1,s);ctx.restore()}
+      VS.eclatNet(x,y,s,ang,.2*Math.sin(gt*20),1)}
     else if(th.k==='cri')criDraw(th);
     else if(th.k==='cwave')drawEchoFinish(th);
     else if(th.k==='wail'&&gt<th.tl)drawTears(th);

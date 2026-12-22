@@ -210,7 +210,7 @@ function riposte(c,o){const R=RIP[RIPKEY[o.sp]];if(!R)return;const rage=!!o.rage
   const p=typeof R.p==='function'?R.p():R.p;if(p){impactBoss(c,tm,hitM,p);if(rage){apotheose(c,tm,hitM,p);foudreRage(c,tm,hitM,p,o.sp==='glas')}}}
 /* ---------- rages de la Sans-Fond (refonte du 1er décembre 2026, maquette c2-grands-sorts-fx SC.p4 pour le Gouffre) ---------- */
 /* cloche de bronze (maquette) */
-function bronze(c,x,y,s,rot,a,vif){if(a<=0)return;NV.bronze(c,x,y,s,rot,a,vif)}
+function bronze(c,x,y,s,rot,a,vif,an){if(a<=0)return;NV.bronze(c,x,y,s,rot,a,vif,an)}
 function planche(c,x,y,a,L){NV.planche(c,x,y,a,L)}
 /* la gueule ouverte du Gouffre : la gueule verticale de la Sans-Fond, distendue (41-sans-fond.js) */
 function gueule(c,t,r,a,jour){if(a<=0||r<3)return;SF.gouffre(c,t,r,a,IM_(),jour)}
@@ -238,7 +238,7 @@ function crache(c,t,tl,ti,av,i,big,rt_){let CR=null;const M_=IM_(),taille=big?5.
  /* l'eau du fond s'éclaire derrière la cloche qui remonte : la lumière grandit dans la gueule jusqu'au crachat */
  if(CR){const{k,sz,tr}=CR;bronze(c,M_[0]+tr,M_[1]+lp(10,4,k),sz,Math.sin(rt_*8)*.2,lp(.35,1,k*1.5),k*1.4)}
  if(vol>=0&&vol<1){const k=cl(vol),x=lp(M_[0],IMP.x,k),y=lp(M_[1],IMP.y,k*k)-Math.sin(Math.PI*k)*60,sz=lp(taille*.7,taille,k)*(big?.6:1);
-  NV.bave(c,u=>[lp(M_[0],IMP.x,u),lp(M_[1],IMP.y,u*u)-Math.sin(Math.PI*u)*60],k,13*sz);bronze(c,x,y,sz,k*(big?2.2:7),1,1)}
+  NV.bave(c,u=>[lp(M_[0],IMP.x,u),lp(M_[1],IMP.y,u*u)-Math.sin(Math.PI*u)*60],k,13*sz);bronze(c,x,y,sz,k*(big?2.2:7),1,1,Math.atan2(2*k*(IMP.y-M_[1])-Math.PI*Math.cos(Math.PI*k)*60,IMP.x-M_[0]))}
  const e=(t-ti)/.6;if(e>0&&e<1){sparks(c,IMP.x,IMP.y,e,big?40:18,big?330:120,'#eafff8',3);ring(c,HXM(),G+4,e*(big?760:200),e*(big?150:44),`rgba(190,250,236,${1-e})`,(big?14:7)*(1-e)+1)}}
 /* Pluie de cloches : la ronde autour d'elle (n cloches) ; pos(i,n,t) = place de la cloche i dans la ronde */
 const rondePos=(i,n,t,v=1)=>{const a=i/n*TAU+t*1.1*v;return[MED.x+Math.cos(a)*175,MED.y+10+Math.sin(a)*62,Math.sin(a)]};
