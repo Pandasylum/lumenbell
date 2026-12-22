@@ -1,4 +1,5 @@
-/* Vharos, du Doyen au Roi Spectral. Il regarde à gauche, origine au sol entre les pieds. Même visage à tous les stades ; l'Umbryn entre par l'oreille et gagne du terrain.
+/* Vharos, du Doyen au Roi Spectral. Il regarde à gauche, origine au sol entre les pieds. Même visage à tous les stades.
+   Règle de Kevin (22 déc.) : rien n'entre en lui. Il cède à l'Umbryn, la transformation est voulue : elle part du cœur et monte, et c'est lui qui ouvre son armure.
    doyen : P1. roi(ouv) : P2, ouv 0 armure close, 1 armure ouverte (tout ce qui est entre les deux se joue aussi, pour la scène). */
 const VH=(()=>{const {fis,accroc,T,P,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,chaine,lanterne,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,ruban,chaineT}=K6;
 const Q={};
@@ -19,13 +20,13 @@ const tete=st=>cale(110,110,56,86,c=>{
     const r=rn(31);for(let i=0;i<7;i++){c.fillStyle=T('peau',.22,.4);c.beginPath();c.ellipse(-4+r()*20,-60+r()*12,1+r()*1.6,.8+r(),r(),0,TAU);c.fill()}}});
   /* nez busqué */poly(c,[[-19.5,-39],[-14,-34],[-14.5,-22],[-18.500,-18.500],[-24,-17.500],[-26.500,-22]],T('peau',st>1?.4:.6));poly(c,[[-19.5,-39],[-17,-35],[-20.500,-24],[-26.500,-22],[-24.500,-28.500]],T('peau',st>1?.8:.96));brise(c,[[-24.500,-17.800],[-19.500,-18.200],[-15,-21]],T('peau',.02,.85),1.3);
   /* bouche serrée */ligne(c,[[-18.5,-13.8],[-12,-13],[-6,-10]],T('peau',.02),1.3);
-  /* oreille : la porte d'entrée */c.fillStyle=T('peau',.5);c.beginPath();c.ellipse(9,-33,4.4,7.2,-.2,0,TAU);c.fill();c.strokeStyle=T('peau',.86);c.lineWidth=1.3;c.beginPath();c.ellipse(9,-33,4,6.8,-.2,2.4,5.4);c.stroke();c.fillStyle=T('ombre',.02);c.beginPath();c.ellipse(9.3,-32.600,2.300,4.300,-.2,0,TAU);c.fill();
-  if(st<2)veines(c,st?[[[9,-30],[4,-23],[6,-15],[1,-8]],[[5,-22],[-2,-19],[-4,-14]],[[10,-38],[7,-46],[10,-54]],[[7,-45],[0,-49],[-3,-56]],[[11,-29],[13,-18],[10,-8]]]:[[[9,-29],[7,-22],[9,-14],[6,-6]],[[8,-20],[3,-15]],[[10,-37],[9,-43],[12,-49]]],st?1.8:1.3);
+  /* oreille */c.fillStyle=T('peau',.5);c.beginPath();c.ellipse(9,-33,4.4,7.2,-.2,0,TAU);c.fill();c.strokeStyle=T('peau',.86);c.lineWidth=1.3;c.beginPath();c.ellipse(9,-33,4,6.8,-.2,2.4,5.4);c.stroke();c.fillStyle=T('peau',.14);c.beginPath();c.ellipse(9.3,-32.600,1.800,3.900,-.2,0,TAU);c.fill();
+  if(st===1)veines(c,[[[12,8],[10,-2],[4,-9],[3,-17]],[[4,-9],[-3,-13],[-5,-19]],[[16,4],[17,-10],[14,-20],[17,-28]],[[14,-19],[8,-23],[6,-29]]],1.7);
   /* sourcil lourd */poly(c,[[-22,-41],[-13,-45],[0,-41],[-2,-37.500],[-12,-40.500],[-20,-37]],T('poil',.42));brise(c,[[-22,-41],[-13,-45],[0,-41]],T('poil',1),1.2);
   /* couronne de cheveux, crâne nu */if(st<2)for(const [L,w,v] of [[[[7,-46],[16,-44],[22,-34],[21,-18]],3.4,.5],[[[4,-42],[12,-47],[20,-44],[25,-30]],2.6,.72],[[[14,-52],[23,-50],[29,-38],[31,-24]],3,.62]])meche(c,L,w,v);
-  if(st===2){/* la moitié mangée : la chair de l'Umbryn a coulé de l'oreille, elle tient le crâne */
-    piece(c,'M4 -65Q18 -69 27 -56Q35 -42 28 -26Q24 -8 12 0Q3 0 4 -8Q-3 -12 0 -20Q-6 -26 -1 -33Q-6 -41 1 -47Q-4 -56 4 -65Z',.36,{r:'ombre',w:3.4,n:5});
-    for(const [x,y,l,a] of [[1,-47,13,2.7],[-1,-33,8,3.3],[0,-20,14,2.900],[3,-60,12,2.900],[4,-8,9,2.500]])tent(c,x+3,y,a,l,2.4,{curl:.8,amp:0,v:.36,mou:0});
+  if(st===2){/* la moitié mangée : la chair de l'Umbryn est montée du cœur, par la gorge */
+    piece(c,'M-10 0Q-3 -7 0 -15Q-5 -21 0 -29Q-4 -37 3 -44Q3 -54 11 -61Q22 -60 28 -49Q34 -38 29 -24Q27 -6 20 8Q4 10 -10 0Z',.36,{r:'ombre',w:3.4,n:5});
+    for(const [x,y,l,a] of [[2,-46,13,-2.500],[0,-31,10,-2.700],[0,-18,14,-2.800],[10,-59,13,-2.300],[-6,-3,10,-2.900]])tent(c,x+3,y,a,l,2.4,{curl:.8,amp:0,v:.36,mou:0});
     for(const L of [[[22,-58],[17,-52],[20,-46]],[[29,-40],[23,-34],[24,-26]],[[10,-14],[14,-10],[12,-3]]]){ligne(c,L,T('ombre',.02),2);ligne(c,L.map(q=>[q[0]-1,q[1]+1]),T('ombre',.75,.8),.9)}}},3);
 /* couronne : la cage d'une lanterne, retournée en pointes de fer */
 const couronne=bl=>cale(80,70,38,60,c=>{const pt=(x,y,h,a,v)=>{c.save();c.translate(x,y);c.rotate(a);piece(c,`M-3.4 4Q-2.6 ${-h*.5} -.6 ${-h}L.9 ${-h}Q3.2 ${-h*.5} 3.6 4Z`,v,{w:1.1,n:3,t:.2,e:.9});c.restore()};
@@ -68,7 +69,7 @@ function manche(c,S,E,H,v,t,far){const o={r:'bure',w:2.6,t:.5,far},q=osP(S,E,11,
   piece(c,`M${top[0]} ${top[1]}Q${H[0]} ${H[1]} ${lp(H[0],b[0],.5)} ${lp(H[1],b[1],.5)}L${b[0]} ${b[1]}Q${lp(p[0],b[0],.4)} ${b[1]+2} ${p[0]} ${p[1]}Z`,v-.12,{...o,w:2});{const e=`M${E[0]-11.500} ${E[1]}Q${E[0]-11.500} ${E[1]-11.500} ${E[0]} ${E[1]-11.500}Q${E[0]+11.500} ${E[1]-11.500} ${E[0]+11.500} ${E[1]}Q${E[0]+11.500} ${E[1]+11.500} ${E[0]} ${E[1]+11.500}Q${E[0]-11.500} ${E[1]+11.500} ${E[0]-11.500} ${E[1]}Z`;piece(c,e,v-.02,{...o,t:0})}piece(c,z.d,v+.03,o);
   c.fillStyle=T('ombre',.06);c.beginPath();c.ellipse(H[0],H[1],4.500,9.500,a,0,TAU);c.fill();galon(c,[z.at(1,-10.500*g),z.at(1.05,0),[lp(H[0],b[0],.6),lp(H[1],b[1],.6)],b],1.700,far?.34:.5)}
 function doyen(c,x,y,t,o){o=o||{};const s=o.s||1.12,b=Math.sin(t*1.3)*1.300,ba=.6+.4*Math.pow(.5+.5*Math.sin(t*2.4),2),lt=o.lant==null?ba:o.lant*ba;c.save();c.translate(x,y);c.scale(s,s);
-  const ec=o.ecoute==null?ez(cl(1.6*Math.sin(t*.42)+.7)):o.ecoute;
+  const ec=o.ecoute||0;
   /* bras lointain : la lanterne, tenue devant lui */
   const H=o.h2||[-58+Math.sin(t*.8)*1.500,-98+b],E=coude([-14,-108],H,30,34,-1);
   pose(c,Q.dRobe,0,0,0,1,1+.004*b);
@@ -78,8 +79,8 @@ function doyen(c,x,y,t,o){o=o||{};const s=o.s||1.12,b=Math.sin(t*1.3)*1.300,ba=.
   /* tête penchée vers la porte ou vers ce qu'il entend */const tx=-17,ty=-121+b,ra=-.05+.1*ec+.025*Math.sin(t*.7);c.save();c.translate(tx,ty);c.rotate(ra);c.scale(.8,.8);visage(c,t,{st:0,mu:0,lum:o.lum||0,clos:o.clos!=null?o.clos:ec*.75});c.restore();
   if(lt>.1&&!o.sansL){c.save();c.globalCompositeOperation='screen';lueur(c,-44,-128,34,.22*lt);c.restore()}
   /* bras proche : la main vient en coupe derrière l'oreille */
-  const ox=tx+8*.8,oy=ty-31*.8,h=[lp(24,ox+15,ec),lp(-84+b,oy+8,ec)],e=coude([24,-110+b],h,32,34,ec>.5?-1:-1);
-  manche(c,[24,-110+b],[e[0],e[1]],h,.5,t+2,0);main(c,h[0],h[1],lp(2.9,-1.95,ec),lp(1,1,ec),{v:.62,k:.62,f:lp(.5,.3,ec),e:.15,t});
+  const ox=tx+8*.8,oy=ty-31*.8,h=o.h||[lp(6+Math.sin(t*.8)*1.200,ox+15,ec),lp(-97+b,oy+8,ec)],e=coude([24,-110+b],h,32,34,ec>.5?-1:-1);
+  manche(c,[24,-110+b],[e[0],e[1]],h,.5,t+2,0);main(c,h[0],h[1],lp(-2.850,-1.95,ec),1,{v:.62,k:.62,f:lp(.5,.3,ec),e:.15,t});
   c.restore()}
 
 /* ---------- fin : tout est tombé, un vieil homme à genoux ---------- */
@@ -141,9 +142,9 @@ function roi(c,x,y,t,o){o=o||{};const k=o.ouv||0,s=o.s||1,fl=(o.vol==null?1:o.vo
   /* tentacules du dos */if(k>.05)for(const [a,l,w,cu,ph,bx,by] of [[-.75,170,11,1.500,0,30,-222],[-.25,190,12,-1.400,1.400,34,-206],[.25,160,10.500,1.500,2.800,32,-190],[-1.150,140,9.5,-1.300,4,22,-236]])tent(c,bx,by,a,l*ez(k),w*(.4+.6*k),{t,curl:cu,amp:.45,ph,v:.36,suc:cu>0?1:-1,n:22,lueS:.4*k});
   pose(c,Q.colH,0,b*.8-3*k);
   pose(c,Q.pied,9,-46,.12+.05*Math.sin(t*1.1));pose(c,Q.pied,-12,-40,-.06+.05*Math.sin(t*1.1+1));pose(c,Q.bassin,0,0,.012*Math.sin(t*.9));
-  /* bras lointain, tendu : il commande */
+  /* bras lointain, tendu : il commande */const brasL=()=>{
   const S2=[-50-8*k,-232+b],H2=o.h2||[lp(-128,-172,k)+Math.sin(t*.7)*4,lp(-226,-190,k)+Math.sin(t*.95-.6)*6],E2=coude(S2,H2,46*al,48*al,o.pli2||-1);
-  os(c,Q.osA2,S2,E2);{const a=Math.atan2(H2[1]-E2[1],H2[0]-E2[0]);main(c,H2[0],H2[1],a+(o.a2==null?.12:o.a2),1,{v:.5,m:k>.5?'acier':'peau',k:1.150+.3*k,L:1.150+.45*k,G:5+8*k,f:o.f2==null?.34:o.f2,e:.75,t});if(k>.15)for(let i=0;i<3;i++)tent(c,H2[0]-4,H2[1]+4,1.300+i*.4,(26+i*12)*k,3.400,{t,curl:i%2?1.400:-1.300,ph:i*2,amp:.6,v:.34,n:12})}os(c,Q.osB2,E2,H2);
+  os(c,Q.osA2,S2,E2);{const a=Math.atan2(H2[1]-E2[1],H2[0]-E2[0]);main(c,H2[0],H2[1],a+(o.a2==null?.12:o.a2),1,{v:.5,m:k>.5?'acier':'peau',k:1.150+.3*k,L:1.150+.45*k,G:5+8*k,f:o.f2==null?.34:o.f2,e:.75,t});if(k>.15)for(let i=0;i<3;i++)tent(c,H2[0]-4,H2[1]+4,1.300+i*.4,(26+i*12)*k,3.400,{t,curl:i%2?1.400:-1.300,ph:i*2,amp:.6,v:.34,n:12})}os(c,Q.osB2,E2,H2)};if(!o.dev)brasL();
   pose(c,Q.ep2,-52-10*k,-236+b,-.22-.2*k);
   /* poitrine */
   if(k>0){const g=c.createRadialGradient(0,-200+b,4,0,-200+b,60);g.addColorStop(0,T('lum',.35+.25*Math.sin(t*2.4)*k));g.addColorStop(.45,T('lum',.12));g.addColorStop(1,T('ombre',.03));c.fillStyle=g;c.beginPath();c.moveTo(-34*k-6,-246+b);c.lineTo(34*k+6,-246+b);c.lineTo(28*k+6,-150+b);c.lineTo(-26*k-6,-150+b);c.fill();
@@ -152,7 +153,7 @@ function roi(c,x,y,t,o){o=o||{};const k=o.ouv||0,s=o.s||1,fl=(o.vol==null?1:o.vo
   const ec=k*(1+.06*Math.sin(t*1.250));pose(c,Q.cg,-20*ec,b+3*ec,-.13*ec);pose(c,Q.cd,20*ec,b+3*ec,.13*ec);
   if(k<.4){/* la couture luit à chaque souffle */const g=(.35+.65*tic(t,2.500,0,2.500))*(1-k*2.500);c.save();c.globalAlpha=Math.max(0,g);c.translate(0,b);brise(c,DENTS,T('lum',.3,.5),4.500);brise(c,DENTS,T('lum',.66),1.600);c.restore()}
   if(k>.1)TP.forEach(([X,Y,a,l,w,cu,ph],i)=>{const m=ez(cl(k*1.700-.1*i));if(m>.02)tent(c,X,Y+b,a,l*m,w*(.45+.55*m),{t,curl:cu,amp:.42,ph,suc:cu>0?1:-1,v:.46,n:20,lueS:.5*k})});
-  pose(c,Q.gorg,0,b);
+  if(o.dev)brasL();pose(c,Q.gorg,0,b);
   c.save();c.translate(-10-4*k+Math.sin(t*.5)*1.500,-243+b*1.200);c.rotate(-.04+.03*Math.sin(t*.8)-.1*tic(t,7.3,3,.7)*(1-k)+(o.ra||0));c.scale(1.120,1.120);visage(c,t,{st:k>.55?2:1,mu:lp(.3,1,k),lum:o.yeux==null?1:o.yeux,cour:1,oe:cl(k*3-2),lb:1+.25*k,clos:0,bl:o.bl});c.restore();
   /* bras proche : la chaîne au poing, l'anneau au nom effacé au bout */
   const S=[50+8*k,-230+b],H=o.h||[lp(66,92,k)+Math.sin(t*.6)*2,lp(-146,-106,k)+Math.sin(t*.95)*3],E=coude(S,H,46*al,48*al,o.pli||-1),a=Math.atan2(H[1]-E[1],H[0]-E[0]);os(c,Q.osA,S,E);
@@ -165,7 +166,10 @@ function roi(c,x,y,t,o){o=o||{};const k=o.ouv||0,s=o.s||1,fl=(o.vol==null?1:o.vo
   c.translate(0,-py);if(k)pierres(c,t,k,true);
   /* cendre violette qui monte */const r=rn(29);for(let i=0;i<18;i++){const X=(r()-.5)*190,u=(t*(.12+r()*.16)+r())%1,z=.8+r()*1.700;c.fillStyle=T('lum',.4+.4*r(),Math.sin(Math.PI*u)*(.35+.5*k));c.fillRect(X+Math.sin(t+i)*8,-u*260,z,z*1.600)}
   c.restore()}
+/* il ouvre lui-même son armure ; u de 0 à 1 : les mains viennent à la couture, tirent, puis les bras s'écartent, tête renversée */
+function ouvre(c,x,y,t,u,o){const a=ez(u/.22),k=ez((u-.26)/.5),z=ez((u-.76)/.2),tr=u>.24&&u<.78?Math.sin(t*46)*1.300:0,g=(n,m,q)=>[lp(lp(n[0],m[0],a),q[0],z),lp(lp(n[1],m[1],a),q[1],z)];
+  if(u<=0||u>=1)return roi(c,x,y,t,{...o,ouv:u<=0?0:1});roi(c,x+tr,y,t,{...o,ouv:k,dev:z<.6,h2:g([-128,-226],[-6-30*k,-212+6*k],[-172,-190]),h:g([66,-146],[8+32*k,-200+6*k],[92,-106]),a2:lp(.12,.5,a*(1-z)),f2:lp(.34,.9,a*(1-z)),sansC:u>.05&&u<.9,ra:.22*k*(1-z)+.02,pli2:-1})}
 /* anneau du Lié : fer lourd, nom martelé */
 function anneau(c,x,y,q,a){c.save();c.translate(x,y);c.rotate(a||0);c.scale(1,.62);for(const [w,v,d] of [[q*.62,.03,0],[q*.44,.4,0],[q*.14,.9,-q*.12]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.arc(0,d,q,0,TAU);c.stroke()}for(let i=0;i<5;i++){const z=.5+i*.36;c.strokeStyle=T('fer',i===2||i===3?.12:.02);c.lineWidth=1.500;c.beginPath();c.moveTo(Math.cos(z)*q*.86,Math.sin(z)*q*.86);c.lineTo(Math.cos(z+.06)*q*1.14,Math.sin(z+.06)*q*1.14);c.stroke()}c.restore()}
 function init(){for(const i of [0,1,2])Q['t'+i]=tete(i);Q.cour=couronne(0);Q.cour1=couronne(1);Q.genou=genou();Q.dRobe=dRobe();Q.dMant=dMant();Q.cg=moitie(-1);Q.cd=moitie(1);Q.bassin=bassin();Q.pied=pied();Q.ep=epaule(0);Q.ep2=epaule(1);Q.colH=colH();Q.gorg=gorg();Q.osA=osA(0);Q.osA2=osA(1);Q.osB=osB(0);Q.osB2=osB(1)}
-return{Q,init,doyen,agenoux,roi,visage,barbe,cape,os,anneau,pierres,meche,manche,LANG}})();
+return{Q,init,ouvre,doyen,agenoux,roi,visage,barbe,cape,os,anneau,pierres,meche,manche,LANG}})();
