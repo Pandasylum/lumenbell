@@ -7,7 +7,7 @@
 - Rendu : décors des trois chapitres en volume et vivants (C1 fait foi), sorts, contres, boss et HUD repris (lots VFX 1 à 9), pauses habitées et temps forts, temps morts des sorts C2-C3.
 - Son : tous les bruitages, voix, cloches et ambiances en enregistrements CC0 (PR 386, 392, 407) ; musiques gardées.
 - Tuto (une leçon : le premier bloquer du C1), Facile / Difficile aux trois chapitres (Difficile = rythme du Normal).
-- Chapitre IV Frostbound : textes et planches validés, rien de codé.
+- Chapitre IV Frostbound : menu et phase I codés, fermé au hub ; restent les phases II et III et les films, un lot chacun.
 
 ## Refonte graphique (ordre de Kevin, 21 déc.)
 Méthode et contrôles : `docs/decisions/2026-12-21-refonte-da.md`. Fait et fusionné le 22 déc. 2026 (PR 452 à 471) : Veilleur, boss, sorts et contres, fonds, cinématiques, hub, menus, boutons et textes des chapitres I à III. Reste : le C4, codé directement à ce niveau.

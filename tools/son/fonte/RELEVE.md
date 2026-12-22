@@ -251,3 +251,37 @@ cent = centroïde spectral (Hz), hf = part au-dessus de 5 kHz, ton = pureté ton
 | villageois-tombe | coup | villFall | 0.45 | -22.6 | -31.8 | -7.9 | 714 | 0.00 | 0.76 | 0.27 |
 | yeux | vie | eyes | 0.30 | -23.7 | -36.5 | -12.6 | 232 | 0.00 | 0.30 | 0.18 |
 
+## ch4 · musique de combat -24.1 LUFS (centroïde 659 Hz)
+
+| son (fichier) | famille | effets | vol. max | fichier LUFS | effectif | écart | cent | hf | ton | queue |
+|---|---|---|---|---|---|---|---|---|---|---|
+| chaine-c1 | coup | chaine | 0.70 | -23.0 | -28.6 | -4.5 | 765 | 0.00 | 0.52 | 1.08 |
+| charge | coup | charge | 0.40 | -20.2 | -30.7 | -6.6 | 238 | 0.00 | 0.70 | 0.13 |
+| chute-siffle | coup | vide | 0.45 | -18.4 | -27.8 | -3.8 | 310 | 0.00 | 0.71 | 0.52 |
+| cloche | cloche | cloche | 1.00 | -20.6 | -23.1 | +1.0 | 372 | 0.00 | 0.84 | 1.37 |
+| clochette | cloche | ting | 1.00 | -20.6 | -23.1 | +1.0 | 3849 | 0.00 | 1.00 | 0.42 |
+| cri | cri | chute | 0.80 | -15.6 | -20.0 | +4.0 | 1194 | 0.00 | 0.86 | 1.29 |
+| cri-rage | cri | rage | 0.80 | -24.0 | -28.4 | -4.3 | 582 | 0.00 | 0.50 | 0.65 |
+| dalle-c4 | evt | dalle | 0.80 | -24.5 | -29.0 | -4.9 | 486 | 0.00 | 0.37 | 1.73 |
+| egares-rage | cri | colere | 0.60 | -17.6 | -24.6 | -0.5 | 284 | 0.00 | 0.48 | 1.13 |
+| epine-lance | coup | lance | 0.50 | -20.3 | -28.9 | -4.8 | 1088 | 0.05 | 0.30 | 0.18 |
+| foudre (foudre-c1) | evt | foudre | 0.90 | -20.6 | -24.0 | +0.1 | 318 | 0.00 | 0.51 | 2.01 |
+| givre-court-c4 | coup | gel | 0.90 | -26.3 | -29.7 | -5.7 | 1892 | 0.09 | 0.19 | 0.41 |
+| glace | coup | bloc | 0.70 | -22.2 | -27.8 | -3.7 | 2593 | 0.24 | 0.23 | 0.03 |
+| glace-dresse-c4 | coup | mur | 1.00 | -28.2 | -30.7 | -6.6 | 387 | 0.01 | 0.50 | 0.82 |
+| glace-lance-c4 | coup | eclat | 0.80 | -25.0 | -29.5 | -5.4 | 2521 | 0.11 | 0.19 | 0.24 |
+| grand-elan | coup | bond | 0.40 | -19.4 | -29.8 | -5.8 | 691 | 0.02 | 0.23 | 0.27 |
+| impact | coup | impact | 0.80 | -26.8 | -31.2 | -7.1 | 155 | 0.00 | 0.53 | 0.19 |
+| lancer | coup | annonce | 0.50 | -19.5 | -28.1 | -4.0 | 565 | 0.00 | 0.49 | 0.07 |
+| murmure | vie | murmure | 0.60 | -24.1 | -31.0 | -6.9 | 2584 | 0.15 | 0.12 | 1.24 |
+| neige-roule-c4 | coup | boule, vague | 1.10 | -28.5 | -30.2 | -6.1 | 997 | 0.00 | 0.27 | 0.54 |
+| pages-c4 | vie | pages | 1.20 | -33.0 | -33.9 | -9.8 | 200 | 0.00 | 0.21 | 0.05 |
+| pas-neige-c4 | vie | pasNeige | 0.50 | -27.5 | -36.0 | -11.9 | 1103 | 0.00 | 0.51 | 0.12 |
+| porte-pierre-c4 | evt | porte | 0.90 | -25.6 | -29.0 | -4.9 | 433 | 0.00 | 0.32 | 1.33 |
+| riposte | coup | riposte | 0.70 | -24.0 | -29.6 | -5.5 | 734 | 0.00 | 0.38 | 0.32 |
+| souffle-givre-c4 | coup | souffle | 1.00 | -27.6 | -30.1 | -6.0 | 832 | 0.00 | 0.54 | 0.59 |
+| veilleur-blocage | coup | arret | 0.50 | -20.2 | -28.7 | -4.6 | 390 | 0.01 | 0.47 | 0.19 |
+| veilleur-esquive | coup | elan | 0.35 | -18.8 | -30.5 | -6.4 | 280 | 0.00 | 0.51 | 0.25 |
+| veilleur-touche | coup | touche | 0.80 | -23.6 | -28.1 | -4.0 | 304 | 0.00 | 0.42 | 0.10 |
+| verre-brise-c23 | evt | lanterne | 0.80 | -22.0 | -26.4 | -2.3 | 2919 | 0.08 | 0.39 | 0.21 |
+

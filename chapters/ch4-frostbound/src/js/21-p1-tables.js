@@ -1,0 +1,32 @@
+/* ---------- phase I, les Frères de givre : toutes les places (unités) et toutes les durées (s) ----------
+   Décisions docs/decisions/2026-12-21-c4-p1-gameplay.md et -c4-p1-planche-gameplay.md ; planche docs/planches/c4-p1-da.html. Le Veilleur marche sans s'arrêter, la terrasse défile. */
+const VX=250,VY=410,BY=392;   /* Veilleur (x du Chapitre I), son rang, le rang des Frères contre la rambarde */
+const P1T={
+  v:56,                                                    /* vitesse de marche : la même partout, rages et difficultés comprises */
+  pause:.9,vide:1.4,passe:12,                              /* d'un contre au sort suivant ; du dernier impact au contre ; place du Frère quand il est dépassé */
+  contre:{avant:96,vol:.16},                               /* le contre part à cette distance du Frère ; vol de l'élan */
+  annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:1.1,flot:1.5,roule:3.2,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
+  ecart:{def:1.3,tenir:1.5,rappel:2.2},                    /* entre deux impacts ; avant un geste tenu ; autour d'un rappel */
+  recul:[40,.55],                                          /* un coup reçu : glissade (unités, s) */
+  saut:{h:64,grand:1.95,cote:32},
+  mur:{dx:46,bond:[74,.6]},
+  breche:{w:94,avant:190,rive:10,bond:.52,retour:200,chute:{noir:[.65,.45],revient:1.2,clair:[1.55,.5]}},
+  lecon:{on:{easy:true,normal:true,hard:false},dx:74,leve:1,arret:2.3,frein:.9,part:.45},
+  frere:{pas:220,court:95,marge:1250},                     /* écart mini entre deux Frères, vitesse d'un Frère qui se replace, distance où le suivant est posé */
+  genou:{apres:.12,duree:.75,leve:.8},                     /* un Frère battu : il tombe à genoux après le contre ; il se relève pour un rappel ou le chœur */
+  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:2.3,normal:2,hard:1.5},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
+  r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.5],['lance',6.7],9.6],[['lance',11],['gel',12.2],15.1],[['gel',17.6],['lance',18.8],21.7]]},
+  ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6},   /* premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
+  fin:{frein:1.8,duree:2.6,tire:-.2,ouvre:[.7,2.8],carte:6.4},
+  entree:{duree:12,main:9,marche:5,titre:18.2,x:[440,528,700,790,970]}};
+/* Sorts. g : geste du joueur (saut, cote, tenir, lacher), le même bouton pour tous. Les capitales sont les variantes ; G et D sont le rappel, lancé de derrière (Difficile). */
+/* Bruits d'un sort : [son, repère (t0 premier signe, th impact), écart (s)]. Chacun dure le temps de son image. */
+const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages','th',-.45]],boule:[['boule','th',-3.2],['boule','th',-1.6]],mur:[['mur','t0',0]],souffle:[['souffle','th',0]],bloc:[['bloc','th',0]],vague:[['vague','th',-1.15]],
+  dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',5.2],['murmure','t0',9.4]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
+const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
+  G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
+/* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */
+const RANGS={
+  easy:['g','|l','b','|p','|lg','mp','bl'],
+  normal:['g','|lg','bl','|pg','Lge','|Blg','mPl','|bpg','Lge'],
+  hard:['gl','|lg','bGl','Lge','|pGl','Blg','mPDl','lGp','|bDg','mPl','LgeD','BlG']};

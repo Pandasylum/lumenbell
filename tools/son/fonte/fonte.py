@@ -51,9 +51,9 @@ K_MAX = 3  # dB : l'intensité pleine bande (casque) ne dépasse jamais la cible
 BRILLANT = 4000  # centroïde (Hz) au-delà duquel le passe-bas descend encore (× 0,7)
 
 R = [(r'^(cri|voix-|chef-(hurle|rugit|arrache|appel)|souche-rugit|cerf-brame|egares-rage|ancien-rage|phare-rage|sansfond-rage|corne|creature)', 'cri'),
-     (r'^(explosion|embrasement|bombe|foudre|tonnerre|pont-brise|plongeon|glas|grosse-cloche|gerbe$|souche-(jaillit|fend)|fusion|transformation|bouclier-brise|verre-brise|grondement|sourd-profond|impact-lourd|fracas|contre-onde|haut-fait|cascade-cloches)', 'evt'),
+     (r'^(explosion|embrasement|bombe|foudre|tonnerre|pont-brise|plongeon|glas|grosse-cloche|gerbe$|souche-(jaillit|fend)|fusion|transformation|bouclier-brise|verre-brise|grondement|sourd-profond|impact-lourd|fracas|dalle|porte-pierre|contre-onde|haut-fait|cascade-cloches)', 'evt'),
      (r'^(cloche|clochette|carillon|victoire|tintement|anneau|renvoi-dore)', 'cloche'),
-     (r'^(pas(?!-colosse)|egares-(grogne|gemissent|rales|soupirent)|masse-grogne|murmure|braises|bougie|etincelle|scintille|etoiles|graine|essaim|endormi|racines$|lanterne|cerf-souffle|bois-craque|souche-craque|yeux|lampe|flamme-baisse|bateaux|cale$|maree|trappe|tour-lumiere|livre|gerbe-pose)', 'vie'),
+     (r'^(pas(?!-colosse)|egares-(grogne|gemissent|rales|soupirent)|masse-grogne|murmure|braises|bougie|etincelle|scintille|etoiles|graine|essaim|endormi|racines$|lanterne|cerf-souffle|bois-craque|souche-craque|yeux|lampe|flamme-baisse|bateaux|cale$|maree|trappe|tour-lumiere|livre|gerbe-pose|pas-neige|pages)', 'vie'),
      (r'^(ambiance|foret-vent|vent-froid|matin|bourdon|hub:)', 'boucle')]
 
 
