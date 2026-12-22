@@ -31,6 +31,7 @@ const nu=s=>s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/(
 const js=d=>fs.existsSync(d)?fs.readdirSync(d).filter(f=>f.endsWith('.js')).map(f=>({f,s:nu(lis(path.join(d,f)))})):[];
 const COMMUN=js(path.join(ROOT,'shared/js'));
 const lignes=L=>{const M=new Map();for(const {f,s} of L)for(const l of s.split('\n')){const t=l.trim();if(t.length>=90&&/[=(]/.test(t))M.has(t)||M.set(t,f)}return M};
+const MODELE=lignes(js(path.join(ROOT,'tools/modele-chapitre/src/js')));   // ligne du modèle : commune à tous les chapitres qui en naissent, pas une copie
 function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(path.join(dir,'src/js')),tout=src.map(x=>x.s).join('\n'),dit=(k,v,m)=>{E[k]={v,m}};
   for(const f of FICHIERS)if(!fs.existsSync(path.join(dir,f)))dit('fichier '+f,1,'absent');
   if(!/^@shared$/m.test(lis(path.join(dir,'src/parts.txt'))))dit('@shared',1,'le commun de la série n\'est pas assemblé');
@@ -38,7 +39,7 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.'+k+'\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
   /* recopié : même ligne longue que dans shared/, ou trois lignes d'un chapitre précédent */
   const refs=[['shared',lignes(COMMUN)],...autres.filter(a=>path.basename(a)<nom).map(a=>[path.basename(a).slice(0,3),lignes(js(path.join(a,'src/js')))])];
-  for(const {f,s} of src)for(const [d,M] of refs){const vu={};for(const l of new Set(s.split('\n').map(l=>l.trim())))if(M.has(l))vu[M.get(l)]=(vu[M.get(l)]||0)+1;
+  for(const {f,s} of src)for(const [d,M] of refs){const vu={};for(const l of new Set(s.split('\n').map(l=>l.trim())))if(M.has(l)&&(d==='shared'||!MODELE.has(l)))vu[M.get(l)]=(vu[M.get(l)]||0)+1;
     for(const [g,n] of Object.entries(vu))if(n>=(d==='shared'?1:3))dit(`copie ${f} = ${d}/${g}`,n,n+' ligne(s) recopiée(s) : à prendre dans shared/')}
   for(const {f,s} of src){const n=(r)=>(s.match(r)||[]).length;
     const v=n(/\b(?:function\s+|const\s+|let\s+)\w*(?:[vV]ortex|noyau)\w*\s*[=(]/g);if(v)dit('vortex '+f,v,'vortex dessiné dans le chapitre : une seule mécanique, à prendre dans shared/');

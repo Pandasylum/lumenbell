@@ -3131,7 +3131,7 @@ function noyauDessus(c,m,x,y,r,cr,seed){if(!(r>1))return;const t=NOY.t[m]||NOY.t
   c.restore()}
 const CHARGE_T={n:16,bas:10,etale:.62,trajet:.36,tour:5.2,fin:.45};   
 function charge(c,t,o){const Z=CHARGE_T,{t0,tp,tr,C,src,seed}=o,mat=o.mat||'dust',R=o.R||15;if(t<t0||t>tr+Z.fin)return;if(t>=tr){if(o.eclate)o.eclate(c,t-tr);return}
-  const cl=x=>x<0?0:x>1?1:x,ez=u=>{u=cl(u);return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2},lp=(a,b,u)=>a+(b-a)*u,N=LB.lowMem?Z.bas:Z.n,pl=t>=tp,X=C[0]+(pl?Math.sin(t*70)*2:0),Y=C[1]+(pl?Math.cos(t*83)*1.6:0),r=R*(.25+.75*ez((t-t0)/(tp-t0)));
+  const cl=x=>x<0?0:x>1?1:x,ez=u=>{u=cl(u);return u<.5?(2*u*u):1-Math.pow(-2*u+2,2)/2},lp=(a,b,u)=>a+(b-a)*u,N=LB.lowMem?Z.bas:Z.n,pl=t>=tp,X=C[0]+(pl?Math.sin(t*70)*2:0),Y=C[1]+(pl?Math.cos(t*83)*1.6:0),r=R*(.25+.75*ez((t-t0)/(tp-t0)));
   const el=devant=>{const z=rndS(seed+5);for(let i=0;i<N;i++){const a0=z()*TAU,h=z(),w=z(),b=t0+(tp-t0)*(.02+Z.etale*i/N),u=cl((t-b)/((tp-t0)*Z.trajet));if(u<=0)continue;
     const e=u*u*(3-2*u),s=src(i,h,w),Rd=(70+40*h)*(1-e)+r*.82,an=a0+t*Z.tour+(1-e)*2.4,m=cl(u*2.2);if((Math.sin(an)>0)!==devant)continue;
     if(o.sillage&&m>=1&&e<.97)LB.fx.virgule(c,X,Y,Rd,Rd*.8,an-.9,an,2.6*(1-e)+.8,o.sillage);o.puce(c,lp(s[0],X+Math.cos(an)*Rd,ez(m)),lp(s[1],Y+Math.sin(an)*Rd*.8,ez(m)),an+1.6,.3+.2*w)}};
