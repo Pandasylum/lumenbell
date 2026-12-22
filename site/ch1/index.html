@@ -551,7 +551,7 @@ LB.hero={
     return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}
-    if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.feats)LB.feats.denied()}   
+    if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.tuto)LB.tuto.note('tot');if(LB.feats)LB.feats.denied()}   
     return false},
   release(p){p.held=false},
   step(p,dt,o){o=o||{};const g=o.gesture||p.g||'block',H=LB.HERO_T[g],c=LB.hero.dur(g),hold=g==='hold',held=hold&&(o.held!==undefined?o.held:p.held);let ev='';
@@ -565,6 +565,7 @@ LB.hero={
   stops(p,o){o=typeof o==='number'?{win:o}:(o||{});const c=LB.hero.dur(p.g),win=o.win!=null?o.win:c.act,gr=o.grace!=null?o.grace:c.grace+(o.graceAdd||0);
     return(p.s==='act'&&p.t<=win+.002)||(p.s==='recover'&&p.rk==='act'&&p.t<gr)},
   stopped(p,held){p.s='ready';p.t=0;const g=held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block';if(LB.tuto)LB.tuto.note(g);if(LB.feats)LB.feats.gesture(g)},
+  saute(){if(LB.tuto)LB.tuto.note('jump')},
   judgeRelease(d,dk){const R=LB.HERO_T.release;return d<R.min?'short':d>R.fatigue[dk]?'late':'ok'},
   perfect(p,now){return p.s==='act'&&(now!=null?now-p.at:p.t)<=LB.hero.dur(p.g).perf},
   hurt(p,gap,o){o=o||{};const T=LB.HERO_T.hurt,base=o.dur!=null?o.dur:T.base[o.g||p.g||'block'],min=o.min!=null?o.min:T.min,mg=o.margin!=null?o.margin:T.margin;
@@ -2367,11 +2368,11 @@ LB.parfait=(()=>{
   function rompre(){const n=now();H.forEach((h,i)=>{if(h.m!=='garde')return;const p=place(i,H.length);h.m='chute';h.x=p[0];h.y=p[1];h.t=n})}
   function arret(x,y,sol,parfait,serie){if(!(T.k>0))return;
     if(!parfait){rompre();return}
-    const C=T.choc,G=T.ting;F.push({x,y,t:now(),seed:Math.random()*1e4|0});if(O.stop)O.stop(C.stop);if(O.choc)O.choc(C.sec);cam(C.cam);
+    if(LB.tuto&&!O.scene)LB.tuto.note('parfait');const C=T.choc,G=T.ting;F.push({x,y,t:now(),seed:Math.random()*1e4|0});if(O.stop)O.stop(C.stop);if(O.choc)O.choc(C.sec);cam(C.cam);
     if(serie){H.push({px:x,py:y,gy:sol,t:now(),m:'garde'});son('ting',G.vol,G.gamme[Math.min(H.filter(h=>h.m==='garde').length,G.gamme.length)-1])}
     else son('ting',G.rompu,1)}
-  function contre(crit){if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
-    if(crit&&LB.feats&&LB.feats.crit)LB.feats.crit();
+  function contre(crit){if(LB.tuto&&!O.scene)LB.tuto.note('riposte');if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
+    if(crit&&!O.scene&&LB.feats&&LB.feats.crit)LB.feats.crit();
     if(!crit||!O.cible){rompre();return}
     const n=now(),c=O.cible();g.forEach((h,i)=>{const p=place(H.indexOf(h),H.length);h.m='file';h.x=p[0];h.y=p[1];h.t=n+i*T.crit.ecart;h.c=c});
     hudAt=n+T.crit.vol+(g.length-1)*T.crit.ecart+.5}
@@ -2403,95 +2404,41 @@ LB.parfait=(()=>{
   return{T,init:o=>{O=o||{}},arret,fin:rompre,contre,draw,
     reset(){H.length=F.length=0;ST=null;hudAt=0;hudArgs=null},
     hud(n,max,m){hudArgs=[n,max,m];return hudAt&&now()<hudAt?Math.min(max,n+1):n}}})();
-LB.TUTO_T={ids:['block','dodge','hold','release','still'],ev:'lb-gesture',none:'—',
-  anim:{w:340,h:226,css:272,hx:110,fy:200,xs:350,v:200,orbR:9,oy:70,bodyX:140,holdX:150,holdXs:450,holdLead:.5,glide:.6,fade:.25,loop:2.6,melt:.5,stillR:17,still:{block:.04,dodge:.4,hold:.3,release:.12,still:.25}}};
+LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
+  ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4}};   
 LB.tuto={
   text(id){return{
-    block:[LB._('Block','Bloquer'),LB._("One press, at the exact instant: the blow stops dead.","Un seul appui, à l'instant juste : le coup s'arrête net.")],
-    dodge:[LB._('Dodge','Esquiver'),LB._("One press, at the exact instant: you slip out of its path.","Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire.")],
-    hold:[LB._('Hold','Tenir'),LB._("Keep pressing: your block holds, a dome wraps around you.","Maintiens l'appui : ton blocage tient, un dôme t'enveloppe.")],
-    release:[LB._('Release','Relâcher'),LB._("Hold the press, then let go at the moment of contact: the blow is thrown back.","Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé.")],
-    still:[LB._('Stand still','Rester en place'),LB._("Sometimes dodging is a misjudgment: know when to stand still.","Parfois, l'esquive est une erreur de jugement : sache rester en place.")]
+    block:[LB._("Block","Bloquer"),LB._("The blow stops dead against your light.","Le coup s'arrête net contre ta lumière.")],
+    dodge:[LB._("Dodge","Esquiver"),LB._("You slip aside, and the blow lands beside you.","Tu fais un pas de côté, et le coup tombe à côté de toi.")],
+    riposte:[LB._("Strike back","Riposter"),LB._("Stop every blow of a series: your lantern answers.","Arrête tous les coups d'une série : ta lanterne répond.")],
+    parfait:[LB._("The perfect block","Le geste parfait"),LB._("A shard of light stays in the air. A whole series of them, and you strike twice.","Un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
+    tot:[LB._("Too early","Trop tôt"),LB._("Press at nothing and you are left open. If your lantern smokes, wait.","Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends.")],
+    still:[LB._("Stand still","Rester en place"),LB._("Some blows are only decoys: they fade before they reach you.","Certains coups ne sont que des leurres : ils se dissipent devant toi.")],
+    hold:[LB._("Hold","Tenir"),LB._("A dome wraps around you. Held too long, it gives way.","Un dôme t'enveloppe. Tenu trop longtemps, il cède.")],
+    release:[LB._("Release","Relâcher"),LB._("Your light swallows the spell, then throws it back.","Ta lumière avale le sort, puis le renvoie.")],
+    jump:[LB._("Jump","Sauter"),LB._("You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];return[LB._('To unlock','À débloquer'),LB._('Chapter ','Chapitre ')+n]},
+  cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L&&m!=='pad')return L[m]();
+    return{
+      block:LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup."),
+      dodge:LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup."),
+      hold:LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup."),
+      release:LB._("*Hold* A, then *let go* at the moment of contact.","*Maintiens* A, puis *relâche* au moment du contact."),
+      parfait:{pc:LB._("*Click* or press *{t}* at the very last instant.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
+        tel:LB._("*Tap* the screen at the very last instant.","*Touche* l'écran au tout dernier instant."),
+        pad:LB._("Press *A* at the very last instant.","Appuie sur *A* au tout dernier instant.")}[m],
+      jump:{pc:LB._("*Click* or press *{t}* at the edge.","*Clique* ou appuie sur *{t}* arrivé au bord."),
+        tel:LB._("*Tap* the screen at the edge.","*Touche* l'écran arrivé au bord."),
+        pad:LB._("Press *A* at the edge.","Appuie sur *A* arrivé au bord.")}[m],
+      tot:LB._("One blow, *one press*.","Un coup, *un appui*."),
+      riposte:LB._("*Nothing to press*: it strikes on its own.","*Aucun appui* : elle part toute seule."),
+      still:LB._("*Do not press.*","*N'appuie pas.*")
+    }[id]},
   seen(){try{const a=JSON.parse(LB.store.get(LB.key('tuto'),'[]'));return Array.isArray(a)?a.filter(x=>LB.TUTO_T.ids.includes(x)):[]}catch(e){return[]}},
   note(id){if(!LB.TUTO_T.ids.includes(id))return;const a=LB.tuto.seen();if(a.includes(id))return;a.push(id);
     LB.store.set(LB.key('tuto'),JSON.stringify(a));
-    try{window.dispatchEvent(new CustomEvent(LB.TUTO_T.ev,{detail:{id}}))}catch(e){}},
-  scene:{
-    block(c,u){const T=LB.TUTO_T.anim,H=LB.HERO_T.block,ti=LB.tuto._ti(),tp=ti-H.perf,a=u>=tp&&u<tp+H.act;
-      LB.drawWatcher(c,T.hx,T.fy,a?'block':'idle',u,{k:Math.min(1,(u-tp)/LB.WATCHER_T.raise)});
-      if(a)LB.drawBlock(c,T.hx,T.fy,u-tp,H.act);
-      if(u<ti+T.fade)LB.tuto._orb(c,T.xs-T.v*Math.min(u,ti),T.fy-T.oy,u<ti?1:1-(u-ti)/T.fade)},
-    dodge(c,u){const T=LB.TUTO_T.anim,H=LB.HERO_T.dodge,ti=(T.xs-T.bodyX)/T.v,tp=ti-H.perf,e=t=>t*t*(3-2*t),w=u-tp,
-        k=w<0?0:w<H.act?e(w/H.act):Math.max(0,1-e((w-H.act)/H.rec));
-      LB.drawWatcher(c,T.hx,T.fy,'dodgeSide',u,{k});
-      LB.tuto._orb(c,T.xs-T.v*u,T.fy-T.oy,1)},
-    hold(c,u){const T=LB.TUTO_T.anim,ti=LB.tuto._tiHold(),tp=ti-T.holdLead,a=u>=tp,R=LB.DOME_FX.r,r=T.orbR,hx=T.holdX;
-      LB.drawWatcher(c,hx,T.fy,a?'hold':'idle',u);
-      if(a)LB.drawDome(c,hx,T.fy,{a:LB.domeAlpha(u-tp)});
-      if(u<ti)LB.tuto._orb(c,T.holdXs-T.v*u,T.fy-T.oy,1);
-      else{const ph=Math.min(1,(u-ti)/T.glide),th0=Math.atan2(-T.oy,Math.sqrt((R+r)*(R+r)-T.oy*T.oy)),th=th0+(-Math.PI*.9-th0)*ph;   
-        if(ph<1)LB.tuto._orb(c,hx+(R+r)*Math.cos(th),T.fy+(R+r)*Math.sin(th),1-Math.max(0,ph-.7)/.3)}}
-    ,
-    release(c,u){const T=LB.TUTO_T.anim,ti=LB.tuto._tiHold(),tp=ti-T.holdLead,R=LB.DOME_FX.r,r=T.orbR,hx=T.holdX,a=u>=tp,rel=u>=ti,q=u-ti,fd=.25;
-      LB.drawWatcher(c,hx,T.fy,a&&!rel?'hold':'idle',u);
-      if(a&&q<fd)LB.drawDome(c,hx,T.fy,{a:rel?1-q/fd:LB.domeAlpha(u-tp)});
-      if(!rel)LB.tuto._orb(c,T.holdXs-T.v*u,T.fy-T.oy,1);
-      else if(q<.6)LB.tuto._orb(c,hx+Math.sqrt((R+r)*(R+r)-T.oy*T.oy)+T.v*1.6*q,T.fy-T.oy,1-q/.6)},
-    still(c,u){const T=LB.TUTO_T.anim,ti=(T.xs-T.bodyX)/T.v,p=Math.max(0,Math.min(1,(u-ti)/T.melt));
-      LB.drawWatcher(c,T.hx,T.fy,'idle',u);
-      if(p<1){const x=T.xs-T.v*Math.min(u,ti);LB.drawOrb(c,x,T.fy-T.oy,T.stillR*(1-p),{real:false,ch:false,t:u,dash:1-p})}}
-  },
-  _tiHold(){const T=LB.TUTO_T.anim,R=LB.DOME_FX.r+T.orbR;return(T.holdXs-T.holdX-Math.sqrt(R*R-T.oy*T.oy))/T.v},   
-  _ti(){const T=LB.TUTO_T.anim;return(T.xs-T.hx-82-34-T.orbR)/T.v},   
-  _orb(c,x,y,al){const R=LB.TUTO_T.anim.orbR;c.save();c.globalAlpha=Math.max(0,al);const g=c.createRadialGradient(x,y,1,x,y,R*2.4);
-    g.addColorStop(0,'rgba(255,244,214,1)');g.addColorStop(.35,'rgba(255,170,90,.9)');g.addColorStop(1,'rgba(255,120,60,0)');
-    c.fillStyle=g;c.beginPath();c.arc(x,y,R*2.4,0,6.283);c.fill();c.restore()},
-  frame(id,c,u){const T=LB.TUTO_T.anim;c.clearRect(0,0,T.w,T.h);c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;
-    c.beginPath();c.moveTo(0,T.fy+1);c.lineTo(T.w,T.fy+1);c.stroke();LB.tuto.scene[id](c,u)},
-  _a:null,   
-  open(id,host){LB.tuto.stop();const T=LB.TUTO_T.anim,cvs=document.createElement('canvas'),d=LB.dpr,k=T.css/T.w;
-    cvs.width=Math.round(T.w*k*d);cvs.height=Math.round(T.h*k*d);cvs.style.width=T.css+'px';cvs.style.height=Math.round(T.h*k)+'px';cvs.setAttribute('aria-hidden','true');
-    host.appendChild(cvs);const c=cvs.getContext('2d'),a=LB.tuto._a={id,cvs,c,raf:0,t0:0,still:false};c.setTransform(k*d,0,0,k*d,0,0);
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){a.still=true;LB.tuto.frame(id,c,LB.tuto._still(id));return}   // image fixe
-    LB.tuto._run()},
-  _still(id){const T=LB.TUTO_T.anim,ti=id==='dodge'||id==='still'?(T.xs-T.bodyX)/T.v:(id==='hold'||id==='release')?LB.tuto._tiHold():LB.tuto._ti();return ti+T.still[id]},
-  _run(){const a=LB.tuto._a,T=LB.TUTO_T.anim;if(!a||a.raf||document.hidden)return;
-    const f=ts=>{if(LB.tuto._a!==a)return;
-      if(!a.cvs.getClientRects().length){LB.tuto.stop();return}   // panneau masqué : on ferme tout
-      if(!a.t0)a.t0=ts;LB.tuto.frame(a.id,a.c,((ts-a.t0)/1000)%T.loop);a.raf=requestAnimationFrame(f)};
-    a.raf=requestAnimationFrame(f)},
-  stop(){const a=LB.tuto._a;if(!a)return;LB.tuto._a=null;if(a.raf)cancelAnimationFrame(a.raf);a.cvs.remove();
-    const li=a.cvs.closest&&a.cvs.closest('li');if(li){const b=li.querySelector('button');if(b)b.setAttribute('aria-expanded','false');li.classList.remove('lbt-open')}},
-  toggle(id,li){const was=LB.tuto._a&&LB.tuto._a.id===id;LB.tuto.stop();if(was)return;
-    li.querySelector('button').setAttribute('aria-expanded','true');li.classList.add('lbt-open');LB.tuto.open(id,li.querySelector('.lbt-anim'))},
-  render(el){const a=LB.tuto.seen(),cur=LB.tuto._a&&LB.tuto._a.cvs.getClientRects().length?LB.tuto._a.id:null;LB.tuto.stop();el.textContent='';
-    for(const id of LB.TUTO_T.ids){const li=document.createElement('li');li.dataset.id=id;
-      if(a.includes(id)){const t=LB.tuto.text(id);
-        if(LB.tuto.scene[id]){
-          const b=document.createElement('button'),h=document.createElement('span'),p=document.createElement('span'),ic=document.createElement('span'),sr=document.createElement('span'),an=document.createElement('div');
-          b.type='button';b.setAttribute('aria-expanded','false');h.className='lbt-h';p.className='lbt-p';h.textContent=t[0];p.textContent=t[1];
-          ic.className='lbt-ic';ic.setAttribute('aria-hidden','true');ic.textContent='▶';
-          sr.className='lbt-sr';sr.textContent=LB._('Watch the animation','Voir l’animation');
-          const tx=document.createElement('span');tx.className='lbt-tx';tx.append(h,p,sr);b.append(tx,ic);an.className='lbt-anim';li.append(b,an);
-          b.addEventListener('click',()=>LB.tuto.toggle(id,li))}
-        else{const h=document.createElement('h3'),p=document.createElement('p');h.textContent=t[0];p.textContent=t[1];li.append(h,p)}}
-      else{li.className='lbt-none';li.setAttribute('aria-hidden','true');li.textContent=LB.TUTO_T.none}   // rien ne se déduit à l'avance
-      el.appendChild(li)}
-    if(cur){const li=el.querySelector('li[data-id="'+cur+'"]');if(li&&li.querySelector('button'))LB.tuto.toggle(cur,li)}},   // la langue change : la scène ouverte reste
-  mount(el){
-    if(!document.getElementById('lbTutoCss')){const s=document.createElement('style');s.id='lbTutoCss';
-      s.textContent='.lbtuto{list-style:none;margin:0;padding:0;display:grid;gap:12px}.lbtuto li{display:grid;gap:2px}'
-        +'.lbtuto h3,.lbtuto .lbt-h{margin:0;font-family:var(--font-display,inherit);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--lantern,#ffd28a)}'
-        +'.lbtuto p,.lbtuto .lbt-p{margin:0;font-size:15px;line-height:1.4;color:var(--fg,#eee)}.lbtuto .lbt-none{color:var(--muted,#888);font-size:18px;line-height:1.4}'
-        +'.lbtuto button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;position:relative;width:100%;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-        +'.lbtuto .lbt-tx{flex:1;display:grid;gap:2px;text-align:left}.lbtuto .lbt-h,.lbtuto .lbt-p{display:block}'
-        +'.lbtuto .lbt-ic{flex:none;font-size:14px;color:var(--lantern,#ffd28a);transition:transform .15s}.lbtuto .lbt-open .lbt-ic{transform:rotate(90deg)}'
-        +'.lbtuto .lbt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
-        +'.lbtuto .lbt-anim canvas{display:block;max-width:100%;height:auto;margin:6px auto 0}';
-      document.head.appendChild(s);
-      document.addEventListener('visibilitychange',()=>{const a=LB.tuto._a;if(!a)return;if(document.hidden){if(a.raf){cancelAnimationFrame(a.raf);a.raf=0}}else if(!a.raf&&!a.still)LB.tuto._run()})}
-    el.classList.add('lbtuto');const r=()=>LB.tuto.render(el);r();window.addEventListener(LB.TUTO_T.ev,r);return r}
+    try{window.dispatchEvent(new CustomEvent(LB.TUTO_T.ev,{detail:{id}}))}catch(e){}}
 };
 LB.FEATS=[
  {id:"k-guard",grp:"k",g:"guard",t:{en:"First Guard",fr:"Première garde"},h:{en:"The blow came. The lantern did not let it through.",fr:"Le coup est venu. La lanterne ne l’a pas laissé passer."}},   // Bloquer un coup.
@@ -3052,7 +2999,6 @@ ${U}.hcard h2{text-shadow:0 2px 0 var(--night)}
 ${U}.hshold{min-height:56px;align-content:center;gap:2px;padding:3px 16px 5px;font-size:17px}${U}.hshold small{font-size:14px;color:var(--fg);opacity:.8}
 ${U}.btn.big{font-size:27px;min-height:66px;padding:4px 54px 6px}
 ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
-${U}#htuto .hsbox{overflow:visible;display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}${U}#htList{overflow-y:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;margin-right:-8px;padding-right:8px}
 @media (orientation:portrait) and (max-width:700px){${U}.ov:not(.menu) .card{padding-inline:22px}${U}.rtab{gap:14px;justify-content:space-between}${U}.rtab b{font-size:21px}}
 @media (max-height:520px) and (orientation:landscape){
  ${U}.wv{inset:3px;clip-path:${W.cut}}
@@ -3394,7 +3340,7 @@ return{NOY,noyau,noyauDessus,rndS,charge}}};
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
   const D=document,COUCHES=['.hsmenu:not([hidden])','#lbSet','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
-  let raf=0,avant={},tenu=null,vu=null,dir='',quand=0;
+  let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};
   const combat=()=>LB.input.bound()&&!couche();
@@ -3402,7 +3348,7 @@ LB.manette=(()=>{
   const choix=()=>[...(couche()||D.body).querySelectorAll('button,input')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
   function montre(e){if(vu&&vu!==e)vu.classList.remove('lb-pad');vu=e;if(!e)return;e.classList.add('lb-pad');D.documentElement.classList.add('kbd');try{e.focus()}catch(x){}}
   const efface=()=>{if(vu)vu.classList.remove('lb-pad');vu=null};
-  D.addEventListener('pointerdown',efface,true);
+  D.addEventListener('pointerdown',()=>{main=false;efface()},true);D.addEventListener('keydown',e=>{if(e.isTrusted)main=false},true);
   function bouge(d){const L=choix(),a=D.activeElement,i=L.indexOf(a);if(!L.length)return;if(i<0){montre(L[0]);return}
     if(a.type==='range'&&(d==='gauche'||d==='droite')){a.value=+a.value+(d==='droite'?T.pas:-T.pas);a.dispatchEvent(new Event('input',{bubbles:true}));montre(a);return}
     const c=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=c(a),
@@ -3419,9 +3365,10 @@ LB.manette=(()=>{
   const echap=()=>{const o={key:'Escape',code:'Escape'};touche('keydown',o,D.activeElement);touche('keyup',o)};
   function lit(now){
     const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean);
-    if(!pads.length){raf=0;lache();avant={};efface();return}
+    if(!pads.length){raf=0;main=false;lache();avant={};efface();return}
     const on={};for(const p of pads){for(const k in B)if(p.buttons[B[k]]&&p.buttons[B[k]].pressed)on[k]=true;
       const [x=0,y=0]=p.axes;if(x<-T.seuil)on.gauche=true;if(x>T.seuil)on.droite=true;if(y<-T.seuil)on.haut=true;if(y>T.seuil)on.bas=true}
+    if(Object.keys(on).length)main=true;
     const neuf=k=>on[k]&&!avant[k];
     if(neuf('a'))appuie();else if(!on.a&&avant.a)lache();
     if(neuf('start'))echap();
@@ -3432,7 +3379,7 @@ LB.manette=(()=>{
   const demarre=()=>{if(!raf)raf=requestAnimationFrame(lit)};
   window.addEventListener('gamepadconnected',demarre);
   const st=D.createElement('style');st.textContent='.lb-pad{outline:2px solid var(--lis,#ffe2be)!important;outline-offset:3px}';(D.head||D.documentElement).appendChild(st);
-  return{T,demarre};
+  return{T,demarre,enMain:()=>main};   
 })();
 LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{sfx:1.62,teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   
 const _=LB._;

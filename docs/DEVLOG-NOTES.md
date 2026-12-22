@@ -402,3 +402,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le jeu pèse un peu moins lourd à installer ; rien ne change à l'écran ni à l'oreille.
 
 - Version PC : un premier LumenBell.exe d’essai pour Windows, en plein écran ou fenêtré.
+- Le Tutoriel est refait : chaque geste se joue dans un décor du jeu, avec la touche ou le doigt qui s'enfonce au bon moment.
+- Les gestes pas encore découverts disent quel chapitre les ouvre ; quatre nouveaux : riposter, le geste parfait, trop tôt, sauter.

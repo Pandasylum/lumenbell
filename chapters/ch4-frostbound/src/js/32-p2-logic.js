@@ -30,7 +30,7 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
 /* ---------- un coup est jugé à son impact ---------- */
-function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
+function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-b.t:99);S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
 function jugeP2(s){const p=S.pl,t=heureP2(s),tenu=S.held&&gt-S.pressT>=LB.HERO_T.release.min;
   for(const b of s.b.slice()){if(finiP2(b))continue;const de=b.t-(b.long||0);

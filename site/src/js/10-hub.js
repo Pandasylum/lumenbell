@@ -17,7 +17,7 @@
    Retour d'un chapitre (?back=N, lien « Chapitres » ou fin du chapitre) : sans écran de démarrage, l'ambiance repart.
    Tours fêtées (lb-hub-lit, liste des chapitres) : à l'arrivée, une tour terminée pas encore fêtée s'allume devant le joueur
    avec sa cloche, puis est marquée fêtée ; une tour déjà fêtée apparaît allumée, sans animation.
-   Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : bloc partagé LB.tuto (shared/js/30-tuto.js).
+   Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js).
    Hauts faits (bouton en haut à gauche, miroir de la roue ; décision docs/decisions/2026-12-14-hauts-faits.md) : carte sous le titre, carillon
    de LB.feats.hall (shared/js/31-feats.js) ; Veille débloquée après HUB_T.feats.vigil s sans rien toucher.
    Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
@@ -37,6 +37,7 @@ const HUB_CH=[
 ];
 if(HUB_ESSAI)HUB_CH.push({n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}});   /* chapitre en chantier : à passer dans la liste à sa sortie */
 const HUB_T={
+  voile:3,                                   // Tutoriel ouvert : le hub, derrière le voile, n'est redessiné qu'une image sur 3
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)
   pad:16,                                    // marge des bords (px)
   hit:56,touch:48,hitPad:6,                  // zone tactile mini d'une tour, des boutons (px, ≥ 48) ; marge de la zone d'une tour au-dessus de sa flèche et sous son pied (px)
@@ -108,9 +109,8 @@ const backN=+params.get(LB.HUB.back)||0;
 /* ---------- état des tours ---------- */
 function endSeen(n){return LB.store.get('lb-ch'+n+'-end','0')==='1'}
 /* rattrapage de l'onglet Tuto (décision du 9 novembre 2026, docs/decisions/2026-11-09-tuto-rattrapage.md) : un chapitre terminé a forcément
-   réussi ces gestes ; ceux qui manquent sont notés (LB.tuto.note, jamais d'entrée retirée). Avant tout rendu de l'onglet. */
-const TUTO_CATCH={1:['block','dodge'],2:['block','dodge','hold','still'],3:['block','release']};
-function tutoCatchUp(){for(const n of Object.keys(TUTO_CATCH))if(endSeen(+n))for(const id of TUTO_CATCH[n])LB.tuto.note(id)}
+   réussi ces gestes ; ceux qui manquent sont notés (LB.tuto.note, jamais d'entrée retirée). Chapitre N terminé : ses entrées et celles d'avant (LB.TUTO_T.ch). Avant tout rendu de l'onglet. */
+function tutoCatchUp(){const fin=Math.max(0,...Object.values(LB.TUTO_T.ch).filter(endSeen));for(const id of LB.TUTO_T.ids)if(LB.TUTO_T.ch[id]<=fin)LB.tuto.note(id)}
 /* ok(n) : la fin du chapitre n compte (sans : toutes les fins mémorisées) */
 function states(ok){const st={};let prev=true;   // prev : la tour précédente est ouverte et terminée
   for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&prev;
@@ -261,8 +261,8 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
   $('hcard').classList.remove('vfx-in');$('hcard').classList.add('vfx-out');$('hub').classList.add('vfx-leave')}
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
-let drawnAt=0,wdAt=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo)return;try{HB.draw()}catch(e){}}
+let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
+function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -356,9 +356,9 @@ function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)go()}});
   b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')stop()});
   b.addEventListener('contextmenu',e=>e.preventDefault())}
-/* onglet Tuto : bloc partagé LB.tuto (shared/js/30-tuto.js), monté ici seulement ; ouvert, il referme les réglages et la carte */
+/* écran Tutoriel : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js) ; ouvert, il referme les réglages et la carte */
 function tuto(on){if(on===tutoOpen)return;tutoOpen=on;$('htuto').hidden=!on;$('tutoBtn').setAttribute('aria-expanded',String(on));
-  if(on){tutoCatchUp();close(false);settings(false);feats(false);$('htuto').style.setProperty('--tutoB',Math.max(16,Math.round(innerHeight-$('tutoBtn').getBoundingClientRect().top+10))+'px');if(!tutoRender)tutoRender=LB.tuto.mount($('htList'));else tutoRender();try{$('htClose').focus({preventScroll:true})}catch(e){}}else try{$('tutoBtn').focus({preventScroll:true})}catch(e){}}
+  if(on){tutoCatchUp();close(false);settings(false);feats(false);if(!tutoRender)tutoRender=TUTO.monte($('htList'));else tutoRender();try{$('htClose').focus({preventScroll:true})}catch(e){}}else{TUTO.ferme();try{$('tutoBtn').focus({preventScroll:true})}catch(e){}}}
 function settings(on){if(on===setOpen)return;setOpen=on;$('hset').hidden=!on;$('setBtn').setAttribute('aria-expanded',String(on));
   const hb=$('hset').querySelector('.hsbox');hb.classList.remove('acc');$('hsTitle').textContent=LB._('Settings','Réglages');
   if(on){close(false);tuto(false);feats(false);setSync();try{$('hsClose').focus({preventScroll:true})}catch(e){}}else try{$('setBtn').focus({preventScroll:true})}catch(e){}}
@@ -444,6 +444,7 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
     return}
   if(tutoOpen){if(k==='Escape'){e.preventDefault();tuto(false)}
+    else if(k.startsWith('Arrow')){e.preventDefault();TUTO.pas(k==='ArrowRight'||k==='ArrowDown'?1:-1)}
     else if(k==='Tab'){const f=[...$('htuto').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
   if(featOpen){if(k==='Escape'){e.preventDefault();feats(false)}

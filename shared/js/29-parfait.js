@@ -6,7 +6,7 @@
    Critique : au contre, les éclats gardés filent sur le boss et frappent une seconde fois, juste après le coup : deux coups, deux cases du HUD qui tombent l'une après l'autre, la cloche sonne.
    T : réglages (secondes, pixels ; k = 0 coupe tout). Heure réelle : tout vit pendant l'arrêt sur image.
    init(o) : branchement d'un chapitre, une fois. o.son(nom, vol, rate) joue 'ting' ou 'cloche' ; o.stop(d) arrêt sur image de d s ; o.choc(k) secousse et voile du chapitre (k de 0 à 1) ;
-     o.cible() point du boss [x, y] ; o.fixe() mouvement réduit.
+     o.cible() point du boss [x, y] ; o.fixe() mouvement réduit ; o.scene : scène du Tutoriel, rien n'est noté ni compté.
    arret(x, y, sol, parfait, serie) : un arrêt réussi au point (x, y), sol dessous ; parfait = cet arrêt ; serie = tous les arrêts de la série le sont encore.
    fin() : la série s'arrête sans contre. contre(crit) : le contre touche, crit = 2 PV vraiment retirés. draw(c) : après les personnages. reset() : nouvelle phase.
    hud(n, max, repères) : PV du boss à afficher (le second PV d'un critique tombe au second coup) ; appelé par LB.hud.boss. ---------- */
@@ -26,11 +26,11 @@ LB.parfait=(()=>{
   function rompre(){const n=now();H.forEach((h,i)=>{if(h.m!=='garde')return;const p=place(i,H.length);h.m='chute';h.x=p[0];h.y=p[1];h.t=n})}
   function arret(x,y,sol,parfait,serie){if(!(T.k>0))return;
     if(!parfait){rompre();return}
-    const C=T.choc,G=T.ting;F.push({x,y,t:now(),seed:Math.random()*1e4|0});if(O.stop)O.stop(C.stop);if(O.choc)O.choc(C.sec);cam(C.cam);
+    if(LB.tuto&&!O.scene)LB.tuto.note('parfait');const C=T.choc,G=T.ting;F.push({x,y,t:now(),seed:Math.random()*1e4|0});if(O.stop)O.stop(C.stop);if(O.choc)O.choc(C.sec);cam(C.cam);
     if(serie){H.push({px:x,py:y,gy:sol,t:now(),m:'garde'});son('ting',G.vol,G.gamme[Math.min(H.filter(h=>h.m==='garde').length,G.gamme.length)-1])}
     else son('ting',G.rompu,1)}
-  function contre(crit){if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
-    if(crit&&LB.feats&&LB.feats.crit)LB.feats.crit();
+  function contre(crit){if(LB.tuto&&!O.scene)LB.tuto.note('riposte');if(!(T.k>0))return;const g=H.filter(h=>h.m==='garde');if(!g.length)return;
+    if(crit&&!O.scene&&LB.feats&&LB.feats.crit)LB.feats.crit();
     if(!crit||!O.cible){rompre();return}
     const n=now(),c=O.cible();g.forEach((h,i)=>{const p=place(H.indexOf(h),H.length);h.m='file';h.x=p[0];h.y=p[1];h.t=n+i*T.crit.ecart;h.c=c});
     hudAt=n+T.crit.vol+(g.length-1)*T.crit.ecart+.5}

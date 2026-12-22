@@ -40,4 +40,4 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | Texte à l'écran | grep `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()`, `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre | `shared/sounds/`, `tools/son/cc0/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md` | `shared/js/` | chapitres + keys, audio |
-| Hub, APK | `site/NOTES.md` | `site/src/js/10-hub.js` | `hub.js`, `hub-site.js` |
+| Hub, APK | `site/NOTES.md` | `site/src/js/10-hub.js`, `09-tuto.js` | `hub.js`, `hub-site.js`, `tutoriel.js` |
