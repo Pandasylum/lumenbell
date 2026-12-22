@@ -360,3 +360,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Dans les menus, les boss redeviennent des ombres : des cornes ou une ramure devant la lune, des yeux, et le reste dans la brume.
 - Hub : le Veilleur se retourne pour de vrai vers la tour choisie. Son bâton passe devant lui, ses bottes se replacent et sa cape glisse dans son dos.
 - En Facile, un appui raté se paie moins cher : le Veilleur se remet en garde plus vite, dans tous les chapitres.
+- Sur ordinateur, le hub devient une affiche : le Veilleur sur son rempart brisé, une lune immense, la première tour au premier plan.
+- Partout, la mer de nuages est repeinte et prend la lumière de la lune.
