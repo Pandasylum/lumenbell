@@ -18,3 +18,6 @@ Dessin sorti de `10-hub.js` vers `src/js/09-hub-scene.js`. Le fil suit la courbe
 
 ## 22 déc. 2026 · Demi-tour du Veilleur
 `09-hub-scene.js` : `LB.drawWatcherTour` remplace le retournement sec ; `HB.cote()` donne le côté de la lanterne. Décision `docs/decisions/2026-12-22-veilleur-demi-tour.md`.
+
+## 22 déc. 2026 · Hub en affiche
+Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bastion()` (`09-hub-scene.js`). Nuages : `amas`, `bandeN`, `bancN`. Décision `docs/decisions/2026-12-22-hub-affiche.md`.

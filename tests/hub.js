@@ -271,7 +271,8 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   for(const e of ctl){const q=r(e);if(q[2]<48||q[3]<48)small.push((e.id||'tw'+e.dataset.n)+' '+q.map(Math.round))}
   for(const e of [...ctl,...document.querySelectorAll('.tw,#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
   const hb=document.getElementById('brand').getBoundingClientRect(),fb=document.querySelector('.hfoot').getBoundingClientRect();
-  for(const d of document.querySelectorAll('.tw')){const q=d.getBoundingClientRect();if(q.top<hb.bottom||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
+  const aff=document.documentElement.classList.contains('affiche');   // grand écran : titre seul en haut à gauche, à côté des tours et non au-dessus
+  for(const d of document.querySelectorAll('.tw')){const q=d.getBoundingClientRect();if(q.top<hb.bottom&&(!aff||q.left<hb.right&&q.right>hb.left)||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
   // version au coin bas droit, a la hauteur des langues
   const vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('langs').getBoundingClientRect();
   const ver=[W-vr.right,Math.abs((vr.top+vr.bottom)/2-(lg.top+lg.bottom)/2)];
@@ -279,8 +280,11 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const rg=document.createRange();rg.selectNodeContents(document.getElementById('brand'));const tr=rg.getBoundingClientRect(),ls=parseFloat(getComputedStyle(document.getElementById('brand')).letterSpacing)||0,
    fb2=document.getElementById('fig').getBoundingClientRect(),cb=document.getElementById('core').getBoundingClientRect(),
    axis=Math.max(Math.abs((tr.left+tr.right-ls)/2-(fb2.left+fb2.right)/2),Math.abs((tr.left+tr.right-ls)/2-(cb.left+cb.right)/2));
-  const s=document.documentElement;return{small,out,ov,axis,ver,scroll:[s.scrollWidth>W,s.scrollHeight>H],fig:Math.round(document.getElementById('fig').getBoundingClientRect().width)}});
- const judge=(tag,G)=>{check(G.axis<=2,tag+' : titre et figure pas sur le meme axe ('+G.axis.toFixed(1)+' px)');check(G.ver[0]<=HUB_PAD+2&&G.ver[1]<=2,tag+' : version '+G.ver.map(v=>v.toFixed(1)));
+  const s=document.documentElement;const fq=document.getElementById('featBtn').getBoundingClientRect();
+  return{small,out,ov,axis,ver,aff,W,H,titre:[tr.left,tr.right,cb.left],feat:[fq.top,fb.top,fq.right,document.getElementById('tutoBtn').getBoundingClientRect().left],scroll:[s.scrollWidth>W,s.scrollHeight>H],fig:Math.round(document.getElementById('fig').getBoundingClientRect().width)}});
+ const judge=(tag,G)=>{check(G.aff===(G.W/G.H>=1.3&&G.H>520),tag+' : composition d\'affiche '+G.aff);
+  if(G.aff){check(G.titre[0]>0&&G.titre[1]<G.titre[2],tag+' : titre a gauche de la figure '+G.titre.map(Math.round));check(G.feat[0]>=G.feat[1]-1&&G.feat[2]<=G.feat[3],tag+' : hauts faits dans la rangee du bas '+G.feat.map(Math.round))}
+  else check(G.axis<=2,tag+' : titre et figure pas sur le meme axe ('+G.axis.toFixed(1)+' px)');check(G.ver[0]<=HUB_PAD+2&&G.ver[1]<=2,tag+' : version '+G.ver.map(v=>v.toFixed(1)));
   check(!G.small.length,tag+' : zones < 48 px '+G.small);check(!G.out.length,tag+' : hors ecran '+G.out);check(!G.ov.length,tag+' : figure sur le titre ou le bas '+G.ov);check(!G.scroll[0]&&!G.scroll[1],tag+' : defilement '+G.scroll)};
  for(const [w,h,touch] of SZ)for(const lang of ['fr','en']){const tag=w+'x'+h+' '+lang,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch,lang,keys:{'lb-ch1-end':'1','lb-ch2-end':'1'},lit:'[1,2]',tag});
   judge(tag+' demarrage',await geo(pg));
