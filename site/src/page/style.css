@@ -103,25 +103,27 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 
 /* ---------- Hauts faits (planche missions.html validée le 14 déc. 2026) : bouton en haut à gauche, miroir de la roue ; carte sous le titre, jamais par-dessus ---------- */
 #featBtn{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));left:max(var(--pad),env(safe-area-inset-left,0px))}
-#hfeat{padding-top:var(--ftop,16px);place-items:start center}
-#hfeat .fbox{width:min(820px,100%);gap:6px;padding:14px 18px 14px;max-height:calc(100dvh - var(--ftop,16px) - 8px)}
-#hfeat .fbox h2{display:flex;align-items:baseline;gap:14px}
-#hfeat .fbox h2 small{font:700 15px var(--font-display);color:var(--muted);letter-spacing:.04em}
-#hfeat .fbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:center}
-#hfeat .fscroll{max-height:calc(100dvh - var(--ftop,16px) - 140px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--lis) 40%,transparent) transparent}
-#hfCv{display:block;width:100%;touch-action:pan-y;cursor:pointer}
-#hfeat .finfo{display:grid;gap:6px;align-content:center;border-left:3px solid var(--mc,var(--lis));padding:4px 0 4px 14px;min-height:150px}
-#hfeat .finfo .mie{font:700 14px var(--font-display);letter-spacing:.04em;color:var(--muted)}
-#hfeat .finfo h3{margin:0;font:800 23px/1.15 var(--font-display);letter-spacing:.03em;color:var(--mc,var(--lis));text-wrap:balance}
-#hfeat .finfo p{margin:0;font-size:16px;line-height:1.45;color:var(--fg);text-wrap:pretty}
-#hfeat .finfo.off{border-left-color:color-mix(in srgb,var(--lis) 30%,transparent)}
-#hfeat .finfo.off h3{color:color-mix(in srgb,var(--lis) 70%,var(--muted))}
-#hfeat .finfo.off p{color:var(--muted)}
-#hfeat .mti{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 14px var(--font-display);letter-spacing:.03em;color:var(--muted)}
-#hfeat .mti span.on{color:var(--mc)}
-#hfeat .mti[hidden]{display:none}
-@media (max-height:460px){#hfeat .fscroll{max-height:calc(100dvh - var(--ftop,16px) - 70px)}#hfeat{padding:8px;padding-top:var(--ftop,8px)}#hfeat .fbox{padding:10px 16px}#hfeat .fbox h2{font-size:22px}#hfeat .finfo h3{font-size:20px}#hfeat .finfo p{font-size:15px}#hfeat .fbody{gap:12px;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
-@media (max-width:620px){#hfeat .fbody{grid-template-columns:1fr}#hfeat .finfo{min-height:0}}
+/* hauts faits : la page entière (09-carillon.js pose les mesures --h0, --f0… selon l'écran) */
+:root #hfeat:not([hidden]){padding:0;display:block;background:var(--night)}
+#hfeat #hfCv{display:block;position:absolute;inset:0;width:100%;height:100%}
+#hfeat .fh{position:absolute;left:0;right:0;top:0;height:var(--h0);display:flex;align-items:center;justify-content:center;gap:.6em;pointer-events:none;text-shadow:0 2px 0 var(--night),0 0 12px var(--night)}
+#hfeat .fh h2{margin:0;font:800 var(--f0)/1 var(--font-display);letter-spacing:.03em;color:var(--acc)}#hfeat .fh small{font:700 calc(var(--f0)*.62)/1 var(--font-display);color:var(--fg);opacity:.8}
+#hfeat .ftot{position:absolute;left:0;top:0;width:var(--lp);height:var(--h0);display:grid;place-items:center;font:700 calc(var(--f0)*.62)/1 var(--font-display);color:var(--fg);opacity:.85;text-shadow:0 0 8px var(--night)}
+#hfeat #hfClose{position:absolute;left:auto;right:0;top:0;width:max(48px,var(--lp));height:max(48px,var(--h0));font-size:calc(var(--f0)*1.15);display:grid;place-items:center;text-shadow:0 0 8px var(--night)}
+#hfeat .fi{position:absolute;left:50%;transform:translateX(-50%);top:var(--yi);width:min(var(--wi),94vw);text-align:center;display:grid;gap:var(--gi);justify-items:center}
+#hfeat .fi h3{margin:0;font:800 var(--f1)/1.06 var(--font-display);letter-spacing:.02em;color:var(--mc);text-shadow:0 2px 0 var(--night)}
+#hfeat .fi p{margin:0;font:500 var(--f2)/1.25 var(--font-body);color:var(--fg);text-wrap:balance}
+#hfeat .fi .co{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .9em;font:500 var(--f3)/1.3 var(--font-body);color:color-mix(in srgb,var(--fg) 72%,var(--matter))}
+#hfeat .fi .co i{flex:none;width:.5em;height:.5em;transform:rotate(45deg);background:color-mix(in srgb,var(--fg) 40%,transparent);margin-right:-.4em}#hfeat .fi:not(.off) .co i{background:var(--mc)}
+#hfeat .fi .co b{font:700 1.02em/1.2 var(--font-display);color:var(--mc);letter-spacing:.03em}
+#hfeat .fi.off h3{color:color-mix(in srgb,var(--mc) 62%,#8a93b4)}
+#hfeat .ft{position:absolute;left:0;right:0;bottom:max(var(--b0),env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:var(--g4)}
+:root #hfeat .ft .mbtn{min-width:var(--w4);min-height:var(--h4);padding:2px 8px 3px;display:grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:9px;font:800 var(--f4)/1 var(--font-display);color:var(--fg)}
+#hfeat .ft svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hfeat .ft small{font:700 .74em/1 var(--font-display);opacity:.78}
+:root #hfeat .ft .mbtn[aria-pressed=true]{color:var(--ink)}:root #hfeat .ft .mbtn[aria-pressed=true]::after{background-color:var(--mc)!important;background-image:var(--ch-tl)!important}
+#hfeat.droit .fh{flex-direction:column;gap:3px}#hfeat.droit .ft{flex-wrap:wrap}
+#hfeat .fb button{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #featBtn.ico{padding:0;width:var(--touch)}
 #featBtn.ico span{display:none}
 /* VFX du hub (VFX_T, 10-hub.js) : la carte sort de la tour et y rentre ; à « Entrer », l'interface s'efface (le Veilleur reste) */

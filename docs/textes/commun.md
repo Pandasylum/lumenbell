@@ -65,18 +65,19 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 59 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
 | 60 | Watch the animation | Voir l’animation |
 | 61 | `o.en` | `o.fr` |
-| 62 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 63 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
-| 64 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 65 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 66 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
-| 67 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
-| 68 | Action | Action |
-| 69 | Pause | Pause |
-| 70 | Retry | Réessayer |
-| 71 | Space | Espace |
-| 72 | Shift | Maj |
-| 73 | Keys | Touches |
-| 74 | Default | Par défaut |
-| 75 | `S.label[0]` | `S.label[1]` |
-| 76 | `o[1]` | `o[2]` |
+| 62 | To unlock | À débloquer |
+| 63 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 64 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 65 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 66 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 67 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
+| 68 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
+| 69 | Action | Action |
+| 70 | Pause | Pause |
+| 71 | Retry | Réessayer |
+| 72 | Space | Espace |
+| 73 | Shift | Maj |
+| 74 | Keys | Touches |
+| 75 | Default | Par défaut |
+| 76 | `S.label[0]` | `S.label[1]` |
+| 77 | `o[1]` | `o[2]` |

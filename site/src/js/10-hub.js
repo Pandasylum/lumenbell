@@ -18,8 +18,8 @@
    Tours fêtées (lb-hub-lit, liste des chapitres) : à l'arrivée, une tour terminée pas encore fêtée s'allume devant le joueur
    avec sa cloche, puis est marquée fêtée ; une tour déjà fêtée apparaît allumée, sans animation.
    Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : bloc partagé LB.tuto (shared/js/30-tuto.js).
-   Hauts faits (bouton en haut à gauche, miroir de la roue ; décision docs/decisions/2026-12-14-hauts-faits.md) : carte sous le titre, carillon
-   de LB.feats.hall (shared/js/31-feats.js) ; Veille débloquée après HUB_T.feats.vigil s sans rien toucher.
+   Hauts faits (bouton en haut à gauche, miroir de la roue ; décision docs/decisions/2026-12-14-hauts-faits.md) : page entière, carillon
+   (09-carillon.js, table LB.FEATS de shared/js/31-feats.js) ; Veille débloquée après HUB_T.feats.vigil s sans rien toucher.
    Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
    RESET_T ; un chapitre de plus = une entrée de plus dans HUB_CH.
    VFX (décision docs/decisions/2026-12-18-hub-revu-vfx.md) : tours, rempart et fond au rendu du C1, feu sur la tour à jouer, étincelle de la lanterne
@@ -36,6 +36,7 @@ const HUB_CH=[
   {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}
 ];
 if(HUB_ESSAI)HUB_CH.push({n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}});   /* chapitre en chantier : à passer dans la liste à sa sortie */
+LB.feats.tours(Math.max(...HUB_CH.filter(c=>!c.soon).map(c=>c.n)));   /* les hauts faits d'un chapitre n'existent qu'une fois sa tour ouverte */
 const HUB_T={
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)
   pad:16,                                    // marge des bords (px)
@@ -74,7 +75,7 @@ const HUB_T={
   snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
        bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
-  feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart sous le titre de la carte (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
+  feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
@@ -362,17 +363,15 @@ function tuto(on){if(on===tutoOpen)return;tutoOpen=on;$('htuto').hidden=!on;$('t
 function settings(on){if(on===setOpen)return;setOpen=on;$('hset').hidden=!on;$('setBtn').setAttribute('aria-expanded',String(on));
   const hb=$('hset').querySelector('.hsbox');hb.classList.remove('acc');$('hsTitle').textContent=LB._('Settings','Réglages');
   if(on){close(false);tuto(false);feats(false);setSync();try{$('hsClose').focus({preventScroll:true})}catch(e){}}else try{$('setBtn').focus({preventScroll:true})}catch(e){}}
-/* hauts faits : carte ouverte sous le titre LumenBell (jamais par-dessus), carillon LB.feats.hall ; ouverte, elle referme les réglages, le tuto et la carte */
+/* hauts faits : page entière (carillon, 09-carillon.js) ; ouverte, elle referme les réglages, le tuto et la carte */
 /* bouton des hauts faits : sans son libellé (cloche seule) s'il toucherait le titre LumenBell (téléphone en portrait) */
 function featFit(){const b=$('featBtn');b.classList.remove('ico');if(geo&&geo.aff)return;const rg=document.createRange();rg.selectNodeContents($('brand'));
   const q=b.getBoundingClientRect(),t=rg.getBoundingClientRect();if(q.width&&t.width&&q.right+HUB_T.feats.gap>t.left&&q.top<t.bottom&&q.bottom>t.top)b.classList.add('ico')}
-function featTop(){const A=HUB_T.affiche.pan,h=$('hfeat'),cote=!!(geo&&geo.aff)&&$('brand').getBoundingClientRect().right+A.w+A.gap<=innerWidth;h.style.placeItems=cote?'start end':'';if(cote){h.style.setProperty('--ftop',A.top+'px');return}
-  $('hfeat').style.setProperty('--ftop',Math.round($('brand').getBoundingClientRect().bottom+HUB_T.feats.gap)+'px')}
-function featTexts(){const t=LB._('Achievements','Hauts faits'),n=LB.feats.hall&&featHall?featHall.count():null;$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
-  $('hfClose').setAttribute('aria-label',LB._('Close','Fermer'));if(n)$('hfCount').textContent=n.got+' / '+n.all;if(featHall)featHall.texts()}
+function featTexts(){const t=LB._('Achievements','Hauts faits'),n=LB.feats.compte();$('featLbl').textContent=t;$('featBtn').title=t;$('featBtn').setAttribute('aria-label',t);featFit();$('hfTitle').textContent=t;
+  $('hfClose').setAttribute('aria-label',LB._('Close','Fermer'));$('hfCount').textContent=n.got+' / '+n.all;if(featHall)featHall.texts()}
 function feats(on){if(on===featOpen)return;featOpen=on;$('hfeat').hidden=!on;$('featBtn').setAttribute('aria-expanded',String(on));
-  if(!featHall)featHall=LB.feats.hall($('hfCv'),$('hfInfo'));
-  if(on){close(false);settings(false);tuto(false);featTop();featHall.open();featTexts();try{$('hfClose').focus({preventScroll:true})}catch(e){}}
+  if(!featHall)featHall=carillon($('hfeat'));
+  if(on){close(false);settings(false);tuto(false);featHall.open();featTexts();try{$('hfClose').focus({preventScroll:true})}catch(e){}}
   else{featHall.close();try{$('featBtn').focus({preventScroll:true})}catch(e){}}}
 /* Veille : HUB_T.feats.vigil s sans aucun appui (doigt, souris, clavier, molette), hub affiché et page visible */
 let idleAt=performance.now();
@@ -429,7 +428,7 @@ function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
   for(const t of geo.towers){const b=tw[t.n];if(!b)continue;const hw=Math.max(HUB_T.hit/2,t.w*.8),top=t.y-t.h-HUB_T.hitPad,bot=t.y+HUB_T.hitPad;
     Object.assign(b.style,{left:Math.round(t.x-hw)+'px',top:Math.round(top)+'px',width:Math.round(2*hw)+'px',height:Math.round(Math.max(HUB_T.hit,bot-top))+'px'})}
   const c=$('core').style,z=Math.round(Math.max(12,HUB_T.coreZ*geo.cen.u))+'px';c.left=geo.cen.x+'px';c.top=geo.cen.y+'px';c.width=c.height=z;   // zone du centre : son halo, que la carte évite
-  featFit();if(card)placeCard();if(featOpen){featTop();featHall.layout()}}
+  featFit();if(card)placeCard();if(featOpen){featHall.layout();featHall.texts()}}
 function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setProperty('--'+k,v);
   set('lantern',LB.BRAND.lantern);set('acc',LB.BRAND.lantern);   // --acc du hub = jaune lanterne (une seule source)
   set('lanternRgb',rgbOf(LB.BRAND.lantern));set('bell',LB.BRAND.bell);
@@ -447,6 +446,7 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
     else if(k==='Tab'){const f=[...$('htuto').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
   if(featOpen){if(k==='Escape'){e.preventDefault();feats(false)}
+    else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();featHall.fleche(k==='ArrowRight'?1:-1)}
     else if(k==='Tab'){const f=[...$('hfeat').querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
   if(setOpen){if(k==='Escape'){e.preventDefault();if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)}
@@ -489,7 +489,6 @@ $('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoO
 $('htClose').addEventListener('click',()=>tuto(false));
 $('featBtn').addEventListener('click',e=>{e.stopPropagation();tick();feats(!featOpen)});
 $('hfClose').addEventListener('click',()=>feats(false));
-$('hfeat').addEventListener('click',e=>{if(e.target===$('hfeat'))feats(false)});
 addEventListener('lb-feat',()=>{if(featOpen)featTexts()});
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{try{featFit()}catch(e){}},()=>{});   // largeur du titre connue une fois les polices prêtes
 vigil();

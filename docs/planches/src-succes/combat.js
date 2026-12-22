@@ -1,0 +1,10 @@
+/* images de combat : le vrai Chapitre IV, la plaque du jeu, la nouvelle cloche */
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),R='/home/user/lumenbell/site/';
+const h=await b.newPage({viewport:{width:915,height:412}});await h.goto('file:///tmp/w/hub-proto.html');await h.waitForTimeout(300);
+const png=await h.evaluate(()=>{const f=LB.FEATS.find(f=>f.id==='4-glisse'),P=LB.feats.PG[4],sp=LB.feats.apercu(f,3),e=document.createElement('canvas');e.width=300;e.height=315;const c=e.getContext('2d');c.scale(2.35,2.35);LB.feats.cloche(c,sp,64,12,1,.12,-.1,true,P.C);return e.toDataURL()});
+let s=fs.readFileSync(R+'ch4/index.html','utf8');s=s.replace('const LB={};','const LB={};window.LB=LB;');fs.mkdirSync('/tmp/w/site/ch4',{recursive:true});fs.writeFileSync('/tmp/w/site/ch4/index.html',s);fs.cpSync(R+'fonts.css','/tmp/w/site/fonts.css');fs.cpSync(R+'ch4/sounds','/tmp/w/site/ch4/sounds',{recursive:true});if(fs.existsSync(R+'sons.js'))fs.cpSync(R+'sons.js','/tmp/w/site/sons.js');
+await Promise.all([['pc',1920,1080],['tel',915,412]].map(async([n,w,H])=>{const p=await b.newPage({viewport:{width:w,height:H},deviceScaleFactor:n==='pc'?1:2});p.on('pageerror',e=>console.log(n,e.message));await p.addInitScript(()=>{window.__lbTest={};localStorage.setItem('lb-lang','fr')});await p.goto('file:///tmp/w/site/ch4/index.html');await p.waitForTimeout(1500);
+ await p.evaluate(()=>{const g=document.getElementById('gate');if(g){g.hidden=true;try{LB.lift()}catch(e){}}const Z=window.__lbTest.chap;Z.commence('hard',true);Z.reessaie()});
+ await p.waitForTimeout(4200);await p.evaluate(()=>{LB.feats.busy=null;LB.feats.toast('1-arch')});await p.waitForTimeout(2600);
+ await p.evaluate(u=>{const e=document.getElementById('lbFeat');e.querySelector('b').textContent='J’ai glissé, chef';const c=e.querySelector('canvas'),i=new Image();i.src=u;i.style.cssText='display:block;height:'+(c.offsetHeight*1.02)+'px';c.replaceWith(i)},png);await p.waitForTimeout(150);
+ await p.screenshot({path:'combat-'+n+'.jpg',type:'jpeg',quality:84})}));await b.close()})()

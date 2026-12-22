@@ -26,7 +26,7 @@ function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=place(s,j,b.t-P
 function tourP2(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultimeP2();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1P2();else if(r)rage2P2();else suite()}
 function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(s.b.filter(b=>b.g!=='rien').length,s.parf))),p=['couronne','orbe','foudre'].includes(s.c.k)?P2G.heaume:s.c.k==='talon'?P2G.motte:P2G.cuirasse;
   s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(rage?'foudre':'impact');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));TF.coup(p[0],p[1],LB.motion.reduced());vies();
-  if(s.k==='rage1'){G.bl=1;G.part=2;G.rang=0;G.tS=gt}else if(s.k==='rage2'){G.bl=2;G.tB=gt}
+  if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tS=gt}else if(s.k==='rage2'){G.bl=2;G.tB=gt}
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
 /* ---------- un coup est jugé à son impact ---------- */
@@ -49,10 +49,10 @@ function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready
   S.held=true;S.pressT=gt;
   if(g==='lacher'){G.charge={t0:gt,b};G.act.push({k:'boule',t0:gt,rel:null,T:scene().t0+b.t,n:b.n});son('charge');return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
-  if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
+  if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan');LB.feats.unlock('4-saut')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
   if(g==='rien'&&b.t-heureP2(scene())<P2S.leurre.a)renvoie(b)}
 /* un appui sur un leurre : l'éclat visé se détache et lui revient. On peut encore l'arrêter ; la suite attend que ce soit fait */
-function renvoie(b){const s=scene(),d=LB.hero.dur('block'),t=heureP2(s),r=coupP2('retour',t+d.act+d.rec+P2T.retour,{de:t,src:b});b.res='renvoye';b.appui=t;s.parf=-9;const y=s.b.filter(x=>x.t>b.t).sort((x,z)=>x.t-z.t)[0];
+function renvoie(b){const s=scene(),d=LB.hero.dur('block'),t=heureP2(s),r=coupP2('retour',t+d.act+d.rec+P2T.retour,{de:t,src:b});b.res='renvoye';b.appui=t;s.parf=-9;LB.feats.spoil('feinte');const y=s.b.filter(x=>x.t>b.t).sort((x,z)=>x.t-z.t)[0];
   if(y){const pas=r.t+P2T.recule+P2S[y.k].a-y.t;if(pas>0)s.b.forEach(x=>{if(x.t>b.t)x.t+=pas})}
   s.b.push(r);s.b.sort((x,z)=>x.t-z.t);s.K=SE4.cles(s,s.de);son('fend',1,1.2)}
 function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();return}const a=G.act.find(x=>x.k==='boule'&&x.t0===c.t0);G.charge=null;

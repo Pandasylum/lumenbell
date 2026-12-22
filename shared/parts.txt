@@ -30,3 +30,4 @@ js/37-touches.js
 js/38-affichage.js
 js/39-vortex.js
 js/39-manette.js
+js/40-cloches.js

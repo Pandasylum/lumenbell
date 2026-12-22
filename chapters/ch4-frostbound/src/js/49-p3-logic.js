@@ -2,7 +2,7 @@
    Tout vit dans S.g3. Un tour (sg) est une figure de la planche : ses coups (beats), chacun jugé à son instant b.t, puis le contre si tous sont arrêtés. P3.render dessine le même tour, au même instant.
    Un coup manqué coûte un PV et le contre ; la figure va au bout, puis le boss enchaîne. */
 const {GEST}=P3;
-const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
+const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,recu:0,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
 const temps3=()=>gt-S.g3.t0;
 /* une partie : ses PV, ses seuils, ses rages neuves */
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
@@ -46,7 +46,7 @@ function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,Z=P3T.tenue;
     else LB.hero.stops(p)?arrete3(b,LB.hero.perfect(p,gt),false):rate3(b);
     if(S.mode!=='play')return}}
 /* un souvenir bloqué ou esquivé rebondit : le boss l'avale, un PV rendu, jamais au-dessus du départ de la partie ; la suite de la figure se décale */
-function renvoie3(b){const G=S.g3;P3.renvoie(G.sg,b,temps3());b.res='ok';G.soin=gt+P3T.souv.gain;son('renvoi')}
+function renvoie3(b){const G=S.g3;P3.renvoie(G.sg,b,temps3());b.res='ok';G.soin=gt+P3T.souv.gain;son('renvoi');LB.feats.spoil('souvenir')}
 /* ---------- un seul bouton : le prochain danger décide du geste ---------- */
 function cible3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg||G.passage)return null;
   for(const b of sg.beats){if(b.res==='tient')return b;if(b.res)continue;const g=GEST[b.k];if(g==='libre')continue;
@@ -59,7 +59,7 @@ function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
   if(g==='relache'){G.charge={t0:gt,b};b.h0=temps3();G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='rien')renvoie3(b);
-  G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut')son('elan')}
+  G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut'){son('elan');LB.feats.unlock('4-saut')}}
 function relacheP3(){const G=S.g3,c=G.charge;lache3();if(!c)return;G.charge=null;const b=c.b,t=temps3();if(b.res)return;
   if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-P3T.lacher.avance){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
   else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}
@@ -68,10 +68,10 @@ function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.ra
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
   son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
-  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
+  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 /* ---------- passages, sans arrêt ni carton : la plume quitte la main ; la lune est avalée ; la salle revient ---------- */
 function passage3(k){const G=S.g3;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
-  if(k==='naissance'){$('live').textContent=TXT[3].naissance();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
+  if(k==='naissance'){$('live').textContent=TXT[3].naissance();if(!LB.feats.hits())LB.feats.award('4-copie');G.recu=LB.feats.hits();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
   if(k==='lune'){partie3(3);S.bossHp=0;G.plein=P3.LU.fill}
   if(k==='fin')G.fin=1;vies()}
 /* la barre repart à pleine, PV après PV */

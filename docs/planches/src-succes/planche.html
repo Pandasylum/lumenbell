@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Succès, PC et téléphone</title>
+<style>
+*{box-sizing:border-box}html{background:#0f0d18}body{margin:0;color:#ece5da;font:400 16px/1.5 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 12px;background:#181426;position:sticky;top:0;z-index:2}
+.g{display:flex;gap:4px;flex-wrap:wrap}
+button{font:600 14px/1 system-ui,sans-serif;color:#d3cbc0;background:#262038;border:1px solid #423a5c;border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#f3b072;border-color:#f3b072;color:#23120a}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#07060c}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;background:#07060c;z-index:1}#att[hidden]{display:none}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 50px}h2{font-size:20px;line-height:1.25;margin:30px 0 8px}p{margin:0 0 10px;max-width:68ch}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}img{display:block;width:100%;height:auto;margin:6px 0 16px}
+.t{overflow-x:auto}table{border-collapse:collapse;min-width:980px;width:100%;table-layout:fixed}td,th{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid #362f4c;font-weight:400;font-size:15px;line-height:1.4}thead th{opacity:.75}
+.gr th{font-size:18px;font-weight:700;color:#f3b072;padding-top:26px}.a,.en{color:#a79fb5}.a b{font-weight:600}.en{margin-top:5px;font-size:14px}i{color:#9fd2f0;font-style:normal}
+</style></head><body>
+<div id="bar">
+<div class="g"><button data-k="a" data-v="0">Avant</button><button data-k="a" data-v="1">Après</button></div>
+<div class="g"><button data-k="t" data-v="1920x1080">PC</button><button data-k="t" data-v="915x412">Téléphone</button></div>
+<div class="g"><button data-k="l" data-v="fr">FR</button><button data-k="l" data-v="en">EN</button></div>
+<div class="g"><button data-k="e" data-v="mi">En cours de partie</button><button data-k="e" data-v="rien">Aucun gagné</button><button data-k="e" data-v="tout">Tous gagnés</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div></div>
+<main>
+<p>C'est le vrai hub, sans le son. Touche une cloche pour la faire sonner, et les plaques du bas pour changer de page.</p>
+<h2>Ce qui change à l'écran</h2>
+<ul>
+<li>Une page par chapitre, tout sur un seul axe. Plus de liste à faire défiler.</li>
+<li>La cloche est celle du Clocher, en volume. Gagnée, elle prend le métal de son chapitre : bronze, vert-de-gris, bronze moussu, argent. Sinon, elle reste en fer.</li>
+<li>Derrière, le pays du chapitre.</li>
+<li>Sous le titre et la phrase, une ligne dit comment gagner le succès. Les succès à paliers montrent ton avancée.</li>
+<li>« C'est ça, les dents de la mer ? » et « Un plus gros bateau » affichent « À débloquer » tant qu'ils ne sont pas gagnés, pour ne pas dévoiler le Grand Blanc.</li>
+<li>« Carillon de nuit » affiche aussi « À débloquer », et reste éteint tant que les sept tours n'existent pas.</li>
+<li>La page du Chapitre IV, « Let's-a go! » et « Un bond de géant » n'apparaissent qu'à l'ouverture de sa tour.</li>
+<li>Rien n'est perdu : un succès déjà gagné reste gagné, même si son titre change.</li>
+</ul>
+<h2>En combat</h2>
+<p>Même plaque et même place qu'aujourd'hui, avec la nouvelle cloche. Pendant une leçon, elle attend que la consigne soit partie : sur téléphone, les deux se couvraient.</p>
+<img alt="Un succès gagné en combat, PC" src="<!--combat-pc-->"><img alt="Un succès gagné en combat, téléphone" src="<!--combat-tel-->">
+<h2>Tous les textes</h2>
+<p>75 cloches au lieu de 56. 12 par chapitre, 8 pour les compétences, 10 pour la longue haleine, 9 pour les Veillées. 19 sont nouvelles. Validé par Kevin le 22 décembre 2026.</p>
+<div class="t"><table><thead><tr><th>Aujourd'hui</th><th>Nouveau, français</th><th>Nouveau, anglais</th><th>Comment le gagner</th></tr></thead><tbody>
+<!--TABLEAU-->
+</tbody></table></div>
+</main>
+<script>
+/*PAGES*/
+const $=s=>document.querySelector(s),st={a:'1',t:matchMedia('(max-width:950px)').matches?'915x412':'1920x1080',l:'fr',e:'mi'},vue=$('#vue'),att=$('#att');let H=null,fr=null,no=0,pg='4';
+function maj(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v)))}
+function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(W/w,Math.max(200,innerHeight-$('#bar').offsetHeight)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+async function page(){if(!H){const b=Uint8Array.from(atob(PAGE),x=>x.charCodeAt(0));H=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}return H}
+async function ouvre(){const n=++no;att.hidden=false;att.textContent='Chargement…';maj();try{const h=await page();if(n!==no)return;if(fr){try{const b=fr.contentDocument.querySelector('.ft [aria-pressed=true]');if(b)pg=b.dataset.g}catch(e){}fr.remove()}fr=document.createElement('iframe');fr.title='Jeu';
+  fr.srcdoc=h.replace('<script>',()=>'<script>'+(st.a==='1'?'':'window.__avant=1;')+'window.__lang="'+st.l+'";window.__etat="'+st.e+'";'+PRE+'<\/script><script>');const f=fr;vue.append(fr);taille();
+  fr.onload=async()=>{try{const D=f.contentDocument;if(D.fonts)await D.fonts.ready;D.querySelector('#gateBtn').click();setTimeout(()=>{if(n!==no)return;D.querySelector('#featBtn').click();const b=D.querySelector('.ft [data-g="'+pg+'"]');if(b)b.click();att.hidden=true},350)}catch(x){att.textContent='Erreur : '+x.message}}}catch(x){att.textContent='Erreur : '+x.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();st[b.dataset.k]=b.dataset.v;taille();ouvre()});
+addEventListener('resize',taille);maj();taille();ouvre();
+</script></body></html>
