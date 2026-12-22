@@ -70,4 +70,6 @@ L.update({'givre-court-c4':('ice cracking|frozen lake crack','one'),'glace-lance
  'neige-roule-c4':('snow sliding|snow crunch','one'),'pas-neige-c4':('footstep snow','one'),'pages-c4':('flipping pages|paper flutter','one'),
  'souffle-givre-c4':('cold wind gust|wind gust short','one'),'dalle-c4':('stone collapse|rocks falling','one'),'porte-pierre-c4':('stone door|stone sliding','one'),
  'ambiance-c4-p1':('winter wind|snow storm wind','loop')})
+# 22 déc. (retours de Kevin) : foudre = claquement puis roulement ; le sol du pont qui casse = pierre, à l'instant du coup
+L.update({'foudre-c1':('thunder strike close|electric discharge','one'),'pont-brise':('stone impact|rocks falling','one')})
 HUB = {'bouton':('wood tap|wood click','one'),'cloche':('church bell','one'),'souffle':('breath whoosh','one'),'vent':('wind','loop')}

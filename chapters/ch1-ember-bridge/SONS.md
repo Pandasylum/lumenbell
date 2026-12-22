@@ -9,3 +9,4 @@
 - Cohérence avec l'image (20 déc. soir) : cri du Colosse coupé en fondu (`CRY.dur`, `CRY.pain`), grosse chaîne grave ; `docs/decisions/2026-12-20-sons-coherents.md`.
 - Accord à l'image (21 déc.) : chaque déclenchement revu, sujet et durée du geste ; sons hors sujet remplacés, coupés à la durée de l'image ; moments forts (`FORT`, fonte) et bus sfx +1,5 dB. `docs/decisions/2026-12-21-sons-accord-image.md`.
 - Contrôle général (22 déc.) : aucun son fabriqué ni repli, un fichier absent se tait ; un son joué dans plusieurs phases va en `commun` ; bus sfx recalé sur les nouvelles musiques. `docs/decisions/2026-12-22-controle-sons.md`.
+- Foudre et pont (22 déc.) : `foudre` en groupe `phase3` (elle restait muette) ; `foudre-c1` et `pont-brise` sont faits de plusieurs prises superposées (liste dans `choix.py`).

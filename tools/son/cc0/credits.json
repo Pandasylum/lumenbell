@@ -756,11 +756,20 @@
   "user": "Magnesus"
  },
  "foudre-c1": {
-  "id": 242048,
-  "mp3": "",
-  "title": "Lightning Strike",
-  "url": "https://freesound.org/s/242048/",
-  "user": "Turrus"
+  "couches": [
+   {
+    "id": 415962,
+    "mp3": "https://cdn.freesound.org/previews/415/415962_6668765-lq.mp3",
+    "title": "high-voltage-discharge-2.wav",
+    "url": "https://freesound.org/s/415962/",
+    "user": "follytowers"
+   }
+  ],
+  "id": 840628,
+  "mp3": "https://cdn.freesound.org/previews/840/840628_16682330-lq.mp3",
+  "title": "Closeup Thunder Strike 01",
+  "url": "https://freesound.org/s/840628/",
+  "user": "loganzsound"
  },
  "fracas-c1": {
   "id": 522098,
@@ -1155,11 +1164,27 @@
   "user": "burbujafilms"
  },
  "pont-brise": {
-  "id": 343164,
-  "mp3": "https://cdn.freesound.org/previews/343/343164_6001460-lq.mp3",
-  "title": "Wood Crash.mp3",
-  "url": "https://freesound.org/s/343164/",
-  "user": "benjaminpotter"
+  "couches": [
+   {
+    "id": 522098,
+    "mp3": "https://cdn.freesound.org/previews/522/522098_11537497-lq.mp3",
+    "title": "Concrete SMASH",
+    "url": "https://freesound.org/s/522098/",
+    "user": "magnuswaker"
+   },
+   {
+    "id": 567249,
+    "mp3": "https://cdn.freesound.org/previews/567/567249_7108319-lq.mp3",
+    "title": "Bricks/Stones/Rocks/Gravel Falling",
+    "url": "https://freesound.org/s/567249/",
+    "user": "iwanPlays"
+   }
+  ],
+  "id": 105287,
+  "mp3": "https://cdn.freesound.org/previews/105/105287_537412-lq.mp3",
+  "title": "Stein Aufschlag mit langem Decay 10.wav",
+  "url": "https://freesound.org/s/105287/",
+  "user": "mbezzola"
  },
  "porte-pierre-c4": {
   "id": 352829,

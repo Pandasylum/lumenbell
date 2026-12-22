@@ -393,6 +393,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Rien ne change à l'écran ni au jeu : ménage dans le code.
 - Le passage d'une phase à la suivante ne fige presque plus le jeu : la suite se prépare pendant la carte de victoire.
 - Les films sont plus fluides, surtout la fin du Chapitre I.
+- Chapitre I, phase III : la foudre s'entend enfin ; dans les quatre chapitres elle claque avant de rouler. Le pont qui casse sonne comme de la pierre, à l'instant du coup.
 
 - Pendant l'arrivée du boss, plus de musique : elle part quand on prend la main.
 - Quand un boss se régénère ou se transforme, la musique se tait, puis revient plus forte quand il se redresse.

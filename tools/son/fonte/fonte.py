@@ -42,9 +42,9 @@ FAM = {
 # dB sous la musique de combat du chapitre (mesure téléphone), pour le volume le plus fort de la table
 OFF = {'cri': -5, 'evt': -6, 'coup': -9, 'cloche': -9, 'vie': -13}
 # moments forts (21 déc., Kevin : « un tout riquiqui bruit de grognement ») : cris de rage et d'entrée, chutes des boss, embrasement, explosions, foudre :
-# presque au niveau de la musique, quelle que soit leur famille
+# presque au niveau de la musique, quelle que soit leur famille (22 déc. : le pont qui casse aussi)
 FORT = {'cri-rage', 'cri-entree', 'cri-chute', 'embrasement', 'voix-rage', 'ancien-rage', 'phare-rage', 'sansfond-rage', 'egares-rage',
-        'chef-rugit', 'chef-hurle', 'souche-rugit', 'cerf-brame', 'explosion', 'foudre', 'foudre-c1', 'tonnerre'}
+        'chef-rugit', 'chef-hurle', 'souche-rugit', 'cerf-brame', 'explosion', 'foudre', 'foudre-c1', 'tonnerre', 'pont-brise'}
 OFF_FORT = -1.5
 SOURD = 250  # centroïde (Hz) en deçà duquel les sous-graves baissent de 4 dB
 K_MAX = 3  # dB : l'intensité pleine bande (casque) ne dépasse jamais la cible téléphone de plus de 3 dB (sons graves)
@@ -155,7 +155,7 @@ def brut(n, path):
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'son', 'cc0'))
     from choix import C
     old = json.loads(subprocess.run(['git', '-C', ROOT, 'show', BRUT_REV + ':tools/son/cc0/credits.json'], capture_output=True, check=True).stdout)
-    if n in C and n in old and (C[n] if isinstance(C[n], int) else C[n][0]) != old[n]['id']:
+    if n in C and n in old and (C[n] if isinstance(C[n], int) else C[n][0][0] if isinstance(C[n], list) else C[n][0]) != old[n]['id']:
         raise SystemExit('%s a changé dans choix.py : python3 tools/son/cc0/cc0.py make %s' % (n, n))
     open(p + '.rev', 'wb').write(r.stdout)
     return p + '.rev'
