@@ -88,11 +88,14 @@ const genou=()=>cale(210,130,100,120,c=>{c.fillStyle='rgba(6,4,12,.5)';c.beginPa
   etoffe(c,[[[-14,-74],[-34,-60],[-44,-30],[-52,-2]],[[0,-78],[-8,-50],[-14,-24],[-18,1]],[[22,-78],[38,-56],[44,-28],[54,0]],[[30,-74],[60,-56],[76,-26],[92,-1]]],11,{seed:15,v:u=>.6-.36*u,pt:4,f:.8,ar:1.500});
   piece(c,'M-24 -70L-10 -72L-20 -34L-34 -10L-48 -14L-36 -38Z',.5,{r:'etole',w:2.600});for(const L of [[[10,-46],[18,-48],[22,-22],[15,-16]],[[46,-40],[54,-38],[62,-16],[54,-18]]])accroc(c,L)});
 function agenoux(c,x,y,t,o){o=o||{};const s=o.s||1.120,b=Math.sin(t*1.050)*1.300;c.save();c.translate(x,y);c.scale(s,s);
-  /* obsidienne et chair séchée, à terre */const r=rn(83);for(let i=0;i<20;i++){const X=(r()-.5)*330,z=4+r()*r()*17,Y=2+r()*22;if(Math.abs(X)<74&&Y<8)continue;K6.eclat(c,[[X-z,Y],[X-z*.5,Y-z*.7],[X+z*.3,Y-z*.9],[X+z,Y-z*.1],[X+z*.2,Y+z*.2]],[X,Y-z*.3],.3,{ar:1.100})}
-  for(const [X,Y,a,l,cu] of [[96,8,-.1,70,.9],[-92,14,3.300,60,-1.100],[60,16,.3,54,-1.400],[-60,20,2.900,44,1.200]])ruban(c,chaineT(X,Y,a,l,{amp:0,curl:cu,n:12}),4.500,{v:.24,mou:0,r:'corne'});
-  pose(c,Q.genou);c.save();c.translate(2,54+b*.6);const H=[-46,-60],E=[-36,-88];manche(c,[-14,-109],E,H,.4,t,1);main(c,H[0],H[1],1.800,-1,{v:.58,k:.62,f:.35,e:.2,t,vie:.5});pose(c,Q.dMant);
-  c.save();c.translate(-20,-117);c.rotate(-.3+.03*Math.sin(t*.7));c.scale(.8,.8);visage(c,t,{st:0,mu:0,lum:0,clos:.35+.65*tic(t,5,1,1.400)});c.restore();
-  const h=[10,-60],e=[34,-82];manche(c,[24,-108],e,h,.5,t+2,0);main(c,h[0],h[1],2.200,1,{v:.62,k:.62,f:.5,e:.2,t,vie:.5});c.restore();
+  /* obsidienne et chair séchée, à terre */const r=rn(83);for(let i=0;i<(o.net?0:20);i++){const X=(r()-.5)*330,z=4+r()*r()*17,Y=2+r()*22;if(Math.abs(X)<74&&Y<8)continue;K6.eclat(c,[[X-z,Y],[X-z*.5,Y-z*.7],[X+z*.3,Y-z*.9],[X+z,Y-z*.1],[X+z*.2,Y+z*.2]],[X,Y-z*.3],.3,{ar:1.100})}
+  if(!o.net)for(const [X,Y,a,l,cu] of [[96,8,-.1,70,.9],[-92,14,3.300,60,-1.100],[60,16,.3,54,-1.400],[-60,20,2.900,44,1.200]])ruban(c,chaineT(X,Y,a,l,{amp:0,curl:cu,n:12}),4.500,{v:.24,mou:0,r:'corne'});
+  /* k : 0 debout, 1 à genoux ; ch : il s'affaisse vers l'avant, le front au sol */const k=o.k==null?1:o.k,ch=o.ch||0,rb=cl((k-.62)/.3);if(rb<1){c.globalAlpha=1-rb;pose(c,Q.dRobe,2*k,0,0,1+.16*k,1-.46*k);c.globalAlpha=1}if(rb>0){c.globalAlpha=rb;pose(c,Q.genou,0,0,0,1,1-.1*ch);c.globalAlpha=1}
+  const th=-1.060*ch,hx=16,hy=-34;c.save();c.translate(hx,hy+7*ch);c.rotate(th);c.translate(-hx,-hy);c.translate(2*k,54*k+b*(1-.6*k)*(1-ch));
+  /* point du sol, ramené dans le repère du buste */const sol=(X,Y)=>{const x=X-hx,y=Y-hy-7*ch,a=Math.cos(-th),z=Math.sin(-th);return[x*a-y*z+hx-2*k,x*z+y*a+hy-54*k]},m2=(A,Z,u)=>[lp(A[0],Z[0],u),lp(A[1],Z[1],u)];
+  const G=sol(-88,-3),H=m2(m2(o.h2||[-52,-84],[-46,-60],k),G,ch),E=m2(m2([-40,-92],[-36,-88],k),[lp(-14,G[0],.5)-6,lp(-109,G[1],.5)-4],ch);manche(c,[-14,-109],E,H,.4,t,1);main(c,H[0],H[1],lp(1.800,-th+2.900,ch),-1,{v:.58,k:.62,f:lp(.35,.15,ch),e:.2,t,vie:.5*(1-ch)});pose(c,Q.dMant);
+  c.save();c.translate(-20,-117);c.rotate(lp(-.05,-.3,k)+.03*Math.sin(t*.7)*(1-ch)+.34*ch);c.scale(.8,.8);visage(c,t*(1-ch),{st:0,mu:0,lum:o.lum||0,clos:ch>.3?1:o.clos!=null?o.clos:.35+.65*tic(t,5,1,1.400)});c.restore();
+  const g=sol(-48,0),h=m2(m2(o.h||[2,-92],[10,-60],k),g,ch),e=m2(m2([36,-84],[34,-82],k),[lp(24,g[0],.5)+8,lp(-108,g[1],.5)],ch);manche(c,[24,-108],e,h,.5,t+2,0);main(c,h[0],h[1],lp(lp(-2.600,2.200-6.283,k),-th+2.900-6.283,ch),1,{v:.62,k:.62,f:lp(.5,.15,ch),e:.2,t,vie:.5*(1-ch)});c.restore();
   if(!o.sansL)lanterne(c,-92,-46,1.050,0,{t,a:-.04});c.restore()}
 
 /* ---------- P2 : le Roi Spectral ---------- buste : bassin en (0,-150), épaules en y -238 */

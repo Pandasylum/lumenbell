@@ -12,14 +12,14 @@ canvas{display:block;width:100%;border:1px solid var(--line);background:#120f1c}
 <div id="cadre"><canvas id="cv"></canvas><p id="cap"></p></div><div id="ligne"><div></div></div>
 <div class="bar"><button id="tout" class="on">Enchaîner</button><button id="pause">Pause</button><button id="lang">English</button></div><div id="vues"></div>
 <script>/*JS*/
-(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),F=PL.films;let cur=0,t=0,last=0,stop=false,tout=true,lang='fr',old='';
+(async()=>{const $=q=>document.querySelector(q),cv=$('#cv'),F=PL.films;let cur=0,t=0,last=0,stop=false,tout=true,lang='fr',old='';
 const fit=()=>{const r=cv.getBoundingClientRect().width,d=Math.min(2,devicePixelRatio||1);cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
 const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,{lang});$('#ligne div').style.width=100*t/F[cur].d+'%';
-  const f=F[cur],key=cur+lang;if(key!==old){old=key;const c=$('#cap'),n=lang==='en'?f.en:f.fr,v=lang==='en'?f.ve:f.v;c.textContent=n;if(v){const i=document.createElement('i');i.textContent=lang==='en'?'\u201c'+v+'\u201d':'« '+v+' »';c.appendChild(i)}}};
+  const f=F[cur],key=cur+lang;if(key!==old){old=key;const c=$('#cap'),n=lang==='en'?f.en:f.fr,v=lang==='en'?f.ve:f.v;c.textContent=n;c.style.color=f.carte?'#fff':'';if(v){const i=document.createElement('i');i.textContent=lang==='en'?'\u201c'+v+'\u201d':'« '+v+' »';c.appendChild(i)}}};
 const bs=[];const va=i=>{cur=i;t=0;bs.forEach((b,j)=>b.classList.toggle('on',j===i));if(stop)dessine()};
 let g='',bar=null;F.forEach((f,i)=>{if(f.g!==g){g=f.g;const h=document.createElement('h2');h.textContent=g;bar=document.createElement('div');bar.className='bar';$('#vues').append(h,bar)}const b=document.createElement('button');b.textContent=f.lab;b.onclick=()=>va(i);bs.push(b);bar.appendChild(b)});
-/* la lecture enchaînée saute les défaites et suit une seule des deux fins */
-const suite=i=>{const s=F[i].g==='Fin · sacrifier';let j=i+1;while(j<F.length&&(F[j].lab.startsWith('Défaite')||(s&&F[j].g==='Fin · sceller')))j++;return j%F.length};
+/* la lecture enchaînée suit une seule des deux fins */
+const suite=i=>{const s=F[i].g==='Fin · sacrifier';let j=i+1;while(j<F.length&&s&&F[j].g==='Fin · sceller')j++;return j%F.length};
 $('#tout').onclick=e=>{tout=!tout;e.currentTarget.classList.toggle('on',tout)};$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};$('#lang').onclick=e=>{lang=lang==='fr'?'en':'fr';e.currentTarget.textContent=lang==='fr'?'English':'Français';dessine()};
-PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;t+=dt;if(t>=F[cur].d){if(tout)va(suite(cur));else t=0}dessine()})(0);window.PL=PL})()
+await Promise.all(['600','700','800'].map(w=>document.fonts.load(w+' 40px "Alegreya SC"')).concat(document.fonts.load('22px "Alegreya Sans"'))).catch(()=>{});window.PL=PL;PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;t+=dt;if(t>=F[cur].d){if(tout)va(suite(cur));else t=0}dessine()})(0);window.PL=PL})()
 </script></body></html>
