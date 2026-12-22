@@ -16,10 +16,10 @@ Demande : « créer un squelette pour maintenir la cohérence DA et sonore sur l
 Les limites sont dans les tables en tête du fichier. **Un écart déjà présent est noté dans `tests/squelette-ecarts.json` et ne bloque pas ; un écart nouveau, ou qui grossit de plus de 15 %, fait échouer la CI.** Écart réglé : `--update` l'enlève. Relever un écart est une décision.
 
 ## 3. Ce qu'il ne fait pas
-Il ne juge ni la beauté, ni la ressemblance à la planche : l'œil et `docs/DA-REGLES.md` restent la preuve. Le temps par image est donné à titre indicatif (il dépend de la machine). Les légendes ne sont contrôlées que contre le Veilleur dessiné en direct. Le final du C1 n'est vu que dans le code, pas à l'écoute.
+Il ne juge ni la beauté, ni la ressemblance à la planche : l'œil et `docs/DA-REGLES.md` restent la preuve. Le temps par image est donné à titre indicatif (il dépend de la machine). Les légendes ne sont contrôlées que contre le Veilleur dessiné en direct.
 
 ## 4. Écarts trouvés le 22 déc.
-- C1 : synthèse dans `64-music` (final, plan large) ; 2 lignes de `shared/` recopiées (`21-decor-kit`) ; Fonderie (P2) plus chaude que le reste (fond validé, gardé) ; légende sur les jambes du Veilleur (intro, plan 3) ; intro 8 Mpx, outro 51 Mo de calques.
+- C1 : 2 lignes de `shared/` recopiées (`21-decor-kit`) ; Fonderie (P2) plus chaude que le reste (fond validé, gardé) ; légende sur les jambes du Veilleur (intro, plan 3) ; intro 8 Mpx, outro 51 Mo de calques.
 - C2 : foudre recopiée ; repli synthétique jamais entendu et réverbération dans `04-sfx`, `64-music` ; P3 46 Mo de calques.
 - C3 : vortex rangé dans le chapitre (dessin validé ; à passer dans `shared/` avant qu'un autre chapitre s'en serve) ; P2 5,6 Mpx, outro 36 Mo.
 - Sons : 20 fichiers qu'aucun chapitre ne prend ; 4 partent avec un silence ; 2 trop faibles, 1 trop fort.
