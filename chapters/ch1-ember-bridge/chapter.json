@@ -45,7 +45,7 @@
     },
     "fracas-c1": "commun",
     "frappe": "commun",
-    "glas": "outro",
+    "glas": "final",
     "grand-elan": "commun",
     "grondement-c1": "commun",
     "haut-fait": "commun",
@@ -53,15 +53,15 @@
     "impact-lourd-c1": "commun",
     "musique-finale-1": {
       "fichier": "musique-c1-finale-1",
-      "groupe": "outro"
+      "groupe": "final"
     },
     "musique-finale-2": {
       "fichier": "musique-c1-finale-2",
-      "groupe": "outro"
+      "groupe": "final"
     },
     "musique-finale-3": {
       "fichier": "musique-c1-finale-3",
-      "groupe": "outro"
+      "groupe": "final"
     },
     "musique-intro": {
       "fichier": "musique-c1-intro",
@@ -69,7 +69,7 @@
     },
     "musique-large": {
       "fichier": "musique-c1-large",
-      "groupe": "outro"
+      "groupe": "final"
     },
     "musique-menu": {
       "fichier": "musique-c1-menu",
@@ -93,19 +93,19 @@
     },
     "musique-p3-1": {
       "fichier": "musique-c1-p3-1",
-      "groupe": "phase3"
+      "groupe": "palier1"
     },
     "musique-p3-2": {
       "fichier": "musique-c1-p3-2",
-      "groupe": "phase3"
+      "groupe": "palier2"
     },
     "musique-p3-3": {
       "fichier": "musique-c1-p3-3",
-      "groupe": "phase3"
+      "groupe": "palier3"
     },
     "musique-p3-4": {
       "fichier": "musique-c1-p3-4",
-      "groupe": "phase3"
+      "groupe": "palier4"
     },
     "orbe": "commun",
     "plongeon": "phase2",

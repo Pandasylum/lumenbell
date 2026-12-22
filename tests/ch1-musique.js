@@ -19,6 +19,12 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  await p.evaluate(()=>{__t.getR().u5=true});await p.waitForTimeout(300);await p.evaluate(()=>{__t.getR().u55=true});await p.waitForTimeout(300);
  ok(await montees()===3,'une montée par rage, une seule fois ('+await montees()+')');
  ok(await p.evaluate(()=>__t.MUS.key)==='musique-p3-4','dernier palier : musique-p3-4');
+ // palier suivant pas encore décodé : la musique en cours continue, puis la suivante prend le relais
+ await p.evaluate(()=>{const R=__t.getR();R.u55=false;R.u5=false});await p.waitForFunction(()=>__t.MUS.key==='musique-p3-2'&&__t.MUS.n>0,null,{timeout:5000});
+ await p.evaluate(()=>{const A=__t.LB.audio;window.__has=A.has;A.has=n=>n!=='musique-p3-3'&&window.__has(n);__t.getR().u5=true});await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>__t.MUS.key==='musique-p3-2'&&__t.MUS.tr.hs.some(h=>!h.ended)),'palier pas prêt : pas de blanc, la musique en cours continue');
+ await p.evaluate(()=>{__t.LB.audio.has=window.__has});await p.waitForFunction(()=>__t.MUS.key==='musique-p3-3'&&__t.MUS.n>0,null,{timeout:3000});ok(true,'palier prêt : il prend le relais');
+ await p.evaluate(()=>{__t.getR().u55=true});await p.waitForTimeout(300);
  // final
  await p.evaluate(()=>{window.__go=[];__t.startFinale()});await p.waitForFunction(()=>__t.MUS.cur==='finale'&&__t.MUS.n===3,null,{timeout:5000});
  const f=(await p.evaluate(()=>({FIN:{d:__t.FIN.debut,c:__t.FIN.coup,h:__t.FIN.chute},t0:__t.MUS.t,go:window.__go.filter(x=>x.d>2.9).slice(-3)}))),e=f.go.map(x=>x.t-f.t0),v=[f.FIN.d,f.FIN.c,f.FIN.h];

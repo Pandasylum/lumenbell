@@ -24,10 +24,11 @@ function bandeSon(nom){
     go();if(!h&&!iv)iv=setInterval(go,MT.step);
   }};
 }
-/* Scènes sonores : chaque scène ne décode que son groupe de sons (dossiers de chapters/ch1-ember-bridge/sounds/ : menu, intro, phase1, phase2, phase3, outro ; la racine = groupe commun,
-   toujours gardé : bruitages qui servent dans plusieurs scènes) ; LB.audio.scene(scène, en avance) charge en avance la scène suivante et libère les tampons des autres (le fichier compressé reste).
-   La fin du combat (finale), le plan large et l'outro forment la scène « outro ». Décision : docs/decisions/2026-11-28-charger-par-scene.md. */
-const SCENE_NEXT={intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
+/* Scènes sonores : chaque scène ne décode que ses groupes de sons (clé « groupe » de chapter.json ; « commun » toujours gardé) ; LB.audio.scene(en cours, en avance) charge en avance
+   la suite et libère les tampons des autres (le fichier compressé reste). Une musique décodée pèse 11,5 Mo par minute : en phase III, seuls le palier en cours et le suivant sont décodés
+   (groupes palier1 à palier4), puis « final » (glas, trois fichiers du final, plan large) au dernier palier. Décisions : docs/decisions/2026-11-28-charger-par-scene.md, 2026-12-22-c1-musiques.md. */
+const SCENE_NEXT={intro:['phase1'],phase1:['phase2'],phase2:['phase3','palier1'],outro:['menu']};
+const PALIERS=4;
 const SCENE_WAIT=2000;   /* ▶ Intro / ▶ Outro du menu : attente maximale (ms) du décodage de la bande son avant de lancer la cinématique */
 /* scène du jeu en cours (hors menu et cinématiques) */
 function sceneGame(){
@@ -42,16 +43,24 @@ function sceneNow(){
   if(!menuEl.hidden)return 'menu';
   return sceneGame();
 }
-/* scènes à charger en avance : depuis le menu, la partie reprenable (si une est en cours) et le début du jeu (l'intro tant qu'elle n'a pas été vue) */
-function sceneAhead(sc){
-  if(sc!=='menu')return SCENE_NEXT[sc];
-  const S=R||Q||G,a=[];
-  if(S&&(S.mode==='play'||S.mode==='intro'))a.push(sceneGame());
-  a.push(CINE.seen()?'phase1':'intro');
-  return a;
+/* groupes de la partie en cours : [à jouer maintenant, à préparer] ; après une défaite en phase III, le nouvel essai repart au palier 1 */
+function gameGroups(){
+  const sc=sceneGame();
+  if(sc==='outro')return[['final'],['outro']];
+  if(sc!=='phase3')return[[sc],SCENE_NEXT[sc]];
+  const n=musLvl()-2,next=[n<PALIERS?'palier'+(n+1):'final'];
+  return[['phase3','palier'+n],R.mode==='lost'?['palier1']:next];
+}
+/* groupes de la scène sc ; depuis le menu : la partie reprenable (si une est en cours) et le début du jeu (l'intro tant qu'elle n'a pas été vue) */
+function sceneGroups(sc){
+  if(sc==='menu'){
+    const S=R||Q||G,a=S&&(S.mode==='play'||S.mode==='intro')?gameGroups()[0]:[];
+    return[['menu'],[...a,CINE.seen()?'phase1':'intro']];
+  }
+  return sceneHold||CINE.playing()||OUTRO.playing()?[[sc],SCENE_NEXT[sc]]:gameGroups();
 }
 function sceneTick(){
-  try{const sc=sceneNow();LB.audio.sceneIf(sc,sceneAhead(sc))}catch(e){}   /* outil commun : scene() seulement au changement */
+  try{LB.audio.sceneIf(...sceneGroups(sceneNow()))}catch(e){}   /* outil commun : scene() seulement au changement */
 }
 /* lance cb quand la bande son nom est décodée (au plus max ms ; tout de suite si le fichier n'est pas dans la page : copie de test, groupe absent) */
 function whenSound(grp,nom,cb,max){
@@ -59,7 +68,7 @@ function whenSound(grp,nom,cb,max){
   sceneHold=grp;sceneTick();
   (function w(){if(!st()||st()==='fail'||LB.audio.has(nom)||performance.now()-t0>max){try{cb()}finally{sceneHold=null}}else setTimeout(w,40)})();
 }
-const MUS={cur:null,key:null,tr:null,t:0,n:0,ctx:null,bus:{}};
+const MUS={cur:null,key:null,f:null,tr:null,t:0,n:0,ctx:null,bus:{}};
 function musKind(){
   const AC=LB.audio.ctx;
   if(!LB.audio.sound||!LB.audio.music||!AC||AC.state!=='running')return null;
@@ -90,13 +99,16 @@ function musTick(){
       MUS.bus={};   /* fichiers déjà mixés : ni compresseur ni écho */
       ['menu','game','rise','finale','space'].forEach(n=>{const g=AC.createGain();g.gain.value=0;g.connect(LB.audio.mus);MUS.bus[n]=g});
     }
-    const f=k==='menu'||k==='space'?MFILE[k]:k==='game'?MFILE[musLvl()]:null,key=f?f.n:k;
+    let f=k==='menu'||k==='space'?MFILE[k]:k==='game'?MFILE[musLvl()]:null;
+    /* palier suivant pas encore décodé : la musique en cours continue, jamais de blanc */
+    if(f&&k===MUS.cur&&MUS.f&&MUS.n&&f!==MUS.f&&!LB.audio.has(f.n))f=MUS.f;
+    const key=f?f.n:k;
     if(k!==MUS.cur||key!==MUS.key){
       const now=AC.currentTime,prev=MUS.tr;
       if(k!==MUS.cur)for(const n in MUS.bus){const g=MUS.bus[n].gain,on=n===k||(n==='rise'&&k==='game');g.cancelScheduledValues(now);if(n==='finale'&&on)g.setValueAtTime(MVOL[n],now);else g.setTargetAtTime(on?MVOL[n]:0,now,on?.35:.12)}   /* le final attaque sur la foudre : pas de fondu d'entrée */
       musEnd(prev,now,k?MT.fade:MT.cut);MUS.tr=null;
       if(f||k==='finale'){const g=AC.createGain();g.connect(MUS.bus[k]);if(prev&&f){g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(1,now+MT.fade)}MUS.tr={g,hs:[]}}
-      MUS.cur=k;MUS.key=key;MUS.t=now+MT.delay;MUS.n=0;
+      MUS.cur=k;MUS.key=key;MUS.f=f;MUS.t=now+MT.delay;MUS.n=0;
       if(k==='finale')MUS.t=now+.05-(R.fin?R.fin.t:0);   /* instant 0 du final sur l'horloge audio */
     }
     if(!k)return;
