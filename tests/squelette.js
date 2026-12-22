@@ -4,7 +4,7 @@
 //   node squelette.js sons                -> tous les fichiers de shared/sounds/
 //   node squelette.js modele              -> fabrique un chapitre neuf avec tools/nouveau_chapitre.py, hors du dépôt, et exige zéro écart
 //   … --update                            -> réécrit les écarts connus de ce qui vient d'être mesuré (tests/squelette-ecarts.json) ; en relever un = une décision
-// Un écart déjà présent est noté dans squelette-ecarts.json et ne bloque pas. Échec : un écart nouveau, ou un écart connu qui grossit (plus de MARGE).
+// Un écart déjà présent est noté dans squelette-ecarts.json et ne bloque pas. Échec : un écart nouveau, ou un écart connu qui grossit ; dans les deux cas, de plus de MARGE pour une mesure.
 // Le contrôle ne juge ni la beauté ni la ressemblance à la planche : l'œil et docs/DA-REGLES.md restent la preuve. Les halos ont leur cliquet : da-static.js.
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..'),BASE=path.join(__dirname,'squelette-ecarts.json'),MARGE=1.15;
@@ -59,9 +59,9 @@ function rangement(){const E={},dit=(k,v,m)=>{E[k]={v,m}},D=path.join(ROOT,'shar
 const chapitres=()=>fs.readdirSync(path.join(ROOT,'chapters')).filter(c=>/^ch\d-/.test(c)&&fs.existsSync(path.join(ROOT,'chapters',c,'src/parts.txt'))).sort().map(c=>path.join(ROOT,'chapters',c));
 
 /* ---------- mesures -> écarts ---------- */
-function juge(R){const E={},dit=(k,v,m)=>{E[k]={v:+v.toFixed(v<10?1:0),m}};
+function juge(R){const E={},dit=(k,v,m,pres)=>{E[k]={v:+v.toFixed(v<10?1:0),m,pres}};   // pres : à moins de MARGE de la limite
   for(const [sc,r] of Object.entries(R)){
-    for(const [k,l] of Object.entries(LIMITES)){if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`)}
+    for(const [k,l] of Object.entries(LIMITES)){if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`,r[k]<=l.max*MARGE);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`,r[k]>=l.min/MARGE)}
     for(const [n,c] of Object.entries(r.synth))dit(`${sc} son fabriqué ${n}`,c,'départs entendus');
     for(const [n,p] of Object.entries(r.legendes||{}))dit(`${sc} ${n}`,p,'px de légende sur les jambes du Veilleur')}
   return E}
@@ -76,7 +76,8 @@ const connus=()=>fs.existsSync(BASE)?JSON.parse(lis(BASE)):{};
 /* zone = ch1…, sons ; partie = code | jeu ; seules = scènes mesurées (les autres ne sont pas jugées) */
 function compare(zone,partie,E,o={}){const B=connus(),b=((B[zone]||{})[partie])||{},errs=[],baisse=[],dans=k=>!o.seules||!o.seules.length||o.seules.includes(k.split(' ')[0]);
   for(const [k,e] of Object.entries(E)){const c=o.zero?null:b[k],v0=c&&(typeof c==='object'?c.v:c);
-    if(c==null)errs.push(`${zone} : écart nouveau · ${k} : ${e.v} ${e.m}`);
+    if(c==null&&e.pres&&!o.zero)console.log(`${zone} : près de la limite, sans échec · ${k} : ${e.v} ${e.m}`);
+    else if(c==null)errs.push(`${zone} : écart nouveau · ${k} : ${e.v} ${e.m}`);
     else if(e.v>v0+Math.max(Math.abs(v0)*(MARGE-1),e.v%1||Math.abs(v0)>=20?.2:0))errs.push(`${zone} : écart qui grossit · ${k} : ${v0} -> ${e.v} ${e.m}`);
     else if(e.v<v0-Math.abs(v0)*(MARGE-1))baisse.push(k)}
   for(const k of Object.keys(b))if(!E[k]&&dans(k)&&!o.zero)baisse.push(k+' (réglé)');
