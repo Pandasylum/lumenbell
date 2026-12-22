@@ -35,7 +35,7 @@ LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:fl
 LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
   let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null;   /* E : ailes de l'image (unités), 0 hors paysage bas */
-  function wings(){const L=T.land,mm=matchMedia('(max-height:'+L.low+'px) and (orientation:landscape)').matches;E=0;
+  function wings(){const L=T.land,mm=LB.pc||matchMedia('(max-height:'+L.low+'px) and (orientation:landscape)').matches;E=0;
     if(mm){const sw=innerWidth,sh=innerHeight,aw=Math.min(sw,sh*16/9);if(sw>aw+4)E=Math.min(L.max,Math.ceil((sw-aw)/2*960/aw)+2)}
     document.documentElement.classList.toggle('cine-land',!!E);return E}
   function mount(){

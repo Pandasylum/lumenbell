@@ -14,13 +14,13 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 8 | `'Chapter '+LB.ROMAN[n]+' · '+title` | `'Chapitre '+LB.ROMAN[n]+' · '+title` |
 | 9 | Chapters | Chapitres |
 | 10 | `o.en` | `o.fr` |
-| 11 | Exit fullscreen | Quitter le plein écran |
-| 12 | Fullscreen | Plein écran |
-| 13 | Menu | Menu |
-| 14 | Leave the fight? | Quitter le combat ? |
-| 15 | Fight paused | Combat en pause |
-| 16 | The current fight will be lost. | Le combat en cours sera perdu. |
-| 17 | Resume | Reprendre |
+| 11 | Menu | Menu |
+| 12 | Leave the fight? | Quitter le combat ? |
+| 13 | Fight paused | Combat en pause |
+| 14 | The current fight will be lost. | Le combat en cours sera perdu. |
+| 15 | Resume | Reprendre |
+| 16 | Retry | Réessayer |
+| 17 | Options | Options |
 | 18 | Menu | Menu |
 | 19 | Leave | Quitter |
 | 20 | Stay | Rester |
@@ -62,3 +62,18 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 56 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
 | 57 | Watch the animation | Voir l’animation |
 | 58 | `o.en` | `o.fr` |
+| 59 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 60 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 61 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 62 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 63 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
+| 64 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
+| 65 | Action | Action |
+| 66 | Pause | Pause |
+| 67 | Retry | Réessayer |
+| 68 | Space | Espace |
+| 69 | Shift | Maj |
+| 70 | Keys | Touches |
+| 71 | Default | Par défaut |
+| 72 | `S.label[0]` | `S.label[1]` |
+| 73 | `o[1]` | `o[2]` |

@@ -5,7 +5,7 @@
    tailles, écran de démarrage, boutons de rejeu, Entrée / Espace au menu, repère d'aide), le Chapitre II pour l'outillage
    (carte déclarative, relâchement, zones sûres). Le chapitre ne déclare qu'une table CHAPTER (docs/PRINCIPES.md) :
    n, id, title, color (code couleur), color2 (clair : ligne du chapitre, note de l'Épreuve), rgb (halos), menu {bg, glowA,
-   titleA, particles, t}, trial {name}, player, tag? (accroche), how? (mode d'emploi), next {n, title, open?} (plus affiché depuis le hub : remplacé par « Chapitres », voir LB.HUB), help {offer?},
+   titleA, particles, t}, trial {name}, player, next {n, title, open?} (plus affiché depuis le hub : remplacé par « Chapitres », voir LB.HUB), help {offer?},
    et les fonctions trialOpen(), endSeen(), best(n), fmt(t). Un texte est une fonction qui rend la chaîne déjà traduite
    (le chapitre y appelle sa fonction de texte) ou un objet {en, fr}. Le style (LB.UI_CSS) est créé ici avec les couleurs du chapitre.
    Les textes communs (difficultés, sous-titres, boutons) sont ici, en LB._(en, fr). Aucun mot d'annonce. */
@@ -52,10 +52,10 @@ try{const mq=matchMedia('(prefers-reduced-motion: reduce)'),f=()=>LB.motion.appl
    HUB_T.touch) ; les lignes sont dans LB.SETTINGS_T (plus bas), le panneau dans LB.settings. */
 LB.SET_T={w:'min(92vw,380px)',gear:24,touch:48};
 LB.MENU_T={
-  /* placement commun à tous les chapitres (aucune position propre à un chapitre) : largeur de la carte et des difficultés, lignes réservées
-     de l'accroche et du mode d'emploi (px ; réservées même si le chapitre n'en a pas, pour que les boutons restent au même endroit) */
+  /* placement commun à tous les chapitres (aucune position propre à un chapitre) : largeur de la carte et des difficultés.
+     PC et téléphone en paysage : places de 36-ecran.js */
   cardW:'min(94vw,580px)',btnFs:'min(18px,2.8vw)',   // police du nom d'une difficulté : ne passe jamais à la ligne (4 colonnes jusqu'à 480 px)
-  nextW:'min(100%,240px)',nextFs:'clamp(12px,3.7vw,15px)',nextH:44,tagH:42,howH:21,
+  nextW:'min(100%,240px)',nextFs:'clamp(12px,3.7vw,15px)',nextH:44,
   back:{fg:'#f0e8df',line:'#2d2438',bg:'rgba(10,7,16,.6)',hover:'rgba(255,255,255,.08)'},   // couleurs du lien « Chapitres » vers le hub : les mêmes dans tous les chapitres (celles du Chapitre I)
   /* roue de réglages en jeu (même rendu que le bouton MENU / Pause) : hauteur, hauteur tactile, hauteur paysage bas, icône ; seuils des deux placements
      (portrait : en-tête, à droite de MENU ; paysage bas : ligne Pause / Réessayer) */
@@ -229,11 +229,9 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mcard h2 span{color:'+c+'}\n'+
  '.tt .orn{display:block;position:relative;width:min(5.4em,85%);margin:.06em auto 0}.tt .orn svg{display:block;width:100%;height:auto}.tt .orn .clo{position:absolute;left:'+LB.CLOCHE.left+';top:0;width:'+LB.CLOCHE.width+';overflow:visible}\n'+
  '.tt svg path,.tt svg circle{fill:var(--lis)}\n'+
- '.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:translateY('+M.raise+')}\n'+
- '@media (max-height:'+M.raiseMinH+'px){.ov.menu .mcard .eyebrow,.ov.menu .mcard h2,.ov.menu .mcard .tag{transform:none}}   /* écran bas : pas de remontée, le titre ne sort jamais de l\'écran */\n'+
+ '.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:translateY('+M.raise+')}\n'+
+ '@media (max-height:'+M.raiseMinH+'px){.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}}   /* écran bas : pas de remontée, le titre ne sort jamais de l\'écran */\n'+
  '.mcard .eyebrow.chap{font-size:16px;letter-spacing:.06em;color:'+c2+';margin-top:-4px}\n'+
- '.mcard .tag{margin:0;color:var(--muted);font-size:14px;max-width:46ch;min-height:'+M.tagH+'px}\n'+
- '.mcard .how{margin:0;font-size:14px;color:var(--muted);min-height:'+M.howH+'px}\n'+
  '.mcard .tnote{width:100%;max-width:420px;box-sizing:border-box;text-align:left;padding:12px 16px;border-left:3px solid '+c+';font-size:14px;line-height:1.45;color:var(--muted)}\n'+
  '.mcard .tnote[hidden]{display:none}\n'+
  '.mcard .tnote b{display:block;margin-bottom:6px;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.04em;color:'+c2+'}\n'+
@@ -244,9 +242,9 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.mph button span{font-size:14px;color:var(--muted)}\n'+
  '.mph button:disabled{opacity:.45;cursor:not-allowed}\n'+
  '.mph[hidden]{display:none}\n'+
- '@media (max-width:560px){.mcard .tag,.mcard .how{display:none}.mcard{gap:8px}.mcard h2{font-size:34px}}\n'+
+ '@media (max-width:560px){.mcard{gap:8px}.mcard h2{font-size:34px}}\n'+
  '@media (max-width:480px){.mph{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}.mph button b{font-size:17px;letter-spacing:.03em}.ov.menu{padding:16px 12px}.mcard h2{font-size:clamp(34px,11vw,48px)}}\n'+
- '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt .orn{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .tag,.ov.menu .mcard .how{display:none}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
+ '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt .orn{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
  '@media (max-height:'+M.tinyH+'px) and (orientation:landscape){.ov.menu{padding-block:4px}.mcard{gap:4px;padding:0}.mcard .tnote{line-height:1.2}.mcard h2{font-size:26px;line-height:.85}.mcard .eyebrow.chap{font-size:14px;margin-top:0}.mcard .tnote{padding:4px 10px}.mcard .tnote b{font-size:14px}.mcard .tnote ul{padding-left:14px}}\n'+
  '#mphT{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}\n'+
  '@media (max-width:480px){#mphT{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}#mphT #mBackT{grid-column:1/-1}}\n'+
@@ -301,7 +299,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape){#gearHead{display:none}.hright>#gearMenu{display:grid}.top>div:first-child{max-width:none}.hright{align-items:center}.phases li{height:'+G.rowH+'px;box-sizing:border-box}.phases button{height:100%;min-height:0}.hright>#menuBtn{height:'+G.rowH+'px;min-height:0;padding-inline:'+G.padMenu+'px}}\n'+
  '@media (max-height:'+G.lowH+'px) and (orientation:landscape) and (max-width:'+G.compactW+'px){.phases button{min-width:'+G.lowMinPh+'px;padding-inline:'+G.lowPadPh+'px}.hright .mbtn:not(.gear){padding-inline:'+G.lowPadMenu+'px}}   /* colonne étroite : la frise se resserre pour ne pas toucher la zone de la roue */\n'+
  '@media (pointer:coarse){.ov.menu .mbtn{min-height:'+M.btnH+'px}}\n'+
- '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'};
+ '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'+LB.ECRAN_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS()};
 LB.ui=(()=>{
   const $=id=>document.getElementById(id),mk=(tag,attrs,html)=>{const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e};
   let styled=false;
@@ -322,7 +320,7 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
  document.head.appendChild(st);
  let raf=0;
  function fit(){raf=0;const w=document.querySelector('.wrap');if(!w)return;
-  R.style.setProperty('--fit','1');
+  R.style.setProperty('--fit','1');if(matchMedia(LB.ECRAN_T.pcMq).matches)return;   /* PC : mise en page de 36-ecran.js, sans zoom */
   const h=w.offsetHeight,m=T.margin*2,aw=innerWidth-m,ah=innerHeight-m;let f=1;
   if(mq.matches)f=Math.min(T.max,aw/T.w,ah/h);
   else if(h>innerHeight+2)f=Math.max(T.minMobile,innerHeight/h);
@@ -332,17 +330,6 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
  document.addEventListener('fullscreenchange',ask);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
  document.addEventListener('DOMContentLoaded',ask);ask();
- /* bouton plein écran : écran large et souris seulement (jamais sur mobile / APK) */
- function fsBtn(){const hr=document.querySelector('.hright'),mb=document.getElementById('menuBtn');
-  if(!hr||!mb||document.getElementById('fsBtn')||LB.coarse||!document.fullscreenEnabled||!matchMedia('(pointer:fine)').matches)return;
-  const b=document.createElement('button');b.type='button';b.className='mbtn';b.id='fsBtn';
-  const lab=()=>{b.textContent=document.fullscreenElement?LB._('Exit fullscreen','Quitter le plein écran'):LB._('Fullscreen','Plein écran')};
-  b.addEventListener('click',()=>{(document.fullscreenElement?document.exitFullscreen():R.requestFullscreen()).catch(()=>{});b.blur()});
-  document.addEventListener('fullscreenchange',lab);lab();
-  hr.insertBefore(b,mb);
-  const css=document.createElement('style');css.textContent='@media (max-width:700px),(max-height:520px){#fsBtn{display:none}}';document.head.appendChild(css);
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(lab,50)});setTimeout(lab,0);ask()}
- document.addEventListener('DOMContentLoaded',fsBtn);if(document.readyState!=='loading')fsBtn();
  LB.fit=ask;
 })();
 
@@ -396,7 +383,8 @@ LB.hdr=(()=>{const ws=[];
   const watch=n=>{if(!n||ws.includes(n))return;ws.push(n);try{new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['hidden']})}catch(e){}sync()};
   return{watch,sync}})();
 
-/* ---------- LB.pause : carte de pause (Reprendre, Menu) ----------
+/* ---------- LB.pause : carte de pause (Reprendre, Réessayer, Options, Menu ; Kevin, 22 déc. 2026) ----------
+   Réessayer : la phase en cours (la partie en Épreuve) ; Options : le panneau de réglages, posé par-dessus, la partie reste en pause.
    « Menu » ouvre directement la confirmation (Quitter / Rester) : le combat en pause est perdu. « Quitter » mène au menu du
    chapitre (hh.onMenu), « Rester » rend la carte de pause. Vues : main, confirm (LB.pause.view). Décision docs/decisions/2026-11-04-pause-menu.md.
    stay() : Échap / P sur la confirmation = Rester (rend true s'il a pris la touche) ; enter() : Entrée / Espace sans bouton focalisé
@@ -404,16 +392,19 @@ LB.hdr=(()=>{const ws=[];
 LB.pause=(()=>{
   let ov=null,h={},view='main';
   const q=s=>ov.querySelector(s);
-  const BTN={main:['#pResume','#pMenu'],confirm:['#pLeave','#pStay']},ALL=['#pResume','#pMenu','#pLeave','#pStay'],FOCUS={main:'#pResume',confirm:'#pStay'};
+  const BTN={main:['#pResume','#pRetry','#pOpt','#pMenu'],confirm:['#pLeave','#pStay']},ALL=['#pResume','#pRetry','#pOpt','#pMenu','#pLeave','#pStay'],FOCUS={main:'#pResume',confirm:'#pStay'};
   function setView(v,focus){view=v;if(!ov)return;
     for(const id of ALL)q(id).hidden=!BTN[v].includes(id);
     q('#pBody').hidden=v!=='confirm';lang();
     if(focus)try{q(FOCUS[v]).focus({preventScroll:true})}catch(e){}}
   function mount(stage,after,hh){
     h=hh||{};if(ov)return ov;
-    ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
+    ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pRetry" type="button">Retry</button><button class="btn ghost" id="pOpt" type="button" aria-haspopup="dialog">Options</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
     LB.fx.glide(ov);stage.insertBefore(ov,after?after.nextSibling:null);
     q('#pResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
+    /* Réessayer passe par le bouton du chapitre (caché au PC) ; s'il demande une confirmation (Épreuve : « Abandonner ? »), son libellé est repris ici */
+    const rb=document.getElementById('retryBtn');q('#pRetry').addEventListener('click',()=>{if(rb)rb.click()});if(rb)new MutationObserver(lang).observe(rb,{childList:true,characterData:true,subtree:true});
+    q('#pOpt').addEventListener('click',e=>{e.stopPropagation();LB.settings.ouvre(e.currentTarget)});
     q('#pMenu').addEventListener('click',()=>setView('confirm',true));
     q('#pStay').addEventListener('click',()=>setView('main',true));
     q('#pLeave').addEventListener('click',()=>{setView('main');if(h.onMenu)h.onMenu()});
@@ -423,7 +414,7 @@ LB.pause=(()=>{
   function lang(){if(!ov)return;
     q('#pTitle').textContent=view==='confirm'?LB._('Leave the fight?','Quitter le combat ?'):LB._('Fight paused','Combat en pause');
     q('#pBody').textContent=LB._('The current fight will be lost.','Le combat en cours sera perdu.');
-    q('#pResume').textContent=LB._('Resume','Reprendre');q('#pMenu').textContent=LB._('Menu','Menu');
+    q('#pResume').textContent=LB._('Resume','Reprendre');{const b=document.getElementById('retryBtn');q('#pRetry').textContent=b&&b.textContent.trim()||LB._('Retry','Réessayer')}q('#pOpt').textContent=LB._('Options','Options');q('#pMenu').textContent=LB._('Menu','Menu');
     q('#pLeave').textContent=LB._('Leave','Quitter');q('#pStay').textContent=LB._('Stay','Rester')}
   return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden)return;setView('main');ov.hidden=false;try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;setView('main')}},
     visible(){return!!ov&&!ov.hidden},resume(){if(h.onResume)h.onResume()},get view(){return view},
@@ -469,12 +460,12 @@ LB.menu=(()=>{
     LB.settings.mount(stage,$('mGear'),h.onSet);
     LB.gameGear();
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
-    card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell<i class="orn">'+LB.TITLE_SVG+LB.CLOCHE.svg+'</i></h2><p class="eyebrow chap" id="mEye"></p><p class="tag"></p>'+
+    card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell<i class="orn">'+LB.TITLE_SVG+LB.CLOCHE.svg+'</i></h2><p class="eyebrow chap" id="mEye"></p>'+
       '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button><button class="btn ghost" id="mRetry" type="button" hidden>Retry</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+
       '<div class="tnote" id="trialNote" hidden><b></b><ul>'+LB.TRIAL_RULES.map(()=>'<li></li>').join('')+'</ul></div>'+
-      '<p class="how"></p><p class="ver" aria-label="Version '+LB.VERSION+'">v'+LB.VERSION+'</p>'+
+      '<p class="ver" aria-label="Version '+LB.VERSION+'">v'+LB.VERSION+'</p>'+
       (LB.fromHub?'<div class="mfoot"><button type="button" class="mlink" id="mHub">'+LB.hubIcon()+'<span class="nm"></span></button></div>':''));
     m.appendChild(card);LB.charte.titre(card.querySelector('.tt'),['Lumen','Bell']);
     /* scène : cadrée sur le bas en paysage, entière en portrait (comme au Chapitre I) */
@@ -512,14 +503,12 @@ LB.menu=(()=>{
     document.documentElement.lang=LB.lang.cur;
     update();
     $('mEye').textContent=LB.chapterName(C.n,C.title);
-    m.querySelector('.mcard .tag').textContent=LB.tx(C.tag);
     $('mResume').textContent=LB._('Resume','Reprendre');$('mRetry').textContent=LB._('Retry','Réessayer');
     for(const dk of DK){const bt=m.querySelector('#mphM [data-diff='+dk+']');bt.querySelector('b').textContent=TX[dk]();bt.querySelector('span').textContent=TX['s'+dk[0].toUpperCase()+dk.slice(1)]()}
     m.querySelector('#mphT [data-diff=tn] b').textContent=TX.normal();m.querySelector('#mphT [data-diff=th] b').textContent=TX.hard();
     $('mBackT').querySelector('b').textContent=LB._('‹ Back','‹ Retour');$('mBackT').querySelector('span').textContent=LB._('Difficulties','Difficultés');
     $('trialNote').querySelector('b').textContent=LB.tx(C.trial.name);
     $('trialNote').querySelectorAll('li').forEach((li,i)=>li.textContent=LB.TRIAL_RULES[i]());
-    m.querySelector('.mcard .how').textContent=LB.tx(C.how);
     $('introBtn').textContent='▶ Intro';$('outroBtn').textContent='▶ Outro';
     if(LB.fromHub){$('mHub').querySelector('.nm').textContent=LB._('Chapters','Chapitres');$('mHub').setAttribute('aria-label',LB._('Back to the chapters','Retour aux chapitres'))}
     $('mphM').setAttribute('aria-label',LB._('Choose difficulty','Choisir la difficulté'));$('mphT').setAttribute('aria-label',LB.tx(C.trial.name));
@@ -542,7 +531,7 @@ LB.menu=(()=>{
 
 /* ---------- LB.input : entrées communes ----------
    Action : Espace, flèche haut, W, Z, toucher l'arène ou le bouton d'action ; relâchement (touche, doigt, perte du focus) pour
-   tous ; P / Échap : pause ; R : réessayer ; Entrée / Espace : carte, pause (reprendre) et menu (Normal) ; écran de démarrage :
+   tous ; P : pause ; R : réessayer (ces trois gestes se choisissent dans les réglages : LB.touches) ; Échap : pause ; Entrée / Espace : carte, pause (reprendre) et menu (Normal) ; écran de démarrage :
    seul son bouton agit ; case à cocher focalisée : rien. bind({press, release, pause, retry, skip}) : skip(e) rend true si le
    chapitre a pris la touche (cinématique propre au chapitre). */
 /* ---------- LB.wardFx : le bouton d'action (décision du 21 déc. 2026, planche bouton-roles puis consignes de Kevin) ----------
@@ -556,15 +545,15 @@ LB.wardFx=(()=>{
   let bound=false,on=false,tm=0,t0=0;const el=()=>document.getElementById('ward'),T=LB.WARD_FX,CH=()=>(LB.HERO_T&&LB.HERO_T.release?LB.HERO_T.release.min:.25);
   const down=()=>{const e=el();if(!e||on)return;on=true;e.classList.remove('fx-spark');e.classList.add('fx-on');clearTimeout(tm);tm=setTimeout(()=>{if(on){t0=performance.now();e.classList.add('fx-hold')}},T.hold*1000)};
   const up=()=>{const e=el();if(!e||!on)return;on=false;clearTimeout(tm);const full=e.classList.contains('fx-hold')&&performance.now()-t0>=CH()*1000;e.classList.remove('fx-on','fx-hold');if(full){void e.offsetWidth;e.classList.add('fx-spark')}};
-  return{bind(){LB.wardSym();if(bound)return;bound=true;const e=el();if(!e)return;const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'],S=e.style;
+  return{bind(){LB.wardSym();if(bound)return;bound=true;const e=el();if(!e)return;const S=e.style,act=ev=>LB.touches.est('act',ev);
       S.setProperty('--wardRest',T.rest);S.setProperty('--wardOn',T.live);S.setProperty('--onT',T.on+'s');S.setProperty('--offT',T.off+'s');S.setProperty('--tapT',T.tap+'s');S.setProperty('--sparkT',T.spark+'s');S.setProperty('--chT',T.charge+'s');
       document.addEventListener('pointerdown',ev=>{if(ev.target&&(ev.target.id==='ward'||ev.target.id==='c'))down()},true);
       for(const n of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(n,up,true);
-      window.addEventListener('blur',up);window.addEventListener('keydown',ev=>{if(!ev.repeat&&ACT.includes(ev.key))down()});window.addEventListener('keyup',ev=>{if(ACT.includes(ev.key))up()})},
+      window.addEventListener('blur',up);window.addEventListener('keydown',ev=>{if(!ev.repeat&&act(ev))down()});window.addEventListener('keyup',ev=>{if(act(ev))up()})},
     tap(){const e=el();if(!e)return;e.classList.remove('fx-tap');void e.offsetWidth;e.classList.add('fx-tap')}}})();
 
 LB.input=(()=>{
-  const ACT=[' ','Spacebar','ArrowUp','w','W','z','Z'];let h={},bound=false;
+  const act=e=>LB.touches.est('act',e),est=(id,e)=>LB.touches.est(id,e);let h={},bound=false;
   function bind(hh){h=hh;if(bound)return;bound=true;
     const cv=document.getElementById('c'),ward=document.getElementById('ward'),rel=()=>{if(h.release)h.release()};
     if(LB.wardFx)LB.wardFx.bind();
@@ -573,26 +562,26 @@ LB.input=(()=>{
       t.addEventListener('pointerup',rel);t.addEventListener('pointercancel',rel);t.addEventListener('lostpointercapture',rel)}
     if(ward){ward.addEventListener('click',e=>{if(e.detail===0&&h.press)h.press()});ward.addEventListener('contextmenu',e=>e.preventDefault())}
     window.addEventListener('blur',rel);
-    window.addEventListener('keyup',e=>{if(ACT.includes(e.key)||e.key==='Enter')rel()});   /* Entrée : bouton d'action focalisé (clic clavier) */
+    window.addEventListener('keyup',e=>{if(act(e)||e.key==='Enter')rel()});   /* Entrée : bouton d'action focalisé (clic clavier) */
     window.addEventListener('keydown',e=>{
       if(LB.settings.visible()||LB.settings.handled(e))return;   /* écran de démarrage : seul le bouton agit ; panneau de réglages : ses boutons et ses touches (LB.settings) */
       const k=e.key,a=document.activeElement;
       if(a&&a.tagName==='INPUT')return;
       if(h.skip&&h.skip(e))return;
-      if(e.repeat){if(ACT.includes(k)&&!LB.menu.visible())e.preventDefault();return}
-      if(k==='r'||k==='R'){if(!LB.menu.visible()&&h.retry){e.preventDefault();h.retry()}return}
-      if(k==='p'||k==='P'||k==='Escape'){if(LB.pause.visible()&&LB.pause.stay()){e.preventDefault();return}   /* confirmation : Rester */
+      if(e.repeat){if(act(e)&&!LB.menu.visible())e.preventDefault();return}
+      const ok=k===' '||k==='Enter',carte=ok&&(LB.pause.visible()||LB.menu.visible()||LB.card.visible());   /* sur une carte, Espace et Entrée valident toujours */
+      if(!carte&&est('retry',e)){if(!LB.menu.visible()&&h.retry){e.preventDefault();h.retry()}return}
+      if(k==='Escape'||!carte&&est('pause',e)){if(LB.pause.visible()&&LB.pause.stay()){e.preventDefault();return}   /* confirmation : Rester */
         if(!LB.menu.visible()&&h.pause){e.preventDefault();h.pause()}return}
-      const ok=k===' '||k==='Enter';
       if(LB.pause.visible()){if(ok&&!(a&&LB.pause.el.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.pause.enter()}return}
       if(LB.menu.visible()){const mn=document.getElementById('menu');if(ok&&!mn.contains(a)){e.preventDefault();mn.querySelector('#mphM [data-diff=normal]').click()}return}
       if(LB.card.visible()){if(ok&&!(a&&LB.card.el.ov.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.card.el.go.click()}return}
-      if(ACT.includes(k)){e.preventDefault();if(h.press)h.press()}
+      if(act(e)){e.preventDefault();if(h.press)h.press()}
     });
   }
   /* pause demandée hors clavier (roue de réglages en jeu) : comme P, sans rien faire déjà en pause, au menu ou sur l'écran de démarrage */
   function pause(){if(LB.menu.visible()||LB.pause.visible()||!h.pause)return false;h.pause();return true}
-  return{bind,ACT,pause};
+  return{bind,act,pause};
 })();
 
 /* ---------- LB.hud : barres de vie, nom du boss, sourcil de phase, bouton d'action, frise ----------
@@ -728,7 +717,9 @@ LB.cue=(()=>{
 LB.SETTINGS_T=[
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
-  {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()}
+  {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
+  {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   /* 38-affichage.js */
+  {id:'touches',type:'touches',utile:()=>LB.touches.utile()}   /* 37-touches.js ; absente au doigt */
 ];
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
 LB.gearBtn=()=>'<button class="gear" id="mGear" type="button" aria-haspopup="dialog" aria-expanded="false">'+LB.GEAR_SVG+'</button>';
@@ -750,6 +741,7 @@ LB.settings=(()=>{
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
+      if(S.type==='touches'){LB.touches.sync(row);continue}if(S.type==='liste'){LB.liste.sync(row,S);continue}
       const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
       if(S.type==='slider'){LB.slider.sync(row,S.get());continue}
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
@@ -762,7 +754,8 @@ LB.settings=(()=>{
     hook=onSet||null;if(box)return box;gear=btn;
     box=LB.ui.mk('div',{class:'hset',id:'lbSet',role:'dialog','aria-modal':'true','aria-labelledby':'lbSetT',tabindex:'-1',hidden:''},'<div class="hsbox"><h2 id="lbSetT"></h2><button class="hsx" id="lbSetX" type="button">×</button><div class="hsrows"></div></div>');
     const rows=box.querySelector('.hsrows');
-    for(const S of LB.SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
+    for(const S of LB.SETTINGS_T){if(S.utile&&!S.utile())continue;const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
+      if(S.type==='touches'||S.type==='liste'){if(S.type==='liste')LB.liste.monte(row,S);else LB.touches.monte(row);rows.appendChild(row);continue}
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
       for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
@@ -782,5 +775,5 @@ LB.settings=(()=>{
   function attach(btn,where){if(!btn||extra.includes(btn))return btn;extra.push(btn);
     btn.addEventListener('click',e=>{e.stopPropagation();from=btn;if(!open)LB.input.pause();toggle(!open)});
     if(where)where(btn);lang();return btn}
-  return{mount,attach,lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
+  return{mount,attach,ouvre(b){from=b;toggle(true)},lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
 })();
