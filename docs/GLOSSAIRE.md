@@ -76,7 +76,10 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Les Sonneurs | The Bellringers | — | Corps technique à part (ni rang entre novices et Veilleurs, ni vœu), jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
 | Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, pas dans le jeu. Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
 | Le vœu de silence | The vow of silence | — | Lore seulement : les Veilleurs ignorent la vérité mais ont juré de ne pas parler. Distinct du Serment des Sept | `docs/LORE.md` § 7 ; `docs/decisions/2026-12-22-lore-c6.md` |
-| Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. Il reste sept Liés. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
+| Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. La Couronne garde sept places. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
+| Le Premier | The First | — | Le Premier Lié tel qu’on le nomme au Chapitre VII ; titre de sa phase II. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
+| La tour se souvient | The Tower Remembers | — | Titre de la phase I du Chapitre VII. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
+| The First Bell | The First Bell | — | Titre du Chapitre VII, en anglais y compris en français | `docs/LORE.md` (§ 9) |
 
 ## Éléments de jeu
 
@@ -163,7 +166,7 @@ Seules ces onomatopées et les titres de phase s'affichent (`docs/BIBLE.md`). Le
 | « brisée » pour une chaîne ou une lanterne (« une chaîne cède », « une lanterne s'éteint ») | Formulation retenue | `DECISIONS.md` (« Refonte du lore Ch. I ») ; `docs/LORE.md:118` |
 | Nom, citation, musique ou icône tirés d'une œuvre existante | Propriété intellectuelle | `docs/BIBLE.md` |
 | Texte qui explique l'image | Ce qui se déduit du combat reste déduit | `docs/BIBLE.md` ; `chapters/ch2-silent-bells/CH2-SPEC.md:7` |
-| « huitième Lié », « huitième place » | Abandonnés le 30 octobre : le héros succède au Premier Lié, il reste sept Liés | docs/LORE.md § 8, § 11 |
+| « huitième Lié », « huitième place » | Abandonnés le 30 octobre : le héros succède au Premier Lié, la Couronne garde sept places | docs/LORE.md § 8, § 11 |
 
 ## À trancher
 
