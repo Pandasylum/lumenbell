@@ -20,13 +20,13 @@ const duree=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const BASE={tn:'normal',th:'hard'},DIFFS={
   easy:{heal:true,fr:'Facile',en:'Easy'},normal:{heal:true,fr:'Normal',en:'Normal'},hard:{heal:true,hard:true,fr:'Difficile',en:'Hard'},
   tn:{trial:true,fr:'Épreuve · Normal',en:'Trial · Normal'},th:{trial:true,hard:true,fr:'Épreuve · Difficile',en:'Trial · Hard'}};
-for(const k in DIFFS){DIFFS[k]=LB.diff.apply(BASE[k]||k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(BASE[k]||k,'ch4')}
+for(const k in DIFFS){DIFFS[k]=LB.diff.apply(BASE[k]||k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(BASE[k]||k,'ch4');DIFFS[k].bd2=LB.bossDiff(BASE[k]||k,'ch4','sentinelle')}
 let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur image d'un coup */
 /* état d'une partie, remis à neuf à chaque phase */
-function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),pv=ph===3?d.bd.hp3:d.bd.hp;
+function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),g3=ph===3?neufP3(dk):null,pv=g3?g3.bd.hp3:ph===2?d.bd2.hp:d.bd.hp;
   return Object.assign({key,dk,d,ph,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
-    pl:LB.hero.create(),held:false,pressT:-9,serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
-    t0:gt,runT:0,hits:0,perfects:0,f:ph===1?neufP1():null},LB.rageState.fresh())}
+    pl:LB.hero.create(),held:false,pressT:-9,suite:0,shake:0,
+    t0:gt,runT:0,hits:0,perfects:0,f:ph===1?neufP1():null,g:ph===2?neufP2():null,g3},LB.rageState.fresh())}
 let S=Object.assign(neuf('normal',1),{mode:'menu'});
-const seuils=()=>LB.rageHp(S.d.bd,S.ph);
+const seuils=()=>LB.rageHp(S.g3?S.g3.bd:S.ph===2?S.d.bd2:S.d.bd,S.ph);   /* bd2 : la Sentinelle, g3.bd : le boss de la partie en cours (écarts : LB.BOSS_OVERRIDE) */
 LB.feats.busy=()=>['intro','ko'].includes(S.mode);   /* la cloche d'un haut fait attend la fin d'une scène */

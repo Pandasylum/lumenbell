@@ -69,16 +69,12 @@
   }
  },
  "ch4": {
-  "code": {
-   "texte à écrire": 2
-  },
+  "code": {},
   "jeu": {
    "intro calques": 26,
-   "intro mpx": 5.9,
    "menu calques": 22,
    "menu mpx": 4.3,
    "outro calques": 24,
-   "outro mpx": 5.9,
    "phase1 traces": 1085
   }
  },

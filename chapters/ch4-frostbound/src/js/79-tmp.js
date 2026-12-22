@@ -1,1 +1,0 @@
-const P3={VX:250,HY:432,W_:{},A4:{Q:{get salle(){return K9||(K9=LB.cacheLayer(300,540,c=>{c.fillStyle='#345';c.fillRect(0,0,300,540)}))}},X0:-170,WW:1300},fond(c){c.fillStyle='#234';c.fillRect(-170,0,1300,540);c.fillStyle='#456';c.fillRect(-170,430,1300,110)},roomFront(){},pupitre(){},scribe(){},breath(){}};let K9;

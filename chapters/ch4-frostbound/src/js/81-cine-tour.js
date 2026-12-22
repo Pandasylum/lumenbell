@@ -14,7 +14,8 @@ const rend=k=>{[].concat(C[k]).forEach(LB.mem.zero);delete C[k]};
 LB.mem.set('cine',{uses:['intro','outro'],free(){Object.keys(C).forEach(rend)}});
 const piece=(nom,f,plans)=>{REC[nom]={f,plans};Object.defineProperty(Q,nom,{get(){LB.mem.use('cine');return C[nom]||(C[nom]=f())}})};
 const prepare=p=>{for(const k in REC)if(!C[k]&&REC[k].plans.includes(p)){void Q[k];return true}return false};
-const plan=p=>{for(const k in C)if(!REC[k].plans.includes(p))rend(k);while(prepare(p));};
+/* la salle des archives et le Scribe viennent de la phase III (P3.SALLE) : gardés le temps des plans qui les montrent */
+const plan=p=>{for(const k in C)if(!REC[k].plans.includes(p))rend(k);while(prepare(p));if(p==='i2'||p==='o1')while(P3.SALLE.prepare(p==='o1'));else P3.SALLE.vide()};
 /* ---------- la tour IV : la tour des archives prise dans le givre. Pied en 0, 352 de haut ; g : la version toute givrée de l'outro 3 ---------- */
 function tourIV(g){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const base={eye:-60,D:460,side:1,R:R.pierre};let v;
   const lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(Math.sin(a)-.08)/.92),1.25);
@@ -81,7 +82,8 @@ function borne4(c,x,y,s,i){c.save();c.translate(x,y);c.scale(s,s);c.rotate([-.05
 /* mer de nuages : deux rangs en volume */
 const mer4=(s,z,b)=>LB.cacheLayer(1560,200,c=>V.nuee(c,{w:1560,h:200,z,R:['#2f689b','#4d8bb4','#7bb2cb','#aed6dc','#dff0e4','#fbfcee'],seed:s,lx:860,larg:760,b,dos:3}),{jet:true,k:kM(1)});
 /* ciel, cimes et nuages de la phase I, sans les tours basses */
-function dehors(c,t,o){o=o||{};const q=P1D.Q;c.drawImage(q.ciel,-K4.E,0,960+2*K4.E,400);{const r=rn(77);c.fillStyle='#f4fbf0';for(let i=0;i<16;i++){const x=-E+r()*1300,y=r()*r()*150,f=.5+r()*1.3;c.globalAlpha=.15+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
+function dehors(c,t,o){o=o||{};const q=P1D.Q;{const X=K4.E+24;c.drawImage(q.ciel,-X,0,960+2*X,400)}   /* un peu plus large que l'écran : la caméra glisse de 20 */
+  ;{const r=rn(77);c.fillStyle='#f4fbf0';for(let i=0;i<16;i++){const x=-E+r()*1300,y=r()*r()*150,f=.5+r()*1.3;c.globalAlpha=.15+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
   [[84,330,5,0],[250,430,3.4,1]].forEach(([y,w,v,k],i)=>{const h=w*.32,span=1300+w*1.2,x=1130-((i*span*.36+span*.62+t*v)%span);c.drawImage(q.nu[k],x,y-h*.6,w,h)});
   c.drawImage(q.cimes,-E-(o.dx||0),170+(o.dy||0),q.cimes.width/(q.cimes.height/220),220);c.drawImage(q.nua,-E-((t*2.2)%370),296+(o.dy||0),1500,120)}
 const vig4=c=>c.drawImage(P1D.Q.vig,-K4.E,0,960+2*K4.E,540);

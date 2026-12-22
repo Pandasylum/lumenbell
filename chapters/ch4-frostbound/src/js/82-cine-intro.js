@@ -68,11 +68,11 @@ const registre4=()=>LB.cacheLayer(210,200,c=>{c.translate(104,184);const st=v=>T
   P1D.chaine(c,[60,-122],[30,-14],20,.7);P1D.chaine(c,[-66,-104],[-28,-12],16,.8);neige(c,-72,-34,-113,6,11,1);neige(c,-34,34,-9,6,13,1);glacons(c,-66,68,-103,18,15,8);cristal(c,-34,-2,-.6,24,5,-.05);cristal(c,36,-1,.5,30,6,.05);cristal(c,28,0,.1,18,4,.05)},{jet:true,k:kM(1.6)});
 /* petite plume des novices, tenue par la main qui écrit */
 const plumette=(c,x,y,a,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);brise(c,[[0,0],[0,-12]],PT(.5),1.3);c.fillStyle=PT(.62);c.fill(new Path2D('M0 -8Q-7 -20 1 -40Q3 -22 0 -8Z'));c.fillStyle=PT(.98);c.fill(new Path2D('M0 -8Q7 -20 1 -40Q-1 -22 0 -8Z'));c.restore()};
-const i2=(p,t,lt,st,c)=>{const A=CT4.i2,LU=P1D.LU,l0=LU[0];c.save();D.cam(c,A.z,lp(A.fx[0],A.fx[1],ez(p)),A.fy);P3.fond(c,t,0);c.drawImage(Q.reg,88-104,432-184,210,200);LU[0]=480;
+const i2=(p,t,lt,st,c)=>{const A=CT4.i2,LU=P1D.LU,l0=LU[0];c.save();D.cam(c,A.z,lp(A.fx[0],A.fx[1],ez(p)),A.fy);P3.SALLE.fond(c,t,{vx:-3e3,lan:0});c.drawImage(Q.reg,88-104,432-184,210,200);LU[0]=480;
   [[258,430,0,.94],[388,433,1,.98],[522,437,2,1.02]].forEach(([x,y,v,s],i)=>{const cy=((t+i*.7)%A.cyc)/A.cyc,wr=Math.sin(cy*TAU)*4,lift=cy>.86?Math.sin((cy-.86)/.14*Math.PI)*6:0,k=s*.92;
     const o=BR4.dessine(c,x,y,{v,s,dy:0,i},{pose:{hn:[-50+wr,-64-lift],hf:[-15,-60],palm:'down'},penche:.09+.02*Math.sin(cy*TAU)},t);c.drawImage(Q.ecr,x-72*s-66*k,y+4-128*k,130*k,140*k);
     if(o.hand)plumette(c,o.hand[0]-7*s,o.hand[1]+7*s,.42+.05*Math.sin(cy*TAU*3),s*.95);if(o.mouth)G4.buee(c,o.mouth,(t+i*1.1)%3.1,1)});LU[0]=l0;
-  P3.roomFront(c,t);c.restore();vig4(c)};
+  P3.SALLE.devant(c,t);c.restore();vig4(c)};
 piece('ecr',ecritoire,['i2']);piece('reg',registre4,['i2']);
 /* ---------- intro 3 : la même page, recopiée chaque jour ---------- */
 /* feuille en plongée : même repère que la planche validée */
@@ -116,7 +116,7 @@ const main3=()=>LB.cacheLayer(500,530,c=>{c.translate(40,190);const m=v=>T('main
   for(const [x,y,a,l] of [[34,-42,-.5,11],[56,-24,.1,13],[70,-22,.5,11],[29,-42,-.9,8]])cristal(c,x,y,a,l,2.6,.1);neige(c,50,78,-21,5,3,1);
   /* givre au bord de la manche */
   for(let i=0;i<7;i++){const a=.6+i*.32,x=82+Math.cos(a)*18,y=Math.sin(a)*46;poly(c,[[x-3,y],[x+3.4,y],[x+.4,y+9+((i*5)%4)*4]],T('glace',.86))}},{jet:true,k:kM(1.5)});
-const i3=(p,t,lt,st,c)=>{const A=CT4.i3,z=lp(A.z[0],A.z[1],ez(p));c.save();D.cam(c,2.1,352,268);c.drawImage(P3.A4.Q.salle,P3.A4.X0,0,P3.A4.WW,540);c.restore();c.fillStyle='rgba(3,12,40,.5)';c.fillRect(-E,0,1300,540);
+const i3=(p,t,lt,st,c)=>{const A=CT4.i3,z=lp(A.z[0],A.z[1],ez(p));c.drawImage(Q.mur,-E,0,1300,270);
   c.save();D.cam(c,z,500,300);c.drawImage(Q.tab,-E,196,1300,380);
   /* la lueur de lune derrière la lanterne gelée, puis la lanterne */
   c.save();c.translate(884,152);c.scale(1.55,1.55);c.drawImage(Q.fgel,-48,-34,96,150);{const g=.5+.5*Math.sin(t*.9);c.globalAlpha=.35+.4*g;poly(c,[[10,26],[17,26],[14,46]],T('glace',1));c.globalAlpha=1}c.restore();
@@ -126,5 +126,7 @@ const i3=(p,t,lt,st,c)=>{const A=CT4.i3,z=lp(A.z[0],A.z[1],ez(p));c.save();D.cam
   c.drawImage(Q.main,q.x-40+Math.sin(t*13)*(on?1.1:0),q.y-190-lv+Math.sin(t*17)*(on?1.3:0),500,530);
   /* poussière de givre qui tombe dans la lumière */
   {const r=rn(8);c.fillStyle=T('neige',1,.8);c.beginPath();for(let i=0;i<26;i++){const k=(t*(.03+.05*r())+r())%1,x=520+r()*560-k*120+Math.sin(t*.8+i)*9,y=40+k*430,z9=(.8+r()*1.5)*Math.sin(k*Math.PI);c.moveTo(x+z9,y);c.arc(x,y,Math.max(.1,z9),0,TAU)}c.fill()}c.restore();vig4(c)};
+/* la salle derrière la table, dans l'ombre : rien n'y bouge, un calque suffit */
+piece('mur',()=>LB.cacheLayer(1300,270,c=>{c.translate(E,0);c.save();D.cam(c,2.1,352,268);P3.SALLE.fond(c,0,{vx:-3e3,lan:0});c.restore();c.fillStyle='rgba(3,12,40,.5)';c.fillRect(-E,0,1300,270)},{jet:true,k:kM(1)}),['i3']);
 piece('tab',table3,['i3']);piece('main',main3,['i3']);
 return[i1,i2,i3,i4,i5]})();
