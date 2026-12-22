@@ -183,7 +183,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    const s0=(await state(p)).src[0];await ev(()=>{__t.MUSIC.stop();__t.MUSIC.bed(2)});await sleep(400);const d=(await state(p)).src[0]-s0;ok(d===1&&await ev(()=>__t.MUSIC.bedId)===2,ch+' test : MUSIC.bed(2) lance la boucle d\'ambiance ('+d+')');await ev(()=>__t.MUSIC.fx('hush'));ok(await ev(()=>__t.MUSIC.bedId)===null,ch+' test : hush coupe l\'ambiance');
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
-   const d=await started(()=>{__t.hideMenu();__t.start()});
+   const d=await started(()=>{__t.hideMenu();__t.start();if(__t.getG&&__t.getG())__t.getG().mode='play'});   // l'entrée en scène n'a pas de musique
    if(ch==='ch1')ok(await ev(()=>__t.MUS.cur==='game'&&__t.MUS.key==='musique-p1'&&!!__t.MUS.tr&&__t.MUS.tr.hs.length===1),ch+' test : la musique de jeu (phase I) demarre un tour de fichier ('+d+')');
    else ok(d>3,ch+' test : la musique de jeu demarre des noeuds ('+d+')');
   }

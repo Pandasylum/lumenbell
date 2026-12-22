@@ -9,9 +9,11 @@ const MFILE={menu:{n:'musique-menu',P:58.181818},space:{n:'musique-large',P:32},
 const MFIN=[['musique-finale-1','debut'],['musique-finale-2','coup'],['musique-finale-3','chute']];
 /* Montée d'une rage : le choc du fichier tombe à RISE.choc s ; instant voulu du choc : cri d'agonie, première rage, dernière rage */
 const RISE={choc:1.2,cri:1.2,rage:1.3,derniere:1.5};
-/* volumes de départ de chaque bus (rise : montées des rages) ; fondus (s) : changement de piste, arrêt net (pause, onglet masqué, Musique coupée) */
+/* volumes de départ de chaque bus (rise : montées des rages) ; fondus (s) : changement de piste, arrêt net (pause, onglet masqué, Musique coupée), fin (coup final, défaite,
+   regain de vie). regen : silence du regain de vie (s), le palier suivant revient quand le Colosse se redresse. L'entrée en scène n'a pas de musique.
+   Décision : docs/decisions/2026-12-22-transitions-son.md. */
 const MVOL={menu:.45,game:.6,rise:.6,finale:.65,space:.7,cine:.7};
-const MT={ahead:.6,fade:.25,cut:.02,delay:.08,retry:1000,step:60};
+const MT={ahead:.6,fade:.25,cut:.02,fin:.6,regen:2.5,delay:.08,retry:1000,step:60};
 const musLvl=()=>R?(R.healed?(R.u55?6:R.u5?5:4):3):Q?2:1;
 /* Bande-son d'une cinématique (intro, outro) : un fichier joué une fois, du début de la séquence jusqu'à sa fin ou à « Passer ». Fichier pas encore décodé : réessai pendant MT.retry ms au plus. */
 function bandeSon(nom){
@@ -78,7 +80,8 @@ function musKind(){
   if(R&&R.mode==='finale')return R.fin.t>=FIN.large?'space':'finale';   /* le plan large reprend le thème de la fin (la musique du final s'est tue) */
   if(R&&R.mode==='space')return 'space';
   const S=R||Q||G;
-  return S&&(S.mode==='play'||S.mode==='intro')&&el.ov.hidden?'game':null;
+  if(R&&R.boss.s==='heal'&&R.boss.t<MT.regen)return null;
+  return S&&S.mode==='play'&&el.ov.hidden?'game':null;
 }
 /* fin d'une piste de fichier : fondu de fade s (arrêt net si fade est petit), puis toutes ses sources programmées sont arrêtées */
 function musEnd(tr,now,fade){
@@ -105,8 +108,9 @@ function musTick(){
     const key=f?f.n:k;
     if(k!==MUS.cur||key!==MUS.key){
       const now=AC.currentTime,prev=MUS.tr;
-      if(k!==MUS.cur)for(const n in MUS.bus){const g=MUS.bus[n].gain,on=n===k||(n==='rise'&&k==='game');g.cancelScheduledValues(now);if(n==='finale'&&on)g.setValueAtTime(MVOL[n],now);else g.setTargetAtTime(on?MVOL[n]:0,now,on?.35:.12)}   /* le final attaque sur la foudre : pas de fondu d'entrée */
-      musEnd(prev,now,k?MT.fade:MT.cut);MUS.tr=null;
+      const doux=!k&&!off&&!paused&&menuEl.hidden&&!CINE.playing()&&!OUTRO.playing();   /* le combat se tait de lui-même : fondu, pas de coupure sèche */
+      if(k!==MUS.cur)for(const n in MUS.bus){const g=MUS.bus[n].gain,on=n===k||(n==='rise'&&k==='game');g.cancelScheduledValues(now);if(n==='finale'&&on)g.setValueAtTime(MVOL[n],now);else g.setTargetAtTime(on?MVOL[n]:0,now,on?.35:doux?MT.fin/4:.12)}   /* le final attaque sur la foudre : pas de fondu d'entrée */
+      musEnd(prev,now,k?MT.fade:doux?MT.fin:MT.cut);MUS.tr=null;
       if(f||k==='finale'){const g=AC.createGain();g.connect(MUS.bus[k]);if(prev&&f){g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(1,now+MT.fade)}MUS.tr={g,hs:[]}}
       MUS.cur=k;MUS.key=key;MUS.f=f;MUS.t=now+MT.delay;MUS.n=0;
       if(k==='finale')MUS.t=now+.05-(R.fin?R.fin.t:0);   /* instant 0 du final sur l'horloge audio */

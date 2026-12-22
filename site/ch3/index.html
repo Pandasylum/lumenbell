@@ -7642,7 +7642,7 @@ const MUSIC3=(()=>{
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
     const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';
-    return m==='card'?'menu':null}
+    return m==='card'&&!S.cleared?'menu':null}   // la carte de victoire est muette
   const entry=()=>{const m=S.mode;return m==='intro'||(m==='card'&&S.introCard)};
   const APRES={1:['phase2'],2:['phase3','palier1'],3:['outro']};
   function fight(){
@@ -7657,7 +7657,7 @@ const MUSIC3=(()=>{
     return[['menu'],S.paused&&S.mode==='play'?fight()[0]:[INTRO3.seen()?'phase1':'intro']]}
   function scenes(){
     try{const w=wantKey();LB.audio.sceneIf(...groups());
-      const wm=w&&entry()?null:w;if(wm!==key){if(wm)play(wm);else stop()}ambStep(w)}catch(e){}}
+      const wm=w&&entry()?null:w;if(wm!==key){if(wm)play(wm);else stop()}ambStep(S.mode==='trans'&&$('menu').hidden?'p3':w)}catch(e){}}
   setInterval(tick,100);setInterval(scenes,250);
   return{play,stop,get cur(){return key},get file(){return tr?tr.f.n:null}};
 })();
