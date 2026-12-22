@@ -7,9 +7,9 @@ const ctx=await b.newContext({viewport:{width:640,height:440}});await horloge(ct
 pg.on('pageerror',e=>errs.push(e.message));await pg.addInitScript(()=>{window.__lbTest={skip:6}});
 await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
 await pg.click('#menu [data-diff=normal]');await avance(pg,36000);await attends(pg,'#go');await pg.click('#go');await avance(pg,300);
-await pg.evaluate(()=>{const T=window.__lbTest.c3;let st='idle',since=0,last=null;window.__series=new Map();
-  setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;S.hp=99;S.bossHp=Math.max(S.bossHp,1);
-    for(const r of S.th)if(r.g==='rose'&&r.res==='err')window.__series.set(r,r.ser);
+await pg.evaluate(()=>{const T=window.__lbTest.c3;let st='idle',since=0,last=null,pv0=0,roses=false;window.__series=new Map();
+  setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;S.hp=99;pv0=pv0||S.bossHp;S.bossHp=roses?Math.max(S.bossHp,1):pv0;   /* les sorts sont tirés au sort : le boss garde ses PV tant qu'une rose du sort « roses » n'est pas touchée */
+    for(const r of S.th)if(r.g==='rose'&&r.res==='err'){window.__series.set(r,r.ser);if(r.sp==='roses')roses=true}
     const nx=S.th.filter(t=>!t.res).sort((a,c)=>a.ti-c.ti)[0];
     if(st==='tap'&&gt-since>.08){T.up();st='idle';return}
     if(st==='hold'&&nx&&nx.g==='rel'&&gt>=nx.ti-.005){T.up();st='idle';return}
@@ -17,7 +17,7 @@ await pg.evaluate(()=>{const T=window.__lbTest.c3;let st='idle',since=0,last=nul
     if(nx.g==='rel'){if(nx.learn||nx.ti-gt<=.6){T.down();st='hold';since=gt;last=nx}}
     else if(nx.ti-gt<=.16){T.down();st='tap';since=gt;last=nx}},16)});
 let L=[];const lire=()=>pg.evaluate(()=>[...window.__series].map(([r,ser])=>({sp:r.sp,fin:ser!==window.__lbTest.c3.S().ser,th:ser.th.filter(x=>x.ti>=r.ti).sort((a,b)=>a.ti-b.ti).map(x=>({k:x.k,sp:x.sp,seed:!!x.seed,res:x.res,d:x.ti-r.ti}))})).filter(x=>x.fin));
-for(let i=0;i<240&&!(L.some(x=>x.sp==='roses')&&L.some(x=>x.sp==='sentier')&&L.some(x=>x.sp==='foret'));i++){await avance(pg,1000);L=await lire()}
+for(let i=0;i<400&&!(L.some(x=>x.sp==='roses')&&L.some(x=>x.sp==='sentier')&&L.some(x=>x.sp==='foret'));i++){await avance(pg,1000);L=await lire()}
 for(const x of L){const n=x.sp+' '+x.th.map(t=>t.k+t.d.toFixed(2)+':'+t.res).join(' '),bk=x.th.find(t=>t.k==='back'),su=x.th.filter(t=>t.sp===x.sp&&t.d>0&&t.k!=='back');console.log(n);
   if(!bk||Math.abs(bk.d-.9)>.01)errs.push("l'épine de la rose ne part pas 0,9 s après : "+n);
   else if(!su.length||su[0].d<bk.d+.89)errs.push('le lancer suivant manque ou arrive trop tôt : '+n);
