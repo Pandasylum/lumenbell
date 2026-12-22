@@ -69,7 +69,9 @@
   }
  },
  "ch4": {
-  "code": {},
+  "code": {
+   "vortex 46-p3-signes.js": 1
+  },
   "jeu": {
    "intro calques": 26,
    "menu calques": 22,

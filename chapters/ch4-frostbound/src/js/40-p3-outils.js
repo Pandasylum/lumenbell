@@ -1,6 +1,6 @@
 /* ================= phase III · le Scribe de givre, puis le Grand Blanc =================
    Planche docs/planches/c4-p3-da.html (bouton Après). Tout le dessin de la phase vit dans P3 (fichiers 40 à 49) : ses noms courts ne sortent pas d'ici.
-   P3 rend ce que la logique (52) et l'image (54) utilisent : l'image d'un tour (render), la fabrique des tours (seg) et les trois passages. */
+   P3 rend ce que la logique (49-p3-logic) et l'image (49-p3-render) utilisent : l'image d'un tour (render), la fabrique des tours (seg) et les trois passages. */
 const P3=(()=>{
 let TTG=0,BLT=0;const SOLY=410;   /* horloge du décor ; instant du tour ; sol */
 const D=LB.da;
