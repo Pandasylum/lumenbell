@@ -14,6 +14,7 @@ import base64, json, re, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import assemble
 from assemble import source, chapters
 from strip import strip_page
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,7 +63,7 @@ COMMON = "commun"  # groupe de la racine de sounds/ (toujours charge et garde pa
 def sound_entries(cid):
     """[(nom, fichier, groupe)] de la liste "sounds" de chapters/<id>/chapter.json : {nom: groupe} ou {nom: {"fichier": ..., "groupe": ...}}
     (fichier = nom du .mp3 dans shared/sounds/ quand il differe du nom joue par le jeu). Groupe "commun" = racine, charge d'office."""
-    cfg = json.loads((ROOT / "chapters" / cid / "chapter.json").read_text(encoding="utf-8"))
+    cfg = json.loads((assemble.CH_DIR / cid / "chapter.json").read_text(encoding="utf-8"))
     out = []
     for n, v in sorted(cfg.get("sounds", {}).items()):
         g, fich = (v, n) if isinstance(v, str) else (v["groupe"], v.get("fichier", n))
@@ -135,7 +136,7 @@ def with_sounds(doc, snd):
 
 def build(cid):
     assert cid in chapters(), f"chapitre inconnu '{cid}' (connus : {chapters()})"
-    cfg = json.loads((ROOT / "chapters" / cid / "chapter.json").read_text(encoding="utf-8"))
+    cfg = json.loads((assemble.CH_DIR / cid / "chapter.json").read_text(encoding="utf-8"))
     assert cfg["id"] == cid, cfg
     dist, zpath, title = ROOT / cfg["dist"], ROOT / cfg["zip"], cfg["title"]
     fonts = (ROOT / "build/fonts.css").read_text(encoding="utf-8")

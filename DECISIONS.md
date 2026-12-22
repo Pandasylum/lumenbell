@@ -99,6 +99,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Phare et Sans-Fond redessinés avec les pièces du nouvel Ancien (corps, sorts, contres, entrée, passage, mort) ; lampe de tête de l'Ancien refaite · docs/decisions/2026-12-21-phare.md
 - 2026-12-22 · Contrôle de la structure après la refonte : code mort retiré, planches remplacées archivées, relevé des effets restés dans l'ancien style ; rendu identique · docs/decisions/2026-12-22-controle-structure.md
 - 2026-12-22 · Rangement des musiques et partitions : un seul endroit chacune, aucun double → docs/decisions/2026-12-22-rangement-musiques.md
+- 2026-12-22 · Squelette des chapitres : un modèle à copier (`tools/nouveau_chapitre.py`) et un contrôle automatique de chaque chapitre (`tests/squelette.js`), écarts connus notés sans bloquer → docs/decisions/2026-12-22-squelette.md
 - 2026-12-22 · Musiques du C1 à vrais instruments, violoncelle solo, thèmes inchangés ; final, plan large et montées de rage en fichiers, plus aucune synthèse · docs/decisions/2026-12-22-c1-musiques.md
 - 2026-12-22 · Musiques du C2 à vrais instruments, flûte solo, thèmes inchangés ; plus aucune musique de synthèse ; paliers décodés un par un (`LB.audio.paliers`) · docs/decisions/2026-12-22-c2-musiques.md
 - 2026-12-22 · Musiques du C3 à vrais instruments, cor anglais solo, berceuse et pulsation de 0,45 s inchangées ; paliers décodés un par un · docs/decisions/2026-12-22-c3-musiques.md
