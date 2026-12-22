@@ -383,3 +383,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV, phase III : au fond des archives, le Scribe ne lève pas les yeux. C'est sa plume qui voit le Veilleur, quitte sa main, plonge dans les pages et en ressort en requin.
 - Chapitre IV, phase III : le Grand Blanc croque la lune, l'avale, et sa lumière luit dans son ventre. Il garde chaque blessure jusqu'au dernier coup.
 - Chapitre IV, phase III : des souvenirs dessinés flottent vers le Veilleur. Il faut les laisser venir : les repousser, c'est nourrir le requin.
+- Chapitre IV, l'intro : une tour prise dans la glace, trois novices qui recopient la même page, et les premiers pas dans la neige. Au loin, un aileron.
+- Chapitre IV, l'outro : la lanterne du Scribe reste éteinte, le givre avale la page puis la tour, et la cendre se mêle à la neige.

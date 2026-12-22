@@ -1,5 +1,5 @@
 /* ---------- musiques : des fichiers listés dans chapter.json, un groupe par scène ----------
-   Menu et phase I : le thème du chapitre, violon seul au second tour. Phase II : la garde, puis le heaume fendu (partie 2). Films : encore ceux du Chapitre I.
+   Menu et phase I : le thème du chapitre, violon seul au second tour. Phase II : la garde, puis le heaume fendu (partie 2). Films : un accord par plan (84-cine.js).
    Phase III (docs/decisions/2026-12-21-c4-musiques.md) : le Scribe ; le Grand Blanc, une seule musique, puis son ultime ; la lune dévorée, jouée une fois ; le Grand Blanc avancé, qui monte à chaque rage, puis son ultime et la fin. Six paliers, jamais plus de deux décodés.
    P : durée exacte d'un tour (s), lue dans la partition ; avec P les tours s'enchaînent sans trou (LB.audio.tours), sans P le fichier boucle tel quel. */
 const MUSIQUE=(()=>{
