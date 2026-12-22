@@ -58,12 +58,13 @@ Les Veilleurs croient garder la lumière du monde ; ils gardent en réalité le 
 | Le Déclin | The Waning | Le lent affaiblissement quand plusieurs tours se taisent | Fil général |
 | La Rémanence | Afterglow | L'évaporation du Lumen une fois la Sans-Fond terrassée (animation de fin du chapitre II) : il ne retourne pas dans la lanterne, il retourne à son état principal. La couleur du lumen s’éclaircit vers le blanc en montant : le blanc est l’état principal du Lumen, montré sans être dit. À l'image, une fêlure naît alors sur la cloche de tête : elle ne peut plus être rechargée. | Fil général |
 | Le murmure | (à définir) | Le son de l'Umbryn, un retour au son qui fait perdre la lumière des vivants : c'est la corruption. Elle peut être consentie. Les cloches la repoussent. Il s'entend, sans jamais être nommé, à la naissance de la forme II de la Sans-Fond (chapitre II). | Secret, jamais nommé à l'écran |
-| Les Sonneurs | The Bellringers | Rang de l'ordre : ceux qui réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang utilisé au chapitre III. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.  | À voir |
+| Les Sonneurs | The Bellringers | Corps technique à part (ni rang entre novices et Veilleurs, ni vœu) : ceux qui réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang utilisé au chapitre III. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.  | À voir |
 | Les villageois | The villagers | Les gens du village de la forêt (chapitre III) : ils vénèrent et entretiennent la tour par tradition (elle apporterait prospérité et éloignerait la malchance), sans savoir pourquoi. Ils chantent la berceuse | Chapitre III |
 | Les Égarés | The Lost | Villageois qui se sont perdus dans la forêt la nuit où la cloche s'est tue : ils ont perdu leur lumière, yeux verts fixes, sans qu'on dise pourquoi. Ils la retrouvent quand le Veilleur rallume la lanterne de la tour et rentrent au village | Chapitre III, phase I ; jamais expliqués à l'écran |
 | Le chef du village | The village chief | Le villageois qui porte le bâton de chef. Il revient de la forêt à la tête des égarés qu'il agglomère autour de lui (la Ramure), puis quitte le champ après la phase II, et ne revient que brièvement en phase III pour réveiller la souche. Il ne porte ni cloche ni lanterne | Chapitre III, phase II |
 | La Ramure | The Boughs | Le chef du village et la masse d'égarés agglomérés autour de lui, aux ramures de bois. Titre de la phase II | Chapitre III, phase II |
 | Le Bois-Sourd | The Deafwood | La forêt qui n'entend plus : la souche qui s'éveille sous la tour, puis le cerf de bois qui s'en arrache, avec la lanterne éteinte du Lié en son cœur. Titre de la phase III | Chapitre III, phase III |
+| Le vœu de silence | The vow of silence | Les Veilleurs ignorent la vérité mais ont juré de ne pas parler ; moyen de contrôle des Doyens. Distinct du Serment des Sept. Au chapitre III, le Sonneur devenu Veilleur prête le vœu et ne chante plus (jamais dit à l'écran) | Secret |
 | Les Doyens | The Priors | Les plus anciens de l'ordre, vivants, qui connaissent la vérité et se taisent | À voir |
  
 ## 4. Histoire ancienne
@@ -89,7 +90,7 @@ Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre.
 | 4 · Perdue (le givre) | Le Scribe de givre (IV) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
 | 5 · Ashen Vigil | Le Désenchaîné (V) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
 | 6 · The Breach | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
-| 7 · Le cœur | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
+| 7 · The First Bell | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
  
 ### 5.2 Les parasites
  
@@ -120,7 +121,7 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 | IV · Frostbound | Givre | Bleu-blanc pâle |
 | V · Ashen Vigil | Cendre | Gris argenté |
 | VI · The Breach | Ombre | Violet clair (le Lumen du Lié), virant au violet profond à mesure que le Roi le corrompt |
-| VII · Le cœur | Vide | Blanc, retenu par le Premier Lié : l'Umbryn le dévore |
+| VII · The First Bell | Vide | Blanc, retenu par le Premier Lié : l'Umbryn le dévore |
  
 - **Le héros** a un jaune neutre, sans élément. Quand il tire, le jaune vire vers le jaune-blanc (rendu à tester à l'écran). Son sceptre-lanterne contient un fragment du Lumen plus ancien que celui des autres, c'est pourquoi il peut lier et délier. Son Lumen est affaibli : le blanc d’origine, atténué, se teinte de jaune. Il reste supérieur à celui des autres, et cela se sent dans ses attaques : le blanc ressort dans ses tirs. Le blanc total est réservé au Premier Lié.
 - **Chaque Veilleur porte son Lumen dans une lanterne.** Une lanterne qui s'éteint marque la chute d'un Veilleur ; dans les textes, une lanterne s'éteint, elle n'est jamais « brisée ».
@@ -129,11 +130,12 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 
 ## 7. L'ordre des Veilleurs
 
-Rangs, du plus bas au plus haut : novices, Sonneurs, Veilleurs, Doyens.
+Rangs, du plus bas au plus haut : novices, Veilleurs, Doyens. Les Sonneurs sont un corps technique à part, pas un rang entre novices et Veilleurs, et ne prêtent aucun vœu.
  
 - **Les novices** apprennent à porter une part du Lumen dans une lanterne.
-- **Les Sonneurs** réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang de l'ordre. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.
+- **Les Sonneurs** (corps technique à part, sans vœu) réparent et entretiennent les cloches. Un Sonneur fixe la cloche : il fait en sorte qu'elle continue de sonner quand son pouvoir faiblit, et fait le lien entre la lumière et le son. Rang de l'ordre. « Fixer » = catalyser : le Sonneur fait résonner le Lumen de la cloche, il n’en fournit pas.
 - **Les Veilleurs** gardent les tours et les vallées ; chacun porte son Lumen. Féminin : **Veilleure**. L'ordre est lié : certains membres sont proches.
+- **Le vœu de silence** (The vow of silence) : les Veilleurs ignorent la vérité mais ont juré de ne pas parler. C'est aussi le moyen qu'ont les Doyens de garder le contrôle. Il explique l'absence de dialogues (chapitre V, jeu). Distinct du Serment des Sept. Le chant appartient au village, qui n'a juré aucun vœu.
 - **Les Doyens**, un à trois au plus, connaissent la vérité et se taisent : chacun a peur que dévoiler le secret ne casse le serment. Le principal d’entre eux est devenu le Roi Spectral.
 - **Le héros** est le dernier Veilleur de la tour de la montagne. Il n'est jamais nommé et ne parle pas. Son passé reste inconnu.
   
@@ -149,7 +151,7 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | IV | Frostbound | Perdue | L'oubli : plus personne ne sait ce que la tour retient |
 | V | Ashen Vigil | Perdue | Un serment rompu par amitié |
 | VI | The Breach | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
-| VII | Le cœur | Dénouement | La place du centre : le héros succède au Premier Lié |
+| VII | The First Bell | Dénouement | La place du centre : le héros succède au Premier Lié |
  
 Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (rendu de la fin seulement, jamais le choix de l’issue).
  
@@ -165,7 +167,7 @@ Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III exi
 | IV | Frostbound (anciennement Givre) | La tour du nord, « Perdue » | Les Frères de givre (phase I), la Sentinelle (phase II), le Scribe de givre puis le Grand Blanc (phase III) | Bleu-blanc pâle mat, jamais de blanc pur |
 | V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | L’Argenté (phase I), le Désenchaîné (phase II), les deux puis Cendre-Argent (phase III) | Gris argenté |
 | VI | The Breach (anciennement La brèche) | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
-| VII | Le cœur | Au centre du cercle | Le Premier Lié et l'Umbryn | Blanc |
+| VII | The First Bell | Au centre du cercle | La tour et ses portraits (phase I), le Premier (phase II), puis le Premier et l'Umbryn (phase III) | Blanc |
  
 ### Chapitre I · Ember Bridge (existe, canon)
  
@@ -271,17 +273,40 @@ Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 
 Textes à l'écran et indices de décor : docs/decisions/2026-12-22-lore-c5.md.
 
-### Chapitre VI · The Breach (à écrire)
- 
-Vharos, le Roi Spectral, principal des Doyens, a cédé au murmure de son plein gré et tué le Lié de la tour VI. Phase I : le Doyen. Entre I et II, on le voit se transformer en absorbant le Lumen de la lanterne, qui s’éteint. Phase II : Vharos. Phase III, en deux temps : Vharos sur Nocthrys, dragon d’obsidienne, la dépouille du Lié relevée par le Roi lui-même au début de la phase, que l’on voit se transformer ; puis les deux côte à côte au sol, Nocthrys blessé. Fragment principal : la lanterne éteinte à sa ceinture, sans certitude sur son propriétaire. Teinte : le violet clair du Lié qui se corrompt.
-Le choix. Il n’y a pas de bon choix. Sceller : le Roi est scellé de force, avec la lanterne comme intermédiaire. Le sceau remplace le Veilleur : la tour est gardée, mais personne ne veille, et le mensonge recommence. Le prix : un Lumen et une lanterne, perdus pour de bon. Sacrifier : on abat le Roi et on emporte la lanterne ; le Lumen est sauvé, la tour est perdue, personne ne veille. Ni l’un ni l’autre ne dépend d’un village. Il reste sept Liés.
+### Chapitre VI · The Breach (lore et textes validés ; à construire)
 
-Mode du choix (secret, un seul bouton). Une fenêtre fixe de 8 secondes. Le Roi, à terre, tend sa lanterne éteinte, montrée à l’écran, sans HUD. Il dit (voix enregistrée puis modulée ; sous-titre dans tous les cas) : « Vas-y, achève-moi et emporte la lanterne, si tu te sens capable de la supporter. » : Appuyer : sacrifier. Ne rien faire : sceller. La pause arrête le jeu et le compteur de 8 secondes. Le joueur appuie depuis six chapitres : l’inaction devient un geste conscient 
+Textes FR/EN, paliers et indices : `docs/decisions/2026-12-22-lore-c6.md`.
 
-### Chapitre VII · Le cœur (à écrire)
- 
-Au centre de la Couronne. Le Premier Lié et l'Umbryn, présentés ensemble : leur distinction viendra plus tard, tant que l'on comprend où cela mène. Le Premier Lié garde le blanc d'origine, l'Umbryn le dévore. Fragment principal : les sept noms sur la grande cloche, dont un effacé. Le choix final.
- 
+Vharos, le Roi Spectral, principal des Doyens, a cédé au murmure de son plein gré et tué le Lié de la tour VI. Motif : las de se taire, il veut ouvrir la porte du rempart, close depuis des âges ; il rompt le silence des Doyens. L'ordre l'a envoyé à la tour quand la lumière a tremblé. Les textes et la voix sous-entendent qu'il entend l'Umbryn et lui cède, sans jamais la nommer. « Vharos a tué le Lié » et « le Lié est le dragon » ne passent que par l'image, jamais par un texte. Vharos frappe le premier ; enjeu de la phase I : reprendre la lanterne avant qu'il la boive. Il devient de plus en plus monstrueux à chaque palier, avec des transitions cinématiques.
+
+Paliers : P1 le Doyen (vieil homme en habit de Doyen, lanterne violette qui bat à la main) ; P2.1 trop grand, pieds au-dessus du sol, yeux violets, chaîne au poing ; P2.2 armure ouverte, bras allongés, moitié du visage mangée, les pierres se soulèvent ; P3.1 il fait corps avec Nocthrys, chaînes plantées dans le dos, rempart éclaté sur la brèche ; P3.2 au sol, courbé, mains en griffes, il se couvre derrière l'aile de Nocthrys blessé ; P3.3 monstre d'obsidienne ailé, un seul œil encore humain ; fin : un vieil homme à genoux. Phase III en trois temps (et non deux), phase II en deux, sur le modèle du chapitre IV ; PV globaux à peu près égaux, à régler.
+
+Transition vers P3.3 (sans texte) : Nocthrys pose la tête au sol, Vharos pose la main sur son crâne et serre, la lumière violette remonte son bras, les plaques d'obsidienne se détachent, restent en suspens puis claquent sur lui ; Nocthrys ouvre l'œil (blanc un instant : proposé, non confirmé) ; Vharos déploie ses ailes, le décor s'éteint, seule la lanterne du héros éclaire.
+
+Fragment principal : la lanterne éteinte à sa ceinture, sans certitude sur son propriétaire. Teinte : le violet clair du Lié qui se corrompt. Voix de Vharos : doublage FR seulement, sous-titres FR et EN.
+
+Le choix. Il n'y a pas de bon choix. Sceller : le Roi est scellé de force, avec la lanterne comme intermédiaire. Le sceau remplace le Veilleur : la tour est gardée, mais personne ne veille, et le mensonge recommence. Le prix : un Lumen et une lanterne, perdus pour de bon. Sacrifier : on abat le Roi et on emporte la lanterne ; le Lumen est sauvé, la tour est perdue, personne ne veille. Ni l'un ni l'autre ne dépend d'un village. La Couronne garde sept places.
+
+Mode du choix (secret, un seul bouton). Une fenêtre fixe de 8 secondes. Le Roi, à terre, tend sa lanterne éteinte, montrée à l'écran, sans HUD. Il dit (voix enregistrée puis modulée ; sous-titre dans tous les cas) : « Prends la lanterne, si tu en supportes les conséquences. » Appuyer : sacrifier. Ne rien faire : sceller. La pause arrête le jeu et le compteur de 8 secondes. Le joueur appuie depuis six chapitres : l'inaction devient un geste conscient.
+
+Outro : gros plan sur la chaîne et l'anneau (« Il avait confiance en celui qui montait le voir. ») ; puis le Veilleur se remet en route vers la dernière tour, au centre de toutes les terres, où une lumière blanche bat faiblement : Chapitre VII · The First Bell, à suivre. Le jeu aura sept tours ; celle du centre n'est pas dévoilée avant cette fin.
+
+**Ouvert** (non tranché) : nom du Lié VI ; gameplay des paliers et PV ; l'œil blanc de Nocthrys et les indices de décor, proposés (voir la décision).
+
+### Chapitre VII · The First Bell (lore et textes validés ; à construire)
+
+Textes FR/EN : `docs/decisions/2026-12-22-lore-c7.md`.
+
+Au centre de la Couronne. Le Premier Lié (à l'écran : le Premier / The First) garde le blanc d'origine, l'Umbryn le dévore. Il sait qu'il perd le contrôle : il a besoin d'un remplaçant et le voit dans le héros.
+
+Phase I, La tour se souvient / The Tower Remembers : on monte la tour, elle se défend. Les anciens Liés y sont en portraits, peints en Veilleurs ; chaque tableau lance un sort aléatoire du Lié transformé. Ordre : Colosse, Ancien de Rouille, Cerf, Scribe de givre, Désenchaîné, Dragon (surprise). Feintes : lanterne qui pulse = vrai tableau, lanterne fixe = feinte ; se tromper retourne la tour contre le héros. Septième portrait : le Premier.
+
+Phase II, Le Premier / The First : en rage, l'Umbryn frappe.
+
+Phase III, en trois parties : le Premier possédé ; les deux ensemble ; le héros seul. Rien ne blesse l'Umbryn. Les cloches des tours gardées répondent et la lanterne du héros vire au blanc ; les tours perdues restent muettes. Une cinématique entre les parties, aucun panneau.
+
+Fragment principal : sur la grande cloche, sept noms et une huitième ligne effacée, celle de l'Umbryn. L'Umbryn : genre sans importance. Le lumen blanc et les cloches doivent peser à la fin. Le choix final (§ 11).
+
 ## 10. Indices principaux à montrer
  
 Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'aucun texte le dise.
@@ -294,7 +319,7 @@ Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'a
 | Une présence se sert des Liés | I : « les profondeurs » imposent le silence. II : la Sans-Fond habite l'Ancien de Rouille et imite sa lumière | Créature, lumière imitée |
 | Les Liés ont un nom, et le serment peut se rompre | IV : page des carnets (« se disent aussi les Liés »). V : deux lanternes, un seul lit | Texte écrit, image |
 | Certains se donnent | VI : lanterne éteinte à la ceinture, choix sceller ou sacrifier | Objet, choix |
-| Le héros est le prochain | Tout au long : sceptre-lanterne, jaune neutre qui vire vers le blanc. VII : sept noms sur la grande cloche, un effacé | Lanterne, texte gravé |
+| Le héros est le prochain | Tout au long : sceptre-lanterne, jaune neutre qui vire vers le blanc. VII : sept noms sur la grande cloche, une huitième ligne effacée | Lanterne, texte gravé |
  
 ### Grille des fragments
  
@@ -308,7 +333,7 @@ Ce sont les fils du lore principal ; chacun doit pouvoir être déduit sans qu'a
 | IV | Page des carnets : « … se disent aussi les Liés » | Texte écrit | Gros plan de l'outro, page restée sur le pupitre | Qui sont les Liés |
 | V | Deux lanternes, un seul lit | Image, objets | La chambre, gros plan de l'outro | Qui a libéré qui |
 | VI | Lanterne de Veilleur éteinte à la ceinture | Objet | Armure du Roi Spectral | Qu'il commandait l'ordre |
-| VII | Sept noms sur la grande cloche, un effacé | Texte gravé | Le cœur | À qui est le nom effacé |
+| VII | Sept noms sur la grande cloche, une huitième ligne effacée | Texte gravé | Le cœur | Que la ligne effacée est celle de l'Umbryn |
  
 ### Grammaire des objets
  
@@ -342,8 +367,14 @@ Le joueur choisit l'issue par la famille de contre qu'il utilise pour le dernier
 | --- | --- | --- | --- |
 | Verrouiller | La cloche | Le Veilleur rallume le réseau et reste son gardien : le monde reste fermé, l'ordre ne s'arrête jamais | Devoir |
 | Briser | Le rayon au sol | La Couronne se rompt : l'Umbryn est libérée, et les Liés aussi (ils retrouvent peut-être qui ils étaient) ; le monde change sans retour | Délivrance |
-| Porter | Les éclats de lumière | Le Veilleur prend l’Umbryn et le blanc, et devient le Lié principal, au centre : il prend la place du Premier Lié, qui est relevé. Il reste sept Liés. La lumière tient l’ombre sans la tuer. | Sacrifice |
+| Porter | Les éclats de lumière | Le Veilleur prend l’Umbryn et le blanc, et devient le Lié principal, au centre : il prend la place du Premier Lié, qui est relevé. La Couronne garde sept places. La lumière tient l’ombre sans la tuer. | Sacrifice |
  
+Images des trois fins (chapitre VII) :
+
+- **Verrouiller** : le chant de la grande cloche descend de tour en tour, le fanal brille plus fort, le village reprend la berceuse ; les tours perdues ne répondent pas ; le Veilleur s'assoit sous la cloche, sa lanterne près de lui.
+- **Briser** : la lumière blanche fend la grande cloche, les chaînes tombent, ceux qui restaient retrouvent leur nom ; l'ombre gagne les terres, les villages allument des lanternes ; le Veilleur marche vers la nuit, lanterne blanche.
+- **Porter** : le Veilleur ouvre sa lanterne à l'ombre ; le septième portrait, celui du Premier, devient le sien ; le Premier redescend en homme, sans lanterne ; sous la grande cloche, une lumière blanche bat doucement.
+
 L'issue de référence est **Porter** : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les lumières gardées ou perdues ne changent que le rendu (image, ton), jamais le choix de l'issue.
  
 ## 12. Thèmes
@@ -457,3 +488,5 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 ### 22 décembre 2026
 - Chapitre V · Ashen Vigil : lore et textes validés (tour « Perdue », L'Argenté, le Désenchaîné, Cendre-Argent). Le Désenchaîné remplace « Lié de cendre » (provisoire). « Ashen Vigil » remplace « Tour vide » aux § 6 et § 8. Fragment du V : deux lanternes, un seul lit, au gros plan de l'outro. Voir docs/decisions/2026-12-22-lore-c5.md.
 - Chapitre VI : titre **The Breach** (EN et FR), confirmé ; « la brèche » ne désigne plus que le lieu.
+- Chapitre VI · The Breach : lore et textes validés. Vœu de silence (distinct du Serment des Sept) ; Sonneurs = corps technique à part, sans vœu ; Vharos veut ouvrir la porte ; paliers P1, P2 (2), P3 (3, au lieu de 2) ; réplique du choix remplacée. Restent proposés : indices de décor, œil blanc de Nocthrys. Voir docs/decisions/2026-12-22-lore-c6.md.
+- Chapitre VII · The First Bell : lore et textes validés (tour aux portraits, le Premier, P3 en trois parties, huitième ligne effacée de l'Umbryn, images des trois fins). « La Couronne garde sept places » remplace « il reste sept Liés ». Restent ouverts : indices de décor ; rage de la phase I, seuils, PV, sorts aléatoires et feintes. Voir docs/decisions/2026-12-22-lore-c7.md.

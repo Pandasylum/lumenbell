@@ -411,3 +411,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouveaux titres pleins de clins d'œil, et dix-neuf hauts faits de plus, dont quatorze pour le Chapitre IV (« Let's-a go! », « J'ai glissé, chef »).
 - Les scènes de phase se passent une fois vues, dans les quatre chapitres, et le Chapitre I présente désormais la scène avant la carte.
 - En Épreuve, les combats s'enchaînent sans scène ni carte.
+- Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
+- Chapitre VII (pas encore jouable) : lore et textes écrits ; on monte la dernière tour, où les portraits des anciens se mettent à bouger.
