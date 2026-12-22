@@ -12,6 +12,7 @@ const T_={sway:{f:.13,a:5,back:.35,mid:.62,front:1,ciel:.12,fg:1.7},        /* r
 const PIERRE=['#0a0e1d','#161d33','#2a3452','#4c5a82','#8d9bc4','#dbe3f8'],ARDOISE=['#080b18','#11172b','#212a48','#3d4a73','#7885b2','#c9d3f0'],ROC=['#0b1020','#161d34','#28324f','#46547a','#7685ae','#c3cdeb'];
 const MER=['#161e38','#212b4b','#35426a','#5a6a94','#93a2ca','#e3eafb'],LOIN=['#232c4b','#2f3a5d','#445174','#6b789d','#a0abcb','#e4e9f7'];
 const ETEINT=['#2c3244','#4e566b','#7b8396'];                               /* fenêtre du clocher éteinte : grise */
+let VT=null;                                                              /* demi-tour du Veilleur (LB.watcherTour, shared/js/20-watcher.js) */
 let G=null,key='',sky=null,rows=null,twr=null,fg=null,nu=null,vo=null,lan={};
 const can=(w,h,draw,k)=>{k=k||D;const e=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))),c=e.getContext('2d');c.scale(k,k);draw(c);e.w=w;e.h=h;return veille(e)};
 /* calque dont le navigateur reprend les pixels : tout est refait à l'image suivante */
@@ -210,8 +211,11 @@ function peint(){
   rang(1e9);if(!R)voile(c,T_.voile[2],47,T);vfxWire(c);
   if(!R){const Mo=HUB_T.motes,r=rn(99);c.fillStyle='#dfe7fb';for(let i=0;i<14;i++){const x=r()*W,sp=Mo.speed[0]+r()*Mo.speed[1],y=H-((r()*H+T*sp)%(H*.6)),a=r();c.globalAlpha=(.12+.3*a)*(.6+.4*Math.sin(T*1.1+i));c.beginPath();c.arc(x+Math.sin(T*.6+i)*Mo.sway,y,.8+a,0,TAU);c.fill()}c.globalAlpha=1}
   /* rempart, lumière de la lanterne, Veilleur */
-  const of=o*A.fg*.35;if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);const vp=geo.vp,S2=vp.s,l=chaude(face);c.globalAlpha=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);c.drawImage(l,l.x+of,l.y,l.w,l.h);c.globalAlpha=1;
-  glow(c,vp.x+of+face*60*S2,vp.y-140*S2,66*S2,rgbOf(LB.BRAND.lantern),.3);
-  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H)){c.save();c.translate(vp.x+of,vp.y);c.scale(face*S2,S2);LB.drawWatcher(c,0,0,'idle',T,{glow:.55,breath:!R,far:face<0});c.restore()}
+  const of=o*A.fg*.35;if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);const vp=geo.vp,S2=vp.s,fl=cote(),al=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);
+  for(const z of[1,-1]){const w=(1+fl*z)/2;if(w<.01)continue;const l=chaude(z);c.globalAlpha=al*w;c.drawImage(l,l.x+of,l.y,l.w,l.h)}c.globalAlpha=1;   /* pendant un demi-tour, la lumière passe d'un côté à l'autre */
+  glow(c,vp.x+of+fl*60*S2,vp.y-140*S2,66*S2,rgbOf(LB.BRAND.lantern),.3);
+  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H))LB.drawWatcherTour(c,vp.x+of,vp.y,S2,VT,'idle',T,{glow:.55,breath:!R});
   vfxTop()}
-return{draw}})();
+/* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
+function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
+return{draw,cote}})();
