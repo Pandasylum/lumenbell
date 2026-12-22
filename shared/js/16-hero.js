@@ -42,7 +42,7 @@ LB.hero={
   /* appui : en ready, lance l'action (renvoie vrai, `now` = date de l'appui pour le parfait) ; sinon deny */
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}
-    if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.feats)LB.feats.denied()}   /* appui refusé : compté pour « La lanterne ne vacille pas » (31-feats.js) */
+    if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.tuto)LB.tuto.note('tot');if(LB.feats)LB.feats.denied()}   /* appui refusé : compté pour « La lanterne ne vacille pas » (31-feats.js) */
     return false},
   release(p){p.held=false},
   /* avance d'un pas ; renvoie 'broken' quand la garde tenue vient de s'épuiser, sinon '' */
@@ -62,6 +62,8 @@ LB.hero={
      garde (block / dodge) ; held = vrai quand la garde tenue (dôme) vient de réussir, 'release' quand un relâcher (Chapitre III) vient de repousser le coup, sans changer le geste interne.
      Même point pour les hauts faits de compétence (LB.feats.gesture, 31-feats.js). */
   stopped(p,held){p.s='ready';p.t=0;const g=held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block';if(LB.tuto)LB.tuto.note(g);if(LB.feats)LB.feats.gesture(g)},
+  /* obstacle franchi d'un saut (Chapitre IV) : à appeler en plus de stopped quand l'arrêt est un saut, et à chaque crevasse passée */
+  saute(){if(LB.tuto)LB.tuto.note('jump')},
   /* tenir puis relâcher : d = durée de la tenue, dk = difficulté (easy, normal, hard) ; 'short' (tap : rien), 'late' (au-delà de la fatigue : rien), 'ok' */
   judgeRelease(d,dk){const R=LB.HERO_T.release;return d<R.min?'short':d>R.fatigue[dk]?'late':'ok'},
   /* l'arrêt est-il parfait (appui moins de perf avant l'impact) ? à appeler avant stopped ; now = date courante du chapitre */

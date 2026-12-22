@@ -5,7 +5,7 @@ Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = sha
          sons du hub : site/src/sounds/*.mp3, integres en base64 dans window.LB_SND ; sons d'un chapitre : hors de la page, un .js par groupe
          dans site/<chN>/sounds/, recopies tels quels depuis build/out/chapters/<chapitre>/sounds/ ; les fichiers perimes de ces dossiers sont supprimes),
          build/fonts.css (polices de la serie inlinees, Alegreya SC + Alegreya Sans, comme les chapitres), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
-Sortie : site/index.html (hub), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
+Sortie : site/index.html (hub), site/img/*.webp (copie de site/src/img/), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
@@ -18,6 +18,7 @@ from build_chapter import build as build_chapter, sounds, with_sounds
 from assemble import ROOT, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
 SITE = ROOT / "site"
 SRC = SITE / "src"
+IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
@@ -64,6 +65,7 @@ def hub_source():
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
     own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.glob("*.mp3")}  # sons du hub : integres a part (with_sounds)
+    own |= {f.relative_to(ROOT).as_posix() for f in IMAGES.glob("*.webp")}
     _no_stray(SRC, own)
     # ecran de demarrage : regles de shared/css/gate.css ; le halo du bouton lit --lanternRgb (posee ci-dessous depuis LB.WATCHER_T)
     return "".join(t for _, t in gate_expand(out, rgb="var(--lanternRgb)"))
@@ -91,10 +93,16 @@ for d, cid in CHAPTERS:
     for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
         files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
 dedoublonne(files)
+for f in sorted(IMAGES.glob("*.webp")):
+    files["img/" + f.name] = f.read_bytes()
+octets = lambda t: t if isinstance(t, bytes) else t.encode("utf-8")
 for rel, text in files.items():
     f = SITE / rel
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(text, encoding="utf-8")
+    f.write_bytes(octets(text))
+for f in (SITE / "img").glob("*"):  # image retiree des sources
+    if f"img/{f.name}" not in files:
+        f.unlink()
 for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou renomme disparait
     sd = SITE / d / "sounds"
     if sd.is_dir():
@@ -107,7 +115,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
 with zipfile.ZipFile(OUT / "lumenbell-site.zip", "w") as z:
     for rel in sorted(files):
-        b = files[rel].encode("utf-8")
+        b = octets(files[rel])
         h.update(rel.encode() + b"\0" + b + b"\0")
         info = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED

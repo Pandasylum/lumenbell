@@ -5,7 +5,7 @@
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
   const D=document,COUCHES=['.hsmenu:not([hidden])','#lbSet','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
-  let raf=0,avant={},tenu=null,vu=null,dir='',quand=0;
+  let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};
   const combat=()=>LB.input.bound()&&!couche();
@@ -13,7 +13,7 @@ LB.manette=(()=>{
   const choix=()=>[...(couche()||D.body).querySelectorAll('button,input')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
   function montre(e){if(vu&&vu!==e)vu.classList.remove('lb-pad');vu=e;if(!e)return;e.classList.add('lb-pad');D.documentElement.classList.add('kbd');try{e.focus()}catch(x){}}
   const efface=()=>{if(vu)vu.classList.remove('lb-pad');vu=null};
-  D.addEventListener('pointerdown',efface,true);
+  D.addEventListener('pointerdown',()=>{main=false;efface()},true);D.addEventListener('keydown',e=>{if(e.isTrusted)main=false},true);
   /* le plus proche dans la direction demandée ; rien de ce côté : l'élément suivant ou précédent */
   function bouge(d){const L=choix(),a=D.activeElement,i=L.indexOf(a);if(!L.length)return;if(i<0){montre(L[0]);return}
     if(a.type==='range'&&(d==='gauche'||d==='droite')){a.value=+a.value+(d==='droite'?T.pas:-T.pas);a.dispatchEvent(new Event('input',{bubbles:true}));montre(a);return}
@@ -32,9 +32,10 @@ LB.manette=(()=>{
   const echap=()=>{const o={key:'Escape',code:'Escape'};touche('keydown',o,D.activeElement);touche('keyup',o)};
   function lit(now){
     const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean);
-    if(!pads.length){raf=0;lache();avant={};efface();return}
+    if(!pads.length){raf=0;main=false;lache();avant={};efface();return}
     const on={};for(const p of pads){for(const k in B)if(p.buttons[B[k]]&&p.buttons[B[k]].pressed)on[k]=true;
       const [x=0,y=0]=p.axes;if(x<-T.seuil)on.gauche=true;if(x>T.seuil)on.droite=true;if(y<-T.seuil)on.haut=true;if(y>T.seuil)on.bas=true}
+    if(Object.keys(on).length)main=true;
     const neuf=k=>on[k]&&!avant[k];
     if(neuf('a'))appuie();else if(!on.a&&avant.a)lache();
     if(neuf('start'))echap();
@@ -45,5 +46,5 @@ LB.manette=(()=>{
   const demarre=()=>{if(!raf)raf=requestAnimationFrame(lit)};
   window.addEventListener('gamepadconnected',demarre);
   const st=D.createElement('style');st.textContent='.lb-pad{outline:2px solid var(--lis,#ffe2be)!important;outline-offset:3px}';(D.head||D.documentElement).appendChild(st);
-  return{T,demarre};
+  return{T,demarre,enMain:()=>main};   /* enMain : le dernier geste du joueur vient de la manette */
 })();

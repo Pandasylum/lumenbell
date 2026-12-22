@@ -56,7 +56,7 @@ Fonctionnement unique : ce que le sort envoie quitte sa source en continu et for
 | C3 P3 | ronces ; ronde ; vesse-de-loup ; lucioles ; bois | ronce ; feuilles ; spores ; lucioles ; écorce | fait, à revoir |
 | C3 P3 | charge fleurie ; rage 2 du cerf | pétales de la ramure ; pétales lancés | fait, à revoir |
 | C3 P3 | brame, rage 1, dernier assaut | souffle, poussière | fait, à revoir |
-| C4 P1 | mur de glace, grosse boule | givre du mur, de la boule | à coder |
+| C4 P1 | mur de glace, grosse boule | aucun : saut chargé, neige aux pieds (`2026-12-22-saut-charge.md`) | fait |
 | C4 P2 | ombre aspirée | l'ombre qui rampe | à coder |
 | C4 P3 | larme d'encre ; étoile avalée ; souvenirs | encre ; lumière de l'étoile ; lettres | à coder |
 

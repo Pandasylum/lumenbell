@@ -92,7 +92,6 @@ ${U}.hcard h2{text-shadow:0 2px 0 var(--night)}
 ${U}.hshold{min-height:56px;align-content:center;gap:2px;padding:3px 16px 5px;font-size:17px}${U}.hshold small{font-size:14px;color:var(--fg);opacity:.8}
 ${U}.btn.big{font-size:27px;min-height:66px;padding:4px 54px 6px}
 ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
-${U}#htuto .hsbox{overflow:visible;display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}${U}#htList{overflow-y:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;margin-right:-8px;padding-right:8px}
 @media (orientation:portrait) and (max-width:700px){${U}.ov:not(.menu) .card{padding-inline:22px}${U}.rtab{gap:14px;justify-content:space-between}${U}.rtab b{font-size:21px}}
 @media (max-height:520px) and (orientation:landscape){
  ${U}.wv{inset:3px;clip-path:${W.cut}}
