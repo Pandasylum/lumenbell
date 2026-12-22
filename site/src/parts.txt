@@ -7,5 +7,6 @@ js/00-open.js
 @shared
 js/09-hub-scene.js
 js/09-carillon.js
+js/09-tuto.js
 js/10-hub.js
 page/end.html

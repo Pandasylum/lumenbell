@@ -8,7 +8,7 @@ const P1T={
   annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:1.1,flot:1.5,roule:3.2,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
   ecart:{def:1.3,tenir:1.5,rappel:2.2},                    /* entre deux impacts ; avant un geste tenu ; autour d'un rappel */
   recul:[40,.55],                                          /* un coup reçu : glissade (unités, s) */
-  saut:{h:64,grand:1.95,cote:32},
+  saut:{h:64,grand:1.95,cote:32},charge:.55,   /* charge : la neige du saut chargé est toute levée (dessin seul) */
   mur:{dx:46,bond:[74,.6]},
   breche:{w:94,avant:190,rive:10,bond:.52,retour:200,chute:{noir:[.65,.45],revient:1.2,clair:[1.55,.5]}},
   lecon:{on:{easy:true,normal:true,hard:false},dx:74,leve:1,arret:2.3,frein:.9,part:.45},

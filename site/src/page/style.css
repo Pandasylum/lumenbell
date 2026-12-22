@@ -73,8 +73,6 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 .gear{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:max(var(--pad),env(safe-area-inset-right,0px));width:var(--touch);height:var(--touch);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
 .gear svg{width:var(--gearS);height:var(--gearS);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
-#htuto{place-items:end center;padding-bottom:var(--tutoB,16px)}
-#htuto .hsbox{width:min(var(--setW),100%)}
 #hquit .hsbox{width:min(420px,100%);text-align:center}   /* « Quitter le jeu ? » (version PC) */
 #hquit h2{padding:0}
 #hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}

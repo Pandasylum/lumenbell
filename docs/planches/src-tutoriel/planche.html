@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tutoriel, PC et téléphone</title>
+<style>
+*{box-sizing:border-box}html{background:#0f0d18}body{margin:0;color:#ece5da;font:400 16px/1.5 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 12px;background:#181426;position:sticky;top:0;z-index:2}
+.g{display:flex;gap:4px;flex-wrap:wrap}
+button{font:600 14px/1 system-ui,sans-serif;color:#d3cbc0;background:#262038;border:1px solid #423a5c;border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#f3b072;border-color:#f3b072;color:#23120a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#07060c}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;background:#07060c;z-index:1}#att[hidden]{display:none}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 50px}h2{font-size:20px;line-height:1.25;margin:28px 0 8px}p{margin:0 0 10px;max-width:68ch}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+.t{overflow-x:auto}table{border-collapse:collapse;min-width:820px;width:100%}td,th{text-align:left;vertical-align:top;padding:8px 18px 8px 0;border-bottom:1px solid #362f4c;font-weight:400}th{opacity:.75}td b{display:block;color:#ffd98a;font-weight:600}td.v{opacity:.65}
+</style></head><body>
+<div id="bar">
+<div class="g"><button data-k="a" data-v="0">Avant</button><button data-k="a" data-v="1">Après</button></div>
+<div class="g"><button data-k="t" data-v="1920x1080">PC</button><button data-k="t" data-v="1366x768p">PC, manette</button><button data-k="t" data-v="915x412">Téléphone</button></div>
+<div class="g"><button data-k="f" data-v="0">Jamais joué</button><button data-k="f" data-v="1">Chapitre I fini</button><button data-k="f" data-v="2">II fini</button><button data-k="f" data-v="3">III fini</button><button data-k="f" data-v="4">Tout</button></div>
+<div class="g"><button data-k="l" data-v="fr">FR</button><button data-k="l" data-v="en">EN</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div></div>
+<main>
+<p>C'est le vrai hub, sans le son. Touche un médaillon pour voir sa scène.</p>
+<h2>Ce qui change</h2>
+<ul>
+<li>Les lignes vides disent ce qui les ouvre : « À débloquer », puis le chapitre.</li>
+<li>Quatre entrées de plus : Riposter, Le geste parfait, Trop tôt, Sauter.</li>
+<li>Chaque geste se joue dans un vrai décor du jeu. La touche, le doigt ou le bouton A s'enfonce au bon moment.</li>
+<li>En jeu, l'élan du saut long soulève la neige aux pieds du Veilleur (décision 2026-12-22-saut-charge) ; cette planche ne le montre pas.</li>
+<li>Tout est centré : la scène, le geste, une phrase, la commande, puis les neuf médaillons.</li>
+<li>La commande suit ce que le joueur a en main : souris et clavier, écran tactile ou manette. La touche affichée est celle qu'il a choisie.</li>
+</ul>
+<h2>Tous les textes</h2>
+<div class="t"><table id="tx"><tr><th>Avant</th><th>Français</th><th>English</th><th>Ouvert par</th></tr></table></div>
+<h2>Les commandes</h2>
+<p>Les phrases souris et téléphone de Bloquer, Tenir et Relâcher sont celles que tu as déjà validées dans les leçons.</p>
+<div class="t"><table id="cm"><tr><th>Geste</th><th>Souris et clavier</th><th>Téléphone</th><th>Manette</th></tr></table></div>
+<h2>Mesures</h2>
+<p>/*MESURES*/</p>
+</main>
+<script>
+/*PAGE*/
+/*TEXTES*/
+const $=s=>document.querySelector(s),st={a:'1',t:'1920x1080',f:'1',l:'fr'},vue=$('#vue'),att=$('#att');let fr=null,html=null,no=0;
+function maj(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v)))}
+function taille(){const [w,h]=st.t.replace('p','').split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(W/w,Math.max(200,innerHeight-$('#bar').offsetHeight)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+async function ouvre(){const n=++no;att.hidden=false;if(fr){fr.remove();fr=null}try{if(!html){const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0));html=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}if(n!==no)return;
+ fr=document.createElement('iframe');fr.title='Hub';const o={apres:st.a==='1',dev:/p$/.test(st.t)?'pad':st.t==='915x412'?'tel':'pc',fini:+st.f,lang:st.l};fr.srcdoc=html.replace('<script>','<script>window.__pln='+JSON.stringify(o)+'<\/script><script>');vue.append(fr);taille();
+ const f=fr,q=setInterval(()=>{if(f!==fr){clearInterval(q);return}let p=0;try{p=f.contentWindow.__pret}catch(e){}if(p){clearInterval(q);att.hidden=true}},80)}catch(x){att.textContent='Erreur : '+x.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[b.dataset.k]=b.dataset.v;maj();ouvre()});
+const cel=(r,h,c)=>{const d=r.insertCell();d.innerHTML=h;if(c)d.className=c},pr=s=>s.replace(/\*/g,'').replace('{t}',"Espace");
+for(const x of TEXTES){const r=$('#tx').insertRow();cel(r,x.av?'<b>'+x.av[0]+'</b>'+x.av[1]:'Nouveau','v');cel(r,'<b>'+x.fr[0]+'</b>'+x.fr[1]);cel(r,'<b>'+x.en[0]+'</b>'+x.en[1]);cel(r,'Chapitre '+x.ch);
+ const m=$('#cm').insertRow();cel(m,x.fr[0]);if(x.all){cel(m,pr(x.all[1])+'<br><span style="opacity:.65">'+pr(x.all[0])+'</span>');m.cells[1].colSpan=3}else for(const k of['pc','tel','pad'])cel(m,pr(x[k][1])+'<br><span style="opacity:.65">'+pr(x[k][0]).replace('Espace','Space')+'</span>')}
+addEventListener('resize',taille);maj();taille();ouvre();
+</script></body></html>

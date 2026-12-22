@@ -30,7 +30,7 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
 /* ---------- un coup est jugé à son impact ---------- */
-function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
+function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-b.t:99);S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
 function jugeP2(s){const p=S.pl,t=heureP2(s),tenu=S.held&&gt-S.pressT>=LB.HERO_T.release.min;
   for(const b of s.b.slice()){if(finiP2(b))continue;const de=b.t-(b.long||0);
@@ -49,7 +49,7 @@ function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready
   S.held=true;S.pressT=gt;
   if(g==='lacher'){G.charge={t0:gt,b};G.act.push({k:'boule',t0:gt,rel:null,T:scene().t0+b.t,n:b.n});son('charge');return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
-  if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan');LB.feats.unlock('4-saut')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
+  if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
   if(g==='rien'&&b.t-heureP2(scene())<P2S.leurre.a)renvoie(b)}
 /* un appui sur un leurre : l'éclat visé se détache et lui revient. On peut encore l'arrêter ; la suite attend que ce soit fait */
 function renvoie(b){const s=scene(),d=LB.hero.dur('block'),t=heureP2(s),r=coupP2('retour',t+d.act+d.rec+P2T.retour,{de:t,src:b});b.res='renvoye';b.appui=t;s.parf=-9;LB.feats.spoil('feinte');const y=s.b.filter(x=>x.t>b.t).sort((x,z)=>x.t-z.t)[0];

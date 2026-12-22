@@ -25,5 +25,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
     r=await part({joue:1,tombe:1,soigne:1,max:90});dit('tombe dans la brèche',r,r.hf.includes('4-glisse'));
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
     r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
+    /* écran Tutoriel : saut, riposte et geste parfait notés pendant le combat (LB.tuto) */
+    {const v=await pg.evaluate(()=>localStorage.getItem('lb-tuto')||'');for(const id of ['jump','riposte','parfait'])if(!v.includes(id))errs.push(d+' : geste « '+id+' » non noté '+v)}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

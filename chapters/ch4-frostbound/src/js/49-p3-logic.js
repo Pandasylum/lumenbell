@@ -29,7 +29,7 @@ function lecon3(){const G=S.g3;if(G.lecon||S.dk==='hard')return false;G.lecon=tr
 function colere3(){son(S.g3.part===1?'scribe':'hurle');TF.rage();secoue(CHOC.rage)}
 /* ---------- juger un coup ---------- */
 const suiv3=b=>{const L=S.g3.sg.beats,x=L.slice(L.indexOf(b)+1).find(q=>!['rien','libre'].includes(GEST[q.k]));return x?x.t-temps3():99};
-function arrete3(b,parf,tenu){const sg=S.g3.sg;b.res='ok';b.tr=temps3();LB.hero.stopped(S.pl,tenu);sg.ok++;if(parf){sg.parf++;S.perfects++}son('arret');LB.parfait.arret(P3.VX+70,P3.HY-90,P3.HY+4,parf,sg.parf===sg.ok&&!sg.rate)}
+function arrete3(b,parf,tenu){const sg=S.g3.sg;b.res='ok';b.tr=temps3();LB.hero.stopped(S.pl,tenu);if(GEST[b.k]==='saut')LB.hero.saute();sg.ok++;if(parf){sg.parf++;S.perfects++}son('arret');LB.parfait.arret(P3.VX+70,P3.HY-90,P3.HY+4,parf,sg.parf===sg.ok&&!sg.rate)}
 function rate3(b){const G=S.g3,sg=G.sg;b.res='rate';b.tr=temps3();sg.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,suiv3(b));S.hp--;S.hits++;G.touche=gt;G.charge=null;lache3();son('touche');secoue(CHOC.touche);LB.feats.hit(GEST[b.k]==='tenir'?'hold':'tap');vies();
   P3.perdu(sg,P3T.suite.rate);if(S.hp<=0)meurt()}
 const lache3=()=>S.g3.act.forEach(a=>{if(a.rel==null)a.rel=gt});
@@ -59,7 +59,7 @@ function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
   if(g==='relache'){G.charge={t0:gt,b};b.h0=temps3();G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='rien')renvoie3(b);
-  G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut'){son('elan');LB.feats.unlock('4-saut')}}
+  G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut')son('elan')}
 function relacheP3(){const G=S.g3,c=G.charge;lache3();if(!c)return;G.charge=null;const b=c.b,t=temps3();if(b.res)return;
   if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-P3T.lacher.avance){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
   else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}

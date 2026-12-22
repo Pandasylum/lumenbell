@@ -104,7 +104,7 @@ const ST=[[-1,-.9,2],[-.9,-.74,1],[-.74,-.5,0],[-.5,-.22,1],[-.22,.06,2],[.06,.3
 function robe(c,C,on,g,tint,pal,neige){
   c.strokeStyle=C[0];c.lineWidth=6.4;c.beginPath();c.arc(0,9,7.4,Math.PI,0);c.stroke();c.strokeStyle=C[4];c.lineWidth=2.4;c.beginPath();c.arc(0,9,7.6,Math.PI*1.25,Math.PI*1.95);c.stroke();
   ST.forEach(([a,b,k])=>{const p=[],q=[];PR.forEach(([y])=>{const w=lar(y),d=Math.sin(Math.acos(Math.max(-1,Math.min(1,(a+b)/2))))*w*.085;p.push([a*w-.3,y+d]);q.push([b*w+.3,y+d])});poly(c,[...p,...q.reverse()],C[k])});
-  c.fillStyle=C[4];c.beginPath();c.ellipse(0,13,15,4,0,0,TAU);c.fill();c.fillStyle=C[6];c.beginPath();c.ellipse(4,12.4,9,2.2,0,0,TAU);c.fill();
+  for(const [k,x,y,a,b] of[[4,0,13,15,4],[6,4,12.4,9,2.2]]){c.fillStyle=C[k];c.beginPath();c.ellipse(x,y,a,b,0,0,TAU);c.fill()}
   const an=(y,e,k)=>{const w=lar(y)-.4;c.lineWidth=e;c.strokeStyle=k;c.beginPath();c.ellipse(0,y,w,w*.085,0,0,Math.PI);c.stroke()};
   [[23,1.4],[27.5,2.6],[pal?78:79,pal?0:1.4],[88.5,4]].forEach(([y,e])=>{if(!e)return;an(y+e*.7,1.6,css(C[0],.75));an(y,e,css(C[2],.9));c.save();c.beginPath();c.rect(-6,0,80,120);c.clip();an(y-e*.25,Math.max(.8,e*.42),css(C[6],.75));c.restore()});
   const S=new Path2D();PR.forEach(([y,w],i)=>i?S.lineTo(-w,y):S.moveTo(-w,y));for(let a=Math.PI;a>=0;a-=.2)S.lineTo(Math.cos(a)*63,103+Math.sin(a)*5.4);PR.slice().reverse().forEach(([y,w])=>S.lineTo(w,y));S.closePath();

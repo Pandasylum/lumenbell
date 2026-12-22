@@ -26,7 +26,7 @@ const GROUPES=[
  {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],...['ch1','ch2','ch3','ch4'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
  {nom:'Hub',t:[['hub.js','hub']]},
- {nom:'Hub · parcours',t:[['hub-site.js','hub'],['hub-launch.js 8','hub']]},
+ {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','hub'].map(c=>['calques.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
  ...['ch1','ch2','ch3','ch4'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
