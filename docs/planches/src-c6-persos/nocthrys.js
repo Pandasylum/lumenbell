@@ -79,9 +79,9 @@ function draw(c,x,y,t,o){o=o||{};let col;const s=o.s||1,sol=o.pose==='sol',b=Mat
   }else{
     /* abattu : corps couché, cou à terre, aile proche rabattue en rempart */
     c.save();c.translate(60,62);aile(c,[70,-226],{t:t*.5,a:-.35+.03*bt,k:.9,far:1,dech:1.300,vn:0,ouv:.7});echine(c,[[236,-120+b],[330,-90],[390,-66],[446,-72+4*bt]],13,34,4,{v:.2,cr:-1});pose(c,Q.corps1,0,b);pose(c,Q.cuisse,196,-112);c.restore();
-    const H=[-236,-34+b*.3],L=[[34,-120+b],[-50,-176+b],[-130,-70],[H[0]+18,H[1]+4]];echine(c,L,11,50,26,{v:.32,cr:1});c.save();c.translate(...bz(L,.24));c.rotate(.5);plaie(c);c.restore();{const q=bz(L,.56);chaine(c,[[q[0]-30,q[1]-38],[q[0]-12,q[1]-6],[q[0]+4,q[1]+20],[q[0]-14,q[1]+38]],8,8,.5);VH.anneau(c,q[0]-26,q[1]+42,17,.1)}
+    const H=[-236,-34+b*.3],L=[[34,-120+b],[-50,-176+b],[-130,-70],[H[0]+18,H[1]+4]];echine(c,L,11,50,26,{v:.32,cr:1});c.save();c.translate(...bz(L,.24));c.rotate(.5);plaie(c);c.restore();{const q=bz(L,.56);col=[q[0]-8,q[1]-14];chaine(c,[[q[0]-30,q[1]-38],[q[0]-12,q[1]-6],[q[0]+4,q[1]+20],[q[0]-14,q[1]+38]],8,8,.5);VH.anneau(c,q[0]-26,q[1]+42,17,.1)}
     face(c,H,.03+.01*bt,1.050,t,{g:.08+.05*bt,oe:o.oe==null?.55:o.oe});if(o.cav)o.cav(c,b);
-    /* aile proche : son os reste à portée de main, cv la ramène devant celui qui s'abrite. dev reçoit le point à empoigner */const v=o.cv||0,m=(a,z)=>lp(a,z,v),A=aile(c,[176,-160+b],{t:t*.6,a:m(-2.300,-2.450)+.02*bt,k:.96,dech:1.300,vn:1,pli:m(.1,.3),dgs:[m(1.900,2.300),m(1.600,1.960),m(1.300,1.620),m(1,1.280)],dl:1.020,B:[206,-30]});if(o.dev)o.dev(c,b,A.W)
+    /* aile proche : son os reste à portée de main, cv la ramène devant celui qui s'abrite. dev reçoit le point à empoigner */const v=o.cv||0,m=(a,z)=>lp(a,z,v),A=aile(c,[176,-160+b],{t:t*.6,a:m(-2.300,-2.450)+.02*bt,k:.96,dech:1.300,vn:1,pli:m(.1,.3),dgs:[m(1.900,2.300),m(1.600,1.960),m(1.300,1.620),m(1,1.280)],dl:1.020,B:[206,-30]});if(o.dev)o.dev(c,b,A.W,col)
   }c.restore()}
 function init(){Q.tete=tete();Q.mach=mach();Q.corps0=corps(0);Q.corps1=corps(1);Q.patte=patte(0);Q.patte2=patte(1);Q.cuisse=cuisse()}
 return{Q,init,draw,aile,echine,corne,plaques,plaie,face}})();
