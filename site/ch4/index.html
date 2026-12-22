@@ -4627,6 +4627,7 @@ const P3T={
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   
   saut:.62,cast:.6,touche:.5,                 
   entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
+  reprise:2,                                  
   avance:2,                                   
   fin:{carte:4.2},                            
   de:{copie:1.8,chute:2,vague:1.2},deMax:{easy:9,normal:9,hard:1.5}};   
@@ -5732,7 +5733,6 @@ const {GEST}=P3;
 const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,souvN:0,lune0:0,passage:null,plein:null,fin:0,frappe:-9});
 const temps3=()=>gt-S.g3.t0;
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
-function blessees(n){const L=[];for(let p=2;p<n;p++){PARTIES[p].rages.slice(0,LB.bossDiff(S.dk,'ch4',PARTIES[p].boss).rages3.length).forEach(r=>L.push(r.bl));L.push(PARTIES[p].ult.bl)}return L}
 function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-Math.min(P3T.de[k],P3T.deMax[S.dk])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
@@ -5802,7 +5802,7 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:E.marche,eye:t=>P3.oeil(t-E.oeil)});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
 function depart3(){const G=S.g3;G.passage=null;if(!G.sg||G.part>1){const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}else G.sg.len=temps3()+.2}
-function reprend3(part){const G=S.g3;G.bl=blessees(part);G.lecon=part>1;partie3(part)}
+function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 function pret3(){const G=S.g3;if(G.pret)return true;const n=G.part===1?'salle':'requin';if(P3.prepare(n)||G.part>1&&P3.BLW.prevoir(G.part===3?1:0,sac3(G.bl))){S.t0=gt;G.t0=gt;return false}G.pret=true;G.clair=gt;return true}
 const sac3=L=>{const b={};L.forEach(x=>{b[x]=1});return b};
 function monde3(){const G=S.g3;if(S.mode==='intro'&&!G.sg)entree3();cuit3();bruits3();if(G.soin!=null&&gt>=G.soin){G.soin=null;if(S.bossHp>0&&S.bossHp<S.bossMax&&S.mode==='play'){S.bossHp++;son('avale');vies()}}}
@@ -5918,7 +5918,7 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3(p);combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(S.g)return appuieP2();appuieP3()}
