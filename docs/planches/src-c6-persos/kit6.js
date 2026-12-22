@@ -67,7 +67,13 @@ function eclat(c,L,m,v,o){o=o||{};const n=L.length,lx=-.62,ly=-.78,r=o.r||'obs';
   /* reflet de verre */if(o.ref!==0){const a=L[0],b=L[1];c.fillStyle=T(r,.9,.32);c.beginPath();c.moveTo(lp(a[0],m[0],.25),lp(a[1],m[1],.25));c.lineTo(lp(b[0],m[0],.35),lp(b[1],m[1],.35));c.lineTo(lp(b[0],m[0],.6),lp(b[1],m[1],.6));c.closePath();c.fill()}}
 /* blessure : fêlure sombre où luit l'Umbryn ; et accroc d'étoffe */
 const fis=(c,L,w,k)=>{w=w||2.4;k=k==null?1:k;brise(c,L,T('ombre',0),w*2.1);if(k){brise(c,L,T('lum',.3,.6*k),w*1.500);brise(c,L,T('lum',.68,k),w*.6)}brise(c,L.map(q=>[q[0]-w*.7,q[1]+w*.6]),T('acier',.95,.5),.9)};
-const accroc=(c,L,r)=>{poly(c,L,T('ombre',.03));brise(c,L.concat([L[0]]),T(r||'bure',.9,.7),1)};
+/* L : quatre coins, le haut (0, 1) puis le bas (2, 3) ; le bord s'effiloche, des fils traversent, un lambeau se retrousse */
+const accroc=(c,L,r)=>{const q=rn(Math.round(Math.abs(L[0][0]*7+L[0][1]*13+L[2][1]*3))+5),A=[(L[0][0]+L[1][0])/2,(L[0][1]+L[1][1])/2],Z=[(L[2][0]+L[3][0])/2,(L[2][1]+L[3][1])/2],l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],w=Math.hypot(L[1][0]-L[0][0],L[1][1]-L[0][1])*.5+.8,N=6,at=(k,d)=>[A[0]+u[0]*l*k+n[0]*d,A[1]+u[1]*l*k+n[1]*d],G=[A],D=[];
+  for(let i=1;i<N;i++){const k=i/N,z=w*Math.pow(Math.sin(Math.PI*Math.pow(k,.7)),.9),e=1;G.push(at(k+(q()-.5)*.08,z*(e+(q()-.5)*.75)));D.push(at(k+(q()-.5)*.08,-z*(e+(q()-.5)*.75)))}const C=G.concat([Z],D.reverse());
+  poly(c,C,T(r||'bure',.09));poly(c,C.map(p=>[lp(p[0],(A[0]+Z[0])/2+n[0]*w*.3,.42),lp(p[1],(A[1]+Z[1])/2+n[1]*w*.3,.25)]),T(r||'bure',.2,.9));
+  brise(c,G.concat([Z]),T(r||'bure',.74,.6),.9);brise(c,[A].concat(D.slice().reverse()),T(r||'bure',.3,.5),.8);
+  for(const k of [.34,.62])ligne(c,[at(k,w*.9),at(k+.05,0),at(k-.02,-w*.9)],T(r||'bure',.72,.8),.7);
+  poly(c,[at(.8,w*.5),at(1.020,0),at(1.100,w*.9),at(.92,w*1.100)],T(r||'bure',.5))};
 /* chaîne le long d'une courbe de Bézier, s taille d'un maillon */
 function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
 /* lanterne de l'ordre, lumière violette qui bat ; k 0 (vide) à 1. (x,y) : anneau, elle pend dessous */

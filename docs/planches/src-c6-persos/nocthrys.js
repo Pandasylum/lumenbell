@@ -79,10 +79,10 @@ function draw(c,x,y,t,o){o=o||{};let col;const s=o.s||1,sol=o.pose==='sol',b=Mat
     membre(c,Q.patte2,[-34,-184+b*.4],debP([-34,-184],.06));pose(c,o.bl?Q.corps1:Q.corps0,0,b);pose(c,Q.cuisse,196,-70+b*.3);
     /* aile proche, derrière le cavalier */aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.400-.25),k:1.0,dech:o.bl?1.200:.35,vn:1,B:[222,-186+b]});
     if(o.cav)o.cav(c,b);
-    const H=[-196+Math.sin(t*.7)*8,-286+Math.sin(t*1.050-.5)*7],L=[[-18,-186+b],[-108,-196+b],[-66,-352+b],[H[0]+18,H[1]+6]];
+    const ve=o.vers||0,H=[-196+Math.sin(t*.7)*8*(1-ve)-6*ve,-286+Math.sin(t*1.050-.5)*7*(1-ve)+74*ve],L=[[-18,-186+b],[-108,-196+b],[-66,-352+b],[H[0]+18,H[1]+6]];
     membre(c,Q.patte,[38,-180+b*.4],debP([38,-180],-.03));echine(c,L,11,52,27,{v:.36,cr:1});c.save();c.translate(...bz(L,.2));c.rotate(.25);plaie(c);c.restore();
     /* collier du Lié : chaîne et anneau au cou */const q=bz(L,.52);col=[q[0]+38,q[1]+8];if(!o.sansA){for(const d of [1])chaine(c,[[q[0]-40,q[1]-8],[q[0]-26,q[1]+22],[q[0]+20,q[1]+30],[q[0]+42,q[1]+2]],8,9,.5);VH.anneau(c,q[0]-6,q[1]+40+Math.sin(t*1.050)*2,17,.1*bt)}
-    const g=o.g==null?.12+.88*tic(t,7,2.500,2.800):o.g;if(o.dev)o.dev(c,b,col);face(c,H,-.12-.05*Math.sin(t*.7)-.12*g,1.050,t,{g,oe:o.oe})
+    const g=o.g==null?.12+.88*tic(t,7,2.500,2.800):o.g;if(o.dev)o.dev(c,b,col);/* vers : il baisse la tête vers la lanterne du Veilleur, comme s'il la reconnaissait */face(c,H,lp(-.12-.05*Math.sin(t*.7),-.46,ve)-.12*g*(1-ve),1.050,t,{g:g*(1-ve)+.04*ve,oe:o.oe})
   }else{
     /* abattu : corps couché, cou à terre, aile proche rabattue en rempart */
     c.save();c.translate(60,62);aile(c,[70,-226],{t:t*.5,a:-.35+.03*bt,k:.9,far:1,dech:1.300,vn:0,ouv:.7});echine(c,[[236,-120+b],[330,-90],[390,-66],[446,-72+4*bt]],13,34,4,{v:.2,cr:-1});membre(c,Q.patte2,[-34,-184+b*.4],[-124,-74]);pose(c,Q.corps1,0,b);pose(c,Q.cuisse,196,-112);membre(c,Q.patte,[38,-180+b*.4],[-62,-72]);c.restore();
