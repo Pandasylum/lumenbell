@@ -364,3 +364,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Partout, la mer de nuages est repeinte et prend la lumière de la lune.
 - Chapitre I, Difficile : quand le Colosse prépare deux coups de chaîne, sa boule prend feu devant lui et brûle jusqu'au second.
 - Fonderie : les rochers et les tornades laissent une fumée brune derrière eux et se détachent enfin de la lave.
+- Clocher : au coup de queue, le Colosse se retourne pour de vrai. Il passe face à nous, la tête d'abord, les pieds un à un, et la queue claque en dernier. Sa corne et son enclume brisées restent du bon côté.

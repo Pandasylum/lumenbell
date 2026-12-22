@@ -114,3 +114,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C4 redessiné à la nouvelle DA : quatre planches validées, Scribe v2, Grand Blanc blessé à chaque rage, demi-tour en volume, sorts de la P3 v2 · docs/decisions/2026-12-22-c4-refonte-planches.md
 - 2026-12-22 · Hub en affiche sur grand écran (Veilleur à gauche, titre seul en haut, hauts faits en bas), ciel et nuages repeints partout · docs/decisions/2026-12-22-hub-affiche.md
 - 2026-12-22 · C1 : boule en feu pendant toute la chaîne double, fumée brune et feu plus clair pour les débris et tornades de la Fonderie, jamais de contour sombre autour d'un effet · docs/decisions/2026-12-22-c1-sorts-lisibles.md
+- 2026-12-22 · Demi-tour en volume du Colosse au coup de queue (C1 P3, 2.5D, face à nous), blessures du même côté du corps · docs/decisions/2026-12-22-colosse-demi-tour.md
