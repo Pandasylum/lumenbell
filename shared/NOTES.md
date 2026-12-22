@@ -151,3 +151,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## 22 déc. 2026 · Hauts faits refaits
 Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` comment le gagner, `q` paliers, `s` secret), une gravure dans `40-cloches.js`, une condition dans `CHF`, `PHF`, `RIRE` ou un `LB.feats.unlock(id)` au chapitre. L'id commence par le numéro du chapitre : il n'existe que si sa tour est ouverte (`LB.feats.tours`, appelé par le hub). « Let’s-a go! » vient de `LB.hero.saute()`. Décision `docs/decisions/2026-12-22-succes.md`.
+
+## 22 déc. 2026 · Scènes de phase
+
+`LB.scene` (`25-scene.js`) : `joue(k, passe, trial)`, `fin()`, `coupe()`, `passe()`, `touche(e)`. Le chapitre ne tient aucun drapeau de scène.

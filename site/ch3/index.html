@@ -1632,6 +1632,18 @@ LB.nextCard=(c,s,o)=>{
   LB.charte.ligne(c,[[T.head,o.col],[LB._(T.tail[0],T.tail[1])+T.roman[o.n],LB.BRAND.bell]],T.x,T.y1,T.size1,T.ls1,u/T.in);
   LB.charte.mots(c,'suivre'+o.n,[[o.name,o.col]],T.size2,T.x,T.y2,u-T.at,{ls:T.ls2,maxW:T.maxW});
 };
+LB.SCENE_T={chute:2.6};
+LB.scene=(()=>{
+  let cur=null,bt=null;
+  const cle=k=>LB.key('cine-'+k),vue=k=>LB.store.get(cle(k),'0')==='1';
+  const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
+  function coupe(){cur=null;bouton()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();return!trial}
+  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  return{joue,fin,coupe,passe,vue,cle,get enCours(){return cur&&cur.k},
+    touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
+})();
 LB.foudre=(()=>{
   const W=960,H=540,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,S01=(t,a,d)=>cl((t-a)/d),eo=k=>1-(1-k)*(1-k),lp=(a,b,u)=>a+(b-a)*u;
   const rm=()=>(LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1)*LB.access.voile(),FX=LB.fx;
@@ -4127,16 +4139,16 @@ function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);  
   S.shake=Math.max(S.shake,13);
   hud();
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   
-  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');return}   
-  if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');
+  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');return}   
+  if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');
     for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+TRZ.fallD(SL[i].x-hx,E)}}
 function update(dt){
-  if(S.mode==='intro'){if(gt-S.cineT0>PHs().intro.dur)endIntro();return}
-  if(S.mode==='trans'){S.shake=Math.max(0,S.shake-dt*40);if(gt-S.transT>SP.p3a.ko.end)startPart2();return}   
+  if(S.mode==='intro'){if(gt-S.cineT0>PHs().intro.dur)endIntro();return}   
+  if(S.mode==='trans'){S.shake=Math.max(0,S.shake-dt*40);if(gt-S.transT>(S.d.trial?LB.scene.chute():SP.p3a.ko.end))startPart2();return}   
   if(S.mode!=='play'&&S.mode!=='ko'&&S.mode!=='dead')return;
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);
   S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&(S.cnt.cn==='fin'||S.cnt.cn==='ult'))?dt/.7:-dt/1.2)));
-  if(S.mode==='ko'){if(gt-S.koT>PHs().ko.end&&!S.cleared){S.cleared=true;endKo()}return}
+  if(S.mode==='ko'){if(gt-S.koT>(S.d.trial?LB.scene.chute():PHs().ko.end)&&!S.cleared)fin3();return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   
   LB.hero.step(S.pl,dt,{gesture:'block'});
@@ -6260,9 +6272,9 @@ function cut3(ser){for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+.8}
 function wound3(){const ser=S.cnt&&S.cnt.ser,wd=S.wd=S.wd||{};
   if(ser&&ser.rage&&!ser.fin){const k=S.part===2?(ser.rage===1?'open':'ant'):(ser.rage===1?'crown':'armR');wd[k]=1}}
 function bossDown3(){S.ser=null;S.held=false;$('ward').classList.remove('down');
-  if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;return}
-  S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;$('skip').hidden=!cineSeen('out')}
-function startPart2(){S.part=2;S.p2T=gt;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;
+  if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;scene3('trans',startPart2);return}
+  S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;scene3('out',fin3)}
+function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;
   S.mode='play';S.held=false;S.nextAt=gt+1.2;hud()}
 const B3=(()=>{
 const rnd=s=>{s=Math.abs(s|0)%2147483646+1;return()=>(s=(s*16807)%2147483647)/2147483647};
@@ -7705,18 +7717,19 @@ function hideCard(){LB.card.hide();lastCard=null}
 function showMenu(){
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;
   if(S.mode==='ko'||S.mode==='dead'||S.mode==='won'){S.mode='menu';lastCard=null}
-  hideCard2();LB.pause.hide();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
+  hideCard2();LB.pause.hide();if(S.mode==='menu')LB.scene.coupe();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
-const cineKey=k=>LB.key('cine-p'+(S.ph||1)+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
-function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(noIntro||INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
-function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
+const scene3=(k,passe)=>LB.scene.joue('p'+(S.ph||1)+k,passe,S.d.trial);
+function entree3(){S.mode='intro';S.cineT0=gt;S.paused=false;if(!scene3('in',endIntro))endIntro()}
+function fin3(){S.cleared=true;endKo()}
+function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial||INTRO3.seen())entree3();else{S.mode='card';INTRO3.play(entree3)}}
+function endIntro(){if(S.mode!=='intro')return;LB.scene.fin();if(S.d.trial)beginPlay();else introCard()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   
-  LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));$('skip').hidden=true;clearedCard()}
-function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}
+  LB.scene.fin();LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));clearedCard()}
 function introCard(){S.mode='card';S.introCard=true;showCard({eye:PHN().eye(),title:PHN().boss(),desc:PHN().desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
-function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
+function die(){LB.feats.lost(3,S.ph||1);LB.scene.coupe();S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
   if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   
@@ -7725,6 +7738,7 @@ function phaseQuiVient(n){const c=ctxMain,blanc=f=>()=>LB.prep.sans(c,f),t=gt-1e
   if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[blanc(()=>{const s=S,x=X;S=N;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}})])}
   else LB.prep.lance('p3',[blanc(()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{ph:3,noCortege:true,noSonneur:true,branch(){}})}),D3.prepare])}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;if(next)phaseQuiVient(ph+1);
+  if(S.d.trial){if(next)enterPhase(ph+1);else victory();return}
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},
     next?{go:_('Continue','Continuer'),onGo:()=>enterPhase(ph+1),onMenu:showMenu}
     :ph===3?{go:_('Continue','Continuer'),onGo:S.d.trial?victory:playOutro,onMenu:showMenu}:{go:_('Menu','Menu'),onGo:showMenu}))}
@@ -7736,8 +7750,8 @@ function victory(){LB.menu.update();
   lastCard=null}   
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
 function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
-  S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
-  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   
+  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}];
+  entree3()}   
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.key,ph);S.learnDone=keep;if(!(ph===3&&part===2))LB.feats.phase(3,ph,featRun());   
   if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   
@@ -8175,7 +8189,7 @@ function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.deviceP
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
 LB.input.bind({press:down,release:up,tenu:()=>S.held,tenue:()=>{let n=null;for(const th of S.th)if(!th.res&&th.g!=='rose'&&(!n||th.ti<n.ti))n=th;return!!n&&(n.g==='rel'||n.g==='pass')},pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
-  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||!['intro','ko','trans'].includes(S.mode))return false;e.preventDefault();if(!$('skip').hidden)skipCine();return true}});   
+  skip:e=>{if(!$('menu').hidden||!['intro','ko','trans'].includes(S.mode))return false;return LB.scene.touche(e)}});   
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   
@@ -8183,7 +8197,6 @@ LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{S.mode='menu';lastCard=n
 $('pauseBtn').addEventListener('click',()=>{if(S.mode==='play')setPause(!S.paused)});
 $('retryBtn').addEventListener('click',retryKey);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{jumpPhase(+b.dataset.ph);b.blur()}));
-$('skip').addEventListener('click',e=>{skipCine();e.currentTarget.blur()});
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
 let lastT=performance.now(),drawN=0;
 function loop(now){

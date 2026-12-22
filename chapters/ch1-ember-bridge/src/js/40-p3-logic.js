@@ -45,10 +45,12 @@ function rNew(){LB.feats.phase(1,3,featRun());
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,introHx:-20,iclash:false,roared:false};
 }
+function combat3(){R.mode='play';R.boss.wait=.7;R.bx=BX}
+function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
   Q=null;R=rNew();BEL3.build();el.ov.classList.remove('clear');setPhaseUI(3);lastP=-1;lastB=-1;
-  el.ov.hidden=true;if(!noLore)showLore(3);
+  el.ov.hidden=true;if(noLore||!LB.scene.joue('p3in',finEntree3,RUN.on))combat3();
   say(_('Phase III. The Bell Tower. The button raises your guard to block.','Phase III. Le Clocher. Le bouton lève ta garde pour bloquer.'));
   hud();
 }
@@ -174,7 +176,7 @@ function rAtkEnd(){
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
-  R.mode='finale';R.fin={t:FIN.debut};R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
+  R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
@@ -316,13 +318,21 @@ function rStep(dt){
       for(let i=0;i<46;i++){const L=rand(.5,1.1);R.sparks.push({x:BX+rand(-150,150),y:DECK-4,vx:rand(-260,260),vy:-rand(80,380),g:520,life:L,max:L,col:i%3?'#f2f6ff':'#bfeaff',sz:rand(3,7)})}
       qRing(BX,DECK);qRing(BX-120,DECK);qRing(BX+120,DECK)}
     if(!R.roared&&T>=2.9){R.roared=true;R.shake=reduce?0:10;R.flash=.3;qFloat(_('PHASE III','PHASE III'),W/2-110,120,'#ffc15a',54,1.8);roar()}
-    if(T>=3.8){R.mode='play';R.boss.wait=.7;R.bx=BX}
+    if(T>=3.8)finEntree3();
     hud();return;
   }
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();
 }
 
+/* fin du final : le plan large, puis l'outro et la carte. entier : la scène a été vue jusqu'au bout (passée ou Épreuve : l'outro ou la carte tout de suite) */
+function finFinale(entier){
+  if(R.mode!=='finale')return;LB.scene.fin();FINCINE.bake();
+  R.mode='space';R.st=0;R.cardAt=entier?FIN.carte:0;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
+  R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */
+  if(RUN.on||R.outroAgain)return;   /* la carte vient à R.cardAt */
+  R.outroPend=true;   /* l'outro démarre après R.cardAt s de plan final (rStep), la carte à la fin de l'outro */
+}
 /* Sons du final, aux instants de FIN ; le dessin est une fonction pure de R.fin.t (49-p3-end.js) */
 function rFinale(dt){
   const f=R.fin;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
@@ -342,9 +352,6 @@ function rFinale(dt){
   at(FIN.glas,'gl',()=>snd('glas'));
   [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
-  if(t>=FIN.fin){R.mode='space';R.st=0;R.cardAt=FIN.carte;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
-    R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */
-    if(RUN.on||R.outroAgain)return;   /* la carte vient à FIN.carte */
-    R.outroPend=true}   /* l'outro démarre après FIN.carte s de plan final (rStep), la carte à la fin de l'outro */
+  if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
 }
 

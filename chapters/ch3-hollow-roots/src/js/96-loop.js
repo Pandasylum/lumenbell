@@ -7,7 +7,7 @@ new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
 /* un seul bouton (Espace, ↑, W, Z, toucher l'arène ou le bouton) : LB.input, shared/js/28-ui.js ; P pause, R réessayer */
 LB.input.bind({press:down,release:up,tenu:()=>S.held,tenue:()=>{let n=null;for(const th of S.th)if(!th.res&&th.g!=='rose'&&(!n||th.ti<n.ti))n=th;return!!n&&(n.g==='rel'||n.g==='pass')},pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
-  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||!['intro','ko','trans'].includes(S.mode))return false;e.preventDefault();if(!$('skip').hidden)skipCine();return true}});   /* entrées et fins de phase : Échap passe une ciné déjà vue, comme au C2 */
+  skip:e=>{if(!$('menu').hidden||!['intro','ko','trans'].includes(S.mode))return false;return LB.scene.touche(e)}});   /* scènes de phase déjà vues (LB.scene) */
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* montés avant bind : sinon LB.menu.mount les monte plus tard et efface les rappels (« Reprendre » muet) */
@@ -15,7 +15,6 @@ LB.pause.bind({onResume:()=>setPause(false),onMenu:()=>{S.mode='menu';lastCard=n
 $('pauseBtn').addEventListener('click',()=>{if(S.mode==='play')setPause(!S.paused)});
 $('retryBtn').addEventListener('click',retryKey);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{jumpPhase(+b.dataset.ph);b.blur()}));
-$('skip').addEventListener('click',e=>{skipCine();e.currentTarget.blur()});
 $('menuBtn').addEventListener('click',e=>{showMenu();e.currentTarget.blur()});
 let lastT=performance.now(),drawN=0;
 function loop(now){

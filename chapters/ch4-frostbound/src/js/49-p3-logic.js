@@ -68,12 +68,16 @@ function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.ra
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
   son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
-  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
+  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;LB.scene.joue('p3out',()=>{if(!G.fin)passage3('fin');saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 /* ---------- passages, sans arrêt ni carton : la plume quitte la main ; la lune est avalée ; la salle revient ---------- */
 function passage3(k){const G=S.g3;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
   if(k==='naissance'){$('live').textContent=TXT[3].naissance();if(!LB.feats.hits())LB.feats.award('4-copie');G.recu=LB.feats.hits();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
   if(k==='lune'){partie3(3);S.bossHp=0;G.plein=P3.LU.fill}
-  if(k==='fin')G.fin=1;vies()}
+  if(k==='fin')G.fin=1;
+  else if(!LB.scene.joue('p3'+k,saute3,S.d.trial))saute3();
+  vies()}
+/* la scène d'un passage menée à sa dernière image (passée, ou Épreuve) */
+function saute3(){const G=S.g3;G.t0=gt-G.sg.len}
 /* la barre repart à pleine, PV après PV */
 function remplit3(){const G=S.g3,F=G.plein;if(!F)return;const n=Math.min(S.bossMax,Math.floor(S.bossMax*cl((temps3()-F[0])/(F[1]-F[0]))+1e-6));if(n!==S.bossHp){S.bossHp=n;vies();if(G.passage==='lune')son('ting',.6,.8+.05*n)}if(n>=S.bossMax)G.plein=null}
 /* ---------- calques : cuits d'avance, un par image, dans les moments sans coup ---------- */
@@ -96,13 +100,13 @@ function monde3(){const G=S.g3;if(S.mode==='intro'&&!G.sg)entree3();cuit3();brui
 function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   if(S.mode==='intro'){if(temps3()>=P3T.entree.len)carteEntree();return}
   if(S.mode==='dead'){if(gt-S.t0>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){const t=temps3();if(!G.fin){if(t>=G.sg.len)passage3('fin')}else if(t>=G.sg.len)cartePhase();return}
+  if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(!G.fin){if(t>=G.sg.len)passage3('fin')}else if(t>=G.sg.len)cartePhase();return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(S.held&&gt-S.pressT>LB.HERO_T.release.fatigue[S.dk]){S.held=false;if(G.charge){G.charge.b.h0=null;G.charge=null}lache3();$('ward').classList.remove('down')}   /* fatigue commune : la tenue cède */
   G.act=G.act.filter(a=>a.rel==null||gt-a.rel<1.2);
   const sg=G.sg,t=temps3();
-  if(G.passage){remplit3();if(t>=sg.len){G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
+  if(G.passage){remplit3();if(t>=sg.len){LB.scene.fin();G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
   juger3();if(S.mode!=='play')return;
   if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;son('riposte')}if(t>=sg.th)frappe3()}
   if(S.mode==='play'&&t>=sg.len){if(S.bossHp<=0)passage3(G.part===1?'naissance':'lune');else tour3()}}

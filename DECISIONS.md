@@ -136,3 +136,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Écran Tutoriel refait : neuf gestes joués en scène, « À débloquer » et le chapitre dans les entrées fermées · docs/decisions/2026-12-22-tutoriel.md
 - 2026-12-22 · Saut chargé du C4 : la neige se soulève aux pieds, plus de vortex · docs/decisions/2026-12-22-saut-charge.md
 - 2026-12-22 · Hauts faits refaits : une page par chapitre, cloches en volume, textes et clins d'œil, 14 pour le Chapitre IV · docs/decisions/2026-12-22-succes.md
+- 2026-12-22 · Scènes de phase : passables une fois vues, rien en Épreuve, scène puis carte, une règle commune · docs/decisions/2026-12-22-scenes-de-phase.md

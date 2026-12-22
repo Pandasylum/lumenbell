@@ -19,11 +19,11 @@ function riposte(s){const [hit,fin]=TPS.contre[s.rage?'rage':'simple'];S.contre=
 function frappe(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);S.coup={t:gt,rage:k.rage};
   son(k.rage?'foudre':'impact');LB.impact.stop();secoue(CHOC.contre);TF.coup(BX,HY-120,LB.motion.reduced());vies();if(S.bossHp<=0)tombe()}
 function meurt(){S.mode='dead';S.t0=gt;S.serie=null;LB.feats.lost(CHAPTER.n,S.ph)}
-function tombe(){S.mode='ko';S.t0=gt;S.serie=null;son('chute');secoue(CHOC.fin);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
+function tombe(){S.mode='ko';S.t0=gt;S.serie=null;son('chute');secoue(CHOC.fin);LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0;
   if(S.mode==='intro'){if(e>=TPS.entree)carteEntree();return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){if(e>=TPS.ko)cartePhase();return}
+  if(S.mode==='ko'){if(e>=(S.d.trial?Math.min(LB.scene.chute(),TPS.ko):TPS.ko))cartePhase();return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   const k=S.contre,s=S.serie;

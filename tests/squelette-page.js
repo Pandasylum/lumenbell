@@ -85,8 +85,24 @@ async function mesure(b,html,id,seules){
         if(l.sur>4)leg['légende '+(plan+1)]=Math.max(leg['légende '+(plan+1)]||0,Math.round(l.sur));
         if(n%2===1)pal.push(await vue(pg));n++}
       const r=await fin(o,Math.max(1,n*T.cine*HZ/1000),pal,ms);r.legendes=leg;return r}]))};
+  if(!seules||!seules.length||seules.includes('scenes'))errs.push(...await regles(b,page));
   for(const [k,f] of Object.entries(scenes)){if(seules&&seules.length&&!seules.includes(k))continue;const o=await ouvre();const t=Date.now();try{R[k]=await f(o);R[k].s=(Date.now()-t)/1000}catch(e){errs.push(k+' : '+e.message.split('\n')[0])}await o.ctx.close()}
   return{R,errs:[...new Set(errs)]}}
+
+/* la règle des scènes de phase (LB.scene), jouée dans le chapitre livré : la 1re fois sans « Passer », ensuite « Passer » mène à la carte, en Épreuve ni scène ni carte */
+async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déjà vue':[1,['normal']],'Épreuve':[1,['trial','tn']]};
+  for(const [nom,[vue,boutons]] of Object.entries(CAS)){const ctx=await b.newContext(TEL);
+    await ctx.addInitScript(vue=>{for(const n of [1,2,3,4,5,6,7,8,9])for(const k of ['intro','unl'].concat(vue?['cine-p1in','cine-2in']:[]))localStorage.setItem('lb-ch'+n+'-'+k,k==='unl'?'3':'1')},vue);
+    await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('scènes, '+nom+' : '+e.message));
+    await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
+    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),dit=(ok,m)=>{if(!ok)errs.push('scènes, '+nom+' : '+m)};
+    for(const d of boutons){await pg.evaluate(d=>document.querySelector('#menu [data-diff='+d+']').click(),d);await avance(pg,300)}
+    await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov');
+    if(nom==='1re fois'){dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
+    else if(nom==='Épreuve'){dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue')}
+    else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await pg.evaluate(()=>document.querySelector('#skip').click());await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte')}}
+    await ctx.close()}
+  return errs}
 
 /* sons : durée et force de chaque fichier, décodés par le navigateur (rien à installer) ; force mesurée comme un haut-parleur de téléphone (rien sous 250 Hz) */
 async function sons(b,fichiers){const pg=await b.newPage(),R={};
