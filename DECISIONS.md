@@ -110,3 +110,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Contrôle de tous les sons : plus aucun son fabriqué ni repli (sauf la clochette du parfait), sources réelles, coupes, niveau face aux nouvelles musiques, bruitages décodés à 24 kHz · docs/decisions/2026-12-22-controle-sons.md
 - 2026-12-22 · Boss des menus : une ombre à moitié cachée, jamais le visage peint ; la tour du hub est un modèle commun, celles des combats peuvent différer · docs/decisions/2026-12-22-menus-boss-ombre.md
 - 2026-12-22 · Demi-tour dessiné du Veilleur au hub (2.5D, poses intermédiaires, commun `LB.watcherTour`) · docs/decisions/2026-12-22-veilleur-demi-tour.md
+- 2026-12-22 · Facile : un appui raté bloque 1,02 s au lieu de 1,17 s, moins qu'en Normal (`HERO_DIFF.easy.rm` 0,5) · docs/decisions/2026-12-22-facile-appui-rate.md
