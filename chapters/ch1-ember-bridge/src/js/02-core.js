@@ -98,7 +98,7 @@ const el={hpP:$('hpP'),hpB:$('hpB'),ov:$('ov'),eye:$('ovEye'),title:$('ovTitle')
 let paused=true,pendingLore=false;
 const LORE={
   2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft plunges endlessly down. Chains too large for a man's hand hang from the walls, rusted by centuries.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
-  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _(`After a chase up the forge chimney, the Colossus is caught atop the Watchers' Bell Tower. An echo of the past rings out.`,`Après une poursuite le long de la cheminée des forges, le Colosse est rattrapé au sommet du Clocher des Veilleurs. Un écho du passé résonne.`)}}
+  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('Atop the Bell Tower, snow falls on the embers. Somewhere, an echo of the past awakens.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
 };
 function showLore(n){
   const L=LORE[n];
