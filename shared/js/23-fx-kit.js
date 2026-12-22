@@ -61,7 +61,7 @@ function trainee(c,S){const n=S.length;if(n<2)return;for(let j=0;j<3;j++){const 
 function filet(c,P,w){const n=Math.min(P.length,16),z=P.length-n;if(n<3)return;for(let j=0;j<3;j++){const k=[1,.62,.3][j];c.fillStyle=TONS[j+(j?1:0)];c.globalAlpha=[.55,.6,.7][j];
     for(let i=0;i<n;i++){const p=P[z+i],a=P[z+Math.max(0,i-1)],b=P[z+Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,h=w*k*i/(n-1);EH[i*2]=p[0]-dy/l*h;EH[i*2+1]=p[1]+dx/l*h;EB[i*2]=p[0]+dy/l*h;EB[i*2+1]=p[1]-dx/l*h}
     c.beginPath();c.moveTo(EH[0],EH[1]);for(let i=1;i<n;i++)c.lineTo(EH[i*2],EH[i*2+1]);for(let i=n-1;i>=0;i--)c.lineTo(EB[i*2],EB[i*2+1]);c.closePath();c.fill()}c.globalAlpha=1}
-/* ---- lumière et lave peintes (contrôle de cohérence, 22 déc. 2026, planche docs/planches/coherence-effets.html) : onde, virgule, lames, coulée, nappe, éclaboussure.
+/* ---- lumière et lave peintes (contrôle de cohérence, 22 déc. 2026, planche docs/planches/coherence-effets.html) : onde, virgule, lames, coulée, manteau, éclaboussure.
    Formes pleines à bords lisses, effilées, en deux à cinq tons ; jamais d'anneau au trait ni de disque flou. Réutilise un seul tampon : rien n'est créé pendant une image. */
 const PB=new Float32Array(420);let pn=0;
 const pt=(x,y)=>{if(pn<418){PB[pn++]=x;PB[pn++]=y}};
@@ -109,7 +109,7 @@ const LAVE=['#6e1a16','#b8371b','#ee6e24','#ffa844','#ffe39a'],LL=[1,.86,.66,.42
 function coulee(c,a,b,k0,k1,w,t){if(k1-k0<.03||w<.5)return;const N=13,dx=b[0]-a[0],dy=b[1]-a[1],sec=k0>0?1-k0*.55:1,tete=k1<1;
   for(let j=0;j<5;j++){const e1=k1-(tete?j*.012:0),e0=k0+(k0>0?j*.018:0);if(e1-e0<.02)continue;
     for(let q=0;q<2;q++)for(let i=0;i<=N;i++){const u=(q?N-i:i)/N,v=e0+(e1-e0)*u,x=a[0]+dx*Math.sqrt(v)+Math.sin(v*5.2-t*3.1)*w*.13*v,y=a[1]+dy*v,
-        col=(.55+.45*Math.min(1,v*9))*(1.02-.4*Math.sin(Math.PI*Math.min(1,v*1.12))+.5*Math.pow(v,5)),bos=1+.17*Math.sin(v*11-t*12)+.09*Math.sin(v*23-t*19+j),
+        col=(.3+.7*Math.pow(Math.min(1,v*1.7),.8))*(1.02-.4*Math.sin(Math.PI*Math.min(1,v*1.12))+.18*Math.pow(v,5)),bos=1+.17*Math.sin(v*11-t*12)+.09*Math.sin(v*23-t*19+j),
         bt=(tete?Math.pow(Math.min(1,(1-u)*5+.05),.5)*(1+.35*Math.exp(-Math.pow((1-u)*7-1.1,2))):1)*(k0>0?Math.pow(Math.min(1,u*2.6+.06),.7):1),h=w*LL[j]*col*bos*bt*sec;
       pt(x+w*LD[j]+(q?1:-1)*h,y)}
     if(tete){const y=a[1]+dy*e1+w*.5*LL[j];pt(a[0]+dx*Math.sqrt(e1)+w*LD[j],y)}lisse(c,LAVE[j])}
@@ -118,17 +118,20 @@ function coulee(c,a,b,k0,k1,w,t){if(k1-k0<.03||w<.5)return;const N=13,dx=b[0]-a[
   if(!LB.lowMem)for(let i=0;i<5;i++){const v=(t*1.25+i*.2)%1;if(v<k0||v>k1)continue;goutte(c,a[0]+dx*Math.sqrt(v)+(i%2?1:-1)*w*(1.15+.8*v),a[1]+dy*v,w*.17*(1-v*.4),0,1)}}
 /* goutte de lave : larme pleine, penchée de l, deux tons et un point clair */
 function goutte(c,x,y,r,l,a){if(r<.5||a<=0)return;for(let j=0;j<3;j++){const k=[1,.66,.3][j];c.fillStyle=LAVE[1+j+(j>1?1:0)];c.beginPath();c.moveTo(x-l*r*2.6*k,y-r*2.8*k);c.bezierCurveTo(x+r*1.3*k,y-r*.7*k,x+r*1.2*k,y+r*k,x,y+r*k);c.bezierCurveTo(x-r*1.2*k,y+r*k,x-r*1.3*k,y-r*.7*k,x-l*r*2.6*k,y-r*2.8*k);c.fill()}}
-/* nappe : la lave versée épouse le dessus d'une masse (demi-largeur w) et file en langues arrondies ; e étalement, d descente des langues, g refroidissement (0 brûlante, 1 croûte noire encore fendue de braise) */
-const TIEDE=['#2c0f1e','#5a1a1c','#94301c','#cf5a22','#f09a40'],CROUTE=['#160c1c','#2a1a2e','#3c2638','#533446','#533446'],mxc=(a,b,u)=>{let s='rgb(';for(let i=1;i<6;i+=2){const p=parseInt(a.slice(i,i+2),16),q=parseInt(b.slice(i,i+2),16);s+=Math.round(p+(q-p)*u)+(i<5?',':')')}return s};
+/* manteau : une seule nappe de lave sur un corps. P : colonnes de gauche à droite [x,y du dessus, x,y du bas], G : coulées [colonne, demi-largeur, longueur] ; o colonne où tombe la lave, e étalement depuis o, d descente des coulées, g refroidissement (0 brûlante, 1 croûte encore fendue de braise), k échelle */
+const TIEDE=['#2c0f1e','#5a1a1c','#94301c','#cf5a22','#f09a40'],CROUTE=['#160c1c','#2a1a2e','#3c2638','#513244','#7c4c58'],mxc=(a,b,u)=>{let s='rgb(';for(let i=1;i<6;i+=2){const p=parseInt(a.slice(i,i+2),16),q=parseInt(b.slice(i,i+2),16);s+=Math.round(p+(q-p)*u)+(i<5?',':')')}return s};
 /* fentes de la croûte : lignes brisées, effilées aux bouts (x, y, épaisseur) */
 const FENTES=[[[-9,-14,0],[-3,-6,1],[-7,2,1],[2,9,.8],[-1,22,0]],[[8,-10,0],[1,-2,1],[5,7,1],[-3,14,0]],[[-14,2,0],[-5,-3,.9],[3,3,1],[12,-4,0]],[[0,-12,0],[4,-1,1],[-3,6,1],[3,18,.7],[0,30,0]],[[10,-6,0],[2,0,1],[-8,-3,.8],[-13,6,0]]];
-function nappe(c,x,y,w,e,d,g,t,sd){if(e<=.02)return;const n=6,W=w*e,H=w*.34*e;for(let j=0;j<5;j++){const k=[1.06,1,.84,.58,.26][j],ox=[2,0,-2,-5,-9][j]*w/60,oy=[4,0,-1,-3,-6][j]*w/60,M=n*2;
-    pt(x+ox-W*k,y+oy+H*.25);pt(x+ox-W*k*.82,y+oy-H*.45*k);pt(x+ox-W*k*.35,y+oy-H*1.02*k);pt(x+ox+W*k*.3,y+oy-H*.96*k);pt(x+ox+W*k*.84,y+oy-H*.36*k);pt(x+ox+W*k*1.02,y+oy+H*.3);
-    if(j<4)for(let i=0;i<n;i++){const u=1-(i+.5)/n*2,q=((i*5+sd*3)%7)/7,l=(H*.55+w*(.35+1.15*q)*d*(1-Math.abs(u)*.35))*k,b=W*k*(.13+.05*q)*(1-.25*d),cx=x+ox+u*W*k*.86+Math.sin(t*2+i)*.6*(1-g);
-      pt(cx+b*.9,y+oy+H*.3+l*.35);pt(cx+b*.72,y+oy+l*.72);pt(cx+b,y+oy+H*.2+l);pt(cx,y+oy+H*.42+l*1.05);pt(cx-b,y+oy+H*.2+l);pt(cx-b*.72,y+oy+l*.72);pt(cx-b*1.35,y+oy+H*.36)}
-    else{pt(x+ox+W*k*.4,y+oy+H*.2);pt(x+ox-W*k*.5,y+oy+H*.22)}
+function manteau(c,P,G,o,e,d,g,t,k){if(e<=.02)return;const n=P.length-1,f0=o*(1-e),f1=o+(n-o)*e,
+    col=f=>{const i=Math.min(n-1,f|0),u=f-i,a=P[i],b=P[i+1],m=Math.min(1,(f-f0)/.9,(f1-f)/.9);return[0,1,2,3].map(q=>a[q]+(b[q]-a[q])*u).concat(Math.sqrt(Math.max(0,m)))};
+  for(let j=0;j<5;j++){const L=[1.1,1,.8,.5,.26][j],h=[-2.4,0,2.2,3.6,4.6][j]*k,x=[.8,0,-.8,-1.8,-2.6][j]*k,bas=f=>{const q=col(f);return[q[0]+(q[2]-q[0])*L+x,q[1]+h*(j?1:.4)+Math.max(1,((q[3]-q[1])*L-h)*q[4])]};
+    for(let i=0;i<=n*2;i++){const q=col(f0+(f1-f0)*i/(n*2));pt(q[0]+x,q[1]+h+(1-q[4])*4*k)}
+    let der=f1;const B=(f,dx,dy)=>{const p=bas(f);pt(p[0]+dx,p[1]+dy)};
+    for(let i=G.length-1;i>=0;i--){const [f,w,l]=G[i];if(f<f0+.25||f>f1-.25)continue;const ll=l*k*d*[1.04,1,.86,.6,.3][j],b=w*k*[1.16,1,.72,.42,.2][j],tr=Math.sin(t*2.1+i*1.7)*.5*(1-g);
+      if(der-f>.7)B((der+f)/2,0,-1.5*k);if(j<4){B(f,b*1.5,0);B(f,b*.8,ll*.4);B(f,b*.86+tr,ll*.76);B(f,b*.7+tr,ll);B(f,tr,ll+b*.8);B(f,-b*.7+tr,ll);B(f,-b*.86+tr,ll*.76);B(f,-b*.8,ll*.4);B(f,-b*1.5,0)}else B(f,0,b);der=f}
+    if(der-f0>.7)B((der+f0)/2,0,0);
     lisse(c,g<=.01?LAVE[j]:g>=.99?CROUTE[j]:g<.5?mxc(LAVE[j],TIEDE[j],g*2):mxc(TIEDE[j],CROUTE[j],g*2-1))}
-  if(g>.35){const a=(g-.35)/.65*(.65+.35*Math.sin(t*5+sd)),G=c.globalAlpha;c.globalAlpha=G*a;for(let q=0;q<2;q++){c.fillStyle=q?'#ffc070':'#d4501f';c.beginPath();for(let i=0;i<4;i++){const F=FENTES[(i+sd)%5],X=x+(-.62+i*.4)*W,Y=y-H*.12+(i%2)*H*.4,z=w*.0115,e=q?.9:2.2;F.forEach(([X1,Y1,l],k)=>k?c.lineTo(X+X1*z-e*l,Y+Y1*z):c.moveTo(X+X1*z,Y+Y1*z));for(let k=F.length-2;k>0;k--)c.lineTo(X+F[k][0]*z+e*F[k][2],Y+F[k][1]*z+.6);c.closePath()}c.fill()}c.globalAlpha=G}}
+  if(g>.35){const a=(g-.35)/.65*(.65+.35*Math.sin(t*5)),A=c.globalAlpha;c.globalAlpha=A*a;for(let q=0;q<2;q++){c.fillStyle=q?'#ffc070':'#d4501f';c.beginPath();for(let i=0;i<G.length;i+=1){const f=G[i][0]+.12;if(f>f1-.4||f<f0+.4)continue;const F=FENTES[i%5],m=col(f),X=m[0]+(m[2]-m[0])*.6,Y=m[1]+(m[3]-m[1])*.62,z=.62*k,E=(q?.45:1.15)*k;F.forEach(([X1,Y1,l],r)=>r?c.lineTo(X+X1*z-E*l,Y+Y1*z):c.moveTo(X+X1*z,Y+Y1*z));for(let r=F.length-2;r>0;r--)c.lineTo(X+F[r][0]*z+E*F[r][2],Y+F[r][1]*z+.4*k);c.closePath()}c.fill()}c.globalAlpha=A}}
 /* éclaboussure : langues épaisses à bout rond qui montent, se penchent et retombent, gouttes qui s'en arrachent. u de 0 à 1, w demi-largeur au pied, h hauteur */
 function eclabousse(c,x,y,u,w,h,sd){if(u<=0||u>=1)return;const G=c.globalAlpha;c.globalAlpha=G*Math.min(1,(1-u)*3.2);const m=Math.sin(Math.PI*Math.pow(u,.72)),M=7,o=.75+.45*u;
   for(let j=0;j<4;j++){const k=[1,.84,.6,.32][j];pt(x-w*o*k*1.12,y+7);pt(x-w*o*k*1.08,y-h*m*.05);
@@ -182,5 +185,5 @@ function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v===
     braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
       for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
         const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
-return {onde,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,nappe,eclabousse,LAVE,jet,langue,ruban,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {onde,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();

@@ -497,7 +497,7 @@ cuir(c,'M-71 -267C-54 -260 -26 -260 -9 -267L-7 -255C-26 -249 -54 -249 -73 -255Z'
     if(o.breath!=null){const N=[hpt(-65,-218),hpt(-49,-219),hpt(-50,-200)];c.save();
       for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-Math.sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+Math.sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;
         c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill();if(i%4===0){c.fillStyle='rgba(255,'+(140+i*8)+',60,'+(.8*(1-age)*env)+')';c.fillRect(x+q*.4,y-q*.3,1.6,1.6)}}c.restore()}
-    const rig={far,near,fa,na,mouth:hpt(-49.6,-200+(o.jaw||0)*.4),head,P:Pm,dir,applyM,pt,coeur:pt(-20,-185),gueule:pt(-58,-207)};if(o.front)o.front(rig);c.restore();return rig}
+    const rig={far,near,fa,na,hpt,mouth:hpt(-49.6,-200+(o.jaw||0)*.4),head,P:Pm,dir,applyM,pt,coeur:pt(-20,-185),gueule:pt(-58,-207)};if(o.front)o.front(rig);c.restore();return rig}
 
   /* ---- vue de dos (coup de queue) : le pivot du jeu ne change pas ---- */
   function dosCore(c,o,g,sil){const A=g.A,pt=g.pt,s=o.dos,t=o.t||0,applyM=()=>c.transform(A[0],A[1],A[2],A[3],A[4],A[5]),B=rep(o,g.dr,.22,-112),ra=Math.min(1,Math.max(0,((o.rage||0)-.35)*3)),ven=res('ven',-MV.vx*.1,9,.55);

@@ -27,3 +27,5 @@ Formes communes dans `shared/js/23-fx-kit.js` (`LB.fx`) : `onde`, `brisure`, `or
 | C3 P1, contre de rage | 34,3 | 34,0 |
 
 Temps du banc (rendu forcé à chaque image) : seul l'écart compte. Le contre de rage du C3 P2, même foudre, n'a pas pu être mesuré. Mémoire des calques du C1 : 0,1 Mo de plus (le puits de la brèche), menu 66,2 puis 66,3 Mo ; aucun calque ajouté aux C2 et C3. Pas mesuré sur Redmi.
+
+Reprise après relecture : au creuset, une seule nappe (`LB.fx.manteau`, colonnes `FD_MANT` attachées à la tête et au buste) va de l'épaule lointaine à l'épaule proche, laisse voir cornes, yeux et mâchoire, puis fige sur place ; la corde sort fine du bec. Le pont casse en dalles, claveaux et moellons dans sa pierre (`BREACH`, `MO`). Plus de rai de lumière au-dessus du trou. Remesuré : creuset 51,1 → 52,7 ms, pont 50,2 → 49,4 ms.

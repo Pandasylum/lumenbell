@@ -632,6 +632,19 @@ const BREACH=(()=>{
         for(let i=0;i<8;i++){const p=P[i],q=P[i+1],X=(p,o)=>ox+ptG(p,s,-o);c.fillStyle=i%2?'#7a5068':'#573a58';c.beginPath();c.moveTo(X(p,0),oy+p[1]);c.lineTo(X(q,0),oy+q[1]);c.lineTo(X(q,-(4+i%3*2)),oy+q[1]);c.lineTo(X(p,-(5+(i+1)%3*2)),oy+p[1]);c.closePath();c.fill()}})}))}
   const mixc=(a,b,u)=>{const h=(s,i)=>parseInt(s.slice(i,i+2),16);return 'rgb('+[1,3,5].map(i=>Math.round(h(a,i)+(h(b,i)-h(a,i))*u)).join()+')'};
   const lueur=['rgba(255,176,84,.16)','rgba(255,206,120,.16)'];
+  /* morceaux du pont : [contour, plan du dessus, plan d'ombre, joints], largeur 1 ; dalle, claveau, moellons encore jointoyés, couronnement du parapet, coin de dalle, éclat */
+  const MA=[.12,-.5,.28,-.2,.75,-.9],MO=[
+    [[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.46,.03,.52,.12,.2,.17,-.08,.12,-.46,.18],[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.47,-.05,.08,-.03,-.34,-.06,-.5,-.02],[-.49,.04,-.1,.06,-.08,.12,-.46,.18],[.1,-.03,.13,.14]],
+    [[-.42,-.3,.0,-.4,.4,-.28,.27,.3,.02,.36,-.24,.28],[-.42,-.3,0,-.4,.4,-.28,.37,-.17,0,-.27,-.39,-.18],[.14,-.24,.37,-.17,.27,.3,.1,.34],[-.2,-.2,-.12,.1]],
+    [[-.5,-.3,-.16,-.33,-.14,-.42,.3,-.4,.33,-.12,.5,-.1,.46,.3,.05,.34,.02,.24,-.44,.27],[-.14,-.42,.3,-.4,.31,-.3,-.15,-.31],[.33,-.12,.5,-.1,.46,.3,.3,.31],[-.5,-.03,.33,-.08,-.02,-.05,.02,.24]],
+    [[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.12,.4,.3,.16,.22,-.06,.34,-.38,.24,-.42,-.1],[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.14,-.44,-.13],[.2,-.12,.43,-.12,.4,.3,.2,.23],[-.4,.06,.18,.05]],
+    [[-.48,-.1,.2,-.3,.46,.02,.1,.26,-.2,.18],[-.48,-.1,.2,-.3,.3,-.18,-.3,.02],[-.2,.06,.4,-.06,.46,.02,.1,.26],[]],
+    [[-.4,-.16,.12,-.28,.44,.1,.02,.2],[-.4,-.16,.12,-.28,.18,-.14,-.2,-.05],[.18,-.14,.44,.1,.02,.2],[]]];
+  function morceau(x,y,w,a,n){const [F,D,O,J]=MO[n],C=Math.cos(a)*w,S=Math.sin(a)*w,tr=(P,k)=>{ctx.beginPath();for(let i=0;i<P.length;i+=2){const X=P[i]*k,Y=P[i+1]*k;ctx.lineTo(x+X*C-Y*S,y+X*S+Y*C)}ctx.closePath();ctx.fill()};
+    ctx.fillStyle='#1c0e20';tr(F,1.05);ctx.fillStyle='#5a3950';tr(F,.99);ctx.fillStyle='#3a2440';tr(O,.97);ctx.fillStyle='#94687a';tr(D,.98);
+    ctx.save();ctx.translate(x,y);ctx.scale(w,w);ctx.rotate(a);ctx.fillStyle='#e9b59a';ctx.beginPath();ctx.moveTo(D[0]*.98,D[1]*.98);for(let i=2;i<D.length/2+1;i+=2)ctx.lineTo(D[i]*.98,D[i+1]*.98);for(let i=(D.length/2+1&~1)-2;i>0;i-=2)ctx.lineTo(D[i]*.97,D[i+1]*.97+.035);ctx.fill();
+    ctx.fillStyle='#2a1830';for(let i=0;i<J.length;i+=4){const X=J[i],Y=J[i+1],U=J[i+2],V=J[i+3],l=Math.hypot(U-X,V-Y),p=-(V-Y)/l*.013,q=(U-X)/l*.013;ctx.beginPath();ctx.moveTo(X-p,Y-q);ctx.lineTo(U-p,V-q);ctx.lineTo(U+p,V+q);ctx.lineTo(X+p,Y+q);ctx.fill()}
+    ctx.fillStyle='rgba(255,132,58,.75)';ctx.beginPath();const m=F.length/2,h=m>>1;for(let i=h;i<m;i++)ctx.lineTo(F[i*2]*.98,F[i*2+1]*.98);for(let i=m-1;i>=h;i--)ctx.lineTo(F[i*2]*.95,F[i*2+1]*.98-.03);ctx.fill();ctx.restore()}
   function losange(x,y,r,l){ctx.moveTo(x,y-r*l);ctx.lineTo(x+r*.7,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.7,y)}
   function draw(q){
     const k=es(clamp01(q/.22)),hw=HW*k,tt=G.time;
@@ -646,12 +659,12 @@ const BREACH=(()=>{
     ctx.save();trou(ctx,k,HOLE_X,DECK);ctx.clip();ctx.drawImage(F,(HOLE_X-hw)*sk,(DECK-BH)*sk,2*hw*sk,BH*sk,HOLE_X-hw,DECK-BH,2*hw,BH);ctx.restore();
     ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);
     ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-20,0,2*hw+40,H);ctx.clip();
-    /* 4. la lumière de la Fonderie monte en deux pans mats qui respirent */
-    for(let j=0;j<2;j++){const w=hw*(.8-.3*j)*(1+.05*Math.sin(tt*2.1+j)),s=8*Math.sin(tt*.9+j*2);ctx.fillStyle=lueur[j];ctx.beginPath();ctx.moveTo(HOLE_X-w*.7,H);ctx.quadraticCurveTo(HOLE_X-w*.8,DECK,HOLE_X-w+s,DECK-120+j*50);ctx.quadraticCurveTo(HOLE_X+s,DECK-150+j*50,HOLE_X+w*.9+s,DECK-100+j*50);ctx.quadraticCurveTo(HOLE_X+w*.8,DECK,HOLE_X+w*.7,H);ctx.fill()}
-    /* 5. blocs du tablier qui basculent et tombent, taillés à facettes */
+    /* 4. le feu du fond respire : langues mates qui restent sous le bord du trou */
+    for(let j=0;j<2;j++){const w=hw*(.62-.24*j)*(1+.05*Math.sin(tt*2.1+j)),y=DECK+62+j*26,s=6*Math.sin(tt*.9+j*2);ctx.fillStyle=lueur[j];ctx.beginPath();ctx.moveTo(HOLE_X-w,H);ctx.quadraticCurveTo(HOLE_X-w*.9,y+30,HOLE_X-w*.45+s,y+8);ctx.quadraticCurveTo(HOLE_X-w*.2,y+22,HOLE_X+s,y);ctx.quadraticCurveTo(HOLE_X+w*.25,y+26,HOLE_X+w*.5+s,y+12);ctx.quadraticCurveTo(HOLE_X+w*.9,y+34,HOLE_X+w,H);ctx.fill()}
+    /* 5. blocs du tablier qui basculent et tombent, dalles, claveaux et parapet dans la pierre du pont */
     BLK.forEach((b,i)=>{if(reduce&&i%2===0)return;const qq=Math.max(0,q-b[5]);if(qq<=0&&k<.3)return;
       const cx=HOLE_X+b[0]*hw+b[6]*qq,cy=DECK+b[2]/2+b[3]*qq+720*qq*qq,a=Math.min(qq,1.1)*b[4];if(cy>H+70)return;
-      FXN.pierre(ctx,cx,cy,b[1]*.5,a,'feu',0,i);if(b[7])FXN.pierre(ctx,cx+b[1]*.3,cy-b[2]*.8-20*qq,b[1]*.24,-a*1.6,'feu',0,i+3)});
+      morceau(cx,cy,b[1]*(.8+.35*(i%3)/2),a+MA[i%6],i%6);morceau(cx+b[1]*(i%2?.62:-.5),cy-b[2]*.5-26*qq,b[1]*(.34+.1*(i%2)),-a*1.7+i*1.3,(i+2)%6);if(b[7])morceau(cx+b[1]*.2,cy-b[2]*.9-20*qq,b[1]*.5,-a*1.3,3)});
     /* 6. poussière qui retombe dans le trou, braises qui montent */
     const nd=reduce?7:N_DUST,ne=reduce?10:N_EMB;
     if(q<2.4){ctx.fillStyle='rgba(190,140,150,'+.6*Math.min(1,q*5)*Math.max(0,1-q/2.4)+')';ctx.beginPath();for(let i=0;i<nd;i++){const d=DUS[i];losange(HOLE_X+d.xo*hw*.9,DECK-60+q*90*d.v,d.s,2)}ctx.fill()}

@@ -51,7 +51,7 @@ const fdE=u=>es(clamp01(u));
 const FD_S=.85;            /* échelle de pose : le cœur du Colosse reste à (Q.bx-17, Q.by), comme les cibles du jeu */
 const FD_HAM={P:[94,-256],a:-62,g:50,wN:0,wF:0,s:1,r:1}; /* masse dans le dos, boule en bandoulière */
 const Q_FEU=[-32,-26];   /* gueule du Colosse, d'où part la boule de feu (depuis Q.bx, Q.by) */
-const QR={q:null,kind:'',cr:0,rg:0,cnO:null,geo:null,front:null,coeur:null};
+const QR={q:null,kind:'',cr:0,rg:0,cnO:null,geo:null,front:null,coeur:null,tete:null,buste:null};
 /* courbe par morceaux, adoucie : K = [[temps, valeur], ...] */
 function fdKv(x,K){if(x<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(x<=K[i][0])return K[i-1][1]+(K[i][1]-K[i-1][1])*fdE((x-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[K.length-1][1]}
 /* mémoire de l'attaque qui précède une riposte (Q.atk est vidé avant Q.cn) */
@@ -146,6 +146,11 @@ function fdPoseRip(o,c){
     o.eteint=.45*h;o.flash=t>V&&t<V+.08?.65:0;
   }
 }
+/* la fonte sur le Colosse : une seule nappe, de l'épaule lointaine à la tête puis à l'épaule proche. Colonnes [repère (0 buste, 1 tête), dessus, bas], coulées [colonne, demi-largeur, longueur], dans le repère du corps */
+const FD_MANT=[[0,-114,-237,-112,-229],[0,-94,-245,-94,-223],[0,-80,-252,-80,-226],[1,-92,-246,-92,-228],[1,-76,-266,-74,-246],[1,-50,-279,-50,-254],[1,-22,-282,-24,-256],[1,0,-272,-4,-244],[1,10,-252,4,-228],[0,28,-222,22,-206],[0,52,-236,48,-210],[0,86,-246,82,-216],[0,120,-242,116,-214],[0,144,-232,140,-223]],
+  FD_COUL=[[.7,5,26],[2.1,6,40],[3.4,4,16],[4.6,4.5,22],[6.1,4.5,18],[7.5,6,34],[9.3,6.5,44],[10.4,4.5,22],[11.3,7,46],[12.3,5,26]];
+function fdManteau(c,e,d,g,t){const a=QR.buste(0,-200),b=QR.buste(10,-200),k=Math.hypot(b[0]-a[0],b[1]-a[1])/10;
+  LB.fx.manteau(c,FD_MANT.map(([r,...p])=>{const f=r?QR.tete:QR.buste;return[...f(p[0],p[1]),...f(p[2],p[3])]}),FD_COUL,5,e,d,g,t,k)}
 /* effets de la riposte (repère monde de la maquette) */
 const fdRayon=(c,a,b,u,big)=>FXN.rayon(c,a,b,u,24*big);
 const fdCharge=(c,u,t,L)=>FXN.charge(c,L,u,t);
@@ -158,16 +163,16 @@ function fdFx1(c,t,tt,g,F,K,LF){
   if(w>0&&w<.3)COLFX.etoile(c,cut[0],cut[1],56*(1-w*3),9,.3,'#ffe9a0',.4);ec(c,cut[0],cut[1],w,14,['#8a5260','#f0b49a','#ffe08a'],300,91,LV+30,520);
   /* la fonte : une nappe qui part du bec et s'écrase sur le Colosse */
   const u=t-T-.12,fin=Math.min(1,Math.max(0,(t-4.0)/.35));
-  if(u>0&&fin<1){const cib=[F[0]-6,F[1]-2],th=Math.min(1,u/.16);LB.fx.coulee(c,[g.bec[0],g.bec[1]-6],cib,fin,th,29,tt);
+  if(u>0&&fin<1){const cib=QR.tete(-52,-268),th=Math.min(1,u/.16);LB.fx.coulee(c,[g.bec[0],g.bec[1]-6],cib,fin,th,29,tt);
     if(th>=1){const k=1-fin;for(let i=0;i<6;i++){const q=(tt*2.1+i*.167)%1,d=(i%2?1:-1)*(1+i%3);LB.fx.goutte(c,cib[0]+d*26*q,cib[1]-Math.sin(q*Math.PI)*(24+(i%3)*16)+30*q*q,6*(1-q*.5)*k,-d*.25*(1-2*q),1)}}}
   /* nappes sur la tête et les épaules, puis croûte qui éclate quand il se redresse */
   const v=t-V;if(v>0){const a=1-leve,gel=fdE((v-.6)/.9),dr=fdE(v/1.1);c.save();c.globalAlpha=a;
     /* la fonte épouse la tête et les épaules, file en langues épaisses, puis fige en croûte encore fendue de braise */
-    LB.fx.nappe(c,K[0]+148,K[1]-34,40,fdE((v-.14)/.25),dr*.6,gel,tt,2);LB.fx.nappe(c,K[0]+66,K[1]-80,36,fdE((v-.07)/.25),dr*.4,gel,tt,1);LB.fx.nappe(c,K[0]-22,K[1]-74,60,fdE(v/.25),dr*.75,gel,tt,0);c.restore();
-    LB.fx.eclabousse(c,F[0],F[1]+4,v/.55,50,130,1);
-    if(v<.25)COLFX.etoile(c,F[0],F[1],120*(1-v*2.6),12,tt*3,'#ffe9a0',.4);
-    ec(c,F[0],F[1],v,34,['#ffe08a','#ff9a35','#d4501f'],460,93,LV+30,640);ec(c,F[0],F[1],v-.25,24,['#ff9a35','#d4501f'],360,94,LV+30,640);
-    fu(c,F[0],F[1]-20,v-.45,9,41,'150,120,140');fu(c,K[0]+60,K[1],v-.8,8,42,'120,96,130')}
+    fdManteau(c,fdE((v-.02)/.42),dr,gel,tt);c.restore();
+    const I=QR.tete(-52,-268);LB.fx.eclabousse(c,I[0],I[1]+6,v/.55,50,130,1);
+    if(v<.25)COLFX.etoile(c,I[0],I[1],120*(1-v*2.6),12,tt*3,'#ffe9a0',.4);
+    ec(c,I[0],I[1],v,34,['#ffe08a','#ff9a35','#d4501f'],460,93,LV+30,640);ec(c,I[0],I[1],v-.25,24,['#ff9a35','#d4501f'],360,94,LV+30,640);
+    fu(c,I[0]-30,I[1]-30,v-.45,9,41,'150,120,140');fu(c,K[0]+60,K[1],v-.8,8,42,'120,96,130')}
   if(t>5){ec(c,F[0],F[1],t-5,22,['#3a2438','#6a4256','#ff9a35'],320,95,LV+30,520);ec(c,K[0],K[1]-40,t-5.08,22,['#3a2438','#6a4256'],300,96,LV+30,520)}
 }
 function fdFx2(c,t,tt,g,F0,K,LF){
@@ -315,6 +320,7 @@ function drawBoss2(){
       for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);COLOSSE.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
       ctx.restore()},
     front:rig=>{
+      const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */
       if(P.held){const h=P.held==='A'?rig.fa.W:rig.na.W,k=.35+.65*P.heldK;QR.rel[P.held]=[X0+h[0]*s-8,Y0+h[1]*s-26];qrock(h[0]-8,h[1]-26,30*k,tt*3,true)}
     }});
   ctx.restore();
