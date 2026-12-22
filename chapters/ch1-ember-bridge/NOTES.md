@@ -137,3 +137,5 @@ Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/
 
 ## 22 déc. 2026 · Boss du menu dans l'ombre
 `MS_T.matiere` 0,05. Décision `docs/decisions/2026-12-22-menus-boss-ombre.md`.
+
+- 22 déc. 2026 : chaîne double en feu (`feuB`, `VFX.boule`), fumée des débris et tornades (`FXN.sillage` / `tornade`, `fume`). `drawDblTell` retiré du pont. Le double lancer du Clocher (Difficile) dessine encore des « !! » (`48-p3-render.js`) : à trancher.
