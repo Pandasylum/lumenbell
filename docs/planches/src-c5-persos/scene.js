@@ -6,7 +6,7 @@ const fond=()=>LB.cacheLayer(W+2*AI,H,c=>{const {T,lg,piece,depot,B,poly,rn,lp}=
   for(const [a,b] of [[-110,230],[230,818]]){c.strokeStyle=T('pierre',.08);c.lineWidth=44;const q=()=>{c.beginPath();c.moveTo(a,150);c.quadraticCurveTo((a+b)/2,150-(b-a)*.62,b,150);c.stroke()};q();c.lineWidth=36;c.strokeStyle=T('pierre',.3);q();c.save();c.translate(0,17);c.lineWidth=2;c.strokeStyle=T('pierre',.8,.7);q();c.restore()}
   /* soupirail en ogive : jour gris, seule source froide */{const s=new Path2D('M478 132V74Q480 34 524 14Q568 34 570 74V132Z');c.save();c.lineJoin='round';c.strokeStyle=T('pierre',.05);c.lineWidth=26;c.stroke(s);c.strokeStyle=T('pierre',.52);c.lineWidth=19;c.stroke(s);c.strokeStyle=T('pierre',.95);c.lineWidth=3;c.stroke(s);c.restore();c.save();c.clip(s);c.fillStyle=lg(c,0,10,0,135,[[0,'#cfd4d8'],[.6,'#b3b7ba'],[1,'#8f9295']]);c.fillRect(470,0,110,140);B(c,null,[470,10,110,120],22,'rgba(245,243,238,.35)',5,-.3,50,9);for(const x of [500,524,548]){c.fillStyle=T('fer',.1);c.fillRect(x-3,0,6,140);c.fillStyle=T('fer',.7);c.fillRect(x-3,0,1.5,140)}c.fillStyle=T('fer',.1);c.fillRect(470,68,110,5);c.restore();depot(c,466,584,138,13,4)}
   c.fillStyle=lg(c,0,130,0,GY,[[0,'rgba(214,220,224,.2)'],[1,'rgba(214,220,224,.03)']]);c.beginPath();c.moveTo(480,132);c.lineTo(570,132);c.lineTo(800,GY);c.lineTo(330,GY);c.fill();
-  /* la grande chaîne pend au mur, ouverte */K5.chaine(c,[[880,168],[884,220],[872,280],[886,330]],9,13,.5);
+  
   /* sol : dalles et cendre */
   c.fillStyle=T('pierre',.1);c.fillRect(-AI,388,1300,160);const r=rn(5);let y=390;for(let j=0;y<H;j++){const h=20+j*13;let x=-AI-r()*90;while(x<W+AI){const w=(90+r()*70)*(1+j*.24),k=Math.max(0,1-Math.abs(x+w/2-570)/560),v=.3+.32*k+(r()-.5)*.08;poly(c,[[x+2,y+1.5],[x+w-2,y+1.5],[x+w-2+(x+w/2-480)*.03,y+h-2],[x+2+(x+w/2-480)*.03,y+h-2]],T('pierre',v));c.fillStyle=T('pierre',v+.26,.75);c.fillRect(x+3,y+1.5,w-6,1.5);x+=w}y+=h}
   B(c,null,[-AI,392,1300,150],120,T('cendre',.7,.12),9,-.03,70,5);depot(c,-AI,150,398,18,11);depot(c,700,W+AI,398,22,13);depot(c,-AI,60,532,30,15);depot(c,850,W+AI,534,34,17)},{jet:true,k:Math.min(LB.dpr,1.5)});
@@ -16,7 +16,7 @@ const VUES=[
  {lab:'L’Argenté',f(c,t){AG.draw(c,640,GY,t,{s:1.15});veil(c,300,t)}},
  {lab:'Le Désenchaîné',f(c,t){DZ.draw(c,650,GY,t,{});veil(c,270,t)}},
  {lab:'Cendre-Argent',f(c,t){CA.draw(c,650,GY,t);veil(c,250,t)}},
- {lab:'Les deux, côte à côte',f(c,t){DZ.draw(c,715,GY,t,{});AG.draw(c,455,GY,t,{s:1.15});veil(c,150,t)}},
+ {lab:'Les deux, côte à côte',f(c,t){DZ.draw(c,745,GY,t,{});AG.draw(c,360,GY,t,{s:1.15});veil(c,110,t)}},
  {lab:'L’Argenté, de près',z:[620,300,2.5],f(c,t){AG.draw(c,640,GY,t,{s:1.15})}},
  {lab:'Le Désenchaîné, de près',z:[640,190,1.75],f(c,t){DZ.draw(c,650,GY,t,{})}},
  {lab:'Cendre-Argent, de près',z:[650,190,1.55],f(c,t){CA.draw(c,650,GY,t)}}];
