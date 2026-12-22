@@ -20,16 +20,18 @@ const GROUPES=[
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
- {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2']]},
+ {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
  {nom:'Hub',t:[['hub.js','hub']]},
  {nom:'Hub · parcours',t:[['hub-site.js','hub'],['hub-launch.js 8','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','hub'].map(c=>['calques.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
+ ...['ch1','ch2','ch3'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
-const AIDES=['launch.js','leger.js','horloge.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js'];
+const AIDES=['launch.js','leger.js','horloge.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
 const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 
@@ -39,6 +41,8 @@ function cibles(fichiers){const C=new Set();
     if(/^site\/ch\d\//.test(f))continue;   // régénéré depuis les sources, vérifié par le job « site »
     if(m=/^chapters\/(ch\d)-/.exec(f))C.add(m[1]);
     else if(/^docs\/textes\//.test(f))C.add('textes');
+    else if(/^tools\//.test(f))/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f)&&C.add('modele');
+    else if(/^tests\/squelette/.test(f))C.add('squelette.js');   // contrôle ou écarts connus modifiés : ses groupes
     else if(/^site\//.test(f))C.add('hub');
     else if((m=/^tests\/([\w-]+\.js)$/.exec(f))&&!AIDES.includes(m[1]))C.add(m[1]);   // un test modifié : lui seul
     else if(/^(shared|build|tests|\.github)\//.test(f))C.add('shared')}
