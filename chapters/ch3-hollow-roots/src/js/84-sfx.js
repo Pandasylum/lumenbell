@@ -12,17 +12,17 @@ const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8,sol:.3,slap:.2};
 const SND_FX={
   /* le Veilleur (commun) */
-  block:[['bloquer',.5],['veilleur-blocage',.3]],perfect:[['clochette',.22,1.2]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.28]],
-  charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.45,1.5]],
+  block:[['bloquer',.5],['veilleur-blocage',.3]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.43]],
+  charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.57,1.5]],
   /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
-  vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.3,1.7],['clochette',.35,1.5]],tapCue:[['etincelle',.4,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
+  vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.38,1.7],['clochette',.45,1.5]],tapCue:[['etincelle',.48,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
   /* les sorts : lancer, éclat, chute */
-  launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.45]],
-  barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.3]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.5]],
-  sprout:[['racines',.22,[.9,1.1]]],seed:[['graine',.35]],burn:[['allumage',.3]],
+  launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.59]],
+  barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.5]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.61]],
+  sprout:[['racines',.35,[.9,1.1]]],seed:[['graine',.62]],burn:[['allumage',.33]],
   stepLeaf:[['pas-feuilles',.2,[.85,1.15]]],
   /* les égarés : arrivée, éveil, rage, douleur, chute */
-  roots:[['racines',.4]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
+  roots:[['racines',.51]],awaken:[['murmure',.3],['egares-grogne',.5,[.85,1.1]]],rage:[['egares-rage',.6],['grondement',.3]],bossHit:[['egare-touche',.5],['toucher',.3]],fall:[['egare-tombe',.4,[.85,1.1]]],
   hum:[['fredonne',.3,.95]],
   /* voix (bois et sève, jamais de métal) : les égarés poussent un effort à chaque lancer, gémissent quand le contre les touche, soupirent en tombant */
   egareEffort:[['egare-effort-1',.4,[.9,1.1]]],egareEffort2:[['egare-effort-2',.4,[.9,1.1]]],egareHurt:[['egare-souffre',.45,[.9,1.1]]],fallSigh:[['egares-soupirent',.4]],
@@ -32,7 +32,7 @@ const SND_FX={
   /* le chef au réveil de la souche (phase III) */
   chefGrab:[['chef-saisit',.45]],chefPull:[['chef-arrache',.5]],chefPart:[['chef-part',.4]],
   /* les contres, un par sort : départ commun, puis le coup selon le sort */
-  cGo:[['riposte',.35]],cBell:[['cloche',.4],['cloche-resonance',.3,1,.04]],cShards:[['verre-brise',.35]],domeBreak:[['verre-brise',.6],['bouclier-brise',.4,1.1,.03],['encaisser',.35,.8,.05]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
+  cGo:[['riposte',.35]],cBell:[['cloche',.4],['cloche-resonance',.3,1,.04]],cShards:[['verre-brise',.52]],domeBreak:[['verre-brise',.6],['bouclier-brise',.4,1.1,.03],['encaisser',.35,.8,.05]],cRay:[['rayon',.3]],cWave:[['contre-onde',.45]],cPetals:[['contre-petales',.4]],
   cImpact:[['explosion',.3,.7],['ecorce-eclat',.35,.8]],   /* le coup porté des contres simples (LB.impact) : sourd et boisé, jamais de tonnerre */
   cR1:[['braises',.4],['allumage',.35]],cR2:[['contre-onde',.45],['grondement',.35]],cFin:[['explosion',.5]],
   /* fin de phase : bouclier immense, explosion, glas de la tour */
@@ -42,9 +42,9 @@ const SND_FX={
   thunder:[['foudre',.8],['tonnerre',.3,1,.12]],
   /* rages de la phase I (planche c3-rages), mélanges du stock commun : le grondement qui monte sous l'annonce du sol (27-rages.js, groundTell : un seul son par coup, sur la poche de sève), la main de l'égaré
      qui frappe la terre (slap : la ronce en colimaçon de la rage 1 sort), la nuit qui tombe (voile), la cloche fêlée de la tour (procession) */
-  sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.25,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
+  sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.41,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   /* phase III : l'invocation (chef, cloche fêlée, cercle de racines, souche), le cerf, les sorts (fichiers de phase3/) */
-  chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.4,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
+  chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.51,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
   /* rages du cerf (planche c3-rages), mélanges du stock : la harde qui galope (sabots en grappe, sol qui gronde), le cerf de la harde qui se défait en feuilles */
   harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
@@ -52,9 +52,9 @@ const SND_FX={
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
   /* intro et outro */
   gust:[['charge',.35,1.2]],   /* rafale du contre (phase III) */
-  wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.35]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
-  spark:[['etincelle',.35]],ignite:[['allumage',.4]],chime:[['clochette',.3]],morning:[['matin',.1]],candle:[['bougie-allume',.22,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
-  ringClose:[['anneau-tinte',.4],['carillon',.2]],cold:[['vent-froid',.3]],book:[['livre-glace',.4]]
+  wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.57]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
+  spark:[['etincelle',.59]],ignite:[['allumage',.4]],chime:[['clochette',.37]],morning:[['matin',.1]],candle:[['bougie-allume',.55,[.9,1.2]]],towerLight:[['tour-lumiere',.35]],
+  ringClose:[['anneau-tinte',.4],['carillon',.2]],cold:[['vent-froid',.3]],book:[['livre-glace',.58]]
 };
 const sndFire=LB.audio.limiter();   // outil commun (shared/js/12-audio.js), le même que le C1 et le C2
 /* joue les couches de l'effet k ; extra = couche en plus ; vol = facteur de volume ; renvoie vrai si au moins un fichier est parti */
@@ -67,7 +67,7 @@ function sfx(k,vol,extra){
     const h=A.play(c[0],{vol:c[1]*SFX_MASTER*(vol==null?1:vol),rate:r,when:t+(c[3]||0)});if(h){ok=true;const m=SND_MAX[c[0]];if(m)h.stop(t+(c[3]||0)+m,SND_MAX.fade)}}
   return ok}
 /* quand : décalage (s) avant l'impact où le geste se voit, par sorte de menace (lancer de l'égaré) */
-const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[.6,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[P1.rage1.fly,'launchThorn'],brose:[P1.rage1.fly,'launchRose']};
+const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[P1.roses.rose.dard,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[P1.rage1.fly,'launchThorn'],brose:[P1.rage1.fly,'launchRose']};
 const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPetals',r1:'cR1',r2:'cR2',fin:'cFin'};
 /* la garde cède (tenue trop longue) : le verre du dôme se brise, comme au C2 */
 function guardSfx(z){if(S.crush!==z.db){z.db=S.crush;if(S.crush)sfx('domeBreak')}}   /* tout tenir qui casse (raté ou fatigue) : le dôme se brise, un seul son */

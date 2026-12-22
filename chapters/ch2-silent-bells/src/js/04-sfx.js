@@ -14,26 +14,26 @@ const SND_MAX={'voix-rage':1.6,'ancien-rage':1.6,'phare-rage':1.6,'sansfond-rage
 const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
 const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],fall:[['veilleur-chute',.6,1,.3]],
-  fool:[['scintille',.3,1.2]],thud:[['impact',.4]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
-  charge:[['charge',.35]],bolt:[['foudre',.8]],snap:[['garde-claque',.35]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.25]],
+  fool:[['scintille',.38,1.2]],thud:[['impact',.77]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
+  charge:[['charge',.35]],bolt:[['foudre',.8]],snap:[['garde-claque',.6]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.48]],
   counter:[['riposte',.5]],ko:[['sourd-profond',.5]],win:[['victoire',.5]],
-  step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['chaine-arme',.55,.8]],heart:[['coeur',.5]],
-  glints:[['scintille',.3]],orbSlow:[['orbe',.5,.8]],orbNorm:[['orbe',.5]],orbFast:[['orbe',.45,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.4,1.5]],
+  step:[['pas',.22]],slam:[['coup-sourd',.5],['frappe',.35]],whoosh:[['grand-elan',.3]],whooshDown:[['descente',.35]],draw:[['chaine-arme',.74,.8]],heart:[['coeur',.5]],
+  glints:[['scintille',.3]],orbSlow:[['orbe',.8,.8]],orbNorm:[['orbe',.66]],orbFast:[['orbe',.53,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.6,1.5]],
   sting:[['accroche',.5]],throw:[['lancer',.4]],impactLight:[['contre-leger',.5]],overload:[['surcharge',.4]],explosion:[['explosion',.65]],
   glassRain:[['pluie-verre',.35]],voice:[['voix-cri',.4]],wailCry:[['voix-pleur',.4,[.94,1.06]]],wailEcho:[['voix-pleur',.14,.97,.22]],
-  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',.55]],lanternSplash:[['lanterne-eau',.5]],lanternSink:[['lanterne-coule',.5]],
+  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',.55]],lanternSplash:[['lanterne-eau',.67]],lanternSink:[['lanterne-coule',.5]],
   flameDim:[['flamme-baisse',.4]],hatchGroan:[['trappe',.5]],bilge:[['cale',.4]],chainStep:[['chaine',.15,1.2]],anchorDrag:[['ancre',.4]],
   lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['montee',.3,1.25]],
-  rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.45]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],
-  chunk:[['chute-bloc',.45]],iceCrack:[['glace',.45]],land:[['atterrit',.45]],burst:[['eclat',.5]],murmur:[['murmure',.5]],creature:[['creature',.35]],
-  jellyHit:[['masse-molle',.45]],clank:[['frappe',.3]],ignite:[['allumage',.45]],beam:[['rayon',.4]],thunder:[['tonnerre',.6]],scream:[['cri',.4]],
+  rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.58]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],
+  chunk:[['chute-bloc',.71]],iceCrack:[['glace',.65]],land:[['atterrit',.45]],burst:[['eclat',.5]],murmur:[['murmure',.5]],creature:[['creature',.35]],
+  jellyHit:[['masse-molle',.59]],clank:[['frappe',.82]],ignite:[['allumage',.45]],beam:[['rayon',.4]],thunder:[['tonnerre',.6]],scream:[['cri',.4]],
   fallWhine:[['chute-siffle',.35]],dissolve:[['dissolution',.4]],bellHit:[['cloche',.4,[.85,1.25]]],bellBig:[['grosse-cloche',.55]],
-  bellMuffled:[['cloche-sourde',.22]],bellSoft:[['clochette',.3,[.9,1.3]]],bellChime:[['carillon',.35]],bellCascade:[['cascade-cloches',.45]],
+  bellMuffled:[['cloche-sourde',.22]],bellSoft:[['clochette',.42,[.9,1.3]]],bellChime:[['carillon',.35]],bellCascade:[['cascade-cloches',.45]],
   zap:[['decharge',.4]],refill:[['recharge',.4]],stars:[['etoiles',.35]],
   /* lot 2 : le Cri de la Voix (inspiration, cri), cris de rage des boss, sons de l'intro du chapitre */
   cryIn:[['voix-inspire',.45]],cryVoice:[['voix-rage',.7]],cryEcho:[['voix-rage',.3,1.05,.05]],rageVoice:[['voix-rage',.55,1.08]],rageElder:[['ancien-rage',.6]],rageBeacon:[['phare-rage',.6]],rageDeep:[['sansfond-rage',.6]],
   /* lot 3 : sorts de la P3 (planche) */
-  lampOut:[['lampe-eteinte',.45]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.2]],waterTrail:[['trainee-eau',.35]],
+  lampOut:[['lampe-eteinte',.59]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.27]],waterTrail:[['trainee-eau',.35]],
   humDome:[['bourdon-c2',.5]],   /* bourdon du dôme : boucle lancée par humSet (volume : GUARD_SND.hum.vol) */
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };

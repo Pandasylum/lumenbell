@@ -246,7 +246,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await ctx.close()}
  // 3c. son : fichiers (HUB_T.snd), table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
  {const near=(x,y)=>Math.abs(x-y)<=.002,N=HT.snd,tag='table son';
-  check(N.mus.vol===.42&&N.wind.vol===.13&&N.breath.vol===.55&&N.mus.loopStart==null&&N.mus.loopEnd==null&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
+  check(N.mus.vol===.42&&N.wind.vol===.3&&N.breath.vol===1&&N.bell>=1&&N.btn>=.6&&/tail:14,bell:\.[5-9]/.test(SRC)&&N.mus.loopStart==null&&N.mus.loopEnd==null&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
   check(JSON.stringify(HC.map(c=>c.bell.rate))==='[1,0.841,0.749]'&&HC.every((c,i)=>!i||c.bell.lp<HC[i-1].bell.lp&&c.bell.vol<HC[i-1].bell.vol),tag+' : cloches (vitesse, plus sourdes au loin) '+JSON.stringify(HC.map(c=>c.bell)));
   check(!('bed' in HT)&&!/HUB_T\.bed|partials/.test(SRC),tag+' : fond et cloche synthetises retires');
   for(const k of ['cloche','vent','souffle','bouton','musique'])check(new RegExp('"'+k+'":"[A-Za-z0-9+/=]{1000,}"').test(SRC),tag+' : son '+k+' absent de window.LB_SND');

@@ -117,3 +117,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C1 : boule en feu pendant toute la chaîne double, fumée brune et feu plus clair pour les débris et tornades de la Fonderie, jamais de contour sombre autour d'un effet · docs/decisions/2026-12-22-c1-sorts-lisibles.md
 - 2026-12-22 · Demi-tour en volume du Colosse au coup de queue (C1 P3, 2.5D, face à nous), blessures du même côté du corps · docs/decisions/2026-12-22-colosse-demi-tour.md
 - 2026-12-22 · C2 : sorts plus lisibles (nuit du Phare, crachat, petites cloches, éclats de la Voix), jauge de fatigue du dôme retirée ; jamais de contour, passer par la matière · docs/decisions/2026-12-22-c2-sorts-lisibles.md
+- 2026-12-22 · C3 : la rose touchée lance elle-même son épine (0,9 s) et la suite du sort attend ; liane sans retour en Facile ; racine, glands, lucioles, harde, procession et bougie plus lisibles par la matière · docs/decisions/2026-12-22-c3-sorts-lisibles.md
