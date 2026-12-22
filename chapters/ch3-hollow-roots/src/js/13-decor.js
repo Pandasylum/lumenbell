@@ -352,7 +352,7 @@ function draw(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]|
   const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){free();SIG=sig}sprites(C===P1_?1:ph);
   const eco=LB.lowMem,v=PH.vent,brk=!!o.branch;
   pose(c,lay(c,'ciel',XL,0,XR,GY+16,q=>{paintSky(q);paintFar(q)},F),F);
-  const rs=rn(7);c.fillStyle='#f4f4da';for(let i=0;i<DV_T.stars;i++){const x=40+XL+rs()*(880+2*AX),y=10+rs()*130,f=.6+rs()*.9,a=.25+.75*Math.pow(.5+.5*Math.sin(t*f+i*2.1),2);if(Math.hypot(x-MX,y-MY)<MR+20)continue;c.globalAlpha=a;c.fillRect(x-.6,y-2.4,1.2,4.8);c.fillRect(x-2.4,y-.6,4.8,1.2)}c.globalAlpha=1;
+  const rs=rn(7);c.fillStyle='#f4f4da';for(let i=0;i<DV_T.stars;i++){const x=40+XL+rs()*(880+2*AX),y=10+rs()*130,f=.6+rs()*.9,a=.25+.75*Math.pow(.5+.5*Math.sin(t*f+i*2.1),2);if(Math.hypot(x-MX,y-MY)<MR+20)continue;c.globalAlpha=a;c.beginPath();c.rect(x-.6,y-2.4,1.2,4.8);c.rect(x-2.4,y-.6,4.8,1.2);c.fill()}   /* une croix = un seul tracé (le centre n'est plus mêlé deux fois) */c.globalAlpha=1;
   const cov=Math.max(nuages(c,t,PH,true),o.cov||0);if(!rmV)oiseaux(c,t);
   HOUSES.forEach(([x,y,w],i)=>{const f=.7+.3*Math.sin(t*DV_T.win.f+i*1.7)*Math.sin(t*1.3+i);c.fillStyle='#ffd58a';c.globalAlpha=.6+.4*f;c.fillRect(x-1.5,y-w*.3-2,3,4);c.globalAlpha=.16*f;c.beginPath();c.arc(x,y-w*.3,6,0,TAU);c.fill();c.globalAlpha=1});
   DV_T.smoke.forEach((s,j)=>{for(let m=0;m<2;m++)for(let i=0;i<s.K.n;i++){const q=((t/s.K.life+i/s.K.n+j*.3)%1),R=(1.4+q*s.K.r[1])*Math.min(1,q*5)*(1-q*q),x=s.x+s.K.drift*Math.pow(q,1.4)*v+Math.sin(t*.6+i*2)*3*q,y=s.y-q*s.K.rise;c.fillStyle=m?C.r1[0]:C.r2[1];c.beginPath();m?c.ellipse(x+R*.35,y-R*.3,R*.7,R*.55,0,0,TAU):c.ellipse(x,y,R*1.2,R,0,0,TAU);c.fill()}});

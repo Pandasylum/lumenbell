@@ -106,3 +106,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Musiques du C2 à vrais instruments, flûte solo, thèmes inchangés ; plus aucune musique de synthèse ; paliers décodés un par un (`LB.audio.paliers`) · docs/decisions/2026-12-22-c2-musiques.md
 - 2026-12-22 · Menus du C1 et du C3 et cinés accordés au jeu refait : décor et cerf du combat au menu du C3, ondes peintes, légende du Veilleur dégagée sur téléphone · docs/decisions/2026-12-22-coherence-menus-cines.md
 - 2026-12-22 · Musiques du C3 à vrais instruments, cor anglais solo, berceuse et pulsation de 0,45 s inchangées ; paliers décodés un par un · docs/decisions/2026-12-22-c3-musiques.md
+- 2026-12-22 · Vérification d'optimisation : mesures hub, C1 à C3, arrêts d'entrée de phase (cause, non réduits), étoiles du C3 P3 en un tracé · docs/decisions/2026-12-22-verif-optimisation.md
