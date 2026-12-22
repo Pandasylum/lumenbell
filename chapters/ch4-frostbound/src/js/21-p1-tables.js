@@ -19,6 +19,9 @@ const P1T={
   fin:{frein:1.8,duree:2.6,tire:-.2,ouvre:[.7,2.8],carte:6.4},
   entree:{duree:12,main:9,marche:5,titre:18.2,x:[440,528,700,790,970]}};
 /* Sorts. g : geste du joueur (saut, cote, tenir, lacher), le même bouton pour tous. Les capitales sont les variantes ; G et D sont le rappel, lancé de derrière (Difficile). */
+/* Bruits d'un sort : [son, repère (t0 premier signe, th impact), écart (s)]. Chacun dure le temps de son image. */
+const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages','th',-.45]],boule:[['boule','th',-3.2],['boule','th',-1.6]],mur:[['mur','t0',0]],souffle:[['souffle','th',0]],bloc:[['bloc','th',0]],vague:[['vague','th',-1.15]],
+  dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',5.2],['murmure','t0',9.4]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
 const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
 /* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */

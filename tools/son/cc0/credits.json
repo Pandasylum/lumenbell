@@ -41,6 +41,13 @@
   "url": "https://freesound.org/s/331892/",
   "user": "squashy555"
  },
+ "ambiance-c4-p1": {
+  "id": 546871,
+  "mp3": "https://cdn.freesound.org/previews/546/546871_4803028-lq.mp3",
+  "title": "ATM INT Wind Howl Cold Winter 09 (stereo).wav",
+  "url": "https://freesound.org/s/546871/",
+  "user": "Takkyi"
+ },
  "ambiance-p1": {
   "id": 662095,
   "mp3": "https://cdn.freesound.org/previews/662/662095_11310256-lq.mp3",
@@ -496,6 +503,13 @@
   "url": "https://freesound.org/s/489901/",
   "user": "NicknameLarry"
  },
+ "dalle-c4": {
+  "id": 567249,
+  "mp3": "https://cdn.freesound.org/previews/567/567249_7108319-lq.mp3",
+  "title": "Bricks/Stones/Rocks/Gravel Falling",
+  "url": "https://freesound.org/s/567249/",
+  "user": "iwanPlays"
+ },
  "decharge": {
   "id": 840628,
   "mp3": "https://cdn.freesound.org/previews/840/840628_16682330-lq.mp3",
@@ -797,12 +811,33 @@
   "url": "https://freesound.org/s/542690/",
   "user": "BonginkosiMakhubu190225"
  },
+ "givre-court-c4": {
+  "id": 377484,
+  "mp3": "https://cdn.freesound.org/previews/377/377484_4854203-lq.mp3",
+  "title": "Ice breaking",
+  "url": "https://freesound.org/s/377484/",
+  "user": "sim2710"
+ },
  "glace": {
   "id": 262635,
   "mp3": "https://cdn.freesound.org/previews/262/262635_3175560-lq.mp3",
   "title": "Ice Crack 1",
   "url": "https://freesound.org/s/262635/",
   "user": "j_p_higgins"
+ },
+ "glace-dresse-c4": {
+  "id": 723875,
+  "mp3": "https://cdn.freesound.org/previews/723/723875_9190375-lq.mp3",
+  "title": "Freeze",
+  "url": "https://freesound.org/s/723875/",
+  "user": "lori.mortimer"
+ },
+ "glace-lance-c4": {
+  "id": 264420,
+  "mp3": "https://cdn.freesound.org/previews/264/264420_4582664-lq.mp3",
+  "title": "ICICLES breaking series.wav",
+  "url": "https://freesound.org/s/264420/",
+  "user": "RMSound"
  },
  "glas": {
   "id": 329324,
@@ -1028,12 +1063,26 @@
   "url": "https://freesound.org/s/193811/",
   "user": "geoneo0"
  },
+ "neige-roule-c4": {
+  "id": 751706,
+  "mp3": "https://cdn.freesound.org/previews/751/751706_9129912-lq.mp3",
+  "title": "Snow Crunching - Ball on Snow - (Pt 4 - Medium Speed)",
+  "url": "https://freesound.org/s/751706/",
+  "user": "el_boss"
+ },
  "orbe": {
   "id": 568438,
   "mp3": "https://cdn.freesound.org/previews/568/568438_2940947-lq.mp3",
   "title": "Deathmagic.wav",
   "url": "https://freesound.org/s/568438/",
   "user": "taure"
+ },
+ "pages-c4": {
+  "id": 533743,
+  "mp3": "https://cdn.freesound.org/previews/533/533743_11840166-lq.mp3",
+  "title": "Flipping Book Pages.WAV",
+  "url": "https://freesound.org/s/533743/",
+  "user": "jewelconnor"
  },
  "pas": {
   "id": 390764,
@@ -1055,6 +1104,13 @@
   "title": "Crunchy Footsteps On Leaves.wav",
   "url": "https://freesound.org/s/179339/",
   "user": "lolamadeus"
+ },
+ "pas-neige-c4": {
+  "id": 384424,
+  "mp3": "https://cdn.freesound.org/previews/384/384424_5450487-lq.mp3",
+  "title": "Footstep in the snow_04 [RAW]",
+  "url": "https://freesound.org/s/384424/",
+  "user": "cabled_mess"
  },
  "pas-sable": {
   "id": 778568,
@@ -1104,6 +1160,13 @@
   "title": "Wood Crash.mp3",
   "url": "https://freesound.org/s/343164/",
   "user": "benjaminpotter"
+ },
+ "porte-pierre-c4": {
+  "id": 352829,
+  "mp3": "https://cdn.freesound.org/previews/352/352829_2247456-lq.mp3",
+  "title": "Tomb Door Open, Stone Scrape",
+  "url": "https://freesound.org/s/352829/",
+  "user": "Kinoton"
  },
  "porteur-marche": {
   "id": 383724,
@@ -1237,6 +1300,13 @@
   "title": "fire-whoosh.wav",
   "url": "https://freesound.org/s/244926/",
   "user": "hnhnh"
+ },
+ "souffle-givre-c4": {
+  "id": 569109,
+  "mp3": "https://cdn.freesound.org/previews/569/569109_10612333-lq.mp3",
+  "title": "Short Wind/Air Woosh | A gust of wind",
+  "url": "https://freesound.org/s/569109/",
+  "user": "NIKOKnecht"
  },
  "sourd-profond": {
   "id": 539968,
