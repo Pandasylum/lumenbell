@@ -324,7 +324,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await ctx.close()}
  // 6. version PC (pont window.LB_PC) : « Quitter le jeu », confirmation par le bouton et par Echap ; absent ailleurs
  {const tag='quitter',{ctx,pg}=await open(b,{tag});check(!(await pg.$('#quitBtn')),tag+' : bouton present hors version PC');
-  await ctx.addInitScript(()=>{window.LB_PC={quit:()=>{window.quitte=true}}});await pg.reload();await pg.click('#gateBtn');await pg.waitForTimeout(150);
+  await ctx.addInitScript(()=>{window.LB_PC={quit:()=>{window.quitte=true},screen:()=>'fenetre',setScreen:()=>{},onScreen:()=>{}}});await pg.reload();await pg.click('#gateBtn');await pg.waitForTimeout(150);
   const vu=()=>pg.evaluate(()=>[!document.getElementById('hquit').hidden,document.activeElement.id,!!window.quitte]).then(String);
   await pg.keyboard.press('Escape');check(await vu()==='true,hqNo,false',tag+' : Echap n ouvre pas la confirmation');
   await pg.keyboard.press('Enter');check(await vu()==='false,quitBtn,false',tag+' : Non ne referme pas');
