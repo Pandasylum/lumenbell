@@ -32,6 +32,14 @@ js/44-p3-jonctions.js
 js/45-p3-form2-da.js
 js/46-p3-form2-da-game.js
 js/47-p3-form2-logic.js
+js/48-p3-dessin.js
+js/48-p3-tour-pieces.js
+js/48-p3-tentacule.js
+js/48-p3-tour.js
+js/48-p3-meduse.js
+js/49-p3-sorts.js
+js/49-p3-contres.js
+js/49-p3-cine.js
 js/50-counters.js
 js/51-voix-contres.js
 js/52-fx.js

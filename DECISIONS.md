@@ -96,3 +96,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C3 : trois fonds repeints, de plus en plus sombres et lisibles, voile des rages allégé, nouvelles intro et outro ; textes et durées inchangés · docs/decisions/2026-12-22-c3-fonds-cines.md
 - 2026-12-21 · Nouveaux égarés (C3 phase I) : neuf corps en volume, villageois, transformation à vue, sorts, contres et vortex redessinés ; aucun timing changé · docs/decisions/2026-12-21-egares.md
 - 2026-12-21 · Nouveau chef aux ramures (C3 phase II) : corps, masse d'égarés, entrée, sorts, contres et rage 1 redessinés ; le tas se peint en deux calques ; aucun timing changé · docs/decisions/2026-12-21-chef-ramures.md
+- 2026-12-22 · Phare et Sans-Fond redessinés avec les pièces du nouvel Ancien (corps, sorts, contres, entrée, passage, mort) ; lampe de tête de l'Ancien refaite · docs/decisions/2026-12-21-phare.md

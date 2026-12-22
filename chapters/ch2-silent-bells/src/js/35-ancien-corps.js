@@ -58,7 +58,7 @@ function cloche(c,B){const T=B.T,r=rn(B.seed),N=26,poly=(pts,col)=>{c.fillStyle=
   const arc=(v,a,b,n)=>{const o=[];for(let i=0;i<=(n||N);i++)o.push(sur(B,a+(b-a)*i/(n||N),v));return o},H=PI/2;
   /* l'intérieur, vu sous la lèvre */
   const back=[];for(let i=0;i<=N;i++){const a=-H+PI*i/N;back.push([B.R*sin(a),B.y1+cE(B,1)*cos(a)*.86])}
-  if(B.creux!==0){const e=arc(1,-H,H).reverse();c.lineWidth=1.4;c.strokeStyle='rgba(22,10,22,.6)';c.beginPath();back.concat(e).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.stroke();poly(back.concat(e),B.dedans||'#0a0509');
+  if(B.creux!==0){/* sous les éclats de la lèvre on voit la paroi, jamais le ciel */const e=arc(1,-H,H).reverse(),fond=arc(1-1.35*(B.dent||0),-H,H).reverse();c.lineWidth=1.4;c.strokeStyle='rgba(22,10,22,.6)';c.beginPath();back.concat(e).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.stroke();poly(back.concat(fond),B.dedans||'#0a0509');if(B.creuxFn){c.save();c.beginPath();back.concat(fond).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.clip();B.creuxFn(c,B,0);c.restore()}else
     if(B.lueur){c.save();c.beginPath();back.concat(e).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.clip();const g=c.createRadialGradient(B.lueur[1],B.y1-4,2,B.lueur[1],B.y1,B.R*B.lueur[2]);g.addColorStop(0,`rgba(${B.lueur[0]},${B.lueur[3]})`);g.addColorStop(1,`rgba(${B.lueur[0]},0)`);c.fillStyle=g;c.fillRect(-B.R,B.y1-60,2*B.R,120);c.restore()}
     c.strokeStyle=B.bordCreux||'rgba(120,210,190,.35)';c.lineWidth=1.4;c.beginPath();back.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
   /* silhouette : flancs, puis lèvre ébréchée */
@@ -94,6 +94,24 @@ const SK={R:115,y0:-164,y1:-98,e0:.13,e1:.12,seed:11,T:BR,dent:.13,nd:24,cordons
 const WA={R:107,y0:-190,y1:-126,e0:.16,e1:.15,seed:19,T:BR,dent:.12,nd:22,cordons:[.8],ao:[.42,.72],creux:0};
 const CH={R:101,y0:-288,y1:-152,e0:.3,e1:.19,seed:27,T:BR,dent:.06,nd:20,cordons:[.3,.9],vg:6,creux:0};
 const HD={R:60,y0:-84,y1:4,e0:.34,e1:.3,seed:35,T:['#20101b','#45222b','#7a3b34','#b25f42','#e39a68','#ffdcb0'],dent:.09,nd:16,cordons:[.32,.8],vg:5,dedans:'#1a0c0a',bordCreux:'rgba(255,200,130,.75)',lueur:['255,196,110',-6,1,.95]};
+/* dedans de la cloche de tête, vu d'en dessous : la paroi de bronze remonte vers la couronne, seize pans de réflecteur, une lentille d'ambre en gradins sertie de fer, et l'œillet du battant. lit : 0 éteinte, 1 la lumière seule (posée par-dessus) */
+function LAMPE(c,B,lit){const an=(v,k=1,dy=0)=>{const r=cR(B,v)*k;return[0,cY(B,v)+dy,r,r*.285]},el=q=>{c.beginPath();c.ellipse(q[0],q[1],q[2],q[3],0,0,TAU)},pt=(a,q)=>[q[0]+q[2]*cos(a),q[1]+q[3]*sin(a)];
+  const A0=an(1),A1=an(.95,.93),A2=an(.90,.86),A3=an(.76,.74,2),L0=[0,-3,31,9.6],n=14;
+  if(!lit){c.fillStyle=lg(c,-60,0,60,0,[[0,'#8d4a38'],[.35,'#6b3431'],[.7,'#3a1c26'],[1,'#22101b']]);c.fillRect(-70,-60,140,100);
+    /* bourrelet intérieur, puis marche d'ombre */
+    el(A1);c.fillStyle='#1a0c14';c.fill();el([A1[0],A1[1]-1.4,A1[2]-1.2,A1[3]-.6]);c.fillStyle=lg(c,-55,0,55,0,[[0,'#5d2e2e'],[1,'#2a1420']]);c.fill();el(A2);c.fillStyle='#160a12';c.fill()}
+  /* pans du réflecteur : ils rayonnent de la lampe, francs, un clair sur deux */
+  for(let i=0;i<n;i++){const a=i*TAU/n+.1,b=a+TAU/n,m=(a+b)/2,k=.5+.5*sin(m-.5),t=(k>.62?2:k>.25?1:0)-(i%2&&k>.25?1:0),g=.02;c.beginPath();for(const q of[pt(a+g,A2),pt(b-g,A2),pt(b-g,A3),pt(a+g,A3)])c.lineTo(q[0],q[1]);c.closePath();c.fillStyle=lit?['rgba(186,84,34,.85)','rgba(232,138,58,.92)','rgba(255,196,108,.96)'][t]:['#3a1d22','#55302b','#7a4836'][t];c.fill()}
+  /* sertissure de fer */
+  if(!lit){el([0,L0[1]+1.4,L0[2]+4.6,L0[3]+2.6]);c.fillStyle='#120910';c.fill();el([0,L0[1],L0[2]+3.4,L0[3]+1.7]);c.fillStyle=lg(c,-38,0,38,0,[[0,FE[4]],[.45,FE[2]],[1,FE[1]]]);c.fill()}
+  /* la lentille : un verre bombé, le feu au cœur, deux gradins nets seulement */
+  const G=lit?['#e07c2c','#ffc062','#fff3cf']:['#31171a','#5a2c22','#8a5230'];[[1,0],[.74,-1],[.42,-1.8]].forEach(([k,d],i)=>{el([-1.2*i,L0[1]+d,L0[2]*k,L0[3]*k]);c.fillStyle=G[i];c.fill()});
+  if(lit){const g=c.createRadialGradient(-2,L0[1]-1,1,-2,L0[1]-1,44);g.addColorStop(0,'rgba(255,252,236,1)');g.addColorStop(.22,'rgba(255,240,196,.75)');g.addColorStop(.6,'rgba(255,190,96,.28)');g.addColorStop(1,'rgba(255,150,60,0)');c.fillStyle=g;c.fillRect(-70,-60,140,100);
+    /* éclat du verre, et la lumière qui accroche le bord du bronze */
+    c.fillStyle='rgba(255,255,246,.9)';c.beginPath();c.ellipse(-19,L0[1]-3.4,6.4,1.7,-.22,0,TAU);c.fill();
+    c.strokeStyle='rgba(255,190,104,.85)';c.lineWidth=2.2;c.beginPath();c.ellipse(A0[0],A0[1]-1.4,A0[2]-3,A0[3]-1.7,0,PI*.12,PI*.88);c.stroke()}
+  else{c.fillStyle='rgba(255,226,190,.35)';c.beginPath();c.ellipse(-19,L0[1]-3.4,6.4,1.7,-.22,0,TAU);c.fill();c.fillStyle=lg(c,0,-22,0,-6,[[0,'rgba(22,8,16,.92)'],[1,'rgba(22,8,16,0)']]);c.fillRect(-70,-60,140,60)}}
+HD.creuxFn=LAMPE;
 const EP=(T,seed)=>({R:50,y0:-64,y1:9,e0:.2,e1:.16,seed,T,dent:.13,nd:16,cordons:[.36,.8],vg:4,dedans:'#090509'});
 const EN=EP(BR,43),EL=EP(BL,51);
 const BT=(T,seed)=>({R:41,y0:-74,y1:-6,e0:.02,e1:-.13,seed,T,dent:.0,nd:12,cordons:[.36,.72],vg:4,creux:0,ao:[0,.34],prof:v=>.47+.1*v+.43*Math.pow(v,3)});
@@ -168,8 +186,9 @@ const PIECES={
     cloche(c,HD);
     /* fêlure de la cloche du Phare */
     tr(c,'M20 -76L27 -62L19 -50L31 -34L24 -24',ENCRE,3.4);tr(c,'M21.6 -75L28.6 -62L20.8 -50L32.6 -34','rgba(255,207,151,.5)',1)}],
-  lampe:[[-70,-40,140,80],c=>{c.rotate(-.3);const p=P('M-42 3Q-10 -15 34 -3Q22 13 -6 15Q-32 13 -42 3Z');const g=c.createRadialGradient(-8,3,1,-8,3,40);g.addColorStop(0,'#fffbe6');g.addColorStop(.35,'#ffdf9a');g.addColorStop(.75,'#f0963c');g.addColorStop(1,'rgba(150,60,20,0)');c.fillStyle=g;c.fill(p)}],
-  battant:[[-30,-20,60,80],(c,L)=>{tr(c,'M0 -8L0 16',ENCRE,5.8);tr(c,'M0 -8L0 16',FE[2],4.6);vol(c,'M-9 12L-5 20L-14 24L-5 29L-4 40L1 31L11 35L6 26L13 20L5 19L4 11Z',FE,L,{ct:3})}],
+  lampe:[[-70,-40,140,80],c=>{c.rotate(-.3);const H=PI/2,q=[];for(const[a,d]of dentsDe(HD))q.push(sur(HD,a,1+d));for(let i=0;i<=26;i++){const a=H-PI*i/26;q.push([HD.R*sin(a),HD.y1+cE(HD,1)*cos(a)*.86])}c.beginPath();for(const z of q)c.lineTo(z[0],z[1]);c.closePath();c.clip();LAMPE(c,HD,1)}],
+  /* le battant : tige de fer dans son œillet, bourrelet, poire ébréchée ; la lampe le cerne d'or */
+  battant:[[-30,-20,60,80],(c,L)=>{c.strokeStyle=ENCRE;c.lineWidth=4.6;c.beginPath();c.ellipse(0,-7,4.4,3.4,0,0,TAU);c.stroke();c.strokeStyle=FE[3];c.lineWidth=2.6;c.stroke();vol(c,'M-2.4 -5L2.4 -5L3.4 14L-3.4 14Z',FE,L,{ct:2.4});vol(c,'M-5.6 11Q0 8.6 5.6 11L5.4 15.4Q0 17.6 -5.4 15.4Z',FE,L,{ct:2.4});vol(c,'M-5 15Q-12.5 22 -11.5 28.5Q-9.5 35 -3.4 35.6L-2.4 41L2.6 41L3.8 35.4Q9.4 34.4 11 28L6.6 26L10 22.4Q8.4 18.4 5 15Q0 17 -5 15Z',FE,L,{ct:2.6});tr(c,'M-10.4 27Q-9.6 21.4 -4.6 17','rgba(255,196,110,.85)',1.4);tr(c,'M-8.6 31Q-6 33.8 -2.6 34.2','rgba(255,196,110,.5)',1)}],
   levre:[[-90,-60,180,110],c=>{/* devant de la lèvre : berniques, coulures (passe devant la lampe) */c.rotate(-.3);berniques(c,34,-14,24,12,3,23)}],
   epN:[[-80,-100,160,140],c=>{tr(c,'M-10 -62a10 11 0 0 1 20 0',ENCRE,7.8);tr(c,'M-10 -62a10 11 0 0 1 20 0',BR[2],6.4);tr(c,'M-10 -64a10 11 0 0 1 9 -9',BR[4],2);cloche(c,EN);berniques(c,14,-52,20,9,3,41)}],
   epL:[[-80,-100,160,140],c=>{tr(c,'M-10 -62a10 11 0 0 1 20 0',ENCRE,7.8);tr(c,'M-10 -62a10 11 0 0 1 20 0',BL[2],6.4);cloche(c,EL)}],
@@ -325,7 +344,6 @@ function corps(c,st,q){
     put(c,'teteA');c.save();c.rotate(-.3);for(let i=0;i<14;i++){const a=i/14*TAU+q.regard;pose(c,HD,a,.53,()=>put(c,'g'+i%7))}for(let i=0;i<10;i++)pose(c,HD,i/10*TAU+q.regard+.2,.9,()=>put(c,'rv'));c.restore();
     /* la lampe dépasse de l'ombre de la lèvre */
     c.save();c.globalAlpha*=(.72+.28*st.lit)*(q.cp.lampe==null?1:q.cp.lampe);put(c,'lampe');c.restore();
-    if(q.cp.lampe<1){c.save();c.globalAlpha*=.9*(1-q.cp.lampe);c.rotate(-.3);const g=c.createLinearGradient(-50,0,50,0);g.addColorStop(0,'#120912');g.addColorStop(1,'#3a2028');c.fillStyle=g;c.beginPath();c.ellipse(0,4,57,16.6,0,0,TAU);c.fill();c.restore()}
     c.save();c.rotate(-.3);c.translate(-4,2);c.rotate(q.batt);put(c,'battant');c.restore();put(c,'levre');c.restore()}
   if(!st.om.cape){let p=B([-120*cp-20*sin(ps),-236]);if(q.cp.cape)p=q.cp.cape;else if(S.cp)S.cp.N.cape={x:p[0],y:p[1]};etoffe(c,'e1',[p[0]+14,p[1]+2],14,8,12,-26-q.vx*.35,false);etoffe(c,'e0',[p[0],p[1]],17,11,17,-14-q.vx*.35,true);c.save();c.translate(p[0]+2,p[1]+1);put(c,'fibule');c.restore()}
   {const p=B([-46,-150]);algue(c,p[0]-34,p[1]+22,34,q.pend*.8-.1,1);algue(c,p[0]+120,p[1]+28,26,q.pend*.9,.8)}
@@ -424,4 +442,4 @@ function gestes(A){const G={jet:0,tire:0,stomp:(A.stomp||0)/46,coup:-1,roar:0,gl
     if(t.k==='toll'&&gt>=t.tw-.5&&gt<t.tw+1){const d=gt-t.tw;G.glas=d<0?-.3*sin(PI/2*(1+d/.5)):-.3*cos(d*9)*Math.exp(-d*3)}}
   if(gt<S.roarT+S.roarD&&gt>=S.roarT){const u=(gt-S.roarT)/S.roarD;G.roar=min(1,u*5)*min(1,(1-u)*4)}
   return G}
-return{cuire,gestes,draw:entree,CROWN,place,held,PIECES,put,put2,memo:mem0,PHI,bake,q:null}})();
+return{cuire,gestes,o:{cloche,vol,disque,rivet,prof,BR,BL,LUM,GLY},draw:entree,CROWN,place,held,PIECES,put,put2,memo:mem0,PHI,bake,q:null}})();
