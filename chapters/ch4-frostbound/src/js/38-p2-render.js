@@ -91,7 +91,7 @@ function friseP2(c){if(S.mode!=='play'||!LB.help.on())return;const s=scene();if(
   LB.cue.track(c,VX,VY-LB.CUE_T.y,s.b.filter(b=>!finiP2(b)&&b.g!=='rien').map(b=>({a:b.t-(b.long||0)-t-(sg[b.g]?hr:0),b:b.t-t,g:sg[b.g]||'tap'})),LB.hero.dur('block').act,S.held)}
 function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X0=P2D.X0,WW=P2D.WW,{S01}=O2;c.setTransform(kx,0,0,kx,0,0);if(!G.pret){c.fillStyle='#000';c.fillRect(X0,0,WW,H);return}
   const nuit=es(G.nuit),v=etatP2(T),st=poseP2(),lune=es(S01(T,G.tS+P2T.casse.lune[0]+P2T.casse.eclats,P2T.casse.lune[1])),bris=T-G.tF,U=T-G.tS-P2T.casse.eclats,s1=scene(),t1=s1?heureP2(s1):0,ent=s1&&s1.k==='entree';
-  let sh=0;if(!fixe){for(const e of G.sec){const d=T-e[0];if(d<.3)sh+=e[1]*(1-d/.3)*Math.sin(d*60)}sh+=S.shake*.35*Math.sin(T*71)}
+  let sh=0;if(!fixe){for(const e of G.sec){const d=T-e[0];if(d<.3)sh+=e[1]*(1-d/.3)*Math.sin(d*60)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
   let z=1+.045*es(G.serre);if(ent&&!fixe)z+=.05*es((t1-P2T.entree.marche)/1.6)*(1-es((t1-P2T.entree.arrache-.6)/1.4));
   c.save();TF.cam(c,455,300,fixe);c.translate(455,300);c.scale(z,z);c.translate(sh-455,sh*.5-300);
   /* la salle */
@@ -118,7 +118,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1,.6)),b.big)}}}
   if(G.bl)SE4.bout(c,T-G.tS);
   /* le Veilleur */
-  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.DENY_COL;const r=LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
+  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome,t:T});if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);for(const f of dev)f();

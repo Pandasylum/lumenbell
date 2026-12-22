@@ -120,7 +120,7 @@ function roue(){return LB.cacheLayer(64,64,c=>{c.translate(32,32);const f=v=>T('
 const nu=(s,i)=>LB.cacheLayer(340,110,q=>{LB.da.cumulus(q,170,76,290,64,s,i?'#4f88b0':'#28598f',i?'#d9ede4':'#7fb4ca','rgba(14,42,92,.35)',[400,-60]);q.globalCompositeOperation='destination-out';q.fillStyle='#000';q.beginPath();q.moveTo(0,110);q.lineTo(0,74);for(let z=0;z<9;z++){const X=z*340/9;q.quadraticCurveTo(X+19,64+((z*5)%4)*5,X+38,76+((z*3)%3)*3)}q.lineTo(340,110);q.fill()},{k:1.25});
 const REC={ciel,cimes,tours,nua:nuages,ramb:rambarde,face,blocs,rev:reverbere,fan:fanalGele,nu:()=>[nu(3,0),nu(8,1)],vig:()=>LB.cacheLayer(480,270,c=>{const g=c.createRadialGradient(246,130,130,240,140,300);g.addColorStop(0,'rgba(3,10,34,0)');g.addColorStop(1,'rgba(3,10,34,.62)');c.fillStyle=g;c.fillRect(0,0,480,270)},{k:.5}),
   fac:facade,int:interieur,bat:battant,roue},PORTE=['fac','int','bat','roue'];
-let C={};LB.mem.set('terrasse',{uses:['menu','intro','p1'],free(){for(const k in C)[].concat(C[k]).forEach(LB.mem.zero);C={}}});
+let C={};LB.mem.set('terrasse',{uses:['menu','intro','p1','outro'],free(){for(const k in C)[].concat(C[k]).forEach(LB.mem.zero);C={}}});
 const Q={};for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('terrasse');return C[k]||(C[k]=REC[k]())}});
 /* cuit une pièce qui manque et rend vrai, ou rend faux si tout est prêt */
 function prepare(porte){for(const k in REC)if(!C[k]&&PORTE.includes(k)===!!porte){void Q[k];return true}return false}
@@ -150,7 +150,7 @@ function dalles(c,cam,lan){c.save();c.beginPath();c.rect(-E,YA,960+2*E,YF-YA);c.
   c.restore();
   /* congères au pied de la rambarde */
   c.fillStyle='#86b9cf';c.beginPath();const cg=(g,dy)=>{for(let k=Math.floor((cam*SA-E-120)/150)-1;k<(cam*SA+960+E)/150+1;k++){const h=HS(k,77),x=k*150+h*80-cam*SA,w=(46+h*56)*g;c.moveTo(x-w,YA+5+dy);c.quadraticCurveTo(x-w*.4,YA-(9+h*7)*g+dy,x+w*.2,YA-(4+h*8)*g+dy);c.quadraticCurveTo(x+w*.7,YA-1+dy,x+w,YA+5+dy);c.quadraticCurveTo(x,YA+10+dy,x-w,YA+5+dy)}};cg(1,0);c.fill();c.fillStyle='#eef7ec';c.beginPath();cg(.72,-1.6);c.fill()}
-function fond(c,t,cam,o){o=o||{};const A=Q;c.drawImage(A.ciel,-E,0,960+2*E,400);
+function fond(c,t,cam,o){o=o||{};const A=Q;c.drawImage(o.voute||A.ciel,-E,0,960+2*E,400);
   /* étoiles qui scintillent, nuages en volume devant la lune */
   {const r=rn(77);c.fillStyle='#f4fbf0';for(let i=0;i<16;i++){const x=-E+r()*(960+2*E),y=r()*r()*150,f=.5+r()*1.3;c.globalAlpha=.15+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
   [[70,320,5,.9,0],[262,420,3.4,1,1]].forEach(([y,w,v,a,k],i)=>{const h=w*.32,span=960+2*E+w*1.2,x=960+E-((i*span*.36+span*.2+t*v+cam*.02)%span);c.globalAlpha=a;c.drawImage(A.nu[k],x,y-h*.6,w,h)});c.globalAlpha=1;
@@ -187,13 +187,14 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
 function chaine(c,a,b,sag,giv){const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/7));const f=new Path2D(),g=new Path2D(),l=new Path2D();let q=a;for(let i=1;i<=n;i++){const u=i/n,p=[lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag],mx_=(p[0]+q[0])/2,my=(p[1]+q[1])/2,an=Math.atan2(p[1]-q[1],p[0]-q[0]);
     if(i%2){f.moveTo(q[0]-Math.cos(an)*1.2,q[1]-Math.sin(an)*1.2);f.lineTo(p[0]+Math.cos(an)*1.2,p[1]+Math.sin(an)*1.2)}else{g.moveTo(mx_+Math.cos(an)*5,my+Math.sin(an)*5);g.ellipse(mx_,my,5,3.2,an,0,TAU)}l.moveTo(q[0]+Math.sin(an)*1.4,q[1]-Math.cos(an)*1.4);l.lineTo(mx_+Math.sin(an)*1.6,my-Math.cos(an)*1.6);q=p}
   c.lineCap='round';c.strokeStyle=T('fer',.2);c.lineWidth=3.6;c.stroke(f);c.lineWidth=2.4;c.stroke(g);c.strokeStyle=giv>.05?T('neige',.9,.3+.6*giv):T('fer',.8);c.lineWidth=1.1;c.stroke(l)}
-/* ds : porte ; lan : x de la lanterne à l'écran ; END : place de la porte ; ciel() : dessiné entre le ciel et les cimes */
-function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel});const oB=cam*SA-VP[0]*(1-SA);
+/* ds : porte (pull, open, lt) ; au besoin mats : places des réverbères, voute : autre calque de ciel (intro) ; lan : x de la lanterne à l'écran ; END : place de la porte ; ciel() : dessiné entre le ciel et les cimes */
+function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});const oB=cam*SA-VP[0]*(1-SA);
   const wx=PX(END-cam,YA);
   c.save();if(wx<960+E){c.beginPath();c.rect(-E,0,wx+E,540);c.clip()}
   bande(c,Q.ramb,PB,oB,172,YA+10-172);
-  for(let i=Math.floor((cam-700)/480);i<=Math.ceil((cam+1500)/480);i++){const u=300+480*i,x=PX(u-cam,YA);if(x<-E-60||x>960+E+60||END-u<60)continue;   /* un réverbère tous les 480 */
-    c.drawImage(Q.rev,x-66,126,96,246);lanternePendue(c,x-34,154,t,i);if(i%2===0)banniere(c,x+5,176,t,i)}
+  const pose=(i,u)=>{const x=PX(u-cam,YA);if(x<-E-60||x>960+E+60||END-u<60)return;
+    c.drawImage(Q.rev,x-66,126,96,246);lanternePendue(c,x-34,154,t,i);if(i%2===0)banniere(c,x+5,176,t,i)};
+  if(ds.mats)ds.mats.forEach((u,i)=>pose(i,u));else for(let i=Math.floor((cam-700)/480);i<=Math.ceil((cam+1500)/480);i++)pose(i,300+480*i);   /* un réverbère tous les 480 */
   c.restore();
   if(wx<960+E+60){c.drawImage(Q.fac,wx-48,0,FW,YA+10);porte(c,t,wx,ds)}
   dalles(c,cam,lan==null?-9e3:lan);
@@ -207,4 +208,4 @@ function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220
       ng.moveTo(mx-X*l*.7-Y*v,my-Y*l*.7+X*v);ng.lineTo(mx+X*l*.7-Y*v,my+Y*l*.7+X*v)}
     c.lineCap='butt';c.strokeStyle=T('fer',.12);c.lineWidth=4;c.stroke(an);c.lineWidth=5;c.stroke(pl);c.strokeStyle=T('neige',.62,.7);c.lineWidth=1.3;c.stroke(ng);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
-return{prepare,decor,fond,dalles,avant,garde,chaine,banniere,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q}})();
+return{prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q}})();

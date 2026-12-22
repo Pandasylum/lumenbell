@@ -42,7 +42,7 @@ function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(h.fall==null){const z=1-.4*h.air;c.fillStyle='rgba(8,26,66,'+.36*z+')';c.beginPath();c.moveTo(x-20*z,h.gy);c.quadraticCurveTo(x,h.gy-5,x+20*z,h.gy);c.lineTo(x-24,h.gy+40);c.quadraticCurveTo(x-44,h.gy+46,x-62,h.gy+40);c.closePath();c.fill()}   /* ombre couchée vers nous par la lune */
   c.fillStyle='rgba(6,12,20,'+.4*k+')';c.beginPath();c.ellipse(x,h.gy+1,30*k,5*k,0,0,TAU);c.fill();
   if(h.pose==='walk'||h.pose==='idle'){if(h.sq!==1)o.anim={sy:h.sq,sx:2-h.sq};if(h.glow>.02){o.glow=.25+.75*h.glow;o.lit=h.glow>.45?1:0}}
-  if(S.pl.deny>0)o.lanternCol=LB.DENY_COL;
+  if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);
   c.save();if(h.fall!=null){c.beginPath();c.rect(-P1D.E,0,W+2*P1D.E,VY+8);c.rect(x-70,VY,190,H);c.clip()}
   const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);c.restore();
   if(h.pose==='hold')LB.drawDome(c,VX,VY,{a:LB.domeAlpha(T-S.pressT),t:T});if(h.pose==='block')LB.drawBlock(c,VX,VY,h.blk,.4);
@@ -63,7 +63,7 @@ function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.b
 function friseP1(c){if(S.mode!=='play'||!LB.help.on())return;const F=S.f,hr=LB.HERO_T.release.min,sg={tenir:'hold',lacher:'rel'},m=F.q.filter(q=>!q.res&&!q.lecon).map(q=>({a:q.th-gt-(sg[q.g]?hr:0),b:q.th-gt,g:sg[q.g]||'tap'}));
   for(const g of F.gaps)if(!g.saute&&g.th-gt<3)m.push({a:g.th-gt,b:g.th-gt,g:'tap'});LB.cue.track(c,VX,VY-LB.CUE_T.y,m,LB.hero.dur('dodge').act,S.held)}
 function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c.canvas.width/W,E=P1D.E,r=F.r.map(es),h=gestes(T),lan=h.x+48;
-  let sh=0;if(!fixe){for(const e of F.sec){const d=T-e[0];if(d<.32)sh+=e[1]*Math.pow(1-d/.32,2)*Math.sin(d*46)}sh+=S.shake*.35*Math.sin(T*71)}
+  let sh=0;if(!fixe){for(const e of F.sec){const d=T-e[0];if(d<.32)sh+=e[1]*Math.pow(1-d/.32,2)*Math.sin(d*46)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
   const z=1+.075*r[0]+.045*r[1]+.06*r[2],px=VX+150,py=VY-60,av=1-S.bossHp/S.bossMax,storm=cl(.1+.3*Math.pow(av,1.5)+.55*r[0]+.6*r[1]+.6*r[2]);
   c.setTransform(kx,0,0,kx,0,0);c.save();TF.cam(c,px,py,fixe);c.translate(px,py);c.scale(z,z);c.translate(sh-px,sh*.4-py);
   const D=P1T.fin,f=F.fin==null?-9:T-F.fin,ds={pull:es((f-D.tire)/.5),open:es((f-D.ouvre[0])/D.ouvre[1]),lt:f-D.tire+2.8};
@@ -91,4 +91,4 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   /* consigne du relâcher : tant que le mur de la leçon attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
   if(S.mode==='play'&&!S.d.trial&&(F.lecon?cam+HU>=F.lecon.u-170:S.dk==='hard'&&LB.consigne.neuf('release')&&F.q.some(q=>!q.res&&q.g==='lacher'&&q.th-T<LB.CONSIGNE_T.avant)))LB.consigne('release');
   if(S.mode==='intro'){const X=TXT[1];LB.nomPhase(c,T-S.t0-P1T.entree.titre,X.eye(),X.boss(),CHAPTER.color)}}
-const peint=(c,t)=>S.f?peintP1(c,t):S.g?peintP2(c,t):peintGris(c,t);
+const peint=(c,t)=>S.f?peintP1(c,t):S.g?peintP2(c,t):peintP3(c,t);

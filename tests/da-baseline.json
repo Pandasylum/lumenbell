@@ -109,5 +109,11 @@
  },
  "ch4-frostbound/24-p1-boss.js": {
   "halo": 2
+ },
+ "ch4-frostbound/42-p3-vide.js": {
+  "halo": 1
+ },
+ "ch4-frostbound/48-p3-contres.js": {
+  "halo": 1
  }
 }

@@ -11,5 +11,9 @@ const TXT={
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Frost Scribe','Le Scribe de givre'),
     entree:()=>_('Deep in the archives, a man copies the same page with a black quill. The brothers only imitate him. He does not look up.',"Au fond des archives, un homme recopie la même page d'une plume noire. Les frères ne font que l'imiter. Il ne lève pas les yeux."),
     fin:()=>_('The hall closes back around the Scribe. The last memory comes loose. At the foot of the page, a name, written at last.','La salle se referme autour du Scribe. Le dernier souvenir se détache. Au bas de la page, un nom, enfin écrit.'),
-    mort:()=>_('The page closes over the Watcher. It stays blank, as if no one had come.',"La page se referme sur le Veilleur. Elle reste blanche, comme si personne n'était venu.")}};
+    mort:()=>_('The page closes over the Watcher. It stays blank, as if no one had come.',"La page se referme sur le Veilleur. Elle reste blanche, comme si personne n'était venu."),
+    /* une fois la plume partie : le nom, la défaite, et la naissance pour les lecteurs d'écran */
+    boss2:()=>_('The Great White','Le Grand Blanc'),
+    mort2:()=>_('The Great White swallows the Watcher without a sound. His lantern glows a moment longer in its jaws, then goes still.','Le Grand Blanc engloutit le Veilleur sans un bruit. Sa lanterne brille encore un instant dans la gueule, puis se fige.'),
+    naissance:()=>_('The quill leaves his hand and swims toward the pages. A fin cuts through the snow of the archives.','La plume quitte sa main et nage vers les feuillets. Un aileron fend la neige des archives.')}};
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}
