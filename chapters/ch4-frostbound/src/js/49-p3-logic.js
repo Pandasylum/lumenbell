@@ -6,8 +6,6 @@ const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false
 const temps3=()=>gt-S.g3.t0;
 /* une partie : ses PV, ses seuils, ses rages neuves */
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
-/* blessures déjà reçues en arrivant dans une partie (reprise après une défaite) */
-function blessees(n){const L=[];for(let p=2;p<n;p++){PARTIES[p].rages.slice(0,LB.bossDiff(S.dk,'ch4',PARTIES[p].boss).rages3.length).forEach(r=>L.push(r.bl));L.push(PARTIES[p].ult.bl)}return L}
 /* ---------- fabriquer un tour ---------- */
 function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-Math.min(P3T.de[k],P3T.deMax[S.dk])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
@@ -89,8 +87,8 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
 /* ---------- une image de jeu ---------- */
 function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:E.marche,eye:t=>P3.oeil(t-E.oeil)});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
 function depart3(){const G=S.g3;G.passage=null;if(!G.sg||G.part>1){const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}else G.sg.len=temps3()+.2}
-/* reprise après une défaite : à la partie où il est tombé, le requin toujours blessé */
-function reprend3(part){const G=S.g3;G.bl=blessees(part);G.lecon=part>1;partie3(part)}
+/* reprise après une défaite contre le requin, avant ou après la lune : au début du Grand Blanc */
+function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 /* avant la première image, la salle (ou l'île) se cuit pièce par pièce derrière un noir court ; l'horloge de la phase attend */
 function pret3(){const G=S.g3;if(G.pret)return true;const n=G.part===1?'salle':'requin';if(P3.prepare(n)||G.part>1&&P3.BLW.prevoir(G.part===3?1:0,sac3(G.bl))){S.t0=gt;G.t0=gt;return false}G.pret=true;G.clair=gt;return true}
 const sac3=L=>{const b={};L.forEach(x=>{b[x]=1});return b};
