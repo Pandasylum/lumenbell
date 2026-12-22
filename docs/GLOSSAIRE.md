@@ -73,8 +73,9 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Ashen Vigil | Ashen Vigil | — | Titre du Chapitre V (remplace « La tour vide »), en anglais y compris en français ; tour V, gris argenté, cendre sur la neige | `docs/LORE.md` (§ 9) |
 | The Breach | The Breach | — | Titre du Chapitre VI, en anglais y compris en français ; « la brèche » désigne le lieu | `docs/LORE.md` (§ 9) |
 | Les Doyens | The Priors | — | Plus anciens de l’ordre, vivants. Chapitre VI, pas dans le jeu | lore (docs/LORE.md) |
-| Les Sonneurs | The Bellringers | — | Rang de l'ordre, jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
+| Les Sonneurs | The Bellringers | — | Corps technique à part (ni rang entre novices et Veilleurs, ni vœu), jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
 | Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, pas dans le jeu. Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
+| Le vœu de silence | The vow of silence | — | Lore seulement : les Veilleurs ignorent la vérité mais ont juré de ne pas parler. Distinct du Serment des Sept | `docs/LORE.md` § 7 ; `docs/decisions/2026-12-22-lore-c6.md` |
 | Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. Il reste sept Liés. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
 
 ## Éléments de jeu
