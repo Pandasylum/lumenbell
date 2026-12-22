@@ -1,7 +1,7 @@
 /* ================= La Voix (phase I) : dessin des contres =================
    Fenêtres, instant d'impact (KH, CNT2, cnt2k) et réglages (FRZ) : 50-counters.js. Ambre seul (le violet est aux attaques), aucun voile plein écran.
    Une loi commune : la lumière part toujours de la lanterne ou de ce que le joueur vient d'esquiver, voyage en ruban continu, frappe le miroir là où il est vraiment. */
-const VC=(()=>{const TAU=Math.PI*2,{ez,cl,H}=VO,sin=Math.sin,cos=Math.cos;
+const VC=(()=>{const TAU=Math.PI*2,{ez,H}=VO,sin=Math.sin,cos=Math.cos;
 const face=()=>{const v=voVu(0,'vis');if(v)return v;const p=voicePos(0);return{x:p.x,y:p.y-84}};
 const plein=f=>{ctx.save();ctx.globalCompositeOperation='source-over';f();ctx.restore()};
 /* perle d'ambre : goutte de lumière à trois tons, étirée dans son élan */
@@ -54,7 +54,7 @@ function counterWail(k){if(!(k>CNT2.from&&k<CNT2.to))return;VC.plein(()=>{const 
   for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;VC.onde(bx,by,10+30*q,2.6*(1-q),(1-q)*env)}
   /* chemin lisse : clochette, eau, pied de la robe, miroir */
   const Q=[A,{x:bx+74,y:GY-34},{x:lerp(bx,V.x,.55),y:GY-34},{x:V.x-84,y:GY-70},V],pt=v=>{const L=Q.length-1,z=Math.min(v*L,L-1e-6),i=Math.floor(z),f=z-i,a=Q[Math.max(0,i-1)],b=Q[i],c=Q[i+1],d=Q[Math.min(L,i+2)],cr=(a,b,c,d)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f);return{x:cr(a.x,b.x,c.x,d.x),y:cr(a.y,b.y,c.y,d.y)}};
-  const N=4,TR=.55;for(let i=0;i<N;i++){const w=clamp((u-i*(1-TR)/(N-1))/TR,0,1);if(w<=0||w>=1)continue;const v=w*(1.5-.5*w),p=pt(v),b=pt(Math.max(0,v-.02)),an=Math.atan2(p.y-b.y,p.x-b.x),eau=Math.sin(Math.PI*clamp(v/.75,0,1)),r=(13+40*w)*(1+i*.16),ep=(8+7*w)*(.8+i*.09),al=Math.min(1,w*7)*Math.min(1,(1-w)*7);
+  const N=4,TR=.55;for(let i=0;i<N;i++){const w=clamp((u-i*(1-TR)/(N-1))/TR,0,1);if(w<=0||w>=1)continue;const v=w*(1.5-.5*w),p=pt(v),eau=Math.sin(Math.PI*clamp(v/.75,0,1)),r=(13+40*w)*(1+i*.16),ep=(8+7*w)*(.8+i*.09),al=Math.min(1,w*7)*Math.min(1,(1-w)*7);
     ctx.save();ctx.globalAlpha*=al;if(eau>.2){ctx.save();ctx.globalAlpha*=.8*eau;VC.onde(p.x,GY+4,r*1.1,2.2,1,.16);ctx.restore()}
     for(let j=2;j>=0;j--){const vj=v-j*.05;if(vj<=0)continue;const q=pt(vj),d=pt(Math.max(0,vj-.02)),R=r*(1-j*.2),E=ep*(1-j*.28);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(Math.atan2(q.y-d.y,q.x-d.x));VS.croissant(R*1.03,E*1.7,R*.5,'#7a3412',2);VS.croissant(R,E*1.2,R*.5,j%2?'#f0982a':'#ffb644',2);VS.croissant(R*.9,E*.4,R*.5+E*.36,'#fff3c8',2);ctx.restore()}
     ctx.restore()}
@@ -66,7 +66,7 @@ const vcOmbre=()=>VO.cuit('veilleur',200,230,x=>{x.save();x.translate(92,200);LB
 function counterEcho(k){VC.plein(()=>{const V=VC.face(),u=clamp(k/KH,0,1),R=.34,im=vcOmbre(),X0=HX+10,om=(x,y,s,sy,a,an)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(an||0);ctx.scale(s,s*sy);ctx.drawImage(im,-92,-200,200,230);ctx.restore()};
   if(k>=0&&k<KH){for(let j=0;j<3;j++){const v=(u-j*.07)/.45;if(v>0&&v<1)VC.onde(X0,GY+4,14+100*(1-(1-v)**3),3.4*(1-v),1-v,.15)}
     if(u<R){const q=VO.ez(u/R);om(X0,GY+4,1,-Math.cos(Math.PI*q)||.01,.92*Math.min(1,u*12))}
-    else{const w=(u-R)/(1-R),e=w*w*(1.6-.6*w),B=v=>bz({x:X0,y:GY+4},{x:V.x-90,y:GY+70},{x:V.x-6,y:V.y+36},v),p=B(e),b=B(Math.max(0,e-.04)),an=.9*Math.sin(Math.PI*Math.min(1,e*1.1))*.5;
+    else{const w=(u-R)/(1-R),e=w*w*(1.6-.6*w),B=v=>bz({x:X0,y:GY+4},{x:V.x-90,y:GY+70},{x:V.x-6,y:V.y+36},v),p=B(e),an=.9*Math.sin(Math.PI*Math.min(1,e*1.1))*.5;
       VS.rub(v=>B(v).x-6,v=>B(v).y-44,Math.max(0,e-.5),e,1,VS.TON.or,2.2);VS.rub(v=>B(v).x,v=>B(v).y-14,Math.max(0,e-.36),e,.8,VS.TON.or,1.3);
       for(let j=3;j>=1;j--){const z=Math.max(0,e-j*.075),q=B(z);om(q.x,q.y,1-.3*z,1,.34/j,an)}om(p.x,p.y,1-.3*e,1,.96,an);
       if(p.y>GY-30)VC.onde(p.x,GY+4,34,3,.8,.15)}}

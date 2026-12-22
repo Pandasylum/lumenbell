@@ -1,27 +1,22 @@
 # Feuille de route
 
-## Fait (au 20 déc. 2026)
+## Fait (au 22 déc. 2026)
 - Chapitres I Ember Bridge, II Silent Bells, III Hollow Roots jouables de bout en bout, ouverts par le hub « La Couronne » (`site/`) ; APK `com.lumenbell.game`, zip itch.io.
 - Moteur commun `shared/` (langue, clés `lb-…`, audio, Veilleur, difficulté `LB.BOSS_DIFF`, ciné, menu, HUD, aide visuelle `LB.cue`, parfait `LB.parfait`, hauts faits, mémoire des calques `LB.mem`).
 - Rangement en 13 lots (18 déc.) : même disposition pour chaque chapitre (`docs/RECETTES.md`), textes dans `docs/textes/`, un seul dossier `shared/sounds/`.
 - Rendu : décors des trois chapitres en volume et vivants (C1 fait foi), sorts, contres, boss et HUD repris (lots VFX 1 à 9), pauses habitées et temps forts, temps morts des sorts C2-C3.
 - Son : tous les bruitages, voix, cloches et ambiances en enregistrements CC0 (PR 386, 392, 407) ; musiques gardées.
 - Tuto (une leçon : le premier bloquer du C1), Facile / Difficile aux trois chapitres (Difficile = rythme du Normal).
-- Chapitre IV Frostbound : lore écrit, planches des trois phases en cours de validation, rien de codé.
+- Chapitre IV Frostbound : textes et planches validés, rien de codé.
 
-## Refonte graphique (ordre de Kevin, 21 déc., prioritaire)
-Méthode et contrôles : `docs/decisions/2026-12-21-refonte-da.md`.
-1. Socle : P1 du C1 et commun `shared/` (en cours), puis essai sur le Redmi.
-2. C1 : P2, P3, menu, cinématiques.
-3. Hub.
-4. C2.
-5. C3.
-6. C4, codé directement à ce niveau.
+## Refonte graphique (ordre de Kevin, 21 déc.)
+Méthode et contrôles : `docs/decisions/2026-12-21-refonte-da.md`. Fait et fusionné le 22 déc. 2026 (PR 452 à 471) : Veilleur, boss, sorts et contres, fonds, cinématiques, hub, menus, boutons et textes des chapitres I à III. Reste : le C4, codé directement à ce niveau.
 
-## Prochaines étapes (ordre de Kevin, 19 déc.)
-1. Juger sur APK ce qui a été fusionné sans essai sur téléphone : mobile en paysage et décors élargis, sons CC0, VFX, dynamique, aide visuelle, vortex du C3.
-2. Demandes moteur ouvertes : `DEMANDES.md` (`LB.gesture` commun, mutualisation des cartes et du menu).
-3. Chapitre IV en dernier, un lot de code par session. Validés : textes, planches des phases, sorts des phases I et II, menu, cinématiques. Planche des sorts de la phase III en pause jusqu'à la fin de la refonte graphique.
+## Prochaines étapes
+1. Harmoniser les derniers effets restés dans l'ancien style (liste : `docs/decisions/2026-12-22-controle-structure.md`), puis vérifier l'optimisation.
+2. Juger sur APK toute la refonte et ce qui a été fusionné depuis le 19 déc. sans essai sur téléphone.
+3. Demandes moteur ouvertes : `DEMANDES.md` (`LB.gesture` commun, mutualisation des cartes et du menu).
+4. Chapitre IV en dernier, un lot de code par session. Validés : textes, planches des phases, sorts des phases I et II, menu, cinématiques. Planches à reprendre au niveau de la refonte, puis sorts de la phase III.
 
 ## Idées notées pour plus tard
 - **Session « sorts et équilibrage »** (après C1) : régler fenêtres et durées des nouveaux sorts du Chapitre II (codés, voir `chapters/ch2-silent-bells/CH2-SPEC.md`). En tête : la phase III en Difficile (84 / 9 / 0 victoires du bot à 40 / 70 / 100 ms), le Difficile en général, la pénalité du reflet (0,6 s).

@@ -170,7 +170,7 @@ function k3bombe(c,a,h,tm){const d=a.t-h.at,T=bombeT(),k=COL3.k,B=BOMBE,L=B.L,L1
   if(!reduce){const r=k3rnd(90+((R.time*(10+22*W))|0));for(let i=0;i<2+Math.round(4*W);i++){const an=-Math.PI*(.15+.7*r()),q=r(),x=L[0]+Math.cos(an)*(16+30*q),y=L[1]+Math.sin(an)*(16+30*q);k3poly(c,[[x,y-4],[x+2,y],[x,y+4],[x-2,y]],r()<.5?'#fff6d8':'#ffe08a')}}   /* étincelles qui crépitent */
   k3coeur(c,L[0],L[1]+(reduce?0:Math.sin(tm*50)*1.6*W),rot,W*pl,tm,1,1.12+.08*W)}
 function k3bombes(){const a=R.atk;if(!a||R.mode!=='play')return;const tm=reduce?0:R.time;ctx.save();a.hits.forEach(h=>{if(h.k==='bomb')k3bombe(ctx,a,h,tm)});ctx.restore()}
-function k3pierres(c,a,H,tm){const k=COL3.k,M=COL3.mouth||[R.bx-84,DECK-228],S=a.c3;
+function k3pierres(c,a,H,tm){const k=COL3.k,S=a.c3;
   if(S.trou==null)S.trou=R.bx-190;const x0=S.trou;
   let n=0;
   H.forEach(h=>{const d=a.t-h.at;

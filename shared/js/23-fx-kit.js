@@ -107,5 +107,5 @@ function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v===
     braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
       for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
         const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
-return {jet,langue,ruban,RUBAN,trainee,filet,TONS,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,SCR,glide,arrive,leave,temps,TEMPS};
+return {jet,langue,ruban,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();

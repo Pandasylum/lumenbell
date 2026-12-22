@@ -1,6 +1,6 @@
 # Hub revu : point de départ évident, tours, rempart, habit du Veilleur (18 déc. 2026)
 
-Validé par Kevin sur la planche `docs/planches/hub-vfx.html` (le vrai hub, proposition glissée dedans ; boutons Avant / Après et Habit). Rien n'est encore codé dans le jeu.
+Validé par Kevin sur la planche `docs/archive/planches/hub-vfx.html` (le vrai hub, proposition glissée dedans ; boutons Avant / Après et Habit). Rien n'est encore codé dans le jeu.
 
 ## Validé
 - **Tour à jouer = tour qui souffre** de l'élément de son chapitre ; la victoire l'apaise. C1 : le feu (flammes découpées du Colosse, fumée mate, braises). Chapitres II et suivants : élément à fixer par le projet Lore, pulsation actuelle en attendant.

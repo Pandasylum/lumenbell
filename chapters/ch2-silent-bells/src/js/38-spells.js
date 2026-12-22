@@ -191,7 +191,7 @@ function mirrorPick(n,x0,x1){
   if(c.length<n)c=SHARDS.map((m,i)=>i).filter(i=>!roomOff(i));
   return c.sort(()=>Math.random()-.5).slice(0,n)}
 function spawn(){
-  const d=S.d,id=S.phase,f2=id===3&&S.form===2,gen=f2?P3b:[P1,P2,P3][id-1];
+  const id=S.phase,f2=id===3&&S.form===2,gen=f2?P3b:[P1,P2,P3][id-1];
   /* as in Ember Bridge (a fury restarts while the Colossus's HP are still at its threshold): a rage whose counter failed
      (HP not lower than when the roar began) starts again at every attack; once the boss is hit, normal attacks resume until the
      next threshold. Thresholds already passed never restart. The final assault restarts until the boss falls (LB.rageState, shared). */
@@ -304,7 +304,7 @@ function spacePE(T,casts,f,gap){
     if(!c.ths.length)continue;   // every spell
     const wl=c.ths.some(x=>x.k==='wail'),Wl=SP.wail,voice=()=>T.filter(x=>x.k==='wail'&&!x.pe);
     // the orb of the echo and the clone's (which replays the last real orb of a volley) are of different types: normal, unless that is the clone's
-    const lastO=c.ths.filter(x=>x.k==='orb'&&x.real&&x.ty).sort((a,b)=>a.t0-b.t0).pop(),rr=ECHO_REPLY.volley.hard,pty=lastO&&lastO.ty==='normal'?'slow':'normal';
+    const lastO=c.ths.filter(x=>x.k==='orb'&&x.real&&x.ty).sort((a,b)=>a.t0-b.t0).pop(),pty=lastO&&lastO.ty==='normal'?'slow':'normal';
     let t0=Math.max(...c.ths.map(x=>x.tl))+P.lag,th;
     for(let i=0;i<300;i++,t0+=.1){   // too close to a real impact or inside a wail of the Voice: shifted later, never dropped
       // after a wail the echo throws its own wail instead of its orb (same wave, from its hand); otherwise its orb
@@ -316,7 +316,7 @@ function spacePE(T,casts,f,gap){
    fragment answers late. Real impacts: VX.gap from every other (Hard: from the echo's answer first, then the clone's), never inside a wail of
    the Voice; too close = shifted later, never dropped. */
 function spaceReplies(T,casts,f,gap,stage,K){
-  const R=ECHO_REPLY,P=VX.pe,O=SP.orb,Wl=SP.wail,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
+  const R=ECHO_REPLY,P=VX.pe,O=SP.orb,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
   for(const c of casts){
     const cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
     const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.map(x=>x.tl));let mk;
@@ -621,7 +621,7 @@ const N_LEAD=HARPOON_FX.nail.lead;
 /* the plank torn out by the harpoon: stuck in the wood with the harpoon, then flown at the Watcher (upper then lower block), broken after the second */
 function drawPlank(){
   for(const hp of S.threats){if(hp.k!=='hpOut'||gt<hp.ti+.2||gt>hp.p2+.7)continue;
-    const P=PLANK,q=plankPos(hp,gt),an=plankAng(hp,gt),cs=Math.cos(an),sn=Math.sin(an),L=P.len,dt=gt-hp.p2,pk=S.threats.filter(o=>o.k==='plank'&&o.hp===hp);
+    const P=PLANK,q=plankPos(hp,gt),an=plankAng(hp,gt),L=P.len,dt=gt-hp.p2,pk=S.threats.filter(o=>o.k==='plank'&&o.hp===hp);
     if(!hp.sf2){hp.sf2=1;burst(P.q.x,P.q.y,10,'#cdb69a',4,.5,.3);burst(P.q.x,P.q.y,8,'#c9a07a',3,.4,.3);MUSIC.fx('chunk')}
     if(gt>=hp.rc&&!hp.rf){hp.rf=1;S.shake=Math.max(S.shake,5);MUSIC.fx('crackRun')}
     if(gt>=hp.rc&&dt<=0)ell(q.x+12,GY+3,34,4,'rgba(0,0,0,.3)');
@@ -720,7 +720,7 @@ function P3(stage,f,b,final,rage){
   // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
   const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
-  // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse (counter3)
+  // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse
   // refonte 1 Dec 2026: after the sweeps he rises to his full height and pours a giant beam on the Watcher (hold `hold` s after `rise` s of rising)
   const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant;for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+G_.hold,real:true,hold:true});t=ta+G_.hold+G_.after*f;sp='dazzle'};
   if(final)dazzle();
@@ -728,23 +728,5 @@ function P3(stage,f,b,final,rage){
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
-}
-function beaconHide(){S.hide=null;for(const th of S.threats){if(th.k==='chunk'&&gt>=th.tl&&!(th.done&&gt>th.okT+.8)){(S.hide||(S.hide=new Set())).add(TOWER[th.ri])}}}
-function drawBeaconFx(){
-  const hit={x:HX+30,y:HY-40};
-  for(const th of S.threats){
-    if(gt<th.t0)continue;
-    if(th.k==='whip'){const x0=LX+th.side*44,y0=GY-210;let tip;
-      if(th.done){const k=clamp((gt-th.okT)/.5,0,1);if(k>=1)continue;tip={x:lerp(hit.x+60,x0+th.side*80,k),y:lerp(hit.y-60,y0+40,k)}}
-      else if(gt<th.ti-.28){const k=eio(clamp((gt-th.t0)/(th.ti-.28-th.t0),0,1));tip={x:x0+th.side*120*k+40*k,y:y0-150*k}}
-      else{const k=ein(clamp((gt-(th.ti-.28))/.28,0,1));tip={x:lerp(x0+th.side*120+40,hit.x,k),y:lerp(y0-150,hit.y,k)}}
-      if(!th.sf&&gt>=th.ti-.28){th.sf=1;MUSIC.fx('whoosh')}
-      tent(x0,y0,x0+th.side*60,y0-60,(x0+tip.x)/2,tip.y-80,tip.x,tip.y,7,1)}
-    if(th.k==='chunk'){const p=TOWER[th.ri],o=p.e;let q;
-      if(gt<th.tl){const k=(gt-th.t0)/(th.tl-th.t0);glow(o.x,o.y,50,'rgba(200,250,255,.9)',.8*k);tent(LX,LY,LX+60,LY+40,o.x+50,o.y-20,o.x+20,o.y,4,1);continue}
-      if(!th.done){const k=ein(clamp((gt-th.tl)/(th.ti-th.tl),0,1));q={x:lerp(o.x,hit.x,k),y:lerp(o.y,hit.y,k)-Math.sin(Math.PI*k)*60,r:k*9}}
-      else{const k=eio(clamp((gt-th.okT)/.8,0,1));const from=th.res==='ok'?{x:hit.x+80,y:hit.y-70}:hit;q={x:lerp(from.x,o.x,k),y:lerp(from.y,o.y,k),r:(1-k)*6};if(th.res==='ok'&&!th.sf){th.sf=1;MUSIC.fx('bellHit')}}
-      ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);PDRAW[p.k](.85);ctx.restore()}
-  }
 }
 

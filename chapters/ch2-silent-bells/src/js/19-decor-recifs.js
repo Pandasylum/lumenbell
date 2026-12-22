@@ -9,7 +9,7 @@ DEC.T.recifs={lune:[700,238,150],
   voile:{x:118,y:206,f:1.1,amp:5},cordes:[[30,150,120,6.3,.06],[934,118,150,7.1,.05]],
   gerbe:{every:6.5,dur:1.7,n:16,xs:[318,598,770,150]},
   lan:{x:295,y:462,rx:210,ry:62,f:[5.1,3.3]}};
-DEC.RECIFS=(()=>{const {TAU,cl,ez,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,mix,ton,put,bande,spr,puff,brumes}=DK,K=DEC.T.recifs,V=[480,382],HZ=382,PG=424,[MX,MY,MR]=K.lune,LIS='214,255,240';
+DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton,put,bande,spr,brumes}=DK,K=DEC.T.recifs,V=[480,382],HZ=382,PG=424,[MX,MY,MR]=K.lune,LIS='214,255,240';
   const BOIS=['#0a1820','#27414a','#8fb5aa'],BOISC=['#3a2417','#96643a','#ffd592'];
   const lumD=(x,y)=>{const d=Math.abs(x-MX+10)/(150+(y-PG)*2.3);return cl(.13+.8*Math.pow(cl(1-d*.62),1.7)*(1-.36*(y-PG)/116))};
   const chaud=(x,y)=>{const L=K.lan,d=Math.hypot((x-L.x)/L.rx,(y-L.y)/L.ry);return d<1?.95*Math.pow(1-d,1.25):0};

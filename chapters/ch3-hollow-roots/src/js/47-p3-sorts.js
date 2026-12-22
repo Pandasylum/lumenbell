@@ -2,8 +2,8 @@
    Mêmes signatures, mêmes instants et mêmes places que les dessins d'origine : seul le trait change.
    Tout part de la terre ou du boss, pousse, frappe, puis se retire par où il est venu : rien n'apparaît ni ne s'efface sur place. */
 const SORTS3=scene=>{const{LEAF,LEAFV,IVY,BRP,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}=scene,{rnd,pg,sm,ez,cl}=B3;
-const {rub,sp,spc,forme,fil,tr,mousse,mix,m2,EC,EO,OS,CO,MO,SEV,SEH,CHA}=BN;
-const VERT={s:'#1d341f',b:'#416c39',l:'#75a94d',h:'#a5c871',k:'#122315'},TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:'#121211',b:'#3a2e22',l:'#6f583a',h:'#aa9a7b',k:'#0b0c0c'};
+const {rub,sp,spc,forme,fil,tr,mousse,mix,m2,EC,EO,CO,SEV,SEH}=BN;
+const TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:'#121211',b:'#3a2e22',l:'#6f583a',h:'#aa9a7b',k:'#0b0c0c'};
 const LC=[['#7f5323','#b7833d','#cba166'],['#966628','#ba8945','#ecc070'],['#ad7e3a','#c7a264','#f6d592'],['#5c3f1c','#916832','#b3874a'],['#345a2c','#5c9445','#83ae65'],['#477736','#7ab05b','#9bc875'],['#5e8e47','#83ae65','#b5dd97'],['#c67c28','#ffb84a','#fff0b8']];
 const LI={};LEAF.forEach((k,i)=>LI[k]=i);LEAFV.forEach((k,i)=>LI[k]=4+i);
 /* sprites : feuilles (à plat, de trois quarts), glands, épine, luciole ; gardés avec ceux du boss (libérés avec lui) */

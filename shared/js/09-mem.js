@@ -50,7 +50,7 @@ LB.mem=(()=>{
   function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
-    watch,keep,lost,probe,sentinel:sen,onLost(f){hooks.push(f)},
+    watch,keep,lost,probe,onLost(f){hooks.push(f)},
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!s.uses.has(scr)){s.last=performance.now();arm(s)}},
     enter(screen){if(screen===scr)return;scr=screen;sets.forEach(s=>{if(s.built&&!s.uses.has(screen))free(s)})},

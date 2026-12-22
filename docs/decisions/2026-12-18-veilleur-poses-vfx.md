@@ -1,6 +1,6 @@
 # Veilleur : passage d'une pose à l'autre (lot 4 VFX)
 
-Validé par Kevin le 18 déc. 2026 sur la planche `docs/planches/veilleur-vfx.html` (vrai Chapitre I, Avant / Après / Ralenti).
+Validé par Kevin le 18 déc. 2026 sur la planche `docs/archive/planches/veilleur-vfx.html` (vrai Chapitre I, Avant / Après / Ralenti).
 
 - À chaque changement de pose, le Veilleur part de sa dernière image et rejoint la nouvelle (`LB.WATCHER_T.anim.to`) : court vers ce que le geste déclenche (garde, esquive, riposte, coup reçu : 0,06 à 0,07 s), plus long vers le repos (0,3 s). Saut des pieds de plus de 60 px = coupe de plan, sans glissé.
 - Le bâton tourne autour de la main pendant le glissé, sans se raccourcir ; la main reste dessus.

@@ -3,7 +3,7 @@
    Vrais décors du jeu (pont de la phase I : pFar, pBridge, BRD ; Fonderie : FDN.fond), vrai Colosse (COLOSSE.draw), vrai Veilleur. Matières : KT (23), calques et villages : CK (78).
    Calques de l'ombre du Colosse créés à la demande ; tout est rendu en fin de scène (DA.libere). */
 const DA=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly}=DK,{tr,ligne,mur,pic,coussin,sapin,lune}=KT,{cumulus,banc,nappe,vign,title}=LB.da,{cl,ez,lp,mk,glow,cam,embers}=LB.da,{XA,XB}=CK;
+  const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne,mur,pic,coussin,lune}=KT,{cumulus,banc,vign}=LB.da,{cl,ez,lp,mk,glow,cam,embers}=LB.da,{XA,XB}=CK;
   const LUNE={t:['#f0cdb4','#cf9d90','#a06f7e'],m:['rgba(170,108,120,.34)','rgba(150,92,112,.38)'],b:['rgba(255,236,214,.13)','rgba(130,76,108,.13)'],r:'rgba(255,240,222,.85)'};
   /* ------------------------------------------------ 1 : la montagne ------------------------------------------------ */
   const L1=[742,128,92],VEI=[];
@@ -33,7 +33,7 @@ const DA=(()=>{
     /* la lueur du cratère sur le haut du cône, posée en aplats */
     [[120,.16],[74,.2],[40,.26]].forEach(([d,q])=>{c.fillStyle='rgba(255,132,70,'+q+')';c.beginPath();c.ellipse(446,150,d*1.05,d,0,0,TAU);c.fill()});c.restore();
     ligne(c,[...A[8]].slice(0,9),'rgba(255,232,218,.8)',2);[[384,170],[398,152],[414,161],[430,150]].reduce((a,b)=>(ligne(c,[a,b],'#ffb06a',2),b));[[462,148],[476,156],[490,146],[504,164]].reduce((a,b)=>(ligne(c,[a,b],'#ffc88c',2),b))}
-  function iMont(c,p,t){CK.scene('i1');const z=1.02+.14*ez(p),fy=300-28*p,Z=[XA,-70,XB,620];
+  function iMont(c,p,t){CK.scene('i1');const z=1.02+.14*ez(p),fy=300-28*p;
     CK.plan(c,z,480,fy,.25,c=>{CK.put(c,'ciel',[XA,-70,XB,470],c=>{c.fillStyle=lg(c,0,-40,0,440,[[0,'#0b1030'],[.34,'#241f4e'],[.6,'#5a3a66'],[.82,'#a65f68'],[1,'#d79078']]);c.fillRect(XA,-70,XB-XA,540);CK.brosse(c,-20,420,'rgba(110,120,214,.055)','rgba(255,170,150,.08)');CK.etoiles(c,190,5,300);colGlow(c,L1[0],L1[1],L1[2]*1.7,'224,150,140',.2);lune(c,L1,LUNE);
         banc(c,150,262,330,60,12,'#5b3d68','#b47c82','rgba(58,38,82,.5)',L1);banc(c,1000,236,300,56,22,'#6d4870','#cf988e','rgba(66,42,84,.5)',L1);banc(c,-90,190,240,44,32,'#46315e','#8a6078','rgba(40,28,70,.5)',L1)});CK.scint(c,t,26,77,190)});
     CK.plan(c,z,480,fy,.55,c=>CK.put(c,'loin',[XA,240,XB,560],c=>{const C={sh:'#6b4a72',mid:'rgba(88,58,98,.6)',lit:'#b07f8e',ns:'#87689a',nl:'#e6c4cc',nm:'rgba(140,110,150,.7)',rim:'rgba(255,230,220,.8)'};
@@ -244,7 +244,7 @@ const A5={sort:3.4,titre:4.4};
   return{iMont,iVal,iVeil,iChaine,iFace,libere(){for(const e of [OL,OS,OR])LB.mem.zero(e);OL=OS=OR=null;CK.vide()}};
 })();
 const CINE=(()=>{
-  const cx=LB.cine.mount().cx;
+  LB.cine.mount();
   const SC=[
     {d:6,en:'For a thousand winters, the mountain has burned beneath its stone.',fr:'Depuis mille hivers, la montagne brûle sous sa pierre.'},
     {d:7,en:'In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry forgotten by all, even by those who keep watch.',fr:"Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent."},

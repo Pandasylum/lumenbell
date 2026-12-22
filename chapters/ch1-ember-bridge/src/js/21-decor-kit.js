@@ -1,5 +1,5 @@
 /* Kit des décors du Chapitre I (DK) : réglages de la vie du décor (DK.T, par phase) et aides de dessin communes aux trois phases.
-   Méthode (docs/decisions/2026-12-18-decors-c1-vivants.md, planche docs/planches/c1-decors-vivants.html) :
+   Méthode (docs/decisions/2026-12-18-decors-c1-vivants.md, planche docs/archive/planches/c1-decors-vivants.html) :
    1. un point de fuite par scène, toute masse a trois faces (dessus éclairé par la lune, face, flanc tourné vers le point de fuite) ;
    2. trois plans (premier plan, plan moyen, lointain), séparés par la brume, les plus proches les plus sombres ; 3. tout le fixe cuit en calques ;
    4. la vie = peu de pièces, froides et lentes (sprites recopiés, quelques tracés) ; rien de chaud ne bouge hors la braise et la lanterne ;
@@ -44,7 +44,6 @@ function nuage(col,hi,lo,seed){return LB.cacheLayer(320,96,q=>{const r=rnd(seed)
   q.save();q.beginPath();q.rect(0,0,320,66);q.clip();q.fillStyle=col;q.fill(sh);q.clip(sh);B(q,null,[0,30,320,20],26,hi,3+seed,.05,40,3);B(q,null,[0,50,320,18],20,lo,4+seed,.05,46,5);q.restore();
   q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,0,320,0,[[0,'rgba(0,0,0,1)'],[.18,'rgba(0,0,0,0)'],[.82,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,0,320,96)},{k:1})}
 const puff=rgb=>LB.cacheLayer(64,32,c=>{const g=c.createRadialGradient(32,16,0,32,16,32);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(1,'rgba('+rgb+',0)');c.translate(32,16);c.scale(1,.5);c.translate(-32,-16);c.fillStyle=g;c.fillRect(0,-16,64,64)},{k:1});
-function nuages(c,list,spr,t){for(let i=0;i<list.length;i++){const [y,w,sp,a,k]=list[i],h=w*.3,span=W+w*1.4,x=span-((i*span*.37+t*sp)%span)-w*1.2;c.globalAlpha=a;c.drawImage(spr[k],x,y-h*.6,w,h)}c.globalAlpha=1}
 function fanion(c,x,y,F,t,ph,col){const w1=Math.sin(t*F.f+ph)*F.amp,w2=Math.sin(t*F.f*1.3+ph+1.4)*F.amp,L=-F.len;
   c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+L*.5,y+w1,x+L,y+3+w2);c.quadraticCurveTo(x+L*.5,y+w1*.8+F.h*.5,x,y+F.h);c.closePath();c.fill();
   c.fillStyle='rgba(8,4,18,.35)';c.beginPath();c.moveTo(x,y+F.h*.6);c.quadraticCurveTo(x+L*.5,y+w1*.8+F.h*.5,x+L,y+3+w2);c.quadraticCurveTo(x+L*.5,y+w1+F.h*.5,x,y+F.h);c.closePath();c.fill()}
@@ -52,5 +51,5 @@ function oiseaux(c,K,t,col){const tt=t%K.every;if(tt>=K.dur)return;const k=tt/K.
   c.strokeStyle=col;c.lineWidth=1.4;c.lineCap='round';
   for(let i=0;i<K.n;i++){const x=bx-dir*(i*13+(i%2)*5),y=by+((i*7)%11-5)*1.6+Math.sin(t*1.3+i)*2,z=K.size*(.8+(i%3)*.15),a=.25+.5*Math.sin(t*K.flap+i*1.7);
     c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.1,x,y);c.quadraticCurveTo(x+z*.4,y-z*.1,x+z,y-z*a);c.stroke()}}
-return{T,TAU,rnd,P,B,lg,rect,poly,nuage,puff,nuages,fanion,oiseaux};
+return{T,TAU,rnd,P,B,lg,rect,poly,nuage,puff,fanion,oiseaux};
 })();

@@ -42,8 +42,6 @@ function pous(c,x,y,dir,q,s,T){if(q<=0||q>=1)return;const e=eo3(q);c.save();c.gl
 const POUS=['#23303a','#3d4c50','#74827c'];
 /* marques de son : croissants qui partent d'une cloche dans une direction */
 const son=(c,x,y,rx,ry,ap,e,T,rot)=>{croissant(c,x,y,rx,ry,-ap,ap,e,T[0],rot);croissant(c,x,y,rx*.985,ry*.985,-ap*.9,ap*.9,e*.62,T[1],rot);croissant(c,x,y,rx*.965,ry*.965,-ap*.7,ap*.7,e*.26,T[3],rot)};
-/* braise : lueur mate posée derrière une forme (une seule, petite) */
-const lum=(c,x,y,r,rgb,a)=>glowC(x,y,r,rgb,a);
 
 /* ---- la vague : même gabarit et même course que celle du jeu ; corps en plans, filets qui montent, crête en griffes d'écume ---- */
 const LEV=[[.74,-.76],[.6,-.9],[.45,-1.0],[.28,-1.065],[.1,-1.075],[-.08,-1.045],[-.24,-.97],[-.38,-.86],[-.47,-.72],[-.46,-.59],[-.36,-.49]];
@@ -110,10 +108,10 @@ function trombe(c,w,jet,h0,gd,YB){const xs=972,H0=h0*jet,N=16,far=(gd?300:176)*j
   for(let i=0;i<(gd?16:10);i++){const m=w*(2.4+R(i,45))+R(i,46),q=m-Math.floor(m),x=lerp(xa-6,xb,R(i+Math.floor(m)*3,47))-q*22,r=(gd?10:7)*(.45+.8*R(i,48))*sin(PI*q)*jet;c.fillStyle=EAU[i%3===1?2:3];c.beginPath();c.ellipse(x,YB-r*.5,r*1.5,r*.75,0,0,TAU);c.fill()}}
 
 /* ---- Lame de fond ---- */
-function scene(c,L,t,F){const{voile,plank,flash,pluie,X_,XB,sm_,G_}=F,IMP={x:HX+54,y:G_-88},W0=313,d=L.dt,u=t-d; etat();
+function scene(c,L,t,F){const{voile,plank,flash,pluie,XB,sm_,G_}=F,IMP={x:HX+54,y:G_-88},W0=313,d=L.dt,u=t-d; etat();
   voile(c,.2*sm_(u,3.9,1)*(1-sm_(u,5.2,.3)));
   [[t,2.0,3.2,180,1],[u,5.2,6.8,330,1.8]].forEach(([w,f,h,haut,pw])=>{const e=w-f;
-    const gd=pw>1,T=S.murT||{};
+    const gd=pw>1;
     /* le choc : le bois éclate autour du poing, poussière, planches qui sautent vers nous */
     if(e>=0&&e<=2.4){c.save();c.translate(0,-6);const q=e/.45;if(q<1)onde(c,MUR.x,MUR.y,24+100*pw*eo3(q),24+100*pw*eo3(q),10*pw*(1-q),[POUS[1],POUS[2],'','#d9e6d8'],2,8);eclat(c,MUR.x,MUR.y,e/.42,110*pw,gd?18:11,[CALE_FX.bois[1],CALE_FX.bois[3],CALE_FX.frais[1],'#f3e6c8'],3,26);echardes(c,e,gd?34:18,gd?300:190,5);
       for(const dd of gd?[-1,1]:[-1])pous(c,MUR.x-10,GY+6,dd,e/.9,gd?190:110,POUS);planches(e,gd?12:5,gd?83:71,false);c.restore()}
@@ -262,4 +260,4 @@ function fall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='
   plat(c,()=>{for(let i=0;i<2;i++){const q=c1(u*1.15-i*.14);if(q>0&&q<1)onde(c,Hh.x,Hh.y,40+Z.ring*.8*eo3(q),36+Z.ring*.7*eo3(q),24*(1-q),OR,3+i*2,11)}
     onde(c,Hh.x,GY+6,40+Z.wave*eo3(u),6+Z.wave*.08*eo3(u),16*(1-u),EAU,6,5);eclat(c,Hh.x,Hh.y,u/.8,420,24,OR,11,40);ecailles(c,Hh.x,Hh.y,tt,40,420,31,120,160);gerbe(c,Hh.x-20,GY,tt,26,460,0,EAU,41)});
   fadeAll(Z.flash*.8*(1-c1(tt/.4)),'255,246,218')}
-return{etat,murSol,MUR,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,charge,apo,fall,eclat,onde,etoile,ruban,trait}})();
+return{etat,murSol,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,charge,apo,fall,eclat,onde,etoile,ruban}})();

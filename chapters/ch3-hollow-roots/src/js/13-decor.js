@@ -159,7 +159,7 @@ function paintTower(c){const r=rn(31),F=[[-1,-.4,C.st[0]],[-.4,.4,C.st[1]],[.4,1
     B(c,null,[TX-90,YT,180,320],26,fi===2?RIM(.14):BR(.05),33+fi,-1.5,60,12);B(c,null,[TX-90,YT,180,320],22,'rgba(10,30,38,.13)',36+fi,-1.5,50,11);
     /* assises : ligne d'ombre et filet clair, pierres marquées par paquets */
     let y=TB,row=0;while(y>YT){const h=17+r()*4,y1=y-h,n=fi===1?4:2,w=(fx(b,y)-fx(a,y))/n,of=row%2?.5:0;
-      for(let i=-1;i<=n;i++){const x0=fx(a,y)+(i+of)*w,x1=x0+w,q=r();if(q<.42){const lit=q<.24;c.fillStyle=lit?mix(col,fi===2?C.sol[0]:C.st[2],fi===2?.4:.2):mix(col,C.st[0],fi===0?.0:.3);if(fi===0&&!lit)c.fillStyle=mix(col,'#0b1c24',.28);c.beginPath();const e=2.4;c.roundRect(x0+1.4,y1+1.4,w-2.8,h-2.8,e);c.fill();if(lit){c.fillStyle=RIM(fi===2?.5:.2);c.fillRect(x0+4,y1+1.6,w-8,1)}}
+      for(let i=-1;i<=n;i++){const x0=fx(a,y)+(i+of)*w,q=r();if(q<.42){const lit=q<.24;c.fillStyle=lit?mix(col,fi===2?C.sol[0]:C.st[2],fi===2?.4:.2):mix(col,C.st[0],fi===0?.0:.3);if(fi===0&&!lit)c.fillStyle=mix(col,'#0b1c24',.28);c.beginPath();const e=2.4;c.roundRect(x0+1.4,y1+1.4,w-2.8,h-2.8,e);c.fill();if(lit){c.fillStyle=RIM(fi===2?.5:.2);c.fillRect(x0+4,y1+1.6,w-8,1)}}
         if(r()<.8){c.fillStyle=C.stj;c.fillRect(x0,y1+1,1.1,h-1.6)}}
       c.fillStyle=C.stj;c.fillRect(TX-100,y1-.4,200,1.1);y=y1;row++}
     c.restore()});

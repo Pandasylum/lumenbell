@@ -51,7 +51,7 @@ const RAM={};
     for(const b of L)band(c,b.P,b.w,.26,.72,pal[2]);for(const b of L)band(c,b.P,b.w,.5,.36,pal[3]);
     if(o.hi!==0)for(const b of L)band(c,b.P,u=>b.w(u),.68,.12,pal[4]);
     if(o.rim)for(const b of L)edge(c,b.P,b.w,o.rim,o.rw||1.2)}
-  RAM.kit={C,pi,st,spl,band,edge,grp,wf,bake,RM,WR,TB,TM,TO,sm,cl,Pd};
+  RAM.kit={C,pi,st,spl,band,edge,grp,wf,bake,RM,TB,sm,cl,Pd};
 
   /* ================= PIÈCES ================= */
   /* bras : os vers +x, de l'articulation (0,0) à la suivante */

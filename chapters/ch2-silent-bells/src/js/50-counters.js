@@ -47,7 +47,6 @@ function drawCounter(){
     const sp=S.cnt.spell;
     if(sp==='rain')counterRain(k);else if(sp==='wail')counterWail(k);else if(sp==='echo')counterEcho(k);else if(sp==='cri')counterCri(k);else if(sp==='dance')counterDance(k);
     else counterVolley(k)}
-  else if(S.cnt.k===3&&!P4DA.ok())counter3(k);   // 40-p3-logic.js
   ctx.restore();
 }
 
@@ -91,8 +90,7 @@ function draw(){
     const body=f=>{if(!rc&&!hu||ph===3){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
     if(ph===1){ANFX.murSol();body(drawBoss1);ANFX.rust()}
     else if(ph===2){body(drawBoss2)}
-    else if(S.form===2){if(P4DA.ok()){body(P4DA.tour);P4DA.fx()}else if(S.mode==='card')body(P4DA.tour);else body(drawEclGame)}else if(P3DA.ok()){body(P3DA.tour);P3DA.fx()}else if(S.mode==='card')body(P3DA.tour);else{   // cards (phase entry, defeat): the same Lighthouse / Bottomless as the fight, never the old drawing
-      beaconHide();body(drawBoss3);drawBeacon();drawBeaconFx()}}   // form I: the KO too is drawn with the fight's tower (as the start of the transition: no cut to the old renderer)
+    else{const D=S.form===2?P4DA:P3DA;body(D.tour);if(D.ok())D.fx()}}   // cartes (entrée de phase, défaite), KO et combat : la même tour (43-p3-da-game.js, 46-p3-form2-da-game.js)
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)

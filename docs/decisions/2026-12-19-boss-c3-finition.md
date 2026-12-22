@@ -1,6 +1,6 @@
 # Finition des boss du C3 (lot 8 VFX)
 
-Validé par Kevin le 19 déc. 2026 sur `docs/planches/c3-boss-finition.html` (version 1 de la planche). Demande : les boss du C3 manquaient du côté effrayant et beau du Colosse, « moins propres, moins bien finis ».
+Validé par Kevin le 19 déc. 2026 sur `docs/archive/planches/c3-boss-finition.html` (version 1 de la planche). Demande : les boss du C3 manquaient du côté effrayant et beau du Colosse, « moins propres, moins bien finis ».
 
 ## Ce qui change
 - Recette du Colosse appliquée au bois : chaque pièce a trois tons (ombre, aplat, plan clair étroit côté lune), liseré de lune pâle sur l'arête, plus de contour vert sur toute la forme. La lanterne est la seule touche chaude, sur les plans tournés vers le Veilleur. La sève reste rare et nette (yeux taillés en feuille dans une orbite creuse, veines à cœur clair en rage). Aucun halo en fusion.

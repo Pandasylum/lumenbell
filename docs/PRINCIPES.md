@@ -1,6 +1,6 @@
 # Principes communs à tous les chapitres
 
-Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau chapitre les applique d'office. `AGENTS.md` est la loi courte, ce fichier le détail. À jour au 21 déc. 2026. Refonte graphique en cours : sa méthode (`docs/decisions/2026-12-21-refonte-da.md`, livrée avec le lot 1) prime pour le rendu.
+Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau chapitre les applique d'office. `AGENTS.md` est la loi courte, ce fichier le détail. À jour au 22 déc. 2026. La méthode de la refonte graphique (`docs/decisions/2026-12-21-refonte-da.md`) prime pour le rendu.
 
 ## Cohérence
 - Le Chapitre I fait foi : valeurs de jeu, rythme des attaques, rendu, technique. Tout écart est écrit dans `docs/decisions`.

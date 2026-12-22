@@ -1,8 +1,3 @@
-function box(x,y,w,h,f,s){ctx.fillStyle=f;ctx.fillRect(x,y,w,h);if(s){ctx.strokeStyle=s;ctx.lineWidth=2;ctx.strokeRect(x,y,w,h)}}
-function poly(pts,f,s){
-  ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
-  ctx.fillStyle=f;ctx.fill();if(s){ctx.strokeStyle=s;ctx.lineWidth=2;ctx.stroke()}
-}
 function drawEmbers(from,to,am){
   for(let i=from;i<to;i++){
     const e=G.embers[i],a=am*(.35+.35*Math.sin(G.time*2+e.ph));
@@ -306,7 +301,7 @@ function rugir(){
 }
 /* effets d'impact (flat, sans flou) : étoile et éclats à l'impact, gerbe de flammes du cri ; X0, Y0, s = repère du Colosse */
 function drawRpEvents(rig,toW,X0,Y0,s){
-  const k=RP.clk,ix=G.ix||0,sc=s/1.25;
+  const k=RP.clk,sc=s/1.25;
   RP.ev=RP.ev.filter(e=>k-e.t0<1.3);
   for(const e of RP.ev){
     const u=k-e.t0;

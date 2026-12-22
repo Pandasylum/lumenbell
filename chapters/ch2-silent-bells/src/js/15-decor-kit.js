@@ -100,7 +100,7 @@ DK.pendue=(c,s,seed)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=DK,r=rn(seed),RO=['#
   const cote=u=>{const L=[];for(let i=0;i<=10;i++){const y=Yh*i/10;L.push([u*w(y),y+Math.sqrt(Math.max(0,1-u*u))*4.5*i/10])}return L};
   c.strokeStyle='#0d0b0d';c.lineWidth=5.4;c.beginPath();c.arc(0,-3,5.4,Math.PI,0);c.stroke();c.strokeStyle='#7a5844';c.lineWidth=2.6;c.stroke();
   c.fillStyle='#08080a';c.beginPath();c.ellipse(0,Yh,w(Yh),4.8,0,0,TAU);c.fill();c.fillStyle='#120d0d';c.beginPath();c.arc(0,Yh+7,4.6,0,TAU);c.fill();c.fillStyle='#6b4534';c.beginPath();c.arc(s*1.2,Yh+5.8,2.2,0,TAU);c.fill();
-  const G=[...cote(-1),...cote(1).reverse()],T=[...cote(-1)];for(let i=1;i<=16;i++){const u=-1+i/8;T.push([u*w(Yh),ed(u)-(i%5===2?3.4:i%4===1?1.6:0)])}T.push(...cote(1).reverse());const p=pp(T);
+  const T=[...cote(-1)];for(let i=1;i<=16;i++){const u=-1+i/8;T.push([u*w(Yh),ed(u)-(i%5===2?3.4:i%4===1?1.6:0)])}T.push(...cote(1).reverse());const p=pp(T);
   c.fillStyle=RO[0];c.fill(p);c.save();c.clip(p);
   for(let i=0;i<N;i++){const u0=-1+2*i/N,u1=u0+2/N+.02,a=(u0+u1)/2*s,k=cl(.4+.5*Math.sin((a+.12)*1.5)-(a>.82?.22:0)+(r()-.5)*.09);poly(c,[...cote(u0),...cote(u1).reverse()],ton(RO,k))}
   B(c,null,[-28,0,56,50],22,'rgba(206,112,58,.24)',seed+1,1.55,13,2.6);B(c,null,[-28,0,56,50],20,'rgba(8,8,12,.3)',seed+2,1.55,15,2.2);B(c,null,[-26,4,52,40],6,'rgba(104,160,142,.5)',seed+3,1.57,12,1.7);
@@ -108,7 +108,7 @@ DK.pendue=(c,s,seed)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=DK,r=rn(seed),RO=['#
   c.restore();c.strokeStyle='rgba(8,8,10,.85)';c.lineWidth=1.3;c.stroke(p);line(c,cote(s).map(([x,y])=>[x-s*.6,y]),'rgba('+(s>0?'255,206,146':'176,232,214')+',.75)',1.5)};
 /* ---------- le Phare de pierre (dessin A17 : même silhouette, sommet vide, joug sans cloche), redessiné en volume ----------
    Repère : pied en (0,0), fût ±70 à ±46, galerie à -250, beffroi, toit, flèche à -412. o = {pal:[ombre, moyen, clair], rim, jo joint, s côté de la lumière (1 droite), toit, bois, brume:[rgb,a bas,a haut], epave} */
-DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,pp,poly,line,ton,mix}=DK,r=rn(o.seed||12),s=o.s||1,pal=o.pal,TL=s*.95,
+DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,pal=o.pal,TL=s*.95,
   w=y=>70+(46-70)*(-y/250),e=y=>10*(-y/250),X=(th,y,k)=>(k||1)*w(y)*Math.sin(th),Y=(th,y)=>y-e(y)*Math.cos(th);
   const lum=th=>cl(.5+.55*Math.cos(th-TL)-.12+(Math.abs(th)>1.25&&th*s<0?.1:0));
   c.save();c.lineCap='round';c.lineJoin='round';
@@ -146,7 +146,7 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,pp,poly,line,ton,mix}=DK,r=rn(o.seed||1
   c.fillStyle=ton(pal,.08);c.beginPath();c.ellipse(0,gy-1,60,11,0,0,TAU);c.fill();
   c.fillStyle=lg(c,-64,0,64,0,s>0?[[0,ton(pal,.12)],[.5,ton(pal,.5)],[.85,ton(pal,.95)],[1,ton(pal,.7)]]:[[0,ton(pal,.7)],[.15,ton(pal,.95)],[.5,ton(pal,.5)],[1,ton(pal,.12)]]);c.fill(P(`M-64 ${gy-4}Q0 ${gy-22} 64 ${gy-4}V${gy-13}Q0 ${gy-31} -64 ${gy-13}Z`));
   c.strokeStyle=o.rim;c.globalAlpha=.8;c.lineWidth=1.5;c.beginPath();c.moveTo(-64,gy-13);c.quadraticCurveTo(0,gy-31,64,gy-13);c.stroke();c.globalAlpha=1;
-  const by=gy-20,ry=9,ry2=6;
+  const by=gy-20;
   /* piles du fond, joug, puis piles de devant */
   const pile=(x,y,w,h,k)=>{c.fillStyle=ton(pal,k);c.fillRect(x-w/2,y-h,w,h);c.fillStyle=ton(pal,cl(k+.38));c.fillRect(s>0?x+w/2-w*.36:x-w/2,y-h,w*.36,h);c.fillStyle='rgba(3,8,14,.4)';for(let q=9;q<h;q+=11)c.fillRect(x-w/2,y-q,w,1);c.fillStyle=ton(pal,k*.7);c.fillRect(x-w/2-2,y-h,w+4,4);c.fillRect(x-w/2-2,y-4,w+4,5);c.fillStyle='rgba('+o.lis+',.5)';c.fillRect(x-w/2-2,y-4,w+4,1.1)};
   pile(-20,by-3,7,60,.1);pile(20,by-3,7,60,.16);
@@ -161,7 +161,7 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,pp,poly,line,ton,mix}=DK,r=rn(o.seed||1
   const lisse=(a,b)=>{c.beginPath();for(let i=0;i<=10;i++){const th=a+(b-a)*i/10,x=61*Math.sin(th),y=gy-29-9*Math.cos(th);i?c.lineTo(x,y):c.moveTo(x,y)}};
   lisse(-1.45,.02);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.4)';c.lineWidth=1.2;c.stroke();lisse(.5,1.45);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.75)';c.lineWidth=1.2;c.stroke();
   /* ---- toit : cloche d'ardoises, rangs courbes ---- */
-  const ty=-332,T=new Path2D('M-52 -330Q-26 -340 -9 -382L0 -398L9 -382Q26 -340 52 -330Q0 -318 -52 -330Z');c.fillStyle='rgba(3,8,14,.8)';c.beginPath();c.ellipse(0,-330,46,6,0,0,TAU);c.fill();
+  const T=new Path2D('M-52 -330Q-26 -340 -9 -382L0 -398L9 -382Q26 -340 52 -330Q0 -318 -52 -330Z');c.fillStyle='rgba(3,8,14,.8)';c.beginPath();c.ellipse(0,-330,46,6,0,0,TAU);c.fill();
   c.fillStyle=o.toit[0];c.fill(T);c.save();c.clip(T);const tw=y=>{const u=cl((-330-y)/66);return 52*Math.pow(1-u,1.9)+7*(1-u)*u*2+1};
   for(let i=0;i<9;i++){const y0=-326-i*8,y1=y0-8.6;let th=-1.6-(i%2)*.15;while(th<1.6){const dt=.3,m=th+dt/2,k=lum(m)*.95+(r()-.5)*.2;c.fillStyle=ton(o.toit,k);const f=(q,y)=>[tw(y)*1.06*Math.sin(q),y+5*Math.cos(q)*(1-i/11)];poly(c,[f(th+.015,y0-.4),f(m,y0+1.2),f(th+dt-.015,y0-.4),f(th+dt-.015,y1),f(th+.015,y1)],c.fillStyle);th+=dt}}
   c.restore();c.strokeStyle=o.rim;c.globalAlpha=.85;c.lineWidth=1.7;c.stroke(P(s>0?'M1 -397L9 -382Q26 -340 52 -330':'M-1 -397L-9 -382Q-26 -340 -52 -330'));c.globalAlpha=1;

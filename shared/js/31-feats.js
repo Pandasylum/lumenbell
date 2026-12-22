@@ -305,8 +305,7 @@ function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
   const full=LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'||tiersOf(f,s)>=(f.tiers?f.tiers.length:1)),was=litOf(f0,s);
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 /* ---------- API ---------- */
-LB.feats={MT,NT,
-  state(){return read()},
+LB.feats={state(){return read()},
   /* premier déblocage (ou palier suivant d'un cumulatif, tier = paliers atteints) : mémorise, émet FT.ev, sonne la cloche en combat */
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
     if(now<=was)return false;s.got[id]=now;save(s);

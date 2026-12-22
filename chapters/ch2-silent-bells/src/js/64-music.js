@@ -233,7 +233,7 @@ const MUSIC=(()=>{
     const f=mfOf(id,0);if(f&&fileOk(f.n)){cur=id;flv=0;tierPolled=false;ftr=fStart(f,id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick();return}
     synthPlay(id)}
   function synthPlay(id){cur=id;step=0;next=ac.currentTime+.15;out.gain.setTargetAtTime(.5*(THEMES[id].vol||1),ac.currentTime,.3);THEMES[id].start();timer=setInterval(tick,100)}
-  return{play,stop,fadeStop,tier,score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},fx,bed,bedStop,setMus(v){if(!v){stop();bedStop()}},get cur(){return cur},get bedId(){return bedId}};
+  return{play,stop,fadeStop,score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},fx,bed,bedStop,setMus(v){if(!v){stop();bedStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
 /* Scènes sonores (comme le C1, 64-music.js) : chaque scène ne décode que son groupe (dossiers de chapters/ch2-silent-bells/sounds/ : menu, intro,
    phase1 = la Voix, phase2 = l'Ancien, phase3 = le Phare, outro ; la racine = bruitages, toujours gardés) ; la scène suivante est chargée en avance. */

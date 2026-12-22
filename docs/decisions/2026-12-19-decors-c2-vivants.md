@@ -1,6 +1,6 @@
 # Décors du Chapitre II : volume, perspective et vie (19 décembre 2026)
 
-Validé par Kevin sur planche jouable (« Parfait ») : `docs/planches/c2-decors-vivants.html` (sources `docs/planches/src-c2-decors/`, boutons Avant / Après par phase).
+Validé par Kevin sur planche jouable (« Parfait ») : `docs/archive/planches/c2-decors-vivants.html` (sources `docs/archive/planches/src-c2-decors/`, boutons Avant / Après par phase).
 Méthode : celle des décors du C1 (`docs/decisions/2026-12-18-decors-c1-vivants.md`), reprise telle quelle. Code : `chapters/ch2-silent-bells/src/js/17-decors.js` (`DEC`, réglages de la vie dans `DEC.T`).
 
 ## Ce qui change en jeu

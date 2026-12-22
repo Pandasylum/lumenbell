@@ -1,6 +1,6 @@
 # Direction VFX et animations
 
-Écrite le 18 déc. 2026. Lots 1 à 9 faits et fusionnés (18 et 19 déc.) ; reste la mesure sur téléphone, reprise par la refonte graphique, dont la méthode prime (`docs/decisions/2026-12-21-refonte-da.md`, livrée avec le lot 1). Ce fichier ne traite que du mouvement ; rendu : `docs/DA-REGLES.md`.
+Écrite le 18 déc. 2026. Lots 1 à 9 faits et fusionnés (18 et 19 déc.) ; reste la mesure sur téléphone, reprise par la refonte graphique, dont la méthode prime (`docs/decisions/2026-12-21-refonte-da.md`). Ce fichier ne traite que du mouvement ; rendu : `docs/DA-REGLES.md`.
 
 ## Les huit règles
 1. **Tout glisse.** Rien n'apparaît ni ne disparaît en une image : entrée et sortie avec une courbe d'aisance, 0,12 s au moins. Vaut pour les sorts, les cartes, les menus, les changements d'écran.
@@ -13,7 +13,7 @@
 8. **Mobile d'abord.** Aucun canvas ni tableau créé pendant une image, particules plafonnées et recyclées, fixe en calques, moins de 3 Mpx recopiés par image, mouvement au temps réel (120 Hz comme 60), mouvement réduit respecté. Chaque lot donne son coût avant / après (`tests/draw-cost.js`).
 
 ## Méthode
-Une planche animée avant / après par lot, faite dans le vrai écran du jeu (la proposition est glissée dans la page construite, pas redessinée à côté), validée par Kevin, puis un lot de code, une PR. Planche du lot 1 : `docs/planches/hub-vfx.html`.
+Une planche animée avant / après par lot, faite dans le vrai écran du jeu (la proposition est glissée dans la page construite, pas redessinée à côté), validée par Kevin, puis un lot de code, une PR. Planche du lot 1 : `docs/archive/planches/hub-vfx.html`.
 
 ## Ouvert
 - Hub, tours II et suivantes : même règle (la tour souffre de l'élément de son chapitre, la victoire l'apaise). Éléments (Kevin, 18 déc.) : II l'eau, III la ronce, IV le givre, V la cendre, VI l'ombre. Feu, eau et ronce dessinés et validés ; givre sur planche, en jeu avec le C4 ; une planche par élément avant le code.

@@ -72,7 +72,7 @@
       c.fillStyle='rgba(18,10,28,.55)';c.beginPath();c.moveTo(cx-40*z,cy+28*z);c.quadraticCurveTo(cx+10*z,cy+23*z,cx+74*z,cy+25*z);c.quadraticCurveTo(cx+146*z,cy+31*z,cx+128*z,cy+39*z);c.quadraticCurveTo(cx+30*z,cy+44*z,cx-40*z,cy+28*z);c.fill();
       const o=cal(1,'cloche');c.save();c.translate(cx,cy);c.scale(z,z);c.drawImage(o.e,o.x,o.y,o.w,o.h);
       /* le mot : gravé en creux, puis révélé par la lumière qui passe */
-      c.rotate(-.13);const mot=_('CROWN','COURONNE'),X0=-46,X1=46;c.font='800 13px '+LB.FONT.display;c.textAlign='center';c.fillStyle='rgba(26,8,12,.95)';c.fillText(mot,0,-27);c.fillStyle='rgba(255,196,140,.4)';c.fillText(mot,.5,-26.2);c.fillStyle='#22090e';c.fillText(mot,0,-27);
+      c.rotate(-.13);const mot=_('CROWN','COURONNE');c.font='800 13px '+LB.FONT.display;c.textAlign='center';c.fillStyle='rgba(26,8,12,.95)';c.fillText(mot,0,-27);c.fillStyle='rgba(255,196,140,.4)';c.fillText(mot,.5,-26.2);c.fillStyle='#22090e';c.fillText(mot,0,-27);
       if(rev>0){c.globalAlpha=rev;c.fillStyle='#fff3d6';c.fillText(mot,-.4,-27.5);c.globalAlpha=1}
       /* le trait de lumière glisse sur la robe */
       const u=seg(t,1.6,3);if(u>0&&u<1){const x=lp(-58,58,u);c.save();c.clip(P(HC));c.globalAlpha=.5*Math.sin(Math.PI*u);poly(c,[[x-9,-84],[x+5,-84],[x+11,24],[x-15,24]],'#ffe6b4');c.globalAlpha*=.8;poly(c,[[x+9,-84],[x+12,-84],[x+19,24],[x+15,24]],'#ffe6b4');c.restore()}

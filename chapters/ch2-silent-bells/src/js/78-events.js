@@ -1,5 +1,5 @@
 /* ---------- events ---------- */
-const ward=$('ward'),cvm=$('c'),ctxMain=cvm.getContext('2d');let SCm=1;
+const cvm=$('c'),ctxMain=cvm.getContext('2d');let SCm=1;
 /* adaptive glow quality (LB.quality, shared/js/14-quality.js), same thresholds as Chapter I: reduced from the start on touch screens, then cut if the frame rate stays low. */
 LB.quality.attach(ctxMain);
 /* pixel ratio cap: LB.DPR_COARSE_MAX on touch screens (shared/js/00-lb.js, as Chapter I), 2 on computers */

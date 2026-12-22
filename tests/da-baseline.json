@@ -15,13 +15,13 @@
   "halo": 2
  },
  "ch1-ember-bridge/49-p3-end.js": {
-  "halo": 7
+  "halo": 5
  },
  "ch1-ember-bridge/80-cine-intro.js": {
-  "halo": 18
+  "halo": 1
  },
  "ch1-ember-bridge/88-cine-outro.js": {
-  "halo": 11
+  "halo": 1
  },
  "ch2-silent-bells/14-draw-helpers.js": {
   "halo": 1
@@ -39,31 +39,28 @@
   "halo": 1
  },
  "ch2-silent-bells/34-p2-boss.js": {
-  "halo": 3
+  "halo": 2
  },
  "ch2-silent-bells/35-ancien-corps.js": {
   "halo": 1
  },
- "ch2-silent-bells/36-ancien-sorts.js": {
-  "halo": 1
- },
  "ch2-silent-bells/38-spells.js": {
-  "halo": 2
+  "halo": 1
  },
  "ch2-silent-bells/39-voix-sorts.js": {
   "halo": 8
  },
  "ch2-silent-bells/40-p3-logic.js": {
-  "halo": 18
+  "halo": 2
+ },
+ "ch2-silent-bells/41-p3-outils.js": {
+  "halo": 3
  },
  "ch2-silent-bells/42-p3-da.js": {
-  "halo": 14
+  "halo": 9
  },
  "ch2-silent-bells/45-p3-form2-da.js": {
-  "halo": 10
- },
- "ch2-silent-bells/47-p3-form2-logic.js": {
-  "halo": 9
+  "halo": 5
  },
  "ch2-silent-bells/49-p3-sorts.js": {
   "halo": 2
@@ -96,10 +93,10 @@
   "halo": 2
  },
  "ch2-silent-bells/87-p3-form2-render.js": {
-  "halo": 8
+  "halo": 6
  },
- "ch3-hollow-roots/26-fx.js": {
-  "halo": 1
+ "ch3-hollow-roots/13-decor.js": {
+  "halo": 2
  },
  "ch3-hollow-roots/28-p1-render.js": {
   "halo": 6
@@ -109,8 +106,5 @@
  },
  "ch3-hollow-roots/80-cine.js": {
   "halo": 1
- },
- "ch3-hollow-roots/13-decor.js": {
-  "halo": 2
  }
 }

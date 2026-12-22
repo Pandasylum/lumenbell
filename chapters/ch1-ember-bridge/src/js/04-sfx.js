@@ -1,13 +1,9 @@
 /* ---------- audio : tout passe par LB.audio (shared/js/12-audio.js), un seul contexte pour la série ----------
    tone et noise gardent leur signature et leur enveloppe d'origine (E_TONE, noise ci-dessous) ; le contexte, la suspension en arrière-plan et le déverrouillage sont communs. */
 const ensureAudio=LB.audio.ensure;
-const E_TONE={atk:0,end:.0001,tail:0};
 /* SFX_MASTER : réglage général des bruitages (fichiers, tone et noise du jeu : −30 %) ; ni la musique ni l'ambiance des cinématiques (toneA) n'en dépendent. */
 const SFX_MASTER=.7;
-function toneA(f,d,type,v,slide){LB.audio.tone(f,d,type,v||.05,null,null,slide?Math.max(30,f+slide):0,E_TONE)}
-function tone(f,d,type,v,slide){toneA(f,d,type,(v||.05)*SFX_MASTER,slide)}
 const say=t=>{el.live.textContent=t};
-function noise(d,v,f0,f1){LB.audio.noise(d,v*SFX_MASTER,'bandpass',f0,.9,null,null,Math.max(30,f1),{atk:Math.min(.03,d/3),end:.0001})}
 /* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (LB.audio.play) ----------
    SFX : v = volume de base, g = écart minimal (s) entre deux départs du même son ; les bruitages fréquents sont discrets, les cris et le glas pleins.
    SFX_T : durées d'écourtage (s). snd() refuse aussi plus de 4 départs en 0,1 s : jamais d'empilement saturé. */

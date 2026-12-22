@@ -279,10 +279,10 @@ function mainN(c,h,a,f,bal){c.save();c.translate(h[0],h[1]);c.rotate(a);
   [[-15,8],[0,11],[15,8]].forEach(([x,y],i)=>doigt(x,y,(i-1)*-.16*(1-f)+.12+f*.5+bal*(1+i*.25),.28+f*1.35+bal*.8,1));c.restore()}
 /* le corps entier ; st = état donné par le jeu */
 function corps(c,st,q){
-  const {bb,X,ps,sp,F,hx}=q;
+  const {bb,ps,sp,F,hx}=q;
   /* repère du buste : tourne autour des hanches */
   const px=hx,py=-124+bb,ca=cos(sp),sa=sin(sp),B=p=>{const x=p[0]-0,y=p[1]+124;return[px+x*ca-y*sa,py+x*sa+y*ca]},dansB=f=>{c.save();c.translate(px,py);c.rotate(sp);c.translate(0,124);f();c.restore()};
-  const cp=cos(ps),shN=B([SN[0]*cp+30*sin(-ps),SN[1]+6*sin(ps)]),shF=B([SF[0]*cp-34*sin(ps),SF[1]-4*sin(ps)]);
+  const cp=cos(ps),shF=B([SF[0]*cp-34*sin(ps),SF[1]-4*sin(ps)]);
   q.B=B;
   /* ancre au dos */
   const dos=a=>{c.save();c.translate(px,py);c.rotate(sp+(st.ancre||0));c.translate(-22*sin(ps),124);c.translate(G0[0],G0[1]);c.rotate(PHI);note(c,'ancre');put2(c,'ancre',PHI);c.restore()};
@@ -365,7 +365,7 @@ function brasN(c,st,q){const {sp,ps,B}=q,cp=cos(ps),S=B([SN[0]*cp+30*sin(-ps),SN
     q.crown=[g[0]+cos(phi)*306,g[1]+sin(phi)*306]}
   else if(!st.om.fist){c.save();mainN(c,[w[0]+cos(K.a2)*16,w[1]+sin(K.a2)*16],r2,q.poing,q.pend*.5);c.restore()}
   /* l'anneau de chaîne au poignet (le nom effacé) */
-  {const s=q.pend,a=[w[0]+sin(K.a2)*-30*-1,w[1]];chaine(c,u=>{const x=w[0]+(u-.5)*2*34*cos(r2),y=w[1]+(u-.5)*2*34*sin(r2)+sin(PI*u)*9;return[x,y]},8,.86);const e=[w[0]+34*cos(r2),w[1]+34*sin(r2)];chaine(c,u=>[e[0]+sin(s*1.4)*u*34,e[1]+u*34*cos(s)],5,.7)}
+  {const s=q.pend;chaine(c,u=>{const x=w[0]+(u-.5)*2*34*cos(r2),y=w[1]+(u-.5)*2*34*sin(r2)+sin(PI*u)*9;return[x,y]},8,.86);const e=[w[0]+34*cos(r2),w[1]+34*sin(r2)];chaine(c,u=>[e[0]+sin(s*1.4)*u*34,e[1]+u*34*cos(s)],5,.7)}
   if(!st.om.ep1){const p=B([100*cp-10*sin(ps),-246]);c.save();c.translate(p[0],p[1]);c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');put(c,'epN');c.restore()}}
 function mem0(){LB.mem.use('ancien');if(!SPR.m.size)SPR.k=clamp(SC,1.25,2)}
 LB.mem.set('ancien',{uses:['p2','menu'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
@@ -380,9 +380,9 @@ function draw(st){mem0();const c=ctx,ga=c.globalAlpha;T_=st.rt;
   /* le mécanisme : crans du jeu (tête, bras, buste, ancre, cœur) */
   const w=suit('rm',st.meca?1:0,8)*(1+DYN.k()*DYN_T.ancien.meca),rw=suit('rw',st.idle?1:0,8);
   st.hr+=meca(rt,MECA.tr)*w;const bb0=st.bb+meca(rt,MECA.br)*w;st.bras=(st.bras||0)+meca(rt,MECA.bras)*w;st.ancre=meca(rt,MECA.ancre)*w;st.coeur=max(.35*claque(rt,MECA.coeur)*w,st.flare||0);st.bb0=bb0;
-  const A=st.A||{},X=st.X||0,G=st.G||{};
+  const X=st.X||0,G=st.G||{};
   /* gestes : buste qui s'arme, vrille et suit (dessin seul, les points d'impact ne bougent pas) */
-  let ps=0,sp=st.lean||0,ti=0;
+  let ps=0,sp=st.lean||0;
   if(st.larm){ps-=.42*st.larm*(1-G.jet)-.34*G.jet;sp+=.09*st.larm*(1-G.jet)-.10*G.jet;ps-=.5*G.tire;sp+=.12*G.tire}
   if(!st.onBack&&!st.fistH&&!st.noAnchor){const l=max(-1,min(1,-X_(st)/175));ps+=.44*l-.3*cl(1-abs(ad(st.clap,BACK_DIR))/.9);sp-=.13*l}
   if(st.fistH){ps+=clamp((127-st.fistH[0])/127*.42,-.5,.45)}
@@ -442,4 +442,4 @@ function gestes(A){const G={jet:0,tire:0,stomp:(A.stomp||0)/46,coup:-1,roar:0,gl
     if(t.k==='toll'&&gt>=t.tw-.5&&gt<t.tw+1){const d=gt-t.tw;G.glas=d<0?-.3*sin(PI/2*(1+d/.5)):-.3*cos(d*9)*Math.exp(-d*3)}}
   if(gt<S.roarT+S.roarD&&gt>=S.roarT){const u=(gt-S.roarT)/S.roarD;G.roar=min(1,u*5)*min(1,(1-u)*4)}
   return G}
-return{cuire,gestes,o:{cloche,vol,disque,rivet,prof,BR,BL,LUM,GLY},draw:entree,CROWN,place,held,PIECES,put,put2,memo:mem0,PHI,bake,q:null}})();
+return{cuire,gestes,o:{cloche,vol,disque,rivet,prof,BR,BL,LUM,GLY},draw:entree,CROWN,place,held,PIECES,put,put2,memo:mem0,PHI,q:null}})();

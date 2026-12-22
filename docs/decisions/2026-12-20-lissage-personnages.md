@@ -1,6 +1,6 @@
 # Personnages d'une seule pièce (lissage), 20 déc. 2026
 
-Demande de Kevin : revoir tous les personnages pour qu'on voie le moins possible les jointures entre les morceaux et qu'ils se lisent comme une seule entité, même en mouvement. Pas de redessin : on garde le charme et les grandes formes. Planches Avant/Après validées le 20 déc. (« ok valide ») : `docs/planches/lissage-c1.html` (v2), `lissage-c2.html` (v1), `lissage-c3.html` (v5), sources dans `docs/planches/src-lissage/`.
+Demande de Kevin : revoir tous les personnages pour qu'on voie le moins possible les jointures entre les morceaux et qu'ils se lisent comme une seule entité, même en mouvement. Pas de redessin : on garde le charme et les grandes formes. Planches Avant/Après validées le 20 déc. (« ok valide ») : `docs/archive/planches/lissage-c1.html` (v2), `lissage-c2.html` (v1), `lissage-c3.html` (v5), sources dans `docs/archive/planches/src-lissage/`.
 
 ## Ce qui change
 - **Veilleur, Voix du C2, égarés et chef du C3** : rien. La Voix est transparente exprès.

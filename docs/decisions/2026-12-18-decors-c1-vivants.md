@@ -1,6 +1,6 @@
 # Décors du Chapitre I : volume, perspective et vie (18 décembre 2026)
 
-Validé par Kevin sur planche jouable : `docs/planches/c1-decors-vivants.html` (sources `docs/planches/src-c1-decors/`, bouton Avant / Après par phase et pour le menu).
+Validé par Kevin sur planche jouable : `docs/archive/planches/c1-decors-vivants.html` (sources `docs/archive/planches/src-c1-decors/`, bouton Avant / Après par phase et pour le menu).
 Demande : décors « plus beaux et surtout vivants », avec du volume, une perspective bien gérée, des détails, « la DA en version ++ ». Sert de modèle pour refaire les décors du C2 et du C3.
 
 ## Méthode (à reprendre telle quelle pour le C2 et le C3)

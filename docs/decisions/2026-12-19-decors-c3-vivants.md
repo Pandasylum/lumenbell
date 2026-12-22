@@ -1,6 +1,6 @@
 # Décors du Chapitre III : volume, perspective et vie (19 décembre 2026)
 
-Validé par Kevin (« Parfait ») sur planche jouable : `docs/planches/c3-decors-vivants.html` (sources `docs/planches/src-c3-decors/`, boutons Avant / Après, les trois phases, Décor seul, Sonner la cloche, menu). Méthode : celle de la refonte du C1 (`2026-12-18-decors-c1-vivants.md`).
+Validé par Kevin (« Parfait ») sur planche jouable : `docs/archive/planches/c3-decors-vivants.html` (sources `docs/archive/planches/src-c3-decors/`, boutons Avant / Après, les trois phases, Décor seul, Sonner la cloche, menu). Méthode : celle de la refonte du C1 (`2026-12-18-decors-c1-vivants.md`).
 
 ## Décision
 - **Un seul lieu pour les trois phases** (LORE : la forêt et son village, la souche sous la tour), recomposé en entier comme un tableau. Il change d'état par phase (`DV_T.ph`) : I la nuit calme ; II le vent se lève (voûte, lianes, herbes, feuilles, brume, nuages) ; III le parvis est soulevé et fissuré autour de la souche, les veines battent plus fort. En phase III une brume pâle monte derrière le boss (`DV_T.voile`) : la tour s'y fond, la souche et le cerf s'en détachent (retour de Kevin, 19 déc. : manque de contraste).
