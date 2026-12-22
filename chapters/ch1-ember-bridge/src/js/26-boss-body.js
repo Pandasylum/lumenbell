@@ -459,7 +459,7 @@ cuir(c,'M-71 -267C-54 -260 -26 -260 -9 -267L-7 -255C-26 -249 -54 -249 -73 -255Z'
     const boule_=W=>{if(sil)return;
       if(s>=.999){c.save();c.translate(sl[0],sl[1]);c.rotate(cro+.02*Math.sin(t*2.2));chaine(c,[[0,0],[0,6],[0,10],[0,16]],1,.8);c.translate(0,33);boulet(c,cro*2,.8);c.restore();return}
       const sg=(o.sag*(1-s)+4*s)*1.3,w2=[(W[0]*2+tip[0])/3,(W[1]*2+tip[1])/3+sg],w3=[(W[0]+tip[0]*2)/3,(W[1]+tip[1]*2)/3+sg];chaine(c,[W,w2,w3,tip],Math.max(4,Math.round(Math.hypot(tip[0]-W[0],tip[1]-W[1])/14)),.95);
-      if(o.heat>.5&&s<.1)halo(c,tip[0],tip[1],56,.5*o.heat);
+      if(o.feu)o.feu(c,tip[0],tip[1]);else if(o.heat>.5&&s<.1)halo(c,tip[0],tip[1],56,.5*o.heat);
       c.save();c.translate(tip[0],tip[1]);boulet(c,tip[0]*.012*(1-s)+o.lean*s,1-.2*s);c.restore()};
     /* mains : la lointaine tient la chaîne ou le manche, la proche le manche ; libres, elles respirent */
     const gk=o.griffe||0,mF={g:Math.max(cl((1-s)*1.6),hm.wF),f:.42+.12*Math.sin(t*1.7+1)+.5*(o.ouvre||0),k:gk,po:.1*Math.sin(t*1.7)},mN={g:hm.wN,f:.36+.14*Math.sin(t*1.7),k:gk,po:.18+.08*Math.sin(t*1.7-.6)};
