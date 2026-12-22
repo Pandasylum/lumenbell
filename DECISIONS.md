@@ -132,3 +132,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C1 : le battant de la grande cloche reste à l'intérieur, derrière le bord · docs/decisions/2026-12-22-c1-cloche-battant.md
 - 2026-12-22 · APK et site allégés des doublons (polices, sons), pas de version séparée PC / mobile · docs/decisions/2026-12-22-doublons-site.md
 - 2026-12-22 · Blessures visibles après chaque rage, gardées d'une phase à l'autre (C1 à C3) · docs/decisions/2026-12-22-blessures-rages.md
+- 2026-12-22 · Version PC (.exe) d'essai avec Electron, même site que l'APK · docs/decisions/2026-12-22-version-pc.md

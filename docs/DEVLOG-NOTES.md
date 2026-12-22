@@ -403,3 +403,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Chaque rage contrée laisse une vraie blessure sur le boss : un morceau casse, tombe, et manque jusqu'à la fin du chapitre.
 - Le Colosse perd ses cuirs et ses fers, la Voix son miroir, l'Ancien ses tôles, le chef de la harde un bois entier.
+- Version PC : un premier LumenBell.exe d’essai pour Windows, en plein écran ou fenêtré.

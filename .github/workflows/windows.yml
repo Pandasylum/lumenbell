@@ -1,0 +1,52 @@
+name: Build Windows (.exe d'essai)
+# Lancement à la main, et sur une PR qui touche à l'emballage PC (tour des chapitres en chantier ouverte). Pas signé, pas publié.
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: 'Essai : ouvrir la tour des chapitres en chantier'
+        type: boolean
+        default: false
+  pull_request:
+    paths: ['pc/**', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire le site (chapitres puis hub), le même que l'APK
+        env:
+          LB_ESSAI: ${{ (inputs.essai || github.event_name == 'pull_request') && '1' || '0' }}
+        run: |
+          python3 build/build_site.py
+          rm -rf site/src site/NOTES.md
+      - uses: actions/upload-artifact@v4
+        with: { name: site-pc, path: site/, retention-days: 1 }
+  exe:
+    needs: site
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: pc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+      - uses: actions/download-artifact@v4
+        with: { name: site-pc, path: pc/www }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with: { name: lumenbell-pc, path: pc/dist/LumenBell.exe, if-no-files-found: error }
