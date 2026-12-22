@@ -15,7 +15,7 @@ module.exports=function(html,chap){
   if(o.hp3!==undefined&&!isN(o.hp3))E(k+': hp3 invalide');
   if(!isN(d.hp)||!isN(d.hp3)||!d.rages||!d.rages3||LB.rageHp(d,1)!==d.rages||LB.rageHp(d,3)!==d.rages3)E(k+': LB.bossDiff / LB.rageHp renvoient une forme inattendue')}
  /* ecarts admis, un par decision : Sentinelle du C4 en Difficile (docs/decisions/2026-12-21-c4-p2-sorts.md) ; les trois parties de sa phase III (2026-12-21-c4-p3-sorts.md) */
- const P3=(e,n,h)=>({easy:{hp3:e[0],rages3:e[1]},normal:{hp3:n[0],rages3:n[1]},hard:{hp3:h[0],rages3:h[1]}}),ADMIS={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:P3([3,[]],[4,[]],[4,[]]),requin:P3([5,[3]],[8,[4]],[10,[6,3]]),lune:P3([4,[2]],[8,[4]],[10,[6,2]])}};
+ const P3=(e,n,h)=>({easy:{hp3:e[0],rages3:e[1]},normal:{hp3:n[0],rages3:n[1]},hard:{hp3:h[0],rages3:h[1]}}),ADMIS={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:P3([3,[]],[4,[]],[4,[]]),requin:P3([5,[3]],[8,[4]],[10,[6,3]]),lune:P3([5,[3]],[8,[4]],[10,[6,2]])}};
  if(JSON.stringify(LB.BOSS_OVERRIDE)!==JSON.stringify(ADMIS))E('LB.BOSS_OVERRIDE : ecart non liste ; l\'ecrire dans docs/decisions, puis adapter ce test');
  if(!/LB\.BOSS_DIFF=\{/.test(html))E('LB.BOSS_DIFF absent du script publie');
  const rest=html.replace(/LB\.BOSS_DIFF=\{[\s\S]*?\n\};/,'').replace(/LB\.BOSS_OVERRIDE=[^\n]*/,'');
