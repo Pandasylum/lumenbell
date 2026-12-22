@@ -141,4 +141,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Style d'écriture uniforme : voix poétique du C2, présent, anglais américain, mots de fin de partie du C1 · docs/decisions/2026-12-22-style-ecriture.md
 - 2026-12-23 · Chapitre VI, cinématiques : pas de défaite, pas de narration entre les parties d'une phase ni là où Vharos parle · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-23 · Chapitre VI, phase III : 8 PV en selle, 4 à terre, 8 en Monstre (Normal), rages et changements de musique · docs/decisions/2026-12-23-c6-p3-paliers.md
-- 2026-12-23 · Chapitre VI : indices visuels dessinés dans les décors et les cinématiques, dont la lanterne éteinte à la ceinture de Vharos (à confirmer sur pièce) · docs/decisions/2026-12-22-lore-c6.md § 5
+- 2026-12-23 · Chapitre VI : indices visuels dessinés dans les décors et les cinématiques, dont la lanterne éteinte à la ceinture de Vharos, confirmés par Kevin · docs/decisions/2026-12-22-lore-c6.md § 5
