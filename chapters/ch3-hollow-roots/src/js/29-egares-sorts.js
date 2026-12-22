@@ -111,13 +111,25 @@ const drawEcorce=(th,t,ov)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;
   if(th.res==='ok'&&d>=0){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3],VE[2]],11);slabBits(X,PIMP[0],PIMP[1],d,7,(d<2?1:Math.max(0,1-(d-2)/.5))*fadeOf(th,t))}
   if(th.res==='miss'&&d>=0){if(d<HITG){const p=hitGlide(PIMP,d);plaque(X,p[0],p[1],-3-d*8,.95,Math.PI*5+d*22,1)}missFx(X,PIMP,d,[VE[3],BK[2],'#c33'],12);if(d>=HITG)slabBits(X,HITV[0],HITV[1],d-HITG,9,Math.max(0,1-(d-1.2)/.5)*fadeOf(th,t))}};
 
+/* la rose touchée rend son épine : elle sort de son cœur au moment où les pétales volent, recule en tournant, se cale pointe vers lui, puis part. Même objet, même endroit, sans temps mort */
+const dard=(th,t)=>{const Z=P1.roses.rose,u=t-th.t0,D=th.ti-Z.dard-th.t0,Q=[HXF+Z.arme[0],HYF+Z.arme[1]],vise=Math.atan2(PIMP[1]-Q[1],PIMP[0]-Q[0]),R=[Q[0]-Math.cos(vise)*Z.recul,Q[1]-Math.sin(vise)*Z.recul];if(u<0)return;
+  const [bx,by]=traj(PIMP,[PIMP[0]+58,PIMP[1]-130],Q),part=v=>1-Math.pow(1-cl(v/Z.sort),2.2),vol_=v=>{const q=cl((v-D)/Z.dard);return q*(.45+.55*q)};
+  const ou=v=>{if(v>=D){const e=vol_(v);return[lerp(R[0],PIMP[0],e),lerp(R[1],PIMP[1],e),vise,1.5]}
+    const e=part(v),r=sm((v-Z.sort)/Math.max(.05,D-Z.sort));return[bx(e)+(R[0]-Q[0])*r,by(e)+(R[1]-Q[1])*r,vise+TAU*1.25*(1-e)+(v>=Z.sort?Math.sin(v*70)*.035:0),1.5*(.35+.65*sm(v/.16))]};
+  const pied=v=>{const [x,y,a,s]=ou(v);return[x-Math.cos(a)*24*s,y-Math.sin(a)*24*s,a,s]},[x,y,a,s]=ou(u),bp=pied(u);
+  if(u<Z.sort){const e=part(u);FX_.ruban(X,bx,by,Math.max(0,e-.45),e,.9*(1-u/Z.sort*.6),t,TR.epine)}else if(u>=D){const e=vol_(u);FX_.ruban(X,v=>lerp(R[0],PIMP[0],v),v=>lerp(R[1],PIMP[1],v),Math.max(0,e-.5),e,sm((u-D)/.06),t,TR.epine)}
+  /* la corolle reste au pied de l'épine et se défait pétale à pétale pendant qu'elle vise */
+  for(let i=0;i<7;i++){const n=i%2?'peR':'pe',fn=i%2?petR:petP,g0=Z.petale[0]+i*Z.petale[1],g=u-g0,o=(i-3)*.42;if(g<0)spr(X,n,BXT,fn,bp[0]+Math.cos(a)*7,bp[1]+Math.sin(a)*7,a-Math.PI/2+o,.92*s*.8);
+    else if(g<.75){const b=pied(g0),d=b[2]+Math.PI+o;spr(X,n,BXT,fn,b[0]+Math.cos(d)*46*(1-Math.exp(-g*4))+Math.sin(g*8+i)*6,b[1]+Math.sin(d)*30*(1-Math.exp(-g*4))+22*g+130*g*g,d+g*6*(i%2?1:-1),.85,.85*(.3+.7*Math.abs(Math.cos(g*7+i))),1-cl((g-.45)/.3))}}
+  epine(X,x,y,a,s);
+  /* la sève perle à la pointe pendant qu'elle vise */const w=u<D?sm((u-Z.sort*.7)/.2):0,f=Math.cos(a)<0?-1:1;if(w>0){const px=x+Math.cos(a)*36*s-Math.sin(a)*14*s*f,py=y+Math.sin(a)*36*s+Math.cos(a)*14*s*f;X.fillStyle=VE[3];X.beginPath();X.arc(px,py,3.6*w,0,TAU);X.fill();X.fillStyle='#fdffe4';X.beginPath();X.arc(px,py,1.7*w,0,TAU);X.fill()}};
 /* ===== épine et rose : une goutte de sève monte dans le bras ; dans la paume, elle durcit en épine ou s'ouvre en rose ===== */
 const drawThorn=(th,t,ov)=>{const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97,m=me(th);
-  if(k==='back'){const q=cl((t-(A-.6))/.6);if(q>0&&q<1){const [fx,fy]=traj([HXF-10,HYF-120],[HXF+40,HYF-300],PIMP);FX_.ruban(X,fx,fy,Math.max(0,q-.3),q,1,t,TR.epine);epine(X,fx(q),fy(q),Math.atan2(fy(Math.min(1,q+.02))-fy(q-.01),fx(Math.min(1,q+.02))-fx(q-.01)),1.1)}}
+  if(k==='back'){if(d<0)dard(th,t)}
   else{const L=A-.55;
-    if(t>L-.8&&t<L){const o=ov[th.src]||{},a=armeP(th.src,o),H=handW(th.src,o,TN),dn=Math.atan2(PIMP[1]-H[1],PIMP[0]-H[0]);m.h=[H[0]-9,H[1]-11];
-      const u=(t-(L-.8))/.48;if(u<1){/* la sève monte de l'épaule à la main */const Z=EG.ligne(a.sn,a.en,a.hn,.34),n=Z.length-1,at=v=>{v=cl(v)*n;const i=Math.min(n-1,v|0);return lp2(Z[i],Z[i+1],v-i)},e=sm(u),e0=Math.max(0,e-.34);X.save();X.lineCap='round';for(const [w,col]of[[5.5,'#26380f'],[3,VE[2]],[1.2,VE[3]]]){X.strokeStyle=col;X.lineWidth=w;X.beginPath();for(let n=0;n<=6;n++){const p=at(mix(e0,e,n/6));n?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.stroke()}const h=at(e);X.fillStyle=VE[3];X.beginPath();X.arc(h[0],h[1],3.4,0,TAU);X.fill();X.restore()}
-      const g=cl((t-(L-.38))/.36);if(g>0){if(k==='thorn'){const e=1-Math.pow(1-g,2.4),r=1+.12*Math.sin(cl((g-.6)/.4)*Math.PI);X.save();X.translate(m.h[0]+16*(1-e),m.h[1]);X.rotate(dn);X.scale(1,-1);spr(X,'ep',BXE,epi,-10*(1-e),0,0,1.4*e*r,1.4*Math.pow(e,.55)*r);X.restore();m.a=dn}else eclot(X,m.h[0],m.h[1]+6*(1-g),t*.9,1.5,g)}}
+    if(Math.max(t,th.pause||0)>L-.8&&t<L){const T=Math.max(t,th.pause||0),o=ov[th.src]||{},a=armeP(th.src,o),H=handW(th.src,o,TN),dn=Math.atan2(PIMP[1]-H[1],PIMP[0]-H[0]);m.h=[H[0]-9,H[1]-11];
+      const u=(T-(L-.8))/.48;if(u<1){/* la sève monte de l'épaule à la main */const Z=EG.ligne(a.sn,a.en,a.hn,.34),n=Z.length-1,at=v=>{v=cl(v)*n;const i=Math.min(n-1,v|0);return lp2(Z[i],Z[i+1],v-i)},e=sm(u),e0=Math.max(0,e-.34);X.save();X.lineCap='round';for(const [w,col]of[[5.5,'#26380f'],[3,VE[2]],[1.2,VE[3]]]){X.strokeStyle=col;X.lineWidth=w;X.beginPath();for(let n=0;n<=6;n++){const p=at(mix(e0,e,n/6));n?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.stroke()}const h=at(e);X.fillStyle=VE[3];X.beginPath();X.arc(h[0],h[1],3.4,0,TAU);X.fill();X.restore()}
+      const g=cl((T-(L-.38))/.36);if(g>0){if(k==='thorn'){const e=1-Math.pow(1-g,2.4),r=1+.12*Math.sin(cl((g-.6)/.4)*Math.PI);X.save();X.translate(m.h[0]+16*(1-e),m.h[1]);X.rotate(dn);X.scale(1,-1);spr(X,'ep',BXE,epi,-10*(1-e),0,0,1.4*e*r,1.4*Math.pow(e,.55)*r);X.restore();m.a=dn}else eclot(X,m.h[0],m.h[1]+6*(1-g),t*.9,1.5,g)}}
     const h0=m.h||(()=>{const H=handW(th.src,{raise:1,reach:0},TN);return[H[0]-10,H[1]-12]})();
     if(t>=L&&t<A){const q=(t-L)/.55;
       if(k==='thorn'){const fx=v=>lerp(h0[0],PIMP[0],v),fy=v=>lerp(h0[1],PIMP[1],v)-Math.sin(v*Math.PI)*30,a1=Math.atan2(fy(Math.min(1,q+.03))-fy(Math.max(0,q-.03)),fx(Math.min(1,q+.03))-fx(Math.max(0,q-.03)));
@@ -177,7 +189,7 @@ const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hi
   if(!r){const o={id,k,ph,still:w.still?1:0,lit:0,fl,pen};if(held&&!hid&&th.ti-t<1.6)o.lit=cl(1-(th.ti-t)/1.6);
     if(hid){const lp=w.leap!=null,c2=t-(th.ti-(lp?leapT().pre:1));o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=lp?ez(cl(w.leap*2.2)):bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=lp||t>th.ti-.3?1:o.still;o.crouch=(w.crouch||0)*1.6;o.fl=1-sm(o.roots*2);if(lp)o.saut=Math.sin(cl(w.leap*1.04)*Math.PI)}
     if(hid&&w.jy){X.fillStyle='rgba(0,0,0,'+(.3*(1-w.jy/leapT().h*.6))+')';X.beginPath();X.ellipse(x,y+1,26*s*(1-w.jy/leapT().h*.35),4.5*s,0,0,7);X.fill()}
-    const R=villageois(X,x,y-(w.jy||0),s,t,o);if(R)m.b=R.b;return}
+    const nuit=S.ph===1&&th.ser&&th.ser.rage?1:0;o.nuit=nuit*o.fl;if(hid&&nuit&&o.roots>0)o.seve=o.roots;const R=villageois(X,x,y-(w.jy||0),s,t,o);if(R)m.b=R.b;return}
   if(r==='ok'&&!hid){/* il s'apaise : genoux qui plient, assis, étendu ; la bougie descend de sa main au sol */
     const dx=46*ezo(d/.5),lie=cl((d-.04)/.85),vx=x+dx,g=[vx-14*s,y-1];if(!m.b0)m.b0=m.b||[x-28*s,y-60*s];
     /* sa flamme : prise par la boule, elle lui revient */const T1=.5,rl=th.vy==null||(V==null&&d>.9)?1:sm((d-T1)/.22),ctr=cflam(th,t);

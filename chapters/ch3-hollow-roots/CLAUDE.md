@@ -13,7 +13,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapit
 - Ordre d'assemblage : `src/parts.txt`.
 
 ## Tests
-`tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js`, `da-static.js`. Texte : `tests/announce.js`.
+`tests/ch3-p1.js`, `ch3-rose.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js`, `da-static.js`. Texte : `tests/announce.js`.
 
 ## Pièges
 - Un seul IIFE : le numéro suit l'ordre d'exécution. `const` lus au chargement : `P1`/`P2` (`06-tables`), `HXF` (`26-fx`), `SC3` (`60-da-scenes`), `CT` (`80-cine`). Ajouter un fichier : vérifier que la page se charge sans erreur.

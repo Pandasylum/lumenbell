@@ -14,7 +14,7 @@ const GROUPES=[
  {nom:'Chapitre II',t:[['smoke.js ch2','ch2'],['ch2-musique.js','ch2'],['texts.js ch2','ch2 textes']]},
  {nom:'Chapitre II · sorts, titre, annonces',t:[['input.js ch2','ch2'],['ch2-retouches3.js','ch2'],['ch2-p2-maquette.js','ch2'],['trial.js ch2','ch2'],['title.js ch2','ch2'],
   ...['fr','en'].flatMap(l=>['normal','hard'].map(d=>[`announce.js --ch2 --lang ${l} --diff ${d}`,'ch2']))]},
- {nom:'Chapitre III · phase I',t:[...DIF.map(d=>['ch3-p1.js '+d,'ch3']),['ch3-trial.js','ch3'],['texts.js ch3','ch3 textes']]},
+ {nom:'Chapitre III · phase I',t:[...DIF.map(d=>['ch3-p1.js '+d,'ch3']),['ch3-trial.js','ch3'],['ch3-rose.js','ch3'],['texts.js ch3','ch3 textes']]},
  {nom:'Chapitre III · phase II',t:DIF.map(d=>['ch3-p2.js '+d,'ch3'])},
  {nom:'Chapitre III · phase III',t:[...DIF.map(d=>['ch3-p3.js '+d,'ch3']),['ch3-vortex.js','ch3'],['ch3-musique.js','ch3']]},
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},

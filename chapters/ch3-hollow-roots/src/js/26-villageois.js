@@ -31,12 +31,16 @@ function bougie(c,x,y,t,fl,lit,k,pen,s){c.save();c.translate(x,y);s=s||1;c.scale
   else{c.strokeStyle='rgba(168,172,160,.4)';c.lineWidth=1.4;c.lineCap='round';c.beginPath();for(let i=0;i<=7;i++){const u=i/7,xx=Math.sin(t*2.2-u*5+k)*3.4*u,yy=-17-u*20;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}
   c.restore()}
 EG.halo=()=>EG.cuit('halo',[-26,-26,52,52],c=>{const g=c.createRadialGradient(0,0,0,0,0,25);g.addColorStop(0,'rgba(255,206,116,.7)');g.addColorStop(.35,'rgba(255,190,96,.26)');g.addColorStop(1,'rgba(255,180,80,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,25,0,TA);c.fill()},1);
+EG.haloS=()=>EG.cuit('haloS',[-26,-26,52,52],c=>{const g=c.createRadialGradient(0,0,0,0,0,25);g.addColorStop(0,'rgba(226,246,150,.62)');g.addColorStop(.4,'rgba(185,207,90,.22)');g.addColorStop(1,'rgba(185,207,90,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,25,0,TA);c.fill()},1);
 /* cycle de marche : pied posé qui recule au rythme du sol, pied levé qui passe (deux pas égaux) */
 const pied=(u,p)=>{u-=Math.floor(u);const D=.6;if(u<D)return[mix(-p,p,u/D),0,u<.1?.22*(1-u/.1):u>.46?-.42*sm((u-.46)/.14):0];const w=(u-D)/(1-D);return[mix(p,-p,sm(w)),5.5*Math.sin(Math.PI*w),mix(-.42,.22,sm(w))]};
 const RV=new Map();
 /* main humaine : paume ronde, quatre doigts courts refermés sous la coupelle ou ouverts (ou = 0 à 1), pouce */
 function mainH(c,h,an,z,P,ou,f){c.save();c.translate(h[0],h[1]);c.rotate(an);c.fillStyle=mx(P[f?1:2]);c.beginPath();c.ellipse(z*.1,0,z*.52,z*.42,0,0,TA);c.fill();c.lineCap='round';c.lineWidth=z*.27;c.strokeStyle=mx(P[f?1:2]);c.beginPath();for(let i=0;i<4;i++){const y=(i-1.5)*z*.22,a=(i-1.5)*.16*ou;c.moveTo(z*.35,y);c.lineTo(z*(.62+.42*ou)+Math.cos(a)*z*.2,y+Math.sin(a)*z*.5)}c.moveTo(z*.05,-z*.3);c.lineTo(z*.42,-z*(.52+.1*ou));c.stroke();
   if(!f){c.lineWidth=z*.08;c.strokeStyle=mx(P[3]);c.beginPath();for(let i=0;i<4;i++){const y=(i-1.5)*z*.22-z*.05;c.moveTo(z*.4,y);c.lineTo(z*(.62+.42*ou),y+(i-1.5)*z*.05*ou)}c.stroke()}c.restore()}
+/* la lumière de la bougie dans la nuit des rages : posée sur le visage et le devant du manteau, elle vient d'en bas à gauche, là où est la flamme */
+const FACE='M4 4 C8 -2 8 -16 5 -24 C-1 -31 -13 -31 -17 -24 C-18 -21 -17 -18 -18 -16 C-20 -13 -22 -11 -21 -9 C-20 -8 -19 -8 -18 -7 C-18 -3 -17 2 -12 4 C-7 6 0 8 4 4Z',BUSTE='M-9 -40 C-16 -36 -18 -26 -16 -16 C-15 -9 -15 -4 -15 4 C-6 7 8 7 16 4 C16 -8 19 -18 18 -28 C17 -38 6 -44 -9 -40Z';
+const chaud=(d,x,y,r,k)=>c=>{c.save();c.clip(new Path2D(d));const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'rgba(255,214,132,'+.95*k+')');g.addColorStop(.42,'rgba(255,178,84,'+.6*k+')');g.addColorStop(.78,'rgba(226,120,44,'+.2*k+')');g.addColorStop(1,'rgba(200,90,30,0)');c.fillStyle=g;c.fillRect(-60,-60,120,120);c.restore()};
 /* o : comme villageois() (ph, lit, lie, fall, roots, out, grab, noCandle, still, a) + drap, fl (flamme 0 à 1), pen, id */
 function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=DRAP[o.drap||H.drap],SK=CH[k%3],rt=o.roots||0,gb=o.grab||0,lit=o.lit||0,lie=o.lie||0,fall=o.fall||0,still=o.still?1:0,m=c.getTransform(),X0=X;X=c;
   EG.ctx(c,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(m.a,m.b)*1.3*2)/2));const HZ0=HZ;HZ=Math.round(HZ*16)/16;   /* brume par paliers : ses pièces se cuisent par brume, une valeur qui glisse (sortie de la masse, phase II) en cuirait à chaque image */
@@ -64,11 +68,14 @@ function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=
   pose('vt'+(o.drap||H.drap),[-32,-50,64,66],c=>{vol(c,'M-9 -40 C-16 -36 -18 -26 -16 -16 C-15 -9 -15 -4 -15 4 C-6 7 8 7 16 4 C16 -8 19 -18 18 -28 C17 -38 6 -44 -9 -40Z',P,{s:9,l:3.6,r:1.5,ra:.65,wa:.55,det:c=>{trait(c,'M0 -38 C3 -24 0 -10 2 5',P[0],1.8,.6);trait(c,'M-9 -36 C-6 -22 -9 -10 -8 5',P[1],2,.8)}});
     vol(c,'M-16 -3 C-6 0 8 0 17 -4 L17 1 C8 5 -6 5 -16 2Z',CUIR,{s:6,l:3,r:.9});vol(c,'M5 -1 C11 -2 14 1 13 8 C12 14 5 14 3 9 C2 5 2 0 5 -1Z',CUIR,{s:3,l:2,r:1});trait(c,'M4 4 C7 6 10 6 13 4',CUIR[0],1.1,.8)});
   pose('vc'+H.cape,[-34,-58,70,50],c=>{const Q=DRAP[H.cape];vol(c,'M-12 -46 C-19 -40 -21 -30 -17 -23 C-10 -20 -4 -22 1 -19 C8 -22 14 -20 21 -23 C24 -34 19 -46 8 -49 C1 -50 -7 -49 -12 -46Z',Q,{s:9,l:3.4,r:1.6,ra:.7,wa:.6,det:c=>{trait(c,'M0 -48 C2 -38 0 -30 1 -20',Q[0],1.7,.6);trait(c,'M10 -47 C14 -38 13 -30 13 -22',Q[0],1.5,.6)}})});
+  if(o.nuit>.02){c.save();c.globalCompositeOperation='soft-light';c.globalAlpha*=Math.min(1,o.nuit);pose('vtL',[-32,-50,64,66],chaud(BUSTE,-22,-16,38,1));c.restore();c.save();c.globalAlpha*=.42*o.nuit;pose('vtL',[-32,-50,64,66],chaud(BUSTE,-22,-16,38,1));c.restore()}
   /* tête */
   c.save();c.translate(-1+gb*-3,-45+br*.4);c.rotate(-.16-gb*.1+.03*Math.sin(t*1.3+k)+.25*l);
   pose('vd'+(k%3)+(o.drap||''),[-24,-44,44,60],c=>k%3===1?plein(c,'M-13 -30 C-2 -33 11 -24 11 -10 C11 0 4 8 -6 8Z','#1c130c'):k%3?0:capD(c,o.drap?P:DRAP.olive));pose('vf'+(k%3)+(rt>.3?'r':''),[-30,-40,50,56],c=>visage(c,k,rt>.3));
+  if(o.nuit>.02&&rt<.3){c.save();c.globalAlpha*=.62*o.nuit*(1+.08*Math.sin(t*11+k*2));pose('vfL',[-30,-40,50,56],chaud(FACE,-22,6,34,1));c.restore()}
   if(H.barbe&&rt<.3)pose('vba',[-26,-20,36,34],c=>vol(c,'M-18 -5 C-12 -1 -4 -3 1 -9 C3 0 0 9 -7 13 C-14 12 -18 3 -18 -5Z',['#2a1d12','#4d3826','#7c5f43','#a98660'],{s:4,l:2.4,r:0,wa:.8}));
   if(k%3===2)pose('vk',[-30,-40,60,64],chev);if(o.hM)o.hM.m=c.getTransform();else coiffe(k,o.drap)
+  if(o.seve>.3){const L=EG.haloS(),g=c.globalAlpha;c.globalAlpha=g*.75*o.seve;c.drawImage(L.e,-46,-54,76,76);c.globalAlpha=g}
   if(rt>.3){EG.oeil(-2.6,-16.4,3.6,2.3,rt,0,1);EG.oeil(-15,-16.4,2,1.8,rt,0,1)}
   c.restore();c.restore();
   /* bras de devant, main sous la coupelle ; les deux mains se tendent pour saisir */
