@@ -26,6 +26,11 @@ js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js
 js/74-flow.js
-js/80-cine.js
+js/79-tmp.js
+js/80-cine-tables.js
+js/81-cine-tour.js
+js/82-cine-intro.js
+js/83-cine-outro.js
+js/84-cine.js
 js/96-loop.js
 page/end.html
