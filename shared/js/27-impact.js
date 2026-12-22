@@ -17,6 +17,6 @@ LB.impact=(()=>{
       c.fillStyle=i%3?(i%2?'#1e2116':'#3a2b19'):(i%2?'#ffd27a':'#fffbea');c.beginPath();c.moveTo(x+z,y);c.lineTo(x-z*.6,y+z*.7);c.lineTo(x-z*.4,y-z*.8);c.fill()}}
   return{T,draw,star,
     shake:(d,k)=>bmp(d,.02,.45)*T.shake*(k||1),
-    flash:(d,k)=>bmp(d,.015,.12)*T.flash*(k||1),
+    flash:(d,k)=>bmp(d,.015,.12)*T.flash*(k||1)*LB.access.voile(),
     stop:d=>{left=Math.max(left,d==null?T.stop:d)},
     hold:dt=>{if(left<=0)return false;left-=dt;return true}}})();

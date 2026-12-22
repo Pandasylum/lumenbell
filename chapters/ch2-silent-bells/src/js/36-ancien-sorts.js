@@ -214,7 +214,7 @@ function apo(k,kb,kc,x,y,flash){const u=(k-kb)/(kc-kb);if(u<0||u>1)return;const 
   if(w>1)for(const[m,i]of[[1,0],[.7,1],[.42,2],[.2,3]]){c.fillStyle=OR[i];c.globalAlpha=i?.95:.6;c.beginPath();const W_=w*m;c.moveTo(x-W_*.55,-40);c.quadraticCurveTo(x-W_*.5,y*.6,x-W_,y);c.quadraticCurveTo(x-W_*.6,y+(GY-y)*.5,x-W_*1.25,GY+8);c.lineTo(x+W_*1.25,GY+8);c.quadraticCurveTo(x+W_*.6,y+(GY-y)*.5,x+W_,y);c.quadraticCurveTo(x+W_*.5,y*.6,x+W_*.55,-40);c.closePath();c.fill()}
   c.globalAlpha=1;eclat(c,x,y,u/.62,330,20,OR,8,0);for(let i=0;i<2;i++){const v=(u-i*.13)/.55;if(v>0&&v<1)onde(c,x,y,40+320*eo3(v),36+290*eo3(v),20*(1-v),OR,2+i*3,6)}
   for(let i=0;i<22;i++){const t=u-.1*R(i,1),al=(1-c1((u-.6)/.4))*c1(t/.12);if(al<=0)continue;const X=x+(R(i,2)-.5)*320+sin(u*6+i)*12,Y=y+90-R(i,3)*150-u*(60+110*R(i,4)),s=(3+4.5*R(i,5))*al;c.fillStyle=OR[1+i%3];c.beginPath();c.moveTo(X,Y-s*1.5);c.lineTo(X+s*.7,Y);c.lineTo(X,Y+s*1.5);c.lineTo(X-s*.7,Y);c.closePath();c.fill()}
-  if(flash&&u<.22){c.fillStyle=`rgba(255,244,212,${.4*(1-u/.22)})`;c.fillRect(-30,-30,W+60,H+60)}})}
+  if(flash&&u<.22){c.fillStyle=`rgba(255,244,212,${.4*(1-u/.22)*LB.access.voile()})`;c.fillRect(-30,-30,W+60,H+60)}})}
 /* le coup porté : étoile, lames, fêlures d'or qui restent un instant, rouille arrachée, la tête qui résonne */
 const FEL=[[[0,0],[-6,-12],[6,-28],[-4,-48]],[[0,0],[-16,0],[-26,-12],[-46,-14]],[[0,0],[10,4],[28,0],[26,-12],[42,-24]],[[0,0],[12,22],[6,36]],[[0,0],[-14,16],[-30,20]]];
 function impact(k,hk,p,sp){const cn=S.cnt,e=(k-hk)*cn.dur;if(e<0)return;const c=ctx,h=S.kingHead||{x:694,y:GY-204};

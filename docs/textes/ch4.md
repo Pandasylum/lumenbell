@@ -47,6 +47,7 @@ Textes C4 validés par Kevin (21 déc. 2026), repris mot pour mot. Pas encore g�
 |---|---|---|
 | 25 | Phase III | Phase III |
 | 26 | The Frost Scribe | Le Scribe de givre |
+| 46 | The Great White | Le Grand Blanc |
 | 27 | *Entrée* | *Entrée* |
 | 28 | Deep in the archives, a man copies the same page with a black quill. The brothers only imitate him. He does not look up. | Au fond des archives, un homme recopie la même page d'une plume noire. Les frères ne font que l'imiter. Il ne lève pas les yeux. |
 | 29 | *Naissance du Grand Blanc : aucun carton. Lecteur d'écran :* | *Naissance du Grand Blanc : aucun carton. Lecteur d'écran :* |

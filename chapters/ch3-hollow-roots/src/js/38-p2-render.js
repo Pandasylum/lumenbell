@@ -170,6 +170,11 @@ function branchAt(t,ko){const B=S.brk||{},Q=P2.branch,H=BIG.hit;let st={k:'entie
    La matière du chef prend la lune : la nuit tombe sur le décor (voile), la masse s'assombrit (dim) ; rage 1 : quatre bras-racines montent devant la lune et s'abattent
    tour à tour, plantés ils font une cage ; rages 2 et ultime : la ramure du chef couvre la lune (en entier à l'ultime) ; la grande foudre (contre) embrase la cage, brise la
    ramure, lève la nuit. Le chef reste assis sur sa masse. Temps : P2.etreinte, P2.glands, P2.finalAt, RGT.v2. Dessin seul. */
+/* rage 1 : la brume qui donne de la profondeur à l'arche (Kevin, 22 déc. 2026 ; planche « arche, essai 2 »). Deux nappes en ellipse, plus denses en bas, sous la tête du chef :
+   fond (derrière les bras, sur la foule) et pied (devant le départ des racines). e = [x, y, rayon x, rayon y], a = opacité. */
+const BRUME_ARCHE={col:'84,112,98',fond:{e:[770,440,470,215],a:.42},pied:{e:[760,420,255,160],a:.5}};
+function brumeArche(N,k){if(k<=0)return;const [x,y,rx,ry]=N.e,c=BRUME_ARCHE.col;X.save();X.translate(x,y);X.scale(rx,ry);const g=X.createRadialGradient(0,0,0,0,0,1),a=N.a*Math.min(1,k);
+  g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(.55,'rgba('+c+','+a*.72+')');g.addColorStop(1,'rgba('+c+',0)');X.fillStyle=g;X.fillRect(-1,-1,2,2);X.restore()}
 const ETR=P2.etreinte,GLD=P2.glands,V2=RGT.v2,SHQ=[VX+82,VY-76],ei3=u=>{u=clp(u,0,1);return u*u*u};
 const TG2=mkTangle(221,[],{depth:2,dur:.34,wig:.32,kidL:100,
   arcs:[[[640,210],[560,40],[700,30],22,0,.7],[[680,190],[720,20],[860,80],22,.1,.7],[[720,200],[880,150],[890,290],20,.18,.7],[[630,230],[520,170],[540,60],18,.26,.6],[[700,190],[640,90],[600,150],14,.3,.5],[[700,190],[800,80],[760,30],14,.36,.5]]});
@@ -194,11 +199,11 @@ function rageUnder(t){const R=rageOf2(t);if(!R)return;RG.veil(X,R.vk);
 /* un bras-racine en volume (rubanV, 26-fx.js) : part de la masse, passe devant la lune et s'abat au sol ; la fissure de sève avance vers la pointe ; plantée, trois doigts soulèvent la terre ; fall : brisée en deux, bois clair à la cassure */
 /* devant la masse, avant le Veilleur : la nuit sur le chef, la cage de bras de la rage 1 */
 function rageMid2(t){const R=rageOf2(t);if(!R)return;RG.dim(X,R.vk);if(R.kind!=='r1')return;
-  const E=R.ser.th.filter(x=>x.k==='etr'),v=R.cv==null?-1:t-R.cv;X.save();X.globalAlpha*=R.fade;
+  const E=R.ser.th.filter(x=>x.k==='etr'),v=R.cv==null?-1:t-R.cv;brumeArche(BRUME_ARCHE.fond,R.vk);X.save();X.globalAlpha*=R.fade;
   E.forEach((th,i)=>{const a=ETR.arch[i%ETR.arch.length],ti=th.ti,g=E3(clp((t-(ti-ETR.grow[0]))/(ETR.grow[0]-ETR.grow[1]),0,1)),sl=clp((t-(ti-ETR.grow[1]))/ETR.grow[1],0,1),
     uu=t<ti-ETR.grow[0]?0:t<ti-ETR.grow[1]?.12+.6*g:.72+.28*ei3(sl),sap=t<ti?.5+.5*bump(t,ti-.7,ti-.35,ti):.35*(.6+.4*beat(t)),
     burn=v<.3?0:RGc((v-.3-i*.08)/.45,0,1)*(1-RGp(v,BIG.hit+.4,BIG.hit+.9));
-    armQ(X,a,i,uu,R.hit!=null&&t>=R.hit?0:sap,burn,R.hit!=null&&t>R.hit?t-R.hit-i*.05:0,t)});X.restore()}
+    armQ(X,a,i,uu,R.hit!=null&&t>=R.hit?0:sap,burn,R.hit!=null&&t>R.hit?t-R.hit-i*.05:0,t)});X.restore();brumeArche(BRUME_ARCHE.pied,R.vk*R.fade)}
 /* Double Ramure : la ronce-fouet part de la masse et claque sur le bouclier, tour à tour haut et bas (planche c3-rages, whipQ) */
 function whipU(th,t){const U=P2.ultWhip,ti=th.ti,q=RGp(t,ti-U.win[0],ti)*(1-RGp(t,ti+U.win[1],ti+U.win[2]));if(q<=0)return;const i=th.ser.th.filter(x=>x.k==='fouet').indexOf(th),s=U.from,
   e=[lerp(s[0],SHQ[0]+18,RGe(q)),lerp(s[1],SHQ[1]+(i%2?-16:12),RGe(q))],Q=[];

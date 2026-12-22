@@ -33,3 +33,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 22 déc. 2026 · Son : effets `hum` (voix qui fredonne) et `gust` (rafale contrée) dans `84-sfx.js`. Décision `docs/decisions/2026-12-22-controle-sons.md`.
 - 22 déc. 2026 · Menu : la bête réduite à son ombre, `OMB` dans `61-menu-scene.js`. Décision `docs/decisions/2026-12-22-menus-boss-ombre.md`.
 - 22 déc. 2026 · Sorts lisibles : `roseRend` (`20-p1-logic.js`) décale la suite d'une rose touchée (`ti0` = temps d'origine, `pause` = bras levé jusque-là) ; test `tests/ch3-rose.js`. Décision `docs/decisions/2026-12-22-c3-sorts-lisibles.md`.
+
+## 22 déc. 2026 · Brume au pied de l’arche de branches
+`BRUME_ARCHE` (`38-p2-render.js`, rage 1 de la P2) : profondeur sous l’arche, rien sur la tête du chef. Décision `docs/decisions/2026-12-22-accessibilite.md`.

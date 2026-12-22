@@ -47,33 +47,36 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 41 | Not available in the trial | Indisponible dans l'épreuve |
 | 42 | Enable visual help | Activer l'aide visuelle |
 | 43 | `S.label[0]` | `S.label[1]` |
-| 44 | `op[i][1]` | `op[i][2]` |
-| 45 | Settings | Réglages |
-| 46 | Close | Fermer |
-| 47 | Block | Bloquer |
-| 48 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
-| 49 | Dodge | Esquiver |
-| 50 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
-| 51 | Hold | Tenir |
-| 52 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
-| 53 | Release | Relâcher |
-| 54 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
-| 55 | Stand still | Rester en place |
-| 56 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
-| 57 | Watch the animation | Voir l’animation |
-| 58 | `o.en` | `o.fr` |
-| 59 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 60 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
-| 61 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 62 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 63 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
-| 64 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
-| 65 | Action | Action |
-| 66 | Pause | Pause |
-| 67 | Retry | Réessayer |
-| 68 | Space | Espace |
-| 69 | Shift | Maj |
-| 70 | Keys | Touches |
-| 71 | Default | Par défaut |
-| 72 | `S.label[0]` | `S.label[1]` |
-| 73 | `o[1]` | `o[2]` |
+| 44 | `S.label[0]` | `S.label[1]` |
+| 45 | Accessibility | Accessibilité |
+| 46 | `S.label[0]` | `S.label[1]` |
+| 47 | `op[i][1]` | `op[i][2]` |
+| 48 | Settings | Réglages |
+| 49 | Close | Fermer |
+| 50 | Block | Bloquer |
+| 51 | One press, at the exact instant: the blow stops dead. | Un seul appui, à l'instant juste : le coup s'arrête net. |
+| 52 | Dodge | Esquiver |
+| 53 | One press, at the exact instant: you slip out of its path. | Un seul appui, à l'instant juste : tu glisses hors de sa trajectoire. |
+| 54 | Hold | Tenir |
+| 55 | Keep pressing: your block holds, a dome wraps around you. | Maintiens l'appui : ton blocage tient, un dôme t'enveloppe. |
+| 56 | Release | Relâcher |
+| 57 | Hold the press, then let go at the moment of contact: the blow is thrown back. | Maintiens l'appui, puis relâche au moment du contact : le coup est repoussé. |
+| 58 | Stand still | Rester en place |
+| 59 | Sometimes dodging is a misjudgment: know when to stand still. | Parfois, l'esquive est une erreur de jugement : sache rester en place. |
+| 60 | Watch the animation | Voir l’animation |
+| 61 | `o.en` | `o.fr` |
+| 62 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 63 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 64 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 65 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 66 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
+| 67 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
+| 68 | Action | Action |
+| 69 | Pause | Pause |
+| 70 | Retry | Réessayer |
+| 71 | Space | Espace |
+| 72 | Shift | Maj |
+| 73 | Keys | Touches |
+| 74 | Default | Par défaut |
+| 75 | `S.label[0]` | `S.label[1]` |
+| 76 | `o[1]` | `o[2]` |

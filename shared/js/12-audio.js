@@ -4,7 +4,7 @@
    Teinte par chapitre (fonte des bruitages dans l'ambiance, tools/son/fonte/) : LB.setup({audio:{teinte:{grave:[Hz,dB],aigu:[Hz,dB],lp:Hz}}}) ; le bus sfx passe alors par
    étagère basse → étagère haute → passe-bas → compresseur doux (TEINTE_COMP) avant le master. Sans teinte (hub) : sfx → master, comme avant. La musique n'y passe jamais.
    Réglages Son / Musique (niveaux 0-100, lb-sndv, lb-musv ; lb-snd, lb-mus = 0 ou 1) lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
-   Arrière-plan (onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
+   Arrière-plan (fenêtre plus active, onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
    Fichiers son : window.LB_SND = {nom: mp3 en base64}, écrit par build/build_chapter.py (absent des sources et des copies de test) ; LB.audio.add(nom, base64 | ArrayBuffer) en ajoute.
    Décodés une seule fois, au premier geste (ou à l'ajout s'il a déjà eu lieu) ; cache vidé si le contexte est recréé. Voir shared/NOTES.md (LB.audio.play).
    Groupes de sons (LB.audio.group / common / scene / preload) : une scène ne décode que ses groupes + le groupe commun + les sons sans groupe ; les autres sont libérés
@@ -64,7 +64,7 @@ LB.audio=(()=>{
     const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
-      if(bg&&!document.hidden)bg=false; /* garde-fou : l'arrière-plan ne peut pas durer quand la page est visible (un événement de retour perdu bloquerait le son) */
+      if(bg&&!document.hidden&&document.hasFocus())bg=false; /* garde-fou : l'arrière-plan ne peut pas durer quand la page est visible et active (un événement de retour perdu bloquerait le son) */
       if(ctx&&ctx.state==='closed'){ctx=null;bufs.clear()}
       if(!ctx){
         const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
@@ -151,13 +151,14 @@ LB.audio=(()=>{
   try{const L=window.LB_SND;if(L)for(const n in L)raw.set(n,L[n])}catch(e){}
   /* le navigateur n'autorise le son qu'après un vrai geste : on crée / relance le contexte à chacun d'eux tant qu'il ne tourne pas, et on joue un son muet pour l'amorcer */
   function unlock(){
+    if(!document.hidden)bg=false; /* un vrai geste : la page est bien active */
     ensure();gest=true;decodeAll();
     try{if(ctx&&ctx.state==='running'&&!ctx.__u){ctx.__u=1;const b=ctx.createBuffer(1,1,22050),n=ctx.createBufferSource();n.buffer=b;n.connect(ctx.destination);n.start(0)}}catch(e){}
   }
   ['click','pointerup','mousedown','touchend','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(!ctx||ctx.state!=='running'||!ctx.__u)unlock()},true));
   document.addEventListener('visibilitychange',()=>background(document.hidden));
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
-  window.addEventListener('blur',()=>{if(document.hidden)background(true)});window.addEventListener('focus',()=>{if(!document.hidden)background(false)});
+  window.addEventListener('blur',()=>{if(document.hidden||!LB.access.get('bg'))background(true)});window.addEventListener('focus',()=>background(document.hidden)); /* fenêtre plus active : son coupé (Kevin, 22 déc. 2026) */
   Object.assign(A,{
     ensure,background,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
