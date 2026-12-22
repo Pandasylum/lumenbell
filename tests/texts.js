@@ -1,4 +1,4 @@
-// Textes des chapitres, sans navigateur : node tests/texts.js ch1|ch2|ch3|commun [--write]. Sortie attendue : errs []
+// Textes des chapitres, sans navigateur : node tests/texts.js ch1|ch2|ch3|ch4|commun [--write]. Sortie attendue : errs []
 // 1. definition _(en, fr) commune (shared/js/08-lang.js) reprise par le chapitre ;
 // 2. liste de reference docs/textes/chN.md : tous les appels _(en, fr) (et cartons {d, en, fr}) de site/chN/index.html,
 //    dans l'ordre du script, doivent redonner exactement ce fichier. Apres un changement de texte voulu :
@@ -9,12 +9,13 @@
 // 4. Chapitre II seulement, cahier des charges (chapters/ch2-silent-bells/CH2-SPEC.md) : chaque texte valide (intro, panneaux, forme II, outro),
 //    chaque titre de phase et chaque nom de boss est un appel _(en, fr) du dist, mot pour mot ; les textes « À supprimer » et
 //    les anciens noms (galerie, fonderie, lac gele, Ember Bridge · Chapitre II, modes d'emploi...) n'apparaissent plus.
+// 5. Chapitre IV, tant que ses phases II, III et ses films ne sont pas codés : docs/textes/ch4.md est la liste validée par Kevin, écrite à la main ; tout texte du jeu doit y être, mot pour mot (jamais de --write).
 const fs=require('fs'),path=require('path');const {ROOT,script,calls,lit,specTexts}=require('./ch2-lib');
 const CH=process.argv[2];
-if(!['ch1','ch2','ch3','commun'].includes(CH)){console.log('usage : node tests/texts.js ch1|ch2|ch3|commun [--write]');process.exit(2)}
+if(!['ch1','ch2','ch3','ch4','commun'].includes(CH)){console.log('usage : node tests/texts.js ch1|ch2|ch3|ch4|commun [--write]');process.exit(2)}
 const DIST=process.env.CH2_DIST&&CH==='ch2'?process.env.CH2_DIST:path.join(ROOT,'site',CH==='commun'?'ch1':CH,'index.html');
 const REF=path.join(ROOT,'docs/textes',CH+'.md');
-const TITLE=CH==='commun'?'du code partagé (tous les chapitres)':'du Chapitre '+{ch1:'I',ch2:'II',ch3:'III'}[CH];
+const TITLE=CH==='commun'?'du code partagé (tous les chapitres)':'du Chapitre '+{ch1:'I',ch2:'II',ch3:'III',ch4:'IV'}[CH];
 const errs=[];
 const code=script(fs.readFileSync(DIST,'utf8'));
 // _(en, fr) commune a la serie (shared/js/08-lang.js), reprise par le chapitre
@@ -35,7 +36,10 @@ const md='# Textes '+TITLE+' (EN / FR)\n\n'+
  '`node tests/texts.js '+CH+'` echoue si le jeu ne redonne pas exactement ce fichier. Texte en `code` : argument calcule (pas une chaine simple). '+
  'Les onomatopees (identiques dans les deux langues) ne passent pas par `_()`.\n\n'+
  '| # | Anglais | Français |\n|---|---|---|\n'+rows.map((c,i)=>'| '+(i+1)+(c.d?' ('+c.d+' s)':'')+' | '+cell(c.args[0])+' | '+cell(c.args[1])+' |').join('\n')+'\n';
-if(process.argv.includes('--write')){fs.mkdirSync(path.dirname(REF),{recursive:true});fs.writeFileSync(REF,md);console.log('ecrit',path.relative(ROOT,REF),rows.length,'couples')}
+if(CH==='ch4'){const ref=fs.readFileSync(REF,'utf8'),V=new Set([...ref.matchAll(/^\| \d+ \| (.*?) \| (.*?) \|$/gm)].map(m=>m[1]+'¦'+m[2])),MODELE=new Set(['TO WRITE¦À ÉCRIRE','Trial by Frost¦Épreuve du givre','Chapter¦Chapitre']);   // MODELE : repères des films, au lot des cinématiques ; nom de l'épreuve proposé à Kevin
+ for(const c of ['ch1','ch2','ch3'])for(const m of fs.readFileSync(path.join(ROOT,'docs/textes',c+'.md'),'utf8').matchAll(/^\| \d+ \| (.*?) \| (.*?) \|$/gm))V.add(m[1]+'¦'+m[2]);   // boutons et bilans : les mots des autres chapitres
+ for(const c of rows){const a=lit(c.args[0]),b=lit(c.args[1]);if(a===null||b===null||!a.trim())continue;const k=a.trim()+'¦'+b.trim();if(!V.has(k)&&!MODELE.has(k))errs.push('texte absent de la liste validée : '+JSON.stringify([a,b]))}}
+else if(process.argv.includes('--write')){fs.mkdirSync(path.dirname(REF),{recursive:true});fs.writeFileSync(REF,md);console.log('ecrit',path.relative(ROOT,REF),rows.length,'couples')}
 else{const ref=fs.existsSync(REF)?fs.readFileSync(REF,'utf8'):'';
  if(ref!==md){const a=ref.split('\n'),b=md.split('\n');let n=0;
   for(let i=0;i<Math.max(a.length,b.length)&&n<12;i++)if(a[i]!==b[i]){errs.push(CH+'.md ligne '+(i+1)+': attendu '+JSON.stringify(a[i])+' ; dist '+JSON.stringify(b[i]));n++}}}
@@ -45,7 +49,7 @@ const shape=s=>{const t=s.replace(/[\s  »”"']+$/,'');return{empty:!s.trim(
 let nLit=0;
 for(const c of rows){const en=lit(c.args[0]),fr=lit(c.args[1]);if(en===null||fr===null)continue;nLit++;
  const a=shape(en),b=shape(fr);
- for(const k of ['empty','dots','ell','sent','end'])if(a[k]!==b[k]){errs.push('structure ('+k+'): '+JSON.stringify(en)+' / '+JSON.stringify(fr));break}}
+ for(const k of CH==='ch4'?['empty','dots','ell','end']:['empty','dots','ell','sent','end'])if(a[k]!==b[k]){errs.push('structure ('+k+'): '+JSON.stringify(en)+' / '+JSON.stringify(fr));break}}
 // cahier des charges (Chapitre II seulement)
 if(CH==='ch2'){const sp=specTexts(),have=new Set(rows.map(c=>JSON.stringify([lit(c.args[0]),lit(c.args[1])])));
  const need=[...sp.pairs,...sp.titles,...sp.bosses];

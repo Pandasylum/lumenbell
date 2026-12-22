@@ -43,5 +43,7 @@ C = {
  'braises':(852107,1.0,1.15),'corne-c1':(539956,0,1.3),'fredonne':(368817,0,2.6),'tintement-c1':(353233,.12,1.5),'souffle-c1':(244926,.33,1.25),
  'verre-brise-c23':(221528,.32,.65),'matin':(632039,2.0,7.0),'foret-vent':(606960,2.0,7.0),'vent-froid':(454365,2.0,7.0),'ambiance-p2':(344975,0,24.0),
  'bourdon-c2':(396293,3.0,4.0),'ambiance-c2-voix':(331892,2.0,12.0),'ambiance-c2-ancien':(851577,2.0,12.0),'ambiance-c2-phare':(616222,2.0,12.0),
+ 'givre-court-c4':(377484,.5,1.3),'glace-lance-c4':(264420,3.75,.6),'glace-dresse-c4':(723875,.8,1.6),'neige-roule-c4':(751706,0,1.6),'pas-neige-c4':(384424,0,.4),
+ 'pages-c4':(533743,4.75,1.4),'souffle-givre-c4':(569109,.5,1.9),'dalle-c4':(567249,0,2.0),'porte-pierre-c4':(352829,.2,4.0),'ambiance-c4-p1':(546871,3.75,24.0),
  'hub:bouton':704935,'hub:cloche':(554655,.49),'hub:souffle':349698,'hub:vent':438886,
 }

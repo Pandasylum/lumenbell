@@ -8,7 +8,7 @@ Sortie : site/index.html (hub), site/ch1/index.html, site/ch2/index.html (+ site
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
-import hashlib, re, sys, zipfile
+import hashlib, os, re, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,7 +20,7 @@ SRC = SITE / "src"
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
-CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots")]
+CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound")]
 
 def hub_source():
     out, own = [], set()
@@ -45,6 +45,9 @@ _lt = re.search(r"lantern:\{idle:'(#[0-9a-fA-F]{6})'", (ROOT / "shared/js/20-wat
 s = s.replace("__LANTERN_RGB__", ",".join(str(int(_lt[i:i + 2], 16)) for i in (1, 3, 5))).replace("__LANTERN__", _lt)
 assert "__LANTERN" not in s
 s = s.replace("<style>\n", "<style>\n" + (ROOT / "build/fonts.css").read_text(encoding="utf-8") + "\n", 1)
+if os.environ.get("LB_ESSAI") == "1":  # APK d'essai : tours des chapitres en chantier ouvertes ; jamais commite, jamais publie
+    assert s.count("const HUB_ESSAI=false;") == 1
+    s = s.replace("const HUB_ESSAI=false;", "const HUB_ESSAI=true;")
 low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)

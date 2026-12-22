@@ -60,7 +60,14 @@ L.update({'grondement-c1':('metal rumble','one'),'souffle-c1':('fire whoosh','on
  'bourdon-c2':('singing wine glass','loop'),'ambiance-c2-voix':('wind whistling door','loop'),'ambiance-c2-ancien':('sailboat cabin','loop'),'ambiance-c2-phare':('storm sea','loop'),
  'foret-vent':('forest wind','fond'),'vent-froid':('cold wind','fond'),'matin':('dawn chorus','fond')})
 # sons nés après la PR 407 (pas d'ancien fichier Earshot) : l'ancien d'un son voisin donne le volume de référence
-REF = {'chaine-arme':'chaine-c1','chaine-lance':'grand-elan','embrasement':'feu-jet','pas-colosse':'coup-sourd','ailes':'grand-elan','roche-arrache':'chute-bloc',
+REF = {'givre-court-c4':'glace','glace-lance-c4':'lancer','glace-dresse-c4':'glace','neige-roule-c4':'glace','pas-neige-c4':'pas','pages-c4':'glace','souffle-givre-c4':'feu-annonce',
+ 'dalle-c4':'chute-bloc','porte-pierre-c4':'grondement','ambiance-c4-p1':'ambiance-p1',
+ 'chaine-arme':'chaine-c1','chaine-lance':'grand-elan','embrasement':'feu-jet','pas-colosse':'coup-sourd','ailes':'grand-elan','roche-arrache':'chute-bloc',
  'grondement-c1':'grondement','souffle-c1':'feu-annonce','tintement-c1':'cloche','corne-c1':'corne-brume','verre-brise-c23':'verre-brise','souche-craque-c3':'souche-craque','fredonne':'murmure',
  'bourdon-c2':'ambiance-p1','ambiance-c2-voix':'ambiance-p1','ambiance-c2-ancien':'ambiance-p1','ambiance-c2-phare':'ambiance-p1'}
+# 22 déc. (Chapitre IV, phase I) : givre, neige, pages et pierre
+L.update({'givre-court-c4':('ice cracking|frozen lake crack','one'),'glace-lance-c4':('icicle|ice swish','one'),'glace-dresse-c4':('ice breaking|ice block','one'),
+ 'neige-roule-c4':('snow sliding|snow crunch','one'),'pas-neige-c4':('footstep snow','one'),'pages-c4':('flipping pages|paper flutter','one'),
+ 'souffle-givre-c4':('cold wind gust|wind gust short','one'),'dalle-c4':('stone collapse|rocks falling','one'),'porte-pierre-c4':('stone door|stone sliding','one'),
+ 'ambiance-c4-p1':('winter wind|snow storm wind','loop')})
 HUB = {'bouton':('wood tap|wood click','one'),'cloche':('church bell','one'),'souffle':('breath whoosh','one'),'vent':('wind','loop')}

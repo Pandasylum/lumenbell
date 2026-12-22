@@ -1,9 +1,9 @@
-// Pause figée (LB.still) : node tests/pause-still.js [ch1|ch2|ch3|all]
+// Pause figée (LB.still) : node tests/pause-still.js [ch1|ch2|ch3|ch4|all]
 // Pour chaque chapitre : un combat en cours, P (pause) → après 1 s, la scène n'est plus redessinée (0 dessin du canevas principal sur 2 s) ;
 // Reprendre → le dessin repart ; une pause + redimensionnement → le canevas est redessiné (non vide). Sortie attendue : OK partout, errs [].
 const path=require('path');const launch=require('./launch');
-const w=process.argv[2]||'all',list=w==='all'?['ch1','ch2','ch3']:[w];
-const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'2'}};
+const w=process.argv[2]||'all',list=w==='all'?['ch1','ch2','ch3','ch4']:[w];
+const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'2'},ch4:{}};
 (async()=>{const b=await launch();let bad=0;
 for(const id of list){
   const ctx=await b.newContext({viewport:{width:1100,height:760}}),pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));

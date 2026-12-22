@@ -19,15 +19,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 SND = os.path.join(ROOT, 'shared', 'sounds')
 CH = {'ch1': ('ch1-ember-bridge', '04-sfx.js', 1.0, 'musique-c1-p1', .6),
       'ch2': ('ch2-silent-bells', '04-sfx.js', .675, 'musique-c2-p1', .7),
-      'ch3': ('ch3-hollow-roots', '84-sfx.js', .675, 'musique-c3-p1', .7)}
+      'ch3': ('ch3-hollow-roots', '84-sfx.js', .675, 'musique-c3-p1', .7),
+      'ch4': ('ch4-frostbound', '04-sfx.js', .675, 'musique-c4-p1', .6)}
 SFX_MASTER = .7
 # 21 déc. (Kevin : bruitages un peu plus forts face à la musique, « pas beaucoup ») : en jeu, le bus sfx de LB.setup est RELIEF fois le bus de CH,
 # qui reste la référence de calage des fichiers (fonte.py) : relancer la fonte ne défait pas le relief.
 RELIEF = 10 ** (1.5 / 20)
 # 22 déc. : les musiques à vrais instruments sont plus fortes que celles sur lesquelles les fichiers sont calés. REF_MUS = niveau de la musique de combat au calage
 # (fonte.py vise toujours ce niveau : aucun fichier à refaire) ; le bus sfx de chaque chapitre rattrape l'écart en plus du RELIEF (relief(ch)).
-REF_MUS = {'ch1': -25.6, 'ch2': -24.6, 'ch3': -26.6}
-HAUSSE = {'ch1': 2.7, 'ch2': 3.3, 'ch3': 2.7}  # dB
+REF_MUS = {'ch1': -25.6, 'ch2': -24.6, 'ch3': -26.6, 'ch4': -26.6}
+HAUSSE = {'ch1': 2.7, 'ch2': 3.3, 'ch3': 2.7, 'ch4': 2.5}  # dB
 
 
 def relief(ch):
@@ -43,6 +44,9 @@ def usages(ch):
     if ch == 'ch1':
         for m in re.finditer(r"'([a-z0-9-]+)':\{v:([.\d]+)", src):
             out.setdefault(m.group(1), []).append(('SFX', float(m.group(2))))
+    elif ch == 'ch4':
+        for m in re.finditer(r"([A-Za-z0-9]+):\['([a-z0-9-]+)',([.\d]+)", src):
+            out.setdefault(m.group(2), []).append((m.group(1), float(m.group(3))))
     else:
         for m in re.finditer(r"([A-Za-z0-9]+|'fx:[a-z]+'):\[((?:\[[^\]]*\],?)+)\]", src):
             for c in re.finditer(r"\['([a-z0-9-]+)',([.\d]+)", m.group(2)):

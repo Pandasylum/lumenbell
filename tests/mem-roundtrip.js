@@ -1,10 +1,10 @@
-// Allers-retours rapides (sûreté de LB.mem) : node tests/mem-roundtrip.js [ch1|ch2|ch3|all]
+// Allers-retours rapides (sûreté de LB.mem) : node tests/mem-roundtrip.js [ch1|ch2|ch3|ch4|all]
 // Enchaîne vite menu, difficulté, choix de phase, cinématique passée, « Commencer », appuis, Réessayer, pause, retour au menu, en boucle,
 // sur site/chN/index.html. Après chaque phase lancée, vérifie que le canevas du jeu n'est pas vide (un calque libéré mais non reconstruit
 // donnerait un aplat) et relève toute erreur de page. Code de retour 1 au moindre aplat ou à la moindre erreur.
 const path=require('path');const launch=require('./launch');
-const which=process.argv[2]||'all',list=which==='all'?['ch1','ch2','ch3']:[which];
-const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'}};
+const which=process.argv[2]||'all',list=which==='all'?['ch1','ch2','ch3','ch4']:[which];
+const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'},ch4:{'lb-ch4-unl':'3'}};
 const ROUNDS=+process.env.ROUNDS||2;   // 2 rondes en CI ; ROUNDS=10 pour chercher un défaut rare
 const seed=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 (async()=>{const b=await launch();let bad=0;

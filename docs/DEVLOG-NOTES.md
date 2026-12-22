@@ -376,6 +376,9 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre III : la racine du chef arrache la terre en sortant, les lucioles du cerf s'envolent une à une, et la bougie éclaire le visage des villageois dans la nuit.
 
 - Chapitre V (écrit, pas encore jouable) : au pied d’une tour de cendre, un vieil homme et un géant se protègent l’un l’autre.
+- Chapitre IV, le menu : un aileron glisse devant une lune immense, le reste se perd dans la brume, et quelque chose vous regarde.
+- Chapitre IV, phase I : le Veilleur traverse une terrasse gelée sans jamais s'arrêter. Les Frères de givre lui barrent la route, la dalle cède sous ses pas, et chaque lanterne brisée le rapproche de la porte.
+- Chapitre IV, phase I : un Frère battu tombe à genoux, tête basse, devant les morceaux de sa lanterne.
 - Une manette branchée marche d’office : A pour agir, Start pour la pause, la croix pour les menus.
 - Le son se coupe quand on passe à une autre fenêtre.
 - Réglages, Accessibilité : secousses, éclairs réduits, tenir en deux appuis, mode daltonien. La lanterne fume quand un appui est refusé.

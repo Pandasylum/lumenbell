@@ -17,7 +17,7 @@ Jeu canvas HTML5, combats de boss. Ne lis rien d'office : les fichiers nommés p
 ## Tests (plafond : un test ou un build par résultat ; détail CI : `docs/PROMPTS.md`)
 - Doc (.md seuls), `tools/` : aucun test, la CI les ignore. Visuel : vérif à l'œil + `tests/da-static.js`.
 - Texte : `node tests/texts.js ch1|ch2|ch3|commun` (`--write` régénère `docs/textes/chN.md`) et `tests/announce.js`.
-- Logique : C1, C2 `tests/smoke.js ch1|ch2` ; C3 `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js` (smoke ne connaît pas le C3) ; + un test ciblé.
+- Logique : C1, C2 `tests/smoke.js ch1|ch2` ; C3 `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js` (smoke ne connaît pas le C3) ; C4 `tests/ch4-p1.js` ; + un test ciblé.
 - `shared/` : les chapitres touchés + `tests/keys.js` + `tests/audio.js` (après `build/build_test.py`) ; PV, rages : `tests/boss-diff-static.js`.
 - Tests lourds (`visual-shots`, `*-bot`, `trial*`) : seulement si le changement touche ce qu'ils vérifient, raison nommée ; plus d'un = accord de Kevin avec coût estimé.
 - CI (`tests.yml`) : `tests/plan.js` est la seule liste de ce qui se lance et quand ; un chapitre ou un test modifié lance ses groupes, `shared/`, `build/` et les aides de test lancent tout, C3 compris. Nouveau test ou chapitre : une ligne dans ce fichier (`--verif` échoue sinon). Groupe entier en local : `node tests/plan.js --lance "Menus"`.
@@ -34,6 +34,7 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | C1 | `chapters/ch1-ember-bridge/CLAUDE.md` | `shared/js/18-boss-diff.js`, `21-decor-kit.js` | smoke ch1 |
 | C2 | `chapters/ch2-silent-bells/CLAUDE.md` (+ `CH2-SPEC.md` si sorts) | `RHY`, `shared/js/22-da-kit.js` | smoke ch2 |
 | C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | `06-tables.js`, `12-da.js`, `13-decor.js` | `ch3-p1/p2/p3.js` |
+| C4 | `chapters/ch4-frostbound/CLAUDE.md` | `08-matieres.js` (`K4`), `09-givre.js` (`G4`) | `ch4-p1.js`, `texts.js ch4` |
 | Nouveau chapitre, ajout | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `tools/nouveau_chapitre.py` (modèle), `shared/` | `squelette.js` + smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, la planche du lot | `shared/js/22-da-kit.js`, `23-fx-kit.js` | `da-static.js` |
 | Texte à l'écran | grep `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()`, `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |

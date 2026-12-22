@@ -1,0 +1,8 @@
+# Chapitre IV · sons
+
+- Liste : `chapter.json`. Bruitages : table `SFX` de `src/js/04-sfx.js`. Instants des sorts : `BRUIT` (`21-p1-tables.js`). Musiques : `src/js/64-music.js`.
+- Enregistrements seulement (CC0 ou domaine public), jamais de son fabriqué, aucune réverbération, sous la musique. Un son commence et finit avec son image.
+- Musiques : menu et phase I du chapitre (tour de 38,4 s). Films, phases II et III : prêtées par le Chapitre I ; celles du chapitre attendent dans `tools/son/ch4/jeu/`.
+- Phase I, enregistrements neufs (sources dans `tools/son/cc0/credits.json`) : `givre-court-c4` sillon, `glace-dresse-c4` mur, `glace-lance-c4` lance qui se brise, `neige-roule-c4` boule et déferlante, `pages-c4` pages, `souffle-givre-c4` souffle commun, `dalle-c4` dalle qui cède, `porte-pierre-c4` porte, `pas-neige-c4` pas, `ambiance-c4-p1` vent.
+- Repris de la série : murmure et colère des Frères, lanterne brisée, chaîne, élan, charge, chute.
+- Niveaux : `tools/son/fonte/` connaît le chapitre (`releve.py`, `ch4`) ; bus et teinte dans `02-core.js`.
