@@ -18,3 +18,5 @@
 - Menu fermé pendant un film revu (`revoir`, `96-loop`) : de 26 à 58 images par seconde sur le serveur.
 - 22 déc. 2026 · Phase I : le saut chargé n'a plus de vortex, `chargeP1` appelle `LB.fx.neigeSaut` (derrière puis devant le Veilleur). Décision `docs/decisions/2026-12-22-saut-charge.md`.
 - 22 déc. 2026 · Hauts faits : `4-glisse` (`tombeDans`), `4-bond` (`relacheP1`), `4-douze` (contre de la ronde), `4-copie` (naissance du Grand Blanc), `4-mordu` (aucun coup pris au Grand Blanc, `G.recu`) ; ratés déclarés par `LB.feats.spoil('feinte')` et `spoil('souvenir')`. Les tests ch4-p1, p2 et p3 les vérifient.
+
+- 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).

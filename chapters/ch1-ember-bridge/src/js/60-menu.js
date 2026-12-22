@@ -1,6 +1,6 @@
 /* ---------- navigation entre phases ---------- */
 const CARD1={get eye(){return _('Phase I · The Bridge','Phase I · Le pont')},get title(){return _('The last watch.','La dernière veille.')},
-  get desc(){return _("The Colossus has reached the bridge. Behind the Watcher lies nothing but the road to the valleys. A single rule: not one step back.","Le Colosse a atteint le pont. Derrière le Veilleur, il n'y a plus que la route des vallées. Une seule règle : ne pas reculer d'un pas.")},
+  get desc(){return _("The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back.","Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas.")},
   get go(){return _('Start','Commencer')}};
 function goPhase(n){
   pendingLore=false; // une carte de lore laissée ouverte ne doit pas avaler le bouton « Commencer » suivant
@@ -35,7 +35,7 @@ function resetRetryLabel(){abandonT=0;clearTimeout(abandonTm);try{$('retryBtn').
 function abandonRun(){
   if(abandonT){resetRetryLabel();restartRun();return}
   abandonT=1;$('retryBtn').textContent=_('Give up?','Abandonner ?');
-  say(_('Press Retry again to give up the run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la run et repartir de la phase I.'));
+  say(_('Press Retry again to give up the run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I.'));
   abandonTm=setTimeout(resetRetryLabel,3000);
 }
 /* Réessayer : relance la phase en cours, sans carte ni lore. */

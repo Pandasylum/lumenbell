@@ -6,7 +6,7 @@ const PH1={eye:()=>_('Phase I','Phase I'),boss:()=>_('The Lost','Les Égarés'),
   dead:()=>_("In this forest, no sound carries far. The Watcher's last sounds fade among the trees, just like those of the lost ones before him.","Dans cette forêt, aucun son ne porte bien loin. Les derniers sons du Veilleur se perdent parmi les arbres, comme ceux des égarés avant lui.")};
 /* Phase II · La Ramure : titres provisoires (à confirmer par le projet Lore, comme « The Boughs » de la liste à signaler) ; textes de cartes validés par Kevin le 8 déc. */
 const PH2={eye:()=>_('Phase II','Phase II'),boss:()=>_('The Boughs','La Ramure'),
-  desc:()=>_("The village chief appears between the trees, his staff in hand. The lost ones gather around him. Now, they follow the chief.","Le chef du village apparaît entre les arbres, son bâton à la main. Les égarés se rassemblent autour de lui. Maintenant, ils suivent le chef."),
+  desc:()=>_("The village chief steps out of the shadow of the trees, his staff in hand. One by one, the lost ones gather around him, as around a last landmark.","Le chef du village sort de l'ombre des arbres, son bâton à la main. Un à un, les égarés se pressent autour de lui, comme autour d'un dernier repère."),
   end:()=>_("Beneath the Watcher's feet, the roots begin to move. After the chief falls, a dull sound echoes from the depths below.","Sous les pieds du Veilleur, les racines bougent. Après la chute du chef, un bruit sourd résonne sous les profondeurs."),
   dead:()=>_("The Boughs close around the Watcher. They keep his last sound, just as they keep the sound of every lost one.","La Ramure se referme sur le Veilleur. Elle garde son dernier son, comme elle garde celui de chaque égaré.")};
 /* Phase III · Le Bois-Sourd : titres provisoires (à confirmer par le projet Lore, liste « à signaler » : Bois-Sourd / Deafwood) ; textes de cartes validés par Kevin le 8 déc. */
@@ -47,7 +47,7 @@ function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cle
 function introCard(){S.mode='card';S.introCard=true;showCard({eye:PHN().eye(),title:PHN().boss(),desc:PHN().desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
 function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
-function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
+function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one death sends you back to Phase I.','Épreuve : une mort te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
   if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à chaque défaite sans aide (Facile, Normal), proposer l'aide visuelle */
   showCard(o)}
@@ -65,7 +65,7 @@ function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;if(next)phaseQuiVient(p
 function victory(){LB.menu.update();
   const t=S.runT,key=LB.key('best-'+S.key),rec=+LB.store.get(key,0)||0,isRec=!rec||t<rec;if(isRec)LB.store.set(key,String(t));
   showCard({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:_('Chapter III · Hollow Roots','Chapitre III · Hollow Roots'),
-    table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),fmt(isRec?t:rec),true]],
+    table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),fmt(isRec?t:rec),true]],
     desc:isRec?_('New record. ','Nouveau record. '):'',go:_('Play again','Rejouer'),onGo:()=>startRun(S.key,true),onMenu:showMenu});
   lastCard=null}   /* la carte n'est pas reprise depuis le menu (pas de « Reprendre ») */
 /* fin de la phase III : l'outro du chapitre (80-cine.js), puis le menu */

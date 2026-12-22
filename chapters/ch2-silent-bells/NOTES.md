@@ -122,3 +122,5 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 
 ## 22 déc. 2026 · Blessures des rages
 `S.ble` = instants des contres de rage 1 et 2, posés par `damageBoss` (le coup final complète). `BLC.niv()` (`25-voix-corps.js`) donne l'état 0, 1 ou 2, toujours 2 à la mort et en phase III. Pièces `basB`, `trouB`, `barB` de l'Ancien ; le poing du Phare prend `basB`. Décision `docs/decisions/2026-12-22-blessures-rages.md`.
+
+- 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
