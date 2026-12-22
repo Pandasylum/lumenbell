@@ -374,3 +374,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II : les cloches de la Sans-Fond ruissellent puis fendent l'eau, et les éclats de la Voix sont du vrai verre cassé. La petite jauge au-dessus du Veilleur a disparu.
 - Chapitre III : si on touche la rose, elle éclate et son épine en jaillit. On comprend enfin pourquoi il faut la laisser passer.
 - Chapitre III : la racine du chef arrache la terre en sortant, les lucioles du cerf s'envolent une à une, et la bougie éclaire le visage des villageois dans la nuit.
+
+- Chapitre V (écrit, pas encore jouable) : au pied d’une tour de cendre, un vieil homme et un géant se protègent l’un l’autre.
