@@ -142,7 +142,9 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
     else if(C&&F.r2&&F.r2.D.includes(b)){b.u=lerp(C.u0,F.cam+P1T.r2.suit[C.k],es((gt-C.t0)/P1T.r2.form));b.yaw=Math.max(b.yaw,es((gt-C.t0)/.95));v=1}
     else{const d=b.uT-b.u,p=Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=Math.min(1,Math.abs(d)/20)}
       if(b.yT!=null){const y=b.yT-b.y;b.y+=Math.sign(y)*Math.min(Math.abs(y),18*dt)}}
-    b.vit+=(v-b.vit)*Math.min(1,dt*6);b.c=b.c.filter(q=>gt<q.th+(q.long||0)+7)}
+    b.vit+=(v-b.vit)*Math.min(1,dt*6);
+    {const N=P1T.genou,bas=b.tc!=null&&gt>b.tc+N.apres&&b.relit<.05&&v<.3;b.gen=cl((b.gen||0)+(bas?dt/N.duree:-dt/N.leve))}   /* battu, il tombe à genoux ; il se relève si sa lanterne se rallume ou s'il doit marcher */
+    b.c=b.c.filter(q=>gt<q.th+(q.long||0)+7)}
   F.br=F.br.filter(b=>b.u>F.cam-900);F.gaps=F.gaps.filter(g=>g.u>F.cam-500);F.murs=F.murs.filter(q=>q.u>F.cam-500);F.act=F.act.filter(a=>a.rel==null||gt-a.rel<1.6);F.sec=F.sec.filter(s=>gt-s[0]<.4);
   while(F.m.length>1&&gt>=F.m[1].t0+F.m[1].d)F.m.shift();
   for(const g of F.gaps)if(!g.saute)g.th=mAt(F.m,gt)>.5?gt+(g.u+3-F.cam-HU)/V:1e9;

@@ -10,6 +10,8 @@ function etat(b,T){const F=S.f,o={yaw:b.yaw,marche:b.vit,w:0,br:b.tc==null?0:cl(
   if(b.tc!=null)o.dx=5*bell((T-b.tc-.12)/.3)*(1-2*b.yaw);
   const e=F.ent;if(e)pz=poseEntree(b,b.i,T-e.t0,o,pz,y);
   if(o.marche>.02)o.bob=Math.abs(Math.sin(T*5.2+b.i))*1.6*o.marche;
+  /* battu, il tombe à genoux et y reste ; si sa lanterne se rallume (rappel, chœur), il se relève ; jamais en marchant */
+  if(b.gen>0){o.genou=ez(b.gen);pz=mixPose(pz,POSE.genou,o.genou)}
   o.pose=pz;const X=P1D.PX(b.u-F.cam,y);
   return{o,x:X,wx:X+F.cam,uu:b.u,y:b.y,sc:b.sc||1,k:b.s*(.94+.06*P1D.S(y)/P1D.S(VY))}}
 /* l'entrée : la parole à deux, le demi-tour, la lanterne levée ; puis la main tendue du plus proche */

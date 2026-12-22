@@ -13,6 +13,7 @@ const P1T={
   breche:{w:94,avant:190,rive:10,bond:.52,retour:200,chute:{noir:[.65,.45],revient:1.2,clair:[1.55,.5]}},
   lecon:{on:{easy:true,normal:true,hard:false},dx:74,leve:1,arret:2.3,frein:.9,part:.45},
   frere:{pas:220,court:95,marge:1250},                     /* écart mini entre deux Frères, vitesse d'un Frère qui se replace, distance où le suivant est posé */
+  genou:{apres:.12,duree:.75,leve:.8},                     /* un Frère battu : il tombe à genoux après le contre ; il se relève pour un rappel ou le chœur */
   r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:2.3,normal:2,hard:1.5},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
   r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.5],['lance',6.7],9.6],[['lance',11],['gel',12.2],15.1],[['gel',17.6],['lance',18.8],21.7]]},
   ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6},   /* premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
