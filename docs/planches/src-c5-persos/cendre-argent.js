@@ -38,7 +38,7 @@ function lame(c,t,p){const A=(v,a)=>T('argent',v,a);
   /* éclats de lame : quittent le tranchant, tournent, reviennent s'y ficher */const r=rn(91);for(let i=0;i<11;i++){const s=i%2?1:-1,Y=-120-r()*270,z=2.6+r()*4.4,q=.5+.5*Math.sin(t*(.7+r()*.5)+i*1.9),d=25+q*(7+r()*13),a=t*(.3+r()*.4)*s+i;c.save();c.translate(s*d,Y-q*9);c.rotate(a);poly(c,[[-z,z*.4],[0,-z*1.5],[z*.8,z*.2],[0,z*.9]],A(.5));poly(c,[[-z,z*.4],[0,-z*1.5],[0,z*.9]],A(.97));c.restore()}
   /* filets de Lumen qui remontent de la poigne */for(let i=0;i<3;i++){const L=[];for(let j=0;j<=12;j++){const k=j/12;L.push([Math.sin(k*7-t*3.2+i*2.1)*(9+13*k)*(1-k*.35),-66-k*(150+i*38)])}K5.ligne(c,L,A(.95,.5),1.5-.3*i)}}
 function draw(c,x,y,t){const p=.5+.5*Math.sin(t*2.1),sc=.97;
-  DZ.draw(c,x,y,t,{k:1,e:7+2*p,lant:1,s:sc,ba:-1.8,e1:[150,-186],h:[104,-128],e2:[-154,-214],h2:[-196,-272],repli:.34,poignet:-.12,
+  DZ.draw(c,x,y,t,{k:1,e:7+2*p,lant:1,s:sc,ba:-1.76,e1:[146,-190],h:[122,-112],e2:[-150,-216],h2:[-212,-172],repli:.3,ecart:1,poignet:-.1,maillons:4,
     dos:c=>{lueur(c,0,-250,300,.34+.1*p);
       c.save();c.translate(168+Math.sin(t*.9)*4,-128+Math.sin(t*1.1)*3);c.scale(1.7,1.7);c.globalAlpha=.24;c.save();c.translate(8,3);c.drawImage(S,...S._b);c.restore();c.globalAlpha=.9+.1*p;c.drawImage(S,...S._b);c.restore();
       ronde(c,t,false);
