@@ -16,7 +16,7 @@ const GROUPES=[
   ...['fr','en'].flatMap(l=>['normal','hard'].map(d=>[`announce.js --ch2 --lang ${l} --diff ${d}`,'ch2']))]},
  {nom:'Chapitre III · phase I',t:[...DIF.map(d=>['ch3-p1.js '+d,'ch3']),['ch3-trial.js','ch3'],['texts.js ch3','ch3 textes']]},
  {nom:'Chapitre III · phase II',t:DIF.map(d=>['ch3-p2.js '+d,'ch3'])},
- {nom:'Chapitre III · phase III',t:[...DIF.map(d=>['ch3-p3.js '+d,'ch3']),['ch3-vortex.js','ch3']]},
+ {nom:'Chapitre III · phase III',t:[...DIF.map(d=>['ch3-p3.js '+d,'ch3']),['ch3-vortex.js','ch3'],['ch3-musique.js','ch3']]},
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
