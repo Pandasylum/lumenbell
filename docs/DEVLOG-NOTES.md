@@ -345,4 +345,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Phare Noyé est désormais bâti avec les morceaux de l'Ancien de Rouille : ses étages tournent comme une horloge et la Sans-Fond serre la tour de ses bras.
 - Quand le Phare encaisse un coup, une pièce se déboîte et un tentacule la remet en place.
 - La Sans-Fond nage au-dessus de l'épave, un bras noué autour de chaque pièce qu'elle lance.
+- Chapitre I, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par un violoncelle qui arrive au fil du combat.
+- Le coup final, la chute du Colosse et le plan large des tours ont enfin leur musique d'orchestre. Dans l'intro, la chaîne se tend, claque et retombe.
 - Chapitre II, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par une flûte qui arrive au fil du combat, sur le verre chanté et les cloches.

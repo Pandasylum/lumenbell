@@ -10,7 +10,7 @@ const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
    (à plusieurs de front, même en temps simulé, aucun gain mesuré : Chromium occupe déjà tous les cœurs). */
 const DIF=['easy','normal','hard'];
 const GROUPES=[
- {nom:'Chapitre I',t:[['smoke.js ch1','ch1'],['texts.js ch1','ch1 textes'],['fonts-offline.js','ch1 hub'],['input.js ch1','ch1'],['feats.js','ch1'],['title.js ch1','ch1']]},
+ {nom:'Chapitre I',t:[['smoke.js ch1','ch1'],['texts.js ch1','ch1 textes'],['fonts-offline.js','ch1 hub'],['input.js ch1','ch1'],['feats.js','ch1'],['title.js ch1','ch1'],['ch1-musique.js','ch1']]},
  {nom:'Chapitre II',t:[['smoke.js ch2','ch2'],['ch2-musique.js','ch2'],['texts.js ch2','ch2 textes']]},
  {nom:'Chapitre II · sorts, titre, annonces',t:[['input.js ch2','ch2'],['ch2-retouches3.js','ch2'],['ch2-p2-maquette.js','ch2'],['trial.js ch2','ch2'],['title.js ch2','ch2'],
   ...['fr','en'].flatMap(l=>['normal','hard'].map(d=>[`announce.js --ch2 --lang ${l} --diff ${d}`,'ch2']))]},
