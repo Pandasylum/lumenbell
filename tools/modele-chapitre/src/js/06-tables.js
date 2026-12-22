@@ -1,0 +1,11 @@
+/* ---------- tables du chapitre : toutes les durées (secondes) et toutes les places (unités, écran 960 × 540) ---------- */
+const HX=230,HY=432,BX=712;   /* pieds du Veilleur (comme dans toute la série), sol, boss */
+/* Par phase. serie : coups d'une série selon la difficulté ; pas : écart entre deux coups, le même dans les trois difficultés (Difficile n'accélère jamais) ;
+   annonce : le premier coup se voit venir ; tenir : rang du coup à tenir au lieu de taper (-1 : aucun) ; rages : une série par rage ; fin : le dernier assaut. */
+const COUPS={
+  1:{serie:{easy:2,normal:3,hard:3},pas:.9,annonce:1.5,tenir:-1,rages:[{n:4,pas:.8},{n:5,pas:.8}],fin:{n:5,pas:.8}},
+  2:{serie:{easy:2,normal:3,hard:4},pas:.9,annonce:1.5,tenir:1,rages:[{n:4,pas:.8},{n:5,pas:.8}],fin:{n:5,pas:.8}},
+  3:{serie:{easy:3,normal:4,hard:4},pas:.9,annonce:1.5,tenir:2,rages:[{n:5,pas:.8},{n:6,pas:.8}],fin:{n:6,pas:.8}}};
+/* vol : durée du vol d'un coup jusqu'au Veilleur ; repos : après une série réussie, ratée ; contre : [impact, fin] d'un contre simple, d'un contre de rage (foudre) */
+const TPS={entree:2.6,debut:1.2,vol:.8,repos:[1.2,.8],contre:{simple:[.55,1.1],rage:[1.5,2.7]},charge:1.05,ko:2.4,mort:1.3};
+const CHOC={touche:9,contre:12,rage:10,fin:18,baisse:40,parfait:14};   /* secousses de l'écran (unités), puis leur baisse par seconde */

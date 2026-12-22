@@ -19,10 +19,11 @@ import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARED_DIR = ROOT / "shared"
+CH_DIR = ROOT / "chapters"  # tools/nouveau_chapitre.py --essai le fait pointer ailleurs, pour construire un chapitre d'essai hors du jeu
 
 def chapters():
     """Identifiants des chapitres, decouverts par chapters/*/src/parts.txt, tries par nom (ch1-..., ch2-..., ch3-...)."""
-    return sorted(p.parent.parent.name for p in (ROOT / "chapters").glob("*/src/parts.txt"))
+    return sorted(p.parent.parent.name for p in CH_DIR.glob("*/src/parts.txt"))
 
 def _listed(base):
     """Morceaux listes dans base/parts.txt : liste de (ligne, chemin absolu)."""
@@ -129,7 +130,7 @@ def shared_parts():
 def parts(chapter=None):
     """Liste ordonnee de (chemin relatif a la racine, texte) pour un chapitre."""
     chapter = chapter or chapters()[0]
-    src_dir = ROOT / "chapters" / chapter / "src"
+    src_dir = CH_DIR / chapter / "src"
     out, own = [], set()
     for line, p in _listed(src_dir):
         if line == "@shared":

@@ -1,0 +1,121 @@
+{
+ "ch1": {
+  "code": {
+   "bande 78-cine-kit.js": 1,
+   "copie 21-decor-kit.js = shared/22-da-kit.js": 2,
+   "pièce LB.drawDome": 1,
+   "pièce LB.foudre": 1,
+   "pièce LB.impact": 1,
+   "pièce LB.nomPhase": 1,
+   "pièce LB.rageState": 1
+  },
+  "jeu": {
+   "intro calques": 38,
+   "intro légende 3": 45,
+   "intro mpx": 8,
+   "menu calques": 38,
+   "menu mpx": 3.3,
+   "outro calques": 51,
+   "outro mpx": 6.7,
+   "phase1 calques": 24,
+   "phase1 mpx": 3.6,
+   "phase2 calques": 26,
+   "phase2 chaud": 37,
+   "phase2 criard": 5.7,
+   "phase2 mpx": 3.2,
+   "phase3 calques": 22,
+   "phase3 mpx": 3.5
+  }
+ },
+ "ch2": {
+  "code": {
+   "bande 87-p3-form2-render.js": 1,
+   "copie 41-p3-outils.js = shared/26-foudre.js": 6,
+   "pièce LB.foudre": 1,
+   "pièce LB.impact": 1,
+   "réverbération 64-music.js": 1,
+   "son muet veilleur-chute": 1,
+   "synthèse 04-sfx.js": 36,
+   "synthèse 64-music.js": 7
+  },
+  "jeu": {
+   "intro calques": 21,
+   "intro mpx": 5.2,
+   "outro calques": 21,
+   "outro mpx": 4.6,
+   "phase1 traces": 1012,
+   "phase2 calques": 24,
+   "phase2 mpx": 3.2,
+   "phase3 calques": 46,
+   "phase3 mpx": 3.2,
+   "phase3 traces": 1462
+  }
+ },
+ "ch3": {
+  "code": {
+   "copie 35-chef-corps.js = shared/20-watcher.js": 1,
+   "pièce LB.nomPhase": 1,
+   "son muet scintille": 1,
+   "vortex 26-fx.js": 2,
+   "vortex 28-p1-render.js": 2,
+   "vortex 29-egares-sorts.js": 1,
+   "vortex 48-p3-fx.js": 3
+  },
+  "jeu": {
+   "intro calques": 24,
+   "intro mpx": 6,
+   "intro traces": 1076,
+   "outro calques": 36,
+   "outro mpx": 5.6,
+   "outro traces": 1060,
+   "phase1 calques": 24,
+   "phase1 mpx": 4.5,
+   "phase2 calques": 33,
+   "phase2 mpx": 5.6,
+   "phase2 traces": 1516,
+   "phase3 calques": 34,
+   "phase3 mpx": 4.9
+  }
+ },
+ "sons": {
+  "rangement": {
+   "son orphelin ancre": 1,
+   "son orphelin armement": 1,
+   "son orphelin bloquer": 1,
+   "son orphelin bois-craque": 1,
+   "son orphelin chaine": 1,
+   "son orphelin cri-touche": 1,
+   "son orphelin echo": 1,
+   "son orphelin eclabousse": 1,
+   "son orphelin elan-masse": 1,
+   "son orphelin elan-masse-c1": 1,
+   "son orphelin encaisser": 1,
+   "son orphelin esquiver": 1,
+   "son orphelin foudre": 1,
+   "son orphelin leurre": 1,
+   "son orphelin liane-claque": 1,
+   "son orphelin liane-fouet": 1,
+   "son orphelin pas-feuilles": 1,
+   "son orphelin souche-craque": 1,
+   "son orphelin toucher": 1,
+   "son orphelin verre-brise": 1
+  },
+  "fichiers": {
+   "bourdon-c2 long": 8,
+   "bourdon-c2 trop faible": 35.49,
+   "cloche-sourde-c1 long": 10.1,
+   "corne-c1 en retard": 0.18,
+   "cri-chute queue muette": 0.58,
+   "foret-vent long": 7,
+   "fusion-egares long": 5.39,
+   "grondement-c1 trop faible": 34.87,
+   "masse-dechire queue muette": 0.51,
+   "matin long": 7,
+   "souffle-c1 en retard": 0.09,
+   "tintement-c1 en retard": 0.13,
+   "vent-froid long": 7,
+   "verre-brise-c23 en retard": 0.13,
+   "voix-dernier trop fort": 94.9
+  }
+ }
+}
