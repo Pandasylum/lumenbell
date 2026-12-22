@@ -22,7 +22,7 @@ C4 : pas touché, ses entrées se préparent déjà derrière un noir court.
 - Mémoire des calques : outro du C1, 100 Mo → 77 au plus haut ; C3 phase III, 71 → 53. Pendant une carte, deux phases cohabitent : 5 à 20 Mo de plus qu'avant, 71 Mo au plus haut (C3, carte de la phase II).
 
 ## Preuve que l'image est la même
-Douze combats entiers (toutes les phases, en Difficile) rejoués par un robot, même hasard, avant et après : une image sur dix comparée, 4864 images, toutes égales. Seule différence relevée, sous l'outro du C1 : l'arène cachée par le film n'est plus dessinée ; quatre images du film lui-même comparées, égales. Entrées de phase comparées à part : égales au C1 et au C3 ; au C2, sept images sur trente diffèrent de moins de 0,002 sur 255 en moyenne, bruit que l'on trouve aussi entre deux passages de l'ancienne version.
+Douze combats entiers (toutes les phases, en Difficile) rejoués par un robot, même hasard, avant et après : une image sur dix comparée, 4864 images, toutes égales. Seule différence relevée, sous l'outro du C1 : l'arène cachée par le film n'est plus dessinée ; quatre images du film lui-même comparées, égales. Entrées de phase comparées à part : égales au C1 et au C3 ; au C2, cinq images diffèrent de moins de 0,002 sur 255 en moyenne (l'une diffère autant entre deux passages de l'ancienne version ; les autres ne sont pas expliquées).
 
 ## Pas fait
 - Les sorts les plus lourds ne sont pas plus légers : le temps part dans la peinture elle-même (tas du chef au C3 phase II, flammes et ailes du C1). Les alléger se verrait.
