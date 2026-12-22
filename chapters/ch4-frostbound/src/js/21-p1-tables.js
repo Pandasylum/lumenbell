@@ -10,18 +10,18 @@ const P1T={
   recul:[40,.55],                                          /* un coup reçu : glissade (unités, s) */
   saut:{h:64,grand:1.95,cote:32},
   mur:{dx:46,bond:[74,.6]},
-  breche:{w:94,apres:85,rive:10,bond:.52,retour:200,chute:{noir:[.65,.45],revient:1.2,clair:[1.55,.5]}},
+  breche:{w:94,avant:190,rive:10,bond:.52,retour:200,chute:{noir:[.65,.45],revient:1.2,clair:[1.55,.5]}},
   lecon:{on:{easy:true,normal:true,hard:false},dx:74,leve:1,arret:2.3,frein:.9,part:.45},
-  frere:{pas:300,court:95,marge:1250},                     /* écart mini entre deux Frères, vitesse d'un Frère qui se replace, distance où le suivant est posé */
+  frere:{pas:220,court:95,marge:1250},                     /* écart mini entre deux Frères, vitesse d'un Frère qui se replace, distance où le suivant est posé */
   r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:2.3,normal:2,hard:1.5},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
   r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.5],['lance',6.7],9.6],[['lance',11],['gel',12.2],15.1],[['gel',17.6],['lance',18.8],21.7]]},
   ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6},   /* premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
   fin:{frein:1.8,duree:2.6,tire:-.2,ouvre:[.7,2.8],carte:6.4},
-  entree:{duree:12,main:9,marche:5,x:[440,528,700,790,970]}};
+  entree:{duree:12,main:9,marche:5,titre:18.2,x:[440,528,700,790,970]}};
 /* Sorts. g : geste du joueur (saut, cote, tenir, lacher), le même bouton pour tous. Les capitales sont les variantes ; G et D sont le rappel, lancé de derrière (Difficile). */
 const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
-/* Un Frère, un combo ; « | » : une brèche avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */
+/* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */
 const RANGS={
   easy:['g','|l','b','|p','|lg','mp','bl'],
   normal:['g','|lg','bl','|pg','Lge','|Blg','mPl','|bpg','Lge'],
