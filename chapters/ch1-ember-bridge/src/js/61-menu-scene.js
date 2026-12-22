@@ -3,7 +3,7 @@
    le Colosse n'est qu'une ombre cornue, à peine modelée, qui respire derrière un banc de nuages. La lumière chaude vient de la lanterne, dalle par dalle (BRD.lum). */
 const MS_T={
   colosse:{x:745,y:336,s:.8,pose:COL_P.repos,k:1.18,ox:718,oy:150},   /* silhouette du jeu, agrandie k autour de (ox,oy) */
-  matiere:.25,   /* part de la peinture du jeu qui se devine dans l'ombre */
+  matiere:.05,   /* part de la peinture du jeu qui se devine dans l'ombre */
   nuit:{x:480,y:225,rx:330,ry:200}   /* ombre du ciel derrière les textes du menu : centre, rayons */
 };
 LB.menuScene('mscene',A=>{const {TAU,cl,lp,mk,lg,B,nuee}=LB.vol,L=[618,176,158];

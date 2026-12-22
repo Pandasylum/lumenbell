@@ -108,3 +108,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Musiques du C3 à vrais instruments, cor anglais solo, berceuse et pulsation de 0,45 s inchangées ; paliers décodés un par un · docs/decisions/2026-12-22-c3-musiques.md
 - 2026-12-22 · Vérification d'optimisation : mesures hub, C1 à C3, arrêts d'entrée de phase (cause, non réduits), étoiles du C3 P3 en un tracé · docs/decisions/2026-12-22-verif-optimisation.md
 - 2026-12-22 · Contrôle de tous les sons : plus aucun son fabriqué ni repli (sauf la clochette du parfait), sources réelles, coupes, niveau face aux nouvelles musiques, bruitages décodés à 24 kHz · docs/decisions/2026-12-22-controle-sons.md
+- 2026-12-22 · Boss des menus : une ombre à moitié cachée, jamais le visage peint ; la tour du hub est un modèle commun, celles des combats peuvent différer · docs/decisions/2026-12-22-menus-boss-ombre.md
