@@ -400,3 +400,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - À la fin d'une phase ou à la défaite, la musique s'éteint en douceur.
 - Chapitre I : le battant de la grande cloche pend maintenant à l'intérieur, derrière le bord.
 - Le jeu pèse un peu moins lourd à installer ; rien ne change à l'écran ni à l'oreille.
+
+- Version PC : un premier LumenBell.exe d’essai pour Windows, en plein écran ou fenêtré.

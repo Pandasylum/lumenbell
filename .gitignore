@@ -17,3 +17,5 @@ keystore*.txt
 
 # anciens dossiers dist/ de chapitres (supprimes : seul site/ est genere)
 chapters/*/dist/
+pc/www/
+pc/dist/
