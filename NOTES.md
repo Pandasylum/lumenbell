@@ -21,3 +21,6 @@ Règles : `AGENTS.md`. Principes : `docs/PRINCIPES.md`. Journaux archivés : `do
 ## Journal
 - 20 déc. 2026 : revue du dépôt (code mort, renvois de commentaires vers les fichiers renommés, scripts son Earshot retirés, docs de contexte allégées). Plan d'architecture et audit de rangement archivés (`docs/archive/docs/`).
 - 22 déc. 2026 : contrôle après la refonte, planches remplacées dans `docs/archive/planches/` : docs/decisions/2026-12-22-controle-structure.md.
+
+## 22 déc. · Son des transitions
+Même recette aux quatre chapitres, réglée dans chaque `64-music.js` : docs/decisions/2026-12-22-transitions-son.md.
