@@ -49,7 +49,7 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   /* sons listés, joués, rangés par scène ; une musique par scène, sans regarder laquelle */
   const S=JSON.parse(lis(path.join(dir,'chapter.json'))).sounds||{},cites=tout+COMMUN.map(x=>x.s).join('\n'),grp=n=>typeof S[n]==='string'?S[n]:S[n].groupe;
   for(const n of Object.keys(S)){if(!/^musique-/.test(n)&&!new RegExp('[\'"`]'+n+'[\'"`]').test(cites))dit('son muet '+n,1,'listé, jamais joué')}
-  for(const g of SCENES_SON)if(!Object.keys(S).some(n=>/^musique-/.test(n)&&grp(n)===g))dit('musique '+g,1,'aucune musique pour cette scène');
+  for(const g of SCENES_SON)if(!Object.keys(S).some(n=>/^musique-/.test(n)&&(grp(n)===g||g==='phase3'&&grp(n)==='palier1')))dit('musique '+g,1,'aucune musique pour cette scène');   // phase III : musiques par palier (LB.audio.paliers)
   return{nom:nom.slice(0,3),E}}
 function rangement(){const E={},dit=(k,v,m)=>{E[k]={v,m}},D=path.join(ROOT,'shared/sounds'),pris=new Set(),par={};
   for(const c of chapitres())for(const [n,v] of Object.entries(JSON.parse(lis(path.join(c,'chapter.json'))).sounds||{}))pris.add(typeof v==='string'?n:v.fichier||n);
