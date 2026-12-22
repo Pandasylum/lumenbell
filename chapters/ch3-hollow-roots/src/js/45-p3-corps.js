@@ -387,7 +387,7 @@ function drawStag(c,S){nd();const fig=S.t===0,m=fig?M0():MC,t=S.t;hor(m,t);if(fi
   VITE=S.gal>0;const oT=tb([0,-300]),xT=tb([100,-300]),yT=[0,br*2.2*1.2];
   const fond=c=>{
   /* ombres : une grande sous le corps, une nette sous chaque sabot */
-  if(S.drop<200){c.fillStyle='rgba(10,28,38,.3)';c.beginPath();c.ellipse(16+bx,3,186,15,0,0,TAU);c.fill();for(const k in F){const h=cl(-(F[k][1]-JB[k].foot[1])/70,0,1);c.fillStyle='rgba(8,24,34,'+(.55*(1-h))+')';c.beginPath();c.ellipse(F[k][0]-2,JB[k].foot[1]+1.5,(17+10*h)*(JB[k].far?.85:1),4*(1-.4*h),0,0,TAU);c.fill()}}
+  if(S.drop<200&&!S.vole){c.fillStyle='rgba(10,28,38,.3)';c.beginPath();c.ellipse(16+bx,3,186,15,0,0,TAU);c.fill();for(const k in F){const h=cl(-(F[k][1]-JB[k].foot[1])/70,0,1);c.fillStyle='rgba(8,24,34,'+(.55*(1-h))+')';c.beginPath();c.ellipse(F[k][0]-2,JB[k].foot[1]+1.5,(17+10*h)*(JB[k].far?.85:1),4*(1-.4*h),0,0,TAU);c.fill()}}
   for(const k of['hf','ff'])jambe(c,JB[k],tb(JB[k].A),F[k],S,t,JB[k].foot[1],S.lie?0:0);
   if(!(S.gal>0))torse(c,oT,xT,br*2.2,mwz)};
   const QF=pf.concat([tb(JB.hf.A),tb(JB.ff.A),oT,xT]);tenu(c,vif||S.drop>70,'fond',QF.concat([yT]),boite([[-186+bx,-338+drop],[210+bx,6]],24,24,24,16),mwz?1:0,fond);

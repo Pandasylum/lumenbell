@@ -11,12 +11,12 @@ const bossHurt=(o,u)=>{if(u<0||u>1)return;const a=PIC(u,-.02,.12,1),r=Math.sin(c
 /* élan des lanceurs : corps entier, mêmes instants que le jeu (armer, lâcher, impact) */
 function elan(t,ov){const mr=S.th.reduce((m,x)=>x.k!=='vill'&&x.k!=='hid'?m:Math.max(m,x.learn&&!x.res?1:smE((t-x.ti+P1.walk+.3)/.5)*(x.res?1-smE((t-(x.okT||x.mT||x.ti)-.6)/.6):1)),0);if(mr>0)for(const i of IDS){const p=ov[i]||(ov[i]={});if(p.calme==null)p.calme=1-mr;if(i===LD&&p.reach&&p.raise<.6){p.reach*=1-.6*mr;p.raise=(p.raise||0)+.3*mr*Math.min(1,p.reach*4)}}
   const add=(i,o)=>{const p=ov[i]||(ov[i]={});for(const k in o){if(!o[k]&&o[k]!==0)continue;if(k==='serre0')p.serre=o[k];else p[k]=(p[k]||0)+o[k]}};
-  const jet=(i,L,arme,f)=>{const a=pulsE(t,L-arme,L-arme*.35,L-.14,L+.02),j=PIC(t,L-.1,L+.07,L+.62),pl=smE((t-L+.16)/.18)*(1-smE((t-L-.45)/.5));
+  const jet=(i,L,arme,f,t)=>{const a=pulsE(t,L-arme,L-arme*.35,L-.14,L+.02),j=PIC(t,L-.1,L+.07,L+.62),pl=smE((t-L+.16)/.18)*(1-smE((t-L-.45)/.5));
       add(i,{tw:(-1.15*a+1.35*j)*f,bow:(-.13*a+.24*j)*f,hx:(9*a-17*j)*f,crouch:(7*a+5*j)*f,pas:-17*pl*f,lev:(9*PIC(t,L-.18,L-.06,L+.02)+5*PIC(t,L+.45,L+.7,L+.95))*f,nod:(-.1*a+.16*j)*f,rac:(-.06*a+.12*j)*f,serre:.55*a-.3*j,ouv:.7*j-.2*a})};
   for(const th of S.th){const A=th.ti,i=th.src;if(i==null)continue;
-    if(th.k==='ecorce')jet(i,A-.42,.8,1);
-    else if(th.k==='thorn'||th.k==='rose')jet(i,A-.55,.62,.8);
-    else if(th.k==='liane'||th.k==='lianeB'){jet(i,A-.5,.5,.9);const w=pulsE(t,A-1.7,A-1.35,A-.75,A-.52),p=t*13;add(i,{tw:.35*Math.sin(p)*w,hx:4*Math.cos(p)*w,bow:.05*Math.sin(p+1)*w,crouch:3*w});
+    if(th.k==='ecorce')jet(i,A-.42,.8,1,t);
+    else if(th.k==='thorn'||th.k==='rose')jet(i,A-.55,.62,.8,Math.max(t,th.pause||0));
+    else if(th.k==='liane'||th.k==='lianeB'){jet(i,A-.5,.5,.9,t);const w=pulsE(t,A-1.7,A-1.35,A-.75,A-.52),p=t*13;add(i,{tw:.35*Math.sin(p)*w,hx:4*Math.cos(p)*w,bow:.05*Math.sin(p+1)*w,crouch:3*w});
       if(th.res==='ok'){const y=PIC(t,A+.05,A+.2,A+1.1);add(i,{hx:-22*y,tw:.8*y,pas:-14*y,lev:6*PIC(t,A+.05,A+.12,A+.2)})}}
     else if(th.k==='lianeR'&&th.res!=='skip'){const p=pulsE(t,A-.75,A-.5,A-.45,A-.35),y=PIC(t,A-.47,A-.15,A+.5);add(i,{hx:-10*p+24*y,tw:.7*p-1.1*y,crouch:5*p+7*y,pasF:14*y,levF:7*PIC(t,A-.4,A-.28,A-.16),serre:.6*Math.max(p,y)})}
     else if(th.k==='bram'&&!th.seed&&!th.i){const A0=th.st+P1.rage1.coil.t0,a=PIC(t,A0-.5,A0-.16,A0),j=PIC(t,A0-.06,A0+.04,A0+.7);add(i,{tw:-.8*a+1*j,hx:8*a-14*j,crouch:-4*a+22*j,bow:-.14*a+.18*j,nod:.2*j,ouv:.6*j})}

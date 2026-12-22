@@ -18,10 +18,10 @@ function roseSeq(dk,forced){const T=P1.roses.seq;
 const SPELLS={
   ecorce(dk){const c=P1.ecorce,o=[];for(let j=0;j<c.n[dk];j++)o.push({k:'ecorce',g:'tap',dt:c.at+j*c.again,lead:1});return{th:o,kind:'att',cn:'clo'}},
   roses(dk,forced){const c=P1.roses;return{th:roseSeq(dk,forced).map((q,i)=>({k:q==='t'?'thorn':'rose',g:q==='t'?'tap':'rose',dt:c.at+i*c.step,lead:c.at,i})),kind:'att',cn:'ecl'}},
-  liane(dk){const c=P1.liane,o=[];for(let j=0;j<c.n[dk];j++){o.push({k:j?'lianeB':'liane',g:'tap',dt:c.at+j*c.again,lead:c.at,pj:j});o.push({k:'lianeR',g:'tap',dt:c.at+j*c.again+c.pull,lead:c.at+c.pull,pj:j})}return{th:o,kind:'att',cn:'ray'}},
+  liane(dk){const c=P1.liane,o=[];for(let j=0;j<c.n[dk];j++){o.push({k:j?'lianeB':'liane',g:'tap',dt:c.at+j*c.again,lead:c.at,pj:j});if(c.retour[dk])o.push({k:'lianeR',g:'tap',dt:c.at+j*c.again+c.pull,lead:c.at+c.pull,pj:j})}return{th:o,kind:'att',cn:'ray'}},
   cortege(dk){const c=P1.cortege,o=[],n=c.n[dk]-(S.cortN++<1?1:0);for(let i=0;i<n;i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
   promeneur(dk){const c=P1.promeneur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P1.gap*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
-  sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step,lead:c.lead,i,n});return{th:o,kind:'att',cn:'ray'}},
+  sentier(dk){const c=P1.rage1,o=[],n=c.n[dk];for(let i=0;i<n;i++)o.push({k:i===c.rose?'brose':'bram',g:i===c.rose?'rose':'tap',dt:c.at+i*c.step+(i>c.rose?c.apres:0),lead:c.lead,i,n});return{th:o,kind:'att',cn:'ray'}},
   /* dernier assaut « La forêt entière » : temps fixes de la planche c3-rages (SP.p1.ultime) ; chaque élément part du geste d'un égaré (28-p1-render.js) ; la liane n'y a pas de retour */
   foret(dk){const U={e:['ecorce','tap',1.3],v:['vill','rel',P1.walk],h:['hid','tap',P1.walk],t:['thorn','tap',1.5],r:['rose','rose',1.5],l:['liane','tap',1.8]};
     return{th:P1.ultime[dk].map(([q,dt],i)=>{const [k,g,lead]=U[q];return{k,g,dt,lead,i,pj:0,ult:true}}),kind:'att',cn:'fin'}},
@@ -72,10 +72,18 @@ function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perf
     else if(S.th.filter(o=>o.seed&&!o.res).length<P1.semis.max){const ti=placeImpact(S.g0+Math.ceil((gt+P1.semis.delay-S.g0)/GRID-1e-6)*GRID),k=S.th.filter(o=>o.seed&&!o.res).length;
       const g={k:'bram',g:'tap',ti,t0:ti-1,ser:th.ser,sp:'semis',res:null,seed:true,px:hx+70+k*40,src:0};th.ser.th.push(g);S.th.push(g)}}}
 function missTh(th){th.res='miss';th.mT=gt;hurt(th)}
+/* l'épine de la rose frappe rose.back s après elle, et la suite du sort est jetée rose.back s plus tard : rien n'est supprimé, un projectile à la fois, même écart partout.
+   Les sorts suivants de la série glissent d'autant s'ils n'ont pas commencé ; sinon la suite prend une place libre. Une graine pas encore levée se replace. ti0 : temps d'origine ; pause : l'égaré garde le bras levé jusque-là (28, 29) */
+function roseRend(r){const K=P1.roses.rose.back,L=r.ser.th.filter(x=>!x.res&&x.ti>r.ti),gr=L.filter(x=>x.seed&&x.t0>r.ti),su=L.filter(x=>!x.seed&&x.sp===r.sp),au=L.filter(x=>!x.seed&&x.sp!==r.sp),libre=au.every(x=>x.t0>=r.ti-1e-6);
+  const mets=(x,ti)=>{x.ti0=x.ti;x.t0+=ti-x.ti;x.ti=ti;x.pause=r.ti+ti-x.ti0};
+  for(const x of gr)x.res='att';for(const x of su)x.res='att';
+  const b={k:'back',g:'tap',ti:libre?r.ti+K:placeImpact(r.ti+K),t0:r.ti,ser:r.ser,sp:r.sp,res:null,src:r.src};r.ser.th.push(b);S.th.push(b);
+  if(libre)for(const x of au){mets(x,x.ti+K);if(x.st!=null)x.st+=K}
+  for(const x of su){const ti=x.ti+K;mets(x,libre?ti:placeImpact(ti));x.res=null}
+  for(const x of gr){const p=placeImpact(x.ti);x.t0+=p-x.ti;x.ti=p;x.res=null}}
 function resolveTap(th){const D=dgv(),p=S.pl,inwin=p.at>=th.ti-D.win&&p.at<=th.ti+1e-6&&!p.used;
   if(th.g==='rose'){
-    if(inwin){p.used=true;p.s='ready';p.t=0;th.res='err';th.okT=gt;   /* rose bloquée par erreur : elle éclate derrière lui et lance une épine de retour (jamais de dégât par elle-même) */
-      const ti=placeImpact(th.ti+P1.roses.rose.burst+P1.roses.rose.back),b={k:'back',g:'tap',ti,t0:th.ti+P1.roses.rose.burst,ser:th.ser,sp:th.sp,res:null,src:th.src};th.ser.th.push(b);S.th.push(b)}
+    if(inwin){p.used=true;p.s='ready';p.t=0;th.res='err';th.okT=gt;roseRend(th)}   /* rose bloquée par erreur : elle éclate sur la garde et lance elle-même l'épine qu'elle cachait (jamais de dégât par la rose) */
     else{th.res='ok';th.okT=gt}return}
   if(inwin)okTh(th,th.ti-p.at<=D.perfect);else missTh(th)}
 /* relâcher : appelé à chaque relâchement de l'appui, d = durée de la tenue */

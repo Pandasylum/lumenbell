@@ -6,6 +6,7 @@
   const R=['#0b0806','#1c130d','#3a291b','#6a4e30','#8a7049'],RF=['#080705','#120e0a','#211a12','#352a1c','#544530'],AM=['#3a1c08','#8a4a12','#d9831f','#ffc45a','#fff3c4'];
   RAM.acc(R,0,.6);RAM.acc(RF,0,.7);
   const OS=['#5a5338','#a89a70','#d9cfa6'];
+  const VIF=['#0b0806','#281b11','#523a24','#86663f','#a58a5e'];   /* la racine qui frappe : la même écorce que le tas, un ton plus près de la lune */
   const mx=(a,b,u)=>a+(b-a)*u;
   /* épines : crochets en deux tons, posés de part et d'autre, couchés vers la pointe */
   function epi(c,Q,w,o){const n=Q.length-1,st0=o.pas||4,A=o.amb>.5?['#d9831f','#fff3c4']:o.back?[OS[0],OS[0]]:[OS[1],OS[2]];
@@ -14,7 +15,7 @@
       c.fillStyle=A[0];c.beginPath();c.moveTo(x-cx*4.4,y-cy*4.4);c.quadraticCurveTo(x+nx*L*.62-cx*1.2,y+ny*L*.62-cy*1.2,tx,ty);c.quadraticCurveTo(x+nx*L*.4+cx*4,y+ny*L*.4+cy*4,x+cx*4.4,y+cy*4.4);c.fill();
       c.fillStyle=A[1];c.beginPath();c.moveTo(x-cx*3,y-cy*3);c.quadraticCurveTo(x+nx*L*.62-cx*1,y+ny*L*.62-cy*1,tx,ty);c.quadraticCurveTo(x+nx*L*.44+cx*1,y+ny*L*.44+cy*1,x+cx*.6,y+cy*.6);c.fill()}}
   /* la ronce : quatre tons selon la lumière, sillon, liseré de lune, épines, sève (o.sap), ambre du Veilleur (o.amb 0..1) */
-  function rz(c,Q,w0,w1,o){o=o||{};if(Q.length<2)return;const pal=o.amb>.02?AM:o.back?RF:R,w=o.w||(u=>mx(w0,w1,Math.pow(u,o.p||.85))*(1+.05*Math.sin(u*17+(o.sd||0))));
+  function rz(c,Q,w0,w1,o){o=o||{};if(Q.length<2)return;const pal=o.amb>.02?AM:o.vif?VIF:o.back?RF:R,w=o.w||(u=>mx(w0,w1,Math.pow(u,o.p||.85))*(1+.05*Math.sin(u*17+(o.sd||0))));
     if(o.epi)epi(c,Q,w,o);
     band(c,Q,w,0,1,pal[1]);band(c,Q,w,.3,.62,pal[2]);band(c,Q,w,.56,.3,pal[3]);
     edge(c,Q,w,o.back?.16:.55,o.back?1:1.4);

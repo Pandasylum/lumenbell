@@ -382,11 +382,16 @@ reg('ults',18,(c,lt,T)=>{
     over:(c,L)=>{hitFx(c,lt,taps,101);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,TRUNK,'tir',105,{big:1,r:70});BN.eclatsN(c,lt-ca-CT.hit,{shards,STX,STY,CX,CY});}})});
 
 /* --- forme II · 1 : Lucioles (droites, puis par-dessus ; en Difficile l'essaim à tenir) --- */
-const ANTC=[CX-170,CY-330];
+const ANTC=[CX-170,CY-330],ANTB=k=>[lerp(430,330,k),lerp(120,185,k)];   /* ANTB : la ramure de devant, tête haute (0) à tête baissée (1) */
 
+/* une volée de lucioles : elles se rassemblent dans la ramure (LUCV.amas s avant le départ), partent serrées, la première plus grosse, un filet de sève derrière elles. Mêmes départs, mêmes trajets, mêmes impacts */
+const LUCV={amas:.35,n:8,tons:[[15,'#33491a',1],[10,'#7fa336',.84],[5,'#e6f59a',.62]]};
+function vol3(c,lt,ti,D,v,P,i){const a=pg(lt,ti-D-LUCV.amas,ti-D);if(a<=0||v>=1)return;
+  if(v>0)LB.fx.ruban(c,w=>P(w)[0],w=>P(w)[1],Math.max(0,v-.34),v,Math.min(1,v*7),lt,LUCV.tons);
+  for(let k=LUCV.n-1;k>=0;k--){const g=v>0?0:1-ez(a),an=k*2.4+i+lt*5,p=P(Math.max(0,v-k*.026)),e=(k?9+k*2:0)*(v>0?1-.35*v:1)+g*46,x=p[0]+Math.cos(an)*e,y=p[1]+Math.sin(an)*e*.8;firefly(c,x,y,Math.min(1,a*1.6),false,(k?2.1-k*.09:3.5)*(.55+.45*a))}}
 reg('luc',5.6,(c,lt,T)=>{
-  const Q=DF(T3.luc),taps=Q.s.concat(Q.a),H_=Q.E?[Q.E]:[],low=ez(pg(lt,.8,1.2))*(1-sm(pg(lt,2.4,2.8))),up=Q.a.length?bump(lt,2.5,2.8,3.8):0,jab=jabOf(lt,Q.s),P=Object.assign(stagCombo(lt,T,{pal:2}),LOWER(low*.5,jab*.6));P.head+=.25*up;P.vein=.4;
-  const path=(ti,i,v,over)=>over?bzAt(ANTC,[ANTC[0]-120,-80],[VX+30,GYW-150],fly(v)):[lerp(ANTC[0],SHIELD[0]+12,fly(v)),lerp(ANTC[1],SHIELD[1]-10+(i%2?16:-12),fly(v))-Math.sin(v*Math.PI)*50];
+  const Q=DF(T3.luc),taps=Q.s.concat(Q.a),H_=Q.E?[Q.E]:[],bas=t=>ez(pg(t,.8,1.2)),low=bas(lt)*(1-sm(pg(lt,2.4,2.8))),up=Q.a.length?bump(lt,2.5,2.8,3.8):0,jab=jabOf(lt,Q.s),P=Object.assign(stagCombo(lt,T,{pal:2}),LOWER(low*.5,jab*.6));P.head+=.25*up;P.vein=.4;
+  const path=(ti,i,v,over,A=ANTB(bas(Math.min(lt,ti-.45))))=>over?bzAt(ANTC,[ANTC[0]-120,-80],[VX+30,GYW-150],fly(v)):[lerp(A[0],SHIELD[0]+12,fly(v)),lerp(A[1],SHIELD[1]-10+(i%2?16:-12),fly(v))-Math.sin(v*Math.PI)*24];
   frame(c,T,{shell:1,debris:99,under:c=>armDown(c,1),hero:heroCombo(lt,taps,H_),boss:c=>stag(c,P),
     over:c=>{const r=rnd(5),swarm=0,scat=0,cd=-1;   /* hors Difficile : l'essaim reste dans la ramure (pas de tenue) */
       /* Difficile : l'essaim se rassemble dans la ramure puis fond sur le Veilleur ; tenir : il tourne et se serre en boule de lucioles (vortex) */
@@ -395,8 +400,8 @@ reg('luc',5.6,(c,lt,T)=>{
         return[x,y,0,4,g*(.7+.3*Math.sin(t*6+i))]}})}
       else for(let i=0;i<26;i++){const g=pg(lt,r()*.6,.6+r()*.5),a=T*(1+r())+i,R_=40+r()*50,hx=ANTC[0]+Math.cos(a)*R_,hy=ANTC[1]+Math.sin(a*1.3)*R_*.5-low*20,sx=200+r()*700,sy=60+r()*300;
         let x=lerp(sx,hx,ez(g)),y=lerp(sy,hy,ez(g));if(swarm>0){const ad=a*2,dd=lerp(DOME+30,DOME+4,swarm);x=lerp(x,VX+Math.cos(ad)*dd,ez(swarm));y=lerp(y,GYW-50+Math.sin(ad)*dd*.6,ez(swarm))}let sc=scat,fa=1-scat;if(cd>=0){sc=0;x=lerp(x,VX+Math.cos(a*2)*30,ez(pg(cd,0,.4)));y=lerp(y,GYW-50+Math.sin(a*2)*25,ez(pg(cd,0,.4)))+cd*cd*120;fa=1-pg(cd,.4,.8)}if(sc>0){x+=Math.cos(a)*sc*400;y-=sc*200}firefly(c,x,y,g*(.6+.4*Math.sin(T*6+i))*fa)}
-      Q.s.forEach((ti,i)=>{const v=pg(lt,ti-.45,ti);if(v>0&&v<1)for(let k=0;k<5;k++){const p=path(ti,i,Math.max(0,v-k*.04),0);firefly(c,p[0],p[1],1-k*.18)}});
-      Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);if(v>0&&v<1)for(let k=0;k<6;k++){const p=path(ti,i,Math.max(0,v-k*.03),1);firefly(c,p[0],p[1],1-k*.15)}});
+      Q.s.forEach((ti,i)=>{const v=pg(lt,ti-.45,ti);vol3(c,lt,ti,.45,v,w=>path(ti,i,w,0),i)});
+      Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);vol3(c,lt,ti,.9,v,w=>path(ti,i,w,1),i+3)});
       hitFx(c,lt,taps,81)}})});
 
 /* --- forme II · 2 : Bois-racines (lire : par-dessous tap, par-dessus tenir) --- */
@@ -487,7 +492,8 @@ reg('rage1c',11,(c,lt,T)=>{
       chunks(c,makeChunks(1201,14,CHEST[0],CHEST[1],420,480,hit,'#2a2a1a'),lt)},
     boss:c=>stag(c,P),
     mid:c=>{RG.dim(c,vk);if(lt>e1-.45&&lt<e1)onde(c,lerp(CX-150,SHIELD[0]+10,pg(lt,e1-.45,e1)));porteur(c,lt,T,R.port,{crown:1,k:2});
-      taps.forEach((ti,j)=>{const g=HARDE[j],v=RGp(lt,ti-V.bond,ti);if(v>0&&v<1)ghost(c,lerp(g.x1,SHIELD[0]+40,ei(v)),lerp(g.y,SHIELD[1]+70,v)-Math.sin(v*Math.PI)*120,lerp(g.s,.46,v),T*2.4,.8);
+      taps.forEach((ti,j)=>{const g=HARDE[j],v=RGp(lt,ti-V.bond,ti);const pr=pg(lt,ti-V.bond-V.eveil,ti-V.bond);if(v<=0&&pr>0)ghost(c,g.x1+Math.sin(T*1.3+j)*10,g.y,g.s,T*1.9+g.ph,.85*pr,1);
+        if(v>0&&v<1){const px=w=>lerp(g.x1,SHIELD[0]+40,ei(w)),py=w=>lerp(g.y,SHIELD[1]+70,w)-Math.sin(w*Math.PI)*120;for(let n=0;n<9;n++){const w=v-.05-n*.045;if(w>0)leaf(c,px(w)+60*g.s+Math.sin(n*2.3+T*7)*13,py(w)-110*g.s+Math.cos(n*1.7+T*5)*20,8.5-n*.5,T*6+n,LEAFV[n%3])}ghost(c,px(v),py(v),lerp(g.s,.46,v),T*2.4,1,1)}
         leafBurst(c,SHIELD[0]+20,SHIELD[1],lt-ti,26,300+j,false)});
       if(lt>=ch[1]-.02&&lt<ch[1]+1.2)leafBurst(c,VX+DOME*.6,GYW-80,lt-ch[1],60,333,false)},
     over:(c,L)=>{hitFx(c,lt,taps,121);releaseFx(c,lt,H_,'dust');contre(c,lt,ca,L,CHEST,'tornade',125,{gy:CY+4,gx:CX-60});
