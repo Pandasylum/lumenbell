@@ -29,7 +29,7 @@ const K3_SONNE={...K3_DOS,off:[18,-52],nn:[-112,-176],plie:.85,lean:.1,tete:.34,
 const K3_CRI={...K3_DOS,off:[-92,40],nn:[48,-60],lean:.17,tete:.32,sx:1.08,jaw:15,yeux:1};   /* le cri de rage */
 const COL3={rf:0,rfT:-9,ko:0,last:null,lastT:-9,f:{x0:0,y0:DECK,bx:0,flip:false},k:null,m:{},mouth:null};
 /* pose -> monde (le Colosse retourné pour la charge Difficile se reflète autour de R.bx, comme l'ancien corps) */
-const col3W=p=>{const f=COL3.f,m=C3*(f.m||1);return f.flip?[2*f.bx-(f.x0+p[0]*m),f.y0+p[1]*C3]:[f.x0+p[0]*m,f.y0+p[1]*C3]};   /* f.m : pivot du coup de queue (face x écrasement) */
+const col3W=p=>{const f=COL3.f;return f.flip?[2*f.bx-(f.x0+p[0]*C3),f.y0+p[1]*C3]:[f.x0+p[0]*C3,f.y0+p[1]*C3]};
 /* ---- poses d'attaque : chacune rend une pose complète d'après R.atk, calée sur les impacts ---- */
 function col3Hammer(a){
   /* garde, armé, frappe, combo : 2 coups (combo) ou 3 coups */
@@ -120,7 +120,7 @@ function col3Charge(a){
   return o;
 }
 /* ===== rage : coup de queue en pivot (maquette validée colosse-queue-onde.js, 27/11) =====
-   Coups 'blast' avec flap (espacés de .65 s, 1 à 3) : il se ramasse, pivote (de face, écrasé, de dos, retourné en miroir) et frappe avec sa vraie queue,
+   Coups 'blast' avec flap (espacés de .65 s, 1 à 3) : il se ramasse, se retourne en passant face à nous (Q3D, dessin dans COLOSSE) et frappe avec sa vraie queue,
    ras du sol puis de haut en bas, en alternance ; après le dernier il se retourne et retombe lourdement. Tout est calé sur les impacts (F). */
 const Q3T={gath:.16,piv:.26,lead:.21,back:.18,piv2:.26};   /* ramassé, pivot, fin du pivot avant le 1er impact, départ du retour après le dernier, retour */
 /* queue retournée : repère de pose, x positif = vers le Veilleur (le corps est en miroir) ; A = ras du sol, B = de haut en bas */
@@ -139,12 +139,22 @@ function col3QZ(a){
 function col3QPts(Z,t,fx){const K=Z.ks;let P=K[K.length-1][1];
   if(t<=K[0][0])P=K[0][1];else for(let i=1;i<K.length;i++)if(t<=K[i][0]){let u=k3cl((t-K[i-1][0])/(K[i][0]-K[i-1][0]));u=K[i][2]?u*u:k3ez(u);P=K[i-1][1].map((p,j)=>[k3l(p[0],K[i][1][j][0],u),k3l(p[1],K[i][1][j][1],u)]);break}
   return P.map((p,i)=>i?[p[0]*fx,p[1]]:p)}
-/* pivot (de face, écrasé, de dos, retourné) : u de 0 à 1 sur la durée d ; sens 1 = il se détourne, -1 = il revient */
-function col3Tourn(t,a0,d,sens){const u=(t-a0)/d;if(u<0||u>1)return null;
-  if(u<.28)return {face:sens>0?1:-1,etr:1-.42*k3ez(u/.28)};
-  if(u<.72)return {dos:sens,etr:.82+.18*Math.sin((u-.28)/.44*Math.PI),v:(u-.28)/.44};
-  return {face:sens>0?-1:1,etr:.58+.42*k3ez((u-.72)/.28)}}
 const col3QFx=x0=>Math.max(.6,(x0-(GUARD[0]+4))/C3/304);
+/* ---- demi-tour du coup de queue, face à nous : début et durée de chaque pièce, en s ; d = 0 au début du pivot (Z.P0 à l'aller, Z.R0 au retour). Les impacts ne bougent pas. ---- */
+const Q3D={tete:[-.12,.25],buste:[-.05,.27],bassin:[0,.26],pied1:[0,.15],pied2:[.1,.16],leve:34,ailes:.0123,ouvre:.3,fin:.3};
+const q3u=(t,d,[a,l])=>{const u=k3cl((t-d-a)/l);return .45*u+.55*u*u*(3-2*u)};
+/* a de chaque pièce : -1 trois quarts gauche, 1 trois quarts droit ; le pied vers lequel il tourne part d'abord, les genoux s'ouvrent */
+function col3Tour(Z,t){const f=(k,k2)=>-1+2*(q3u(t,Z.P0,Q3D[k])-q3u(t,Z.R0,Q3D[k2||k])),pied=(k,k2)=>{const a=f(k,k2),b=Math.sin(Math.PI*(a+1)/2);return{a,x:0,y:Q3D.leve*b}};
+  const b=f('buste'),e=.012,v=(q3u(t+e,Z.P0,Q3D.buste)-q3u(t-e,Z.P0,Q3D.buste)-q3u(t+e,Z.R0,Q3D.buste)+q3u(t-e,Z.R0,Q3D.buste))/e;
+  return{h:f('tete'),b,s:f('bassin'),fr:pied('pied2','pied1'),fl:pied('pied1','pied2'),v}}
+/* la queue, à l'écran : elle reste en arrière pendant qu'il tourne, puis passe derrière lui et claque à l'impact ; au retour elle suit le bassin */
+function col3TourQ(Z,t,x0,lean,A){const M=P=>P.map(p=>[-p[0],p[1]]),R0=[[30,-130],[30+(120-lean*40)*.82,-56],[103.8,18],[195.6,-26]],mx=(A,B,u)=>A.map((p,i)=>[k3l(p[0],B[i][0],u),k3l(p[1],B[i][1],u)]),fx=col3QFx(x0),S0=Z.P0-Q3T.gath;
+  if(t<Z.P1){const D1=[[30,-130],[150,-110],[190,-92],[205,-190]],A=M(col3QPts(Z,Z.P1,fx)),u=k3ez((t-S0)/Q3T.gath),w=k3ez((t-Z.P0)/(Z.P1-Z.P0));return mx(mx(R0,D1,u),A,w)}
+  if(t<Z.R0)return M(col3QPts(Z,t,fx));
+  A=A||M(col3QPts(Z,Z.R0,fx));const u=k3ez((t-Z.R0-.02)/.27),C=[[0,-128],[10,-60],[20,-4],[30,-46]];return u<.5?mx(A,C,u*2):mx(C,R0,u*2-1)}
+/* attaque interrompue ou finie en plein demi-tour : il revient de là où il est (l : dernière pose, d : temps écoulé depuis) */
+function col3TourFin(l,d){const t=l.tz+d,Z={...l.Z,R0:Math.min(l.Z.R0,l.tz)};if(t>Z.R0+Q3D.fin)return null;
+  const T=col3Tour(Z,t);T.q=l.tz>l.Z.R0?col3TourQ(Z,t,R.bx+C3X,0):col3TourQ(Z,t,R.bx+C3X,0,l.tour.q);return T}
 function col3Queue(a,base,ob){
   const Z=col3QZ(a);if(!Z||COL3.f.flip)return null;
   const t=a.t;if(t<Z.s0)return null;
@@ -157,13 +167,10 @@ function col3Queue(a,base,ob){
   o={...o,wa:ob.wa,ws:ob.ws};
   /* petits élans du corps : il recule en se ramassant, se jette vers le Veilleur à chaque impact */
   o.dx=(o.dx||0)*(1-w)+12*k3bump(t,Z.s0,Z.P0+.1,.1)-Z.F.reduce((m,H)=>m+12*k3val(t-H,[[-.2,0],[0,1],[.3,0]]),0);
-  /* il décolle les pieds pendant le pivot et retombe lourdement après le retour */
-  const saut=Math.max(k3bump(t,Z.P0+.03,Z.P0+.2,.07),k3bump(t,Z.R0+.03,Z.R0+.2,.07));o.nl=(o.nl||0)+34*saut;o.fl=(o.fl||0)+18*saut;
-  const st=col3Tourn(t,Z.P0,Q3T.piv,1)||col3Tourn(t,Z.R0,Q3T.piv2,-1)||{face:t>Z.P0&&t<Z.R0?-1:1,etr:1};
-  o.face=st.face||1;o.etr=st.etr;o.dos=st.dos||0;o.qP=null;o.qD=null;
-  if(o.face<0)o.qP=col3QPts(Z,t,col3QFx(R.bx+C3X+o.dx));
-  else if(!o.dos&&t<Z.P0+.1){const k=k3ez((t-Z.s0)/(Z.P0-Z.s0+.05));o.qP=[[30,-130],[150,-60-120*k],[130+60*k,18-190*k],[232-40*k,-26-200*k]]}   /* la queue se dresse avant le pivot */
-  if(o.dos){const v=o.dos>0?st.v:1-st.v;o.qD=[[k3l(110,-110,v),30],[k3l(250,-250,v),10],[k3l(300,-310,v),-60-50*Math.sin(v*Math.PI)]]}
+  /* demi-tour : pièce par pièce (col3Tour) ; avant lui, la queue se dresse */
+  const x0=R.bx+C3X+o.dx;o.tour=null;o.qP=null;o.nl=o.fl=0;
+  if(t<=Z.P0+Q3D.tete[0])o.qP=col3TourQ(Z,t,x0,o.lean);
+  else if(t<Z.R0+Q3D.fin){const T=o.tour=col3Tour(Z,t);T.q=col3TourQ(Z,t,x0,o.lean);o.tz=t;o.fl=T.fr.y;o.nl=T.fl.y}
   o.Z=Z;return o;
 }
 /* pointe de la queue dans le monde à l'instant t (traînée de feu) */
@@ -196,24 +203,24 @@ function col3Fb(ob){
   const o={...K3_DOS,off:[-62+(h0[0]+128)/C3,92+(h0[1]+66)/C3],nn:[(h1[0]-128)/C3,(h1[1]+66)/C3],lean:ob.lean,jaw:ob.jaw,wa:ob.wa,ws:ob.ws,yeux:ob.jaw>8?.6:.25,warm:ob.warm};
   return o;
 }
-/* préchauffage (entrée de la phase III) : chaque pose du marteau, de la boule, du pivot (miroir, vue de dos) et les effets des coups sont dessinés une fois,
+/* préchauffage (entrée de la phase III) : chaque pose du marteau, de la boule, du demi-tour et les effets des coups sont dessinés une fois,
    quasi invisibles, À LA TAILLE ET À LA PLACE DU JEU (une pose par image pendant l'entrée, derrière le Colosse qui se pose) : le premier coup ne paie plus ni l'envoi
    des calques au processeur graphique ni la compilation du dessin à cette échelle (un dessin réduit ne suffit pas : le marteau figeait le jeu au premier combo). */
 const COL3_WARM=[
   ...[K3_ARME,K3_FRAPPE,K3_FRAPPE2,K3_DOS].map(o=>({o})),
   {o:{...K3_DOS,s:0,tx:46,ty:-300}},                       /* boule au bout de sa chaîne */
-  {o:K3_DOS,m:-1},{o:{...K3_DOS,dos:1,qD:[[0,30],[0,10],[0,-110]]},m:.8},{o:{...K3_DOS,dos:-1,qD:[[0,30],[0,10],[0,-110]]},m:.8},   /* pivot du coup de queue */
+  ...[0,1,2,3,4].map(tv=>({tv})),...[-.75,-.5,-.25,0,.25,.5,.75,1].map(ta=>({o:K3_DOS,ta})),   /* demi-tour du coup de queue : une vue peinte par image, puis chaque pose */
   {fx:1},{fx:2},{o:{...K3_SONNE,flash:.02}},{o:K3_DOS,brise:1}];   /* effets du lot 2 ; teinte (calque de teinte créé ici, pas en combat) ; corne et enclume brisées */
 function col3Warm(c){
   const i=COL3.warm|0;if(i>=COL3_WARM.length)return;COL3.warm=i+1;
-  const w=COL3_WARM[i];
+  const w=COL3_WARM[i];if(w.tv!=null){COLOSSE.cuireTour(w.tv);return}
   c.save();c.globalAlpha=.01;
   if(w.fx){const x=R.bx-200,tm=R.time;   /* effets : jet, vague, éclats, traînée de la queue */
     COLFX.jet(c,[x,DECK-220],[PX+110,DECK-80],58,tm,1);k3vague(c,x,PX+122,.6,-1,tm);k3contact(c,[PX+118,DECK-62],.05,96,63);k3fente(c,x,PX+122,1,1);
     if(w.fx===2){const p=[x,DECK-260],L=[PX+104,DECK-88];k3foudre(c,.1,p);k3ondesCloche(c,.3,p,1);k3acouphene(c,p,1,tm);k3cometes(c,L,-.3,0,p,tm);k3rayon(c,L,p,.3,1);k3solFendu(c,x,.2,1);k3orage(c,tm,1);k3corne(c,x,DECK,1)}
     else{k3sillage(c,[[x,DECK-200],[x-60,DECK-120],[x-120,DECK-70],[x-180,DECK-50]],1);k3aspire(c,[x+120,DECK-200],.8,tm)}}
-  else{const o=w.o;c.translate(R.bx+C3X,DECK);c.scale(C3*(w.m||1),C3);
-    COLOSSE.draw(c,{dos:o.dos||0,qD:o.qD,brise:!!w.brise,enclume:!!w.brise,flash:o.flash||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:0,tete:0,jaw:0,t:0,warm:1,eyes:.25,legs:{f:[0,0,0],n:[0,0,0]},
+  else{const o=w.o;c.translate(R.bx+C3X,DECK);c.scale(C3,C3);const pd={a:w.ta,y:0};
+    COLOSSE.draw(c,{tour:w.ta==null?null:{h:w.ta,b:w.ta,s:w.ta,fr:pd,fl:pd,v:0,q:[[30,-130],[120,-60],[104,18],[196,-26]]},brise:!!w.brise,enclume:!!w.brise,flash:o.flash||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:0,tete:0,jaw:0,t:0,warm:1,eyes:.25,legs:{f:[0,0,0],n:[0,0,0]},
       tip:[o.tx,o.ty],heat:0,sag:20,ham:{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r}})}
   c.restore();
 }
@@ -289,7 +296,7 @@ function col3Pose(ob){
   const cp=!a?col3Contre(fb):null;   /* contre et coup encaissé : poses de la maquette (scènes 1 à 8) */
   if(po){COL3.last=po;COL3.lastT=t;o=rk>.02?k3mix(po,col3Cri(fb,a),rk):po}
   else if(cp){o=cp;COL3.last=cp;COL3.lastT=t;po=cp}
-  else if(!a&&COL3.last&&R.mode==='play'&&t>=COL3.lastT&&t-COL3.lastT<.5)o=k3mix(COL3.last,fb,k3ez((t-COL3.lastT)/.45));   /* fin d'attaque : retour doux à la garde */
+  else if(!a&&COL3.last&&R.mode==='play'&&t>=COL3.lastT&&t-COL3.lastT<.5){o=k3mix(COL3.last,fb,k3ez((t-COL3.lastT)/.45));if(COL3.last.tour)o.tour=col3TourFin(COL3.last,t-COL3.lastT)}   /* fin d'attaque : retour doux à la garde */
   else o=fb;
   if(po&&!(a&&(a.hits.some(h=>h.k==='wave')||(col3PluieA(a)&&a.pt>=0)))){o.wa=ob.wa;o.ws=ob.ws}   /* grêle, pierres et cri : les ailes de la maquette */
   const on=a?col3Onde(a):null;

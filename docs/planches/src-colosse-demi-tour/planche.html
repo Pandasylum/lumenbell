@@ -1,0 +1,34 @@
+<style>
+#pl{position:fixed;inset:0;z-index:2147483647;background:#0d0a18;color:#e9e2f2;font:15px/1.45 system-ui,sans-serif;overflow:auto;padding:10px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))}
+#pl h1{font-size:18px;margin:0 0 2px}#pl p{margin:0 0 8px;color:#b8acc9;max-width:80ch}
+#pl .v{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pl.un .v{grid-template-columns:1fr;max-width:1100px}#pl.un.av .ap,#pl.un:not(.av) .avt{display:none}
+#pl figure{margin:0}#pl figcaption{font-weight:600;padding:2px 0;color:#ffcf9a}#pl canvas{width:100%;display:block;border-radius:6px;background:#000}
+#pl .b{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0}#pl .g{display:flex;gap:4px;flex-wrap:wrap}#pl button{font:inherit;min-height:42px;padding:6px 12px;border-radius:8px;border:1px solid #4a3a66;background:#1b1430;color:#e9e2f2;cursor:pointer}
+#pl button[aria-pressed=true]{background:#ffb35a;color:#1a0f06;border-color:#ffb35a}#pl button:focus-visible,#pl input:focus-visible{outline:2px solid #fff;outline-offset:1px}#pl input{flex:1 1 200px;min-height:42px;accent-color:#ffb35a}
+#pl h2{font-size:16px;margin:18px 0 6px;color:#ffcf9a}#pl table{border-collapse:collapse}#pl td,#pl th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #332850;font-variant-numeric:tabular-nums}
+@media(max-width:700px) and (orientation:portrait){#pl .v{grid-template-columns:1fr}}
+</style>
+<div id="pl"><h1>Demi-tour du Colosse : coup de queue de rage (Chapitre I, Clocher)</h1><p>Il passe face à nous : la tête part la première, le corps suit, les pieds se replacent un à un, la queue claque en dernier. Les coups tombent aux mêmes instants.</p>
+<div class="b"><div class="g"><button data-s="1">Vitesse du jeu</button><button data-s=".25">Ralenti 4×</button><button data-s=".1">Ralenti 10×</button><button id="pa" aria-pressed="false">Pause</button></div>
+<div class="g"><button data-m="">Côte à côte</button><button data-m="un av">Avant</button><button data-m="un">Après</button></div>
+<div class="g"><button data-w="0">Intact</button><button data-w="1">Blessé</button></div><input id="cu" type="range" min="0" max="2.4" step=".005" value="0" aria-label="Moment du coup de queue"></div>
+<div class="v"><figure class="avt"><figcaption>Avant (il s’écrase à plat)</figcaption><canvas id="k0" width="1080" height="630"></canvas></figure><figure class="ap"><figcaption>Après</figcaption><canvas id="k1" width="1080" height="630"></canvas></figure></div>
+<h2>L’aller, pose par pose</h2><canvas id="kb" width="2000" height="744"></canvas>
+<h2>Le retour, blessé : enclume, corne et marteau restent du même côté du corps</h2><canvas id="kc" width="2000" height="372"></canvas>
+<h2>Mesures</h2><table><tr><th></th><th>Avant</th><th>Après</th></tr><tr><td>Image pendant le demi-tour</td><td>47,2 ms</td><td>51,9 ms</td></tr><tr><td>Image pendant les coups</td><td>55,4 ms</td><td>49,5 ms</td></tr><tr><td>Mémoire des calques, phase III</td><td>44,2 Mo</td><td>51,9 Mo</td></tr></table><p style="margin-top:6px">Serveur sans carte graphique, téléphone paysage 915 × 412 à 1,6 : comparer les colonnes, pas les valeurs. Pas mesuré sur Redmi.</p></div>
+<script>
+(()=>{const E=x=>__ev(x),$=i=>document.getElementById(i),cv=E('cv');let u=0,sp=.25,pause=false,der=0,mode='',bl=0;
+E("applyDiff('normal');RUN.on=false;goPhase(3);start();R.mode='play'");
+const etat=(u,av,w)=>{window.__AV=av;E("R.mode='play';R.pl.s='ready';R.boss.s='atk';R.rage=2;R.time=20+"+u+";R.healed="+!!w+";R.wdAt="+(w?5:null)+";R.hornAt="+(w?6:null)+";R.atk={kind:'hammer',ult:'rale',t:"+u+",pt:"+u+",off:0,hits:[{k:'blast',at:.8,flap:true,ok:null,done:true,sw:true},{k:'blast',at:1.45,flap:true,ok:null,done:true,sw:true}],end:2.4,miss:0};COL3.foudre1="+(w?4:null)+";COL3.lastT=-9;R.shake=0;R.flash=0;R.hitstop=0;R.sparks=[];ctx.setTransform(dpr,0,0,dpr,0,0);renderR()")};
+const pose=(c,sx,sy,sw,x,y,w,h)=>{c.drawImage(cv,sx*Q0(),sy*Q0(),sw*Q0(),sw*h/w*Q0(),x,y,w,h)},Q0=()=>cv.width/960;
+const g=[$('k0').getContext('2d'),$('k1').getContext('2d')];
+const dessine=()=>{for(const av of[0,1]){if(mode==='un'&&!av||mode==='un av'&&av)continue;etat(u,av,bl);pose(g[av],150,30,810,0,0,1080,630)}};
+const bande=(id,L,w,n)=>{const b=$(id).getContext('2d');for(let v=L[0]-.3;v<L[0];v+=1/60)etat(v,1,w);L.forEach((v,i)=>{etat(v,1,w);b.drawImage(cv,500*Q0(),36*Q0(),460*Q0(),428*Q0(),i%n*400,(i/n|0)*372,400,372)})};
+const maj=()=>{for(const [k,v] of [['s',sp],['m',mode],['w',bl]])document.querySelectorAll('#pl [data-'+k+']').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset[k]===String(v)||e.dataset[k]!==''&&+e.dataset[k]===v)));$('pl').className=mode};
+const tic=n=>{if(der&&!pause){u+=Math.min(.05,(n-der)/1000)*sp;if(u>2.4)u=0;$('cu').value=u;dessine()}der=n;window.__raf(tic)};
+const P=v=>{pause=v;$('pa').setAttribute('aria-pressed',v)};
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='pa')P(!pause);else if(d.s)sp=+d.s;else if(d.m!==undefined)mode=d.m;else bl=+d.w;maj();dessine()});
+$('cu').addEventListener('input',e=>{P(true);u=+e.target.value;dessine()});
+for(const t of['pointerdown','touchstart','mousedown','keydown','keyup','click','pointerup','touchend'])$('pl').addEventListener(t,e=>e.stopPropagation());
+maj();setTimeout(()=>{bande('kb',[.28,.34,.37,.4,.43,.46,.49,.52,.56,.6],0,5);bande('kc',[1.62,1.7,1.76,1.82,1.94],1,5);dessine();window.__raf(tic)},60)})()
+</script>
