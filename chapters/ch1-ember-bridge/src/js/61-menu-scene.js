@@ -1,8 +1,9 @@
 /* ---------- scène du menu : le pont tel qu'en jeu, Veilleur seul, Colosse deviné devant la lune (planche docs/planches/hub-menus.html) ----------
    Scène commune LB.menuScene (shared/js/34-menu-scene.js). Le lointain et le tablier sont ceux de la phase I (déjà éclairés par la lune) ;
-   le Colosse n'est qu'une ombre cornue qui respire derrière un banc de nuages. La lumière chaude vient de la lanterne, dalle par dalle (BRD.lum). */
+   le Colosse n'est qu'une ombre cornue, à peine modelée, qui respire derrière un banc de nuages. La lumière chaude vient de la lanterne, dalle par dalle (BRD.lum). */
 const MS_T={
   colosse:{x:745,y:336,s:.8,pose:COL_P.repos,k:1.18,ox:718,oy:150},   /* silhouette du jeu, agrandie k autour de (ox,oy) */
+  matiere:.25,   /* part de la peinture du jeu qui se devine dans l'ombre */
   nuit:{x:480,y:225,rx:330,ry:200}   /* ombre du ciel derrière les textes du menu : centre, rayons */
 };
 LB.menuScene('mscene',A=>{const {TAU,cl,lp,mk,lg,B,nuee}=LB.vol,L=[618,176,158];
@@ -11,8 +12,9 @@ function build(){const E=A.E,S=A.S;vx=lp(124,24,cl(E/120));pEns();
   /* l'ombre : la silhouette du Colosse du jeu, liseré de lune à gauche, corps mangé par la brume */
   const w=Math.round(960*S),h=Math.round(540*S),e=mk(w,h),x=e.getContext('2d'),C=MS_T.colosse,p=C.pose;x.setTransform(S,0,0,S,0,0);x.translate(C.ox,C.oy);x.scale(C.k,C.k);x.translate(-C.ox,-C.oy);x.translate(C.x,C.y);x.scale(C.s,C.s);
   COLOSSE.draw(x,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],t:0,warm:1,smoke:0,look:0,eyes:0});
+  const peint=mk(w,h);peint.getContext('2d').drawImage(e,0,0);   /* la matière du jeu, rendue à peine visible dans l'ombre : cornes, arcade, feu de la crête */
   {const t=x;t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#000';t.fillRect(0,0,w,h)}
-  const o=A.lisere(e,'#26132f','#f4c9a4',-2.6*S,-1.1*S,.9),q=o.getContext('2d');q.setTransform(S,0,0,S,0,0);q.globalCompositeOperation='source-atop';
+  const o=A.lisere(e,'#26132f','#f4c9a4',-2.6*S,-1.1*S,.9),q=o.getContext('2d');q.globalCompositeOperation='source-atop';q.globalAlpha=MS_T.matiere;q.drawImage(peint,0,0);q.globalAlpha=1;q.setTransform(S,0,0,S,0,0);
   B(q,null,[540,40,420,260],70,'rgba(120,70,98,.2)',5,-.5,46,9);B(q,null,[620,60,340,260],60,'rgba(12,5,20,.4)',7,-.4,50,11);q.fillStyle=lg(q,0,140,0,240,[[0,'rgba(108,66,92,0)'],[1,'rgba(108,66,92,.95)']]);q.fillRect(0,100,960,300);q.fillStyle=lg(q,770,0,850,0,[[0,'rgba(52,34,76,0)'],[1,'rgba(52,34,76,.9)']]);q.fillRect(760,0,200,540);
   q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,176,0,250,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);q.fillStyle=lg(q,776,0,838,0,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);ombre=LB.vol.serre({e:o,x:0,y:0,w:960,h:540,bx:LB.vol.decoupe(o)});
   const fin=(q,x0,x1,m)=>{q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,x0,0,x1,0,[[0,'rgba(0,0,0,0)'],[m,'#000'],[1-m,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(x0,0,x1-x0,600)};

@@ -352,4 +352,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Foudres, ondes de cloche et éclats de lumière repeints dans les trois chapitres, et le miroir de la Voix éclate pour de bon.
 - Hub : la musique est jouée par de vrais instruments. Après un premier tour de harpe et de célesta, le violoncelle du Chapitre I entre, puis un violon lui répond.
 - Chapitre II, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par une flûte qui arrive au fil du combat, sur le verre chanté et les cloches.
+- Le menu du chapitre III montre la vraie forêt du combat, et le vrai cerf qui guette devant la lune.
+- Dans l'ombre du menu du chapitre I, on devine le nouveau Colosse ; l'onde des cloches est peinte jusque dans les cinématiques.
 - Chapitre III, toutes les musiques rejouées avec de vrais instruments : la même berceuse, portée par un cor anglais qui arrive au fil du combat, sur la harpe et la cloche muette.

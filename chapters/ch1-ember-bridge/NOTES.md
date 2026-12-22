@@ -131,3 +131,5 @@ Kit des cinés : `78-cine-kit.js`. `CK.put` et `CK.spr` cuisent les calques d'un
 `64-music.js` ne fait plus que programmer des fichiers. `MFILE` : période de chaque boucle (doublée). `MFIN` : les trois fichiers du final, posés sur `FIN`. `RISE` : le choc de `musique-montee` tombe à 1,2 s, avancé ou retardé selon la rage. `gameGroups` : groupes de sons à décoder (palier en cours et suivant). Décision `docs/decisions/2026-12-22-c1-musiques.md`.
 ## 22 déc. 2026 · Effets repeints
 Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/23-fx-kit.js`), appelées depuis `38-p2-render.js`, `28-p1-render.js` (`BREACH`, puits cuit une fois), `46-p3-boss.js`, `49-p3-end.js`. Décision `docs/decisions/2026-12-22-effets-peints.md`.
+## 22 déc. 2026 · Menu et cinés accordés
+`61-menu-scene.js` : `MS_T.matiere`, part de la peinture du Colosse dans la silhouette. `88-cine-outro.js` : `OND_F`, ondes `LB.fx.onde`. `80-cine-intro.js` : `cadreTel`, le Veilleur à droite de la légende sur téléphone (`CK.legende`). Décision `docs/decisions/2026-12-22-coherence-menus-cines.md`.

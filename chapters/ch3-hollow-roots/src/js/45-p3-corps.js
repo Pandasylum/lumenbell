@@ -85,8 +85,7 @@ function ram(base,s,ax,back,len,wk,grow){const g=grow?1.16:1,end=[base[0]+s*ax*7
   /* mousse pendante : points d'attache */
   const mo=[[1,.45],[2,.3],[3,.35]].map(([j,u],i)=>{const sg=seg[j];return{p:sg.P[Math.round(u*(sg.P.length-1))],L:26+i*9,ph:i*1.9}});mo.push({p:bm[9],L:40,ph:4.1});
   return{seg,bm,fl,mo,base,s,wk}}
-function ramSpr(G,p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;G.seg.forEach(s=>s.P.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}));
-  return spr(x0-20,y0-10,x1+20,y1+16,c=>{const b=G.base,w=G.wk;
+function ramPeint(c,G,p){const b=G.base,w=G.wk;
     G.seg.slice(1).forEach((s,i)=>rub(c,s.P,s.W,p,{sec:1,n:s.ep?0:1,seed:i+3,li:.8,rim:1.3}));
     rub(c,G.bm,G.seg[0].W,p,{sec:1,n:3,seed:9,nl:1,li:.8,rim:1.3});
     /* fourches fondues : le plan clair passe d'un seul trait de l'andouiller à la perche */
@@ -94,7 +93,9 @@ function ramSpr(G,p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;G.seg.forEach(s=>s.P.forE
     /* perlures près de la meule */
     const r=rnd(77);for(let i=0;i<9;i++){const q=G.bm[1+Math.floor(r()*6)],d=(r()-.5)*7*w;c.fillStyle=i%2?p.l:p.s;c.beginPath();c.ellipse(q[0]+d,q[1]+d*.4,1.7,1.1,.4,0,7);c.fill()}
     /* meule : une couronne de perles d'os */
-    const a=Math.atan2(G.bm[1][1]-b[1],G.bm[1][0]-b[0])+PI/2;c.save();c.translate(b[0],b[1]);c.rotate(a);c.fillStyle=p.s;c.beginPath();c.ellipse(0,1,11.5*w*.92,5.6*w,0,0,7);c.fill();for(let i=0;i<7;i++){const x=(-9+i*3)*w;c.fillStyle=i>2?p.l:p.b;c.beginPath();c.ellipse(x,-1.2+Math.abs(i-3)*.7,2.4*w,3.3*w,0,0,7);c.fill()}c.restore()},1.9)}
+    const a=Math.atan2(G.bm[1][1]-b[1],G.bm[1][0]-b[0])+PI/2;c.save();c.translate(b[0],b[1]);c.rotate(a);c.fillStyle=p.s;c.beginPath();c.ellipse(0,1,11.5*w*.92,5.6*w,0,0,7);c.fill();for(let i=0;i<7;i++){const x=(-9+i*3)*w;c.fillStyle=i>2?p.l:p.b;c.beginPath();c.ellipse(x,-1.2+Math.abs(i-3)*.7,2.4*w,3.3*w,0,0,7);c.fill()}c.restore()}
+function ramSpr(G,p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;G.seg.forEach(s=>s.P.forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}));
+  return spr(x0-20,y0-10,x1+20,y1+16,c=>ramPeint(c,G,p),1.9)}
 
 /* ================= fleurs, feuilles, pétales (cuits) ================= */
 const PETC=[['#b3918c','#e5d1c7','#fff1e2'],['#aaac88','#d9e0bb','#fbfddf'],['#a894a0','#dcc8d2','#fbeef2']],WILC=[['#322920','#6c5440','#987d5d'],['#2b251f','#594837','#836d52'],['#3a3023','#7a6349','#8f7759']];
@@ -585,4 +586,6 @@ function eclatsN(c,u,K){const N=NA,W=['#594834','#28221b','#a77f50','#76694e'],s
   s(K.STX+40,K.STY-60,N.saut[0]+.05,24,W,380,326);s(K.STX+90,K.STY+12,N.saut[1],14,['#453d2d','#26241c','#817757'],210,327);
   for(let i=0;i<3;i++)s(K.CX-150+i*70,K.CY-300+i*24,N.ebr[0]+i*.12,8,['#3f6d35','#71a749','#594834'],190,330+i)}
 
-return{naissance,eclatsN,drawStump,drawStag,bras2,armDown,stumpPiece,chunks,foulee,rub,sp,spc,forme,fil,tr,mousse,poser,doigt,flux,mix,m2,EC,EO,OS,CO,SEV,SEH,PETC,WILC,BM,build:()=>nd(),SP:()=>(nd(),SP),spr,reset(){MS=M0();MC=M0()}}})(SP.p3a);
+/* le masque de face, sans rien cuire : bois et crâne aux mêmes places que dans la phase III (repère : entre les deux meules) ; bornes utiles x ±140, y -230 à 130 */
+function masque(c){for(const s of[-1,1])ramPeint(c,ram([s*17,-4],s,1,0,1,1.05),OS);machoire(c);crane(c)}
+return{masque,ORB,naissance,eclatsN,drawStump,drawStag,bras2,armDown,stumpPiece,chunks,foulee,rub,sp,spc,forme,fil,tr,mousse,poser,doigt,flux,mix,m2,EC,EO,OS,CO,SEV,SEH,PETC,WILC,BM,build:()=>nd(),SP:()=>(nd(),SP),spr,reset(){MS=M0();MC=M0()}}})(SP.p3a);

@@ -37,7 +37,8 @@ const CINE3=(()=>{
   const yeux=(c,x,y,s,a,t,i)=>{if(a<=.02)return;const cl=((t*.9+i*1.7)%3.7)<.14?.12:1,h=Math.min(1,a*1.4)*cl;c.save();c.translate(x+Math.sin(t*.6+i)*1.4,y);c.scale(s,s);
     for(const g of[-1,1]){c.save();c.translate(g*11,0);c.scale(g,h);c.rotate(.2);f(c,[[-9,3],[-1,-8,10,-4],[4,6,-9,3]],'#7f9a3e');f(c,[[-6.5,2],[0,-5.4,7.5,-3],[2.6,3.6,-6.5,2]],'#cfe06a');f(c,[[-2,.6],[1,-3.4,3.8,-1.8],[2,1.8,-2,.6]],'#f8ffd2');c.restore()}c.restore()};
   /* anneau d'onde : trait effilé, plus fin en haut */
-  const onde=(c,x,y,r,rgb,a,w,sy)=>{if(a<=0)return;c.save();c.translate(x,y);c.scale(1,sy||1);c.strokeStyle='rgba('+rgb+','+a+')';c.lineWidth=w;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();c.restore()};
+  /* onde de cloche, en coups de pinceau (LB.fx.onde) : r rayon, a force restante, w épaisseur */
+  const onde=(c,x,y,r,rgb,a,w,sy)=>{if(a<=.01)return;const g=c.globalAlpha;c.globalAlpha=g*Math.min(1,a*1.3);LB.fx.onde(c,x,y,r,r*(sy||1),.3,w*2.4,['rgb('+rgb+')','#fff6dc'],r*.012);c.globalAlpha=g};
   /* ---- lanterne du pied de la tour : potence de fer forgé, laiton, verre à quatre pans ---- */
   const LP=SC3.LP,FL=[LP.x,LP.y+18*LP.s];
   function lanterne(c,lit,t){const s=LP.s,q=Math.sin(t*1.1)*.03;c.save();c.translate(LP.x,LP.y);c.scale(s,s);
