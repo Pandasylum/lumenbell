@@ -141,3 +141,4 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## 22 déc. 2026 · Manette et son hors de la fenêtre
 `39-manette.js` : `LB.manette` rejoue les événements du clavier (rien à brancher dans un chapitre) ; hors combat, un panneau nouveau par-dessus le jeu s’ajoute à `COUCHES`. `12-audio.js` : `blur` coupe le son, un geste ou le retour du focus le relance.
+`05-access.js` : `LB.access` (get/set, voile(), foudre()) ; une secousse ou un éclair plein écran nouveau passe par là, un signal lu à la seule couleur prend `LB.access.T.violet` en mode daltonien. Sous-panneau : `page:'acc'` sur une ligne de `LB.SETTINGS_T`. `LB.input.bind` accepte `tenue()` et `tenu()`.

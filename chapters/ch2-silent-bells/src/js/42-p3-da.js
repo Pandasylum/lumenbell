@@ -317,7 +317,7 @@ function entree(c,t,rt_){const F=CFX,COEUR={x:TX-18,y:G-66},burst=3.5;
   F.air(c,t);
   return sh}
 /* >>> réactions de l'eau (planche C2 P3, 6 décembre 2026) : tout se passe dans l'eau, l'eau de cale au pied des personnages ou la ligne de mer ; dessin seulement, aucun temps du jeu */
-const EAU='214,255,244',RM=()=>typeof LB!=='undefined'&&LB.motion&&LB.motion.reduced()?.35:1;   // RM : flash plein écran atténué si mouvement réduit
+const EAU='214,255,244',RM=()=>typeof LB==='undefined'?1:(LB.motion&&LB.motion.reduced()?.35:1)*LB.access.voile();   // RM : flash plein écran atténué si mouvement réduit
 /* une ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
 function ride(c,x,u,w,a=1,y=G+4,col=EAU){if(u<=0||u>=1)return;const e=eo(u);ring(c,x,y,6+w*e,2+w*.15*e,`rgba(${col},${.75*a*(1-u)})`,2.8*(1-u)+.6)}
 /* gerbe de gouttes (u 0..1) : n gouttes, portée w, hauteur h ; elles retombent dans l'eau */

@@ -192,14 +192,14 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
  // 3b. reglages
  for(const lang of ['fr','en']){const tag='reglages '+lang,F=lang==='fr',{ctx,pg}=await open(b,{lang,tag,keys:{'lb-ch1-end':'1'},lit:'[1]'});await pg.click('#gateBtn');await pg.waitForTimeout(100);
   await pg.click('#setBtn');await pg.waitForTimeout(80);
-  const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].map(r=>r.innerText.replace(/\s+/g,' ').trim()),
+  const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].filter(r=>r.getClientRects().length).map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Musique 100 %','Bruitages 100 %','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music 100 %','Sound effects 100 %','Display Windowed ▾','Keys Action Space Pause P Retry R','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
+  const W=F?['Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Accessibilité ›','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music 100 %','Sound effects 100 %','Sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Accessibility ›','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.evaluate(()=>{for(const id of ['mus','snd']){const i=document.querySelector('.hsrow[data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}))}});await pg.waitForTimeout(50);
-  const K=await pg.evaluate(()=>({mus:localStorage.getItem('lb-mus'),snd:localStorage.getItem('lb-snd'),mo:localStorage.getItem('lb-pref-motion'),pr:[...document.querySelectorAll('.hsrow [aria-pressed=true]')].map(b=>b.dataset.v).join(' ')}));
-  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&!/true|false/.test(K.pr),tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
+  const K=await pg.evaluate(()=>({mus:localStorage.getItem('lb-mus'),snd:localStorage.getItem('lb-snd'),mo:localStorage.getItem('lb-pref-motion'),pr:[...document.querySelectorAll('.hsrow [aria-pressed=true]')].filter(b=>b.getClientRects().length).map(b=>b.dataset.v).join(' ')}));
+  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='false',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
   await pg.keyboard.press('Escape');await pg.waitForTimeout(50);check(await pg.evaluate(()=>document.getElementById('hset').hidden&&document.activeElement.id==='setBtn'),tag+' : Echap ferme les reglages');
   // dans les chapitres : son et musique relus
   await settle(ctx,()=>localStorage.getItem('lb-mus')==='0'&&localStorage.getItem('lb-snd')==='0',null,tag);

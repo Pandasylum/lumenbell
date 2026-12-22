@@ -266,6 +266,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '.hsx{position:absolute;top:6px;right:6px;width:'+S.touch+'px;height:'+S.touch+'px;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}\n'+
  '.hsx:hover{color:var(--fg)}\n'+
  '.hsrows{display:grid;gap:10px}\n'+
+ '.hsrow[data-page]{display:none}\n.hsbox.acc .hsrow{display:none}\n.hsbox.acc .hsrow[data-page]{display:flex}\n'+
  '.hsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}\n'+
  '.hsrow>span{font-size:15px}\n'+
  '.hsopts{display:flex;gap:4px}\n'+
@@ -555,13 +556,16 @@ LB.wardFx=(()=>{
 LB.input=(()=>{
   const act=e=>LB.touches.est('act',e),est=(id,e)=>LB.touches.est(id,e);let h={},bound=false;
   function bind(hh){h=hh;if(bound)return;bound=true;
-    const cv=document.getElementById('c'),ward=document.getElementById('ward'),rel=()=>{if(h.release)h.release()};
+    /* tenir en deux appuis (réglage deux) : quand le geste qui vient est une tenue (h.tenue), un appui la commence, le suivant la relâche ; h.tenu : la garde est tenue */
+    let verrou=false;
+    const appui=()=>{if(verrou&&h.tenu()){verrou=false;h.release();return}if(h.press)h.press();verrou=LB.access.get('deux')&&!!h.tenue&&h.tenue()&&h.tenu()};
+    const cv=document.getElementById('c'),ward=document.getElementById('ward'),rel=()=>{if(!verrou&&h.release)h.release()};
     if(LB.wardFx)LB.wardFx.bind();
     for(const t of [cv,ward]){if(!t)continue;
-      t.addEventListener('pointerdown',e=>{e.preventDefault();try{t.setPointerCapture(e.pointerId)}catch(x){}if(h.press)h.press()});
+      t.addEventListener('pointerdown',e=>{e.preventDefault();try{t.setPointerCapture(e.pointerId)}catch(x){}appui()});
       t.addEventListener('pointerup',rel);t.addEventListener('pointercancel',rel);t.addEventListener('lostpointercapture',rel)}
-    if(ward){ward.addEventListener('click',e=>{if(e.detail===0&&h.press)h.press()});ward.addEventListener('contextmenu',e=>e.preventDefault())}
-    window.addEventListener('blur',rel);
+    if(ward){ward.addEventListener('click',e=>{if(e.detail===0)appui()});ward.addEventListener('contextmenu',e=>e.preventDefault())}
+    window.addEventListener('blur',()=>{verrou=false;rel()});
     window.addEventListener('keyup',e=>{if(act(e)||e.key==='Enter')rel()});   /* Entrée : bouton d'action focalisé (clic clavier) */
     window.addEventListener('keydown',e=>{
       if(LB.settings.visible()||LB.settings.handled(e))return;   /* écran de démarrage : seul le bouton agit ; panneau de réglages : ses boutons et ses touches (LB.settings) */
@@ -576,7 +580,7 @@ LB.input=(()=>{
       if(LB.pause.visible()){if(ok&&!(a&&LB.pause.el.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.pause.enter()}return}
       if(LB.menu.visible()){const mn=document.getElementById('menu');if(ok&&!mn.contains(a)){e.preventDefault();mn.querySelector('#mphM [data-diff=normal]').click()}return}
       if(LB.card.visible()){if(ok&&!(a&&LB.card.el.ov.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.card.el.go.click()}return}
-      if(act(e)){e.preventDefault();if(h.press)h.press()}
+      if(act(e)){e.preventDefault();appui()}
     });
   }
   /* pause demandée hors clavier (roue de réglages en jeu) : comme P, sans rien faire déjà en pause, au menu ou sur l'écran de démarrage */
@@ -717,10 +721,22 @@ LB.cue=(()=>{
 LB.SETTINGS_T=[
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
-  {id:'help',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
+  {id:'bg',type:'toggle',label:['Sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
   {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   /* 38-affichage.js */
-  {id:'touches',type:'touches',utile:()=>LB.touches.utile()}   /* 37-touches.js ; absente au doigt */
+  {id:'touches',type:'touches',utile:()=>LB.touches.utile()},   /* 37-touches.js ; absente au doigt */
+  {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
+  /* sous-panneau Accessibilité (page:'acc') */
+  {id:'help',page:'acc',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
+  ...[['shake','Screen shake',"Secousses de l'écran"],['flash','Reduced flashes','Éclairs réduits'],['deux','Hold with two taps','Tenir en deux appuis'],['dalton','Colour-blind mode','Mode daltonien']]
+    .map(([k,en,fr])=>({id:k,page:'acc',type:'toggle',label:[en,fr],get:()=>LB.access.get(k),set:v=>LB.access.set(k,v)}))
 ];
+/* sous-panneau : la classe acc de .hsbox ne montre que les lignes data-page ; bouton ligne = row (type 'page') */
+LB.settingsPage={
+  monte(row,box){row.innerHTML='<span></span><div class="hsopts"><button type="button">›</button></div>';row.querySelector('button').addEventListener('click',()=>{box.classList.add('acc');box.dispatchEvent(new CustomEvent('lbpage'))})},
+  sync(row,S){row.firstChild.textContent=LB._(S.label[0],S.label[1]);row.querySelector('button').setAttribute('aria-label',LB._(S.label[0],S.label[1]))},
+  titre(box,principal){return box.classList.contains('acc')?LB._('Accessibility','Accessibilité'):principal},
+  retour(box){if(!box.classList.contains('acc'))return false;box.classList.remove('acc');box.dispatchEvent(new CustomEvent('lbpage'));const b=box.querySelector('.hsrow[data-id=acc] button');if(b)b.focus({preventScroll:true});return true}
+};
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
 LB.gearBtn=()=>'<button class="gear" id="mGear" type="button" aria-haspopup="dialog" aria-expanded="false">'+LB.GEAR_SVG+'</button>';
 /* roues de l'en-tête (après MENU) et de la ligne Pause / Réessayer : mêmes réglages que le menu, une seule implémentation (LB.settings.attach) */
@@ -741,20 +757,23 @@ LB.settings=(()=>{
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
-      if(S.type==='touches'){LB.touches.sync(row);continue}if(S.type==='liste'){LB.liste.sync(row,S);continue}
+      if(S.type==='touches'){LB.touches.sync(row);continue}if(S.type==='liste'){LB.liste.sync(row,S);continue}if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
       const off=!!(S.off&&S.off()),v=String(off?false:S.get()),op=S.opts||OPTS;row.firstChild.textContent=LB._(S.label[0],S.label[1]);
       if(S.type==='slider'){LB.slider.sync(row,S.get());continue}
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
   function lang(){if(!box)return;const st=LB._('Settings','Réglages');
-    box.querySelector('#lbSetT').textContent=st;box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
+    box.querySelector('#lbSetT').textContent=LB.settingsPage.titre(box.querySelector('.hsbox'),st);box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
     for(const g of [gear].concat(extra))if(g){g.setAttribute('aria-label',st);g.title=st}sync()}
   function toggle(on){if(!box||on===open)return;open=on;box.hidden=!on;for(const g of [gear].concat(extra))g.setAttribute('aria-expanded',String(on));
-    if(on){sync();try{box.querySelector('#lbSetX').focus({preventScroll:true})}catch(e){}}else try{(from&&from.offsetParent?from:gear).focus({preventScroll:true})}catch(e){}}
+    if(!on)box.querySelector('.hsbox').classList.remove('acc');
+    if(on){lang();try{box.querySelector('#lbSetX').focus({preventScroll:true})}catch(e){}}else try{(from&&from.offsetParent?from:gear).focus({preventScroll:true})}catch(e){}}
   function mount(stage,btn,onSet){
     hook=onSet||null;if(box)return box;gear=btn;
     box=LB.ui.mk('div',{class:'hset',id:'lbSet',role:'dialog','aria-modal':'true','aria-labelledby':'lbSetT',tabindex:'-1',hidden:''},'<div class="hsbox"><h2 id="lbSetT"></h2><button class="hsx" id="lbSetX" type="button">×</button><div class="hsrows"></div></div>');
     const rows=box.querySelector('.hsrows');
-    for(const S of LB.SETTINGS_T){if(S.utile&&!S.utile())continue;const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;
+    const inner=box.querySelector('.hsbox');inner.addEventListener('lbpage',()=>{lang();if(inner.classList.contains('acc'))box.querySelector('.hsrow[data-page] button:not(:disabled)').focus({preventScroll:true})});
+    for(const S of LB.SETTINGS_T){if(S.utile&&!S.utile())continue;const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;if(S.page)row.dataset.page=S.page;
+      if(S.type==='page'){LB.settingsPage.monte(row,inner);rows.appendChild(row);continue}
       if(S.type==='touches'||S.type==='liste'){if(S.type==='liste')LB.liste.monte(row,S);else LB.touches.monte(row);rows.appendChild(row);continue}
       row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
@@ -763,11 +782,11 @@ LB.settings=(()=>{
       rows.appendChild(row)}
     stage.appendChild(box);
     gear.addEventListener('click',e=>{e.stopPropagation();toggle(!open)});
-    box.querySelector('#lbSetX').addEventListener('click',()=>toggle(false));
+    box.querySelector('#lbSetX').addEventListener('click',()=>{if(!LB.settingsPage.retour(inner))toggle(false)});
     box.addEventListener('click',e=>{if(e.target===box)toggle(false)});
     window.addEventListener('keydown',e=>{if(!open)return;last=e;   /* last : touche prise par le panneau (LB.input l'ignore, même si le panneau vient de se fermer) */
-      if(e.key==='Escape'){e.preventDefault();toggle(false)}
-      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled),input:not(:disabled)')],i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
+      if(e.key==='Escape'){e.preventDefault();if(!LB.settingsPage.retour(inner))toggle(false)}
+      else if(e.key==='Tab'){const f=[...box.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(e=>e.getClientRects().length),i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}});
     lang();
     return box;
   }

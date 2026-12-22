@@ -158,7 +158,7 @@ LB.audio=(()=>{
   ['click','pointerup','mousedown','touchend','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(!ctx||ctx.state!=='running'||!ctx.__u)unlock()},true));
   document.addEventListener('visibilitychange',()=>background(document.hidden));
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
-  window.addEventListener('blur',()=>background(true));window.addEventListener('focus',()=>background(document.hidden)); /* fenêtre plus active : son coupé (Kevin, 22 déc. 2026) */
+  window.addEventListener('blur',()=>{if(document.hidden||!LB.access.get('bg'))background(true)});window.addEventListener('focus',()=>background(document.hidden)); /* fenêtre plus active : son coupé (Kevin, 22 déc. 2026) */
   Object.assign(A,{
     ensure,background,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},

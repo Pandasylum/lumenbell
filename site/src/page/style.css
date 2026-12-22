@@ -82,6 +82,9 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hsx{position:absolute;top:6px;right:6px;width:var(--touch);height:var(--touch);border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}
 .hsx:hover{color:var(--fg)}
 .hsrows{display:grid;gap:10px}
+.hsrow[data-page]{display:none}
+.hsbox.acc .hsrow{display:none}
+.hsbox.acc .hsrow[data-page]{display:flex}
 .hsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
 .hsrow>span{font-size:15px}
 .hsopts{display:flex;gap:4px}
