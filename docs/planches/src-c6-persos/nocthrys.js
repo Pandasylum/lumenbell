@@ -27,7 +27,7 @@ const mach=()=>cale(170,70,150,10,c=>{for(let i=0;i<8;i++){const x=-124+i*10,l=i
 const CO=[[-70,-206],[-24,-246],[50,-262],[130,-240],[214,-196],[272,-140],[262,-84],[196,-58],[96,-62],[18,-74],[-44,-104],[-82,-152]];
 const corps=bl=>cale(400,280,110,275,c=>{plaques(c,CO,[-90,-270,380,220],27,.42,(x,y)=>.42-.0016*(x+20)-.0019*(y+190),41,{luit:1});
   /* ventre : lames larges */for(let i=0;i<8;i++){const u=i/7,x=lp(-72,150,u),y=lp(-140,-60,Math.pow(u,.6));eclat(c,[[x-16,y-26],[x+18,y-14],[x+20,y+12],[x-2,y+12],[x-20,y-4]],[x-2,y-6],.3-.08*u,{ar:1.200})}
-  /* crête */for(let i=0;i<8;i++){const u=i/7,x=lp(-10,232,u),y=lp(-250,-186,Math.pow(u,1.5))-8*Math.sin(u*3.1);corne(c,x,y+6,-1.250+u*.5,52-24*Math.abs(u-.35),10,.2,.36-.1*u)}
+  /* crête */for(let i=0;i<8;i++){if(i===1||i===2)continue;/* la place de la selle */const u=i/7,x=lp(-10,232,u),y=lp(-250,-186,Math.pow(u,1.5))-8*Math.sin(u*3.1);corne(c,x,y+6,-1.250+u*.5,52-24*Math.abs(u-.35),10,.2,.36-.1*u)}
   c.save();c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(0,-180,60,-50);g.addColorStop(0,'rgba(6,4,14,0)');g.addColorStop(1,'rgba(6,4,14,.72)');c.fillStyle=g;c.fillRect(-110,-275,400,280);c.restore();
   if(bl){/* blessure : plaques arrachées, chair violette */const L=[[-10,-196],[24,-214],[44,-190],[70,-196],[60,-160],[78,-138],[40,-134],[18,-150],[-8,-142],[4,-168]];poly(c,L,'#07040e');for(let i=0;i<6;i++)K6.ruban(c,K6.chaineT(lp(2,62,i/5),-138-i%2*6,-1.500+.1*i,46,{amp:0,curl:.4*(i%2?1:-1),n:8}),5,{v:.4,eff:.3,mou:1});brise(c,L.concat([L[0]]),T('obs',.9),1.800);for(const q of [[[-10,-196],[-34,-206],[-46,-190]],[[78,-138],[100,-128],[112,-140]],[[24,-214],[30,-236]]]){brise(c,q,T('lum',.2,.6),4);brise(c,q,T('lum',.7),1.500)}}},2);
 /* plaie en forme de lame : l'épée du Doyen, un losange long et une garde */
@@ -64,25 +64,24 @@ function face(c,p,a,s,t,o){c.save();c.translate(p[0],p[1]);c.rotate(a);c.scale(s
   pose(c,Q.tete);const k=(o.oe==null?1:o.oe)*cligne(t,6.3,2);if(k>.1){lueur(c,-55,-15,26,.6*k);poly(c,[[-66,-19*k-0],[-50,-19*k],[-43,-13],[-54,-14+3.500*k],[-64,-14]],T('lum',.55));poly(c,[[-62,-17.500],[-52,-18*k],[-48,-14],[-55,-13]],T('lum',.86));c.fillStyle='#07030e';c.beginPath();c.ellipse(-55,-15.500,1.300,3.400*k,.1,0,TAU);c.fill()}
   c.restore()}
 /* o : pose 'vol' (dressé) ou 'sol' (abattu) ; bl blessé ; cav(c) : cavalier dessiné entre le corps et l'aile proche */
-function draw(c,x,y,t,o){o=o||{};const s=o.s||1,sol=o.pose==='sol',b=Math.sin(t*1.050)*(sol?2.5:4),bt=Math.sin(t*1.400);c.save();c.translate(x,y);c.scale(s,s);
+function draw(c,x,y,t,o){o=o||{};let col;const s=o.s||1,sol=o.pose==='sol',b=Math.sin(t*1.050)*(sol?2.5:4),bt=Math.sin(t*1.400);c.save();c.translate(x,y);c.scale(s,s);
   c.fillStyle='rgba(5,3,10,.55)';c.beginPath();c.ellipse(70,3,300,12,0,0,TAU);c.fill();
   if(!sol){
     aile(c,[34,-232+b],{t,a:-.8+.09*bt,mir:-1,k:.98,far:1,dech:o.bl?1:.3,vn:1,tp:-.1});
     /* queue */echine(c,[[236,-120+b],[330,-70],[400,-30+8*bt],[452+10*bt,-120+12*Math.sin(t*1.400-1)]],13,34,4,{v:.22,cr:-1});
     pose(c,Q.patte2,-34,-184+b*.4,.06,1,.98);pose(c,o.bl?Q.corps1:Q.corps0,0,b);pose(c,Q.cuisse,196,-70+b*.3);
-    /* aile proche, derrière le cavalier */aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.400-.25),k:1.0,dech:o.bl?1.200:.35,vn:1});
+    /* aile proche, derrière le cavalier */aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.400-.25),k:1.0,dech:o.bl?1.200:.35,vn:1,B:[222,-186+b]});
     if(o.cav)o.cav(c,b);
     const H=[-196+Math.sin(t*.7)*8,-286+Math.sin(t*1.050-.5)*7],L=[[-18,-186+b],[-108,-196+b],[-66,-352+b],[H[0]+18,H[1]+6]];
     pose(c,Q.patte,38,-180+b*.4,-.03,1,.98);echine(c,L,11,52,27,{v:.36,cr:1});c.save();c.translate(...bz(L,.2));c.rotate(.25);plaie(c);c.restore();
-    /* collier du Lié : chaîne et anneau au cou */const q=bz(L,.52);if(!o.sansA){for(const d of [1])chaine(c,[[q[0]-40,q[1]-8],[q[0]-26,q[1]+22],[q[0]+20,q[1]+30],[q[0]+42,q[1]+2]],8,9,.5);VH.anneau(c,q[0]-6,q[1]+40+Math.sin(t*1.050)*2,17,.1*bt)}
-    const g=o.g==null?.12+.88*tic(t,7,2.500,2.800):o.g;face(c,H,-.12-.05*Math.sin(t*.7)-.12*g,1.050,t,{g,oe:o.oe})
+    /* collier du Lié : chaîne et anneau au cou */const q=bz(L,.52);col=[q[0]+38,q[1]+8];if(!o.sansA){for(const d of [1])chaine(c,[[q[0]-40,q[1]-8],[q[0]-26,q[1]+22],[q[0]+20,q[1]+30],[q[0]+42,q[1]+2]],8,9,.5);VH.anneau(c,q[0]-6,q[1]+40+Math.sin(t*1.050)*2,17,.1*bt)}
+    const g=o.g==null?.12+.88*tic(t,7,2.500,2.800):o.g;if(o.dev)o.dev(c,b,col);face(c,H,-.12-.05*Math.sin(t*.7)-.12*g,1.050,t,{g,oe:o.oe})
   }else{
     /* abattu : corps couché, cou à terre, aile proche rabattue en rempart */
     c.save();c.translate(60,62);aile(c,[70,-226],{t:t*.5,a:-.35+.03*bt,k:.9,far:1,dech:1.300,vn:0,ouv:.7});echine(c,[[236,-120+b],[330,-90],[390,-66],[446,-72+4*bt]],13,34,4,{v:.2,cr:-1});pose(c,Q.corps1,0,b);pose(c,Q.cuisse,196,-112);c.restore();
-    if(o.cav)o.cav(c,b);
     const H=[-236,-34+b*.3],L=[[34,-120+b],[-50,-176+b],[-130,-70],[H[0]+18,H[1]+4]];echine(c,L,11,50,26,{v:.32,cr:1});c.save();c.translate(...bz(L,.24));c.rotate(.5);plaie(c);c.restore();{const q=bz(L,.56);chaine(c,[[q[0]-30,q[1]-38],[q[0]-12,q[1]-6],[q[0]+4,q[1]+20],[q[0]-14,q[1]+38]],8,8,.5);VH.anneau(c,q[0]-26,q[1]+42,17,.1)}
-    face(c,H,.03+.01*bt,1.050,t,{g:.08+.05*bt,oe:o.oe==null?.55:o.oe});
-    /* aile proche : elle retombe devant, du dos jusqu'au sol */aile(c,[160,-150+b],{t:t*.6,a:-2.500+.02*bt,k:.82,dech:1.300,vn:1,pli:.16,dgs:[2.250,1.880,1.500,1.150],dl:1.020,B:[176,-24]});if(o.dev)o.dev(c,b)
+    face(c,H,.03+.01*bt,1.050,t,{g:.08+.05*bt,oe:o.oe==null?.55:o.oe});if(o.cav)o.cav(c,b);
+    /* aile proche : son os reste à portée de main, cv la ramène devant celui qui s'abrite. dev reçoit le point à empoigner */const v=o.cv||0,m=(a,z)=>lp(a,z,v),A=aile(c,[176,-160+b],{t:t*.6,a:m(-2.300,-2.450)+.02*bt,k:.96,dech:1.300,vn:1,pli:m(.1,.3),dgs:[m(1.900,2.300),m(1.600,1.960),m(1.300,1.620),m(1,1.280)],dl:1.020,B:[206,-30]});if(o.dev)o.dev(c,b,A.W)
   }c.restore()}
 function init(){Q.tete=tete();Q.mach=mach();Q.corps0=corps(0);Q.corps1=corps(1);Q.patte=patte(0);Q.patte2=patte(1);Q.cuisse=cuisse()}
 return{Q,init,draw,aile,echine,corne,plaques,plaie,face}})();

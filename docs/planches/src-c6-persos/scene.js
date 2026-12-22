@@ -13,8 +13,8 @@ const VUES=[
  {lab:'2 · Le Roi Spectral',f(c,t,b){VH.roi(c,650,GY,t,{ouv:0,bl:b});veil(c,270,t)},z:[640,220,2.100]},
  {lab:'3 · L’armure ouverte',f(c,t,b){VH.roi(c,650,GY,t,{ouv:1,bl:b});veil(c,250,t)},z:[620,210,1.900]},
  {lab:'Il ouvre son armure',f(c,t,b){VH.ouvre(c,650,GY,t,cyc(t),{bl:b});veil(c,250,t)},z:[620,210,1.900]},
- {lab:'4 · Lié au dragon',f(c,t,b){NO.draw(c,560,GY,t,{s:.92,bl:b,cav:(c,b)=>MO.lie(c,78,-232+b,t,.8)});veil(c,110,t)},z:[560,190,1.900]},
- {lab:'5 · Tombé',f(c,t,b){NO.draw(c,640,GY,t,{s:.95,bl:1,pose:'sol',cav:(c,b)=>MO.tombe(c,64,-150,t,.95),dev:(c,b)=>MO.prise(c,64,-150,t,.95)});veil(c,140,t)},z:[610,260,1.900]},
+ {lab:'4 · En selle',f(c,t,b){NO.draw(c,560,GY,t,{s:.92,bl:b,...MO.enSelle(t)});veil(c,110,t)},z:[560,190,1.900]},
+ {lab:'5 · À terre',f(c,t,b){NO.draw(c,680,GY-6,t,{s:.92,bl:1,pose:'sol',...MO.aTerre(t)});veil(c,130,t)},z:[590,290,1.900]},
  {lab:'6 · Le monstre',f(c,t,b){MO.monstre(c,620,GY,t,{bl:b});veil(c,220,t)},z:[610,200,1.800]},
  {lab:'Tout tombe',f(c,t){VH.agenoux(c,620,GY,t);veil(c,300,t)},z:[590,370,2.500]}];
 return{plans:VUES,init(){F.fond=fond();VH.init();NO.init();MO.init()},draw(c,i,t,o){o=o||{};const v=VUES[i];c.save();if(o.pres){const z=v.z;c.translate(480,270);c.scale(z[2],z[2]);c.translate(-z[0],-z[1])}c.drawImage(F.fond,-AI,0,W+2*AI,H);v.f(c,t,o.bl);c.restore()}};
