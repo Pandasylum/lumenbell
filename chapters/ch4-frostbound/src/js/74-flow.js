@@ -26,6 +26,11 @@ function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r|
 function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
+/* le geste qui vient est-il une tenue ? (réglage « tenir en deux appuis », LB.input) */
+function tenueQuiVient(){if(S.mode!=='play'||S.paused)return false;
+  if(S.f){const q=cible();return!!q&&(q.g==='tenir'||q.g==='lacher')}
+  if(S.g){const b=cibleP2();return!!b&&(b.g==='tenir'||b.g==='lacher')}
+  const b=S.g3&&cible3();return!!b&&(GEST[b.k]==='tenir'||GEST[b.k]==='relache')}
 /* un seul bouton : un appui bloque, le garder tient */
 function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(S.g)return appuieP2();appuieP3()}
 function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);const tenu=S.held;S.held=false;if(tenu&&S.mode==='play'){if(S.f)relacheP1();else if(S.g)relacheP2();else relacheP3()}}

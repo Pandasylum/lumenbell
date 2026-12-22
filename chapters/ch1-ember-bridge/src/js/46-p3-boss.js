@@ -367,7 +367,7 @@ function col3CnFoudre(u,T){
   if(u<T){o={...K3_DOS};const k=k3ez((u-R0-CN3.ko.foudre)/CN3.ko.in)*(1-k3ez((u-T)/.06));COL3.ko=k3sonne(o,k);o.fissure=.4}
   else{const s=u-T,cho={...K3_SONNE,lean:.34,tete:.62,plie:1,drop:14,off:[-96,40],nn:[70,-40],jaw:16},ab={...K3_DOS,lean:-.34,plie:1,drop:20,tete:-.28,off:[-84,96],nn:[-20,24],eteint:.6},fin={...K3_DOS,lean:-.06,tete:-.06,fissure:.55};
     o={...k3keys(s,[[0,cho],[.4,cho],[.8,ab],[1.5,ab],[2.2,fin]])};COL3.ko=0;
-    o.flash=s<.5?(reduce?.3:Math.sin(s*46)>0?.75:.12):0;o.fissure=1-.45*k3ez((s-1.5)/.7);if(s<.5&&!reduce)o.dx+=Math.sin(R.time*70)*7}
+    o.flash=s<.5?(reduce||LB.access.get('flash')?.3:Math.sin(s*46)>0?.75:.12):0;o.fissure=1-.45*k3ez((s-1.5)/.7);if(s<.5&&!reduce)o.dx+=Math.sin(R.time*70)*7}
   return o}
 /* pose du contre en cours (et du coup encaissé qui suit) ; null hors contre */
 function col3Contre(fb){

@@ -138,3 +138,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## 22 déc. 2026 · Écrans PC et téléphone, consignes, touches
 `36-ecran.js` : `LB.ECRAN_CSS()` ajoutée en fin de `LB.UI_CSS` (chapitres, jamais le hub), réglages `LB.ECRAN_T` et `LB.pc` dans `00-lb.js` ; `LB.consigne(id)` à appeler à chaque image tant que la leçon attend. `37-touches.js` : `LB.touches.est(geste, e)` remplace toute liste de touches en dur (`LB.input.ACT` n'existe plus). `LB.pause` : Réessayer et Options ajoutés. `38-affichage.js` : `LB.affichage` (plein écran, redemandé au premier geste de chaque page) et `LB.liste` (menu déroulant d'une ligne de réglage, type 'liste'). Pièges : `--wc` est la charge du bouton d'action ; `#menuBtn` et `#retryBtn` restent dans la page, cachés au PC, car Réessayer et des tests passent par eux.
+
+## 22 déc. 2026 · Manette et son hors de la fenêtre
+`39-manette.js` : `LB.manette` rejoue les événements du clavier (rien à brancher dans un chapitre) ; hors combat, un panneau nouveau par-dessus le jeu s’ajoute à `COUCHES`. `12-audio.js` : `blur` coupe le son, un geste ou le retour du focus le relance.
+`05-access.js` : `LB.access` (get/set, voile(), foudre()) ; une secousse ou un éclair plein écran nouveau passe par là, un signal lu à la seule couleur prend `LB.access.T.violet` en mode daltonien. Sous-panneau : `page:'acc'` sur une ligne de `LB.SETTINGS_T`. `LB.input.bind` accepte `tenue()` et `tenu()`.

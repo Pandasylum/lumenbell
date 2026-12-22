@@ -32,7 +32,8 @@ LB.touches=(()=>{
   function sync(row){row.firstChild.textContent=LB._('Keys','Touches');const d=row.querySelector('.hsdef');d.textContent=LB._('Default','Par défaut');d.disabled=!Object.keys(lit()).length;
     row.querySelectorAll('.hstouche').forEach(b=>{const id=b.dataset.t,on=!!attente&&attente.b===b;b.previousSibling.textContent=NOM[id]();
       b.textContent=on?'…':nom(id);b.setAttribute('aria-pressed',String(on))})}
-  return{est,nom,monte,sync,utile:()=>!LB.coarse,choix:()=>!!attente};
+  const touche=id=>({key:de(id).l,code:de(id).c});   /* événement clavier de ce geste (LB.manette) */
+  return{est,nom,touche,monte,sync,utile:()=>!LB.coarse,choix:()=>!!attente};
 })();
 LB.TOUCHES_CSS=()=>`
 .hstouches{border-top:1px solid color-mix(in srgb,var(--lis,#ffe2be) 25%,transparent);padding-top:10px}

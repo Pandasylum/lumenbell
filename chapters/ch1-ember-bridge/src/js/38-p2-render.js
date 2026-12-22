@@ -399,7 +399,7 @@ function drawHits2(){
       if(d>.0&&!reduce)COLFX.eclats(ctx,x,gy,d,16,['#7a4048','#2a1224','#ff9a35'],260,100,gy+8,520);
       if(d<-.12){ /* flèche : orange, puis rouge quand il faut esquiver */
         const red=d>=-.3,al=red?.95:.35+.35*Math.abs(Math.sin(Q.time*18));
-        ctx.save();ctx.fillStyle=red?'rgba(255,45,40,'+al+')':'rgba(255,150,50,'+al+')';ctx.beginPath();ctx.moveTo(x-12,26);ctx.lineTo(x+12,26);ctx.lineTo(x,52);ctx.closePath();ctx.fill();ctx.restore();
+        ctx.save();ctx.fillStyle=red?(LB.access.get('dalton')?'rgba('+LB.access.T.violetRgb+','+al+')':'rgba(255,45,40,'+al+')'):'rgba(255,150,50,'+al+')';ctx.beginPath();ctx.moveTo(x-12,26);ctx.lineTo(x+12,26);ctx.lineTo(x,52);ctx.closePath();ctx.fill();ctx.restore();
       }
     }else if(h.k==='fire'){
       /* boule de feu (Difficile) : même style que les tornades, aplats découpés ; annoncée à la gueule (FEU.tell) par une étoile qui grandit, puis vol (FEU.fly) */
@@ -572,7 +572,7 @@ function renderQ(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();
-  if(Q.shake>0&&!reduce){const sk=Q.mode==='lake'?.35:1;ctx.translate(rand(-1,1)*Q.shake*sk,rand(-1,1)*Q.shake*sk)} /* fin de phase II : secousse adoucie */
+  if(Q.shake>0&&!reduce&&LB.access.get('shake')){const sk=Q.mode==='lake'?.35:1;ctx.translate(rand(-1,1)*Q.shake*sk,rand(-1,1)*Q.shake*sk)} /* fin de phase II : secousse adoucie */
   if(Q.cn&&Q.cn.k==='final'&&!reduce){const k=COLFX.choc(Q.cn.t,1.55,1,.2)*7;ctx.translate(rand(-1,1)*k,rand(-1,1)*k)} /* le coup ultime secoue l'écran en plus */
   DYN.cam(Q,2);
   fdRec();

@@ -6,7 +6,7 @@
    Écran 960 × 540. Aucun halo additif : lueurs en dégradé radial plein (pas de mode « screen »). Formes peintes de LB.fx (éclair, onde, lames, foyer) : ni trait ni anneau (22 déc. 2026). Flash plein écran atténué si mouvement réduit. */
 LB.foudre=(()=>{
   const W=960,H=540,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,S01=(t,a,d)=>cl((t-a)/d),eo=k=>1-(1-k)*(1-k),lp=(a,b,u)=>a+(b-a)*u;
-  const rm=()=>LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1,FX=LB.fx;
+  const rm=()=>(LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1)*LB.access.voile(),FX=LB.fx;
   const gl=(c,x,y,r,rgb,a)=>{if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+cl(a)+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
   /* or peint, du bord au cœur ; COL : la colonne, demi-largeurs et tons */
   const TL=['#e2932f','#ffd06a','#fff8dc'],TO=['#f0ae48','#fff0b8'],TF=['rgba(240,166,62,.75)','#ffd97e','#fffbea'],COL=[[150,'rgba(255,176,60,.3)'],[92,'rgba(255,206,104,.55)'],[46,'rgba(255,240,190,.9)'],[20,'#fffdf4']],

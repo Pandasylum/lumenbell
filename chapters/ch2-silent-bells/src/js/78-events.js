@@ -12,7 +12,8 @@ $('skip').addEventListener('click',skip);
    for all (keys can be changed: LB.touches); P / Escape pause; R retry; Enter / Space on a card, the pause and the menu (Normal). This chapter's phase cinematics
    (S.mode 'cine') take every key: Enter / Escape skip (the prologue and the epilogue are LB.cine's). */
 function retryKey(){if(S.mode!=='play'&&S.mode!=='dead')return;LB.pause.hide();S.d.trial?startRun(S.dk,true):retryPhase()}
-LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
+LB.input.bind({press:down,release:up,tenu:()=>S.held,tenue:()=>{if(S.phase!==3)return false;if(S.learn&&S.learn.th)return true;
+  let n=null,a=1e9;for(const th of S.threats){if(th.done||th.real===false)continue;const t=th.hold?th.ta:th.ti;if(t!=null&&t<a){a=t;n=th}}return!!n&&!!n.hold},pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
   skip:e=>{if(S.mode!=='cine')return false;const k=e.key;if(k==='Enter'||k==='Escape'){e.preventDefault();skip()}else if(LB.input.act(e))e.preventDefault();return true}});
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.mode==='play')setPause(true);MUSIC.stop();MUSIC.bedStop()}else if(!$('menu').hidden)setTheme(4)});

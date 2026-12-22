@@ -2,6 +2,7 @@
 # (dans l'IIFE du chapitre, juste apres son ouverture). Colles bout a bout, sans rien ajouter : l'ordre compte.
 js/00-lb.js
 js/04-store.js
+js/05-access.js
 js/08-lang.js
 js/09-mem.js
 js/10-loop.js
@@ -27,3 +28,4 @@ js/36-ecran.js
 js/37-touches.js
 js/38-affichage.js
 js/39-vortex.js
+js/39-manette.js

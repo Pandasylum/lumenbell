@@ -338,7 +338,7 @@ function renderR(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();
-  if(R.shake>0&&!reduce)ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
+  if(R.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
   DYN.cam(R,3);
   r3Background();
   r3Ground();

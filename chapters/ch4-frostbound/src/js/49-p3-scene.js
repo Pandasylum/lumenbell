@@ -77,7 +77,7 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
     if(k==='rate');else if(k==='meche'||k==='rature'||k==='couture'||k==='hamecon'){if(t>Tc&&t<Th+.5){v.pose='counter';v.k=ez(S01(t,Tc,.14))*(1-ez(S01(t,Th+.2,.3)))}}
     else if(k==='comete'||k==='const'){if(t>Tc&&t<Th+.1){v.pose='cast';v.k=1}}
     else{const g=/foudre|delie|fin|eclat/.test(k);up(g?.4:.2,g?.6:.2)}}
-  if(S.pl.deny>0)v.opt.lanternCol=LB.DENY_COL;
+  if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
 const SU=[BALL[0]+104,BALL[1]-66];
@@ -184,7 +184,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
   if(fixe){sh=0;z=1}
-  c.save();TF.cam(c,430,300,fixe);if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(!fixe)sh+=S.shake*.35;if(sh>0)c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
+  c.save();TF.cam(c,430,300,fixe);if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(!fixe)sh+=S.shake*.35;if(sh>0&&LB.access.get('shake'))c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
   if(arch)roomBack(c,T);else voidBack(c,T);
   if(R&&R.back)R.back(c,t,T,sg);
   if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th)}

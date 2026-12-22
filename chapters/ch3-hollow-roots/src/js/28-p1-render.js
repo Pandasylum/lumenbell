@@ -270,7 +270,8 @@ function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.
     if(F.perfect&&!F.dome){X.save();seveParfait(X,HXF+16+GUARD_FX.r*1.25,HYF-80,HYF+4,t-F.t0,(F.t0*10|0)+3);X.restore()}}
   }
 function drawHero(t){const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
-  try{r=LB.drawWatcher(X,0,0,p.pose,t,p.o)}catch(e){r=null}
+  const o=S.mode==='play'&&S.pl&&S.pl.deny>0?Object.assign({},p.o,{lanternCol:LB.watcherLanternCol(S.pl)}):p.o;   /* appui refusé : même retour qu'aux chapitres I et II */
+  try{r=LB.drawWatcher(X,0,0,p.pose,t,o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(X,HXF,HYF,S.pl);   /* barre de récupération sous les pieds, repère d'aide commun (comme au C2) */
   /* tenir : le dôme se charge ; la charge éteinte (relâcher ne repousse plus), il tremble en ambre et s'estompe, pour qu'on voie qu'il faut relâcher */
@@ -307,7 +308,7 @@ function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
-  const sh=S.shake>0?Math.sin(now*90)*S.shake*.3:0;
+  const sh=S.shake>0&&LB.access.get('shake')?Math.sin(now*90)*S.shake*.3:0;
   X.save();X.translate(sh,0);DY3.cam(X,now);if(S.ph===1)decor(X,W,H,now,{});   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(S.ph===2){D2.draw(now);ov.rg=S.rgE}

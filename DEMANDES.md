@@ -16,3 +16,4 @@ Une demande par entrée : date, chapitre demandeur, besoin, statut. Une demande 
 - 2026-12-07 · C3 lot 1 · héros dessiné, lecture des appuis, coque CSS : fait (le C3 tourne sur `shared/`).
 - 2026-12-18 · Veilleur, coup reçu sans effet « caoutchouc » : fait (PR 376, `shared/js/20-watcher.js`).
 - 2026-12-21 · C4 cinés (Kevin) · bâton raccourci dans la pose `raise` : fait (longueur constante, nouveau Veilleur).
+

@@ -12,7 +12,7 @@ const ez=k3ez,cl=k3cl,lerp=k3l,bosse=k3bump,cles=k3keys,choc=COLFX.choc,poly=COL
 const GARDE=K3B,SONNE=K3_SONNE,DOS=K3_DOS;
 const rnd=k3rnd;
 const FANAL=[68,376+DY3];                     /* le fanal : foyer de la flamme */
-const FL_=reduce?.3:1;                        /* intensité des éclairs et flashs blancs */
+const FL_=()=>(reduce?.3:1)*LB.access.voile();                        /* intensité des éclairs et flashs blancs */
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
 const ombre=(c,x,rx,a)=>{c.fillStyle='rgba(3,2,10,'+a+')';c.beginPath();c.ellipse(x,DECK3+3,rx,Math.max(4,rx*.15),0,0,TAU);c.fill()};
@@ -32,7 +32,7 @@ function poseFin(t){
  const tenu={P:[-60,-150],a:165,g:200,wN:1,wF:1,s:1,r:0};   /* la masse tenue à deux mains devant lui */
  const o={kneel:0,...cles(t,[[0,{...rage,kneel:0}],[T_F,{...rage,kneel:0}],[T_F+.02,{...choc_,kneel:0}],[GENOU,{...choc_,kneel:0}],[3,genou],[CHUTE,genou]])};
  if(t<JET){const q=ez((t-T_F)/.25);['P','a','g','wN','wF','s','r'].forEach(n=>o[n]=Array.isArray(tenu[n])?tenu[n].map((v,i)=>lerp(GARDE[n][i],v,q)):lerp(GARDE[n],tenu[n],q))}
- if(t>T_F&&t<GENOU+.15){o.flash=reduce?.4:Math.sin((t-T_F)*46)>0?.75:.12;if(!reduce)o.dx+=Math.sin(t*70)*7}
+ if(t>T_F&&t<GENOU+.15){o.flash=reduce||LB.access.get('flash')?.4:Math.sin((t-T_F)*46)>0?.75:.12;if(!reduce)o.dx+=Math.sin(t*70)*7}
  o.rage=t<T_F+.12?1:0;o.fl=t<T_F+.12?.55:0;
  for(const c of [...COUPE,COUP]){const h=choc(t,c,.55,.2);if(t>c){o.lean+=.16*h;o.dx+=18*h;o.tete+=.2*h;if(t<c+.08)o.flash=.5}}
  if(t>COUP&&t<CHUTE){if(!reduce)o.dx+=Math.sin(t*64)*4;o.jaw=16}
@@ -138,7 +138,7 @@ function scene(c,t){
  FENETRES.forEach(({x,y,k},i)=>{const q=choc(t,GLAS+FIN.echo[0]+i*FIN.echo[1],.9,.25);if(t>GLAS+FIN.echo[0]+i*FIN.echo[1]&&q>0)glow(c,x,y,70*k/.66,'255,214,130',.8*q)});
  c.restore();air(c,t);
  const ecl=t>T_F&&t<T_F+.07?.42:t>T_F+.2&&t<T_F+.25?.25:0;if(ecl&&!reduce)rect(c,0,0,960,540,'rgba(228,234,255,'+ecl+')');
- [JET,...COUPE,COUP,CHUTE+.55].forEach(T=>{const v=t-T;if(v>0&&v<.18)rect(c,0,0,960,540,'rgba(255,255,255,'+.35*FL_*(1-v/.18)+')')})}
+ [JET,...COUPE,COUP,CHUTE+.55].forEach(T=>{const v=t-T;if(v>0&&v<.18)rect(c,0,0,960,540,'rgba(255,255,255,'+.35*FL_()*(1-v/.18)+')')})}
 
 /* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
 /* fenêtres des tours du décor (DK.T.p3.tours) : grises tant que la tour n'a pas répondu, dorées ensuite ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
