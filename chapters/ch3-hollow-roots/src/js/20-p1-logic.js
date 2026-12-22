@@ -123,6 +123,8 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
   const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
+  /* blessures (25-egares-corps.js) : instants où la foudre des rages 1 et 2 les casse ; ce qui manque casse au dernier assaut */
+  if(ser.fin)S.ble=[0,1].map(i=>S.ble&&S.ble[i]!=null?S.ble[i]:gt+P1.end.boom);else if(ser.rage){S.ble=S.ble||[];S.ble[ser.rage-1]=gt+R.hitRage}
   S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
 /* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre III ; le point visé est celui de la gerbe du boss (DY3_T.gerbe). */
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:14};
