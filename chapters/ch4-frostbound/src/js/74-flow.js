@@ -10,7 +10,7 @@ function entre(ph,garde){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
   LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();$('skip').hidden=!vu('cine-p'+ph+'in')}
 function carteEntree(){const T=TXT[S.ph];LB.store.set(LB.key('cine-p'+S.ph+'in'),'1');$('skip').hidden=true;montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
-function combat(){ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();vies()}
+function combat(){ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();else if(S.g)departP2();vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:T.boss(),desc:T.mort(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
@@ -25,5 +25,5 @@ function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph);combat(
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 /* un seul bouton : un appui bloque, le garder tient */
-function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(LB.hero.press(S.pl,'block',gt)){S.held=true;S.pressT=gt}}
-function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);const tenu=S.held;S.held=false;if(S.f&&tenu&&S.mode==='play')relacheP1()}
+function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(S.g)return appuieP2();if(LB.hero.press(S.pl,'block',gt)){S.held=true;S.pressT=gt}}
+function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);const tenu=S.held;S.held=false;if(tenu&&S.mode==='play'){if(S.f)relacheP1();else if(S.g)relacheP2()}}
