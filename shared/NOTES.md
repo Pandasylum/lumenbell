@@ -134,3 +134,4 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## 22 déc. 2026 · Effets peints
 `23-fx-kit.js` : `onde`, `brisure`, `orage`, `eclair`, `gerbe`, `etoile`, `virgule`, `lames`, `foyer`, `coulee`, `goutte`, `manteau` (nappe de lave sur un corps), `eclabousse`. `26-foudre.js` réécrit avec elles (même interface, départ `d` en plus) ; `27-impact.js` et le halo du Veilleur (`20-watcher.js`) aussi.
+- 22 déc. 2026 · `12-audio.js` : `PLAFOND`, plafond doux entre le master et la sortie (signal inchangé sous −2,5 dBFS).

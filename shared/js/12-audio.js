@@ -49,6 +49,15 @@ LB.audio=(()=>{
     }catch(e){try{sfx.disconnect()}catch(e2){}tch.forEach(n=>{try{n.disconnect()}catch(e2){}});tch=[]}
     sfx.connect(master);
   }
+  /* plafond de sortie : sous le genou (-2,5 dBFS) le signal passe tel quel, la musique seule n'y touche jamais ; au-dessus, l'arrondi remplace l'écrêtage quand un coup fort tombe
+     sur un sommet de la musique. max : entrée couverte (2 = +6 dB) ; pts : points de la courbe */
+  const PLAFOND={genou:.75,max:2,pts:4097};let courbe=null;
+  function sortie(){
+    if(!ctx.createWaveShaper){master.connect(ctx.destination);return}
+    if(!courbe){const {genou:k,max,pts}=PLAFOND;courbe=new Float32Array(pts);
+      for(let i=0;i<pts;i++){const x=(i/(pts-1)*2-1)*max,a=Math.abs(x);courbe[i]=a<=k?x:Math.sign(x)*(k+(1-k)*Math.tanh((a-k)/(1-k)))}}
+    const g=ctx.createGain(),w=ctx.createWaveShaper();g.gain.value=1/PLAFOND.max;w.curve=courbe;master.connect(g);g.connect(w);w.connect(ctx.destination);
+  }
   const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
@@ -60,7 +69,7 @@ LB.audio=(()=>{
       if(!ctx){
         const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
         try{ctx=new C({latencyHint:'playback'})}catch(e){ctx=new C()}
-        try{master=ctx.createGain();master.connect(ctx.destination);sfx=ctx.createGain();mus=ctx.createGain();mus.connect(master);wire();apply();A.stat.made++}
+        try{master=ctx.createGain();sortie();sfx=ctx.createGain();mus=ctx.createGain();mus.connect(master);wire();apply();A.stat.made++}
         catch(e){ctx=null;return null}
       }
       if(!bg&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); /* suspended, ou « interrupted » sur Safari */

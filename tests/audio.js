@@ -80,6 +80,12 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const used=[...new Set([...src.matchAll(/\['([a-z0-9-]+)',[.\d]/g),...beds.matchAll(/'([a-z0-9-]+)'/g)].map(m=>m[1]))],miss=used.filter(n=>!have.has(n)),idle=[...have].filter(n=>!used.includes(n)&&!/^musique-/.test(n)&&!SHARED_SND.includes(n));   // sons communs (shared/sounds/) : joues par shared/
   ok(used.length>0&&!miss.length&&!idle.length,'ch2 src : chaque fichier de SND_FX existe et chaque bruitage sert ('+used.length+' noms'+(miss.length?', manque '+miss.join(','):'')+(idle.length?', inutilise '+idle.join(','):'')+')');
  }
+ { // plafond de sortie (PLAFOND, 12-audio.js) : la musique seule passe intacte, un coup fort sur un sommet de musique n'ecrete pas
+  const src=fs.readFileSync(path.join(ROOT,'shared/js/12-audio.js'),'utf8'),i=src.indexOf('  const PLAFOND='),P=src.slice(i,src.indexOf('  const lv={master',i));let w=null;
+  const n=()=>({gain:{value:1},connect(){}}),ctx={createGain:n,createWaveShaper:()=>w=n()};new Function('ctx','master',P+';sortie()')(ctx,n());
+  const c=w.curve,m=(c.length-1)/2,y=x=>c[Math.round(m+x/2*m)];
+  ok(Math.abs(y(.7)-.7)<.001&&Math.abs(y(-.7)+.7)<.001&&y(1.35)<1&&y(2)<=1&&y(1.35)>y(1),'commun : plafond de sortie (0,7 -> '+y(.7).toFixed(3)+' ; 1,35 -> '+y(1.35).toFixed(3)+')');
+ }
  { // chaque snd('nom') du Chapitre I a son fichier
   const have=new Set(Object.values(GR).flat());
   const src=fs.readdirSync(CH.ch1.src).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(CH.ch1.src,f),'utf8')).join('\n');

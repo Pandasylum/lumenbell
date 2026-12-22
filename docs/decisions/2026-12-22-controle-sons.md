@@ -9,5 +9,6 @@ Contrôle fait au spectrogramme et à l'enveloppe, sans oreille : le choix final
 - **Coupe** : l'attaque tombe au déclenchement (0,02 s au plus), un seul coup par geste, fin en fondu ; ambiances en long fondu (genre `fond`).
 - **Chutes et silences** : cinq bruitages du C2 et du C3 étaient demandés dans une phase qui ne les chargeait pas ; ils passent en `commun`. `tests/audio.js` le vérifie désormais.
 - **Niveau** : les nouvelles musiques étant 2,7 à 3,3 dB plus fortes, le bus des bruitages monte d'autant (C1 1,62 ; C2 1,17 ; C3 1,095) : même équilibre qu'avant la refonte.
+- **Sortie** : plafond doux commun (`PLAFOND`, `12-audio.js`). Mesuré au pire cas (coup fort sur un sommet de musique), la somme dépassait le maximum de 2,3 dB au C1 et 1,1 dB au C2 ; elle reste désormais dessous. Sous −2,5 dB le signal est inchangé : la musique seule n’est jamais touchée.
 - **Mémoire** : bruitages décodés à 24 kHz (`BRUIT_HZ`, `12-audio.js`), soit moitié moins ; ils sont déjà coupés dans les aigus par la fonte. Musiques à la cadence de l'appareil.
 - **Orphelins** : 21 fichiers qu'aucun chapitre ne jouait sont retirés de `shared/sounds/`.
