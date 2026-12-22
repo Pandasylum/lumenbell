@@ -1,11 +1,11 @@
 /* ---------- Sorts, contres et rage 1 du chef (C3, phase II) : fouet, racine jetée, boule, glands, matière des contres, bras-racines, vortex. Planche validée docs/planches/c3-chef-ramures.html.
    Mêmes trajets et mêmes instants qu'avant : ils viennent de 38-p2-render.js et de P2 (06-tables.js). Dessin seul. ---------- */
 (()=>{
-  const {bake,pi,st,spl,band,edge,grp,wf,RM,TB,sm,cl,C}=RAM.kit,{rz,sv,av,sub,mx,R,RF,OS}=RAM.k2,GY=474,VX=HXF,E3=ez,L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+  const {bake,pi,st,spl,band,edge,grp,wf,RM,TB,sm,cl,C}=RAM.kit,{rz,sv,av,sub,mx,R,RF,OS}=RAM.k2,GY=474,E3=ez,L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
   /* ---------- le fouet : une ronce de longueur tenue, elle pend du bâton, passe par-dessus et claque ---------- */
   RAM.lash=(c,top,L,t,rg)=>{const D=L.d||[0];if(S.cfx&&S.cfx.kind==='fouet'&&t>=S.cfx.t0)return;const N=34,r=L.r;if(r<.04)return;
     let d=1e9;for(const x of D)if(x>-.3&&x<.42)d=Math.abs(x)<Math.abs(d)||d>.42?x:d;const last=D[D.length-1],hold=last>=0&&S.mode==='play'&&!S.th.some(x=>x.k==='fouet'&&x.res==='miss');
-    const mk=(d,z)=>{const q=d>.42?0:d<-.3?0:d<0?cl((d+.3)/.3):hold&&d===last?1:1-sm(d/.4),dir=d<0,tg=L.tgt,dx=tg[0]-top[0],dy=tg[1]-top[1],dist=Math.hypot(dx,dy),th=Math.atan2(dy,dx)-(dy>=0||dx<0?TAU*(Math.atan2(dy,dx)>0?1:0):0),P=[[top[0],top[1]]],A=[];
+    const mk=(d,z)=>{const q=d>.42?0:d<-.3?0:d<0?cl((d+.3)/.3):hold&&d===last?1:1-sm(d/.4),dir=d<0,tg=L.tgt,dx=tg[0]-top[0],dy=tg[1]-top[1],dist=Math.hypot(dx,dy),th=Math.atan2(dy,dx)-(dy>=0||dx<0?TAU*(Math.atan2(dy,dx)>0?1:0):0),P=[[top[0],top[1]]];
       const ln=mx(230*sm(r*1.1),dist*1.03,sm(q*1.25));let p=top.slice();
       for(let i=0;i<N;i++){const s=(i+.5)/N,rest=-.5+1.75*s+.16*Math.sin(t*2.6-s*5)*s+.9*s*s,hit=th+.55*(.5-s)+(dir?0:.35*Math.sin(d*38-s*7)*Math.exp(-Math.max(0,d)*7)*s),w=dir?sm(q*2-s):sm(q*1.5-(1-s)*.3),a=mx(rest,hit,w);p=[p[0]+Math.cos(a)*ln/N,p[1]+Math.sin(a)*ln/N];P.push(p)}
       const k=q>.7?sm((q-.7)/.3):0,ex=tg[0]-p[0],ey=tg[1]-p[1];if(k>0)for(let i=1;i<=N;i++){const s=i/N;P[i]=[P[i][0]+ex*s*k,P[i][1]+ey*s*k]}return P};
@@ -87,7 +87,7 @@
    Mêmes trajets et mêmes instants que le jeu (S, C, E ; u). Planté et immobile, le bras est cuit en pavés ; il n'est tracé en entier que pendant sa pousse. */
 (()=>{
   const GY=474,VX=HXF,L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
-  const K=RAM.kit,{spl,band,edge,RM,sm,cl}=K,{sv,av,mx}=RAM.k2;
+  const K=RAM.kit,{spl,band,edge,sm}=K,{av,mx}=RAM.k2;
   const T0=['#0c0907','#1d140e','#402c1b','#70512f','#94764a'],T1=['#0a0806','#17110c','#32241a','#553e26','#755d3a'],OSC=['#6a6143','#b3a578','#e2d9b2'],MS=['#141d10','#2b3d20','#4d6636','#7d9153'];
   RAM.acc(T0,0,.6);RAM.acc(T1,0,.7);
   const N=54,ARM=[{ph:.4,w:1,bo:[.27,.58],k:[[.13,15],[.36,-15],[.66,12]],ec:[-58,-30,-4,26,52]},{ph:2.1,w:.86,bo:[.34,.7],k:[[.18,-13],[.45,15],[.72,-10]],ec:[-46,-24,4,28,50]},{ph:3.6,w:1.06,bo:[.2,.49],k:[[.1,-14],[.3,16],[.56,-15]],ec:[-60,-34,2,24,46]},{ph:5.2,w:.9,bo:[.3,.62],k:[[.16,14],[.4,-14],[.7,13]],ec:[-44,-20,8,30,56]},{ph:1.2,w:.9,bo:[.3,.62],k:[[.16,14],[.4,-14],[.7,13]],ec:[-44,-20,8,30,56]}];
@@ -102,7 +102,7 @@
     return a._nv={A,E,P,D}}
   const lire=(L,m)=>{const i=Math.min(L.length-2,Math.max(0,Math.floor(m))),f=m-i;return[mx(L[i][0],L[i+1][0],f),mx(L[i][1],L[i+1][1],f)]};
   /* un brin b le long du bras, de 0 à u ; op : ouverture de la griffe (0 fermée, 1 ouverte), pl : plantée */
-  function brin(G,b,u,op,pl){const {A,E,P,D}=G,B=BR[b],Q=[],Z=[],n=Math.max(8,Math.round(N*u)),K0=mx(.8,.885,pl),tip=lire(P,N*u),td=lire(D,N*u);
+  function brin(G,b,u,op,pl){const {A,E,P,D}=G,B=BR[b],Q=[],Z=[],n=Math.max(8,Math.round(N*u)),K0=mx(.8,.885,pl),td=lire(D,N*u);
     for(let j=0;j<=n;j++){const v=j/n,k=v*u,p=lire(P,k*N),d=lire(D,k*N),nx=-d[1],ny=d[0],f=B.f+A.ph+k*B.o,R=B.r?(wM(A,k)*.5+3)*B.r*Math.min(1,.45+k*4):0;let o=Math.sin(f)*R,x=p[0]+nx*o,y=p[1]+ny*o;
       /* au départ les brins s'écartent et vont s'agripper à la masse */
       if(k<.17&&b){const e=Math.pow(1-k/.17,1.5),s=[0,-1,1,-.55,.6][b];x+=nx*s*46*e-d[0]*-10*e;y+=ny*s*46*e+Math.abs(s)*16*e*e}
@@ -188,14 +188,14 @@
     const fin=res?Math.min(rT,t):th.vyEnd!=null?Math.min(th.vyEnd,t):t,k=(fin-th.vy)/F,full=k>=1&&!th.vyEnd;let al=1,def=0,d=-1;
     if(th.vyEnd!=null&&!res){def=sm((t-th.vyEnd)/.4);al=1-def;if(def>=1)return}else if(res){d=t-rT;if(d>.7)return;if(res!=='ok')al=1-cl(d/.3)}
     /* volume avalé et gonflement à chaque prise */
-    let V=0,g=0;const fl=.34;for(const o of ORD){const u=(k-o.a)*F;V+=sm(u/.1)*(o.b?1.8:1);if(u>0&&u<.22)g+=Math.sin(u/.22*Math.PI)*(o.b?1.7:.8)}V/=NC+NB*1.8;
+    let V=0,g=0;for(const o of ORD){const u=(k-o.a)*F;V+=sm(u/.1)*(o.b?1.8:1);if(u>0&&u<.22)g+=Math.sin(u/.22*Math.PI)*(o.b?1.7:.8)}V/=NC+NB*1.8;
     const rb=V>0?(MVR*Math.pow(V,.5)+g)*(1-.08*(full?sm((k-1)*F/.25):0))*(1-.7*def):0,ec=res==='ok'&&d>=0,sh=full?Math.sin(t*50)*1.2:0;
     /* l'appel d'air : trois arcs qui se resserrent, tant qu'il charge */
     if(!res&&k<1&&!def){c.lineCap='round';for(let i=0;i<3;i++){const u=((t-th.vy)*1.5+i/3)%1,r=mxv(58,rb+4,u),a=i*2.1-t*4.5-u*2.4;c.strokeStyle='rgba(148,165,102,'+.5*Math.sin(u*Math.PI)*Math.min(1,k*4)+')';c.lineWidth=1.6;c.beginPath();c.ellipse(C[0],C[1],r,r*.85,0,a,a+1.1);c.stroke()}}
     /* les éléments : chacun quitte le sort à son tour, s'enroule et disparaît DANS la boule */
     const chute=t-(th.vyEnd!=null?th.vyEnd:t);
     ORD.forEach((o,i)=>{const dur=o.b?.5:.42,q=(k-o.a)/dur+1;if(q<=0||q>=(o.b?1.5:1)||res)return;const s=nat((i*7)%MVN,fin),a0=i*2.4,R0=52-(i%4)*5;
-      const at=v=>{v=cl(v);const w=v*v*(3-2*v),r=mxv(R0,Math.max(2,rb*.55),sm((v-.45)/.55)),a=a0+v*7.5+t*.6,sx=C[0]+Math.cos(a)*r,sy=C[1]+Math.sin(a)*r*.85,e=sm(v/.62);return[mxv(s[0],sx,e),mxv(s[1],sy,e)-Math.sin(e*Math.PI)*16+chute*chute*300]};
+      const at=v=>{v=cl(v);const r=mxv(R0,Math.max(2,rb*.55),sm((v-.45)/.55)),a=a0+v*7.5+t*.6,sx=C[0]+Math.cos(a)*r,sy=C[1]+Math.sin(a)*r*.85,e=sm(v/.62);return[mxv(s[0],sx,e),mxv(s[1],sy,e)-Math.sin(e*Math.PI)*16+chute*chute*300]};
       if(o.b){const h=cl(q),z=cl(q-.5)+0,P=[];if(h-z<.03)return;for(let j=0;j<=18;j++)P.push(at(z+(h-z)*j/18));const w=u=>.8+4.6*Math.sin(Math.min(1,u*.9+.08)*Math.PI),T=FT[o.n%2];c.save();c.globalAlpha*=al*Math.min(1,q*6);band(c,P,w,0,1.25,T[0]);band(c,P,w,.1,.8,T[1]);band(c,P,w,.45,.26,T[2]);c.restore()}
       else{const p=at(q),p2=at(q+.03),an=Math.atan2(p2[1]-p[1],p2[0]-p[0]);mvChip(m,i,p[0],p[1],(3.6+(i%3)*.5)*(q>.86?1-(q-.86)/.14*.6:1),an,al*Math.min(1,q*7))}});
     if(rb>1&&!ec){noyau(c,m,C[0]+sh,C[1],rb,{al,seed:sd,time:t,gy:HYF});c.save();c.globalAlpha*=al;

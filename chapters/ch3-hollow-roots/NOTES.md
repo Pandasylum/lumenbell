@@ -4,7 +4,7 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 - Lot 1 (squelette) : coque et menu de la série, boucle, `DIFFS` sur `LB.BOSS_DIFF` (aucun override), tables `PULSE`, `DG`, `SP` (`js/06-tables.js`). Héros et sons : du commun, jamais d'une copie locale.
 - Écart assumé : `page/style.css` reste la coque C1/C2 copiée (palette changée) ; `shared/css/` ne porte que `gate.css`.
-- Lot P1 (7 déc.) : `js/12-da.js` décor et contres (planches validées), `js/24-p1-boss.js` la bande (planche `docs/planches/c3-boss-p1.html`), `js/20-p1-logic.js` sorts, séries, rages, gestes (état S, tables SP.p1 et DG), `js/28-p1-render.js` dessin de la phase, `js/74-flow.js` flux, `js/96-loop.js` boucle. Décision : `docs/decisions/2026-12-07-c3-p1-en-jeu.md`. Test : `tests/ch3-p1.js`.
+- Lot P1 (7 déc.) : `js/12-da.js` décor et contres (planches validées), `js/24-p1-boss.js` la bande (planche `docs/archive/planches/c3-boss-p1.html`), `js/20-p1-logic.js` sorts, séries, rages, gestes (état S, tables SP.p1 et DG), `js/28-p1-render.js` dessin de la phase, `js/74-flow.js` flux, `js/96-loop.js` boucle. Décision : `docs/decisions/2026-12-07-c3-p1-en-jeu.md`. Test : `tests/ch3-p1.js`.
 - Lot P2 (8 déc.) : `js/34-p2-boss.js`, `js/38-p2-render.js`, SP.p2, sorts dans `30-p2-logic.js`, flux `74-flow.js`. Test : `tests/ch3-p2.js`. Décision : `docs/decisions/2026-12-08-c3-p2-agglomerat-en-jeu.md`.
 - Sons : tous en CC0 depuis la PR 407 (voir `SONS.md`).
 - 18 déc. Lot 11 : fichiers rangés dans l'ordre d'exécution (fiche CLAUDE.md), coupe P1 / P2, `70-texts`. Voir docs/decisions/2026-12-18-lot11-c3-deplacements.md.

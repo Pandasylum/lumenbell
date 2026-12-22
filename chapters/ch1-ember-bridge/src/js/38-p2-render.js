@@ -130,14 +130,14 @@ function fdPoseRip(o,c){
   const t=fdRef(c),ch=COLFX.choc,B_=1.75;
   const bas=fdE((t-B_)/.26),tt=reduce?0:Q.time;
   if(QR.rg===1){
-    const T=2.55,V=2.8,h=fdE((t-V)/.22)*(1-fdE((t-5)/.7)),froid=fdE((t-V-.1)/.5),leve=fdE((t-5)/.7);
+    const V=2.8,h=fdE((t-V)/.22)*(1-fdE((t-5)/.7)),froid=fdE((t-V-.1)/.5),leve=fdE((t-5)/.7);
     o.rage=1-froid;o.rageF=.8*(1-froid);o.fissure=Math.max(o.fissure*(1-froid),ch(t,V,1.4,.35));
     o.dy+=130*bas*(1-leve)+24*h-16*ch(t,B_,.3,.05);o.dx+=14*h+34*ch(t,B_,.55,.1);
     o.lean=.36*h+.2*ch(t,B_,.6,.1);o.tete=.5*h+.3*ch(t,B_,.6,.1)+(t>V&&t<V+1?Math.sin(tt*38)*.03*(1-(t-V)):0);
     o.flap=-.5*h;o.wA=-.85*h;o.wS=1-.1*h;o.off=[-62+28*h,92];o.nn=[0,-12*h];o.griffe=.55;
     o.eteint=.5*froid*(1-leve);o.flash=t>V&&t<V+.07?.5:0;
   }else{
-    const T=2.5,V=2.85,h=fdE((t-V)/.2)*(1-fdE((t-4.85)/.8)),enf=fdE((t-V)/.55)*(1-fdE((t-4.75)/.9)),leve=fdE((t-5.05)/.8),froid=fdE((t-V-.1)/.5);
+    const V=2.85,h=fdE((t-V)/.2)*(1-fdE((t-4.85)/.8)),enf=fdE((t-V)/.55)*(1-fdE((t-4.75)/.9)),leve=fdE((t-5.05)/.8),froid=fdE((t-V-.1)/.5);
     o.rage=1-froid;o.rageF=.8*(1-froid);o.fissure=Math.max(o.fissure*(1-froid),ch(t,V,1.5,.4));
     o.dy+=130*bas*(1-leve)+75*enf-16*ch(t,B_,.3,.05);o.dx+=16*h+40*ch(t,B_,.8,.1);
     o.lean=.42*h+.24*ch(t,B_,.8,.1);o.tete=.62*h+.34*ch(t,B_,.8,.1)+(t>V&&t<V+1.1?Math.sin(tt*38)*.035*(1.1-(t-V)):0);
@@ -302,7 +302,7 @@ function drawBoss2(){
   const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdPose(),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;
   QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
-  const wa=wingAngle(),fire=Q.enraged,wo=Q.mode==='intro'?1:(Q.mode==='lake'&&(!Q.splash||Q.lt-Q.splash<1.0))?(Q.splash?1-.7*fdE((Q.lt-Q.splash)/.5):1):Q.wo; /* à la chute les ailes restent ouvertes (elles se replient seulement dans la lave) */
+  const wa=wingAngle(),wo=Q.mode==='intro'?1:(Q.mode==='lake'&&(!Q.splash||Q.lt-Q.splash<1.0))?(Q.splash?1-.7*fdE((Q.lt-Q.splash)/.5):1):Q.wo; /* à la chute les ailes restent ouvertes (elles se replient seulement dans la lave) */
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
   const R0=[30,-130];let tp=tip;
   const qP=[R0,[R0[0]+(tp[0]-R0[0])*.35,R0[1]+(tp[1]-R0[1])*.3+36*(1-T2.strike)],[R0[0]+(tp[0]-R0[0])*.7,R0[1]+(tp[1]-R0[1])*.75+58*(1-T2.strike)],tp];

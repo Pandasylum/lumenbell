@@ -11,40 +11,7 @@ function ecPose(T){let ri=0,si=0,bi=0;return TOWER.map(p=>{
   if(p.k==='seg'){const a=-T*.7+si*Math.PI/2;si++;return{x:LX+Math.cos(a)*168,y:ECY+28+Math.sin(a)*44,r:a,z:Math.sin(a)}}
   if(p.k==='sbell'){const s=bi?1:-1;bi++;return{x:LX+s*(142+Math.sin(T+s)*8),y:ECY-96+Math.cos(T*1.2+s)*8,r:-s*Math.PI/2,z:.5}}
   return{x:LX,y:ECY-132+Math.sin(T*1.3)*5,r:Math.PI,z:.5}})}
-function ecAnchor(T){const a=T*.4;return{x:LX+Math.cos(a)*190,y:ECY+72+Math.sin(a)*46,a:a+2,sc:.7,z:Math.sin(a)}}
 function drawAnchorQ(q){ctx.save();if(q.clip){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ctx.translate(q.x,q.y);ctx.scale(q.sc,q.sc);drawAnchor(0,0,Math.cos(q.a),Math.sin(q.a),0);ctx.restore()}
-/* LQ, sw: kept for the callers; there are no side lanterns any more (3 November 2026), the shoulder bells are the lamps and
-   stay at P[SBELLS], their mouth turned by ecAim */
-function drawEcl(P,A,J,tentA,on,gapQ,LQ,sw){
-  base();if(sw==null)sw=1;
-  const L0=LQ||(J?lampPoses(J.x,J.y,J.r/36):null),D={};let Ld=L0;
-  if(L0&&sw>0){Ld=L0.map((l,k)=>{const a=P[SBELLS[k]];return{x:lerp(l.x,a.x,sw),y:lerp(l.y,a.y,sw),r:lerp(l.r,a.r,sw)}});}
-  // no swap any more (3 Nov 2026): the shoulder bells are the lamps, they stay at P[SBELLS] where form II's beams and rings leave from
-  const Q=i=>D[i]||P[i];
-  if(J)glow(J.x,J.y,260,'rgba(90,220,255,.55)',.6*on+.05);
-  const link=(x,y,front)=>{if(!J||tentA<=0)return;ctx.save();ctx.globalAlpha=tentA;tent(J.x,J.y,(J.x+x)/2,J.y+(front?30:-40),(J.x+x)/2,y,x,y,3,front?.9:.6);ctx.restore()};
-  const order=P.map((q,i)=>i).sort((a,b)=>Q(a).z-Q(b).z);
-  const piece=i=>{const q=Q(i),k=TOWER[i].k;if(q.hide)return;if(!FIXED(k)&&!D[i])link(q.x,q.y,q.z>=0);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(k==='sbell'?ecAim(i,q):q.r);if(q.sc)ctx.scale(q.sc,q.sc);PDRAW[k](.85,q.o);ctx.restore()};
-  order.filter(i=>Q(i).z<0).forEach(piece);
-  if(A&&A.z<0){link(A.x,A.y,false);drawAnchorQ(A)}
-  if(Ld){SBELLS.forEach((i,k)=>{if(D[i]&&!P[i].hide)link(P[i].x,P[i].y,P[i].z>=0)})}
-  if(J){jelly(J.x,J.y,J.r,on,rt);
-    for(let k=0;k<8;k++){const a=k/8*Math.PI*2+rt*.3;ctx.save();ctx.globalAlpha=Math.max(.25,tentA);tent(J.x,J.y+10,J.x+Math.cos(a)*60,J.y+40+Math.sin(a)*30,J.x+Math.cos(a)*90,J.y+90,J.x+Math.cos(a)*100+Math.sin(rt*2+k)*14,J.y+140,3,.8*on);ctx.restore()}}
-  if(gapQ){ctx.save();ctx.globalCompositeOperation='lighter';glow(gapQ.x,gapQ.y,60,'rgba(255,255,255,.9)',.8);ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(gapQ.x,gapQ.y,22+Math.sin(rt*10)*3,0,Math.PI*2);ctx.stroke();ctx.restore()}
-  order.filter(i=>Q(i).z>=0).forEach(piece);
-  if(A&&A.z>=0){link(A.x,A.y,true);drawAnchorQ(A)}
-}
-/* form II (correction of Kevin, 3 November 2026): the shoulder bells stay at their post; only the mouth pivots with the side
-   beam that leaves from it, at the same angle (beam towards the reef at bx), then eases back. Reads the side-beam threats only
-   (side, t0, ts, D, no tl: the rings have tl), never writes them; ecMem keeps the end of a sweep for the return */
-const ecMem={};
-function ecAim(i,q){const k=SBELLS.indexOf(i),ra=bx=>Math.atan2(-(bx-q.x),GY-q.y);let r=q.r,on=false;
-  for(const th of S.threats){if(th.side!==k||th.D==null||th.ts==null||th.tl!=null||gt<th.t0)continue;const e=th.ts+th.D;if(gt>e+SPIN.back)continue;on=true;ecMem[k]=e;
-    if(gt<th.ts)r=lerp(q.r,ra(940),eio(clamp((gt-th.t0)/(th.ts-th.t0),0,1)));
-    else if(gt<=e)r=ra(940-1000*clamp((gt-th.ts)/th.D,0,1));
-    else r=lerp(ra(-60),q.r,eio((gt-e)/SPIN.back))}
-  if(!on&&ecMem[k]!=null&&gt>=ecMem[k]&&gt<ecMem[k]+SPIN.back)r=lerp(ra(-60),q.r,eio((gt-ecMem[k])/SPIN.back));
-  return r}
 /* finale timing: the orbit stops with the gap facing the Watcher */
 const EPHI05=Math.PI-12*Math.PI/7;
 function ePhi(t){if(t<.6)return EPHI05+.55*(t-.5);const d=Math.min(t-.6,1.2);return EPHI05+.055+.55*(d-d*d/2.4)}

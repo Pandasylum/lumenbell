@@ -1,6 +1,6 @@
 /* ================= Intro : cinq plans, une seule histoire de lumière =================
    La lune est derrière le Phare (comme en phase III) : elle dit où il est, il reste noir. La seule chaleur est la fenêtre du village, puis la lanterne du Veilleur. */
-(()=>{const {TAU,cl,ez,lp,rn,lg,rect,B,P,pp,poly,line,mix,ton,puff,AX}=DK,Q=CDA,{seg,eio,LIS,NUIT}=Q,I=Q.PLANS.intro;
+(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,pp,poly,line,mix,ton,puff}=DK,Q=CDA,{seg,eio,LIS}=Q,I=Q.PLANS.intro;
   const NC=Object.assign({},DK.NUIT_P,{pal:['#0b2530','#28545f','#8cc4b7'],toit:['#081d28','#1a434d','#62998f']}),SAB=['#0b1c2a','#355058','#a4cdbd'],BO=['#101a22','#3b4a4c','#a9bda8'],BOC=['#2c1a14','#8a5a36','#ffcf8c'],TOIT=['#0c1a26','#264856','#7fb8ac'],LI2='226,255,240';
   const phare=(c,x,y,s,o,a0,a1,rgb)=>{const k=(o.epave?292:170)*s,e=document.createElement('canvas'),z=Math.abs(c.getTransform().a);e.width=Math.ceil(2*k*z);e.height=Math.ceil(480*s*z);const q=e.getContext('2d');q.scale(z,z);q.translate(k,430*s);q.save();q.scale(s,s);DK.phare(q,o);q.restore();if(a1)DK.air(q,-k,-430*s,2*k,480*s,rgb||'120,196,186',a0,a1);c.drawImage(e,x-k,y-430*s,2*k,480*s);e.width=e.height=0};
   /* maison de pêcheur : pignon face à nous, long pan et mur de côté pris par la lune (à droite), bardeaux rang par rang */
@@ -27,7 +27,6 @@
   const herbes=(c,x,y,n,h,seed,col,li)=>{const r=rn(seed);c.lineCap='round';for(let i=0;i<n;i++){const X=x+(r()-.5)*n*5,l=h*(.5+r()*.8),k=(r()-.35)*l*.7;c.strokeStyle=col;c.lineWidth=2.4;c.beginPath();c.moveTo(X,y+4);c.quadraticCurveTo(X+k*.2,y-l*.6,X+k,y-l);c.stroke();if(li){c.strokeStyle='rgba('+LI2+','+li*(.4+r()*.6)+')';c.lineWidth=.8;c.beginPath();c.moveTo(X+1,y);c.quadraticCurveTo(X+k*.2+1,y-l*.6,X+k,y-l);c.stroke()}}};
   /* ---- plan A : la côte dans la brume ---- */
   const LA=[742,248,86],MA={y0:346,y1:566,n:13,far:'#8fcfbf',mid:'#2c7a80',near:'#0b2c3a',amp:17,lam:[13,104],v:.4,cr:'rgba(196,246,230,.2)',lune:{x:742,w:[34,190],rgb:'226,255,240',a:.6,n:34}};
-  const RIVE='M-60 392Q120 352 300 378Q470 402 600 452Q700 494 760 560';
   I[0]={cam:t=>{const k=eio(seg(t,0,6));return[lp(480,455,k),lp(270,285,k),lp(1,1.13,k)]},L:{
       ciel:{dep:.3,k:.9,y1:430,f:(c,m)=>Q.cielNuit(c,m,346,LA,{n:120,bancs:[[210,214,470,58,11],[900,246,300,56,23]]})},
       phare:{dep:.62,z:1.4,b:[700,160,850,380],f:c=>{phare(c,772,350,.34,Object.assign({s:-1},NC),.2,.5);DK.recif(c,772,356,42,14,5,['#12404c','#357880','#a6dcc8'],LIS,-1)}},
@@ -125,8 +124,7 @@
         Q.mouettes(G,4,480,150,250,60,8,'#0c2a38');Q.brume(G,[[480,700,110,10,.5],[524,820,130,-7,.7]],'140,208,200')});G.dep(1.3,()=>Q.brume(G,[[540,900,120,16,.5]],'150,214,204'))}};
   /* ---- plan E : le Veilleur de dos, face au Phare ---- */
   const LE=[800,236,112],ME={y0:404,y1:530,n:9,far:'#8fd0c0',mid:'#2c7a82',near:'#114452',amp:12,lam:[13,76],v:.42,cr:'rgba(196,246,230,.22)',lune:{x:800,w:[44,150],rgb:'226,255,240',a:.6,n:24}};
-  const solE='M-80 600V500Q200 470 420 466L560 452H850Q900 470 1040 458V600Z';
-  const chemin=ch=>(c,m)=>{const W0=[318,505],lum=(x,y)=>cl(.24+.42*cl((x-300)/420)+.2*cl(1-(y-452)/60)-.14*cl((y-500)/50)),F=`M${-m-10} 600V512L-80 500Q200 470 420 466L560 452H850Q900 470 1040 458L${W+m+10} 462V600Z`;
+  const chemin=ch=>(c,m)=>{const lum=(x,y)=>cl(.24+.42*cl((x-300)/420)+.2*cl(1-(y-452)/60)-.14*cl((y-500)/50)),F=`M${-m-10} 600V512L-80 500Q200 470 420 466L560 452H850Q900 470 1040 458L${W+m+10} 462V600Z`;
     if(!ch){Q.sable(c,F,[-m,440,W+2*m,160],SAB,11,lum,LI2);
       /* dalles usées qui mènent à la porte */
       const r=rn(5);for(let i=0;i<10;i++){const u=i/9,x=lp(420,792,Math.pow(u,.72))+(i%2?5:-5)*(1-u),y=lp(526,456,Math.pow(u,.62)),w=lp(27,9,u),h=lp(6.4,2,u);c.fillStyle='rgba(2,8,14,.5)';c.beginPath();c.ellipse(x-2,y+h*.7,w*1.06,h,-.05,0,TAU);c.fill();const D=[[x-w,y],[x-w*.6,y-h],[x+w*.55,y-h*1.1],[x+w,y-h*.1],[x+w*.6,y+h*.8],[x-w*.7,y+h*.75]];poly(c,D,ton(['#0f2a36','#3a6870','#b2dccd'],.45+u*.35+r()*.12));line(c,[D[1],D[2],D[3]],'rgba('+LI2+',.7)',1.2)}

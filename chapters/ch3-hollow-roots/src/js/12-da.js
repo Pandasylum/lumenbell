@@ -5,10 +5,9 @@
    o.lan force de la lanterne du Veilleur sur le décor ; o.nappes lumières posées sur les dalles ; o.luc:0 sans lucioles ; o.calme sans les traces du boss de la phase III ;
    o.noCortege, o.noSonneur ; o.noVig retire la vignette, que DEC.front(c) pose après les personnages. o.branch(c,t) : la branche maîtresse est cassée (BRANCH, plus bas) ;
    le calque fixe la perd et o.branch la peint. DEC.RIM, MOON, TX, TP : liseré, lune et tour, pour les scènes. */
-const rng=LB.da.rn;   /* générateur à graine commun (shared/js/22-da-kit.js) */
+/* générateur à graine commun (shared/js/22-da-kit.js) */
 const DEC_T={vie:{bell:[1.15,.075,2.7,.018],cloche:{amp:.4,decay:.55,om:3.1,g:26,damp:.35,rmax:.62,dt:1/240,dy:-4}}};   /* cloche [pas, amplitude, 2e pas, 2e amplitude] et son battant (planche validée planches/c3-cloche.html) ; le reste de la vie du décor : DV_T (13-decor.js) */
 const DEC=(()=>{
-  const W=960,H=540,GY=432,TAU=Math.PI*2;
   const RIM=a=>'rgba(214,214,160,'+a+')';   /* liseré de lune des boss et des effets */
   /* géométrie partagée entre calques et effets en direct */
   const MOON=[708,182,118];
@@ -78,5 +77,5 @@ const BRANCH=(()=>{const COL=()=>DV.pal().fg[0],RIM=a=>DEC.RIM(a),TAU2=Math.PI*2
   function ground(c){if(st.k!=='sol')return;const f=p=>{const q=rot(p,LIE-.04,PIV);return[q[0]-PIV[0]+958,q[1]-PIV[1]+486]};
     c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(880,490,90,6,0,0,TAU2);c.fill();outer(c,f,.7,'#4d4433')}
   return{st,back,front,ground,PIV,HANG,set:o=>{for(const k in st)delete st[k];Object.assign(st,o)},broken:()=>st.k!=='entier'}})();
-const hx=230,GYc=432,HY=470,SX=750,HEART=[SX,250];
+const hx=230,HY=470;
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=u=>1-Math.pow(1-cl(u,0,1),3),pr=(T,a,b)=>cl((T-a)/(b-a),0,1);

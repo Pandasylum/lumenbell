@@ -2,7 +2,7 @@
    Calques par plan de profondeur, cuits au premier dessin du plan et rendus au plan suivant (ensemble mémoire c1-cines) ; maisons, falaises, forêts, fumée et poussière mates.
    XA, XB : bords peints, au-delà du cadre 960 x 540 (ailes du téléphone en paysage). */
 const CK=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly}=DK,{tr,ligne,mur,pic,coussin,sapin}=KT,{cumulus,cam}=LB.da,XA=-190,XB=1150;
+  const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne,sapin}=KT,{cam}=LB.da,XA=-190,XB=1150;
   let S={},cle='';
   LB.mem.set('c1-cines',{uses:['cine'],free:()=>vide()});
   function vide(){for(const k in S)LB.mem.zero(S[k].e||S[k]);S={};cle=''}

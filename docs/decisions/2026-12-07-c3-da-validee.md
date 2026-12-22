@@ -1,4 +1,4 @@
-# C3 · Direction artistique validée (planche `docs/planches/c3-da.html`)
+# C3 · Direction artistique validée (planche `docs/archive/planches/c3-da.html`)
 
 Validée par Kevin le 7 décembre 2026. Valable pour tout le chapitre ; lore provisoire (note de Kevin du 7 déc., rien n'est écrit dans `docs/LORE.md`).
 

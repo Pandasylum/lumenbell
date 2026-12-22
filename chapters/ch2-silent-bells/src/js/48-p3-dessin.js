@@ -44,10 +44,6 @@ function rev(c,P,e,o={}){const T=o.t||BRZ,n=P.length,E=typeof e==='function'?e:(
 /* corps tourné posé entre deux points ; P : [[u 0..1, rayon], …] ; la lumière reste en haut à gauche de l'écran */
 function membre(c,x0,y0,x1,y1,P,o={}){const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(-(x1-x0),y1-y0),lx=-.55*Math.cos(a)-.83*Math.sin(a);c.save();c.translate(x0,y0);c.rotate(a);
   rev(c,P.map(([u,r])=>[u*L,r]),o.e??.16,{l:Math.asin(cl(lx*.5+.5)*2-1)/RAD*.72,...o});if(o.apres)o.apres(c,L);c.restore()}
-/* bille d'articulation */
-function bille(c,x,y,r,T=BRZ,clou=true){const d=(dx,dy,k,col)=>{c.fillStyle=col;c.beginPath();c.arc(x+dx*r,y+dy*r,r*k,0,TAU);c.fill()};d(0,0,1+1.1/r,T.encre||ENC);d(0,0,1,T.nuit);c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();d(-.1,-.1,.98,T.ombre);d(-.2,-.22,.9,T.base);d(-.34,-.36,.58,T.clair);d(-.45,-.47,.26,T.vif);c.restore();
-  c.strokeStyle=T.lis;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r-.8,PI*1.02,PI*1.5);c.stroke();
-  if(clou){d(.04,.05,.38,LAI.encre);d(.02,.02,.34,LAI.base);d(-.04,-.05,.22,LAI.clair);d(-.08,-.1,.1,LAI.vif)}}
 /* chaîne : maillons nets, un sur deux de profil */
 function chaine(c,p,n,s,T=BRZ,de=1,a=n){const f=u=>{const v=1-u;return[0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);
   if(de>1)q=f((de-1)/n);for(let i=de;i<=a;i++){const r=f(i/n),pl=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));const L=Math.hypot(r[0]-q[0],r[1]-q[1])*.72,h=pl?s*.62:s*.12;
@@ -118,5 +114,5 @@ const clePose=(p,N)=>{const s=[];for(const n of N){const q=p[n];if(q)s.push(n,q.
 const poser=(c,b)=>c.drawImage(b.e,b.ox,b.oy,b.w,b.h);
 /* étoile de lumière à quatre branches fines */
 function eclat(c,x,y,r,col,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=i*PI/4,q=i%2?r*.13:(i%4?r*.62:r);i?c.lineTo(Math.cos(a)*q,Math.sin(a)*q):c.moveTo(q,0)}c.closePath();c.fill();c.restore()}
-Object.assign(NV,{KE,encre,TAU,PI,cl,lp,S01,es,eo,rnd,H1,G,TX,RAD,ENC,BRZ,BRF,LAI,FER,VDG,VDC,rev,membre,bille,chaine,filet,rivets,vert,plaque,P2,lisse,lueur,ruban,toile,cuire,poser,eclat,lot,cale,clePose,peindre,memo,reserve,vive:()=>LB.mem.use('phare-pieces')});
+Object.assign(NV,{encre,TAU,PI,cl,lp,S01,es,eo,rnd,H1,G,TX,RAD,ENC,BRZ,BRF,LAI,FER,rev,membre,chaine,filet,rivets,vert,plaque,P2,lisse,lueur,ruban,toile,cuire,poser,eclat,lot,cale,clePose,peindre,memo,reserve,vive:()=>LB.mem.use('phare-pieces')});
 })();

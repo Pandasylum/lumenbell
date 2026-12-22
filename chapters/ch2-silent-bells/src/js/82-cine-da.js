@@ -3,7 +3,7 @@
    Tout le fixe est cuit dans des calques propres au plan (le plan suivant se cuit petit à petit, rien ne saute à la coupe) ; les plans de profondeur ne glissent pas à la même vitesse (dep).
    Durées (CINE_D), textes et sons : 80-cine-intro.js et 88-cine-outro.js ; fondus, légendes et coupes : LB.cine ; titre LB.title, carton « à suivre » LB.nextCard.
    Entrée : CDA.intro(i,t) (plans A à E) et CDA.outro(i,t) (cartons 1 à 5), t en secondes depuis le début du plan, dans le contexte courant (ctx) ; CDA.free rend les calques. */
-const CDA=(()=>{const {TAU,cl,ez,lp,rn,lg,rect,B,P,pp,poly,line,mix,ton,spr,puff,still}=DK;
+const CDA=(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,poly,line,ton,spr,puff,still}=DK;
   const PLANS={intro:[],outro:[]},LY=new Map();let K=1,cour='',tic=0;
   const M=()=>LB.cine.wing()+70,seg=(t,a,d)=>cl((t-a)/d),eio=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
   /* pièces des boss : l'Ancien à terre, l'ombre du Sans-nom, le cerf (préparées au premier usage) */
@@ -25,7 +25,6 @@ const CDA=(()=>{const {TAU,cl,ez,lp,rn,lg,rect,B,P,pp,poly,line,mix,ton,spr,puff
     const N=PLANS[nom][i+1];if(N&&t>.9&&++tic%9===0)for(const k in N.L)if(!LY.has(nom+(i+1)+k)){cuit(nom,i+1,k);break}}
   /* ---- pièces partagées ---- */
   const NUIT=[[0,'#071328'],[.34,'#0d2f48'],[.68,'#1c6070'],[.88,'#58ab9f'],[1,'#a9dcc6']],LIS='214,255,240';
-  const PIERRE=['#0f2b38','#2f6670','#9fd6c6'];
   function etoiles(c,m,n,ymax,seed,evite){const r=rn(seed);for(let i=0;i<n*(W+2*m)/W;i++){const x=-m+r()*(W+2*m),y=-40+r()*r()*(ymax+40);if(evite&&Math.hypot(x-evite[0],y-evite[1])<evite[2]+6)continue;c.fillStyle='rgba(226,250,255,'+(.14+r()*.62)+')';const s=r()<.9?1.1:2;c.fillRect(x,y,s,s)}}
   /* ciel de nuit : longues touches, étoiles, lune mate derrière la brume, bancs, terres au loin ; hz horizon */
   function cielNuit(c,m,hz,L,o){o=o||{};rect(c,-m,-80,W+2*m,hz+90,lg(c,0,-40,0,hz,o.st||NUIT));B(c,null,[-m-60,-60,W+2*m+60,170],36,'rgba(90,130,200,.07)',41,-.06,260,16);B(c,null,[-m-60,90,W+2*m+60,130],34,'rgba(120,214,206,.08)',43,-.05,240,13);B(c,null,[-m-60,hz-120,W+2*m+60,110],30,'rgba(226,255,226,.1)',47,-.03,220,8);
@@ -116,4 +115,4 @@ function cerf(c,t,a){
   for(const m of[-1,1]){c.beginPath();c.ellipse(m*17,2,4,1.4,m*.45,0,7);c.fill()}
   c.restore()}
 return{sansFond,decombres,cerf}}
-  return{intro:(i,t)=>cine('intro',i,t),outro:(i,t)=>cine('outro',i,t),cuit,ombreSN,chauffeSN,free:()=>{vide();cour='';PI=null;SN.width=SN.height=0},PLANS,X,seg,eio,M,cielNuit,cielVivant,etoiles,mer,brumes,brume,mouettes,ecume,sable,barque,NUIT,PIERRE,LIS,LY}})();
+  return{intro:(i,t)=>cine('intro',i,t),outro:(i,t)=>cine('outro',i,t),cuit,ombreSN,chauffeSN,free:()=>{vide();cour='';PI=null;SN.width=SN.height=0},PLANS,X,seg,eio,M,cielNuit,cielVivant,etoiles,mer,brumes,brume,mouettes,ecume,sable,barque,LIS}})();

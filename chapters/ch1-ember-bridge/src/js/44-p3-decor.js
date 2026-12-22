@@ -10,7 +10,7 @@ const DY3=DECK-452;                 /* maquette du final (49-p3-end.js) -> jeu (
 const BELL=[398+DK.T.p3.recul.dx,DK.T.p3.recul.o[1]+(108-DK.T.p3.recul.o[1])*DK.T.p3.recul.s+18];
 const FANAL3=[68,470+DY3];          /* fanal : socle posé au premier plan, à gauche */
 const BEL3=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{cumulus,banc,nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}=KT,K=DK.T.p3;
+  const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{cumulus,nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,pic,coussin,plaque,lune}=KT,K=DK.T.p3;
   const X=LB.ailes.X+(LB.ailes.X%2),XL=-X,XR=W+X,XW=XR-XL,LU=[700,158,150],FY=362,NY=454,VP=[480,236],DY=DECK;
   let L=null;
   LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(!L)return;for(const k in L){const v=L[k];(Array.isArray(v)?v:[v]).forEach(q=>{if(q&&q.e)LB.mem.zero(q.e);else if(q&&q.getContext)LB.mem.zero(q)})}L=null}});
@@ -161,7 +161,7 @@ const BEL3=(()=>{
   function vieBeff(c,t){const a=R&&R.bellAt!=null?R.time-R.bellAt:99,amp=R?(R.bellA||.3):0;
     {const Q=K.rope,sw=Math.sin(t*Q.f)*Q.amp+(a<20?28*amp*Math.exp(-a*.9)*Math.sin(a*5.2-.6):0);for(const [d,w,col] of [[0,3,'#1a1224'],[.8,1,'rgba(240,222,240,.5)']]){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(Q.x+d,104);c.quadraticCurveTo(Q.x+d+sw*.3,104+Q.len*.5,Q.x+d+sw,104+Q.len*.95);c.stroke()}}
     /* bannières : quatre plis qui prennent la lune tour à tour */
-    [[261,0],[505,1.7]].forEach(([x,ph])=>{const F=K.banner,w=30,y0=146,h=104,N=4,o=(u,v)=>x+w*u+Math.sin(t*F.f+ph+v*2.2+u*.8)*F.amp*v*1.3,b=(u)=>h+(u===.5?-15:0)+Math.sin(t*F.f*1.4+ph+u*3)*F.amp*.7;
+    [[261,0],[505,1.7]].forEach(([x,ph])=>{const F=K.banner,w=30,y0=146,h=104,N=4,o=(u,v)=>x+w*u+Math.sin(t*F.f+ph+v*2.2+u*.8)*F.amp*v*1.3;
       for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,l=.5+.5*Math.sin(t*F.f*.8+ph+i*1.9),e=u=>h-26+26*(1-Math.abs(u-.5)*2<0?0:Math.abs(u-.5)*2)+Math.sin(t*F.f*1.4+ph+u*3)*2;
         poly(c,[[o(u0,0),y0],[o(u1,0),y0],[o(u1,.5),y0+h*.5],[o(u1,1),y0+e(u1)],[o(u0,1),y0+e(u0)],[o(u0,.5),y0+h*.5]],i%2?'#35327a':'#282560');if(l>.4)poly(c,[[o(u1,0)-2.4,y0],[o(u1,0),y0],[o(u1,.5),y0+h*.5],[o(u1,1),y0+e(u1)],[o(u1,1)-3,y0+e(u1)-3],[o(u1,.5)-3,y0+h*.5]],'rgba(214,204,250,'+.32*l+')')}
       c.strokeStyle='#b8a06a';c.lineWidth=1.4;for(const u of [.09,.91]){c.beginPath();c.moveTo(o(u,0),y0+2);c.quadraticCurveTo(o(u,.5),y0+h*.5,o(u,.92),y0+h*.86);c.stroke()}

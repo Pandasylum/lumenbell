@@ -32,7 +32,6 @@ const TRZ=(()=>{
       const g=B.getContext('2d');g.clearRect(0,0,B.width,B.height);g.drawImage(c,0,0);X.save();LB.ailes.raw(X);X.clearRect(0,0,cw,c.height);X.restore()},
     bindSh(X,pts,g,k){if(g<=0||k<=0)return;X.save();X.globalCompositeOperation='source-atop';X.lineCap='round';X.lineJoin='round';
       for(let i=0;i<3;i++){const Q=pts(i).slice(0,Math.floor(16*g+1e-6)+1);if(Q.length<2)continue;X.strokeStyle='rgba(4,7,5,'+.5*k+')';X.lineWidth=13-i*2;X.beginPath();Q.forEach((p,j)=>j?X.lineTo(p[0]-3,p[1]+9-i):X.moveTo(p[0]-3,p[1]+9-i));X.stroke()}X.restore()},
-    volOut(X,GY,k){RAM.volShade(X,GY,k);T.volEnd(X)},
     volEnd(X){X.save();LB.ailes.raw(X);X.globalCompositeOperation='destination-over';X.drawImage(T._B,0,0);X.restore()},
     /* ---- P3 : souche vers cerf. Le lien : la ramure posée sur la lune rentre dans la souche, les yeux s'éteignent, la fente s'ouvre sous sa poussée ;
        sa tête sort par la fente même, là où était le visage ; il plante ses antérieurs, se hisse dehors d'un seul élan, les deux moitiés s'écartent
@@ -42,7 +41,7 @@ const TRZ=(()=>{
         sp=.5*sm(u/.9)+.5*sm((u-1.2)/1.5);
       K.drawStump(c,K.stumpPose({t:tt,split:Math.max(.001,sp),noAnt:u>.12,antRise:T.antSink(lt,ts),fog:.55*sm((u-1.6)/1.4),shake:2.2*(1-g)*(u<3?1:0)}));K.chunks(c,K.DEBRIS,lt-(ts-K.SPLIT_T));
       const bx=150*(1-g),drop=260*(1-h)+115*h*(1-g),pitch=.34+.2*h-.54*g+.02*g+rear*.26,
-        lift=Math.sin(c01((u-.95)/.6)*Math.PI)*46,fx=bx-118,fy=-(170-drop)*.0-120*(1-st)+0,
+        lift=Math.sin(c01((u-.95)/.6)*Math.PI)*46,
         feet=rear>0&&g>=1?{fn:[-120-30*rear,-70*rear],ff:[-78-32*rear,-9-51*rear]}:{fn:[mix(bx-150,-120,st),mix(-130+drop*.45,0,st)-lift],ff:[mix(bx-112,-78,st),mix(-138+drop*.45,-9,st)-lift*.8],hn:[112+bx*.55,0],hf:[150+bx*.55,-9]};
       c.save();c.beginPath();c.rect(0,0,K.W,K.CY+16);c.clip();
       K.stag(c,{t:tt,pal:2,bx,drop,pitch:Math.max(0,pitch),neck:-.32*(1-h)+.1*h*(1-g)+rear*.02,head:.14*(1-h)+rear*.12,jaw:rear,vein:rear*.6+.35*h*(1-g),eyes:sm((u-.55)/.6),feet});c.restore();

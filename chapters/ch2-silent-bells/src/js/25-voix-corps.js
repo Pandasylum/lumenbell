@@ -45,7 +45,7 @@ function rubans(c,s,T,P,a){const N=9;
       const l=R[4]*(1+Math.max(-.3,Math.min(.35,g*.006)))*(1+s.v*.07);x+=cos(aj)*l;y+=sin(aj)*l}
     c.globalAlpha=a*(r>1?.86:.94);const E=limb(c,pts,W);c.fillStyle=lin(c,'rub'+r,0,0,215,0,[[0,'#1b1234'],[.18,R[6]],[.42,R[5]],[.8,R[5]],[1,'#8f78c4']]);c.fill();
     /* l'envers, là où la bande se retourne */
-    c.fillStyle=R[6];for(let j=1;j<N-1;j++){const tw=T*.9+r*1.9-j*.62+s.turn;if(sin(tw*2)>.25){const A=E[0],B=E[1];c.beginPath();c.moveTo(pts[j-1][0],pts[j-1][1]);c.quadraticCurveTo(A[j][0],A[j][1],pts[j+1][0],pts[j+1][1]);c.quadraticCurveTo(pts[j][0],pts[j][1],pts[j-1][0],pts[j-1][1]);c.fill()}}
+    c.fillStyle=R[6];for(let j=1;j<N-1;j++){const tw=T*.9+r*1.9-j*.62+s.turn;if(sin(tw*2)>.25){const A=E[0];c.beginPath();c.moveTo(pts[j-1][0],pts[j-1][1]);c.quadraticCurveTo(A[j][0],A[j][1],pts[j+1][0],pts[j+1][1]);c.quadraticCurveTo(pts[j][0],pts[j][1],pts[j-1][0],pts[j-1][1]);c.fill()}}
     line(c,E[1],r<2?'rgba(196,168,250,.55)':'rgba(150,120,210,.4)',.9)}
   c.globalAlpha=a}
 /* ---- robe ---- */
@@ -159,7 +159,7 @@ function main_(c,s,A,i,T,P,a){const {E,W,an}=A,k=lp(.60,.38,ez((-sin(an)-.1)/.8)
   for(let j=1;j<4;j++)doigt(13-(j===3?1.5:0),4.6-j*3.7,(1.5-j)*sp-.04,j===2?14:12.5,cu*(1-j*.06),j);
   c.restore()}
 /* ---- mantelet fendu sur la gorge ---- */
-function mantelet(c,s,T,P,a){const dx=(P.defait||0)**2,oy=dx*128,tu=sin(s.turn)*5,x0=-3+tu*.4;
+function mantelet(c,s,T,P,a){const dx=(P.defait||0)**2,oy=dx*128,tu=sin(s.turn)*5;
   /* lambeaux : [x au col, x à l'épaule, x de la pointe, y de la pointe, demi-largeur] du dehors vers la fente */
   const G=[[-18,-49,-62,2,10.5],[-14,-38,-49,25,10],[-10,-27,-35,8,8.5],[-7,-17,-24,18,6.5]],D=[[16,47,60,0,10.5],[13,37,47,27,10],[9,27,34,8,8.5],[6,17,23,14,6]];
   c.save();c.translate(0,oy);
@@ -250,7 +250,7 @@ function orbite(x,y,al,s,dev,P){if(al<=0)return;const im=lame(),ch=P.choc,ec=1+.
     ctx.save();ctx.translate(X,Y);ctx.rotate(q*1.1+.4*sin(rt+k));const f=cos(b);ctx.scale(sz*(Math.abs(f)*.8+.2)*(f<0?-1:1),sz);ctx.drawImage(im,-20,-32,44,60);
     if(f>.93){ctx.globalAlpha*=(f-.93)/.07*.7;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-3,-22);ctx.lineTo(3,-6);ctx.lineTo(-3,12);ctx.lineTo(-8,-4);ctx.fill()}ctx.restore()}
   ctx.restore()}
-return{draw,mouv,orbite,ST,gl,limb,line,H,ez,cl,lp,lame,cuit,verre,side,T_,lin}})();
+return{draw,mouv,orbite,ST,gl,line,H,ez,cl,lp,lame,cuit,verre,side}})();
 /* ---- pose : celle du jeu, plus le repos vivant et le chant (la gorge s'ouvre) ---- */
 const VOP=(()=>{const ez=VO.ez,arc=(u,a,b,c,d)=>ez((u-a)/(b-a))*(1-ez((u-c)/(d-c)));
   return(i,cast,ko,ill)=>{const P=Object.assign({},VA.pose(i,cast,ko,ill));let ch=Math.max(cast?.75:0,P.choc||0,Math.min(1,(P.vent||0)*.55));

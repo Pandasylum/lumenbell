@@ -3,7 +3,7 @@
    Mêmes lieux, mêmes places que la maquette validée le 27 novembre : nef, ateliers, passerelle, haut fourneau, pont roulant, mur de la chaîne, rebord.
    Repère : « monde » de la maquette (échelle DK.T.p2.zw, y = 592 sur QFLOOR). Calques cuits une fois : fond, rebord, avant-plan, roues, croûtes de lave, creuset ; le reste vit à chaque image. */
 const FDN=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly}=DK,{tr,ligne,bande,pose,mur,plaque}=KT,K=DK.T.p2,Z=K.zw,OY=QFLOOR-592*Z,VP=[667,384],LV=600;
+  const {TAU,rnd,P,B,lg,rect,poly}=DK,{tr,ligne,bande,pose,mur}=KT,K=DK.T.p2,Z=K.zw,OY=QFLOOR-592*Z,VP=[667,384],LV=600;
   const X=LB.ailes.X+(LB.ailes.X%2),AX=Math.ceil(X/Z)+2,GX=-AX,DX=1230+AX,LX=DX-GX;
   const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mx=(a,b,u)=>{const p=hx(a),q=hx(b);u=u<0?0:u>1?1:u;return'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*u)).join(',')+')'};
   const rec=(x,y,d)=>[x+(VP[0]-x)*d,y+(VP[1]-y)*d],og=(x,w,y,fl,bas)=>P('M'+x+' '+bas+'V'+y+'Q'+x+' '+(y-fl*.74)+' '+(x+w/2)+' '+(y-fl)+'Q'+(x+w)+' '+(y-fl*.74)+' '+(x+w)+' '+y+'V'+bas+'Z');
@@ -25,7 +25,7 @@ const FDN=(()=>{
     const geo=q=>({hw:PT.w/2*q,sol:VP[1]+(sol0-VP[1])*q,y:VP[1]+(PT.y-VP[1])*q,fl:PT.fl*q});
     c.fillStyle=lg(c,0,330,0,430,[[0,'#ffd9a6'],[.6,'#ffe9bf'],[1,'#fff3d6']]);c.fillRect(PT.x-10,120,PT.w+20,500);
     {const g=geo(Q[0]);poly(c,[[cxN-11,g.sol],[cxN-8,g.sol-15],[cxN-4,g.sol-20],[cxN-4,g.sol-38],[cxN+4,g.sol-38],[cxN+4,g.sol-20],[cxN+8,g.sol-15],[cxN+11,g.sol]],'#e09a78');rect(c,cxN-2.4,g.sol-8,4.8,8,'#fffbe6')}
-    Q.forEach((q,i)=>{const g=geo(q),n=geo(i<Q.length-1?Q[i+1]:1.22),k=i/(Q.length-1),e=Math.pow(k,.8),r=rnd(90+i);
+    Q.forEach((q,i)=>{const g=geo(q),n=geo(i<Q.length-1?Q[i+1]:1.22),k=i/(Q.length-1),e=Math.pow(k,.8);
       /* murs et voûte de la travée */
       const m=new Path2D();m.rect(PT.x-60,60,PT.w+120,600);m.addPath(og(cxN-g.hw,2*g.hw,g.y,g.fl,g.sol));
       c.fillStyle=lg(c,0,n.y-n.fl,0,n.sol,[[0,mx('#e2a18c','#3d2050',e)],[.5,mx('#eba888','#6d3450',e)],[1,mx('#ffd09c','#d2704a',e)]]);c.fill(m,'evenodd');
@@ -122,7 +122,7 @@ const FDN=(()=>{
     rect(c,b-10,y0-18,14,20,'#2c1840');rect(c,b-10,y0-18,14,2,'rgba(190,176,226,.5)')}
   /* ---- 6. voûte de roche ; la brèche : par où le pont est tombé. On y voit la nuit, son bord prend la lune ---- */
   const BR=[[330,-34],[322,4],[346,20],[340,42],[372,58],[398,50],[420,70],[448,54],[470,60],[492,34],[486,14],[512,-4],[508,-34]];
-  function voute(c){const r=rnd(19);
+  function voute(c){
     const nap=(y,am,st,col,rim,ra,sd,trou)=>{const q=rnd(sd),v=[],n=Math.ceil(LX/st)+1;for(let i=0;i<=n;i++){const x=GX+i*st,f=(x>830&&x<1066)?-46:0;v.push([x,y+f+q()*am]);if(q()<(sd===9&&x>160&&x<830?.22:.55)&&!(x>826&&x<1070)&&!(x>296&&x<530)){const h=30+q()*am*2;v.push([x+st*.32,y+f+am*.4+h*.3],[x+st*.44,y+f+am*.5+h],[x+st*.56,y+f+am*.35+h*.24])}}
       const p=new Path2D();p.moveTo(GX-4,-40);v.forEach(e=>p.lineTo(e[0],e[1]));p.lineTo(DX+40,-40);p.closePath();if(trou)p.addPath(tr(BR));c.fillStyle=col;c.fill(p,'evenodd');c.save();c.clip(p,'evenodd');for(let i=0;i<v.length-1;i++){const a=v[i],b=v[i+1];if(b[1]<a[1]-6||q()<.5)poly(c,[a,b,[b[0]+6,b[1]-20-q()*18],[a[0]-4,a[1]-16-q()*22]],rim+(ra*(.3+q()*.6))+')')}
       B(c,null,[GX,-20,LX,y+30],70,'rgba(130,84,140,.12)',sd+1,.2,56,6);B(c,null,[GX,-20,LX,y+40],60,'rgba(8,3,20,.2)',sd+2,.3,60,8);ligne(c,v,rim+ra+')',2.6);c.restore()};

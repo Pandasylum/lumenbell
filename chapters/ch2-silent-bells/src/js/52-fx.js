@@ -103,7 +103,7 @@ WX.orb=function(th,x,y,r,a){const V=WX.V;
   const hd=voiceHand(th.src,1,th),dx=hd.x-x,dy=hd.y-y,l=Math.hypot(dx,dy)||1;   // réelles et illusions : exactement le même dessin
   for(let j=1;j<=V.sillage.n;j++)glowC(x+dx/l*j*V.sillage.pas,y+dy/l*j*V.sillage.pas,r*(1.1-.18*j),'190,150,255',V.sillage.a*(1-j/(V.sillage.n+1))*a*wxRM());
   const sh=clamp(1-(GY-y)/400,.25,1);wxHalo(x,GY+clamp(V.reflet.min+(GY-y)*V.reflet.k,V.reflet.min,V.reflet.max),r*1.9*sh,r*.5*sh,V.vio,V.reflet.a*a)};
-WX.shard=function(th,x,y,ang,o,a){const V=WX.V;
+WX.shard=function(th,x,y,ang,o,a){
   if(th.done&&th.res!=='hit'&&!th.wxp){th.wxp=1;const L=WX.st().sp;L.push({x:th.vlx!=null?th.vlx:x,y,t:th.okT,s:th.fi||1});while(L.length>WX.cap.gouttes/2)L.shift()}};
 /* la crête d'une plainte : l'eau se soulève sous la vague, le reflet des miroirs ondule, les fêlures proches luisent en violet (appelé par drawOrbs avec la position de la vague) */
 WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)return;
@@ -211,7 +211,7 @@ WX.elder=function(){const E=WX.E;if(S.phase!==1||S.cine)return;
   WX.elderCounter()};
 /* contre du harpon : l'or ruisselle de la chaîne dans l'eau (les autres contres : ANFX, 36-ancien-sorts.js) */
 WX.elderCounter=function(){const c=S.cnt,E=WX.E;if(!c||c.k!==1||S.cine)return;
-  const sp=c.spell,k=(gt-c.t)/c.dur,hk=c.hitAt/c.dur,A={x:S.orbX,y:S.orbY},H=heartPos(),Z=E.c,OR=E.or;
+  const sp=c.spell,k=(gt-c.t)/c.dur,hk=c.hitAt/c.dur,H=heartPos(),Z=E.c,OR=E.or;
   if(sp==='harpoon'){const tp=S.harpTip,hd=S.harpHand;   // la chaîne ruisselle : des gouttes dorées tombent dans l'eau au passage de l'or
     if(tp&&hd&&k>.04&&k<hk+1.4){const P=[tp,hd,{x:H.x-84,y:H.y-40},H],ls=[0,1,2].map(i=>Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)),L=ls[0]+ls[1]+ls[2],n=wxN(Z.goutte.n);
       for(let j=0;j<n;j++){let s=(j+.5)/n*L,i=0;while(i<2&&s>ls[i]){s-=ls[i];i++}const f=s/(ls[i]||1),px=lerp(P[i].x,P[i+1].x,f),py=lerp(P[i].y,P[i+1].y,f),kp=.1+(j+.5)/n*(hk-.1),age=(k-kp)*c.dur/Z.goutte.fall;   // age : temps écoulé depuis le passage de l'or

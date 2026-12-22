@@ -1,7 +1,7 @@
 /* ---------- scène du menu du Chapitre III (planche docs/planches/hub-menus.html), scène commune LB.menuScene (shared/js/34-menu-scene.js) ----------
    Même composition (Veilleur à gauche, lune à droite, ramure devant elle), forêt en volume.
    Source froide : la lune basse, derrière la ramure ; elle prend le flanc des troncs, la voie dallée et la brume. Source chaude : la lanterne. */
-LB.menuScene('mScene',A=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,mx,css,ramp,teinte,crete,lune,recif}=LB.vol;
+LB.menuScene('mScene',A=>{const {TAU,cl,lp,rn,mk,lg,poly,B,css,ramp,teinte,crete,lune}=LB.vol;
 const L=[742,184,118],GY3=432,HZ=372,VP=[560,HZ],NEAR=540,FAR=418;
 const EC=['#060c0a','#0e1814','#1a2820','#30443a','#61786a','#b9cfb4'],FE=['#07100c','#0f1e16','#1b3324','#33553a','#6b8c55','#c4dba0'],DAL=['#0a120f','#17231d','#2a3a31','#475a4c','#7d927c','#d0dfbe'];
 let ciel,bois=[],ram,sol,avant,br,chaud,vx=150,herbes=[],Mo=[];
@@ -15,7 +15,7 @@ function tronc(c,x,w,y0,y1,d,seed,brume){const r=rn(seed),s=x<L[0]?1:-1,R=teinte
   B(c,null,[x-w,y0,w*2,y1-y0],Math.round(w*.7),css(ramp(R,0),.4),seed+5,1.5,w*1.1,Math.max(1,w*.04));
   if(w>26)for(let i=0;i<2;i++){const u=.3+r()*.45,X=cx(u)+(r()-.5)*w*.3,Y=lp(y1,y0,u);c.fillStyle=css(ramp(R,.02));c.beginPath();c.ellipse(X,Y,w*.09,w*.17,.1,0,TAU);c.fill();c.strokeStyle=css(ramp(R,.45));c.lineWidth=w*.03;c.beginPath();c.ellipse(X,Y,w*.12,w*.21,.1,s>0?-1.4:1.7,s>0?1.4:4.6);c.stroke()}
   if(d>.5){c.fillStyle=lg(c,0,y1-w*1.4,0,y1,[[0,css(FE[2],0)],[1,css(FE[2],.75)]]);c.fillRect(x-w*2,y1-w*1.4,w*4,w*1.5)}
-  c.restore();c.strokeStyle=css(ramp(R,1),.4+.4*(1-brume));c.lineWidth=Math.max(1,w*.03);c.beginPath();(s>0?D:G).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();return{cx,hw,s,R}}
+  c.restore();c.strokeStyle=css(ramp(R,1),.4+.4*(1-brume));c.lineWidth=Math.max(1,w*.03);c.beginPath();(s>0?D:G).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();return{cx,s,R}}
 function branche(c,P,w,R,s){const N=14,q=(k,u)=>{const v=1-u;return v*v*P[0][k]+2*v*u*P[1][k]+u*u*P[2][k]},a=[],b=[];for(let i=0;i<=N;i++){const u=i/N,e=.01,dx=q(0,Math.min(1,u+e))-q(0,Math.max(0,u-e)),dy=q(1,Math.min(1,u+e))-q(1,Math.max(0,u-e)),l=Math.hypot(dx,dy)||1,h=w*(1-u*.86)*(1+.12*Math.sin(i*2.3));a.push([q(0,u)-dy/l*h,q(1,u)+dx/l*h]);b.push([q(0,u)+dy/l*h,q(1,u)-dx/l*h])}poly(c,a.concat(b.slice().reverse()),css(ramp(R,.15)));const lum=a[7][1]>b[7][1]?a:b;c.strokeStyle=css(ramp(R,.7),.8);c.lineWidth=Math.max(.8,w*.2);c.lineCap='round';c.beginPath();lum.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}
 /* houppier : masse de feuilles à lobes, dessous pris par la lune basse, feuilles au bord */
 function houppe(c,x,y,rx,ry,seed,R,k){const r=rn(seed),S=new Path2D(),n=7+Math.round(rx/40),Q=[];for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,q=ry*(.5+r()*.45)*(1-.35*u*u);Q.push([x+u*rx,y+(r()-.4)*ry*.5,q*1.35,q])}for(const [a,b,p,q] of Q){S.moveTo(a+p,b);S.ellipse(a,b,p,q,0,0,TAU)}S.rect(x-rx,y-ry*3,rx*2,ry*3);
@@ -23,7 +23,7 @@ function houppe(c,x,y,rx,ry,seed,R,k){const r=rn(seed),S=new Path2D(),n=7+Math.r
   for(let i=0;i<rx*.5;i++){const a=x+(r()*2-1)*rx,b=y+(r()-.55)*ry*1.7,z=2+r()*4.5;c.fillStyle=css(ramp(R,(b>y?.22+r()*.3:.06+r()*.14)*k+.03),.85);c.beginPath();c.ellipse(a,b,z*1.5,z*.6,r()*3,0,TAU);c.fill()}c.restore();
   for(let i=0;i<rx*.32;i++){const q=Q[r()*Q.length|0],a=r()*Math.PI,X=q[0]+Math.cos(a)*q[2],Y=q[1]+Math.sin(a)*q[3],z=2.4+r()*3.6;c.fillStyle=css(ramp(R,(.24+r()*.42)*k));c.save();c.translate(X,Y);c.rotate(1.2+(r()-.5));c.beginPath();c.ellipse(z*.6,0,z*1.5,z*.55,0,0,TAU);c.fill();c.restore()}c.restore()}
 /* rangées de dalles de la voie, en fuite vers les ruines */
-const RG=[FAR,422,427.5,435,445.5,460,480,508,548],bV=(y,s)=>gx(s<0?250:650,y);
+const RG=[FAR,422,427.5,435,445.5,460,480,508,548];
 function dalles(cb){for(let j=0;j<RG.length-1;j++){const n=6;for(let i=-9;i<14;i++){const o=(j%2)*.5,a=(i+o)/n,b=(i+1+o)/n,X=u=>lp(250,650,u);cb([[gx(X(a),RG[j]),RG[j]],[gx(X(b),RG[j]),RG[j]],[gx(X(b),RG[j+1]),RG[j+1]],[gx(X(a),RG[j+1]),RG[j+1]]],a,j,i)}}}
 function build(){const E=A.E;const kw=cl(E/120);vx=lp(168,22,kw);L[1]=184-44*kw;bois=[];const x0=-E-20,w=1000+2*E,xe=x0+w;
   ciel=A.calque(c=>{c.fillStyle=lg(c,0,0,0,430,[[0,'#071a26'],[.35,'#12363e'],[.68,'#38655a'],[1,'#7d9a76']]);c.fillRect(x0,0,w,440);B(c,null,[x0,0,w,200],40,'rgba(70,130,136,.07)',41,-.04,240,15);B(c,null,[x0,170,w,240],50,'rgba(190,210,160,.07)',43,.02,220,12);for(let j=0;j<3;j++)B(c,null,[L[0]-360+j*60,L[1]-150,720-j*120,320],20,'rgba(226,230,180,.06)',151+j,.01,210,15);
@@ -57,7 +57,7 @@ function build(){const E=A.E;const kw=cl(E/120);vx=lp(168,22,kw);L[1]=184-44*kw;
     const mur=(xa,xb,y,h,s)=>{const q=rn(s),n=Math.round((xb-xa)/15);for(let j=0;j<3;j++)for(let i=0;i<n;i++){const X=lp(xa,xb,(i+(j%2)*.5)/n),W1=(xb-xa)/n-1,Y=y-j*h/3,k=1-Math.min(1,Math.abs(X-L[0])/520);if(j===2&&q()<.45||j===1&&q()<.12)continue;c.fillStyle=css(ramp(DAL,.26+.24*k+(q()-.5)*.12));c.beginPath();c.roundRect(X,Y-h/3+.6,W1,h/3-1,2);c.fill();c.fillStyle=css(ramp(DAL,.62+.3*k),.8);c.fillRect(X+1,Y-h/3+.4,W1-2,1.2);if(q()<.3){c.fillStyle=css(FE[3],.8);c.beginPath();c.ellipse(X+W1*.5,Y-h/3+1,W1*.45,2,0,0,TAU);c.fill()}}};
     mur(x0,382,424,21,3);mur(672,xe,424,21,8);
     /* deux piles de porte, au bout de la voie */
-    for(const X of [488,604]){const s=X<L[0]?1:-1;poly(c,[[X-15,424],[X-14,376],[X+14,376],[X+15,424]],css(ramp(DAL,.24)));poly(c,[[X+4,424],[X+4,376],[X+14,376],[X+15,424]],css(ramp(DAL,.5)));for(let y=386;y<424;y+=10){c.fillStyle='rgba(6,12,9,.55)';c.fillRect(X-15,y,30,1.1);c.fillRect(X-6+(y*7)%14,y-10,1,10)}poly(c,[[X-19,376],[X-16,369],[X+16,369],[X+19,376]],css(ramp(DAL,.66)));c.fillStyle=css(DAL[5],.7);c.fillRect(X-16,368.6,32,1.4);c.fillStyle=css(FE[3],.9);c.beginPath();c.ellipse(X-6,370,9,2.4,0,0,TAU);c.fill()}
+    for(const X of [488,604]){poly(c,[[X-15,424],[X-14,376],[X+14,376],[X+15,424]],css(ramp(DAL,.24)));poly(c,[[X+4,424],[X+4,376],[X+14,376],[X+15,424]],css(ramp(DAL,.5)));for(let y=386;y<424;y+=10){c.fillStyle='rgba(6,12,9,.55)';c.fillRect(X-15,y,30,1.1);c.fillRect(X-6+(y*7)%14,y-10,1,10)}poly(c,[[X-19,376],[X-16,369],[X+16,369],[X+19,376]],css(ramp(DAL,.66)));c.fillStyle=css(DAL[5],.7);c.fillRect(X-16,368.6,32,1.4);c.fillStyle=css(FE[3],.9);c.beginPath();c.ellipse(X-6,370,9,2.4,0,0,TAU);c.fill()}
     dalles((p,a,j,i)=>{const hors=a<-.02||a>.98;if(hors&&r()<.62)return;const xm=(p[0][0]+p[2][0])/2,ym=(p[0][1]+p[2][1])/2,ch=lp(L[0]-60,470,ff(ym)),k=1-Math.min(1,Math.abs(xm-ch)/(210+ff(ym)*230)),v=.29+.58*k*k*(1-ff(ym)*.35)+(r()-.5)*.14-(hors?.06:0),q=.6+j*.32,b=1-ff(ym)*.25;
       const u=[[p[0][0]+q,p[0][1]+q*.4],[p[1][0]-q,p[1][1]+q*.4],[p[2][0]-q*1.2,p[2][1]-q*.7],[p[3][0]+q*1.2,p[3][1]-q*.7]];if(r()<.25){const g=r()<.5?0:1;u[g]=[lp(u[g][0],u[1-g][0],.14),lp(u[g][1],u[3-g][1],.12)]}
       poly(c,u.map(z=>[z[0],z[1]+q*1.3]),'rgba(4,9,7,.85)');poly(c,u,css(ramp(DAL,v*b)));c.strokeStyle=css(ramp(DAL,v+.3),.8);c.lineWidth=.8+j*.16;c.beginPath();c.moveTo(...u[0]);c.lineTo(...u[1]);c.stroke();

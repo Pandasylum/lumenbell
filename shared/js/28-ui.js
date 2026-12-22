@@ -385,7 +385,7 @@ LB.card=(()=>{
     el.ov.classList.toggle('clear',!!o.clear);el.ov.hidden=false;
     try{el.go.focus({preventScroll:true})}catch(e){}
   }
-  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f},setGo2(f){onGo2=f}};
+  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f}};
 })();
 
 /* ---------- LB.hdr : en-tête (frise, « Menu », roue) inerte derrière une carte, l'outro ou la pause ----------
@@ -637,7 +637,6 @@ LB.help=(()=>{
   let deaths=0,lock=false,val=false,soft=false;const stored=()=>LB.store.get(LB.key('help'),'0')==='1';
   const LOCKED=d=>!!(d&&(d.trial||d.hard));   /* la règle : Épreuve (trial) et Difficile (hard) */
   return{
-    LOCKED,
     mount(){val=stored()},
     on(){return val&&!lock},
     locked(){return lock},

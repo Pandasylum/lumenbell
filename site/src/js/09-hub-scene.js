@@ -12,7 +12,7 @@ const T_={sway:{f:.13,a:5,back:.35,mid:.62,front:1,ciel:.12,fg:1.7},        /* r
 const PIERRE=['#0a0e1d','#161d33','#2a3452','#4c5a82','#8d9bc4','#dbe3f8'],ARDOISE=['#080b18','#11172b','#212a48','#3d4a73','#7885b2','#c9d3f0'],ROC=['#0b1020','#161d34','#28324f','#46547a','#7685ae','#c3cdeb'];
 const MER=['#161e38','#212b4b','#35426a','#5a6a94','#93a2ca','#e3eafb'],LOIN=['#232c4b','#2f3a5d','#445174','#6b789d','#a0abcb','#e4e9f7'];
 const ETEINT=['#2c3244','#4e566b','#7b8396'];                               /* fenêtre du clocher éteinte : grise */
-let G=null,key='',sky=null,rows=null,twr=null,fg=null,nu=null,vo=null,lan={},cloche=null,w2=0;
+let G=null,key='',sky=null,rows=null,twr=null,fg=null,nu=null,vo=null,lan={};
 const can=(w,h,draw,k)=>{k=k||D;const e=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))),c=e.getContext('2d');c.scale(k,k);draw(c);e.w=w;e.h=h;return veille(e)};
 /* calque dont le navigateur reprend les pixels : tout est refait à l'image suivante */
 const veille=e=>{for(const v of ['contextlost','contextrestored'])e.addEventListener(v,()=>{if(e.width)stale=true});return e};
@@ -37,7 +37,7 @@ function mer(){const hz=geo.hz,t=geo.towers,Y=[hz+H*.045],yb=t[2].y+32*t[2].s,ym
     const e=can(w,h,c=>nuee(c,{w,h,z,seed:13+j*17,R:teinte(MER,'#101628',.08+.3*f),lx:w/2,larg:W*(.62-.12*f),dos:j<2?1:2,b:.4-.12*f,fond:ramp(teinte(MER,'#101628',.08+.3*f),.16)}),D*(j>4?.75:1));
     return{e,x:-mg,y:y-z*1.05,w,h,z,at:y,j}});}
 /* ---- tours ---- */
-const prof=n=>{const h=(n%3)*5;return{h,fut:y=>21+(y+7)/73*6,roof:y=>{const u=cl((-128-y)/(50+h));return 20.5*Math.pow(1-u,1.55)+.7*(1-u)},tip:-178-h}};
+const prof=n=>{const h=(n%3)*5;return{h,roof:y=>{const u=cl((-128-y)/(50+h));return 20.5*Math.pow(1-u,1.55)+.7*(1-u)},tip:-178-h}};
 const PORTE='M-7.4 -95V-111.5Q-7.4 -120.5 0 -120.5Q7.4 -120.5 7.4 -111.5V-95Z';
 const THEME={1:['#b4482a',.34],2:['#2f9a8e',.36],3:['#5f7f33',.4]};      /* matière du toit d'une tour découverte ; les autres gardent la forme et la pierre communes */
 function fenetre(c,n,st,eye){const on=st==='play'||st==='done',col=LB.vol.rgb(LB.CH_COL[n]||'#8a8a9a'),C=on?[mx(col,'#1a0d18',.62),mx(col,'#2a1420',.2),mx(col,'#fff6dc',.45)]:ETEINT;
@@ -110,7 +110,7 @@ function rempart(){const vp=geo.vp,hz=geo.hz,top=vp.y,m=Math.max(46*vp.s,40),f=y
     /* merlons : flanc vers l'axe (pris par la lune), face, dessus */
     const ord=[...E].sort((a,b)=>Math.abs((b[0]+b[1])/2-W/2)-Math.abs((a[0]+a[1])/2-W/2));
     for(const [a,b,h,ch] of ord){const g=(a+b)/2<W/2,X=g?b:a,k=1-Math.min(1,Math.abs(X-W/2)/(W*.8));
-      const vis=g?b<W/2:a>W/2;if(vis){const S=[P3(X,bk,hw),P3(X,bk,h-(ch&&g?m*.12:0)),P3(X,bb,h),P3(X,bb,hw)];poly(c,S,css(ramp(MUR,.6+.2*k)));const S0=S[0],S1=S[3];c.strokeStyle='rgba(16,22,44,.45)';c.lineWidth=1;for(let i=1;i<3;i++){c.beginPath();c.moveTo(lp(S[0][0],S[1][0],i/3),lp(S[0][1],S[1][1],i/3));c.lineTo(lp(S[3][0],S[2][0],i/3),lp(S[3][1],S[2][1],i/3));c.stroke()}}
+      const vis=g?b<W/2:a>W/2;if(vis){const S=[P3(X,bk,hw),P3(X,bk,h-(ch&&g?m*.12:0)),P3(X,bb,h),P3(X,bb,hw)];poly(c,S,css(ramp(MUR,.6+.2*k)));c.strokeStyle='rgba(16,22,44,.45)';c.lineWidth=1;for(let i=1;i<3;i++){c.beginPath();c.moveTo(lp(S[0][0],S[1][0],i/3),lp(S[0][1],S[1][1],i/3));c.lineTo(lp(S[3][0],S[2][0],i/3),lp(S[3][1],S[2][1],i/3));c.stroke()}}
       face(a,b,hw,h,ch);
       const T0=[P3(a,bb,h),P3(b,bb,h),P3(b-(ch?m*.15:0),bk,h),P3(a+(ch?m*.08:0),bk,h)];poly(c,T0,css(ramp(MUR,.78+.12*k)));c.strokeStyle='#eef3ff';c.globalAlpha=.55+.35*k;c.lineWidth=1.3;c.beginPath();c.moveTo(...T0[3]);c.lineTo(...T0[2]);c.stroke();c.globalAlpha=1;
       B(c,(()=>{const p=new Path2D();T0.forEach((u,i)=>i?p.lineTo(...u):p.moveTo(...u));p.closePath();return p})(),[T0[0][0],T0[0][1],T0[1][0]-T0[0][0],T0[2][1]-T0[0][1]],3,'rgba(60,74,116,.35)',Math.round(a)%997+3,.02,m*.5,2)}

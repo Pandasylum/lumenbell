@@ -2,7 +2,7 @@
    Une seule matière, la ronce (RAM.rz). Les égarés sont ceux de la phase I (EG). Les instants viennent de 38-p2-render.js. ---------- */
 (()=>{
   const GY=474,E3=ez;
-  const K=RAM.kit,{C,pi,st,spl,band,edge,grp,wf,bake,RM,WR,TB,sm,cl,Pd}=K;
+  const K=RAM.kit,{C,pi,st,spl,band,edge,grp,bake,TB,sm,cl}=K;
   const R=['#0b0806','#1c130d','#3a291b','#6a4e30','#8a7049'],RF=['#080705','#120e0a','#211a12','#352a1c','#544530'],AM=['#3a1c08','#8a4a12','#d9831f','#ffc45a','#fff3c4'];
   RAM.acc(R,0,.6);RAM.acc(RF,0,.7);
   const OS=['#5a5338','#a89a70','#d9cfa6'];
@@ -46,7 +46,7 @@
   RAM.mound=(k,t,rg)=>{if(k<=0)return;const c=X;
     if(k>.995)bake(c,'mound',[cx-300,TOP-26,600,260],backArt);
     else{/* elles poussent du sol vers lui, les plus lointaines d'abord */c.fillStyle='rgba(0,0,0,'+.42*k+')';c.beginPath();c.ellipse(cx,G+5,248*k,13*k,0,0,TAU);c.fill();c.save();c.translate(cx,G+12);c.scale(.55+.45*sm(k),Math.max(.01,sm(k*1.25-.25)));c.translate(-cx,-G-12);c.fillStyle='#0c0906';c.fill(SKIRT);c.restore();
-      BACK.forEach((b,i)=>{const g=sm(k*1.7-i*.045);if(g<=.02)return;const L=b.P.length-1,P=sub(b.P.slice().reverse(),g);grp(c,[{P,w:u=>b.w(1-u*g)*Math.min(1,(1-u)*4+.06+.94*Math.pow(g,8))}],i<4?RF:R,{rim:i<4?.22:.5,rw:1.5,hi:0})})}
+      BACK.forEach((b,i)=>{const g=sm(k*1.7-i*.045);if(g<=.02)return;const P=sub(b.P.slice().reverse(),g);grp(c,[{P,w:u=>b.w(1-u*g)*Math.min(1,(1-u)*4+.06+.94*Math.pow(g,8))}],i<4?RF:R,{rim:i<4?.22:.5,rw:1.5,hi:0})})}
     if(rg>.04)BACK.slice(4).forEach((b,i)=>sv(c,b.P.slice(6,-6),rg*(.3+.5*beat(t-i*.07)),1.6))};
   /* rang de devant : il passe sur les corps et les tient */
   const FR=[[[-58,286],[-104,352],[-92,404],[-150,452],[-196,480],[-236,484]],[[40,288],[70,340],[52,398],[104,446],[150,482],[196,487]],[[-6,290],[-22,344],[8,396],[-24,446],[-62,484],[-104,490]],[[76,286],[128,344],[120,400],[176,446],[214,478],[250,481]]].map((P,i)=>({P:spl(P.map(p=>[cx+p[0],p[1]]),8),w0:[23,24,26,22][i],i}));
@@ -74,7 +74,7 @@
   RAM.binds=(g,t,rg,Bs)=>{if(g<=0)return;const c=X;BDS.forEach((Q0,i)=>{const s=Bs?Bs(i):{},cut=s.cut||0,gr=(s.grow==null?1:s.grow)*g,w=bw(i);
       if(cut<=0){if(gr>=.999){bake(c,'bind'+i,[470,310-i*0,490,190],bindArt(Q0,i,w));if(rg>.04)sv(c,fin(Q0).slice(3,-3),rg*(.35+.55*beat(t-i*.1)),1.8)}
         else if(gr>.03){const F=sub(fin(Q0),gr),wg=u=>w(u*gr)*Math.min(1,(1-u)*6+.12);rz(c,vr(F,i),0,0,{w:u=>wg(u)*.42,back:1});rz(c,F,0,0,{w:wg,epi:1,pas:5,le:15,sd:i})}}
-      else{/* rompue : chaque bout part en arrière, s'enroule et retombe */const e=E3(cut);for(const sd of[0,1]){const H=(sd?Q0.slice(8).reverse():Q0.slice(0,9)),L=[];let a=null,p=H[0].slice();L.push(p.slice());const dir=sd?-1:1;
+      else{/* rompue : chaque bout part en arrière, s'enroule et retombe */const e=E3(cut);for(const sd of[0,1]){const H=(sd?Q0.slice(8).reverse():Q0.slice(0,9)),L=[];let p=H[0].slice();L.push(p.slice());const dir=sd?-1:1;
             for(let j=1;j<H.length;j++){const u=j/8,dx=H[j][0]-H[j-1][0],dy=H[j][1]-H[j-1][1],l=Math.hypot(dx,dy),a0=Math.atan2(dy,dx),b=dir*(-1.9*Math.sin(Math.min(1,cut*1.6)*Math.PI)*u*u+e*(.5+1.5*u)*.62+Math.sin(cut*16-u*4)*(1-cut)*.5*u);p=[p[0]+Math.cos(a0+b)*l,Math.min(G+4,p[1]+Math.sin(a0+b)*l)];L.push(p.slice())}
             const F=fin(L);rz(c,F,0,0,{w:u=>w(sd?1-u/2:u/2),epi:1,pas:5,le:15});const z=F[F.length-1],y=F[F.length-3],an=Math.atan2(z[1]-y[1],z[0]-y[0]);c.save();c.translate(z[0],z[1]);c.rotate(an);for(const [q,m] of[[-5,9],[0,14],[5,8]]){c.fillStyle=q?OS[1]:OS[2];c.beginPath();c.moveTo(-3,q-3);c.lineTo(m,q*1.3);c.lineTo(-3,q+3);c.fill()}c.restore()}}
       if(s.amb>0&&cut<.25){const F=fin(Q0),n=Math.min(1,s.amb),f=1-cl((s.amb-1)/.6);av(c,sub(F,n),Math.max(f,cut>0?0:.75),8-i);if(n<1){const h=sub(F,n).pop();RAM.flame2(c,h[0],h[1]+4,24,-Math.PI/2+.35,1,t)}}})};
@@ -137,7 +137,7 @@
     if(lv>.05&&v>=1){const m=c.getTransform(),b=EG.ceinture(o),h=Q.hn,d=EG.dirM(Q.en,Q.hn),P=new DOMPoint((E.m?-1:1)*(h[0]+d[0]*16)-b[0],h[1]+d[1]*16-b[1]).matrixTransform(m);POS[i]=q.B0.inverse().transformPoint({x:P.x,y:P.y});HANDPOS[i]=[POS[i].x,POS[i].y]}
     c.restore()};
   /* les racines : elles courent au sol du bâton vers chacun, les prennent, puis se retirent dans le tronc en les tirant */
-  RAM.cordes=(fu,t,feetY)=>{const c=X,K=RAM.EGK;for(let n=8;n>=0;n--){const i=RG.indexOf(n/8),E=RAM.EGT[i],v=avance(fu,i),g=sm((fu-K.prise[0]-K.prise[1]*n)/K.prise[2]);if(g<=0||v>=1)continue;const p=place(i,v),sd=p.x<cx?-1:1,h0=mx(GY+1,Math.min(GY-20,p.y+16),sm(v*1.4)),S=[cx+sd*mx(sd<0?52:20,26,sm(v*2)),h0],e=[p.x-sd*4*p.s,p.y],T=sm(v/.14),L=Math.hypot(e[0]-S[0],e[1]-S[1]);
+  RAM.cordes=(fu,t,feetY)=>{const c=X,K=RAM.EGK;for(let n=8;n>=0;n--){const i=RG.indexOf(n/8),v=avance(fu,i),g=sm((fu-K.prise[0]-K.prise[1]*n)/K.prise[2]);if(g<=0||v>=1)continue;const p=place(i,v),sd=p.x<cx?-1:1,h0=mx(GY+1,Math.min(GY-20,p.y+16),sm(v*1.4)),S=[cx+sd*mx(sd<0?52:20,26,sm(v*2)),h0],e=[p.x-sd*4*p.s,p.y],T=sm(v/.14),L=Math.hypot(e[0]-S[0],e[1]-S[1]);
       const sag=mx(10,2,T),Q=spl([S,[mx(S[0],e[0],.3),mx(S[1],GY+2,1-T)+(1-T)*2-T*sag],[mx(S[0],e[0],.68),mx(mx(S[1],e[1],.68),GY+1,1-T)+Math.sin(t*3+i)*1.5*(1-T)],[mx(S[0],e[0],.93),mx(e[1],GY-6,(1-T)*.6)],e],8);
       if(L<14)continue;rz(c,sub(Q,g),0,0,{w:u=>mx(15,8,u)*(g<1?Math.min(1,(1-u)*6+.1):1),epi:g>=1?0:1,pas:7,le:7,sd:i,sap:.5*(1-v)});
       if(g<1){const z=sub(Q,g).pop();if(z)for(const [dx,s]of[[-7,5],[4,7],[11,4]]){c.fillStyle='#3a2c1a';c.beginPath();c.moveTo(z[0]+dx-s,GY+5);c.lineTo(z[0]+dx,GY+4-s*1.4);c.lineTo(z[0]+dx+s,GY+5);c.fill()}}}}

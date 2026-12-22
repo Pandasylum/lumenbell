@@ -1,14 +1,14 @@
 /* ---------- scène du menu du Chapitre II (planche docs/planches/hub-menus.html), scène commune LB.menuScene (shared/js/34-menu-scene.js) ----------
    Même composition (épaves à gauche, titre au centre, le Phare en ombre devant la lune à droite), en volume et en perspective.
    Une source froide (la lune, derrière le Phare) qui trace son chemin sur la mer ; une chaude (la lanterne) sur les planches du ponton. */
-LB.menuScene('mScene',A=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,mx,css,ramp,teinte,nuee,crete,lune,piton}=LB.vol;
+LB.menuScene('mScene',A=>{const {TAU,cl,lp,rn,mk,lg,poly,B,css,ramp,teinte,crete,lune}=LB.vol;
 const HZ=384,L=[742,222,150],PH=[812,428,.92],VPX=640;
 const NU=['#0a2e38','#124650','#226a70','#4a9c97','#93d0c0','#e6fbee'],MER=['#041d28','#08303c','#114f59','#2b7d80','#74bfb2','#e2fff0'],BOIS=['#0a0d13','#141a21','#242e35','#3e4c50','#6d8580','#bfe3d2'],ROC=['#04161d','#0a2730','#143f48','#2b6467','#69a99f','#cdf3e2'];
 let ciel,mer=[],ponton,epave,phare,recif,br,cu,chaud,vx=124,VG=[];
-const PX1=u=>lp(585,742,u);                                       /* bord droit du ponton : du bout (loin) au premier plan */
+/* bord droit du ponton : du bout (loin) au premier plan */
 const FAR=412,NEAR=540,fy=y=>(y-HZ)/(NEAR-HZ),fx=(X,y)=>VPX+(X-VPX)*fy(y);   /* X donné au bas de l'image */
 function planches(cb){const Y=[FAR,414.6,417.6,421,425,429.8,435.4,442,450,459.5,471,485,502,522,548];for(let j=0;j<Y.length-1;j++)cb(Y[j],Y[j+1],j)}
-const bordD=y=>fx(716,y),bordG=-400;
+const bordD=y=>fx(716,y);
 function build(){const E=A.E;vx=lp(124,22,cl(E/120));mer=[];
   ciel=A.calque(c=>{const x0=-E-18,w=996+2*E;c.fillStyle=lg(c,0,0,0,HZ,[[0,'#052430'],[.4,'#0f4a54'],[.75,'#2c8080'],[1,'#7cc3b3']]);c.fillRect(x0,0,w,HZ+6);
     B(c,null,[x0,0,w,190],46,'rgba(70,150,156,.07)',41,-.05,250,14);B(c,null,[x0,160,w,220],50,'rgba(170,230,208,.075)',43,.02,220,11);

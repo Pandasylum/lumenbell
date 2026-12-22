@@ -50,5 +50,5 @@ const MUSIC3=(()=>{
       LB.audio.sceneIf(sc,sc==='menu'?['intro','phase1','outro']:NEXT[sc]||'menu');
       const wm=w&&entry()?null:w;if(wm!==key){if(wm)play(wm);else stop()}ambStep(w)}catch(e){}}
   setInterval(tick,100);setInterval(scenes,250);
-  return{play,stop,tierSrc(f){tierSrc=f},get cur(){return key},get file(){return tr?tr.f.n:null}};
+  return{play,stop,get cur(){return key},get file(){return tr?tr.f.n:null}};
 })();

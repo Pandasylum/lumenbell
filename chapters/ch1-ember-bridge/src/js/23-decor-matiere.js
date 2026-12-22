@@ -1,7 +1,7 @@
 /* Matières des décors refaits du Chapitre I (KT) : pierre de taille, pics, neige posée, lune peinte. Refonte du 21 décembre (planche docs/planches/c1-fonds.html,
    décision docs/decisions/2026-12-21-c1-fonds.md). Tout se dessine une seule fois, dans des bandes de calque réduites à la zone peinte ; k = finesse du calque. */
 const KT=(()=>{
-const {TAU,rnd,P,B,lg,rect,poly}=DK;
+const {TAU,rnd,B,lg,rect,poly}=DK;
 const tr=p=>{const q=new Path2D();p.forEach((a,i)=>i?q.lineTo(a[0],a[1]):q.moveTo(a[0],a[1]));q.closePath();return q};
 const ligne=(c,p,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.beginPath();p.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.stroke()};
 /* bande de calque : seulement la zone utile (la mémoire suit la surface peinte) */

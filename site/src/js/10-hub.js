@@ -138,7 +138,6 @@ let W=0,H=0,D=1,geo=null,T=0,face=1;
 const lightAt={},ringAt={};   // n -> instant (s, horloge de la page) : début du fondu d'une tour fêtée, de la cloche qui sonne
 const rm=()=>LB.motion.reduced();
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
-const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 let stale=false;   // un calque (ou le canvas) a perdu ses pixels (mémoire graphique reprise par le navigateur) : tout est redessiné à l'image suivante
 /* halo : un dégradé blanc dessiné une fois par couleur, posé en « screen » à l'échelle voulue */
 const sprites={};LB.mem.onLost(()=>{stale=true;for(const k in sprites)delete sprites[k]});

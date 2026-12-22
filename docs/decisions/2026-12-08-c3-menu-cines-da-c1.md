@@ -1,6 +1,6 @@
 # 2026-12-08 · C3 : menu, intro et outro dans la DA du C1
 
-**Validé par Kevin** le 8 déc. 2026, 0 h 23 (« c'est beau, c'est ce que j'attends ») sur la planche `docs/planches/c3-cine-da.html` (sources dans les fichiers du projet, `planches/src-c3-cine-da/`).
+**Validé par Kevin** le 8 déc. 2026, 0 h 23 (« c'est beau, c'est ce que j'attends ») sur la planche `docs/archive/planches/c3-cine-da.html` (sources dans les fichiers du projet, `planches/src-c3-cine-da/`).
 
 ## Ce qui change
 - Menu : la ramure de cerf se découpe nette sur la lune mate, floue plus bas, mangée par la brume (modèle : le Colosse devant la lune au menu du C1). Plus de halo vert. Regards dans le bois.

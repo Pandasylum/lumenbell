@@ -1,7 +1,7 @@
 /* ---------- SO : sorts, contres, rages et vortex de la phase I (planche validée docs/planches/c3-egares.html). Mêmes gestes, mêmes instants, mêmes trajets qu'avant ; dessin seul.
    Règle commune : rien n'apparaît d'un coup. Chaque sort naît du corps du lanceur et reste d'un seul tenant jusqu'à l'impact ; chaque contre part de la lanterne (ou de ce que le joueur a esquivé) et y reste relié.
    Vortex : la boule avale la flamme de la bougie, grossit à chaque goutte reçue, puis la rend. Pièces cuites par EG (ensemble LB.mem « c3-eg2 »). ---------- */
-const SO=(()=>{const {vol,trait,plein,BOIS,BOISL,membre,prof,cr,rubanP,RIM,sm,cl,mix,pose,SEVE}=EG,FX_=LB.fx;
+const SO=(()=>{const {vol,trait,plein,BOIS,membre,cr,sm,cl,mix,pose,SEVE}=EG,FX_=LB.fx;
 const ME=new WeakMap(),me=o=>{let m=ME.get(o);if(!m)ME.set(o,m={});return m};
 /* pièce cuite posée : netteté calée sur l'écran, par demi-cran */
 const rs=()=>Math.ceil(ctxMain.canvas.width/W*1.25*2)/2;
@@ -95,10 +95,10 @@ const slabBits=(c,x0,y0,d,seed,al)=>{const r=rndS(seed);for(let i=0;i<8;i++){con
 const armeP=(i,o)=>{const s=SL[i].s*SZ[i]*EKH,q=EG.sq(i,Object.assign({},EXT[i],o),TN),Q=p=>[SL[i].x+EKX*s+(o&&o.dx||0)+s*p[0],SL[i].y+s*p[1]];return{sn:Q(q.sn),en:Q(q.en),hn:Q(q.hn),s}};
 const teinteL=[BOIS[0],BOIS[1],BOIS[2],BOIS[3]];
 const drawEcorce=(th,t,ov)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;
-  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),dn=[H[0]-a.en[0],H[1]-a.en[1]],hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;
+  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;
     for(let j=0;j<5;j++){const jo=[2,1,3,0,4][j],z=u0-j*.07,q=cl(z/.44);if(q<=0)continue;const cx=(LEX[jo]+LEX[jo+1])/2*S1,to=[hp[0]+Math.cos(rot)*cx,hp[1]+Math.sin(rot)*cx],back=[a.sn[0]+(34+j*5)*a.s,a.sn[1]+(6+j*13)*a.s];
       if(q<1){/* le lé vole : un copeau qui se déroule, tourne autour du bras */
-        const f=v=>{v=cl(v);const e=v*v*(3-2*v),k=Math.sin(v*Math.PI),an=v*7+j*1.3,b=v<.5?lp2(back,[a.sn[0]+4,a.sn[1]-26*a.s],sm(v*2)):lp2([a.sn[0]+4,a.sn[1]-26*a.s],to,sm(v*2-1));return[b[0]+Math.cos(an)*24*k*a.s,b[1]+Math.sin(an)*13*k*a.s-10*k]},P=[],q1=q*q*(3-2*q),q0=Math.max(0,q1-.26*Math.sin(q*Math.PI)-.05);for(let n=0;n<=9;n++)P.push(f(mix(q0,q1,n/9)));
+        const f=v=>{v=cl(v);const k=Math.sin(v*Math.PI),an=v*7+j*1.3,b=v<.5?lp2(back,[a.sn[0]+4,a.sn[1]-26*a.s],sm(v*2)):lp2([a.sn[0]+4,a.sn[1]-26*a.s],to,sm(v*2-1));return[b[0]+Math.cos(an)*24*k*a.s,b[1]+Math.sin(an)*13*k*a.s-10*k]},P=[],q1=q*q*(3-2*q),q0=Math.max(0,q1-.26*Math.sin(q*Math.PI)-.05);for(let n=0;n<=9;n++)P.push(f(mix(q0,q1,n/9)));
         const tw=Math.abs(Math.cos(q*7+j)),pal=Math.cos(q*7+j)>0?teinteL:['#4a3a22','#7c6540','#b09563','#d8c08c'];const w=(7+7*q)*(.35+.65*tw);membre(X,P,v=>{const h=w*Math.pow(Math.sin(cl(.08+v*.9)*Math.PI),.6);return[h,h]},pal,{r:1.4})}
       else{/* il s'ajuste : petit rebond */const g=cl((z-.44)/.16),e=1-(1-g)*(1-g),bo=Math.sin(g*Math.PI)*3;X.save();X.translate(hp[0],hp[1]);X.rotate(rot);le(X,jo,(1-e)*(jo-2)*7,-bo,(1-e)*(j%2?.35:-.35),S1);X.restore()}}
     const v=sm((u0-.5)/.22);if(v>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);spr(X,'plV',BXP,plqV,0,0,0,S1,S1,v*(.75+.25*Math.sin(t*20)));X.restore()}
@@ -143,7 +143,6 @@ const drawLiane=(th,t,ov)=>{const A=th.ti,H=handW(th.src,ov[th.src]||{},TN),d=t-
   if(t>=L&&t<A){const q=(t-L)/.5,qq=q*q*.3+q*.7,C0=m.C||[H[0]+8,H[1]-44],mm=[lerp(C0[0],PIMP[0],.5),Math.min(C0[1],PIMP[1])-80],C=bz2(C0,mm,PIMP,qq),rx=lerp(62,24,sm(q)),ry=lerp(17,50,sm(q)),rope=[];
     for(let i=0;i<=14;i++){const u=i/14;rope.push([lerp(h[0],C[0]+rx*.9,u),lerp(h[1],C[1],u)+Math.sin(u*Math.PI)*34*(1-q)+Math.sin(u*9-t*22)*9*(1-q)*u*(1-u)*4])}
     corde(X,rope,6.5,8,LI,{fs:.6});anneau(X,C,rx,ry,t*13,t)}
-  const Q=SL[th.src],end=[Q.x-40,Q.y-2];
   if(th.res==='ok'&&d>=0&&d<.45){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],'#5f8a2a',BK[2]],61);const q=d/.45,P0=lianePath(th),rope=[];for(let i=0;i<=16;i++){const u=i/16,z=u*12,n=Math.min(11,z|0),g=lp2(P0[n],P0[n+1],z-n),air=[lerp(PIMP[0]-8+30*Math.sin(u*9)*(1-u),H[0],u),lerp(PIMP[1],H[1],u)+Math.sin(u*Math.PI)*30],f=cl(q*1.35-u*.3),e=f*f;rope.push([lerp(air[0],g[0],ez(f)),lerp(air[1],g[1],e)-Math.sin(f*Math.PI)*8])}corde(X,rope,8.2,7,LI)}
   if(th.res==='miss'&&d>=0&&d<1){const g=hitGlide(PIMP,d),q=cl(d/HITG),rx=lerp(24,29*(1-d*.14),q),ry=lerp(50,11,q);X.save();X.globalAlpha*=1-cl((d-.75)/.25);for(const y of[-14,8,28])anneau(X,[g[0],g[1]+y*q+6],rx*(1-(y+14)*.002),ry,t*4,t);X.restore()}};
 const drawLianeR=(th,t)=>{if(th.res==='skip'||!th.par||th.par.res!=='ok')return;const A=th.ti,d=t-A,P0=lianePath(th.par),H=handW(th.src,{},TN),foot=[HXF+70,HYF-34],E=P0[P0.length-1];

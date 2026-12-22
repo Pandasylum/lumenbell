@@ -43,7 +43,7 @@ function qFlameBurst(x,y,big,mega){
   (R||Q).fbs.push({x,y,t:0,big:big||1});
   /* Le cri (son et mot) part avec l'impact, à côté de la tête du Colosse ; la voix dépend de la force du coup et de sa vie restante. mega = cri de la foudre. */
   if(mega){megaCry();return}
-  const o=R||Q,hv=(big||1)>=1.3,hd=R?[R.bx-128,DECK-300]:[Q.bx-128,Q.by-130];
+  const o=R||Q,hv=(big||1)>=1.3;
   hurtCry(hv,o.bhp);
 }
 function qRing(x,y){(R||Q).rings.push({x,y,life:.35,max:.35})}
@@ -62,7 +62,6 @@ function qPick(){
 }
 function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}
 function qTurn(){
-  const b=Q.boss;
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=['claws','wings','rocks'];Q.chainMiss=false;

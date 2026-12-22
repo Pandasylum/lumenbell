@@ -43,9 +43,4 @@ function anim1raw(){
 function ell(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
 function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function glow(x,y,r,col,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
-function chainLinks(x0,y0,x1,y1,sag,col){
-  const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/11));ctx.strokeStyle=col;ctx.lineWidth=3.2;
-  for(let i=0;i<n;i++){const t=(i+.5)/n,x=lerp(x0,x1,t),y=lerp(y0,y1,t)+Math.sin(t*Math.PI)*sag;const a=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.translate(x,y);ctx.rotate(a+(i%2?Math.PI/2*.0:0));ctx.beginPath();if(i%2)ctx.ellipse(0,0,6.5,2.2,0,0,Math.PI*2);else ctx.ellipse(0,0,6.5,4.2,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
-}
-function bolt(x0,y0,x1,y1,seed,col,wd){const R=mulberry(Math.floor(seed*1e6));ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x0,y0);const n=9;for(let i=1;i<n;i++){const t=i/n;ctx.lineTo(lerp(x0,x1,t)+(R()-.5)*40,lerp(y0,y1,t)+(R()-.5)*10)}ctx.lineTo(x1,y1);ctx.stroke()}
 

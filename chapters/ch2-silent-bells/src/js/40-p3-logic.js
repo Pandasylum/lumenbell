@@ -45,12 +45,9 @@ const BEACON_FX={
   dazzle:{n:3,dark:.3,cone:.5,D:1.1,after:.2,giant:{rise:1.0,hold:1.0,after:.3}},   // giant: he rises (`rise` s, x tell), then the giant beam held `hold` s (real s, not x f: it is a hold length)
   sig:{at:.6},   // Hard, Part 2: a bolt lands `at` s after the end of the first sweep of a crossing (release, tap, hold again)
   direct:true};
-/* riposte of phase III, visual only (rule unchanged: clean series, riposte, boss -1 HP). Yellow-white of the lantern. One drawing per spell
-   (C3 below, window win[spell] = [from, to] of the riposte progress k); the spells without one keep the generic streak (tap) or wave (hold). */
-const COUNTER3={col:'255,246,204',tap:[.2,.45],hold:[.2,.75],
-  sp:{bolt:'tap',beam:'tap',chunk:'tap',whip:'tap',spike:'tap',ring:'tap',rain:'tap',anchor:'tap',kwave:'hold',cross:'hold',bell:'hold',shard:'hold',sonic:'hold',glas:'hold',tide:'hold',dazzle:'hold'},
-  win:{bolt:[.2,.55],beam:[.2,.5],chunk:[.2,.7],spike:[.2,.7],anchor:[.2,.8],bell:[.2,.75],shard:[.2,.6],sonic:[.2,.75],dazzle:[.06,.3]},
-  lampOut:1};   // s the lamp that fired a countered bolt stays out
+/* riposte of phase III, visual only: yellow-white of the lantern (drawn by 43-p3-da-game.js and 46-p3-form2-da-game.js);
+   lampOut = s the lamp that fired a countered bolt stays out */
+const COUNTER3={col:'255,246,204',lampOut:1};
 /* guard of phase III, visual only (decision of 6 Nov 2026, to tune by eye). TAP = an arc of light in front of the Watcher, turned towards the
    threat, `arc.dur` s, sparks at the point of impact, no bubble. HOLD = the blue dome, only while the gesture is held: it appears after `dome.delay` s
    (so that a tap never shows it), fades in over `dome.fade` s, thin outline, `dome.fill` of opacity inside, gone at once on release. */
@@ -86,8 +83,6 @@ const GHOST_DOME={r:LB.DOME_FX.r,lineA:.8,fill:.07,dash:[10,8]};
 /* the pulse of the Watcher's lantern in the entry cinematic of phase III (CINE_P3.guard): the halo swells `freq` times a second between `base` and `peak` */
 const PULSE_FX={freq:2.4,base:.25,peak:.95};
 const LX=760,LY=GY-333;
-function beaconState(){let charge=0,dim=0;for(const th of S.threats){if(th.k==='beam'&&gt>=th.t0&&gt<=th.ts+th.D)charge=Math.max(charge,gt<th.ts?(gt-th.t0)/(th.ts-th.t0):1);if((th.k==='bolt'||th.k==='spike')&&gt>=th.t0&&gt<=th.ti)charge=Math.max(charge,.5*(gt-th.t0)/(th.ti-th.t0))}
-  if(S.cnt&&S.cnt.k===3)dim=1;return{charge,dim}}
 const RIBS=(()=>{const R=mulberry(51);return[...Array(7)].map((_,i)=>({x:600+i*48+R()*10,h:40+R()*50,l:R()>.5?1:-1}))})();
 /* ---- the King's body parts, drawn in local coordinates (the same drawings in the King and in the tower) ---- */
 /* a bell of the torso, mouth at y = 0, crown at -h: verdigris bronze, rust, barnacles */
@@ -141,16 +136,16 @@ const PDRAW={tb0:pTb0,tb1:pTb1,tb2:pTb2,ring:pRing,sbell:pSmallBell,head:pHead,s
    follows them. Correction of Kevin (3 November 2026): in form I they orbit only during the beam attack, the bell that
    casts the beam aimed at it, then ease back to their post; in form II they stay at their post and only their mouth pivots
    with the beam. SPIN: rendering only (rx/ry = orbit radii, y = drop below the jellyfish, d = depth scale, span = px of reef
-   per unit of aim, pre = ease-in before a cinematic sweep, back = s of the easy return to the post, align = share of the
+   per unit of aim, back = s of the easy return to the post, align = share of the
    tell over which the casting bell's mouth turns onto the beam).
    lampPoses keeps its old contract (index 0 = left, 1 = right at rest, point = middle of the mouth, s = side) so the beams,
    bolts and form II keep reading the bells from it */
-const SPIN={rx:70,ry:12,y:24,d:.14,span:500,pre:.5,back:.8,align:.35};
+const SPIN={rx:70,ry:12,y:24,d:.14,span:500,back:.8,align:.35};
 const TAU=Math.PI*2;
 /* orbit angle that aims the casting bell at the reef point bx (dir < 0: right bell, sweeping leftwards; dir > 0: left bell),
    the bell passing in front of the tower */
 function aimA(dir,bx){const c=clamp((bx-LX)/SPIN.span,-1,1);return dir<0?Math.acos(c):-Math.acos(-c)}
-/* one sweep: pre 0..1 (the tell), s 0..1 (the sweep, same bx as drawBeacon), post 0..1 (easy return to the post) */
+/* one sweep: pre 0..1 (the tell), s 0..1 (the sweep), post 0..1 (easy return to the post) */
 function sweepA(dir,pre,s,post){const b0=dir<0?940:-60,b1=dir<0?-60:940;
   if(post>0){const Ae=aimA(dir,b1);return lerp(Ae,Math.round(Ae/TAU)*TAU,eio(clamp(post,0,1)))}
   if(s>0)return aimA(dir,lerp(b0,b1,s));
@@ -159,12 +154,11 @@ function sweepA(dir,pre,s,post){const b0=dir<0?940:-60,b1=dir<0?-60:940;
    angle and point in the same frame, whatever the drawing order): i = casting bell (0 left, 1 right), A = orbit angle,
    bx = reef point the beam aims at, w = 0..1 how far the casting bell's mouth is turned onto the beam (eased in over
    SPIN.align of the tell, out over the return). Reads the beam threats only, never writes them; spinMem keeps the end of
-   the last sweep for the return; spinCine = a sweep played by a cinematic (drawBoss3(cine)), valid for its frame only */
-let spinMem=null,spinCine=null;
+   the last sweep for the return */
+let spinMem=null;
 function castOf(dir,pre,s,post){pre=clamp(pre,0,1);s=clamp(s,0,1);post=clamp(post,0,1);const b0=dir<0?940:-60,b1=dir<0?-60:940;
   return{i:dir<0?1:0,A:sweepA(dir,pre,s,post),bx:post>0?b1:s>0?lerp(b0,b1,s):b0,w:post>0?1-eio(post):s>0?1:eio(clamp(pre/SPIN.align,0,1))}}
 function castNow(){
-  if(spinCine&&spinCine.g===gt)return castOf(spinCine.dir,spinCine.pre,spinCine.s,spinCine.post);
   let C=null;
   for(const th of S.threats){if(th.k!=='beam'||gt<th.t0)continue;const e=th.ts+th.D;if(gt>e+SPIN.back)continue;spinMem={dir:th.dir,e};
     C=castOf(th.dir,gt<th.ts?(gt-th.t0)/(th.ts-th.t0):1,gt<th.ts?0:(gt-th.ts)/th.D,gt>e?(gt-e)/SPIN.back:0)}
@@ -179,13 +173,6 @@ function lampPoses(jx,jy,k,spread){const sp=spread||0,kk=k||1,top=jx===LX&&jy===
     const x=jx+c*SPIN.rx*kk+s*95*sp,y=jy+(SPIN.y+z*SPIN.ry)*kk-30*sp,r0=-c*Math.PI/2+s*.6*sp;
     const cast=!!C&&C.i===i,w=cast?C.w:0,r=cast?lerp(r0,aimR(x,y,C.bx),w):r0;
     return{x,y,r,s,c,z,sc:1+z*SPIN.d,m:{x:-Math.sin(r),y:Math.cos(r)},cast,w}})}
-/* the turning bells at the summit, back half (z < 0) or front half; a soft cone leaves each mouth and turns with it */
-function spinBells(front,on,charge){const Q=lampPoses(LX,LY,1);
-  for(const q of Q){if((q.z>=0)!==front)continue;const dx=q.m.x,dy=q.m.y,L=150+charge*60,a=(.1+.18*charge)*on*(.55+.45*Math.abs(q.c));
-    if(a>0){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(q.x,q.y,q.x+dx*L,q.y+dy*L);g.addColorStop(0,`rgba(220,252,255,${a})`);g.addColorStop(1,'rgba(110,230,255,0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(q.x-dy*8,q.y+dx*8);ctx.lineTo(q.x+dx*L-dy*34,q.y+dy*L+dx*34);ctx.lineTo(q.x+dx*L+dy*34,q.y+dy*L-dx*34);ctx.lineTo(q.x+dy*8,q.y-dx*8);ctx.closePath();ctx.fill();ctx.restore()}
-    ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);ctx.scale(q.sc,q.sc);if(q.z<0)ctx.globalAlpha*=.8+.2*(1+q.z);PDRAW.sbell();ctx.restore();
-    glow(q.x,q.y,26,'rgba(200,250,255,.9)',(.25+.5*charge)*on)}}
 /* pieces that stay on the reef when the tower bursts (the three torso bells, the right fist, the planted harpoon) */
 const FIXED=k=>k==='fist'||k==='harp'||k.startsWith('tb');
 /* start pose = standing King (centered on LX); end pose = the tower, from the reef up:
@@ -205,205 +192,8 @@ const TOWER=(()=>{const X=LX,ty=GY-224,P=[];
   P.push({k:'fist',s:{x:X+76,y:ty+104,r:0},e:{x:945,y:GY+2,r:0},t:3.6,lift:120});
   P.push({k:'harp',s:{x:X-98,y:GY-118,r:.98},e:{x:590,y:GY-62,r:0},t:3.7,lift:120});
   return P})();
-const ANCH={s:{x:LX+53,y:GY-224-56,a:2.11},e:{x:LX+118,y:GY-150,a:1.78},t:6.9,d:.8};
-const HEART={x:LX,y:GY-160};
-function piecePose(p,t){
-  if(t==null)return{...p.e,f:1};
-  const d=p.d||.9,e=eio(clamp((t-p.t)/d,0,1));
-  const ex=t>2?eout(clamp((t-2)/.5,0,1)):0;
-  const dx=p.s.x-HEART.x,dy=p.s.y-HEART.y,l=Math.hypot(dx,dy)||1;
-  const wob=t>2.5&&e<1?Math.sin(t*5+p.s.x)*3:0;
-  const sx=p.s.x+dx/l*30*ex+wob,sy=p.s.y+dy/l*30*ex+wob*.6-(t>2.5?Math.min(1,(t-2.5)/.8)*14:0);
-  return{x:lerp(sx,p.e.x,e),y:lerp(sy,p.e.y,e)-Math.sin(Math.PI*e)*p.lift,r:lerp(p.s.r,p.e.r,e),f:e};
-}
-function drawPieces(t,heat,noS){
-  const out=[];
-  for(const p of TOWER){let q=piecePose(p,t);
-    // the standing tower draws its bells where the light leaves from (lampPoses), not at a fixed pose
-    if(t==null&&p.k==='sbell'){const l=lampPoses(LX,LY,1)[p.e.x<LX?0:1];q={x:l.x,y:l.y,r:l.r,f:1,sc:l.sc}}
-    out.push(q);if(t==null&&S.hide&&S.hide.has(p))continue;if(noS&&p.k==='sbell')continue;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);if(q.sc)ctx.scale(q.sc,q.sc);PDRAW[p.k](heat);ctx.restore()}
-  return out;
-}
-function anchorPose(t){if(t==null)return{...ANCH.e,f:1};const e=eio(clamp((t-ANCH.t)/ANCH.d,0,1));const ex=t>2?eout(clamp((t-2)/.5,0,1))*20:0;
-  return{x:lerp(ANCH.s.x+ex,ANCH.e.x,e),y:lerp(ANCH.s.y-ex,ANCH.e.y,e)-Math.sin(Math.PI*e)*120,a:lerp(ANCH.s.a,ANCH.e.a+(e<1?-Math.PI*2*0:0),e),f:e}}
-function drawAnchorAt(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}drawAnchor(q.x,q.y,Math.cos(q.a),Math.sin(q.a),0);ctx.restore()}
-function tentacle(x0,y0,x1,y1,k,on,wd){const mx=(x0+x1)/2+Math.sin(rt*2+k)*30,my=(y0+y1)/2+Math.cos(rt*1.7+k)*20;
-  ctx.strokeStyle='rgba(4,20,26,.85)';ctx.lineWidth=(wd||3)+3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(mx,my,x1,y1);ctx.stroke();
-  ctx.strokeStyle=`rgba(111,232,255,${.55*on+.15})`;ctx.lineWidth=wd||3;ctx.stroke();
-  for(let d=1;d<5;d++){const t=d/5,mt=1-t;ell(mt*mt*x0+2*mt*t*mx+t*t*x1,mt*mt*y0+2*mt*t*my+t*t*y1,1.6,1.6,`rgba(200,255,255,${.5*on})`)}}
-function bindings(on,amt){
-  // loops of tentacle wrapping the column at each joint
-  ctx.save();ctx.lineCap='round';
-  const ys=[GY-78,GY-177,GY-274,GY-340];
-  ys.forEach((y,i)=>{if(amt<=i/ys.length)return;const w=i<3?27:40;
-    ctx.strokeStyle='rgba(4,20,26,.85)';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(LX,y,w,6,0,0,Math.PI);ctx.stroke();
-    ctx.strokeStyle=`rgba(111,232,255,${.6*on+.15})`;ctx.lineWidth=2.6;ctx.stroke()});
-  // long tentacles running from the lantern down the tower into the ice
-  for(let k=0;k<6;k++){if(amt<1)break;const side=k%2?1:-1,i=k>>1,sw=Math.sin(rt*1.3+k)*8;
-    const p0=[LX+side*(10+i*8),LY+16],p1=[LX+side*(60+i*6),GY-320],p2=[LX+side*(50+i*10)+sw,GY-150],p3=[LX+side*(70+i*22)+sw,GY+2];
-    ctx.strokeStyle='rgba(4,20,26,.9)';ctx.lineWidth=6-i;ctx.beginPath();ctx.moveTo(...p0);ctx.bezierCurveTo(...p1,...p2,...p3);ctx.stroke();
-    ctx.strokeStyle=`rgba(111,232,255,${.5*on+.1})`;ctx.lineWidth=2.2-i*.3;ctx.stroke();
-    for(let d=1;d<7;d++){const t=d/7,mt=1-t;ell(mt*mt*mt*p0[0]+3*mt*mt*t*p1[0]+3*mt*t*t*p2[0]+t*t*t*p3[0],mt*mt*mt*p0[1]+3*mt*mt*t*p1[1]+3*mt*t*t*p2[1]+t*t*t*p3[1],1.7,1.7,`rgba(200,255,255,${.5*on})`)}}
-  ctx.restore();
-}
-function jelly(x,y,r,on,t){
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  const jg=ctx.createRadialGradient(x,y-10,2,x,y-6,r*1.5);jg.addColorStop(0,`rgba(235,253,255,${.9*on+.1})`);jg.addColorStop(.45,`rgba(60,200,255,${.8*on+.1})`);jg.addColorStop(1,'rgba(40,160,255,0)');
-  ctx.fillStyle=jg;ctx.beginPath();ctx.ellipse(x,y,r*1.3,r*1.05,0,Math.PI,0);
-  for(let k=0;k<=10;k++){const q=k/10;ctx.lineTo(x+r*1.3-q*r*2.6,y+(k%2?10:2)+Math.sin(t*5+k)*3)}ctx.fill();
-  ctx.strokeStyle=`rgba(255,255,255,${.5*on+.15})`;ctx.lineWidth=2;for(let k=0;k<4;k++){const a=k*Math.PI/2+t*.4;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.28,y-r*.33+Math.sin(a)*r*.14,r*.2,r*.11,a,0,Math.PI*2);ctx.stroke()}
-  ctx.restore();
-  ctx.strokeStyle=`rgba(200,250,255,${.6*on+.2})`;ctx.lineWidth=1;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(x+k*r*.22,y-r*.95);ctx.quadraticCurveTo(x+k*r*.3,y-10,x+k*r*.36,y+4);ctx.stroke()}
-}
-function moorings(a){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;chainLinks(LX-20,GY-150,590,GY-104,24,'#4a2a18');chainLinks(LX+20,GY-150,945,GY-2,30,'#4a2a18');ctx.restore()}
-/* cine (optional): a sweep played by a cinematic, {dir, pre, s, post} as in sweepA; otherwise the bells follow the beam threats */
-function drawBoss3(cine){
-  const B=beaconState();const ko=S.mode==='ko'&&S.phase===3?clamp((gt-S.koT)/2,0,1):0;
-  const on=(ko?Math.max(0,1-ko*1.6)*(Math.sin(gt*30)>0?1:.3):1)*(B.dim?.35:1);
-  ell(LX,GY+8,150,18,'#050e12');
-  for(const r of RIBS){ctx.strokeStyle='#0a1418';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(r.x,GY+4);ctx.quadraticCurveTo(r.x+r.l*10,GY-r.h,r.x+r.l*26,GY-r.h*.9);ctx.stroke()}
-  glow(LX,LY,190+B.charge*90,'rgba(90,220,255,.5)',(.4+B.charge*.5)*on);
-  ctx.save();if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.9)';
-  moorings(1);drawAnchorAt(anchorPose(null));
-  spinCine=cine?{...cine,g:gt}:null;spinBells(false,on,B.charge);
-  drawPieces(null,.85,true);
-  bindings(on,1);
-  for(const [side,ph] of[[-1,0],[1,1.7]]){const sw=Math.sin(rt*1.8+ph);ctx.strokeStyle=`rgba(111,232,255,${.45*on+.1})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(LX+side*20,LY+6);ctx.bezierCurveTo(LX+side*90,LY-30+sw*20,LX+side*140,LY+30-sw*30,LX+side*(170+sw*20),LY+80+sw*20);ctx.stroke()}
-  jelly(LX,LY,36,on,rt);spinBells(true,on,B.charge);
-  if(B.charge>.3&&Math.sin(gt*37)>.2){ctx.save();ctx.globalCompositeOperation='lighter';lampPoses(LX,LY,1).forEach((q,i)=>bolt(q.x,q.y,q.x+q.s*40,q.y-24,(gt*13|0)/13+i*.5,'rgba(220,250,255,.8)',1.5));ctx.restore()}
-  if(ko>0){ctx.strokeStyle='rgba(200,250,255,.9)';ctx.lineWidth=2;for(const c of TCR){const n=Math.ceil(c.length*Math.min(1,ko*1.5));ctx.beginPath();for(let i=0;i<n;i++)i?ctx.lineTo(c[i][0],c[i][1]):ctx.moveTo(c[i][0],c[i][1]);ctx.stroke()}}
-  for(let i=0;i<6;i++){const k=(rt*.05+i/6)%1;ell(LX-160+k*320,GY-6,70,14,`rgba(160,230,240,${.08*Math.sin(k*Math.PI)})`)}
-  ctx.restore();
-}
 /* the screen reader line of the phase III entry (also said by the maquette A16 entry, pharEntree in 84-cine-phases.js) */
 function tfSay(t){
   const cap=t<2?_('The parasite wakes in his heart','Le parasite se réveille dans son cœur'):t<3.3?_('The jellyfish bursts from the Elder',"La méduse jaillit du corps de l'Ancien"):t<8.6?_('Its tentacles rebuild the pieces','Ses tentacules réassemblent les morceaux'):_('The Drowned Lighthouse lights up','Le Phare Noyé s\'allume');
   if(S.tfCap!==cap){S.tfCap=cap;say(cap+'.')}
 }
-function drawBeacon(){
-  for(const th of S.threats){
-    // the King's wave: it swells at the foot of the tower, rolls across the reef, then ebbs back
-    if(th.k==='kwave'&&gt>=th.t0&&gt<=th.ts+th.D+1){
-      if(gt<th.ts){const k=(gt-th.t0)/(th.ts-th.t0);drawWave(LX-110,10+70*eout(k),.5+.5*k);if(k>.5&&Math.random()<.4)burst(LX-110+Math.random()*80,GY-30,2,'#e6f8f2',3,.5,.3)}
-      else if(gt<=th.ts+th.D){const s=(gt-th.ts)/th.D,bx=940-1000*s;drawWave(bx,96,1);if(Math.abs(bx-HX)<90&&S.holding)burst(HX+30+(Math.random()-.5)*60,GY-80-Math.random()*60,2,'#e6f8f2',4,.4)}
-      else{const q=(gt-th.ts-th.D)/1;ctx.save();ctx.globalAlpha=1-q;ctx.scale(-1,1);drawWave(-lerp(-60,700,eio(q)),40*(1-q*.5),1);ctx.restore()}}
-    if(th.k==='beam'&&gt>=th.t0&&gt<=th.ts+th.D+.1){
-      let bx;if(gt<th.ts){bx=th.dir<0?940:-60;const k=(gt-th.t0)/(th.ts-th.t0),lo=lampPoses(LX,LY,1)[th.dir<0?1:0];
-        if(th.dark&&gt<th.t0+th.dark)lampDark(lo,1);   // the lamp goes out, then a thin cone warns where the sweep starts (a band with its direction: hold)
-        else{ctx.save();ctx.globalCompositeOperation='lighter';glow(lo.x,lo.y,60,'rgba(200,250,255,.9)',.15+.55*k);ctx.restore()}   // the lamp lights up slightly before the sweep, nothing else
-        continue}
-      const s=(gt-th.ts)/th.D;bx=th.dir<0?940-1000*s:-60+1000*s;
-      ctx.save();ctx.globalCompositeOperation='lighter';beamShape(bx,1,th.dir<0?1:-1);ctx.restore();
-      if(Math.abs(bx-HX)<90&&S.holding){burst(HX+(Math.random()-.5)*120,GY-60-Math.random()*40,1,'#e8fdff',3,.3)}
-    }
-    if(th.k==='bolt'&&gt>=th.t0){const o=lampPoses(LX,LY,1)[th.side!=null?th.side:th.seed<.5?0:1];
-      if(!th.done){const k=clamp((th.ti-gt)/(th.ti-th.t0),0,1);
-        crackle(o,clamp((gt-th.t0)/(th.ti-th.t0),0,1));   // electricity crackles round the lamp that will fire (a dot / circle: tap)
-        glow(o.x,o.y,60,'rgba(200,250,255,.9)',k<.25?.8:0)}
-      else if(gt-th.okT<.22){ctx.save();ctx.globalCompositeOperation='lighter';
-        if(th.res==='ok'){bolt(o.x,o.y,HX+6,GY-150,th.seed,'rgba(220,250,255,.95)',4);bolt(HX+6,GY-150,HX-140,GY-260,th.seed+.3,'rgba(160,240,255,.8)',2.5)}
-        else bolt(o.x,o.y,HX,GY-40,th.seed,'rgba(220,250,255,.95)',4);
-        ctx.restore()}
-    }
-    if(th.k==='spike'&&gt>=th.t0){
-      if(!th.done)fissure(th,clamp((gt-th.t0)/(th.ti-th.t0),0,1));
-      else if(gt-th.okT<.5){const e=(gt-th.okT)/.5;
-        if(th.res==='hit')reefSpikes(HX,1,1-e);
-        else{reefSpikes(HX,1,Math.max(0,1-e*4));if(!th.bf){th.bf=1;burst(HX+8,GY-30,16,'#ffe9a8',6,.6,.5);burst(HX+8,GY-10,8,'#fff6d6',4,.5,.3)}}}   // blocked: the spike breaks into golden splinters
-    }
-    if(th.k==='chunk'&&!th.done&&gt<th.tl&&Math.random()<.35){const o=TOWER[th.ri].e;burst(o.x+(Math.random()-.5)*30,o.y+8,1,'#9aa9a6',2,.5,.2)}   // dust rising from the cracked stone
-  }
-  // rage 1 (Night of the Lighthouse): both lamps are out, each one lights while it fires
-  {let a=1e9,z=-1e9;for(const th of S.threats)if(th.night){a=Math.min(a,th.t0);z=Math.max(z,th.ti)}
-    if(gt>=a-.2&&gt<=z+.3){const Q=lampPoses(LX,LY,1);for(let i=0;i<2;i++){if(!S.threats.some(th=>th.night&&th.side===i&&gt>=th.t0&&gt<=th.ti+.1))lampDark(Q[i],1)}}}
-  if(S.lampOut&&gt<S.lampOut.until)lampDark(lampPoses(LX,LY,1)[S.lampOut.i],1);   // a countered bolt puts out the lamp that fired it, for 1 s
-}
-/* a lamp that is out (dark halo over the bell), the crackle round a lamp about to fire */
-function lampDark(o,a){ctx.save();const g=ctx.createRadialGradient(o.x,o.y,2,o.x,o.y,44);g.addColorStop(0,`rgba(4,12,16,${.85*a})`);g.addColorStop(1,'rgba(4,12,16,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,44,0,TAU);ctx.fill();ctx.restore()}
-function crackle(o,u){ctx.save();ctx.globalCompositeOperation='lighter';const n=Math.floor(gt*24);glow(o.x,o.y,40+20*u,'rgba(200,250,255,.9)',.25+.45*u);
-  for(let i=0;i<5;i++){const a=((n*7+i*72)%360)*Math.PI/180,r0=8,r1=24+((n+i*3)%5)*5;bolt(o.x+Math.cos(a)*r0,o.y+Math.sin(a)*r0,o.x+Math.cos(a)*r1,o.y+Math.sin(a)*r1,(n+i)/50,'rgba(210,252,255,.9)',1.4)}ctx.restore()}
-/* riposte of phase III, one yellow-white drawing per spell (k = progress 0..1 of S.cnt, u = progress 0..1 of the spell's window COUNTER3.win).
-   The drawing only; the rule (clean series, riposte, boss -1 HP) is in closePat. Drawn with 'lighter' (drawCounter). Spells without a drawing of
-   their own (whip, ring, rain, kwave, cross, tide): the generic streak (tap) or wave (hold). */
-const polyAt=(pts,u)=>{let L=0;const d=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);d.push(l);L+=l}
-  let r=L*u;for(let i=0;i<d.length;i++){if(r<=d[i]||i===d.length-1){const f=d[i]?Math.min(1,r/d[i]):1;return{i,x:lerp(pts[i].x,pts[i+1].x,f),y:lerp(pts[i].y,pts[i+1].y,f)}}r-=d[i]}};
-/* a jagged streak along the points pts up to the fraction u of its length */
-function streak(pts,u,wd,a){const h=polyAt(pts,u),C=COUNTER3.col,n=(gt*13|0)/13;
-  for(let j=0;j<=h.i;j++)bolt(pts[j].x,pts[j].y,j<h.i?pts[j+1].x:h.x,j<h.i?pts[j+1].y:h.y,n+j*.37,`rgba(${C},${a})`,wd);
-  return h}
-const headQ=()=>ecPose(S.ecPhi/.55)[EHEAD];
-const C3={
-  /* Bolt: ricochet off the ground back to the lamp that fired it, which goes out for COUNTER3.lampOut s */
-  bolt(c,u,O,C){const to=lampPoses(LX,LY,1)[c.side||0],h=streak([O,{x:lerp(O.x,to.x,.45),y:GY-26},to],Math.min(1,u*1.25),3.5,1-.4*u);glow(h.x,h.y,34,`rgba(${C},.9)`,.7*(1-u));
-    if(u>=1&&!c.fx3){c.fx3=1;burst(to.x,to.y,14,'#fff3c4',5,.5);S.lampOut={i:c.side||0,until:gt+COUNTER3.lampOut}}},
-  /* Beam: a ray sent back at the lamp, which bursts into sparks */
-  beam(c,u,O,C){const to=lampPoses(LX,LY,1)[c.side||0],e=Math.min(1,u*1.6),x=lerp(O.x,to.x,e),y=lerp(O.y,to.y,e);
-    ctx.strokeStyle=`rgba(${C},${1-.5*u})`;ctx.lineWidth=11*(1-u*.6)+2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(O.x,O.y);ctx.lineTo(x,y);ctx.stroke();glow(x,y,46,`rgba(${C},.9)`,.8*e);
-    if(u>=1&&!c.fx3){c.fx3=1;burst(to.x,to.y,26,'#fff3c4',7,.8,.3);burst(to.x,to.y,10,'#ffffff',4,.5)}},
-  /* Tower piece: the stone struck back hits the ring it came from, the tentacle that threw it recoils */
-  chunk(c,u,O,C){const r=TOWER[c.ri!=null?c.ri:RINGS[0]].e,fl=clamp(u/.5,0,1),rc=eio(clamp((u-.5)/.5,0,1));
-    if(u<.5){const x=lerp(O.x,r.x,eout(fl)),y=lerp(O.y,r.y,eout(fl))-Math.sin(Math.PI*fl)*40,a=gt*18;ctx.fillStyle=`rgba(${C},.95)`;ctx.beginPath();
-      for(let i=0;i<5;i++){const q=a+i*Math.PI*2/5,rr=i%2?9:13;i?ctx.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr):ctx.moveTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr)}ctx.closePath();ctx.fill();glow(x,y,30,`rgba(${C},.9)`,.6)}
-    else{tentacle(LX,LY+10,lerp(r.x,LX,rc*.7),lerp(r.y,LY+10,rc*.7),5,1,3);glow(r.x,r.y,50*(1-rc),`rgba(${C},.9)`,.7*(1-rc))}
-    if(u>=.5&&!c.fx3){c.fx3=1;burst(r.x,r.y,16,'#fff3c4',6,.6,.4);burst(r.x,r.y,8,'#9aa9a6',4,.6,.4)}},
-  /* Reef spike: a golden pulse runs along the ground, the spike rises at the tower's foot and breaks into golden splinters */
-  spike(c,u,O,C){const xs=LX-90,run=clamp(u/.55,0,1),x=lerp(HX+30,xs,eout(run));
-    if(u<.55){glow(x,GY-6,40,`rgba(${C},.9)`,.8);ctx.strokeStyle=`rgba(${C},.8)`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(HX+30,GY-4);ctx.lineTo(x,GY-4);ctx.stroke()}
-    else if(u<1){const e=clamp((u-.55)/.25,0,1);ctx.save();ctx.globalCompositeOperation='source-over';reefSpikes(xs,eout(e),1);ctx.restore();glow(xs,GY-30,60,`rgba(${C},.9)`,.5*e)}
-    if(u>=1&&!c.fx3){c.fx3=1;burst(xs,GY-30,22,'#ffe9a8',7,.7,.5);burst(xs,GY-14,10,'#fff6d6',4,.5,.3)}},
-  /* Anchor: sparks run up the chain (hold), then a link is cut (tap) */
-  anchor(c,u,O,C){const a=ANCH.e,b=ANCH.s,ch=.55,m={x:lerp(a.x,b.x,.5),y:lerp(a.y,b.y,.5)};
-    if(u<ch){const e=u/ch;for(let i=0;i<7;i++){const q=(e*1.4+i/7)%1;ell(lerp(a.x,b.x,q)+(Math.random()-.5)*6,lerp(a.y,b.y,q)+(Math.random()-.5)*6,2.2,2.2,`rgba(${C},${.9})`)}
-      bolt(a.x,a.y,lerp(a.x,b.x,e),lerp(a.y,b.y,e),(gt*16|0)/16,`rgba(${C},.8)`,1.6)}
-    else{const e=clamp((u-ch)/(1-ch),0,1),d=26*eout(e);glow(m.x,m.y,50*(1-e),`rgba(${C},.95)`,.9);
-      for(const s of[-1,1]){ctx.strokeStyle=`rgba(${C},${1-e})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(m.x+s*d*.5,m.y+s*d*.9+e*e*30,7,4,s*.6,0,Math.PI*2);ctx.stroke()}}
-    if(u>=ch&&!c.fx3){c.fx3=1;burst(m.x,m.y,16,'#fff3c4',6,.6,.2)}},
-  /* Big bell: a golden ring silences it, it is left cracked */
-  bell(c,u,O,C){const q=headQ(),r=40+150*eout(u);
-    for(let i=0;i<2;i++){const e=clamp(u*1.4-i*.25,0,1);if(e<=0||e>=1)continue;ctx.strokeStyle=`rgba(${C},${.95*(1-e)})`;ctx.lineWidth=7*(1-e)+1;ctx.beginPath();ctx.ellipse(q.x,q.y,40+150*eout(e),(40+150*eout(e))*.55,0,0,Math.PI*2);ctx.stroke()}
-    if(u>.25){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r||0);ctx.scale(q.sc||1,q.sc||1);ctx.strokeStyle=`rgba(${C},.95)`;ctx.lineWidth=2.4;crackLine(CRACK,clamp((u-.25)/.4,0,1));ctx.restore()}
-    if(u>=.45&&!c.fx3){c.fx3=1;burst(q.x,q.y-10,14,'#fff3c4',5,.6,.3)}},
-  /* Tower shard: the absorbed blast is thrown back at the tower in a spray */
-  shard(c,u,O,C){const J=bossCore(),e=Math.min(1,u*1.7);
-    for(let i=-3;i<=3;i++){const t={x:J.x+i*26,y:J.y+Math.abs(i)*8-10};bolt(O.x,O.y,lerp(O.x,t.x,e),lerp(O.y,t.y,e),(gt*15|0)/15+i*.21,`rgba(${C},${.85-.4*u})`,2.4-Math.abs(i)*.3)}
-    glow(J.x,J.y,40+70*e,`rgba(${C},.9)`,.7*e*(1-u*.5));
-    if(e>=1&&!c.fx3){c.fx3=1;burst(J.x,J.y,30,'#fff3c4',8,.8,.2);burst(J.x,J.y,12,'#ffffff',5,.5)}},
-  /* Sound wave: the clean series sends an inverse wave back (each wave was cancelled by a ring when blocked, see drawEclGame) */
-  sonic(c,u,O,C){const x=lerp(HX+40,LX-60,eout(u)),y=GY-80;
-    for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(${C},${(.9-i*.22)*(1-u*.5)})`;ctx.lineWidth=4-i;ctx.beginPath();ctx.ellipse(x-i*14,y,16+i*5,70+i*6,0,-Math.PI*.45,Math.PI*.45);ctx.stroke()}
-    if(u>=1&&!c.fx3){c.fx3=1;burst(LX-60,y,18,'#fff3c4',6,.6,.2)}},
-  /* Dazzle (final rage of Part 1): the absorbed light goes back to the central lighthouse; the KO that follows is the usual one (it breaks) */
-  dazzle(c,u,O,C){const e=Math.min(1,u*1.5),x=lerp(O.x,LX,e),y=lerp(O.y,LY,e);
-    ctx.strokeStyle=`rgba(${C},.95)`;ctx.lineWidth=6+16*u;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(O.x,O.y);ctx.lineTo(x,y);ctx.stroke();
-    glow(x,y,60+120*u,`rgba(${C},.95)`,.5+.5*u);glow(LX,LY,60+190*u,`rgba(${C},.9)`,u);
-    if(u>=1&&!c.fx3){c.fx3=1;S.shake=Math.max(S.shake,8);burst(LX,LY,40,'#fff6d6',9,1)}}
-};
-function counter3(k){
-  if(P3DA.ok())return;   // forme I : la riposte est dessinée par 43-p3-da-game.js (code des maquettes)
-  const c=S.cnt,sp=c.spell||'bolt',kind=COUNTER3.sp[sp]||'tap',lo=lampPoses(LX,LY,1),O={x:S.orbX,y:S.orbY},C=COUNTER3.col,W3=COUNTER3.win[sp];
-  if(C3[sp]){const u=clamp((k-W3[0])/(W3[1]-W3[0]),0,1);if(u>0)C3[sp](c,u,O,C);return}
-  const to=sp==='ring'?lo[c.side||0]:sp==='kwave'?{x:LX-60,y:GY-60}:sp==='glas'?{x:HX+12,y:GY-250}:{x:LX,y:S.form===2?ECY:LY};
-  const W=COUNTER3[kind],u=clamp((k-W[0])/(W[1]-W[0]),0,1);if(u<=0)return;
-  if(k<=W[1]+.15){if(kind==='tap'){ctx.strokeStyle=`rgba(${C},${1-.6*u})`;ctx.lineWidth=7*(1-u)+2;ctx.beginPath();ctx.moveTo(O.x,O.y);ctx.lineTo(lerp(O.x,to.x,Math.min(1,u*2.2)),lerp(O.y,to.y,Math.min(1,u*2.2)));ctx.stroke()}
-  else{const r=40+280*eout(u);ctx.strokeStyle=`rgba(${C},${.9*(1-u)})`;ctx.lineWidth=6*(1-u)+1;ctx.beginPath();ctx.ellipse(O.x,O.y,r,r*.55,0,0,Math.PI*2);ctx.stroke();glow(to.x,to.y,60,`rgba(${C},.9)`,.6*u)}}
-  if(u>=1&&!c.fx3){c.fx3=1;burst(to.x,to.y,14,'#fff3c4',5,.5)}}
-/* reef spikes (were ice): black rock thrusting up from the sea floor, a little foam. Tell: the rock splits and foams
-   under the Watcher (k 0..1); hit: the spikes (a = opacity) */
-/* the corals of a reef spike: they shoot out of the ground one after the other, from the tower towards the Watcher (the front advances in `tell` s); the spike bursts out at his feet
-   when the front arrives. th = the spike, k = progress 0..1 of its tell */
-function coral(x,h,R,a){ctx.save();ctx.globalAlpha*=a;ctx.lineCap='round';
-  const lean=(R()-.5)*14,br=[[.45,-1],[.62,1],[.8,-.6]];
-  for(const pass of[0,1]){ctx.strokeStyle=pass?'#c8574c':'#2b0e10';ctx.lineWidth=pass?3.2:6.5;ctx.beginPath();ctx.moveTo(x,GY+5);ctx.lineTo(x+lean,GY+5-h);
-    for(const [u,d] of br){const bx=x+lean*u,by=GY+5-h*u;ctx.moveTo(bx,by);ctx.lineTo(bx+d*h*.32,by-h*.3)}ctx.stroke()}
-  ell(x+lean,GY+5-h,2.6,2.6,'#f19a86');for(const [u,d] of br)ell(x+lean*u+d*h*.32,GY+5-h*u-h*.3,2.2,2.2,'#f19a86');ctx.restore()}
-function fissure(th,k){const x1=HX+8,x0=LX-90,N=BEACON_FX.spike.corals,R=mulberry(Math.floor(th.seed*1e6));
-  for(let i=0;i<N;i++){const u=i/N,g=clamp((k-u*.85)/.14,0,1),x=lerp(x0,x1-34,u)+(R()-.5)*12,h=(16+R()*20)*(.7+.5*u),r=mulberry(i*31+Math.floor(th.seed*1e3));if(g>0)coral(x,h*eout(g),r,1)}}
-function reefSpikes(x,k,a){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;
-  for(let i=-2;i<=2;i++){const bx=x+i*14,h=(70-Math.abs(i)*16)*k;ctx.beginPath();ctx.moveTo(bx-9,GY+4);ctx.lineTo(bx-2,GY+4-h*.6);ctx.lineTo(bx+1,GY+4-h);ctx.lineTo(bx+9,GY+4);ctx.closePath();
-    ctx.fillStyle='#0b1214';ctx.fill();ctx.strokeStyle='rgba(120,220,205,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx-2,GY+4-h*.6);ctx.lineTo(bx+1,GY+4-h);ctx.stroke();
-    ell(bx+1,GY+4-h,3.5,2,'rgba(230,248,244,.85)');ell(bx-5,GY+2,6,2.5,'rgba(230,248,244,.5)')}
-  ctx.restore()}
-/* the tower's sweeping beam, from the mouth of the casting bell (side: 1 = right bell, the default, -1 = left bell), at its exact
-   point and angle in this frame: the slit lies across the mouth, and fades in/out with the mouth turning onto the beam (w) */
-function beamShape(bx,a,side){const o=lampPoses(LX,LY,1)[side<0?0:1];if(o.cast)a*=o.w;if(a<=0)return;const nx=-o.m.y*9,ny=o.m.x*9,g=ctx.createLinearGradient(o.x,o.y,bx,GY);g.addColorStop(0,`rgba(220,252,255,${.85*a})`);g.addColorStop(1,`rgba(110,230,255,${.28*a})`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(o.x+nx,o.y+ny);ctx.lineTo(o.x-nx,o.y-ny);ctx.lineTo(bx+80,GY+16);ctx.lineTo(bx-80,GY+16);ctx.closePath();ctx.fill();ell(bx,GY+4,90,12,`rgba(200,250,255,${.25*a})`)}
-

@@ -11,5 +11,5 @@ const SC3=(()=>{
   const WOOD=[[338,377,.5],[398,391,.42],[560,384,.5],[606,398,.55],[812,388,.5],[148,368,.42]];
   const LP={x:500,y:408,s:.85};   /* lanterne du pied de la tour */
   const SON={x:912,y:GY+52};   /* le Sonneur */
-  return{GY,VX,MOON,TX,TP,sm,pv,pathX,cam,WOOD,LP,SON};
+  return{VX,MOON,TX,TP,sm,pv,pathX,cam,WOOD,LP,SON};
 })();

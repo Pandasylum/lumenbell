@@ -1,7 +1,7 @@
 /* Phase III · forme II : le combat de la Sans-Fond dans la direction artistique des maquettes (c2-combats « P3 · la Sans-Fond » + retouches du 28/11).
    Le dessin est dans 45-p3-form2-da.js (code des maquettes). Ici seulement la liaison avec l'état du jeu : rien n'est recalculé, les temps, fenêtres,
    rythmes, poses du Veilleur et repère d'aide restent ceux du jeu (S.threats, S.cnt). Les instants du jeu sont rejoués dans le temps de la maquette
-   (DA4().warp) ; les sons, secousses et gerbes de l'ancien rendu (drawEclGame, 47-p3-form2-logic.js) sont conservés ici, aux mêmes instants et aux mêmes valeurs.
+   (DA4().warp) ; les sons, secousses et gerbes d'avant la refonte sont conservés ici, aux mêmes instants et aux mêmes valeurs.
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une seule translation autour du dessin). */
 const P4DA=(()=>{
   const MX0=686,MG=424;
@@ -165,5 +165,4 @@ const P4DA=(()=>{
   /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute, fentes [x, y en rayons depuis son centre, échelle, angle], baisse de lumière à la 2e */
   const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
   const GLAS_FX={glow:150,ring:150,w:8};
-  const R4=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
   return{ok,tour,fx}})();

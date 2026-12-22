@@ -1,7 +1,7 @@
 /* ---------- static layers ---------- */
 let bgFar,bgBridge,vig; /* calques hors écran, créés une fois par buildStatic (LB.cacheLayer ; taille tronquée comme avant : round:Math.floor) */
 const LAYER={round:Math.floor};
-/* Décor du pont (phase I), refait en volume le 18 décembre (planche docs/planches/c1-decors-vivants.html, méthode dans 21-decor-kit.js).
+/* Décor du pont (phase I), refait en volume le 18 décembre (planche docs/archive/planches/c1-decors-vivants.html, méthode dans 21-decor-kit.js).
    Le pont est vu de trois quarts haut : dessus du tablier visible, dalles en fuite, les deux combattants au milieu (pieds à DECK, entre le bord loin K.far et le bord proche K.near).
    Éclairé par la lune le 21 décembre (planche docs/planches/c1-p1-da-plus.html, méthode docs/decisions/2026-12-21-refonte-da.md) : la lune (K.lune) est derrière la tête du Colosse et éclaire vraiment la scène.
    Fixe : bgFar (ciel brossé, lune peinte, bancs de nuages, crêtes à versants, tours, viaduc, cheminées), bgBridge (parapet à créneaux et brèches, pylônes, tablier, rebord, mur à arches, puis lune() :
@@ -48,7 +48,7 @@ function cretes(c,base,amp,seed,cols,k){const [lit,mid,sh]=cols,p=ridge(c,base,a
       c.strokeStyle='rgba(255,240,216,.75)';c.lineWidth=3;c.beginPath();c.arc(L[0],L[1],L[2]-1.5,3.4,5.9);c.stroke();c.restore();
       /* bancs de nuages mats, du plus lointain au plus proche */
       banc(c,268,262,420,58,11,'#5d3f66','#b27a7a','rgba(66,42,84,.55)',L);banc(c,905,262,300,64,23,'#6b4567','#c08a7e','rgba(66,42,84,.55)',L);if(XL<0)banc(c,XL+40,240,240,50,31,'#54395f','#96666c','rgba(50,34,76,.55)',L);
-      c.translate(0,DY);const l2=[L[0],L[1]-DY];
+      c.translate(0,DY);
       cretes(c,316,28,3,['#c58c80','#96637a','rgba(118,74,108,.55)'],.8);
       c.fillStyle=lg(c,0,300,0,372,[[0,'rgba(226,150,128,0)'],[1,'rgba(226,150,128,.62)']]);c.fillRect(XL,296,XW,90);
       const tour=(x,top,w,col,a,k)=>{const p=spirePath(x,top,w);c.fillStyle=col;c.fill(p);c.save();c.clip(p);

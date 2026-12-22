@@ -1,6 +1,6 @@
 /* ---------- effects ---------- */
 const FX={sparksMax:1500}; /* plafond d'étincelles vivantes (burst, dust, qBurst) : large, jamais atteint en jeu normal ; les tirages sont faits avant le test */
-/* ---------- VFX des sorts et contres (lot 5 de la refonte VFX, planche docs/planches/c1-sorts-vfx.html validée le 18 déc. 2026) ----------
+/* ---------- VFX des sorts et contres (lot 5 de la refonte VFX, planche docs/archive/planches/c1-sorts-vfx.html validée le 18 déc. 2026) ----------
    Réglages de dessin seulement, aucune durée de combat. La phase III fait foi pour les impacts (k3contact, 46-p3-boss.js).
    nuit : à l'impact la nuit se referme derrière les personnages (remplace le voile blanc plein écran) : opacité = éclair × k, plafonnée à max.
    blesse : coup reçu, la braise mord les bords de l'image (remplace le voile rouge plein écran). sol : étincelles posées (vie en s, glissade).

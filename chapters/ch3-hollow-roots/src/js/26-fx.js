@@ -1,5 +1,4 @@
 /* ---------- P1 · pinceau des sorts et des contres (planche validée /mnt/project-files/planches/c3-p1-sorts.html, 7 déc. 2026) : aplats 4 tons du C1 (écorce, sève), contres en traits d'ambre empilés du C2. Dessin seul. ---------- */
-const INK='#060a04';
 const BK=['#120c07','#2b1e12','#4a3420','#7a5a38'];
 const VE=['#14240a','#4a6e1c','#9cc23a','#e6f8a0'];
 /* Sorts faits d'éléments du bois (Kevin, 18 déc. 2026, planche docs/planches/sorts-decor-c3.html) : écorce, épine, liane et ronces se dessinent comme le décor :
@@ -85,25 +84,7 @@ function petalsFall(c,x,y,d,seed,cols){if(d<0||d>1.2)return;const r=rndS(seed);f
 const RACINE_FX={ombre:'#0c0b06',terre:['#0a0c07','#1c2114','#2e3520'],clair:['#8f8662','#c9bd94'],
   bras:{w:[40,12],dessus:.3,flanc:.72,noeud:5,epine:[3,13],doigt:[11,2.5],seve:[.1,.04]},      /* bandes (part de la largeur), pas des nœuds et des épines, fissure de sève (part de la largeur) */
   ronce:{flanc:.62,lisere:.55,goutte:3.2,mottes:5}};
-/* ruban en volume : o.back (arrière, plus sombre), o.seve 0..1 (alpha), o.sq 0..1 (jusqu'où la fissure est ouverte), o.amb (ambre du contre), o.epines, o.noeuds */
-function rubanV(c,Q,w0,w1,o){o=o||{};const T=RONCE_FX,Z=RACINE_FX.bras,L=Q.length;if(L<2)return;const A=[],B=[];let sa=0,sb=0;
-  for(let i=0;i<L;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(L-1))/2;A.push([Q[i][0]-dy/l*w,Q[i][1]+dx/l*w]);B.push([Q[i][0]+dy/l*w,Q[i][1]-dx/l*w]);sa+=A[i][1]-A[i][0]*.4;sb+=B[i][1]-B[i][0]*.4}
-  const U=sb<sa?B:A,D=sb<sa?A:B,mix=(k)=>U.map((p,i)=>[lerp(p[0],D[i][0],k),lerp(p[1],D[i][1],k)]),tn=o.back?[RACINE_FX.ombre,T.tige[0],T.tige[1]]:[T.tige[0],T.tige[1],T.tige[2]];
-  P(c,U.concat(D.slice().reverse()),tn[0]);P(c,U.concat(mix(Z.flanc).reverse()),tn[1]);P(c,U.concat(mix(Z.dessus).reverse()),tn[2]);
-  if(o.noeuds)for(let i=Z.noeud-2;i<L-2;i+=Z.noeud){const m=mix(.5)[i],d=D[i],u=U[i],q=Q[i+1],ax=q[0]-Q[i][0],ay=q[1]-Q[i][1],al=Math.hypot(ax,ay)||1,e=2.2+(w0+(w1-w0)*i/(L-1))*.05;
-    P(c,[[u[0],u[1]],[m[0]+ax/al*e,m[1]+ay/al*e],[d[0],d[1]],[m[0]-ax/al*e*.4,m[1]-ay/al*e*.4]],'rgba(5,5,2,.5)');                       /* anneau d'écorce */
-    if(!o.back&&i%2)strk(c,[[lerp(u[0],d[0],.12)+ax/al*e*1.6,lerp(u[1],d[1],.12)+ay/al*e*1.6],[lerp(u[0],d[0],.3)+ax/al*e*2.4,lerp(u[1],d[1],.3)+ay/al*e*2.4]],[[1.2,DEC.RIM(.3)]])}
-  strk(c,U,[[o.back?1:1.7,DEC.RIM(o.back?.18:.55)]]);
-  if(o.epines)for(let j=2;j<L-1;j+=Z.epine[0]){const p=Q[j],q=Q[j+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),cx=Math.cos(an),cy=Math.sin(an),sd=j%2?U:D,u=sd[j],nx=u[0]-p[0],ny=u[1]-p[1],nl=Math.hypot(nx,ny)||1,
-      Le=Z.epine[1]*(.6+.4*(w0+(w1-w0)*j/(L-1))/w0),tp=[u[0]+nx/nl*Le+cx*Le*.55,u[1]+ny/nl*Le+cy*Le*.55],b0=[u[0]-cx*4.5,u[1]-cy*4.5],b1=[u[0]+cx*4.5,u[1]+cy*4.5];
-    P(c,[b0,tp,b1],o.back?T.os[0]:T.os[1]);if(!o.back)P(c,[b0,tp,[u[0],u[1]]],T.os[2])}
-  if(o.seve>0&&o.sq>0){const n=Math.max(2,Math.round((L-1)*Math.min(1,o.sq))),F=[];for(let i=1;i<=n&&i<L;i++){const m=mix(.5+.16*Math.sin(i*1.9)),w=(w0+(w1-w0)*i/(L-1));F.push([m[i][0],m[i][1],w])}
-    if(F.length>1){const a=Math.min(1,o.seve),wm=w0*Z.seve[0];c.save();c.globalAlpha*=a;strk(c,F,[[wm+2,'#0a0c05'],[wm,VE[1]],[Math.max(1,w0*Z.seve[1]),VE[3]]]);
-      const h=F[F.length-1],e=wm*.9;if(o.sq<1)P(c,[[h[0],h[1]-e],[h[0]+e,h[1]],[h[0],h[1]+e],[h[0]-e,h[1]]],VE[3]);c.restore()}}                        /* la tête de la fissure avance vers la pointe */
-  if(o.amb>0){c.lineCap='round';c.lineJoin='round';for(const [k,cc] of[[1,'rgba(255,190,80,'+.35*o.amb+')'],[.45,'rgba(255,214,120,'+o.amb+')'],[.18,'rgba(255,251,234,'+o.amb+')']]){c.strokeStyle=cc;c.lineWidth=Math.max(1.2,w0*k);c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}}
 function lerpC(a,b,u){const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*u)).join(',')+')'}
-/* fente du sol qui s'ouvre (signal d'une ronce) : sève verte dans une fissure, comme la faille de braise du C1 */
-function crack(c,x,y,k,w){if(k<=0)return;const P2=[];for(let i=0;i<=6;i++)P2.push([x-w+2*w*i/6,y+(i%2?3:-2)*k]);c.save();strk(c,P2,[[8*k,INK],[5*k,VE[1]],[2.4*k,VE[2]],[1*k,VE[3]]]);c.globalCompositeOperation='screen';gl(c,x,y,40*k,'185,207,90',.5*k);c.restore()}
 function flowers(c,x,y,d,seed){if(d<=0)return;const r=rndS(seed*7+3);for(let i=0;i<6;i++){const fx=x-40+r()*70,fy=y+2+r()*8,g=ezo((d-i*.06)/.5);if(g<=0)continue;
  c.save();c.translate(fx,fy);c.scale(g,g);c.strokeStyle='#4f7a34';c.lineWidth=1.2;c.beginPath();c.moveTo(0,0);c.lineTo(0,-7);c.stroke();
  c.fillStyle=i%3?'#efe6d2':'#e6efc9';for(let k=0;k<5;k++){const a=k*1.2566;c.beginPath();c.ellipse(Math.cos(a)*3,-7+Math.sin(a)*2,2.6,1.5,a,0,7);c.fill()}c.fillStyle='#d9a441';c.fillRect(-1,-8,2,2);c.restore()}}
@@ -118,15 +99,6 @@ function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;
  strk(c,pts,[[w*2.6,'rgba(255,190,80,'+.35*al+')'],[w,'rgba(255,224,138,'+al+')'],[w*.4,'rgba(255,255,244,'+al+')']]);return pts}
 /* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.
    Plus de brun chaud ni de filet vert permanent : la sève ne court que pendant la rage (o.sap). o.back : brin de l'arrière (plus sombre, liseré discret) ; o.thorn : épines le long du brin */
-function brin(Q,w0,w1,o){o=o||{};const T=RONCE_FX,L=Q.length;if(L<2)return;const A=[],B=[];let sa=0,sb=0;
-  for(let i=0;i<L;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(L-1))/2;A.push([Q[i][0]-dy/l*w,Q[i][1]+dx/l*w]);B.push([Q[i][0]+dy/l*w,Q[i][1]-dx/l*w]);sa+=A[i][1];sb+=B[i][1]}
-  const U=sb<sa?B:A;
-  P(X,A.concat(B.slice().reverse()),o.back?T.tige[0]:T.tige[1]);P(X,U.concat(Q.slice().reverse()),o.back?T.tige[1]:T.tige[2]);
-  if(!o.back)for(let i=1;i<L-2;i+=3){const p=Q[i],q=Q[i+2];strk(X,[[p[0],p[1]+1],[q[0],q[1]+1.5]],[[1,'rgba(6,5,2,.45)']])}   /* touches d'écorce */
-  strk(X,U,[[o.back?1:1.5,DEC.RIM(o.back?.16:.5)]]);
-  if(o.sap>0)strk(X,Q,[[1.3,'rgba(185,207,90,'+Math.min(1,o.sap)+')']]);
-  if(o.thorn)for(let j=2;j<L-1;j+=3){const p=Q[j],q=Q[j+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),cx=Math.cos(an),cy=Math.sin(an),u=U[j],nx=u[0]-p[0],ny=u[1]-p[1],nl=Math.hypot(nx,ny)||1,tp=[u[0]+nx/nl*10+cx*4,u[1]+ny/nl*10+cy*4];
-    P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0]+cx*3.5,u[1]+cy*3.5]],T.os[1]);P(X,[[u[0]-cx*3.5,u[1]-cy*3.5],tp,[u[0],u[1]]],T.os[2])}}
 /* ---------- pauses habitées et temps forts (table DY3_T, 06-tables.js) : dessin seul ; accroches dans 28-p1-render (bossOv, drawScene), 38-p2-render (draw), 48-p3-fx (stumpLife, stag) ---------- */
 const DY3=(()=>{
   const T=DY3_T,TF=LB.fx.temps(T.teinte),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};

@@ -441,7 +441,7 @@ const k3corne=(c,x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(C3,C3);C
 /* effets des coups portés, dans le monde ; appelé avec le reste des coups (drawHits3), après le dessin du Colosse */
 function col3Fx(){
   const a=R.atk,k=COL3.k;if(!a||!k)return;
-  const c=ctx,t=a.t,tm=reduce?0:R.time,f=COL3.f,m=COL3.m,off=a.off||0,G3=[PX+118,DECK-66],dir=f.flip?-1:1,ox=f.flip?2*f.bx-f.x0:f.x0;
+  const c=ctx,t=a.t,tm=reduce?0:R.time,f=COL3.f,m=COL3.m,G3=[PX+118,DECK-66],dir=f.flip?-1:1,ox=f.flip?2*f.bx-f.x0:f.x0;
   if(col3CriA(a)&&!reduce)k3shards(c,ox,DECK-4,t-CN3.rage.cri,34,['#ff9a35','#6a3a50','#d4501f'],380,21,DECK+6);   /* l'éclat du cri : la pierre vole sous lui */
   let wi=0,ci=0;
   a.hits.forEach(h=>{

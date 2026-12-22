@@ -152,7 +152,7 @@ function corps(t){const m=M,ch=t-m.choc,re=ch>0?exp(-5*ch):0;
     eN:cle(t,[[m.ancre,0],[m.ancre+.3,-.2],[m.jambe+.3,.12],[m.choc,.34]]),eL:cle(t,[[m.jambe,0],[m.jambe+.3,.15],[m.choc,-.2],[m.choc+.4,-.45]]),
     batt:.9*sin((t-m.choc)*9)*re+(t>m.toll-.3?.75*sin((t-m.toll+.3)*7)*exp(-1.3*(t-m.toll+.3)):0),
     lampe:(1-.35*sm(sg(t,m.choc,.3)))*(t>m.choc&&t<m.choc+.5?.75+.25*sin(t*70):1)*(1-sm(sg(t,m.toll+.15,1.2))),sangle:t>m.ancre}}}
-function corpsMort(t,N,anc){const b=corps(t),c=ctx,om={};for(const id of ORD)if(t>=CH[id].t)om[id]=1;
+function corpsMort(t,N,anc){const b=corps(t),om={};for(const id of ORD)if(t>=CH[id].t)om[id]=1;
   b.p.N=N;b.p.M0=N.inv;
   if(t>=CAPE.t){const n=N.cape0||(N.cape0=N.cape||{x:CAPE.o[0],y:CAPE.o[1]}),k=c1((t-CAPE.t)/.95);b.p.cape=[mix(n.x,CAPE.o[0],sm(k))+sin(k*PI*2)*9*(1-k),mix(n.y,CAPE.o[1],k*k*(1.6-.6*k))]}
   S.cp=b.p;S.bodyBob=b.bb;S.walkLegs=b.legs;S.omit=om;S.noAnchor=t>=M.ancre;S.cineBras=0;

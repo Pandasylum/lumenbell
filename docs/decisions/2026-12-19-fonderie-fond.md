@@ -1,6 +1,6 @@
 # Fonderie (C1, phase II) : mur du fond et four refaits, flammes ajoutées retirées (19 décembre 2026)
 
-Validé par Kevin sur planche jouable (« parfait ») : `docs/planches/c1-fonderie-fond.html` (sources `docs/planches/src-c1-fonderie/`, boutons Avant / Après / Décor seul / Combat).
+Validé par Kevin sur planche jouable (« parfait ») : `docs/archive/planches/c1-fonderie-fond.html` (sources `docs/archive/planches/src-c1-fonderie/`, boutons Avant / Après / Décor seul / Combat).
 Suite de `2026-12-18-decors-c1-vivants.md`, qui laissait le mur du fond et le four à leur ancien dessin. Même méthode.
 
 ## Ce qui change en jeu

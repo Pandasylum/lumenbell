@@ -1,6 +1,6 @@
 # Boss pré-rendus : l'Ancien (C2 P2), les égarés et le décor (C3 P2)
 
-Validé par Kevin le 20 déc. 2026 (planche `docs/planches/boss-pre-rendus.html` : partie 1 sur carte, partie 2 « si le résultat est bon, ça me va »).
+Validé par Kevin le 20 déc. 2026 (planche `docs/archive/planches/boss-pre-rendus.html` : partie 1 sur carte, partie 2 « si le résultat est bon, ça me va »).
 
 But : que ces deux combats ne rament plus sur téléphone, sans changer leur dessin.
 
