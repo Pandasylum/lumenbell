@@ -162,6 +162,26 @@ def old_of(name, path):
     return decode(old_path)
 
 
+def couches(name, L, old, avant):
+    """Un son fait de plusieurs prises : [(id, début s, durée s, gain dB sur la crête, retard s)]. Écrit le brut, rend (chemin, crédit)."""
+    tous, parts, infos = [avant] + avant.get('couches', []), [], []
+    for sid, off, dur, gain, retard in L:
+        info = next((c for c in tous if c.get('id') == sid and c.get('user')), None) or sound_info(sid)
+        infos.append({'id': sid, 'user': info['user'], 'title': info['title'], 'mp3': info['mp3'], 'url': 'https://freesound.org/s/%d/' % sid})
+        src = os.path.join(DL, '%d.mp3' % sid)
+        if not os.path.exists(src):
+            open(src, 'wb').write(get(info['mp3'].replace('-lq.mp3', '-hq.mp3')))
+        x = shape_one(decode(src)[int(off * SR):], dur)
+        parts.append((int(retard * SR), x * (10 ** (gain / 20) / (np.abs(x).max() + 1e-9))))
+    out = np.zeros(max(i + len(x) for i, x in parts), np.float32)
+    for i, x in parts:
+        out[i:i + len(x)] += x
+    out *= min(act_rms(old) * 10 ** (-5 / 20) / act_rms(out), 2.0 / (np.abs(out).max() + 1e-9))
+    bp = os.path.join(DL, 'brut-' + name + '.mp3')
+    write(out, bp)
+    return bp, dict(infos[0], couches=infos[1:])
+
+
 def main(args):
     os.makedirs(DL, exist_ok=True)
     mode, only = (args[0], set(args[1:])) if args and args[0] in ('cand', 'make') else ('make', set(args))
@@ -183,6 +203,12 @@ def main(args):
             continue
         old = old_of(name, path)
         dur = len(old) / SR
+        if isinstance(C[name], list):  # plusieurs prises superposées (choix.py)
+            bp, cred[name] = couches(name, C[name], old, cred.get(name, {}))
+            fonte.fond(name, path, bp)
+            print('%-20s %d couches' % (name, len(C[name])))
+            json.dump(cred, open(CRED, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+            continue
         sid, off, *dd = (C[name], 0.0) if isinstance(C[name], int) else C[name]
         if dd:  # (id, début, durée) : durée choisie pour l'image, au lieu de celle de l'ancien fichier
             dur = dd[0]

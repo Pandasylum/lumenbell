@@ -4,7 +4,7 @@
 C = {
  'veilleur-blocage':370203,'veilleur-chute':504626,'veilleur-esquive':391448,'veilleur-touche':276600,'charge':558736,'riposte':507466,'grand-elan':523230,'lancer':346373,'impact':841274,'frappe':270588,'atterrit':669714,
  'pas':390764,'pas-sable':778568,'epee':441666,'cri-entree':476083,'cri-chute':748550,'feu-preparation':186374,
- 'feu-annonce':260555,'bombe':315826,'pont-brise':343164,'plongeon':442773,'tonnerre':234736,'grondement':719551,
+ 'feu-annonce':260555,'bombe':315826,'plongeon':442773,'tonnerre':234736,'grondement':719551,
  'sourd-profond':539968,'bouclier-brise':721363,'glace':262635,'eclat':541601,'chute-bloc':843547,
  'montee':403003,'accroche':718005,'contre-leger':321477,'decharge':840628,'rayon':260554,'recharge':668375,
  'etoiles':86342,'etincelle':232841,'flamme-baisse':155660,'dissolution':467301,
@@ -43,7 +43,10 @@ C = {
  'braises':(852107,1.0,1.15),'corne-c1':(539956,0,1.3),'fredonne':(368817,0,2.6),'tintement-c1':(353233,.12,1.5),'souffle-c1':(244926,.33,1.25),
  'verre-brise-c23':(221528,.32,.65),'matin':(632039,2.0,7.0),'foret-vent':(606960,2.0,7.0),'vent-froid':(454365,2.0,7.0),'ambiance-p2':(344975,0,24.0),
  'bourdon-c2':(396293,3.0,4.0),'ambiance-c2-voix':(331892,2.0,12.0),'ambiance-c2-ancien':(851577,2.0,12.0),'ambiance-c2-phare':(616222,2.0,12.0),
- 'givre-court-c4':(377484,.5,1.3),'glace-lance-c4':(264420,3.75,.6),'glace-dresse-c4':(723875,.8,1.6),'neige-roule-c4':(751706,0,1.6),'pas-neige-c4':(384424,0,.4),
- 'pages-c4':(533743,4.75,1.4),'souffle-givre-c4':(569109,.5,1.9),'dalle-c4':(567249,0,2.0),'porte-pierre-c4':(352829,.2,4.0),'ambiance-c4-p1':(546871,3.75,24.0),
+ 'givre-court-c4':(377484,.5,1.3),'glace-lance-c4':(264420,3.75,.6),'glace-dresse-c4':(723875,1.25,1.6),'neige-roule-c4':(751706,0,1.6),'pas-neige-c4':(384424,0,.4),
+ 'pages-c4':(533743,5.1,1.4),'souffle-givre-c4':(569109,.5,1.9),'dalle-c4':(567249,0,2.0),'porte-pierre-c4':(352829,.2,4.0),'ambiance-c4-p1':(546871,3.75,24.0),
  'hub:bouton':704935,'hub:cloche':(554655,.49),'hub:souffle':349698,'hub:vent':438886,
+ # 22 déc. (retours de Kevin), couches (id, début s, durée s, gain dB, retard s) : la foudre = décharge sèche puis tonnerre proche ; le pont = choc de pierre et béton, puis les pierres qui tombent
+ 'foudre-c1':[(840628,0,3.0,0,.03),(415962,5.75,.4,-2,0)],
+ 'pont-brise':[(105287,0,1.0,0,0),(522098,0,.8,-2,0),(567249,.1,2.1,-5,.12)],
 }
