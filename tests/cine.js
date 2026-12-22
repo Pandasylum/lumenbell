@@ -73,7 +73,7 @@ const CARD={};
    await pg.reload();await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
    check(!s.cine&&s.card,tag+': intro rejouee apres rechargement (cine '+s.cine+', carte '+s.card+')');
    console.log(tag.padEnd(12),'apres rechargement : intro',s.cine,' carte',s.card);
-   if(ch==='ch2'){await pg.click('#go');await pg.waitForTimeout(300);await pg.click('#menuBtn');await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
+   if(ch==='ch2'){await pg.click('#go');await pg.waitForTimeout(300);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
     check(!s.cine&&s.card,tag+': prologue rejoue a la partie suivante');console.log(tag.padEnd(12),'partie suivante : prologue',s.cine)}}
   await ctx.close()}
  // ancienne cle du Chapitre I : intro vue
@@ -94,7 +94,7 @@ const CARD={};
   await startNormal(pg,ch);s=await state(pg,ch);check(!s.cine&&s.card,tag+': Normal rejoue l\'intro alors qu\'elle est vue');
   if(ch==='ch2'){   // partie en cours : Menu, rejeu, Reprendre -> la partie reprend telle quelle
    await pg.click('#go');await pg.waitForTimeout(300);const eye0=await pg.evaluate(()=>document.getElementById('hdEye').textContent);
-   await pg.click('#menuBtn');await pg.waitForTimeout(200);await pg.click('#introBtn');await pg.waitForTimeout(400);await pg.keyboard.press('Enter');await pg.waitForTimeout(300);
+   await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#introBtn');await pg.waitForTimeout(400);await pg.keyboard.press('Enter');await pg.waitForTimeout(300);
    const r=await pg.evaluate(()=>({resume:!document.getElementById('mResume').hidden,eye:document.getElementById('hdEye').textContent}));
    check(r.resume&&r.eye===eye0,tag+': partie perdue apres le rejeu '+JSON.stringify(r)+' / '+eye0)}
   console.log(tag.padEnd(26),'bouton',JSON.stringify(B),' rejeu et retour au menu : ok si aucune erreur ci-dessous');

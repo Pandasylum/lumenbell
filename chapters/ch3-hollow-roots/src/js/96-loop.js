@@ -6,7 +6,8 @@ function fitMain(){const r=cvm.getBoundingClientRect(),d=Math.min(window.deviceP
 new ResizeObserver(fitMain).observe($('stage'));fitMain();
 LB.help.mount();
 /* un seul bouton (Espace, ↑, W, Z, toucher l'arène ou le bouton) : LB.input, shared/js/28-ui.js ; P pause, R réessayer */
-LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey});
+LB.input.bind({press:down,release:up,pause:()=>{if(S.mode==='play')setPause(!S.paused)},retry:retryKey,
+  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||!['intro','ko','trans'].includes(S.mode))return false;e.preventDefault();if(!$('skip').hidden)skipCine();return true}});   /* entrées et fins de phase : Échap passe une ciné déjà vue, comme au C2 */
 window.addEventListener('blur',()=>{if(S.mode==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')setPause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* montés avant bind : sinon LB.menu.mount les monte plus tard et efface les rappels (« Reprendre » muet) */

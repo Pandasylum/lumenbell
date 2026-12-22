@@ -436,6 +436,7 @@ function drawBarrier(){
   const p=G.pl,hint=p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
   if(el.ward.classList.contains('hint')!==hint)el.ward.classList.toggle('hint',hint);
   if(hint)LB.drawBlockHint(ctx,PX,DECK,G.time);
+  if(hint||(DIFF.hard&&!RUN.on&&G.mode==='play'&&!!G.boss&&LB.consigne.neuf('block')))LB.consigne('block');   /* Difficile : le coup n'attend pas, la consigne reste jusqu'au premier bloquer réussi */
   if(p.s!=='act')return;
   LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act);
 }

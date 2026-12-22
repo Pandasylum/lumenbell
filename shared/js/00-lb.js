@@ -10,7 +10,13 @@ LB.DPR_COARSE_MAX=1.5;
 /* Mode économe (LB.mem.lost : le navigateur a vidé des calques au moins deux fois sur cet appareil) : mêmes calques et canvas qu'un tactile, dès le chargement suivant. */
 LB.lowMem=false;try{LB.lowMem=localStorage.getItem('lb-lowmem')==='1'}catch(e){}
 LB.DPR_MAX=LB.coarse||LB.lowMem?LB.DPR_COARSE_MAX:2;
-LB.dpr=Math.min(LB.DPR_MAX,window.devicePixelRatio||1);
+/* Type d'écran d'un chapitre (36-ecran.js) : pc = fenêtre large, tel = téléphone en paysage. pc : marges de l'arène (px), net = finesse visée du dessin (points par unité). LB.pc : lu au chargement, jamais vrai au hub. */
+LB.ECRAN_T={pcMq:'(min-width:901px) and (min-height:521px) and (min-aspect-ratio:5/4)',telMq:'(max-height:520px) and (orientation:landscape)',
+  pc:{side:14,padV:12,net:1.5}};
+LB.pc=!!(window.matchMedia&&matchMedia(LB.ECRAN_T.pcMq).matches&&document.getElementById('c'));
+/* Au PC, l'arène remplit l'écran : le dessin monte par quarts jusqu'à net (écran ordinaire) ; un écran à haute densité garde son rapport */
+LB.dpr=(()=>{const r=window.devicePixelRatio||1,P=LB.ECRAN_T.pc;if(!LB.pc||LB.coarse)return Math.min(LB.DPR_MAX,r);
+  const aw=Math.min(innerWidth-2*P.side,(innerHeight-2*P.padV)*16/9);return Math.min(LB.DPR_MAX,Math.max(1,r,Math.min(P.net,Math.ceil(aw*r/960*4-.2)/4)))})();
 LB.$=id=>document.getElementById(id);
 /* Calque hors écran : canvas de w x h unités logiques dessiné une fois par draw(cx), puis posé par drawImage(canvas,0,0,w,h).
    o.k : rapport de pixels (défaut LB.dpr) ; o.y0 : première rangée logique conservée (calque en bande, h = bord bas) ;

@@ -3,7 +3,8 @@ const toile=$('c'),cx=toile.getContext('2d');LB.quality.attach(cx);
 function taille(){const r=toile.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,LB.DPR_MAX);toile.width=Math.max(1,Math.round(r.width*d));toile.height=Math.max(1,Math.round(r.height*d));LB.still.reset()}
 new ResizeObserver(taille).observe($('stage'));taille();
 LB.help.mount();
-LB.input.bind({press:appuie,release:relache,pause:()=>pause(!S.paused),retry:()=>{if(S.mode==='play'){LB.pause.hide();reessaie()}}});
+LB.input.bind({press:appuie,release:relache,pause:()=>pause(!S.paused),retry:()=>{if(S.mode==='play'){LB.pause.hide();reessaie()}},
+  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||S.mode!=='intro')return false;e.preventDefault();if(!$('skip').hidden)carteEntree();return true}});   /* entrée déjà vue : Échap la passe, comme aux chapitres II et III */
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* avant bind : sinon LB.menu.mount les remonte et perd les rappels */
 LB.pause.bind({onResume:()=>pause(false),onMenu:()=>{S.mode='menu';menu()}});
