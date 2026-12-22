@@ -575,7 +575,7 @@ LB.BOSS_DIFF={
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
-LB.BOSS_OVERRIDE={};
+LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}}}};   
 LB.bossDiff=(name,chap,boss)=>{
   const O=LB.BOSS_OVERRIDE[chap]||{},o=Object.assign({},LB.BOSS_DIFF[name],(O['*']||{})[name],boss?(O[boss]||{})[name]:null);
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};

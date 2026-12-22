@@ -120,5 +120,6 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C3 : la rose touchée lance elle-même son épine (0,9 s) et la suite du sort attend ; liane sans retour en Facile ; racine, glands, lucioles, harde, procession et bougie plus lisibles par la matière · docs/decisions/2026-12-22-c3-sorts-lisibles.md
 - 2026-12-22 · C5 Ashen Vigil : lore et textes validés (L'Argenté, le Désenchaîné, Cendre-Argent, sacrifice mutuel) ; gameplay, gris face au givre et noms à vérifier restent ouverts · docs/decisions/2026-12-22-lore-c5.md
 - 2026-12-22 · Chapitre IV : base et phase I codées, chapitre fermé au hub, APK d'essai, écarts avec la planche · docs/decisions/2026-12-22-c4-p1-code.md
+- 2026-12-22 · Chapitre IV : phase II codée (la Sentinelle), écart de seuils en Difficile, blessures, un contre par suite · docs/decisions/2026-12-22-c4-p2-code.md
 - 2026-12-22 · Manette (A agit, Start met en pause, croix et B dans les menus), son coupé quand la fenêtre n’est plus active · docs/decisions/2026-12-22-manette-son-fenetre.md
 - 2026-12-22 · Accessibilité : son hors fenêtre, secousses, éclairs réduits, tenir en deux appuis, mode daltonien en violet, fumée au refus · docs/decisions/2026-12-22-accessibilite.md

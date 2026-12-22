@@ -1,4 +1,4 @@
-/* ---------- socle des phases II et III : BLOCS GRIS, jusqu'à leurs lots (34-p2-boss.js, 44-p3-boss.js) ----------
+/* ---------- socle de la phase III : BLOC GRIS, jusqu'à son lot (44-p3-boss.js) ----------
    BOSS[phase] = {haut, dessine(c, t, e)} : pieds en (0, 0), il regarde à gauche ; e = {rage, touche, chute} de 0 à 1 ; haut : hauteur du point que visent les contres. */
 const BOSS={};
 const bloc=(larg,haut,ton)=>{let C=null;const {lg,rect,matiere}=LB.da;
