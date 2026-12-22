@@ -33,7 +33,8 @@ const TXT=()=>{const out=[],seen=new Set();
   await add();await add();
   await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await add();await pg.click('#mBackT');
   await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(400);
-  for(let i=0;i<60&&await pg.evaluate(()=>document.getElementById('ov').hidden);i++){await pg.keyboard.press('Enter');await pg.waitForTimeout(250)}   // Chapitre II : cinematique d'entree
+  for(let i=0;i<60;i++){   // Chapitre II : cinematique d'entree. Lecture et touche dans la page, d'un seul geste : sur une machine lente, la carte s'ouvrait entre les deux, Entree la validait et le combat, sans joueur, finissait sur la carte de defaite
+   if(!await pg.evaluate(()=>{const h=document.getElementById('ov').hidden;if(h)(document.activeElement||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return h}))break;await pg.waitForTimeout(250)}
   await add();await pg.click('#go');await pg.waitForTimeout(300);await pg.keyboard.press('p');await pg.waitForTimeout(100);await add();await pg.keyboard.press('p');
   for(const t of all){const x=banned(t);if(x)errs.push(tag+' : texte affiche '+JSON.stringify(t)+' ('+x+')')}
   console.log(tag,all.size,'textes lus');await ctx.close()}

@@ -350,3 +350,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le coup final, la chute du Colosse et le plan large des tours ont enfin leur musique d'orchestre. Dans l'intro, la chaîne se tend, claque et retombe.
 - Hub : la musique est jouée par de vrais instruments. Après un premier tour de harpe et de célesta, le violoncelle du Chapitre I entre, puis un violon lui répond.
 - Chapitre II, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par une flûte qui arrive au fil du combat, sur le verre chanté et les cloches.
+- Chapitre III, toutes les musiques rejouées avec de vrais instruments : la même berceuse, portée par un cor anglais qui arrive au fil du combat, sur la harpe et la cloche muette.
