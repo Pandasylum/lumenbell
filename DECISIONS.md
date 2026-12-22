@@ -121,6 +121,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C5 Ashen Vigil : lore et textes validés (L'Argenté, le Désenchaîné, Cendre-Argent, sacrifice mutuel) ; gameplay, gris face au givre et noms à vérifier restent ouverts · docs/decisions/2026-12-22-lore-c5.md
 - 2026-12-22 · Chapitre IV : base et phase I codées, chapitre fermé au hub, APK d'essai, écarts avec la planche · docs/decisions/2026-12-22-c4-p1-code.md
 - 2026-12-22 · Chapitre IV : phase II codée (la Sentinelle), écart de seuils en Difficile, blessures, un contre par suite · docs/decisions/2026-12-22-c4-p2-code.md
+- 2026-12-22 · [Contrôle de la DA dans le squelette](docs/decisions/2026-12-22-controle-da.md)
 - 2026-12-22 · Chapitre IV : phase III codée (Scribe, Grand Blanc, Grand Blanc avancé), PV par partie, reprise au Grand Blanc 1, souvenirs, blessures · docs/decisions/2026-12-22-c4-p3-code.md
 - 2026-12-22 · Chapitre IV : intro et outro codées, un accord par plan, tour V à lueur argentée et cendre froide (validé), couleur du Chapitre V · docs/decisions/2026-12-22-c4-cines-code.md
 - 2026-12-22 · Manette (A agit, Start met en pause, croix et B dans les menus), son coupé quand la fenêtre n’est plus active · docs/decisions/2026-12-22-manette-son-fenetre.md
