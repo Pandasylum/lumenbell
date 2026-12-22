@@ -248,7 +248,7 @@ function qEnd(){
   const o={onGo:start,onMenu:toMenu,eye:win?_('Phase II cleared','Phase II terminée'):_('Defeat · Phase II','Défaite · Phase II'),
   title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
-  desc:win?_('The great furnace swallows the Colossus. Rekindled, he bursts out and flies up the chimney.',"Le grand four engloutit le Colosse. Ravivé, il jaillit du four et s'envole par la cheminée."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
+  desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)LB.prep.lance('p3',[()=>COLOSSE.prepare(3),BEL3.prepare]);   /* le Clocher se cuit sous la carte */
 }

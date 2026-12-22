@@ -1696,7 +1696,7 @@ LB.VERSION='0.2.0';
 LB.TRIAL_RULES=[()=>LB._('The three phases in a row, with no pause and no visual help.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
  ()=>LB._('You recover all your life between phases.','Tu récupères toute ta vie entre les phases.'),
  ()=>LB._('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'),
- ()=>LB._('One stats table at the end of the run.',"Un seul tableau de stats à la fin de la run.")];
+ ()=>LB._('One stats table at the end of the run.',"Un seul tableau de stats à la fin de la partie.")];
 LB.ROMAN=['','I','II','III','IV','V','VI','VII'];
 LB.chapterName=(n,title)=>LB._('Chapter '+LB.ROMAN[n]+' · '+title,'Chapitre '+LB.ROMAN[n]+' · '+title);
 LB.HUB={path:'../index.html',from:'hub',back:'back'};
@@ -5966,8 +5966,8 @@ const TXT={
     fin:()=>_('At the end of the terrace, a frozen chain sinks beneath the flagstones and pulls taut. Behind the door, the watch has never ceased.',"Au bout de la terrasse, une chaîne gelée plonge sous les dalles et se tend. Derrière la porte, la garde n'a jamais cessé."),
     mort:()=>_("Snow fills the Watcher's tracks, as it filled the road.",'La neige comble les traces du Veilleur, comme elle a comblé la route.')},
   2:{eye:()=>_('Phase II','Phase II'),boss:()=>_('The Sentinel','La Sentinelle'),
-    entree:()=>_("Before the archive door, a Watcher's armour is welded to the ground by frost. A scrap of blue cape still hangs from its shoulders.",'Devant la porte des archives, une armure de Veilleur est soudée au sol par le gel. Un lambeau de cape bleue pend encore à ses épaules.'),
-    fin:()=>_('The helm is empty. Behind the armour, the door has always stood open.',"Le heaume est vide. Derrière l'armure, la porte est ouverte depuis toujours."),
+    entree:()=>_("Before the archive door, a Watcher's armor is welded to the ground by frost. A scrap of blue cape still hangs from its shoulders.",'Devant la porte des archives, une armure de Veilleur est soudée au sol par le gel. Un lambeau de cape bleue pend encore à ses épaules.'),
+    fin:()=>_('The helm is empty. Behind the armor, the door has always stood open.',"Le heaume est vide. Derrière l'armure, la porte est ouverte depuis toujours."),
     mort:()=>_("For a moment, the ice holds the Watcher's reflection. Then it fades, like those before him.","La glace garde un instant le reflet du Veilleur, puis l'efface, comme ceux d'avant lui.")},
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Frost Scribe','Le Scribe de givre'),
     entree:()=>_('Deep in the archives, a man copies the same page with a black quill. The brothers only imitate him. He does not look up.',"Au fond des archives, un homme recopie la même page d'une plume noire. Les frères ne font que l'imiter. Il ne lève pas les yeux."),
@@ -5998,7 +5998,7 @@ function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),Stri
 function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
-    table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),duree(mieux?S.runT:r),true]]})}
+    table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
 function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}

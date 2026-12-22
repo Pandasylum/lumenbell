@@ -34,10 +34,10 @@ Textes C4 validés par Kevin (21 déc. 2026), repris mot pour mot. Pas encore g�
 | 16 | Phase II | Phase II |
 | 17 | The Sentinel | La Sentinelle |
 | 18 | *Entrée (cape à vérifier sur la planche)* | *Entrée (cape à vérifier sur la planche)* |
-| 19 | Before the archive door, a Watcher's armour is welded to the ground by frost. A scrap of blue cape still hangs from its shoulders. | Devant la porte des archives, une armure de Veilleur est soudée au sol par le gel. Un lambeau de cape bleue pend encore à ses épaules. |
+| 19 | Before the archive door, a Watcher's armor is welded to the ground by frost. A scrap of blue cape still hangs from its shoulders. | Devant la porte des archives, une armure de Veilleur est soudée au sol par le gel. Un lambeau de cape bleue pend encore à ses épaules. |
 | 20 | *Seconde moitié : aucun carton.* | *Seconde moitié : aucun carton.* |
 | 21 | *Fin* | *Fin* |
-| 22 | The helm is empty. Behind the armour, the door has always stood open. | Le heaume est vide. Derrière l'armure, la porte est ouverte depuis toujours. |
+| 22 | The helm is empty. Behind the armor, the door has always stood open. | Le heaume est vide. Derrière l'armure, la porte est ouverte depuis toujours. |
 | 23 | *Défaite* | *Défaite* |
 | 24 | For a moment, the ice holds the Watcher's reflection. Then it fades, like those before him. | La glace garde un instant le reflet du Veilleur, puis l'efface, comme ceux d'avant lui. |
 

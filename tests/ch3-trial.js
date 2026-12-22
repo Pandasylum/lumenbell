@@ -30,7 +30,7 @@ for(const lang of ['fr','en']){
  // chute : « Recommencer » à la phase I
  await pg.evaluate(()=>{const c=window.__lbTest.c3;c.S().hp=0;c.die()});await avance(pg,3000);
  const D=await pg.evaluate(()=>({eye:document.getElementById('ovEye').textContent,desc:document.getElementById('ovDesc').textContent,go:document.getElementById('go')&&document.getElementById('go').textContent,help:!!document.getElementById('go2')&&!document.getElementById('go2').hidden}));
- ck(/Recommencer/.test(D.go||'')&&/Épreuve : une chute te renvoie à la phase I\./.test(D.desc)&&!D.help,'carte de défaite '+JSON.stringify(D));
+ ck(/Recommencer/.test(D.go||'')&&/Épreuve : une mort te renvoie à la phase I\./.test(D.desc)&&!D.help,'carte de défaite '+JSON.stringify(D));
  await pg.click('#go');await avance(pg,300);
  r=await R();ck(r.ph===1&&r.hp===4&&r.runT<20&&r.hits===0&&r.key==='tn','chute : retour phase I, 4 PV, compteurs à zéro '+JSON.stringify(r));
  // fin : tableau et record
