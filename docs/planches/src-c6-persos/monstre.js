@@ -95,5 +95,7 @@ function init(){for(const f of [0,1]){const k=f?2:'';Q['cu'+k]=cuV(f);Q['ja'+k]=
   Q.profil=profil();Q.selle=selle();Q.tuni=tunique();Q.torse=torse();Q.lamb=lamb();Q.cornes=cornes()}
 /* crochets à donner à NO.draw ; à terre, X et s placent Vharos dans le repère du dragon */
 const enSelle=t=>({dev:(c,b,B)=>lie(c,36,-262+b,t,.95,B)});
-const aTerre=(t,X,s,o)=>({dev:(c,b,W,col)=>debout(c,X==null?-540:X,9,t,s||1.120,col,o)});
-return{Q,init,enSelle,aTerre,lie,debout,monstre}})();
+const aTerre=(t,X,s,o)=>({dev:(c,b,W,col)=>debout(c,X==null?-498:X,9,t,s||1.120,col,o)});
+/* caché derrière l'aile rabattue : seuls la couronne et les yeux dépassent */
+const derriere=t=>({cav:c=>{c.save();c.beginPath();c.rect(-120,-520,420,360);c.clip();debout(c,66,44+3*Math.sin(t*1.100),t,1.120,null,{sansC:1,h2:[-60,-110],pe:-.05});c.restore()}});
+return{Q,init,enSelle,aTerre,derriere,lie,debout,monstre}})();

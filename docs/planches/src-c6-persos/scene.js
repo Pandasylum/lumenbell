@@ -14,7 +14,7 @@ const VUES=[
  {lab:'3 · L’armure ouverte',f(c,t,b){VH.roi(c,650,GY,t,{ouv:1,bl:b});veil(c,250,t)},z:[620,210,1.900]},
  {lab:'Il ouvre son armure',f(c,t,b){VH.ouvre(c,650,GY,t,cyc(t),{bl:b});veil(c,250,t)},z:[620,210,1.900]},
  {lab:'4 · En selle',f(c,t,b){NO.draw(c,560,GY,t,{s:.92,bl:b,...MO.enSelle(t)});veil(c,110,t)},z:[560,190,1.900]},
- {lab:'5 · À terre',f(c,t,b){NO.draw(c,820,GY-4,t,{s:.85,bl:1,pose:'sol',...MO.aTerre(t)});veil(c,120,t)},z:[400,300,2.100]},
+ {lab:'5 · À terre',f(c,t,b){NO.draw(c,882,GY-4,t,{s:.85,bl:1,pose:'sol',...MO.aTerre(t)});veil(c,120,t)},z:[450,300,2.100]},
  {lab:'6 · Le Colosse',f(c,t,b){MO.monstre(c,620,GY,t,{bl:b});veil(c,220,t)},z:[610,200,1.800]},
  {lab:'Tout tombe',f(c,t){VH.agenoux(c,620,GY,t);veil(c,300,t)},z:[590,370,2.500]}];
 return{plans:VUES,init(){F.fond=fond();VH.init();NO.init();MO.init()},draw(c,i,t,o){o=o||{};const v=VUES[i];c.save();if(o.pres){const z=v.z;c.translate(480,270);c.scale(z[2],z[2]);c.translate(-z[0],-z[1])}c.drawImage(F.fond,-AI,0,W+2*AI,H);v.f(c,t,o.bl);c.restore()}};
