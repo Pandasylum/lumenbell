@@ -88,7 +88,7 @@ Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre.
 | 3 · Hollow Roots | Le Lié du Bois-Sourd (III) : la souche, puis le cerf de bois | Les villages d'alentour | Racines, végétation | La berceuse du village |
 | 4 · Perdue (le givre) | Le Scribe de givre (IV) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
 | 5 · Ashen Vigil | Le Désenchaîné (V) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
-| 6 · La brèche | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
+| 6 · The Breach | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
 | 7 · Le cœur | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
  
 ### 5.2 Les parasites
@@ -119,7 +119,7 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 | III · Hollow Roots | Racine | Vert mousse tirant sur le jaune |
 | IV · Frostbound | Givre | Bleu-blanc pâle |
 | V · Ashen Vigil | Cendre | Gris argenté |
-| VI · La brèche | Ombre | Violet clair (le Lumen du Lié), virant au violet profond à mesure que le Roi le corrompt |
+| VI · The Breach | Ombre | Violet clair (le Lumen du Lié), virant au violet profond à mesure que le Roi le corrompt |
 | VII · Le cœur | Vide | Blanc, retenu par le Premier Lié : l'Umbryn le dévore |
  
 - **Le héros** a un jaune neutre, sans élément. Quand il tire, le jaune vire vers le jaune-blanc (rendu à tester à l'écran). Son sceptre-lanterne contient un fragment du Lumen plus ancien que celui des autres, c'est pourquoi il peut lier et délier. Son Lumen est affaibli : le blanc d’origine, atténué, se teinte de jaune. Il reste supérieur à celui des autres, et cela se sent dans ses attaques : le blanc ressort dans ses tirs. Le blanc total est réservé au Premier Lié.
@@ -148,7 +148,7 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | III | Hollow Roots | Gardée | Un village la tient sans savoir pourquoi : la tour tient par les vivants. Il en était le gardien sans le savoir ; un Sonneur reste ensuite pour veiller |
 | IV | Frostbound | Perdue | L'oubli : plus personne ne sait ce que la tour retient |
 | V | Ashen Vigil | Perdue | Un serment rompu par amitié |
-| VI | La brèche | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
+| VI | The Breach | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
 | VII | Le cœur | Dénouement | La place du centre : le héros succède au Premier Lié |
  
 Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (rendu de la fin seulement, jamais le choix de l’issue).
@@ -164,7 +164,7 @@ Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III exi
 | III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, avec le Lié en son cœur (phase III) | Vert mousse tirant sur le jaune |
 | IV | Frostbound (anciennement Givre) | La tour du nord, « Perdue » | Les Frères de givre (phase I), la Sentinelle (phase II), le Scribe de givre puis le Grand Blanc (phase III) | Bleu-blanc pâle mat, jamais de blanc pur |
 | V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | L’Argenté (phase I), le Désenchaîné (phase II), les deux puis Cendre-Argent (phase III) | Gris argenté |
-| VI | La brèche | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
+| VI | The Breach (anciennement La brèche) | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
 | VII | Le cœur | Au centre du cercle | Le Premier Lié et l'Umbryn | Blanc |
  
 ### Chapitre I · Ember Bridge (existe, canon)
@@ -271,7 +271,7 @@ Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 
 Textes à l'écran et indices de décor : docs/decisions/2026-12-22-lore-c5.md.
 
-### Chapitre VI · La brèche (à écrire)
+### Chapitre VI · The Breach (à écrire)
  
 Vharos, le Roi Spectral, principal des Doyens, a cédé au murmure de son plein gré et tué le Lié de la tour VI. Phase I : le Doyen. Entre I et II, on le voit se transformer en absorbant le Lumen de la lanterne, qui s’éteint. Phase II : Vharos. Phase III, en deux temps : Vharos sur Nocthrys, dragon d’obsidienne, la dépouille du Lié relevée par le Roi lui-même au début de la phase, que l’on voit se transformer ; puis les deux côte à côte au sol, Nocthrys blessé. Fragment principal : la lanterne éteinte à sa ceinture, sans certitude sur son propriétaire. Teinte : le violet clair du Lié qui se corrompt.
 Le choix. Il n’y a pas de bon choix. Sceller : le Roi est scellé de force, avec la lanterne comme intermédiaire. Le sceau remplace le Veilleur : la tour est gardée, mais personne ne veille, et le mensonge recommence. Le prix : un Lumen et une lanterne, perdus pour de bon. Sacrifier : on abat le Roi et on emporte la lanterne ; le Lumen est sauvé, la tour est perdue, personne ne veille. Ni l’un ni l’autre ne dépend d’un village. Il reste sept Liés.
@@ -456,3 +456,4 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 
 ### 22 décembre 2026
 - Chapitre V · Ashen Vigil : lore et textes validés (tour « Perdue », L'Argenté, le Désenchaîné, Cendre-Argent). Le Désenchaîné remplace « Lié de cendre » (provisoire). « Ashen Vigil » remplace « Tour vide » aux § 6 et § 8. Fragment du V : deux lanternes, un seul lit, au gros plan de l'outro. Voir docs/decisions/2026-12-22-lore-c5.md.
+- Chapitre VI : titre **The Breach** (EN et FR), confirmé ; « la brèche » ne désigne plus que le lieu.
