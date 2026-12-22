@@ -16,12 +16,24 @@
     if(amb>0&&amb<1){const n=F.length,i1=Math.round((n-1)*(1-amb));av(c,F.slice(i1),.85,6)}else if(amb>=1)av(c,F,Math.min(1,amb-1),4.5);
     const e=F[F.length-1],b=F[F.length-3]||F[0],an=Math.atan2(e[1]-b[1],e[0]-b[0]);c.save();c.translate(e[0],e[1]);c.rotate(an);c.fillStyle=amb>=1?'#ffe08a':OS[2];c.beginPath();c.moveTo(-6,-5);c.quadraticCurveTo(8,-5,20,0);c.quadraticCurveTo(8,4,-6,5);c.fill();c.restore()};
   /* ---------- la racine jetée par un égaré, et la gerbe sous la garde ---------- */
+  /* ce que la racine arrache en sortant : poussière de terre, mottes, feuilles mortes et mousse. Tons du sol et de la brume du fond ; c'est ce souffle, derrière elle, qui la détache du tas */
+  const TER=['#66745c','#94a07e'],MOT=['#2a1f13','#46513c','#5a4126'];
+  const terre=(c,Q,d,seed,f)=>{const n=Q.length-1,r=rndS(seed*97+5);c.save();const a0=c.globalAlpha;
+    for(let i=0;i<11;i++){const nt=-.72+i*.062,v=(d-nt)/.5,k=r(),k2=r();if(v<=0||v>=1)continue;const p=Q[Math.min(n,Math.round(n*(.25+.07*i)))],R=(9+12*k)*(.5+.8*v),x=p[0]+14+26*v*(.4+k),y=p[1]-4-16*v*k2+10*(k-.5);
+      c.globalAlpha=a0*f*.72*Math.min(1,v*6)*(1-v);c.fillStyle=TER[0];c.beginPath();c.ellipse(x,y,R*1.35,R*.8,-.2,0,TAU);c.fill();c.fillStyle=TER[1];c.beginPath();c.ellipse(x+R*.3,y-R*.25,R*.75,R*.42,-.2,0,TAU);c.fill()}
+    for(let i=0;i<12;i++){const nt=-.68+i*.05,v=(d-nt)/.62,k=r(),k2=r();if(v<=0||v>=1)continue;const p=Q[Math.min(n,Math.round(n*(.3+.06*i)))],x=p[0]+(10+46*k)*v,y=p[1]+(k2-.6)*46*v+92*v*v;c.globalAlpha=a0*f*(1-sm((v-.7)/.3));
+      if(i%3===1)feuille(c,x,y,v*9+i,Math.cos(v*8+i),i);else{const s=1.8+2.6*k;c.fillStyle=MOT[i%3];c.beginPath();c.moveTo(x-s,y);c.lineTo(x,y-s);c.lineTo(x+s*1.1,y+s*.2);c.lineTo(x,y+s);c.fill()}}
+    c.restore()};
+  const feuille=(c,x,y,a,f,i)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(1.15,.4+.75*Math.abs(f));c.fillStyle=i%2?'#24331f':'#3a2b19';c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(-1,-6,9,0);c.quadraticCurveTo(-1,6,-8,0);c.fill();c.fillStyle=i%2?'#6a8748':'#8a6438';c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(-1,-6,9,0);c.closePath();c.fill();c.restore()};
+  /* ce qu'un gland décroche de la ramure : feuilles et brins de mousse qui le suivent, plus lents que lui. vu(v) : son trajet, q : où il en est, s : durée du trajet */
+  RAM.sillage=(c,vu,q,s,seed)=>{const r=rndS(seed*53+11);c.save();const a0=c.globalAlpha;for(let i=0;i<12;i++){const v0=.03+i*.075,k=r(),k2=r(),w=(q-v0)*s;if(w<=0||w>.42)continue;const p=vu(v0),x=p[0]+(k-.35)*52*w+Math.sin(w*9+i)*4,y=p[1]+(k2-.3)*30*w+110*w*w;c.globalAlpha=a0*Math.min(1,w*20)*(1-sm((w-.24)/.18));feuille(c,x,y,w*8+i*1.7,Math.cos(w*11+i),i)}c.restore()};
   RAM.ronceJet=(src,tgt,d,seed)=>{if(d<-1||d>.35)return;const c=X,u=cl((d+.75)/.75),e=u*(.55+.45*u),ret=d>0?sm(d/.3):0,mid=[lerp(src[0],tgt[0],.5),Math.min(src[1],tgt[1])-70];
-    if(d<-.7){/* elle sort de la main, en boucles */const g=sm((d+1)/.3),Q=[];for(let j=0;j<=18;j++){const v=j/18*g,a=-1.2-v*8.5,r=26*v;Q.push([src[0]-4+Math.cos(a)*r,src[1]-8+Math.sin(a)*r*.8])}rz(c,Q,11*g+2,2,{epi:1,pas:4,le:8*g});return}
+    if(d<-.7){/* elle sort de la main, en boucles */const g=sm((d+1)/.3),Q=[];for(let j=0;j<=18;j++){const v=j/18*g,a=-1.2-v*8.5,r=26*v;Q.push([src[0]-4+Math.cos(a)*r,src[1]-8+Math.sin(a)*r*.8])}rz(c,Q,12*g+2,3,{epi:1,pas:4,le:9*g,vif:1});return}
     const Q=[],n=34;for(let j=0;j<=n;j++){const v=lerp(ret,1,j/n)*e,p=bz2(src,mid,tgt,v),k=j/n,w=Math.sin(k*13-d*30)*9*Math.sin(k*Math.PI)*(1-u*.65);Q.push([p[0]+w*.25,p[1]+w])}
-    const w=k=>mx(17,7,k)*(1-ret*.6)*(k>.9?1.25:1);
+    const w=k=>mx(18,9,k)*(1-ret*.6)*(k>.9?1.25:1);
+    terre(c,Q,d,seed,1-ret);
     if(u<1){c.save();c.globalAlpha=.22;band(c,Q.slice(-12).map(p=>[p[0]+16,p[1]-6]),k=>12*k,0,1,R[3]);c.restore()}
-    rz(c,Q,0,0,{w,epi:1,pas:4,de:3,le:13});
+    rz(c,Q,0,0,{w,epi:1,pas:4,de:3,le:13,vif:1});
     /* la tête : trois griffes qui s'ouvrent en vol et se ferment sur la garde */
     const h=Q[n],b=Q[n-2],an=Math.atan2(h[1]-b[1],h[0]-b[0]),op=.75*Math.sin(cl(u*1.02)*Math.PI*.8)+.18,s=1-ret*.7;c.save();c.translate(h[0],h[1]);c.rotate(an);c.scale(s,s);
     for(const k of[-1,1,0]){c.save();c.rotate(k*op);c.fillStyle=k?OS[1]:OS[2];c.beginPath();c.moveTo(-5,-4.5);c.quadraticCurveTo(14,-6+k*5,27,k*-7);c.quadraticCurveTo(13,4+k*3,-5,4.5);c.fill();c.restore()}c.restore()};

@@ -14,7 +14,7 @@ html:not(.lb-go) body *{visibility:hidden}
 :root{
   --acc:#9fd2f0;--sky:#14283a;--night:#060b11;--matter:#1a2733;--lis:#cfe6f5;--ink:#0a1622;
   --line:#2a303c;--fg:#ece6dc;--muted:#bfb4b6;
-  --acc2:#f0f3f8;--ward:#d9b36a;--teal:#9fd2f0;
+  --acc2:#e2f3fc;--ward:#d9b36a;--teal:#9fd2f0;
   --font-display:"Alegreya SC",Georgia,serif;
   --font-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
@@ -460,7 +460,7 @@ LB.HERO_T={
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:.72},     
+  easy:{hp:6,m:2,rm:.5},      
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
@@ -3128,13 +3128,13 @@ let S=Object.assign(neuf('normal',1),{mode:'menu'});
 const seuils=()=>LB.rageHp(S.d.bd,S.ph);
 LB.feats.busy=()=>['intro','ko'].includes(S.mode);   
 const SFX={
-  arret:['veilleur-blocage',.7,1],touche:['veilleur-touche',.8,1],riposte:['riposte',.7,1],impact:['impact',.8,1],
+  arret:['veilleur-blocage',.5,1],touche:['veilleur-touche',.8,1],riposte:['riposte',.7,1],impact:['impact',.8,1],
   foudre:['foudre',.9,1],annonce:['lancer',.5,1],rage:['cri-rage',.8,1],chute:['cri',.8,1],
   ting:['clochette',1,1.2],cloche:['cloche',1,1],
-  elan:['veilleur-esquive',.6,1],bond:['grand-elan',.7,1],charge:['charge',.6,1.1],vide:['chute-siffle',.8,1],pasNeige:['pas-neige-c4',.5,1],
-  murmure:['murmure',.6,.85],colere:['egares-rage',.8,.8],lanterne:['verre-brise-c23',.8,1.05],porte:['porte-pierre-c4',.9,1],chaine:['chaine-c1',.7,.9],
-  gel:['givre-court-c4',.7,1],lance:['epine-lance',.6,.9],eclat:['glace-lance-c4',.6,1],boule:['neige-roule-c4',.7,1],mur:['glace-dresse-c4',.8,1],pages:['pages-c4',.6,1],
-  souffle:['souffle-givre-c4',.8,1],bloc:['glace',.7,.8],vague:['neige-roule-c4',.9,.7],dalle:['dalle-c4',.8,1]};
+  elan:['veilleur-esquive',.35,1],bond:['grand-elan',.4,1],charge:['charge',.4,1.1],vide:['chute-siffle',.45,1],pasNeige:['pas-neige-c4',.5,1],
+  murmure:['murmure',.6,.85],colere:['egares-rage',.6,.8],lanterne:['verre-brise-c23',.8,1.05],porte:['porte-pierre-c4',.9,1],chaine:['chaine-c1',.7,.9],
+  gel:['givre-court-c4',.9,1],lance:['epine-lance',.5,.9],eclat:['glace-lance-c4',.8,1],boule:['neige-roule-c4',.95,1],mur:['glace-dresse-c4',1,1],pages:['pages-c4',1.2,1],
+  souffle:['souffle-givre-c4',1,1],bloc:['glace',.7,.8],vague:['neige-roule-c4',1.1,.7],dalle:['dalle-c4',.8,1]};
 const son=(k,v,r)=>{const s=SFX[k];return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};
 const TAU=Math.PI*2,cl=(v,a,b)=>v<(a==null?0:a)?(a==null?0:a):v>(b==null?1:b)?(b==null?1:b):v;
 const lerp=(a,b,u)=>a+(b-a)*u,es=u=>{u=cl(u);return u*u*(3-2*u)},ez=u=>{u=cl(u);return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2};   
@@ -3619,7 +3619,7 @@ function bruits(){const F=S.f,joue=(o,L)=>{o.sons=o.sons||0;while(o.sons<L.lengt
   if(F.ent)joue(F.ent,BRUIT.entree);
   if(F.fin!=null&&!F.porte&&gt>=F.fin+P1T.fin.ouvre[0]){F.porte=1;son('porte')}
   const e=F.ent&&gt-F.ent.t0<P1T.entree.marche,n=Math.floor(gt/BRUIT.pas);if(n!==F.pied&&!F.chute&&S.mode!=='dead'&&(e||mAt(F.m,gt)>.3)&&!F.act.some(a=>gt-a.t0<.7))son('pasNeige',1,n%2?1:.93);F.pied=n}
-function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'&&!F.ent)entreeP1();
+function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1();P1D.prepare()||G4.init()}   
   if(S.bossHp<=2)P1D.prepare(true);   
   F.cam+=V*mAt(F.m,gt)*dt;
   F.off=F.off.filter(o=>{const u=es((gt-o.t0)/o.d);F.cam+=o.amt*(u-o.u);o.u=u;return u<1});

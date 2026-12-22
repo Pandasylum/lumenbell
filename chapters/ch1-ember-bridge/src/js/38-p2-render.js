@@ -31,7 +31,7 @@ function fdRebordAnim(t){
    aplats nets, ni flou ni ombre portée. r : rayon, rot : rotation, hot : veines de braise */
 const qrock=(x,y,r,rot,hot)=>FXN.pierre(ctx,x,y,r,rot,'feu',hot?1:0,2);
 /* traînée d'un rocher brûlant : braises découpées qui s'éteignent derrière lui (remplace les ronds flous) */
-const qrockTrail=(pts,r)=>FXN.sillage(ctx,pts,r*.95);
+const qrockTrail=(pts,r)=>FXN.sillage(ctx,pts,r*.95,reduce?0:Q?Q.time:0);
 function wingAngle(){
   let ang=Math.sin(Q.time*2.3)*.07;
   const a=Q.atk,b=Q.boss;
@@ -373,7 +373,7 @@ function drawHits2(){
       if(d<-.55||d>.55)continue;
       const u=Math.min(1,(d+.55)/.55),v=Math.max(0,d/.55),x=d<0?(Q.bx-110)+(QH[0]+30-(Q.bx-110))*(u*u*.35+u*.65):(QH[0]+30)-(QH[0]-80)*v,
         hh=d<0?150*fdE(u*1.8):150*(1-v*.75),ww=d<0?34*fdE(u*1.8):34*(1-v*.6);
-      fdTornade(ctx,x,gy+4,hh,ww,tt+h.at,d<0?1:1-v*v);
+      fdTornade(ctx,x,gy+4,hh,ww,tt+h.at,d<0?1:1-v*v,true);
       if(!reduce)COLFX.eclats(ctx,x+14,gy+4,(Q.time*2.2)%.5,6,['#ff9a35','#ffe08a'],150,60,gy+8,420);
     }else if(h.k==='rock'){
       if(d<-.45||d>.5)continue;

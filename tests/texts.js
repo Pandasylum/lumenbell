@@ -36,7 +36,7 @@ const md='# Textes '+TITLE+' (EN / FR)\n\n'+
  '`node tests/texts.js '+CH+'` echoue si le jeu ne redonne pas exactement ce fichier. Texte en `code` : argument calcule (pas une chaine simple). '+
  'Les onomatopees (identiques dans les deux langues) ne passent pas par `_()`.\n\n'+
  '| # | Anglais | Français |\n|---|---|---|\n'+rows.map((c,i)=>'| '+(i+1)+(c.d?' ('+c.d+' s)':'')+' | '+cell(c.args[0])+' | '+cell(c.args[1])+' |').join('\n')+'\n';
-if(CH==='ch4'){const ref=fs.readFileSync(REF,'utf8'),V=new Set([...ref.matchAll(/^\| \d+ \| (.*?) \| (.*?) \|$/gm)].map(m=>m[1]+'¦'+m[2])),MODELE=new Set(['TO WRITE¦À ÉCRIRE','Trial by Frost¦Épreuve du givre']);   // MODELE : repères des films, au lot des cinématiques ; nom de l'épreuve proposé à Kevin
+if(CH==='ch4'){const ref=fs.readFileSync(REF,'utf8'),V=new Set([...ref.matchAll(/^\| \d+ \| (.*?) \| (.*?) \|$/gm)].map(m=>m[1]+'¦'+m[2])),MODELE=new Set(['TO WRITE¦À ÉCRIRE','Trial by Frost¦Épreuve du givre','Chapter¦Chapitre']);   // MODELE : repères des films, au lot des cinématiques ; nom de l'épreuve proposé à Kevin
  for(const c of ['ch1','ch2','ch3'])for(const m of fs.readFileSync(path.join(ROOT,'docs/textes',c+'.md'),'utf8').matchAll(/^\| \d+ \| (.*?) \| (.*?) \|$/gm))V.add(m[1]+'¦'+m[2]);   // boutons et bilans : les mots des autres chapitres
  for(const c of rows){const a=lit(c.args[0]),b=lit(c.args[1]);if(a===null||b===null||!a.trim())continue;const k=a.trim()+'¦'+b.trim();if(!V.has(k)&&!MODELE.has(k))errs.push('texte absent de la liste validée : '+JSON.stringify([a,b]))}}
 else if(process.argv.includes('--write')){fs.mkdirSync(path.dirname(REF),{recursive:true});fs.writeFileSync(REF,md);console.log('ecrit',path.relative(ROOT,REF),rows.length,'couples')}

@@ -8,14 +8,14 @@ const say=t=>{el.live.textContent=t};
    SFX : v = volume de base, g = écart minimal (s) entre deux départs du même son ; les bruitages fréquents sont discrets, les cris et le glas pleins.
    SFX_T : durées d'écourtage (s). snd() refuse aussi plus de 4 départs en 0,1 s : jamais d'empilement saturé. */
 const SFX={
-  'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.3,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
+  'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.4,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
   'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},'veilleur-chute':{v:.6,g:1},
-  'chaine':{v:.45,g:.2},'epee':{v:.45,g:.12},'frappe':{v:.4,g:.12},
+  'chaine':{v:.45,g:.2},'epee':{v:.68,g:.12},'frappe':{v:.57,g:.12},
   'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
-  'impact':{v:.4,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
+  'impact':{v:.63,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
   /* gestes du Colosse (21 déc., accordés à l'image) : la chaîne qu'il arme (cliquetis, ~0,7 s = T.windup), la chaîne lancée (sifflement, ~0,5 s = T.strike),
      le marteau levé (montée sourde, alias du fichier 'charge'), les ailes, les débris arrachés, le rocher qui tombe, l'embrasement de la rage */
-  'chaine-arme':{v:.55,g:.2},'chaine-lance':{v:.5,g:.15},'masse-leve':{v:.4,g:.2},'ailes':{v:.6,g:.2},'roche-arrache':{v:.55,g:.3},'chute-bloc':{v:.5,g:.1},'embrasement':{v:.85,g:1},
+  'chaine-arme':{v:.55,g:.2},'chaine-lance':{v:.73,g:.15},'masse-leve':{v:.4,g:.2},'ailes':{v:.6,g:.2},'roche-arrache':{v:.62,g:.3},'chute-bloc':{v:.5,g:.1},'embrasement':{v:.85,g:1},
   'feu-preparation':{v:.65,g:.3},'feu-jet':{v:.65,g:.2},'feu-annonce':{v:.65,g:.2},'orbe':{v:.8,g:.3},'riposte':{v:.5,g:.3},
   'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };

@@ -71,8 +71,8 @@ const HUB_T={
      bell niveau d'une cloche (× HUB_CH[].bell.vol), enter le même à « Entrer » ; breath souffle d'« Entrer » (niveau, retard s) ;
      leave délai avant d'ouvrir le chapitre (s), le temps d'entendre cloche et souffle ; btn niveau du son des boutons ;
      wait attente maxi d'un son pas encore décodé (s) */
-  snd:{mus:{vol:.42},wind:{vol:.13,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
-       bell:.5,enter:.6,breath:{vol:.55,delay:.25},leave:1,btn:.28,wait:1.5},
+  snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
+       bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart sous le titre de la carte (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
@@ -177,7 +177,7 @@ const VFX_T={
   el:{1:'fire',2:'eau',3:'ronce'},                                      // élément par tour (IV givre : avec le C4 ; V, VI : rien ici = pulsation actuelle)
   fire:{base:.6,grow:.4,growIn:8,out:1.6,                              // intensité d'un élément : au repos, gain si rien n'est touché, durée (s) ; retombée à la victoire (s). Flammes, fumée, eau : 09-hub-scene.js
     embers:{n:12,life:2.6,rise:70,spread:26},glow:75,glowSel:105,foot:60},
-  spark:{dur:1.1,first:3,every:5,count:3,lift:60,r:2.6,halo:22,tail:14,bell:.16},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; cloche douce à chaque arrivée
+  spark:{dur:1.1,first:3,every:5,count:3,lift:60,r:2.6,halo:22,tail:14,bell:.7},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; cloche douce à chaque arrivée
   react:{dur:.5,duck:.45,swell:.35},
   card:{in:.22,out:.18},
   enter:{zoom:.9,fade:.4,spark:.7},
