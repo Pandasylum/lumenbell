@@ -221,7 +221,7 @@ function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));co
    Jamais pendant une cinématique (LB.cine, ou LB.feats.busy du chapitre) : la cloche attend la fin. */
 const CSS='.lbfeatw{position:absolute;inset:0;z-index:30;container-type:inline-size;pointer-events:none;overflow:hidden}\n'+
  '.lbfeatw.fix{position:fixed;z-index:40}\n'+
- '#lbFeat{position:absolute;left:50%;top:79.5%;display:flex;align-items:center;gap:.5cqw;padding:.35cqw 1.6cqw .35cqw .6cqw;opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+
+ '#lbFeat{position:absolute;left:50%;top:79.5%;transform:translate(var(--fx,-50%),var(--fy,0));display:flex;align-items:center;gap:.5cqw;padding:.35cqw 1.6cqw .35cqw .6cqw;opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+
  '#lbFeat.grp{--lis:var(--mc);--matter:var(--mm)}\n'+
  '#lbFeat canvas{width:4cqw;height:4.2cqw;display:block;clip-path:none}\n'+
  '#lbFeat b{font:800 clamp(14px,1.55cqw,22px)/1 var(--font-display);letter-spacing:.03em;color:var(--lis)}\n';
@@ -239,7 +239,7 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
   const step=now=>{const t=(now-t0)/1000,tot=NT.in+NT.hold+NT.out;
     if(t<0){tEl.style.opacity=0;tRaf=requestAnimationFrame(step);return}
     const a=t<NT.in?t/NT.in:t<NT.in+NT.hold?1:Math.max(0,1-(t-NT.in-NT.hold)/NT.out),e=1-Math.pow(1-Math.min(1,t/NT.in),3);
-    tEl.style.opacity=a;tEl.style.transform='translate(-50%,'+((1-e)*NT.rise)+'px)';
+    tEl.style.opacity=a;tEl.style.setProperty('--fy',((1-e)*NT.rise)+'px');
     if(!rang){rang=true;sound({rate:MT.snd.rate*NT.snd.rate,vol:MT.snd.vol*NT.snd.vol})}
     const W=NT.swing,swing=t<W.dur+.05;
     if(swing){const ang=t<W.dur?W.amp*Math.sin(t*W.speed)*Math.pow(1-t/W.dur,2):0,r=tCv.getBoundingClientRect(),d=LB.dpr;

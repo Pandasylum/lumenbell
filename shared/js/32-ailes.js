@@ -1,4 +1,4 @@
-/* ---------- LB.ailes : décor élargi jusqu'aux bords de l'écran (paysage sur téléphone) ----------
+/* ---------- LB.ailes : décor élargi jusqu'aux bords de l'écran (paysage sur téléphone, écran large au PC) ----------
    Planche docs/planches/decors-larges.html. L'arène de combat garde ses 960 × 540 unités et sa place (centrée, toute la hauteur, LB.LAND_CSS) ;
    le canvas de l'arène (#c) s'élargit à tout l'écran et le monde est décalé de E unités : les « ailes », de part et d'autre.
    Le décor y est vraiment dessiné : chaque chapitre construit ses calques de décor avec LB.ailes.layer (même dessin, prolongé de X unités de
@@ -6,13 +6,13 @@
    la correspondance se fait ici, sur tout contexte (combat, menu, cinématiques). Sur l'arène, les aplats pleine largeur (teinte, éclair,
    fondu au noir) couvrent aussi les ailes, la vignette est étirée sur tout l'écran ; personnages et sorts débordent librement de l'arène.
    Pour le chapitre rien ne change : getBoundingClientRect et width de #c rendent l'arène (logique, toucher, tailles).
-   Hors paysage bas (ordinateur, portrait) : X = E = 0, les calques ont leur taille d'avant. Pixels bruts sur tout le canvas : LB.ailes.raw(ctx), LB.ailes.rw(c). */
+   En 16:9 et en portrait : X = E = 0, les calques ont leur taille d'avant. Pixels bruts sur tout le canvas : LB.ailes.raw(ctx), LB.ailes.rw(c). */
 LB.AILES_T={max:170,tol:12,vigTol:14,low:520,side:12,padV:7};
 LB.ailes=(()=>{
   const W=960,H=540,T=LB.AILES_T,A={},vigC=new WeakMap();
   /* marge des calques (unités) : celle de cet écran, fixée au chargement (l'APK est verrouillé en paysage) */
-  const land=matchMedia('(max-height:'+T.low+'px) and (orientation:landscape)').matches;
-  {const sw=innerWidth-2*T.side,sh=innerHeight-2*T.padV,aw=Math.min(sw,sh*16/9);A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}
+  const land=LB.pc||matchMedia('(max-height:'+T.low+'px) and (orientation:landscape)').matches;
+  {const Q=LB.pc?LB.ECRAN_T.pc:T,sw=innerWidth-2*Q.side,sh=innerHeight-2*Q.padV,aw=Math.min(sw,sh*16/9);A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}
   const X=A.X;A.XL=-X;A.XR=W+X;
   const P=CanvasRenderingContext2D.prototype,o={dI:P.drawImage,fR:P.fillRect,cR:P.clearRect,sT:P.setTransform,gT:P.getTransform},
     wd=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),gb=Element.prototype.getBoundingClientRect;

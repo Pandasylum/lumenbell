@@ -63,6 +63,9 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Les Frères de givre | The Frost Brethren | — | Novices (pas un nouveau rang), petites lanternes de glace ; phase I du Chapitre IV | `docs/LORE.md` (Chapitre IV) |
 | La Sentinelle | The Sentinel | — | Armure de Veilleur soudée au sol par le gel, heaume vide ; phase II du Chapitre IV. « Cerbère » abandonné | `docs/LORE.md` (Chapitre IV) |
 | Le Grand Blanc | The Great White | — | Titre de la forme II de la phase III du Chapitre IV ; requin de glace et de feuillets, parasite. Le mot « parasite » n'est jamais employé à l'écran | `docs/LORE.md` (Chapitre IV) |
+| L'Argenté | The Silvered | — | Dernier gardien de la tour V, vieux et vivant ; phases I et III du Chapitre V. Jamais appelé « Veilleur » à l'écran : les cartes disent « le vieil homme » | `docs/LORE.md` (Chapitre V) ; `docs/decisions/2026-12-22-lore-c5.md` |
+| Le Désenchaîné | The Unchained | — | Lié de la tour V, géant ; phases II et III du Chapitre V. Remplace « Lié de cendre » (provisoire) | `docs/LORE.md` (Chapitre V) |
+| Cendre-Argent | Silvergrave | — | Titre de la forme II de la phase III du Chapitre V : l'union de L'Argenté et du Désenchaîné | `docs/LORE.md` (Chapitre V) |
 | Les Scellés | The Sealed | — | Nom courant des anciens Veilleurs enchaînés sous les tours. Aucun texte ne formule « les Scellés étaient des Veilleurs » | `docs/LORE.md:50` |
 | Les Liés | The Bound | — | Vrai nom des Scellés ; secret ; textes écrits seulement, à partir du chapitre IV | `docs/LORE.md:42,51` |
 | Les parasites | (jamais définis) | — | Lore seulement ; jamais nommés à l'écran | lore (`docs/LORE.md:52`) |

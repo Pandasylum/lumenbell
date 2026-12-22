@@ -109,10 +109,10 @@ function juger(){const F=S.f,p=S.pl;
 const VUE={saut:1.4,cote:1.4,bloc:1.2,tenir:1.6,lacher:2.6,breche:.6};
 function cible(){const F=S.f;let m=null;for(const q of F.q)if(!q.res&&q.th>gt-.03&&(!m||q.th<m.th)&&(q.lecon||q.th-gt<VUE[q.g]))m=q;
   for(const g of F.gaps)if(!g.saute&&g.th-gt<VUE.breche&&(!m||g.th<m.th))m=Object.assign(g,{g:'breche'});return m}
-function appuieP1(){const F=S.f,p=S.pl;if(F.chute)return;const q=cible(),g=q?q.g:'saut';
+function appuieP1(){const F=S.f,p=S.pl;if(F.chute)return;let q=cible();if(q&&q.lecon&&F.cam+HU<q.u-170)q=null;const g=q?q.g:'saut';   /* mur de la leçon encore loin : un saut ordinaire */
   if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='lacher'){if(q.lecon&&F.cam+HU<q.u-170)return;F.charge={t0:gt,q};F.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
+  if(g==='lacher'){F.charge={t0:gt,q};F.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
   if(!LB.hero.press(p,g==='bloc'||q&&q.k==='souffle'?'block':'dodge',gt))return;
   if(g==='bloc'||q&&q.k==='souffle'){F.garde=gt;return}
   if(g==='breche'&&q.th-gt<=LB.hero.dur('dodge').act+.02){q.saute=true;const B=P1T.breche;glisse(q.u+q.w+B.rive-F.cam-HU-P1T.v*(B.bond+.06),B.bond,gt+.06)}
