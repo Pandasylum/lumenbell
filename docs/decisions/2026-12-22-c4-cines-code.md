@@ -9,4 +9,4 @@ Planche validée par Kevin (22 déc.) : `docs/planches/c4-cines-da.html` (bouton
 5. Couleur du Chapitre V : `LB.CH_COL[5]` = `#c9ced3` (Kevin, 21 déc.), visible aussi au hub sur la carte de la tour V.
 6. Un film revu depuis le menu ferme le menu : sa scène tournait dessous pour rien. Les autres chapitres ont le même défaut (`DEMANDES.md`, lot fluidité).
 7. Mesures, 915 x 412, serveur sans carte graphique : 7 à 35 ms par image (la terrasse du titre est la plus lourde), 17 à 25 Mo de calques, 25 à 160 ms de cuisson par plan, dans le noir. Revu depuis le menu : 26 puis 58 images par seconde, menu fermé. Pas mesuré sur le Redmi.
-8. Texte à signaler, non modifié : outro 4, « Ses Veilleurs l'ont quittée », alors qu'au Chapitre V un dernier gardien, L'Argenté, y vit encore.
+8. Texte de l'outro 4 gardé (Kevin, 22 déc.) : « Ses Veilleurs l'ont quittée » se lit comme une rumeur, voir `2026-12-22-lore-c5.md`, § 7.
