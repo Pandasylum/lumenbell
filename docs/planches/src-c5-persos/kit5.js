@@ -56,7 +56,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   const v=new Path2D('M-10.6 -9H10.600L8.8 12H-8.800Z');if(k>0){const g=c.createRadialGradient(0,2,1,0,1,15);g.addColorStop(0,T('argent',.4+.6*k));g.addColorStop(.5,T('argent',.25+.6*k));g.addColorStop(1,T('argent',.1+.42*k));c.fillStyle=g}else c.fillStyle=T('suie',.06);c.fill(v);
   if(k>0){const t=o.t||0,h=1+.08*Math.sin(t*9)+.05*Math.sin(t*15);for(const [w,z,q] of [[1.2,1,.8],[.6,.6,1]]){c.fillStyle=T('argent',q,k);c.beginPath();c.moveTo(Math.sin(t*5)*z,10-18*h*z);c.quadraticCurveTo(6*w,10-6*z,0,11);c.quadraticCurveTo(-6*w,10-6*z,Math.sin(t*5)*z,10-18*h*z);c.fill()}}
   else{poly(c,[[-9.6,-8],[-4,-8],[-7,10],[-8.2,10]],T('argent',.3,.35));poly(c,[[3,-8],[5,-8],[1,11],[-.5,11]],T('argent',.4,.25))}
-  if(o.fele){brise(c,[[-8,-6],[-2,-1],[-4,4],[3,10]],T('fer',.02),1.6);brise(c,[[-2,-1],[6,-5]],T('fer',.02),1.2)}
+  if(o.fele){brise(c,[[-8,-6],[-2,-1],[-4,4],[3,10]],T('fer',.02),1.1);brise(c,[[-2,-1],[6,-5]],T('fer',.02),.9)}
   const m=(d,w,z)=>{c.strokeStyle=T('fer',z);c.lineWidth=w;c.lineCap='round';c.stroke(new Path2D(d))};m('M-10.6 -9L-8.8 12M10.6 -9L8.8 12',1.9,.2);m('M-4.9 -9L-4.2 12.400M4.9 -9L4.2 12.4',1.2,.3);m('M-10.9 -8L-9 11.6',.8,.85);
   const toit=['M-14 -8.600Q-8.6 -11.6 -6.2 -17.400H6.200Q8.6 -11.6 14 -8.600Q0 -5.6 -14 -8.600Z','M-6.8 -17Q-3 -20.6 -1.6 -26H1.600Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.400Q0 14.4 10.6 11.400L8 16.400Q0 18.8 -8 16.400Z'];
   for(const d of toit){const p=new Path2D(d);c.fillStyle=T('fer',.5);c.fill(p);c.save();c.clip(p);c.fillStyle=T('fer',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('fer',.26);c.fillRect(5,-27,12,46);c.restore()}

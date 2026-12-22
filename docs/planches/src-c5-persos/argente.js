@@ -4,9 +4,9 @@ const AG=(()=>{const {T,piece,etoffe,galon,depot,lanterne,bz,lp,cl,rn,lg,poly,B,
 const Q={},LA=[-72,-184];
 const cape=()=>cale(240,190,100,180,c=>{etoffe(c,[[[-6,-142],[-4,-100],[-14,-46],[-22,-3]],[[14,-146],[26,-100],[26,-46],[30,-1]],[[28,-142],[50,-104],[58,-48],[84,-2]],[[34,-136],[64,-104],[82,-54],[122,-3]]],8,{r:'drap',seed:14,v:u=>.42-.2*u,pt:5,px:3,f:.55,ar:1.4});
   /* ourlet pâli par la cendre, une pièce recousue */c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-36,0,2,[[0,T('cendre',.6,0)],[1,T('cendre',.74,.75)]]);c.fillRect(-60,-40,220,44);poly(c,[[50,-66],[70,-62],[72,-42],[53,-44]],T('drap',.36));c.strokeStyle=T('lin',.4);c.lineWidth=.9;c.setLineDash([3,2.6]);c.beginPath();c.moveTo(50,-66);c.lineTo(70,-62);c.lineTo(72,-42);c.lineTo(53,-44);c.closePath();c.stroke();c.restore();depot(c,-24,124,3,6,16)});
-const corps=()=>cale(160,190,80,180,c=>{c.fillStyle='rgba(6,5,8,.5)';c.beginPath();c.ellipse(4,2,52,4.5,0,0,TAU);c.fill();
+/* tronc 1 : sans jambes ni ombre, pour l'Argenté qui bouge (src-c5-p1) */const corps=tronc=>cale(160,190,80,180,c=>{if(!tronc){c.fillStyle='rgba(6,5,8,.5)';c.beginPath();c.ellipse(4,2,52,4.5,0,0,TAU);c.fill();
   /* bottes et jambes : genoux un peu pliés */
-  const jb=(x,v,o)=>{piece(c,`M${x-9} -66L${x+10} -66Q${x+9} -44 ${x+7} -34L${x-9} -34Q${x-13} -50 ${x-9} -66Z`,[x-13,-66,24,32],v-.04,{...o,r:'drap',w:2.4});piece(c,`M${x-10} -38L${x+8} -38Q${x+9} -18 ${x+8} -2L${x-9} -2Q${x-12} -20 ${x-10} -38Z`,[x-12,-38,21,37],v,{...o,r:'cuir',w:2.4});piece(c,`M${x-9} -7L${x+8} -7L${x+9} 1L${x-23} 1Q${x-21} -5 ${x-9} -7Z`,[x-23,-7,32,9],v,{...o,r:'cuir',w:1.6});piece(c,`M${x-12} -40Q${x-1} -35 ${x+10} -40L${x+10} -32Q${x-1} -27 ${x-12} -32Z`,[x-12,-40,22,13],v+.12,{...o,r:'cuir',w:1.6});galon(c,[[x-11,-17],[x-1,-14],[x+8,-17]],1.3,.42)};jb(-15,.34,{far:1});jb(16,.5,{});
+  const jb=(x,v,o)=>{piece(c,`M${x-9} -66L${x+10} -66Q${x+9} -44 ${x+7} -34L${x-9} -34Q${x-13} -50 ${x-9} -66Z`,[x-13,-66,24,32],v-.04,{...o,r:'drap',w:2.4});piece(c,`M${x-10} -38L${x+8} -38Q${x+9} -18 ${x+8} -2L${x-9} -2Q${x-12} -20 ${x-10} -38Z`,[x-12,-38,21,37],v,{...o,r:'cuir',w:2.4});piece(c,`M${x-9} -7L${x+8} -7L${x+9} 1L${x-23} 1Q${x-21} -5 ${x-9} -7Z`,[x-23,-7,32,9],v,{...o,r:'cuir',w:1.6});piece(c,`M${x-12} -40Q${x-1} -35 ${x+10} -40L${x+10} -32Q${x-1} -27 ${x-12} -32Z`,[x-12,-40,22,13],v+.12,{...o,r:'cuir',w:1.6});galon(c,[[x-11,-17],[x-1,-14],[x+8,-17]],1.3,.42)};jb(-15,.34,{far:1});jb(16,.5,{})}
   /* tunique */
   etoffe(c,[[[-22,-92],[-26,-76],[-29,-62],[-33,-44]],[[-4,-90],[-6,-74],[-6,-56],[-7,-38]],[[14,-90],[18,-74],[20,-56],[24,-38]],[[24,-92],[30,-78],[34,-62],[38,-46]]],7,{r:'drap',seed:24,v:u=>.6-.24*u,pt:5,f:.7,ar:1.2});
   piece(c,'M-24 -138Q-32 -116 -25 -86L25 -86Q32 -112 26 -140Q2 -152 -24 -138Z',[-32,-150,64,64],.5,{r:'drap',w:5});
@@ -75,4 +75,4 @@ function draw(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.7)*.9,L=[LA[0]+Ma
   pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(-.03+.03*Math.sin(t*.7)-.07*DZ.tic(t,11,6,2.6));pose(c,Q.tete);paupiere(c,t);c.restore();c.restore();
   /* la lanterne mouille le visage et le bras : liseré argent, seulement côté lampe */
   c.restore()}
-return{init,draw,assis,couche,LA}})();
+return{init,draw,assis,couche,LA,Q,corps,mant,cape,bras,main,paupiere}})();

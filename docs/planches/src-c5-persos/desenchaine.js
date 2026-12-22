@@ -148,7 +148,7 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   D(q.col,0,b);
   c.save();c.translate(-56+px,-306+Math.sin(t*1.15-.35)*3.2-e*.8);c.rotate((o.dort?-.2:-.04)+.022*Math.sin(t*.8)-.05*tic(t,9.4,5.2,1.5));c.scale(.94,.94);pose(c,q.tete);
   /* regard : deux fentes pâles sous les sourcils de métal */
-  const cg=o.dort?.62*tic(t,9,3,2.6):1-Math.max(0,1-Math.abs((t%5.5)-5)/.1),v=k?1:.9;for(const E of [[[-57,-37],[-42,-30],[-43,-26.5],[-56,-32]],[[-24,-29],[9,-40.5],[8,-36],[-17,-25.5]]]){const my=E.reduce((a,z)=>a+z[1],0)/4,R=E.map(z=>[z[0],my+(z[1]-my)*cg]);c.fillStyle='rgba(201,206,211,'+(k?.5:.28)*(cg<.05?0:1)+')';c.beginPath();R.forEach((z,i)=>i?c.lineTo(z[0]+(i>1?1:0),z[1]+(i>1?3:-3)):c.moveTo(z[0]-3,z[1]-3));c.fill();poly(c,R,T('argent',v))}
+  const cg=o.dort?Math.max(o.oeil||0,.62*tic(t,9,3,2.6)):1-Math.max(0,1-Math.abs((t%5.5)-5)/.1),v=k?1:.9;for(const E of [[[-57,-37],[-42,-30],[-43,-26.5],[-56,-32]],[[-24,-29],[9,-40.5],[8,-36],[-17,-25.5]]]){const my=E.reduce((a,z)=>a+z[1],0)/4,R=E.map(z=>[z[0],my+(z[1]-my)*cg]);c.fillStyle='rgba(201,206,211,'+(k?.5:.28)*(cg<.05?0:1)+')';c.beginPath();R.forEach((z,i)=>i?c.lineTo(z[0]+(i>1?1:0),z[1]+(i>1?3:-3)):c.moveTo(z[0]-3,z[1]-3));c.fill();poly(c,R,T('argent',v))}
   if(k){c.fillStyle='#ffffff';c.fill(P2('M-37 -16L-28 -17L-29.500 19L-36 18Z'))}c.restore();
   /* bras armé : la main est perpendiculaire au manche, le poignet la relie à l'avant-bras */
   const aP=BA-Math.PI,W=[h[0]-Math.cos(aP)*PRISE,h[1]-Math.sin(aP)*PRISE],A1=Math.atan2(W[1]-el[1],W[0]-el[0]),sA=[s[0]+12,s[1]+18],mo=Math.atan2(Math.sin(A1)+Math.sin(aP),Math.cos(A1)+Math.cos(aP)),bout=[W[0]-Math.cos(mo)*5,W[1]-Math.sin(mo)*5];DK=k?.13:.05;
@@ -162,4 +162,4 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;
   /* cendre qui coule des plaques, par filets */for(let i=0;i<4;i++){const g=tic(t,6.2+i*1.3,i*1.9,2.2);if(g<.02)continue;const X=[-138,48,148,-30][i],Y=[-262,-262,-176,-168][i]+b;c.fillStyle=k?T('argent',.86,.7*g):T('cendre',.7,.6*g);for(let j=0;j<9;j++){const w=((t*.9+j/9)%1);c.beginPath();c.arc(X+Math.sin(j*4+t)*2.4-w*5,Y+w*w*70,1.5*(1-w)+.4,0,TAU);c.fill()}}}
   c.restore()}
-return{mainLibre,poignet,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,J,seg,cale,pose,fis,NB}})();
+return{mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,J,seg,cale,pose,fis,NB}})();
