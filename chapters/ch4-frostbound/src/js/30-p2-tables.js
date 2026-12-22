@@ -18,7 +18,7 @@ const P2F={
   O:{b:[['ombre',0],['estoc',1.4],['renvoi',2.6]],c:'orbe'},r:{b:[['estoc',0],['renvoi',1.2]],c:'lance'}};
 /* Les suites par difficulté et par partie, jouées dans l'ordre puis reprises : Facile une figure, Normal et Difficile une ou deux (quatre temps au plus). */
 const P2R={
-  easy:{1:['e','t','o','l'],2:['e','t','o','v']},
+  easy:{1:['e','l','t','o'],2:['t','v','o','e']},
   normal:{1:['e','t','l','o','ev','te'],2:['te','o','l','et','v']},
   hard:{1:['e','l','O','v','tr','er','t'],2:['tr','l','O','v','er','te']}};
 const P2T={
