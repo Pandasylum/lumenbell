@@ -8,7 +8,7 @@ const MUSIC=(()=>{
      fondu entre deux pistes, délai de départ, attente maximale de la bande-son d'une cinématique. Décision : docs/decisions/2026-12-22-c2-musiques.md */
   const MFILE2={4:{n:'musique-menu',P:64},2:{n:'musique-p1',P:38.4},1:{n:'musique-p2',P:34.285714},
     3:[{n:'musique-p3-1',P:30.967742},{n:'musique-p3-2',P:27.042254},{n:'musique-p3-3',P:25.6},{n:'musique-p3-4',P:24}]};
-  const MVOL2={theme:.6,menu:.45,score:.7},MT2={ahead:.6,fade:.25,delay:.08,wait:3000,late:.15};
+  const MVOL2={theme:.6,menu:.45,score:.7},MT2={ahead:.6,fade:.25,fin:.6,delay:.08,wait:3000,late:.15};
   const mfOf=(id,lv)=>{const f=MFILE2[id];return Array.isArray(f)?f[Math.min(lv|0,f.length-1)]:f};
   let ftr=null,flv=0,rise=0,score=null;   /* piste de fichier en cours {g, hs, t, n, f, t0} ; palier de fichier ; dernier palier annoncé par une montée ; bande-son d'une cinématique {h, iv} */
   function fEnd(tr,fade){if(!tr)return;const now=ac.currentTime,g=tr.g.gain;g.cancelScheduledValues(now);g.setTargetAtTime(0,now,Math.max(.005,fade/4));tr.hs.forEach(h=>h.stop(now+fade));setTimeout(()=>{try{tr.g.disconnect()}catch(e){}},fade*1000+400)}
@@ -42,7 +42,7 @@ const MUSIC=(()=>{
   function fadeStop(sec){if(!ac||cur==null){stop();return}clearInterval(timer);timer=null;const keep=cur;if(ftr){fEnd(ftr,sec);ftr=null}setTimeout(()=>{if(cur===keep&&timer===null)stop()},sec*1000+100)}
   function play(id){if(!LB.audio.music){stop();bedStop();return}if(!init())return;stop();bedStop();
     cur=id;if(id===3&&tierSrc)flv=rise=tierSrc()|0;ftr=fStart(mfOf(id,flv),id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick()}
-  return{play,stop,fadeStop,score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},get palier(){return tierSrc?(tierSrc()|0)+1:1},fx,bed,bedStop,setMus(v){if(!v){stop();scoreStop()}},get cur(){return cur},get bedId(){return bedId}};
+  return{play,stop,fadeStop,fin:()=>fadeStop(MT2.fin),score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},get palier(){return tierSrc?(tierSrc()|0)+1:1},fx,bed,bedStop,setMus(v){if(!v){stop();scoreStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
 /* Scènes sonores (comme le C1, 64-music.js) : chaque scène ne décode que ses groupes (clé « groupe » de chapter.json : menu, intro, phase1 = la Voix, phase2 = l'Ancien,
    phase3 = le Phare, palier1 à palier4 = ses musiques, outro ; « commun » toujours gardé) ; la suite est chargée en avance. Une musique décodée pèse 11,5 Mo par minute :
