@@ -11,7 +11,7 @@ ultime:"Ultime, cinq gestes. Il pose sa lanterne et se bat à deux mains, plus l
 relais:"Difficile seulement. L'un arme pendant que l'autre frappe : bloquer, sauter, bloquer, bloquer. Jamais deux coups ensemble.",
 rage2:"Rage 2, Difficile seulement. Il arrache la grande chaîne du mur et la fait tourner : sauter, sauter, bloquer, tenir, bloquer.",
 blessures:"Intact ; après la rage 1, mantelet déchiré et tunique ouverte ; après la rage 2, ou l'ultime sans rage 2, cape en lambeaux et verre fêlé.",
-fin:"Le vieil homme tombe près de sa lanterne. La cendre se lève, le géant ouvre les yeux et s'avance : début de la phase II."};
+fin:"Le vieil homme tombe près de sa lanterne. Le géant ouvre les yeux, sa main perce la dune et s'abat au sol, l'autre reprend la barre. Il pousse, la dune s'écroule, il pose un pied et se déplie : début de la phase II."};
 const E4=(o,...k)=>Object.assign({},o,...k);
 /* ligne au sol, de a à b, un peu brisée */
 const chemin=(a,b,seed)=>{const r=rn(seed),P=[];for(let i=0;i<=12;i++){const u=i/12;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+(i%12?(r()-.5)*7:0)])}return P};
@@ -83,7 +83,7 @@ const brasGeant=(c,B,t)=>{if(!(B.av>0))return;const {E,H}=bras3(B,t);
 /* la dune garde la trace : la crête s'ouvre là où le bras l'a percée, la cendre glisse sur la pente */
 const breche=(c,t,a)=>{const k=ez(S01(t,a,.3));if(k<=0)return;c.save();c.globalAlpha*=k;/* des éboulis clairs sur la pente, aucun trou noir */
   K5.depot(c,612,676,413,13,61);K5.depot(c,664,738,391,11,62);K5.depot(c,586,640,428,9,63);c.restore();for(let i=0;i<14;i++){const u=(t*(.5+.3*H2(i,71))+H2(i,72))%1,x=lp(640,716,H2(i,73));c.fillStyle=T('cendre',.85,.8*k*Math.sin(PI*u)*(1-S01(t,a+2.5,3)*.7));c.fillRect(x-u*34,402-(x-640)*.42+u*u*34,2.6,1.8)}};
-const poussiere=(c,t,t0,n,seed)=>{/* la voûte lâche sa cendre */for(let i=0;i<n;i++){const d=t-t0-H2(i,seed)*.5;if(d>0&&d<2.6)D5.coulee(c,lp(40,930,(i+.5)/n)+30*(H2(i,seed+1)-.5),70,310*Math.min(1,d*1.5),t,i*2,1.6*(1-S01(d,1.5,1.1)))}};
+const poussiere=(c,t,t0,n,seed,sauf)=>{/* la voûte lâche sa cendre */for(let i=0;i<n;i++){const d=t-t0-H2(i,seed)*.5,x=lp(40,930,(i+.5)/n);if(sauf&&x>sauf[0]&&x<sauf[1])continue;if(d>0&&d<2.6)D5.coulee(c,lp(40,930,(i+.5)/n)+30*(H2(i,seed+1)-.5),70,310*Math.min(1,d*1.5),t,i*2,1.6*(1-S01(d,1.5,1.1)))}};
 const nuitDe=(a,b,k)=>t=>k*ez(S01(t,a,.6))*(1-ez(S01(t,b,.9)));
 
 /* ---- 6. rage 1 : le bras du géant ---- */
@@ -142,15 +142,44 @@ const pEntree=()=>{const as={sol:1,dy:47,rot:.16,ec:0,p1:-36,p2:-38,la:2.35,lr:5
  dev(c,t){CD.bouffee(c,X0T,HY+4,t-6.55,44,24,55,{dur:.9})}}};const X0T=560;
 
 /* ---- 11. fin ---- */
-const pFin=()=>{const ch=2.2,le=3.4,g=t=>ez(S01(t,le,2.6));return{id:'fin',g:'Fin',lab:'Le géant se lève',len:10.4,beats:[],sec:[[ch+.42,5],[le,6],[le+1.4,8],[7.3,9]],nuit:t=>.26*ez(S01(t,le-.4,1.4)),bl:()=>2,sansA2:1,
- K:[[0,{...PO.genou,x:692,la:2.5,lr:50,pose2:1}],[1.3,{...PO.genou,x:692,la:2.5,lr:50,pose2:1}],[1.9,{...PO.genou,x:692,rot:.34,dy:40,la:2.0,lr:60,tx:.4,clos:1}],[ch,{rot:.4,dy:42}],[ch+.42,{rot:1.18,dy:54,x:724,tx:.3,la:2.15,lr:40,ba:-4.6,br:44,sans:1},'vif'],[12,{}]],
- decor:t=>({geant:t<le?null:c=>{},oeil:ez(S01(t,2.6,.6))}),
+/* le lever, en huit temps : les yeux, la tête, la main qui perce la dune et s'abat, l'autre main qui prend la barre, il se tasse, il pousse et la dune s'écroule, un pied devant, il se déplie et charge la barre */
+const LEV={yeux:3.0,tete:3.4,perce:4.3,abat:5.15,main:5.3,prend:6.0,tasse:6.4,pousse:7.15,pied:7.6,pose:8.0,tire:8.15,pas2:8.85,droit:9.15,fin:9.8};
+/* fondu d'un dessin entier : posé d'un bloc, jamais pièce par pièce (sinon on voit au travers) */
+let grp=null;const fondu=(c,k,f)=>{if(k<=0)return;if(k>=1)return f(c);const v=c.canvas;if(!grp)grp=document.createElement('canvas');if(grp.width!==v.width||grp.height!==v.height){grp.width=v.width;grp.height=v.height}const g=grp.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,v.width,v.height);g.setTransform(c.getTransform());f(g);c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=k;c.drawImage(grp,0,0);c.restore()};
+let tas=null;const TAS=()=>tas||(tas=DZ.cale(130,60,65,46,c=>D5.dune(c,[[-52,-1],[-34,-9],[-14,-21],[4,-25],[20,-17],[38,-7],[54,-1]],2,.5,77),1.9));
+const pFin=()=>{const ch=2.2,V=LEV,s0=.86,dort={hx:826.6,hy:402,s:s0,rot:0,bas:0,tx:0,ty:0,tr:-.2,ax:0,ay:0,ar:0,bx:0,by:0,br:0,fx:690,fy:480,fam:4.51,ff:.6,fe:.3,f1:121,f2:137,fs:-1,nx:806,ny:414,nam:3.34,nf:.5,prise:0,mi:1,n1:100,n2:100,ns:-1,ba:.2,qx:972,qy:392,p1x:756,p1y:436,p2x:909,p2y:436,oeil:0,eff:0};
+  /* chaque partie a sa piste : elles ne partent ni n'arrivent ensemble */
+  const pi=(o,K)=>piste([[V.yeux,o],...K]),pick=(...n)=>Object.fromEntries(n.map(k=>[k,dort[k]])),L=[
+    pi(pick('oeil'),[[3.15,{oeil:.55}],[3.32,{oeil:.12}],[3.55,{oeil:1}],[20,{}]]),
+    /* bassin */pi(pick('hx','hy','s','bas'),[[V.abat,{}],[V.abat+.3,{hx:820,hy:398}],[V.prend,{hx:822,hy:399}],[V.tasse,{hx:826,hy:413,bas:.2}],[V.pousse,{hx:800,hy:346,s:.89,bas:.1}],[V.pousse+.35,{hy:354,bas:.25}],[V.pose,{hx:762,hy:340,s:.91,bas:.35}],[V.pose+.22,{hy:349,bas:.45}],[V.droit,{hx:712,hy:289,s:.95,bas:0}],[V.fin,{hx:709.5,hy:296.6}],[20,{}]]),
+    /* buste */pi(pick('rot'),[[V.tete+.5,{rot:.03}],[V.perce+.3,{rot:.05}],[V.abat+.06,{rot:-.1}],[V.prend,{rot:-.05}],[V.tasse,{rot:-.13}],[V.pousse,{rot:-.27}],[V.pousse+.35,{rot:-.22}],[V.pose+.1,{rot:-.31}],[V.droit+.05,{rot:.09}],[V.fin,{rot:0}],[20,{}]]),
+    /* tête, en retard sur le buste */pi(pick('tx','ty','tr'),[[V.tete,{}],[V.tete+.3,{tr:-.3,ty:5}],[V.tete+.85,{tr:.08,ty:-15,tx:-7}],[V.perce+.35,{tr:-.06,ty:-9}],[V.abat+.14,{tr:-.3,ty:5,tx:-6}],[V.prend,{tr:-.08,ty:-6}],[V.tasse+.05,{tr:-.36,ty:9}],[V.pousse,{tr:-.42,ty:4}],[V.pousse+.4,{tr:-.1,ty:-7}],[V.pose+.12,{tr:-.34,ty:6}],[V.droit+.12,{tr:.2,ty:-16,tx:8}],[V.droit+.5,{tr:.12,ty:-9}],[V.fin+.3,{tr:-.04,ty:0,tx:0}],[20,{}]]),
+    /* épaules : l'une après l'autre */pi(pick('ax','ay','ar','bx','by','br'),[[V.perce,{}],[V.perce+.42,{ax:-6,ay:-16,ar:.12}],[V.abat,{ax:-28,ay:8,ar:-.16},'vif'],[V.main+.35,{ax:-18,ay:-4,by:-12,br:.1}],[V.prend,{bx:14,by:-2,br:.14}],[V.tasse,{ax:-16,ay:10,bx:10,by:12}],[V.pousse,{ax:-10,ay:-20,ar:.14,bx:8,by:-20,br:-.08}],[V.pousse+.35,{ay:-10,by:-12}],[V.pose+.1,{ax:-14,ay:-8,by:-16}],[V.droit,{ax:-7,ay:7,ar:-.1,bx:9,by:-9,br:.12}],[V.fin,{ax:0,ay:0,ar:0,bx:0,by:0,br:0}],[20,{}]]),
+    /* main lointaine : elle perce, se dresse, s'abat, porte le poids, puis lâche le sol */pi(pick('fx','fy','fam','ff','fe','f1','f2','fs'),[[V.perce,{}],[V.perce+.42,{fx:664,fy:206,ff:.1,fe:1},'out'],[V.abat-.2,{fx:650,fy:194,fam:4.2}],[V.abat,{fx:588,fy:431,fam:PI-.04,ff:.06,fe:1,fs:1},'vif'],[V.tasse,{}],[V.pousse,{fx:586,fy:432,ff:.3}],[V.tire+.05,{fx:586,fy:432}],[V.tire+.5,{fx:548,fy:398,fam:2.5,ff:.75,fe:.2,f1:100,f2:96}],[V.droit+.1,{fx:512,fy:326,fam:2.05,ff:.45,fe:.6,f1:86.4,f2:76}],[V.fin+.15,{fx:525.2,fy:321.3,fam:2.02,ff:.72,fe:.25,f1:86.4,f2:73.2}],[20,{}]]),
+    /* main proche : elle sort de la cendre et prend la barre */pi(pick('nx','ny','nam','nf','prise','mi','n1','n2','ns'),[[V.main,{}],[V.main+.35,{nx:884,ny:352,nam:4.7,nf:.1,ns:-.2}],[V.prend-.1,{nx:944,ny:336,nam:6.3,nf:.05,ns:1}],[V.prend,{prise:1}],[V.tire+.1,{}],[V.tire+.6,{mi:0}],[V.droit,{n1:88,n2:64,ns:-.6}],[V.fin,{n1:81.2,n2:52,ns:-1}],[20,{}]]),
+    /* barre : béquille, puis arrachée et chargée sur l'épaule */pi(pick('ba','qx','qy'),[[V.prend,{}],[V.tasse,{ba:.25,qy:397}],[V.pousse,{ba:.13,qy:411}],[V.pose,{qy:424}],[V.tire-.05,{ba:.19}],[V.tire+.18,{ba:.3,qx:962,qy:350}],[V.tire+.6,{ba:.98,qx:846,qy:316}],[V.droit+.12,{ba:.52,qx:742,qy:294}],[V.fin,{ba:.6,qx:733.2,qy:310.9}],[20,{}]]),
+    /* pieds */pi(pick('p1x','p1y','p2x','p2y'),[[V.pied,{}],[V.pied+.22,{p1x:690,p1y:404}],[V.pose,{p1x:631.6,p1y:460},'vif'],[V.pas2-.42,{}],[V.pas2-.2,{p2x:850,p2y:424}],[V.pas2,{p2x:800.7,p2y:460},'vif'],[20,{}]]),
+    pi(pick('eff'),[[V.prend,{}],[V.tasse,{eff:.4}],[V.pousse-.15,{eff:1}],[V.pousse+.3,{eff:.15}],[V.pose+.2,{eff:.7}],[V.droit,{eff:0}],[20,{}]])];
+  const P=t=>{const o=Object.assign({},dort,...L.map(f=>f(t))),e=o.eff*1.3;o.hx+=Math.sin(t*41)*e;o.hy+=Math.sin(t*53)*e*.7;o.tr+=Math.sin(t*47)*.012*o.eff;return o},dev=t=>t>=V.pied+.16,DUNE=piste([[0,{k:1}],[V.tasse+.1,{k:1}],[V.pousse,{k:.7}],[V.pied,{k:.6}],[V.pose+.1,{k:.26}],[V.droit,{k:.2}],[20,{}]]);
+  /* la cendre qui le quitte : filets sous les épaulières et la capuche, plus forts quand il bouge */
+  const ruisselle=(c,t,G)=>{for(const [f,dx,a,b,w] of [['ep2',-44,3.6,9.6,2.2],['ep2',18,4.4,10.4,1.6],['ep',34,5.6,8.9,1.5],['ep',-26,6.4,9.4,1.3],['tete',26,3.45,8.6,1.6],['coude',4,5.3,9.2,1.4]]){const k=ez(S01(t,a,.25))*(1-ez(S01(t,b-1.2,1.2)));if(k<=0)continue;const p=G[f],y=p[1]+(f==='tete'?60:f==='coude'?14:52);D5.coulee(c,p[0]+dx,y,Math.max(20,(HY-10-y)*Math.min(1,(t-a)*2)),t,dx,w*k)}};
+  return{LV:P,id:'fin',g:'Fin',lab:'Le géant se lève',len:13.2,beats:[],sec:[[ch+.42,5],[V.perce+.05,4],[V.abat,11],[V.prend,3],[V.tasse+.2,5],[V.pousse-.2,8],[V.pose,12],[V.tire+.1,5],[V.pas2,10]],nuit:t=>.26*ez(S01(t,V.yeux,1.4)),bl:()=>2,sansA2:1,
+ K:[[0,{...PO.genou,x:692,la:2.5,lr:50,pose2:1}],[1.3,{...PO.genou,x:692,la:2.5,lr:50,pose2:1}],[1.9,{...PO.genou,x:692,rot:.34,dy:40,la:2.0,lr:60,tx:.4,clos:1}],[ch,{rot:.4,dy:42}],[ch+.42,{rot:1.18,dy:54,x:724,tx:.3,la:2.15,lr:40,ba:-4.6,br:44,sans:1},'vif'],[16,{}]],
+ decor(t){if(t<V.yeux)return{};const p=P(t),G=DV.geo(p,t);return{barre:0,dune:t<V.main+.04?null:DUNE(t).k,geant:c=>{if(t<V.prend+.4)DV.barre(c,p,t,G);if(dev(t))return;c.save();c.beginPath();c.rect(300,-60,860,498);c.clip();DV.corps(c,p,t,G,0);c.restore();if(t<V.abat-.1)DV.bras(c,p,t,G,1,0)}}},
  mil(c,t){lampe(c,t,1,lp(.62,.12,S01(t,1.5,4)))},
- dos(c,t,X){if(t>=le){const k=g(t);c.save();c.beginPath();c.rect(300,-60,860,lp(452,560,k));c.clip();DZ.draw(c,lp(S1.GP[0]+18,700,ez(S01(t,le+1.6,2.6))),lp(S1.GP[1]+146,HY+8,k),t,{s:lp(.86,.95,k)});c.restore();for(let i=0;i<5;i++)CD.bouffee(c,640+i*75,HY+10,t-le-i*.16-(i%2)*.5,150,lp(40,74,H2(i,3)),110+i,{dur:2.2,n:20})}},
- dev(c,t){poussiere(c,t,le,8,3);poussiere(c,t,7.3,7,6);CD.bouffee(c,640,HY+8,t-7.3,130,60,120,{dur:1.4,n:22});/* la cendre se lève */if(t>le-.6){const G=[];for(let i=0;i<120;i++){const d=(t-le+.6)*(.5+.5*H2(i,1))-H2(i,2)*1.6;if(d<0)continue;const u=(d*.34)%1;G.push([lp(300,1060,H2(i,3))+Math.sin(d*2+i)*16,HY+6-u*430,(1.4+3*H2(i,5))*Math.sin(PI*Math.min(1,u*1.1)),i+d*4])}CD.grains(c,G,.8,.85)}}}};
+ dos(c,t,X){if(t<V.yeux)return;const p=P(t),G=DV.geo(p,t);
+  if(t>V.abat-.05&&t<V.tire+.3){c.fillStyle='rgba(5,5,9,.42)';c.beginPath();c.ellipse(p.fx-20,HY+2,62,7,0,0,TAU);c.fill()}
+  /* il sort du faisceau et passe devant la dune en fondu */fondu(c,ez(S01(t,V.pied-.24,.4)),g=>DV.corps(g,p,t,G,1));/* dès qu'il la tient, la barre passe devant la dune : la cendre glisse le long du fer, un petit tas garde son pied */
+  if(t>=V.prend-.05){const k=ez(S01(t,V.prend-.05,.4));c.save();if(k<1){c.beginPath();c.rect(400,-80,760,80+lp(330,404,k));c.clip()}DV.barre(c,p,t,G);c.restore();const f=k*(1-ez(S01(t,V.tire,.35)));if(f>0){c.save();c.translate(Math.min(p.qx,975),lp(412,440,S01(t,V.tasse,V.pose-V.tasse)));c.scale(1,f);DZ.pose(c,TAS());c.restore()}}
+  DV.bras(c,p,t,G,t>=V.abat-.1,0,0);/* le bras proche sort de la cendre */fondu(c,ez(S01(t,V.main-.2,.24)),g=>DV.bras(g,p,t,G,0,1,!dev(t)));ruisselle(c,t,G);
+  const B=(x,y,a,l,h,s,o)=>CD.bouffee(c,x,y,t-a,l,h,s,o||{});
+  B(676,388,V.perce+.06,84,84,111,{dur:1.6,n:26});B(572,HY+6,V.abat,120,64,112,{dur:1.4,n:26,vx:-30});B(850,424,V.main-.3,120,70,113,{dur:1.4,n:28});B(974,404,V.prend-.05,46,30,115,{dur:.9,n:14});B(972,398,V.tire+.02,70,60,114,{dur:1.3});
+  /* la dune cède : la masse roule vers l'avant */for(let i=0;i<6;i++)B(650+i*62,HY-4-(i%2)*10,V.tasse+.25+i*.13+(i%2)*.4,112,lp(38,62,H2(i,3)),120+i,{dur:1.5,n:18,vx:-26+i*8});
+  B(632,HY+10,V.pose,120,40,131,{dur:1.2,n:20});B(800,HY+10,V.pas2,120,40,132,{dur:1.2,n:20})},
+ dev(c,t){for(const [a,n,s] of [[V.abat,6,3],[V.pousse-.2,8,4],[V.pose,7,6]])poussiere(c,t,a,n,s,[540,900]);/* la cendre se lève */const a=V.tasse;if(t>a){const G=[];for(let i=0;i<120;i++){const d=(t-a)*(.5+.5*H2(i,1))-H2(i,2)*1.6;if(d<0)continue;const u=(d*.34)%1;G.push([lp(300,1060,H2(i,3))+Math.sin(d*2+i)*16,HY+6-u*430,(1.4+3*H2(i,5))*Math.sin(PI*Math.min(1,u*1.1)),i+d*4])}CD.grains(c,G,.8,.85)}}}};
 
 /* ---- 12. blessures ---- */
 const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),t+3+i*.7,{}))}});
 
 const PLANS=[pEntree,pBaton,pChaine,pVague,pRass,pManque,pRage1,pUltime,pRelais,pRage2,pBless,pFin];
-return{init(){DZ.init();AG.init();AV.init();S1.init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}};
+return{init(){DZ.init();AG.init();AV.init();DV.init();S1.init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}};
