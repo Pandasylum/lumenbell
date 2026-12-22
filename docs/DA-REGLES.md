@@ -18,6 +18,16 @@ Chaque point se contrôle en lisant le code ou en regardant une capture à côt�
 9. **Sorts et contres** (même style que le C1) : formes nettes en aplats découpés (flamme, éclat, lame, anneau), tons du chapitre, liseré clair ; lisibles sur le décor ; pas de boule de lumière floue qui remplace la forme. Le contre répond à l'attaque, dans la forme et le ton du sort.
 10. **Valeurs de jeu intactes** : un correctif visuel ne touche ni timing ni PV ni fenêtre (`AGENTS.md`, règle 7).
 
+Règles venues des retours de Kevin (21 et 22 déc. 2026) :
+
+11. **Demi-tour en volume** : un personnage qui se retourne passe par des poses intermédiaires dessinées (2.5D à la main). Jamais à plat (largeur écrasée ou miroir d'un coup), jamais de modèle 3D.
+12. **Tenir puis relâcher** : le vortex commun (`LB.vortex`, `shared/js/39-vortex.js`), à la teinte du chapitre. La boule grossit avec ce qu'elle absorbe, jamais d'un coup.
+13. **Lisibilité d'un sort** : pas de contour noir, blanc ou épais, pas de couleur claire ni de traînée colorée ajoutée sur l'objet. On le lit par sa matière et ce qu'il dérange (eau, fumée, poussière, feuilles), dans la palette du fond ; il apparaît progressivement, sans découpe brusque ; un éclat reste un éclat. Jamais enlaidir le boss ou le fond pour détacher un sort.
+14. **Geste et projectile** : jamais de geste de lancer sans projectile.
+15. **Palette d'un boss** : accordée à son fond (même lumière, ombres teintées), sans s'y fondre ni perdre ses couleurs propres ; matière peinte.
+16. **Boss blessé** : il paraît blessé après chaque rage.
+17. **Menus** : le boss est dans l'ombre, à moitié caché, peu reconnaissable.
+
 ## Références validées par Kevin
 En cas de doute entre ces critères et ces rendus, ces rendus gagnent : ceux de la liste ci-dessous. Les critères décrivent le C1 ; l'œil de Kevin tranche.
 
@@ -46,8 +56,21 @@ Références en vigueur depuis la refonte (planches validées, `docs/planches/`)
 
 `tests/squelette.js` mesure chaque chapitre livré, en téléphone paysage : pièces communes utilisées et non recopiées, clarté, couleurs criardes, tons chauds, légendes, poids, sons. Il remplace la comparaison à la main avec le Chapitre I pour ce qui se mesure ; écarts connus dans `tests/squelette-ecarts.json`, détail dans `docs/decisions/2026-12-22-squelette.md`.
 
+### Ce qui est contrôlé, ce qui reste à l'œil
+| Règle | Contrôle | Effet |
+|---|---|---|
+| Halos (4, 9) | `da-static.js` | bloque |
+| Pièces communes, rien de recopié, calques cuits (8), poids | `squelette.js` | bloque |
+| Clarté, couleurs criardes, tons chauds, mesurés sur l'image (4, 5) | `squelette.js chN` | bloque |
+| Relâcher sans vortex commun, vortex redessiné (12) | `squelette.js statique` | bloque |
+| Trait noir ou blanc dans un fichier de sorts (3, 13) | `squelette.js statique` | avis |
+| Largeur multipliée par un cosinus (11) | `squelette.js statique` | avis, ne voit que ce cas |
+| Ressemblance à la planche, matière, pinceau, plans, teinte du chapitre, contre qui répond au sort, lisibilité, demi-tours, 14 à 17 | l'œil, à côté du C1 | |
+
+Un chapitre neuf n'a aucun écart connu : tout ce qui bloque vaut pour lui dès sa création.
+
 ## Check-list de fin de session (tout graphique)
-Planche validée citée ? Critères 1 à 9 relus sur ce qui a changé ? Plafonds abaissés si du code a été retiré ? Sinon, ne pas écrire « conforme ».
+Planche validée citée ? Critères 1 à 9 et 11 à 17 relus sur ce qui a changé ? Plafonds abaissés si du code a été retiré ? Sinon, ne pas écrire « conforme ».
 
 ## Alignement commun (hors rendu)
 Placements, échelles, sol, HUD : `docs/PRINCIPES.md`, « Cohérence ». Écarts connus et validés : `docs/decisions/2026-12-08-audit-coherence-chapitres.md`.

@@ -42,6 +42,10 @@
    "phase3 calques": 46,
    "phase3 mpx": 3.2,
    "phase3 traces": 1462
+  },
+  "avis": {
+   "contour 39-voix-sorts.js": 2,
+   "contour 52-fx.js": 2
   }
  },
  "ch3": {
@@ -80,6 +84,9 @@
    "outro calques": 24,
    "outro mpx": 5.9,
    "phase1 traces": 1085
+  },
+  "avis": {
+   "contour 26-p1-sorts.js": 1
   }
  },
  "sons": {

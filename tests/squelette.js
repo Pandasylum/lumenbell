@@ -6,6 +6,7 @@
 //   … --update                            -> réécrit les écarts connus de ce qui vient d'être mesuré (tests/squelette-ecarts.json) ; en relever un = une décision
 // Un écart déjà présent est noté dans squelette-ecarts.json et ne bloque pas. Échec : un écart nouveau, ou un écart connu qui grossit ; dans les deux cas, de plus de MARGE pour une mesure.
 // Le contrôle ne juge ni la beauté ni la ressemblance à la planche : l'œil et docs/DA-REGLES.md restent la preuve. Les halos ont leur cliquet : da-static.js.
+// Les avis (contour d'un sort, demi-tour à plat) ne font jamais échouer : ils disent où regarder.
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..'),BASE=path.join(__dirname,'squelette-ecarts.json'),MARGE=1.15;
 
@@ -25,6 +26,23 @@ const LIMITES={
 /* sons (fichiers) : secondes et dB. Ambiances et musiques : seulement la forme, jamais la durée ni le volume (musiques en refonte) */
 const SON={duree:5,tete:.06,queue:.45,fort:-6,faible:-33};
 
+/* DA lisible dans le code (docs/DA-REGLES.md). Gestes « tenir puis relâcher » : le vortex commun est alors exigé (bloquant).
+   AVIS (jamais bloquants, le code ne sait pas si le trait entoure vraiment le sort ni si le volume est faux : à regarder à l'œil). Fichiers de sorts seulement pour le contour : décors et corps ont leurs ombres. */
+const RELACHER=/\bg:\s*['"](?:rel|lacher)['"]/;
+const SORTS=/(sorts|contres|spells|fx)\b/,TRAIT=2;   // largeur d'un trait noir ou blanc à partir de laquelle il se voit comme un contour
+const teinte=t=>{let c,m;if(m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t)){const h=m[1].length===3?m[1].replace(/./g,'$&$&'):m[1];c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+  else if(m=/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(t))c=[+m[1],+m[2],+m[3]];else if(t==='white'||t==='black')c=t==='white'?[255,255,255]:[0,0,0];
+  return !c?null:Math.max(...c)<=30?'noir':Math.min(...c)>=235?'blanc':null};
+function avisDA(src){const A={};
+  for(const {f,s} of src){const contour=[],plat=[];
+    s.split('\n').forEach((l,i)=>{if(SORTS.test(f))for(const m of l.matchAll(/strokeStyle\s*=\s*(['"`])([^'"`]*)\1/g)){const k=teinte(m[2]),autour=l.slice(Math.max(0,m.index-30),m.index+90),w=/lineWidth\s*=\s*([\d.]+)/.exec(autour);
+        if(k&&w&&+w[1]>=TRAIT&&!/strokeText/.test(autour))contour.push(i+1)}
+      if(/\.scale\(\s*(?:-?[\w.]+\s*\*\s*)?Math\.(?:cos|sin)\(/.test(l))plat.push(i+1)});
+    const dit=(k,L,m)=>{if(L.length)A[k+' '+f]={v:L.length,m:m+` (ligne ${L.join(', ')})`,f,l:L[0]}};
+    dit('contour',contour,'trait noir ou blanc dans un fichier de sorts : DA-REGLES 9, un sort se lit par sa matière, pas par un contour');
+    dit('demi-tour',plat,'largeur multipliée par un cosinus : le personnage s\'aplatit en se retournant, DA-REGLES 11 (poses intermédiaires en volume)')}
+  return A}
+
 /* ---------- sans navigateur ---------- */
 const lis=f=>fs.readFileSync(f,'utf8');
 const nu=s=>s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/(^|[\s;{}])\/\/[^\n]*/g,'$1');   // sans commentaires
@@ -36,6 +54,8 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const f of FICHIERS)if(!fs.existsSync(path.join(dir,f)))dit('fichier '+f,1,'absent');
   if(!/^@shared$/m.test(lis(path.join(dir,'src/parts.txt'))))dit('@shared',1,'le commun de la série n\'est pas assemblé');
   for(const {f} of src){const m=/^(\d\d)-(p[123]|cine)\b/.exec(f);if(m&&(+m[1]<BANDES[m[2]][0]||+m[1]>BANDES[m[2]][1]))dit('bande '+f,1,'numéro hors de sa bande (docs/RECETTES.md)')}
+  const tient=src.find(x=>RELACHER.test(x.s));
+  if(tient&&!/LB\.vortex\b/.test(tout))dit('relâcher sans vortex '+tient.f,1,'geste « tenir puis relâcher » sans LB.vortex (shared/js/39-vortex.js) : DA-REGLES 12');
   for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.'+k+'\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
   /* recopié : même ligne longue que dans shared/, ou trois lignes d'un chapitre précédent */
   const refs=[['shared',lignes(COMMUN)],...autres.filter(a=>path.basename(a)<nom).map(a=>[path.basename(a).slice(0,3),lignes(js(path.join(a,'src/js')))])];
@@ -51,7 +71,7 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   const S=JSON.parse(lis(path.join(dir,'chapter.json'))).sounds||{},cites=tout+COMMUN.map(x=>x.s).join('\n'),grp=n=>typeof S[n]==='string'?S[n]:S[n].groupe;
   for(const n of Object.keys(S)){if(!/^musique-/.test(n)&&!new RegExp('[\'"`]'+n+'[\'"`]').test(cites))dit('son muet '+n,1,'listé, jamais joué')}
   for(const g of SCENES_SON)if(!Object.keys(S).some(n=>/^musique-/.test(n)&&(grp(n)===g||g==='phase3'&&grp(n)==='palier1')))dit('musique '+g,1,'aucune musique pour cette scène');   // phase III : musiques par palier (LB.audio.paliers)
-  return{nom:nom.slice(0,3),E}}
+  return{nom:nom.slice(0,3),dir:nom,E,A:avisDA(src)}}
 function rangement(){const E={},dit=(k,v,m)=>{E[k]={v,m}},D=path.join(ROOT,'shared/sounds'),pris=new Set(),par={};
   for(const c of chapitres())for(const [n,v] of Object.entries(JSON.parse(lis(path.join(c,'chapter.json'))).sounds||{}))pris.add(typeof v==='string'?n:v.fichier||n);
   for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.mp3')).sort()){const n=f.slice(0,-4),h=require('crypto').createHash('sha1').update(fs.readFileSync(path.join(D,f))).digest('hex');
@@ -73,6 +93,12 @@ function jugeSons(R){const E={},dit=(k,v,m)=>{E[k]={v:+v.toFixed(2),m}};
   return E}
 
 /* ---------- comparaison aux écarts connus ---------- */
+/* avis : affichés (annotation sur la PR en CI), jamais d'échec ; --update les range comme les écarts, pour que seuls les nouveaux ressortent */
+function regarde(zone,dir,A,o={}){const B=connus(),b=(B[zone]||{}).avis||{},neufs=Object.entries(A).filter(([k,a])=>o.zero||!(a.v<=b[k]));
+  for(const [k,a] of neufs){console.log(`${zone} : à regarder (ne bloque pas) · ${k} : ${a.m}`);if(process.env.CI&&dir)console.log(`::warning file=chapters/${dir}/src/js/${a.f},line=${a.l}::${a.m}`)}
+  if(process.argv.includes('--update')&&!o.zero){const n=Object.fromEntries(Object.entries(A).map(([k,a])=>[k,a.v]).sort());if(Object.keys(n).length)(B[zone]=B[zone]||{}).avis=n;else if(B[zone])delete B[zone].avis;fs.writeFileSync(BASE,JSON.stringify(Object.fromEntries(Object.entries(B).sort()),null,1)+'\n')}
+  if(o.detail)for(const [k,a] of Object.entries(A))console.log('    avis',k,':',a.m);
+  console.log(`${zone} · avis DA : ${Object.keys(A).length}, dont ${neufs.length} nouveau(x)`)}
 const connus=()=>fs.existsSync(BASE)?JSON.parse(lis(BASE)):{};
 /* zone = ch1…, sons ; partie = code | jeu ; seules = scènes mesurées (les autres ne sont pas jugées) */
 function compare(zone,partie,E,o={}){const B=connus(),b=((B[zone]||{})[partie])||{},errs=[],baisse=[],dans=k=>!o.seules||!o.seules.length||o.seules.includes(k.split(' ')[0]);
@@ -92,12 +118,12 @@ const tableau=R=>{for(const [k,r] of Object.entries(R))console.log('  ',k.padEnd
 
 module.exports={statique,chapitres,PIECES};
 if(require.main===module)(async()=>{const [quoi,...reste]=process.argv.slice(2).filter(a=>!a.startsWith('--')),detail=process.argv.includes('--detail');let errs=[];
-  if(quoi==='statique'){const C=chapitres();for(const d of C){const {nom,E}=statique(d,C);errs.push(...compare(nom,'code',E,{detail}))}errs.push(...compare('sons','rangement',rangement(),{detail}))}
+  if(quoi==='statique'){const C=chapitres();for(const d of C){const {nom,dir,E,A}=statique(d,C);errs.push(...compare(nom,'code',E,{detail}));regarde(nom,dir,A,{detail})}errs.push(...compare('sons','rangement',rangement(),{detail}))}
   else if(quoi==='sons'||/^ch\d$/.test(quoi)||quoi==='modele'){const b=await require('./launch')(),P=require('./squelette-page');
     if(quoi==='sons')errs.push(...compare('sons','fichiers',jugeSons(await P.sons(b,fs.readdirSync(path.join(ROOT,'shared/sounds')).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)).sort())),{detail}));
     else{let html=path.join(ROOT,'site',quoi,'index.html'),id=quoi;
       if(quoi==='modele'){const d=path.join(ROOT,'build/out/modele');require('child_process').execFileSync('python3',[path.join(ROOT,'tools/nouveau_chapitre.py'),'ch9-modele','Modele','--essai'],{stdio:'inherit'});
-        errs.push(...compare('modele','code',statique(path.join(d,'ch9-modele'),chapitres(),{essai:true}).E,{zero:true,detail:true}));html=path.join(d,'page/index.html');id='ch9'}
+        const s=statique(path.join(d,'ch9-modele'),chapitres(),{essai:true});errs.push(...compare('modele','code',s.E,{zero:true,detail:true}));regarde('modele',null,s.A,{zero:true});html=path.join(d,'page/index.html');id='ch9'}
       const {R,errs:e}=await P.mesure(b,html,id,reste);tableau(R);errs.push(...e.map(x=>quoi+' : '+x),...compare(quoi,'jeu',juge(R),{seules:reste,detail,zero:quoi==='modele'}))}
     await b.close()}
   else{console.log("voir l'en-tête de tests/squelette.js");process.exitCode=2;return}
