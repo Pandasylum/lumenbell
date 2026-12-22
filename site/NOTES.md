@@ -12,3 +12,6 @@
 
 ## 21 déc. 2026 · Hub refait
 Dessin sorti de `10-hub.js` vers `src/js/09-hub-scene.js`. Le fil suit la courbe des nouvelles tours. Décision `docs/decisions/2026-12-21-hub-menus.md`.
+
+## 22 déc. 2026 · Musique du hub
+`src/sounds/musique.mp3` : vrais instruments, boucle de 58,18 s (deux tours), mono 64 kb/s ; table `HUB_T.snd` inchangée. Décision `docs/decisions/2026-12-21-c4-musiques.md`.

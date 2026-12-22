@@ -1,5 +1,5 @@
-# Musiques du Chapitre IV (Earshot)
-Earshot 7a7f7c5 (MIT), seed 3, comme ch2/ch3 (`eslib.py`, `mus.py` dans tools/son/ ; chemins /opt/es/work).
-- Thème « Givre » : Mi mineur, 3/4, Mi m · Do · La m · Si, 8 mesures (6 croches). `mus4.py` = thème seul.
-- `mus4b.py` : menu, intro, outro, et l'échelle cumulative de combat : P1, P2a, P2b, P3 Scribe, P3 Grand Blanc, puis après rage 1 et 2 du Grand Blanc (couches qui restent). Croche par niveau `PL` : 0,40 → 0,28 s (75 à 107 noires/min).
-- `jeu4.py` : P2 et P3 (écriture propre à chaque niveau, remplace ceux de mus4b).  : mp3 de jeu dans `jeu/` (`musique-c4-*.mp3`), non branchés : à déplacer dans shared/sounds au code du C4.
+# Musiques du Chapitre IV
+`jeu/` : mp3 prêts pour le jeu (mono 48 kHz, 64 kb/s), à déplacer dans `shared/sounds/` au code du C4. Non branchés.
+Décision : `docs/decisions/2026-12-21-c4-musiques.md`. Scripts : `/mnt/project-files/son/theme-hub-c4/src/` (hors dépôt).
+- Boucles : `menu`, `p1`, `p2a`, `p2b`, `p3-scribe`, `p3-gb1`, `p3-ultime1`, `p3-gb2`, `p3-gb2-rage1`, `p3-gb2-rage2`, `p3-ultime2`.
+- Jouées une fois : `intro`, `p3-lune` (le Grand Blanc 2 part à 13,2 s, la fin du fichier passe dessous), `p3-fin`, `outro`.
