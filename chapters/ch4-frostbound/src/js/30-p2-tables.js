@@ -1,0 +1,51 @@
+/* ---------- phase II, la Sentinelle : toutes les places (unités) et toutes les durées (s) ----------
+   Décisions docs/decisions/2026-12-21-c4-p2-sorts.md et -c4-p2-planche-sorts.md ; planche docs/planches/c4-p2-da.html (bouton Après). Le Veilleur est en VX, VY, l'armure soudée au sol en SX. */
+const P2G={SX:660,WB:366,                                  /* pieds de l'armure, pied du mur */
+  DOOR:{x0:800,x1:928,top:170,gap:862},RO:{x:398,y:200,R:150},   /* porte des archives, rosace */
+  bouclier:[VX+82,VY-76],cuirasse:[648,VY-232],motte:[648,VY-6],heaume:[628,VY-318],boule:[VX+100,VY-86],onde:[640,VY+4],lame:[362,VY-8],
+  vitres:[-165,165,-135],voisine:75};                      /* vitres visées par un leurre (degrés), vitre voisine de l'éclat renvoyé */
+/* Temps d'un sort. g : geste du joueur (tap, saut, tenir, lacher, rien), le même bouton pour tous ; a : le signe avant l'impact ; arme : l'armure se met en garde ; tete : premier impact d'une figure ;
+   suit : écart avec le coup d'avant quand une figure s'enchaîne. Le rythme est le même en partie 2 et dans les trois difficultés. */
+const P2S={
+  estoc:{g:'tap',a:.9,arme:.95,tete:1.25,suit:1.6},ras:{g:'saut',a:.8,arme:.8,tete:1.25,suit:1.6},leurre:{g:'rien',a:1,arme:.95,tete:1.4,suit:1.6},
+  taille:{g:'tenir',a:1,arme:1.15,tete:1.45,suit:2},onde:{g:'saut',a:.7,arme:1.25,tete:1.5,suit:1.6},ombre:{g:'lacher',a:1.5,arme:1.5,tete:1.9,suit:2.1},
+  renvoi:{g:'tap',a:.65,arme:.55,tete:1.2,suit:1.2},retour:{g:'tap',a:.4,arme:.4},
+  ronde:{g:'tenir',a:.9,arme:0},rtap:{g:'tap',a:.7,arme:.4},rsaut:{g:'saut',a:.6,arme:.4}};
+/* Une figure : deux temps, deux gestes ; [coup, écart depuis le premier] ; c : le contre qui la suit. Le renvoi (Difficile) ferme la figure, au troisième coup ou après, jamais avec un leurre. */
+const P2F={
+  e:{b:[['estoc',0],['ras',1.35]],c:'lance'},l:{b:[['leurre',0],['estoc',1.5]],c:'couronne'},v:{b:[['estoc',0],['leurre',1.5]],c:'couronne'},
+  o:{b:[['ombre',0],['estoc',1.4]],c:'orbe'},t:{b:[['taille',0],['onde',1.6]],c:'talon'},
+  O:{b:[['ombre',0],['estoc',1.4],['renvoi',2.6]],c:'orbe'},r:{b:[['estoc',0],['renvoi',1.2]],c:'lance'}};
+/* Les suites par difficulté et par partie, jouées dans l'ordre puis reprises : Facile une figure, Normal et Difficile une ou deux (quatre temps au plus). */
+const P2R={
+  easy:{1:['e','t','o','l'],2:['e','t','o','v']},
+  normal:{1:['e','t','l','o','ev','te'],2:['te','o','l','et','v']},
+  hard:{1:['e','l','O','v','tr','er','t'],2:['tr','l','O','v','er','te']}};
+const P2T={
+  pause:{1:1.1,2:.8},rate:.9,                              /* d'un contre à la figure suivante, par partie (planchers du C1) ; après une série manquée */
+  debut:.4,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
+  vue:{tap:1.4,saut:1.4,tenir:1.8,lacher:2,rien:1.4},      /* un appui prend le geste du prochain coup s'il arrive dans ce délai */
+  avant:.5,recule:.75,                                     /* du dernier impact au contre ; du retour d'un éclat à la suite */
+  contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},charge:1.2,   /* le contre part, puis touche ; charge de la foudre */
+  retour:.4,                                               /* un appui sur un leurre : l'éclat revient ce temps après la récupération du geste */
+  onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
+  geste:{leve:.08,cast:.55,choc:.5},recul:10,
+  /* rage 1 : la ronde. tenir de h1 - tenue à h1, puis les coups */
+  r1:{h1:4.4,tenue:{easy:1.9,normal:1.7,hard:1.4},coups:{easy:[['rtap',5.5],['rtap',6.6],['rtap',7.8]],normal:[['rtap',5.5],['rtap',6.6],['rsaut',7.8],['rtap',9]],hard:[['rtap',5.5],['rtap',6.6],['rsaut',7.8],['rtap',9]]},
+    part:[.8,.9,.06],terre:270,presse:172,large:214,ferme:.9,ouvre:.4,rot:.45,reprise:1.5},
+  r2:{b:[['estoc',3],['ras',4.35],['leurre',5.95],['estoc',7.4],['taille',9.4],['onde',11]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
+  ult:{easy:[['taille',2.6],['ombre',4.9],['estoc',6.3]],normal:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]],hard:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]]},
+  casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
+  fin:{brise:.12,carte:4.4},
+  entree:{duree:11,marche:3.2,x:-150,arrache:5.6,garde:[7,8.6],titre:7.6}};
+/* Bruits d'un coup : [son, écart à l'impact (s), hauteur]. Chacun dure le temps de son image. */
+const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1,.8],['couperet',-.3],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],
+  renvoi:[['fend',-.62,1.3],['pointe',0,1.15]],retour:[['fauche',-.35,1.3]],ronde:[['ronde',-2]],rtap:[['fend',-.65,1.2],['pointe',0]],rsaut:[['vagueG',-.55,1.1]]};
+const P2C={fend:[['fracas',0,1.1],['pluie',.4],['plaque',.62,1.3]],epaule:[['fracas',0,1.25],['plaque',.45,.9]],brise:[['fracas',0],['armure',.35],['plaque',.55,.85]]};   /* heaume fendu et rosace qui tombe, épaulière arrachée, armure brisée */
+const P2E=[['colere2',3.6,.9],['dresse',5.55],['acier',6.6,.85],['ombre',6.6]];   /* entrée : [son, instant, hauteur] */
+/* ---------- petits outils de dessin de la phase II ---------- */
+const O2=(()=>{const S01=(t,a,d)=>cl((t-a)/d),P2=d=>new Path2D(d);
+  const PP=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};
+  const bbox=pts=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of pts){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return[a,b,c-a,d-b]};
+  const lerpA=(a,b,u,dir)=>{let d=b-a;while(d>Math.PI)d-=TAU;while(d<=-Math.PI)d+=TAU;if(dir<0&&d>0)d-=TAU;if(dir>0&&d<0)d+=TAU;return a+d*u};
+  return{S01,P2,PP,bbox,lerpA,fillP:(c,p,col)=>{c.fillStyle=col;c.fill(p)}}})();

@@ -87,4 +87,4 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   if(F.chute){const d=T-F.chute.t0;voile('4,10,28',es((d-K.noir[0])/K.noir[1])*(1-es((d-K.clair[0])/K.clair[1])))}
   c.drawImage(P1D.Q.vig,-E,0,W+2*E,H);friseP1(c);
   if(S.mode==='intro'){const X=TXT[1];LB.nomPhase(c,T-S.t0-P1T.entree.titre,X.eye(),X.boss(),CHAPTER.color)}}
-const peint=(c,t)=>S.ph===1?peintP1(c,t):peintGris(c,t);
+const peint=(c,t)=>S.f?peintP1(c,t):S.g?peintP2(c,t):peintGris(c,t);

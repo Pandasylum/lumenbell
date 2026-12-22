@@ -1,8 +1,8 @@
 /* ---------- le combat : une série de coups, puis le contre ----------
-   Socle des phases II et III (blocs gris), réglé par COUPS (06-tables.js) ; la phase I a sa propre mécanique (22-p1-logic.js) et partage la fin d'une phase, la défaite et les temps forts.
+   Socle de la phase III (bloc gris), réglé par COUPS (06-tables.js) ; les phases I et II ont leur mécanique (22-p1-logic.js, 32-p2-logic.js) et partagent la fin d'une phase, la défaite et les temps forts.
    Tour du boss : dernier assaut s'il est dû, sinon rage au seuil (LB.rageState), sinon une série. Toute la série arrêtée = un contre ; toute la série parfaite = 2 PV. */
 const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.f?[VX+230,VY-60]:[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.f?[VX+230,VY-60]:S.g?P2G.cuirasse:[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 function tour(){const n=LB.rageState.check(S,seuils(),true),C=COUPS[S.ph];
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;crie(C.fin,LB.rageState.dur(2));return}
@@ -19,13 +19,13 @@ function riposte(s){const [hit,fin]=TPS.contre[s.rage?'rage':'simple'];S.contre=
 function frappe(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);S.coup={t:gt,rage:k.rage};
   son(k.rage?'foudre':'impact');LB.impact.stop();secoue(CHOC.contre);TF.coup(BX,HY-120,LB.motion.reduced());vies();if(S.bossHp<=0)tombe()}
 function meurt(){S.mode='dead';S.t0=gt;S.serie=null;LB.feats.lost(CHAPTER.n,S.ph)}
-function tombe(){S.mode='ko';S.t0=gt;S.serie=null;if(!S.f){son('chute');secoue(CHOC.fin)}LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
-function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,F=S.f;if(F)mondeP1(dt);
-  if(S.mode==='intro'){if(e>=(F?P1T.entree.duree+P1T.entree.main:TPS.entree))carteEntree();return}
+function tombe(){S.mode='ko';S.t0=gt;S.serie=null;if(!S.f&&!S.g){son('chute');secoue(CHOC.fin)}LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
+function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,F=S.f;if(F)mondeP1(dt);if(S.g&&!mondeP2(dt))return;
+  if(S.mode==='intro'){if(e>=(F?P1T.entree.duree+P1T.entree.main:S.g?P2T.entree.duree:TPS.entree))carteEntree();return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){if(e>=(F?P1T.fin.carte:TPS.ko))cartePhase();return}
+  if(S.mode==='ko'){if(e>=(F?P1T.fin.carte:S.g?P2T.fin.carte:TPS.ko))cartePhase();return}
   if(S.mode!=='play')return;
-  if(F)return avanceP1(dt);
+  if(F)return avanceP1(dt);if(S.g)return avanceP2(dt);
   S.runT+=dt;LB.hero.step(S.pl,dt);
   const k=S.contre,s=S.serie;
   if(k){if(!k.fait&&gt-k.t0>=k.hit)frappe(k);if(gt-k.t0>=k.fin){S.contre=null;S.suite=gt+TPS.repos[0]}return}
