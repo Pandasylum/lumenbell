@@ -6,3 +6,8 @@
 - Bandes du décor : seule la part visible est copiée (`bande`). 2,8 Mpx et 18 Mo en phase I, 43 ms par image sur le serveur sans carte graphique (planche : 42,9 ms, 28,7 Mo). Pas mesuré sur le Redmi.
 - En temps simulé (`horloge.js`), la scène du menu continue de tourner derrière le combat : mesurer avec `squelette.js`, pas avec le crochet `__lbTest`.
 - 22 déc. 2026 · Mise à genoux : `b.gen` (0 debout, 1 à genoux) avance à vitesse bornée (`P1T.genou`), sinon le Frère saute d'une pose à l'autre en se relevant.
+- 22 déc. 2026 · Phase II. Tout est dans `S.g` : une liste de scènes (suite, rage, entrée), temps comptés depuis leur départ ; l'image et les poses de l'armure s'en tirent entièrement, comme dans la planche. Plusieurs scènes vivent ensemble le temps que leurs effets finissent.
+- Un appui sur un leurre crée un coup de plus (`retour`) et décale les suivants : toute durée passe par `b.t`, jamais par un compteur.
+- Entrée : une pièce cuite par image, écran noir de 0,7 à 0,8 s sur le serveur (image la plus longue 0,17 s), puis plus rien. Les vitres entières sont libérées quand la rosace est tombée.
+- 915 x 412, serveur sans carte graphique : 23 ms, 2,5 Mpx, 21 Mo (limite 20, signalé). En pixels doublés : 33 ms, 50 pendant la ronde. Pas mesuré sur le Redmi.
+- Le cumul des images d'essai via `reessaie()` garde les calques : pour mesurer l'entrée, passer par `entre(2)`.

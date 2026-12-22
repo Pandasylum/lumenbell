@@ -379,3 +379,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV, le menu : un aileron glisse devant une lune immense, le reste se perd dans la brume, et quelque chose vous regarde.
 - Chapitre IV, phase I : le Veilleur traverse une terrasse gelée sans jamais s'arrêter. Les Frères de givre lui barrent la route, la dalle cède sous ses pas, et chaque lanterne brisée le rapproche de la porte.
 - Chapitre IV, phase I : un Frère battu tombe à genoux, tête basse, devant les morceaux de sa lanterne.
+- Chapitre IV, phase II : une armure vide garde la porte, soudée au sol par le gel. Son ombre annonce ses coups, une rosace entière s'effondre, et parfois la bonne réponse est de ne rien faire.
