@@ -38,8 +38,6 @@ function drawHero(){
     ctx.strokeStyle=S.arc.perfect?`rgba(255,251,234,${1-u})`:`rgba(${COUNTER3.col},${1-u})`;ctx.lineWidth=G.w*(S.arc.perfect?1.4:1)*(1-.5*u);ctx.stroke();ctx.restore()}   /* parfait : plus grand et blanc */
   // recovery bar under the Watcher: a help cue, only with the Help box ticked (the lantern turns red for a refused press)
   if(play&&!S.cine&&LB.help.on())LB.drawRecoveryBar(ctx,x,y,S.pl);
-  // stamina bar, above the lantern of the Watcher (y - 206, the height of Ember Bridge's help bar)
-  if(ph===3&&play&&!S.cine){const w=60;ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x-w/2,y-206,w,6);ctx.fillStyle=gt<S.broken?'#ff8a7a':S.pl.stam<.3?'#ffd27a':'#7fd6ff';ctx.fillRect(x-w/2,y-206,w*S.pl.stam,6)}
 }
 /* the Watcher at (x, y) = his feet, in a pose of LB.WATCHER_POSES (o: its options, see shared/js/20-watcher.js); tint = red flash
    of a hit (0..1); ghost = an afterimage (the lantern's position is not kept). The lantern: red for a refused press, amber while

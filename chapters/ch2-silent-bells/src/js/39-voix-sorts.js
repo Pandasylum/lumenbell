@@ -9,7 +9,9 @@ const rub=(px,py,v0,v1,z,ton,k)=>{const A=k&&k!==1?ton.map(q=>[q[0]*k,q[1],q[2]]
 /* éclat cuit : u taille (rayon), b bascule (rad), teinte or facultative */
 const lameOr=()=>VO.cuit('lameOr',44,60,x=>{x.drawImage(VO.lame(),0,0,44,60);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,176,60,.72)';x.fillRect(0,0,44,60);x.globalCompositeOperation='lighter';x.globalAlpha=.35;x.drawImage(VO.lame(),0,0,44,60)});
 const lameVi=()=>VO.cuit('lameVi',44,60,x=>{x.drawImage(VO.lame(),0,0,44,60);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(150,110,235,.5)';x.fillRect(0,0,44,60)});
-function lame(x,y,u,a,b,al,im){if(al<=0||u<=0)return;const f=cos(b||0),o=ctx.globalAlpha;ctx.save();ctx.globalAlpha=o*al;ctx.translate(x,y);ctx.rotate(a);const k=u/22;ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);ctx.drawImage(im||VO.lame(),-20,-32,44,60);
+/* l'éclat lancé : la même lame, cernée d'encre puis d'un filet de voix (il se détache du verre pâle de la salle) */
+const lameNet=()=>VO.cuit('lameNet',56,72,x=>{const P=MIR_FX.lame,tr=(w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineJoin='round';x.beginPath();P.forEach((p,i)=>i?x.lineTo(26+p[0]*22,38+p[1]*22):x.moveTo(26+p[0]*22,38+p[1]*22));x.closePath();x.stroke()};tr(10.5,'#0b0418');tr(6.6,'#b48cff');tr(3.6,'#1d0c3c');x.drawImage(VO.lame(),6,6,44,60)});
+function lame(x,y,u,a,b,al,im){if(al<=0||u<=0)return;const f=cos(b||0),o=ctx.globalAlpha;ctx.save();ctx.globalAlpha=o*al;ctx.translate(x,y);ctx.rotate(a);const k=u/22;ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);if(im==='net')ctx.drawImage(lameNet(),-26,-38,56,72);else ctx.drawImage(im||VO.lame(),-20,-32,44,60);
   if(f>.9){ctx.globalAlpha=o*al*(f-.9)*6;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-2,-23);ctx.lineTo(4,-6);ctx.lineTo(-2,12);ctx.lineTo(-8,-4);ctx.fill()}ctx.restore()}
 /* croissant de son : bande pleine, pointes effilées, le ventre vers l'avant (repère tourné par l'appelant) */
 function croissant(r,e,av,col,fr){const j=fr?sin(gt*44+r)*fr*.012:0,R=r*(1+j),a=Math.max(1,av+e*.5),b=Math.max(.5,av-e*.5);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(-av*.35,0,a,R,0,-Math.PI/2,Math.PI/2);ctx.ellipse(-av*.35-e*.1,0,b,R,0,Math.PI/2,-Math.PI/2,true);ctx.closePath();ctx.fill()}
@@ -148,12 +150,12 @@ function drawOrbs(){
         else g=VO.ez(k*3);
         /* il recule un peu avant de filer : le geste s'annonce */
         const rc=VO.ez((k-.45)/.55)*9;x-=Math.cos(ang)*rc;y-=Math.sin(ang)*rc;th.vk=k;WX.shard(th,x,y,ang,o,a);
-        VS.lame(x,y,s*g,ang+Math.PI/2,b,1);if(k>0){ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const u=s*g/22*22,L=MIR_FX.lame,q=Math.min(1,k)*2,P=[L[2],q<1?[lerp(L[2][0],L[1][0],q),lerp(L[2][1],L[1][1],q)]:L[1]];if(q>1)P.push([lerp(L[1][0],L[0][0],q-1),lerp(L[1][1],L[0][1],q-1)]);mirL(P,MIR_FX.voix[2],2.4,u);mirL(P,MIR_FX.voix[3],1,u);ctx.restore()}continue}
+        VS.lame(x,y,s*g,ang+Math.PI/2,b,1,'net');if(k>0){ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const u=s*g/22*22,L=MIR_FX.lame,q=Math.min(1,k)*2,P=[L[2],q<1?[lerp(L[2][0],L[1][0],q),lerp(L[2][1],L[1][1],q)]:L[1]];if(q>1)P.push([lerp(L[1][0],L[0][0],q-1),lerp(L[1][1],L[0][1],q-1)]);mirL(P,MIR_FX.voix[2],2.4,u);mirL(P,MIR_FX.voix[3],1,u);ctx.restore()}continue}
       let p=(gt-th.tl)/(th.ti-th.tl);if(th.done&&th.res==='hit'){if(gt-th.okT>.05)continue;p=1}p=Math.min(p,1);
       const a0=Math.atan2(ty-o.y,tx-o.x),bx=o.x-Math.cos(a0)*9,by=o.y-Math.sin(a0)*9;ang=a0;x=lerp(bx,tx,ein(p));y=lerp(by,ty,ein(p));
       if(th.done&&th.res!=='hit'){const Q=mirPlonge(th,o,tx,ty);if(Q.a<=0){WX.shard(th,Q.x,Q.y,Q.ang,o,0);continue}x=Q.x;y=Q.y;ang=Q.ang;WX.shard(th,x,y,ang,o,1);ctx.save();VS.rub(v=>lerp(th.vp[0],x,v),v=>lerp(th.vp[1],y,v*v),0,1,.9,VS.TON.verre,1.2);ctx.restore();VS.lame(x,y,s*.9,ang+Math.PI/2,gt*14,1);continue}
       WX.shard(th,x,y,ang,o,a);ctx.save();VS.rub(v=>lerp(bx,tx,ein(p*v)),v=>lerp(by,ty,ein(p*v)),Math.max(0,1-.5/Math.max(p,.05)*Math.min(1,p*1.8)),1,Math.min(1,p*4),VS.TON.verre,1.9);ctx.restore();
-      VS.lame(x,y,s,ang+Math.PI/2,.2*Math.sin(gt*20),1);ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const L=MIR_FX.lame;mirL([L[2],L[1],L[0]],MIR_FX.voix[2],2.4,s);mirL([L[2],L[1],L[0]],MIR_FX.voix[3],1,s);ctx.restore()}
+      VS.lame(x,y,s,ang+Math.PI/2,.2*Math.sin(gt*20),1,'net');ctx.save();ctx.translate(x,y);ctx.rotate(ang+Math.PI/2);const L=MIR_FX.lame;mirL([L[2],L[1],L[0]],MIR_FX.voix[2],2.4,s);mirL([L[2],L[1],L[0]],MIR_FX.voix[3],1,s);ctx.restore()}
     else if(th.k==='cri')criDraw(th);
     else if(th.k==='cwave')drawEchoFinish(th);
     else if(th.k==='wail'&&gt<th.tl)drawTears(th);
