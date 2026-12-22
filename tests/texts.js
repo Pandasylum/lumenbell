@@ -44,7 +44,7 @@ else{const ref=fs.existsSync(REF)?fs.readFileSync(REF,'utf8'):'';
  if(ref!==md){const a=ref.split('\n'),b=md.split('\n');let n=0;
   for(let i=0;i<Math.max(a.length,b.length)&&n<12;i++)if(a[i]!==b[i]){errs.push(CH+'.md ligne '+(i+1)+': attendu '+JSON.stringify(a[i])+' ; dist '+JSON.stringify(b[i]));n++}}}
 // structure FR / EN
-const shape=s=>{const t=s.replace(/[\s  »”"']+$/,'');return{empty:!s.trim(),dots:(s.match(/·/g)||[]).length,ell:(s.match(/…/g)||[]).length,
+const shape=s=>{const t=s.replace(/[\s  »”"']+$/,'');return{empty:!s.trim(),dots:(s.match(/·/g)||[]).length,ell:(s.match(/…|\.\.\./g)||[]).length,
  sent:(t.match(/[.!?…](?=\s|$)/g)||[]).length,end:(t.match(/[.!?…:]$/)||[''])[0]}};
 let nLit=0;
 for(const c of rows){const en=lit(c.args[0]),fr=lit(c.args[1]);if(en===null||fr===null)continue;nLit++;
