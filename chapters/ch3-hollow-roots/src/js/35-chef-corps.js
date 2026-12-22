@@ -209,7 +209,7 @@ const RAM={};
         for(let i=1;i<NC;i++){const u=p[j*NC+i-1],q=p[j*NC+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,e=(d-LC[j])/d;if(i===1){q[0]-=dx*e;q[1]-=dy*e}else{u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}}
       for(let j=0;j<2;j++)for(let i=1;i<NC;i++){const u=p[j*NC+i],q=p[j*NC+NC+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,M=20+i*5.5,m=M*.72,e=d>M?(d-M)/d:d<m?(d-m)/d:0;if(e){u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}
       for(let k=0;k<p.length;k++){const y=fl(p[k][0]);if(p[k][1]>y){p[k][1]=y;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.6}}}}
-  const crb=(c,P,first)=>{if(first)c.moveTo(P[0][0],P[0][1]);else c.lineTo(P[0][0],P[0][1]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],d=P[i+1],e=P[i+2]||d;c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}};
+  const crb=LB.crb;
   const mid2=(A,B,k)=>A.map((a,i)=>[a[0]+(B[i][0]-a[0])*k,a[1]+(B[i][1]-a[1])*k]);
   function capeDraw(c,p){const R=j=>p.slice(j*NC,j*NC+NC),K0=R(0),K1=R(1),K2=R(2),z=NC-1;
     /* ourlet en lambeaux : la pointe de chaque pan dépasse */

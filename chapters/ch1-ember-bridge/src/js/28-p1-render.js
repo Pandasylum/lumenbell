@@ -98,7 +98,7 @@ const MK_SEQ={sortie:[['K1',.28],['K2',.5],['K3',.86]],gap:[['K5',.4],['K3',1]],
 /* points d'impact de la tête du marteau (depuis PX, DECK) : hauteur du coup bas (1er et 3e) et du coup haut (2e) ;
    touché : centre de la tête à x, la pointe atteint le Veilleur ; bloqué : la pointe (46 unités de pose) s'arrête sur la barrière (bar) */
 const MK_HIT={x:90,bas:-70,haut:-165,bar:116,pointe:46};
-let colMouthW=[MOUTH[0],MOUTH[1]],colTip=null; /* colTip : la boule à pointes, dans le repère du Colosse (double crochet) */
+let colMouthW=[MOUTH[0],MOUTH[1]];
 const colFace=()=>[colMouthW[0]-(G.ix||0)+2,colMouthW[1]-10]; /* son visage : là où la boule renvoyée le frappe */
 // /* gueule du Colosse dans le monde (le souffle en part) */
 function cpMix(A,B,k){return A.map((v,i)=>v+(B[i]-v)*k)}
@@ -392,7 +392,6 @@ function drawBoss(){
     rg.addColorStop(0,'rgba(255,190,90,'+(.55*pz.heat)+')');rg.addColorStop(1,'rgba(255,120,40,0)');
     ctx.fillStyle=rg;ctx.beginPath();ctx.arc(h[0],h[1],34,0,6.283);ctx.fill();
   }
-  colTip=tip;
   trVieux(G.trail,2);if(b.s==='strike'||b.s==='rebound'||b.s==='rewind')trPose(G.trail,2,[tip[0],tip[1],G.time]);
   if(!feuB())LB.fx.filet(ctx,G.trail,13);   /* la boule en feu a déjà sa traînée */
 }
