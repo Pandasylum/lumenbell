@@ -4,6 +4,10 @@
   "dist": "build/out/chapters/ch3-hollow-roots/index.html",
   "zip": "build/out/hollow-roots-itch.zip",
   "sounds": {
+    "musique-s-p3trans": {"fichier": "musique-c3-s-p3trans", "groupe": "phase3"},
+    "musique-s-p3out": {"fichier": "musique-c3-s-p3out", "groupe": "phase3"},
+    "musique-s-p2out": {"fichier": "musique-c3-s-p2out", "groupe": "phase2"},
+    "musique-s-p1out": {"fichier": "musique-c3-s-p1out", "groupe": "phase1"},
     "allumage": "commun",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",

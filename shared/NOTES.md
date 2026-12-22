@@ -155,3 +155,7 @@ Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` com
 ## 22 déc. 2026 · Scènes de phase
 
 `LB.scene` (`25-scene.js`) : `joue(k, passe, trial)`, `fin()`, `coupe()`, `passe()`, `touche(e)`. Le chapitre ne tient aucun drapeau de scène.
+
+## 23 déc. 2026 · Musique des scènes
+
+`41-scene-musique.js` enveloppe `LB.scene.joue` / `coupe`, `LB.menu.show`, `LB.pause.show` ; la musique d’un chapitre appelle `LB.scene.tais()` dès qu’elle joue. Test `tests/scene-musique.js`.

@@ -4,6 +4,13 @@
   "dist": "build/out/chapters/ch2-silent-bells/index.html",
   "zip": "build/out/silent-bells-itch.zip",
   "sounds": {
+    "musique-s-3p2": {"fichier": "musique-c2-s-3p2", "groupe": "phase3"},
+    "musique-s-3out": {"fichier": "musique-c2-s-3out", "groupe": "phase3"},
+    "musique-s-3in": {"fichier": "musique-c2-s-3in", "groupe": "phase3"},
+    "musique-s-2out": {"fichier": "musique-c2-s-2out", "groupe": "phase1"},
+    "musique-s-2in": {"fichier": "musique-c2-s-2in", "groupe": "phase1"},
+    "musique-s-1out": {"fichier": "musique-c2-s-1out", "groupe": "phase2"},
+    "musique-s-1in": {"fichier": "musique-c2-s-1in", "groupe": "phase2"},
     "accroche": "commun",
     "allumage": "phase3",
     "ancien-rage": "phase2",

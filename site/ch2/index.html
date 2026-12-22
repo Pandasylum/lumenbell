@@ -3373,6 +3373,20 @@ function pose(c,sp,x,y,s,ang,rel){const C=sp.C;c.save();c.translate(x,y);c.scale
   c.save();c.beginPath();c.rect(-62,103.5,124,40);c.ellipse(0,103.5,60.6,7.4,0,0,TAU);c.clip();c.translate(0,31);c.rotate(rel);poly(c,[[-2.6,60],[2.6,60],[2.6,76],[-2.6,76]],css(C[0]));for(const [a,b,r,k] of[[0,76,8,0],[1.5,75,5.8,2],[3.2,73.4,2.7,5]]){c.fillStyle=css(C[k]);c.beginPath();c.arc(a,b,r,0,TAU);c.fill()}c.restore();
   const l=(y,w,k,a,b)=>{c.strokeStyle=css(k);c.lineWidth=w;c.beginPath();c.ellipse(0,y,60.8,7.4,0,a,b);c.stroke()};l(103.5,5.4,C[2],0,Math.PI);l(102.6,2.2,C[4],.02,Math.PI*.8);l(102.4,1.8,C[7],.08,Math.PI*.38);c.restore()}
 return{PG,sprite,pose}})();
+(()=>{
+  const T={vol:.7,fondu:.3,attente:3000,pas:60,retard:.15};
+  let s=null;
+  function tais(){if(!s)return;clearInterval(s.iv);if(s.h)s.h.stop(0,T.fondu/3);s=null}
+  function chante(k){tais();if(!LB.audio.ensure())return;const t0=performance.now(),m=s={k,h:null,iv:0};
+    const va=()=>{if(s!==m)return;const d=(performance.now()-t0)/1000,h=LB.audio.play('musique-s-'+k,{bus:'mus',vol:T.vol,from:d>T.retard?d:0});
+      if(h){m.h=h;clearInterval(m.iv)}else if(d*1000>T.attente)clearInterval(m.iv)};
+    m.iv=setInterval(va,T.pas);va()}
+  const S=LB.scene,joue=S.joue,coupe=S.coupe;
+  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r)chante(k);else tais();return r};
+  S.coupe=()=>{tais();coupe()};
+  S.tais=tais;Object.defineProperty(S,'musique',{get:()=>s&&s.k});
+  for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
+})();
 const $=LB.$;
 LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:1.17,mus:1,teinte:{grave:[200,1],aigu:[2800,-4],lp:5500}}});   
 const _=LB._;
@@ -8392,7 +8406,7 @@ const MUSIC=(()=>{
       if(n!==flv&&(LB.audio.has(f.n)||!ftr.n)){flv=n;if(f.n!==ftr.f.n){fEnd(ftr,MT2.fade);ftr=fStart(f,MVOL2.theme,true)}}}
     if(!LB.audio.tours(ftr,ftr.f.n,ftr.f.P,MT2.ahead)&&!ftr.n)ftr.t=ac.currentTime+MT2.delay}   // outil commun (LB.audio.tours, comme le C1)
   function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)score.h.stop();score=null}
-  function scorePlay(n,fallback){scoreStop();if(!LB.audio.music||!init())return;
+  function scorePlay(n,fallback){scoreStop();LB.scene.tais();if(!LB.audio.music||!init())return;
     const t0=performance.now(),sc={h:null,iv:0};score=sc;
     const go=()=>{if(score!==sc)return;const d=(performance.now()-t0)/1000,h=LB.audio.play(n,{bus:'mus',vol:MVOL2.score,from:d>MT2.late?d:0});if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT2.wait){clearInterval(sc.iv);sc.iv=0;score=null;fallback&&fallback()}};
     go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
@@ -8405,7 +8419,7 @@ const MUSIC=(()=>{
   function stop(){flv=rise=0;if(!ac)return;clearInterval(timer);timer=null;cur=null;if(ftr){fEnd(ftr,MT2.fade);ftr=null}}
   function fadeStop(sec){if(!ac||cur==null){stop();return}clearInterval(timer);timer=null;const keep=cur;if(ftr){fEnd(ftr,sec);ftr=null}setTimeout(()=>{if(cur===keep&&timer===null)stop()},sec*1000+100)}
   function play(id){if(!LB.audio.music){stop();bedStop();return}if(!init())return;stop();bedStop();
-    cur=id;if(id===3&&tierSrc)flv=rise=tierSrc()|0;ftr=fStart(mfOf(id,flv),id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick()}
+    LB.scene.tais();cur=id;if(id===3&&tierSrc)flv=rise=tierSrc()|0;ftr=fStart(mfOf(id,flv),id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick()}
   return{play,stop,fadeStop,fin:()=>fadeStop(MT2.fin),score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},get palier(){return tierSrc?(tierSrc()|0)+1:1},fx,bed,bedStop,setMus(v){if(!v){stop();scoreStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
 const SCENE2_NEXT={intro:'phase1',phase1:'phase2',phase2:['phase3','palier1'],outro:'menu'};
