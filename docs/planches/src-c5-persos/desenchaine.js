@@ -134,17 +134,18 @@ const Q={},prep=k=>Q[k]||(DK=k?.13:.05,Q[k]={bas:bas(k),buste:buste(k),ep:epaule
 function init(){Q.barre=barre();prep(0)}
 /* o : k 0 ou 1 ; e écart des plaques (Lumen) ; lant 0 à 1 ; dos(c), lame(c) : dessins de Cendre-Argent */
 function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t*1.15),b=br*2.6,px=Math.sin(t*.47)*2.2,D=(L,dx,dy,r)=>{c.save();c.translate(dx||0,dy||0);if(r)c.rotate(r);pose(c,L);c.restore()};
-  c.save();c.translate(x,y);{const z=o.s||.9;c.scale(z,z)}if(o.dos)o.dos(c);cape(c,t,k);
+  /* o.tri (phase I) : 1 tout ce qui est derrière l'épaulière lointaine, sans le bras ; 2 elle seule ; 3 ce qui est devant */const cache=()=>{c.save();c.beginPath();c.rect(0,0,0,0);c.clip()};
+  c.save();c.translate(x,y);{const z=o.s||.9;c.scale(z,z)}if(o.tri>1)cache();if(o.dos)o.dos(c);cape(c,t,k);
   const BA=o.ba==null?BA0:o.ba,H=o.h||J.H,E=o.e1||J.E,E2=o.e2||J.E2,H2=o.h2||J.H2,sw=Math.sin(t*.9),h=[H[0],H[1]+b],s=[J.S[0],J.S[1]+b],s2=[J.S2[0]-e,J.S2[1]+b],el=[E[0]+e,E[1]+b*.8],e2=[E2[0]-e,E2[1]+b*.7+sw*3],h2=[H2[0]-e*1.4+sw*3,H2[1]+b*.5+Math.sin(t*.9-.5)*6],
     arme=()=>{c.save();c.translate(h[0],h[1]);c.rotate(BA);c.translate(0,62);if(o.lame)o.lame(c);else pose(c,Q.barre);c.restore()};
   /* bras libre : main d'abord, lames du poignet, puis l'avant-bras par-dessus ; la chaîne pend au fer, à l'écart */
   D(q.bas);const A2=Math.atan2(h2[1]-e2[1],h2[0]-e2[0]),am=A2+(o.poignet==null?-.16:o.poignet);DK=k?.13:.05;
-  hautBras(c,s2,e2,.36,1);mainLibre(c,h2[0]+Math.cos(A2)*8,h2[1]+Math.sin(A2)*8,am,-1,.5,{t,k,f:o.repli==null?.72:o.repli,e:o.ecart==null?.25:o.ecart});poignet(c,h2[0],h2[1],(A2+am)/2,.46);avantBras(c,s2,e2,h2,.4,k,1,1);
-  {const w=Math.sin(t*1.2+1)*5,P=[lp(e2[0],h2[0],.74),lp(e2[1],h2[1],.74)],z=[-Math.sin(A2),Math.cos(A2)],g=z[1]>0?1:-1,a=[P[0]+z[0]*23*g,P[1]+z[1]*23*g+5],n=o.maillons||6,l=n*11.500;chaine(c,[a,[a[0]+1,a[1]+l*.32],[a[0]+w*.5,a[1]+l*.66],[a[0]-2+w,a[1]+l]],8,n,.46)}
+  if(o.tri)cache();hautBras(c,s2,e2,.36,1);mainLibre(c,h2[0]+Math.cos(A2)*8,h2[1]+Math.sin(A2)*8,am,-1,.5,{t,k,f:o.repli==null?.72:o.repli,e:o.ecart==null?.25:o.ecart});poignet(c,h2[0],h2[1],(A2+am)/2,.46);avantBras(c,s2,e2,h2,.4,k,1,1);
+  {const w=Math.sin(t*1.2+1)*5,P=[lp(e2[0],h2[0],.74),lp(e2[1],h2[1],.74)],z=[-Math.sin(A2),Math.cos(A2)],g=z[1]>0?1:-1,a=[P[0]+z[0]*23*g,P[1]+z[1]*23*g+5],n=o.maillons||6,l=n*11.500;chaine(c,[a,[a[0]+1,a[1]+l*.32],[a[0]+w*.5,a[1]+l*.66],[a[0]-2+w,a[1]+l]],8,n,.46)}if(o.tri)c.restore();
   D(q.buste,px*.5,b);
   /* la lanterne pend au collier, dans la poitrine ouverte */
   {const a=Math.sin(t*1.05)*.07,X=-10,Y=-300+b;chaine(c,[[X,Y+4],[X,Y+10],[X-a*18,Y+20],[X-a*30,Y+30]],6,3,.6);lanterne(c,X-Math.sin(a)*72,Y+82,1.75,o.lant||0,{a,t,halo:k?1:0})}
-  D(q.ep2,-96-e*1.6,-290+b-e,-.16);
+  if(o.tri>1)c.restore();if(o.tri!==1&&o.tri!==3)D(q.ep2,-96-e*1.6,-290+b-e,-.16);if(o.tri&&o.tri<3)cache();
   D(q.col,0,b);
   c.save();c.translate(-56+px,-306+Math.sin(t*1.15-.35)*3.2-e*.8);c.rotate((o.dort?-.2:-.04)+.022*Math.sin(t*.8)-.05*tic(t,9.4,5.2,1.5));c.scale(.94,.94);pose(c,q.tete);
   /* regard : deux fentes pâles sous les sourcils de métal */
@@ -161,5 +162,5 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   /* soupir : la cendre sort du heaume quand la poitrine retombe */
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;
   /* cendre qui coule des plaques, par filets */for(let i=0;i<4;i++){const g=tic(t,6.2+i*1.3,i*1.9,2.2);if(g<.02)continue;const X=[-138,48,148,-30][i],Y=[-262,-262,-176,-168][i]+b;c.fillStyle=k?T('argent',.86,.7*g):T('cendre',.7,.6*g);for(let j=0;j<9;j++){const w=((t*.9+j/9)%1);c.beginPath();c.arc(X+Math.sin(j*4+t)*2.4-w*5,Y+w*w*70,1.5*(1-w)+.4,0,TAU);c.fill()}}}
-  c.restore()}
+  if(o.tri&&o.tri<3)c.restore();c.restore()}
 return{mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,J,seg,cale,pose,fis,NB}})();

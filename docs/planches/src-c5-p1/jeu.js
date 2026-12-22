@@ -72,14 +72,25 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
 function dessVeilleur(c,t,p,X){const v=veilleur(t,p);const dx=v.o.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}return v}
-/* le dormeur : cuit yeux clos et yeux ouverts, il respire par la forme ; il coûtait à lui seul un quart de l'image */
-let DOR=null;const dormeur=(c,t,oe)=>{const X=S1.GP[0]+18,Y=S1.GP[1]+146;if(!DOR)DOR=[0,1].map(oeil=>LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();DZ.draw(x,X,Y,3.4,{s:.86,dort:1,oeil})},{k:2}));
-  const b=Math.sin(t*.71);c.save();c.beginPath();c.rect(480,-8,660,400);c.clip();c.translate(X,392);c.rotate(.0035*Math.sin(t*.5));c.scale(1+.003*b,1+.011*b);c.translate(-X,-392);c.drawImage(DOR[0],480,-8,660,400);if(oe>.01){c.globalAlpha=oe;c.drawImage(DOR[1],480,-8,660,400)}c.restore()};
+/* le dormeur, cuit : il respire par la forme. Deux recettes : entier (bras lointain sous la dune), ou en trois couches pour que son bras vive depuis SON épaule, sous l'épaulière.
+   B pose du bras : hx, hy poignet ; am main ; s côté du coude ; sx, sy épaule qui roule ; f poing ; e doigts ; av 1 quand l'avant-bras passe devant la dune */
+const EP=[746,318],LB1=104,LB2=118;
+const bras3=(B,t)=>{const S=[EP[0]+(B.sx||0),EP[1]+(B.sy||0)],H=[B.hx,B.hy+Math.sin(t*1.2-.5)*2],dx=H[0]-S[0],dy=H[1]-S[1],d=Math.min(LB1+LB2-1,Math.hypot(dx,dy)),l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],k=(LB1*LB1-LB2*LB2+d*d)/(2*d),h=Math.sqrt(Math.max(0,LB1*LB1-k*k))*B.s;return{S,H:[S[0]+u[0]*d,S[1]+u[1]*d],E:[S[0]+u[0]*k-u[1]*h,S[1]+u[1]*k+u[0]*h]}};
+const avantBrasGeant=(c,B,t)=>{const {S,E,H}=bras3(B,t),A=Math.atan2(H[1]-E[1],H[0]-E[0]);
+  DZ.mainLibre(c,H[0]+Math.cos(A)*8,H[1]+Math.sin(A)*8,B.am,-1,.54,{f:B.f,e:B.e,t});DZ.poignet(c,H[0],H[1],Math.atan2(Math.sin(A)+Math.sin(B.am),Math.cos(A)+Math.cos(B.am)),.5);DZ.avantBras(c,S,E,H,.48,0,0,1);
+  /* un bout de chaîne pend encore au bracelet */const w=Math.sin(t*1.7)*5,q=[lp(E[0],H[0],.74)+6,lp(E[1],H[1],.74)+22];K5.chaine(c,[q,[q[0]+1,q[1]+18],[q[0]+w*.5,q[1]+36],[q[0]+w,q[1]+54]],8,5,.46)};
+const BAS={hx:690,hy:480,am:4.51,s:-1,sx:0,sy:0,f:.6,e:.3,av:0},DOR={};
+const dormeur=(c,t,oe,B)=>{const X=S1.GP[0]+18,Y=S1.GP[1]+146,cuit=(n,f)=>DOR[n]||(DOR[n]=LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();f(x)},{k:2})),D=(x,tri,oeil)=>DZ.draw(x,X,Y,3.4,{s:.86,dort:1,oeil,tri}),pose=L=>c.drawImage(L,480,-8,660,400),
+    tout=oeil=>cuit('t'+oeil,x=>{D(x,1,oeil);const b=bras3(BAS,0);DZ.hautBras(x,b.S,b.E,.44,1);D(x,2,oeil);D(x,3,oeil)}),yeux=f=>{pose(f(0));if(oe>.01){c.save();c.globalAlpha*=oe;pose(f(1));c.restore()}};
+  const b=Math.sin(t*.71);c.save();c.translate(X,392);c.rotate(.0035*Math.sin(t*.5));c.scale(1+.003*b,1+.011*b);c.translate(-X,-392);
+  if(!B)yeux(tout);
+  else{const G=bras3(B,t);pose(cuit('a',x=>D(x,1,0)));c.save();c.beginPath();c.rect(300,-60,860,500);c.clip();DZ.hautBras(c,G.S,G.E,.44,1);c.restore();
+    /* l'épaulière coiffe le bras et roule avec lui */c.save();c.translate(EP[0]+(B.sx||0),EP[1]+(B.sy||0));c.rotate((B.sx||0)*.006);c.translate(-EP[0],-EP[1]);pose(cuit('e',x=>D(x,2,0)));c.restore();yeux(o=>cuit('h'+o,x=>D(x,3,o)));if(!(B.av>0))avantBrasGeant(c,B,t)}c.restore()};
 /* secousse d'écran : S = [[instant, force]] */
 const secoue=(t,S)=>{let x=0,y=0;for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
 function rendre(c,p,t,amb){if(!p.f)p.f=marcheur(piste(p.K,base0()),p.len);const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};
   let vent=P.vent||0;vent+=cl(-v/420)*70-cl(v/420)*26;const [sx,sy]=secoue(t,p.sec),o=p.ouv,oe=o?cloche(t,o.to+.35,o.tc,o.tc+1.6):0;
-  c.save();c.translate(sx,sy);const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});if(!D.geant)D.geant=c=>dormeur(c,amb,Math.max(D.oeil||0,.62*DZ.tic(amb*.62,9,3,2.6)));S1.arriere(c,amb,1,D);
+  c.save();c.translate(sx,sy);const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});if(!D.geant)D.geant=c=>dormeur(c,amb,Math.max(D.oeil||0,.62*DZ.tic(amb*.62,9,3,2.6)),p.BG?p.BG(t):null);S1.arriere(c,amb,1,D);
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   /* la lanterne du Veilleur éclaire : place connue avant le dessin des sorts */
