@@ -21,7 +21,7 @@ LB.HERO_T={
 /* Difficulté du Veilleur : PV (hp), multiplicateurs de l'action (m) et de la récupération (rm). trial : Épreuve, 4 PV au départ, tous les PV rendus entre les
    phases (heal:true, décision du 14 décembre ; le +1 PV du 31 octobre est remplacé) ; elle s'ajoute à la difficulté de base (m et rm de Normal ou de Difficile). */
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:.72},     /* Facile : récupération 0,5 s au lieu de 0,7 s, une erreur coûte moins (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
+  easy:{hp:6,m:2,rm:.5},      /* Facile : récupération 0,35 s au lieu de 0,7 s ; un appui raté bloque 1,02 s, moins qu'en Normal (1,03 s) (décision du 22 déc. 2026, docs/decisions/2026-12-22-facile-appui-rate.md) */
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}

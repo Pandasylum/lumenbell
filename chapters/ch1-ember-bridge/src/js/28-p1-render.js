@@ -16,16 +16,17 @@ function pose(){
       const k=eo(clamp01(t/.35));
       hand=lerp2(IDLE_HAND,UP_HAND,k);hand[0]+=Math.sin(G.time*55)*1.6*(t/T.windup);
       const rest=[hand[0]-34,hand[1]+104];
-      tip=lerp2(rest,TIP_BACK,k);tip[0]+=Math.sin(G.time*8)*5;
+      if(feuB()){const D=VFX.boule.tour,u=clamp01(t/T.windup),a=D.a0+(D.a1-D.a0)*u,m=es(clamp01(t/D.monte));tip=lerp2(rest,[hand[0]+D.cx+D.rx*Math.cos(a),hand[1]+D.dy+D.ry*Math.sin(a)],m);tip=lerp2(tip,D.haut,es(clamp01((u-D.fin)/(1-D.fin))))}   /* double crochet : la boule en feu tourne autour du poing, sous les barres de vie */
+      else{tip=lerp2(rest,TIP_BACK,k);tip[0]+=Math.sin(G.time*8)*5}
       sag=48;heat=.3+.7*(t/T.windup);break;}
     case 'strike':{
       const p=clamp01(t/(b.sk||T.strike));
       hand=lerp2(UP_HAND,FWD_HAND,eo(clamp01(t/.14)));
-      tip=lerp2(TIP_BACK,BAR,ei(p));tip[1]-=140*Math.sin(Math.PI*p)*(1-.55*p);
+      const D=feuB()&&VFX.boule.tour;tip=lerp2(D?D.haut:TIP_BACK,BAR,ei(p));tip[1]-=(D?D.arc:140)*Math.sin(Math.PI*p)*(1-.55*p);
       sag=-80*(1-p)+8;heat=1;break;}
     case 'rewind':{
       const k=eo(clamp01(t/.18));
-      hand=lerp2(FWD_HAND,UP_HAND,k);tip=lerp2(BAR,TIP_BACK,k);tip[1]-=60*Math.sin(Math.PI*k);
+      hand=lerp2(FWD_HAND,UP_HAND,k);tip=lerp2(BAR,VFX.boule.tour.haut,k);tip[1]-=30*Math.sin(Math.PI*k);
       sag=-30;heat=1;break;}
     case 'rebound':{
       hand=FWD_HAND;
@@ -55,12 +56,22 @@ function pose(){
 /* Signal du souffle enchaîné : halo blanc-bleu pulsant sur la tête et grand « ! » à gauche du Colosse (le souffle normal n'a que les flammes orange). */
 /* Souffles enchaînés : la gueule se fend de braise et aspire les braises, comme un jet de fureur (plus de « ! » ni de halo bleu). */
 /* Double crochet : la boule à pointes s'embrase deux fois pendant l'élan, un embrasement par coup à venir (plus de « !! »). */
-function drawDblTell(t){
-  const b=G.boss,P=colTip;if(!P)return;const B=VFX.boule,ph=(reduce?0:G.time)*14;let k=.75;
-  if(b.s==='windup'){const u=t/T.windup;k=Math.max(Math.exp(-Math.pow((u-B.temps[0])/B.larg,2)),Math.exp(-Math.pow((u-B.temps[1])/B.larg,2)))}
-  for(let i=0;i<5;i++){ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(-1.2+i*.6);ctx.scale(B.k,B.k);COLFX.flamme(ctx,0,-15,12.6,(26+44*k)*(.8+.2*Math.sin(ph*1.3+i*2)),0,ph+i*1.7,clamp01(.35+k));ctx.restore()}
-  COLFX.etoile(ctx,P[0],P[1],(10+14*k)*B.k,8,ph*.15,VFX.feu[1],.45);COLFX.etoile(ctx,P[0],P[1],(5+8*k)*B.k,8,-ph*.15,'#fff6d8',.45);
-  if(!reduce)for(let i=0;i<10;i++){const an=i*2.4,q=(G.time*1.8+i*.137)%1,d=(1-q)*70*B.k+10,x=P[0]+Math.cos(an)*d,y=P[1]+Math.sin(an)*d,z=2+3*q;COLFX.poly(ctx,[[x,y-z],[x+z*.7,y],[x,y+z],[x-z*.7,y]],i%3?VFX.feu[1]:VFX.feu[0])}   /* la boule aspire les braises */
+/* feuB : la boule brûle, de l'élan jusqu'au second coup (dbl : premier coup à venir ; sk : second) */
+const feuB=()=>{const b=G.boss;return b.dbl&&(b.s==='windup'||b.s==='strike')||b.sk>0&&(b.s==='rewind'||b.s==='strike')};
+/* force du feu : il prend pendant l'élan, avec deux embrasements, et repart au retour de la boule */
+function feuK(){const b=G.boss,B=VFX.boule,g=m=>Math.exp(-Math.pow((b.t/T.windup-m)/B.larg,2));
+  if(b.s==='windup')return clamp01(b.t/B.prend)*(.72+.5*Math.max(g(B.temps[0]),g(B.temps[1])));
+  return b.s==='rewind'?.8+.45*Math.sin(Math.PI*clamp01(b.t/.18)):.95}
+/* dessiné sous la boule, dans le repère du Colosse (o : du monde vers la pose) */
+function drawBouleFeu(c,x,y,toP){
+  const L=G.feuTr,k=feuK(),B=VFX.boule,t=reduce?0:G.time,D=[[x,y]];
+  for(let i=L.length-1;i>=0;i--){const q=toP(L[i]);if(Math.hypot(q[0]-D[D.length-1][0],q[1]-D[D.length-1][1])>5)D.push(q)}
+  const z=D[Math.min(2,D.length-1)],vx=z[0]-x,vy=z[1]-y,v=Math.hypot(vx,vy),av=Math.min(1,v/40),an=Math.atan2(vy*av-14*(1-av)-6,vx*av);
+  if(D.length>2)FXN.sillage(c,D,B.r*1.05*k);
+  c.save();c.translate(x,y);c.rotate(an+Math.PI/2);
+  for(const [a,h,w] of B.langues)c.save(),c.rotate(a),FXN.flamme(c,0,-B.r*.35,w*k,h*k*(1+.16*Math.sin(t*17+a*9)),-a*6,t*13+a*5),c.restore();
+  c.restore();
+  FXN.braise(c,x,y,B.r*k,t);
 }
 /* Chaîne du Colosse : « hk » va de 0 (elle est enroulée sur son torse) à 1 (déroulée dans sa main) ; le même nombre règle les maillons du torse et la longueur dans la main */
 function hookStep(o,target,t){
@@ -354,10 +365,11 @@ function drawBoss(){
   /* flammes de rage découpées, derrière lui (l'ancienne aura disparaît) */
   if(RP.f>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,reduce?0:t,RP.f);ctx.restore()}
   if(Math.abs(dy)<60)COLOSSE.ombres(ctx,{fx:legs.f[0],fl:legs.f[1],fa:legs.f[2],nx:legs.n[0],nl:legs.n[1],na:legs.n[2],plie:R.plie+RU.plie},X0,DECK,s,1-Math.min(1,Math.abs(dy)/60));   /* ombres de contact : ses deux pieds pèsent sur le pont */
+  {const L=G.feuTr||(G.feuTr=[]);while(L.length&&(!feuB()||G.time-L[0][2]>VFX.boule.queue||L[0][2]>G.time))L.shift();if(feuB())trPose(L,2,[tip[0],tip[1],G.time])}
   ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);
   const rig=COLOSSE.draw(ctx,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],ham:cb.ham,legs,look:CW.look,eyes:CW.eyes,breath:t,smoke:.8+.6*CW.menace,
     plie:R.plie+RU.plie,tete:R.tete+RU.tete+vt,nn:[R.nn[0]+RU.nn[0]+vn[0],R.nn[1]+RU.nn[1]+vn[1]],fissure:R.fissure,rage:RP.rage,eteint:R.eteint,flash:R.flash,
-    tip:toP(tip),sag:pz.sag/s,heat:pz.heat,t,warm,jaw,hurt:G.recoil>.3,wound:G.wound,
+    feu:feuB()?(c,x,y)=>drawBouleFeu(c,x,y,toP):null,tip:toP(tip),sag:pz.sag/s,heat:pz.heat,t,warm,jaw,hurt:G.recoil>.3,wound:G.wound,
     back:applyM=>{
       /* ailes dans le dos : celles de la phase III (maquette colosse-clocher.js, calques cuits à la première image), attachées au buste */
       COLOSSE.ailes(ctx,{lean:p[0],drop:p[1],sx:p[2],plie:R.plie+RU.plie},{bat:reduce?0:Math.sin(t*1.8)*.03});
@@ -382,7 +394,7 @@ function drawBoss(){
   }
   colTip=tip;
   trVieux(G.trail,2);if(b.s==='strike'||b.s==='rebound'||b.s==='rewind')trPose(G.trail,2,[tip[0],tip[1],G.time]);
-  LB.fx.filet(ctx,G.trail,13);
+  if(!feuB())LB.fx.filet(ctx,G.trail,13);   /* la boule en feu a déjà sa traînée */
 }
 
 function drawPlayer(){
@@ -725,7 +737,7 @@ function render(){
   drawEmbers(0,70,1);
   ctx.drawImage(pBridge(),0,0,W,H);
   BRD.lum(reduce?0:G.time,ctx,G.ix||0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);drawSombre();fxNuit(G.flash);
-  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();if(G.boss.dbl&&(G.boss.s==='windup'||G.boss.s==='strike'))drawDblTell(G.boss.t);drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
+  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
   ctx.restore();

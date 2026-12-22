@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Demi-tour du Veilleur au hub : avant / après</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0c0f1c;color:#e9e4d6;font:600 13px/1.2 system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+#bar{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left));background:#12162a;flex:none}
+button{font:inherit;color:#cfc9ba;background:#1d2340;border:1px solid #343c63;border-radius:6px;min-height:34px;padding:0 11px;white-space:nowrap;cursor:pointer}
+button[aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1a1420}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.g{display:flex;gap:4px;align-items:center}[hidden]{display:none!important}
+#vue{flex:1;position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}iframe.loin{visibility:hidden}
+#gp{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0c0f1c}
+.c{position:relative;min-width:0;min-height:0;overflow:hidden}.c canvas{position:absolute;inset:0;width:100%;height:100%}.c b{position:absolute;left:10px;top:8px;font-size:15px}
+#att{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;opacity:.7}
+#pose{width:min(38vw,300px);accent-color:#e2b566;min-height:34px}
+</style></head><body>
+<div id="bar">
+<div class="g" id="ec"><button data-e="gros">Gros plan</button><button data-e="hub">Dans le hub</button></div>
+<div class="g" id="aa"><button data-a="0">Avant</button><button data-a="1">Après</button></div>
+<div class="g" id="vi"><button data-v="1">Vitesse réelle</button><button data-v=".25">Ralenti 4×</button><button data-v=".1">Ralenti 10×</button></div>
+<div class="g"><button id="re">Le faire se retourner</button></div>
+<div class="g" id="po"><button data-v="0">Image par image</button><input id="pose" type="range" min="0" max="120" value="40" aria-label="Moment du demi-tour" hidden></div>
+</div>
+<div id="vue"><div id="gp"><div class="c"><canvas id="c0"></canvas><b>Avant</b></div><div class="c"><canvas id="c1"></canvas><b>Après</b></div></div><div id="att">Chargement…</div></div>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={e:'gros',a:1,v:1,sens:-1},vue=$('#vue');let fr=null,LB=null;
+const win=()=>fr&&fr.contentWindow;
+function maj(){for(const [s,k,v] of [['#ec','e',st.e],['#aa','a',st.a],['#vi','v',st.v],['#po','v',st.v]])document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[k]===v||b.dataset[k]===v)));
+  const g=st.e==='gros';$('#gp').hidden=!g;$('#aa').hidden=g;$('#po').hidden=!g;$('#re').hidden=g;$('#pose').hidden=st.v!==0;if(fr)fr.classList.toggle('loin',g);if(!g&&st.v===0){st.v=1;return maj()}const w=win();if(w&&w.PLN){w.PLN.main=g;w.PLN.apres=!!st.a}}
+/* gros plan : le Veilleur se retourne en boucle ; même horloge des deux côtés */
+const PAUSE=1.7;let Z=0,vieux=0,tAv=20,N=null,face=1,dern=-1,der0=0;
+function fond(c,w,h,k,y,p){const g=c.createLinearGradient(0,0,0,y);g.addColorStop(0,'#141c38');g.addColorStop(1,'#46557f');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#232c4a';c.fillRect(0,y-3*k,w,h);c.fillStyle='#38446a';c.fillRect(0,y-3*k,w,1.5*k);
+  const l=c.createRadialGradient(0,0,0,0,0,1);l.addColorStop(0,'rgba(255,196,110,.42)');l.addColorStop(1,'rgba(255,170,90,0)');c.save();c.beginPath();c.rect(0,y-3*k,w,h);c.clip();c.translate(w/2+p*50*k,y+2*k);c.scale(120*k,20*k);c.fillStyle=l;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()}
+function dess(n,t,f){const cv=$('#c'+n),d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(cv.width!==(W*d|0)||cv.height!==(H*d|0)){cv.width=W*d|0;cv.height=H*d|0}
+  const c=cv.getContext('2d'),k=Math.min(H/205,W/235),y=H-14*k;c.setTransform(d,0,0,d,0,0);
+  if(n){N.va(f,t);N.at(t);fond(c,W,H,k,y,N.p);LB.drawWatcherTour(c,W/2,y,k,N,'idle',t,{glow:.55})}
+  else{fond(c,W,H,k,y,f);c.save();c.translate(W/2,y);c.scale(f*k,k);LB.drawWatcher(c,0,0,'idle',t,{glow:.55,far:f<0});c.restore()}}
+const sens=t=>Math.floor(t/PAUSE)%2?1:-1;
+function rejoue(q){/* image par image : tout est rejoué depuis le début du demi-tour, le tissu compris */N=LB.watcherTour(1);const t0=200;let t=t0-.5;for(;t<t0-1e-6;t+=1/60)muet(t,1);const f=q/120*1.4;for(let u=0;u<f-1e-6;u+=1/60)muet(t0+u,-1);dess(1,t0+f,-1);dess(0,t0+f,-1)}
+let mc=null;function muet(t,f){N.va(f,t);const cv=$('#c1');LB.drawWatcherTour(cv.getContext('2d'),0,-9e3,1,N,'idle',t,{glow:.55})}
+function image(now){requestAnimationFrame(image);if(!LB||st.e!=='gros')return;const dt=Math.min(.05,(now-vieux)/1000);vieux=now;
+  if(st.v===0){const q=+$('#pose').value;if(q!==dern){dern=q;rejoue(q)}return}if(dern>=0){dern=-1;N=LB.watcherTour(sens(Z));tAv+=300}
+  Z+=dt*st.v;const f=sens(Z);dess(0,tAv+Z,f);dess(1,tAv+Z,f)}
+(async()=>{try{const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  fr=document.createElement('iframe');fr.title='Hub';fr.allow='autoplay';fr.className='loin';fr.srcdoc=h;fr.onload=()=>{const w=win();LB=w.HUBP.LB;N=LB.watcherTour(sens(0));w.HUBP.commence();let a=0,z=0;w.PLN.tv=T=>{if(a)z+=Math.min(.1,T-a)*(st.v||1);else z=T;a=T;return z};$('#att').hidden=true;maj()};vue.prepend(fr)}catch(x){$('#att').textContent='Erreur : '+x.message}})();
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='re'){const w=win();st.sens=-w.HUBP.sens();w.HUBP.face(st.sens);return}if(d.e)st.e=d.e;else if(d.a)st.a=+d.a;else if(d.v!==undefined)st.v=+d.v;maj()});
+maj();requestAnimationFrame(image);
+</script></body></html>

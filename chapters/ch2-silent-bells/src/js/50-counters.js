@@ -54,7 +54,7 @@ function drawCounter(){
 /* ---------- visual help ---------- */
 /* the cue (LB.cue.track, shared/js/28-ui.js; decision docs/decisions/2026-12-19-aide-visuelle-frise.md): one frieze above the Watcher for the
    whole series: a real attack = a press, a beam or a held spell = a hold (ta to tb), a reflection = nothing to do. CUE_Y: height of the
-   frieze above the feet, per internal phase (in phase III the stamina bar sits at 206, the frieze goes above it). */
+   frieze above the feet, per internal phase. */
 const CUE_Y={1:208,2:208,3:214};
 /* displayed phases II (Elder, internal 1) and III (Lighthouse, internal 3): the Watcher and the boss stand mid-floor (A18: AV = 32 px lower than the floor's back edge); the scenery stays put, everything else of the frame (shadows, spells, impacts, counters, cues) follows */
 const ACT_DY={1:32,2:0,3:32};

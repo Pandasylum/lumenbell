@@ -6,6 +6,8 @@ const FXN=(()=>{
   const p=(x,y)=>{X[n]=x;Y[n]=y;n++};
   /* contour lisse fermé par les milieux */
   function lisse(c,col){if(n<3){n=0;return}c.fillStyle=col;c.beginPath();c.moveTo((X[n-1]+X[0])/2,(Y[n-1]+Y[0])/2);for(let i=0;i<n;i++){const k=i+1<n?i+1:0;c.quadraticCurveTo(X[i],Y[i],(X[i]+X[k])/2,(Y[i]+Y[k])/2)}c.closePath();c.fill();n=0}
+  /* Fonderie : fumée brune que le feu laisse derrière lui (ton, face claire, opacité) et feu plus clair, pour qu'il se détache de la lave sans contour */
+  const FUM=['#4a2540','#6d3a50',.8],TC=['#a82c18','#ea6a24','#ffb84e','#fff0b4'];
   /* flamme : langue souple, pied arrondi, pointe qui fouette, une petite langue sur le côté */
   function flamme(c,x,y,w,h,l,ph,a){if(h<2||a===0)return;const A=c.globalAlpha;if(a!=null)c.globalAlpha=A*a;const pied=Math.min(w*.3,h*.08);
     for(let j=0;j<4;j++){const s=[1,.72,.44,.2][j],ww=w*s*1.04,hh=h*(.22+.78*[1,.8,.56,.36][j]),q=Math.sin(ph+j*.55)*w*.8*s,q2=Math.sin(ph*1.3+1.4+j*.5)*w*.3*s,tx=x+l*(.2+.8*s)+q,ty=y-hh;
@@ -28,13 +30,15 @@ const FXN=(()=>{
   function rageDerriere(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);DOS.forEach(([x,y,w,h,l],i)=>{const v=(t*1.15+i*.37)%1;flamme(c,x,y,w,h*f*(.86+.14*Math.sin(t*9+i*2)),l,t*11+i*1.7);lambeau(c,x+l*(.7+v*.9)+Math.sin(t*6+i)*6,y-h*f*(.8+v*.75),w*.34*(1-v),h*.24*(1-v)*f,l*.2,t*13+i)});c.restore()}
   function rageSol(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);if(typeof Q!=='undefined'&&Q&&!R){for(let i=0;i<8;i++){const v=(t*1.05+i*.125)%1,sd=i%2?1:-1;lambeau(c,sd*(52+(i%3)*24)+Math.sin(t*5+i)*7,-16-v*120,8*(1-v)*f,60*Math.sin(Math.PI*(v*.8+.14))*f,sd*12,t*8+i)}c.restore();return}SOL.forEach((x,i)=>flamme(c,x,2,11+(i%3)*3,(34+(i%3)*18)*f*(.8+.2*Math.sin(t*15+i)),x<0?-9:9,t*13+i));c.restore()}
   /* tornade : entonnoir lisse, cinq rubans de feu qui tournent autour (dos sombre, devant clair), langues arrachées au sommet, pied qui rabote le sol */
-  function tornade(c,x,y,h,w,t,a){if(h<6)return;a=a==null?1:a;if(a<=.01)return;w*=1.5;h*=1.12;const A=c.globalAlpha;c.globalAlpha=A*Math.min(1,a*1.6);w*=.35+.65*Math.min(1,a*1.3);
+  function tornade(c,x,y,h,w,t,a,fume){if(h<6)return;a=a==null?1:a;if(a<=.01)return;w*=1.5;h*=1.12;const A=c.globalAlpha;c.globalAlpha=A*Math.min(1,a*1.6);w*=.35+.65*Math.min(1,a*1.3);
     const ax=u=>x+Math.sin(t*5.2-u*3.4)*w*.42*u,rr=u=>w*(.15+.62*u*u+.46*u)*(1+.09*Math.sin(t*14-u*9)+.05*Math.sin(t*23-u*21)),N=12;
     const ruban=(k,dv,ep,col)=>{const M=30;let on=0;const E=[];for(let i=0;i<=M;i++){const u=i/M*1.02,th=k*TAU/5+t*10.5-u*6.6,z=Math.sin(th)*(dv?1:-1);if(z>0){const r=rr(u)*(dv?1.05:.98),px=ax(u)+Math.cos(th)*r,py=y-u*h+Math.sin(th)*r*.24,e=ep*(.35+.9*u)*Math.pow(z,.7);E.push(px,py,e);on=1}
         if((z<=0||i===M)&&on){const m=E.length/3;if(m>1){for(let q=0;q<m;q++)p(E[q*3],E[q*3+1]-E[q*3+2]);for(let q=m-1;q>=0;q--)p(E[q*3],E[q*3+1]+E[q*3+2]*.6);lisse(c,col)}n=0;E.length=0;on=0}}};
+    /* fumée : des volutes que la tornade laisse derrière elle (côté Colosse), sans contour ; le feu, plus clair, se détache dessus */
+    if(fume){for(let i=0;i<16;i++){const v=(t*.85+i/16)%1,u=.12+.86*((i*7)%16)/15;vol(ax(u)+rr(u)*.45+v*w*(1.5+.7*u),y-u*h*(.98+.1*v)-v*h*.14+Math.sin(t*3+i*2)*4,h*(.085+.075*u)*Math.sin(Math.PI*Math.min(1,.22+v*.78)))}volutes(c,FUM[0],FUM[1],FUM[2]*Math.min(1,h/70))}
     for(let k=0;k<5;k++)ruban(k,0,h*.05,'#6e1a18');
-    for(let j=0;j<2;j++){const s=[1,.62][j],H=[1,.9][j];for(let i=0;i<=N;i++){const u=i/N*H;p(ax(u)-rr(u)*s*.86,y-u*h)}for(let i=N;i>=0;i--){const u=i/N*H;p(ax(u)+rr(u)*s*.86,y-u*h+(i===N?-4:0))}lisse(c,j?'#c2431c':'#8e2418')}
-    for(let k=0;k<5;k++){ruban(k,1,h*.058,k%2?'#ff9a35':'#ea6a24');ruban(k+.13,1,h*.022,'#ffe08a')}
+    for(let j=0;j<2;j++){const s=[1,.62][j],H=[1,.9][j];for(let i=0;i<=N;i++){const u=i/N*H;p(ax(u)-rr(u)*s*.86,y-u*h)}for(let i=N;i>=0;i--){const u=i/N*H;p(ax(u)+rr(u)*s*.86,y-u*h+(i===N?-4:0))}lisse(c,fume?j?'#d4501f':'#7a1c18':j?'#c2431c':'#8e2418')}
+    for(let k=0;k<5;k++){ruban(k,1,h*.058,fume?k%2?'#ffb84e':'#ff9a35':k%2?'#ff9a35':'#ea6a24');ruban(k+.13,1,h*(fume?.032:.022),fume?'#fff0b4':'#ffe08a')}
     for(let i=0;i<6;i++){const v=(t*1.5+i/6)%1,th=i*2.1+t*3,s=Math.cos(th),r=rr(1),bx=ax(1)+s*r*(.7+.5*v),by=y-h*(1+.16*v)+6;flamme(c,bx,by,w*.22*(1-v*.8),h*.3*(1-v),s*w*.9,t*15+i*2)}
     for(let i=0;i<8;i++){const v=(t*1.1+i*.125)%1,u=.12+v*.8,sd=i%2?1:-1,z=Math.sin(Math.PI*Math.min(1,v*1.1));lambeau(c,ax(u)+sd*rr(u)*.93,y-u*h+h*.05,w*.13*z,h*(.13+.1*u)*z,sd*w*(.28+.3*u),t*11+i*2)}
     for(let i=0;i<4;i++)flamme(c,ax(0)+(i-1.5)*w*.26,y+2,w*.13,h*.15*(1+.3*Math.sin(t*17+i*2)),(i-1.5)*w*.3,t*16+i);
@@ -83,8 +87,10 @@ const FXN=(()=>{
     c.fillStyle=T[1];c.beginPath();I.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill();
     if(braise){const V=[[-.95,-.1],[-.4,-.12],[-.12,.2],[.34,.05],[.86,-.34]],W=[[-.12,.2],[-.2,.62],[.02,.95]],U=[[-.4,-.12],[-.3,-.62]];c.lineCap='round';c.lineJoin='round';for(const [w,col] of [[.24,'#5a1414'],[.15,'#e9561b'],[.06,'#ffd28a']]){c.strokeStyle=col;c.lineWidth=w*r*braise;c.beginPath();for(const L of [V,W,U])L.forEach((v,i)=>{const z=q(v[0],v[1]);i?c.lineTo(z[0],z[1]):c.moveTo(z[0],z[1])});c.stroke()}}}
   /* sillage de feu derrière un projectile : D = points du plus récent au plus ancien */
-  const FIL=[];function sillage(c,D,r){FIL.length=0;for(let i=D.length-1;i>=0;i--)FIL.push(D[i]);const nb=FIL.length;if(nb<3)return;
-    for(let j=0;j<4;j++){const k=[1,.74,.46,.2][j],s0=[0,.12,.3,.5][j]*(nb-1);for(let q=0;q<2;q++)for(let i=0;i<=8;i++){const e=(q?8-i:i)/8,f=lp(s0,nb-1,e),a=Math.floor(f),b=Math.min(nb-1,a+1),A=FIL[a],B=FIL[b],px=lp(A[0],B[0],f-a),py=lp(A[1],B[1],f-a),C=FIL[Math.max(0,b-1)],E=FIL[Math.min(nb-1,a+1)],dx=(E[0]-C[0])||(FIL[nb-1][0]-FIL[nb-2][0]),dy=(E[1]-C[1])||(FIL[nb-1][1]-FIL[nb-2][1]),L=Math.hypot(dx,dy)||1,w=r*k*Math.pow(e,.8)*(1+.16*Math.sin(e*9+px*.09+j));p(px-dy/L*w*(q?-1:1),py+dx/L*w*(q?-1:1))}lisse(c,T4[j])}}
+  const FIL=[];function sillage(c,D,r,fume){FIL.length=0;for(let i=D.length-1;i>=0;i--)FIL.push(D[i]);const nb=FIL.length;if(nb<3)return;
+    /* fumée : elle sort du feu, monte et s'attarde derrière la traînée (point de départ A, sens de fuite dx, dy) */
+    if(fume!=null){const A=FIL[nb-1],dx=(FIL[0][0]-A[0])*1.35,dy=(FIL[0][1]-A[1])*1.35;for(let i=0;i<13;i++){const v=(fume*1.1+i/13)%1,q=((i*5)%13)/12-.5;vol(A[0]+dx*v+q*r*.9,A[1]+dy*v+q*r*1.5-r*(.4+.8*v),r*(.78+.62*v)*Math.sin(Math.PI*Math.min(1,.25+v*.75)))}volutes(c,...FUM)}
+    for(let j=0;j<4;j++){const k=[1,.74,.46,.2][j],s0=[0,.12,.3,.5][j]*(nb-1);for(let q=0;q<2;q++)for(let i=0;i<=8;i++){const e=(q?8-i:i)/8,f=lp(s0,nb-1,e),a=Math.floor(f),b=Math.min(nb-1,a+1),A=FIL[a],B=FIL[b],px=lp(A[0],B[0],f-a),py=lp(A[1],B[1],f-a),C=FIL[Math.max(0,b-1)],E=FIL[Math.min(nb-1,a+1)],dx=(E[0]-C[0])||(FIL[nb-1][0]-FIL[nb-2][0]),dy=(E[1]-C[1])||(FIL[nb-1][1]-FIL[nb-2][1]),L=Math.hypot(dx,dy)||1,w=r*k*Math.pow(e,.8)*(1+.16*Math.sin(e*9+px*.09+j));p(px-dy/L*w*(q?-1:1),py+dx/L*w*(q?-1:1))}lisse(c,(fume!=null?TC:T4)[j])}}
   /* rayon de lumière : naît fin à la lanterne, s'épanouit sur la cible, finit rond ; il se referme en s'amincissant */
   function rayon(c,f,to,u,w){if(u<=0||u>=1)return;const l=eo(u/.16),g=1-sm((u-.62)/.38),dx=(to[0]-f[0])*l,dy=(to[1]-f[1])*l,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
     for(const [s,col] of [[1,'#d9973a'],[.74,'#ffd66a'],[.5,'#ffefb4'],[.24,'#fffbea']]){const ww=w*s*g;for(let q=0;q<2;q++)for(let i=0;i<=8;i++){const v=(q?8-i:i)/8,h=ww*(.14+.86*Math.pow(v,.75))*(1+.07*Math.sin(v*11-u*40))*(q?-1:1);p(f[0]+dx*v+nx*h,f[1]+dy*v+ny*h);if(!q&&i===8)p(f[0]+dx+dx/L*ww*.9,f[1]+dy+dy/L*ww*.9)}lisse(c,col)}
@@ -94,6 +100,8 @@ const FXN=(()=>{
     etoile(c,L[0],L[1],(12+30*k)*f,8,t*3,'#ffd66a',.5);etoile(c,L[0],L[1],(7+15*k)*f,8,-t*4,'#fffbea',.55)}
   /* boule de feu : cœur qui bout, chevelure qui traîne */
   function boule(c,s,e,u,t){const D=[];for(let i=0;i<=8;i++){const v=Math.max(0,u-i*.045);D.push([lp(s[0],e[0],v),lp(s[1],e[1],v)+Math.sin(v*14-t*3)*2.5*i*.4])}sillage(c,D,17);const q=D[0];for(let j=0;j<4;j++){const r=[19,15.5,11,6][j];for(let i=0;i<10;i++){const a=i*TAU/10+t*5*(j%2?-1:1);p(q[0]+Math.cos(a)*r*(1+.13*Math.sin(i*2.6+t*17+j)),q[1]+Math.sin(a)*r*(1+.13*Math.sin(i*2.6+t*17+j)))}lisse(c,T4[j])}}
+  /* braise : le feu qui colle à un projectile, quatre tons, bord qui bout */
+  function braise(c,x,y,R,t){for(let j=0;j<4;j++){const r=R*[1.16,1.07,.96,.86][j];for(let i=0;i<11;i++){const a=i*TAU/11+t*3*(j%2?-1:1),k=1+.12*Math.sin(i*2.6+t*17+j);p(x+Math.cos(a)*r*k,y+Math.sin(a)*r*k)}lisse(c,T4[j])}}
   /* onde de flammes : une crête qui déferle, penchée vers sa cible, et sa traîne basse */
   function vague(c,x,y,H,sg,t){const M=7,L=235;for(let j=0;j<4;j++){const k=[1,.77,.52,.3][j],l=L*[1,.9,.76,.56][j],b=j*7;p(x+sg*(16-b),y+4-j*2);p(x+sg*(30-b),y-H*k*.16);p(x+sg*(24-b),y-H*k*.44);
       for(let i=0;i<=M;i++){const v=i/M,r=((i*4+2)%5)/4,h=H*k*Math.pow(1-v*.93,1.15)*(i?.72+.3*r:1)*(1+.09*Math.sin(t*15+i*2.3+j*.5)),px=x-sg*(l*v+b),pe=h*(.3+.05*Math.sin(t*10+i));if(i){p(px+sg*l*.5/M+sg*h*.05,y-h*.36)}p(px+sg*(l*.035+pe*.55),y-h*.66);p(px+sg*pe*1.35,y-h*1.13);p(px+sg*(pe*.3-l*.035),y-h*.7)}
@@ -109,7 +117,7 @@ const FXN=(()=>{
   function gerbe(c,u,B,t){if(u>=1)return;const o=eo(u*2.2),f=1-sm((u-.3)/.66),M=13;for(let j=0;j<4;j++){const k=[1,.8,.56,.32][j]*(1-.35*u*Math.min(1,j));if(f<=.03)break;for(let i=0;i<M;i++){const a=-Math.PI+(i+.5)/M*TAU+Math.sin(i*5.3)*.16,up=.72+.38*Math.max(0,-Math.sin(a)),R=(46+72*((i*7)%5+1)/5)*B*o*k*up*(.55+.45*f),r=(26+20*f)*B*o*k*f,w=.5*TAU/M*(.25+.75*f),tw=.05+.1*Math.sin(t*11+i);
         p(Math.cos(a-w)*r,Math.sin(a-w)*r);p(Math.cos(a-w*.35+tw*.25)*R*.78,Math.sin(a-w*.35+tw*.25)*R*.78);p(Math.cos(a+tw)*R*1.16,Math.sin(a+tw)*R*1.16);p(Math.cos(a+w*.4+tw*.1)*R*.62,Math.sin(a+w*.4+tw*.1)*R*.62)}lisse(c,T4[j])}
     for(let i=0;i<8;i++){const a=-Math.PI*(.06+.88*i/7),v=cl((u-.12)/.8);if(v<=0||v>=1)continue;const d=(70+34*(i%3))*B*(.6+.8*eo(v)),z=1-v;lambeau(c,Math.cos(a)*d,Math.sin(a)*d-26*v,7*z*B,44*z*B,Math.cos(a)*16,t*9+i)}}
-  return{lambeau,rugi,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
+  return{braise,lambeau,rugi,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
 })();
 
 /* ===== COLFX : les aides de dessin que se partagent les trois phases (réaction, aplat, éclat d'impact, éclats, flammes, jet) =====
