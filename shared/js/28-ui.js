@@ -417,7 +417,7 @@ LB.pause=(()=>{
     q('#pBody').textContent=LB._('The current fight will be lost.','Le combat en cours sera perdu.');
     q('#pResume').textContent=LB._('Resume','Reprendre');{const b=document.getElementById('retryBtn');q('#pRetry').textContent=b&&b.textContent.trim()||LB._('Retry','Réessayer')}q('#pOpt').textContent=LB._('Options','Options');q('#pMenu').textContent=LB._('Menu','Menu');
     q('#pLeave').textContent=LB._('Leave','Quitter');q('#pStay').textContent=LB._('Stay','Rester')}
-  return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden)return;setView('main');ov.hidden=false;try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;setView('main')}},
+  return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden)return;setView('main');ov.hidden=false;LB.feats.pause(true);try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;LB.feats.pause(false);setView('main')}},
     visible(){return!!ov&&!ov.hidden},resume(){if(h.onResume)h.onResume()},get view(){return view},
     stay(){if(view!=='confirm')return false;setView('main',true);return true},enter(){if(!this.stay())this.resume()},get el(){return ov}};
 })();

@@ -87,18 +87,19 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 81 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
 | 82 | *Do not press.* | *N'appuie pas.* |
 | 83 | `o.en` | `o.fr` |
-| 84 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 85 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
-| 86 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 87 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 88 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
-| 89 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
-| 90 | Action | Action |
-| 91 | Pause | Pause |
-| 92 | Retry | Réessayer |
-| 93 | Space | Espace |
-| 94 | Shift | Maj |
-| 95 | Keys | Touches |
-| 96 | Default | Par défaut |
-| 97 | `S.label[0]` | `S.label[1]` |
-| 98 | `o[1]` | `o[2]` |
+| 84 | To unlock | À débloquer |
+| 85 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 86 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 87 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 88 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 89 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
+| 90 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
+| 91 | Action | Action |
+| 92 | Pause | Pause |
+| 93 | Retry | Réessayer |
+| 94 | Space | Espace |
+| 95 | Shift | Maj |
+| 96 | Keys | Touches |
+| 97 | Default | Par défaut |
+| 98 | `S.label[0]` | `S.label[1]` |
+| 99 | `o[1]` | `o[2]` |

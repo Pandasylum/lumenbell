@@ -116,15 +116,15 @@ function appuieP1(){const F=S.f,p=S.pl;if(F.chute)return;let q=cible();if(q&&q.l
   if(!LB.hero.press(p,g==='bloc'||q&&q.k==='souffle'?'block':'dodge',gt))return;
   if(g==='bloc'||q&&q.k==='souffle'){F.garde=gt;return}
   if(g==='breche'&&q.th-gt<=LB.hero.dur('dodge').act+.02){q.saute=true;const B=P1T.breche;glisse(q.u+q.w+B.rive-F.cam-HU-P1T.v*(B.bond+.06),B.bond,gt+.06)}
-  F.act.push({k:g==='cote'?'cote':g==='tenir'?'tenir':'saut',t0:gt,rel:g==='tenir'?null:gt});son('elan')}
+  F.act.push({k:g==='cote'?'cote':g==='tenir'?'tenir':'saut',t0:gt,rel:g==='tenir'?null:gt});son('elan');}
 function relacheP1(){const F=S.f,c=F.charge,d=gt-S.pressT;for(const a of F.act)if(a.rel==null)a.rel=gt;if(!c)return;F.charge=null;
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'&&!(c.q.lecon&&d>=LB.HERO_T.release.min)){F.act=F.act.filter(a=>a.k!=='charge'||a.t0!==c.t0);return}
   const q=c.q,A=LB.hero.dur('dodge').act,b=P1T.mur.bond;
   if(q.lecon){q.th=gt+.22;F.lecon=null;leconFaite=true;allure(1,P1T.lecon.part)}
   if(!LB.hero.press(S.pl,'dodge',gt))return;F.act.push({k:'grand',t0:gt,rel:gt,c:c.t0,cam:F.cam});son('bond');
-  if(q.k==='mur'&&q.th-gt<=A+.02){q.saute=true;glisse(b[0]+(q.lecon?20:0),b[1],gt+.04)}}
+  if(q.k==='mur'&&q.th-gt<=A+.02){q.saute=true;LB.feats.unlock('4-bond');glisse(b[0]+(q.lecon?20:0),b[1],gt+.04)}}
 /* ---------- chute dans une brèche : le noir, un PV, il reprend un peu avant ---------- */
-function tombeDans(g){const F=S.f;F.chute={t0:gt,g};F.charge=null;F.act=[];S.held=false;allure(0,.1);LB.feats.hit('tap');S.hp--;S.hits++;son('vide');vies();LB.parfait.fin();if(F.cur)F.cur.parf=-9;if(S.hp<=0)meurt()}
+function tombeDans(g){const F=S.f;F.chute={t0:gt,g};F.charge=null;F.act=[];S.held=false;allure(0,.1);LB.feats.hit('tap');LB.feats.unlock('4-glisse');S.hp--;S.hits++;son('vide');vies();LB.parfait.fin();if(F.cur)F.cur.parf=-9;if(S.hp<=0)meurt()}
 /* ---------- les bruits suivent l'image : chaque sort, dalle et pas sonne à son instant, une fois ---------- */
 function bruits(){const F=S.f,joue=(o,L)=>{o.sons=o.sons||0;while(o.sons<L.length&&gt>=o[L[o.sons][1]]+L[o.sons][2]){const [k,r,d]=L[o.sons++];if(gt<o[r]+d+.3)son(k)}};
   if(S.mode==='play'){for(const q of F.q)if(!q.dup)joue(q,BRUIT[q.k]);for(const g of F.gaps)joue(g,BRUIT.dalle)}

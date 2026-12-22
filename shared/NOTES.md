@@ -21,7 +21,8 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/20-watcher.js` | `LB.WATCHER_T`, `LB.WATCHER_POSES`, `LB.drawWatcher`, `drawWatcherBody`, `drawLantern`, `drawScepter`, `lanternBeam`, `drawBlock`, `watcherLanternCol`, `WATCHER_SIL`, `drawWatcherSil` |
 | `js/24-cine.js` | `LB.CINE_T`, `LB.CINE_CSS`, `LB.cine`, `LB.TITLE_T`, `LB.title`, `LB.rgba`, `LB.CH_COL`, `LB.BRAND`, `LB.NEXT_T`, `LB.nextCard` |
 | `js/28-ui.js` | `LB.MENU_T`, `LB.UI_CSS`, `LB.tx`, `LB.menu`, `LB.card`, `LB.pause`, `LB.motion`, `LB.hubEnd`, `LB.input`, `LB.hud`, `LB.help`, `LB.helpOffer`, `LB.CUE_T`, `LB.cue`, `LB.settings` / `LB.SETTINGS_T`, `LB.HUB`, `LB.fromHub`, `LB.toHub`, `LB.VERSION` |
-| `js/31-feats.js` | `LB.FEATS`, `LB.feats.unlock(id)`, `.add(compteur,n)`, `.state()`, `.gesture(geste)`, `.toast(id)`, `.busy`, `.hall(canvas,info)` : hauts faits (table, état `lb-feats`, cloche en combat, carillon du hub) ; son commun `shared/sounds/haut-fait.mp3` |
+| `js/31-feats.js` | `LB.FEATS`, `LB.feats.unlock(id)`, `.add(compteur,n)`, `.state()`, `.gesture(geste)`, `.toast(id)`, `.busy`, `.tours(n)` (chapitres ouverts), `.pause(oui)`, `.liste() .lit() .rang() .paliers() .titre() .avance() .compte() .sonne()` : hauts faits (table des textes, conditions, état `lb-feats`, cloche en combat) ; son commun `shared/sounds/haut-fait.mp3` |
+| `js/40-cloches.js` | `LB.cloches` : `sprite(f,{on,nue,pal,neige,k,jet})`, `pose(c,sp,x,y,s,ang,rel)`, `PG` (couleurs par page) : les cloches des hauts faits, en volume, gravure comprise |
 | `js/18-boss-diff.js` | `LB.BOSS_DIFF` (PV et seuils des boss), `LB.BOSS_OVERRIDE`, `LB.BOSS_RULES`, `LB.rageState`, `LB.healFor` (règles de `CLAUDE.md` « Difficulté et chapitres ») |
 | `css/gate.css` | Source unique de l'écran de démarrage et du voile de premier rendu : injecté par `build/assemble.py` (`@gate`, `@gate-js`) ; ne jamais recopier ces règles à la main (le build échoue) |
 | `svg/watcher-menu.svg` | Silhouette du Veilleur des menus (hors `parts.txt` : ligne `@svg watcher-menu.svg <encre>`, `{ink}` = encre du décor) |
@@ -147,3 +148,6 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 22 déc. 2026 · Fluidité sur mobile
 `11-prep.js` : `LB.prep`. Un dessin à blanc ne doit rien laisser derrière lui : toute mémoire vivante (ressort, compteur d'images, finesse retenue, son) se garde par `if(!LB.prep.actif())`, sinon l'image d'entrée change.
 `09-mem.js` : `LB.mem.attend(écran)` (calques de l'écran qui vient, gardés jusqu'à son entrée), `legue:[écrans]` dans `LB.mem.set` (libéré après `MEM_T.idle` au lieu d'à l'entrée). `24-cine.js` : `LB.cine.guette(fn)`, rappel au début et à la fin d'un film ; `34-menu-scene.js` s'arrête sous un film. Décision `docs/decisions/2026-12-22-fluidite-mobile.md`.
+
+## 22 déc. 2026 · Hauts faits refaits
+Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` comment le gagner, `q` paliers, `s` secret), une gravure dans `40-cloches.js`, une condition dans `CHF`, `PHF`, `RIRE` ou un `LB.feats.unlock(id)` au chapitre. L'id commence par le numéro du chapitre : il n'existe que si sa tour est ouverte (`LB.feats.tours`, appelé par le hub). « Let’s-a go! » vient de `LB.hero.saute()`. Décision `docs/decisions/2026-12-22-succes.md`.

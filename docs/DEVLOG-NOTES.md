@@ -407,3 +407,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Tutoriel est refait : chaque geste se joue dans un décor du jeu, avec la touche ou le doigt qui s'enfonce au bon moment.
 - Les gestes pas encore découverts disent quel chapitre les ouvre ; quatre nouveaux : riposter, le geste parfait, trop tôt, sauter.
 - Chapitre IV : quand le Veilleur prend son élan pour un long saut, la neige se soulève à ses pieds, puis part sous son bond.
+- Les Hauts faits sont refaits : un carillon par chapitre, des cloches en volume qui s'allument, et une ligne qui dit comment gagner chacune.
+- Nouveaux titres pleins de clins d'œil, et dix-neuf hauts faits de plus, dont quatorze pour le Chapitre IV (« Let's-a go! », « J'ai glissé, chef »).
