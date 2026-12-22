@@ -21,7 +21,7 @@ function drawEpilogue(t){
   const shot=t<EPI_TITLE?EPI_SHOTS.filter(s=>t>=s).length-1:4;   // carton 5 (next chapter): LB.nextCard over the forest-green card of the mock-up
   const qa=epiQuake(t);ctx.save();if(qa>0)ctx.translate(Math.sin(t*61)*qa,Math.cos(t*47)*qa*.8);
   CDA.outro(shot,t-(shot<4?EPI_SHOTS[shot]:EPI_TITLE));ctx.restore();
-  ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.fillRect(p.x+p.vx*q*30,p.y+p.vy*q*30+p.g*q*q*300,p.r,p.r)}ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;drawPart(ctx,p,q,k)}ctx.restore();
   EFXL.forEach((c,i)=>{if(t>=c[0]&&once('efx'+i))MUSIC.fx(c[1])});
   if(t>=EPI_SHOTS[1]&&once('epmus')&&!MUSIC.scoring)setTheme(4);   // without the outro file (MUSIC.score), the menu theme comes back after the silent first shot   // the menu theme comes back after the silent first shot
 }

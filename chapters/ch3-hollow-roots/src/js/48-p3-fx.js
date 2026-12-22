@@ -39,7 +39,7 @@ const fly=u=>{u=cl(u,0,1);return u*(.55+.45*u)};
 function tint(c,a){if(a>0){c.fillStyle='rgba(120,210,90,'+(.08*a)+')';c.fillRect(0,0,W,H)}}
 function lift(c,a){if(a>0){c.fillStyle='rgba(255,246,214,'+a+')';c.fillRect(0,0,W,H)}}
 function bars(c,k){if(k>0){c.fillStyle='#000';c.fillRect(0,0,W,62*k);c.fillRect(0,H-62*k,W,62*k)}}
-function glas(c,u){for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;c.strokeStyle='rgba(226,220,160,'+(.6*(1-v))+')';c.lineWidth=1.6;c.beginPath();c.arc(BELL[0],BELL[1],14+v*60,0,TAU);c.stroke()}}
+function glas(c,u){for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;LB.fx.onde(c,BELL[0],BELL[1],14+v*60,14+v*60,v,4.5,OND_G,k*1.7)}}
 
 /* ---------- forme I : bras au repos et poses ---------- */
 const SHL=[-118,-150],SHR=[122,-140];   /* épaule = le nœud de racines au flanc du tronc (pivot du bras) */
@@ -83,10 +83,9 @@ const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 /* charge à la lanterne, la nuit tombe et l'orage roule sur la lune ; l'ambre part (cloche / éclats / rayon / tir) et frappe la blessure ;
    la foudre tombe deux fois au même endroit (trois au finish) ; stroboscope ; le sol se fend en étoile, l'onde et les mottes ; arcs sur la plaie */
 const CT={charge:.55,hit:.9,b2:.34,dur:2.9};
-function eclair(c,a,b,seed,n,amp,w){const r=rnd(seed),p=[a];for(let i=1;i<n;i++)p.push([lerp(a[0],b[0],i/n)+(r()-.5)*amp,lerp(a[1],b[1],i/n)+(r()-.5)*amp*.3]);p.push(b);c.lineJoin='miter';c.lineCap='butt';
-  for(const [lw,col] of [[w*3.2,'rgba(140,160,255,.38)'],[w*1.7,'#b9c6ff'],[w,'#ffffff']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}return p}
-function star(c,x,y,r,n,rot,col,ins){if(r<=1)return;c.fillStyle=col;c.beginPath();for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,q=i%2?r*ins:r;i?c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q):c.moveTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fill()}
+const eclair=LB.fx.orage,star=(c,x,y,r,n,rot,col,ins)=>{if(r>1)LB.fx.etoile(c,x,y,r,n,rot,col,ins)};
 function lueurB(c,x,y,r,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(170,190,255,'+a+')');g.addColorStop(.35,'rgba(170,190,255,'+a*.4+')');g.addColorStop(1,'rgba(170,190,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}   /* lueur pleine (pas de mode additif) : éclair de l'orage */
+const OND_F=['#8ea2f4','#eef2ff'];
 /* un coup de foudre (u : secondes depuis l'impact) : le trait, ses branches, les fourches qui courent au sol */
 function foudre(c,u,p,gy,seed,w){if(u<0||u>.7)return;const s=seed+((u*22)|0),a=u<.4?1:1-(u-.4)/.3;c.save();c.globalAlpha=a;lueurB(c,p[0],p[1],210,.55*a);
   const tr=eclair(c,[p[0]+50,-30],p,s,10,90,w*(u<.28?1:.6));
@@ -96,8 +95,8 @@ function foudre(c,u,p,gy,seed,w){if(u<0||u>.7)return;const s=seed+((u*22)|0),a=u
 /* le sol se fend en étoile sous lui, l'onde file, les mottes volent ; u : secondes depuis l'impact */
 function solFendu(c,x,gy,u,al,big){if(u<0||al<=0)return;const k=ez(cl(u/.14)),S=big?1.35:1;c.save();c.globalAlpha=al;c.save();c.translate(x,gy);c.scale(1,.2);const r=rnd(9);
   for(let i=0;i<11;i++){let an=i*TAU/11+r()*.3,d=0;const p=[[0,0]];for(let j=0;j<4;j++){d+=(34+r()*30)*k*S;an+=(r()-.5)*.6;p.push([Math.cos(an)*d,Math.sin(an)*d])}
-    for(const [w,col] of [[15,'#0c0a14'],[6,'rgba(185,198,255,'+(u<1.2?1:Math.max(0,1-(u-1.2)))+')']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();p.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}c.restore();
-  if(u<.6){const v=u/.6,R0=(40+v*430)*S;c.strokeStyle='rgba(200,214,255,'+(1-v)+')';c.lineWidth=13*(1-v)+2;c.beginPath();c.ellipse(x,gy,R0,R0*.11,0,0,TAU);c.stroke();
+    const f=u<1.2?1:Math.max(0,1-(u-1.2));LB.fx.brisure(c,p,1,12,'#0c0a14',1);if(f>0){LB.fx.brisure(c,p,1,4.6,'rgba(127,147,240,'+f+')',1);LB.fx.brisure(c,p,.8,2,'rgba(238,242,255,'+f+')',1)}}c.restore();
+  if(u<.6){const v=u/.6,R0=(40+v*430)*S;if(v>0)LB.fx.onde(c,x,gy,R0,R0*.11,v,22,OND_F,.6);
     for(let i=0;i<9;i++){const s=i-4,px=x+s*(20+v*60)*S,py=gy-Math.sin(v*Math.PI)*(60+(i*37)%70)*S,R_=9+(i%3)*4,q=v*7+i;c.fillStyle=i%2?'#1e2116':'#2c2c1d';c.beginPath();for(let j=0;j<3;j++){const a=q+j*2.1;j?c.lineTo(px+Math.cos(a)*R_,py+Math.sin(a)*R_):c.moveTo(px+Math.cos(a)*R_,py+Math.sin(a)*R_)}c.fill()}}c.restore()}
 /* arcs électriques sur la plaie */
 function arcs(c,p,R_,al,T){if(al<=.02)return;c.save();c.globalAlpha=al;const r=rnd(5+((T*16)|0));for(let i=0;i<4;i++){const a=r()*TAU,b=a+1+r()*2;eclair(c,[p[0]+Math.cos(a)*R_,p[1]+Math.sin(a)*R_*.8],[p[0]+Math.cos(b)*R_,p[1]+Math.sin(b)*R_*.8],(r()*900|0)+1,5,30,1.6)}c.restore()}
@@ -110,13 +109,13 @@ const cShake=(u,big)=>u==null?0:bump(u,CT.hit-.01,CT.hit+.02,CT.hit+.8)*(big?11:
 /* stun du boss : sonné, il plie, puis se reprend */
 const cStun=u=>u==null?0:bump(u,CT.hit,CT.hit+.15,CT.hit+1.6);
 function contre(c,lt,ca,L,tg,kind,seed,o){o=o||{};const u=lt-ca;if(u<0||u>CT.dur)return;const gy=o.gy||STY+4,gx=o.gx||tg[0],T=lt+10;
-  if(u<CT.charge){const k=u/CT.charge;for(let i=0;i<3;i++){const r=(1-((k+i/3)%1))*70+6;c.strokeStyle='rgba(255,214,120,'+(.25+.6*k)+')';c.lineWidth=2;c.beginPath();c.arc(L[0],L[1],r,0,TAU);c.stroke()}
+  if(u<CT.charge){const k=u/CT.charge;for(let i=0;i<3;i++){const q=(k+i/3)%1,r=(1-q)*70+8;c.save();c.globalAlpha*=(.4+.6*k)*Math.sin(Math.PI*q);for(let j=0;j<2;j++){const a=i*2.1+q*4+j*Math.PI;LB.fx.virgule(c,L[0],L[1],r,r,a,a+1.5,6,OND_A[0],.75);LB.fx.virgule(c,L[0],L[1],r,r,a+.2,a+1.3,2.6,OND_A[1],.77)}c.restore()}
     c.fillStyle='rgba(255,251,234,'+(.5+.5*k)+')';c.beginPath();c.arc(L[0],L[1],3+5*k,0,TAU);c.fill()}
   const f=pg(u,CT.charge,CT.hit),post=u-CT.hit;
   if(f>0&&f<1){
     if(kind==='cloche'){const p=L2(L,tg,ez(f)),s=18+70*f;c.save();c.translate(p[0],p[1]);c.rotate(-.3+.3*f);
       for(const [w,col] of [[1.25,'rgba(255,190,80,.3)'],[1,'#ffd27a'],[.72,'#fff4d0']]){c.fillStyle=col;c.beginPath();c.moveTo(-s*.62*w,s*.5*w);c.quadraticCurveTo(-s*.58*w,-s*.5*w,0,-s*.62*w);c.quadraticCurveTo(s*.58*w,-s*.5*w,s*.62*w,s*.5*w);c.lineTo(s*.8*w,s*.62*w);c.lineTo(-s*.8*w,s*.62*w);c.closePath();c.fill()}
-      c.restore();for(let k=0;k<3;k++){const v=f-k*.18;if(v>0){c.strokeStyle='rgba(255,224,138,'+(.7*(1-v))+')';c.lineWidth=2.5;c.beginPath();c.arc(L[0],L[1],20+v*240,-.6,.6);c.stroke()}}}
+      c.restore();for(let k=0;k<3;k++){const v=f-k*.18;if(v>0){c.save();c.globalAlpha*=1-v;LB.fx.virgule(c,L[0],L[1],20+v*240,20+v*240,-.75,.75,11,OND_A[0]);LB.fx.virgule(c,L[0],L[1],20+v*240,20+v*240,-.55,.55,4.5,OND_A[1]);c.restore()}}}
     else if(kind==='eclats'){const r=rnd(seed);for(let i=0;i<11;i++){const d=r()*.25,v=pg(f,d,d+.75);if(v<=0||v>=1)continue;const arc=-80-r()*120,p=L2(L,tg,ez(v)),q=[p[0],p[1]+arc*Math.sin(v*Math.PI)];c.save();c.translate(q[0],q[1]);c.rotate(Math.atan2(tg[1]-L[1],tg[0]-L[0])+(r()-.5));
       for(const [w,col] of [[1.5,'rgba(255,190,80,.35)'],[1,'#ffd27a'],[.5,'#fffbea']]){c.fillStyle=col;c.beginPath();c.moveTo(16*w,0);c.lineTo(0,5*w);c.lineTo(-10*w,0);c.lineTo(0,-5*w);c.fill()}c.restore()}}
     else if(kind==='tornade'){/* une étincelle d'ambre court au sol jusque sous lui */const g=[VX+40,GYW+6],e=L2(g,[gx,gy],ez(Math.min(1,f*2.2)));if(f<.5)amber(c,[L2(g,e,Math.max(0,1-.35/Math.max(.01,f*2.2))),e],5,1)}
@@ -590,7 +589,7 @@ reg('reveil',RV.d,(c,lt,T)=>{
     under:c=>{chunks(c,CLODS,lt-RV.rise0+.1);sigil(c,lt<RV.slam?rn:1,fl,T);
       if(lt<RV.grab){CHEF.staffAt(c,CHX,CHY,GB,[GB[0]-STAFF_L,-6],T)}
       /* le choc de sève : du pied du bâton jusqu'au cercle */
-      const sv=pg(lt,RV.slam,RV.slam+.5);if(sv>0&&sv<1){c.strokeStyle='rgba(205,226,120,'+(1-sv)+')';c.lineWidth=3*(1-sv)+1;c.beginPath();c.ellipse(foot[0],foot[1],20+sv*240,(20+sv*240)*.12,0,0,TAU);c.stroke()}
+      const sv=pg(lt,RV.slam,RV.slam+.5);if(sv>0&&sv<1){LB.fx.onde(c,foot[0],foot[1],20+sv*240,(20+sv*240)*.12,sv,9,OND_V,1)}
       if(lt>RV.slam&&lt<RV.rise1+1){const L_=pg(lt,RV.slam,RV.slam+.35);for(let i=0;i<3;i++){c.strokeStyle='rgba(185,207,90,'+(.8*(1-pg(lt,RV.rise1,RV.rise1+1)))+')';c.lineWidth=2.4-i*.5;c.beginPath();for(let d=0;d<=L_*140;d+=7){const x=foot[0]-d,y=CHY+4+i*6+Math.sin(d*.07+i*1.7)*3;d?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
       drawChef(c,cx_,CHY,T,P,st);
       /* la cloche fêlée sonne trois fois : le fond la fait balancer, le battant frappe */

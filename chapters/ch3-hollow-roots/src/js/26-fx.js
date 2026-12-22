@@ -72,6 +72,8 @@ function flammeA(c,x,y,w,h,l,ph,a){if(h<2)return;c.save();c.globalAlpha=a==null?
 
 const chest=i=>{const S=SL[i],s=S.s*SZ[i];return[S.x-30*s,S.y-150*s]};
 
+/* ondes peintes (LB.fx.onde) : ambre, sève, glas ; lames d'ambre */
+const OND_A=['#eba63e','#fff0b8'],OND_V=['rgba(150,186,84,.7)','rgba(222,240,160,.8)'],OND_G=['rgba(186,176,120,.8)','#efe8b8'],LAM_A=['#e2932f','#ffd67a','#fffbea'];
 function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.strokeStyle='rgba(205,238,255,'+(1-u)+')';c.lineWidth=6*(1-u)+1;c.beginPath();c.ellipse(HXF+82*HS,HYF-76*HS,(34+14*u)*HS,(92+10*u)*HS,0,-1.3,1.3);c.stroke();c.restore()}
 /* coup reçu (principe commun, docs/PRINCIPES.md) : il ne surgit pas sur le Veilleur, il part du point de blocage p et glisse jusqu'à lui en HITG s, l'impact le suit */
 const HITG=.14,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp(d/HITG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]};
@@ -91,10 +93,10 @@ function flowers(c,x,y,d,seed){if(d<=0)return;const r=rndS(seed*7+3);for(let i=0
 
 /* ---------- les contres (ambre) ---------- */
 function hitStar(c,p,u,big){if(u<0||u>.5)return;const v=u/.5;star(c,p[0],p[1],(big||170)*(1-v*.7),14,.1,'rgba(255,214,110,.8)',.4);star(c,p[0],p[1],(big||170)*.48*(1-v),14,.4,'#fffbea',.4);
- c.save();c.globalAlpha=1-v;for(let i=0;i<12;i++){const a=i*TAU/12+.2,L=(60+50*(i%3))*ez(clp(v*2.2,0,1));amberLine(c,[[p[0]+Math.cos(a)*L*.3,p[1]+Math.sin(a)*L*.3],[p[0]+Math.cos(a)*L,p[1]+Math.sin(a)*L]],3,1)}c.restore()}
+ c.save();c.globalAlpha=1-v;const L=185*ez(clp(v*2.2,0,1));LB.fx.lames(c,p[0],p[1],L*.3,L,13,.2,5*(1-v*.5),LAM_A);c.restore()}
 
 
-function groundRings(c,p,u,n,R){for(let i=0;i<n;i++){const q=clp((u-i*.15)/.9,0,1);if(q>0&&q<1){c.save();c.strokeStyle='rgba(255,214,120,'+(1-q)+')';c.lineWidth=10*(1-q)+1;c.beginPath();c.ellipse(p[0],p[1],40+R*q,8+R*.16*q,0,0,TAU);c.stroke();c.restore()}}}
+function groundRings(c,p,u,n,R){for(let i=0;i<n;i++){const q=(u-i*.15)/.9;if(q>0)LB.fx.onde(c,p[0],p[1],40+R*q,8+R*.16*q,q,17,OND_A,i*2)}}
 function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;k<n;k++){const q=k/n;pts.push([lerp(a[0],b[0],q)+(r()-.5)*46,lerp(a[1],b[1],q)+(r()-.5)*12])}pts.push(b);
  strk(c,pts,[[w*2.6,'rgba(255,190,80,'+.35*al+')'],[w,'rgba(255,224,138,'+al+')'],[w*.4,'rgba(255,255,244,'+al+')']]);return pts}
 /* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.

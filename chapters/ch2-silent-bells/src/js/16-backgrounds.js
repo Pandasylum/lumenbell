@@ -158,20 +158,6 @@ function mirrorFloor(){
   ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-E,GY+.5);ctx.lineTo(W+E,GY+.5);ctx.stroke();
 }
 
-/* the lanternless staff in its heap of debris (phase III): heap centre x, top offset dx, visible height h */
-const STAFF={x:150,dx:8,h:58};
-/* le bâton sans sa lanterne, planté dans un tas de débris à gauche (phase III) : dessiné partout où le décor n'est pas celui du combat */
-function staffHeap(){
-  {const S0=STAFF;ctx.lineCap='round';ctx.strokeStyle='#3a2a1a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(S0.x,GY-18);ctx.lineTo(S0.x+S0.dx,GY-18-S0.h);ctx.stroke();
-   const tx=S0.x+S0.dx,ty=GY-18-S0.h;ctx.strokeStyle='#2a3238';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-4,ty-12);ctx.moveTo(tx,ty);ctx.lineTo(tx+7,ty-10);ctx.stroke();
-   const sw=Math.sin(rt*1.1)*.15;ctx.save();ctx.translate(tx+2,ty+4);ctx.rotate(sw);ctx.strokeStyle='#2a3238';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,6);ctx.stroke();
-   ctx.fillStyle=BRONZE_STAFF||(BRONZE_STAFF=bronze(-5,5));ctx.beginPath();ctx.moveTo(-5,15);ctx.quadraticCurveTo(-4,6,0,6);ctx.quadraticCurveTo(4,6,5,15);ctx.closePath();ctx.fill();ctx.restore();
-   ctx.fillStyle='#0a0705';ctx.beginPath();ctx.moveTo(S0.x-46,GY+2);ctx.lineTo(S0.x-30,GY-14);ctx.lineTo(S0.x-8,GY-22);ctx.lineTo(S0.x+12,GY-26);ctx.lineTo(S0.x+34,GY-12);ctx.lineTo(S0.x+52,GY+2);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#16100b';ctx.save();ctx.translate(S0.x-14,GY-18);ctx.rotate(-.35);ctx.fillRect(-22,-3,44,6);ctx.restore();ctx.save();ctx.translate(S0.x+20,GY-14);ctx.rotate(.5);ctx.fillRect(-16,-3,32,5);ctx.restore()}
-}
-function bg3(){
-  if(P3DA.ok()||P4DA.ok()){P3DA.decor();return}   // combats des formes I et II : décor A19 avec son bâton (42-p3-da.js)
-  P3DA.decor(true);staffHeap()   // cinématiques, cartes, forme 2 : décor A19, bâton de l'ancienne Veilleure à sa place d'origine
-}
-let BRONZE_STAFF=null;
+/* décor A19 (42-p3-da.js), avec le bâton de l'ancienne Veilleuse : le même au combat, dans les cinématiques et sur les cartes */
+function bg3(){P3DA.decor()}
 

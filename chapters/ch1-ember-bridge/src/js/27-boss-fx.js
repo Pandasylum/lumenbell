@@ -16,9 +16,7 @@ const FXN=(()=>{
     c.globalAlpha=A}
   /* lambeau : flamme arrachée, effilée aux deux bouts, qui ondule en montant */
   function lambeau(c,x,y,w,h,l,ph){if(h<4||w<.6)return;const s=Math.sin(ph)*w*1.1,s2=Math.sin(ph+1.6)*w;for(let j=0;j<3;j++){const k=[1,.62,.3][j],ww=w*k,hh=h*(.5+.5*k),y0=y-(h-hh)*.34;c.fillStyle=T4[j+(j?1:0)];c.beginPath();c.moveTo(x-l*.3*k-s2*.7*k,y0+hh*.2);c.bezierCurveTo(x-ww*1.3-s2*.3,y0-hh*.06,x-ww*.7+s2*.5,y0-hh*.42,x+l*k+s*k,y0-hh);c.bezierCurveTo(x+ww*.55+s2*.6+l*.3,y0-hh*.52,x+ww*1.25-s2*.2,y0-hh*.2,x-l*.3*k-s2*.7*k,y0+hh*.2);c.fill()}}
-  /* éclat d'impact : pointes effilées à flancs creux, deux sur trois plus courtes */
-  function etoile(c,x,y,r,nb,rot,col,k){if(!(r>0))return;const kk=(k==null?.42:k)*.46;c.fillStyle=col;c.beginPath();
-    for(let i=0;i<=nb;i++){const a=rot+i*TAU/nb,d=r*(i%nb%2?.62:i%nb%4?.86:1.12),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;if(!i){c.moveTo(px,py);continue}const m=a-Math.PI/nb;c.quadraticCurveTo(x+Math.cos(m)*r*kk,y+Math.sin(m)*r*kk,px,py)}c.closePath();c.fill()}
+  const etoile=LB.fx.etoile;
   /* éclats : pierres à deux faces qui tournent, et étincelles étirées par leur vitesse */
   function eclats(c,x,y,t,nb,col,v,seed,sol,g){if(t<0||t>.8)return;g=g==null?500:g;const r=rnd(seed),L=Array.isArray(col);
     for(let i=0;i<nb;i++){const a=-Math.PI*.5+(r()-.5)*4,s=v*(.4+r()),vx=Math.cos(a)*s,vy=Math.sin(a)*s,px=x+vx*t,y0=y+vy*t+g*t*t,bas=sol!=null&&y0>sol,py=bas?sol:y0,d=(3+r()*7)*(1-t/.8),q=bas?r()*6:r()*6+t*9;c.fillStyle=L?col[i%col.length]:col;
@@ -31,13 +29,14 @@ const FXN=(()=>{
   function rageSol(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);if(typeof Q!=='undefined'&&Q&&!R){for(let i=0;i<8;i++){const v=(t*1.05+i*.125)%1,sd=i%2?1:-1;lambeau(c,sd*(52+(i%3)*24)+Math.sin(t*5+i)*7,-16-v*120,8*(1-v)*f,60*Math.sin(Math.PI*(v*.8+.14))*f,sd*12,t*8+i)}c.restore();return}SOL.forEach((x,i)=>flamme(c,x,2,11+(i%3)*3,(34+(i%3)*18)*f*(.8+.2*Math.sin(t*15+i)),x<0?-9:9,t*13+i));c.restore()}
   /* tornade : entonnoir lisse, cinq rubans de feu qui tournent autour (dos sombre, devant clair), langues arrachées au sommet, pied qui rabote le sol */
   function tornade(c,x,y,h,w,t,a){if(h<6)return;a=a==null?1:a;if(a<=.01)return;w*=1.5;h*=1.12;const A=c.globalAlpha;c.globalAlpha=A*Math.min(1,a*1.6);w*=.35+.65*Math.min(1,a*1.3);
-    const ax=u=>x+Math.sin(t*5.2-u*3.4)*w*.42*u,rr=u=>w*(.15+.62*u*u+.46*u)*(1+.07*Math.sin(t*14-u*9)),N=9;
+    const ax=u=>x+Math.sin(t*5.2-u*3.4)*w*.42*u,rr=u=>w*(.15+.62*u*u+.46*u)*(1+.09*Math.sin(t*14-u*9)+.05*Math.sin(t*23-u*21)),N=12;
     const ruban=(k,dv,ep,col)=>{const M=30;let on=0;const E=[];for(let i=0;i<=M;i++){const u=i/M*1.02,th=k*TAU/5+t*10.5-u*6.6,z=Math.sin(th)*(dv?1:-1);if(z>0){const r=rr(u)*(dv?1.05:.98),px=ax(u)+Math.cos(th)*r,py=y-u*h+Math.sin(th)*r*.24,e=ep*(.35+.9*u)*Math.pow(z,.7);E.push(px,py,e);on=1}
         if((z<=0||i===M)&&on){const m=E.length/3;if(m>1){for(let q=0;q<m;q++)p(E[q*3],E[q*3+1]-E[q*3+2]);for(let q=m-1;q>=0;q--)p(E[q*3],E[q*3+1]+E[q*3+2]*.6);lisse(c,col)}n=0;E.length=0;on=0}}};
     for(let k=0;k<5;k++)ruban(k,0,h*.05,'#6e1a18');
     for(let j=0;j<2;j++){const s=[1,.62][j],H=[1,.9][j];for(let i=0;i<=N;i++){const u=i/N*H;p(ax(u)-rr(u)*s*.86,y-u*h)}for(let i=N;i>=0;i--){const u=i/N*H;p(ax(u)+rr(u)*s*.86,y-u*h+(i===N?-4:0))}lisse(c,j?'#c2431c':'#8e2418')}
     for(let k=0;k<5;k++){ruban(k,1,h*.058,k%2?'#ff9a35':'#ea6a24');ruban(k+.13,1,h*.022,'#ffe08a')}
     for(let i=0;i<6;i++){const v=(t*1.5+i/6)%1,th=i*2.1+t*3,s=Math.cos(th),r=rr(1),bx=ax(1)+s*r*(.7+.5*v),by=y-h*(1+.16*v)+6;flamme(c,bx,by,w*.22*(1-v*.8),h*.3*(1-v),s*w*.9,t*15+i*2)}
+    for(let i=0;i<8;i++){const v=(t*1.1+i*.125)%1,u=.12+v*.8,sd=i%2?1:-1,z=Math.sin(Math.PI*Math.min(1,v*1.1));lambeau(c,ax(u)+sd*rr(u)*.93,y-u*h+h*.05,w*.13*z,h*(.13+.1*u)*z,sd*w*(.28+.3*u),t*11+i*2)}
     for(let i=0;i<4;i++)flamme(c,ax(0)+(i-1.5)*w*.26,y+2,w*.13,h*.15*(1+.3*Math.sin(t*17+i*2)),(i-1.5)*w*.3,t*16+i);
     for(let i=0;i<9;i++){const u=(i*.13+t*.9)%1,q=t*9+i*1.9,r=rr(u)*(1.25+.25*u),px=ax(u)+Math.cos(q)*r,py=y-u*h+Math.sin(q)*r*.26,z=3.2*(1-u*.5),d=-Math.sin(q);c.fillStyle=i%2?'#ffe08a':'#ff9a35';c.beginPath();c.moveTo(px+d*z*2,py);c.quadraticCurveTo(px,py-z,px-d*z*2.6,py+z*.4);c.quadraticCurveTo(px,py+z,px+d*z*2,py);c.fill()}
     c.globalAlpha=A}
@@ -119,6 +118,7 @@ const COLFX=(()=>{
   const TAU=6.283185307179586,choc=LB.watcherChoc;   /* la même réaction que le Veilleur (shared/js/20-watcher.js) : monte en 80 ms, tient, revient */
   function poly(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
   /* ondes de braise au sol à l'éclat du cri : u = secondes depuis le cri (deux anneaux décalés de .18 s, .8 s chacun) */
-  function ondes(c,u){c.save();c.scale(.8,.8);for(let i=0;i<2;i++){const v=(u-i*.18)/.8;if(v>0&&v<1){const r=80+v*430;c.strokeStyle='rgba(255,150,60,'+(1-v)+')';c.lineWidth=12*(1-v)+2;c.beginPath();c.ellipse(0,3,r,r*.09,0,0,TAU);c.stroke()}}c.restore()}
+  const OND=['#d4501f','#ff9a35'];
+  function ondes(c,u){for(let i=0;i<2;i++){const v=(u-i*.18)/.8,r=64+v*344;LB.fx.onde(c,0,2,r,r*.09,v,i?9:13,OND,i*1.7)}}
   return {choc,poly,ondes,jet:LB.fx.jet,etoile:FXN.etoile,eclats:FXN.eclats,flamme:FXN.flamme,rageDerriere:FXN.rageDerriere,rageSol:FXN.rageSol};
 })();

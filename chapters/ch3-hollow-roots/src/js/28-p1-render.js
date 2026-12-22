@@ -113,7 +113,7 @@ function drawBack(t){rageBack(t);
     if(R&&R.res!=='skip'&&t>=R.ti-.45&&!(R.res==='ok'&&t>=R.ti+.5))continue;   /* le retour la dessine pendant qu'elle est tirée */
     const c=cfxOf(th.ser,'ray'),burnt=c&&t>c.t0+KI;
     liana(X,lianePath(th),(burnt?1-clp((t-c.t0-KI)/.5,0,1):1)*fadeOf(th,t),burnt)}
-  if(S.roar){const u=pg(t,S.roar.t0,S.roar.t0+1.3);if(u>0&&u<1){X.save();X.globalCompositeOperation='screen';for(let k2=0;k2<2;k2++){const r=(u-k2*.12)*520;if(r<=0)continue;X.strokeStyle='rgba(200,240,120,'+(.5*(1-u))+')';X.lineWidth=4-k2;X.beginPath();X.ellipse(700,505,r,r*.2,0,0,TAU);X.stroke()}X.restore()}}}
+  if(S.roar){const u=pg(t,S.roar.t0,S.roar.t0+1.3);if(u>0&&u<1){for(let k2=0;k2<2;k2++){const r=(u-k2*.12)*520;if(r>0)LB.fx.onde(X,700,505,r,r*.2,u,10-k2*3,OND_V,k2*2)}}}}
 /* ---------- rages de la phase I (planche validée c3-rages, grammaire commune 27-rages.js) : la nuit tombe sur le décor, la forêt se referme en profondeur
    (ronces fines du fond qui sortent du sol derrière les égarés, deux énormes ronces de premier plan, pieds hors champ), la foudre du contre lève le voile ---------- */
 const VT1=mkTangle(111,[],{depth:1,dur:.4,wig:.18,keep:0,kidL:36,kidF:[.55],keepArc:0,
@@ -135,7 +135,7 @@ const rageBurn=R=>b=>{if(R.cv==null)return 0;const v=TN-R.cv;return R.kind==='fi
 /* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
 function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
   RG.veil(X,R.vk);
-  if(R.kind==='r2')for(const q of[.1,.55]){const u=lt-q;for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;X.strokeStyle='rgba(226,220,160,'+(.6*(1-v))+')';X.lineWidth=1.6;X.beginPath();X.arc(TOWER[0],TOWER[1],14+v*60,0,TAU);X.stroke()}}
+  if(R.kind==='r2')for(const q of[.1,.55]){const u=lt-q;for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;LB.fx.onde(X,TOWER[0],TOWER[1],14+v*60,14+v*60,v,4.5,OND_G,k*1.7)}}
   X.save();X.globalAlpha*=R.fade;
   drawTangle(X,VT1,g,{col:'#28321f',rim:'rgba(214,214,160,.36)',rg:.2+.3*Math.min(1,R.vk)*(R.kind==='r1'?.6+.4*beat(t):1),burn:rageBurn(R),fall});
   if(fall==null||fall<.8)VT1B.forEach(([x,y],i)=>{const k=RGe(RGc(g*1.6-i*.1,0,1));if(k<=0)return;X.fillStyle='#161a12';X.beginPath();X.ellipse(x,y+2,20*k,7*k,0,Math.PI,0);X.fill()});   /* le pied de chaque ronce : terre soulevée */
@@ -207,7 +207,7 @@ function drawGesture(t){
 /* chargé : éclat au plein, puis le dôme vire à l'ambre et bat, la lanterne flambe, des étincelles montent vers elle */
 function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   if(f<.35){const u=f/.35;X.save();X.globalCompositeOperation='screen';gl(X,L[0],L[1],80*(1-u)+30,'255,214,120',1-u);X.restore();star(X,L[0],L[1],46*(1-u),10,.3,'rgba(255,224,138,.9)',.4);
-    X.save();X.strokeStyle='rgba(255,224,138,'+(1-u)+')';X.lineWidth=7*(1-u)+1;X.beginPath();X.arc(HXF,HYF,DOMER+30*ez(u),Math.PI,0);X.stroke();X.restore()}
+    const R=DOMER+30*ez(u);X.save();X.globalAlpha=1-u;LB.fx.virgule(X,HXF,HYF,R,R,Math.PI-.02,TAU+.02,13*(1-u)+2,OND_A[0]);LB.fx.virgule(X,HXF,HYF,R,R,Math.PI+.2,TAU-.35,5*(1-u)+1,OND_A[1]);X.restore()}
   X.save();X.globalCompositeOperation='screen';const g=X.createRadialGradient(HXF,HYF,DOMER*.3,HXF,HYF,DOMER);g.addColorStop(0,'rgba(255,200,110,0)');g.addColorStop(1,'rgba(255,200,110,'+(.12+.1*b)+')');
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
@@ -259,7 +259,7 @@ function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
   const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5});
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
-    if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.strokeStyle='rgba(255,224,138,'+.9*(1-u)*a+')';X.lineWidth=4*(1-u)+1;X.beginPath();X.arc(HXF,HYF,r,Math.PI,0);X.stroke()}
+    if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.save();X.globalAlpha*=(1-u)*a;LB.fx.virgule(X,HXF,HYF,r,r,Math.PI-.02,TAU+.02,8*(1-u)+1.5,OND_A[0]);LB.fx.virgule(X,HXF,HYF,r,r,Math.PI+.3,TAU-.2,3.4*(1-u)+.6,OND_A[1]);X.restore()}
     else{const cx=HXF+16,cy=HYF-80,r=GUARD_FX.r*(.85+.15*ez(u))*(F.perfect?1.25:1),w=GUARD_FX.w*(F.perfect?1.4:1);
       X.strokeStyle='rgba(255,190,80,'+.35*(1-u)+')';X.lineWidth=w*2.2;X.beginPath();X.arc(cx,cy,r,-GUARD_FX.span,GUARD_FX.span);X.stroke();
       X.strokeStyle=F.perfect?'rgba(255,251,234,'+(1-u)+')':'rgba(255,224,138,'+(1-u)+')';X.lineWidth=w*(1-.5*u);X.stroke();

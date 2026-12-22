@@ -345,3 +345,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le Phare Noyé est désormais bâti avec les morceaux de l'Ancien de Rouille : ses étages tournent comme une horloge et la Sans-Fond serre la tour de ses bras.
 - Quand le Phare encaisse un coup, une pièce se déboîte et un tentacule la remet en place.
 - La Sans-Fond nage au-dessus de l'épave, un bras noué autour de chaque pièce qu'elle lance.
+- La lave du creuset coule enfin comme de la lave : elle épouse le Colosse, file en langues épaisses, puis fige en croûte fendue de braise.
+- Foudres, ondes de cloche et éclats de lumière repeints dans les trois chapitres, et le miroir de la Voix éclate pour de bon.

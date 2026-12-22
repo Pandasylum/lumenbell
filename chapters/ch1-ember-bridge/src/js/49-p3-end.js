@@ -76,7 +76,7 @@ function colossePierre(c,t,o,f){
  if(OFF.width!==cv.width||OFF.height!==cv.height){OFF.width=cv.width;OFF.height=cv.height}
  OFFX.setTransform(1,0,0,1,0,0);OFFX.clearRect(0,0,OFF.width,OFF.height);OFFX.setTransform(c.getTransform());k=dessineCol(OFFX,t,o,f);
  c.save();c.beginPath();c.arc(cp[0],cp[1],rr,0,TAU);c.clip();c.setTransform(1,0,0,1,0,0);c.filter='grayscale(1) brightness(1.05) contrast(1.05)';c.drawImage(OFF,0,0);c.filter='none';c.restore();
- if(pk<1){c.strokeStyle='rgba(255,240,190,'+.85*(1-pk)+')';c.lineWidth=5*(1-pk)+1;c.beginPath();c.arc(cp[0],cp[1],rr,0,TAU);c.stroke()}
+ if(pk<1){LB.fx.onde(c,cp[0],cp[1],rr,rr,Math.max(.01,pk),14,K3SON)}
  return k}
 /* le Veilleur : il saute sur le Colosse, tire dans les ailes, frappe au cœur, retombe, allume le fanal puis se retire */
 function heros(c,t,k){let x=PX3,y=0,hand=[28,-94],sa=-1.5,saut=false,perche=false;
@@ -134,7 +134,7 @@ function scene(c,t){
  if(t>PIERRE_T-.5&&t<PIERRE_T+1){const v=ez((t-PIERRE_T+.5)/.45),al=t<PIERRE_T+.5?1:1-(t-PIERRE_T-.5)/.5;c.save();const A=FANAL,B_=[lerp(A[0],k.coeur[0],v),lerp(A[1],k.coeur[1],v)];FXN.rayon(c,A,B_,al>=1?.45:.62+.379*(1-al),26);c.restore()}
  if(t>PIERRE_T+1.5)anneau(c,k.loin);
  /* une fois figé, un glas : l'onde reste autour de la cloche, rien ne part vers le Colosse ; les tours voisines s'éclairent à chaque écho */
- {const g=t-GLAS;if(g>0&&g<2.4)for(let i=0;i<4;i++){const v=(g-i*.28)/1.4;if(v>0&&v<1){c.strokeStyle='rgba(255,226,150,'+.6*(1-v)+')';c.lineWidth=11*(1-v)+2;c.beginPath();c.arc(BELL[0],BELL[1]+60,46+v*250,0,TAU);c.stroke()}}}
+ {const g=t-GLAS;if(g>0&&g<2.4)for(let i=0;i<4;i++){const v=(g-i*.28)/1.4,r=46+v*250;if(v>0)LB.fx.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
  FENETRES.forEach(({x,y,k},i)=>{const q=choc(t,GLAS+FIN.echo[0]+i*FIN.echo[1],.9,.25);if(t>GLAS+FIN.echo[0]+i*FIN.echo[1]&&q>0)glow(c,x,y,70*k/.66,'255,214,130',.8*q)});
  c.restore();air(c,t);
  const ecl=t>T_F&&t<T_F+.07?.42:t>T_F+.2&&t<T_F+.25?.25:0;if(ecl&&!reduce)rect(c,0,0,960,540,'rgba(228,234,255,'+ecl+')');

@@ -126,3 +126,6 @@ Tout le décor de la P2 est dans `36-p2-decor.js` (`FDN.back` derrière le Colos
 
 ## 22 déc. 2026 · Refonte, intro, outro et tableau final
 Kit des cinés : `78-cine-kit.js`. `CK.put` et `CK.spr` cuisent les calques d'un plan, `CK.scene(cle)` change de plan, `CK.vide()` en fin de ciné. `SOMMET.draw` : le sommet du Clocher en plan fixe, commun à l'outro 1 et au tableau final. `BEL3.pieces` donne les dessins du Clocher sans leurs calques ; `BEL3.bell` n'existe plus. Un calque `LB.ailes` se pose en `drawImage(calque,0,0,W,H)` : il s'élargit seul. Mesures : `docs/decisions/2026-12-21-c1-fonds.md`.
+
+## 22 déc. 2026 · Effets repeints
+Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/23-fx-kit.js`), appelées depuis `38-p2-render.js`, `28-p1-render.js` (`BREACH`, puits cuit une fois), `46-p3-boss.js`, `49-p3-end.js`. Décision `docs/decisions/2026-12-22-effets-peints.md`.
