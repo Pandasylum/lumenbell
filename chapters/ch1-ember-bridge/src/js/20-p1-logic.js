@@ -223,7 +223,7 @@ function startFinal(){
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
 function ringHit(){
-  const b=G.boss;
+  const b=G.boss;blesse(G,G.bl.g==null?'g':'s');   /* rage 1 : la genouillère ; rage 2 : la lanière du front */
   G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
   sRock();sOrbHit();cry1(true);
@@ -271,7 +271,7 @@ function bossStep(dt){
       }
       if(!F.b&&b.t>=1.1){
         /* gros impact : le rayon explose sur le torse du Colosse, qui recule sous le choc */
-        F.b=true;G.bhp=0;G.shake=reduce?0:26;G.flash=.95;
+        F.b=true;blesse(G,'g');blesse(G,'s');G.bhp=0;G.shake=reduce?0:26;G.flash=.95;
         const cx=BX-40,cy=DECK-200;
         burst(cx,cy,70,['#ffffff','#fff0b0','#ffd966','#ffc15a']);burst(cx+30,cy+40,40,['#ffffff','#fff2b8','#ffc15a','#ff7a2b']);burst(cx-10,cy-50,30,['#ffffff','#fff0b0']);
         boom(1.6,.28);painCry(1.9,.2);

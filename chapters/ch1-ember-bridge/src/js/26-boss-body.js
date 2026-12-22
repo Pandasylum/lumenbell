@@ -77,7 +77,21 @@ const COLOSSE=(()=>{
     /* jambière de fer, arête au milieu */
     fer(c,'M-20 -6L-6 -11L6 -5L5 18L0 33L-9 38L-17 31L-19 14Z',F,[['M-20 -6L-6 -11L-8 38L-17 31L-19 14Z',F[2]],['M-20 -6L-14 -8.4L-14 34L-17 31L-19 14Z',F[3]]],{ao:5});
     st(c,'M-7 -10L-7.6 37','rgba(255,220,196,.4)',1);st(c,'M-19 11Q-7 17 5.4 10','rgba(8,0,18,.6)',1.8);[[-15,4],[1.4,3]].forEach(q=>rivet(c,q[0],q[1],1.5))}
-  function genou(c,T,F){
+  /* blessures laissées par les rages (planche docs/planches/blessures-rages.html), gardées jusqu'à la fin : g genouillère, s lanière du front (phase I) ; b cuirs des avant-bras, t cuirs des hanches (phase II).
+     BASE : ce qui est déjà perdu en entrant dans la phase (les pièces y sont cuites abîmées) ; le reste se cuit à part quand il casse (piece, o.bl). */
+  const BASE={1:{},2:{g:1,s:1},3:{g:1,s:1,b:1,t:1}};let BLF=null,BLO=null;
+  const CAS=()=>BLF||BASE[PH]||BASE[1];
+  /* genouillère fendue : l'éperon a sauté, le bas de la plaque est parti, la pierre dessous est à nu */
+  function genouB(c,T,F){
+    pc(c,'M-17 -9C-12 -17 4 -17 11 -8L12 6C7 13 -9 15 -15 8Z',T[1],[['M-17 -9C-12 -17 -4 -16 -2 -13L-6 11L-15 8Z',T[2]]],{ao:6});
+    feu(c,'M-12 2L-5 5L-7 11M-5 5L3 3',1.7,1);
+    fer(c,'M-20 -8C-15 -18 3 -19 12 -9L13.4 1L8.6 -2.4L5 3.4L.6 -2L-3.4 2.4L-8 -3L-11.6 1.6L-18 -1Z',F,[['M-20 -8C-15 -18 -3 -17 0 -12L-3.4 2.4L-8 -3L-11.6 1.6L-18 -1Z',F[2]]],{ao:6,e:1.3});
+    st(c,'M12.6 1.6L8.6 -1.4L5 4.4L.6 -1L-3.4 3.4L-8 -2L-11.6 2.6L-18 0','rgba(8,0,18,.8)',1.7);st(c,'M12 .4L8.6 -2.6L5 3.2L.6 -2.2L-3.4 2.2L-8 -3.2L-11.6 1.4L-18 -1.2','rgba(255,206,160,.55)',.8);
+    feu(c,'M0 -14L-2.4 -8L1.6 -5L.6 -2',1.2,1);
+    /* moignon de l'éperon, cassure claire */
+    pc(c,'M-15 -9L-24 -12.4L-22 -8.6L-27 -7L-22.6 -4.4L-24 -1L-15 0Z',CO[1],[['M-15 -9L-24 -12.4L-22 -8.6L-15 -6Z',CO[2]]],{ao:4,mat:0,e:1});c.fillStyle='#f0dcc0';c.fill(P('M-24 -12.4L-22 -8.6L-27 -7L-22.6 -4.4L-24 -1L-21.4 -2L-20 -5L-23 -7L-19.6 -9Z'));
+    rivet(c,4,-9,1.7)}
+  function genou(c,T,F){if(CAS().g&&T===TP.n)return genouB(c,T,F);
     fer(c,'M-20 -8C-15 -18 3 -19 12 -9L14 6C8 15 -9 17 -17 9Z',F,[['M-20 -8C-15 -18 -3 -17 0 -12L-5 13L-17 9Z',F[2]]],{ao:7});
     pc(c,'M-15 -7L-31 -15Q-39 -17 -46 -15Q-38 -8 -30 1L-15 7Z',CO[1],[['M-15 -7L-31 -15L-46 -15L-31 -8L-15 -2Z',CO[2]],['M-15 2L-32 -4L-46 -15L-30 1L-15 7Z',CO[0]]],{ao:4,mat:0});
     st(c,'M-15 -9Q-11 0 -14 9','rgba(8,0,18,.65)',2);rivet(c,3,-8,1.7);rivet(c,5,5,1.7)}
@@ -109,7 +123,12 @@ const COLOSSE=(()=>{
     /* boucle : tête de bélier de forge, braise au centre */
     fer(c,'M-19 -140L-6 -145.6L6 -139L4.6 -122L-6 -112L-16.6 -123Z',FE.n,[['M-19 -140L-6 -145.6L-7 -112L-16.6 -123Z',FE.n[2]]],{ao:6});c.save();c.shadowColor='#ff5a1f';c.shadowBlur=6*K;c.fillStyle='#e9641f';c.fill(P('M-7 -138L0 -129L-7 -118L-14 -129Z'));c.restore();c.fillStyle='#ffc777';c.fill(P('M-7.5 -134.6L-3.6 -129L-7.5 -123L-11 -129Z'))}
   /* tassette : pan de cuir en deux épaisseurs, bord usé, charnière en (0,0) */
-  function tassette(c,w,h,T,m){const a=w/2,q=(x,y)=>(x*a).toFixed(1)+' '+(y*h).toFixed(1);
+  function tassetteB(c,w,T,m){const a=w/2,N=['#16080f','#2c121a'];
+    cuir(c,`M${-a} -4Q0 1 ${a} -4L${a*1.02} 7L${a*.62} 5L${a*.5} 13L${a*.16} 8L${-a*.08*m} 17L${-a*.36} 7L${-a*.6} 11L${-a*.72} 5L${-a*1.02} 9Z`,T,[[`M${-a*1.1} 4L${a*1.1} 3V20H${-a*1.1}Z`,N[1]]],{ao:4});
+    st(c,`M${a*1.02} 7L${a*.62} 5L${a*.5} 13L${a*.16} 8L${-a*.08*m} 17L${-a*.36} 7L${-a*.6} 11L${-a*.72} 5L${-a*1.02} 9`,'#120509',2);st(c,`M${a*.62} 4L${a*.5} 12L${a*.16} 7L${-a*.08*m} 15.6L${-a*.36} 6`,'rgba(214,134,88,.8)',.9);
+    /* fil de couture qui pend */
+    st(c,`M${a*.3} 8C${a*.36} 16 ${a*.1} 20 ${a*.24} 28`,'rgba(226,176,128,.85)',.9);c.fillStyle='#0c0212';for(const x of[-.55,.2,.7]){c.beginPath();c.arc(a*x,.6,1.3,0,TAU);c.fill()}}
+  function tassette(c,w,h,T,m){if(CAS().t)return tassetteB(c,w,T,m);const a=w/2,q=(x,y)=>(x*a).toFixed(1)+' '+(y*h).toFixed(1);
     cuir(c,`M${q(-.86,.1)}L${q(.9,.1)}C${q(1.06,.4)} ${q(1.1,.66)} ${q(1,.86)}L${q(.66,.94)}L${q(.4,.88)}L${q(.1*m,1.06)}L${q(-.3,.94)}L${q(-.62,1)}L${q(-1,.84)}C${q(-1.08,.6)} ${q(-1,.3)} ${q(-.86,.1)}Z`,[T[0],T[0],T[1],T[2]],[],{ao:6,e:1.2});
     cuir(c,`M${-a} -4Q0 1 ${a} -4C${q(1.04,.2)} ${q(1.12,.44)} ${q(1,.66)}Q${q(.5,.8)} ${q(.05*m,.84)}Q${q(-.5,.8)} ${q(-1.04,.66)}C${q(-1.1,.44)} ${q(-1.04,.2)} ${-a} -4Z`,T,[[`M${-a*1.2} -5L${q(-.2,-.05)}L${q(-.1,.9)}L${q(-1.2,.8)}Z`,T[2]],[`M${q(.45,-.1)}L${q(1.3,-.1)}V${h}L${q(.4,.9)}Z`,T[0]]],{ao:4});
     couture(c,`M${q(-.86,.08)}C${q(-.94,.3)} ${q(-.94,.44)} ${q(-.86,.58)}Q${q(-.4,.71)} ${q(.05*m,.74)}Q${q(.46,.7)} ${q(.84,.58)}C${q(.92,.44)} ${q(.9,.3)} ${q(.84,.08)}`,.9);
@@ -178,7 +197,8 @@ const COLOSSE=(()=>{
     /* piques d'arcade */
     [['M-77 -260L-84 -272L-68 -264Z',0],['M-24 -266L-14 -280L-9 -263Z',1]].forEach(q=>pc(c,q[0],CO[1],[],{ao:3,e:1,mat:0}));
     /* bandeau de cuir d'où monte le feu, noué derrière */
-    cuir(c,'M-74 -264C-58 -275 -28 -277 -11 -269L-12 -259.6C-30 -267 -56 -265 -72 -255Z',CU.n,[['M-74 -264C-58 -275 -40 -276 -34 -275L-35 -264C-50 -266 -62 -261 -72 -255Z',CU.n[2]]],{ao:5,e:1.1});couture(c,'M-71 -258.6C-56 -267 -30 -269.4 -13 -262.4',.8);[[-55,-270],[-35,-273.4]].forEach(([x,y])=>st(c,`M${x} ${y}l3.4 8.6`,'rgba(8,0,14,.5)',1.5));
+    if(CAS().s){st(c,'M-73 -258.6C-56 -268 -30 -270 -12 -263.6','rgba(8,0,18,.3)',5);st(c,'M-72 -255.4C-56 -264.6 -30 -266.8 -12 -260','rgba(226,150,140,.28)',1)}
+    else cuir(c,'M-74 -264C-58 -275 -28 -277 -11 -269L-12 -259.6C-30 -267 -56 -265 -72 -255Z',CU.n,[['M-74 -264C-58 -275 -40 -276 -34 -275L-35 -264C-50 -266 -62 -261 -72 -255Z',CU.n[2]]],{ao:5,e:1.1});if(!CAS().s)couture(c,'M-71 -258.6C-56 -267 -30 -269.4 -13 -262.4',.8);(CAS().s?[]:[[-55,-270],[-35,-273.4]]).forEach(([x,y])=>st(c,`M${x} ${y}l3.4 8.6`,'rgba(8,0,14,.5)',1.5));
     /* museau : arête, narines */
     pc(c,'M-68 -229L-57 -232L-47 -228L-43 -219L-51 -215.6L-57 -219L-62 -215.6L-70 -218Z',T[2],[['M-68 -229L-57 -232L-57 -219L-62 -215.6L-70 -218Z',T[3]]],{ao:4,e:1.1,mat:0});c.save();c.shadowColor='#ff5a1f';c.shadowBlur=4*K;st(c,'M-66 -219L-62.4 -221M-51.6 -221L-47 -219','#ff8a35',1.7);c.restore();st(c,'M-64 -225L-57 -227L-50 -224','rgba(8,0,18,.5)',1.2);
     /* gueule */
@@ -203,10 +223,22 @@ const COLOSSE=(()=>{
   function bras2(c,f){const T=f?TP.f:TP.n;
     pc(c,'M-15 -12C-4 -23 14 -25 30 -22L70 -15C74 -8 74 8 70 14L32 22C14 26 -6 23 -15 11C-19 4 -19 -5 -15 -12Z',T[1],[['M-18 -26H74V-5C44 -9 12 -10 -18 -4Z',T[0]],['M-12 13C8 8 40 7 70 6V24H-8Z',T[2]]],{ao:7,ar:'rgba(255,190,160,.12)'});
     /* brassard de cuir : manchon cousu, ourlet au coude, trois sangles qui tournent autour du bras */
-    const U=f?CU.f:CU.n;cuir(c,'M17 -21.6C32 -21.4 52 -18.6 71 -16.4Q76 0 71 16.4C54 19 34 21.6 17 21.8Q11 0 17 -21.6Z',U,[['M8 3Q44 6 80 3V26H8Z',U[2]],['M8 -26H80V-9Q44 -12 8 -9Z',U[0]]],{ao:6,ar:'rgba(255,206,160,.2)'});
+    if(CAS().b)return brassardB(c,f);const U=f?CU.f:CU.n;cuir(c,'M17 -21.6C32 -21.4 52 -18.6 71 -16.4Q76 0 71 16.4C54 19 34 21.6 17 21.8Q11 0 17 -21.6Z',U,[['M8 3Q44 6 80 3V26H8Z',U[2]],['M8 -26H80V-9Q44 -12 8 -9Z',U[0]]],{ao:6,ar:'rgba(255,206,160,.2)'});
     cuir(c,'M14 -23Q8 0 14 23.4L22.6 22.6Q16.4 0 22.6 -22.4Z',[U[0],U[2],U[2],U[3]],[['M6 -26H26V-7H6Z',U[1]]],{ao:4,e:1});
     [[32,20.4],[46,19],[60,17.6]].forEach(([x,h],i)=>{cuir(c,`M${x} ${-h}Q${x-6} 0 ${x} ${h}L${x+6.4} ${h-.7}Q${x+.6} 0 ${x+6.4} ${-h+.7}Z`,[U[0],U[2],U[2],U[3]],[[`M${x-8} -24H${x+9}V-11Q${x} -9 ${x-8} -11Z`,U[0]],[`M${x-8} -11Q${x} -9 ${x+9} -11V2H${x-8}Z`,U[1]]],{ao:3.4,e:.9});boucle(c,x+.8,6.6,.06,.72)});
     couture(c,'M24 19Q46 17.4 69 14.2',.8)}
+  function brassardB(c,f){const T=f?TP.f:TP.n,U=f?CU.f:CU.n,N=['#14070f','#26101a','#4a2320','#7c4030'];
+    feu(c,'M26 -8L36 -2L33 8L46 12M36 -2L50 -6L60 1',1.7,f?.6:1);
+    /* ourlet du coude : il a tenu, roussi */
+    cuir(c,'M14 -23Q8 0 14 23.4L23 22.6L19.6 15L25.4 11L20 5L26 -2L20.4 -8L25 -15L22.6 -22.4Z',[N[1],U[1],U[2],U[3]],[['M6 -26H27V-7H6Z',N[1]],['M19 -24L28 -22V24L20 23L18.6 14L23 10L18 5L23 -2L18 -8L22 -15Z',N[0]]],{ao:4,e:1});
+    /* lambeau du poignet : déchiré, percé, bord de braise */
+    const D='M71 -16.4Q76 0 71 16.4L60 17.6L55 24L52.4 16.4L45 19.6L48.6 10L41 6L49 1L43.4 -6L52 -8L48 -16L58 -14.6L62 -17.4Z';
+    cuir(c,D,[N[0],N[2],U[1],U[2]],[['M40 3Q60 6 80 3V28H40Z',N[2]],['M40 -26H80V-9Q60 -12 40 -9Z',N[0]]],{ao:6,ar:'rgba(255,180,120,.2)'});
+    st(c,'M60 17.6L55 24L52.4 16.4L45 19.6L48.6 10L41 6L49 1L43.4 -6L52 -8L48 -16L58 -14.6','#120509',3);st(c,'M59.4 17L55 23L53 15.6L46.4 18.4L50 9.6L42.6 6L50.6 1.4L45 -5.6L53.4 -7.6L50 -14.8','#e2591f',1.1);st(c,'M53 15.6L46.4 18.4L50 9.6M50.6 1.4L45 -5.6','#ffc777',.7);
+    c.fillStyle='#120509';c.fill(P('M59 -4L64 -6L67 0L63 5L58 3Z'));st(c,'M59 -4L58 3L63 5','#e2591f',.9);
+    /* une sangle a tenu, l'autre pend, sa boucle au bout */
+    cuir(c,'M64 -17Q58.6 0 64 17L69.6 16.4Q64.6 0 69.6 -16.4Z',[U[0],U[1],U[2],U[3]],[['M56 -24H73V-6H56Z',U[0]]],{ao:3.4,e:.9});
+    cuir(c,'M30 17C33 23 30 29 34 35L39 33.6C36 27 38 22 35.6 16Z',[N[0],U[1],U[2],U[3]],[],{ao:3,e:.9});boucle(c,36.6,35.4,.9,.72)}
   function coude(c,f){const F=f?CU.f:CU.n;cuir(c,'M-17 -13C-7 -21 8 -18 14 -10Q19 0 14 10C8 18 -7 21 -17 13Q-13 0 -17 -13Z',F,[['M-19 1H20V22H-19Z',F[2]]],{ao:6});couture(c,'M-13 -12Q-9 0 -13 12',.8);
     pc(c,'M10 -8C22 -9 34 -5 46 3C34 6 22 9 10 9Z',CO[1],[['M10 0C22 0 34 1 46 3C34 6 22 9 10 9Z',CO[2]]],{ao:4,mat:0,e:1.1});st(c,'M9 -10Q14 0 9 11','rgba(8,0,18,.6)',1.8)}
   /* mains : poing fermé (tient la chaîne ou le manche), paume, et doigts libres en deux phalanges */
@@ -248,6 +280,17 @@ const COLOSSE=(()=>{
   function bake(box,fn,k){const R=SP.R*(k||1),e=mk(box[2]*R,box[3]*R),x=teinte(e.getContext('2d')),K0=K;K=R;x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);K=K0;return{e,box}}
   function liser(b,col,d){const y=mk(b.e.width,b.e.height),x=y.getContext('2d'),R=SP.R;x.drawImage(b.e,0,0);x.globalCompositeOperation='destination-out';x.drawImage(b.e,d[0]*R,d[1]*R);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,y.width,y.height);const c=b.e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(y,0,0);y.width=y.height=0;return b}
   function braise(b,fn,ajuste){const R=b.e.width/b.box[2],e=mk(b.e.width,b.e.height),x=e.getContext('2d'),K0=K;K=R;x.setTransform(R,0,0,R,-b.box[0]*R,-b.box[1]*R);fn(x);K=K0;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(b.e,0,0);return{e,box:b.box}}
+  /* pièce blessée, si o.bl la demande et qu'elle n'est pas déjà cuite ainsi pour la phase */
+  const PLAIE={gen:'g',tet:'s',tetB:'s',br2:'b',tasN:'t',tasF:'t'},PCB={gen:[[-50,-24,70,48],x=>genou(x,TP.n,FE.n)],tet:[[-94,-336,174,144],x=>tete(x)],tetB:[[-94,-336,174,144],x=>tete(x,true)],br2:[[-26,-32,108,64],(x,f)=>bras2(x,f)],
+    tasF:[[-24,-8,48,58],x=>tassette(x,36,46,CU.f,-1)],tasN:[[-28,-8,56,64],x=>tassette(x,44,50,CU.n,1)]};
+  const aPart=(k,lux,fn)=>{const L=SP.bl||(SP.bl={});if(!L[k]){const L0=LUX;LUX=lux;BLF=BASE[3];L[k]=fn();BLF=null;LUX=L0}return L[k]};
+  function piece(k,f){const q=f==null?SP[k]:SP[k][f],z=PLAIE[k];if(!BLO||!BLO[z]||BASE[PH][z]||(k==='gen'&&f))return q;
+    return aPart(k+(f==null?'':f),k==='br2'?[.12,.99]:[-.72,-.7],()=>{const b=bake(PCB[k][0],x=>PCB[k][1](x,f));if(k!=='br2')lave(b);b.muet=q.muet;return b})}
+  /* ce qui tombe : éperon et éclat de la genouillère, lanière, lambeau de cuir brûlé, pan de cuir ; centré en 0 */
+  function morceau(c,k){if(!SP)build();const R='rgba(255,170,104,.9)';img(c,aPart('m'+k,[-.72,-.7],()=>liser(k==='g'?bake([-26,-18,52,36],x=>{fer(x,'M-6 -12L12 -9L18 3L9 1L4 11L-2 3L-9 7Z',FE.n,[['M-6 -12L12 -9L3 0L-9 7Z',FE.n[2]]],{ao:4,e:1.2});pc(x,'M-3 -8L-22 -1L-4 4Z',CO[1],[['M-3 -8L-22 -1L-4 -2Z',CO[2]]],{ao:3,mat:0,e:1})}):
+    k==='s'?bake([-38,-16,76,34],x=>{cuir(x,'M-32 -2C-14 -13 12 -13 31 0L29 9C12 -2 -14 -3 -30 7Z',CU.n,[['M-32 -2C-14 -13 4 -13 8 -10L6 0C-10 -2 -20 1 -30 7Z',CU.n[2]]],{ao:4,e:1.1});couture(x,'M-28 2C-12 -7 12 -7 27 4',.8)}):
+    k==='b'?bake([-22,-18,46,38],x=>{cuir(x,'M-16 -12L8 -14L18 -4L11 0L17 9L4 7L-2 15L-8 6L-18 8L-12 -2Z',['#26101a','#4a2320','#7c4030','#a5603e'],[['M-20 1L20 2V18H-20Z','#26101a']],{ao:4,e:1});st(x,'M18 -4L11 0L17 9L4 7L-2 15L-8 6L-18 8','#e2591f',1.1)}):
+    bake([-28,-8,56,64],x=>{BLF=BASE[1];tassette(x,44,50,CU.n,1)}),R,[1.6,1.4])))}
   const oubli=()=>{SP=null;for(const k in AIL)delete AIL[k]};
   /* changement de phase : les pièces sont recuites dans la lumière du lieu */
   function accord(){const n=R?3:Q?2:1;if(n===PH)return;const A=AV;AV=null;oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A&&A.n===n){({SP,TN,LUX}=A);for(const _ of A.it);}}
@@ -303,7 +346,7 @@ const COLOSSE=(()=>{
   /* marges vides retirées : boîtes serrées relevées une fois (ROG, millièmes de la boîte dessinée) ; même image, moins de pixels et de mémoire */
   /* cadres serrés des pièces, en millièmes : tools/colosse-cadres.js les remesure ; à relancer si une pièce change de forme, sinon elle est coupée */
   let BRUT=false;const ROG={"cui0":[108,82,887,955],"cui1":[108,82,887,955],"tib0":[75,55,841,978],"tib1":[75,55,841,978],"gen0":[38,132,936,821],"gen1":[38,132,936,821],"pie0":[72,125,960,930],"pie1":[72,125,960,930],"chv0":[171,112,852,823],"chv1":[171,112,852,823],"bas":[63,212,915,826],"han":[50,102,946,891],"tasF":[66,39,925,1000],"tasN":[56,35,936,979],"pag":[0,68,990,1000],"ven":[42,104,954,912],"poi":[41,78,966,922],"foy":[0,34,1000,987],"paulR":[28,52,953,885],"paulL":[49,75,959,881],"corL":[275,75,817,1000],"tet":[36,56,867,1000],"tetB":[36,350,732,1000],"mac":[86,75,898,925],"br10":[52,101,911,899],"br11":[52,101,911,899],"br20":[58,113,933,894],"br21":[58,113,933,894],"cou0":[49,94,939,897],"cou1":[49,94,939,897],"poi_0":[96,101,847,875],"poi_1":[96,101,847,875],"pau0":[108,139,838,844],"pau1":[108,139,838,844],"p10":[56,122,930,858],"p11":[56,122,930,858],"p20":[58,159,942,864],"p21":[58,159,942,864],"ham":[8,39,986,958],"balP":[104,48,966,896],"balC":[37,37,963,963],"balF":[45,45,917,985],"mai0":[16,94,984,906],"mai1":[16,245,984,736],"cro":[58,43,883,931],"eca0":[68,134,939,894],"eca1":[56,117,955,906],"epi":[113,82,910,918],"lam":[50,77,925,918],"paulRB":[28,0,707,906],"corT":[5,78,691,913],"paulRP":[476,0,953,906],"poiC":[48,193,789,856],"poiR":[48,193,950,922],"venC":[159,143,801,857],"tetC":[78,419,517,887],"tetBC":[78,419,517,887],"paulRC":[108,52,652,658],"paulLC":[304,75,824,818],"cuiC0":[162,115,741,939],"cuiC1":[162,115,741,939],"tibC0":[325,60,834,879],"tibC1":[325,60,834,879],"pieC0":[404,125,697,930],"pieC1":[404,125,697,930],"br1C0":[193,226,859,852],"br1C1":[193,226,859,852],"br2C0":[163,134,874,830],"br2C1":[163,134,874,830]};
-  function rogne(){const un=(s,k)=>{if(!s)return;if(Array.isArray(s)){s.forEach((q,i)=>un(q,k+i));return}const b=ROG[k];if(!s.e||!b||s.rg||BRUT)return;s.rg=1;const W=s.e.width,H=s.e.height,x=Math.floor(b[0]*W/1000),y=Math.floor(b[1]*H/1000),w=Math.max(1,Math.ceil(b[2]*W/1000)-x),h=Math.max(1,Math.ceil(b[3]*H/1000)-y);if(w*h>W*H*.93)return;
+  function rogne(){const un=(s,k)=>{if(!s)return;if(Array.isArray(s)){s.forEach((q,i)=>un(q,k+i));return}const b=ROG[k];if(!s.e||!b||s.rg||BRUT||(/^br2\d/.test(k)&&BASE[PH].b))return;s.rg=1;const W=s.e.width,H=s.e.height,x=Math.floor(b[0]*W/1000),y=Math.floor(b[1]*H/1000),w=Math.max(1,Math.ceil(b[2]*W/1000)-x),h=Math.max(1,Math.ceil(b[3]*H/1000)-y);if(w*h>W*H*.93)return;
     const e=mk(w,h),B=s.box;e.getContext('2d').drawImage(s.e,-x,-y);e.og=[x,y,W,H];s.box=[B[0]+x*B[2]/W,B[1]+y*B[3]/H,w*B[2]/W,h*B[3]/H];s.e.width=1;s.e=e};for(const k in SP)un(SP[k],k)}
   const img=(c,s)=>(s.muet&&c===LIS.P)||c.drawImage(s.e,s.box[0],s.box[1],s.box[2],s.box[3]);
   function seg(c,s,x,y,a,kx,ky){if(s.muet&&c===LIS.P)return;c.save();c.translate(x,y);c.rotate(a);if(kx!=null)c.scale(kx,ky==null?kx:ky);img(c,s);c.restore()}
@@ -390,7 +433,7 @@ const COLOSSE=(()=>{
   function bras(c,S,H,far,vn,m,sansMain){const [E,W]=ik(S,H,-1),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
     seg(c,SP.br1[far],S[0],S[1],a1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br1C[far],S[0],S[1],a1);c.restore()}
     if(!sansMain)main(c,W,a2,far,m);
-    seg(c,SP.br2[far],E[0],E[1],a2);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br2C[far],E[0],E[1],a2);c.restore()}
+    seg(c,piece('br2',far),E[0],E[1],a2);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br2C[far],E[0],E[1],a2);c.restore()}
     const ux=2*E[0]-S[0]-W[0],uy=2*E[1]-S[1]-W[1];seg(c,SP.cou[far],E[0],E[1],Math.hypot(ux,uy)<4?a1-1.57:Math.atan2(uy,ux),.92);return{S,E,W,an:a2}}
   /* chaîne : maillons posés un à un sur la courbe */
   function chaine(c,p,n,k){const f=u=>{const v=1-u;return[0,1].map(i=>v*v*v*p[0][i]+3*v*v*u*p[1][i]+3*v*u*u*p[2][i]+u*u*u*p[3][i])};let q=f(0);for(let i=1;i<=n;i++){const r=f(i/n),l=Math.hypot(r[0]-q[0],r[1]-q[1]);seg(c,SP.mai[i%2],(q[0]+r[0])/2,(q[1]+r[1])/2,Math.atan2(r[1]-q[1],r[0]-q[0]),k*Math.max(.8,Math.min(1.3,l/(13*k))),k);q=r}}
@@ -434,7 +477,7 @@ const COLOSSE=(()=>{
     if(kn>0){aF=mixP(aF,[-88,-35.5],kn);aN=mixP(aN,[88,-47],kn);pN=lp(pN,-1.02,kn);pF*=1-kn}
     const ba=(1-(o.out||0))*(vol?0:2.2)*Math.sin((o.t||0)*1.1)-Math.min(0,o.lean)*9,hF=B.pt(HF[0]+ba,HF[1]),hN=B.pt(HN[0]+ba,HN[1]);if(!vol)[[hF,aF,.95],[hN,aN,1.06]].forEach(([h,a,k])=>{const r=(LT+LS)*k-1.5,dx=a[0]-h[0],m=Math.sqrt(Math.max(400,r*r-dx*dx));if(a[1]-h[1]>m)h[1]=a[1]-m});
     [[1,hF,aF,pF,.95],[0,hN,aN,pN,1.06]].forEach(([f,H,Ak,p,k])=>{const [G,Z]=ik(H,Ak,1,LT*k,LS*k);if(!f&&kn>0){const m=kn*(1-(o.leve||0));G[0]=lp(G[0],50,m);G[1]=lp(G[1],-33,m)}const a1=Math.atan2(G[1]-H[1],G[0]-H[0])-Math.PI/2,a2=Math.atan2(Z[1]-G[1],Z[0]-G[0])-Math.PI/2;
-      const lay=(s,x,y,a)=>{if(s[f].muet&&c===LIS.P)return;c.save();c.translate(x,y);c.rotate(a);c.scale(k,s===SP.cui?k*.94:s===SP.tib?k*.95:k);img(c,s[f]);const C=s===SP.cui?SP.cuiC:s===SP.tib?SP.tibC:s===SP.pie?SP.pieC:null;if(C&&rl>0)voile(c,C[f],rl);c.restore()};
+      const lay=(s,x,y,a)=>{if(s[f].muet&&c===LIS.P)return;c.save();c.translate(x,y);c.rotate(a);c.scale(k,s===SP.cui?k*.94:s===SP.tib?k*.95:k);img(c,s===SP.gen?piece('gen',f):s[f]);const C=s===SP.cui?SP.cuiC:s===SP.tib?SP.tibC:s===SP.pie?SP.pieC:null;if(C&&rl>0)voile(c,C[f],rl);c.restore()};
       lay(SP.cui,H[0],H[1],a1);lay(SP.tib,G[0],G[1],a2);lay(SP.pie,Z[0],Z[1],p);lay(SP.chv,Z[0],Z[1],a2*.62+p*.38);lay(SP.gen,G[0],G[1],(a1+a2)/2)});}
   /* ==== demi-tour du Colosse (coup de queue), 2.5D dessinée : il passe face à nous. a = -1 (trois quarts gauche, le dessin du jeu), 0 (de face), 1 (trois quarts droit) ;
      chaque pièce a sa place et sa largeur dans les trois vues, les poses entre deux sont peintes (TE.pas) puis glissées. Tête, buste, bassin et pieds ont chacun leur a : la tête mène, la queue finit.
@@ -453,7 +496,8 @@ const COLOSSE=(()=>{
     [[-17,.94,2],[17,.94,1],[0,1.1,2]].forEach(([x,k,t])=>{const q=(a,b)=>(x+a*k).toFixed(1)+' '+(31+(b-31)*k).toFixed(1);pc(c,`M${q(-10,31)}C${q(-12,20)} ${q(-7,13)} ${q(0,13)}C${q(7,13)} ${q(12,20)} ${q(10,31)}Z`,T[t],[[`M${q(-10,31)}C${q(-12,20)} ${q(-7,13)} ${q(0,13)}C${q(-4,18)} ${q(-6,24)} ${q(-6,31)}Z`,T[3]]],{ao:4,e:1.1});
       pc(c,`M${q(-6,22)}C${q(-3,18)} ${q(3,18)} ${q(6,22)}C${q(6,28)} ${q(3,34)} ${q(0,36)}C${q(-3,34)} ${q(-6,28)} ${q(-6,22)}Z`,CO[1],[[`M${q(-6,22)}C${q(-3,18)} ${q(0,18)} ${q(1,20)}L${q(0,36)}C${q(-3,34)} ${q(-6,28)} ${q(-6,22)}Z`,CO[3]]],{ao:3,mat:0,e:.8})})}
   /* genou de face : la pointe vient vers nous */
-  function genouF(c){fer(c,'M-17 -9C-12 -19 12 -19 17 -9L15 9C8 16 -8 16 -15 9Z',FE.n,[['M-17 -9C-12 -19 -3 -18 -1 -14L-3 14L-15 9Z',FE.n[2]]],{ao:7});pc(c,'M-9 -5L0 -12L9 -5L7 6L0 13L-7 6Z',CO[1],[['M-9 -5L0 -12L1 0L0 13L-7 6Z',CO[2]],['M0 -12L9 -5L1 0Z',CO[3]]],{ao:4,mat:0,e:1});rivet(c,-12,-5,1.6);rivet(c,12,-5,1.6)}
+  function genouF(c){if(CAS().g){pc(c,'M-15 -9C-10 -17 10 -17 15 -8L13 8C7 14 -7 14 -13 8Z',TP.n[1],[],{ao:6});feu(c,'M-4 -4L4 2L0 9M4 2L11 0',1.6,1);fer(c,'M-17 -9C-12 -19 12 -19 17 -9L16 0L9 -4L5 2L0 -5L-4 3L-9 -2L-12 4L-16 1Z',FE.n,[['M-17 -9C-12 -19 -3 -18 -1 -14L-4 3L-9 -2L-12 4L-16 1Z',FE.n[2]]],{ao:6});rivet(c,-12,-7,1.6);rivet(c,12,-7,1.6);return}
+    fer(c,'M-17 -9C-12 -19 12 -19 17 -9L15 9C8 16 -8 16 -15 9Z',FE.n,[['M-17 -9C-12 -19 -3 -18 -1 -14L-3 14L-15 9Z',FE.n[2]]],{ao:7});pc(c,'M-9 -5L0 -12L9 -5L7 6L0 13L-7 6Z',CO[1],[['M-9 -5L0 -12L1 0L0 13L-7 6Z',CO[2]],['M0 -12L9 -5L1 0Z',CO[3]]],{ao:4,mat:0,e:1});rivet(c,-12,-5,1.6);rivet(c,12,-5,1.6)}
   /* de face, les deux moitiés se répondent : la moitié proche fait foi */
   function deuxMoities(b){const q=mk(b.e.width,b.e.height),x=q.getContext('2d'),w=q.width,k=w/b.box[2],X=-b.box[0]*k;x.save();x.beginPath();x.rect(X-.5,0,w,q.height);x.clip();x.drawImage(b.e,0,0);x.restore();x.save();x.translate(2*X,0);x.scale(-1,1);x.beginPath();x.rect(X,0,w,q.height);x.clip();x.drawImage(b.e,0,0);x.restore();b.e.width=1;return{e:q,box:b.box}}
   const lave=b=>{const N=ACC[PH].nap,c=b.e.getContext('2d'),w=b.e.width,h=b.e.height;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';const a=c.createLinearGradient(0,0,0,h);a.addColorStop(0,N[0]);a.addColorStop(.42,N[0].replace(/[\d.]+\)$/,'0)'));a.addColorStop(.5,N[1].replace(/[\d.]+\)$/,'0)'));a.addColorStop(1,N[1]);DF.set.call(c,a);c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';return b};
@@ -537,7 +581,7 @@ const COLOSSE=(()=>{
       for(const L of [[[-76,-242],[-60,-231.6],[-63.6,-229],[-73.6,-234.6]],[[-52,-229.6],[-27,-247],[-31.4,-236],[-45,-227.4]]])pg(L);c.restore()}
     c.restore();c.restore();if(sil)return null;
     return{pt,far:pt(-70,-215),near:pt(70,-215),fa:{W:Wf},na:{W:Wn},head:pointe(-40,-260),mouth:pointe(-50,-200),gueule:pointe(-58,-207),coeur:pt(T3(-20,0,20,at),-185)}}
-  function core(c,o,g,sil){if(o.tour){while(cuireTour());return tourCore(c,o,sil)}
+  function core(c,o,g,sil){BLO=o.bl||null;if(o.tour){while(cuireTour());return tourCore(c,o,sil)}
     const A=g.A,pt=g.pt,t=o.t||0,app=(M,dx)=>{c.transform(M[0],M[1],M[2],M[3],M[4],M[5]);if(dx)c.translate(dx,0)},applyM=(dx=0)=>app(A,dx);
     const B=rep(o,g.dr,.22,-112),V=rep(o,g.dr,.6,-122),far=pt(-70+o.dF,-215),near=pt(70+o.dN,-215),hd=(o.dF+o.dN)/2,mort=o.out||0;
     const hm=o.ham||STOW,r=hm.r||0,Pr=pt(hm.P[0],hm.P[1]),Pm=mixP(hm.P,Pr,r),an=hm.a*D+o.lean*r,dir=[Math.cos(an),Math.sin(an)],head=[Pm[0]+dir[0]*hm.g,Pm[1]+dir[1]*hm.g],surF=[Pm[0]+dir[0]*45,Pm[1]+dir[1]*45];
@@ -565,7 +609,7 @@ const COLOSSE=(()=>{
     if(o.wound>0&&!sil){c.save();c.strokeStyle='rgba(255,220,140,'+Math.min(1,o.wound)+')';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(-63,-61);c.lineTo(-40,-61);c.moveTo(-63,-61);c.lineTo(-53,-77);c.moveTo(-63,-61);c.lineTo(-53,-45);c.stroke();c.restore()}
     /* bassin, tassettes, ventre, poitrine */
     c.save();app(V.A);img(c,SP.ven);voile(c,SP.venC,ca);c.restore();
-    c.save();app(B.A);img(c,SP.han);seg(c,SP.pag,-7,-116,-tas*.9-o.lean*.22);seg(c,SP.tasF,-35,-123,.24-tas-o.lean*.22);seg(c,SP.tasN,29,-122,-.2-tas*.85-o.lean*.22);img(c,SP.bas);c.restore();
+    c.save();app(B.A);img(c,SP.han);seg(c,SP.pag,-7,-116,-tas*.9-o.lean*.22);seg(c,piece('tasF'),-35,-123,.24-tas-o.lean*.22);seg(c,piece('tasN'),29,-122,-.2-tas*.85-o.lean*.22);img(c,SP.bas);c.restore();
     c.save();applyM();halo(c,-24,-205,90,.3*warm*fl*(1-mort));c.translate(0,-180);c.scale(1+.010*sf,1+.014*sf);c.translate(0,180);img(c,SP.poi);voile(c,SP.poiC,ca);voile(c,SP.poiR,ra);voile(c,SP.foy,mort?1-mort*.8:.78+.22*pul+warm*.05);c.restore();
     halo(c,...pt(-24,-200),44,.38*pul*warm);
     let na=act?null:bras(c,near,Hn,0,ra,mN);
@@ -579,7 +623,7 @@ const COLOSSE=(()=>{
     if(!sil){const a=pt(58+o.dN*.4,-226),m1=pt(40+cha*.5,-186),m2=V.pt(0+cha,-140);chaine(c,[a,m1,m2,sl],11,.92);if(s<.999)seg(c,SP.cro,sl[0],sl[1],cro)}
     /* tête */
     c.save();headM();c.translate(-46,-230);c.scale(1.08,1.08);c.translate(46,230);halo(c,-34,-280,58,.42*warm*fl*(1-mort));if(!sil&&mort<.98)couronne(c,rm?.3:t*1.02,warm,1-mort,ven);
-    img(c,o.brise?SP.tetB:SP.tet);voile(c,o.brise?SP.tetBC:SP.tetC,ca);const j=(o.jaw||0)*.95;
+    img(c,piece(o.brise?'tetB':'tet'));voile(c,o.brise?SP.tetBC:SP.tetC,ca);const j=(o.jaw||0)*.95;
     if(!sil&&j>.5){c.fillStyle='#5a120e';c.beginPath();c.moveTo(-76,-204);c.lineTo(-22,-206);c.lineTo(-23,-196+j*.75);c.lineTo(-74,-194+j*1.1);c.closePath();c.fill();c.fillStyle='#ff9d34';c.beginPath();c.moveTo(-70,-199);c.lineTo(-29,-201);c.lineTo(-31,-197+j*.7);c.lineTo(-52,-191+j*.55);c.lineTo(-68,-195+j);c.closePath();c.fill();c.fillStyle='#ffe2a0';c.beginPath();c.moveTo(-62,-198);c.lineTo(-38,-199);c.lineTo(-50,-196+j*.55);c.closePath();c.fill()}
     c.save();c.translate(-18,-210);c.rotate(-j*.0085);c.translate(18,210+j*.55);img(c,SP.mac);c.restore();
     if(!sil){const ey=o.eyes||0;if(ey>.02&&!o.hurt){halo(c,-40,-237,20+24*ey,.7*ey);halo(c,-68,-237,14+18*ey,.6*ey);c.save();c.globalAlpha*=Math.min(1,ey);c.fillStyle='#fff7d4';c.fill(P(YG));c.fill(P(YP));c.restore()}
@@ -601,5 +645,5 @@ const COLOSSE=(()=>{
   function ombres(c,o,x0,y0,s,k){if(!(k>0))return;const as=Math.abs(s);c.save();c.fillStyle='rgba(8,4,22,'+OMB.doux[2]*k+')';c.beginPath();c.ellipse(x0,y0,OMB.doux[0]*as,OMB.doux[1],0,0,TAU);c.fill();
     [[OMB.F,o.fx,o.fl,o.fa],[OMB.N,o.nx,o.nl,o.na]].forEach(([d,x,l,a])=>{const lv=Math.min(1,Math.max(0,(l||0)/60)),q=OMB.al*k*(1-.7*lv);if(q<=.01)return;c.fillStyle='rgba(8,4,22,'+q+')';c.beginPath();c.ellipse(x0+(d[0]+(x||0)-Math.sin(a||0)*88)*s,y0+d[1]*as,d[2]*as*(1-.3*lv),OMB.ry,0,0,TAU);c.fill()});c.restore()}
   function marteauSeul(c){if(!SP)build();img(c,SP.ham)}
-  return{draw,prepare,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
+  return{draw,prepare,morceau,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
 })();

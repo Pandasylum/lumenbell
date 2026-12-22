@@ -124,6 +124,7 @@ const SHOCK={shake:13,hitstop:.16,flash:.45,   // hitstop .11 -> .16 and flash .
 function damageBoss(n){
   n=LB.bossDmg(S.bossHp,rageAt(),n);LB.parfait.contre(n>=2);   // 2 PV = critique (série entière en parfaits) : les éclats gardés frappent une seconde fois   // never below a rage's HP (a perfect counter deals 2: LB.hitDmg)
   S.bossHp=Math.max(0,S.bossHp-n);S.bossFlash=gt;
+  if(S.phase<3){const r=S.bossHp<=0?2:S.cnt?S.cnt.rage|0:0;for(let i=0;i<Math.min(2,r);i++)if(S.ble[i]==null)S.ble[i]=gt}   // le contre d'une rage (1, 2) laisse sa blessure ; le coup final laisse celles qui manquent
   const F=S.bossHp<=0?SHOCK.final:S.cnt&&S.cnt.big?SHOCK.rage:SHOCK,col=SHOCK.tint[S.phase],VH=S.phase===2&&S.cnt?SHOCK.hit[S.cnt.spell]:null;
   S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;S.punchT=gt;if(S.cnt)MUSIC.fx(RIPOSTE_FX.tail[S.phase]);if(S.phase===3&&S.cnt&&S.cnt.big&&S.bossHp>0){S.wounds=(S.wounds||0)+1;S.woundT=gt;(S.woundTs||(S.woundTs=[])).push(gt)}   // phase III: a big counter leaves a wound that stays (WOUND_FX)   // punch zoom and the boss's resonance (RIPOSTE_FX)
   const FM=S.phase===3?SHOCK.form[S.form===2?2:1]:null,pw=S.bossHp<=0?1.6:1.2;

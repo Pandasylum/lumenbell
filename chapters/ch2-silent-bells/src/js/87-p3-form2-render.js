@@ -39,6 +39,7 @@ function cineBoss(){
     const PV=CV.pose('out',Math.min(t,3.1)),fpt=CV.facePos(PV,vp),fx=fpt.x+jx,fy=fpt.y+jy;   // maquette A13: the face follows the pose
     if(!boom){if(S.trace)for(const i of[1,2])drawTrace(i);   // the pale traces of the rage echoes stay in the hall, as in the fight
       S.vPose=KF&&bl<1?CV.mix(KF.P,CV.pose('out',t),bl):CV.pose('out',t);ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,koC);ctx.restore();S.vPose=null}
+    BLC.voix();
     const ox=(S.orbX||HX+40)+S.heroDX,oy=(S.orbY||GY-170)+S.heroDY;
     if(t>.3&&t<1.45){const r=4+18*eio(ch);
       for(let i=0;i<7;i++){const u=(t*1.6+i/7)%1,R=(1-u)*92+10,a=i*2.4+u*3.4,e=3+3*u;ctx.globalAlpha=ch*Math.sin(Math.PI*u);LB.fx.virgule(ctx,ox,oy,R,R*.9,a,a+.9,e,VO_T[1],.7);LB.fx.virgule(ctx,ox,oy,R,R*.9,a+.1,a+.8,e*.45,VO_T[2],.72)}

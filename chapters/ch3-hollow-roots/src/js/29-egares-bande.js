@@ -52,7 +52,13 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
     const oE=Object.assign({},e,{id:i,mo:a?TRZ.mo(gk):null,t,k:i,beat:Bt,mouth:e.mouth!=null?e.mouth:a?TRZ.mouth(gk,Bt):.25+.6*Bt*(i===LD?1:.6),rage:f?0:rgE,raise:Math.min(1,raise),reach:f?0:o.reach||0,spk:f?f.o.spk:a?TRZ.spk(gk):1,bow:(e.bow||0)+(a?TRZ.bow(gk):0),eyes:(e.eyes==null?1:e.eyes)*(a?TRZ.eyes(gk):1),res:K*sz*zc});if(a){oE.hk=hkA(i,sz,sk);if(wu<1)oE.hM={}}if(!pre){const oc=OCC.slice(n+1).flat();if(HZ>.13&&ids9>3&&!a&&!f&&tellK<.01&&S.mode==='play'&&!Object.keys(o).some(k=>k!=='calme'&&o[k]))relais(i,oE,oc);else{EG.devant(oc);EG.egare(oE)}}else if(!a&&!f&&!(e.pend||e.couche||e.assis))OCC[n]=EG.plein2(oE);
     EG.devant(null);X.restore();HZ=0;if(wu<1){HZ=hzE(Q);const hV={};X.save();lisiere(Q,wu,false);X.clip();VI.villageois(X,Q.x-4,Q.y,Q.s*1.25*.98,t,{id:'a'+i,k:i,drap:EG.N9[i].drap,ph:0,still:1,fl:0,noCandle:true,crouch:.6,hM:hV});X.restore();grimpe(Q,wu,i);
       /* un seul couvre-chef, qui passe d'une tête à l'autre sans saut */const A=hV.m,B=oE.hM.m;if(A){const m=B||A,q=smE(wu),n=['a','b','c','d','e','f'].map(z=>mixE(A[z],m[z],q));X.save();X.setTransform(...n);EG.ctx(X,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(n[0],n[1])*1.3*2)/2));EG.coiffe(i,EG.N9[i].drap);X.restore()}HZ=0}};
-  ord.forEach((it,n)=>un(it,n,true));ord.forEach((it,n)=>un(it,n,false))}
+  ord.forEach((it,n)=>un(it,n,true));ord.forEach((it,n)=>un(it,n,false));cassees(t)}
+/* les morceaux de racines cassés par les rages : ils tombent, rebondissent, puis s'effacent */
+function cassees(t){const Z=P1.casse;if(S.ph!==1||!S.ble)return;S.ble.forEach((a,n)=>{const u=t-a;if(a==null||u<0||u>Z.efface)return;
+  for(const k in EG.CASSE){const Q=SL[k],s=Q.s*SZ[k]*EKH;EG.bouts(+k,n+1,a).forEach((p,j)=>{const x0=Q.x+(EKX+p[0])*s,y0=Q.y+p[1]*s,q=clE(u/Z.chute),v=u-Z.chute,sd=j%2?-1:1,x=x0+sd*(22+j*16)*q,sol=Q.y+6+j*5,y=y0+(sol-y0)*q*q-16*Math.sin(q*Math.PI)-(v>0&&v<Z.rebond?7*Math.sin(v/Z.rebond*Math.PI):0);
+    X.save();X.globalAlpha*=1-clE((u-Z.reste)/(Z.efface-Z.reste));EG.ctx(X,Math.min(2.6,K1E()*s));EG.morceau(X,j,x,y,sd*(.3+1.2*q),s);X.restore();
+    eclats(X,x0,y0,u,9,['#c0a266','#8a6b3c','#3f301e'],190,60+(+k)*7+j,Q.y+8,600)})}})}
+const K1E=()=>ctxMain.canvas.width/W;
 /* le passage : mêmes instants que le jeu. TF.w : part de la pousse où les racines montent le long du manteau (dessous l'égaré, dessus le villageois, jamais les deux) ; TF.t0 : le corps ne grandit qu'une fois couvert */
 const TF={w:.24,t0:.17,dx:-33,fin:.5,chute:.36},skA=g=>TRZ.sk(g)*(1+.32*(1-smE(g/.5))),dxA=g=>TF.dx*(1-smE(g/TF.fin)),hkA=(i,sz,sk)=>SL[i].s*1.25*.98/(sz*sk);
 const lisY=(Q,u,x)=>Q.y+14-(u*1.12)*168*Q.s+Math.sin(x*.21/Q.s+Q.x)*7*Q.s+Math.sin(x*.083/Q.s)*9*Q.s;

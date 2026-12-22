@@ -67,6 +67,8 @@ const SP={p1:{
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]],
           hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]]},
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; contres de rage (foudre, planche c3-rages) : la lanterne se charge, la foudre touche à hitRage, durRage = durée de l'animation (pause, jamais un rythme) ; dernier assaut : hitFin = 0, la cinématique de fin (end) est le contre */
+  /* racines du dos cassées par les contres de rage (29-egares-bande.js) : chute, rebond, puis le morceau s'efface de reste à efface (s) */
+  casse:{chute:.6,rebond:.22,reste:2.2,efface:2.8},
   ko:{end:8.4},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
@@ -119,6 +121,8 @@ const SP={p1:{
     pluie:{lit:[.4,.55],up:[.55,1],hang:[1,1.15],rain:[1.15,1.9],hit:1.3,n:70,d:3.9}},
   /* branche maîtresse (contre de décor) : temps depuis l'impact de la grande foudre (big.hit). swing = bascule (rage 1) ; whack = elle frappe sa tête [rage 1, chute] ;
      fall = durée de la chute (rage 2 en Difficile ; Facile et Normal : pendant l'ultime, ult s après l'impact, quand la masse se déchire) */
+  /* ramure arrachée (38-p2-render.js) : durée de la chute, rebond, le bout s'efface de reste à efface (s) ; ech = taille sur la tête ; sol = où chaque morceau se pose [x, y, angle] (le second est repris en phase III) */
+  ramure:{chute:.75,rebond:.24,reste:2.4,efface:3,ech:.75,sol:[[610,480,-.5],[520,474,-.62]]},
   branch:{swing:.5,whack:[.24,.32],fall:.85,ult:.1},
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},

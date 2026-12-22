@@ -160,6 +160,16 @@ function ctrNow(t){const cf=S.cfx;if(!cf||S.mode!=='play')return null;const K=CT
 /* ---------- la branche maîtresse (contre de décor, principe du creuset du C1) : son état à l'instant t, d'après les contres de rage (S.brk) et l'ultime ----------
    rage 1 : la foudre la fend, la partie cassée bascule sur la fourche (lui balaie la tête) et pend ; rage 2 (Difficile) : elle tombe sur lui et reste au sol ;
    Facile et Normal : elle tombe pendant l'ultime, quand la masse se déchire. Elle tombe aussi depuis l'arbre si la rage 1 a été ratée. */
+/* ---------- la ramure du chef, blessée par les contres de rage (planche docs/planches/blessures-rages.html) : rage 1, brisée à mi-longueur ; rage 2 (Difficile) ou ultime, tout ce côté arraché ----------
+   Les morceaux partent de la tête, tournent, tombent devant la masse ; le bout s'efface, le merrain reste au sol, à la place où la phase III le retrouve. */
+const ramureT=(n,ko)=>{const B=S.brk||{},u=ko?S.koT+BIG.hit+.05:null;return n===1?(B.r1!=null?B.r1+BIG.hit:u):B.r2!=null?B.r2+BIG.hit:u};
+function ramureN(t,ko){for(const n of[2,1]){const a=ramureT(n,ko);if(a!=null&&t>=a)return n}return 0}
+function ramureTombe(t,ko){const Q=P2.ramure;for(const n of[1,2]){const a=ramureT(n,ko),u=t-a;if(a==null||u<0){S.brk['p'+n]=null;continue}
+  if(!S.brk['p'+n]){if(!RAM.pointe)continue;const m=X.getTransform().inverse(),p=RAM.pointe[n-1];S.brk['p'+n]=[m.a*p[0]+m.c*p[1]+m.e,m.b*p[0]+m.d*p[1]+m.f]}
+  const p=S.brk['p'+n],fin=Q.sol[n-1],q=pg(u,0,Q.chute),al=n===1?1-pg(u,Q.reste,Q.efface):1;if(al<=0)continue;
+  const v=u-Q.chute,reb=v>0&&v<Q.rebond?Math.sin(v/Q.rebond*Math.PI)*9:0;X.save();X.globalAlpha*=al;
+  CH.morceau(X,n,lerp(p[0],fin[0],E3(q)*.6+q*.4),lerp(p[1],fin[1],q*q)-26*Math.sin(q*Math.PI)-reb,lerp(0,fin[2],q),lerp(Q.ech,1,q));X.restore();
+  eclats(X,p[0],p[1],u,16,['#c9a869','#8f6d3c','#5c4a30','#3d5630'],240,140+n,GY+4,600);eclats(X,fin[0]-30,GY,v,9,['#2a1f13','#3a2c1a','#8f6d3c'],150,150+n,GY+5,600)}}
 function branchAt(t,ko){const B=S.brk||{},Q=P2.branch,H=BIG.hit;let st={k:'entier'},land=null;
   if(B.r1!=null){const dh=t-B.r1-H;if(dh>=0){const e=pg(dh,0,Q.swing),sw=dh>Q.swing?.32*Math.exp(-(dh-Q.swing)*2)*Math.sin((dh-Q.swing)*6.5):0;st={k:'fendue',a:BRANCH.HANG*e*e+sw+Math.sin(t*1.3)*.02*pg(dh,1,2)}}}
   const fall=t0=>{const dh=t-t0;if(dh<0)return;st={k:'tombe',f:Math.min(1,dh/Q.fall),a0:st.k==='fendue'?BRANCH.HANG:0};land=dh-Q.fall};
@@ -224,9 +234,10 @@ function draw(t){
   else if(f){P=Object.assign({},IDLE);P.jaw=.2+.5*Bt;P=lp(P,RAISE,bmp(fu-.9,.5,.3));const r=bmp(fu-5.8-TZ,.4,1.0);P=lp(P,ROAR,r*.8);P.rg=Math.max(rgm,bind*.25);shake=bmp(fu-1.0,.02,.3)*4+bmp(fu-5.6-TZ,.3,.8)*2.5+(fu>2.2&&fu<5+TZ?.8:0)}
   else if(ko){P=Object.assign({},IDLE);P.jaw=.2+.5*Bt;P.rg=Math.max(rgm,.25);
     if(ku<H0){shake=Math.max(...BIG.bind.map(b=>bmp(ku-b,.02,.2)*2.5))}
-    else{const sg=E3(win(uu,RI,RI+.3))*(1-win(uu,.9,1.3)),kn=EIO(win(uu,1.2,2.9));P=lp(lp(P,PO.stagger,sg),PO.kneel,kn);P.eyes=1-win(uu,1.8,3.6)*.85;P.rg=(1-win(uu,0,.6))*.5;P.brk=true;
+    else{const sg=E3(win(uu,RI,RI+.3))*(1-win(uu,.9,1.3)),kn=EIO(win(uu,1.2,2.9));P=lp(lp(P,PO.stagger,sg),PO.kneel,kn);P.eyes=1-win(uu,1.8,3.6)*.85;P.rg=(1-win(uu,0,.6))*.5;
       shake=bmp(ku-H0,.03,.9)*10+bmp(ku-H0-.85,.04,.4)*5}}
   else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
+  P.brk=ramureN(t,ko);
   if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const play=!arr&&!f&&!ko;
   const lift=gather*(1-fall),feetY=lerp(GY,372,lift),sc=ko?lerp(.82,1,fall):arr?.88:lerp(.88,.82,lift),cxh=ko?lerp(CXc,700,fall):arr?CXc+480*(1-EIO(clp(ci/3.6*.9+.1,0,1))):CXc;
@@ -247,7 +258,6 @@ function draw(t){
     o.heap=clip?lift:split>0?lift*(1-split):0;o.clipY=(lerp(GY+40,feetY-92,lift*(1-split))-feetY)/sc;   /* heap : 0 debout, 1 pris dans la souche (jambes cachées sous clipY) */
     const R=CH.draw(X,o);
     if(drop>0)RAM.staffFall(X,CH.toG(PO.kneel,PO.kneel.hN),drop,t);
-    if(ko&&ku>H0+.05){const st=[-150,-410],en=[-200,-6],q=E3(clp((ku-H0-.05)/1.1,0,1));RAM.tine(X,lerp(st[0],en[0],q),lerp(st[1],en[1],q*q),lerp(-.9,.12,q)+(q<1?Math.sin(ku*9)*.2:0),1)}
     if(arr&&fx.step>=0&&fx.step<.35)eclats(X,-50+(Math.floor(ci/.9)%2)*80,0,fx.step,8,EARTH,140,(ci/.9|0)+5,4,600);
     if(fx.thud!=null){const p=[CH.toG(o,o.hN)[0]-20,0];groundRings(X,p,fx.thud/.6,2,140);eclats(X,p[0],0,fx.thud,10,EARTH,180,33,4,600)}
     X.restore();
@@ -270,6 +280,7 @@ function draw(t){
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
+  ramureTombe(t,ko);
   BRANCH.front(X);if(land!=null)eclats(X,720,GY,land,16,['#2a1f13','#3a2c1a','#46513c'],220,71,GY+6);
   if(CN&&CN.K.mid)CN.K.mid(X,CN.u,CN.cf);
   rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
