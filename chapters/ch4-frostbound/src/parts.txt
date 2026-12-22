@@ -24,7 +24,7 @@ js/32-p2-logic.js
 js/34-p2-boss.js
 js/36-p2-sorts.js
 js/38-p2-render.js
-js/39-p3-tables.js
+js/40-p3-tables.js
 js/40-p3-outils.js
 js/41-p3-archives.js
 js/42-p3-vide.js
@@ -35,8 +35,8 @@ js/46-p3-signes.js
 js/47-p3-sorts.js
 js/48-p3-contres.js
 js/49-p3-scene.js
-js/52-p3-logic.js
-js/54-p3-render.js
+js/49-p3-logic.js
+js/49-p3-render.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js

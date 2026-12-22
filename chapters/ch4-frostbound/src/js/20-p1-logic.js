@@ -1,5 +1,5 @@
 /* ---------- ce que les trois phases partagent : temps forts, défaite, fin d'une phase, une image de jeu ----------
-   La mécanique de chacune : 22-p1-logic.js, 32-p2-logic.js, 52-p3-logic.js. */
+   La mécanique de chacune : 22-p1-logic.js, 32-p2-logic.js, 49-p3-logic.js. */
 const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.f?[VX+230,VY-60]:S.g?P2G.cuirasse:P3.cible(S.g3.sg),fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
