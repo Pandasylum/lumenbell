@@ -21,7 +21,7 @@ const RULES={en:['The three phases in a row, with no pause and no visual help.',
 const HEAL={en:'You recover all your life between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 function locked(ch){const h=fs.readFileSync(F[ch],'utf8'),a='const TRIAL_OPEN=true;';if(h.split(a).length!==2)throw new Error(ch+' : TRIAL_OPEN introuvable');
- const out=path.join(os.tmpdir(),'trial-locked-'+ch+'.html');fs.writeFileSync(out,h.replace(a,'const TRIAL_OPEN=false;').replace('href="../fonts.css"','href="file://'+path.resolve(__dirname,'../site/fonts.css')+'"'));return out}
+ const out=path.join(os.tmpdir(),'trial-locked-'+ch+'.html');fs.writeFileSync(out,require('./ch2-lib').absolu(h).replace(a,'const TRIAL_OPEN=false;'));return out}
 const MODE=process.argv[2]||'all';
 if(!['all','menu','ch2'].includes(MODE)){console.log('usage : node trial.js [menu|ch2]');process.exit(2)}
 (async()=>{const b=await launch();
