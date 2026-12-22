@@ -9,7 +9,7 @@ function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.bd=LB.bossDiff(S.
 /* blessures déjà reçues en arrivant dans une partie (reprise après une défaite) */
 function blessees(n){const L=[];for(let p=2;p<n;p++){PARTIES[p].rages.slice(0,LB.bossDiff(S.dk,'ch4',PARTIES[p].boss).rages3.length).forEach(r=>L.push(r.bl));L.push(PARTIES[p].ult.bl)}return L}
 /* ---------- fabriquer un tour ---------- */
-function coups3(mots){const G=S.g3,n={};return mots.split(' ').map(k=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit')b.keep=2.8;
+function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-Math.min(P3T.de[k],P3T.deMax[S.dk])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
 function lance3(o,rage,mots){const G=S.g3,P=PARTIES[G.part],s=P3T.suite,start=G.sg&&G.sg.w===P.w?P3.depart(G.sg,temps3(),gt):null;
