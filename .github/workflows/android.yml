@@ -1,6 +1,11 @@
 name: Build Android (APK + AAB)
 on:
   workflow_dispatch:
+    inputs:
+      essai:
+        description: 'Essai : ouvrir la tour des chapitres en chantier (pour jouer sur son telephone, jamais pour Google Play)'
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 # Outils figés : apk/package.json et apk/package-lock.json (npm ci). Capacitor 8 : Android 16 visé (API 36, exigé par Google Play), Android 7 au minimum, Node 22 et Java 21.
@@ -27,6 +32,8 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Construire le site (chapitres puis hub)
         working-directory: .
+        env:
+          LB_ESSAI: ${{ inputs.essai && '1' || '0' }}
         run: python3 build/build_site.py
       - run: npm ci --no-audit --no-fund
       - name: Prepare www (site/ entier, sans site/src)

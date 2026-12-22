@@ -1,0 +1,16 @@
+# Chapitre IV · Frostbound (fiche)
+
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`.
+
+Né du modèle (`tools/modele-chapitre/`) : il se joue déjà, en blocs gris. Le commun est branché, il reste à remplir, chaque planche ou texte validé d'abord :
+
+- [ ] Palette : `src/page/style.css` (`:root`), `CHAPTER` (`02-core`), `LB.CH_COL` et `LB.CH_LIS` (`shared/js/24-cine.js`)
+- [ ] Textes : `70-texts` (« À ÉCRIRE »), nom de l'Épreuve (`02-core`), légendes (`80-cine`)
+- [ ] Décor : `10-decor`, un paysage par phase
+- [ ] Boss : `24-p1-boss`, `34-p2-boss`, `44-p3-boss` ; sorts et coups : `28-p1-render`, puis `38-p2-render`, `48-p3-render`
+- [ ] Mécaniques propres : `06-tables`, puis `30-p2-logic`, `40-p3-logic` si `20-p1-logic` ne suffit pas
+- [ ] Menu : `61-menu-scene` ; intro et outro : `80-cine`
+- [ ] Musiques (prêtées par le Chapitre I) : `chapter.json`, `64-music` ; bruitages : `04-sfx`
+
+## Tests
+`node tests/squelette.js ch4` (image, son, poids, téléphone) et `node tests/squelette.js statique` (code).
