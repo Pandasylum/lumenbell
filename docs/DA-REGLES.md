@@ -44,6 +44,8 @@ Références en vigueur depuis la refonte (planches validées, `docs/planches/`)
 ## Vérification automatique (CI)
 `tests/da-static.js` (étape de `tests.yml`, sans navigateur) compte par fichier les halos (`glow…(`, `shadowBlur`, composite `screen`) et les compare à `tests/da-baseline.json`. Il échoue si un fichier dépasse son plafond ou si un nouveau fichier en contient. Les dégradés ne sont pas comptés. Les plafonds ne montent jamais sans décision : `node tests/da-static.js --update` les abaisse seulement. Il ne juge pas le rendu : il empêche la dérive, la planche et l'œil de Kevin restent la preuve.
 
+`tests/squelette.js` mesure chaque chapitre livré, en téléphone paysage : pièces communes utilisées et non recopiées, clarté, couleurs criardes, tons chauds, légendes, poids, sons. Il remplace la comparaison à la main avec le Chapitre I pour ce qui se mesure ; écarts connus dans `tests/squelette-ecarts.json`, détail dans `docs/decisions/2026-12-22-squelette.md`.
+
 ## Check-list de fin de session (tout graphique)
 Planche validée citée ? Critères 1 à 9 relus sur ce qui a changé ? Plafonds abaissés si du code a été retiré ? Sinon, ne pas écrire « conforme ».
 

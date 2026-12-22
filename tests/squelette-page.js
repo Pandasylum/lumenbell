@@ -1,0 +1,97 @@
+// Partie « navigateur » de tests/squelette.js : ouvre un chapitre tel qu'il est livré, en téléphone paysage, et mesure ce qui se mesure.
+// Rien n'est ajouté au jeu : la page livrée est recopiée dans build/out/squelette/, où LB est seulement rendu lisible du dehors.
+const fs=require('fs'),path=require('path');const {horloge,avance,attends}=require('./horloge');
+const ROOT=path.resolve(__dirname,'..');
+const TEL={viewport:{width:915,height:412},isMobile:true,hasTouch:true,deviceScaleFactor:2,locale:'fr-FR'};   // téléphone de référence de la refonte (2026-12-21-refonte-da.md)
+const HZ=30,T={combat:9000,cine:2000,images:12,pas:120,charge:1500};   // ms simulées de combat, pas de lecture d'une cinématique, images chronométrées ; ms réelles pour charger les sons
+
+/* posé avant la page */
+function espion(){
+  const vrai=performance.now.bind(performance),P=CanvasRenderingContext2D.prototype,O={};
+  Math.random=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7);   // même partie à chaque lancement
+  const M=window.__sq={peindre:true,compte:false,px:0,copies:0,traces:0,img:0,synth:{},pieds:[],LB:null};
+  /* à l'écran, on compte tout mais on ne peint que les images regardées ; les calques hors écran sont toujours peints */
+  const surface=(img,a)=>{let w,h;if(a.length>=8||a.length===4){w=a[a.length-2];h=a[a.length-1]}else{w=img.width;h=img.height}return Math.abs(w*h)};   // en unités du dessin (960 × 540), comme tests/draw-cost.js : ne dépend pas de l'écran
+  for(const f of ['fill','stroke','fillRect','strokeRect','drawImage']){O[f]=P[f];P[f]=function(...a){
+    if(M.compte){if(f==='drawImage'){M.px+=surface(a[0],a.slice(1));M.copies++}else M.traces++}
+    if(M.peindre||!this.canvas.isConnected||(f==='drawImage'&&a[0].tagName==='CANVAS'&&!(a[0].width&&a[0].height)))return O[f].apply(this,a)}}
+  /* calques vivants */
+  const vus=new Set(),ce=document.createElement.bind(document);
+  document.createElement=(t,...a)=>{const e=ce(t,...a);if(String(t).toLowerCase()==='canvas')vus.add(new WeakRef(e));return e};
+  M.calques=()=>{let mo=0;for(const r of vus){const c=r.deref();if(!c)vus.delete(r);else if(!c.isConnected)mo+=c.width*c.height*4/1048576}return mo};
+  /* sons fabriqués : oscillateur, ou bruit (tampon rempli par le code et non décodé d'un fichier) */
+  const deco=new WeakSet(),B=BaseAudioContext.prototype,d=B.decodeAudioData;
+  B.decodeAudioData=function(buf,ok,ko){return d.call(this,buf,b=>{deco.add(b);ok&&ok(b)},ko)};
+  const qui=()=>(new Error().stack||'').split('\n').slice(3).map(s=>(s.match(/at (?:Object\.)?([\w$.]+) \(/)||[])[1]).filter(Boolean).slice(0,3).join(' < ');
+  const note=k=>{const n=k+' · '+qui();M.synth[n]=(M.synth[n]||0)+1};
+  const os=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...a){note('oscillateur');return os.apply(this,a)};
+  const st=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer&&this.buffer.length>1&&!deco.has(this.buffer))note('bruit');return st.apply(this,a)};
+  /* pieds du Veilleur et échelle de son dessin (jambes = 50 unités), en pixels de l'écran, à chaque dessin direct sur un canvas visible */
+  window.__mkLB=()=>{const LB={};M.LB=LB;let f=null;
+    Object.defineProperty(LB,'drawWatcher',{enumerable:true,configurable:true,get:()=>f,set(v){f=function(c,x,y,...r){
+      if(c.canvas.isConnected&&M.note&&c.globalAlpha>.3){const m=c.getTransform(),b=c.canvas.getBoundingClientRect(),k=b.width/c.canvas.width;M.pieds.push([b.left+(m.a*x+m.c*y+m.e)*k,b.top+(m.b*x+m.d*y+m.f)*k,Math.hypot(m.a,m.b)*k])}
+      return v.call(this,c,x,y,...r)}}});return LB};
+  /* image moyenne : clarté, part de couleurs criardes, part de tons chauds */
+  M.palette=()=>{let best=null,A=0;for(const c of document.querySelectorAll('canvas')){const r=c.getBoundingClientRect(),s=r.width*r.height;if(c.width>1&&c.offsetParent!==null&&(s>A||c.id==='cineC')){best=c;A=c.id==='cineC'?1e9:s}}
+    if(!best)return null;const t=ce('canvas');t.width=96;t.height=54;const x=t.getContext('2d',{willReadFrequently:true});O.drawImage.call(x,best,0,0,96,54);const q=x.getImageData(0,0,96,54).data;
+    let L=0,cri=0,ch=0,n=0;for(let i=0;i<q.length;i+=4){const [r,g,b]=[q[i],q[i+1],q[i+2]],mx=Math.max(r,g,b),mn=Math.min(r,g,b),s=mx?(mx-mn)/mx:0;n++;L+=.2126*r+.7152*g+.0722*b;if(s>.65&&mx>150)cri++;if(r>b*1.35&&r>70&&s>.3)ch++}
+    return{clarte:L/n/2.55,criard:cri/n*100,chaud:ch/n*100}};
+  /* temps d'une image, peinture comprise (lire un pixel oblige à finir de peindre) */
+  M.chrono=async n=>{const t=[];M.peindre=true;const cs=[...document.querySelectorAll('canvas')].filter(c=>c.width>1&&c.offsetParent!==null);
+    for(let i=0;i<n;i++){const a=vrai();await window.__avance(1000/30);for(const c of cs){const x=c.getContext('2d');x&&x.getImageData(0,0,1,1)}t.push(vrai()-a)}
+    M.peindre=false;t.sort((a,b)=>a-b);return t[n>>1]};
+}
+
+function copie(html,id){const d=path.join(ROOT,'build/out/squelette',id),src=path.dirname(html);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
+  const s=fs.readFileSync(html,'utf8'),n=s.split('const LB={};').length-1;if(n!==1)throw new Error(html+' : « const LB={}; » attendu une fois, vu '+n);
+  fs.writeFileSync(path.join(d,'index.html'),s.replace('const LB={};','const LB=window.__mkLB();'));
+  if(fs.existsSync(path.join(src,'sounds')))fs.symlinkSync(path.join(src,'sounds'),path.join(d,'sounds'));return path.join(d,'index.html')}
+
+const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+/* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
+async function mesure(b,html,id,seules){
+  const page=copie(html,id),R={},errs=[];
+  const ouvre=async()=>{const ctx=await b.newContext(TEL);await ctx.addInitScript(id=>{localStorage.setItem('lb-lang','fr');for(const [k,v] of [['unl','3'],['intro','1'],['end','1'],['cine-p1in','1'],['cine-p2in','1'],['cine-p3in','1']])localStorage.setItem('lb-'+id+'-'+k,v);localStorage.setItem('db-unl','3')},id);
+    await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage(),cdp=await ctx.newCDPSession(pg);pg.on('pageerror',e=>errs.push(e.message+(process.env.PILE?'\n'+e.stack:'')));
+    await pg.goto('file://'+page);await avance(pg,400);await pg.keyboard.press('Shift');return{ctx,pg,cdp}};
+  const clic=(pg,s)=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&!e.hidden&&e.offsetParent!==null){e.click();return true}return false},s);
+  const debut=pg=>pg.evaluate(()=>{const M=__sq;M.px=M.copies=M.traces=0;M.synth={};M.pieds=[];M.compte=true;M.peindre=false});
+  const fin=async({pg,cdp},n,pal,ms)=>{const r=await pg.evaluate(()=>{const M=__sq;M.compte=false;return{px:M.px,copies:M.copies,traces:M.traces,synth:M.synth}});
+    await cdp.send('HeapProfiler.collectGarbage');const p=pal.filter(Boolean);
+    return{mpx:r.px/n/1e6,copies:r.copies/n,traces:r.traces/n,calques:await pg.evaluate(()=>__sq.calques()),ms,clarte:moy(p.map(x=>x.clarte)),criard:moy(p.map(x=>x.criard)),chaud:moy(p.map(x=>x.chaud)),synth:r.synth}};
+  const vue=async pg=>{await pg.evaluate(()=>{__sq.peindre=true;__sq.compte=false});await avance(pg,34);const v=await pg.evaluate(()=>{__sq.peindre=false;__sq.compte=true;return __sq.palette()});return v};
+  const scenes={
+    async menu(o){await o.pg.waitForTimeout(T.charge);await avance(o.pg,1500);const ms=await o.pg.evaluate(n=>__sq.chrono(n),T.images);await debut(o.pg);const pal=[];for(let i=0;i<4;i++){await avance(o.pg,500);pal.push(await vue(o.pg))}return fin(o,2*HZ,pal,ms)},
+    ...Object.fromEntries([1,2,3].map(ph=>['phase'+ph,async o=>{const {pg}=o;
+      await clic(pg,'#menu [data-diff=normal]');await avance(pg,300);
+      if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
+      let go=false;for(let i=0;i<400&&!go;i++){go=await clic(pg,'#go');if(!go){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250)}}
+      if(!go)throw new Error('le combat ne démarre pas');
+      await pg.waitForTimeout(T.charge);await avance(pg,1500);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],t0=T.combat/6;
+      for(let i=0;i<6;i++){for(let t=0;t<t0;t+=500){await pg.keyboard.down('Space');await avance(pg,T.pas);await pg.keyboard.up('Space');await avance(pg,500-T.pas)}pal.push(await vue(pg))}
+      return fin(o,T.combat*HZ/1000,pal,ms)}])),
+    ...Object.fromEntries(['intro','outro'].map(k=>[k,async o=>{const {pg}=o;await pg.waitForTimeout(400);
+      if(!await clic(pg,'#'+k+'Btn'))throw new Error('bouton ▶ '+k+' absent du menu');
+      await pg.waitForTimeout(T.charge);await avance(pg,100);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],leg={};let n=0,plan=-1,dit=null;
+      const joue=()=>pg.evaluate(()=>{const c=document.getElementById('cine');return!!c&&!c.hidden});
+      while(await joue()&&n<240){await avance(pg,T.cine-100);await pg.evaluate(()=>{__sq.pieds=[];__sq.note=true});await avance(pg,100);
+        const l=await pg.evaluate(()=>{__sq.note=false;const p=document.getElementById('cineCap'),m=[...p.querySelectorAll('i')];if(!m.length||+p.style.opacity<.3)return{txt:p.textContent,sur:null};
+          const r=m.map(e=>e.getBoundingClientRect()),g={l:Math.min(...r.map(x=>x.left)),r:Math.max(...r.map(x=>x.right)),t:Math.min(...r.map(x=>x.top)),b:Math.max(...r.map(x=>x.bottom))};
+          return{txt:p.textContent,sur:Math.max(0,...__sq.pieds.filter(([x])=>x>g.l-8&&x<g.r+8).map(([x,y,k])=>Math.min(y,g.b)-Math.max(y-50*k,g.t)))}});
+        if(l.txt!==dit){dit=l.txt;if(dit)plan++}
+        if(l.sur>4)leg['légende '+(plan+1)]=Math.max(leg['légende '+(plan+1)]||0,Math.round(l.sur));
+        if(n%2===1)pal.push(await vue(pg));n++}
+      const r=await fin(o,Math.max(1,n*T.cine*HZ/1000),pal,ms);r.legendes=leg;return r}]))};
+  for(const [k,f] of Object.entries(scenes)){if(seules&&seules.length&&!seules.includes(k))continue;const o=await ouvre();const t=Date.now();try{R[k]=await f(o);R[k].s=(Date.now()-t)/1000}catch(e){errs.push(k+' : '+e.message.split('\n')[0])}await o.ctx.close()}
+  return{R,errs:[...new Set(errs)]}}
+
+/* sons : durée et force de chaque fichier, décodés par le navigateur (rien à installer) ; force mesurée comme un haut-parleur de téléphone (rien sous 250 Hz) */
+async function sons(b,fichiers){const pg=await b.newPage(),R={};
+  for(const f of fichiers){const d=fs.readFileSync(path.join(ROOT,'shared/sounds',f+'.mp3')).toString('base64');
+    R[f]=await pg.evaluate(async d=>{const u=Uint8Array.from(atob(d),c=>c.charCodeAt(0)),o0=new OfflineAudioContext(1,1,44100),a=await o0.decodeAudioData(u.buffer);
+      const o=new OfflineAudioContext(1,a.length,44100),s=o.createBufferSource(),h=o.createBiquadFilter();s.buffer=a;h.type='highpass';h.frequency.value=250;s.connect(h);h.connect(o.destination);s.start();
+      const x=(await o.startRendering()).getChannelData(0),w=Math.round(.1*44100);let mx=0,pic=0;for(let i=0;i<x.length;i+=w/2|0){let e=0,n=0;for(let j=i;j<Math.min(x.length,i+w);j++){e+=x[j]*x[j];n++}mx=Math.max(mx,e/Math.max(n,w/2))}
+      const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
+      return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
+  await pg.close();return R}
+module.exports={mesure,sons};
