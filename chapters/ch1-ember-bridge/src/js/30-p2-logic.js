@@ -30,10 +30,12 @@ function setPhaseUI(n){
     player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
+function combat2(){Q.mode='play';Q.boss.wait=.6;Q.wo=1;Q.speed=320}
+function finEntree2(){LB.scene.fin();combat2();if(!RUN.on)showLore(2)}
 function beginP2(noLore){
   if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs,f:G.pfs||0}}
   R=null;Q=qNew();setPhaseUI(2);lastP=-1;lastB=-1;
-  el.ov.hidden=true;if(!noLore)showLore(2);
+  el.ov.hidden=true;if(noLore||!LB.scene.joue('p2in',finEntree2,RUN.on))combat2();
   say(_('Phase II. The Foundry. The button now dodges.','Phase II. La Fonderie. Le bouton sert maintenant à esquiver.'));
   hud();
 }
@@ -209,7 +211,7 @@ function qFinalStep(c){
       qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
     }
   });
-  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
+  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';LB.scene.joue('p2out',finPlongeon,RUN.on);Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
 }
 function qBoss(dt){
   const b=Q.boss;b.t+=dt;
@@ -241,15 +243,16 @@ function qLayout(){
   Q.bx=bx;Q.by=by;Q.hx=hx;Q.hy=hy;
 }
 function qEnd(){
-  const win=Q.mode==='lake';
+  LB.scene.fin();const win=Q.mode==='lake';
   if(win&&RUN.on){setTimeout(()=>beginP3(true),0);return} /* épreuve : pas de carte entre les phases */
-  const o={onGo:start,onMenu:toMenu,eye:win?_('Transition','Transition'):_('Defeat · Phase II','Défaite · Phase II'),
-  title:win?_('Phase II cleared','Phase II terminée'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
+  const o={onGo:start,onMenu:toMenu,eye:win?_('Phase II cleared','Phase II terminée'):_('Defeat · Phase II','Défaite · Phase II'),
+  title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
-  go:win?_('Start Phase III','Lancer la phase III'):_('Retry Phase II','Réessayer la phase II')};
+  go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)LB.prep.lance('p3',[()=>COLOSSE.prepare(3),BEL3.prepare]);   /* le Clocher se cuit sous la carte */
 }
+function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
 function qStep(dt){
   Q.time+=dt;Q.t+=dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}
@@ -271,7 +274,7 @@ function qStep(dt){
     /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
     if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
-    if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
+    if(Q.t>=2.7)finEntree2();
     hud();return;
   }
   if(Q.mode!=='lake'){Q.speed=320}
@@ -297,7 +300,7 @@ function qStep(dt){
       }
     }
     else Q.speed=320+600*clamp01(Q.lt/1.4);
-    if(!Q.ended&&Q.splash&&Q.lt-Q.splash>2.8){Q.ended=true;qEnd()}
+    if(!Q.ended&&(RUN.on?Q.lt>=LB.scene.chute():Q.splash&&Q.lt-Q.splash>2.8))finPlongeon();
   }
   hud();
 }

@@ -7,9 +7,9 @@ function goPhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
   if(n===1){
     R=null;Q=null;setPhaseUI(1);newGame();lastP=-1;lastB=-1;hud();
-    LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start});
+    el.ov.hidden=true;paused=false;ensureAudio();
     say(_('Phase I.','Phase I.'));
-    if(RUN.on)start();
+    entre1();
   }else if(n===2){beginP2()}
   else{beginP3()}
 }
@@ -53,11 +53,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 /* Menu commun (LB.menu) : scène du chapitre (page/body.html), braises, boutons de rejeu, plein écran, langues, difficultés,
    Épreuve du feu ; écran de démarrage du hub. Les braises tirent Math.random ici, à la même place qu'avant. */
 LB.menu.mount(CHAPTER,{
-  onDiff:dk=>{applyDiff(dk);ensureAudio();if(CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
+  onDiff:dk=>{applyDiff(dk);ensureAudio();if(RUN.on||CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
   onIntro:()=>whenSound('intro','musique-intro',()=>CINE.play(()=>{}),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 function showMenu(fromGame){
-  el.table.hidden=true;paused=true;pauseEl.hidden=true;LB.menu.show(fromGame);
+  el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);
 }
 function toMenu(){LB.card.hide();showMenu(false)}   /* bouton « Menu » des cartes de défaite et de fin (LB.card, onMenu) */
 function hideMenu(){paused=false;menuEl.hidden=true;pauseEl.hidden=true}
@@ -81,7 +81,8 @@ $('menuBtn').addEventListener('click',e=>{showMenu(true);e.currentTarget.blur()}
 /* Espace, flèche haut, W, Z, toucher : action ; relâchement ; P / Échap : pause ; R : réessayer (arène seule, sans carte) ;
    Entrée / Espace : carte, pause, menu (Normal) ; écran de démarrage : seul son bouton */
 LB.input.bind({press,release:()=>{const S=R||Q||G;if(S&&S.pl)LB.hero.release(S.pl)},
-  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()}});
+  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()},
+  skip:e=>{if(!menuEl.hidden||paused||!el.ov.hidden)return false;return LB.scene.touche(e)}});   /* scènes de phase déjà vues (LB.scene) */
 
 
 

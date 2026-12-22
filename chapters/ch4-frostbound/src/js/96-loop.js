@@ -4,12 +4,12 @@ function taille(){const r=toile.getBoundingClientRect(),d=Math.min(window.device
 new ResizeObserver(taille).observe($('stage'));taille();
 LB.help.mount();
 LB.input.bind({press:appuie,release:relache,tenu:()=>S.held,tenue:tenueQuiVient,pause:()=>pause(!S.paused),retry:()=>{if(S.mode==='play'){LB.pause.hide();reessaie()}},
-  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||S.mode!=='intro')return false;e.preventDefault();if(!$('skip').hidden)carteEntree();return true}});   /* entrée déjà vue : Échap la passe, comme aux chapitres II et III */
+  skip:e=>{if(!$('menu').hidden)return false;if(S.mode==='play'){if(e.key!=='Enter'||!LB.scene.enCours)return false}else if(!['intro','ko'].includes(S.mode))return false;return LB.scene.touche(e)}});   /* scènes de phase déjà vues (LB.scene) ; en plein combat, Entrée seule : Espace agit */
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* avant bind : sinon LB.menu.mount les remonte et perd les rappels */
 LB.pause.bind({onResume:()=>pause(false),onMenu:()=>{S.mode='menu';menu()}});
 const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()});
-clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);clic('skip',()=>{if(S.mode==='intro')carteEntree()});
+clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')entre(+b.dataset.ph)}));
 const revoir=f=>{LB.audio.ensure();LB.menu.hide();FILM[f].replay(menu)};   /* menu fermé sous le film : sa scène ne tourne pas pour rien et rend sa mémoire */
 LB.menu.mount(CHAPTER,{onDiff:k=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);commence(k)},

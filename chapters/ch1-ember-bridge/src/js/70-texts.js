@@ -1,6 +1,7 @@
 /* ---------- langue ---------- */
 const UIT=[   /* textes du menu, de l'écran de démarrage, de la pause et des barres : LB.menu, LB.pause, LB.hud (CHAPTER, 02-core.js) */
  ['#cineSkip','Skip ›','Passer ›'],
+ ['#skip','Skip ›','Passer ›'],
  ['#retryBtn','Retry','Réessayer'],
  ['.hint','Space, up arrow, or tap the screen · P pause · R retry',"Espace, flèche haut, ou toucher l'écran · P pause · R réessayer"],
  ];

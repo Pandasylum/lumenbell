@@ -13,7 +13,7 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  const joue=()=>p.evaluate(()=>window.__go.filter(x=>x.d>1.5).map(x=>({dt:x.t-x.now,d:x.d})));
  // entrée en scène sans musique ; regain de vie : silence, puis le palier suivant revient quand le Colosse se redresse
  const cur=()=>p.evaluate(()=>__t.MUS.cur);
- await p.evaluate(()=>{__t.hideMenu();__t.start();__t.goPhase(3);__t.setPause(false);document.getElementById('ov').hidden=true});await p.waitForTimeout(400);
+ await p.evaluate(()=>{__t.hideMenu();__t.start();__t.goPhase(3,true);__t.setPause(false);document.getElementById('ov').hidden=true});await p.waitForTimeout(400);
  ok(await p.evaluate(()=>__t.getR().mode)==='intro'&&await cur()===null,'entrée en scène : pas de musique');
  await p.evaluate(()=>{const R=__t.getR();R.mode='play';R.boss.wait=99});await p.waitForFunction(()=>__t.MUS.cur==='game',null,{timeout:3000});
  await p.evaluate(()=>{const R=__t.getR();R.healed=true;R.boss.s='heal';R.boss.t=0});await p.waitForTimeout(400);
