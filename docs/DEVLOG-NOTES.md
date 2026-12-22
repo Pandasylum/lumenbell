@@ -390,3 +390,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Réglages, Accessibilité : secousses, éclairs réduits, tenir en deux appuis, mode daltonien. La lanterne fume quand un appui est refusé.
 - Chapitre II : les aiguilles que renvoient les échos ont un cœur de verre clair, on les suit mieux.
 - Chapitre III : pendant la première rage de la phase II, la brume prend le pied des racines et donne de la profondeur à l’arche.
+- Rien ne change à l'écran ni au jeu : ménage dans le code.

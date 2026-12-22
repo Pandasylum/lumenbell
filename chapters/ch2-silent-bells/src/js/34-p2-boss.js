@@ -5,42 +5,6 @@ const HARPOON_FX={stick:.75,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},r
 /* ---------- boss 1: the Rust King ---------- */
 const LIS2={on:true,fr:[],
   set(){for(const f of LIS2.fr)try{f()}catch(e){}}};
-function bronze(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#0c1714');g.addColorStop(.38,'#3f7466');g.addColorStop(.55,'#2a5148');g.addColorStop(1,'#09120f');return g}
-function jag(x0,x1,y,n,h,R){for(let i=0;i<=n;i++){const t=i/n;ctx.lineTo(lerp(x0,x1,t),y+(i%2?-h*(.4+R()*.6):0))}}
-function drawAnchor(hx,hy,c,s,glowA){
-  const px=-s,py=c,L=300;
-  const at=(d,p)=>[hx+c*d+px*p,hy+s*d+py*p];
-  const cr=at(L,0);
-  // shaft
-  ctx.lineCap='round';
-  ctx.strokeStyle='#160f0a';ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(...at(-26,0));ctx.lineTo(...cr);ctx.stroke();
-  ctx.strokeStyle='#5c3a24';ctx.lineWidth=11;ctx.stroke();
-  ctx.strokeStyle='rgba(190,120,70,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...at(-20,-3));ctx.lineTo(...at(L-10,-3));ctx.stroke();
-  // ring
-  ctx.strokeStyle='#2a1c12';ctx.lineWidth=7;ctx.beginPath();ctx.arc(...at(-38,0),13,0,Math.PI*2);ctx.stroke();
-  // stock
-  ctx.strokeStyle='#1d140d';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(...at(18,-46));ctx.lineTo(...at(18,46));ctx.stroke();
-  ell(...at(18,-48),7,7,'#3b281a');ell(...at(18,48),7,7,'#3b281a');
-  // arms + flukes
-  for(const sd of[-1,1]){
-    ctx.strokeStyle='#160f0a';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(...cr);ctx.quadraticCurveTo(...at(L+6,sd*58),...at(L-62,sd*78));ctx.stroke();
-    ctx.strokeStyle='#5c3a24';ctx.lineWidth=9;ctx.stroke();
-    const tip=at(L-118,sd*86),b1=at(L-50,sd*66),b2=at(L-64,sd*100);
-    ctx.fillStyle='#2a1c12';ctx.beginPath();ctx.moveTo(...tip);ctx.lineTo(...b1);ctx.lineTo(...at(L-58,sd*76));ctx.lineTo(...b2);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='rgba(220,170,120,.3)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...tip);ctx.lineTo(...b2);ctx.stroke();
-  }
-  // crown spike
-  ctx.fillStyle='#2a1c12';ctx.beginPath();ctx.moveTo(...at(L+30,0));ctx.lineTo(...at(L-4,-12));ctx.lineTo(...at(L-4,12));ctx.fill();
-  // barnacles + glowing rust seams
-  const R=mulberry(5);for(let i=0;i<10;i++){const p=at(40+R()*240,(R()-.5)*8);ell(p[0],p[1],2+R()*2.5,2+R()*2,'#b7ad92')}
-  if(glowA>0)glow(...cr,70,'rgba(170,235,220,.85)',glowA);
-  return cr;
-}
-function seg(x0,y0,x1,y1,w){ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.strokeStyle='#0a110d';ctx.lineWidth=w+5;ctx.stroke();ctx.strokeStyle='#36574a';ctx.lineWidth=w;ctx.stroke();
-  const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
-  ctx.strokeStyle='rgba(170,210,190,.22)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+nx*w*.28,y0+ny*w*.28);ctx.lineTo(x1+nx*w*.28,y1+ny*w*.28);ctx.stroke();
-  ctx.strokeStyle='#0d1712';ctx.lineWidth=3;for(const t of[.3,.65]){const cx=x0+dx*t,cy=y0+dy*t;ctx.beginPath();ctx.moveTo(cx+nx*w*.6,cy+ny*w*.6);ctx.lineTo(cx-nx*w*.6,cy-ny*w*.6);ctx.stroke()}}
-function fist(x,y){ell(x,y,13,12,'#0a110d');ell(x,y,11,10,'#2f4a3e');ell(x-3,y-3,4,3,'rgba(170,210,190,.3)')}
 /* piecewise keys with an eased step (the maquette's `key`): [[t,v],...] */
 function keyK(t,K){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const[a,v]=K[i-1],[b,w]=K[i];return lerp(v,w,eio((t-a)/(b-a)))}return K[K.length-1][1]}
 function drawBoss1(){
@@ -87,12 +51,6 @@ function drawBoss1(){
 }
 
 /* the King's harpoon: tip at (x,y), pointing along a; returns the ring at the back of the shaft (for the chain) */
-function harpoon(x,y,a,len){const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,at=(d,p)=>[x-c*d+px*p,y-s*d+py*p];
-  ctx.lineCap='round';ctx.strokeStyle='#140a05';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(...at(len,0));ctx.lineTo(...at(22,0));ctx.stroke();
-  ctx.strokeStyle='#6a3a1c';ctx.lineWidth=4.5;ctx.stroke();ctx.strokeStyle='rgba(220,160,110,.25)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(...at(len,-1.5));ctx.lineTo(...at(24,-1.5));ctx.stroke();
-  ctx.fillStyle='#2a1810';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...at(28,11));ctx.lineTo(...at(21,3.5));ctx.lineTo(...at(36,3.5));ctx.lineTo(...at(36,-3.5));ctx.lineTo(...at(21,-3.5));ctx.lineTo(...at(28,-11));ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(225,200,170,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(...at(28,-11));ctx.lineTo(x,y);ctx.lineTo(...at(28,11));ctx.stroke();
-  const r=at(len+6,0);ctx.strokeStyle='#2a1810';ctx.lineWidth=3;ctx.beginPath();ctx.arc(r[0],r[1],5,0,Math.PI*2);ctx.stroke();return r}
 
 /* ---------- « Lame de fond » (grand spell of the Elder, rage 1): the drawing of maquette c2-grands-sorts-fx (SC.p2), carried as it is on the game's scenery and characters ----------
    Times = the maquette's, in seconds from the start of the spell (the table LAME, 38-spells.js, places the blocks on them; /f when the rhythm is scaled).

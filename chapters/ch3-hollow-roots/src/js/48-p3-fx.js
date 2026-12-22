@@ -468,7 +468,6 @@ function stagCombo(lt,T,o){const P={t:T,x:CX,pal:o.pal,bloom:o.bloom||0,open:o.o
   return P}
 /* ---------- la harde (rages du cerf, planche c3-rages) : cerfs de brume et de feuilles, silhouettes mates du cerf avec un liseré clair côté lune ;
    un calque par foulée, peint une fois (pré-rendu). Ils galopent sur l'horizon, devant la lune ; au contre ils se défont en feuilles qui montent ---------- */
-let GHOST=null;LB.mem.onLost(()=>{GHOST=null});
 
 /* un cerf de la harde : pieds au sol en (x, y), échelle s ; ph : phase du galop */
 /* les feuilles d'un cerf de la harde qui se défait (sur le dôme, ou vers le ciel au contre) */

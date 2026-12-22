@@ -225,7 +225,7 @@ const CSS='.lbfeatw{position:absolute;inset:0;z-index:30;container-type:inline-s
  '#lbFeat.grp{--lis:var(--mc);--matter:var(--mm)}\n'+
  '#lbFeat canvas{width:4cqw;height:4.2cqw;display:block;clip-path:none}\n'+
  '#lbFeat b{font:800 clamp(14px,1.55cqw,22px)/1 var(--font-display);letter-spacing:.03em;color:var(--lis)}\n';
-const Q=[];let tEl=null,tCv=null,tCx=null,tRaf=0,tOn=false;
+const Q=[];let tEl=null,tCv=null,tCx=null,tOn=false;
 function tMount(){const st=LB.$('stage');if(tEl&&tEl.isConnected)return;
   if(!document.getElementById('lbFeatCss')){const s=document.createElement('style');s.id='lbFeatCss';s.textContent=CSS;document.head.appendChild(s)}
   const w=document.createElement('div');w.className='lbfeatw'+(st?'':' fix');w.setAttribute('aria-hidden','true');
@@ -237,7 +237,7 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
   tEl.style.setProperty('--mc',C.lis);tEl.style.setProperty('--mm',C.matter);tEl.lastChild.textContent=say(titleOf(f,s));
   const tint=getComputedStyle(tEl).getPropertyValue('--lis').trim()||C.lis,t0=performance.now()+NT.delay*1000;let rang=false;
   const step=now=>{const t=(now-t0)/1000,tot=NT.in+NT.hold+NT.out;
-    if(t<0){tEl.style.opacity=0;tRaf=requestAnimationFrame(step);return}
+    if(t<0){tEl.style.opacity=0;requestAnimationFrame(step);return}
     const a=t<NT.in?t/NT.in:t<NT.in+NT.hold?1:Math.max(0,1-(t-NT.in-NT.hold)/NT.out),e=1-Math.pow(1-Math.min(1,t/NT.in),3);
     tEl.style.opacity=a;tEl.style.setProperty('--fy',((1-e)*NT.rise)+'px');
     if(!rang){rang=true;sound({rate:MT.snd.rate*NT.snd.rate,vol:MT.snd.vol*NT.snd.vol})}
@@ -246,9 +246,9 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
       if(tCv.width!==Math.round(r.width*d)){tCv.width=Math.max(1,Math.round(r.width*d));tCv.height=Math.max(1,Math.round(r.height*d))}
       tCx.setTransform(1,0,0,1,0,0);tCx.clearRect(0,0,tCv.width,tCv.height);const k=tCv.width/NT.bell.w;tCx.setTransform(k,0,0,k,0,0);
       drawBell(tCx,NT.bell.x,NT.bell.y,NT.bell.s,true,ang,tint,f.g,false,null)}
-    if(t<tot){tRaf=requestAnimationFrame(step);return}
-    tRaf=0;tOn=false;tEl.style.opacity=0;tCv.width=tCv.height=1;pump()};
-  tRaf=requestAnimationFrame(step)}
+    if(t<tot){requestAnimationFrame(step);return}
+    tOn=false;tEl.style.opacity=0;tCv.width=tCv.height=1;pump()};
+  requestAnimationFrame(step)}
 /* ---------- carillon du hub : 6 poutres (Compétences, I, II, III, Longue haleine, Veillées) ----------
    hall(cv, info) : cv canvas du carillon, info bloc titre + indice (.mie, h3, .mti, p). Renvoie {open, close, texts, count}.
    Poteaux, poutres et repères : un calque pré-rendu (LB.cacheLayer) par mise en page, libéré à la fermeture. Le canvas ne se redessine que

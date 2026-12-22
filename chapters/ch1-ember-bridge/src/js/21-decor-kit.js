@@ -5,7 +5,7 @@
    4. la vie = peu de pièces, froides et lentes (sprites recopiés, quelques tracés) ; rien de chaud ne bouge hors la braise et la lanterne ;
    5. mouvement réduit : horloge à 0, vols et chutes coupés. Aucun canvas ni tableau créé pendant une image. */
 const DK=(()=>{
-const TAU=Math.PI*2,rnd=LB.fx.rnd,P=d=>new Path2D(d),B=LB.da.brush;
+const TAU=Math.PI*2,rnd=LB.fx.rnd,P=d=>new Path2D(d),B=LB.da.brush,{lg,poly}=LB.da;
 const T={
   p1:{vp:[480,246],far:376,near:452,
     lune:[618,176,158],                                                        /* x, y, rayon : derrière la tête du Colosse ; toute la lumière froide du pont vient d'elle */
@@ -35,9 +35,7 @@ const T={
       bra:{x:BX-20,rx:200,ry:48,cols:['rgba(255,136,70,.30)','rgba(236,104,66,.19)','rgba(196,80,76,.10)']}},
     neige:{n:[36,26,7],r:[[.5,1.1],[1,2],[2,2.9]],vx:[9,24,58],vy:[13,26,56],a:[.45,.75,.4]},   /* trois profondeurs : nombre, rayon, vitesses, opacité */
     rope:{x:446,len:250,f:.8,amp:5},banner:{f:2.2,amp:3},recul:{s:.74,o:[398,165],dx:34},tours:[[92,.66],[862,.6],[604,.4],[212,.48]],toursY:306}};
-const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
-const poly=(c,p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};
 /* nuage mat (silhouette de bosses, touche claire en haut, sombre en bas, bords fondus) : recopié, jamais redessiné */
 function nuage(col,hi,lo,seed){return LB.cacheLayer(320,96,q=>{const r=rnd(seed),sh=new Path2D();
   for(let i=0;i<9;i++){const x=30+i*32+r()*14,rx=30+r()*26,ry=12+r()*16*Math.sin((i+.5)/9*Math.PI);sh.ellipse(x,62,rx,ry,0,0,TAU)}

@@ -1,29 +1,5 @@
 /* ---------- Form II: L'Éclaté ---------- */
 const ECY=GY-200;
-/* form II: the three torso bells left standing on the reef, stacked (mouth heights) */
-const STUMP={tb0:GY,tb1:GY-50,tb2:GY-94};
-/* where the Lighthouse's bell comes to rest at the end of phase III (mouth centre, tilt) */
-const BELL_REST={x:LX-150,y:GY-10,r:-.28};
-function ecPose(T){let ri=0,si=0,bi=0;return TOWER.map(p=>{
-  if(p.k.startsWith('tb'))return{x:p.e.x,y:STUMP[p.k],r:Math.sin(T*.6)*.04,z:-3};
-  if(p.k==='fist'||p.k==='harp')return{x:p.e.x,y:p.e.y,r:p.e.r,z:-3};
-  if(p.k==='ring'){const a=T*.55+ri*2*Math.PI/7;ri++;return{x:LX+Math.cos(a)*112,y:ECY+Math.sin(a)*36,r:a*.5,z:Math.sin(a)}}
-  if(p.k==='seg'){const a=-T*.7+si*Math.PI/2;si++;return{x:LX+Math.cos(a)*168,y:ECY+28+Math.sin(a)*44,r:a,z:Math.sin(a)}}
-  if(p.k==='sbell'){const s=bi?1:-1;bi++;return{x:LX+s*(142+Math.sin(T+s)*8),y:ECY-96+Math.cos(T*1.2+s)*8,r:-s*Math.PI/2,z:.5}}
-  return{x:LX,y:ECY-132+Math.sin(T*1.3)*5,r:Math.PI,z:.5}})}
-function drawAnchorQ(q){ctx.save();if(q.clip){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ctx.translate(q.x,q.y);ctx.scale(q.sc,q.sc);drawAnchor(0,0,Math.cos(q.a),Math.sin(q.a),0);ctx.restore()}
-/* finale timing: the orbit stops with the gap facing the Watcher */
-const EPHI05=Math.PI-12*Math.PI/7;
-function ePhi(t){if(t<.6)return EPHI05+.55*(t-.5);const d=Math.min(t-.6,1.2);return EPHI05+.055+.55*(d-d*d/2.4)}
-const EFALL=(()=>{const O=ecPose(ePhi(5)/.55),R=mulberry(73),out={};let rank=0;
-  TOWER.forEach((p,i)=>{if(FIXED(p.k))return;const o=O[i];let x=clamp(o.x+(o.x-LX)*.35+(R()-.5)*30,360,945),y=GY-13,r=(R()-.5)*.5;
-    if(p.k==='sbell'){y=GY-34;r=(o.x<LX?-1:1)*Math.PI/2}else if(p.k==='seg'){y=GY-10;r=(R()-.5)*.3}else if(p.k==='head'){x=BELL_REST.x;y=BELL_REST.y;r=BELL_REST.r}
-    out[i]={x,y,r,ft:p.k==='head'?3:2.2+rank*.08};rank++});return out})();
-const EHEAD=TOWER.findIndex(p=>p.k==='head');
-/* the bell after the last blow: lying in the wreckage;
-   the word « Crown » is no longer engraved here: it only shows in the close-up of the outro (88-cine-outro.js) */
-const bellMarks=(crack)=>({crack:crack===undefined?true:crack});
-
 /* the Watcher's finisher: a chain of lightning, then a pillar through the window */
 const ZAPS=[.5,.72,.94,1.16,1.38,1.6,1.8];
 const CSFX=(()=>{const L={'2:in':[[0,'glints'],[.3,'weepFar'],[1.1,'swell'],[1.95,'crackGlass'],[2.4,'shatter'],[2.4,'swell'],[3.05,'bellHit'],[3.1,'sting'],[3.15,'echoArrive']],
