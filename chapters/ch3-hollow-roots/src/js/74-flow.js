@@ -33,20 +33,21 @@ function hideCard(){LB.card.hide();lastCard=null}
 function showMenu(){
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;
   if(S.mode==='ko'||S.mode==='dead'||S.mode==='won'){S.mode='menu';lastCard=null}
-  hideCard2();LB.pause.hide();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
+  hideCard2();LB.pause.hide();if(S.mode==='menu')LB.scene.coupe();LB.menu.show(wasPlay||(S.mode==='card'&&!!lastCard))}
 function hideCard2(){LB.card.hide()}
 function hideMenu(){LB.menu.hide()}
-/* cinématiques d'entrée et de fin (28-p1-render.js) : obligatoires la première fois, « Passer » ensuite (comme au C2) ; drapeau lb-ch3-cine-p1<in|out> */
-const cineKey=k=>LB.key('cine-p'+(S.ph||1)+k),cineSeen=k=>LB.store.get(cineKey(k),'0')==='1';
+/* scènes d'entrée et de fin (28-p1-render.js) : la règle de la série (LB.scene, shared/js/25-scene.js) */
+const scene3=(k,passe)=>LB.scene.joue('p'+(S.ph||1)+k,passe,S.d.trial);
+function entree3(){S.mode='intro';S.cineT0=gt;S.paused=false;if(!scene3('in',endIntro))endIntro()}
+function fin3(){S.cleared=true;endKo()}
 /* intro du chapitre (80-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
-function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();const go=()=>{S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in')};if(noIntro||INTRO3.seen())go();else{S.mode='card';INTRO3.play(go)}}
-function endIntro(){if(S.mode!=='intro')return;LB.store.set(cineKey('in'),'1');$('skip').hidden=true;introCard()}
+function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial||INTRO3.seen())entree3();else{S.mode='card';INTRO3.play(entree3)}}
+function endIntro(){if(S.mode!=='intro')return;LB.scene.fin();if(S.d.trial)beginPlay();else introCard()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   /* vraie fin vue : ouvre ▶ Outro */
-  LB.store.set(cineKey('out'),'1');LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));$('skip').hidden=true;clearedCard()}
-function skipCine(){if(S.mode==='intro')endIntro();else if(S.mode==='ko'&&!S.cleared){S.cleared=true;endKo()}}
+  LB.scene.fin();LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));clearedCard()}
 function introCard(){S.mode='card';S.introCard=true;showCard({eye:PHN().eye(),title:PHN().boss(),desc:PHN().desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
-function die(){LB.feats.lost(3,S.ph||1);$('skip').hidden=true;S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
+function die(){LB.feats.lost(3,S.ph||1);LB.scene.coupe();S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('Trial: one death sends you back to Phase I.','Épreuve : une mort te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.key,true):retryPhase(),onMenu:showMenu};
   if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}   /* comme au C1 et au C2 : à chaque défaite sans aide (Facile, Normal), proposer l'aide visuelle */
@@ -58,6 +59,7 @@ function phaseQuiVient(n){const c=ctxMain,blanc=f=>()=>LB.prep.sans(c,f),t=gt-1e
   if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[blanc(()=>{const s=S,x=X;S=N;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}})])}
   else LB.prep.lance('p3',[blanc(()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{ph:3,noCortege:true,noSonneur:true,branch(){}})}),D3.prepare])}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;if(next)phaseQuiVient(ph+1);
+  if(S.d.trial){if(next)enterPhase(ph+1);else victory();return}
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},
     next?{go:_('Continue','Continuer'),onGo:()=>enterPhase(ph+1),onMenu:showMenu}
     :ph===3?{go:_('Continue','Continuer'),onGo:S.d.trial?victory:playOutro,onMenu:showMenu}:{go:_('Menu','Menu'),onGo:showMenu}))}
@@ -72,8 +74,8 @@ function victory(){LB.menu.update();
 function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
 /* entrée dans une phase : PV du Veilleur soignés selon la règle commune (LB.healFor), cinématique d'entrée obligatoire la première fois */
 function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
-  S.mode='intro';S.cineT0=gt;S.paused=false;$('skip').hidden=!cineSeen('in');
-  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}]}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
+  if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}];
+  entree3()}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}
 function retryPhase(){const keep=S.learnDone||!!S.learnTh,ph=S.ph||1,part=S.part;S=fresh(S.key,ph);S.learnDone=keep;if(!(ph===3&&part===2))LB.feats.phase(3,ph,featRun());   /* la partie 2 (le cerf) repart sans remettre les coups de la souche à zéro */
   if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   /* la partie 2 reprend au cerf : la souche et son bras restent au sol */

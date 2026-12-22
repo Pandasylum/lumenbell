@@ -136,9 +136,11 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Écran Tutoriel refait : neuf gestes joués en scène, « À débloquer » et le chapitre dans les entrées fermées · docs/decisions/2026-12-22-tutoriel.md
 - 2026-12-22 · Saut chargé du C4 : la neige se soulève aux pieds, plus de vortex · docs/decisions/2026-12-22-saut-charge.md
 - 2026-12-22 · Hauts faits refaits : une page par chapitre, cloches en volume, textes et clins d'œil, 14 pour le Chapitre IV · docs/decisions/2026-12-22-succes.md
+- 2026-12-22 · Scènes de phase : passables une fois vues, rien en Épreuve, scène puis carte, une règle commune · docs/decisions/2026-12-22-scenes-de-phase.md
 - 2026-12-22 · Lore et textes du Chapitre VI (The Breach) validés : vœu de silence, Sonneurs à part, paliers de Vharos, P3 en trois temps · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-22 · Lore et textes du Chapitre VII (The First Bell) validés : tour aux portraits, le Premier, P3 en trois parties ; « la Couronne garde sept places » · docs/decisions/2026-12-22-lore-c7.md
 - 2026-12-22 · Style d'écriture uniforme : voix poétique du C2, présent, anglais américain, mots de fin de partie du C1 · docs/decisions/2026-12-22-style-ecriture.md
 - 2026-12-23 · Chapitre VI, cinématiques : pas de défaite, pas de narration entre les parties d'une phase ni là où Vharos parle · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-23 · Chapitre VI, phase III : 8 PV en selle, 4 à terre, 8 en Monstre (Normal), rages et changements de musique · docs/decisions/2026-12-23-c6-p3-paliers.md
 - 2026-12-23 · Chapitre VI : indices visuels dessinés dans les décors et les cinématiques, dont la lanterne éteinte à la ceinture de Vharos, confirmés par Kevin · docs/decisions/2026-12-22-lore-c6.md § 5
+- 2026-12-23 · Musiques du Chapitre VI validées : cor, voix de l'Umbryn, un tempo par partie, montée au Monstre et à ses rages, une musique par cinématique ; phase III en Normal 8, 4 et 8 PV · docs/decisions/2026-12-23-c6-musiques.md

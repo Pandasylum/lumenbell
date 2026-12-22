@@ -1692,6 +1692,18 @@ LB.nextCard=(c,s,o)=>{
   LB.charte.ligne(c,[[T.head,o.col],[LB._(T.tail[0],T.tail[1])+T.roman[o.n],LB.BRAND.bell]],T.x,T.y1,T.size1,T.ls1,u/T.in);
   LB.charte.mots(c,'suivre'+o.n,[[o.name,o.col]],T.size2,T.x,T.y2,u-T.at,{ls:T.ls2,maxW:T.maxW});
 };
+LB.SCENE_T={chute:2.6};
+LB.scene=(()=>{
+  let cur=null,bt=null;
+  const cle=k=>LB.key('cine-'+k),vue=k=>LB.store.get(cle(k),'0')==='1';
+  const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
+  function coupe(){cur=null;bouton()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();return!trial}
+  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  return{joue,fin,coupe,passe,vue,cle,get enCours(){return cur&&cur.k},
+    touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
+})();
 LB.foudre=(()=>{
   const W=960,H=540,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,S01=(t,a,d)=>cl((t-a)/d),eo=k=>1-(1-k)*(1-k),lp=(a,b,u)=>a+(b-a)*u;
   const rm=()=>(LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1)*LB.access.voile(),FX=LB.fx;

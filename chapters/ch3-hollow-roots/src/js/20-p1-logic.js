@@ -136,16 +136,16 @@ function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);  
   hud();
   /* la chute : cinématique de fin (28-p1-render.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   /* phase III : blessures durables, transition souche → cerf, chute du cerf */
-  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grande foudre, la masse se déchire), comptée depuis son départ */
-  if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;$('skip').hidden=!cineSeen('out');S.ser=null;S.held=false;$('ward').classList.remove('down');
+  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grande foudre, la masse se déchire), comptée depuis son départ */
+  if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');
     for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+TRZ.fallD(SL[i].x-hx,E)}}
 function update(dt){
-  if(S.mode==='intro'){if(gt-S.cineT0>PHs().intro.dur)endIntro();return}
-  if(S.mode==='trans'){S.shake=Math.max(0,S.shake-dt*40);if(gt-S.transT>SP.p3a.ko.end)startPart2();return}   /* la souche se fend, le cerf en sort (planche) */
+  if(S.mode==='intro'){if(gt-S.cineT0>PHs().intro.dur)endIntro();return}   /* Épreuve : entree3 l'a déjà passée */
+  if(S.mode==='trans'){S.shake=Math.max(0,S.shake-dt*40);if(gt-S.transT>(S.d.trial?LB.scene.chute():SP.p3a.ko.end))startPart2();return}   /* la souche se fend, le cerf en sort (planche) */
   if(S.mode!=='play'&&S.mode!=='ko'&&S.mode!=='dead')return;
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);
   S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&(S.cnt.cn==='fin'||S.cnt.cn==='ult'))?dt/.7:-dt/1.2)));
-  if(S.mode==='ko'){if(gt-S.koT>PHs().ko.end&&!S.cleared){S.cleared=true;endKo()}return}
+  if(S.mode==='ko'){if(gt-S.koT>(S.d.trial?LB.scene.chute():PHs().ko.end)&&!S.cleared)fin3();return}
   if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   /* temps de la run (tableau de l'Épreuve) : seulement le combat, pas les cartes ni les cinématiques */
   LB.hero.step(S.pl,dt,{gesture:'block'});

@@ -220,6 +220,7 @@ function startFinal(){
   b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;
   G.fin={a:false,b:false,c:false};
   G.mode='won';G.p2=true;G.endIn=3.9;
+  if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
 function ringHit(){
@@ -303,7 +304,7 @@ function step(dt){
   for(let i=G.rings.length-1;i>=0;i--){G.rings[i].life-=dt;if(G.rings[i].life<=0)G.rings.splice(i,1)}
   for(let i=G.floats.length-1;i>=0;i--){G.floats[i].life-=dt;if(G.floats[i].life<=0)G.floats.splice(i,1)}
   G.shake=Math.max(0,G.shake-dt*45);G.flash=Math.max(0,G.flash-dt*2.2);G.hurt=Math.max(0,G.hurt-dt*1.6);G.recoil=Math.max(0,G.recoil-dt*3.5);G.kick=Math.max(0,G.kick-dt*5);G.wound=Math.max(0,G.wound-dt*.5);
-  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
+  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); /* ready / action / récupération / coup reçu : LB.hero ; le reste (prise, riposte, coup de lanterne) est animation */
   if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||.9)){p.s='ready';p.t=0}

@@ -50,6 +50,7 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .pips span{flex:1;height:12px}
 
 .stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;background:#0a070f;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.skip{position:absolute;right:12px;bottom:12px;z-index:5;font-weight:800;font-size:16px;padding:7px 14px;color:var(--fg);cursor:pointer}
 .stage canvas{display:block;width:100%;height:100%}
 .ov{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(8,6,13,.74);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 .card{max-width:460px;display:grid;gap:10px;justify-items:start;padding:20px 22px}
@@ -77,7 +78,7 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
   .card{padding:12px 14px;gap:8px}
   .ward{width:100%}
 }
-@media (pointer:coarse){.hint{display:none}.ward{min-height:84px;font-size:24px}.btn,.mbtn,.phases button{min-height:44px}}
+@media (pointer:coarse){.hint{display:none}.ward{min-height:84px;font-size:24px}.btn,.mbtn,.phases button,.skip{min-height:44px}}
 @media (max-width:480px){
   body{padding-block:12px 20px}
   .ov:not(.menu):not(.clear){position:fixed;z-index:40;background:rgba(8,6,13,.9);padding:16px}
@@ -139,6 +140,7 @@ canvas.mscene{object-fit:cover;object-position:50% 45%}
 
   <div class="stage" id="stage">
     <canvas id="c" role="img" aria-label="Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre"></canvas>
+    <button type="button" class="skip" id="skip" hidden>Passer ›</button>
     <div class="ov menu" id="menu" hidden>
     <canvas class="mscene" id="mscene" aria-hidden="true"></canvas>   
     </div>
@@ -1668,6 +1670,18 @@ LB.nextCard=(c,s,o)=>{
   LB.charte.ligne(c,[[T.head,o.col],[LB._(T.tail[0],T.tail[1])+T.roman[o.n],LB.BRAND.bell]],T.x,T.y1,T.size1,T.ls1,u/T.in);
   LB.charte.mots(c,'suivre'+o.n,[[o.name,o.col]],T.size2,T.x,T.y2,u-T.at,{ls:T.ls2,maxW:T.maxW});
 };
+LB.SCENE_T={chute:2.6};
+LB.scene=(()=>{
+  let cur=null,bt=null;
+  const cle=k=>LB.key('cine-'+k),vue=k=>LB.store.get(cle(k),'0')==='1';
+  const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
+  function coupe(){cur=null;bouton()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();return!trial}
+  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  return{joue,fin,coupe,passe,vue,cle,get enCours(){return cur&&cur.k},
+    touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
+})();
 LB.foudre=(()=>{
   const W=960,H=540,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,S01=(t,a,d)=>cl((t-a)/d),eo=k=>1-(1-k)*(1-k),lp=(a,b,u)=>a+(b-a)*u;
   const rm=()=>(LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1)*LB.access.voile(),FX=LB.fx;
@@ -3474,7 +3488,7 @@ const LORE={
 };
 function showLore(n){
   const L=LORE[n];
-  paused=true;pendingLore=true;LB.card.show({eye:L.eye,title:L.title,desc:L.desc,go:_('Continue','Continuer'),onGo:start});
+  paused=true;pendingLore=true;LB.card.show({eye:L.eye,title:L.title,desc:L.desc,go:_('Start','Commencer'),onGo:start});
 }
 const reduce=LB.motion.reduced();   
 
@@ -3607,12 +3621,17 @@ function start(){
   if(G.mode==='play'||G.mode==='intro')return;
   const fresh=G.mode==='title';
   if(!fresh)newGame();
-  if(fresh){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60}
+  if(fresh)entre1();
   else{G.mode='play';G.boss.wait=1.2}
   el.ov.hidden=true;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   ensureAudio();
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
+}
+function entre1(){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
+function finEntree1(){
+  LB.scene.fin();G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;G.pl.x=PX;say(_('Fight started.','Combat lancé.'));
+  if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
   G.it+=dt;const T=G.it,p=G.pl;
@@ -3625,7 +3644,7 @@ function introStep(dt){
   if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
   if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);snd('tintement-c1',.5,{rate:1.15})}
   if(T>=COL_V.entree.cri&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
-  if(T>=COL_V.entree.fin){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
+  if(T>=COL_V.entree.fin)finEntree1()
 }
 function press(){
   if(paused)return;
@@ -3644,11 +3663,11 @@ function deathCard(o){
 }
 function showEnd(){
   const win=G.mode==='won';
-  const o={onGo:start,onMenu:toMenu,eye:win?(G.p2?_('Transition','Transition'):_('Phase I cleared','Phase I terminée')):_('Defeat','Défaite'),
-  title:win?(G.p2?_('Phase I cleared','Phase I terminée'):_('Phase I cleared','Phase I terminée')):_('Crushed on the stone.','Écrasé sur la pierre.'),
+  const o={onGo:start,onMenu:toMenu,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
+  title:win?_('The Colossus','Le Colosse'):_('Crushed on the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
-  go:win?(G.p2?_('Start Phase II','Lancer la phase II'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
+  go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
   LB.card.show(win?o:deathCard(o));if(win&&G.p2)LB.prep.lance('p2',[()=>COLOSSE.prepare(2),FDN.prepare]);   
 }
 
@@ -3929,6 +3948,7 @@ function startFinal(){
   b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;
   G.fin={a:false,b:false,c:false};
   G.mode='won';G.p2=true;G.endIn=3.9;
+  if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
 function ringHit(){
@@ -4010,7 +4030,7 @@ function step(dt){
   for(let i=G.rings.length-1;i>=0;i--){G.rings[i].life-=dt;if(G.rings[i].life<=0)G.rings.splice(i,1)}
   for(let i=G.floats.length-1;i>=0;i--){G.floats[i].life-=dt;if(G.floats[i].life<=0)G.floats.splice(i,1)}
   G.shake=Math.max(0,G.shake-dt*45);G.flash=Math.max(0,G.flash-dt*2.2);G.hurt=Math.max(0,G.hurt-dt*1.6);G.recoil=Math.max(0,G.recoil-dt*3.5);G.kick=Math.max(0,G.kick-dt*5);G.wound=Math.max(0,G.wound-dt*.5);
-  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
+  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); 
   if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||.9)){p.s='ready';p.t=0}
@@ -5610,10 +5630,12 @@ function setPhaseUI(n){
     player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
+function combat2(){Q.mode='play';Q.boss.wait=.6;Q.wo=1;Q.speed=320}
+function finEntree2(){LB.scene.fin();combat2();if(!RUN.on)showLore(2)}
 function beginP2(noLore){
   if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs,f:G.pfs||0}}
   R=null;Q=qNew();setPhaseUI(2);lastP=-1;lastB=-1;
-  el.ov.hidden=true;if(!noLore)showLore(2);
+  el.ov.hidden=true;if(noLore||!LB.scene.joue('p2in',finEntree2,RUN.on))combat2();
   say(_('Phase II. The Foundry. The button now dodges.','Phase II. La Fonderie. Le bouton sert maintenant à esquiver.'));
   hud();
 }
@@ -5782,7 +5804,7 @@ function qFinalStep(c){
       qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
     }
   });
-  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
+  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';LB.scene.joue('p2out',finPlongeon,RUN.on);Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
 }
 function qBoss(dt){
   const b=Q.boss;b.t+=dt;
@@ -5812,15 +5834,16 @@ function qLayout(){
   Q.bx=bx;Q.by=by;Q.hx=hx;Q.hy=hy;
 }
 function qEnd(){
-  const win=Q.mode==='lake';
+  LB.scene.fin();const win=Q.mode==='lake';
   if(win&&RUN.on){setTimeout(()=>beginP3(true),0);return} 
-  const o={onGo:start,onMenu:toMenu,eye:win?_('Transition','Transition'):_('Defeat · Phase II','Défaite · Phase II'),
-  title:win?_('Phase II cleared','Phase II terminée'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
+  const o={onGo:start,onMenu:toMenu,eye:win?_('Phase II cleared','Phase II terminée'):_('Defeat · Phase II','Défaite · Phase II'),
+  title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
-  go:win?_('Start Phase III','Lancer la phase III'):_('Retry Phase II','Réessayer la phase II')};
+  go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)LB.prep.lance('p3',[()=>COLOSSE.prepare(3),BEL3.prepare]);   
 }
+function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
 function qStep(dt){
   Q.time+=dt;Q.t+=dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}
@@ -5841,7 +5864,7 @@ function qStep(dt){
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
     if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
-    if(Q.t>=2.7){Q.mode='play';Q.boss.wait=.6;Q.wo=1}
+    if(Q.t>=2.7)finEntree2();
     hud();return;
   }
   if(Q.mode!=='lake'){Q.speed=320}
@@ -5866,7 +5889,7 @@ function qStep(dt){
       }
     }
     else Q.speed=320+600*clamp01(Q.lt/1.4);
-    if(!Q.ended&&Q.splash&&Q.lt-Q.splash>2.8){Q.ended=true;qEnd()}
+    if(!Q.ended&&(RUN.on?Q.lt>=LB.scene.chute():Q.splash&&Q.lt-Q.splash>2.8))finPlongeon();
   }
   hud();
 }
@@ -6609,10 +6632,12 @@ function rNew(){LB.feats.phase(1,3,featRun());
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,introHx:-20,iclash:false,roared:false};
 }
+function combat3(){R.mode='play';R.boss.wait=.7;R.bx=BX}
+function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
   Q=null;R=rNew();BEL3.build();el.ov.classList.remove('clear');setPhaseUI(3);lastP=-1;lastB=-1;
-  el.ov.hidden=true;if(!noLore)showLore(3);
+  el.ov.hidden=true;if(noLore||!LB.scene.joue('p3in',finEntree3,RUN.on))combat3();
   say(_('Phase III. The Bell Tower. The button raises your guard to block.','Phase III. Le Clocher. Le bouton lève ta garde pour bloquer.'));
   hud();
 }
@@ -6732,7 +6757,7 @@ function rAtkEnd(){
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   
-  R.mode='finale';R.fin={t:FIN.debut};R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   
+  R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   
 }
 function apercuFin(){
   pendingLore=false;el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
@@ -6868,13 +6893,20 @@ function rStep(dt){
       for(let i=0;i<46;i++){const L=rand(.5,1.1);R.sparks.push({x:BX+rand(-150,150),y:DECK-4,vx:rand(-260,260),vy:-rand(80,380),g:520,life:L,max:L,col:i%3?'#f2f6ff':'#bfeaff',sz:rand(3,7)})}
       qRing(BX,DECK);qRing(BX-120,DECK);qRing(BX+120,DECK)}
     if(!R.roared&&T>=2.9){R.roared=true;R.shake=reduce?0:10;R.flash=.3;qFloat(_('PHASE III','PHASE III'),W/2-110,120,'#ffc15a',54,1.8);roar()}
-    if(T>=3.8){R.mode='play';R.boss.wait=.7;R.bx=BX}
+    if(T>=3.8)finEntree3();
     hud();return;
   }
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();
 }
 
+function finFinale(entier){
+  if(R.mode!=='finale')return;LB.scene.fin();FINCINE.bake();
+  R.mode='space';R.st=0;R.cardAt=entier?FIN.carte:0;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
+  R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   
+  if(RUN.on||R.outroAgain)return;   
+  R.outroPend=true;   
+}
 function rFinale(dt){
   const f=R.fin;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   at(2.75,'gn',()=>{thud(1.2);boom(.4,.1)});   
@@ -6893,10 +6925,7 @@ function rFinale(dt){
   at(FIN.glas,'gl',()=>snd('glas'));
   [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   
-  if(t>=FIN.fin){R.mode='space';R.st=0;R.cardAt=FIN.carte;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
-    R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   
-    if(RUN.on||R.outroAgain)return;   
-    R.outroPend=true}   
+  if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
 }
 
 function heroX3(){
@@ -8189,9 +8218,9 @@ function goPhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
   if(n===1){
     R=null;Q=null;setPhaseUI(1);newGame();lastP=-1;lastB=-1;hud();
-    LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start});
+    el.ov.hidden=true;paused=false;ensureAudio();
     say(_('Phase I.','Phase I.'));
-    if(RUN.on)start();
+    entre1();
   }else if(n===2){beginP2()}
   else{beginP3()}
 }
@@ -8230,11 +8259,11 @@ function retryPhase(){
 $('retryBtn').addEventListener('click',e=>{e.currentTarget.blur();retryPhase()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 LB.menu.mount(CHAPTER,{
-  onDiff:dk=>{applyDiff(dk);ensureAudio();if(CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
+  onDiff:dk=>{applyDiff(dk);ensureAudio();if(RUN.on||CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
   onIntro:()=>whenSound('intro','musique-intro',()=>CINE.play(()=>{}),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 function showMenu(fromGame){
-  el.table.hidden=true;paused=true;pauseEl.hidden=true;LB.menu.show(fromGame);
+  el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);
 }
 function toMenu(){LB.card.hide();showMenu(false)}   
 function hideMenu(){paused=false;menuEl.hidden=true;pauseEl.hidden=true}
@@ -8255,7 +8284,8 @@ function applyDiff(name){
 }
 $('menuBtn').addEventListener('click',e=>{showMenu(true);e.currentTarget.blur()});
 LB.input.bind({press,release:()=>{const S=R||Q||G;if(S&&S.pl)LB.hero.release(S.pl)},
-  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()}});
+  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()},
+  skip:e=>{if(!menuEl.hidden||paused||!el.ov.hidden)return false;return LB.scene.touche(e)}});   
 
 
 
@@ -8406,6 +8436,7 @@ function musTick(){
 setInterval(musTick,90);
 const UIT=[   
  ['#cineSkip','Skip ›','Passer ›'],
+ ['#skip','Skip ›','Passer ›'],
  ['#retryBtn','Retry','Réessayer'],
  ['.hint','Space, up arrow, or tap the screen · P pause · R retry',"Espace, flèche haut, ou toucher l'écran · P pause · R réessayer"],
  ];

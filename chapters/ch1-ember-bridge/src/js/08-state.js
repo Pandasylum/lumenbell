@@ -34,12 +34,18 @@ function start(){
   if(G.mode==='play'||G.mode==='intro')return;
   const fresh=G.mode==='title';
   if(!fresh)newGame();
-  if(fresh){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60}
+  if(fresh)entre1();
   else{G.mode='play';G.boss.wait=1.2}
   el.ov.hidden=true;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   ensureAudio();
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
+}
+/* entrées de phase : la scène (LB.scene : passable une fois vue, rien en Épreuve), puis la carte, puis le combat, comme aux autres chapitres */
+function entre1(){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
+function finEntree1(){
+  LB.scene.fin();G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;G.pl.x=PX;say(_('Fight started.','Combat lancé.'));
+  if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
   G.it+=dt;const T=G.it,p=G.pl;
@@ -53,7 +59,7 @@ function introStep(dt){
   if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
   if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);snd('tintement-c1',.5,{rate:1.15})}
   if(T>=COL_V.entree.cri&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
-  if(T>=COL_V.entree.fin){G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;say(_('Fight started.','Combat lancé.'))}
+  if(T>=COL_V.entree.fin)finEntree1()
 }
 function press(){
   if(paused)return;
@@ -74,11 +80,11 @@ function deathCard(o){
 }
 function showEnd(){
   const win=G.mode==='won';
-  const o={onGo:start,onMenu:toMenu,eye:win?(G.p2?_('Transition','Transition'):_('Phase I cleared','Phase I terminée')):_('Defeat','Défaite'),
-  title:win?(G.p2?_('Phase I cleared','Phase I terminée'):_('Phase I cleared','Phase I terminée')):_('Crushed on the stone.','Écrasé sur la pierre.'),
+  const o={onGo:start,onMenu:toMenu,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
+  title:win?_('The Colossus','Le Colosse'):_('Crushed on the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
-  go:win?(G.p2?_('Start Phase II','Lancer la phase II'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
+  go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
   LB.card.show(win?o:deathCard(o));if(win&&G.p2)LB.prep.lance('p2',[()=>COLOSSE.prepare(2),FDN.prepare]);   /* la Fonderie se cuit sous la carte */
 }
 

@@ -1632,6 +1632,18 @@ LB.nextCard=(c,s,o)=>{
   LB.charte.ligne(c,[[T.head,o.col],[LB._(T.tail[0],T.tail[1])+T.roman[o.n],LB.BRAND.bell]],T.x,T.y1,T.size1,T.ls1,u/T.in);
   LB.charte.mots(c,'suivre'+o.n,[[o.name,o.col]],T.size2,T.x,T.y2,u-T.at,{ls:T.ls2,maxW:T.maxW});
 };
+LB.SCENE_T={chute:2.6};
+LB.scene=(()=>{
+  let cur=null,bt=null;
+  const cle=k=>LB.key('cine-'+k),vue=k=>LB.store.get(cle(k),'0')==='1';
+  const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
+  function coupe(){cur=null;bouton()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();return!trial}
+  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  return{joue,fin,coupe,passe,vue,cle,get enCours(){return cur&&cur.k},
+    touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
+})();
 LB.foudre=(()=>{
   const W=960,H=540,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,S01=(t,a,d)=>cl((t-a)/d),eo=k=>1-(1-k)*(1-k),lp=(a,b,u)=>a+(b-a)*u;
   const rm=()=>(LB.motion&&LB.motion.reduced&&LB.motion.reduced()?.35:1)*LB.access.voile(),FX=LB.fx;
@@ -3673,11 +3685,11 @@ const TF=LB.fx.temps([[150,215],[190,225],255]);
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.f?[VX+230,VY-60]:S.g?P2G.cuirasse:P3.cible(S.g3.sg),fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 function meurt(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph)}
-function tombe(){S.mode='ko';S.t0=gt;LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
+function tombe(){S.mode='ko';S.t0=gt;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);if(S.g3)return avance3(dt);const e=gt-S.t0,F=S.f;if(F)mondeP1(dt);else if(!mondeP2(dt))return;
   if(S.mode==='intro'){if(e>=(F?P1T.entree.duree+P1T.entree.main:P2T.entree.duree))carteEntree();return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){if(e>=(F?P1T.fin.carte:P2T.fin.carte))cartePhase();return}
+  if(S.mode==='ko'){if(e>=(S.d.trial?LB.scene.chute():F?P1T.fin.carte:P2T.fin.carte))cartePhase();return}
   if(S.mode!=='play')return;
   if(F)avanceP1(dt);else avanceP2(dt)}
 const VX=250,VY=410,BY=392;   
@@ -5850,11 +5862,14 @@ function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.ra
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
   son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
-  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
+  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;LB.scene.joue('p3out',()=>{if(!G.fin)passage3('fin');saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 function passage3(k){const G=S.g3;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
   if(k==='naissance'){$('live').textContent=TXT[3].naissance();if(!LB.feats.hits())LB.feats.award('4-copie');G.recu=LB.feats.hits();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
   if(k==='lune'){partie3(3);S.bossHp=0;G.plein=P3.LU.fill}
-  if(k==='fin')G.fin=1;vies()}
+  if(k==='fin')G.fin=1;
+  else if(!LB.scene.joue('p3'+k,saute3,S.d.trial))saute3();
+  vies()}
+function saute3(){const G=S.g3;G.t0=gt-G.sg.len}
 function remplit3(){const G=S.g3,F=G.plein;if(!F)return;const n=Math.min(S.bossMax,Math.floor(S.bossMax*cl((temps3()-F[0])/(F[1]-F[0]))+1e-6));if(n!==S.bossHp){S.bossHp=n;vies();if(G.passage==='lune')son('ting',.6,.8+.05*n)}if(n>=S.bossMax)G.plein=null}
 function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   const calme=S.mode!=='play'||G.passage||t<.35||sg.contre&&t>sg.contre.t+.9*(sg.th-sg.contre.t)+.5||!sg.contre&&t>sg.len-.6;if(!calme)return;
@@ -5871,13 +5886,13 @@ function monde3(){const G=S.g3;if(S.mode==='intro'&&!G.sg)entree3();cuit3();brui
 function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   if(S.mode==='intro'){if(temps3()>=P3T.entree.len)carteEntree();return}
   if(S.mode==='dead'){if(gt-S.t0>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){const t=temps3();if(!G.fin){if(t>=G.sg.len)passage3('fin')}else if(t>=G.sg.len)cartePhase();return}
+  if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(!G.fin){if(t>=G.sg.len)passage3('fin')}else if(t>=G.sg.len)cartePhase();return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(S.held&&gt-S.pressT>LB.HERO_T.release.fatigue[S.dk]){S.held=false;if(G.charge){G.charge.b.h0=null;G.charge=null}lache3();$('ward').classList.remove('down')}   
   G.act=G.act.filter(a=>a.rel==null||gt-a.rel<1.2);
   const sg=G.sg,t=temps3();
-  if(G.passage){remplit3();if(t>=sg.len){G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
+  if(G.passage){remplit3();if(t>=sg.len){LB.scene.fin();G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
   juger3();if(S.mode!=='play')return;
   if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;son('riposte')}if(t>=sg.th)frappe3()}
   if(S.mode==='play'&&t>=sg.len){if(S.bossHp<=0)passage3(G.part===1?'naissance':'lune');else tour3()}}
@@ -5967,17 +5982,19 @@ const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB
 const nomBoss=()=>S.g3&&S.g3.part>1&&!S.g3.fin?TXT[3].boss2():TXT[S.ph].boss();   
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
-function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||FILM.intro.seen())entre(1);else FILM.intro.play(()=>entre(1))}
+function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial||FILM.intro.seen())entre(1);else FILM.intro.play(()=>entre(1))}
 function entre(ph,garde){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
-  LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();$('skip').hidden=!vu('cine-p'+ph+'in')}
-function carteEntree(){const T=TXT[S.ph];LB.store.set(LB.key('cine-p'+S.ph+'in'),'1');$('skip').hidden=true;montre({eye:T.eye(),title:nomBoss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
-function combat(){ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();else if(S.g)departP2();else depart3();vies()}
+  LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
+function carteEntree(){const T=TXT[S.ph];LB.scene.fin();if(S.d.trial){combat();return}montre({eye:T.eye(),title:nomBoss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
+function combat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();else if(S.g)departP2();else depart3();vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:(S.g3&&S.g3.part>1&&T.mort2||T.mort)(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
+const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];
 function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3)LB.store.set(LB.key('end'),'1');
-  montre({eye:T.eye(),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?entre(n,true):S.d.trial?bilan():fin()})}
+  LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
+  montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?entre(n,true):S.d.trial?bilan():fin()})}
 function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
@@ -6274,12 +6291,12 @@ function taille(){const r=toile.getBoundingClientRect(),d=Math.min(window.device
 new ResizeObserver(taille).observe($('stage'));taille();
 LB.help.mount();
 LB.input.bind({press:appuie,release:relache,tenu:()=>S.held,tenue:tenueQuiVient,pause:()=>pause(!S.paused),retry:()=>{if(S.mode==='play'){LB.pause.hide();reessaie()}},
-  skip:e=>{if(e.key!=='Escape'||!$('menu').hidden||S.mode!=='intro')return false;e.preventDefault();if(!$('skip').hidden)carteEntree();return true}});   
+  skip:e=>{if(!$('menu').hidden)return false;if(S.mode==='play'){if(e.key!=='Enter'||!LB.scene.enCours)return false}else if(!['intro','ko'].includes(S.mode))return false;return LB.scene.touche(e)}});   
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   
 LB.pause.bind({onResume:()=>pause(false),onMenu:()=>{S.mode='menu';menu()}});
 const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()});
-clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);clic('skip',()=>{if(S.mode==='intro')carteEntree()});
+clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')entre(+b.dataset.ph)}));
 const revoir=f=>{LB.audio.ensure();LB.menu.hide();FILM[f].replay(menu)};   
 LB.menu.mount(CHAPTER,{onDiff:k=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);commence(k)},

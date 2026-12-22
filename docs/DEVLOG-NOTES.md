@@ -409,7 +409,10 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV : quand le Veilleur prend son élan pour un long saut, la neige se soulève à ses pieds, puis part sous son bond.
 - Les Hauts faits sont refaits : un carillon par chapitre, des cloches en volume qui s'allument, et une ligne qui dit comment gagner chacune.
 - Nouveaux titres pleins de clins d'œil, et dix-neuf hauts faits de plus, dont quatorze pour le Chapitre IV (« Let's-a go! », « J'ai glissé, chef »).
+- Les scènes de phase se passent une fois vues, dans les quatre chapitres, et le Chapitre I présente désormais la scène avant la carte.
+- En Épreuve, les combats s'enchaînent sans scène ni carte.
 - Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
 - Chapitre VII (pas encore jouable) : lore et textes écrits ; on monte la dernière tour, où les portraits des anciens se mettent à bouger.
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
+- Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
