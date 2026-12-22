@@ -347,3 +347,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - La Sans-Fond nage au-dessus de l'épave, un bras noué autour de chaque pièce qu'elle lance.
 - Chapitre I, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par un violoncelle qui arrive au fil du combat.
 - Le coup final, la chute du Colosse et le plan large des tours ont enfin leur musique d'orchestre. Dans l'intro, la chaîne se tend, claque et retombe.
+- Hub : la musique est jouée par de vrais instruments. Après un premier tour de harpe et de célesta, le violoncelle du Chapitre I entre, puis un violon lui répond.
