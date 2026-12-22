@@ -2554,9 +2554,9 @@ const say=o=>LB._(o.en,o.fr);
 function sound(o){if(!LB.audio)return;const n=FT.snd.find(k=>LB.audio.has(k));const h=n&&LB.audio.play(n,{vol:o.vol,rate:o.rate});if(h)h.stop(LB.audio.now()+FT.ring.len,FT.ring.fade)}
 const CSS='.lbfeatw{position:absolute;inset:0;z-index:30;container-type:inline-size;pointer-events:none;overflow:hidden}\n'+
  '.lbfeatw.fix{position:fixed;z-index:40}\n'+
- '#lbFeat{position:absolute;left:50%;top:79.5%;transform:translate(var(--fx,-50%),var(--fy,0));display:flex;align-items:center;gap:.5cqw;padding:.35cqw 1.6cqw .35cqw .6cqw;opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+
+ '#lbFeat{position:absolute;left:50%;top:79.5%;transform:translate(var(--fx,-50%),var(--fy,0));display:flex;align-items:center;gap:.5cqw;padding:max(.35cqw,3px) max(1.6cqw,14px) max(.35cqw,3px) max(.6cqw,6px);opacity:0;pointer-events:none;white-space:nowrap;min-height:0}\n'+
  '#lbFeat.grp{--lis:var(--mc);--matter:var(--mm)}\n'+
- '#lbFeat canvas{width:4cqw;height:4.2cqw;display:block;clip-path:none}\n'+
+ '#lbFeat canvas{width:max(4cqw,24px);height:max(4.2cqw,25.2px);display:block;clip-path:none}\n'+
  '#lbFeat b{font:800 clamp(14px,1.55cqw,22px)/1 var(--font-display);letter-spacing:.03em;color:var(--lis)}\n';
 const Q=[];let tEl=null,tCv=null,tCx=null,tOn=false;
 function tMount(){const st=LB.$('stage');if(tEl&&tEl.isConnected)return;

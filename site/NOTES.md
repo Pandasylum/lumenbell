@@ -26,3 +26,6 @@ Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bast
 
 ## 22 déc. 2026 · Écran Tutoriel
 `src/js/09-tuto.js` (`TUTO` : panneau, scènes `SC`) ; entrées, textes et mémoire dans `shared/js/30-tuto.js`. Images `src/img/*.webp`, recopiées dans `site/img/` par le build. Test `tests/tutoriel.js`. Décision `docs/decisions/2026-12-22-tutoriel.md`.
+
+## 22 déc. 2026 · Écran des hauts faits
+`src/js/09-carillon.js` : `carillon(box)` → `open`, `close`, `layout`, `texts`, `fleche`. Une page par groupe, fond cuit par page, un bouton transparent par cloche (clavier et lecteur d'écran). Tailles dans `MES` (téléphone, PC, debout) et planchers dans `PLANCHER`. `10-hub.js` donne le nombre de tours ouvertes à `LB.feats.tours`. Décision `docs/decisions/2026-12-22-succes.md`.
