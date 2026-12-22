@@ -409,3 +409,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV : quand le Veilleur prend son élan pour un long saut, la neige se soulève à ses pieds, puis part sous son bond.
 - Les Hauts faits sont refaits : un carillon par chapitre, des cloches en volume qui s'allument, et une ligne qui dit comment gagner chacune.
 - Nouveaux titres pleins de clins d'œil, et dix-neuf hauts faits de plus, dont quatorze pour le Chapitre IV (« Let's-a go! », « J'ai glissé, chef »).
+- Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
