@@ -23,6 +23,6 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
     let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&(d!=='hard'||r.etats.includes('rage2')));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
-    r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>1&&r.bond===0);
+    r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

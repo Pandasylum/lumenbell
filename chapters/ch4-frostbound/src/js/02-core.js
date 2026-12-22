@@ -2,7 +2,8 @@
 const $=LB.$;
 /* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js). Neutre ici. */
 LB.setup({id:'ch4',audio:{master:1,sfx:1.07,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});
-const _=LB._,W=960,H=540;
+const _=LB._;
+const W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
 /* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). À fixer par la planche ; color = LB.CH_COL. */
 const CHAPTER={n:4,id:'ch4',

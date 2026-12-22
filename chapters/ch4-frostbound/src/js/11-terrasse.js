@@ -125,7 +125,8 @@ const Q={};for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('terra
 /* cuit une pièce qui manque et rend vrai, ou rend faux si tout est prêt */
 function prepare(porte){for(const k in REC)if(!C[k]&&PORTE.includes(k)===!!porte){void Q[k];return true}return false}
 /* bande répétée : période P (unités d'écran), décalage o, hauteur h posée en y ; f : fondu des bouts, qui se recouvrent */
-function bande(c,e,P,o,y,h,f){f=f||0;const x0=-E-((((o-E)%P)+P)%P)-(f&&P);for(let x=x0;x<960+E;x+=P)if(x+P+f>-E)c.drawImage(e,x,y,P+f,h)}
+function bande(c,e,P,o,y,h,f){f=f||0;const x0=-E-((((o-E)%P)+P)%P)-(f&&P);for(let x=x0;x<960+E;x+=P){   /* seule la part visible est copiée, coupée au pixel de la pièce */
+  const w=P+f,k=e.width/w,a=Math.max(0,Math.floor((-E-x)*k)),b=Math.min(e.width,Math.ceil((960+E-x)*k));if(b>a)c.drawImage(e,a,0,b-a,e.height,x+a/k,y,(b-a)/k,h)}}
 const HS=(a,b)=>{let x=Math.imul(a*73856093^b*19349663,2654435761)>>>0;return(x%1000)/1000};
 /* palette des dalles : clarté de lune (24 crans) × chaleur de lanterne (8 crans), calculée une fois */
 const PAL=[];for(let h=0;h<8;h++)for(let i=0;i<24;i++){const m=ramp(['#0f2b55','#2c5f91','#6199bb','#a9d1da','#eef6ea'],i/23),q=h/7;PAL.push('rgb('+[m[0]+(255-m[0])*Math.min(1,q*1.05),m[1]+(204-m[1])*Math.min(1,q*.78),m[2]+(112-m[2])*Math.min(1,q*.9)].map(Math.round).join(',')+')')}
@@ -200,6 +201,10 @@ function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel});const oB=cam*SA-VP[
   bande(c,Q.face,PF,cam*SF-VP[0]*(1-SF),YF-8,84)}
 /* premier plan, plus rapide que la terrasse */
 function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220)/every);k<=Math.ceil((o+960+E)/every);k++){const x=k*every-o+HS(k,3)*90,i=k&1,y=462+HS(k,5)*14;const x2=(k+1)*every-o+HS(k+1,3)*90,y2=462+HS(k+1,5)*14;
-    const n=18,q=[];for(let j=0;j<=n;j++){const u=j/n;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}for(let j=0;j<n;j++){const a=q[j],b=q[j+1],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(m[0],m[1]);c.rotate(an);const l=Math.hypot(b[0]-a[0],b[1]-a[1])/2+2.4;c.strokeStyle=T('fer',.12);c.lineWidth=j%2?5:4;c.beginPath();j%2?(c.moveTo(-l,0),c.lineTo(l,0)):c.ellipse(0,0,l,5.4,0,0,TAU);c.stroke();c.strokeStyle=T('neige',.62,.7);c.lineWidth=1.3;c.beginPath();c.moveTo(-l*.7,j%2?-3:-6.6);c.lineTo(l*.7,j%2?-3:-6.6);c.stroke();c.restore()}
+    const n=18,q=[];for(let j=0;j<=n;j++){const u=j/n;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}const pl=new Path2D(),an=new Path2D(),ng=new Path2D();   /* maillons de champ, de face, et leur neige : trois tracés pour toute la chaîne */
+    for(let j=0;j<n;j++){const a=q[j],b=q[j+1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]),X=(b[0]-a[0])/d,Y=(b[1]-a[1])/d,l=d/2+2.4,v=j%2?-3:-6.6;if(mx<-E-l||mx>960+E+l)continue;
+      if(j%2){pl.moveTo(mx-X*l,my-Y*l);pl.lineTo(mx+X*l,my+Y*l)}else{an.moveTo(mx+X*l,my+Y*l);an.ellipse(mx,my,l,5.4,Math.atan2(Y,X),0,TAU)}
+      ng.moveTo(mx-X*l*.7-Y*v,my-Y*l*.7+X*v);ng.lineTo(mx+X*l*.7-Y*v,my+Y*l*.7+X*v)}
+    c.lineCap='butt';c.strokeStyle=T('fer',.12);c.lineWidth=4;c.stroke(an);c.lineWidth=5;c.stroke(pl);c.strokeStyle=T('neige',.62,.7);c.lineWidth=1.3;c.stroke(ng);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
 return{prepare,decor,fond,dalles,avant,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q}})();

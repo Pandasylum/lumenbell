@@ -361,3 +361,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Hub : le Veilleur se retourne pour de vrai vers la tour choisie. Son bâton passe devant lui, ses bottes se replacent et sa cape glisse dans son dos.
 - Sur ordinateur, le hub devient une affiche : le Veilleur sur son rempart brisé, une lune immense, la première tour au premier plan.
 - Partout, la mer de nuages est repeinte et prend la lumière de la lune.
+- Chapitre IV, le menu : un aileron glisse devant une lune immense, le reste se perd dans la brume, et quelque chose vous regarde.
+- Chapitre IV, phase I : le Veilleur traverse une terrasse gelée sans jamais s'arrêter. Les Frères de givre lui barrent la route, la dalle cède sous ses pas, et chaque lanterne brisée le rapproche de la porte.

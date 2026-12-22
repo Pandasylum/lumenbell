@@ -5,7 +5,7 @@
   /* palette du chapitre (cadres « A · Estampe », shared/js/28-ui.js : LB.FRAME_CSS) : seules ces couleurs changent d'un chapitre à l'autre */
   --acc:#9fd2f0;--sky:#14283a;--night:#060b11;--matter:#1a2733;--lis:#cfe6f5;--ink:#0a1622;
   --line:#2a303c;--fg:#ece6dc;--muted:#bfb4b6;
-  --acc2:#f0f3f8;--ward:#d9b36a;--teal:#9fd2f0;
+  --acc2:#e2f3fc;--ward:#d9b36a;--teal:#9fd2f0;
   --font-display:"Alegreya SC",Georgia,serif;
   --font-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;

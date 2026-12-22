@@ -111,3 +111,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Boss des menus : une ombre à moitié cachée, jamais le visage peint ; la tour du hub est un modèle commun, celles des combats peuvent différer · docs/decisions/2026-12-22-menus-boss-ombre.md
 - 2026-12-22 · Demi-tour dessiné du Veilleur au hub (2.5D, poses intermédiaires, commun `LB.watcherTour`) · docs/decisions/2026-12-22-veilleur-demi-tour.md
 - 2026-12-22 · Hub en affiche sur grand écran (Veilleur à gauche, titre seul en haut, hauts faits en bas), ciel et nuages repeints partout · docs/decisions/2026-12-22-hub-affiche.md
+- 2026-12-22 · Chapitre IV : base et phase I codées, chapitre fermé au hub, APK d'essai, écarts avec la planche · docs/decisions/2026-12-22-c4-p1-code.md

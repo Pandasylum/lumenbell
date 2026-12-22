@@ -132,7 +132,7 @@ function bruits(){const F=S.f,joue=(o,L)=>{o.sons=o.sons||0;while(o.sons<L.lengt
   if(F.fin!=null&&!F.porte&&gt>=F.fin+P1T.fin.ouvre[0]){F.porte=1;son('porte')}
   const e=F.ent&&gt-F.ent.t0<P1T.entree.marche,n=Math.floor(gt/BRUIT.pas);if(n!==F.pied&&!F.chute&&S.mode!=='dead'&&(e||mAt(F.m,gt)>.3)&&!F.act.some(a=>gt-a.t0<.7))son('pasNeige',1,n%2?1:.93);F.pied=n}
 /* ---------- une image du monde, dans tous les modes ---------- */
-function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'&&!F.ent)entreeP1();
+function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1();P1D.prepare()||G4.init()}   /* pièces cuites pendant l'entrée, une par image */
   if(S.bossHp<=2)P1D.prepare(true);   /* la porte se cuit pièce par pièce, bien avant d'être vue */
   F.cam+=V*mAt(F.m,gt)*dt;
   F.off=F.off.filter(o=>{const u=es((gt-o.t0)/o.d);F.cam+=o.amt*(u-o.u);o.u=u;return u<1});
