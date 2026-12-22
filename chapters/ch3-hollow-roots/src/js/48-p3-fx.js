@@ -384,11 +384,14 @@ reg('ults',18,(c,lt,T)=>{
 /* --- forme II · 1 : Lucioles (droites, puis par-dessus ; en Difficile l'essaim à tenir) --- */
 const ANTC=[CX-170,CY-330],ANTB=k=>[lerp(430,330,k),lerp(120,185,k)];   /* ANTB : la ramure de devant, tête haute (0) à tête baissée (1) */
 
-/* une volée de lucioles : elles se rassemblent dans la ramure (LUCV.amas s avant le départ), partent serrées, la première plus grosse, un filet de sève derrière elles. Mêmes départs, mêmes trajets, mêmes impacts */
-const LUCV={amas:.35,n:8,tons:[[15,'#33491a',1],[10,'#7fa336',.84],[5,'#e6f59a',.62]]};
-function vol3(c,lt,ti,D,v,P,i){const a=pg(lt,ti-D-LUCV.amas,ti-D);if(a<=0||v>=1)return;
-  if(v>0)LB.fx.ruban(c,w=>P(w)[0],w=>P(w)[1],Math.max(0,v-.34),v,Math.min(1,v*7),lt,LUCV.tons);
-  for(let k=LUCV.n-1;k>=0;k--){const g=v>0?0:1-ez(a),an=k*2.4+i+lt*5,p=P(Math.max(0,v-k*.026)),e=(k?9+k*2:0)*(v>0?1-.35*v:1)+g*46,x=p[0]+Math.cos(an)*e,y=p[1]+Math.sin(an)*e*.8;firefly(c,x,y,Math.min(1,a*1.6),false,(k?2.1-k*.09:3.5)*(.55+.45*a))}}
+/* une volée de lucioles : posées çà et là sur la ramure, elles s'allument (LUCV.amas s avant le départ), puis s'envolent l'une derrière l'autre, chacune son battement et son écart. Toujours séparées : jamais de tas, de filet ni de lueur commune.
+   La première porte le coup, aux mêmes instants qu'avant ; les suivantes s'éparpillent devant la garde (fuite s). lag : retard de chacune, en part du trajet [droite, par-dessus] ; perche : [écart, creux] sur la ramure ; ecart : largeur du vol */
+const LUCV={amas:.45,n:7,lag:[.06,.036],perche:[19,13],ecart:15,tete:2.3,z:1.6,fuite:.4};
+function vol3(c,lt,ti,D,P,i,over){const L=LUCV,a=pg(lt,ti-D-L.amas,ti-D),u=lt-ti;if(a<=0||u>=L.fuite)return;
+  for(let k=L.n-1;k>=0;k--){if(!k&&u>=0)continue;const w=cl((D+Math.min(0,u))/D-k*L.lag[over?1:0],0,1),h=(k*.618+i*.37)%1,on=sm(cl(a*1.6-h*.6,0,1)),pose=1-sm(cl(w/.4,0,1)),p=P(w),sd=k%2?1:-1,
+      px=(k?(k%2?-1:1)*Math.ceil(k/2):0)*L.perche[0],py=(h-.5)*2*L.perche[1]+Math.abs(px)*.12,vol=(1-pose)*(k?1:.35),f=u>0?u/L.fuite:0,
+      x=p[0]+px*pose+vol*(sd*L.ecart*(.6+.6*h)+Math.sin(lt*7+k*2.1)*5)+f*sd*(26+40*h),y=p[1]+py*pose+vol*Math.cos(lt*6+k*1.7)*7-f*(18+34*h);
+    firefly(c,x,y,on*(.8+.2*Math.sin(lt*9+k*2.3))*(1-f),false,k?L.z-.05*k:L.tete)}}
 reg('luc',5.6,(c,lt,T)=>{
   const Q=DF(T3.luc),taps=Q.s.concat(Q.a),H_=Q.E?[Q.E]:[],bas=t=>ez(pg(t,.8,1.2)),low=bas(lt)*(1-sm(pg(lt,2.4,2.8))),up=Q.a.length?bump(lt,2.5,2.8,3.8):0,jab=jabOf(lt,Q.s),P=Object.assign(stagCombo(lt,T,{pal:2}),LOWER(low*.5,jab*.6));P.head+=.25*up;P.vein=.4;
   const path=(ti,i,v,over,A=ANTB(bas(Math.min(lt,ti-.45))))=>over?bzAt(ANTC,[ANTC[0]-120,-80],[VX+30,GYW-150],fly(v)):[lerp(A[0],SHIELD[0]+12,fly(v)),lerp(A[1],SHIELD[1]-10+(i%2?16:-12),fly(v))-Math.sin(v*Math.PI)*24];
@@ -400,8 +403,8 @@ reg('luc',5.6,(c,lt,T)=>{
         return[x,y,0,4,g*(.7+.3*Math.sin(t*6+i))]}})}
       else for(let i=0;i<26;i++){const g=pg(lt,r()*.6,.6+r()*.5),a=T*(1+r())+i,R_=40+r()*50,hx=ANTC[0]+Math.cos(a)*R_,hy=ANTC[1]+Math.sin(a*1.3)*R_*.5-low*20,sx=200+r()*700,sy=60+r()*300;
         let x=lerp(sx,hx,ez(g)),y=lerp(sy,hy,ez(g));if(swarm>0){const ad=a*2,dd=lerp(DOME+30,DOME+4,swarm);x=lerp(x,VX+Math.cos(ad)*dd,ez(swarm));y=lerp(y,GYW-50+Math.sin(ad)*dd*.6,ez(swarm))}let sc=scat,fa=1-scat;if(cd>=0){sc=0;x=lerp(x,VX+Math.cos(a*2)*30,ez(pg(cd,0,.4)));y=lerp(y,GYW-50+Math.sin(a*2)*25,ez(pg(cd,0,.4)))+cd*cd*120;fa=1-pg(cd,.4,.8)}if(sc>0){x+=Math.cos(a)*sc*400;y-=sc*200}firefly(c,x,y,g*(.6+.4*Math.sin(T*6+i))*fa)}
-      Q.s.forEach((ti,i)=>{const v=pg(lt,ti-.45,ti);vol3(c,lt,ti,.45,v,w=>path(ti,i,w,0),i)});
-      Q.a.forEach((ti,i)=>{const v=pg(lt,ti-.9,ti);vol3(c,lt,ti,.9,v,w=>path(ti,i,w,1),i+3)});
+      Q.s.forEach((ti,i)=>{vol3(c,lt,ti,.45,w=>path(ti,i,w,0),i,0)});
+      Q.a.forEach((ti,i)=>{vol3(c,lt,ti,.9,w=>path(ti,i,w,1),i+3,1)});
       hitFx(c,lt,taps,81)}})});
 
 /* --- forme II · 2 : Bois-racines (lire : par-dessous tap, par-dessus tenir) --- */
