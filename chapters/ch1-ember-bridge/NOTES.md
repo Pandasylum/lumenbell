@@ -134,3 +134,6 @@ Creuset, tornade, brèche, cloche, foudre : formes communes `LB.fx` (`shared/js/
 ## 22 déc. 2026 · Menu et cinés accordés
 `61-menu-scene.js` : `MS_T.matiere`, part de la peinture du Colosse dans la silhouette. `88-cine-outro.js` : `OND_F`, ondes `LB.fx.onde`. `80-cine-intro.js` : `cadreTel`, le Veilleur à droite de la légende sur téléphone (`CK.legende`). Décision `docs/decisions/2026-12-22-coherence-menus-cines.md`.
 - 22 déc. 2026 · Son : bus sfx 1.62 (`02-core.js`). Décision `docs/decisions/2026-12-22-controle-sons.md`.
+
+## 22 déc. 2026 · Boss du menu dans l'ombre
+`MS_T.matiere` 0,05. Décision `docs/decisions/2026-12-22-menus-boss-ombre.md`.

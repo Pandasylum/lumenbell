@@ -31,3 +31,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 22 déc. 2026 · Menu fait des pièces du combat : `DV.pieces` (`13-decor.js`), `BN.masque` et `ORB` (`45-p3-corps.js`) ; onde des cinés = `LB.fx.onde`. Décision `docs/decisions/2026-12-22-coherence-menus-cines.md`.
 - 22 déc. 2026 · Musiques à vrais instruments : `64-music.js`, `PER` = période de chaque boucle (43,2 s), `groups` et `fight` = groupes de sons à décoder selon l'écran (palier en cours et suivant). Test `tests/ch3-musique.js` (après `build/build_site.py`). Décision docs/decisions/2026-12-22-c3-musiques.md.
 - 22 déc. 2026 · Son : effets `hum` (voix qui fredonne) et `gust` (rafale contrée) dans `84-sfx.js`. Décision `docs/decisions/2026-12-22-controle-sons.md`.
+- 22 déc. 2026 · Menu : la bête réduite à son ombre, `OMB` dans `61-menu-scene.js`. Décision `docs/decisions/2026-12-22-menus-boss-ombre.md`.

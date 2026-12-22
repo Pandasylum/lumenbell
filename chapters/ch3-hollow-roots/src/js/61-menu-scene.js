@@ -11,6 +11,8 @@ function branche(c,P,w,R,s){const N=14,q=(k,u)=>{const v=1-u;return v*v*P[0][k]+
 /* rangées de dalles de la voie, en fuite vers les ruines */
 const RG=[FAR,422,427.5,435,445.5,460,480,508,548];
 function dalles(cb){for(let j=0;j<RG.length-1;j++){const n=6;for(let i=-9;i<14;i++){const o=(j%2)*.5,a=(i+o)/n,b=(i+1+o)/n,X=u=>lp(250,650,u);cb([[gx(X(a),RG[j]),RG[j]],[gx(X(b),RG[j]),RG[j]],[gx(X(b),RG[j+1]),RG[j+1]],[gx(X(a),RG[j+1]),RG[j+1]]],a,j,i)}}}
+/* l'ombre de la bête : part de peinture qui se devine, puis hauteurs (sous le front) où la brume la prend et où elle disparaît */
+const OMB={matiere:.05,brume:[26,74],fond:[36,80]};
 const build=()=>DV.pieces(1,peindre);
 function peindre(C,D){const E=A.E;const kw=cl(E/120);vx=lp(168,22,kw);L[1]=184-44*kw;bois=[];const x0=-E-20,w=1000+2*E,xe=x0+w;
   ciel=A.calque(c=>{c.fillStyle=lg(c,0,0,0,432,C.sky);c.fillRect(x0,0,w,440);B(c,null,[x0,10,w,130],30,'rgba(120,180,190,.05)',41,-.05,260,16);B(c,null,[x0,130,w,130],34,'rgba('+C.brume+',.05)',43,-.05,240,13);B(c,null,[x0,230,w,110],28,'rgba('+C.rim+',.07)',47,-.03,220,9);
@@ -29,10 +31,10 @@ function peindre(C,D){const E=A.E;const kw=cl(E/120);vx=lp(168,22,kw);L[1]=184-4
     const g=c.createRadialGradient(0,0,.35,0,0,1);g.addColorStop(0,'rgba(8,28,40,.5)');g.addColorStop(1,'rgba(8,28,40,0)');c.globalCompositeOperation='source-atop';c.translate(480,204);c.scale(270,128);c.fillStyle=g;c.fillRect(-1,-1,2,2)},{y1:440,k:1.25}));
   const T0=[[214,8,-.05],[276,9,.06],[352,6,-.04],[424,8,.04],[508,6,.03],[570,8,-.04],[884,8,.04],[846,6,-.04]],T1=[[238,20,.05],[392,16,-.04],[596,15,-.05],[872,18,.04],[-20,19,.05]];if(E>30){T0.push([-60,8,.05],[1010,8,-.05],[-100,7,-.04]);T1.push([1006,19,.05],[-104,18,-.04])}
   plan(T0,418,C.wA,{rim:.34,vei:4,w:1});plan(T1,432,C.wB,{rim:.5,vei:9,n:[[.52,.2]]});
-  /* la bête : le masque peint, plongé dans l'ombre, bordé de lune ; la brume prend le museau */
+  /* la bête : le masque du combat réduit à son ombre, bordée de lune ; sous les yeux, la brume a tout pris */
   {const S=A.S,X0=534,W0=420,H0=400,e=mk(W0*S,H0*S),q=e.getContext('2d'),X=L[0],Y=252-44*kw;q.scale(S,S);q.translate(X-X0,Y);q.lineCap=q.lineJoin='round';BN.masque(q);
-    const o=A.lisere(e,'#0a1c22','#f4ecc2',1.5*S,-1.2*S,.62),z=o.getContext('2d');z.globalCompositeOperation='source-atop';z.globalAlpha=.3;z.drawImage(e,0,0);z.globalAlpha=1;z.setTransform(S,0,0,S,-X0*S,0);
-    z.fillStyle=lg(z,0,Y+30,0,Y+112,[[0,'rgba(104,138,120,0)'],[1,'rgba(104,138,120,.85)']]);z.fillRect(X0,Y,W0,140);z.globalCompositeOperation='destination-in';z.fillStyle=lg(z,0,Y+62,0,Y+122,[[0,'#000'],[1,'rgba(0,0,0,0)']]);z.fillRect(X0,0,W0,H0);
+    const o=A.lisere(e,'#0a1c22','#f4ecc2',1.5*S,-1.2*S,.62),z=o.getContext('2d');z.globalCompositeOperation='source-atop';z.globalAlpha=OMB.matiere;z.drawImage(e,0,0);z.globalAlpha=1;z.setTransform(S,0,0,S,-X0*S,0);
+    z.fillStyle=lg(z,0,Y+OMB.brume[0],0,Y+OMB.brume[1],[[0,'rgba(104,138,120,0)'],[1,'rgba(104,138,120,.8)']]);z.fillRect(X0,Y,W0,140);z.globalCompositeOperation='destination-in';z.fillStyle=lg(z,0,Y+OMB.fond[0],0,Y+OMB.fond[1],[[0,'#000'],[1,'rgba(0,0,0,0)']]);z.fillRect(X0,0,W0,H0);
     ram={e:o,x:X0,y:0,w:W0,h:H0,X,Y};
     /* mousse pendue aux andouillers, elle se balance */
     const r=rn(4);Mo=[];for(const s of[-1,1])for(const [f,l] of [[.34,24],[.5,34],[.63,22],[.8,28]]){const u=f,v=1-u;Mo.push([v*v*(X+s*17)+2*v*u*(X+s*135)+u*u*(X+s*95),v*v*(Y-4)+2*v*u*(Y-71)+u*u*(Y-203),l*(.8+r()*.4),r()*6])}}

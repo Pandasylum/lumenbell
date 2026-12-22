@@ -357,3 +357,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre III, toutes les musiques rejouées avec de vrais instruments : la même berceuse, portée par un cor anglais qui arrive au fil du combat, sur la harpe et la cloche muette.
 - Tous les bruitages revus : cloches, chocs, cris et vents tombent pile sur leur image, et plus aucun n'est fabriqué par ordinateur.
 - Chapitre II : chaque entrée et chute de boss a sa vraie ambiance (vent sous la porte, coque qui grince, mer d'orage). Chapitre III : on entend enfin fredonner.
+- Dans les menus, les boss redeviennent des ombres : des cornes ou une ramure devant la lune, des yeux, et le reste dans la brume.
