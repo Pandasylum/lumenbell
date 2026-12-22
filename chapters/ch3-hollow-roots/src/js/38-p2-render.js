@@ -85,7 +85,7 @@ let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330],head:[CXc-40,170]};   /
 function ctrDraw(C,L,ch,feet,t){const u=C.u;if(u<0||u>3.4)return;const v=u-RI;
   if(C.kind==='onde'){const x0=VX+40,x1=feet[0]-30,f=E3(clp(u/RI,0,1)),xf=lerp(x0,x1,f),fade=1-clp((u-RI)/.7,0,1);
     for(let k=0;k<3;k++){const xx=xf-k*26,r=lerp(70,120,f)-k*12;if(xx<x0||fade<=0)continue;X.save();X.globalAlpha=fade*(1-k*.2);X.translate(xx,VY+4);X.scale(1,1.15);croissant(X,0,-r*.55,0,r,'rgba(255,190,80,.4)',.55);croissant(X,0,-r*.55,0,r*.88,'rgba(255,224,138,.85)',.45);croissant(X,0,-r*.55,0,r*.62,'rgba(255,251,234,.9)',.32);X.restore()}
-    if(v>=0){X.save();X.globalAlpha=1-clp(v/.8,0,1);for(let i=0;i<3;i++){const q=clp((v-i*.12)/.7,0,1);X.strokeStyle='rgba(255,226,150,'+(1-q)+')';X.lineWidth=4;X.beginPath();X.arc(ch[0],ch[1],24+110*E3(q),0,TAU);X.stroke()}X.restore();petalsFall(X,ch[0],ch[1]-40,v,77,['#ffe08a','#fffbea','#ffae2a'])}}
+    if(v>=0){for(let i=0;i<3;i++){const q=(v-i*.12)/.7,r=24+110*E3(clp(q,0,1));LB.fx.onde(X,ch[0],ch[1],r,r,q,11-i*2,OND_A,i*1.9)}petalsFall(X,ch[0],ch[1]-40,v,77,['#ffe08a','#fffbea','#ffae2a'])}}
   if(C.kind==='boule'){const W0=.1,T0=C.top,A=[VX+DOME,VY-BR*.4],Hh=[ch[0],ch[1]-14];   /* la boule repoussée revient violemment : arrachée de la garde, elle fend l'air au bout de sa chaîne et s'écrase sur la tête du chef, puis rebondit dans le tas */
     let p,r=BR,al=1;
     if(u<W0){p=[A[0]+Math.sin(u*90)*3,A[1]]}
@@ -94,7 +94,7 @@ function ctrDraw(C,L,ch,feet,t){const u=C.u;if(u<0||u>3.4)return;const v=u-RI;
     else{const w=clp(v/.45,0,1),e=E3(w);p=[lerp(Hh[0],T0[0]-30,e),lerp(Hh[1],T0[1]+40,e)-Math.sin(Math.PI*w)*40];r=BR*(1.2-.5*w);al=1-clp((v-.3)/.35,0,1)}
     X.save();X.globalAlpha=al;const Q=[];for(let j=0;j<=14;j++)Q.push(bz2(T0,[(T0[0]+p[0])/2,Math.max(T0[1],p[1])+(v>=0?30:4)],[p[0],p[1]-r*.6],j/14));chain(X,Q,.7,-u*30);
     ballDraw(p[0],p[1]+r*.3,r,-p[0]/BR*2,t);X.restore();
-    if(v>=0){hitStar(X,Hh,v,200);eclats(X,Hh[0],Hh[1],v,26,['#5a3d1c','#2b1e12',AMB[2]],340,53,feet[1]+4);X.save();X.globalAlpha=1-clp(v/.6,0,1);for(let i=0;i<2;i++){const q=clp((v-i*.1)/.5,0,1);X.strokeStyle='rgba(255,226,150,'+(1-q)+')';X.lineWidth=5*(1-q)+1;X.beginPath();X.arc(Hh[0],Hh[1],20+120*E3(q),0,TAU);X.stroke()}X.restore()}}
+    if(v>=0){hitStar(X,Hh,v,200);eclats(X,Hh[0],Hh[1],v,26,['#5a3d1c','#2b1e12',AMB[2]],340,53,feet[1]+4);for(let i=0;i<2;i++){const q=(v-i*.1)/.5,r=20+120*E3(clp(q,0,1));LB.fx.onde(X,Hh[0],Hh[1],r,r,q,13-i*4,OND_A,i*2.2)}}}
   if(C.kind==='rage'||C.kind==='ult'){const ult=C.kind==='ult',cxC=CXc,gy=GY,two=!ult&&C.rg>1,p=ult?[cxC,Math.min(ch[1],330)-10]:two?[784,150]:[BRANCH.PIV[0]-6,BRANCH.PIV[1]+4];   /* rage : la foudre fend (rage 1) ou coupe (rage 2) la branche au-dessus de lui */
     GF.charge(X,u,L,BIG.run);if(u<BIG.hit+.5)bindRoots(cxC,gy,[cxC,300],u,BIG.bind,1-clp((u-BIG.hit-.1)/.4,0,1));
     if(u<BIG.hit){const q=clp((u-BIG.run+.1)/(BIG.hit-BIG.run+.1),0,1);if(q>0)LB.lanternBeam(X,L,L2(L,p,E3(q)),ult?9:6,1)}

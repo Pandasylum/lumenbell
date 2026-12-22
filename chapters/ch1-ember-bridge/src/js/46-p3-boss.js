@@ -404,18 +404,17 @@ const k3cometes=(c,A,t0,t,cible,tm)=>{for(let i=0;i<5;i++){const u=(t-t0-i*.09)/
     if(u<1){FXN.etoile(c,px(u),py(u),22,6,tm*6,'#f2b640',.6);FXN.etoile(c,px(u),py(u),13,6,-tm*5,'#fffbea',.7)}
     else{const q=t-t0-i*.09-.42;if(q<.2)FXN.etoile(c,px(1),py(1),54*(1-q*5),8,i,'#fff3b0',.45);if(!reduce)FXN.eclats(c,px(1),py(1),q,9,['#ffe58a','#ff9a35','#6a3a50'],230,30+i,DECK+5)}}};
 /* la grande cloche sonne : de larges ondes qui roulent du beffroi jusqu'à sa tête (du son, jamais de choc) ; u = secondes depuis la cloche */
-function k3ondesCloche(c,u,cible,force){if(u<0||u>1.7)return;const b=[BELL[0],BELL[1]+60];c.save();
-  for(let i=0;i<4;i++){const v=(u-i*.13)/.75;if(v>0&&v<1){c.strokeStyle='rgba(255,226,150,'+.55*(1-v)+')';c.lineWidth=(9*(1-v)+2)*force;c.beginPath();c.arc(b[0],b[1],46+v*430,0,K3TAU);c.stroke()}}
+const K3SON=['rgba(240,186,88,.75)','#fff0bc'];
+function k3ondesCloche(c,u,cible,force){if(u<0||u>1.7)return;const b=[BELL[0],BELL[1]+60],g=c.globalAlpha;
+  c.globalAlpha=g*.75;for(let i=0;i<4;i++){const v=(u-i*.13)/.75;if(v>0)LB.fx.onde(c,b[0],b[1],46+v*430,46+v*430,v,14*force,K3SON,i*1.6)}
   const a=Math.atan2(cible[1]-b[1],cible[0]-b[0]),D=Math.hypot(cible[0]-b[0],cible[1]-b[1]);
-  for(let i=0;i<6;i++){const v=(u-.1-i*.1)/.5;if(v>0&&v<1){const d=30+v*(D-30),x=b[0]+Math.cos(a)*d,y=b[1]+Math.sin(a)*d,R_=22+54*v;c.strokeStyle='rgba(255,244,200,'+(1-v*.55)+')';c.lineWidth=(7*(1-v*.5)+1)*force;c.beginPath();c.arc(x-Math.cos(a)*R_,y-Math.sin(a)*R_,R_,a-.85,a+.85);c.stroke()}}
-  c.restore()}
+  for(let i=0;i<6;i++){const v=(u-.1-i*.1)/.5;if(v>0&&v<1){const d=30+v*(D-30),R_=26+60*v,x=b[0]+Math.cos(a)*(d-R_),y=b[1]+Math.sin(a)*(d-R_),e=(13*(1-v*.5)+2)*force;c.globalAlpha=g*(1-v*.55);LB.fx.virgule(c,x,y,R_,R_,a-1.05,a+1.05,e,K3SON[0]);LB.fx.virgule(c,x,y,R_-e*.06,R_-e*.06,a-.8,a+.8,e*.45,K3SON[1])}}c.globalAlpha=g}
 /* sonné : l'air vibre autour de son crâne, des arcs de son tournent (k : 0 à 1) */
-function k3acouphene(c,p,k,tm){if(k<=.02)return;c.save();c.globalAlpha=k;c.lineCap='round';
-  for(let s=-1;s<=1;s+=2)for(let i=0;i<3;i++){const r=62+i*17+Math.sin(tm*26+i)*3;c.strokeStyle='rgba(255,236,176,'+(.8-i*.22)+')';c.lineWidth=4-i;c.beginPath();c.arc(p[0],p[1],r,(s>0?0:Math.PI)-.55,(s>0?0:Math.PI)+.55);c.stroke()}
-  for(let i=0;i<3;i++){const a=tm*4.4+i*K3TAU/3;c.strokeStyle='#ffe9a8';c.lineWidth=4;c.beginPath();c.ellipse(p[0],p[1]-62,58,15,0,a,a+.85);c.stroke()}c.restore()}
+function k3acouphene(c,p,k,tm){if(k<=.02)return;const g=c.globalAlpha;
+  for(let s=0;s<2;s++)for(let i=0;i<3;i++){const r=62+i*17+Math.sin(tm*26+i)*3,a=s?0:Math.PI;c.globalAlpha=g*k*(.95-i*.22);LB.fx.virgule(c,p[0],p[1],r,r,a-.7,a+.7,8-i*1.6,K3SON[0]);LB.fx.virgule(c,p[0],p[1],r,r,a-.5,a+.5,3.6-i*.7,K3SON[1])}
+  c.globalAlpha=g*k;for(let i=0;i<3;i++){const a=tm*4.4+i*K3TAU/3;LB.fx.virgule(c,p[0],p[1]-62,58,15,a,a+1.15,7,'#e9b25a');LB.fx.virgule(c,p[0],p[1]-62,58,15,a+.15,a+1.05,3.4,'#fff3c4')}c.globalAlpha=g}
 /* la foudre : un tronc épais, des branches ; u = secondes depuis l'éclair (0,75 s de vie) */
-function k3eclair(c,a,b,seed,n,amp,w){const r=k3rnd(seed),p=[a];for(let i=1;i<n;i++)p.push([k3l(a[0],b[0],i/n)+(r()-.5)*amp,k3l(a[1],b[1],i/n)+(r()-.5)*amp*.3]);p.push(b);c.lineJoin='miter';c.lineCap='butt';
-  [[w*3.2,'rgba(140,160,255,.38)'],[w*1.7,'#b9c6ff'],[w,'#ffffff']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()});return p}
+const k3eclair=LB.fx.orage;
 function k3foudre(c,u,p){if(u<0||u>.75)return;const s=reduce?61:61+((u*22)|0),a=u<.42?1:1-(u-.42)/.33;c.save();c.globalAlpha=a;
   colGlow(c,p[0],p[1],300,'170,190,255',.7*a);
   const tr=k3eclair(c,[p[0]+46,-30],p,s,9,84,17*(u<.3?1:.6));
@@ -425,10 +424,11 @@ function k3foudre(c,u,p){if(u<0||u>.75)return;const s=reduce?61:61+((u*22)|0),a=
   k3star(c,p[0],p[1],115*(1-k3cl(u/.45)),12,u*3,'#e8eeff',.3);k3star(c,p[0],p[1],60*(1-k3cl(u/.4)),10,-u*4,'#ffffff',.4);c.restore()}
 /* le sol se fend en étoile sous lui ; u = secondes depuis l'éclair, al = opacité */
 function k3solFendu(c,x,u,al){if(u<0||al<=0)return;const k=k3ez(u/.14);c.save();c.globalAlpha=al;c.translate(x,DECK+8);c.scale(1,.2);const r=k3rnd(9);
-  for(let i=0;i<11;i++){let an=i*K3TAU/11+r()*.3,d=0;const p=[[0,0]];for(let j=0;j<4;j++){d+=(34+r()*30)*k;an+=(r()-.5)*.6;p.push([Math.cos(an)*d,Math.sin(an)*d])}[[15,'#0c0820'],[6,'#b9c6ff']].forEach(([w,col])=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();p.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()})}c.restore();
-  if(u<.6){const v=u/.6;c.save();c.strokeStyle='rgba(200,214,255,'+(1-v)+')';c.lineWidth=13*(1-v)+2;c.beginPath();c.ellipse(x,DECK+6,40+v*430,(40+v*430)*.11,0,0,K3TAU);c.stroke();
+  for(let i=0;i<11;i++){let an=i*K3TAU/11+r()*.3,d=0;const p=[[0,0]];for(let j=0;j<4;j++){d+=(34+r()*30)*k;an+=(r()-.5)*.6;p.push([Math.cos(an)*d,Math.sin(an)*d])}LB.fx.brisure(c,p,1,12,'#0c0820',1);LB.fx.brisure(c,p,1,4.6,'#7f93f0',1);LB.fx.brisure(c,p,.8,2,'#eef2ff',1)}c.restore();
+  if(u<.6){const v=u/.6;c.save();if(v>0)LB.fx.onde(c,x,DECK+6,40+v*430,(40+v*430)*.11,v,22,K3FR,.6);
     if(!reduce)for(let i=0;i<9;i++){const s=i-4,px=x+s*(20+v*60),py=DECK-Math.sin(v*Math.PI)*(60+(i*37)%70),R_=9+(i%3)*4,q=v*7+i;k3poly(c,[[px+Math.cos(q)*R_,py+Math.sin(q)*R_],[px+Math.cos(q+1.6)*R_,py+Math.sin(q+1.6)*R_],[px+Math.cos(q+3.2)*R_,py+Math.sin(q+3.2)*R_*.6],[px+Math.cos(q+4.7)*R_,py+Math.sin(q+4.7)*R_]],i%2?'#5d6092':'#8d90bc')}
     c.restore()}}
+const K3FR=['#8ea2f4','#eef2ff'];
 /* arcs électriques sur son corps (pts : points du corps dans le monde) */
 function k3arcs(c,pts,al,tm){if(al<=.02)return;c.save();c.globalAlpha=al;const r=k3rnd(5+(reduce?0:(tm*16)|0));
   for(let i=0;i<5;i++){const A=pts[(r()*pts.length)|0],B_=pts[(r()*pts.length)|0];if(A!==B_)k3eclair(c,A,B_,(r()*900|0)+1,5,38,1.8)}c.restore()}

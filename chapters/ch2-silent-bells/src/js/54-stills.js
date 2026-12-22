@@ -5,8 +5,6 @@ function drawStill(id){
     ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'idle',{},0);mirrorFloor();
     ctx.save();ctx.globalCompositeOperation='lighter';glow(q.x,q.y,70,'rgba(79,224,204,.9)',.4+.2*Math.sin(rt*3.4));ctx.restore()}
   else if(id===1)CA.fige();   // the last tableau of the death (86-cine-ancien.js)
-  else{bg3();base();const O=ecPose(0);
-    TOWER.forEach((p,i)=>{if(FIXED(p.k)){const o=O[i];drawP(p.k,o.x,o.y,o.r)}else if(i!==EHEAD){const F=EFALL[i];drawP(p.k,F.x,F.y,F.r)}});
-    drawAnchorQ({x:LX+135,y:GY-120,a:1.78,sc:1,clip:true});
-    ctx.save();ctx.translate(BELL_REST.x,BELL_REST.y);ctx.rotate(BELL_REST.r);pHead(.85,bellMarks());ctx.restore();
-    const hx=BELL_REST.x-78;ell(hx,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(hx,GY,'idle',{},0)}}
+  else{   // the wreck of the new Lighthouse, as the death leaves it (45-p3-form2-da.js, mort)
+    bg3();const D=DA4();ctx.save();ctx.translate(phOx(),phOy()+ACT_DY[3]);D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:HX+60-phOx(),y:GY-100-phOy()});const r=D.mort(ctx,CINE_PH.out.from+outMortLen(),rt,true);ctx.restore();
+    ctx.save();ctx.translate(0,ACT_DY[3]);ell(HX+r.dx,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX+r.dx,GY,'idle',{},0);ctx.restore()}}

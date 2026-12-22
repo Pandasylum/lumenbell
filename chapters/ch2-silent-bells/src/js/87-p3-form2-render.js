@@ -42,6 +42,8 @@ CSFX['3:p2']=[[0,'rumble'],[.4,'chunk'],[.7,'bellHit'],[1.0,'chunk'],[1.3,'bellB
 /* secousse des entrées et fins de phase des Chapitres I et II de la Voix et de l'Ancien : chaque coup lourd du son secoue l'écran (celles du Phare viennent de la maquette) */
 const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'2:in':1,'2:out':1,'1:in':1,'3:p2':1};
 function cineSfx(t,key){if(key==='3:in'&&!CSFX.inClank){CSFX.inClank=1;DA3().X.LISTE.forEach(l=>{if(l[0]!=='cape')CSFX['3:in'].push([l[4]+l[5],'clank'])})}  const L=CSFX[key];if(!L)return;L.forEach((c,i)=>{if(t>=c[0]&&once('fx'+i)){MUSIC.fx(c[1]);if(CSHAKE_KEYS[key]&&CSHAKE[c[1]])S.shake=Math.max(S.shake,CSHAKE[c[1]])}})}
+/* the light of the Watcher against the Voice: three flat tones, and the waves of the shattered glass */
+const VO_T=['rgba(78,170,214,.7)','#a5e6f7','#f6feff'],VO_L=['rgba(58,160,214,.8)','#6fcff0','#e6faff'],VO_O=['#7fcbe6','#effcff'],VO_V=['#7d5fd0','#c9b2ff'],VO_A=[0,0],VO_B=[0,0],VO_P=Array.from({length:9},()=>[0,0]),VO_C=Array.from({length:5},()=>[0,0]);
 function cineBoss(){
   const t=gt-S.cine.t0,k=S.cine.k,ph=S.phase;
   cineSfx(ph===2&&k==='in'?CV.tm(t):t,ph+':'+k);   /* entrée de la Voix : les sons suivent le temps de la maquette (l'approche dans la glace s'y insère) */
@@ -63,36 +65,33 @@ function cineBoss(){
       S.vPose=KF&&bl<1?CV.mix(KF.P,CV.pose('out',t),bl):CV.pose('out',t);ctx.save();ctx.translate(jx,jy);drawVoice(0,1,t>1.75?1:0,koC);ctx.restore();S.vPose=null}
     const ox=(S.orbX||HX+40)+S.heroDX,oy=(S.orbY||GY-170)+S.heroDY;
     if(t>.3&&t<1.45){const r=4+18*eio(ch);
-      for(let i=0;i<10;i++){const a=rt*6+i*.63,d=(1-((t*1.6+i*.1)%1))*70;ell(ox+Math.cos(a)*d,oy+Math.sin(a)*d,1.6,1.6,`rgba(190,240,255,${.8*ch})`)}
-      ctx.save();ctx.globalCompositeOperation='lighter';glow(ox,oy,r*4,'rgba(127,214,255,.9)',.9);ell(ox,oy,r,r,'rgba(220,248,255,.95)');ell(ox,oy,r*.5,r*.5,'#ffffff');ctx.restore();S.shake=Math.max(S.shake,ch*2)}
+      for(let i=0;i<7;i++){const u=(t*1.6+i/7)%1,R=(1-u)*92+10,a=i*2.4+u*3.4,e=3+3*u;ctx.globalAlpha=ch*Math.sin(Math.PI*u);LB.fx.virgule(ctx,ox,oy,R,R*.9,a,a+.9,e,VO_T[1],.7);LB.fx.virgule(ctx,ox,oy,R,R*.9,a+.1,a+.8,e*.45,VO_T[2],.72)}
+      ctx.globalAlpha=1;LB.fx.lames(ctx,ox,oy,6,r*3,11,rt*.8,r*.24,VO_T);LB.fx.foyer(ctx,ox,oy,r*1.15,rt*2,VO_T);S.shake=Math.max(S.shake,ch*2)}
     // 2. the throw
-    if(fl>0&&fl<1){const e=ein(fl),bx=lerp(ox,fx,e),by=lerp(oy,fy,e)-Math.sin(Math.PI*e)*40;ctx.save();ctx.globalCompositeOperation='lighter';
-      for(let i=5;i>0;i--){const ee=ein(Math.max(0,fl-i*.04)),tx=lerp(ox,fx,ee),ty=lerp(oy,fy,ee)-Math.sin(Math.PI*ee)*40;ell(tx,ty,20-i*3,20-i*3,`rgba(127,214,255,${.25-i*.04})`)}
-      glow(bx,by,90,'rgba(127,214,255,.9)',.9);ell(bx,by,22,22,'rgba(220,248,255,.95)');ell(bx,by,11,11,'#fff');ctx.restore()}
+    if(fl>0&&fl<1){const e=ein(fl),bx=lerp(ox,fx,e),by=lerp(oy,fy,e)-Math.sin(Math.PI*e)*40;
+      for(let i=0;i<9;i++){const ee=ein(Math.max(0,fl-i*.035));VO_P[i][0]=lerp(ox,fx,ee);VO_P[i][1]=lerp(oy,fy,ee)-Math.sin(Math.PI*ee)*40}
+      LB.fx.brisure(ctx,VO_P,1,22,VO_T[0],1);LB.fx.brisure(ctx,VO_P,.85,14,VO_T[1],1);LB.fx.brisure(ctx,VO_P,.6,7,VO_T[2],1);
+      LB.fx.lames(ctx,bx,by,10,58,9,rt*3,7,VO_T);LB.fx.foyer(ctx,bx,by,25,rt*3,VO_T)}
     // 3. overload: the light floods the mirror, cracks spread, beams burst out
     if(t>=1.75&&!boom){
       if(once('hit')){S.flashT=gt;S.shake=10;burst(fx,fy,24,'#ffffff',6,.6)}
       S.shake=Math.max(S.shake,2+ov*9);
-      ctx.save();ctx.globalCompositeOperation='lighter';
       // a stream of light still pouring from the staff
-      ctx.strokeStyle=`rgba(170,235,255,${.5+.3*Math.sin(t*30)})`;ctx.lineWidth=3+ov*3;ctx.beginPath();ctx.moveTo(ox,oy);
-      for(let i=1;i<=8;i++){const q=i/8;ctx.lineTo(lerp(ox,fx,q)+(Math.random()-.5)*8*(1-Math.abs(q-.5)*2),lerp(oy,fy,q)+(Math.random()-.5)*8)}ctx.stroke();
-      // beams breaking out of the cracks
-      const nb=Math.floor(3+ov*11);
-      for(let i=0;i<nb;i++){const a=i*2.399+rt*.3,len=(80+i%4*60)*(.4+ov),w=.05+ov*.05;const g=ctx.createLinearGradient(fx,fy,fx+Math.cos(a)*len,fy+Math.sin(a)*len);g.addColorStop(0,`rgba(230,250,255,${.55*ov+.15})`);g.addColorStop(1,'rgba(127,214,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+Math.cos(a-w)*len,fy+Math.sin(a-w)*len);ctx.lineTo(fx+Math.cos(a+w)*len,fy+Math.sin(a+w)*len);ctx.closePath();ctx.fill()}
-      // glowing crack web
-      const R=mulberry(41);ctx.strokeStyle='#eafcff';ctx.lineWidth=1.8;ctx.shadowColor='rgba(127,214,255,1)';ctx.shadowBlur=10;
-      for(let i=0;i<14;i++){const a=i/14*Math.PI*2+R()*.3,reach=clamp(ov*1.6-i*.04,0,1)*(28+R()*8);if(reach<=0)continue;let x=fx,y=fy;ctx.beginPath();ctx.moveTo(x,y);for(let s2=1;s2<=4;s2++){const d=reach*s2/4;x=fx+Math.cos(a+(R()-.5)*.5)*d;y=fy+Math.sin(a+(R()-.5)*.5)*d*1.2;ctx.lineTo(x,y)}ctx.stroke()}
-      ctx.shadowBlur=0;
-      glow(fx,fy,60+ov*120,'rgba(200,245,255,.95)',.5+ov*.5);ell(fx,fy,10+ov*14,10+ov*14,'rgba(255,255,255,.95)');
-      ctx.restore();
+      {VO_A[0]=ox;VO_A[1]=oy;VO_B[0]=fx;VO_B[1]=fy;const sd=1+Math.floor(t*(LB.motion.reduced()?0:14));LB.fx.eclair(ctx,VO_A,VO_B,{w:3.4+ov*3.2,seed:sd%50+1,br:2,amp:.55,T:VO_T});LB.fx.foyer(ctx,ox,oy,11+4*ov,rt*2,VO_T)}
+      // blades of light breaking out of the cracks, longer and longer
+      LB.fx.lames(ctx,fx,fy,14,60+230*ov,9+2*Math.floor(ov*5),.4+rt*.12,5+6.5*ov,VO_L);
+      // the cracks run across the glass
+      const R=mulberry(41);
+      for(let i=0;i<14;i++){const a=i/14*Math.PI*2+R()*.3,reach=clamp(ov*1.6-i*.04,0,1)*(30+R()*10);for(let s2=1;s2<=4;s2++){const d=reach*s2/4,b=a+(R()-.5)*.5;VO_C[s2][0]=fx+Math.cos(b)*d;VO_C[s2][1]=fy+Math.sin(b)*d*1.2}VO_C[0][0]=fx;VO_C[0][1]=fy;if(reach>1){LB.fx.brisure(ctx,VO_C,1,3,'#3f8fb4',1);LB.fx.brisure(ctx,VO_C,1,1.5,'#f2feff',1)}}
+      glow(fx,fy,50+ov*80,'rgba(160,226,250,.9)',.3+ov*.3);LB.fx.foyer(ctx,fx,fy,14+ov*22,rt*3,VO_T);
       if(Math.random()<ov)burst(fx,fy,2,'#dff8ff',5,.5);
     }
     // 4. explosion
     if(boom){
       if(once('s')){S.flashT=gt;S.shake=24;burst(fx,fy,70,'#ffffff',12,1.1);burst(fx,fy,40,'#9fe4ff',9,1);for(let i=0;i<6;i++)burst(fx,fy,30,i%2?'#f2ecff':'#b48cff',7,2.8,.06)}
-      const q=t-3.1;if(q<1){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(200,245,255,${1-q})`;ctx.lineWidth=10*(1-q)+1;ctx.beginPath();ctx.arc(fx,fy,q*700,0,Math.PI*2);ctx.stroke();
-        ctx.strokeStyle=`rgba(180,140,255,${.7*(1-q)})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx,fy,q*480,0,Math.PI*2);ctx.stroke();glow(fx,fy,260*(1-q*.5),'rgba(220,250,255,.9)',1-q);ctx.restore()}
+      const q=t-3.1;if(q<1){
+        LB.fx.onde(ctx,fx,fy,20+q*680,20+q*680,Math.max(.01,q),34,VO_O,.5);LB.fx.onde(ctx,fx,fy,14+q*470,14+q*470,Math.max(.01,q),22,VO_V,2.4);
+        if(q<.55){const u=q/.55;ctx.save();ctx.globalAlpha=1-u*u;LB.fx.lames(ctx,fx,fy,20+90*u,150+300*eout(u),15,.3,19*(1-u*.7),VO_L);LB.fx.foyer(ctx,fx,fy,70*(1-u*.6),t*3,VO_T);ctx.restore()}}
       CV.sparks(fx,fy,q,90,9,420,'235,248,255');CV.sparks(fx,fy,q,60,11,300,'180,140,255');
       const U=CINE_V.undo,e=eio(clamp((t-U.gone)/U.goneD,0,1)),PU=CV.pose('out',t);S.noFace=true;
       CV.chute(t,vp,PU);   // lot 8: the empty robe falls on the water like cloth, then sinks (no fade)

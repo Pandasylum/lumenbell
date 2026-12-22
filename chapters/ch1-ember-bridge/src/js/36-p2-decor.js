@@ -206,6 +206,8 @@ const FDN=(()=>{
     c.save();c.translate(34,168);c.rotate(-t*.16);c.drawImage(L.cog,-130,-130,260,260);c.restore();lueur(c,34,168,101,-.1,1.5,'rgba(255,160,110,.7)',3);lueur(c,34,168,78,3.3,4.9,'rgba(255,150,104,.32)',2);lueur(c,34,168,103,4.6,5.9,'rgba(186,178,232,.5)',2.4)}
   /* lave du premier plan : dégradé mat du clair au rouge profond, courants, croûtes en volume qui dérivent (vite et grandes devant, lentes et petites au fond), bulles */
   const CR=(()=>{const r=rnd(29),a=[];for(let i=0;i<22;i++){const z=Math.pow(i/21,1.1);a.push({z,y:QLAKE+7+z*52,w:46+z*96+r()*24,u:r(),v:5+z*15,k:i%4})}return a})();
+  /* ligne de surface du lac à l'abscisse x : la vague de tête de lave() */
+  const surf=(x,t)=>QLAKE-1+Math.sin(x*.043+t*1.6)*2.6+Math.sin(x*.019-t*.96)*1.56;
   function lave(t){const c=ctx,x0=QEDGE-26,x1=XR_+4,w=x1-x0;c.save();c.beginPath();c.moveTo(QEDGE-3,QLAKE-8);c.lineTo(x1,QLAKE-8);c.lineTo(x1,H+4);c.lineTo(QEDGE-22,H+4);c.closePath();c.clip();
     const on=(dy,am,col,v,ph)=>{c.fillStyle=col;c.beginPath();c.moveTo(x0,H+4);for(let x=x0;x<=x1+24;x+=24)c.lineTo(x,QLAKE+dy+Math.sin(x*.043+t*v+ph)*am+Math.sin(x*.019-t*v*.6)*am*.6);c.lineTo(x1+24,H+4);c.closePath();c.fill()};
     on(-1,2.6,'#ffdc98',1.6,0);on(2.2,2.6,'#f9a54c',1.6,.2);on(8,3,'#e27435',1.3,1.4);on(20,4,'#bd4b2a',1.1,3);on(38,5,'#8c2f26',.9,1);
@@ -220,4 +222,4 @@ const FDN=(()=>{
   function dessus(){build();const t=reduce?0:Q.time,c=ctx;lave(t);
     if(Q.mode==='lake'&&Q.splash){c.save();c.beginPath();c.rect(QEDGE,QLAKE,W-QEDGE+X,H-QLAKE);c.clip();c.fillStyle='rgba(255,110,30,.7)';c.fillRect(QEDGE,QLAKE,W-QEDGE+X,H-QLAKE);c.restore()}
     pose(c,L.reb);fdRebordAnim(t);pose(c,L.av)}
-  return{back,dessus,fond,cuve:(c,p)=>{build();c.drawImage(L.cuve[p?1:0],-104,-66,200,140)}}})();
+  return{back,dessus,fond,surf,cuve:(c,p)=>{build();c.drawImage(L.cuve[p?1:0],-104,-66,200,140)}}})();

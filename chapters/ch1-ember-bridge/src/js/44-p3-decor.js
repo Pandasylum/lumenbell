@@ -214,7 +214,7 @@ function drawBellWaves(){
   R.bellW=R.bellW.filter(t0=>R.time-t0<2.2);
   ctx.save();
   for(const t0 of R.bellW){const u=(R.time-t0)/2.2;if(u<0)continue;
-    ctx.strokeStyle='rgba(255,236,190,'+(.7*(1-u))+')';ctx.lineWidth=5*(1-u)+1;ctx.beginPath();ctx.ellipse(m[0],m[1]-50,30+620*u,20+380*u,0,0,6.283);ctx.stroke()}
+    LB.fx.onde(ctx,m[0],m[1]-50,30+620*u,20+380*u,u,13,K3SON,u*.6+m[0])}
   ctx.restore();
 }
 function r3Background(){BEL3.draw(ctx,reduce?0:R.time)}   /* le fanal est au premier plan : posé après le Veilleur (drawHero3) */

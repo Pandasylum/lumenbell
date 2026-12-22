@@ -30,13 +30,11 @@
  "ch2": {
   "code": {
    "bande 87-p3-form2-render.js": 1,
-   "copie 41-p3-outils.js = shared/26-foudre.js": 6,
-   "pièce LB.foudre": 1,
    "pièce LB.impact": 1,
    "réverbération 64-music.js": 1,
    "son muet veilleur-chute": 1,
    "synthèse 04-sfx.js": 36,
-   "synthèse 64-music.js": 7
+   "synthèse 64-music.js": 6
   },
   "jeu": {
    "intro calques": 21,

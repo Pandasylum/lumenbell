@@ -4,6 +4,8 @@
 const PARTS_MAX=1500;
 function addPart(o){if(S.parts.length<PARTS_MAX)S.parts.push(o)}
 function burst(x,y,n,col,spd,life,g){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(.3+Math.random())*spd;addPart({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(g?spd*.4:0),g:g||0,t0:gt,life:life*(.6+Math.random()*.6),c:col,r:1.5+Math.random()*2.2})}}
+/* one particle: a sliver stretched along its speed (t: its age, k: share of life left) */
+function drawPart(c,p,t,k){const vx=p.vx*30,vy=p.vy*30+p.g*t*600,m=Math.hypot(vx,vy)||1,x=p.x+p.vx*t*30,y=p.y+p.vy*t*30+p.g*t*t*300,z=p.r*(.45+.55*k),l=z*(1+Math.min(2.4,m*.012)),ux=vx/m,uy=vy/m,w=z*.62;c.beginPath();c.moveTo(x+ux*l,y+uy*l);c.lineTo(x-uy*w,y+ux*w);c.lineTo(x-ux*l*1.5,y-uy*l*1.5);c.lineTo(x+uy*w,y-ux*w);c.closePath();c.fill()}
 /* no floating text on screen (no onomatopoeia, no announcement word), as in the Chapter I: feedback is sound, particles and shake only */
 
 /* ---------- patterns ---------- */

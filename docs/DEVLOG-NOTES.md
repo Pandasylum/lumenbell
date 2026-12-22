@@ -348,6 +348,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - (Rien à voir en jeu) Un modèle de chapitre et un contrôle automatique gardent la même image, le même son et la même fluidité d'un chapitre à l'autre.
 - Chapitre I, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par un violoncelle qui arrive au fil du combat.
 - Le coup final, la chute du Colosse et le plan large des tours ont enfin leur musique d'orchestre. Dans l'intro, la chaîne se tend, claque et retombe.
+- La lave du creuset coule enfin comme de la lave : elle épouse le Colosse, file en langues épaisses, puis fige en croûte fendue de braise.
+- Foudres, ondes de cloche et éclats de lumière repeints dans les trois chapitres, et le miroir de la Voix éclate pour de bon.
 - Hub : la musique est jouée par de vrais instruments. Après un premier tour de harpe et de célesta, le violoncelle du Chapitre I entre, puis un violon lui répond.
 - Chapitre II, toutes les musiques rejouées avec de vrais instruments : le même thème, porté par une flûte qui arrive au fil du combat, sur le verre chanté et les cloches.
 - Chapitre III, toutes les musiques rejouées avec de vrais instruments : la même berceuse, portée par un cor anglais qui arrive au fil du combat, sur la harpe et la cloche muette.
