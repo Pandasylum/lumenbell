@@ -394,3 +394,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Le passage d'une phase à la suivante ne fige presque plus le jeu : la suite se prépare pendant la carte de victoire.
 - Les films sont plus fluides, surtout la fin du Chapitre I.
 - Chapitre I : le battant de la grande cloche pend maintenant à l'intérieur, derrière le bord.
+- Le jeu pèse un peu moins lourd à installer ; rien ne change à l'écran ni à l'oreille.
