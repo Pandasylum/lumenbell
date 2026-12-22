@@ -39,3 +39,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 22 déc. 2026 · Fluidité
 `phaseQuiVient` (`74-flow.js`) cuit la phase suivante pendant la carte (`LB.prep`). Les cerfs de la harde se cuisent un par image (`hardeIm`, `hardeVient`, `47-p3-sorts.js`). Le tas du chef (`RAM.tas`) reste le plus lourd du chapitre : tout ce qui l'allégerait encore se verrait.
+
+## 22 déc. 2026 · Blessures des rages
+Égarés : `P1.casse`, `S.ble`, `cassees(t)` (`29-egares-bande.js`). Chef : `P2.ramure`, `ramureT` (`38-p2-render.js`) ; la phase III commence bois arraché (`brk:2`, `48-p3-fx.js`). Décision `docs/decisions/2026-12-22-blessures-rages.md`.

@@ -399,3 +399,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - À la fin d'une phase ou à la défaite, la musique s'éteint en douceur.
 - Chapitre I : le battant de la grande cloche pend maintenant à l'intérieur, derrière le bord.
 - Le jeu pèse un peu moins lourd à installer ; rien ne change à l'écran ni à l'oreille.
+
+- Chaque rage contrée laisse une vraie blessure sur le boss : un morceau casse, tombe, et manque jusqu'à la fin du chapitre.
+- Le Colosse perd ses cuirs et ses fers, la Voix son miroir, l'Ancien ses tôles, le chef de la harde un bois entier.
