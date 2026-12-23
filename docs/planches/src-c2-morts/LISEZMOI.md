@@ -2,10 +2,12 @@
 
 `python3 build.py voix` et `python3 build.py ancien` bâtissent `../c2-mort-voix.html` et `../c2-mort-ancien.html` à partir de `site/ch2/index.html`. Rien n'entre dans le jeu avant validation.
 
-- `voix.js` : la Voix Creuse. Instants dans `VZ`, 10,6 s (7,4 dans le jeu).
+- `voix.js` : la Voix Creuse. Coup final dans `CF` (instants négatifs), suite dans `VZ`, 12,7 s (7,4 dans le jeu).
 - `ancien.js` : l'Ancien de Rouille. Instants dans `AZ`, 10,6 s (7,4 dans le jeu). Pose finale inchangée : l'entrée de la phase III part d'elle.
 - `page.js` : la barre des temps, commune aux deux.
 
 LORE : la lueur du cœur de l'Ancien est une copie, fixe ; seule sa lampe s'éteint. La lanterne de la Veilleuse, elle, pulse.
 
 Au codage : `VUE` (caméra) corrige les reflets qui relisent l'image ; pièces de l'Ancien cuites plus fin pour le plan rapproché, à mesurer sur téléphone ; la lame de lune redessine le corps une seconde fois pendant 1,5 s.
+
+Cœur de l'Ancien : l'ouverture glisse sur la cloche quand le torse tourne (`ps`) alors que roues, barreaux et lueur ne suivaient pas. Ici tout est solidaire de l'ouverture, une traverse rivée porte les axes. À reprendre dans `35-ancien-corps.js` au codage, donc aussi en combat et dans l'épave de la phase III.

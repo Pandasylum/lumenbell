@@ -13,8 +13,10 @@ let on_=false;const regle=v=>{on_=v;Object.assign(CINE_A.mort,v?AZ.mort:M0);cons
 /* grippé : chaque cran bloqué secoue tout le corps d'un petit coup sec */
 const cran=t=>{let s=0;for(const g of AZ.grippe){const u=t-g;if(u>0&&u<.4)s+=Math.exp(-u*13)*Math.sin(u*62)}return s};
 function pose(t,b){if(!on_||t>20)return b;const p=b.p,s=cran(t),A=AZ.lache,m=AZ.mort,r=AZ.retombe;
+  /* le torse tourne peu : au-delà, l'ouverture du cœur glisse hors de la cloche ; la pose finale garde la valeur du jeu */
+  const tors=v=>v*lp(.28,1,ez(sg(t,r+.1,.6)));
   p.sp+=cle(t,[[0,0],[.11,.13],[.42,.03],[1.12,.12],[A,.07],[m.ancre,0],[m.choc+1,0],[6.05,.075],[r,.07],[r+.38,-.03],[r+.8,0]])+s*.022;
-  p.ps+=cle(t,[[0,0],[.12,-.22],[.45,0],[1.12,-.40],[1.5,-.30],[m.ancre,0],[m.choc+1,0],[6.05,.14],[r,.12],[r+.5,0]])+s*.03;
+  p.ps+=cle(t,[[0,0],[.12,-.22],[.45,0],[1.12,-.40],[1.5,-.30],[m.ancre,0],[m.choc+1,0],[6.05,.14],[r,.12],[r+.5,0]])+s*.03;p.ps=tors(p.ps);
   p.tete+=cle(t,[[0,0],[.10,.26],[.4,-.05],[1.1,-.10],[A,.05],[m.ancre,0],[m.choc+1.1,0],[6.1,.34],[r-.12,.37],[r+.33,-.06],[r+.7,0]])+s*.05;
   b.bb+=cle(t,[[0,0],[.12,9],[.5,2],[1.1,-7],[A,3],[m.ancre,0],[m.choc+1.1,0],[5.75,-13],[6.1,-9],[r,-7],[r+.35,5],[r+.7,0]])+s*2.2+(t>5.4&&t<r?Math.sin(t*31)*.7*ez(sg(t,5.4,.3))*(1-ez(sg(t,6.1,.4))):0);
   /* le harpon levé pour frapper : la pointe vise le Veilleur, le bras se bloque, puis tombe d'un cran à l'autre jusqu'au sol */
@@ -26,6 +28,11 @@ function pose(t,b){if(!on_||t>20)return b;const p=b.p,s=cran(t),A=AZ.lache,m=AZ.
   /* la lampe, la sienne : elle se ravive devant la lanterne, vacille, puis meurt au dernier glas */
   if(t>5.2&&t<r)p.lampe=cle(t,[[5.2,.65],[6.35,1.12],[6.75,1.0],[r,.62]])*(t>6.55?1-.32*Math.max(0,Math.sin(t*23)*Math.sin(t*9.1)):1);
   return b}
+/* le berceau du mécanisme : une traverse de fer rivée aux deux bords de la déchirure porte les axes des deux roues */
+const FER=['#1c1016','#5a3026','#9a5a40','#e0a27c'];
+function traverse(c){c.save();c.translate(-2,2);c.rotate(Math.atan2(-26,24));const b=(y,h,col)=>{c.fillStyle=col;c.fillRect(-66,y,134,h)};b(-6.5,13,FER[0]);b(-5,10,FER[1]);b(-5,3,FER[2]);c.fillStyle='rgba(130,240,255,.55)';c.fillRect(-52,3.6,104,1.4);c.restore()}
+function pattes(c){for(const[x,y,a]of[[-41,43,-.82],[42,-46,-.82]]){c.save();c.translate(x,y);c.rotate(a);c.lineJoin='round';c.beginPath();c.moveTo(-13,-9);c.lineTo(10,-10);c.lineTo(14,-3);c.lineTo(13,8);c.lineTo(-11,9);c.lineTo(-15,1);c.closePath();c.fillStyle=FER[1];c.strokeStyle=FER[0];c.lineWidth=2.4;c.stroke();c.fill();c.fillStyle=FER[2];c.beginPath();c.moveTo(-13,-9);c.lineTo(10,-10);c.lineTo(13,-4);c.lineTo(-14,-3);c.closePath();c.fill();for(const q of[-6,6]){c.fillStyle=FER[0];c.beginPath();c.arc(q,2.4,3.3,0,TAU);c.fill();c.fillStyle=FER[3];c.beginPath();c.arc(q-.6,1.8,1.8,0,TAU);c.fill()}c.restore()}}
+function moyeu(c,x,y,k){c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=FER[0];c.beginPath();c.arc(0,0,8.5,0,TAU);c.fill();c.fillStyle=FER[2];c.beginPath();c.arc(0,0,6.6,0,TAU);c.fill();c.fillStyle=FER[1];c.beginPath();c.arc(.8,1,5,0,TAU);c.fill();c.fillStyle='#d6fcff';c.beginPath();c.arc(-1.2,-1.4,1.5,0,TAU);c.fill();c.restore()}
 /* ---- matières : étincelles, écailles de rouille, poussière (calculées depuis l'instant, donc identiques à chaque passage) ---- */
 function etinc(x,y,u,n,sd,dir=-1.57,ouv=2.4,v0=230){if(u<=0||u>=.75)return;const c=ctx;c.save();c.globalCompositeOperation='screen';c.lineCap='round';for(let i=0;i<n;i++){const l=.3+.42*hz(i,sd),k=u/l;if(k>=1)continue;const a=dir+(hz(i,sd+1)-.5)*ouv,v=v0*(.35+.8*hz(i,sd+2)),X=w=>x+Math.cos(a)*v*w,Y=w=>y+Math.sin(a)*v*w+330*w*w,w0=Math.max(0,u-.035);c.globalAlpha=1-k*k;c.strokeStyle=i%3?'#ffb45c':'#fff0c4';c.lineWidth=1.9*(1-k)+.4;c.beginPath();c.moveTo(X(w0),Y(w0));c.lineTo(X(u),Y(u));c.stroke()}
   if(u<.16){const k=1-u/.16;VO.gl(c,x,y,44,'255,190,110',.55*k)}c.restore()}
@@ -57,4 +64,4 @@ function plus(t){const m=AZ.mort,q=ANCIEN.q;heros(t);
 const CAM={z:[[0,1],[.12,1.03],[.5,1],[1.15,1.10],[1.95,1.06],[2.7,1.16],[3.75,1.22],[4.27,1.06],[5.0,1.06],[6.25,1.36],[7.25,1.38],[8.3,1.34],[10.3,1.68]],x:[[0,480],[1.15,545],[1.95,560],[2.7,600],[3.75,590],[4.27,520],[5,520],[6.25,472],[7.25,476],[8.3,520],[10.3,690]],y:[[0,270],[1.15,262],[2.7,290],[3.75,300],[4.27,275],[5,275],[6.25,322],[7.25,324],[8.3,322],[10.3,322]]};
 const cam=t=>{const z=cle(t,CAM.z),hw=W/2/z,hh=H/2/z,u=t-AZ.mort.choc,k=u>0?7*Math.exp(-6*u)*Math.sin(u*34):0;return{z,x:Math.max(hw,Math.min(W-hw,cle(t,CAM.x))),y:Math.max(hh,Math.min(H-hh,cle(t,CAM.y)+k))}};
 const gestes=[[0,.5,'Vaincu, le fer cède'],[.5,1.2,'Il lève encore son harpon'],[1.2,1.95,'Le bras se grippe'],[1.95,2.7,'L’ancre l’entraîne'],[2.7,3.8,'Une jambe lâche, il se retient'],[3.8,5.3,'Il s’écroule'],[5.3,7.1,'La main au cœur, la lanterne'],[7.1,8.3,'Dernier glas, sa lampe s’éteint'],[8.3,9.85,'La lune passe, le cœur reste fixe']];
-return{get on(){return on_},set on(v){regle(v)},AZ,pose,plus,cam,gestes,len:AZ.fin,noir:t=>ez(sg(t,...AZ.noir))}})();MA.on=true;
+return{traverse,pattes,moyeu,get on(){return on_},set on(v){regle(v)},AZ,pose,plus,cam,gestes,len:AZ.fin,noir:t=>ez(sg(t,...AZ.noir))}})();MA.on=true;

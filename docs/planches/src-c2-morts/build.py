@@ -24,7 +24,7 @@ if Q=='voix':
   rep("function lagK(t){","function lagK(t){if(S.cine.k==='out')return MV.reflet(t);")
   rep("return{mix,pose,facePos,","return{lagSnap,mix,pose,facePos,")
   rep("  if(S.phase!==2)return;const Z=SP.pres","  if(S.phase!==2||S.cine&&MV.on)return;const Z=SP.pres")
-  rep("const D=CINE_V.die,o=D.order.indexOf(si),m=sg(t,D.t+(o<0?si:o)*D.step,D.d)","const D=CINE_V.die,o=D.order.indexOf(si),m=sg(t,MV.on?MV.VZ.miroirs[0]+(o<0?si:o)*MV.VZ.miroirs[1]:D.t+(o<0?si:o)*D.step,D.d)")
+  rep("const D=CINE_V.die,o=D.order.indexOf(si),m=sg(t,D.t+(o<0?si:o)*D.step,D.d)","const D=CINE_V.die,o=D.order.indexOf(si),m=sg(t,MV.on?MV.PRE+MV.VZ.miroirs[0]+(o<0?si:o)*MV.VZ.miroirs[1]:D.t+(o<0?si:o)*D.step,D.d)")
   rep("if(S.mode==='cine'&&S.cine&&gt-S.cine.t0>=CINE_LEN[S.phase][S.cine.k])endCine();","")
   # le corps du jeu, avec les prises de la scène
   rep("if(i===0&&S.vPose)P.defait=S.vPose.defait||0;","if(i===0&&S.vPose){if(MV.on)Object.assign(P,S.vPose);else P.defait=S.vPose.defait||0}")
@@ -53,12 +53,16 @@ if Q=='voix':
   rep("x+=cos(aj)*l;y+=sin(aj)*l}\n    c.globalAlpha=a*(r>1","{const ch=ef>0?Math.sin(Math.PI*Math.min(1,ef))*.9*u:0,A2=ef>0?lp(aj,.05*Math.sin(j*1.3+r),ef*ef)+ch*(1-ef):aj,l2=l*(1-.45*ef);x+=cos(A2)*l2;y+=sin(A2)*l2;if(ef>0&&y>181-r*2)y=181-r*2}}\n    c.globalAlpha=a*(r>1")
   rep("q.fillStyle='rgba(150,240,215,.65)'","q.fillStyle=S.cine.k==='out'?'rgba(120,235,215,.30)':'rgba(150,240,215,.65)'")
   # les éclats en orbite tombent un à un quand elle renonce
-  rep("sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;\n    ctx.save();ctx.translate(X,Y);","sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;const cu=P.cal?gt-S.cine.t0-1.1-k*.62:0,cy=cu>0?430*cu*cu:0;if(Y+cy>GY+8)continue;\n    ctx.save();ctx.translate(X,Y+cy);")
+  rep("sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;\n    ctx.save();ctx.translate(X,Y);","sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;const cu=P.cal?gt-S.cine.t0-MV.PRE-1.1-k*.62:0,cy=cu>0?430*cu*cu:0;if(Y+cy>GY+8)continue;\n    ctx.save();ctx.translate(X,Y+cy);")
 if Q=='ancien':
   TITRE='La mort de l’Ancien de Rouille';AV="[[0,.38,'Vaincu'],[.38,1.12,'L’ancre l’entraîne'],[1.12,1.95,'Une jambe lâche'],[1.95,2.42,'Le harpon glisse'],[2.42,4.15,'Il s’écroule'],[4.15,6.25,'Dernier glas']]";PLA="{o:MA,phase:1,av:7.4,gestes:%s}"%AV
   rep("function cineBoss(){",lis('ancien.js')+"function cineBoss(){")
   # la vue s'approche : pièces cuites plus fin (au codage : seulement si le téléphone le permet)
   rep("SPR.k=clamp(SC,1.25,2)","SPR.k=clamp(SC*1.6,1.25,3)")
+  # le cœur : roues et barreaux solidaires de l'ouverture (ni glissement ni parallaxe), axes portés par une traverse rivée, lueur centrée dessus
+  rep("c.translate(-2-ps*9,2);c.save();c.rotate(q.roue);put(c,'roue');c.restore();c.translate(24,-26);c.rotate(-q.roue*1.6);c.scale(.6,.6);put(c,'roue');c.restore();","if(MA.on)MA.traverse(c);c.translate(MA.on?-2-ps:-2-ps*9,2);c.save();c.rotate(q.roue);put(c,'roue');c.restore();if(MA.on)MA.moyeu(c,0,0,1);c.translate(24,-26);if(MA.on)c.save();c.rotate(-q.roue*1.6);c.scale(.6,.6);put(c,'roue');if(MA.on){c.restore();MA.moyeu(c,0,0,.7)}c.restore();")
+  rep("c.translate(ps*4,0);put(c,nb>1?'barB':'barreaux');c.restore()}","if(MA.on)MA.pattes(c);c.translate(MA.on?0:ps*4,0);if(MA.on)c.scale(1,.88);put(c,nb>1?'barB':'barreaux');c.restore()}")
+  rep("HOT=0;const h=q.B([-13,-192]);","HOT=0;const h=q.B(MA.on?[CH.R*.9*sin(-.12-q.ps*.85)-5*sin(q.ps),-192]:[-13,-192]);")
   rep("function corpsMort(t,N,anc){const b=corps(t),om={};","function corpsMort(t,N,anc){const b=MA.pose(t,corps(t)),om={};")
   rep("if(t>M.toll)ANFX.glasFin(t-M.toll)}","if(t>M.toll)ANFX.glasFin(t-M.toll);if(MA.on)MA.plus(t)}")
   rep("else fadeAll(sm((t-(CINE_LEN[1].out-1.15))/.8))}","else fadeAll(MA.on?MA.noir(t):sm((t-(CINE_LEN[1].out-1.15))/.8))}")
