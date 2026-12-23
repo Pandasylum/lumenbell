@@ -159,6 +159,7 @@ Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` com
 ## 23 déc. 2026 · Musique des scènes
 
 `41-scene-musique.js` enveloppe `LB.scene.joue` / `coupe`, `LB.menu.show`, `LB.pause.show` ; la musique d’un chapitre appelle `LB.scene.tais()` dès qu’elle joue. Test `tests/scene-musique.js`.
+
 ## 23 déc. 2026 · Interface masquée et entrées de phase
 
 Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.scene.plan(c, cam, k)` recadre et pose les bandes, `cle2` interpole une table de cadrage, `nom` écrit le nom du boss. Un test qui clique la frise pendant une scène passe par `e.click()` (bouton masqué).
@@ -174,6 +175,7 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 23 déc. 2026 · Calques rendus sans attendre le navigateur
 
 `LB.menuScene` suit les calques de `A.calque` et `A.lisere` (`LB.mem.tracker`) et les vide avec la scène : une scène de menu ne garde aucun de ces calques après `libere()`. `LB.charte.mots` : ensemble `titres` de `LB.mem`, libéré après le dernier dessin ; un titre seulement préparé (`LB.prep`, ou u <= 0) n'est pas rendu.
+
 ## 23 déc. 2026 · Tenirs : `LB.tenir`
 
 `29-tenir.js` : règle pure, sans dessin de sort. `pas()` rend les tenirs finis, le chapitre compte. Temps dans `LB.TENIR_T`. Le relâcher d'un vortex s'ouvre à `b - LB.hero.dur('dodge').act`. Un tenir raté sans dôme garde sa place jusqu'à `b` : l'appui en retard doit encore faire éclater un dôme, la série ne se ferme donc qu'à `b`. Utilisé par le modèle ; C2, C3, C4 gardent leur code, contrôlé par `tests/tenirs.js`.

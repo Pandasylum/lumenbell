@@ -18,3 +18,8 @@ Mémoire des calques, menu fermé depuis 4 s (Mo ; avant, ceux que le navigateur
 
 ## Preuve
 Horloge simulée, hasard fixé : mêmes empreintes d'image avant et après sur les quatre menus, le C3 phase II et le combat du Phare. Seul écart : le plan final de la Sans-Fond, 455 pixels du bord des silhouettes, 57 de plus de 2 niveaux sur 255.
+
+## Refait après la cohérence des sorts et les sons (PR 571 à 576)
+- Les douze combats rejoués par robot, avant et après ces PR : les nouveaux tenirs et vortex ne pèsent pas plus lourd (tracés par image à 4 % près sur l'ensemble de chaque combat, mêmes pixels recopiés).
+- Mémoire des calques au plus haut d'un combat (Mo, même réserve) : C2 phase II 80 à 39, C2 phase III 99 à 48, C1 phase II 92 à 56, C4 phase III 65 à 51.
+- Empreintes d'image de nouveau identiques, avec et sans ce lot : quatre menus, C2 phase III, C3 phase II, C4 phase I (392 images).
