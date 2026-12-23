@@ -117,7 +117,7 @@ NV.lien=(c,n,q,med,tentA,ph,t)=>{if(!q||tentA<=0||(n==='tete'&&q.z===-2)||(ph===
   const a0=side<0?0:PI,ew=W*.62,serre=1+.07*Math.sin(t*1.9+h),d=side<0?1:-1;
   const bande=(from,to,o0,o1,w0,w1,n_=12)=>{const p=tampon();for(let i=0;i<n_;i++){const u=i/(n_-1),e=E(lp(from,to,u),lp(o0,o1,u));p[i*2]=e[0];p[i*2+1]=e[1]}tentacule(c,p,n_,w0*serre,w1*serre,{al,sansVent:1})};
   if(ph===0){const S0=E(a0,0),wob=Math.sin(t*1.3+h)*12*s,m=[(R[0]+S0[0])/2+side*34*s,Math.max(R[1],S0[1])+(dy>0?20:4)*s+wob];
-    const p=courbe([R,[R[0]+side*46*s,R[1]+66*s+wob*.5],m,S0],30,7*s,7,t*2.2+h);tentacule(c,p,30,W,ew,{al,v:side,racine:.3});if(COR&&!NV.sansJupe)recouvre(c,R[0],W);
+    const p=courbe([R,[R[0]+side*46*s,R[1]+66*s+wob*.5],m,S0],30,7*s,7,t*2.2+h);if(NV.lienP)NV.lienP[n]=[Float32Array.from(p.subarray(0,60)),W,ew,side];tentacule(c,p,30,W,ew,{al,v:side,racine:.3});if(COR&&!NV.sansJupe)recouvre(c,R[0],W);
     if(!PETIT.has(n)&&!LEGER.has(n))bande(a0,a0-d*PI,0,ew*.5,ew,ew)}
   else{if(!LEGER.has(n))bande(a0+d*.12,a0+d*(PI+.12),0,ew*.6,ew,ew*.92);bande(a0+d*.12,a0+d*(PI*.86),ew*1.0,ew*1.5,ew*.88,ew*.74);const P0=E(a0+d*PI*.86,ew*1.5),P1=E(a0+d*PI*.8,ew*1.45),an=Math.atan2(P0[1]-P1[1],P0[0]-P1[0]);
     const tip=pousse(P0[0],P0[1],an,46*s*(big?1:.6),14,u=>d*(1.4+5.5*u*u)+.9*Math.sin(t*2-u*4+h));tentacule(c,tip,14,ew*.74,1.4,{al,v:-d})}};
