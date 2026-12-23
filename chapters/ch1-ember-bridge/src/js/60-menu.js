@@ -42,6 +42,7 @@ function abandonRun(){
 function retryPhase(){
   if(!menuEl.hidden)return;
   if(RUN.on){abandonRun();return}
+  LB.scene.coupe();   /* « Réessayer » de la pause ouverte pendant une scène : sans elle, l'interface restait masquée pendant le combat */
   pendingLore=false;pauseEl.hidden=true;paused=false;el.ov.hidden=true;el.go2.hidden=true;el.ov.classList.remove('clear');
   ensureAudio();
   if(R)beginP3(true);
@@ -81,7 +82,7 @@ $('menuBtn').addEventListener('click',e=>{showMenu(true);e.currentTarget.blur()}
 /* Espace, flèche haut, W, Z, toucher : action ; relâchement ; P / Échap : pause ; R : réessayer (arène seule, sans carte) ;
    Entrée / Espace : carte, pause, menu (Normal) ; écran de démarrage : seul son bouton */
 LB.input.bind({press,release:()=>{const S=R||Q||G;if(S&&S.pl)LB.hero.release(S.pl)},
-  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()},
+  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden&&!LB.scene.enCours)retryPhase()},
   skip:e=>{if(!menuEl.hidden||paused||!el.ov.hidden)return false;return LB.scene.touche(e)}});   /* scènes de phase déjà vues (LB.scene) */
 
 

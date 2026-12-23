@@ -1648,7 +1648,7 @@ LB.scene=(()=>{
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   
   function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
   function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
-  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}
@@ -2203,7 +2203,7 @@ LB.pause=(()=>{
     q('#pBody').textContent=LB._('The current fight will be lost.','Le combat en cours sera perdu.');
     q('#pResume').textContent=LB._('Resume','Reprendre');{const b=document.getElementById('retryBtn');q('#pRetry').textContent=b&&b.textContent.trim()||LB._('Retry','Réessayer')}q('#pOpt').textContent=LB._('Options','Options');q('#pMenu').textContent=LB._('Menu','Menu');
     q('#pLeave').textContent=LB._('Leave','Quitter');q('#pStay').textContent=LB._('Stay','Rester')}
-  return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden)return;setView('main');ov.hidden=false;LB.feats.pause(true);try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;LB.feats.pause(false);setView('main')}},
+  return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden||LB.menu.visible())return;setView('main');ov.hidden=false;LB.feats.pause(true);try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;LB.feats.pause(false);setView('main')}},
     visible(){return!!ov&&!ov.hidden},resume(){if(h.onResume)h.onResume()},get view(){return view},
     stay(){if(view!=='confirm')return false;setView('main',true);return true},enter(){if(!this.stay())this.resume()},get el(){return ov}};
 })();
@@ -5224,7 +5224,7 @@ const BLES={CRAN:{g:1,s:2,b:3,t:4},T:{reste:2.6,efface:3.4,gerbe:.7,fond:.55},G:
 function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k];(Array.isArray(v)?v:[v]).forEach((x,i)=>{const n=Array.isArray(v)?k+'|'+i:k;(C[n]||(C[n]=[])).push([t,x,e])})}});for(const k in C)C[k].sort((a,b)=>a[0]-b[0]);
   const pte=(a,b)=>a*b<=0?0:2*a*b/(a+b);
   const val=(L,t)=>{const n=L.length;if(t<=L[0][0])return L[0][1];if(t>=L[n-1][0])return L[n-1][1];let i=1;while(t>L[i][0])i++;const A=L[i-1],B=L[i],h=B[0]-A[0],u=(t-A[0])/h,d=B[1]-A[1];if(B[2]==='i')return A[1]+d*Math.pow(u,2.1);if(B[2]==='o')return A[1]+d*(1-Math.pow(1-u,2.4));
-    const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
+    const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[0]>Z[0]&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[0]>B[0]&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
 const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=cv.width;L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
@@ -9039,6 +9039,7 @@ function abandonRun(){
 function retryPhase(){
   if(!menuEl.hidden)return;
   if(RUN.on){abandonRun();return}
+  LB.scene.coupe();   
   pendingLore=false;pauseEl.hidden=true;paused=false;el.ov.hidden=true;el.go2.hidden=true;el.ov.classList.remove('clear');
   ensureAudio();
   if(R)beginP3(true);
@@ -9073,7 +9074,7 @@ function applyDiff(name){
 }
 $('menuBtn').addEventListener('click',e=>{showMenu(true);e.currentTarget.blur()});
 LB.input.bind({press,release:()=>{const S=R||Q||G;if(S&&S.pl)LB.hero.release(S.pl)},
-  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden)retryPhase()},
+  pause:()=>setPause(pauseEl.hidden),retry:()=>{if(el.ov.hidden&&!LB.scene.enCours)retryPhase()},
   skip:e=>{if(!menuEl.hidden||paused||!el.ov.hidden)return false;return LB.scene.touche(e)}});   
 
 
