@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’Umbryn · proposition</title>
+<style>/*FONTS*/
+:root{--bg:#0f0f16;--line:#3b3d4e;--tx:#f0f0f3;--mut:#a9abb8;--acc:#fff}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1,h2{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}h2{font-size:20px;margin:26px 0 8px}p{color:var(--mut);margin:4px 0 10px;max-width:72ch}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#0f0f16}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#22232f;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#4a4c60;border-color:var(--acc)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tri b{display:block;margin-top:8px;font:600 18px "Alegreya SC",serif}.tri p{margin:2px 0}@media(max-width:640px){.tri{grid-template-columns:1fr}}
+</style></head><body>
+<h1>L’Umbryn · ma préférée</h1><p id="txt"></p>
+<canvas id="cv"></canvas><div class="bar" id="vues"></div>
+<h2>Les trois idées</h2><div class="tri">
+<div><canvas class="s"></canvas><b>1 · L’Éclipse</b><p>Un soleil noir qui s’ouvre comme un œil : tout ce qui brille finit dedans.</p></div>
+<div><canvas class="s"></canvas><b>2 · Le Marionnettiste (ma préférée)</b><p>Un géant sorti du puits, une seule fente du front au ventre, et le Premier pendu à ses doigts.</p></div>
+<div><canvas class="s"></canvas><b>3 · Le Serpent sans fin</b><p>Il s’est enroulé autour de la grande cloche pour l’empêcher de sonner.</p></div></div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),S=[...document.querySelectorAll('.s')],TX=['Il joue du Premier du bout des doigts et boit son blanc par les fils. Dans son ventre, les lumières qu’il a déjà mangées.','Les mains d’abord, puis la couronne. Le Premier ne se relève pas : on le relève.','Rien ne le blesse. Mais le son le tient : l’œil se ferme, le ventre se referme, les fils se détendent et la menotte brûle blanc.','Il lâche le Premier et prend le ciel. Tous ses yeux s’ouvrent, les tours s’éteignent, et la lanterne du Veilleur vire au blanc.'];
+let cur=0,t=0,last=0,n=0,stop=false;const o={pres:0};
+const fit=()=>{const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect().width;cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199);for(const s of S){const q=s.getBoundingClientRect().width;s.style.aspectRatio='640/540';s.width=Math.round(q*d);s.height=Math.round(q*d*540/640)}};
+const dessine=tout=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,o);if(tout)S.forEach((s,j)=>PL.sil(s,j,t));else PL.sil(S[n%3],n%3,t)};
+const va=i=>{cur=i;t=0;document.querySelectorAll('#vues .v').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').textContent=TX[i];if(stop)dessine(1)};
+const bt=(l,f,k)=>{const b=document.createElement('button');b.textContent=l;b.className=k||'';b.onclick=()=>f(b);$('#vues').appendChild(b)};
+PL.plans.forEach((p,i)=>bt(p[0],()=>va(i),'v'));bt('De près',b=>{o.pres=o.pres?0:1;b.classList.toggle('on',!!o.pres);if(stop)dessine(1)});bt('Pause',b=>{stop=!stop;b.classList.toggle('on',stop)});
+PL.init();fit();addEventListener('resize',()=>{fit();dessine(1)});va(0);dessine(1);(function f(m){requestAnimationFrame(f);const dt=Math.min(.05,(m-last)/1000||0);last=m;if(stop)return;t+=dt;n++;dessine()})(0);window.PL=PL})()
+</script></body></html>

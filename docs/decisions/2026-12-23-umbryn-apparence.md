@@ -1,0 +1,27 @@
+# Apparence de l'Umbryn (Chapitre VII)
+
+Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `docs/planches/umbryn.html` (sources `docs/planches/src-umbryn/`). Rien n'est codé dans le jeu.
+
+**Secret de fin de jeu** : ni promo, ni menus, ni devlog. Son nom n'apparaît jamais à l'écran.
+
+## Retenu : le Marionnettiste
+- Un géant sorti d'un puits au centre de la tour, une seule fente du front au ventre, bordée de dents.
+- Un œil en éclipse : disque noir, anneau blanc. Une barbe de bras mous, une couronne de sept pointes dont une cassée.
+- Quatre bras : deux agrippent la margelle, un tient le Premier par des fils, un reste pris dans la dernière chaîne. Les autres chaînes sont rompues.
+- Dans son ventre, six lumières déjà mangées, aux teintes des chapitres I à VI. Le blanc du Premier remonte par les fils.
+- Matière : encre presque noire, contour donné par la lumière blanche. Il se détache ainsi du violet du Chapitre VI.
+
+## Scènes de la planche
+1. Il le tient : le Premier pendu à ses doigts.
+2. Il sort du puits : les mains, la couronne, puis le Premier est relevé.
+3. La cloche sonne : l'œil et le ventre se ferment, les fils se détendent. Aucune plaie, rien ne le blesse.
+4. Seul face à lui : il lâche le Premier, l'éclipse se ferme, les autres yeux s'ouvrent, les tours s'éteignent, la lanterne du Veilleur vire au blanc.
+
+## Non retenues
+L'Éclipse (un soleil noir en œil) et le Serpent sans fin (enroulé autour de la grande cloche). Restent en silhouette sur la planche.
+
+## Reste ouvert
+- Le Premier de cette planche est provisoire : son dessin vient avec sa propre planche.
+- Sorts, rages, PV et cinématiques du Chapitre VII.
+- Fluidité : 14 à 39 ms par image sur un serveur sans carte graphique (1199 px), jamais mesurée sur le Redmi.
+- `docs/LORE.md` n'est pas modifié : le puits et les chaînes rompues n'y figurent pas.
