@@ -155,9 +155,9 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 149 | Retry Phase III | Réessayer la phase III |
 | 150 | Trial by Fire · Complete | Épreuve du feu · Terminée |
 | 151 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
-| 152 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
-| 153 | One by one, the Spires answer. | Une à une, les Flèches répondent. |
-| 154 | All but one. | Toutes, sauf une. |
+| 152 | One by one, the Spires answer. | Une à une, les Flèches répondent. |
+| 153 | All but one. | Toutes, sauf une. |
+| 154 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
 | 155 | Phase I · The Bridge | Phase I · Le pont |
 | 156 | The last watch. | La dernière veille. |
 | 157 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |

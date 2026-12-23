@@ -334,7 +334,7 @@ function drawHints3(){
   LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération sous les pieds : repère d'aide, jamais rouge (la lanterne l'est) */
 }
 function renderR(){
-  if(R.mode==='finale'||R.mode==='space'){FINCINE.render(ctx,R.mode==='finale'?R.fin.t:FIN.fin+(R.st||0));return}   /* le final : 49-p3-end.js */
+  if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FINV.render(ctx,R.fin.t,RUN.on?LB.scene.chute():0);else FINCINE.render(ctx,FIN.fin+(R.st||0));return}   /* le final : 49-p3-fin.js, 49-p3-end.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();

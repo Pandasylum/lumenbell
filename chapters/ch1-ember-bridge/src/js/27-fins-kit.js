@@ -10,7 +10,7 @@ const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
 /* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini */
 const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=cv.width;L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
   pose(c,t){if(!L)return;if(t>=T||L.width!==cv.width||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
-/* ===== défaites du Colosse, fins des phases I et II : ce que les deux scènes partagent. Tout est une fonction du temps t (s). ===== */
+/* ===== défaites du Colosse : ce que les fins de phase partagent. Tout est une fonction du temps t (s). ===== */
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  /* cadrage lent, toujours dans l'image ; S : secousses [instant, force, durée] */
@@ -29,12 +29,12 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
  function gicle(c,p,f,t,r,sens){if(f<=0)return;const A=sens==null?PI_:sens;for(let i=0;i<18;i++){const v=(t*(3.2+(i*7%5)*.35)+i*.377)%1,a=A+((i*11%18)/17-.5)*3.5+v*.25*(i%2?1:-1),R=r*(.55+.65*((i*7)%5)/4),d0=R*v*.92,d1=R*Math.min(1,v+.34*(1-v)+.06),z=v*v*16;FXN.fuseau(c,p[0]+cos(a)*d0,p[1]+sin(a)*d0*1.1+z,p[0]+cos(a)*d1,p[1]+sin(a)*d1*1.1+z*1.4,(3.4-2.6*v)*f,i%3?'#ffd66a':'#fff0b8')}X.foyer(c,p[0],p[1],10+4*sin(t*40),t*4,['#ffb84a','#ffe58a','#fffbea'])}
  const fumee=(c,x,y,u,n,seed)=>FXN.fumee(c,x,y,u,n,seed,{l:28,vent:16,h:92,r0:4,r1:14,c:'#4a2f4c',k:'#77506a',pas:.1});
  /* une gerbe de feu qui crève une fissure, dans l'axe de la plaie, puis se couche vers le haut et se détache */
- function jaillit(c,p,a,u,h,w,seed,t,sol){if(u<0||u>.8)return;const m=1-Math.pow(1-cl(u/.08),3),f=1-ez((u-.16)/.4),q=k3rnd(seed+3);if(f>.02){colGlow(c,p[0],p[1],h*.75,'255,140,50',.45*m*f);c.save();c.translate(p[0],p[1]);
+ function jaillit(c,p,a,u,h,w,seed,t,sol,fu){if(u<0||u>.8)return;const m=1-Math.pow(1-cl(u/.08),3),f=1-ez((u-.16)/.4),q=k3rnd(seed+3);if(f>.02){colGlow(c,p[0],p[1],h*.75,'255,140,50',.45*m*f);c.save();c.translate(p[0],p[1]);
    for(let i=0;i<7;i++){const d=(i-3)/3,b=a*(1-.4*ez(u/.45))+d*(.62+.12*sin(t*23+i*2)),k=(1-.5*Math.abs(d))*(.72+.4*q())*(.82+.18*sin(t*31+i*1.7));c.save();c.translate(d*w*.7*cos(a),d*w*.4*sin(a)-2);c.rotate(b);FXN.flamme(c,0,5,w*(.62-.22*Math.abs(d))*(.45+.55*f),h*k*m*f,-sin(b)*h*.16+sin(t*17+i)*5,t*21+i*2+seed);c.restore()}c.restore()}
   for(let i=0;i<6;i++){const v=(u-.05-i*.035)/.5;if(v<=0||v>=1)continue;const b=a+(q()-.5)*1.1,d=h*(.55+.75*v)*(.8+.4*q());FXN.lambeau(c,p[0]+sin(b)*d*(1-.3*v),p[1]-cos(b)*d*.8-v*v*50,w*.34*(1-v),h*.36*(1-v*.8),sin(b)*8,t*13+i*2)}
-  FXN.eclats(c,p[0],p[1],u,14,EB,330,seed,sol);fumee(c,p[0]+sin(a)*h*.4,p[1]-cos(a)*h*.4,u-.2,4,seed+3)}
+  FXN.eclats(c,p[0],p[1],u,14,EB,330,seed,sol);if(fu)fu(p[0]+sin(a)*h*.5,p[1]-cos(a)*h*.5,u-.16,4,seed+3);else fumee(c,p[0]+sin(a)*h*.4,p[1]-cos(a)*h*.4,u-.2,4,seed+3)}
  /* un choc au sol : poussière qui roule au ras des dalles, éclats */
- function rouleau(c,D,x,u,k,seed,sens,du){du=du||.75+.4*k;if(u<=0||u>=du)return;const q=k3rnd(seed+400),n=Math.round(5+4*k);for(const s of sens?[sens]:[-1,1]){for(let i=0;i<n;i++){const v0=q(),w=q(),v=cl((u-w*.07)/(du*(.72+.28*v0)));if(v<=0||v>=1)continue;const e=1-Math.pow(1-v,2.8),d=(14+e*(40+150*(i+.6)/n))*Math.pow(k,.85),r=(5+13*Math.pow(v,.5))*(.7+.6*v0)*Math.pow(k,.6)*(1-ez((v-.45)/.55));FXN.vol(x+s*d,D+5-r*.5-(6+20*w)*e*k*.6,r)}}FXN.volutes(c,'#5b3f5c','#8c6679',.93)}
+ function rouleau(c,D,x,u,k,seed,sens,du,tons){du=du||.75+.4*k;if(u<=0||u>=du)return;const q=k3rnd(seed+400),n=Math.round(5+4*k);for(const s of sens?[sens]:[-1,1]){for(let i=0;i<n;i++){const v0=q(),w=q(),v=cl((u-w*.07)/(du*(.72+.28*v0)));if(v<=0||v>=1)continue;const e=1-Math.pow(1-v,2.8),d=(14+e*(40+150*(i+.6)/n))*Math.pow(k,.85),r=(5+13*Math.pow(v,.5))*(.7+.6*v0)*Math.pow(k,.6)*(1-ez((v-.45)/.55));FXN.vol(x+s*d,D+5-r*.5-(6+20*w)*e*k*.6,r)}}FXN.volutes(c,tons?tons[0]:'#5b3f5c',tons?tons[1]:'#8c6679',.93)}
  const PIER=['#8a6074','#5a3950','#3a2440','#e9b59a'];
  function heurt(c,D,x,u,k,seed,sens){if(u<0||u>2)return;rouleau(c,D,x,u,k,seed,sens);if(k>1.5)rouleau(c,D,x,u-.09,k*1.25,seed+5,sens,1.5);FXN.eclats(c,x,D-3,u,Math.round(9*k),PIER,190+70*k,seed,D+6)}
  const noir=(c,v)=>{if(v>0){c.fillStyle='rgba(4,3,12,'+Math.min(1,v)+')';c.fillRect(-130,0,1220,540)}};

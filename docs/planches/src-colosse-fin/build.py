@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fin du Colosse (C1, phase III), avant / après : la vraie page du C1 (site/ch1/index.html) avec la nouvelle scène glissée dedans. Lit le dépôt, n'écrit que la sortie.
+Se construit sur le commit 79b9bd7 : depuis, la scène est dans le jeu (49-p3-fin.js).
 Usage : python3 build.py <dépôt> <page.html> [planche]"""
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=pathlib.Path(sys.argv[1]);rd=lambda f:(H/f).read_text(encoding='utf-8')
