@@ -37,13 +37,13 @@ const P2T={
   ult:{easy:[['taille',2.6],['ombre',4.9],['estoc',6.3]],normal:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]],hard:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]]},
   casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
   /* la fin, depuis brise (s après le contre) : la glace rompt, un pas, l'épée plantée, un genou, le salut ; puis l'armure se vide de la tête aux pieds, la cape se pose sur la garde */
-  fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,ep:4.02,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
-  entree:{duree:11,marche:3.2,x:-150,arrache:5.6,garde:[7,8.6],titre:7.6}};
+  fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
+  entree:{duree:11.7,marche:3.2,x:-150,arrache:5.6,titre:8.6}};
 /* Bruits d'un coup : [son, écart à l'impact (s), hauteur]. Chacun dure le temps de son image. */
 const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1,.8],['couperet',-.3],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],
   renvoi:[['fend',-.62,1.3],['pointe',0,1.15]],retour:[['fauche',-.35,1.3]],ronde:[['ronde',-2]],rtap:[['fend',-.65,1.2],['pointe',0]],rsaut:[['vagueG',-.55,1.1]]};
 const P2C={fend:[['fracas',0,1.1],['pluie',.4],['plaque',.62,1.3]],epaule:[['fracas',0,1.25],['plaque',.45,.9]],brise:[['fracas',0],['eclats',1],['plaque',1.34,1.1],['plante',1.62,1.05],['plante',2.08,1.2],['plante',2.86,.85],['plaque',4.14,1.15],['armure',4.4],['plaque',4.62,.8],['armure',4.78,.85]]};   /* heaume fendu et rosace qui tombe, épaulière arrachée ; la fin : glace, chaînes, pas, épée, genou, heaume, pièces */
-const P2E=[['colere2',3.6,.9],['dresse',5.55],['acier',6.6,.85],['ombre',6.6]];   /* entrée : [son, instant, hauteur] */
+const P2E=[['fend',3.3,1.1],['fend',3.76],['colere2',3.9,.9],['plaque',4.75],['dresse',5.55],['ombre',6.1],['acier',6.9,.85],['ombre',8.35],['acier',8.7,1.05],['plante',10.48]];   /* entrée : [son, instant, hauteur] */
 /* ---------- petits outils de dessin de la phase II ---------- */
 const O2=(()=>{const S01=(t,a,d)=>cl((t-a)/d),P2=d=>new Path2D(d);
   const PP=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};

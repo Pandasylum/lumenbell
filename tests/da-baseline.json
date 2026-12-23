@@ -68,8 +68,14 @@
  "ch2-silent-bells/49-p3-sorts.js": {
   "halo": 2
  },
+ "ch2-silent-bells/51-phare-contres.js": {
+  "halo": 20
+ },
  "ch2-silent-bells/51-voix-contres.js": {
-  "halo": 7
+  "halo": 10
+ },
+ "ch2-silent-bells/51-voix-ronde.js": {
+  "halo": 2
  },
  "ch2-silent-bells/52-fx.js": {
   "halo": 6
@@ -93,6 +99,9 @@
   "halo": 2
  },
  "ch2-silent-bells/86-cine-ancien.js": {
+  "halo": 2
+ },
+ "ch2-silent-bells/86-cine-voix-mort.js": {
   "halo": 2
  },
  "ch2-silent-bells/87-p3-form2-render.js": {

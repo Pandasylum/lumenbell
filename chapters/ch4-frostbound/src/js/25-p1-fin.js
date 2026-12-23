@@ -3,8 +3,7 @@
 /* Le dernier Frère : sa lanterne tombe et se brise ; il chancelle, un genou puis l'autre. Il tend la main vers la flamme, le geste de l'entrée.
    Cette fois le Veilleur s'arrête et baisse la lanterne : le gel de ses épaules fond, son regard se réchauffe et s'éteint. La chaîne se tend, la porte s'ouvre. */
 const FIN1=(()=>{const TF1=P1T.fin;
-const pis=L=>t=>{if(t<=L[0][0])return L[0][1];const n=L.length;if(t>=L[n-1][0])return L[n-1][1];let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],m=b[2];let u=(t-a[0])/(b[0]-a[0]);u=m==='a'?u*u:m==='d'?1-(1-u)*(1-u):m==='l'?u:u*u*(3-2*u);return a[1]+(b[1]-a[1])*u};
-const am=(t,t0,A,w,k)=>t<t0?0:A*Math.sin((t-t0)*w)*Math.exp(-(t-t0)*k),S1=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),e3=v=>v*v*(3-2*v);
+const pis=piste,am=secousse,S1=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),e3=v=>v*v*(3-2*v);
 const P={dx:pis([[0,0],[.16,34,'d'],[.36,50],[.62,96],[.8,102],[1.02,94,'a'],[1.3,98],[1.62,90,'a']]),
  g:pis([[0,.001],[.2,.001],[.55,.1],[.8,.06],[1.02,.56,'a'],[1.12,.5,'d'],[1.3,.54],[1.62,1,'a'],[1.72,.96,'d'],[1.84,1]]),
  pen:pis([[0,0],[.14,.2,'d'],[.5,-.05],[.8,.1],[1.02,-.14,'a'],[1.3,-.04],[1.62,-.12,'a'],[1.95,0],[2.5,.05],[3.55,.03],[3.95,-.2,'a'],[4.1,-.17,'d']]),

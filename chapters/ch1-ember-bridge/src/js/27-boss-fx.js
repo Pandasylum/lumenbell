@@ -107,17 +107,11 @@ const FXN=(()=>{
       for(let i=0;i<=M;i++){const v=i/M,r=((i*4+2)%5)/4,h=H*k*Math.pow(1-v*.93,1.15)*(i?.72+.3*r:1)*(1+.09*Math.sin(t*15+i*2.3+j*.5)),px=x-sg*(l*v+b),pe=h*(.3+.05*Math.sin(t*10+i));if(i){p(px+sg*l*.5/M+sg*h*.05,y-h*.36)}p(px+sg*(l*.035+pe*.55),y-h*.66);p(px+sg*pe*1.35,y-h*1.13);p(px+sg*(pe*.3-l*.035),y-h*.7)}
       p(x-sg*(l*1.02+b),y-3);for(let i=6;i>0;i--)p(x-sg*(l*i/6+b),y+4+(i%2?2:-2)-j*2);lisse(c,T4[j])}
     for(let i=0;i<7;i++){const v=(t*1.7+i/7)%1;lambeau(c,x+sg*(46-v*150)-sg*i*9,y-H*(1.02-v*.42)-24*v,8*(1-v),58*(1-v),-sg*22,t*9+i)}}
-  /* brasier : un seul lit de feu continu, crêtes qui se croisent (x0 à x1, h(v) hauteur, m ampleur) */
-  function brasier(c,x0,x1,y,H,m,t,seed){if(m<.02)return;const M=9,L=x1-x0;for(let j=0;j<4;j++){const k=[1,.78,.52,.3][j],b=L*[0,.025,.06,.11][j],a0=x0+b,l=L-2*b;p(a0-4,y+4-j*2);p(a0-10,y-6-j*2);
-      for(let i=0;i<=M;i++){const v=i/M,r=((i*5+seed*3)%7)/7,h=H*m*k*(.42+.58*r)*Math.pow(Math.sin(Math.PI*(.08+.84*v)),.6)*(1+.16*Math.sin(t*13+i*2.4+j*.5)),sw=Math.sin(t*9+i*1.8+j*.4)*L*.028;if(i)p(a0+l*(v-.5/M),y-h*.22);p(a0+l*v+sw*.5-l*.018,y-h*.72);p(a0+l*v+sw*1.5,y-h*1.12);p(a0+l*v+sw*.4+l*.024,y-h*.6)}p(a0+l+10,y-6-j*2);p(a0+l+4,y+4-j*2);for(let i=5;i>0;i--)p(a0+l*i/6,y+4+(i%2?2:-3)-j*2.4);lisse(c,T4[j])}
-    for(let i=0;i<5;i++){const v=(t*1.3+i*.2)%1,x=x0+L*((i*.37+seed*.21)%1);lambeau(c,x+Math.sin(t*5+i)*8*v,y-H*m*(.6+.8*v),L*.036*(1-v)*m,H*.34*(1-v)*m,0,t*9+i)}}
-  /* rugissement : le feu sort de terre des deux côtés du corps et des lambeaux montent le long de lui */
-  function rugi(c,env,u,t){if(env<.02)return;brasier(c,-300,-62,4,185,env,t,1);brasier(c,62,300,4,195,env,t+.7,4);for(let i=0;i<9;i++){const v=(u*1.25+i/9)%1,sd=i%2?1:-1,x=sd*(118+(i%3)*30-34*v)+Math.sin(u*7+i*2)*9,z=Math.sin(Math.PI*Math.min(1,v*1.15+.05));lambeau(c,x,-60-v*270,10*z*env,74*z*env,-sd*16,t*8+i*1.9)}}
   /* gerbe d'explosion : une masse de feu à langues courbes qui s'ouvre, se creuse et se défait en lambeaux */
   function gerbe(c,u,B,t){if(u>=1)return;const o=eo(u*2.2),f=1-sm((u-.3)/.66),M=13;for(let j=0;j<4;j++){const k=[1,.8,.56,.32][j]*(1-.35*u*Math.min(1,j));if(f<=.03)break;for(let i=0;i<M;i++){const a=-Math.PI+(i+.5)/M*TAU+Math.sin(i*5.3)*.16,up=.72+.38*Math.max(0,-Math.sin(a)),R=(46+72*((i*7)%5+1)/5)*B*o*k*up*(.55+.45*f),r=(26+20*f)*B*o*k*f,w=.5*TAU/M*(.25+.75*f),tw=.05+.1*Math.sin(t*11+i);
         p(Math.cos(a-w)*r,Math.sin(a-w)*r);p(Math.cos(a-w*.35+tw*.25)*R*.78,Math.sin(a-w*.35+tw*.25)*R*.78);p(Math.cos(a+tw)*R*1.16,Math.sin(a+tw)*R*1.16);p(Math.cos(a+w*.4+tw*.1)*R*.62,Math.sin(a+w*.4+tw*.1)*R*.62)}lisse(c,T4[j])}
     for(let i=0;i<8;i++){const a=-Math.PI*(.06+.88*i/7),v=cl((u-.12)/.8);if(v<=0||v>=1)continue;const d=(70+34*(i%3))*B*(.6+.8*eo(v)),z=1-v;lambeau(c,Math.cos(a)*d,Math.sin(a)*d-26*v,7*z*B,44*z*B,Math.cos(a)*16,t*9+i)}}
-  return{lame,braise,lambeau,rugi,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
+  return{lame,braise,lambeau,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
 })();
 
 /* ===== COLFX : les aides de dessin que se partagent les trois phases (réaction, aplat, éclat d'impact, éclats, flammes, jet) =====

@@ -18,7 +18,7 @@ for(const dk of list){
   await pg.evaluate(()=>{const T=window.__lbTest.c3,W={easy:.67,normal:.33,hard:.2};let st='idle',since=0,last=null,until=0;
     window.__log=[];let hp0=null;window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt();for(const t of S.th)if((t.res==='miss'||t.res==='bad')&&!t.lg){t.lg=1;window.__log.push([t.sp,t.g,+(t.ti-t.st).toFixed(2),t.res,+(gt-t.ti).toFixed(2)])}if(hp0!=null&&S.hp<hp0)window.__log.push(['hp',+gt.toFixed(2),S.hp,(S.sps||[]).map(x=>x.nm+'@'+(gt-x.st).toFixed(2)).join(),S.th.filter(t=>!t.res||gt-(t.okT||t.mT||0)<.3).map(t=>t.g+(t.ti-t.st).toFixed(2)+(t.res||'')).join()]);hp0=S.hp;if(S.mode!=='play')return;const act=W[S.dk];
       const open=S.th.filter(t=>!t.res);
-      const start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:t.ti-(S.dk==='hard'?.32:.6);
+      const start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:(t.vtx?t.hs+.05:t.ti-(S.dk==='hard'?.32:.6));
       const nx=open.slice().sort((a,c)=>start(a)-start(c))[0];
       if(st==='tap'&&gt-since>.08){T.up();st='idle';return}
       if(st==='hold'&&gt>=until){T.up();st='idle';return}

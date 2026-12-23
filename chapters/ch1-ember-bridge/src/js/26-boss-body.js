@@ -805,8 +805,15 @@ const COLOSSE=(()=>{
     const ca=p.ca||0,ra=p.ra||0,rl=p.rl||0,feuK=p.feu||0,foy=p.foy||0,sf=(p.sou==null?1:p.sou)*Math.sin(t*2.2),pul=foy*(.7+.3*Math.sin(t*(p.pouls||2.2)-.6));
     const vx=MV.vx,tas=res('vtas',an*.35-vx*.0016,8,.28),ven=Math.max(-40,Math.min(40,res('vven',-vx*.12-(an+p.te)*18,9,.6))),cha=res('vcha',an*16+vx*.03,8,.22),cro=res('vcro',-an*.2-vx*.0022,6.5,.16);
     const far=ap(A,-70+(p.dF||0)/E,-215),near=ap(A,70+(p.dN||0)/E,-215);
-    c.save();
-    {const q=p.q,r0=ap(B,8,-128),l=res('vq',an,5,.5),k=(an-l)*60;queue(c,[r0,[q[0],q[1]],[q[2]+k*.5,q[3]],[q[4]+k,q[5]]],{t},p.vieQ==null?.7:p.vieQ)}
+    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
+    const br=(f,S,H,m)=>bras(c,S,H,f,ra,m);
+    const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121);chaine(c,[a,m1,m2,sl],11,.92)};
+    function boule_(){if(sil)return;const sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];
+      if(bo>0){const f=q=>[lp(sl[0],fa.W[0],bo),lp(sl[1],fa.W[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],Math.max(4,Math.round(Math.hypot(e[0]-h[0],e[1]-h[1])/14)),.92);b[0]=e[0];b[1]=e[1]}
+      else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],Math.max(1,Math.round(Math.hypot(b[0]-sl[0],b[1]-15-sl[1])/13)),.8);
+      if(p.bfeu&&bo>.5)p.bfeu(c,b[0],b[1]);c.save();c.translate(b[0],b[1]);boulet(c,bo>0&&p.bk?p.bt[0]*.012:cro*2-x*.05,lp(.8,p.bk||.8,bo));c.restore();p._b=b}
+    c.save();let fa=null;const loin=()=>{fa=br(1,far,p.H,main_(far,p.H,p.hg,p.ho,p.ha,1,p.hs,p.hak))};if(p.fDer){loin();if(p.bDer)boule_()}
+    {const q=p.q,r0=ap(B,8,-128),l=res('vq',an,5,.5),k=(an-l)*(p.qk==null?60:p.qk);queue(c,[r0,[q[0],q[1]],[q[2]+k*.5,q[3]],[q[4]+k,q[5]]],{t},p.vieQ==null?.7:p.vieQ)}
     /* la masse : rangée dans le dos (dosM), ou encore derrière lui pendant qu'il la tire (hamDer) */
     if(p.dosM&&!sil){const q=ap(A,94,-256);c.save();c.translate(q[0],q[1]);c.rotate(-62*D+an);c.translate(50,0);img(c,SP.ham);c.restore()}
     const masse_=()=>{if(sil)return;c.save();c.translate(p.ham.x,p.ham.y);c.rotate(p.ham.a);img(c,SP.ham);c.restore()};if(p.ham&&p.hamDer)masse_();
@@ -820,17 +827,15 @@ const COLOSSE=(()=>{
     c.save();app(A);halo(c,-24,-205,90,.3*foy);c.translate(0,-180);c.scale(1+.012*sf,1+.017*sf);c.translate(0,180);img(c,SP.poi);voile(c,SP.poiC,ca);voile(c,SP.poiR,ra);voile(c,SP.foy,.12+.88*Math.min(1,pul*1.25));c.restore();
     halo(c,...ap(A,-24,-200),44,.42*pul);
     /* mains : posées à plat, l'angle est celui du sol ; en l'air, elles prolongent l'avant-bras */
-    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
-    const br=(f,S,H,m)=>bras(c,S,H,f,ra,m);
-    const dev=p.nDev;let na=null;const proche=()=>{na=br(0,near,p.N,main_(near,p.N,p.ng,p.no,p.na,0,p.ns,p.nak))};if(!dev)proche();
+    const dev=p.nDev;let na=null;const proche=()=>{na=br(0,near,p.N,main_(near,p.N,p.ng,p.no,p.na,0,p.ns,p.nak))};if(p.nAv)band();if(!dev)proche();
     c.save();app(M.T);img(c,SP.corL);c.restore();
     const plq=(s,C,x,a)=>{c.save();app(A);c.translate(x,-215-1.6*sf);c.rotate(a||0);c.translate(-x,215);img(c,s);voile(c,C,s===SP.paulRB?0:Math.min(ra,ca));c.restore()};
     const plP=()=>plq(p.enclume?SP.paulRB:SP.paulR,SP.paulRC,70+(p.dN||0),p.pr);if(!dev)plP();
-    const fa=br(1,far,p.H,main_(far,p.H,p.hg,p.ho,p.ha,1,p.hs,p.hak));
-    if(p.ham&&!p.hamDer&&!sil){masse_();if(p.hg>.5)seg(c,SP.poi_[1],fa.W[0],fa.W[1],fa.an);if(p.ng>.5&&na)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an)}
+    if(!p.fDer)loin();
+    const tenu=()=>{masse_();if(p.hg>.5)seg(c,SP.poi_[1],fa.W[0],fa.W[1],fa.an);if(p.ng>.5&&na)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an)};if(p.ham&&!p.hamDer&&!p.hamAv&&!sil)tenu();
     plq(SP.paulL,SP.paulLC,-70+(p.dF||0),p.pl);
     /* bandoulière et boule : elles pendent droit, puis se posent sur les dalles */
-    if(!sil){const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];chaine(c,[a,m1,m2,sl],11,.92);if(bo>0){/* boule au poing : la chaîne pend de la main ; lâchée, elle revient à la hanche */const f=q=>[lp(sl[0],fa.W[0],bo),lp(sl[1],fa.W[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],Math.max(4,Math.round(Math.hypot(e[0]-h[0],e[1]-h[1])/14)),.92);b[0]=e[0];b[1]=e[1]}else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],Math.max(1,Math.round(Math.hypot(b[0]-sl[0],b[1]-15-sl[1])/13)),.8);c.save();c.translate(b[0],b[1]);boulet(c,cro*2-x*.05,.8);c.restore();p._b=b}
+    if(!p.nAv)band();if(!p.bDer||!p.fDer)boule_();
     /* tête ; le feu monte toujours vers le ciel, même quand elle se couche */
     c.save();app(M.T);const an2=an+p.te;halo(c,-34,-280,58,.42*feuK);
     if(!sil&&feuK>.03){c.save();c.translate(-45,-258);c.rotate(-an2*.9);c.translate(45,258);couronne(c,t*1.02,1,feuK,ven);c.restore()}
@@ -839,8 +844,10 @@ const COLOSSE=(()=>{
     c.save();c.translate(-18,-210);c.rotate(-j*.0085);c.translate(18,210+j*.55);img(c,SP.mac);c.restore();
     if(!sil){const ey=p.yeux||0,cs=p.clos||0;if(ey>.02){halo(c,-40,-237,20+24*ey,.7*ey);halo(c,-68,-237,14+18*ey,.6*ey);c.save();c.globalAlpha*=Math.min(1,ey);c.fillStyle='#fff7d4';c.fill(P(YG));c.fill(P(YP));c.restore()}
       if(cs>.01){c.save();c.beginPath();c.clip(P('M-81 -249L-60 -235L-53 -233L-22 -256L-23 -238L-43 -223L-56 -223L-79 -234Z'));c.fillStyle=tn(TP.n[2]);c.fillRect(-84,-258,64,2+35*cs);c.fillStyle='rgba(8,0,18,.45)';c.fill(P('M-84 -256L-60 -241L-53 -239L-20 -262V-250L-52 -227L-60 -229L-84 -243Z'));c.restore()}}
-    c.restore();if(dev){proche();plP()}   /* couché, le bras proche est devant tout le reste */
+    c.restore();if(dev){proche();plP()}if(p.ham&&p.hamAv&&!sil)tenu();   /* couché, le bras proche est devant tout le reste */
     c.restore();if(sil)return null;
     const T_=(x,y)=>ap(M.T,x,y);return{A:(x,y)=>ap(A,x,y),B:(x,y)=>ap(B,x,y),T:T_,coeur:ap(A,-20,-185),tete:T_(-45,-262),gueule:T_(-56,-200),loin:fa.W,proche:na.W,far,near,genF:p._g1,genN:p._g0,boule:p._b,ang:an,plaies:{flanc:ap(A,56,-174),bas:ap(A,52,-146),bras:[[fa.E,fa.W],[na.E,na.W]]}}}
-  return{vif,os,draw,prepare,eclats,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
+  /* la posture de ses blessures, pour le corps libre (27-gestes.js) */
+  const voute=o=>{accord();const n=cranDe(o);return n?posture(o,n):o};
+  return{vif,os,voute,draw,prepare,eclats,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
 })();
