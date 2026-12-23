@@ -44,3 +44,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 Égarés : `P1.casse`, `S.ble`, `cassees(t)` (`29-egares-bande.js`). Chef : `P2.ramure`, `ramureT` (`38-p2-render.js`) ; la phase III commence bois arraché (`brk:2`, `48-p3-fx.js`). Décision `docs/decisions/2026-12-22-blessures-rages.md`.
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+## 23 déc. 2026 · Mort du Cerf
+`FC` (`45-p3-corps.js`) : poses et corps, tout est fonction du temps depuis le contre. `FIN_` (`48-p3-fx.js`) : scène, caméra, Veilleur. Instants : `SP.p3b.ultc.f`. Piège : un sprite cuit par `BN.spr` est rendu à 0 quand la phase libère sa mémoire, vérifier sa largeur avant de le garder. Décision `docs/decisions/2026-12-23-c3-cerf-fin.md`.

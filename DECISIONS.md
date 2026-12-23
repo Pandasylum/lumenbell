@@ -147,3 +147,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Entrées de phase C1 (cadrage, bandes, nom en haut) et C3 (nom) ; interface masquée pendant les scènes · docs/decisions/2026-12-23-entrees-de-phase.md
 - 2026-12-23 · Chapitre VII, apparence de l'Umbryn : le Marionnettiste (géant sorti du puits, fente du front au ventre, œil en éclipse), secret de fin de jeu · docs/decisions/2026-12-23-umbryn-apparence.md
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
+- 2026-12-23 · Chapitre III, mort du Cerf : une seule scène animée sans coupe (13,2 s), la forêt le reprend, le villageois se relève · docs/decisions/2026-12-23-c3-cerf-fin.md
