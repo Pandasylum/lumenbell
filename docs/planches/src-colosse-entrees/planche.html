@@ -15,7 +15,7 @@ html,body{overflow:hidden!important}
 @media(max-height:480px){#pl .vues:not(.deux){max-width:none}#pl h1{display:none}#pl .bar{margin:3px 0}#pl button{min-height:34px;padding:4px 10px}#pl>div{padding:4px 8px}#pl .vues:not(.deux) canvas{width:auto;height:calc(100vh - 158px);margin:0 auto}#pl .li{height:34px;margin-top:2px}}
 </style>
 <div id="pl"><div>
-<div class="bar"><h1>Chapitre I · Les entrées du Colosse</h1><button data-p="1">Phase I · le pont</button></div>
+<div class="bar"><h1>Chapitre I · Les entrées du Colosse</h1><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button></div>
 <div class="vues" id="vu"><figure id="fa"><canvas></canvas><figcaption>Avant</figcaption></figure><figure id="fb"><canvas></canvas><figcaption>Après</figcaption></figure></div>
 <div class="li" id="li"></div>
 <div class="bar"><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mo" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span><button data-v="b">Après</button><button data-v="a">Avant</button><button data-v="ab">Côte à côte</button></div>
@@ -25,14 +25,15 @@ html,body{overflow:hidden!important}
 const E=x=>window.__ev(x),$=i=>document.getElementById(i),cv=E('cv');
 E("applyDiff('normal');RUN.on=false;LB.scene.joue=()=>true;hideMenu()");
 /* « avant » : la scène du jeu, rejouée pas à pas depuis son début (muette) ; « après » : la nouvelle scène, fonction du temps */
-const DEB={1:"R=null;Q=null;newGame();entre1();PFX.length=0"},
- NEUF={1:"R=null;Q=null;newGame();G.mode='won';G.p2=false"},SC={1:'ENT1'},DUR={1:[E('COL_V.entree.fin'),E('ENT1.duree')]};
+const DEB={1:"R=null;Q=null;newGame();entre1();PFX.length=0",2:"R=null;beginP2(false);PFX.length=0",3:"Q=null;beginP3(false);PFX.length=0"},
+ NEUF={1:"R=null;Q=null;newGame();G.mode='won';G.p2=false",2:"R=null;beginP2(true);Q.mode='play';Q.t=9;Q.boss.s='idle'",3:"Q=null;beginP3(true);R.mode='play'"},SC={1:'ENT1',2:'ENT2',3:'ENT3'},ET={1:'G',2:'Q',3:'R'},
+ DUR={1:[E('COL_V.entree.fin'),E('ENT1.duree')],2:[E('Q2_IN.fin'),E('ENT2.duree')],3:[E('P3_IN.fin'),E('ENT3.duree')]};
 let ph=1,sim=-1;const S={};
-const phase=n=>{ph=n;E(NEUF[n]);S.b=E(n===1?'G':'Q');sim=-1;t=0};
-const prend=(k)=>{window.__S=S[k];E(ph===1?'Q=null;G=window.__S':'Q=window.__S')};
+const phase=n=>{ph=n;E(NEUF[n]);S.b=E(ET[n]);sim=-1;t=0};
+const prend=(k)=>{window.__S=S[k];E({1:'Q=null;R=null;G=window.__S',2:'R=null;Q=window.__S',3:'Q=null;R=window.__S'}[ph])};
 const vrai=performance.now.bind(performance);
 /* l'horloge des éclats suit la scène, pour qu'un saut dans la barre montre la bonne image */
-const avant=t=>{performance.now=()=>1e6+sim*1000;t=Math.min(t,DUR[ph][0]);if(sim<0||t<sim-1e-6){E(DEB[ph]);S.a=E(ph===1?'G':'Q');sim=0}else prend('a');const n=Math.round((t-sim)*60);const f=E(ph===1?'()=>{step(1/60);rpStep();ctx.save();DYN.cam(G,1);ctx.restore()}':'()=>{if(!Q.ended)qStep(1/60);ctx.save();DYN.cam(Q,2);ctx.restore()}'),rd=E(ph===1?'render':'renderQ');for(let i=0;i<n;i++){f();sim+=1/60;if(n>3&&i>n-12&&i<n-1)rd()}E(ph===1?'render()':'renderQ()');performance.now=vrai};
+const avant=t=>{performance.now=()=>1e6+sim*1000;t=Math.min(t,DUR[ph][0]);if(sim<0||t<sim-1e-6){E(DEB[ph]);S.a=E(ET[ph]);sim=0}else prend('a');const n=Math.round((t-sim)*60);const f=E(ph===1?'()=>{step(1/60);rpStep();ctx.save();DYN.cam(G,1);ctx.restore()}':ph===2?'()=>{if(!Q.ended)qStep(1/60);ctx.save();DYN.cam(Q,2);ctx.restore()}':'()=>rStep(1/60)'),rd=E({1:'render',2:'renderQ',3:'renderR'}[ph]);for(let i=0;i<n;i++){f();sim+=1/60;if(n>3&&i>n-12&&i<n-1)rd()}E({1:'render()',2:'renderQ()',3:'renderR()'}[ph]);performance.now=vrai};
 const apres=t=>{prend('b');E(SC[ph]+'.render(ctx,'+Math.min(t,DUR[ph][1])+')')};
 /* [nom, début, fin, ce qu'on voit] */
 const G={1:{b:[
@@ -43,7 +44,26 @@ const G={1:{b:[
  ["Il prend son souffle",6,6.38,"Il ramène la chaîne, se redresse, referme les ailes."],
  ["Le rugissement",6.42,7.55,"Les ailes claquent, le feu monte, le souffle couche la cape du Veilleur et le fait reculer. Son nom s'affiche en haut."],
  ["En garde",7.6,8.5,"Il repose le pied, exactement dans sa pose de combat."]],
- a:[["La marche",0,4,"Scène actuelle du jeu : les jambes avancent, le reste du corps ne bouge presque pas."],["Le nom",4,6.2,"Scène actuelle du jeu : il ouvre la gueule, puis attend."]]}};
+ a:[["La marche",0,4,"Scène actuelle du jeu : les jambes avancent, le reste du corps ne bouge presque pas."],["Le nom",4,6.2,"Scène actuelle du jeu : il ouvre la gueule, puis attend."]]},
+2:{b:[
+ ["Le pont tombe avant lui",.2,.92,"Les morceaux du tablier qu'il a brisé pleuvent dans la lave."],
+ ["Il tombe sur le dos",.92,1.54,"Il arrive comme il a quitté le pont : ailes plaquées, bras et jambes au-dessus de lui. Un coup de reins le retourne."],
+ ["Les ailes claquent",1.56,2.05,"Elles s'ouvrent au ras de la lave, le freinage le plie en deux. La lave se creuse sous lui et jaillit de chaque côté."],
+ ["Deux battements",2.06,2.84,"Il remonte, retombe un peu, remonte encore. Ses jambes traînent."],
+ ["Le Veilleur se reçoit",2.86,3.42,"Il plie les genoux sur son bloc. Le Colosse le trouve des yeux."],
+ ["Le rugissement",3.44,4.89,"Il se ramasse, puis tout s'ouvre. La cape du Veilleur se couche. Le nom s'affiche en haut."],
+ ["En garde",4.92,5.85,"Il revient dans sa pose de combat, en vol."]],
+ a:[["La chute",.2,1.35,"Scène actuelle du jeu : il descend debout, d'un bloc."],["Le nom",1.35,3.9,"Scène actuelle du jeu : il flotte et attend."]]},
+3:{b:[
+ ["Devant la lune",.25,1.2,"Il a quitté la Fonderie par la cheminée : sa silhouette monte devant la lune, puis disparaît."],
+ ["L'ombre",1.24,1.76,"Plus rien dans le ciel. Le Veilleur lève sa lanterne, une ombre glisse sur la neige et noircit."],
+ ["Il s'écrase",1.78,2.3,"Genou et poing ensemble. Les dalles se fendent, la neige jaillit, les corbeaux s'envolent."],
+ ["La cloche répond",2.1,2.7,"Le choc la fait balancer, la neige du beffroi tombe, le Veilleur recule."],
+ ["Il relève la tête",2.72,3.1,"Son feu, étouffé par le choc, reprend. Ses yeux s'allument."],
+ ["Il se redresse",3.12,3.76,"Il pousse sur son poing, pose le pied, déplie le dos."],
+ ["Le rugissement",3.8,5.2,"Les ailes claquent, le souffle balaie la neige jusqu'au Veilleur. Le nom s'affiche en haut."],
+ ["En garde",5.24,6.1,"Il ramène son pied, dans sa pose de combat."]],
+ a:[["Il se pose",.3,1.3,"Scène actuelle du jeu : il descend debout, d'un bloc."],["Le nom",1.6,5,"Scène actuelle du jeu : il se tient droit et attend."]]}};
 let v='b',t=0,run=true,lent=1,der=0;const D=()=>Math.max(...[...v].map(k=>DUR[ph][k==='a'?0:1])),fs=n=>n.toFixed(1).replace('.',',')+' s';
 const C={a:$('fa').firstChild,b:$('fb').firstChild},X={a:C.a.getContext('2d'),b:C.b.getContext('2d')};for(const k in C){C[k].width=cv.width;C[k].height=cv.height}
 const peint=()=>{for(const k of ['a','b'])if(v.includes(k)){(k==='a'?avant:apres)(t);X[k].drawImage(cv,0,0,cv.width,cv.height)}};

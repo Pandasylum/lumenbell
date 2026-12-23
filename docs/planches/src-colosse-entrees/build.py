@@ -10,6 +10,7 @@ def sub(a,b):
 sub('LB.loop.add(frame);\n})();\n</script>',''.join(map(rd,('pont.js','fonderie.js','clocher.js')))+'window.__ev=x=>eval(x);\nLB.loop.add(frame);\n})();\n</script>')
 sub("A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}","A.X=120}")
 sub("ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?Math.min(X,(s.width-aw)/2*W/aw):0}","ar=null;E=A.E=120}")
+sub("return{\n render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=(court","return{gerbeL,gouttes,rides,\n render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=(court")
 pre="<script>window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup'])window.addEventListener(t,e=>{e.stopImmediatePropagation();if(window.__key)window.__key(e)},true);</script>"
 i=s.index('<head>')+6;s=s[:i]+pre+s[i:]
 if len(sys.argv)>3:
