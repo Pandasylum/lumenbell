@@ -100,7 +100,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const c2=f=>rd(path.join(CH.ch2.src,f)),r=c2('87-p3-form2-render.js'),of=(k,s)=>s.split('\n').filter(l=>l.includes("'"+k+"':[")||l.includes("'"+k+"':(")||l.startsWith("CSFX['"+k+"']")).join('\n');
   check('ch2',table(c2('04-sfx.js')),G('ch2-silent-bells'),[['phase1',of('2:in',r)+of('2:out',r)],['phase2',of('1:in',r)+of('1:out',r)],['phase3',of('3:in',r)+of('3:out',r)+of('3:p2',r)],['intro',c2('80-cine-intro.js').split('const PSFX=')[1].split(';')[0]],['outro',c2('88-cine-outro.js').split('const EFXL=')[1].split(';')[0]]]);
   const s3=rd(path.join(S3,'84-sfx.js')),cut=(a,b)=>s3.split(a)[1].split(b)[0],idle=k=>(s3.match(new RegExp(k+':\\[([^\\]]*)\\]'))[1].match(/'\w+'/g)||[]).join('],')+']',cue=cut('const CUE3={','\n  ]};');
-  check('ch3',table(s3),G('ch3-hollow-roots'),[['phase1',idle('p1')+cut('ENT1L=ENT1L||',';\n')],['phase2',cut('ENT2L=ENT2L||',';\n')+cut('const LAUNCH2={','};')+cut('const CTR2S={','};')+idle('p2')],['phase3',cut('const LAUNCH3={','};')+cut('const CTR3={','};')+idle('p3')+idle('p3b')+cut('ENT3L=ENT3L||',';\n')],['intro',cue.split('\n  outro:')[0]],['outro',cue.split('\n  outro:')[1]]]);
+  check('ch3',table(s3),G('ch3-hollow-roots'),[['phase1',idle('p1')+cut('ENT1L=ENT1L||',';\n')],['phase2',cut('ENT2L=ENT2L||',';\n')+cut('const LAUNCH2={','};')+cut('const CTR2S={','};')+idle('p2')],['phase3',cut('const LAUNCH3={','};')+cut('const CTR3={','};')+idle('p3')+idle('p3b')+cut('ENT3L=ENT3L||',';\n')+cut('const NAISL=','(SP.p3a.naiss)')],['intro',cue.split('\n  outro:')[0]],['outro',cue.split('\n  outro:')[1]]]);
  }
  const b=await launch();
  // 2. dist publies : contexte unique, musique du menu, suspension et reprise

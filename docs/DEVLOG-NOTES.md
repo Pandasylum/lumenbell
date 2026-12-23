@@ -467,3 +467,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C1 : le marteau du Colosse arrache une flamme à l'air, ses tornades sont de vraies langues de feu.
 - C1 : le contre de la rage court sous les dalles et crève le pont jusque sous le Colosse.
+- C3 : la souche ne s'ouvre plus en douceur. Quelque chose bat dedans, elle éclate, et le cerf s'en arrache d'un bond avant de se cabrer.
