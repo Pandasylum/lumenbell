@@ -442,3 +442,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2, la Voix Creuse lance ses sorts de ses mains et de son miroir ; chaque contre lui renvoie son propre sort et la touche autrement.
 - C2 : la fin du Cri et des Échos tourne autour du Veilleur avant l'impact.
 - C2 : elle entre en passant de miroir en miroir ; vaincue, elle cache son visage, pleure, tend la main, puis sa robe se vide dans l'eau.
+
+- C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
+- C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.

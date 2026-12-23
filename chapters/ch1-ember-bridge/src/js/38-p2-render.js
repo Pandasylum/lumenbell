@@ -276,7 +276,8 @@ function fdBossFx(P,X0,Y0,s,tt){
 /* il vole : jambes pendantes qui balancent un peu, plus nettement à l'entrée */
 function fdLegs(tt){const k=Q.mode==='intro'?1.6:1,w=Math.sin(tt*2.4);return {f:[-5-4*k*w,(16+6*w)*k,.05],n:[5+3*k*w,(14+6*Math.sin(tt*2.4+1))*k,-.04]}}
 function drawBoss2(){
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdPose(),b),s=FD_S;
+  GST.suit(Q,2);
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;
   QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
   const wa=wingAngle(),wo=Q.mode==='intro'?1:Q.wo;
@@ -287,11 +288,11 @@ function drawBoss2(){
   if(P.rot){const Cx=X0-20*s,Cy=Y0-185*s;ctx.translate(Cx,Cy);ctx.rotate(P.rot);ctx.translate(-Cx,-Cy)}
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,tt,P.rageF);ctx.restore()}
   ctx.translate(X0,Y0);ctx.scale(s,s);
-  const rig=COLOSSE.draw(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
+  const rig=GST.dessine(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
     plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,bl:Q.bl,tb:Q.time,poids:Q.poids=(Q.poids==null?1:Q.poids)*.88+(Q.mode==='play'&&!Q.atk&&!Q.cn?.12:0),sol:(QLAKE+4-Y0)/s,
     back:applyM=>{
       ctx.save();applyM();ctx.scale(.92/s,.92/s);   /* une paire d'ailes articulées */
-      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);COLOSSE.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
+      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);GST.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
       ctx.restore()},
     front:rig=>{
       const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */

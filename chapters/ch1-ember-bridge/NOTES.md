@@ -170,3 +170,10 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
 - Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
 - Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.
+
+## 23 décembre 2026 : gestes de combat
+- `27-gestes.js` (`GST`) : `suit` choisit la piste selon l'état (tables `PONT_`, `fonderie`, `tour`), `dessine` remplace `COLOSSE.draw` et lui rend la main quand aucun geste ne joue. Décision `docs/decisions/2026-12-23-c1-gestes-combat.md`.
+- Une piste comptée depuis son impact (temps négatifs) se construit avec `piste`, pas `P_` : `P_` pose une pose neutre à 0 et casse le coup.
+- Phase I : `JET_O` suit les plaies du corps pendant la rage, `repose` le remet en place.
+- États comparés à l'ancien dessin sur neuf séries : identiques. Temps par image sur serveur : médiane de -9 à +7 ms selon la série (mesure bruitée). Pas mesuré sur Redmi.
+- Les planches des gestes, des sorts et des entrées se rebâtissent sur le site d'avant ce lot : `corps.py` est maintenant dans `26-boss-body.js`.
