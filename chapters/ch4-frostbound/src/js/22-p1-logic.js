@@ -16,7 +16,7 @@ function camA(t){const F=S.f;let x=F.cam,d=t-gt;if(d<=0)return x;const m=F.m;
   for(const q of F.q)if(q.k==='mur'&&!q.res&&!q.saute&&q.th<t)x+=P1T.mur.bond[0]*es((t-q.th)/P1T.mur.bond[1]);
   return x}
 /* ---------- la file des Frères ---------- */
-const frere=u=>{const F=S.f,i=F.n++;return{i,v:i%3,s:[1,.96,1.03][i%3],dy:[0,-6,3][i%3],u,uT:u,vit:0,y:BY,c:[],passe:false,tc:null,yaw:0,relit:0}};
+const frere=u=>{const F=S.f,i=F.n++;return{i,v:i%3,s:[1,.96,1.03][i%3],dy:[0,-6,3][i%3],u,uT:u,vit:0,y:BY,c:[],passe:false,tc:null,bl:F.bl||0,tB:-99,jets:[],yaw:0,relit:0}};
 /* un combo : ses coups, le premier signe en 0 */
 function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
   for(const m of mots.replace('|','')){const q=Object.assign({dir:1,hold:0},MOTS[m]);if(q.dir<0&&!derriere)continue;
@@ -73,7 +73,7 @@ function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
 function ultime(){const F=S.f,T=P1T.ult,B=P1T.breche,b=F.file.shift(),t=gt+T.leve;crie(2);S.finalDone=true;S.rageNext=0;
   b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+2*B.w+VX+P1T.passe;b.yT=VY+4;b.role='ult';
   const camF=b.uT-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.seuil);F.END=camF+480+80/P1D.SA;
-  F.ult={b,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
+  F.ult={b,t0:gt,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
 function vagues(t){const F=S.f,U=F.ult;U.th=P1T.ult.vagues.map(x=>t+x);U.gaps=false;U.tc=null;
   const L=U.th.map((th,i)=>({k:'vague',i,g:i===1?'cote':'saut',th,t0:th-P1T.ult.vol,ch:camA(th),b:U.b,res:null,n:i}));U.q=(U.q||[]).filter(q=>gt-q.th<2).concat(L);F.q.push(...L);F.cur={b:U.b,L,ok:0,parf:0,rate:false,rage:3,fin:U.th[2]}}
 /* une déferlante l'emporte : il glisse loin en arrière, et tout recommence à la même distance */
@@ -84,8 +84,10 @@ function crie(n){son('colere');TF.rage();secoue(CHOC.rage);S.rageNext=0}
 function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultime();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1();else if(r)rage2();else solo()}
 const libre=()=>!S.f.chute&&!S.f.off.length&&!S.f.gaps.some(g=>!g.saute);   /* aucune brèche à franchir avant le prochain sort */
 function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=null;F.etat='pause';S.suite=gt+P1T.pause;
-  if(ok){if(!rage)F.rang++;contreA(b,gt+P1T.contre.vol,LB.hitDmg(1,LB.perfSeries(c.L.length,c.parf)),rage)}
+  if(ok){if(!rage)F.rang++;contreA(b,gt+P1T.contre.vol,LB.hitDmg(1,LB.perfSeries(c.L.length,c.parf)),rage);if(c.rage>1)marque(2,gt+P1T.contre.vol)}
   if(rage!==3)cede();range()}
+/* le contre d'une rage court d'un Frère à l'autre, du plus près au plus loin ; ceux qui arrivent ensuite portent déjà la marque (frere) */
+function marque(n,t){const F=S.f;F.bl=n;for(const b of F.br)if(b.bl<n){b.bl=n;b.tB=t+Math.min(.6,Math.abs(b.u-F.cam-VX-P1T.contre.avant)/1200);b.jets.push({e:n,t:b.tB,u:null,s:1})}}
 function contreA(b,t,n,rage){if(b)b.tc=t;S.f.frappe={t,n:LB.bossDmg(S.bossHp,seuils(),n),rage};son('riposte')}
 function frappeP1(){const F=S.f,k=F.frappe;F.frappe=null;LB.parfait.contre(k.n>=2);S.bossHp=Math.max(0,S.bossHp-k.n);son(S.bossHp?'lanterne':'impact');F.sec.push([gt,k.rage?7:2]);
   if(k.rage){LB.impact.stop();TF.coup(VX+230,VY-60,LB.motion.reduced())}
@@ -141,6 +143,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
     else if(C&&F.r2&&F.r2.D.includes(b)){b.u=lerp(C.u0,F.cam+P1T.r2.suit[C.k],es((gt-C.t0)/P1T.r2.form));b.yaw=Math.max(b.yaw,es((gt-C.t0)/.95));v=1}
     else{const d=b.uT-b.u,p=Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=Math.min(1,Math.abs(d)/20)}
       if(b.yT!=null){const y=b.yT-b.y;b.y+=Math.sign(y)*Math.min(Math.abs(y),18*dt)}}
+    for(const j of b.jets)if(j.u==null&&gt>=j.t){j.u=b.u;j.s=b.yaw>.5?-1:1}
     b.vit+=(v-b.vit)*Math.min(1,dt*6);
     {const N=P1T.genou,bas=b.tc!=null&&gt>b.tc+N.apres&&b.relit<.05&&v<.3;b.gen=cl((b.gen||0)+(bas?dt/N.duree:-dt/N.leve))}   /* battu, il tombe à genoux ; il se relève si sa lanterne se rallume ou s'il doit marcher */
     b.c=b.c.filter(q=>gt<q.th+(q.long||0)+7)}
@@ -174,7 +177,7 @@ function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   else if(F.etat==='rage1'){const R=F.r1,T=P1T.r1;if(fini&&gt>c.fin+T.fin){F.cur=null;
       if(c.rate){F.etat='pause';S.suite=gt+.5}
       else{R.lunge=gt;R.tc=gt+T.elan;R.part0=R.tc+T.ouvre;R.B.forEach((b,k)=>{b.tc=R.tc+k*.12;b.passe=true;b.bar.p0=R.part0;b.bar.z=R.camS+VX+T.x0[k];b.uT=b.bar.z});F.dernier=R.camS+VX+T.x0[2]-P1T.v*T.repart+60;
-        contreA(null,R.tc,LB.hitDmg(1,LB.perfSeries(c.L.length,c.parf)),1);allure(1,1.4,R.tc+T.repart);F.etat='pause';S.suite=R.tc+T.repart+.9}}}
+        marque(1,R.tc);contreA(null,R.tc,LB.hitDmg(1,LB.perfSeries(c.L.length,c.parf)),1);allure(1,1.4,R.tc+T.repart);F.etat='pause';S.suite=R.tc+T.repart+.9}}}
   else if(F.etat==='rage2'){const R=F.r2;for(const b of R.A)if(!b.passe&&b!==R.A[2]&&pres(b)&&b.serie.every(q=>q.res)){b.passe=true;if(b.serie.every(q=>q.res==='ok')){b.tc=gt+P1T.contre.vol;son('riposte')}}
     if(fini&&pres(c.b)&&gt>c.fin+.3){R.t1=gt+.4;R.D.forEach(b=>{b.uT=b.u;b.suit=null});R.fini=gt;passe(c.b,!c.rate,1)}}
   else if(F.etat==='ultime'){const U=F.ult,B=P1T.breche;
