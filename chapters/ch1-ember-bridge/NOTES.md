@@ -166,3 +166,7 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 
 ## 23 déc. 2026 · Blessures du Colosse
 `26-boss-body.js` : `CR[n]` cuit les pièces du cran n (elles héritent du cran d'avant), `BASE[PH].n` = cran déjà atteint en entrant ; `o.bl` + `o.tb` (horloge) donnent le cran et le choc, `o.poids` la part de posture voûtée. Nouvelle plaie : la peindre avec `PLC.breche`, qui note sa forme pour pouvoir l'éteindre. Demi-tour : `deuxCotes` peint la plaie de chaque côté, `SP.T.L` porte les membres passés de l'autre côté. Morceaux : `MC` (dessin) et `BLES.chute` (vol).
+## 23 décembre 2026 : intro et outro réanimées
+- `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
+- Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
+- Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.

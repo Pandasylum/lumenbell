@@ -433,5 +433,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
 - Chapitre I : à chaque rage, le Colosse casse pour de bon (épaule, flanc, corne, avant-bras, cuisse, ailes) ; les morceaux volent et restent au sol, et il garde ses plaies jusqu'à la statue.
 
+- Chapitre I, intro : la chaîne se tend, se fend et casse, le Colosse s'envole de la Fonderie et se hisse sur le pont ; le Veilleur fait sa ronde en ombre.
+- Chapitre I, outro : le fanal tient sous la bourrasque, les cloches des Flèches se balancent, une ombre passe sous l'eau et éteint le Phare.
 - C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
 - C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
