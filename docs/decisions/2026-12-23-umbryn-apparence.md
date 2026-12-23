@@ -19,7 +19,7 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 4. Seul face à lui : il lâche le Premier, l'éclipse se ferme, les autres yeux s'ouvrent, les tours s'éteignent, la lanterne du Veilleur vire au blanc.
 
 ## Phase finale : la forme finale
-L'Umbryn est validé par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), sur la planche `docs/planches/umbryn-plus.html` (mêmes sources). **La salle ne l'est pas** (1 h 29 : « pas encore tout à fait confirmé, juste l'umbryn »).
+L'Umbryn est validé par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), sur la planche `docs/planches/umbryn-plus.html` (mêmes sources). **La salle** : disposition validée à 1 h 39, puits sous la cloche ; son rendu reste à embellir (« de la profondeur, des détails, une vrai beauté au même niveau »).
 - La dernière chaîne casse, il sort entier du puits. L'éclipse devient son œil, dans une fente géante bordée de dents ; ses mains se referment de chaque côté.
 - Détails ajoutés à sa demande (1 h 28, « un peu de détails, léger ») : rides, pores, veines, maillons avalés par la chair, entailles des doigts, stries des griffes et des crocs. Validés à 1 h 36 (« parfait »).
 - Trois scènes, avec la barre des temps : la dernière chaîne (24 s), face à l'œil (18 s), les cloches répondent (14 s).
@@ -31,5 +31,5 @@ L'Éclipse (un soleil noir en œil) et le Serpent sans fin (enroulé autour de l
 - Le Premier de cette planche est provisoire : son dessin vient avec sa propre planche.
 - Sorts, rages, PV et cinématiques du Chapitre VII.
 - Fluidité : 14 à 39 ms par image sur un serveur sans carte graphique (1199 px), jamais mesurée sur le Redmi.
-- Forme finale : la salle (sommet en ruine, copie `sommet7.js`) n'est pas validée ; à raccorder quand elle le sera. 41 à 47 ms par image sur le même serveur, à alléger au codage.
+- Forme finale : la salle embellie se dessine sur la planche du sommet ; raccorder la copie `sommet7.js` et la ruine quand elle sera validée. 41 à 47 ms par image sur le même serveur, à alléger au codage.
 - `docs/LORE.md` n'est pas modifié : le puits et les chaînes rompues n'y figurent pas.
