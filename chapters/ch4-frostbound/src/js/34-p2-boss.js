@@ -1,6 +1,6 @@
 /* ---------- la Sentinelle (planche docs/planches/c4-p2-da.html, bouton Après) : une armure de Veilleur vide, soudée au sol par le gel ----------
-   SE4 : repère à ses pieds, tournée vers la gauche. Corps, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux bras sur pivots, l'épée tenue à deux mains).
-   Ses blessures sont dans 34-p2-blessures.js, sa fin dans 35-p2-fin.js. */
+   SE4 : repère à ses pieds, tournée vers la gauche. Jambes, buste, gel, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux jambes et deux bras sur pivots, l'épée tenue à deux mains).
+   Ses blessures sont dans 34-p2-blessures.js, ses gestes dans 34-p2-gestes.js, sa fin dans 35-p2-fin.js. */
 const SE4=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{S01,P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
 const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
@@ -19,7 +19,7 @@ const clous=(c,L,v)=>{for(const [x,y] of L){c.fillStyle=T('acier',.04);c.beginPa
 const fente=(c,P,w)=>{ligne(c,P,T('acier',.02),w||2);ligne(c,P.map(q=>[q[0]+.5,q[1]+(w||2)*.75]),T('acier',.78,.7),.9)};
 /* mailles : rangs d'anneaux */
 function mailles(c,p,b,v){c.fillStyle=T('acier',v-.12);c.fill(p);c.save();c.clip(p);for(let y=b[1],j=0;y<b[1]+b[3];y+=4.4,j++){const P=new Path2D();for(let x=b[0]+(j%2)*2.6;x<b[0]+b[2];x+=5.2){P.moveTo(x-2.4,y);P.arc(x,y,2.4,Math.PI,0,true)}c.strokeStyle=T('acier',v+.22-.1*(j/(b[3]/4.4)));c.lineWidth=1.2;c.stroke(P)}c.fillStyle=lg(c,b[0],0,b[0]+b[2],0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.6)']]);c.fillRect(...b);c.restore()}
-/* le corps, morceau par morceau : cuit d'un bloc pour le combat (corps), pièce par pièce pour sa fin (35-p2-fin.js) */
+/* le corps, morceau par morceau : jambes, buste, gel ; les mêmes pièces servent de son entrée à sa fin */
 const FAR={far:1};
 /* jambe arrière, puis jambe avant : cuissot à lames, genouillère à oreille, grève à arête, soleret articulé. [dessin, puis pour la pièce seule : largeur, hauteur, pivot dans l'image, pivot sur le corps (au signe près)] */
 const JAMBES={
@@ -52,16 +52,15 @@ const bustP2=c=>{const F=FAR;
   /* ceinture, gorgerin à trois lames */
   plaque(c,'M-55 -196L36 -196L38 -184L-57 -184Z',[-57,-196,95,12],.3,{r:'bois',n:2,w:2});poly(c,[[-34,-199],[-14,-199],[-14,-181],[-34,-181]],T('or',.16));poly(c,[[-32,-197],[-16,-197],[-16,-183],[-32,-183]],T('or',.56));poly(c,[[-28,-193],[-20,-193],[-20,-187],[-28,-187]],T('or',.12));
   plaque(c,'M-46 -270Q-10 -300 30 -278L27 -258Q-10 -276 -43 -254Z',[-46,-300,76,46],.52);fente(c,[[-45,-264],[-10,-284],[29,-269]],2);galon(c,[[-46,-271],[-26,-282],[-8,-287],[14,-284],[30,-278]],2.4);};
-const givreP2=(c,entier)=>{
+const givreP2=c=>{
   /* fentes de gel dans l'acier, givre qui remonte des jambes */
   for(const P of [[[-60,-240],[-50,-228],[-54,-218],[-44,-206]],[[24,-258],[18,-242],[26,-232],[16,-222]],[[-40,-78],[-34,-60],[-42,-44],[-36,-30]]]){LB.fx.brisure(c,P,1,2.4,'#0b1c3a',.4);LB.fx.brisure(c,P,1,1.3,'#c9f0f2',.4)}
   c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-150,0,0,[[0,'rgba(134,207,224,0)'],[1,'rgba(134,207,224,.3)']]);c.fillRect(-SB.ox,-150,SB.w,150);c.fillStyle=lg(c,-60,0,150,0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.34)']]);c.fillRect(-60,-SB.oy,SB.w,SB.h);c.restore();
-  glacons(c,-78,46,-119,24,71,7);glacons(c,-62,44,-159,12,73,9);if(entier)glacons(c,-88,-60,-74,16,75,5)};
+  glacons(c,-78,46,-119,24,71,7);glacons(c,-62,44,-159,12,73,9);};
 const gelP2=c=>{const C=cristal;
   /* le gel la soude au sol : cristaux montés sur les pieds, congère */
   for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,52,9,-.04],[-72,-.12,66,9,.02],[64,.2,60,10,-.1],[84,.42,48,9,-.04],[108,.66,34,8,.02],[-18,-.08,44,8,-.12],[2,.1,54,8,-.06],[-124,-.9,22,6,.06],[124,.95,24,6,.08],[-56,.16,40,7,.08],[46,-.1,40,7,.06]])C(c,x,2,a,l,w,v);
   neige(c,-150,140,5,20,81,-1);neige(c,-112,-34,0,12,83,-1);neige(c,26,104,1,11,85,-1);};
-const corps=()=>LB.cacheLayer(SB.w,SB.h,c=>{c.translate(SB.ox,SB.oy);P1D.chaine(c,[160,2],[42,-156],10,1);dosP2(c);for(const k in JAMBES)JAMBES[k][0](c);bustP2(c);givreP2(c,true);gelP2(c);P1D.chaine(c,[-150,2],[-62,-170],14,1);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)},{k:kB()});
 const PB={x:-135,xl:-16,y:-335,w:125,h:152};
 const epauliere=mir=>LB.cacheLayer(PB.w,PB.h,c=>{c.translate(mir?-PB.xl:-PB.x,-PB.y);if(mir){c.translate(-26,0);c.scale(-1,1)}c.translate(-70,-254);c.scale(.86,.86);c.translate(50,252);const o=mir?{far:1}:{},v=mir?.38:.6;
   plaque(c,'M-84 -218Q-56 -204 -22 -212L-24 -192Q-56 -182 -82 -198Z',[-84,-218,62,36],v-.06,o);galon(c,[[-82,-199],[-56,-185],[-25,-193]],2,mir?.36:.5);plaque(c,'M-88 -234Q-56 -218 -18 -226L-20 -207Q-56 -198 -86 -214Z',[-88,-234,70,36],v-.03,o);
@@ -104,34 +103,14 @@ const PO={rest:{H:[-20,-190],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:
   cmd:{H:[-52,-232],A:-1.95,c:-.04},recoil:{H:[-50,-206],A:1.9,c:.14},bowed:{H:[-20,-190],A:1.57,c:.24},wake:{H:[-20,-190],A:1.57,c:-.05},wrench:{H:[-30,-262],A:1.62,c:.02}};
 /* estoc vers une vitre : la pointe finit au cœur de la vitre */
 function versVitre(p){const b=[566,196],d=Math.hypot(b[0]-p[0],b[1]-p[1]),x=p[0]+(b[0]-p[0])/d*236,y=p[1]+(b[1]-p[1])/d*236,A=Math.atan2(p[1]-y,p[0]-x);return{e:{H:[x-SX,y-GY],A,c:-.08},w:{H:[x-SX+78,y-GY-12],A:A+.06,c:-.03}}}
-/* pose à l'instant t d'une suite de clés [instant, pose, courbe (1 douce, 2 sèche), sens] ; vit : l'armure respire, le heaume cherche */
-function pose(L,t,T0,vit){let i=1;while(i<L.length-1&&L[i][0]<t)i++;const k0=L[i-1],k1=L[i]||k0,P=p=>typeof p==='string'?PO[p]:p,a=P(k0[1]),b=P(k1[1]);let u=cl((t-k0[0])/Math.max(1e-6,k1[0]-k0[0]));u=k1[2]===2?u*u:ez(u);
-  return{H:[lp(a.H[0],b.H[0],u)+Math.sin(T0*.9)*1.4*vit,lp(a.H[1],b.H[1],u)+Math.sin(T0*1.3)*2*vit],A:lerpA(a.A,b.A,u,k1[3])+Math.sin(T0*.8)*.008*vit,c:lp(a.c,b.c,u)+Math.sin(T0*.6)*.018*vit}}
-/* les clés d'une scène : chaque coup arme puis frappe pile à son impact (b.t) ; de : la pose d'où l'on part */
-function cles(sc,de){const L=[[sc.d0||0,de||'rest']],add=(t,p,cv,dir)=>{if(t>L[L.length-1][0])L.push([t,p,cv,dir])},tient=t=>{const p=L[L.length-1];if(t>p[0])L.push([t,p[1]])};
-  if(sc.k==='entree')return L;   /* l'entrée a son dessin : ENT2 */
-  if(sc.k==='rage1')add((sc.d0||0)+1.2,'salute',1);else if(sc.b[0]&&sc.b[0].t-P2S[sc.b[0].k].arme>.8)add(.8,'rest',1);
-  for(const b of sc.b){const t=b.t,k=b.k,ar=t-P2S[k].arme;if(!P2S[k].arme||k==='retour')continue;
-    if(k==='estoc'){tient(ar);add(t-.22,'thW',1);add(t,'thE',2);add(t+.25,'thE')}
-    else if(k==='ras'){tient(ar);add(t-.2,'lowB',1);add(t,'low',2);add(t+.3,'low')}
-    else if(k==='leurre'){const p=b.v!=null?versVitre(P2D.PANES[b.v].c):{w:PO.lowB,e:PO.low};tient(ar);add(t-.22,p.w,1);add(t,p.e,2);add(t+.3,p.e)}
-    else if(k==='taille'&&b.long){const c0=t-b.long;tient(ar-b.long);add(c0-.32,'over',1);add(c0-.16,'over');add(c0,'pese',2,-1);add(t-.02,'pese2',1);add(t+.14,'cede',1);add(t+.55,'retombe',1);add(t+.7,'retombe')}
-    else if(k==='taille'){tient(ar);add(t-.32,'over',1);add(t-.16,'over');add(t,'slam',2,-1);add(t+.35,'slam')}
-    else if(k==='onde'){const s=t-P2T.onde;tient(s-.55);add(s-.18,'lift',1);add(s,'stab',2);add(t+.25,'stab')}
-    else if(k==='ombre'){tient(ar);add(t-.55,'aim',1);add(t+.15,'aim')}
-    else if(k==='renvoi'){tient(ar);add(t-.1,'aim',1);add(t+.2,'aim')}
-    else{tient(ar);add(t,'cmd',2);add(t+.3,'salute',1)}}
-  if(sc.th!=null){tient(sc.th);add(sc.th+.07,'recoil',2);add(sc.th+.9,'recoil');add(sc.th+1.7,'rest',1)}else{tient(L[L.length-1][0]+.2);add(L[L.length-1][0]+.8,'rest',1)}
-  return L}
 /* ---------- calques, cuits à la demande ---------- */
-const REC={corps,ep:()=>epauliere(false),epl:()=>epauliere(true),entier:casque,epee,pres:()=>bras(false),loin:()=>bras(true),ombre:()=>ombre('#061430',.6),givre:()=>ombre('#86cfe0',.6),nuit:()=>LB.cacheLayer(SIL.w,SIL.h,()=>{},{k:.7,jet:true})};
-/* les pièces de son entrée ; celles de sa fin, blessées, sont dans 34-p2-blessures.js */
 const BU=[-114,-354,228,328],BG=[-174,-70,360,88];   /* cadres du buste et du gel, au plus juste : x, y, largeur, hauteur */
 const cadree=(b,f)=>{const i=LB.cacheLayer(b[2],b[3],c=>{c.translate(-b[0],-b[1]);f(c)},{k:kB()});i.cadre=b;return i},calque=(c,k)=>c.drawImage(Q[k],...Q[k].cadre);
-const RECE={buste:()=>cadree(BU,c=>{dosP2(c);bustP2(c);givreP2(c)}),gel:()=>cadree(BG,c=>{gelP2(c);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)}),
-  jambes:()=>{const J={};for(const k in JAMBES){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);c.save();c.translate(x,y);f(c);c.restore()},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J}};
+const REC={ep:()=>epauliere(false),epl:()=>epauliere(true),entier:casque,epee,pres:()=>bras(false),loin:()=>bras(true),ombre:()=>ombre('#061430',.6),givre:()=>ombre('#86cfe0',.6),buste:()=>cadree(BU,c=>{dosP2(c);bustP2(c);givreP2(c)}),gel:()=>cadree(BG,c=>{gelP2(c);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)}),
+  jambes:()=>{const J={};for(const k in JAMBES){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);c.save();c.translate(x,y);f(c);c.restore()},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J},
+  nuit:()=>LB.cacheLayer(SIL.w,SIL.h,()=>{},{k:.7,jet:true})};
 let C={};const cuits=x=>x.getContext?[x]:Object.values(x);LB.mem.set('sentinelle',{uses:['p2'],free(){for(const k in C)cuits(C[k]).forEach(LB.mem.zero);C={}}});
-const Q={},range=o=>{for(const k in o)Object.defineProperty(Q,k,{get(){LB.mem.use('sentinelle');return C[k]||(C[k]=o[k]())}})};range(REC);range(RECE);
+const Q={},range=o=>{for(const k in o)Object.defineProperty(Q,k,{get(){LB.mem.use('sentinelle');return C[k]||(C[k]=o[k]())}})};range(REC);
 const jette=k=>{if(C[k]){cuits(C[k]).forEach(LB.mem.zero);delete C[k]}};   /* rend une pièce qu'on ne reverra plus */
 /* cuit la pièce suivante, une par image ; L : une liste de PL4, sinon tout ce qu'il faut pour la voir entière */
 function prepare(L){for(const k in L||REC)if(!C[k]){void Q[k];return true}return false}
@@ -141,17 +120,6 @@ const membre=(c,im,w,P,a)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.drawIm
 function plie(S,H,a,b){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy)||1,dd=Math.max(Math.abs(a-b)+4,Math.min(a+b-1,d)),M=[S[0]+dx/d*dd,S[1]+dy/d*dd],an=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(a*a+dd*dd-b*b)/(2*a*dd)))),e=s=>[S[0]+Math.cos(an+s*q)*a,S[1]+Math.sin(an+s*q)*a],p=e(1),r=e(-1);return{E:p[1]>r[1]?p:r,M}}
 function brasA(c,L,S,H){const {E,M}=plie(S,H,UA,FA),a1=Math.atan2(S[1]-E[1],S[0]-E[0]),a2=Math.atan2(M[1]-E[1],M[0]-E[0]);membre(c,L.upper,UA+28,S,Math.atan2(E[1]-S[1],E[0]-S[0]));membre(c,L.fore,FA+30,E,a2);let b=(a1+a2)/2;if(Math.abs(a1-a2)>Math.PI)b+=Math.PI;c.save();c.translate(E[0],E[1]);c.rotate(b+Math.PI);c.drawImage(L.cou,-30,-30,60,60);c.restore();return E}
 const autour=(c,P,a,f)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.translate(-P[0],-P[1]);f();c.restore()};
-/* st : la pose ; bl : blessures (PL4) ; froid : le souffle qui coule du heaume. Le buste blessé s'affaisse : PL4.P donne la place d'un point du harnois plié */
-function armure(c,st,bl,froid){PL4.plie(bl);const {A,H}=st,ca=Math.cos(A),sa=Math.sin(A),Hl=[H[0]-ca*PRISE,H[1]-sa*PRISE],sN=PL4.P(SHN),sF=PL4.P(SHF),n=PL4.nuque(),de=(P,Z,f)=>{c.save();c.translate(P[0]-Z[0],P[1]-Z[1]);f();c.restore()};c.save();c.translate(SX,GY);PL4.corps(c,bl);
-  const el=brasA(c,Q.loin,sF,Hl);de(sF,SHF,()=>autour(c,SHF,Math.max(-.35,Math.min(.2,(Math.atan2(el[1]-sF[1],el[0]-sF[0])-1.57)*.3)),()=>c.drawImage(Q.epl,PB.xl,PB.y,PB.w,PB.h)));
-  c.save();c.translate(n[0],n[1]);c.rotate(st.c+PL4.tete());PL4.tetiere(c,bl);c.restore();
-  if(bl>1)de(sN,SHN,()=>PL4.epaule(c));
-  const ep=brasA(c,PL4.proche(bl),sN,H);let ua=Math.atan2(ep[1]-sN[1],ep[0]-sN[0]);if(ua<0)ua+=TAU;if(bl<2)de(sN,SHN,()=>autour(c,SHN,Math.max(-.15,Math.min(.45,(ua-1.75)*.35)),()=>c.drawImage(Q.ep,PB.x,PB.y,PB.w,PB.h)));
-  /* l'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
-  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,A);poing(c,Q.pres,H,A);
-  if(bl>1)PL4.souffle(c);if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L)neige(c,H[0]+ca*k-18,H[0]+ca*k+18,3,9,7,-1)}
-  if(froid)for(let k=0;k<4;k++){const u=(gt*.28*(bl?1.6:1)+k/4)%1,g=c.globalAlpha;c.globalAlpha=g*.5*Math.sin(u*Math.PI);LB.fx.virgule(c,n[0]-32-u*26,n[1]-18+u*u*76,8+u*16,6+u*10,2+k,4.9+k,4,k%2?'#dff6f4':'#86cfe0');c.globalAlpha=g}
-  c.restore()}
 /* ---------- une pièce du harnois qui part et retombe
    [dessin (pivot en 0, 0), départ x, y, vitesse x, y, sol, angle de départ, angle posé, retard] ---------- */
 const vide=(c,x,y,rx,a0,a1)=>{c.fillStyle='#020817';c.beginPath();c.ellipse(x,y,rx,7,0,0,TAU);c.fill();c.strokeStyle=T('acier',.9,.7);c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,rx,7,0,a0,a1);c.stroke()};
@@ -163,7 +131,7 @@ const arrachee=(c,u)=>piece(c,ARRACHE,u);
 /* ---------- silhouettes : l'ombre qui se détache et rampe (encre, liseré de givre), l'armure fondue dans la nuit ---------- */
 const SIL={w:700,h:520,ox:350,oy:500};
 function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}
-const ombre=(col,k)=>LB.cacheLayer(SIL.w,SIL.h,x=>peint(x,PO.rest,0,col),{k,jet:true});
+const ombre=(col,k)=>LB.cacheLayer(SIL.w,SIL.h,x=>peint(x,REPOS,0,col),{k,jet:true});
 function nocturne(c,st,bl,a){const e=Q.nuit,x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.width,e.height);x.setTransform(e.width/SIL.w,0,0,e.width/SIL.w,0,0);peint(x,st,bl,'#050e26');const g=c.globalAlpha;c.globalAlpha=g*a;c.drawImage(e,SX-SIL.ox,GY-SIL.oy,SIL.w,SIL.h);c.globalAlpha=g}
 /* l'ombre rampe, tête vers le Veilleur, pieds en fx ; passé xc (le pied du vortex) elle est happée : son bord se déchire en pointe */
 function rampe(c,fx,al,xc){if(al<=0)return;const kx=.6,ky=.2,fy=GY+4,g=c.globalAlpha;c.save();if(xc!=null){const P=[[xc-4,fy]];for(let i=1;i<=6;i++)P.push([xc+i*26-(i%2?7:0),fy-3-i*i*1.7-(i%2?3:0)]);P.push([xc+1200,GY-90],[xc+1200,GY+110]);for(let i=6;i>0;i--)P.push([xc+i*26-(i%2?0:8),fy+3+i*i*1.7+(i%2?0:3)]);c.clip(PP(P))}

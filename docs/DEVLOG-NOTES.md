@@ -472,3 +472,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C1 : le Colosse arrive en traînant sa boule, la fait tourner et fend le pont avant de rugir.
 - C1 : à la Fonderie il tombe sur le dos et se rattrape au ras de la lave ; au Clocher il passe devant la lune puis s'écrase, et la cloche répond.
+- C4 : la Sentinelle frappe et encaisse de tout son corps, les pieds pris dans la glace ; chaque contre la touche à sa façon, du trait de feu qui la traverse à l'ombre qu'elle reprend en boule de feu.
