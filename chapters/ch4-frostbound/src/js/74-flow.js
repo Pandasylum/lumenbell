@@ -1,6 +1,6 @@
 /* ---------- déroulé : menu, intro, entrée de phase, combat, carte de fin, outro ---------- */
 let carte=null;   /* carte en cours, reprise au retour du menu */
-const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()},vu=k=>LB.store.get(LB.key(k),'0')==='1';
+const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()};
 const nomBoss=()=>S.g3&&S.g3.part>1&&!S.g3.fin?TXT[3].boss2():TXT[S.ph].boss();   /* en phase III, le nom change avec la partie ; la fin rend le sien au Scribe */
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}

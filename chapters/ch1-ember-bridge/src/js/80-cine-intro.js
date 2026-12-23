@@ -139,7 +139,7 @@ const A5={sort:3.4,titre:4.4};
      Mêmes textes, durées et instants forts qu'avant : la bande-son est un seul fichier. Corps : COLOSSE.vif et piste (27-fins-kit.js). Repère du Colosse : pieds au repos, dalles à 0. */
   /* calques de l'ombre du Colosse, créés à la demande */
   let OL=null,OS=null,OR=null;
-const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d)=>t>=a&&t<a+d?1-(t-a)/d:0,EC=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
+const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d)=>t>=a&&t<a+d?1-(t-a)/d:0;
  const secoue=(c,t,s)=>{if(!reduce&&s>0)c.translate(sin(t*83)*s*.6,cos(t*71)*s)};
  /* grains de poussière et gravats qui sautent quand le sol tremble ; L : [instant, force] */
  function sautille(c,L,t,x0,x1,y,n,sd){const r=rnd(sd);for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),dy=r()*26,q=1.3+r()*2.4,o=.5+r(),a0=r()*3,k=r()>.5;let h=0,a=a0;for(const [t0,f] of L){const u=t-t0-.05*r();if(u<0||u>.6)continue;const v=(66*u*o-300*u*u)*f;if(v>h)h=v;a+=u*9*o}
@@ -215,8 +215,7 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   /* la chaîne lâche : il part en arrière, se redresse de toute sa taille, se ramasse, puis un coup d'ailes l'emporte vers la brèche, tout en haut */
   [A4.casse+.13,{hx:18,hy:20,b:.1,v:.1,a:.16,te:-.3,ja:20,H:[-176,-150],hs:-1,N:[176,-150],wL:.1,wR:.1,F:[-66,-35.5,0],P:[84,-25,0]},'o'],[1.8,{hx:0,hy:-4,b:-.03,v:-.04,a:-.05,te:-.1,ja:16,H:[-190,-120],N:[190,-118],wL:-.62,wR:-.58,pL:.05,pR:.05,feu:1.5,foy:1.1}],[1.97,{hy:44,b:-.12,v:-.1,a:-.12,te:.24,ja:4,H:[-170,-120],N:[172,-118],wL:-.95,wR:-.9,ry:0}],[2.0,{ry:0}],[2.13,{hy:-6,b:-.02,v:-.02,a:0,te:.34,wL:.62,wR:.6,pL:.5,pR:.5,H:[-150,-70],N:[150,-64],F:[-50,-10,-.6],P:[62,-4,-.6],feu:1.6}],[2.55,{ry:-520,wL:.3,wR:.3},'i']]);
  /* maillons le long d'une courbe ; mou : flèche ; v : vibration */
- function chaineM(c,A,B,mou,v,t,k,n0,n1){const s=K4(),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),pas=88*k,N=Math.max(1,Math.round(l/pas)),nx=-dy/l,ny=dx/l,P=u=>{const w=mou*4*u*(1-u)+v*sin(u*PI)*sin(t*70+u*9);return[A[0]+dx*u+nx*w*.2,A[1]+dy*u+Math.abs(w)*.98*Math.sign(w||1)+ny*0]};
-  for(const f of [0,1])for(let i=n0||0;i<(n1==null?N:Math.min(N,n1));i++){if(i%2!==f)continue;const a=P(i/N),b=P((i+1)/N);tireM(c,f?s.m1:s.m0,(a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[1]-a[1],b[0]-a[0]),k*(f?1.02:1.04))}return N}
+ 
  function forge(c){CK.put(c,'gouf',[XA,-40,XB,580],c=>{gouffre(c);c.fillStyle='rgba(28,10,42,.5)';c.fillRect(XA,-40,XB-XA,620);c.fillStyle=lg(c,0,140,0,580,[[0,'rgba(210,84,60,0)'],[1,'rgba(244,116,62,.6)']]);c.fillRect(XA,140,XB-XA,440);
    const ro=(p_,sd,g)=>{c.save();const q=tr(p_);c.clip(q);CK.falaise(c,q,[g?XA:700,-40,460,630],sd,g?1:-1,['#24163a','#3a1a30','#2a1a40','#1f1234','rgba(196,88,66,.5)','rgba(150,130,190,.4)','rgba(255,170,130,.06)']);c.restore();ligne(c,p_.slice(1,-2),'rgba(255,146,96,.75)',2.4)};
    ro([[XA,-40],[118,-40],[92,60],[122,150],[64,250],[96,340],[40,450],[76,580],[XA,580]],31,1);ro([[XB,-40],[852,-40],[884,70],[846,160],[902,260],[868,350],[926,460],[890,580],[XB,580]],37,0)})}
@@ -242,7 +241,7 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   /* la poussière tombe de la voûte à chaque secousse */
   if(!reduce)[T4.un+.05,...T4.fend,A4.casse].forEach((t0,j)=>{const r=rnd(61+j);for(let i=0;i<16;i++){const u=lt-t0-r()*.16,x=120+r()*720,v=120+r()*220,g=1.2+r()*3.4;if(u<=0||u>1)continue;c.fillStyle=i%3?'rgba(206,150,140,'+.7*(1-u)+')':'#2c1a34';c.beginPath();c.ellipse(x,-20+v*u+560*u*u,g*.8,g*(1.2+u*2),0,0,TAU);c.fill()}});
   /* la chaîne : molle, elle zigzague ; tendue, elle est droite, vibre et s'allonge */
-  const ux=cos(DIR4),uy=sin(DIR4),W=3,pas=88*KM,al=.05*mont,mou=1-f,lache=[];
+  const ux=cos(DIR4),uy=sin(DIR4),W=3,pas=88*KM,al=.05*mont,mou=1-f;
   const pose=(i)=>{const e=i>W?1:0,tr_=i===W?.5:0,d=pas*i*(1-.045*mou)+(e+tr_)*pas*al*1.6,vb=reduce||br?0:(f*1.6+trem*3.4*(souf?.2:1))*sin(t*92+i*2.1)*(i%2?1:-1)+choc(lt,T4.un+.05,.3)*7*sin(lt*60+i),z=mou*(i%2?1:-1)*5;return[AX4[0]+ux*d-uy*(vb+z),AX4[1]+uy*d+ux*(vb+z),DIR4+mou*(i%2?.11:-.11)]};
   const N=9,etat=[];for(let i=0;i<N;i++){let [x,y,a]=pose(i);
    if(br){const u=b;if(i<=W){const fo=(i+1)/(W+1),w=(.5*sin(cl(u/.26)*PI)*1.2+.2*sin(u*10)*Math.exp(-u*2.4))*fo,h=-64*fo*sin(cl(u/.34)*PI)*(1-.3*fo);const ec=.34*Math.max(0,sin(cl((lt-2.05)/.6)*PI));x-=170*w*fo+170*ec*fo;y+=h-40*ec*fo;a+=w*.9+ec}else{const v=u*(1.1+.12*(i-W));x+=70*v+(i%2?14:-10)*v;y+=70*v+1250*v*v;a+=v*(i%2?2.2:-1.7)}}etat[i]=[x,y,a]}
@@ -283,7 +282,7 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   c.save();c.translate(x+tr_,y+16);c.scale(s,s);c.lineJoin='round';for(const [dx,dy] of [[-2.4,-1.8],[2.4,-1.1]]){c.save();c.translate(dx,dy);c.fillStyle='#d4682f';F.forEach(p=>c.fill(p));c.fill(T_);c.restore()}
   c.fillStyle='rgba(6,3,14,.5)';for(const [u,l] of D_){c.beginPath();c.ellipse(u+(u>0?4:-2),l*k*.95+2,8,4,0,0,TAU);c.fill()}c.fillStyle='#07030c';c.fill(P);c.fill(T_);F.forEach(p=>{c.fill(p);c.lineWidth=1.3;c.strokeStyle='rgba(186,84,44,.5)';c.stroke(p)});
   /* phalanges : un trait de braise aux jointures */
-  c.strokeStyle='rgba(230,110,50,.55)';c.lineWidth=1.6;for(const [u,l,w] of D_){c.beginPath();c.moveTo(u-w*.7,-14);c.quadraticCurveTo(u,-18,u+w*.7,-14);c.stroke()}c.restore()}
+  c.strokeStyle='rgba(230,110,50,.55)';c.lineWidth=1.6;for(const [u,,w] of D_){c.beginPath();c.moveTo(u-w*.7,-14);c.quadraticCurveTo(u,-18,u+w*.7,-14);c.stroke()}c.restore()}
  function monteCol(c,t,lt){DUST();const sec=reduce?0:choc(lt,A4.g1,.35)*7+choc(lt,A4.g2,.35)*9+choc(lt,I,.8)*20+choc(lt,I+.13,.3)*8+(lt<A4.g1?2.5*cl((lt-A4.pont)/1):0)+(lt>A4.cri&&lt<8.7?3.4:0),k=CAM4(lt);
   c.save();secoue(c,t,sec);cam(c,k.z,k.x,k.y);const devant=lt>A4.bond+.2,chaud=ez((lt-A4.pont)/3),wx=PX+G4(lt).dx,p=pose4(lt,t);p.dos=DEF.ailes(C4B,lt,{x:34,y:-238,k:.86});
   const d=()=>ombreVif(c,CX+p.rx*CS_,DECK+p.ry*CS_,CS_,p,t,{veines:lt>A4.cri&&lt<8.9?ez((lt-A4.cri)/.12)*(1-ez((lt-8.4)/.5)):0,yeux:p.yeux*ez((lt-A4.pont-.8)/.4)*(.35+.65*ez((lt-4.95)/.2))});

@@ -6,7 +6,7 @@ const feuS=(q,ink,j)=>{const id=q+'|'+(ink?1:0)+'|'+j;return FEU[id]||(FEU[id]=L
   else{p(c,[[-8,-5],[7,-5.4],[8.4,3],[3,5.6],[-8,4.8]],T(.04));p(c,[[3,5.6],[2.4,2.4],[8.4,3]],T(.44));p(c,[[-8,-5],[-2,-5.2],[-4,4.9],[-8,4.8]],T(-.14));p(c,[[-8,-5],[7,-5.4],[7.1,-4.2],[-8,-3.8]],T(.36))}
   if(ink){c.fillStyle=typeof q==='string'?'rgba(120,60,20,.6)':'rgba(14,32,66,.6)';for(let i=0;i<3;i++)c.fillRect(-5.4,-2.6+i*2.3,7+((i*5)%4),.9)}},{k:Math.min(LB.dpr*1.4,2.6)}))};
 const leaf=(c,x,y,a,s,col,ink)=>{if(s<=0)return;const q=tonF(col);c.save();c.translate(x,y);c.rotate(a);c.drawImage(feuS(q,ink,(x*7+y|0)&1&&s<1.3?1:0),-12*s,-10*s,24*s,20*s);c.restore()};
-const V4=(()=>{const {E,R,T,cristal,neige,glacons,rangs,ligne,brise,poly,B,css,ramp,voile,lisse,forme,lg}=K4,V=LB.vol,X0=-E,WW=960+2*E,kM=m=>Math.min(LB.dpr,m||1.5);const L=[LM.x,LM.y];
+const V4=(()=>{const {E,R,T,neige,glacons,rangs,ligne,brise,poly,B,css,ramp,voile,forme,lg}=K4,V=LB.vol,X0=-E,WW=960+2*E,kM=m=>Math.min(LB.dpr,m||1.5);const L=[LM.x,LM.y];
 /* vague de pages : un dos de feuillets couchés, serrés comme des écailles, crête accrochée par la lune ; l, m, s : tons */
 const MER=[[.62,.3,1.0],[.44,.34,.95],[.24,.36,.86],[.09,.34,.8]];
 function mer(j){const [v,dv,cr]=MER[j],w=720;return LB.cacheLayer(w,110,c=>{const r=rn(70+j*9),K=x=>28+Math.sin(x/w*TAU*3+j)*7+Math.sin(x/w*TAU*7+j*2)*4,top=[];for(let i=0;i<=48;i++)top.push([i*w/48,K(i*w/48)]);const p=forme([[0,110],...top,[w,110]]);c.fillStyle=T('papier',v*.7);c.fill(p);c.save();c.clip(p);

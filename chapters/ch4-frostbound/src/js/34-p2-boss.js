@@ -1,7 +1,7 @@
 /* ---------- la Sentinelle (planche docs/planches/c4-p2-da.html, bouton Après) : une armure de Veilleur vide, soudée au sol par le gel ----------
    SE4 : repère à ses pieds, tournée vers la gauche. Jambes, buste, gel, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux jambes et deux bras sur pivots, l'épée tenue à deux mains).
    Ses blessures sont dans 34-p2-blessures.js, ses gestes dans 34-p2-gestes.js, sa fin dans 35-p2-fin.js. */
-const SE4=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{S01,P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
+const SE4=(()=>{const {T,TAU,cl,lp,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
 const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
 const HELM=P2('M30 6Q24 -6 29 -24Q32 -54 6 -68Q-18 -76 -30 -60Q-34 -54 -37 -47L-31 -42Q-38 -32 -40 -22Q-38 -6 -30 5Q-20 -1 -10 -2Q8 -4 30 6Z');

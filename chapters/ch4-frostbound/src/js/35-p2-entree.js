@@ -20,7 +20,7 @@ return{
   if(t<E.marche)return{...v,pose:'walk',x:lerp(E.x,VX,t/E.marche),o:{}};const g=t>5.62&&t<6.5,r=es(S1(t,7.25,.45))*(1-es(S1(t,8.45,.3)));
   return{x:VX,pose:g?'block':t>7.25&&t<8.75?'raise':'idle',k:g?1:r||1,bloc:-1,dome:0,o:{...o,dx:-am(t,5.62,8,8,3)-9*es(S1(t,8.7,.18))*(1-es(S1(t,10.4,.6)))}}},
  ombre(c,t){SO4.ombreLame(c,S1(t,8.55,.22),1-S1(t,10,.35))},
- dessine(c,t,T){const S=etat(t),J=Q.jambes,hn=S.R([-44,-158]),hl=S.R([22,-158]),dans=f=>{c.save();c.translate(PEL[0]+S.X,PEL[1]+S.Y);c.rotate(S.r);c.translate(-PEL[0],-PEL[1]);f();c.restore()};
+ dessine(c,t,T){const S=etat(t),hn=S.R([-44,-158]),hl=S.R([22,-158]),dans=f=>{c.save();c.translate(PEL[0]+S.X,PEL[1]+S.Y);c.rotate(S.r);c.translate(-PEL[0],-PEL[1]);f();c.restore()};
   c.save();c.translate(SX+S.X*.8,GY);c.transform(1,0,-S.r*.9,1,0,0);c.translate(-SX,-GY);cape(c,T+S.r*14);c.restore();
   c.save();c.translate(SX,GY);const dj=(a,co,n)=>{const d=t-5.6,v=d>0&&d<1.6?5*Math.sin(d*34)*Math.exp(-d*3.4):0;P1D.chaine(c,a,[co[0],co[1]+v],n-(t>5.4&&t<8.2?4*S1(t,5.4,.2):0),1)};dj([160,2],S.R([42,-156]),10);
   FIN2.cuisse(c,hl,[25,-14],'l');FIN2.cuisse(c,hn,[-42,-14],'n');

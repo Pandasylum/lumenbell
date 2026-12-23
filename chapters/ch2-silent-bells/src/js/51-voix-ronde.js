@@ -10,7 +10,7 @@ const RONDE=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H}=CK;
   const tourne=(th,t)=>{const u=t-th.tl;return T.tour*u+T.vite*Math.max(0,u)**2};
   const rayon=(th,t)=>{const c=c1(t,th.tl,th.ti),d=c1(c,T.dard,1);return lp(lp(T.R[0],T.R[1],sm(c1(c,0,T.dard))),T.R[2],d*d)};
   /* l'éclat i de la couronne C à l'instant t. Deux files : l'une entre par la droite, l'autre passe au loin, derrière lui, et entre par la gauche. Aucune ne le traverse */
-  function place(th,C,i,t,dh){const F=th.tl-th.t0,m=C.n/2,g=i<m?0:1,k=(i%m)/m,W=T.tour,a0=g?C.dir*Math.PI:0,te=th.tl-(1-k)*Math.PI/W*.98-.02*F,rang=C.dir*(Math.PI/m)*(m-(i%m));
+  function place(th,C,i,t,dh){const m=C.n/2,g=i<m?0:1,k=(i%m)/m,W=T.tour,a0=g?C.dir*Math.PI:0,rang=C.dir*(Math.PI/m)*(m-(i%m));
     /* dans la ronde, les places sont égales : l'éclat entre quand son tour arrive */
     const a=a0+rang+C.dir*(tourne(th,t)-.001),ai=a0,h=(T.h[(i+g)%4]+C.h*(i%2?1:-1)+(dh||0)),ent=th.tl-Math.abs(rang)/W;
     if(t>=ent){const o=orb(a,rayon(th,t)*C.R+(dh?Math.abs(dh)*.35:0),h*lp(1,.86,c1(t,th.tl,th.ti))+4*sin(t*3+i*1.9));o[4]=1;return o}

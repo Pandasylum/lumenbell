@@ -50,7 +50,7 @@ A.pousse=(ov,t)=>{let m=0;for(const th of S.th){if(th.k!=='vill'&&th.k!=='hid'||
 /* la terre que les pieds raclent */
 A.terre=(c,u)=>{const K=c.kind,v=u-KI;if(v<=0||v>.9||!touche[K]||K==='bell')return;for(const i of c.srcs||[]){const Q=SL[i];eclats(X,Q.x+24*Q.s,Q.y+2,v,9,['#1a120b','#2a1f13','#46513c'],150,i*7+5,Q.y+8)}};
 /* ---- le chef sur sa masse : la claque, la pluie, les liens, la boule ---- */
-A.chef=(P,k,v,D)=>{const lp=D.lp,PO=D.PO,Z=(o,q)=>lp(P,Object.assign({},P,o),q),e=(a,h,d)=>env(v,a,h,d);
+A.chef=(P,k,v,D)=>{const lp=D.lp,PO=D.PO,e=(a,h,d)=>env(v,a,h,d);
   const PLI={hip:[6,-112],lean:.52,kN:[-52,-52],fN:[-40,0],eN:[-96,-58],hN:[-104,-2],eF:[34,-46],hF:[10,20],hd:.3,jaw:.5,eyes:.25,cape:.4,sa:-1.72,pl:1},BRAS={hip:[4,-128],lean:.3,eN:[-88,-128],hN:[-40,-176],eF:[46,-128],hF:[4,-186],hd:.12,jaw:.6,eyes:.3,pl:0,sa:-1.2};
   if(k==='fouet'){P=lp(P,Object.assign({},D.IDLE,{hip:[8,-146],lean:-.06,eF:[-6,-140],hF:[-74,-168],hd:-.2,jaw:.6}),bos(v+.34,.28,.08));P=lp(P,Object.assign({},PO.stagger,{hd:-.95,lean:-.34,hip:[26,-150]}),e(.05,.24,.55));P=lp(P,PLI,env(v-.3,.24,.5,1.25)*.62);P.hd+=.22*Math.sin(v*24)*Math.exp(-v*4)*(v>0?1:0)}
   else if(k==='pluie'){P=lp(P,BRAS,bos(v+.3,.3,.1)+0);P=lp(P,BRAS,e(.05,.62,1.0)*.95);P=lp(P,PLI,env(v-.55,.2,.35,.78)*.7);const h=e(.05,.6,.8);P.hip=[P.hip[0]+Math.sin(v*31)*3*h,P.hip[1]+Math.abs(Math.sin(v*17))*7*h];P.hd+=.1*Math.sin(v*27)*h}
@@ -74,7 +74,7 @@ A.foudre1=(ov,u)=>{const HR=P1.riposte.hitRage,L0=SL[LD];for(const i of IDS){con
   o.raise=.62*p+.95*e;o.reach=.1*p+.3*b;o.nod=-.3*p-.5*e+.42*b-.1*r;o.bow=.1*p-.34*e+.44*b;o.crouch=9*p-10*e+36*b;o.tw=-.35*p+Math.sin(v*46+i*2.1)*.24*e+.2*s*b;o.hx=-7*p+Math.sin(v*71+i)*5*e+12*s*k-5*b;
   o.ouv=.7*p+e;o.lev=9*k+6*r;o.levF=9*k;o.pas=-10*b;o.pasF=14*b;o.rac=.2*e+.05*b;addO(ov,i,yeux(o,v))}};
 /* le chef : la poigne des racines d'ambre le secoue, il tire pour se libérer, la foudre le jette en arrière, la branche l'assomme, il s'affaisse puis se hisse sur son bâton */
-A.foudre2=(P,bd,B,W_,D)=>{const lp=D.lp,PO=D.PO,Z=(o,q)=>lp(P,Object.assign({},P,o),q),h=bd-B.hit,b0=Math.min(...B.bind),
+A.foudre2=(P,bd,B,W_,D)=>{const lp=D.lp,PO=D.PO,h=bd-B.hit,b0=Math.min(...B.bind),
     TIRE={hip:[16,-150],lean:-.12,eN:[-84,-92],hN:[-58,-150],eF:[74,-92],hF:[94,-132],hd:-.18,jaw:.8,cape:.6,sa:-1.2,pl:0},
     CASSE={hip:[10,-104],lean:.6,kN:[-52,-50],fN:[-42,0],eN:[-98,-56],hN:[-108,-4],eF:[30,-44],hF:[6,22],hd:.42,jaw:.5,cape:.4,sa:-1.72,pl:1};
   let t=0;B.bind.forEach((x,i)=>{t+=(i%2?1:-1)*env(bd-x,.05,.08,.3)});const g=sm(w(bd,b0,b0+.25))*(1-w(h,-.02,.03));
@@ -116,7 +116,7 @@ function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
     else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
     /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
     else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
-  const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser,L0=feetOf(LD);
+  const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser;
     const srcOf=k=>{const o=ser.th.filter(x=>x.k===k&&x.res==='ok');return o.length?o[o.length-1].src:LD};
     if(['bell','shards','ray','wave','petals'].includes(c.kind)){const k=c.kind,Z=k==='bell'?[srcOf('ecorce')]:k==='ray'?[(ser.th.filter(x=>(x.k==='liane'||x.k==='lianeB')&&x.res==='ok').pop()||{src:LD}).src]:k==='shards'?[...new Set(ser.th.filter(x=>(x.k==='thorn'||x.k==='back')&&x.res==='ok').map(x=>x.src))]:[LD];c.srcs=Z.length?Z:[LD];CTN.p1(ov,c,u,c.srcs)}
     else if(c.kind==='bell')addO(ov,srcOf('ecorce'),hurtO(u-KI));

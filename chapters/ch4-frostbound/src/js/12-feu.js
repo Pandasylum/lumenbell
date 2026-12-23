@@ -1,7 +1,7 @@
 /* ---------- FEU4 : la matière des sorts et des contres du chapitre IV ----------
    Un seul feu et un seul froid, peints comme le reste du chapitre : des masses à bords roulés, en quatre tons mats, qui se déplacent, se défont et laissent une trace.
    Rien n'est tiré au hasard pendant l'image (tout sort d'une graine), aucun flou, aucun contour autour d'un sort. */
-const FEU4=(()=>{const TAU=Math.PI*2,{rn,ez,cl,lp}=K4,FX=LB.fx,sin=Math.sin,cos=Math.cos;
+const FEU4=(()=>{const TAU=Math.PI*2,{rn,cl,lp}=K4,FX=LB.fx,sin=Math.sin,cos=Math.cos;
 const FEU=['#8e2418','#d4501f','#ff9a35','#ffe08a'],OR=['#a8481c','#f0942f','#ffd06a','#fff6d2'],FROID=['#2b6f9f','#6fb9d3','#bfe6ea','#fbfff6'],NUIT=['#071631','#04102c','#020a1f','#0a2148'],ENCRE=['#0d2347','#071630','#040d20','#1c3a62'];
 const LA=[1,.74,.48,.22],HZ=(i,k)=>{const x=sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 /* ---- flux : une matière qui roule le long d'un trajet. X(u) donne le point ; W(u) la demi-largeur ; k0 et k1 la part visible ; o : tons, al, v vitesse des vagues, dents (pointes du front), n pas, vol morceaux détachés, seul (ne peindre qu'un ton, pour fondre plusieurs langues) */
@@ -50,7 +50,7 @@ function deflag(c,x,y,d,o){const vie=o.vie||.66;if(d<0||d>vie)return;const T=o.t
 /* ---- glace : éclats taillés dans la masse, quatre facettes et une cassure, cuits une fois. 0 à 3 : morceaux trapus ; 4 à 7 : échardes */
 let GL=null;const FORMES=[[[-15,4],[-9,-9],[4,-12],[15,-4],[11,8],[-3,12],[1,-1]],[[-13,-5],[-1,-12],[13,-7],[12,6],[2,11],[-12,7],[-2,0]],[[-16,1],[-5,-10],[9,-8],[16,3],[5,9],[-8,10],[2,-1]],[[-11,-8],[6,-11],[14,1],[8,11],[-6,9],[-14,3],[-1,-2]],
   [[-31,2],[-12,-7],[8,-6],[30,-1],[10,5],[-10,7],[-4,-1]],[[-28,-3],[-6,-6],[16,-7],[28,2],[6,7],[-16,4],[2,0]],[[-33,0],[-18,-6],[4,-8],[33,1],[2,4],[-14,5],[-6,-2]],[[-26,4],[-14,-5],[10,-6],[27,-3],[14,5],[-4,8],[1,-1]]];
-const glace=()=>GL||(GL=FORMES.map((F,k)=>LB.cacheLayer(76,34,c=>{c.translate(38,17);const m=F[6],P=F.slice(0,6),T=v=>K4.T('glace',v);for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],nx=(a[1]+b[1])/2-m[1],ny=-((a[0]+b[0])/2-m[0]),up=-((a[1]+b[1])/2-m[1])/12,dr=((a[0]+b[0])/2-m[0])/(k>3?40:18);K4.poly(c,[a,b,m],T(cl(.5+.34*up+.16*dr+.05*(i%2))))}
+const glace=()=>GL||(GL=FORMES.map((F,k)=>LB.cacheLayer(76,34,c=>{c.translate(38,17);const m=F[6],P=F.slice(0,6),T=v=>K4.T('glace',v);for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],up=-((a[1]+b[1])/2-m[1])/12,dr=((a[0]+b[0])/2-m[0])/(k>3?40:18);K4.poly(c,[a,b,m],T(cl(.5+.34*up+.16*dr+.05*(i%2))))}
   /* veine de cassure et cœur plus sombre : on voit l'épaisseur */
   K4.poly(c,[[m[0]-5,m[1]+1],[m[0]+3,m[1]-1],[m[0]+7,m[1]+3],[m[0]-1,m[1]+5]],T(.34));K4.brise(c,[[lp(P[0][0],m[0],.3),lp(P[0][1],m[1],.3)],m,[lp(P[3][0],m[0],.35),lp(P[3][1],m[1],.35)]],K4.T('glace',.98,.85),.9);K4.brise(c,[P[0],P[1],P[2]],K4.T('glace',1,.95),1.3)},{k:Math.min(LB.dpr,2)})));
 LB.mem.onLost(()=>{GL=null});

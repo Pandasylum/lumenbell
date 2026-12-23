@@ -29,7 +29,7 @@ const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
   S.pulse=t>=G.pulse&&t<G.off?.5-.5*Math.cos(2*Math.PI*PULSE_FX.freq*(t-G.pulse)):0}
 function once(k){if(S.cineDone[k])return false;S.cineDone[k]=1;return true}
-function resetCine(s){s.cp=null;s.heroAnim=null;s.heroW=null;s.cinePas=null;s.cineVu=0;s.finN=null;s.hatchK=0;s.hatchPre=0;s.lampDim=0;s.ripT=0;s.cine=null;s.zapT=0;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.heroVit=0;s.calme=null;s.tfT=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
+function resetCine(s){s.cp=null;s.heroAnim=null;s.heroW=null;s.cinePas=null;s.cineVu=0;s.finN=null;s.hatchK=0;s.hatchPre=0;s.lampDim=0;s.cine=null;s.walkLegs=null;s.bodyBob=0;s.impT=0;s.heroPose=null;s.ghost=0;s.noAnchor=false;s.noFace=false;s.vPose=null;s.lagRef=null;s.omit=null;s.cineBras=null;s.p2Open=0;s.heroDX=0;s.heroDY=0;s.heroVit=0;s.calme=null;s.threats=[];s.pat=null;s.holding=false;s.domeT0=null;s.pulse=0;s.cineDone={}}
 function fadeAll(a,c){if(a<=0)return;ctx.fillStyle=`rgba(${c||'0,0,0'},${clamp(a,0,1)})`;ctx.fillRect(0,0,W,H)}
 /* chapter colours (chapters/ch2-silent-bells/CH2-SPEC.md): II tide turquoise, III roots moss green leaning yellow */
 const CH_COL=LB.CH_COL;   // table commune (shared/js/24-cine.js)
@@ -40,7 +40,7 @@ function title(t,t0,eye,name,col){LB.nomPhase(ctx,t-t0,eye,name,col)}
    Dessin porté des maquettes A16 (entrée : la Sans-Fond sort de la carcasse et bâtit le Phare) et A12 (plan final), dans DA3 (42-p3-da.js)
    et DA4 (45-p3-form2-da.js) ; la mort : 86-cine-fond-mort.js ; ici les effets communs des maquettes (CFX), les temps et la liaison avec le jeu (repère, caméra, secousses, voix d'écran).
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une translation), sous ACT_DY. */
-const CFX=(()=>{const TAU=Math.PI*2,rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,k)=>a+(b-a)*k,eo=k=>1-(1-k)*(1-k),GOR='#ffe9a0',CRM='#fffbea';
+const CFX=(()=>{const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,eo=k=>1-(1-k)*(1-k),GOR='#ffe9a0',CRM='#fffbea';
   function glow(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
   function poussiere(c,x,y,k,w,seed){if(k<=0||k>=1)return;const r=rnd(seed);for(let i=0;i<9;i++){const s=(i/8-.5)*2,px=x+s*w*eo(k)+(r()-.5)*14,py=y-r()*16*k,rr=(8+r()*13)*(.4+eo(k)*.6);c.fillStyle=`rgba(${i%2?'112,150,148':'70,104,108'},${.7*(1-k)})`;c.beginPath();c.moveTo(px-rr,py);c.quadraticCurveTo(px-rr*.7,py-rr,px,py-rr*.8);c.quadraticCurveTo(px+rr*.8,py-rr*1.1,px+rr,py);c.closePath();c.fill()}}
   function foudre(c,x0,y0,x1,y1,w,a,seed){if(a<=0)return;if(S.phase===3)return NV.foudre(c,[x0,y0],[x1,y1],{or:1,w:w*1.15,al:a,seed:Math.abs(seed)%97+1});const r=rnd(seed+1),n=7,pts=[];for(let i=0;i<=n;i++){const u=i/n,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,j=(i&&i<n)?(r()-.5)*44:0;pts.push([x0+dx*u-dy/l*j,y0+dy*u+dx/l*j])}

@@ -108,7 +108,7 @@ WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)re
     for(let i=0;i<=V.crete.pts;i++){const q=i/V.crete.pts,px=x-hw+q*hw*2,py=y+Math.sin(gt*8+q*7+j*1.7)*2.2*Math.sin(Math.PI*q);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}
   ctx.restore();
   if(Math.abs(x-HX)<hw)wxRide(HX,((gt*2)%1),30,.4*al,V.pale);
-  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si),d=Math.abs(m.x-x);if(d>=V.crete.mir)continue;const p=1-d/V.crete.mir;
+  for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si),d=Math.abs(m.x-x);if(d>=V.crete.mir)continue;const p=1-d/V.crete.mir;
     glowC(m.x,m.y,40,V.vio,.5*p*al*wxRM());ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(${V.pale},${.6*p*al*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();
     [[0,-30],[22,-6],[12,24]].forEach(([dx,dy])=>{ctx.moveTo(m.x,m.y);ctx.lineTo(m.x+dx,m.y+dy)});ctx.stroke();ctx.restore()}};
 /* un miroir qui s'allume (avant la danse : tout du long ; pendant la danse : au passage de l'orbe) : son reflet apparaît dans l'eau en même temps */

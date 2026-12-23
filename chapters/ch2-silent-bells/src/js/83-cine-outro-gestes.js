@@ -3,13 +3,13 @@
    1 : le Veilleur arrive, le jour descend le Phare, une mouette se pose sur l'épave, la clochette balance sans son. 2 : son ombre glisse de la cloche, le jour découvre le mot.
    3 : deux secousses, les Flèches oscillent, l'une perd sa pointe et s'éteint, les autres vacillent. 4 : la lueur se retire arbre par arbre, des racines avancent.
    5 : le vrai cerf du chapitre III (CERF3), à contre-jour : il marche, s'arrête, lève la tête, ouvre les yeux. Temps en secondes depuis le début du plan. */
-(()=>{const {TAU,cl,lp,rn,lg,rect,P,poly,line,puff}=DK,Q=CDA,{seg,eio,ez,pic,alea,piste,envol}=Q,O=Q.PLANS.outro,{AU_N,BRA,S1,M1,HC,VAL,fleche,socle,baie}=Q.KO;
+(()=>{const {TAU,cl,lp,rn,lg,rect,P,poly,line,puff}=DK,Q=CDA,{seg,ez,pic,alea,piste,envol}=Q,O=Q.PLANS.outro,{AU_N,BRA,S1,M1,HC,VAL,fleche,socle,baie}=Q.KO;
   const pose=(c,i,id)=>{const o=Q.cuit('outro',i,id);c.drawImage(o.e,o.x,o.y,o.w,o.h)},teinte=(i,src,col)=>(c,m,g)=>{const o=g(src);c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';c.fillStyle=col;c.fillRect(o.x,o.y,o.w,o.h)};
   const neuf=(i,f)=>{O[i].f=f};
   /* ---------- 1 : le matin ---------- */
   O[0].L.phareO={z:1.2,b:[260,-20,620,470],f:(c,m,g)=>{const o=g('phare');c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';rect(c,260,-20,360,490,lg(c,350,0,500,0,[[0,'rgba(255,206,120,.62)'],[.45,'rgba(255,176,104,.34)'],[1,'rgba(255,150,110,0)']]))}};
   /* l'étoffe du Lié, prise par le vent : le bord libre se soulève, l'autre reste sous le sable */
-  function etoffe(c,t){const v=.35+.65*pic(t,1.1,.5,1.1)+.8*pic(t,4.2,.5,1.2),w=(k,a)=>a*v*Math.sin(t*5.2-k*1.5),x0=430,L=[[430,0,0],[446,-17,.15],[470,-10,.45],[486,-22,.7],[502,-9,.95],[526,-12,1.25]].map(([x,y,k],i)=>[x+k*2*w(i,1),GY+y-k*6*v+k*w(i,5)]),bas=[[514,1],[492,2],[466,1]].map(([x,y],i)=>[x,GY+y+(i===0?-3*v+w(5,2):0)]);
+  function etoffe(c,t){const v=.35+.65*pic(t,1.1,.5,1.1)+.8*pic(t,4.2,.5,1.2),w=(k,a)=>a*v*Math.sin(t*5.2-k*1.5),L=[[430,0,0],[446,-17,.15],[470,-10,.45],[486,-22,.7],[502,-9,.95],[526,-12,1.25]].map(([x,y,k],i)=>[x+k*2*w(i,1),GY+y-k*6*v+k*w(i,5)]),bas=[[514,1],[492,2],[466,1]].map(([x,y],i)=>[x,GY+y+(i===0?-3*v+w(5,2):0)]);
     c.save();c.translate(-82,-3);c.fillStyle='rgba(16,10,28,.5)';c.beginPath();c.ellipse(482,GY+3,54,5,0,0,TAU);c.fill();const F=new Path2D();F.moveTo(...L[0]);for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];F.quadraticCurveTo((a[0]+b[0])/2-2,Math.min(a[1],b[1])-1,b[0],b[1])}for(const p of bas)F.lineTo(...p);F.closePath();c.fillStyle='#2f3b7c';c.fill(F);c.save();c.clip(F);
     poly(c,[L[0],L[1],L[2],[462,GY]],'#6574c4');poly(c,[L[3],L[4],[496,GY],[478,GY]],'#1b2250');poly(c,[L[4],L[5],[516,GY+1],[504,GY]],'#4d5aa6');c.restore();c.strokeStyle='rgba(255,220,180,.9)';c.lineWidth=1.4;c.beginPath();c.moveTo(...L[0]);for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];c.quadraticCurveTo((a[0]+b[0])/2-2,Math.min(a[1],b[1])-1,b[0],b[1])}c.stroke();c.restore()}
   /* mouette de profil : elle plane, freine ailes hautes, se pose, replie ses ailes, tourne la tête */
@@ -84,7 +84,7 @@
   /* oscillation : la secousse part du pied, la tour revient en deux ou trois balancements */
   const osc=(t,i)=>[T1,T2].reduce((a,q,j)=>{const u=t-q-.05*i;return u<=0?a:a+(j?.017:.011)*Math.exp(-u*.95)*Math.sin(u*(5.2+.5*i))*(1-Math.exp(-u*9))},0)+.0012*Math.sin(t*23+i)*ez(t/.6);
   const AL=[piste([[0,1],[2.9,1],[3.5,.52],[4.3,.72],[7,.66]]),piste([[0,1],[3.1,1],[3.8,.45],[4.6,.68],[7,.6]]),piste([[0,1],[2.1,1],[2.35,.62],[2.6,.7],[3.35,0],[7,0]]),piste([[0,1],[3.2,1],[3.9,.58],[4.9,.82],[7,.74]]),piste([[0,1],[3.0,1],[3.6,.6],[4.5,.84],[7,.78]])];
-  neuf(2,(c,t,G)=>{const tm=G.tm,J=['#ffd27a','#fff3c8'],HJ='255,206,124',ch=1.1*ez(t/.8)+9*pic(t,T1,.04,.24)+11*pic(t,T2,.04,.3),dy=ch*.6*Math.sin(t*57),dx=ch*.22*Math.sin(t*43+1);
+  neuf(2,(c,t,G)=>{const J=['#ffd27a','#fff3c8'],HJ='255,206,124',ch=1.1*ez(t/.8)+9*pic(t,T1,.04,.24)+11*pic(t,T2,.04,.3),dy=ch*.6*Math.sin(t*57),dx=ch*.22*Math.sin(t*43+1);
     const tour=i=>{const [x,b,ty]=VAL[i],by=b-cou3[i][3],h=by-ty,co=x<800?1:-1;c.save();c.translate(x,by);c.rotate(osc(t,i));c.translate(-x,-by);
       if(i===2&&t>T2){/* la pointe casse net, glisse du toit et tombe derrière le roc */const o=Q.cuit('outro',2,'fl2'),yc=ty+h*.25,f=(yc-o.y)/o.h,u=t-T2-.12;c.drawImage(o.e,0,o.e.height*f,o.e.width,o.e.height*(1-f),o.x,yc,o.w,o.h*(1-f));c.fillStyle='#3a2848';c.beginPath();c.moveTo(x-h*.07,yc+1);c.lineTo(x-h*.045,yc-4);c.lineTo(x-h*.02,yc-1);c.lineTo(x+h*.012,yc-5.5);c.lineTo(x+h*.035,yc-1.5);c.lineTo(x+h*.055,yc-3.6);c.lineTo(x+h*.075,yc+1);c.fill();
         if(u<1.35){const v=Math.max(0,u),px=x+20*ez(v/.45)+14*v*v,py=yc+6*v+330*Math.max(0,v-.2)**2;c.save();c.translate(px,py);c.rotate(.35*ez(v/.4)+2.4*Math.max(0,v-.2));c.translate(-x,-yc);c.drawImage(o.e,0,0,o.e.width,o.e.height*f,o.x,o.y,o.w,o.h*f);c.restore()}}
@@ -111,7 +111,7 @@
   for(const[a,al]of[['r1',.62],['r2',.68],['r3',.74]])O[3].L[a+'N']=Object.assign({},O[3].L[a],{f:teinte(3,a,'rgba(2,13,13,'+al+')')});
   const LU4=piste([[0,.92],[2.15,.92],[2.42,1.25],[3.0,.72],[3.9,.62],[4.4,.42],[5.3,.36],[5.9,.22],[7,.17]]);
   /* une racine rampe : elle pousse par la pointe, se soulève, se recolle */
-  const racine=(c,p,k,w,t,i)=>{if(k<=0)return;const N=34,A=[],D=[],M=[];let hx=0,hy=0;for(let j=0;j<=N;j++){const s=j/N*k,u=1-s,x=u*u*u*p[0]+3*u*u*s*p[2]+3*u*s*s*p[4]+s*s*s*p[6]+8*Math.sin(s*10+i*2.1)*Math.sin(Math.PI*Math.min(1,s*1.2)),b=u*u*u*p[1]+3*u*u*s*p[3]+3*u*s*s*p[5]+s*s*s*p[7],dx=u*u*(p[2]-p[0])+2*u*s*(p[4]-p[2])+s*s*(p[6]-p[4]),dy=u*u*(p[3]-p[1])+2*u*s*(p[5]-p[3])+s*s*(p[7]-p[5]),n=Math.hypot(dx,dy)||1,e=w*(1-.72*s)*Math.pow(1-j/N,.45)*(k<1?1:1),tt=(k-s)*6,y=b-(j>N-9?5.5*Math.abs(Math.sin(t*2.6+i))*Math.sin(Math.PI*(j-N+9)/9)*(1-s*.5):0)-e*.5;A.push([x-dy/n*e*.5,y+dx/n*e*.5]);D.push([x+dy/n*e*.5,y-dx/n*e*.5]);M.push([x,b,e])}
+  const racine=(c,p,k,w,t,i)=>{if(k<=0)return;const N=34,A=[],D=[],M=[];for(let j=0;j<=N;j++){const s=j/N*k,u=1-s,x=u*u*u*p[0]+3*u*u*s*p[2]+3*u*s*s*p[4]+s*s*s*p[6]+8*Math.sin(s*10+i*2.1)*Math.sin(Math.PI*Math.min(1,s*1.2)),b=u*u*u*p[1]+3*u*u*s*p[3]+3*u*s*s*p[5]+s*s*s*p[7],dx=u*u*(p[2]-p[0])+2*u*s*(p[4]-p[2])+s*s*(p[6]-p[4]),dy=u*u*(p[3]-p[1])+2*u*s*(p[5]-p[3])+s*s*(p[7]-p[5]),n=Math.hypot(dx,dy)||1,e=w*(1-.72*s)*Math.pow(1-j/N,.45)*(k<1?1:1),y=b-(j>N-9?5.5*Math.abs(Math.sin(t*2.6+i))*Math.sin(Math.PI*(j-N+9)/9)*(1-s*.5):0)-e*.5;A.push([x-dy/n*e*.5,y+dx/n*e*.5]);D.push([x+dy/n*e*.5,y-dx/n*e*.5]);M.push([x,b,e])}
     c.fillStyle='rgba(1,7,6,.5)';for(const[x,b,e]of M){c.beginPath();c.ellipse(x+1,b+1.5,e*.9+1,e*.34+.6,0,0,TAU);c.fill()}poly(c,[...A,...D.slice().reverse()],'#13271a');poly(c,[...M.map(q=>[q[0],q[1]-q[2]*.5]),...D.slice().reverse()],'#27452a');c.lineCap='round';line(c,(p[6]>p[0]?D:D).slice(0,-2),'rgba(172,198,96,'+(.5*(LU4(t)*.6+.7))+')',1.5);
     /* radicelles */for(let j=6;j<N-4;j+=6){const[x,b,e]=M[j],d=(j/6|0)%2?1:-1,l=(9+6*alea(j,i))*cl((k-j/N*k)*5);c.strokeStyle='#0b1a12';c.lineWidth=1.8;c.beginPath();c.moveTo(x,b-e*.4);c.quadraticCurveTo(x+d*l*.6,b-e*.5-2,x+d*l,b+1);c.stroke()}};
   const RAC=[[250,560,330,520,400,520,446,452,18,1.9],[720,566,640,530,566,528,512,456,19,2.3],[120,548,240,500,330,498,404,444,15,2.8],[860,552,760,508,650,496,560,446,15,3.1],[470,570,452,530,498,500,476,440,16,2.6]];
@@ -132,7 +132,7 @@
     G.dep(1.2,()=>Q.brume(G,[[536,760,90,-6,.55*(1-.6*n3)]],'70,110,72'))});
   /* ---------- 5 : le cerf ---------- */
   /* le cerf du chapitre III à contre-jour : le vrai dessin du boss (CERF3), gardé dans l'ombre : la clairière l'éclaire par derrière, un fil de lumière court sur son dos et ses bois. */
-  const CONTRE=(()=>{const mk=()=>document.createElement('canvas');let E=null,F=null,PA=[];const BX=[-215,-318,360,334];   // boîte autour des sabots, en unités de l'écran
+  const CONTRE=(()=>{const mk=()=>document.createElement('canvas');let E=null,F=null;const BX=[-215,-318,360,334];   // boîte autour des sabots, en unités de l'écran
     /* o : place des sabots, échelle, jour (0 noir, 1 plein contre-jour), pose du boss */
     return(c,t,o)=>{if(!E){E=mk();F=mk()}const M=c.getTransform(),k=Math.min(3,Math.abs(M.a)),w=Math.ceil(BX[2]*k),h=Math.ceil(BX[3]*k);if(E.width!==w||E.height!==h){E.width=F.width=w;E.height=F.height=h}
       const x=E.getContext('2d'),y=F.getContext('2d');for(const q of[x,y]){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.globalAlpha=1;q.clearRect(0,0,w,h)}

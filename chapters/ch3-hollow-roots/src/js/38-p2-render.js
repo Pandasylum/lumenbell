@@ -41,12 +41,7 @@ function ballAt(u,top,hold){
   if(u<C+K){const q=E3((u-C)/K);return{p:L2(R,T,q),r:BR*(1-q*.3),tether:1}}
   return{p:T,r:BR*.7*(1-clp((u-C-K)/.3,0,1)),tether:1,air:1}}
 /* ---------- état de l'instant ---------- */
-function walkPose(u,len){const ph=u/len*Math.PI*2,s=Math.sin(ph),cN=Math.max(0,-Math.cos(ph)),cF=Math.max(0,Math.cos(ph));
-  const P=Object.assign({},IDLE);P.hip=[0,-148-5*Math.abs(Math.cos(ph))];P.lean=.2;
-  P.fN=[-30-34*s,-16*cN];P.kN=[-40-26*s,-76-8*cN];P.fF=[20+34*s,-16*cF];P.kF=[24+24*s,-80-8*cF];P.hd=.08;P.jaw=.15;P.sa=-1.66+.2*s;P.pl=.5+.5*s;return P}
 
-const RAISE={eN:[-30,-150],hN:[-10,-226],sa:-1.57,hd:-.15,jaw:.7};
-const ROAR={eN:[-70,-150],hN:[-96,-220],eF:[84,-150],hF:[120,-208],hd:-.4,jaw:1,lean:-.05};
 
 const EARTH=['#2a1f13','#1a120b','#3a2c1a','#46513c'];
 /* sort « ronce » (phase II) : un égaré de la masse la jette de la main, une ronce épineuse jaillit en jet dans les airs jusqu'au Veilleur (d : temps avant l'impact ; départ à -0,75, impact à 0) */
@@ -72,13 +67,13 @@ function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{
     else if(g.sp==='fouet'){const r=EIO(win(u,0,.6))*(1-EIO(win(u,a+.2,a+.65)));let k=0;H.forEach(s=>k=Math.max(k,bmp(u-s,.22,.3)));P=lp(lp(P,PO.raise,r),PO.lash,k);o.lash={k,r,d:H.map(s=>u-s)}}
     else if(g.sp==='racine'){let pk=0;H.forEach(h=>pk=Math.max(pk,bmp(u-(h-.45),.25,.35)));P=lp(lp(P,PO.lift,EIO(win(u,.1,.5))*(1-win(u,a-.25,a+.05))),PO.plant,pk);o.shake=H.reduce((m,h)=>Math.max(m,bmp(u-(h-.45),.02,.25)*3),0)}
     else if(g.sp==='boule'){const [pa,pb]=P2.boule.pass[0],c=P2.boule.contact[0],F=P2.boule.fly;P=lp(P,PO.twirl,EIO(win(u,0,.4))*(1-win(u,pa-.7,pa-.55)));P=lp(P,PO.fling,bmp(u-(pa-.5),.15,.5));P=lp(P,PO.lift,bmp(u-(pb+.4),.3,.3)*.7);P=lp(P,PO.fling,bmp(u-(c-F+.1),.15,.6))}
-    else if(g.sp==='etreinte'){g.list.filter(x=>x.g==='tap').forEach(x=>{const k=0;if(k>0)P=lp(P,PO.plant,k*.7)});CTN.g=1;P=CTN.arme(P,u,g.list.filter(x=>x.g==='tap').map(x=>x.ti-g.st),{lp,PO});}
+    else if(g.sp==='etreinte'){CTN.g=1;P=CTN.arme(P,u,g.list.filter(x=>x.g==='tap').map(x=>x.ti-g.st),{lp,PO});}
     else if(g.sp==='glands'){const J=GLD.jerk;let jk=0;g.list.forEach(x=>jk=Math.max(jk,bump(u,x.ti-g.st-J[0],x.ti-g.st-J[1],x.ti-g.st-J[2])));CTN.g=1;P=CTN.jette(P,u,g.list.map(x=>x.ti-g.st),J);}}   /* il secoue violemment la tête : un gland se détache de sa ramure */
   if(S.roar){const ru=t-S.roar.t0,dur=S.roar.t1-S.roar.t0,r=EIO(win(ru,0,.45))*(1-EIO(win(ru,dur-.35,dur)));P=lp(P,PO.roar,r);o.shake=Math.max(o.shake,r*(.6+.4*Math.sin(t*40))*2.6)}
   const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),c.cn==='ult'?hurtK(bd,BIG.hit):0);   /* rage : la foudre frappe la branche, pas lui ; il plie sous la branche (plus bas) */if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
     else if(CTR2[c.cn]||c.cn==='boule')P=CTN.chef(P,c.cn,t-c.t0-c.hitAt,{lp,PO,IDLE});   /* contre d'un sort simple : il chancelle sous le coup porté (planche c3-contres) */
     else o.hurt=hurtK(t-c.t0,c.hitAt);
-    if(c.cn==='rage'&&c.ser.rage){CTN.g=1;o.hurt=0;P=CTN.foudre2(P,t-c.t0,BIG,P2.branch.whack[c.ser.rage>1?1:0],{lp,PO})}else if(c.cn==='rage'&&c.ser.rage){const ws=t-c.t0-BIG.hit-P2.branch.whack[c.ser.rage>1?1:0];P=lp(P,PO.stagger,.95*bmp(ws,.04,1.4))}}   /* la branche lui balaie / lui tombe sur la tête */
+    if(c.cn==='rage'&&c.ser.rage){CTN.g=1;o.hurt=0;P=CTN.foudre2(P,t-c.t0,BIG,P2.branch.whack[c.ser.rage>1?1:0],{lp,PO})}}   /* la branche lui balaie / lui tombe sur la tête */
   o.P=P;return o}
 /* ---------- contres (écran ; ambre du Veilleur, pinceau des contres de la phase I) ---------- */
 let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330],head:[CXc-40,170]};   /* repères du chef à l'écran, relevés à chaque image */
@@ -243,7 +238,6 @@ const REG=mP({hip:[-4,-138],lean:.36,kN:[-46,-72],kF:[28,-74],eNG:[-104,-186],hN
  RAMASSE=mP({hip:[-2,-136],lean:.4,eNG:[-106,-190],hNG:[-104,-146],eFG:[78,-176],hFG:[36,-104],sa:-1.7,hd:.36,jaw:.15,cape:0.076,dn:150}),
  VAINC=mP({hip:[2,-148],lean:-.14,eNG:[-96,-262],hNG:[-128,-318],eFG:[108,-250],hFG:[156,-312],sa:-1.78,hd:-.34,jaw:1,cape:0.38,dn:150}),REPOS=Object.assign({},IDLE,{dn:150});
 const CLE=[[0,REPOS,0],[3.55,REPOS,0],[3.95,REG,0],[4.2,REG,0],[4.46,INSP,0],[A.cri,CRIE,2],[5.12,CRIE,0],[5.6,ARME,0],[5.8,ARME,0],[A.plante,PLANTE,1],[6.4,PLANTE,0],[6.85,AGRIP,0],...CR_.flatMap(c=>[[c-.16,AGRIP,0],[c+.1,TIRE,2],[c+.26,TIRE,0]]),[9.4,MONTE,0],[A.pese-.06,MONTE,0],[A.pese+.1,SERRE,2],[10.7,SERRE,0],[A.rug-.14,RAMASSE,0],[A.rug+.06,VAINC,2],[12.35,VAINC,0],[13.1,REPOS,0],[1e9,REPOS,0]];
-const TIP=[[-80,A.plante]];
 function chef(u,Bt){let n=1;while(CLE[n][0]<u)n++;const a=CLE[n-1],b=CLE[n],P=lp(a[1],b[1],EA[b[2]](w(u,a[0],b[0])));
   P.lourde=1;const M=marche(u),x=M.x,s=.88;if(u<A.arrive+2.6){   /* les pieds restent où ils se posent */
     P.fN=[(M.n-x)/s,-22*M.ln];P.fF=[(M.f-x)/s,-20*M.lf];const m=1-sm(w(u,3.4,3.9));if(m>0){P.kN=[mix(P.kN[0],(P.fN[0]+P.hip[0])/2-20,m),mix(P.kN[1],-76-12*M.ln,m)];P.kF=[mix(P.kF[0],(P.fF[0]+P.hip[0])/2-14,m),mix(P.kF[1],-78-12*M.lf,m)]}

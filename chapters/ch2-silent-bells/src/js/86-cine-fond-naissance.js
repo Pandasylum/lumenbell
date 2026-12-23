@@ -24,7 +24,7 @@ SOLP.cage={x:TX-137,y:CY1,r:-.16,sx:P0.cage.sx,sy:P0.cage.sy};
 const CHOC=[[.82,7],[1.3,11],[1.52,4]];for(const n in TB)CHOC.push([TB[n][0]+TB[n].t,n[0]==='e'?5:3]);
 /* ---------- elle s'arme : [pièce, prise, vol] ---------- */
 const PR=[['yL',5.62,.55],['yR',5.80,.55],['veilleuse',6.02,.5],['rR2',6.20,.6],['brasLB',6.42,.6],['rR1',6.62,.6],['brasRH',6.86,.62],['brasLH',7.08,.66],['epR',7.36,.7],['epL',7.62,.72],['cage',7.98,.72],['ancre',8.42,.72],['tete',8.86,.82]].map(([n,t0,d])=>({n,t0,d,m:n==='tete'?1:n==='ancre'?.8:n==='cage'?.7:n[0]==='e'?.55:.25})),PRN={};PR.forEach(p=>PRN[p.n]=p);
-const FINI=9.75,BR0=9.85;
+const BR0=9.85;
 function poseC(n,t,tombe){
   let q;const s=SOLP[n],b=TB[n];
   if(n==='cage'){q={x:CX_(t),y:cageY(t),r:CR_(t),sx:s.sx,sy:s.sy}}
@@ -55,7 +55,7 @@ const poids=t=>{let x=0,y=0,r=0;for(const p of PR){const s=SOLP[p.n],d=Math.max(
 function corpsB(t,rt_){const e=.03,vx=(X_(t+e)-X_(t-e))/(2*e),vy=(Y_(t+e)-Y_(t-e))/(2*e),on=ez(sg(t,5.3,.7)),W_=poids(t),tr=pic(t,4.36,.08,.3)*2.6+(t>2.2&&t<SORT?1.3*sg(t,2.2,.4):0),re={x:MED.x+Math.sin(rt_*TAU/4.8)*5,y:MED.y+Math.sin(rt_*TAU/2.4)*6,o:.72+.2*Math.sin(rt_*TAU/4.8+1),k:1+.03*Math.sin(rt_*TAU/2.4)};
   return{t,vx,vy,x:X_(t)+Math.sin(t*59)*tr+(re.x-MED.x)*on+W_.x,y:Y_(t)+(re.y-MED.y)*on+W_.y,k:K_(t)*lp(1,re.k,on),rot:RO(t)+W_.r,o:lp(GU(t),re.o,on)+.55*pic(t,BR0,.14,.4),af:.10*pic(t,4.2,.06,.14)-.0*on,et:ET(t),se:SE(t),lean:RO(t)*.5*(1-on),plie:Math.max(-.4,Math.min(.4,-vx/620))*(1-on),gon:GO(t)}}
 /* au repos la déformation rend exactement le corps de combat (nage comprise) */
-const defD=(B,rt_)=>{const af=B.af,k=af>0?1-.93*af:1-af*.5,q0={r:1,t:rt_,pli:0};return(X,Y)=>{const p=NV.projD(q0,X,Y);X=p[0];Y=p[1];const h=.14-Y,s=X<0?-1:1;if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et),x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
+const defD=(B,rt_)=>{const af=B.af,k=af>0?1-.93*af:1-af*.5,q0={r:1,t:rt_,pli:0};return(X,Y)=>{const p=NV.projD(q0,X,Y);X=p[0];Y=p[1];const h=.14-Y;if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et),x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
    const q=-h;return[X*(1-B.se*.5)*(1+af*.34)+B.plie*-.25*q,.14+q*(1-.62*Math.max(0,af))]}};
 const mondeB=(B,X,Y)=>{const p=B.def?B.def(X,Y):NV.projD({r:1,t:B.t,pli:0},X,Y),a=Math.cos(B.rot),b=Math.sin(B.rot),r=RB*B.k;return[B.x+(p[0]*a-p[1]*b)*r,B.y+(p[0]*b+p[1]*a)*r]};
 const TA=[];for(let i=0;i<9;i++)TA.push(new Float32Array(128));

@@ -8,7 +8,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK,PI=Math.PI;
   const ici=()=>{const M=CK.cours();return M&&M.k===3&&S.form===2&&!S.cine?M:null};
   const bz=(a,m,b,k)=>[(1-k)*(1-k)*a[0]+2*(1-k)*k*m[0]+k*k*b[0],(1-k)*(1-k)*a[1]+2*(1-k)*k*m[1]+k*k*b[1]];
   const osc=(u,w,q)=>u<=0?0:Math.exp(-u*q)*sin(u*w);
-  let ME={x:686,y:154,r:80};const C=()=>j([ME.x,ME.y]),GU=()=>{const g=FDG.bou(ME.x,ME.y);return[ME.x+DX()+(NV.G2?NV.G2.pen*.3*ME.r:0),ME.y+DY()-.34*ME.r]};
+  let ME={x:686,y:154,r:80};const C=()=>j([ME.x,ME.y]),GU=()=>{return[ME.x+DX()+(NV.G2?NV.G2.pen*.3*ME.r:0),ME.y+DY()-.34*ME.r]};
   /* ---- matières (les mêmes que pour le Phare) ---- */
   const AMB=['rgba(214,112,24,.62)','rgba(255,184,74,.86)','#fff1c6'];
   /* trait de lumière effilé aux deux bouts : ventre près de la tête, jamais coupé au carré */
@@ -63,13 +63,13 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK,PI=Math.PI;
     const t=c1(v,0,.03)*(1-c1(v,.46,.56));return[c[0]+5*sin(gt*58)*t*Math.exp(-v*2.4),c[1]-30+cle(v,[[0,-14],[.04,10,1],[.14,0],[.40,-2],[.50,-20]]),.14*osc(v,24,3),1.95]};
   const trapP=(M,e,v,p)=>{const A=TE(M,e,Math.min(v,.50)),k=v<.50?1:0;if(k)mene(p,'tete',A[0],A[1],A[2],A[3],1,1);else{const q=p.tete;if(q){const u=c1(v,.50,1.10),b=bz([A[0],A[1]],[A[0]+90,A[1]-300],[q.x+DX(),q.y+DY()],u);q.x=b[0]-DX();q.y=b[1]-DY();{const R=(q.r||0);q.r=lp(A[2],R-TAU*Math.round(R/TAU)+TAU,u)}q.sx=lp(1.95,q.sx,vif(u));q.sy=lp(1.95,q.sy,vif(u));q.z=1}}
     dore(p,'tete',v<0?c1(e,0,.15):1-c1(v,.05,.55));for(const n of['epL','epR']){const w=1-c1(e,.05,.4);dore(p,n,w)}};
-  function trap(M,e,v){const h=M.h,c=C();
+  function trap(M,e,v){const c=C();
     if(v<0){for(const[x,y]of[[HX-124,GY-126],[HX+12,GY-236],[HX+132,GY-126]])son(x,y,e-.02,.8);}
     else{const y=c[1]+24;CK.chasse(c[0]-70,y,v,{dir:PI-.2,ev:.8,R:130,n:6,e:12,sd:3});CK.chasse(c[0]+70,y,v,{dir:.2,ev:.8,R:130,n:6,e:12,sd:5});choc(c[0],c[1]-84,v,{dir:PI/2,f:.9,sd:35});goutte(c[0],c[1]+60,v,34,280,PI/2,3.6,57);for(let i=0;i<3;i++)son(c[0],c[1]-10,v-.02-i*.14,1.7-.25*i);
       const z=v-.50;CK.chasse(c[0],c[1]-60,z,{dir:-PI/2,ev:.9,R:140,n:7,e:12,sd:9,col:['#1d6f7a','#6fc4bd','#eafff6']});goutte(c[0],c[1]-60,z,30,420,-PI/2,1.5,59)}}
 
   /* ---- tempête : ses deux cloches d'épaule se referment sur elle comme des cymbales ---- */
-  const CY=(M,e,v,i)=>{const h=M.h,c=C(),s=i?1:-1,a=[HX+(i?132:-124)+20,GY-126],t=.10*(1-i),T0=h*(.14+.06*i),T1=h-(i?0:.13),k=c1(e,T0,T1),q=k*k*(1.5-.5*k),out=[c[0]+s*190,c[1]-30],b=k<1?bz(a,i?[LX+30,GY-600]:[LX-300,GY-420],out,sm(c1(q,0,.72))):out,u=v+(i?0:.13);
+  const CY=(M,e,v,i)=>{const h=M.h,c=C(),s=i?1:-1,a=[HX+(i?132:-124)+20,GY-126],T0=h*(.14+.06*i),T1=h-(i?0:.13),k=c1(e,T0,T1),q=k*k*(1.5-.5*k),out=[c[0]+s*190,c[1]-30],b=k<1?bz(a,i?[LX+30,GY-600]:[LX-300,GY-420],out,sm(c1(q,0,.72))):out,u=v+(i?0:.13);
     let x=b[0],y=b[1];const f=c1(e,lp(T0,T1,.74),T1);x=lp(x,c[0]+s*74,f*f);y=lp(y,c[1]-4,f*f);if(u>0){x=c[0]+s*(74+cle(u,[[0,0],[.07,16,1],[.16,2],[.46,-6]])+2.5*sin(gt*66+i)*c1(v,0,.1)*(1-c1(v,.4,.5)))}
     return[x,y,s*PI/2+(1-c1(k,.2,.9))*(i?-4.2:2.2),lp(.9,1.55,k)]};
   const stormP=(M,e,v,p)=>{['epL','epR'].forEach((n,i)=>{const A=CY(M,e,Math.min(v,.5),i),k=v<.48?1:1-sm(c1(v,.48,.98));if(v>.48)A[0]+=(i?1:-1)*150*sin(PI*c1(v,.48,.98));mene(p,n,A[0],A[1],A[2],A[3],k,1);dore(p,n,v<0?c1(e,0,.12):1-c1(v,.1,.6))})};
@@ -90,7 +90,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK,PI=Math.PI;
       if(M.sp==='cross'&&S.threats.some(q=>q.k==='bolt')&&v<.4)NV.foudre(ctx,[L.x,L.y],g,{or:1,w:6*(1-c1(v,.2,.4)),al:1-c1(v,.2,.4),seed:Math.floor(gt*20)%9})}}
 
   /* ---- recomposition : il referme la tour sur elle, trop fort ; la lumière coincée dedans fait tout sauter ---- */
-  const recompP=(M,e,v,p)=>{const h=M.h,D=DA4(),k=v<0?Math.pow(c1(e,h*.20,h*.70),2.2):1-c1(v,0,.02);D.recompPose(p,k);const c=C(),tr=c1(e,h*.72,h)*(v<0?1:0);let i=0;for(const n in p){if(/^(t0|t1|t2|poing|harpon|piedL|piedR|rL0|rL1|rL2|rR0)$/.test(n))continue;const q=p[n],hh=H(i++,5);if(tr>0){q.x+=sin(gt*70+i)*3*tr;q.r=(q.r||0)+.03*tr*sin(gt*60+i*2)}
+  const recompP=(M,e,v,p)=>{const h=M.h,D=DA4(),k=v<0?Math.pow(c1(e,h*.20,h*.70),2.2):1-c1(v,0,.02);D.recompPose(p,k);const tr=c1(e,h*.72,h)*(v<0?1:0);let i=0;for(const n in p){if(/^(t0|t1|t2|poing|harpon|piedL|piedR|rL0|rL1|rL2|rR0)$/.test(n))continue;const q=p[n],hh=H(i++,5);if(tr>0){q.x+=sin(gt*70+i)*3*tr;q.r=(q.r||0)+.03*tr*sin(gt*60+i*2)}
       if(k<1&&v<0&&e>h*.2)dore(p,n,k*.7);
       if(v>=0){const dx=q.x-ME.x,dy=q.y-ME.y+6,l=Math.hypot(dx,dy)||1,u=v-.02*hh,am=cle(u,[[0,-60],[.02,-40],[.20,95+50*hh,1],[.46,70+30*hh],[1.15,0]]);q.x+=dx/l*am;q.y+=dy/l*am*.7+40*sin(PI*c1(u,.3,1.1))*(hh-.2);q.r=(q.r||0)+(hh>.5?1:-1)*TAU*vif(c1(u,0,1.1));dore(p,n,1-c1(v,.05,.4))}}};
   function recomp(M,e,v){const L=lampe(),h=M.h,c=C();
@@ -153,7 +153,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK,PI=Math.PI;
   const med=m=>{ME.x=m.x;ME.y=m.y;ME.r=m.r};
   const pieces=p=>{LUEUR=[];const M=ici();if(!M)return;const e=gt-M.t,f=PIE[sort(M)];if(f)f(M,e,e-M.h,p);for(const l of LUEUR){const q=p[l[0]];l[2]=q?[q.x,q.y]:null}};
   /* derrière elle : l'or autour des pièces rendues, la cloche recrachée */
-  const fond=c=>{const M=ici();if(!M)return;const e=gt-M.t;local(c,()=>{for(const[n,k,q]of LUEUR)if(q)glowC(q[0]+DX(),q[1]+DY(),64,'255,178,80',.55*k);if(sort(M)==='gulf')gulf(M,e,e-M.h,true);if(sort(M)==='trap'&&e<M.h){const h=M.h;if(e>h*.3)fil(z=>{const A=TE(M,Math.max(h*.3,e-(1-z)*.16),-1);return[A[0],A[1]]},0,1,20,.8)}})};
+  const fond=c=>{const M=ici();if(!M)return;const e=gt-M.t;local(c,()=>{for(const[,k,q]of LUEUR)if(q)glowC(q[0]+DX(),q[1]+DY(),64,'255,178,80',.55*k);if(sort(M)==='gulf')gulf(M,e,e-M.h,true);if(sort(M)==='trap'&&e<M.h){const h=M.h;if(e>h*.3)fil(z=>{const A=TE(M,Math.max(h*.3,e-(1-z)*.16),-1);return[A[0],A[1]]},0,1,20,.8)}})};
   const contre=av=>{const M=ici();if(!M)return;const s=sort(M),e=gt-M.t;if(s==='wheel')pose_(()=>wheel(M,e,e-M.h,av));else if(!av)pose_(()=>D[s](M,e,e-M.h))};
   /* ce que le jeu dessinait encore du sort, repris par le contre */
   const tient=(s,h)=>{const M=ici();return!!M&&sort(M)===s&&(s!=='ring'||h===S.threats.filter(q=>q.k==='ring').pop())};

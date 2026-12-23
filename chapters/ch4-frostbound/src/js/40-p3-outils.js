@@ -2,7 +2,7 @@
    Planche docs/planches/c4-p3-da.html (bouton Après). Tout le dessin de la phase vit dans P3 (fichiers 40 à 49) : ses noms courts ne sortent pas d'ici.
    P3 rend ce que la logique (49-p3-logic) et l'image (49-p3-render) utilisent : l'image d'un tour (render), la fabrique des tours (seg) et les trois passages. */
 const P3=(()=>{
-let TTG=0,BLT=0;const SOLY=410;   /* horloge du décor ; instant du tour ; sol */
+let TTG=0,BLT=0;   /* horloge du décor ; instant du tour ; sol */
 const D=LB.da;
 const TAU=Math.PI*2;
 const W=960;
@@ -141,6 +141,5 @@ const chips=(c,x,y,u,o)=>{o=o||{};const n=o.n||14,life=o.life||.8;if(u<0||u>life
 /* choc d'un contre : gerbe de lames chaudes, onde rompue, éclats de glace et braises */
 let RATE=false;   /* coup manqué : pas de choc sur la garde */
 const clash=(c,d,p)=>{if(RATE||d<0||d>.3)return;const v=d/.3;FX2.lames(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),['#3f96bf',GF,'#fbfff6']);FX2.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)};
-const orb=(c,x,y,r,gold,al)=>{if(r<=0||al<=0)return;const g=c.globalAlpha;c.globalAlpha=g*al;FX2.foyer(c,x,y,r*1.25,TTG*4,gold?['#d4501f','#ff9a35','#ffe08a','#fffbea']:['#8e2418','#0c1f42','#030a1e']);c.globalAlpha=g};
 /* le Veilleur est touché : éclats de givre, comme aux autres phases du chapitre */
 const blesse=(c,d)=>{G4.bris(c,VX+22,HY-70,d,16,150,410,.7);if(d<.25)FX2.lames(c,VX+22,HY-70,4,16+44*ez(d/.1),10,.5,7*(1-d/.25),['#3f96bf','#c9f0f2','#fbfff6'])};

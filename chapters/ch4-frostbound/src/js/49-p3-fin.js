@@ -2,7 +2,7 @@
    FIN3.scene(c, e, T) : toute la scène à l'instant e, depuis le dernier contre ; instants dans P3T.fin. */
 /* Le corps est dessiné droit dans un calque, puis plié le long d'une échine : le crâne et la cage restent rigides, la queue se courbe.
    Une échine = le pivot (x, hauteur au-dessus du sol), l'angle du buste a, deux flexions b1 et b2, la nageoire caudale q. Longueur constante, rien ne se détache. */
-const FIN3=(()=>{const {T:TON,poly,ligne}=K4,E=1.14,SOL=437,PIV=.45*SL,F3=P3T.fin;
+const FIN3=(()=>{const {T:TON,poly}=K4,E=1.14,SOL=437,PIV=.45*SL,F3=P3T.fin;
 const pis=L=>t=>{if(t<=L[0][0])return L[0][1];const n=L.length;if(t>=L[n-1][0])return L[n-1][1];let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],m=b[2];let u=(t-a[0])/(b[0]-a[0]);u=m==='a'?u*u:m==='d'?1-(1-u)*(1-u):m==='l'?u:ez(u);return lp(a[1],b[1],u)};
 const amorti=(t,t0,A,w,k)=>t<t0?0:A*Math.sin((t-t0)*w)*Math.exp(-(t-t0)*k);
 const P={

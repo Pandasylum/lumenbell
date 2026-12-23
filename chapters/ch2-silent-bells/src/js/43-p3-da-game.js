@@ -28,7 +28,7 @@ const P3DA=(()=>{
   function giantK(){for(const th of S.threats)if(th.k==='giant'){if(gt<th.t0)return 0;return eio(clamp((gt-th.t0)/(th.ta-th.t0),0,1))*(1-eio(clamp((gt-th.tb-.2)/.5,0,1)))}return 0}
   /* ce que la tour doit montrer à cet instant (lampes qui pivotent, tentacule du fouet, poing, pierres lancées, nuit, contre) */
   /* état réutilisé d'une image à l'autre : mêmes objet, tableaux et fermetures (plus d'allocation par image, sauf un objet par sort actif) */
-  const E_={cast:[],vise:[]},E_wt=[],E_noW=[],E_fouets=[],E_vagues=[],E_pierres=[];let E_c=null,E_nA=1e9,E_nZ=-1e9,E_D=null;
+  const E_={cast:[],vise:[]},E_wt=[],E_noW=[],E_fouets=[],E_vagues=[],E_pierres=[];let E_nA=1e9,E_nZ=-1e9,E_D=null;
   const E_pose3=(t,p)=>{const D=E_D;
       for(const th of E_fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
       for(const th of E_vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
@@ -52,7 +52,7 @@ const P3DA=(()=>{
       else if(th.k==='kwave'&&gt>th.ts-2&&gt<th.ts+1.2)vagues.push(th);
       else if(th.k==='chunk'&&gt>=th.t0&&(!th.done||gt<th.okT+.8))pierres.push(nomPierre(th.ri));
       if(th.night&&th.k==='bolt'){E_nA=Math.min(E_nA,th.t0);E_nZ=Math.max(E_nZ,th.ti)}}
-    const c=E_c=contre();
+    const c=contre();
     s.pose3=E_pose3;
     if(fouets.length){const f=fouets[0];s.sansTour=1;s.tw=[RT(f.t0),RT(f.ti+.7)]}
     if(E_nZ>0)s.nuit=E_nuit;

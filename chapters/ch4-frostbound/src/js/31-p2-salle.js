@@ -3,8 +3,8 @@
    Tout est cuit une fois, pièce par pièce : P2D.prepare() en cuit une par appel, l'entrée reste noire le temps de tout cuire (38-p2-render.js), aucun arrêt pendant le combat.
    Le premier plan (haut, bas) ne suit ni la caméra ni les secousses. */
 Object.assign(K4.R,{acier:['#070d1e','#122240','#28436a','#4a7198','#86aec4','#cfe8e8','#fbfff6'],verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4'],cape:['#06102e','#0b2456','#15438c','#2a68ba','#74aae4','#d6eaf8']});
-const P2D=(()=>{const {E,T,R,TAU,cl,lp,rn,cristal,neige,glacons,rangs,ligne,brise,poly,B,css,ramp,voile,lisse,forme,lg}=K4,V=LB.vol,lerp=lp,{S01,P2,PP,fillP,bbox}=O2;
-const {WB,DOOR,RO}=P2G,GY=VY;
+const P2D=(()=>{const {E,T,R,TAU,lp,rn,neige,glacons,rangs,ligne,brise,poly,B,voile,forme,lg}=K4,V=LB.vol,lerp=lp,{S01,PP,bbox}=O2;
+const {WB,DOOR,RO}=P2G;
 const kM=m=>Math.min(LB.dpr,m||1.6),X0=-E,WW=960+2*E,F2=v=>T('pierre',v);
 /* ---------- la rosace : ses 25 vitres, leurs fissures, leurs morceaux ---------- */
 function sector(r0,r1,a0,a1){const p=[],n=8;for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n);p.push([RO.x+Math.cos(a)*r1,RO.y+Math.sin(a)*r1])}for(let i=n;i>=0;i--){const a=lerp(a0,a1,i/n);p.push([RO.x+Math.cos(a)*r0,RO.y+Math.sin(a)*r0])}return p}

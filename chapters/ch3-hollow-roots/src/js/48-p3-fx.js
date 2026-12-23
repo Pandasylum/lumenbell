@@ -73,11 +73,11 @@ const G={
    const c=[[.45,-264,1.2],[.48,268,1.2],[.92,268,.8]].concat(h.map((t,i)=>[t+.03,i%2?268:-264,.6]),[[b+.02,-264,1.1],[b+.02,268,1.1]]);
    return{L:su(L,lt),R:su(R,lt),penche:.035*bmp(lt-.05,.28,.12)-.05*bmp(lt-.42,.06,.35)+.022*Math.sin(lt*40)*bmp(lt-.45,.05,.5)+h.reduce((z,t,i)=>z+(i%2?.028:-.028)*bmp(lt-t+.04,.07,.28),0)+.045*sm(w(lt,a,b-.1))*(1-w(lt,b-.09,b+.02))-.06*bmp(lt-b+.03,.05,.32),
      tasse:.03*bmp(lt,.3,.12)-.045*bmp(lt-.43,.05,.25)+.03*sm(w(lt,a,b-.1))*(1-w(lt,b-.09,b+.02))-.04*bmp(lt-b+.02,.05,.3),choc:c,tremble:1.8*sm(w(lt,a+.2,b-.1))*(1-w(lt,b-.05,b+.05)),seve:.5*sm(w(lt,a,b-.1))*(1-sm(w(lt,b,b+.4)))}},
- ronde(lt){const Q=DF(T3.ronde),[a,b]=Q.H[0],z=Q.sw,to=(lt-.9)*6.2,k=sm(w(lt,.75,1))*(1-sm(w(lt,b-.32,b-.12))),sr=1-.45*w(lt,1,b);
+ ronde(lt){const Q=DF(T3.ronde),[,b]=Q.H[0],z=Q.sw,to=(lt-.9)*6.2,k=sm(w(lt,.75,1))*(1-sm(w(lt,b-.32,b-.12))),sr=1-.45*w(lt,1,b);
    const L=[[0,0,0],[.28,34,-22,0,.6],[.85,-34,-176,2,1],[b-.34,-20,-168,0,1],[b-.06,64,-150,1,.05],[b+.1,-40,-196,2,1],[b+.24,-42,-190,0,1],[b+.52,0,2,1,.4],[b+.75,0,0],[99,0,0]],R=[[0,0,0],[.33,-34,-22,0,.6],[.9,34,-176,2,1],[b-.34,20,-168,0,1],[b-.06,-64,-150,1,.05],[b+.1,40,-196,2,1]].concat(z?[[z-.62,26,-214,0,1],[z-.5,30,-218,0,1],[z-.3,-86,-196,1,1],[z-.16,-96,-150,2,.8],[z+.14,0,2,1,.3],[z+.35,0,0],[99,0,0]]:[[b+.24,42,-190,0,1],[b+.55,0,2,1,.4],[b+.8,0,0],[99,0,0]]);
    const l=su(L,lt),r=su(R,lt);l[0]+=44*k*sr*Math.cos(to);l[1]+=40*k*sr*Math.sin(to);r[0]+=44*k*sr*Math.cos(to+.9);r[1]+=40*k*sr*Math.sin(to+.9);
    return{L:l,R:r,penche:.045*k*Math.sin(to)-.05*bmp(lt-b+.12,.07,.1)+.075*bmp(lt-b-.02,.07,.4)+(z?.05*bmp(lt-z+.75,.22,.12)-.075*bmp(lt-z+.4,.14,.4):0),tasse:.025*sm(w(lt,.3,.9))*(1-sm(w(lt,b,b+.5)))-.035*bmp(lt-b-.5,.05,.25),choc:[[b+.52,-264,1]].concat(z?[[z+.14,268,1]]:[[b+.55,268,1]]),tremble:1.2*bmp(lt-b,.03,.25),seve:.35*k}},
- ves(lt){const Q=DF(T3.ves),t=Q.o.map(o=>o[1]).concat(Q.G?[Q.G[2]]:[]),f=Math.max(...t)+.22,P=(s)=>{const o=s*7;return[[0,0,0],[.24+(s<0?.04:0),20*s,-112,2,1],[.3+(s<0?.04:0),22*s,-116,0,1],[.44+(s<0?.04:0),26*s,44,1,.15],[f,26*s,44,0,.15],[f+.22,20*s,-50,2,.9],[f+.42,0,2,1,.4],[f+.55,0,0],[99,0,0]]},l=su(P(1),lt),r=su(P(-1),lt);let pn=0,ta=0,sv=0;
+ ves(lt){const Q=DF(T3.ves),t=Q.o.map(o=>o[1]).concat(Q.G?[Q.G[2]]:[]),f=Math.max(...t)+.22,P=(s)=>{return[[0,0,0],[.24+(s<0?.04:0),20*s,-112,2,1],[.3+(s<0?.04:0),22*s,-116,0,1],[.44+(s<0?.04:0),26*s,44,1,.15],[f,26*s,44,0,.15],[f+.22,20*s,-50,2,.9],[f+.42,0,2,1,.4],[f+.55,0,0],[99,0,0]]},l=su(P(1),lt),r=su(P(-1),lt);let pn=0,ta=0,sv=0;
    t.forEach((x,i)=>{const s=i%2?1:-1,p=bmp(lt-x+.36,.3,.08),q=bmp(lt-x,.05,.26);pn+=s*(.042*p-.05*q);ta+=-.035*p+.035*q;sv+=.5*p;(i%2?r:l)[1]+=14*p-10*q});
    return{L:l,R:r,penche:pn+.03*bmp(lt-.04,.25,.12),tasse:ta-.03*bmp(lt-.42,.05,.25),choc:[[.44,-238,1.3],[.48,242,1.3],[f+.1,-242,.9],[f+.1,246,.9]],tremble:1.2*t.reduce((z,x)=>z+bmp(lt-x+.3,.26,.06),0),seve:.25*sm(w(lt,.44,.7))*(1-sm(w(lt,f,f+.3)))+sv,dig:1}},
  ports(lt){const Q=DF(T3.ports).map(q=>q[0]),n=Q.length,L=[[0,0,0],[.12,16,-84,2,1],[.17,18,-88,0,1],[.3,26,40,1,.15]],R=[[0,0,0]];let pn=.03*bmp(lt,.14,.12),ta=0;
@@ -94,7 +94,7 @@ A_.souche=(nm,lt,T,o)=>{let g=G[nm](lt);const k=sm(w(lt,0,.35));
 /* le cerf du Bois : il soulève la tête et la replante dans la terre à chaque racine ; il hisse la branche, puis l'abat */
 A_.bois=(P,lt,H,low)=>{let n=0,h=0,p=0,d=0;for(const [a,b]of H){const k=sm(w(lt,a-.2,a+.6))*(1-w(lt,b-.28,b-.03)),q=bmp(lt-b+.06,.08,.4);n+=.3*k-.12*q;h+=.18*k-.08*q;p+=.07*k-.05*q;d+=-6*k+15*q;P.bx=(P.bx||0)+46*k*low;P.jaw=Math.max(P.jaw||0,.5*k);P.vein=Math.max(P.vein,.8*k)}
   P.neck=(P.neck||0)+n*low;P.head=(P.head||0)+h*low;P.pitch=(P.pitch||0)+p*low;P.drop=(P.drop||0)+d*low;
-  const g=lt-.12;if(g>0&&g<.9){const v=Math.max(0,Math.sin(g/.45*Math.PI*1)),u=(g%.45)/.45;P.feet.fn=[P.feet.fn[0]-18*Math.sin(u*Math.PI)+22*u,-30*Math.sin(u*Math.PI)]}
+  const g=lt-.12;if(g>0&&g<.9){const u=(g%.45)/.45;P.feet.fn=[P.feet.fn[0]-18*Math.sin(u*Math.PI)+22*u,-30*Math.sin(u*Math.PI)]}
   const z=H.reduce((m,[,t])=>m+bmp(lt-t+.42,.2,.18),0);if(z>0&&g>=.9)P.feet.fn=[P.feet.fn[0]-6*z,-26*z]};
 /* ---- contres de la phase III : la souche se défend, encaisse, retombe ; le cerf perd ses appuis et les retrouve sabot après sabot. Temps du jeu (SP.p3a.ctr, SP.p3b.ctr) ---- */
 {const env=(v,a,h,d)=>v<=0?0:v<a?1-Math.pow(1-v/a,3):v<h?1:1-sm(w(v,h,d));
@@ -179,7 +179,7 @@ const ad=(P,o)=>{for(const k in o)P[k]=(P[k]||0)+o[k]};
 A_.rugit=(P,T)=>{const r=GS().roar;if(!r)return P;const u=T-r.t0,D=r.t1-r.t0,c=.4*D,g=sm(w(u,0,.26*D))*(1-w(u,c-.1*D,c)),e=env(u-c+.02,.09,.46*D,.6*D),n=Math.sin(u*31)*e;
   ad(P,{neck:-.5*g+.3*e+.012*n,head:-.12*g-.5*e+.03*n,pitch:-.05*g+.09*e,drop:12*g-4*e,bx:16*g-8*e});P.jaw=.25*g+e;P.ear=Math.max(g,e);P.vein=.4*g+.8*e;
   plus(P,ap(u,{fn:[[.04*D,.13*D,-26,30],[.17*D,.1*D,10,3],[c-.06,.12*D,0,20]],hf:[[c-.04,.14*D,12,14],[.84*D,.12*D,0,8]]}));return P};
-A_.cerR=(nm,P,lt,ca)=>{const R=dk3(T3[nm]),sweet=lt<ca+CT.hit;
+A_.cerR=(nm,P,lt,ca)=>{const R=dk3(T3[nm]);
   for(const t of R.raf||[]){const a=bmp(lt-t+.34,.2,.1),b=env(lt-t+.05,.06,.09,.3);ad(P,{bx:22*a-26*b,neck:.13*a-.1*b,head:.16*a-.12*b,pitch:.03*a-.045*b,drop:-4*a+9*b});P.jaw=Math.max(P.jaw||0,.5*b);P.ear=Math.max(P.ear||0,b);P.vein=Math.max(P.vein||0,.8*b)}
   for(const t of(R.stomps||[]).concat(R.stomp!=null?[R.stomp]:[])){const a=bmp(lt-t+.95,.34,.16),b=env(lt-t+.45,.06,.14,.5);ad(P,{bx:10*a-14*b,neck:.1*a-.16*b,head:-.08*a+.1*b,pitch:.085*a-.06*b,drop:-6*a+14*b});P.jaw=Math.max(P.jaw||0,.6*b)}
   if(nm!=='rage1c'){const k=bmp(lt-.55,.35,1.2);ad(P,{head:.1*Math.sin(lt*7)*k,neck:.05*Math.sin(lt*7+.7)*k});P.ear=Math.max(P.ear||0,k)}
@@ -581,10 +581,10 @@ reg('bois',5.6,(c,lt,T)=>{
 /* --- forme II · 3 : Charge fleurie : il recule, charge, s'écrase sur le dôme (tenir jusqu'au choc), puis se cabre et abat ses bois (tap) --- */
 
 reg('chg',5.6,(c,lt,T)=>{
-  const Q=DF(T3.chg),H_=Q.C;let gR=false,gP=0,x=CX,low=0,pitch=0,feet={fn:[-128-bump(lt,0,.2,.5)*16,-bump(lt,0,.2,.5)*20]},amp=0,ph=0;
+  const Q=DF(T3.chg),H_=Q.C;let gR=false,gP=0,x=CX,low=0,pitch=0,feet={fn:[-128-bump(lt,0,.2,.5)*16,-bump(lt,0,.2,.5)*20]},amp=0;
   Q.C.forEach(([a,b],j)=>{const run=pg(lt,a,b),rec=lt>b?ez(pg(lt,b,b+.5)):0,nx=Q.C[j+1],retEnd=nx?nx[0]-.1:b+2.6,ret=sm(pg(lt,b+.9,retEnd)),x0=j?CX-120:CX+58,XB=CX-72,XR=CX-26;if(!j&&lt<a){const e=sm(pg(lt,0,a-.08));x=lerp(CX,x0,e);if(e>0&&e<1){amp=16;gP=.1+(x-CX)/.84/72;gR=true}}
     if(lt>=a-.5&&lt<retEnd+.01){if(lt>=a||j)x=lt<b?lerp(x0,XB,ei(run)):lerp(lerp(XB,XR,rec),nx?CX-120:CX,ret);low=Math.min(1,ez(pg(lt,a-.4,a)))*(1-sm(pg(lt,b+.4,b+1.1)));pitch=rec*(1-ret)*.12;
-      ph=lt<b?run*5:(lt-b-.9)*1.6;amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(lt<a){amp=16;gR=true;gP=.1+(x-CX)/.84/72}else gR=lt>=b,gP=lt<b?.42+Math.abs(x-x0)/.84/190:.1+Math.abs(x-(CX-170))/.84/72;}});
+      amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(lt<a){amp=16;gR=true;gP=.1+(x-CX)/.84/72}else gR=lt>=b,gP=lt<b?.42+Math.abs(x-x0)/.84/190:.1+Math.abs(x-(CX-170))/.84/72;}});
   const steps=[];Q.C.forEach(([a,b],j)=>{for(let i=0;i<7;i++){const tt=a+.1+i*.16;steps.push([tt,lerp(j?CX-180:CX-60,CX-232-60,ei(pg(tt,a,b)))+(i%2?10:-8),i])}});
   frame(c,T,{shell:1,debris:99,under:c=>{armDown(c,1);steps.forEach(([tt,fx,i])=>{if(lt<tt)return;const wl=pg(lt,tt+1.6,tt+2.6);blossom(c,fx,CY+2-(i%3)*3,4+ez(Math.min(1,(lt-tt)/.2))*3,1-wl*.6)})},
     hero:heroCombo(lt,Q.f,H_),shake:Q.C.reduce((s,[a,b])=>s+bump(lt,b-.02,b,b+.3)*5,0)+(Q.f.reduce((s,f)=>s+bump(lt,f-.02,f,f+.3)*6,0)),boss:c=>stag(c,LEC.coup(lt,Q,{t:T,x,pal:3,bloom:1,bloomK:chgBloom(lt,H_),pitch:-.06*low+pitch,neck:-.9*low,head:-.45*low,feet:amp>0?(BN.foulee(gP,(gR?22:40)*Math.min(1,amp/(gR?18:30)),1,gR)):feet,gal:amp>0&&!gR?Math.min(1,amp/30):0,gp:gP,run:amp>0})),
@@ -837,7 +837,6 @@ const kneelP=CHEF.PO.kneel;
 const KH=CHEF.toG(kneelP,kneelP.hN),GB=[KH[0]-20,-2];       /* le bâton lâché à la fin de la P2 : pied près de sa main, tête vers la gauche */
 const dir=a=>[Math.cos(a),Math.sin(a)];
 /* pose finale : à genoux contre son bâton planté, éteint */
-const REST_FOOT=[-70,0];
 function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
 /* cercle de racines qui s'allume au sol autour du pied de la tour (n : part allumée 0 à 1, fl : éclat) */
 function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';
@@ -1148,5 +1147,5 @@ function draw(c,t){BN.FC.choc.v=0;const g=GS(),F=Fs(t);
 function over(c,t){const F=Fs(t);for(const f of F){if(f.post)f.post(c);if(f.bars)bars(c,f.bars);if(f.flash)lift(c,f.flash)}}
 const cam=t=>{const f=Fs(t).find(f=>f.cam);return f?f.cam:null};
 /* secousse du sol des contres et des coups : ajoutée à celle du jeu */
-const SN=SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}),{shards,spike,onde,etau,petals,storm,tornado,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,gust,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
+const SN=SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}),{shards,spike,onde,etau,petals,storm,tornado,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
 return{ENT3,NAI,GES,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();

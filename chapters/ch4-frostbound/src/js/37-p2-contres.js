@@ -5,7 +5,7 @@ const NS2=(()=>{const N=FEU4,sin=Math.sin,cos=Math.cos,S01=O2.S01,PI=Math.PI,Sl=
 function plaie(c,p,e,o){N.balafre(c,p[0],p[1],e,{R:o.R||52,n:o.n||5,seed:o.seed,vie:1,dir:o.dir});N.accroche(c,o.fl||[[p[0]-10,p[1]+10,34],[p[0]+8,p[1]+4,42],[p[0]+22,p[1]+14,28]],gt,es((e-.06)/.14)*(1-es((e-.55)/.4)),o.seed);
   N.bouffee(c,p[0],p[1]-8,e-.12,{n:10,d:58,r:15,monte:84,vie:.92,seed:o.seed,a:-PI/2,ouv:2.2});N.braises(c,p[0],p[1],e,{n:26,R:150,dir:o.bd,ouv:o.bo,seed:41+o.seed,vie:.95})}
 /* estoc rendu : un trait de feu qui perce la cuirasse et ressort dans son dos */
-function lance(c,s,t,Tc,Th,e,A,CU){const an=Math.atan2(CU[1]-A[1],CU[0]-A[0]),L=Math.hypot(CU[0]-A[0],CU[1]-A[1]),X=u=>[lerp(A[0],CU[0],u),lerp(A[1],CU[1],u)-16*sin(PI*Math.min(1,u))];
+function lance(c,s,t,Tc,Th,e,A,CU){const an=Math.atan2(CU[1]-A[1],CU[0]-A[0]),X=u=>[lerp(A[0],CU[0],u),lerp(A[1],CU[1],u)-16*sin(PI*Math.min(1,u))];
   if(e<0){const u=Math.pow(S01(t,Tc+.12,Th-Tc-.12),1.25);if(u<=0){N.masse(c,A[0],A[1],15*S01(t,Tc,.12),gt*2,{fx:.9,fy:-.3});return}
     N.flux(c,X,v=>3+17*Math.pow(v,1.6)*(1+.12*sin(gt*40)),Math.max(0,u-.75),u,gt,{v:5,vol:11,n:15,dents:1.5});
     const p=X(u),q=X(Math.min(1,u+.03)),a=Math.atan2(q[1]-p[1],q[0]-p[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);for(const [l,w,col] of [[74,8,'#ffb14e'],[66,5,'#ffe9ae'],[54,2.4,'#fffdf0']]){c.fillStyle=col;c.beginPath();c.moveTo(l,0);c.quadraticCurveTo(l*.3,-w*1.3,-l*.5,0);c.quadraticCurveTo(l*.3,w*1.3,l,0);c.fill()}c.restore();return}

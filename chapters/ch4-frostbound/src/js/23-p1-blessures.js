@@ -1,7 +1,7 @@
 /* ---------- les blessures des Frères de givre (planche docs/planches/c4-freres-blessures-2.html, décision docs/decisions/2026-12-23-blessures-v2.md) ----------
    L'exception : on ne cherche pas à les exploser, le corps, la capuche, les bras et la robe restent entiers. Dessinées par BR4 (24-p1-boss.js).
    1, rage 1 : un cristal sur deux casse dans leur dos, le bord de la pèlerine se déchire, la neige tombe. 2, rage 2 ou contre de l'ultime : les derniers cristaux, une déchirure un peu plus haute. */
-const FB=(()=>{const {T,cl,ez,lp,poly,ligne,brise,cristal,TAU}=K4,sin=Math.sin,cos=Math.cos,H=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const FB=(()=>{const {T,cl,ez,lp,cristal,TAU}=K4,sin=Math.sin,cos=Math.cos,H=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 /* b.bl : état ; b.tB : instant du choc qui l'y met ; b.jets : ce qui est tombé, {e : le choc, t : son instant, u : où il se tenait, s : -1 s'il tournait le dos à la porte} */
 const N=b=>!b.bl?0:gt<b.tB?b.bl-1:b.bl;
 const traj=(c,L)=>{c.beginPath();L.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]))},pol=(c,L,col)=>{traj(c,L);c.closePath();c.fillStyle=col;c.fill()};
