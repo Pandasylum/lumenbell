@@ -66,7 +66,7 @@ function eclat(c,L,m,v,o){o=o||{};const n=L.length,lx=-.62,ly=-.78,r=o.r||'obs';
     if(d>.25){c.strokeStyle=T(r,Math.min(1,v+.5*(o.ct||1)),.55+.45*d);c.lineWidth=o.ar||1.2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}
   /* reflet de verre */if(o.ref!==0){const a=L[0],b=L[1];c.fillStyle=T(r,.9,.32);c.beginPath();c.moveTo(lp(a[0],m[0],.25),lp(a[1],m[1],.25));c.lineTo(lp(b[0],m[0],.35),lp(b[1],m[1],.35));c.lineTo(lp(b[0],m[0],.6),lp(b[1],m[1],.6));c.closePath();c.fill()}}
 /* blessure : fêlure sombre où luit l'Umbryn ; et accroc d'étoffe */
-const fis=(c,L,w,k)=>{w=w||2.4;k=k==null?1:k;brise(c,L,T('ombre',0),w*2.1);if(k){brise(c,L,T('lum',.3,.6*k),w*1.500);brise(c,L,T('lum',.68,k),w*.6)}brise(c,L.map(q=>[q[0]-w*.7,q[1]+w*.6]),T('acier',.95,.5),.9)};
+const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
 /* L : quatre coins, le haut (0, 1) puis le bas (2, 3) ; le bord s'effiloche, des fils traversent, un lambeau se retrousse */
 const accroc=(c,L,r)=>{const q=rn(Math.round(Math.abs(L[0][0]*7+L[0][1]*13+L[2][1]*3))+5),A=[(L[0][0]+L[1][0])/2,(L[0][1]+L[1][1])/2],Z=[(L[2][0]+L[3][0])/2,(L[2][1]+L[3][1])/2],l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],w=Math.hypot(L[1][0]-L[0][0],L[1][1]-L[0][1])*.5+.8,N=6,at=(k,d)=>[A[0]+u[0]*l*k+n[0]*d,A[1]+u[1]*l*k+n[1]*d],G=[A],D=[];
   for(let i=1;i<N;i++){const k=i/N,z=w*Math.pow(Math.sin(Math.PI*Math.pow(k,.7)),.9),e=1;G.push(at(k+(q()-.5)*.08,z*(e+(q()-.5)*.75)));D.push(at(k+(q()-.5)*.08,-z*(e+(q()-.5)*.75)))}const C=G.concat([Z],D.reverse());
