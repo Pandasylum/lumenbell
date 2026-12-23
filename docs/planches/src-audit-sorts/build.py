@@ -5,7 +5,7 @@ Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, 
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q=sys.argv[1]
 rd=lambda f:(H/f).read_text(encoding='utf-8')
-CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4'}[Q]
+CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c3-casse':'ch3'}[Q]
 s=(R/f'site/{CH}/index.html').read_text(encoding='utf-8')
 def sub(a,b,n=1):
     global s
@@ -13,11 +13,29 @@ def sub(a,b,n=1):
 if CH=='ch1':sub('LB.loop.add(frame);\n})();\n</script>',rd(Q+'.js')+'\nLB.loop.add(frame);\n})();\n</script>')
 if CH=='ch4':sub('LB.menu.show(false);applyLang();\n\n})();',rd(Q+'.js')+'\n})();')
 if CH=='ch2':sub('S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);\n\n})();','S.d=DIFFS.normal;S.phase=2;applyLang();\n'+rd('c2-joueur.js')+rd(Q+'.js')+'\n})();')
+if CH=='ch3':
+    sub('LB.menu.show(false);\napplyLang();LB.loop.add(loop);\n\n})();','LB.menu.show(false);applyLang();LB.menu.hide();\n'+rd(Q+'.js')+'\n})();')
+    # raté sous un dôme : il se brise tout de suite (vortex relâché trop tôt compris), le coup est compté quand le sort l'atteint
+    sub('function hurt(th){S.hp=',"function hurt(th){if(window.__AP&&!th.choc&&(th.tot!=null||th.g==='pass')){th.choc=1;S.crush={t0:gt,ser:th.ser,bleu:1};S.choc={t:gt+(th.tot!=null?.24:.14),th};return}S.hp=")
+    sub("S.hurtT=gt;if((th.g==='rel'","S.hurtT=gt;if(!th.choc)if((th.g==='rel'")
+    sub("LB.hero.step(S.pl,dt,{gesture:'block'});","LB.hero.step(S.pl,dt,{gesture:'block'});if(S.choc&&gt>=S.choc.t){const q=S.choc.th;S.choc=null;hurt(q);if(S.mode!=='play')return}")
+    sub('{seed:(Cr.t0*10|0)+5}','{seed:(Cr.t0*10|0)+5,bleu:Cr.bleu}')
 if 1:
     # cadre d'ordinateur, comme sur les autres planches
     sub("A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}","A.X=120}")
     sub("ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?Math.min(X,(s.width-aw)/2*W/aw):0}","ar=null;E=A.E=120}")
 if Q=='c1-souffle':sub("{win:T.flwin+.03,grace:0}","window.__AP?null:{win:T.flwin+.03,grace:0}",2)
+if CH=='ch4':
+    # raté sous un dôme levé : il se brise, le sort se referme sur le Veilleur, puis le touche ; les trois phases
+    sub('function juger(){const F=S.f,p=S.pl;',rd('c4-casse.js')+'function juger(){const F=S.f,p=S.pl;')
+    X='window.__AP?(%s.br!=null||!S.held&&%s):'
+    sub("if(q.res==='tient'){if(!S.held&&gt<q.th+q.long-.12)rate(q);","if(q.res==='tient'){if("+X%('q','gt<q.th+q.long-.12')+"!S.held&&gt<q.th+q.long-.12){if(!window.__AP||br4(q))rate(q)}")
+    sub("if(b.res==='tient'){if(!S.held&&t<b.t-.12)rateP2(s,b);","if(b.res==='tient'){if("+X%('b','t<b.t-.12')+"!S.held&&t<b.t-.12){if(!window.__AP||br4(b))rateP2(s,b)}")
+    sub("if(b.res==='tient'){if(!S.held&&t<b.t-Z.fin)rate3(b);","if(b.res==='tient'){if("+X%('b','t<b.t-Z.fin')+"!S.held&&t<b.t-Z.fin){if(!window.__AP||br4(b))rate3(b)}")
+    sub("if(h.pose==='hold')LB.drawDome(c,VX,VY,{a:LB.domeAlpha(T-S.pressT)","brise4(c,VX,VY);if(h.pose==='hold')LB.drawDome(c,VX,VY,{a:dome4(LB.domeAlpha(T-S.pressT))")
+    sub("if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome","brise4(c,VX,VY);if(v.dome>0)LB.drawDome(c,VX,VY,{a:dome4(v.dome)");sub("if(v.dome>0)LB.drawDome(c,VX,HY,{a:v.dome","brise4(c,VX,HY);if(v.dome>0)LB.drawDome(c,VX,HY,{a:dome4(v.dome)")
+    sub("function rondeR(s,t){const R=P2T.r1","const rondeR=(s,t)=>rondeR0(s,t)*pince4();function rondeR0(s,t){const R=P2T.r1")
+    sub("r0=LB.DOME_FX.r+8,cx=","r0=(LB.DOME_FX.r+8)*colle4(R,T),cx=")
 if Q=='c4-pages':
     sub('function drawPages(c,b,q,st,P,T,cam,ph){',rd('c4-pages-dessin.js')+'function drawPages(c,b,q,st,P,T,cam,ph){if(window.__AP&&q.long)return pagesTour(c,b,q,st,P,T,cam,ph);')
     # il s'arrête le temps du tenir, sous son dôme, au lieu du pas de côté gardé
@@ -25,6 +43,15 @@ if Q=='c4-pages':
     sub("if(T-F.touche<.5)h.pose='hurt';","if(h.tient)h.pose='hold';if(T-F.touche<.5)h.pose='hurt';")
     sub("function pose(q,b,t){Object.assign(","function pose(q,b,t){if(window.__AP&&q.long){const th=t+q.r;if(!S.f.m.some(s=>s.t0===th+q.long)){allure(0,.35,th-.35);allure(1,.5,th+q.long)}}Object.assign(")
     sub("if(i){F.q.pop();q.dup=1}else L.push(q)","q.rg=i;q.nb=D.length;if(i){F.q.pop();q.dup=1}else L.push(q)")
+if Q!='c1-souffle':   # le dôme se brise dans sa couleur : bleu, ou ambre s'il prévenait de la fatigue
+    sub("LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{","LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{bleu:o&&o.bleu,")
+    sub("K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:","K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:o.bleu?['#e6faff','#8fd6f2','#3f86b4','#c9efff']:")
+    sub("10,.3,'#ffb84a',.42)","10,.3,o.bleu?'#7fd0f5':'#ffb84a',.42)");sub("ca+PI,2.6,420,OR,5,y,.8)","ca+PI,2.6,420,o.bleu?GLACE:OR,5,y,.8)")
+if Q in('c2-dessus','c2-tenirs'):
+    # la lumière chevauche le dôme ; raté, il se brise d'où pesait le sort, qui tombe sur lui, puis le touche
+    sub('LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});','LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});if(window.__AP&&ph===3)NV.D.avant();')
+    sub('(gt-S.domeBurst)/LB.DOME_CRUSH)','(gt-S.domeBurst)/LB.DOME_CRUSH,window.__AP&&S.brise?{ca:-S.brise.h,bleu:S.brise.bleu}:0)')
+    sub('if(gt>=th.ta&&gt<=th.tb){if(S.pl.s',"const br=window.__AP?NV.D.rate(th):0;if(br===1)continue;if(gt>=th.ta&&(gt<=th.tb||br)){if(br===2||S.pl.s")
 if Q=='c2-dessus':
     sub('NV.cone=(c,s,tx,w0,w1',rd('c2-dessus-dessin.js')+'NV.cone=(c,s,tx,w0,w1')
     sub('if(full)return NV.cone(c,s,tx,13,52,al,rt);','if(full)return NV.D.rayon(c,s,tx,52,al,rt)||NV.cone(c,s,tx,13,52,al,rt);')
@@ -36,7 +63,7 @@ if Q=='c2-dessus':
     sub('D.lp(P0[1],P1[1],D.eio(pre)):P1[1];','D.lp(P0[1],P1[1],D.eio(pre)):P1[1]-NV.D.roue(x,100);')
     sub('D.lp(P1[0],D.IMP.x-170,ro)','D.lp(P1[0],D.IMP.x-(window.__AP?290:170),ro)')
     # on tient pour de vrai, jusqu'à ce que le sort ait quitté le bord du dôme (136 au lieu de 88, 80 ou 70)
-    sub("if(S.pl.s!=='act'){if(!th.safe)","if(S.pl.s!=='act'||window.__AP&&!S.held){if(!th.safe)")
+    sub("if(br===2||S.pl.s!=='act'){if(!th.safe)","if(br===2||S.pl.s!=='act'||window.__AP&&!S.held){if(!th.safe)")
     B='(window.__AP?136:%s)'
     sub('tb:ts+D*(940-HX+R)/1000','tb:ts+D*(940-HX+'+B%'R'+')/1000',2);sub('s1=(940-HX+R)/1000','s1=(940-HX+'+B%'R'+')/1000');sub('s1=(HX+R+60)/1000','s1=(HX+'+B%'R'+'+60)/1000')
     sub('tb:ts+D*((1000-(HX-70))/1080)','tb:ts+D*((1000-(HX-'+B%'70'+'))/1080)');sub('tb:ts+D*((940-HX+80)/1000)','tb:ts+D*((940-HX+'+B%'80'+')/1000)',2)
@@ -44,19 +71,19 @@ if Q=='c2-tenirs':
     sub('NV.cone=(c,s,tx,w0,w1',rd('c2-dessus-dessin.js')+'NV.cone=(c,s,tx,w0,w1')
     # le faisceau géant s'écrase sur le dôme et coule par-dessus, jamais dedans
     sub('const a=1-clamp((gt-th.tb)/.6,0,1),w=120;NV.cone(','const a=1-clamp((gt-th.tb)/.6,0,1),w=120;if(NV.D.geant(ctx,top,tx,w*(1+.03*Math.sin(gt*38)),rt,th)){if(gt<th.tb)S.shake=Math.max(S.shake,5);return}NV.cone(')
-    sub('if(gt>=th.ta&&gt<=th.tb){if(S.pl.s',"if(window.__AP&&th.ts==null&&th.k!=='wheel'&&!th.held&&S.pl.s!=='act'&&gt<th.ta+.3)continue;if(gt>=th.ta&&gt<=th.tb){if(S.pl.s")
+    sub('if(gt>=th.ta&&(gt<=th.tb||br)){',"if(window.__AP&&th.ts==null&&th.k!=='wheel'&&!th.held&&S.pl.s!=='act'&&gt<th.ta+.3)continue;if(gt>=th.ta&&(gt<=th.tb||br)){")
 if Q=='c4-tenirs':
     A='window.__AP&&'
     # 0,3 s de grâce au début d'un tenir, phases I et II
     sub("q.res='tient';q.parf=true}else rate(q);continue}","q.res='tient';q.parf=true}else if("+A+"gt<q.th+.3)continue;else rate(q);continue}")
     sub('if(!q.res&&q.th>gt-.03&&',"if(!q.res&&q.th>gt-("+A+"q.g==='tenir'?.3:.03)&&")
-    sub("b.res='tient';else rateP2(s,b)}","b.res='tient';else if("+A+"t<de+.3)continue;else rateP2(s,b)}")
+    sub("b.res='tient';else rateP2(s,b)}","b.res='tient';else if("+A+"t<de+.3){if(t>=de+.3-CASSE.chute&&b.se==null){b.se=1;S.serre=gt}continue}else rateP2(s,b)}")
     # relâcher de la phase III : fenêtre commune, trop tôt = le vortex se défait
     sub("t>=b.t-P3T.lacher.avance)","t>=b.t-(window.__AP?LB.hero.dur('dodge').act:P3T.lacher.avance))")
     sub("else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}","else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}")
     # le dôme prévient aux trois quarts de la fatigue
     W="warn:window.__AP&&(S.held?S.amb=gt-S.pressT>.75*LB.HERO_T.release.fatigue[S.dk]:S.amb)"
-    sub("{a:LB.domeAlpha(T-S.pressT),t:T}","{a:LB.domeAlpha(T-S.pressT),t:T,"+W+"}");sub("LB.drawDome(c,VX,VY,{a:v.dome,t:T})","LB.drawDome(c,VX,VY,{a:v.dome,t:T,"+W+"})");sub("warn:v.domeWarn",W)
+    sub("{a:dome4(LB.domeAlpha(T-S.pressT)),t:T}","{a:dome4(LB.domeAlpha(T-S.pressT)),t:T,"+W+"}");sub("LB.drawDome(c,VX,VY,{a:dome4(v.dome),t:T})","LB.drawDome(c,VX,VY,{a:dome4(v.dome),t:T,"+W+"})");sub("warn:v.domeWarn",W)
     # tenu bien avant le sort : le dôme se voit quand même
     sub("const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,Z=P3T.tenue;","const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,Z=P3T.tenue;if("+A+"S.held&&gt-S.pressT>=LB.HERO_T.release.min&&!G.charge&&!G.act.some(a=>a.k==='tenir'&&a.rel==null)){const n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir'){G.act.forEach(a=>{if(a.rel==null)a.rel=gt});G.act.push({k:'tenir',t0:gt,rel:null})}}")
     # un tenir réussi ne compte pas comme un parfait
@@ -67,7 +94,7 @@ pre="<script>window.__h=1000;performance.now=()=>window.__h;window.__tic=()=>{wi
 i=s.index('<head>')+6;s=s[:i]+pre+s[i:]
 i=s.rindex('</body>');s=s[:i]+rd('planche.html')+s[i:]
 s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
-T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Lever le dôme un peu tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV'}[Q]
+T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Lever le dôme un peu tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c3-casse':'Tenir raté au Chapitre III'}[Q]
 s=re.sub(r'<title>.*?</title>',f'<title>LumenBell · {T}, avant / après</title>',s,count=1)
 o=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'audit-{Q}.html'
 o.write_text(s,encoding='utf-8');print(o,len(s)//1024,'Ko')

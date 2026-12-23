@@ -1,9 +1,9 @@
 /* Le long flot (planche audit-c4-pages) : les pages sortent du registre une à une, chacune prend sa place autour du Veilleur ; l'anneau est fermé quand il faut tenir, il accélère et se resserre, puis se défait dans la neige.
-   PO : N pages ; v0, vitesse de l'anneau (rad/s) ; fl, vol jusqu'à l'orbite ; R, rayon au début et à la fin ; h, [bas, pas, étages] et rang, l'ordre des étages ; part, où elles rejoignent l'anneau (rad), en miroir si elles viennent de derrière ; en rage 2, les trois Frères se partagent les pages (q.rg, q.nb) ; defait, durée de la chute (s) */
-const PO={N:18,v0:5.6,v1:9,fl:.42,R:[164,132],h:[22,24,6],rang:[0,3,1,5,2,4],part:-.35,taille:[.5,1.35],defait:1.5};
-const pagesTour=(c,b,q,st,P,T,cam,ph)=>{const lg=q.long,F=q.th+lg,e=T-F;if(T<q.t0-.3||e>8)return;const {w,sm,lp,pt,prof,HZ}=ORB,cx=VX+6,sol=VY+4,nb=q.nb||1,A0=q.dir<0?Math.PI-PO.part:PO.part,ec=(q.ch-cam)*sm(w(e,0,.3)),
+   PO : N pages ; v0, vitesse de l'anneau (rad/s) ; fl, vol jusqu'à l'orbite ; R, rayon au début et à la fin ; h, [bas, pas, étages] et rang, l'ordre des étages ; part, où elles rejoignent l'anneau (rad), en miroir si elles viennent de derrière ; en rage 2, les trois Frères se partagent les pages (q.rg, q.nb) ; defait, durée de la chute (s) ; colle, rayon quand le dôme se brise ou manque : elles s'abattent sur lui, puis s'éparpillent */
+const PO={N:18,v0:5.6,v1:9,fl:.42,R:[164,132],h:[22,24,6],rang:[0,3,1,5,2,4],part:-.35,taille:[.5,1.35],defait:1.5,colle:46};
+const pagesTour=(c,b,q,st,P,T,cam,ph)=>{const lg=q.long,cr=q.br!=null,F=cr?q.br+CASSE.chute:q.res==='rate'?q.tr:q.th+lg,e=T-F;if(T<q.t0-.3||e>8)return;const {w,sm,lp,pt,prof,HZ}=ORB,cx=VX+6,sol=VY+4,nb=q.nb||1,A0=q.dir<0?Math.PI-PO.part:PO.part,ec=(q.ch-cam)*sm(w(e,0,.3)),
     tour=u=>{let a=PO.v0*(Math.min(u,q.th)-q.th);if(u>q.th){const d=Math.min(u,F)-q.th;a+=PO.v0*d+(PO.v1-PO.v0)*d*d/(2*lg)}if(u>F){const d=Math.min(u-F,.7);a+=PO.v1*(d-d*d/1.4)}return a},
-    k=sm(w(T,q.th-.7,q.th))*(1-sm(w(e,0,.4))),R=lp(PO.R[0],PO.R[1],sm(w(T,q.th,F))),a0=tour(T);
+    k=sm(w(T,q.th-.7,q.th))*(1-sm(w(e,0,.4))),R=lp(lp(PO.R[0],PO.R[1],sm(w(T,q.th,q.th+lg))),PO.colle,cr?Math.pow(w(T,q.br,F),2):q.res==='rate'?sm(w(e,0,.12)):0),a0=tour(T);
   if(ph==='sol')return q.dup||ORB.ombre(c,cx,sol,R,.3*k);
   const dos=ph==='dos';if(dos)bookShape(c,P.hand[0]-cam,P.hand[1],es((T-(q.t0-.3))/.45)*(1-es((T-(F+.2))/.5)),q.dir);
   if(dos&&!q.dup)ORB.vents(c,cx,sol,T,{n:7,R,H:150,a:a0,al:.9*k},true);
