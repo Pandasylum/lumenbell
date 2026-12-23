@@ -22,7 +22,7 @@
 //     l'esquive puis esquive son retour non plus ; un joueur qui l'esquive et laisse passer son retour prend un coup.
 //     Regle de serie (30 octobre) : esquiver une illusion n'est pas une faute de serie (pat.ok reste vrai) ; seule la reception du coup
 //     de retour casse la serie (pat.ok faux) ;
-//  5. premier faisceau du Phare (BEACON_LEARN) : attente du maintien, glissement sans degat, une seule fois (voir plus bas).
+//  5. lecon « tenir » (TENIR.lecon) : la vague de larmes, tout premier sort du chapitre, attend le dome, passe dessus sans degat, une seule fois (voir plus bas).
 const launch=require('./launch');const bot1=require('./ch1-bot'),bot2=require('./ch2-bot');
 const which=process.argv[2]||'all',errs=[],near=(a,b)=>Math.abs(a-b)<.02;
 const PH=[[1,'I'],[2,'II'],[3,'III']],dist=H=>{const c={};H.forEach(h=>c[h]=(c[h]||0)+1);return JSON.stringify(c)};
@@ -149,24 +149,21 @@ const PH=[[1,'I'],[2,'II'],[3,'III']],dist=H=>{const c={};H.forEach(h=>c[h]=(c[h
    if(r.clean!==(want===0))errs.push('illusion '+dk+' '+mode+' : serie '+(r.clean?'propre':'cassee')+', '+(want===0?'propre':'cassee')+' attendue');
    if(mode==='ignore'&&r.back)errs.push('illusion '+dk+' ignoree : un retour a ete lance');
    if(mode!=='ignore'&&!r.back)errs.push('illusion '+dk+' '+mode+' : pas de retour')}
-  // 5. premier faisceau du Phare (BEACON_LEARN) : Facile et Normal, il attend le maintien (dome affiche en entier) aussi longtemps qu'il faut, puis glisse sans degat ;
-  //    une fois reussie, la lecon ne revient plus (LB.lecon) tant que la sauvegarde n'est pas effacee ; Difficile : inchange (pas d'attente, coup recu).
+  // 5. lecon « tenir », vague de larmes de la Voix : Facile et Normal, c'est le tout premier sort, elle attend le maintien (dome affiche en entier) aussi longtemps qu'il faut, puis passe
+  //    sur le dome sans degat ; une fois reussie, la lecon ne revient plus (LB.lecon) tant que la sauvegarde n'est pas effacee ; Difficile : pas d'attente.
   for(const dk of ['easy','normal','hard']){
-   const r=await pg.evaluate(dk=>{const T=__t,o={},step=s=>{for(let i=0;i<Math.round(s*60);i++)T.step(1/60)};
-    const essai=()=>{T.startRun(dk,true);T.jumpPhase(3);for(let i=0;i<60*20&&T.S.mode!=='card';i++)T.step(1/60);T.go();
-     const S=T.S;S.threats=[];S.pat=null;S.nextAt=1e9;S.hp=S.hpMax=99;step(.1);
-     const ts=T.gt+1,D=1.2,th={k:'beam',t0:ts-1,dark:.3,ts,D,dir:-1,ta:ts+D*.622,tb:ts+D*.798,real:true,hold:true};
-     th.pat=S.pat={ths:[th],ok:true,perf:0,nReal:0};S.threats.push(th);return{S,th}};
+   const r=await pg.evaluate(dk=>{const T=__t,o={},step=s=>{for(let i=0;i<Math.round(s*60);i++)T.step(1/60)},attend=(f,s)=>{for(let i=0;i<s*60&&!f();i++)T.step(1/60);return !!f()};
+    const essai=()=>{T.startRun(dk,true);T.jumpPhase(1);for(let i=0;i<60*20&&T.S.mode!=='card';i++)T.step(1/60);T.go();T.S.hp=T.S.hpMax=99;return T.S};
     localStorage.removeItem('lb-ch2-lecon');
-    let {S,th}=essai();step(4.5);o.waits=!!S.learn.th;step(20);o.stillWaiting=!!S.learn.th&&!th.done;o.hitsWait=S.hits;
-    if(dk==='hard')return o;
-    T.down();step(.6);o.released=!S.learn.th;step(1.2);o.res=th.res;o.hits=S.hits;T.up();
-    ({S,th}=essai());step(4.5);o.again=!!S.learn.th;return o},dk);
-   const tag='faisceau '+dk+' : ';
+    let S=essai();o.waits=attend(()=>S.learn&&S.learn.th,12);if(dk==='hard')return o;
+    if(!o.waits)return o;const th=S.learn.th;o.k=th.k;o.first=S.threats.every(x=>x.k==='wail');o.hitsAvant=S.hits;step(20);o.stillWaiting=S.learn.th===th&&!th.done;o.hitsWait=S.hits;
+    T.down();step(.6);o.released=!S.learn.th;attend(()=>th.res,2);o.res=th.res;o.hits=S.hits;T.up();
+    S=essai();o.again=attend(()=>S.learn&&S.learn.th,8);return o},dk);
+   const tag='lecon tenir '+dk+' : ';console.log(tag+JSON.stringify(r));
    if(dk==='hard'){if(r.waits)errs.push(tag+'Difficile ne doit pas attendre');continue}
-   if(!r.waits||!r.stillWaiting)errs.push(tag+'le faisceau doit attendre le maintien');
-   if(r.hitsWait)errs.push(tag+'coup recu pendant l\'attente');
-   if(!r.released)errs.push(tag+'pas repris au maintien');if(r.res!=='ok'||r.hits)errs.push(tag+'doit glisser sans degat ('+r.res+', '+r.hits+' coup)');
+   if(!r.waits||!r.stillWaiting)errs.push(tag+'la vague doit attendre le maintien');if(r.k!=='wail'||!r.first)errs.push(tag+'le tout premier sort doit etre la vague de larmes');
+   if(r.hitsWait||r.hitsAvant)errs.push(tag+'coup recu avant ou pendant l\'attente');
+   if(!r.released)errs.push(tag+'pas reprise au maintien');if(r.res!=='ok'||r.hits)errs.push(tag+'doit passer sans degat ('+r.res+', '+r.hits+' coup)');
    if(r.again)errs.push(tag+'lecon reussie : elle ne doit pas revenir')}
   errs.push(...perr);await b.close();
  }

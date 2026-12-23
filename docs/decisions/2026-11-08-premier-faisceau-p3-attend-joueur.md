@@ -1,5 +1,7 @@
 # Phare (P3) : le premier faisceau attend le joueur (8 novembre 2026)
 
+> Remplacée le 23 déc. 2026 : la leçon est passée à la phase I, sur la première vague de larmes (`2026-12-23-c2-tenirs.md`).
+
 **Décision (validée)** : apprendre le geste « maintenir = dôme » par la pratique. Chapitre II seul (`chapters/ch2-silent-bells/`), Facile et Normal ; Difficile et l'Épreuve inchangés.
 
 - **Comportement** : le premier faisceau du combat (Partie 1) s'arrête `lead` s avant d'atteindre le Veilleur et ne repart que lorsque le dôme est affiché en entier (maintien). Il glisse alors sur le dôme sans dégât (`safe`). Les faisceaux suivants sont inchangés. Le temps de toutes les menaces à venir est suspendu pendant l'attente : aucun autre rythme n'est modifié.

@@ -6,8 +6,8 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 | À l'image | Geste | Réussi |
 |---|---|---|
 | Ça vole droit, ça claque, ça tombe | **Taper** : un appui bref au contact | le coup s'arrête sur la garde |
-| Ça entoure le Veilleur, ou un souffle éclate autour de lui, ou ça pèse sur lui | **Tenir** jusqu'à la fin | le dôme tient, le sort s'épuise |
-| Ça balaie d'un bord à l'autre (rayon, vague, roue) | **Tenir** le temps que ça passe | le sort monte sur le dôme, passe par-dessus et continue |
+| Ça tourne autour du Veilleur, ou un souffle éclate autour de lui, ou ça pèse sur lui | **Tenir** jusqu'à la fin | le dôme tient, le sort s'épuise |
+| Ça balaie d'un bord à l'autre (rayon, vague, roue, tempête) | **Tenir** le temps que ça passe | le sort monte sur le dôme, passe par-dessus et continue |
 | Ça entoure et ça se laisse absorber : un vortex se forme | **Tenir, puis relâcher** quand la boule est pleine et tremble | la boule repart |
 | Un ennemi marche sur lui, une petite boule se forme (C3) | **Tenir, puis relâcher** au contact | il est repoussé |
 | Ça arrive au ras du sol | **Sauter** : un appui ; mur ou grosse boule (C4 phase I), tenir puis relâcher, sans vortex | il passe par-dessus |
@@ -18,19 +18,33 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 - Le geste se devine à l'image avant de se faire, même quand il change à l'intérieur d'un sort. Un même signe ne demande jamais deux gestes.
 - Le visuel dure autant que le geste : ni appui sans image, ni image sans appui.
 
-## Entourer
-Le sort tourne vraiment autour du Veilleur, en deux passes : derrière lui, plus petit et plus sombre ; devant lui, plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` (C4), `48-p3-fx.js` (C3).
+## Deux façons de montrer un tenir
+Kevin, 23 déc. 2026, 22 h 33. Chaque sort tenu en suit une, et une seule ; deux sorts qui se ressemblent prennent chacun la leur (encre du requin : elle passe dessus ; étoile volée : elle tourne).
+- **Il tourne autour de lui** : vraiment, en deux passes, derrière lui plus petit et plus sombre, devant lui plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` (C4), `48-p3-fx.js` (C3).
+- **Il passe par-dessus le dôme** : il monte sur la courbe dès qu'il en touche le **bord**, jamais à partir de la moitié, coule de l'autre côté et continue sa route. Déjà fait : `49-sur-dome.js` (C2).
 
-## Balayer
-Règle de Kevin (23 déc. 2026, 20 h 03) : un tenir n'arrête jamais net un sort qui balaie. Dôme levé, le sort passe par-dessus et continue sa route ; sans dôme, ou relâché avant la fin, il traverse le Veilleur et le touche.
+Une goutte ou une étoile qui s'arrête devant lui ne dit rien : il faut que ça l'entoure et que le dôme se lève.
+
+## Le dôme
+Les mêmes suites partout (Kevin, 23 déc. 2026, 20 h 03 à 21 h 37).
+
+| Le joueur | À l'image | PV |
+|---|---|---|
+| tient jusqu'à la fin | le sort ne s'arrête jamais net, il ne rentre jamais dans le dôme | 0 |
+| ne fait rien | le sort traverse le Veilleur et le touche | -1 |
+| relâche trop tôt, ou fatigue | le dôme se brise **toujours**, là où le sort pesait ; le sort retombe et touche 0,14 s après | -1 |
+| appuie trop tard | le coup est déjà compté ; l'appui lève un dôme qui éclate aussitôt, rien ne se tient | -1, un seul |
+
+- Éclats de la couleur du dôme : bleus, ambre si l'alerte de fatigue était commencée.
+- Un sort tenu rate donc de façon fluide : le même sort continue, jamais un effet à part.
 
 ## Vortex, toujours la même suite
-1. Le sort l'entoure. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Renvoyée ou non. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les rages et les ultimes gardent leur foudre.
+1. Le sort l'entoure ou passe sur le dôme. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Je relâche : renvoyée ou non. Relâchée avant d'être pleine : le dôme se brise. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les rages et les ultimes gardent leur foudre.
 
 Un seul code (`LB.vortex`), seule la matière change : celle du sort, telle qu'elle est dessinée en jeu.
 
 ## Temps d'un tenir
-- Il commence quand le sort est sur lui, sans attente, avec 0,3 s de grâce. Prise plus tard, la garde ne sert plus : le sort touche.
+- Il commence quand le sort est sur lui, sans attente. 0,3 s de grâce seulement si le sort l'**entoure** déjà sans le toucher ; aucune pour ce qui frappe ou qui passe.
 - Un court temps de lecture avant, ni nul ni long (0,35 s aux cloches-pièges du C2).
 - Même durée en Normal et en Difficile, plus courte en Facile seulement. Garde prise dès que le sort l'entoure, il reste 0,3 s avant la fatigue du Difficile.
 - Entre le coup précédent et le contact du tenir : au moins 1,4 s en Normal, 1,5 s en Difficile, le temps de recharger.
@@ -43,6 +57,7 @@ Un seul code (`LB.vortex`), seule la matière change : celle du sort, telle qu'e
 | C4, grande taille et grand feuillet | 0,6 s d'appui dans les trois difficultés | `2026-12-23-c4-orbites.md` |
 | C4 phase III | appuyer sur un souvenir rend 1 PV au boss | `2026-12-21-c4-p3-sorts.md` |
 | C2 | des tenirs, aucun vortex | `2026-12-21-refonte-da.md` |
+| C2, Voix et Ancien | le bouton lève un dôme si une vague est le prochain coup, sinon il esquive ou bloque | `2026-12-23-c2-tenirs.md` |
 
 ## Avant de coder un sort
 Planche avant / après avec la barre des temps sous l'image (annonce, geste, contact, récupération), validée par Kevin. Temps dans les tables du chapitre. Commun : `LB.hero` (gardes, fatigue, relâcher), `LB.vortex`, `LB.drawDome`, `LB.contre`.
