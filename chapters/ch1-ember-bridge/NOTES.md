@@ -177,3 +177,10 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - Phase I : `JET_O` suit les plaies du corps pendant la rage, `repose` le remet en place.
 - États comparés à l'ancien dessin sur neuf séries : identiques. Temps par image sur serveur : médiane de -9 à +7 ms selon la série (mesure bruitée). Pas mesuré sur Redmi.
 - Les planches des gestes, des sorts et des entrées se rebâtissent sur le site d'avant ce lot : `corps.py` est maintenant dans `26-boss-body.js`.
+
+## 23 déc. 2026 · Sorts et contres repeints (`SRT`, 27-sorts.js)
+
+- Dessin seul. `SRT.marteau` lit `G.swTrail` en angle autour de la main, jamais en ligne droite ; `SRT.corps(opt)` donne le geste du Veilleur pendant les contres de la Fonderie (`opt.anim`), rien en mouvement réduit.
+- `FXN.croissant(c, x, y, angle, rayon)` : un seul appel, les tons et les lambeaux sont dedans.
+- Rayon, éclat d'un coup porté, corps qui tire : `LB.contre`.
+- États et PV identiques à l'ancien dessin sur sept séries. Temps par image sur serveur : de -11 à +10 ms selon la série, mesure bruitée. Pas mesuré sur Redmi.

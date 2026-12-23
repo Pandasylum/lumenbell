@@ -1,0 +1,38 @@
+lit=lambda n:lire(n)
+# II : la place des reflets ; le tirage du reflet qui frappe suit la même place
+rep("function place(s,j,t){",lit('orbite.js')+"\nfunction place(s,j,t){if(ORB.on)return ORB.reflets(s,j,t);")
+rep("o={j,e,flip:q.flip,x:lerp(P[0],q.x,u)","o={j,e,z:u*(q.z||0),f:q.f,mx:lerp(1,q.mx||1,u),vit:ORB.on&&!mort?ORB.vit(t):0,flip:q.flip,x:lerp(P[0],q.x,u)")
+rep("o.s=lerp(o.s,.9,z);o.e=f;o.flip=true}","o.s=lerp(o.s,.9,z);o.e=f;o.flip=true;o.net=true;o.mx=lerp(o.mx,1,z)}")
+rep("SO4.refletBrise(c,q,q.mort):SO4.poseReflet(","SO4.refletBrise(c,q,q.mort):ORB.on?ORB.poser(c,q):SO4.poseReflet(")
+# III : les copies, la tempête, son contre
+rep("copie(c,b,t,X,sg){const f=b.from,","copie(c,b,t,X,sg){if(ORB.on){const E=S01(t,sg.th+.15,.9),Q=ORB.copies(t,b,copieP).sort((p,q)=>p.z-q.z),bu=p=>sg.contre.k==='rate'?0:ez(S01(t,sg.contre.t+.25+p.j*.07,.35));X.back.push(()=>{const k=S01(t,b.from-.6,.6)*(1-S01(t,b.t,.3));ORB.ombre(c,VX+10,HY,150,.34*k);for(const p of Q)if(p.z<0)ORB.copie(c,p,X,E,bu(p))});X.front.push(()=>{for(const p of Q)if(p.z>=0)ORB.copie(c,p,X,E,bu(p))});return}const f=b.from,")
+rep("tempete(c,b,t,X){const T=b.t,","tempete(c,b,t,X){if(ORB.on)return ORB.tempete(c,b,t,X,gueule2(X.S,X.T),leaf);const T=b.t,")
+rep("c.fillStyle='rgba(4,10,24,.38)';c.beginPath();c.ellipse(VX+(v.opt.dx||0),HY+1,","  for(const f of X.back)f();const brOn=ORB.on&&touche&&t>C.t&&C.k==='brasier',brO={N:NS4,leaf,flame,choc:hitFx,AMB},brP=brOn&&sPt(Rq,T,.45,0);if(brOn)ORB.brasier(c,S01(t,C.t,Th-C.t),t-Th,T,brP,true,brO);\n  c.fillStyle='rgba(4,10,24,.38)';c.beginPath();c.ellipse(VX+(v.opt.dx||0),HY+1,")
+rep("if(k==='brasier')cBrasier(c,u,e,T,bd);","if(k==='brasier'){if(brOn)ORB.brasier(c,u,e,T,bd,false,brO);else cBrasier(c,u,e,T,bd)}")
+rep("return F1})();\n","return F1})();\n"+lit('matieres.js'))
+rep("function render(c,sg,t,T){","function render(c,sg,t,T){ORB.lie(VX,HY,S3);")
+rep("const u=s.repris?1:es(S01(t,D[0]+j*D[2],D[1]));if(u<=0)continue;const q=place(s,j,mort?s.th:t),","const Oa=ORB.on&&!s.repris&&t<3.4?ORB.arrive(s,j,t):null,u=Oa?Oa.u:s.repris?1:es(S01(t,D[0]+j*D[2],D[1]));if(u<=0)continue;const q=Oa||place(s,j,mort?s.th:t),")
+rep("o.dev=o.y>VY+4||j===jf;","o.dev=(ORB.on?o.z>0:o.y>VY+4)||j===jf;")
+rep("for(const q of ronde)if(!q.dev)refletP2(c,q);","const roV=ORB.on&&s1&&s1.k==='rage1'&&s1.th==null?ORB.vit(t1):0,roR=roV>0?rondeR(s1,t1)+14:0,roA=roV>0?ORB.rot(s1,t1):0;if(roV>0){ORB.ombre(c,VX,VY,roR,.3*roV);ORB.vents(c,VX,VY+4,t1,{n:7,R:roR,H:70,a:roA,al:roV*.8},true)}for(const q of ronde)if(!q.dev)refletP2(c,q);")
+rep("for(const q of ronde)if(q.dev)refletP2(c,q);","for(const q of ronde)if(q.dev)refletP2(c,q);if(roV>0)ORB.vents(c,VX,VY+4,t1,{n:7,R:roR,H:60,a:roA,al:roV*.8},false);")
+rep("G4.tenir(c,T,{t0:a.t0,tp:Math.max(f,a.t0+.35)","(ORB.on?ORB.boule:G4.tenir)(c,T,{t0:a.t0,tp:Math.max(f,a.t0+.35)")
+
+# III : les tenirs longs de la tempête et du flanc
+rep("const LEAD={fouet:","const LEAD=ORB.LEAD={fouet:")
+rep("if(k==='flanc'){hold(T-1.9);add(T-1.25,{X:556,Y:206,a:-.05,gash:1.7,jaw:.7});","if(k==='flanc'){const v=ORB.av(b);hold(T-1.9-v);add(T-1.25-v,{X:556,Y:206,a:-.05,gash:1.7,jaw:.7});if(v>0)add(T-.7,{X:566,Y:200,a:-.09,gash:1.95,jaw:.9});")
+rep("if(k==='tempete'){hold(T-2.0);add(T-1.55,{X:660,Y:176,a:.2,jaw:.2});add(T-1.1,{X:590,Y:214,a:-.18,jaw:1});","if(k==='tempete'){const v=ORB.av(b);hold(T-2.0-v);add(T-1.55-v,{X:660,Y:176,a:.2,jaw:.2});add(T-(v?1.3:1.1)-v,{X:590,Y:214,a:-.18,jaw:1});if(v>0)add(T-.9,{X:596,Y:209,a:-.13,jaw:.95});")
+rep("p=ez(S01(t,T-1.35,.5))*(1-S01(t,T-.03,.12))","p=ez(S01(t,T-1.35-ORB.av(b),.5))*(1-S01(t,T-.03,.12))")
+rep("u=((X.T*(.6+.35*r())+r())%1),e=Math.pow(u,1.5)","u=(((X.T+ORB.asp(b,t))*(.6+.35*r())+r())%1),e=Math.pow(u,1.5)")
+
+# les deux sorts qui pèsent sur le dôme
+rep("res:null,n:G.pied++,son:0},o);","res:null,n:G.pied++,son:0},k==='taille'&&ORB.app?{long:.6}:null,o);")
+rep("else if(k==='taille'){tient(ar);add(t-.32,'over',1);","else if(k==='taille'&&b.long){const c0=t-b.long,Q=ORB.APP;tient(ar-b.long);add(c0-.32,'over',1);add(c0-.16,'over');add(c0,Q.a,2,-1);add(t-.02,Q.b,1);add(t+.14,Q.r,1);add(t+.55,Q.f,1);add(t+.7,Q.f)}\n    else if(k==='taille'){tient(ar);add(t-.32,'over',1);")
+rep("for(const b of s.b){const U=b.t,k=b.k,u=t-U;if(u<-3||u>2.4)continue;\n    if(k==='estoc'||k==='ras'||k==='taille'){const d=P2S[k].a,p=S01(t,U-d,d)","for(const b of s.b){const U=b.t,k=b.k,u=t-U;if(u<-3||u>2.4)continue;\n    if(k==='estoc'||k==='ras'||k==='taille'){const d=P2S[k].a,p=S01(t,U-ORB.pese(b,'taille')-d,d)")
+rep("else if(k==='taille'){SO4.choc(c,u,[VX+104,VY-88]);","else if(k==='taille'){ORB.racle(c,t,b,fl);SO4.choc(c,u,[VX+104,VY-88]);")
+rep("if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1,.6)),b.big)","if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-ORB.pese(b,'taille'),.6)),b.big)")
+rep("feuillet(c,b,t,X){const T=b.t,t0=T-1.35;","feuillet(c,b,t,X){const T=b.t,Lp=ORB.pese(b,'feuillet'),Tc=T-Lp,t0=Tc-1.35;")
+rep("f=Math.pow(S01(t,T-.26,.26),1.8),e=t-T;X.front.push(()=>{\n      if(e<0)grandePage(","f=Math.pow(S01(t,Tc-.26,.26),1.8),e=t-T;if(Lp&&e<0)X.back.push(()=>{if(t>=Tc){const w=(t-Tc)/Lp,k1=1-Math.pow(1-Math.min(1,w*2.2),2),k2=.62*k1+.38*w;ORB.drape(c,VX+4,234+9*w,1.12,-.06,.52,k2,S01(w,.55,.45),S3.pg[0])}else grandePage(c,lp(lp(600,VX+42,k),VX+4,f),lp(322,150,k)-Math.sin(k*Math.PI)*70+f*84,.14+.98*k,lp(-.5,-.06,k)+(1-k)*k*2,lp(1,.42,k)+f*.1,X.T)});X.front.push(()=>{\n      if(Lp&&e<0);else if(e<0)grandePage(")
+rep("const r=lp(0,d*1.0,ez(S01(e,0,.5)));","const r=lp(Lp?d*.5:0,d*1.0,ez(S01(e,0,.5)));")
+rep("clash(c,e,[VX+36,HY-132]);splash(c,VX+10,HY-120,e,26,330,13);","clash(c,e,[VX+36,HY-132]);splash(c,VX+10,HY-120,e,26,330,13);if(Lp){for(let i=0;i<5;i++){const d=i%2?-1:1;splash(c,VX+4+d*(70+9*i),HY-108+7*i,t-Tc-i*.11,4,150,14+i)}}")
+rep("if(k==='feuillet'){hold(T-1.6);","if(k==='feuillet'&&b.from!=null){const c0=T-ORB.pese(b,k);hold(c0-1.6);add(c0-1.15,{x:588,y:314,qa:-1.2});add(c0-.5,{x:640,y:216,qa:-1.5,sl:.6});add(c0-.28,{x:642,y:214,qa:-1.5,sl:.6});add(c0,{x:578,y:300,qa:-.55},2);add(T-.02,{x:566,y:322,qa:-.3});add(T+.12,{x:584,y:296,qa:-.5});add(T+.8,{})}\n    else if(k==='feuillet'){hold(T-1.6);")
+rep("c.translate(VX+10+d*(60+110*eo(e/.7)),262+","c.translate(VX+10+d*(60+110*eo(e/.7)),(Lp?248:262)+")

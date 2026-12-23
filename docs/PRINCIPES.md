@@ -15,6 +15,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 | Combos, pauses, nombre d'éléments | allégés | référence | ceux du Normal |
 | Fenêtre / PV du Veilleur | 0,666 s / 6 | 0,333 s / 4 | 0,25 s / 3 |
 | Fatigue du tenir | 4 s | 2,5 s | 2 s |
+| Durée d'un tenir | plus courte | celle du Difficile | calée sur sa fatigue, 0,3 s de reste |
 | Boss, phases I-II (III) | 8 PV (6), 1 rage | 10 PV, 1 rage | 14 PV (12), 2 rages |
 
 - Difficile se distingue par ces valeurs et par un sort plus complexe ou une mécanique par boss, avec modération.

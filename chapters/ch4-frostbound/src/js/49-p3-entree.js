@@ -30,4 +30,4 @@ return{
  /* la plume fend l'air : un trait d'encre file, gèle devant le Veilleur et tombe en éclats */
  devant(c,t,T){pages(c,t,true);const d=t-6.03;if(d>0&&d<.62){const s=S1(d,0,.17),q=S1(d,0,.3);const A=[600,250],M=[470,238],Z=[344,392],P=[];for(let i=0;i<=30;i++){const u=lp(Math.max(0,q-.62),s,i/30),v=1-u;P.push([v*v*A[0]+2*v*u*M[0]+u*u*Z[0],v*v*A[1]+2*v*u*M[1]+u*u*Z[1]])}const g=S1(d,.18,.16),a=1-S1(d,.4,.2);c.save();c.globalAlpha*=a;ruban(c,P,u=>1+11*Math.pow(Math.sin(Math.PI*Math.min(1,.08+u*.95)),1.3),RUB.encre);if(g>0){c.globalAlpha*=g;rim(c,P,'rgba(214,242,250,.95)',2.4)}c.restore()}
   splash(c,344,404,t-6.2,30,330,843);const e=t-6.2;if(e>0&&e<1.3)chips(c,350,398,e,{n:18,v:290,s:12,seed:844,a0:-2.9,da:2.6,life:1.2,g:700})}};})();
-return{SALLE,render,seg,trSeg,luneDraw,finDraw:FIN3.scene,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:P3T.fin.d,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();
+return{SALLE,render,seg,trSeg,luneDraw,finDraw:FIN3.scene,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:P3T.fin.d,GEST,BLW,VX,HY,perdu,refait,renvoie,depart,cible,oeil,prepare,vide}})();

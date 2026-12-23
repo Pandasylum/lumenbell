@@ -414,6 +414,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
 - Chapitre VII (pas encore jouable) : lore et textes écrits ; on monte la dernière tour, où les portraits des anciens se mettent à bouger.
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
+- Les entrées et les fins de phase ont maintenant leur ambiance sonore.
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
 - Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
 - Chapitre VI (pas encore jouable) : le dragon, Vharos et le monstre portent sur eux chaque rage encaissée, cornes et ailes brisées comprises.
@@ -454,9 +455,14 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Tous les chapitres : la garde du Veilleur est une lame de verre bleu qui plie et renvoie le coup ; il encaisse avec tout le corps.
 - Un blocage parfait passe à l'or et laisse un cristal près de la lanterne ; toute la série parfaite, les cristaux partent sur le boss.
 - Un dôme tenu trop longtemps se fissure, puis vole en éclats.
+- C4 : les reflets, les pages et la tempête tournent vraiment autour du Veilleur, derrière puis devant lui.
+- C4 : la tempête, le ventre du Grand Blanc, la grande lame et la grande page se tiennent pour de bon, jusqu'à ce que le sort cède.
 - C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
 - C3 : après chaque rage, les Égarés et le chef sont vraiment blessés : l'écorce vole, la chemise et le visage du villageois reparaissent, les ramures cassent. Rien ne guérit, jusque dans leur chute.
 - C3, phase III : on tape ce qui claque, on tient ce qui nous entoure ; feuilles, fumée et lucioles tournent vraiment autour du Veilleur, et la boule repart dans la tête du boss.
 - C3 : un tenir se tient pour de bon, du moment où l'effet nous entoure jusqu'au choc ; à chaque contre, le corps du boss encaisse.
 - C3, rages : la ronce descend de la voûte au lieu de traverser l'Égaré, la souche et le Cerf rugissent de tout leur corps, et le dernier assaut du Cerf finit sur sa charge, tenue jusqu'au choc.
 - C3 : les trois entrées de boss sont de vraies scènes. Les villageois se tordent et deviennent les Égarés chacun à leur façon, le chef arrive à pas lourds et tire les siens à lui, la souche s'arrache du sol en trois efforts.
+
+- C1 : le marteau du Colosse arrache une flamme à l'air, ses tornades sont de vraies langues de feu.
+- C1 : le contre de la rage court sous les dalles et crève le pont jusque sous le Colosse.
