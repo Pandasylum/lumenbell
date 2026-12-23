@@ -155,3 +155,7 @@ Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` com
 ## 22 déc. 2026 · Scènes de phase
 
 `LB.scene` (`25-scene.js`) : `joue(k, passe, trial)`, `fin()`, `coupe()`, `passe()`, `touche(e)`. Le chapitre ne tient aucun drapeau de scène.
+
+## 23 déc. 2026 · Interface masquée et entrées de phase
+
+Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.scene.plan(c, cam, k)` recadre et pose les bandes, `cle2` interpole une table de cadrage, `nom` écrit le nom du boss. Un test qui clique la frise pendant une scène passe par `e.click()` (bouton masqué).

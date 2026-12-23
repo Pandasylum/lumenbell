@@ -298,6 +298,7 @@ function drawOver(t){
 /* aide visuelle (LB.help, décochée par défaut) : la frise commune (LB.cue.track, shared/js/28-ui.js), les trois phases. Appui (tap, block) ;
    rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs en phase III, sinon AIDE3.hold s avant). */
 const AIDE3={hold:.3,dy:14};
+const NOM_IN=2.6;   /* entrées de phase : le nom paraît ce temps avant le combat (s) */
 function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().act;
   for(const th of S.th){if(th.res)continue;const d=th.ti-t;
     if(th.g==='rose')m.push({a:d,b:d,g:'still'});
@@ -327,4 +328,6 @@ function drawScene(ctx2,now){
   drawCue(now);DY3.braises(X);X.restore();
   X.setTransform(k,0,0,k,0,0);
   const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');X.fillStyle=vg;X.fillRect(0,0,W,H);
-  drawOver(now)}
+  drawOver(now)
+  /* le nom du boss à la fin de chaque entrée (planche entrées, 22 déc.) */
+  if(S.mode==='intro'){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}

@@ -160,8 +160,9 @@ function colBody(toP){
    pas lourds entre deux attaques (foulée, durée d'un pas, levée du pied ; instants depuis le début du repos : pied lointain puis proche en avant,
    proche puis lointain en arrière), secousse et poussière à chaque pied posé ; penché menaçant au repos ; lissages (s). */
 /* entree : l'arrivée au pont (visuel et son du pas ; rien du combat) : distance, nombre de pas, durée d'un pas, part du pas où le pied bouge, courbe du pied (il tombe d'un coup),
-   levée, tassement et son retour (s), secousse, instants du cri et du début du combat. Cinq pas lents, un arrêt entre chaque : lourd, jamais vif. */
-const COL_V={entree:{dist:320,pas:5,duree:.72,appui:.6,lourd:1.9,lever:10,tasse:9,retour:.5,secousse:8,cri:4.0,fin:5.0},ox:-40,foulee:26,pas:.42,lever:13,av:[.3,.75],ar:[2.6,3.0],secousse:2.5,menace:[-.07,3,.015],lisse:.25,regard:[-.22,.16,.6]};
+   levée, tassement et son retour (s), secousse, instants du cri (le nom paraît) et du début du combat,
+   cadrage (planche entrées, 22 déc. : [t, zoom, centre x, centre y, décalage y], LB.scene.plan). Cinq pas lents, un arrêt entre chaque : lourd, jamais vif. */
+const COL_V={entree:{dist:320,pas:5,duree:.72,appui:.6,lourd:1.9,lever:10,tasse:9,retour:.5,secousse:8,cri:4.0,fin:6.2,cam:[[0,1.3,700,0],[2.6,1.3,700,0],[4,1.15,640,300],[5.6,1.15,640,300],[6.2,1,480,270]]},ox:-40,foulee:26,pas:.42,lever:13,av:[.3,.75],ar:[2.6,3.0],secousse:2.5,menace:[-.07,3,.015],lisse:.25,regard:[-.22,.16,.6]};
 const CW={G:null,fF:0,fN:0,mv:null,m0:0,lt:null,lix:null,menace:0,eyes:0,look:0,dust:[],pose:0};
 /* Entrée : pied lointain puis pied proche, demi-pas au début et à la fin ; le corps est porté par les pieds (G.ix = leur milieu) */
 function colPieds(t){
@@ -746,5 +747,11 @@ function render(){
   fxBlesse(G.hurt);   /* l'éclair d'impact est la nuit qui se referme (fxNuit, sous les personnages) */
   if(G.mode==='intro'&&G.it<.7){ctx.fillStyle='rgba(0,0,0,'+(1-G.it/.7)+')';ctx.fillRect(0,0,W,H)}   /* entrée en jeu : la scène sort du noir */
   if(G.p2&&G.pl.s==='final'){const fa=clamp01((G.pl.t-2.9)/.8);if(fa>0){ctx.fillStyle='rgba(0,0,0,'+fa+')';ctx.fillRect(0,0,W,H)}}
+  if(G.mode==='intro')planEntree(ctx,COL_V.entree,G.it,COL_V.entree.cri,CARD1.eye);
+}
+/* scène d'entrée des trois phases : cadrage, bandes, nom du boss (LB.scene) */
+function planEntree(c,E,t,at,eye){
+  const reste=E.fin-t;LB.scene.plan(c,LB.scene.cle2(E.cam,t),reste/LB.SCENE_T.efface);
+  LB.scene.nom(c,t-at,eye,CHAPTER.boss(),CHAPTER.color,reste);
 }
 

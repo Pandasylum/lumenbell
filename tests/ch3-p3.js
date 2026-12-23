@@ -11,7 +11,7 @@ for(const dk of list){
   await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
   await pg.click('#menu [data-diff='+dk+']');await avance(pg,36000);
-  await pg.click('#phases [data-ph="3"]');await attends(pg,'#go');
+  await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');
   const card=await pg.evaluate(()=>({mode:window.__lbTest.c3.S().mode,ph:window.__lbTest.c3.S().ph,hp:window.__lbTest.c3.S().bossHp,eye:document.getElementById('ovEye').textContent}));
   await pg.click('#go');await avance(pg,300);
   if(P2ONLY)await pg.evaluate(()=>{const S=window.__lbTest.c3.S();S.part=2;S.wd={crown:1,armR:1};S.sps=[]});   // essai de la seule partie 2

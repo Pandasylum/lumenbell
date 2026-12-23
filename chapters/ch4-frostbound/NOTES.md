@@ -20,3 +20,4 @@
 - 22 déc. 2026 · Hauts faits : `4-glisse` (`tombeDans`), `4-bond` (`relacheP1`), `4-douze` (contre de la ronde), `4-copie` (naissance du Grand Blanc), `4-mordu` (aucun coup pris au Grand Blanc, `G.recu`) ; ratés déclarés par `LB.feats.spoil('feinte')` et `spoil('souvenir')`. Les tests ch4-p1, p2 et p3 les vérifient.
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+- 22 déc. 2026 : indices du lore (docs/decisions/2026-12-23-indices-c4.md) : `page4` porte l'en-tête et la signature ; le Frère de l'entrée s'arrête à 46 (et non 78) pour que sa main reste lisible.
