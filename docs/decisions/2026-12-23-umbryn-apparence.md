@@ -26,6 +26,7 @@ L'Umbryn est validé par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), su
   - tout est détruit autour, ses deux mains bien visibles (Kevin, 13 h 11 : une version aux murs encore debout refusée, « on a perdu beaucoup ») : la salle n'est plus qu'un morceau de sol entre ses doigts, une colonne, des moignons, des pans de mur suspendus ; le puits reste ouvert et trois de ses bras en sortent. Le trône a disparu avec l'alcôve ;
   - les débris volent, « ça ne me gêne pas », mais avec du volume (Kevin, 13 h 17 : « on dirait juste des images fixes ») : vrais blocs épais qui basculent, éclairés du côté de l'œil ; il les aspire en spirale, les cloches les repoussent (`debris.js`) ;
   - la grande cloche flotte légèrement, ses deux chaînes rompues pendent (Kevin, 13 h 20 : « bizarre de la voir tenir comme ça ») ;
+  - avant la rupture, la salle est celle validée le 23 décembre à 13 h 19 (alcôve à mur plat, trône, portrait du Premier) ; tout est détruit ensuite ;
   - cette reprise attend l'avis de Kevin. Le septième portrait n'y est pas : sa place (au-dessus du trône) attend l'avis de Kevin.
 - La dernière chaîne casse, il sort entier du puits. L'éclipse devient son œil, dans une fente géante bordée de dents ; ses mains se referment de chaque côté.
 - Détails ajoutés à sa demande (1 h 28, « un peu de détails, léger ») : rides, pores, veines, maillons avalés par la chair, entailles des doigts, stries des griffes et des crocs. Validés à 1 h 36 (« parfait »).

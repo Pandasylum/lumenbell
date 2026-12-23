@@ -48,4 +48,4 @@ function draw(c,i,t){const s=etat(i,t),q=camera(i,s),T0=s.c;c.save();c.translate
    /* d'abord un trait de lumière */const l=cl((T0-6.9)/.5)*(1-cl((T0-7.7)/.35));if(l>0){const h=262*ez(cl((T0-6.9)/.7));lueur(c,E[0],E[1],120,.5*l,'220,214,255');c.fillStyle=`rgba(255,255,255,${l})`;c.beginPath();c.moveTo(E[0]-6,E[1]-h);c.quadraticCurveTo(E[0]-14-3,E[1],E[0]+6,E[1]+h);c.quadraticCurveTo(E[0]+3-8,E[1],E[0]-6,E[1]-h);c.fill()}}}}
  if(i===0){const f=ez(cl((T0-22.8)/1))+(1-ez(cl(T0/.6)));if(f>0){c.fillStyle=`rgba(3,2,8,${Math.min(1,f)})`;c.fillRect(-300,-300,1700,1100)}}
  c.restore();vign(c,.55)}
-return{plans:R_T,init(){LB.dpr=Math.max(2,LB.dpr||1);LI.BC[0]=785;LI.BC[1]=100;UM.init();SL.init();K6.R.nuit=NU;CO.init();DB.init()},draw};
+return{plans:R_T,init(){LB.dpr=Math.max(2,LB.dpr||1);LI.BC[0]=785;LI.BC[1]=100;UM.init();PR.init();SL.init();K6.R.nuit=NU;CO.init();DB.init()},draw};
