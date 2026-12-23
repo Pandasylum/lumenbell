@@ -153,7 +153,7 @@ const RAIS=[[452,330,46,112,.2,0],[492,424,20,56,.16,1.3],[404,238,16,48,.12,2.1
 function rais(c,t,s){c.save();c.globalCompositeOperation='screen';RAIS.forEach((q,i)=>{c.globalAlpha=(.82+.18*Math.sin(t*.45+q[5]))*(1-.45*(s.roi||0));c.drawImage(Q.r[i],110,-150,480,640)});c.restore();
   const r=rn(19);for(let i=0;i<40;i++){const u=((r()+t*(.012+r()*.02))%1),z=r()*2-1,x=lp(452,330,u)+z*lp(40,100,u)+8*Math.sin(t*.5+i),y=-20+u*480;c.fillStyle=`rgba(255,250,236,${(.2+.6*r())*Math.sin(Math.PI*u)*(.5+.5*Math.sin(t*(.8+r())+i))})`;const q=.8+r()*1.6;c.fillRect(x,y,q,q)}}
 /* bannières de l'ordre, pendues à la corniche ; l'air du puits les tire vers lui */
-function voiles(c,t){for(const [i,h,ph,v] of [[-5,150,0,.5],[-4,126,1.7,.54],[-3,112,3.1,.58]]){const z=pa(AC(i),R0-60,HS+190),s=z[2];S7.oriflamme(c,z[0],z[1],34*s*1.15,h*s*1.5,t*.8+ph,ph,v)}}
+function voiles(c,t,seul){for(const [i,h,ph,v] of [[-5,150,0,.5],[-4,126,1.7,.54],[-3,112,3.1,.58]]){if(seul!=null&&i!==seul)continue;const z=pa(AC(i),R0-60,HS+190),s=z[2];S7.oriflamme(c,z[0],z[1],34*s*1.15,h*s*1.5,t*.8+ph,ph,v)}}
 /* la gorge respire : lueur froide et volutes */
 function gorge(c,t,s){const [px,py,rx,ry]=UM.PUITS;c.save();c.beginPath();c.ellipse(px,py,rx,ry,0,0,TAU);c.clip();const g=c.createRadialGradient(px,py+26,8,px,py+26,rx);g.addColorStop(0,`rgba(132,104,220,${.3+.12*Math.sin(t*1.2)})`);g.addColorStop(1,'rgba(132,104,220,0)');c.fillStyle=g;c.fillRect(px-rx,py-ry,2*rx,2*ry);c.restore()}
 /* les logements des six tours, sur le cercle de laiton : allumés ou muets, ils répondent à la cloche */
