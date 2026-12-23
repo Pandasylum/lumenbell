@@ -228,6 +228,8 @@ const FIN3CUE=(F=>[[F.b3,'thunder',.8],[F.pose,'hoof'],[F.pose,'fist',.7],[F.pos
   .concat(Array.from({length:F.glasN},(_,i)=>[F.glas+i*F.glasP,'knell'])))(SP.p3b.ultc.f);
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 let ENT3L=null;
+/* de la souche au cerf : son bras claque, trois battements de plus en plus forts, elle éclate en deux coups, un sabot, l'autre, il bondit, s'ébroue, se cabre, brame et retombe (secondes depuis la foudre) */
+const NAISL=(N=>[[N.bras,'fist',.7],...N.bat.map((b,i)=>[b,'fist',.6+.2*i]),[N.fente[0],'split'],[N.fente[0]+.02,'barkBreak'],[N.fente[1],'rootsBreak'],[N.fn[1],'hoof',.7],[N.ff[1],'hoof',.8],[N.saut[0]+.06,'barkBreak'],[N.saut[1],'hoof'],[N.saut[1]+.02,'fist',.7],[N.ebr[0],'idleDeer'],[N.cabre[2]-.1,'deerCall'],[N.cabre[4],'fist'],[N.cabre[4]+.02,'hoof'],[N.cabre[4]+.03,'sol']])(SP.p3a.naiss);
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil;
@@ -258,11 +260,7 @@ function sfxStep3(){
   ctrSfx(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
-  if(m==='trans'){const u=gt-S.transT,N=SP.p3a.naiss,n=u-SP.p3a.riposte.hit;   /* trois battements sourds, la souche se fend (rootsBreak d'avant + éclats), le cerf retombe sur ses sabots, puis brame */
-    z.nb=z.nb||0;if(z.nb<2&&n>=N.bat[z.nb]){z.nb++;sfx('fist')}
-    if(!(z.ko&16)&&n>=N.saut[1]){z.ko|=16;sfx('hoof')}
-    if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}
-    if(!(z.ko&8)&&n>=N.brame[0]){z.ko|=8;sfx('deerCall')}}
+  if(m==='trans'){const n=gt-S.transT-SP.p3a.riposte.hit;z.en=z.en||{};if(n>0)ENTSON(z,n,NAISL)}
   if(m==='ko'){const u=gt-S.koT;z.fd=z.fd||{};FIN3CUE.forEach(([a,k,v],j)=>{if(u>=a&&!z.fd[j]){z.fd[j]=1;if(u-a<.25)sfx(k,v)}})}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
@@ -281,23 +279,23 @@ function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;z.en=z.en||{};
   ENT1L=ENT1L||P1.groups[0].flatMap(i=>{const q=ENT1.Q0[i];return[[q.e,'candleOut'],[q.l+.3,'stepLeaf'],[q.p,'roots'],[q.p+.02,'barkBreak',.6],[q.p+.5,'awaken']]}).concat(ENT1.CH.filter(c=>c[0]>7).map(([a,f])=>[a,'slap',f]),[[7.6,'hum'],[I.step,'sol'],[I.cri[1],'rage'],[I.cri[2],'idleG2']]);
   ENTSON(z,ct,ENT1L)}
 /* ---------- intro et outro du chapitre : secondes dans le carton (CINE3_D), sons de la table SND_FX ----------
-   CUE3[intro|outro][carton] = liste [seconde, effet] ; un pas marche toutes les STEP_EVERY secondes. Les cartons durent au moins LB.CINE_T.min (6 s). */
+   CUE3[intro|outro][carton] = liste [seconde, effet, force] ; un pas marche toutes les STEP_EVERY secondes. Les cartons durent au moins LB.CINE_T.min (6 s). */
 const stepsAt=(a,b,e)=>{const o=[];for(let t=a;t<b-1e-6;t+=e||STEP_EVERY)o.push([+t.toFixed(2),'stepLeaf']);return o};
 const CUE3={
   intro:[
-    [[.1,'wind']],                                                                                                                                            /* A : la forêt, le vent */
-    [...[0,1,2].flatMap(i=>stepsAt(CT.b.t0+i*CT.b.step,CT.b.t0+i*CT.b.step+CT.b.walk)),...[0,1,2].map(i=>[+(CT.b.t0+i*CT.b.step+CT.b.walk+CT.b.drop).toFixed(2),'sheaf'])],   /* B : le cortège de bougies, les gerbes posées */
-    [[1.1,'bellDull'],[5.6,'bellDull']],                                                                                                                       /* C : la cloche muette */
-    [[CT.d.perdu,'candleOut'],[CT.d.debut,'transform'],...[0,1,2,3].map(i=>[+(CT.d.yeux[0]+i*CT.d.yeux[1]).toFixed(2),'eyes'])],                                /* D : la bougie s'éteint, la transformation, les yeux */
-    [[.3,'swell'],...stepsAt(0,CT.e.walk)]                                                                                                                     /* E : le Veilleur entre dans le bois, le titre */
+    [[.1,'wind'],...stepsAt(.4,5.6,.7)],                                                                                      /* A : la forêt ; les trois bougies montent */
+    [...stepsAt(.1,CT.b.arrive[2]),...CT.b.arrive.flatMap(a=>[[+(a+.62).toFixed(2),'villFall',.4],[+(a+CT.b.pose).toFixed(2),'sheaf']])],   /* B : le pas des porteurs, les genoux, les gerbes */
+    [...CT.c.tir.map((a,i)=>[a,'bellDull',[1,.8,.5][i]]),[CT.c.chime,'chime']],                                               /* C : la cloche tire sur ses racines ; la clochette du Sonneur */
+    [[CT.d.souffle-.3,'wind'],[CT.d.souffle,'candleOut'],[CT.d.tombe,'villFall'],[CT.d.perce,'transform'],...[0,1,2,3].map(i=>[+(CT.d.yeux[0]+i*CT.d.yeux[1]).toFixed(2),'eyes'])],   /* D : la rafale, la bougie, les genoux, les racines, les yeux */
+    [[.3,'swell'],...stepsAt(0,CT.e.walk),[CT.e.leve,'raise']]                                                                /* E : le Veilleur entre, lève sa lanterne */
   ],
   outro:[
-    [[.3,'raise'],[CT.o1.spark[0],'spark'],[CT.o1.ig,'ignite'],[CT.o1.clochette[0],'chime']],                                                                  /* 1 : la lanterne rallumée */
-    [[.2,'morning'],...stepsAt(CT.o2.t0+.2,CT.o2.t0+CT.o2.marche,.62)],                                                                                         /* 2 : le matin, ils rentrent */
+    [...stepsAt(0,1.7),[1.7,'raise'],[CT.o1.spark,'spark'],[CT.o1.ig,'ignite'],[CT.o1.clochette[0],'chime']],                 /* 1 : il marche, la lanterne se rallume */
+    [[.2,'morning'],...stepsAt(Math.min(...CT.o2.part)+.2,6.8,.5)],                                                           /* 2 : le matin, ils rentrent */
     [[CT.o3.mont[0],'towerLight'],...Array.from({length:CT.o3.n},(_,i)=>[+(CT.o3.cercle[0]+i*CT.o3.cercle[1]).toFixed(2),'candle']),[+(CT.o3.cercle[0]+CT.o3.n*CT.o3.cercle[1]).toFixed(2),'ringClose']],   /* 3 : la tour, le cercle de bougies */
-    [...CT.o4.glas.map(t=>[t,'knell']),...CT.o4.clochette.map(t=>[t,'chime'])],                                                                                /* 4 : le glas et la clochette du Sonneur */
-    [[.1,'cold']],                                                                                                                                             /* 5 : le nord, le vent froid */
-    [[.2,'book']]                                                                                                                                              /* 6 : le livre de glace */
+    [...CT.o4.glas.map(t=>[t,'knell']),[CT.o4.reponse,'chime']],                                                              /* 4 : la cloche ; le Sonneur s'arrête, écoute, répond */
+    [[.1,'cold']],                                                                                                            /* 5 : le nord, le vent froid */
+    [[.2,'book']]                                                                                                             /* 6 : le livre de glace */
   ]};
 /* les cues de LB.cine : [avancement p du carton, fn] ; p = seconde / durée du carton */
-const cues3=(k,i)=>{const d=Math.max(LB.CINE_T.min,CINE3_D[k][i]);return CUE3[k][i].map(([s,e])=>[s/d,()=>sfx(e)])};
+const cues3=(k,i)=>{const d=Math.max(LB.CINE_T.min,CINE3_D[k][i]);return CUE3[k][i].map(([s,e,v])=>[s/d,()=>sfx(e,v)])};

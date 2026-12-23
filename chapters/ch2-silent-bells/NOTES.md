@@ -137,3 +137,5 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - 23 déc. 2026 : le Phare animé (gestes, rages, dix contres, entrée de 13,8 s) ; `PHG` mène la tour et ses bras, `PHC` les contres, `PHE` l'entrée ; les maillons de la ceinture sont cuits, la chaîne redessinée en direct coûtait 15 à 22 ms (docs/decisions/2026-12-23-phare-animations.md).
 
 - 23 déc. 2026 : passage du Phare à la Sans-Fond animé (`86-cine-fond-naissance.js`, `DA4().NAI`) ; il porte sa caméra, le Veilleur et ses secousses, l'ancienne `naissance` est retirée (docs/decisions/2026-12-23-passage-sans-fond.md).
+
+- 23 déc. 2026 : combat de la Sans-Fond animé ; `FDG` mène le corps et les bras (posture `NV.G2` lue par la déformation de la méduse), `FDP` les cloches-pièges, `FDC` les contres. Durées des tenirs par difficulté dans `BEACON_FX` (`shard.blast`, `gulf.hold`, `dazzle.giant.hold`) et `SP.storm.trapTb`. Anciennes ripostes communes de la phase III retirées (docs/decisions/2026-12-23-sans-fond-combat.md).

@@ -45,10 +45,13 @@ js/49-p3-sorts.js
 js/49-p3-contres.js
 js/49-p3-cine.js
 js/49-phare-gestes.js
+js/49-fond-gestes.js
+js/49-fond-pieges.js
 js/50-counters.js
 js/51-voix-contres.js
 js/51-voix-ronde.js
 js/51-phare-contres.js
+js/51-fond-contres.js
 js/52-fx.js
 js/54-stills.js
 js/61-menu-scene.js
