@@ -301,16 +301,7 @@ function drawVoice(i,alpha,cast,ko,pos){
 /* où sont vraiment le miroir et la gorge du corps i, tels qu'ils viennent d'être dessinés (repère courant) ; null s'il n'est pas à l'écran */
 const voVu=(i,k)=>{const s=VO.ST[i];if(!s||!s[k]||gt-s.vt>.1||gt<s.vt)return null;const m=ctx.getTransform(),d=m.a*m.d-m.b*m.c,X=s[k][0]-m.e,Y=s[k][1]-m.f;return{x:(m.d*X-m.c*Y)/d,y:(m.a*Y-m.b*X)/d}};
 
-/* ---------- blessures des rages, la Voix et l'Ancien (planche docs/planches/blessures-rages.html) ----------
+/* ---------- blessures des rages (planches docs/planches/c2-*-blessures-2.html, décision docs/decisions/2026-12-23-blessures-v2.md) ----------
    S.ble = instants (gt) où les contres des rages 1 et 2 ont touché, posés par damageBoss ; le coup final pose celles qui manquent (Facile, Normal : pas de rage 2).
-   niv : 0 intact, 1, 2 ; la mort et la phase III (l'Ancien devient le Phare) sont toujours au plus abîmé.
-   chute(i, points, sol, eau) : les morceaux de la blessure i tombent des points donnés (repère du monde, retenus au premier passage). T en s. */
-const BLC={T:{chute:.62,rebond:.2,reste:2.2,efface:2.8,fond:.5},
-  eau:['#0e3a42','#1d5c62','#5fa6a4','#a6e3cc','#e4fff4'],   /* l'éclaboussure de la salle inondée : de l'eau, pas la lave du C1 */
-  niv(){if(S.phase===3||S.mode==='ko'||(S.cine&&S.cine.k==='out'))return 2;const b=S.ble||[];return b[1]!=null?2:b[0]!=null?1:0},
-  chute(i,P,sol,eau,des){const T=BLC.T,a=(S.ble||[])[i],u=gt-a;if(a==null||u<0||u>T.efface)return;const M=S.ble['p'+i]||(S.ble['p'+i]=P());if(!M)return;const c=ctx,red=LB.motion.reduced();
-    des.forEach((d,j)=>{const[x0,y0,dx,tr]=[M.x+d.x,M.y+d.y,d.dx,d.tr],q=Math.min(1,u/T.chute),v=u-T.chute,reb=!eau&&v>0&&v<T.rebond?8*Math.sin(v/T.rebond*Math.PI):0,x=x0+dx*q,y=y0+(sol-y0)*q*q-22*Math.sin(q*Math.PI)-reb+(eau&&v>0?22*v/T.fond:0);
-      if(!(eau&&v>T.fond)){c.save();c.globalAlpha*=eau?(v>0?1-v/T.fond:1):1-Math.max(0,(u-T.reste)/(T.efface-T.reste));if(eau){c.beginPath();c.rect(-200,-400,W+400,sol+402);c.clip()}c.translate(x,y);c.rotate(red?tr*.4:tr*q);d.f(c);c.restore()}
-      if(eau&&v>0)LB.fx.eclabousse(c,x0+dx,sol-3,v/.5,22,20,51+j,BLC.eau)})},
-  ancien(){const q=ANCIEN.q;if(!q||!q.av)return;const h=S.kingHeart,f=n=>c=>ANCIEN.put(c,n);
-    BLC.chute(0,()=>({x:h.x+12+q.av[0],y:GY+q.av[1]}),GY-4,false,[{x:0,y:0,dx:30,tr:2.3,f:f('cPla')}]);BLC.chute(1,()=>h,GY-2,false,[{x:-14,y:-34,dx:-56,tr:-1.8,f:f('cTol')}])}};
+   niv : 0 intact, 1, 2 ; la mort et la phase III (l'Ancien devient le Phare) sont toujours au plus abîmé. Dessin : VB (26-voix-plaies.js), AB (35-ancien-corps.js). */
+const BLC={niv(){if(S.phase===3||S.mode==='ko'||(S.cine&&S.cine.k==='out'))return 2;const b=S.ble||[];return b[1]!=null?2:b[0]!=null?1:0}};
