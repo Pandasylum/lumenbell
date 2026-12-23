@@ -1,7 +1,7 @@
 /* Par-dessus le dôme (planche audit-c2-dessus, règle de Kevin, 23 déc. 2026) : un sort qui balaie ne s'arrête jamais net. Dôme levé, il monte sur la courbe, passe par-dessus et redescend de l'autre côté ;
    sans dôme, il traverse le Veilleur. Raté (relâché trop tôt, fatigue) : le dôme se brise, la courbe tombe avec lui (z, 1 à 0) et le sort s'abat sur le Veilleur, touché à ce moment-là. NV.D : k, dôme levé (0 à 1) ; X, son centre dans le repère des maquettes ; H(x), hauteur à franchir en x ; coupe(c), interdit l'intérieur du dôme au dessin.
    Le dôme se forme en 0,27 s : la courbe à franchir monte avec lui, donc rien ne saute. */
-const DM={chute:.14,bord:.12,R:136,mord:9,monte:.5,elan:1.45,patte:[185,.9],pont:32,leve:.2,sol:11,coule:.24,coupeG:.2,large:1.5,marge:3,pied:46,bosse:30,spot:.34,apres:.3,coupe:.14,nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
+const DM={chute:.14,bord:.12,R:136,mord:9,monte:.5,elan:1.45,patte:[185,.9],pont:32,leve:.2,sol:11,coule:.24,coupeG:.2,large:1.5,marge:3,pied:46,bosse:30,pente:.66,fond:26,spot:.34,apres:.3,coupe:.14,nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
 NV.D={passe:()=>S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&(h.dir!==1||h.vg!=null)&&gt<h.ts+h.D+DM.apres),   // le sort vient de passer : le dôme peut tomber, la vague se repose en douceur, le rayon ne retombe pas sur lui
   /* dôme brisé : S.brise {t, k}. rate(th) : 0 rien à signaler, 1 le sort tombe, 2 il touche. Il faut qu'un dôme existe quand le sort est sur lui ; sans dôme, la règle du jeu suit son cours */
   z:()=>{const u=S.brise?(gt-S.brise.t)/DM.chute:1;return u<1?1-u*u:1},tombe:()=>!!S.brise&&gt-S.brise.t<DM.chute,
@@ -55,10 +55,21 @@ NV.D.leve=(g,sh,l)=>{const D=NV.D;if(D.r()<8)return 0;const K=[g[0]+Math.cos(sh)
   let h=0;for(const[x,y,m]of P){const v=D.H(x,m);if(v>0)h=Math.max(h,v-(G-y))}return h};
 /* roue : son moyeu reste à un rayon de la courbe, cloches comprises ; ce qu'il faut lui ajouter en hauteur */
 NV.D.roue=(x,h)=>{const r=NV.D.r();if(r<8)return 0;const R=r+116,d=x-NV.D.X();return Math.max(0,Math.sqrt(Math.max(0,R*R-d*d))-h)*NV.D.z()};
-/* vague : la même vague, portée tranche par tranche par la courbe du dôme ; elle s'amincit au sommet et se referme derrière lui. porte(c, g, z, haut, peins) : tout dessin tenu entre g et z, haut au-dessus du pont */
-let VD=null;NV.D.vague=(c,x,h,al,dir,peins)=>NV.D.porte(c,x-h*1.1,x+h*3.3,h*1.45,peins);
-NV.D.porte=(c,g,z,haut,peins)=>{const D=NV.D,X=D.X(),M=DM.R+DM.pied+8;if(D.k()<.06||z<X-M||g>X+M)return false;
-  const m=c.getTransform(),s=Math.hypot(m.a,m.b),bw=Math.ceil((z-g)*s),bas=26,bh=Math.ceil((haut+bas)*s);if(!VD)VD=document.createElement('canvas');if(VD.width<bw||VD.height<bh){VD.width=Math.max(VD.width,bw);VD.height=Math.max(VD.height,bh)}
-  const o=VD.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,VD.width,VD.height);o.setTransform(s,0,0,s,-g*s,(haut-G)*s);peins(o);
-  c.save();D.coupe(c);const f=D.passe()?cl(D.k()*1.15):1,A=c.globalAlpha,tr=(a,b,dy,k)=>{a=Math.max(a,g);b=Math.min(b,z);if(b-a<=0)return;c.drawImage(VD,(a-g)*s,0,(b-a)*s,bh,a,G+bas-(haut+bas)*k-dy,b-a+.35,(haut+bas)*k)};
-  tr(g,X-M,0,1);tr(X+M,z,0,1);for(let u=X-M;u<X+M;u+=2){const y=D.H(u+1,DM.marge);c.globalAlpha=y>DM.bosse?A*f:A;tr(u,u+2,y>0?y+bas*.5*cl(y/40):0,1-.38*cl(y/DM.R))}c.restore();return true};
+/* vague : la même vague, portée par la courbe du dôme ; elle s'amincit au sommet et se referme derrière lui. L'eau quitte le dôme en pente douce (pente, angle où elle s'en détache), jamais à pic ; ce qui est sous elle se remplit de sa propre masse.
+   porte(c, g, z, haut, ep, peins) : tout dessin tenu entre g et z, haut au-dessus du pont ; ep(x), sa hauteur à cet endroit. Colonnes calées sur les pixels de l'écran, inclinées selon la courbe : aucun joint */
+const PROF=[[-.6,0],[-.5,.5],[-.3,.92],[.2,1.07],[.45,1],[.7,.8],[1.05,.36],[1.4,.18],[1.8,.08],[2.7,0]],prof=v=>{if(v<=PROF[0][0]||v>=2.7)return 0;let i=1;while(v>PROF[i][0])i++;const a=PROF[i-1],b=PROF[i];return lp(a[1],b[1],(v-a[0])/(b[0]-a[0]))};
+let VD=null,VE=null;NV.D.vague=(c,x,h,al,dir,peins)=>NV.D.porte(c,x-h*1.1,x+h*3.3,h*1.45,u=>h*prof((u-x)/h),peins);
+NV.D.pente=x=>{const D=NV.D,r=D.r();if(r<8)return 0;const R=r+DM.marge,d=Math.abs(x-D.X()),a=DM.pente,d0=R*Math.cos(a);if(d<=d0)return Math.sqrt(R*R-d*d)*D.z();const y=R*Math.sin(a)-(d-d0)/Math.tan(a),w=DM.fond*D.k();return(y>w?y:y<-w?0:(y+w)*(y+w)/(4*w))*D.z()};
+NV.D.porte=(c,g,z,haut,ep,peins)=>{const D=NV.D,X=D.X(),M=DM.R*1.62;if(D.k()<.06||z<X-M||g>X+M)return false;
+  const m=c.getTransform(),s=Math.hypot(m.a,m.b),px=u=>Math.round(m.a*u+m.e),un=q=>(q-m.e)/m.a,q0=px(g),bw=px(z)-q0+1,bas=26,bh=Math.ceil((haut+bas)*s);if(!VD)VD=document.createElement('canvas');if(VD.width<bw||VD.height<bh){VD.width=Math.max(VD.width,bw);VD.height=Math.max(VD.height,bh)}
+  const o=VD.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,VD.width,VD.height);o.setTransform(s,0,0,s,m.e-q0,(haut-G)*s);peins(o);
+  c.save();D.coupe(c);const f=D.passe()?cl(D.k()*1.15):1,A=c.globalAlpha,qa=Math.max(q0,px(X-M)),qb=Math.min(q0+bw-1,px(X+M)),plat=(a,b)=>{if(b>a)c.drawImage(VD,a-q0,0,b-a,bh,un(a),G-haut,(b-a)/m.a,haut+bas)};plat(q0,qa);plat(qb,q0+bw-1);
+  /* e : hauteur de la courbe ; k : amincissement ; en dessous de p, la masse est étirée jusqu'au pont ; au-dessus, la vague garde sa forme.
+     Les colonnes se posent sur un second calque en additionnant (lighter) : deux bords voisins font un plein, donc aucune raie. L'écume au pied (h nul) n'est pas étirée */
+  const pas=3,E=DM.R+DM.marge+4,hh=Math.ceil((haut+E+bas)*s),lw=qb-qa;if(lw>0){if(!VE)VE=document.createElement('canvas');if(VE.width<lw||VE.height<hh){VE.width=Math.max(VE.width,lw);VE.height=Math.max(VE.height,hh)}
+    const v=VE.getContext('2d');v.setTransform(1,0,0,1,0,0);v.globalCompositeOperation='source-over';v.clearRect(0,0,VE.width,VE.height);v.globalCompositeOperation='lighter';const K=e=>1-.38*cl(e/DM.R),Y=y=>(haut+E+y)*s;
+    /* chaque colonne est inclinée selon la ligne de crête (h, sa hauteur ici) : c'est elle qui doit être continue */
+    let e0=D.pente(un(qa));for(let a=qa;a<qb;a+=pas){const n=Math.min(pas,qb-a),e1=D.pente(un(a+n)),h=ep(un(a+n/2)),sy=Math.round((haut-.5*h)*s),k0=K(e0),k1=K(e1),k=(k0+k1)/2,y0=Y(-e0-h*k0),i=(Y(-e1-h*k1)-y0)/n,t=y0-(haut-h)*k*s,b=t+sy*k;v.globalAlpha=1-(1-f)*cl(Math.max(e0,e1)/40);
+      v.setTransform(1,i,0,1,a-qa,t);v.drawImage(VD,a-q0,0,n,sy,0,0,n,b-t);v.globalAlpha*=cl((h-4)/14);v.setTransform(1,i,0,1,a-qa,b);if(h>4)v.drawImage(VD,a-q0,sy,n,bh-sy,0,0,n,Math.max(1,hh-b));e0=e1}
+    c.drawImage(VE,0,0,lw,hh,un(qa),G-haut-E,lw/m.a,hh/s)}
+  c.restore();return true};

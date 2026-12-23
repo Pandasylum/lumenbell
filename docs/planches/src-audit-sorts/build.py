@@ -5,13 +5,13 @@ Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, 
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q=sys.argv[1]
 rd=lambda f:(H/f).read_text(encoding='utf-8')
-CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c3-casse':'ch3','c2-tenir-tot':'ch2'}[Q]
+CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c4-vortex':'ch4','c3-casse':'ch3','c2-tenir-tot':'ch2'}[Q]
 s=(R/f'site/{CH}/index.html').read_text(encoding='utf-8')
 def sub(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
 if CH=='ch1':sub('LB.loop.add(frame);\n})();\n</script>',rd(Q+'.js')+'\nLB.loop.add(frame);\n})();\n</script>')
-if CH=='ch4':sub('LB.menu.show(false);applyLang();\n\n})();',rd(Q+'.js')+'\n})();')
+if CH=='ch4':sub('LB.menu.show(false);applyLang();\n\n})();',(rd('c4-vortex-dessin.js')+rd('c4-tenirs.js') if Q in('c4-tenirs','c4-vortex') else '')+(rd(Q+'.js') if Q!='c4-tenirs' else '')+'\n})();')
 if CH=='ch2':sub('S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);\n\n})();','S.d=DIFFS.normal;S.phase=2;applyLang();\n'+rd('c2-joueur.js')+rd(Q+'.js')+'\n})();')
 if CH=='ch3':
     sub('LB.menu.show(false);\napplyLang();LB.loop.add(loop);\n\n})();','LB.menu.show(false);applyLang();LB.menu.hide();\n'+rd(Q+'.js')+'\n})();')
@@ -99,7 +99,7 @@ if Q=='c2-tenir-tot':
     sub("const b=gt-th.ti;if(b>=0&&b<.95){const ok","const b=th.hold?th.res==='hit'?gt-th.okT:-1:gt-th.ti;if(b>=0&&b<.95){const ok")
     sub("if(brise>0)vague(c,front","const fo=NV.D.fond(c,L,gd?1:0,w,h,front,gr);if(!fo&&brise>0)vague(c,front");sub("if(w>h&&w<h+1){const q=w-h;","if(w>h&&w<h+1&&fo!==1){const q=w-h;")
     sub("plank(c,u,5.5,6.8,5.75,","plank(c,NV.D.retard(L,u),5.5,6.8,5.75,");sub("for(const w of L.p1?[t-4.2,u-7.8]:[u-7.8])","for(const w of L.p1?[t-4.2,NV.D.retard(L,u)-7.8]:[NV.D.retard(L,u)-7.8])")
-if Q=='c4-tenirs':
+if Q in('c4-tenirs','c4-vortex'):
     A='window.__AP&&'
     # ce qui l'entoure (ronde, pages) laisse 0,3 s pour lever le dôme ; ce qui le frappe (souffle, grande taille, grand feuillet) n'en laisse pas
     sub("if(t<b.from+Z.grace)break;","if(t<b.from+("+A+"b.k==='feuillet'?0:Z.grace))break;")
@@ -117,12 +117,26 @@ if Q=='c4-tenirs':
     # un tenir réussi ne compte pas comme un parfait
     sub("arrete3(b,true,true)","arrete3(b,!window.__AP,true)",2)
     sub("S.suite=gt+P2T.debut","S.suite=gt+(window.__AP?1:P2T.debut)")
+    # vortex : le sort l'entoure, le dôme se lève, la boule se remplit, elle repart dans la tête du boss
+    U="{morceau,star8,pearl,sPt,eclabousse:NS3.eclabousse,m:'%s'}"
+    sub("larme(c,b,t,X){const T=b.t0||b.t,","larme(c,b,t,X){if(window.__AP)return VTX4.p3(c,b,t,X,"+U%'encre'+");const T=b.t0||b.t,");sub("etoile(c,b,t,X){const T=b.t0||b.t,","etoile(c,b,t,X){if(window.__AP)return VTX4.p3(c,b,t,X,"+U%'etoile'+");const T=b.t0||b.t,")
+    sub("if(k==='larme'){hold(T-2.6);add(T-1.75,","if(k==='larme'){hold(T-2.6);if(window.__AP){add(T-2.38,{X:586,Y:196,a:.06,tear:1,jaw:.2});add(T-2.34,{X:586,Y:196,a:.05,tear:0,jaw:.2});add(T-.2,{X:606,Y:196,a:0})}else add(T-1.75,")
+    sub("b.h0=temps3();G.act.push({k:'charge'","b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge'")
+    sub("else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;","else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;S.brise={t:gt,bleu:true};")
+    sub("if(a.k==='charge'&&r<.1)v.pose='hold';","if(a.k==='charge'&&r<.1)v.pose='hold';if(window.__AP&&a.k==='charge'&&r<.22)v.dome=Math.max(v.dome,LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22)));")
+    sub("GE3.requin(Rq,sg,t);","GE3.requin(Rq,sg,t);VTX4.secoue(Rq,sg,t);")
+    sub("if(a.k==='tenir')v.dome=Math.max(v.dome,LB.domeAlpha(d)","if(a.k==='tenir'||window.__AP&&a.k==='boule')v.dome=Math.max(v.dome,LB.domeAlpha(d)")
+    sub("if(k==='ombre'){const act=","if(k==='ombre'&&window.__AP)VTX4.p2(c,b,s,t,dev);else if(k==='ombre'){const act=")
+    sub("for(const a of G.act)if(a.k==='boule'&&T>=a.t0+.06)","for(const a of G.act)if(!window.__AP&&a.k==='boule'&&T>=a.t0+.06)")
+    sub("if(LB.hero.judgeRelease(d,S.dk)!=='ok'){if(a)a.rel=gt;return}","if(window.__AP&&!c.b.res&&heureP2(scene())<c.b.t-LB.hero.dur('dodge').act){if(a)a.rel=gt;c.b.tot=gt+.2;S.brise={t:gt,bleu:true};son('eclat');return}if(LB.hero.judgeRelease(d,S.dk)!=='ok'){if(a)a.rel=gt;return}")
+    sub("for(const b of s.b.slice()){if(finiP2(b))continue;","for(const b of s.b.slice()){if(finiP2(b))continue;if(b.tot){if(gt>=b.tot)rateP2(s,b);continue}")
+    sub("if(!b.res&&b.t>t-.03&&de-t<P2T.vue[b.g]","if(!b.res&&!b.tot&&b.t>t-.03&&de-t<P2T.vue[b.g]")
 # les effets communs (parfait, contre) lisent l'heure réelle : ici elle avance avec le combat (__tic, un pas), donc la pause et le ralenti les suivent
 pre="<script>window.__h=1000;performance.now=()=>window.__h;window.__tic=()=>{window.__h+=1000/60};window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup'])window.addEventListener(t,e=>{e.stopImmediatePropagation();if(window.__key)window.__key(e)},true);</script>"
 i=s.index('<head>')+6;s=s[:i]+pre+s[i:]
 i=s.rindex('</body>');s=s[:i]+rd('planche.html')+s[i:]
 s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
-T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c3-casse':'Tenir raté au Chapitre III','c2-tenir-tot':"Tenir dès la Voix et l'Ancien, Chapitre II"}[Q]
+T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c4-vortex':'Les vortex du Chapitre IV','c3-casse':'Tenir raté au Chapitre III','c2-tenir-tot':"Tenir dès la Voix et l'Ancien, Chapitre II"}[Q]
 s=re.sub(r'<title>.*?</title>',f'<title>LumenBell · {T}, avant / après</title>',s,count=1)
 o=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'audit-{Q}.html'
 o.write_text(s,encoding='utf-8');print(o,len(s)//1024,'Ko')
