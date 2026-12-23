@@ -1,0 +1,36 @@
+# points de branchement dans le jeu bâti
+# phase I : le buste bascule, avance et fléchit ; l'ourlet reste au sol
+rep("chu=43*G,inc=.3*G*sin(th)+(o.pen||0);","acc=o.acc||0,av=o.av||0,pen=o.pen||0,chu=43*G+acc,inc=.3*G*sin(th)+pen;")
+rep("const haut=f=>{if(!G)return f();c.save();c.translate(0,chu-70);","const haut=f=>{if(!G&&!inc&&!av&&!acc)return f();c.save();c.translate(av,chu-70);")
+rep("+(G?G*sin(th)*(u<.5?13*(1-2*u):u<.9?15:9):0);","+(G?G*sin(th)*(u<.5?13*(1-2*u):u<.9?15:9):0)+(u<.5?av+44*sin(pen)*(1-2*u):av*(1-Math.pow(2*u-1,1.5))-(u<.99?pen*9:0));")
+rep("c.save();c.translate(0,chu);","c.save();c.translate(av,chu);")
+rep("capuche(c,th,v,hd,ph,t,W,buste,o)});","c.translate(0,-108);c.rotate(o.nod||0);c.translate(0,108);capuche(c,th+(o.tete||0),v,hd,ph,t,W,buste,o)});")
+rep("const M=p=>[x+(p[0]*sf+G*18*sin(th))*s,y+b.dy+(p[1]+chu)*s];","const M=p=>{if(!pen&&!av)return[x+(p[0]*sf+G*18*sin(th))*s,y+b.dy+(p[1]+chu)*s];const a=p[0]*sf,z=p[1]+70;return[x+(a*cos(pen)-z*sin(pen)+av+G*18*sin(th))*s,y+b.dy+(a*sin(pen)+z*cos(pen)-70+chu)*s]};")
+rep("mouth:cos(th)>-.2?[x+(-31*sf+G*18*sin(th))*s,y+b.dy+(chu-122)*s]:null","mouth:cos(th)>-.2?(pen||av?M([-31,-122]):[x+(-31*sf+G*18*sin(th))*s,y+b.dy+(chu-122)*s]):null")
+rep("Wp=p=>[st.wx+(st.o.dx||0)+p[0]*s*fx,st.y+b.dy+p[1]*s];","pe=st.o.pen||0,Wp=p=>{const a=p[0]*fx,z=p[1]+70;return[st.wx+(st.o.dx||0)+(a*Math.cos(pe)-z*Math.sin(pe)+(st.o.av||0))*s,st.y+b.dy+(a*Math.sin(pe)+z*Math.cos(pe)-70+(st.o.acc||0))*s]};")
+rep("  o.pose=pz;FIN1.frere(b,T,o);","  o.pose=GE1.frere(b,T,o,pz);FIN1.frere(b,T,o);")
+rep("drawCast(c,b,q,ST[i],PT[i],T,cam,ph)","drawCast(c,b,q,ST[i],GE1.main(b,q,ST[i],PT[i],T),T,cam,ph)")
+rep("  FIN1.effets(c,T,ST,out);","  FIN1.effets(c,T,ST,out);GE1.effets(c,T,ST,out,cam);")
+rep("return F1})();","return F1})();\n"+lire('outils.js')+lire('p1-gestes.js'))
+rep("Object.assign(q,{b,th:t+q.r,","Object.assign(q,{b,ne:gt,th:t+q.r,")
+rep("F.ult={b,cam:b.uT-camA(t)};","F.ult={b,tA:gt,cam:b.uT-camA(t)};")
+# phase II : la pose, le corps en pièces, la cape qui suit
+rep("const FIN2={dessine,heros,zoom:","const FIN2={membre2:(c,h,a,p)=>jambe(c,h,a,0,p,true),dessine,heros,zoom:")
+rep("return{prepare,pose,cles,armure,cape,bout,arrachee,FIN2,",lire('p2-gestes.js')+"\nreturn{GE2,prepare,pose,cles,armure,cape,bout,arrachee,FIN2,")
+rep("function armure(c,st,bl,vif,froid){","function armure(c,st,bl,vif,froid){if(st.r!=null&&GE2.on)return GE2.corps(c,st,bl,vif,froid);")
+rep("const poseP2=()=>{const s=scene();","const poseP2=()=>{const s=scene();if(SE4.GE2.on){const p=SE4.GE2.pose();if(p)return p}")
+rep("else{SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),!ent||t1>P2T.entree.marche);","else{const g2=SE4.GE2.on&&st.r!=null;g2?SE4.GE2.cape(c,st,T):SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),!ent||t1>P2T.entree.marche);if(g2)SE4.GE2.effets(c);")
+# phase III : le Scribe entier, et les réactions du Grand Blanc
+rep("function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2}","function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2+(W_.td?GE3.tord(u):0)}")
+rep("SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}","SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}}")
+rep("function render(c,sg,t,T){",lire('p3-gestes.js')+"P3GE=GE3;\nfunction render(c,sg,t,T){")
+rep("H=arch?sampleR(sg.keys,t):null","H=arch?(GE3.on?GE3.pose(sg,t,T):sampleR(sg.keys,t)):null")
+rep("W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;","W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;GE3.requin(Rq,sg,t);")
+rep("if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}",
+ "if(arch){pupitre(c,1);const o3={hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)};if(H.q3){GE3.dessine(c,T,H,o3);GE3.souffle(c,T,H,()=>breath(c,T,true));GE3.effets(c,sg,t)}else{scribe(c,T,o3);breath(c,T,true)}}")
+rep("K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));","if(!GE3.loin(c)){K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));")
+rep("c.rotate(-.16*sl+.13*rc);","c.rotate(-.16*sl+.13*rc+(o.tete||0));")
+# main levée devant le visage : l'avant-bras passe devant la barbe et sort de sous la pèlerine, il ne flotte plus
+rep("c.save();c.translate(2,4);fil(haut,bas);","const manche=()=>{c.save();c.translate(2,4);fil(haut,bas);")
+rep("{const p=S5.PX;c.drawImage(Q.pele","};manche();{const p=S5.PX;c.drawImage(Q.pele")
+rep("const an=Math.atan2(-uy,-ux)*.55;","if(o.tete!=null){const k=ez(cl((306-H[1])/34));if(k>0){c.save();c.beginPath();c.moveTo(540,120);c.lineTo(694,120);c.lineTo(692,246);c.quadraticCurveTo(680,280,680,312);c.lineTo(684,460);c.lineTo(540,460);c.clip();c.globalAlpha=g0*k;manche();c.globalAlpha=g0;c.restore()}}const an=Math.atan2(-uy,-ux)*.55;")
