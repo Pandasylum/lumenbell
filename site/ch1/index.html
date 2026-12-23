@@ -3567,7 +3567,7 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
 const DIFFS={
   easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
-  hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
+  hard:{jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
 const FEU={gap:1.05,tell:.75,fly:.3,p:.5,p2:['rocks','wings']};
 const BOMBE={apres:{rocks:.1,avalanche:.25,waves:.15,breath:.55},prend:.2,tire:.16,arme:.24,lance:.1,vol:.5,rebond:.16,pose:.6,p:.5,L1:[PX+150,DECK-16],L:[PX+96,DECK-18]};
@@ -3589,10 +3589,10 @@ const CHAPTER={n:1,id:'ch1',
 };
 const RUN={on:false,max:4,cur:4,n:1,t:0,pt:[0,0,0],st:{},name:'tn'};
 function startHP(){return RUN.on?RUN.cur:DIFF.hp}
-let DIFF=LB.diff.use(DIFFS.normal),BRW=.2;
+let DIFF=LB.diff.use(DIFFS.normal);
 const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on});
 const RKX=[PX+330,PX+190,PX+440];
-const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flwin:.2,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   
+const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   
 T.fyt=.45;T.fyg=.15; 
 T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; 
 const HD=g=>LB.hero.dur(g); 
@@ -3984,7 +3984,7 @@ function orbHit(){
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   
 function resolveFlame(){
   const b=G.boss,p=G.pl;
-  const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); 
+  const warded=stopsPf(p); 
   sSpell('breath');
   if(warded){
     blockSuccess(BAR[0],BAR[1]);
@@ -4052,7 +4052,7 @@ function resolveJet(){
 }
 function resolveFuryBreath(){
   const p=G.pl,F=G.fy;
-  const warded=stopsPf(p,{win:T.flwin+.03,grace:0});sSpell('breath');
+  const warded=stopsPf(p);sSpell('breath');
   F.ok[F.i]=warded;
   if(warded){blockSuccess(BAR[0],BAR[1]);}
   else{F.miss++;burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);hurtPlayer()}
@@ -5899,11 +5899,11 @@ function coupsP1(){
   const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
   if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
   else if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(s)||b.fyb)){
-    const q=G.fy.seq,win=c=>c==='j'||c==='r'?A:T.flwin,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
+    const q=G.fy.seq,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
     let k=G.fy.i,t=s==='fy_roar'?1-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+.3:s==='fy_t'?T.fyt-b.t+.3:s==='fy_j'?.3-b.t:s==='rk_t'?.5-b.t+.55:s==='rk_j'?.55-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
     if(s==='fy_roar')k=-1;
-    if(t!=null){if(k>=0)m.push(cueTap(t,win(q[k])));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,win(q[j])))}}}
-  else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,T.flwin));
+    if(t!=null){if(k>=0)m.push(cueTap(t,A));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,A))}}}
+  else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,A));
   else if(s==='windup'||s==='strike'){const sk=b.sk||T.strike;m.push(cueTap(s==='windup'?T.windup-b.t+sk:sk-b.t,A))}
   return m;
 }
@@ -7250,7 +7250,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); 
+  const ok=stopsPf(p);
   h.ok=ok;sSpell(h.k);
   const gx=GUARD[0];
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;
@@ -9047,7 +9047,6 @@ function showMenu(fromGame){
 }
 function toMenu(){LB.card.hide();showMenu(false)}   
 function hideMenu(){paused=false;menuEl.hidden=true;pauseEl.hidden=true}
-const BASEW={flwin:T.flwin,breath:BRW}; 
 const BASET=Object.assign({},T);
 function restartRun(){
   RUN.n++;RUN.t=0;RUN.pt=[0,0,0];RUN.st={};resetRetryLabel();
@@ -9055,9 +9054,8 @@ function restartRun(){
   goPhase(1);
 }
 function applyDiff(name){
-  const d=DIFFS[name]||DIFFS.normal,fm=d.fm||d.m;
+  const d=DIFFS[name]||DIFFS.normal;
   DIFF=LB.diff.use(d);RUN.on=!!d.trial;RUN.max=d.hp;RUN.cur=d.hp;RUN.n=1;RUN.t=0;RUN.pt=[0,0,0];RUN.st={};RUN.name=name;resetRetryLabel();try{$('retryBtn').disabled=false}catch(e){}Object.assign(T,BASET,d.t||{});
-  T.flwin=BASEW.flwin*fm;BRW=BASEW.breath*fm;
   LB.hud.track(R?3:Q?2:1,{trial:!!d.trial});   
   lastP=lastB=-1;
   LB.help.use(d,name);tries=[0,0,0,0];cntS=null;   
