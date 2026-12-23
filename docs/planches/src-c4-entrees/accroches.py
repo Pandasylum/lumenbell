@@ -1,0 +1,23 @@
+# points de branchement dans le jeu bâti
+rep("capuche(c,th,v,hd,ph,t,W,buste,o)});","c.translate(0,-108);c.rotate(o.nod||0);c.translate(0,108);capuche(c,th+(o.tete||0),v,hd,ph,t,W,buste,o)});")
+rep("function poseEntree(b,i,l,o,pz,y){","function poseEntree(b,i,l,o,pz,y){if(ENT1.on)return ENT1.frere(b,i,l,o);")
+rep("  FIN1.gestes(T,h);\n","  FIN1.gestes(T,h);if(ENT1.on&&e)ENT1.gestes(T-e.t0,h,T);\n")
+rep("c.translate(sh-px,sh*.4-py);\n","c.translate(sh-px,sh*.4-py);if(ENT1.on&&F.ent)ENT1.cam(c,T-F.ent.t0,T);\n")
+rep("if(o.chaud)o.warm=Math.max(o.warm,","if(ENT1.on&&F.ent)o.warm=ENT1.warm(b.i,s.x,lan,T-F.ent.t0,o.warm);if(o.chaud)o.warm=Math.max(o.warm,")
+rep("  FIN1.effets(c,T,ST,out);","  FIN1.effets(c,T,ST,out);if(ENT1.on&&F.ent)ENT1.effets(c,T-F.ent.t0,T,ST,out,L0);")
+rep("return F1})();","return F1})();\n"+lire('p1-entree.js'))
+# phase II
+rep("const FIN2={dessine,heros,zoom:","const FIN2={membre2:(c,h,a,p)=>jambe(c,h,a,0,p,true),dessine,heros,zoom:")
+rep("return{prepare,pose,cles,armure,cape,bout,arrachee,FIN2,",lire('p2-entree.js')+"\nreturn{ENT2,prepare,pose,cles,armure,cape,bout,arrachee,FIN2,")
+rep("if(ent&&!fixe)z+=","if(ent&&!fixe&&!SE4.ENT2.on)z+=")
+rep("c.translate(sh-455,sh*.5-300);\n","c.translate(sh-455,sh*.5-300);if(ent&&SE4.ENT2.on)SE4.ENT2.cam(c,t1);\n")
+rep("v=SE4.FIN2.heros(T-G.tF,etatP2(T))","v=SE4.ENT2.heros(SE4.FIN2.heros(T-G.tF,etatP2(T)),T)")
+rep("if(ent)SO4.ombreLame(c,","if(ent&&SE4.ENT2.on)SE4.ENT2.ombre(c,t1);else if(ent)SO4.ombreLame(c,")
+rep("  else{SE4.cape(c,T);SE4.armure(","  else if(ent&&SE4.ENT2.on)SE4.ENT2.dessine(c,t1,T);\n  else{SE4.cape(c,T);SE4.armure(")
+# phase III
+rep("c.rotate(-.16*sl+.13*rc);","c.rotate(-.16*sl+.13*rc+(o.tete||0));")
+rep("if(arch)roomBack(c,T);else voidBack(c,T);\n","if(ENT3.on&&sg.walk)ENT3.cam(c,t);if(arch)roomBack(c,T);else voidBack(c,T);\n")
+rep("if(arch){pupitre(c,1);scribe(","if(arch&&ENT3.on&&sg.walk)ENT3.scribe(c,t,T);else if(arch){pupitre(c,1);scribe(")
+rep("  if(sg.walk){if(t<sg.walk[0])","  if(ENT3.on&&sg.walk)return ENT3.heros(t,v);\n  if(sg.walk){if(t<sg.walk[0])")
+rep("  for(const f of X.front)f();\n  if(Rq)","  for(const f of X.front)f();if(ENT3.on&&sg.walk)ENT3.devant(c,t,T);\n  if(Rq)")
+rep("return{SALLE,render,",lire('p3-entree.js')+"\nreturn{ENT3,SALLE,render,")
