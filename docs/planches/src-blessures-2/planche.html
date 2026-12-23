@@ -1,0 +1,26 @@
+<style>
+#pl{position:fixed;inset:0;z-index:2147483647;background:#0d0a18;color:#e9e2f2;font:16px/1.45 system-ui,sans-serif;overflow:auto;padding:10px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))}
+#pl main{max-width:1240px;margin:auto}#pl h1{font:600 19px system-ui,sans-serif;margin:0 0 2px}#pl p{margin:0 0 8px;color:#c3b8d2;max-width:80ch;min-height:2.9em}
+#pl canvas{width:100%;display:block;border-radius:6px;background:#000;aspect-ratio:16/9}
+#pl .b{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pl button{font:inherit;min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #4a3a66;background:#1b1430;color:#e9e2f2;cursor:pointer}
+#pl button[aria-pressed=true]{background:#ffb35a;color:#1a0f06;border-color:#ffb35a}#pl button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-height:520px) and (orientation:landscape){#pl{padding-top:6px;padding-bottom:6px}#pl main{display:grid;grid-template-columns:min(74vw,calc((100vh - 12px)*16/9)) 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:10px;max-width:none}#pl canvas{grid-column:1;grid-row:1/6;position:sticky;top:0}#pl h1,#pl p,#pl .b{grid-column:2}#pl h1{font-size:16px;line-height:1.25}#pl p{font-size:14px;min-height:0}#pl .b{margin:4px 0}#pl button{font-size:14px;padding:4px 9px}}
+</style>
+<div id="pl"><main><h1>TITRE</h1><p id="tx"></p><canvas id="k" width="1600" height="900"></canvas>
+<div class="b" id="et"></div><div class="b"><button data-a="1">Nouveau</button><button data-a="0">Dans le jeu aujourd’hui</button><button id="re">Revoir le choc</button><button id="pr" aria-pressed="false">De près</button><button id="le" aria-pressed="false">Ralenti</button><button id="pa" aria-pressed="false">Pause</button></div></main></div>
+<script>
+(()=>{const E=x=>__ev(x),$=i=>document.getElementById(i),g=$('k').getContext('2d'),cv=E('ctxMain').canvas;
+/*SCENES*/
+/* L : [nom, mise en place, état avant le choc, le choc ou '', texte] ; PRES : [x, y, largeur] du cadre rapproché, en repère du jeu, une expression */
+let i=0,av=1,att=-1,der=0,pause=false,pres=0,lent=0,z=0,ph=null;
+const pas=d=>{E('typeof S=="object"&&S&&S.shake?S.shake=S.shake>.05?S.shake*Math.pow(.02,'+d+'):0:0');E(typeof STEP!=='undefined'?STEP.replace(/D/g,d):`rt+=${d};gt+=${d};S.threats=[];ctx=ctxMain;SC=SCm;draw()`);if(att>=0&&(att-=d)<0)E(L[i][3]+';0')};
+const montre=()=>{const W=E('W'),H=E('H'),q=cv.width/W,P=E(L[i][5]||PRES),h0=W*9/16,w=W+(P[2]-W)*z,h=w*9/16,x=P[0]*z,y=(H-h0)*(1-z)*.5+P[1]*z;g.fillStyle='#05030c';g.fillRect(0,0,1600,900);g.drawImage(cv,x*q,y*q,w*q,h*q,0,0,1600,900)};
+const pose=()=>{window.__AV=av;const l=L[i];if(ph!==l[1]){E(l[1]+';0');ph=l[1]}E(l[2]+';0');att=l[3]?.45:-1};
+const maj=()=>{[...$('et').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('#pl [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===av));$('re').hidden=!L[i][3];$('tx').textContent=av?L[i][4]:'La même étape dans le jeu actuel.'};
+const P=v=>{pause=v;$('pa').setAttribute('aria-pressed',v)},va=j=>{i=j;pose();maj();P(false)};
+L.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l[0];b.onclick=()=>va(j);$('et').append(b)});
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){av=+b.dataset.a;pose();P(false)}else if(b.id==='re'){pose();P(false)}else if(b.id==='pr'){pres=+!pres;b.setAttribute('aria-pressed',!!pres)}else if(b.id==='le'){lent=+!lent;b.setAttribute('aria-pressed',!!lent)}else if(b.id==='pa')P(!pause);maj()});
+for(const n of['pointerdown','touchstart','mousedown','keydown','keyup','click','pointerup','touchend'])$('pl').addEventListener(n,e=>e.stopPropagation());
+const tic=n=>{const d=Math.min(.05,(n-der)/1000);der=n;if(!pause)pas(d*(lent?.25:1));z+=(pres-z)*Math.min(1,d*9);montre();window.__raf(tic)};
+window.__pl={etat:(j,a)=>{i=j;av=a;pose();maj()},pas,montre,cv:$('k')};va(1);window.__raf(tic)})()
+</script>
