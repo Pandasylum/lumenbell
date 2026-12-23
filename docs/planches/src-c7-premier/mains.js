@@ -1,30 +1,34 @@
-/* Les mains des portraits. Méthode du Colosse (C1) : la main d'abord, puis l'avant-bras qui passe sa dernière lame sur le poignet ; doigts en trois phalanges ; un pouce à sa place.
-   Chaque main tient vraiment quelque chose : l'origine (0,0) est au centre de ce qu'elle serre. s 1 : le bras vient de la droite ; -1 : de la gauche. W : poignet, dans le repère de la main. */
-const MN=(()=>{const {T,piece,seg,ligne,TAU}=K6,W={cote:[17,-4],hampe:[19,8],ecrit:[17,-3]};
-/* doigt : suite de jointures, de la base vers le bout ; w : demi-largeur */
-const doigt=(c,L,w,m,v)=>{for(let i=L.length-2;i>=0;i--){const a=L[i],b=L[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg(c,a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]),l,w*(1-i*.08),w*(.9-i*.08),m,v-.02*i)}};
-const ongle=(c,x,y,a,m,v)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=T(m,Math.min(1,v+.3),.85);c.beginPath();c.ellipse(0,0,2,1.35,0,0,TAU);c.fill();c.restore()};
-const tendons=(c,L,m,v)=>{for(const q of L)ligne(c,q,T(m,v-.26,.5),.9)};
-const dans=(c,x,y,a,k,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k*s,k);f();c.restore()};
-const poignet=(n,x,y,a,k,s)=>{const [X,Y]=W[n],x1=X*k*s,y1=Y*k,C=Math.cos(a),S=Math.sin(a);return[x+x1*C-y1*S,y+x1*S+y1*C]};
-/* de profil, un anneau dans le creux des doigts : la lanterne pend dessous */
-function cote(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,s,()=>{
-  doigt(c,[[2,-7],[-6.500,-1.500],[-4,7.500],[3.500,8.500]],3,m,v-.2);doigt(c,[[0,-8.500],[-9,-2.500],[-6.500,6.500],[1,7.500]],3.200,m,v-.1);
-  piece(c,'M20 -10.500Q8 -15 -2 -13Q-7 -11 -5 -5.500Q0 0 7 1.500Q13 3.500 20 3Q23.500 -4 20 -10.500Z',v,{r:m,w:2,n:5,t:.3,e:1});tendons(c,[[[14,-8.500],[4,-10.500],[-1,-10]],[[14,-5],[6,-6.500],[1,-6.500]]],m,v);
-  doigt(c,[[-2,-9.500],[-11.500,-4],[-9.500,5],[-2,6.500]],3.500,m,v+.02);c.fillStyle=T(m,v+.28,.75);c.beginPath();c.ellipse(-3,-11,2.600,1.600,-.3,0,TAU);c.fill();
-  doigt(c,[[11,-1.500],[3,4],[-6,3.500]],3.300,m,v+.05);ongle(c,-6.500,2.600,0,m,v)})}
-/* autour d'une hampe verticale : dos de la main côté bras, quatre doigts passent devant. hw : demi-épaisseur de la hampe */
-function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4;dans(c,x,y,a,k,s,()=>{
-  doigt(c,[[13,-6],[6.500,-13],[-.500,-17.500]],3.100,m,v-.04);ongle(c,-1,-18,-.6,m,v);
-  c.fillStyle='rgba(8,8,20,.35)';c.fillRect(-hw,-11,hw*2,21);
-  piece(c,'M21 1Q15 -10 8 -12.500Q3 -12 4 -4Q2.500 6 4.500 12.500Q9 15 14 15Q19 15.500 22 14Z',v-.02,{r:m,w:2,n:5,t:.3,e:1});tendons(c,[[[18,5],[13,-3],[9,-7]],[[18,8],[13,2],[9,-1]],[[18,11],[13,8],[9,5]]],m,v);
-  const Y=[-8.800,-3,2.800,8.200];for(let i=3;i>=0;i--){const y=Y[i],w=[3.200,3.300,3.200,2.700][i],q=v+.04-.045*i;c.fillStyle=T(m,.08);c.beginPath();c.ellipse(-hw-2.500,y+.5,2.600,w*.95,0,0,TAU);c.fill();doigt(c,[[8.500,y+.4],[1,y-.9],[-hw-1.800,y]],w,m,q);c.fillStyle=T(m,q+.26,.8);c.beginPath();c.ellipse(8.600,y-.8,2.200,1.500,0,0,TAU);c.fill()}})}
-/* la plume entre pouce et index ; la pince est en (-15,6) ; plume() la dessine entre les doigts */
-function ecrit(c,x,y,a,k,s,o,plume){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,s,()=>{c.translate(15,-6);
-  doigt(c,[[2,-1],[-6,5],[-3,11],[4,11.500]],2.800,m,v-.2);doigt(c,[[0,-3],[-8.500,3.500],[-6,10],[1,11]],3,m,v-.1);doigt(c,[[7,1.500],[-3,6],[-13,7.500]],3.100,m,v-.02);
-  if(plume)plume();
-  piece(c,'M20 -9Q8 -13.500 -1 -11Q-6 -8 -3 -3Q2 2 9 4Q15 5 20 4Q23.500 -3 20 -9Z',v,{r:m,w:2,n:5,t:.3,e:1});tendons(c,[[[14,-7],[5,-8.500],[0,-7.500]],[[14,-3.500],[7,-4],[2,-3.500]]],m,v);
-  doigt(c,[[-1.500,-8],[-11,-3.500],[-15.500,5]],3.300,m,v+.04);c.fillStyle=T(m,v+.28,.75);c.beginPath();c.ellipse(-2.500,-9.500,2.500,1.500,-.3,0,TAU);c.fill();ongle(c,-15,3.200,1.900,m,v)})}
-/* quatre bouts de doigts qui remontent sur un bord, la main est dessous */
-function dessous(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,s,()=>{for(let i=3;i>=0;i--){const X=(i-1.500)*6.600,h=[6,8.400,8,6][i];doigt(c,[[X-.5,6],[X,-1],[X+.6,-h]],[2.700,3.100,3.100,2.900][i],m,v+.03-.04*i);ongle(c,X+.6,-h-.4,-1.500,m,v)}})}
-return{cote,hampe,ecrit,dessous,poignet,doigt,W}})();
+/* Les mains des portraits. Même construction que celles de L'Argenté (C5) et du Veilleur : un poing compact, quatre doigts courts serrés les uns contre les autres, un pouce, et le poignet dans l'axe de l'avant-bras.
+   L'origine (0,0) est au centre de ce que la main serre. W : poignet, dans le repère de la main. */
+const MN=(()=>{const {T,piece,ligne,lp,TAU}=K6,W={hampe:[20,0],leve:[0,20],ecrit:[25,-1],repos:[0,0],sous:[0,14]};
+/* doigt : une ou deux phalanges rondes, cernées, éclairées par le haut */
+const doigt=(c,L,w,m,v)=>{c.lineCap='round';c.lineJoin='round';const tr=(d,k,q)=>{c.strokeStyle=T(m,q);c.lineWidth=w*2*k;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0]+d,p[1]+d):c.moveTo(p[0]+d,p[1]+d));c.stroke()};tr(0,1.16,v-.42);tr(0,.92,v-.06);tr(-w*.24,.42,v+.16)};
+const joint=(c,x,y,m,v)=>{c.fillStyle=T(m,Math.min(1,v+.26),.8);c.beginPath();c.ellipse(x,y,1.9,1.5,0,0,TAU);c.fill()};
+const ongle=(c,x,y,a,m,v)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=T(m,Math.min(1,v+.32),.8);c.beginPath();c.ellipse(0,0,1.8,1.3,0,0,TAU);c.fill();c.restore()};
+const dans=(c,x,y,a,k,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k,k*s);f();c.restore()};
+const poignet=(n,x,y,a,k,s)=>{const [X,Y]=W[n],x1=X*k,y1=Y*k*s,C=Math.cos(a),S=Math.sin(a);return[x+x1*C-y1*S,y+x1*S+y1*C]};
+const YD=[-7.8,-2.5,2.8,7.7],LD=[1,1.12,1.06,.9];
+/* le poing vu de dos, sur une hampe verticale ; l'avant-bras arrive par la droite. ou 0 à 1 : la main s'ouvre, avant de saisir */
+function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4,u=o.ou||0;dans(c,x,y,a,k,s,()=>{
+  doigt(c,[[11,-7],[4+2*u,-12.6-2*u],[-hw*.2+1*u,-14.6-5*u]],2.9,m,v-.02);ongle(c,-hw*.2+u,-15-5*u,-.4,m,v);
+  piece(c,'M22 -6.4Q13 -10.8 5 -10.6Q2 0 5 10.6Q13 10.6 22 6.6Q24 0 22 -6.4Z',v,{r:m,w:2,n:4,t:.3,e:1});
+  for(let i=3;i>=0;i--){const y=YD[i],X=-hw-2.6-6*u*LD[i];doigt(c,[[6,y],[X*.5+1.5,y-.7-1.5*u*(1.5-i)],[X,y+.4-3.4*u*(1.5-i)]],2.75,m,v+.05-.04*i)}
+  for(let i=0;i<4;i++)joint(c,6.6,YD[i]-.7,m,v)})}
+/* le poing levé, vu côté paume : les doigts se referment sur l'anneau, le pouce les ferme. Deux temps : la paume, puis (après la lanterne) les doigts */
+function leve(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,1,()=>{c.scale(-s,1);if(o.part!==2)piece(c,'M-7 22Q-11.500 10 -10.500 -6Q0 -10 10.500 -6Q11.500 10 7 22Q0 24 -7 22Z',v-.1,{r:m,w:2,n:4,t:.3,e:1});
+  if(o.part!==1){for(let i=0;i<4;i++){const X=YD[i];doigt(c,[[X,-7-1.4*(LD[i]-1)*8],[X*.98,1.6+(LD[i]-1)*8]],2.75,m,v+.06-.035*i)}
+    doigt(c,[[-8.6,11],[-4.6,8.4],[2.8,6.6]],2.9,m,v+.05);ongle(c,3.6,6.2,-.2,m,v)}})}
+/* la main posée : origine au poignet, doigts vers x ; pl : pli des doigts */
+function repos(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,p=o.pl==null?.5:o.pl;dans(c,x,y,a,k,s,()=>{
+  doigt(c,[[5,5.500],[11,11],[17,12.500]],2.8,m,v-.03);
+  for(let i=0;i<4;i++){const Y=YD[i]*.96,l=9*LD[i],q=p*(.5+.12*i);const A=[17,Y],B=[17+l*Math.cos(q*.6),Y+l*Math.sin(q*.6)+(i-1.5)*.5],C=[B[0]+l*.85*Math.cos(q*1.7),B[1]+l*.85*Math.sin(q*1.7)];doigt(c,[A,B,C],2.7,m,v+.05-.03*i)}
+  piece(c,'M-3 -6.4Q8 -10.600 17.500 -10.200Q20.500 0 17.500 10.200Q8 10.200 -3 6.600Q-5 0 -3 -6.400Z',v,{r:m,w:2,n:4,t:.3,e:1});for(let i=0;i<4;i++)joint(c,17,YD[i]*.96-.6,m,v)})}
+/* la plume : pouce et index la pincent en (0,0), les trois autres doigts sont repliés dessous */
+function ecrit(c,x,y,a,k,s,o,plume){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,s,()=>{
+  for(const [i,q] of [[2,[[17,8],[10,10.500],[7,8]]],[1,[[16,6],[7,8.500],[4.500,5.500]]]])doigt(c,q,2.7,m,v-.1-.05*i);
+  doigt(c,[[15,4],[7,3.600],[1.200,1.800]],2.7,m,v-.02);if(plume)plume();
+  piece(c,'M27 -7Q18 -11.500 10.500 -8.500Q7.500 -2 11 6Q18 11 27 6.500Q29 0 27 -7Z',v,{r:m,w:2,n:4,t:.3,e:1});
+  doigt(c,[[12,-5.500],[4.500,-6],[-.600,-.600]],2.8,m,v+.06);joint(c,12,-6.4,m,v);ongle(c,-.8,-1.2,1,m,v)})}
+/* le livre tenu d'une main : la paume est dessous, le pouce repasse sur la page */
+function sous(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,1,()=>{c.scale(s,1);if(o.part!==2)piece(c,'M-7 16Q-13 6 -12 -6L12 -6Q13 6 7 16Q0 18 -7 16Z',v-.08,{r:m,w:2,n:4,t:.3,e:1});if(o.part!==1){doigt(c,[[6,3],[4,-6],[1,-13]],3,m,v+.05);ongle(c,.8,-13.800,-1.4,m,v)}})}
+return{hampe,leve,repos,ecrit,sous,poignet,doigt,W}})();
