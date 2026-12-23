@@ -139,7 +139,7 @@ const P4DA=(()=>{
         for(const n in tombe){const {q,i}=tombe[n],Q=D.CHUTE[n],g={x:D.TX+Q.x,y:D.G+Q.y,r:Q.r,sx:Q.sx,sy:Q.sy},e=D.cl((t-W[i])/Z.d),b=e>=1?Math.max(0,Math.sin(Math.PI*D.cl((t-W[i]-Z.d)/.3)))*8:0;
           D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
-        if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
+        if(M)plaies(c,(x,y)=>[M.x+M.r*x,M.y+M.r*y],M.r)})}}
     {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}meds.push(m=>FDG.med(m));meds.push(m=>FDC.med(m));eds.push(p=>FDC.pieces(p));s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     return{gt,s,fxs}}
   function tour(){const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
@@ -153,5 +153,7 @@ const P4DA=(()=>{
   /* annonce des glas : halo de la cloche (rayon px), anneau qui se resserre (rayon de départ), épaisseur de l'onde (px) */
   /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute, fentes [x, y en rayons depuis son centre, échelle, angle], baisse de lumière à la 2e */
   const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
+  /* les fentes de lumière de ses blessures ; ici(x, y) place un point donné en rayons (le combat, et la mort : 86-cine-fond-mort.js) */
+  function plaies(c,ici,r){const W=(S.woundTs||[]).map(RT);WOUND4.fentes.slice(0,2*(S.wounds||0)).forEach((f,j)=>{const p=ici(f[0],f[1]);DA3().fente(c,p[0],p[1],f[2]*r/80,j,RT(gt),W[j>>1]??-99,undefined,f[3])})}
   const GLAS_FX={glow:150,ring:150,w:8};
-  return{ok,tour,fx}})();
+  return{ok,tour,fx,plaies}})();
