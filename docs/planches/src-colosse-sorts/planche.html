@@ -34,13 +34,15 @@ const DEB={1:"R=null;Q=null;newGame();G.mode='play';G.boss.wait=99",2:"R=null;be
 /* ph : phase ; n : nom ; d : durée ; go : départ ; b : temps du geste [nom, début, fin, ce qu'on voit] ; a : ce que fait le jeu actuel ; i : ses coups ; h : quand il est touché */
 const GE={
 marteau:{ph:1,n:"Le marteau et l'orbe",d:4.7,go:"G.boss.t=0;G.boss.s='sw1w';G.sw.p1=G.sw.p2=false",i:[1.2,2.47],h:[3.5],b:[
- ["Il arme",0,.88,"Rien ne change dans l'annonce."],
- ["Le marteau tombe",.9,1.6,"La masse arrache une flamme à l'air : elle colle au métal, se couche derrière lui et se défait en lambeaux."],
- ["Le deuxième coup",2.17,2.45,"La même flamme, sur la course du second coup."],
- ["L'orbe se forme",2.47,2.95,"La lumière est aspirée en spirale dans la lanterne. Un petit soleil y naît, il bout et deux anneaux tournent autour."],
- ["Il la lance",2.97,3.48,"Elle part au même instant et par le même chemin, avec une vraie chevelure de lumière."],
- ["Elle touche",3.5,4.7,"L'impact est celui du jeu, il était déjà bon."]],
- a:"Jeu actuel : un grand éventail orange plat derrière le marteau, puis une petite boule à facettes suivie d'un trait."},
+ ["Il le tire de son dos",0,.6,"Il range la boule à sa hanche, la main passe par-dessus l'épaule et empoigne le manche."],
+ ["Il arme",.62,.98,"La masse pend derrière lui, le poids est sur la jambe arrière, l'autre bras vise le Veilleur."],
+ ["Premier coup",1,1.26,"Le pied tombe, le tronc se plie. Les bras passent au-dessus de la tête, la seconde main se referme sur le manche. La masse arrache une flamme à l'air."],
+ ["Il relève la masse",1.28,2.13,"La barrière la repousse, il se sert du rebond pour réarmer."],
+ ["Deuxième coup",2.15,2.47,"Plus ample, au même instant et au même endroit que dans le jeu."],
+ ["L'orbe se forme",2.5,2.95,"Il range la masse dans son dos. La lumière est aspirée en spirale dans la lanterne, un petit soleil y naît."],
+ ["Le Veilleur la lance",2.97,3.48,"Elle part au même instant et par le même chemin, avec une vraie chevelure de lumière."],
+ ["Elle touche",3.5,4.7,"Le choc le plie, il recule d'un pas."]],
+ a:"Jeu actuel : les bras passent à travers sa tête, un grand éventail orange plat suit le marteau."},
 bague:{ph:1,n:"Le contre de la rage",d:7.2,go:"G.bhp=5;startFury(5)",i:[1.77,2.77,3.77,4.77],h:[5.9],b:[
  ["La rage",0,4.75,"Les jets de feu sont déjà au niveau, je n'y touche pas."],
  ["Il frappe le pont",4.77,5.38,"Le Veilleur plante son bâton au même instant."],
@@ -84,7 +86,7 @@ let g='marteau',sim=-1,qui='';const vraiH=performance.now.bind(performance),vrai
 const alea=()=>(gr=gr*16807%2147483647)/2147483647;
 /* le même hasard et la même horloge des deux côtés : seule la pose diffère */
 const joue=(k,t,dessine=true)=>{const o=GE[g],ph=o.ph;Math.random=alea;performance.now=()=>1e6+sim*1000;const pas=E(PAS[ph]),rd=E(VUE[ph]);
- if(qui!==k+g||sim<0||t<sim-1e-6){gr=7;sim=-20/60;E(DEB[ph]+";PFX.length=0;SRT.regle("+(k==='b')+")");for(let i=0;i<20;i++){pas();sim+=1/60;if(i>8)rd()}sim=0;E(o.go);qui=k+g}
+ if(qui!==k+g||sim<0||t<sim-1e-6){gr=7;sim=-20/60;E(DEB[ph]+";PFX.length=0;SRT.regle("+(k==='b')+");GST.regle("+(k==='b'&&g==='marteau')+",'marteau')");for(let i=0;i<20;i++){pas();sim+=1/60;if(i>8)rd()}sim=0;E(o.go);qui=k+g}
  const n=Math.round((t-sim)*60);for(let i=0;i<n;i++){pas();sim+=1/60;if(n>3&&i>n-16&&i<n-1)rd()}if(dessine)rd();performance.now=vraiH;Math.random=vraiR};
 let v='b',t=0,run=true,lent=1,der=0;const D=()=>GE[g].d,fs=n=>n.toFixed(2).replace('.',',')+' s';
 const C={a:$('fa').firstChild,b:$('fb').firstChild},X={a:C.a.getContext('2d'),b:C.b.getContext('2d')};for(const k in C){C[k].width=cv.width;C[k].height=cv.height}
