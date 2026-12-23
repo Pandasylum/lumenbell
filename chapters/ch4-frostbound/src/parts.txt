@@ -61,6 +61,7 @@ js/70-texts.js
 js/74-flow.js
 js/80-cine-tables.js
 js/81-cine-tour.js
+js/82-cine-meubles.js
 js/82-cine-intro.js
 js/83-cine-outro.js
 js/84-cine.js
