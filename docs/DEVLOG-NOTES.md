@@ -451,3 +451,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
 - C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
+- C3 : après chaque rage, les Égarés et le chef sont vraiment blessés : l'écorce vole, la chemise et le visage du villageois reparaissent, les ramures cassent. Rien ne guérit, jusque dans leur chute.
