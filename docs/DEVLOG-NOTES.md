@@ -417,3 +417,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
 - Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
 - Chapitre VI (pas encore jouable) : le dragon, Vharos et le monstre portent sur eux chaque rage encaissée, cornes et ailes brisées comprises.
+- Chapitre VI (pas encore jouable) : le vieux Doyen a de vrais vêtements, qui se déchirent et brûlent à chaque rage.

@@ -1,6 +1,6 @@
 /* Vharos, derniers stades, peints sur les silhouettes choisies par Kevin (src-c6-poses/poses.js) : mêmes points, mêmes épaisseurs.
    4 en selle, de profil ; 5 à terre, debout devant le dragon ; 6 le Colosse : le corps du Roi, deux fois plus large, sur deux jambes. */
-const MO=(()=>{const {fis,accroc,T,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,eclat,chaine,main,poing,coude,TAU,cl,ez,lp,rn,poly,ligne,brise}=K6,{corne,aile,moignon}=NO,{fente,arbre,coupe,breche,ouverte,fuit}=BL;const Q={};
+const MO=(()=>{const {fis,T,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,eclat,chaine,main,poing,coude,TAU,cl,ez,lp,rn,poly,ligne,brise}=K6,{corne,aile,moignon}=NO,{fente,arbre,coupe,breche,ouverte,fuit}=BL;const Q={};
 /* peau du Colosse : la chair de l'Umbryn, moins violette que les ailes pour s'en détacher */
 K6.R.chair=['#05040b','#120e20','#241d3a','#40365c','#6c5f8c','#aa9fc4','#f2ecfa'];
 const lis=(A,i,u)=>{const g=k=>A[Math.max(0,Math.min(A.length-1,k))],a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);return .5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u)};
