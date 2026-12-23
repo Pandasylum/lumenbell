@@ -16,7 +16,7 @@ for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.fil
   await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
   await pg.click('#menu [data-diff=normal]');await avance(pg,36000);
-  await pg.click('#phases [data-ph="3"]');await attends(pg,'#go');
+  await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');
   await pg.click('#go');await avance(pg,300);
   await pg.evaluate(cas=>{const T=window.__lbTest.c3;let tg=null,st='idle',done=null,hp0=0,cr0=null,shot=0;window.__vr=null;window.__shot=0;
     window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt(),act=.333;if(window.__vr)return;if(!tg)S.hp=Math.max(S.hp,3);   // le bot ne meurt pas (PV remontés hors du cas mesuré)
