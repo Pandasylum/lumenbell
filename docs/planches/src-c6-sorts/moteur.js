@@ -51,3 +51,11 @@ const rendue=(c,t,ts,hit,A,B,mat,R)=>{if(t<ts||t>=hit)return;const u=(t-ts)/(hit
 /* chemin de points : longueurs égales, pour poser une chaîne ou un ruban */
 const courbe=(L,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(bz(L,i/n));return P};
 const enRuban=P=>P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];return[p[0],p[1],Math.atan2(b[1]-a[1],b[0]-a[0])]});
+/* ---- communs aux phases II et III : griffure, gravats, bras de l'Umbryn, silence, nuit, faisceau ---- */
+const vx=(X,t)=>(X.P.x-X.Pt(t-.05).x)/.05;
+const griffure=(c,t,h,C,k)=>{const u=S01(t,h-.12,.3);if(u<=0||u>=1)return;for(let i=0;i<4;i++){const r=(70+i*19)*(k||1),a=-1.9+2.1*ez(cl(u*1.5)),l=1.5*(1-u);LB.fx.virgule(c,C[0]+90,C[1]-6+i*4,r*1.35,r,-PI-a*.6-l,-PI-a*.6+.1,(9-1.2*i)*(1-u),T('lum',[.2,.45,.8,.45][i]))}};
+const eclatsB=(c,x,y,d,n,seed,k)=>{lambeaux(c,x,y,d,n,seed,'pierre',{fer:1,vx:50,z:6*(k||1)});CD.bouffee(c,x+10,y+30,d,70*(k||1),70*(k||1),seed+1,{vx:60,dur:1})};
+const brasS=(c,P,w,o)=>{const Q=[];for(let i=0;i<=34;i++){const p=bz(P,i/34);Q.push(p)}ruban(c,enRuban(Q),w,{v:.44,suc:o&&o.suc||1,lueS:.6,eff:o&&o.eff||.62})};
+const calmeR=(c,k)=>{if(k<=0)return;c.save();c.globalCompositeOperation='saturation';c.fillStyle=`rgba(90,88,100,${.72*k})`;c.fillRect(-200,-20,1400,600);c.restore();voileN(c,.34*k)};
+const nuitR=(a,b,k)=>t=>k*ez(S01(t,a,.6))*(1-ez(S01(t,b,.9)));
+const faisceau=(c,A,B,u,w,t)=>{if(u<=0)return;{const p=[lp(A[0],B[0],u),lp(A[1],B[1],u)],q=[A[0],A[1]],an=Math.atan2(p[1]-q[1],p[0]-q[0]);for(const [r,v] of RUBV){const l=r*w*1.25;c.fillStyle=v;c.beginPath();c.moveTo(p[0]-Math.sin(an)*l,p[1]+Math.cos(an)*l);c.quadraticCurveTo(p[0]+Math.cos(an)*l*.9,p[1]+Math.sin(an)*l*.9,p[0]+Math.cos(an)*l*2.2,p[1]+Math.sin(an)*l*2.2);c.quadraticCurveTo(p[0]+Math.cos(an)*l*.9,p[1]+Math.sin(an)*l*.9,p[0]+Math.sin(an)*l,p[1]-Math.cos(an)*l);c.fill()}}const f=v=>[lp(A[0],B[0],v),lp(A[1],B[1],v)+Math.sin(v*11-t*26)*4*Math.sin(PI*v)];for(let i=0;i<3;i++)LB.fx.ruban(c,v=>f(v)[0]+(i-1)*3,v=>f(v)[1]+(i-1)*w*4*Math.sin(v*7-t*19+i*2),0,u,w*[.7,1.2,.7][i],t+i,RUBV)};
