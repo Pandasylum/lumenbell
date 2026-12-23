@@ -475,3 +475,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le Colosse arrive en traînant sa boule, la fait tourner et fend le pont avant de rugir.
 - C1 : à la Fonderie il tombe sur le dos et se rattrape au ras de la lave ; au Clocher il passe devant la lune puis s'écrase, et la cloche répond.
 - C3 : l'intro et l'outro prennent vie. Les villageois s'agenouillent et posent leurs gerbes, le perdu s'effondre sous les racines, et au matin l'un d'eux aide le dernier à se relever.
+- C3 : les sorts à tenir durent un peu moins longtemps, autant en Normal qu'en Difficile et moins en Facile ; la garde ne lâche plus juste avant la fin.
