@@ -69,6 +69,37 @@ A.flanc=(th,t)=>{const Z=A.PAS,st=th.ti-P2.walk,u=w(t,st,th.ti),e=1-Math.pow(1-u
 A.pied=(th,d)=>S.ph===2&&(th.res==='ok'||th.res==='bad')?A.PAS.bas*sm(w(d,0,.42)):0;
 A.ms=t=>{const c=S.cfx;if(!c||S.mode!=='play'||c.kind!=='boule')return 0;const v=t-c.t0-P2.riposte.hit;return v>0?7*Math.exp(-v*6):0};
 A.voile=()=>{if(S.flashHit>0)LB.fx.nuit(X,S.flashHit,A.NUIT)};
+/* ---- rages des phases I et II : la grande foudre les prend de plein fouet. Dessin seul, instants du jeu (P1.riposte.hitRage, P2.big, P2.branch.whack). ---- */
+/* la bande : ils voient la lumière monter et se couvrent ; la foudre les tend, bras en l'air ; ils tombent à genoux l'un après l'autre, puis se relèvent lourdement */
+A.foudre1=(ov,u)=>{const HR=P1.riposte.hitRage,L0=SL[LD];for(const i of IDS){const Q=SL[i],D=Math.hypot(Q.x-L0.x,(Q.y-L0.y)*2),v=u-HR-D/2600,z=v-D/900,s=Q.x<L0.x?-1:1,
+    p=sm(w(u,.7+D/3000,1.12+D/3000))*(1-w(v,0,.05)),e=env(v,.05,.34+D/1500,.6+D/1500),b=env(z-.4,.2,.62,1.25),r=bos(z-1.3,.18,.3),k=e*(1-w(v,.2,.55)),o={};
+  o.raise=.62*p+.95*e;o.reach=.1*p+.3*b;o.nod=-.3*p-.5*e+.42*b-.1*r;o.bow=.1*p-.34*e+.44*b;o.crouch=9*p-10*e+36*b;o.tw=-.35*p+Math.sin(v*46+i*2.1)*.24*e+.2*s*b;o.hx=-7*p+Math.sin(v*71+i)*5*e+12*s*k-5*b;
+  o.ouv=.7*p+e;o.lev=9*k+6*r;o.levF=9*k;o.pas=-10*b;o.pasF=14*b;o.rac=.2*e+.05*b;addO(ov,i,yeux(o,v))}};
+/* le chef : la poigne des racines d'ambre le secoue, il tire pour se libérer, la foudre le jette en arrière, la branche l'assomme, il s'affaisse puis se hisse sur son bâton */
+A.foudre2=(P,bd,B,W_,D)=>{const lp=D.lp,PO=D.PO,Z=(o,q)=>lp(P,Object.assign({},P,o),q),h=bd-B.hit,b0=Math.min(...B.bind),
+    TIRE={hip:[16,-150],lean:-.12,eN:[-84,-92],hN:[-58,-150],eF:[74,-92],hF:[94,-132],hd:-.18,jaw:.8,cape:.6,sa:-1.2,pl:0},
+    CASSE={hip:[10,-104],lean:.6,kN:[-52,-50],fN:[-42,0],eN:[-98,-56],hN:[-108,-4],eF:[30,-44],hF:[6,22],hd:.42,jaw:.5,cape:.4,sa:-1.72,pl:1};
+  let t=0;B.bind.forEach((x,i)=>{t+=(i%2?1:-1)*env(bd-x,.05,.08,.3)});const g=sm(w(bd,b0,b0+.25))*(1-w(h,-.02,.03));
+  P=lp(P,Object.assign({},TIRE,{hip:[TIRE.hip[0]+Math.sin(bd*31)*3,-150]}),.85*g);P.lean+=.09*t;P.hd=(P.hd||0)-.12*t;
+  const e=env(h,.05,Math.max(.12,W_-.04),W_+.12);P=lp(P,Object.assign({},PO.stagger,{lean:-.36,hd:-.8,hip:[22,-152],jaw:1}),e);if(e>0)P.hip=[P.hip[0]+Math.sin(h*70)*3.5*e,P.hip[1]];
+  const c=env(h-W_,.07,.66,1.5);P=lp(P,CASSE,.97*c);P.hd+=.14*Math.sin((h-W_)*13)*env(h-W_-.1,.1,.4,1.1);
+  if(h>0)P.eyes=Math.min(P.eyes==null?1:P.eyes,mix(.12,1,sm(w(h,W_+.6,W_+1.5))));return P};
+/* « L'étreinte » : chaque bras-racine part de son geste : il arme bâton haut, puis l'abat de tout son poids ; « Les glands » : il renverse la tête, puis la jette en avant */
+A.arme=(P,u,H,D)=>{for(const h of H){const a=bos(u-h+.98,.34,.16),j=env(u-h+.5,.13,.34,.72);if(a>0)P=D.lp(P,Object.assign({},D.PO.raise,{lean:-.14,hip:[8,-154],hN:[-62,-204],hd:-.2,jaw:.8}),a*.95);if(j>0)P=D.lp(P,Object.assign({},D.PO.plant,{hip:[-14,-150],lean:.2,hd:.06,jaw:1}),j*.95)}return P};
+A.jette=(P,u,H,J,D)=>{for(const h of H){const a=bos(u-h+J[1]+.34,.24,.1),j=env(u-h+J[1]+.02,.09,.14,.42);P.lean+=-.13*a+.2*j;P.hd=(P.hd||0)-.34*a+.4*j;P.hip=[P.hip[0]+9*a-12*j,P.hip[1]-5*a+8*j];P.jaw=Math.max(P.jaw||0,.9*j);if(P.eF&&P.hF){P.hF=[P.hF[0]+16*a-10*j,P.hF[1]-30*a+10*j]}}return P};
+
+/* rage 1 : la ronce pend de la voûte, entre le Veilleur et l'égaré, devant tout le monde ; elle s'allonge en vrille aux mêmes instants que l'ancienne (coil), chaque tir la fait reculer d'un coup */
+A.PEND={x:404,y:-26,h:226,lean:44};
+A.recul=t=>{let k=0;for(const th of S.th)if((th.k==='bram'||th.k==='brose')&&!th.seed){const v=t-((th.ti0||th.ti)-P1.rage1.fly);k+=.35*bos(v+.24,.2,.05)-(v>0&&v<.6?Math.sin(v*13)*Math.exp(-v*6):0)}return k};
+A.pend=(g,t,j)=>{const C=P1.rage1.coil,Z=A.PEND,H=Z.h*g,n=Math.max(4,Math.round(48*g)),P=[],q=A.recul(t);for(let k=0;k<=n;k++){const s=k/n,a=s*C.turns*TAU+j*Math.PI+t*.25,rr=C.r*.92*Math.pow(1-s,.7)*(.55+.45*Math.min(1,g*1.6))*(1+.18*Math.sin(s*11+j*2)),z=s*s;P.push([Z.x+Math.sin(a)*rr+Math.sin(t*1.3-s*1.4)*6*z-Z.lean*z*g+22*q*z,Z.y+s*H-12*q*z,Math.cos(a),s])}return P};
+/* là où elle s'accroche : des ronces mortes qui se rejoignent dans le feuillage */
+A.voute=(t,k,burn)=>{for(const [dx,dy,w_] of[[-96,-6,13],[88,-10,14],[-44,-20,10],[40,-22,11]])vineS([[A.PEND.x,A.PEND.y+26+12*k],[A.PEND.x+dx*.5,A.PEND.y+22+(dy+20)*.4*k],[A.PEND.x+dx,A.PEND.y+dy]],w_*k,4*k,true,burn,false)};
+/* les feuilles qu'elle décroche en perçant la voûte, puis à chaque tir */
+A.pluieF=u=>{if(u<0||u>3.2)return;const r=rndS(91);for(let i=0;i<16;i++){const x0=(r()-.5)*150,d=u-r()*.35,vy=70+r()*60,s=.7+r()*.6,ph=r()*6;if(d<0)continue;const y=14+vy*d*(1-.12*d)+18*d*d,x=A.PEND.x+x0*(1+.2*d)+Math.sin(d*3+ph)*16;if(y>HYF+6)continue;X.save();X.globalAlpha*=1-w(d,1.6,2.3);X.translate(x,y);X.rotate(Math.sin(d*4+ph)*1.2);X.scale(s,s*(.35+.65*Math.abs(Math.cos(d*3+ph))));Pz([[-9,0],[-2,-4.5],[9,0],[-2,4.5]],RONCE_FX.feuille[1]);Pz([[-9,0],[-2,-4.5],[9,0]],RONCE_FX.feuille[2]);X.restore()}};
+/* l'égaré : il se ramasse, puis se dresse, tête renversée et bras au ciel, et tire la ronce de la voûte vers lui */
+A.appelle=(add,i,u)=>{const a=bos(u+.5,.3,.18),j=env(u+.12,.16,.62,1.25),s=bos(u-.18,.16,.4);add(i,{crouch:18*a-9*j+10*s,bow:.16*a-.2*j+.1*s,nod:.2*a-.55*j+.2*s,tw:-.3*a+.35*j,hx:6*a-4*j,raise:Math.max(.15*a,1*j),ouv:.9*j,rac:.12*j,lev:7*j*(1-w(u,.1,.4))})};
+/* la mèche : de la lanterne à la pointe de la ronce, puis le long d'elle jusqu'à la voûte */
+A.meche=L=>{const P=A.pend(1,TN,0),n=P.length-1,B=P[n],a=[L[0]+8,L[1]-4],m=[(a[0]+B[0])/2+10,Math.max(a[1],B[1])+14];return v=>{if(v<.34)return bz2(a,m,[B[0],B[1]],v/.34);const q=(1-(v-.34)/.66)*n,i=Math.floor(q),p=P[i],z=P[Math.min(n,i+1)];return[lerp(p[0],z[0],q-i),lerp(p[1],z[1],q-i)]}};
 return A})();
 
 function addO(ov,i,o){const p=ov[i]||(ov[i]={});for(const k in o){const v=o[k];if(v==null)continue;
@@ -85,9 +116,6 @@ function bossOv(t){const ov={};
     else if(th.k==='liane'||th.k==='lianeB'){if(t<A-1.8||t>A+1.2)continue;const o={raise:ezo((t-(A-1.75))/.35)*(1-.35*bump(t,A-.5,A-.38,A+.3))*(1-ezo((t-A-.4)/.4)),reach:.22*bump(t,A-.5,A-.38,A+.3)};
       if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}
     else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
-    /* rage 1 : un égaré lève le bras et frappe le sol une seule fois, la ronce en colimaçon sort de terre */
-    else if(th.k==='bram'&&!th.seed&&!th.i){const A0=th.st+P1.rage1.coil.t0;if(t<A0-.5||t>A0+.45)continue;const sl=bump(t,A0-.1,A0,A0+.35);
-      addO(ov,i,{raise:Math.max(.55*S.rgE,bump(t,A0-.45,A0-.15,A0+.02))*(1-.6*sl),reach:.35*sl,bow:.28*sl,lung:-16*sl})}
     /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
     else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
   const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser,L0=feetOf(LD);
@@ -98,7 +126,7 @@ function bossOv(t){const ov={};
     else if(c.kind==='shards'){for(const th of ser.th)if((th.k==='thorn'||th.k==='back')&&th.res==='ok')addO(ov,th.src,hurtO(u-KI))}
     else if(c.kind==='wave'){const v=u-KI;if(v>0&&v<1.4){const b=bump(v,0,.2,1.4);for(const i of IDS)addO(ov,i,{nod:.35*b,eyes:1-.7*b})}}
     else if(c.kind==='petals'){const v=u-KI;if(v>0&&v<1.6){const b=bump(v,0,.25,1.6);addO(ov,LD,{bow:.25*b,nod:.3*b,eyes:1-.7*b})}}
-    else if(c.kind==='r1'){const HR=P1.riposte.hitRage;for(const i of IDS){const F=feetOf(i),at=i===LD?HR:HR+Math.hypot(F[0]-L0[0],F[1]-L0[1])/700+.22;addO(ov,i,hurtO(u-at))}}
+    else if(c.kind==='r1'||c.kind==='r2')CTN.foudre1(ov,u);else if(c.kind==='r1'){const HR=P1.riposte.hitRage;for(const i of IDS){const F=feetOf(i),at=i===LD?HR:HR+Math.hypot(F[0]-L0[0],F[1]-L0[1])/700+.22;addO(ov,i,hurtO(u-at))}}
     else if(c.kind==='r2'){const HR=P1.riposte.hitRage;for(const i of IDS)addO(ov,i,hurtO(u-HR-(i===LD?0:.3)))}}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
   if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,b=bump(ct,I.hum[0],I.hum[1],I.hum[2]);addO(ov,LD,{raise:Math.max(RS0[LD],b),mouth:b>0?b:undefined});ov.rg=.6*bump(ct,I.hum[0]+.1,I.hum[1]+.1,I.hum[2]+.3);ov.tellK=bump(ct,I.hum[0]-1.3,I.hum[0]-1,I.hum[0]-.2)}
   else{ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0)}
@@ -205,19 +233,16 @@ function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.f
 /* rage 1 (proposition de Kevin, 14 déc. 2026) : une seule ronce plantée au sol monte en colimaçon pendant la préparation, puis sa tête lance à chaque coup
    une épine (ou la rose : ne rien faire) qui vole une pulsation et arrive pile au coup. Un seul projectile en vol à la fois ; aucune annonce au sol. */
 /* la ronce en colimaçon : deux tiges tressées qui s'enroulent l'une sur l'autre et se rejoignent en pointe, même pinceau que les ronces du jeu (ronce, 26-fx.js) :
-   aplat d'écorce, côté éclairé, filet de sève, épines vertes à pointe claire ; brins de l'arrière plus sombres ; racines plantées au sol */
-function coilPts(x,y,g,t,j){const C=P1.rage1.coil,H=C.h*g,n=Math.max(4,Math.round(48*g)),P=[];
-  for(let k=0;k<=n;k++){const s=k/n,a=s*C.turns*TAU+j*Math.PI,rr=C.r*Math.pow(1-s,.7)*(.45+.55*Math.min(1,g*1.6))*(1+.18*Math.sin(s*11+j*2)),sw=Math.sin(t*1.3+s*3)*3*s-C.lean*s*s*g;P.push([x+Math.sin(a)*rr+sw,y-s*H,Math.cos(a),s])}return P}
-function coilHead(x,y,g,t){const P=coilPts(x,y,g,t,0);return P[P.length-1]}
+   aplat d'écorce, côté éclairé, filet de sève, épines vertes à pointe claire ; brins de l'arrière plus sombres ; elle pend de la voûte (CTN.pend) */
+function coilHead(g,t){const P=CTN.pend(g,t,0);return P[P.length-1]}
 function Pz(pts,col){X.fillStyle=col;X.beginPath();pts.forEach((p,i)=>i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.closePath();X.fill()}
-function drawCoil(x,y,g,t,bu,gone){if(g<=0)return;const C=P1.rage1.coil,burn=bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.globalAlpha*=1-gone;
-  X.fillStyle='#0a0704';X.beginPath();X.ellipse(x,y+3,34*k,7*k,0,0,TAU);X.fill();
-  for(const [dx,dy,w] of[[-46,8,11],[40,7,10],[-14,10,8]])vineS([[x,y],[x+dx*.5*k,y+dy*.7],[x+dx*k,y+dy]],w*k,2,true,burn,false);   /* racines plantées au sol */
-  const S=[0,1].map(j=>coilPts(x,y,g,t,j)),n=S[0].length-1,wd=i=>C.w*(1-.75*i/n)+1.5;
+function drawCoil(g,t,bu,gone){if(g<=0)return;const C=P1.rage1.coil,burn=bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.globalAlpha*=1-gone;
+  CTN.voute(t,k,burn);
+  const S=[0,1].map(j=>CTN.pend(g,t,j)),n=S[0].length-1,wd=i=>C.w*(1-.75*i/n)+1.5;
   const runs=front=>S.forEach(P=>{let cur=[];const out=()=>{if(cur.length>1)vineS(cur.map(q=>[q[0],q[1]]),wd(cur[0][4]),wd(cur[cur.length-1][4]),front,burn,front);cur=[]};
     P.forEach((p,i)=>{const q=[p[0],p[1],p[2],p[3],i];if((p[2]>=0)===front)cur.push(q);else{if(cur.length)cur.push(q);out()}});out()});
   runs(false);runs(true);
-  const Hd=S[0][n],tip=[Hd[0]-20*k,Hd[1]-6*k];vineS([[Hd[0]+3,Hd[1]+8],[Hd[0],Hd[1]],tip],7*k,1.5,true,burn,false);   /* la pointe, crochue vers le Veilleur */
+  const Hd=S[0][n],tip=[Hd[0]-20*k,Hd[1]+9*k];vineS([[Hd[0]+3,Hd[1]-8],[Hd[0],Hd[1]],tip],7*k,1.5,true,burn,false);   /* la pointe, crochue vers le Veilleur */
   for(const s of[.28,.5,.72]){const P=S[s<.5?0:1],i=Math.round(s*n),p=P[i];if(!p||p[2]<0)continue;const sd=i%2?1:-1;
     X.save();X.translate(p[0]+sd*6,p[1]);X.rotate(sd*.7-.3);Pz([[0,0],[sd*10,-5],[sd*18,0],[sd*10,4]],burn?lerpC(VE[1],'#ffae2a',burn):RONCE_FX.feuille[1]);Pz([[0,0],[sd*10,-5],[sd*18,0]],burn?'#ffd25e':RONCE_FX.feuille[2]);X.restore()}   /* feuilles */
   X.restore()}
@@ -228,11 +253,11 @@ function drawBramR(th,t){const R=P1.rage1,ti=th.ti,d=t-ti,i=th.i||0,al=fadeOf(th
     if(d>=0){if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],81+i)}else if(th.res==='miss')missFx(X,PIMP,d,[VE[3],'#c33'],82)}
     X.restore();return}
   const c=cfxOf(th.ser,'r1'),v=c?t-c.t0:-1,hitT=c?c.t0+P1.riposte.hitRage:null,bu=v>.3?RGc((v-.3)/.4,0,1.5):0,gone=hitT!=null&&t>hitT?RGp(t,hitT+.1,hitT+.9):0,
-    bx=HXF+R.x0,by=HYF+4,st=th.st,C=R.coil,lastL=Math.max(...th.ser.th.filter(q=>q.k==='bram'||q.k==='brose').map(q=>q.ti0||q.ti))-R.fly,
+    st=th.st,C=R.coil,lastL=Math.max(...th.ser.th.filter(q=>q.k==='bram'||q.k==='brose').map(q=>q.ti0||q.ti))-R.fly,
     gAt=u=>C.f0*RGe(RGp(u,st+C.t0,st+C.t1))+(1-C.f0)*RGs(RGp(u,st+C.t1,lastL)),g=gAt(t);   /* elle sort, puis grimpe entre les tirs jusqu'au dernier */
   X.save();X.globalAlpha*=al;
-  if(!i){drawCoil(bx,by,g,t,bu,gone);if(t>=st+R.coil.t0)solImpact(X,bx,by,t-st-R.coil.t0,300,1,HYF+10)}
-  const L=ti-R.fly,H=coilHead(bx,by,Math.max(gAt(L),.01),L),q=RGp(t,L,ti),mid=[lerp(H[0],PIMP[0],.5),Math.min(H[1],PIMP[1])-60];
+  if(!i){drawCoil(g,t,bu,gone);CTN.pluieF(t-st-R.coil.t0);}
+  const L=ti-R.fly,H=coilHead(Math.max(gAt(L),.01),L),q=RGp(t,L,ti),mid=[lerp(H[0],PIMP[0],.5)-6,lerp(H[1],PIMP[1],.5)-26];
   if(th.k==='brose'){
     if(th.res==='err'&&t>=th.okT){const q2=RGp(th.okT,L,ti),p=bz2(H,mid,PIMP,q2);roseBurst(X,p,t-th.okT,31+i);X.restore();return}
     if(t>=L&&t<ti){const p=bz2(H,mid,PIMP,q);roseV(X,p[0],p[1],t*2.4,1.5,0,1)}

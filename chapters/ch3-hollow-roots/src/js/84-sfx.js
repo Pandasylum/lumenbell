@@ -218,7 +218,7 @@ const RAGE3CUE={rage1s:()=>[[RGT.bell.r1,'towerBell']],rage2s:()=>[[RGT.bell.r2,
   rage1c:()=>{const R=SP.p3b.rage1c,V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
     .concat(R.stomps.map(t=>[t-V.bond,'harde']),R.stomps.map(t=>[t,'feuilles']),[[ch[0],'harde'],[ch[0]+.5,'harde'],[ch[1],'feuilles']])},
   rage2c:()=>{const R=SP.p3b.rage2c;return[[HARDE3[1],'harde'],[RGT.vc.r2[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]},
-  ultc:()=>{const R=SP.p3b.ultc;return[[HARDE3[1],'harde'],[HARDE3[2],'harde'],[RGT.vc.fin[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]}};
+  ultc:()=>{const R=SP.p3b.ultc;return[[HARDE3[1],'harde'],[HARDE3[2],'harde'],[RGT.vc.fin[0]+.6,'veil'],[R.hold[1][0],'harde'],[R.hold[1][1],'feuilles']]}};
 const HARDE3=[.6,.4,1];   /* la harde sort du fond : rage 1, rage 2 et ultime (deuxième vague) */
 function rageCue3(z){const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3CUE[S.ser.th[0].sp]?S.ser:null;if(!r)return;
   if(z.rq!==r){z.rq=r;z.rqL=RAGE3CUE[r.th[0].sp]();z.rqD={}}const u=gt-r.th[0].st;
