@@ -416,6 +416,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
 - Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
+- Chapitre VI (pas encore jouable) : le dragon, Vharos et le monstre portent sur eux chaque rage encaissée, cornes et ailes brisées comprises.
+- Chapitre VI (pas encore jouable) : le vieux Doyen a de vrais vêtements, qui se déchirent et brûlent à chaque rage.
 - Chapitre IV : sur la page des carnets, une enclume et une chaîne en tête et un nom en signes anciens ; à l'entrée, on voit enfin le Frère tendre la main vers la lanterne.
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
