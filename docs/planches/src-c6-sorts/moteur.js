@@ -19,7 +19,7 @@ const trait=(c,t,ts,hit,A,B,h,k)=>{const a=S01(t,ts,hit-ts),b=S01(t,ts+.12,hit-t
 const court=(c,P,u,t,k)=>{if(u<=0||u>1.25)return;const n=P.length-1,at=v=>{const m=cl(v)*n,i=Math.min(n-1,m|0);return[lp(P[i][0],P[i+1][0],m-i),lp(P[i][1],P[i+1][1],m-i)]};LB.fx.ruban(c,v=>at(v)[0],v=>at(v)[1],cl(u-.45),cl(u),(k||1)*(u>1?1-(u-1)/.25:1),t,RUBO);if(u<1){const p=at(u);LB.fx.foyer(c,p[0],p[1],11*(k||1),t*3,OR3)}};
 /* l'éclat du contre sur lui, et ce qui saute de son manteau */
 const eclatC=(c,P,d,k)=>{if(d<0||d>1.4)return;if(d<.34){LB.fx.lames(c,P[0],P[1],6+34*cl(d/.3),(34+92*ez(cl(d/.1)))*k,14,.5,13*(1-d/.34),OR3);LB.fx.etoile(c,P[0],P[1],34*k*(1-d/.34),6,.4,'#fffaf0',.34)}LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),150*k,'#ffd58a',11)};
-function dessContre(c,t,k,X){const L=X.L,P=k.P?k.P(X):X.coeur||[600,340];if(k.gros){const e=t-k.t;if(e>0&&e<3.2)large(c,()=>{FD.charge(c,e,L,k.hit-k.t);FD.foudre(c,e,k.hit-k.t,P,!!k.ult,HY+4)})}else if(!k.sansT)trait(c,t,k.t,k.hit,k.A?k.A(X):L,P,k.h==null?26:k.h);eclatC(c,P,t-k.hit,k.gros?1.7:1)}
+function dessContre(c,t,k,X){const L=X.L,P=k.im||(k.P?k.P(X):X.coeur||[600,340]);if(k.gros){const e=t-k.t;if(e>0&&e<3.2)large(c,()=>{FD.charge(c,e,L,k.hit-k.t);FD.foudre(c,e,k.hit-k.t,P,!!k.ult,HY+4)})}else if(!k.sansT)trait(c,t,k.t,k.hit,k.A?k.A(X):L,P,k.h==null?26:k.h);eclatC(c,P,t-k.hit,k.gros?1.7:1)}
 /* morceaux d'étoffe ou de fer arrachés : ils tournent, tombent et restent au sol */
 function lambeaux(c,x,y,d,n,seed,r,o){if(d<0)return;r=r||'bure';o=o||{};for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+2),vx=(o.vx||30)+120*a*(o.d||1),vy=-(150+150*b),Ts=lp(.9,1.5,b),u=Math.min(d,Ts),sol=HY-2+b*16,X=x+vx*u*(1-.18*u)+Math.sin(u*6+i)*6,yy=y+vy*u+(sol-y-vy*Ts)*(u/Ts)*(u/Ts),q=u*(5+4*a)+i,pl=d>=Ts?.3:.35+.65*Math.abs(Math.cos(q*.8)),z=(o.z||6)+9*b;c.save();c.translate(X,yy);c.rotate(d>=Ts?.1*(i%3-1):q*.6);c.scale(1,pl);if(o.fer)eclat(c,[[-z,-z*.5],[z*.3,-z],[z,-z*.1],[z*.5,z*.8],[-z*.7,z*.6]],[0,0],.42,{r,ar:1.2});else{poly(c,[[-z,-z*.7],[-z*.2,-z],[z*.4,-z*.5],[z,-z*.7],[z*.7,z*.2],[z*.2,z*.9],[-z*.3,z*.4],[-z*.9,z*.6]],T(r,.24));poly(c,[[-z,-z*.7],[-z*.2,-z],[z*.4,-z*.5],[z,-z*.7],[z*.6,-.1*z],[-z*.8,.1*z]],T(r,i%3?.56:.42))}c.restore()}}
 /* ---- Veilleur ---- */
@@ -29,6 +29,7 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},K=p.co
     if(b.k==='saut'){const u=(t-(Tt-SAUT[0]))/(SAUT[0]+SAUT[1]);if(u>0&&u<1){v.saut=SAUT[2]*Math.sin(PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(TAU*u);v.o.dy=-v.saut}}
     if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel}
     if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
+  if(K&&K.boule){const s=K.hit-FR.vol;if(t>=K.t&&t<s-.03){v.pose='raise';v.k=ez(S01(t,K.t,.2))}else if(t>=s-.03&&t<K.hit+.6){v.pose='counter';v.k=ez(S01(t,s-.03,.14))*(1-ez(S01(t,K.hit+.2,.36)))}return v}
   if(K&&!K.muet){if(!K.gros&&t>K.hit-.24&&t<K.hit+.55){v.pose='counter';v.k=ez(S01(t,K.hit-.24,.14))*(1-ez(S01(t,K.hit+.2,.33)))}
     if(K.gros&&t>K.t&&t<K.hit+.8){v.pose='raise';v.k=ez(S01(t,K.t,.25))*(1-ez(S01(t,K.hit+.4,.4)))}}
   return v}
@@ -38,16 +39,30 @@ function dessVeilleur(c,t,p,X){const v=veilleur(t,p);c.fillStyle='rgba(5,4,12,'+
 /* secousse d'écran : L = [[instant, force]] */
 const secoue=(t,L)=>{let x=0,y=0;for(const [a,k] of L||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
 const voileN=(c,a,col)=>{if(a>0){c.fillStyle=col||`rgba(6,4,20,${a})`;c.fillRect(-200,-40,1400,640)}};
+/* où était la tête à l'instant du coup : l'éclat reste là, le boss recule */const tete0=(p,K,amb)=>{if(!p.geo)return null;const X={t:K.hit,amb,P:p.f(K.hit),L:[HX+48,HY-142],p,Pt:s=>p.f(s)};p.geo(K.hit,X);return K.P(X)};
 function rendre(c,p,t,amb){if(!p.f&&p.K)p.f=piste(p.K,p.base||{});const P=p.f?p.f(t):{},X={t,amb,P,L:[HX+48,HY-142],p,Pt:s=>p.f(s)};const [sx,sy]=secoue(t,p.sec);
-  c.save();c.translate(sx,sy);p.decor(c,t,amb,X);if(p.nuit)voileN(c,p.nuit(t));if(p.sol)p.sol(c,t,X);if(p.geo)p.geo(t,X);if(p.dos)p.dos(c,t,X);if(p.boss)p.boss(c,t,X);if(p.mil)p.mil(c,t,X);if(!p.sansV)dessVeilleur(c,t,p,X);
+  c.save();c.translate(sx,sy);p.decor(c,t,amb,X);if(p.nuit)voileN(c,p.nuit(t));if(p.sol)p.sol(c,t,X);if(p.geo)p.geo(t,X);if(p.dos)p.dos(c,t,X);const K=p.contre;if(K&&K.boule){K.im=t>=K.hit?tete0(p,K,amb):null;eclatB(c,t,K,X,false)}if(p.boss)p.boss(c,t,X);if(p.mil)p.mil(c,t,X);if(K)boule(c,t,K,X,false);if(!p.sansV)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet){const z=b.p||GARDE;CD.choc(c,z[0],z[1],t-b.t,b.f||1,b.t|0)}
-  if(p.dev)p.dev(c,t,X);if(p.contre)dessContre(c,t,p.contre,X);D6.poussiere(c,amb,24);D6.vign(c,.5);if(p.fin)p.fin(c,t,X);c.restore()}
+  if(p.dev)p.dev(c,t,X);if(K){boule(c,t,K,X,true);eclatB(c,t,K,X,true)}if(p.contre)dessContre(c,t,p.contre,X);D6.poussiere(c,amb,24);D6.vign(c,.5);if(p.fin)p.fin(c,t,X);c.restore()}
 /* gestes affichés sous l'image */
 const NOM={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',rien:'Ne rien faire'};
 const gestes=p=>{const L=[];for(const b of p.beats||[]){if(b.k==='rien')L.push([b.from,b.t,NOM.rien,2]);else if(b.k==='tenir'){L.push([b.from,b.t,NOM.tenir]);if(b.rel)L.push([b.t,b.t+.35,NOM.rel])}else L.push([b.t-(b.k==='saut'?.27:.13),b.t+.25,NOM[b.k]])}if(p.contre)L.push([p.contre.t,p.contre.hit+.5,'Contre',1]);return L.sort((a,b)=>a[0]-b[0])};
 const planche=(PLANS,NOTES,init)=>({init(){VH.init();D6.init();init&&init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}});
 /* boule de lumière rendue : elle part de A vers B entre ts et hit */
 const rendue=(c,t,ts,hit,A,B,mat,R)=>{if(t<ts||t>=hit)return;const u=(t-ts)/(hit-ts),k=u*u*.6+u*.4,f=s=>[lp(A[0],B[0],s),lp(A[1],B[1],s)-34*Math.sin(PI*s)],p=f(k);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.4),k,1.5,t,RUBO);VO.noyau(c,mat,p[0],p[1],(R||15)*.9,{seed:3,time:t*3});LB.fx.lames(c,p[0],p[1],(R||15)*.7,(R||15)*1.7,9,t*5,4,OR3)};
+/* ---- la boule du vortex renvoyée dans la tête : même geste qu'au C3 (src-c3-cerf-gestes/renvoi.js). Elle tournoie au-dessus du Veilleur, derrière lui petite et sombre, devant lui plus grande, puis file.
+   b = { C départ, mat, R, puce élément du sort, v vitesse de retombée } ; k = contre { t relâcher, hit, P tête } ---- */
+const FR={vol:.34,demi:3,rx:78,ry:30,h:206};
+const boulePos=(k,X,t)=>{const s=k.hit-k.t-FR.vol,x=t-k.t;if(x>s+1e-6){const v=S01(x,s,FR.vol),z=.3*v+.7*Math.pow(v,2.4),A=boulePos(k,X,k.t+s),B=k.P(X),M=[HX+30,HY-FR.h-120],w=1-z;return[w*w*A[0]+2*w*z*M[0]+z*z*B[0],w*w*A[1]+2*w*z*M[1]+z*z*B[1],lp(A[2],1,v),1]}
+  const q=cl(x/s),a=FR.demi*PI*(.42*q+.58*q*q),e=ez(S01(x,0,.4)),m=Math.sin(a);return[lp(k.boule.C[0],HX+6+Math.cos(a)*FR.rx,e),lp(k.boule.C[1],HY-FR.h+m*FR.ry,e),1+.24*m*e,m]};
+/* av : devant le Veilleur (true) ou derrière lui (false) */
+const boule=(c,t,k,X,av)=>{const b=k.boule;if(!b||t<k.t||t>=k.hit)return;const p=boulePos(k,X,t);if((p[3]>=0)!==av)return;const g0=c.globalAlpha,x=t-k.t,r=b.R*.82*p[2],q=boulePos(k,X,Math.max(k.t,t-.02)),vit=Math.hypot(p[0]-q[0],p[1]-q[1])/.02,L=[];
+  for(let i=0;i<=8;i++){const z=boulePos(k,X,Math.max(k.t,t-i*.016));L.push(z)}const f=v=>{const m=v*8,i=Math.min(7,m|0);return[lp(L[i][0],L[i+1][0],m-i),lp(L[i][1],L[i+1][1],m-i)]};
+  if(vit>120)LB.fx.ruban(c,v=>f(1-v)[0],v=>f(1-v)[1],0,1,(b.R/24)*p[2],t,av?RUBO:RUBV);
+  /* des éléments arrachés à la boule, sur le chemin qu'elle vient de prendre */if(vit>160)for(let i=0;i<9;i++){const l=.03+.11*(i+H2(i,61))/9;if(x-l<0)continue;const z=boulePos(k,X,t-l);c.globalAlpha=g0*(1-l/.16)*(av?1:.6);b.puce(c,z[0]+(H2(i,62)-.5)*40,z[1]+(H2(i,63)-.5)*40,x*9+i,.34*(1-l*4)*p[2])}
+  c.globalAlpha=g0;VO.noyau(c,b.mat,p[0],p[1],r,{seed:3,time:t*3});if(av)LB.fx.lames(c,p[0],p[1],r*.8,r*1.75,9,t*5,3.4,OR3);else{c.save();c.globalAlpha=g0*.42;c.fillStyle=T('ombre',.05);c.beginPath();c.arc(p[0],p[1],r*1.04,0,TAU);c.fill();c.restore()}};
+/* le coup : la boule éclate sur la tête ; une part de ses éléments passe derrière lui, tout retombe */
+const eclatB=(c,t,k,X,av)=>{const b=k.boule,d=t-k.hit;if(!b||d<0||d>1.3)return;if(!k.im)k.im=k.P(X);const F=k.im,g0=c.globalAlpha;for(let i=0;i<22;i++){if((i%5<2)===av)continue;const a=-.55+(H2(i,71)-.5)*3.8,v=190+330*H2(i,72),f=1-Math.exp(-d*3.4),x=F[0]+Math.cos(a)*v*f*.62+Math.sin(d*5+i)*8*d,y=Math.min(HY+4+16*H2(i,73),F[1]+Math.sin(a)*v*f*.55+(b.v||230)*d*d*(.6+.6*H2(i,74))),al=1-S01(d,.7+.4*H2(i,75),.25);if(al<=0)continue;c.globalAlpha=g0*al;b.puce(c,x,y,i+d*(4+5*H2(i,76))*(i%2?1:-1),(.4+.35*H2(i,77))*(1-.4*d))}c.globalAlpha=g0};
 /* chemin de points : longueurs égales, pour poser une chaîne ou un ruban */
 const courbe=(L,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(bz(L,i/n));return P};
 const enRuban=P=>P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];return[p[0],p[1],Math.atan2(b[1]-a[1],b[0]-a[0])]});
