@@ -38,9 +38,9 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
   const K=ctxMain.canvas.width/W,zc=S.mode==='intro'?1.25:1;
   const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
   /* deux passes : les surfaces pleines des égarés de devant, puis le dessin (ce qu'elles cachent n'est pas peint) */
-  FR++;const ids9=IDS.length,OCC=ord.map(()=>[]),un=(it,n,pre)=>{if(it.fn){if(!pre)it.fn();return}const i=it.i,Q=SL[i],o=ov[i]||{},a=arrivalOf(i,t);let gk=1;
+  FR++;const ids9=IDS.length,OCC=ord.map(()=>[]),un=(it,n,pre)=>{if(it.fn){if(!pre)it.fn();return}const i=it.i,Q=SL[i],o=ko?ov[i]||{}:EG.EB.PB(ov[i]||{},i,t),a=arrivalOf(i,t);let gk=1;
     let gr=1;if(a){if(pre)return;gr=arriveE(i,a,t);if(gr<=0)return;gk=Math.max(.001,clE((gr-TF.t0)/(1-TF.t0)))}
-    const f=ko?FIN1.chute(i,t):null,e=f?Object.assign({},o,f.o):o,sz=Q.s*SZ[i]*EKH,sk=a?skA(gk):1,dA=a?dxA(gk):0,wu=a?gr/TF.w:1;EXT[i]=e;
+    const f=ko?FIN1.chute(i,t):null,e=f?EG.EB.PB(Object.assign({},o,f.o),i,t):o,sz=Q.s*SZ[i]*EKH,sk=a?skA(gk):1,dA=a?dxA(gk):0,wu=a?gr/TF.w:1;EXT[i]=e;
     HZ=hzE(Q);const lie=f?f.b:0,sg=f&&f.G?1:-1;
     if(a)tombe(i,Q,sz,gk,t);
     if(!pre)el(Q.x-6+dA*.35*sz+(e.dx||0)*.0+lie*46*sg*sz+(o.dx||0),Q.y+3,(58+lie*48)*sz*sk*(wu<1?mixE(.6,1,smE(wu)):1),9.5*Q.s,'rgba(0,0,0,.55)');
@@ -50,11 +50,8 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
     EG.devant(null);X.restore();HZ=0;if(wu<1){HZ=hzE(Q);const hV={};X.save();lisiere(Q,wu,false);X.clip();VI.villageois(X,Q.x-4,Q.y,Q.s*1.25*.98,t,{id:'a'+i,k:i,drap:EG.N9[i].drap,ph:0,still:1,fl:0,noCandle:true,crouch:.6,hM:hV});X.restore();grimpe(Q,wu,i);
       /* un seul couvre-chef, qui passe d'une tête à l'autre sans saut */const A=hV.m,B=oE.hM.m;if(A){const m=B||A,q=smE(wu),n=['a','b','c','d','e','f'].map(z=>mixE(A[z],m[z],q));X.save();X.setTransform(...n);EG.ctx(X,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(n[0],n[1])*1.3*2)/2));EG.coiffe(i,EG.N9[i].drap);X.restore()}HZ=0}};
   if(F1)FIN1.feuilles(t-S.koT,false);ord.forEach((it,n)=>un(it,n,true));ord.forEach((it,n)=>un(it,n,false));cassees(t);if(F1)FIN1.apres(t-S.koT);EG.entier(false)}
-/* les morceaux de racines cassés par les rages : ils tombent, rebondissent, puis s'effacent */
-function cassees(t){const Z=P1.casse;if(S.ph!==1||!S.ble)return;S.ble.forEach((a,n)=>{const u=t-a;if(a==null||u<0||u>Z.efface)return;
-  for(const k in EG.CASSE){const Q=SL[k],s=Q.s*SZ[k]*EKH;EG.bouts(+k,n+1,a).forEach((p,j)=>{const x0=Q.x+(EKX+p[0])*s,y0=Q.y+p[1]*s,q=clE(u/Z.chute),v=u-Z.chute,sd=j%2?-1:1,x=x0+sd*(22+j*16)*q,sol=Q.y+6+j*5,y=y0+(sol-y0)*q*q-16*Math.sin(q*Math.PI)-(v>0&&v<Z.rebond?7*Math.sin(v/Z.rebond*Math.PI):0);
-    X.save();X.globalAlpha*=1-clE((u-Z.reste)/(Z.efface-Z.reste));EG.ctx(X,Math.min(2.6,K1E()*s));EG.morceau(X,j,x,y,sd*(.3+1.2*q),s);X.restore();
-    eclats(X,x0,y0,u,9,['#c0a266','#8a6b3c','#3f301e'],190,60+(+k)*7+j,Q.y+8,600)})}})}
+/* le choc d'une rage : écorce, racines et bois volent, retombent, puis s'effacent (EB.choc, 25-egares-corps.js) */
+function cassees(t){EG.EB.choc(t,(k,a)=>{const Q=SL[k],s=Q.s*SZ[k]*EKH;return[Q.x+EKX*s,Q.y,s,EG.sq(k,{k},a)]})}
 const K1E=()=>ctxMain.canvas.width/W;
 /* le passage : mêmes instants que le jeu. TF.w : part de la pousse où les racines montent le long du manteau (dessous l'égaré, dessus le villageois, jamais les deux) ; TF.t0 : le corps ne grandit qu'une fois couvert */
 const TF={w:.24,t0:.17,dx:-33,fin:.5,chute:.36},skA=g=>TRZ.sk(g)*(1+.32*(1-smE(g/.5))),dxA=g=>TF.dx*(1-smE(g/TF.fin)),hkA=(i,sz,sk)=>SL[i].s*1.25*.98/(sz*sk);
@@ -93,6 +90,7 @@ function prepare(t){const K=ctxMain.canvas.width/W,G0=P1.groups[0],ordre=G0.conc
   const t1=performance.now()+PREP.ms;while(PREP.n<=ordre.length){const n=PREP.n,i=ordre[n],reste=t1-performance.now();if(reste<=0)return;
     if(!EG.amorce(reste,()=>{X.scale(K,K);if(i==null){SO.amorce();return}const Q=SL[i],r=K*Q.s*SZ[i]*EKH*(S.mode==='intro'&&n<G0.length?1.25:1);HZ=hzE(Q);
       for(const o of[{},{tw:.5,rage:1,mo:.99},{tw:.5,rage:1}])EG.egare(Object.assign({id:i,k:i,t,res:r},o));
+      if(i>2&&i<6){for(const nb of[1,2])for(const o of[{},{tw:.5,rage:1}])EG.egare(Object.assign({id:i,k:i,t,res:r,nb},o));const z=HZ;HZ=0;EG.EB.cuire(i,Q.s*SZ[i]*EKH);HZ=z}
       villageois(X,0,0,Q.s*1.25*.98,t,{id:'p'+i,k:i,drap:EG.N9[i].drap,still:1,ph:0})}))return;
     PREP.n++}
   PREP.plein=true}

@@ -233,9 +233,9 @@ function draw(t){
   else if(f){P=Object.assign({},IDLE);P.jaw=.2+.5*Bt;P=lp(P,RAISE,bmp(fu-.9,.5,.3));const r=bmp(fu-5.8-TZ,.4,1.0);P=lp(P,ROAR,r*.8);P.rg=Math.max(rgm,bind*.25);shake=bmp(fu-1.0,.02,.3)*4+bmp(fu-5.6-TZ,.3,.8)*2.5+(fu>2.2&&fu<5+TZ?.8:0)}
   else if(ko){P=FIN2.chef(ku,Bt);shake=ku<H0?Math.max(...BIG.bind.map(b=>bmp(ku-b,.02,.2)*2.5)):FIN2.secousse(ku)}
   else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
-  P.brk=ramureN(t,ko);
-  if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const play=!arr&&!f&&!ko;
+  P.brk=ramureN(t,ko);const uB=P.brk?t-ramureT(P.brk,ko):-1;if(play)P=RAM.CB.pose(P,t,P.brk,uB>4?-1:uB,!!gr||!!S.roar);else if(ko&&ku<.6&&P.brk)P=lp(RAM.CB.pose(P,t,P.brk,-1,true),P,EIO(win(ku,0,.6)));
+  if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const Pl=ko?FIN2.place(ku):null,lift=gather*(ko?FIN2.pris(ku):1),feetY=Pl?Pl.y:lerp(GY,372,lift),sc=Pl?Pl.s:arr?.88:lerp(.88,.82,lift),cxh=Pl?Pl.x:arr?CXc+480*(1-EIO(clp(ci/3.6*.9+.1,0,1))):CXc;
   const CN=ctrNow(t),Bs=CN&&CN.K.B?CN.K.B(CN.u):null,ms=CN&&CN.K.ms?CN.K.ms(CN.u,CN.cf):0;   /* contre d'un sort simple : ronces (liens), masse qui tressaille */
   if(CN)shake+=CN.K.hits().reduce((a,[h,,k])=>a+LB.impact.shake(CN.u-h,k),0);   /* coup porté (LB.impact) */
@@ -269,7 +269,7 @@ function draw(t){
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
-  ramureTombe(t,ko);
+  ramureTombe(t,ko);RAM.CB.choc(X,t,P.brk,uB,CR.head,GY);
   BRANCH.front(X);if(land!=null)eclats(X,720,GY,land,16,['#2a1f13','#3a2c1a','#46513c'],220,71,GY+6);
   if(CN&&CN.K.mid)CN.K.mid(X,CN.u,CN.cf);
   if(ko)FIN2.dessous(ku);rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
