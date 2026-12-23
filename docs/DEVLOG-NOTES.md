@@ -477,3 +477,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4 : la Sentinelle frappe et encaisse de tout son corps, les pieds pris dans la glace ; chaque contre la touche à sa façon, du trait de feu qui la traverse à l'ombre qu'elle reprend en boule de feu.
 - C3 : l'intro et l'outro prennent vie. Les villageois s'agenouillent et posent leurs gerbes, le perdu s'effondre sous les racines, et au matin l'un d'eux aide le dernier à se relever.
 - C3 : les sorts à tenir durent un peu moins longtemps, autant en Normal qu'en Difficile et moins en Facile ; la garde ne lâche plus juste avant la fin.
+- C4 : l'intro et l'outro vivent. Une lettre se perd dans la neige, un novice s'endort sur sa copie, la lanterne gèle jour après jour ; à la fin le Veilleur offre sa flamme au Scribe, et le gel boit la page ligne à ligne.

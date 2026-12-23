@@ -1,6 +1,6 @@
 # Chapitre IV · Frostbound (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `docs/decisions/2026-12-22-c4-refonte-planches.md` (planches), `2026-12-22-c4-p1-code.md` (code de la phase I), `2026-12-22-c4-p2-code.md` (phase II), `2026-12-22-c4-p3-code.md` (phase III), `2026-12-22-c4-cines-code.md` (films). Textes : `docs/textes/ch4.md`, écrits à la main, jamais `--write`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `docs/decisions/2026-12-22-c4-refonte-planches.md` (planches), `2026-12-22-c4-p1-code.md` (code de la phase I), `2026-12-22-c4-p2-code.md` (phase II), `2026-12-22-c4-p3-code.md` (phase III), `2026-12-22-c4-cines-code.md` puis `2026-12-23-c4-films.md` (films). Textes : `docs/textes/ch4.md`, écrits à la main, jamais `--write`.
 
 État : menu, phases I à III et films codés. Chapitre fermé au hub (`HUB_ESSAI`, voir `site/NOTES.md`).
 
@@ -22,6 +22,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | `48-p3-encre` (`NS3`), `48-p3-gestes` (`GE3`) | encre et contres ; gestes du Scribe, réaction du Grand Blanc |
 | `49-p3-logic`, `49-p3-render` | tours, jugement, souvenirs, passages, calques cuits d'avance ; aide visuelle et noms |
 | `80-cine-tables` (`CT4`), `81-cine-tour` (`CI`) | cadrages et gestes des films ; pièces cuites par plan, tour IV, écriture, lanterne gelée |
+| `82-cine-meubles` (`M4`) | meubles de l'intro en vraie perspective |
 | `82-cine-intro`, `83-cine-outro`, `84-cine` (`FILM`) | les cinq plans de chaque film ; textes et durées |
 | `61-menu-scene` | menu : aileron net devant la lune, dos dans la brume |
 
