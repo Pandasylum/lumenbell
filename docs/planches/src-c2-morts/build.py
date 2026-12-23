@@ -72,10 +72,6 @@ if Q=='ancien':
   rep("function cineBoss(){",lis('ancien.js')+"function cineBoss(){")
   # la vue s'approche : pièces cuites plus fin (au codage : seulement si le téléphone le permet)
   rep("SPR.k=clamp(SC,1.25,2)","SPR.k=clamp(SC*1.6,1.25,3)")
-  # le cœur : roues et barreaux solidaires de l'ouverture (ni glissement ni parallaxe), axes portés par une traverse rivée, lueur centrée dessus
-  rep("c.translate(-2-ps*9,2);c.save();c.rotate(q.roue);put(c,'roue');c.restore();c.translate(24,-26);c.rotate(-q.roue*1.6);c.scale(.6,.6);put(c,'roue');c.restore();","if(MA.on)MA.traverse(c);c.translate(MA.on?-2-ps:-2-ps*9,2);c.save();c.rotate(q.roue);put(c,'roue');c.restore();if(MA.on)MA.moyeu(c,0,0,1);c.translate(24,-26);if(MA.on)c.save();c.rotate(-q.roue*1.6);c.scale(.6,.6);put(c,'roue');if(MA.on){c.restore();MA.moyeu(c,0,0,.7)}c.restore();")
-  rep("c.translate(ps*4,0);put(c,nb>1?'barB':'barreaux');c.restore()}","if(MA.on)MA.pattes(c);c.translate(MA.on?0:ps*4,0);if(MA.on)c.scale(1,.88);put(c,nb>1?'barB':'barreaux');c.restore()}")
-  rep("HOT=0;const h=q.B([-13,-192]);","HOT=0;const h=q.B(MA.on?[CH.R*.9*sin(-.12-q.ps*.85)-5*sin(q.ps),-192]:[-13,-192]);")
   rep("function corpsMort(t,N,anc){const b=corps(t),om={};","function corpsMort(t,N,anc){const b=MA.pose(t,corps(t)),om={};")
   rep("if(t>M.toll)ANFX.glasFin(t-M.toll)}","if(t>M.toll)ANFX.glasFin(t-M.toll);if(MA.on)MA.plus(t)}")
   rep("else fadeAll(sm((t-(CINE_LEN[1].out-1.15))/.8))}","else fadeAll(MA.on?MA.noir(t):sm((t-(CINE_LEN[1].out-1.15))/.8))}")
@@ -165,6 +161,18 @@ if Q in('ancien','ancien-gestes','ancien-contres'):   # les épaules de l'Ancien
   rep("c.save();c.translate(S[0],S[1]);c.rotate(r1);put2(c,'hautN',r1);c.restore();","const aN=RIG?JEU('N',r1):0;if(RIG&&!st.om.ep1)EPAU(c,S,aN,1.2,'epN');c.save();c.translate(S[0],S[1]);c.rotate(r1);c.translate(0,l1-L1);put2(c,'hautN',r1);c.restore();if(RIG&&!st.om.ep1)EPAU(c,S,aN,1.2,'epNf');")
   rep("const g=[K.ex+cos(K.a2)*(L2),K.ey+sin(K.a2)*(L2)];","const g=RIG?[K.hx,K.hy]:[K.ex+cos(K.a2)*(L2),K.ey+sin(K.a2)*(L2)];")
   rep("if(!st.om.ep1){const p=B([100*cp","if(!RIG&&!st.om.ep1){const p=B([100*cp")
+  # le torse : une seule cloche porte la déchirure ; la tête a un cou et un collier
+  rep("const ik=(ax,ay,bx,by,l1,l2,s)=>",lis('ancien-torse.js')+"const ik=(ax,ay,bx,by,l1,l2,s)=>")
+  a=s.index("  buste:[[-110");b=s.index("\n  trou:",a);l=s[a:b];assert l.count(',CH))]')==1
+  s=s[:b]+"\n"+l.replace('buste:','busteR:',1).replace(',CH))]',',CHR))]').rstrip(',')+",tailleR:[[-115,-210,230,110],c=>cloche(c,WAR)],"+s[b:]
+  rep("tier('taille',WA,1,","const WA_=RIG?WAR:WA,CH_=RIG?CHR:CH,pt=RIG?ps*TORS:ps;tier(RIG?'tailleR':'taille',WA_,1,")
+  for x in("pose(c,WA,a,.895","pose(c,WA,a+.2,.85","pose(c,WA,a,.72"):rep(x,x.replace('WA','WA_'))
+  rep("put(c,'barre');put(c,'buste');","put(c,'barre');put(c,RIG?'busteR':'buste');")
+  rep("const a=i/14*TAU-ps;pose(c,CH,a,.945","const a=i/14*TAU-pt;pose(c,CH_,a,.945")
+  rep("pose(c,CH,a-ps,v,()=>put(c,k))","pose(c,CH_,a-pt,v,()=>put(c,k))");rep("pose(c,CH,a-ps,v,()=>put(c,'fuite'))","pose(c,CH_,a-pt,v,()=>put(c,'fuite'))")
+  rep("{const nb=BLC.niv(),a=-.12-ps*.85","if(RIG)COEURB(c,q);else{const nb=BLC.niv(),a=-.12-ps*.85")
+  rep("HOT=0;const h=q.B([-13,-192]);","HOT=0;const h=q.B("+AP+"?COEUR(q.ps):[-13,-192]);")
+  rep("const n=B([-34-10*sin(ps),-256]);c.save();c.translate(n[0],n[1]);c.rotate(sp*.6+st.hr+q.tete);","const n=B(RIG?[-34*cp-26*sin(ps),-257]:[-34-10*sin(ps),-256]),rT=sp*.6+st.hr+q.tete*(RIG?.8:1);if(RIG)COU(c,q,n,rT,sp);c.save();c.translate(n[0],n[1]);c.rotate(rT);")
 if Q in('ancien-gestes','ancien-contres'):
   # le buste : ressorts plus secs, il s'arrête net et vibre
   rep("const PS=res('ps',ps,S.cp?13:cine?9:15,.72),SPn=res('sp',sp,S.cp?13:cine?9:17,.62)","const mq=MG.on&&!cine&&!S.cp,PS=res('ps',ps,mq?30:S.cp?13:cine?9:15,mq?.55:.72),SPn=res('sp',sp,mq?32:S.cp?13:cine?9:17,mq?.48:.62)")
@@ -173,8 +181,6 @@ if Q in('ancien-gestes','ancien-contres'):
 if Q=='ancien-gestes':
   TITRE='Les gestes de l’Ancien de Rouille';PLA="{o:MG,phase:1,combat:{len:19.5,phase:1,series:[{at:.6,sp:'wave',seed:77},{at:6.4,sp:'harpoon',seed:77},{at:12.6,sp:'final',seed:77}]},gestes:%s}"%("[[.6,1.6,'Coup d’ancre'],[1.56,1.68,'',1],[1.7,2.2,'Deuxième coup'],[2.16,2.28,'',1],[2.3,3.15,'Troisième coup'],[3.11,3.23,'',1],[3.67,4.05,'Il lève le pied'],[4.05,4.7,'Il l’abat, la vague part'],[4.66,4.78,'',1],[6.72,7.3,'Harpon : il arme'],[7.3,7.8,'Il lance de tout son corps'],[7.76,7.88,'',1],[8.4,9.3,'Il hale la chaîne'],[9.26,9.38,'',1],[9.4,9.8,'Second coup de reins'],[9.76,9.88,'',1],[10.2,11.1,'Il cueille le harpon'],[12.6,13.43,'Glas : il lève le poing'],[13.43,14.1,'Il frappe sa cloche'],[14.1,14.16,'',1],[14.6,14.68,'',1]]")
   rep("function cineBoss(){",lis('ancien.js')+lis('combat.js')+lis('crans.js')+lis('gestes-ancien.js')+"function cineBoss(){")
-  for l in pathlib.Path(__file__).read_text(encoding='utf-8').splitlines():   # le cœur solidaire de la cloche : les prises de la défaite
-    if l.startswith('  rep(') and any(k in l for k in("if(MA.on)MA.traverse(c)","if(MA.on)MA.pattes(c)","const h=q.B(MA.on?")):exec(l.strip())
   rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.corps(st)||{};ps+=cp.ps||0;")
   rep("hx=res('hx',clamp(","hx=res('hx',(cp.hx||0)+clamp(")
   rep("const bb=bb0+min(12,","const bb=bb0+(cp.bb||0)+min(12,")
