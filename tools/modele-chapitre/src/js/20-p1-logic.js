@@ -21,7 +21,7 @@ function frappe(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parf
 function meurt(){S.mode='dead';S.t0=gt;S.serie=null;LB.feats.lost(CHAPTER.n,S.ph)}
 function tombe(){S.mode='ko';S.t0=gt;S.serie=null;son('chute');secoue(CHOC.fin);LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0;
-  if(S.mode==='intro'){if(e>=TPS.entree)carteEntree();return}
+  if(S.mode==='intro'){if(S.d.trial||e>=TPS.entree)carteEntree();return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){if(e>=(S.d.trial?Math.min(LB.scene.chute(),TPS.ko):TPS.ko))cartePhase();return}
   if(S.mode!=='play')return;
