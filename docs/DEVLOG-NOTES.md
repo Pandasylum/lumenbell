@@ -421,3 +421,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Pendant les scènes de phase, l'interface disparaît.
 
 - Leçons : au Chapitre IV, plus de leçon en Épreuve ni à « Réessayer la phase » ; au Chapitre I, le bouton ne bat plus après une leçon quittée.
+- C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
