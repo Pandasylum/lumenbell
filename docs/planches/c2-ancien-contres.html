@@ -5240,6 +5240,14 @@ const Z={};let last=null,DT=0;
 const res=(n,to,w,z,v0)=>{let q=Z[n];if(!q)q=Z[n]={x:v0==null?to:v0,v:0};let t=DT;while(t>1e-5){const h=min(t,1/120);q.v+=((to-q.x)*w*w-2*z*w*q.v)*h;q.x+=q.v*h;t-=h}return q.x};
 const suit=(n,to,k)=>{let q=Z[n];if(!q)q=Z[n]={x:to};q.x+=(to-q.x)*(1-Math.exp(-DT*k));return q.x};
 const oubli=()=>{for(const k in Z)delete Z[k]};
+/* ---- l'épaule : la cloche est montée sur l'axe du bras, elle s'ouvre avec lui et claque en butée (r : écart du bras à sa position de repos) ---- */
+const EP1=-.18,EP0=.62,EPAX=30;
+function EPAU(c,n,rep_,r,eg,s){const k='tr'+n,o=Z[k]==null?0:Z[k];let u=s*r;while(u-o>PI)u-=TAU;while(u-o<-PI)u+=TAU;if(u>2.2)u-=TAU;if(u<-4.1)u+=TAU;Z[k]=u;   /* l'angle est suivi sans saut : bras levé, elle reste ouverte vers l'extérieur */
+  const a=res('ax'+n,s*max(-1,min(.45,u*.66)),24,.5)+.3*eg;c.rotate(rep_);c.translate(0,-EPAX);c.rotate(a);c.translate(0,EPAX)}
+/* bras mené par ses deux axes : l'épaule et le coude tournent, la main décrit un arc au lieu de couper tout droit ; il monte toujours par l'extérieur */
+function AXES(S,A,B_,w,l1,l2){const d=(a,b)=>{let e=ad(a,b);if(e>2.1)e-=TAU;return e},a1=A.a1+d(B_.a1,A.a1)*w,a2=A.a2+d(B_.a2,A.a2)*w,ex=S[0]+cos(a1)*l1,ey=S[1]+sin(a1)*l1;return{a1,a2,ex,ey,hx:ex+cos(a2)*l2,hy:ey+sin(a2)*l2}}
+/* ce que le buste vient de tourner, rendu aux rouages */
+const TOUR=(p,s)=>{const v=p*1.2-s*1.5,o=Z.tour==null?v:Z.tour;Z.tour=v;return v-o};
 const ik=(ax,ay,bx,by,l1,l2,s)=>{const dx=bx-ax,dy=by-ay,d=max(abs(l1-l2)+3,min(l1+l2-.3,hyp(dx,dy))),a=at2(dy,dx),k=Math.acos(max(-1,min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))),a1=a+s*k,ex=ax+cos(a1)*l1,ey=ay+sin(a1)*l1,hx=ax+cos(a)*d,hy=ay+sin(a)*d;return{a1,ex,ey,hx,hy,a2:at2(hy-ey,hx-ex)}};
 const ei=k=>k*k,meca=(t,pas)=>{const u=((t%4.8)+4.8)%4.8;let v=pas[pas.length-1][1];for(const[h,w]of pas){if(u<h)break;const k=(u-h)/.14;if(k<1){v=v+(w-v)*ei(k);break}const r=u-h-.14,d=w-v;v=w+(r<.3?sin(r*42)*d*.14*(1-r/.3):0)}return v};
 const claque=(t,l)=>{const u=((t%4.8)+4.8)%4.8;for(const h of l){const d=u-h-.14;if(d>=0&&d<.35)return 1-d/.35}return 0};
@@ -5302,7 +5310,7 @@ function corps(c,st,q){
   jambe(0);
   let hF;{const la=q.larm,rb=st.bras||0;let t=[FHN[0]+(FHR[0]-FHN[0])*la,FHN[1]+(FHR[1]-FHN[1])*la];{const dx=t[0]+70,dy=t[1]+250,co=cos(rb),si=sin(rb);t=[-70+dx*co-dy*si+(st.fh?st.fh[0]:0),-250+dx*si+dy*co+(st.fh?st.fh[1]:0)]}t=B(t);if(la>0){const g=[FHR[0],FHR[1]+bb];t[0]+=(g[0]-t[0])*la;t[1]+=(g[1]-t[1])*la}
     if(q.cp.hF){const g=q.cp.hF,w=q.cp.wF==null?1:q.cp.wF;t[0]+=(g[0]-t[0])*w;t[1]+=(g[1]-t[1])*w}
-    const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;
+    const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;q.r0=K.a1-PI/2;
     if(!st.om.armUp){c.save();c.translate(shF[0],shF[1]);c.rotate(K.a1-PI/2);note(c,'armUp');put2(c,'hautL',K.a1-PI/2);c.restore()}
     if(!st.om.armLow){c.save();c.translate(K.ex,K.ey);c.rotate(K.a2-PI/2);note(c,'armLow');put2(c,'basL',K.a2-PI/2);c.restore()}
     if(!st.om.harp){const rb2=q.hang,h0=[hF[0]+cos(rb2)*138,hF[1]+sin(rb2)*138];let tip=h0,an=rb2,s=1,vol_=0;
@@ -5317,7 +5325,7 @@ function corps(c,st,q){
       if(vol_<.02)chaine(c,u=>bz([rg,[rg[0]+12,rg[1]+46],[hF[0]+34,hF[1]+52+4*q.pend],[hF[0]+4,hF[1]+10]],u),11,.72)}
     else if(!st.om.armLow){c.save();c.translate(hF[0],hF[1]);c.rotate(q.hang);put2(c,'poingL',q.hang);c.restore()}
     }
-  if(!st.om.ep0){const p=B([-104*cp-20*sin(ps),-250]);c.save();c.translate(p[0],p[1]);c.rotate(-.44+sp+q.eL);note(c,'ep0');put(c,'epL');c.restore()}
+  if(!st.om.ep0){const p=B([-104*cp-20*sin(ps),-250]);c.save();c.translate(p[0],p[1]);if(MG.on)EPAU(c,'e0',-.44+sp,ad(q.r0,EP0),q.eL,-1);else c.rotate(-.44+sp+q.eL);note(c,'ep0');put(c,'epL');c.restore()}
   jambe(1);
   creux('jupeO');
   const tier=(key,Bx,k,th,det)=>{c.save();c.translate(hx*k,bb);c.translate(0,-118);c.rotate(sp*k*.5+q.til*k);c.translate(0,118);put(c,key);det(th);c.restore()};
@@ -5346,8 +5354,8 @@ function brasN(c,st,q){const {sp,ps,B}=q,cp=cos(ps),S=B([SN[0]*cp+30*sin(-ps),SN
   if(st.tient){H=[st.T.h[0],st.T.h[1]+st.bb0];phi=st.T.phi;const g=B(G0),u=st.T.u;H[0]+=(g[0]-G0[0])*u;H[1]+=(g[1]-G0[1]-st.bb0)*u}
   else if(st.T.poing){H=[st.T.h[0],st.T.h[1]+st.bb0]}
   else{const e=st.T.e,r=[R0[0]+q.balH[0]+34*(st.rug||0),R0[1]+q.balH[1]-84*(st.rug||0)];H=B([r[0]+(G0[0]-r[0])*e,r[1]+(G0[1]-r[1])*e])}
-  if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[H[0]+(g[0]-H[0])*w,H[1]+(g[1]-H[1])*w]}
-  const K=ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=K.a1-PI/2,r2=K.a2-PI/2;H=[K.hx,K.hy];q.H=H;q.av=[(K.ex+K.hx)/2,(K.ey+K.hy)/2];
+  const Hr=H;if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[H[0]+(g[0]-H[0])*w,H[1]+(g[1]-H[1])*w]}
+  const K=MG.on&&q.cp.hN&&!st.tient?AXES(S,ik(S[0],S[1],Hr[0],Hr[1],L1,L2,-1),ik(S[0],S[1],q.cp.hN[0],q.cp.hN[1],L1,L2,-1),q.cp.wN==null?1:q.cp.wN,L1,L2):ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=K.a1-PI/2,r2=K.a2-PI/2;H=[K.hx,K.hy];q.H=H;q.av=[(K.ex+K.hx)/2,(K.ey+K.hy)/2];
   c.save();c.translate(S[0],S[1]);c.rotate(r1);put2(c,'hautN',r1);c.restore();
   c.save();c.translate(K.ex,K.ey);c.rotate(r2);put2(c,BLC.niv()?'basB':'basN',r2);c.restore();
   const w=[K.ex+cos(K.a2)*88,K.ey+sin(K.a2)*88];
@@ -5357,7 +5365,7 @@ function brasN(c,st,q){const {sp,ps,B}=q,cp=cos(ps),S=B([SN[0]*cp+30*sin(-ps),SN
     q.crown=[g[0]+cos(phi)*306,g[1]+sin(phi)*306]}
   else if(!st.om.fist){c.save();mainN(c,[w[0]+cos(K.a2)*16,w[1]+sin(K.a2)*16],r2,q.poing,q.pend*.5);c.restore()}
   {const s=q.pend;chaine(c,u=>{const x=w[0]+(u-.5)*2*34*cos(r2),y=w[1]+(u-.5)*2*34*sin(r2)+sin(PI*u)*9;return[x,y]},8,.86);const e=[w[0]+34*cos(r2),w[1]+34*sin(r2)];chaine(c,u=>[e[0]+sin(s*1.4)*u*34,e[1]+u*34*cos(s)],5,.7)}
-  if(!st.om.ep1){const p=B([100*cp-10*sin(ps),-246]);c.save();c.translate(p[0],p[1]);c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');put(c,'epN');c.restore()}}
+  if(!st.om.ep1){const p=B([100*cp-10*sin(ps),-246]);c.save();c.translate(p[0],p[1]);if(MG.on)EPAU(c,'e1',.34+sp*.7,ad(r1,EP1),q.eN,1);else c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');put(c,'epN');c.restore()}}
 function mem0(){LB.mem.use('ancien');if(!SPR.m.size)SPR.k=clamp(SC,1.25,2)}
 LB.mem.set('ancien',{uses:['p1','menu'],legue:['p3'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
 const DEUX=['ancre','harpon','hautN','basN','basB','hautL','basL','paumeN','paumeL','poingN','poingL'],LISSE={omb:1,lT:1,lA:1};
@@ -5376,13 +5384,13 @@ function draw(st){mem0();const c=ctx,ga=c.globalAlpha;T_=st.rt;
   if(G.stomp){sp-=.05*G.stomp;ps+=.12*G.stomp}
   st.rug=suit('rug',G.roar||0,10);if(st.rug>.01){sp+=.15*st.rug;st.fh=[-44*st.rug,-56*st.rug]}
   const cp=S.cp||MG.on&&MG.corps&&MG.corps(st)||{};ps+=cp.ps||0;sp+=cp.sp||0;
-  const PS=res('ps',ps,S.cp?13:cine?9:15,.72),SPn=res('sp',sp,S.cp?13:cine?9:17,.62),kick=G.coup>=0?Math.exp(-7*G.coup)*sin(G.coup*26)*5:0;
+  const mq=MG.on&&!cine&&!S.cp,PS=res('ps',ps,mq?30:S.cp?13:cine?9:15,mq?.55:.72),SPn=res('sp',sp,mq?32:S.cp?13:cine?9:17,mq?.48:.62),kick=G.coup>=0?Math.exp(-7*G.coup)*sin(G.coup*26)*5:0;
   const Fx=pieds(X,st.legs),porte=Fx.reduce((a,f)=>a+f.dx,0)/2,vx=DT>0?((X-(Z.vX==null?X:Z.vX))/DT):0;Z.vX=X;const vs=suit('vs',vx+(cp.vx||0),10);
   const lev=Fx[0].dy-Fx[1].dy,hx=res('hx',(cp.hx||0)+clamp(porte*.1+(lev<0?-9:lev>0?6:0)*min(1,abs(lev)/20),-16,16),14,.7);
   const bb=bb0+(cp.bb||0)+min(12,abs(Fx[0].dx-Fx[1].dx)*.09)+abs(kick)*.7;
   const pend=res('pend',-vs*.0011-SPn*1.2+sin(rt*1.3)*.05,5.4,.09);
   const crans=(()=>{const n=Math.floor(rt/4.8),u=rt-n*4.8;let k=n*CR.length;for(const h of CR)if(u>=h)k++;return k})();if(Z.c0==null)Z.c0=crans;
-  Z.vit=(Z.vit||0)+(G.roar||0)*DT*6;
+  Z.vit=(Z.vit||0)+(G.roar||0)*DT*6;if(mq)Z.vit+=.55*TOUR(PS,SPn);
   const th=(crans-Z.c0)*.34*(st.meca?1:0);if(st.meca)Z.th=th;const th1=res('th1',(Z.th||0)+Z.vit,24,.34)-PS,th2=-res('th2',(Z.th||0)*.8+Z.vit,20,.3)-PS;
   const tic=Math.floor(rt/.4),roue=res('roue',(tic-(Z.t0==null?Z.t0=tic:Z.t0))*TAU/22+Z.vit*1.5,38,.42);
   const haut=st.tient||!st.onBack?cl((-150-(st.T.h[1]))/120):0;
@@ -9310,8 +9318,16 @@ const CK=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,c1=(x,a,b)=>Math.ma
   /* dessin fait une fois, gardé tant que la taille d'écran ne change pas (DA2.plane vide le groupe d'une autre phase) */
   const MEM={};const cuit=(id,w,h,f)=>{const m=MEM[id];if(m&&m.k===SC)return m.c;const c=document.createElement('canvas');c.width=Math.ceil(w*SC);c.height=Math.ceil(h*SC);const x=c.getContext('2d');x.scale(SC,SC);f(x);MEM[id]={k:SC,c};return c};
   /* le contre en cours, gardé un peu après sa fin : les morceaux retombent sans être coupés */
-  let M=null;const cours=()=>{const c=S.cnt;if(c&&(!M||M.t!==c.t))M={t:c.t,h:c.hitAt,dur:c.dur,k:c.k,sp:c.spell,rage:c.rage,big:c.big,frz:(S.frz||[]).slice(),lp:null,touche:null};if(M&&(gt<M.t-.01||gt>M.t+M.dur+.9))M=null;return M};
+  let M=null;const cours=()=>{const c=S.cnt;if(c&&(!M||M.t!==c.t))M={side:c.side||0,ri:c.ri,t:c.t,h:c.hitAt,dur:c.dur,k:c.k,sp:c.spell,rage:c.rage,big:c.big,frz:(S.frz||[]).slice(),lp:null,touche:null};if(M&&(gt<M.t-.01||gt>M.t+M.dur+.9))M=null;return M};
   return{cuit,TAU,sin,cos,c1,sm,vif,lp,H,poly,cle,PAL,morceau,bris,eclab,flots,paquets,chasse,fente,flaque,cours,neuf:()=>{M=null}}})();
+/* le mouvement de l'Ancien, commun à ses gestes et à ses contres */
+const CRANS=(()=>{const sm=k=>k*k*(3-2*k),lourd=k=>k*k*k;
+  /* c'est une machine : elle n'accélère pas en douceur. Elle arme cran par cran (un coup sec, un petit recul de cliquet, une tenue), lâche d'un bloc, et s'arrête net en vibrant */
+  const PAS=.13,crans=(k,d)=>{if(d<.09)return sm(k);const n=Math.max(1,Math.round(d/PAS)),u=k*n,i=Math.min(n-1,Math.floor(u)),f=u-i,m=.52,v=f<m?(f/m)**2*(3-2*f/m):1+.10*Math.sin((f-m)/(1-m)*Math.PI*2)*(1-(f-m)/(1-m));return(i+v)/n},
+    butee=(k,d)=>{const m=Math.min(.7,.075/Math.max(d,.01));return k<m?1-(1-k/m)**2:1+.07*Math.sin((k-m)*d*70)*Math.exp(-(k-m)*d*16)*(1-k)};
+  /* clés : [temps, valeur, allure] ; allure : rien = par crans, 1 = départ sec et butée, 2 = de plus en plus vite */
+  const cle=(t,l)=>{if(t<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(t<=l[i][0]){const d=l[i][0]-l[i-1][0],k=(t-l[i-1][0])/d,a=l[i][2];return l[i-1][1]+(l[i][1]-l[i-1][1])*(a===1?butee(k,d):a===2?lourd(k):crans(k,d))}return l[l.length-1][1]};
+  return cle})();
 /* Contres de l'Ancien de Rouille : son poids, son fer et son eau se retournent contre lui. Départ c.t, impact c.t+hitAt (table R_CNT), rien d'autre ne change. */
 MG=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
   const coeur=()=>{const h=heartPos();return{x:h.x,y:h.y}},tete=()=>{const q=ANCIEN.q,X=heartPos().x+12;return q&&q.head?{x:X+q.head[0],y:GY+q.head[1]}:{x:664,y:GY-252}},lampe=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
@@ -9386,8 +9402,8 @@ MG=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
    lame(P,st,u){if(u<0)return;const k=cle(u,[[0,0],[.10,1,1],[.55,.9],[1.4,0]]),o=sin(u*9)*k;P.sp=.20*k+.02*o;P.ps=.30*k;P.hx=40*k;P.bb=-8*k+5*o;P.tete=.34*k-.08*o;P.eL=.5*k;P.eN=-.45*k;P.batt=1.2*o+.5*k;P.main=.2;mix(P,'hN','wN',172,-286+10*o,k*.95);st.legs=[{dx:14*k,dy:0,r:0},{dx:24*k,dy:12*sin(Math.PI*c1(u,0,.3)),r:-.08*k}]},
    dwave(P,st,u){if(u<0)return;const k=cle(u,[[0,0],[.15,1,1],[.30,.95],[.46,0],[.6,0]]),c=cle(u,[[.44,0],[.52,1,1],[1.4,0]]),o=sin(gt*21)*k;st.legs=[{dx:-8*k,dy:44*k,r:.22*k},{dx:10*k,dy:58*k,r:-.28*k}];P.bb=-46*k+24*c;P.sp=.06*k-.16*c+.015*o;P.ps=.08*o-.12*c;P.hx=6*k-8*c;P.tete=-.28*k+.42*c+.05*o;P.eL=.55*k-.35*c;P.eN=-.6*k+.35*c;P.batt=.8*o-1.1*c;P.main=.2+.7*c;mix(P,'hN','wN',lp(190,120,c),lp(-300,-44,c),Math.max(k,c))}};
   /* le coup d'ancre (sort) : l'ancre et ses instants restent ceux du jeu ; le corps, lui, l'arme et la suit de tout son poids */
-  function ancrage(P,st){let ok=false;const L=S.threats.filter(h=>h.k==='sweep').sort((a,b)=>a.ti-b.ti);L.forEach((h,i)=>{const z=h.ti,p=i?L[i-1].ti:z-.62,a=Math.max(p+.14,z-.50),b=Math.max(a+.12,z-.15),t=gt;if(t<a||t>z+.55)return;ok=true;const K=(x,y)=>cle(t,[[a,0],[b,x],[z-.02,y*.8],[z+.07,y,1],[z+.20,y*.75],[z+.52,0]]);
-      P.sp+=K(.13,-.17);P.ps+=K(.28,-.26);P.hx+=K(18,-28);P.bb+=K(-8,11);P.tete+=K(-.12,.16);P.eL+=K(.24,-.34);P.batt+=K(-.5,.9);const l=cle(t,[[a,0],[b,1],[z,0,1]]),d=cle(t,[[a,0],[b,-4],[z,-24],[z+.2,-24],[z+.52,0]]);if(i===0)st.legs=[{dx:d,dy:18*l+6*sin(Math.PI*c1(t,z+.2,z+.52)),r:-.14*l},{dx:0,dy:0,r:0}]});return ok}
+  function ancrage(P,st){let ok=false;const L=S.threats.filter(h=>h.k==='sweep').sort((a,b)=>a.ti-b.ti);L.forEach((h,i)=>{const z=h.ti,p=i?L[i-1].ti:z-.62,a=Math.max(p+.14,z-.50),b=Math.max(a+.12,z-.15),t=gt;if(t<a||t>z+.55)return;ok=true;const K=(x,y)=>CRANS(t,[[a,0],[b,x],[z-.02,y*.8],[z+.07,y,1],[z+.20,y*.75],[z+.52,0]]);
+      P.sp+=K(.13,-.17);P.ps+=K(.28,-.26);P.hx+=K(18,-28);P.bb+=K(-8,11);P.tete+=K(-.12,.16);P.eL+=K(.24,-.34);P.batt+=K(-.5,.9);const l=CRANS(t,[[a,0],[b,1],[z,0,1]]),d=CRANS(t,[[a,0],[b,-4],[z,-24],[z+.2,-24],[z+.52,0]]);if(i===0)st.legs=[{dx:d,dy:18*l+6*sin(Math.PI*c1(t,z+.2,z+.52)),r:-.14*l},{dx:0,dy:0,r:0}]});return ok}
   function corps(st){if(!M_.on||S.cine||S.phase!==1)return null;const P={ps:0,sp:0,hx:0,bb:0,tete:0,eL:0,eN:0,batt:0},M=CK.cours();if(!M||M.k!==1)return ancrage(P,st)?P:null;const u=gt-M.t-M.h;if(u<0||u>1.42)return ancrage(P,st)?P:null;(TO[M.sp]||TO.sweep)(P,st,u);return P}
   const D={sweep,wave,harpoon,lame,dwave};
   /* les grandes vagues passent derrière le Veilleur : il reste toujours visible */

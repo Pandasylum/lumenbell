@@ -130,6 +130,10 @@ if Q=='outro':
   rep("const CDA=(()=>{","const MO={on:true,len:33,sans:0,gestes:[]};\nconst CDA=(()=>{")
   # les nouveaux gestes se posent à la fin des plans de l'outro
   k=s.index("Q.X().cerf(c,t,1)}})}};");k2=s.index("})();",k);s=s[:k2]+lis('outro.js')+s[k2:]
+  # le vrai cerf du chapitre III : ses sources telles quelles ; seuls ses yeux sont relevés pour rester allumés par-dessus le contre-jour
+  C3=R/'chapters/ch3-hollow-roots/src/js';k3=(C3/'45-p3-corps.js').read_text(encoding='utf-8');v="oeil(c,-37,15,1,ea,false,S.trail);c.globalAlpha=1;oeil(c,-50,-1,.55,ea*.85,false,S.trail*.6);";assert k3.count(v)==1 and k3.count('(SP.p3a)')==1
+  k3=k3.replace(v,"YX=[c.getTransform(),ea];").replace('(SP.p3a)','({naiss:{}})')
+  rep("const CDA=(()=>{","const CERF3=(()=>{let YX=null;"+(C3/'44-p3-boss.js').read_text(encoding='utf-8')+k3.replace("return{masque,","return{oeil,yeux:()=>YX,pose:B3.stagPose,masque,")+"return BN})();\n"+lis('cerf.js')+"\nconst CDA=(()=>{")
   # pièces qui s'animent à part : l'étoffe, la clochette, les tours proches
   rep("c.save();c.translate(-82,-3);c.fillStyle='rgba(16,10,28,.5)';c.beginPath();c.ellipse(478,","c.save();if(MO.sans)c.globalAlpha=0;c.translate(-82,-3);c.fillStyle='rgba(16,10,28,.5)';c.beginPath();c.ellipse(478,")
   rep("c.save();c.translate(863,GY-77);c.rotate(.1);","c.save();if(MO.sans)c.globalAlpha=0;c.translate(863,GY-77);c.rotate(.1);")
@@ -140,9 +144,22 @@ if Q=='outro':
   rep("c.scale(m,1);\n    const d=m<0?0:1.7","c.scale(m*(1+m*yw*.20),1);c.save();c.translate(-m*yw*5,0);c.scale(1,1-.16*ba);\n    const d=m<0?0:1.7")
   rep("tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);","c.restore();c.translate(m*yw*5,0);c.scale(1,1-.12*ba);tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);c.translate(m*yw*7,0);")
   rep("c.ellipse(m*17,2,4,1.4,m*.45,0,7)","c.ellipse(m*17*(1-.12*Math.abs(yw))+yw*7,2,4*(1+m*yw*.18),Math.max(.12,1.4*oe),m*.45,0,7)")
+if Q in('ancien-gestes','ancien-contres'):   # l'épaule de l'Ancien : la cloche suit le bras, le bras tourne autour de ses axes, le buste claque aux crans
+  rep("const ik=(ax,ay,bx,by,l1,l2,s)=>",lis('ancien-bras.js')+"const ik=(ax,ay,bx,by,l1,l2,s)=>")
+  # bras lointain
+  rep("const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;","const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;q.r0=K.a1-PI/2;")
+  rep("c.rotate(-.44+sp+q.eL);note(c,'ep0');","if(MG.on)EPAU(c,'e0',-.44+sp,ad(q.r0,EP0),q.eL,-1);else c.rotate(-.44+sp+q.eL);note(c,'ep0');")
+  # bras proche : chaque axe tourne, la main décrit un arc
+  rep("if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[","const Hr=H;if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[")
+  rep("const K=ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=","const K=MG.on&&q.cp.hN&&!st.tient?AXES(S,ik(S[0],S[1],Hr[0],Hr[1],L1,L2,-1),ik(S[0],S[1],q.cp.hN[0],q.cp.hN[1],L1,L2,-1),q.cp.wN==null?1:q.cp.wN,L1,L2):ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=")
+  rep("c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');","if(MG.on)EPAU(c,'e1',.34+sp*.7,ad(r1,EP1),q.eN,1);else c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');")
+  # le buste : ressorts plus secs, il s'arrête net et vibre
+  rep("const PS=res('ps',ps,S.cp?13:cine?9:15,.72),SPn=res('sp',sp,S.cp?13:cine?9:17,.62)","const mq=MG.on&&!cine&&!S.cp,PS=res('ps',ps,mq?30:S.cp?13:cine?9:15,mq?.55:.72),SPn=res('sp',sp,mq?32:S.cp?13:cine?9:17,mq?.48:.62)")
+  # les rouages du corps tournent quand il arme
+  rep("Z.vit=(Z.vit||0)+(G.roar||0)*DT*6;","Z.vit=(Z.vit||0)+(G.roar||0)*DT*6;if(mq)Z.vit+=.55*TOUR(PS,SPn);")
 if Q=='ancien-gestes':
   TITRE='Les gestes de l’Ancien de Rouille';PLA="{o:MG,phase:1,combat:{len:19.5,phase:1,series:[{at:.6,sp:'wave',seed:77},{at:6.4,sp:'harpoon',seed:77},{at:12.6,sp:'final',seed:77}]},gestes:%s}"%("[[.6,1.6,'Coup d’ancre'],[1.56,1.68,'',1],[1.7,2.2,'Deuxième coup'],[2.16,2.28,'',1],[2.3,3.15,'Troisième coup'],[3.11,3.23,'',1],[3.67,4.05,'Il lève le pied'],[4.05,4.7,'Il l’abat, la vague part'],[4.66,4.78,'',1],[6.72,7.3,'Harpon : il arme'],[7.3,7.8,'Il lance de tout son corps'],[7.76,7.88,'',1],[8.4,9.3,'Il hale la chaîne'],[9.26,9.38,'',1],[9.4,9.8,'Second coup de reins'],[9.76,9.88,'',1],[10.2,11.1,'Il cueille le harpon'],[12.6,13.43,'Glas : il lève le poing'],[13.43,14.1,'Il frappe sa cloche'],[14.1,14.16,'',1],[14.6,14.68,'',1]]")
-  rep("function cineBoss(){",lis('ancien.js')+lis('combat.js')+lis('gestes-ancien.js')+"function cineBoss(){")
+  rep("function cineBoss(){",lis('ancien.js')+lis('combat.js')+lis('crans.js')+lis('gestes-ancien.js')+"function cineBoss(){")
   for l in pathlib.Path(__file__).read_text(encoding='utf-8').splitlines():   # le cœur solidaire de la cloche : les prises de la défaite
     if l.startswith('  rep(') and any(k in l for k in("if(MA.on)MA.traverse(c)","if(MA.on)MA.pattes(c)","const h=q.B(MA.on?")):exec(l.strip())
   rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.corps(st)||{};ps+=cp.ps||0;")
@@ -233,7 +250,7 @@ if Q=='voix-contres':
 if Q=='ancien-contres':
   TITRE='Les contres de l’Ancien de Rouille';PLA="{o:MG,phase:1,combat:{len:43,phase:1,series:[{at:.3,sp:'sweep',seed:77},{at:6,sp:'wave',seed:77},{at:12,sp:'harpoon',seed:77},{at:19,sp:'lame',rage:1,seed:77},{at:31,sp:'dwave',rage:2,seed:77}]},gestes:%s}"%("[[.3,.62,'Ancre : tout le corps arme'],[.58,.66,'',1],[.7,2.88,'Il suit son coup'],[2.88,3.15,'La chaîne passe la poutre'],[3.15,3.43,'L’ancre revient'],[3.43,3.6,'',1],[3.6,4.4,'Sa cloche sonne'],[6,11.3,'Coup de pied'],[11.3,11.85,'Les planches repartent'],[11.85,12.02,'',1],[12.02,12.7,'Le pont lui lève le pied'],[12.9,15.43,'Harpon'],[15.43,15.74,'Il arme le sien'],[15.74,16.13,'Il le lance'],[16.13,16.3,'',1],[16.6,17.4,'Il le hale à son tour'],[19.5,28.42,'Rage : lame de fond'],[28.42,29.1,'La mer se retourne'],[29.1,30.1,'La vague l’emporte'],[30.15,30.42,'',1],[30.42,31,'Elle le balaie'],[31.2,39.73,'Rage : double vague'],[39.73,41.45,'Deux vagues se referment'],[41.45,41.72,'',1],[41.72,42.2,'Soulevé'],[42.2,43,'Il retombe']]")
   rep("const ANCIEN=(()=>{",lis('combat.js')+"let MG={on:false};const ANCIEN=(()=>{")
-  rep("function cineBoss(){",lis('contres-kit.js')+lis('contres-ancien.js').replace('const MG=','MG=')+"function cineBoss(){")
+  rep("function cineBoss(){",lis('contres-kit.js')+lis('crans.js')+lis('contres-ancien.js').replace('const MG=','MG=')+"function cineBoss(){")
   rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.on&&MG.corps&&MG.corps(st)||{};ps+=cp.ps||0;")
   rep("hx=res('hx',clamp(","hx=res('hx',(cp.hx||0)+clamp(")
   rep("const bb=bb0+min(12,","const bb=bb0+(cp.bb||0)+min(12,")

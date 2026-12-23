@@ -1,6 +1,6 @@
   /* ================= L'outro du C2, proposition « Après » =================
      Mêmes plans, places, caméras, durées et textes ; ce qui arrive s'ajoute. 1 : le Veilleur arrive, le jour descend le Phare, une mouette se pose sur l'épave, la clochette balance sans son.
-     2 : son ombre glisse de la cloche, le jour découvre le mot. 3 : deux secousses, les Flèches oscillent, l'une perd sa pointe et s'éteint, les autres vacillent. 4 : la lueur se retire arbre par arbre, des racines avancent. 5 : le cerf sort du noir, lève la tête, regarde. */
+     2 : son ombre glisse de la cloche, le jour découvre le mot. 3 : deux secousses, les Flèches oscillent, l'une perd sa pointe et s'éteint, les autres vacillent. 4 : la lueur se retire arbre par arbre, des racines avancent. 5 : le vrai cerf du chapitre III, à contre-jour : il marche, s'arrête, lève la tête, ouvre les yeux. */
   {
   const ez=v=>{v=cl(v);return v*v*(3-2*v)},pic=(t,a,mo,de)=>t<a?0:t<a+mo?ez((t-a)/mo):Math.exp(-(t-a-mo)/de),H=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
   const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));for(let i=0;i<n;i++)m.push(i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
@@ -56,9 +56,12 @@
       /* bas fondu dans la plage */c.globalCompositeOperation='destination-out';rect(c,-130,24,280,40,lg(c,0,30,0,50,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]));for(const[a,b]of[[-130,-92],[150,96]])rect(c,Math.min(a,b),-8,Math.abs(b-a),68,lg(c,a,0,b,0,[[0,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']]))}}});
   /* bord de l'ombre du Veilleur : capuche, épaule, cape ; elle s'en va en deux pas */
   const OX=piste([[1.3,-6],[2.1,34],[2.45,40],[3.3,84],[3.6,92],[4.4,170]]),ombre=(x,d)=>{const p=new Path2D();x+=d;p.moveTo(x-74,60);p.quadraticCurveTo(x-62,6,x-52,-22);p.quadraticCurveTo(x-44,-46,x-28,-54);p.quadraticCurveTo(x-30,-84,x-8,-108);p.lineTo(x+320,-140);p.lineTo(x+320,60);p.closePath();return p};
-  neuf(1,(c,t,G)=>{const k=eio(seg(t,.5,4.6)),z=lp(5,2.9,k),cx=480,cy=lp(318,312,k),tm=G.tm,x=OX(t)+1.2*Math.sin(t*1.3)*(t<1.6),sec=ez((t-4.9)/.7),trem=sec*Math.sin(t*47)*.5;
-    G.L('ciel');G.dep(.5,()=>{Q.cielVivant(G,null,[[190,420,3.2,.9,0],[320,520,2.2,.85,1]],AU_N);Q.brume(G,[[342,560,50,4,.8]],BRA)});G.L('sol');
-    c.save();c.translate(cx,cy+trem*.6);c.scale(z,z);
+  /* la caméra recule : cloche, sable, débris et rocs sont dans le même monde, seul le cadre bouge ; le ciel recule moins, les rocs du premier plan entrent par les bords */
+  const cam1=O[1].cam;O[1].cam=t=>{if(!MO.on)return cam1(t);const k=eio(seg(t,.5,4.6)),z=lp(1.74,1,k);return[480,312-lp(48,42,k)/z,z]};
+  O[1].L.sol2=Object.assign({},O[1].L.sol,{z:1.75});O[1].L.ciel2=Object.assign({},O[1].L.ciel,{z:1.4});
+  neuf(1,(c,t,G)=>{const z=2.9,cx=480,cy=312,tm=G.tm,x=OX(t)+1.2*Math.sin(t*1.3)*(t<1.6),sec=ez((t-4.9)/.7),trem=sec*Math.sin(t*47)*.5;
+    G.L('ciel2');G.dep(.5,()=>{Q.cielVivant(G,null,[[190,420,3.2,.9,0],[320,520,2.2,.85,1]],AU_N);Q.brume(G,[[342,560,50,4,.8]],BRA)});G.L('sol2');
+    G.dep(1,()=>{c.save();c.translate(cx,cy+trem*.6);c.scale(z,z);
     /* ombre de la cloche vers la droite */
     c.fillStyle='rgba(18,10,28,.5)';c.beginPath();c.moveTo(-20,26);c.quadraticCurveTo(20,18,74,20);c.quadraticCurveTo(150,26,134,35);c.quadraticCurveTo(60,42,-20,26);c.fill();
     c.save();const cloche2=(id,cou,ha)=>{const o=cal(1,id);c.drawImage(o.e,o.x,o.y,o.w,o.h);c.save();c.rotate(-.13);const mot=_('CROWN','COURONNE');c.font='800 13px '+LB.FONT.display;c.textAlign='center';c.fillStyle='rgba(26,8,12,.95)';c.fillText(mot,0,-27);c.fillStyle=ha;c.fillText(mot,.5,-26.2);c.fillStyle='#22090e';c.fillText(mot,0,-27);if(cou){c.fillStyle=cou;c.fillText(mot,-.4,-27.5)}c.restore()};
@@ -72,7 +75,7 @@
     if(x<165){c.save();const o=cal(1,'butte');c.beginPath();c.rect(-200,2,500,32);c.clip();const gs=lg(c,0,2,0,33,[[0,'rgba(22,10,34,0)'],[.4,'rgba(22,10,34,.2)'],[.6,'rgba(22,10,34,.14)'],[1,'rgba(22,10,34,0)']]);for(let i=0;i<3;i++){c.fillStyle=gs;const X=x+(i-1)*5;c.beginPath();c.moveTo(X-72,2);c.lineTo(X+240,2);c.lineTo(X+220,34);c.lineTo(X-96,34);c.closePath();c.fill()}c.restore()}
     /* le sable qui bouchait les lettres coule quand le jour arrive */
     c.save();c.rotate(-.13);for(let i=0;i<54;i++){const lx=-36+72*H(i,1),t0=1.5+((lx+74+30)/170)*2.4+.5*H(i,2),v=t-t0;if(v<0||v>1.5)continue;const s=.5+.5*H(i,3),y=-31+5*H(i,4)+Math.min(36*v*v*s+3*v,44);c.globalAlpha=.9*(1-v/1.5);c.fillStyle=i%3?'#ffdba6':'#c98f6c';c.fillRect(lx+2*v*(H(i,5)-.3),y,.55+.4*s,.7+.5*s)}c.restore();c.globalAlpha=1;
-    c.restore();
+    c.restore()});
     /* vent bas, poussière d'or, puis le sol se remet à trembler : les débris sautent */
     G.dep(1,()=>{c.lineCap='round';for(let i=0;i<18;i++){const v=(tm*(.28+.25*H(i,1))+H(i,2))%1,X=lp(-120,1080,v),Y=400+120*H(i,3)+3*Math.sin(v*9+i);c.strokeStyle='rgba(255,226,190,'+.26*Math.sin(Math.PI*v)+')';c.lineWidth=1+H(i,4);c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo(X-16,Y-2,X-34-20*H(i,5),Y);c.stroke()}
       if(t>4.9)for(let i=0;i<30;i++){const f=3.2+2.2*H(i,2),v=((t-4.9)*f+H(i,3))%1,X=60+840*H(i,4),Y=424+96*H(i,5),h=(5+8*H(i,6))*sec;c.fillStyle='rgba(16,10,26,.4)';c.fillRect(X-1,Y+1,5,1.4);c.fillStyle=i%3?'#8a5648':'#e8a878';const s=1.8+2.4*H(i,7);c.save();c.translate(X+s/2,Y-4*h*v*(1-v));c.rotate(v*3+i);c.fillRect(-s/2,-s/2,s,s);c.restore()}
@@ -135,11 +138,24 @@
     G.dep(1,()=>{/* les lucioles s'éteignent des bords vers la Flèche */const r=rn(73);for(let i=0;i<26;i++){const x=r()*W+Math.sin(tm*.7+i)*14,y=300+r()*190+Math.cos(tm*.9+i)*8,k=(.55+.45*Math.sin(tm*2.1+i*2.7))*(1-ez((t-2.6-(1-Math.abs(x-480)/480)*3)/.7));if(k<=0)continue;c.globalAlpha=k;c.fillStyle='#e8f79a';c.beginPath();c.arc(x,y,1.5,0,TAU);c.fill();c.globalAlpha=k*.3;c.drawImage(puff('214,240,130'),x-10,y-5,20,10)}c.globalAlpha=1});
     G.dep(1.2,()=>Q.brume(G,[[536,760,90,-6,.55*(1-.6*n3)]],'70,110,72'))});
   /* ---------- 5 : le cerf ---------- */
-  const CS=piste([[0,.74],[.5,.76],[1.1,.86],[1.45,.88],[2.1,.95],[8,.97]]),CY=piste([[0,42],[.5,40],[1.2,34],[1.6,32],[2.4,0],[8,0]]),CW=piste([[0,.1],[2.4,.1],[3.0,0],[3.5,0],[4.0,-1.25],[4.8,-1.15],[5.5,.0],[8,0]]);
-  neuf(4,(c,t,G)=>{const tm=G.tm,oe=ez((t-2.35)/.5)*(1-Math.exp(-(((t-3.6)/.07)**2)))*(1-Math.exp(-(((t-5.55)/.07)**2))),yw=CW(t),pasx=5*Math.sin(t*4.4)*(1-ez((t-1.8)/.5));
-    LB.nextCard(c,t,{n:3,name:'Hollow Roots',col:CH_COL[3],decor:()=>{G.L('bois');G.dep(.8,()=>Q.brume(G,[[430,560,80,5,.3],[500,640,90,-4,.45]],'96,128,54'));
-      c.fillStyle='#d8ee84';for(let i=0;i<40;i++){let x=(i*137.5)%W,y=H_-((t*14+i*53)%340);/* les spores s'écartent quand il avance */const d=Math.hypot(x-480,y-380),p=60*Math.exp(-d/90)*ez(t/2);x+=(x-480)/(d+1)*p;y+=(y-380)/(d+1)*p*.5;c.globalAlpha=.2+.3*Math.abs(Math.sin(tm*.9+i));c.beginPath();c.arc(x+Math.sin(tm*.6+i)*7,y,1+(i%3)*.7,0,TAU);c.fill()}c.globalAlpha=1;
-      Q.X().cerf(c,t,ez((t+.35)/2.2),{s:CS(t),x:pasx,y:CY(t)-Math.abs(pasx)*.5,r:.05*Math.sin(t*2.2)*(1-ez((t-1.8)/.6))+.05*yw,yw,oe,ba:1-ez((t-1.5)/.9)});
-      /* son souffle */for(const q of[2.75,4.35,6.0])for(const m of[-1,1])for(let i=0;i<4;i++){const u=(t-q-i*.07)/1.5;if(u<=0||u>=1)continue;const w=40+80*u;c.globalAlpha=.085*(1-u)*ez(u*3);c.drawImage(puff('206,226,150'),480+16*yw+m*(8+(22+7*i)*Math.sqrt(u))-w/2,436+24*u-w*.3,w,w*.6)}c.globalAlpha=1}})});
-  MO.gestes=[[.2,2.6,'1 · Le Veilleur arrive, le jour descend le Phare'],[2.6,7,'Une mouette se pose sur l’épave'],[8.3,11.4,'2 · Son ombre quitte la cloche, le mot paraît'],[11.9,13,'Le sol se remet à trembler'],[13+T1,13+T2,'3 · Première secousse'],[13+T2,16.4,'La pointe casse, la Flèche s’éteint'],[16.4,19,'Les autres vacillent'],[21.3,22,'4 · Un dernier sursaut'],[22,26,'La lueur se retire, les racines avancent'],[26,28.3,'5 · Il sort du noir, lève la tête'],[28.3,33,'Il ouvre les yeux, écoute, regarde']];
+  /* il marche dans la brume, tête basse, sans qu'on voie autre chose que ses bois ; le jour se lève derrière lui ; il s'arrête, lève la tête, ouvre les yeux, souffle, et baisse les bois vers nous */
+  const T5={pas:[0,2.55],leve:2.6,yeux:3.45,ecoute:4.3,baisse:5.2},X5=[566,520],CY5=1.42,AMP=30,ECH=.46;
+  const NK=piste([[0,-.26],[2.3,-.22],[2.62,-.30],[3.35,.17],[3.7,.12],[5.1,.13],[5.9,-.13],[8,-.16]]),HD=piste([[0,.06],[2.62,.10],[3.3,-.10],[3.8,-.02],[4.3,-.02],[4.55,.07],[5.1,.05],[5.9,-.05],[8,-.05]]),JR=piste([[0,.10],[1.2,.30],[2.6,.62],[3.6,1],[8,1]]),EAR=piste([[0,0],[4.2,0],[4.32,.9],[4.5,.1],[4.62,.8],[4.85,0],[5.3,0],[5.9,.5],[8,.5]]);
+  neuf(4,(c,t,G)=>{const tm=G.tm,jr=JR(t),v=2*AMP*ECH/(.62*CY5),tx=Math.min(t,T5.pas[1]),x=X5[1]+v*(T5.pas[1]-tx),mar=t<T5.pas[1],ph=tx/CY5+.18,oe=ez((t-T5.yeux)/.38);
+    LB.nextCard(c,t,{n:3,name:'Hollow Roots',col:CH_COL[3],decor:()=>{G.L('bois');
+      /* la clairière s'éclaire derrière lui */
+      c.globalAlpha=.62*jr;c.drawImage(puff('150,186,84'),210,180,560,350);c.globalAlpha=.55*jr;c.drawImage(puff('206,232,140'),320,250,350,230);c.globalAlpha=1;
+      /* le jour descend entre les troncs, en biais */
+      c.save();c.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const a=.050*jr*(.65+.35*Math.sin(tm*.5+i*1.9)),X=[610,520,440,380][i],w=[36,54,30,44][i];const g=lg(c,0,120,0,470,[[0,'rgba(190,220,120,0)'],[.35,'rgba(190,220,120,'+a+')'],[1,'rgba(190,220,120,0)']]);poly(c,[[X,120],[X+w*.6,120],[X-96+w*1.4,470],[X-96,470]],g)}c.restore();
+      G.dep(.8,()=>Q.brume(G,[[430,560,80,5,.42],[470,640,70,-4,.4]],'128,164,76'));
+      /* ombre au sol, puis lui */
+      c.fillStyle='rgba(3,10,5,.55)';c.beginPath();c.ellipse(x+6,497,104,8,0,0,TAU);c.fill();
+      const Y=CONTRE(c,t,{x,y:496,s:ECH,jour:jr,p:{feet:mar?CERF3.foulee(ph,AMP,1,1):{},neck:NK(t)+(mar?.022*Math.sin(ph*4*Math.PI):0),head:HD(t),drop:mar?3.4*Math.abs(Math.sin(ph*2*Math.PI)):0,pitch:mar?.010*Math.sin(ph*2*Math.PI):0,ear:EAR(t),eyes:oe,jaw:.28*pic(t,T5.ecoute-.1,.25,.5)+.2*pic(t,T5.baisse+.7,.3,.6)}});
+      /* la brume lui passe devant les jambes, s'ouvre sous ses pas */
+      G.dep(1,()=>Q.brume(G,[[500,640,58,-5,.62],[522,520,60,7,.5]],'84,116,54'));
+      for(let i=0;i<4;i++){const q=.18+i*CY5/2,u=(t-q)/1.3;if(u<=0||u>=1||q>T5.pas[1])continue;const X=X5[1]+v*(T5.pas[1]-q)+(i%2?66:-62);c.globalAlpha=.32*(1-u)*ez(u*5);c.drawImage(puff('150,184,96'),X-26-22*u,484-10*u,52+44*u,18+8*u)}c.globalAlpha=1;
+      /* spores : elles montent, et s'écartent de lui */
+      c.fillStyle='#d8ee84';for(let i=0;i<40;i++){let X=(i*137.5)%W,y=H_-((t*14+i*53)%340);const d=Math.hypot(X-x,y-380),p=46*Math.exp(-d/90);X+=(X-x)/(d+1)*p;c.globalAlpha=(.2+.3*Math.abs(Math.sin(tm*.9+i)))*(.5+.5*jr);c.beginPath();c.arc(X+Math.sin(tm*.6+i)*7,y,1+(i%3)*.7,0,TAU);c.fill()}c.globalAlpha=1;
+      /* son souffle part du mufle */if(Y){const m=Y[0],k=Math.min(3,Math.abs(c.getTransform().a)),bx=-215,by=-318,mx=x+(m.a*-98+m.c*56+m.e)/k+bx,my=496+(m.b*-98+m.d*56+m.f)/k+by;for(const q of[3.05,T5.ecoute,T5.baisse+.8])for(let i=0;i<7;i++){const u=(t-q-i*.09)/1.5;if(u<=0||u>=1)continue;const s=12+58*Math.sqrt(u);c.globalAlpha=.11*(1-u)*ez(u*6);c.drawImage(puff('214,232,166'),mx+6-(24+6*i)*Math.sqrt(u)-s/2,my+4+16*u-5*Math.sin(i*2)*u-s*.35,s,s*.7)}c.globalAlpha=1}}})});
+  MO.gestes=[[.2,2.6,'1 · Le Veilleur arrive, le jour descend le Phare'],[2.6,7,'Une mouette se pose sur l’épave'],[8.3,11.4,'2 · Son ombre quitte la cloche, le mot paraît'],[11.9,13,'Le sol se remet à trembler'],[13+T1,13+T2,'3 · Première secousse'],[13+T2,16.4,'La pointe casse, la Flèche s’éteint'],[16.4,19,'Les autres vacillent'],[21.3,22,'4 · Un dernier sursaut'],[22,26,'La lueur se retire, les racines avancent'],[26,28.6,'5 · Il marche dans la brume, tête basse'],[28.6,29.4,'Il s’arrête, lève la tête'],[29.4,31.2,'Il ouvre les yeux, écoute, souffle'],[31.2,33,'Il baisse ses bois vers nous']];
   }

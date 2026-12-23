@@ -1,7 +1,6 @@
 /* Gestes de combat de l'Ancien : le poids passe d'un pied à l'autre, le torse arme, frappe et encaisse. Tout part des menaces (instants, points d'impact et harpon en vol : ceux du jeu). */
-const MG=(()=>{const c1=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),sm=k=>k*k*(3-2*k),vif=k=>1-(1-k)**3,lourd=k=>k*k*k;
-  /* clés : [temps, valeur, allure] ; allure : rien = douce, 1 = départ sec, 2 = de plus en plus vite */
-  const cle=(t,l)=>{if(t<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(t<=l[i][0]){const k=(t-l[i-1][0])/(l[i][0]-l[i-1][0]),a=l[i][2];return l[i-1][1]+(l[i][1]-l[i-1][1])*(a===1?vif(k):a===2?lourd(k):sm(k))}return l[l.length-1][1]};
+const MG=(()=>{const c1=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),sm=k=>k*k*(3-2*k);
+  const cle=CRANS;
   const lp=(a,b,k)=>a+(b-a)*k,mix=(P,n,w,x,y,k)=>{if(k<=0)return;const o=P[n]||[x,y],a=P[w]||0,s=a+k*(1-a);P[n]=[lp(o[0],x,k/s),lp(o[1],y,k/s)];P[w]=s};
   /* le pied : tout le poids sur la jambe lointaine, appuyé sur le harpon planté ; puis il s'abat, genoux, épaules et cloche de tête compris */
   function pied(P,st,a,z){const t=gt,h=z-.17,re=z+1;if(t<a-.05||t>re)return;
