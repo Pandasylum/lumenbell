@@ -4,7 +4,6 @@ LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode===
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
 const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
-const P3_IN={walk:1.7,nom:2.9,fin:5,cam:[[0,1.18,640,0,40],[1.9,1.18,640,0,40],[2.9,1.18,640,260],[4.4,1.18,640,260],[5,1,480,270]]};   /* entrée : marche jusqu'à sa place (s), puis il se tient au repos jusqu'au début du combat */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -46,7 +45,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.9},atk:null,cn:null,last:'',n:0,
     sparks:[],floats:[],rings:[],exps:[],fbs:[],melts:[],steam:[],
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
-    rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,introHx:-20,iclash:false,roared:false};
+    rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1};
 }
 function combat3(){R.mode='play';R.boss.wait=.7;R.bx=BX}
 function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
@@ -309,21 +308,7 @@ function rStep(dt){
     if(R.outroPend&&R.st>=(R.cardAt||0)){R.outroPend=false;R.outro=true;OUTRO.play(()=>{if(R)R.outro=false})}
     if(!R.cardShown&&!R.outro&&!R.outroPend&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
   const p=R.pl;LB.hero.step(p,dt,{gesture:'block'});
-  if(R.mode==='intro'){
-    /* Entrée : le Veilleur arrive par la cheminée, lanterne en main ; le Colosse se pose en vol au sommet du Clocher */
-    const T=R.t,WK=P3_IN.walk;
-    R.introHx=-20+(PX+20)*es(clamp01(T/WK));R.bx=BX+300*(1-es(clamp01(T/1.1)));
-    if(T<WK){const h=Math.floor(T/.32);if(h!==R.ih){R.ih=h;footfall(false)}}
-    if(T>=.02&&!R.i0){R.i0=true;whoosh(.9,.06,true)}
-    if(T<1.1){const fb=Math.floor(T*9/Math.PI);if(fb!==R.ifb){R.ifb=fb;whoosh(.35,.05,false)}}
-    if(T>=.55&&!R.ibell){R.ibell=true;introBell()} /* la cloche sonne avant l'impact : elle réagit au Colosse, pas au choc */
-    if(T>=1.1&&!R.iclash){R.iclash=true;R.shake=reduce?0:18;R.flash=.5;boom(.8,.18);footfall(true);
-      for(let i=0;i<46;i++){const L=rand(.5,1.1);R.sparks.push({x:BX+rand(-150,150),y:DECK-4,vx:rand(-260,260),vy:-rand(80,380),g:520,life:L,max:L,col:i%3?'#f2f6ff':'#bfeaff',sz:rand(3,7)})}
-      qRing(BX,DECK);qRing(BX-120,DECK);qRing(BX+120,DECK)}
-    if(!R.roared&&T>=P3_IN.nom){R.roared=true;R.shake=reduce?0:10;R.flash=.3;roar()}
-    if(T>=P3_IN.fin)finEntree3();
-    hud();return;
-  }
+  if(R.mode==='intro'){finPas(E3_SON,R.t-dt,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();
 }

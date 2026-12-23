@@ -37,7 +37,7 @@ function resolveStrike(){
 function headHit(){
   const b=G.boss;
   G.bhp=Math.max(0,G.bhp-pfDmg(DMG_BLOCK,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();
-  burst(colFace()[0]+(G.ix||0),colFace()[1],22,['#ffffff','#ffc15a','#ff7a2b']);
+  burst(colFace()[0],colFace()[1],22,['#ffffff','#ffc15a','#ff7a2b']);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='stagger';b.t=0;b.stagT=0}
 }

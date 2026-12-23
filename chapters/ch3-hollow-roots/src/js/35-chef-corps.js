@@ -16,7 +16,7 @@ const RAM={};
   /* ---- pièces cuites ---- */
   const BK2=new Map();
   LB.mem.set('c3-ch',{uses:['p2','p3'],free:()=>{for(const s of BK2.values())if(s)LB.mem.zero(s.e);BK2.clear()}});
-  const resOf=c=>{const m=c.getTransform();return Math.min(4,Math.max(1,Math.ceil(Math.hypot(m.a,m.b)*2-.02)/2))};
+  const resOf=c=>{const m=c.getTransform();return Math.min(4,Math.max(1,Math.ceil(Math.hypot(m.a,m.b)/ZG*2-.02)/2))};
   /* la matière peinte : des touches de pinceau larges posées dans la forme cuite (jamais dehors), chaudes et claires en haut, froides et sombres en bas, comme les fonds et le Veilleur */
   function peint(q,key,b,S){if(S<900)return;let s=7;for(const ch of key)s=(s*31+ch.charCodeAt(0))%9973;const os=/mask|jaw|ant|bell/.test(key),w=Math.min(74,Math.sqrt(S)*.42),n=Math.min(70,Math.max(5,Math.round(S/(w*w)*1.6))),B=LB.da.brush;q.save();q.globalCompositeOperation='source-atop';
     B(q,null,b,n,os?'rgba(60,84,78,.06)':'rgba(16,44,52,.09)',s+1,.5,w,w*.22);B(q,null,[b[0],b[1],b[2],b[3]*.7],n,'rgba(232,196,132,.08)',s+5,-.45,w*.9,w*.16);q.restore()}
@@ -220,7 +220,7 @@ const RAM={};
     for(let n=0;n<5;n++){for(let j=0;j<3;j++){const a=p[j*NC];a[0]=a[2]=A[j][0];a[1]=a[3]=A[j][1];
         for(let i=1;i<NC;i++){const u=p[j*NC+i-1],q=p[j*NC+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,e=(d-LC[j])/d;if(i===1){q[0]-=dx*e;q[1]-=dy*e}else{u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}}
       for(let j=0;j<2;j++)for(let i=1;i<NC;i++){const u=p[j*NC+i],q=p[j*NC+NC+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,M=20+i*5.5,m=M*.72,e=d>M?(d-M)/d:d<m?(d-m)/d:0;if(e){u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}
-      for(let k=0;k<p.length;k++){const y=fl(p[k][0]);if(p[k][1]>y){p[k][1]=y;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.6}}}}
+      if(MEM.lo)for(let j=0;j<3;j++)for(let i=1;i<NC;i++){const q=p[j*NC+i],m=A[j][1]+i*LC[j]*.5;if(q[1]<m){q[1]=m;q[3]=m-(m-q[3])*.3}const n=A[j][0]-6+i*2;if(q[0]<n){q[0]=n;q[2]=n}}for(let k=0;k<p.length;k++){const y=fl(p[k][0]);if(p[k][1]>y){p[k][1]=y;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.6}}}}
   const crb=LB.crb;
   const mid2=(A,B,k)=>A.map((a,i)=>[a[0]+(B[i][0]-a[0])*k,a[1]+(B[i][1]-a[1])*k]);
   function capeDraw(c,p){const R=j=>p.slice(j*NC,j*NC+NC),K0=R(0),K1=R(1),K2=R(2),z=NC-1;
@@ -349,7 +349,7 @@ const choc=(c,t,n,u,tete,sol)=>{u-=n>1?.34:.26;if(!n||u<0||u>4.6)return;const id
     c.save();c.globalAlpha=A*al;if(u>=t1){c.fillStyle='rgba(1,4,6,.5)';c.beginPath();c.ellipse(x,s0+1,24*s,4,0,0,TAU);c.fill()}c.translate(x,y);c.rotate(a);c.scale(s,s);bit(c,k);c.restore()})};
 return{set:n=>{N=Math.min(2,n|0)},n:()=>N,v,pose,pend,goutte,choc,chauffe}})();
 RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
-    const t=o.t,rg=o.rg||0,B=beat(t),kn=o.kneel||0,M=MEM,heap=o.heap==null?0:o.heap;
+    const t=o.t,rg=o.rg||0,B=beat(t),kn=o.kneel||0,M=MEM,heap=o.heap==null?0:o.heap;M.lo=o.lourde;
     const res=Math.abs(t-M.t)>.25||t<M.t-1e-4||M.S!==S;const dt=res?0:Math.max(0,t-M.t);M.t=t;M.S=S;
     /* respiration : la poitrine monte, les épaules suivent, la tête en dernier */
     const bp=t*1.55,br=Math.sin(bp)*(1-kn*.55),br2=Math.sin(bp-.5)*(1-kn*.55),br3=Math.sin(bp-1)*(1-kn*.55),sway=Math.sin(t*.62)*(1-kn);
@@ -378,7 +378,7 @@ RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
     /* bras du fond */
     const sF=toG([27,-108+br2]),hFt=toG(o.hF),[eF,hF]=ik(sF,hFt,toG(o.eF),UA,FA);
     seg(c,'uaF',[-28,-32,124,66],upArm(1),sF,eF,UA);
-    griffe(c,hF,Math.atan2((o.dF||[-.3,1])[1],(o.dF||[-.3,1])[0])*.55+Math.atan2(hF[1]-eF[1],hF[0]-eF[0])*.45+.04*Math.sin(t*1.9),.35+.35*(o.jaw||0)+.1*Math.sin(t*1.3),1.2,1);
+    if(!(o.gF&&o.staff))griffe(c,hF,Math.atan2((o.dF||[-.3,1])[1],(o.dF||[-.3,1])[0])*.55+Math.atan2(hF[1]-eF[1],hF[0]-eF[0])*.45+.04*Math.sin(t*1.9),.35+.35*(o.jaw||0)+.1*Math.sin(t*1.3),1.2,1);
     seg(c,...CB.v('faF',[-22,-32,112,64],foArm(1)),eF,hF,FA);c.save();c.translate(eF[0],eF[1]);c.rotate(Math.atan2(eF[1]-(sF[1]+hF[1])/2,eF[0]-(sF[0]+hF[0])/2));bake(c,'elF',[-30,-26,76,52],knob(1,.8));c.restore();rimS(c,sF,eF,16,12,.45);rimS(c,eF,hF,15,8,.45);
     /* pagne : cinq pans qui balancent, sous la ceinture */
     c.save();c.translate(hip[0],hip[1]);c.rotate(-lean);
@@ -397,7 +397,7 @@ RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
     if(St)RAM.staff(c,butt,St.a,t,rg,St.swing||0,B);
     seg(c,...CB.v('faN',[-22,-32,112,64],foArm(0)),eN,hN,FA);rimS(c,eN,hN,16,8,.45,.45);
     c.save();c.translate(eN[0],eN[1]);c.rotate(Math.atan2(eN[1]-(sN[1]+hN[1])/2,eN[0]-(sN[0]+hN[0])/2));bake(c,'elN',[-30,-26,76,52],knob(0,.86));c.restore();
-    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);c.rotate(St.a);bake(c,'fist',[-32,-28,64,56],fist);c.restore()}
+    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);c.rotate(St.a);bake(c,'fist',[-32,-28,64,56],fist);c.restore();if(o.gF){c.save();c.translate(hF[0],hF[1]);c.rotate(St.a);c.scale(.94,.94);bake(c,'fist',[-32,-28,64,56],fist);c.restore()}}
     else griffe(c,hN,Math.atan2((o.dN||[-.4,1])[1],(o.dN||[-.4,1])[0])*.6+Math.atan2(hN[1]-eN[1],hN[0]-eN[0])*.4,.6,1.15,0);
     if(rg>.3){const V=new Path2D();V.moveTo(sN[0],sN[1]);V.quadraticCurveTo(eN[0]-4,eN[1]-14,eN[0],eN[1]);V.lineTo(mixn(eN[0],hN[0],.8),mixn(eN[1],hN[1],.8));seve(c,V,rg*(.35+.45*B),1.5)}
     /* mantelet, épaulière, cou, tête */
