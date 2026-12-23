@@ -12,4 +12,4 @@ const CB=(()=>{let tc=-1,q=null,tenu=0,lache=0,hs=1;const N=1/60,al=Math.random;
     for(let i=0;i<n;i++)pas(i===n-1||n-i<40&&(n-i)%2===1)};
   /* les menaces, telles que le jeu les pose : pour la barre des temps et pour prouver qu'elles sont les mêmes */
   const menaces=()=>{neuf();const L=[],V=new Set();while(tc<X.C.len){pas(false);for(const h of S.threats)if(!V.has(h)){V.add(h);L.push({k:h.k,t0:h.t0-1000,tl:(h.tl??h.t0)-1000,ti:(h.ti??h.ta)-1000,tb:h.tb&&h.tb-1000,real:h.real,src:h.src,ref:h})}}tc=-1;return L};
-  const X={C:null,neuf,va,menaces};return X})();
+  const X={C:null,neuf,va,menaces,pas};return X})();
