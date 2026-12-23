@@ -47,6 +47,7 @@ const SND_FX={
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.51,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
   /* rages du cerf (planche c3-rages), mélanges du stock : la harde qui galope (sabots en grappe, sol qui gronde), le cerf de la harde qui se défait en feuilles */
   harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],
+  lantFall:[['clochette',.34,.62],['toucher',.3,1.2]],deerFall:[['poing-sol',.6,.75],['cerf-pietine',.35,.7],['egare-tombe',.4,.8]],   /* la lanterne du Lié sur la pierre ; le corps du cerf qui s'abat */
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
@@ -224,10 +225,14 @@ const HARDE3=[.6,.4,1];   /* la harde sort du fond : rage 1, rage 2 et ultime (d
 function rageCue3(z){const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3CUE[S.ser.th[0].sp]?S.ser:null;if(!r)return;
   if(z.rq!==r){z.rq=r;z.rqL=RAGE3CUE[r.th[0].sp]();z.rqD={}}const u=gt-r.th[0].st;
   z.rqL.forEach(([a,k],j)=>{if(u>=a&&!z.rqD[j]){z.rqD[j]=1;if(u-a<.25)sfx(k)}})}
+/* mort du cerf (planche c3-cerf-fin), aux instants de l'image : [s depuis le contre, effet, volume]. Son dernier brame est muet : un souffle, jamais de voix */
+const FIN3CUE=(F=>[[F.b3,'thunder',.8],[F.pose,'hoof'],[F.pose,'fist',.7],[F.pose+.75,'hoof',.6],[F.brame+.3,'idleDeer',.8],[F.l1,'barkBreak',.7],[F.l2,'barkBreak',.8],[F.l3,'rootsBreak',.7],[F.lant,'lantFall'],[F.lant+.28,'lantFall',.5],
+  [F.genou,'fist',.7],[F.flanc,'deerFall'],[F.flanc+.12,'feuilles'],[F.tete,'fist',.5],[F.tete+.35,'idleDeer',.6],[F.pousse,'sprout',.7],[F.pousse+1,'sprout',.5],[F.marche[0]+.3,'stepLeaf'],[F.marche[0]+.85,'stepLeaf'],[F.marche[0]+1.4,'stepLeaf'],[F.marche[0]+1.95,'stepLeaf']]
+  .concat(Array.from({length:F.glasN},(_,i)=>[F.glas+i*F.glasP,'knell'])))(SP.p3b.ultc.f);
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
-  const m=S.mode,R=SP.p3a.reveil,F=SP.p3b.ultc.f;
+  const m=S.mode,R=SP.p3a.reveil;
   if(m==='intro'){const ct=gt-S.cineT0;
     /* le chef ramasse son bâton, invoque (chant), trois coups de cloche fêlée, plante le bâton (cercle de racines), la souche jaillit, le chef s'éloigne, la souche rugit */
     [[R.eyes,'awaken'],[R.grab,'fist'],[R.grab,'chefGrab'],[R.inv,'chant'],[R.r[0],'crack'],[R.r[1],'crack'],[R.r[2],'crack'],[R.slam,'fist'],[R.slam,'circle'],[R.pull,'chefPull'],[R.exit0,'chefPart'],[R.rise0,'stump'],[R.arms,'roots'],[R.roar,'stumpRoar']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});
@@ -259,9 +264,7 @@ function sfxStep3(){
     if(!(z.ko&16)&&n>=N.saut[1]){z.ko|=16;sfx('hoof')}
     if(!(z.ko&1)&&u>=SP.p3a.ults.split+SP.p3a.riposte.hit){z.ko|=1;sfx('split');sfx('rootsBreak')}
     if(!(z.ko&8)&&n>=N.brame[0]){z.ko|=8;sfx('deerCall')}}
-  if(m==='ko'){const u=gt-S.koT;
-    if(u>=F.genou&&!(z.ko&2)){z.ko|=2;sfx('fall')}
-    if(u>=F.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}}
+  if(m==='ko'){const u=gt-S.koT;z.fd=z.fd||{};FIN3CUE.forEach(([a,k,v],j)=>{if(u>=a&&!z.fd[j]){z.fd[j]=1;if(u-a<.25)sfx(k,v)}})}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
