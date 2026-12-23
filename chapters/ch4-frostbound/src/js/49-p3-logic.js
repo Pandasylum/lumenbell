@@ -68,13 +68,12 @@ function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.ra
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
   son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
-  if(S.bossHp<=0&&G.part===3){S.mode='ko';S.t0=gt;LB.scene.joue('p3out',()=>{if(!G.fin)passage3('fin');saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
+  if(S.bossHp<=0&&G.part===3){const tard=temps3()-sg.th;S.mode='ko';S.t0=gt;passage3('fin');G.t0-=tard;LB.scene.joue('p3out',()=>{G.fin=1;saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 /* ---------- passages, sans arrêt ni carton : la plume quitte la main ; la lune est avalée ; la salle revient ---------- */
 function passage3(k){const G=S.g3;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
   if(k==='naissance'){$('live').textContent=TXT[3].naissance();if(!LB.feats.hits())LB.feats.award('4-copie');G.recu=LB.feats.hits();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
   if(k==='lune'){partie3(3);S.bossHp=0;G.plein=P3.LU.fill}
-  if(k==='fin')G.fin=1;
-  else if(!LB.scene.joue('p3'+k,saute3,S.d.trial))saute3();
+  if(k!=='fin'&&!LB.scene.joue('p3'+k,saute3,S.d.trial))saute3();
   vies()}
 /* la scène d'un passage menée à sa dernière image (passée, ou Épreuve) */
 function saute3(){const G=S.g3;G.t0=gt-G.sg.len}
@@ -89,8 +88,8 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   if(G.part>1){const P=PARTIES[G.part],k=seuils().indexOf(S.bossHp),o=S.bossHp<=LB.BOSS_RULES.finalHp?P.ult:k>=0?P.rages[k]:null,b=sac3(G.bl);if(o&&o.bl)b[o.bl]=1;if(P3.BLW.prevoir(G.part===3?1:0,b))return}
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 /* ---------- une image de jeu ---------- */
-function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:E.marche,eye:t=>P3.oeil(t-E.oeil)});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
-function depart3(){const G=S.g3;G.passage=null;if(!G.sg||G.part>1){const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}else G.sg.len=temps3()+.2}
+function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:true});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
+function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}
 /* reprise après une défaite contre le requin, avant ou après la lune : au début du Grand Blanc */
 function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 /* avant la première image, la salle (ou l'île) se cuit pièce par pièce derrière un noir court ; l'horloge de la phase attend */
@@ -100,7 +99,7 @@ function monde3(){const G=S.g3;if(S.mode==='intro'&&!G.sg)entree3();cuit3();brui
 function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   if(S.mode==='intro'){if(temps3()>=P3T.entree.len)carteEntree();return}
   if(S.mode==='dead'){if(gt-S.t0>=TPS.mort)carteDefaite();return}
-  if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(!G.fin){if(t>=G.sg.len)passage3('fin')}else if(t>=G.sg.len)cartePhase();return}
+  if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(t>=P3T.fin.musique)G.fin=1;if(t>=G.sg.len)cartePhase();return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(S.held&&gt-S.pressT>LB.HERO_T.release.fatigue[S.dk]){S.held=false;if(G.charge){G.charge.b.h0=null;G.charge=null}lache3();$('ward').classList.remove('down')}   /* fatigue commune : la tenue cède */

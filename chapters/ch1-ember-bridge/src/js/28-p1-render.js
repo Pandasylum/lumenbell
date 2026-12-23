@@ -92,9 +92,9 @@ const MK=(()=>{const K0={lean:0,drop:0,sx:1,dF:0,dN:0,P:[94,-256],a:-62,g:50,wN:
   /* armement : manche baissé derrière le dos (référence : P [0,-300], a -15) pour que la tête reste entière à l'écran, téléphone compris */
   const K3={lean:.22,drop:0,sx:.92,dF:16,dN:-40,P:[-5,-285],a:50,g:205,wN:1,wF:1,s:1,ff:[-30,86],r:0};
   const K4={...K3,lean:-.45,drop:22,sx:1.04,dN:-60,P:[-135,-126],a:-201},K5={...K3,lean:-.12,drop:8,sx:.96,dN:-56,P:[-110,-146],a:-192};
-  return {K0,K1,K2,K3,K4,K5,Pfin:[-100,-196]}})();
+  return {K0,K1,K2,K3,K4,K5}})();
 /* Gestes de l'attaque au marteau, en fractions de la durée de chaque état (durées du jeu inchangées) : sortie dans sw1w, rangement dans swrec / orb */
-const MK_SEQ={sortie:[['K1',.28],['K2',.5],['K3',.86]],gap:[['K5',.4],['K3',1]],range:[['K5',.18],['K3',.42],['K2',.66],['K1',.83],['K0',1]],finSortie:[['K2',.35],['K3',1]]};
+const MK_SEQ={sortie:[['K1',.28],['K2',.5],['K3',.86]],gap:[['K5',.4],['K3',1]],range:[['K5',.18],['K3',.42],['K2',.66],['K1',.83],['K0',1]]};
 /* points d'impact de la tête du marteau (depuis PX, DECK) : hauteur du coup bas (1er et 3e) et du coup haut (2e) ;
    touché : centre de la tête à x, la pointe atteint le Veilleur ; bloqué : la pointe (46 unités de pose) s'arrête sur la barrière (bar) */
 const MK_HIT={x:90,bas:-70,haut:-165,bar:116,pointe:46};
@@ -124,9 +124,6 @@ function hamKey(toP){
     case 'swrec':k=mkSeq(last,MK_SEQ.range,clamp01(t/T.swrec));
       if(!G.sw.p2){const q=Math.sin(Math.PI*clamp01(t/.24));k.P=[k.P[0]-60/COL_S*q,k.P[1]+60/COL_S*q]}break;
     case 'orb':k=mkSeq(last,MK_SEQ.range,clamp01(t/.6));break;
-    case 'fin':{if(t<1.5)break;
-      const HF=mkHit(toP([HOLE_X,DECK-232+SW_LEN]),MK.Pfin);
-      k=t<1.85?mkSeq(MK.K0,MK_SEQ.finSortie,clamp01((t-1.5)/.35)):t<2.0?mkMix(MK.K3,HF,inQ(clamp01((t-1.85)/.15))):HF;break;}
   }
   if(k&&G.kick&&(b.s==='swgap'||b.s==='swrec'||b.s==='orb'))k.P=[k.P[0]+G.kick*30/COL_S,k.P[1]];
   return k;
@@ -152,7 +149,6 @@ function colBody(toP){
   else if(b.s==='fl_stab')p[0]-=.16;
   else if(b.s==='fl_rec')p[0]-=.16*(1-eo(clamp01(t/.4)));
   else if(b.s==='hurt')p[0]+=.1*clamp01((b.hurtT-t)/.4);
-  if(b.s==='fin'&&t<1.5)p[0]+=.22*finRecoil(t)/55;
   if(b.s!=='dead')p[1]+=Math.sin(G.time*2.2)*1.6;
   return {p,ham};
 }
@@ -163,7 +159,7 @@ function colBody(toP){
    levée, tassement et son retour (s), secousse, instants du cri (le nom paraît) et du début du combat,
    cadrage (planche entrées, 22 déc. : [t, zoom, centre x, centre y, décalage y], LB.scene.plan). Cinq pas lents, un arrêt entre chaque : lourd, jamais vif. */
 const COL_V={entree:{dist:320,pas:5,duree:.72,appui:.6,lourd:1.9,lever:10,tasse:9,retour:.5,secousse:8,cri:4.0,fin:6.2,cam:[[0,1.3,700,0],[2.6,1.3,700,0],[4,1.15,640,300],[5.6,1.15,640,300],[6.2,1,480,270]]},ox:-40,foulee:26,pas:.42,lever:13,av:[.3,.75],ar:[2.6,3.0],secousse:2.5,menace:[-.07,3,.015],lisse:.25,regard:[-.22,.16,.6]};
-const CW={G:null,fF:0,fN:0,mv:null,m0:0,lt:null,lix:null,menace:0,eyes:0,look:0,dust:[],pose:0};
+const CW={G:null,fF:0,fN:0,mv:null,m0:0,lt:null,lix:null,menace:0,eyes:0,look:0,poids:1,dust:[],pose:0};
 /* Entrée : pied lointain puis pied proche, demi-pas au début et à la fin ; le corps est porté par les pieds (G.ix = leur milieu) */
 function colPieds(t){
   const P=COL_V.entree,h=P.dist/(P.pas-1),o={f:P.dist,n:P.dist,lift:{f:0,n:0},pose:-1,k:null};
@@ -187,7 +183,7 @@ const COL_VIE={on:true,retard:.08,glisse:.95,choc:.7,epaule:9,bras:20,leve:6,tor
 function colWalk(){
   const b=G.boss,V=COL_V,tm=G.time,ix=G.ix||0;
   /* nouvelle partie (nouvel état, ou horloge revenue en arrière) : pieds remis sous le corps */
-  if(CW.G!==G||(CW.lt!=null&&tm<CW.lt-.2)){Object.assign(CW,{G,fF:ix,fN:ix,mv:null,lt:null,lix:ix,menace:0,eyes:0,look:0,dust:[],pose:-1})}
+  if(CW.G!==G||(CW.lt!=null&&tm<CW.lt-.2)){Object.assign(CW,{G,fF:ix,fN:ix,mv:null,lt:null,lix:ix,menace:0,eyes:0,look:0,poids:1,dust:[],pose:-1})}
   if(G.mode==='intro')return colEntree(tm,ix);
   const dt=CW.lt==null?0:Math.max(0,Math.min(.05,tm-CW.lt));CW.lt=tm;
   const vix=dt>0?(ix-CW.lix)/dt:0;CW.lix=ix;
@@ -225,22 +221,20 @@ const COL_H={
   tete:{wob:.05,pt:'gueule',d:.7,hold:.15,lean:.17,dx:18,tete:.2,ff:[14,-2],nn:[12,-22],fis:.3,fd:.8,fh:.25,fl:.45,ec:[16,['#ffe9a0','#ff9a35','#6a3a50'],260,5],st:[70,.2]},
   orb:{wob:.09,pt:'coeur',d:.8,hold:.25,lean:.3,dx:34,tete:.28,dN:14,ff:[34,-4],nn:[26,-46],fis:1,fd:1,fh:.4,fl:.45,ec:[26,['#ffe58a','#6a3a50','#ff9a35','#2c1534'],300,9],st:[110,.22]},
   torse:{wob:.07,pt:'coeur',d:.8,hold:.2,lean:.2,dx:30,tete:.55,ff:[20,-14],nn:[20,-30],fis:.5,fd:.8,fh:.2,fl:.4,ec:[20,['#ff9a35','#6a3a50','#ffe58a'],270,13],st:[80,.2]},
-  bague:{pt:'coeur',d:.7,hold:.9,lean:-.3,tete:-.22,plie:1,ff:[16,4],nn:[-10,6],eteint:1,fl:.45,ec:[24,['#ffe58a','#6a3a50','#2c1534'],260,31],st:[80,.2]},
-  fin:{wob:.12,pt:'coeur',d:.7,hold:.35,lean:.34,tete:.36,plie:.35,fis:1,fd:1.2,fh:.6,keep:.35,fl:.6,ec:[40,['#ffe58a','#6a3a50','#ff9a35','#2c1534','#fffbea'],380,41],st:[120,.4]}
+  bague:{pt:'coeur',d:.7,hold:.9,lean:-.3,tete:-.22,plie:1,ff:[16,4],nn:[-10,6],eteint:1,fl:.45,ec:[24,['#ffe58a','#6a3a50','#2c1534'],260,31],st:[80,.2]}
 };
 /* Rage : cri (roulement : il se ramasse, puis se redresse en rugissant, tout dans les 1,0 s de fy_roar), flammes (montée, puis tenue à « reste »),
    fissures (montée / descente en s), extinction des flammes à la fin de la rage, voile sombre pendant le cri */
 const COL_R={cri0:.35,cri:.12,tenue:.8,fin:.2,plie:.5,sombre:.35,montee:.45,descente:.35,eteint:.15,flamme:{mont:.25,dec0:.9,dec:.6,reste:.55}};
 /* Gestes de lumière du Veilleur : état du jeu -> pose de LB.drawWatcher ; le temps du jeu est replié sur les repères du geste (LB.WATCHER_T.moves : instant d'effet T,
    durée dur). Décalages (s) entre un repère et T : départ du jet de l'orbe, élan avant l'estoc, retour, retour au repos. */
-const MV_S={cast:'orb',dash:'lunge',stab:'lunge',back:'lunge',ring:'ring',final:'halo'};
-const MV_O={orb:{lance:.15},lunge:{elan:.23,retour:.47,repos:1.02},ring:{repos:1.15},halo:{halo0:1.1,halo1:2.9,repos:1.7}};
+const MV_S={cast:'orb',dash:'lunge',stab:'lunge',back:'lunge',ring:'ring'};
+const MV_O={orb:{lance:.15},lunge:{elan:.23,retour:.47,repos:1.02},ring:{repos:1.15}};
 function mvKeys(n){
   const Tm=LB.WATCHER_T.moves[n].T,o=MV_O[n];
   if(n==='orb')return [[0,0],[T.cast,Tm-o.lance],[T.cast+T.orb,Tm]];
   if(n==='lunge')return [[0,0],[T.dash,Tm-o.elan],[T.dash+.1,Tm],[T.dash+.3,Tm+o.retour],[T.dash+.3+T.back,Tm+o.repos]];
-  if(n==='ring')return [[0,0],[T.ringAt,Tm],[T.ringAt+.55,Tm+o.repos]];
-  return [[0,0],[o.halo0,Tm],[o.halo1,Tm+o.repos]];
+  return [[0,0],[T.ringAt,Tm],[T.ringAt+.55,Tm+o.repos]];
 }
 /* temps du geste (s depuis son début, horloge RP.clk) -> temps de la pose ; au-delà du dernier repère, le geste s'achève en temps réel */
 function mvK(n,gt){
@@ -250,7 +244,7 @@ function mvK(n,gt){
   const L=K[K.length-1];return Math.min(dur,L[1]+gt-L[0]);
 }
 const RP={G:null};
-function rpReset(){Object.assign(RP,{G,clk:0,pk:0,lt:null,pb:'',ps:'',prec:0,hit:null,ev:[],fyOn:false,fy0:0,fyEnd:-9,f:0,fV:0,rage:0,fin:false,rugi:false,sombre:0,mvn:'',mv0:0,orbO:null})}
+function rpReset(){Object.assign(RP,{G,clk:0,pk:0,lt:null,pb:'',ps:'',prec:0,hit:null,ev:[],fyOn:false,fy0:0,fyEnd:-9,f:0,fV:0,rage:0,rugi:false,sombre:0,mvn:'',mv0:0,orbO:null})}
 let WL=null; /* centre de la lanterne du Veilleur, dans le monde (renvoyé par LB.drawWatcher) */
 function rpHit(kind){RP.hit={k:kind,t0:RP.clk};RP.ev.push({k:'hit',kind,t0:RP.clk,p:null})}
 /* une fois par image, avant le dessin du Colosse */
@@ -263,7 +257,6 @@ function rpStep(){
   /* coup reçu : l'état du Colosse juste avant dit lequel (tête rebondie, orbe, estoc, halo de la bague) */
   if(G.recoil>RP.prec+.05)rpHit({rebound:'tete',orb:'orb',fl_stab:'torse',fy_cast:'bague'}[RP.pb]||'orb');
   RP.prec=G.recoil;
-  if(b.s==='fin'&&b.t>=1.1&&!RP.fin){RP.fin=true;rpHit('fin')}
   /* crochet bloqué : la boule rebondit sur la barrière */
   if(RP.pb==='strike'&&(b.s==='rebound'||b.s==='rewind'||b.s==='fl_in'))RP.ev.push({k:'crochet',t0:k,p:null});
   /* cri de rage */
@@ -323,9 +316,7 @@ if(e.k==='hit'){
       const x=e.p[0],y=e.p[1];
       k3contact(ctx,[x,y],u,R.st[0]*VFX.coup.k*sc,R.ec[3],CN3_COUPS);   /* le contact de la phase III : étoile courte, éclats qui retombent */
     }else if(e.k==='rugi'){
-      /* enragement : une gerbe de flammes jaillit autour de lui, sur le sol et le long du corps. Plus d'anneau qui s'étend (COLFX.ondes) : il ressemblait à une attaque à parer. */
-      const env=es(clamp01(u/.22))*(1-es(clamp01((u-.75)/.45))),tm=reduce?0:u;
-      if(env>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);FXN.rugi(ctx,env,tm,tm);ctx.restore()}
+      /* enragement : le feu sort de son corps (GST, 27-gestes.js), ici les seuls éclats. Plus d'anneau qui s'étend (COLFX.ondes) : il ressemblait à une attaque à parer. */
       if(!reduce)COLFX.eclats(ctx,X0,Y0-4,u,34,['#ff9a35','#6a3a50','#d4501f'],380*sc,21,DECK+4);
     }
   }
@@ -336,13 +327,11 @@ function trVieux(L,k){while(L.length&&(G.time-L[0][k]>VFX.trainee||L[0][k]>G.tim
 function trPose(L,k,p){const d=L[L.length-1];if(d&&d[k]===p[k])L[L.length-1]=p;else L.push(p)}
 function drawBoss(){
   const b=G.boss,pz=pose(),t=G.time;
-  rpStep();
-  const R=colReact(),RU=rugir();
+  rpStep();GST.suit(G,1);
+  const R=GST.neutre(colReact()),RU=GST.neutre(rugir());
   let dx=0,dy=0;
   if(b.s==='stagger'||b.s==='orb'||b.s==='hurt'||b.s==='fy_roar')dx=Math.sin(t*38)*3*clamp01(1-b.t/.6);
   if(b.s==='hurt')dy=Math.min(12,b.t*60)*clamp01((b.hurtT-b.t)/.4);
-  if(b.s==='fin'){const T=b.t;dx=finRecoil(T)+(T<1.1?Math.sin(t*50)*3:T<1.5?Math.sin(t*44)*4:0);dy=T>=1.1&&T<1.5?-10*Math.sin(Math.PI*(T-1.1)/.4):0;
-    if(T>=2.25){const u=clamp01((T-2.25)/.45);dx=finRecoil(T)+(HOLE_X-BX-finRecoil(T))*es(u);dy=-90*Math.sin(Math.PI*Math.min(u,1)*.75);if(T>=2.55){const fq=T-2.55;dy+=fq*fq*700+fq*80}}}
   if(b.s==='dead')dy=Math.min(56,b.t*150);
   dx+=R.dx*COL_S; /* recul au coup reçu */
   const warm=(b.s==='windup'||b.s==='strike'||b.s.startsWith('sw')||b.s.startsWith('fl_'))?1.25:(b.fury?1.7:1);
@@ -351,7 +340,7 @@ function drawBoss(){
   const jaw=(G.mode==='intro'&&G.it>COL_V.entree.cri&&G.it<COL_V.entree.cri+.9)?14:b.s==='fl_in'?14*clamp01(b.t/Math.min(T.fli,b.fli||T.fli)):(b.s==='fl_out'||b.s==='fy_roar')?14:0;
   const wk=colWalk(),wx=wk.wx;
   const X0=BX+COL_V.ox+wx+dx,Y0=DECK+dy,s=COL_S,toP=q=>[(q[0]-X0)/s,(q[1]-Y0)/s],toW=q=>[X0+q[0]*s,Y0+q[1]*s];
-  const cb=colBody(toP),p=cb.p,tip=[pz.tip[0]+dx,pz.tip[1]+dy],MN=COL_V.menace,m=CW.menace;
+  const cb=GST.calme(b,()=>colBody(toP)),p=cb.p,tip=[pz.tip[0]+dx,pz.tip[1]+dy],MN=COL_V.menace,m=CW.menace;
   p[0]+=R.lean+RU.lean;p[2]+=RU.sx;p[3]+=RU.dF;p[4]+=R.dN+RU.dN;p[5]+=R.ff[0]+RU.ff[0];p[6]+=R.ff[1]+RU.ff[1];
   let vn=[0,0],vt=0;if(COL_VIE.on&&wk.sw!=null){const V2=COL_VIE,sw=wk.sw,im=wk.imp;
     p[3]+=V2.epaule*sw;p[4]-=V2.epaule*sw;p[2]+=V2.tord*sw;p[5]+=V2.bras*sw;p[6]-=V2.leve*Math.max(0,-sw);vn=[-V2.bras*sw,-V2.leve*Math.max(0,sw)];
@@ -359,21 +348,19 @@ function drawBoss(){
   p[0]+=MN[0]*m;p[1]+=MN[1]*m+Math.sin(t*2.2)*1.4*m-(wk.lift.f+wk.lift.n)*.3/s+wk.dip/s;p[0]-=.035*wk.walking*Math.sign(-(G.ix||0)||1);p[2]+=MN[2]*m*Math.sin(t*2.2);
   /* regard : la tête se tourne vers le Veilleur (il le suit quand il est soulevé) */
   {const R=COL_V.regard,hx=X0-40*s,hy=Y0-236*s,vx=G.pl.x,vy=DECK-liftAmt()-90,d=Math.hypot(vx-hx,vy-hy)||1;
-   const tg=Math.max(R[0],Math.min(R[1],-Math.asin((vy-hy)/d)*R[2]))*(b.s==='dead'?0:1);CW.look+=(tg-CW.look)*.12}
+   const tg=Math.max(R[0],Math.min(R[1],-Math.asin((vy-hy)/d)*R[2]))*(b.s==='dead'?0:1);CW.look+=(tg-CW.look)*.12;CW.poids+=((G.mode==='play'&&(b.s==='idle'||b.s==='hurt')?1:0)-CW.poids)*.12}   /* poids : voûté par ses blessures, sauf quand il frappe */
   const lg=k=>Math.max(-45,Math.min(45,wk.leg(k)/s));
   const legs={f:[lg('f'),wk.lift.f/s,-wk.lift.f*.004],n:[lg('n'),wk.lift.n/s,-wk.lift.n*.004]};
   const trail=b.s==='sw1'||b.s==='sw2';trVieux(G.swTrail,4);
-  /* flammes de rage découpées, derrière lui (l'ancienne aura disparaît) */
-  if(RP.f>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,reduce?0:t,RP.f);ctx.restore()}
-  if(Math.abs(dy)<60)COLOSSE.ombres(ctx,{fx:legs.f[0],fl:legs.f[1],fa:legs.f[2],nx:legs.n[0],nl:legs.n[1],na:legs.n[2],plie:R.plie+RU.plie},X0,DECK,s,1-Math.min(1,Math.abs(dy)/60));   /* ombres de contact : ses deux pieds pèsent sur le pont */
+  if(Math.abs(dy)<60)GST.ombres(ctx,{fx:legs.f[0],fl:legs.f[1],fa:legs.f[2],nx:legs.n[0],nl:legs.n[1],na:legs.n[2],plie:R.plie+RU.plie},X0,DECK,s,1-Math.min(1,Math.abs(dy)/60));   /* ombres de contact : ses deux pieds pèsent sur le pont */
   {const L=G.feuTr||(G.feuTr=[]);while(L.length&&(!feuB()||G.time-L[0][2]>VFX.boule.queue||L[0][2]>G.time))L.shift();if(feuB())trPose(L,2,[tip[0],tip[1],G.time])}
   ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);
-  const rig=COLOSSE.draw(ctx,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],ham:cb.ham,legs,look:CW.look,eyes:CW.eyes,breath:t,smoke:.8+.6*CW.menace,
+  const rig=GST.dessine(ctx,{lean:p[0],drop:p[1],sx:p[2],dF:p[3],dN:p[4],off:[p[5],p[6]],ham:cb.ham,legs,look:CW.look,eyes:CW.eyes,breath:t,smoke:.8+.6*CW.menace,
     plie:R.plie+RU.plie,tete:R.tete+RU.tete+vt,nn:[R.nn[0]+RU.nn[0]+vn[0],R.nn[1]+RU.nn[1]+vn[1]],fissure:R.fissure,rage:RP.rage,eteint:R.eteint,flash:R.flash,
-    feu:feuB()?(c,x,y)=>drawBouleFeu(c,x,y,toP):null,tip:toP(tip),sag:pz.sag/s,heat:pz.heat,t,warm,jaw,hurt:G.recoil>.3,wound:G.wound,bl:G.bl,
+    feu:feuB()?(c,x,y)=>drawBouleFeu(c,x,y,toP):null,tip:toP(tip),sag:pz.sag/s,heat:pz.heat,t,warm,jaw,hurt:G.recoil>.3,wound:G.wound,bl:G.bl,tb:G.time,poids:CW.poids,
     back:applyM=>{
       /* ailes dans le dos : celles de la phase III (maquette colosse-clocher.js, calques cuits à la première image), attachées au buste */
-      COLOSSE.ailes(ctx,{lean:p[0],drop:p[1],sx:p[2],plie:R.plie+RU.plie},{bat:reduce?0:Math.sin(t*1.8)*.03});
+      GST.ailes(ctx,{lean:p[0],drop:p[1],sx:p[2],plie:R.plie+RU.plie},{bat:reduce?0:Math.sin(t*1.8)*.03});
       /* traînée du marteau (main proche -> tête), dans le repère du monde */
       ctx.save();ctx.scale(1/s,1/s);ctx.translate(-X0,-Y0);
       if(G.swTrail.length>2)LB.fx.trainee(ctx,G.swTrail);   /* traînée de feu qui s'effile */
@@ -381,10 +368,9 @@ function drawBoss(){
     },
     front:rig=>{if(trail){const a=toW(rig.P),h=toW(rig.head);trPose(G.swTrail,4,[a[0],a[1],h[0],h[1],G.time])}}});
   ctx.restore();
-  if(RP.f>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageSol(ctx,reduce?0:t,RP.f);ctx.restore()}
   drawDust();
   drawRpEvents(rig,toW,X0,Y0,s);
-  if(G.mode!=='title')BLES.chute(ctx,G,rig,toW,s,DECK+8,false);
+  if(G.mode!=='title')BLES.chute(ctx,G,rig,toW,s,DECK+20*s,false);
   const mw=toW(rig.mouth);colMouthW=[mw[0]+(G.ix||0),mw[1]];
   if(b.s==='fl_in'||b.s==='fl_out')faceFire(mw[0]-4,mw[1]-2,b.s==='fl_in'?es(clamp01(b.t/Math.min(T.fli,b.fli||T.fli))):1-es(clamp01(b.t/.5)),b.s==='fl_in'?b.t:1);
   /* chaleur au poing lointain pendant l'attaque de la masse */
@@ -399,7 +385,7 @@ function drawBoss(){
 }
 
 function drawPlayer(){
-  const p=G.pl,lift=liftAmt(),up=p.s==='act'||p.s==='cast'||p.s==='ring'||p.s==='final'||p.s==='dash'||p.s==='stab';   /* dash, stab : contre du souffle, lanterne levée, il reste à sa place */
+  const p=G.pl,lift=liftAmt(),up=p.s==='act'||p.s==='cast'||p.s==='ring'||p.s==='dash'||p.s==='stab';   /* dash, stab : contre du souffle, lanterne levée, il reste à sa place */
   let r=up?(p.s==='stab'?1:clamp01(p.t/.08)):0;
   ctx.fillStyle='rgba(0,0,0,.38)';
   ctx.beginPath();ctx.ellipse(p.x,DECK+1,30*(1-lift/400),5,0,0,6.283);ctx.fill();
@@ -421,7 +407,7 @@ function drawPlayer(){
     breath:pose==='idle'&&G.mode!=='intro'&&lift<=0&&p.s!=='grabbed',
     hand:mvn||iw?undefined:hand,staff:mvn||iw?undefined:[sb,st],glow:mvn?undefined:up?1:.25,
     lanternCol:mvn?undefined:LB.watcherLanternCol(p,up),
-    fx:mvn==='halo', /* l'orbe et l'onde de la bague sont dessinées par la phase (drawOrb, drawRing), à leurs vraies cibles */
+    fx:false, /* l'orbe et l'onde de la bague sont dessinées par la phase (drawOrb, drawRing), à leurs vraies cibles */
     inFrame:()=>{
       if(ring){
         ctx.save();ctx.shadowColor='#ff7a2b';ctx.shadowBlur=10;
@@ -523,6 +509,7 @@ function drawFendu(){
     COLFX.flamme(ctx,ox+14+S[0],DECK+S[1],S[2]*(1-q*.4),S[3]*Math.sin(Math.min(1,q*5)*1.57)*(1-q),-5,tm*13+i*2.1)}
 }
 function drawFlame(){
+  GST.poussiere();
   const b=G.boss;
   if(FEN.prev==='fl_out'&&b.s!=='fl_out'&&b.s!=='fl_rec')FEN.f={t0:G.time,gros:true};FEN.prev=b.s;
   let front=null,al=1,wide=1;
@@ -532,30 +519,16 @@ function drawFlame(){
   if(front)flameShape(front,al,wide);
   drawFendu();
 }
-function flameJet(o,front,al,wide){COLFX.jet(ctx,o,front,14+wide*30,reduce?0:G.time,al)}
-/* fureur, annonce d'un jet : une fissure de braise s'ouvre dans la pierre du Colosse et aspire les braises (aplats nets, sans dégradé) */
-function jetCharge(o,k,t){
-  const r=6+22*k;let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  ctx.save();ctx.lineCap='round';ctx.lineJoin='miter';
-  [[9,'#12040e'],[5,'#e9561b'],[1.8,'#ffe08a']].forEach(([w,col],j)=>{sd=11;ctx.strokeStyle=col;ctx.lineWidth=w*(.5+.5*k);ctx.beginPath();
-    for(let i=0;i<5;i++){const an=i*1.2566+rn()*.5,L=r*(1+rn()*.8);ctx.moveTo(o[0],o[1]);ctx.lineTo(o[0]+Math.cos(an+.3)*L*.5,o[1]+Math.sin(an+.3)*L*.5);ctx.lineTo(o[0]+Math.cos(an)*L,o[1]+Math.sin(an)*L)}ctx.stroke()});
-  COLFX.etoile(ctx,o[0],o[1],(8+12*k)*(.85+.15*Math.sin(t*30)),8,t*2,'#ff9a35',.45);
-  COLFX.etoile(ctx,o[0],o[1],(4+7*k)*(.85+.15*Math.sin(t*30+1)),8,-t*2,'#fff6d8',.45);
-  for(let i=0;i<3;i++)COLFX.flamme(ctx,o[0]+(i-1)*9,o[1]+6,5+3*k,(8+26*k)*(.8+.2*Math.sin(t*16+i*2)),(i-1)*6,t*14+i);
-  if(!reduce)for(let i=0;i<12;i++){const an=i*2.4,ph=(t*1.8+i*.137)%1,d=(1-ph)*(70+30*k)+8,x=o[0]+Math.cos(an)*d,y=o[1]+Math.sin(an)*d*.8,s=2+3*ph;
-    COLFX.poly(ctx,[[x,y-s],[x+s*.7,y],[x,y+s],[x-s*.7,y]],i%3?'#ff9a35':'#ffe08a')}
-  ctx.restore();
-}
 function drawJets(){
   const b=G.boss,F=G.fy,t=reduce?0:G.time;
   if(G.jf&&G.jf!==FEN.jf&&F&&F.ok[F.i-1])FEN.f={t0:G.time,gros:false};FEN.jf=G.jf;
-  if(F&&b.s==='fy_t')jetCharge(JET_O[F.i%4],clamp01(b.t/T.fyt),t);
-  if(F&&b.s==='fy_j'&&b.t<VFX.ferme.jet){const k=1-b.t/VFX.ferme.jet;ctx.save();ctx.globalAlpha=k;jetCharge(JET_O[F.i%4],k,t);ctx.restore()}   /* la fissure se referme */
+  if(F&&b.s==='fy_t')GST.charge(JET_O[F.i%4],clamp01(b.t/T.fyt),t);
+  if(F&&b.s==='fy_j'&&b.t<VFX.ferme.jet){const k=1-b.t/VFX.ferme.jet;ctx.save();ctx.globalAlpha=k;GST.charge(JET_O[F.i%4],k,t);ctx.restore()}   /* sa bouche se referme */
   if(F&&b.s==='fy_j'){
     const q=clamp01(b.t/.3),o=JET_O[F.i%4];
-    flameJet(o,lerp2(o,BAR,es(q)),1,.3+.7*q);
+    GST.jet(o,lerp2(o,BAR,es(q)),1,.3+.7*q,t);
   }
-  if(G.jf)flameJet(G.jf.o,BAR,G.jf.t/.22,1);
+  if(G.jf)GST.jet(G.jf.o,BAR,G.jf.t/.22,1,t);
   if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu();
 }
 /* météore de la fureur : la nuit se fend d'une faille de braise, puis un bloc de la pierre du Colosse, veiné de feu, tombe en traînant des flammes découpées */
@@ -616,9 +589,8 @@ function drawRing(){
     if(!reduce){COLFX.eclats(ctx,xe,DECK-2,t-.55,26,['#ffe58a','#654055','#ff9a35','#2c1534'],360,17,DECK+2,800*.38);COLFX.eclats(ctx,x0,DECK-2,t,12,['#ffe58a','#654055'],220,19,DECK+2,800*.38)}}
 }
 const HOLE_X=BX-170; /* le trou s'ouvre devant le Colosse, là où frappe le marteau */
-function finRecoil(t){return t<1.1?0:t<1.35?55*eo((t-1.1)/.25):55-25*es(clamp01((t-1.35)/.6))}
 /* Brèche de fin de phase I : fissures, blocs de tablier qui basculent, bords de maçonnerie éclairés par dessous, colonne de lumière de la Fonderie.
-   Formes fixes (tirées une fois), aucune ombre portée ni filtre ; les durées restent celles de b.t (impact à 2.0, ouverture en .22 s). */
+   Formes fixes (tirées une fois), aucune ombre portée ni filtre ; ouverture en .22 s après le coup (29-p1-fin.js). */
 const BREACH=(()=>{
   const HW=125;
   const rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -690,23 +662,8 @@ const BREACH=(()=>{
     ctx.restore();
   }
   const EO=['#ff9a35','#ffe08a'],EL=['#d4501f','#ff9a35','#ffe08a'];
-  return{draw};
+  return{draw,BG,BD,ptG,morceau};
 })();
-function drawHole(){
-  const b=G.boss;if(b.s!=='fin'||b.t<2.0)return;
-  BREACH.draw(b.t-2.0);
-}
-function drawCracks(){
-  /* coup final de la phase I : le rayon de la lanterne file jusqu'au torse du Colosse et y explose (aplats : faisceau, étoiles, éclats) */
-  const p=G.pl;if(p.s!=='final'||p.t<.5)return;
-  const C=[BX-40+finRecoil(p.t),DECK-200],L=WL||[p.x+48,DECK-166-liftAmt()];
-  if(p.t>=1.1&&p.t<2.0){const u=p.t-1.1,a=1-clamp01(u/.4);
-    if(a>0){ctx.save();ctx.globalAlpha=a;COLFX.etoile(ctx,C[0],C[1],120*a,12,p.t*3,'#ffe58a',.4);COLFX.etoile(ctx,C[0],C[1],60*a,12,-p.t*2,'#fffbea',.4);ctx.restore()}
-    if(!reduce)COLFX.eclats(ctx,C[0],C[1],u,40,['#ffe58a','#6a3a50','#ff9a35','#2c1534','#fffbea'],380,41,DECK+4)}
-  if(p.t>1.5)return;
-  const u=es(clamp01((p.t-.5)/.6)),P=lerp2(L,C,u),w=5+25*u;
-  FXN.rayon(ctx,L,P,p.t<1.1?.4:.62+.379*clamp01((p.t-1.1)/.4),w*1.15);
-}
 /* orbe de lumière : étoile à six branches, octogone d'or et facettes claires (aplats nets) */
 function orbeFlat(x,y,r,rot){
   COLFX.etoile(ctx,x,y,r*1.75,6,rot,'rgba(255,214,110,.55)',.55);
@@ -734,6 +691,7 @@ function drawOrb(){
 function render(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
+  if(G.boss.s==='fin'){PONT.render(ctx,G.boss.t,RUN.on?LB.scene.chute():0);return}   /* sa défaite : 29-p1-fin.js */
   if(G.mode==='title'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return}   /* avant le combat (carte de phase) : fond noir */
   ctx.save();
   if(G.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);
@@ -743,14 +701,13 @@ function render(){
   drawEmbers(0,70,1);
   ctx.drawImage(pBridge(),0,0,W,H);
   BRD.lum(reduce?0:G.time,ctx,G.ix||0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);drawSombre();fxNuit(G.flash);
-  drawHole();ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawCracks();drawPlayer();drawFlame();drawJets();drawRock();drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
+  ctx.save();ctx.translate(G.ix||0,0);drawBoss();ctx.restore();drawPlayer();drawFlame();drawJets();drawRock();drawRing();drawBarrier();drawOrb();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
   ctx.restore();
   ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(G.hurt);   /* l'éclair d'impact est la nuit qui se referme (fxNuit, sous les personnages) */
   if(G.mode==='intro'&&G.it<.7){ctx.fillStyle='rgba(0,0,0,'+(1-G.it/.7)+')';ctx.fillRect(0,0,W,H)}   /* entrée en jeu : la scène sort du noir */
-  if(G.p2&&G.pl.s==='final'){const fa=clamp01((G.pl.t-2.9)/.8);if(fa>0){ctx.fillStyle='rgba(0,0,0,'+fa+')';ctx.fillRect(0,0,W,H)}}
   if(G.mode==='intro')planEntree(ctx,COL_V.entree,G.it,COL_V.entree.cri,CARD1.eye);
 }
 /* scène d'entrée des trois phases : cadrage, bandes, nom du boss (LB.scene) */

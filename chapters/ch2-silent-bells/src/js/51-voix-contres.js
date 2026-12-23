@@ -1,103 +1,130 @@
-/* ================= La Voix (phase I) : dessin des contres =================
-   Fenêtres, instant d'impact (KH, CNT2, cnt2k) et réglages (FRZ) : 50-counters.js. Ambre seul (le violet est aux attaques), aucun voile plein écran.
-   Une loi commune : la lumière part toujours de la lanterne ou de ce que le joueur vient d'esquiver, voyage en ruban continu, frappe le miroir là où il est vraiment. */
-const VC=(()=>{const TAU=Math.PI*2,{ez,H}=VO,sin=Math.sin,cos=Math.cos;
-const face=()=>{const v=voVu(0,'vis');if(v)return v;const p=voicePos(0);return{x:p.x,y:p.y-84}};
-const plein=f=>{ctx.save();ctx.globalCompositeOperation='source-over';f();ctx.restore()};
-/* perle d'ambre : goutte de lumière à trois tons, étirée dans son élan */
-const perle=(x,y,r,al,an,et)=>{if(al<=0||r<=0)return;glowC(x,y,r*2.5,'255,176,50',.5*al);ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(an||0);const e=1+(et||0);ctx.scale(e,1/Math.sqrt(e));
-  for(const[k,c,o]of[[1.1,'#c2621a',0],[1,'#ffae34',0],[.76,'#ffd878',-.06],[.46,'#fffbec',-.18]]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(-r*o,-r*o,r*k,0,TAU);ctx.fill()}ctx.restore()};
-/* étoile d'impact : pointes pleines inégales, qui jaillissent puis se vident par la base */
-const etoile=(x,y,t,n,len,w,al,sd)=>{if(t<=0||t>=1)return;const e=1-(1-t)**5,q=ez((t-.10)/.90);ctx.save();ctx.translate(x,y);
-  for(const[kw,kl,c,o]of[[1.7,1,'#c2601a',.55],[1.1,.96,'#ffb23c',.95],[.5,.86,'#fff4cf',1]]){ctx.globalAlpha=al*o*(1-q*q);ctx.fillStyle=c;ctx.beginPath();
-    for(let i=0;i<n;i++){const a=i/n*TAU+(sd||.2)+(H(i,3+n)-.5)*.5,L=len*(i%2?.5:1)*(.6+.75*H(i,4+n))*e*kl,b=len*.06+L*q*.92,W=w*kw*(1-q*.6)*(i%2?.7:1),c0=cos(a),s0=sin(a),m=b+(L-b)*.28;ctx.moveTo(c0*b,s0*b);ctx.lineTo(c0*m-s0*W,s0*m+c0*W);ctx.lineTo(c0*L,s0*L);ctx.lineTo(c0*m+s0*W,s0*m-c0*W);ctx.closePath()}ctx.fill()}
-  ctx.restore()};
-/* onde pleine : anneau qui s'amincit en courant */
-const onde=(x,y,r,e,al,fl)=>{if(al<=0||r<=0||e<=.2)return;ctx.save();ctx.globalAlpha*=al;ctx.lineWidth=e*2;ctx.strokeStyle='#d9781e';ctx.beginPath();ctx.ellipse(x,y,r,r*(fl||1),0,0,TAU);ctx.stroke();ctx.lineWidth=e;ctx.strokeStyle='#ffe6a4';ctx.beginPath();ctx.ellipse(x,y,r*1.01,r*(fl||1)*1.01,0,0,TAU);ctx.stroke();ctx.restore()};
-/* éclats projetés : dorés, avec leur traînée, soumis à la pesanteur */
-const gerbe=(x,y,t,n,len,al,sd,vi)=>{if(t<=0||t>=1)return;for(let i=0;i<n;i++){const a=H(i,sd)*TAU,d=len*(.45+.55*H(i,sd+1)),f=v=>{const e=1-(1-v)**2.4;return[x+cos(a)*d*e,y+sin(a)*d*.8*e+len*.75*v*v]},px=v=>f(t*(.55+.45*v))[0],py=v=>f(t*(.55+.45*v))[1],p=f(t);
-    ctx.save();ctx.globalAlpha*=al*(1-t*t);VS.rub(px,py,0,1,1-t,VS.TON.orfin,.8);VS.lame(p[0],p[1],(6+5*H(i,sd+2))*(1-t*.5),a+t*7,t*16+i,1,vi&&i%3===0?null:VS.lameOr());ctx.restore()}};
-/* souffle : le choc chasse l'air en quelques arcs effilés, jamais un cercle fermé */
-const souffle=(x,y,t,R,e,al,sd)=>{if(t<=0||t>=1)return;const f=1-(1-t)**3;for(let i=0;i<6;i++){const a=i/6*TAU+H(i,sd)*.9,r=R*f*(.7+.45*H(i,sd+1)),w=.24+.30*H(i,sd+2),E=e*(1-t)*(.6+.7*H(i,sd+3));if(r<3||E<.3)continue;ctx.save();ctx.globalAlpha*=al*(1-t*t);ctx.translate(x,y);ctx.rotate(a);
-  for(const[k,c]of[[2,'#c2621a'],[1.25,'#ffb23c'],[.5,'#fff4cf']]){ctx.fillStyle=c;const b=E*k,A=[cos(w)*r,sin(w)*r];ctx.beginPath();ctx.moveTo(A[0],-A[1]);ctx.quadraticCurveTo(r*(2-cos(w))+b,0,A[0],A[1]);ctx.quadraticCurveTo(r*(2-cos(w))-b,0,A[0],-A[1]);ctx.fill()}ctx.restore()}};
-/* l'impact commun : g de 0 (KH) à 1 (CNT2.to) */
-const impact=(V,g,f)=>{if(g<0||g>=1)return;f=f||1;glowC(V.x,V.y,90*f*(1-g*.4),'255,206,120',.75*(1-g));souffle(V.x,V.y,Math.min(.999,g*1.1+.04),118*f,8*f,1,41);etoile(V.x,V.y,Math.min(.999,g*1.15+.05),11,135*f,9*f,1,.35);gerbe(V.x,V.y,Math.min(.999,g+.05),14,130*f,1,21,true)};
-return{face,plein,perle,etoile,souffle,onde,gerbe,impact}})();
-function counterImpact(V,e){const g=(e*CNT2.reach-1)/2;if(g<0||g>=1)return;if(!S.cnt.fx1){S.cnt.fx1=1;burst(V.x,V.y,16,'#fff3c4',6,.5)}VC.plein(()=>VC.impact(VC.face(),g))}
+/* ---------- la Voix Creuse : les contres (planche docs/planches/c2-voix-contres.html, décision docs/decisions/2026-12-23-voix-animations.md) ----------
+   Fenêtres, instant d'impact et réglages (R_CNT, FRZ) : 12-update.js et 50-counters.js. La ronde qui finit ses rages : 51-voix-ronde.js. */
+/* Contres de la Voix Creuse. Une seule loi : son propre sort lui revient, passé à la lumière de la lanterne. Instants du jeu : départ c.t, impact c.t+hitAt (table R_CNT). */
+/* cri : les trois coups de la cloche (s depuis le départ du contre) */
+const CRI_COUPS=[.45,.60,.76];
+const RV=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
+  /* le miroir de son visage, là où il vient d'être dessiné */
+  const face=()=>{const v=voVu(0,'vis');if(v)return v;const p=voicePos(0);return{x:p.x,y:p.y-84}},lampe=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40}),bez=(a,m,b,q)=>[(1-q)*(1-q)*a[0]+2*(1-q)*q*m[0]+q*q*b[0],(1-q)*(1-q)*a[1]+2*(1-q)*q*m[1]+q*q*b[1]];
+  /* le miroir cède : la lumière sort par les fêlures, des morceaux de verre partent dans le sens du coup */
+  const miroir=(V,v,f,dir,sd)=>{if(v<0)return;f=f||1;glowC(V.x,V.y,62*f,'255,196,104',.85*(1-c1(v,.04,.5)));
+    for(let i=0;i<4;i++)CK.fente(V.x+[-7,9,2,-3][i],V.y+[-9,-3,11,4][i],[-2.2,-.5,1.3,2.9][i]+dir*.4+(H(i,sd)-.5)*.5,[30,24,33,20][i]*Math.min(1.1,f),2.5*(1-c1(v,.2,.62)),v/.07,1,sd+i,i%2);
+    CK.chasse(V.x,V.y,v,{dir:dir,ev:1.05,R:120*f,n:5,e:9*f,sd:sd,d:.26});
+    CK.bris(V.x,V.y,v,{n:Math.round(13*f),dir:dir-.5,ev:2.3,v:330*f,r:6.2,pal:'verre',pal2:'or',eau:1,sd:sd+3,lx:46,ly:58,trait:1})};
+  /* ---- salve : les orbes parées changent de maître. Même verre, même œil, mais ambre ; elles tournent autour du Veilleur puis repartent l'une derrière l'autre ---- */
+  const OB={rx:98,ry:27,cy:-6,serre:.46,ecart:.10,prof:.34};/* orbite vue un peu d'en haut : derrière lui, l'orbe est plus petite et plus sombre ; devant, plus grande */
+  const orbites=(q,N,t,serre)=>{const a=-.1-(t-q.t)*2.5-serre*serre*5.5,f=1-.72*serre,n=VO.ez((t-q.t)/.3),h=hitPt(),L=lampe(),cx=lp(HX+14,L.x-10,serre),cy=lp(HY+OB.cy+(q.i%2?-9:7),L.y-2,serre),z=sin(a);return[lp(h.x,cx+cos(a)*OB.rx*f,n),lp(h.y,cy+z*OB.ry*f,n)-sin(Math.PI*n)*8,z]};
+  /* une orbe et son sillage, seulement la part qui est du bon côté du Veilleur */
+  const tourne=(q,P,r,dos,al,l,k)=>{const p=P(gt),b=P(gt-.03),z=p[2];let v0=0;for(let j=1;j<=8;j++)if((P(gt-l*j/8)[2]<0)!==(z<0)){v0=1-(j-1)/8;break}if((z<0)!==!!dos)return;const s=1+OB.prof*z;ctx.save();ctx.globalAlpha*=al;if(v0<.95)VS.rub(v=>P(Math.max(q.t,gt-(1-v)*l))[0],v=>P(Math.max(q.t,gt-(1-v)*l))[1],v0,1,.8*s,VS.TON.ambre,k);
+    bille(p[0],p[1],r*s,0,(p[0]-b[0])/9,(p[1]-b[1])/9);if(z<0){ctx.fillStyle='rgba(24,12,30,'+(.55*Math.min(1,-z*1.6))+')';ctx.beginPath();ctx.arc(p[0],p[1],r*s*1.02,0,TAU);ctx.fill()}ctx.restore();CK.flaque(p[0],26*s,.35*al,GY+5+z*16)};
+  const bille=(x,y,r,an,vx,vy,al)=>VS.orbe(x,y,r,'ambre',{vx,vy,op:.9,an,al});
+  function perles(dos){const L=S.frz;if(!L||!L.length||L[0].kd!=='p'||S.mode!=='play')return false;if(S.cnt){const M=dos&&CK.cours();if(M&&M.k===2&&M.sp==='volley')amasse(M,gt-M.t,true);return false}const off=S.frzOff==null?1:c1(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return true;
+    for(const q of L)tourne(q,t=>orbites(q,L.length,t,0),13,dos,off*c1(gt,q.t,q.t+.08),.22,.8);return true}
+  const amasse=(M,e,dos)=>{const L=M.frz,N=L.length,kl=M.h*OB.serre;for(const q of L)if(e<kl+q.i*OB.ecart*.75){const s=sm(c1(e,0,kl));tourne(q,t=>orbites(q,N,t,sm(c1(t-M.t,0,kl))),13+2*s,dos,1,.15,1)}};
+  function salve(M,e,v){amasse(M,e,false);const L=M.frz.length?M.frz:[{i:0,t:M.t}],N=L.length,V=face(),kl=M.h*OB.serre;
+    for(const q of L){const ta=M.h+q.i*OB.ecart,dep=kl+q.i*OB.ecart*.75,w=c1(e,dep,ta);
+      if(e<dep)continue;
+      const A=orbites(q,N,M.t+Math.min(dep,kl),1),C=q.i===0?[V.x,V.y]:q.i%2?[V.x-6,V.y+58]:[V.x+4,V.y+104],mi=[lp(A[0],C[0],.45),lp(A[1],C[1],.45)-(q.i%2?-46:64)];
+      if(w<1){const u=w*w*(1.6-.6*w),p=bez(A,mi,C,u),b=bez(A,mi,C,Math.max(0,u-.03)),d=Math.hypot(p[0]-b[0],p[1]-b[1])||1,ux=(p[0]-b[0])/d,uy=(p[1]-b[1])/d;VS.rub(z=>bez(A,mi,C,z)[0],z=>bez(A,mi,C,z)[1],Math.max(0,u-.5),u,1,VS.TON.ambre,1.9);bille(p[0],p[1],15+3*u,Math.atan2(uy,ux),ux,uy);CK.flaque(p[0],70*(.5+u*.5),.5)}
+      else{const z=e-ta;if(q.i===0)miroir(V,z,1,.15,21);else{glowC(C[0],C[1],70,'255,190,96',.7*(1-c1(z,.03,.35)));CK.chasse(C[0],C[1],z,{dir:q.i%2?.35:.1,ev:.9,R:96,n:6,e:8,sd:31+q.i})}if(z<.5)VS.eclatOrbe(C[0],C[1],17,Math.max(.001,z/.5),.8,.1,'ambre',false,q.i+.6)}}}
+  /* ---- pluie : ses éclats, bus par la lanterne, se recollent en une seule lance de miroir ---- */
+  const LA=[[-1,0,-.62,-.62,-.52,0],[-1,0,-.62,.5,-.52,0],[-.62,-.62,-.08,-.92,-.52,0],[-.62,.5,-.12,.8,-.52,0],[-.08,-.92,-.52,0,.02,.04],[-.12,.8,-.52,0,.02,.04],[-.08,-.92,.5,-.6,.02,.04],[-.12,.8,.46,.56,.02,.04],[.5,-.6,.02,.04,.56,0],[.46,.56,.02,.04,.56,0],[.5,-.6,.56,0,1.25,0],[.46,.56,.56,0,1.25,0]];
+  const lance=(x,y,a,s,ass,al,lu)=>{ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);const K=[92*s,19*s];
+    LA.forEach((t,i)=>{const g=vif(c1(ass,i*.05,i*.05+.42));if(g<=0)return;const o=(1-g),mx=(t[0]+t[2]+t[4])/3,my=(t[1]+t[3]+t[5])/3;ctx.save();ctx.translate(mx*K[0]+cos(i*2.4+gt*5)*70*o,my*K[1]+sin(i*2.4+gt*5)*54*o);ctx.rotate(o*(i%2?5:-5));const p=k=>[(t[k*2]-mx)*K[0],(t[k*2+1]-my)*K[1]],T=[p(0),p(1),p(2)];ctx.globalAlpha*=c1(g,0,.25);
+      poly(T,['#c9f7ea','#3f8a96','#8a72d6','#2c6c7c','#f0fff9','#5a48a8','#9fe2d8','#4aa0a6','#e2fff5','#6b56bd','#bff2e6','#3f8a96'][i]);poly([T[0],T[1],[lp(T[0][0],T[2][0],.45),lp(T[0][1],T[2][1],.45)]],i%2?'rgba(255,255,255,.55)':'rgba(255,206,122,.65)');ctx.restore()});
+    /* la soudure : un filet d'ambre dans les joints */
+    if(ass>.55){ctx.globalAlpha*=c1(ass,.55,.9)*(lu==null?1:lu);for(const[A,B,w]of[[[-1,0],[.02,.04],1.6],[[.02,.04],[1.25,0],1.6],[[-.52,0],[-.08,-.92],1],[[.02,.04],[.5,-.6],1],[[-.52,0],[-.12,.8],1],[[.02,.04],[.46,.56],1]]){const a_=[A[0]*K[0],A[1]*K[1]],b_=[B[0]*K[0],B[1]*K[1]],d=Math.atan2(b_[1]-a_[1],b_[0]-a_[0]),n=[-sin(d)*w,cos(d)*w];poly([[a_[0]+n[0]*.5,a_[1]+n[1]*.5],[(a_[0]+b_[0])/2+n[0],(a_[1]+b_[1])/2+n[1]],b_,[(a_[0]+b_[0])/2-n[0],(a_[1]+b_[1])/2-n[1]],[a_[0]-n[0]*.5,a_[1]-n[1]*.5]],'#ffc45c')}}
+    ctx.restore()};
+  function pluie(M,e,v){const V=face(),L=lampe();M.lp=M.lp&&e>.02?M.lp:L;const D=M.h*.62,ang=(x,y)=>Math.atan2(V.y-y,V.x-x);
+    if(e<D){const a=c1(e,0,D),x=L.x-52+10*a,y=L.y-34-16*sm(a),an=ang(x,y)-.5*(1-sm(a))-.06*sm(c1(a,.7,1));M.dep=[x-16*sm(c1(a,.7,1)),y,an];lance(M.dep[0],M.dep[1],an,1,a*1.25,1);glowC(x,y,70*a,'255,196,110',.45*a);CK.flaque(x+20,70*a,.45*a)}
+    else if(v<0){const w=c1(e,D,M.h),u=w*w*(1.5-.5*w),A=M.dep||[L.x,L.y,0],m=[lp(A[0],V.x,.5),lp(A[1],V.y,.5)-26],B=[V.x-88,V.y+28],p=bez(A,m,B,u),b=bez(A,m,B,Math.max(0,u-.02)),a=w<.04?A[2]:Math.atan2(p[1]-b[1],p[0]-b[0]);for(const s of[-1,1])VS.rub(z=>bez(A,m,B,z)[0]-70*cos(a),z=>bez(A,m,B,z)[1]-70*sin(a)+s*7*(1-z),Math.max(0,u-.55),u,1,VS.TON.or,.8);lance(p[0],p[1],a,1+.12*w,2,1);CK.flaque(p[0],90,.5)}
+    else{/* plantée, elle vibre, la lumière passe dans le miroir, puis elle éclate */const X=[V.x-78,V.y+26],R=.24;if(v<R){const q=sin(v*95)*.06*(1-v/R);glowC(V.x,V.y,60+60*v/R,'255,200,110',.5+.4*v/R);for(let i=0;i<4;i++)CK.fente(V.x-6+i*4,V.y+8-i*5,[-2.5,-.9,.5,1.9][i],[26,34,30,28][i],2.6,v/.12,1,61+i,i%2);ctx.save();ctx.translate(X[0],X[1]);ctx.rotate(.28+q);ctx.beginPath();ctx.moveTo(-140,-60);ctx.lineTo(70,-60);ctx.lineTo(62,-7);ctx.lineTo(74,-2);ctx.lineTo(61,5);ctx.lineTo(68,60);ctx.lineTo(-140,60);ctx.closePath();ctx.clip();ctx.rotate(-.28-q);ctx.translate(-X[0],-X[1]);lance(X[0],X[1],.28+q,1.12,2,1);ctx.restore();for(let i=0;i<2;i++)CK.fente(X[0]+64,X[1]+18,[-.5,1.0][i],[34,28][i],1.8,v/.08,1,80+i)}
+      if(v<.3)CK.chasse(V.x+8,V.y,v,{dir:-.05,ev:.75,R:130,n:7,e:10,sd:44,d:.28});
+      if(v>=R){const z=v-R;miroir(V,z,.9,-.25,24);CK.bris(X[0],X[1],z,{n:17,dir:-2.3,ev:2.8,v:300,r:8,long:1,pal:'verre',pal2:'violet',eau:1,sd:71,lx:120,ly:26,trait:1})}}}
+  /* ---- plainte : sa vague de larmes fait demi-tour. Violette au départ, l'ambre y monte ; elle se cabre et l'engloutit ---- */
+  const vague=(x,h,am,al,t)=>{ctx.save();ctx.translate(x,0);ctx.scale(-1,1);if(am<1)lameOn(ctx,GY,0,h,al,t,'violet');if(am>0)lameOn(ctx,GY,0,h,al*am,t,'amber');ctx.restore()};
+  function plainte(M,e,v){const V=face(),X0=HX+92,X1=V.x-34;
+    if(v<0){const u=c1(e,0,M.h),mo=sm(c1(u,0,.42)),co=c1(u,.26,1),x=lp(X0,X1,co*co*(1.45-.45*co)),h=lp(26,96,mo)+82*sm(c1(co,.35,1));
+      for(let i=0;i<5;i++){const s=c1(u,i*.04,.36+i*.04);if(s>0&&s<1){const A=[HX+260-i*34,GY+3],B=[X0,GY-18];VS.rub(z=>lp(A[0],B[0],z),z=>A[1]-sin(Math.PI*z)*(12+i*6)-z*16,Math.max(0,s-.4),s,1-s*.4,VS.TON.vio,1.4)}}
+      CK.flaque(x+20,120*mo,.6*mo);glowC(x+h*.2,GY-h*.5,h*.9,'255,180,80',.35*mo);vague(x,h,sm(c1(u,.12,.6)),c1(u,.02,.2),gt)}
+    else{const w=c1(v,0,.5);if(w<1)vague(lp(X1,X1+92,vif(w)),178*(1-w*w),1,1-c1(w,.35,1),gt);
+      CK.flots(V.x+4,v,{h:236,e:74,d:.86,g:26,sd:3});glowC(V.x,GY-60,120,'255,190,96',.3*(1-c1(v,.05,.55)));
+      for(let i=0;i<14;i++){const a=.12+H(i,81)*.4,u=c1(v,a,a+.5);if(u>0&&u<1)VS.larme(V.x-80+H(i,82)*170,lp(V.y-20+60*H(i,83),GY,u*u),3.6*(1-u*.3),u,1-c1(u,.85,1))}
+      CK.flaque(V.x,150,.8*(1-c1(v,.3,1)))}}
+  /* ---- échos : elle s'est faite trois, il se fait trois. Les reflets du Veilleur sortent de l'eau, courent, sautent et frappent chacun le sien ---- */
+  const om=(id,pose,o)=>VO.cuit('vlr_'+id,260,260,x=>{x.save();x.translate(120,226);LB.drawWatcher(x,0,0,pose,.4,Object.assign({anim:false,breath:false},o));x.restore();x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,60,0,236);g.addColorStop(0,'rgba(255,222,136,.62)');g.addColorStop(1,'rgba(206,98,20,.80)');x.fillStyle=g;x.fillRect(0,0,260,260)});
+  const pas=[()=>om('arme','raise',{staffA:-2.35,lean:0}),()=>om('court','raise',{staffA:-1.0}),()=>om('frappe','counter',{k:1})];
+  const reflet=(i,x,y,s,a,al,sy)=>{if(al<=0)return;ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);ctx.scale(s,s*(sy||1));ctx.drawImage(pas[i](),-120,-226,260,260);ctx.restore()};
+  const AS=[{X0:84,dx:-64,dy:78,s:1,f:1,ta:0,t0:0},{X0:150,dx:88,dy:150,s:.84,f:-1,ta:-.24,t0:0},{X0:18,dx:-74,dy:196,s:.84,f:1,ta:-.12,t0:.07}];
+  function assaut(M,e,v,j){/* 0 : le dernier, au miroir ; 1 la prend par derrière, 2 au corps */const Z=AS[j],V=face(),ta=M.h+Z.ta,s=Z.s,X0=HX+Z.X0,z=e-ta,TX=(j?735:V.x)+Z.dx,TY=(j?150:V.y)+Z.dy;
+    if(z<0){const u=c1(e,Z.t0,ta),R=.27;
+      if(u<R){const q=c1(u,0,R);CK.flaque(X0,64*s*vif(c1(q,0,.6)),.9);if(q>0)reflet(0,X0,GY+5,s,0,.95*c1(q,0,.2),-cos(Math.PI*sm(q))||.01);for(let k=0;k<3;k++)CK.eclab(X0+(k-1)*34*s,GY+5,c1(q,.1+k*.12,.9),(24-6*Math.abs(k-1))*s,CK.PAL.or)}
+      else{const w=(u-R)/(1-R),sa=.58,Xs=j===1?TX+110:TX-96,B=t=>{const r=c1(t,0,sa),k=c1(t,sa-.06,1);return[lp(lp(X0,Xs,r*r*(1.35-.35*r)),TX,sm(k)),GY+5-Math.abs(sin(r*Math.PI*3))*9*(1-k)-(GY+5-TY)*sin(k*Math.PI/2)-18*sin(Math.PI*k)]},p=B(w),jp=c1(w,sa-.06,1),dir=j===1&&w>sa?-1:1,an=dir*(w<sa?.20*c1(w,0,.1):lp(.20,-.30,sm(c1(jp,0,.7)))+.45*c1(jp,.8,1)),pose=w<sa?1:jp<.82?0:2;
+        const dess=(b,a,al)=>{ctx.save();ctx.translate(b[0],b[1]);ctx.scale(dir,1);ctx.translate(-b[0],-b[1]);reflet(pose,b[0],b[1],s,a*dir,al);ctx.restore()};
+        for(let k=3;k;k--)dess(B(Math.max(0,w-k*.035)),an,.26/k);const tr=(1-c1(w,sa-.1,sa+.08))*c1(w,.05,.2);if(tr>0)for(const hh of[-104,-60])VS.rub(t=>B(Math.max(0,w-(1-t)*.2))[0]-14*s,t=>B(Math.max(0,w-(1-t)*.2))[1]+hh*s,0,1,.9*tr,VS.TON.or,1.2*s);
+        dess(p,an,1);if(w<sa){CK.flaque(p[0],62*s,.6);const k=w/sa*3%1;if(k<.6)CK.eclab(p[0]-14*s,GY+5,k/.6,20*s,CK.PAL.or)}}}
+    else{const f=1-(j?c1(z,.10,.27):c1(z,.16,.42)),x=TX+Z.f*20*vif(c1(z,0,.2)),y=TY-14*vif(c1(z,0,.2));ctx.save();ctx.translate(x,y);ctx.scale(Z.f,1);if(f>0)reflet(2,0,0,s,.12-.30*vif(c1(z,0,.12)),f);
+      /* le revers du bâton : une seule grande lame */
+      if(z<.32){const w=z/.32;ctx.save();ctx.translate(6*s,-58*s);ctx.rotate(lp(.35,-.55,vif(w)));ctx.globalAlpha*=1-w*w;const r=118*s*(1+.22*vif(w)),ep=(13*(1-w)+1)*s,tr=vif(c1(w,0,.3));for(const[dr,al]of[[.86,.35],[.93,.6]]){ctx.save();ctx.globalAlpha*=al*tr;ctx.rotate(.16*(1-dr)*7);VS.croissant(r*dr,ep*.8,r*.5*dr,'#e8922c');ctx.restore()}VS.croissant(r*1.02,ep*1.6,r*.5,'#c8691c');VS.croissant(r,ep,r*.5,'#ffc052');VS.croissant(r*.92,ep*.4,r*.5+ep*.3,'#fff6d8');ctx.restore()}ctx.restore();
+      if(f<1)for(let i=0;i<9;i++){const u=c1(z,.16+i*.02,.75);if(u>0&&u<1)VS.larme(x-30*s+H(i,91+j)*70*s,lp(y-120*s*H(i,92),GY,u*u),3.4*s,u,1-c1(u,.8,1))}
+      if(j){const X=x+Z.f*66,Y=y-64;glowC(X,Y,62,'255,196,104',.6*(1-c1(z,.04,.3)));CK.chasse(X,Y,z,{dir:Z.f>0?-.3:Math.PI+.3,ev:.8,R:88,n:4,e:8,sd:50+j,d:.24});CK.bris(X,Y,z,{n:9,dir:Z.f>0?-1:-2.1,ev:2,v:260,r:6,long:1,pal:'violet',pal2:'verre',eau:1,sd:100+j*9,lx:30,ly:60,trait:1})}
+      else miroir(V,z,1.25,-.75,25)}}
+  const echo=(M,e,v)=>{for(const j of[2,1,0])assaut(M,e,v,j)};
+  /* ---- cri : une cloche de lumière se referme sur le Veilleur ; le cri l'a fait sonner, elle le lui rend, plus fort ---- */
+  const CL=[[0,-1],[.17,-1.01],[.30,-.95],[.40,-.80],[.47,-.56],[.55,-.30],[.70,-.11],[.90,-.02],[.94,.05]];
+  const cote=(s,k)=>{for(let i=1;i<CL.length-1;i++){const a=CL[i],b=CL[i+1];ctx.quadraticCurveTo(a[0]*s*k,a[1]*k,(a[0]+b[0])/2*s*k,(a[1]+b[1])/2*k)}const l=CL[CL.length-1];ctx.lineTo(l[0]*s*k,l[1]*k)};
+  const robe=(h,l)=>{ctx.beginPath();ctx.moveTo(0,-h);const q=(s,L)=>L.forEach(a=>ctx.quadraticCurveTo(a[0]*s*l,a[1]*h,a[2]*s*l,a[3]*h));q(1,[[.22,-1.02,.34,-.92],[.46,-.80,.50,-.52],[.56,-.22,.86,-.07],[1,0,1,.05]]);ctx.lineTo(-l,.05*h);q(-1,[[1,0,.86,-.07],[.56,-.22,.50,-.52],[.46,-.80,.34,-.92],[.22,-1.02,0,-1]]);ctx.closePath()};
+  function cloche(x,y,h,al,rot,vib){if(al<=0||h<6)return;const l=h*.62;ctx.save();ctx.translate(x,y-h);ctx.rotate(rot);ctx.translate(0,h);ctx.globalAlpha*=al;
+    /* la paroi : on voit le Veilleur au travers */
+    ctx.save();robe(h,l);ctx.clip();ctx.fillStyle='rgba(255,170,64,.20)';ctx.fillRect(-l*1.1,-h*1.1,l*2.2,h*1.2);for(const[Y,c]of[[-.84,'rgba(196,96,24,.72)'],[-.90,'rgba(255,190,84,.85)'],[-.965,'rgba(255,240,196,.9)']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-l,Y*h);ctx.quadraticCurveTo(0,(Y+.09)*h,l,Y*h);ctx.lineTo(l,-h*1.1);ctx.lineTo(-l,-h*1.1);ctx.fill()}
+    const pan=(a,b,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(a*.30*l,-h);ctx.bezierCurveTo(a*.52*l,-h*.7,a*.5*l,-h*.35,a*l,h*.06);ctx.lineTo(b*l,h*.06);ctx.bezierCurveTo(b*.5*l,-h*.35,b*.52*l,-h*.7,b*.30*l,-h);ctx.closePath();ctx.fill()};
+    pan(-1.02,-.66,'rgba(255,232,170,.42)');pan(-.5,-.36,'rgba(255,240,200,.30)');pan(.55,1.02,'rgba(150,64,16,.40)');pan(.30,.42,'rgba(255,205,120,.22)');
+    for(const[Y,e,c]of[[-.80,.030,'rgba(255,214,130,.75)'],[-.75,.012,'rgba(140,58,14,.6)'],[-.30,.018,'rgba(255,214,130,.6)'],[-.13,.035,'rgba(255,226,150,.8)'],[-.09,.014,'rgba(140,58,14,.6)']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-l*1.1,Y*h);ctx.quadraticCurveTo(0,(Y+.11)*h,l*1.1,Y*h);ctx.lineTo(l*1.1,(Y+e)*h);ctx.quadraticCurveTo(0,(Y+e+.11)*h,-l*1.1,(Y+e)*h);ctx.fill()}
+    /* elle vibre : des lames de son courent dans la robe */
+    if(vib>0)for(let i=0;i<5;i++){const u=(gt*2.6+i/5)%1,Y=lp(-.86,.02,u);ctx.fillStyle=`rgba(255,246,214,${.6*vib*sin(Math.PI*u)})`;const E=.035*sin(Math.PI*u);ctx.beginPath();ctx.moveTo(-l,Y*h);ctx.quadraticCurveTo(0,(Y+.13)*h,l,Y*h);ctx.quadraticCurveTo(0,(Y+.13+E*2)*h,-l,Y*h);ctx.fill()}
+    ctx.restore();
+    /* lèvre épaisse et couronne : le métal, en trois tons */
+    for(const[e,c]of[[.085,'#7a3410'],[.062,'#e08a24'],[.022,'#ffe6a4']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-l*1.02,h*.045);ctx.quadraticCurveTo(0,h*(.045+.13),l*1.02,h*.045);ctx.lineTo(l*1.0,h*(.045-e));ctx.quadraticCurveTo(0,h*(.045+.13-e),-l*1.0,h*(.045-e));ctx.closePath();ctx.fill()}
+    for(const[r,c]of[[1,'#8a3f12'],[.72,'#ffb440']]){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,-h*1.055,h*.075*r,h*.07*r,0,0,TAU);ctx.ellipse(0,-h*1.055,h*.075*.42,h*.07*.4,0,TAU,0,true);ctx.fill('evenodd')}
+    ctx.restore()}
+  const mur=(x,y,a,h,ep,al)=>{ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);VS.croissant(h*1.02,ep*2.6,h*.30,'rgba(214,110,28,.34)',2);VS.croissant(h,ep*1.5,h*.30,'#9a4512',2);VS.croissant(h*.97,ep,h*.30+ep*.2,'#ffac36',2);VS.croissant(h*.88,ep*.34,h*.30+ep*.5,'#fff3c8',2);ctx.restore()};
+  function cri(M,e,v){const V=face(),X=HX+22,Y=GY+4,hc=232,f=c1(e,0,.42),ba=.30,rot=e<.45?0:sin((e-.45)*8.2)*.085*Math.exp(-Math.max(0,e-.45)*1.1),al=v<0?1:1-c1(v,.25,.75),L=lampe();
+    /* les lames du cri, avalées par la cloche */
+    if(e<.42)for(let i=0;i<5;i++){const u=c1(e,i*.03,.26+i*.03);if(u<1){ctx.save();ctx.globalAlpha*=1-u*u;const x=lp(X+250-i*10,X+70,u);ctx.translate(x,GY-110+sin(i*2)*46);ctx.rotate(Math.PI);VS.croissant(50*(1-u*.6),13*(1-u*.4),14,'#7345cf',2);VS.croissant(44*(1-u*.6),5*(1-u*.4),19,'#f3eaff',2);ctx.restore()}}
+    const g=vif(f),h=hc*lp(.25,1,g);CK.flaque(X,150*g,.75*al);if(al>0){glowC(X,Y-h*.5,h*.62,'255,176,72',.34*al*g);cloche(X,lp(L.y+h*.55,Y,sm(c1(f,.1,.9)))-h*.05,h,al*c1(f,0,.12),rot,c1(e,.42,.5)*(1-c1(v,0,.5)))}
+    /* deux coups, puis le grand : chacun pousse son mur de son */
+    const y0=GY-118;CRI_COUPS.forEach((a,i)=>{const b=M.h-[.16,.07,0][i],k=[.72,.86,1][i],u=c1(e,a,b);if(u<=0||u>=1)return;const w=u*u*(1.35-.35*u),x=lp(X+96,V.x-30,w),y=lp(y0,V.y+34,w),an=Math.atan2(V.y+34-y0,V.x-X-126)*.8;for(let j=2;j;j--)mur(x-j*(17+20*w),y+j*5,an,(74+84*w)*k*(1-j*.15),(13+7*w)*k*(1-j*.28),.55/j*c1(u,0,.12));mur(x,y,an,(74+84*w)*k,(13+8*w)*k,c1(u,0,.12));
+      /* le verre de la salle est soufflé au passage */for(let q=0;q<6;q++){const r=(H(q,i+60)-.5)*2;VS.lame(x-26-20*H(q,i+61),y+r*(60+70*w)*k,6+5*H(q,i+62),gt*7+q,gt*9+q,.9,q%2?VS.lameOr():null)}CK.flaque(x,110*k,.5)});
+    if(v>-.16){const z=v+.16;CK.chasse(V.x-50,V.y+46,z,{dir:-.1,ev:.7,R:110,n:5,e:8,sd:14})}
+    if(v>=0){miroir(V,v,1.35,-.3,26);CK.flots(V.x-20,v-.03,{h:92,e:120,d:.62,g:14,sd:5,pal:'sea',lx:.8})}}
+  /* derrière elle : la grande verrière se fend et tombe en morceaux */
+  function fond(){const M=CK.cours();if(!M||M.k!==2||M.sp!=='cri')return;const v=gt-M.t-M.h;if(v<0)return;const A=ARCH_C;ctx.save();ctx.globalCompositeOperation='source-over';glowC(A.x,A.y+30,210,'255,206,120',.5*(1-c1(v,.05,.7)));for(let i=0;i<11;i++)CK.fente(A.x+(H(i,9)-.5)*70,A.y+30+(H(i,10)-.5)*60,-Math.PI*1.12+i/10*Math.PI*1.24,120*(.6+.6*H(i,8)),2.6*(1-c1(v,.45,1.1)),v/.13,1,130+i);
+    CK.bris(A.x,A.y+10,v-.04,{n:30,dir:-Math.PI/2,ev:3,v:150,r:11,long:1,pal:'verre',pal2:'or',eau:1,sd:140,lx:230,ly:170,et:.3,g:760});ctx.restore()}
+  /* ---- le bras du Veilleur : un geste par contre ---- */
+  const BR={volley:{a:[[0,-1.42],[.42,-2.25],[.52,-2.3],[.66,-.55,1],[1,-.75],[1.7,-.9],[2.4,-1.42]],l:[[0,0],[.45,-.10],[.66,.13,1],[1.6,.08],[2.4,0]]},rain:{a:[[0,-1.42],[.3,-1.2],[.60,-2.5],[.72,-.28,1],[1.5,-.45],[2.4,-1.42]],l:[[0,0],[.58,-.15],[.74,.19,1],[1.5,.12],[2.4,0]]},wail:{a:[[0,-1.42],[.12,-.62],[.40,-.55],[.80,-1.75],[1,-1.9],[1.4,-1.7],[2.4,-1.42]],l:[[0,0],[.18,.12],[.45,.10],[.9,-.07],[1.6,-.03],[2.4,0]]},echo:{a:[[0,-1.42],[.22,-.75],[.34,-1.42,1],[.78,-1.95],[1,-.6,1],[1.4,-.7],[1.8,-1.42]],l:[[0,0],[.22,.07],[.34,0],[.8,-.08],[1,.15,1],[1.4,.1],[1.8,0]]},cri:{a:[[0,-1.42],[.2,-1.95],[.36,-1.34,1],[.50,-1.75],[.60,-1.30,1],[.74,-1.6],[.80,-1.28,1],[1.45,-1.3],[1.8,-1.42]],l:[[0,0],[.2,-.06],[.36,.05],[.5,-.05],[.6,.07],[1,.10],[1.8,0]]}};
+  const bras=(c,e,h)=>{const B=BR[c.spell]||BR.volley,u=e/h;return{staffA:cle(u,B.a),lean:cle(u,B.l)}};
+  /* ---- elle encaisse : chaque contre la prend ailleurs ---- */
+  const mel=(P,i,x,y,w,an)=>{if(w<=0)return;const Z=P.cib[i];Z[0]=x;Z[1]=y;Z[2]=Math.max(Z[2],w);if(an!=null){Z[3]=an;Z[4]=w}};
+  const TO={volley(P,u,M){const n=Math.min(4,Math.max(1,M.frz.length)),pk=(d)=>cle(u-d,[[0,0],[.05,1,1],[.42,0]]);let a=0,b=0;for(let i=0;i<n;i++)i%2?b+=pk(i*OB.ecart):a+=pk(i*OB.ecart);const t=cle(u,[[.02,0],[.09,1,1],[.7,.8],[1.35,0]]);P.tete=-.42*Math.min(1,a)+.30*Math.min(1,b);P.buste=-.15*a+.13*b+.05*t;P.x=20*a+26*b+12*t;P.y=-6*a+14*b;P.vent=1.6*t;P.serre=1.4*t;P.choc=Math.max(a,b);const m=cle(u,[[.22,0],[.40,1],[.85,1],[1.3,0]]);mel(P,0,-26,-64,m,-.5);mel(P,1,70,-20+40*t,t*.7);P.tete+=.16*m},
+   rain(P,u){const k=cle(u,[[0,0],[.05,1,1],[.24,.9],[.29,1.25,1],[.75,.5],[1.4,0]]),m=cle(u,[[.05,0],[.15,1],[.24,1],[.30,0,1]]),tr=u<.24?sin(gt*70)*2.5:0;P.buste=-.20*k;P.x=38*k+tr;P.y=-4*k;P.tete=-.34*k;P.vent=2*k;P.serre=1.5*k;P.choc=k;mel(P,0,-66,-56,m,.2);mel(P,1,-46,-34,m,-.4);const o=cle(u,[[.24,0],[.32,1,1],[.7,.8],[1.3,0]]);mel(P,0,-120,-132,o);mel(P,1,104,-104,o)},
+   wail(P,u){const k=cle(u,[[0,0],[.13,1,1],[.42,.85],[.75,.25],[1.35,0]]),d=cle(u,[[.5,0],[.8,1],[1.4,0]]);P.y=-46*k+22*d;P.x=22*k+3*sin(u*18)*k;P.buste=.16*k-.10*d;P.tete=.30*k+.34*d;P.vent=2.4*k+.4*d;P.serre=1.3*k;P.choc=.8*k;mel(P,0,-112,-120-14*sin(u*16),k);mel(P,1,98,-128+12*sin(u*15),k);mel(P,0,-88,54,d*.9);mel(P,1,74,50,d*.9)},
+   echo(P,u){const k=cle(u,[[0,0],[.06,1,1],[.45,.8],[1.4,0]]),a=cle(u,[[-.24,0],[-.19,1,1],[-.10,.35],[0,0]]),b=cle(u,[[-.12,0],[-.08,1,1],[0,.4],[.06,0]]);P.y=-34*k;P.x=26*k-20*a+18*b;P.buste=-.17*k+.12*a-.10*b;P.tete=-.34*k+.25*cle(u,[[.4,0],[.8,1],[1.4,0]]);P.vent=2.2*k;P.serre=1.6*k;P.choc=k;mel(P,0,-126,-96,k);mel(P,1,96,-122,k)},
+   cri(P,u){const k=cle(u,[[-.16,0],[-.1,.25,1],[-.07,.15],[0,.3],[.07,1,1],[.55,.9],[1.5,0]]),t=k*sin(gt*62)*(1-c1(u,.3,.8))*3;P.x=46*k+t;P.y=8*k;P.buste=-.23*k;P.tete=-.36*k;P.vent=3*k;P.serre=1.5*k;P.choc=k;mel(P,0,52,-104+t,k*.9);mel(P,1,128,-66-t,k)}};
+  const touche=P=>{const M=CK.cours();if(!M||M.k!==2)return false;const u=gt-M.t-M.h;if(u<(M.sp==='cri'?-.16:M.sp==='echo'?-.24:0)||u>1.5)return false;(TO[M.sp]||TO.volley)(P,u,M);P.mains=false;return true};
+  const D={volley:salve,rain:pluie,wail:plainte,echo,cri};
+  /* le coup final n'a pas de riposte : le miroir cède sous la dernière parade */
+  const dernier=()=>{if(S.mode==='ko'||S.cine&&S.cine.k==='out'){const v=gt-S.koT;if(v<0||v>1.4)return;const V=S.koV||(S.koV=face());miroir(V,v,1.3,-.2,27)}};
+  /* ses morceaux finissent de tomber pendant les premières images de la défaite */
+  function contre(){if(S.phase!==2||S.cine&&S.cine.k!=='out')return;const M=CK.cours();ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;if(M&&M.k===2){const e=gt-M.t;(D[M.sp]||salve)(M,e,e-M.h)}else dernier();ctx.restore()}
+  return{contre,fond,perles,bras,touche}})();
+/* ride de la lanterne, à chaque éclat bu */
+const frzOnde=(x,y,r,e,al,fl)=>{if(al<=0||r<=0||e<=.2)return;ctx.save();ctx.globalAlpha*=al;ctx.lineWidth=e*2;ctx.strokeStyle='#d9781e';ctx.beginPath();ctx.ellipse(x,y,r,r*(fl||1),0,0,TAU);ctx.stroke();ctx.lineWidth=e;ctx.strokeStyle='#ffe6a4';ctx.beginPath();ctx.ellipse(x,y,r*1.01,r*(fl||1)*1.01,0,0,TAU);ctx.stroke();ctx.restore()};
 /* ce que le joueur esquive reste à lui : perles autour du Veilleur (volée), étincelles bues par la lanterne (pluie) */
 function frzDraw(){const L=S.frz;if(!L||!L.length||S.mode!=='play')return;const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return;const k=S.cnt&&S.cnt.k===2?cnt2k(S.cnt,(gt-S.cnt.t)/S.cnt.dur):-1,h=hitPt(),sn=Math.sin,cs=Math.cos;
-  if(L[0].kd==='p'){if(k>=KH)return;const Z=FRZ.pearl,V=VC.face(),C={x:HX+10,y:HY+Z.cy},N=L.length;
-    const orb=(q,t,kk)=>{const u=kk>=0?kk/KH:-1,tq=clamp(u/Z.tight,0,1),f=u>=0?1-(1-Z.tf)*eio(tq):1,a=t*Z.spin*1.35+(kk>0?5.2*tq*tq:0)+q.i*Z.gap,n=VO.ez((t-q.t)/Z.show),A=[C.x+cs(a)*Z.rx*f,C.y+sn(a)*Z.ry*f];return[lerp(h.x,A[0],n),lerp(h.y,A[1],n)-sn(Math.PI*n)*26]};
-    const kl=Z.tight*KH,dur=S.cnt?S.cnt.dur*(S.cnt.hitAt/S.cnt.dur)/KH:1;
-    for(const q of L){const al=off*clamp((gt-q.t)/.08,0,1);
-      if(k<kl){const D=k>=0?.16:.13,px=v=>{const d=(1-v)*D;return orb(q,Math.max(q.t,gt-d),k>=0?Math.max(0,k-d/dur):-1)[0]},py=v=>{const d=(1-v)*D;return orb(q,Math.max(q.t,gt-d),k>=0?Math.max(0,k-d/dur):-1)[1]};ctx.save();ctx.globalAlpha*=al;VS.rub(px,py,0,1,.8,VS.TON.or,1.05);ctx.restore();const p=[px(1),py(1)],b=[px(.9),py(.9)];VC.perle(p[0],p[1],Z.r*(1+.06*sn(gt*9+q.i)),al,Math.atan2(p[1]-b[1],p[0]-b[0]),.12);continue}
-      /* départ : chacune prend son arc, toutes arrivent ensemble sur le miroir */
-      const s=orb(q,gt-(k-kl)*dur,kl),w=(k-kl)/(KH-kl),e=w*w*(1.7-.7*w),sp=(q.i-(N-1)/2)/Math.max(1,(N-1)/2)*(N>1?1:0),dx=V.x-s[0],dy=V.y-s[1],m={x:s[0]+dx*.42-dy*.30*sp*-1,y:s[1]+dy*.42-34+130*sp},B=v=>bz({x:s[0],y:s[1]},m,V,v),p=B(e),b=B(Math.max(0,e-.03));
-      ctx.save();ctx.globalAlpha*=al;VS.rub(v=>B(v).x,v=>B(v).y,Math.max(0,e-.42),e,1,VS.TON.or,1.35);ctx.restore();VC.perle(p.x,p.y,Z.r,al,Math.atan2(p.y-b.y,p.x-b.x),.55*Math.min(1,w*3))}return}
+  if(L[0].kd==='p'){if(!S.cnt)RV.perles(false);return}
   if(S.cnt&&S.cnt.k===2&&S.cnt.spell==='rain'&&k>=KH)return;
   const lp=frzLamp();let n=0;
   for(const q of L){const u=clamp((gt-q.t)/FRZ.glide,0,1);if(u<1){const B=v=>bz(h,{x:h.x+46,y:h.y+30},lp,v),e=VO.ez(u),p=B(e);ctx.save();ctx.globalAlpha*=off;VS.rub(v=>B(v).x,v=>B(v).y,Math.max(0,e-.45),e,1,VS.TON.orfin,1.3);VS.lame(p.x,p.y,10*(1-u*.5),gt*16,gt*11,1,VS.lameOr());ctx.restore()}else n++}
   /* la lanterne se charge : halo, éclats dorés en orbite, un anneau à chaque arrivée */
   const al=off*(k>=0?1-clamp(k/(KH*.7),0,1):1);if(al>0&&n){const c=Math.min(n,FRZ.cap);glowC(lp.x,lp.y,FRZ.halo[0]+FRZ.halo[1]*c,'255,190,90',al*Math.min(.7,.2+.08*c));for(let j=0;j<c;j++){const a=gt*2.6+j*2.4,r=20+(j%3)*5;ctx.save();ctx.globalAlpha*=al;VS.rub(v=>lp.x+cs(a-(1-v)*.9)*r,v=>lp.y+sn(a-(1-v)*.9)*r*.7,0,1,.5,VS.TON.orfin);VS.lame(lp.x+cs(a)*r,lp.y+sn(a)*r*.7,5.5,a,gt*6+j,1,VS.lameOr());ctx.restore()}
-    for(const q of L){const u=(gt-q.t-FRZ.glide)/FRZ.ring;if(u>=0&&u<1)VC.onde(lp.x,lp.y,12+26*u,3*(1-u),al*(1-u))}}}
-function counterVolley(k){if(k<KH||k>=CNT2.to)return;counterImpact(VC.face(),(k-CNT2.from)/(CNT2.to-CNT2.from))}
-/* pluie : la lanterne rend les éclats, en éventail de courbes qui se referment sur le miroir */
-function counterRain(k){VC.plein(()=>{const lp=frzLamp(),V=VC.face(),Z=FRZ.gerbe,m=Math.min(Z.max,Z.n+Z.per*(S.frz?S.frz.length:0)),D=Math.hypot(V.x-lp.x,V.y-lp.y),nx=-(V.y-lp.y)/D,ny=(V.x-lp.x)/D;
-  if(k>=Z.from&&k<KH)for(let j=0;j<m;j++){const d=VO.H(j,51)*.10,u=clamp((k-Z.from-d)/(KH-Z.from-d),0,1);if(u<=0)continue;const o=((j/(m-1||1)-.5)*2+(VO.H(j,53)-.5)*.34)*D*.42*(.7+.5*VO.H(j,54)),B=v=>{const q=bz(lp,{x:lerp(lp.x,V.x,.38)+nx*o*1.5,y:lerp(lp.y,V.y,.38)+ny*o*1.5},V,v);return q},ep=1.05+VO.H(j,55)*.9,e=Math.pow(u,ep),p=B(e),b=B(Math.max(0,e-.03));
-    VS.rub(v=>B(v).x,v=>B(v).y,Math.max(0,e-.3),e,Math.min(1,u*4),VS.TON.orfin,1.2);VS.lame(p.x,p.y,10+4*VO.H(j,52),Math.atan2(p.y-b.y,p.x-b.x)+Math.PI/2,.5*Math.sin(gt*22+j),1,j%4?VS.lameOr():null)}
-  if(k>=0&&k<Z.from+.12){const u=k/(Z.from+.12);VC.etoile(lp.x,lp.y,u,9,56,4,1,.1)}
-  if(k>=KH&&k<CNT2.to)counterImpact(V,(k-CNT2.from)/(CNT2.to-CNT2.from))})}
-/* plainte : la clochette tinte ; son chant court sur l'eau en croissants d'or, grandit, monte étouffer la gorge ; les larmes deviennent poussière d'or */
-function counterWail(k){if(!(k>CNT2.from&&k<CNT2.to))return;VC.plein(()=>{const e=(k-CNT2.from)/(CNT2.to-CNT2.from),V=VC.face(),bx=S.orbX+24,by=S.orbY-30,u=Math.min(1,e*CNT2.reach),env=1-e,A={x:bx,y:by},sn=Math.sin;
-  glowC(bx,by,40,'255,216,130',.6*env);ctx.save();ctx.translate(bx,by-10);ctx.rotate(sn(gt*34)*.5*env);ctx.globalAlpha*=Math.min(1,.35+env);
-  ctx.fillStyle='#7a3a10';ctx.beginPath();ctx.moveTo(-11,18);ctx.quadraticCurveTo(-8,14,-8,6);ctx.quadraticCurveTo(-7,-2,0,-2);ctx.quadraticCurveTo(7,-2,8,6);ctx.quadraticCurveTo(8,14,11,18);ctx.closePath();ctx.fill();ctx.fillStyle='#f2aa38';ctx.beginPath();ctx.moveTo(-9.4,16.8);ctx.quadraticCurveTo(-6.8,13,-6.8,6);ctx.quadraticCurveTo(-6,-.8,0,-.8);ctx.quadraticCurveTo(5.4,-.4,6.4,6);ctx.quadraticCurveTo(6.8,13,9.4,16.8);ctx.closePath();ctx.fill();ctx.fillStyle='#fff0bc';ctx.beginPath();ctx.moveTo(-5.4,14);ctx.quadraticCurveTo(-5,2,-1,.8);ctx.quadraticCurveTo(-2.6,6,-2.8,14);ctx.fill();ctx.fillStyle='#7a3a10';ctx.beginPath();ctx.arc(sn(gt*34+1)*4*env,19,2.6,0,Math.PI*2);ctx.fill();ctx.restore();
-  for(let i=0;i<2;i++){const q=(e*2.2+i*.5)%1;VC.onde(bx,by,10+30*q,2.6*(1-q),(1-q)*env)}
-  /* chemin lisse : clochette, eau, pied de la robe, miroir */
-  const Q=[A,{x:bx+74,y:GY-34},{x:lerp(bx,V.x,.55),y:GY-34},{x:V.x-84,y:GY-70},V],pt=v=>{const L=Q.length-1,z=Math.min(v*L,L-1e-6),i=Math.floor(z),f=z-i,a=Q[Math.max(0,i-1)],b=Q[i],c=Q[i+1],d=Q[Math.min(L,i+2)],cr=(a,b,c,d)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f);return{x:cr(a.x,b.x,c.x,d.x),y:cr(a.y,b.y,c.y,d.y)}};
-  const N=4,TR=.55;for(let i=0;i<N;i++){const w=clamp((u-i*(1-TR)/(N-1))/TR,0,1);if(w<=0||w>=1)continue;const v=w*(1.5-.5*w),p=pt(v),eau=Math.sin(Math.PI*clamp(v/.75,0,1)),r=(13+40*w)*(1+i*.16),ep=(8+7*w)*(.8+i*.09),al=Math.min(1,w*7)*Math.min(1,(1-w)*7);
-    ctx.save();ctx.globalAlpha*=al;if(eau>.2){ctx.save();ctx.globalAlpha*=.8*eau;VC.onde(p.x,GY+4,r*1.1,2.2,1,.16);ctx.restore()}
-    for(let j=2;j>=0;j--){const vj=v-j*.05;if(vj<=0)continue;const q=pt(vj),d=pt(Math.max(0,vj-.02)),R=r*(1-j*.2),E=ep*(1-j*.28);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(Math.atan2(q.y-d.y,q.x-d.x));VS.croissant(R*1.03,E*1.7,R*.5,'#7a3412',2);VS.croissant(R,E*1.2,R*.5,j%2?'#f0982a':'#ffb644',2);VS.croissant(R*.9,E*.4,R*.5+E*.36,'#fff3c8',2);ctx.restore()}
-    ctx.restore()}
-  /* les larmes s'arrêtent et remontent en poussière d'or */
-  for(let i=0;i<12;i++){const sx=V.x-22+(i*29)%46,sy=V.y+26+(i*53)%170,th=.3+i/12*.55;if(u<th)VS.larme(sx,sy+((gt*90+i*20)%40),3.4,.4,.9);else{const v=clamp((u-th)/.3,0,1);if(v<1){const px=z=>sx+Math.sin(z*5+i)*9*z,py=z=>sy-64*z*(2-z);VS.rub(px,py,Math.max(0,v-.4),v,1-v,VS.TON.orfin,.9);VC.perle(px(v),py(v),3.4*(1-v*.6),1-v*v)}}}
-  if(u>=1)counterImpact(V,e)})}
-/* échos : le reflet du Veilleur (le vrai, cuit une fois en ambre) se lève de l'eau, court sous la salle et frappe la vraie Voix par en dessous */
-const vcOmbre=()=>VO.cuit('veilleur',200,230,x=>{x.save();x.translate(92,200);LB.drawWatcher(x,0,0,'idle',.4,{anim:false,breath:false});x.restore();x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,40,0,210);g.addColorStop(0,'rgba(255,214,120,.62)');g.addColorStop(1,'rgba(214,112,24,.78)');x.fillStyle=g;x.fillRect(0,0,200,230)});
-function counterEcho(k){VC.plein(()=>{const V=VC.face(),u=clamp(k/KH,0,1),R=.34,im=vcOmbre(),X0=HX+10,om=(x,y,s,sy,a,an)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(an||0);ctx.scale(s,s*sy);ctx.drawImage(im,-92,-200,200,230);ctx.restore()};
-  if(k>=0&&k<KH){for(let j=0;j<3;j++){const v=(u-j*.07)/.45;if(v>0&&v<1)VC.onde(X0,GY+4,14+100*(1-(1-v)**3),3.4*(1-v),1-v,.15)}
-    if(u<R){const q=VO.ez(u/R);om(X0,GY+4,1,-Math.cos(Math.PI*q)||.01,.92*Math.min(1,u*12))}
-    else{const w=(u-R)/(1-R),e=w*w*(1.6-.6*w),B=v=>bz({x:X0,y:GY+4},{x:V.x-90,y:GY+70},{x:V.x-6,y:V.y+36},v),p=B(e),an=.9*Math.sin(Math.PI*Math.min(1,e*1.1))*.5;
-      VS.rub(v=>B(v).x-6,v=>B(v).y-44,Math.max(0,e-.5),e,1,VS.TON.or,2.2);VS.rub(v=>B(v).x,v=>B(v).y-14,Math.max(0,e-.36),e,.8,VS.TON.or,1.3);
-      for(let j=3;j>=1;j--){const z=Math.max(0,e-j*.075),q=B(z);om(q.x,q.y,1-.3*z,1,.34/j,an)}om(p.x,p.y,1-.3*e,1,.96,an);
-      if(p.y>GY-30)VC.onde(p.x,GY+4,34,3,.8,.15)}}
-  if(k>=KH&&k<SPEC.end){const t=specT(k);
-    /* la colonne : trois lames de lumière qui montent de l'eau et s'effilent */
-    if(t<.62){const c=t/.62;for(const[w,col,a]of[[46,'#c25e18',.5],[30,'#ffae38',.85],[12,'#fff4cc',1]]){ctx.globalAlpha=a*(1-c*c);ctx.fillStyle=col;const q=w*(1-c);ctx.beginPath();ctx.moveTo(V.x-q*1.5,GY+6);ctx.quadraticCurveTo(V.x-q*.5,(GY+V.y)/2+30,V.x-q*.22,V.y-120*Math.min(1,c*5));ctx.lineTo(V.x,V.y-190*Math.min(1,c*5));ctx.lineTo(V.x+q*.22,V.y-120*Math.min(1,c*5));ctx.quadraticCurveTo(V.x+q*.5,(GY+V.y)/2+30,V.x+q*1.5,GY+6);ctx.closePath();ctx.fill()}ctx.globalAlpha=1;VC.onde(V.x,GY+4,30+150*(1-(1-c)**3),6*(1-c),1-c,.15)}
-    VC.impact(V,Math.min(.999,t*1.15),1.3);
-    for(const i of[1,2]){const p=voicePos(i),f=clamp((k-KH)/.24,0,1),y=p.y-60*VK[i];if(f<1){glowC(p.x,y,70*(1-f)+20,'255,200,110',.5*(1-f));VC.etoile(p.x,y,f,9,64,4.5,.9,i);VC.gerbe(p.x,y,f,9,70,1,60+i,true)}}}})}
-/* danse : le tir ricoche de miroir en miroir, tête franche et ruban ; chaque miroir touché s'embrase et garde le trait */
-function counterDance(k){VC.plein(()=>{const c=S.cnt,Z=FRZ.dance,V=VC.face();if(!c.mi)c.mi=mirrorPick(Z.mirrors,HX+150,860);if(!c.p0||k<Z.from)c.p0={x:S.orbX,y:S.orbY};if(k<Z.from||k>=SPEC.end)return;
-  const M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),P=[c.p0,...M,V],n=P.length-1,w=clamp((k-Z.from)/(KH-Z.from),0,1),h=w*n,si=Math.min(n-1,Math.floor(h)),q=h-si,pt=v=>{const z=clamp(v,0,n-1e-6),i=Math.floor(z),f=z-i;return{x:lerp(P[i].x,P[i+1].x,f),y:lerp(P[i].y,P[i+1].y,f)-Math.sin(Math.PI*f)*9}},al=k<KH?1:1-VO.ez((k-KH)/(SPEC.end-KH)*2.2);
-  /* le chemin parcouru reste, en fil d'or qui s'amincit */
-  for(let i=0;i<=si;i++){const f=i<si?1:q,a=al*(.45+.35*(1-Math.min(1,(h-i)/n)));if(f<=.02||a<=0)continue;ctx.globalAlpha=a;VS.rub(v=>pt(i+v*.999).x,v=>pt(i+v*.999).y,0,f,.8,VS.TON.orfin,1)}
-  ctx.globalAlpha=1;if(k<KH){const p=pt(h),b=pt(Math.max(0,h-.05)),i0=Math.max(si,h-.75);VS.rub(v=>pt(v*n).x,v=>pt(v*n).y,i0/n,h/n,1,VS.TON.or,1.5);VC.perle(p.x,p.y,11,1,Math.atan2(p.y-b.y,p.x-b.x),.7)}
-  for(let i=1;i<n;i++){const kb=Z.from+(KH-Z.from)*i/n,t=(k-kb)/Z.fade;if(t<0||t>=1)continue;const m=P[i];glowC(m.x,m.y,60+40*t,'255,200,110',.8*(1-t));VS.lame(m.x,m.y,25*(1+.25*Math.sin(Math.PI*Math.min(1,t*2))),Math.sin(gt*30)*.12*(1-t),0,1-t,VS.lameOr());VC.etoile(m.x,m.y,t+.02,9,74,5,1,i);VC.souffle(m.x,m.y,t,64,5,1,30+i*5);VC.gerbe(m.x,m.y,t,6,60,1,80+i,true)}
-  if(k>=KH)VC.impact(V,Math.min(.999,specT(k)*1.1),1.5)})}
-/* cri : la flamme gonfle en dôme de lumière, repousse le son en croissants, et la grande verrière se fend */
-function counterCri(k){VC.plein(()=>{const L=frzLamp(),V=VC.face(),Z=FRZ.dome,PI=Math.PI;if(k<0||k>=SPEC.end)return;const u=clamp(k/KH,0,1),r=Z.r*(1-(1-u)**3)*(1+.012*Math.sin(gt*30)*u),al=k<KH?1:1-VO.ez((k-KH)/(SPEC.end-KH)*1.2);
-  /* il naît dans la lanterne, puis descend se poser sur l'eau : une cloche de lumière autour du Veilleur */
-  const cy=lerp(L.y,GY+2,VO.ez(u*1.5)),ry=r*1.12,bas=1-VO.ez(u*2.4);
-  if(al>0&&r>2){glowC(L.x,lerp(L.y,cy,.4),r*1.15,'255,190,90',.3*al);
-    for(const h of[1,0]){const A=al*(h?1:bas);if(A<=.01)continue;ctx.save();ctx.beginPath();ctx.rect(L.x-400,h?cy-400:cy,800,h?400:Math.max(0,GY+2-cy));ctx.clip();
-      for(const[e,c,a]of[[20,'#a04a14',.55],[12,'#f5a02e',.9],[4,'#fff2c6',1]]){const E=e*(.35+.65*Math.min(1,r/110));ctx.globalAlpha=A*a;ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(L.x,cy,r+E*.5,ry+E*.5,0,0,PI*2);ctx.ellipse(L.x-E*.3,cy,Math.max(1,r-E*.5),Math.max(1,ry-E*.3),0,PI*2,0,true);ctx.fill('evenodd')}
-      if(h)for(let i=0;i<7;i++){const a=PI+((i/7+gt*.22)%1)*PI,s=.5+.5*Math.sin(gt*5+i*2),X=(q,z)=>L.x+Math.cos(q)*r*z,Y=(q,z)=>cy+Math.sin(q)*ry*z;ctx.globalAlpha=A*.3*s;ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.moveTo(X(a,.96),Y(a,.96));ctx.quadraticCurveTo(X(a+.12,.985),Y(a+.12,.985),X(a+.24,.96),Y(a+.24,.96));ctx.lineTo(X(a+.16,.66),Y(a+.16,.66));ctx.closePath();ctx.fill()}
-      ctx.restore()}
-    /* flammèches qui montent de la lanterne et nourrissent le dôme */
-    if(k<KH)for(let i=0;i<9;i++){const a=PI+(i+.5)/9*PI,v=(gt*2.4+VO.H(i,71))%1,px=z=>L.x+Math.cos(a+.5*(1-z)*(i%2?1:-1))*r*z,py=z=>lerp(L.y,cy,z*z)+Math.sin(a+.5*(1-z)*(i%2?1:-1))*ry*z;ctx.save();ctx.globalAlpha*=Math.min(1,u*4);VS.rub(px,py,Math.max(0,v-.35),v,Math.sin(PI*v),VS.TON.orfin,1.2);ctx.restore()}}
-  /* l'onde quitte le dôme et traverse la salle jusqu'à elle */
-  const an=Math.atan2(V.y-L.y,V.x-L.x),D=Math.hypot(V.x-L.x,V.y-L.y);for(let j=0;j<4;j++){const v=(k-KH*.5-j*.035)/(KH*.5);if(v<=0||v>=1)continue;const d=lerp(Z.r*.85,D,v*v*(1.5-.5*v)),h=60+70*v-j*9,ep=(18-3*j)*(.6+.4*v);ctx.save();ctx.globalAlpha*=Math.min(1,v*6);ctx.translate(L.x+Math.cos(an)*d,L.y+Math.sin(an)*d);ctx.rotate(an);VS.croissant(h*1.03,ep*1.8,h*.4,'#7a3412',2);VS.croissant(h,ep*1.25,h*.4,j%2?'#ee9226':'#ffb440',2);VS.croissant(h*.9,ep*.42,h*.4+ep*.38,'#fff3c8',2);ctx.restore()}
-  if(k>=KH){const t=specT(k);voiceCrack(ARCH_C,clamp((k-KH)/FRZ.crack.grow,0,1),1-clamp((k-FRZ.crack.fade)/(1-FRZ.crack.fade),0,1),FRZ.crack.n,FRZ.crack.len);VC.etoile(ARCH_C.x,ARCH_C.y+40,t+.01,17,250,9,.9,.1);VC.impact(V,Math.min(.999,t*1.1),1.25);VC.gerbe(ARCH_C.x,ARCH_C.y+30,t,14,190,1,95,true)}})}
-/* fissures de la verrière : fentes pleines effilées, bord d'or */
-function voiceCrack(V,g,al,n,len){if(g<=0||al<=0)return;const e=1-(1-g)**3;ctx.save();ctx.globalAlpha*=al;ctx.lineJoin='round';for(let i=0;i<n;i++){const a=i/n*Math.PI*2+criH(i,7)*.5,L=len*(.55+criH(i,8)*.6)*e,p=[[0,0]];for(let k=1;k<=4;k++){const r=L*k/4,w=(criH(i,10+k)-.5)*.5;p.push([Math.cos(a+w)*r,Math.sin(a+w)*r*1.25])}const nx=-Math.sin(a),ny=Math.cos(a);
-    for(const[w,c]of[[4.4,'#d9781e'],[2,'#fff4d2']]){ctx.fillStyle=c;ctx.beginPath();p.forEach((q,j)=>{const z=w*(1-j/4);ctx[j?'lineTo':'moveTo'](V.x+q[0]+nx*z,V.y+q[1]+ny*z)});for(let j=4;j>=0;j--){const z=w*(1-j/4);ctx.lineTo(V.x+p[j][0]-nx*z,V.y+p[j][1]-ny*z)}ctx.closePath();ctx.fill()}}ctx.restore()}
-
+    for(const q of L){const u=(gt-q.t-FRZ.glide)/FRZ.ring;if(u>=0&&u<1)frzOnde(lp.x,lp.y,12+26*u,3*(1-u),al*(1-u))}}}

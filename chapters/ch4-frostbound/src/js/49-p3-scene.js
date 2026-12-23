@@ -63,7 +63,7 @@ function sampleR(keys,t){let i=1;while(i<keys.length-1&&keys[i][0]<=t)i++;const 
 /* ---------- le Veilleur ---------- */
 /* le Veilleur, tel que le joueur le mène (S.g3.act) ; pose, k, options du dessin commun, garde, dôme */
 function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,dome:0,flip:1},d=x=>gt-x;
-  if(sg.walk){if(t<sg.walk[0]){v.pose='walk';v.opt={dx:lp(-330,0,t/sg.walk[0])}}else if(t>sg.walk[1]&&t<sg.walk[1]+1.8){v.pose='raise';v.k=ez(S01(t,sg.walk[1],.35))*(1-ez(S01(t,sg.walk[1]+1.4,.4)))}return v}
+  if(sg.walk)return ENT3.heros(t,v);
   if(S.hp<=0){v.pose='fall';v.k=gt-S.t0;return v}
   for(const b of sg.beats){if(b.k==='mirB')v.flip=lp(1,-1,ez(S01(t,b.t-.62,.16))*(1-ez(S01(t,b.t+.62,.16))));if(b.k==='souv'||b.k==='arrache')v.opt.glow=Math.max(v.opt.glow||0,lp(.25,1,ez(S01(t,b.t+.1,.5))*(1-ez(S01(t,b.t+.95,.45)))))}
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
@@ -171,7 +171,6 @@ const DRESS={
 /* aileron brisé (contre final) : la plume casse en vraies pièces : pointe, barbes, hampe, œil */
 const FPIECES=[[[[.34,-1.2],[1.1,-1.2],[1.1,-.72],[.62,-.66],[.42,-.74],[.2,-.66]],150,-300,3.2],[[[.2,-.66],[.42,-.74],[.62,-.66],[1.1,-.72],[1.1,-.34],[.58,-.4],[.36,-.3],[.05,-.36]],70,-210,-2.4],[[[.05,-.36],[.36,-.3],[.58,-.4],[1.1,-.34],[1.1,.4],[.5,.4],[.44,-.02]],210,-150,2.2],[[[-.2,-.36],[.05,-.36],[.36,-.3],[.44,-.02],[.5,.4],[-.2,.4]],-90,-190,-2.8]];
 function finBreak0(e,glow){return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H]));c.save();c.clip(pa);if(e>0)c.clip(PP(VANE.map(([u,v])=>[u*L,v*H])));vane(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});if(glow>0){c.globalAlpha*=glow;c.globalCompositeOperation='source-atop';c.restore();c.save();c.clip(pa);const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(f);c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}c.restore();if(glow>.3||e>0){const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.save();c.clip(f);c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=2.6;c.stroke(pa);c.restore()}c.restore()}}}
-function sharkDie(c,T,dis){W_.adv=1;c.save();c.globalAlpha=1-dis;drawShark(c,{X:624,Y:206+Math.sin(T*.9)*5+dis*30,a:.12*dis,jaw:.9,bite:0,gash:.86*(1-dis),tear:0,eyesK:.4*(1-dis),fl:1,fin:0},T,1-dis);c.restore();W_.adv=0}
 const FOU=LB.foudre.make('255,232,170');
 function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}}
 function render(c,sg,t,T){TTG=T;BLT=t;
@@ -185,7 +184,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
   if(fixe){sh=0;z=1}
   c.save();TF.cam(c,430,300,fixe);if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(!fixe)sh+=S.shake*.35;if(sh>0&&LB.access.get('shake'))c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
-  if(arch)roomBack(c,T);else voidBack(c,T);
+  if(sg.walk)ENT3.cam(c,t);if(arch)roomBack(c,T);else voidBack(c,T);
   if(R&&R.back)R.back(c,t,T,sg);
   if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th)}
   const X={T,S:Rq,R:H,wo:{lx:VX+60,ly:HY-140},back:[],front:[],books:[],mir:0},wo=X.wo;if(v.flip===1&&!v.opt.dx){const up=v.pose==='idle'?0:v.pose==='raise'?v.k*26:26;wo.ly-=up}
@@ -195,7 +194,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   if(!arch){isle4(c,T);snow(c,T,.35)}
   for(const b of sg.beats)ARMS.sign(c,b,t,sg);
   /* sorts : ce qui passe derrière le Veilleur se dessine ici, le reste s'empile dans front */
-  if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}
+  if(sg.walk)ENT3.scribe(c,t,T);else if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}
   for(const b of sg.beats)if(ARMS[b.k]){const F=X.front;X.front=[];RATE=b.res==='rate';ARMS[b.k](c,b,t,X,sg);RATE=false;const N=X.front,r=b.res==='rate';X.front=F;if(N.length)F.push(()=>{RATE=r;for(const f of N)f();RATE=false})}
   if(Rq){for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
     if(X.mir>0&&!(Rq.clipL===MF))standPage(c,MF,X.mir,T);if(X.mir>0&&Rq.clipL===MF)standPage(c,MF,X.mir,T);
@@ -208,7 +207,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   const w2=LB.drawWatcher(c,VX,HY,v.pose,T,Object.assign({id:1,k:v.k},v.opt));if(w2&&w2.lx!=null&&v.flip===1){wo.lx=w2.lx;wo.ly=w2.ly}
   if(v.blockT>0){c.save();c.globalAlpha*=v.blockA;LB.drawBlock(c,VX,HY,v.blockT,.9);c.restore()}c.restore();
   if(v.dome>0)LB.drawDome(c,VX,HY,{a:v.dome,t:T,warn:v.domeWarn});
-  for(const f of X.front)f();
+  for(const f of X.front)f();if(sg.walk)ENT3.devant(c,t,T);
   if(Rq)for(const b of sg.beats)if(b.k==='croc'){RATE=b.res==='rate';mors(c,t-b.t);RATE=false}
   if(gt-S.g3.touche<.7)blesse(c,gt-S.g3.touche);
   /* contres */
@@ -253,10 +252,6 @@ const fig=o=>{o.beats=o.beats||[];if(o.contre)o.th=o.contre.t+K.hit[o.contre.k];
 const A_='arch';
 const seg=(w,beats,ck,o)=>{const e=pose(beats),Tc=e+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
 const trSeg=()=>({w:A_,beats:[],len:PL_T.tr.d-1.1,draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}});
-/* fin : plan validé, puis la caméra s'approche du pupitre et le nom s'écrit, en lumière (écriture illisible : aucun mot inventé) */
-function finDraw(c,t,T){const d=PL_T.fin.d,z=ez(S01(t,d-.6,1.6));c.save();if(z>0){const q=1+3.1*z;c.translate(lp(0,480,z),lp(0,270,z));c.scale(q,q);c.translate(lp(0,-604,z),lp(0,-326,z))}
-  const lm=ez(S01(t,.2,2.4));W_.moon=1;W_.bel=1-S01(t,.2,.6);W_.dark=.22*(1-ez(S01(t,0,1.6)));W_.ml=ez(S01(t,.3,2.6));W_.ms=lp(.28,LM.s,lm);W_.mx=lp(618,LM.x,lm);W_.my=lp(206,LM.y,lm)-Math.sin(lm*Math.PI)*30;retourDraw(c,t,T);W_.bel=1;W_.ml=1;W_.dark=0;
-  if(z>0){const N=[];for(let i=0;i<=70;i++){const u=i/70,x=lp(590,628,u),y=lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6;N.push([x,y])}const w=S01(t,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}c.restore();if(z>0)vign4(c,.45*z)}
 /* ---------- ce que la logique demande ---------- */
 /* série perdue : plus de contre, la figure va au bout */
 function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t;sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=Tc+suite;sg.gain=null;refait(sg)}
@@ -271,4 +266,3 @@ const LOTS={salle:[A4.Q,SC4.Q,S5.Q],sorts:[S3],requin:[S3,GB4.Q,V4.Q,TR.Q,PAP]};
 const prepare=k=>LOTS[k].some(q=>q.prepare()),vide=k=>LOTS[k].forEach(q=>q.vide());
 /* la salle et le Scribe seuls, pour les films : cuire (une pièce par appel, vrai tant qu'il en reste), fond et devant du décor, pupitre, Scribe (options de 43), buée, place de sa lanterne */
 const SALLE={prepare:avecScribe=>(avecScribe?[A4.Q,SC4.Q,S5.Q]:[A4.Q,SC4.Q]).some(q=>q.prepare()),fond:(c,T,o)=>{wReset();Object.assign(W_,o);roomBack(c,T);if(o){W_.vx=0;W_.lan=null}},devant:roomFront,pupitre,scribe,buee:breath,lanterne:S5.LAN,vide(){for(const q of [A4.Q,SC4.Q,S5.Q])q.vide()}};
-return{SALLE,render,seg,trSeg,luneDraw,finDraw,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:PL_T.fin.d+P3T.fin.carte,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();

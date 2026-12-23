@@ -115,7 +115,6 @@ function colGlow(c,x,y,r,rgb,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.ad
 
 const IDLE_HAND=[BX-135,288],UP_HAND=[BX-114,128],FWD_HAND=[BX-150,258],TIP_BACK=[BX+70,78];
 const BAR=[PX+116,DECK-76],CHEST=[PX+14,DECK-72];
-const SW_LEN=230;
 const VHIT=[352,244],ORB_T=[BX-30,DECK-190];
 const MOUTH=[BX-14,DECK-236];
 const JET_O=[[BX-30,DECK-215],[BX-100,DECK-250],[BX-110,DECK-110],[BX-60,DECK-150]];

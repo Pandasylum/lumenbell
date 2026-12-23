@@ -42,7 +42,6 @@ function wingAngle(){
     ws.forEach(h=>{const d=(a.t-(h.at-.55))/.16;ang+=.85*Math.exp(-d*d)})
   }
   if(b.s==='rage')ang-=.3*Math.sin(clamp01(b.t/b.dur)*3.14);
-  if(Q.mode==='lake'&&Q.erupt)ang+=Math.sin(Q.time*14)*.4-.2;
   return ang;
 }
 /* ===== Le Colosse en vol : le même qu'en phase I (COLOSSE, lot 2) avec ailes, griffes aux deux mains, boule en bandoulière ; la queue garde la longueur de la phase I ===== */
@@ -254,33 +253,16 @@ function fdPose(){
   if(c&&QR.rg)fdPoseRip(o,c);
   else if(c){
     /* riposte : le Colosse encaisse (même courbe que la phase I : montée en 80 ms, tenue, retour) */
-    const hitT=c.k==='final'?1.55:{stab:.35,head:.55,beam:.85}[c.k],ch=COLFX.choc(c.t,hitT,c.k==='final'?1.2:.8,c.k==='final'?.7:.35),k=c.k==='final'?1.4:1;
-    o.dx+=46*ch*k;o.dy+=14*ch*k;o.tete+=.34*ch*k;o.lean+=.2*ch*k;o.flash=c.t>hitT&&c.t<hitT+.07?.45:0;o.fissure=Math.max(o.fissure,COLFX.choc(c.t,hitT,1.1,.5)*(c.k==='final'?1:.7));
+    const hitT={stab:.35,head:.55,beam:.85}[c.k],ch=COLFX.choc(c.t,hitT,.8,.35);
+    o.dx+=46*ch;o.dy+=14*ch;o.tete+=.34*ch;o.lean+=.2*ch;o.flash=c.t>hitT&&c.t<hitT+.07?.45:0;o.fissure=Math.max(o.fissure,COLFX.choc(c.t,hitT,1.1,.5)*.7);
     hand('A',8*ch,10*ch);hand('B',30*ch,40*ch);
-    if(c.k==='final'){const ex=fdE((c.t-1.55)/.5);o.fissure=Math.max(o.fissure,ex);o.eteint=fdE((c.t-2.6)/.5);o.flap=-.4*fdE((c.t-2.3)/.6);
-      /* sensation de dégât : il tremble, clignote, ses ailes claquent */
-      const tr=COLFX.choc(c.t,1.55,1.3,.4);o.dx+=(reduce?0:Math.sin(c.t*70)*8*tr);o.dy+=reduce?0:Math.cos(c.t*63)*5*tr;if(c.t>1.6&&c.t<2.3&&Math.floor(c.t*9)%2)o.flash=Math.max(o.flash,.28);o.flap=-.9*tr;o.rageF=Math.max(o.rageF,.9*tr)}
   }
   if(Q.mode==='intro'){
     const t=Q.t,e=eo(clamp01(t/2.0));
     o.lean=-.16*(1-e);o.dy+=0;o.wA=-.12+.5*Math.sin(t*(11-3.5*clamp01(t/2.4)))*(1-clamp01((t-2.2)/.6));o.off=[-30,50];o.nn=[40,-30];o.griffe=.9;o.jaw=t>1.3&&t<1.9?14:0;o.tete=-.2*(1-e);o.rageF=.5*(1-e);
   }
-  if(Q.mode==='lake'){
-    /* fin : il plonge ailes repliées, légèrement penché ; il se pose doucement dans la lave (genoux fléchis) ; puis il se redresse, déploie les ailes et repart */
-    const lt=Q.lt,sp=Q.splash,d=sp?lt-sp:0,fall=fdE(lt/1.4),e=Math.max(0,d-1.0);
-    o.rot=-.45*fall*(1-fdE(d/.5)); /* il se redresse au contact : il s'enfonce debout, pas de travers */{const k=fdE(d/.4);o.wA=(-.35*(1-k)-.5*k)*fall*(1-fdE(e/.5))+(sp?0:.08*fall*Math.sin(tt*14))} /* en tombant les ailes se lèvent et frémissent ; elles se replient au contact */o.flap=Math.sin(tt*10)*.6*fdE((e-.15)/.3);
-    o.plie=.3*fdE(d/.3)*(1-fdE((d-.6)/.4));o.eteint=.3*fall*(1-fdE(e/.4));
-    o.fissure=1;o.rage=.5+.5*fdE(e/.5);o.rageF=Math.max(.3*fall,.8*fdE(e/.5));o.tete=.1*fall-.3*fdE(e/.6);o.griffe=.55;
-    o.off=[-40,70];o.nn=[10,-10];
-  }
   return o;
 }
-/* flamme qui part vers le bas (traînée d'un corps qui monte) */
-function fdFlameDown(c,x,y,w,h,l,ph,a){c.save();c.translate(x,y);c.rotate(3.14159);COLFX.flamme(c,0,0,w,h,l,ph,a);c.restore()}
-/* plaques d'armure arrachées par le coup ultime : elles volent, tournent et retombent */
-function fdPlates(c,cx,cy,u){if(u<=0||u>=1)return;c.save();c.globalAlpha=1-u*u;
-  for(let i=0;i<8;i++){const a=i*.8+.3,v=230+(i%3)*70;FXN.pierre(c,cx+Math.cos(a)*v*u,cy+Math.sin(a)*v*u*.8+640*u*u,9+(i%3)*4,a+u*(i%2?9:-9),'feu',i%2,i)}
-  c.restore()}
 /* le Colosse et son monde : entrée (descente en battant des ailes, traînée de feu, souffle des ailes, atterrissage du Veilleur), chute (traînée, éclaboussure de lave, vapeur),
    sortie (jaillissement du four, colonnes de feu, traînée vers la cheminée). Aplats nets, aucun flou ; mouvement réduit : pas d'éclats. */
 function fdBossFx(P,X0,Y0,s,tt){
@@ -290,27 +272,15 @@ function fdBossFx(P,X0,Y0,s,tt){
     if(sp>.03)for(let i=0;i<10;i++)COLFX.flamme(ctx,cx+(i-5)*22+Math.sin(tt*9+i)*6,cy-70-i*34*sp,16,(60+50*sp),(i%2?6:-6),tt*13+i,sp*(1-i/12));
     [.9,1.25,1.7,2.25].forEach((b,k)=>{const u=(t-b)/.45;if(u>0&&u<1&&!reduce)COLFX.eclats(ctx,cx,LV,u*.5,10,['#ff9a35','#8a4c4a'],200,41+k,LV+4,420)}); /* chaque battement soulève des braises */
   }
-  if(Q.mode==='lake'){
-    const lt=Q.lt,sp=Q.splash,d=sp?lt-sp:0;
-    if(sp){
-      /* contact : une seule couronne douce de gouttes de lave */
-      LB.fx.eclabousse(ctx,cx,LV,d/.9,104,105,3);
-      if(d>=1.0){const e=d-1.0,k=fdE(e/.5);
-        /* il ressort : la lave ruisselle de son corps, quelques flammes dans son sillage, un peu de fumée à la cheminée */
-        const fi=fdE((e-.35)/.85);
-        for(let i=0;i<5;i++){const x=cx+[-52,40,-20,62,6][i],y=cy+[34,40,62,20,70][i];LB.fx.coulee(ctx,[x,y],[x-7+i%3*5,LV+4],Math.max(0,fi*1.15-i%3*.06),Math.min(1,e/.22+.2),[11,12,16,8,19][i],tt+i*.37)}
-        for(let i=0;i<4;i++)fdFlameDown(ctx,cx+(i-1.5)*24,Y0+20+i*12,12,70*k*(1-i/5),(i%2?5:-5),tt*13+i,k*(1-i/5));
-        fdPuff(ctx,738,6,e-.6,6,77);fdPuff(ctx,722,6,e-.8,6,78)}
-    }
-  }
 }
 /* il vole : jambes pendantes qui balancent un peu, plus nettement à l'entrée */
 function fdLegs(tt){const k=Q.mode==='intro'?1.6:1,w=Math.sin(tt*2.4);return {f:[-5-4*k*w,(16+6*w)*k,.05],n:[5+3*k*w,(14+6*Math.sin(tt*2.4+1))*k,-.04]}}
 function drawBoss2(){
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdPose(),b),s=FD_S;
+  GST.suit(Q,2);
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;
   QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
-  const wa=wingAngle(),wo=Q.mode==='intro'?1:(Q.mode==='lake'&&(!Q.splash||Q.lt-Q.splash<1.0))?(Q.splash?1-.7*fdE((Q.lt-Q.splash)/.5):1):Q.wo; /* à la chute les ailes restent ouvertes (elles se replient seulement dans la lave) */
+  const wa=wingAngle(),wo=Q.mode==='intro'?1:Q.wo;
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
   const R0=[30,-130];let tp=tip;
   const qP=[R0,[R0[0]+(tp[0]-R0[0])*.35,R0[1]+(tp[1]-R0[1])*.3+36*(1-T2.strike)],[R0[0]+(tp[0]-R0[0])*.7,R0[1]+(tp[1]-R0[1])*.75+58*(1-T2.strike)],tp];
@@ -318,11 +288,11 @@ function drawBoss2(){
   if(P.rot){const Cx=X0-20*s,Cy=Y0-185*s;ctx.translate(Cx,Cy);ctx.rotate(P.rot);ctx.translate(-Cx,-Cy)}
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,tt,P.rageF);ctx.restore()}
   ctx.translate(X0,Y0);ctx.scale(s,s);
-  const rig=COLOSSE.draw(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
-    plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,bl:Q.bl,
+  const rig=GST.dessine(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
+    plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,bl:Q.bl,tb:Q.time,poids:Q.poids=(Q.poids==null?1:Q.poids)*.88+(Q.mode==='play'&&!Q.atk&&!Q.cn?.12:0),sol:(QLAKE+4-Y0)/s,
     back:applyM=>{
       ctx.save();applyM();ctx.scale(.92/s,.92/s);   /* une paire d'ailes articulées */
-      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);COLOSSE.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
+      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);GST.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
       ctx.restore()},
     front:rig=>{
       const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */
@@ -430,10 +400,6 @@ function heroPose(){
     }else if(c.k==='beam'){
       glow=clamp01(t/.75);
       if(t>1.3)glow=Math.max(0,1-(t-1.3)/.3);
-    }else if(c.k==='final'){
-      /* coup ultime : le Veilleur reste au sol, un pas en avant sur son bloc ; seul le rayon vise (1er novembre) */
-      if(t<1.1){glow=t/1.1}
-      else{const u=fdE(clamp01((t-1.1)/.45));x+=28*u;glow=t<1.55?1:Math.max(.5,1-(t-1.55)/3)}
     }
     if(QR.rg){x=Q.hx;rot=0;glow=clamp01((c.t-.9)/.5)*(c.t<2.3?1:Math.max(0,1-(c.t-2.3)/.5))}
     const tgt=qBeamTarget(c);if(tgt)sa=Math.atan2(tgt[1]-(y+WH[1]),tgt[0]-(x+WH[0]));else sa=-.7;
@@ -446,16 +412,14 @@ function heroPose(){
     /* défaite : le Veilleur s'effondre du bloc sur le rebord (DG.drop plus bas) */
     x-=Math.min(p.t,.8)*40;y+=Math.min(DG.drop,p.t*140);rot=-Math.min(1.45,p.t*5);
   }
-  /* fin : le Veilleur revient debout sur son bloc et regarde le Colosse plonger, puis s'envoler */
-  if(Q.mode==='lake'){const e=fdE(clamp01(Q.lt/.6));x+=(Q.hx-x)*e;y+=(Q.hy-y)*e;sa=-1.15;glow=Q.erupt?.8:.35;rot=0}
   return{x,y,rot,sa,glow};
 }
 const WH=[34,-8];
 /* avancement du pas de côté (0 à 1 à 0, sur DG.side.dur depuis l'appui) ; 0 hors esquive, pendant un coup reçu, un contre ou la défaite */
 function qSideAge(){const p=Q.pl;return p.s==='act'?p.t:Q.time-Q.sideT}
-function qSideK(){const p=Q.pl,g=qSideAge();return Q.cn||p.s==='hurt'||p.s==='down'||Q.mode==='lake'||g<0||g>=DG.side.dur?0:Math.sin(Math.PI*g/DG.side.dur)}
+function qSideK(){const p=Q.pl,g=qSideAge();return Q.cn||p.s==='hurt'||p.s==='down'||g<0||g>=DG.side.dur?0:Math.sin(Math.PI*g/DG.side.dur)}
 /* intensité du rayon de contre (phase II) à l'instant t */
-function qBeamAl(c){const t=c.t;if(c.k==='stab')return t>=.28&&t<.62?(t<.35?(t-.28)/.07:1-(t-.35)/.27):0;if(c.k==='head')return t>=.48&&t<.85?(t<.55?(t-.48)/.07:1-(t-.55)/.3):0;if(c.k==='final')return t>=1.45&&t<3.5?Math.min(1,(t-1.45)/.1)*(t<3.2?1:1-(t-3.2)/.3):0;return 0}
+function qBeamAl(c){const t=c.t;if(c.k==='stab')return t>=.28&&t<.62?(t<.35?(t-.28)/.07:1-(t-.35)/.27):0;if(c.k==='head')return t>=.48&&t<.85?(t<.55?(t-.48)/.07:1-(t-.55)/.3):0;return 0}
 function qSwordTip(){const h=heroPose();return[h.x+WH[0]+Math.cos(h.sa)*80,h.y+WH[1]+Math.sin(h.sa)*80]}
 function drawHero2(){
   const h=heroPose(),t=Q.time,p=Q.pl,c=Q.cn;
@@ -464,8 +428,8 @@ function drawHero2(){
   const sk=qSideK(),pose=c?'counter':sk>0?'dodgeSide':p.s==='hurt'?'hurt':p.s==='down'?'fall':'idle';
   const opt={k:sk,dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
-  /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre et devant le lac */
-  if(c||Q.mode==='lake')Object.assign(opt,{hand:WH,sa:h.sa,L:80});
+  /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
+  if(c)Object.assign(opt,{hand:WH,sa:h.sa,L:80});
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;LB.drawWatcher(ctx,h.x+DG.side.gx,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   const ent=Q.mode==='intro';if(ent)RET.entree(h,opt,Q.t);   /* il se reçoit pieds en avant et amortit */
@@ -474,7 +438,7 @@ function drawHero2(){
 function drawFx2(){
   const S=R||Q;
   if(R)fxPoser(R.sparks,DECK);
-  fxEtincelles(S.sparks,S===Q&&Q.mode==='lake'?3:0); /* fin de phase II : une étincelle sur trois */
+  fxEtincelles(S.sparks,0);
   ctx.globalAlpha=1;
   /* effets d'impact dans la DA actuelle : aplats nets (étoiles d'or et de crème, flammes découpées), plus d'anneaux, de dégradés ni de bleu ; mêmes effets pour les phases II et III */
   for(const r of S.rings){
@@ -513,14 +477,13 @@ function drawHints2(){
 }
 
 
-/* ripostes après esquive parfaite (dessin seulement, dans les durées du jeu : estoc .35 / fin 1.15, tête .55 / 1.45, rayon .85 / 1.65, coup ultime 1.55) :
+/* ripostes après esquive parfaite (dessin seulement, dans les durées du jeu : estoc .35 / fin 1.15, tête .55 / 1.45, rayon .85 / 1.65) :
    griffes = éclat à bout portant ; ailes = aile déchirée par le rayon ; débris = bloc renvoyé au bâton ; cri = rayon dans la gueule (le jeu n'a pas de riposte au cri) ;
-   attaque finie par la queue = queue clouée et éteinte ; coup ultime = la lumière sort par les fissures */
-const FD_LUX=['rgba(255,206,104,.55)','#ffe9a0','#fffbea'];
+   attaque finie par la queue = queue clouée et éteinte */
 function drawCnFx(){
   const c=Q.cn;if(!c||QR.rg)return; /* fin de rage : la riposte du creuset a ses propres effets (fdRipFx) */
   const tt=reduce?0:Q.time,tip=qSwordTip(),to=qBeamTarget(c);
-  {const al=qBeamAl(c);if(al>0&&!(c.k==='head'&&QR.kind==='wings')){const w=c.k==='final'?26*(1+.08*Math.sin(tt*50)):16;lanternBeam(tip,to,w,al)}}
+  {const al=qBeamAl(c);if(al>0&&!(c.k==='head'&&QR.kind==='wings')){lanternBeam(tip,to,16,al)}}
   if(c.k==='beam'){
     /* contre des débris : la lumière monte vers la voûte, puis trois colonnes tombent d'en haut sur le Colosse, au moment de l'éclat de dégât */
     if(c.t>=.2&&c.t<.62){const u=fdE((c.t-.2)/.3);ctx.save();ctx.globalAlpha=u<1?1:Math.max(0,1-(c.t-.5)/.12);COLFX.poly(ctx,[[tip[0]-4,tip[1]],[tip[0]-2,tip[1]-(tip[1]+10)*u],[tip[0]+2,tip[1]-(tip[1]+10)*u],[tip[0]+4,tip[1]]],'#ffe9a0');ctx.restore()}
@@ -551,39 +514,25 @@ function drawCnFx(){
     ctx.restore();
     if(c.t>.5){COLFX.etoile(ctx,to[0],to[1],80*Math.max(0,1-(c.t-.5)*3.3),10,.2,'#ffd66a',.4);if(!reduce)COLFX.eclats(ctx,to[0],to[1],c.t-.52,16,['#ffe58a','#fffbea','#ff9a35'],260,88,null,420)}
   }
-  if(c.k==='final'&&c.t>=1.55&&c.t<3.6){
-    /* le coup ultime : plaques d'armure arrachées, flammes qui sortent des fissures, arc de lumière à l'impact */
-    {const u=(c.t-1.55)/1.2,cx=Q.bx-20,cy=Q.by-4;fdPlates(ctx,cx,cy,u);
-     const jf=Math.max(0,1-(c.t-1.6)/1.6);[[-30,-60],[20,-20],[-60,10],[35,50],[-10,-110],[60,-80]].forEach(([x,y],i)=>COLFX.flamme(ctx,cx+x,cy+y,10,70*jf,(i%2?8:-8),tt*15+i,jf));
-     if(c.t<1.95){const v=(c.t-1.55)/.4;COLFX.etoile(ctx,cx,cy,260*(1-v*.6),16,.1,'rgba(255,214,110,.5)',.4)}}
-    /* la lumière ressort par les fissures du Colosse */
-    const jet=fdE((c.t-1.6)/.4)*(1-fdE((c.t-3.0)/.5)),cx=Q.bx-20,cy=Q.by-4;
-    if(jet>0){
-      LB.fx.lames(ctx,cx,cy,14,300*jet,11,.5+Math.sin(tt*3)*.05,17*jet,FD_LUX);
-      COLFX.etoile(ctx,cx,cy,40+30*jet+Math.sin(tt*30)*6,10,tt*4,'#fffbea',.4);
-    }
-  }
 }
 function qBeamTarget(c){
   if(QR.rg&&QR.geo&&QR.front)return c.dmg?QR.front:fdG(QR.geo.cut); /* fin de rage : le rayon vise le câble, l'éclat de dégât la tête où tombe la lave */
-  return c.k==='head'?[Q.bx,Q.by-92]:c.k==='beam'?[Q.bx-30,Q.by-4]:c.k==='final'?[Q.bx-20,Q.by-4]:[Q.bx-30,Q.by-4];
+  return c.k==='head'?[Q.bx,Q.by-92]:c.k==='beam'?[Q.bx-30,Q.by-4]:[Q.bx-30,Q.by-4];
 }
 function renderQ(){
   qLayout();
+  if(Q.mode==='lake'){FONDE.render(ctx,Q.lt,RUN.on?FF.epreuve:0);return}   /* sa défaite : 39-p2-fin.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();
-  if(Q.shake>0&&!reduce&&LB.access.get('shake')){const sk=Q.mode==='lake'?.35:1;ctx.translate(rand(-1,1)*Q.shake*sk,rand(-1,1)*Q.shake*sk)} /* fin de phase II : secousse adoucie */
-  if(Q.cn&&Q.cn.k==='final'&&!reduce){const k=COLFX.choc(Q.cn.t,1.55,1,.2)*7;ctx.translate(rand(-1,1)*k,rand(-1,1)*k)} /* le coup ultime secoue l'écran en plus */
+  if(Q.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*Q.shake,rand(-1,1)*Q.shake);
   DYN.cam(Q,2);
   fdRec();
   FDN.back();
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
-  fxNuit(Q.flash*(Q.mode==='lake'?.3:1));
-  ctx.save();ctx.translate(0,qDive());
+  fxNuit(Q.flash);
   drawBoss2();
-  ctx.restore();
   FDN.dessus();
   drawHits2();
   drawHero2();
@@ -597,7 +546,6 @@ function renderQ(){
   fxBlesse(Q.hurt);
   let fade=0;
   if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);
-  if(Q.mode==='lake'&&Q.splash)fade=clamp01((Q.lt-Q.splash-1.9)/.9);
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
   if(Q.mode==='intro')planEntree(ctx,Q2_IN,Q.t,Q2_IN.nom,LORE[2].eye);
 }

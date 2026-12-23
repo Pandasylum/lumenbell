@@ -20,7 +20,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,J={contres:0,scenes:[],retour
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.entre(2);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-douze','4-repos','4-piege'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.scenes.includes('rage11')&&r.scenes.includes('serie2')&&r.scenes.endsWith('ultime2')&&r.scenes.includes('rage22')===(d==='hard')&&r.renvois>0===(d==='hard')&&r.bl===(d==='hard'?'0,1,2':'0,1')&&r.serre>=1.1);
-    if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(6000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
+    if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
     r=await part({joue:1,soigne:1,rate:11,max:320});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0);
     r=await part({joue:1,leurre:1,max:320});dit('appuie sur les leurres',r,r.mode==='ko'&&r.perdus===0&&r.retours>0);
