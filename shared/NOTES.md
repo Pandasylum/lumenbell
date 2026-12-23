@@ -170,3 +170,7 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 23 déc. 2026 · Une seule fenêtre à la fois
 
 `LB.scene.passe()` ferme la pause avant de mener la scène à sa fin ; `LB.pause.show()` ne fait rien quand le menu est ouvert (perte de la fenêtre en combat). Contrôlé dans tous les chapitres par `tests/squelette-page.js` (`regles`, cas « déjà vue »).
+
+## 23 déc. 2026 · Tenirs : `LB.tenir`
+
+`29-tenir.js` : règle pure, sans dessin de sort. `pas()` rend les tenirs finis, le chapitre compte. Temps dans `LB.TENIR_T`. Le relâcher d'un vortex s'ouvre à `b - LB.hero.dur('dodge').act`. Un tenir raté sans dôme garde sa place jusqu'à `b` : l'appui en retard doit encore faire éclater un dôme, la série ne se ferme donc qu'à `b`. Utilisé par le modèle ; C2, C3, C4 gardent leur code, contrôlé par `tests/tenirs.js`.

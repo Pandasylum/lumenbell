@@ -1,6 +1,7 @@
 /* ---------- phase III : tables (décisions docs/decisions/2026-12-21-c4-p3-sorts.md et 2026-12-22-c4-p3-code.md) ----------
    Trois parties : le Scribe, le Grand Blanc, le Grand Blanc avancé. L'avance et la durée de chaque coup sont dans P3 (49 : LEAD, TAIL, K) ; les PV et les rages dans LB.BOSS_OVERRIDE (shared/js/18-boss-diff.js). */
 const P3T={
+  debut:1,                                    /* calme avant la première attaque */
   suite:{sort:1.7,rage:2.1,rate:.6},          /* du contre à la fin du tour ; après un tour manqué */
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */

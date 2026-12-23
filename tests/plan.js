@@ -30,6 +30,7 @@ const GROUPES=[
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','hub'].map(c=>['calques.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
  ...['ch1','ch2','ch3','ch4'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
 ];
@@ -69,7 +70,8 @@ async function groupe(nom,C){const g=GROUPES.find(g=>g.nom===nom);if(!g)throw ne
 function verif(){const errs=[],plan=new Set(GROUPES.flatMap(g=>g.t.map(([c])=>fichierDe(c)))),la=fs.readdirSync(__dirname).filter(f=>f.endsWith('.js'));
   for(const f of la)if(!plan.has(f)&&!AIDES.includes(f)&&!OUTILS[f])errs.push(f+' : ni dans le plan, ni dans OUTILS (tests/plan.js)');
   for(const f of [...plan,...AIDES,...Object.keys(OUTILS)])if(!fs.existsSync(path.join(__dirname,f)))errs.push(f+' : cité par le plan, absent');
-  for(const c of fs.readdirSync(path.join(__dirname,'../chapters'))){const id=c.slice(0,3);if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([,q])=>q.split(' ').includes(id))))errs.push(c+' : aucun test dans le plan')}
+  for(const c of fs.readdirSync(path.join(__dirname,'../chapters'))){const id=c.slice(0,3);if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([,q])=>q.split(' ').includes(id))))errs.push(c+' : aucun test dans le plan');
+    if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([t])=>t==='tenirs.js '+id)))errs.push(c+' : « tenirs.js '+id+' » absent du plan (docs/GRAMMAIRE-SORTS.md, contrôle automatique)')}
   console.log('errs',errs);return errs.length?1:0}
 
 if(require.main===module)(async()=>{const [quoi,a,b]=process.argv.slice(2);

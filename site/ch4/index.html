@@ -2524,6 +2524,28 @@ LB.parfait=(()=>{
   return{T,init:o=>{O=o||{}},arret,fin:rompre,contre,draw,
     reset(){LB.contre.reset();H.length=0;ST=null;hudAt=0;hudArgs=null},
     hud(n,max,m){hudArgs=[n,max,m];return hudAt&&now()<hudAt?Math.min(max,n+1):n}}})();
+LB.TENIR_T={passe:.1,grace:.3,chute:.14,boule:.2,fin:.12,ambre:.75};   
+LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.t0>T.ambre*d.fatigue(),
+  brise=(d,t,bleu)=>{d.bleu=bleu||!(d.amb||alerte(d,t));d.brise=t;d.t0=null;if(d.bris)d.bris()};
+  return{alerte,
+    neuf:o=>Object.assign({t0:null,brise:null,bleu:true,amb:false},o),
+    leve(d,t){if(d.t0==null){d.t0=t;d.amb=false}},
+    relache(d,t){d.amb=alerte(d,t);d.t0=null},
+    tard(d,L,t){const h=L.find(h=>t<h.b&&(h.tombe!=null||h.res==='rate'));if(!h)return false;if(h.res&&!h.tard){h.tard=true;brise(d,t,true)}return true},
+    pas(d,L,t){const F=[],finit=(h,r)=>{h.res=r;F.push(h)};let casse=d.t0!=null&&t-d.t0>d.fatigue();
+      const leve=d.t0!=null&&!casse;
+      for(const h of L){if(h.res||t<h.a)continue;
+        if(h.tombe!=null){if(t>=h.tombe)finit(h,'rate');continue}
+        if(h.pris==null){if(leve)h.pris=t;else{if(t>=h.a+(h.autour?T.grace:T.passe))finit(h,'rate');continue}}
+        if(leve&&t<h.b)continue;
+        if(h.vortex?!leve&&!casse&&t>=h.b-LB.hero.dur('dodge').act:t>=h.b-(casse?0:T.fin)){finit(h,'ok');continue}
+        h.tombe=t+(h.vortex?T.boule:T.chute);casse=true}   
+      if(casse)brise(d,t);
+      return F},
+    force:(d,t)=>d.t0!=null?LB.domeAlpha(t-d.t0):d.brise!=null?Math.max(0,1-Math.pow((t-d.brise)/T.chute,2)):0,
+    dessine(c,x,y,d,t,ca){const u=d.brise!=null?t-d.brise:-1;
+      if(u>=0&&u<LB.DOME_CRUSH&&d.t0==null)LB.domeCrush(c,x,y,LB.DOME_FX.r,u/LB.DOME_CRUSH,{bleu:d.bleu,ca});
+      else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4}};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
@@ -3913,7 +3935,8 @@ function tardC4(){const r=S.passe;if(!r||gt>r.e)return false;if(!r.vu){r.vu=true
 const tenuC4=()=>S.held&&(gt-S.pressT>=LB.HERO_T.release.min||LB.hero.stops(S.pl)),lacheC4=(q,f)=>q.brise!=null||!S.held&&gt<f;
 function briseC4(q){if(q.brise==null){q.brise=S.serre=gt;domeBrise()}return gt>=q.brise+CASSE.chute-1e-6}
 const arretC4=(x,y)=>{son('arret');LB.contre.note(x,y,VY+4,false)},visees=L=>L.filter(q=>q.g!=='tenir'&&q.g!=='rien').length;   
-function leveC4(G,saut){if(!S.held||gt-S.pressT<LB.HERO_T.release.min||G.charge||G.act.some(a=>a.k==='tenir'?a.rel==null:a.k!=='block'&&gt-a.t0<saut))return;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});G.act.push({k:'tenir',t0:gt,rel:null})}
+function leveC4(G,saut,k){if(!S.held||gt-S.pressT<LB.HERO_T.release.min||G.charge||G.act.some(a=>a.k==='tenir'?a.rel==null:a.k!=='block'&&gt-a.t0<saut))return false;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});G.act.push({k:k||'tenir',t0:gt,rel:null});return true}
+const perduC4=(b,T,e)=>{if(!b.perdu&&gt>e-T.ferme+CASSE.grace){b.perdu=true;passeC4(e)}};
 function cedeC4(G){domeBrise();S.held=false;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});$('ward').classList.remove('down')}
 const eclateC4=()=>{const u=S.brise?gt-S.brise.t:-1;return u>=0&&u<LB.DOME_CRUSH?u:-1};
 function domeC4(c,x,y,a,T){const u=eclateC4();if(u>=0)LB.domeCrush(c,x,y,LB.DOME_FX.r,u/LB.DOME_CRUSH,{ca:CASSE.angle,bleu:S.brise.bleu});else if(a>0)LB.drawDome(c,x,y,{a,t:T,warn:alerteC4()})}
@@ -4791,20 +4814,22 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
 function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(tenu===true)return arretC4(...P2G.bouclier);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){if(b.long)passeC4(b.k==='taille'?gt+CASSE.abat:s.t0+b.t);const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-(y.long||0)-b.t:99);if(b.k==='taille'){b.t=heureP2(s);b.long=0;s.K=SE4.cles(s,s.de)};S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
-function jugeP2(s){const p=S.pl,t=heureP2(s),n=s.b.find(b=>!b.res);if(n&&n.g==='tenir')leveC4(S.g,P2T.saut[0]);
+function jugeP2(s){const p=S.pl,t=heureP2(s),n=s.b.find(b=>!b.res);if(n&&n.g==='tenir')leveC4(S.g,P2T.saut[0]);else if(n&&n.g==='lacher'&&n===cibleP2()&&leveC4(S.g,P2T.saut[0],'boule'))absorbeP2(n);
   for(const b of s.b.slice()){if(finiP2(b))continue;if(b.tot){if(gt>=b.tot){rateP2(s,b);if(S.mode!=='play')return}continue}const de=b.t-(b.long||0);
     if(b.res==='tient'){if(lacheC4(b,s.t0+b.t-CASSE.fin)){if(briseC4(b))rateP2(s,b)}else if(t>=b.t)reussiP2(s,b,false,true)}
-    else if(t<de)continue;
+    else if(t<de){if(b.g==='lacher'&&!b.pris)perduC4(b,VTX4.TV.ombre,s.t0+b.t);continue}
     else if(b.g==='rien')b.res='rien';
     else if(b.long){if(tenuC4())b.res='tient';else if(b.k!=='ronde'||t>=de+CASSE.grace)rateP2(s,b);else if(!b.pince&&t>=de+CASSE.grace-CASSE.chute){b.pince=true;S.serre=gt}}   
+    else if(b.g==='lacher'&&S.g.charge&&S.g.charge.b===b){cedeC4(S.g);S.g.charge=null;romptP2(b)}   
     else if(LB.hero.stops(p))reussiP2(s,b,LB.hero.perfect(p,gt),b.g==='lacher'?'release':false);
     else rateP2(s,b);
     if(S.mode!=='play')return}}
 const lacheBoule=()=>{const G=S.g;G.charge=null;for(const a of G.act)if(a.rel==null)a.rel=gt};
 function cibleP2(){const s=scene();if(!s||S.g.etat!=='serie')return null;const t=heureP2(s);let m=null;for(const b of s.b){const de=b.t-(b.long||0);if(!b.res&&!b.tot&&b.t>t-.03&&de-t<P2T.vue[b.g]&&(!m||b.t<m.t))m=b}return m}
+const absorbeP2=b=>{const G=S.g;G.charge={t0:gt,b};G.act[G.act.length-1].n=b.n;b.pris=true;son('charge')};
 function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='lacher'){G.charge={t0:gt,b};G.act.push({k:'boule',t0:gt,rel:null,n:b.n});son('charge');return}
+  if(g==='lacher'){G.act.push({k:'boule',t0:gt,rel:null});absorbeP2(b);return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
   if(g==='rien'&&b.t-heureP2(scene())<P2S.leurre.a)renvoie(b)}
@@ -5515,6 +5540,7 @@ const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='bou
   const puce=(c,x,y,r,k,al,j,z)=>{const g=c.globalAlpha;c.globalAlpha=g*al;if(z>.02)SO4.lambeau(c,x,y,r,.3*k*Math.min(1,z*2));c.globalAlpha=g},[ar,av]=vortex(o,puce);DOS.push(()=>{glisse(c,t,U,Z,de);ar(c)});dev.push(()=>{av(c);const q=o.rate;if(q!=null)MAT.ombre.ecl.forEach((m,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-q)/.8),22,[150,120,80][i],m,9+i))})};
 return{p3,p2,secoue,TV,DOS,EN}})();
 const P3T={
+  debut:1,                                    
   suite:{sort:1.7,rage:2.1,rate:.6},          
   souv:{avant:.5,apres:.3,gain:1.05},         
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   
@@ -6845,15 +6871,16 @@ function rate3(b){if(b.from!=null)passeC4(b.k==='feuillet'?gt+CASSE.abat:S.g3.t0
   S.hp--;S.hits++;G.touche=gt;G.charge=null;lache3();son('touche');secoue(CHOC.touche);LB.feats.hit(GEST[b.k]==='tenir'?'hold':'tap');vies();
   P3.perdu(sg,P3T.suite.rate);if(S.hp<=0)meurt()}
 const lache3=()=>S.g3.act.forEach(a=>{if(a.rel==null)a.rel=gt});
-function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);
+function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);else if(n&&GEST[n.k]==='relache'&&n===cible3()&&leveC4(G,P3T.saut,'charge'))absorbe3(n);
   for(const b of sg.beats){if(b.res==='ok'||b.res==='rate')continue;const g=GEST[b.k];
     if(b.res==='tient'){if(lacheC4(b,G.t0+b.t-CASSE.fin)){if(briseC4(b))rate3(b)}else if(t>=b.t)arrete3(b,false,true);if(S.mode!=='play')return;continue}
     if(g==='tenir'&&b.from!=null){if(t<b.from+(b.k==='feuillet'?0:CASSE.grace))break;if(tenuC4())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
-    if(t<b.t){if(b.k!=='larme'||b.tot||b.h0!=null||t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   
+    if(t<b.t){if(g!=='relache'||b.tot||b.h0!=null)break;if(b.k!=='larme'){perduC4(b,VTX4.TV[b.k],G.t0+b.t);break}
+      if(t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   
     if(g==='libre'){b.res='ok';continue}
     if(g==='rien'){if(t<b.t+P3T.souv.apres)break;b.res='ok';son('souvenir');continue}
     if(g==='tenir')tenuC4()?arrete3(b,false,true):rate3(b);
-    else if(g==='relache')rate3(b);
+    else if(g==='relache'){if(G.charge&&G.charge.b===b){cedeC4(G);G.charge=null;rompt3(b)}else rate3(b)}   
     else LB.hero.stops(p)?arrete3(b,LB.hero.perfect(p,gt),false):rate3(b);
     if(S.mode!=='play')return}}
 function renvoie3(b){const G=S.g3;P3.renvoie(G.sg,b,temps3());b.res='ok';G.soin=gt+P3T.souv.gain;son('renvoi');LB.feats.spoil('souvenir')}
@@ -6862,10 +6889,11 @@ function cible3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg||G.passage)return null;
     if(g==='rien'){if(t>b.t-P3T.souv.avant)return b;if(t<b.t)return null;continue}
     return b.t-t<P3T.vue[g]+(b.from!=null?b.t-b.from-1:0)?b:null}
   return null}
+const absorbe3=b=>{S.g3.charge={t0:gt,b};b.h0=b.h1=temps3();b.T0=b.t;son('charge')};
 function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
   if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='relache'){G.charge={t0:gt,b};b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
+  if(g==='relache'){G.act.push({k:'charge',t0:gt,rel:null});absorbe3(b);return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='rien')renvoie3(b);
   G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut')son('elan')}
@@ -6892,7 +6920,7 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   if(G.part>1){const P=PARTIES[G.part],k=seuils().indexOf(S.bossHp),o=S.bossHp<=LB.BOSS_RULES.finalHp?P.ult:k>=0?P.rages[k]:null,b=sac3(G.bl);if(o&&o.bl)b[o.bl]=1;if(P3.BLW.prevoir(G.part===3?1:0,b))return}
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:true});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
-function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}
+function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=P3T.debut;sg.ok=sg.parf=0;pose3(sg)}
 function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 function pret3(){const G=S.g3;if(G.pret)return true;const n=G.part===1?'salle':'requin';if(P3.prepare(n)||G.part>1&&P3.BLW.prevoir(G.part===3?1:0,sac3(G.bl))){S.t0=gt;G.t0=gt;return false}G.pret=true;G.clair=gt;return true}
 const sac3=L=>{const b={};L.forEach(x=>{b[x]=1});return b};

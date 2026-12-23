@@ -13,8 +13,10 @@ function tardC4(){const r=S.passe;if(!r||gt>r.e)return false;if(!r.vu){r.vu=true
 const tenuC4=()=>S.held&&(gt-S.pressT>=LB.HERO_T.release.min||LB.hero.stops(S.pl)),lacheC4=(q,f)=>q.brise!=null||!S.held&&gt<f;
 function briseC4(q){if(q.brise==null){q.brise=S.serre=gt;domeBrise()}return gt>=q.brise+CASSE.chute-1e-6}
 const arretC4=(x,y)=>{son('arret');LB.contre.note(x,y,VY+4,false)},visees=L=>L.filter(q=>q.g!=='tenir'&&q.g!=='rien').length;   /* visees : les coups qui comptent pour un critique */
-/* bouton déjà tenu quand un tenir devient le prochain coup : le dôme se lève, une fois retombé s'il sautait */
-function leveC4(G,saut){if(!S.held||gt-S.pressT<LB.HERO_T.release.min||G.charge||G.act.some(a=>a.k==='tenir'?a.rel==null:a.k!=='block'&&gt-a.t0<saut))return;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});G.act.push({k:'tenir',t0:gt,rel:null})}
+/* bouton déjà tenu quand un tenir devient le prochain coup : le dôme se lève, une fois retombé s'il sautait. k : ce que le dôme fait, tenir, ou absorber un vortex (vrai quand il vient de se lever) */
+function leveC4(G,saut,k){if(!S.held||gt-S.pressT<LB.HERO_T.release.min||G.charge||G.act.some(a=>a.k==='tenir'?a.rel==null:a.k!=='block'&&gt-a.t0<saut))return false;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});G.act.push({k:k||'tenir',t0:gt,rel:null});return true}
+/* un vortex que personne n'absorbe : passé la grâce, il se referme ; il touchera à l'instant e, et le dôme n'a plus le temps de se lever */
+const perduC4=(b,T,e)=>{if(!b.perdu&&gt>e-T.ferme+CASSE.grace){b.perdu=true;passeC4(e)}};
 /* à bout de fatigue */
 function cedeC4(G){domeBrise();S.held=false;G.act.forEach(a=>{if(a.rel==null)a.rel=gt});$('ward').classList.remove('down')}
 /* l'image : le dôme entier, qui prévient, ou ses éclats, dans sa couleur */

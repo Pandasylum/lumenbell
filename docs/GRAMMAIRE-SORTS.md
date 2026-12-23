@@ -32,7 +32,7 @@ Les mêmes suites partout (Kevin, 23 déc. 2026, 20 h 03 à 21 h 37).
 |---|---|---|
 | tient jusqu'à la fin | le sort ne s'arrête jamais net, il ne rentre jamais dans le dôme | 0 |
 | ne fait rien | le sort traverse le Veilleur et le touche | -1 |
-| relâche trop tôt, ou fatigue | le dôme se brise **toujours**, là où le sort pesait ; le sort retombe et touche 0,14 s après | -1 |
+| relâche trop tôt, garde un vortex sans jamais relâcher, ou fatigue | le dôme se brise **toujours**, là où le sort pesait ; le sort retombe et touche 0,14 s après | -1 |
 | appuie trop tard | le coup est déjà compté ; l'appui lève un dôme qui éclate aussitôt, rien ne se tient | -1, un seul |
 
 - Éclats de la couleur du dôme : bleus, ambre si l'alerte de fatigue était commencée.
@@ -65,4 +65,16 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 | C2, Voix et Ancien | le bouton lève un dôme si une vague est le prochain coup, sinon il esquive ou bloque | `2026-12-23-c2-tenirs.md` |
 
 ## Avant de coder un sort
-Planche avant / après avec la barre des temps sous l'image (annonce, geste, contact, récupération), validée par Kevin. Temps dans les tables du chapitre. Commun : `LB.hero` (gardes, fatigue, relâcher), `LB.vortex`, `LB.drawDome`, `LB.contre`.
+Planche avant / après avec la barre des temps sous l'image (annonce, geste, contact, récupération), validée par Kevin. Temps dans les tables du chapitre. Commun : `LB.tenir` (quand le dôme se brise, quand le coup compte), `LB.vortex` (la boule), `LB.flot` (ce qui passe par-dessus le dôme), `LB.hero` (gardes, fatigue, relâcher), `LB.contre`.
+
+Sorts des Chapitres V, VI et VII : leurs planches sont nées avant cette page ou à côté d'elle. Avant de les coder, relire chaque tenir et chaque vortex de la planche face aux tableaux ci-dessus ; un écart se montre à Kevin, il ne se code pas.
+
+## Contrôle automatique
+`tests/tenirs.js`, lancé par la CI à chaque chapitre modifié. Un robot joue le vrai combat dans les trois difficultés et prend chaque tenir de six façons : il tient, ne fait rien, relâche trop tôt, appuie trop tard, donne un appui bref, va au bout de la fatigue ; un vortex, il le garde aussi sans jamais relâcher. Échec si :
+- un tenir réussi coûte un PV, ou un raté en coûte autre chose qu'un seul ;
+- le dôme ne se brise pas à l'instant du raté, ou le coup n'arrive pas 0,1 à 0,3 s après ;
+- sans dôme, un sort qui passe dessus touche plus de 0,2 s après le contact, ou un sort qui tourne ne laisse pas le temps de réagir ;
+- la première attaque d'une phase arrive avant 1 s ;
+- un tenir joué n'est pas déclaré dans `CHAPITRES` avec sa lecture, « dessus » ou « autour ».
+
+Un chapitre neuf naît conforme : le modèle (`tools/modele-chapitre/`) porte un sort de chaque lecture et un vortex, déjà branchés sur `LB.tenir`. `tests/plan.js --verif` refuse un chapitre sans sa ligne `tenirs.js chN`.

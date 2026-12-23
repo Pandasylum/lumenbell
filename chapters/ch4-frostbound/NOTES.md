@@ -41,3 +41,5 @@
 - 23 déc. 2026 : intro et outro (docs/decisions/2026-12-23-c4-films.md). `CT4` porte les pistes ; un cadrage passe par `CI.cadre(c, cam, lt)`, borné au dessin. Un meuble neuf se dessine par `M4` (`salle5`, `incline`, `tab5`), jamais à l'œil. La planche c4-films ne se rebâtit plus sur le jeu. Pour cuire une pièce de gros plan : `kM(finesse, agrandissement du plan)`.
 
 - 23 déc. 2026 : tenirs et vortex (docs/decisions/2026-12-23-c4-tenirs.md). `CASSE`, `VTX4`, `LB.flot`. États : `S.brise` (dôme brisé), `S.serre` (le sort se referme), `S.passe` (un sort tenu l'a touché et passe encore), `S.amb` (alerte de fatigue). Ce qui tourne autour de lui multiplie son rayon par `pinceC4()`. La boule d'un vortex se compte depuis `b.T0`, le coup d'origine : `b.t` bouge quand on relâche.
+
+- 23 déc. 2026 : tenirs, trois restes trouvés par `tests/tenirs.js` (docs/decisions/2026-12-23-controle-tenirs.md). `perduC4` : étoile ou ombre que personne n'absorbe, l'appui en retard fait éclater le dôme. `leveC4(…, 'charge' | 'boule')` : bouton gardé en avance, le vortex se forme. Boule jamais relâchée : `cedeC4` puis `romptP2` ou `rompt3`. `P3T.debut` : 1 s de calme en phase III.

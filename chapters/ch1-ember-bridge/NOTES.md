@@ -196,3 +196,7 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 ## 23 déc. 2026 · Souffle : fenêtre commune
 
 - `stopsPf(p)` sans réglage pour le souffle (phases I et III) : plus de `T.flwin`, `BRW`, `BASEW` ni `fm`. Le bot (`tests/ch1-bot.js`) et la copie de test ne les lisent plus.
+
+## 23 déc. 2026 · Calme du début
+
+- `T.calme` (1 s) avant la première attaque des phases II et III (0,6 et 0,7 s avant) ; la phase I garde 1,2 s. Contrôlé par `tests/tenirs.js ch1`.
