@@ -117,7 +117,7 @@ const FXN=(()=>{
   function gerbe(c,u,B,t){if(u>=1)return;const o=eo(u*2.2),f=1-sm((u-.3)/.66),M=13;for(let j=0;j<4;j++){const k=[1,.8,.56,.32][j]*(1-.35*u*Math.min(1,j));if(f<=.03)break;for(let i=0;i<M;i++){const a=-Math.PI+(i+.5)/M*TAU+Math.sin(i*5.3)*.16,up=.72+.38*Math.max(0,-Math.sin(a)),R=(46+72*((i*7)%5+1)/5)*B*o*k*up*(.55+.45*f),r=(26+20*f)*B*o*k*f,w=.5*TAU/M*(.25+.75*f),tw=.05+.1*Math.sin(t*11+i);
         p(Math.cos(a-w)*r,Math.sin(a-w)*r);p(Math.cos(a-w*.35+tw*.25)*R*.78,Math.sin(a-w*.35+tw*.25)*R*.78);p(Math.cos(a+tw)*R*1.16,Math.sin(a+tw)*R*1.16);p(Math.cos(a+w*.4+tw*.1)*R*.62,Math.sin(a+w*.4+tw*.1)*R*.62)}lisse(c,T4[j])}
     for(let i=0;i<8;i++){const a=-Math.PI*(.06+.88*i/7),v=cl((u-.12)/.8);if(v<=0||v>=1)continue;const d=(70+34*(i%3))*B*(.6+.8*eo(v)),z=1-v;lambeau(c,Math.cos(a)*d,Math.sin(a)*d-26*v,7*z*B,44*z*B,Math.cos(a)*16,t*9+i)}}
-  return{braise,lambeau,rugi,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
+  return{lame,braise,lambeau,rugi,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,tornade,geyser,trois,croissant,fuseau,fumee,poussiere,pierre,sillage,rayon,charge,boule,vague,volutes,vol};
 })();
 
 /* ===== COLFX : les aides de dessin que se partagent les trois phases (réaction, aplat, éclat d'impact, éclats, flammes, jet) =====

@@ -426,5 +426,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
 
+- Chapitre I, fin de la phase I : le Colosse brise le pont, s'accroche au bord, fixe le Veilleur, puis lâche.
+- Chapitre I, fin de la phase II : il se fissure, tombe sur le dos dans la lave ; après un silence, il en jaillit, ailes brûlées, et part par la cheminée.
+- Chapitre I, mort du Colosse : le Veilleur lui saute dessus, tranche ses ailes et frappe au cœur ; il s'écroule, se redresse à genoux sans arme, et la pierre monte jusqu'à ses yeux.
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
