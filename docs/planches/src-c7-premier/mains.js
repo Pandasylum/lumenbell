@@ -9,7 +9,7 @@ const dans=(c,x,y,a,k,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k,k*s
 const poignet=(n,x,y,a,k,s)=>{const [X,Y]=W[n],x1=X*k,y1=Y*k*s,C=Math.cos(a),S=Math.sin(a);return[x+x1*C-y1*S,y+x1*S+y1*C]};
 const YD=[-7.8,-2.5,2.8,7.7],LD=[1,1.12,1.06,.9];
 /* le poing vu de dos, sur une hampe verticale ; l'avant-bras arrive par la droite. ou 0 à 1 : la main s'ouvre, avant de saisir */
-function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4,u=o.ou||0;dans(c,x,y,a,k,s,()=>{
+function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4,u=o.ou||0;dans(c,x,y,a,k,s,()=>{if(o.fx)c.scale(o.fx,1);
   doigt(c,[[11,-7],[4+2*u,-12.6-2*u],[-hw*.2+1*u,-14.6-5*u]],2.9,m,v-.02);ongle(c,-hw*.2+u,-15-5*u,-.4,m,v);
   piece(c,'M22 -6.4Q13 -10.8 5 -10.6Q2 0 5 10.6Q13 10.6 22 6.6Q24 0 22 -6.4Z',v,{r:m,w:2,n:4,t:.3,e:1});
   for(let i=3;i>=0;i--){const y=YD[i],X=-hw-2.6-6*u*LD[i];doigt(c,[[6,y],[X*.5+1.5,y-.7-1.5*u*(1.5-i)],[X,y+.4-3.4*u*(1.5-i)]],2.75,m,v+.05-.04*i)}
