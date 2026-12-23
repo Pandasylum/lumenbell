@@ -6,24 +6,28 @@ const FINV=(()=>{
  const EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'],PIER=['#8d90bc','#5d6092','#3c3a68','#d5dcf6'],OR=[[1,'#c9731c'],[.7,'#ffb84a'],[.42,'#ffe58a'],[.18,'#fffbea']];
 
  /* ---- cadrage : lent, jamais plus serré que la scène ne le demande ; toujours dans l'image ---- */
- const CAM=piste([[0,{z:1,x:480,y:270}],[3.3,{z:1,x:480,y:270}],[4.3,{z:1.13,x:600,y:242}],[5.4,{z:1.12,x:620,y:241}],[5.92,{z:1.07,x:616,y:253}],[6.12,{z:1.24,x:640,y:230}],[6.36,{z:1.34,x:642,y:232}],[7.3,{z:1.1,x:560,y:256}],[7.9,{z:1.06,x:540,y:270}],[8.52,{z:1.1,x:540,y:290}],[9.5,{z:1.2,x:560,y:310}],[10.6,{z:1.2,x:545,y:306}],[11.3,{z:1.02,x:480,y:270}],[11.9,{z:1,x:480,y:270}],[12.4,{z:1,x:480,y:270}],[13.7,{z:1.06,x:486,y:258}],[14.6,{z:1.03,x:480,y:262}],[16,{z:1,x:480,y:270}]]);
+ const CAM=piste([[0,{z:1,x:480,y:270}],[3.3,{z:1,x:480,y:270}],[4.3,{z:1.13,x:600,y:242}],[4.72,{z:1.08,x:612,y:240}],[4.95,{z:1.03,x:560,y:252}],[5.3,{z:1.03,x:560,y:252}],[5.5,{z:1.06,x:610,y:248}],[5.92,{z:1.07,x:616,y:253}],[6.12,{z:1.24,x:640,y:230}],[6.36,{z:1.34,x:642,y:232}],[7.3,{z:1.1,x:560,y:256}],[7.9,{z:1.06,x:540,y:270}],[8.52,{z:1.1,x:540,y:290}],[9.5,{z:1.2,x:560,y:310}],[10.6,{z:1.2,x:545,y:306}],[11.3,{z:1.02,x:480,y:270}],[11.9,{z:1,x:480,y:270}],[12.4,{z:1,x:480,y:270}],[13.7,{z:1.06,x:486,y:258}],[14.6,{z:1.03,x:480,y:262}],[16,{z:1,x:480,y:270}]]);
  function cadre(c,t){const k=CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y));
   const s=reduce?0:Math.max(20*choc(t,T.foudre,.55,.1),8*choc(t,T.masse,.25,0),12*choc(t,T.genou,.3,0),7*choc(t,T.coupe[0],.2,0),7*choc(t,T.coupe[1],.2,0),15*choc(t,T.coup,.35,0),...T.sursaut.map((a,i)=>(5+i*2)*choc(t,a,.2,0)),9*choc(t,T.main,.25,0),22*choc(t,T.choc,.55,.04),9*choc(t,T.tete,.25,0),6*choc(t,T.queue,.22,0),4*choc(t,T.ouvre+.16,.2,0),5*choc(t,T.pied,.22,0));
   c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
 
  /* ---- ailes : attachées à la poitrine, elles traînent derrière chaque mouvement ; tranchées, elles planent, se couchent et restent au sol ---- */
- const AT=[T.coupe[0],T.coupe[1]],retard=t=>{const a=CORPS(t),b=CORPS(t-.09);return(a.b+a.v+a.a)-(b.b+b.v+b.a)};
- function ailes(t){const d=retard(t),haut=choc(t,T.foudre,.8,.1)*.5+bosse(t,3.7,4.3,.2)*.2;return(c,M)=>{[1,-1].forEach(sd=>{if(t>=AT[sd<0?0:1])return;const A=M.A;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(sd*34,-238);c.scale(sd,1);c.rotate(.14+sin(t*1.9)*.05+(sd>0?.5:.62)-haut*.7-d*sd*.9);const k=sd>0?.66:.68;c.scale(k,k*.9);
-   COLOSSE.aileV(c,sd<0,true,{l1:.05*sin(t*1.9-.7)+.1-d*sd*1.4-haut*.3,l2:.08*sin(t*1.9-1.5)+.18-d*sd*2.4-haut*.45,pli:.42-haut*.3,creux:.18,t});c.restore()})}}
+ /* l'aile ne cède qu'une fois la lame passée (CEDE s après le coup) ; elle part exactement de la pose qu'elle avait */
+ const CEDE=.12,AT=[T.coupe[0]+CEDE,T.coupe[1]+CEDE],retard=t=>{const a=CORPS(t),b=CORPS(t-.09);return Math.max(-.16,Math.min(.16,(a.b+a.v+a.a)-(b.b+b.v+b.a)))};
+ /* avant sa coupe, chaque aile se dresse et s'ouvre en grand : on la voit entière quand la lame la traverse */
+ const hautA=(t,sd)=>choc(t,T.foudre,.8,.1)*.5+(sd<0?bosse(t,4.0,AT[0]+.3,.2)*.75:bosse(t,3.7,4.3,.2)*.2+bosse(t,4.56,AT[1]+.3,.24)*1.3),rotA=(t,sd)=>.14+sin(t*1.9)*.05+(sd>0?.5:.62)-hautA(t,sd)*.7-retard(t)*sd*.9,
+  ailP=(t,sd)=>{const d=retard(t),h=hautA(t,sd);return{l1:.05*sin(t*1.9-.7)+.1-d*sd*1.4-h*.3,l2:.08*sin(t*1.9-1.5)+.18-d*sd*2.4-h*.45,pli:.42-Math.min(1,h)*.36,creux:.18,t}};
+ function ailes(t){return(c,M)=>{[1,-1].forEach(sd=>{if(t>=AT[sd<0?0:1])return;const A=M.A;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(sd*34,-238);c.scale(sd,1);c.rotate(rotA(t,sd));const k=sd>0?.66:.68;c.scale(k,k*.9);
+   COLOSSE.aileV(c,sd<0,true,ailP(t,sd));c.restore()})}}
  function aileSol(c,t,sd){const T0=AT[sd<0?0:1],v=t-T0;if(v<0)return;const o=fixe('a'+sd,T0),r=Wd(o.A(sd*34,-238)),a0=o.ang,du=1.05,u=cl(v/du),e=Math.pow(u,1.7),x1=sd<0?BX3-104:BX3+128,y1=D-(sd<0?16:12),cen=ez((t-T.pierre[0]-.1)/1.5);if(cen>=1)return;
-  const saut=11*sin(PI*cl((t-T.choc)/.3)),pl=(1-u)*sin(v*8.5+(sd>0?1:0));c.save();c.globalAlpha*=1-cen;c.translate(lerp(r[0],x1,ez(u*.95+.05*u))+pl*20,lerp(r[1],y1,e)-46*sin(u*PI)*(1-u*.4)-saut);c.scale(sd,1);
-  c.rotate(lerp(a0*sd+(sd>0?.64:.76),sd<0?.12:.2,ez(u))+pl*.24);const k=(sd>0?.66:.68)*CS*lerp(1,.94,u);c.scale(k,k*lerp(.9,.34,e)*(1-cen*.5));COLOSSE.aileV(c,sd<0,true,{l1:.1-pl*.35+saut*.01,l2:.18+pl*.5-.2*u,pli:.42-.1*u,creux:.24+.1*(1-u),t:Math.min(t,T0+2)});c.restore();
+  const saut=11*sin(PI*cl((t-T.choc)/.3)),pl=(1-u)*sin(v*8.5+(sd>0?1:0));c.save();c.globalAlpha*=1-cen;c.translate(lerp(r[0],x1,ez(u*.95+.05*u))+pl*20*ez(u/.3),lerp(r[1],y1,e)-46*sin(u*PI)*(1-u*.4)-saut);c.scale(sd,1);
+  c.rotate(lerp(a0*sd+rotA(T0,sd),sd<0?.12:.2,ez(u))+pl*.24*ez(u/.3));const k=(sd>0?.66:.68)*CS*lerp(1,.94,u);c.scale(k,k*lerp(.9,.34,e)*(1-cen*.5));COLOSSE.aileV(c,sd<0,true,(()=>{const a=ailP(T0,sd),k=ez(u/.55),z={l1:.1-pl*.35+saut*.01,l2:.18+pl*.5-.2*u,pli:.42-.1*u,creux:.24+.1*(1-u)};for(const n in z)z[n]=lerp(a[n],z[n],k);z.t=Math.min(t,T0+2);return z})());c.restore();
   if(cen>0){const q=k3rnd(300+sd);for(let i=0;i<34;i++){const f=cl(cen*1.7-q()*.7),xx=x1+sd*(q()*170-14),h=q(),w=q();if(f<=0||f>=1)continue;c.fillStyle=i%4?'rgba(96,84,120,'+(1-f)*.85+')':'rgba(255,164,84,'+(1-f)+')';const px=xx+f*(50+90*w),py=y1-h*22-f*f*120*(.4+w),z=2.6+2*w;c.beginPath();c.ellipse(px,py,z,z*.55,f*8+i,0,TAU);c.fill()}}}
 
  /* ---- la masse : lâchée, elle tourne, frappe les dalles, rebondit et reste ; il la reprend un instant, puis la laisse ---- */
  const HX=440,HY=D-18,HA=PI+.08;
- function masse(c,t){if(t<T.lache)return;const m=MASSE(T.lache),d0=Wd([m.x,m.y]),u=cl((t-T.lache)/(T.masse-T.lache)),v=t-T.masse;let x,y,a,k=CS*lerp(1,.82,ez(u));
-  if(u<1){x=lerp(d0[0],HX+16,u);y=lerp(d0[1],HY,u*u)-46*sin(PI*u);a=lerp(m.a,HA+.02,ez(u*1.05))}else{const b=v<.3?26*sin(v/.3*PI):v<.46?6*sin((v-.3)/.16*PI):0;x=HX+16-16*ez(v/.46);y=HY-b;a=HA+(v<.3?.13*sin(v/.3*PI):0)}
+ function masse(c,t,dev){if(t<T.lache)return;const u=cl((t-T.lache)/(T.masse-T.lache));if((u>.26&&u<1)!==!!dev)return;const v=t-T.masse;let x,y,a,k=CS*lerp(1,.82,ez(u));
+  if(u<1){/* elle part de son dos, là où elle était rangée, bascule par-dessus sa tête et retombe devant lui */const o=fixe('m',T.lache),a0=o.ang-62*PI/180,q=o.A(94,-256),d0=Wd([q[0]+50*cos(a0),q[1]+50*sin(a0)]);x=lerp(d0[0],HX+16,u);y=lerp(d0[1],HY,u*u)-4*132*u*(1-u);a=lerp(a0,HA+.02-TAU,u*(1.5-.5*u))}else{const b=v<.3?26*sin(v/.3*PI):v<.46?6*sin((v-.3)/.16*PI):0;x=HX+16-16*ez(v/.46);y=HY-b;a=HA+(v<.3?.13*sin(v/.3*PI):0)}
   const pr=ez((t-T.prend-.02)/.3)*(1-Math.pow(cl((t-T.ouvre)/.16),2)),tr=pr*.012*sin(t*41);a-=pr*.1+tr;y-=pr*3;y-=9*sin(PI*cl((t-T.choc)/.26));
   ombre(c,x+60,(u<1?40+50*u:96),.5*(u<1?u:1));c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);COLOSSE.marteauSeul(c);c.restore()}
 
@@ -98,8 +102,8 @@ const FINV=(()=>{
   const p=pose(t),o=os(t);c.save();cadre(c,t);BEL3.draw(c,t);R.bx=BX;const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,t,or_);R.bx=sv;
   lueur(c,t);fanal(c,t);ombres(c,t,p,o);
   aileSol(c,t,-1);aileSol(c,t,1);masse(c,t);
-  if(t<T.lache)p.ham=MASSE(t);if(t>T.foudre&&t<T.pas)p.flash=reduce?.2:sin((t-T.foudre)*46)>0?.42:.06;p.dos=ailes(t);
-  const g=colosse(c,t,p),co=Wd(g.coeur),tt=Wd(g.tete),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));
+  if(t<T.lache)p.dosM=true;if(t>T.foudre&&t<T.pas)p.flash=reduce?.2:sin((t-T.foudre)*46)>0?.42:.06;p.dos=ailes(t);
+  const g=colosse(c,t,p);masse(c,t,true);const co=Wd(g.coeur),tt=Wd(g.tete),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));
   /* le cœur bat encore sous la pierre : deux coups, le second plus faible, puis plus rien */
   if(t>T.pierre[0]+.3&&t<T.braise+1.6){const k=Math.max(.35*(1-ez((t-T.braise)/.3)),choc(t,12.92,.3,.03),.65*choc(t,13.32,.3,.03))*(1-ez((t-T.braise-.2)/.25));if(k>0){colGlow(c,co[0],co[1],62*k+10,'255,150,60',.75*k);X.foyer(c,co[0],co[1],5+8*k,t,['#d4501f','#ff9a35','#ffe08a'])}filetF(c,[co[0],co[1]-4],t,ez((t-T.braise-.1)/.3)*(1-ez((t-T.braise-.8)/.7)),7)}
   const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);
@@ -111,7 +115,7 @@ const FINV=(()=>{
   heurt(c,BX3+50*CS,t-T.genou,1.15,95);heurt(c,BX3-88*CS,t-T.genou+.04,.8,96);chuteNeige(c,T.genou,t,14,520,.8);
   rouleau(c,PX+128,t-T.saut[0],.4,12,-1);
   /* 3. les ailes : une lame de lumière à chaque racine */
-  [[0,-1],[1,1]].forEach(([i,sd])=>{const u=t-T.coupe[i];if(u<-.02||u>1.4)return;const o0=fixe('a'+sd,T.coupe[i]),r=Wd(o0.A(sd*52,-246));tranche(c,sd<0?[r[0]-96,r[1]-66]:[r[0]-86,r[1]-60],sd<0?[r[0]+58,r[1]+62]:[r[0]+62,r[1]+70],-.32,u+.03);jaillit(c,A(sd*38,-240),sd*.75,u-.02,92,15,130+i,t);FXN.eclats(c,r[0],r[1],u,20,['#6a3050','#2c1534','#ff9a35','#ffe58a'],300,140+i,D+5)});
+  [[0,-1],[1,1]].forEach(([i,sd])=>{const u=t-T.coupe[i],w=u-CEDE;if(u<-.02||u>1.5)return;const o0=fixe('l'+sd,T.coupe[i]),r=Wd(o0.A(sd*52,-246));tranche(c,sd<0?[r[0]-96,r[1]-66]:[r[0]-86,r[1]-60],sd<0?[r[0]+58,r[1]+62]:[r[0]+62,r[1]+70],-.32,u+.03);jaillit(c,A(sd*38,-240),sd*.75,w,92,15,130+i,t);FXN.eclats(c,r[0],r[1],w,20,['#6a3050','#2c1534','#ff9a35','#ffe58a'],300,140+i,D+5)});
   heurt(c,BX3-150,t-AT[0]-1.03,.6,150,0);heurt(c,BX3+170,t-AT[1]-1.03,.6,151,0);
   /* 4. le bond, la lanterne qui prend toute la lumière, la frappe */
   if(t>5.55&&t<T.coup){const k=ez((t-5.55)/.4);X.foyer(c,h.lant[0],h.lant[1],10+15*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*2.1+i/7)%1,r=(1-v)*78;X.ruban(c,q=>h.lant[0]+cos(a+q*1.3)*(1-q)*78,q=>h.lant[1]+sin(a+q*1.3)*(1-q)*78,Math.max(0,v-.3),v,.5*k*sin(PI*v),t*6)}}

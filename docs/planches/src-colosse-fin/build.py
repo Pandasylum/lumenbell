@@ -7,9 +7,7 @@ s=(R/'site/ch1/index.html').read_text(encoding='utf-8')
 def sub(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:90]);s=s.replace(a,b)
-sub('  return{draw,prepare,morceau,',rd('corps.js')+'  return{vif,os,draw,prepare,morceau,')
-sub('const [E,W]=ik(S,H,-1),a1=Math.atan2(E[1]-S[1]','const [E,W]=ik(S,H,m&&m.cote!=null?m.cote:-1),a1=Math.atan2(E[1]-S[1]')
-sub('return {render,bake}})();','return {render,bake,large,poseFin,dessineCol,anneau,fanalFeu,FENETRES}})();\n'+rd('piste.js')+rd('poses.js')+rd('apres.js'))
+sub('return {render,bake}})();','return {render,bake,large,poseFin,dessineCol,anneau,fanalFeu,FENETRES}})();\n'+rd('poses.js')+rd('apres.js'))
 sub('return{braise,lambeau,','return{lame,braise,lambeau,')
 sub('LB.loop.add(frame);\n})();\n</script>','window.__ev=x=>eval(x);\nLB.loop.add(frame);\n})();\n</script>')
 sub("A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}","A.X=120}")

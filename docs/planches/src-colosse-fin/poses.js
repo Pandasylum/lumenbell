@@ -61,7 +61,7 @@ const CORPS=(()=>{const T=FV,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   [T.vide+.1,{F:[-88,-35.5,0],kf:[-62,-34,0]}],[T.plie+.06,{F:[-36,-38,-1.02],kf:[-72,-32,1]},'i'],
   [T.pied-.4,{F:[-36,-38,-1.02],kf:[-72,-32,1]}],[T.pied-.2,{F:[-64,-52,-.5],kf:[-88,-70,.3]}],[T.pied,{F:[-88,-35.5,0],kf:[-92,-80,0]},'i'],
   /* ---- main lointaine ---- */
-  [T.debut,{H:[-100,-176],hg:1,ho:.2}],[T.debut+.16,{H:[-92,-214]},'o'],[T.lache-.04,{H:[-120,-190],hg:1}],[T.lache+.06,{hg:0,ho:1}],
+  [T.debut,{H:[-100,-176],hg:0,ho:.6}],[T.debut+.16,{H:[-112,-238],ho:1},'o'],[T.lache-.04,{H:[-124,-196],ho:.9}],[T.lache+.06,{hg:0,ho:1}],
   [T.lache+.2,{H:[-178,-196],ho:.95},'o'],[2.8,{H:[-150,-110],ho:.5}],[T.genou+.02,{H:[-138,-34],ho:.6}],[T.genou+.14,{H:[-134,-26],ho:.4},'o'],
   [3.6,{H:[-120,-54],ho:.4}],[T.saut[1],{H:[-126,-52]}],[T.coupe[0]-.04,{H:[-142,-40],ho:.5}],[T.coupe[0]+.14,{H:[-176,-96],ho:1},'o'],
   [4.7,{H:[-168,-64],ho:.95}],[4.84,{H:[-176,-150],ho:1}],[4.98,{H:[-104,-256],ho:1}],[T.coupe[1]+.12,{H:[-70,-262],ho:.9},'o'],[T.epaule+.12,{H:[-160,-150],ho:.8}],
@@ -73,7 +73,7 @@ const CORPS=(()=>{const T=FV,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   [T.prend+.32,{H:[-184,-34]}],[T.ouvre-.06,{H:[-188,-21],hg:1}],[T.ouvre+.08,{hg:0,ho:.9,H:[-188,-22]}],[T.pied-.36,{hs:1}],[T.pied-.24,{H:[-206,-56],ho:.6}],[T.pied-.08,{hs:-1}],[T.pied+.1,{H:[-134,-84],ho:.35}],
   [T.dresse+.1,{H:[-124,-72],ho:.4}],[T.salut,{H:[-122,-58],ho:.5}],[T.regard,{H:[-116,-50],ho:.75}],
   /* ---- main proche ---- */
-  [T.debut,{N:[-46,-182],ng:1,no:.2}],[T.debut+.16,{N:[-34,-222]},'o'],[T.lache-.04,{N:[-40,-200],ng:1}],[T.lache+.06,{ng:0,no:1}],
+  [T.debut,{N:[-46,-182],ng:0,no:.6}],[T.debut+.16,{N:[78,-262],no:1},'o'],[T.lache-.04,{N:[92,-206],no:.9}],[T.lache+.06,{ng:0,no:1}],
   [T.lache+.22,{N:[150,-236],no:1},'o'],[2.84,{N:[150,-120],no:.6}],[T.genou+.02,{N:[128,-70],no:.5}],[T.genou+.16,{N:[118,-34],no:.6},'o'],
   [3.6,{N:[96,-44],no:.35}],[T.saut[1]+.06,{N:[92,-42]}],[4.22,{N:[24,-150],no:.95}],[T.coupe[0],{N:[-26,-164],no:1}],[T.coupe[0]+.16,{N:[156,-186],no:1},'o'],
   [4.76,{N:[126,-80],no:.6}],[T.coupe[1],{N:[118,-70],no:.6}],[T.coupe[1]+.14,{N:[150,-110],no:1},'o'],[T.epaule+.16,{N:[128,-52],no:.6}],
@@ -99,5 +99,3 @@ const CORPS=(()=>{const T=FV,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   [T.choc,{clos:0,feu:.26,foy:.6,ca:.5,ra:.08,rl:.05,yeux:.2}],[T.tete+.1,{feu:.07,yeux:0,clos:.2},'o'],[9.0,{feu:0,foy:.42,ca:.3,ra:0,rl:0,clos:1,froid:.3}],[T.pousse,{yeux:0,clos:1,foy:.42}],
   [T.pousse+.26,{yeux:.45,clos:0,foy:.6,feu:.05}],[T.prend+.3,{feu:.36,yeux:.7,ca:.5,foy:.8}],[T.ouvre,{feu:.3,yeux:.45}],[T.ouvre+.45,{feu:0,yeux:.3,ca:.24,foy:.62}],
   [T.dresse,{yeux:.42,froid:.34,foy:.6}],[T.salut,{yeux:.1,clos:.8,ca:.14}],[T.salut+.28,{yeux:.1,clos:.8}],[T.regard-.1,{yeux:.6,clos:0,ca:.08,foy:.6,froid:.4}],[T.pierre[1]-.1,{yeux:.6}],[T.pierre[1],{ca:.05,yeux:0}],[T.braise,{foy:.6,sou:1}],[T.braise+.4,{foy:0,sou:0}]])})();
-/* la masse : tenue à deux mains, puis lâchée */
-const MASSE=piste([[FV.debut,{x:-236,y:-104,a:2.72}],[FV.debut+.16,{x:-226,y:-170,a:2.96},'o'],[FV.lache,{x:-250,y:-150,a:2.9}]]);
