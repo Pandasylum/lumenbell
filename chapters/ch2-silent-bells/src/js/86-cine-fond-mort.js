@@ -51,9 +51,9 @@ const RAMPE=5,TIENT=6,HZ=120,PH_=60;BRAS[RAMPE].w=.34;BRAS[TIENT].w=.32;BRAS[TIE
 const TOIT=(t,gl)=>{const q=poseS(P_.t2,t),k=1-gl,f=(x,y)=>{const a=Math.cos(q.r||0),b=Math.sin(q.r||0);x*=q.sx||1;y*=q.sy||1;return[q.x+x*a-y*b,q.y+x*b+y*a]};return[f(-123+k*3,2-k*2),f(-122+k*8,-2-k*9),f(-122+k*17,-4-k*21),f(-122+k*27,-6-k*35)]};
 const TIP=(()=>{const x=piste([[MZ.rampe[0]-.3,268],[6.5,262],[6.68,226],[7.12,226],[7.2,232],[7.38,203],[7.7,203],[MZ.leve,206],[8.1,204],[MZ.retombe,200],[8.5,192],[8.64,182],[9.1,184]]),y=piste([[MZ.rampe[0]-.3,SOLB+4],[6.4,SOLB-26],[6.52,SOLB-34],[6.68,SOLB+7],[7.02,SOLB+7],[7.2,SOLB-32],[7.38,SOLB+8],[7.7,SOLB+7],[7.95,SOLB-58],[8.15,SOLB-100],[MZ.retombe,SOLB-106],[8.5,SOLB-62],[8.64,SOLB+9],[8.71,SOLB+3],[8.8,SOLB+9],[9.1,SOLB+9]]);return t=>[x(t)+Math.sin(t*37)*1.6*seg01(t,7.9,.3)*(1-seg01(t,8.3,.1)),y(t)+Math.sin(t*43)*1.8*seg01(t,7.9,.3)*(1-seg01(t,8.3,.1))]})();
 /* courbure voulue par le muscle (repos : celle du combat) */
-const courb=(b,t,B)=>{const sg=Math.sign(b.u)||1,en=nage_(t-.35)*.35,ch=seg01(t,1.95,.55)*(1-seg01(t,2.7,.1)),fl=pic(t,2.8,.15,.5),z=secZ(t)[2];
-  return x=>{let k=b.fil?1.6*Math.sin(t*1.2-x*5+b.ph)*(.3+x):sg*(1.1*Math.sin(x*2.6)+en)*b.rec-(x>.5?sg*(x-.5)*(33+5*Math.sin(t*.8+b.ph)):0)+(.35+1.5*x)*Math.sin(t*1.45-x*4.4+b.ph);
-    k*=1-.75*Math.min(1,z);k-=sg*3.0*ch*(b.fil?.3:1);k+=fl*7*Math.sin(t*15-x*7+b.ph*2);return k}};
+const courb=(b,t,B,cou)=>{const sg=Math.sign(b.u)||1,en=nage_(t-.35)*.35,ch=seg01(t,1.95,.55)*(1-seg01(t,2.7,.1)),fl=pic(t,2.8,.15,.5),z=secZ(t)[2];
+  return x=>{let k=b.fil?1.6*Math.sin(t*1.2-x*5+b.ph)*(.3+x):sg*(1.1*Math.sin(x*2.6)+en)*b.rec-(x>.5&&!cou?sg*(x-.5)*(33+5*Math.sin(t*.8+b.ph)):0)+(.35+1.5*x)*Math.sin(t*1.45-x*4.4+b.ph);
+    k*=1-.75*Math.min(1,z);k-=sg*3.0*ch*(b.fil?.3:1);k+=fl*(cou?3:7)*Math.sin(t*15-x*7+b.ph*2);return k}};
 const nage_=t=>Math.sin(t*TAU/2.4);
 const kp0=t=>eio(seg01(t,MZ.agrippe,.3));
 /* le bras qui rampe, se lève vers la lanterne puis retombe : c'est la pointe qui mène. On cherche l'arc de longueur exacte
@@ -71,8 +71,8 @@ let SIM=null;const NF=Math.ceil(MZ.fin*PH_)+2;
 function avance(jusqu){if(!SIM){ARC=null;SIM={s:0,out:BRAS.map(b=>new Float32Array(NF*b.n*2)),P:BRAS.map(()=>null),V:BRAS.map(()=>null)}}
   const{out,P,V}=SIM,nf=NF,dt=1/HZ,g0=1500,but=Math.min(NF*HZ/PH_,(Math.ceil(jusqu*PH_)+2)*HZ/PH_);
   for(;SIM.s<=but;SIM.s++){const s=SIM.s,t=s*dt,B=corpsA(t);B.def=defDe(B);const vie=VIE(t),sol=t>3.2,ch=seg01(t,1.95,.55)*(1-seg01(t,2.7,.1)),z=secZ(t)[2];
-    BRAS.forEach((b,ai)=>{const n=b.n,/* au Glas ses bras sont à demi rentrés */L=b.L*RB*(b.fil?1:lp(b.av?.75:.775,1,eio(seg01(t,.05,.7)))),d=L/(n-1),r=monde(B,b.u,b.fil?.18:.2),sg=Math.sign(b.u)||1;let a0=(b.fil?Math.PI/2-b.u*.4:Math.PI/2-sg*(.15+.75*Math.abs(b.u)))+B.rot;a0-=sg*(.55*ch+.55*Math.min(1,z)+.8*pic(t,2.8,.12,.35))*(b.fil?.4:1);
-      let k=courb(b,t,B);
+    BRAS.forEach((b,ai)=>{const n=b.n,/* au Glas ses bras sont à demi rentrés */cou=b.fil?0:NV.FB.coupe(b.u),L=b.L*(cou||1)*RB*(b.fil?1:lp(b.av?.75:.775,1,eio(seg01(t,.05,.7)))),d=L/(n-1),r=monde(B,b.u,b.fil?.18:.2),sg=Math.sign(b.u)||1;let a0=(b.fil?Math.PI/2-b.u*.4:Math.PI/2-sg*(.15+.75*Math.abs(b.u)))+B.rot;a0-=sg*(.55*ch+.55*Math.min(1,z)+.8*pic(t,2.8,.12,.35))*(b.fil?.4:1);
+      let k=courb(b,t,B,cou);
       if(!P[ai]){P[ai]=Float32Array.from(NV.pousse(r[0],r[1],a0,L,n,k).subarray(0,n*2));V[ai]=new Float32Array(n*2)}
       const p=P[ai],v=V[ai],o=p.slice();const tient=ai===TIENT&&t>MZ.agrippe&&t<MZ.lache,rampe=ai===RAMPE&&t>MZ.rampe[0]-.3&&t<R1;
       const am=t>C_?.982:Math.pow(.9,vie)*.992,g=g0*(1-vie);
@@ -96,6 +96,7 @@ function avance(jusqu){if(!SIM){ARC=null;SIM={s:0,out:BRAS.map(b=>new Float32Arr
 const lis=(ai,t,buf)=>{const b=BRAS[ai],n=b.n*2,A=SIM.out[ai],f=Math.max(0,Math.min(A.length/n-1.001,t*PH_)),i=Math.floor(f),k=f-i;for(let j=0;j<n;j++)buf[j]=A[i*n+j]*(1-k)+A[(i+1)*n+j]*k;return buf};
 const TB_=BRAS.map(b=>new Float32Array(128));
 function brasM(c,av,B,t){const sec=seg01(t,MZ.encre,1.4);BRAS.forEach((b,ai)=>{if(b.av!==av)return;const p=lis(ai,t,TB_[ai]),w=b.w*RB*(1-.55*sec),sg=Math.sign(b.u)||1;
+   const cou=b.fil?0:NV.FB.coupe(b.u);if(cou){NV.tentacule(c,p,b.n,w,w*.66,{v:sg>0?1:-1,pw:.9,racine:.25});NV.FB.tranche(c,p,b.n,w*.66,t,b.ph);return}   /* tranché pendant le combat */
    NV.tentacule(c,p,b.n,w,b.fil?.4:Math.max(.8,w*.035),b.fil?{sansVent:1,enc:.7}:{v:sg>0?1:-1,crocs:b.crocs,pw:.9,racine:.25})})}
 /* ---------- les bras qui tenaient les pièces : chacun lâche à son éclair, claque et rentre sous le manteau ---------- */
 const TENUS=LISTE.map(l=>l[0]).filter(n=>!SOUCHE.has(n)&&CHUTE[n]&&n!=='tete'&&n!=='cape'),lacheA=n=>MZ.zaps[TENUS.indexOf(n)%6]+.03+(TENUS.indexOf(n)>5?.1:0);
@@ -210,7 +211,7 @@ const scene=(c,t,rt_)=>{NV.G2=null;if(vu==null||t<vu||t<.05){BAT=rt_-t;liens()}v
   {const h=Math.max(0,SOLB-8-B.y),k=1-cl(h/210),a=(.18+.5*k)*(1-seg01(t,10.2,.8));c.fillStyle=`rgba(1,6,10,${a})`;c.beginPath();c.ellipse(lp(B.x,B.x-4,k),SOLB+5,lp(60,112,k)*(1+.2*AF(t)),lp(7,13,k),0,0,TAU);c.fill()}
   {const a=seg01(t,MZ.rompt-.1,.4)*(1-seg01(t,10.6,2));if(a>0)gl(c,NAP[0],SOLB+4,190,'104,232,220',.42*a)}
   flaque(c,eio(seg01(t,MZ.vide,1.9)));
-  rais(c,t);monstre(c,t);if(t<2.9&&S.wounds){c.save();c.globalAlpha*=1-seg01(t,2.72,.18);B.def=defDe(B);P4DA.plaies(c,(x,y)=>monde(B,x,y),RB);c.restore()}if(!devant)tete();lachent(c,t);
+  rais(c,t);monstre(c,t);if(!devant)tete();lachent(c,t);
   crocsSol(c,t);
   /* lambeaux de jupe arrachés par le coup */
   for(let i=0;i<9;i++){const u=(t-2.74-i*.02)/1.5;if(u<=0||u>=1)continue;const a=-2.9+i*.34,v=150+70*NV.H1(i,3),x=470+Math.cos(a)*v*eo(u)*1.1,y=236+Math.sin(a)*v*.8*eo(u)+190*u*u,s=(5+5*NV.H1(i,5))*(1-u*.35);c.save();c.globalAlpha=1-Math.pow(u,5);c.translate(x,y);c.rotate(i+u*7);c.beginPath();c.moveTo(-s,0);c.quadraticCurveTo(-s*.2,-s*.8,s,-s*.2);c.quadraticCurveTo(s*.2,s*.2,s*.5,s*.8);c.quadraticCurveTo(-s*.5,s*.6,-s,0);c.closePath();c.strokeStyle='#0a1e30';c.lineWidth=1.5;c.stroke();c.fillStyle=i%2?'#256a70':'#3f9d8f';c.fill();c.strokeStyle='#94606e';c.lineWidth=1.4;c.beginPath();c.moveTo(s*.9,-s*.15);c.quadraticCurveTo(s*.2,s*.2,s*.45,s*.7);c.stroke();c.restore()}
