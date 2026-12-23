@@ -6,7 +6,7 @@ const DC=16,PER=3.200,CO0=[];
 const amp=t=>.15*ez((t-1)/3.200)*(1-ez((t-11)/4)),bal=t=>amp(t)*Math.sin((t-1)*Math.PI*2/PER);
 for(let k=0;k<8;k++){const q=1+PER*(.25+k*.5);if(amp(q)>.055)CO0.push(q)}
 function sonne(c,t0,seul){const t=t0%DC,a=bal(t),e=CO0.map(q=>(t-q)/3.400),der=Math.max(...CO0.filter(q=>q<=t),-9),dt=t-der,coup=dt<1.400&&dt>=0?Math.pow(1-dt/1.400,1.500)*Math.min(1,amp(der)/.12):0;
-  /* le battant suit avec retard, et touche le bord quand la cloche s'arrête */const bt=-bal(t-.36)*1.050;
+  /* le battant touche la lèvre à chaque bout de course, rebondit et traverse */const bt=amp(t)>.004?-Math.min(1,amp(t)/.055)*Math.asin(Math.sin((t-1)*Math.PI*2/PER))*2/Math.PI:0;
   const rep=x=>{let r=0;for(const q of CO0){const u=(t-q)/3.400,at=(Math.abs(x-S7.CX)-70)/860,d=(u-at)*3.400;if(d>0&&d<1.700)r=Math.max(r,Math.pow(1-d/1.700,1.300))}return r};
   const s=coup*2.600;c.save();if(s>.05){const z=1+s*2.400/540;c.translate(480+Math.sin(t*63)*s*.6,270+Math.cos(t*51)*s*.7);c.scale(z,z);c.translate(-480,-270)}
   S7.decor(c,t0,{ba:a,bt,ondes:e,rep,coup,sc:1});
