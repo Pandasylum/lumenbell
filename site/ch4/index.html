@@ -3508,6 +3508,20 @@ function pose(c,sp,x,y,s,ang,rel){const C=sp.C;c.save();c.translate(x,y);c.scale
   c.save();c.beginPath();c.rect(-62,103.5,124,40);c.ellipse(0,103.5,60.6,7.4,0,0,TAU);c.clip();c.translate(0,31);c.rotate(rel);poly(c,[[-2.6,60],[2.6,60],[2.6,76],[-2.6,76]],css(C[0]));for(const [a,b,r,k] of[[0,76,8,0],[1.5,75,5.8,2],[3.2,73.4,2.7,5]]){c.fillStyle=css(C[k]);c.beginPath();c.arc(a,b,r,0,TAU);c.fill()}c.restore();
   const l=(y,w,k,a,b)=>{c.strokeStyle=css(k);c.lineWidth=w;c.beginPath();c.ellipse(0,y,60.8,7.4,0,a,b);c.stroke()};l(103.5,5.4,C[2],0,Math.PI);l(102.6,2.2,C[4],.02,Math.PI*.8);l(102.4,1.8,C[7],.08,Math.PI*.38);c.restore()}
 return{PG,sprite,pose}})();
+(()=>{
+  const T={vol:.7,fondu:.3,attente:3000,pas:60,retard:.15};
+  let s=null;
+  function tais(){if(!s)return;clearInterval(s.iv);if(s.h)s.h.stop(0,T.fondu/3);s=null}
+  function chante(k){tais();if(!LB.audio.ensure())return;const t0=performance.now(),m=s={k,h:null,iv:0};
+    const va=()=>{if(s!==m)return;const d=(performance.now()-t0)/1000,h=LB.audio.play('musique-s-'+k,{bus:'mus',vol:T.vol,from:d>T.retard?d:0});
+      if(h){m.h=h;clearInterval(m.iv)}else if(d*1000>T.attente)clearInterval(m.iv)};
+    m.iv=setInterval(va,T.pas);va()}
+  const S=LB.scene,joue=S.joue,coupe=S.coupe;
+  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r)chante(k);else tais();return r};
+  S.coupe=()=>{tais();coupe()};
+  S.tais=tais;Object.defineProperty(S,'musique',{get:()=>s&&s.k});
+  for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
+})();
 const $=LB.$;
 LB.setup({id:'ch4',audio:{master:1,sfx:1.07,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});
 const _=LB._;
@@ -6493,7 +6507,7 @@ const MUSIQUE=(()=>{
   function paliers3(){const G=S.g3;if(G.fin||S.mode==='ko')return[['phase3','palier6'],['outro']];const p=G.part<3?G.part:S.finalDone?6:3+S.rageN,d=p<3?p+1:p===6?0:p-3<G.bd.rages3.length?p+1:6;return[['phase3','palier'+p],[d?'palier'+d:'outro']]}
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;if(p.f.reste&&S.g3)return;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),f=voulue(s);if(s==='phase3')LB.audio.sceneIf(...paliers3());else LB.audio.sceneIf(s,SUITE[s]);
-    if(!f||(piste&&piste.f!==f))arrete();
+    if(f)LB.scene.tais();if(!f||(piste&&piste.f!==f))arrete();
     if(f&&!piste){const g=c.createGain();g.gain.value=f.une?VOL.film:s==='menu'?VOL.menu:VOL.theme;g.connect(LB.audio.mus);piste={f,g,hs:[],n:0,t:c.currentTime+T.delai}}
     if(piste&&f.P){if(piste.t<c.currentTime-.05)piste.t=c.currentTime+T.delai;LB.audio.tours(piste,f.n,f.P,T.avance)}
     else if(piste&&!piste.n){const h=LB.audio.play(f.n,{bus:piste.g,loop:false});if(h){piste.hs.push(h);piste.n=1}}
