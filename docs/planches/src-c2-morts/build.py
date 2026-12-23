@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -124,7 +124,23 @@ if Q=='intro':
   rep("c.save();c.translate(x,y);if(k!==1)c.scale(k,k);c.lineCap='round';c.lineJoin='round';\n    F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);\n    if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}",
    "c.save();c.translate(x,y);if(k!==1)c.scale(k,k);c.lineCap='round';c.lineJoin='round';\n    if(o.pas&&!ink){[['M-13 -20H-3V1H-15Q-15 -3 -12 -5Z','M-15 -1.4H-3V1.4H-15Z','M-12.4 -15.4H-3.4'],['M4 -20H14V-5Q17 -3 17 1H4Z','M4 -1.4H17V1.4H4Z','M4.4 -15.4H13.6']].forEach((q,i)=>{c.save();c.translate(0,-7*o.pas[i]);F(q[0],KP.cuir);F(q[1],'#150d18');tr(c,q[2],KP.laiton,1.6);c.restore()});c.translate(0,o.houle||0);c.rotate(o.pench||0)}else{F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);\n    if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}}")
   rep("const sb=[31,0-r*.6],st=[44,-139];","const sb=[31,0-r*.6+(o.bat||0)],st=[44,-139+(o.bat||0)];")
+if Q=='outro':
+  TITRE='L’outro du chapitre II';AV="[[0,7,'1 · Le matin'],[7,13,'2 · La cloche'],[13,19,'3 · La vallée'],[19,26,'4 · La forêt'],[26,33,'5 · Hollow Roots']]"
+  PLA="{o:MO,av:33,gestes:%s,scene:t=>{t=Math.min(32.99,t);const S=[0,7,13,19,26],i=S.filter(s=>t>=s).length-1,l=t-S[i],d=CINE_D.outro[i];drawEpilogue(t);ctx.globalAlpha=1-Math.min(1,l/.8,(d-l)/.8);ctx.fillStyle='#000';ctx.fillRect(0,0,960,540);ctx.globalAlpha=1;return ECAP_TXT()[i]}}"%AV
+  rep("const CDA=(()=>{","const MO={on:true,len:33,sans:0,gestes:[]};\nconst CDA=(()=>{")
+  # les nouveaux gestes se posent à la fin des plans de l'outro
+  k=s.index("Q.X().cerf(c,t,1)}})}};");k2=s.index("})();",k);s=s[:k2]+lis('outro.js')+s[k2:]
+  # pièces qui s'animent à part : l'étoffe, la clochette, les tours proches
+  rep("c.save();c.translate(-82,-3);c.fillStyle='rgba(16,10,28,.5)';c.beginPath();c.ellipse(478,","c.save();if(MO.sans)c.globalAlpha=0;c.translate(-82,-3);c.fillStyle='rgba(16,10,28,.5)';c.beginPath();c.ellipse(478,")
+  rep("c.save();c.translate(863,GY-77);c.rotate(.1);","c.save();if(MO.sans)c.globalAlpha=0;c.translate(863,GY-77);c.rotate(.1);")
+  rep("fleche(c,x,b-22,ty,'#38294e'","if(!MO.sans)fleche(c,x,b-22,ty,'#38294e'")
+  # le cerf : place, tête baissée, tête qui tourne, paupières (o absent : le dessin du jeu)
+  rep("function cerf(c,t,a){","function cerf(c,t,a,o){o=o||{};const yw=o.yw||0,oe=o.oe==null?1:o.oe,ba=o.ba||0;")
+  rep("c.save();c.translate(480,362+Math.sin(t*.8)*2);c.globalAlpha=a;","c.save();c.translate(480+(o.x||0),362+Math.sin(t*.8)*2+(o.y||0));if(o.s)c.scale(o.s,o.s);c.rotate(o.r||0);c.globalAlpha=a;")
+  rep("c.scale(m,1);\n    const d=m<0?0:1.7","c.scale(m*(1+m*yw*.20),1);c.save();c.translate(-m*yw*5,0);c.scale(1,1-.16*ba);\n    const d=m<0?0:1.7")
+  rep("tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);","c.restore();c.translate(m*yw*5,0);c.scale(1,1-.12*ba);tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);c.translate(m*yw*7,0);")
+  rep("c.ellipse(m*17,2,4,1.4,m*.45,0,7)","c.ellipse(m*17*(1-.12*Math.abs(yw))+yw*7,2,4*(1+m*yw*.18),Math.max(.12,1.4*oe),m*.45,0,7)")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html'}[Q] if '-' in Q or Q=='intro' else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))

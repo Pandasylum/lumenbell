@@ -19,3 +19,5 @@ Entrée du Phare : `python3 build.py phare-entree` (phare-entree.js, dans DA3 ; 
 Passage à la Sans-Fond (forme I -> II) : `python3 build.py phare-passage` (phare-passage.js, dans DA4 ; les deux pièces tombées en combat, grosse cloche et ancre, sont déjà au sol, dans l'Avant aussi) donne `docs/planches/c2-passage-sans-fond.html`.
 
 Intro : `python3 build.py intro` (intro.js, objet MI, dans la IIFE des plans de l'intro) donne `docs/planches/c2-intro.html`. Dessins, caméras, durées et textes inchangés ; seuls des gestes s'ajoutent. Les options `pas, bat, houle, pench, vent` du Veilleur de dos seraient à porter dans `shared/`.
+
+Outro : `python3 build.py outro` (outro.js, objet MO, à la fin des plans de l'outro) donne `docs/planches/c2-outro.html`. Durées, caméras et textes inchangés. Les cinq plans gardent leur dessin ; la cloche du plan 2 est posée dans le sable, la vallée du plan 3 a ses Flèches sur des calques à part pour qu'elles oscillent.
