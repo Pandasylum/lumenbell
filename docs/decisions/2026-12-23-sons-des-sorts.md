@@ -8,5 +8,10 @@ Demande de Kevin (audit, 23 déc.) : les sorts ayant été refaits, chaque son d
 - **C2** : les vagues sonnent l'eau, pas le vent (`SFX_EAU`) ; la lame de fond gronde en montant puis se brise. Les rayons de la Sans-Fond partent quand on les voit (`SFX_AVANT`). La queue des contres du Phare ne gonfle plus après le coup.
 - **C3** : un sort qui entoure le Veilleur sonne quand il se met à tourner (`LAUNCH3`, 3e et 4e valeurs) ; un blocage sonne la matière du sort (`BLOC3`) ; le brame de la première rage du Cerf s'entend.
 - **C4** : le trait de feu des contres a sa flamme ; chaque contre de la phase III part avec le son de sa matière (`CONTRE3`) ; le miroir est en glace.
+- **Nouveaux tenirs** (PR 573 à 575 reprises ; Kevin, 23 déc., 21 h 48 UTC : « les sons avec les nouveaux sorts, faudra check non ? ») :
+  - Dôme brisé : le même bris de bouclier aux Chapitres II, III et IV. Au C4 il sonnait comme un simple coup d'épée ; la lame de glace qui s'abat, elle, ne sonne plus comme un dôme qui cède.
+  - C2 : la vague tenue se brise au bord du dôme, puis coule par-dessus (`EAU_SUR`).
+  - C3 : la boule du chef siffle quand elle repart, puis le vortex se remplit et crépite comme en phase III ; la charge du cerf souffle ses pétales, plus la harde.
+  - C4 : l'encre jaillit et coule sur le dôme, l'étoile éclate au sol puis tourne, l'ombre glisse puis tourne, le long flot de pages s'entend tout le temps du tenir.
 - **Test** : `tests/audio.js` vérifie au C4 que chaque son est chargé dans sa phase, et au C1 que chaque nom des tables de sorts existe.
 - Non fait : le tutoriel n'a aucun son (à proposer). Musiques et scènes : recalées à part, non touchées.

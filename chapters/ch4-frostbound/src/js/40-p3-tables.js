@@ -36,8 +36,8 @@ const DESSINS=['visage','oiseau','enfant','main','maison','cloche'];
 /* contres : la matière du sort qui revient, [son, écart avec l'impact (s)] ; l'éclat de feu de l'impact est commun (frappe3) */
 const CONTRE3={meche:['prend',-.6],oiseau:['froisse',-1.1],rature:['fouet',-.55],colonne:['prend',-.65],livre:['froisse',-.9],couture:['plume',-.9],comete:['prend',-.7],pages:['froisse',-.95],hamecon:['fouet',-.5],brasier:['prend',-.8],const:['etoile',-.7]};
 const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse',-.8,1],['rafale',.05,1],['froisse',0]],dard:[['plume',-.32]],fauche:[['fouet',-.1]],
-  aileron:[['gerbe',-1.55],['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-.45,1],['rafale',.1,1]],larme:[['goutte',-1.6]],gicle:[['gerbe',-.12]],livre:[['gratte',-.8],['claque',-.05]],rase:[['froisse',-.4]],
-  mirF:[['gel',-1.5],['croc',-.03]],mirB:[['gel',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['bond',-.25],['croc',-.03]],queue:[['queue',-.65]],tempete:[['rafale',-.5,1],['froisse',.2,1],['rafale',-.45]],etoile:[['etoile',-2],['etoile',-1]],
+  aileron:[['gerbe',-1.55],['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-.45,1],['rafale',.1,1]],larme:[['goutte',-1.5],['gerbe',-1.2],['sillage',-.95],['sillage',-.4]],gicle:[['gerbe',-.12]],livre:[['gratte',-.8],['claque',-.05]],rase:[['froisse',-.4]],
+  mirF:[['gel',-1.5],['croc',-.03]],mirB:[['gel',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['bond',-.25],['croc',-.03]],queue:[['queue',-.65]],tempete:[['rafale',-.5,1],['froisse',.2,1],['rafale',-.45]],etoile:[['etoile',-2.3],['eclats',-1.85],['ronde',-1.1]],
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
   copie:[['gratte',-.55,1],['gratte',.4,1]],chute:[['rafale',-.95,1],['froisse',.2,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
   _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],

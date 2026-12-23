@@ -155,12 +155,12 @@
     "rayon": "commun",
     "relache": "commun",
     "riposte": "commun",
-    "ronde-tourne": "phase3",
+    "ronde-tourne": "commun",
     "rose-eclat": "commun",
     "rose-lance": "commun",
     "souche-craque": {
       "fichier": "souche-craque-c3",
-      "groupe": "phase3"
+      "groupe": "commun"
     },
     "souche-fend": "phase3",
     "souche-jaillit": "phase3",

@@ -6,7 +6,7 @@
 const CASSE={chute:.14,boule:.2,serre:.62,rend:.5,colle:.5,angle:-1.2,abat:.3,fin:.12,grace:.3,ambre:.75};
 /* S.brise {t, bleu} : le dôme brisé ; S.serre : depuis quand le sort se referme ; S.passe {e, vu} : un sort tenu l'a touché et passe encore jusqu'à e ; S.amb : le dôme prévient */
 const alerteC4=()=>{if(S.held)S.amb=gt-S.pressT>CASSE.ambre*fat();return!!S.amb};
-function domeBrise(bleu){if(S.brise&&S.brise.t===gt)return;S.brise={t:gt,bleu:bleu||!alerteC4()};son('eclat')}
+function domeBrise(bleu){if(S.brise&&S.brise.t===gt)return;S.brise={t:gt,bleu:bleu||!alerteC4()};son('dome')}
 const passeC4=e=>{S.passe={e}};
 function tardC4(){const r=S.passe;if(!r||gt>r.e)return false;if(!r.vu){r.vu=true;domeBrise(true)}return true}
 /* le tenir : pris (bouton gardé, ou appui qui vient de lever la garde), lâché avant la fin (instant f), brisé (vrai quand le sort l'atteint), réussi (arrêt simple : ni parfait, ni série rompue) */

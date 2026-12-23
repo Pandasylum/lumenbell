@@ -9132,7 +9132,7 @@ const SND_FX={
   thunder:[['foudre',.8],['tonnerre',.3,1,.12]],
   sol:[['grondement',.35,1.25],['racines',.22,.8,.25]],slap:[['egare-tombe',.3,1.3],['racines',.15,1.2]],veil:[['grondement',.41,.8]],towerBell:[['cloche',.22,.85],['cloche',.14,.84,.45]],
   chant:[['chef-invoque',.45]],crack:[['cloche-fendue',.51,[.9,1.1]]],circle:[['cercle-racines',.5]],stump:[['souche-jaillit',.6]],stumpRoar:[['souche-rugit',.6],['grondement',.25]],split:[['souche-fend',.6]],
-  harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],
+  harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],petales:[['contre-petales',.28,1.05],['pas-feuilles',.3,.9,.35],['contre-petales',.36,.95,.6]],
   lantFall:[['clochette',.34,.62],['toucher',.3,1.2]],deerFall:[['poing-sol',.6,.75],['cerf-pietine',.35,.7],['egare-tombe',.4,.8]],   
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
@@ -9153,6 +9153,7 @@ function sfx(k,vol,extra){
 const LAUNCH={ecorce:[.45,'launchBark'],thorn:[.6,'launchThorn'],back:[P1.roses.rose.dard,'launchThorn'],rose:[.6,'launchRose'],liane:[.5,'launchVine'],lianeB:[.5,'launchVine'],lianeR:[.45,'vineWhip'],bram:[P1.rage1.fly,'launchThorn'],brose:[P1.rage1.fly,'launchRose']};
 const COUNTER={bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',petals:'cPetals',r1:'cR1',r2:'cR2',fin:'cFin'};
 function guardSfx(z){if(S.crush!==z.db){z.db=S.crush;if(S.crush)sfx('domeBreak')}}   
+function vtxSfx(th){if(th.vx==null)return;if(!th.sv){th.sv=1;sfx('vortex')}if(!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}
 const STEP_EVERY=.55;   
 const IDLE={gap:[4,8],p1:['idleG1','idleG2','idleWood','idleG1'],p2:['idleMass','idleWood','idleMass'],p3:['idleStump','idleWood','idleStump'],p3b:['idleDeer','idleStump','idleDeer']};
 function idleSfx(){if(S.mode!=='play')return;
@@ -9210,7 +9211,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='hid'||k==='racine'||k==='etr'||k==='trap')sfx('rootsBreak');
   else if(k==='fouet')sfx('vineWhip');
   else if(k==='gland')sfx('barkBreak')}
-const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
+const LAUNCH2={ball:[SP.p2.boule.fly,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
 const COUNTER2={boule:'cShards',onde:'cWave',rage:'cR1',ult:'cFin'};
@@ -9238,6 +9239,7 @@ function sfxStep2(){
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
+    if(!th.res&&th.vtx)vtxSfx(th);
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
     if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   
     if(th.res&&!th.sr&&!(S.choc&&S.choc.th===th)){th.sr=1;resultSfx(th,z)}
@@ -9267,7 +9269,7 @@ function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H
   if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+H.off;
   (H.part!=null?[[Math.max(.02,H.part-.75),'spin'],[H.part,'launchVine'],[H.hits[0][0],BURST3[cf.ser.th[cf.ser.th.length-1].sp]||'barkBreak']]:CTR3[cf.kind]||[]).forEach(([a,k],j)=>{if(u>=a&&!z.cf['s'+j]){z.cf['s'+j]=1;if(u-a<.25)sfx(k)}});
   H.hits.forEach(([a,,k],j)=>{if(u>=a&&!z.cf['h'+j]){z.cf['h'+j]=1;if(u-a<.25)sfx('cImpact',k||1)}})}
-const LAUNCH3={semis:[.5,'sprout',1.5],ronde:[.6,'spin',1.6],ves:[.35,'spore',1.2],ports:[.9,'carrier'],luc:[.5,'launchBark',1.6,'swarm'],bois:[.5,'launchVine'],chg:[.6,'hoof',1.2,'harde'],brame:[1.2,'deerCall'],
+const LAUNCH3={semis:[.5,'sprout',1.5],ronde:[.6,'spin',1.6],ves:[.35,'spore',1.2],ports:[.9,'carrier'],luc:[.5,'launchBark',1.6,'swarm'],bois:[.5,'launchVine'],chg:[.6,'hoof',1.2,'petales'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
 const BLOC3={semis:'rootsBreak',ves:'spore',ronde:'cPetals',luc:'barkBreak',bois:'barkBreak',chg:'barkBreak'};
 const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
@@ -9300,7 +9302,7 @@ function sfxStep3(){
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
   for(const th of S.th){const lc=LAUNCH3[th.sp];
     if(th.hs!=null&&!th.res){if(th.g==='tap'){if(!th.s1&&gt>=th.hs){th.s1=1;sfx('tapCue')}}else if(th.g==='pass'){if(!th.s1&&gt>=th.hs-(th.sig||0)){th.s1=1;sfx('holdOn')}}else if(th.g==='rel'){if(!th.s1&&gt>=th.hs-(th.sig||0)){th.s1=1;sfx('holdOn')}
-      if(th.vtx){if(th.vx!=null&&!th.sv){th.sv=1;sfx('vortex')}if(th.vx!=null&&!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}   
+      if(th.vtx)vtxSfx(th);
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   }}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-(th.g!=='tap'&&lc[2]||lc[0])){th.sl=1;if(gt<th.ti+.3)sfx(th.g!=='tap'&&lc[3]||lc[1])}
     if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   

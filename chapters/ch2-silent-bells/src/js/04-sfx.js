@@ -35,7 +35,7 @@ const SND_FX={
   /* lot 3 : sorts de la P3 (planche) */
   lampOut:[['lampe-eteinte',.59]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.27]],waterTrail:[['trainee-eau',.35]],
   /* les vagues (Voix, Ancien, Phare) : l'eau court, la grande lame gronde, elle se brise sur lui */
-  waveRun:[['trainee-eau',.5,.8]],waveBig:[['maree',.55,1.1,0,1.8]],waveHit:[['eclabousse',.5,.9]],
+  waveRun:[['trainee-eau',.5,.8]],waveBig:[['maree',.55,1.1,0,1.8]],waveHit:[['eclabousse',.5,.9]],waveOver:[['trainee-eau',.4,.7]],
   humDome:[['bourdon-c2',.5]],   /* bourdon du dôme : boucle lancée par humSet (volume : GUARD_SND.hum.vol) */
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
@@ -76,6 +76,7 @@ const SFX_HOLD={wave:'plant',gulf:'whooshDown',giant:'beam',wall:'whoosh',wheel:
 const SFX_AVANT={lbeam:[.75,'beam'],reform:[.85,'beam']};
 /* vagues d'eau : [écart (s), repère, effet] au moment où l'eau se lève ou s'élance ; elle se brise au contact (waveHit) */
 const SFX_EAU={wail:[0,'tl','waveRun'],wave:[0,'tl','waveRun'],lame:[-1.6,'ti','waveBig'],kwave:[0,'ts','waveRun'],wall:[-.1,'ts','waveBig']};
+const EAU_SUR=.18;   // tenue, la vague coule ensuite par-dessus le dôme (waveOver), s après le contact
 /* cri de rage de chaque boss à l'annonce d'une rage et du dernier assaut (Voix, rage 1 : le Cri porte le sien, k:'cri') */
 const RAGE_CRY={1:'rageElder',2:'rageVoice',3:'rageBeacon'};
 function rageCry(n){if(S.phase===2&&n===1)return;MUSIC.fx(S.phase===3&&S.form===2?'rageDeep':RAGE_CRY[S.phase])}
@@ -88,7 +89,8 @@ function combatSfx(){
     if(!th.hold&&th.ti!=null&&!th.a2&&gt>=th.ti&&th.real!==false){th.a2=1;const n=SFX_HIT[th.k];if(n)MUSIC.fx(n)}
     if(th.hold&&th.ta!=null&&!th.a3&&gt>=th.ta&&th.real!==false){th.a3=1;const n=SFX_HOLD[th.k];if(n)MUSIC.fx(n)}
     const av=SFX_AVANT[th.k];if(av&&!th.a4&&gt>=th.ta-av[0]){th.a4=1;MUSIC.fx(av[1])}
-    const e=th.real!==false&&(th.k!=='lame'||th.eau)&&SFX_EAU[th.k];if(e){if(!th.e0&&gt>=th[e[1]]+e[0]){th.e0=1;MUSIC.fx(e[2])}if(!th.e1&&gt>=(th.hold?th.ta:th.ti)){th.e1=1;MUSIC.fx('waveHit')}}
+    const e=th.real!==false&&(th.k!=='lame'||th.eau)&&SFX_EAU[th.k];if(e){if(!th.e0&&gt>=th[e[1]]+e[0]){th.e0=1;MUSIC.fx(e[2])}if(!th.e1&&gt>=(th.hold?th.ta:th.ti)){th.e1=1;MUSIC.fx('waveHit')}
+      if(th.hold&&!th.e2&&gt>=th.ta+EAU_SUR&&gt<th.tb&&th.res!=='hit'){th.e2=1;MUSIC.fx('waveOver')}}
   }
 }
 function counterFx(){MUSIC.fx(S.phase===3&&S.form===2&&S.cnt&&S.cnt.rage?'goldReturn':[null,'impactLight','throw','thunder'][S.phase])}   // planche P3 : le Gouffre et la roue (contres de rage de la Sans-Fond) renvoient l'or dans la gueule
