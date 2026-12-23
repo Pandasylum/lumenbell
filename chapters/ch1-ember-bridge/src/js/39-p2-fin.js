@@ -49,7 +49,7 @@ const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,char
    P.push([x+w*o*1.04,y+dy-h*m*.07*k],[x+w*o*1.16,y+dy]);c.fillStyle=col;c.beginPath();P.forEach((p,i)=>{const n=P[(i+1)%P.length],e=[(p[0]+n[0])/2,(p[1]+n[1])/2];i?c.quadraticCurveTo(p[0],p[1],e[0],e[1]):c.moveTo(p[0],p[1])});c.lineTo(x+w*o*1.16,y+dy);c.closePath();c.fill()})}
  /* rides de la lave autour d'un corps ou d'un choc : ovales qui s'élargissent à la surface */
  const rides=(c,x,u,k)=>{for(let i=0;i<3;i++){const v=(u-i*.22)/1.3;if(v<=0||v>=1)continue;const r=(40+230*(1-Math.pow(1-v,2)))*k;c.strokeStyle='rgba(255,236,176,'+.7*(1-v)+')';c.lineWidth=5*(1-v)+.6;c.beginPath();c.ellipse(x,L+13,r,r*.1,0,0,TAU);c.stroke()}};
- function scene(c,t){const p=pose(t),O=orig(t);Q.bx=QB[0];Q.by=QB[1];Q.hx=QH[0];Q.hy=QH[1];
+ function scene(c,t){const p=pose(t),O=orig(t);p.sol=(L+4-O[1])/S;Q.bx=QB[0];Q.by=QB[1];Q.hx=QH[0];Q.hy=QH[1];
   const Wd=q=>[O[0]+q[0]*S,O[1]+q[1]*S];c.save();cadre(c,t,CAM,SEC);fdRec();FDN.back();
   /* la lave éclaire tout le fond quand il la frappe et quand il en sort */
   {const k=Math.max(choc(t,T.choc,.9,.1),choc(t,T.jaillit,1.2,.2));if(k>.01)colGlow(c,X0,L,420,'255,150,70',.5*k)}

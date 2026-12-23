@@ -1,0 +1,36 @@
+  /* la posture : chaque cran le voûte un peu plus ; elle s'efface pendant ses attaques (o.poids), les coups partent des mêmes points */
+  const POST=[null,{lean:-.03,drop:3,tete:.05,plie:.12,dN:-3,off:[4,6],nn:[0,6]},{lean:.05,drop:7,tete:-.1,plie:.22,dN:-7,off:[8,10],nn:[12,-10]},{lean:-.03,drop:9,tete:-.14,plie:.3,dN:-8,off:[14,18],nn:[8,6]},{lean:-.08,drop:12,tete:-.2,plie:.42,dN:-12,off:[18,20],nn:[10,10]}];
+  /* le choc : u secondes depuis le coup ; il part en arrière, un genou plie, la tête fouette, puis il se pose dans sa nouvelle posture */
+  const CHOC=()=>{const u=window.__CHOC;return u>=0&&u<2.4?u:-1};
+  function posture(o,n){const w=o.poids==null?1:o.poids,V=o.vol?.6:1,a=o.nn||[0,0],u=CHOC(),k=u<0?0:Math.sin(Math.min(1,u/.09)*1.5708)*Math.exp(-Math.max(0,u-.12)*2.6),tr=u<0?0:Math.exp(-u*5)*Math.sin(u*64),f=u<0?1:cl((u-.35)/.9),e=f*f*(3-2*f),A=n?POST[n-1]:null,B=POST[n];
+    const g=(key,i)=>{const z=q=>q?(i==null?q[key]:q[key][i]):0;return z(A)+(z(B)-z(A))*e};if(!B)return o;
+    return Object.assign({},o,{lean:o.lean+g('lean')*w+.3*k+.02*tr,drop:o.drop+(g('drop')+16*k)*w*V,plie:(o.plie||0)+(g('plie')*w+.5*k)*(o.vol?0:1),tete:(o.tete||0)+g('tete')*w+.42*k,dN:o.dN+g('dN')*w+10*k,dF:o.dF+12*k,off:[o.off[0]+g('off',0)*w-34*k,o.off[1]+g('off',1)*w-46*k],nn:[a[0]+g('nn',0)*w+34*k,a[1]+g('nn',1)*w-40*k],
+      jaw:Math.max(o.jaw||0,15*Math.sin(Math.PI*cl(u/.9))*(u>=0?1:0)),flash:Math.max(o.flash||0,u>=0&&u<.06?.55:0),warm:(o.warm||1)*(1-.45*k),eyes:u>=0?(o.eyes||0)*(1-k):o.eyes})}
+  /* ce qui vit dans les plaies : la braise bat, des gouttes de lave en tombent */
+  function goutte(c,x,y,sol,T,ph,k){const v=(T*.62+ph)%1,ch=.42;let Y,s;if(v<ch){s=v/ch;Y=y+s*3;s=.35+.65*s}else{const z=(v-ch)/.62;s=1;Y=y+3+z*z*620*.36;if(Y>sol){const w=(Y-sol)/60;if(w<1)for(let i=0;i<4;i++){c.fillStyle=i%2?'#ffb45c':'#e9641f';c.beginPath();c.arc(x+(i-1.5)*7*w,sol-Math.sin(w*Math.PI)*(5+i%3*3),1.7*(1-w)*k+.3,0,TAU);c.fill()}return}}
+    const r=2.5*s*k,L=v<ch?r*1.4:r*3.4;[[1,'#c63d17'],[.72,'#ff8b35'],[.36,'#ffe2a0']].forEach(([z,col])=>{c.fillStyle=col;c.beginPath();c.moveTo(x,Y-L*z);c.quadraticCurveTo(x+r*1.3*z,Y+r*.2,x,Y+r*z);c.quadraticCurveTo(x-r*1.3*z,Y+r*.2,x,Y-L*z);c.fill()})}
+  function vie(c,o,n,rig){if(!rig||window.__LISSE)return;const T=o.t||0,m=(a,b,u)=>mixP(a,b,u),sol=o.vol?400:22,b=.6+.4*Math.pow(Math.max(0,Math.sin(T*2.2-.6)),2);
+    if(n>=2){const p=rig.pt(56,-174);halo(c,p[0],p[1],44,.3*b);const q=rig.pt(52,-146);goutte(c,q[0],q[1],sol,T,.1,1.1)}
+    if(n>=3)for(const [B,ph] of [[rig.fa,.35],[rig.na,.8]]){const p=m(B.E,B.W,.52);halo(c,p[0],p[1],36,.34*b);goutte(c,p[0],p[1]+8,sol,T,ph,1)}}
+  /* ---- ce qui part en éclats ---- */
+  const coupeP=(box,fn,L,deh)=>()=>bake(box,x=>{fn(x);x.save();x.globalCompositeOperation=deh?'destination-out':'destination-in';PLC.tr(x,L);x.fillStyle='#000';x.fill();x.restore()});
+  /* éclat de croûte : dessus en facettes, dessous encore rouge */
+  const dalle=L=>()=>bake([-34,-30,68,60],x=>{const C=PLC.cen(L),q=L.map(p=>[p[0]-C[0],p[1]-C[1]]),n=q.length,k=[-2,-3],T=TP.n;polyB(x,q.map(p=>[p[0]+2.5,p[1]+5]),'#4a1020');polyB(x,q.map(p=>[p[0]+1.6,p[1]+3.2]),'#d9481a');polyB(x,q.map(p=>[p[0]+.8,p[1]+1.6]),'#ff9a45');polyB(x,q,T[1]);
+    q.forEach((a,i)=>{const b=q[(i+1)%n],m=(a[0]+b[0])*.55+(a[1]+b[1])*.85;polyB(x,[a,b,k],m<-14?'#a86a7c':m<2?T[3]:m<14?T[2]:'#4c2546')});q.forEach((a,i)=>{const b=q[(i+1)%n];if((a[0]+b[0])*.55+(a[1]+b[1])*.85<-6)ligneB(x,[a,b],'rgba(255,206,176,.75)',1.1)})});
+  const D1=[[-20,-10],[-4,-18],[14,-12],[22,4],[8,16],[-14,12]],D2=[[-14,-8],[2,-13],[15,-3],[9,11],[-10,10]],D3=[[-9,-6],[4,-9],[10,3],[-3,9]];
+  const MC={ /* [fabrique, d'où (rig), vitesse, tour, centre du dessin] */
+    1:()=>[[coupeP([-146,-262,60,80],paulL,[...EP_L,[-150,-190],[-150,-270]]),r=>r.pt(-116,-234),[-150,-330],-5,[-118,-236]],[()=>bake([-50,-24,70,48],x=>{genou(x,TP.n,FE.n);ouvreP(x,[[2,-26],[-3,-6],[4,2],[-2,24],[30,24],[30,-26]])}),r=>r.pt(38,-62),[-210,-250],-7,[-22,-2]],[dalle(D2),r=>r.pt(44,-50),[-90,-330],4],[dalle(D3),r=>r.pt(-96,-214),[-240,-190],7],[dalle(D3),r=>r.pt(40,-40),[-260,-130],-9]],
+    2:()=>[[dalle(D1),r=>r.pt(76,-188),[190,-250],4],[dalle(D2),r=>r.pt(66,-160),[250,-130],-6],[dalle(D2),r=>r.pt(84,-206),[120,-360],7],[dalle(D3),r=>r.pt(60,-146),[80,-210],-8],[()=>bake([-124,-330,84,90],x=>{corne(x,COR_L,13,7);ouvreP(x,[[-60,-240],[-97,-262],[-90,-276],[-97,-283],[-88,-292],[-60,-290],[-30,-300],[-30,-240]]);ouvreP(x,[[-130,-250],[-101,-262],[-94,-272],[-40,-230]])}),r=>r.hpt(-98,-300),[-170,-350],-6,[-98,-298]],[()=>bake([-38,-16,76,34],x=>{cuir(x,'M-32 -2C-14 -13 12 -13 31 0L29 9C12 -2 -14 -3 -30 7Z',CU.n,[['M-32 -2C-14 -13 4 -13 8 -10L6 0C-10 -2 -20 1 -30 7Z',CU.n[2]]],{ao:4,e:1.1});couture(x,'M-28 2C-12 -7 12 -7 27 4',.8)}),r=>r.hpt(-42,-272),[-60,-420],3],[dalle(D3),r=>r.hpt(-78,-262),[-250,-240],9]],
+    3:()=>[0,1].flatMap(f=>{const P=r=>f?r.fa:r.na,mi=u=>r=>mixP(P(r).E,P(r).W,u),s=f?-1:1;const le=()=>bake([-22,-18,46,38],x=>{cuir(x,'M-16 -12L8 -14L18 -4L11 0L17 9L4 7L-2 15L-8 6L-18 8L-12 -2Z',['#26101a','#4a2320','#7c4030','#a5603e'],[['M-20 1L20 2V18H-20Z','#26101a']],{ao:4,e:1});st(x,'M18 -4L11 0L17 9L4 7L-2 15L-8 6L-18 8','#e2591f',1.1)});return[[le,mi(.35),[s*150,-280],s*6],[le,mi(.7),[s*60,-200],-s*4],[dalle(D2),mi(.5),[s*210,-160],s*7],[dalle(D3),mi(.6),[-s*70,-330],-s*8],[dalle(D3),mi(.3),[s*120,-380],s*9]]}),
+    4:()=>[[()=>{BLF=BASE[1];const b=bake([-28,-8,56,64],x=>tassette(x,44,50,CU.n,1));BLF=null;return b},r=>r.pt(29,-104),[120,-260],3.4,[0,24]],[()=>{BLF=BASE[1];const b=bake([-24,-8,48,58],x=>tassette(x,36,46,CU.f,-1));BLF=null;return b},r=>r.pt(-35,-104),[-160,-230],-3,[0,22]],[dalle(D1),r=>r.pt(16,-84),[-130,-300],-5],[dalle(D2),r=>r.pt(20,-70),[-220,-170],7],[dalle(D3),r=>r.pt(24,-60),[-60,-380],-9],[dalle(D3),r=>r.pt(40,-120),[210,-300],8]]};
+  const GR=820;let DEP=null;
+  function casse(c,n,u,rig,sol,lave){if(!rig)return;if(!DEP||DEP.n!==n||u<DEP.u){DEP={n,P:null};}DEP.u=u;const S=SP,V=S.MC||(S.MC={}),L=V[n]||(V[n]=MC[n]().map(m=>{const L0=LUX;LUX=[-.72,-.7];const b=lave_(m[0]());LUX=L0;return[b,...m.slice(1)]}));if(!DEP.P)DEP.P=L.map(m=>m[1](rig));
+    if(u>3.4)return;
+    DEP.P.forEach((p,i)=>{if(i<(n===3?10:4)&&i%2===0&&u<.7)COLFX.eclats(c,p[0],p[1],u,12,['#ffdc93','#ff8b35','#c63d17','#5e2f50','#3d1d42'],230,17+i*5+n,sol)});
+    L.forEach(([b,,v,w,C],i)=>{const p=DEP.P[i],s=sol+(i*7)%13-4,al=u<2.6?1:cl((3.4-u)/.8);if(al<=0)return;C=C||[0,0];
+      /* premier contact, un rebond, puis il reste posé */
+      const h=s-10-p[1],t1=(-v[1]+Math.sqrt(v[1]*v[1]+2*GR*Math.max(1,h)))/GR,vb=(v[1]+GR*t1)*.28,t2=2*vb/GR;let x,y,a;
+      if(u<t1){x=p[0]+v[0]*u;y=p[1]+v[1]*u+.5*GR*u*u;a=w*u}else if(lave){const z=u-t1;if(z>.55)return;x=p[0]+v[0]*t1;y=s-10+44*z;a=w*t1}else{const z=Math.min(u-t1,t2),rep=w*t1,fin=rep+w*.3*t2;x=p[0]+v[0]*t1+v[0]*.35*z;y=s-10-(vb*z-.5*GR*z*z);const but=Math.round(fin/Math.PI)*Math.PI+(i%2?.12:-.1);a=lp(rep,but,z/t2)}
+      c.save();c.globalAlpha*=al;if(lave){c.beginPath();c.rect(-900,-900,1800,900+s);c.clip()}else if(u>=t1){c.fillStyle='rgba(8,4,22,.38)';c.beginPath();c.ellipse(x,s+2,17,3.4,0,0,TAU);c.fill()}c.translate(x,y);c.rotate(a);c.translate(-C[0],-C[1]);img(c,b);c.restore();
+      if(lave&&u>=t1)LB.fx.eclabousse(c,x,s-4,(u-t1)/.5,26,24,41+i)})}
+  const lave_=b=>lave(b);
