@@ -17,7 +17,7 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 ## Un seul sommet (demandes de Kevin, 2 h 30 à 2 h 39)
 - Toutes les planches du C7 montrent la même salle. L'ancien sommet (chambre à deux baies) est abandonné.
 - La lune entière au milieu, sous la cloche : l'œil de l'Umbryn, forme finale, prendra sa place.
-- Le Premier est assis sur un trône, au fond d'une alcôve, à droite ; il se lève et s'avance avec sa chaîne. Un portrait ne pend jamais dans le vide.
+- Le Premier est assis sur un trône, au fond d'une alcôve, à droite ; il se lève et s'avance avec sa chaîne. Le portrait est posé sur une corniche, dans la perspective du mur du fond (23 déc., 13 h 09) : jamais de face quand le mur tourne, jamais devant une colonne.
 
 ## Reste ouvert
 - La structure refaite, à valider sur `docs/planches/c7-sommet.html` et `c7-premier.html` (« Il se lève ») : grande arche dans l'axe, alcôve voûtée, trône et portrait, chaîne scellée au pied du trône, puits fermé par une dalle ferrée avant l'Umbryn.

@@ -20,5 +20,5 @@ const VUES=[
  {lab:'Les huit lignes',f(c,t){cam(c,2.9,785,-46);SL.decor(c,t)}},
  {lab:'Le puits fermé',f(c,t){cam(c,1.95,770,430);SL.decor(c,t);SL.avant(c,t,1)}},
  {lab:'La Couronne',f(c,t){cam(c,1.7,250,330);SL.decor(c,t);SL.avant(c,t,1)}},
- {lab:'Le trône et le septième portrait',f(c,t,o){cam(c,2.200,1030,290);SL.decor(c,t);if(o.p){const p=SL.sur();PR.premier(c,p.x,p.y,t,{s:p.s,assis:1,clos:.9,ra:-.42,anneau:SL.traine(c,t,p.x,p.y,p.s),flux:.6})}SL.avant(c,t,1)}}];
+ {lab:'Le trône et le septième portrait',f(c,t,o){cam(c,1.820,1030,268);SL.decor(c,t);if(o.p){const p=SL.sur();PR.premier(c,p.x,p.y,t,{s:p.s,assis:1,clos:.9,ra:-.42,anneau:SL.traine(c,t,p.x,p.y,p.s),flux:.6})}SL.avant(c,t,1)}}];
 return{plans:VUES,init(){PR.init();SL.init({ferme:1})},draw(c,i,t,o){o={p:1,...o};SL.cx=480;c.save();c.beginPath();c.rect(-170,0,1300,540);c.clip();VUES[i].f(c,t,o);c.restore()}};
