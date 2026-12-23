@@ -2,6 +2,8 @@
 
 Planche validée par Kevin le 13 déc. (« parfait ») : fichier projet `planches/c3-tenir-vortex.html`, sources `planches/src-c3-tenir/`. Réussite choisie : **Dissiper** (pas de renvoi au boss).
 
+> 23 déc. 2026 : pour le dernier geste d’un sort, « Dissiper » est remplacé par la boule renvoyée dans la tête du boss (`2026-12-23-c3-sorts-gestes.md`).
+
 ## Règles validées
 - Base commune inchangée : `LB.HERO_T.release` (appui refusé = rien ; tenir chargé à 0,25 s ; fatigue 3 / 2,5 / 2 s). Le visuel du sort porte le timing, aucune aide.
 - Le vortex ne s'enclenche que pendant le maintien : dès que la tenue est chargée, et pas avant le début de la tenue du sort. Sans maintien, aucun vortex : le sort suit son chemin et frappe (1 PV, le dôme ne casse pas puisqu'il n'est pas levé).

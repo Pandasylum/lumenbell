@@ -34,7 +34,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
     if(prev){const vv=prev.kind==='vill'&&sp.kind==='vill',mixed=(prev.kind==='vill')!==(sp.kind==='vill');
       start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}
     /* phase III : une tenue (relâcher, Brame) a besoin du même délai qu'un villageois des phases I et II (garde-fou gd) après le coup précédent, sinon pas le temps de recharger */
-    if(prev&&S.ph===3){const hr=Math.min(...sp.th.filter(x=>x.g==='rel').map(x=>x.dt));if(hr<1e9)start=Math.max(start,ceilG(prev.last+gd-hr))}
+    if(prev&&S.ph===3){const hr=Math.min(...sp.th.filter(x=>x.g==='rel').map(x=>x.vtx?x.from+gd-TENIR.ecart:x.dt));if(hr<1e9)start=Math.max(start,ceilG(prev.last+gd-hr))}
     if(o.starts)start=o.starts[items.length];   /* dernier assaut de la phase II : départs fixes de la table (P2.finalAt) */
     sp.start=start;sp.first=start+first;sp.last=start+last;items.push(sp);prev=sp;
     for(const x of sp.th)minSp=Math.min(minSp,start+x.dt-x.lead)}
@@ -94,6 +94,7 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(S.ph===3&&!best){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
     if(v&&gt<v.ti-D.act){v.tot=gt;v.res='miss';v.mT=gt;for(const p of S.th)if(!p.res&&p.g==='pass'&&p.ser===v.ser&&p.sp===v.sp){p.res='skip';p.okT=gt}hurt(v);return}}
   if(!best)return;
+  if(best.vtx&&best.vx==null)return;   /* garde prise trop tard (TENIR) : rien à renvoyer, le sort passe */
   if(best.learn){if(d>=REL.min)okTh(best,false);return}   /* apprentissage : un relâcher trop court ne coûte rien, il attend */
   const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
   if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
@@ -152,7 +153,7 @@ function update(dt){
   if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;S.crush={t0:gt,ser:S.ser};$('ward').classList.remove('down')}   /* tenue maximale continue : la garde cède, il faut relâcher */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   /* vortex du tenir (phase III) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */
-  if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vx==null&&gt>=v.hs)v.vx=Math.max(S.pressT+REL.min,v.hs)}
+  if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vx==null&&gt>=v.hs&&S.pressT<=v.hs+TENIR.grace)v.vx=Math.max(S.pressT+REL.min,v.hs)}
   /* villageois et boule (phases I et II) : le vortex du relâcher (th.vy, dessin seul : 28-p1-render.js, miniVortex) naît quand la tenue est chargée près du contact ; il se défait si on lâche (th.vyEnd) */
   if(S.ph<3){const pend=S.th.filter(th=>!th.res&&th.g==='rel'&&(th.k==='vill'||th.k==='ball')).sort((a,b)=>a.ti-b.ti)[0];
     if(pend){if(S.held&&!S.tired&&gt-S.pressT>=REL.min&&gt>=pend.ti-1.6){if(pend.vy==null||pend.vyEnd!=null){pend.vy=gt;pend.vyEnd=null}}else if(pend.vy!=null&&pend.vyEnd==null)pend.vyEnd=gt}}
