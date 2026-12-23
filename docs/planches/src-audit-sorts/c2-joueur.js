@@ -15,5 +15,5 @@ const JOUE_C2=FI=>{const RETARD=.15,lp0=h=>h.ta+(h.ts==null?.4:.12)*(h.tb-h.ta);
     for(const q of H){A.push([Math.max(0,r(q.t0)),r(q.ts||q.ta),'Annonce'],[r(q.ts||q.ta),r(q.ta),'Il arrive'],[r(q.ta),r(q.tb),'Sur lui','feu']);if(q.ts!=null)A.push([r(q.tb),r(q.ts+q.D),'Il repart'])}
     for(const q of TH)if(!q.hold&&q.ti!=null&&r(q.ti)<L&&r(q.ti)>0)A.push([Math.max(0,r(q.ti)-.25),r(q.ti),'Coup'],);
     return{contact:r(h.res==='hit'?h.okT:h.ta),bon:ok,issue:FI.issue(ok,m,ap),
-      pistes:[{n:'Sort',s:A.filter(s=>s[0]<L&&s[1]>0&&s[1]-s[0]>.02)},{n:'Bouton',s:fin.map(([a,b])=>[r(a),b==null?L:r(b),b!=null&&b-a>.2?'Il tient':'',b!=null&&b-a>.2?'or':'ch']).filter(s=>s[0]<L)}]}};
+      pistes:[{n:'Sort',s:A.filter(s=>s[0]<L&&s[1]>0&&s[1]-s[0]>.02)},{n:'Bouton',s:fin.map(([a,b])=>[r(a),b==null?L:r(b),b!=null&&b-a>.2?ap&&m==='tard'?'Trop tard':'Il tient':'',b!=null&&b-a>.2?'or':'ch']).filter(s=>s[0]<L)}]}};
   return{titre:FI.titre,NOM:FI.NOM,cv:cvm,neuf,pas,peint:()=>{ctx=ctxMain;SC=SCm;draw()},mesure,scenes:FI.scenes}};

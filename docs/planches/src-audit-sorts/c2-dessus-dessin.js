@@ -7,6 +7,8 @@ NV.D={passe:()=>S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&h.dir!==1&&g
   z:()=>{const u=S.brise?(gt-S.brise.t)/DM.chute:1;return u<1?1-u*u:1},tombe:()=>!!S.brise&&gt-S.brise.t<DM.chute,
   rate(th){if(th.br==null){const a=domeAlpha();if(gt<th.ta-(th.ts!=null?DM.bord:0)||gt>th.tb)return 0;if(S.held&&a>.25){th.dk=a;return 0}if(!th.dk)return 0;th.br=gt;const fat=S.domeBurst!=null&&gt-S.domeBurst<.1;S.brise={t:gt,k:th.dk,h:NV.D.choc(th),bleu:!fat&&!domeWarn()};if(!fat){S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5)}}
     return gt<Math.max(th.ta,th.br+DM.chute)?1:2},
+  /* trop tard : le sort l'a touché et passe encore ; l'appui lève un dôme qui éclate aussitôt. Un seul coup compté */
+  tard(){const th=S.threats.find(h=>h.hold&&h.res==='hit'&&gt<=h.tb);if(!th)return false;if(th.tard)return true;th.tard=gt;S.brise={t:gt,k:0,h:NV.D.choc(th),bleu:true};S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);return true},
   /* où le sort pesait sur le dôme : c'est de là qu'il éclate (angle, 0 à droite, PI à gauche) */
   choc:th=>th.k==='wheel'?PI*.5:th.ts==null?PI*.42:Math.acos((th.dir===1?-1:1)*lp(.65,-1,cl((gt-th.ta)/(th.tb-th.ta)))),
   k:()=>{if(!window.__AP)return 0;if(NV.D.tombe())return S.brise.k;const h=NV.D.passe();return Math.max(domeAlpha(),h?1-cl((gt-h.okT)/DM.apres):0)},X:()=>HX-(LX-686),r:()=>DM.R*(1-Math.pow(1-NV.D.k(),3)),
