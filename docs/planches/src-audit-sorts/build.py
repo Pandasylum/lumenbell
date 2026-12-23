@@ -5,7 +5,7 @@ Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, 
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q=sys.argv[1]
 rd=lambda f:(H/f).read_text(encoding='utf-8')
-CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c3-casse':'ch3'}[Q]
+CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c3-casse':'ch3','c2-tenir-tot':'ch2'}[Q]
 s=(R/f'site/{CH}/index.html').read_text(encoding='utf-8')
 def sub(a,b,n=1):
     global s
@@ -54,13 +54,13 @@ if Q!='c1-souffle':   # le dôme se brise dans sa couleur : bleu, ou ambre s'il 
     sub("LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{","LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{bleu:o&&o.bleu,")
     sub("K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:","K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:o.bleu?['#e6faff','#8fd6f2','#3f86b4','#c9efff']:")
     sub("10,.3,'#ffb84a',.42)","10,.3,o.bleu?'#7fd0f5':'#ffb84a',.42)");sub("ca+PI,2.6,420,OR,5,y,.8)","ca+PI,2.6,420,o.bleu?GLACE:OR,5,y,.8)")
-if Q in('c2-dessus','c2-tenirs'):
+if Q in('c2-dessus','c2-tenirs','c2-tenir-tot'):
     # la lumière chevauche le dôme ; raté, il se brise d'où pesait le sort, qui tombe sur lui, puis le touche
     sub('LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});','LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});if(window.__AP&&ph===3)NV.D.avant();')
     sub('(gt-S.domeBurst)/LB.DOME_CRUSH)','(gt-S.domeBurst)/LB.DOME_CRUSH,window.__AP&&S.brise?{ca:-S.brise.h,bleu:S.brise.bleu}:0)')
     sub('if(gt>=th.ta&&gt<=th.tb){if(S.pl.s',"const br=window.__AP?NV.D.rate(th):0;if(br===1)continue;if(gt>=th.ta&&(gt<=th.tb||br)){if(br===2||S.pl.s")
     # trop tard : le sort l'a déjà touché, le dôme éclate à l'appui, rien ne se tient
-    sub('if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;',"if(window.__AP&&S.phase===3&&NV.D.tard())return;if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;")
+    sub('if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;',"if(window.__AP&&NV.D.tard())return;if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;")
 if Q=='c2-dessus':
     sub('NV.cone=(c,s,tx,w0,w1',rd('c2-dessus-dessin.js')+'NV.cone=(c,s,tx,w0,w1')
     sub('if(full)return NV.cone(c,s,tx,13,52,al,rt);','if(full)return NV.D.rayon(c,s,tx,52,al,rt)||NV.cone(c,s,tx,13,52,al,rt);')
@@ -80,6 +80,25 @@ if Q=='c2-tenirs':
     sub('NV.cone=(c,s,tx,w0,w1',rd('c2-dessus-dessin.js')+'NV.cone=(c,s,tx,w0,w1')
     # le faisceau géant s'écrase sur le dôme et coule par-dessus, jamais dedans
     sub('const a=1-clamp((gt-th.tb)/.6,0,1),w=120;NV.cone(','const a=1-clamp((gt-th.tb)/.6,0,1),w=120;if(NV.D.geant(ctx,top,tx,w*(1+.03*Math.sin(gt*38)),rt,th)){if(gt<th.tb)S.shake=Math.max(S.shake,5);return}NV.cone(')
+if Q=='c2-tenir-tot':
+    sub('NV.cone=(c,s,tx,w0,w1',rd('c2-dessus-dessin.js')+rd('c2-tenir-tot-dessin.js')+'NV.cone=(c,s,tx,w0,w1')
+    # le bouton lève un dôme quand le prochain coup est une vague ; esquive (Voix) ou garde (Ancien) le reste du temps
+    sub('const gest=()=>GESTURE[S.phase];',"const gest=()=>S.tenir?'hold':GESTURE[S.phase];")
+    sub("if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;if(S.phase===2)S.dodgeT=gt;if(S.phase===3)play('shield')}","if(S.pl.s==='ready')S.tenir=window.__AP&&S.phase<3&&NV.D.vise();if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;if(S.phase===2&&!S.tenir)S.dodgeT=gt;if(S.phase===3||S.tenir)play('shield')}")
+    sub("const p=S.pl,f3=S.phase===3;","const p=S.pl,f3=S.phase===3||S.tenir;");sub("S.holding=S.phase===3&&p.s==='act';","S.holding=f3&&p.s==='act';")
+    sub("const domeWarn=()=>S.phase===3&&","const domeWarn=()=>(S.phase===3||S.tenir)&&");sub("return S.phase===3&&S.holding&&S.domeT0","return S.holding&&S.domeT0")
+    sub("if(br===2||S.pl.s!=='act'){if(!th.safe)","if(br===2||S.pl.s!=='act'||window.__AP&&!S.held){if(!th.safe)")
+    sub("if(ph===1&&p.s==='act'&&play){pose","if(ph===1&&!S.tenir&&p.s==='act'&&play){pose");sub("const tap3=ph===3&&play","const tap3=(ph===3||S.tenir)&&play");sub("if(ph===3&&S.holding){if(tap3)","if(S.holding){if(tap3)")
+    sub("if(ph===1&&p.s==='act'&&play||tap3)","if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)");sub("if(ph===3&&play&&S.learn&&S.learn.th","if(play&&S.learn&&S.learn.th");sub("if(ph===3&&play&&S.domeBurst","if(play&&S.domeBurst")
+    # la leçon : la première vague de la Voix attend le dôme ; plus rien en phase III
+    sub("!!S.learn&&S.phase===3&&S.form===1&&","!!S.learn&&(window.__AP?S.phase===2:S.phase===3&&S.form===1)&&");sub("o.k==='beam'&&o.hold&&!o.done","o.k===(window.__AP?'wail':'beam')&&o.hold&&!o.done")
+    sub("gt<th.ta-BEACON_LEARN.lead","gt<th.ta-(window.__AP?NV.D.TV.attend:BEACON_LEARN.lead)");sub("const LEARN_KEYS=['t0',","const LEARN_KEYS=['t0','tl',")
+    # les trois dessins de vague
+    sub("else if(th.k==='wail'&&gt<th.tl)drawTears(th);","else if(th.k==='wail'&&th.hold&&gt>=th.tl){drawTears(th);NV.D.larmes(th)}else if(th.k==='wail'&&gt<th.tl)drawTears(th);")
+    sub("if(th.k==='wave'&&gt>=th.tl){const big","if(th.k==='wave'&&th.hold&&gt>=th.tl)NV.D.rouille(th);else if(th.k==='wave'&&gt>=th.tl){const big")
+    sub("const b=gt-th.ti;if(b>=0&&b<.95){const ok","const b=th.hold?th.res==='hit'?gt-th.okT:-1:gt-th.ti;if(b>=0&&b<.95){const ok")
+    sub("if(brise>0)vague(c,front","const fo=NV.D.fond(c,L,gd?1:0,w,h,front,gr);if(!fo&&brise>0)vague(c,front");sub("if(w>h&&w<h+1){const q=w-h;","if(w>h&&w<h+1&&fo!==1){const q=w-h;")
+    sub("plank(c,u,5.5,6.8,5.75,","plank(c,NV.D.retard(L,u),5.5,6.8,5.75,");sub("for(const w of L.p1?[t-4.2,u-7.8]:[u-7.8])","for(const w of L.p1?[t-4.2,NV.D.retard(L,u)-7.8]:[NV.D.retard(L,u)-7.8])")
 if Q=='c4-tenirs':
     A='window.__AP&&'
     # ce qui l'entoure (ronde, pages) laisse 0,3 s pour lever le dôme ; ce qui le frappe (souffle, grande taille, grand feuillet) n'en laisse pas
@@ -103,7 +122,7 @@ pre="<script>window.__h=1000;performance.now=()=>window.__h;window.__tic=()=>{wi
 i=s.index('<head>')+6;s=s[:i]+pre+s[i:]
 i=s.rindex('</body>');s=s[:i]+rd('planche.html')+s[i:]
 s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
-T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c3-casse':'Tenir raté au Chapitre III'}[Q]
+T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c3-casse':'Tenir raté au Chapitre III','c2-tenir-tot':"Tenir dès la Voix et l'Ancien, Chapitre II"}[Q]
 s=re.sub(r'<title>.*?</title>',f'<title>LumenBell · {T}, avant / après</title>',s,count=1)
 o=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'audit-{Q}.html'
 o.write_text(s,encoding='utf-8');print(o,len(s)//1024,'Ko')

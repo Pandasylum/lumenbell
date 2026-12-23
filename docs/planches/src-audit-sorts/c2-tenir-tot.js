@@ -1,0 +1,15 @@
+/* C2, tenir dès la Voix et l'Ancien (idée de Kevin, 23 déc. 2026). __AP : la vague de larmes et les vagues de rouille se tiennent, elles passent par-dessus le dôme ; la leçon « tenir » se joue sur la première vague de larmes, en tout premier sort. Les autres coups gardent leur geste. */
+window.PLA=JOUE_C2((()=>{let su=true,att=0,pose=0,a0=0,a1=0;const cs=['tient','lache','tard','rien'],AV="Aujourd'hui. Chaque vague est un seul coup : un appui bref au bon moment, et elle disparaît.",
+    AP="Proposé. On tient le temps qu'elle passe, 0,6 s (0,4 en Facile) : elle monte sur le dôme, passe par-dessus et continue. Relâché trop tôt ou levé trop tard, le dôme se brise et elle le touche. Sans dôme, elle le traverse.",
+    b=(n,o)=>Object.assign({n,modes:cs,av:1.4,avant:AV,apres:AP},o),
+    LEC={debut:ap=>{su=false;att=0;a0=a1=0;if(ap)S.learn={th:null,suite:null,first:true}},
+      /* il laisse la vague attendre une seconde, puis tient jusqu'à ce qu'elle soit passée */
+      joue:(v,T)=>{const L=S.learn;if(!L)return v;const w=T.find(h=>h.vg!=null);if(L.th){if(!a0)a0=gt;att=gt-a0;return att>1}if(a0&&!a1)a1=gt;return w.done?v:!!a1},
+      barre:(A,r,L)=>{if(!a0)return;const e=a1-a0;A.length&&A.forEach((s,i)=>{if(i<2){s[0]=Math.max(0,s[0]-(i?0:e));if(!i)s[1]-=e;else{s[0]=r(a0)-1e-3;s[1]=r(a0)}}});A.push([r(a0),r(a1),'Elle attend le dôme','vide'])}};
+  LB.lecon.reussie=()=>{su=true};setTimeout(()=>{LB.lecon.faite=()=>su});
+  return{titre:"Chapitre II · Tenir dès la Voix et l'Ancien",NOM:{tient:'Il réussit',lache:'Il lâche trop tôt',tard:'En retard',rien:'Il ne fait rien'},vague:h=>h.k==='wail'||h.k==='wave'||h.k==='lame'&&h.ti-h.t0>1.5,mot:()=>{const L=window.__AP&&S.learn;return L&&(L.th||L.suite&&!L.suite.done)?LB.CONSIGNE.find(c=>c.id==='hold').pc().replace('{t}',LB.touches.nom('act')).replace(/\*(.*?)\*/g,'<b>$1</b>'):''},tenirs:(T,K)=>NV.D.tenirs(T,K),
+    issue:(ok,m,ap)=>!ap&&PLA.lecon()?'aucune leçon ici':ok?ap?'elle passe par-dessus le dôme':'un appui bref suffit':m==='rien'?ap?'pas de dôme, elle le traverse : touché':'touché':m==='lache'?'le dôme se brise : touché':ap?'trop tard : touché, le dôme éclate':'trop tard : touché',scenes:[
+    b('Leçon, premier sort',Object.assign({ph:2,sort:'wail',avant0:'volley',modes:['tient'],av:1.7,len:6.6,avant:"Aujourd'hui. La Voix ouvre avec un sort au hasard, et la leçon « tenir » n'arrive qu'à la phase III, sur le premier faisceau.",apres:"Proposé. Tout premier sort du Chapitre II : la vague de larmes. Elle s'arrête au bord du dôme en pointillés et attend qu'il tienne, puis elle passe. La seconde n'attend plus. Une seule fois, en Facile et Normal ; plus de leçon à la phase III. Même phrase qu'aujourd'hui."},LEC)),
+    b('Vague de larmes',{ph:2,sort:'wail',max:2,len:5}),b('Larmes, Difficile',{ph:2,dk:'hard',sort:'wail',max:4,len:7}),
+    b('Vague de rouille',{ph:1,sort:'wave',max:3,len:4.4}),b("Ancre et vague, Difficile",{ph:1,dk:'hard',sort:'sweep',k:'wave',len:4.4,av:2.6}),
+    b('Double vague, Difficile',{ph:1,dk:'hard',sort:'dwave',rage:2,len:9}),b('Lame de fond',{ph:1,sort:'lame',rage:1,len:9.6,av:2.6})]}})());

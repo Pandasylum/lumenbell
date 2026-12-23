@@ -5,6 +5,7 @@ html,body{overflow:hidden!important}
 #pl h1{font:600 22px/1.25 "Alegreya SC",Georgia,serif;margin:0 auto 0 0;color:#eeebe6;letter-spacing:0;text-transform:none}
 #pl figure{margin:8px 0 0;position:relative}#pl canvas{display:block;width:100%;border:1px solid #3b3f49;background:#0e0f15}
 #pl figcaption{position:absolute;left:8px;top:8px;background:rgba(18,19,24,.82);border-radius:4px;padding:1px 10px;color:#eeebe6}#pl figcaption.non{color:#ff9d84}#pl figcaption.oui{color:#ffd58a}
+#pl #mot{position:absolute;left:6%;top:87%;margin:0;min-height:0;padding:4px 14px 5px;background:#151a22;border:1px solid #ffd58a;font-weight:700;max-width:90%}#pl #mot b{color:#ffd58a}
 #pl .bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
 #pl button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer;min-height:40px;width:auto;box-shadow:none;text-transform:none;letter-spacing:0}#pl button.on{background:#c9ced3;color:#121318;border-color:#c9ced3}#pl button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
 #pl .li{position:relative;margin-top:8px;cursor:pointer;touch-action:none;display:grid;grid-template-columns:92px 1fr;row-gap:4px;align-items:center}
@@ -18,7 +19,7 @@ html,body{overflow:hidden!important}
 <div id="pl"><div>
 <div class="bar"><h1 id="ti"></h1><span class="bar" id="sc" style="margin:0"></span><span class="bar" id="mo" style="margin:0"></span></div>
 <div class="bar" id="aa"><button data-v="b">Après (proposé)</button><button data-v="a">Avant (aujourd'hui)</button></div>
-<figure><canvas id="vu"></canvas><figcaption id="et"></figcaption></figure>
+<figure><canvas id="vu"></canvas><figcaption id="et"></figcaption><p id="mot" hidden></p></figure>
 <div class="li" id="li"></div>
 <div class="bar"><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mi" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span></div>
 <p id="tx"></p>
@@ -28,7 +29,7 @@ html,body{overflow:hidden!important}
 const $=i=>document.getElementById(i),P=window.PLA,vu=$('vu'),c=vu.getContext('2d');$('ti').textContent=P.titre;
 const NOM=Object.assign({easy:'Facile',normal:'Normal',hard:'Difficile'},P.NOM);let i=0,m='',ap=true,t=0,ft=0,stop=false,vit=1,M=null,last=0;
 const S=()=>P.scenes[i];
-const va=x=>{x=Math.max(0,Math.min(S().len,x));if(x<ft-1e-6){P.neuf(i,m,ap);ft=0}while(ft+1/60<=x+1e-6){P.pas();ft+=1/60}t=x;P.peint();const k=P.cv;if(vu.width!==k.width||vu.height!==k.height){vu.width=k.width;vu.height=k.height;$('pl').style.setProperty('--rt',(k.width/k.height).toFixed(4))}c.drawImage(k,0,0);
+const va=x=>{x=Math.max(0,Math.min(S().len,x));if(x<ft-1e-6){P.neuf(i,m,ap);ft=0}while(ft+1/60<=x+1e-6){P.pas();ft+=1/60}t=x;P.peint();const k=P.cv;if(vu.width!==k.width||vu.height!==k.height){vu.width=k.width;vu.height=k.height;$('pl').style.setProperty('--rt',(k.width/k.height).toFixed(4))}c.drawImage(k,0,0);{const w=P.mot&&P.mot();$('mot').hidden=!w;if(w)$('mot').innerHTML=w}
   const L=$('li').querySelector('em'),p=$('li').querySelector('.pi');if(p)L.style.left=p.offsetLeft+p.offsetWidth*t/S().len+'px';$('tp').textContent=t.toFixed(2).replace('.',',')+' s';
   const f=t>=M.contact;$('et').textContent=(ap?'Après (proposé)':'Avant (aujourd\'hui)')+(f?' · '+M.issue:'');$('et').className=f?(M.bon?'oui':'non'):''};
 const barre=()=>{const e=$('li');e.innerHTML='';for(const q of M.pistes){const b=document.createElement('b'),d=document.createElement('div');b.textContent=q.n;d.className='pi';for(const [a,z,n,k] of q.s){const s=document.createElement('s');s.style.left=a/S().len*100+'%';s.style.width=(z-a)/S().len*100+'%';s.textContent=n;s.title=n;if(k)s.className=k;d.appendChild(s)}e.append(b,d)}

@@ -2,10 +2,10 @@
    sans dôme, il traverse le Veilleur. Raté (relâché trop tôt, fatigue) : le dôme se brise, la courbe tombe avec lui (z, 1 à 0) et le sort s'abat sur le Veilleur, touché à ce moment-là. NV.D : k, dôme levé (0 à 1) ; X, son centre dans le repère des maquettes ; H(x), hauteur à franchir en x ; coupe(c), interdit l'intérieur du dôme au dessin.
    Le dôme se forme en 0,27 s : la courbe à franchir monte avec lui, donc rien ne saute. */
 const DM={chute:.14,bord:.12,R:136,mord:9,monte:.5,elan:1.45,patte:[185,.9],pont:32,leve:.2,sol:11,coule:.24,coupeG:.2,large:1.5,marge:3,pied:46,bosse:30,spot:.34,apres:.3,coupe:.14,nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
-NV.D={passe:()=>S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&h.dir!==1&&gt<h.ts+h.D+DM.apres),   // le sort vient de passer : le dôme peut tomber, la vague se repose en douceur, le rayon ne retombe pas sur lui
+NV.D={passe:()=>S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&(h.dir!==1||h.vg!=null)&&gt<h.ts+h.D+DM.apres),   // le sort vient de passer : le dôme peut tomber, la vague se repose en douceur, le rayon ne retombe pas sur lui
   /* dôme brisé : S.brise {t, k}. rate(th) : 0 rien à signaler, 1 le sort tombe, 2 il touche. Il faut qu'un dôme existe quand le sort est sur lui ; sans dôme, la règle du jeu suit son cours */
   z:()=>{const u=S.brise?(gt-S.brise.t)/DM.chute:1;return u<1?1-u*u:1},tombe:()=>!!S.brise&&gt-S.brise.t<DM.chute,
-  rate(th){if(th.br==null){const a=domeAlpha();if(gt<th.ta-(th.ts!=null?DM.bord:0)||gt>th.tb)return 0;if(S.held&&a>.25){th.dk=a;return 0}if(!th.dk)return 0;th.br=gt;const fat=S.domeBurst!=null&&gt-S.domeBurst<.1;S.brise={t:gt,k:th.dk,h:NV.D.choc(th),bleu:!fat&&!domeWarn()};if(!fat){S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5)}}
+  rate(th){if(th.safe)return 0;if(th.br==null){const a=domeAlpha();if(gt<th.ta-(th.ts!=null?DM.bord:0)||gt>th.tb)return 0;if(S.held&&a>.25){th.dk=a;return 0}if(!th.dk)return 0;th.br=gt;const fat=S.domeBurst!=null&&gt-S.domeBurst<.1;S.brise={t:gt,k:th.dk,h:NV.D.choc(th),bleu:!fat&&!domeWarn()};if(!fat){S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5)}}
     return gt<Math.max(th.ta,th.br+DM.chute)?1:2},
   /* trop tard : le sort l'a touché et passe encore ; l'appui lève un dôme qui éclate aussitôt. Un seul coup compté */
   tard(){const th=S.threats.find(h=>h.hold&&h.res==='hit'&&gt<=h.tb);if(!th)return false;if(th.tard)return true;th.tard=gt;S.brise={t:gt,k:0,h:NV.D.choc(th),bleu:true};S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);return true},
@@ -55,9 +55,10 @@ NV.D.leve=(g,sh,l)=>{const D=NV.D;if(D.r()<8)return 0;const K=[g[0]+Math.cos(sh)
   let h=0;for(const[x,y,m]of P){const v=D.H(x,m);if(v>0)h=Math.max(h,v-(G-y))}return h};
 /* roue : son moyeu reste à un rayon de la courbe, cloches comprises ; ce qu'il faut lui ajouter en hauteur */
 NV.D.roue=(x,h)=>{const r=NV.D.r();if(r<8)return 0;const R=r+116,d=x-NV.D.X();return Math.max(0,Math.sqrt(Math.max(0,R*R-d*d))-h)*NV.D.z()};
-/* vague : la même vague, portée tranche par tranche par la courbe du dôme ; elle s'amincit au sommet et se referme derrière lui */
-let VD=null;NV.D.vague=(c,x,h,al,dir,peins)=>{const D=NV.D,X=D.X(),M=DM.R+DM.pied+8,g=x-h*1.1,z=x+h*3.3;if(D.k()<.06||z<X-M||g>X+M)return false;
-  const m=c.getTransform(),s=Math.hypot(m.a,m.b),bw=Math.ceil((z-g)*s),haut=h*1.45,bas=26,bh=Math.ceil((haut+bas)*s);if(!VD)VD=document.createElement('canvas');if(VD.width<bw||VD.height<bh){VD.width=Math.max(VD.width,bw);VD.height=Math.max(VD.height,bh)}
+/* vague : la même vague, portée tranche par tranche par la courbe du dôme ; elle s'amincit au sommet et se referme derrière lui. porte(c, g, z, haut, peins) : tout dessin tenu entre g et z, haut au-dessus du pont */
+let VD=null;NV.D.vague=(c,x,h,al,dir,peins)=>NV.D.porte(c,x-h*1.1,x+h*3.3,h*1.45,peins);
+NV.D.porte=(c,g,z,haut,peins)=>{const D=NV.D,X=D.X(),M=DM.R+DM.pied+8;if(D.k()<.06||z<X-M||g>X+M)return false;
+  const m=c.getTransform(),s=Math.hypot(m.a,m.b),bw=Math.ceil((z-g)*s),bas=26,bh=Math.ceil((haut+bas)*s);if(!VD)VD=document.createElement('canvas');if(VD.width<bw||VD.height<bh){VD.width=Math.max(VD.width,bw);VD.height=Math.max(VD.height,bh)}
   const o=VD.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,VD.width,VD.height);o.setTransform(s,0,0,s,-g*s,(haut-G)*s);peins(o);
-  c.save();D.coupe(c);const tr=(a,b,dy,k)=>{a=Math.max(a,g);b=Math.min(b,z);if(b-a<=0)return;c.drawImage(VD,(a-g)*s,0,(b-a)*s,bh,a,G+bas-(haut+bas)*k-dy,b-a+.35,(haut+bas)*k)};
-  tr(g,X-M,0,1);tr(X+M,z,0,1);for(let u=X-M;u<X+M;u+=2){const y=D.H(u+1,DM.marge);tr(u,u+2,y>0?y+bas*.5*cl(y/40):0,1-.38*cl(y/DM.R))}c.restore();return true};
+  c.save();D.coupe(c);const f=D.passe()?cl(D.k()*1.15):1,A=c.globalAlpha,tr=(a,b,dy,k)=>{a=Math.max(a,g);b=Math.min(b,z);if(b-a<=0)return;c.drawImage(VD,(a-g)*s,0,(b-a)*s,bh,a,G+bas-(haut+bas)*k-dy,b-a+.35,(haut+bas)*k)};
+  tr(g,X-M,0,1);tr(X+M,z,0,1);for(let u=X-M;u<X+M;u+=2){const y=D.H(u+1,DM.marge);c.globalAlpha=y>DM.bosse?A*f:A;tr(u,u+2,y>0?y+bas*.5*cl(y/40):0,1-.38*cl(y/DM.R))}c.restore();return true};
