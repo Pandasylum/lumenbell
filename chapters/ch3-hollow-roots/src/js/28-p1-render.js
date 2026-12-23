@@ -5,7 +5,6 @@ let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
 const resT=th=>th.okT||th.mT||th.ti;
 const fadeOf=(th,t)=>th.gone==null?1:1-clp((t-th.gone)/.6,0,1);
 const cfxOf=(ser,kind)=>S.cfx&&S.cfx.ser===ser&&(!kind||S.cfx.kind===kind)?S.cfx:null;
-const feetOf=i=>[SL[i].x-10,SL[i].y];
 /* ---------- la bande : qui est là, qui arrive ---------- */
 function bandIds(t){
   if(S.mode==='intro')IDS=P1.groups[0].slice();
