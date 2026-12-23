@@ -37,4 +37,4 @@ function bras(c,P,t,G,lointain,proche,dune){entrer(c,P,G);
   c.restore()}
 /* la barre, et le bout de chaîne qui y pend */
 function barre(c,P,t,G){const {u,q,h}=G;entrer(c,P,G);c.save();c.translate(q[0],q[1]);c.rotate(P.ba);DZ.barre(c);c.restore();if(P.prise>0){const k=P.prise,n=[-u[1],u[0]],m=[h[0]+u[0]*232+n[0]*20,h[1]+u[1]*232+n[1]*20],w=Math.sin(t*1.1)*8;c.globalAlpha=k;chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)}c.restore()}
-return{init,geo,corps,bras,barre}})();
+return{init,geo,corps,bras,barre,Q,os}})();
