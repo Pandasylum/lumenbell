@@ -9,7 +9,7 @@ function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x
   if(T-G.lache<D.cast)v.pose='cast';
   for(const a of G.act){const d=T-a.t0;if(a.k==='saut'){const u=d/P2T.saut[0];if(u<1){v.pose='idle';v.k=1;v.o={dy:-P2T.saut[1]*Math.sin(Math.PI*u),rot:-.07*Math.sin(TAU*u)}}}
     else if(a.rel==null){v.pose='hold';v.k=1}
-    if(a.k==='tenir')v.dome=Math.max(v.dome,LB.domeAlpha(d)*(a.rel==null?1:1-S01(T,a.rel,.22)))}
+    if(a.k==='tenir'||a.k==='boule')v.dome=Math.max(v.dome,LB.domeAlpha(d)*(a.rel==null?1:1-S01(T,a.rel,.22)))}
   if(s&&s.c){const Tc=s.c.t,Th=s.th,k=s.c.k;let q=null;
     if(k==='lance'&&t>Tc&&t<Th+.5)q=['counter',es(S01(t,Tc,.14))*(1-es(S01(t,Th+.2,.3)))];
     else if((k==='couronne'||k==='eclats')&&t>Tc&&t<Th+.5)q=['raise',es(S01(t,Tc,.25))*(1-es(S01(t,Th+.2,.3)))];
@@ -29,10 +29,7 @@ function coupsP2(c,s,t,T,st,nuit,dev){const G=S.g,{S01}=O2,fl=VY+8,part=s.part;
     if(k==='ras'){const x=S01(t,U-.13,.26),a=t>U-.13?1-S01(t,U+.16,.45):0;if(a>0){SO4.fauche(c,x,a,false);if(x>.5)dev.push(()=>SO4.fauche(c,x,a,true))}dev.push(()=>SO4.eclats(c,VX-20,VY+2,u-.13,{n:10,v:200,s:6,seed:17,sol:fl,a0:-2.9,da:1.2}))}
     if(k==='onde'){const w=(t-(U-P2T.onde))/P2T.onde,o={h:s.k==='ultime'?1.35:1};if(w>0&&w<1.3){SO4.onde(c,w,false,o);dev.push(()=>SO4.onde(c,w,true,o))}dev.push(()=>SO4.eclats(c,P2G.motte[0]-40,VY-4,w*P2T.onde,{n:12,v:260,s:8,seed:23,sol:fl}))}
     if(k==='rsaut'){const w=(t-(U-P2S.rsaut.a))/P2S.rsaut.a,o={O:[VX,VY+6],R:rondeR(s,U)-10,inv:1,tour:1};if(w>0&&w<1.25){SO4.onde(c,w,false,o);dev.push(()=>SO4.onde(c,w,true,o))}}
-    if(k==='ombre'){const act=LB.hero.dur('dodge').act,f=U-act,pied=P2G.boule[0]-6,B=G.act.find(a=>a.k==='boule'&&a.n===b.n),w=B?es((T-B.t0)/.3):0,x=t<f?lerp(648,pied,es((t-(U-P2S.ombre.a))/(P2S.ombre.a-act))):lerp(pied,VX,cl((t-f)/act)),a=S01(t,U-P2S.ombre.a,.25)*(1-S01(t,B?f:U,B?.06:.3)),rel=B&&B.rel!=null;
-      /* elle rampe jusque sous la boule et y monte tout entière ; relâché trop tôt, elle continue vers lui */
-      if(a>0&&!(rel&&b.res==='ok'))SE4.rampe(c,x,a,w>0&&!rel?lerp(x-200,P2G.boule[0]-14,w):null);
-      if(w>0&&!rel&&t<f+.06)dev.push(()=>NS2.colonne(c,T,w,1-S01(t,f-.25,.29)))}
+    if(k==='ombre')VTX4.p2(c,b,s,t,dev);
     if(k==='leurre'&&b.eclat==null||k==='leurre'&&!b.eclat){if(part===2){const d=P2S.leurre.a,a=S01(t,U-d-.35,.35)*(1-S01(t,U+.1,.3));SO4.ombreLaissee(c,S01(t,U-d,d),a,S01(t,U,.06)*(1-S01(t,U+.06,.3)),120*es(S01(t,U-d-.35,.4)))}}
     if(k==='leurre'&&part===2&&b.res!=='renvoye')dev.push(()=>SO4.eclats(c,P2G.lame[0],P2G.lame[1],u,{n:12,v:220,s:7,seed:29,sol:fl}))}}
 /* d'où part un éclat renvoyé : la vitre visée, ou l'éclat de la rosace au sol */
@@ -107,7 +104,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   let vole=[];if(U<0)rosaceP2(c,v,T,vu);else vole=P2D.chute(c,U);P2D.pierre(c);
   /* l'anneau : son ombre, et le vent qu'il lève quand il accélère, moitié derrière, moitié devant */
   const vr=s1&&s1.k==='rage1'&&s1.th==null?RON.vit(t1):0,anneau=(H,dos)=>{const R=rondeR(s1,t1)+14;if(dos)ORB.ombre(c,VX,VY,R,.3*vr);ORB.vents(c,VX,VY+4,t1,{n:7,R,H,a:RON.rot(s1,t1),al:vr*.8},dos)};
-  if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
+  for(const f of VTX4.DOS.splice(0))f();if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
   if(G.bl>1)SE4.arrachee(c,T-G.tB);
   if(bris>=0)SE4.FIN2.dessine(c,bris,T);
@@ -118,11 +115,9 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
-  if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome,t:T});if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
+  if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);domeC4(c,VX,VY,v.dome,T);if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();
-  /* le vortex du tenir : les lambeaux de son ombre se rangent dans la boule ; relâchée, elle éclate (LB.vortex) */
-  for(const a of G.act)if(a.k==='boule'&&T>=a.t0+.06){const f=a.T-LB.hero.dur('dodge').act;RON.boule(c,T,{t0:a.t0,tp:Math.max(f,a.t0+.35),tr:a.rel==null?1e9:a.rel,C:P2G.boule})}
   for(const s of G.sc)chocsP2(c,s,heureP2(s));for(const s of G.sc)contreP2(c,s,heureP2(s),L,hw);
   if(T-G.touche<.3)SO4.choc(c,T-G.touche,[VX+22,VY-70]);
   LB.parfait.draw(c);TF.braises(c);c.restore();

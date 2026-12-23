@@ -20,8 +20,8 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 
 ## Deux façons de montrer un tenir
 Kevin, 23 déc. 2026, 22 h 33. Chaque sort tenu en suit une, et une seule ; deux sorts qui se ressemblent prennent chacun la leur (encre du requin : elle passe dessus ; étoile volée : elle tourne).
-- **Il tourne autour de lui** : vraiment, en deux passes, derrière lui plus petit et plus sombre, devant lui plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` (C4), `48-p3-fx.js` (C3).
-- **Il passe par-dessus le dôme** : il monte sur la courbe dès qu'il en touche le **bord**, jamais à partir de la moitié, coule de l'autre côté et continue sa route. Déjà fait : `49-sur-dome.js` (C2).
+- **Il tourne autour de lui** : vraiment, en deux passes, derrière lui plus petit et plus sombre, devant lui plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` et `39-vortex.js` (C4), `48-p3-fx.js` (C3).
+- **Il passe par-dessus le dôme** : il monte sur la courbe dès qu'il en touche le **bord**, jamais à partir de la moitié, coule de l'autre côté et continue sa route. Déjà fait : `49-sur-dome.js` (rayons et vagues du C2), `LB.flot` (`shared/js/39-flot.js`, un souffle qui sort du boss : l'encre du C4).
 
 Une goutte ou une étoile qui s'arrête devant lui ne dit rien : il faut que ça l'entoure et que le dôme se lève.
 
@@ -36,25 +36,29 @@ Les mêmes suites partout (Kevin, 23 déc. 2026, 20 h 03 à 21 h 37).
 | appuie trop tard | le coup est déjà compté ; l'appui lève un dôme qui éclate aussitôt, rien ne se tient | -1, un seul |
 
 - Éclats de la couleur du dôme : bleus, ambre si l'alerte de fatigue était commencée.
-- Un sort tenu rate donc de façon fluide : le même sort continue, jamais un effet à part.
+- Un sort tenu rate donc de façon fluide : le même sort continue, jamais un effet à part. Ce qui tourne se referme sur lui ; une boule qui cède retombe sur lui en 0,2 s.
+- Bouton gardé en avance : le dôme se lève dès que le tenir est le prochain coup.
+- Un tenir réussi est un arrêt simple : ni parfait, ni série rompue.
 
 ## Vortex, toujours la même suite
 1. Le sort l'entoure ou passe sur le dôme. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Je relâche : renvoyée ou non. Relâchée avant d'être pleine : le dôme se brise. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les rages et les ultimes gardent leur foudre.
 
-Un seul code (`LB.vortex`), seule la matière change : celle du sort, telle qu'elle est dessinée en jeu.
+Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), seule la matière change : celle du sort, telle qu'elle est dessinée en jeu.
 
 ## Temps d'un tenir
 - Il commence quand le sort est sur lui, sans attente. 0,3 s de grâce seulement si le sort l'**entoure** déjà sans le toucher ; aucune pour ce qui frappe ou qui passe.
 - Un court temps de lecture avant, ni nul ni long (0,35 s aux cloches-pièges du C2).
 - Même durée en Normal et en Difficile, plus courte en Facile seulement. Garde prise dès que le sort l'entoure, il reste 0,3 s avant la fatigue du Difficile.
 - Entre le coup précédent et le contact du tenir : au moins 1,4 s en Normal, 1,5 s en Difficile, le temps de recharger.
-- Début de combat : 1 s de calme avant la première attaque (demandé au C4).
+- Début de combat : 1 s de calme avant la première attaque.
+- Relâcher : dès que la boule est pleine, soit la garde du relâcher commun avant le coup (`LB.hero.dur('dodge').act` : 0,67 s en Facile, 0,33 en Normal, 0,25 en Difficile).
 
 ## Exceptions validées
 | Où | Quoi | Décision |
 |---|---|---|
 | C4 phase I | saut chargé sans vortex : rien n'est renvoyé | `2026-12-22-saut-charge.md` |
 | C4, grande taille et grand feuillet | 0,6 s d'appui dans les trois difficultés | `2026-12-23-c4-orbites.md` |
+| C4 phase III, encre du requin | sans dôme, touché 0,1 s après le contact, pas à la fin du sort | `2026-12-23-c4-tenirs.md` |
 | C4 phase III | appuyer sur un souvenir rend 1 PV au boss | `2026-12-21-c4-p3-sorts.md` |
 | C2 | des tenirs, aucun vortex | `2026-12-21-refonte-da.md` |
 | C2, Voix et Ancien | le bouton lève un dôme si une vague est le prochain coup, sinon il esquive ou bloque | `2026-12-23-c2-tenirs.md` |

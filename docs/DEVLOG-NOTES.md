@@ -486,3 +486,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le souffle du Colosse ne traverse plus un bouclier encore levé. Tant que tu le vois devant toi, il te protège, comme contre tous les autres coups.
 - C2 : les rayons, les vagues et les ancres passent maintenant par-dessus le dôme et continuent leur route. Relâché trop tôt ou levé trop tard, le dôme se brise et le sort touche.
 - C2 : on apprend à tenir dès la Voix, sur la vague de larmes qui ouvre le combat ; les vagues de l'Ancien se tiennent aussi.
+- C4 : l'étoile volée, l'ombre de la Sentinelle et l'encre du requin entourent le Veilleur. Tiens : le dôme les absorbe, une boule grossit ; relâche quand elle tremble, elle repart dans la tête du boss.
+- C4 : le dôme se brise à chaque raté, et le sort se referme sur toi. Le long flot de pages des Frères tourne maintenant autour de toi.

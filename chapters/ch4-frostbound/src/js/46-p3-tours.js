@@ -1,4 +1,4 @@
-/* ---------- III : ce qui tourne autour du Veilleur (planche docs/planches/c4-orbites.html, repères dans 10-orbite) ---------- */
+/* ---------- III : ce qui tourne autour du Veilleur (planche docs/planches/c4-orbites.html, repères dans 10-orbite) ; le dôme brisé, tout se referme sur lui (pinceC4) ---------- */
 const TOUR3=(()=>{const {w,sm,lp,HZ,pt,prof,ombre,vents}=ORB,sin=Math.sin,cos=Math.cos;
 /* ---- III · les copies du Scribe : elles sortent de son pupitre une à une, chacune prend sa place sur l'orbite ; l'anneau est fermé quand le tenir commence ---- */
 const pli=(c,im,x,y,s,sx,r,al,bo)=>{if(s<=0||al<=0)return;const n=Math.abs(sx)<.45?5:8,kx=im.width/244,g=c.globalAlpha;c.save();c.globalAlpha=g*al;c.translate(x,y);c.rotate(r);c.scale(s*sx,s*1.25);const f=u=>u*u*-14+bo*u;
@@ -10,7 +10,7 @@ const copies=(t,b)=>{const {part:D0,ferme}=P3T.appel.copie,D1=-ferme,f=b.from+fe
     A0=-.28,q=[];for(let j=0;j<N9;j++)q.push({j,a:A0+th(t)-j*TAU/N9,af:A0+th(T+.34)-j*TAU/N9,ne:f+D1-D0+j*TAU/N9/v0});
   /* à la fin du tenir chacune monte se pendre à la place la plus proche : aucun croisement devant lui */
   [...q].sort((x,y)=>cos(x.af)-cos(y.af)).forEach((p,i)=>p.k=i);
-  const R=lp(lp(196,158,sm(w(t,f-1,f))),141,sm(w(t,f,T))),op=sm(w(t,T+.05,T+.65));
+  const R=lp(lp(196,158,sm(w(t,f-1,f))),141,sm(w(t,f,T)))*pinceC4(),op=sm(w(t,T+.05,T+.65));
   return q.map(p=>{const u=w(t,p.ne-.34,p.ne+.12),s=sm(u),P=pt(VX+10,HY,p.a,R+70*op,82+44*op-6*sin(t*9+p.j*2)*w(t,f,f+.4)*(1-op)),z=P[2],L=copieP(p.k,t),py=P[1]+z*12*(1-op),x=lp(lp(612,P[0],s),L[0],op),y=lp(lp(322,py,s)-46*sin(Math.PI*s),L[1],op);
     return{j:p.k,x,y,z:lp(s<.95?lp(.35,z,s):z,.2,op),s:lp(lp(.1,.335*prof(z),s),.31,op),sx:lp(lp(1,Math.max(.2,Math.abs(sin(p.a))),s),1,op),r:lp(lp(-1.1,.1*cos(p.a)+.05*sin(t*3+p.j),s),sin(t+p.j)*.07,op),v:u,op}}).filter(p=>p.v>0)};
 const copie=(c,p,X,end,burn)=>{if(end>=1)return;const pg=S3.pg,al=(1-end)*Math.min(1,p.v*5),y=p.y-end*70*p.op,bo=sin(X.T*2.4+p.j)*7;
@@ -18,12 +18,12 @@ const copie=(c,p,X,end,burn)=>{if(end>=1)return;const pg=S3.pg,al=(1-end)*Math.m
 
 /* ---- III · la tempête du Grand Blanc : les feuillets sortent de sa gueule, font le tour du Veilleur, et l'étau se resserre ---- */
 const NT=132;                                /* il crache de E0 à E1 avant le choc ; l'anneau est fermé quand il s'arrête */
-const feuilles=(t,T,M,E0,E1)=>{const L=[],e=t-T,v0=TAU/(E0-E1),ac=(13.8-v0)/(2*E1),tour=u=>{const k=T-E1;let a=v0*(Math.min(u,k)-(T-E0));if(u>k){const d=Math.min(u,T)-k;a+=v0*d+ac*d*d}if(u>T){const d=Math.min(u-T,.9);a+=(v0+2*ac*E1)*(d-d*d/1.8)}return a},th=tour(t),R=lp(168,128,sm(w(t,T-E1-.1,T))),br=e>0?1-Math.pow(1-Math.min(1,e/1.1),2.2):0;
+const feuilles=(t,T,M,E0,E1)=>{const L=[],e=t-T,v0=TAU/(E0-E1),ac=(13.8-v0)/(2*E1),tour=u=>{const k=T-E1;let a=v0*(Math.min(u,k)-(T-E0));if(u>k){const d=Math.min(u,T)-k;a+=v0*d+ac*d*d}if(u>T){const d=Math.min(u-T,.9);a+=(v0+2*ac*E1)*(d-d*d/1.8)}return a},th=tour(t),R=lp(168,128,sm(w(t,T-E1-.1,T)))*pinceC4(),br=e>0?1-Math.pow(1-Math.min(1,e/1.1),2.2):0;
   for(let i=0;i<NT;i++){const n=i/NT,h0=((i*.618)%1),q=HZ(i,3),y=HZ(i,5),ne=T-E0+n*(E0-E1),u=t-ne;if(u<=0)continue;const a=-.42+th-tour(ne)+(q-.5)*.5,s=sm(w(u,0,.3)),z0=sin(a),H=(10+190*h0)*lp(.8,1.16,(1-z0)/2),P=pt(VX+6,HY+2,a,(R+y*30)*(1+(1.7+y)*br),H+70*br*(h0+.2)-120*Math.max(0,e-.35)*Math.max(0,e-.35)),z=lp(.25,P[2],s);
     L.push([lp(M[0],P[0],s),lp(M[1],P[1],s)-18*sin(Math.PI*s),z,a*1.7+i,(1.02+.42*q)*prof(z)*Math.min(1,.3+u*4)*(1-.35*br),i,e>0?1-w(e,.35,1.1):Math.min(1,u*9)])}
   return L.sort((p,q)=>p[2]-q[2])};
 const PF=['#f1f7f0','#d5e8ea','#b5d3de','#9ac4d3'],PM=['#79a5bc','#6693ad','#5d8aa6','#79a5bc'],PD=['#23425f','#2a4d6c','#1d3853','#2f5473'];
-const tempete=(c,b,t,X,M)=>{const T=b.t,e=t-T,{sort,crache}=P3T.appel.tempete,E0=T-b.from+sort,E1=E0-crache;if(t<T-E0||e>1.12)return;const L=feuilles(t,T,M,E0,E1),k=w(t,T-E1-.35,T-E1)*(1-w(e,.05,.4)),R=lp(158,122,sm(w(t,T-E1,T)))+(e>0?230*e:0),a=(t-T+9)*(5+0)+(t>T-E1?3.2*Math.pow(Math.min(t,T)-T+E1,2):0),
+const tempete=(c,b,t,X,M)=>{const T=b.t,e=t-T,{sort,crache}=P3T.appel.tempete,E0=T-b.from+sort,E1=E0-crache;if(t<T-E0||e>1.12)return;const L=feuilles(t,T,M,E0,E1),k=w(t,T-E1-.35,T-E1)*(1-w(e,.05,.4)),R=lp(158,122,sm(w(t,T-E1,T)))*pinceC4()+(e>0?230*e:0),a=(t-T+9)*(5+0)+(t>T-E1?3.2*Math.pow(Math.min(t,T)-T+E1,2):0),
   dr=d=>{for(const f of L){if((f[2]<0)!==d)continue;c.globalAlpha=f[6];leaf(c,f[0],f[1],f[3],f[4],(f[2]>.3?PF:f[2]>-.25?PM:PD)[f[5]%4],true)}c.globalAlpha=1};
   X.back.push(()=>{ombre(c,VX+6,HY,R,.3*k);vents(c,VX+6,HY,t,{n:9,R,H:180,a,al:k},true);dr(true)});X.front.push(()=>{dr(false);vents(c,VX+6,HY,t,{n:9,R,H:150,a,al:k},false)})};
 

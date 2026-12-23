@@ -2,7 +2,7 @@
    Décisions docs/decisions/2026-12-21-c4-p2-sorts.md et -c4-p2-planche-sorts.md ; planche docs/planches/c4-p2-da.html (bouton Après). Le Veilleur est en VX, VY, l'armure soudée au sol en SX. */
 const P2G={SX:660,WB:366,                                  /* pieds de l'armure, pied du mur */
   DOOR:{x0:800,x1:928,top:170,gap:862},RO:{x:398,y:200,R:150},   /* porte des archives, rosace */
-  bouclier:[VX+82,VY-76],cuirasse:[648,VY-232],motte:[648,VY-6],heaume:[628,VY-318],boule:[VX+100,VY-86],onde:[640,VY+4],lame:[362,VY-8],
+  bouclier:[VX+82,VY-76],cuirasse:[648,VY-232],motte:[648,VY-6],heaume:[628,VY-318],onde:[640,VY+4],lame:[362,VY-8],
   vitres:[-165,165,-135],voisine:75};                      /* vitres visées par un leurre (degrés), vitre voisine de l'éclat renvoyé */
 /* Temps d'un sort. g : geste du joueur (tap, saut, tenir, lacher, rien), le même bouton pour tous ; a : le signe avant l'impact ; arme : l'armure se met en garde ; tete : premier impact d'une figure ;
    suit : écart avec le coup d'avant quand une figure s'enchaîne. Le rythme est le même en partie 2 et dans les trois difficultés. */
@@ -23,7 +23,7 @@ const P2R={
   hard:{1:['e','l','O','v','tr','er','t'],2:['tr','l','O','v','er','te']}};
 const P2T={
   pause:{1:1.1,2:.8},rate:.9,                              /* d'un contre à la figure suivante, par partie (planchers du C1) ; après une série manquée */
-  debut:.4,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
+  debut:1,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
   vue:{tap:1.4,saut:1.4,tenir:1.8,lacher:2,rien:1.4},      /* un appui prend le geste du prochain coup s'il arrive dans ce délai */
   avant:.5,recule:.75,                                     /* du dernier impact au contre ; du retour d'un éclat à la suite */
   contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},charge:1.2,   /* le contre part, puis touche ; charge de la foudre */
