@@ -25,7 +25,7 @@ LB.tuto={
   }[id]},
   ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];return[LB._('To unlock','À débloquer'),LB._('Chapter ','Chapitre ')+n]},
   /* commande : m = 'pc' (souris et clavier), 'tel' (doigt) ou 'pad' (manette) ; *mot* en couleur, {t} = touche choisie. Bloquer, Tenir et Relâcher : les phrases des leçons (LB.CONSIGNE) */
-  cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return L[m]();
+  cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last instant.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
         tel:LB._("*Tap* the screen at the very last instant.","*Touche* l'écran au tout dernier instant."),
