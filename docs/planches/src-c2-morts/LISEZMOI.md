@@ -15,3 +15,5 @@ Cœur de l'Ancien : l'ouverture glisse sur la cloche quand le torse tourne (`ps`
 Entrée de la Voix : `python3 build.py voix-entree` (voix-entree.js, instants dans la table EZ ; reprend les prises de voix.js) donne `docs/planches/c2-entree-voix.html`.
 
 Entrée du Phare : `python3 build.py phare-entree` (phare-entree.js, dans DA3 ; reprend les prises du corps de `../src-c2-mort-sans-fond/build.py`) donne `docs/planches/c2-entree-phare.html`.
+
+Passage à la Sans-Fond (forme I -> II) : `python3 build.py phare-passage` (phare-passage.js, dans DA4 ; les deux pièces tombées en combat, grosse cloche et ancre, sont déjà au sol, dans l'Avant aussi) donne `docs/planches/c2-passage-sans-fond.html`.

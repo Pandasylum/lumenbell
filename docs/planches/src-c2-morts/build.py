@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -89,6 +89,16 @@ if Q=='phare-entree':
   rep("if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3","if(S.cine&&ph===3&&S.cine.k==='in'&&MP.on){const v=MP.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(v.z,v.z);ctx.translate(-v.x,-v.y)}else if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3")
   rep("  if(S.heroPose){pose='raise';","  if(S.heroVit){pose='walk';o={vit:S.heroVit}}\n  if(S.heroPose){pose='raise';")
   rep("if(S.mode==='cine'&&S.cine&&gt-S.cine.t0>=CINE_LEN[S.phase][S.cine.k])endCine();","")
+if Q=='phare-passage':
+  TITRE='Le passage à la Sans-Fond';AV="[[.3,2.1,'Le Phare s’effondre'],[2.2,2.9,'La caisse tremble'],[3,4.05,'Elle se hisse'],[4.05,5.4,'Elle s’ouvre'],[4.85,12,'Son nom'],[5.6,9.6,'Les pièces volent à leur place']]";PLA="{o:MN,phase:3,k:'p2',av:12,gestes:%s}"%AV
+  rep("function naissance(c,t,rt_,Z,tombees){",lis('phare-passage.js')+"function naissance(c,t,rt_,Z,tombees){if(MN.on)return MN.scene(c,t,rt_,tombees||[]);")
+  rep("const DA4=(()=>{let L=null;","const MN={on:true,len:12,scene:()=>0,cam:t=>{DA4();return MN.cam(t)},heros(){},get gestes(){DA4();return MN.gestes},set gestes(v){Object.defineProperty(MN,'gestes',{value:v,writable:true})}};\nconst DA4=(()=>{let L=null;")
+  rep("if(ph===3&&k==='p2'){pharNaissance(t);return}","if(ph===3&&k==='p2'){S.woundTs=[-99,-99];if(MN.on){DA4();MN.heros(t)}else{S.heroDX=0;S.heroPose=S.heroAnim=null}pharNaissance(t);return}")
+  rep("if(once('pnGive')){","if(!MN.on&&once('pnGive')){")
+  rep("title(t,CINE_PH.p2.open+.8,","title(t,MN.on?10:CINE_PH.p2.open+.8,")
+  rep("if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3","if(S.cine&&ph===3&&S.cine.k==='p2'&&MN.on){const v=MN.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(v.z,v.z);ctx.translate(-v.x,-v.y)}else if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3")
+  rep("if(S.mode==='cine'&&S.cine&&gt-S.cine.t0>=CINE_LEN[S.phase][S.cine.k])endCine();","")
+if Q in('phare-entree','phare-passage'):
   # le corps validé et ses prises : les mêmes que la planche de la mort de la Sans-Fond
   import re as _re
   src=(H.parent/'src-c2-mort-sans-fond/build.py').read_text(encoding='utf-8')
@@ -97,4 +107,4 @@ if Q=='phare-entree':
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html'}[Q] if '-' in Q else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html'}[Q] if '-' in Q else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
