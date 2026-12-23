@@ -14,9 +14,12 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 
 ## Le Premier (2 h 30, « ok Premier je valide ») : `docs/planches/c7-premier.html`
 
-## Un seul sommet (demande de Kevin, 2 h 30)
-- Toutes les planches du C7 montrent la salle de la possession. L'ancien sommet (chambre à deux baies) est abandonné.
+## Un seul sommet (demandes de Kevin, 2 h 30 à 2 h 39)
+- Toutes les planches du C7 montrent la même salle. L'ancien sommet (chambre à deux baies) est abandonné.
+- La lune entière au milieu, sous la cloche : l'œil de l'Umbryn, forme finale, prendra sa place.
+- Le Premier est assis sur un trône, au fond d'une alcôve, à droite ; il se lève et s'avance avec sa chaîne. Un portrait ne pend jamais dans le vide.
 
 ## Reste ouvert
-- `docs/planches/c7-sommet.html`, refait sur cette salle, à valider : avant l'Umbryn, le puits est fermé par une dalle ferrée où la chaîne du Premier est scellée ; le septième portrait est accroché au mur, dans la baie à gauche de la cloche, murée pour lui (Kevin, 2 h 35 : pas dans le vide), le banc devant. Portrait et banc sont aussi ajoutés à la possession.
+- La structure refaite, à valider sur `docs/planches/c7-sommet.html` et `c7-premier.html` (« Il se lève ») : grande arche dans l'axe, alcôve voûtée, trône et portrait, chaîne scellée au pied du trône, puits fermé par une dalle ferrée avant l'Umbryn.
+- Raccorder la forme finale de l'Umbryn (`src-umbryn/`) à cette structure.
 - Fluidité jamais mesurée sur le Redmi.

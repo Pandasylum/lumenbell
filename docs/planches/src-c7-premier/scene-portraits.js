@@ -5,7 +5,7 @@ const DU=14,sou=x=>x<=0?0:x>=1?1:x<.12?x*x/.2112:x>.88?1-(1-x)*(1-x)/.2112:(x-.0
 /* le Veilleur monte, chaque portrait s'éveille à son passage */
 function montee(c,t,o){const D=36,u=(t%D)/D,x=lp(-250,1210,u),p=o.p;ES.decor(c,t);for(let k=0;k<6;k++){const d=x-ES.PK[k][0],e=o.ev&&p?sou((d+120)/120)*(1-sou((d-70)/110)):0;ES.cadre(c,k,t,{e,loin:1})}ES.volee(c);if(p){const m=ES.monte(c,x,t);LB.da.glow(c,m&&m.lx||x+30,m&&m.ly||ES.sy(x)-80,70,'255,224,140',.22)}ES.air(c,t)}
 function gros(k){return(c,t,o)=>{const [x,y]=ES.PK[k];cam(c,2.55,Math.max(66,Math.min(894,x)),y+3);ES.decor(c,t);for(const q of [k-1,k+1])if(ES.PK[q])ES.cadre(c,q,t,{loin:1});ES.cadre(c,k,t,{e:o.ev?eveil(t):0});ES.volee(c);ES.air(c,t)}}
-/* le septième : au sommet, au-dessus du banc où le Premier attend */
+/* le septième : au sommet, au-dessus du trône où le Premier attend */
 function sept(c,t,e,vis){const [x,y]=S7.PO;const z=S7.PZ;SL.cam(c,1.7/z,x,y+4);SL.decor(c,t,{toile:0});const n=K7.pouls(t,1);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x-40*z,y+20*z,190*z,K7.HA.VII,(.12+.2*n)*(1+.6*e));c.restore();c.save();c.translate(x,y);c.scale(z,z);PO.portrait(c,6,t,{e,vis});c.restore();SL.avant(c,t,1)}
 /* deux toiles identiques. À gauche la lanterne bat ; à droite elle reste fixe, et rien ne passe le cadre */
 function paire(c,t,o){const n=Math.floor(t/DU),k=[2,0,1,3,5,4][((n%6)+6)%6],e=o.ev?eveil(t):0;ES.paire(c);
