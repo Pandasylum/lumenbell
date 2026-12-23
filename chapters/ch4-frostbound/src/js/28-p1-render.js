@@ -86,6 +86,8 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const voile=(col,a)=>{if(a>0){c.fillStyle='rgba('+col+','+a+')';c.fillRect(-E,0,W+2*E,H)}},K=P1T.breche.chute;voile('4,16,48',.2*r[0]+.24*r[1]+.18*r[2]);
   if(F.chute){const d=T-F.chute.t0;voile('4,10,28',es((d-K.noir[0])/K.noir[1])*(1-es((d-K.clair[0])/K.clair[1])))}
   c.drawImage(P1D.Q.vig,-E,0,W+2*E,H);friseP1(c);
+  const att=S.mode==='play'&&!!F.lecon&&cam+HU>=F.lecon.u-170&&!(S.held&&gt-S.pressT>=LB.HERO_T.release.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
+  LB.leconBouton(att);if(att)LB.drawDomeHint(c,VX,h.gy,T);
   /* consigne du relâcher : tant que le mur de la leçon attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
   if(S.mode==='play'&&!S.d.trial&&(F.lecon?cam+HU>=F.lecon.u-170:S.dk==='hard'&&LB.consigne.neuf('release')&&F.q.some(q=>!q.res&&q.g==='lacher'&&q.th-T<LB.CONSIGNE_T.avant)))LB.consigne('release');
   if(S.mode==='intro'){const X=TXT[1];LB.nomPhase(c,T-S.t0-P1T.entree.titre,X.eye(),X.boss(),CHAPTER.color)}}

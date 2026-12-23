@@ -9,11 +9,11 @@ function liftAmt(){
 }
 /* Le bouclier est levé (ou vient juste de retomber : grâce du geste, LB.HERO_T.block). */
 function blocked(){return stopsPf(G.pl)}
-/* Leçon du premier bloquer : Facile et Normal, premier essai de la phase, jamais en Épreuve ni à une reprise. */
-function LEARN_BLOCK(){return !DIFF.hard&&!RUN.on&&(tries[1]||0)<=1}
+/* Leçon du premier bloquer : Facile et Normal, jamais en Épreuve ; jusqu'à sa première réussite (LB.lecon). */
+function LEARN_BLOCK(){return !DIFF.hard&&!RUN.on&&!LB.lecon.faite()}
 function resolveStrike(){
   const p=G.pl,b=G.boss,lecon=b.learn;b.learn=false;
-  const warded=blocked();if(lecon)p.pfq=false;   /* leçon du premier bloquer : le coup attend l'appui, cet arrêt ne compte jamais comme parfait (pas de critique offert) */
+  const warded=blocked();if(lecon){p.pfq=false;LB.lecon.reussie()}   /* leçon du premier bloquer : le coup attend l'appui, cet arrêt ne compte jamais comme parfait (pas de critique offert) */
   if(warded&&b.dbl){ /* chaîne double : premier coup bloqué, le second arrive 0,5 s plus tard */
     b.dbl=false;b.sk=.32;
     blockSuccess(BAR[0],BAR[1]);

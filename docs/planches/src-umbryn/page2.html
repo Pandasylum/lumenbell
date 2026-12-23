@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’Umbryn ++ · forme finale</title>
+<style>/*FONTS*/
+:root{--bg:#0f0f16;--line:#3b3d4e;--tx:#f0f0f3;--mut:#a9abb8}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}p{color:var(--mut);margin:4px 0 10px;max-width:72ch}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#0f0f16}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#22232f;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#4a4c60;border-color:#fff}button:focus-visible,#rail:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#rail{position:relative;height:30px;margin-top:10px;background:#1a1b25;border:1px solid var(--line);cursor:pointer;touch-action:none}#pos{position:absolute;top:0;bottom:0;left:0;background:#565a78;pointer-events:none}#rail i{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+#ev button{padding:5px 10px;min-height:36px;font-size:15px}#ev small{color:var(--mut);margin-right:6px}
+</style></head><body>
+<h1>L’Umbryn ++ · la forme finale</h1><p id="txt"></p>
+<canvas id="cv"></canvas><div id="rail" tabindex="0" role="slider" aria-label="Temps"><div id="pos"></div></div><div class="bar" id="ev"></div><div class="bar" id="vues"></div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),TX=['La chaîne qui le tenait encore cède. Il s’arrache au puits, son ombre recouvre tout, puis l’éclipse s’ouvre : c’était son œil.','La salle tient entre ses mains. Toute la lumière vient de son œil : quand il le ferme, il ne reste que la lanterne.','Rien ne le blesse. Mais les cloches répondent, le blanc grandit : l’œil se plisse et les mains lâchent.'];
+let cur=0,t=0,last=0,stop=false;const D=()=>PL.plans[cur].d;
+const fit=()=>{const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect().width;cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
+const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t);$('#pos').style.width=(t%D())/D()*100+'%';$('#rail').setAttribute('aria-valuenow',(t%D()).toFixed(1))};
+const a=v=>{t=Math.max(0,Math.min(D()-.01,v));dessine()};
+const bt=(p,l,f,k)=>{const b=document.createElement('button');b.innerHTML=l;b.className=k||'';b.onclick=()=>f(b);p.appendChild(b);return b};
+const va=i=>{cur=i;document.querySelectorAll('.v').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').textContent=TX[i];$('#ev').replaceChildren();document.querySelectorAll('#rail i').forEach(e=>e.remove());for(const [q,l] of PL.plans[i].ev){bt($('#ev'),'<small>'+String(q).replace('.',',')+' s</small>'+l,()=>a(q));const e=document.createElement('i');e.style.left=q/D()*100+'%';$('#rail').appendChild(e)}a(0)};
+PL.plans.forEach((p,i)=>bt($('#vues'),p.lab,()=>va(i),'v'));let ral=false;bt($('#vues'),'Ralenti',b=>{ral=!ral;b.classList.toggle('on',ral)});const bp=bt($('#vues'),'Pause',b=>{stop=!stop;b.classList.toggle('on',stop)});
+const rl=$('#rail'),ou=e=>{const r=rl.getBoundingClientRect();a((e.clientX-r.left)/r.width*D())};rl.onpointerdown=e=>{rl.setPointerCapture(e.pointerId);ou(e);rl.onpointermove=ou};rl.onpointerup=rl.onpointercancel=()=>{rl.onpointermove=null};rl.onkeydown=e=>{const d={ArrowLeft:-.1,ArrowRight:.1}[e.key];if(d){a(t%D()+d);e.preventDefault()}};
+PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(m){requestAnimationFrame(f);const dt=Math.min(.05,(m-last)/1000||0);last=m;if(stop)return;t=(t+dt*(ral?.35:1))%D();dessine()})(0);window.PL=PL})()
+</script></body></html>
