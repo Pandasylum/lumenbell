@@ -183,3 +183,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre II, mort de la Sans-Fond animée et codée : 13,8 s, elle s'accroche au Phare, tombe, rampe vers le Veilleur, se rompt ; la lumière volée monte au ciel · docs/decisions/2026-12-23-mort-sans-fond.md
 - 2026-12-23 · Chapitre II, intro et outro animées et codées, durées et textes inchangés ; le Cerf du dernier plan est celui du Chapitre III, assemblé depuis ses sources · docs/decisions/2026-12-23-c2-intro-outro.md
 - 2026-12-23 · Chapitre II, blessures codées : deux états par boss, gardés jusque dans les défaites et le Phare ; quatre bras tranchés chez la Sans-Fond, les deux du bord restent entiers pour sa mort · docs/decisions/2026-12-23-c2-blessures-code.md
+- 2026-12-23 · Grammaire des sorts en une page : à chaque image son geste, le vortex toujours sur la même suite, la durée d'un tenir ; valable du C1 au C7 · docs/GRAMMAIRE-SORTS.md
