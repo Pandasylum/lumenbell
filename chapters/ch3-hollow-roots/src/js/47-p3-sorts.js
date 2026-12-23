@@ -6,8 +6,11 @@ const {rub,sp,spc,forme,fil,tr,mousse,mix,m2,EC,EO,CO,SEV,SEH}=BN;
 const TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:'#121211',b:'#3a2e22',l:'#6f583a',h:'#aa9a7b',k:'#0b0c0c'};
 const LC=[['#7f5323','#b7833d','#cba166'],['#966628','#ba8945','#ecc070'],['#ad7e3a','#c7a264','#f6d592'],['#5c3f1c','#916832','#b3874a'],['#345a2c','#5c9445','#83ae65'],['#477736','#7ab05b','#9bc875'],['#5e8e47','#83ae65','#b5dd97'],['#c67c28','#ffb84a','#fff0b8']];
 const LI={};LEAF.forEach((k,i)=>LI[k]=i);LEAFV.forEach((k,i)=>LI[k]=4+i);
-/* sprites : feuilles (à plat, de trois quarts), glands, épine, luciole ; gardés avec ceux du boss (libérés avec lui) */
-function K(){const S=BN.SP();if(S.sn)return S.sn;const spr=BN.spr,s={};
+/* sprites : feuilles (à plat, de trois quarts), glands, épine, luciole, fond du vortex ; gardés à part du boss : la boule du chef s'en sert dès la phase II, sans faire cuire la souche ni le cerf */
+let BR=null;LB.mem.set('c3-brins',{uses:['p2','p3'],free:()=>{BR=null}});
+function K(){LB.mem.use('c3-brins');if(BR)return BR;const spr=BN.spr,s={};
+  /* fond du vortex : une nappe d'ombre froide, mate, qui détache la boule de ce qui passe derrière (le poitrail, un tronc) */
+  s.nuit=spr(-100,-100,100,100,c=>{const g=c.createRadialGradient(0,0,24,0,0,98);g.addColorStop(0,'rgba(12,34,44,.7)');g.addColorStop(.5,'rgba(12,34,44,.4)');g.addColorStop(1,'rgba(12,34,44,0)');c.fillStyle=g;c.fillRect(-100,-100,200,200)},1);
   const feu=(C,v)=>spr(-13,-9,13,9,c=>{const h=v?3:6,b=v?1.5:-1,up=sp([[-11,0],[-5,-h*.8+b],[2,-h+b],[8,-h*.45],[12,0]],5),lo=sp([[-11,0],[-5,h*.8+b],[2,h*.9+b],[8,h*.5],[12,0]],5),md=sp([[-12.4,.6],[-5,b*.6],[3,b*.5],[12,0]],5);
     fil(c,up.concat(lo.slice().reverse()),C[0]);fil(c,up.concat(md.slice().reverse()),C[1]);fil(c,up.concat(up.map((q,i)=>m2(q,md[Math.min(md.length-1,Math.round(i*md.length/up.length))],.42)).reverse()),C[2]);
     tr(c,md,C[0],1.1);for(const x of[-5,-.5,4])tr(c,[[x,b*.5],[x+3,-h*.55+b]],C[0],.6)},4);
@@ -16,7 +19,7 @@ function K(){const S=BN.SP();if(S.sn)return S.sn;const spr=BN.spr,s={};
   s.ep=spr(-9,-6,11,6,c=>{const Q=sp([[-8,-4],[0,-3],[10,1]],5).concat(sp([[10,1],[-1,2.4],[-8,4]],5));fil(c,Q,'#96835a');fil(c,sp([[-8,-4],[0,-3],[10,1]],5).concat(sp([[10,1],[0,-.6],[-8,-.4]],5)),'#d2caa7');tr(c,sp([[-8,-4],[0,-3],[10,1]],5),'#f7efcc',.8)},4);
   s.lu=spr(-14,-14,14,14,c=>{const g=c.createRadialGradient(0,0,0,0,0,14);g.addColorStop(0,'rgba(200,228,98,.62)');g.addColorStop(.42,'rgba(185,207,90,.2)');g.addColorStop(1,'rgba(185,207,90,0)');c.fillStyle=g;c.fillRect(-14,-14,28,28)},3);
   s.pa=spr(-8,-6,8,6,c=>{const Q=spc([[-7,0],[-2,-4.6],[4,-4.4],[7,0],[4,4],[-2,3.8]],4);fil(c,Q,'#e08e2c');fil(c,Q.map(q=>[q[0]*.86,q[1]*.8-1]),'#ffc562');fil(c,sp([[-2,-2.6],[2,-3.8],[5.4,-1.4]],4).concat([[1,-1.6]]),'#fff0be')},4);
-  S.sn=s;return s}
+  return BR=s}
 const im=(c,e)=>c.drawImage(e.e,e.x0,e.y0,e.w,e.h);
 /* feuille : elle se retourne en volant (à plat, de tranche, de l'autre côté) */
 function leaf(c,x,y,s,rot,col,am){const i=LI[col],k=K(),F=k.f[i==null?0:i],q=Math.cos(rot*1.35+x*.011),e=s/11.5;c.save();c.translate(x,y);c.rotate(rot);c.scale(e,e*(q<0?-1:1)*(.34+.66*Math.abs(q)));const v=Math.abs(q)<.6?1:0;im(c,F[v]);if(am>0){c.globalAlpha*=am;im(c,k.f[7][v])}c.restore()}
@@ -136,7 +139,7 @@ function hardeVient(){const S=BN.SP();for(const clair of[0,1])for(let i=0;i<GN;i
 function ghost(c,x,y,s,ph,al,clair){if(al<=0||s<=0)return;const f=hardeIm(clair,((Math.floor(ph*.62*GN)%GN)+GN)%GN);c.save();c.globalAlpha*=al;c.drawImage(f.e,x+(f.x0-CX)*s,y+(f.y0-CY)*s,f.w*s,f.h*s);c.restore()}
 /* le vortex du tenir : trois bras de matière qui s'enroulent et portent les éléments jusqu'à la boule ; ils naissent avec la tenue et s'avalent quand elle est pleine */
 const VM={bark:{cols:['#a78457','#7ca650','#bba17b','#6ea750']},petal:{cols:['#e5d1c7','#d9e0bb','#dcc8d2']},gust:{cols:['#c09453','#e0b45c','#c38a42','#cce1d3']},fly:{cols:['#dff08a']}};
-function tourbillon(c,m,cols,C,r,k,on,lt,full,spin){const al=c.globalAlpha,a=on*(1-.55*full),R=96+34*(1-k);c.globalAlpha=al*Math.min(1,on*1.2)*(.45+.55*k);c.drawImage(BN.SP().nuit.e,C[0]-112,C[1]-104,224,208);
+function tourbillon(c,m,cols,C,r,k,on,lt,full,spin){const al=c.globalAlpha,a=on*(1-.55*full),R=96+34*(1-k);c.globalAlpha=al*Math.min(1,on*1.2)*(.45+.55*k);c.drawImage(K().nuit.e,C[0]-112,C[1]-104,224,208);
   c.lineCap='round';for(let j=0;j<3;j++){const a0=lt*spin+j*TAU/3,P=[];for(let i=0;i<=22;i++){const u=i/22,q=r*.9+(R-r*.9)*Math.pow(1-u,1.25),w=a0-(1-u)*2.5;P.push([C[0]+Math.cos(w)*q,C[1]+Math.sin(w)*q*.8])}
     for(const [i0,w,cc,al2] of[[0,11,'rgba(10,28,38,1)',.45],[2,6.5,cols[j%cols.length],.8],[7,2.4,'rgba(240,240,214,1)',.7]])for(let i=i0;i<22;i+=4){c.globalAlpha=al*a*al2*Math.min(1,(i+2)/22);tr(c,P.slice(i,i+5),cc,w*(.25+.75*i/22))}}
   c.globalAlpha=al*on;c.fillStyle='rgba(8,24,32,.8)';c.beginPath();for(let i=0;i<=14;i++){const w=lt*1.1+i/14*TAU,q=r*(1.12+.1*Math.sin(i*2.4))+2;i?c.lineTo(C[0]+Math.cos(w)*q,C[1]+Math.sin(w)*q):c.moveTo(C[0]+Math.cos(w)*q,C[1]+Math.sin(w)*q)}c.fill();c.globalAlpha=al}

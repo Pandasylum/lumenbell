@@ -34,7 +34,7 @@ function sim(o){
     if(S.mode==='menu'){res='menu';break}
     if(T.gt-g0>(o.maxT||900)){res='timeout';break}
     if(S.mode==='play'&&!S.paused){
-      const t=T.gt;let wantHold=false,tap=false;
+      const t=T.gt;let wantHold=!!(S.learn&&S.learn.th),tap=false;   // la leçon attend le dôme : il tient
       for(const th of S.threats){if(th.done)continue;
         if(th.hold){if(th._lead==null)th._lead=(o.lead||.12)+Math.abs(gauss())*.05+(o.sloppy?.6:0);
           if(t>=th.ta-th._lead&&t<=th.tb+.04)wantHold=true;continue}

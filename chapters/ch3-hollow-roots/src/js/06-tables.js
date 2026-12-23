@@ -33,7 +33,9 @@ const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sill
    sig : l'appel sonne sig s avant (sig + grace pour réagir) ; ecart : temps laissé entre le coup précédent et le début d'une tenue ;
    même durée en Normal et en Difficile, calée sur la fatigue du Difficile, plus courte en Facile seulement (Kevin, 23 déc.) ; charge : en Facile la charge du cerf se tient charge s plus tard ;
    marge : garde prise dès l'appel et tenue jusqu'au bout, il reste au moins marge s avant la fatigue (Kevin, 23 déc. 2026 ; vérifié par tests/ch3-vortex.js) */
-const TENIR={grace:.3,sig:.45,ecart:.45,marge:.3,charge:{easy:.3,normal:0,hard:0}};
+const TENIR={grace:.3,sig:.45,ecart:.45,marge:.3,charge:{easy:.3,normal:0,hard:0},
+  /* raté (docs/GRAMMAIRE-SORTS.md) : passe : un souffle qui passe sur lui ne laisse que ce temps ; chute : du dôme brisé au coup ; boule : du vortex qui cède au coup ; tap : un appui à donner dans ce temps prime ; ambre : part de la fatigue où le dôme prévient */
+  passe:.1,chute:.14,boule:.24,tap:.35,ambre:.75};
 const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */
@@ -55,7 +57,7 @@ const SP={p1:{
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
-  /* apprentissage du relâcher (comme BEACON_LEARN du C2) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
+  /* apprentissage du relâcher (même recette que la leçon « tenir » du C2, sur la Voix) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
      que tant qu'on maintient chargé (walk s de marche en tout), s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ;
      aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jusqu'à sa première réussite (LB.lecon) ; on = difficultés concernées. */
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6},
@@ -98,7 +100,7 @@ const SP={p1:{
   marcheur:{n:{easy:1,normal:2,hard:2},hid:{easy:[],normal:[],hard:[]}},   /* Difficile : le dernier porte une racine tendue (tap) */
   fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                /* tap à contretemps */
   racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
-  boule:{pass:[[1.8,2.4]],contact:[4.5],fly:1.2,back:.5,trap:3.6,slack:.2},      /* la chaîne traverse (tenir, passage), le chef la rappelle vers le haut puis la relance en glissant au sol : relâcher à l'impact (contact, sur la berceuse), fly = durée de la glissade, back = retour ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
+  boule:{pass:[[1.8,2.4]],contact:[4.95],fly:1.65,tenue:{easy:.9,normal:1.05,hard:1.05},trap:3.6},      /* la chaîne passe sur le dôme (tenir, passage), le chef la rappelle vers le haut puis la relance : elle tourne autour du Veilleur, on tient (tenue, avant le contact), elle remplit le vortex, on relâche au contact (sur la berceuse), fly = du lancer au contact ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
   /* Rage 1 « La masse se dresse » (planche c3-rages) : un bras-racine par coup, au pas de PULSE, puis un villageois vill s après le dernier. Temps inchangés.
      arch : [départ sur la masse, courbe (monte devant la lune), pied au sol = x depuis le Veilleur] ; le bras pousse de ti-grow[0] à ti-grow[1], s'abat jusqu'à ti ; les bras plantés font une cage */
   etreinte:{at:1.35,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,grow:[.95,.25],
@@ -109,8 +111,8 @@ const SP={p1:{
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
-     passe à 6,3, relâcher à 9,0 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
-  finalAt:{easy:[.9,2.7],normal:[.9,3.6,4.5,9.0],hard:[.9,3.6,4.5,9.0]},
+     passe à 6,3, relâcher à 9,45 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
+  finalAt:{easy:[.9,2.7],normal:[.9,3.6,4.5,9.45],hard:[.9,3.6,4.5,9.45]},
   /* Double Ramure, fouet (planche c3-rages) : il lance le bras (pose lash de ti-lash[0] à ti+lash[2], pic à ti-lash[1]), la ronce-fouet part de la masse (from) et claque sur le bouclier ;
      win = [départ avant ti, durée du claquement après ti, fin du retour] ; arc = creux de la courbe [au départ, au coup] */
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},

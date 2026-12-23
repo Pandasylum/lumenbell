@@ -24,7 +24,7 @@ let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur i
 /* état d'une partie, remis à neuf à chaque phase */
 function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),pv=ph===3?d.bd.hp3:d.bd.hp;
   return Object.assign({key,dk,d,ph,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
-    pl:LB.hero.create(),held:false,pressT:-9,serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
+    pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
     t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
 let S=Object.assign(neuf('normal',1),{mode:'menu'});
 const seuils=()=>LB.rageHp(S.d.bd,S.ph);

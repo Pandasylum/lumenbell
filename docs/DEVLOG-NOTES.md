@@ -481,6 +481,16 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : la mort de la Sans-Fond est entièrement refaite. Fendue par la foudre, elle s'accroche au Phare, la cloche cède sous elle, elle rampe vers le Veilleur et lève un dernier bras. La lumière qu'elle avait volée monte au ciel ; il ne reste qu'une flaque d'encre et ses crocs.
 - C2 : l'intro et l'outro s'animent. Un pêcheur tire sa barque, la mer reprend une rame, une lumière traverse le beffroi ; au matin une mouette se pose sur l'épave, une Flèche se brise, et le vrai Cerf du Chapitre III sort de la brume.
 - C2 : les trois boss sortent vraiment abîmés de chaque rage. Le miroir et la robe de la Voix cèdent, l'Ancien perd les tôles de son bras puis son torse s'ouvre, la Sans-Fond laisse des bras et un morceau de son dôme ; ils gardent ces plaies jusqu'à leur mort.
+- Tous les chapitres : chaque sort s'entend au moment où on le voit partir. Les vagues du Chapitre II roulent et se brisent, chaque contre de la phase III du Chapitre IV a sa matière, et plus aucun son ne saute quand tout arrive en même temps.
 - C1 : relancer la phase depuis la pause pendant une scène ne fait plus disparaître les barres de vie ; la pause ne reste plus ouverte derrière une carte ou le menu.
 - Le jeu rend plus vite la mémoire des menus et des titres une fois refermés : moins de risque de saccade au début d'un combat sur téléphone. Rien ne change à l'image.
 - C1 : la jambe du Colosse ne se détache plus quand il ramène sa boule. C3 : le nuage devant la lune se fond dans le ciel au lieu d'être coupé net. C4 : en Épreuve, le combat commence tout de suite, sans la scène d'entrée.
+- C1 : le souffle du Colosse ne traverse plus un bouclier encore levé. Tant que tu le vois devant toi, il te protège, comme contre tous les autres coups.
+- C2 : les rayons, les vagues et les ancres passent maintenant par-dessus le dôme et continuent leur route. Relâché trop tôt ou levé trop tard, le dôme se brise et le sort touche.
+- C2 : on apprend à tenir dès la Voix, sur la vague de larmes qui ouvre le combat ; les vagues de l'Ancien se tiennent aussi.
+- C4 : l'étoile volée, l'ombre de la Sentinelle et l'encre du requin entourent le Veilleur. Tiens : le dôme les absorbe, une boule grossit ; relâche quand elle tremble, elle repart dans la tête du boss.
+- C4 : le dôme se brise à chaque raté, et le sort se referme sur toi. Le long flot de pages des Frères tourne maintenant autour de toi.
+- C3 : le brame du Cerf est un vrai souffle qui passe sur ton dôme, et sa charge arrive dans une tempête de fleurs. Ses bois s'arrêtent au bord du dôme, plus dans ton visage.
+- C3 : la boule du chef tourne autour de toi au bout de sa chaîne ; tiens, elle remplit le vortex, relâche et elle repart dans sa tête. Un raté brise toujours le dôme.
+- C1 : une seconde pour respirer avant la première attaque de la Fonderie et du Clocher, comme dans les autres chapitres.
+- C4 : bouton gardé en avance, le dôme absorbe l'étoile et l'ombre dès qu'elles t'entourent ; pris trop tard ou jamais relâché, il éclate.

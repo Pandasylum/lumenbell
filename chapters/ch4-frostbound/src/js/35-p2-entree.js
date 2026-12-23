@@ -43,4 +43,4 @@ return{
   const h=[SX+n[0],GY+n[1]];G4.paquets(c,h[0]-6,h[1]-60,t-3.32,60,820);G4.bris(c,h[0]-22,h[1]-10,t-3.34,12,80,821,.55);G4.paquets(c,h[0]+4,h[1]-62,t-3.78,64,822);G4.paquets(c,h[0]-30,h[1]+6,t-3.84,30,831);G4.bris(c,h[0]-14,h[1]-6,t-3.8,18,110,823,.6);for(const [x,g] of [[-78,824],[-50,832],[54,833]])G4.paquets(c,SX+x,GY-280,t-4.6-(g%3)*.06,56,g);
   SO4.eclats(c,P2G.motte[0],P2G.motte[1]-8,t-E.arrache,{n:44,v:470,s:14,seed:61,sol:VY+8,vie:1.3});for(const [x,y,s] of [[470,78,.12],[318,74,.2],[800,96,.16],[390,52,.3],[880,150,.26]])for(let k=0;k<2;k++)G4.paquets(c,x+k*22,y,t-E.arrache-s-k*.1,70,826+x+k);
   SO4.eclats(c,SX-20,GY-6,t-10.5,{n:22,v:300,s:10,seed:62,sol:VY+8,vie:1})}}})();
-return{ENT2,prepare,...GE2,PL4,arrachee,FIN2,nocturne,rampe,sol,poing:st=>[SX+st.H[0],GY+st.H[1]]}})();
+return{ENT2,prepare,...GE2,PL4,arrachee,FIN2,nocturne,sol,poing:st=>[SX+st.H[0],GY+st.H[1]]}})();

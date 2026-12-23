@@ -26,6 +26,7 @@ js/35-ancien-corps.js
 js/36-ancien-sorts.js
 js/37-ancien-gestes.js
 js/38-spells.js
+js/39-tenirs.js
 js/39-voix-sorts.js
 js/39-voix-gestes.js
 js/40-p3-logic.js
@@ -43,6 +44,7 @@ js/48-p3-tentacule.js
 js/48-p3-tour.js
 js/48-p3-meduse.js
 js/49-p3-sorts.js
+js/49-sur-dome.js
 js/49-p3-contres.js
 js/49-p3-cine.js
 js/49-phare-gestes.js

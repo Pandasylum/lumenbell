@@ -19,6 +19,7 @@ Jeu canvas HTML5, combats de boss. Ne lis rien d'office : les fichiers nommés p
 - Texte : `node tests/texts.js ch1|ch2|ch3|commun` (`--write` régénère `docs/textes/chN.md`) et `tests/announce.js`.
 - Logique : C1, C2 `tests/smoke.js ch1|ch2` ; C3 `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js`, `ch3-vortex.js` (smoke ne connaît pas le C3) ; C4 `tests/ch4-p1.js` ; + un test ciblé.
 - `shared/` : les chapitres touchés + `tests/keys.js` + `tests/audio.js` (après `build/build_test.py`) ; PV, rages : `tests/boss-diff-static.js`.
+- Sort tenu, vortex, début de phase : `node tests/tenirs.js chN` (15 s ; un robot joue chaque tenir de six façons). Chapitre ou sort neuf : sa ligne dans `CHAPITRES`, sinon échec.
 - Tests lourds (`visual-shots`, `*-bot`, `trial*`) : seulement si le changement touche ce qu'ils vérifient, raison nommée ; plus d'un = accord de Kevin avec coût estimé.
 - CI (`tests.yml`) : `tests/plan.js` est la seule liste de ce qui se lance et quand ; un chapitre ou un test modifié lance ses groupes, `shared/`, `build/` et les aides de test lancent tout, C3 compris. Nouveau test ou chapitre : une ligne dans ce fichier (`--verif` échoue sinon). Groupe entier en local : `node tests/plan.js --lance "Menus"`.
 - Chapitre, quel que soit le changement de code, d'image ou de son : `tests/squelette.js statique` et `tests/squelette.js chN` remplacent la comparaison à la main avec le C1 (écart nouveau = échec ; écarts connus : `tests/squelette-ecarts.json`).
@@ -37,6 +38,7 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | C4 | `chapters/ch4-frostbound/CLAUDE.md` | `08-matieres.js` (`K4`), `09-givre.js` (`G4`) | `ch4-p1.js`, `texts.js ch4` |
 | Nouveau chapitre, ajout | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `tools/nouveau_chapitre.py` (modèle), `shared/` | `squelette.js` + smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, la planche du lot | `shared/js/22-da-kit.js`, `23-fx-kit.js` | `da-static.js` |
+| Sort, geste, temps d'un sort | `docs/GRAMMAIRE-SORTS.md` | `LB.tenir`, `LB.vortex`, `LB.flot`, `LB.hero`, `LB.contre` | `tenirs.js` + la phase |
 | Texte à l'écran | grep `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()`, `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre | `shared/sounds/`, `tools/son/cc0/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md` | `shared/js/` | chapitres + keys, audio |

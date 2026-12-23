@@ -10,7 +10,7 @@ function lanceGeo(b,q,P,T){const F=[P.hand[0]-q.dir*4,P.hand[1]-17],Hh=[q.ch+VX+
   pb=9*es((T-(tl-.3))/.3),B0=[F[0]-dx/L*pb,F[1]-dy/L*pb],s=(T-tl)/fl,k=s<=0?0:s<1?s*s:2*s-1,D=[Hh[0]-B0[0],Hh[1]-B0[1]];
   return{x:B0[0]+D[0]*k,y:B0[1]+D[1]*k+(s<=0?Math.sin(T*2.3)*1.5*(1-pb/9):0),a:Math.atan2(dy,dx),s,Hh}}
 /* feuillets : ils se rangent en colonne, des chevilles à la tête, partent en ligne, puis retombent et restent dans la neige */
-function drawPages(c,b,q,st,P,T,cam,ph){const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:.028;if(T<q.t0-.3||T>q.th+lg+8)return;const op=es((T-(q.t0-.3))/.45)*(1-es((T-(q.th+lg+.2))/.5));
+function drawPages(c,b,q,st,P,T,cam,ph){if(q.long)return pagesTour(c,b,q,st,P,T,cam,ph);const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:.028;if(T<q.t0-.3||T>q.th+lg+8)return;const op=es((T-(q.t0-.3))/.45)*(1-es((T-(q.th+lg+.2))/.5));
   if(ph!=='dos')return;
   bookShape(c,P.hand[0]-cam,P.hand[1],op,q.dir);
   for(let k=0;k<N;k++){const hk=VY-22-((k*3)%7)*17.5,C=[P.hand[0]-q.dir*(20+(k%2)*9),hk],arr=q.th+k*sp,dx=(q.ch+P1T.v*(arr-q.th))+VX+q.dir*20-C[0],fl=.36+Math.abs(dx)/1100,tl=arr-fl,

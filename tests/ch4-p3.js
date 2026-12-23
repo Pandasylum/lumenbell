@@ -12,7 +12,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
     J.bl=G.bl.join();
     if(o.joue&&s&&!G.passage){const c=s.beats.find(b=>(!b.res||b.res==='tient')&&G3[b.k]!=='libre'&&(G3[b.k]!=='rien'||o.renvoie&&!b.laisse));
       if(tenu){const q=tenu,g=G3[q.k];if(g==='relache'?t>=q.t-.1||q.res:g==='tenir'?q.res&&q.res!=='tient':gt-S.pressT>.09){Z.relache();tenu=null}}
-      else if(c&&!c.res&&S.pl.s==='ready'){const g=G3[c.k],d=(c.from!=null?c.from+.25:c.t)-t,av=g==='relache'?.85:g==='tenir'?.4:g==='saut'?.2:g==='rien'?.1:.12;
+      else if(c&&!c.res&&S.pl.s==='ready'){const g=G3[c.k],d=(c.from!=null?c.from+.25:c.t)-t,av=g==='relache'?1.2:g==='tenir'?.4:g==='saut'?.2:g==='rien'?.1:.12;
         if(d<=av){if(!vus.has(c)){vus.add(c);n++;c.laisse=o.rate&&n%o.rate===0}if(!c.laisse){Z.appuie();tenu=c}}}}
     await window.__avance(1000/30)}
   if(tenu)Z.relache();const S=Z.S(),G=S.g3;return{hf:Object.keys(Z.LB.feats.state().got).filter(k=>/^4-/.test(k)).join(' '),mode:S.mode,part:G.part,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),duree:J.duree.map(x=>Math.round(x)).join('+'),contres:J.contres,parfaits:S.perfects,barres:J.barres.join('+'),soins:J.soins,trop:J.trop,souv:J.souv,serre:+J.serre.toFixed(2),bl:J.bl,tours:J.tours.join(' ')}};
