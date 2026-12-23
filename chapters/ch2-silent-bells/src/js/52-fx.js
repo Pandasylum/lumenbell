@@ -7,7 +7,7 @@
 const WX={
   eau:'214,255,244',
   /* garde partagée : la même pour les trois phases (reprise de la P3, PR 259) */
-  G:{spark:'191,240,255',sparkR:36,rays:4,ride:{w:42,a:.8,dur:.6},crater:{w:72,seed:7,dur:1},burst:{w:72,seed:7}},
+  G:{spark:'191,240,255',ride:{w:42,a:.8,dur:.6},crater:{w:72,seed:7,dur:1},burst:{w:72,seed:7}},
   /* phase I, la Voix : constantes de la planche C2 P1 */
   V:{vio:'190,160,255',pale:'226,214,255',froid:'200,235,255',amb:'255,190,90',or:'255,226,150',sombre:'2,16,22',
     charge:{n:6,rise:70,spread:14,a:.7},                       // volée : gouttes aspirées de l'eau vers le visage
@@ -57,15 +57,10 @@ function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top=
     if(v<1){ctx.fillStyle=`rgba(${rgb||WX.eau},${.8*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(T,GY+2,v*v),1.8,0,Math.PI*2);ctx.fill()}
     else wxRide(px,(v-1)/.6,16,.9,rgb||WX.eau)}}
 /* ---------- la garde partagée (planche C2 P3 section 3, reprise en P1 et P2) ---------- */
-/* un éclat bleu bref à la pointe de l'arc, une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
-   l'arc lui-même reste celui du jeu (18-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
+/* une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
+   la garde et l'éclat du coup sont communs (LB.contre). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
 WX.garde=function(){const Z=WX.G,A=S.arc;LB.parfait.draw(ctx);
-  if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
-    if(k<1){const a=1-k,cx=HX+16,cy=GY-80,R=GUARD_FX.arc.r*(A.perfect?1.25:1),px=cx+Math.cos(A.a)*R,py=cy+Math.sin(A.a)*R;glowC(px,py,Z.sparkR,Z.spark,.95*a);
-      if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 18-hero-draw.js) */
-      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(226,248,255,${a})`;ctx.lineWidth=2.2;ctx.beginPath();
-      for(let i=0;i<Z.rays;i++){const an=i*Math.PI/2+.4,r=(8+14*eout(k))*a+3;ctx.moveTo(px-Math.cos(an)*r,py-Math.sin(an)*r);ctx.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r)}
-      ctx.stroke();ctx.restore()}
+  if(A&&gt-A.t0<.6){const u=gt-A.t0;
     wxRide(HX,u/Z.ride.dur,Z.ride.w,Z.ride.a,Z.spark);
     if(A.perfect)wxCrater(HX+16+Math.cos(A.a)*GUARD_FX.arc.r*1.25,u/Z.crater.dur,Z.crater.w,Z.crater.seed,Z.spark)}   /* parfait : le cratère d'eau sous la parade, au point d'impact (comme la braise du Chapitre I et la sève du Chapitre III) */
   if(S.domeBurst!=null&&gt-S.domeBurst<1)wxCrater(HX,gt-S.domeBurst,Z.burst.w,Z.burst.seed,Z.spark)};

@@ -66,7 +66,9 @@ function couche(z){const [bx,dr]=EG.racine(z.i,z.j,''),c=Math.cos(z.A1),n=Math.s
 /* il dort : la paupière d'écorce descend dans l'orbite, une seule ligne fermée ; plus de trou noir */
 const O1=new Path2D('M-21 -29 C-14 -31 -5 -30 -3 -24 C-2 -18 -8 -14 -14 -15 C-19 -16 -23 -21 -21 -29Z'),O2=new Path2D('M-29 -28 C-26 -29 -25 -26 -25 -23 C-25 -20 -27 -18 -29 -19 C-30 -22 -30 -26 -29 -28Z');
 function paup(c,k,q,teinte){const P=EG.PEAU[EG.N9[k].peau],y=-15*(1-q);for(const [O,x0,x1,b]of[[O1,-22,-2,-16.6],[O2,-30,-24.6,-19.6]]){c.save();c.clip(O);c.translate(0,y);c.fillStyle=teinte(P[1]);c.fillRect(x0-1,-32,x1-x0+2,17);c.fillStyle=teinte(P[2]);c.beginPath();c.moveTo(x0-1,-33);c.lineTo(x1+1,-33);c.lineTo(x1+1,b-5);c.quadraticCurveTo((x0+x1)/2,b+1.5,x0-1,b-3.5);c.closePath();c.fill();c.strokeStyle=teinte(P[0]);c.lineWidth=1.9;c.lineCap='round';c.beginPath();c.moveTo(x0,b-3.4);c.quadraticCurveTo((x0+x1)/2,b+1.7,x1,b-4.8);c.stroke();c.strokeStyle=teinte(P[3]);c.lineWidth=.9;c.globalAlpha*=.6;c.beginPath();c.moveTo(x0+3,b-8);c.quadraticCurveTo((x0+x1)/2,b-5.5,x1-3,b-9);c.stroke();c.restore()}}
-const pieces=t=>{const u=t-S.koT,r=[];for(const i of IDS)RO[i].forEach((tt,j)=>{if(tt==null)return;const z=vol1(i,j);if(u>=z.tb)r.push({y:z.y-(EG.sq?6:0),fn:()=>morceau(z,u)})});return r};
+/* une racine déjà cassée par une rage ne tombe pas une seconde fois */
+const reste=(i,j)=>RO[i][j]!=null&&!EG.EB.rx(i,j,EG.EB.nr(i,0));
+const pieces=t=>{const u=t-S.koT,r=[];for(const i of IDS)RO[i].forEach((tt,j)=>{if(!reste(i,j))return;const z=vol1(i,j);if(u>=z.tb)r.push({y:z.y-(EG.sq?6:0),fn:()=>morceau(z,u)})});return r};
 /* une fois couchés, ils ne font plus que respirer : chacun est repeint une image sur deux dès qu'il est couché, une sur quatre quand il dort, à son tour ; entre deux, son image suit la caméra */
 /* BDS : la place de chaque corps couché, relevée au dessin [x, y, largeur, hauteur] ; un geste changé (CH) = la relever de nouveau */
 const DO=[],BDS=[[-210,-122,342,159],[-202,-102,344,138],[-101,-206,269,239],[-160,-223,219,263],[-209,-131,339,168],[-99,-184,247,213],[-196,-266,253,309],[-111,-202,336,235],[-179,-193,235,235]],GEL=Object.keys(SUI).map(i=>{const K=SUI[i];return K[K.length-1][0]+.12});
@@ -82,7 +84,7 @@ function feuilles(u,devant){const n=LB.lowMem?26:FE.length;for(let i=0;i<n;i++){
     X.save();X.globalAlpha=sm(v/.12);X.translate(x,y);X.rotate(r);X.scale(1,mix(.34,.35+.65*Math.abs(Math.cos(v*4+f.p)),up));X.fillStyle=TC[f.c];X.beginPath();X.moveTo(-z*1.7,0);X.quadraticCurveTo(0,-z*1.5,z*1.9,0);X.quadraticCurveTo(0,z*1.5,-z*1.7,0);X.fill();X.restore()}}
 const CHOC={0:[2.86,4.2],1:[.86,2.4],2:[1.06],3:[1.62],4:[.95,1.3],5:[2],6:[1.8],7:[.85],8:[2.05]};
 function apres(u){for(const i of IDS){const Q=SL[i],h=hit(i),o=pose(i,u);for(const k of CHOC[i]){const v=u-h-k;if(v>0&&v<1){const w=o.couche>.5?[-50,45]:[-14];w.forEach((x,n)=>puff(Q.x+x*Q.s+(o.dx||0),Q.y+4,(v-n*.05)/.95,Q.s*.95))}}
-    RO[i].forEach((tt,j)=>{if(tt==null)return;const z=vol1(i,j),v=u-z.tb;if(v>=0&&v<.8)eclats(X,z.X0,z.Y0+16*z.s,v,7,['#c0a266','#8a6b3c','#3f301e'],210,i*9+j,Q.y+8,600)})}
+    RO[i].forEach((tt,j)=>{if(!reste(i,j))return;const z=vol1(i,j),v=u-z.tb;if(v>=0&&v<.8)eclats(X,z.X0,z.Y0+16*z.s,v,7,['#c0a266','#8a6b3c','#3f301e'],210,i*9+j,Q.y+8,600)})}
   feuilles(u,true)}
 /* le Veilleur : il abaisse la lanterne, puis fait quelques pas vers le premier d'entre eux */
 const PAS=E.pas;

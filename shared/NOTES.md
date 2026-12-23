@@ -159,3 +159,7 @@ Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` com
 ## 23 déc. 2026 · Interface masquée et entrées de phase
 
 Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.scene.plan(c, cam, k)` recadre et pose les bandes, `cle2` interpole une table de cadrage, `nom` écrit le nom du boss. Un test qui clique la frise pendant une scène passe par `e.click()` (bouton masqué).
+
+## 23 déc. 2026 · Contres communs (`LB.contre`, 27-contre.js)
+
+Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)`, `LB.parfait.draw` appelle `finit(c)` (repli de la garde que le chapitre ne dessine plus, éclats des arrêts). Un chapitre qui n'appelle pas `LB.parfait.draw` n'a ni repli ni éclat. (0, 0) = point par défaut de la garde ; un point fourni à droite du Veilleur est ramené sur la face de la garde. `corps` s'ajoute au corps du Veilleur dans `LB.drawWatcher`, sauf `anim:false`, `ink`, `dos`, `tour`, mouvement réduit. `corpsTir(t)` n'est pas automatique : à passer en `opt.anim` par un contre. Matière du boss touché : `LB.impact.T.mat` (palette ou fonction).
