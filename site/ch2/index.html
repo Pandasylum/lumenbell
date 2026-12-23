@@ -3508,6 +3508,20 @@ function pose(c,sp,x,y,s,ang,rel){const C=sp.C;c.save();c.translate(x,y);c.scale
   c.save();c.beginPath();c.rect(-62,103.5,124,40);c.ellipse(0,103.5,60.6,7.4,0,0,TAU);c.clip();c.translate(0,31);c.rotate(rel);poly(c,[[-2.6,60],[2.6,60],[2.6,76],[-2.6,76]],css(C[0]));for(const [a,b,r,k] of[[0,76,8,0],[1.5,75,5.8,2],[3.2,73.4,2.7,5]]){c.fillStyle=css(C[k]);c.beginPath();c.arc(a,b,r,0,TAU);c.fill()}c.restore();
   const l=(y,w,k,a,b)=>{c.strokeStyle=css(k);c.lineWidth=w;c.beginPath();c.ellipse(0,y,60.8,7.4,0,a,b);c.stroke()};l(103.5,5.4,C[2],0,Math.PI);l(102.6,2.2,C[4],.02,Math.PI*.8);l(102.4,1.8,C[7],.08,Math.PI*.38);c.restore()}
 return{PG,sprite,pose}})();
+(()=>{
+  const T={vol:.7,fondu:.3,attente:3000,pas:60,retard:.15};
+  let s=null;
+  function tais(){if(!s)return;clearInterval(s.iv);if(s.h)s.h.stop(0,T.fondu/3);s=null}
+  function chante(k){tais();if(!LB.audio.ensure())return;const t0=performance.now(),m=s={k,h:null,iv:0};
+    const va=()=>{if(s!==m)return;const d=(performance.now()-t0)/1000,h=LB.audio.play('musique-s-'+k,{bus:'mus',vol:T.vol,from:d>T.retard?d:0});
+      if(h){m.h=h;clearInterval(m.iv)}else if(d*1000>T.attente)clearInterval(m.iv)};
+    m.iv=setInterval(va,T.pas);va()}
+  const S=LB.scene,joue=S.joue,coupe=S.coupe;
+  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r)chante(k);else tais();return r};
+  S.coupe=()=>{tais();coupe()};
+  S.tais=tais;Object.defineProperty(S,'musique',{get:()=>s&&s.k});
+  for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
+})();
 const $=LB.$;
 LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:1.17,mus:1,teinte:{grave:[200,1],aigu:[2800,-4],lp:5500}}});   
 const _=LB._;
@@ -3562,7 +3576,7 @@ const SND_FX={
   glints:[['scintille',.3]],orbSlow:[['orbe',.8,.8]],orbNorm:[['orbe',.66]],orbFast:[['orbe',.53,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.6,1.5]],
   sting:[['accroche',.5]],throw:[['lancer',.4]],impactLight:[['contre-leger',.5]],overload:[['surcharge',.4]],explosion:[['explosion',.65]],
   glassRain:[['pluie-verre',.35]],voice:[['voix-cri',.4]],wailCry:[['voix-pleur',.4,[.94,1.06]]],wailEcho:[['voix-pleur',.14,.97,.22]],
-  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',.55]],lanternSplash:[['lanterne-eau',.67]],lanternSink:[['lanterne-coule',.5]],
+  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',1.2]],mirrorOut:[['scintille',.45,1.2]],lanternSplash:[['lanterne-eau',.67]],
   flameDim:[['flamme-baisse',.4]],hatchGroan:[['trappe',.5]],bilge:[['cale',.4]],chainStep:[['chaine',.15,1.2]],anchorDrag:[['ancre',.4]],
   lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['montee',.3,1.25]],
   rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.58]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],
@@ -8820,20 +8834,20 @@ const MUSIC=(()=>{
       if(n!==flv&&(LB.audio.has(f.n)||!ftr.n)){flv=n;if(f.n!==ftr.f.n){fEnd(ftr,MT2.fade);ftr=fStart(f,MVOL2.theme,true)}}}
     if(!LB.audio.tours(ftr,ftr.f.n,ftr.f.P,MT2.ahead)&&!ftr.n)ftr.t=ac.currentTime+MT2.delay}   // outil commun (LB.audio.tours, comme le C1)
   function scoreStop(){if(!score)return;clearInterval(score.iv);if(score.h)score.h.stop();score=null}
-  function scorePlay(n,fallback){scoreStop();if(!LB.audio.music||!init())return;
+  function scorePlay(n,fallback){scoreStop();LB.scene.tais();if(!LB.audio.music||!init())return;
     const t0=performance.now(),sc={h:null,iv:0};score=sc;
     const go=()=>{if(score!==sc)return;const d=(performance.now()-t0)/1000,h=LB.audio.play(n,{bus:'mus',vol:MVOL2.score,from:d>MT2.late?d:0});if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT2.wait){clearInterval(sc.iv);sc.iv=0;score=null;fallback&&fallback()}};
     go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
-  const BEDS={2:'ambiance-voix',1:'ambiance-ancien',3:'ambiance-phare'},BED={vol:.3,in:1.5,out:.3};
+  const BEDS={1:'ambiance-ancien'},BED={vol:.3,in:1.5,out:.3};
   function fx(name){if(name==='hush'){bedStop();return}if(LB.audio.sound&&init())sndFx(SND_FX['fx:'+name]?'fx:'+name:name)}
   function bedTry(){if(bedH||bedId==null||!init()||!LB.audio.has(BEDS[bedId]))return;const t=ac.currentTime,g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BED.vol,t+BED.in);
     bedH=LB.audio.play(BEDS[bedId],{bus:g,loop:true});if(!bedH)return;g.connect(LB.audio.sfx);bedG=g;clearInterval(bedTimer);bedTimer=null}
-  function bed(id){if(!LB.audio.sound||bedId===id)return;bedStop();bedId=id;bedTimer=setInterval(bedTry,200);bedTry()}
+  function bed(id){if(!LB.audio.sound||bedId===id)return;bedStop();if(!BEDS[id])return;bedId=id;bedTimer=setInterval(bedTry,200);bedTry()}
   function bedStop(){scoreStop();clearInterval(bedTimer);bedTimer=null;bedId=null;if(!bedH)return;const g=bedG;bedH.stop(ac.currentTime,BED.out);bedH=bedG=null;setTimeout(()=>{try{g.disconnect()}catch(e){}},BED.out*7000+400)}
   function stop(){flv=rise=0;if(!ac)return;clearInterval(timer);timer=null;cur=null;if(ftr){fEnd(ftr,MT2.fade);ftr=null}}
   function fadeStop(sec){if(!ac||cur==null){stop();return}clearInterval(timer);timer=null;const keep=cur;if(ftr){fEnd(ftr,sec);ftr=null}setTimeout(()=>{if(cur===keep&&timer===null)stop()},sec*1000+100)}
   function play(id){if(!LB.audio.music){stop();bedStop();return}if(!init())return;stop();bedStop();
-    cur=id;if(id===3&&tierSrc)flv=rise=tierSrc()|0;ftr=fStart(mfOf(id,flv),id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick()}
+    LB.scene.tais();cur=id;if(id===3&&tierSrc)flv=rise=tierSrc()|0;ftr=fStart(mfOf(id,flv),id===4?MVOL2.menu:MVOL2.theme,false);timer=setInterval(fTick,100);fTick()}
   return{play,stop,fadeStop,fin:()=>fadeStop(MT2.fin),score:scorePlay,get scoring(){return !!score},get file(){return ftr?ftr.f.n:null},tierSrc(f){tierSrc=f},get palier(){return tierSrc?(tierSrc()|0)+1:1},fx,bed,bedStop,setMus(v){if(!v){stop();scoreStop()}},get cur(){return cur},get bedId(){return bedId}};
 })();
 const SCENE2_NEXT={intro:'phase1',phase1:'phase2',phase2:['phase3','palier1'],outro:'menu'};
@@ -10037,8 +10051,8 @@ const CSFX=(()=>{const L={'1:in':[[0,'rumble'],[.05,'hatchGroan'],[.1,'bilge'],[
   return L})();
 CSFX['2:in']=(E=>[[.2,'step'],[.65,'step'],[1.1,'step'],[.3,'weepFar'],[E.arche[0],'echoArrive'],...[1,5,9,13].map(i=>[E.passe[0]+i*E.passe[1]*.8,'glints']),...[0,3,6,9].map(i=>[E.eclats[0]+i*E.eclats[1]+E.eclats[2],'ringTink']),
   [E.fond[0],'swell'],[E.paume[0]+E.paume[1],'heart'],...[0,.33,.66].map(k=>[E.fele[0]+k*E.fele[1],'crackGlass']),[E.cede,'shatter'],[E.cede+.12,'glassRain'],[E.reflet[0],'echoArrive'],[E.titre,'sting'],[E.chant[0]+.05,'voice'],[E.chant[0]+.12,'bellHit']])(EV.EZ);
-CSFX['2:out']=((V,p)=>[[.3,'charge'],[p-1.12,'throw'],[p-.96,'impactLight'],[p-.9,'overload'],[p,'crackGlass'],[p+.02,'glints'],[p+V.larmes[0],'weepFar'],...V.fac.map(f=>[p+f[0],'ringTink']),...CINE_V.die.order.map((si,o)=>[p+V.miroirs[0]+o*V.miroirs[1],'glints']),
-  [p+V.reflet[0],'echoArrive'],[p+V.eclat,'wailLast'],[p+V.eclat,'shatter'],[p+V.eclat+.1,'glassRain'],[p+V.lanterne+V.chute,'lanternSplash'],[p+V.lanterne+V.chute+.05,'flameDim'],[p+V.lanterne+V.chute+.2,'lanternSink'],[p+V.trappe-.9,'hatchGroan'],[p+V.trappe,'rumble'],[p+V.trappe+.2,'bilge']])(MV.VZ,MV.PRE);
+CSFX['2:out']=((V,p)=>[[.3,'charge'],[p-1.12,'throw'],[p-.96,'impactLight'],[p-.9,'overload'],[p,'crackGlass'],[p+.02,'glints'],[p+V.larmes[0],'weepFar'],...V.fac.map(f=>[p+f[0],'ringTink']),...CINE_V.die.order.map((si,o)=>[p+V.miroirs[0]+o*V.miroirs[1],'mirrorOut']),
+  [p+V.reflet[0],'echoArrive'],[p+V.eclat,'wailLast'],[p+V.eclat,'shatter'],[p+V.eclat,'explosion'],[p+V.eclat+.1,'glassRain'],[p+V.lanterne+V.chute,'lanternSplash'],[p+V.lanterne+V.chute+.05,'flameDim'],[p+V.trappe-.9,'hatchGroan'],[p+V.trappe,'rumble'],[p+V.trappe+.2,'bilge']])(MV.VZ,MV.PRE);
 CSFX['3:out']=[[0,'charge'],...ZAPS.map(z=>[z,'zap']),[1.95,'swell'],[2.7,'thunder'],[2.72,'explosion'],[2.9,'scream'],[5.3,'whooshDown'],[5.7,'bellBig'],[5.75,'plant'],[5.9,'fallWhine'],[7.5,'dissolve'],[7.6,'stars'],[9.2,'sting'],[9.2,'crackedBell'],[10,'hush'],[10.4,'tideFar']];   // la mort A12 entière (le coup de grâce du Veilleur compris) ; les pièces sont déjà au sol (Glas) : seule la grande cloche tombe
 CSFX['3:p2']=[[0,'rumble'],[.3,'burst'],[.82,'chunk'],[.85,'bellHit'],[1.12,'chunk'],[1.3,'bellBig'],[1.36,'chunk'],[1.52,'clank'],[2.4,'clank'],[2.45,'heart'],[2.74,'clank'],[2.96,'step'],[3.1,'creature'],[3.2,'chainStep'],[3.45,'chainStep'],[3.7,'chainStep'],[3.95,'refill'],[4.05,'burst'],[4.34,'creature'],[5.0,'step'],[5.62,'chainSlip'],[6.42,'chainSlip'],[6.52,'clank'],[7.02,'clank'],[7.48,'clank'],[7.36,'chainSlip'],[8.06,'bellSoft'],[8.34,'bellSoft'],[7.98,'chunk'],[8.42,'chainSlip'],[8.7,'clank'],[8.86,'chunk'],[9.14,'clank'],[9.68,'bellBig'],[9.9,'creature'],[10.1,'bellChime']];   // calés sur 86-cine-fond-naissance.js : la tour casse, la lanterne tombe et rebondit, ça cogne dedans, elle se hisse, sort, hurle, puis chaque pièce arrachée (PR : départ, arrivée) et le défi
 const CSHAKE={explosion:20,plant:11,slam:16,bellBig:12,crackedBell:12,shatter:10,chunk:5,impactLight:8,thunder:14},CSHAKE_KEYS={'1:in':1};

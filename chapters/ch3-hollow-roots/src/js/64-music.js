@@ -28,7 +28,7 @@ const MUSIC3=(()=>{
   function ambStep(w){if(!AMB[w]){if(amb)ambStop();return}
     if(amb&&ambK===w)return;ambStop();const h=LB.audio.play(AMB[w],{loop:true,vol:AMB_VOL});if(h){amb=h;ambK=w}}
   function stop(fade){scoreStop();if(tr){fEnd(tr,fade==null?MT.out:fade);tr=null}key=null;lv=0}
-  function play(k){stop(.3);if(!LB.audio.ensure())return;key=k;if(k==='intro'||k==='outro'){scorePlay('musique-'+k);return}
+  function play(k){LB.scene.tais();stop(.3);if(!LB.audio.ensure())return;key=k;if(k==='intro'||k==='outro'){scorePlay('musique-'+k);return}
     if(k==='p3')lv=tierSrc();tr=fStart(file(k,lv),k==='menu'?VOL.menu:VOL.theme,false)}
   /* appelée toutes les 100 ms : tours de la piste, changement de palier de la P3 (fondu enchaîné), départ d'un fichier pas encore décodé ;
      palier suivant pas encore décodé : la musique en cours continue, jamais de blanc */

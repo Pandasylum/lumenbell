@@ -20,7 +20,7 @@ function bandeSon(nom){
   let h=null,iv=0;
   const stop=()=>{clearInterval(iv);iv=0;if(h){try{h.stop()}catch(e){}h=null}};
   return{stop,start(){
-    stop();const t0=performance.now();
+    stop();LB.scene.tais();const t0=performance.now();
     const go=()=>{let x=null;try{x=LB.audio.sound?LB.audio.play(nom,{bus:'mus',vol:MVOL.cine}):null}catch(e){}
       if(x){h=x;clearInterval(iv);iv=0}else if(performance.now()-t0>MT.retry){clearInterval(iv);iv=0}};
     go();if(!h&&!iv)iv=setInterval(go,MT.step);
@@ -92,6 +92,7 @@ function musEnd(tr,now,fade){
 }
 function musTick(){
   sceneTick();   /* groupes de sons de la scène, avant tout (la page a pu s'ouvrir sur une scène par URL, sans contexte audio encore) */
+  if(musKind())LB.scene.tais();   /* le combat, le menu ou le final chantent : la musique de scène s'efface */
   const ac0=LB.audio.ctx;if(!ac0)return; /* pas de contexte audio */
   const off=document.hidden||!LB.audio.sound;
   if(off&&MUS.ctx===ac0&&MUS.cur===null)return; /* sortie rapide : déjà en silence (onglet masqué ou son coupé) ; la bascule vers le silence se fait une fois par le chemin normal, la reprise repart de zéro comme avant */

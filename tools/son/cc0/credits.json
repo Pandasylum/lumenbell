@@ -1474,11 +1474,12 @@
   "user": "JalynCatbtg"
  },
  "voix-dernier": {
-  "id": 438801,
-  "mp3": "https://cdn.freesound.org/previews/438/438801_2524442-lq.mp3",
-  "title": "G51-02-Lady Macbeth Scream.wav",
-  "url": "https://freesound.org/s/438801/",
-  "user": "craigsmith"
+  "id": 439518,
+  "mp3": "https://cdn.freesound.org/previews/439/439518_9027849-lq.mp3",
+  "note": "Choisi par Kevin (23 déc.) : prise de 42,3 s à 44,1 s, fondu de 0,45 s, coupe-bas 120 Hz, niveau 0,24 RMS ; hors cc0.py (ne pas repasser par la fonte, trop faible sous l'explosion).",
+  "title": "Girl_Screams_Raw_File_mp3_v1.mp3",
+  "url": "https://freesound.org/s/439518/",
+  "user": "Volonda"
  },
  "voix-inspire": {
   "id": 826714,
