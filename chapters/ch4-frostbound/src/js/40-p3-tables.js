@@ -7,6 +7,7 @@ const P3T={
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
+  tir:{meche:0,rature:0,couture:.22,hamecon:.12,comete:.32,const:.05},   /* contres qu'il lance de tout son corps : part du contre à laquelle la lumière quitte la lanterne (LB.contre.corpsTir) */
   entree:{marche:4.5,len:10.2,oeil:3.35,fend:6.12,nom:6.9,clair:.5},
   reprise:2,                                  /* partie où l'on reprend après une défaite contre le Grand Blanc, avant ou après la lune */
   ultime:2,                                   /* PV enlevés par le contre d'un ultime */

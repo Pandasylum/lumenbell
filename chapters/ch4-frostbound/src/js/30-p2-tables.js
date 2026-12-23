@@ -27,6 +27,7 @@ const P2T={
   vue:{tap:1.4,saut:1.4,tenir:1.8,lacher:2,rien:1.4},      /* un appui prend le geste du prochain coup s'il arrive dans ce délai */
   avant:.5,recule:.75,                                     /* du dernier impact au contre ; du retour d'un éclat à la suite */
   contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},charge:1.2,   /* le contre part, puis touche ; charge de la foudre */
+  tir:{lance:[.2,.12],couronne:[.25,.1],orbe:[.2,.25]},     /* tout son corps lance la lumière : il s'arme avant le contre, elle part après (LB.contre.corpsTir) */
   retour:.4,                                               /* un appui sur un leurre : l'éclat revient ce temps après la récupération du geste */
   onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
   geste:{leve:.08,cast:.55,choc:.5},recul:10,

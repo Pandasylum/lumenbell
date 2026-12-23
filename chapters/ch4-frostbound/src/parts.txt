@@ -31,9 +31,11 @@ js/32-p2-logic.js
 js/33-p2-ronde.js
 js/34-p2-boss.js
 js/34-p2-blessures.js
+js/34-p2-gestes.js
 js/35-p2-fin.js
 js/35-p2-entree.js
 js/36-p2-sorts.js
+js/37-p2-contres.js
 js/38-p2-render.js
 js/40-p3-tables.js
 js/40-p3-outils.js

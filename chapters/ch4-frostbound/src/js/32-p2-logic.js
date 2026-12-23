@@ -4,7 +4,7 @@
 const neufP2=()=>({sc:[],pret:false,etat:'attend',part:1,bl:0,tS:1e9,tB:1e9,tF:1e9,rang:0,vitre:0,act:[],charge:null,garde:-9,lache:-9,touche:-9,sec:[],fi:[],nuit:0,serre:0,pied:0});
 const cuitP2=()=>P2D.prepare()||SE4.prepare()||(G4.init(),false);                              /* une pièce par image, écran noir : aucun à-coup */
 const scene=()=>S.g.sc[S.g.sc.length-1],heureP2=s=>gt-s.t0,finiP2=b=>b.res&&b.res!=='tient';
-const poseP2=()=>{const s=scene();return s?SE4.pose(s.K,heureP2(s),gt,1):SE4.pose([[0,'rest']],0,gt,1)};
+const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   /* vif : elle respire, les chocs la secouent, ses blessures la plient */
 /* une scène de plus ; elle part de la pose où se trouve l'armure. d0 : la scène reprend à cet instant (rage 1 relancée) */
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
@@ -60,8 +60,8 @@ function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();re
 function bruitsP2(){const G=S.g;for(const s of G.sc){const t=heureP2(s);if(s.k==='entree'){while(S.mode==='intro'&&s.son<P2E.length&&t>=P2E[s.son][1]){const [k,x,r]=P2E[s.son++];if(t<x+.3)son(k,1,r)}if(S.mode==='intro'&&t<P2T.entree.marche){const n=Math.floor(t/BRUIT.pas);if(n!==s.pas){s.pas=n;son('pasNeige',.7,n%2?1:.93)}}continue}
     if(S.mode==='play')for(const b of s.b){const L=P2B[b.k];while(b.son<L.length&&t>=b.t+L[b.son][1]){const [k,d,r]=L[b.son++];if(t<b.t+d+.3&&b.res!=='renvoye')son(k,b.big?1.2:1,r)}}}
   const joue=(n,t0,L)=>{for(let i=G[n]||0;i<L.length&&gt>=t0+L[i][1];i++){G[n]=i+1;if(gt<t0+L[i][1]+.3)son(L[i][0],1,L[i][2])}};joue('nS',G.tS,P2C.fend);joue('nB',G.tB,P2C.epaule);joue('nF',G.tF,P2C.brise)}
-/* entre deux figures : les pièces de la prochaine blessure et de la fin, une par image ; puis on rend celles qui ne serviront plus */
-function cuisineP2(){const G=S.g,P=SE4.PL4;if(S.mode==='intro')return;const calme=S.mode!=='play'||G.etat==='pause',L=!calme?null:S.bossHp<=2?P.LF:G.bl?gt>G.tS+P2T.casse.pose+.2?P.L2:null:S.bossHp<S.bossMax?P.L1:null;
+/* entre deux figures : les pièces de la prochaine blessure, une par image ; puis on rend celles qui ne serviront plus */
+function cuisineP2(){const G=S.g,P=SE4.PL4;if(S.mode==='intro')return;const calme=S.mode!=='play'||G.etat==='pause',L=!calme?null:S.bossHp<=2?P.L2:G.bl?gt>G.tS+P2T.casse.pose+.2?P.L2:null:S.bossHp<S.bossMax?P.L1:null;
   if(G.bl&&gt>G.tS+P2T.r1.part+1.5)RON.vide();else if(!G.bl&&calme&&L&&!SE4.prepare(L)&&RON.prepare())return;
   if(!(L&&SE4.prepare(L))&&G.bl&&gt>(G.bl>1?G.tB:G.tS)+.1)P.allege(G.bl)}
 /* ---------- une image du monde ---------- */
