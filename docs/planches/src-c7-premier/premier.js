@@ -24,6 +24,7 @@ const tete=j=>cale(100,110,52,88,c=>{const po=j?'brun':'poil',a=j?-.12:0;
   /* sourcil */poly(c,[[-21,-41],[-13,-44.500],[-1,-41.500],[-2.500,-38.500],[-12,-41],[-19.500,-38]],T(po,.5+a));brise(c,[[-21,-41],[-13,-44.500],[-1,-41.500]],T(po,1+a),1.200)},3);
 function visage(c,t,o){pose(c,o.j?Q.tj:Q.t);const k=(o.clos==null?1:1-o.clos)*cligne(t,5.300,1.400),ry=o.ry||0;
   if(k>.15){c.fillStyle=T('poil',.95);c.beginPath();c.ellipse(-10,-34.600,3.900,2.200*k,-.05,0,TAU);c.fill();c.fillStyle=T('nuit',.5);c.beginPath();c.arc(-11.200+(o.rx||0),-34.600+ry,1.900*k,0,TAU);c.fill();c.fillStyle='#fff';c.fillRect(-12.200+(o.rx||0),-35.800+ry,1,1)}
+  if(o.oe>0&&k>.15){/* possédé : l'œil devient une éclipse */c.globalAlpha=o.oe;LB.da.glow(c,-10.6,-34.6,13,'235,235,255',.8);c.fillStyle='#fff';c.beginPath();c.ellipse(-10.4,-34.6,4.6,3.4*k,-.05,0,TAU);c.fill();c.fillStyle='#030207';c.beginPath();c.ellipse(-10.6,-34.6,2.7,2.7*k,0,0,TAU);c.fill();c.globalAlpha=1}
   ligne(c,[[-15,-35],[-10,-37.100*k+(1-k)*-33.400],[-4.800,-34.400]],T('peau7',.03),1.500)}
 /* ---------- armure ---------- */
 /* buste : bassin à l'origine */
@@ -54,7 +55,7 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
   const Bs=m2(DB.b,AS.b,S),bx=Bs[0]+(o.bx||0)+Math.sin(t*.6)*1.200*(1-S)-16*av,by=Bs[1]+.5*b*(1-S)+(o.by||0),A=lp(-.1,-.03,S)-.62*av+.05*lv+(o.a||0)+.010*g,ca=Math.cos(A),sa=Math.sin(A);
   const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};
   const fl=m2(DB.pl,AS.pl,S),fp=m2(DB.pp,AS.pp,S),an=o.anneau||[150,-10],hs=b*.6;const PL_=o.pl||[...fl,0],PP_=o.pp||[...fp,0];fl[0]=PL_[0];fl[1]=PL_[1];fp[0]=PP_[0];fp[1]=PP_[1];
-  c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S),1.500,lp(76,72,S),6,0,0,TAU);c.fill();
+  c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S),1.500+(o.sol||0)/E1,lp(76,72,S)*(1-.004*(o.sol||0)),6,0,0,TAU);c.fill();
   /* jambes : genoux au-dessus des bottes */const hl=[bx-8,by+6],hp=[bx+11,by+6],kl=[fl[0]+3-2*S,fl[1]-55],kp=[fp[0]+2-2*S,fp[1]-55];
   /* cape */const v0=V(-22,-66),v1=V(28,-68),q=(u,k)=>Math.sin(t*(1.100+W*.7)-u*2.600)*(2+7*W)*(k||1),so=lp(-1,-4,S),dr=lp(0,-44,S),w2=W*(1-.6*S);
   const bord=[v1,[v1[0]+26,v1[1]+20],[bx+58+dr+44*w2+q(.6),by+10-10*w2+q(1.200,.5)],[bx+104+dr*1.600+64*w2+q(1.400,1.500),so-26*w2+q(1.900,.7)-Math.max(0,q(1.400))*.5]];
@@ -72,7 +73,7 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
   repB(()=>{c.scale(1+.005*g,1+.008*g);pose(c,Q.buste);
     /* tassettes */piece(c,'M8 0L29 -4Q34 10 31 22L17 25Z',.5,{r:'acier7',w:2.400});galon(c,[[17,25],[24,24],[31,22]],1.500,.5,'or7');piece(c,'M-24 0L-13 2L-15 22L-29 18Z',.56,{r:'acier7',w:2.400});galon(c,[[-29,18],[-22,21],[-15,22]],1.500,.6,'or7');pose(c,Q.cein);
     /* col de la cape, haut derrière la nuque */piece(c,'M10 -66L33 -60Q43 -76 41 -95Q29 -92 17 -86Z',.36,{r:'nuit',w:2.600});piece(c,'M24 -62L37 -57Q46 -76 42 -96Q36 -84 30 -78Z',.62,{r:o.cr||'ivoire',w:2.200})});
-  /* tête */const N=V(1,-71+hs*.6),ra=(o.ra||0)+.02*Math.sin(t*.7)-A*.75-.06*lv-.03*tr;c.save();c.translate(...N);c.rotate(ra);c.scale(.8,.8);visage(c,t,{clos:o.clos,rx:o.rx,ry:o.ry||0,j:o.j});c.restore();
+  /* tête */const N=V(1,-71+hs*.6),ra=(o.ra||0)+.02*Math.sin(t*.7)-A*.75-.06*lv-.03*tr;c.save();c.translate(...N);c.rotate(ra);c.scale(.8,.8);visage(c,t,{clos:o.clos,rx:o.rx,ry:o.ry||0,j:o.j,oe:o.oe});c.restore();
   /* mantelet */repB(()=>{piece(c,'M-25 -65Q-14 -56 0 -56Q16 -58 27 -68L33 -56Q16 -43 -2 -43Q-20 -45 -29 -54Z',.84,{r:o.cr||'ivoire',w:2.600,n:5});galon(c,[[-29,-54],[-16,-46],[-2,-43.500],[16,-46],[32,-56]],1.600,.55,'or7');for(const [X,Y,v] of [[-17,-54,.74],[17,-55,.62]]){c.fillStyle=T('or7',.06);c.beginPath();c.arc(X+.6,Y+.8,6,0,TAU);c.fill();c.fillStyle=T('or7',v);c.beginPath();c.arc(X,Y,4.800,0,TAU);c.fill();c.fillStyle=T('nuit',.4);c.beginPath();c.arc(X-.3,Y-.3,2.300,0,TAU);c.fill();c.fillStyle='#fff';c.fillRect(X-1.400,Y-1.600,1.100,1.100)}});
   /* lanterne : le blanc d'origine */
   if(!o.sansL)lanterne(c,Hl[0]-9,Hl[1]+5,1.180,.25+.75*lt,'VII',{t,a:Math.sin(t*1.200)*.06+(o.bal||0),r:92});
@@ -86,7 +87,7 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
     /* à chaque battement, un peu de blanc quitte la lanterne et descend dans la chaîne : c'est ce qui tient le sceau */
     if(o.flux!==0){const u=((t*2.700+1.571)/TAU%1+1)%1,F=o.flux==null?1:o.flux;c.save();c.globalCompositeOperation='screen';for(const [L,a,z] of [[dev,0,.24],[dos,.24,1]])for(let i=0;i<9;i++){const k=(u*1.150-i*.016-a)/(z-a);if(k<0||k>1)continue;const p=bz(L,k);LB.da.glow(c,p[0],p[1],15-i,'236,242,255',(.85-i*.09)*F)}c.restore()}}
   poing(c,Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8,ap,1,{v:.68,k:.78,m:'peau7'});canon(c,Ep,m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96),.52);
-  c.restore();return{lan:[x+(Hl[0]-9)*E1,y+(Hl[1]+40)*E1],lt}}
+  c.restore();const M=p=>[x+p[0]*E1,y+p[1]*E1];return{lan:[x+(Hl[0]-9)*E1,y+(Hl[1]+40)*E1],lt,att:[M(Hl),M([Sl[0]-2,Sl[1]-12]),M([N[0]+8*Math.cos(ra)+44*Math.sin(ra),N[1]-52*Math.cos(ra)]),M([Sp[0]+3,Sp[1]-22]),M(Hp)]}}
 /* anneau scellé dans la dalle, au bout de la chaîne */
 const scelle=(c,x,y)=>{piece(c,`M${x-20} ${y+3}L${x-15} ${y-7}L${x+15} ${y-7}L${x+20} ${y+3}Z`,.4,{r:'marbre',w:2.400});for(const [w,v,d] of [[6,.03,0],[3.600,.45,0],[1.100,.95,-1]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.ellipse(x,y-10+d,7,8,0,0,TAU);c.stroke()}};
 function init(){Q.t=tete(0);Q.tj=tete(1);Q.buste=buste();Q.cein=ceinture();Q.ep=epaule(0);Q.el=epaule(1);Q.bp=botte(0);Q.bl=botte(1)}
