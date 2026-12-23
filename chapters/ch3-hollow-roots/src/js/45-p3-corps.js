@@ -194,8 +194,6 @@ let IT=null,VIE=0;   /* cuisson en cours (LB.prep) : bake() la finit ; VIE : une
 const bake=()=>{for(const _ of IT||cuisson());},prepare=()=>SP?[][Symbol.iterator]():IT=cuisson();
 function* cuisson(){LB.mem.use('c3-boss');const s={},vie=VIE;
   yield;s.lueur=spr(-26,-26,26,26,c=>{const g=c.createRadialGradient(0,0,0,0,0,26);g.addColorStop(0,'rgba(172,208,72,.6)');g.addColorStop(.4,'rgba(172,208,72,.22)');g.addColorStop(1,'rgba(172,208,72,0)');c.fillStyle=g;c.fillRect(-26,-26,52,52)},1.5);
-  /* fond du vortex : une nappe d'ombre froide, mate, qui détache la boule de ce qui passe derrière (le poitrail, un tronc) */
-  yield;s.nuit=spr(-100,-100,100,100,c=>{const g=c.createRadialGradient(0,0,24,0,0,98);g.addColorStop(0,'rgba(12,34,44,.7)');g.addColorStop(.5,'rgba(12,34,44,.4)');g.addColorStop(1,'rgba(12,34,44,0)');c.fillStyle=g;c.fillRect(-100,-100,200,200)},1);
   yield;s.fl=[0,1,2].map(v=>fleurSpr(v,0));yield;s.fw=[0,1,2].map(v=>fleurSpr(v,1));
   yield;s.pet=PETC.concat(WILC).map(C=>spr(-8,-6,8,6,c=>{c.fillStyle=C[0];c.beginPath();c.moveTo(-7,0);c.bezierCurveTo(-4,-6,6,-5.4,7,0);c.bezierCurveTo(5,5.4,-3,4.6,-7,0);c.fill();c.fillStyle=C[1];c.beginPath();c.moveTo(-6,-.3);c.bezierCurveTo(-3,-5.4,5.6,-5,6.5,-.4);c.quadraticCurveTo(0,2,-6,-.3);c.fill();c.fillStyle=C[2];c.beginPath();c.moveTo(-1,-2.4);c.quadraticCurveTo(3,-4.4,5.6,-1.6);c.quadraticCurveTo(2,-1.4,-1,-2.4);c.fill()},3));
   if(!SP3.cerfSeul){   /* la souche : inutile là où l'on ne montre que le cerf */

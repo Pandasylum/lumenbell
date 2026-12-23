@@ -13,9 +13,9 @@ Object.assign(SPELLS,{
     o.push({k:'vill',g:'rel',dt:c.at+(n-1)*c.step+c.vill,lead:P2.walk,i:0});return{th:o,kind:'att',cn:'rage'}},
   glands(dk){return{th:P2.glands.hit.map((h,i)=>({k:'gland',g:'tap',dt:h,lead:1,i,n:P2.glands.hit.length})),kind:'att',cn:'rage'}}
 });
-/* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + slack) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
+/* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + TENIR.passe) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
    Ne touche pas à l'état du bouclier (S.pl) : tenir n'est pas parer. */
-function passStep(th){if(S.held&&gt>th.ti-th.w)th.vu=1;const pa=th.ti-th.w,lim=pa+(S.ph===3?TENIR.grace:P2.boule.slack);
+function passStep(th){if(S.held&&gt>th.ti-th.w)th.vu=1;const pa=th.ti-th.w,lim=pa+(S.ph===3?TENIR.grace:TENIR.passe);
   if(gt<lim)return;
   /* la charge du cerf : ratée, le coup arrive avec les bois ; lâchée, le dôme se brise tout de suite ; prise trop tard, il cède au choc */
   if(S.ph===3&&(th.fi||!S.held||S.pressT>lim)){if(!th.fi){th.fi=gt;if(th.vu&&!S.held)briseC3(th.ser)}if(gt<th.ti)return;if(S.held){S.held=false;$('ward').classList.remove('down');briseC3(th.ser)}th.choc=1;missTh(th);return}
