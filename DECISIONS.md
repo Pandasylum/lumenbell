@@ -174,5 +174,8 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre IV, combat des Frères et du Scribe : corps entiers, contres propres à chaque sort, un Frère ne recule jamais, boule et mur sautés avant le contact, 1 s de calme au début · docs/decisions/2026-12-23-c4-combat-p1-p3.md
 - 2026-12-23 · Chapitre III, entrées des trois phases animées (12,2, 13,6 et 15,3 s) : chacun se transforme à sa façon, le chef tire les siens à lui, la souche se hisse hors de terre · docs/decisions/2026-12-23-c3-entrees.md
 - 2026-12-23 · Chapitre I, sorts et contres du Colosse repeints : marteau, orbe, contre de la rage, tornades, lame, rayon ; instants inchangés · docs/decisions/2026-12-23-c1-sorts.md
+- 2026-12-23 · Chapitre III, de la souche au cerf : trois battements, elle éclate, le cerf s'arrache et bondit ; même durée (9,4 s) · docs/decisions/2026-12-23-c3-naissance.md
 - 2026-12-23 · Chapitre I, entrées du Colosse refaites aux trois phases (8,5 s, 5,85 s, 6,1 s), il attend 1,2 s avant sa première attaque au pont · docs/decisions/2026-12-23-c1-entrees.md
 - 2026-12-23 · Chapitre II, mort de la Sans-Fond animée et codée : 13,8 s, elle s'accroche au Phare, tombe, rampe vers le Veilleur, se rompt ; la lumière volée monte au ciel · docs/decisions/2026-12-23-mort-sans-fond.md
+- 2026-12-23 · Chapitre III, intro et outro animées : mêmes plans et légendes, chaque personnage a un geste ; ils passent derrière les bornes du chemin · docs/decisions/2026-12-23-c3-cines.md
+- 2026-12-23 · Chapitre III, tenirs : même durée en Normal et en Difficile, plus courte en Facile ; garde prise dès l'appel, il reste toujours 0,3 s avant la fatigue (même règle qu'au C4) · docs/decisions/2026-12-23-c3-sorts-gestes.md
