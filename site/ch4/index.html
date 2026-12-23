@@ -704,6 +704,11 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.save();c.globalAlpha=.55+.35*k;c.fillStyle='rgba(111,211,255,'+(.07+.07*k)+')';c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.fill();
     c.strokeStyle='#cdeeff';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.stroke();c.restore();
   };
+  LB.drawDomeHint=(c,x,y,time,r)=>{
+    const k=.5+.5*Math.sin(time*5.2);
+    c.save();c.globalAlpha=.55+.35*k;c.fillStyle='rgba(127,214,255,'+(.07+.05*k)+')';c.beginPath();c.arc(x,y,r||LB.DOME_FX.r,Math.PI,0);c.fill();
+    c.strokeStyle='#bff0ff';c.lineWidth=2;c.setLineDash([10,8]);c.stroke();c.restore();
+  };
   LB.watcherLanternCol=(p,lit)=>p&&p.deny>0?(LB.access.get('dalton')?LB.access.T.violet:LB.DENY_COL):lit?W.lantern.lit:p&&p.s==='recover'?W.lantern.recover:W.lantern.idle;
   const ZR=1/2.65;
   function star(c,x,y,r,n,rot,col,k){if(!(r>0))return;k=k==null?.42:k;let qx=0,qy=0;c.fillStyle=col;c.beginPath();
@@ -2420,6 +2425,8 @@ LB.parfait=(()=>{
     hud(n,max,m){hudArgs=[n,max,m];return hudAt&&now()<hudAt?Math.min(max,n+1):n}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4}};   
+LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
+LB.leconBouton=on=>{const w=LB.$('ward');if(w&&w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on)};
 LB.tuto={
   text(id){return{
     block:[LB._("Block","Bloquer"),LB._("The blow stops dead against your light.","Le coup s'arrête net contre ta lumière.")],
@@ -2433,12 +2440,8 @@ LB.tuto={
     jump:[LB._("Jump","Sauter"),LB._("You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
   ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];return[LB._('To unlock','À débloquer'),LB._('Chapter ','Chapitre ')+n]},
-  cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L&&m!=='pad')return L[m]();
+  cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return L[m]();
     return{
-      block:LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup."),
-      dodge:LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup."),
-      hold:LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup."),
-      release:LB._("*Hold* A, then *let go* at the moment of contact.","*Maintiens* A, puis *relâche* au moment du contact."),
       parfait:{pc:LB._("*Click* or press *{t}* at the very last instant.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
         tel:LB._("*Tap* the screen at the very last instant.","*Touche* l'écran au tout dernier instant."),
         pad:LB._("Press *A* at the very last instant.","Appuie sur *A* au tout dernier instant.")}[m],
@@ -3079,11 +3082,14 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
 LB.CONSIGNE_T={tient:.25,avant:2.4,entre:.25};   
 LB.CONSIGNE=[
  {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
-  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup.")},
+  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
+  pad:()=>LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup.")},
  {id:'hold',pc:()=>LB._('*Hold* the click or {t} until the blow is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
-  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup.")},
+  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
+  pad:()=>LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup.")},
  {id:'release',pc:()=>LB._('*Hold* the click or {t}, then *let go* at the moment of contact.','*Maintiens* le clic ou {t}, puis *relâche* au moment du contact.'),
-  tel:()=>LB._('*Hold* your finger on the screen, then *let go* at the moment of contact.',"*Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact.")}];
+  tel:()=>LB._('*Hold* your finger on the screen, then *let go* at the moment of contact.',"*Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact."),
+  pad:()=>LB._("*Hold* A, then *let go* at the moment of contact.","*Maintiens* A, puis *relâche* au moment du contact.")}];
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `
 .lbcons{position:absolute;left:50%;top:87%;transform:translateX(-50%);box-sizing:border-box;margin:0;width:max-content;max-width:94%;padding:4px 14px 5px;font:700 15px/1.2 var(--font-display);letter-spacing:.02em;color:var(--fg);pointer-events:none;isolation:isolate;animation:consIn ${LB.CONSIGNE_T.entre}s ease-out}
 .lbcons b{color:var(--lis)}
@@ -3096,9 +3102,9 @@ LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*
 `};
 LB.consigne=(()=>{let e=null,cur=null,langue='',vu=0,tm=0,su=null;
   const ote=()=>{clearInterval(tm);tm=0;if(e)e.remove();e=cur=null};
-  const f=id=>{vu=performance.now();const t0=LB.touches.nom('act'),L=LB.lang.cur+t0;if(id===cur&&langue===L)return;ote();const C=LB.CONSIGNE.find(c=>c.id===id),cv=LB.$('c');if(!C||!cv)return;cur=id;langue=L;
+  const f=id=>{vu=performance.now();const t0=LB.touches.nom('act'),M=LB.manette&&LB.manette.enMain()?'pad':LB.coarse?'tel':'pc',L=LB.lang.cur+t0+M;if(id===cur&&langue===L)return;ote();const C=LB.CONSIGNE.find(c=>c.id===id),cv=LB.$('c');if(!C||!cv)return;cur=id;langue=L;
     if(!LB.$('lbConsCss')){const s=document.createElement('style');s.id='lbConsCss';s.textContent=LB.CONSIGNE_CSS();document.head.appendChild(s)}
-    e=document.createElement('p');e.className='lbcons';C[LB.coarse?'tel':'pc']().split('*').forEach((t,i)=>{t=t.replace('{t}',t0);if(i%2){const b=document.createElement('b');b.textContent=t;e.append(b)}else e.append(t)});
+    e=document.createElement('p');e.className='lbcons';C[M]().split('*').forEach((t,i)=>{t=t.replace('{t}',t0);if(i%2){const b=document.createElement('b');b.textContent=t;e.append(b)}else e.append(t)});
     cv.after(e);tm=setInterval(()=>{if(performance.now()-vu>LB.CONSIGNE_T.tient*1000)ote()},100)};
   f.neuf=id=>!(su||(su=new Set(LB.tuto.seen()))).has(id);
   addEventListener(LB.TUTO_T.ev,()=>{su=null});
@@ -3782,7 +3788,6 @@ function pose(q,b,t){Object.assign(q,{b,th:t+q.r,t0:t+q.r-q.a,res:null,n:S.f.n*7
 function solo(){const F=S.f,b=F.file.shift(),d=derriere(),C=combo(rangDe(F.rang),d),t=gt+.05;F.cur={b,L:C.L,ok:0,parf:0,rate:false,fin:t+C.fin};
   C.L.sort((x,y)=>x.r-y.r).forEach(q=>pose(q,q.dir<0?d:b,t));
   b.uT=camA(t+C.fin+P1T.vide+1.5)+VX+P1T.passe;F.etat='solo';range()}
-let leconFaite=false;
 function lecon(){const F=S.f,L=P1T.lecon,b=F.file[0],cam=F.cam+P1T.v*(L.arret+L.frein/2),q={k:'mur',g:'lacher',lecon:1,b,t0:gt+L.leve,th:1e9,u:Uh(cam,VY,L.dx),res:null,n:3,ch:cam};
   F.murs.push(q);F.q.push(q);b.c.push(q);F.etat='lecon';F.lecon=q;allure(0,L.frein,gt+L.arret)}
 function rage1(){const F=S.f,T=P1T.r1,neuve=!F.r1,B=neuve?F.file.splice(0,3):F.r1.B,R={B,t0:gt};crie(1);
@@ -3844,7 +3849,7 @@ function appuieP1(){const F=S.f,p=S.pl;if(F.chute)return;let q=cible();if(q&&q.l
 function relacheP1(){const F=S.f,c=F.charge,d=gt-S.pressT;for(const a of F.act)if(a.rel==null)a.rel=gt;if(!c)return;F.charge=null;
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'&&!(c.q.lecon&&d>=LB.HERO_T.release.min)){F.act=F.act.filter(a=>a.k!=='charge'||a.t0!==c.t0);return}
   const q=c.q,A=LB.hero.dur('dodge').act,b=P1T.mur.bond;
-  if(q.lecon){q.th=gt+.22;F.lecon=null;leconFaite=true;allure(1,P1T.lecon.part)}
+  if(q.lecon){q.th=gt+.22;F.lecon=null;LB.lecon.reussie();allure(1,P1T.lecon.part)}
   if(!LB.hero.press(S.pl,'dodge',gt))return;F.act.push({k:'grand',t0:gt,rel:gt,c:c.t0,cam:F.cam});son('bond');
   if(q.k==='mur'&&q.th-gt<=A+.02){q.saute=true;LB.feats.unlock('4-bond');glisse(b[0]+(q.lecon?20:0),b[1],gt+.04)}}
 function tombeDans(g){const F=S.f;F.chute={t0:gt,g};F.charge=null;F.act=[];S.held=false;allure(0,.1);LB.feats.hit('tap');LB.feats.unlock('4-glisse');S.hp--;S.hits++;son('vide');vies();LB.parfait.fin();if(F.cur)F.cur.parf=-9;if(S.hp<=0)meurt()}
@@ -3875,7 +3880,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
   const R=F.r1,T=[R&&gt>R.form1-.8&&gt<R.part0,F.r2&&gt<F.r2.t1,F.ult&&S.mode==='play'];for(let i=0;i<3;i++)F.r[i]=cl(F.r[i]+(T[i]?1:-1)*dt/1.1);
   const c=F.chute,K=P1T.breche;if(c){const d=gt-c.t0;if(d>=K.chute.revient&&!c.fait&&S.hp>0){c.fait=1;F.off=[];F.cam=c.g.u-K.retour-HU;F.m=[{t0:gt-9,d:1,b:1}];S.pl=LB.hero.create()}if(d>=K.chute.clair[0]+K.chute.clair[1])F.chute=null}}
 function entreeP1(){const F=S.f;F.ent={t0:gt};P1T.entree.x.forEach((x,i)=>{const b=frere(x);b.uT=x;F.file.push(b);F.br.push(b)})}
-function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!leconFaite&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
+function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!LB.lecon.faite()&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
   F.base=F.cam+(le?P1T.v*(L.arret+L.frein/2+.8)+P1T.mur.bond[0]+20:0);allure(1,.8);range(neuve);if(le)lecon();else{F.etat='pause';S.suite=gt+.4}}
 function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   if(S.held&&(F.charge&&!F.charge.q.lecon||F.q.some(q=>q.res==='tient'))&&gt-S.pressT>fat()){S.held=false;F.charge=null;F.act.forEach(a=>{if(a.rel==null)a.rel=gt});$('ward').classList.remove('down')}   
@@ -4173,6 +4178,8 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const voile=(col,a)=>{if(a>0){c.fillStyle='rgba('+col+','+a+')';c.fillRect(-E,0,W+2*E,H)}},K=P1T.breche.chute;voile('4,16,48',.2*r[0]+.24*r[1]+.18*r[2]);
   if(F.chute){const d=T-F.chute.t0;voile('4,10,28',es((d-K.noir[0])/K.noir[1])*(1-es((d-K.clair[0])/K.clair[1])))}
   c.drawImage(P1D.Q.vig,-E,0,W+2*E,H);friseP1(c);
+  const att=S.mode==='play'&&!!F.lecon&&cam+HU>=F.lecon.u-170&&!(S.held&&gt-S.pressT>=LB.HERO_T.release.min);   
+  LB.leconBouton(att);if(att)LB.drawDomeHint(c,VX,h.gy,T);
   if(S.mode==='play'&&!S.d.trial&&(F.lecon?cam+HU>=F.lecon.u-170:S.dk==='hard'&&LB.consigne.neuf('release')&&F.q.some(q=>!q.res&&q.g==='lacher'&&q.th-T<LB.CONSIGNE_T.avant)))LB.consigne('release');
   if(S.mode==='intro'){const X=TXT[1];LB.nomPhase(c,T-S.t0-P1T.entree.titre,X.eye(),X.boss(),CHAPTER.color)}}
 const peint=(c,t)=>S.f?peintP1(c,t):S.g?peintP2(c,t):peintP3(c,t);
@@ -6007,7 +6014,7 @@ function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.boss
 function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial||FILM.intro.seen())entre(1);else FILM.intro.play(()=>entre(1))}
 function entre(ph,garde){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
-  LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
+  LB.leconBouton(false);LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
 function carteEntree(){const T=TXT[S.ph];LB.scene.fin();if(S.d.trial){combat();return}montre({eye:T.eye(),title:nomBoss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
 function combat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();else if(S.g)departP2();else depart3();vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:(S.g3&&S.g3.part>1&&T.mort2||T.mort)(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
@@ -6021,8 +6028,7 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;if(S.ph===1)leconFaite=true;   
-  entre(S.ph);if(p>1)reprend3();combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 function tenueQuiVient(){if(S.mode!=='play'||S.paused)return false;

@@ -9,7 +9,7 @@ function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre */
 function entre(ph,garde){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
-  LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
+  LB.leconBouton(false);LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
 function carteEntree(){const T=TXT[S.ph];LB.scene.fin();if(S.d.trial){combat();return}montre({eye:T.eye(),title:nomBoss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
 function combat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;if(S.f)departP1();else if(S.g)departP2();else depart3();vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:(S.g3&&S.g3.part>1&&T.mort2||T.mort)(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
@@ -25,8 +25,7 @@ function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r|
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
 /* on reprend au début de la phase ; en phase III, une défaite contre le Grand Blanc (1 ou 2) reprend au Grand Blanc 1 */
-function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;if(S.ph===1)leconFaite=true;   /* jamais de leçon à une reprise (comme le C1) */
-  entre(S.ph);if(p>1)reprend3();combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 /* le geste qui vient est-il une tenue ? (réglage « tenir en deux appuis », LB.input) */

@@ -4,7 +4,7 @@ const CARD1={get eye(){return _('Phase I · The Bridge','Phase I · Le pont')},g
   get go(){return _('Start','Commencer')}};
 function goPhase(n){
   pendingLore=false; // une carte de lore laissée ouverte ne doit pas avaler le bouton « Commencer » suivant
-  el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');el.ward.classList.remove('hint');   /* leçon quittée en cours : le bouton cesse de battre */
+  el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);   /* leçon quittée en cours : le bouton cesse de battre */
   if(n===1){
     R=null;Q=null;setPhaseUI(1);newGame();lastP=-1;lastB=-1;hud();
     el.ov.hidden=true;paused=false;ensureAudio();

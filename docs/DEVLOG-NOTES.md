@@ -420,5 +420,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
 
-- Leçons : au Chapitre IV, plus de leçon en Épreuve ni à « Réessayer la phase » ; au Chapitre I, le bouton ne bat plus après une leçon quittée.
+- Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
