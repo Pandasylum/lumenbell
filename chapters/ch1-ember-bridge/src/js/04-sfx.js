@@ -6,7 +6,7 @@ const SFX_MASTER=.7;
 const say=t=>{el.live.textContent=t};
 /* ---------- bruitages : fichiers sounds/*.mp3 du chapitre (LB.audio.play) ----------
    SFX : v = volume de base, g = écart minimal (s) entre deux départs du même son ; les bruitages fréquents sont discrets, les cris et le glas pleins.
-   SFX_T : durées d'écourtage (s). snd() refuse aussi plus de 4 départs en 0,1 s : jamais d'empilement saturé. */
+   SFX_T : durées d'écourtage (s). snd() refuse aussi plus de 6 départs en 0,1 s : jamais d'empilement saturé. */
 const SFX={
   'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.4,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
   'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},'veilleur-chute':{v:.6,g:1},
@@ -28,10 +28,18 @@ const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}
   dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 /* Chaque attaque a son geste (21 déc.) : plus d'enclume par défaut au lancement. [fichier, volume, vitesse] ; null = aucun son (le geste porte déjà le sien, ex. le cri). */
-const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:['ailes',1,.8],fire:['feu-preparation'],bomb:['feu-preparation'],
-  claws:['masse-leve'],wings:['ailes',1,.75],rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
-const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan'],ice:['grand-elan'],
-  clawA:['grand-elan',1,.85],clawB:['grand-elan',1,.85],claw:['grand-elan',1,.85],rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
+const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:null,fire:['feu-preparation'],bomb:['feu-preparation'],
+  claws:['masse-leve'],wings:null,rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
+const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan',.8],ice:['bombe',.75,1.15],
+  rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
+/* Sons du geste, calés sur les gestes refaits (23 déc.). SPELL_G : [instant du geste (s), fichier, volume, vitesse], un par battement, lancer ou foulée ; clé suivie de 3 = version du Clocher.
+   SPELL_A : l'élan du coup, [avance sur le coup (s), fichier, volume, vitesse] ; il part avec le mouvement, jamais sur le choc. */
+const SPELL_G={wings:[[.45,'ailes',1,.75],[1.15,'ailes',1,.75],[1.85,'ailes',1,.75]],waves3:[[.45,'ailes',1,.8],[.95,'ailes',1,.8],[1.45,'ailes',1,.8]],
+  rocks:[[.55,'grand-elan',1.1,.85],[.8,'roche-arrache',.9,1.1],[1.15,'grand-elan',1.1,.85]],avalanche3:[[.25,'feu-jet',1,.9]],
+  charge3:[[.4,'pas-colosse',.9,1],[.58,'pas-colosse',1,1.05],[.74,'pas-colosse',1.1,1.1],[.88,'pas-colosse',1.2,1.1]]};
+const SPELL_A={clawA:[.12,'grand-elan',1,.85],clawB:[.12,'grand-elan',1,.85],claw:[.12,'grand-elan',1,.85],gs:[.24,'grand-elan',1.2,.8],stab:[.2,'grand-elan',1.1,1],whip:[.45,'chaine-lance'],tail2:[.24,'souffle-c1',.8,1.3]};
+/* l'appui d'un pied du Colosse (27-gestes.js, table PAS) : volume, vitesse, poids minimal par phase */
+const PIED={v:.7,r:1.05,min:[0,.7,.7,.8]};
 /* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */
 const RIP_SND={
   1:[ /* 1re rage : le creuset plein cogne, le rayon tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */
@@ -82,6 +90,14 @@ function sHit(){snd('toucher')}
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
 function sLaunch(kind){const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+/* avance d'un sort en cours : le départ (une rage le retarde : a.pt part alors sous zéro), puis les temps du geste */
+function sortSon(a){
+  const t3=a.pt!=null,t=t3?a.pt:a.t;if(t<0)return;
+  if(!a.sl){a.sl=true;sLaunch(a.kind)}
+  const L=SPELL_G[a.kind+(t3?3:'')];if(!L)return;
+  a.sg=a.sg||0;while(a.sg<L.length&&t>=L[a.sg][0]){const c=L[a.sg++];if(t-c[0]<.2)snd(c[1],c[2],{rate:c[3]||1})}
+}
+function elanSon(a,h){if(h.el)return;const c=SPELL_A[h.k]||(a.pt==null&&SPELL_A[h.k+2]);if(c&&a.t>=h.at-c[0]){h.el=true;snd(c[1],c[2],{rate:c[3]||1})}}
 function sSpell(k){const c=SPELL_I[k];if(c)snd(c[0],.9*(c[1]||1),{rate:c[2]||1})}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
 function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}

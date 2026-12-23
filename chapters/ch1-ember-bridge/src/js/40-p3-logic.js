@@ -133,7 +133,6 @@ function rLaunch(kind,opts){
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -241,8 +240,8 @@ function rBoss(dt){
   switch(b.s){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
-      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;
-      for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
+      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;sortSon(a);
+      for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
       if(a.t>=a.end)rAtkEnd();
       break;}
     case 'cn':rCnStep(dt);break;

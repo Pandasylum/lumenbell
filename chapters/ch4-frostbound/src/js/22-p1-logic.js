@@ -90,7 +90,7 @@ function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=n
 function marque(n,t){const F=S.f;F.bl=n;for(const b of F.br)if(b.bl<n){b.bl=n;b.tB=t+Math.min(.6,Math.abs(b.u-F.cam-VX-P1T.contre.avant)/1200);b.jets.push({e:n,t:b.tB,u:null,s:1})}}
 function contreA(b,t,n,rage){if(b)b.tc=t;S.f.frappe={t,n:LB.bossDmg(S.bossHp,seuils(),n),rage};son('riposte')}
 function frappeP1(){const F=S.f,k=F.frappe;F.frappe=null;LB.parfait.contre(k.n>=2);S.bossHp=Math.max(0,S.bossHp-k.n);son(S.bossHp?'lanterne':'impact');F.sec.push([gt,k.rage?7:2]);
-  if(k.rage){LB.impact.stop();TF.coup(VX+230,VY-60,LB.motion.reduced())}
+  if(k.rage){if(S.bossHp)son('impact');son('flamme');LB.impact.stop();TF.coup(VX+230,VY-60,LB.motion.reduced())}
   LB.feats.unlock('k-riposte');vies();if(S.bossHp<=0){const D=P1T.fin;tombe();FIN1.commence(F.ult.b,P1T.v*mAt(F.m,gt));F.fin=gt+D.porte-D.tire;allure(0,.5);allure(1,.7,gt+D.marche);F.etat='fin'}else range()}
 /* ---------- un coup est jugé à son impact ---------- */
 function reussi(q,parf,tenu){const F=S.f,c=F.cur,p=S.pl;q.res='ok';LB.hero.stopped(p,tenu);if(q.g==='saut'||q.g==='lacher')LB.hero.saute();if(parf)S.perfects++;if(q.g==='bloc'||tenu===true)son('arret');

@@ -451,7 +451,7 @@ LB.audio=(()=>{
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
     limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
-      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=6)return false;last[k]=t;recent.push(t);return true}},
     tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
       while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
       return ok||tr.t>=now+ahead},
@@ -3572,7 +3572,7 @@ const DIFFS={
 const FEU={gap:1.05,tell:.75,fly:.3,p:.5,p2:['rocks','wings']};
 const BOMBE={apres:{rocks:.1,avalanche:.25,waves:.15,breath:.55},prend:.2,tire:.16,arme:.24,lance:.1,vol:.5,rebond:.16,pose:.6,p:.5,L1:[PX+150,DECK-16],L:[PX+96,DECK-18]};
 function bombeT(){const B=BOMBE,t6=-B.pose,t5=t6-B.rebond,t4=t5-B.vol,t3=t4-B.lance,t2=t3-B.arme,t1=t2-B.tire;return{t0:t1-B.prend,t1,t2,t3,t4,t5,t6}}
-function feuTell(a,h){if(h.tl)return;if(h.k==='fire'&&a.t>=h.at-FEU.tell-FEU.fly||h.k==='bomb'&&a.t>=h.at+bombeT().t4){h.tl=true;snd(SPELL_L[h.k])}}
+function feuTell(a,h){if(h.tl)return;if(h.k==='fire'&&a.t>=h.at-FEU.tell-FEU.fly||h.k==='bomb'&&a.t>=h.at+bombeT().t4){h.tl=true;sLaunch(h.k)}}
 for(const k of ['easy','normal','hard'])DIFFS[k].bd=LB.bossDiff(k,'ch1','colossus');
 DIFFS.tn=Object.assign({},DIFFS.normal,{trial:true});DIFFS.th=Object.assign({},DIFFS.hard,{trial:true});
 for(const k of Object.keys(DIFFS))DIFFS[k]=LB.diff.apply({tn:'normal',th:'hard'}[k]||k,DIFFS[k]);
@@ -3669,10 +3669,15 @@ const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
 const FURY_SND={cri:'cri-rage',feu:'embrasement',feuVol:1,feuRate:.9};
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
   dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
-const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:['ailes',1,.8],fire:['feu-preparation'],bomb:['feu-preparation'],
-  claws:['masse-leve'],wings:['ailes',1,.75],rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
-const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan'],ice:['grand-elan'],
-  clawA:['grand-elan',1,.85],clawB:['grand-elan',1,.85],claw:['grand-elan',1,.85],rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
+const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:null,fire:['feu-preparation'],bomb:['feu-preparation'],
+  claws:['masse-leve'],wings:null,rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
+const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan',.8],ice:['bombe',.75,1.15],
+  rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
+const SPELL_G={wings:[[.45,'ailes',1,.75],[1.15,'ailes',1,.75],[1.85,'ailes',1,.75]],waves3:[[.45,'ailes',1,.8],[.95,'ailes',1,.8],[1.45,'ailes',1,.8]],
+  rocks:[[.55,'grand-elan',1.1,.85],[.8,'roche-arrache',.9,1.1],[1.15,'grand-elan',1.1,.85]],avalanche3:[[.25,'feu-jet',1,.9]],
+  charge3:[[.4,'pas-colosse',.9,1],[.58,'pas-colosse',1,1.05],[.74,'pas-colosse',1.1,1.1],[.88,'pas-colosse',1.2,1.1]]};
+const SPELL_A={clawA:[.12,'grand-elan',1,.85],clawB:[.12,'grand-elan',1,.85],claw:[.12,'grand-elan',1,.85],gs:[.24,'grand-elan',1.2,.8],stab:[.2,'grand-elan',1.1,1],whip:[.45,'chaine-lance'],tail2:[.24,'souffle-c1',.8,1.3]};
+const PIED={v:.7,r:1.05,min:[0,.7,.7,.8]};
 const RIP_SND={
   1:[ 
     [.15,[['chaine',.8,1]]],                         
@@ -3719,6 +3724,13 @@ function sHit(){snd('toucher')}
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
 function sLaunch(kind){const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+function sortSon(a){
+  const t3=a.pt!=null,t=t3?a.pt:a.t;if(t<0)return;
+  if(!a.sl){a.sl=true;sLaunch(a.kind)}
+  const L=SPELL_G[a.kind+(t3?3:'')];if(!L)return;
+  a.sg=a.sg||0;while(a.sg<L.length&&t>=L[a.sg][0]){const c=L[a.sg++];if(t-c[0]<.2)snd(c[1],c[2],{rate:c[3]||1})}
+}
+function elanSon(a,h){if(h.el)return;const c=SPELL_A[h.k]||(a.pt==null&&SPELL_A[h.k+2]);if(c&&a.t>=h.at-c[0]){h.el=true;snd(c[1],c[2],{rate:c[3]||1})}}
 function sSpell(k){const c=SPELL_I[k];if(c)snd(c[0],.9*(c[1]||1),{rate:c[2]||1})}
 function sOrbHit(){snd('orbe',.9,{rate:1.5,layer:true})}
 function ripSound(c){(RIP_SND[c.rg]||[]).forEach(([at,list],i)=>{if(!c['rs'+i]&&c.t>=at){c['rs'+i]=1;list.forEach(([n,v,r])=>snd(n,v,{rate:r,layer:true}))}})}
@@ -3890,7 +3902,7 @@ function resolveStrike(){
   b.dbl=false;b.sk=0;
   if(warded){
     if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK); 
-    b.s='rebound';b.t=0;
+    b.s='rebound';b.t=0;snd('chaine-lance',.9,{rate:1.25});
     G.blocks++;G.hitstop=.08;G.flash=.35;G.shake=Math.max(G.shake,reduce?0:5);
     ring(BAR[0],BAR[1]);
     burst(BAR[0],BAR[1],26,['#bfeaff','#6fd3ff','#ffffff']);
@@ -3989,7 +4001,7 @@ function resolveFlame(){
   if(warded){
     blockSuccess(BAR[0],BAR[1]);
     p.s='dash';p.t=0;b.s='fl_stab';b.t=0;LB.feats.unlock('k-riposte');
-    snd('feu-jet');
+    snd('riposte');snd('feu-jet');
     say(_('Breath blocked. The Watcher rushes the Colossus.','Souffle bloqué. Le Veilleur fonce sur le Colosse.'));
   }else{
     G.php=Math.max(0,G.php-DMG_FLAME);G.grabs++;LB.feats.hit('flame');
@@ -5369,7 +5381,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function suit(S,ph){const t=S.time;if(E.S!==S||t<E.t-.2){Object.assign(E,{S,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null});E.pou=[];ck=null;av='';repose()}
   E.t=t;E.ph=ph;E.M=ctx.getTransform();const r=ph===1?pont():ph===2?fonderie():tour(),g=r&&{K:r[0],t:r[1]},p=E.g;
   if(g?!p||p.K!==g.K||g.t<p.t-.002||g.t>p.t+.12:p){E.neuf=!!(E.p||E.o);E.dep=t}
-  if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a)E.pou.push({t,x,k,i})});
+  if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a){E.pou.push({t,x,k,i});if(k>=PIED.min[ph])snd('pas-colosse',PIED.v*k,{rate:PIED.r})}});
   E.g=g;E.actif=!!g||t-E.dep<FONDU&&!!(E.p||E.off);if(!E.actif){E.off=null;repose()}return E.actif}
  const calme=(b,f)=>{if(!E.g)return f();const s=b.s;b.s='repos';try{return f()}finally{b.s=s}};
  const neutre=o=>{if(E.g){o.lean=o.tete=o.plie=0;for(const k of ['dx','sx','dF','dN'])if(k in o)o[k]=0;o.ff=[0,0];o.nn=[0,0]}return o};
@@ -6258,7 +6270,6 @@ function qLaunch(kind){
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
 function qRoar(label,n){
@@ -6297,8 +6308,8 @@ function qHurt(k){
   }
 }
 function qAtkStep(dt){
-  const a=Q.atk;a.t+=dt;
-  for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  const a=Q.atk;a.t+=dt;sortSon(a);
+  for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){
@@ -7241,7 +7252,6 @@ function rLaunch(kind,opts){
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -7344,8 +7354,8 @@ function rBoss(dt){
   switch(b.s){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
-      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;
-      for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
+      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;sortSon(a);
+      for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
       if(a.t>=a.end)rAtkEnd();
       break;}
     case 'cn':rCnStep(dt);break;
@@ -7494,7 +7504,7 @@ function bossPose3(){
       }else if(a.kind==='avalanche'){
         const u=q<.25?eo(q/.25):1-es(clamp01((q-.45)/.4));
         o.hands=[rest[0],lerp2(rest[1],[x+50,DECK-395],u)];o.lean=-.05*u;
-        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);snd('fracas-c1',.9,{rate:.85})}
+        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);}
       }else if(a.kind==='charge'){
         if(q<1.0){
           const u=clamp01(q/.35);
