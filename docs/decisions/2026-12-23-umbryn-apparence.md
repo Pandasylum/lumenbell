@@ -22,9 +22,9 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 
 ## Phase finale : la forme finale
 L'Umbryn est validé par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), sur la planche `docs/planches/umbryn-plus.html` (mêmes sources). **La salle** : disposition validée à 1 h 39, puits sous la cloche ; peinture validée à 2 h 30, c'est le sommet de combat (« la salle de la possession », planche `c7-possession.html`). La forme finale y est installée :
-  - la lune s'est changée en éclipse, dans l'axe du puits : le disque noir grandit, puis s'ouvre, c'est son œil, juste sous la grande cloche ;
-  - il arrache le fond de la rotonde et le dôme ; deux travées tiennent encore, quatre colonnes sont rompues, le puits reste ouvert et trois de ses bras en sortent ;
-  - ces ruines sont une proposition, à valider par Kevin. Le septième portrait n'y est pas : sa place dans la salle n'est pas tranchée.
+  - son œil prend exactement la place de la lune, même centre, même rayon (Kevin, 2 h 38 : « l'oeil de l'ulbryn partie 2 devait remplacer la lune ») : elle devient éclipse, le disque noir grandit, puis s'ouvre ;
+  - il arrache le fond de la rotonde et le dôme ; deux travées tiennent encore, trois colonnes sont rompues, le trône reste debout et vide, le puits reste ouvert et trois de ses bras en sortent ;
+  - ces ruines sont une proposition, à valider par Kevin. Le septième portrait n'y est pas : sa place (au-dessus du trône) attend l'avis de Kevin.
 - La dernière chaîne casse, il sort entier du puits. L'éclipse devient son œil, dans une fente géante bordée de dents ; ses mains se referment de chaque côté.
 - Détails ajoutés à sa demande (1 h 28, « un peu de détails, léger ») : rides, pores, veines, maillons avalés par la chair, entailles des doigts, stries des griffes et des crocs. Validés à 1 h 36 (« parfait »).
 - Trois scènes, avec la barre des temps : la dernière chaîne (24 s), face à l'œil (18 s), les cloches répondent (14 s).
@@ -36,5 +36,5 @@ L'Éclipse (un soleil noir en œil) et le Serpent sans fin (enroulé autour de l
 - Le Premier de cette planche est provisoire : son dessin vient avec sa propre planche.
 - Sorts, rages, PV et cinématiques du Chapitre VII.
 - Fluidité : 14 à 39 ms par image sur un serveur sans carte graphique (1199 px), jamais mesurée sur le Redmi.
-- Forme finale : `sommet7.js` et `salle7.js` sont des copies de la salle (`src-c7-premier/`, PR 524), à reprendre si elle change ; portrait et banc à ajouter une fois leur place validée. 43 à 57 ms par image sur le même serveur, à alléger au codage.
+- Forme finale : `sommet7.js` et `salle7.js` sont des copies de la salle (`src-c7-premier/`, PR 524), à reprendre si elle change ; portrait à ajouter une fois sa place validée. 43 à 57 ms par image sur le même serveur, à alléger au codage.
 - `docs/LORE.md` n'est pas modifié : le puits et les chaînes rompues n'y figurent pas.
