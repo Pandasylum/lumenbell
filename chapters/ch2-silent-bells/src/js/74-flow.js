@@ -35,13 +35,13 @@ function replayEpilogue(cb){if(EPI.playing())return;const keep={gt,t0:S.epT0,par
 function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,parts:S.parts,done:S.cineDone};
   S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.score('musique-intro');
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
-const learnFresh=()=>({ok:false,misses:0,th:null,t:0,first:false});
+const learnFresh=()=>({th:null,suite:null,first:false});
 function resetPhaseState(){LB.parfait.reset();Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,murC:0,murT:null,p4glas:null,ble:[],wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase (rang gpOf : 1 la Voix, 2 le Roi de rouille, 3 le Phare) */
 const featRun=()=>({dk:S.dk==='easy'?'easy':S.d.hard?'hard':'normal',trial:!!S.d.trial});
 function enterPhase(id,o){o=o||{};LB.feats.phase(2,gpOf(id),featRun());
   S.phase=id;S.form=1;S.bossMax=id===3?S.d.bd.hp3:S.d.bd.hp;S.bossHp=S.bossMax;S.hp=o.first?S.hpMax:LB.healFor(S.d.heal,S.hpMax,S.hp);   // heal rule shared: true = full refill, a number = that many HP capped at the starting HP (trial: +1)
- resetPhaseState();S.learn=learnFresh();   // learning the hold: only when phase III starts after the intro or through the Phase button (never at a retry)
+ resetPhaseState();S.learn=learnFresh();   // learning the hold: until its first success (LB.lecon)
   hud();playCine(id,'in',()=>introCard(id));
 }
 function introCard(id){S.mode='card';if(S.d.trial){beginPlay();return}const P=PH[id];showCard({eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),onGo:beginPlay})}
@@ -91,7 +91,7 @@ function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   showCard(o);
 }
 /* retry: from the start of the phase; in phase III that is form I, even after a defeat in form II (as in Ember Bridge) */
-function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=null;S.form=1;S.mode='card';hud();beginPlay()}
+function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=learnFresh();S.form=1;S.mode='card';hud();beginPlay()}
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();

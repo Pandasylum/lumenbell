@@ -44,3 +44,5 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 Égarés : `P1.casse`, `S.ble`, `cassees(t)` (`29-egares-bande.js`). Chef : `P2.ramure`, `ramureT` (`38-p2-render.js`) ; la phase III commence bois arraché (`brk:2`, `48-p3-fx.js`). Décision `docs/decisions/2026-12-22-blessures-rages.md`.
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+- 23 déc. 2026 : leçon du Promeneur alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).

@@ -18,8 +18,8 @@ function etat(b,T){const F=S.f,o={yaw:b.yaw,marche:b.vit,w:0,br:b.tc==null?0:cl(
 function poseEntree(b,i,l,o,pz,y){const E=P1T.entree,pair=i%2===0,talk=1-es((l-(3+i*.3))/.6),ph=gt*1.6+i*.9+(pair?0:Math.PI),g=talk*Math.max(0,Math.sin(ph)),sig=es((l-7.6)/.8)*(1-es((l-10.4)/.8)),m=l-E.duree;
   b.yaw=o.yaw=pair?1-es((l-(3.4+i*.35))/1.6):0;pz={hn:[POSE.rest.hn[0]-10*g,POSE.rest.hn[1]-14*g],hf:POSE.rest.hf,palm:g>.3?'up':'hold'};o.bob=g*1.2;o.talk=talk*Math.max(0,Math.sin(ph-.6));
   o.w=i?es((l-(8.2+i*.18))/.3)*(1-es((l-(9.6+i*.1))/.6))*.8:sig;
-  if(!i){pz=mixPose(pz,POSE.lift,sig);if(m>0){const go=es((m-.3)/1.6)*(1-es((m-6.6)/1.4)),r=es((m-1.9)/1.6)*(1-es((m-5.4)/.9)),bx=P1D.PX(b.u-S.f.cam,y)-78*go;o.dx=-78*go;o.marche=bell((m-1.1)/.9)+bell((m-7.3)/.8);
-    pz=mixPose(pz,{hn:[(VX+77-bx)/b.s,(VY-124-y)/b.s],hf:POSE.rest.hf,palm:'up'},r)}}
+  if(!i){pz=mixPose(pz,POSE.lift,sig);if(m>0){const go=es((m-.3)/1.6)*(1-es((m-6.6)/1.4)),r=es((m-1.9)/1.6)*(1-es((m-5.4)/.9)),bx=P1D.PX(b.u-S.f.cam,y)-46*go;o.dx=-46*go;o.marche=bell((m-1.1)/.9)+bell((m-7.3)/.8);
+    pz=mixPose(pz,{hn:[(VX+76-bx)/b.s,(VY-94-y)/b.s],hf:POSE.rest.hf,palm:'up'},r)}}
   return pz}
 /* le Veilleur : il marche toujours ; saut, pas de côté, élan ramassé et chute se posent par-dessus la marche */
 function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0},p=S.pl,R=F.r1,e=F.ent;
@@ -86,6 +86,8 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const voile=(col,a)=>{if(a>0){c.fillStyle='rgba('+col+','+a+')';c.fillRect(-E,0,W+2*E,H)}},K=P1T.breche.chute;voile('4,16,48',.2*r[0]+.24*r[1]+.18*r[2]);
   if(F.chute){const d=T-F.chute.t0;voile('4,10,28',es((d-K.noir[0])/K.noir[1])*(1-es((d-K.clair[0])/K.clair[1])))}
   c.drawImage(P1D.Q.vig,-E,0,W+2*E,H);friseP1(c);
+  const att=S.mode==='play'&&!!F.lecon&&cam+HU>=F.lecon.u-170&&!(S.held&&gt-S.pressT>=LB.HERO_T.release.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
+  LB.leconBouton(att);if(att)LB.drawDomeHint(c,VX,h.gy,T);
   /* consigne du relâcher : tant que le mur de la leçon attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
   if(S.mode==='play'&&!S.d.trial&&(F.lecon?cam+HU>=F.lecon.u-170:S.dk==='hard'&&LB.consigne.neuf('release')&&F.q.some(q=>!q.res&&q.g==='lacher'&&q.th-T<LB.CONSIGNE_T.avant)))LB.consigne('release');
   if(S.mode==='intro'){const X=TXT[1];LB.nomPhase(c,T-S.t0-P1T.entree.titre,X.eye(),X.boss(),CHAPTER.color)}}
