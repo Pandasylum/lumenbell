@@ -5,7 +5,7 @@ H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];n=sys.argv[1]
 out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c6-marteler.html' if n=='m' else f'c6-p{n}-sorts.html');P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
 rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js','39-vortex.js']
-F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',*[f for f in (P/'blessures.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',*({'1':[H/'doyen.js']}.get(n) or [H/'doyen.js',H/'roi.js',H/'nomo.js',H/'pousse.js'])]
+F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',*[f for f in (P/'blessures.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',H/'doyen.js',H/'roi.js',H/'nomo.js',H/'pousse.js']
 # la planche « marteler » réunit les trois phases : leurs outils sont pris dans p1, p2, p3, jamais recopiés
 OUTILS={'1':'geoD,subir,decorP,bossP,feuV','2':'geoR,bossR,decR,subirR,bloc,blocs','3':'geoN,geoM,decB,bossN,bossM,recM,brisO,cristal'}
 def phase(k):

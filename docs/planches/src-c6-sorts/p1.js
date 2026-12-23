@@ -5,6 +5,7 @@ encensoir:"Bloquer, bloquer, frapper. Il balance sa lanterne au bout de sa chaî
 cle:"Sauter, bloquer, frapper. Le gardien tourne sa clé dans le sceau. Les dalles se soulèvent l'une après l'autre jusqu'au Veilleur, puis la dernière se rabat sur sa garde. La clé reste coincée, sa main la lâche : l'œil est à découvert. Contre : un appui, et les dalles repartent dans l'autre sens et le soulèvent.",
 etole:"Tenir, bloquer, frapper. Les deux pans de son étole s'allongent, courent au sol et serrent la garde. Ils lâchent, puis claquent comme un fouet. Son étole ne cache plus rien. Contre : un appui, elle brûle jusqu'à l'œil.",
 flammes:"Bloquer, tenir puis relâcher. Il ouvre la porte de sa lanterne. Une flamme part seule et se bloque. Les autres tournent autour du Veilleur : on tient. Puis elles entrent une à une dans la boule : pleine, elle tremble, on relâche. Contre : la boule tournoie au-dessus du Veilleur et lui revient en pleine tête.",
+flamme:"Marteler. Une longue flamme sort de sa lanterne et s'appuie sur la garde. Elle pousse sans s'arrêter : chaque appui la repousse d'un cran, elle regagne un peu de terrain entre deux. Contre : elle rentre dans la lanterne et y éclate. C'est la plus petite du chapitre, pour apprendre le geste avant le dragon.",
 silence:"Ne rien faire, bloquer, frapper. Il pose un doigt sur ses lèvres, comme les Veilleurs gravés autour de la porte. Derrière, un œil s'ouvre et cherche. Un appui le ferait frapper ; immobile, on ne risque rien. C'est la mécanique du chapitre : le vœu de silence.",
 mesure:"Difficile seulement : bloquer, ne rien faire, bloquer, frapper. Il retient sa lanterne en plein élan et demande le silence. Elle ne repart qu'ensuite.",
 rage1:"Rage 1, cinq gestes : bloquer, sauter, bloquer, tenir, bloquer. Ce qui est derrière la porte frappe avec lui. Chaque coup fait sauter le pavé, puis des bras écartent les battants. Facile : deux gestes.",
@@ -195,6 +196,9 @@ const pUltime=()=>{const a=1.3,b=2.7,A1=4.5,s=5.35,A2=6.3,A3=7.7,t0=9.0,tp=10.4,
  dev(c,t,X){CD.bouffee(c,X.P.x-60,GY+6,t-s,90,56,91,{dur:1.1});if(t>t0&&t<t0+.75)LB.fx.ruban(c,v=>lp(X.G.lant[0],HX+94,v),v=>lp(X.G.lant[1],HY-62,v)-30*Math.sin(PI*v)+Math.sin(v*14-t*18)*5,0,ez(S01(t,t0,.3)),1.7*(1-S01(t,t0+.4,.35)),t,RUBV);RO.dev(c,t,X);
   rendue(c,t,tr,tr+.5,BC,[X.L[0],X.L[1]],'flamme6',30);lambeaux(c,X.G.coeur[0],X.G.coeur[1]-10,t-h-.03,12,53,'bure')}}};
 
+/* ---- la flamme à marteler ---- commune avec la leçon (pousse.js) */
+const pFlamme=()=>POUSSE(null,null).planFlamme({subir,decorP,geoD,bossP})();
+
 /* ---- 10. blessures ---- */
 const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],sansV:1,decor:decorP(),mil(c,t,X){[0,1,2].forEach(i=>{const P={...R0,x:240+i*230,rot:[0,-.09,-.2][i],dy:[0,4,10][i],lant:1-.15*i,tete:-.05*i,hx:[-58,-59,-64][i],hy:[-98,-82,-70][i],nx:[6,-9,-14][i],ny:[-97,-86,-76][i],nf:i?.95:.5};c.save();c.translate(P.x,GY);c.scale(1.5,1.5);c.translate(-P.x,-GY);VD.draw(c,P,X.amb+i*.7,{bl:i});c.restore()})}});
-return planche([pEnc(0),pCle,pEtole,pFlammes,pSilence,pEnc(1),pRage1,pUltime,pMesure,pRage2,pBless],NOTES,()=>VD.init());
+return planche([pEnc(0),pCle,pEtole,pFlammes,pFlamme,pSilence,pEnc(1),pRage1,pUltime,pMesure,pRage2,pBless],NOTES,()=>VD.init());
