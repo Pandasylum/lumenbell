@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes|fond-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -162,8 +162,17 @@ if Q=='phare-gestes':
   rep("ceinture=(c,q)=>{poser(c,CE());","ceinture=(c,q)=>{const m=MG.actif()&&NV.poingD;if(m){chaine(c,[[500+m[0],G-58+m[1]],[526+m[0]*.6,G-8+m[1]*.45],[612,G-2],[683,G-19]],15,7);plaque(c,`M676 ${G-29}L696 ${G-29}L698 ${G-14}L674 ${G-14}Z`,LAI.base,[[`M676 ${G-29}L686 ${G-29}L685 ${G-14}L674 ${G-14}Z`,LAI.clair]],null,2)}else poser(c,CE());")
   rep("th.done?th.okT:null,nomPierre(th.ri));\n","th.done?th.okT:null,nomPierre(th.ri));G_PH.devant(ctx,th);\n")
 if Q=='fond-gestes':
-  TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:24,phase:3,form:2,series:[{at:.6,sp:'SPA',seed:77}]},gestes:%s}"%("[[.6,1.4,'x']]")
+  TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:26.5,phase:3,form:2,series:[{at:.6,suite:'ring,moon,anch',seed:77},{at:9,suite:'trap,burst',seed:77},{at:16.5,suite:'lbeam,reform,disp',seed:77}]},gestes:%s}"%("[[.9,1.4,'Anneaux : elle se tend'],[1.4,2.5,'Une poussée par anneau'],[1.79,1.91,'',1],[2.13,2.25,'',1],[2.47,2.59,'',1],[2.93,3.83,'Ancre : elle se vrille en arrière'],[4.15,4.8,'Tout son corps part avec'],[4.56,4.74,'',1],[5.1,6,'Elle se redresse'],[6,6.6,'Elle s’abat'],[6.22,6.34,'',1],[9.3,10.1,'Cloches : elle les amène'],[10.2,10.6,'Elle recule les cloches'],[10.6,11.3,'Elle pousse à chaque coup'],[10.54,10.66,'',1],[11.86,13,'Éclat : elle se ramasse et tremble'],[13.06,13.9,'Elle s’ouvre d’un coup'],[13.0,13.12,'',1],[16.8,17.5,'Faisceaux : elle prend son élan'],[17.55,18.8,'Elle suit le balayage'],[18.28,18.46,'',1],[19.95,21.2,'Second faisceau'],[20.68,20.86,'',1],[21.9,22.9,'Elle referme la tour sur elle'],[23.15,24.6,'Le faisceau la repousse'],[24.04,24.22,'',1],[24.75,25.4,'Elle rejette tout'],[25.09,25.21,'',1]]")
   rep("function cineBoss(){",lis('combat.js')+lis('gestes-fond.js')+"function cineBoss(){")
+  rep("}}s.med=m=>meds.forEach(f=>f(m));","}}meds.push(m=>G_SF.med(m));s.med=m=>meds.forEach(f=>f(m));")
+  # posture : penche, étire, ouvre la jupe ; tout passe par la déformation commune (manteau, jupe, yeux, racines des bras)
+  rep("*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}","*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];return[X*q.r,Y*q.r]}")
+  rep("a=PI/2-sg*(.15+.75*Math.abs(u)),en=","a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=")
+  rep("...(q.pli?[-1.62*r,","...(q.pli||NV.G2&&grand?[-1.85*r,-1.95*r,3.7*r,2.6*r]:q.pli?[-1.62*r,")
+  rep("c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);","c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);if(NV.G2&&grand){const g=NV.G2;c.transform(1-.4*g.et,0,-g.pen,1+g.et,g.pen*.10*r,0)}")
+  rep("g[1]-u[1]*120],g];ST.lunePts=P;","g[1]-u[1]*120],g];{const k=G_SF.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;")
+  rep("const sg=(Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1,","const sg=p.cote??((Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1),")
+  rep("o.r=lp(o.r,aimR(px,py,IMP.x-30,IMP.y-6),v)+sw;","o.r=lp(o.r,aimR(px,py,IMP.x-30,IMP.y-6),v)+sw;{const g=G_SF.coup(t,h)*v*(i===1?.55:1);o.x+=(IMP.x-o.x)*.22*g;o.y+=(IMP.y-o.y)*.22*g}")
 if Q=='voix-gestes':
   TITRE='Les gestes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:25,phase:2,series:[{at:.6,sp:'volley',seed:77},{at:7.6,sp:'rain',seed:77},{at:14.6,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.6,1.35,'Salve : elle arme'],[1.35,2.05,'Deux illusions'],[2.07,2.52,'L’orbe mûrit dans le miroir'],[2.52,3.44,'Coup de tête'],[3.52,3.64,'',1],[3.48,4.22,'Lancer à pleine main'],[4.27,4.39,'',1],[6.9,7.76,'Pluie : elle griffe son miroir'],[7.76,8.6,'Elle l’arrache'],[8.7,9.45,'Éclats suspendus'],[9.45,11.6,'Un geste par éclat'],[9.92,10.04,'',1],[10.67,10.79,'',1],[11.42,11.54,'',1],[14.6,18.3,'Rage : elle et ses reflets lancent'],[17.78,17.9,'',1],[18.48,21.7,'Les reflets éclatent'],[22.08,24,'Dernière vague'],[23.82,23.94,'',1]]")
   rep("const VA=(()=>{",lis('combat.js')+lis('gestes-voix.js')+"const VA=(()=>{")
