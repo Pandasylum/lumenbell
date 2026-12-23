@@ -55,3 +55,8 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - `EB` (dans `25-egares-corps.js`) : écorce arrachée, chemise, visage, racines, posture, choc ; niveau `EB.nb(k)`, `o.nb` le force (cuisson d'avance). `EB.nr` : à la défaite, seules les racines déjà perdues en rage manquent, les autres tombent avec `FIN1`.
 - `RAM.CB` (dans `35-chef-corps.js`) : pièces blessées selon `o.brk` ; défaite et réveil de la phase III compris. Cuites pendant l'arrivée (`chauffe`, `36-chef-masse.js`).
 - Ni PV, ni timing, ni sort changés. Remplace les anciennes racines coupées (`CASSE`, `P1.casse`).
+
+## 2026-12-23 · Sorts, gestes et contres
+- `CTN` (28) : corps des Égarés et du chef aux contres, Marcheur derrière le flanc. `GES` (48) : corps de la souche et du cerf à chaque sort. `LEC` (48) : liane, essaim, fumée, ronde, souffle, charge ; `LEC.dos` = passe derrière le Veilleur. `RVT` (48) : boule renvoyée.
+- `TENIR` (06) : vrai tenir ; `th.vx` ne naît que si la garde est prise avant `th.hs + grace`. Troisième valeur de `ronde.H` et `luc.E`, quatrième de `ves.G` : début de la tenue.
+- Piège : le corps de la phase III se peint après le calcul de la scène ; un état propre à une scène se lit au calcul.
