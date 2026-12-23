@@ -177,3 +177,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre III, de la souche au cerf : trois battements, elle éclate, le cerf s'arrache et bondit ; même durée (9,4 s) · docs/decisions/2026-12-23-c3-naissance.md
 - 2026-12-23 · Chapitre I, entrées du Colosse refaites aux trois phases (8,5 s, 5,85 s, 6,1 s), il attend 1,2 s avant sa première attaque au pont · docs/decisions/2026-12-23-c1-entrees.md
 - 2026-12-23 · Chapitre III, intro et outro animées : mêmes plans et légendes, chaque personnage a un geste ; ils passent derrière les bornes du chemin · docs/decisions/2026-12-23-c3-cines.md
+- 2026-12-23 · Chapitre III, tenirs : même durée en Normal et en Difficile, plus courte en Facile ; garde prise dès l'appel, il reste toujours 0,3 s avant la fatigue (même règle qu'au C4) · docs/decisions/2026-12-23-c3-sorts-gestes.md

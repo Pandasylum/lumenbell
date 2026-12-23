@@ -3549,6 +3549,7 @@ let gt=0;
 const PULSE=.45;
 const REL=LB.HERO_T.release;
 const FAT=()=>REL.fatigue[S.dk];      
+const TIR={p12:[.24,.42],p3:[.5,.9],boule:.4};   
 const GUARD_FX={dur:.28,r:78,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   
 const DG={
   easy:  {floor:.6, pause:[1.45,.95],holdReq:.6},
@@ -3562,7 +3563,7 @@ const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],
   vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6,eveil:.45},   
   veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
   v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
-const TENIR={grace:.3,sig:.45,ecart:.45};
+const TENIR={grace:.3,sig:.45,ecart:.45,marge:.3,charge:{easy:.3,normal:0,hard:0}};
 const SP={p1:{
   walk:3.6,                    
   gap:1.8,                     
@@ -3626,9 +3627,9 @@ const SP={p1:{
   ko:{end:12.8},               
   fin:{ronces:[3.72,2.4,1.95],rug:2.3,plante:3.02,lache:3.8,sol:4.52,pas1:[5.62,6.06],pas2:[6.2,6.68],arme:7.2,perd:7.6,genou:8.12,baton:[8.95,9.8],tete:[10.2,10.62],sous:10.7,bandes:2.2,
     cam:[[0,1,480,270],[2.6,1,480,270],[3.7,1.03,590,264],[4.3,1,480,262],[4.62,1.05,560,300],[5.6,1.06,580,290],[7.1,1.02,520,268],[7.6,1.03,520,268],[8.5,1.24,560,360],[10.6,1.3,556,362],[11.8,1.1,430,325],[12.8,1.08,430,322]]}},p3a:{
-  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.5]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.15,4.5]}},
-  ronde:{easy:{H:[[1.35,2.25,1.15]],sw:null},normal:{H:[[1.35,2.7,1.15]],sw:3.6},hard:{H:[[1.35,2.7,1.15]],sw:3.6}},
-  ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,5.4,4.05]}},
+  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]}},
+  ronde:{easy:{H:[[1.35,2.25,1.35]],sw:null},normal:{H:[[1.35,2.25,1.15]],sw:3.15},hard:{H:[[1.35,2.25,1.15]],sw:3.15}},
+  ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.95,3.85]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
   combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},      
@@ -3648,16 +3649,16 @@ const SP={p1:{
   naiss:{bras:.98,bat:[1.5,1.95,2.3],fente:[2.52,3.02],oeil:2.72,tour:[3.06,3.8],ram:[3.4,4.85],fn:[4.12,4.5],ff:[4.6,4.92],saut:[5.18,5.78],dehors:5.46,ebr:[5.98,6.6],cabre:[6.62,6.84,7.14,7.54,7.68],fin:8.5},
   intro:{dur:15.3},ko:{end:9.4},                           
 },p3b:{
-  luc:{easy:{s:[1.35,1.8],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.5,5.85,4.2]}},
+  luc:{easy:{s:[1.35,1.8],a:[],E:null},normal:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:null},hard:{s:[1.35,1.8,2.25],a:[3.15,3.6],E:[4.5,5.4,4.2]}},
   bois:{easy:[1.8,3.15],normal:[1.8,3.15,3.6],hard:[1.8,3.15,3.6]},
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
-  brame:{easy:{w:[1.35,1.8],big:2.25},normal:{w:[1.35,1.8,2.25],big:3.15},hard:{w:[1.35,1.8],big:2.7}},
-  brameFrom:{easy:1.2,normal:1.2,hard:1.2},   
+  brame:{easy:{w:[1.35],big:2.25},normal:{w:[1.35],big:2.25},hard:{w:[1.35],big:2.25}},
+  brameFrom:{easy:1.35,normal:1.2,hard:1.2},   
   pool:['luc','bois','chg','brame'],
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   
-  rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
-  rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
-  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
+  rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
+  rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
+  ultc:{hold:[[1.05,2.25],[5.55,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05],hold:[[1.35,2.25],[5.55,6.75]]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.5,rage:.55},
   fx:{keep:2.2},
@@ -5236,7 +5237,7 @@ function heroPose(t){const p=S.pl;
   if(S.ph===3&&D3.GES.heros){const h=D3.GES.heros(t);if(h&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return h}
   if(S.ph===3){   
     const h=D3.finHero(t);if(h)return h;   
-    const cnt=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});
+    const cnt=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1)),anim:S.cfx&&S.mode==='play'&&!gros(S.cfx)?tir(u,TIR.p3):undefined}});
     if(S.mode==='trans'||S.mode==='ko'||(S.mode==='card'&&S.cleared)){const u=t-(S.mode==='trans'?S.transT:S.koT);if(S.mode==='trans'&&u>=SP.p3a.riposte.hit)return D3.NAI.hero(u-SP.p3a.riposte.hit);return u>=0&&u<1.8?cnt(u):{pose:'idle',o:{}}}
     if(S.cfx&&t-S.cfx.t0>=0&&t-S.cfx.t0<1.8&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return cnt(t-S.cfx.t0)}
   if(enFin(2)){const u=t-S.koT,h=FIN2.hero(u);if(h)return h;return u<P2.big.hit?{pose:'raise',o:{k:Math.min(1,u/.12)}}:{pose:'counter',o:{k:1}}}   
@@ -5251,14 +5252,15 @@ function heroPose(t){const p=S.pl;
       r1:[P1.riposte.durRage,CNTR],r2:[P1.riposte.durRage,CNTR],
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
       liens:[1.8,CNT2],fouet:[1.8,CNT2],pluie:[1.8,CNT2],   
-      rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2)}})];
+      rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2),anim:tir(u,TIR.p12)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
   if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/REL.min,0,1),full:t-S.pressT-REL.min<=FAT()-REL.min||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-REL.min:-1};      
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}
-const CNT2=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1))}});
+const CNT2=u=>({pose:'counter',o:{k:u<1?ez(u/.5):1-ez(clp((u-1)/.6,0,1)),anim:tir(u,TIR.p12)}});
+const gros=c=>!!(c.ser&&(c.ser.rage||c.ser.fin)),tir=(u,z)=>u<z[1]+.7?LB.contre.corpsTir(u,z[0],z[1]):undefined;
 const CNTR=u=>({pose:'counter',o:{k:u<.3?ez(u/.3):1-ez(clp((u-(P1.riposte.durRage-.6))/.6,0,1))}});   
 function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)return;const r=rndS(seed),cols=['#d9ee7e','#9bc23a','#f4ffc0'];
   for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];c.beginPath();c.arc(x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),2+r()*1.6,0,6.283);c.fill()}
@@ -6843,7 +6845,7 @@ function cam(u){let n=1;while(n<CAM.length-1&&CAM[n][0]<u)n++;const A=CAM[n-1],B
 return{chef,place,pris,baton,masse,secousse,eclat,dessous,hero,cam,chute}})();
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
 const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1,sig:TENIR.sig});   
-const tj3=([a,b])=>({k:'p3',g:'pass',dt:b,w:b-a,lead:b,sig:TENIR.sig});   
+const tj3=([a,b])=>({k:'p3',g:'pass',dt:b,w:b-a-TENIR.charge[S.dk],lead:b,sig:TENIR.sig});   
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0,sig:0});   
 const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
 const SPELLS3={
@@ -6853,7 +6855,7 @@ const SPELLS3={
   ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'bougies'}},
   luc(dk){const Q=SP.p3b.luc[dk];return{th:Q.s.concat(Q.a).map(tp3).concat(Q.E?[rl3(Q.E[1],Q.E[2])]:[]),kind:'att',cn:'essaim'}},
   bois(dk){return{th:SP.p3b.bois[dk].map(tp3),kind:'att',cn:'arche'}},
-  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>tj3([a-.25,b])).concat(Q.f.map(tp3)),kind:'att',cn:'fleur'}},
+  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>tj3([a,b])).concat(Q.f.map(tp3)),kind:'att',cn:'fleur'}},
   brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom[dk];return{th:[rl3(Q.big,from)],kind:'att',cn:'rafale'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(pt3),R.roots.map(tp3)),kind:'att',cn:'rage'}},
   rage2s(){const R=SP.p3a.rage2s;return{th:R.slamL.concat(R.slamR,[R.trap]).map(tp3).concat([pt3(R.port)]),kind:'att',cn:'rage'}},
@@ -6863,6 +6865,7 @@ const SPELLS3={
   ultc(){const R=dk3(SP.p3b.ultc);return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[tj3(R.hold[1])],[]),kind:'att',cn:'rage'}}
 };
 Object.assign(SPELLS,SPELLS3);
+const tenirs3=dk=>{const k0=S.dk;S.dk=dk;const o=Object.keys(SPELLS3).flatMap(nm=>SPELLS3[nm](dk).th.filter(x=>x.sig).map(x=>{const d=x.dt-(x.g==='pass'?x.dt-x.w:x.from)+x.sig;return[nm,dk,+d.toFixed(2),+(FAT()-d).toFixed(2)]}));S.dk=k0;return o};
 const RAGES3={1:['rage1s','rage1c'],2:['rage2s','rage2c'],9:['ults','ultc']};
 const part3=()=>S.part===2?1:0;
 function turn3(){
@@ -8081,7 +8084,7 @@ reg('bois',5.6,(c,lt,T)=>{
 
 
 reg('chg',5.6,(c,lt,T)=>{
-  const Q=DF(T3.chg),H_=Q.C.map(([a,b])=>[a-.25,b]);let gR=false,gP=0,x=CX,low=0,pitch=0,feet={fn:[-128-bump(lt,0,.2,.5)*16,-bump(lt,0,.2,.5)*20]},amp=0,ph=0;
+  const Q=DF(T3.chg),H_=Q.C;let gR=false,gP=0,x=CX,low=0,pitch=0,feet={fn:[-128-bump(lt,0,.2,.5)*16,-bump(lt,0,.2,.5)*20]},amp=0,ph=0;
   Q.C.forEach(([a,b],j)=>{const run=pg(lt,a,b),rec=lt>b?ez(pg(lt,b,b+.5)):0,nx=Q.C[j+1],retEnd=nx?nx[0]-.1:b+2.6,ret=sm(pg(lt,b+.9,retEnd)),x0=j?CX-120:CX+58,XB=CX-72,XR=CX-26;if(!j&&lt<a){const e=sm(pg(lt,0,a-.08));x=lerp(CX,x0,e);if(e>0&&e<1){amp=16;gP=.1+(x-CX)/.84/72;gR=true}}
     if(lt>=a-.5&&lt<retEnd+.01){if(lt>=a||j)x=lt<b?lerp(x0,XB,ei(run)):lerp(lerp(XB,XR,rec),nx?CX-120:CX,ret);low=Math.min(1,ez(pg(lt,a-.4,a)))*(1-sm(pg(lt,b+.4,b+1.1)));pitch=rec*(1-ret)*.12;
       ph=lt<b?run*5:(lt-b-.9)*1.6;amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(lt<a){amp=16;gR=true;gP=.1+(x-CX)/.84/72}else gR=lt>=b,gP=lt<b?.42+Math.abs(x-x0)/.84/190:.1+Math.abs(x-(CX-170))/.84/72;}});
@@ -8141,13 +8144,13 @@ const vent=(v,l,e)=>{const t0=-.16-1.42*l,R=DOME+7+e,C=t=>[VX+Math.cos(t)*R,GYW+
   const u=(v-.6)/.4,t=lerp(t0,-2.45,Math.min(1,u*1.05)),p=C(t),k=Math.max(0,u-.55)*150;return[p[0]-k,p[1]-k*.25]};
 const veine=(c,v,l,e,L,W_,al)=>{const a=Math.max(0,v-L),b=Math.min(1,v);if(b-a<.03||al<=0)return;const Q=[],U=[],D=[];for(let i=0;i<=16;i++)Q.push(vent(a+(b-a)*i/16,l,e));Q.forEach((q,i)=>{const p=Q[Math.max(0,i-1)],n=Q[Math.min(16,i+1)],h=Math.hypot(n[0]-p[0],n[1]-p[1])||1,z=W_*Math.sin(i/16*Math.PI)*.5;U.push([q[0]-(n[1]-p[1])/h*z,q[1]+(n[0]-p[0])/h*z]);D.push([q[0]+(n[1]-p[1])/h*z,q[1]-(n[0]-p[0])/h*z])});
   c.fillStyle='rgba(222,230,208,'+al+')';c.beginPath();U.concat(D.reverse()).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.fill()};
-A.souffle=(c,lt,Q,from)=>{const BG=Q.big,st=vstOf(BG),pris=st&&st.ch!=null&&!st.res&&lt>=st.ch,f0=from-.75,f1=BG-.05;
+A.souffle=(c,lt,Q,from)=>{const BG=Q.big,st=vstOf(BG),pris=st&&st.ch!=null&&!st.res&&lt>=st.ch,f0=from-(Q.avant||.75),f1=BG-.05;
   for(let i=0;i<20;i++){const r=rnd(400+i),ph=r(),l=(i*.618)%1,e=r()*26,z=6+r()*4,sp=1.05+.3*r(),u=((lt*sp+ph)%1),tb=lt-u/sp;if(tb<f0||tb>f1)continue;let p=vent(u,l,e),f=1-w(u,.86,1);if(pris){const k=sm(w(u,.4,.8)),an=lt*VT.spin+i+k*5,R=(1-k)*70+14;p=[lerp(p[0],BALL[0]+Math.cos(an)*R,k),lerp(p[1],BALL[1]+Math.sin(an)*R*.8,k)];f=1-w(u,.72,.82)}leaf(c,p[0],p[1]+Math.sin(lt*8+i)*4,z*Math.min(1,u*6)*f,u*9+i,LEAF[i%4])}
   for(let k=0;k<4;k++){const u=((lt*1.2+k*.27)%1),tb=lt-u/1.2;if(tb<f0||tb>f1)continue;veine(c,u*1.2,.12+k*.26,4+k*5,.3,4.5,.2*(1-w(u,.8,1)))}
   Q.w.concat([BG]).forEach((ti,j)=>{const big=ti===BG,d=lt-(ti-(big?1.05:.75)),v=d/.75*.6;if(d<0||d>1.35)return;for(let k=0;k<(big?7:4);k++)veine(c,v*1.02-.02*k,(k+.5)/(big?7:4),big?k*4:k*3,.42,big?15:9,(big?.5:.38)*(1-w(d,.95,1.3)));
     });
   const GU=Q.w.filter(t=>t>=from-1e-6).concat([BG]),ns=GU.length-1,gOf=i=>Math.min(ns,Math.floor(i/13)),lead=g=>g===ns?1.05:.75;
-  vortex(c,lt,'brame+',{mat:'gust',N:13*ns+30,seed:16,a:from,b:BG,birth:i=>GU[gOf(i)]-lead(gOf(i))+((i*.37)%1)*(gOf(i)===ns?.5:.3),te:i=>gOf(i)<ns?GU[gOf(i)]+.3:99,
+  vortex(c,lt,'brame+'+from+BG,{mat:'gust',N:13*ns+30,seed:16,a:from,b:BG,birth:i=>GU[gOf(i)]-lead(gOf(i))+((i*.37)%1)*(gOf(i)===ns?.5:.3),te:i=>gOf(i)<ns?GU[gOf(i)]+.3:99,
     nat(i,t,V){const R=V.rr[i],g=gOf(i),big=g===ns,t0=V.tb[i],q=(t-t0)/.75*.6,u=cl(q,0,1);if(q>=1)return[0,0,0,0,0];const p=vent(u,(i*.618+.3*g)%1,R[0]*R[1]*(big?70:34)),s=Math.sin(Math.min(1,u/.6)*Math.PI);
       return[p[0]+(R[2]-.5)*20,p[1]+(R[3]-.5)*(big?96:52)*s,q*13+i,V.sz[i]*Math.min(1,.15+q*9),1-w(q,.9,1)]}})};
 A.fleurs=(lt,b)=>1-.88*ez(w(lt,b,b+.1))*(1-sm(w(lt,b+1,b+2.5)));
@@ -8184,7 +8187,7 @@ function hardeBack(c,lt,T,k){if(k<=0)return;hardeVient();HARDE.forEach((g,i)=>{c
 function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60*g.s*3,d-i*.06,18,seed+i,true);if(far)leafBurst(c,g.x1-260-i*40,g.y-50,d-.1-i*.05,14,seed+50+i,true)})}
 reg('rage1c',11,(c,lt,T)=>{
   const R=T3.rage1c,H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
-  const ch=[R.hold[1][0]+.1,R.hold[1][1]],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.4,1.8],stomps:taps,charge:ch});
+  const ch=R.hold[1],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.05,1.8],stomps:taps,charge:ch});
   GES.cerR('rage1c',P,lt,ca);
   const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];
   frame(c,T,{cu:lt-ca,rage:rg*(1-cStorm(lt-ca)),shake:bump(lt,e1-.47,e1-.45,e1-.05)*5+contreShake(lt,ca)+bump(lt,ch[1]-.02,ch[1],ch[1]+.4)*6+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.25)*3,0),hero:heroCombo(lt,taps,H_,ca),
@@ -8198,7 +8201,7 @@ reg('rage1c',11,(c,lt,T)=>{
         if(v>0&&v<1){const px=w=>lerp(g.x1,SHIELD[0]+40,ei(w)),py=w=>lerp(g.y,SHIELD[1]+70,w)-Math.sin(w*Math.PI)*120;for(let n=0;n<9;n++){const w=v-.05-n*.045;if(w>0)leaf(c,px(w)+60*g.s+Math.sin(n*2.3+T*7)*13,py(w)-110*g.s+Math.cos(n*1.7+T*5)*20,8.5-n*.5,T*6+n,LEAFV[n%3])}ghost(c,px(v),py(v),lerp(g.s,.46,v),T*2.4,1,1)}
         leafBurst(c,SHIELD[0]+20,SHIELD[1],lt-ti,26,300+j,false)});
       if(lt>=ch[1]-.02&&lt<ch[1]+1.2)leafBurst(c,VX+DOME*.6,GYW-80,lt-ch[1],60,333,false)},
-    over:(c,L)=>{hitFx(c,lt,taps,121);releaseFx(c,lt,H_,'dust');contre(c,lt,ca,L,CHEST,'tornade',125,{gy:CY+4,gx:CX-60});
+    over:(c,L)=>{hitFx(c,lt,taps,121);LEC.souffle(c,lt,{w:[R.hold[0][0]],big:e1,avant:1.25},R.hold[0][0]);releaseFx(c,lt,H_.slice(1),'dust');contre(c,lt,ca,L,CHEST,'tornade',125,{gy:CY+4,gx:CX-60});
       if(gone>0)HARDE.forEach((g,i)=>leafBurst(c,lerp(g.x1,g.x0,.2),g.y-40*g.s*3,gone-i*.06,18,400+i,true));
       if(lt>ca+1.2&&lt<ca+2.6)petals(c,T*2,0,.25,[520,140],0)}})});
 reg('rage2c',10,(c,lt,T)=>{
@@ -8268,13 +8271,13 @@ return{scene,hero,bois2,prepare}})();
 reg('ultc',1e9,(c,lt,T)=>{   
   const R=dk3(T3.ultc),u=lt,H_=R.hold,raf=R.raf,taps=raf,ca=CA(),imp=ca+CT.hit;
   if(u>=imp){FIN_.scene(c,u,T,u-ca);return}
-  const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[R.hold[1][0]+.1,R.hold[1][1],.35,1.4,CX-120]});
+  const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[...R.hold[1],.35,1.4,CX-120]});
   if(u<2.3){const r=bump(u,.2,.6,2.2);base.head+=.15*r;base.jaw=r*.6}GES.cerR('ultc',base,Math.min(u,imp),ca);
   const V=RGT.vc,vk=Math.min(1,RG.k(u,V.fin[0],V.fin[1],imp,V.fin[2]))*RG.fade('ultc',T)*V.finK;   
   frame(c,T,{mute:1,cu:u-ca,big:1,rage:u<ca?.55:0,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1),hero:heroCombo(u,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))},boss:c=>stag(c,base),
     mid:c=>{RG.dim(c,vk);porteur(c,u,T,H_[0][1],{crown:1,k:0})},
-    over:(c,L)=>{hitFx(c,u,taps,141);releaseFx(c,u,H_,'dust');leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false);contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56})}})});
+    over:(c,L)=>{hitFx(c,u,taps,141);LEC.souffle(c,u,{w:[H_[0][0]],big:H_[0][1],avant:1.25},H_[0][0]);releaseFx(c,u,H_.slice(1),'dust');leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false);contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56})}})});
 
 const CHX=700,CHY=474;            
 const STAFF_L=390;
@@ -8491,7 +8494,8 @@ const pos=(k,x,H)=>{const F=cible(k),s=H-TF;
   const q=w(x,0,s);
   const n=H>1.6?5:3,a=n*Math.PI*(.42*q+.58*q*q),e=ez(w(x,0,.42)),R=88+14*q,E=[VX+6+Math.cos(a)*R,GYW-220+Math.sin(a)*R*.36];return[lerp(BALL[0],E[0],e),lerp(BALL[1],E[1],e),1+.16*Math.sin(a)*e]};
 A.heros=t=>{const cf=GS().cfx;if(!cf||!D[cf.kind])return null;const l=A.der(cf.ser);if(!l)return null;const d=t-l.okT,H=cf.t0-l.okT+Z(cf.kind).hit-.25,s=H-TF;if(d<0||d>H+1)return null;
-  return d<s-.03?{pose:'raise',o:{k:ez(w(d,0,.22))}}:{pose:'counter',o:{k:Math.sin(w(d,s-.03,s+.11)*Math.PI/2)*(1-sm(w(d,H+.45,H+1)))}}};
+  const e=d-s+TIR.boule,anim=e>0?LB.contre.corpsTir(e,TIR.boule,TIR.boule+TF):undefined;
+  return d<s-.03?{pose:'raise',o:{k:ez(w(d,0,.22)),anim}}:{pose:'counter',o:{k:Math.sin(w(d,s-.03,s+.11)*Math.PI/2)*(1-sm(w(d,H+.45,H+1))),anim}}};
 const mat=m=>SN.VM[m]?Object.assign({},VMAT[m],SN.VM[m]):VMAT[m];
 const brin=(c,M,i,p,s,rot,al,am)=>{if(M.sh==='leaf'){c.save();c.globalAlpha*=al;leafA(c,p[0],p[1],s,rot,M.cols[i%4],am);c.restore()}else vchip(c,M,i,p[0],p[1],s,rot,al)};
 A.boule=(c,k,x,H,T)=>{const o=D[k],M=mat(o.mat),N=o.N,F=cible(k),V=vset('rv'+k,{mat:o.mat,N,seed:o.seed}),sz=i=>V.sz[i]*1.35,s=H-TF;
@@ -9285,7 +9289,7 @@ function loop(now){
 LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
-if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up,enterPhase,startRun,die,victory,retryKey,LB};
+if(window.__lbTest)window.__lbTest.c3={S:()=>S,gt:()=>gt,down,up,enterPhase,startRun,die,victory,retryKey,LB,tenirs:()=>['easy','normal','hard'].flatMap(tenirs3),marge:TENIR.marge};
 LB.menu.show(false);
 applyLang();LB.loop.add(loop);
 

@@ -3,11 +3,12 @@
 //   ok   : tient chargé puis relâche dans la fenêtre de parade -> réussite, aucun PV perdu ;
 //   tot  : tient chargé puis relâche bien avant la fenêtre -> 1 PV, le dôme ne casse pas (la boule éclate sur lui) ;
 //   tard : prend la garde 0,5 s après le début de la tenue (grâce : TENIR.grace) et relâche dans la fenêtre -> aucun vortex, 1 PV (Kevin, 23 déc. 2026 : un vrai tenir, pas un appui au dernier moment) ;
+//   avant les cas : chaque tenir, dans les trois difficultés, laisse au moins TENIR.marge s avant la fatigue quand la garde est prise dès l'appel sonore ;
 //   none : ne tient pas -> aucun vortex, 1 PV, le dôme ne casse pas (le sort frappe).
 // Sortie attendue : une ligne par cas avec pass true, puis errs [].
 const path=require('path');const launch=require('./launch'),leger=require('./leger'),{horloge,avance,attends}=require('./horloge');
 const args=process.argv.slice(2),si=args.indexOf('--shots'),shots=si>=0?args[si+1]:null;
-(async()=>{const b=await launch();const errs=[],out=[];
+(async()=>{const b=await launch();const errs=[],out=[];let fat=false;
 for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.filter(a=>!a.startsWith('--')&&a!==shots):['ok','tot','none','tard'])){
  /* les sorts sont tirés au hasard : une partie sur trente environ ne présente aucune tenue à vortex en 40 s de jeu. Le cas n'a alors rien mesuré : on rouvre une partie, trois au plus.
     Un résultat obtenu n'est jamais rejoué : s'il est mauvais, le test échoue */
@@ -16,6 +17,9 @@ for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.fil
   pg.on('pageerror',e=>errs.push(cas+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(cas+' : console '+m.text())});
   await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','3')}catch(e){}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
+  if(!fat){fat=true;const L=await pg.evaluate(()=>{const c=window.__lbTest.c3;return{t:c.tenirs(),m:c.marge}}),mal=L.t.filter(x=>!(x[3]>=L.m-1e-6));out.push('fatigue '+L.t.length+' tenirs, reste au moins '+Math.min(...L.t.map(x=>x[3]))+' s pass '+(L.t.length>0&&!mal.length));if(!L.t.length||mal.length)errs.push('fatigue : '+JSON.stringify(mal));
+    /* même durée en Normal et en Difficile, jamais plus longue en Facile (un tenir propre au Difficile n'a pas de pair) */
+    const D={};for(const [nm,dk,d] of L.t)((D[nm]=D[nm]||{})[dk]=(D[nm][dk]||[])).push(d);const dif=Object.entries(D).filter(([,q])=>q.normal&&String(q.normal)!==String(q.hard)||q.easy&&q.normal&&q.easy.some((d,i)=>d>q.normal[i]));out.push('durées Normal = Difficile pass '+!dif.length);if(dif.length)errs.push('durées : '+JSON.stringify(dif));console.log(JSON.stringify(D))}
   await pg.click('#menu [data-diff=normal]');await avance(pg,36000);
   await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');
   await pg.click('#go');await avance(pg,300);
