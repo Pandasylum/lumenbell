@@ -1474,11 +1474,21 @@
   "user": "JalynCatbtg"
  },
  "voix-dernier": {
-  "id": 171947,
-  "mp3": "https://cdn.freesound.org/previews/171/171947_3206712-lq.mp3",
-  "title": "WomanSadMoan.wav",
-  "url": "https://freesound.org/s/171947/",
-  "user": "RebekahDay"
+  "couches": [
+   {
+    "id": 238499,
+    "title": "Female Ghost Singing",
+    "url": "https://freesound.org/s/238499/",
+    "user": "mvVoiceActing"
+   },
+   {
+    "id": 238501,
+    "title": "Female Ghost Crying",
+    "url": "https://freesound.org/s/238501/",
+    "user": "mvVoiceActing"
+   }
+  ],
+  "script": "voix_dernier.py"
  },
  "voix-inspire": {
   "id": 826714,
