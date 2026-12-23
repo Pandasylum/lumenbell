@@ -198,7 +198,7 @@ function fdFx2(c,t,tt,g,F0,K,LF){
   const q=t-Q_-.45;if(q>0){const x=F[0]-195;LB.fx.eclabousse(c,x,LV,q/.7,80,150,4);
     ec(c,x,LV,q,22,['#ffe08a','#ff9a35'],360,195,LV+10,700)}
 }
-/* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon, ep : épaisseur relative) */
+/* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon) */
 const fdCroissant=(...a)=>FXN.croissant(...a);
 function fdRipFx(){
   const c0=Q.cn,g=QR.geo;if(!c0||!QR.rg||!g||!QR.front)return;
@@ -257,29 +257,16 @@ function fdPose(){
     o.dx+=46*ch;o.dy+=14*ch;o.tete+=.34*ch;o.lean+=.2*ch;o.flash=c.t>hitT&&c.t<hitT+.07?.45:0;o.fissure=Math.max(o.fissure,COLFX.choc(c.t,hitT,1.1,.5)*.7);
     hand('A',8*ch,10*ch);hand('B',30*ch,40*ch);
   }
-  if(Q.mode==='intro'){
-    const t=Q.t,e=eo(clamp01(t/2.0));
-    o.lean=-.16*(1-e);o.dy+=0;o.wA=-.12+.5*Math.sin(t*(11-3.5*clamp01(t/2.4)))*(1-clamp01((t-2.2)/.6));o.off=[-30,50];o.nn=[40,-30];o.griffe=.9;o.jaw=t>1.3&&t<1.9?14:0;o.tete=-.2*(1-e);o.rageF=.5*(1-e);
-  }
   return o;
 }
-/* le Colosse et son monde : entrée (descente en battant des ailes, traînée de feu, souffle des ailes, atterrissage du Veilleur), chute (traînée, éclaboussure de lave, vapeur),
-   sortie (jaillissement du four, colonnes de feu, traînée vers la cheminée). Aplats nets, aucun flou ; mouvement réduit : pas d'éclats. */
-function fdBossFx(P,X0,Y0,s,tt){
-  const cx=X0-20*s,cy=Y0-185*s,LV=QLAKE;
-  if(Q.mode==='intro'){
-    const t=Q.t,sp=1-eo(clamp01(t/2.0));
-    if(sp>.03)for(let i=0;i<10;i++)COLFX.flamme(ctx,cx+(i-5)*22+Math.sin(tt*9+i)*6,cy-70-i*34*sp,16,(60+50*sp),(i%2?6:-6),tt*13+i,sp*(1-i/12));
-    [.9,1.25,1.7,2.25].forEach((b,k)=>{const u=(t-b)/.45;if(u>0&&u<1&&!reduce)COLFX.eclats(ctx,cx,LV,u*.5,10,['#ff9a35','#8a4c4a'],200,41+k,LV+4,420)}); /* chaque battement soulève des braises */
-  }
-}
-/* il vole : jambes pendantes qui balancent un peu, plus nettement à l'entrée */
-function fdLegs(tt){const k=Q.mode==='intro'?1.6:1,w=Math.sin(tt*2.4);return {f:[-5-4*k*w,(16+6*w)*k,.05],n:[5+3*k*w,(14+6*Math.sin(tt*2.4+1))*k,-.04]}}
+/* il vole : jambes pendantes qui balancent un peu */
+function fdLegs(tt){const w=Math.sin(tt*2.4);return {f:[-5-4*w,16+6*w,.05],n:[5+3*w,14+6*Math.sin(tt*2.4+1),-.04]}}
 function drawBoss2(){
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdPose(),b),s=FD_S;
+  GST.suit(Q,2);
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;
   QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
-  const wa=wingAngle(),wo=Q.mode==='intro'?1:Q.wo;
+  const wa=wingAngle(),wo=Q.wo;
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
   const R0=[30,-130];let tp=tip;
   const qP=[R0,[R0[0]+(tp[0]-R0[0])*.35,R0[1]+(tp[1]-R0[1])*.3+36*(1-T2.strike)],[R0[0]+(tp[0]-R0[0])*.7,R0[1]+(tp[1]-R0[1])*.75+58*(1-T2.strike)],tp];
@@ -287,11 +274,11 @@ function drawBoss2(){
   if(P.rot){const Cx=X0-20*s,Cy=Y0-185*s;ctx.translate(Cx,Cy);ctx.rotate(P.rot);ctx.translate(-Cx,-Cy)}
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageDerriere(ctx,tt,P.rageF);ctx.restore()}
   ctx.translate(X0,Y0);ctx.scale(s,s);
-  const rig=COLOSSE.draw(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
+  const rig=GST.dessine(ctx,{lean:P.lean,drop:P.drop,sx:P.sx,dF:P.dF,dN:P.dN,off:P.off,nn:P.nn,ham:FD_HAM,qP,look:-.05,eyes:Q.enraged?.5:.15,breath:tt,smoke:1,legs:fdLegs(tt),
     plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,bl:Q.bl,tb:Q.time,poids:Q.poids=(Q.poids==null?1:Q.poids)*.88+(Q.mode==='play'&&!Q.atk&&!Q.cn?.12:0),sol:(QLAKE+4-Y0)/s,
     back:applyM=>{
       ctx.save();applyM();ctx.scale(.92/s,.92/s);   /* une paire d'ailes articulées */
-      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);COLOSSE.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
+      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);GST.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
       ctx.restore()},
     front:rig=>{
       const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */
@@ -303,7 +290,6 @@ function drawBoss2(){
   /* rage : tornades de feu aux ailes */
   if(P.tornade>.02&&!reduce){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,t);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,t+2.1)}
   else if(P.tornade>.02){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,0);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,0)}
-  fdBossFx(P,X0,Y0,s,tt);
   /* feu et lueur au bout de la queue */
   if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire;colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
 }
@@ -428,11 +414,10 @@ function drawHero2(){
   const opt={k:sk,dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
-  if(c)Object.assign(opt,{hand:WH,sa:h.sa,L:80});
+  if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;LB.drawWatcher(ctx,h.x+DG.side.gx,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
-  const ent=Q.mode==='intro';if(ent)RET.entree(h,opt,Q.t);   /* il se reçoit pieds en avant et amortit */
-  LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);if(ent)RET.poussEntree(Q.t);
+  LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);
 }
 function drawFx2(){
   const S=R||Q;
@@ -509,7 +494,7 @@ function drawCnFx(){
     /* contre des ailes : une lame de lumière en croissant part de la lanterne, fend les flammes et vient frapper la tête */
     const u=Math.min(1,(c.t-.1)/.45),e=fdE(u),dx=to[0]-tip[0],dy=to[1]-tip[1],an=Math.atan2(dy,dx),al=c.t<.55?1:Math.max(0,1-(c.t-.55)/.25);
     ctx.save();
-    for(let i=4;i>=0;i--){const v=Math.max(0,e-i*.07),x=tip[0]+dx*v,y=tip[1]+dy*v,R=24+70*v;ctx.globalAlpha=al*(i?.18:1);fdCroissant(ctx,x,y,an,R,'rgba(255,214,110,.6)',.5);if(!i){fdCroissant(ctx,x,y,an,R*.86,'#ffe9a0',.42);fdCroissant(ctx,x,y,an,R*.6,'#fffbea',.3)}}
+    ctx.globalAlpha=al;fdCroissant(ctx,tip[0]+dx*e,tip[1]+dy*e,an,24+70*e);
     ctx.restore();
     if(c.t>.5){COLFX.etoile(ctx,to[0],to[1],80*Math.max(0,1-(c.t-.5)*3.3),10,.2,'#ffd66a',.4);if(!reduce)COLFX.eclats(ctx,to[0],to[1],c.t-.52,16,['#ffe58a','#fffbea','#ff9a35'],260,88,null,420)}
   }
@@ -520,6 +505,7 @@ function qBeamTarget(c){
 }
 function renderQ(){
   qLayout();
+  if(Q.mode==='intro'){ENT2.render(ctx,Q.t);return}   /* son entrée : 49-entrees.js */
   if(Q.mode==='lake'){FONDE.render(ctx,Q.lt,RUN.on?FF.epreuve:0);return}   /* sa défaite : 39-p2-fin.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
@@ -535,7 +521,7 @@ function renderQ(){
   FDN.dessus();
   drawHits2();
   drawHero2();
-  drawCnFx();
+  drawCnFx();SRT.contres();
   fdRipFx();
   drawHints2();
   drawFx2();drawPfx();
@@ -543,8 +529,4 @@ function renderQ(){
   ctx.restore();
   ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(Q.hurt);
-  let fade=0;
-  if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);
-  if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
-  if(Q.mode==='intro')planEntree(ctx,Q2_IN,Q.t,Q2_IN.nom,LORE[2].eye);
 }

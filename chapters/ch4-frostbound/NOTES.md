@@ -29,3 +29,13 @@
 - 23 déc. 2026 : défaites des trois phases (docs/decisions/2026-12-23-c4-defaites.md). `FIN1`, `FIN2`, `FIN3`. Au Grand Blanc, `calque` compare les valeurs montrées (`SEUIL`) avant de redessiner ; `pose1` peint une feuille posée une seule fois : une scène rejouée en arrière vide ces calques (`sols`). Un coude calculé fait le tour quand la main passe devant l'épaule : le guider là (`brasPres`).
 
 - 23 déc. 2026 : entrées des trois phases (docs/decisions/2026-12-23-c4-entrees.md). `ENT1`, `ENT2`, `ENT3`. `cadreX(c)` donne ce que la caméra montre : s'en servir pour ne pas dessiner hors champ. `finEntree` mène une entrée passée à sa fin. Mesurer deux pages en alternance : jeter la première passe après un changement de page (environ 7 ms de trop).
+
+- 23 déc. 2026 : blessures de la Sentinelle et des Frères (docs/decisions/2026-12-23-c4-blessures.md). `PL4`, `FB`. Tout ce qui s'accroche au buste de la Sentinelle passe par `PL4.P` (il plie). Une pièce cuite nouvelle se range par `range()` et se rend par `PL4.allege`. `marque(n,t)` blesse tous les Frères présents et ceux à venir.
+
+- 23 déc. 2026 : orbites et vrais tenirs (docs/decisions/2026-12-23-c4-orbites.md). `ORB`, `FEU4`, `RON`, `TOUR3`. En phase III, ce qui passe derrière le Veilleur mais devant le boss s'empile dans `X.back`. Un tenir neuf : `P3T.de`, son avance dans `LEAD`, ses bruits comptés depuis le début (troisième valeur à 1).
+
+- 23 déc. 2026 : combat des Frères et du Scribe (docs/decisions/2026-12-23-c4-combat-p1-p3.md). `RET`, `GE1`, `NS1`, `GE3`, `NS3`. `FEU4` a son fichier (`12-feu.js`). La pose d'un Frère sort de `GE1.frere`, celle du Scribe de `GE3.pose` : plus de clés dans `sg.keys` pour lui. Les planches c4-gestes et c4-sorts ne se rebâtissent plus sur le jeu pour les phases I et III. Pour comparer deux pages image par image : fixer `Math.random`, `performance.now` et `gt` au même départ.
+
+- 23 déc. 2026 : combat de la Sentinelle (docs/decisions/2026-12-23-c4-combat-p2.md). `GE2`, `NS2`. `poseP2()` rend la pose nue (point de départ d'une scène), `poseP2(true)` celle qu'on dessine : souffle, chocs, posture de blessée. `PL4.P` n'existe plus : un point du buste se place par `place(st)`. Tout changement de `s.b` ou de `s.th` demande `s.K=SE4.cles(s,s.de)`.
+
+- 23 déc. 2026 : intro et outro (docs/decisions/2026-12-23-c4-films.md). `CT4` porte les pistes ; un cadrage passe par `CI.cadre(c, cam, lt)`, borné au dessin. Un meuble neuf se dessine par `M4` (`salle5`, `incline`, `tab5`), jamais à l'œil. La planche c4-films ne se rebâtit plus sur le jeu. Pour cuire une pièce de gros plan : `kM(finesse, agrandissement du plan)`.

@@ -34,6 +34,7 @@
 | `js/46-p3-boss.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue avec demi-tour en volume (`col3Queue`, `Q3T`, `Q3D`, dessin `tourCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
 | `js/48-p3-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
 | `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (plan large, plan final ; statue calculée une fois), instants dans `FIN` ; la mort du Colosse est dans `49-p3-fin.js` (`FINV`, sons `FIN_SON`) ; maquette `docs/decisions/da/ch1-fin.js` |
+| `js/49-entrees.js` | Entrées du Colosse, trois phases (`ENT1` à `ENT3`) : instants `E1` à `E3`, sons `E1_SON` à `E3_SON` |
 | `js/60-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
 | `js/64-music.js` | Musique : menu et combat = fichiers `sounds/musique-*.mp3` (un tour programmé par période, sans `loop` : tables `MFILE`, `MVOL`, `MT`), `bandeSon` (intro, outro) ; synthèse gardée pour le final (`finaleScore`), le plan large (`spaceStep`) et les montées des rages ; `MUS`, `musTick` |
 | `js/70-texts.js` | Textes d'interface hors menu (`UIT`, `UIA`), `applyLang` (rappelé par les boutons de langue de `LB.menu`) |
@@ -170,3 +171,24 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
 - Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
 - Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.
+
+## 23 décembre 2026 : gestes de combat
+- `27-gestes.js` (`GST`) : `suit` choisit la piste selon l'état (tables `PONT_`, `fonderie`, `tour`), `dessine` remplace `COLOSSE.draw` et lui rend la main quand aucun geste ne joue. Décision `docs/decisions/2026-12-23-c1-gestes-combat.md`.
+- Une piste comptée depuis son impact (temps négatifs) se construit avec `piste`, pas `P_` : `P_` pose une pose neutre à 0 et casse le coup.
+- Phase I : `JET_O` suit les plaies du corps pendant la rage, `repose` le remet en place.
+- États comparés à l'ancien dessin sur neuf séries : identiques. Temps par image sur serveur : médiane de -9 à +7 ms selon la série (mesure bruitée). Pas mesuré sur Redmi.
+- Les planches des gestes, des sorts et des entrées se rebâtissent sur le site d'avant ce lot : `corps.py` est maintenant dans `26-boss-body.js`.
+
+## 23 déc. 2026 · Sorts et contres repeints (`SRT`, 27-sorts.js)
+
+- Dessin seul. `SRT.marteau` lit `G.swTrail` en angle autour de la main, jamais en ligne droite ; `SRT.corps(opt)` donne le geste du Veilleur pendant les contres de la Fonderie (`opt.anim`), rien en mouvement réduit.
+- `FXN.croissant(c, x, y, angle, rayon)` : un seul appel, les tons et les lambeaux sont dedans.
+- Rayon, éclat d'un coup porté, corps qui tire : `LB.contre`.
+- États et PV identiques à l'ancien dessin sur sept séries. Temps par image sur serveur : de -11 à +10 ms selon la série, mesure bruitée. Pas mesuré sur Redmi.
+
+## 23 déc. 2026 · Entrées refaites (`49-entrees.js`)
+
+- `E1`, `E2`, `E3` portent tous les instants, `E1_SON`, `E2_SON`, `E3_SON` les sons ; `ENT1`, `ENT2`, `ENT3` dessinent la scène entière en fonction du temps (`G.it`, `Q.t`, `R.t`). `ENTK` : cri, souffle, noir du début, nom du boss.
+- `render`, `renderQ`, `renderR` leur rendent la main tant que `mode === 'intro'` ; le combat ne connaît plus l'entrée (`G.ix`, `COL_VIE`, `planEntree` retirés). `col3Warm` prépare toujours les pièces de la phase III pendant la scène. `COL3` se remet à zéro sur un nouvel état (`COL3.jeu`).
+- Temps par image sur serveur, médiane avant / après : 38,6 / 37,9 ms, 33,9 / 30,7 ms, 31,4 / 38,7 ms (phases I, II, III). Pas mesuré sur Redmi.
+- Musiques de scène (`musique-s-p1in`, `p2in`, `p3in`) calées sur les anciennes durées : à recaler sur `E1`, `E2`, `E3`.

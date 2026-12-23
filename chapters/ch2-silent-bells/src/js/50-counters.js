@@ -25,10 +25,15 @@ const ARCH_C={x:MIR_CX,y:110};
 /* the Voice's ripostes are drawn on their own k scale (impact at KH); with the longer ripostes (R_CNT) the game's k is mapped so that KH falls on the real hit */
 const cnt2k=(c,k)=>{const h=c.hitAt/c.dur;return k<h?k*KH/h:KH+(k-h)*(1-KH)/(1-h)};
 /* the ripostes with their own staging (Voice: 51-voix-contres.js, Elder: 37-ancien-gestes.js): no white veil, no ring, no common sparks, the body reacts by itself */
-const propre=()=>S.phase===2||!!AG.joue();
+const propre=()=>S.phase===2||PHC.joue()||FDC.joue()||!!AG.joue();
 /* every riposte: the Watcher raises his staff until the hit, then thrusts (RIPOSTE_FX.arm) */
-function riposteArm(){const c=S.cnt,A=RIPOSTE_FX.arm;if(S.mode!=='play'||S.cine)return;if(!c){if(S.armSet){S.armSet=0;S.heroPose=null}return}
-  const e=gt-c.t,h=c.hitAt;S.armSet=1;if(propre()){S.heroPose=(S.phase===2?RV:AG).bras(c,e,h);return}
+/* the body of the Watcher during a counter (LB.contre.corpsTir): he gathers himself, then his whole body throws. cntJet: instant of the throw in a staff curve
+   (share of the hit), its sharpest key; null when the staff only rings. The staff keeps its own curve, so the arm of corpsTir is left out. */
+const TIR={penche:.55,tenu:.35,mini:.22};
+const cntJet=B=>{if(B.jet===undefined){let m=.5;B.jet=null;B.a.forEach((q,i)=>{const d=i?q[1]-B.a[i-1][1]:0;if(q[2]&&d>m){m=d;B.jet=q[0]}})}return B.jet};
+const corpsContre=(e,T)=>{if(T==null||T<TIR.mini)return null;const o=LB.contre.corpsTir(e,T,T+TIR.tenu);o.q*=TIR.penche;o.bras=0;return o};
+function riposteArm(){const c=S.cnt,A=RIPOSTE_FX.arm;if(S.mode!=='play'||S.cine)return;if(!c){if(S.armSet){S.armSet=0;S.heroPose=S.heroAnim=null}return}
+  const e=gt-c.t,h=c.hitAt;S.armSet=1;if(propre()){S.heroPose=(S.phase===2?RV:S.phase===3?S.form===2?FDC:PHC:AG).bras(c,e,h);S.heroAnim=corpsContre(e,S.heroPose.jet);return}
   S.heroPose=e<h?{staffA:lerp(A.rest,A.up,eio(clamp(e/h,0,1))),lean:-.05*clamp(e/h,0,1)}:e<h+A.thrust?{staffA:lerp(A.up,A.hit,eout(clamp((e-h)/.1,0,1))),lean:.08*(1-clamp((e-h)/A.thrust,0,1))}:{staffA:lerp(A.hit,A.rest,clamp((e-h-A.thrust)/.3,0,1)),lean:0}}
 function counterVariantFx(){
   riposteArm();
@@ -41,6 +46,8 @@ const FLARE_T=['rgba(240,174,72,.8)','#ffdf92','#fffbea'],RING_T=['','#fff6dc'];
 function drawCounter(){
   if(S.phase===2){RV.contre();return}
   if(AG.joue()){AG.contre(false);return}
+  if(PHC.joue()){PHC.contre(false);return}   // le Phare (51-phare-contres.js) ; la marée passe derrière le Veilleur
+  if(FDC.joue()){FDC.contre(false);return}   // la Sans-Fond (51-fond-contres.js)
   if(!S.cnt)return;const k=(gt-S.cnt.t)/S.cnt.dur;ctx.save();ctx.globalCompositeOperation='lighter';
   {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare){const u=e/Z.flare;ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-u*u;LB.fx.lames(ctx,S.orbX,S.orbY,5,40+70*u,11,.3+u*.5,6.5*(1-u*.7),FLARE_T);LB.fx.foyer(ctx,S.orbX,S.orbY,17*(1-u*.5),e*4,FLARE_T);ctx.restore()}}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
   if(S.cnt.k===1)ANFX.counter(k);   // one counter per spell of the Elder (36-ancien-sorts.js)
@@ -79,7 +86,8 @@ function draw(){
   if(S.cine&&ph===2){Object.assign(VUE,(S.cine.k==='in'?EV:MV).cam(gt-S.cine.t0));ctx.translate(W/2,H/2);ctx.scale(VUE.z,VUE.z);ctx.translate(-VUE.x,-VUE.y)}   // l'entrée et la défaite de la Voix (86-cine-voix-*.js)
   if(S.cine&&ph===1&&S.cine.k==='in'){const c=CA.cam(gt-S.cine.t0);if(c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.vx,-c.vy)}}   // the view follows the Watcher's fall, then pulls back (86-cine-ancien.js)
   if(S.cine&&ph===1&&S.cine.k==='out'){const c=AM.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // la défaite de l'Ancien (86-cine-ancien-mort.js)
-  if(S.cine&&ph===3&&S.cine.k==='in'){const C=CINE_P3,z=1+(C.revealZ-1)*(1-eio(clamp((gt-S.cine.t0)/C.reveal,0,1)));if(z>1){ctx.translate(C.revealX,C.revealY);ctx.scale(z,z);ctx.translate(-C.revealX,-C.revealY)}}
+  if(S.cine&&ph===3&&S.cine.k==='in'){const c=DA3().cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // l'entrée du Phare (86-cine-phare-entree.js)
+  if(S.cine&&ph===3&&S.cine.k==='p2'){const c=DA4().NAI.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // le passage à la Sans-Fond (86-cine-fond-naissance.js)
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,bg2,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
@@ -90,7 +98,7 @@ function draw(){
     const body=f=>{if(!rc&&!hu||ph===3||propre()){f();return}const c=bossCore();ctx.save();ctx.translate(c.x+rc,GY);ctx.rotate(hu*.035);ctx.translate(-c.x,-GY);f();ctx.restore()};
     if(ph===1){ANFX.murSol();AG.fond();body(drawBoss1);ANFX.rust()}
     else if(ph===2){RV.fond();RONDE.passe(true,true);body(drawBoss2)}
-    else{const D=S.form===2?P4DA:P3DA;body(D.tour);if(D.ok())D.fx()}}   // cartes (entrée de phase, défaite), KO et combat : la même tour (43-p3-da-game.js, 46-p3-form2-da-game.js)
+    else{const D=S.form===2?P4DA:P3DA;const P=PHC.joue();if(P)PHC.fond();body(D.tour);if(D.ok()){if(P)PHC.sorts();D.fx();if(P)PHC.contre(true);if(FDC.joue())FDC.contre(true)}}}   // cartes (entrée de phase, défaite), KO et combat : la même tour (43-p3-da-game.js, 46-p3-form2-da-game.js)
   if(ph===2){RONDE.passe(true);RV.perles(true)}   // ce qui tourne autour du Veilleur passe d'abord derrière lui
   if(ph===1)AG.contre(true);   // les grandes vagues passent derrière le Veilleur
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}

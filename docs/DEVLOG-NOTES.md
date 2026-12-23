@@ -414,6 +414,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
 - Chapitre VII (pas encore jouable) : lore et textes écrits ; on monte la dernière tour, où les portraits des anciens se mettent à bouger.
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
+- Les entrées et les fins de phase ont maintenant leur ambiance sonore.
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
 - Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
 - Chapitre VI (pas encore jouable) : le dragon, Vharos et le monstre portent sur eux chaque rage encaissée, cornes et ailes brisées comprises.
@@ -425,6 +426,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
+- Chapitre III : le Cerf a une vraie mort animée. Il se cabre sous la foudre, titube, perd sa lanterne, s'abat, et la forêt le reprend.
 - C2 : quand un éclat du miroir de la Voix tombe à l'eau, il fait une gerbe d'eau, plus une gerbe de lave.
 
 - Chapitre I, fin de la phase I : le Colosse brise le pont, s'accroche au bord, fixe le Veilleur, puis lâche.
@@ -433,6 +435,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
 - C4, entrées des trois phases refaites : un Frère casse la glace qui lui tient les pieds et vient tendre la main vers la flamme ; la Sentinelle arrache son épée et salue ; la plume réveille le Scribe en lui tirant le bras.
+
+- C4, blessures : après chaque rage la Sentinelle perd des morceaux d'armure qui restent au sol, on voit qu'elle est vide et prise par le gel, et elle s'affaisse sur son épée. Les Frères perdent les cristaux de leur dos et le bord de leur pèlerine.
 - Chapitre I : à chaque rage, le Colosse casse pour de bon (épaule, flanc, corne, avant-bras, cuisse, ailes) ; les morceaux volent et restent au sol, et il garde ses plaies jusqu'à la statue.
 
 - Chapitre I, intro : la chaîne se tend, se fend et casse, le Colosse s'envole de la Fonderie et se hisse sur le pont ; le Veilleur fait sa ronde en ombre.
@@ -444,3 +448,37 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2, la Voix Creuse lance ses sorts de ses mains et de son miroir ; chaque contre lui renvoie son propre sort et la touche autrement.
 - C2 : la fin du Cri et des Échos tourne autour du Veilleur avant l'impact.
 - C2 : elle entre en passant de miroir en miroir ; vaincue, elle cache son visage, pleure, tend la main, puis sa robe se vide dans l'eau.
+
+- C2, le Phare Noyé : la bête bouge dans sa tour, arme ses coups et porte elle-même les lampes de la Nuit ; chaque contre lui renvoie son propre sort.
+- C2 : à l'entrée du Phare, elle arrache les pièces de l'épave une à une et bâtit sa tour sous les yeux du Veilleur.
+- C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
+- C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
+
+- C2 : quand le Phare cède, sa lanterne s'écrase avec la Sans-Fond dedans ; elle s'en arrache, hurle, grimpe sur la souche et reprend ses armes une à une.
+- Tous les chapitres : la garde du Veilleur est une lame de verre bleu qui plie et renvoie le coup ; il encaisse avec tout le corps.
+- Un blocage parfait passe à l'or et laisse un cristal près de la lanterne ; toute la série parfaite, les cristaux partent sur le boss.
+- Un dôme tenu trop longtemps se fissure, puis vole en éclats.
+- C4 : les reflets, les pages et la tempête tournent vraiment autour du Veilleur, derrière puis devant lui.
+- C4 : la tempête, le ventre du Grand Blanc, la grande lame et la grande page se tiennent pour de bon, jusqu'à ce que le sort cède.
+- C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
+- C3 : après chaque rage, les Égarés et le chef sont vraiment blessés : l'écorce vole, la chemise et le visage du villageois reparaissent, les ramures cassent. Rien ne guérit, jusque dans leur chute.
+- C2 : la Sans-Fond se bat de tout son corps, et chaque contre lui renvoie ses propres pièces : son anneau, son ancre, sa grande cloche, sa roue. Ses cloches-pièges se referment, s'arrêtent un instant, puis frappent. En Facile, il faut tenir moins longtemps.
+- C3, phase III : on tape ce qui claque, on tient ce qui nous entoure ; feuilles, fumée et lucioles tournent vraiment autour du Veilleur, et la boule repart dans la tête du boss.
+- C3 : un tenir se tient pour de bon, du moment où l'effet nous entoure jusqu'au choc ; à chaque contre, le corps du boss encaisse.
+- C3, rages : la ronce descend de la voûte au lieu de traverser l'Égaré, la souche et le Cerf rugissent de tout leur corps, et le dernier assaut du Cerf finit sur sa charge, tenue jusqu'au choc.
+- C4 : les Frères de givre et le Scribe se battent de tout leur corps ; chaque contre rend sa flamme à la lanterne d'un Frère ou renvoie l'encre en feu au Scribe.
+- C4 : on saute la boule de neige et le mur avant qu'ils touchent, et le premier Frère laisse une seconde pour se mettre en place.
+- C3 : les trois entrées de boss sont de vraies scènes. Les villageois se tordent et deviennent les Égarés chacun à leur façon, le chef arrive à pas lourds et tire les siens à lui, la souche s'arrache du sol en trois efforts.
+
+- C1 : le marteau du Colosse arrache une flamme à l'air, ses tornades sont de vraies langues de feu.
+- C1 : le contre de la rage court sous les dalles et crève le pont jusque sous le Colosse.
+- C3 : la souche ne s'ouvre plus en douceur. Quelque chose bat dedans, elle éclate, et le cerf s'en arrache d'un bond avant de se cabrer.
+
+- C1 : le Colosse arrive en traînant sa boule, la fait tourner et fend le pont avant de rugir.
+- C1 : à la Fonderie il tombe sur le dos et se rattrape au ras de la lave ; au Clocher il passe devant la lune puis s'écrase, et la cloche répond.
+- C4 : la Sentinelle frappe et encaisse de tout son corps, les pieds pris dans la glace ; chaque contre la touche à sa façon, du trait de feu qui la traverse à l'ombre qu'elle reprend en boule de feu.
+- C3 : l'intro et l'outro prennent vie. Les villageois s'agenouillent et posent leurs gerbes, le perdu s'effondre sous les racines, et au matin l'un d'eux aide le dernier à se relever.
+- C3 : les sorts à tenir durent un peu moins longtemps, autant en Normal qu'en Difficile et moins en Facile ; la garde ne lâche plus juste avant la fin.
+- C4 : l'intro et l'outro vivent. Une lettre se perd dans la neige, un novice s'endort sur sa copie, la lanterne gèle jour après jour ; à la fin le Veilleur offre sa flamme au Scribe, et le gel boit la page ligne à ligne.
+- C2 : la mort de la Sans-Fond est entièrement refaite. Fendue par la foudre, elle s'accroche au Phare, la cloche cède sous elle, elle rampe vers le Veilleur et lève un dernier bras. La lumière qu'elle avait volée monte au ciel ; il ne reste qu'une flaque d'encre et ses crocs.
+- C2 : l'intro et l'outro s'animent. Un pêcheur tire sa barque, la mer reprend une rame, une lumière traverse le beffroi ; au matin une mouette se pose sur l'épave, une Flèche se brise, et le vrai Cerf du Chapitre III sort de la brume.

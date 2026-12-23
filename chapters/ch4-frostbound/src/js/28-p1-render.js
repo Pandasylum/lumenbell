@@ -1,27 +1,27 @@
 /* ---------- l'image de la phase I (planche docs/planches/c4-p1-da.html) : même déroulé, tout est tiré de S.f (22-p1-logic.js) ---------- */
 /* un Frère : place, geste, lanterne. Il se tourne en volume (yaw), jamais écrasé puis retourné. */
-function etat(b,T){const F=S.f,o={yaw:b.yaw,marche:b.vit,w:0,br:b.tc==null?0:cl((T-b.tc)/.5)},y=b.y+b.dy,R=F.r1;let pz=POSE.rest;
-  if(b.bar){const l=es((T-R.lift-b.bar.k*.12)/.7)*(1-es((T-(R.tc+b.bar.k*.12+.1))/.5));pz=mixPose(pz,POSE.lift,l);o.w=l}
-  else if(b.role==='ult'&&F.ult){const U=F.ult,up=es((T-(U.t0+1))/.8)*(1-es((T-(b.tc==null?1e9:b.tc+.05))/.5));let d=0;U.q.forEach(q=>{d=Math.max(d,bell((T-q.th+1.2)/.5))});pz=mixPose(mixPose(pz,PZ.ult,up),PZ.ultDip,d*up*.8);o.w=up}
-  else for(const q of b.c){const r=castRaise(q,T);if(r>.001){pz=castPose(q,T);o.w=Math.max(o.w,r)}
+function etat(b,T){const F=S.f,o={yaw:RET.yaw(b),marche:b.vit,w:0,br:b.tc==null?0:cl((T-b.tc)/.5)},y=b.y+b.dy,R=F.r1;
+  if(b.bar){const l=es((T-R.lift-b.bar.k*.12)/.7)*(1-es((T-(R.tc+b.bar.k*.12+.1))/.5));o.w=l}
+  else if(b.role==='ult'&&F.ult){const U=F.ult,up=es((T-(U.t0+1))/.8)*(1-es((T-(b.tc==null?1e9:b.tc+.05))/.5));o.w=up}
+  else for(const q of b.c){const r=castRaise(q,T);o.w=Math.max(o.w,r);
       if(q.dir<0&&!b.suit){b.yaw=Math.max(b.yaw,es((T-(q.t0-.95))/.95));b.relit=es((T-(q.t0-.5))/.6)*(1-es((T-(q.th+.3))/.8))}}
   if(b.suit)b.relit=es((T-b.suit.t0)/.9);else if(F.r2&&F.r2.D.includes(b)&&b.passe)b.relit=1-es((T-F.r2.t1)/.8);
   if(b.relit>0){o.br=lerp(o.br,.5,b.relit);o.w=Math.max(o.w,.7*b.relit)}
   if(b.tc!=null)o.dx=5*bell((T-b.tc-.12)/.3)*(1-2*b.yaw);
-  const e=F.ent;if(e)pz=ENT1.frere(b,b.i,T-e.t0,o);
+  const e=F.ent,pz=e?ENT1.frere(b,b.i,T-e.t0,o):POSE.rest;
   if(o.marche>.02)o.bob=Math.abs(Math.sin(T*5.2+b.i))*1.6*o.marche;
   /* battu, il tombe à genoux et y reste ; si sa lanterne se rallume (rappel, chœur), il se relève ; jamais en marchant */
-  if(b.gen>0){o.genou=ez(b.gen);pz=mixPose(pz,POSE.genou,o.genou)}
-  o.pose=pz;FIN1.frere(b,T,o);const X=P1D.PX(b.u-F.cam,y);
+  if(b.gen>0)o.genou=ez(b.gen);
+  o.pose=GE1.frere(b,T,o,pz);FIN1.frere(b,T,o);GE1.raccord(b,T,o);if(b.bl&&!(F.mort&&F.mort.b===b))o.dx=(o.dx||0)+FB.recul(b);const X=P1D.PX(b.u-F.cam,y);
   return{o,x:X,wx:X+F.cam,uu:b.u,y:b.y,sc:b.sc||1,k:b.s*(.94+.06*P1D.S(y)/P1D.S(VY))}}
 /* le Veilleur : il marche toujours ; saut, pas de côté, élan ramassé et chute se posent par-dessus la marche */
 function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0},p=S.pl,R=F.r1,e=F.ent;
   for(const a of F.act){const d=T-a.t0,r=a.rel==null?-1:T-a.rel;
-    if(a.k==='saut'){const u=cl((d-.06)/.52);h.air=Math.max(h.air,4*u*(1-u));h.sq-=.09*bell((d-.03)/.07)+.11*bell((d-.64)/.13)}
+    if(a.k==='saut'){const u=cl((d-.06)/(a.lg||.52));h.air=Math.max(h.air,4*u*(1-u));h.sq-=.09*bell((d-.03)/.07)+.11*bell((d-.12-(a.lg||.52))/.13)}
     else if(a.k==='cote')h.side=Math.max(h.side,es(d/.2)*(1-es((d-.48)/.38)));
     else if(a.k==='tenir')h.side=Math.max(h.side,es(d/.2)*(1-es((Math.min(r,d-.3))/.36)));
     else if(a.k==='charge')h.sq-=.2*es(d/.25)*(1-es(r/.07));
-    else{const u=cl((d-.04)/.72);h.air=Math.max(h.air,4*u*(1-u)*P1T.saut.grand);h.sq-=.13*bell((d-.84)/.14)}}
+    else{const u=cl((d-.04)/(a.lg||.72));h.air=Math.max(h.air,4*u*(1-u)*P1T.saut.grand);h.sq-=.13*bell((d-.12-(a.lg||.72))/.14)}}
   h.y=VY-P1T.saut.h*h.air+P1T.saut.cote*h.side;h.gy=VY+P1T.saut.cote*h.side;
   if(mAt(F.m,T)<.12&&!e)h.pose='idle';
   if(R&&S.mode==='play'){if(T<R.h1+.1&&T>R.h0-.35&&S.held)h.pose='hold';else if(F.etat==='rage1'&&p.s==='act'&&T-F.garde<.4){h.pose='block';h.blk=T-F.garde}else if(R.lunge&&T>=R.lunge&&T<R.lunge+2.2){h.pose='lunge';h.k=T-R.lunge}}
@@ -46,10 +46,9 @@ function chargeP1(c,T,cam,devant){const F=S.f;for(const a of F.act){if(a.k!=='ch
   LB.fx.neigeSaut(c,g?PG(Uh(a.cam,VY),VY,cam):VX,VY,T,{t0,tp:t0+P1T.charge,tr:g?a.t0:a.rel==null?1e9:a.rel,seed:1+Math.round(t0*7)%50,bond:g},devant)}}
 /* rage 1 : le souffle commun et les trois éclats */
 function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.blocs[2]+1.6)return;const ix=R.B.map(b=>S.f.br.indexOf(b));
-  breathStream(c,T,ix.map(i=>out[i]&&out[i].mouth||[VX+250,VY-126]));
+  NS1.haleine(c,T,ix.map(i=>out[i]&&out[i].mouth||[VX+250,VY-126]));
   R.blocs.forEach((tb,k)=>{const P=PT[ix[k]];if(!P)return;const a=[P.lant[0]-cam-30,P.lant[1]-2],z=[VX+84,VY-76],fl=.4,s=(T-(tb-fl))/fl;G4.fleur(c,a[0],a[1],es((T-(tb-.95))/.5)*(1-es((T-(tb-.3))/.25)),T);
-    if(s>=0&&s<1){const p=L2(a,z,s*s);LB.fx.ruban(c,v=>lerp(a[0],z[0],v),v=>lerp(a[1],z[1],v),Math.max(0,s*s-.4),s*s,1,T,G4.RUB);G4.dEclat(c,p[0],p[1],Math.atan2(z[1]-a[1],z[0]-a[0]),1.5)}
-    const d=T-tb;if(d>=0&&d<.7){G4.dEclat(c,z[0]+150*d+40*d*d,z[1]-200*d+380*d*d,2.6+d*9,1.4*(1-d/.7));G4.bris(c,z[0],z[1],d,18,150,30+k,.6);if(d<.24)LB.fx.lames(c,z[0],z[1],4,16+44*es(d/.1),11,.7*k,7*(1-d/.24),['#3f96bf','#c9f0f2','#fbfff6'])}})}
+    NS1.eclat(c,a,z,s,T-tb,k,T)})}
 /* aide visuelle : la frise commune ; un saut ou un pas de côté est un appui, tenir et relâcher ont leur signe */
 function friseP1(c){if(S.mode!=='play'||!LB.help.on())return;const F=S.f,hr=LB.HERO_T.release.min,sg={tenir:'hold',lacher:'rel'},m=F.q.filter(q=>!q.res&&!q.lecon).map(q=>({a:q.th-gt-(sg[q.g]?hr:0),b:q.th-gt,g:sg[q.g]||'tap'}));
   for(const g of F.gaps)if(!g.saute&&g.th-gt<3)m.push({a:g.th-gt,b:g.th-gt,g:'tap'});LB.cue.track(c,VX,VY-LB.CUE_T.y,m,LB.hero.dur('dodge').act,S.held)}
@@ -60,20 +59,18 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const D=P1T.fin,f=F.fin==null?-9:T-F.fin,ds={pull:es((f-D.tire)/.5),open:es((f-D.ouvre[0])/D.ouvre[1]),lt:f-D.tire+2.8};
   P1D.decor(c,T,cam,ds,lan,F.END);gaps(c,T,cam);
   const B=F.br,ST=B.map(b=>etat(b,T)),PT=B.map((b,i)=>broPts(b,ST[i])),out=[],ord=B.map((b,i)=>i).filter(i=>ST[i].x>-E-60&&ST[i].x<W+E+60).sort((a,b)=>ST[a].y-ST[b].y);
-  const sorts=ph=>{B.forEach((b,i)=>b.c.forEach(q=>{if(T>q.t0-1.2)drawCast(c,b,q,ST[i],PT[i],T,cam,ph)}));if(F.ult)F.ult.q.forEach(q=>drawWave(c,q,T,cam,ph))};
+  const sorts=ph=>{B.forEach((b,i)=>b.c.forEach(q=>{if(T>q.t0-1.2)drawCast(c,b,q,ST[i],GE1.main(b,q,ST[i],PT[i],T),T,cam,ph)}));if(F.ult)F.ult.q.forEach(q=>drawWave(c,q,T,cam,ph))};
   tide(c,T,'sol');murs(c,T,cam,'sol');sorts('sol');
-  const frereA=i=>{const b=B[i],s=ST[i],o=s.o;if(hors(s.x,150,110))return;o.warm=h.fall!=null?0:.85*Math.pow(cl(1-Math.abs(s.x-lan)/190),1.2);if(F.ent)o.warm=ENT1.warm(b.i,s.x,lan,T-F.ent.t0,o.warm);if(o.chaud)o.warm=Math.max(o.warm,o.chaud*(1-.6*FIN1.apres(T)));const u=out[i]=BR4.dessine(c,s.x,s.y,{v:b.v,s:s.k*s.sc,dy:b.dy,i:b.i},o,T);if(!u||!u.mouth)return;
+  const frereA=i=>{const b=B[i],s=ST[i],o=s.o;if(hors(s.x,150,110))return;o.warm=h.fall!=null?0:.85*Math.pow(cl(1-Math.abs(s.x-lan)/190),1.2);if(F.ent)o.warm=ENT1.warm(b.i,s.x,lan,T-F.ent.t0,o.warm);if(o.chaud)o.warm=Math.max(o.warm,o.chaud*(1-.6*FIN1.apres(T)));if(b.jets.length){c.save();c.translate(s.x,s.y+b.dy);FB.vole(c,b,s.k*s.sc,u=>P1D.PX(u-cam,s.y+b.dy)-s.x);c.restore()}const u=out[i]=BR4.dessine(c,s.x,s.y,{v:b.v,s:s.k*s.sc,dy:b.dy,i:b.i,bl:b.bl,tB:b.tB},o,T);if(!u||!u.mouth)return;
     if(o.talk>0)G4.buee(c,u.mouth,((T+b.i*.7)%2.2)*o.talk,1-2*Math.round(b.yaw));else if(b.relit>.2)G4.buee(c,u.mouth,(T*1.4+b.i)%1.2,-1);else if(o.w<.05&&b.tc==null)G4.buee(c,u.mouth,(T+b.i*1.3)%(3.4+(b.i%3)*.5),1)};
   ord.filter(i=>ST[i].y<=h.gy).forEach(frereA);tide(c,T,'dos');murs(c,T,cam,'dos');sorts('dos');
   chargeP1(c,T,cam,false);const L0=hors(h.x,150,90)?null:heros(c,T,h);ord.filter(i=>ST[i].y>h.gy).forEach(frereA);
   sorts('dev');tide(c,T,'dev');murs(c,T,cam,'dev');chargeP1(c,T,cam,true);
   /* contre en marchant : le feu passe d'une lanterne à l'autre, la glace éclate, la neige tombe des épaules */
-  for(const i of ord){const b=B[i],d=b.tc==null?-9:T-b.tc;if(d<-.3||d>1.2||!out[i])continue;const l=[PT[i].lant[0]-cam,PT[i].lant[1]],g=b.bar?1.4:1;if(!b.bar)elan(c,L0,l,d);
-    if(d>=0){if(d<.34)LB.fx.lames(c,l[0],l[1],4,(18+52*es(d/.12))*g,13,.3,8*(1-d/.34)*g,['#d4501f','#ffb45c','#fff3cf']);G4.bris(c,l[0],l[1],d,Math.round(18*g),150*g,90+b.i,.9);LB.fx.gerbe(c,l[0],l[1],Math.max(.001,d/.55),12,90*g,'#ffc768',95+b.i)}
-    if(out[i].chest)G4.poudre(c,out[i].chest[0]+10,out[i].chest[1]-18,d-.06,34,-26,120+b.i,.9)}
+  for(const i of ord){const b=B[i],d=b.tc==null?-9:T-b.tc;if(d<-.3||d>1.2||!out[i])continue;const l=[PT[i].lant[0]-cam,PT[i].lant[1]];NS1.contre(c,b,T,L0,l,d,ST[i],out[i])}
   if(R)R.B.forEach((b,k)=>{const i=B.indexOf(b);if(out[i])G4.poudre(c,ST[i].x,ST[i].y,T-(R.form1-.35+k*.12),60,34,k,1)});
   if(T-F.touche<.7){G4.bris(c,VX+22,VY-70,T-F.touche,16,150,410,.7);if(T-F.touche<.25)LB.fx.lames(c,VX+22,VY-70,4,16+44*es((T-F.touche)/.1),10,.5,7*(1-(T-F.touche)/.25),['#3f96bf','#c9f0f2','#fbfff6'])}
-  FIN1.effets(c,T,ST,out);if(F.ent)ENT1.effets(c,T-F.ent.t0,ST,out);souffleP1(c,T,h,ST,PT,out,cam);LB.parfait.draw(c);TF.braises(c);
+  FIN1.effets(c,T,ST,out);GE1.effets(c,T,ST,out,cam);if(F.ent)ENT1.effets(c,T-F.ent.t0,ST,out);souffleP1(c,T,h,ST,PT,out,cam);LB.parfait.draw(c);TF.braises(c);
   G4.neigeAir(c,T,cam*.6);G4.tempete(c,T,storm);c.restore();P1D.avant(c,T,cam);
   /* rage : la nuit se referme, en bleu ; chute : le noir */
   const voile=(col,a)=>{if(a>0){c.fillStyle='rgba('+col+','+a+')';c.fillRect(-E,0,W+2*E,H)}},K=P1T.breche.chute;voile('4,16,48',.2*r[0]+.24*r[1]+.18*r[2]);

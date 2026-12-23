@@ -70,7 +70,7 @@ const BOSS_T={
 const VANE=[[0,0],[.1,-.34],[.24,-.66],[.4,-.9],[.52,-1],[.6,-.97],[.66,-.78],[.74,-.5],[.86,-.2],[1,0]];
 const SL=BOSS_T.shark.len;
 function hw(u){return u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,66*Math.pow(1-(u-.3)/.66,1.35))}
-function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2}
+function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2+(W_.td?GE3.tord(u):0)}
 function spray(c,x,y,d,n,seed,v,floorY){if(d<0||d>1.4)return;const r=rn(seed);for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*2.2,s=v*(.4+r()),px=x+Math.cos(a)*s*d+(r()-.5)*30,py=y+Math.sin(a)*s*d+160*d*d;
   if(py>(floorY||y)+10)continue;c.globalAlpha=1-cl((d-.9)/.5);leaf(c,px,py,r()*6+d*(r()-.5)*8,.8,PAPER[(r()*4)|0],r()<.5);c.globalAlpha=1}}
 const PL_T={p1:{d:11,cyc:2.6,yank:[6,6.7,6.95,8.4],eye:[3.2,4.6]},
@@ -139,8 +139,6 @@ const ice=(c,x,y,a,l,w,al,amb)=>{const g=c.globalAlpha;if(al!=null)c.globalAlpha
 const chips=(c,x,y,u,o)=>{o=o||{};const n=o.n||14,life=o.life||.8;if(u<0||u>life)return;const r=rn(o.seed||3),k=u/life;for(let i=0;i<n;i++){const a=(o.a0==null?-Math.PI:o.a0)+r()*(o.da==null?Math.PI:o.da),v=(o.v||260)*(.35+r()),s=(o.s||7)*(.5+r()),w=(r()-.5)*16,ph=r()*TAU;let px=x+Math.cos(a)*v*u,py=y+Math.sin(a)*v*u+.5*(o.g==null?900:o.g)*u*u,rot=ph+w*u;if(o.floor!=null&&py>o.floor){py=o.floor+(i%3)*2;rot=i%2?.1:-.1}ice(c,px,py,rot,s*1.35,s*.5,1-k*k*k,o.amb&&i%2===0)}
   FX2.gerbe(c,x,y,Math.max(.001,k*.9),Math.round(n*.8),(o.v||260)*.42,o.amb?'#ffc768':'#f7fffa',o.seed||3)};
 /* choc d'un contre : gerbe de lames chaudes, onde rompue, éclats de glace et braises */
-const hitFx=(c,d,p,k,seed)=>{if(d<0||d>.95)return;k=k||1;const e=1-Math.pow(1-cl(d/.22),3),f=1-cl(d/.5);if(f>0)FX2.lames(c,p[0],p[1],6+40*k*cl(d/.5),(30+105*e)*k,15,.3+(seed||0),13*f*k,FEU3);for(let i=0;i<2;i++){const q=(d-i*.09)/.55;FX2.onde(c,p[0],p[1],(26+140*q)*k,(18+88*q)*k,q,20-i*6,['#ff9a35','#ffe08a'],i*2+(seed||0))}
-  FX2.gerbe(c,p[0],p[1],Math.max(.001,d/.8),26,170*k,'#ffc768',41+(seed||0));chips(c,p[0],p[1],d,{n:Math.round(16*k),v:420*k,s:9,a0:0,da:TAU,seed:41+(seed||0),life:.9,floor:SOLY+6})};
 let RATE=false;   /* coup manqué : pas de choc sur la garde */
 const clash=(c,d,p)=>{if(RATE||d<0||d>.3)return;const v=d/.3;FX2.lames(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),['#3f96bf',GF,'#fbfff6']);FX2.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)};
 const orb=(c,x,y,r,gold,al)=>{if(r<=0||al<=0)return;const g=c.globalAlpha;c.globalAlpha=g*al;FX2.foyer(c,x,y,r*1.25,TTG*4,gold?['#d4501f','#ff9a35','#ffe08a','#fffbea']:['#8e2418','#0c1f42','#030a1e']);c.globalAlpha=g};

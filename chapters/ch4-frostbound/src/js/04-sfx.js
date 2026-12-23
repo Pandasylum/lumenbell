@@ -9,7 +9,7 @@ const SFX={
   /* phase I : les Frères */
   murmure:['murmure',.6,.85],colere:['egares-rage',.6,.8],lanterne:['verre-brise-c23',.8,1.05],porte:['porte-pierre-c4',.9,1],chaine:['chaine-c1',.7,.9],
   /* phase I : la glace, la neige, les pages */
-  gel:['givre-court-c4',.9,1],lance:['epine-lance',.5,.9],eclat:['glace-lance-c4',.8,1],boule:['neige-roule-c4',.95,1],mur:['glace-dresse-c4',1,1],pages:['pages-c4',1.2,1],
+  gel:['givre-court-c4',.9,1],lance:['epine-lance',.5,.9],eclat:['glace-lance-c4',.8,1],tasse:['pas-neige-c4',.7,.72],boule:['neige-roule-c4',.95,1],mur:['glace-dresse-c4',1,1],pages:['pages-c4',1.2,1],
   souffle:['souffle-givre-c4',1,1],bloc:['glace',.7,.8],vague:['neige-roule-c4',1.1,.7],dalle:['dalle-c4',.8,1],
   /* phase II : l'armure (cuir et acier gelés), la rosace, le givre */
   ombre:['souffle-c1',1.9,1],acier:['epee',1,.9],pointe:['glace-lance-c4',.9,1.1],fauche:['givre-court-c4',1,1.15],fend:['livre-glace',.8,1.1],eclats:['verre-brise-c23',.6,1.15],couperet:['glace-dresse-c4',.8,1.25],brise:['bouclier-brise',.45,1],

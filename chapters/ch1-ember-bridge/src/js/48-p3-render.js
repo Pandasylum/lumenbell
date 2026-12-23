@@ -17,9 +17,9 @@ function drawAura3(o,t){
 /* Le Colosse du Clocher : le COLOSSE de la phase I (poses et effets de la maquette, voir 46-p3-boss.js) ; bossPose3 reste appelée à chaque image
    (cris, secousses, vapeur) et donne les mains des attaques absentes de la maquette. Les blessures de la seconde vie sont les fissures peintes du COLOSSE. */
 function drawBoss3(){
+  GST.suit(R,3);
   const ob=bossPose3(),t=R.time;
-  const o=DYN.garde(col3Pose(ob));
-  if(R.mode==='intro')col3Warm(ctx);
+  const o=DYN.garde(GST.clocher(col3Pose,ob));
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
   COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
@@ -28,18 +28,18 @@ function drawBoss3(){
   const brise=R.hornAt!=null&&t>=R.hornAt+CN3.brise,enclume=COL3.foudre1!=null&&t>=COL3.foudre1+CN3.enclume;
   if(ob.flip){ctx.save();ctx.translate(bx,0);ctx.scale(-1,1);ctx.translate(-bx,0)}
   /* ombres de contact : une sous chaque pied (le pied arrière, dessiné plus haut pour la perspective, a la sienne) et une ombre douce entre les deux */
-  if(dy>-60)COLOSSE.ombres(ctx,{fx:o.fx,fl:o.fl,fa:o.fa,nx:o.nx,nl:o.nl,na:o.na,plie:o.plie},bx+C3X+o.dx,DECK,C3,1-k3cl(-dy/60));
+  if(dy>-60)GST.ombres(ctx,{fx:o.fx,fl:o.fl,fa:o.fa,nx:o.nx,nl:o.nl,na:o.na,plie:o.plie},bx+C3X+o.dx,DECK,C3,1-k3cl(-dy/60));
   if(R.healed&&R.boss.s!=='dead'){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);drawAura3(ob,t);ctx.restore()}
   if(R.atk&&R.atk.dbl&&R.atk.t<R.atk.hits[R.atk.hits.length-1].at+.05){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);ctx.fillStyle='rgba(255,176,74,'+(.85+.15*Math.sin(t*30))+')';ctx.shadowColor='#ff7a2b';ctx.shadowBlur=14;ctx.font='900 54px '+DISPLAY;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!'.repeat(R.atk.tn||2),-170,-300);ctx.restore()}
   ctx.save();ctx.translate(bx,DECK+dy);ctx.translate(C3X+o.dx,0);ctx.scale(C3,C3);
   const T=o.tour;   /* demi-tour : les ailes traînent derrière le buste */
-  const rig=COLOSSE.draw(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),poids:R.poids=(R.poids||0)*.88+(R.mode==='play'&&!R.atk&&!T&&!ob.flip?.12:0),
+  const rig=GST.dessine(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),poids:R.poids=(R.poids||0)*.88+(R.mode==='play'&&!R.atk&&!T&&!ob.flip?.12:0),
     t:reduce?0:t,warm:o.rage>.5?Math.max(ob.warm,1.5):ob.warm,eyes:o.yeux,breath:reduce?null:t,smoke:1,hurt:R.recoil>.3,legs:{f:[o.fx,o.fl,o.fa],n:[o.nx,o.nl,o.na]},tip:[o.tx,o.ty],heat:o.heat,sag:20,
     ham:{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r},
     back:()=>{
       /* ailes de la maquette (calques cuits à l'entrée, les mêmes qu'en phase I) : battement (o.wa), envergure (o.ws) ; rongées puis retombées après le regain de vie ;
          Flammes de rage derrière lui. */
-      COLOSSE.ailes(ctx,T?{...o,lean:-T.b*o.lean}:o,{dis:T?Math.max(-Q3D.ouvre,Math.min(Q3D.ouvre,-T.v*Q3D.ailes)):0,bat:o.wa+(reduce?0:Math.sin(t*1.7)*.024*(1-tombe)),env:o.ws,tombe,ronge});
+      GST.ailes(ctx,T?{...o,lean:-T.b*o.lean}:o,{dis:T?Math.max(-Q3D.ouvre,Math.min(Q3D.ouvre,-T.v*Q3D.ailes)):0,bat:o.wa+(reduce?0:Math.sin(t*1.7)*.024*(1-tombe)),env:o.ws,tombe,ronge});
       if(o.flm>.01)COLFX.rageDerriere(ctx,reduce?0:t,o.flm);
     },
     });
@@ -80,14 +80,14 @@ function drawHero3(){
   /* le Veilleur commun (LB.drawWatcher) ; la phase donne sa géométrie : sceptre en main, garde levée, contres */
   const c3=R.cn;
   const play=R.mode==='play',low=p.s==='down'||p.s==='hurt';
-  const pose=R.mode==='intro'?(R.t<P3_IN.walk?'walk':'idle'):!play?'idle':c3?'cast':p.s==='act'?'block':low?(p.s==='down'?'down':'hurt'):'idle';
+  const pose=!play?'idle':c3?'cast':p.s==='act'?'block':low?(p.s==='down'?'down':'hurt'):'idle';
   /* hors contres, entrée et coup de boule : la posture et la tenue du bâton de la phase I (bâton planté, garde « block » commune) */
-  const commun=R.mode!=='intro'&&!c3&&!(low&&p.lasso);
+  const commun=!c3&&!(low&&p.lasso);
   if(commun){const up=p.s==='act',Q=LB.WATCHER_POSES.block(up?clamp01(p.t/.08):0);
     LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:0,rot2:low?.12:0,sx:1,sy:1,
       breath:pose==='idle'&&play,hand:Q.hand,staff:Q.staff,glow:up?1:.25,lanternCol:LB.watcherLanternCol(p,up)})}
   else LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:h.sy,
-    breath:pose==='idle'&&(play||R.mode==='intro'),hand:pose==='walk'?undefined:h.hand,staff:pose==='walk'?undefined:baton3(h.hand,h.sa),   /* entrée : bâton droit de la marche */
+    breath:pose==='idle'&&play,hand:h.hand,staff:baton3(h.hand,h.sa),   /* entrée : bâton droit de la marche */
     glow:p.s==='act'?1:Math.max(.3,h.glow||0),
     lanternCol:LB.watcherLanternCol(p,p.s!=='recover'&&(p.s==='act'||h.glow>0))});
   if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act,{plain:true});
@@ -273,7 +273,7 @@ function col3Ciel(){
   if(col3CriA(a)){const n=.45*k3ez(a.t/.7)*(1-k3ez((a.t-2)/.5));if(n>.01){ctx.fillStyle='rgba(30,4,20,'+n+')';ctx.fillRect(-40,-40,W+80,H+80)}}
   if(S&&S.k==='bolt'&&!a){const u=R.time-S.t0;k3orage(ctx,tm,k3bump(u,R_CN.bolt.ring,S.T+1.1,.3))}
 }
-function drawHits3(){col3Fx();drawHits3a();k3bombes();drawHitsX()}
+function drawHits3(){GST.poussiere();col3Fx();drawHits3a();k3bombes();drawHitsX()}
 /* ===== coup de queue en pivot et onde de flammes (maquette validée colosse-queue-onde.js) : aplats nets, ni flou ni ombre ===== */
 /* traînée de feu derrière la pointe de la queue */
 const k3sillage=(c,pts,al)=>{if(pts.length<3||al<=0)return;const D=[];for(let i=pts.length-1;i>=Math.floor(pts.length*.4);i--)D.push(pts[i]);FXN.sillage(c,D,17*al)};
@@ -334,6 +334,7 @@ function drawHints3(){
   LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération sous les pieds : repère d'aide, jamais rouge (la lanterne l'est) */
 }
 function renderR(){
+  if(R.mode==='intro'){ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx);ENT3.render(ctx,R.t);return}   /* son entrée : 49-entrees.js ; dessous, une pièce du combat se prépare par image */
   if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FINV.render(ctx,R.fin.t,RUN.on?LB.scene.chute():0);else FINCINE.render(ctx,FIN.fin+(R.st||0));return}   /* le final : 49-p3-fin.js, 49-p3-end.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
@@ -358,8 +359,6 @@ function renderR(){
   BEL3.vig(ctx);
   fxBlesse(R.hurt);
   let fade=0;
-  if(R.mode==='intro')fade=1-clamp01(R.t/.8);
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
-  if(R.mode==='intro')planEntree(ctx,P3_IN,R.t,P3_IN.nom,LORE[3].eye);
 }

@@ -1,14 +1,11 @@
 /* ---------- la Sentinelle (planche docs/planches/c4-p2-da.html, bouton Après) : une armure de Veilleur vide, soudée au sol par le gel ----------
-   SE4 : repère à ses pieds, tournée vers la gauche. Corps, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux bras sur pivots, l'épée tenue à deux mains).
-   Blessée pour de bon : après la rage 1 le heaume est fendu et son morceau reste au sol ; après la rage 2 (Difficile) l'épaulière gauche est arrachée et la cuirasse fendue ; sa fin est dans 35-p2-fin.js. */
+   SE4 : repère à ses pieds, tournée vers la gauche. Jambes, buste, gel, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux jambes et deux bras sur pivots, l'épée tenue à deux mains).
+   Ses blessures sont dans 34-p2-blessures.js, ses gestes dans 34-p2-gestes.js, sa fin dans 35-p2-fin.js. */
 const SE4=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{S01,P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
 const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
 const HELM=P2('M30 6Q24 -6 29 -24Q32 -54 6 -68Q-18 -76 -30 -60Q-34 -54 -37 -47L-31 -42Q-38 -32 -40 -22Q-38 -6 -30 5Q-20 -1 -10 -2Q8 -4 30 6Z');
 const TOP=P2('M-36 -47L-12 -46L-12 -41L-31 -40Q-34 -26 -28 4L-32 5Q-38 -10 -37 -26Q-36 -36 -33 -42Z');
-/* cassure nette : tout le haut avant du dôme part d'un bloc */
-const BRK=[[-40,-40],[-31,-39],[-25,-45],[-17,-43],[-10,-51],[-2,-49],[6,-57],[14,-59],[22,-67],[34,-68]];
-const HOLE=[[-50,-84],[-50,-40]].concat(BRK,[[40,-84]]);
 const SW={w:360,h:80,ox:76,oy:40},SW_L=240,PRISE=26,UA=66,FA=60,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280];
 /* plaque d'acier : ton d'ombre, couches de plus en plus claires qui glissent vers la rosace (en haut à gauche), arête vive, touches */
 function plaque(c,d,bb,v,o){o=o||{};const p=typeof d==='string'?P2(d):d,r=o.r||'acier',s=o.w||Math.min(bb[2],bb[3])*.085,n=o.n||4,sd=(bb[0]*7+bb[1]*3+301)|0,far=o.far?.6:1;v=v==null?.5:v;
@@ -22,7 +19,7 @@ const clous=(c,L,v)=>{for(const [x,y] of L){c.fillStyle=T('acier',.04);c.beginPa
 const fente=(c,P,w)=>{ligne(c,P,T('acier',.02),w||2);ligne(c,P.map(q=>[q[0]+.5,q[1]+(w||2)*.75]),T('acier',.78,.7),.9)};
 /* mailles : rangs d'anneaux */
 function mailles(c,p,b,v){c.fillStyle=T('acier',v-.12);c.fill(p);c.save();c.clip(p);for(let y=b[1],j=0;y<b[1]+b[3];y+=4.4,j++){const P=new Path2D();for(let x=b[0]+(j%2)*2.6;x<b[0]+b[2];x+=5.2){P.moveTo(x-2.4,y);P.arc(x,y,2.4,Math.PI,0,true)}c.strokeStyle=T('acier',v+.22-.1*(j/(b[3]/4.4)));c.lineWidth=1.2;c.stroke(P)}c.fillStyle=lg(c,b[0],0,b[0]+b[2],0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.6)']]);c.fillRect(...b);c.restore()}
-/* le corps, morceau par morceau : cuit d'un bloc pour le combat (corps), pièce par pièce pour sa fin (35-p2-fin.js) */
+/* le corps, morceau par morceau : jambes, buste, gel ; les mêmes pièces servent de son entrée à sa fin */
 const FAR={far:1};
 /* jambe arrière, puis jambe avant : cuissot à lames, genouillère à oreille, grève à arête, soleret articulé. [dessin, puis pour la pièce seule : largeur, hauteur, pivot dans l'image, pivot sur le corps (au signe près)] */
 const JAMBES={
@@ -55,16 +52,15 @@ const bustP2=c=>{const F=FAR;
   /* ceinture, gorgerin à trois lames */
   plaque(c,'M-55 -196L36 -196L38 -184L-57 -184Z',[-57,-196,95,12],.3,{r:'bois',n:2,w:2});poly(c,[[-34,-199],[-14,-199],[-14,-181],[-34,-181]],T('or',.16));poly(c,[[-32,-197],[-16,-197],[-16,-183],[-32,-183]],T('or',.56));poly(c,[[-28,-193],[-20,-193],[-20,-187],[-28,-187]],T('or',.12));
   plaque(c,'M-46 -270Q-10 -300 30 -278L27 -258Q-10 -276 -43 -254Z',[-46,-300,76,46],.52);fente(c,[[-45,-264],[-10,-284],[29,-269]],2);galon(c,[[-46,-271],[-26,-282],[-8,-287],[14,-284],[30,-278]],2.4);};
-const givreP2=(c,entier)=>{
+const givreP2=c=>{
   /* fentes de gel dans l'acier, givre qui remonte des jambes */
   for(const P of [[[-60,-240],[-50,-228],[-54,-218],[-44,-206]],[[24,-258],[18,-242],[26,-232],[16,-222]],[[-40,-78],[-34,-60],[-42,-44],[-36,-30]]]){LB.fx.brisure(c,P,1,2.4,'#0b1c3a',.4);LB.fx.brisure(c,P,1,1.3,'#c9f0f2',.4)}
   c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-150,0,0,[[0,'rgba(134,207,224,0)'],[1,'rgba(134,207,224,.3)']]);c.fillRect(-SB.ox,-150,SB.w,150);c.fillStyle=lg(c,-60,0,150,0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.34)']]);c.fillRect(-60,-SB.oy,SB.w,SB.h);c.restore();
-  glacons(c,-78,46,-119,24,71,7);glacons(c,-62,44,-159,12,73,9);if(entier)glacons(c,-88,-60,-74,16,75,5)};
+  glacons(c,-78,46,-119,24,71,7);glacons(c,-62,44,-159,12,73,9);};
 const gelP2=c=>{const C=cristal;
   /* le gel la soude au sol : cristaux montés sur les pieds, congère */
   for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,52,9,-.04],[-72,-.12,66,9,.02],[64,.2,60,10,-.1],[84,.42,48,9,-.04],[108,.66,34,8,.02],[-18,-.08,44,8,-.12],[2,.1,54,8,-.06],[-124,-.9,22,6,.06],[124,.95,24,6,.08],[-56,.16,40,7,.08],[46,-.1,40,7,.06]])C(c,x,2,a,l,w,v);
   neige(c,-150,140,5,20,81,-1);neige(c,-112,-34,0,12,83,-1);neige(c,26,104,1,11,85,-1);};
-const corps=()=>LB.cacheLayer(SB.w,SB.h,c=>{c.translate(SB.ox,SB.oy);P1D.chaine(c,[160,2],[42,-156],10,1);dosP2(c);for(const k in JAMBES)JAMBES[k][0](c);bustP2(c);givreP2(c,true);gelP2(c);P1D.chaine(c,[-150,2],[-62,-170],14,1);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)},{k:kB()});
 const PB={x:-135,xl:-16,y:-335,w:125,h:152};
 const epauliere=mir=>LB.cacheLayer(PB.w,PB.h,c=>{c.translate(mir?-PB.xl:-PB.x,-PB.y);if(mir){c.translate(-26,0);c.scale(-1,1)}c.translate(-70,-254);c.scale(.86,.86);c.translate(50,252);const o=mir?{far:1}:{},v=mir?.38:.6;
   plaque(c,'M-84 -218Q-56 -204 -22 -212L-24 -192Q-56 -182 -82 -198Z',[-84,-218,62,36],v-.06,o);galon(c,[[-82,-199],[-56,-185],[-25,-193]],2,mir?.36:.5);plaque(c,'M-88 -234Q-56 -218 -18 -226L-20 -207Q-56 -198 -86 -214Z',[-88,-234,70,36],v-.03,o);
@@ -78,15 +74,14 @@ const bras=far=>{const o=far?{far:1}:{},v=far?.36:.56,mk=(w,h,f)=>LB.cacheLayer(
   fist:mk(44,40,c=>{plaque(c,'M-14 -14L8 -16L17 -9L17 9L-10 15L-17 2Z',[-17,-16,34,31],v+.04,o);for(const [x,h] of [[-6,12],[1,13],[8,12]]){fente(c,[[x,-h],[x+1.5,h-3]],1.6)}plaque(c,'M-13 -17L5 -20L9 -12L-10 -9Z',[-13,-20,22,11],v+.14,{...o,n:2,w:2})}),
   cou:coude(o,v)}};
 /* heaume : barbute à crête, ouverture en T bordée d'or, vide ; la neige tient sur le dôme, les glaçons pendent des joues */
-const heaume=(c,broken)=>{plaque(c,'M6 -8Q28 -10 40 4L37 15Q20 9 4 12Z',[4,-10,36,25],.4,{far:1});fente(c,[[7,2],[38,8]],1.4);
+const heaume=c=>{plaque(c,'M6 -8Q28 -10 40 4L37 15Q20 9 4 12Z',[4,-10,36,25],.4,{far:1});fente(c,[[7,2],[38,8]],1.4);
   c.save();c.beginPath();c.rect(-60,-96,122,102);c.clip();plaque(c,HELM,[-40,-78,76,87],.6,{w:7,n:5});c.restore();c.save();c.clip(HELM);
   poly(c,[[-30,-60],[-37,-47],[-31,-42],[-40,-22],[-30,5],[-22,2],[-28,-22],[-22,-44],[-8,-72],[-22,-72]],T('acier',.8,.75));poly(c,[[8,-64],[36,-40],[36,6],[16,2],[22,-26]],T('acier',.12,.5));
   fente(c,[[-8,-46],[14,-44],[29,-34]],2);fente(c,[[-2,-20],[12,-16],[28,-18]],1.8);for(let i=0;i<4;i++){c.fillStyle=T('acier',.02);c.beginPath();c.ellipse(4+i*6,-29+i*.8,1.7,3.4,.1,0,TAU);c.fill()}c.restore();
   /* crête */
   c.save();c.beginPath();c.moveTo(-30,-62);c.quadraticCurveTo(-8,-86,16,-74);c.quadraticCurveTo(34,-60,36,-32);c.lineTo(30,-33);c.quadraticCurveTo(27,-56,12,-66);c.quadraticCurveTo(-6,-74,-26,-57);c.closePath();c.fillStyle=T('acier',.3);c.fill();c.restore();galon(c,[[-29,-60],[-8,-77],[14,-70],[29,-52],[33,-33]],2.4,.56);
   c.save();c.lineJoin='round';for(const [w,v] of [[7.4,.06],[4.8,.44],[1.6,.86]]){c.lineWidth=w;c.strokeStyle=T('or',v);c.stroke(TOP)}c.restore();c.save();c.clip(HELM);fillP(c,TOP,'#01030a');c.save();c.clip(TOP);poly(c,[[-40,-48],[-10,-48],[-10,-44],[-30,-43]],'rgba(28,72,120,.6)');c.restore();c.restore();clous(c,[[2,-51],[20,-12],[14,-3]]);
-  neige(c,-26,27,-66,9,101,-1);for(const [x,y,l] of [[-37,-14,15],[-32,2,20],[-25,4,13],[-39,-22,10]]){poly(c,[[x-2.6,y],[x+2.6,y],[x,y+l]],T('glace',.5));poly(c,[[x-2.6,y],[x-.2,y],[x,y+l]],T('glace',.95))}
-  if(broken){const hp=PP(HOLE);c.save();c.globalCompositeOperation='destination-out';fillP(c,hp,'#000');c.restore();c.save();c.clip(HELM);c.clip(hp);const far=BRK.map(([x,y])=>[x+4,y-8]).reverse();fillP(c,PP(BRK.concat(far)),T('acier',.1));brise(c,far,T('acier',.7),1.5);c.restore();c.save();c.clip(HELM);brise(c,BRK,T('acier',.02),5);c.translate(0,2);brise(c,BRK,'#e8fbf6',1.8);c.restore()}};
+  neige(c,-26,27,-66,9,101,-1);for(const [x,y,l] of [[-37,-14,15],[-32,2,20],[-25,4,13],[-39,-22,10]]){poly(c,[[x-2.6,y],[x+2.6,y],[x,y+l]],T('glace',.5));poly(c,[[x-2.6,y],[x-.2,y],[x,y+l]],T('glace',.95))}};
 /* grande épée : gouttière, tranchant de gel, garde tombante, pommeau en lanterne */
 const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T('acier',v);
   poly(c,[[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]],A(.3));poly(c,[[10,-12],[196,-9],[SW_L,0],[10,0]],A(.78));poly(c,[[10,-4],[176,-3],[186,0],[10,0]],A(.36));poly(c,[[10,0],[186,0],[176,3],[10,4]],A(.58));poly(c,[[196,-9],[SW_L,0],[186,0]],A(.96));poly(c,[[196,9],[SW_L,0],[186,0]],A(.44));B(c,PP([[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]]),[10,-12,230,24],34,A(1).replace(',1)',',.3)'),81,0,26,1.4);
@@ -96,77 +91,47 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T
   poly(c,[[-50,-5.4],[6,-5.4],[6,5.4],[-50,5.4]],T('bois',.12));for(let x=-48;x<4;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.5),2);brise(c,[[x,-5],[x+1.6,-1]],T('bois',.86),1.2)}
   plaque(c,'M2 -36Q14 -30 13 -9L13 9Q14 30 2 36L16 37Q25 24 24 9L24 -9Q25 -24 16 -37Z',[2,-37,23,74],.56,{w:3});galon(c,[[17,-34],[22,-20],[22,20],[17,34]],2.2);
   plaque(c,'M-70 0L-60 -11L-48 -5V5L-60 11Z',[-70,-11,22,22],.6,{w:2.4,r:'or'});poly(c,[[-63,-4],[-55,-4],[-55,4],[-63,4]],T('glace',.7))},{k:kB()});
-/* lambeau de cape bleue : plis lourds, ourlet déchiré, pris par le givre */
-const cape=(c,TT)=>{const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-92,X1=88,L=[-150,-176,-158,-122,-108,-128,-98,-118,-94,-126,-142,-186];c.save();c.translate(SX,GY);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,a=lp(-64,50,u),b=lp(-64,50,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5),ya=L[i],yb=L[i+1],lum=[.62,.34,.5,.2,.32,.14,.26,.4,.2,.5,.3][i];c.fillStyle=T('cape',lum);c.beginPath();c.moveTo(a,-268);c.lineTo(b,-268);c.quadraticCurveTo(lp(b,Bq,.85),-222,Bq,yb);c.lineTo((A+Bq)/2,Math.max(ya,yb)+9);c.lineTo(A,ya);c.quadraticCurveTo(lp(a,A,.85),-222,a,-268);c.fill();c.strokeStyle=T('cape',lum+.3,.8);c.lineWidth=1.3;c.beginPath();c.moveTo(lp(a,A,.4),-250);c.quadraticCurveTo(lp(a,A,.9),-218,A,ya);c.stroke();
+/* lambeau de cape bleue : plis lourds, ourlet déchiré, pris par le givre ; LES : les lés de gauche partis avec l'épaule */
+const LES=5;
+const cape=(c,TT,bl)=>{const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-92,X1=88,L=[-150,-176,-158,-122,-108,-128,-98,-118,-94,-126,-142,-186];c.save();c.translate(SX,GY);for(let i=bl>1?LES:0;i<n;i++){const u=i/n,v=(i+1)/n,a=lp(-64,50,u),b=lp(-64,50,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5),ya=L[i],yb=L[i+1],lum=[.62,.34,.5,.2,.32,.14,.26,.4,.2,.5,.3][i];c.fillStyle=T('cape',lum);c.beginPath();c.moveTo(a,-268);c.lineTo(b,-268);c.quadraticCurveTo(lp(b,Bq,.85),-222,Bq,yb);c.lineTo((A+Bq)/2,Math.max(ya,yb)+9);c.lineTo(A,ya);c.quadraticCurveTo(lp(a,A,.85),-222,a,-268);c.fill();c.strokeStyle=T('cape',lum+.3,.8);c.lineWidth=1.3;c.beginPath();c.moveTo(lp(a,A,.4),-250);c.quadraticCurveTo(lp(a,A,.9),-218,A,ya);c.stroke();
     poly(c,[[A-2.4,ya-2],[A+2.6,ya-1],[A+.4,ya+8+(i%3)*4]],T('glace',.8))}c.restore()};
-const casque=f=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c,f)},{k:kB()});
-const morceau=()=>LB.cacheLayer(70,50,c=>{c.translate(39,85);const hp=PP(HOLE);c.save();c.clip(hp);plaque(c,HELM,[-40,-78,76,87],.6,{w:7,n:5});galon(c,[[-29,-60],[-8,-77],[14,-70],[29,-52]],2.4,.56);neige(c,-26,27,-66,9,101,-1);c.restore();c.save();c.clip(HELM);brise(c,BRK,'#e8fbf6',1.8);c.restore()},{k:kB()});
+const casque=()=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c)},{k:kB()});
 /* ---------- poses : H main sur la fusée, A angle de la lame, c penché du heaume ---------- */
 const PO={rest:{H:[-20,-190],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
   over:{H:[-28,-258],A:-.62,c:.07},slam:{H:[-90,-186],A:2.73,c:-.08},lift:{H:[-26,-238],A:1.57,c:.04},stab:{H:[-20,-172],A:1.57,c:-.07},aim:{H:[-58,-206],A:2.22,c:-.05},salute:{H:[-36,-238],A:-1.57,c:.05},
+  pese:{H:[-92,-194],A:2.64,c:-.07},pese2:{H:[-94,-180],A:2.77,c:-.11},cede:{H:[-74,-206],A:2.36,c:.03},retombe:{H:[-86,-150],A:2.62,c:-.07},   /* la grande taille appuie sur le dôme, sa glace éclate, la lame retombe */
   cmd:{H:[-52,-232],A:-1.95,c:-.04},recoil:{H:[-50,-206],A:1.9,c:.14},bowed:{H:[-20,-190],A:1.57,c:.24},wake:{H:[-20,-190],A:1.57,c:-.05},wrench:{H:[-30,-262],A:1.62,c:.02}};
 /* estoc vers une vitre : la pointe finit au cœur de la vitre */
 function versVitre(p){const b=[566,196],d=Math.hypot(b[0]-p[0],b[1]-p[1]),x=p[0]+(b[0]-p[0])/d*236,y=p[1]+(b[1]-p[1])/d*236,A=Math.atan2(p[1]-y,p[0]-x);return{e:{H:[x-SX,y-GY],A,c:-.08},w:{H:[x-SX+78,y-GY-12],A:A+.06,c:-.03}}}
-/* pose à l'instant t d'une suite de clés [instant, pose, courbe (1 douce, 2 sèche), sens] ; vit : l'armure respire, le heaume cherche */
-function pose(L,t,T0,vit){let i=1;while(i<L.length-1&&L[i][0]<t)i++;const k0=L[i-1],k1=L[i]||k0,P=p=>typeof p==='string'?PO[p]:p,a=P(k0[1]),b=P(k1[1]);let u=cl((t-k0[0])/Math.max(1e-6,k1[0]-k0[0]));u=k1[2]===2?u*u:ez(u);
-  return{H:[lp(a.H[0],b.H[0],u)+Math.sin(T0*.9)*1.4*vit,lp(a.H[1],b.H[1],u)+Math.sin(T0*1.3)*2*vit],A:lerpA(a.A,b.A,u,k1[3])+Math.sin(T0*.8)*.008*vit,c:lp(a.c,b.c,u)+Math.sin(T0*.6)*.018*vit}}
-/* les clés d'une scène : chaque coup arme puis frappe pile à son impact (b.t) ; de : la pose d'où l'on part */
-function cles(sc,de){const L=[[sc.d0||0,de||'rest']],add=(t,p,cv,dir)=>{if(t>L[L.length-1][0])L.push([t,p,cv,dir])},tient=t=>{const p=L[L.length-1];if(t>p[0])L.push([t,p[1]])};
-  if(sc.k==='entree')return L;   /* l'entrée a son dessin : ENT2 */
-  if(sc.k==='rage1')add((sc.d0||0)+1.2,'salute',1);else if(sc.b[0]&&sc.b[0].t-P2S[sc.b[0].k].arme>.8)add(.8,'rest',1);
-  for(const b of sc.b){const t=b.t,k=b.k,ar=t-P2S[k].arme;if(!P2S[k].arme||k==='retour')continue;
-    if(k==='estoc'){tient(ar);add(t-.22,'thW',1);add(t,'thE',2);add(t+.25,'thE')}
-    else if(k==='ras'){tient(ar);add(t-.2,'lowB',1);add(t,'low',2);add(t+.3,'low')}
-    else if(k==='leurre'){const p=b.v!=null?versVitre(P2D.PANES[b.v].c):{w:PO.lowB,e:PO.low};tient(ar);add(t-.22,p.w,1);add(t,p.e,2);add(t+.3,p.e)}
-    else if(k==='taille'){tient(ar);add(t-.32,'over',1);add(t-.16,'over');add(t,'slam',2,-1);add(t+.35,'slam')}
-    else if(k==='onde'){const s=t-P2T.onde;tient(s-.55);add(s-.18,'lift',1);add(s,'stab',2);add(t+.25,'stab')}
-    else if(k==='ombre'){tient(ar);add(t-.55,'aim',1);add(t+.15,'aim')}
-    else if(k==='renvoi'){tient(ar);add(t-.1,'aim',1);add(t+.2,'aim')}
-    else{tient(ar);add(t,'cmd',2);add(t+.3,'salute',1)}}
-  if(sc.th!=null){tient(sc.th);add(sc.th+.07,'recoil',2);add(sc.th+.9,'recoil');add(sc.th+1.7,'rest',1)}else{tient(L[L.length-1][0]+.2);add(L[L.length-1][0]+.8,'rest',1)}
-  return L}
 /* ---------- calques, cuits à la demande ---------- */
-const REC={corps,ep:()=>epauliere(false),epl:()=>epauliere(true),entier:()=>casque(false),fendu:()=>casque(true),bout:morceau,epee,pres:()=>bras(false),loin:()=>bras(true),ombre:()=>ombre('#061430',.6),givre:()=>ombre('#86cfe0',.6),nuit:()=>LB.cacheLayer(SIL.w,SIL.h,()=>{},{k:.7,jet:true})};
-/* les pièces de sa fin : cuites quand il lui reste 2 PV, une par image, entre deux figures */
-const RECF={buste:()=>LB.cacheLayer(SB.w,SB.h,c=>{c.translate(SB.ox,SB.oy);dosP2(c);bustP2(c);givreP2(c)},{k:kB()}),gel:()=>LB.cacheLayer(SB.w,SB.h,c=>{c.translate(SB.ox,SB.oy);gelP2(c);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)},{k:kB()}),
-  jambes:()=>{const J={};for(const k in JAMBES){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);c.save();c.translate(x,y);f(c);c.restore()},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J}};
+const BU=[-114,-354,228,328],BG=[-174,-70,360,88];   /* cadres du buste et du gel, au plus juste : x, y, largeur, hauteur */
+const cadree=(b,f)=>{const i=LB.cacheLayer(b[2],b[3],c=>{c.translate(-b[0],-b[1]);f(c)},{k:kB()});i.cadre=b;return i},calque=(c,k)=>c.drawImage(Q[k],...Q[k].cadre);
+const REC={ep:()=>epauliere(false),epl:()=>epauliere(true),entier:casque,epee,pres:()=>bras(false),loin:()=>bras(true),ombre:()=>ombre('#061430',.6),givre:()=>ombre('#86cfe0',.6),buste:()=>cadree(BU,c=>{dosP2(c);bustP2(c);givreP2(c)}),gel:()=>cadree(BG,c=>{gelP2(c);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)}),
+  jambes:()=>{const J={};for(const k in JAMBES){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);c.save();c.translate(x,y);f(c);c.restore()},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J},
+  nuit:()=>LB.cacheLayer(SIL.w,SIL.h,()=>{},{k:.7,jet:true})};
 let C={};const cuits=x=>x.getContext?[x]:Object.values(x);LB.mem.set('sentinelle',{uses:['p2'],free(){for(const k in C)cuits(C[k]).forEach(LB.mem.zero);C={}}});
-const Q={},TOUT={...REC,...RECF};for(const k in TOUT)Object.defineProperty(Q,k,{get(){LB.mem.use('sentinelle');return C[k]||(C[k]=TOUT[k]())}});
-function prepare(fin){for(const k in fin?RECF:REC)if(!C[k]){void Q[k];return true}return false}
+const Q={},range=o=>{for(const k in o)Object.defineProperty(Q,k,{get(){LB.mem.use('sentinelle');return C[k]||(C[k]=o[k]())}})};range(REC);
+const jette=k=>{if(C[k]){cuits(C[k]).forEach(LB.mem.zero);delete C[k]}};   /* rend une pièce qu'on ne reverra plus */
+/* cuit la pièce suivante, une par image ; L : une liste de PL4, sinon tout ce qu'il faut pour la voir entière */
+function prepare(L){for(const k in L||REC)if(!C[k]){void Q[k];return true}return false}
 /* ---------- la dresser ---------- */
-const TOMBE=.62;   /* chute du morceau de heaume (s) */
 const membre=(c,im,w,P,a)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.drawImage(im,-14,-20,w,40);c.restore()},poing=(c,L,H,A)=>membre(c,L.fist,44,H,A);
 /* coude qui plie vers le bas, main ramenée à portée */
 function plie(S,H,a,b){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy)||1,dd=Math.max(Math.abs(a-b)+4,Math.min(a+b-1,d)),M=[S[0]+dx/d*dd,S[1]+dy/d*dd],an=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(a*a+dd*dd-b*b)/(2*a*dd)))),e=s=>[S[0]+Math.cos(an+s*q)*a,S[1]+Math.sin(an+s*q)*a],p=e(1),r=e(-1);return{E:p[1]>r[1]?p:r,M}}
 function brasA(c,L,S,H){const {E,M}=plie(S,H,UA,FA),a1=Math.atan2(S[1]-E[1],S[0]-E[0]),a2=Math.atan2(M[1]-E[1],M[0]-E[0]);membre(c,L.upper,UA+28,S,Math.atan2(E[1]-S[1],E[0]-S[0]));membre(c,L.fore,FA+30,E,a2);let b=(a1+a2)/2;if(Math.abs(a1-a2)>Math.PI)b+=Math.PI;c.save();c.translate(E[0],E[1]);c.rotate(b+Math.PI);c.drawImage(L.cou,-30,-30,60,60);c.restore();return E}
 const autour=(c,P,a,f)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.translate(-P[0],-P[1]);f();c.restore()};
-const FENTES=[[[-56,-262],[-44,-246],[-52,-232],[-34,-218],[-42,-200]],[[-44,-246],[-22,-240],[-12,-226]],[[-34,-218],[-14,-206],[-20,-190]]];
-/* st : la pose ; bl : blessures (1 heaume fendu, 2 épaulière arrachée et cuirasse fendue) ; vif : 1 au moment où le heaume se fend, puis 0 ; froid : le souffle qui coule du heaume */
-function armure(c,st,bl,vif,froid){c.save();c.translate(SX,GY);const {A,H}=st,ca=Math.cos(A),sa=Math.sin(A),Hl=[H[0]-ca*PRISE,H[1]-sa*PRISE];c.drawImage(Q.corps,-SB.ox,-SB.oy,SB.w,SB.h);
-  if(bl>1)for(const P of FENTES){LB.fx.brisure(c,P,1,4,'#020817',.4);LB.fx.brisure(c,P,1,1.4,'#e8fbf6',.4)}
-  const el=brasA(c,Q.loin,SHF,Hl);autour(c,SHF,Math.max(-.35,Math.min(.2,(Math.atan2(el[1]-SHF[1],el[0]-SHF[0])-1.57)*.3)),()=>c.drawImage(Q.epl,PB.xl,PB.y,PB.w,PB.h));
-  c.save();c.translate(COU[0],COU[1]);c.rotate(st.c);c.scale(.95,.95);c.drawImage(bl?Q.fendu:Q.entier,-HM.ox,-HM.oy,HM.w,HM.h);if(vif>0){c.save();c.clip(HELM);brise(c,BRK,'rgba(255,248,226,'+vif+')',1+4*vif);c.restore()}c.restore();
-  if(bl>1){mailles(c,P2('M-90 -246Q-92 -268 -70 -272Q-48 -268 -50 -240Q-60 -226 -78 -230Z'),[-92,-274,46,50],.34);brise(c,[[-90,-248],[-82,-262],[-70,-258],[-60,-268],[-50,-256]],T('acier',.9),1.8)}   /* l'épaule nue : la maille, le bord arraché */
-  const ep=brasA(c,Q.pres,SHN,H);let ua=Math.atan2(ep[1]-SHN[1],ep[0]-SHN[0]);if(ua<0)ua+=TAU;if(bl<2)autour(c,SHN,Math.max(-.15,Math.min(.45,(ua-1.75)*.35)),()=>c.drawImage(Q.ep,PB.x,PB.y,PB.w,PB.h));
-  /* l'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
-  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,A);poing(c,Q.pres,H,A);
-  if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L)neige(c,H[0]+ca*k-18,H[0]+ca*k+18,3,9,7,-1)}
-  if(froid)for(let k=0;k<4;k++){const u=(gt*.28*(bl?1.6:1)+k/4)%1,g=c.globalAlpha;c.globalAlpha=g*.5*Math.sin(u*Math.PI);LB.fx.virgule(c,COU[0]-32-u*26,COU[1]-18+u*u*76,8+u*16,6+u*10,2+k,4.9+k,4,k%2?'#dff6f4':'#86cfe0');c.globalAlpha=g}
-  c.restore()}
-/* le morceau de heaume : il saute, tombe et reste au sol */
-function bout(c,u){const v=Math.min(u,TOMBE),pose=u>=TOMBE;c.save();c.translate(SX+COU[0]-4-110*v,GY+Math.min(COU[1]-57-60*v+900*v*v,-6));c.rotate(pose?2.6:v*9);if(pose)c.scale(1,.7);c.drawImage(Q.bout,-35,-25,70,50);c.restore()}
 /* ---------- une pièce du harnois qui part et retombe
    [dessin (pivot en 0, 0), départ x, y, vitesse x, y, sol, angle de départ, angle posé, retard] ---------- */
 const vide=(c,x,y,rx,a0,a1)=>{c.fillStyle='#020817';c.beginPath();c.ellipse(x,y,rx,7,0,0,TAU);c.fill();c.strokeStyle=T('acier',.9,.7);c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,rx,7,0,a0,a1);c.stroke()};
-const haut=L=>c=>membre(c,Q[L].upper,UA+28,[-UA/2,0],0),bas=L=>c=>{membre(c,Q[L].fore,FA+30,[-FA/2,0],0);poing(c,Q[L],[FA/2+4,0],0)},paul=(c,k,x)=>c.drawImage(Q[k],(k==='ep'?PB.x:PB.xl)-x,PB.y+252,PB.w,PB.h);
-const ARRACHE=[c=>paul(c,'ep',-70),-70,-252,250,-250,-15,0,1.2,0];   /* l'épaulière de la rage 2 : elle vole derrière l'armure, vers la porte */
+const haut=L=>c=>membre(c,(L==='pres'?PL4.proche(2):Q[L]).upper,UA+28,[-UA/2,0],0),bas=L=>c=>{membre(c,Q[L].fore,FA+30,[-FA/2,0],0);poing(c,Q[L],[FA/2+4,0],0)},paul=(c,k,x)=>c.drawImage(Q[k],(k==='ep'?PB.x:PB.xl)-x,PB.y+252,PB.w,PB.h);
+const ARRACHE=[c=>paul(c,'ep',-70),-70,-252,250,-250,-15,0,1.2,0];   /* l'épaulière de la seconde blessure : elle vole derrière l'armure, vers la porte */
 function piece(c,p,u){const G=1500,d=Math.max(0,u-p[8]),tl=(-p[4]+Math.sqrt(p[4]*p[4]+2*G*Math.max(1,p[5]-p[2])))/G,v=Math.min(d,tl),q=v/tl,r=d-tl,bo=r>0?-14*Math.abs(Math.sin(r*11))*Math.exp(-r*7):0;   /* posée : un petit rebond qui s'amortit */
   c.save();c.translate(SX+p[1]+p[3]*v+(r>0?p[3]*.12*(1-Math.exp(-r*5)):0),GY+p[2]+p[4]*v+.5*G*v*v+bo);c.rotate(lp(p[6],p[7],q*q*(3-2*q)));p[0](c);c.restore()}
 const arrachee=(c,u)=>piece(c,ARRACHE,u);
 /* ---------- silhouettes : l'ombre qui se détache et rampe (encre, liseré de givre), l'armure fondue dans la nuit ---------- */
 const SIL={w:700,h:520,ox:350,oy:500};
-function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,0,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}
-const ombre=(col,k)=>LB.cacheLayer(SIL.w,SIL.h,x=>peint(x,PO.rest,0,col),{k,jet:true});
+function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}
+const ombre=(col,k)=>LB.cacheLayer(SIL.w,SIL.h,x=>peint(x,REPOS,0,col),{k,jet:true});
 function nocturne(c,st,bl,a){const e=Q.nuit,x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.width,e.height);x.setTransform(e.width/SIL.w,0,0,e.width/SIL.w,0,0);peint(x,st,bl,'#050e26');const g=c.globalAlpha;c.globalAlpha=g*a;c.drawImage(e,SX-SIL.ox,GY-SIL.oy,SIL.w,SIL.h);c.globalAlpha=g}
 /* l'ombre rampe, tête vers le Veilleur, pieds en fx ; passé xc (le pied du vortex) elle est happée : son bord se déchire en pointe */
 function rampe(c,fx,al,xc){if(al<=0)return;const kx=.6,ky=.2,fy=GY+4,g=c.globalAlpha;c.save();if(xc!=null){const P=[[xc-4,fy]];for(let i=1;i<=6;i++)P.push([xc+i*26-(i%2?7:0),fy-3-i*i*1.7-(i%2?3:0)]);P.push([xc+1200,GY-90],[xc+1200,GY+110]);for(let i=6;i>0;i--)P.push([xc+i*26-(i%2?0:8),fy+3+i*i*1.7+(i%2?0:3)]);c.clip(PP(P))}

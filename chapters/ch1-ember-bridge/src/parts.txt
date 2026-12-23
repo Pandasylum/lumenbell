@@ -17,6 +17,8 @@ js/24-hero-draw.js
 js/26-boss-body.js
 js/27-boss-fx.js
 js/27-fins-kit.js
+js/27-gestes.js
+js/27-sorts.js
 js/28-p1-render.js
 js/29-p1-fin.js
 js/30-p2-logic.js
@@ -31,6 +33,7 @@ js/47-p3-contres.js
 js/48-p3-render.js
 js/49-p3-end.js
 js/49-p3-fin.js
+js/49-entrees.js
 js/60-menu.js
 js/61-menu-scene.js
 js/64-music.js

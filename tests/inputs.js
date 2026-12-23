@@ -44,7 +44,7 @@ async function pause(pg,tag,step){
   await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await step(.3);
   check(await pg.evaluate(()=>document.getElementById('menu').hidden&&window.__t.getG().mode==='intro'),'ch1: Entree au menu ne lance pas Normal');
   // scene finie : la carte ; Espace = Commencer
-  await pg.evaluate(()=>{for(let i=0;i<360;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>!document.getElementById('ov').hidden),'ch1: pas de carte apres la scene d\'entree');
+  await pg.evaluate(()=>{for(let i=0;i<540;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>!document.getElementById('ov').hidden),'ch1: pas de carte apres la scene d\'entree');
   await pg.keyboard.press(' ');await step(.2);check(await pg.evaluate(()=>document.getElementById('ov').hidden&&!window.__t.getPaused()),'ch1: Espace sur la carte ne lance pas la phase');
   await pg.evaluate(()=>{window.__t.getG().php=99});await pg.evaluate(SPY);   // PV hors d'atteinte : le test ne doit pas finir en defaite
   check(await pg.evaluate(()=>window.__t.getG().mode)==='play','ch1: phase I pas en jeu');

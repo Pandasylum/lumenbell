@@ -5,7 +5,8 @@ const{TAU,PI,cl,lp,es,rnd,H1,lueur,tentacule,pousse,courbe,tampon}=NV;
 const P={};const PN={encre:'#0a1e30',nuit:'#13213a',ombre:'#1a3b52',base:'#256a70',clair:'#3f9d8f',vif:'#86dcc2',lis:'#dcfff2',tache:'#1a565c',tacheC:'#5fbfa9',doubl:'#5d3a54',doublC:'#94606e',doublV:'#d3a99e',levre:'#6a3e58',levreC:'#9c6673',levreV:'#dfb9a8',levreO:'#4a2140',gorge:'#260f26',gorgeN:'#0a050f',os:'#f1e6c6',osO:'#b59f7e',osB:'#2a1a1e',CY:'111,240,230'},PF={...PN,nuit:'#3d6f86',ombre:'#5fa9a8',base:'#8fdccd',clair:'#c9f6e6',vif:'#fffdec',tache:'#6fc0b4',levre:'#c98a92',levreC:'#eab8a8',levreO:'#8d5468'};Object.assign(P,PN);let pale=false;const teinte=()=>{const f=NV.flash2>.25;if(f!==pale){pale=f;Object.assign(P,f?PF:PN)}};
 /* déformation commune : (x, y) en rayons -> px ; q = {r, t, pli, w (écart de nage)} */
 const nage=t=>Math.sin(t*TAU/2.4);
-function D(q,x,y){const b=y+.95,s=nage(q.t-.16*b),w=1+.05*s*(.35+.65*b)+.012*Math.sin(q.t*1.7+y*5),h=1-.028*nage(q.t-.05);const X=x*w*lp(1,.52,q.pli)+.045*Math.sin(q.t*1.25-b*1.5)*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}
+function D(q,x,y){const b=y+.95,s=nage(q.t-.16*b),w=1+.05*s*(.35+.65*b)+.012*Math.sin(q.t*1.7+y*5),h=1-.028*nage(q.t-.05);const X=x*w*lp(1,.52,q.pli)+.045*Math.sin(q.t*1.25-b*1.5)*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];if(q.def){const p=q.def(X,Y);return[p[0]*q.r,p[1]*q.r]}return[X*q.r,Y*q.r]}
+NV.projD=D;
 const M2=(c,q,x,y)=>{const p=D(q,x,y);c.moveTo(p[0],p[1])},L2=(c,q,x,y)=>{const p=D(q,x,y);c.lineTo(p[0],p[1])},C2=(c,q,a,b,d,e,f,g)=>{const A=D(q,a,b),B=D(q,d,e),E=D(q,f,g);c.bezierCurveTo(A[0],A[1],B[0],B[1],E[0],E[1])};
 /* le dôme : crâne bosselé, plus haut à l'arrière */
 const ND=30,DO=[];for(let i=0;i<=ND;i++){const th=PI+i/ND*PI,k=1+.045*Math.sin(th*6+.4)+.02*Math.sin(th*11+1.3);DO.push([Math.cos(th)*1.28*k,.14+Math.sin(th)*1.36*k])}
@@ -65,19 +66,19 @@ function gueule(c,r,o,clos,lum,t=0,jour=0){const gy=-.34*r,k=(.3+.7*o)*(1-.96*cl
 /* états du visage : clignement lent, yeux plissés au coup reçu, grands ouverts pendant un sort */
 const regard=(t,i)=>{const u=(t+i*.07)%4.4;let o=.86;if(u<.2)o*=Math.abs(u/.1-1);const h=gt-S.bossFlash;if(S.phase===3&&h>=0&&h<.8)o*=lp(.12,1,es((h-.25)/.5));if(S.threats&&S.threats.length&&S.form===2)o*=1.12;return Math.min(1.05,o)};
 /* bras : racine sous la jupe, élan vers le dehors, pointe enroulée ; le mouvement voyage de la racine à la pointe */
-function bras(c,q,u,L,w,ph,o,crocs,rec=1){const sg=Math.sign(u)||1,p0=D(q,u,.2),n=26,a=PI/2-sg*(.15+.75*Math.abs(u)),en=nage(q.t-.35)*.35;
+function bras(c,q,u,L,w,ph,o,crocs,rec=1){const sg=Math.sign(u)||1,p0=D(q,u,.2),n=26,a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=nage(q.t-.35)*.35;
   const p=pousse(p0[0],p0[1],a,L*q.r,n,x=>sg*(1.1*Math.sin(x*2.6)+en)*rec-(x>.5?sg*(x-.5)*(33+5*Math.sin(q.t*.8+ph)):0)+(.35+1.5*x)*Math.sin(q.t*1.45-x*4.4+ph));
   tentacule(c,p,n,w*q.r,Math.max(.8,w*q.r*.035),{v:sg>0?1:-1,crocs,pw:.9,racine:.25})}
 function filament(c,q,u,L,ph){const p0=D(q,u,.18),n=20,p=pousse(p0[0],p0[1],PI/2-u*.4,L*q.r,n,x=>1.6*Math.sin(q.t*1.2-x*5+ph)*(.3+x));tentacule(c,p,n,q.r*.055,.4,{sansVent:1,enc:.7})}
-function corps(c,x,y,r,t,a,o,Q){teinte();const q={r,t,pli:Q.pli||0,lum:Q.lum??1},clos=Q.clos||0,grand=r>=44,E=Math.max(.7,Math.min(1.4,r*.014));
+function corps(c,x,y,r,t,a,o,Q){teinte();const q={def:Q.def,r,t,pli:Q.pli||0,lum:Q.lum??1},clos=Q.clos||0,grand=r>=44,E=Math.max(.7,Math.min(1.4,r*.014));
   c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(Q.rot||0);
-  if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
+  if(Q.bras)Q.bras(c,0);else if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
   if(q.pli)dessous(c,q);   /* déployée, la jupe et les bras le cachent entièrement */
   /* les bras de devant sortent du dessous, la jupe couvre leur racine */
-  if(grand)for(const[u,L,w,ph]of[[-.68,1.75,.2,.7],[.7,1.7,.2,3.1],[-.26,2.05,.21,2.0],[.3,1.95,.21,5.0]])bras(c,q,u,L*(.55+.45*o),w,ph,o,0,.55);else for(const[u,ph]of[[-.6,.7],[-.2,2],[.25,3.1],[.65,5]])bras(c,q,u,1.0,.2,ph,o,0,.5);
+  if(Q.bras)Q.bras(c,1);else if(grand)for(const[u,L,w,ph]of[[-.68,1.75,.2,.7],[.7,1.7,.2,3.1],[-.26,2.05,.21,2.0],[.3,1.95,.21,5.0]])bras(c,q,u,L*(.55+.45*o),w,ph,o,0,.55);else for(const[u,ph]of[[-.6,.7],[-.2,2],[.25,3.1],[.65,5]])bras(c,q,u,1.0,.2,ph,o,0,.5);
   /* le manteau */
   
-  NV.cale('manteau',c,...(q.pli?[-1.62*r,-1.95*r,3.24*r,2.6*r]:[-1.5*r,-1.5*r,3*r,1.96*r]),c=>{const f=()=>{c.beginPath();dome(c,q);C2(c,q,.8,.3,-.8,.3,-1.28,.14);c.closePath()};
+  NV.cale('manteau',c,...(q.def?[-2.5*r,-2.3*r,5*r,3.1*r]:NV.G2&&grand?[-1.85*r,-1.95*r,3.7*r,2.6*r]:q.pli?[-1.62*r,-1.95*r,3.24*r,2.6*r]:[-1.5*r,-1.5*r,3*r,1.96*r]),c=>{const f=()=>{c.beginPath();dome(c,q);C2(c,q,.8,.3,-.8,.3,-1.28,.14);c.closePath()};
   c.lineJoin='round';f();c.fillStyle=P.ombre;c.fill();c.globalCompositeOperation='source-atop';
   c.fillStyle=P.nuit;c.beginPath();M2(c,q,1.0,-1.3);C2(c,q,1.25,-.8,1.18,-.2,.7,.35);L2(c,q,1.7,.4);L2(c,q,1.7,-1.3);c.closePath();c.fill();
   /* la chair fond de la lune vers la nuit, sans marche */if(grand){const g=c.createLinearGradient(-1.1*r,-1.1*r,1.05*r,.25*r);g.addColorStop(0,P.clair);g.addColorStop(.42,P.base);g.addColorStop(.72,P.base);g.addColorStop(1,P.ombre);c.fillStyle=g}else c.fillStyle=P.base;c.beginPath();dome(c,q,.93,-.17,-.02);L2(c,q,.75,.3);L2(c,q,-1.6,.3);c.closePath();c.fill();
@@ -91,16 +92,16 @@ function corps(c,x,y,r,t,a,o,Q){teinte();const q={r,t,pli:Q.pli||0,lum:Q.lum??1}
   /* ombre de la gueule et bourrelet du bord */
   c.fillStyle='rgba(12,20,44,.42)';c.beginPath();{const p=D(q,.09,-.28);c.ellipse(p[0],p[1],r*.62*lp(1,.6,q.pli),r*.52,0,0,TAU)}c.fill();c.globalCompositeOperation='destination-over';f();c.strokeStyle=P.encre;c.lineWidth=E*2;c.stroke()});c.lineCap='round';
   c.strokeStyle=P.lis;c.lineWidth=Math.max(1,r*.02);c.beginPath();for(let i=2;i<=15;i++){const p=D(q,DO[i][0]*.982,DO[i][1]*.982);i===2?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1])}c.stroke();
-  if(grand&&COR&&COR.r===r){const J=jupeCalque(c,COR),z=J.z;c.drawImage(J,-J.ox/z,-J.oy/z,J.width/z,J.height/z)}else jupeFace(c,q);
+  if(grand&&!q.def&&COR&&COR.r===r){const J=jupeCalque(c,COR),z=J.z;c.drawImage(J,-J.ox/z,-J.oy/z,J.width/z,J.height/z)}else jupeFace(c,q);
   /* le visage */
-  const vx=-.72+.18*Math.sin(t*.7),vy=.5;for(const[i,u,v,s,an]of[[0,-.9,-.46,.155,-.5],[1,.8,-.48,.165,.5],[2,-.5,-.94,.105,-.32],[3,.42,-.95,.11,.3]]){const p=D(q,u,v);if(grand)lueur(c,p[0],p[1],s*r*2.2,P.CY,.28*q.lum);oeil(c,p[0],p[1],s*r,an,regard(t,i),u>0?vx*.8:vx,vy,u)}
-  c.save();c.scale(lp(1,.62,q.pli),lp(1,1.2,q.pli));c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}
+  const vx=Q.vise?Q.vise[0]+.06*Math.sin(t*2.1):-.72+.18*Math.sin(t*.7),vy=Q.vise?Q.vise[1]:.5;for(const[i,u,v,s,an]of[[0,-.9,-.46,.155,-.5],[1,.8,-.48,.165,.5],[2,-.5,-.94,.105,-.32],[3,.42,-.95,.11,.3]]){const p=D(q,u,v);if(grand)lueur(c,p[0],p[1],s*r*2.2,P.CY,.28*q.lum);if(Q.yeux){c.save();c.translate(p[0],p[1]);c.scale(1,Q.ys);c.translate(-p[0],-p[1]);oeil(c,p[0],p[1],s*r,an,Q.yeux[i],u>0?vx*.8:vx,vy,u);c.restore()}else oeil(c,p[0],p[1],s*r,an,regard(t,i),u>0?vx*.8:vx,vy,u)}
+  if(Q.sur)Q.sur(c,q);c.save();if(Q.face)c.transform(...Q.face);else c.scale(lp(1,.62,q.pli),lp(1,1.2,q.pli));c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);if(NV.G2&&grand){const g=NV.G2;c.transform(1-.4*g.et,0,-g.pen,1+g.et,g.pen*.10*r,0)}gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}
 let COR=null;NV.jupe=c=>{if(COR&&!COR.Q.clos)recouvre(c,COR.x,COR.r)};
 NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{if(a<=0||r<2)return;SF.M=r>=60?{x,y,r}:null;COR=r>=60?{t,Q,x,y,r}:COR;corps(c,x,y,r,t,a,o,Q)};
 NV.gouffre=(c,t,r,a,M,jour)=>{const R=r*1.45;c.save();c.globalAlpha*=cl(a);c.translate(M[0],M[1]+.34*R);gueule(c,R,cl(a),0,1,t,jour);c.restore()};
 /* bras d'attaque ou de liaison donné par quatre points : la racine sort de dessous la jupe, qui la recouvre */
 NV.tent=(c,p,w,al=1,crocs=0,fin=.12,tour=false,curl=0)=>{if(al<=0||w<=.5)return;const M=SF.M;let col=null;
-  if(M&&COR){const dx=p[0][0]-M.x,dy=p[0][1]-M.y;if(Math.abs(dx)<1.4*M.r&&dy>-1.3*M.r&&dy<.5*M.r){const sg=(Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1,nx=M.x+sg*Math.min(1.02*M.r,Math.abs(dx)*.4+.55*M.r),ny=M.y+.2*M.r,ox=nx-p[0][0],oy=ny-p[0][1];p=[[nx,ny],[p[1][0]+ox*.6,p[1][1]+oy*.6+.25*M.r],[p[2][0]+ox*.2,p[2][1]+oy*.2],p[3]];col=nx}}
+  if(M&&COR){const dx=p[0][0]-M.x,dy=p[0][1]-M.y;if(Math.abs(dx)<1.4*M.r&&dy>-1.3*M.r&&dy<.5*M.r){const sg=p.cote??((Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1),nx=M.x+sg*Math.min(1.02*M.r,Math.abs(dx)*.4+.55*M.r),ny=M.y+.2*M.r,ox=nx-p[0][0],oy=ny-p[0][1];p=[[nx,ny],[p[1][0]+ox*.6,p[1][1]+oy*.6+.25*M.r],[p[2][0]+ox*.2,p[2][1]+oy*.2],p[3]];col=nx}}
   const L=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])+Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1])+Math.hypot(p[3][0]-p[2][0],p[3][1]-p[2][1]),mince=w<9,/* les bras minces de l'entrée, jusqu'à seize à la fois : moins de points, sans ventouses */n=Math.max(8,mince?Math.min(18,Math.round(L/18)):Math.min(36,Math.round(L/9))),q=courbe(p,n,Math.min(9,L*.035),8,rt*5);
   tentacule(c,q,n,w*1.05,Math.max(1,w*fin*(fin<.2?.45:1)),{al,crocs,sansVent:mince,v:p[3][0]<p[0][0]?-1:1,pw:1.15,racine:col!=null?.25:0});
   if(col!=null)recouvre(c,col,w)};
@@ -116,12 +117,10 @@ NV.lien=(c,n,q,med,tentA,ph,t)=>{if(!q||tentA<=0||(n==='tete'&&q.z===-2)||(ph===
   const a0=side<0?0:PI,ew=W*.62,serre=1+.07*Math.sin(t*1.9+h),d=side<0?1:-1;
   const bande=(from,to,o0,o1,w0,w1,n_=12)=>{const p=tampon();for(let i=0;i<n_;i++){const u=i/(n_-1),e=E(lp(from,to,u),lp(o0,o1,u));p[i*2]=e[0];p[i*2+1]=e[1]}tentacule(c,p,n_,w0*serre,w1*serre,{al,sansVent:1})};
   if(ph===0){const S0=E(a0,0),wob=Math.sin(t*1.3+h)*12*s,m=[(R[0]+S0[0])/2+side*34*s,Math.max(R[1],S0[1])+(dy>0?20:4)*s+wob];
-    const p=courbe([R,[R[0]+side*46*s,R[1]+66*s+wob*.5],m,S0],30,7*s,7,t*2.2+h);tentacule(c,p,30,W,ew,{al,v:side,racine:.3});if(COR&&!NV.sansJupe)recouvre(c,R[0],W);
+    const p=courbe([R,[R[0]+side*46*s,R[1]+66*s+wob*.5],m,S0],30,7*s,7,t*2.2+h);if(NV.lienP)NV.lienP[n]=[Float32Array.from(p.subarray(0,60)),W,ew,side];tentacule(c,p,30,W,ew,{al,v:side,racine:.3});if(COR&&!NV.sansJupe)recouvre(c,R[0],W);
     if(!PETIT.has(n)&&!LEGER.has(n))bande(a0,a0-d*PI,0,ew*.5,ew,ew)}
   else{if(!LEGER.has(n))bande(a0+d*.12,a0+d*(PI+.12),0,ew*.6,ew,ew*.92);bande(a0+d*.12,a0+d*(PI*.86),ew*1.0,ew*1.5,ew*.88,ew*.74);const P0=E(a0+d*PI*.86,ew*1.5),P1=E(a0+d*PI*.8,ew*1.45),an=Math.atan2(P0[1]-P1[1],P0[0]-P1[0]);
     const tip=pousse(P0[0],P0[1],an,46*s*(big?1:.6),14,u=>d*(1.4+5.5*u*u)+.9*Math.sin(t*2-u*4+h));tentacule(c,tip,14,ew*.74,1.4,{al,v:-d})}};
 NV.gueule=gueule;
 /* coup reçu, forme II : le manteau se contracte et la gueule se serre ; chaque pièce tenue tire sur son bras, à son tour. Le socle ne bouge pas */
-NV.coup2=(med,pose,ko,fixe)=>{const cu=gt-S.bossFlash;if(ko)med.clos=Math.max(med.clos||0,ko*.7);if(cu<0||cu>1.6)return;const e=Math.exp(-cu*3.4);med.r*=1-.10*Math.sin(Math.min(1,cu*5)*PI)*1+.035*Math.sin(cu*13)*e;med.y+=9*Math.sin(cu*11)*e;
-  let i=0;for(const n in pose){if(fixe(n))continue;const h=hash(n),d=.03+.13*h,u=cu-d;i++;if(u<=0)continue;const k=Math.exp(-u*3.1),q=pose[n],dx=q.x-med.x,dy=q.y-med.y,l=Math.hypot(dx,dy)||1,p=Math.sin(u*(12+5*h))*k;q.x+=dx/l*13*p;q.y+=dy/l*9*p+5*Math.sin(u*9+h*6)*k;q.r=(q.r||0)+(i%2?1:-1)*(.12+.14*h)*Math.sin(u*(10+4*h))*k}};
 })();

@@ -1,6 +1,4 @@
 /* ================= PHASE II : la Fonderie ================= */
-/* entrée : instant du nom (les ailes), début du combat, cadrage (voir COL_V.entree) */
-const Q2_IN={nom:1.35,fin:3.9,cam:[[0,1.3,700,0,30],[1.3,1.3,700,0,30],[2,1.12,560,250],[3.3,1.12,560,250],[3.9,1,480,270]]};
 let Q=null;
 const QH=[250,300],QB=[705,285];
 /* Phase II : drop = hauteur du bloc au-dessus du rebord (px : rebord QFLOOR, chute de la défaite) ; fall = étourdissement d'un débris (s) ; wide = marge d'esquive en plus en Difficile contre chute et rocher (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.dodge.
@@ -23,7 +21,7 @@ function qNew(){LB.feats.phase(1,2,featRun());
     enraged:false,rn:0,rend:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
     streaks:Array.from({length:40},()=>({x:rand(0,W),y:rand(0,H),v:rand(500,1000),l:rand(16,56)})),
     debris:Array.from({length:7},()=>({x:rand(60,W-60),y:rand(0,H),v:rand(180,420),r:rand(8,24),a:rand(0,6),w:rand(-3,3)})),
-    shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,wo:0,bx:QB[0],by:QB[1],hx:QH[0],hy:QH[1],sideT:-9,ended:false,wing:false,fn:0};
+    shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,wo:0,bx:QB[0],by:QB[1],hx:QH[0],hy:QH[1],sideT:-9,ended:false};
 }
 function setPhaseUI(n){
   try{$('retryBtn').disabled=false}catch(e){}
@@ -118,7 +116,7 @@ function qResolve(h){
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
-    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1],null);
+    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1]);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
     sDodge();
   }else{
@@ -204,10 +202,6 @@ function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}
 function qLayout(){
   const t=Q.t;
   let bx=QB[0],by=QB[1],hx=QH[0],hy=QH[1];
-  if(Q.mode==='intro'){
-    const eb=1-eo(clamp01(t/2.0)),eh=1-eo(clamp01((t-.2)/1.9));
-    bx+=90*eb;by-=560*eb;hx-=60*eh;hy-=620*eh;
-  }
   by+=Math.sin(Q.time*2)*7; /* le Colosse vole ; le Veilleur se tient sur son bloc */
   bx+=Q.recoil*20;
   Q.bx=bx;Q.by=by;Q.hx=hx;Q.hy=hy;
@@ -238,15 +232,7 @@ function qStep(dt){
   qLayout();
   if(Q.hitstop>0){Q.hitstop-=dt;hud();return}
   const p=Q.pl;LB.hero.step(p,dt,{gesture:'dodge'});
-  if(Q.mode==='intro'){
-    Q.speed=320+580*(1-clamp01(Q.t/2.6));
-    Q.wo=es(clamp01((Q.t-1.0)/1.0));
-    /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
-    const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
-    if(!Q.wing&&Q.t>=Q2_IN.nom){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
-    if(Q.t>=Q2_IN.fin)finEntree2();
-    hud();return;
-  }
+  if(Q.mode==='intro'){finPas(E2_SON,Q.t-dt,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
   Q.speed=320;
   if(Q.mode==='play')qBoss(dt);
   if(Q.mode==='lake'){

@@ -22,7 +22,7 @@ function resolveStrike(){
   }
   b.dbl=false;b.sk=0;
   if(warded){
-    if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK,[PX+16,DECK-80]); /* une attaque bloquée renvoie à ready, comme partout (décision du 28 octobre) */
+    if(stoppedPf(p,undefined,G))pfFx(BAR[0],BAR[1],DECK); /* une attaque bloquée renvoie à ready, comme partout (décision du 28 octobre) */
     b.s='rebound';b.t=0;
     G.blocks++;G.hitstop=.08;G.flash=.35;G.shake=Math.max(G.shake,reduce?0:5);
     ring(BAR[0],BAR[1]);
@@ -37,7 +37,7 @@ function resolveStrike(){
 function headHit(){
   const b=G.boss;
   G.bhp=Math.max(0,G.bhp-pfDmg(DMG_BLOCK,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:13;G.hitstop=.11;G.flash=.4;sRock();
-  burst(colFace()[0]+(G.ix||0),colFace()[1],22,['#ffffff','#ffc15a','#ff7a2b']);
+  burst(colFace()[0],colFace()[1],22,['#ffffff','#ffc15a','#ff7a2b']);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
   else{b.s='stagger';b.t=0;b.stagT=0}
 }
@@ -77,7 +77,7 @@ function blockSuccess(x,y){
   ring(x,y);burst(x,y,26,['#bfeaff','#6fd3ff','#ffffff']);
   
   sBlock();
-  if(stoppedPf(p,undefined,G))pfFx(x,y,DECK,[PX+16,DECK-80]);
+  if(stoppedPf(p,undefined,G))pfFx(x,y,DECK);
 }
 function resolveSword(n){
   const b=G.boss,p=G.pl,pt=n===2?VHIT:BAR;

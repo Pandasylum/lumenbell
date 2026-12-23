@@ -133,3 +133,11 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - 23 déc. 2026 : l'Ancien de Rouille animé (gestes, contres, défaite de 10,6 s), bras montés dans les cloches, torse d'une seule pièce, cou et collier (docs/decisions/2026-12-23-ancien-animations.md).
 
 - 23 déc. 2026 : la Voix Creuse animée (gestes, contres, ronde, entrée de 8,9 s, défaite de 12,7 s) ; `P.cib` mène ses poignets, `VUE` porte la caméra de ses scènes jusqu'au reflet du sol (docs/decisions/2026-12-23-voix-animations.md).
+
+- 23 déc. 2026 : le Phare animé (gestes, rages, dix contres, entrée de 13,8 s) ; `PHG` mène la tour et ses bras, `PHC` les contres, `PHE` l'entrée ; les maillons de la ceinture sont cuits, la chaîne redessinée en direct coûtait 15 à 22 ms (docs/decisions/2026-12-23-phare-animations.md).
+
+- 23 déc. 2026 : passage du Phare à la Sans-Fond animé (`86-cine-fond-naissance.js`, `DA4().NAI`) ; il porte sa caméra, le Veilleur et ses secousses, l'ancienne `naissance` est retirée (docs/decisions/2026-12-23-passage-sans-fond.md).
+
+- 23 déc. 2026 : combat de la Sans-Fond animé ; `FDG` mène le corps et les bras (posture `NV.G2` lue par la déformation de la méduse), `FDP` les cloches-pièges, `FDC` les contres. Durées des tenirs par difficulté dans `BEACON_FX` (`shard.blast`, `gulf.hold`, `dazzle.giant.hold`) et `SP.storm.trapTb`. Anciennes ripostes communes de la phase III retirées (docs/decisions/2026-12-23-sans-fond-combat.md).
+- 23 déc. 2026 : mort de la Sans-Fond animée (`86-cine-fond-mort.js`, `DA4().MORT`), 13,8 s, instants dans `MZ`. Les bras sont simulés deux pas par image et gardés : pas de calcul d'un bloc au départ. Une pose imposée au Veilleur par une scène : `S.heroW`. L'anse de la grande cloche a sa couronne dans la pièce même (`couronne`, `48-p3-tour-pieces.js`).
+- 23 déc. 2026 : intro et outro animées. `CDA` porte les outils communs (`ez`, `pic`, `alea`, `piste`, `envol`) ; les plans donnent leurs couleurs et formes par `CDA.KI` et `CDA.KO`. `CERF3` (`81-cerf-ouvre`, `81-cerf-ferme`) enferme `44-p3-boss.js` et `45-p3-corps.js` du C3 : toute table du C3 que ces fichiers liraient en plus est à ajouter dans `81-cerf-ouvre.js`.
