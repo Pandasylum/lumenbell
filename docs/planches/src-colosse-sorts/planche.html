@@ -44,7 +44,7 @@ marteau:{ph:1,n:"Le marteau et l'orbe",d:4.7,go:"G.boss.t=0;G.boss.s='sw1w';G.sw
  ["Elle touche",3.5,4.7,"Le choc le plie, il recule d'un pas."]],
  a:"Jeu actuel : les bras passent à travers sa tête, un grand éventail orange plat suit le marteau."},
 bague:{ph:1,n:"Le contre de la rage",d:7.2,go:"G.bhp=5;startFury(5)",i:[1.77,2.77,3.77,4.77],h:[5.9],b:[
- ["La rage",0,4.75,"Les jets de feu sont déjà au niveau, je n'y touche pas."],
+ ["La rage",0,4.75,"Chaque jet sort d'un endroit précis : le poing gauche, la gueule, le poing droit, puis la poitrine qu'il s'ouvre des deux mains."],
  ["Il frappe le pont",4.77,5.38,"Le Veilleur plante son bâton au même instant."],
  ["La lumière court",5.4,5.88,"Elle s'enfonce dans la pierre, ouvre une fissure et la crève en lames de plus en plus hautes jusqu'au Colosse."],
  ["Elle jaillit sous lui",5.9,6.4,"Une colonne le traverse. Ses flammes de rage s'enroulent autour d'elle et partent dans le ciel."],
@@ -86,7 +86,7 @@ let g='marteau',sim=-1,qui='';const vraiH=performance.now.bind(performance),vrai
 const alea=()=>(gr=gr*16807%2147483647)/2147483647;
 /* le même hasard et la même horloge des deux côtés : seule la pose diffère */
 const joue=(k,t,dessine=true)=>{const o=GE[g],ph=o.ph;Math.random=alea;performance.now=()=>1e6+sim*1000;const pas=E(PAS[ph]),rd=E(VUE[ph]);
- if(qui!==k+g||sim<0||t<sim-1e-6){gr=7;sim=-20/60;E(DEB[ph]+";PFX.length=0;SRT.regle("+(k==='b')+");GST.regle("+(k==='b'&&g==='marteau')+",'marteau')");for(let i=0;i<20;i++){pas();sim+=1/60;if(i>8)rd()}sim=0;E(o.go);qui=k+g}
+ if(qui!==k+g||sim<0||t<sim-1e-6){gr=7;sim=-20/60;E(DEB[ph]+";PFX.length=0;SRT.regle("+(k==='b')+");GST.regle("+(k==='b'&&(g==='marteau'||g==='bague'))+",'"+(g==='bague'?'rage':'marteau')+"')");for(let i=0;i<20;i++){pas();sim+=1/60;if(i>8)rd()}sim=0;E(o.go);qui=k+g}
  const n=Math.round((t-sim)*60);for(let i=0;i<n;i++){pas();sim+=1/60;if(n>3&&i>n-16&&i<n-1)rd()}if(dessine)rd();performance.now=vraiH;Math.random=vraiR};
 let v='b',t=0,run=true,lent=1,der=0;const D=()=>GE[g].d,fs=n=>n.toFixed(2).replace('.',',')+' s';
 const C={a:$('fa').firstChild,b:$('fb').firstChild},X={a:C.a.getContext('2d'),b:C.b.getContext('2d')};for(const k in C){C[k].width=cv.width;C[k].height=cv.height}
