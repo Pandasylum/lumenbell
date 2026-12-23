@@ -32,11 +32,14 @@ Object.assign(ULT,{
   danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
   dernier:{get name(){return _('Final blaze','Embrasement final')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
 });
-/* Final (cinématique validée le 28/11, maquette docs/decisions/da/ch1-fin.js) : tous les instants, en secondes depuis le début du final ; la scène, le plan large et le plan final sont dessinés par 49-p3-end.js.
-   cloche : la cloche sonne · foudre : la foudre frappe le Colosse · genou/jet : il tombe à genoux, la masse lui échappe · saut : le Veilleur saute sur lui · coupe : un tir de lanterne dans chaque aile · charge, coup : l'arme du Veilleur, le coup au cœur
-   chute : le Colosse s'écroule · faisc, feu : le rayon vers le fanal, le fanal s'allume · pierre : la lumière le change en pierre · glas : la cloche sonne le glas · large : plan large des Flèches · fin : plan final · carte : carte de fin (ou début de l'outro, la première fois, puis carte à sa fin), en secondes après le début du plan final
-   debut : le final démarre à la foudre du contre ultime (0 à 1,7 s de la maquette : la cloche, l'orage et le Colosse sonné sont déjà ceux du contre, la cinématique reprend sans coupure) */
-const FIN={debut:1.72,cloche:.3,foudre:1.7,genou:2.1,jet:2.4,saut:[3.15,3.65],coupe:[4.0,4.6],charge:5.1,coup:5.75,chute:7.1,faisc:9.45,feu:9.85,pierre:10.2,glas:12.2,large:14.6,fin:18.4,carte:7,
+/* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plans des tours et de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (tours, statue).
+   debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
+   sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
+   tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · large : plan large des Flèches · fin : plan final · carte : carte de fin (ou début de l'outro), en secondes après le début du plan final */
+const FIN={debut:1.72,foudre:1.7,pas:2.2,lache:2.36,masse:2.98,genou:3.16,saut:[3.62,4.02],coupe:[4.36,5.0],epaule:5.2,elan:5.5,coup:6.16,
+  sursaut:[6.42,6.62,6.8,6.96,7.1],vide:7.38,plie:7.72,main:8.08,cede:8.34,choc:8.52,claque:8.58,tete:8.68,queue:8.98,
+  pousse:9.62,prend:9.98,ouvre:10.5,pied:10.98,dresse:11.3,salut:11.86,regard:12.95,braise:13.45,
+  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,large:16.0,fin:19.8,carte:7,chute:7.72,
   echo:[.8,.35],spires:[.5,.55]};   /* echo : écart du premier écho du glas et entre deux échos ; spires : la première Flèche répond (depuis large), puis une toutes les .55 s */
 function rNew(){LB.feats.phase(1,3,featRun());
   return{mode:'intro',t:0,time:0,php:startHP(),bhp:DIFF.bd.hp3,blocks:0,taken:0,
@@ -176,7 +179,7 @@ function rAtkEnd(){
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
-  R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
+  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
@@ -333,23 +336,10 @@ function finFinale(entier){
   if(RUN.on||R.outroAgain)return;   /* la carte vient à R.cardAt */
   R.outroPend=true;   /* l'outro démarre après R.cardAt s de plan final (rStep), la carte à la fin de l'outro */
 }
-/* Sons du final, aux instants de FIN ; le dessin est une fonction pure de R.fin.t (49-p3-end.js) */
+/* Sons du final, aux instants de FIN ; le dessin est une fonction de R.fin.t (49-p3-fin.js, 49-p3-end.js) */
 function rFinale(dt){
-  const f=R.fin;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
-  at(2.75,'gn',()=>{thud(1.2);boom(.4,.1)});   /* le genou touche la pierre */
-  at(FIN.jet,'jt',()=>{whoosh(.7,.1,true);painCry(.7,.12)});
-  at(FIN.jet+.55,'ml',()=>{anvil();thud(1.3);boom(.5,.14)});   /* la masse retombe au sol et y reste */
-  at(FIN.saut[0],'sa',()=>whoosh(.7,.1,false));
-  FIN.coupe.forEach((T,i)=>at(T+.07,'c'+i,()=>{thud(1);roar(true)}));
-  at(FIN.charge,'ch',()=>snd('souffle-c1',.9,{rate:.8}));
-  at(FIN.coup,'co',()=>{thud(1.8);painCry(2.0,.2)});
-  for(let i=0;i<5;i++)at(FIN.coup+.2+i*.2,'e'+i,()=>{boom(.6+.1*i,.12+.03*i);if(i===1||i===4)roar(true)});
-  at(FIN.chute,'cl',()=>{boom(1.1,.12);whoosh(1,.07,false)});
-  at(FIN.chute+.55,'im',()=>{boom(1.2,.22)});
-  at(FIN.chute+1.55,'im2',()=>thud(.8));
-  at(FIN.faisc,'fn',()=>{snd('souffle-c1',.6,{rate:1.1});snd('tintement-c1',.6,{rate:1.4,layer:true});say(_("The Watcher lights the Bell Tower's beacon.","Le Veilleur allume le fanal du Clocher."))});
-  at(FIN.pierre,'pi',()=>painCry(2.6,.12));
-  at(FIN.glas,'gl',()=>snd('glas'));
+  const f=R.fin,av=f.t;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
+  finPas(FIN_SON,av,t);   /* la mort du Colosse : 49-p3-fin.js */
   [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
   if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
