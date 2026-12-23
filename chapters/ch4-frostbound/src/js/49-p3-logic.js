@@ -98,7 +98,7 @@ function pret3(){const G=S.g3;if(G.pret)return true;const n=G.part===1?'salle':'
 const sac3=L=>{const b={};L.forEach(x=>{b[x]=1});return b};
 function monde3(){const G=S.g3;if(S.mode==='intro'&&!G.sg)entree3();cuit3();bruits3();if(G.soin!=null&&gt>=G.soin){G.soin=null;if(S.bossHp>0&&S.bossHp<S.bossMax&&S.mode==='play'){S.bossHp++;son('avale');vies()}}}
 function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
-  if(S.mode==='intro'){if(temps3()>=P3T.entree.len)carteEntree();return}
+  if(S.mode==='intro'){if(S.d.trial||temps3()>=P3T.entree.len)carteEntree();return}
   if(S.mode==='dead'){if(gt-S.t0>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(t>=P3T.fin.musique)G.fin=1;if(t>=G.sg.len)cartePhase();return}
   if(S.mode!=='play')return;

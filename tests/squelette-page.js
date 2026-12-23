@@ -109,7 +109,7 @@ async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déj
     for(const d of boutons){await pg.evaluate(d=>document.querySelector('#menu [data-diff='+d+']').click(),d);await avance(pg,300)}
     await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
     if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
-    else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue')}
+    else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');dit(await pg.evaluate(()=>__dedans("(typeof S==='undefined'?R||Q||G:S).mode"))==='play','l\'entrée se joue en Épreuve')}
     else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s);
       /* pause pendant la scène, puis « Passer » : une seule fenêtre à la fois */
       await pg.keyboard.press('p');await avance(pg,100);await clic('#skip');await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await vu('#pause'),'la pause reste ouverte sous la carte');dit(!await masque(),'interface encore masquée après la scène');
