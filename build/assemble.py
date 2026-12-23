@@ -1,6 +1,7 @@
 """Assemble la source d'un chapitre a partir de ses morceaux (sans modules JS).
 La liste ordonnee des morceaux est dans chapters/<chapitre>/src/parts.txt
-(un chemin par ligne, relatif a src/ ; lignes vides et '#' ignorees).
+(un chemin par ligne, relatif a src/ ; lignes vides et '#' ignorees ;
+'../../chN-.../src/js/x.js' reprend la source d'un autre chapitre sans la recopier).
 La ligne '@shared' insere a cet endroit les morceaux communs a la serie, listes
 dans shared/parts.txt (chemins relatifs a shared/), dans le meme ordre pour chaque chapitre.
 Les morceaux sont colles bout a bout, octet pour octet, sans rien ajouter :

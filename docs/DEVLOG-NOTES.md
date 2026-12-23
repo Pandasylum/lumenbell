@@ -479,3 +479,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : les sorts à tenir durent un peu moins longtemps, autant en Normal qu'en Difficile et moins en Facile ; la garde ne lâche plus juste avant la fin.
 - C4 : l'intro et l'outro vivent. Une lettre se perd dans la neige, un novice s'endort sur sa copie, la lanterne gèle jour après jour ; à la fin le Veilleur offre sa flamme au Scribe, et le gel boit la page ligne à ligne.
 - C2 : la mort de la Sans-Fond est entièrement refaite. Fendue par la foudre, elle s'accroche au Phare, la cloche cède sous elle, elle rampe vers le Veilleur et lève un dernier bras. La lumière qu'elle avait volée monte au ciel ; il ne reste qu'une flaque d'encre et ses crocs.
+- C2 : l'intro et l'outro s'animent. Un pêcheur tire sa barque, la mer reprend une rame, une lumière traverse le beffroi ; au matin une mouette se pose sur l'épave, une Flèche se brise, et le vrai Cerf du Chapitre III sort de la brume.

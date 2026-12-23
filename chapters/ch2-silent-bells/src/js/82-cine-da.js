@@ -6,7 +6,7 @@
 const CDA=(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,poly,line,ton,spr,puff,still}=DK;
   const PLANS={intro:[],outro:[]},LY=new Map();let K=1,cour='',tic=0;
   const M=()=>LB.cine.wing()+70,seg=(t,a,d)=>cl((t-a)/d),eio=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
-  /* pièces des boss : l'Ancien à terre, l'ombre du Sans-nom, le cerf (préparées au premier usage) */
+  /* pièces des boss : l'Ancien à terre, l'ombre du Sans-nom (préparées au premier usage) */
   let PI=null;const X=()=>PI||(PI=pieces());
   /* calque : d = {b:[x0,y0,x1,y1] ou absent (plein cadre), z zoom le plus fort, k finesse, f dessin} */
   function cuit(nom,i,id){const key=nom+i+id,e0=LY.get(key);if(e0)return e0;const d=PLANS[nom][i].L[id],m=M(),b=d.b?d.b:[-m,d.y0==null?-70:d.y0,W+m,d.y1||H+30],k=Math.min(2.6,K*(d.z||1.14)*(d.k||1)),e=document.createElement('canvas');
@@ -85,39 +85,11 @@ function decombres(c){const e=document.createElement('canvas');e.width=1600;e.he
     x.save();x.globalCompositeOperation='source-atop';x.fillStyle='rgba(1,12,18,.38)';x.fillRect(0,0,W,H);x.restore();
     c.fillStyle='rgba(1,8,12,.7)';c.beginPath();c.ellipse(TX,G+6,250,12,0,0,TAU);c.fill();
     const l=lisere(e,-1.6,1.4,'#d6fff0');c.drawImage(e,0,0,W,H);c.drawImage(l,0,0,W,H);e.width=e.height=l.width=l.height=0}
-/* cerf deviné : fragments de bois et de racines, aucune tête dessinée ; mêmes proportions que le masque du C3 */
-function cerf(c,t,a){
-  c.save();c.translate(480,362+Math.sin(t*.8)*2);c.globalAlpha=a;
-  const k=.5+.5*Math.sin(t*1.3);
-  const g=c.createRadialGradient(0,-20,4,0,-20,180);
-  g.addColorStop(0,'rgba(185,207,90,'+(.12+.07*k)+')');g.addColorStop(1,'rgba(185,207,90,0)');c.fillStyle=g;c.fillRect(-200,-200,400,360);
-  /* touche effilée : large au milieu, pointes perdues */
-  const tr=(p,w,rgb,al)=>{const G=[],D=[];for(let i=0;i<=24;i++){const s=i/24,u=1-s,
-      x=u*u*u*p[0]+3*u*u*s*p[2]+3*u*s*s*p[4]+s*s*s*p[6],y=u*u*u*p[1]+3*u*u*s*p[3]+3*u*s*s*p[5]+s*s*s*p[7],
-      dx=u*u*(p[2]-p[0])+2*u*s*(p[4]-p[2])+s*s*(p[6]-p[4]),dy=u*u*(p[3]-p[1])+2*u*s*(p[5]-p[3])+s*s*(p[7]-p[5]),
-      n=Math.hypot(dx,dy)||1,e=w/2*Math.pow(Math.sin(Math.PI*s),.7);
-      G.push([x-dy/n*e,y+dx/n*e]);D.push([x+dy/n*e,y-dx/n*e])}
-    const f=c.createLinearGradient(p[0],p[1],p[6],p[7]);
-    f.addColorStop(0,'rgba('+rgb+',0)');f.addColorStop(.45,'rgba('+rgb+','+al+')');f.addColorStop(1,'rgba('+rgb+',0)');
-    c.fillStyle=f;c.beginPath();G.concat(D.reverse()).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.fill()};
-  const os='201,189,148',mousse='145,166,72';
-  for(const m of[-1,1]){c.save();c.scale(m,1);
-    const d=m<0?0:1.7,v=.8+.2*Math.sin(t*.9+d);
-    /* ramure en lyre, aux proportions du cerf du jeu : perche, puis andouillers qui remontent du bord d'attaque */
-    tr([13,-22,69,-48,92,-92,70,-164],10,os,.75*v);
-    tr([26,-34,44,-42,54,-58,52,-78],5,os,.5*v);
-    tr([53,-58,36,-68,36,-88,44,-106],5,os,.46*v);
-    tr([72,-88,54,-98,52,-118,58,-136],4.5,os,.42*v);
-    tr([79,-112,92,-120,96,-134,94,-150],3.5,os,.36*v);
-    tr([78,-134,66,-142,62,-154,64,-168],3.2,os,.34*v);
-    /* crâne long : l'arcade, la joue qui se resserre, le mufle ; puis les racines qui pendent */
-    tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);
-    tr([26,20,17,44,19,60,8,76],4,mousse,.46);
-    tr([18,70,34,96,16,120,30,152],2.8,mousse,.28);
-    tr([5,78,-2,104,14,122,6,164],2.5,mousse,.25);
-    c.restore()}
-  c.shadowColor='#d8f06a';c.shadowBlur=12;c.fillStyle='rgba(233,255,154,'+(.45+.35*k)+')';
-  for(const m of[-1,1]){c.beginPath();c.ellipse(m*17,2,4,1.4,m*.45,0,7);c.fill()}
-  c.restore()}
-return{sansFond,decombres,cerf}}
-  return{intro:(i,t)=>cine('intro',i,t),outro:(i,t)=>cine('outro',i,t),cuit,ombreSN,chauffeSN,free:()=>{vide();cour='';PI=null;SN.width=SN.height=0},PLANS,X,seg,eio,M,cielNuit,cielVivant,etoiles,mer,brumes,brume,mouettes,ecume,sable,barque,LIS}})();
+return{sansFond,decombres}}
+  /* ---- gestes (83-cine-intro-gestes.js, 83-cine-outro-gestes.js) : adoucis, à-coup qui retombe, hasard fixe, courbe par clés [instant, valeur] sans dépassement ---- */
+  const ez=v=>{v=cl(v);return v*v*(3-2*v)},pic=(t,a,mo,de)=>t<a?0:t<a+mo?ez((t-a)/mo):Math.exp(-(t-a-mo)/de),alea=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+  const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));for(let i=0;i<n;i++)m.push(i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+    return t=>{if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m[i]+(3*u2-2*u3)*K[i+1][1]+(u3-u2)*h*m[i+1]}};
+  /* des oiseaux s'envolent : départ groupé, puis chacun sa route ; lar : largeur du perchoir */
+  function envol(c,t,x,y,n,t0,col,lar){c.strokeStyle=col;c.lineCap='round';for(let i=0;i<n;i++){const u=t-t0-.05*i;if(u<=0)continue;const a=-2.7+2.3*(i+.5)/n+.3*(alea(i,2)-.5),v=46+44*alea(i,3),X=x+(alea(i,4)-.5)*(lar||70)+Math.cos(a)*v*u*(1+.12*u),Y=y+(alea(i,5)-.5)*10+Math.sin(a)*v*u*.9+4*Math.sin(u*3+i),s=(4.6+2.4*alea(i,6))*Math.max(.35,1-u*.09),b=Math.sin(u*(15-4*Math.min(1,u*.3))+i*2)*(.95-.3*Math.min(1,u*.3)),d=Math.cos(a)<0?-1:1;c.globalAlpha=Math.min(1,u*8)*Math.max(0,1-Math.max(0,u-3.4)/1.2);c.lineWidth=s*.3;c.beginPath();c.moveTo(X-s,Y-s*b);c.quadraticCurveTo(X-s*.45,Y-s*(.25+.35*b),X,Y);c.quadraticCurveTo(X+s*.45,Y-s*(.25+.35*b),X+s,Y-s*b);c.stroke();c.lineWidth=s*.42;c.beginPath();c.moveTo(X-d*s*.4,Y+.6);c.lineTo(X+d*s*.45,Y-.4);c.stroke()}c.globalAlpha=1}
+  return{ez,pic,alea,piste,envol,intro:(i,t)=>cine('intro',i,t),outro:(i,t)=>cine('outro',i,t),cuit,ombreSN,chauffeSN,free:()=>{vide();cour='';PI=null;SN.width=SN.height=0},PLANS,X,seg,eio,M,cielNuit,cielVivant,etoiles,mer,brumes,brume,mouettes,ecume,sable,barque,LIS}})();

@@ -67,6 +67,7 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 ## 2026-12-23 · Entrées
 - `ENT1` (29-egares-bande), `ENT2` (38-p2-render), `ENT3` (48-p3-fx) : tout est fonction du temps depuis `S.cineT0`. Instants maîtres dans 06-tables (`P1.intro`, `P2.intro`, `p3a.reveil`), poses clés à côté du dessin. Sons : `ENT1L`, `ENT2L`, `ENT3L` (84-sfx), déduits des mêmes instants.
 - `VI.villageois` accepte `lp` (buste), `tt` (tête), `mN` et `mF` (mains). `arrivalOf` ne sert plus qu'aux renforts.
+- 23 déc. 2026 : `44-p3-boss.js` et `45-p3-corps.js` sont aussi assemblés dans le C2 (dernier plan de son outro, `CERF3`). Une nouvelle dépendance de ces deux fichiers à une autre table du C3 casse le C2 : l'ajouter dans `81-cerf-ouvre.js` du C2.
 
 ## 2026-12-23 · Naissance du cerf
 - `BN.naitre` (45) : la bête et la souche ; `NAI` (48) : caméra, secousses, poussière, Veilleur. Instants : `SP.p3a.naiss` ; sons : `NAISL` (84-sfx). `TRZ.emerge` et `ults.split`, inutilisés, retirés.
