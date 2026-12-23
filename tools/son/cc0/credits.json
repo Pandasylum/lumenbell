@@ -1474,21 +1474,11 @@
   "user": "JalynCatbtg"
  },
  "voix-dernier": {
-  "couches": [
-   {
-    "id": 238499,
-    "title": "Female Ghost Singing",
-    "url": "https://freesound.org/s/238499/",
-    "user": "mvVoiceActing"
-   },
-   {
-    "id": 238501,
-    "title": "Female Ghost Crying",
-    "url": "https://freesound.org/s/238501/",
-    "user": "mvVoiceActing"
-   }
-  ],
-  "script": "voix_dernier.py"
+  "id": 439518,
+  "mp3": "https://cdn.freesound.org/previews/439/439518_9027849-lq.mp3",
+  "title": "Girl_Screams_Raw_File_mp3_v1.mp3",
+  "url": "https://freesound.org/s/439518/",
+  "user": "Volonda"
  },
  "voix-inspire": {
   "id": 826714,
