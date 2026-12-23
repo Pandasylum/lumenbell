@@ -16,7 +16,7 @@ LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33,{css}=L
       c.globalCompositeOperation='destination-in';c.fillStyle=LB.vol.lg(c,0,O.net[0]+62,0,O.net[1]+88,[[0,'#000'],[1,'rgba(0,0,0,0)']]);c.fillRect(-20,-150,160,210)},{k:1.4})}
   /* le dos : même silhouette, floue, pâle, qui se perd vers le bas */
   function echine(){return LB.cacheLayer(SL+60,190,c=>{const d=mkOmbre();c.filter='blur(7px)';c.drawImage(d,0,0,SL+60,190);c.filter='none';c.globalCompositeOperation='destination-in';c.fillStyle=LB.vol.lg(c,0,50,0,130,[[0,'#000'],[1,'rgba(0,0,0,0)']]);c.fillRect(0,0,SL+60,190)},{k:.75})}
-  function mkOmbre(){return LB.cacheLayer(SL+60,190,c=>{c.translate(30,100);c.beginPath();for(let i=0;i<=30;i++){const u=i/30;c.lineTo(u*SL,-haut(u))}for(let i=30;i>=0;i--){const u=i/30;c.lineTo(u*SL,haut(u)*.82)}c.fillStyle=O.col;c.fill()},{k:.75})}
+  function mkOmbre(){return LB.cacheLayer(SL+60,190,c=>{c.translate(30,100);c.beginPath();for(let i=0;i<=28;i++){const u=i/30;c.lineTo(u*SL,-haut(u))}for(let i=28;i>=0;i--){const u=i/30;c.lineTo(u*SL,haut(u)*.82)}c.fillStyle=O.col;c.fill()},{k:.75})}
   function place(t){const u=((t/O.tour)%1+1)%1,[a,b]=O.passe,[p0,p1]=O.plonge,[r0,r1]=O.remonte,X=u<p1?lerp(a,b,u/p1):u<r0?lerp(b-40,a+60,(u-p1)/(r0-p1)):lerp(a+60,a,(u-r0)/(r1-r0)),d=u<p0?0:u<p1?ez((u-p0)/(p1-p0)):u<r0?1:1-ez((u-r0)/(r1-r0));
     return{x:X,y:O.y+d*O.fond+Math.sin(t*.5)*3,a:d*(u<r0?.12:-.1),d}}
   function bete(c,t){const p=place(t);if(p.d>.98)return;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(O.k,O.k);c.translate(-SL*.45,0);
