@@ -4,7 +4,7 @@
    Le geste est celui que l'image donne envie de faire : ce qui vole droit ou claque se tape, ce qui entoure le Veilleur se tient (docs/decisions/2026-12-23-c3-sorts-gestes.md). */
 const tp3=dt=>({k:'p3',g:'tap',dt,lead:dt});
 const rl3=(dt,from)=>({k:'p3',g:'rel',dt,lead:dt,from:from==null?dt-1:from,vtx:1,sig:TENIR.sig});   /* vtx : tenir à vortex (48-p3-fx.js, planche c3-tenir-vortex) */
-const tj3=([a,b])=>({k:'p3',g:'pass',dt:b,w:b-a,lead:b,sig:TENIR.sig});   /* tenir jusqu'au choc, sans relâcher : la charge du cerf */
+const tj3=([a,b])=>({k:'p3',g:'pass',dt:b,w:b-a-TENIR.charge[S.dk],lead:b,sig:TENIR.sig});   /* tenir jusqu'au choc, sans relâcher : la charge du cerf */
 const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0,sig:0});   /* porteur : un villageois à repousser, pas d'éléments à aspirer (comme les phases I et II) */
 /* table d'une rage avec ses écarts du Facile (clé easy : moins de coups à la file, même rythme ; décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) ; lue aussi par 48-p3-fx.js */
 const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
@@ -15,7 +15,7 @@ const SPELLS3={
   ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'bougies'}},
   luc(dk){const Q=SP.p3b.luc[dk];return{th:Q.s.concat(Q.a).map(tp3).concat(Q.E?[rl3(Q.E[1],Q.E[2])]:[]),kind:'att',cn:'essaim'}},
   bois(dk){return{th:SP.p3b.bois[dk].map(tp3),kind:'att',cn:'arche'}},
-  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>tj3([a-.25,b])).concat(Q.f.map(tp3)),kind:'att',cn:'fleur'}},
+  chg(dk){const Q=SP.p3b.chg[dk];return{th:Q.C.map(([a,b])=>tj3([a,b])).concat(Q.f.map(tp3)),kind:'att',cn:'fleur'}},
   /* Brame : tenir de brameFrom à la grande rafale sans relâcher (dans les silences aussi), puis relâcher sur elle */
   brame(dk){const Q=SP.p3b.brame[dk],from=SP.p3b.brameFrom[dk];return{th:[rl3(Q.big,from)],kind:'att',cn:'rafale'}},
   rage1s(){const R=SP.p3a.rage1s;return{th:R.fists.map(tp3).concat(R.port.map(pt3),R.roots.map(tp3)),kind:'att',cn:'rage'}},
@@ -26,6 +26,8 @@ const SPELLS3={
   ultc(){const R=dk3(SP.p3b.ultc);return{th:[rl3(R.hold[0][1],R.hold[0][0])].concat(R.raf.map(tp3),[tj3(R.hold[1])],[]),kind:'att',cn:'rage'}}
 };
 Object.assign(SPELLS,SPELLS3);
+/* chaque tenir de la phase III à la difficulté dk : [sort, difficulté, s de garde depuis l'appel sonore, s restantes avant la fatigue] (tests/ch3-vortex.js) */
+const tenirs3=dk=>{const k0=S.dk;S.dk=dk;const o=Object.keys(SPELLS3).flatMap(nm=>SPELLS3[nm](dk).th.filter(x=>x.sig).map(x=>{const d=x.dt-(x.g==='pass'?x.dt-x.w:x.from)+x.sig;return[nm,dk,+d.toFixed(2),+(FAT()-d).toFixed(2)]}));S.dk=k0;return o};
 const RAGES3={1:['rage1s','rage1c'],2:['rage2s','rage2c'],9:['ults','ultc']};
 const part3=()=>S.part===2?1:0;
 /* le tour du boss (phase III) : rage, dernier assaut ou série tirée au hasard */
