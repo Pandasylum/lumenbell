@@ -72,7 +72,7 @@ function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
 /* ---------- ultime : trois déferlantes, la dalle qui s'ouvre, la dernière lanterne ---------- */
 function ultime(){const F=S.f,T=P1T.ult,B=P1T.breche,b=F.file.shift(),t=gt+T.leve;crie(2);S.finalDone=true;S.rageNext=0;
   b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+2*B.w+VX+P1T.passe;b.yT=VY+4;b.role='ult';
-  const camF=b.uT-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.frein+P1T.fin.duree/2);F.END=camF+480+80/P1D.SA;
+  const camF=b.uT-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.seuil);F.END=camF+480+80/P1D.SA;
   F.ult={b,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
 function vagues(t){const F=S.f,U=F.ult;U.th=P1T.ult.vagues.map(x=>t+x);U.gaps=false;U.tc=null;
   const L=U.th.map((th,i)=>({k:'vague',i,g:i===1?'cote':'saut',th,t0:th-P1T.ult.vol,ch:camA(th),b:U.b,res:null,n:i}));U.q=(U.q||[]).filter(q=>gt-q.th<2).concat(L);F.q.push(...L);F.cur={b:U.b,L,ok:0,parf:0,rate:false,rage:3,fin:U.th[2]}}
@@ -87,9 +87,9 @@ function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=n
   if(ok){if(!rage)F.rang++;contreA(b,gt+P1T.contre.vol,LB.hitDmg(1,LB.perfSeries(c.L.length,c.parf)),rage)}
   if(rage!==3)cede();range()}
 function contreA(b,t,n,rage){if(b)b.tc=t;S.f.frappe={t,n:LB.bossDmg(S.bossHp,seuils(),n),rage};son('riposte')}
-function frappeP1(){const F=S.f,k=F.frappe;F.frappe=null;LB.parfait.contre(k.n>=2);S.bossHp=Math.max(0,S.bossHp-k.n);son('lanterne');F.sec.push([gt,k.rage?7:2]);
+function frappeP1(){const F=S.f,k=F.frappe;F.frappe=null;LB.parfait.contre(k.n>=2);S.bossHp=Math.max(0,S.bossHp-k.n);son(S.bossHp?'lanterne':'impact');F.sec.push([gt,k.rage?7:2]);
   if(k.rage){LB.impact.stop();TF.coup(VX+230,VY-60,LB.motion.reduced())}
-  LB.feats.unlock('k-riposte');vies();if(S.bossHp<=0){tombe();F.ult.b.yT=BY;F.fin=gt+P1T.fin.frein;allure(0,P1T.fin.duree,F.fin);F.etat='fin';son('chaine')}else range()}
+  LB.feats.unlock('k-riposte');vies();if(S.bossHp<=0){const D=P1T.fin;tombe();FIN1.commence(F.ult.b,P1T.v*mAt(F.m,gt));F.fin=gt+D.porte-D.tire;allure(0,.5);allure(1,.7,gt+D.marche);F.etat='fin'}else range()}
 /* ---------- un coup est jugé à son impact ---------- */
 function reussi(q,parf,tenu){const F=S.f,c=F.cur,p=S.pl;q.res='ok';LB.hero.stopped(p,tenu);if(q.g==='saut'||q.g==='lacher')LB.hero.saute();if(parf)S.perfects++;if(q.g==='bloc'||tenu===true)son('arret');
   if(!c||!c.L.includes(q))return;c.ok++;if(parf)c.parf++;LB.parfait.arret(VX+70,VY-90,VY+4,parf,c.parf===c.ok&&!c.rate)}
@@ -127,14 +127,14 @@ function tombeDans(g){const F=S.f;F.chute={t0:gt,g};F.charge=null;F.act=[];S.hel
 /* ---------- les bruits suivent l'image : chaque sort, dalle et pas sonne à son instant, une fois ---------- */
 function bruits(){const F=S.f,joue=(o,L)=>{o.sons=o.sons||0;while(o.sons<L.length&&gt>=o[L[o.sons][1]]+L[o.sons][2]){const [k,r,d]=L[o.sons++];if(gt<o[r]+d+.3)son(k)}};
   if(S.mode==='play'){for(const q of F.q)if(!q.dup)joue(q,BRUIT[q.k]);for(const g of F.gaps)joue(g,BRUIT.dalle)}
-  if(F.ent)joue(F.ent,BRUIT.entree);
+  if(F.ent)joue(F.ent,BRUIT.entree);if(F.mort)joue(F.mort,BRUIT.fin);
   if(F.fin!=null&&!F.porte&&gt>=F.fin+P1T.fin.ouvre[0]){F.porte=1;son('porte')}
   const e=F.ent&&gt-F.ent.t0<P1T.entree.marche,n=Math.floor(gt/BRUIT.pas);if(n!==F.pied&&!F.chute&&S.mode!=='dead'&&(e||mAt(F.m,gt)>.3)&&!F.act.some(a=>gt-a.t0<.7))son('pasNeige',1,n%2?1:.93);F.pied=n}
 /* ---------- une image du monde, dans tous les modes ---------- */
 function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1();P1D.prepare()||G4.init()}   /* pièces cuites pendant l'entrée, une par image */
   if(S.bossHp<=2)P1D.prepare(true);   /* la porte se cuit pièce par pièce, bien avant d'être vue */
   F.cam+=V*mAt(F.m,gt)*dt;
-  F.off=F.off.filter(o=>{const u=es((gt-o.t0)/o.d);F.cam+=o.amt*(u-o.u);o.u=u;return u<1});
+  F.off=F.off.filter(o=>{const u=es((gt-o.t0)/o.d);F.cam+=o.amt*(u-o.u);o.u=u;return u<1});if(F.mort)FIN1.avance();
   /* les Frères se replacent en marchant, jamais d'un coup */
   for(const b of F.br){const B=b.bar,C=b.suit;let v=0;
     if(B){const a=ez((gt-B.a)/(B.b-B.a)),z=B.p0?ez((gt-B.p0-B.k*.2)/2):0,u=lerp(B.u0,B.u1,a);b.u=z?lerp(u,B.z,z):u;b.y=lerp(BY,P1T.r1.y1[B.k],a*(1-z));b.sc=1+.05*a*(1-z)*B.k;v=Math.max(bell((gt-(B.a+B.b)/2)/(B.b-B.a)*2),z>0&&z<1?1:0);if(z>=1){b.bar=null;b.y=BY;b.sc=1}}
@@ -152,7 +152,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
   if(F.ult)for(const q of F.ult.q)if(gt<q.th)q.ch=camA(q.th);
   bruits();
   /* tension : la rage serre le cadre et lève la tempête */
-  const R=F.r1,T=[R&&gt>R.form1-.8&&gt<R.part0,F.r2&&gt<F.r2.t1,F.ult&&S.mode==='play'];for(let i=0;i<3;i++)F.r[i]=cl(F.r[i]+(T[i]?1:-1)*dt/1.1);
+  const R=F.r1,T=[R&&gt>R.form1-.8&&gt<R.part0,F.r2&&gt<F.r2.t1,F.ult&&S.mode==='play'];if(!F.mort)for(let i=0;i<3;i++)F.r[i]=cl(F.r[i]+(T[i]?1:-1)*dt/1.1);
   const c=F.chute,K=P1T.breche;if(c){const d=gt-c.t0;if(d>=K.chute.revient&&!c.fait&&S.hp>0){c.fait=1;F.off=[];F.cam=c.g.u-K.retour-HU;F.m=[{t0:gt-9,d:1,b:1}];S.pl=LB.hero.create()}if(d>=K.chute.clair[0]+K.chute.clair[1])F.chute=null}}
 /* ---------- le combat ---------- */
 /* la scène d'entrée (une fois, puis on peut la passer) : ils parlent deux à deux, se tournent vers lui ; le premier s'approche, la main tendue vers la lanterne, et reprend sa place */

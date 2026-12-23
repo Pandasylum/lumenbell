@@ -72,6 +72,7 @@ function mondeP2(dt){const G=S.g;if(!G.pret){if(cuitP2()){S.t0=gt;S.suite+=dt;re
     /* la salle se fend : une fissure par figure à la rage 2, une par temps à l'ultime ; elles restent */
     if(x.k==='rage2')[0,2,4].forEach((i,j)=>{if(G.fi[j]==null&&u>=x.b[i].t-1.1)G.fi[j]=gt});if(x.k==='ultime')x.b.filter(b=>b.k!=='retour').forEach((b,j)=>{if(j<6&&G.fi[j]==null&&u>=b.t)G.fi[j]=gt})}
   G.sec=G.sec.filter(e=>gt-e[0]<.4);if(!G.arrache&&s&&s.k==='entree'&&t>=P2T.entree.arrache){G.arrache=1;G.sec.push([gt,6])}
+  if(S.bossHp<=2&&(S.mode!=='play'||G.etat==='pause'))SE4.prepare(true);
   bruitsP2();return true}
 function departP2(){const G=S.g;G.sc=[];G.etat='pause';S.suite=gt+P2T.debut}
 function avanceP2(dt){const G=S.g,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);const s=scene();

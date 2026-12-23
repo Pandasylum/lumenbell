@@ -416,9 +416,24 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
 - Chapitre VI (pas encore jouable) : premiers dessins animés de Vharos, du vieux Doyen au monstre, de son dragon d'obsidienne, des décors et des cinématiques.
 - Chapitre VI (pas encore jouable) : musiques écrites ; au fil du combat, une voix venue de derrière la porte gagne le cor de Vharos.
+- Chapitre VI (pas encore jouable) : le dragon, Vharos et le monstre portent sur eux chaque rage encaissée, cornes et ailes brisées comprises.
+- Chapitre VI (pas encore jouable) : le vieux Doyen a de vrais vêtements, qui se déchirent et brûlent à chaque rage.
 - Chapitre IV : sur la page des carnets, une enclume et une chaîne en tête et un nom en signes anciens ; à l'entrée, on voit enfin le Frère tendre la main vers la lanterne.
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
+- C2 : quand un éclat du miroir de la Voix tombe à l'eau, il fait une gerbe d'eau, plus une gerbe de lave.
+
+- Chapitre I, fin de la phase I : le Colosse brise le pont, s'accroche au bord, fixe le Veilleur, puis lâche.
+- Chapitre I, fin de la phase II : il se fissure, tombe sur le dos dans la lave ; après un silence, il en jaillit, ailes brûlées, et part par la cheminée.
+- Chapitre I, mort du Colosse : le Veilleur lui saute dessus, tranche ses ailes et frappe au cœur ; il s'écroule, se redresse à genoux sans arme, et la pierre monte jusqu'à ses yeux.
+- C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
+- Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
+- Chapitre I : à chaque rage, le Colosse casse pour de bon (épaule, flanc, corne, avant-bras, cuisse, ailes) ; les morceaux volent et restent au sol, et il garde ses plaies jusqu'à la statue.
+
+- Chapitre I, intro : la chaîne se tend, se fend et casse, le Colosse s'envole de la Fonderie et se hisse sur le pont ; le Veilleur fait sa ronde en ombre.
+- Chapitre I, outro : le fanal tient sous la bourrasque, les cloches des Flèches se balancent, une ombre passe sous l'eau et éteint le Phare.
+- C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
+- C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.

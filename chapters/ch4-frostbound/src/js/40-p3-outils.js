@@ -75,8 +75,7 @@ function spray(c,x,y,d,n,seed,v,floorY){if(d<0||d>1.4)return;const r=rn(seed);fo
   if(py>(floorY||y)+10)continue;c.globalAlpha=1-cl((d-.9)/.5);leaf(c,px,py,r()*6+d*(r()-.5)*8,.8,PAPER[(r()*4)|0],r()<.5);c.globalAlpha=1}}
 const PL_T={p1:{d:11,cyc:2.6,yank:[6,6.7,6.95,8.4],eye:[3.2,4.6]},
   tr:{d:14,slump:[.8,2],fly:[1.4,3],draw:[3,5],sink:[5,5.8],pale:[5.4,7.4],fin:[7.4,9.6,10.2],rift:[9.2,12.6],rise:[9.6,11.8]},
-  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],cruise:[7.8,10.2],breach:[10.2,12.4]},
-  fin:{d:11,break:[0,2.4],rem:[1.2,5],back:[3,7],face:[7.4,9.6]}};
+  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],cruise:[7.8,10.2],breach:[10.2,12.4]}};
 function hero(c,T,o){o=o||{};c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(VX,HY+1,30,5,0,0,TAU);c.fill();
   try{LB.drawWatcher(c,VX,HY,o.pose||'idle',T,{lamp:o.lamp==null?1:o.lamp,glow:o.glow,k:o.k,id:1})}catch(e){console.error(e)}}
 const pal=(c,a)=>{if(a>0){c.fillStyle='rgba(3,12,40,'+a+')';c.fillRect(-240,-60,W+480,H+120)}};
@@ -133,21 +132,6 @@ function naitDraw(c,lt,T){const K=PL_T.tr;
    c.restore();if(rv>0){c.save();c.clip(rifts(rv));voidFront(c,T);c.restore()}
    if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
    vign4(c,.5+.1*sg(lt,5.4,7.4))}
-function retourDraw(c,lt,T){const K=PL_T.fin,bk=sg(lt,K.back[0],K.back[1]),rv=1-bk,dis=sg(lt,K.break[0],K.break[1]),lamp=lp(.75,1,bk);
-   const so={slump:lp(1,.45,sg(lt,K.face[0],K.face[1])),quill:false,warm:lamp,vein:0,face:sg(lt,K.face[0],K.face[1]),hand:[604,326]};
-   if(rv<1){roomBack(c,T);pupitre(c,lamp);scribe(c,T,so);breath(c,T,lt>K.face[0])}
-   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));voidBack(c,T);isle4(c,T);c.restore();if(rv<1)riftEdge(c,rv,T)}
-   /* la plume retombe et se casse */
-   {const k=sg(lt,1.4,4.2),x=lp(600,366,k)+Math.sin(k*9)*14*(1-k),y=lp(96,426,ez(k)),a=lp(-1.2,.06,k)+Math.sin(k*11)*.3*(1-k);if(lt>1.2){if(k<1)quill(c,x,y,a,cl((lt-1.2)/.4),{eye:0});else{quill(c,x,y,.06,1,{eye:0});c.fillStyle='#24313b';c.save();c.translate(x+44,y);c.rotate(.5);c.fillRect(-2,-4,5,9);c.restore()}}}
-   hero(c,T,{lamp,glow:lamp*.6});
-   if(dis<1){c.save();c.globalAlpha=1-dis;sharkDie(c,T,dis);c.restore()}
-   /* il se défait en feuillets qui tombent en neige */
-   {const r=rn(91);for(let i=0;i<90;i++){const d=lt-r()*2.2;if(d<0){r();r();r();continue}const x0=470+r()*400,y0=110+r()*120,x=x0+Math.sin(d*2+i)*20,y=y0+d*d*26+d*20;r();if(y>(x<700?412:520))continue;c.globalAlpha=cl(1.2-d*.25);leaf(c,x,y,d*(1+i%3)+i,.9,PAPER[i%4],i%2);c.globalAlpha=1}}
-   /* Rémanence : la lumière mangée s'évapore, de plus en plus blanche */
-   {const a=sg(lt,K.rem[0],K.rem[0]+.6)*(1-sg(lt,K.rem[1]-1,K.rem[1])),r=rn(33);for(let i=0;i<26;i++){const u=((lt-K.rem[0])*.28+r())%1,x=600+(r()-.5)*90+Math.sin(u*8+i)*10,y=200-u*210,w=lp(190,246,u)|0;c.fillStyle='rgba('+w+','+(w+6>250?250:w+6)+','+(w+10>252?252:w+10)+','+(a*Math.sin(u*Math.PI)*.9)+')';const s=2.4-u*1.2;c.fillRect(x,y,s,s)}}
-   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));voidFront(c,T);c.restore()}
-   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
-   vign4(c,.5)}
 const FX2=LB.fx;
 const GF='#c9f0f2';
 const FEU3=['#d4501f','#ffb45c','#fff3cf'];
