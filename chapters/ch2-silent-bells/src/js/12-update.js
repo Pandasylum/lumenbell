@@ -36,27 +36,21 @@ function update(dt){
   S.shake*=Math.pow(.02,dt);
 }
 /* the first beam of the fight waits for the hold (BEACON_LEARN, Easy and Normal, first form of phase III): while it waits the time of every threat still to come stands
-   still (the beam stays in front of the Watcher, the shadow of the dome is drawn by drawHero); released by the held dome, or by the safety delay (then launched again
-   once). A released beam is `safe`: it crosses without damage. S.learn is renewed with each fight (resetPhaseState). */
+   still (the beam stays in front of the Watcher, the shadow of the dome is drawn by drawHero); released by the held dome only. A released beam is `safe`: it crosses
+   without damage. Once succeeded it never plays again (LB.lecon). */
 const LEARN_KEYS=['t0','ts','ta','tb','ti'];
-const LEARN_FIRST=()=>{const L=S.learn,Z=BEACON_LEARN;return!!L&&!L.first&&S.phase===3&&S.form===1&&!S.d.trial&&!!Z.on[vdk()]};   // the first pattern of the fight is forced to the beam
+const LEARN_ON=()=>!!S.learn&&S.phase===3&&S.form===1&&!S.d.trial&&!!BEACON_LEARN.on[vdk()]&&!LB.lecon.faite();
+const LEARN_FIRST=()=>LEARN_ON()&&!S.learn.first;   // the first pattern of the fight is forced to the beam
 function learnBeam(dt){
-  const Z=BEACON_LEARN,L=S.learn;
-  if(!L||S.phase!==3||S.form!==1||S.d.trial||!Z.on[vdk()]||L.ok)return;
+  if(!LEARN_ON())return;
+  const L=S.learn;
   if(!L.th){
-    if(L.misses>Z.retries)return;
     const th=S.threats.find(o=>o.k==='beam'&&o.hold&&!o.done&&!o.safe&&o.real!==false);
-    if(!th||gt<th.ta-Z.lead)return;
-    L.th=th;L.t=0}
+    if(!th||gt<th.ta-BEACON_LEARN.lead)return;
+    L.th=th}
   const th=L.th;
   if(th.done){L.th=null;return}
-  L.t+=dt;
-  if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.ok=true;return}   // the dome is up: the beam moves on and glides over it
-  if(L.t>=Z.timeout){   // safety: it passes without damage, and is launched again once
-    th.safe=true;L.th=null;L.misses++;
-    if(L.misses<=Z.retries){const c=Object.assign({},th),off=th.ts+th.D+Z.retryGap-th.t0;for(const k of LEARN_KEYS)if(c[k]!=null)c[k]+=off;
-      c.done=false;c.safe=false;c.held=false;delete c.res;delete c.okT;th.pat.ths.push(c);S.threats.push(c)}
-    return}
+  if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.suite=th;LB.lecon.reussie();return}   // the dome is up: the beam moves on and glides over it (L.suite: the sentence stays until it has passed)
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
 /* riposte after a clean series, in every phase (rule of Ember Bridge): dur = length of the Watcher's counter, hitAt = moment

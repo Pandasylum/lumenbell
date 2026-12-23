@@ -434,10 +434,10 @@ function drawPlayer(){
 }
 
 function drawBarrier(){
-  const p=G.pl,hint=p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
-  if(el.ward.classList.contains('hint')!==hint)el.ward.classList.toggle('hint',hint);
+  const p=G.pl,hint=G.mode==='play'&&p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
+  LB.leconBouton(hint);
   if(hint)LB.drawBlockHint(ctx,PX,DECK,G.time);
-  if(hint||(DIFF.hard&&!RUN.on&&G.mode==='play'&&!!G.boss&&LB.consigne.neuf('block')))LB.consigne('block');   /* Difficile : le coup n'attend pas, la consigne reste jusqu'au premier bloquer réussi */
+  if(hint||(DIFF.hard&&!RUN.on&&G.mode==='play'&&!!G.boss&&LB.consigne.neuf('block')&&coupsP1().some(c=>c.a<LB.CONSIGNE_T.avant)))LB.consigne('block');   /* Difficile : le coup n'attend pas, la consigne précède chaque coup jusqu'au premier bloquer réussi */
   if(p.s!=='act')return;
   LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act);
 }
@@ -447,6 +447,11 @@ function drawBarrier(){
 const cueTap=(t,w)=>({a:t,b:t,g:'tap',w});
 function drawHints(){
   if(G.mode!=='play'||!LB.help.on())return;
+  LB.cue.track(ctx,PX,DECK-LB.CUE_T.y,coupsP1(),HD('block').act,false);
+  LB.drawRecoveryBar(ctx,PX,DECK,G.pl); /* barre de récupération : repère d'aide, jamais rouge (la lanterne l'est) */
+}
+/* les coups à venir de l'attaque en cours (a = secondes avant le coup) */
+function coupsP1(){
   const b=G.boss,s=b.s,A=HD('block').act,m=[];
   const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
   if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
@@ -457,8 +462,7 @@ function drawHints(){
     if(t!=null){if(k>=0)m.push(cueTap(t,win(q[k])));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,win(q[j])))}}}
   else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,T.flwin));
   else if(s==='windup'||s==='strike'){const sk=b.sk||T.strike;m.push(cueTap(s==='windup'?T.windup-b.t+sk:sk-b.t,A))}
-  LB.cue.track(ctx,PX,DECK-LB.CUE_T.y,m,A,false);
-  LB.drawRecoveryBar(ctx,PX,DECK,G.pl); /* barre de récupération : repère d'aide, jamais rouge (la lanterne l'est) */
+  return m;
 }
 
 /* contre du souffle : trois comètes de la lanterne au torse (celles du contre du souffle en phase III) ; le temps suit fl_stab puis l'horloge du jeu */

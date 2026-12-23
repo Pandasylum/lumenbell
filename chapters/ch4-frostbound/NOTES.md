@@ -21,3 +21,9 @@
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
 - 22 déc. 2026 : indices du lore (docs/decisions/2026-12-23-indices-c4.md) : `page4` porte l'en-tête et la signature ; le Frère de l'entrée s'arrête à 46 (et non 78) pour que sa main reste lisible.
+
+- 23 déc. 2026, leçons alignées sur le C1 : aucune à « Réessayer la phase » (P1) ; le souvenir d'apprentissage de la P3 ne vient plus en Épreuve. `squelette.js statique` contrôle les phrases de leçon.
+
+- 23 déc. 2026 : leçon du mur (P1) alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+- 23 déc. 2026 : défaites des trois phases (docs/decisions/2026-12-23-c4-defaites.md). `FIN1`, `FIN2`, `FIN3`. Au Grand Blanc, `calque` compare les valeurs montrées (`SEUIL`) avant de redessiner ; `pose1` peint une feuille posée une seule fois : une scène rejouée en arrière vide ces calques (`sols`). Un coude calculé fait le tour quand la main passe devant l'épaule : le guider là (`brasPres`).
