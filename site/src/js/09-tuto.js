@@ -29,18 +29,18 @@ const garde=(u,a,d)=>u>=a&&u<a+(d||.333);
 function colosse(c,u,t,hit){const I=image('colosse');let dx=0,r=0;if(hit!=null&&u>hit){const d=u-hit;dx=26*es(d/.09)*(1-es((d-.25)/.7));r=.05*es(d/.09)*(1-es((d-.25)/.7))}
   const b=1+.006*Math.sin(t*1.7);c.save();c.translate(655+dx,416);c.rotate(r);c.scale(.8,.8*b);c.drawImage(I,-285,-420,590,450);c.restore()}
 const SC={
- block:{im:'pont',fixe:1.42,sol:410,cx:385,dur:2.6,press:[[1.22,1.4]],f(c,u,t){const s=410,ti=1.36;ombre(c,HX,s);const a=garde(u,1.22);
+ block:{im:'pont',fixe:1.42,sol:410,cx:385,dur:2.6,press:[[1.22,1.4]],f(c,u,t,ev){const s=410,ti=1.36;ombre(c,HX,s);const a=garde(u,1.22);
    V(c,HX,s,a?'block':'idle',t,{k:cl((u-1.22)/.08)});if(a)LB.drawBlock(c,HX,s,u-1.22,.333);coup(c,u,ti,s,t,860,s-150,.95);
-   lames(c,HX+116,s-72,u-ti,AMB);LB.fx.gerbe(c,HX+112,s-72,Math.max(0,(u-ti)/.6),16,95,'#ffb45c',4)}},
+   ev('a',ti,()=>LB.contre.note(HX+114,s-72,s,false));LB.parfait.draw(c)}},   /* même garde et même arrêt qu'en jeu (LB.contre) */
  dodge:{im:'fonderie',fixe:1.36,sol:344,cx:330,dur:2.7,press:[[1.2,1.38]],f(c,u,t){const s=300,ti=1.42,k=es((u-1.2)/.14)*(1-es((u-1.78)/.34)),B={dy:44,s:.8};
    const q=(u-ti+.8)/.8;V(c,HX+14-22*k,s,k>.01?'dodgeSide':'idle',t,{k:.75*k,dx:-26*k,dy:0,rot:0,body:B,glow:.35});
    if(q>0&&q<1){const X=v=>lerp(470,306,v),Y=v=>lerp(60,338,v*v);boule(c,X,Y,q,t,17)}
    const d=u-ti;lames(c,304,336,d,AMB);if(d>0)LB.fx.gerbe(c,304,332,d/.7,18,80,'#ff9a35',9);LB.fx.eclabousse(c,304,344,d/.75,60,44,7)}},
- riposte:{im:'pont',autres:['colosse'],fixe:4.45,sol:410,cx:500,z:1.24,dur:5,press:[[.98,1.12],[1.68,1.82],[2.38,2.52]],f(c,u,t){const s=410,B=[1.1,1.8,2.5],p0=2.95,hit=p0+1.42;colosse(c,u,t,hit);ombre(c,HX,s);
+ riposte:{im:'pont',autres:['colosse'],fixe:4.45,sol:410,cx:500,z:1.24,dur:5,press:[[.98,1.12],[1.68,1.82],[2.38,2.52]],f(c,u,t,ev){const s=410,B=[1.1,1.8,2.5],p0=2.95,hit=p0+1.42;colosse(c,u,t,hit);ombre(c,HX,s);
    const i=B.findIndex(b=>garde(u,b-.12)),o=u>=p0&&u<p0+2;V(c,HX,s,o?'orb':i>=0?'block':'idle',t,{k:o?u-p0:cl((u-B[i]+.12)/.08),fx:!o||u<p0+.98});if(i>=0)LB.drawBlock(c,HX,s,u-B[i]+.12,.333);
-   for(const b of B){coup(c,u,b,s,t,560,s-215,.62);lames(c,HX+116,s-72,u-b,AMB);LB.fx.gerbe(c,HX+112,s-72,Math.max(0,(u-b)/.6),12,80,'#ffb45c',b*9)}
+   for(const b of B){coup(c,u,b,s,t,560,s-215,.62);ev('a'+b,b,()=>LB.contre.note(HX+114,s-72,s,false))}
    const k=(u-p0-.98)/.44;if(k>0&&k<1){const X=v=>lerp(HX+62,600,v),Y=v=>s-150-60*Math.sin(Math.PI*v)+10*v;LB.fx.ruban(c,X,Y,Math.max(0,k-.45),k,1.5,t);LB.fx.foyer(c,X(k),Y(k),19,t*4,['#ffbf4d','#ffe58a','#fffbea'])}
-   LB.impact.draw(c,u-hit,[600,s-142],.9,3)}},
+   LB.impact.draw(c,u-hit,[600,s-142],.9,3);LB.parfait.draw(c)}},
  parfait:{im:'pont',autres:['colosse'],fixe:2.06,sol:410,cx:500,z:1.24,dur:4.6,press:[[1.02,1.18],[1.92,2.08]],f(c,u,t,ev){const s=410,B=[1.1,2],p0=2.55,hit=p0+.55;colosse(c,u,t,hit);ombre(c,HX,s);
    const i=B.findIndex(b=>garde(u,b-.08)),o=u>=p0&&u<p0+.9;V(c,HX,s,o?'cast':i>=0?'block':'idle',t,{k:o?1:cl((u-B[i]+.08)/.05)});if(i>=0)LB.drawBlock(c,HX,s,u-B[i]+.08,.333);
    for(const b of B){coup(c,u,b,s,t,560,s-215,.62);ev('a'+b,b,()=>LB.parfait.arret(HX+116,s-76,s,true,true))}

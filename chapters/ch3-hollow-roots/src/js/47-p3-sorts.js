@@ -1,7 +1,7 @@
 /* ===================== SORTS3 : la matière des sorts et des contres de la phase III, faite avec les brins du boss (BN, 45-p3-corps.js) =====================
    Mêmes signatures, mêmes instants et mêmes places que les dessins d'origine : seul le trait change.
    Tout part de la terre ou du boss, pousse, frappe, puis se retire par où il est venu : rien n'apparaît ni ne s'efface sur place. */
-const SORTS3=scene=>{const{LEAF,LEAFV,IVY,BRP,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}=scene,{rnd,pg,sm,ez,cl}=B3;
+const SORTS3=scene=>{const{LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}=scene,{rnd,pg,sm,ez,cl}=B3;
 const {rub,sp,spc,forme,fil,tr,mousse,mix,m2,EC,EO,CO,SEV,SEH}=BN;
 const TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:'#121211',b:'#3a2e22',l:'#6f583a',h:'#aa9a7b',k:'#0b0c0c'};
 const LC=[['#7f5323','#b7833d','#cba166'],['#966628','#ba8945','#ecc070'],['#ad7e3a','#c7a264','#f6d592'],['#5c3f1c','#916832','#b3874a'],['#345a2c','#5c9445','#83ae65'],['#477736','#7ab05b','#9bc875'],['#5e8e47','#83ae65','#b5dd97'],['#c67c28','#ffb84a','#fff0b8']];
@@ -81,13 +81,11 @@ function ronce(c,Q,w,T,o){o=o||{};const n=Q.length;if(n<2)return;const P=n<5?sp(
 /* la ronce du dôme : ses deux brins montent, se courbent et se cherchent ; la pointe tâtonne */
 function bramble(c,u,T,sq){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{const L=P.length-1,e=Math.max(1.2,L*u),n=Math.floor(e),f=1-.1*sq,at=i=>{const q=P[i];return i>=P.length*.45?[VX+(q[0]-VX)*f,GYW+(q[1]-GYW)*f]:[q[0],q[1]+Math.sin(i+j)*3]},Q=[];for(let i=0;i<=n;i++)Q.push(at(i));if(n<L)Q.push(m2(at(n),at(n+1),e-n));const k=Q.length;if(u<1&&k>3){const t=Q[k-1],a=Math.atan2(t[1]-Q[k-2][1],t[0]-Q[k-2][0])+(j?1:-1)*(.5+.4*Math.sin(T*9));Q.push([t[0]+Math.cos(a)*11,t[1]+Math.sin(a)*11])}
   ronce(c,Q,5.4+1.6*sq,T,{seed:21+j});if(k>16)ronce(c,Q.slice(4).map((q,i)=>[q[0]+Math.sin(i*.8+j)*7,q[1]-3+Math.cos(i*.8)*4]),2.6+sq,T,{seed:31+j,p:TIGE,pas:3,warm:0})})}
-/* la branche maîtresse du sous-bois : elle sort de terre, se cambre, ses rameaux et ses feuilles poussent derrière la pointe */
-const brP=(down,u)=>{const L=BRP.length-1,e=L*Math.min(1,u),n=Math.floor(e),q=i=>[BRP[i][0],BRP[i][1]+(down||0)*Math.pow(i/22,2)*40],R=[];for(let i=0;i<=n;i++)R.push(q(i));if(n<L)R.push(m2(q(n),q(n+1),e-n));return R};
+/* un rameau peint le long de P : ses brindilles et ses feuilles poussent derrière la pointe */
 function rameau(c,P,u,T,am){const n=P.length;if(n<3)return;const g=Math.min(1,n/8);
   rub(c,P.map((q,i)=>[q[0]+6*Math.cos(i*.5)*(1-i/26),q[1]+3]),[13,11,8,5,1].map(x=>x*g),EO,{n:1,seed:52,li:.6,sec:1});
   for(let i=4,j=0;i<n-1;i+=2,j++){const o=Math.min(1,(n-1-i)/4),q=P[i],sd=j%2?1:-1,a=Math.atan2(P[i+1][1]-P[i-1][1],P[i+1][0]-P[i-1][0])+sd*(.8+.12*Math.sin(T*1.7+i)),L=(24+(i*7%13))*o,e=[q[0]+Math.cos(a)*L,q[1]+Math.sin(a)*L+4*o];rub(c,sp([q,m2(q,e,.5).map((v,k)=>v+(k?-3:0)),e],4),[4.2*o,3*o,.6],sd>0?EC:EO,{li:.8});for(let k=0;k<3;k++)leaf(c,e[0]+(k-1)*6*o,e[1]+(k%2?-5:4)*o,(8.5-k)*o,a+(k-1)*.7+Math.sin(T*2+i+k)*.12,k===1&&j%3===0?LEAF[1]:LEAFV[(i+k)%3],am)}
   rub(c,P,[17,14.5,11,7.5,1.4].map(x=>x*g),EC,{n:3,seed:51,nl:1,li:.7,rim:1.3,warm:.45,sec:1});if(n>12)mousse(c,P[6][0]+4,P[6][1],26,8,9);if(am>0)tr(c,P.slice(1,-1).map(q=>[q[0]-3,q[1]]),'rgba(255,214,120,'+.85*am+')',2.2)}
-function branchArc(c,u,T,down){if(u<=0)return;const P=brP(down,u);rameau(c,P,u,T,0);motte(c,BRP[0][0],GYW+7,Math.min(1,u*4),70,17)}
 /* sève sous terre : la dalle se fend devant elle, la fente se referme derrière */
 function seveSol(c,x0,x1,lt,t0,ti){const q=RGp(lt,t0,ti),f=1-RGp(lt,ti,ti+.35);if(q<=0||f<=0)return;const y=GYW+8,e=mix(x0,x1,RGe(q)),b=mix(x0,x1,Math.max(0,RGe(q)-.42)),N=14,P=[],dir=Math.sign(x1-x0);for(let i=0;i<=N;i++){const X=mix(b,e,i/N);P.push([X,y+Math.sin(X*.13)*2.6+Math.sin(X*.31)*1.6])}
   const L=(k,col)=>{const A=[],B=[];P.forEach((p,i)=>{const w=k*f*Math.sin(Math.min(1,(i+.6)/N*1.15)*Math.PI*.62);A.push([p[0],p[1]-w*.5]);B.push([p[0],p[1]+w*.5])});fil(c,A.concat(B.reverse()),col)};
@@ -106,8 +104,6 @@ function storm(c,T,k){if(k<=.01)return;c.save();c.fillStyle='rgba(6,8,26,'+.55*k
   for(let i=0;i<9;i++){const r=rnd(140+i),dep=i%3,x=x0-300+i*76+Math.cos(T*.9+i*.7)*(26+i*5)-(1-k)*(150+dep*50),y=6+dep*25-(1-k)*70+Math.sin(T*1.3+i)*5,w=120+r()*80,F=[];for(let j=0;j<=8;j++){const u=j/8;F.push([x-w+2*w*u,y+(10+r()*16+5*Math.sin(T*2+j+i))*Math.sin(u*Math.PI)+(j%2?9:0)])}const Q=spc(F.concat([[x+w*.8,y-40],[x,y-58],[x-w*.8,y-40]]),4),C=[['#171932','#272a4a','#4b4f7c'],['#1e2140','#31345a','#5b6090'],['#262a4c','#3d416c','#737aae']][dep];
     c.globalAlpha=.94*k;fil(c,Q,C[0]);fil(c,Q.map(q=>[q[0]+8,q[1]-13]),C[1]);if(fl){c.globalAlpha=.5*k;fil(c,Q.map(q=>[q[0]+4,q[1]-22]),C[2])}c.globalAlpha=.55*k;tr(c,Q.slice(2,30),C[2],1.4)}
   c.globalAlpha=1;if(fl)lueurB(c,x0,40,170,.35*k);c.restore()}
-/* le sol s'ouvre avant la pousse : une fente de sève qui s'étire, la terre se bombe */
-function fente(c,x,y,k){if(k<=0)return;const L=30*ez(k),P=[[x-L,y+2],[x-L*.45,y-1],[x-2,y+1.5],[x+L*.4,y-1.5],[x+L,y+1]],A=P.map((q,i)=>[q[0],q[1]-2.6*Math.sin(i/4*Math.PI)*k]),B=P.map((q,i)=>[q[0],q[1]+2.6*Math.sin(i/4*Math.PI)*k]);motte(c,x,y-1,k*.55,46,x|0);fil(c,A.map(q=>[q[0],q[1]-1.5]).concat(B.slice().reverse().map(q=>[q[0],q[1]+1.5])),'#0a0f0d');fil(c,A.concat(B.reverse()),SEV(.9));tr(c,P.slice(1,4),SEH(.9),1.1)}
 /* la terre remuée au bord des moitiés de souche qui s'enfoncent */
 function enfouir(c,k,a){if(k<=0||a<=0)return;c.save();c.globalAlpha*=a*Math.min(1,k*6);for(const [x,w,sd] of[[STX-150,175,3],[STX+160,175,8]]){const r=rnd(sd),F=[];for(let i=0;i<=10;i++){const u=i/10;F.push([x-w+2*w*u,STY+4-(5+r()*9)*Math.sin(u*Math.PI)])}for(let i=10;i>=0;i-=2)F.push([x-w+2*w*i/10,STY+9+(i%4)]);forme(c,spc(F,3),'#16201e',[[spc(F,3).map(q=>[q[0]+4,q[1]-7]),'#27352f']],'#495c4e',1)}c.restore()}
 /* tornade de foudre : des nappes de vent qui s'enroulent l'une dans l'autre, le ventre sombre, l'arête claire ; elle monte du sol, aspire, puis se défait vers le ciel */
@@ -148,4 +144,4 @@ function tourbillon(c,m,cols,C,r,k,on,lt,full,spin){const al=c.globalAlpha,a=on*
 function bord(c,C,r,on,full,lt){c.save();const al=c.globalAlpha*on,q=r*1.16;c.lineCap='round';
   for(let j=0;j<3;j++){const a0=lt*(full>0?1.2:3)+j*TAU/3;for(let i=0;i<6;i++){const a=a0+i*.255,z=Math.sin((i+.5)/6*Math.PI);c.globalAlpha=al*(.35+.6*z);c.strokeStyle=full>0?'#ffcf74':'#e1e6d2';c.lineWidth=(full>0?4.4:2.4)*z+.5;c.beginPath();c.arc(C[0],C[1],q+(j-1)*1.6,a,a+.275);c.stroke()}}
   if(full>0){c.strokeStyle='#ffe0a0';c.lineWidth=2.4;for(let i=0;i<9;i++){const a=i*TAU/9+.35*Math.sin(i*5),z=((lt*3.1+i*.37)%1),k=r*(1.28+.5*z);c.globalAlpha=al*(1-z);c.beginPath();c.moveTo(C[0]+Math.cos(a)*k,C[1]+Math.sin(a)*k);c.lineTo(C[0]+Math.cos(a)*(k+9*(1-z)+2),C[1]+Math.sin(a)*(k+9*(1-z)+2));c.stroke()}}c.restore()}
-return{VM,tourbillon,bord,fente,enfouir,tornado,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,branchArc,rameau,brP,seveSol,gust,pousse,storm,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};
+return{VM,tourbillon,bord,enfouir,tornado,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,rameau,seveSol,gust,pousse,storm,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};
