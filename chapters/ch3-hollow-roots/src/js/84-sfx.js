@@ -189,14 +189,11 @@ function sfxStep2(){
   ctrSfx2(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
-  if(m==='ko'){const u=gt-S.koT,H0=SP.p2.big.hit;
-    if(u>=H0&&!(z.ko&4)){z.ko|=4;sfx('thunder')}
-    if(u>=H0+.1&&!(z.ko&1)){z.ko|=1;sfx('massTear');sfx('rootsBreak')}
-    if(u>=H0+.05&&!(z.ko&32)){z.ko|=32;sfx('chefCry')}   /* le cri du chef frappé par la grande foudre */
-    if(u>=H0+SP.p2.split.fall[1]-.2&&!(z.ko&2)){z.ko|=2;sfx('fall')}   /* les deux moitiés touchent le sol */
-    if(u>=H0+1.7&&!(z.ko&64)){z.ko|=64;sfx('chefMoan')}   /* il s'affaisse à genoux en gémissant */
-    if(u>=H0+2.9&&!(z.ko&8)){z.ko|=8;sfx('kneel')}
-    if(u>=SP.p2.ko.end-1.5&&!(z.ko&16)){z.ko|=16;sfx('deep')}}}   /* le bruit sourd sous les profondeurs (texte de la carte de fin) */
+  if(m==='ko')finSfx2(z)}
+/* fin de la phase II : la foudre, les ronces, le cri, le bâton dans la souche, la chute, les pas, le dernier coup qui ne part pas, les genoux, le bâton au sol, les profondeurs (instants : SP.p2.fin) */
+const FIN2_S=(F=>[[SP.p2.big.hit,'thunder'],[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
+  [F.sol+.75,'chefEffort2'],[F.pas1[1],'staff'],[F.pas2[1],'staff'],[F.arme-.3,'chefCall'],[F.perd,'chefMoan'],[F.genou,'kneel'],[F.genou+.02,'fall'],[F.baton[1],'staff'],[F.sous,'deep']].sort((a,b)=>a[0]-b[0]))(SP.p2.fin);
+function finSfx2(z){const u=gt-S.koT;z.f2=z.f2||0;while(z.f2<FIN2_S.length&&u>=FIN2_S[z.f2][0])sfx(FIN2_S[z.f2++][1])}
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const COUNTER3={rage:'cR1',ult:'cFin'};
 /* contres des sorts simples (planche c3-contres v3) : [temps de la planche (s), effet] ; le coup porté (cImpact) part de lui-même à chaque impact (D3.ctrHits) */
@@ -269,7 +266,9 @@ function sfxStep3(){
 function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
   if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   /* l'onde de choc du dôme seule, plus de foudre (planche c3-boss-transitions) */
-  for(let i=0;i<9;i++)if(S.fall[i]>-8&&gt>=S.fall[i]&&!z.fl[i]){z.fl[i]=1;sfx('fall')}
+  if(u>=E.boom+.12&&!(z.ko&16)){z.ko|=16;sfx('rootsBreak')}   /* les racines de leur dos se rompent */
+  for(let i=0;i<9;i++)if(u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   /* chacun touche le sol à son tour */
+  if(u>=FIN1.sol(0)+1.34&&!z.fl[9]){z.fl[9]=1;sfx('fall')}   /* le bûcheron, à genoux, s'étend */
   if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
 /* cinématique d'entrée de la phase : trois villageois entrent, leurs racines jaillissent, le meneur fredonne (temps de SP.p1.intro) */
