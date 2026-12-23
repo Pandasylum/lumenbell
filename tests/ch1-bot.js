@@ -22,10 +22,10 @@ function sim(o){
   const imp=()=>{
     const R=T.getR(),Q=T.getQ(),G=T.getG();
     if(R){if(R.mode!=='play'||!R.atk)return null;const a=R.atk,h=a.hits.find(x=>!x.done);if(!h)return null;
-      return{t:h.at-a.t,k:h.k,id:a.hits.indexOf(h)+'/'+a.kind+'/'+a.t0,w:h.k==='breath'?T.getBRW():ACT,g:.06}}
+      return{t:h.at-a.t,k:h.k,id:a.hits.indexOf(h)+'/'+a.kind+'/'+a.t0,w:ACT,g:.06}}
     if(Q){if(Q.mode!=='play'||!Q.atk)return null;const a=Q.atk,h=a.hits.find(x=>!x.done);if(!h)return null;
       return{t:h.at-a.t,k:h.k,id:a.hits.indexOf(h)+'/'+a.kind+'/'+a.t0,w:ACT,g:.05}}
-    if(G.mode!=='play')return null;const b=G.boss,w=ACT,g=.06,fl=X.flwin+.03;
+    if(G.mode!=='play')return null;const b=G.boss,w=ACT,g=.06;
     switch(b.s){
       case 'windup':return{t:X.windup-b.t+(b.sk||X.strike),w,g};
       case 'rewind':return{t:.18-b.t+(b.sk||X.strike),w,g};
@@ -33,7 +33,7 @@ function sim(o){
       case 'sw1w':return{t:X.sw1w-b.t+X.sw1,w,g};case 'sw1':return{t:X.sw1-b.t,w,g};
       case 'swgap':return{t:X.swgap-b.t+X.sw2w+X.sw2,w,g};case 'sw2w':return{t:X.sw2w-b.t+X.sw2,w,g};case 'sw2':return{t:X.sw2-b.t,w,g};
       case 'sw3g':return{t:X.sw3g-b.t+X.sw3w+X.sw3,w,g};case 'sw3w':return{t:X.sw3w-b.t+X.sw3,w,g};case 'sw3':return{t:X.sw3-b.t,w,g};
-      case 'fl_in':return{t:(b.fli||X.fli)-b.t+X.flo,w:fl,g:0,fl:1};case 'fl_out':return{t:X.flo-b.t,w:fl,g:0,fl:1};
+      case 'fl_in':return{t:(b.fli||X.fli)-b.t+X.flo,w,g,fl:1};case 'fl_out':return{t:X.flo-b.t,w,g,fl:1};
       case 'fy_t':return{t:X.fyt-b.t+.3,w,g};case 'fy_j':return{t:.3-b.t,w,g};case 'fy_gap':return{t:X.fyg-b.t+X.fyt+.3,w,g};
       case 'rk_t':return{t:.5-b.t+.55,w,g};case 'rk_j':return{t:.55-b.t,w,g};
     }

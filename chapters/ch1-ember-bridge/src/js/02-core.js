@@ -8,11 +8,11 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
    depuis les rages (LB.rageHp, LB.hud.marks) ; l'aide visuelle est disponible partout sauf en Épreuve (LB.help) ;
    easy : aides et allègements, repères en cercle, seconde vie de la phase III raccourcie (PV communs de la phase III ; cut3 : coups gardés par sort au Clocher ; une seule rage, sans coup de queue en plus) ;
    hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie : FEU), bombe de braise qui conclut un sort à distance (seconde vie du Clocher : BOMBE), rages propres à la seconde vie du Clocher ;
-   fm : fenêtre du souffle ; fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
+   fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
 const DIFFS={
   easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
-  hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
+  hard:{jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
 /* Boule de feu du Difficile (Fonderie) : elle conclut un sort à distance et fait partie de sa série. gap : s après le dernier coup du sort ; tell : annonce à la gueule (s) ; fly : vol (s) ;
    p : chance par sort, jamais deux sorts de suite ; p2 : sorts qu'elle peut suivre. */
@@ -45,11 +45,11 @@ const CHAPTER={n:1,id:'ch1',
 /* Épreuve du feu : les 3 phases d'affilée, 4 PV au départ, tous les PV rendus entre les phases, une mort = retour à la phase I. */
 const RUN={on:false,max:4,cur:4,n:1,t:0,pt:[0,0,0],st:{},name:'tn'};
 function startHP(){return RUN.on?RUN.cur:DIFF.hp}
-let DIFF=LB.diff.use(DIFFS.normal),BRW=.2;
+let DIFF=LB.diff.use(DIFFS.normal);
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase */
 const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on});
 const RKX=[PX+330,PX+190,PX+440];
-const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flwin:.2,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   /* wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
+const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   /* wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
 T.fyt=.45;T.fyg=.15; /* fureur : annonce d'un jet, pause entre deux jets */
 T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; /* phase I : étourdissement fixe après un coup de marteau (non dernier / dernier), un souffle, une fureur ; le Veilleur a le temps de bloquer le coup suivant */
 const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâce) pour la difficulté en cours */
