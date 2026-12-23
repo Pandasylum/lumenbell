@@ -70,3 +70,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 2026-12-23 · Naissance du cerf
 - `BN.naitre` (45) : la bête et la souche ; `NAI` (48) : caméra, secousses, poussière, Veilleur. Instants : `SP.p3a.naiss` ; sons : `NAISL` (84-sfx). `TRZ.emerge` et `ults.split`, inutilisés, retirés.
+
+## 2026-12-23 · Intro et outro
+- `80-cine.js` : plans dans `intro[0..4]`, `outro[0..5]` ; `suite` (poses), `cam`, `foulee` (le pied posé ne glisse pas). `PERSO.vill` accepte `o.P` {lean, k (genoux), g (main), r} et `o.vide` ; `PERSO.sonneur` : `lean`, `tete`, `leve` ; `DEC.draw` : `o.perso`, peint derrière les bornes.
