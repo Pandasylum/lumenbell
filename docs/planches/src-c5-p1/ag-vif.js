@@ -34,14 +34,14 @@ function blesse(){const D=[[-9,-149],[-14,-141],[-8,-136],[-17,-129],[-11,-123],
   Q.tronc1=cale(160,190,80,180,c=>{c.drawImage(Q.tronc,...Q.tronc._b);const P='M-24 -140Q-31 -128 -30 -112L-26 -100L-16 -104L-12 -120L-13 -138Z';piece(c,P,[-32,-142,20,42],.5,{r:'lin',w:2.4});for(const L of [[[-27,-134],[-22,-124],[-24,-112]],[[-18,-137],[-17,-126],[-19,-114]]])ligne(c,L,T('lin',.14,.6),1.3);
     for(const [L,w] of [[[[-28,-119],[-22,-115],[-15,-114]],1.7],[[[-27,-111],[-21,-107],[-15,-107]],1.4]]){brise(c,L,T('lin',.0),w);brise(c,L.map(q=>[q[0]-.3,q[1]+1.7]),T('lin',.95,.8),.9)}},2.2);
   Q.cape1=cale(240,190,100,180,c=>{c.drawImage(AG.Q.cape,...AG.Q.cape._b);dechire(c,[[-20,0],[-20,-44],[-6,-50],[0,-38],[5,-52],[10,-35],[16,-43],[21,-27],[28,-36],[33,0]]);dechire(c,[[56,0],[60,-30],[64,-26],[68,-48],[72,-39],[76,-62],[80,-44],[84,-50],[87,-31],[92,-36],[96,0]]);for(const [x,y] of [[62,-31],[69,-46],[76,-62],[83,-49],[90,-35]])for(let i=0;i<3;i++)brise(c,[[x+i*1.500,y],[x+i*2-1,y+5+i*2],[x+i*2.4,y+9+i*2]],T('drap',.5),.8)},2.2);
-  /* deuxième blessure : tabard roussi et fendu */Q.tronc2=cale(160,190,80,180,c=>{c.drawImage(Q.tronc1,...Q.tronc1._b);dechire(c,[[2,-30],[-2,-52],[2,-60],[0,-74],[7,-62],[6,-48],[13,-30]]);const L=[[-20,-118],[-10,-108],[-12,-98],[2,-92]];brise(c,L,T('lin',0),2.8);brise(c,L.map(q=>[q[0]-.4,q[1]+1.900]),T('lin',.95,.8),1)},2.2)}
+  /* deuxième blessure : tabard roussi et fendu */Q.baton1=cale(60,200,30,190,c=>{c.drawImage(AG.Q.baton,...AG.Q.baton._b);dechire(c,[[-30,-190],[30,-190],[30,-112],[2.4,-112],[1.4,-124],[.3,-115],[-.8,-131],[-1.7,-118],[-2.6,-126],[-30,-126]]);for(const [x,y,z] of [[-2.2,-124,-108],[-.8,-130,-104],[1.4,-123,-106]]){brise(c,[[x,y],[x+.5,z]],T('cuir',.95),.9);brise(c,[[x+.9,y+2],[x+1.2,z]],T('cuir',.05),.7)}},2.6);Q.tronc2=cale(160,190,80,180,c=>{c.drawImage(Q.tronc1,...Q.tronc1._b);dechire(c,[[2,-30],[-2,-52],[2,-60],[0,-74],[7,-62],[6,-48],[13,-30]]);const L=[[-20,-118],[-10,-108],[-12,-98],[2,-92]];brise(c,L,T('lin',0),2.8);brise(c,L.map(q=>[q[0]-.4,q[1]+1.900]),T('lin',.95,.8),1)},2.2)}
 function init(){Q.tronc=AG.corps(1);blesse()}
 /* points du corps dans le monde ; tout dérive de la pose */
 const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,lant:1,bl:0,lev:0};
 function geo(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
   /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1)/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
   let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}const b1=pli(a1,h1,L1,P.sa==null?-1:P.sa);
-  return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at(186-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
+  return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
 /* la cape cuite, recopiée par bandes penchées : le bas d'une bande est le haut de la suivante, aucun escalier */
 function cape(c,P,t,G){const L=P.bl?Q.cape1:AG.Q.cape,[x,y,w,h]=L._b,n=26,k=L.width/w,top=G.U([6,-146]),dx0=top[0]-6,dy0=top[1]+146,W=P.vent||0,lv=P.lev||0,
@@ -52,15 +52,15 @@ function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=Math.max(.35
 /* v vitesse du corps, vl vitesse de la main à la lanterne (balancement) */
 function draw(c,P,t,o){o=o||{};const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
   /* appui : une ombre large et légère, puis une ombre franche sous chaque semelle */
-  const E0=ECART(P),pd=[0,1].map(i=>{const f=P.pieds&&P.pieds[i];return f?{x:(f.x-P.x)/K,h:f.h,r:f.r}:{x:E0[i],h:0,r:0}}),air=P.saut||0,al=1-.6*cl(air/60);
+  const E0=ECART(P),pd=[0,1].map(i=>{const f=P.pieds&&P.pieds[i];return f?{x:(f.x-P.x)/K,h:f.h,r:f.r}:{x:E0[i],h:0,r:0}}),air=P.saut||0,al=o.sansOmbre?0:1-.6*cl(air/60);
   c.fillStyle='rgba(6,5,8,'+.3*al+')';c.beginPath();c.ellipse((pd[0].x+pd[1].x)/2*K+6,1,(56+Math.abs(pd[1].x-pd[0].x)*.4)*(1-.25*cl(air/80)),6,0,0,TAU);c.fill();
-  pd.forEach((q,i)=>{const k=cl(1-(q.h+air)/34);c.fillStyle='rgba(4,4,7,'+.62*k+')';c.beginPath();c.ellipse((q.x-7)*K,(SOL[i]+2.4)*K,(20-5*(1-k))*K,3.1,0,0,TAU);c.fill()});c.translate(0,-air);c.scale(K,K);
+  pd.forEach((q,i)=>{const k=o.sansOmbre?0:cl(1-(q.h+air)/34);c.fillStyle='rgba(4,4,7,'+.62*k+')';c.beginPath();c.ellipse((q.x-7)*K,(SOL[i]+2.4)*K,(20-5*(1-k))*K,3.1,0,0,TAU);c.fill()});c.translate(0,-air);c.scale(K,K);
   cape(c,P,t,G);
   /* jambes : hanches au bassin, genoux vers le Veilleur, semelles posées */
   [[G.U([-13,-72]),.34,P.l1,P.g1],[G.U([15,-72]),.5,P.l2,P.g2]].forEach(([h,vv,l,ge],i)=>{const q=pli(h,[pd[i].x,SOL[i]-pd[i].h-(l||0)],LJ,1,1);membre(c,'cuisse',vv,h,q.E);c.save();c.translate(q.Z[0],q.Z[1]);c.rotate((ge||0)+pd[i].r);pose(c,botte(vv));c.restore();membre(c,'tibia',vv,q.E,[q.Z[0],q.Z[1]-3])});
   const haut=f=>{c.save();c.translate(0,HY+P.dy);c.rotate(-P.rot);c.translate(0,-HY+b*.6);f();c.restore()};
   haut(()=>tronc(c,P,bl>1?Q.tronc2:bl?Q.tronc1:Q.tronc));
-  const lan=P.pose2?null:G.h1,bat=()=>{c.save();c.translate(G.h2[0],G.h2[1]);c.rotate(P.st);c.translate(0,G.g);pose(c,AG.Q.baton);c.restore()};
+  const lan=P.pose2?null:G.h1,bat=()=>{c.save();c.translate(G.h2[0],G.h2[1]);c.rotate(P.st);c.translate(0,G.g);pose(c,P.casse?Q.baton1:AG.Q.baton);c.restore()};
   /* une épaule : le bras passe devant le buste et un pan du mantelet le suit : l'épaule reste couverte et attachée dans toutes les poses */
   const epaule=(S,E,v,nu)=>{membre(c,'haut',v,S,E);if(!nu)pan(c,S,E,.5)};
   const dx=P.deux,/* à deux mains, bras levés : le bras lointain passe derrière la tête */haut1=dx>.02&&G.h1[1]<G.U([0,-146])[1]&&G.h1[0]>G.a1[0]-6;
