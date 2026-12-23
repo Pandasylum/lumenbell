@@ -28,7 +28,7 @@ function cineBoss(){
   /* ===== Rust King (shown as Phase II) ===== */
   if(ph===1){CA[k==='in'?'entree':'mort'](t);return}   // 86-cine-ancien.js
   /* ===== Drowned Beacon (Phase III) ===== */
-  if(ph===3&&k==='in'){cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 42-p3-da.js) ; le geste appris reste celui du jeu
+  if(ph===3&&k==='in'){DA3().heros(t);cineGuard(t);S.heroDY=0;pharEntree(t);return}   // maquette A16 : la Sans-Fond sort de la carcasse et bâtit le Phare (84-cine-phases.js, 42-p3-da.js) ; le geste appris reste celui du jeu
   if(ph===3&&k==='out'){pharMort(t);return}   // maquette A12 : la mort reprise après le Glas, puis le plan final (45-p3-form2-da.js)
   if(ph===3&&k==='p2'){pharNaissance(t);return}   // une seule scène : le Phare s'effondre, la Sans-Fond sort de la caisse et se bâtit (45-p3-form2-da.js)
 }

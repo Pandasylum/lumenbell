@@ -44,9 +44,11 @@ js/48-p3-meduse.js
 js/49-p3-sorts.js
 js/49-p3-contres.js
 js/49-p3-cine.js
+js/49-phare-gestes.js
 js/50-counters.js
 js/51-voix-contres.js
 js/51-voix-ronde.js
+js/51-phare-contres.js
 js/52-fx.js
 js/54-stills.js
 js/61-menu-scene.js
@@ -64,6 +66,7 @@ js/86-cine-voix-mort.js
 js/86-cine-voix-entree.js
 js/86-cine-ancien-mort.js
 js/86-cine-ancien.js
+js/86-cine-phare-entree.js
 js/87-p3-form2-render.js
 js/88-cine-outro.js
 js/96-loop.js

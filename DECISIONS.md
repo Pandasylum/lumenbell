@@ -160,4 +160,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre I, blessures du Colosse codées : quatre crans, gardés jusqu'à la statue, posture effacée pendant ses attaques · docs/decisions/2026-12-23-c1-blessures-code.md
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
 - 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
+- 2026-12-23 · Chapitre II, le Phare : gestes, rages, contres et entrée (13,8 s) validés et codés ; le Veilleur marche à l'entrée · docs/decisions/2026-12-23-phare-animations.md
 - 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md

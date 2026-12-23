@@ -445,5 +445,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : la fin du Cri et des Échos tourne autour du Veilleur avant l'impact.
 - C2 : elle entre en passant de miroir en miroir ; vaincue, elle cache son visage, pleure, tend la main, puis sa robe se vide dans l'eau.
 
+- C2, le Phare Noyé : la bête bouge dans sa tour, arme ses coups et porte elle-même les lampes de la Nuit ; chaque contre lui renvoie son propre sort.
+- C2 : à l'entrée du Phare, elle arrache les pièces de l'épave une à une et bâtit sa tour sous les yeux du Veilleur.
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
