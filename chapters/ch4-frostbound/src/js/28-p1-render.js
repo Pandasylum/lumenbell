@@ -18,8 +18,8 @@ function etat(b,T){const F=S.f,o={yaw:b.yaw,marche:b.vit,w:0,br:b.tc==null?0:cl(
 function poseEntree(b,i,l,o,pz,y){const E=P1T.entree,pair=i%2===0,talk=1-es((l-(3+i*.3))/.6),ph=gt*1.6+i*.9+(pair?0:Math.PI),g=talk*Math.max(0,Math.sin(ph)),sig=es((l-7.6)/.8)*(1-es((l-10.4)/.8)),m=l-E.duree;
   b.yaw=o.yaw=pair?1-es((l-(3.4+i*.35))/1.6):0;pz={hn:[POSE.rest.hn[0]-10*g,POSE.rest.hn[1]-14*g],hf:POSE.rest.hf,palm:g>.3?'up':'hold'};o.bob=g*1.2;o.talk=talk*Math.max(0,Math.sin(ph-.6));
   o.w=i?es((l-(8.2+i*.18))/.3)*(1-es((l-(9.6+i*.1))/.6))*.8:sig;
-  if(!i){pz=mixPose(pz,POSE.lift,sig);if(m>0){const go=es((m-.3)/1.6)*(1-es((m-6.6)/1.4)),r=es((m-1.9)/1.6)*(1-es((m-5.4)/.9)),bx=P1D.PX(b.u-S.f.cam,y)-78*go;o.dx=-78*go;o.marche=bell((m-1.1)/.9)+bell((m-7.3)/.8);
-    pz=mixPose(pz,{hn:[(VX+77-bx)/b.s,(VY-124-y)/b.s],hf:POSE.rest.hf,palm:'up'},r)}}
+  if(!i){pz=mixPose(pz,POSE.lift,sig);if(m>0){const go=es((m-.3)/1.6)*(1-es((m-6.6)/1.4)),r=es((m-1.9)/1.6)*(1-es((m-5.4)/.9)),bx=P1D.PX(b.u-S.f.cam,y)-46*go;o.dx=-46*go;o.marche=bell((m-1.1)/.9)+bell((m-7.3)/.8);
+    pz=mixPose(pz,{hn:[(VX+76-bx)/b.s,(VY-94-y)/b.s],hf:POSE.rest.hf,palm:'up'},r)}}
   return pz}
 /* le Veilleur : il marche toujours ; saut, pas de côté, élan ramassé et chute se posent par-dessus la marche */
 function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0},p=S.pl,R=F.r1,e=F.ent;

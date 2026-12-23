@@ -4,12 +4,12 @@ Images du jeu (`main` 79267c7, téléphone paysage 915 × 412) et planches du C5
 
 Réponse de Kevin (23 déc., 1 h 20) : C1, C2, C3 ne rien toucher ; C4 : fin de P1 visible à l'ouverture de la porte, proposer la page (en-tête, nom en signes du II) et la main tendue ; C5 à corriger (transmis au fil des planches) ; C7 à ne pas oublier.
 
-En attente de son accord, C4 seul : `indices-c4.jpg` (avant / après). Essai de code, non appliqué : `src-indices/indices-c4.patch`.
+C4 validé sur `indices-c4.jpg` et appliqué au jeu (`docs/decisions/2026-12-23-indices-c4.md`).
 
 | Ch. | Scène | Indice | Statut | État | Proposition |
 | --- | --- | --- | --- | --- | --- |
-| IV | Outro, page | En-tête enclume et chaîne, nom en signes du II | validé | absent | proposé, planche 1 |
-| IV | Entrée P1 | Main tendue vers la lanterne | validé | mal visible (cachée derrière le sceptre) | proposé, planche 2 |
+| IV | Outro, page | En-tête enclume et chaîne, nom en signes du II | validé | absent | fait (planche 1) |
+| IV | Entrée P1 | Main tendue vers la lanterne | validé | mal visible (cachée derrière le sceptre) | fait (planche 2) |
 | IV | Fin P1 | Chaîne gelée qui se tend (dite par la carte) | validé | présente : visible quand la porte s'ouvre | laisser |
 | IV | Intro, plan 1 | Même plan de tour que l'outro du III, éteinte | validé | autre plan | laisser |
 | IV | P2, P3, fin, outro | Heaume vide, lanterne éteinte du Scribe, ligne de la page, tour V | validé | présents | |
