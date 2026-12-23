@@ -5,13 +5,10 @@
    et la gueule ensemble. Les bras sont des cordes musclées à pas fixe : la simulation avance avec la scène (deux pas par image) et ses poses sont gardées, donc même image à chaque passage.
    Repère des maquettes (sol G, centre TX), pièces et places de DA4 (45-p3-form2-da.js) ; la première image est celle du Glas.
    Planche validée : docs/planches/c2-mort-sans-fond.html ; décision : docs/decisions/2026-12-23-mort-sans-fond.md. */
-const FMO=K=>{const{G,TX,TAU,W,H,cl,lp,ei,eo,eio,seg01,rnd,gl,abs,P_,PC,LISTE,SOUCHE,CHUTE,CLOCHE,LAMP,mettre,lambeau}=K;
+const FMO=K=>{const{G,TX,TAU,W,H,cl,lp,ei,eo,eio,seg01,rnd,gl,abs,P_,PC,LISTE,SOUCHE,CHUTE,CLOCHE,LAMP,mettre,lambeau}=K,{piste}=CDA;
 const MZ={zaps:[.5,.72,.94,1.16,1.38,1.6,1.8],charge:1.95,grace:2.7,cri:2.92,agrippe:3.75,cede:4.95,lache:5.36,choc:5.66,
   rampe:[6.5,7.2],leve:7.75,retombe:8.35,yeux:[7.55,8.05,8.3,8.75],rompt:8.95,vide:9.25,encre:9.7,fenetres:9.3,fele:9.9,marche:[11.5,1.7],fin:13.8};
 const SOLB=G+25,NAP=[352,SOLB+3],RB=58;                                    /* sol du premier plan, flaque, rayon du corps */
-/* piste : valeurs reliées sans à-coup (Hermite monotone) */
-const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));m[0]=0;m[n-1]=0;for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
-  return t=>{if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m[i]+(3*u2-2*u3)*K[i+1][1]+(u3-u2)*h*m[i+1]}};
 const pic=(t,a,mo,de)=>t<a?0:t<a+mo?eo((t-a)/mo):Math.exp(-(t-a-mo)/de);
 const C_=MZ.choc;
 /* le corps : place, puis formes. af affaisse, et étire, lean penche, plie traîne du sommet, gon gonfle, fend ouvre la déchirure */

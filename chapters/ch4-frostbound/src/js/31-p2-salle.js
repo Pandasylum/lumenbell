@@ -154,4 +154,4 @@ const pierre=c=>c.drawImage(Q.trac,RZ.x-30,RZ.y-30,RZ.s+60,RZ.s+60);   /* le rem
 function avant(c,t,n){c.drawImage(Q.haut,X0,0,WW,250);c.drawImage(Q.bas,X0,410,WW,130);const g=(t*.35)%1;if(g<.25)LB.fx.etoile(c,-52+g*60,470-g*50,7*Math.sin(g*4*Math.PI),4,.3,'#fbfff6',.3);
   const a=c.globalAlpha;c.globalAlpha=a*(.8+.2*n);c.drawImage(Q.vig,X0,0,WW,H);c.globalAlpha=a}
 const RONDE=PANES.map((p,i)=>p.ring===2?i:-1).filter(i=>i>=0),vitreA=d=>PANES.findIndex(p=>p.ring===2&&Math.abs(Math.cos(p.a)-Math.cos(d*Math.PI/180))<.02&&Math.abs(Math.sin(p.a)-Math.sin(d*Math.PI/180))<.02);
-return{prepare,fond,clair,vie,avant,pierre,rosace,chute,eclat,lueur,chaleur,PANES,ROSEP,RONDE,SOL,VISE,SOURCE,vitreA,X0,WW}})();
+return{lustre,prepare,fond,clair,vie,avant,pierre,rosace,chute,eclat,lueur,chaleur,PANES,ROSEP,RONDE,SOL,VISE,SOURCE,vitreA,X0,WW}})();

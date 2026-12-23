@@ -105,11 +105,7 @@ function bas(){return LB.cacheLayer(WW,130,c=>{c.translate(E,-410);const G=(x,y,
   poly(c,[[826,474],[960+E,450],[960+E,H+4],[800,H+4]],T('bois',.09));poly(c,[[812,474],[960+E,446],[960+E,458],[822,486]],T('bois',.32));brise(c,[[812,474],[960+E,446]],T('bois',.8),1.6);poly(c,[[812,474],[822,486],[806,H+4],[794,H+4]],T('bois',.04));for(let i=0;i<4;i++)brise(c,[[840+i*80,484-i*14],[836+i*82,H]],T('bois',.02),1.6);glacons(c,826,960+E,480,20,143,15);
   /* encrier gelé, plume prise dans la glace */
   c.save();c.translate(1004,446);poly(c,[[-15,0],[-12,-20],[12,-20],[15,0]],T('verre',.14));poly(c,[[-13,-2],[-10,-18],[-2,-18],[-4,-2]],T('verre',.5));poly(c,[[-8,-20],[8,-20],[7,-27],[-7,-27]],T('fer',.36));neige(c,-11,11,-27,4,145,-1);cristal(c,10,-4,.7,22,4,0);cristal(c,-11,0,-.5,16,3.4,0);c.restore()},{k:kM(1.25)})}
-const lustre=()=>LB.cacheLayer(150,140,c=>{c.translate(75,8);const f=v=>T('fer',v);/* chandelier de fer : couronne, bougies mortes, glaçons */for(const s of [-1,1]){ligne(c,[[0,4],[s*30,14],[s*56,52]],f(.2),4);ligne(c,[[0,3],[s*30,12],[s*56,50]],f(.66),1)}poly(c,[[-6,-4],[6,-4],[9,20],[-9,20]],f(.26));poly(c,[[-6,-4],[-2,-4],[-4,20],[-9,20]],f(.7));
-    c.strokeStyle=f(.1);c.lineWidth=10;c.beginPath();c.ellipse(0,56,60,13,0,0,TAU);c.stroke();c.strokeStyle=f(.3);c.lineWidth=7;c.beginPath();c.ellipse(0,56,60,13,0,0,Math.PI);c.stroke();c.strokeStyle=f(.8);c.lineWidth=1.3;c.beginPath();c.ellipse(0,53,60,13,0,.1,Math.PI-.1);c.stroke();
-    for(let i=0;i<9;i++){const a=i/9*TAU+.2,x=Math.cos(a)*58,y=55+Math.sin(a)*12,h=12+((i*5)%4)*3;poly(c,[[x-3.4,y],[x+3.4,y],[x+3,y-h],[x-3,y-h]],T('neige',.34));poly(c,[[x-3.4,y],[x-.6,y],[x-.6,y-h],[x-3,y-h]],T('neige',.86));brise(c,[[x,y-h],[x+1,y-h-4]],f(.1),1.2)}
-    neige(c,-52,52,46,5,161,-1);glacons(c,-58,58,66,30,163,9)},{k:Math.min(LB.dpr,1.6)});
-const Q=cuve('salle',{salle,bas,lus:lustre},['p3','intro','outro']);
+const Q=cuve('salle',{salle,bas,lus:P2D.lustre},['p3','intro','outro']);
 return{livres,feuille,cla,travee,colonne,glac:glacons,E,X0,WW,Q,og}})();
 if(!K4.R.verre)Object.assign(K4.R,{verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4']});
 /* ---------- la vie de la salle : lustre, neige par la vitre, givre en suspens, gouttes, rouleau ---------- */
