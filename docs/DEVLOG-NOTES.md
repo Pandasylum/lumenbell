@@ -482,3 +482,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : l'intro et l'outro s'animent. Un pêcheur tire sa barque, la mer reprend une rame, une lumière traverse le beffroi ; au matin une mouette se pose sur l'épave, une Flèche se brise, et le vrai Cerf du Chapitre III sort de la brume.
 - C2 : les trois boss sortent vraiment abîmés de chaque rage. Le miroir et la robe de la Voix cèdent, l'Ancien perd les tôles de son bras puis son torse s'ouvre, la Sans-Fond laisse des bras et un morceau de son dôme ; ils gardent ces plaies jusqu'à leur mort.
 - C1 : relancer la phase depuis la pause pendant une scène ne fait plus disparaître les barres de vie ; la pause ne reste plus ouverte derrière une carte ou le menu.
+- Le jeu rend plus vite la mémoire des menus et des titres une fois refermés : moins de risque de saccade au début d'un combat sur téléphone. Rien ne change à l'image.

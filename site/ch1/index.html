@@ -2922,7 +2922,8 @@ LB.MENU_SCENE_T={S:1.5,
 LB.menuScene=(id,faire)=>{
   const T=LB.MENU_SCENE_T,S=LB.pc?Math.max(T.S,LB.dpr):T.S,V=LB.vol,menu=document.getElementById('menu'),cv=document.getElementById(id);if(!menu||!cv)return null;
   const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0;
-  const calque=(draw,o)=>{o=o||{};const m=o.m==null?18:o.m,x0=o.x0==null?-E-m:o.x0,x1=o.x1==null?960+E+m:o.x1,y0=o.y0||0,y1=o.y1==null?540:o.y1,k=o.k||S,e=V.mk(Math.round((x1-x0)*k),Math.round((y1-y0)*k)),q=e.getContext('2d');
+  const suivi=LB.mem.tracker();   
+  const calque=(draw,o)=>{o=o||{};const m=o.m==null?18:o.m,x0=o.x0==null?-E-m:o.x0,x1=o.x1==null?960+E+m:o.x1,y0=o.y0||0,y1=o.y1==null?540:o.y1,k=o.k||S,e=suivi.add(V.mk(Math.round((x1-x0)*k),Math.round((y1-y0)*k))),q=e.getContext('2d');
     q.scale(k,k);q.translate(-x0,-y0);draw(q);return{e,x:x0,y:y0,w:x1-x0,h:y1-y0,bx:V.decoupe(e)}};
   const A={E:0,S,calque,
     pose(b,dx,dy,a){if(a!=null)c.globalAlpha=a;V.pose(c,b.e,b.bx||(b.bx=V.decoupe(b.e)),b.x+(dx||0),b.y+(dy||0),b.w,b.h);if(a!=null)c.globalAlpha=1},
@@ -2931,7 +2932,7 @@ LB.menuScene=(id,faire)=>{
     file(b,t,y,v,n,a,seed){const r=V.rn(seed),sp=960+2*E+b.w*1.2;for(let i=0;i<n;i++){const x=((r()*sp*.4+i*sp/n+t*v*(.8+r()*.4))%sp+sp)%sp-E-b.w*1.1;c.globalAlpha=a*(.75+.25*Math.sin(t*.23+i*2.1));c.drawImage(b.e,x,y+(r()-.5)*b.h*.3,b.w,b.h)}c.globalAlpha=1},
     lisere(src,fill,rim,dx,dy,a){const w=src.width,h=src.height,teint=(e,col)=>{const m=V.mk(w,h),q=m.getContext('2d');q.drawImage(e,0,0);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,w,h);return m};
       const m=teint(src,rim),n=V.mk(w,h),p=n.getContext('2d');p.drawImage(src,-dx,-dy);p.globalCompositeOperation='source-in';p.drawImage(src,0,0);p.fillStyle=fill;p.fillRect(0,0,w,h);
-      const o=teint(src,fill),z=o.getContext('2d');z.globalCompositeOperation='source-atop';z.globalAlpha=a==null?1:a;z.drawImage(m,0,0);z.globalAlpha=1;z.globalCompositeOperation='source-over';z.drawImage(n,0,0);return o}};
+      const o=teint(src,fill),z=o.getContext('2d');z.globalCompositeOperation='source-atop';z.globalAlpha=a==null?1:a;z.drawImage(m,0,0);z.globalAlpha=1;z.globalCompositeOperation='source-over';z.drawImage(n,0,0);LB.mem.zero(m);LB.mem.zero(n);return suivi.add(o)}};
   const scene=faire(A);
   const repere=()=>{c.setTransform(S,0,0,S,E*S,0);c.globalAlpha=1};
   function image(t,R){
@@ -2941,14 +2942,15 @@ LB.menuScene=(id,faire)=>{
     if(!tout){const a=Math.round(bande*h),b=Math.round((bande+1)*h);c.beginPath();c.rect(0,a,cv.width,b-a);c.clip()}
     repere();try{scene.lent(c,t,R)}finally{c.restore();c=cx}
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(fond,0,0);repere();scene.vif(c,t,R)}
+  const rend=()=>{scene.libere();suivi.free();LB.mem.zero(fond);fond=fx=null;pret=false};
   function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,scene.max==null?T.large:scene.max,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
-    A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;fond=null;scene.build();pret=true}
-  const libere=()=>{vide=0;if(ouvert)return;scene.libere();fond=fx=null;pret=false;cv.width=cv.height=1};
+    A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;suivi.free();LB.mem.zero(fond);fond=null;scene.build();pret=true}
+  const libere=()=>{vide=0;if(ouvert)return;rend();cv.width=cv.height=1};
   function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}
   function marche(){if(vide){clearTimeout(vide);vide=0}prepare();if(LB.motion.reduced()){image(T.fixe,true);return}if(raf)return;t0=performance.now()-T.fixe*1000;last=0;raf=LB.loop.add(boucle)}
   function maj(){const o=!menu.hidden&&!document.hidden&&!LB.cine.active();if(o===ouvert)return;ouvert=o;if(o){marche();return}
     if(raf){LB.loop.remove(raf);raf=0}if(!document.hidden&&!vide)vide=setTimeout(libere,T.libere*1000)}
-  LB.mem.onLost(()=>{if(!pret)return;scene.libere();fond=fx=null;pret=false;if(ouvert)marche()});   
+  LB.mem.onLost(()=>{if(!pret)return;rend();if(ouvert)marche()});   
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);addEventListener('resize',()=>{if(ouvert)marche()});
   LB.cine.guette(maj);maj();return{}};
@@ -3098,7 +3100,8 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
     let X=pad;parts.forEach((q,i)=>{let s='',a=0;for(const ch of q[0]){s+=ch;const b=m.measureText(s).width;adv.push([X+a,b-a]);a=b}X+=ws[i]});
     return{parts,ws,size,ls,ombre,grain,lum,w,h,k,pad,base,W,desc,adv}}
   let C={};const garde=(cle,f)=>C[cle]||(C[cle]=f());LB.mem.onLost(()=>{C={}});
-  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;
+  LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){[C[k].ombre,C[k].grain,C[k].lum].forEach(LB.mem.zero);delete C[k]}}});
+  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
     const plein=()=>{c.drawImage(A.ombre,x0,y0,A.w,A.h);c.font=police(A.size);espace(c,A.ls);const un=A.parts.length===1;c.textAlign=un?'center':'left';let x=un?cx:x0+A.pad;A.parts.forEach((q,i)=>{c.fillStyle=q[1];c.fillText(q[0],x,y);x+=A.ws[i]});c.drawImage(A.grain,x0,y0,A.w,A.h)};
     c.save();const g=c.globalAlpha,pose=u>=(n-1)*L.pas+L.monte;if(pose)plein();
     for(let i=0;i<n;i++){const v=u-i*L.pas;if(v<=0)break;const e=ez(v/L.monte),f=ez(v/L.eclat[0])*(1-ez((v-L.eclat[1])/L.eclat[2]));if(pose&&f<.01)continue;
@@ -9083,7 +9086,7 @@ function build(){const E=A.E,S=A.S;vx=lp(124,24,cl(E/120));pEns();
   {const t=x;t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#000';t.fillRect(0,0,w,h)}
   const o=A.lisere(e,'#26132f','#f4c9a4',-2.6*S,-1.1*S,.9),q=o.getContext('2d');q.globalCompositeOperation='source-atop';q.globalAlpha=MS_T.matiere;q.drawImage(peint,0,0);q.globalAlpha=1;q.setTransform(S,0,0,S,0,0);
   B(q,null,[540,40,420,260],70,'rgba(120,70,98,.2)',5,-.5,46,9);B(q,null,[620,60,340,260],60,'rgba(12,5,20,.4)',7,-.4,50,11);q.fillStyle=lg(q,0,140,0,240,[[0,'rgba(108,66,92,0)'],[1,'rgba(108,66,92,.95)']]);q.fillRect(0,100,960,300);q.fillStyle=lg(q,770,0,850,0,[[0,'rgba(52,34,76,0)'],[1,'rgba(52,34,76,.9)']]);q.fillRect(760,0,200,540);
-  q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,176,0,250,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);q.fillStyle=lg(q,776,0,838,0,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);ombre=LB.vol.serre({e:o,x:0,y:0,w:960,h:540,bx:LB.vol.decoupe(o)});
+  q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,176,0,250,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);q.fillStyle=lg(q,776,0,838,0,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);ombre=LB.vol.serre({e:o,x:0,y:0,w:960,h:540,bx:LB.vol.decoupe(o)});LB.mem.zero(e);LB.mem.zero(peint);
   const fin=(q,x0,x1,m)=>{q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,x0,0,x1,0,[[0,'rgba(0,0,0,0)'],[m,'#000'],[1-m,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(x0,0,x1-x0,600)};
   banc=A.calque(q=>{q.save();q.translate(470,146);nuee(q,{w:700,h:220,z:34,seed:21,R:NU,lx:150,larg:430,b:.34,dos:2});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,262,0,345,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,1300,540);fin(q,470,1170,.2)},{x0:470,x1:1170,y0:142,y1:356});
   banc2=A.calque(q=>{q.save();q.translate(-E-40,246);nuee(q,{w:1040+2*E,h:110,z:22,seed:35,R:NU,lx:L[0]+E+40,larg:560,b:.24,dos:1});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,318,0,362,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(-E-40,0,1400,540)},{m:40,y0:240,y1:366});

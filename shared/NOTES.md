@@ -170,3 +170,7 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 23 déc. 2026 · Une seule fenêtre à la fois
 
 `LB.scene.passe()` ferme la pause avant de mener la scène à sa fin ; `LB.pause.show()` ne fait rien quand le menu est ouvert (perte de la fenêtre en combat). Contrôlé dans tous les chapitres par `tests/squelette-page.js` (`regles`, cas « déjà vue »).
+
+## 23 déc. 2026 · Calques rendus sans attendre le navigateur
+
+`LB.menuScene` suit les calques de `A.calque` et `A.lisere` (`LB.mem.tracker`) et les vide avec la scène : une scène de menu ne garde aucun de ces calques après `libere()`. `LB.charte.mots` : ensemble `titres` de `LB.mem`, libéré après le dernier dessin ; un titre seulement préparé (`LB.prep`, ou u <= 0) n'est pas rendu.

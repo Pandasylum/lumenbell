@@ -74,3 +74,6 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 2026-12-23 · Intro et outro
 - `80-cine.js` : plans dans `intro[0..4]`, `outro[0..5]` ; `suite` (poses), `cam`, `foulee` (le pied posé ne glisse pas). `PERSO.vill` accepte `o.P` {lean, k (genoux), g (main), r} et `o.vide` ; `PERSO.sonneur` : `lean`, `tete`, `leve` ; `DEC.draw` : `o.perso`, peint derrière les bornes.
+
+## 2026-12-23 · Calques du tas
+- `36-chef-masse.js` : `TAS.marge` et `TAS.trop` ; le canvas peut être plus grand que le dessin, la taille utile est `L.w`, `L.h`.
