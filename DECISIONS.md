@@ -173,3 +173,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre III, entrées des trois phases animées (12,2, 13,6 et 15,3 s) : chacun se transforme à sa façon, le chef tire les siens à lui, la souche se hisse hors de terre · docs/decisions/2026-12-23-c3-entrees.md
 - 2026-12-23 · Chapitre I, sorts et contres du Colosse repeints : marteau, orbe, contre de la rage, tornades, lame, rayon ; instants inchangés · docs/decisions/2026-12-23-c1-sorts.md
 - 2026-12-23 · Chapitre III, de la souche au cerf : trois battements, elle éclate, le cerf s'arrache et bondit ; même durée (9,4 s) · docs/decisions/2026-12-23-c3-naissance.md
+- 2026-12-23 · Chapitre I, entrées du Colosse refaites aux trois phases (8,5 s, 5,85 s, 6,1 s), il attend 1,2 s avant sa première attaque au pont · docs/decisions/2026-12-23-c1-entrees.md

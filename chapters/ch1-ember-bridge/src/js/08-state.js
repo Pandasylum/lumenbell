@@ -42,24 +42,13 @@ function start(){
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
 }
 /* entrées de phase : la scène (LB.scene : passable une fois vue, rien en Épreuve), puis la carte, puis le combat, comme aux autres chapitres */
-function entre1(){G.mode='intro';G.it=0;G.ix=COL_V.entree.dist;G.sx=1;G.ib=0;G.ir=false;G.pl.x=-60;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
+function entre1(){G.mode='intro';G.it=0;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
 function finEntree1(){
-  LB.scene.fin();G.mode='play';G.boss.wait=1.2;G.ix=0;G.sx=1;G.ib=0;G.pl.x=PX;say(_('Fight started.','Combat lancé.'));
+  LB.scene.fin();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
   if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
-  G.it+=dt;const T=G.it,p=G.pl;
-  if(!G.i0){G.i0=true;boom(1.6,.1);whoosh(1.2,.05,true)}
-  if(T<2.2){const h=Math.floor(T*7.5/Math.PI);if(h!==G.ih){G.ih=h;footfall(false)}}
-  /* le Veilleur arrive par la gauche et prend position ; le Colosse arrive par la droite */
-  p.x=T<2.2?-60+(PX+60)*es(T/2.2):PX;
-  G.ix=colEntreeX(T);   /* il entre à pas lents (28-p1-render.js : colPieds), le pas sonne quand le pied se pose */
-  G.sx=1;
-  G.ib=T<2.2?Math.abs(Math.sin(T*7.5))*4*(1-es(clamp01((T-1.7)/.5))):0;
-  if(T<2.2&&Math.random()<.25)G.sparks.push({x:p.x-14,y:DECK-2,vx:rand(-50,-10),vy:-rand(10,40),g:200,life:.35,max:.35,col:'#9a8a9e',sz:rand(2,3)});
-  if(T>=2.2&&!G.is){G.is=true;dust(PX,DECK);snd('tintement-c1',.5,{rate:1.15})}
-  if(T>=COL_V.entree.cri&&!G.ir){G.ir=true;G.shake=reduce?0:10;G.flash=.3;roar();boom(.8,.14)}
-  if(T>=COL_V.entree.fin)finEntree1()
+  const a=G.it;G.it+=dt;finPas(E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
 }
 function press(){
   if(paused)return;

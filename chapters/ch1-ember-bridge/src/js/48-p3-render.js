@@ -20,7 +20,6 @@ function drawBoss3(){
   GST.suit(R,3);
   const ob=bossPose3(),t=R.time;
   const o=DYN.garde(GST.clocher(col3Pose,ob));
-  if(R.mode==='intro')col3Warm(ctx);
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
   COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
@@ -81,14 +80,14 @@ function drawHero3(){
   /* le Veilleur commun (LB.drawWatcher) ; la phase donne sa géométrie : sceptre en main, garde levée, contres */
   const c3=R.cn;
   const play=R.mode==='play',low=p.s==='down'||p.s==='hurt';
-  const pose=R.mode==='intro'?(R.t<P3_IN.walk?'walk':'idle'):!play?'idle':c3?'cast':p.s==='act'?'block':low?(p.s==='down'?'down':'hurt'):'idle';
+  const pose=!play?'idle':c3?'cast':p.s==='act'?'block':low?(p.s==='down'?'down':'hurt'):'idle';
   /* hors contres, entrée et coup de boule : la posture et la tenue du bâton de la phase I (bâton planté, garde « block » commune) */
-  const commun=R.mode!=='intro'&&!c3&&!(low&&p.lasso);
+  const commun=!c3&&!(low&&p.lasso);
   if(commun){const up=p.s==='act',Q=LB.WATCHER_POSES.block(up?clamp01(p.t/.08):0);
     LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:0,rot2:low?.12:0,sx:1,sy:1,
       breath:pose==='idle'&&play,hand:Q.hand,staff:Q.staff,glow:up?1:.25,lanternCol:LB.watcherLanternCol(p,up)})}
   else LB.drawWatcher(ctx,h.x,DECK+(h.y||0),pose,t,{dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:h.sy,
-    breath:pose==='idle'&&(play||R.mode==='intro'),hand:pose==='walk'?undefined:h.hand,staff:pose==='walk'?undefined:baton3(h.hand,h.sa),   /* entrée : bâton droit de la marche */
+    breath:pose==='idle'&&play,hand:h.hand,staff:baton3(h.hand,h.sa),   /* entrée : bâton droit de la marche */
     glow:p.s==='act'?1:Math.max(.3,h.glow||0),
     lanternCol:LB.watcherLanternCol(p,p.s!=='recover'&&(p.s==='act'||h.glow>0))});
   if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,HD('block').act,{plain:true});
@@ -335,6 +334,7 @@ function drawHints3(){
   LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération sous les pieds : repère d'aide, jamais rouge (la lanterne l'est) */
 }
 function renderR(){
+  if(R.mode==='intro'){ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx);ENT3.render(ctx,R.t);return}   /* son entrée : 49-entrees.js ; dessous, une pièce du combat se prépare par image */
   if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FINV.render(ctx,R.fin.t,RUN.on?LB.scene.chute():0);else FINCINE.render(ctx,FIN.fin+(R.st||0));return}   /* le final : 49-p3-fin.js, 49-p3-end.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
@@ -359,8 +359,6 @@ function renderR(){
   BEL3.vig(ctx);
   fxBlesse(R.hurt);
   let fade=0;
-  if(R.mode==='intro')fade=1-clamp01(R.t/.8);
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
-  if(R.mode==='intro')planEntree(ctx,P3_IN,R.t,P3_IN.nom,LORE[3].eye);
 }

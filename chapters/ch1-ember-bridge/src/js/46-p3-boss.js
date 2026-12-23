@@ -284,7 +284,7 @@ function col3AtkSort(a){
 function col3Pose(ob){
   const a=R.atk,t=R.time;
   COL3.m={};
-  if(t<COL3.lastT||R.mode==='intro'||(COL3.foudre1!=null&&t<COL3.foudre1)){COL3.last=null;COL3.lastT=-9;COL3.cs=null;COL3.foudre1=null;COL3.rf=0;COL3.rfT=-9;COL3.atk=null;COL3.ko=0;COL3.hp=null;COL3.ep=null}   /* nouvelle partie (Réessayer) : l'horloge repart de 0, on oublie la dernière pose, le contre, la rage et l'enclume brisée de la partie précédente */
+  if(COL3.jeu!==R||t<COL3.lastT||(COL3.foudre1!=null&&t<COL3.foudre1)){COL3.jeu=R;COL3.last=null;COL3.lastT=-9;COL3.cs=null;COL3.foudre1=null;COL3.rf=0;COL3.rfT=-9;COL3.atk=null;COL3.ko=0;COL3.hp=null;COL3.ep=null}   /* nouvelle partie (Réessayer) : l'horloge repart de 0, on oublie la dernière pose, le contre, la rage et l'enclume brisée de la partie précédente */
   col3Suivi(a);
   const fb=col3Fb(ob);
   let po=a?col3Atk(a):null;

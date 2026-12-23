@@ -84,7 +84,7 @@ const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,char
   /* 4. il fume, il ne tient plus que d'une aile */
   if(t>T.fini&&t<T.choc+.2)[0,1,2,3].forEach(i=>fumee(c,co[0]-30+i*22,co[1]-30-i%2*24,t-T.fini-i*.3,4,210+i));
   drawPfx();c.restore();c.drawImage(pVig(),0,0,W,H);noir(c,ez((t-T.noir[0])/(T.noir[1]-T.noir[0])))}
- return{/* court : en Épreuve, la scène s'arrête là, au noir */
+ return{gerbeL,gouttes,rides,/* court : en Épreuve, la scène s'arrête là, au noir */
  render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=(court||T.noir[1])){noir(c,1);return}   /* sous la carte : rien à dessiner */
   c.save();scene(c,t);c.restore();RACCORD.pose(c,t);if(court)noir(c,ez((t-court+.5)/.45))}}})();
 /* ce qu'on entend, et ce que le coup change : dégât, blessures */
