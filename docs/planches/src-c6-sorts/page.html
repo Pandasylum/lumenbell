@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>/*TITRE*/</title>
+<style>/*FONTS*/
+:root{--bg:#120f1c;--line:#43385e;--tx:#efeaf5;--mut:#aea4c0;--acc:#bb8bff;--or:#ffd58a}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1400px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}p{color:var(--mut);margin:4px 0 10px;max-width:84ch}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#0d0a16}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar b{font:600 16px "Alegreya SC",serif;color:var(--acc);width:92px}button{background:#261f38;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#54407f;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tl{height:22px;display:flex;align-items:center;cursor:pointer}#tl div{position:relative;height:6px;background:#261f38;width:100%}#tl i{display:block;height:100%;background:var(--acc);width:0}#tl s{position:absolute;top:-3px;height:12px;min-width:3px;background:#8a78ad}#tl s.o{background:var(--or)}
+#ge{min-height:36px}#ge span{border:1px solid var(--line);border-radius:14px;padding:3px 12px;color:var(--mut)}#ge span.on{background:var(--acc);border-color:var(--acc);color:#120f1c}#ge span.o{border-color:#7a6232;color:var(--or)}#ge span.o.on{background:var(--or);color:#2a1c08}
+@media(max-height:480px){h1{display:none}body{padding:4px 8px}canvas{width:auto;max-width:100%;height:calc(100vh - 34px);margin:0 auto}}
+#ge span.r{border-style:dashed}#ge span.r.on{background:#efeaf5;border-color:#efeaf5}#tl s.r{background:#efeaf5;opacity:.75}#pv table{border-collapse:collapse;margin:14px 0 4px}#pv th,#pv td{border:1px solid var(--line);padding:6px 14px;text-align:left}#pv th{font-weight:600;color:var(--acc)}#pv caption{text-align:left;color:var(--mut);padding:4px 0}#pv{overflow-x:auto}
+</style></head><body>
+<h1>/*TITRE*/</h1>
+<canvas id="cv"></canvas><div id="tl"><div><i></i></div></div><div class="bar" id="ge"></div><p id="txt"></p>
+<div class="bar"><button id="pause">Pause</button><button id="lent">Ralenti</button></div><div id="vues"></div><div id="pv">/*PV*/</div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),x=cv.getContext('2d');let cur=0,t=0,amb=3,last=0,stop=false,vit=1,G=[];
+let fin=Math.min(2,devicePixelRatio||1),lents=0;const fit=()=>{const r=cv.getBoundingClientRect().width,d=fin;cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
+const dessine=()=>{const k=cv.height/540,p=PL.plans[cur];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,amb);$('#tl i').style.width=t/p.len*100+'%';G.forEach(g=>g[4].classList.toggle('on',t>=g[0]&&t<=g[1]))};
+const va=i=>{cur=i;t=0;const p=PL.plans[i];document.querySelectorAll('#vues button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').innerHTML=p.note||'';$('#ge').innerHTML='';const d=$('#tl div');d.querySelectorAll('s').forEach(e=>e.remove());G=p.gestes;G.forEach(g=>{const s=document.createElement('span');s.textContent=g[2];if(g[3])s.className=g[3]===2?'r':'o';$('#ge').appendChild(s);g[4]=s;const m=document.createElement('s');if(g[3])m.className=g[3]===2?'r':'o';m.style.left=g[0]/p.len*100+'%';m.style.width=(g[1]-g[0])/p.len*100+'%';d.appendChild(m)});dessine()};
+let gr='';PL.plans.forEach((q,i)=>{if(q.g!==gr){gr=q.g;const r=document.createElement('div');r.className='bar';r.innerHTML='<b></b>';r.firstChild.textContent=gr;$('#vues').appendChild(r)}const b=document.createElement('button');b.textContent=q.lab;b.onclick=()=>va(i);$('#vues').lastChild.appendChild(b)});
+$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};$('#lent').onclick=e=>{vit=vit===1?.35:1;e.currentTarget.classList.toggle('on',vit!==1)};
+$('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();t=(e.clientX-r.left)/r.width*PL.plans[cur].len;dessine()};
+PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop||window.__arret)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.022?lents+1:Math.max(0,lents-.5);if(lents>20&&fin>.8){fin=Math.max(.8,fin*.8);lents=0;fit()}t+=dt*vit;amb+=dt*vit;if(t>PL.plans[cur].len)t=0;dessine()})(0);window.PL=PL})()
+</script></body></html>
