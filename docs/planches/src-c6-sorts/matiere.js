@@ -6,7 +6,7 @@ const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,chaine}=K6,PI=Math.P
 const jour=x=>.5+.1*ez((x-420)/160)*(1-ez((x-860)/120));
 /* nuage peint : B = amas [x, y, r] ; une seule masse par ton : dessous sombre, corps, puis quelques dessus éclairés (pas une perle par amas). v ton */
 function amas(c,B,dx,dy,k,garde){c.beginPath();B.forEach(([x,y,r],i)=>{if(r<.8||garde&&H2(i,41)<garde)return;const X=x+r*dx,Y=y+r*dy,R=r*k,n=9,w=i*1.7+(x+y)*.012,P=j=>{const e=j%n,z=R*(.74+.52*H2(e,i%29)),b=w+e*TAU/n;return[X+Math.cos(b)*z*1.16,Y+Math.sin(b)*z*.86]};let p=P(0),q=P(1);c.moveTo((p[0]+q[0])/2,(p[1]+q[1])/2);for(let j=1;j<=n;j++){p=P(j);q=P(j+1);c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}});c.fill()}
-function nuage(c,B,v,a){if(!B.length)return;c.save();c.globalAlpha*=a==null?1:a;for(const [dx,dy,k,q,g] of [[.04,.12,1.06,-.2,0],[0,0,1,-.09,0],[-.14,-.22,.66,.0,.35],[-.24,-.4,.34,.08,.72]]){c.fillStyle=T('poudre',cl(v+q));amas(c,B,dx,dy,k,g)}c.restore()}
+function nuage(c,B,v,a){if(!B.length)return;c.save();c.globalAlpha*=(a==null?1:a)*.62;for(const [dx,dy,k,q,g] of [[.03,.08,1.1,-.12,0],[0,0,.98,-.05,0],[-.12,-.2,.7,.02,.3]]){c.fillStyle=T('poudre',cl(v+q));amas(c,B,dx,dy,k,g)}c.restore()}
 /* grains : éclats de cendre en l'air, P = [x, y, taille, angle] */
 function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 /* bouffée : la cendre saute, gonfle, puis retombe en grains. d âge (s), l largeur, h hauteur, o.vx dérive, o.dur */

@@ -5,7 +5,7 @@ H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];n=sys.argv[1]
 out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'c6-p{n}-sorts.html';P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
 rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js','39-vortex.js']
-F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',*([H/'doyen.js'] if n=='1' else []),H/f'p{n}.js']
+F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',*({'1':[H/'doyen.js'],'2':[H/'roi.js']}.get(n,[])),H/f'p{n}.js']
 js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"\nLB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+'\n'.join(map(rd,F))+"\n})();\n"
 T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le Roi Spectral','3':'Chapitre VI · Phase III · Nocthrys et le Monstre'}[n]
 out.write_text(rd(H/'page.html').replace('/*TITRE*/',T).replace('/*PV*/',rd(H/f'pv{n}.html')).replace('/*FONTS*/',rd(R/'build/fonts.css')).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)
