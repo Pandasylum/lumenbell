@@ -427,3 +427,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
+
+- C4, entrées des trois phases refaites : un Frère casse la glace qui lui tient les pieds et vient tendre la main vers la flamme ; la Sentinelle arrache son épée et salue ; la plume réveille le Scribe en lui tirant le bras.

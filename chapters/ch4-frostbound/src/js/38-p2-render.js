@@ -1,9 +1,9 @@
 /* ---------- l'image de la phase II (planche docs/planches/c4-p2-da.html) : même déroulé, tout est tiré de S.g (32-p2-logic.js) ---------- */
 const FD2=LB.foudre.make('255,232,170');   /* foudre d'or des contres de rage : la lumière de la lanterne */
 /* le Veilleur : une pose à la fois, d'après ce que fait le joueur */
-function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x:VX},p=S.pl,s=scene(),t=s?heureP2(s):0,E=P2T.entree,D=P2T.geste;
+function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x:VX},p=S.pl,s=scene(),t=s?heureP2(s):0,D=P2T.geste;
   if(S.hp<=0)return Object.assign(v,{pose:'fall',k:T-S.t0});
-  if(s&&s.k==='entree'){if(t<E.marche){v.pose='walk';v.x=lerp(E.x,VX,t/E.marche)}else if(t>E.garde[0]&&t<E.garde[1]+.4){v.pose='raise';v.k=es(S01(t,E.garde[0],.35))*(1-es(S01(t,E.garde[1],.4)))}return v}
+  if(s&&s.k==='entree')return SE4.ENT2.heros(v,t);
   const h=T-G.touche;if(h<.6){const k=1-S01(h,0,.6);v.pose='hurt';v.k=k;v.x=VX-P2T.recul*k;return v}
   if(T-G.garde<.6&&(p.s==='act'||p.s==='ready'||T-G.garde<LB.hero.dur('block').act)){v.pose='block';v.k=S01(T,G.garde,D.leve);v.bloc=T-G.garde}
   if(T-G.lache<D.cast)v.pose='cast';
@@ -61,7 +61,7 @@ function rondeP2(s,t,T){const {S01}=O2,D=P2T.r1.part,L=[],mort=s.th!=null&&t>s.t
   return L.sort((a,b)=>a.y-b.y)}
 const refletP2=(c,q)=>q.mort>0?SO4.refletBrise(c,q,q.mort):SO4.poseReflet(c,q.e,q.x,q.y,q.s,q.flip,q.a,q.rot);
 /* la rosace entière : reflets, vitres visées, vitres allumées par le contre */
-function rosaceP2(c,v,T){const {S01}=O2,G=S.g,o={pose:v.pose==='fall'?'idle':v.pose,k:v.pose==='fall'?1:v.k,vise:[],feu:[],fend:S01(T,G.tS+.02,.3)};
+function rosaceP2(c,v,T,vu){const {S01}=O2,G=S.g,o={vu,pose:v.pose==='fall'?'idle':v.pose,k:v.pose==='fall'?1:v.k,vise:[],feu:[],fend:S01(T,G.tS+.02,.3)};
   for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const U=b.t;if(b.v==null)continue;
       if(b.k==='leurre'){const d=P2S.leurre.a,k=S01(t,U-d,d);if(t>U-d)o.vise.push({i:b.v,k:t<U?k:1,a:t<U?lerp(.4,1,k):1-.8*S01(t,U,3),w:t<U?es(k):1-S01(t,U,.25),trou:t>=U?1-S01(t,U+.6,2):0})}
       else{const a=U-P2S.renvoi.a,k=S01(t,a,P2S.renvoi.a-.16);if(t>a)o.vise.push({i:b.v,k,a:t<U?1:1-.8*S01(t,U,2),w:t<U-.16?es(k):1-S01(t,U-.16,.2),trou:t>U-.16?1-S01(t,U+.4,1.5):0})}}
@@ -92,8 +92,8 @@ function friseP2(c){if(S.mode!=='play'||!LB.help.on())return;const s=scene();if(
 function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X0=P2D.X0,WW=P2D.WW,{S01}=O2;c.setTransform(kx,0,0,kx,0,0);if(!G.pret){c.fillStyle='#000';c.fillRect(X0,0,WW,H);return}
   const nuit=es(G.nuit),v=SE4.FIN2.heros(T-G.tF,etatP2(T)),st=poseP2(),lune=es(S01(T,G.tS+P2T.casse.lune[0]+P2T.casse.eclats,P2T.casse.lune[1])),bris=T-G.tF,U=T-G.tS-P2T.casse.eclats,s1=scene(),t1=s1?heureP2(s1):0,ent=s1&&s1.k==='entree';
   let sh=0;if(!fixe){for(const e of G.sec){const d=T-e[0];if(d<.3)sh+=e[1]*(1-d/.3)*Math.sin(d*60)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
-  let z=1+.045*es(G.serre);if(bris>=0&&!fixe){z+=SE4.FIN2.zoom(bris);if(LB.access.get('shake'))sh+=SE4.FIN2.sec(bris)*Math.sin(T*71)}if(ent&&!fixe)z+=.05*es((t1-P2T.entree.marche)/1.6)*(1-es((t1-P2T.entree.arrache-.6)/1.4));
-  c.save();TF.cam(c,455,300,fixe);c.translate(455,300);c.scale(z,z);c.translate(sh-455,sh*.5-300);
+  let z=1+.045*es(G.serre);if(bris>=0&&!fixe){z+=SE4.FIN2.zoom(bris);if(LB.access.get('shake'))sh+=SE4.FIN2.sec(bris)*Math.sin(T*71)}
+  c.save();TF.cam(c,455,300,fixe);c.translate(455,300);c.scale(z,z);c.translate(sh-455,sh*.5-300);if(ent)SE4.ENT2.cam(c,t1);const vu=ent&&cadreX(c);
   /* la salle */
   P2D.fond(c);SO4.fend(c,SO4.MUR,S01(T,G.tS,.4),2.8);G.fi.forEach((a,i)=>SO4.fend(c,SO4.FISS[i],S01(T,a,.35),i>2?3.4:2.8));P2D.vie(c,T);
   const ronde=[];for(const s of G.sc)if(s.k==='rage1')ronde.push(...rondeP2(s,heureP2(s),T));
@@ -103,22 +103,22 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   /* ombres et signes au sol */
   SE4.sol(c);if(v.pose!=='fall')P2D.chaleur(c,v.x+46);
   c.save();c.translate(v.x-VX,0);SO4.ombreVeilleur(c,lune);if(nuit>0){c.globalAlpha=nuit;SO4.etire(c,nuit);SO4.ombreVeilleur(c,1)}c.restore();
-  if(ent)SO4.ombreLame(c,S01(t1,P2T.entree.arrache+.9,.9),1-S01(t1,P2T.entree.arrache+3,.8));
+  if(ent)SE4.ENT2.ombre(c,t1);
   const dev=[];for(const s of G.sc)coupsP2(c,s,heureP2(s),T,st,nuit,dev);
   for(const s of G.sc)if(s.c&&s.c.k==='talon'){const t=heureP2(s),a=s.c.t+.3;if(t>a)SO4.talon(c,[VX+38,VY+4],S01(t,a,s.th-a),1-S01(t,s.th,.25))}
   /* la rosace : entière, puis en éclats au sol */
-  let vole=[];if(U<0)rosaceP2(c,v,T);else vole=P2D.chute(c,U);P2D.pierre(c);
+  let vole=[];if(U<0)rosaceP2(c,v,T,vu);else vole=P2D.chute(c,U);P2D.pierre(c);
   for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
   if(G.bl>1)SE4.arrachee(c,T-G.tB);
   if(bris>=0)SE4.FIN2.dessine(c,bris,T,G.bl);
-  else{SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),!ent||t1>P2T.entree.marche);
+  else if(ent)SE4.ENT2.dessine(c,t1,T);
+  else{SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),true);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
-    if(ent){const E=P2T.entree;SO4.eclats(c,P2G.motte[0],P2G.motte[1]-8,t1-E.arrache,{n:26,v:380,s:12,seed:61,sol:VY+8,vie:1.1});G4.poudre(c,P2G.SX-10,VY-262,t1-E.marche-.5,60,20,67,1)}
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1,.6)),b.big)}}}
   if(G.bl)SE4.bout(c,T-G.tS);
   /* le Veilleur */
-  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
+  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome,t:T});if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);for(const f of dev)f();

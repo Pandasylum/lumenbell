@@ -151,3 +151,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
 - 2026-12-23 · Leçons en combat : même recette aux quatre chapitres, jouées une seule fois (jusqu'à la réussite), pointillés, bouton qui bat, manette · docs/decisions/2026-12-23-lecons.md
 - 2026-12-23 · Chapitre IV, défaites des trois phases refaites (le Frère tend la main, la Sentinelle salue et se vide, le Grand Blanc se défait en feuilles) : 7,8 / 6,5 / 18,9 s · docs/decisions/2026-12-23-c4-defaites.md
+- 2026-12-23 · Chapitre IV, entrées des trois phases refaites (la glace casse et reste au sol, la Sentinelle arrache son épée, la plume tire le Scribe) : 18,4 / 11,7 / 10,2 s · docs/decisions/2026-12-23-c4-entrees.md
