@@ -144,15 +144,28 @@ if Q=='outro':
   rep("c.scale(m,1);\n    const d=m<0?0:1.7","c.scale(m*(1+m*yw*.20),1);c.save();c.translate(-m*yw*5,0);c.scale(1,1-.16*ba);\n    const d=m<0?0:1.7")
   rep("tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);","c.restore();c.translate(m*yw*5,0);c.scale(1,1-.12*ba);tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);c.translate(m*yw*7,0);")
   rep("c.ellipse(m*17,2,4,1.4,m*.45,0,7)","c.ellipse(m*17*(1-.12*Math.abs(yw))+yw*7,2,4*(1+m*yw*.18),Math.max(.12,1.4*oe),m*.45,0,7)")
-if Q in('ancien-gestes','ancien-contres'):   # l'épaule de l'Ancien : la cloche suit le bras, le bras tourne autour de ses axes, le buste claque aux crans
+if Q in('ancien','ancien-gestes','ancien-contres'):   # les épaules de l'Ancien : bras montés dans leurs cloches, tissu rivé sur la cloche, derrière la tête
+  AP='MA.on' if Q=='ancien' else 'MG.on'
   rep("const ik=(ax,ay,bx,by,l1,l2,s)=>",lis('ancien-bras.js')+"const ik=(ax,ay,bx,by,l1,l2,s)=>")
+  # face avant des deux cloches : la même, sans son creux
+  for n,d,k in(('epN','EN','epNf'),('epL','EL','epLf')):
+    a=s.index("  "+n+":[[-80");b=s.index("\n",a);l=s[a:b];assert l.count('cloche(c,'+d+')')==1
+    s=s[:b]+"\n"+l.replace(n+':',k+':',1).replace('cloche(c,'+d+')','cloche(c,Object.assign({},'+d+',{creux:0}))').rstrip(',')+","+s[b:]
   # bras lointain
-  rep("const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;","const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);hF=[K.hx,K.hy];q.hF=hF;q.r0=K.a1-PI/2;")
-  rep("c.rotate(-.44+sp+q.eL);note(c,'ep0');","if(MG.on)EPAU(c,'e0',-.44+sp,ad(q.r0,EP0),q.eL,-1);else c.rotate(-.44+sp+q.eL);note(c,'ep0');")
+  rep("shF=B([SF[0]*cp-34*sin(ps),SF[1]-4*sin(ps)]);","RIG="+AP+",mF=RIG?suit('mF',st.om.ep0?0:1,7):0,shF=B([(SF[0]+(AXF[0]-SF[0])*mF)*cp-(34-8*mF)*sin(ps),SF[1]+(AXF[1]-SF[1])*mF-4*sin(ps)]),lF=FL1+(LF1-FL1)*mF;let aF=0;")
+  rep("const K=ik(shF[0],shF[1],t[0],t[1],FL1,FL2,1);","const K=RIG?COUDE('F',shF,t,lF,FL2):ik(shF[0],shF[1],t[0],t[1],lF,FL2,1);if(RIG){aF=JEU('F',K.a1-PI/2);if(!st.om.ep0)EPAU(c,shF,aF,1.06,'epL')}")
+  rep("c.rotate(K.a1-PI/2);note(c,'armUp');put2(c,'hautL',K.a1-PI/2);c.restore()}","c.rotate(K.a1-PI/2);c.translate(0,lF-FL1);note(c,'armUp');put2(c,'hautL',K.a1-PI/2);c.restore()}if(RIG&&!st.om.ep0)EPAU(c,shF,aF,1.06,'epLf');")
+  # la plaque est rivée sur la cloche lointaine ; le tissu pend derrière le buste et la tête
+  rep("if(!st.om.ep0){const p=B([-104*cp","if(RIG){if(!st.om.cape&&!q.cp.cape){const co=cos(aF),si=sin(aF),x=-4,y=EPAX-9,p=[shF[0]+x*co-y*si,shF[1]+x*si+y*co];if(S.cp)S.cp.N.cape={x:p[0],y:p[1]};etoffe(c,'e1',[p[0]+10,p[1]+3],14,8,12,-26-q.vx*.35,false);etoffe(c,'e0',[p[0],p[1]+2],17,11,17,-14-q.vx*.35,true);c.save();c.translate(p[0],p[1]);c.rotate(aF);put(c,'fibule');c.restore()}}else if(!st.om.ep0){const p=B([-104*cp")
+  rep("if(!st.om.cape){let p=B([-120*cp","if(!st.om.cape&&(!RIG||q.cp.cape)){let p=B([-120*cp")
   # bras proche : chaque axe tourne, la main décrit un arc
+  rep("cp=cos(ps),S=B([SN[0]*cp+30*sin(-ps),SN[1]+6*sin(ps)]);","cp=cos(ps),RIG="+AP+",mN=RIG?suit('mN',st.om.ep1?0:1,7):0,S=B([(SN[0]+(AXN[0]-SN[0])*mN)*cp-(30-6*mN)*sin(ps),SN[1]+(AXN[1]-SN[1])*mN+6*sin(ps)]),l1=L1+(LN1-L1)*mN;")
   rep("if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[","const Hr=H;if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[")
-  rep("const K=ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=","const K=MG.on&&q.cp.hN&&!st.tient?AXES(S,ik(S[0],S[1],Hr[0],Hr[1],L1,L2,-1),ik(S[0],S[1],q.cp.hN[0],q.cp.hN[1],L1,L2,-1),q.cp.wN==null?1:q.cp.wN,L1,L2):ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=")
-  rep("c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');","if(MG.on)EPAU(c,'e1',.34+sp*.7,ad(r1,EP1),q.eN,1);else c.rotate(.34+sp*.7+q.eN);c.scale(1.2,1.2);note(c,'ep1');")
+  rep("const K=ik(S[0],S[1],H[0],H[1],L1,L2,-1),r1=",("const K=RIG?COUDE('N',S,H,l1,L2):ik(S[0],S[1],H[0],H[1],l1,L2,-1)" if Q=='ancien' else "const K=RIG&&q.cp.hN&&!st.tient?AXES(S,ik(S[0],S[1],Hr[0],Hr[1],l1,L2,-1),COUDE('N',S,q.cp.hN,l1,L2),q.cp.wN==null?1:q.cp.wN,l1,L2):RIG?COUDE('N',S,H,l1,L2):ik(S[0],S[1],H[0],H[1],l1,L2,-1)")+",r1=")
+  rep("c.save();c.translate(S[0],S[1]);c.rotate(r1);put2(c,'hautN',r1);c.restore();","const aN=RIG?JEU('N',r1):0;if(RIG&&!st.om.ep1)EPAU(c,S,aN,1.2,'epN');c.save();c.translate(S[0],S[1]);c.rotate(r1);c.translate(0,l1-L1);put2(c,'hautN',r1);c.restore();if(RIG&&!st.om.ep1)EPAU(c,S,aN,1.2,'epNf');")
+  rep("const g=[K.ex+cos(K.a2)*(L2),K.ey+sin(K.a2)*(L2)];","const g=RIG?[K.hx,K.hy]:[K.ex+cos(K.a2)*(L2),K.ey+sin(K.a2)*(L2)];")
+  rep("if(!st.om.ep1){const p=B([100*cp","if(!RIG&&!st.om.ep1){const p=B([100*cp")
+if Q in('ancien-gestes','ancien-contres'):
   # le buste : ressorts plus secs, il s'arrête net et vibre
   rep("const PS=res('ps',ps,S.cp?13:cine?9:15,.72),SPn=res('sp',sp,S.cp?13:cine?9:17,.62)","const mq=MG.on&&!cine&&!S.cp,PS=res('ps',ps,mq?30:S.cp?13:cine?9:15,mq?.55:.72),SPn=res('sp',sp,mq?32:S.cp?13:cine?9:17,mq?.48:.62)")
   # les rouages du corps tournent quand il arme

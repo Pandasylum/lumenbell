@@ -21,7 +21,7 @@ function pose(t,b){if(!on_||t>20)return b;const p=b.p,s=cran(t),A=AZ.lache,m=AZ.
   b.bb+=cle(t,[[0,0],[.12,9],[.5,2],[1.1,-7],[A,3],[m.ancre,0],[m.choc+1.1,0],[5.75,-13],[6.1,-9],[r,-7],[r+.35,5],[r+.7,0]])+s*2.2+(t>5.4&&t<r?Math.sin(t*31)*.7*ez(sg(t,5.4,.3))*(1-ez(sg(t,6.1,.4))):0);
   /* le harpon levé pour frapper : la pointe vise le Veilleur, le bras se bloque, puis tombe d'un cran à l'autre jusqu'au sol */
   if(t<m.ancre+.05){const k=ez(sg(t,...AZ.arme)),c=t<AZ.grippe[1]?0:t<AZ.grippe[2]?.20*ez(sg(t,AZ.grippe[1],.09)):t<A?.20+.22*ez(sg(t,AZ.grippe[2],.09)):.42+.58*sg(t,A,.24)**2,w=k*(1-c),h0=p.hF[0],h1=p.hF[1];
-    p.hF=[lp(h0,-196,w)+s*5,lp(h1,-292,w)-26*Math.sin(Math.PI*w)*.4+s*4];p.hang=lp(p.hang,3.02,w)+s*.05;p.eL+=-.34*w;p.wN=1;p.hN=[p.hN[0]+lp(0,26,w)+cle(t,[[0,0],[.12,34],[.5,0]]),p.hN[1]-cle(t,[[0,0],[.12,46],[.5,0]])+18*w];p.main=lp(p.main,.95,k*(1-c))}
+    p.hF=[lp(h0,-196,w)+s*5,lp(h1,-292,w)-26*Math.sin(Math.PI*w)*.4+s*4];p.hang=lp(p.hang,3.02,w)+s*.05;p.eL+=-.34*w;p.wN=1;{const o=1-ez(sg(t,m.ancre-.35,.35));p.hN=[p.hN[0]+lp(0,16,w)+30*o+cle(t,[[0,0],[.12,24],[.5,0]]),p.hN[1]-cle(t,[[0,0],[.12,30],[.5,0]])+10*w+26*o]}p.main=lp(p.main,.95,k*(1-c))}
   /* la main proche quitte le sol et vient au cœur ; la lueur passe entre les doigts, rien ne répond ; elle glisse et retombe */
   if(t>AZ.main[0]&&t<r+1){const k=ez(sg(t,...AZ.main)),q=sg(t,r,.46),z=k*(1-q*q),tr=(1-q)*k*Math.sin(t*19)*.8,x=lp(p.hN[0],34,z),y=lp(p.hN[1],-86,z)-(q>0?0:Math.sin(Math.PI*k)*18);
     p.hN=[x+tr,y+tr*.6];p.main=lp(p.main,.12,z);p.eN+=-.16*z}

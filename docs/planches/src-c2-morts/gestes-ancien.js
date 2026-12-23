@@ -25,7 +25,7 @@ const MG=(()=>{const c1=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),sm=k=>k*k*(
         const T=[[h.rc-.2,0],[h.rc-.04,-.25],[h.rc+.22,.80,1],[h.p1-.10,.95],[h.p1+.04,1.06,1],[h.p1+.17,.18],[h.p2-.14,.86,1],[h.p2+.05,1.12,1],[h.p2+.28,.55],[h.ret-.12,0]],u=cle(t,T),s=t<h.p2?Math.sin(t*52)*.6*c1(u,.5,.9):0,k=c1(t,h.p2+.15,h.ret-.08);
         x=lp(-172,-104,u)+s;y=lp(-196,-226,u)+s*.7;x=lp(x,-150,sm(k));y=lp(y,-218,sm(k));
         P.sp+=.21*u;P.ps+=.10-.10*u;P.hx+=24*u;P.bb+=10*Math.abs(u);P.tete+=-.16*u;P.eL+=-.20*u;P.batt+=.4*u;
-        mix(P,'hN','wN',lp(120,182,c1(u,0,1)),lp(-90,-120,c1(u,0,1)),cle(t,[[h.rc-.15,0],[h.rc+.1,1],[h.p2+.2,1],[h.ret-.1,0]]));P.main=.95;
+        mix(P,'hN','wN',lp(138,226,c1(u,0,1)),lp(-72,-84,c1(u,0,1)),cle(t,[[h.rc-.15,0],[h.rc+.1,1],[h.p2+.2,1],[h.ret-.1,0]]));P.main=.95;
         if(t<h.ret){const b=cle(t,[[h.rc-.18,0],[h.rc-.05,1],[h.rc+.05,0,2],[h.p1+.10,0],[h.p1+.20,.7],[h.p1+.29,0,2],[h.p2+.35,0],[h.p2+.5,.6],[h.p2+.66,0]]),g=cle(t,[[h.rc-.18,0],[h.rc+.05,-20],[h.p2+.35,-20],[h.p2+.66,0]]);st.legs=[{dx:g,dy:16*b,r:-.18*b+.10*c1(-g,4,20)},{dx:0,dy:0,r:0}]}
         /* il revient : la main le cueille au vol et recule sous le choc */
         const c=cle(t,[[h.ret-.05,0],[h.ret+.05,1,1],[fin,0]]);P.sp+=.08*c;P.hx+=9*c;P.eL+=-.18*c;x+=20*c;y-=4*c}
