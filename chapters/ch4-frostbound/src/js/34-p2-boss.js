@@ -111,8 +111,8 @@ function versVitre(p){const b=[566,196],d=Math.hypot(b[0]-p[0],b[1]-p[1]),x=p[0]
 function pose(L,t,T0,vit){let i=1;while(i<L.length-1&&L[i][0]<t)i++;const k0=L[i-1],k1=L[i]||k0,P=p=>typeof p==='string'?PO[p]:p,a=P(k0[1]),b=P(k1[1]);let u=cl((t-k0[0])/Math.max(1e-6,k1[0]-k0[0]));u=k1[2]===2?u*u:ez(u);
   return{H:[lp(a.H[0],b.H[0],u)+Math.sin(T0*.9)*1.4*vit,lp(a.H[1],b.H[1],u)+Math.sin(T0*1.3)*2*vit],A:lerpA(a.A,b.A,u,k1[3])+Math.sin(T0*.8)*.008*vit,c:lp(a.c,b.c,u)+Math.sin(T0*.6)*.018*vit}}
 /* les clés d'une scène : chaque coup arme puis frappe pile à son impact (b.t) ; de : la pose d'où l'on part */
-function cles(sc,de){const L=[[sc.d0||0,de||'rest']],add=(t,p,cv,dir)=>{if(t>L[L.length-1][0])L.push([t,p,cv,dir])},tient=t=>{const p=L[L.length-1];if(t>p[0])L.push([t,p[1]])},E=P2T.entree,A=E.arrache;
-  if(sc.k==='entree'){L[0]=[0,'bowed'];add(E.marche+.3,'bowed');add(E.marche+1.3,'wake',1);add(A-.5,'wake');add(A-.12,'stab',1);add(A+.12,'wrench',2);add(A+.8,'wrench');add(A+1.6,'aim',1);add(A+2.9,'aim');add(A+4,'rest',1);return L}
+function cles(sc,de){const L=[[sc.d0||0,de||'rest']],add=(t,p,cv,dir)=>{if(t>L[L.length-1][0])L.push([t,p,cv,dir])},tient=t=>{const p=L[L.length-1];if(t>p[0])L.push([t,p[1]])};
+  if(sc.k==='entree')return L;   /* l'entrée a son dessin : ENT2 */
   if(sc.k==='rage1')add((sc.d0||0)+1.2,'salute',1);else if(sc.b[0]&&sc.b[0].t-P2S[sc.b[0].k].arme>.8)add(.8,'rest',1);
   for(const b of sc.b){const t=b.t,k=b.k,ar=t-P2S[k].arme;if(!P2S[k].arme||k==='retour')continue;
     if(k==='estoc'){tient(ar);add(t-.22,'thW',1);add(t,'thE',2);add(t+.25,'thE')}

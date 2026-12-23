@@ -18,7 +18,7 @@ const lateGap=()=>{const c=LB.hero.dur('dodge');return c.act+c.rec+VOICE_FX.late
    brightest just before the mirror shatters. MIRROR_GLOW: base / max during the fight, end = before the shattering */
 const MIRROR_GLOW={base:.06,max:.65,end:.95};
 function mirrorLight(){if(S.phase!==2)return 0;const G=MIRROR_GLOW;
-  if(S.cine&&S.cine.k==='out'){const t=gt-S.cine.t0;return t<CINE_P1.drop?lerp(G.max,G.end,clamp(t/CINE_P1.drop,0,1)):0}
+  if(S.cine&&S.cine.k==='out'){const k=MV.lueur(gt-S.cine.t0);return k&&lerp(G.max,G.end,k)}
   if(S.mode==='play'||S.mode==='ko'||S.mode==='dead')return G.base+(G.max-G.base)*(1-S.bossHp/S.bossMax);return G.base}
 function voiceAnim(){
   let cast=0;for(const th of S.threats){if(th.k==='orb'&&gt>=th.t0&&gt<=th.tl+.15&&th.src===0)cast=Math.max(cast,1);if(th.k==='wail'&&!th.ill&&!th.pe&&!th.rp&&gt>=th.t0&&gt<=th.tl+.2)cast=Math.max(cast,1.4)}
@@ -30,7 +30,8 @@ const VPOS=[{x:735,y:248},{x:521,y:238},{x:931,y:222},{x:470,y:292},{x:850,y:225
 const VK=[1,.62,.56,1,1,1];
 /* is a point of the hall behind the clone of the final assault (slot 5)? the mirrors there are not used by the dance and fade while it shows */
 const behindClone=(x,y)=>Math.hypot(x-VPOS[5].x,y-(VPOS[5].y-90))<150;
-function voicePos(i){const v=VPOS[i],d=i?0:DYN.voix();return{x:v.x+d*DYN_T.voix.dx,y:v.y+Math.sin(rt*1.6+i*2)*8+d*DYN_T.voix.dy}}
+/* S.calme (0 à 1, scènes) : force de son flottement, pour que les prises et la robe à terre restent en place */
+function voicePos(i){const v=VPOS[i],d=i?0:DYN.voix();return{x:v.x+d*DYN_T.voix.dx,y:v.y+Math.sin(rt*1.6+i*2)*8*(i||S.calme==null?1:S.calme)+d*DYN_T.voix.dy}}
 /* ---- the hall closes in (refonte of 6 Nov, SP.room / SP.pres): the floating mirrors of the hall count the rages, the echoes leave a pale
    trace, the reflection of the Voice stretches towards the Watcher. All state in S.room / S.trace / S.presK, reset with the phase (resetPhaseState) ---- */
 const roomState=()=>S.room||(S.room={k:{},n:0,t:0,d:0});
@@ -58,7 +59,7 @@ const traceA=i=>S.trace&&S.trace[i]?SP.room.trace*(.8+.2*Math.sin(rt*1.3+i)):0;
 function drawTrace(i){const a=traceA(i);if(a>0)drawVoice(i,a,0,0)}
 /* the reflection of the Voice in the water stretches by one notch after each rage (drawing only; called by mirrorFloor, inside the clip of the water) */
 function voiceStretch(){
-  if(S.phase!==2)return;const Z=SP.pres,d=Math.min(.1,Math.max(0,rt-(S.presR==null?rt:S.presR)));S.presR=rt;
+  if(S.phase!==2||S.cine)return;const Z=SP.pres,d=Math.min(.1,Math.max(0,rt-(S.presR==null?rt:S.presR)));S.presR=rt;
   S.presK=(S.presK||0)+(Z.len[pTier()]-(S.presK||0))*Math.min(1,d*Z.ease);const L=S.presK;if(L<2)return;
   const x1=voicePos(0).x-10,x2=x1-L,N=24,yT=GY+2;
   const g=ctx.createLinearGradient(x2,0,x1,0);g.addColorStop(0,'rgba(120,90,170,0)');g.addColorStop(.4,'rgba(70,50,110,.38)');g.addColorStop(1,'rgba(30,18,50,.6)');
@@ -98,9 +99,11 @@ const REL=1.25;   // instant of the release inside the G.plainte keys: aligned o
 const mine=(th,i,ill)=>ill?th.k==='wail'&&!!th.ill:i===0?(th.k==='orb'?th.src===0&&!th.pe&&!th.rp&&!th.re:th.k==='cri'?th.w===0:th.k==='shard'?!!th.fly&&th.fi===0&&th.from==null&&!th.pe&&!th.rp&&!th.re:th.k==='wail'&&!th.ill&&!th.pe&&!th.rp):i===3?!!th.pe:i===4?!!th.rp:i===5?!!th.re:(th.k==='orb'&&th.src===i)||(th.k==='cri'&&th.w===i);
 function pose(i,cast,ko,ill){
   if(i===0&&!ill&&S.vPose)return S.vPose;   // cinematics of phase I (84-cine-phases.js): the pose comes from the maquette keys, not from the threats
-  const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
+  const P={bg:0,bd:0,serre:0,tete:0,buste:0,vent:0,mains:false,choc:0,x:0,y:0,fixe:0,tien:0,tirX:0,tirY:0,cib:[[0,0,0,0,0],[0,0,0,0,0]]},add=(k,v)=>{if(Math.abs(v)>Math.abs(P[k]))P[k]=v};let found=false;const quiet=i===0&&S.threats.some(o=>o.re&&gt>=o.t0-.5&&gt<=o.ti+.2);   // the clone of the final assault fires: the Voice stands still
  
-  for(const th of S.threats){if(!mine(th,i,ill))continue;
+  /* ses orbes et sa pluie : 39-voix-gestes.js. La main ou le miroir : tirés dans l'ordre des menaces */
+  const neuve=!ill&&i<4;if(neuve){for(const h of S.threats)if(h.k==='orb'&&h.vsi==null&&mine(h,i,ill)&&gt>=h.t0-.45&&gt<=h.tl+.7)parity(h);if(GV.pose(P,i,mine,gt,parity))found=true}
+  for(const th of S.threats){if(!mine(th,i,ill))continue;if(neuve&&(th.k==='orb'&&th.vsi==null||th.k==='shard'&&!th.dn))continue;
     if(th.k==='cri'){const E=criEtat(i),g=E.gonf*(1+.25*E.big),k=E.cri*(1+.2*E.big);   // the Cry (maquette SC.p1 `pose`): crouch and breathe in, then unfold and shout
       if(E.gonf>0||E.cri>0){found=true;add('bg',-g*.95+k*1.1);add('bd',g*1.15-k*1.75);add('serre',g*1.2-k*.7);add('tete',g*.34-k*.34);add('buste',g*.2-k*.12);add('vent',k*1.5);P.y=g*34-k*30;P.x=k*Math.sin(gt*55)*2.5}continue}
     if(th.k==='orb'&&th.vsi!=null&&th.d0!=null){const u=gt-th.d0;if(!quiet&&u>0&&u<4.8){found=true;for(const k in G.danse){const v=cle(u,G.danse[k]);if(k==='x')P.x=v;else add(k,v)}}continue}   // mirror dance: its own gesture
@@ -115,8 +118,10 @@ function pose(i,cast,ko,ill){
       if(u<=0||u>=lim)continue;found=true;for(const k in K){const v=cle(u,K[k]);if(k==='y')P.y=v;else add(k,v)}if(u>.45&&u<1.05)P.mains=true}}
   if(i<3&&!ill){const e=S.echoA||0;if(e>0){add('bg',.5*e);add('bd',-1.3*e);add('serre',1.2*e);add('tete',-.2*e);add('vent',.9*e);P.choc=Math.max(P.choc,.3*e)}}   // rage: arms opened in a cross, still
   if(i===0&&S.vdA>0&&!found&&!quiet){const d=S.vdA,s=Math.sin(rt*2.6);add('bg',.9*s*d);add('bd',(-1.1-.8*Math.sin(rt*2.6+1.2))*d);add('buste',.1*Math.sin(rt*2.6+.5)*d);add('serre',d);add('vent',d)}   // final assault: the mirror dance
+  if(i===0&&!ill&&RV.touche(P))return P;   // chaque contre la prend ailleurs (51-voix-contres.js)
   if(i===0&&!ill){const u=gt-S.bossFlash+.45;if(S.bossFlash!=null&&u>=.45&&u<2){for(const k in G.touchee){const v=cle(u,G.touchee[k]);if(k==='x')P.x=v*.6;else if(k==='y')P.y=v;else P[k]=v}P.mains=false}}   // hit: thrown open, then back
   if(i===0&&!ill){const d=DYN.voix(),V=DYN_T.voix;if(d>0){add('serre',V.serre*d);add('tete',V.tete*d);add('vent',V.vent*d);add('bg',V.bg*d);add('bd',V.bd*d);add('buste',V.buste*d)}}
+  if(i===0&&!ill&&RONDE.corps(P))found=true;
   if(cast&&!found){add('bg',.55*Math.min(cast,1));add('serre',1);add('vent',.5)}
   if(ko>0){add('vent',.6+ko*1.4);add('tete',ko*.4);add('bg',ko*.8);add('bd',-ko*1.2)}
   return P}
@@ -185,16 +190,8 @@ function drawBoss2(){
   if(iw){const a=Math.min(clamp((gt-iw.t0)/.35,0,1),clamp((iw.ti+.7-gt)/.5,0,1)),I=SP.wail.ill;
     ctx.save();ctx.translate(2*I.x,0);ctx.scale(-1,1);drawVoice(1,a*.5,gt<=iw.tl+.2?1.4:0,0,{x:I.x,y:I.y+Math.sin(rt*1.6)*8});ctx.restore()}
   criBodies();
-  ctx.save();
-  if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.8)';
-  drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);
-  ctx.restore();BLC.voix();
-  if(ko>0&&!S.koBurst){S.koBurst=true;const p=voicePos(0);for(let i=0;i<4;i++)burst(p.x,p.y-82,16,'#f2ecff',7,1.6,.25)}
+  drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);BLC.voix();
 }
-/* the keeper's lantern (a Watcher's lantern, turquoise flame): position after the mirror face shatters */
-function lanternPos(t,fx,fy){const C=CINE_P1,d=t-C.drop;
-  if(d<C.fall){const k=d/C.fall;return{x:fx-20*k,y:lerp(fy,GY,k*k),a:k*2.4,splash:false}}
-  const s=eout(clamp((d-C.fall)/C.sink,0,1));return{x:fx-20+Math.sin(d*1.3)*4,y:GY+8+s*C.depth,a:2.4+Math.sin(d*1.1)*.25,splash:true,sub:s}}
 /* a Watcher's lantern cage, unlit, hanging at the Rust King's belt */
 function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A13 (lanterneEau)
   ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.7,1.7);
@@ -205,13 +202,3 @@ function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A
   ctx.fillStyle='#eafffa';ctx.beginPath();ctx.ellipse(0,-1,3,5.5,0,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle='#173430';ctx.lineWidth=1.5;for(const x0 of[-6,0,6]){ctx.beginPath();ctx.moveTo(x0,-9);ctx.lineTo(x0,6);ctx.stroke()}
   ctx.fillStyle='#22423c';ctx.fillRect(-8,6,16,3);ctx.restore()}
-/* phase I end, over the water: the hatch opening on the hold, and the lantern's pulse once it has sunk */
-function sinkGlow(t){
-    // the hatch: the winch of the beam starts to turn (`HATCH.pre` s before the leaves lift), the chains tauten, then the leaves are pulled up and stay open (drawn with the hall, so the water reflects it)
-    const C=CINE_P1;{const k=clamp((t-C.dim)/C.dimD,0,1);S.lampDim=k>0&&k<1?Math.sin(Math.PI*k)*(Math.sin(t*37)>-.3?1:.6):0}
-    S.hatchPre=clamp((t-(C.hatch-HATCH.pre))/HATCH.pre,0,1);if(S.hatchPre>0&&once('winch')){MUSIC.fx('chainSlip')}
-    S.hatchK=eio(clamp((t-C.hatch)/.8,0,1));if(S.hatchK>0&&once('hatch')){MUSIC.fx('plant');S.shake=6}
-    if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK);
-  if(t<CINE_P1.drop+CINE_P1.fall)return;const vp=voicePos(0),q=lanternPos(t,vp.x,vp.y-96),p=.5+.5*Math.sin(t*3.4);
-  ctx.save();ctx.globalCompositeOperation='lighter';glow(q.x,q.y,60+20*p,'rgba(79,224,204,.9)',.35+.3*p);ell(q.x,q.y-1,2.5,4,`rgba(220,255,248,${.5+.4*p})`);ctx.restore()}
-

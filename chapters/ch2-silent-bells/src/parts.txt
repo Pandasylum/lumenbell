@@ -26,6 +26,7 @@ js/36-ancien-sorts.js
 js/37-ancien-gestes.js
 js/38-spells.js
 js/39-voix-sorts.js
+js/39-voix-gestes.js
 js/40-p3-logic.js
 js/41-sans-fond.js
 js/41-p3-outils.js
@@ -45,6 +46,7 @@ js/49-p3-contres.js
 js/49-p3-cine.js
 js/50-counters.js
 js/51-voix-contres.js
+js/51-voix-ronde.js
 js/52-fx.js
 js/54-stills.js
 js/61-menu-scene.js
@@ -58,6 +60,8 @@ js/83-cine-plans-intro.js
 js/83-cine-plans-outro.js
 js/84-cine-phases.js
 js/85-cine-voix.js
+js/86-cine-voix-mort.js
+js/86-cine-voix-entree.js
 js/86-cine-ancien-mort.js
 js/86-cine-ancien.js
 js/87-p3-form2-render.js

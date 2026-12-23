@@ -2,8 +2,7 @@
    Tout est fonction de e, en secondes depuis G.tF ; instants dans P2T.fin. */
 /* La foudre rompt la glace : elle fait son premier pas depuis des siècles, plante l'épée, met un genou à terre, salue, puis se vide pièce par pièce, de la tête aux pieds. */
 const FIN2=(()=>{const TF2=P2T.fin;
-const pis=L=>t=>{if(t<=L[0][0])return L[0][1];const n=L.length;if(t>=L[n-1][0])return L[n-1][1];let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],m=b[2];let u=(t-a[0])/(b[0]-a[0]);u=m==='a'?u*u:m==='d'?1-(1-u)*(1-u):m==='l'?u:u*u*(3-2*u);return lp(a[1],b[1],u)};
-const am=(t,t0,A,w,k)=>t<t0?0:A*Math.sin((t-t0)*w)*Math.exp(-(t-t0)*k),S1=(t,a,d)=>cl((t-a)/d);
+const pis=piste,am=secousse,S1=avancee;
 const HA=[-44,-158],HB=[22,-158],PEL=[-10,-160],CU=68,GR=76;
 const P={tx:pis([[0,0],[.08,15,'d'],[.5,9],[1.05,8],[1.22,16],[1.62,-34,'a'],[1.72,-30],[2.0,-34],[2.3,-38],[2.86,-66,'a'],[3.3,-66]]),
  ty:pis([[0,0],[.1,9,'d'],[.55,3],[1.1,5],[1.4,1],[1.62,9,'a'],[1.8,5],[2.3,8],[2.86,74,'a'],[2.96,71,'d'],[3.08,74]]),
@@ -92,5 +91,4 @@ function dessine(c,e,T,bl){BL=bl;const S=etat(e),J=Q.jambes;c.save();c.translate
 /* le Veilleur : il se garde du pas, puis comprend et baisse sa garde */
 const HG=[[1.2,'idle'],[1.45,'block'],[2.95,'idle']];
 function heros(e,v){if(!(e>1.2))return v;let i=0;while(i<HG.length-1&&e>=HG[i+1][0])i++;return{x:VX,pose:HG[i][1],k:1,bloc:-1,dome:0,o:{id:1,glow:HG[i][1]==='idle'?.6:1,lit:1,dx:-am(e,1.62,5,9,3)-am(e,TF2.genou,3,9,3)}}}
-const FIN2={dessine,heros,zoom:pis([[.9,0],[2.86,.07],[3.6,.1],[4.4,.06],[5.4,.03]]),sec:e=>{let s=0;for(const [t,a] of [[TF2.glace,5],[1.62,6],[TF2.plante,4],[TF2.genou,8],[4.0,3],[TF2.buste+.35,5]])if(e>t&&e<t+.35)s+=a*(1-(e-t)/.35);return s}};return FIN2})();
-return{prepare,pose,cles,armure,cape,bout,arrachee,FIN2,nocturne,rampe,sol,poing:st=>[SX+st.H[0],GY+st.H[1]]}})();
+const FIN2={cuisse:(c,h,a,p)=>jambe(c,h,a,0,p,true),dessine,heros,zoom:pis([[.9,0],[2.86,.07],[3.6,.1],[4.4,.06],[5.4,.03]]),sec:e=>{let s=0;for(const [t,a] of [[TF2.glace,5],[1.62,6],[TF2.plante,4],[TF2.genou,8],[4.0,3],[TF2.buste+.35,5]])if(e>t&&e<t+.35)s+=a*(1-(e-t)/.35);return s}};return FIN2})();

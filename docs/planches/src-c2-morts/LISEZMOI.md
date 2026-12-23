@@ -41,3 +41,8 @@ Outro : `python3 build.py outro` (outro.js, objet MO, à la fin des plans de l'o
 - Phare : `plie` dessine la tour une fois hors écran puis la repose par bandes, décalées selon la hauteur (table `PLI`) : tout ce qui y est accroché suit, les pieds tiennent. Bandes au pixel entier, regroupées : c'est ce qui la garde légère.
 - `contres-fond.js` (`fond-contres`) : neuf contres de la Sans-Fond. Le corps passe par la posture commune de `gestes-fond.js` (table `CO`), les pièces rendues par `PIE` : leurs bras les suivent. Pas de contre au Glas : le jeu enchaîne sur la mort.
 - Coup critique (points bleu-vert, petite étoile blanche) : effet commun de `shared/`, pas touché ici.
+
+## Rondes de la Voix
+- `ronde-voix.js` (`voix-ronde` → `c2-voix-rondes.html`) : la ronde d'éclats qui finit ses deux rages (menace `cwave`). Orbite reprise du chapitre III (`src-c3-cerf-gestes/lecture.js`) : `z` < 0 = derrière le Veilleur, peint avant lui, petit et sombre ; `z` > 0 = devant. Instants `t0`, `tl`, `ti` inchangés. `RO.passe(true,true)` avant la Voix, `RO.passe(true)` avant le Veilleur, `RO.devant(th)` avec les attaques. `th.dbl` (Difficile) : deux rondes en sens inverse.
+- `contres-voix.js` : les orbes parées tournent sur la même orbite (`orbites` rend `z`, `MG.perles(true)` = la part de derrière).
+- Ces planches partent du jeu d'avant le codage de l'Ancien : `C2_SITE=<fichier> python3 build.py …` avec `git show 6879209:site/ch2/index.html`.

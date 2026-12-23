@@ -7,7 +7,7 @@ const P3T={
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
-  entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
+  entree:{marche:4.5,len:10.2,oeil:3.35,fend:6.12,nom:6.9,clair:.5},
   reprise:2,                                  /* partie où l'on reprend après une défaite contre le Grand Blanc, avant ou après la lune */
   ultime:2,                                   /* PV enlevés par le contre d'un ultime */
   avance:2,                                   /* PV du boss d'où l'on cuit le décor de la partie suivante */
@@ -37,6 +37,7 @@ const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse'
   mirF:[['froisse',-1.2],['croc',-.03]],mirB:[['froisse',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['croc',-.03]],queue:[['queue',-.4]],tempete:[['rafale',-1.4],['froisse',-.6]],etoile:[['etoile',-2],['etoile',-1]],
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
   copie:[['gratte',0,1],['gratte',1,1]],chute:[['rafale',0,1],['froisse',1,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
+  _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],
   _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
   _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],
   _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['vide3',2.66],['croc',2.84],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};

@@ -18,7 +18,7 @@
       "fichier": "ancre-c2",
       "groupe": "phase2"
     },
-    "anneau-tinte": "phase3",
+    "anneau-tinte": "commun",
     "atterrit": "commun",
     "bateaux": "intro",
     "bloquer": {

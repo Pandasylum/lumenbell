@@ -21,7 +21,7 @@ const SND_FX={
   glints:[['scintille',.3]],orbSlow:[['orbe',.8,.8]],orbNorm:[['orbe',.66]],orbFast:[['orbe',.53,1.3]],swell:[['montee',.35]],crackGlass:[['glace',.6,1.5]],
   sting:[['accroche',.5]],throw:[['lancer',.4]],impactLight:[['contre-leger',.5]],overload:[['surcharge',.4]],explosion:[['explosion',.65]],
   glassRain:[['pluie-verre',.35]],voice:[['voix-cri',.4]],wailCry:[['voix-pleur',.4,[.94,1.06]]],wailEcho:[['voix-pleur',.14,.97,.22]],
-  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',1.2]],mirrorOut:[['scintille',.14,1.2]],lanternSplash:[['lanterne-eau',.67]],lanternSink:[['lanterne-coule',.5]],
+  weepFar:[['voix-pleurs-loin',.5]],wailLast:[['voix-dernier',1.2]],lanternSplash:[['lanterne-eau',.67]],lanternSink:[['lanterne-coule',.5]],
   flameDim:[['flamme-baisse',.4]],hatchGroan:[['trappe',.5]],bilge:[['cale',.4]],chainStep:[['chaine',.15,1.2]],anchorDrag:[['ancre',.4]],
   lanternHum:[['lanterne-vibre',.3]],crackedBell:[['cloche-felee',.45]],tideFar:[['maree',.35]],echoArrive:[['montee',.3,1.25]],
   rumble:[['grondement',.5]],chainSlip:[['chaine',.4]],plant:[['coup-sourd',.58]],tollLast:[['glas-court',.55,.75]],crackRun:[['planches',.45]],

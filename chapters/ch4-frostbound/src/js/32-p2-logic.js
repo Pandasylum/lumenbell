@@ -4,7 +4,7 @@
 const neufP2=()=>({sc:[],pret:false,etat:'attend',part:1,bl:0,tS:1e9,tB:1e9,tF:1e9,rang:0,vitre:0,act:[],charge:null,garde:-9,lache:-9,touche:-9,sec:[],fi:[],nuit:0,serre:0,pied:0});
 const cuitP2=()=>P2D.prepare()||SE4.prepare()||(G4.init(),false);                              /* une pièce par image, écran noir : aucun à-coup */
 const scene=()=>S.g.sc[S.g.sc.length-1],heureP2=s=>gt-s.t0,finiP2=b=>b.res&&b.res!=='tient';
-const poseP2=()=>{const s=scene();return s?SE4.pose(s.K,heureP2(s),gt,s.k==='entree'?cl(heureP2(s)-P2T.entree.marche):1):SE4.pose([[0,'rest']],0,gt,1)};
+const poseP2=()=>{const s=scene();return s?SE4.pose(s.K,heureP2(s),gt,1):SE4.pose([[0,'rest']],0,gt,1)};
 /* une scène de plus ; elle part de la pose où se trouve l'armure. d0 : la scène reprend à cet instant (rage 1 relancée) */
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
@@ -59,7 +59,7 @@ function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();re
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'){if(a)a.rel=gt;return}
   if(!LB.hero.press(S.pl,'dodge',gt))return;if(a)a.rel=gt;G.lache=gt;son('bond')}
 /* ---------- les bruits suivent l'image ---------- */
-function bruitsP2(){const G=S.g;for(const s of G.sc){const t=heureP2(s);if(s.k==='entree'){while(S.mode==='intro'&&s.son<P2E.length&&t>=P2E[s.son][1]){const [k,x,r]=P2E[s.son++];son(k,1,r)}if(S.mode==='intro'&&t<P2T.entree.marche){const n=Math.floor(t/BRUIT.pas);if(n!==s.pas){s.pas=n;son('pasNeige',.7,n%2?1:.93)}}continue}
+function bruitsP2(){const G=S.g;for(const s of G.sc){const t=heureP2(s);if(s.k==='entree'){while(S.mode==='intro'&&s.son<P2E.length&&t>=P2E[s.son][1]){const [k,x,r]=P2E[s.son++];if(t<x+.3)son(k,1,r)}if(S.mode==='intro'&&t<P2T.entree.marche){const n=Math.floor(t/BRUIT.pas);if(n!==s.pas){s.pas=n;son('pasNeige',.7,n%2?1:.93)}}continue}
     if(S.mode==='play')for(const b of s.b){const L=P2B[b.k];while(b.son<L.length&&t>=b.t+L[b.son][1]){const [k,d,r]=L[b.son++];if(t<b.t+d+.3&&b.res!=='renvoye')son(k,b.big?1.2:1,r)}}}
   const joue=(n,t0,L)=>{for(let i=G[n]||0;i<L.length&&gt>=t0+L[i][1];i++){G[n]=i+1;if(gt<t0+L[i][1]+.3)son(L[i][0],1,L[i][2])}};joue('nS',G.tS,P2C.fend);joue('nB',G.tB,P2C.epaule);joue('nF',G.tF,P2C.brise)}
 /* ---------- une image du monde ---------- */
@@ -71,7 +71,7 @@ function mondeP2(dt){const G=S.g;if(!G.pret){if(cuitP2()){S.t0=gt;S.suite+=dt;re
   for(const x of G.sc){const u=gt-x.t0;for(const b of x.b){if(!b.choc&&u>=b.t&&b.g!=='rien'&&b.k!=='ronde'){b.choc=1;G.sec.push([gt,b.k==='taille'?b.big?9:6:3])}}
     /* la salle se fend : une fissure par figure à la rage 2, une par temps à l'ultime ; elles restent */
     if(x.k==='rage2')[0,2,4].forEach((i,j)=>{if(G.fi[j]==null&&u>=x.b[i].t-1.1)G.fi[j]=gt});if(x.k==='ultime')x.b.filter(b=>b.k!=='retour').forEach((b,j)=>{if(j<6&&G.fi[j]==null&&u>=b.t)G.fi[j]=gt})}
-  G.sec=G.sec.filter(e=>gt-e[0]<.4);if(!G.arrache&&s&&s.k==='entree'&&t>=P2T.entree.arrache){G.arrache=1;G.sec.push([gt,6])}
+  G.sec=G.sec.filter(e=>gt-e[0]<.4);
   if(S.bossHp<=2&&(S.mode!=='play'||G.etat==='pause'))SE4.prepare(true);
   bruitsP2();return true}
 function departP2(){const G=S.g;G.sc=[];G.etat='pause';S.suite=gt+P2T.debut}
