@@ -17,10 +17,10 @@
            lighthouse, which breaks (the usual KO, then the transition to Part 2: phaseCleared) */
 /* learning the hold (decision of 8 Nov 2026, exception to the rule "no timing outside the tables"; nothing else is touched): in the levels of `on`, the FIRST beam of
    the fight stops `lead` s before it reaches the Watcher and moves on only once the dome is fully shown (held); it then glides over the dome without damage.
-   Safety: after `timeout` s without a hold it passes without damage and is launched again `retries` time(s), `retryGap` s after it (then no more waiting). Hard: unchanged. */
-const BEACON_LEARN={on:{easy:true,normal:true,hard:false},lead:.1,timeout:7,retries:1,retryGap:1.2};
-/* gauge of the action button in phase III (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity, `pulseMin` lowest opacity of the pulse while the first beam waits */
-const WARD_RING={w:2,col:'120,200,255',base:.45,fill:.38,pulseMin:.35};
+   It waits as long as it takes; played until its first success (LB.lecon). Hard: unchanged. */
+const BEACON_LEARN={on:{easy:true,normal:true,hard:false},lead:.1};
+/* gauge of the action button in phase III (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity */
+const WARD_RING={w:2,col:'120,200,255',base:.45,fill:.38};
 const BEACON_FX={
   bolt:{tell:.8,fly:.15,gap:1.0},
   beam:{dark:.3,cone:.7,D:1.2,after:.35},
@@ -78,8 +78,6 @@ const bellSpan=Z=>(Z.blows-1)*BEACON_FX.bell.step+BEACON_FX.bell.tail;
 /* fatigue of the hold: one table for every chapter, by difficulty (LB.HERO_T.release.fatigue, shared/js/16-hero.js; decision of Kevin, 9 Dec 2026) */
 const fatMax=dk=>LB.HERO_T.release.fatigue[dk];
 const GUARD_FX={arc:{dur:.2,r:78,span:.55,w:7,sparks:10},dome:LB.DOME_FX};
-/* the shadow of the dome: drawn (dashed outline, `fill` of opacity) while the first beam waits for the hold (BEACON_LEARN, Easy and Normal); nothing after it */
-const GHOST_DOME={r:LB.DOME_FX.r,lineA:.8,fill:.07,dash:[10,8]};
 /* the pulse of the Watcher's lantern in the entry cinematic of phase III (CINE_P3.guard): the halo swells `freq` times a second between `base` and `peak` */
 const PULSE_FX={freq:2.4,base:.25,peak:.95};
 const LX=760,LY=GY-333;

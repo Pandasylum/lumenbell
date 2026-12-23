@@ -47,3 +47,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 23 déc. 2026 · Mort du Cerf
 `FC` (`45-p3-corps.js`) : poses et corps, tout est fonction du temps depuis le contre. `FIN_` (`48-p3-fx.js`) : scène, caméra, Veilleur. Instants : `SP.p3b.ultc.f`. Piège : un sprite cuit par `BN.spr` est rendu à 0 quand la phase libère sa mémoire, vérifier sa largeur avant de le garder. Décision `docs/decisions/2026-12-23-c3-cerf-fin.md`.
+- 23 déc. 2026 : leçon du Promeneur alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).

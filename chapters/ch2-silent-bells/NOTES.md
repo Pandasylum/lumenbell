@@ -126,3 +126,5 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
 
 - Pointillés autour du Veilleur (ombre du dôme, éclats du dôme) : dessinés seulement en combat (`play`) ; ils restaient affichés pendant la scène de fin de la phase III.
+
+- 23 déc. 2026 : leçon du faisceau (plus de délai de 7 s) alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).

@@ -50,8 +50,8 @@ const SP={p1:{
   cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
   /* apprentissage du relâcher (comme BEACON_LEARN du C2) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
      que tant qu'on maintient chargé (walk s de marche en tout), s'arrête si on relâche trop tôt, attend devant le Veilleur qu'on relâche ;
-     aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jamais au « Réessayer la phase » ; on = difficultés concernées. */
-  learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6,tries:1},
+     aucun dégât tant qu'il n'est pas repoussé (retours Kevin 7 déc.). Jusqu'à sa première réussite (LB.lecon) ; on = difficultés concernées. */
+  learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6},
   /* rages et dernier assaut, planche validée c3-rages (13 déc. 2026, docs/decisions/2026-12-13-c3-rages-spectaculaires.md) : chaque attaque part d'un geste d'égaré.
      Rage 1 « La forêt se referme » (Sentier de ronces, la 3e est une rose) — proposition de Kevin (14 déc. 2026, planche c3-rage1-colimacon) :
      au début de la rage, l'égaré frappe le sol (coil.t0) et UNE ronce sort de terre devant eux, plantée au sol à x0 du Veilleur ; elle monte en colimaçon

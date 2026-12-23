@@ -153,3 +153,7 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 `S.bl` = instants où g, s (P1), b, t (P2) cassent, posés par `blesse` (`27-boss-fx.js`), l'ultime complète. `BASE` (`26-boss-body.js`) : pièces déjà perdues à l'entrée d'une phase, cuites abîmées ; `piece()` cuit les autres à part. Chutes : `BLES`. Décision `docs/decisions/2026-12-22-blessures-rages.md`.
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+- 23 déc. 2026 : la pulsation du bouton (leçon du premier bloquer) est retirée à chaque changement de phase (`goPhase`).
+
+- 23 déc. 2026 : leçon du bloquer alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).

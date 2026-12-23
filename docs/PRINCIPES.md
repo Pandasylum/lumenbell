@@ -20,7 +20,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 - Difficile se distingue par ces valeurs et par un sort plus complexe ou une mécanique par boss, avec modération.
 - Aucune accélération par difficulté ni par rage ; un accélérateur de boss ≠ 1 s'écrit dans `docs/decisions`. Seule exception : la durée d'un contre suit son animation. Planchers d'écart entre impacts : ceux du C1.
 - Rage : elle se relance tant que le boss n'a pas été touché. Une rage validée ne se retouche pas sans Kevin.
-- Leçons en combat : premier bloquer du C1, premier faisceau du C2, premier relâcher du C3 ; Facile et Normal, sans texte. Aucune pour l'esquive ni le parfait.
+- Leçons en combat (`2026-12-23-lecons.md`) : premier bloquer du C1, premier faisceau du C2, premier relâcher du C3 et du C4 ; Facile et Normal, jamais en Épreuve. Même recette : elle attend la réussite, puis ne revient plus (`LB.lecon`, effacée avec la progression) ; phrase (`LB.consigne`), pointillés (`LB.drawBlockHint`, `LB.drawDomeHint`) et bouton qui bat (`LB.leconBouton`). Aucune pour l'esquive ni le parfait.
 
 ## Sorts, rages, contres
 - Un sort vient du boss, un geste = une chose qui arrive. Une seule annonce lisible par coup, qui grandit et culmine au coup ; elle dit le geste (taper, tenir, relâcher, ne rien faire), pas seulement le moment, par l'image et par le son. Les éléments de rage (nuit, voile, ronces) sont de l'ambiance, pas une annonce.

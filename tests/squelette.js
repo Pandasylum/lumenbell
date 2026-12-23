@@ -65,6 +65,8 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const {f,s} of src){const n=(r)=>(s.match(r)||[]).length;
     const v=n(/\b(?:function\s+|const\s+|let\s+)\w*(?:[vV]ortex|noyau)\w*\s*[=(]/g);if(v)dit('vortex '+f,v,'vortex dessiné dans le chapitre : une seule mécanique, à prendre dans shared/');
     const y=n(/\bcreateOscillator\s*\(|\bcreateBufferSource\s*\(|\bnoiseBuf\s*\(|(?:^|[^.\w])(?:tone|noise)\s*\(|LB\.audio\.(?:tone|noise)\s*\(/gm);if(y)dit('synthèse '+f,y,'son fabriqué par le code : enregistrements seulement');
+    const q=s.split('\n').filter(l=>/LB\.consigne\(/.test(l)&&!(/trial|RUN\.on/.test(l)&&/LB\.consigne\.neuf\(/.test(l))).length;
+    if(q)dit('leçon hors règle '+f,q,'phrase de leçon : jamais en Épreuve, et en Difficile seulement tant que LB.consigne.neuf (comme le C1)');
     if(n(/createConvolver/g))dit('réverbération '+f,1,'aucune réverbération');
     if(n(/LB\.key\(\s*['"`]cine-/g))dit('scène hors règle '+f,n(/LB\.key\(\s*['"`]cine-/g),'drapeau de scène tenu par le chapitre : LB.scene (shared/js/25-scene.js)');
     if(n(/requestAnimationFrame/g))dit('boucle '+f,n(/requestAnimationFrame/g),'une seule boucle : LB.loop')}
