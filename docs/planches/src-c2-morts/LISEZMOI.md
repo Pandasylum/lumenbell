@@ -13,3 +13,5 @@ Au codage : `VUE` (caméra) corrige les reflets qui relisent l'image ; pièces d
 Cœur de l'Ancien : l'ouverture glisse sur la cloche quand le torse tourne (`ps`) alors que roues, barreaux et lueur ne suivaient pas. Ici tout est solidaire de l'ouverture, une traverse rivée porte les axes. À reprendre dans `35-ancien-corps.js` au codage, donc aussi en combat et dans l'épave de la phase III.
 
 Entrée de la Voix : `python3 build.py voix-entree` (voix-entree.js, instants dans la table EZ ; reprend les prises de voix.js) donne `docs/planches/c2-entree-voix.html`.
+
+Entrée du Phare : `python3 build.py phare-entree` (phare-entree.js, dans DA3 ; reprend les prises du corps de `../src-c2-mort-sans-fond/build.py`) donne `docs/planches/c2-entree-phare.html`.
