@@ -1,8 +1,120 @@
-{"noms":["La statue","Les vallées","Les Flèches","Le Phare","L'aube","La cloche"],
-"gestes":[
-[["Dernières braises",0,2.6,"Entre ses doigts, le feu s'éteint. Un filet de fumée monte."],["Un corbeau se pose",4.05,5.8,"Il se pose sur le dos de la statue. La neige qu'il déplace tombe."],["Le fanal",5.9,7.1,"Le Veilleur tend sa lanterne, sa flamme saute dans la coupe."],["Le feu prend",7.1,9.5,"La lumière gagne les dalles, le corbeau s'envole. La statue ne bouge plus."]],
-[["Sans changement",0,6.5,"Ce plan reste tel quel."]],
-[["Les cloches répondent",0.45,6.4,"À chaque tour, la cloche se balance dans sa baie et la neige du toit s'envole."],["La pierre tremble",6.5,9.5,"Des coulées de neige descendent les pentes."]],
-[["Il arrive",0,1.5,"Le Veilleur vient au bord du chemin de ronde."],["Il appelle",1.5,3.4,"Sa lanterne bat plusieurs fois vers le Phare."],["L'ombre",3.4,5.8,"Une forme immense passe sous l'eau jusqu'à l'écueil."],["Le Phare s'éteint",5.8,8,"L'ombre s'efface. Le Veilleur recule d'un pas."]],
-[["En route",0,2.3,"Il marche vers la côte, les mouettes passent devant le soleil."],["Il s'arrête",2.35,4,"Il lève sa lanterne vers le large, le vent prend sa cape."],["Il repart",4.05,6,"Il reprend le sentier."]],
-[["Elle coule",0,4.5,"Un banc de poissons tourne autour d'elle."],["Elle touche le fond",4.55,7,"Elle se couche, la vase se soulève, les poissons s'enfuient."]]]}
+{
+"noms": [
+"La statue",
+"Les vallées",
+"Les Flèches",
+"Le Phare",
+"L'aube",
+"La cloche"
+],
+"gestes": [
+[
+[
+"La statue",
+0,
+3.4,
+"Le fanal brûle déjà, comme à la fin de la phase III. Sa lueur danse sur la pierre."
+],
+[
+"Un corbeau se pose",
+3.5,
+5.7,
+"Il se pose sur le dos de la statue. La neige qu'il déplace tombe."
+],
+[
+"La bourrasque",
+5.75,
+7.15,
+"Le vent couche le feu et emporte la neige, le corbeau s'envole. Le fanal tient."
+],
+[
+"Il s'incline",
+7.2,
+9.5,
+"Le Veilleur, resté près du feu, baisse la tête devant la statue."
+]
+],
+[
+[
+"Sans changement",
+0,
+6.5,
+"Ce plan reste tel quel."
+]
+],
+[
+[
+"Les cloches répondent",
+0.45,
+6.4,
+"À chaque tour, la cloche se balance dans sa baie et la neige du toit s'envole."
+],
+[
+"La pierre tremble",
+6.5,
+9.5,
+"Des coulées de neige descendent les pentes."
+]
+],
+[
+[
+"Il arrive",
+0,
+1.5,
+"Le Veilleur vient au bord du chemin de ronde."
+],
+[
+"Il appelle",
+1.5,
+3.4,
+"Sa lanterne bat plusieurs fois vers le Phare."
+],
+[
+"L'ombre",
+3.4,
+5.8,
+"Une forme immense passe sous l'eau jusqu'à l'écueil."
+],
+[
+"Le Phare s'éteint",
+5.8,
+8,
+"L'ombre s'efface. Le Veilleur recule d'un pas."
+]
+],
+[
+[
+"En route",
+0,
+2.3,
+"Il marche vers la côte, les mouettes passent devant le soleil."
+],
+[
+"Il s'arrête",
+2.35,
+4,
+"Il lève sa lanterne vers le large, le vent prend sa cape."
+],
+[
+"Il repart",
+4.05,
+6,
+"Il reprend le sentier."
+]
+],
+[
+[
+"Elle coule",
+0,
+4.5,
+"Un banc de poissons tourne autour d'elle."
+],
+[
+"Elle touche le fond",
+4.55,
+7,
+"Elle se couche, la vase se soulève, les poissons s'enfuient."
+]
+]
+]
+}

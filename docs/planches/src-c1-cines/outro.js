@@ -9,32 +9,32 @@ const NEUF2=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   if(v<.5){poly(c,[[-13,-5],[-24,1],[-22,4],[-9,-1]],'#120b22');c.beginPath();c.ellipse(-3,-7,11,6.4,-.42,0,TAU);c.fill();c.beginPath();c.ellipse(6+te*1.5,-14.5+te,4.8,4.4,0,0,TAU);c.fill();poly(c,[[9+te*1.5,-17+te],[17+te*2,-13+te*1.6],[9+te*1.5,-12+te]],'#2a2038');c.strokeStyle='#120b22';c.lineWidth=1.4;c.beginPath();c.moveTo(-3,-2);c.lineTo(-2,1);c.moveTo(1,-2);c.lineTo(2,1);c.stroke();c.strokeStyle='rgba(255,214,180,.55)';c.lineWidth=1.1;c.beginPath();c.moveTo(-12,-9);c.quadraticCurveTo(-2,-15,4,-17);c.stroke()}
   else{c.beginPath();c.ellipse(0,-6,12,4.6,-.12,0,TAU);c.fill();poly(c,[[-10,-6],[-22,-3],[-21,-9]],'#120b22');c.beginPath();c.ellipse(12,-8.5,4.4,3.8,0,0,TAU);c.fill();poly(c,[[15,-10],[22,-7.5],[15,-6.5]],'#2a2038');for(const [s,col] of [[-1,'#241a38'],[1,'#120b22']]){c.save();c.translate(1,-8);c.scale(1,-w*.9+(s<0?.12:0));c.fillStyle=col;c.beginPath();c.moveTo(7,0);c.quadraticCurveTo(4,16,-4,30);c.lineTo(-8,25);c.lineTo(-12,28);c.lineTo(-13,21);c.lineTo(-17,22);c.quadraticCurveTo(-12,8,-9,0);c.closePath();c.fill();c.restore()}}
   c.restore()}
- /* ---- 1 : la statue se refroidit, la neige s'y pose, un corbeau aussi ; le Veilleur vient allumer le fanal ---- */
- const M1={corb:4.05,pose:5,arrive:5.9,tend:6.35,feu:7,envol:7.12},FXF=150,FYF=SOMMET.SOL-90;let NAP=null;
- const G1=piste([[0,{hx:28,hy:-92,sa:-1.48,le:.02,te:0,gl:.8,ca:.2,ve:1.2}],[M1.arrive,{hx:28,hy:-92,sa:-1.48,le:.02,gl:.8}],[M1.tend-.1,{hx:24,hy:-88,sa:-1.62,le:-.03,te:.04}],[M1.feu-.08,{hx:37,hy:-94,sa:-.5,le:.12,te:.06,gl:1}],[M1.feu+.1,{hx:37,hy:-94,sa:-.5,le:.12}],[M1.feu+.4,{hx:30,hy:-94,sa:-1.3,le:-.07,te:-.08,ca:.7,ve:2.6},'o'],[M1.feu+1.1,{hx:28,hy:-93,sa:-1.46,le:.01,te:0,ca:.35,ve:1.4}],[9.5,{hx:28,hy:-93,sa:-1.47,le:.03,te:.1,gl:.8,ca:.25,ve:1.2}]]);
- function pierre(c,p,t,lt){CK.scene('o1');const S=statue(),h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS,u=ez((lt-1.7)/4.5),z=lp(3.3,1.04,u)-.04*ez((lt-6.4)/3),f=E_(lt,M1.feu,.5),pic_=1+.9*choc(lt,M1.feu+.05,.7);AUBE1.main=[HX,HY];
+ /* ---- 1 : le fanal brûle déjà, le Veilleur est resté à côté (fin de la phase III). La neige se pose, un corbeau aussi ; une bourrasque couche le feu, il tient, le Veilleur s'incline ---- */
+ const M1={corb:3.5,pose:4.45,vent:5.75,envol:5.95,incline:7.2,releve:8.5},FXF=150,FYF=SOMMET.SOL-90;
+ const raf=lt=>E_(lt,M1.vent,.3)*(1-E_(lt,M1.vent+.75,.7));
+ const G1=piste([[0,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,gl:.8,ca:.2,ve:1.2}],[M1.vent,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,ca:.2,ve:1.2}],[M1.vent+.32,{hx:31,hy:-90,sa:-1.42,le:.09,te:.1,gl:.6,ca:.75,ve:1.25}],[M1.vent+.8,{hx:31,hy:-90,sa:-1.42,le:.08,te:.08,ca:.7,ve:1.25}],[M1.incline-.1,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,gl:.8,ca:.25,ve:1.2}],[M1.incline+.55,{hx:31,hy:-83,sa:-1.45,le:.12,te:.24,gl:.7}],[M1.releve,{hx:31,hy:-83,sa:-1.45,le:.12,te:.24}],[9.3,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.04,gl:.85}]]);
+ function pierre(c,p,t,lt){CK.scene('o1');const S=statue(),h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS,u=ez((lt-1.7)/4.5),z=lp(3.3,1.04,u)-.04*ez((lt-6.4)/3),rf=reduce?0:raf(lt),pic_=1-.45*rf+.3*Math.max(0,sin(cl((lt-M1.vent-1.05)/.8)*PI));AUBE1.main=[HX,HY];
   c.save();cam(c,z,lp(HX+14,464,u),lp(HY-6,CK.legende()?340:292,u));
-  /* le fanal est froid, puis il prend : flammes, braises et lumière au sol suivent le même feu */
-  const fl=LB.fx.flamme,br=LB.fx.braises;avec(LB.fx,{flamme:(c,x,y,w,h,...r)=>{if(f>.02)fl(c,x,y,w*(.5+.5*f),h*f*pic_,...r)},braises:(c,o,t,x,y,a,...r)=>{if(f>.02)br(c,o,t,x,y,a*f,...r)}},()=>{const s=CK.S();let n=null;if(s.nap&&f<1){n=s.nap;NAP=NAP||document.createElement('canvas');NAP.width=n.e.width;NAP.height=n.e.height;const y=NAP.getContext('2d');y.globalAlpha=f;y.drawImage(n.e,0,0);s.nap={...n,e:NAP}}SOMMET.draw(c,t,z,reduce?0:BEL3.sway(t),AUBE1);if(n)s.nap=n});
-  if(f>0)colGlow(c,FXF,FYF-24,150*pic_,'255,170,84',.34*f);
+  /* la bourrasque couche les flammes vers la statue et emporte les braises */
+  const fl=LB.fx.flamme,br=LB.fx.braises;avec(LB.fx,{flamme:(c,x,y,w,h,...r)=>{c.save();c.translate(x,y);c.transform(1,0,-1.5*rf-.12*rf*sin(t*31),1,0,0);fl(c,0,0,w*(1+.15*rf),h*pic_,...r);c.restore()},braises:(c,o,t,x,y,a,...r)=>br(c,o,t,x+46*rf,y+12*rf,a,...r)},()=>SOMMET.draw(c,t,z,reduce?0:BEL3.sway(t),AUBE1));
+  colGlow(c,FXF+30*rf,FYF-24,150*pic_,'255,170,84',.3);
   drawStatue(c,SX,SY,SS);
   /* la chaleur du feu vient border la pierre */
   anneau(c,HX-4,HY+4,.9);
   coussin(c,SX-214,SX-150,SY-3,9,91,{cl:'#fbeef0',om:'#a593bd'});coussin(c,SX+96,SX+176,SY-1,10,97,{cl:'#fbeef0',om:'#a593bd'});coussin(c,SX-34,SX+16,SY-3,7,95,{cl:'#fbeef0',om:'#a593bd'});
   {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX+8+cos(g)*d,HY-4+sin(g)*d)}c.fill()}}
-  /* dernières braises entre ses doigts : elles pâlissent et s'éteignent, un filet de fumée les suit */
-  {const k=1-E_(lt,.4,2.6);if(k>0){for(let i=0;i<5;i++){const x=HX-52+i*17,y=HY+30-(i%3)*7,a=k*(.65+.35*sin(t*3+i*1.7));colGlow(c,x,y,11,'255,120,50',.55*a);c.fillStyle='rgba(255,'+(150+i*12)+',70,'+a+')';c.strokeStyle=c.fillStyle;c.lineCap='round';c.lineWidth=1.3;c.beginPath();c.moveTo(x-6,y+2.4);c.lineTo(x-2,y+.4);c.lineTo(x+1,y+1);c.lineTo(x+6,y-2.6);c.stroke()}}
-   if(!reduce)for(let i=0;i<3;i++){const P=[],a=.3*(1-E_(lt,2.4,2.6))*E_(lt,.1,.8);if(a<=.01)break;for(let j=0;j<=12;j++){const v=j/12;P.push([HX-44+i*28+sin(v*5-t*1.5+i*2)*11*v+v*16,HY+22-v*(80+i*14)])}c.lineCap='butt';for(let j=0;j<12;j++){c.strokeStyle='rgba(206,190,214,'+a*(1-j/12)+')';c.lineWidth=2+j*.45;c.beginPath();c.moveTo(...P[j]);c.lineTo(...P[j+1]);c.stroke()}}}
-  /* le corbeau arrive, se pose sur la corne, regarde, puis s'envole quand le feu prend */
+  /* la lueur du fanal danse sur la main de pierre */
+  colGlow(c,HX-60,HY+16,120,'255,160,80',.13*pic_*(.8+.2*sin(t*7.3)*sin(t*4.1)));
+  /* le corbeau arrive, se pose sur la corne, regarde, puis s'envole avec la bourrasque */
   {const X0=CORNE[0],Y0=CORNE[1];if(lt>M1.corb&&lt<M1.pose){const v=(lt-M1.corb)/(M1.pose-M1.corb),e=1-(1-v)*(1-v);corbeau(c,lp(X0+330,X0,e),lp(Y0-190,Y0,e)-26*sin(v*PI)*(1-v),.95,-1,1,sin(t*(17-5*v)))}
    else if(lt>=M1.pose&&lt<M1.envol)corbeau(c,X0,Y0+2*choc(lt,M1.pose,.25),.95,-1,0,0,lt%1.5>1.1?1:0);
    else if(lt>=M1.envol&&lt<M1.envol+2){const v=lt-M1.envol;corbeau(c,X0+40*v+190*v*v,Y0-150*v-40*v*v,.95,1,1,sin(t*19))}
    if(lt>M1.pose&&!reduce){const r=rnd(6);for(const t0 of [M1.pose,M1.envol])for(let i=0;i<12;i++){const u_=lt-t0-r()*.12,x=X0+(r()-.5)*26,k=1+r()*2;if(u_>0&&u_<1){c.fillStyle='rgba(255,240,240,'+(1-u_)+')';c.beginPath();c.arc(x+(r()-.5)*20*u_,Y0+6+150*u_*u_,k,0,TAU);c.fill()}}}}
-  /* le Veilleur : il entre, tend sa lanterne vers la coupe ; le feu saute de l'une à l'autre */
-  if(lt>3.6){const xv=lp(-120,FXF-92,cl((lt-3.6)/(M1.arrive-3.6))),y=SOMMET.SOL,m=lt<M1.arrive,g=G1(lt);c.fillStyle='rgba(26,18,62,.4)';c.beginPath();c.ellipse(xv,y+2,30,4.6,0,0,TAU);c.fill();
-   const r=m?LB.drawWatcher(c,xv,y,'walk',t,{id:81,vit:178/(M1.arrive-3.6),glow:.8,lit:1}):LB.drawWatcher(c,xv,y,'idle',t,{id:81,glow:g.gl,lit:1,breath:true,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,tete:g.te,cape:g.ca,vent:g.ve}});
-   const e=(lt-M1.feu+.3)/.42;if(e>0&&e<1&&!reduce)for(let i=0;i<14;i++){const v=cl(e*1.5-i*.035);if(v<=0||v>=1)continue;const x=lp(r.lx,FXF+(i%5-2)*7,v),y_=lp(r.ly,FYF-4,v*v)-14*sin(v*PI);c.fillStyle=i%3?'#ffb04a':'#fff0b8';c.beginPath();c.arc(x,y_,2.6*(1-v*.4),0,TAU);c.fill()}
-   const q=lt-M1.feu;if(q>0&&q<1&&!reduce){const r=rnd(44);for(let i=0;i<30;i++){const a=-PI/2+(r()-.5)*1.5,v=90+170*r(),x=FXF+cos(a)*v*q,y_=FYF-10+sin(a)*v*q+150*q*q;c.fillStyle='rgba(255,'+(150+r()*90|0)+',70,'+(1-q)+')';c.beginPath();c.arc(x,y_,(1+2*r())*(1-q),0,TAU);c.fill()}}}
+  /* le Veilleur, là où la phase III l'a laissé */
+  {const xv=FXF-92,y=SOMMET.SOL,g=G1(lt);c.fillStyle='rgba(26,18,62,.4)';c.beginPath();c.ellipse(xv,y+2,30,4.6,0,0,TAU);c.fill();LB.drawWatcher(c,xv,y,'idle',t,{id:81,glow:g.gl,lit:1,breath:true,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,tete:g.te,cape:g.ca,vent:g.ve}})}
+  /* la bourrasque : la neige des dalles file au ras du sol, le feu lâche ses étincelles */
+  {const u=lt-M1.vent;if(u>0&&u<2.2&&!reduce){const r=rnd(44);for(let i=0;i<90;i++){const a=r(),b=r(),q=u-r()*.7,v=520+460*a;if(q<=0||q>1.5)continue;const x=-60+b*420+v*q,y=SOMMET.SOL+22-b*20-(16+74*a*a)*sin(cl(q/1.3)*PI)-r()*90*a,k=(1+2.2*r())*(1-q/1.6);c.fillStyle='rgba(248,240,250,'+.85*(1-q/1.5)+')';c.beginPath();c.ellipse(x,y,k*(2.6+2*a),k*.8,-.06,0,TAU);c.fill()}
+    for(let i=0;i<26;i++){const q=u-r()*.8,a=r(),b=r();if(q<=0||q>.9)continue;const x=FXF+(260+240*a)*q,y=FYF-14-70*b*q-26*sin(q*9+i),k=(1.2+1.9*b)*(1-q/.9);c.fillStyle=i%3?'#ff9a3c':'#ffe6a0';c.beginPath();c.ellipse(x,y,k*2.1,k*.8,-.1,0,TAU);c.fill()}}}
   c.restore();neige(c,t,.9);vign(c,.38)}
  const CORNE=[668,197];
  /* ---- 3 : chaque cloche secoue la neige de sa tour ; à la fin le tremblement décroche les pentes ---- */

@@ -9011,16 +9011,23 @@ const NEUF=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d)
   /* les corbeaux de la forêt fuient et passent devant la lune */
   if(!reduce)CK.plan(c,z,480,fy,1.35,c=>{const r=rnd(8);for(let i=0;i<17;i++){const u=(lt-M1.vol-r()*.9)/(3.6+r()),a=r(),b=r();if(u<=0||u>=1)continue;const x=lp(300+a*120,980+b*140,u*(.55+.45*u)),y=lp(486,40+b*150,ez(u*.9+.05))+sin(u*9+i)*9,k=(4+3.4*u)*(.8+.5*a),w=sin(t*(11+a*4)+i*2);c.fillStyle='#140b24';c.beginPath();c.moveTo(x-k*2.2,y-w*k*1.1);c.quadraticCurveTo(x-k*.9,y-k*.55-w*k*.4,x,y);c.quadraticCurveTo(x+k*.9,y-k*.55-w*k*.4,x+k*2.2,y-w*k*1.1);c.quadraticCurveTo(x+k*.8,y+k*.1-w*k*.2,x+k*.2,y+k*.55);c.quadraticCurveTo(x-k*.8,y+k*.1-w*k*.2,x-k*2.2,y-w*k*1.1);c.fill()}});
   c.restore()}
- /* ---- 2 : les fenêtres s'éteignent une à une, sa lanterne traverse le pont ; sous l'arche, quelque chose ouvre les yeux ---- */
+ /* ---- 2 : les fenêtres s'éteignent une à une, sa lanterne traverse le pont ; sous l'arche, la forge s'emballe ---- */
  function vallee(c,p,t,lt){const u=ez((p-.46)/.5),z=lp(1,3.1,u),fx=lp(480,566,u),fy=lp(270,376,u),s=choc(lt,6.15,.7)*4;c.save();secoue(c,t,s);iVal(c,p,t);
   c.save();cam(c,z,fx,fy);if(VI){const O=[7,2,9,0,5,8,3,10,1,6,4];VI.forEach((m,i)=>{const a=ez((lt-.5-O.indexOf(i)*.27)/.3);if(a>0&&i!==4)for(const q of m.w){c.globalAlpha=a;rect(c,q[0]-.4,q[1]-.4,q[2]+.8,q[3]+.8,'#2b1a3a')}});c.globalAlpha=1}
-  /* il traverse, tout petit : une flamme sur la pierre */
-  {const x=lp(742,566,cl(lt/6.2)),y=DV2;c.save();c.beginPath();c.rect(300,200,520,DV2-200-3);c.clip();c.translate(x,y);c.scale(-.17,.17);LB.drawWatcher(c,0,0,'walk',t,{id:75,vit:150,glow:1,lit:1});c.restore();colGlow(c,x-7,y-20,20,'255,196,110',.42);c.fillStyle='#ffe9b0';c.beginPath();c.arc(x-7,y-20,1.7,0,TAU);c.fill()}
-  /* la voûte tremble, la poussière en tombe ; deux yeux s'ouvrent dans le noir, au fond */
-  c.save();c.clip(new Path2D(AR+'Z'));{const e=ez((lt-5.75)/.22)*(1-ez((lt-6.7)/.2)),b=1-.9*choc(lt,6.3,.1);if(e>0)for(const [x,w] of [[531,3.4],[541,4]]){colGlow(c,x,431,w*3.4,'255,150,60',.6*e);c.fillStyle='rgba(255,232,170,'+e+')';c.beginPath();c.ellipse(x,431,w,1.5*e*b+.1,x<536?.22:-.16,0,TAU);c.fill()}
-   const q=lt-6.1;if(q>0&&!reduce){const r=rnd(5);for(let i=0;i<34;i++){const a=PI*(1.05+.9*r()),d=q-r()*.3,k=r();if(d<=0)continue;const x=568+cos(a)*112,y=482+sin(a)*110+190*d*d;c.fillStyle=i%3?'rgba(196,150,150,'+.8*(1-d)+')':'#3a2440';c.beginPath();c.ellipse(x,y,.6+1.3*k,1+1.8*k,0,0,TAU);c.fill()}}}c.restore();
+  /* il traverse, tout petit, à contre-jour : une ombre derrière le parapet, et la flamme de sa lanterne */
+  ombreMarche(c,lp(742,566,cl(lt/6.2)),DV2,t);
+  /* les créneaux repassent devant lui */
+  c.save();c.beginPath();c.rect(388,334,368,24);c.clip();CK.put(c,'pont',[384,300,760,496],()=>{},lp(1,2.4,LB.dpr>1.6?.6:1));c.restore();
+  /* la voûte tremble, la poussière en tombe ; au fond, la forge s'emballe */
+  c.save();c.clip(new Path2D(AR+'Z'));{const q=lt-6.1;colGlow(c,566,486,150,'255,120,56',.5*ez((lt-5.9)/.5)*(.85+.15*sin(t*13)));if(q>0&&!reduce){const r=rnd(5);for(let i=0;i<34;i++){const a=PI*(1.05+.9*r()),d=q-r()*.3,k=r();if(d<=0)continue;const x=568+cos(a)*112,y=482+sin(a)*110+190*d*d;c.fillStyle=i%3?'rgba(196,150,150,'+.8*(1-d)+')':'#3a2440';c.beginPath();c.ellipse(x,y,.6+1.3*k,1+1.8*k,0,0,TAU);c.fill()}}}c.restore();
   c.restore();c.restore()}
- const DV2=345;
+ const DV2=350.5;let OM=null;
+ /* le Veilleur en ombre : dessiné à part, teinté, un filet de lumière du couchant sur le bord ; seule sa flamme garde sa couleur */
+ function ombreMarche(c,x,y,t){const T=c.getTransform(),k=.215,q=Math.min(4,T.a*k*1.5),w=Math.ceil(190*q),h=Math.ceil(190*q);if(!OM)OM=[mk(1,1),mk(1,1)];for(const e of OM)if(e.width!==w||e.height!==h){e.width=w;e.height=h}
+  const [A,B]=OM.map(e=>e.getContext('2d'));A.setTransform(1,0,0,1,0,0);A.clearRect(0,0,w,h);A.setTransform(-q,0,0,q,95*q,172*q);const r=LB.drawWatcher(A,0,0,'walk',t,{id:75,vit:150,glow:0,lit:0});
+  const teint=(g,src,col)=>{g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';if(src){g.clearRect(0,0,w,h);g.drawImage(src,0,0)}g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'};
+  teint(B,OM[0],'#f0a88c');teint(A,null,'#1b1030');const X=x-95*k,Y=y-172*k,W_=190*k;c.globalAlpha=.6;c.drawImage(OM[1],X-.2,Y-.16,W_,W_);c.globalAlpha=1;c.drawImage(OM[0],X,Y,W_,W_);
+  const lx=x-r.lx*k,ly=y+r.ly*k;colGlow(c,lx,ly,24,'255,190,100',.6);colGlow(c,lx,ly,7,'255,226,150',.8);c.fillStyle='#fff0c0';c.beginPath();c.ellipse(lx,ly,1.25,1.9,0,0,TAU);c.fill()}
  /* ---- 3 : le Veilleur. Sa flamme baisse, il la ramène contre lui, elle reprend ; le vent se lève, il fait sa ronde ; puis le pont tremble ---- */
  const M3={ramene:.5,reprend:1.35,leve:2.2,vent:2.75,marche:3.2,arrive:5.35,sol:5.75,sol2:6.35},X3=PX-66,
   G3=piste([[0,{hx:28,hy:-92,sa:-1.46,le:.02,te:0,gl:.5,ca:.2,cu:0,ve:1}],[M3.ramene,{hx:28,hy:-92,sa:-1.46,le:.02,te:0,gl:.28}],[M3.ramene+.55,{hx:35,hy:-80,sa:-1.44,le:.1,te:.2,gl:.18}],[M3.reprend,{hx:35,hy:-78,sa:-1.45,le:.12,te:.24,gl:.22}],[M3.reprend+.35,{gl:.9},'o'],[M3.reprend+.5,{hx:34,hy:-83,sa:-1.44,le:.08,te:.12}],[M3.leve,{hx:33,hy:-108,sa:-1.3,le:-.03,te:-.12,gl:1}],[M3.vent,{hx:33,hy:-107,sa:-1.32,le:-.03,te:-.1,ca:.2,ve:1}],[M3.vent+.3,{hx:28,hy:-94,sa:-1.52,le:.1,te:.08,ca:1.1,cu:.15,ve:4},'o'],[M3.marche,{hx:28,hy:-92,sa:-1.48,le:.04,te:0,ca:.7,cu:0,ve:2.6}],
@@ -9047,41 +9054,51 @@ const NEUF=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d)
   if(vague){c.save();c.beginPath();vague(c);c.clip();c.setTransform(1,0,0,1,0,0);c.drawImage(OL,0,0);c.restore()}return g}
  const BASE={hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1,F:[-56,-35.5,0],P:[66,-25,0],kf:[0,0,0],kn:[92,-33,0],H:[-138,-118],hg:1,ho:.4,hs:-1,N:[112,-104],ng:0,no:.4,ns:-1,bo:1,bt:[-112,-20],bs:30,q:[150,-56,104,18,196,-26],pl:0,pr:0,wL:.14,wR:.14,pL:0,pR:0,feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15,clos:0,sou:1};
  const dresse=(p,t)=>{p.t=t;p.brise=0;p.dosM=1;return p};
- /* ---- 4 a : au fond de la Fonderie, il tire sur ses chaînes ; à la seconde traction, celle de gauche cède ---- */
- const S4=1.62,O4=[492,636],P4=[-46,20],Q4=[1010,-6];
- const C4A=piste([[0,{...BASE,hy:8,b:-.04,v:-.06,a:-.1,te:.3,H:[-168,-212],hg:1,hs:1,N:[170,-216],ng:1,ns:-1,bo:0,wL:.42,wR:.42,pL:.8,pR:.8,feu:.3,foy:.4,yeux:0,q:[150,-40,130,6,210,-30]}],
-  /* première traction : le bassin recule, les coudes plient, la chaîne tient et le ramène */
-  [.22,{hy:14,a:-.12,te:.34,H:[-168,-212],N:[170,-216]}],[.5,{hx:4,hy:4,b:.05,v:.06,a:.1,te:-.1,ja:5,H:[-138,-196],N:[142,-200],pl:.3,pr:-.3,feu:.7,foy:.8,yeux:.5}],[.62,{H:[-139,-197],N:[143,-201],b:.05,a:.1}],[.86,{hx:0,hy:12,b:-.06,v:-.07,a:-.14,te:.2,ja:2,H:[-170,-214],N:[172,-218],pl:.05,pr:-.05,wL:.36,wR:.36}],
-  /* seconde : tout le corps, les ailes s'arrachent */
-  [1.1,{hx:-2,hy:26,b:-.1,v:-.1,a:-.18,te:.24,H:[-168,-206],N:[170,-210],yeux:1,feu:.9,pL:.7,pR:.7}],[1.46,{hx:8,hy:-4,b:.08,v:.1,a:.16,te:-.24,ja:16,H:[-122,-184],N:[132,-190],pl:.4,pr:-.4,feu:1.4,foy:1.2,ca:.5}],[A4.casse,{hx:8,hy:-4,b:.08,v:.1,a:.16,H:[-120,-182]}],
-  [A4.casse+.16,{hx:-14,hy:16,b:-.12,v:-.1,a:-.16,te:.16,ja:20,H:[-206,-128],hs:-1,N:[150,-204],wL:.1,wR:.1,pL:.4,pR:.4},'o'],
-  /* libre d'un bras, il s'élance : ramassé, puis d'un coup d'ailes vers la brèche */
-  [1.86,{hx:0,hy:54,b:-.14,v:-.12,a:-.12,te:.3,ja:8,H:[-150,-140],N:[156,-190],wL:-.7,wR:-.66,pL:.05,pR:.05,ry:0}],[1.9,{ry:0}],[2.1,{hy:0,b:-.03,v:-.02,a:0,te:.3,H:[-120,-330],N:[130,-170],wL:.5,wR:.5}],[2.56,{ry:-620,hy:0},'i']]);
+ /* ---- 4 a : la chaîne, seule et énorme, tient quelque chose qui tire. Deux secousses, puis tout se tend, le maillon se fend en trois fois, un souffle, il casse.
+    Le Colosse n'est qu'une ombre au fond, sans yeux ni mains visibles : ses poings sont sous le cadre ---- */
+ const S4=2.25,O4=[700,796],AX4=[352,-104],DIR4=PI/2-.07,KM=1.06;
+ const T4={un:.22,lache:.52,deux:.72,fend:[1.0,1.2,1.34],souffle:1.4};
+ const C4A=piste([[0,{...BASE,hy:4,b:-.03,v:-.05,a:-.08,te:.26,H:[-140,-92],hg:1,hs:-1,N:[150,-92],ng:1,ns:1,bo:0,wL:.42,wR:.42,pL:.8,pR:.8,feu:.35,foy:.3,yeux:0,q:[150,-40,130,6,210,-30]}],
+  [T4.un-.06,{hy:0,b:-.02,te:.2}],[T4.un+.1,{hy:26,b:.05,v:.05,a:.07,te:-.12,ja:5,H:[-138,-84],feu:.6},'o'],[T4.lache,{hy:10,b:-.03,v:-.04,a:-.07,te:.2,ja:1,H:[-140,-92]}],
+  [T4.deux,{hy:2,b:-.05,v:-.07,a:-.12,te:.26,feu:.6}],[1.05,{hy:32,b:.05,v:.06,a:.1,te:-.12,ja:8,H:[-136,-82],N:[146,-82],feu:.9,wL:.3,wR:.3}],[T4.souffle,{hy:46,b:.09,v:.1,a:.16,te:-.26,ja:18,H:[-134,-78],N:[142,-78],feu:1.3,foy:1,wL:.05,wR:.05,pL:.4,pR:.4}],[A4.casse,{hy:47}],
+  /* la chaîne lâche : il part en arrière, se ramasse, puis bondit droit sur nous et bouche tout le cadre */
+  [A4.casse+.14,{hy:74,b:-.12,v:-.1,a:-.14,te:.2,ja:10,H:[-150,-40],N:[150,-50]},'o'],[1.84,{hy:82,b:-.14,v:-.12,a:-.12,te:.3,ja:4,wL:-.6,wR:-.56,pL:.1,pR:.1,feu:1.1,ry:0}],[1.88,{ry:0}],[2.1,{hy:0,b:-.02,v:-.02,a:0,te:.26,ja:18,wL:.5,wR:.5,feu:1.6}],[2.5,{ja:26,te:.1}]]);
  /* maillons le long d'une courbe ; mou : flèche ; v : vibration */
  function chaineM(c,A,B,mou,v,t,k,n0,n1){const s=K4(),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),pas=88*k,N=Math.max(1,Math.round(l/pas)),nx=-dy/l,ny=dx/l,P=u=>{const w=mou*4*u*(1-u)+v*sin(u*PI)*sin(t*70+u*9);return[A[0]+dx*u+nx*w*.2,A[1]+dy*u+Math.abs(w)*.98*Math.sign(w||1)+ny*0]};
   for(const f of [0,1])for(let i=n0||0;i<(n1==null?N:Math.min(N,n1));i++){if(i%2!==f)continue;const a=P(i/N),b=P((i+1)/N);tireM(c,f?s.m1:s.m0,(a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[1]-a[1],b[0]-a[0]),k*(f?1.02:1.04))}return N}
  function forge(c){CK.put(c,'gouf',[XA,-40,XB,580],c=>{gouffre(c);c.fillStyle='rgba(28,10,42,.5)';c.fillRect(XA,-40,XB-XA,620);c.fillStyle=lg(c,0,140,0,580,[[0,'rgba(210,84,60,0)'],[1,'rgba(244,116,62,.6)']]);c.fillRect(XA,140,XB-XA,440);
    const ro=(p_,sd,g)=>{c.save();const q=tr(p_);c.clip(q);CK.falaise(c,q,[g?XA:700,-40,460,630],sd,g?1:-1,['#24163a','#3a1a30','#2a1a40','#1f1234','rgba(196,88,66,.5)','rgba(150,130,190,.4)','rgba(255,170,130,.06)']);c.restore();ligne(c,p_.slice(1,-2),'rgba(255,146,96,.75)',2.4)};
    ro([[XA,-40],[118,-40],[92,60],[122,150],[64,250],[96,340],[40,450],[76,580],[XA,580]],31,1);ro([[XB,-40],[852,-40],[884,70],[846,160],[902,260],[868,350],[926,460],[890,580],[XB,580]],37,0)})}
- function chaines(c,t,lt){const s=K4(),br=lt>A4.casse,b=lt-A4.casse,f1=ez((lt-.25)/.2)*(1-ez((lt-.62)/.14)),f2=ez((lt-1.12)/.24)*(br?0:1),f=Math.max(f1*.7,f2),sec=reduce?0:choc(lt,A4.casse,.6)*15+f*2.4;
-  const zo=lp(1.1,1,ez(lt/1.4))-.02*0+.05*ez((lt-A4.casse)/.12)*(1-ez(b/.5)),p=dresse(C4A(lt),t);p.bas=1e9;p.ry=p.ry||0;p.dos=DEF.ailes(C4A,lt,{x:34,y:-238,k:.8});
-  c.save();secoue(c,t,sec);cam(c,zo,490,lp(286,266,ez(lt/1.4)));forge(c);
-  /* derrière lui, la lave respire et ses bulles montent */
-  {const k=.7+.3*sin(t*1.9);colGlow(c,O4[0],470,380,'255,120,56',.4*k)}embers(c,t,34,140,680,560,520,27,.7);
-  const wr=n=>[O4[0]+p[n][0]*S4,O4[1]+(p[n][1]+p.ry)*S4],A=wr('H'),B=wr('N'),v=reduce?0:f*5;
-  /* chaîne lointaine (à droite) : elle tient, puis il l'arrache en montant */
-  chaineM(c,Q4,B,(1-f)*46-(br?0:0),v,t+1,.62);
-  ombreVif(c,O4[0],O4[1]+p.ry*S4,S4,p,t,{yeux:p.yeux,veines:.22*f+.6*ez(b/.15)*(1-ez((b-.4)/.4))*(br?1:0)});
-  /* bracelets de fonte aux poignets */
-  /* chaîne proche : elle rougit au maillon qui va céder */
-  const M=[lp(P4[0],A[0],.52),lp(P4[1],A[1],.52)];
-  if(!br){const N=chaineM(c,P4,A,(1-f)*40,v,t,.92),a=Math.atan2(A[1]-P4[1],A[0]-P4[0]);if(f2>.1||lt>1.1){const q=ez((lt-1.1)/.4),i=Math.round(N/4)*2,u=(i+.5)/N,x=lp(P4[0],A[0],u),y=lp(P4[1],A[1],u)+(1-f)*40;c.save();c.translate(x,y);c.rotate(a);for(const [w,col] of [[10,'#c23f1e'],[6,'#ff8a34'],[2.2,'#ffe6a0']]){c.strokeStyle=col;c.lineWidth=w*q;c.lineCap=c.lineJoin='round';c.globalAlpha=q;c.beginPath();c.moveTo(-4,-42);c.lineTo(4,-33);c.lineTo(-3,-24);c.stroke();c.beginPath();c.moveTo(-3,24);c.lineTo(5,33);c.lineTo(-4,44);c.stroke()}c.restore();c.globalAlpha=1}}
-  else{/* rompue : le bout du mur fouette et retombe, l'autre suit son poing */
-   const e=1-Math.pow(1-cl(b/.5),2),a0=.72,w=a0-.55*sin(cl(b/.28)*PI)+ez((b-.12)/.6)*(1.25-a0)+.16*sin(b*9)*Math.exp(-b*2),x=P4[0]+cos(w)*300,y=P4[1]+sin(w)*300;chaineM(c,P4,[x,y],-30*sin(cl(b/.3)*PI),0,t,.92);tireM(c,s.m2,x+cos(w)*30,y+sin(w)*30,w,.95);
-   const w2=PI*.5+(1.5-1.5*e)+.5*sin(b*8)*Math.exp(-b*2.2),x2=A[0]+cos(w2)*150,y2=A[1]+sin(w2)*150;chaineM(c,A,[x2,y2],16,0,t,.92);tireM(c,s.m2,x2+cos(w2)*26,y2+sin(w2)*26,w2+PI,.92);
-   const u=b/1.1;if(u<1){const r=rnd(19),q=1-(1-u)*(1-u),m=[214,246];if(u<.12){const k=1-u/.12;colGlow(c,m[0],m[1],190,'255,190,110',.8*k);for(const [R_,col] of [[120,'#ff9a3c'],[66,'#ffe9b0']]){c.fillStyle=col;c.globalAlpha=k;c.beginPath();const w=rnd(7);for(let i=0;i<26;i++){const a=i/26*TAU+.2,q=(i%2?.2:.5+.6*w())*R_;c.lineTo(m[0]+cos(a)*q,m[1]+sin(a)*q*.8)}c.fill()}c.globalAlpha=1}
-    for(let i=0;i<58;i++){const a=r()*TAU,d=40+r()*340,x=m[0]+cos(a)*d*q,y=m[1]+sin(a)*d*q*.8+u*u*250,k=(2+r()*3.6)*(1-u),l=10+22*(1-u)*(d/300),dx=cos(a),dy=sin(a)*.8+u*1.5,n=Math.hypot(dx,dy);poly(c,[[x+dx/n*k,y+dy/n*k],[x-dy/n*k*.6,y+dx/n*k*.6],[x-dx/n*l,y-dy/n*l],[x+dy/n*k*.6,y-dx/n*k*.6]],i%3?'#ff9a3c':'#ffe6a0')}
-    for(let i=0;i<9;i++){const a=r()*TAU,d=60+r()*200,g=6+r()*9,x=m[0]+cos(a)*d*q,y=m[1]+sin(a)*d*q*.7+u*u*420;c.save();c.translate(x,y);c.rotate(b*(8+i)*(i%2?1:-1));poly(c,[[-g,g*.4],[-g*.3,-g*.8],[g,-g*.3],[g*.5,g*.7]],'#36233f');poly(c,[[-g*.3,-g*.8],[g,-g*.3],[0,0]],i%2?'#ffb066':'#8d78a4');c.restore()}}}
+ /* fêlure à cheval sur une barre du maillon (repère du maillon) : k 0..1, trois branches */
+ function felure(c,y,m,k){const L=[[[-2,-14],[5,-6],[-3,1],[6,8],[1,15]],[[-3,1],[-13,4],[-19,-2]],[[6,8],[15,6],[22,12]]];c.save();c.translate(20,y);c.scale(1,m);c.lineCap=c.lineJoin='round';
+  for(const [w,col] of [[9,'#7a2418'],[5.6,'#ff7a2c'],[2.2,'#ffeeb4']]){c.strokeStyle=col;L.forEach((P,i)=>{const q=cl(k*3-i);if(q<=0)return;c.lineWidth=w*(i?.55:1)*(.5+.5*q);c.beginPath();const n=(P.length-1)*q;c.moveTo(...P[0]);for(let j=1;j<P.length;j++){const u=cl(n-j+1);if(u<=0)break;c.lineTo(lp(P[j-1][0],P[j][0],u),lp(P[j-1][1],P[j][1],u))}c.stroke()})}c.restore()}
+ function gerbeF(c,x,y,u,n,R,sd,g){const r=rnd(sd),q=1-(1-u)*(1-u);for(let i=0;i<n;i++){const a=r()*TAU,d=(.15+.85*r())*R,dx=cos(a),dy=sin(a)*.8+u*g/R,X=x+cos(a)*d*q,Y=y+sin(a)*d*q*.8+u*u*g,k=(1.6+r()*3.2)*(1-u),l=(9+20*r())*(1-u),m=Math.hypot(dx,dy);poly(c,[[X+dx/m*k,Y+dy/m*k],[X-dy/m*k*.6,Y+dx/m*k*.6],[X-dx/m*l,Y-dy/m*l],[X+dy/m*k*.6,Y-dx/m*k*.6]],i%3?'#ff9a3c':'#ffe6a0')}}
+ function chaines(c,t,lt){const s=K4(),br=lt>A4.casse,b=lt-A4.casse,f1=ez((lt-T4.un)/.09)*(1-ez((lt-T4.lache+.1)/.16)),f2=ez((lt-T4.deux)/.3)*(br?0:1),mont=cl((lt-T4.deux)/(T4.souffle-T4.deux)),f=Math.max(f1*.85,f2),souf=lt>T4.souffle&&!br,
+   coups=choc(lt,T4.un+.05,.24)*6+T4.fend.reduce((a,q,i)=>a+choc(lt,q,.14)*(3+2*i),0),trem=br||souf?0:f2*mont,sec=reduce?0:coups+trem*2.6+choc(lt,A4.casse,.6)*19;
+  const zo=br?lp(1.3,1.0,ez(b/.55)):1.02+.05*f1+.28*Math.pow(mont,1.7),vx=lp(480,430,br?1-ez(b/.55):mont),p=dresse(C4A(lt),t);p.bas=1e9;p.ry=p.ry||0;p.dos=DEF.ailes(C4A,lt,{x:34,y:-238,k:.8});
+  c.save();secoue(c,t,sec);cam(c,zo,vx,270);forge(c);
+  /* derrière lui, la lave respire ; elle monte avec l'effort */
+  colGlow(c,O4[0]-60,500,430,'255,120,56',.25+.12*sin(t*1.9)+.25*mont);embers(c,t,34,140,680,560,520,27,.5+.5*mont);
+  {const u=br?Math.pow(cl((lt-1.9)/.52),1.7):0,S=lp(S4,7.4,u),kx=(480+56*S)*u+O4[0]*(1-u),ky=lp(O4[1],230+232*S,ez(u*2.2));ombreVif(c,kx,ky,S,p,t,{yeux:0,veines:br?.8*ez(b/.12)*(1-ez((b-.3)/.4)):.3*f2*mont,encre:'#0c0616'})}
+  /* la brume chaude le tient au loin : il n'en sort qu'à la rupture */
+  {const a=br?1-ez(b/.4):1;if(a>.01){c.fillStyle=lg(c,0,60,0,560,[[0,'rgba(66,34,72,'+.42*a+')'],[.55,'rgba(120,56,62,'+.4*a+')'],[1,'rgba(214,96,58,'+.62*a+')']]);c.fillRect(XA-60,-60,XB-XA+120,680)}}
+  /* la poussière tombe de la voûte à chaque secousse */
+  if(!reduce)[T4.un+.05,...T4.fend,A4.casse].forEach((t0,j)=>{const r=rnd(61+j);for(let i=0;i<16;i++){const u=lt-t0-r()*.16,x=120+r()*720,v=120+r()*220,g=1.2+r()*3.4;if(u<=0||u>1)continue;c.fillStyle=i%3?'rgba(206,150,140,'+.7*(1-u)+')':'#2c1a34';c.beginPath();c.ellipse(x,-20+v*u+560*u*u,g*.8,g*(1.2+u*2),0,0,TAU);c.fill()}});
+  /* la chaîne : molle, elle zigzague ; tendue, elle est droite, vibre et s'allonge */
+  const ux=cos(DIR4),uy=sin(DIR4),W=3,pas=88*KM,al=.05*mont,mou=1-f,lache=[];
+  const pose=(i)=>{const e=i>W?1:0,tr_=i===W?.5:0,d=pas*i*(1-.045*mou)+(e+tr_)*pas*al*1.6,vb=reduce||br?0:(f*1.6+trem*3.4*(souf?.2:1))*sin(t*92+i*2.1)*(i%2?1:-1)+choc(lt,T4.un+.05,.3)*7*sin(lt*60+i),z=mou*(i%2?1:-1)*5;return[AX4[0]+ux*d-uy*(vb+z),AX4[1]+uy*d+ux*(vb+z),DIR4+mou*(i%2?.11:-.11)]};
+  const N=9,etat=[];for(let i=0;i<N;i++){let [x,y,a]=pose(i);
+   if(br){const u=b;if(i<=W){const fo=(i+1)/(W+1),w=(.5*sin(cl(u/.26)*PI)*1.2+.2*sin(u*10)*Math.exp(-u*2.4))*fo,h=-64*fo*sin(cl(u/.34)*PI)*(1-.3*fo);const ec=ez((lt-1.93)/.22);x-=170*w*fo+560*ec*(.45+.55*fo);y+=h-170*ec*fo;a+=w*.9+1.1*ec*fo}else{const v=u*(1.1+.12*(i-W));x+=70*v+(i%2?14:-10)*v;y+=70*v+1250*v*v;a+=v*(i%2?2.2:-1.7)}}etat[i]=[x,y,a]}
+  /* maillons de face, puis ceux de chant qui les tiennent */
+  for(const face of [1,0])for(let i=0;i<N;i++){if((i%2===1)!==!!face)continue;const [x,y,a]=etat[i];if(y>760)continue;
+   if(i===W){const e=1+al*2.2*(br?0:1);c.save();c.translate(x,y);c.rotate(a);c.scale(KM*e,KM*(1-.05*mont*(br?0:1)));c.drawImage(br?s.m2:s.m0,-100,-70,200,140);
+     if(!br){const k=T4.fend.reduce((q,t0,j)=>q+ez((lt-t0)/.06)/3,0);if(k>0){felure(c,36,1,k);felure(c,-36,-1,cl(k*1.2-.35))}}c.restore()}
+   else tireM(c,face?s.m0:s.m1,x,y,a,KM)}
+  /* chaque fêlure crache ; puis, à la rupture, un seul éclair et les morceaux */
+  const m=etat[W],pt=[m[0]-36*KM,m[1]+20],pt2=[m[0]+36*KM,m[1]+20];
+  if(!br){colGlow(c,m[0],m[1]+16,90,'255,140,60',.4*ez((lt-T4.fend[0])/.3));if(!reduce)T4.fend.forEach((t0,j)=>{const u=(lt-t0)/.5;if(u>0&&u<1)gerbeF(c,...(j===1?pt2:pt),u,16+8*j,90+45*j,80+j,90)})}
+  else{const [x0,y0]=pose(W),q=[x0,y0+24];if(b<.11){const k=1-b/.11;colGlow(c,q[0],q[1],260,'255,190,110',.9*k);LB.fx.etoile&&LB.fx.etoile(c,q[0],q[1],150*(1.1-.4*k),13,.3,'#ff9a3c',.3);LB.fx.etoile&&LB.fx.etoile(c,q[0],q[1],82*(1.1-.4*k),13,.3,'#ffe9b0',.32)}
+   const u=b/1.1;if(u<1&&!reduce){gerbeF(c,q[0],q[1],u,64,400,19,300);const r=rnd(23),e=1-(1-u)*(1-u);for(let i=0;i<9;i++){const a=r()*TAU,d=60+r()*230,g=6+r()*10,x=q[0]+cos(a)*d*e,y=q[1]+sin(a)*d*e*.7+u*u*460;c.save();c.translate(x,y);c.rotate(b*(8+i)*(i%2?1:-1));poly(c,[[-g,g*.4],[-g*.3,-g*.8],[g,-g*.3],[g*.5,g*.7]],'#36233f');poly(c,[[-g*.3,-g*.8],[g,-g*.3],[0,0]],i%2?'#ffb066':'#8d78a4');c.restore()}}}
   c.restore()}
  /* ---- 4 b : ses griffes passent le parapet, il se hisse, regarde la lumière, puis bondit par-dessus le pont ---- */
  const ZH=[-104,-58],ZN=[104,-58],I=A4.impact;
@@ -9364,32 +9381,32 @@ const NEUF2=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   if(v<.5){poly(c,[[-13,-5],[-24,1],[-22,4],[-9,-1]],'#120b22');c.beginPath();c.ellipse(-3,-7,11,6.4,-.42,0,TAU);c.fill();c.beginPath();c.ellipse(6+te*1.5,-14.5+te,4.8,4.4,0,0,TAU);c.fill();poly(c,[[9+te*1.5,-17+te],[17+te*2,-13+te*1.6],[9+te*1.5,-12+te]],'#2a2038');c.strokeStyle='#120b22';c.lineWidth=1.4;c.beginPath();c.moveTo(-3,-2);c.lineTo(-2,1);c.moveTo(1,-2);c.lineTo(2,1);c.stroke();c.strokeStyle='rgba(255,214,180,.55)';c.lineWidth=1.1;c.beginPath();c.moveTo(-12,-9);c.quadraticCurveTo(-2,-15,4,-17);c.stroke()}
   else{c.beginPath();c.ellipse(0,-6,12,4.6,-.12,0,TAU);c.fill();poly(c,[[-10,-6],[-22,-3],[-21,-9]],'#120b22');c.beginPath();c.ellipse(12,-8.5,4.4,3.8,0,0,TAU);c.fill();poly(c,[[15,-10],[22,-7.5],[15,-6.5]],'#2a2038');for(const [s,col] of [[-1,'#241a38'],[1,'#120b22']]){c.save();c.translate(1,-8);c.scale(1,-w*.9+(s<0?.12:0));c.fillStyle=col;c.beginPath();c.moveTo(7,0);c.quadraticCurveTo(4,16,-4,30);c.lineTo(-8,25);c.lineTo(-12,28);c.lineTo(-13,21);c.lineTo(-17,22);c.quadraticCurveTo(-12,8,-9,0);c.closePath();c.fill();c.restore()}}
   c.restore()}
- /* ---- 1 : la statue se refroidit, la neige s'y pose, un corbeau aussi ; le Veilleur vient allumer le fanal ---- */
- const M1={corb:4.05,pose:5,arrive:5.9,tend:6.35,feu:7,envol:7.12},FXF=150,FYF=SOMMET.SOL-90;let NAP=null;
- const G1=piste([[0,{hx:28,hy:-92,sa:-1.48,le:.02,te:0,gl:.8,ca:.2,ve:1.2}],[M1.arrive,{hx:28,hy:-92,sa:-1.48,le:.02,gl:.8}],[M1.tend-.1,{hx:24,hy:-88,sa:-1.62,le:-.03,te:.04}],[M1.feu-.08,{hx:37,hy:-94,sa:-.5,le:.12,te:.06,gl:1}],[M1.feu+.1,{hx:37,hy:-94,sa:-.5,le:.12}],[M1.feu+.4,{hx:30,hy:-94,sa:-1.3,le:-.07,te:-.08,ca:.7,ve:2.6},'o'],[M1.feu+1.1,{hx:28,hy:-93,sa:-1.46,le:.01,te:0,ca:.35,ve:1.4}],[9.5,{hx:28,hy:-93,sa:-1.47,le:.03,te:.1,gl:.8,ca:.25,ve:1.2}]]);
- function pierre(c,p,t,lt){CK.scene('o1');const S=statue(),h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS,u=ez((lt-1.7)/4.5),z=lp(3.3,1.04,u)-.04*ez((lt-6.4)/3),f=E_(lt,M1.feu,.5),pic_=1+.9*choc(lt,M1.feu+.05,.7);AUBE1.main=[HX,HY];
+ /* ---- 1 : le fanal brûle déjà, le Veilleur est resté à côté (fin de la phase III). La neige se pose, un corbeau aussi ; une bourrasque couche le feu, il tient, le Veilleur s'incline ---- */
+ const M1={corb:3.5,pose:4.45,vent:5.75,envol:5.95,incline:7.2,releve:8.5},FXF=150,FYF=SOMMET.SOL-90;
+ const raf=lt=>E_(lt,M1.vent,.3)*(1-E_(lt,M1.vent+.75,.7));
+ const G1=piste([[0,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,gl:.8,ca:.2,ve:1.2}],[M1.vent,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,ca:.2,ve:1.2}],[M1.vent+.32,{hx:31,hy:-90,sa:-1.42,le:.09,te:.1,gl:.6,ca:.75,ve:1.25}],[M1.vent+.8,{hx:31,hy:-90,sa:-1.42,le:.08,te:.08,ca:.7,ve:1.25}],[M1.incline-.1,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.06,gl:.8,ca:.25,ve:1.2}],[M1.incline+.55,{hx:31,hy:-83,sa:-1.45,le:.12,te:.24,gl:.7}],[M1.releve,{hx:31,hy:-83,sa:-1.45,le:.12,te:.24}],[9.3,{hx:28,hy:-92,sa:-1.48,le:.02,te:-.04,gl:.85}]]);
+ function pierre(c,p,t,lt){CK.scene('o1');const S=statue(),h=S.rig.fa.W,HX=SX+h[0]*SS,HY=SY+h[1]*SS,u=ez((lt-1.7)/4.5),z=lp(3.3,1.04,u)-.04*ez((lt-6.4)/3),rf=reduce?0:raf(lt),pic_=1-.45*rf+.3*Math.max(0,sin(cl((lt-M1.vent-1.05)/.8)*PI));AUBE1.main=[HX,HY];
   c.save();cam(c,z,lp(HX+14,464,u),lp(HY-6,CK.legende()?340:292,u));
-  /* le fanal est froid, puis il prend : flammes, braises et lumière au sol suivent le même feu */
-  const fl=LB.fx.flamme,br=LB.fx.braises;avec(LB.fx,{flamme:(c,x,y,w,h,...r)=>{if(f>.02)fl(c,x,y,w*(.5+.5*f),h*f*pic_,...r)},braises:(c,o,t,x,y,a,...r)=>{if(f>.02)br(c,o,t,x,y,a*f,...r)}},()=>{const s=CK.S();let n=null;if(s.nap&&f<1){n=s.nap;NAP=NAP||document.createElement('canvas');NAP.width=n.e.width;NAP.height=n.e.height;const y=NAP.getContext('2d');y.globalAlpha=f;y.drawImage(n.e,0,0);s.nap={...n,e:NAP}}SOMMET.draw(c,t,z,reduce?0:BEL3.sway(t),AUBE1);if(n)s.nap=n});
-  if(f>0)colGlow(c,FXF,FYF-24,150*pic_,'255,170,84',.34*f);
+  /* la bourrasque couche les flammes vers la statue et emporte les braises */
+  const fl=LB.fx.flamme,br=LB.fx.braises;avec(LB.fx,{flamme:(c,x,y,w,h,...r)=>{c.save();c.translate(x,y);c.transform(1,0,-1.5*rf-.12*rf*sin(t*31),1,0,0);fl(c,0,0,w*(1+.15*rf),h*pic_,...r);c.restore()},braises:(c,o,t,x,y,a,...r)=>br(c,o,t,x+46*rf,y+12*rf,a,...r)},()=>SOMMET.draw(c,t,z,reduce?0:BEL3.sway(t),AUBE1));
+  colGlow(c,FXF+30*rf,FYF-24,150*pic_,'255,170,84',.3);
   drawStatue(c,SX,SY,SS);
   /* la chaleur du feu vient border la pierre */
   anneau(c,HX-4,HY+4,.9);
   coussin(c,SX-214,SX-150,SY-3,9,91,{cl:'#fbeef0',om:'#a593bd'});coussin(c,SX+96,SX+176,SY-1,10,97,{cl:'#fbeef0',om:'#a593bd'});coussin(c,SX-34,SX+16,SY-3,7,95,{cl:'#fbeef0',om:'#a593bd'});
   {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX+8+cos(g)*d,HY-4+sin(g)*d)}c.fill()}}
-  /* dernières braises entre ses doigts : elles pâlissent et s'éteignent, un filet de fumée les suit */
-  {const k=1-E_(lt,.4,2.6);if(k>0){for(let i=0;i<5;i++){const x=HX-52+i*17,y=HY+30-(i%3)*7,a=k*(.65+.35*sin(t*3+i*1.7));colGlow(c,x,y,11,'255,120,50',.55*a);c.fillStyle='rgba(255,'+(150+i*12)+',70,'+a+')';c.strokeStyle=c.fillStyle;c.lineCap='round';c.lineWidth=1.3;c.beginPath();c.moveTo(x-6,y+2.4);c.lineTo(x-2,y+.4);c.lineTo(x+1,y+1);c.lineTo(x+6,y-2.6);c.stroke()}}
-   if(!reduce)for(let i=0;i<3;i++){const P=[],a=.3*(1-E_(lt,2.4,2.6))*E_(lt,.1,.8);if(a<=.01)break;for(let j=0;j<=12;j++){const v=j/12;P.push([HX-44+i*28+sin(v*5-t*1.5+i*2)*11*v+v*16,HY+22-v*(80+i*14)])}c.lineCap='butt';for(let j=0;j<12;j++){c.strokeStyle='rgba(206,190,214,'+a*(1-j/12)+')';c.lineWidth=2+j*.45;c.beginPath();c.moveTo(...P[j]);c.lineTo(...P[j+1]);c.stroke()}}}
-  /* le corbeau arrive, se pose sur la corne, regarde, puis s'envole quand le feu prend */
+  /* la lueur du fanal danse sur la main de pierre */
+  colGlow(c,HX-60,HY+16,120,'255,160,80',.13*pic_*(.8+.2*sin(t*7.3)*sin(t*4.1)));
+  /* le corbeau arrive, se pose sur la corne, regarde, puis s'envole avec la bourrasque */
   {const X0=CORNE[0],Y0=CORNE[1];if(lt>M1.corb&&lt<M1.pose){const v=(lt-M1.corb)/(M1.pose-M1.corb),e=1-(1-v)*(1-v);corbeau(c,lp(X0+330,X0,e),lp(Y0-190,Y0,e)-26*sin(v*PI)*(1-v),.95,-1,1,sin(t*(17-5*v)))}
    else if(lt>=M1.pose&&lt<M1.envol)corbeau(c,X0,Y0+2*choc(lt,M1.pose,.25),.95,-1,0,0,lt%1.5>1.1?1:0);
    else if(lt>=M1.envol&&lt<M1.envol+2){const v=lt-M1.envol;corbeau(c,X0+40*v+190*v*v,Y0-150*v-40*v*v,.95,1,1,sin(t*19))}
    if(lt>M1.pose&&!reduce){const r=rnd(6);for(const t0 of [M1.pose,M1.envol])for(let i=0;i<12;i++){const u_=lt-t0-r()*.12,x=X0+(r()-.5)*26,k=1+r()*2;if(u_>0&&u_<1){c.fillStyle='rgba(255,240,240,'+(1-u_)+')';c.beginPath();c.arc(x+(r()-.5)*20*u_,Y0+6+150*u_*u_,k,0,TAU);c.fill()}}}}
-  /* le Veilleur : il entre, tend sa lanterne vers la coupe ; le feu saute de l'une à l'autre */
-  if(lt>3.6){const xv=lp(-120,FXF-92,cl((lt-3.6)/(M1.arrive-3.6))),y=SOMMET.SOL,m=lt<M1.arrive,g=G1(lt);c.fillStyle='rgba(26,18,62,.4)';c.beginPath();c.ellipse(xv,y+2,30,4.6,0,0,TAU);c.fill();
-   const r=m?LB.drawWatcher(c,xv,y,'walk',t,{id:81,vit:178/(M1.arrive-3.6),glow:.8,lit:1}):LB.drawWatcher(c,xv,y,'idle',t,{id:81,glow:g.gl,lit:1,breath:true,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,tete:g.te,cape:g.ca,vent:g.ve}});
-   const e=(lt-M1.feu+.3)/.42;if(e>0&&e<1&&!reduce)for(let i=0;i<14;i++){const v=cl(e*1.5-i*.035);if(v<=0||v>=1)continue;const x=lp(r.lx,FXF+(i%5-2)*7,v),y_=lp(r.ly,FYF-4,v*v)-14*sin(v*PI);c.fillStyle=i%3?'#ffb04a':'#fff0b8';c.beginPath();c.arc(x,y_,2.6*(1-v*.4),0,TAU);c.fill()}
-   const q=lt-M1.feu;if(q>0&&q<1&&!reduce){const r=rnd(44);for(let i=0;i<30;i++){const a=-PI/2+(r()-.5)*1.5,v=90+170*r(),x=FXF+cos(a)*v*q,y_=FYF-10+sin(a)*v*q+150*q*q;c.fillStyle='rgba(255,'+(150+r()*90|0)+',70,'+(1-q)+')';c.beginPath();c.arc(x,y_,(1+2*r())*(1-q),0,TAU);c.fill()}}}
+  /* le Veilleur, là où la phase III l'a laissé */
+  {const xv=FXF-92,y=SOMMET.SOL,g=G1(lt);c.fillStyle='rgba(26,18,62,.4)';c.beginPath();c.ellipse(xv,y+2,30,4.6,0,0,TAU);c.fill();LB.drawWatcher(c,xv,y,'idle',t,{id:81,glow:g.gl,lit:1,breath:true,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,tete:g.te,cape:g.ca,vent:g.ve}})}
+  /* la bourrasque : la neige des dalles file au ras du sol, le feu lâche ses étincelles */
+  {const u=lt-M1.vent;if(u>0&&u<2.2&&!reduce){const r=rnd(44);for(let i=0;i<90;i++){const a=r(),b=r(),q=u-r()*.7,v=520+460*a;if(q<=0||q>1.5)continue;const x=-60+b*420+v*q,y=SOMMET.SOL+22-b*20-(16+74*a*a)*sin(cl(q/1.3)*PI)-r()*90*a,k=(1+2.2*r())*(1-q/1.6);c.fillStyle='rgba(248,240,250,'+.85*(1-q/1.5)+')';c.beginPath();c.ellipse(x,y,k*(2.6+2*a),k*.8,-.06,0,TAU);c.fill()}
+    for(let i=0;i<26;i++){const q=u-r()*.8,a=r(),b=r();if(q<=0||q>.9)continue;const x=FXF+(260+240*a)*q,y=FYF-14-70*b*q-26*sin(q*9+i),k=(1.2+1.9*b)*(1-q/.9);c.fillStyle=i%3?'#ff9a3c':'#ffe6a0';c.beginPath();c.ellipse(x,y,k*2.1,k*.8,-.1,0,TAU);c.fill()}}}
   c.restore();neige(c,t,.9);vign(c,.38)}
  const CORNE=[668,197];
  /* ---- 3 : chaque cloche secoue la neige de sa tour ; à la fin le tremblement décroche les pentes ---- */
@@ -9482,7 +9499,7 @@ if(N)window.__pretOutro();
 const F=window.__films[N],SC=typeof F.scenes==='function'?F.scenes():F.scenes,NEUF=window['__neuf'+N],T0=SC.map((_,i)=>SC.slice(0,i).reduce((a,s)=>a+s.d,0)),TOT=T0[SC.length-1]+SC[SC.length-1].d,st=SC.map(()=>({}));
 /* [nom, début, fin, ce qu'on voit] : instants dans le plan */
 const NOMS=["La statue", "Les vallées", "Les Flèches", "Le Phare", "L'aube", "La cloche"];
-const G=[[["Dernières braises", 0, 2.6, "Entre ses doigts, le feu s'éteint. Un filet de fumée monte."], ["Un corbeau se pose", 4.05, 5.8, "Il se pose sur le dos de la statue. La neige qu'il déplace tombe."], ["Le fanal", 5.9, 7.1, "Le Veilleur tend sa lanterne, sa flamme saute dans la coupe."], ["Le feu prend", 7.1, 9.5, "La lumière gagne les dalles, le corbeau s'envole. La statue ne bouge plus."]], [["Sans changement", 0, 6.5, "Ce plan reste tel quel."]], [["Les cloches répondent", 0.45, 6.4, "À chaque tour, la cloche se balance dans sa baie et la neige du toit s'envole."], ["La pierre tremble", 6.5, 9.5, "Des coulées de neige descendent les pentes."]], [["Il arrive", 0, 1.5, "Le Veilleur vient au bord du chemin de ronde."], ["Il appelle", 1.5, 3.4, "Sa lanterne bat plusieurs fois vers le Phare."], ["L'ombre", 3.4, 5.8, "Une forme immense passe sous l'eau jusqu'à l'écueil."], ["Le Phare s'éteint", 5.8, 8, "L'ombre s'efface. Le Veilleur recule d'un pas."]], [["En route", 0, 2.3, "Il marche vers la côte, les mouettes passent devant le soleil."], ["Il s'arrête", 2.35, 4, "Il lève sa lanterne vers le large, le vent prend sa cape."], ["Il repart", 4.05, 6, "Il reprend le sentier."]], [["Elle coule", 0, 4.5, "Un banc de poissons tourne autour d'elle."], ["Elle touche le fond", 4.55, 7, "Elle se couche, la vase se soulève, les poissons s'enfuient."]]];
+const G=[[["La statue", 0, 3.4, "Le fanal brûle déjà, comme à la fin de la phase III. Sa lueur danse sur la pierre."], ["Un corbeau se pose", 3.5, 5.7, "Il se pose sur le dos de la statue. La neige qu'il déplace tombe."], ["La bourrasque", 5.75, 7.15, "Le vent couche le feu et emporte la neige, le corbeau s'envole. Le fanal tient."], ["Il s'incline", 7.2, 9.5, "Le Veilleur, resté près du feu, baisse la tête devant la statue."]], [["Sans changement", 0, 6.5, "Ce plan reste tel quel."]], [["Les cloches répondent", 0.45, 6.4, "À chaque tour, la cloche se balance dans sa baie et la neige du toit s'envole."], ["La pierre tremble", 6.5, 9.5, "Des coulées de neige descendent les pentes."]], [["Il arrive", 0, 1.5, "Le Veilleur vient au bord du chemin de ronde."], ["Il appelle", 1.5, 3.4, "Sa lanterne bat plusieurs fois vers le Phare."], ["L'ombre", 3.4, 5.8, "Une forme immense passe sous l'eau jusqu'à l'écueil."], ["Le Phare s'éteint", 5.8, 8, "L'ombre s'efface. Le Veilleur recule d'un pas."]], [["En route", 0, 2.3, "Il marche vers la côte, les mouettes passent devant le soleil."], ["Il s'arrête", 2.35, 4, "Il lève sa lanterne vers le large, le vent prend sa cape."], ["Il repart", 4.05, 6, "Il reprend le sentier."]], [["Elle coule", 0, 4.5, "Un banc de poissons tourne autour d'elle."], ["Elle touche le fond", 4.55, 7, "Elle se couche, la vase se soulève, les poissons s'enfuient."]]];
 const K=Math.min(2,Math.max(1,devicePixelRatio||1)),C={a:$('fa').firstChild,b:$('fb').firstChild},X={};for(const k in C){C[k].width=960*K;C[k].height=540*K;X[k]=C[k].getContext('2d')}
 let v='b',t=0,run=true,lent=1,der=0;const fs=n=>n.toFixed(1).replace('.',',')+' s',plan=t=>{let i=0;while(i<SC.length-1&&t>=T0[i+1])i++;return i};
 /* même fondu au noir que le lecteur du jeu, à chaque bout de plan */
