@@ -117,7 +117,7 @@ function coulee(c,a,b,k0,k1,w,t){if(k1-k0<.03||w<.5)return;const N=13,dx=b[0]-a[
   c.fillStyle='rgba(142,36,24,.55)';for(let i=0;i<4;i++){const v=k0+((i*.27+t*1.5)%1)*(k1-k0),x=a[0]+dx*Math.sqrt(v)+w*[.3,-.42,.42,-.2][i],y=a[1]+dy*v;c.beginPath();c.ellipse(x,y,w*.06,w*.34,.08,0,TAU);c.fill()}
   if(!LB.lowMem)for(let i=0;i<5;i++){const v=(t*1.25+i*.2)%1;if(v<k0||v>k1)continue;goutte(c,a[0]+dx*Math.sqrt(v)+(i%2?1:-1)*w*(1.15+.8*v),a[1]+dy*v,w*.17*(1-v*.4),0,1)}}
 /* goutte de lave : larme pleine, penchée de l, deux tons et un point clair */
-function goutte(c,x,y,r,l,a){if(r<.5||a<=0)return;for(let j=0;j<3;j++){const k=[1,.66,.3][j];c.fillStyle=LAVE[1+j+(j>1?1:0)];c.beginPath();c.moveTo(x-l*r*2.6*k,y-r*2.8*k);c.bezierCurveTo(x+r*1.3*k,y-r*.7*k,x+r*1.2*k,y+r*k,x,y+r*k);c.bezierCurveTo(x-r*1.2*k,y+r*k,x-r*1.3*k,y-r*.7*k,x-l*r*2.6*k,y-r*2.8*k);c.fill()}}
+function goutte(c,x,y,r,l,a,P){if(r<.5||a<=0)return;for(let j=0;j<3;j++){const k=[1,.66,.3][j];c.fillStyle=(P||LAVE)[1+j+(j>1?1:0)];c.beginPath();c.moveTo(x-l*r*2.6*k,y-r*2.8*k);c.bezierCurveTo(x+r*1.3*k,y-r*.7*k,x+r*1.2*k,y+r*k,x,y+r*k);c.bezierCurveTo(x-r*1.2*k,y+r*k,x-r*1.3*k,y-r*.7*k,x-l*r*2.6*k,y-r*2.8*k);c.fill()}}
 /* manteau : une seule nappe de lave sur un corps. P : colonnes de gauche à droite [x,y du dessus, x,y du bas], G : coulées [colonne, demi-largeur, longueur] ; o colonne où tombe la lave, e étalement depuis o, d descente des coulées, g refroidissement (0 brûlante, 1 croûte encore fendue de braise), k échelle, bout(x,y,demi-largeur) appelé à la pointe de chaque coulée */
 const TIEDE=['#2c0f1e','#5a1a1c','#94301c','#cf5a22','#f09a40'],CROUTE=['#160c1c','#2a1a2e','#3c2638','#513244','#7c4c58'],mxc=(a,b,u)=>{let s='rgb(';for(let i=1;i<6;i+=2){const p=parseInt(a.slice(i,i+2),16),q=parseInt(b.slice(i,i+2),16);s+=Math.round(p+(q-p)*u)+(i<5?',':')')}return s};
 /* fentes de la croûte : lignes brisées, effilées aux bouts (x, y, épaisseur) */
@@ -132,13 +132,13 @@ function manteau(c,P,G,o,e,d,g,t,k,bout){if(e<=.02)return;const n=P.length-1,f0=
     if(der-f0>.7)B((der+f0)/2,0,0);
     lisse(c,g<=.01?LAVE[j]:g>=.99?CROUTE[j]:g<.5?mxc(LAVE[j],TIEDE[j],g*2):mxc(TIEDE[j],CROUTE[j],g*2-1))}
   if(g>.35){const a=(g-.35)/.65*(.65+.35*Math.sin(t*5)),A=c.globalAlpha;c.globalAlpha=A*a;for(let q=0;q<2;q++){c.fillStyle=q?'#ffc070':'#d4501f';c.beginPath();for(let i=0;i<G.length;i+=1){const f=G[i][0]+.12;if(f>f1-.4||f<f0+.4)continue;const F=FENTES[i%5],m=col(f),X=m[0]+(m[2]-m[0])*.6,Y=m[1]+(m[3]-m[1])*.62,z=.62*k,E=(q?.45:1.15)*k;F.forEach(([X1,Y1,l],r)=>r?c.lineTo(X+X1*z-E*l,Y+Y1*z):c.moveTo(X+X1*z,Y+Y1*z));for(let r=F.length-2;r>0;r--)c.lineTo(X+F[r][0]*z+E*F[r][2],Y+F[r][1]*z+.4*k);c.closePath()}c.fill()}c.globalAlpha=A}}
-/* éclaboussure : langues épaisses à bout rond qui montent, se penchent et retombent, gouttes qui s'en arrachent. u de 0 à 1, w demi-largeur au pied, h hauteur */
-function eclabousse(c,x,y,u,w,h,sd){if(u<=0||u>=1)return;const G=c.globalAlpha;c.globalAlpha=G*Math.min(1,(1-u)*3.2);const m=Math.sin(Math.PI*Math.pow(u,.72)),M=7,o=.75+.45*u;
+/* éclaboussure : langues épaisses à bout rond qui montent, se penchent et retombent, gouttes qui s'en arrachent. u de 0 à 1, w demi-largeur au pied, h hauteur, P cinq tons du dehors au cœur (la lave par défaut) */
+function eclabousse(c,x,y,u,w,h,sd,P){if(u<=0||u>=1)return;const G=c.globalAlpha;c.globalAlpha=G*Math.min(1,(1-u)*3.2);const m=Math.sin(Math.PI*Math.pow(u,.72)),M=7,o=.75+.45*u;
   for(let j=0;j<4;j++){const k=[1,.84,.6,.32][j];pt(x-w*o*k*1.12,y+7);pt(x-w*o*k*1.08,y-h*m*.05);
     for(let i=0;i<M;i++){const v=i/(M-1)*2-1,r=((i*4+sd*3)%7)/7,hh=h*m*(.3+.8*r)*(1-.4*v*v)*(j?k*.92:1),b=w*.135*(1.15-.4*u)*(.45+.55*k),X=x+v*w*o*.92,l=v*w*.42*u*(.6+r);
       pt(X-b*1.1,y-hh*.12);pt(X-b*.62+l*.3,y-hh*.5);pt(X-b*.42+l*.8,y-hh*.88);pt(X+l*1.25,y-hh*1.14);pt(X+b*.5+l*.95,y-hh*.84);pt(X+b*.6+l*.35,y-hh*.46)}
-    pt(x+w*o*k*1.08,y-h*m*.05);pt(x+w*o*k*1.12,y+7);lisse(c,LAVE[j+(j>2?1:0)])}
-  for(let i=0;i<9;i++){const v=((i*5)%9)/4-1,q=((i*4+sd)%9)/9,vv=u-.12;if(vv<=0)break;const X=x+v*w*(.7+1.5*vv),Y=y-h*(1+.7*q)*4*vv*(1-vv)*.95;if(Y<y)goutte(c,X,Y,(2.4+3.2*q)*(1-.4*u),-v*(.5-vv),1)}c.globalAlpha=G}
+    pt(x+w*o*k*1.08,y-h*m*.05);pt(x+w*o*k*1.12,y+7);lisse(c,(P||LAVE)[j+(j>2?1:0)])}
+  for(let i=0;i<9;i++){const v=((i*5)%9)/4-1,q=((i*4+sd)%9)/9,vv=u-.12;if(vv<=0)break;const X=x+v*w*(.7+1.5*vv),Y=y-h*(1+.7*q)*4*vv*(1-vv)*.95;if(Y<y)goutte(c,X,Y,(2.4+3.2*q)*(1-.4*u),-v*(.5-vv),1,P)}c.globalAlpha=G}
 /* point + halo (le signe du hub) : glow(c,x,y,r,rgb,a) est la lueur de l'appelant */
 function point(c,glow,x,y,r,halo,rgb,a){glow(c,x,y,halo,rgb,.55*a);c.globalAlpha=a;c.fillStyle='rgb('+rgb+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.globalAlpha=1}
 /* étincelle : comète de A à B par un arc de contrôle (Cx, Cy), e avancement lissé (0 à 1), K = {tail, r, halo}, U échelle, fade opacité */

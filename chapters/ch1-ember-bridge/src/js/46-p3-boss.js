@@ -209,7 +209,7 @@ function col3Fb(ob){
 const COL3_WARM=[
   ...[K3_ARME,K3_FRAPPE,K3_FRAPPE2,K3_DOS].map(o=>({o})),
   {o:{...K3_DOS,s:0,tx:46,ty:-300}},                       /* boule au bout de sa chaîne */
-  ...[0,1,2,3,4].map(tv=>({tv})),...[-.75,-.5,-.25,0,.25,.5,.75,1].map(ta=>({o:K3_DOS,ta})),   /* demi-tour du coup de queue : une vue peinte par image, puis chaque pose */
+  ...[0,1,2,3,4,5,6,7,8,9].map(tv=>({tv})),...[-.75,-.5,-.25,0,.25,.5,.75,1].map(ta=>({o:K3_DOS,ta})),   /* demi-tour du coup de queue : une vue peinte par image, puis chaque pose */
   {fx:1},{fx:2},{o:{...K3_SONNE,flash:.02}},{o:K3_DOS,brise:1}];   /* effets du lot 2 ; teinte (calque de teinte créé ici, pas en combat) ; corne et enclume brisées */
 function col3Warm(c){
   const i=COL3.warm|0;if(i>=COL3_WARM.length)return;COL3.warm=i+1;
@@ -364,7 +364,12 @@ const col3CnBoule=(...a)=>RET.cnBoule(...a);
 /* contre de rage : la cloche l'étourdit dans sa furie, la foudre s'abat, il s'affaisse puis se redresse */
 function col3CnFoudre(u,T){
   const R0=R_CN.bolt.ring;let o;
-  if(u<T){o={...K3_DOS};const k=k3ez((u-R0-CN3.ko.foudre)/CN3.ko.in)*(1-k3ez((u-T)/.06));COL3.ko=k3sonne(o,k);o.fissure=.4}
+  if(u<T){/* il se débat dans sa rage et rugit au Veilleur ; la cloche le frappe de plein fouet (elle est à gauche : tout le corps part en arrière), ses mains montent à sa tête */
+    const D=K3_DOS,elan={...D,lean:.17,tete:.2,drop:9,plie:.5,off:[-34,-6],nn:[40,-34],jaw:7,dN:8},cri={...D,lean:-.2,tete:-.06,drop:7,sx:1.05,off:[-112,2],nn:[62,-74],jaw:17,yeux:1,dF:-16},
+      heurt={...D,lean:.32,tete:.5,drop:10,plie:.6,sx:.97,off:[-84,-34],nn:[-34,-104],jaw:19,yeux:1,dF:-16,dN:26};
+    o={...k3keys(u,[[0,D],[.17,elan],[.31,cri],[R0-.05,{...cri,lean:-.25,tete:.08,nn:[70,-60]}],[R0+.09,heurt],[R0+.18,{...heurt,lean:.24}],[R0+.32,{...K3_SONNE,dF:-16,dN:14}]])};
+    if(!reduce)o.dx+=Math.sin(u*52)*4*k3bump(u,.24,R0,.08);
+    const k=k3ez((u-R0-CN3.ko.foudre)/CN3.ko.in)*(1-k3ez((u-T)/.06)),j=o.jaw;COL3.ko=k3sonne(o,k);o.jaw=Math.max(o.jaw,j*(1-k));o.fissure=.4+.35*k3bump(u,.2,R0,.12)}
   else{const s=u-T,cho={...K3_SONNE,lean:.34,tete:.62,plie:1,drop:14,off:[-96,40],nn:[70,-40],jaw:16},ab={...K3_DOS,lean:-.34,plie:1,drop:20,tete:-.28,off:[-84,96],nn:[-20,24],eteint:.6},fin={...K3_DOS,lean:-.06,tete:-.06,fissure:.55};
     o={...k3keys(s,[[0,cho],[.4,cho],[.8,ab],[1.5,ab],[2.2,fin]])};COL3.ko=0;
     o.flash=s<.5?(reduce||LB.access.get('flash')?.3:Math.sin(s*46)>0?.75:.12):0;o.fissure=1-.45*k3ez((s-1.5)/.7);if(s<.5&&!reduce)o.dx+=Math.sin(R.time*70)*7}

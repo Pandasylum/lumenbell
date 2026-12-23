@@ -71,7 +71,7 @@ const CK=(()=>{
   return{XA,XB,scene,cal,put,spr,plan,etoiles,scint,brosse,voile,crete,onde,maison,vieVillage,falaise,cap,bouffee,poussiere,eclats,foret,legende,vide,S:()=>S}})();
 /* ---------- le sommet du Clocher en plan fixe : tableau final de la phase III (49, de nuit) et outro 1 (88, à l'aube) ----------
    Mêmes pierres qu'en combat (BEL3.pieces), terrasse descendue de DT pour que la statue pose au milieu des dalles ; le fanal brûle.
-   o = {fond(c) : ciel et lointain ; beff [x, y, s] : pivot de la cloche et échelle ; voileBeff, voileSol : teinte de l'heure, ombre de la statue ; robe : tons de la cloche ; main [x, y] : zone cuite plus fine pour le gros plan} */
+   o = {fond(c) : ciel et lointain ; beff [x, y, s] : pivot de la cloche et échelle ; voileBeff, voileSol : teinte de l'heure, ombre de la statue ; robe : tons de la cloche ; main [x, y] : zone cuite plus fine pour le gros plan ; feu {vent, h} : le vent couche les flammes (0 à 1), h leur hauteur} */
 const SOMMET=(()=>{
   const {rect,oiseaux}=DK,{XA,XB}=CK,DT=34,SOL=452,FX=150,CL=BEL3.pieces,XW=XB-XA;
   const au=(c,o,fn)=>{c.save();c.beginPath();c.rect(XA,-120,XW,DT+470);c.clip();c.translate(o.beff[0],o.beff[1]);c.scale(o.beff[2],o.beff[2]);c.translate(-398,-108);fn(c);c.restore()};
@@ -88,6 +88,6 @@ const SOMMET=(()=>{
     const N=S.nap||(S.nap=LB.da.nappe(CL.dalles,FX+20,428,250,52,['rgba(255,176,96,.42)','rgba(246,140,88,.27)','rgba(224,112,104,.15)'],{y0:362,y1:454}));
     c.globalAlpha=reduce?.9:.86+.1*Math.sin(t*7)*Math.sin(t*4.3);c.drawImage(N.e,N.x,N.y+DT,N.w,N.h);c.globalAlpha=1;
     c.save();c.translate(FX-FANAL3[0],SOL-FANAL3[1]-6);KT.pose(c,CK.cal('fanal',[24,326,112,448],CL.fanal));c.restore();
-    const y=SOL-90;[[0,20,58,2,0],[-11,11,34,-4,1.7],[12,11,38,5,3.1]].forEach(([dx,w,hh,l,ph])=>LB.fx.flamme(c,FX+dx,y+2,w,hh*(1+(reduce?0:.08*Math.sin(t*9+ph))),l+(reduce?0:4*Math.sin(t*2.3+ph)),reduce?ph:t*9+ph));if(!reduce)LB.fx.braises(c,{n:9,life:2.2,rise:120,spread:26},t,FX,y-30,.9,3,31);c.globalAlpha=1;
+    const y=SOL-90,{vent:V,h:FH}=o.feu||{vent:0,h:1};c.save();c.translate(FX,y);c.transform(1,0,-1.5*V-.12*V*Math.sin(t*31),1,0,0);c.translate(-FX,-y);[[0,20,58,2,0],[-11,11,34,-4,1.7],[12,11,38,5,3.1]].forEach(([dx,w,hh,l,ph])=>LB.fx.flamme(c,FX+dx,y+2,w*(1+.15*V),hh*FH*(1+(reduce?0:.08*Math.sin(t*9+ph))),l+(reduce?0:4*Math.sin(t*2.3+ph)),reduce?ph:t*9+ph));c.restore();if(!reduce)LB.fx.braises(c,{n:9,life:2.2,rise:120,spread:26},t,FX+46*V,y-30+12*V,.9,3,31);c.globalAlpha=1;
     rect(c,FX-28,y-1,56,5,'#4a3244');rect(c,FX-28,y-1,56,1.6,'#ffc48a')}
   return{draw,DT,SOL}})();

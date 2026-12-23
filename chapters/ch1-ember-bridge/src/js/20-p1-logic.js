@@ -1,6 +1,5 @@
 /* ---------- game logic ---------- */
 function liftAmt(){
-  if(G.pl.s==='final'){const t=G.pl.t;return 80*Math.sin(Math.PI*clamp01((t-2.9)/.7))-clamp01((t-3.3)/.5)*430}
   const b=G.boss;
   if(b.s==='lift')return b.t<.12?0:LIFT_MAX*eo(clamp01((b.t-.12)/.43));
   if(b.s==='hold')return LIFT_MAX;
@@ -217,9 +216,8 @@ function endFury(){
 }
 function startFinal(){
   const b=G.boss,p=G.pl;
-  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;
-  G.fin={a:false,b:false,c:false};
-  G.mode='won';G.p2=true;G.endIn=3.9;
+  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend();   /* la scène : 29-p1-fin.js */
+  G.mode='won';G.p2=true;G.endIn=FP.fin;
   if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
@@ -263,29 +261,7 @@ function bossStep(dt){
     case 'rk_j':if(b.t>=.55)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+.55)ringHit();break;
     case 'fy_fail':if(b.t>=.9)toIdle();break;
-    case 'fin':{
-      const F=G.fin;
-      if(!F.a&&b.t>=.5){
-        F.a=true;G.shake=reduce?0:8;G.flash=.35;
-        dust(PX,DECK);burst(PX,DECK,24,['#ffffff','#fff2b8','#bfeaff']);
-        snd('impact-lourd-c1',.9,{rate:.85});snd('tintement-c1',.6,{rate:1.3,layer:true});
-      }
-      if(!F.b&&b.t>=1.1){
-        /* gros impact : le rayon explose sur le torse du Colosse, qui recule sous le choc */
-        F.b=true;blesse(G,'g');blesse(G,'s');G.bhp=0;G.shake=reduce?0:26;G.flash=.95;
-        const cx=BX-40,cy=DECK-200;
-        burst(cx,cy,70,['#ffffff','#fff0b0','#ffd966','#ffc15a']);burst(cx+30,cy+40,40,['#ffffff','#fff2b8','#ffc15a','#ff7a2b']);burst(cx-10,cy-50,30,['#ffffff','#fff0b0']);
-        boom(1.6,.28);painCry(1.9,.2);
-      }
-      if(!F.r&&b.t>=1.55){F.r=true;whoosh(.5,.08,true);painCry(.8,.1);say(_('Staggered, the Colossus raises his hammer.','Ébranlé, le Colosse lève son marteau.'))}
-      if(!F.s&&b.t>=2.0){
-        /* coup de marteau devant lui : le pont éclate et s'ouvre */
-        F.s=true;G.shake=reduce?0:22;G.flash=.35;snd('pont-brise');
-        burst(HOLE_X,DECK,50,['#ffc15a','#ff7a2b','#9a8a9e','#ffffff']);forgeSparks(G,HOLE_X,DECK-6,44);dust(HOLE_X-60,DECK);dust(HOLE_X+60,DECK);
-      }
-      if(!F.j&&b.t>=2.25){F.j=true;say(_(`The Colossus dives through the breach into the Foundry. The Watcher leaps after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}
-      if(!F.c&&b.t>=2.75){F.c=true}
-      break;}
+    case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
   }
 }
 let lastP=-1,lastB=-1,tries=[0,0,0,0],cntS=null;
@@ -313,8 +289,7 @@ function step(dt){
   else if(p.s==='stab'&&p.t>=.3){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
   else if(p.s==='ring'&&p.t>=T.ringAt+.55){p.s='ready';p.t=0}
-  if(p.s==='final')p.x=p.t<2.9?PX:PX+(HOLE_X-PX)*es(clamp01((p.t-2.9)/.6));
-  else p.x=PX;
+  p.x=p.s==='final'?PONT.place(G.boss.t)[0]:PX;
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
     snd('orbe',1,{rate:.8});
