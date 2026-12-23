@@ -148,7 +148,7 @@ if Q=='ancien-gestes':
   rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.corps(st)||{};ps+=cp.ps||0;")
   rep("hx=res('hx',clamp(","hx=res('hx',(cp.hx||0)+clamp(")
   rep("const bb=bb0+min(12,","const bb=bb0+(cp.bb||0)+min(12,")
-if Q=='phare-gestes':
+if Q in('phare-gestes','phare-rages'):
   TITRE='Les gestes du Phare';PLA="{o:MG,phase:3,combat:{len:19,phase:3,form:1,series:[{at:.6,sp:'bolt',seed:77},{at:5.5,sp:'chunk',seed:77},{at:11.5,sp:'spike',seed:77},{at:15.5,sp:'beam',seed:77}]},gestes:%s}"%("[[.9,1.7,'Foudre : elle pousse la lumière jusqu’à la lampe'],[1.7,2.5,'La lampe recule'],[1.79,1.91,'',1],[5.8,6.52,'Elle arrache un anneau'],[6.52,6.9,'Elle le lance'],[7.06,7.18,'',1],[7.35,7.95,'Elle le rattrape'],[7.95,8.12,'Second anneau, autre bras'],[8.11,8.23,'',1],[8.6,9.05,'Elle le remet'],[11.5,11.8,'Récifs : le poing se lève'],[11.8,12.5,'Il plante le harpon'],[12.54,12.66,'',1],[12.55,12.85,'Il recharge'],[12.85,13.6,'Deux coups serrés'],[13.59,13.71,'',1],[13.99,14.11,'',1],[15.8,16.8,'Faisceau : la tour se tord'],[16.8,18,'Elle accompagne le balayage'],[17.7,17.82,'',1]]")
   rep("function cineBoss(){",lis('combat.js')+lis('gestes-phare.js')+"function cineBoss(){")
   rep("const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;","MG.tour(c,s,pose,LQ);const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;")
@@ -160,11 +160,29 @@ if Q=='phare-gestes':
   rep("  helice(c,t,true,dx);\n","  MG.monte(c,LQ);helice(c,t,true,dx);\n")
   # la chaîne nouée au poing le suit quand il lève le harpon
   rep("ceinture=(c,q)=>{poser(c,CE());","ceinture=(c,q)=>{const m=MG.actif()&&NV.poingD;if(m){chaine(c,[[500+m[0],G-58+m[1]],[526+m[0]*.6,G-8+m[1]*.45],[612,G-2],[683,G-19]],15,7);plaque(c,`M676 ${G-29}L696 ${G-29}L698 ${G-14}L674 ${G-14}Z`,LAI.base,[[`M676 ${G-29}L686 ${G-29}L685 ${G-14}L674 ${G-14}Z`,LAI.clair]],null,2)}else poser(c,CE());")
+  # rages : la Nuit et le Morse
+  rep("NV.leve=gk;","NV.leve=gk||G_PH.leve();")
+  rep("const lv=.24*NV.leve;if(lv>0){for","const lv=.24*NV.leve;if(lv){for")
+  rep("if(lv>0){c.save();c.translate(0,G);c.scale(1,1+lv)","if(lv){c.save();c.translate(0,G);c.scale(1,1+lv)")
+  rep("if(hausse)c.restore();if(lv>0)c.restore();","if(hausse)c.restore();if(lv)c.restore();")
+  rep("if(u>0&&u<1){D.sparks(ctx,D.TX,MG-10,u,30,170,'#dffcff',3);","G_PH.gerbeN(ctx,D);if(u>0&&u<1&&!G_PH.actif()){D.sparks(ctx,D.TX,MG-10,u,30,170,'#dffcff',3);")
+  rep("if(dn<1){D.gl(ctx,px,py,70,","if(dn<1)G_PH.leurre(ctx,th,px,py,up,dn);if(dn<1){D.gl(ctx,px,py,70,")
+  rep("else if(th.k==='beam'&&th.low){if(gt<","else if(th.k==='beam'&&th.low){G_PH.ras(ctx,th);if(gt<")
   rep("th.done?th.okT:null,nomPierre(th.ri));\n","th.done?th.okT:null,nomPierre(th.ri));G_PH.devant(ctx,th);\n")
-if Q=='fond-gestes':
+if Q in('fond-gestes','fond-rages'):
   TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:26.5,phase:3,form:2,series:[{at:.6,suite:'ring,moon,anch',seed:77},{at:9,suite:'trap,burst',seed:77},{at:16.5,suite:'lbeam,reform,disp',seed:77}]},gestes:%s}"%("[[.9,1.4,'Anneaux : elle se tend'],[1.4,2.5,'Une poussée par anneau'],[1.79,1.91,'',1],[2.13,2.25,'',1],[2.47,2.59,'',1],[2.93,3.83,'Ancre : elle se vrille en arrière'],[4.15,4.8,'Tout son corps part avec'],[4.56,4.74,'',1],[5.1,6,'Elle se redresse'],[6,6.6,'Elle s’abat'],[6.22,6.34,'',1],[9.3,10.1,'Cloches : elle les amène'],[10.2,10.6,'Elle recule les cloches'],[10.6,11.3,'Elle pousse à chaque coup'],[10.54,10.66,'',1],[11.86,13,'Éclat : elle se ramasse et tremble'],[13.06,13.9,'Elle s’ouvre d’un coup'],[13.0,13.12,'',1],[16.8,17.5,'Faisceaux : elle prend son élan'],[17.55,18.8,'Elle suit le balayage'],[18.28,18.46,'',1],[19.95,21.2,'Second faisceau'],[20.68,20.86,'',1],[21.9,22.9,'Elle referme la tour sur elle'],[23.15,24.6,'Le faisceau la repousse'],[24.04,24.22,'',1],[24.75,25.4,'Elle rejette tout'],[25.09,25.21,'',1]]")
   rep("function cineBoss(){",lis('combat.js')+lis('gestes-fond.js')+"function cineBoss(){")
   rep("}}s.med=m=>meds.forEach(f=>f(m));","}}meds.push(m=>G_SF.med(m));s.med=m=>meds.forEach(f=>f(m));")
+  # rages : le Gouffre, la ronde de cloches, le Glas
+  rep("IM_=()=>[MED.x,MED.y-27]","IM_=()=>G_SF.bou(MED.x,MED.y-27)")
+  rep("an=-1.15+j*.55,L_=150+90*ouv+(j%2)*40,","an=-1.15+j*.55,L_=G_SF.actif()?(240+(j%2)*40)*ouv:150+90*ouv+(j%2)*40,")
+  rep("[bx+sg*L_,by+Math.sin(an)*L_+onde],20-j*1.5,ouv)}","[bx+sg*L_,by+Math.sin(an)*L_+onde],20-j*1.5,G_SF.actif()?S01(ouv,.03,.09):ouv)}")
+  rep("ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.09)),","ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,G_SF.actif()?.24:.09)),")
+  rep("gueule(c,rt_,R_,ouv);","gueule(c,rt_,R_,G_SF.actif()?(ouv>.14?Math.max(.85,ouv):0):ouv);")
+  rep("D.ronde(c,T_,n,al,skip,1+2*wk);sonne.forEach(f=>f());","if(!G_SF.actif())D.ronde(c,T_,n,al,skip,1+2*wk);sonne.forEach(f=>f());if(G_SF.actif())G_SF.ronde(c,true);")
+  rep("RB=BEACON_FX.rain.back,T_=RT(gt);\n","RB=BEACON_FX.rain.back,T_=RT(gt);G_SF.prep(D,T_,n,al,RD,wk);\n")
+  rep("eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true);","G_SF.ronde(c,false);eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true);")
+  rep("fxs.push(c=>{for(const th of KN){if(gt<th.t0||","fxs.push(c=>G_SF.tient(c,BX,BY,rock,fall));fxs.push(c=>{for(const th of KN){if(gt<th.t0||")
   # posture : penche, étire, ouvre la jupe ; tout passe par la déformation commune (manteau, jupe, yeux, racines des bras)
   rep("*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}","*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];return[X*q.r,Y*q.r]}")
   rep("a=PI/2-sg*(.15+.75*Math.abs(u)),en=","a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=")
@@ -173,6 +191,10 @@ if Q=='fond-gestes':
   rep("g[1]-u[1]*120],g];ST.lunePts=P;","g[1]-u[1]*120],g];{const k=G_SF.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;")
   rep("const sg=(Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1,","const sg=p.cote??((Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1),")
   rep("o.r=lp(o.r,aimR(px,py,IMP.x-30,IMP.y-6),v)+sw;","o.r=lp(o.r,aimR(px,py,IMP.x-30,IMP.y-6),v)+sw;{const g=G_SF.coup(t,h)*v*(i===1?.55:1);o.x+=(IMP.x-o.x)*.22*g;o.y+=(IMP.y-o.y)*.22*g}")
+if Q=='phare-rages':
+  TITRE='Les rages du Phare';PLA="{o:MG,phase:3,combat:{len:18.5,phase:3,form:1,series:[{at:.6,sp:'night',rage:1,seed:77},{at:13,sp:'morse',rage:2,seed:77}]},gestes:%s}"%("[[.90,2.0,'Nuit : elle plonge'],[2.0,2.85,'Lampe 1'],[2.45,2.52,'',1],[3.0,3.85,'Lampe 2'],[3.45,3.52,'',1],[4.0,4.85,'Lampe 3'],[4.45,4.52,'',1],[5.0,5.85,'Lampe 4'],[5.45,5.52,'',1],[6.30,8.20,'Balayage bas'],[7.75,7.96,'',1],[8.45,10.5,'Il remonte, mur d\u2019eau'],[10.02,10.27,'',1],[13.30,15.2,'Morse : coup long'],[14.46,14.62,'',1],[15.2,16.7,'Deux coups courts'],[15.90,16.12,'',1]]")
+if Q=='fond-rages':
+  TITRE='Les rages de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:31.7,phase:3,form:2,series:[{at:.6,sp:'rain',rage:1,seed:77},{at:12,sp:'bell',rage:2,seed:77},{at:24,sp:'final',fin:1,seed:77}]},gestes:%s}"%("[[.90,3.80,'Gouffre'],[2.30,3.50,'',1],[3.80,5.30,'Crachat 1'],[5.00,5.07,'',1],[5.30,7.10,'Crachat 2'],[6.50,6.57,'',1],[7.10,9.0,'Gros crachat'],[8.30,8.37,'',1],[12.35,16.5,'Ronde de cloches'],[13.50,13.57,'',1],[14.05,14.12,'',1],[14.60,14.67,'',1],[14.90,14.97,'',1],[15.70,15.77,'',1],[16.80,19.0,'Roue'],[17.80,18.70,'',1],[24.1,29.30,'Glas'],[25.02,25.09,'',1],[25.62,25.69,'',1],[26.31,26.38,'',1],[27.12,27.19,'',1],[28.06,28.13,'',1],[29.14,29.21,'',1],[29.34,31.7,'Elle aspire tout'],[31.04,31.64,'',1]]")
 if Q=='voix-gestes':
   TITRE='Les gestes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:25,phase:2,series:[{at:.6,sp:'volley',seed:77},{at:7.6,sp:'rain',seed:77},{at:14.6,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.6,1.35,'Salve : elle arme'],[1.35,2.05,'Deux illusions'],[2.07,2.52,'L’orbe mûrit dans le miroir'],[2.52,3.44,'Coup de tête'],[3.52,3.64,'',1],[3.48,4.22,'Lancer à pleine main'],[4.27,4.39,'',1],[6.9,7.76,'Pluie : elle griffe son miroir'],[7.76,8.6,'Elle l’arrache'],[8.7,9.45,'Éclats suspendus'],[9.45,11.6,'Un geste par éclat'],[9.92,10.04,'',1],[10.67,10.79,'',1],[11.42,11.54,'',1],[14.6,18.3,'Rage : elle et ses reflets lancent'],[17.78,17.9,'',1],[18.48,21.7,'Les reflets éclatent'],[22.08,24,'Dernière vague'],[23.82,23.94,'',1]]")
   rep("const VA=(()=>{",lis('combat.js')+lis('gestes-voix.js')+"const VA=(()=>{")
@@ -184,7 +206,7 @@ if Q=='voix-gestes':
   rep("(1-ez((gt-th.tl)/.1)));P.tient=k}","(1-ez((gt-th.tl)/.1)));P.tient=MG.on?P.tien:k}")
   rep("let e=want-g[i];e-=TAU*Math.round(e/TAU);","let e=want-g[i];{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[4]>0)e+=Z[4]*Math.atan2(Math.sin(Z[3]-want),Math.cos(Z[3]-want))}e-=TAU*Math.round(e/TAU);")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
-if Q.endswith('gestes'):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
+if Q.endswith(('gestes','rages')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html','phare-rages':'c2-phare-rages.html','fond-rages':'c2-sans-fond-rages.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))

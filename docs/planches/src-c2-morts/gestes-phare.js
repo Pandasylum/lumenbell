@@ -4,7 +4,7 @@ const MG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur,eclat}=NV,S01=(t,a,d)=>cl((t-a)/d),
   const NOMS=['rL0','rR0','rL1','rR1','rL2','rR2'],NB=30,W=[0,1].map(()=>new Float32Array(NB*2)),ETAT=[null,null],AVANT=[null,null];
   let QUI=new WeakMap(),base=null;
   const sec=(w,f,k)=>w<=0||w>1.6?0:(w<.05?w/.05:Math.exp(-(w-.05)*k)*Math.cos((w-.05)*f));   // un choc : part d'un coup, revient en oscillant
-  const jeu=h=>!(h.night||h.dive!=null||h.morse!=null||h.low);
+  const jeu=h=>!(h.night||h.dive!=null||h.low);
   /* l'anneau en vol : la trajectoire du jeu (pierre, 42-p3-da.js), relue pour y tenir la main */
   const anneau=(h,o)=>{const t=gt,I=DA3().IMP,ok=h.done?h.okT:null;let x=o.x,y=o.y,r=0;
     if(t<h.tl)x+=Math.sin(t*60)*2.5;else if(ok==null){const k=Math.pow(S01(t,h.tl,h.ti-h.tl),2);x=lp(o.x,I.x,k);y=lp(o.y,I.y,k)-Math.sin(PI*k)*60;r=k*TAU*1.5}
@@ -40,6 +40,23 @@ const MG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur,eclat}=NV,S01=(t,a,d)=>cl((t-a)/d),
     if(!ETAT[0])return false;const a=bras(0,t,NV.reposG(t,new Float32Array(NB*2)));peau(c,0,a.w,1);if(a.tenu>.5)DEV[0]=a.w;return true};
   /* après l'anneau : le crochet du tentacule repasse devant lui */
   const D0=17,PD=new Float32Array((NB-D0)*2),devant=(c,h)=>{if(!on())return;const i=QUI.get(h);if(i==null||i<0||ETAT[i]!==h||!DEV[i])return;PD.set(DEV[i].subarray(D0*2));const e=u=>lp(i?21:22,2.6,Math.pow(u,1.1));NV.tentacule(c,PD,NB-D0,e(D0/(NB-1)),2.6,{v:1,pw:1.05})};
+  /* rage 1, la Nuit : fenêtre lue sur les menaces ; il se tasse, plonge en se vissant, remonte comme un ressort et pousse le mur d'eau */
+  const cle=(t,l)=>{if(t<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(t<=l[i][0]){const k=cl((t-l[i-1][0])/Math.max(.001,l[i][0]-l[i-1][0]));return l[i-1][1]+(l[i][1]-l[i-1][1])*(l[i][2]===1?out(k):io(k))}return l[l.length-1][1]};
+  const nuit=()=>{let a=null,w=null;for(const h of S.threats){if(h.dive!=null)a=h.dive;if(h.k==='wall'&&h.night)w=h}return a!=null&&w?{a,z:w.ts}:null};
+  const N_=(v)=>{const n=on()&&nuit();if(!n)return 0;const{a,z}=n;return cle(gt,[[a-.02,0],[a+.20,v[0]],[a+.62,v[1]],[z-.62,v[2]],[z-.14,v[3]],[z+.05,v[4],1],[z+.34,v[5]],[z+.8,0]])};
+  const leve=()=>N_([-.75,.75,.9,.9,-.70,.22]);
+  /* la gerbe : l'eau se referme sur lui en couronne, puis se soulève quand il remonte */
+  /* deux lames, celles du mur d'eau du jeu, qui s'ouvrent de part et d'autre de la tour et s'affaissent ; gouttes en cloche */
+  const couronne=(c,D,x,u,H,L)=>{const h=H*Math.sin(PI*Math.pow(u,.5)),a=S01(u,0,.10)*(1-S01(u,.62,.38));if(h<4||a<=0)return;
+    for(const g of[1,-1]){c.save();c.translate(x,0);c.scale(g,1);D.vague(c,-L*(.10+.62*out(u)),h*(g>0?1:.86),a);c.restore()}
+    c.save();c.globalAlpha*=a;c.fillStyle='#e6fff8';c.beginPath();for(let i=0;i<30;i++){const k=((i*.618)%1)*2-1,q=(i*.37)%1,v=u*(1.15+.3*q),px=x+k*L*(.35+1.15*v),py=G-H*(.7+.65*q)*Math.sin(PI*Math.min(1,v)),r=(1.2+2.3*q)*(1-.6*u);if(py<G+3){c.moveTo(px+r,py);c.ellipse(px,py,r*.8,r*1.25,k*.6,0,TAU)}}c.fill();c.restore()};
+  const gerbeN=(c,D)=>{const n=on()&&nuit();if(!n)return;for(const[t0,H,L]of[[n.a+.34,150,150],[n.z-.52,120,135]]){const u=(gt-t0)/.85;if(u<=0||u>=1)continue;couronne(c,D,TX,u,H,L);
+      for(const j of[0,.16,.32])D.ride(c,TX,u*1.1-j,170,1-u*.6)}};
+  /* une lampe de la Nuit : c'est le leurre au bout d'un de ses bras, qui sort de l'eau et recule au tir */
+  const sousEau=(c,f)=>{c.save();c.beginPath();c.rect(-400,-500,2000,500+G+7);c.clip();f();c.restore()};
+  const leurre=(c,h,px,py,up,dn)=>{if(!on())return;const w=gt-(h.ti-.15),r=sec(w,16,5),H=G-py,p=NV.courbe([[px+64,G+26],[px+92+18*r,G-H*.55],[px+58+30*r,py-44-10*r],[px+5,py-5]],24,4,7,gt*7),n=24,an=Math.atan2(p[n*2-1]-p[n*2-5],p[n*2-2]-p[n*2-6]),b=NV.pousse(p[n*2-2],p[n*2-1],an,30,9,v=>-(3+3*v)+.3*Math.sin(gt*9)),q=new Float32Array((n+8)*2);q.set(p.subarray(0,n*2));q.set(b.subarray(2,18),n*2);
+    sousEau(c,()=>NV.tentacule(c,q,n+8,19,3,{v:-1,pw:1.2}));const D=DA3();D.ride(c,px+64,((gt-h.ti+h.tell)*1.6)%1,44,.8*(1-dn))};
+  const ras=(c,h)=>{if(!on())return;const k=io(S01(gt,h.t0-.1,.4))*(1-io(S01(gt,h.ts+h.D-.05,.4)));if(k<=.02)return;const X=TX-40,Y=G-12,w=gt-h.ts,r=sec(w,13,3.5);sousEau(c,()=>{c.save();c.translate(0,(1-k)*95);NV.tentacule(c,NV.courbe([[TX+72,G+26],[TX+74+8*r,G-86],[X+34+12*r,Y-74],[X+7,Y-3]],24,4,6,gt*5),24,21,6,{v:-1,pw:1.1});c.restore()})};
   /* la tour entière : pose[n], lampes, torsion, bras de fonte */
   const tour=(c,s,pose,LQ)=>{if(!base)base=DA3().POSE0();NV.gorge=NV.poingD=null;if(!on()||(gt-S.bossFlash>=0&&gt-S.bossFlash<1.4))return;let tord=0,serre=0,tete=0,choc=0,saut=0,av=0,bout=0;NV.gorge=NV.poingD=null;
     for(const h of S.threats){if(!jeu(h))continue;
@@ -51,6 +68,7 @@ const MG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur,eclat}=NV,S01=(t,a,d)=>cl((t-a)/d),
         if(h.done&&h.okT!=null){const v=gt-h.okT-.76;choc+=.8*sec(v,20,6);tord+=.35*sec(v,10,4)}}
       else if(h.k==='spike'&&gt>h.t0-.34&&gt<h.t0+1.3){const w=gt-h.t0,l=w<0?io(S01(w,-.30,.24)):0,b=w>=0?out(cl(w/.09))*(1-io(S01(w,.45,.5))):0;av=Math.max(av,l);bout=Math.max(bout,b);if(w>=0){choc+=1.3*sec(w-.05,20,4.6);tete+=.6*sec(w-.06,12,3.6);saut+=sec(w-.05,16,5);serre+=.4*Math.exp(-w*4)}}
       else if(h.k==='beam'&&gt>h.ts-1&&gt<h.ts+h.D+1.2){const w=gt-h.ts,f=gt-h.ts-h.D,z=S01(w,-.7,.6),e=1-S01(f,0,.5),d=h.dir<0?1:-1;serre+=.8*z*e;tord+=d*(w<0?.5*z:lp(.5,-.8,S01(w,0,h.D))*e)+(f>0?-.5*d*sec(f,10,4):0);tete+=d*(w>0?.35*sec(w,9,3):0)-(f>0?.4*d*sec(f,11,4):0)}}
+    {const n=nuit();if(n){tord+=N_([.9,-2.6,0,-2.2,1.3,-.5]);serre+=N_([.9,.5,.3,.8,1.0,.3]);tete+=N_([.6,-1.6,0,-1.4,1.8,-.7]);const y=N_([12,-34,0,26,-20,7]),r=N_([.10,-.34,0,.26,-.24,.08]);for(let i=0;i<2;i++){LQ[i].y+=y;LQ[i].r+=r*(i?-1:1)}choc+=sec(gt-n.z-.02,19,4.2);saut+=sec(gt-n.z-.04,15,4.6)}}
     /* même remise au repos que le coup reçu : le socle et le quai tiennent, tout le reste travaille */
     NV.tord+=tord;NV.serre=Math.min(1.5,NV.serre+serre);
     if(choc||serre)['rL0','rL1','rL2','rR0','rR1','rR2'].forEach((n,i)=>{const q=pose[n];if(q&&Math.abs(q.x-TX)<20){q.y-=3.6*Math.abs(choc)*(1-.08*i);q.r=(q.r||0)+(i%2?1:-1)*.026*choc}});
@@ -64,5 +82,5 @@ const MG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur,eclat}=NV,S01=(t,a,d)=>cl((t-a)/d),
   /* la lumière monte d'étage en étage avec la prise du tentacule */
   const monte=(c,LQ)=>{const g=on()&&NV.gorge;if(!g)return;const p=g.p;if(p>0){const y=lp(G-262,G-16,p),w=lp(52,112,p);lueur(c,TX,y,w*1.25,'150,244,255',.5)}else{const q=LQ[g.i],k=-p;lueur(c,lp(TX+(q.x-TX)*.35,q.x,k),lp(G-262,q.y,k),46,'170,248,255',.6)}};
   const renfle=(u,s)=>{const g=NV.gorge;if(!g)return 0;const d=(u-g.p)/(s||.055);return Math.abs(d)>3?0:.85*Math.exp(-d*d)},renfleL=(f,q)=>{const g=NV.gorge;if(!g||g.p>0||Math.abs(q.al-(LQQ[g.i]||{}).al)>1e-6)return 0;const d=(f+g.p)/.12;return .5*Math.exp(-d*d)};let LQQ=[];
-  const on=()=>X.on&&S.phase===3&&S.form!==2,X={on:false,neuf(){QUI=new WeakMap();AVANT[0]=AVANT[1]=null;NV.gorge=null},tour(c,s,p,L){LQQ=L;tour(c,s,p,L)},gauche,devant,monte,renfle,renfleL,actif:on};return X})();
+  const on=()=>X.on&&S.phase===3&&S.form!==2,X={on:false,neuf(){QUI=new WeakMap();AVANT[0]=AVANT[1]=null;NV.gorge=null},tour(c,s,p,L){LQQ=L;tour(c,s,p,L)},gauche,devant,monte,leve,gerbeN,leurre,ras,renfle,renfleL,actif:on};return X})();
 const G_PH=MG;   // dans la liaison du Phare, MG est déjà la hauteur du sol
