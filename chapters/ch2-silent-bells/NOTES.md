@@ -131,3 +131,5 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 
 - 23 déc. 2026 : l'éclat du miroir de la Voix qui tombe à l'eau fait une gerbe d'eau (`BLC.eau`) ; `LB.fx.eclabousse` prenait toujours les tons de lave du C1, elle accepte maintenant ses tons en dernier paramètre.
 - 23 déc. 2026 : l'Ancien de Rouille animé (gestes, contres, défaite de 10,6 s), bras montés dans les cloches, torse d'une seule pièce, cou et collier (docs/decisions/2026-12-23-ancien-animations.md).
+
+- 23 déc. 2026 : la Voix Creuse animée (gestes, contres, ronde, entrée de 8,9 s, défaite de 12,7 s) ; `P.cib` mène ses poignets, `VUE` porte la caméra de ses scènes jusqu'au reflet du sol (docs/decisions/2026-12-23-voix-animations.md).

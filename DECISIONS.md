@@ -156,3 +156,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · L'Ancien de Rouille : gestes, contres et défaite (10,6 s) validés ; bras montés dans les cloches, déchirure sur une seule cloche du torse, cou et collier · docs/decisions/2026-12-23-ancien-animations.md
 - 2026-12-23 · Chapitre II, toutes les animations validées : défaites, entrées, passage à la Sans-Fond, intro, outro, gestes, rages et contres · docs/decisions/2026-12-23-c2-animations.md
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
+- 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
