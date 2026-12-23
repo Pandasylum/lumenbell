@@ -151,7 +151,7 @@ const SP={p1:{
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
-  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310],split:2.5},
+  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310]},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
   lag:{n:.5,rage:.55},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
@@ -168,9 +168,9 @@ const SP={p1:{
     bougies:{grow:[.3,.6],fly:.62,dur:.55,gap:.14,n:{easy:1,normal:2,hard:2},d:3.6}},   /* comètes à la file : trois par bougie, le coup porté = la dernière */
   /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
   reveil:{yeux:.8,main:1.85,tire:2.15,bute:2.95,genou:3.4,debout:4.4,r:[6.7,7.15,7.6],plante:8.15,perce:8.62,mains:[[9.3,9.84],[9.72,10.24]],efforts:[[10.5,10.82],[11.02,11.38],[11.62,12.02]],eveil:12.25,cri:12.75,abat:13.9,d:15.3},
-  /* de la souche au cerf, une seule créature, à vue (45-p3-corps.js, naissance) : u = secondes depuis la foudre du dernier contre (riposte.hit). Elle s'éteint (mort), trois battements la gonflent (bat),
-     elle se fend (fente = ults.split), l'œil se rallume, le crâne tourne (tour), la ramure repousse (ram), l'encolure monte (monte), les sabots passent la lèvre (fn, ff), il bondit (saut), s'ébroue (ebr), brame */
-  naiss:{mort:[.35,1.25],bat:[1.55,2.05,2.5],fente:[2.5,3.5],oeil:2.75,tour:[2.95,3.95],ram:[3.3,4.9],monte:[3.15,4.45],fn:[3.95,4.5],ff:[4.3,4.85],saut:[4.95,5.75],ebr:[5.95,6.65],brame:[6.75,8.05],fin:8.5},
+  /* de la souche au cerf, une seule créature, à vue (45-p3-corps.js, naissance) : u = secondes depuis la foudre du dernier contre (riposte.hit). Elle s'affaisse, son bras claque au sol (bras), trois battements (bat), elle éclate en deux coups (fente),
+     l'œil se rallume, le crâne tourne (tour), la ramure repousse (ram), un sabot puis l'autre (fn, ff), il bondit (saut ; dehors : il a quitté le creux), s'ébroue (ebr), se cabre (cabre : plie, monte, haut, tient, retombe) */
+  naiss:{bras:.98,bat:[1.5,1.95,2.3],fente:[2.52,3.02],oeil:2.72,tour:[3.06,3.8],ram:[3.4,4.85],fn:[4.12,4.5],ff:[4.6,4.92],saut:[5.18,5.78],dehors:5.46,ebr:[5.98,6.6],cabre:[6.62,6.84,7.14,7.54,7.68],fin:8.5},
   intro:{dur:15.3},ko:{end:9.4},                           /* la transition vers le cerf, comptée depuis le départ du contre : riposte.hit + naiss.fin */
 },p3b:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim [cercle fermé, relâcher, début de la tenue : dès que les premières lucioles l'entourent]. bois : instants des claquements de la liane (tap). chg : C = charge [départ, choc] (tenue jusqu'au choc, sans relâcher), f = coup de bois abattu (tap).

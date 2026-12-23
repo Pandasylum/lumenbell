@@ -131,7 +131,7 @@ function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   if(rv<1){const f=sg(e,F3.visage[0],F3.visage[1]),lamp=lp(.75,1,bk),so={slump:lp(1,.45,f),quill:false,warm:lamp,vein:0,face:f,hand:[604,326]};roomBack(c,T);pupitre(c,lamp);scribe(c,T,so);breath(c,T,e>F3.visage[0])}
   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));c.save();const Z=cz(e)*(1+(e<.6?.05*Math.exp(-Math.max(0,e-.05)*4.6):0));const mx=Math.min(480,480/Z+9*(Z-1)*9),my=270/Z;D.cam(c,Z,Math.max(mx,Math.min(960-mx,cx(e))),Math.max(my+4*Math.min(1,(Z-1)*20),Math.min(540-my,cy(e))));
       let s=LB.impact.shake(e,1.4)+(fixe?0:11*Math.exp(-(e-2.84)*4.5)*(e>2.84?1:0)+4*Math.exp(-(e-2.66)*9)*(e>2.66?1:0)+3*Math.exp(-(e-5.42)*7)*(e>5.42?1:0)+1.6*ez(S01(e,1.05,.6))*(1-S01(e,1.9,.3))+5*Math.exp(-(e-1.8)*6)*(e>1.8?1:0));c.translate(Math.sin(T*91)*s*.8,Math.cos(T*73)*s*.55);
-      vide3(c,e,T);if(e<.95){const S=pose(0),p=axe(S,.33);hitFx(c,e,[p[0]+30,p[1]-140],.95,12);star8g(c,VX+53,HY-168,46*(1-S01(e,.3,.5)),T,1)}
+      vide3(c,e,T);if(e<.95){const S=pose(0),p=axe(S,.33);NS3.choc(c,e,[p[0]+30,p[1]-140],.95,12);star8g(c,VX+53,HY-168,46*(1-S01(e,.3,.5)),T,1)}
       c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge(c,rv,T);W_.S=null;W_.adv=0;plume(c,e);LB.drawWatcher(c,VX,HY,'idle',T,{id:1,lamp:1,glow:.6})}}
   else{W_.S=null;plume(c,e);hero(c,T,{lamp:1,glow:.6})}
   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}

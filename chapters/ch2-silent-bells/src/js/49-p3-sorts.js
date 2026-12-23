@@ -27,27 +27,7 @@ NV.faisceau=(c,s,tx,full,al)=>{if(al<=0)return;if(full)return NV.cone(c,s,tx,13,
   const[ox,oy]=s,t=rt;c.save();c.globalAlpha*=cl(al);c.globalCompositeOperation='screen';c.fillStyle='rgba(120,226,246,.34)';c.beginPath();c.moveTo(ox,oy-2);c.lineTo(tx-7,G+4);c.lineTo(tx+7,G+4);c.lineTo(ox,oy+2);c.fill();c.fillStyle='rgba(236,255,255,.8)';c.beginPath();c.moveTo(ox,oy-.8);c.lineTo(tx-1.8,G+4);c.lineTo(tx+1.8,G+4);c.lineTo(ox,oy+.8);c.fill();c.restore();
   for(let j=0;j<2;j++){const u=(t*1.6+j*.5)%1;lueur(c,lp(ox,tx,u),lp(oy,G+4,u),9,FR,.9*al*Math.sin(PI*u))}lueur(c,ox,oy,30,'200,250,255',.7*al)};
 NV.oeil=(c,x,y,al)=>{lueur(c,x,y,46,'170,246,255',.6*al)};
-/* comète d'or : ruban effilé qui suit f(u), tête en étoile, braises qui tombent derrière */
-const PTS=[];for(let i=0;i<24;i++)PTS.push([0,0]);
-NV.comete=(c,f,k,w,q=.32,froid)=>{if(k<=0||k>=1+q)return;const k1=cl(k),k0=cl(k-q);for(let i=0;i<24;i++){const p=f(lp(k0,k1,i/23));PTS[i][0]=p[0];PTS[i][1]=p[1]}
-  const T=froid?[[w*1.7,'rgba(70,190,226,.34)'],[w*.95,'#5fd3e6'],[w*.5,'#eaffff',.8]]:[[w*1.8,'rgba(255,150,40,.32)'],[w*1.05,'#ffb93f'],[w*.62,'#ffe699',.88],[w*.3,'#fffdf0',.7]];ruban(c,PTS,T,{t:rt,p:.75,v:.16});
-  const h=PTS[23],vif=k<1?1:cl(1-(k-1)/q);c.fillStyle=froid?'#d8fbff':'#ffd98a';c.beginPath();for(let i=0;i<9;i++){const u=cl(k0+(k1-k0)*((i*.37+rt*1.4)%1)),p=f(u),z=1-(k1-u)/q,r=(1+1.5*H1(i,2))*cl(z),x=p[0]+(H1(i,3)-.5)*w*3.4,y=p[1]+(1-z)*16+(H1(i,4)-.5)*w*3;c.moveTo(x+r,y);c.lineTo(x,y+r*1.4);c.lineTo(x-r,y);c.lineTo(x,y-r*1.4);c.closePath()}c.fill();
-  if(k<1.05){lueur(c,h[0],h[1],w*5.5+12,froid?FR:OR,.95*vif);eclat(c,h[0],h[1],w*2.6+4,froid?'#f4ffff':'#fffdf2',rt*3)}};
 const bez=(a,m,b,k)=>[(1-k)*(1-k)*a[0]+2*(1-k)*k*m[0]+k*k*b[0],(1-k)*(1-k)*a[1]+2*(1-k)*k*m[1]+k*k*b[1]];NV.bez=bez;
-NV.arcP=(c,a,m,b,k,w=7)=>NV.comete(c,u=>bez(a,m,b,u),k,w*.95,.28);
-/* suit une ligne de points en l'arrondissant (Catmull-Rom), pour qu'aucun angle ne casse le trajet */
-NV.suivre=(c,p,k,w=6)=>{const n=p.length-1,at=u=>{const i=Math.min(n-1,Math.floor(u*n)),f=u*n-i,a=p[Math.max(0,i-1)],b=p[i],d=p[i+1],e=p[Math.min(n,i+2)],g=j=>.5*(2*b[j]+(d[j]-a[j])*f+(2*a[j]-5*b[j]+4*d[j]-e[j])*f*f+(3*b[j]-a[j]-3*d[j]+e[j])*f*f*f);return[g(0),g(1)]};NV.comete(c,at,k,w,.32)};
-/* rayon d'or : part de a, pousse jusqu'à b, bords effilés, éclats le long du trait */
-NV.rayon=(c,a,b,k,w,al=1)=>{if(k<=0||al<=0||w<=0)return;const e=cl(k),x=lp(a[0],b[0],e),y=lp(a[1],b[1],e),dx=x-a[0],dy=y-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,g=c.globalAlpha;c.globalAlpha=g*cl(al);
-  for(const[f,col]of[[1.15,'rgba(255,150,40,.32)'],[.62,'#ffbe4a'],[.34,'#ffeaa6'],[.15,'#fffef6']]){const h=w*f,on=1+.12*Math.sin(rt*40+f*9);c.fillStyle=col;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(a[0]+dx*.12+nx*h*on,a[1]+dy*.12+ny*h*on,a[0]+dx*.5+nx*h*.8,a[1]+dy*.5+ny*h*.8);c.lineTo(x+nx*h*.55,y+ny*h*.55);c.lineTo(x+dx/l*h,y+dy/l*h);c.lineTo(x-nx*h*.55,y-ny*h*.55);c.lineTo(a[0]+dx*.5-nx*h*.8,a[1]+dy*.5-ny*h*.8);c.quadraticCurveTo(a[0]+dx*.12-nx*h*on,a[1]+dy*.12-ny*h*on,a[0],a[1]);c.fill()}
-  c.fillStyle='#fff3c4';c.beginPath();for(let i=0;i<10;i++){const u=(rt*2.6+i*.1)%1,s=(i%2?1:-1)*w*(.6+u*1.1),px=a[0]+dx*((i*.618)%1)+nx*s,py=a[1]+dy*((i*.618)%1)+ny*s,r=2.4*(1-u);c.moveTo(px+dx/l*r*3,py+dy/l*r*3);c.lineTo(px+nx*r*.6,py+ny*r*.6);c.lineTo(px-dx/l*r*2,py-dy/l*r*2);c.lineTo(px-nx*r*.6,py-ny*r*.6);c.closePath()}c.fill();
-  lueur(c,x,y,w*2.4+20,OR,.9);eclat(c,x,y,w*1.3+8,'#fffdf2',rt*4);c.globalAlpha=g};
-/* impact sur le boss : étoile franche, couronne effilée, éclats d'or et de fonte */
-NV.impact=(c,u,p)=>{if(u<=0||u>=1)return;const f=1-u,e=eo(u);lueur(c,p[0],p[1],70+120*e,OR,.95*f);if(u<.45)eclat(c,p[0],p[1],(60+120*e)*(1-u/.45)+8,'#fffbe6',.3);LB.fx.onde(c,p[0],p[1],20+130*e,14+90*e,u,17,T_ON,1);LB.fx.onde(c,p[0],p[1],10+80*e,8+56*e,u,11,T_ON,3);NV.gerbe(c,p[0],p[1],u,20,140,'#ffe08a',9);NV.gerbe(c,p[0],p[1],u*.92,12,110,'#d0955c',4)};
-/* charge, aboutissement et grande foudre des contres de rage : celles de la série (LB.foudre, shared/js/26-foudre.js), en or */
-const T_ON=['#f0ae48','#fff0b8'],GRF=NV.GRF=LB.foudre.make(OR);
-NV.charge=(c,t,d,run,x,y)=>GRF.charge(c,t,[x,y],run,d);
-NV.apotheose=(c,u,x,y)=>GRF.apotheose(c,u,0,[x,y],G);
 /* aiguille de récif : trois facettes, arête claire, pied d'écume */
 NV.dent=(c,x,h,or)=>{if(h<3)return;h*=1.18;const g=(P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>i?c.lineTo(x+p[0],G-h*p[1]+(p[2]||0)):c.moveTo(x+p[0],G-h*p[1]+(p[2]||0)));c.closePath();c.fill()},T=or?{o:'#3c2f37',b:'#a47c42',c:'#ffd98a',v:'#fffbe0',n:'#67533b'}:{o:ENC,b:'#1f6f7c',c:'#4fb5b2',v:'#dcfff4',n:'#0e3a4a'};
   const S=[[-23,0,8],[-15,.32],[-19,.52],[-9,.62],[-1,1],[7,.58],[16,.66],[14,.3],[25,0,8]];c.lineJoin='round';c.beginPath();S.forEach((p,i)=>i?c.lineTo(x+p[0],G-h*p[1]+(p[2]||0)):c.moveTo(x+p[0],G-h*p[1]+(p[2]||0)));c.closePath();c.strokeStyle=or?LAI.encre:'#0a2434';c.lineWidth=2.4;c.stroke();c.fillStyle=T.b;c.fill();

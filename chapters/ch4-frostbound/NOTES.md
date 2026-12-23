@@ -33,3 +33,5 @@
 - 23 déc. 2026 : blessures de la Sentinelle et des Frères (docs/decisions/2026-12-23-c4-blessures.md). `PL4`, `FB`. Tout ce qui s'accroche au buste de la Sentinelle passe par `PL4.P` (il plie). Une pièce cuite nouvelle se range par `range()` et se rend par `PL4.allege`. `marque(n,t)` blesse tous les Frères présents et ceux à venir.
 
 - 23 déc. 2026 : orbites et vrais tenirs (docs/decisions/2026-12-23-c4-orbites.md). `ORB`, `FEU4`, `RON`, `TOUR3`. En phase III, ce qui passe derrière le Veilleur mais devant le boss s'empile dans `X.back`. Un tenir neuf : `P3T.de`, son avance dans `LEAD`, ses bruits comptés depuis le début (troisième valeur à 1).
+
+- 23 déc. 2026 : combat des Frères et du Scribe (docs/decisions/2026-12-23-c4-combat-p1-p3.md). `RET`, `GE1`, `NS1`, `GE3`, `NS3`. `FEU4` a son fichier (`12-feu.js`). La pose d'un Frère sort de `GE1.frere`, celle du Scribe de `GE3.pose` : plus de clés dans `sg.keys` pour lui. Les planches c4-gestes et c4-sorts ne se rebâtissent plus sur le jeu pour les phases I et III. Pour comparer deux pages image par image : fixer `Math.random`, `performance.now` et `gt` au même départ.
