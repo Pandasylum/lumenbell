@@ -1,0 +1,13 @@
+TITRE='Blessures de la Sans-Fond'
+sub("function corps(c,x,y,r,t,a,o,Q){teinte();",rd('fond_corps.js')+"function corps(c,x,y,r,t,a,o,Q){teinte();")
+sub("function bras(c,q,u,L,w,ph,o,crocs,rec=1){","function bras(c,q,u,L,w,ph,o,crocs,rec=1){const zc=q.r>=44&&FB.coupe(u);if(zc)return FB.moignon(c,q,u,L,w,ph,zc);")
+sub("c.strokeStyle=P.encre;c.lineWidth=E*2;c.stroke()});c.lineCap='round';","c.strokeStyle=P.encre;c.lineWidth=E*2;c.stroke();if(grand){c.globalCompositeOperation='source-over';FB.manteau(c,q)}});if(grand)FB.pendent(c,q);c.lineCap='round';")
+sub("oeil(c,p[0],p[1],s*r,an,regard(t,i),u>0?vx*.8:vx,vy,u)}","oeil(c,p[0],p[1],s*r,an,grand?FB.oeilN(i,regard(t,i)):regard(t,i),u>0?vx*.8:vx,vy,u)}if(grand)FB.fuite(c,q);")
+sub("const p=D(q,u,v);if(grand)lueur(","if(grand&&FB.sansOeil(i))continue;const p=D(q,u,v);if(grand)lueur(")
+sub("croc(-1,u,l,w);croc(1,u+.075,l*.92,w*.95)","croc(-1,u,r>60?FB.croc(-1,u,l):l,w);croc(1,u+.075,r>60?FB.croc(1,u,l*.92):l*.92,w*.95)")
+sub("jupeFace(x,{r:Q.r,t:Q.t,pli:Q.Q.pli||0,lum:Q.Q.lum??1})}return JC_}","{const q={r:Q.r,t:Q.t,pli:Q.Q.pli||0,lum:Q.Q.lum??1};jupeFace(x,q);x.globalAlpha=1;FB.jupeT(x,q)}}return JC_}")
+sub("const k=Q.t+'|'+Q.r+'|'+","const k=FB.n()+'|'+Q.t+'|'+Q.r+'|'+")
+sub("NV.coup2(med,pose,ko,n=>SOUCHE.has(n));","NV.coup2(med,pose,ko,n=>SOUCHE.has(n));NV.FB.pose(med,pose,n=>SOUCHE.has(n));")
+sub("if(!M)return;const k=M.r/80;Z.fentes","if(window.__AV){NV.FB.choc(c,D.G);return}if(!M)return;const k=M.r/80;Z.fentes")
+sub("if(wn>=2)m.o*=Z.dim","if(wn>=2&&!window.__AV)m.o*=Z.dim")
+sub("for(let i=2;i<=15;i++){const p=D(q,DO[i][0]*.982,DO[i][1]*.982);i===2?","const fn=grand?FB.n():0;for(let i=fn?4:2;i<=(fn>1?13:15);i++){const p=D(q,DO[i][0]*.982,DO[i][1]*.982);i===(fn?4:2)?")

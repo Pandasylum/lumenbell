@@ -90,9 +90,9 @@ function contreP2(c,s,t,L,hw){if(!s.c)return;const {S01}=O2,Tc=s.c.t,k=s.c.k,Th=
 function friseP2(c){if(S.mode!=='play'||!LB.help.on())return;const s=scene();if(!s||S.g.etat!=='serie')return;const t=heureP2(s),hr=LB.HERO_T.release.min,sg={tenir:'hold',lacher:'rel'};
   LB.cue.track(c,VX,VY-LB.CUE_T.y,s.b.filter(b=>!finiP2(b)&&b.g!=='rien').map(b=>({a:b.t-(b.long||0)-t-(sg[b.g]?hr:0),b:b.t-t,g:sg[b.g]||'tap'})),LB.hero.dur('block').act,S.held)}
 function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X0=P2D.X0,WW=P2D.WW,{S01}=O2;c.setTransform(kx,0,0,kx,0,0);if(!G.pret){c.fillStyle='#000';c.fillRect(X0,0,WW,H);return}
-  const nuit=es(G.nuit),v=etatP2(T),st=poseP2(),lune=es(S01(T,G.tS+P2T.casse.lune[0]+P2T.casse.eclats,P2T.casse.lune[1])),bris=T-G.tF,U=T-G.tS-P2T.casse.eclats,s1=scene(),t1=s1?heureP2(s1):0,ent=s1&&s1.k==='entree';
+  const nuit=es(G.nuit),v=SE4.FIN2.heros(T-G.tF,etatP2(T)),st=poseP2(),lune=es(S01(T,G.tS+P2T.casse.lune[0]+P2T.casse.eclats,P2T.casse.lune[1])),bris=T-G.tF,U=T-G.tS-P2T.casse.eclats,s1=scene(),t1=s1?heureP2(s1):0,ent=s1&&s1.k==='entree';
   let sh=0;if(!fixe){for(const e of G.sec){const d=T-e[0];if(d<.3)sh+=e[1]*(1-d/.3)*Math.sin(d*60)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
-  let z=1+.045*es(G.serre);if(ent&&!fixe)z+=.05*es((t1-P2T.entree.marche)/1.6)*(1-es((t1-P2T.entree.arrache-.6)/1.4));
+  let z=1+.045*es(G.serre);if(bris>=0&&!fixe){z+=SE4.FIN2.zoom(bris);if(LB.access.get('shake'))sh+=SE4.FIN2.sec(bris)*Math.sin(T*71)}if(ent&&!fixe)z+=.05*es((t1-P2T.entree.marche)/1.6)*(1-es((t1-P2T.entree.arrache-.6)/1.4));
   c.save();TF.cam(c,455,300,fixe);c.translate(455,300);c.scale(z,z);c.translate(sh-455,sh*.5-300);
   /* la salle */
   P2D.fond(c);SO4.fend(c,SO4.MUR,S01(T,G.tS,.4),2.8);G.fi.forEach((a,i)=>SO4.fend(c,SO4.FISS[i],S01(T,a,.35),i>2?3.4:2.8));P2D.vie(c,T);
@@ -111,7 +111,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
   if(G.bl>1)SE4.arrachee(c,T-G.tB);
-  if(bris>=0)SE4.brisee(c,bris,G.bl);
+  if(bris>=0)SE4.FIN2.dessine(c,bris,T,G.bl);
   else{SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),!ent||t1>P2T.entree.marche);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
     if(ent){const E=P2T.entree;SO4.eclats(c,P2G.motte[0],P2G.motte[1]-8,t1-E.arrache,{n:26,v:380,s:12,seed:61,sol:VY+8,vie:1.1});G4.poudre(c,P2G.SX-10,VY-262,t1-E.marche-.5,60,20,67,1)}

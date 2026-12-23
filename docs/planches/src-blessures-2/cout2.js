@@ -1,0 +1,4 @@
+// cout2.js planche 'i,av[,u]'... : temps médian par image, téléphone paysage (u : secondes après le choc, sinon posé)
+const {chromium}=require('playwright');const [,,pg,...E]=process.argv;(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:915,height:412}});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300)));
+await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;window.__lbTest={}});await p.goto('file://'+pg);await p.waitForTimeout(500);
+for(const e of E)console.log(e,await p.evaluate(e=>{const [i,a,u]=e.split(',');__pl.etat(+i,+a);const c=__ev('ctxMain'),m=[];for(let k=0;k<(u?14+u*30:90);k++)__pl.pas(1/30);for(let k=0;k<40;k++){const t0=performance.now();__pl.pas(1/60);c.getImageData(0,0,1,1);m.push(performance.now()-t0)}m.sort((a,b)=>a-b);return m[20].toFixed(1)+' ms, pire '+m[38].toFixed(0)},e));await b.close()})()

@@ -128,3 +128,6 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Pointillés autour du Veilleur (ombre du dôme, éclats du dôme) : dessinés seulement en combat (`play`) ; ils restaient affichés pendant la scène de fin de la phase III.
 
 - 23 déc. 2026 : leçon du faisceau (plus de délai de 7 s) alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+- 23 déc. 2026 : l'éclat du miroir de la Voix qui tombe à l'eau fait une gerbe d'eau (`BLC.eau`) ; `LB.fx.eclabousse` prenait toujours les tons de lave du C1, elle accepte maintenant ses tons en dernier paramètre.
+- 23 déc. 2026 : l'Ancien de Rouille animé (gestes, contres, défaite de 10,6 s), bras montés dans les cloches, torse d'une seule pièce, cou et collier (docs/decisions/2026-12-23-ancien-animations.md).
