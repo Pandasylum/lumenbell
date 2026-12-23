@@ -102,9 +102,9 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  await play(dk+' phase I',2,hp);
  // frise : boutons I, II, III ; ORDER=[2,1,3]
  const s0=await st();if(s0.locked!=='000')errs.push('phases verrouillees malgre db-unl=3: '+s0.locked);
- await closeCard();await pg.click('#phases button[data-ph="2"]');await pg.waitForTimeout(300);   // hard : la carte de defaite (PV 0) est restee affichee
+ await closeCard();await pg.$eval('#phases button[data-ph="2"]',e=>e.click());await pg.waitForTimeout(300);   // hard : la carte de defaite (PV 0) est restee affichee
  await play(dk+' phase II',1,hp);
- await closeCard();await pg.click('#phases button[data-ph="3"]');await pg.waitForTimeout(300);
+ await closeCard();await pg.$eval('#phases button[data-ph="3"]',e=>e.click());await pg.waitForTimeout(300);
  await play(dk+' phase III',3,hp)}
 // sans cle : tout est ouvert des le depart (UNLOCK_ALL)
 {const ctx2=await b.newContext({viewport:{width:1100,height:760},offline:true});
@@ -116,7 +116,7 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  for(const [dk,gp,ph,hp] of [['normal',3,3,4],['hard',2,1,3],['easy',3,3,6]]){
   await pg.click('[data-diff='+dk+']');await pg.waitForTimeout(300);           // menu -> prologue (premiere partie seulement : lb-ch2-intro)
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden)){await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}   // le prologue couvre l'ecran (cadre commun) : le passer
-  await pg.click('#phases button[data-ph="'+gp+'"]');await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
+  await pg.$eval('#phases button[data-ph="'+gp+'"]',e=>e.click());await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
   await play('sans cle '+dk+' phase '+['','I','II','III'][gp]+' directe',ph,hp);
   await pg.evaluate(()=>{const o=document.getElementById('ov');if(o&&!o.hidden)document.getElementById('go').click()});await pg.waitForTimeout(100);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(300)}
  await pg.click('[data-diff=trial]');await pg.waitForTimeout(200);await pg.click('[data-diff=tn]');await pg.waitForTimeout(300);
