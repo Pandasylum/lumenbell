@@ -94,7 +94,6 @@ function qLaunch(kind){
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
 /* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
@@ -136,8 +135,8 @@ function qHurt(k){
   }
 }
 function qAtkStep(dt){
-  const a=Q.atk;a.t+=dt;
-  for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  const a=Q.atk;a.t+=dt;sortSon(a);
+  for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){

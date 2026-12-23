@@ -70,7 +70,7 @@ function rompt3(b){b.t=temps3()+CASSE.boule;b.tot=S.g3.t0+b.t;b.h0=null;S.g3.act
 /* ---------- le contre touche ---------- */
 function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?P3T.ultime:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   /* le contre de l'ultime : assez pour achever le boss même s'il vient de reprendre un PV sur un souvenir renvoyé */
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
-  son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
+  son(sg.contre.k==='delie'?'lettres':sg.rage?'foudre':'impact');if(sg.contre.k==='delie'||!sg.rage)son('flamme');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
   if(S.bossHp<=0&&G.part===3){const tard=temps3()-sg.th;S.mode='ko';S.t0=gt;passage3('fin');G.t0-=tard;LB.scene.joue('p3out',()=>{G.fin=1;saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 /* ---------- passages, sans arrêt ni carton : la plume quitte la main ; la lune est avalée ; la salle revient ---------- */
@@ -111,7 +111,7 @@ function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   const sg=G.sg,t=temps3();
   if(G.passage){remplit3();if(t>=sg.len){LB.scene.fin();G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
   juger3();if(S.mode!=='play')return;
-  if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;son('riposte')}if(t>=sg.th)frappe3()}
+  if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;son('riposte');if(sg.rage&&sg.contre.k!=='delie')son('charge',1,.85)}if(!sg.matiere&&CONTRE3[sg.contre.k]&&t>=sg.th+CONTRE3[sg.contre.k][1]){sg.matiere=1;son(CONTRE3[sg.contre.k][0])}if(t>=sg.th)frappe3()}
   if(S.mode==='play'&&t>=sg.len){if(S.bossHp<=0)passage3(G.part===1?'naissance':'lune');else tour3()}}
 /* ---------- les bruits suivent l'image : chacun sonne à son instant, une fois ---------- */
 function bruits3(){const G=S.g3,sg=G.sg;if(!sg)return;const t=temps3();

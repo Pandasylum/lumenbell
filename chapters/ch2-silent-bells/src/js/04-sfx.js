@@ -6,7 +6,7 @@ const GUARD_SND={hum:{vol:.3,rate:.4918,in:.15,out:.1}};
 /* ---------- bruitages : enregistrements CC0 de shared/sounds/ (LB.audio.play), sur le modèle du Chapitre I (04-sfx.js du C1) ----------
    SND_FX : nom d'un effet (play(k) ou MUSIC.fx(nom)) -> couches [fichier, volume, vitesse (nombre ou [min,max] tirée au hasard), décalage (s)].
    SFX_MASTER : réglage général des fichiers (−30 %, comme au C1).
-   SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 4 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse, comme les C1 et C3). */
+   SND_GAP : écart minimal (s) entre deux départs d'un même effet ; au plus 6 départs en 0,1 s (LB.audio.limiter, commun avec snd() du C1). Fichier absent ou pas encore décodé : rien ne joue (aucune synthèse, comme les C1 et C3). */
 /* 21 déc. (accord à l'image) : ko = le boss s'effondre (grondement sourd, plus la chute du Veilleur) ; reflet esquivé = verre qui tinte ; l'Ancien arme son ancre = chaîne qui cliquette (plus d'épée tirée) ;
    l'écho de la Voix arrive = souffle qui monte (plus de choc de métal). */
 /* SND_MAX : durée (s) au-delà de laquelle un cri s'éteint en fondu (constante fade) : il ne hurle pas plus longtemps que l'image */
@@ -34,6 +34,8 @@ const SND_FX={
   cryIn:[['voix-inspire',.45]],cryVoice:[['voix-rage',.7]],cryEcho:[['voix-rage',.3,1.05,.05]],rageVoice:[['voix-rage',.55,1.08]],rageElder:[['ancien-rage',.6]],rageBeacon:[['phare-rage',.6]],rageDeep:[['sansfond-rage',.6]],
   /* lot 3 : sorts de la P3 (planche) */
   lampOut:[['lampe-eteinte',.59]],embers:[['braises',.3]],ringTink:[['anneau-tinte',.4]],foamBurst:[['gerbe',.45]],goldReturn:[['renvoi-dore',.55]],bellLight:[['cloche-allume',.27]],waterTrail:[['trainee-eau',.35]],
+  /* les vagues (Voix, Ancien, Phare) : l'eau court, la grande lame gronde, elle se brise sur lui */
+  waveRun:[['trainee-eau',.5,.8]],waveBig:[['maree',.55,1.1,0,1.8]],waveHit:[['eclabousse',.5,.9]],waveOver:[['trainee-eau',.4,.7]],
   humDome:[['bourdon-c2',.5]],   /* bourdon du dôme : boucle lancée par humSet (volume : GUARD_SND.hum.vol) */
   foghorn:[['corne-brume',.35]],boats:[['bateaux',.4]],sandStep:[['pas-sable',.3]]
 };
@@ -46,7 +48,7 @@ function sndFx(k){
   if(!sndFire(k,SND_GAP[k.replace('fx:','')]||SND_GAP.def))return true;   // trop rapproché : rien
   let ok=false;
   for(const c of L){const r=Array.isArray(c[2])?c[2][0]+Math.random()*(c[2][1]-c[2][0]):c[2]||1;
-    const h=A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)});if(h){ok=true;const m=SND_MAX[c[0]];if(m)h.stop(t+(c[3]||0)+m,SND_MAX.fade)}}
+    const h=A.play(c[0],{vol:c[1]*SFX_MASTER,rate:r,when:t+(c[3]||0)});if(h){ok=true;const m=c[4]||SND_MAX[c[0]];if(m)h.stop(t+(c[3]||0)+m,SND_MAX.fade)}}
   return ok;
 }
 function play(k){sndFx(k)}
@@ -64,12 +66,17 @@ function humStep(){humSet($('menu').hidden&&(S.mode==='play'||S.mode==='cine')&&
 
 
 /* ---------- combat sound effects: wind-ups, releases and impacts ---------- */
-const SFX_START={cri:'cryIn',cwave:'swell',spit:'creature',gulf:'rumble',giant:'charge',wall:'rumble',wheel:'bellSoft',wave:'rumble',rafter:'fallWhine',plank:'crackRun',dchain:'fallWhine',kwave:'swell',sring:'bellSoft',slam:'draw',sweep:'draw',chain:'chainSlip',stomp:'rumble',rock:'fallWhine',shard:'glints',wail:'voice',back:'swell',beam:'beam',lbeam:'beam',bolt:'charge',spike:'iceCrack',ring:'bellSoft',moon:'chainSlip',trap:'swell',burst:'overload',reform:'clank',implode:'overload'};
+const SFX_START={cri:'cryIn',cwave:'swell',spit:'creature',gulf:'rumble',giant:'charge',wall:'rumble',wheel:'bellSoft',wave:'rumble',rafter:'fallWhine',plank:'crackRun',dchain:'fallWhine',kwave:'swell',sring:'bellSoft',slam:'draw',sweep:'draw',chain:'chainSlip',stomp:'rumble',rock:'fallWhine',shard:'glints',wail:'voice',back:'swell',beam:'beam',lbeam:'fx:charge',bolt:'charge',spike:'iceCrack',ring:'bellSoft',moon:'chainSlip',trap:'swell',burst:'overload',reform:'clank',implode:'overload'};
 const ORB_FX={slow:'orbSlow',normal:'orbNorm',fast:'orbFast'};   // crackling note of the charge at the face, by orb type (SP.orb)
 const SFX_MID={sbl:'bellHit',cri:'cryVoice',cwave:'echoArrive',spit:'throw',sring:'whoosh',orb:'throw',toll:'tollLast',ring:'whoosh',trap:'whooshDown',chunk:'clank',shard:'whoosh',sweep:'whoosh',slam:'whoosh'};
 const SFX_HIT={cri:'crackGlass',cwave:'plant',spit:'jellyHit',sring:'clank',slam:'slam',sweep:'plant',chain:'clank',bolt:'thunder',spike:'crackGlass',ring:'clank',hpBack:'clank',hpOut:'plant',plank:'chunk',dchain:'clank'};
 /* attaques tenues (hold, sans impact ti) : un son quand elles frappent (th.ta) */
-const SFX_HOLD={wave:'plant',wail:'whoosh',gulf:'whooshDown',giant:'beam',wall:'whoosh',wheel:'whoosh'};
+const SFX_HOLD={wave:'plant',gulf:'whooshDown',giant:'beam',wall:'whoosh',wheel:'whoosh'};
+/* le rayon de la Sans-Fond part de sa cloche peu avant de toucher : [avance sur le contact (s), effet] */
+const SFX_AVANT={lbeam:[.75,'beam'],reform:[.85,'beam']};
+/* vagues d'eau : [écart (s), repère, effet] au moment où l'eau se lève ou s'élance ; elle se brise au contact (waveHit) */
+const SFX_EAU={wail:[0,'tl','waveRun'],wave:[0,'tl','waveRun'],lame:[-1.6,'ti','waveBig'],kwave:[0,'ts','waveRun'],wall:[-.1,'ts','waveBig']};
+const EAU_SUR=.18;   // tenue, la vague coule ensuite par-dessus le dôme (waveOver), s après le contact
 /* cri de rage de chaque boss à l'annonce d'une rage et du dernier assaut (Voix, rage 1 : le Cri porte le sien, k:'cri') */
 const RAGE_CRY={1:'rageElder',2:'rageVoice',3:'rageBeacon'};
 function rageCry(n){if(S.phase===2&&n===1)return;MUSIC.fx(S.phase===3&&S.form===2?'rageDeep':RAGE_CRY[S.phase])}
@@ -81,6 +88,9 @@ function combatSfx(){
     if(mt!=null&&!th.a1&&gt>=mt){th.a1=1;const n=th.k==='cri'&&th.w?'cryEcho':th.k==='sbl'&&th.knell?'bellBig':SFX_MID[th.k];if(n)MUSIC.fx(n)}   // the Cry of a reflection: the same cry, farther
     if(!th.hold&&th.ti!=null&&!th.a2&&gt>=th.ti&&th.real!==false){th.a2=1;const n=SFX_HIT[th.k];if(n)MUSIC.fx(n)}
     if(th.hold&&th.ta!=null&&!th.a3&&gt>=th.ta&&th.real!==false){th.a3=1;const n=SFX_HOLD[th.k];if(n)MUSIC.fx(n)}
+    const av=SFX_AVANT[th.k];if(av&&!th.a4&&gt>=th.ta-av[0]){th.a4=1;MUSIC.fx(av[1])}
+    const e=th.real!==false&&(th.k!=='lame'||th.eau)&&SFX_EAU[th.k];if(e){if(!th.e0&&gt>=th[e[1]]+e[0]){th.e0=1;MUSIC.fx(e[2])}if(!th.e1&&gt>=(th.hold?th.ta:th.ti)){th.e1=1;MUSIC.fx('waveHit')}
+      if(th.hold&&!th.e2&&gt>=th.ta+EAU_SUR&&gt<th.tb&&th.res!=='hit'){th.e2=1;MUSIC.fx('waveOver')}}
   }
 }
 function counterFx(){MUSIC.fx(S.phase===3&&S.form===2&&S.cnt&&S.cnt.rage?'goldReturn':[null,'impactLight','throw','thunder'][S.phase])}   // planche P3 : le Gouffre et la roue (contres de rage de la Sans-Fond) renvoient l'or dans la gueule
