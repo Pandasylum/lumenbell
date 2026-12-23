@@ -23,4 +23,9 @@ def ordre(s):
     i=s.index("    if(!sil){const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186)");j=s.index('\n',i)
     s=s[:i]+"    if(!p.nAv)band();if(!p.bDer||!p.fDer)boule_();"+s[j:]
     k="if(!dev)proche();";assert s.count(k)==1
-    return s.replace(k,"if(p.nAv)band();"+k,1)
+    s=s.replace(k,"if(p.nAv)band();"+k,1)
+    # hamAv : le marteau passe devant lui, tête comprise, avec les poings qui le tiennent
+    k="if(p.ham&&!p.hamDer&&!sil){masse_();if(p.hg>.5)seg(c,SP.poi_[1],fa.W[0],fa.W[1],fa.an);if(p.ng>.5&&na)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an)}";assert s.count(k)==1
+    s=s.replace(k,"const tenu=()=>"+k[k.index('{'):]+";if(p.ham&&!p.hamDer&&!p.hamAv&&!sil)tenu();")
+    k="c.restore();if(dev){proche();plP()}";assert s.count(k)==1
+    return s.replace(k,k+"if(p.ham&&p.hamAv&&!sil)tenu();",1)
