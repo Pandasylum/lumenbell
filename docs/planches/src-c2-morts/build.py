@@ -207,13 +207,15 @@ if Q in('phare-gestes','phare-rages'):
   rep("if(dn<1){D.gl(ctx,px,py,70,","if(dn<1)G_PH.leurre(ctx,th,px,py,up,dn);if(dn<1){D.gl(ctx,px,py,70,")
   rep("else if(th.k==='beam'&&th.low){if(gt<","else if(th.k==='beam'&&th.low){G_PH.ras(ctx,th);if(gt<")
   rep("th.done?th.okT:null,nomPierre(th.ri));\n","th.done?th.okT:null,nomPierre(th.ri));G_PH.devant(ctx,th);\n")
-if Q in('fond-gestes','fond-rages','fond-contres'):
+if Q in('fond-gestes','fond-rages','fond-contres','fond-tenirs'):   # fond-tenirs se bâtit sur le jeu actuel (Phare et passage codés), sans C2_SITE
   TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:26.5,phase:3,form:2,series:[{at:.6,suite:'ring,moon,anch',seed:77},{at:9,suite:'trap,burst',seed:77},{at:16.5,suite:'lbeam,reform,disp',seed:77}]},gestes:%s}"%("[[.9,1.4,'Anneaux : elle se tend'],[1.4,2.5,'Une poussée par anneau'],[1.79,1.91,'',1],[2.13,2.25,'',1],[2.47,2.59,'',1],[2.93,3.83,'Ancre : elle se vrille en arrière'],[4.15,4.8,'Tout son corps part avec'],[4.56,4.74,'',1],[5.1,6,'Elle se redresse'],[6,6.6,'Elle s’abat'],[6.22,6.34,'',1],[9.3,10.1,'Cloches : elle les amène'],[10.2,10.6,'Elle recule les cloches'],[10.6,11.3,'Elle pousse à chaque coup'],[10.54,10.66,'',1],[11.86,13,'Éclat : elle se ramasse et tremble'],[13.06,13.9,'Elle s’ouvre d’un coup'],[13.0,13.12,'',1],[16.8,17.5,'Faisceaux : elle prend son élan'],[17.55,18.8,'Elle suit le balayage'],[18.28,18.46,'',1],[19.95,21.2,'Second faisceau'],[20.68,20.86,'',1],[21.9,22.9,'Elle referme la tour sur elle'],[23.15,24.6,'Le faisceau la repousse'],[24.04,24.22,'',1],[24.75,25.4,'Elle rejette tout'],[25.09,25.21,'',1]]")
   GF=lis('gestes-fond.js')
   if Q=='fond-contres':   # les gestes validables à part restent la base : le contre s'ajoute à la même posture
     GF=GF.replace('const MG=(','const GF=(',1).replace('const G_SF=MG;','const G_SF=GF;').replace('on=()=>X.on&&','on=()=>MG.on&&').replace('P.rot=l(P.rot,.13);return P','P.rot=l(P.rot,.13);MG.corps(P,t);return P').replace('k=cu>=0&&cu<1.3?','k=!MG.ici()&&cu>=0&&cu<1.3?')
     assert GF.count('MG.')==3,GF.count('MG.')
     GF=lis('contres-kit.js')+GF+lis('contres-fond.js')
+  if Q=='fond-tenirs':
+    GF=GF.replace('const MG=(','const G_SF=(',1).replace('const G_SF=MG;','').replace('on=()=>X.on&&','on=()=>')+lis('tenirs-fond.js')
   rep("function cineBoss(){",lis('combat.js')+GF+"function cineBoss(){")
   rep("}}s.med=m=>meds.forEach(f=>f(m));","}}meds.push(m=>G_SF.med(m));s.med=m=>meds.forEach(f=>f(m));")
   # rages : le Gouffre, la ronde de cloches, le Glas
@@ -227,9 +229,11 @@ if Q in('fond-gestes','fond-rages','fond-contres'):
   rep("eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true);","G_SF.ronde(c,false);eclatee(c,pose,med,t,s.tent!=null?s.tent:.75,true);")
   rep("fxs.push(c=>{for(const th of KN){if(gt<th.t0||","fxs.push(c=>G_SF.tient(c,BX,BY,rock,fall));fxs.push(c=>{for(const th of KN){if(gt<th.t0||")
   # posture : penche, étire, ouvre la jupe ; tout passe par la déformation commune (manteau, jupe, yeux, racines des bras)
-  rep("*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}","*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];return[X*q.r,Y*q.r]}")
+  if Q=='fond-tenirs':rep("*b,Y=y*h*lp(1,1.34,q.pli);if(q.def)","*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];if(q.def)")
+  else:rep("*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}","*b,Y=y*h*lp(1,1.34,q.pli);const g=q.r>=44?NV.G2:null;if(g)return[(X*(1-.55*g.et)*(1+Math.max(0,y+.35)*g.ev*1.15)-g.pen*(y-.14)*(1-.12*y))*q.r,(.14+(Y-.14)*(1+g.et)-Math.max(0,y)*g.ev*.35)*q.r];return[X*q.r,Y*q.r]}")
   rep("a=PI/2-sg*(.15+.75*Math.abs(u)),en=","a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=")
-  rep("...(q.pli?[-1.62*r,","...(q.pli||NV.G2&&grand?[-1.85*r,-1.95*r,3.7*r,2.6*r]:q.pli?[-1.62*r,")
+  if Q=='fond-tenirs':rep("...(q.def?[-2.5*r","...(q.def||NV.G2&&grand?[-2.5*r")
+  else:rep("...(q.pli?[-1.62*r,","...(q.pli||NV.G2&&grand?[-1.85*r,-1.95*r,3.7*r,2.6*r]:q.pli?[-1.62*r,")
   rep("c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);","c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);if(NV.G2&&grand){const g=NV.G2;c.transform(1-.4*g.et,0,-g.pen,1+g.et,g.pen*.10*r,0)}")
   rep("g[1]-u[1]*120],g];ST.lunePts=P;","g[1]-u[1]*120],g];{const k=G_SF.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;")
   rep("const sg=(Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1,","const sg=p.cote??((Math.abs(p[1][0]-M.x)>4?Math.sign(p[1][0]-M.x):Math.sign(dx))||1),")
@@ -318,8 +322,26 @@ if Q=='fond-contres':
   rep("orb:g=>D.orbAbs(n,phase(g))}));","orb:g=>D.orbAbs(n,phase(g))}))}")
   rep("if(WH&&gt>=WH.t0&&gt<WH.tb+.5){","if(WH&&gt>=WH.t0&&gt<WH.tb+.5&&!(MG.on&&MG.tient('wheel'))){")
   rep("body(D.tour);if(D.ok())D.fx()","body(D.tour);if(D.ok()){D.fx();if(MG.on)MG.contre(1)}")
+if Q=='fond-tenirs':
+  TITRE='Les tenirs de la Sans-Fond'
+  # à tenir : de l'instant où il faut tenir à la fin (or) ; le reste, ce qu'on voit
+  AV_="[[3.47,4.22,'Tempête : les cloches arrivent'],[4.22,4.77,'Elles attendent 0,55 s'],[4.77,5.27,'Tenir 0,5 s',1],[5.97,6.72,'Cloche-piège : elles arrivent'],[6.72,7.27,'Elles attendent 0,55 s'],[7.27,7.92,'Tenir 0,66 s',1],[11.47,12.77,'Facile, tempête'],[12.77,13.27,'Tenir 0,5 s',1],[15.32,17.12,'Facile, éclat'],[17.12,17.72,'Tenir 0,6 s',1],[19.32,21.42,'Facile, Gouffre'],[21.42,22.62,'Tenir 1,2 s',1],[28.63,30.13,'Facile, faisceau géant du Phare'],[30.13,31.13,'Tenir 1 s',1]]"
+  AP_="[[3.47,4.42,'Tempête : les cloches se referment'],[4.42,4.77,'Arrêt 0,35 s'],[4.77,5.27,'Tenir 0,5 s',1],[5.97,6.92,'Cloche-piège : elles se referment'],[6.92,7.27,'Arrêt 0,35 s'],[7.27,7.92,'Tenir 0,66 s',1],[11.47,12.77,'Facile, tempête'],[12.77,13.12,'Tenir 0,35 s',1],[15.32,17.12,'Facile, éclat'],[17.12,17.52,'Tenir 0,4 s',1],[19.32,21.42,'Facile, Gouffre'],[21.42,22.22,'Tenir 0,8 s',1],[28.63,30.13,'Facile, faisceau géant du Phare'],[30.13,30.83,'Tenir 0,7 s',1]]"
+  PLA="{o:MG,phase:3,combat:{len:32,phase:3,form:2,series:[{at:.3,suite:'sring,trap',stage:1,seed:77},{at:9.3,suite:'sring,trap',stage:1,dk:'easy',seed:77},{at:15,suite:'burst',dk:'easy',seed:77},{at:19,sp:'rain',rage:1,dk:'easy',seed:77},{at:28.4,sp:'final',fin:1,form:1,dk:'easy',seed:77,apres:T=>{const g=T.find(h=>h.k==='giant'),d=g.t0-gt-.2;S.threats=S.threats.filter(h=>h.k!=='beam');g.t0-=d;g.ta-=d;g.tb-=d}}]},gestes:%s,apres:%s}"%(AV_,AP_)
+  # la difficulté et la forme changent d'une série à l'autre ; en Facile, Après raccourcit les tenirs
+  rep("const lance=o=>{hs=o.seed||77;","const lance=o=>{const dk=o.dk||'normal';if(S.dk!==dk){S.dk=dk;S.d=LB.diff.use(DIFFS[dk])}if((o.form||2)!==S.form){S.form=o.form||2;resetPhaseState()}G_TN.regle(dk);hs=o.seed||77;")
+  # cloche-piège : l'élan puis la plongée, l'arrivée tombe sur le coup
+  rep("const v=eio(S01(t,t0,.75))*(1-eio(S01(t,tOut,.75)));","const v0=eio(S01(t,t0,.75))*(1-eio(S01(t,tOut,.75)));")
+  rep("PIEGE().forEach(([n,px,py,sz],i)=>{const o=p[n];if(!o)return;NV.allume(n,v);const h=hs[i%hs.length],u=t-(h-.4),","PIEGE().forEach(([n,px,py,sz],i)=>{const o=p[n];if(!o)return;const h=hs[i%hs.length],W=G_TN.on?G_TN.vol(t,t0,hs[0],tOut):[v0,0],v=W[0],E_=W[1];if(G_TN.on){px+=G_TN.VOL.ecart[i][0]*E_;py+=G_TN.VOL.ecart[i][1]*E_}NV.allume(n,v);const u=t-(G_TN.on?h:h-.4),")
+  rep("T.push({x:o.x,y:o.y,h,v,m:bouche(o),","T.push({x:o.x,y:o.y,h,v,e:E_,m:bouche(o),")
+  rep("const v=T[0].v;c.save();c.globalAlpha=v;c.strokeStyle='rgba(190,252,240,.9)'","const v=T[0].v;if(G_TN.on)G_TN.ombres(c,{HXM,G},T,t);else{c.save();c.globalAlpha=v;c.strokeStyle='rgba(190,252,240,.9)'")
+  rep("c.ellipse(HXM(),G+4,126,12,0,0,TAU);c.stroke();c.restore();","c.ellipse(HXM(),G+4,126,12,0,0,TAU);c.stroke();c.restore()}")
+  rep("const u=(t-q.h)/.3;if(u>0&&u<1)for(let j=0;j<3;j++){","const u=(t-q.h)/.3;if(G_TN.on){const w=(t-q.h)/.42;if(w>0&&w<1)G_TN.coup(c,{IMP},q,w)}else if(u>0&&u<1)for(let j=0;j<3;j++){")
+  rep("if(u>0&&u<1)D.ring(c,D.HXM(),D.G-80,60+150*u","if(!G_TN.on&&u>0&&u<1)D.ring(c,D.HXM(),D.G-80,60+150*u")
+  # Gouffre : l'eau ne tire vers lui qu'à l'approche du tenir
+  rep("asp=S01(t,1.4,.6)*","asp=(G_TN.on?S01(t,1.5,.5):S01(t,1.4,.6))*")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
-if Q.endswith(('gestes','rages','contres','ronde')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
+if Q.endswith(('gestes','rages','contres','ronde','tenirs')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html','ancien-contres':'c2-ancien-contres.html','voix-contres':'c2-voix-contres.html','phare-contres':'c2-phare-contres.html','fond-contres':'c2-sans-fond-contres.html','voix-ronde':'c2-voix-rondes.html','phare-rages':'c2-phare-rages.html','fond-rages':'c2-sans-fond-rages.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html','ancien-contres':'c2-ancien-contres.html','voix-contres':'c2-voix-contres.html','phare-contres':'c2-phare-contres.html','fond-contres':'c2-sans-fond-contres.html','voix-ronde':'c2-voix-rondes.html','phare-rages':'c2-phare-rages.html','fond-rages':'c2-sans-fond-rages.html','fond-tenirs':'c2-tenirs.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
