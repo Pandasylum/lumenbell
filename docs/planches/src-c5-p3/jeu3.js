@@ -1,15 +1,15 @@
 /* ================= Le jeu de la phase III : deux gardiens, puis un seul =================
    Partie 1 : K clés du géant, A clés du vieil homme, chacun sur sa piste ; l'ouverture découvre celui qui couvre l'autre (ouv.par : 'geant' ou 'vieux').
    Partie 2 (p.ca) : Cendre-Argent, même géant articulé, lame de Lumen ; S clés de la silhouette qui quitte son dos pour frapper. */
-const GX3=722,AX3=505;
+const ETEINT={},GX3=722,AX3=505;
 /* ---- la silhouette du vieil homme : le même corps articulé, passé en un seul métal de lumière, les jambes fondues dans la cendre ---- */
 const SIL=(()=>{const W=560,H=430,K=1.6,ox=290,oy=392;let A=null,B=null;const cv=()=>{const e=document.createElement('canvas');e.width=W*K;e.height=H*K;return e};
   /* P pose AV ; s échelle ; a présence 0 à 1 ; bas part des jambes gardée ; ancre d'où vient la lumière */
-  function draw(c,P,t,o){o=o||{};const a=o.a==null?1:o.a;if(a<=.01)return;if(!A){A=cv();B=cv()}const s=o.s||1.5,x=A.getContext('2d'),y=B.getContext('2d'),P0=Object.assign({},P,{x:0,y:0,bl:0});if(P.pieds)P0.pieds=P.pieds.map(q=>({...q,x:q.x-P.x}));
+  function draw(c,P,t,o){o=o||{};const a=o.a==null?1:o.a;if(a<=.01)return;if(!A){A=cv();B=cv()}const s=o.s||1.5,x=A.getContext('2d'),y=B.getContext('2d'),P0=Object.assign({},P,{x:0,y:0,bl:0,lant:P.lant==null?1:P.lant});if(P.pieds)P0.pieds=P.pieds.map(q=>({...q,x:q.x-P.x}));
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,A.width,A.height);x.setTransform(K,0,0,K,ox*K,oy*K);AV.draw(x,P0,t,{sansOmbre:1,v:o.v||0,bal:o.bal||0});
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';{const g=x.createLinearGradient(0,(oy-(o.bas==null?92:o.bas))*K,0,(oy-6)*K);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,A.width,A.height)}
-    y.setTransform(1,0,0,1,0,0);y.globalAlpha=1;y.globalCompositeOperation='source-over';y.clearRect(0,0,B.width,B.height);y.drawImage(A,0,0);y.globalCompositeOperation='saturation';y.fillStyle='#808080';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='color-dodge';y.fillStyle='#8a9096';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='screen';y.fillStyle='#5f6872';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='destination-in';y.drawImage(A,0,0);
-    c.save();c.translate(P.x,P.y-(o.haut||0));c.scale(s,s);c.globalAlpha*=a;const put=(dx,al)=>{c.globalAlpha=a*al;c.drawImage(B,-ox+dx,-oy,W,H)};if(o.trainee)for(let i=3;i;i--)put(o.trainee*i*.5,.1);put(0,.95);c.restore();return AV.geo(P)}
+    y.setTransform(1,0,0,1,0,0);y.globalAlpha=1;y.globalCompositeOperation='source-over';y.clearRect(0,0,B.width,B.height);y.drawImage(A,0,0);y.globalCompositeOperation='saturation';y.fillStyle='#808080';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='color-dodge';y.fillStyle='#7d838a';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='screen';y.fillStyle='#464e58';y.fillRect(0,0,B.width,B.height);y.globalCompositeOperation='destination-in';y.drawImage(A,0,0);
+    c.save();c.translate(P.x,P.y-(o.haut||0));c.scale((o.mir||1)*s,s);c.globalAlpha*=a;const put=(dx,al)=>{c.globalAlpha=a*al;c.drawImage(B,-ox+dx,-oy,W,H)};if(o.trainee)for(let i=3;i;i--)put(o.trainee*i*.5,.1);put(0,.95);c.restore();return AV.geo(P)}
   /* un point du corps de la silhouette dans le monde */
   const pt=(P,q,s,h)=>[P.x+(q[0]-P.x)*s,P.y-(h||0)+(q[1]-P.y)*s];
   return{draw,pt}})();
@@ -17,6 +17,12 @@ const SIL=(()=>{const W=560,H=430,K=1.6,ox=290,oy=392;let A=null,B=null;const cv
 function lien(c,t,a,b,k,seed){if(k<=.01)return;const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(8,Math.round(d/16)),h=26+d*.12,at=(u,w)=>{const q=Math.sin(PI*u);return[lp(a[0],b[0],u)+Math.sin(u*7+t*2.4+w)*5*q,lp(a[1],b[1],u)+q*h*(.5+.5*Math.sin(w))+Math.sin(u*9-t*3.1+w*2)*6*q]};
   const G=[],N=[];for(let i=0;i<70;i++){const u=(H2(i,seed)+t*(.35+.3*H2(i,seed+1)))%1,p=at(u,H2(i,seed+2)*6);G.push([p[0],p[1]+(H2(i,seed+3)-.5)*(18+20*Math.sin(PI*u)),(1.2+2.6*H2(i,seed+4))*Math.sin(PI*u),i+t*5])}
   c.save();c.globalAlpha*=k;for(let j=0;j<5;j++){const L=[];for(let i=0;i<=n;i++)L.push(at(i/n,j*1.3+.4));K5.ligne(c,L,T('argent',j%2?.62:.8,.16),16-j*2.2);K5.ligne(c,L,T('argent',.97,.55),2.6-.35*j)}CD.grains(c,G,.86,.9);c.restore()}
+/* la silhouette passée devant : la cendre du sol monte avec elle, un filet la tient au cœur du géant (libre 1 : elle s'en est détachée) */
+function devantSil(c,p,t,amb,X){const Z=X.S,b=SIL.pt(Z,X.sil?[Z.x+10,Z.y-62]:[0,0],Z.s,Z.haut),lb=Z.libre||0,sol=HY+7;
+  c.save();c.globalAlpha*=Z.a;c.save();c.translate(Z.x+6,sol);c.scale(1,.15);{const g=c.createRadialGradient(0,0,8,0,0,170);g.addColorStop(0,'rgba(236,240,244,.6)');g.addColorStop(1,'rgba(214,221,228,0)');c.fillStyle=g;c.fillRect(-170,-170,340,340)}c.restore();
+  if(lb<1)lien(c,amb,X.G.coeur,b,(1-lb)*Z.a,3);c.restore();
+  const v=(Z.x-p.fs(t-.05).x)/.05;SIL.draw(c,Z,amb,Object.assign({},Z,{v:v*.6,trainee:Math.max(-46,Math.min(46,-v*.05))}));
+  /* sa moitié basse est de la cendre qui tourne : grains clairs et mats, jamais un bord net */const G=[],L=[];for(let i=0;i<64;i++){const a=i*2.399+amb*(1.1+.6*H2(i,3)),u=(H2(i,5)+amb*(.16+.2*H2(i,6)))%1,R=(26+58*H2(i,7))*(1-.45*u)*Z.s*.72,q=[Z.x+8+Math.cos(a)*R,sol-u*96*Z.s+Math.sin(a)*R*.16,(1.4+3*H2(i,8))*Math.sin(PI*Math.min(1,u*1.3+.1)),i+amb*4];(i%3?L:G).push(q)}c.save();c.globalAlpha*=Z.a;CD.grains(c,G,.56,.85);CD.grains(c,L,1,.9);c.restore()}
 /* ---- ouvertures de la partie 1 ---- */
 /* le vieil homme se jette devant le géant : mêmes gestes qu'en phase I, décalés de dx */
 const clesVieux=(o,dx,fin,x1)=>clesOuv(o,fin).map(([t,k,e])=>[t,k.x!=null?{...k,x:k.x===GX&&x1!=null?x1:k.x+(k.x===GX?0:dx||0)}:k,e]);
@@ -29,7 +35,7 @@ const clesPro=(O,x0,xc,fin)=>{const D=xc-COU.x,C=o=>E5(COU,{x:xc},o),pl=plP(x0),
 const BL3=p=>p.bl==null?2:0;
 function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   if(!p.f&&p.K){p.f=GT.marche(pisteG(p.K,p.base||GT.REPOS),p.len,{pas:p.pas});const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.3*q.k*q.k]);p.secP=z}
-  if(!p.fa&&p.A)p.fa=marcheur(piste(p.A,base0()),p.len);if(!p.fs&&p.S)p.fs=piste(p.S,Object.assign(base0(),{a:0,s:1.5,haut:0,bas:92}));
+  if(!p.fa&&p.A)p.fa=marcheur(piste(p.A,base0()),p.len);if(!p.fs&&p.S){const f=piste(p.S,Object.assign(base0(),{a:0,s:1.5,haut:0,bas:92,r:0,av:1,tr:0}));/* r 1 : elle suit le géant, dans son dos ; av 0 : derrière lui */p.fs=s=>{const Z=f(s);return Z.r?Object.assign({},Z,{x:Z.x+Z.r*p.f(s).x}):Z}}
   const P=p.f(t),B=barreDe(p,t),geoG=s=>GT.geo(p.f(s),amb,barreDe(p,s)),V=p.fa&&p.fa(t),Vv=p.fa&&p.fa(t-.04),X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:geoG,bout:s=>geoG(s).bout,base:s=>geoG(s).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
   if(V){X.V=V;X.A=AV.geo(V);X.At=s=>AV.geo(p.fa(s));X.crosse=s=>X.At(s).crosse}
   if(p.fs){X.S=p.fs(t);const q=(s,n)=>{const Z=p.fs(s);return SIL.pt(Z,AV.geo(Z)[n],Z.s,Z.haut)};X.sil=q;X.crosseS=s=>q(s,'crosse')}
@@ -38,12 +44,14 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const vieil=()=>{const v=(V.x-Vv.x)/.04,vent=(V.vent||0)+cl(-v/420)*70-cl(v/420)*26,g=X.A,h=AV.geo(Vv);AV.draw(c,Object.assign({},V,{vent,bl:p.bla==null?2:p.bla}),amb,{v,bal:cl(Math.abs(g.lant[0]-h.lant[0])/.04/700)*Math.sign(g.lant[0]-h.lant[0])*.7})};
   const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:p.barreFond};
-  if(ca)Object.assign(o3,habit(p,t,amb,X,pls));
+  if(ca)Object.assign(o3,habit(p,t,amb,X,pls));if(p.sansLame&&t>p.sansLame)o3.sansBarre=1;
   const cache=p.sansA===1||typeof p.sansA==='function'&&p.sansA(t);if(p.milieu)o3.milieu=()=>p.milieu(c,t,X);else if(V&&!cache&&der)o3.milieu=()=>vieil();
-  if(!p.sansG)GT.draw(c,P,amb,o3);if(ca&&!p.sansG)parure(c,p,t,amb,X,pls);
+  if(X.S&&X.S.av<.5&&X.S.a>.01){CA.lueur(c,X.S.x,X.S.y-X.S.haut-110,190,.34*X.S.a*(X.S.lant==null?1:X.S.lant));SIL.draw(c,X.S,amb,X.S)}
+  if(!p.sansG){const e=p.eteint?p.eteint(t):0;if(e<=0)GT.draw(c,P,amb,o3);else{/* la lumière le quitte : le même corps, plaques et brèches ramenées au gris de la cendre froide */const m=c.getTransform(),k=ETEINT.canvas||(ETEINT.canvas=document.createElement('canvas'));k.width=c.canvas.width;k.height=c.canvas.height;const y=k.getContext('2d');y.setTransform(m);GT.draw(y,P,amb,o3);y.setTransform(1,0,0,1,0,0);y.globalCompositeOperation='source-atop';y.fillStyle='rgba(34,32,36,'+.78*e+')';y.fillRect(0,0,k.width,k.height);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(k,0,0);c.restore()}}if(ca&&!p.sansG)parure(c,p,t,amb,X,pls);
   if(!p.sansG)for(const q of p.f.pas){const d=t-q.t;if(d>0&&d<1)CD.bouffee(c,q.x-10,HY+9,d,(q.k>1?120:62),(q.k>1?44:20),(q.t*10|0)%90,{dur:q.k>1?1:.7,n:q.k>1?20:8})}
   if(V&&!cache&&!der)vieil();
+  if(X.S&&X.S.av>=.5&&X.S.a>.01)devantSil(c,p,t,amb,X);
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet){const z=b.p||GARDE;CD.choc(c,z[0],z[1],t-b.t,b.f||1.2,b.t|0)}
-  if(p.dev)p.dev(c,t,X);if(o){if(o.par==='vieux')dessOuv(c,t,o,Object.assign({},X,{G:X.A,Gt:X.At}));else if(ca)dessCoeur(c,t,o,X);else dessOuvG(c,t,o,X)}
+  if(p.dev)p.dev(c,t,X);if(o){if(o.par==='vieux')dessOuv(c,t,o,Object.assign({},X,{G:X.A,Gt:X.At}));else if(p.ca&&p.ca!==0&&ca)dessCoeur(c,t,o,X);else dessOuvG(c,t,o,X)}
   S3.avant(c,amb,mode);if(p.fin)p.fin(c,t,X);c.restore()}

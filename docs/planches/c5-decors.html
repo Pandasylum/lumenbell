@@ -1953,7 +1953,7 @@ function draw(c,x,y,t){const p=.5+.5*Math.sin(t*2.1),sc=.97;
   c.save();c.translate(x,y);c.scale(sc,sc);lueur(c,-14,-220,120,.5+.2*p);
   /* la lame éclaire le sol et le bas des jambes */c.save();c.scale(1,.16);{const g=c.createRadialGradient(-110,20,10,-110,20,230);g.addColorStop(0,'rgba(222,228,233,'+(.34+.12*p)+')');g.addColorStop(1,'rgba(201,206,211,0)');c.fillStyle=g;c.fillRect(-350,-220,480,480)}c.restore();ronde(c,t,true);
   /* Lumen qui monte du sol */const r=rn(29);for(let i=0;i<26;i++){const a=(r()-.45)*300,h=r()*220,u=(t*(.2+r()*.2)+r())%1,z=1.2+r()*2.4;c.globalAlpha=Math.sin(Math.PI*u);const X=a+Math.sin(t*1.2+i)*7,Y=-h-u*120;poly(c,[[X-z,Y],[X,Y-z*2.2],[X+z,Y],[X,Y+z*2.2]],T('argent',.75+.25*r()))}c.restore()}
-return{init,draw}})();
+return{init,draw,lame,ronde,lueur,fer:()=>FER}})();
 
 /* Décors du C5 : boîte à outils commune. Une source froide par lieu (jour gris ou lanterne d'argent), une source chaude (la lanterne du Veilleur).
    Un point de fuite par scène ; toute masse a son dessus, sa face et son flanc ; la cendre est mate, seul le Lumen brille.
@@ -2248,7 +2248,7 @@ function arriere(c,t,perso,k){D.poser(c,F);
   lanterneHaute(c,t,k);
   /* cône d'argent, haché par les montants qui tournent */const p=k?.5+.5*Math.sin(t*2.1):0,al=(k?.42:.36)+.1*p;D.rai(c,[[330,38],[610,38],[840,500],[90,500]],al,t,8,3);if(k){D.brume(c,690,250,330,270,.3+.22*p,'232,237,240')}else D.brume(c,470,60,260,70,.3,'236,240,242');for(let i=0;i<4;i++){const u=((t*.045+i/4)%1),x=lp(330,610,u),X=lp(40,920,u),s=Math.sin(Math.PI*u);{const g=c.createLinearGradient(0,52,0,500);g.addColorStop(0,'rgba(10,10,16,0)');g.addColorStop(.2,`rgba(10,10,16,${.14*s})`);g.addColorStop(.7,`rgba(10,10,16,${.09*s})`);g.addColorStop(1,'rgba(10,10,16,0)');c.fillStyle=g}c.beginPath();c.moveTo(x-5,52);c.lineTo(x+5,52);c.lineTo(X+34,500);c.lineTo(X-34,500);c.fill()}
   /* jour des fenêtres sur le sol */D.rai(c,[[510,336],[900,336],[860,520],[380,520]],.13,t,3,8);
-  D.poser(c,LIT);if(perso)CH(c,t);if(k&&perso){AG.couche(c,436,350,.92);c.fillStyle='rgba(8,9,14,.4)';c.beginPath();c.ellipse(326,445,19,4,0,0,TAU);c.fill();K5.lanterne(c,320,430,.9,0,{a:0})}
+  D.poser(c,LIT);if(perso)CH(c,t);if(perso&&(k||perso===2)){AG.couche(c,436,350,.92);c.fillStyle='rgba(8,9,14,.4)';c.beginPath();c.ellipse(326,445,19,4,0,0,TAU);c.fill();K5.lanterne(c,320,430,.9,0,{a:0})}
   D.cendres(c,t,{n:60,z:1.8,vy:k?-30:13,vx:k?8:3,v:.98,a:.8,seed:6,b:[140,60,740,400]});
   D.coulee(c,300,140,250,t,1,1.1);D.coulee(c,790,140,240,t,3.3,1.2);D.coulee(c,972,140,250,t,5,.9);D.bancs(c,t*(k?3:1),430,.09,31,5)}
 function devant(c,t,k){if(k){/* la cendre du sol se lève en couronne autour de Cendre-Argent */const r=rn(44);for(let i=0;i<46;i++){const a=t*(.5+r()*.25)+r()*TAU,R=190+r()*120,z=Math.sin(a),x=650+Math.cos(a)*R,y=470+z*26-r()*46-10*Math.sin(t*1.6+i);if(z<-.1)continue;c.fillStyle=T('cendre',.6+.4*r(),.75);const s=1.6+r()*3.4;poly(c,[[x-s,y],[x,y-s*.7],[x+s,y+.4],[x+s*.2,y+s*.6]],c.fillStyle)}}
