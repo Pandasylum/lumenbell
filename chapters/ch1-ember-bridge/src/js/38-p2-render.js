@@ -198,7 +198,7 @@ function fdFx2(c,t,tt,g,F0,K,LF){
   const q=t-Q_-.45;if(q>0){const x=F[0]-195;LB.fx.eclabousse(c,x,LV,q/.7,80,150,4);
     ec(c,x,LV,q,22,['#ffe08a','#ff9a35'],360,195,LV+10,700)}
 }
-/* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon, ep : épaisseur relative) */
+/* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon) */
 const fdCroissant=(...a)=>FXN.croissant(...a);
 function fdRipFx(){
   const c0=Q.cn,g=QR.geo;if(!c0||!QR.rg||!g||!QR.front)return;
@@ -429,7 +429,7 @@ function drawHero2(){
   const opt={k:sk,dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
-  if(c)Object.assign(opt,{hand:WH,sa:h.sa,L:80});
+  if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;LB.drawWatcher(ctx,h.x+DG.side.gx,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   const ent=Q.mode==='intro';if(ent)RET.entree(h,opt,Q.t);   /* il se reçoit pieds en avant et amortit */
@@ -510,7 +510,7 @@ function drawCnFx(){
     /* contre des ailes : une lame de lumière en croissant part de la lanterne, fend les flammes et vient frapper la tête */
     const u=Math.min(1,(c.t-.1)/.45),e=fdE(u),dx=to[0]-tip[0],dy=to[1]-tip[1],an=Math.atan2(dy,dx),al=c.t<.55?1:Math.max(0,1-(c.t-.55)/.25);
     ctx.save();
-    for(let i=4;i>=0;i--){const v=Math.max(0,e-i*.07),x=tip[0]+dx*v,y=tip[1]+dy*v,R=24+70*v;ctx.globalAlpha=al*(i?.18:1);fdCroissant(ctx,x,y,an,R,'rgba(255,214,110,.6)',.5);if(!i){fdCroissant(ctx,x,y,an,R*.86,'#ffe9a0',.42);fdCroissant(ctx,x,y,an,R*.6,'#fffbea',.3)}}
+    ctx.globalAlpha=al;fdCroissant(ctx,tip[0]+dx*e,tip[1]+dy*e,an,24+70*e);
     ctx.restore();
     if(c.t>.5){COLFX.etoile(ctx,to[0],to[1],80*Math.max(0,1-(c.t-.5)*3.3),10,.2,'#ffd66a',.4);if(!reduce)COLFX.eclats(ctx,to[0],to[1],c.t-.52,16,['#ffe58a','#fffbea','#ff9a35'],260,88,null,420)}
   }
@@ -536,7 +536,7 @@ function renderQ(){
   FDN.dessus();
   drawHits2();
   drawHero2();
-  drawCnFx();
+  drawCnFx();SRT.contres();
   fdRipFx();
   drawHints2();
   drawFx2();drawPfx();

@@ -462,3 +462,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3, phase III : on tape ce qui claque, on tient ce qui nous entoure ; feuilles, fumée et lucioles tournent vraiment autour du Veilleur, et la boule repart dans la tête du boss.
 - C3 : un tenir se tient pour de bon, du moment où l'effet nous entoure jusqu'au choc ; à chaque contre, le corps du boss encaisse.
 - C3, rages : la ronce descend de la voûte au lieu de traverser l'Égaré, la souche et le Cerf rugissent de tout leur corps, et le dernier assaut du Cerf finit sur sa charge, tenue jusqu'au choc.
+
+- C1 : le marteau du Colosse arrache une flamme à l'air, ses tornades sont de vraies langues de feu.
+- C1 : le contre de la rage court sous les dalles et crève le pont jusque sous le Colosse.
