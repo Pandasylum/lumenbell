@@ -79,16 +79,16 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
   /* mantelet */repB(()=>{piece(c,'M-25 -65Q-14 -56 0 -56Q16 -58 27 -68L33 -56Q16 -43 -2 -43Q-20 -45 -29 -54Z',.84,{r:o.cr||'ivoire',w:2.600,n:5});galon(c,[[-29,-54],[-16,-46],[-2,-43.500],[16,-46],[32,-56]],1.600,.55,'or7');for(const [X,Y,v] of [[-17,-54,.74],[17,-55,.62]]){c.fillStyle=T('or7',.06);c.beginPath();c.arc(X+.6,Y+.8,6,0,TAU);c.fill();c.fillStyle=T('or7',v);c.beginPath();c.arc(X,Y,4.800,0,TAU);c.fill();c.fillStyle=T('nuit',.4);c.beginPath();c.arc(X-.3,Y-.3,2.300,0,TAU);c.fill();c.fillStyle='#fff';c.fillRect(X-1.400,Y-1.600,1.100,1.100)}});
   /* lanterne : le blanc d'origine */
   if(!o.sansL)lanterne(c,Hl[0]-9,Hl[1]+5,1.180,.25+.75*lt,'VII',{t,a:Math.sin(t*1.200)*.06+(o.bal||0),r:92});
-  poing(c,Hl[0]-Math.cos(al2)*3,Hl[1]-Math.sin(al2)*3,al2,-1,{v:.64,k:.68,m:'peau7'});canon(c,El,m2(El,Hl,.93),.36,1);
+  /* mn : mains des portraits (mains.js) */if(o.mn){const q=[Hl[0]-8,Hl[1]-1,.06,.8,1];MN.cote(c,...q,{v:.64});canon(c,El,MN.poignet('cote',...q),.36,1)}else{poing(c,Hl[0]-Math.cos(al2)*3,Hl[1]-Math.sin(al2)*3,al2,-1,{v:.64,k:.68,m:'peau7'});canon(c,El,m2(El,Hl,.93),.36,1)}
   if(!o.sansL&&lt>.1){c.save();c.globalCompositeOperation='screen';LB.da.glow(c,lp(Hl[0],N[0],.5),lp(Hl[1]+30,N[1]-16,.5),56,'225,236,255',.3*lt);c.restore()}
-  /* bras proche, chaîne sur l'épaule */const Sp=V(24,-56+hs),ch=V(3,-34),Hp=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Ep=coude(Sp,Hp,32,31,-1),pt=V(29,-74+hs),ap=Math.atan2(Hp[1]-Ep[1],Hp[0]-Ep[0]);
+  /* bras proche, chaîne sur l'épaule */const Sp=V(24,-56+hs),ch=V(3,-34),Hp=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Ep=o.mn?[Sp[0]+9,Sp[1]+31]:coude(Sp,Hp,32,31,-1),pt=V(29,-74+hs),ap=Math.atan2(Hp[1]-Ep[1],Hp[0]-Ep[0]);
   const dos=[pt,[pt[0]+20,pt[1]+2],[lp(pt[0],an[0],.62),Math.min(-8,lp(pt[1],an[1],.52)+lp(8,64,S)+2.500*g)],an],dev=[[Hp[0]+1,Hp[1]-2],[lp(Hp[0],pt[0],.2),lp(Hp[1],pt[1],.62)],[pt[0]-15,pt[1]],pt];
   if(!o.sansC)chaine(c,dos,8.400,Math.round(Math.hypot(pt[0]-an[0],pt[1]-an[1])/12+2*S),.46);
   os(c,Sp,Ep,10.500,11,9,'nuit',.46);pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060);
   if(!o.sansC){chaine(c,dev,8.400,5,.54);const L=lp(38,26,S),sw=Math.sin(t*1.300)*3;chaine(c,[[Hp[0],Hp[1]+6],[Hp[0]-1,Hp[1]+6+L*.4],[Hp[0]+sw*.7,Hp[1]+6+L*.7],[Hp[0]+sw,Hp[1]+6+L]],8,4,.54);
     /* à chaque battement, un peu de blanc quitte la lanterne et descend dans la chaîne : c'est ce qui tient le sceau */
     if(o.flux!==0){const u=((t*2.700+1.571)/TAU%1+1)%1,F=o.flux==null?1:o.flux;c.save();c.globalCompositeOperation='screen';for(const [L,a,z] of [[dev,0,.24],[dos,.24,1]])for(let i=0;i<9;i++){const k=(u*1.150-i*.016-a)/(z-a);if(k<0||k>1)continue;const p=bz(L,k);LB.da.glow(c,p[0],p[1],15-i,'236,242,255',(.85-i*.09)*F)}c.restore()}}
-  poing(c,Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8,ap,1,{v:.68,k:.78,m:'peau7'});canon(c,Ep,m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96),.52);
+  if(o.mn){/* la main sur le coeur : le Serment */const w=V(12,-26);K6.main(c,w[0],w[1]+b*.3,Math.PI+.42,-1,{v:.68,k:.86,f:.12,e:.12,vie:.3,m:'peau7'});canon(c,Ep,[w[0]+2,w[1]+1+b*.3],.52)}else{poing(c,Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8,ap,1,{v:.68,k:.78,m:'peau7'});canon(c,Ep,m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96),.52)}
   c.restore();const M=p=>[x+p[0]*E1,y+p[1]*E1];return{lan:[x+(Hl[0]-9)*E1,y+(Hl[1]+40)*E1],lt,att:[M(Hl),M([Sl[0]-2,Sl[1]-12]),M([N[0]+8*Math.cos(ra)+44*Math.sin(ra),N[1]-52*Math.cos(ra)]),M([Sp[0]+3,Sp[1]-22]),M(Hp)]}}
 /* anneau scellé dans la dalle, au bout de la chaîne */
 const scelle=(c,x,y)=>{piece(c,`M${x-20} ${y+3}L${x-15} ${y-7}L${x+15} ${y-7}L${x+20} ${y+3}Z`,.4,{r:'marbre',w:2.400});for(const [w,v,d] of [[6,.03,0],[3.600,.45,0],[1.100,.95,-1]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.ellipse(x,y-10+d,7,8,0,0,TAU);c.stroke()}};

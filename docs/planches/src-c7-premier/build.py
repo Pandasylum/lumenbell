@@ -20,7 +20,7 @@ def umb():  # l'Umbryn validé, sans y toucher : sa main monte de 48 pour laisse
     li=rd('docs/planches/'+SU[1]);x='c.ellipse(214,110,'
     assert li.count(x)==3;li=li.replace(x,'c.ellipse(UM.X0,70,')
     return 'const UM_DH=-48,NB=K6.R.nuit;\n'+u+'\n'+li+'\n'
-js="const PL=(()=>{'use strict';\n"+''.join(rd('shared/js/'+f)+'\n' for f in SH)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.dpr=Math.max(2,LB.dpr||1);LB.access=LB.access||{T:{},get:()=>false};\n"+'\n'.join(rd('docs/planches/'+f) for f in ['src-c4-refonte/kit4.js']+C6)+'\n'+'\n'.join(own(f) for f in ['kit7.js','premier.js'])+'\n'+(loin()+umb() if q=='possession' else '')+'\n'.join(own(f) for f in SRC)+"\n})();\n"
+js="const PL=(()=>{'use strict';\n"+''.join(rd('shared/js/'+f)+'\n' for f in SH)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.dpr=Math.max(2,LB.dpr||1);LB.access=LB.access||{T:{},get:()=>false};\n"+'\n'.join(rd('docs/planches/'+f) for f in ['src-c4-refonte/kit4.js']+C6)+'\n'+'\n'.join(own(f) for f in ['kit7.js','mains.js','premier.js'])+'\n'+(loin()+umb() if q=='possession' else '')+'\n'.join(own(f) for f in SRC)+"\n})();\n"
 if q=='portraits':  # montée d'un escalier : la marche du jeu, la phase liée à la distance et un niveau de sol par botte (LB._mo, posé par escalier.js)
     for x,y in (("const ph=s?s.wp:t/T,pas=Math.max(","const MO=LB._mo,ph=MO?MO.ph:s?s.wp:t/T,pas=MO?MO.pas:Math.max("),("o.vent=M.vent*.75;o.flamme=1.08;return o}","o.vent=M.vent*.75;o.flamme=1.08;if(MO){o.yr=MO.yr;o.yv=MO.yv;o.talon=[cs,o.talon[1]+MO.yv-MO.h];o.q+=.035}return o}"),("fN=[RG.pied[0]+G.pr,1.6],fF=[RG.pied[1]+G.pv,0],hN","fN=[RG.pied[0]+G.pr,1.6+(G.yr||0)],fF=[RG.pied[1]+G.pv,G.yv||0],hN")):
         assert js.count(x)==1,x;js=js.replace(x,y)
