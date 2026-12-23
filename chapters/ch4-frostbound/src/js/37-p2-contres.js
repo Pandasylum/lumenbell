@@ -59,8 +59,4 @@ function flaque(c,p,a){if(p<=0||a<=0)return;const e=es(p),rx=28+124*e,ry=7+25*e,
   c.globalAlpha=g*a;for(let i=0;i<5;i++)LB.fx.virgule(c,x,y,rx*(.86-.16*i),ry*(.84-.16*i),gt*(1.1+.2*i)+i*1.9,gt*(1.1+.2*i)+i*1.9+1.7,(5.6-i*.8)*e,['#1c4a7a','#12305c','#2b77a8','#0f2850','#1c4a7a'][i]);
   /* des doigts d'ombre se dressent sur le bord et retombent */
   for(let i=0;i<9;i++){const an=i/9*TAU+.3,q=(gt*.9+i*.37)%1,h=(9+13*N.HZ(i,5))*sin(PI*q)*e,X=x+cos(an)*rx*.93,Y=y+sin(an)*ry*.93;if(h<2)continue;c.fillStyle='#04102c';c.beginPath();c.moveTo(X-6,Y+1);c.quadraticCurveTo(X-3,Y-h*.4,X+4*cos(an+gt),Y-h);c.quadraticCurveTo(X+3,Y-h*.35,X+6,Y+1);c.fill()}c.globalAlpha=g}
-/* colonne : l'ombre monte en torsade vers la boule, brins qui se croisent, lambeaux arrachés ; aucun filet clair */
-function colonne(c,t,w,reste){const B=P2G.boule,xc=B[0]-12,y=VY+6,l=34*reste+6,H=y-B[1]-8,X=o=>u=>[lerp(xc+l*.45,B[0],u)+sin(u*7-t*8+o)*(12*reste+4)*(1-u*.7)+(o?cos(o)*l*.3*(1-u):0),y-H*u];
-  for(const [o,z] of [[2.1,.62],[4.2,.62],[0,1]])N.flux(c,X(o),u=>(l*.62*Math.pow(1-u,1.4)+5*reste+4.5)*z,0,1,t+o,{tons:N.NUIT,al:w*(o?.8:.95),vol:o?2:4,v:3,n:11,dents:.5,monte:16,plein:1});
-  for(let i=0;i<4;i++){const q=(t*1.7+i*.25)%1,p=X(0)(q);LB.fx.virgule(c,p[0],p[1],(1-q)*l*.7+8,5,.2,2.9,2.6*w*sin(PI*q),i%2?'#2b77a8':'#1c4a7a')}}
-return{lance,couronne,eclats:verre,orbe,talon:(c,s,t,Tc,Th,e)=>talon(c,s,t,e,P2G.motte),talonSol,vol,flaque,colonne}})();
+return{lance,couronne,eclats:verre,orbe,talon:(c,s,t,Tc,Th,e)=>talon(c,s,t,e,P2G.motte),talonSol,vol,flaque}})();

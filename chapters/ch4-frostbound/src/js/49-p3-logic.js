@@ -29,20 +29,19 @@ function lecon3(){const G=S.g3;if(G.lecon||S.d.trial||S.dk==='hard')return false
 function colere3(){son(S.g3.part===1?'scribe':'hurle');TF.rage();secoue(CHOC.rage)}
 /* ---------- juger un coup ---------- */
 const suiv3=b=>{const L=S.g3.sg.beats,x=L.slice(L.indexOf(b)+1).find(q=>!['rien','libre'].includes(GEST[q.k]));return x?x.t-temps3():99};
-function arrete3(b,parf,tenu){const sg=S.g3.sg;b.res='ok';b.tr=temps3();LB.hero.stopped(S.pl,tenu);if(GEST[b.k]==='saut')LB.hero.saute();sg.ok++;if(parf){sg.parf++;S.perfects++}son('arret');LB.parfait.arret(P3.VX+70,P3.HY-90,P3.HY+4,parf,sg.parf===sg.ok&&!sg.rate)}
-function rate3(b){const G=S.g3,sg=G.sg;b.res='rate';b.tr=temps3();sg.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,suiv3(b));if(b.k==='feuillet'&&b.from!=null){b.from=null;b.t=temps3();P3.refait(sg)}   /* plus de dôme : la page s'abat tout de suite */
+function arrete3(b,parf,tenu){const sg=S.g3.sg;b.res='ok';b.tr=temps3();LB.hero.stopped(S.pl,tenu);if(tenu===true)return arretC4(P3.VX+70,P3.HY-90);if(GEST[b.k]==='saut')LB.hero.saute();sg.ok++;if(parf){sg.parf++;S.perfects++}son('arret');LB.parfait.arret(P3.VX+70,P3.HY-90,P3.HY+4,parf,sg.parf===sg.ok&&!sg.rate)}
+function rate3(b){if(b.from!=null)passeC4(b.k==='feuillet'?gt+CASSE.abat:S.g3.t0+b.t);const G=S.g3,sg=G.sg;b.res='rate';b.tr=temps3();sg.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,suiv3(b));if(b.k==='feuillet'&&b.from!=null){b.from=null;b.t=temps3();P3.refait(sg)}   /* plus de dôme : la page s'abat tout de suite */
   S.hp--;S.hits++;G.touche=gt;G.charge=null;lache3();son('touche');secoue(CHOC.touche);LB.feats.hit(GEST[b.k]==='tenir'?'hold':'tap');vies();
   P3.perdu(sg,P3T.suite.rate);if(S.hp<=0)meurt()}
 const lache3=()=>S.g3.act.forEach(a=>{if(a.rel==null)a.rel=gt});
-const tenu3=()=>S.held&&(gt-S.pressT>=LB.HERO_T.release.min||LB.hero.stops(S.pl));
-function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,Z=P3T.tenue;
+function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);
   for(const b of sg.beats){if(b.res==='ok'||b.res==='rate')continue;const g=GEST[b.k];
-    if(b.res==='tient'){if(!S.held&&t<b.t-Z.fin)rate3(b);else if(t>=b.t)arrete3(b,true,true);if(S.mode!=='play')return;continue}
-    if(g==='tenir'&&b.from!=null){if(t<b.from+Z.grace)break;if(tenu3())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
-    if(t<b.t)break;
+    if(b.res==='tient'){if(lacheC4(b,G.t0+b.t-CASSE.fin)){if(briseC4(b))rate3(b)}else if(t>=b.t)arrete3(b,false,true);if(S.mode!=='play')return;continue}
+    if(g==='tenir'&&b.from!=null){if(t<b.from+(b.k==='feuillet'?0:CASSE.grace))break;if(tenuC4())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
+    if(t<b.t){if(b.k!=='larme'||b.tot||b.h0!=null||t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   /* l'encre passe sur lui : sans dôme au contact, il est touché tout de suite */
     if(g==='libre'){b.res='ok';continue}
     if(g==='rien'){if(t<b.t+P3T.souv.apres)break;b.res='ok';son('souvenir');continue}
-    if(g==='tenir')tenu3()?arrete3(b,true,true):rate3(b);
+    if(g==='tenir')tenuC4()?arrete3(b,false,true):rate3(b);
     else if(g==='relache')rate3(b);
     else LB.hero.stops(p)?arrete3(b,LB.hero.perfect(p,gt),false):rate3(b);
     if(S.mode!=='play')return}}
@@ -57,13 +56,15 @@ function cible3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg||G.passage)return null;
 function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
   if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='relache'){G.charge={t0:gt,b};b.h0=temps3();G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
+  if(g==='relache'){G.charge={t0:gt,b};b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='rien')renvoie3(b);
   G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut')son('elan')}
 function relacheP3(){const G=S.g3,c=G.charge;lache3();if(!c)return;G.charge=null;const b=c.b,t=temps3();if(b.res)return;
-  if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-P3T.lacher.avance){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
-  else{b.h0=null;G.act=G.act.filter(a=>a.k!=='charge')}}
+  if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-LB.hero.dur('dodge').act){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
+  else rompt3(b)}
+/* le vortex cède : relâché trop tôt, ou à bout de fatigue ; le dôme se brise, la boule tombe sur lui */
+function rompt3(b){b.t=temps3()+CASSE.boule;b.tot=S.g3.t0+b.t;b.h0=null;S.g3.act=S.g3.act.filter(a=>a.k!=='charge');domeBrise()}
 /* ---------- le contre touche ---------- */
 function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?P3T.ultime:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   /* le contre de l'ultime : assez pour achever le boss même s'il vient de reprendre un PV sur un souvenir renvoyé */
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
@@ -103,7 +104,7 @@ function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   if(S.mode==='ko'){const t=temps3();if(S.d.trial){if(gt-S.t0>=LB.scene.chute())cartePhase();return}if(t>=P3T.fin.musique)G.fin=1;if(t>=G.sg.len)cartePhase();return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
-  if(S.held&&gt-S.pressT>LB.HERO_T.release.fatigue[S.dk]){S.held=false;if(G.charge){G.charge.b.h0=null;G.charge=null}lache3();$('ward').classList.remove('down')}   /* fatigue commune : la tenue cède */
+  if(S.held&&gt-S.pressT>LB.HERO_T.release.fatigue[S.dk]){const c=G.charge;cedeC4(G);G.charge=null;if(c&&!c.b.res)rompt3(c.b)}   /* fatigue commune : la tenue cède */
   G.act=G.act.filter(a=>a.rel==null||gt-a.rel<1.2);
   const sg=G.sg,t=temps3();
   if(G.passage){remplit3();if(t>=sg.len){LB.scene.fin();G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}

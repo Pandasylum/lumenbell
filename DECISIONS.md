@@ -186,3 +186,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Grammaire des sorts en une page : à chaque image son geste, le vortex toujours sur la même suite, la durée d'un tenir ; valable du C1 au C7 · docs/GRAMMAIRE-SORTS.md
 - 2026-12-23 · Chapitre I, souffle (phases I et III) : bouclier levé = protégé, la fenêtre courte propre au souffle est retirée · docs/decisions/2026-12-23-c1-souffle.md
 - 2026-12-23 · Chapitre II, tenirs : le sort passe sur le dôme et continue, le dôme se brise à chaque raté, trop tard = touché ; vagues de la Voix et de l'Ancien à tenir, leçon « tenir » sur la première vague de larmes · docs/decisions/2026-12-23-c2-tenirs.md
+- 2026-12-23 · Chapitre IV, tenirs et vortex : le dôme se brise à chaque raté dans les trois phases, le long flot de pages tourne, étoile et ombre tournent autour du Veilleur, l'encre du requin passe par-dessus le dôme · docs/decisions/2026-12-23-c4-tenirs.md

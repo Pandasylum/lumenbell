@@ -20,7 +20,7 @@ function contre(c,b,T,L0,l,d,st,o){const k=der(b),P=(CH[k]||CH.gel)(L0,l),X=B3(P
 function haleine(c,T,srcs){const R=S.f.r1,d=T-(R.h0-.6),cd=es((T-R.cond)/.9)*(1-es((T-(R.h1+.1))/.5));
   /* l'air se charge : les flocons sont aspirés vers les bouches */
   if(cd>0)srcs.forEach((m,k)=>{for(let i=0;i<7;i++){const q=(T*1.15+i*.143+k*.2)%1,a=2.4+i*.55+k,D=62*(1-q)*(1-q);c.fillStyle=i%3?'#d9eef0':'#8fc8da';c.globalAlpha=cd*sin(Math.PI*q)*(d<0?1:.5);const x=m[0]-8+cos(a+q*1.4)*D,y=m[1]-1+sin(a+q*1.4)*D*.7,z=3.4*(1-q*.6);c.beginPath();c.moveTo(x+cos(a)*z*2,y+sin(a)*z*1.4);c.lineTo(x-sin(a)*z*.5,y+cos(a)*z*.5);c.lineTo(x-cos(a)*z,y-sin(a)*z*.7);c.lineTo(x+sin(a)*z*.5,y-cos(a)*z*.5);c.fill()}c.globalAlpha=1});
-  if(d<0||T>R.h1+1.6)return;const f=cl(d/.6),fr=f*f*(3-2*f),tl=es((T-R.h1)/.42),al=1-es((T-R.h1-.3)/.45),r0=LB.DOME_FX.r+8,cx=VX+r0-13,cy=VY-56,f2=es((d-.48)/.3);
+  if(d<0||T>R.h1+1.6)return;const f=cl(d/.6),fr=f*f*(3-2*f),tl=es((T-R.h1)/.42),al=1-es((T-R.h1-.3)/.45),r0=(LB.DOME_FX.r+8)*colleC4(R,T),cx=VX+r0-13,cy=VY-56,f2=es((d-.48)/.3);
   /* givre qui prend au pied du dôme, et y reste après */
   const gi=es((d-.6)/1.3)*(1-es((T-R.h1-1)/.6));if(gi>0)for(let i=0;i<9;i++){const u=i/8,a=lerp(-.35,1.05,u),x=VX+cos(a)*(r0+4+8*(i%2)),y=VY+4+sin(a)*17;G4.gPt(c,i,x,y+3,(.36+.2*((i*5)%3)/2)*gi,gi)}
   if(al>0&&tl<.99){const pou=8*sin(T*31);
