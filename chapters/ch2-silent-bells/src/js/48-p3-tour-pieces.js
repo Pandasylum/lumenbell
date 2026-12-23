@@ -24,13 +24,13 @@ const etage=(c,T)=>{if(T.seed<27)col(c,T);A.cloche(c,cl_(T))},face=(c,T)=>A.cloc
 function bouche(c,T){const e=-T.e*.95;c.beginPath();c.ellipse(0,0,T.R,T.R*e,0,0,PI*2);c.fillStyle='#0b0f1a';c.fill();const g=c.createRadialGradient(0,2,4,0,2,T.R);g.addColorStop(0,'rgba(47,150,176,.5)');g.addColorStop(1,'rgba(47,150,176,0)');c.fillStyle=g;c.fill();c.beginPath();c.ellipse(0,0,T.R,T.R*e,0,.05,PI-.05);c.strokeStyle='#1b0e19';c.lineWidth=5;c.stroke();c.strokeStyle='#9b4d3a';c.lineWidth=3;c.stroke();c.translate(-.4,-.7);c.strokeStyle='#cf835a';c.lineWidth=1;c.stroke()}
 /* l'anneau : baril court entre deux étages (repère resserré : 30 de demi-largeur) */
 function anneau(c){c.save();c.scale(.5,1.25);rev(c,[[-8,56],[-6,60],[6,60],[8,57]],-.12,{enc:2,t:BRF});filet(c,-6.4,59,-.12,2.2);filet(c,6.2,59.5,-.12,2.2);c.restore()}
-/* la jambe : tibia en cloche et pied de fonte */
-function pied(c){c.translate(0,4.5);c.scale(.86,.86);AP(c,'piedN');c.translate(0,-12);AP(c,'tibiaN')}
+/* la jambe, ouverte par la dernière rage : tibia en cloche et pied de fonte */
+function pied(c){c.translate(0,4.5);c.scale(.86,.86);AP(c,'piedN');c.translate(0,-12);AP(c,'tibiaNB')}
 /* une pièce de l'Ancien posée entre deux points de notre repère */
 const pose_=(c,x,y,a,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f(c);c.restore()};
 function brasLH(c){pose_(c,25,-15,Math.atan2(37.4,-41.5)-PI/2,.92,c=>{AP(c,'hautN');A.disque(c,21,A.BR,A.LUM)})}
-function brasLB(c){pose_(c,8,-50,2.387-PI/2,.92,c=>{AP(c,'basN');c.save();c.translate(0,99);c.rotate(PI/2);c.scale(1.18,1.18);AP(c,'poingL');c.restore()})}
-function brasRH(c){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,'hautN');A.disque(c,24,A.BR,A.LUM)})}
+function brasLB(c){pose_(c,8,-50,2.387-PI/2,.92,c=>{AP(c,'basB');c.save();c.translate(0,99);c.rotate(PI/2);c.scale(1.18,1.18);AP(c,'poingL');c.restore()})}
+function brasRH(c){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,'hautB');A.disque(c,24,A.BR,A.LUM)})}
 /* avant-bras, paume, trois doigts refermés, chaîne du nom effacé au poignet */
 function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const d=(x,y,a,b,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.save();c.translate(0,17);c.rotate(b);AP(c,'ph2');c.restore();AP(c,'ph1');c.restore()};
     d(-20,-2,.5,-.8,.92);AP(c,'paumeN');[[-15,8],[0,11],[15,8]].forEach(([x,y],i)=>d(x,y,(i-1)*-.12+.2,.5,1));c.translate(0,-100);chaine(c,[[-36,84],[-14,99],[14,99],[36,84]],8,7)})}

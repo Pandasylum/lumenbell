@@ -130,17 +130,15 @@ const P4DA=(()=>{
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
       if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
-    /* blessures (un gros contre = une blessure qui reste, WOUND4) : une pièce de sa ronde tombe et reste au sol (places de la mort A12, D.CHUTE), et des fentes de lumière
-       s'ouvrent sur son manteau (deux par blessure) ; à la seconde, sa lumière baisse */
-    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;let M=null;const tombe={};
-      meds.push(m=>{M={x:m.x,y:m.y,r:m.r};if(wn>=2)m.o*=Z.dim});
+    /* blessures (un gros contre = une blessure qui reste, WOUND4) : une pièce de sa ronde tombe et reste au sol (places de la mort A12, D.CHUTE) ; son manteau, ses bras et sa posture changent (NV.FB) */
+    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;const tombe={};
       eds.push(p=>{Z.chute.slice(0,wn).forEach((n,i)=>{const q=p[n];if(!q)return;tombe[n]={q:{...q},i};delete p[n]})});   // taken out of her round: drawn below, falling then lying
       fxs.push(c=>{const D3=DA3();
         for(const n in tombe){const {q,i}=tombe[n],Q=D.CHUTE[n],g={x:D.TX+Q.x,y:D.G+Q.y,r:Q.r,sx:Q.sx,sy:Q.sy},e=D.cl((t-W[i])/Z.d),b=e>=1?Math.max(0,Math.sin(Math.PI*D.cl((t-W[i]-Z.d)/.3)))*8:0;
           D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
-        if(M)plaies(c,(x,y)=>[M.x+M.r*x,M.y+M.r*y],M.r)})}}
-    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}meds.push(m=>FDG.med(m));meds.push(m=>FDC.med(m));eds.push(p=>FDC.pieces(p));s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
+        NV.FB.choc(c,D.G)})}}
+    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}meds.push(m=>FDG.med(m));meds.push(m=>FDC.med(m));eds.push(p=>FDC.pieces(p));{const part=GR?Math.max(1-D.eio(D.S01(gt,GR.a,.9)),GR.back!=null?D.eio(D.S01(gt,GR.back,1.2)):0):1;let mx=0;meds.push(m=>{mx=m.x;NV.FB.med(m,part)});eds.push(p=>NV.FB.pieces(p,mx,part,n=>D.SOUCHE.has(n)))}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     return{gt,s,fxs}}
   function tour(){const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
     cur=etat(D);D.scene(ctx,rt,cur.s);ctx.restore()}
@@ -151,9 +149,7 @@ const P4DA=(()=>{
     const c=S.cnt;if(c&&c.k===3&&c.rage&&!c.sh&&gt-c.t>=c.hitAt){c.sh=1;S.shake=Math.max(S.shake,24)}   // le contre d'une rage secoue l'écran (51-fond-contres.js)
     ctx.restore()}
   /* annonce des glas : halo de la cloche (rayon px), anneau qui se resserre (rayon de départ), épaisseur de l'onde (px) */
-  /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute, fentes [x, y en rayons depuis son centre, échelle, angle], baisse de lumière à la 2e */
-  const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
-  /* les fentes de lumière de ses blessures ; ici(x, y) place un point donné en rayons (le combat, et la mort : 86-cine-fond-mort.js) */
-  function plaies(c,ici,r){const W=(S.woundTs||[]).map(RT);WOUND4.fentes.slice(0,2*(S.wounds||0)).forEach((f,j)=>{const p=ici(f[0],f[1]);DA3().fente(c,p[0],p[1],f[2]*r/80,j,RT(gt),W[j>>1]??-99,undefined,f[3])})}
+  /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute. Son corps blessé : NV.FB (48-p3-meduse.js) */
+  const WOUND4={chute:['brasRH','yL'],d:.8};
   const GLAS_FX={glow:150,ring:150,w:8};
-  return{ok,tour,fx,plaies}})();
+  return{ok,tour,fx}})();

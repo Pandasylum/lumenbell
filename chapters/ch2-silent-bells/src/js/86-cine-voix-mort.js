@@ -96,7 +96,7 @@ function lanterne(t){const u=t-VZ.lanterne;if(t<VZ.eclat)return;const q=u<0?{x:L
 /* ---- robe ---- */
 function robe(t){const[c0,cd]=VZ.coule,s=ez(sg(t,c0,cd));if(s>=1)return;const KF=S.koFrom,k=KF?ez((t+PRE)/KO):1,vp=vpos();S.noFace=t>=VZ.eclat;S.vPose=k<1?fond(KF.P,pose(t),k):pose(t);
   ctx.save();if(t>VZ.vide[0]){ctx.beginPath();ctx.rect(-300,-300,W+600,GY+306);ctx.clip()}
-  ctx.translate(0,s*62);drawVoice(0,1,0,KF?KF.ko*(1-k):0);ctx.restore();S.vPose=null;BLC.voix()}
+  ctx.translate(0,s*62);drawVoice(0,1,0,KF?KF.ko*(1-k):0);ctx.restore();S.vPose=null;VB.choc()}
 function eau(t){const[v0,vd]=VZ.vide,[c0,cd]=VZ.coule,x=vpos().x-12,P=pose(t);
   /* ombre et rides là où le tissu touche, puis disparaît */
   const o=(.25+.4*P.eff)*(1-ez(sg(t,c0+.4,cd)));if(o>0){ctx.save();ctx.globalAlpha=o;ctx.fillStyle='#04121c';ctx.beginPath();ctx.ellipse(x,GY+4,66+52*P.eff,6+3*P.eff,0,0,TAU);ctx.fill();ctx.restore()}

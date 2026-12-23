@@ -19,6 +19,7 @@ js/19-decor-recifs.js
 js/20-decor-cale.js
 js/24-p1-boss.js
 js/25-voix-corps.js
+js/26-voix-plaies.js
 js/33-contres-kit.js
 js/34-p2-boss.js
 js/35-ancien-corps.js
