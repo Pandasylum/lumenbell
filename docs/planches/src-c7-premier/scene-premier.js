@@ -7,7 +7,7 @@ const trem=u=>({tr:ez(u/.6)*(1-ez((u-2.300)/.5)),ra:-.0+.0*u});
 /* repos : souffle, regard, lanterne levée vers le Veilleur, main qui lui échappe */
 function repos(t){const u=t%15,lv=ez((u-3)/1.400)*(1-ez((u-6.600)/1.400)),q=u-9.500,tr=q>0?ez(q/.5)*(1-ez((q-2.200)/.4)):0,rg=q>-.2?ez((q-.5)/.5)*(1-ez((q-3)/.7)):0;return{lev:lv,tr,ra:.06*lv-.38*rg,rx:rg*.8,ry:rg*1.400,a:-.03*lv+.03*rg,by:-1.500*lv}}
 /* ---------- il se lève ---------- unités du corps, x0 : le siège */
-const X0=SL.BA[0]+8,PASN=[[5.500,.62,-8,-74],[6.700,.5,-74,-105]],PASF=[[6.080,.66,-40,-126],[7.180,.55,-126,-166]];
+const X0=SL.BA[0]+8,PASN=[[5.500,.62,-8,-74],[6.700,.5,-74,-126]],PASF=[[6.080,.66,-40,-126],[7.180,.55,-126,-187]];
 const pied=(L,x,t)=>{let y=0,r=0;for(const [a,d,p,q] of L){const u=(t-a)/d;if(u>=1)x=q;else if(u>0){const k=ez(u);x=lp(p,q,k);y=-13*Math.sin(Math.PI*u);r=-.3*Math.sin(Math.PI*u*1.000)*(1-u)+.12*Math.sin(Math.PI*u)*u}}return[x,y,r]};
 const PASO=[7.700,.55,1];
 function leve(c,t){const u=t;                                       /* secondes dans la scène */

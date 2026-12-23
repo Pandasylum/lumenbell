@@ -18,5 +18,5 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 - Toutes les planches du C7 montrent la salle de la possession. L'ancien sommet (chambre à deux baies) est abandonné.
 
 ## Reste ouvert
-- `docs/planches/c7-sommet.html`, refait sur cette salle, à valider : avant l'Umbryn, le puits est fermé par une dalle ferrée où la chaîne du Premier est scellée ; le septième portrait pend dans la baie à gauche de la cloche, le banc dessous. Portrait et banc sont aussi ajoutés à la possession.
+- `docs/planches/c7-sommet.html`, refait sur cette salle, à valider : avant l'Umbryn, le puits est fermé par une dalle ferrée où la chaîne du Premier est scellée ; le septième portrait est accroché au mur, dans la baie à gauche de la cloche, murée pour lui (Kevin, 2 h 35 : pas dans le vide), le banc devant. Portrait et banc sont aussi ajoutés à la possession.
 - Fluidité jamais mesurée sur le Redmi.
