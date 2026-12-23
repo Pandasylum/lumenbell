@@ -1,6 +1,6 @@
 /* ---------- TRZ : entrées, sorties et transitions des boss du C3 (planche docs/planches/c3-boss-transitions.html, validée le 19 déc. 2026) ----------
    Règles : la forme nouvelle naît de ce qui est déjà à l'écran (jamais un fondu entre deux dessins) ; un seul mouvement long et glissé ;
-   rien ne se joue caché sous un éclair ni dans une coupe de caméra. Les temps sont dans 06-tables.js (P1.intro, arrive, end ; P2.split ; p3a.reveil, ko). */
+   rien ne se joue caché sous un éclair ni dans une coupe de caméra. Les temps sont dans 06-tables.js (P1.intro, arrive, end ; P2.fin ; p3a.reveil, ko). */
 const TRZ=(()=>{
   const c01=v=>v<0?0:v>1?1:v,sm=v=>{v=c01(v);return v*v*(3-2*v)},eio=v=>{v=c01(v);return v*v*v*(v*(v*6-15)+10)},
     back=v=>{v=c01(v);const x=v-1;return 1+2.2*x*x*x+1.2*x*x},mix=(a,b,k)=>a+(b-a)*k;
@@ -18,12 +18,8 @@ const TRZ=(()=>{
     eyes:g=>sm((g-.8)/.2),
     mouth:(g,Bt)=>sm((g-.62)/.2)*(g>.95?Bt:1),
     /* ---- P1 : la chute. Les genoux plient, puis il bascule comme un arbre (lent, puis de plus en plus vite) ; ses yeux s'éteignent en tombant. ---- */
-    lie(p,d){const w=c01(p/d);if(w<.1)return .35*(1-Math.pow(1-w/.1,2));const A=Math.pow((w-.1)/.9,1.45);return .35+.65*(1-Math.cbrt(1-A))},
     /* l'onde part du bord du dôme chargé (r1) : ceux qui sont dessous tombent à l'explosion même, les autres à son passage */
     fallD:(dx,E)=>Math.max(0,dx-E.r1)/E.speed,
-    eyeOut:p=>p<=0?1:mix(1,.25,sm(p/1.1)),
-    /* la caméra glisse vers le Veilleur puis revient (plus de coupe) */
-    camK:u=>sm((u-3.6)/1.4)*(1-sm((u-5.3)/2.6)),
     /* ---- P2 : l'entrée où il hisse les égarés est dans 36-chef-masse.js (RAM.eg, RAM.cordes) ---- */
     /* la masse du chef en VOLUME. Tout le tas (butte, égarés, chef, ronces) est dessiné seul sur la toile, puis ombré d'un bloc comme une seule boule :
        grand plan d'ombre net côté sol et côté Veilleur, plan clair étroit côté lune, assise sombre au sol, ombre portée de chaque ronce. Aplats nets, aucun halo. Au code : à cuire en calque. */

@@ -2,8 +2,7 @@
 const CINE_LEN={1:{in:10.45,out:10.6},2:{in:8.9,out:12.7},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s). Phase I (the Voice): EZ and VZ, 86-cine-voix-*.js. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch, lands, and the camera pulls back while the Elder walks in (CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.tombe).
-   Phase III entry: the Watcher already stands in the open hull; the camera starts close on him (`revealZ`, on (`revealX`,
-   `revealY`)) and pulls back over `reveal` s. Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
+   Phase III entry: 86-cine-phare-entree.js (camera and Watcher included). Phase III end: the camera closes in on the bell from `zoom` over `zoomD`, up to `zoomZ`. */
 /* voile de nuit des entrées et fins de phase (LB.fx.nuit) : il remplace tout éclair blanc plein écran. ko, coup : [force, durée] du coup final et d'un coup de cinématique */
 const CINE_NUIT={k:1.15,max:.62,rgb:'3,10,14',ko:[.5,.5],coup:[.55,.45]};
 /* défaite de la Voix : les miroirs de la salle s'éteignent un à un (durée, opacité perdue, ordre) */
@@ -23,7 +22,7 @@ const CINE_A={leaf:[.05,.4,1.95,.5],fall:{t:.42,d:1.3,ramp:.4,h:470},cam:{t:2.0,
 CINE_A.tombe={ep1:{t:M.choc+.05,o:[204,34,1.72],p:'epN',A:[0,-20],s:1.2},ep0:{t:M.choc+.42,o:[-236,52,-1.66],p:'epL',A:[0,-20],s:1},harp:{t:M.glisse+.06,o:[-262,14,Math.PI+.07],p:'harpon',A:[-20,0],s:1},
   armUp:{t:M.choc+.95,o:[-66,30,1.25],p:'hautL',A:[0,36],s:1},armLow:{t:M.choc+.98,o:[-132,60,1.75],p:'basL',A:[0,46],s:1,main:1}};
 CINE_A.cape={t:M.choc+.5,o:[-196,12]}}
-const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,reveal:3.2,revealZ:1.7,revealX:HX,revealY:GY-60,
+const CINE_P3={zoom:9.4,zoomD:2.6,zoomZ:2.1,
   /* entry, first beam (it crosses the Watcher at about 12.7 s): the lantern pulses from `pulse` (the press), the dome is held from `on` to `off` (s of the cinematic) */
   guard:{pulse:11.5,on:11.95,off:13.2}};
 /* the Watcher shows the gesture in the entry of phase III: pulse of the lantern then held dome while the beam passes (nothing is drawn after `off`) */
@@ -86,7 +85,7 @@ const phOx=()=>LX-686,phOy=()=>GY-424;
 /* la caméra du plan final (A12 planFinal : serré sur la fêlure, lent recul), en repère du jeu (avant ACT_DY) ; null hors du plan */
 function outCam(t){const O=CINE_PH.out,u=t-outMortLen()-O.fade;if(u<0)return null;const D=DA4(),k=D.eio(D.cl((u-.6)/5.6)),C=D.CLOCHE;
   return{z:D.lp(4.4,1,k),x:D.lp(C[0],W/2-phOx(),k)+phOx(),y:D.lp(C[1]-6,H/2+4-phOy(),k)+phOy()+ACT_DY[3]}}
-/* entrée (A16) : dessinée par DA3().entree dans le repère de la maquette ; secousses de la maquette -> S.shake ; la voix d'écran reste celle du jeu */
+/* entrée : dessinée par DA3().entree (86-cine-phare-entree.js) dans le repère de la maquette ; secousses de la maquette -> S.shake ; la voix d'écran reste celle du jeu */
 function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   const sh=D.entree(ctx,t,rt);ctx.restore();S.shake=Math.max(S.shake,sh*.9);
   tfSay(t)}
