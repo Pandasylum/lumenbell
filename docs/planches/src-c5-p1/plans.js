@@ -10,7 +10,7 @@ rage1:"Rage 1, cinq gestes : bloquer, sauter, bloquer, tenir, bloquer. Le bras d
 ultime:"Ultime, cinq gestes. Il pose sa lanterne et se bat à deux mains, plus large et plus lourd. Aucune accélération. En Facile et Normal, le verre de la lanterne se fêle ici.",
 relais:"Difficile seulement. L'un arme pendant que l'autre frappe : bloquer, sauter, bloquer, bloquer. Jamais deux coups ensemble.",
 rage2:"Rage 2, Difficile seulement. Il arrache la grande chaîne du mur et la fait tourner : sauter, sauter, bloquer, tenir, bloquer.",
-blessures:"Intact ; après la rage 1, mantelet déchiré et tunique ouverte ; après la rage 2, ou l'ultime sans rage 2, cape en lambeaux et verre fêlé.",
+blessures:"Proposé. Intact. Après la rage 1, un pan du mantelet est arraché, l'épaule et la manche à nu, il se voûte. Après la rage 2, ou l'ultime sans rage 2, la traîne de la cape est partie, le verre est fêlé, il porte sa lanterne plus bas et pèse sur son bâton. Les morceaux restent au sol.",
 fin:"Le vieil homme se relève encore, recule, lâche son bâton et tombe à genoux. Sa main se tend vers la lanterne, trop loin, et il s'étend. Alors le géant ouvre les yeux, sa main perce la dune et s'abat au sol, l'autre reprend la barre. Il pousse, la dune s'écroule, il pose un pied, s'appuie sur la barre et se déplie : début de la phase II."};
 const E4=(o,...k)=>Object.assign({},o,...k);
 /* ligne au sol, de a à b, un peu brisée */
@@ -190,7 +190,7 @@ const pFin=()=>{const ch=2.2,V=LEV,s0=.86,dort={hx:826.6,hy:402,s:s0,rot:0,bas:0
  dev(c,t){poussiere(c,t,4.4,5,9);t-=SF;for(const [a,n,s] of [[V.abat,6,3],[V.pousse-.2,8,4],[V.pose,7,6]])poussiere(c,t,a,n,s,[540,900]);/* la cendre se lève */const a=V.tasse;if(t>a){const G=[];for(let i=0;i<120;i++){const d=(t-a)*(.5+.5*H2(i,1))-H2(i,2)*1.6;if(d<0)continue;const u=(d*.34)%1;G.push([lp(300,1060,H2(i,3))+Math.sin(d*2+i)*16,HY+6-u*430,(1.4+3*H2(i,5))*Math.sin(PI*Math.min(1,u*1.1)),i+d*4])}CD.grains(c,G,.8,.85)}}}};
 
 /* ---- 12. blessures ---- */
-const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),t+3+i*.7,{}))}});
+const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,sol(c){pansAuSol(c,1,[472,HY+17]);pansAuSol(c,2,[752,HY+19])},mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,AV.voute(Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),i),t+3+i*.7,{}))}});
 
 const PLANS=[pEntree,pBaton,pChaine,pVague,pRass,pManque,pRage1,pUltime,pRelais,pRage2,pBless,pFin];
-return{init(){DZ.init();AG.init();AV.init();DV.init();S1.init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}};
+return{AG,AV,init(){DZ.init();AG.init();AV.init();DV.init();S1.init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}};

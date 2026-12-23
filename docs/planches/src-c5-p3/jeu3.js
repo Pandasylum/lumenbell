@@ -35,7 +35,7 @@ const clesPro=(O,x0,xc,fin)=>{const D=xc-COU.x,C=o=>E5(COU,{x:xc},o),pl=plP(x0),
 const BL3=p=>p.bl==null?2:0;
 function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   if(!p.f&&p.K){p.f=GT.marche(pisteG(p.K,p.base||GT.REPOS),p.len,{pas:p.pas});const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.3*q.k*q.k]);p.secP=z}
-  if(!p.fa&&p.A)p.fa=marcheur(piste(p.A,base0()),p.len);if(!p.fs&&p.S){const f=piste(p.S,Object.assign(base0(),{a:0,s:1.5,haut:0,bas:92,r:0,av:1,tr:0}));/* r 1 : elle suit le géant, dans son dos ; av 0 : derrière lui */p.fs=s=>{const Z=f(s);return Z.r?Object.assign({},Z,{x:Z.x+Z.r*p.f(s).x}):Z}}
+  if(!p.fa&&p.A){const f=marcheur(piste(p.A,base0()),p.len);p.fa=s=>AV.voute(f(s),p.bla==null?2:p.bla)}if(!p.fs&&p.S){const f=piste(p.S,Object.assign(base0(),{a:0,s:1.5,haut:0,bas:92,r:0,av:1,tr:0}));/* r 1 : elle suit le géant, dans son dos ; av 0 : derrière lui */p.fs=s=>{const Z=f(s);return Z.r?Object.assign({},Z,{x:Z.x+Z.r*p.f(s).x}):Z}}
   const P=p.f(t),B=barreDe(p,t),geoG=s=>GT.geo(p.f(s),amb,barreDe(p,s)),V=p.fa&&p.fa(t),Vv=p.fa&&p.fa(t-.04),X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:geoG,bout:s=>geoG(s).bout,base:s=>geoG(s).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
   if(V){X.V=V;X.A=AV.geo(V);X.At=s=>AV.geo(p.fa(s));X.crosse=s=>X.At(s).crosse}
   if(p.fs){X.S=p.fs(t);const q=(s,n)=>{const Z=p.fs(s);return SIL.pt(Z,AV.geo(Z)[n],Z.s,Z.haut)};X.sil=q;X.crosseS=s=>q(s,'crosse')}
