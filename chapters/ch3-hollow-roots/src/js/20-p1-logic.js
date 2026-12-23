@@ -128,6 +128,7 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
   S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
 /* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre III ; le point visé est celui de la gerbe du boss (DY3_T.gerbe). */
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:14};
+LB.impact.T.mat=['#3a2b19','#1e2116','#ffd27a'];   /* bois sombre et ambre */
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>LB.impact.stop(d),choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>DY3_T.gerbe[S.ph===3?(S.part===2?4:3):S.ph||1],fixe:()=>!!(LB.motion&&LB.motion.reduced())});
 function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);   /* 2 PV = critique */S.bossHp=Math.max(0,S.bossHp-n);   /* jamais sous le PV d'une rage */

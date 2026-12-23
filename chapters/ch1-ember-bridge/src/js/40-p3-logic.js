@@ -153,7 +153,7 @@ function rResolve(h){
     qRing(gx,GUARD[1]);qBurst(gx,GUARD[1],26,['#bfeaff','#6fd3ff','#ffffff','#ffc15a']);
     
     sBlock();
-    if(stoppedPf(p,undefined,R))pfFx(gx,GUARD[1],DECK,[PX+16,DECK-80]);
+    if(stoppedPf(p,undefined,R))pfFx(gx,GUARD[1],DECK);
     rMelt(px);
     for(let i=0;i<8;i++)R.steam.push({x:px+rand(-24,24),y:DECK-4,vx:rand(-20,20),vy:-rand(40,110),life:rand(.6,1.1),max:1.1,s:rand(8,20)});
   }else{

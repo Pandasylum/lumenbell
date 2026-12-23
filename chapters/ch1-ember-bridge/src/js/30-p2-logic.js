@@ -118,7 +118,7 @@ function qResolve(h){
   if(ok){
     Q.dodges++;Q.flash=Math.max(Q.flash,.15);
     if(p.s==='act')Q.sideT=Q.time-p.t; /* le pas de côté continue après l'arrêt (dessin seulement) */
-    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1],null);
+    if(stoppedPf(p,undefined,Q))pfFx(QH[0]+70,QH[1]-4,QH[1]);
     qBurst(QH[0]+DG.side.dx,QH[1]-10,14,['#bfeaff','#ffffff','#6fd3ff']);
     sDodge();
   }else{

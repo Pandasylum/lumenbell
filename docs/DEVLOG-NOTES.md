@@ -445,3 +445,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
+
+- Tous les chapitres : la garde du Veilleur est une lame de verre bleu qui plie et renvoie le coup ; il encaisse avec tout le corps.
+- Un blocage parfait passe à l'or et laisse un cristal près de la lanterne ; toute la série parfaite, les cristaux partent sur le boss.
+- Un dôme tenu trop longtemps se fissure, puis vole en éclats.
