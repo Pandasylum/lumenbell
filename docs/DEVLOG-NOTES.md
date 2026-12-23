@@ -460,6 +460,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4 : la tempête, le ventre du Grand Blanc, la grande lame et la grande page se tiennent pour de bon, jusqu'à ce que le sort cède.
 - C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
 - C3 : après chaque rage, les Égarés et le chef sont vraiment blessés : l'écorce vole, la chemise et le visage du villageois reparaissent, les ramures cassent. Rien ne guérit, jusque dans leur chute.
+- C2 : la Sans-Fond se bat de tout son corps, et chaque contre lui renvoie ses propres pièces : son anneau, son ancre, sa grande cloche, sa roue. Ses cloches-pièges se referment, s'arrêtent un instant, puis frappent. En Facile, il faut tenir moins longtemps.
 - C3, phase III : on tape ce qui claque, on tient ce qui nous entoure ; feuilles, fumée et lucioles tournent vraiment autour du Veilleur, et la boule repart dans la tête du boss.
 - C3 : un tenir se tient pour de bon, du moment où l'effet nous entoure jusqu'au choc ; à chaque contre, le corps du boss encaisse.
 - C3, rages : la ronce descend de la voûte au lieu de traverser l'Égaré, la souche et le Cerf rugissent de tout leur corps, et le dernier assaut du Cerf finit sur sa charge, tenue jusqu'au choc.
