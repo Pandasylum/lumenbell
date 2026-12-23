@@ -49,10 +49,10 @@ function cuisse(c,A,Z,v,far){const q=osP(A,Z,14,14,10.500);piece(c,q.d,v-.08,{r:
 /* étoffe d'une pièce : L courbes, comme etoffe, plis larges */
 const plis=(c,L,n,o)=>etoffe(c,L,n,{f:.8,ar:1.700,...o});
 /* ---------- le corps ----------
-   assis 0 à 1 ; lev : lanterne levée ; tr : main qui tremble ; av : élan pour se lever ; pas : appui du pied avant ; vent : la cape prend l'air ; flux : lumière qui court dans la chaîne */
+   tir 0 à 1 : l'Umbryn tire sur la chaîne, il se cale en arrière ; assis 0 à 1 ; lev : lanterne levée ; tr : main qui tremble ; av : élan pour se lever ; pas : appui du pied avant ; vent : la cape prend l'air ; flux : lumière qui court dans la chaîne */
 const DB={b:[0,-112],pl:[-34,0],pp:[27,0]},AS={b:[30,-62],pl:[-40,0],pp:[-8,0]};
-function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1=o.s||1.180,g=Math.sin(t*1.250),b=g*1.300,tr=o.tr||0,jx=tr*Math.sin(t*43)*1.500,jy=tr*Math.cos(t*37)*1.200,W=o.vent==null?.45:o.vent;c.save();c.translate(x,y);c.scale(E1,E1);
-  const Bs=m2(DB.b,AS.b,S),bx=Bs[0]+(o.bx||0)+Math.sin(t*.6)*1.200*(1-S)-16*av,by=Bs[1]+.5*b*(1-S)+(o.by||0),A=lp(-.1,-.03,S)-.62*av+.05*lv+(o.a||0)+.010*g,ca=Math.cos(A),sa=Math.sin(A);
+function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,tir=o.tir||0,E1=o.s||1.180,g=Math.sin(t*1.250),b=g*1.300,tr=o.tr||0,jx=tr*Math.sin(t*43)*1.500,jy=tr*Math.cos(t*37)*1.200,W=o.vent==null?.45:o.vent;c.save();c.translate(x,y);c.scale(E1,E1);
+  const Bs=m2(DB.b,AS.b,S),bx=Bs[0]+(o.bx||0)+Math.sin(t*.6)*1.200*(1-S)-16*av,by=Bs[1]+.5*b*(1-S)+(o.by||0)+5*tir,A=lp(-.1,-.03,S)-.62*av+.05*lv+(o.a||0)-.075*tir+.010*g,ca=Math.cos(A),sa=Math.sin(A);
   const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};
   const fl=m2(DB.pl,AS.pl,S),fp=m2(DB.pp,AS.pp,S),an=o.anneau||[150,-10],hs=b*.6;const PL_=o.pl||[...fl,0],PP_=o.pp||[...fp,0];fl[0]=PL_[0];fl[1]=PL_[1];fp[0]=PP_[0];fp[1]=PP_[1];
   c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S),1.500+(o.sol||0)/E1,lp(76,72,S)*(1-.004*(o.sol||0)),6,0,0,TAU);c.fill();
@@ -82,15 +82,14 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
   /* mn : mains des portraits (mains.js) */if(o.mn){MN.leve(c,Hl[0],Hl[1],-.5,.8,1,{v:.64,part:2})}else{poing(c,Hl[0]-Math.cos(al2)*3,Hl[1]-Math.sin(al2)*3,al2,-1,{v:.64,k:.68,m:'peau7'});canon(c,El,m2(El,Hl,.93),.36,1)}
   if(!o.sansL&&lt>.1){c.save();c.globalCompositeOperation='screen';LB.da.glow(c,lp(Hl[0],N[0],.5),lp(Hl[1]+30,N[1]-16,.5),56,'225,236,255',.3*lt);c.restore()}
   /* bras proche, chaîne sur l'épaule */const Sp=V(24,-56+hs),ch=V(3,-34),Hp=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Ep=o.mn?[Sp[0]+9,Sp[1]+31]:coude(Sp,Hp,32,31,-1),pt=V(29,-74+hs),ap=Math.atan2(Hp[1]-Ep[1],Hp[0]-Ep[0]);
-  const dos=[pt,[pt[0]+20,pt[1]+2],[lp(pt[0],an[0],.62),Math.min(-8,lp(pt[1],an[1],.52)+lp(8,64,S)+2.500*g)],an],dev=[[Hp[0]+1,Hp[1]-2],[lp(Hp[0],pt[0],.2),lp(Hp[1],pt[1],.62)],[pt[0]-15,pt[1]],pt];
+  const dos=[pt,[pt[0]+20,pt[1]+2],[lp(pt[0],an[0],.62),Math.min(-8,lp(pt[1],an[1],.52)+lp(8,64,S)+2.500*g-26*tir+1.6*tir*Math.sin(t*47))],an],dev=[[Hp[0]+1,Hp[1]-2],[lp(Hp[0],pt[0],.2),lp(Hp[1],pt[1],.62)],[pt[0]-15,pt[1]],pt];
   if(!o.sansC)chaine(c,dos,8.400,Math.round(Math.hypot(pt[0]-an[0],pt[1]-an[1])/12+2*S),.46);
+  /* tir : la bête tire, son ombre remonte sur les maillons ; le blanc la repousse */if(!o.sansC&&tir>.03){const L=[];for(let i=0;i<=16;i++){const k=1-.42*tir*i/16,p=bz(dos,k);L.push([p[0]+Math.sin(i*1.5-t*5)*3.4*(1-i/16),p[1]+Math.cos(i*1.5-t*5)*4*(1-i/16)])}for(let i=0;i<16;i++)ligne(c,[L[i],L[i+1]],'rgba(9,6,22,.9)',6.500*(1-i/16)+.6)}
   os(c,Sp,Ep,10.500,11,9,'nuit',.46);pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060);
   if(!o.sansC){chaine(c,dev,8.400,5,.54);const L=lp(38,26,S),sw=Math.sin(t*1.300)*3;chaine(c,[[Hp[0],Hp[1]+6],[Hp[0]-1,Hp[1]+6+L*.4],[Hp[0]+sw*.7,Hp[1]+6+L*.7],[Hp[0]+sw,Hp[1]+6+L]],8,4,.54);
     /* à chaque battement, un peu de blanc quitte la lanterne et descend dans la chaîne : c'est ce qui tient le sceau */
     if(o.flux!==0){const u=((t*2.700+1.571)/TAU%1+1)%1,F=o.flux==null?1:o.flux;c.save();c.globalCompositeOperation='screen';for(const [L,a,z] of [[dev,0,.24],[dos,.24,1]])for(let i=0;i<9;i++){const k=(u*1.150-i*.016-a)/(z-a);if(k<0||k>1)continue;const p=bz(L,k);LB.da.glow(c,p[0],p[1],15-i,'236,242,255',(.85-i*.09)*F)}c.restore()}}
   if(o.mn){/* la main sur le coeur : le Serment */const w=V(12,-26);MN.repos(c,w[0],w[1]+b*.3,Math.PI+.3,.8,1,{v:.66,pl:-.25});canon(c,Ep,[w[0]+2,w[1]+1+b*.3],.52)}else{poing(c,Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8,ap,1,{v:.68,k:.78,m:'peau7'});canon(c,Ep,m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96),.52)}
   c.restore();const M=p=>[x+p[0]*E1,y+p[1]*E1];return{lan:[x+(Hl[0]-9)*E1,y+(Hl[1]+40)*E1],lt,att:[M(Hl),M([Sl[0]-2,Sl[1]-12]),M([N[0]+8*Math.cos(ra)+44*Math.sin(ra),N[1]-52*Math.cos(ra)]),M([Sp[0]+3,Sp[1]-22]),M(Hp)]}}
-/* anneau scellé dans la dalle, au bout de la chaîne */
-const scelle=(c,x,y)=>{piece(c,`M${x-20} ${y+3}L${x-15} ${y-7}L${x+15} ${y-7}L${x+20} ${y+3}Z`,.4,{r:'marbre',w:2.400});for(const [w,v,d] of [[6,.03,0],[3.600,.45,0],[1.100,.95,-1]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.ellipse(x,y-10+d,7,8,0,0,TAU);c.stroke()}};
 function init(){Q.t=tete(0);Q.tj=tete(1);Q.buste=buste();Q.cein=ceinture();Q.ep=epaule(0);Q.el=epaule(1);Q.bp=botte(0);Q.bl=botte(1)}
-return{Q,init,premier,visage,scelle,os,canon,m2,tete}})();
+return{Q,init,premier,visage,os,canon,m2,tete}})();

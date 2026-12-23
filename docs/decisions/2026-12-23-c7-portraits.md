@@ -19,7 +19,9 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 - La lune entière au milieu, sous la cloche : l'œil de l'Umbryn, forme finale, prendra sa place.
 - Le Premier est assis sur un trône, au fond d'une alcôve, à droite ; il se lève et s'avance avec sa chaîne. Le portrait est posé sur une corniche, dans la perspective du mur du fond (23 déc., 13 h 09) : jamais de face quand le mur tourne, jamais devant une colonne.
 
-- Structure validée (13 h 19, « parfait valide »), sur `docs/planches/c7-sommet.html` et `c7-premier.html` (« Il se lève ») : grande arche dans l'axe, alcôve voûtée, trône et portrait, chaîne scellée au pied du trône, puits fermé par une dalle ferrée avant l'Umbryn.
+- Structure validée (13 h 19, « parfait valide »), sur `docs/planches/c7-sommet.html` et `c7-premier.html` (« Il se lève ») : grande arche dans l'axe, alcôve voûtée, trône et portrait, puits fermé par une dalle ferrée avant l'Umbryn.
+
+- Chaîne, refaite (13 h 19, « je comprends pas ce qu'elle tient ») : elle ne finit plus au trône. Elle descend dans le puits par un collier ouvert au milieu de la dalle : l'Umbryn est au bout, comme dans la possession. Quand la bête tire, l'ombre remonte sur les maillons, le Premier se cale, sa lumière la repousse. À valider.
 
 ## Reste ouvert
 - Raccorder la forme finale de l'Umbryn (`src-umbryn/`) à cette structure.

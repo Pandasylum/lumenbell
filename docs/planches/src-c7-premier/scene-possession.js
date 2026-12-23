@@ -34,7 +34,7 @@ function prise(c,t){const u=t%RT.d,R=RT,rom=u-R.cede,/* il sort pendant que la c
   /* il tient : jambes écartées, tout le poids en arrière ; puis la chaîne cède, il part vers l'avant et se rattrape */
   const te=ez(cl((u-R.tete)/.35)),pend=lev*(1-te),q={h:lev,ch:rom<0?1:0,an:[(690-PX)/E,10],a:-.05-.19*ten-.04*secoue+.3*rec-.05*rel*(1-lev)+.05*lev,pl:-34-20*ten+6*rel,pp:27+17*ten-10*rel,by:9*ten+16*rec+7*rel*(1-lev),bx:-7*ten,tr:.9*ten,
     bras:lev,ra:-.1*ten-.3*rel*(1-lev)-.62*pend+.12*te*lev,clos:.85*pend,oe:te,enc:ez(cl((u-R.leve-.1)/2.6)),vent:.5*rec+.8*coup,bal:.5*coup+.3*rec,flux:rom<0?1:0,lant:1-.45*lev};
-  q.hv=d=>ez(cl((u-d-R.leve)/1.5));const p=lui(c,s,q);umb(()=>UM.fils(c,s,p.att));
+  q.hv=d=>ez(cl((u-d-R.leve)/1.5));/* la chaîne descend dans le noir */if(rom<0){chaine(c,[[690,462],[697,468],[703,474],[706,482]],8.6,3,.28);chaine(c,[[706,482],[708,486],[709,489],[710,493]],8.6,2,.1)}const p=lui(c,s,q);umb(()=>UM.fils(c,s,p.att));
   /* la chaîne : elle blanchit, casse, et file dans le puits */if(ten>0)lueur(c,560,416,34+50*ten,.55*ten*(.6+.4*secoue),'236,242,255');
   if(rom>0&&rom<1.6){const g=rom,A=[p.att[3][0]+18+230*g*g+60*g,330+90*g+190*g*g];if(A[1]<470)chaine(c,[A,[lp(A[0],700,.35),A[1]+34*Math.sin(g*9)],[lp(A[0],700,.7),lp(A[1],460,.6)-40*Math.exp(-g*2)],[704+30*g,464]],9,Math.max(4,Math.round(19-13*g)),.5);
     if(g<.6){const v=g/.6;lueur(c,p.att[3][0]+22,p.att[3][1]+18,60+230*v,1-v,'255,255,255');const r=rn(5);for(let i=0;i<16;i++){const an=r()*TAU,d=(30+r()*150)*ez(v),X=p.att[3][0]+22+Math.cos(an)*d,Y=p.att[3][1]+18+Math.sin(an)*d+90*v*v;c.save();c.translate(X,Y);c.rotate(an+v*7);poly(c,[[-4,-1.6],[4,-1.2],[3,1.8],[-4,1.4]],T('fer',i%3?.8:.4));c.restore()}}}
