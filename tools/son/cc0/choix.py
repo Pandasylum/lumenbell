@@ -12,7 +12,7 @@ C = {
  'clochette':452379,'carillon':536731,'cascade-cloches':259191,'cloche-felee':76405,'cloche-fendue':78971,
  'cloche-allume':611113,'cloche-sourde-c1':(805156,0,2.7),'cloche-sourde-c3':802078,'glas':(329324,7.5,5.0),
  'anneau-tinte':767613,
- 'voix-cri':618193,'voix-dernier':(439518,42.3,2.9),'voix-inspire':826714,'voix-pleur':238501,'voix-pleurs-loin':172738,'voix-rage':319258,'cri':402861,
+ 'voix-cri':618193,'voix-inspire':826714,'voix-pleur':238501,'voix-pleurs-loin':172738,'voix-rage':319258,'cri':402861,
  'creature':699932,'ancien-rage':665881,'phare-rage':616350,'sansfond-rage':837799,'corne-brume':371290,'bateaux':113362,'cale':113361,'trappe':590950,
  'maree':222468,'lanterne-eau':451126,'lanterne-coule':539823,'lanterne-vibre':516739,'lampe-eteinte':242867,'garde-claque':319230,'murmure':193811,
  'egare-effort-1':714591,'egare-effort-2':661242,'egare-souffre':387153,'egare-tombe':417994,'egare-touche':163447,'egares-gemissent':764141,
