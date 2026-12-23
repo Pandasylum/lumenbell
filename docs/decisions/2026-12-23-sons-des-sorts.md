@@ -7,6 +7,6 @@ Demande de Kevin (audit, 23 déc.) : les sorts ayant été refaits, chaque son d
 - **C1** : le son part avec le geste et non plus au début de l'annonce (`SPELL_G`), l'élan s'entend juste avant le coup (`SPELL_A`) ; les pas suivent la table des pas du Colosse.
 - **C2** : les vagues sonnent l'eau, pas le vent (`SFX_EAU`) ; la lame de fond gronde en montant puis se brise. Les rayons de la Sans-Fond partent quand on les voit (`SFX_AVANT`). La queue des contres du Phare ne gonfle plus après le coup.
 - **C3** : un sort qui entoure le Veilleur sonne quand il se met à tourner (`LAUNCH3`, 3e et 4e valeurs) ; un blocage sonne la matière du sort (`BLOC3`) ; le brame de la première rage du Cerf s'entend.
-- **C4** : le trait de feu des contres a sa flamme ; chaque contre du Grand Blanc part avec le son de sa matière (`CONTRE3`) ; le miroir est en glace.
+- **C4** : le trait de feu des contres a sa flamme ; chaque contre de la phase III part avec le son de sa matière (`CONTRE3`) ; le miroir est en glace.
 - **Test** : `tests/audio.js` vérifie au C4 que chaque son est chargé dans sa phase, et au C1 que chaque nom des tables de sorts existe.
 - Non fait : le tutoriel n'a aucun son (à proposer). Musiques et scènes : recalées à part, non touchées.
