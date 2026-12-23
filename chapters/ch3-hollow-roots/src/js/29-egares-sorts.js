@@ -183,7 +183,7 @@ function vor(th,t){if(th.vy==null||S.ph===2)return null;const Dg=dgv(),res=th.re
   return{k,al,d,F,full:full&&d<0,tf:t-th.vy-F,C:CB(),ret:u}}
 /* chemin de la flamme : de la mèche à la boule, puis un tour et demi autour d'elle */
 const chem=(b,C,t)=>{const E=[C[0]+15,C[1]-7],m=[lerp(b[0],E[0],.45)+6,Math.min(b[1],E[1])-20];return v=>{if(v<=.62){const u=v/.62;return bz2(b,m,E,u)}const u=(v-.62)/.38,a=-.45-u*7.2,R=16.5*(1-u*.62);return[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86]}};
-const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y,s=w.s,ph=w.still?0:x*.065,id='w'+(th.ser?th.ser.id:0)+'.'+(th.i||0)+'.'+((th.ti*10)|0),m=me(th),V=!hid?vor(th,t):null;
+const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y+CTN.pied(th,d),s=w.s,ph=w.still?0:w.ph!=null?w.ph:x*.065,id='w'+(th.ser?th.ser.id:0)+'.'+(th.i||0)+'.'+((th.ti*10)|0),m=me(th),V=!hid?vor(th,t):null;
   /* la flamme penche, s'étire, quitte la mèche */
   let fl=1,pen=null;if(V&&(d<0||r!=='ok')){const q=V.k;fl=1-sm((q-.62)/.3);const b=m.b||[x-30,y-60],a=Math.atan2(V.C[1]-b[1],V.C[0]-b[0]),z=15*sm(q/.3);pen=[Math.cos(a)*z,Math.sin(a)*z*.7-2*z*.2]}
   if(!r){const o={id,k,ph,still:w.still?1:0,lit:0,fl,pen};if(held&&!hid&&th.ti-t<1.6)o.lit=cl(1-(th.ti-t)/1.6);
