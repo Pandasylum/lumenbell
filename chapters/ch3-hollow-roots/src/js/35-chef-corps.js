@@ -266,7 +266,7 @@ const RAM={};
     if(res||M.hx==null){M.hx=hd;M.hv=0;M.an=0;M.av=0;M.bd=0;M.bv=0}else{const n=Math.max(1,Math.round(dt*120)),h=dt/n;for(let i=0;i<n;i++){const a=(hd-M.hx)*420-M.hv*34;M.hv+=a*h;M.hx+=M.hv*h;const w=-M.hv*.055;M.av+=((w-M.an)*260-M.av*15)*h;M.an+=M.av*h;const z=-M.hv*9;M.bv+=((z-M.bd)*70-M.bv*7)*h;M.bd+=M.bv*h}}
     const ha=-(.22+M.hx)-lean*.0+br3*.012,dodo=heap<.5;
     /* ombre au sol */
-    if(dodo){c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(4,3,118,12,0,0,TAU);c.fill()}
+    if(dodo&&!(o.staff&&o.staff.air)){c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(4,3,118,12,0,0,TAU);c.fill()}
     /* cape */
     {const A=[toG([54,-108+br]),toG([32,-122+br]),toG([-4,-118+br])],fl=heap>.02?x=>mixn(-4,-122+Math.pow(Math.max(0,Math.abs(x-6)-40)/96,2)*34,heap):()=>-4;
       if(res||!M.cp){M.cp=capeInit(A);for(let i=0;i<70;i++)capeStep(M.cp,A,t-1.2+i/60,.3,fl)}
@@ -299,7 +299,7 @@ const RAM={};
     /* bras de devant et bâton */
     const sN=toG([-32,-102+br2]),hNt=toG(o.hN),[eN,hN]=ik(sN,hNt,toG(o.eN),UA,FA);
     const St=o.staff;let top=null,butt=null;const hp=St&&(St.free||hN);
-    if(St){St.a-=.13*(o.pl||0)*(1-kn);const d=[Math.cos(St.a),Math.sin(St.a)],dn=mixn(Math.max(96,Math.min(208,St.dn==null?152:St.dn)),206,o.gd||0),up=STF-dn;top=[hp[0]+d[0]*up,hp[1]+d[1]*up];butt=[hp[0]-d[0]*dn,hp[1]-d[1]*dn]}
+    if(St){St.a-=.13*(o.pl||0)*(1-kn);const d=[Math.cos(St.a),Math.sin(St.a)],dn=mixn(Math.max(St.bas||96,Math.min(208,St.dn==null?152:St.dn)),206,o.gd||0),up=STF-dn;top=[hp[0]+d[0]*up,hp[1]+d[1]*up];butt=[hp[0]-d[0]*dn,hp[1]-d[1]*dn]}
     seg(c,'uaN',[-28,-32,124,66],upArm(0),sN,eN,UA);rimS(c,sN,eN,17,12,.42,.4);
     if(St)RAM.staff(c,butt,St.a,t,rg,St.swing||0,B);
     seg(c,'faN',[-22,-32,112,64],foArm(0),eN,hN,FA);rimS(c,eN,hN,16,8,.45,.45);

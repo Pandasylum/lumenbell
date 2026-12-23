@@ -69,7 +69,7 @@ const SP={p1:{
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; contres de rage (foudre, planche c3-rages) : la lanterne se charge, la foudre touche à hitRage, durRage = durée de l'animation (pause, jamais un rythme) ; dernier assaut : hitFin = 0, la cinématique de fin (end) est le contre */
   /* racines du dos cassées par les contres de rage (29-egares-bande.js) : chute, rebond, puis le morceau s'efface de reste à efface (s) */
   casse:{chute:.6,rebond:.22,reste:2.2,efface:2.8},
-  ko:{end:8.4},                 /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
+  ko:{end:10.8},                /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
      arrive : renforts, ils entrent en villageois (walk), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; delay, step = départs */
@@ -79,8 +79,10 @@ const SP={p1:{
   /* cinématique d'entrée (s) : arr(j) = from + j*step, ils marchent walk s en villageois, puis roots et grow ; meneur qui fredonne (hum), recul (cam) */
   intro:{dur:11.6,from:2.8,step:.6,walk:1.8,wait:.2,roots:.4,grow:2.2,hum:[8.7,9.0,9.9],cam:[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.6,1.3,700,340],[10.2,1,480,270]],bars:[10,.7]},
   /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
-     (speed px/s) les repousse (push px) et les couche (lie s) ; glas de la cloche de la tour ; plan final (zoom de z à 1 en camT s) */
-  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,push:70,lie:1.0,glas:3.7,sigh:1.2,plan:4.5,camT:3.6,z:1.75},
+     (speed px/s) fait tomber chacun à sa façon (gestes : 29-fin-egares.js) ; marche = le Veilleur avance de pas px vers eux ; glas de la cloche de la tour, sigh s après le dernier soupir ;
+     cam = [instant, zoom, x, y]. Planche docs/planches/c3-defaites.html */
+  end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,bandes:2.5,marche:[6.1,7.9],pas:22,glas:7.5,sigh:1.2,
+    cam:[[0,1,480,270],[2.3,1,480,270],[4.3,1.12,560,330],[6.9,1.26,440,352],[7.7,1.26,436,350],[10.8,1.08,480,262]]},
 },p2:{
   /* Phase II · La Ramure : l'agglomérat (le chef hissé sur la masse des égarés). Sorts et temps de la planche validée c3-boss-p2 v2 et de la fiche § 4
      (secondes réelles depuis le départ du sort, tous sur PULSE) ; skin de la planche c3-boss-p2-agglomerat. Aucune de ces valeurs ne change un rythme selon la difficulté. */
@@ -128,8 +130,11 @@ const SP={p1:{
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
   intro:{arrive:5.8,fusion:7.5,dur:13.9},
-  ko:{end:10},                 /* chute : grande foudre, la masse se déchire en deux, le chef finit à genoux (planche « chute » de l'agglomérat) */
-  split:{from:.1,to:2.1,fall:[.5,2.2]}},p3a:{
+  ko:{end:12.8},               /* chute : cinématique de fin (fin, plus bas), puis la carte */
+  /* fin de la phase (s depuis le contre, la foudre tombe à big.hit ; planche docs/planches/c3-defaites.html) : les trois ronces cèdent, il rugit, plante son bâton pour retenir la souche, elle éclate (lache),
+     il touche le sol (sol), fait deux pas (pas1, pas2), lève le bâton (arme), la sève le quitte (perd), il tombe à genoux, le bâton bascule, la tête tombe, les racines passent sous le Veilleur (sous). cam = [instant, zoom, x, y] */
+  fin:{ronces:[3.72,2.4,1.95],rug:2.3,plante:3.02,lache:3.8,sol:4.52,pas1:[5.62,6.06],pas2:[6.2,6.68],arme:7.2,perd:7.6,genou:8.12,baton:[8.95,9.8],tete:[10.2,10.62],sous:10.7,bandes:2.2,
+    cam:[[0,1,480,270],[2.6,1,480,270],[3.7,1.03,590,264],[4.3,1,480,262],[4.62,1.05,560,300],[5.6,1.06,580,290],[7.1,1.02,520,268],[7.6,1.03,520,268],[8.5,1.24,560,360],[10.6,1.3,556,362],[11.8,1.1,430,325],[12.8,1.08,430,322]]}},p3a:{
   /* Phase III · partie 1 : la souche du Bois-Sourd (planche validée c3-boss-p3 v7, 8 déc. 2026 ; décision docs/decisions/2026-12-08-c3-p3-boss.md). Quatre sorts et leurs temps par difficulté
      (secondes réelles depuis le départ du sort, tous sur PULSE ; la difficulté ne change que le nombre d'éléments, les pièges et les tenues, jamais le rythme). Gestes : tap, ou tenir puis relâcher
      au contact (h/R/H : [début de la tenue, relâcher]). semis : h = pousses [temps, bas|haut], R = ronce à tenir. ronde : H = rondes, sw = essaim (tap). ves : o = [champignon, temps de l'éclatement],

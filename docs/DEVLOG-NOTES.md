@@ -450,3 +450,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : à l'entrée du Phare, elle arrache les pièces de l'épave une à une et bâtit sa tour sous les yeux du Veilleur.
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
+- C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
