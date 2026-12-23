@@ -185,7 +185,7 @@ const SP={p1:{
   rage1c:{hold:[[.9,1.8],[5.45,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[.6,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la mort du cerf, en secondes après le départ du contre (planche c3-cerf-fin) : trois coups de foudre (hit, b2, b3), il retombe (pose), brame muet jusqu'à muet, les trois racines de la lanterne cèdent (l1 à l3), elle touche le sol (lant), genoux, flanc, tête, yeux éteints (nuit), la forêt le reprend (pousse), marche du Veilleur [départ, arrivée], glas (glasN coups, tous les glasP s), fin du plan */
-  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05]},stomp:8.1,f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
+  ultc:{hold:[[.6,2.25],[5.4,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.5,rage:.55},
   fx:{keep:2.2},

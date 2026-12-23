@@ -142,9 +142,56 @@ A_.brame=(P,lt,Q)=>{let i=0,s=0;for(const t of Q.w){i+=bmp(lt-t+1.08,.24,.1);s+=
   P.bx=(P.bx||0)+18*i-22*s+30*r-30*c;P.neck+=.1*i-.17*s+.16*r-.15*c;P.head+=.1*i+.06*s+.14*r+.02*c;P.pitch+=.02*i-.04*s+.16*r-.1*c;P.drop=(P.drop||0)-5*i+9*s-6*r+11*c;P.jaw=Math.min(1,Math.max(P.jaw*.45,s,c)+.1);P.vein=Math.max(P.vein,.7*i,r);
   P.feet=appuis(lt,{fn:Q.w[0]!=null?[[Q.w[0]-.8,.16,-20,26]]:[],hf:[[Q.w[0]-.7,.18,12,14]]});if(r>0){P.feet.fn=[P.feet.fn[0]-24*r,P.feet.fn[1]-78*r];P.feet.ff=[P.feet.ff[0]-20*r,P.feet.ff[1]-62*r]}
   const z=sm(w(lt,Q.big+.3,Q.big+.9));if(z>0)for(const k in F0)P.feet[k]=[mix(P.feet[k][0],F0[k][0],z),P.feet[k][1]]}}
+/* ---- rages de la phase III : rugissement, coups portés de tout le corps, foudre reçue. Temps du jeu (SP.p3a / SP.p3b, CT) ---- */
+{const env=(v,a,h,d)=>v<=0?0:v<a?1-Math.pow(1-v/a,3):v<h?1:1-sm(w(v,h,d)),Zr=(M)=>M.concat([[99,0,0]]);
+A_.nm=null;A_.ca=999;
+/* la souche rugit : elle se tasse, arrache ses deux poings du sol, les abat, et le cri part avec le choc */
+const RUG=(u,D)=>{const c=.4*D,g=sm(w(u,0,.24*D))*(1-w(u,c-.05,c+.02)),e=env(u-c,.06,.5*D,.62*D),M=s=>Zr([[0,0,0],[.07*D,-10*s,2,0,.2],[.27*D,20*s,-104,2,1],[c-.07,24*s,-112,0,1],[c,0,2,1,.15],[c+.02,0,2]]);
+  return{L:su(M(1),u),R:su(M(-1),u),penche:.05*g-.085*e+.02*Math.sin(u*27)*e,tasse:.035*g+.03*e-.06*bmp(u-c,.04,.2),choc:[[c,-264,1.5],[c,268,1.5]],tremble:1*g+4.2*e,seve:.3*g+.9*e,jaw:.2*g+e}};
+/* un coup : elle se penche du côté opposé, puis tombe dedans */
+const COUP=(lt,Q)=>{let p=0,t=0,z=0;for(const [h,s,f]of Q){const a=bmp(lt-h+.5,.36,.12),b=env(lt-h+.03,.06,.12,.46);p+=s*f*(.06*a-.1*b);t+=f*(.035*a-.05*b);z+=2.4*f*env(lt-h,.02,.05,.3)}return{p,t,z}};
+/* la foudre : bras levés pour se couvrir, puis arrachés vers le ciel, second éclair, et ils retombent */
+const FD=(u,s,one)=>{const h=CT.hit,H2=h+CT.b2,M=q=>Zr([[0,0,0],[h-.62,0,0],[h-.24,(q>0?92:-92),-196,2,.9],[h-.02,(q>0?104:-104),-214,0,1],[h+.08,-q*36,-236,2,1],[H2-.02,-q*26,-214,0,1],[H2+.08,-q*64,-250,2,1],[H2+.36,-q*56,-214,0,.7],[H2+.62+(q<0?.12:0),0,2,1,.1],[H2+.9,0,0]]);
+  const e=env(u-h,.05,.26,.36),f=env(u-H2,.05,.24,.7),r=bmp(u-H2-.6,.16,.6);
+  return{L:su(M(1),u),R:su(M(-1),u),penche:.05*sm(w(u,h-.6,h-.1))*(1-w(u,h-.02,h+.03))+s*(.12*e+.15*f)+.07*r,tasse:-.03*bmp(u-h+.5,.4,.12)+.06*e+.07*f-.075*bmp(u-H2-.6,.07,.4),choc:[[H2+.62,-264,1.5]].concat(one?[]:[[H2+.74,268,1.5]]),tremble:4.5*e+5*f,seve:0,jaw:.7*Math.max(e,f)+.2*r}};
+const EV={rage1s:R=>[[R.fists[0],1,1.1],[R.fists[1],-1,1],[R.port[0]-.6,1,.5],[R.roots[0],-1,1],[R.roots[1],1,1]],
+ rage2s:R=>R.slamL.map(t=>[t,1,1.1]).concat(R.slamR.map(t=>[t,-1,1.1]),[[R.port-.6,1,.5],[R.trap,-1,1.2]]),
+ ults:R=>[[R.hold[0][1]-.25,1,1.5],[R.port-.75,1,1.4]].concat(R.roots.map((t,i)=>[t-.1,i%2?-1:1,.95]),[[R.hold[1][1],1,1.25]])};
+/* dernier assaut : il ne lui reste qu'un bras, il s'en sert pour tout : il l'enfonce pour les racines, pousse le porteur, martèle le sol, puis balaie */
+const BU=(lt,R)=>{const a=R.hold[0][0],b=R.hold[0][1],p=R.port-1,M=[[0,0,0],[.9,-14,-92,2,1],[1.15,-14,-98,0,1],[1.36,0,2,1,.1],[a,0,4],[b-.5,26,-126,2,1],[b-.2,30,-134,0,1],[b-.06,0,3,1,.1],[b+.3,0,0],[p-.45,0,0],[p-.05,48,-104,2,1],[p+.12,54,-108,0,1],[p+.26,-64,-34,1,.9],[p+.46,-68,-30,0,.8],[p+.8,0,0,0,.4],[99,0,0]];return su(M,lt)};
+/* poing abattu au sol : il descend en arc par-dehors (tout droit, il passait contre l'épaule et le bras se retournait) */
+const ARC={rage1s:R=>[[R.fists[1],'R'],[R.roots[0],'R'],[R.roots[1],'L']],rage2s:R=>R.slamR.concat([R.trap]).map(t=>[t,'R'])};
+/* o : ce que la scène du jeu demande (bras déjà en mouvement) ; rend ce qu'attend sceneStump */
+A_.souR=(lt,T,o,A)=>{const g=GS(),nm=A_.nm,fx=A_.ca<900?lt-A_.ca:-1;let q;
+  if(EV[nm]){const R9=dk3(T3[nm]),c=COUP(lt,EV[nm](R9));q={L:nm==='ults'&&lt<R9.port+.2?BU(lt,R9):[0,0],R:[0,0],penche:c.p,tasse:c.t,tremble:c.z,seve:0,jaw:0,choc:nm==='ults'?[[1.36,-264,1.4],[R9.hold[0][1]-.06,-264,1.5]]:[]};
+    if(nm!=='ults'&&fx>CT.hit-.7){const d=FD(fx,nm==='rage2s'?-1:1,nm==='rage2s');d.penche+=c.p;d.tasse+=c.t;d.t0=A_.ca;q=d}}
+  else if(g.roar&&!nm){lt=T-g.roar.t0;q=RUG(lt,g.roar.t1-g.roar.t0)}else return null;
+  if(ARC[nm])for(const [t,n]of ARC[nm](dk3(T3[nm]))){const a=A[n],d=w(lt,t-.65,t-.45),b=Math.sin(Math.PI*d*d)*(n==='L'?-1:1);if(a&&b){a.fi=[a.fi[0]+120*b,a.fi[1]];a.el=[a.el[0]+70*b,a.el[1]-30*Math.abs(b)]}}
+  for(const n of['L','R']){const a=A[n];if(!a)continue;const m=q[n],s=n==='L'?-1:1,hv=cl(-m[1]/150,0,1);if(!m[0]&&!m[1])continue;a.fi=[a.fi[0]+m[0],a.fi[1]+m[1]];a.el=[a.el[0]+m[0]*.5+s*26*hv,a.el[1]+m[1]*.62];a.open=m[2]==null?a.open:mix(a.open,m[2],sm(w(hv,0,.2)));a.dir=[mix(a.dir[0],s*.25,hv),mix(a.dir[1],-1,sm(hv*1.6))]}
+  const O=o.S||{},u=q.t0!=null?lt-q.t0:lt,vm=Math.max(O.vein||0,q.seve||0),S_={lean:(O.lean||0)*.4+q.penche*1.5,shake:(O.shake||0)+(q.tremble||0),jaw:Math.max(q.jaw||0,Math.min(.6,Math.abs(q.penche)*5))};if(vm)S_.vein=vm;if(q.jaw>.4)S_.trail=Math.max(O.trail||0,.5*q.jaw);
+  return{A,S:S_,fin:S=>{S.bs=[S.bs[0]*(1-q.tasse*1.05),S.bs[1]*(1+q.tasse*1.5)]},sol:c=>q.choc.forEach(([t,x,f],i)=>{const v=u-t;if(v<0||v>.8)return;shards(c,STX+x,STY+8,v,Math.round(7*f),TE,130*f,i*7+3);SN.motte(c,STX+x,STY+10,Math.sin(Math.min(1,v/.4)*Math.PI)*.8*f,54,i+5)})}};
+/* ---- le Cerf ---- */
+const plus=(P,f)=>{P.feet=P.feet||{};for(const k in F0_){const b=P.feet[k]||[F0_[k][0]+(P.bx||0),F0_[k][1]];P.feet[k]=[b[0]+f[k][0]-F0_[k][0],b[1]+f[k][1]-F0_[k][1]]}},
+ F0_={fn:[-122,0],ff:[-80,-9],hn:[118,0],hf:[154,-9]};
+const ap=(u,Q)=>{const f={};for(const k in F0_){let x=0,y=0;for(const [t,d,X_,H]of Q[k]||[]){const q=w(u,t,t+d);if(q<=0)break;const a=x;x=mix(a,X_,sm(q));y=H*Math.sin(Math.PI*q)}f[k]=[F0_[k][0]+x,F0_[k][1]-y]}return f};
+const ad=(P,o)=>{for(const k in o)P[k]=(P[k]||0)+o[k]};
+/* il brame : tête basse, il gratte la terre, puis se dresse et le cri part vers le ciel */
+A_.rugit=(P,T)=>{const r=GS().roar;if(!r)return P;const u=T-r.t0,D=r.t1-r.t0,c=.4*D,g=sm(w(u,0,.26*D))*(1-w(u,c-.1*D,c)),e=env(u-c+.02,.09,.46*D,.6*D),n=Math.sin(u*31)*e;
+  ad(P,{neck:-.5*g+.3*e+.012*n,head:-.12*g-.5*e+.03*n,pitch:-.05*g+.09*e,drop:12*g-4*e,bx:16*g-8*e});P.jaw=.25*g+e;P.ear=Math.max(g,e);P.vein=.4*g+.8*e;
+  plus(P,ap(u,{fn:[[.04*D,.13*D,-26,30],[.17*D,.1*D,10,3],[c-.06,.12*D,0,20]],hf:[[c-.04,.14*D,12,14],[.84*D,.12*D,0,8]]}));return P};
+A_.cerR=(nm,P,lt,ca)=>{const R=dk3(T3[nm]),sweet=lt<ca+CT.hit;
+  for(const t of R.raf||[]){const a=bmp(lt-t+.34,.2,.1),b=env(lt-t+.05,.06,.09,.3);ad(P,{bx:22*a-26*b,neck:.13*a-.1*b,head:.16*a-.12*b,pitch:.03*a-.045*b,drop:-4*a+9*b});P.jaw=Math.max(P.jaw||0,.5*b);P.ear=Math.max(P.ear||0,b);P.vein=Math.max(P.vein||0,.8*b)}
+  for(const t of(R.stomps||[]).concat(R.stomp!=null?[R.stomp]:[])){const a=bmp(lt-t+.95,.34,.16),b=env(lt-t+.45,.06,.14,.5);ad(P,{bx:10*a-14*b,neck:.1*a-.16*b,head:-.08*a+.1*b,pitch:.085*a-.06*b,drop:-6*a+14*b});P.jaw=Math.max(P.jaw||0,.6*b)}
+  if(nm!=='rage1c'){const k=bmp(lt-.55,.35,1.2);ad(P,{head:.1*Math.sin(lt*7)*k,neck:.05*Math.sin(lt*7+.7)*k});P.ear=Math.max(P.ear||0,k)}
+  if(nm==='ultc')return P;const u=lt-ca,h=CT.hit,H2=h+CT.b2;if(u<h-.45)return P;
+  /* la tornade monte sous lui : il piétine ; la foudre le dresse, le second éclair le secoue ; il s'écroule sur les genoux, puis se relève */
+  const p=sm(w(u,h-.42,h-.12))*(1-w(u,h-.02,h+.04)),e=env(u-h,.06,.3,.42),f=env(u-H2,.05,.26,.56),l=env(u-H2-.4,.17,.5,1.15),z=Math.sin(u*64)*Math.max(e,f),v=u-h;
+  const k0=v>0?1-sm(w(v,0,.12)):1;P.jaw=Math.max((P.jaw||0)*k0,e,f);
+  ad(P,{neck:.14*p+.16*e+.24*f-.42*l,head:-.1*p-.36*e-.46*f+.2*l+.02*z,pitch:.02*p+.2*e+.13*f-.13*l,drop:-4*p-12*e-6*f+34*l,bx:8*p+24*e+30*f+16*l+2.5*z});P.ear=Math.max(p,e,f);P.eyes=v>0?1-.85*env(v,.05,1.1,1.75):1;
+  plus(P,ap(u,{fn:[[h-.4,.14,8,24],[h-.2,.14,0,26],[h+.04,.2,30,64],[H2+.3,.16,-6,30],[H2+1.05,.24,0,24]],ff:[[h-.3,.14,8,20],[h+.02,.22,26,54],[H2+.34,.16,14,26],[H2+1.22,.24,0,20]],hn:[[h-.34,.14,8,14],[h+.1,.17,30,18],[H2+.9,.22,0,14]],hf:[[h-.24,.14,8,12],[h+.2,.17,30,16],[H2+1.08,.22,0,12]]}));return P}}
 return A_})();
 
-function sceneStump(c,lt,T,o){o=o||{};const wd=GS().wd||{},G=o.nm?GES.souche(o.nm,lt,T,o):null,A=G?G.A:o.A||armsRest(T);if(wd.armR)delete A.R;
+function sceneStump(c,lt,T,o){o=o||{};const wd=GS().wd||{},A0=o.A||armsRest(T),G=o.nm?GES.souche(o.nm,lt,T,o):GES.souR(lt,T,o,A0),A=G?G.A:A0;if(wd.armR)delete A.R;
   const S=stumpLife(stumpPose(Object.assign({t:T},wd.crown?{crown:1,crownFall:1}:{},wd.armR?{sh:{R:'torn'}}:{},o.S||{},G?G.S:{})),A,T,lt,G?null:o.hits);if(G)G.fin(S);
   frame(c,T,Object.assign({piece:!!wd.crown||undefined,under:wd.armR?c=>armDown(c,1):null,boss:c=>{drawStump(c,S);drawArms(c,S,A,o.vein);if(G)G.sol(c)}},o.F||{}))}
 
@@ -461,9 +508,10 @@ reg('ults',18,(c,lt,T)=>{
   const R=dk3(T3.ults),lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),ts=ca+CT.hit+R.split,X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);
   const A=armsRest(T);if(tk>=.5)delete A.R;const dig=sm(pg(lt,1.4,1.8))*(1-sm(pg(lt,2.9,3.2)));A.L.fi=[A.L.fi[0],A.L.fi[1]+40*dig];RT.forEach(ti=>{const q=bump(lt,ti-.4,ti-.12,ti+.15);if(q>0){A.L.fi=[A.L.fi[0],A.L.fi[1]-80*(1-Math.abs(q*2-1))];A.L.open=.2}});sweepL(A.L,lt,R.hold[1][1]);
   const e1=R.hold[0][1],u=ez(pg(lt,1.6,2.4))*(lt<e1?1:0),sq=lt>e1-.6&&lt<e1?pg(lt,e1-.6,e1):0,rg=.6;
+  const G=GES.souR(lt,T,{S:{vein:rg,trail:rg}},A);
   frame(c,T,{cu:lt-ca,big:1,piece:1,rage:lt<ca?rg:0,shake:(lt<1.6?2:0)+cShake(lt-ca,1),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,tk);chunks(c,CLODS,lt+2);etau(c,u,sq,T)},
-    boss:c=>{if(lt>=ca+CT.hit){BN.naissance(c,lt-ca-CT.hit,T,{stumpPose,armsRest,STX,STY,CX,CY});return}if(lt<ts){const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1},vein:Math.max(rg,pg(lt,ts-.6,ts)),trail:rg,shake:1.2+cStun(lt-ca)*2+pg(lt,ts-.5,ts)*4});drawStump(c,S);drawArms(c,S,A,rg)}else emergence(c,lt,T,ts)},
+    boss:c=>{if(lt>=ca+CT.hit){BN.naissance(c,lt-ca-CT.hit,T,{stumpPose,armsRest,STX,STY,CX,CY});return}if(lt<ts){const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1},vein:Math.max(rg,pg(lt,ts-.6,ts)),trail:rg,shake:1.2+cStun(lt-ca)*2+pg(lt,ts-.5,ts)*4});if(G){S.lean=(S.lean||0)+G.S.lean;S.shake+=G.S.shake;S.jaw=G.S.jaw;S.bs=S.bs||[1,1];G.fin(S)}drawStump(c,S);drawArms(c,S,A,rg);if(G)G.sol(c)}else emergence(c,lt,T,ts)},
     mid:c=>{RG.dim(c,vk);porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>groundTell(c,X[i],GYW+8,lt,ti,30,RG.lead(ti,RT)));RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
     over:(c,L)=>{hitFx(c,lt,taps,101);releaseFx(c,lt,H_,'bark');contre(c,lt,ca,L,TRUNK,'tir',105,{big:1,r:70});BN.eclatsN(c,lt-ca-CT.hit,{shards,STX,STY,CX,CY});}})});
 
@@ -618,9 +666,9 @@ function stagCombo(lt,T,o){const P={t:T,x:CX,pal:o.pal,bloom:o.bloom||0,open:o.o
   P.feet.fn=[-120-100*low-20*jab,0];P.feet.ff=[-78-90*low,-9];
   for(const ti of o.stomps||[]){const k=stompLift(lt,ti);if(k>0)P.feet.fn=[P.feet.fn[0]-10*k,-46*k]}
   if(o.rear){const [a,b]=o.rear,r=bump(lt,a,a+.6,b);if(r>0){P.pitch+=.32*r;P.neck+=.04*r;P.head+=.12*r;P.jaw=r;P.feet.fn=[-150,-110*r];P.feet.ff=[-112,-96*r]}}
-  if(o.charge){const [a,b]=o.charge,run=pg(lt,a,b),rec=lt>b?ez(pg(lt,b,b+.5)):0,ret=sm(pg(lt,b+.9,b+2.4));if(lt>a-.4&&lt<b+2.4){const l2=Math.min(1,ez(pg(lt,a-.4,a)))*(1-sm(pg(lt,b+.4,b+1.1)));
-    P.x=lt<b?lerp(CX,CX-(158),ei(run)):lerp(lerp(CX-(158),CX-(118),rec),CX,ret);P.neck=-.9*l2;P.head=-.45*l2;P.pitch=-.06*l2+rec*(1-ret)*.12;P.bx=0;
-    const amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(amp>0){{const gR=lt>=b,gP=gR?.1+Math.abs(P.x-(CX-170))/.84/72:.42+Math.abs(P.x-CX)/.84/190;P.feet=BN.foulee(gP,(gR?22:40)*Math.min(1,amp/(gR?18:30)),1,gR);P.gal=gR?0:Math.min(1,amp/30);P.gp=gP}}else P.feet={}}}
+  if(o.charge){const [a,b,r0=.9,r1=2.4,xb=CX-72]=o.charge,run=pg(lt,a,b),rec=lt>b?ez(pg(lt,b,b+.5)):0,ret=sm(pg(lt,b+r0,b+r1)),X0=lerp(CX,CX+58,sm(pg(lt,a-.4,a-.03))),XB=xb,XR=XB+46;if(lt>a-.4&&lt<b+2.4){const l2=Math.min(1,ez(pg(lt,a-.4,a)))*(1-sm(pg(lt,b+.4,b+1.1)));
+    P.x=lt<b?lerp(X0,XB,ei(run)):lerp(lerp(XB,XR,rec),CX,ret);P.neck=-.9*l2;P.head=-.45*l2;P.pitch=-.06*l2+rec*(1-ret)*.12;P.bx=0;
+    const amp=lt<b?36*Math.min(1,run*4):lt>b+.9&&ret<1?18:0;if(amp>0){{const gR=lt>=b,gP=gR?.1+Math.abs(P.x-(CX-170))/.84/72:.42+Math.abs(P.x-X0)/.84/190;P.feet=BN.foulee(gP,(gR?22:40)*Math.min(1,amp/(gR?18:30)),1,gR);P.gal=gR?0:Math.min(1,amp/30);P.gp=gP}}else P.feet={}}}
   return P}
 /* ---------- la harde (rages du cerf, planche c3-rages) : cerfs de brume et de feuilles, silhouettes mates du cerf avec un liseré clair côté lune ;
    un calque par foulée, peint une fois (pré-rendu). Ils galopent sur l'horizon, devant la lune ; au contre ils se défont en feuilles qui montent ---------- */
@@ -640,7 +688,7 @@ function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60
 reg('rage1c',11,(c,lt,T)=>{
   const R=T3.rage1c,H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
   const ch=[R.hold[1][0]+.1,R.hold[1][1]],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.4,1.8],stomps:taps,charge:ch});
-  if(w>0&&w<1){P.pitch+=.12*Math.sin(w*Math.PI);P.jaw=1}
+  GES.cerR('rage1c',P,lt,ca);
   const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];
   frame(c,T,{cu:lt-ca,rage:rg*(1-cStorm(lt-ca)),shake:bump(lt,e1-.47,e1-.45,e1-.05)*5+contreShake(lt,ca)+bump(lt,ch[1]-.02,ch[1],ch[1]+.4)*6+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.25)*3,0),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);hardeVient();
@@ -661,7 +709,7 @@ reg('rage1c',11,(c,lt,T)=>{
 reg('rage2c',10,(c,lt,T)=>{
   const R=T3.rage2c,H_=R.hold,raf=R.raf,taps=raf.concat([R.stomp]),ca=CA(),p4=lt>ca+CT.hit,rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.4));
   const P=stagCombo(lt,T,{pal:p4?4:3,bloom:1,open:1,grow:p4?1:0,trail:p4?.6:.2,vein:rg,antN:breakAnt(lt,p4?ca+CT.hit:null),jabs:raf,stomps:[R.stomp],low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.5,5.9)))});
-  if(lt<2.3){const r=bump(lt,.2,.6,2.2);P.head+=.15*r;P.jaw=r*.6}
+  if(lt<2.3){const r=bump(lt,.2,.6,2.2);P.head+=.15*r;P.jaw=r*.6}GES.cerR('rage2c',P,lt,ca);
   const V=RGT.vc,hit=ca+CT.hit,vk=RG.k(lt,V.r2[0],V.r2[1],hit,V.r2[2])*RG.fade('rage2c',T);   /* la nuit tombe, la harde revient sur l'horizon ; au contre elle se défait en feuilles */
   frame(c,T,{cu:lt-ca,mute:p4,rage:rg*(1-cStorm(lt-ca)),shake:contreShake(lt,ca),hero:heroCombo(lt,taps,H_,ca),under:c=>{RG.veil(c,vk);armDown(c,1);if(lt<hit)hardeBack(c,lt,T,1)},boss:c=>stag(c,P),
     mid:c=>{RG.dim(c,vk);stompOnde(c,lt,R.stomp,CX-140);porteur(c,lt,T,H_[0][1],{crown:1,k:1})},
@@ -740,15 +788,15 @@ function bois2(c,e){const P0=P2.ramure.sol[1],q=cl((e-.6)/1.4,0,1),x=q<.35?lerp(
 const prepare=()=>{bf();eclats(null,-1)};
 return{scene,hero,bois2,prepare}})();
 reg('ultc',1e9,(c,lt,T)=>{   /* sans fin : le cerf reste couché derrière la carte de fin */
-  const R=dk3(T3.ultc),u=lt,H_=R.hold,raf=R.raf,taps=raf.concat([R.stomp]),ca=CA(),imp=ca+CT.hit;
+  const R=dk3(T3.ultc),u=lt,H_=R.hold,raf=R.raf,taps=raf,ca=CA(),imp=ca+CT.hit;
   if(u>=imp){FIN_.scene(c,u,T,u-ca);return}
-  const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,stomps:[R.stomp],low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[R.hold[1][0]+.1,R.hold[1][1]]});
-  if(u<2.3){const r=bump(u,.2,.6,2.2);base.head+=.15*r;base.jaw=r*.6}
+  const base=stagCombo(Math.min(u,imp),T,{pal:4,bloom:1,open:1,grow:1,trail:.6,vein:.4,antN:ANT_REST,jabs:raf,low:lt=>ez(pg(lt,2.4,3.0))*(1-sm(pg(lt,5.0,5.3))),charge:[R.hold[1][0]+.1,R.hold[1][1],.35,1.4,CX-120]});
+  if(u<2.3){const r=bump(u,.2,.6,2.2);base.head+=.15*r;base.jaw=r*.6}GES.cerR('ultc',base,Math.min(u,imp),ca);
   const V=RGT.vc,vk=Math.min(1,RG.k(u,V.fin[0],V.fin[1],imp,V.fin[2]))*RG.fade('ultc',T)*V.finK;   /* la harde entière couvre l'horizon, la nuit plus noire ; au contre elle se défait en feuilles, la lune revient pour la chute */
   frame(c,T,{mute:1,cu:u-ca,big:1,rage:u<ca?.55:0,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1),hero:heroCombo(u,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))},boss:c=>stag(c,base),
-    mid:c=>{RG.dim(c,vk);stompOnde(c,u,R.stomp,CX-140);porteur(c,u,T,H_[0][1],{crown:1,k:0})},
-    over:(c,L)=>{hitFx(c,u,taps,141);releaseFx(c,u,H_,'dust');contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56})}})});
+    mid:c=>{RG.dim(c,vk);porteur(c,u,T,H_[0][1],{crown:1,k:0})},
+    over:(c,L)=>{hitFx(c,u,taps,141);releaseFx(c,u,H_,'dust');leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false);contre(c,u,ca,L,CHEST,'tornade',145,{big:1,gy:CY+4,gx:CX-60,r:56})}})});
 
 /* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
 const CHX=700,CHY=474,CHR=800;            /* il est tombé à x 700 (fin de la P2) ; il recule jusqu'à x 800 avant l'invocation */
@@ -824,9 +872,9 @@ function thList(g,sp){const out=[];for(const th of g.th||[]){if(th.ser!==sp.ser|
   out.push({b:th.ti-sp.st,g:th.g,res:th.res,rt:(th.okT!=null?th.okT:th.mT!=null?th.mT:th.ti)-sp.st})}return out}
 function layers(t){const g=GS(),out=[],ct=ctrLayer(t);if(ct)out.push(ct);   /* le contre d'un sort simple, sous la scène suivante si elle commence (son boss l'emporte) */
   for(const sp of g.sps||[]){const Z=SC[sp.nm],lt=t-sp.st;if(!Z||lt<-.05||lt>Z.d)continue;
-    CAV=g.cfx&&g.cfx.ser===sp.ser?g.cfx.t0-sp.st:999;CRV=S.crush&&S.crush.ser===sp.ser?S.crush.t0-sp.st:999;VXS=vHolds(g,sp);THS=thList(g,sp);RAGESC=Z.rage;LY=null;Z.fn(null,lt,t);if(LY){LY.F.vxs=VXS;LY.F.st=sp.st;out.push(LY)}}
+    CAV=g.cfx&&g.cfx.ser===sp.ser?g.cfx.t0-sp.st:999;CRV=S.crush&&S.crush.ser===sp.ser?S.crush.t0-sp.st:999;VXS=vHolds(g,sp);THS=thList(g,sp);RAGESC=Z.rage;LY=null;GES.nm=sp.nm;GES.ca=CAV;Z.fn(null,lt,t);GES.nm=null;GES.ca=999;if(LY){LY.F.vxs=VXS;LY.F.st=sp.st;out.push(LY)}}
   if(!out.some(l=>l.F.boss)){RAGESC=false;LY=null;CAV=999;
-    if((g.part||1)===2)frame(null,t,{shell:1,debris:99,under:c=>armDown(c,1),boss:c=>stag(c,Object.assign({t,neck:Math.sin(t*.8)*.02,head:Math.sin(t*.6+1)*.03},{pal:2}))});
+    if((g.part||1)===2)frame(null,t,{shell:1,debris:99,under:c=>armDown(c,1),boss:c=>stag(c,Object.assign({t,neck:Math.sin(t*.8)*.02,head:Math.sin(t*.6+1)*.03},{pal:2},GES.rugit({neck:Math.sin(t*.8)*.02,head:Math.sin(t*.6+1)*.03},t)))});
     else sceneStump(null,0,t,{});
     out.unshift(LY)}
   return out}

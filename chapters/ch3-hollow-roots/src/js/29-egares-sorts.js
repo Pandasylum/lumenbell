@@ -225,7 +225,7 @@ const clo=c=>{const G=['#8e4a12','#d08322','#ffbe4a','#fff0b8'];vol(c,'M-9 -2 C-
 function cloche(c,x,y,s,al,rot,jig,bat){if(al<=0)return;c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot||0);c.save();c.rotate((bat||0));c.fillStyle='#ffd97a';c.strokeStyle='#d08322';c.lineWidth=3*s;c.beginPath();c.moveTo(0,60*s);c.lineTo(0,88*s);c.stroke();c.beginPath();c.arc(0,93*s,7*s,0,TAU);c.fill();c.restore();spr(c,'clo',[-58,-24,116,120],clo,0,0,0,s*(1+(jig||0)),s*(1-(jig||0)*.6));c.restore()}
 const srcOK=(ser,f)=>{const o=ser.th.filter(x=>x.res==='ok'&&f(x));return o.length?o[o.length-1]:null};
 const CTR={
-  fin(){},r1(u,L,ser){counterP1(u,L,false)},   /* dernier assaut : son contre est la cinématique de fin (drawEnd) */
+  fin(){},r1(u,L,ser){counterP1(u,L,false,CTN.on)},   /* dernier assaut : son contre est la cinématique de fin (drawEnd) */
   bell(u,L,ser){const th=srcOK(ser,x=>x.k==='ecorce'),src=th?th.src:LD,tb=TOWER,T0=chest(src),top=[T0[0],T0[1]-236],by=T0[1]-120;
     /* la lueur file de la lanterne à la cloche de la tour, qui balance */
     const q=cl(u/.15);if(u<.3){const [fx,fy]=traj(L,[lerp(L[0],tb[0],.35),Math.min(L[1],tb[1])-70],tb);const a=sm(q),b=sm(cl((u-.09)/.17));FX_.ruban(X,fx,fy,b*.98,a,1,TN,TR.fort);if(q<1)goutte(X,fx(a),fy(a),Math.atan2(fy(a)-fy(Math.max(0,a-.03)),fx(a)-fx(Math.max(0,a-.03))),6,1)}
@@ -273,8 +273,8 @@ const CTR={
 /* la flamme empruntée revient à sa bougie */
 function retour(u,c0,j){const q=cl((u-.72-j*.05)/.4);if(q<=0||q>=1)return;const T0=chest(LD),e=sm(q),[fx,fy]=traj(T0,[lerp(T0[0],c0[0],.5),T0[1]-60],c0);FX_.ruban(X,fx,fy,Math.max(0,e-.22),e,.7,TN,TR.flam);goutte(X,fx(e),fy(e),Math.atan2(fy(e)-fy(Math.max(0,e-.03)),fx(e)-fx(Math.max(0,e-.03))),4,1)}
 /* contre de rage : la charge et la foudre sont celles du jeu (GF1) ; le feu court au sol jusqu'au meneur */
-const counterP1=(u,L,ult)=>{const Q=SL[LD],tg=[Q.x-14,Q.y-200*Q.s],hit=ult?P1.end.boom:P1.riposte.hitRage,run=ult?P1.end.channel:BIGR.run;GF1.charge(X,u,L,run);
-  if(!ult&&u>.28&&u<hit+.5){const f=cl((u-.28)/.5),e=sm(f),z=1-sm((u-hit)/.45),a=[L[0]+10,HYF+5],bx=Q.x-34,at=v=>[lerp(a[0],bx,v),HYF+5+Math.sin(v*13)*3];for(let i=0;i<22;i++){const v=i/21;if(v>e)break;const p=at(v),h=(20*Math.exp(-(e-v)*2.2*(f<1?1:.6))+8)*z*(.75+.3*Math.sin(TN*17+i*2.1));flammeA(X,p[0],p[1]+2,6*z,h,4*Math.sin(TN*7+i),TN*13+i,.95)}if(f<1)FX_.ruban(X,v=>at(v)[0],v=>at(v)[1]-4,Math.max(0,e-.3),e,1.4,TN,TR.fort)}
+const counterP1=(u,L,ult,pend)=>{const Q=SL[LD],tg=[Q.x-14,Q.y-200*Q.s],hit=ult?P1.end.boom:P1.riposte.hitRage,run=ult?P1.end.channel:BIGR.run;GF1.charge(X,u,L,run);
+  if(!ult&&u>.28&&u<hit+.5){const f=cl((u-.28)/.5),e=sm(f),z=1-sm((u-hit)/.45),a=[L[0]+10,HYF+5],bx=Q.x-34,at=pend?CTN.meche(L):v=>[lerp(a[0],bx,v),HYF+5+Math.sin(v*13)*3];for(let i=0;i<22;i++){const v=i/21;if(v>e)break;const p=at(v),h=(20*Math.exp(-(e-v)*2.2*(f<1?1:.6))+8)*z*(.75+.3*Math.sin(TN*17+i*2.1));flammeA(X,p[0],p[1]+2,6*z,h,4*Math.sin(TN*7+i),TN*13+i,.95)}if(f<1)FX_.ruban(X,v=>at(v)[0],v=>at(v)[1]-4,Math.max(0,e-.3),e,1.4,TN,TR.fort)}
   if(!ult){GF1.apotheose(X,u,hit,tg,HYF+4);GF1.foudre(X,u,hit,tg,ult,HYF+4);if(u>=hit){frappe(X,tg,u-hit,120,61,HYF+10);eclats(X,tg[0],tg[1],u-hit,20,[BOIS[2],BOIS[3],VE[2],AMB[2]],320,61,HYF+10)}}};
 
 /* ===== la fin : les flammes convergent, le bouclier enfle, l'onde roule sur eux ===== */
