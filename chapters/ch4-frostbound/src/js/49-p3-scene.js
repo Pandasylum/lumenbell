@@ -63,7 +63,7 @@ function sampleR(keys,t){let i=1;while(i<keys.length-1&&keys[i][0]<=t)i++;const 
 /* ---------- le Veilleur ---------- */
 /* le Veilleur, tel que le joueur le mène (S.g3.act) ; pose, k, options du dessin commun, garde, dôme */
 function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,dome:0,flip:1},d=x=>gt-x;
-  if(sg.walk){if(t<sg.walk[0]){v.pose='walk';v.opt={dx:lp(-330,0,t/sg.walk[0])}}else if(t>sg.walk[1]&&t<sg.walk[1]+1.8){v.pose='raise';v.k=ez(S01(t,sg.walk[1],.35))*(1-ez(S01(t,sg.walk[1]+1.4,.4)))}return v}
+  if(sg.walk)return ENT3.heros(t,v);
   if(S.hp<=0){v.pose='fall';v.k=gt-S.t0;return v}
   for(const b of sg.beats){if(b.k==='mirB')v.flip=lp(1,-1,ez(S01(t,b.t-.62,.16))*(1-ez(S01(t,b.t+.62,.16))));if(b.k==='souv'||b.k==='arrache')v.opt.glow=Math.max(v.opt.glow||0,lp(.25,1,ez(S01(t,b.t+.1,.5))*(1-ez(S01(t,b.t+.95,.45)))))}
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
@@ -184,7 +184,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
   if(fixe){sh=0;z=1}
   c.save();TF.cam(c,430,300,fixe);if(z>1.0005){c.translate(430,300);c.scale(z,z);c.translate(-430,-300)}if(!fixe)sh+=S.shake*.35;if(sh>0&&LB.access.get('shake'))c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
-  if(arch)roomBack(c,T);else voidBack(c,T);
+  if(sg.walk)ENT3.cam(c,t);if(arch)roomBack(c,T);else voidBack(c,T);
   if(R&&R.back)R.back(c,t,T,sg);
   if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th)}
   const X={T,S:Rq,R:H,wo:{lx:VX+60,ly:HY-140},back:[],front:[],books:[],mir:0},wo=X.wo;if(v.flip===1&&!v.opt.dx){const up=v.pose==='idle'?0:v.pose==='raise'?v.k*26:26;wo.ly-=up}
@@ -194,7 +194,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   if(!arch){isle4(c,T);snow(c,T,.35)}
   for(const b of sg.beats)ARMS.sign(c,b,t,sg);
   /* sorts : ce qui passe derrière le Veilleur se dessine ici, le reste s'empile dans front */
-  if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}
+  if(sg.walk)ENT3.scribe(c,t,T);else if(arch){pupitre(c,1);scribe(c,T,{hand:[H.x,H.y],qa:H.qa,slump:H.sl,warm:1,vein:1,eye:sg.eye?sg.eye(t):1,quill:!sg.beats.some(b=>b.k==='plume'&&t>b.t-.18&&t<b.t+.52)});breath(c,T,true)}
   for(const b of sg.beats)if(ARMS[b.k]){const F=X.front;X.front=[];RATE=b.res==='rate';ARMS[b.k](c,b,t,X,sg);RATE=false;const N=X.front,r=b.res==='rate';X.front=F;if(N.length)F.push(()=>{RATE=r;for(const f of N)f();RATE=false})}
   if(Rq){for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
     if(X.mir>0&&!(Rq.clipL===MF))standPage(c,MF,X.mir,T);if(X.mir>0&&Rq.clipL===MF)standPage(c,MF,X.mir,T);
@@ -207,7 +207,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   const w2=LB.drawWatcher(c,VX,HY,v.pose,T,Object.assign({id:1,k:v.k},v.opt));if(w2&&w2.lx!=null&&v.flip===1){wo.lx=w2.lx;wo.ly=w2.ly}
   if(v.blockT>0){c.save();c.globalAlpha*=v.blockA;LB.drawBlock(c,VX,HY,v.blockT,.9);c.restore()}c.restore();
   if(v.dome>0)LB.drawDome(c,VX,HY,{a:v.dome,t:T,warn:v.domeWarn});
-  for(const f of X.front)f();
+  for(const f of X.front)f();if(sg.walk)ENT3.devant(c,t,T);
   if(Rq)for(const b of sg.beats)if(b.k==='croc'){RATE=b.res==='rate';mors(c,t-b.t);RATE=false}
   if(gt-S.g3.touche<.7)blesse(c,gt-S.g3.touche);
   /* contres */

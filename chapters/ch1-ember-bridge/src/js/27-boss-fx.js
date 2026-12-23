@@ -130,17 +130,22 @@ const COLFX=(()=>{
   function ondes(c,u){for(let i=0;i<2;i++){const v=(u-i*.18)/.8,r=64+v*344;LB.fx.onde(c,0,2,r,r*.09,v,i?9:13,OND,i*1.7)}}
   return {choc,poly,ondes,jet:LB.fx.jet,etoile:FXN.etoile,eclats:FXN.eclats,flamme:FXN.flamme,rageDerriere:FXN.rageDerriere,rageSol:FXN.rageSol};
 })();
-/* ---------- blessures des rages : ce qui casse sur le Colosse tombe et manque jusqu'à la fin (planche docs/planches/blessures-rages.html) ----------
-   S.bl = instant (horloge de la phase) où chaque pièce a cassé : g, s en phase I ; b, t en phase II. blesse(S,k) la note une seule fois.
-   T : chute, rebond, puis le morceau s'efface de reste à efface (s) ; dans la lave (phase II) il s'enfonce en fond s. */
+/* ---------- blessures des rages : le choc et ce qui part en éclats (planche docs/planches/c1-blessures-2.html) ; le corps blessé est peint dans 26-boss-body.js ----------
+   S.bl = instant (horloge de la phase) où chaque cran a cassé : g, s en phase I ; b, t en phase II. blesse(S,k) le note une seule fois.
+   Les morceaux volent, touchent une fois, rebondissent, restent au sol, puis s'effacent ; dans la lave (phase II) ils s'enfoncent. */
 const blesse=(S,k)=>{if(S.bl[k]==null)S.bl[k]=S.time};
-const mil=m=>[(m.E[0]+m.W[0])/2,(m.E[1]+m.W[1])/2];
-const BLES={T:{chute:.55,rebond:.2,reste:2.2,efface:2.8,fond:.45},
-  /* d'où part chaque morceau, dans le repère du corps : [point, dérive (px), tours] */
-  de:{g:r=>[[r.pt(46,-64),-34,-2.2]],s:r=>[[r.hpt(-42,-268),-46,-1.7]],b:r=>[[mil(r.fa),-40,-3],[mil(r.na),26,2.6]],t:r=>[[r.pt(-35,-118),-38,-1.1],[r.pt(29,-117),30,1.3]]},
-  col:{g:['#9a9cc8','#5c4763','#ff9a35'],s:['#8a5a3c','#4a2a24','#c98a5c'],b:['#ff9a35','#4a2320','#e2591f'],t:['#8a5a3c','#4a2320','#ff9a35']},
-  chute(c,S,rig,toW,s,sol,lave){const T=BLES.T;for(const k in BLES.de){const a=S.bl[k],u=S.time-a;if(a==null||u<0||u>T.efface)continue;const P=S.bl['_'+k]||(S.bl['_'+k]=BLES.de[k](rig).map(q=>[toW(q[0]),q[1],q[2]]));
-    P.forEach(([p,dx,r],i)=>{const q=Math.min(1,u/T.chute),v=u-T.chute;if(!reduce)COLFX.eclats(c,p[0],p[1],u,10,BLES.col[k],210,31+i,sol+4);if(lave&&v>T.fond)return;
-      const reb=!lave&&v>0&&v<T.rebond?8*Math.sin(v/T.rebond*Math.PI):0,x=p[0]+dx*q,y=p[1]+(sol-p[1])*q*q-24*Math.sin(q*Math.PI)-reb+(lave&&v>0?26*v/T.fond:0);
-      c.save();c.globalAlpha*=lave?(v>0?1-v/T.fond:1):1-Math.max(0,(u-T.reste)/(T.efface-T.reste));if(lave){c.beginPath();c.rect(-200,-400,W+400,sol+402);c.clip()}c.translate(x,y);c.rotate(reduce?r*.5:r*q);c.scale(s,s);COLOSSE.morceau(c,k);c.restore();
-      if(lave&&v>0)LB.fx.eclabousse(c,x,sol-4,v/.5,26,24,41+i)})}}};
+const BLES={CRAN:{g:1,s:2,b:3,t:4},T:{reste:2.6,efface:3.4,gerbe:.7,fond:.55},G:820,COL:['#ffdc93','#ff8b35','#c63d17','#5e2f50','#3d1d42'],
+  /* rig : repère du corps ; toW : vers l'écran ; s : échelle ; sol : hauteur de l'impact à l'écran */
+  chute(c,S,rig,toW,s,sol,lave){const T=BLES.T,G=BLES.G;for(const k in BLES.CRAN){const a=S.bl[k],u=S.time-a;if(a==null||u<0||u>T.efface)continue;const n=BLES.CRAN[k],L=COLOSSE.eclats(n);
+    const P=S.bl['_'+k]||(S.bl['_'+k]=L.map(m=>{const p=toW(m[1](rig));return[p[0]/s,(p[1]-sol)/s]}));
+    c.save();c.translate(0,sol);c.scale(s,s);   /* repère du corps, sol à 0 : les vitesses sont celles de la planche */
+    if(!reduce&&u<T.gerbe)P.forEach((p,i)=>{if(i<(n===3?10:4)&&i%2===0)COLFX.eclats(c,p[0],p[1],u,12,BLES.COL,230,17+i*5+n,0)});
+    L.forEach(([b,,v,w,C=[0,0]],i)=>{const p=P[i],y0=(i*7)%13-4,al=u<T.reste?1:clamp01((T.efface-u)/(T.efface-T.reste));
+      /* premier contact, un rebond, puis il reste posé */
+      const h=y0-10-p[1],t1=(-v[1]+Math.sqrt(v[1]*v[1]+2*G*Math.max(1,h)))/G,vb=(v[1]+G*t1)*.28,t2=2*vb/G,z=u-t1;let x=p[0]+v[0]*Math.min(u,t1),y,r;
+      if(z<0){y=p[1]+v[1]*u+.5*G*u*u;r=w*u}
+      else if(lave){if(z>T.fond)return;y=y0-10+44*z;r=w*t1}
+      else{const q=Math.min(z,t2),rep=w*t1,but=Math.round((rep+w*.3*t2)/Math.PI)*Math.PI+(i%2?.12:-.1);x+=v[0]*.35*q;y=y0-10-(vb*q-.5*G*q*q);r=rep+(but-rep)*q/t2}
+      c.save();c.globalAlpha*=al;if(lave){c.beginPath();c.rect(-2000,-2000,4000,2000+y0);c.clip()}else if(z>=0){c.fillStyle='rgba(8,4,22,.38)';c.beginPath();c.ellipse(x,y0+2,17,3.4,0,0,6.2832);c.fill()}
+      c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);c.drawImage(b.e,b.box[0],b.box[1],b.box[2],b.box[3]);c.restore();
+      if(lave&&z>=0)LB.fx.eclabousse(c,x,y0-4,z/.5,26,24,41+i)});c.restore()}}};

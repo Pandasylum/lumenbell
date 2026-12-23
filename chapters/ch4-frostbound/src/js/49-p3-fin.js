@@ -139,4 +139,3 @@ function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   if(z>0){const N=[];for(let i=0;i<=70;i++){const u=i/70;N.push([lp(590,628,u),lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6])}const w=S01(e,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}
   c.restore();if(z>0)vign4(c,.45*z);W_.adv=0;W_.S=null}
 return{scene}})();
-return{SALLE,render,seg,trSeg,luneDraw,finDraw:FIN3.scene,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:P3T.fin.d,GEST,BLW,VX,HY,perdu,renvoie,depart,cible,oeil,prepare,vide}})();

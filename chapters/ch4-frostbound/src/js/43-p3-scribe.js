@@ -119,7 +119,7 @@ const scribe=function(c,t,o){const T=K4.T,Q=S5.Q,sl=o.slump||0,warm=o.warm==null
 K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[622,300],[668,292],[668,300],[624,308]],T('gel',.5));K4.brise(c,[[622,300],[629,326]],T('or',.6),2.2);SC4.os4(c,[628,310],[618,307],4,3.6,.4);
   for(let i=3;i>=0;i--){const x=600+i*5.4,y=308-i*1.9;SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}
   const H=o.hand||[lp(580,618,o.w||0),lp(334,320,o.w||0)+Math.sin((o.w||0)*TAU*6)*1.2],rc=ez(cl((H[0]-612)/40))*ez(cl((304-H[1])/50));   /* la tête recule quand la main monte devant elle */
-  const tt=f=>{c.save();c.translate(700+14*rc,250);c.rotate(-.16*sl+.13*rc);c.translate(-700,-250+sl*10+br);f();c.restore()};
+  const tt=f=>{c.save();c.translate(700+14*rc,250);c.rotate(-.16*sl+.13*rc+(o.tete||0));c.translate(-700,-250+sl*10+br);f();c.restore()};
   tt(()=>S5.barbe(c,t,sl));   /* la barbe coule derrière la manche et ressort sur le giron */
   /* bras qui écrit : épaule, coude bas, longue manche qui tombe en pointe */
   const w=o.w==null?0:o.w,qa=o.qa==null?-1.9:o.qa,sh=[722,272+br*.4],el=[lp(sh[0],H[0],.38)+16,lp(sh[1],H[1],.5)+34],ux=H[0]-el[0],uy=H[1]-el[1],ul=Math.hypot(ux,uy)||1,wr=[H[0]-ux/ul*21,H[1]-uy/ul*21],pd=48+Math.sin(t*.9)*3,sw=Math.sin(t*.9+.6)*3,m=(a,b,k)=>[lp(a[0],b[0],k),lp(a[1],b[1],k)];

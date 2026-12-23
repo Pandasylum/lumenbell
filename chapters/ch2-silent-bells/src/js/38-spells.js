@@ -162,7 +162,8 @@ const SP={
   orb:{charge:.45,
     type:{slow:{fly:1.06,col:'rgba(120,150,255,.95)',halo:1.25,spark:3,fx:'orbSlow'},
       normal:{fly:.85,col:'rgba(176,124,255,.95)',halo:1,spark:0,fx:'orbNorm'},
-      fast:{fly:.64,col:'rgba(255,150,225,.95)',halo:.8,spark:8,fx:'orbFast'}},
+      fast:{fly:.64,col:'rgba(255,150,225,.95)',halo:.8,spark:8,fx:'orbFast'},
+      ambre:{col:'rgba(255,186,84,1)'}},   // the Watcher's orbs (counter of the volley): drawing only, never thrown at him
     w:{slow:.3,normal:.4,fast:.3}},
   volley:{size:{easy:{n:[3,3],ill:1},normal:{n:[4,6],ill:2},hard:{n:[4,6],ill:2}},maxRun:2,tail:.9,
     cad:[[.22,.95,.3,.8,.5],[.62,.46,.32,1,.3],[.44,.44,.44,.44,.44],[.3,.3,1.05,.3,.9]]},

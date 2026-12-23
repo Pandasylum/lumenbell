@@ -153,6 +153,9 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Blessures refaites, C1 à C4 : corps, armure et posture changent après chaque rage, le choc se voit ; exception, les Frères de givre restent entiers · docs/decisions/2026-12-23-blessures-v2.md
 - 2026-12-23 · Chapitre I, défaites du Colosse aux trois phases : vraies scènes animées · docs/decisions/2026-12-23-defaites-colosse.md
 - 2026-12-23 · Chapitre IV, défaites des trois phases refaites (le Frère tend la main, la Sentinelle salue et se vide, le Grand Blanc se défait en feuilles) : 7,8 / 6,5 / 18,9 s · docs/decisions/2026-12-23-c4-defaites.md
+- 2026-12-23 · Chapitre IV, entrées des trois phases refaites (la glace casse et reste au sol, la Sentinelle arrache son épée, la plume tire le Scribe) : 18,4 / 11,7 / 10,2 s · docs/decisions/2026-12-23-c4-entrees.md
 - 2026-12-23 · L'Ancien de Rouille : gestes, contres et défaite (10,6 s) validés ; bras montés dans les cloches, déchirure sur une seule cloche du torse, cou et collier · docs/decisions/2026-12-23-ancien-animations.md
 - 2026-12-23 · Chapitre II, toutes les animations validées : défaites, entrées, passage à la Sans-Fond, intro, outro, gestes, rages et contres · docs/decisions/2026-12-23-c2-animations.md
+- 2026-12-23 · Chapitre I, blessures du Colosse codées : quatre crans, gardés jusqu'à la statue, posture effacée pendant ses attaques · docs/decisions/2026-12-23-c1-blessures-code.md
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
+- 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
