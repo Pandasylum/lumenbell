@@ -124,6 +124,7 @@ if Q in('c4-tenirs','c4-vortex'):
     sub("b.h0=temps3();G.act.push({k:'charge'","b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge'")
     sub("else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;","else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;S.brise={t:gt,bleu:true};")
     sub("if(a.k==='charge'&&r<.1)v.pose='hold';","if(a.k==='charge'&&r<.1)v.pose='hold';if(window.__AP&&a.k==='charge'&&r<.22)v.dome=Math.max(v.dome,LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22)));")
+    sub("if(vr>0)anneau(70,true);for(const q of ronde)","for(const f of VTX4.DOS.splice(0))f();if(vr>0)anneau(70,true);for(const q of ronde)")
     sub("GE3.requin(Rq,sg,t);","GE3.requin(Rq,sg,t);VTX4.secoue(Rq,sg,t);")
     sub("if(a.k==='tenir')v.dome=Math.max(v.dome,LB.domeAlpha(d)","if(a.k==='tenir'||window.__AP&&a.k==='boule')v.dome=Math.max(v.dome,LB.domeAlpha(d)")
     sub("if(k==='ombre'){const act=","if(k==='ombre'&&window.__AP)VTX4.p2(c,b,s,t,dev);else if(k==='ombre'){const act=")

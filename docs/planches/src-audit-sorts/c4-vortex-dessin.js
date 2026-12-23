@@ -2,19 +2,20 @@
    Une seule anneau pour l'encre et l'étoile du Grand Blanc (phase III) et pour l'ombre de la Sentinelle (phase II) ; seule la matière change.
    Temps en secondes avant le coup : le sort part (vole), touche le sol et jaillit (jaillit), l'anneau est fermé, on tient (ferme). */
 const VTX4=(()=>{const TAU=Math.PI*2,PI=Math.PI,sin=Math.sin,cos=Math.cos,{w,sm,lp,HZ,pt,prof,ombre,vents}=ORB,VX4=G4.VX4,cl=ORB.cl;
-const TV={encre:{vole:2.36,jaillit:1.9,ferme:1.1},etoile:{vole:2.3,jaillit:1.85,ferme:1.1},ombre:{vole:1.9,jaillit:1.6,ferme:1},
+const TV={encre:{vole:2.36,jaillit:1.9,ferme:1.1},etoile:{vole:2.3,jaillit:1.85,ferme:1.1},ombre:{vole:1.9,jaillit:1.5,ferme:.95,sens:-1,de:-.62},
   vol:.36,chute:.2,serre:.24,mini:.3,pese:.5};
-const NP=40,NE=26,L=1.86,AS=.3,AB=.02,R0=154,V1=4.4,RB=30,CX=VX+4,SY=VY+2,C=[VX+LB.DOME_FX.r+16,VY-82],BR=[[0,16,1],[1,62,.94],[2,106,.86],[.5,38,.36],[1.5,86,.32],[1.95,128,.26]];   /* les brins : rang sur l'anneau (en tiers de tour), hauteur, épaisseur ; trois gros, trois filets */
+const NP=40,NE=26,L=1.86,AS=.3,AB=.02,R0=154,V1=4.4,RB=30,CX=VX+4,SY=VY+2,AP=ORB.pt(0,0,PI/2,1,0)[1],C=[VX+LB.DOME_FX.r+16,VY-82],BR=[[0,16,1],[1,62,.94],[2,106,.86],[.5,38,.36],[1.5,86,.32],[1.95,128,.26]];   /* les brins : rang sur l'anneau (en tiers de tour), hauteur, épaisseur ; trois gros, trois filets */
 /* av : devant lui ; ar : au fond de l'orbite, plus clair et plus froid, pris dans l'air ; e : demi-largeur ; ecl : gouttes du choc */
 const MAT={encre:{av:['#1b4a80','#0b2148','#040c20'],ar:['#3f749c','#2a5a86','#1c4672'],fil:'#8fd0e2',e:12.5,ecl:['#0a1d42','#030a1a','#3f88b2'],vent:.5},
   etoile:{av:['#4fa6cc','#a4dfe9','#f6fdf6'],ar:['#3a7fae','#5f9fc4','#93c4d8'],fil:'#ffffff',e:7,ecl:['#5fb4d0','#c9f0f2','#ffffff'],vent:.6},
-  ombre:{av:['#2f7aa8','#103262','#04102c'],ar:['#2a5f8c','#173f6c','#0c2850'],fil:'#a6e0ea',e:11.5,ecl:['#0c1f42','#1f4a78','#86cfe0'],vent:.6}};
+  ombre:{av:['#0c2850','#04102c','#020817'],e:13,ecl:['#01040e','#0c1f42','#1f4a78'],vent:.35}};
 /* tour de l'anneau depuis le choc au sol : vif quand il jaillit, il freine quand il se ferme */
 const tour=(u,Z)=>{const F=Z.jaillit-Z.ferme,A=2*TAU/3+L+.7,v0=2*A/F-V1;return u<=0?0:u<F?v0*u-(v0-V1)*u*u/(2*F):A+V1*(u-F)};
 /* un point du sort : brin i, u de la queue (0) à la tête (1), dr et dh l'écart au brin. Rend x, y, z, part sortie du sol, part bue, angle, pointe là où le brin se coupe pour entrer dans la boule */
-const point=(o,i,u,dr,dh)=>{const {t,T,Z,q,src}=o,t0=T-Z.jaillit,B=BR[i],lag=B[0]*TAU/3+L*(1-u),bu=q&&t>q.a;let A,k=0,ef=1;const th=tour((bu?q.a:t)-t0,Z),e=cl((th-lag)/.8);if(e<=0)return null;
-  A=AS+th-lag;if(bu){const x=w(o.tb,q.a,q.f-.05),ph=(TAU+1.15)*(.42*x+.58*x*x),d=(((AB-A)%TAU)+TAU)%TAU;ef=1-(1-w(Math.min(d,TAU-d),0,.5))*w(o.tb,q.a-.02,q.a+.1);if(ph>=d){k=cl((ph-d)/1.15);A=AB}else A+=ph}
-  const s=sm(e),h=B[1]+(u-.5)*24+4*sin(t*5+i*2+u*5)+(dh||0),r=(R0-B[1]*B[1]*.0014+(dr||0))*(1-.035*w(t,T-Z.ferme,T-.2));let [x,y,z]=pt(CX,SY,A,r,h),a=Math.atan2(cos(A)*ORB.pt(0,0,PI/2,1,0)[1],-sin(A));
+const point=(o,i,u,dr,dh)=>{const B=BR[i];return place(o,B[0]*TAU/3+L*(1-u),B[1],(u-.5)*24+4*sin(o.t*5+i*2+u*5)+(dh||0),dr)};
+const place=(o,lag,hb,dh,dr)=>{const {t,T,Z,q,src}=o,t0=T-Z.jaillit,bu=q&&t>q.a;let A,k=0,ef=1;const th=tour((bu?q.a:t)-t0,Z),e=cl((th-lag)/.8);if(e<=0)return null;
+  const D=Z.sens||1;A=(Z.de==null?AS:Z.de)+D*(th-lag);if(bu){const x=w(o.tb,q.a,q.f-.05),ph=(TAU+1.15)*(.42*x+.58*x*x),d=(((D*(AB-A))%TAU)+TAU)%TAU;ef=1-(1-w(Math.min(d,TAU-d),0,.5))*w(o.tb,q.a-.02,q.a+.1);if(ph>=d){k=cl((ph-d)/1.15);A=AB}else A+=D*ph}
+  const s=sm(e),h=hb+dh,r=(R0-hb*hb*.0014+(dr||0))*(1-.035*w(t,T-Z.ferme,T-.2));let [x,y,z]=pt(CX,SY,A,r,h),a=Math.atan2(D*cos(A)*AP,-D*sin(A));
   if(s<1){x=lp(src[0],x,.25+.75*s);y=lp(src[1],y,s)}
   if(k>0){const dx=x-C[0],dy=y-C[1],D=Math.hypot(dx,dy),g=Math.pow(k,.75),R=lp(D,RB*.45,g),b=Math.atan2(dy,dx)+1.15*TAU*Math.pow(k,1.35);x=C[0]+cos(b)*R;y=C[1]+sin(b)*R*.92;a=b+PI/2;z=1}
   if(o.p>0){const m=o.p*o.p;x=lp(x,VX+8,.76*m);y=lp(y,VY-60,.62*m);z=lp(z,z<0?-.2:.2,m)}
@@ -22,8 +23,30 @@ const point=(o,i,u,dr,dh)=>{const {t,T,Z,q,src}=o,t0=T-Z.jaillit,B=BR[i],lag=B[0
 /* une masse le long de points [x, y, demi-largeur] : bord vivant, sans contour */
 const HX=new Float32Array(160);
 const bande=(c,P,col,k,o,t)=>{const n=P.length;if(n<2)return;c.fillStyle=col;c.beginPath();for(const sd of [1,-1])for(let j=0;j<n;j++){const i=sd>0?j:n-1-j,p=P[i],a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,e=p[2]*k*(1+.15*sin(p[3]*13-t*11+sd*1.3)+.06*sin(p[3]*29+t*7)),X=p[0]-dy/l*(e*sd+p[2]*o),Y=p[1]+dx/l*(e*sd+p[2]*o);j||sd<0?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill()};
+/* l'ombre de la Sentinelle : sa silhouette, plate, sans reflet ni liseré. Elle est trois autour de lui ; on voit le décor au travers */
+const FIG={w:360,h:340,ox:215,oy:326,k:1.1,s:.44,mur:.96,n:3},FC={},NOIR='#020a1c',BUEE=['#357aa8','#6fb1cd'];
+const figure=()=>FC.f||(FC.f=LB.cacheLayer(FIG.w,FIG.h,x=>{x.translate(FIG.ox,FIG.oy);x.fillStyle=NOIR;const P=d=>x.fill(new Path2D(d));
+  P('M58 -222Q104 -176 96 -120Q92 -70 122 -34L98 -44L92 -14L70 -46L52 -8L36 -60Z');                       /* cape */
+  P('M-40 -232Q0 -250 42 -232Q52 -190 34 -138L50 -92L30 -98L18 -84L4 -98L-12 -84L-26 -98L-48 -90L-32 -138Q-52 -190 -40 -232Z');   /* buste, tassettes */
+  P('M-36 -100L-8 -98L-12 -50L-18 0L-42 0L-34 -50Z');P('M8 -98L34 -100L36 -50L44 0L20 0L14 -50Z');        /* jambes */
+  P('M-22 -246L-27 -268Q-26 -298 2 -300Q27 -298 25 -266L20 -242Q0 -230 -22 -246Z');P('M-4 -296Q6 -318 30 -312Q18 -304 16 -292Z');   /* heaume, cimier */
+  P('M-34 -204Q-44 -246 -72 -240Q-96 -228 -86 -196Q-60 -184 -34 -204Z');P('M32 -206Q42 -248 72 -242Q98 -228 86 -196Q60 -184 32 -206Z');   /* épaulières */
+  P('M-84 -226L-108 -274L-68 -240Z');P('M-66 -240L-64 -292L-46 -238Z');P('M50 -240L70 -300L70 -240Z');P('M72 -240L112 -276L88 -222Z');   /* sa glace */
+  P('M-82 -204L-94 -164Q-84 -146 -66 -142L-58 -156Q-70 -166 -66 -200Z');                                   /* bras */
+  P('M-50 -166L-60 -128L-68 -131L-60 -148L-204 -86L-214 -74L-198 -76L-54 -138L-66 -150Z');P('M-62 -146L-206 -84L-216 -72L-200 -75L-56 -134Z');P('M-46 -174L-52 -128L-62 -126L-58 -172Z');   /* épée */
+  const g=x.createLinearGradient(0,-104,0,-4);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.globalCompositeOperation='destination-out';x.fillStyle=g;x.fillRect(-FIG.ox,-104,FIG.w,130);
+  x.fillStyle='#000';x.fill(new Path2D('M-25 -272L4 -270L4 -265L-24 -266Z'));x.globalCompositeOperation='source-over'},{k:FIG.k}));   /* la fente du heaume : le jour passe au travers */
+/* debout : la tête en avant, les pieds qui traînent ; sx : de profil sur les côtés de l'orbite */
+const debout=(c,x,y,s,sx,sy,al,t,rot)=>{if(al<=.01||s<=.01||sy<=.01)return;const g=c.globalAlpha;c.globalAlpha=g*al;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.transform(s*sx,0,s*(.09+.05*sin(t*6))*Math.sign(sx),s*sy*(1+.025*sin(t*9)),0,0);c.drawImage(figure(),-FIG.ox,-FIG.oy,FIG.w,FIG.h);c.restore();c.globalAlpha=g};
+/* la buée froide qu'elle traîne : c'est sur elle que l'ombre se détache */
+const buee=(c,x,y,r,i,al)=>FEU4.volute(c,x,y,r,i,al,BUEE);
+const ombres=(c,o,dos)=>{const al=o.al*(1-.5*(o.p||0));for(let i=0;i<30;i++){const h=HZ(i,31),p=place(o,.1+i*.2,8+86*h*h,0,(HZ(i,33)-.5)*20);if(!p||p[4]>.8||(p[2]<0&&p[4]<=0)!==dos)continue;const z=p[2];buee(c,p[0],z>0?lp(p[1],SY+z*R0*AP,.8*z):p[1],(20+16*HZ(i,35))*(1-.3*z)*(1-p[4]),i+o.t*.4,al*(dos?.62:.34)*p[3])}
+  for(let i=FIG.n-1;i>=0;i--)for(let e=1;e>=0;e--){const p=place(o,i*TAU/3+e*.2,2,0,0);if(!p||p[4]>=.97)continue;const z=p[2],k=p[4];if((z<0&&k<=0)!==dos)continue;const m=(1+.16*z)*(1-.88*Math.pow(k,.8))*(1-.4*(o.p||0)),sx=Math.max(.4,Math.pow(Math.abs(z),.6));
+    debout(c,p[0],p[1]+(k>0?40*(1-k):0)*Math.min(1,k*3),FIG.s*m,(z<0?1:-1)*sx,i?sm(p[3]):1,al*[1,.22][e]*(z>0?.68:.9),o.t+i*.4,k>0?-k*4:0)}};
+/* elle quitte la Sentinelle, glisse sur le mur et la rosace, et arrive derrière lui */
+const glisse=(c,t,U,Z,src)=>{const k=w(t,U-Z.vole,U-Z.jaillit+.02);if(k<=0||t>=U-Z.jaillit+.02)return;const e=k*k*(1.5-.5*k),x=lp(640,src[0],e),y=lp(VY+4,src[1],e),s=lp(FIG.mur,FIG.s*.92,e);for(let i=0;i<4;i++)buee(c,x+40+i*34*(1-.4*k),y-30-22*HZ(i,41),(30-4*i)*Math.min(1,k*4),i+t,.5);for(let q=1;q>=0;q--)debout(c,x+q*30,y,s,1,1,[.78,.22][q]*Math.min(1,k*6),t,0)};
 /* un brin, coupé là où il passe derrière lui */
-const brins=(c,o,dos)=>{const M=MAT[o.m];for(let i=0;i<BR.length;i++){const run=[];let R=null;
+const brins=(c,o,dos)=>{const M=MAT[o.m];if(o.m==='ombre')return ombres(c,o,dos);for(let i=0;i<BR.length;i++){const run=[];let R=null;
     for(let j=0;j<=NP;j++){const u=j/NP,p=point(o,i,u),ok=p&&p[4]<.985,face=ok&&(p[2]<0&&p[4]<=0)===dos,W=ok?M.e*BR[i][2]*Math.pow(sin(PI*(.015+.97*Math.pow(u,1.25))),.95)*prof(p[2])*p[6]*lp(.36+.64*Math.min(1,Math.abs(p[2])*1.4),.62,w(p[4],0,.25))*(1-.62*p[4])*(.35+.65*p[3])*(1-.5*(o.p||0)):0,Q=ok?[p[0],p[1],W,u,p[4]]:null;
       if(R&&Q&&Math.hypot(Q[0]-R[R.length-1][0],Q[1]-R[R.length-1][1])>90)R=null;
       if(face){if(!R)run.push(R=run.prev&&Math.hypot(Q[0]-run.prev[0],Q[1]-run.prev[1])<60?[run.prev]:[]);R.push(Q)}else{if(R&&Q)R.push(Q);R=null}run.prev=Q}
@@ -65,9 +88,10 @@ const p3=(c,b,t,X,U)=>{const m=U.m,T=b.T0||b.t,Z=TV[m],G=S.g3,tj=T-Z.jaillit,src
       av(c);const h=o.rate;if(h!=null&&t>=h){if(m==='encre')U.eclabousse(c,VX+12,VY-62,t-h,20,300,63);else MAT.etoile.ecl.forEach((q,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-h)/.8),22,[150,120,80][i],q,9+i))}})};
 /* le Grand Blanc encaisse sa propre encre */
 const secoue=(R,sg,t)=>{if(!R||!window.__AP)return;for(const b of sg.beats)if((b.k==='larme'||b.k==='etoile')&&b.res==='ok'){const e=t-b.tr-TV.vol;if(e>0&&e<.8){const k=Math.exp(-e*5.5)*Math.min(1,e/.05);R.X+=26*k;R.Y-=7*k;R.a+=.1*k;R.jaw+=.35*k}}};
-/* phase II : son ombre rampe jusqu'à lui, puis se lève et tourne */
-const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='boule'&&a.n===b.n);if(B)b.B=B;const g=b.B,h=g?g.t0-s.t0:null,rel=g&&g.rel!=null&&!b.tot&&b.res!=='rate'?g.rel-s.t0:null,src=[CX+R0*cos(AS),SY+R0*sin(AS)*.3];
-  const o={m:'ombre',t,T:U,q:charge(h,U,'ombre'),rel,tot:b.tot?b.tot-s.t0-TV.chute:null,rate:b.res==='rate'?(b.tr2==null?b.tr2=t:b.tr2):null,tenu:g!=null,src,H:[P2G.heaume[0]-8,P2G.heaume[1]+20]};
-  const f=w(t,U-Z.jaillit,U-Z.ferme),x=lp(648,src[0]-6,sm(w(t,U-Z.vole,U-Z.jaillit+.05))),a=w(t,U-Z.vole,U-Z.vole+.15)*(1-w(f,.8,1));if(a>0)SE4.rampe(c,x,a,f>0?lp(x-60,x+330,f):null);
-  const puce=(c,x,y,r,k,al,j,z)=>{const g=c.globalAlpha;c.globalAlpha=g*al;if(z>.02||j%4===1)SO4.lambeau(c,x,y,r,.3*k);else FEU4.meche(c,x,y,(5+3*(j%3===1))*k,r,j%2?'#0c2850':'#5fa9cc');c.globalAlpha=g},[ar,av]=vortex(o,puce);ar(c);dev.push(()=>{av(c);const q=o.rate;if(q!=null)MAT.ombre.ecl.forEach((m,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-q)/.8),22,[150,120,80][i],m,9+i))})};
-return{p3,p2,secoue,TV}})();
+/* phase II : l'ombre quitte la Sentinelle, passe sur la rosace, arrive derrière lui et tourne. DOS : à peindre après la rosace, avant la Sentinelle */
+const DOS=[];
+const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='boule'&&a.n===b.n);if(B)b.B=B;const g=b.B,h=g?g.t0-s.t0:null,rel=g&&g.rel!=null&&!b.tot&&b.res!=='rate'?g.rel-s.t0:null,de=pt(CX,SY,Z.de,R0,2);
+  const o={m:'ombre',t,T:U,q:charge(h,U,'ombre'),rel,tot:b.tot?b.tot-s.t0-TV.chute:null,rate:b.res==='rate'?(b.tr2==null?b.tr2=t:b.tr2):null,tenu:g!=null,src:de,H:[P2G.heaume[0]-8,P2G.heaume[1]+20]};
+
+  const puce=(c,x,y,r,k,al,j,z)=>{const g=c.globalAlpha;c.globalAlpha=g*al;if(z>.02)SO4.lambeau(c,x,y,r,.3*k*Math.min(1,z*2));c.globalAlpha=g},[ar,av]=vortex(o,puce);DOS.push(()=>{glisse(c,t,U,Z,de);ar(c)});dev.push(()=>{av(c);const q=o.rate;if(q!=null)MAT.ombre.ecl.forEach((m,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-q)/.8),22,[150,120,80][i],m,9+i))})};
+return{p3,p2,secoue,TV,DOS}})();
