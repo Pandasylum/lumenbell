@@ -124,3 +124,7 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 `S.ble` = instants des contres de rage 1 et 2, posés par `damageBoss` (le coup final complète). `BLC.niv()` (`25-voix-corps.js`) donne l'état 0, 1 ou 2, toujours 2 à la mort et en phase III. Pièces `basB`, `trouB`, `barB` de l'Ancien ; le poing du Phare prend `basB`. Décision `docs/decisions/2026-12-22-blessures-rages.md`.
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+- Pointillés autour du Veilleur (ombre du dôme, éclats du dôme) : dessinés seulement en combat (`play`) ; ils restaient affichés pendant la scène de fin de la phase III.
+
+- 23 déc. 2026 : leçon du faisceau (plus de délai de 7 s) alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).

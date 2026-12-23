@@ -1,0 +1,8 @@
+/* courbe par points [instant, valeur, allure] : a = accélère, d = freine, l = droite, rien = doux */
+const pis=L=>t=>{if(t<=L[0][0])return L[0][1];const n=L.length;if(t>=L[n-1][0])return L[n-1][1];let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],m=b[2];let u=(t-a[0])/(b[0]-a[0]);u=m==='a'?u*u:m==='d'?1-(1-u)*(1-u):m==='l'?u:u*u*(3-2*u);return a[1]+(b[1]-a[1])*u},S1=(t,a,d)=>cl((t-a)/d),e3=v=>v*v*(3-2*v),bo=(t,a,d)=>Math.sin(Math.PI*S1(t,a,d)),am=(t,t0,A,w,k)=>t<t0?0:A*Math.sin((t-t0)*w)*Math.exp(-(t-t0)*k);
+/* cadre : jamais au-delà du dessin (les ailes de l'écran comprises) */
+const cadre=(c,z,x,y)=>{const w=480/z,h=270/z;z=LB.motion.reduced()?1:z;D.cam(c,z,z<=1?480:Math.max(w,Math.min(960-w,x)),z<=1?270:Math.max(h,Math.min(540-h,y)))};
+/* rafale : la neige du sol file au ras du cadre ; a : force, v : couleur */
+const rafale=(c,t,a,y0,h,g)=>{if(a<=.02)return;const r=rn(g||91);for(let j=0;j<2;j++){c.fillStyle=j?'rgba(250,255,250,'+.75*a+')':'rgba(176,212,228,'+.6*a+')';c.beginPath();for(let i=0;i<26;i++){const v=330+r()*420,x=((r()*1500+t*v)%1500)-270,y=y0+r()*h+Math.sin(t*2+i)*5,l=26+r()*70,w=.8+r()*1.8;c.moveTo(x,y);c.quadraticCurveTo(x-l*.4,y-w*2,x-l,y+3);c.quadraticCurveTo(x-l*.4,y+w,x,y)}c.fill()}};
+/* neige qui tombe par paquets (même recette que les entrées) */
+const paquets=(c,x,y,d,w,g)=>{if(d<0||d>1.1)return;const q=rn(g);for(let i=0;i<9;i++){const x0=(q()-.5)*w,v=(q()-.5)*46,t=d-q()*.22,r=1.6+q()*3.4;if(t<0)continue;const Y=y-10*t+330*t*t+q()*10;if(Y>y+170)continue;c.fillStyle=i%3?'rgba(246,252,250,.95)':'rgba(176,212,228,.95)';c.beginPath();c.ellipse(x+x0+v*t,Y,r*1.2,r,x0,0,TAU);c.fill()}};

@@ -52,7 +52,7 @@ const domeWarn=()=>S.phase===3&&S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
 /* opacity 0..1 of the dome of the held guard: no dome for a tap (released before GUARD_FX.dome.delay; the tap draws the block, 18-hero-draw.js), then it fades in; none once released */
 function domeAlpha(){return S.phase===3&&S.holding&&S.domeT0!=null?LB.domeAlpha(gt-S.domeT0):0}
 /* gauge of the action button (decision of 8 Nov 2026, drawn in code, no asset, no text): shown in phase III as soon as the hold is available; fills while the dome
-   is held (domeAlpha), pulses while the first beam waits for the hold (S.learn.th, Easy and Normal). Look: WARD_RING (40-p3-logic.js). */
+   is held (domeAlpha), the button beats while the first beam waits for the hold (LB.leconBouton). Look: WARD_RING (40-p3-logic.js). */
 let wardRingEl=null,wardRingBar=null;
 function wardRing(){
   const w=$('ward');if(!w)return;
@@ -62,9 +62,11 @@ function wardRing(){
     wardRingBar=document.createElement('div');wardRingBar.style.cssText='height:100%;width:0;background:rgba('+R.col+','+R.fill+')';wardRingEl.appendChild(wardRingBar)}
   if(wardRingEl.parentNode!==w){if(getComputedStyle(w).position==='static')w.style.position='relative';w.appendChild(wardRingEl)}   // hud() rewrites the button's text: put the gauge back
   const on=S.phase===3&&S.mode==='play'&&!S.d.trial;
+  const R=WARD_RING,wait=on&&!!(S.learn&&S.learn.th&&!S.holding);
+  LB.leconBouton(wait);
   if(!on){wardRingEl.style.display='none';return}
-  const R=WARD_RING,wait=!!(S.learn&&S.learn.th&&!S.holding),k=wait?1:domeAlpha(),p=wait?R.pulseMin+(1-R.pulseMin)*(.5+.5*Math.sin(rt*2*Math.PI*PULSE_FX.freq/2)):1;
-  wardRingEl.style.display='block';wardRingEl.style.opacity=p.toFixed(3);wardRingBar.style.width=(k*100).toFixed(1)+'%'}
+  const k=wait?1:domeAlpha();
+  wardRingEl.style.display='block';wardRingBar.style.width=(k*100).toFixed(1)+'%'}
 /* where a threat of phase III comes from (to turn the arc of a tap towards it) */
 function threatSrc(th){
   if(th.k==='bolt')return lampPoses(LX,LY,1)[th.side!=null?th.side:th.seed<.5?0:1];

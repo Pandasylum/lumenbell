@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VII</title>
+<style>/*FONTS*/
+:root{--bg:#0d1022;--line:#39426e;--tx:#f2ecdf;--mut:#a9aec6;--acc:#f1e8d5}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}p{color:var(--mut);margin:4px 0 10px;max-width:72ch;min-height:3em}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#0d1022}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#1b2143;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#41508c;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<h1 id="ti"></h1><p id="txt"></p>
+<canvas id="cv"></canvas><div class="bar" id="vues"></div><div class="bar" id="opts"><button id="pause">Pause</button></div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),D=/*PAGE*/;
+let cur=0,t=0,last=0,stop=false;const o={};document.title='Chapitre VII · '+D.titre;$('#ti').textContent=document.title;
+const fit=()=>{const r=cv.getBoundingClientRect().width,d=Math.min(2,devicePixelRatio||1);cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
+const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,o)};
+const va=i=>{cur=i;t=0;document.querySelectorAll('#vues button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').textContent=D.tx[i];if(stop)dessine()};
+PL.plans.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.lab;b.onclick=()=>va(i);$('#vues').appendChild(b)});
+for(const [k,l,v] of D.opts||[]){o[k]=v;const b=document.createElement('button');b.textContent=l;b.classList.toggle('on',!!v);b.onclick=()=>{o[k]=o[k]?0:1;b.classList.toggle('on',!!o[k]);if(stop)dessine()};$('#opts').prepend(b)}
+$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};
+PL.init();PL.pret=1;fit();addEventListener('resize',()=>{fit();dessine()});va(D.debut||0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;t+=dt;dessine()})(0);window.PL=PL})()
+</script></body></html>
