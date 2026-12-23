@@ -151,3 +151,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
 - 2026-12-23 · Leçons en combat : même recette aux quatre chapitres, jouées une seule fois (jusqu'à la réussite), pointillés, bouton qui bat, manette · docs/decisions/2026-12-23-lecons.md
 - 2026-12-23 · Chapitre IV, défaites des trois phases refaites (le Frère tend la main, la Sentinelle salue et se vide, le Grand Blanc se défait en feuilles) : 7,8 / 6,5 / 18,9 s · docs/decisions/2026-12-23-c4-defaites.md
+- 2026-12-23 · L'Ancien de Rouille : gestes, contres et défaite (10,6 s) validés ; bras montés dans les cloches, déchirure sur une seule cloche du torse, cou et collier · docs/decisions/2026-12-23-ancien-animations.md
+- 2026-12-23 · Chapitre II, toutes les animations validées : défaites, entrées, passage à la Sans-Fond, intro, outro, gestes, rages et contres · docs/decisions/2026-12-23-c2-animations.md
