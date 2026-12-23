@@ -7,7 +7,7 @@
    u demi-tour, 0 face, 1 dos ; oeil ; eff effort ; ec écart des pieds. */
 const GT=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,piece,croute,etoffe,galon,nappe,depot,volume,lanterne,chaine}=K5,{cale,calc,pose,pl,fen,clou,ecailles,PRISE,jambe}=DZ,PI=Math.PI,W0=[6,-186],ez=u=>{u=cl(u);return u*u*(3-2*u)},os=DV.os,an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),ec=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),Q={},P2=d=>new Path2D(d);
 const C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]];
-const REPOS={gc:0,gl:0,lame:0,/* 1 : la barre est devenue lame, plus longue */x:610,Y:458,s:.9,dy:0,rot:0,bas:0,tx:0,ty:0,tr:-.04,ax:0,ay:0,ar:0,bx:0,by:0,br:0,gx:70,gy:-208,ba:.6,pg:62,prise:1,nx:150,ny:-150,na:0,nf:.5,ne:.5,n1:81,n2:52,ns:-1,bd:0,fx:-184,fy:-146,fa:-.16,ff:.72,fe:.25,f1:87,f2:73,fs:1,fd:0,deux:0,p2:128,u:0,oeil:1,eff:0,ec:0,
+const REPOS={gc:0,gl:0,lame:0,/* 1 : la barre est devenue lame, plus longue */x:610,Y:458,s:.9,dy:0,rot:0,bas:0,tx:0,ty:0,tr:-.04,ax:0,ay:0,ar:0,bx:0,by:0,br:0,gx:70,gy:-208,ba:.6,pg:62,prise:1,nx:150,ny:-150,na:0,nf:.5,ne:.5,n1:81,n2:52,ns:-1,bd:0,fx:-184,fy:-146,fa:-.16,ff:.72,fe:.25,f1:87,f2:73,fs:1,fd:0,fl:0,fp:0,/* 1 : main posée (lointaine, proche), elle ne bouge plus */deux:0,p2:128,u:0,oeil:1,eff:0,ec:0,
   /* couché sur le flanc : ro bascule du bassin, co 1 les pieds quittent leurs appuis pour q1, q2 (x depuis lui, hauteur, angle), sf souffle, ap 1 de face, moins : le buste vu par la tranche */ap:1,ro:0,co:0,q1x:120,q1h:20,q1r:-1,q2x:150,q2h:44,q2r:-1.2,sf:1};
 /* ---------- le dos ---------- */
 const TROU='M-46 -276L-28 -292L-12 -284L4 -298L22 -282L40 -286L38 -262L52 -246L40 -228L44 -208L22 -212L6 -196L-10 -210L-32 -206L-34 -226L-50 -240L-40 -256Z';
@@ -126,11 +126,16 @@ function init(){Q.dos=dosQ(0);Q.dos2=dosQ(1);Q.flanc=flancQ();Q.basDos=basDos();
 function geo(P,t,B){const s=P.s,X=P.x,Y=P.Y+P.dy*s,co=Math.cos(P.rot),si=Math.sin(P.rot),br=Math.sin(t*1.15)*2.6*P.sf,ev=ez(P.u),ap=P.ap,R=p=>[W0[0]+(p[0]-W0[0])*ap*co-(p[1]-W0[1])*si,W0[1]+(p[0]-W0[0])*ap*si+(p[1]-W0[1])*co],L=(x,y)=>[(x-X)/s,(y-Y)/s],M=p=>[X+p[0]*s,Y+p[1]*s];
   const S2=R([lp(-84,98,ev)+P.ax,lp(-270,-256,ev)+P.ay+br]),S1=R([lp(96,-86,ev)+P.bx,lp(-254,-272,ev)+P.by+br]);let ba=P.ba,h=R([P.gx,P.gy+br*.8]);let u=[Math.sin(ba),-Math.cos(ba)],q=[h[0]-u[0]*P.pg,h[1]-u[1]*P.pg];
   if(B){ba=B.a;q=L(...B.q);u=[Math.sin(ba),-Math.cos(ba)];h=[q[0]+u[0]*P.pg,q[1]+u[1]*P.pg]}
-  const N=R([P.nx,P.ny]),k=P.prise,sw=1-Math.min(1,P.prise);const g1=ba-PI+P.gc*PI,g2=ba-PI+P.gl*PI;/* gc, gl : de quel côté de la barre vient chaque main, 0 par la droite, ±1 par la gauche */let aP=g1,H1,E1;/* le poing s'incline sur la barre pour que le poignet ne casse pas */
+  /* levée d'un bras vers le dehors : 0 il pend, PI il est à la verticale ; sans saut quand il passe par-dessus la tête */const lev=a=>{const x=a-PI/2-P.rot*.5+PI/2;return x-TAU*Math.floor(x/TAU)-PI/2};const N=R([P.nx,P.ny]),k=P.prise,sw=1-Math.min(1,P.prise);const g1=ba-PI+P.gc*PI,g2=ba-PI+P.gl*PI;/* gc, gl : de quel côté de la barre vient chaque main, 0 par la droite, ±1 par la gauche */let aP=g1,H1,E1;/* le poing s'incline sur la barre pour que le poignet ne casse pas */
   for(let i=0;i<6;i++){const pr=[h[0]-Math.cos(aP)*PRISE,h[1]-Math.sin(aP)*PRISE];H1=[lp(N[0],pr[0],k),lp(N[1],pr[1],k)];E1=coudeN(S1,H1,P.n1,P.n2,P.ns,ev);const d=ec(an(E1,H1),g1);aP+=(g1+incl(d)-aP)*.7}
+  /* main proche libre, bras écarté : même règle, le coude ne passe pas au-dessus de l'épaulière */if(k<1&&ev<.5&&P.ap===1){const tE=lev(PI-an(S1,E1)+P.rot),tH=lev(PI-an(S1,H1)+P.rot),m=Math.max(.95,tH+.3);if(tE>m&&tH>-.3&&tE<3.6){const D=m-tH,d=P.n1*Math.cos(D)+Math.sqrt(Math.max(0,P.n2*P.n2-(P.n1*Math.sin(D))**2)),b=an(S1,H1),w=(1-k)*(1-cl(P.fp))*(1-cl(ev*2))*cl((tH+.3)/.5)*cl((3.6-tE)/.5)*cl((tE-m)/.35);H1=[lp(H1[0],S1[0]+Math.cos(b)*d,w),lp(H1[1],S1[1]+Math.sin(b)*d,w)];E1=coudeN(S1,H1,P.n1,P.n2,P.ns,ev)}}
   let H2=R([P.fx,P.fy]);const sg=P.deux>0?1:0;H2[1]+=(br*.5+Math.sin(t*.9-.5)*4*P.sf)*(1-sg);let a2=0;const F2=H2;if(P.deux>0){const g=[q[0]+u[0]*P.p2,q[1]+u[1]*P.p2];a2=g2;const pr=[g[0]-Math.cos(a2)*PRISE,g[1]-Math.sin(a2)*PRISE];H2=[lp(F2[0],pr[0],P.deux),lp(F2[1],pr[1],P.deux)]}
-  let E2=coudeN(S2,H2,P.f1,P.f2,P.fs,ev);if(P.deux>.5)for(let i=0;i<5;i++){const d=ec(an(E2,H2),g2);a2+=(g2+incl(d)-a2)*.7;const g=[q[0]+u[0]*P.p2,q[1]+u[1]*P.p2],pr=[g[0]-Math.cos(a2)*PRISE,g[1]-Math.sin(a2)*PRISE];H2=[lp(F2[0],pr[0],P.deux),lp(F2[1],pr[1],P.deux)];E2=coudeN(S2,H2,P.f1,P.f2,P.fs,ev)}
-  return{d1:ec(an(E1,H1),g1),d2:ec(an(E2,H2),g2),X,Y,R,L,M,S1,S2,H1,H2,E1,E2,u,q,h,ba,aP,a2,br,ev,bout:M([q[0]+u[0]*lp(334,446,P.lame),q[1]+u[1]*lp(334,446,P.lame)]),base:M(q),ep:M(R([lp(96,-98,ev)+P.bx,-330+P.by])),ep2:M(R([lp(-96,98,ev)+P.ax,-330+P.ay])),dos:M(R([2,-246])),coeur:M(R([-10,-226])),tete:M(R([-30+P.tx,-400+P.ty])),mainP:M(H1),mainL:M(H2),coude:M(E2)}}
+  let E2=coudeN(S2,H2,P.f1,P.f2,P.fs,ev);
+  /* main lointaine libre : si le coude monterait plus haut que l'épaule alors que la main pend, le bras s'allonge et le coude reste sous l'épaulière */const wl=(1-cl(P.fl))*(1-cl(P.deux*4))*(1-cl(ev*2))*(1-cl(P.fd))*(P.ap===1?1:0);if(wl>0){const tE=lev(an(S2,E2)),tH=lev(an(S2,H2)),m=Math.max(.95,tH+.3);if(tE>m){const D=m-tH,d=P.f1*Math.cos(D)+Math.sqrt(Math.max(0,P.f2*P.f2-(P.f1*Math.sin(D))**2)),b=an(S2,H2);H2=[lp(H2[0],S2[0]+Math.cos(b)*d,wl),lp(H2[1],S2[1]+Math.sin(b)*d,wl)];E2=coudeN(S2,H2,P.f1,P.f2,P.fs,ev)}}
+  /* main posée, sur la barre ou devant le buste : elle garde sa place, c'est le bras vu en raccourci qui tient le coude sous l'épaulière */const bL=()=>{if(ev>=.5||P.ap!==1)return 1;const tE=lev(an(S2,E2)),tH=lev(an(S2,H2)),m=Math.max(.95,tH+.3);if(tE<=m)return 1;const D=m-tH,d=P.f1*Math.cos(D)+Math.sqrt(Math.max(0,P.f2*P.f2-(P.f1*Math.sin(D))**2));return d<=1?1:lp(1,Math.max(.6,Math.min(1,Math.hypot(H2[0]-S2[0],H2[1]-S2[1])/d)),1-cl(ev*2))};{const k=bL();if(k<1)E2=coudeN(S2,H2,P.f1*k,P.f2*k,P.fs,ev)}
+  if(P.deux>.5)for(let i=0;i<5;i++){const d=ec(an(E2,H2),g2);a2+=(g2+incl(d)-a2)*.7;const g=[q[0]+u[0]*P.p2,q[1]+u[1]*P.p2],pr=[g[0]-Math.cos(a2)*PRISE,g[1]-Math.sin(a2)*PRISE];H2=[lp(F2[0],pr[0],P.deux),lp(F2[1],pr[1],P.deux)];E2=coudeN(S2,H2,P.f1,P.f2,P.fs,ev);const k=bL();if(k<1)E2=coudeN(S2,H2,P.f1*k,P.f2*k,P.fs,ev)}
+  /* l'épaulière bascule avec le bras qui se lève */const suit=(S,E,o)=>{const d=o?lev(an(S,E)):ec(an(S,E),PI/2+P.rot*.6);return .34*Math.sign(d)*Math.max(0,Math.min(Math.abs(d),PI-Math.abs(d)*.45)-.3)/1.2*(1-ev)};
+  return{ro1:suit(S1,E1),ro2:suit(S2,E2,1),d1:ec(an(E1,H1),g1),d2:ec(an(E2,H2),g2),X,Y,R,L,M,S1,S2,H1,H2,E1,E2,u,q,h,ba,aP,a2,br,ev,bout:M([q[0]+u[0]*lp(334,446,P.lame),q[1]+u[1]*lp(334,446,P.lame)]),base:M(q),ep:M(R([lp(96,-98,ev)+P.bx,-330+P.by])),ep2:M(R([lp(-96,98,ev)+P.ax,-330+P.ay])),dos:M(R([2,-246])),coeur:M(R([-10,-226])),tete:M(R([-30+P.tx,-400+P.ty])),mainP:M(H1),mainL:M(H2),coude:M(E2)}}
 /* coude : quand la main passe tout près de l'épaule, il reste bas et devant au lieu de tourner autour d'elle */
 function coudeN(S,H,l1,l2,s,ev){const E=os(S,H,l1,l2,s),l=Math.hypot(H[0]-S[0],H[1]-S[1]),w=ez(1-cl((l-26)/84))*(1-ev);if(w<=0)return E;const a=an(S,E),b=Math.atan2(1,-.35),d=ec(b,a),g=a+d*w,r=Math.hypot(E[0]-S[0],E[1]-S[1]);return[S[0]+Math.cos(g)*r,S[1]+Math.sin(g)*r]}
 /* poing sur la barre : il s'incline pour soulager le poignet, et revient à plat, sans bascule, quand la barre passe derrière l'avant-bras */
@@ -155,8 +160,8 @@ const jambes=(c,P,G,F,k,bl)=>{const dos=P.u>.5,mi=P.u>.3&&P.u<.7;for(const [i,C]
     part(1,h,K,C[0],C[1]);c.save();c.translate(...f);c.rotate(F[i].r||0);c.scale(mir,1);pose(c,mi?Q.talon:DV.Q[i+'-3']);c.restore();part(2,K,f,C[1],C[2]);
   /* phase III : le genou proche a sauté */if(bl>2&&i===1){c.save();c.translate(...K);if(dos)c.scale(-1,1);pose(c,Q.genou);c.restore();coule(c,G.t||0,K[0]+4,K[1]+12,Math.max(8,f[1]-K[1]-6),9,5,1)}}};
 /* bras entiers, épaulière comprise : G gauche (celui de la barre), D droit */
-const EPD=(c,P,G,q,bl,e)=>{const b=G.br,w=G.ev;c.save();pencher(c,P.rot,P.ap);c.translate(lp(-96,100,w)+P.ax+(w<.5?-1:1)*e*1.6,lp(-290,-296,w)+b+P.ay-e);c.rotate(lp(-.16,.12,w)+P.ar);if(w>.5)c.scale(-1,1);pose(c,w>.5?(bl>1?q.ep2:DZ.Q[q.k].ep):q.ep2);c.restore()};
-const EPG=(c,P,G,q,bl,e,t)=>{const b=G.br,w=G.ev;c.save();pencher(c,P.rot,P.ap);c.translate(lp(96,-98,w)+P.bx+(w<.5?1:-1)*e*1.6,lp(-296,-290,w)+b+P.by-e);c.rotate(lp(.12,-.16,w)+P.br);const m=w>.5?-1:1;if(m<0)c.scale(-1,1);pose(c,q.ep);
+const EPD=(c,P,G,q,bl,e)=>{const b=G.br,w=G.ev;c.save();pencher(c,P.rot,P.ap);c.translate(lp(-96,100,w)+P.ax+(w<.5?-1:1)*e*1.6,lp(-290,-296,w)+b+P.ay-e);c.rotate(lp(-.16,.12,w)+P.ar+G.ro2);if(w>.5)c.scale(-1,1);pose(c,w>.5?(bl>1?q.ep2:DZ.Q[q.k].ep):q.ep2);c.restore()};
+const EPG=(c,P,G,q,bl,e,t)=>{const b=G.br,w=G.ev;c.save();pencher(c,P.rot,P.ap);c.translate(lp(96,-98,w)+P.bx+(w<.5?1:-1)*e*1.6,lp(-296,-290,w)+b+P.by-e);c.rotate(lp(.12,-.16,w)+P.br+G.ro1);const m=w>.5?-1:1;if(m<0)c.scale(-1,1);pose(c,q.ep);
   if(bl>0){/* l'éclat qui pend balance avec ses gestes */c.save();c.translate(55,14);c.rotate(m*(-P.rot-P.br)+.12*Math.sin(t*2.3)+.05*Math.sin(t*3.7));pose(c,Q.plaque);c.restore()}c.restore()};
 function draw(c,P,t,o){o=o||{};const bl=o.bl||0,k=o.k||0;if(bl)P=Object.assign({},P,{by:P.by+7,br:P.br+.06,ty:P.ty+(bl>1?6:0),tr:P.tr-(bl>1?.05:0),fy:P.fy+(bl>1&&!P.deux?4:0)});DZ.prep(k);const G=geo(P,t,o.barre),q=Object.assign({k},bless(bl,k)),b=G.br,ev=G.ev,dos=ev>.6,cote=ev>.26&&!dos,avG=ev<.72,avD=ev>.72,F=o.pieds||[{x:G.X-72*P.s,h:0},{x:G.X+106*P.s,h:0}],lg7=langues(P,bl,G),e=o.e||0,sol=Y=>G.L(0,P.Y)[1]-Y;
   if(P.eff){G.X+=Math.sin(t*41)*P.eff*1.3;G.Y+=Math.sin(t*53)*P.eff*.9}
@@ -169,8 +174,9 @@ function draw(c,P,t,o){o=o||{};const bl=o.bl||0,k=o.k||0;if(bl)P=Object.assign({
   if(P.bd>.5&&!o.sansBarre)barre(c,P,t,G,o);
   G.t=t;jambes(c,P,G,F,k,bl);
   c.save();if(P.ro)pencher(c,P.ro,P.ap);c.translate(0,-172);c.scale(1,1-.4*P.bas);c.translate(0,172);pose(c,dos||cote?Q.basDos:q.bas);c.restore();
+  /* devant le buste seulement si la main y est : un bras tendu vers le dehors sort de sous l'épaulière */const dv=P.fd&&(P.ap!==1||G.H2[0]>G.S2[0]-34);
   const barD=!avG&&(P.prise>.5&&!o.barre||o.barreFond);if(!avG){if(barD&&!o.sansBarre)barre(c,P,t,G,o);DZ.hautBras(c,G.S1,G.E1,.38,1);brasP(c,P,t,G,k)}
-  if(!avD){DZ.hautBras(c,G.S2,G.E2,k?.31:.36,1);if(!P.fd)brasL(c,P,t,G,k)}
+  if(!avD){DZ.hautBras(c,G.S2,G.E2,k?.31:.36,1);if(!dv)brasL(c,P,t,G,k)}
   if(o.milieu){c.restore();o.milieu(c,G);entrer(c,P,G)}
   const tx=P.tx;
   if(dos){/* de dos : la tête est au-delà des épaules */H(()=>{c.save();c.translate(lp(10,58,cl((ev-.6)/.4))+tx,-300+P.ty+Math.sin(t*1.15-.35)*3);c.rotate(P.tr-P.rot*.35);c.scale(.94,.94);pose(c,ev>.8?Q.teteDos:Q.teteMi);c.restore()});if(!avG)EPG(c,P,G,q,bl,e,t);H(()=>{D(c,bl>1?Q.dos2:Q.dos,0,b);if(bl>1)D(c,Q.petD,0,b+Math.sin(t*1.15+.6)*1.2)})}
@@ -180,7 +186,7 @@ function draw(c,P,t,o){o=o||{};const bl=o.bl||0,k=o.k||0;if(bl)P=Object.assign({
       if(bl>1){/* la cendre fuit aussi par l'entaille du heaume */const G=[];for(let i=0;i<9;i++){const u=(t*.8+i/9)%1;G.push([2+i%3*2+u*5,8+u*u*70,2.2*(1-u)+.5,i+t*5])}CD.grains(c,G,.74,.8)}}c.restore()})}
   if(dos&&bl>1)for(const [x,y,w,s] of [[-6,-214,17,1],[30,-218,11,2],[-34,-220,9,3]]){const p=G.R([x,y]);coule(c,t,p[0],p[1],Math.min(190,sol(p[1])),w,s,1)}
   if(capeAv)Cape();
-  if(P.fd&&!avD)brasL(c,P,t,G,k);
+  if(dv&&!avD)brasL(c,P,t,G,k);
   if(avG){DZ.hautBras(c,G.S1,G.E1,k?.41:.52,0);EPG(c,P,G,q,bl,e,t)}if(avD){DZ.hautBras(c,G.S2,G.E2,.5,0);EPD(c,P,G,q,bl,e)}
   if(bl>0){const w=G.ev,p=G.R([lp(118,-120,w)+P.bx,-284+P.by]);coule(c,t,p[0],p[1],Math.min(210,sol(p[1])),13,7,1)}
   if(P.bd<=.5&&!o.sansBarre&&!barD)barre(c,P,t,G,o);if(avG)brasP(c,P,t,G,k);if(avD)brasL(c,P,t,G,k);

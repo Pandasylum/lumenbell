@@ -1765,7 +1765,12 @@ function mainPrise(c,x,y,a,v){const g=loc(x,y,a);
   osM(c,x,y,a,v+.05);
   {const p=g(3,13),b=a+.62,q=[p[0]+Math.cos(b)*17,p[1]+Math.sin(b)*17];plq(c,phal(13,4.800),...q,a+.06,20,v+.12,1.7,{n:3});plq(c,phal(16,5.600),...p,b,24,v+.06,2,{n:3})}}
 /* bras : le haut d'abord, puis (après la main) l'avant-bras et la cubitière, qui coiffe le coude */
-function hautBras(c,A,E,v,far){const o=far?{far:1}:{},q=seg(A,E,26,30,23);pl(c,q.d,q.bb,v,o);dans(c,q.d,()=>{for(const u of [.45,.72])fen(c,[q.at(u,34),q.at(u+.07,0),q.at(u,-34)],2.2)})}
+function hautBras(c,A,E,v,far){const o=far?{far:1}:{},q=seg(A,E,26,30,23);pl(c,q.d,q.bb,v,o);dans(c,q.d,()=>{for(const u of [.45,.72])fen(c,[q.at(u,34),q.at(u+.07,0),q.at(u,-34)],2.2)});emmanchure(c,A,E,v,o)}
+/* naissance du bras : une calotte ronde tourne dans l'épaulière, deux lames glissent dessous et suivent le bras. Quel que soit le geste, on ne voit jamais le bout coupé du bras */
+function emmanchure(c,A,E,v,o){const a=Math.atan2(E[1]-A[1],E[0]-A[0]),l=Math.hypot(E[0]-A[0],E[1]-A[1]),k=Math.min(1,l/84),g=(x,y)=>{const C=Math.cos(a),S=Math.sin(a);return[A[0]+x*k*C-y*S,A[1]+x*k*S+y*C]},f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1),far=o.far;
+  const lame=(x0,x1,w0,w1,dv)=>{const d=`M${f(g(x0,w0))}Q${f(g((x0+x1)/2,w0*1.04))} ${f(g(x1,w1))}Q${f(g(x1+13,0))} ${f(g(x1,-w1))}Q${f(g((x0+x1)/2,-w0*1.04))} ${f(g(x0,-w0))}Q${f(g(x0-5,0))} ${f(g(x0,w0))}Z`;/* ombre portée sur la lame du dessous */ligne(c,[g(x1+3,w1-1),g(x1+11,0),g(x1+3,-w1+1)],T('acier',.0,.55),4.5);pl(c,d,[A[0]-46,A[1]-46,92,92],v+dv,o);const L=[g(x1-1,w1-1),g(x1+5.500,0),g(x1-1,-w1+1)];ligne(c,L,T('acier',far?.5:.8,.75),1.3)};
+  lame(16,41,33,31,.0);lame(2,27,36,34,.04);
+  /* la calotte */const R=36,P=`M${f(g(8,R))}Q${f(g(20,0))} ${f(g(8,-R))}Q${f(g(-16,-R-2))} ${f(g(-32,-19))}Q${f(g(-41,0))} ${f(g(-32,19))}Q${f(g(-16,R+2))} ${f(g(8,R))}Z`;ligne(c,[g(11,R-2),g(18,0),g(11,-R+2)],T('acier',.0,.55),4.5);pl(c,P,[A[0]-46,A[1]-46,92,92],v+.07,o);galon(c,[g(7,R-1),g(13.500,0),g(7,-R+1)],2.4,far?.34:.5);clou(c,[g(1,21),g(1,-21)])}
 function avantBras(c,A,E,H,v,k,far,fer){const o=far?{far:1}:{},q=seg(E,H,25,30,18.500);
   pl(c,q.d,q.bb,v+.03,o);ligne(c,[q.at(.3,-9),q.at(.6,-10),q.at(.92,-7)],T('acier',far?.55:.95,.8),1.8);
   dans(c,q.d,()=>{galon(c,[q.at(.93,24),q.at(.99,0),q.at(.93,-24)],2.600,far?.34:.48);galon(c,[q.at(.36,34),q.at(.42,0),q.at(.36,-34)],2.600,far?.3:.46)});
