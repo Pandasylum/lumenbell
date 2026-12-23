@@ -145,12 +145,12 @@ function comboFx(){plat(ctx,()=>{vagueChocs();vent()});
 /* la vague : le pied (ou l'ancre) frappe, elle naît ; elle se brise sur le Veilleur */
 function vagueChocs(){const c=ctx;for(const th of S.threats){if(th.k!=='wave')continue;const e=gt-th.tl;
     if(e>=0&&e<.7){const x=th.anchor?600:662;for(const dd of[-1,1])pous(c,x+dd*20,GY+4,dd,e/.55,th.big?150:112,POUS);const q=e/.4;if(q<1)onde(c,x,GY+5,24+150*eo3(q),5+15*eo3(q),9*(1-q),EAU,7,4);gerbe(c,x,GY,e,th.big?16:11,th.big?330:260,-.5,EAU,31)}
-    const b=gt-th.ti;if(b>=0&&b<.95){const ok=th.res==='ok';gerbe(c,HX+44,GY-46,b,ok?22:13,ok?380:260,ok?.7:-.7,EAU,17);const q=b/.36;if(q<1)eclat(c,HX+46,GY-60,q,ok?112:70,9,ok?OR:EAU,8,10)}}}
+    const b=gt-th.ti;if(b>=0&&b<.95){const ok=th.res==='ok';gerbe(c,HX+44,GY-46,b,ok?22:13,ok?380:260,ok?.7:-.7,EAU,17);const q=b/.36;if(q<1&&!ok)eclat(c,HX+46,GY-60,q,70,9,EAU,8,10)}}}
 /* le harpon : l'air qu'il fend à l'aller, et l'eau qu'il secoue au retour */
 function vent(){const q=ANCIEN.q,h=q&&q.harp;if(!h||!S.kingHeart)return;const hp=S.threats.find(t=>t.k==='hpOut'&&gt>=t.ti-.38&&gt<=t.ret);if(!hp)return;const c=ctx,X=S.kingHeart.x+12,ox=X+h.o[0],oy=GY+h.o[1],co=cos(h.an),si=sin(h.an);
   const vol=max(0,hyp(h.o[0]-q.hF[0],h.o[1]-q.hF[1])-20),k=gt<hp.ti?sm(vol/60):1-c1((gt-hp.ti)/.12);
   if(k>0)for(const[dy,l,w,o]of[[-15,150,4,70],[13,200,5,40],[-5,130,3,-20]]){const P=[];for(let j=0;j<=8;j++){const s=o-min(l,vol+30)*(1-j/8),y=dy*(1-.3*j/8);P.push([ox+co*s-si*y,oy+si*s+co*y])}trait(c,P,w*k,EAU[1],com);trait(c,P,w*.45*k,EAU[3],com)}
-  const e=gt-hp.ti;if(e>0&&e<.36){const th=hp.res==='ok';eclat(c,HX+44,HY-4,e/.36,th?120:84,11,th?OR:BRZ,13,8)}
+  const e=gt-hp.ti;if(e>0&&e<.36&&hp.res!=='ok')eclat(c,HX+44,HY-4,e/.36,84,11,BRZ,13,8);   /* coup arrêté : l'éclat est celui de la garde (LB.contre) */
   const r=(gt-hp.p2)/(hp.ret-hp.p2);if(r>.02&&r<1)for(let i=0;i<8;i++){const u=(gt*2.4+R(i,2))%1;goutte(c,ox-co*(60+i*9)+R(i,5)*10,oy+u*u*90,0,140,2.6*(1-u),EAU[2+i%2])}}
 /* la planche qui se décroche du plafond : elle pend par un bout, puis tombe ; instants et points de choc du jeu */
 function rafter(r1,r2){let x,y,a=-.15,al=1;const t0=r1.t0;
@@ -193,7 +193,7 @@ function toll(){const Hd=S.kingTop||{x:664,y:GY-252},Ip={x:HX+54,y:GY-88},c=ctx,
   plat(c,()=>{for(const th of S.threats){if(th.k!=='toll'||gt<th.tw)continue;const hq=c1((gt-th.tw)/.45);if(hq<1)onde(c,Hd.x,Hd.y,34+92*eo(hq),30+80*eo(hq),12*(1-hq),GLA,3,5);
     const p=(gt-th.tw)/(th.ti-th.tw);if(th.res&&gt>th.okT+.35)continue;const k=min(p,1),x=lerp(Hd.x,Ip.x,k),y=lerp(Hd.y,Ip.y,k),z=th.res?1-c1((gt-th.okT)/.3):1,vib=sin(gt*46)*1.6;
     const rx=22+22*k,ry=26+36*k;for(let i=3;i>=0;i--){const b=(17+3*k)*i,e=(8.5+4*k)*(1-i*.2)*z;if(p*1.4<i*.18)continue;son(c,x-cos(an)*(b+rx)+(i%2?vib:-vib)*.6,y-sin(an)*(b+rx),rx*(1-i*.1),ry*(1-i*.15),1.12,e,GLA,an)}
-    if(th.res){const q=(gt-th.okT)/.34;if(q<1){eclat(c,Ip.x,Ip.y,q,th.res==='ok'?120:80,10,th.res==='ok'?OR:GLA,5,6)}}}})}
+    if(th.res&&th.res!=='ok'){const q=(gt-th.okT)/.34;if(q<1)eclat(c,Ip.x,Ip.y,q,80,10,GLA,5,6)}}})}
 /* la cloche de tête vibre : deux gerbes de croissants de part et d'autre (repère du corps, appelé par drawBoss1) */
 /* dernier glas : la cloche de tête sonne une fois, l'onde s'éteint avec la lampe */
 function glasFin(u){if(u>1.9)return;const c=ctx,q=ANCIEN.q,h=q&&q.head;if(!h)return;const x=700+h[0]-20,y=GY+h[1]-34;c.save();for(let i=0;i<3;i++){const k=c1((u-i*.22)/1.4);if(k<=0||k>=1)continue;const r=54+130*eo(k),e=7*(1-k)*c1(k*9);for(const s of[-1,1])son(c,x,y,r,r*.92,.55,e,GLA,s>0?-.35:PI+.35)}c.restore()}

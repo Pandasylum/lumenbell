@@ -12,7 +12,7 @@ LB.foudre=(()=>{
   const TL=['#e2932f','#ffd06a','#fff8dc'],TO=['#f0ae48','#fff0b8'],TF=['rgba(240,166,62,.75)','#ffd97e','#fffbea'],COL=[[150,'rgba(255,176,60,.3)'],[92,'rgba(255,206,104,.55)'],[46,'rgba(255,240,190,.9)'],[20,'#fffdf4']],
     A=[0,0],B=[0,0],E1={k:1,al:1,w:4,seed:1,br:2},bolt=(c,ax,ay,bx,by,k,al,w,seed,br)=>{A[0]=ax;A[1]=ay;B[0]=bx;B[1]=by;E1.k=k;E1.al=al;E1.w=w;E1.seed=Math.abs(Math.floor(seed))%97+1;E1.br=br;FX.eclair(c,A,B,E1)};
   function make(OR){
-    function charge(c,t,L,run,d){d=d||0;const k=S01(t,d,run-d),x=L[0],y=L[1],vo=S01(t,d,.3)*(1-S01(t,run+1.0,.5)),g=c.globalAlpha;if(vo<=0)return;
+    function charge(c,t,L,run,d){LB.contre.orage(c,t,run,null);d=d||0;const k=S01(t,d,run-d),x=L[0],y=L[1],vo=S01(t,d,.3)*(1-S01(t,run+1.0,.5)),g=c.globalAlpha;if(vo<=0)return;
       c.fillStyle='rgba(2,3,14,'+(.62*vo)+')';c.fillRect(-60,-60,W+120,H+120);gl(c,x,y,160,OR,vo*.55);
       /* des rubans d'or s'enroulent jusque dans la lanterne */
       if(t<run+.1)for(let i=0;i<11;i++){const u=(k*1.9+i/11)%1,r=(1-u)*(235+(i%4)*40)+16,a=i*2.399+u*3.6,e=(3+3.4*u)*(i%3?1:1.5);c.globalAlpha=g*vo*Math.sin(Math.PI*u);FX.virgule(c,x,y,r,r*.86,a,a+.95,e,TL[0],.72);FX.virgule(c,x,y,r-e*.1,r*.86-e*.1,a+.12,a+.85,e*.5,TL[2],.74)}
@@ -27,7 +27,7 @@ LB.foudre=(()=>{
       FX.gerbe(c,x,y,u/.9,54,340,'#ffe49a',17);
       const al=(1-S01(u,.8,.7))*S01(u,.1,.2);if(al>0){c.globalAlpha=g*al;c.fillStyle='#ffdf93';c.beginPath();for(let i=0;i<40;i++){const px=x+((i*97)%360-180)+Math.sin(u*5+i)*12,py=G-((i*53)%150)-u*(60+(i%5)*34),r=1.4+(i%3)*.9;c.moveTo(px+r,py);c.lineTo(px,py+r*1.6);c.lineTo(px-r,py);c.lineTo(px,py-r*1.6);c.closePath()}c.fill();c.globalAlpha=g}
       if(u<.3){c.fillStyle='rgba(255,248,220,'+(.45*(1-u/.3)*rm())+')';c.fillRect(-60,-60,W+120,H+120)}}
-    function foudre(c,tm,hitM,p,ult,G){const u=tm-hitM,k=ult?1.4:1;
+    function foudre(c,tm,hitM,p,ult,G){LB.contre.orage(c,tm,null,hitM);const u=tm-hitM,k=ult?1.4:1;
       if(u<0){const a=S01(tm,hitM-.55,.55);if(a<=0)return;gl(c,p[0],p[1]-140,300*k,'255,226,140',.4*a);
         for(let i=0;i<6;i++)bolt(c,p[0]+(i-2.5)*84+Math.sin(tm*37+i*2)*22,-30,p[0]+(i-2.5)*16,p[1]-30,a*.7,1,2.4*k,Math.floor(tm*28)+i*7,2);return}
       if(u>1.2)return;
