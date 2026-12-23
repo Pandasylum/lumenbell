@@ -140,6 +140,14 @@ if Q=='outro':
   rep("c.scale(m,1);\n    const d=m<0?0:1.7","c.scale(m*(1+m*yw*.20),1);c.save();c.translate(-m*yw*5,0);c.scale(1,1-.16*ba);\n    const d=m<0?0:1.7")
   rep("tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);","c.restore();c.translate(m*yw*5,0);c.scale(1,1-.12*ba);tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);c.translate(m*yw*7,0);")
   rep("c.ellipse(m*17,2,4,1.4,m*.45,0,7)","c.ellipse(m*17*(1-.12*Math.abs(yw))+yw*7,2,4*(1+m*yw*.18),Math.max(.12,1.4*oe),m*.45,0,7)")
+if Q=='ancien-gestes':
+  TITRE='Les gestes de l’Ancien de Rouille';PLA="{o:MG,phase:1,combat:{len:19.5,phase:1,series:[{at:.6,sp:'wave',seed:77},{at:6.4,sp:'harpoon',seed:77},{at:12.6,sp:'final',seed:77}]},gestes:%s}"%("[[.6,1.6,'Coup d’ancre'],[1.56,1.68,'',1],[1.7,2.2,'Deuxième coup'],[2.16,2.28,'',1],[2.3,3.15,'Troisième coup'],[3.11,3.23,'',1],[3.67,4.05,'Il lève le pied'],[4.05,4.7,'Il l’abat, la vague part'],[4.66,4.78,'',1],[6.72,7.3,'Harpon : il arme'],[7.3,7.8,'Il lance de tout son corps'],[7.76,7.88,'',1],[8.4,9.3,'Il hale la chaîne'],[9.26,9.38,'',1],[9.4,9.8,'Second coup de reins'],[9.76,9.88,'',1],[10.2,11.1,'Il cueille le harpon'],[12.6,13.43,'Glas : il lève le poing'],[13.43,14.1,'Il frappe sa cloche'],[14.1,14.16,'',1],[14.6,14.68,'',1]]")
+  rep("function cineBoss(){",lis('ancien.js')+lis('combat.js')+lis('gestes-ancien.js')+"function cineBoss(){")
+  for l in pathlib.Path(__file__).read_text(encoding='utf-8').splitlines():   # le cœur solidaire de la cloche : les prises de la défaite
+    if l.startswith('  rep(') and any(k in l for k in("if(MA.on)MA.traverse(c)","if(MA.on)MA.pattes(c)","const h=q.B(MA.on?")):exec(l.strip())
+  rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.corps(st)||{};ps+=cp.ps||0;")
+  rep("hx=res('hx',clamp(","hx=res('hx',(cp.hx||0)+clamp(")
+  rep("const bb=bb0+min(12,","const bb=bb0+(cp.bb||0)+min(12,")
 if Q=='voix-gestes':
   TITRE='Les gestes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:25,phase:2,series:[{at:.6,sp:'volley',seed:77},{at:7.6,sp:'rain',seed:77},{at:14.6,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.6,1.35,'Salve : elle arme'],[1.35,2.05,'Deux illusions'],[2.07,2.52,'L’orbe mûrit dans le miroir'],[2.52,3.44,'Coup de tête'],[3.52,3.64,'',1],[3.48,4.22,'Lancer à pleine main'],[4.27,4.39,'',1],[6.9,7.76,'Pluie : elle griffe son miroir'],[7.76,8.6,'Elle l’arrache'],[8.7,9.45,'Éclats suspendus'],[9.45,11.6,'Un geste par éclat'],[9.92,10.04,'',1],[10.67,10.79,'',1],[11.42,11.54,'',1],[14.6,18.3,'Rage : elle et ses reflets lancent'],[17.78,17.9,'',1],[18.48,21.7,'Les reflets éclatent'],[22.08,24,'Dernière vague'],[23.82,23.94,'',1]]")
   rep("const VA=(()=>{",lis('combat.js')+lis('gestes-voix.js')+"const VA=(()=>{")
