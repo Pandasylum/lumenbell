@@ -175,7 +175,7 @@ function hor(m,t){const d=m.t==null?-1:t-m.t;m.t=t;m.dt=d<0||d>.12?0:d;m.neuf=d<
 /* ressort : rejoint la cible v ; w pulsation (rad/s), z amortissement */
 function res(m,k,v,w,z){let s=m.s[k];if(!s||m.neuf){m.s[k]={x:v,v:0};return v}let d=m.dt;while(d>1e-5){const h=Math.min(d,.008);s.v+=(w*w*(v-s.x)-2*z*w*s.v)*h;s.x+=s.v*h;d-=h}return s.x}
 /* brin pendant : trois points, retard croissant ; ax, ay = attache, vx = vitesse de l'attache */
-function pend(m,k,x,t,ph,L){const b=res(m,k,x,9,.45);return[(b-x)*.35+Math.sin(t*1.3+ph)*L*.05,(b-x)*.8+Math.sin(t*1.3+ph-.5)*L*.11]}
+function pend(m,k,x,t,ph,L){let b=res(m,k,x,9,.45);b=x+Math.max(-L*.9,Math.min(L*.9,b-x));return[(b-x)*.35+Math.sin(t*1.3+ph)*L*.05,(b-x)*.8+Math.sin(t*1.3+ph-.5)*L*.11]}
 
 /* l'œil : une amande de sève dans l'orbite, pupille fendue qui suit le Veilleur, lueur cuite */
 function oeil(c,x,y,s,a,fl,rg){if(a<=.02)return;c.save();c.translate(x,y);c.scale(fl?-s:s,s);c.globalAlpha=Math.min(1,.55+.45*rg)*a*.75;c.drawImage(SP.lueur.e,-26,-26,52,52);c.globalAlpha=1;
@@ -218,7 +218,7 @@ function drawStump(c,S){nd();const t=S.t,m=MS;hor(m,t);const sx=Math.sin(t*61)*S
   else if(S.split<=0){c.save();c.translate(S.x,S.y);c.fillStyle='rgba(8,24,34,.5)';c.beginPath();c.ellipse(BX,14,286,20,0,0,TAU);c.fill();c.restore()}
   c.save();c.translate(S.x+sx,S.y+sy-S.lift+S.rise);
   if(S.rise>0){c.beginPath();c.rect(-400,-900,800,900-S.rise+10);c.clip()}
-  c.rotate(S.lean);if(S.bs)c.scale(S.bs[0],S.bs[1]);
+  c.transform(1,0,-S.lean,1,0,0);if(S.bs)c.scale(S.bs[0],S.bs[1]);
   const H=tete(S,m,t),X=S.crown>0;
   if(S.lift>0||S.tear>0){const r=rnd(19);for(let i=0;i<10;i++){const x=-180+i*40+r()*10,L=(S.lift+12)*(1-S.tear*r()*.8)+r()*12,w=3+r()*3;rub(c,sp([[x,-6],[x+Math.sin(t*3+i)*4,L*.5],[x+(r()-.5)*18,L+6]],4),[w,w*.8,.5],EO,{li:.8})}}
   const ramure=()=>{if(S.noAnt)return;c.save();c.translate(CR[0]+H.x,CR[1]+H.y+S.antRise);c.rotate(H.a*.8+Math.sin(t*.7)*.008);c.globalAlpha=S.antA==null?1:S.antA;put(c,SP.aR);if(!X){put(c,SP.aL);pendants(c,SP.gL,t,m,'sl',0)}else moignon(c,-17,-4);pendants(c,SP.gR,t,m,'sr',0);c.restore()};
@@ -290,7 +290,7 @@ function epaule(c,k,a,st,t){const sd=k==='L'?-1:1,p=k==='L'?[-118,-150]:[122,-14
   mousse(c,a.sh[0]-sd*16,a.sh[1]-31,46,12,k==='L'?25:26)}
 function bras2(c,S,A,vein){nd();const m=MS;c.save();c.translate(S.x+Math.sin(S.t*61)*S.shake,S.y-S.lift+S.rise);
   if(S.rise>0){c.beginPath();c.rect(-500,-900,1000,900-S.rise+10);c.clip()}
-  c.rotate(S.lean);if(S.bs)c.scale(S.bs[0],S.bs[1]);for(const k of['R','L']){const a=A[k],st=(S.sh||{})[k];if(a)bras(c,k,a,S,S.t,vein||0,m);if(st!==0)epaule(c,k,a,st,S.t)}c.restore()}
+  c.transform(1,0,-S.lean,1,0,0);if(S.bs)c.scale(S.bs[0],S.bs[1]);for(const k of['R','L']){const a=A[k],st=(S.sh||{})[k];if(a)bras(c,k,a,S,S.t,vein||0,m);if(st!==0)epaule(c,k,a,st,S.t)}c.restore()}
 /* le bras arraché, au sol */
 function armDown(c,k,x,y){nd();c.save();c.translate(x+150,y+2);c.fillStyle='rgba(8,24,34,.45)';c.beginPath();c.ellipse(84,16,110,8,0,0,7);c.fill();c.rotate(-1.2*(1-ez(k)));for(const [a,L,cu] of[[-.5,44,.7],[.35,40,.5]])doigt(c,[150,2],a,L,cu,EO,null,7);
   const G=rub(c,sp([[0,0],[50,-7],[104,-3],[150,4]],8),[25,22,16,13],EC,{n:3,seed:51,li:.75,sec:1});if(G)for(let q=0;q<2;q++){let Q=[];const f=()=>{if(Q.length>3)rub(c,Q,[2,5,5,2],EC,{li:.95,sec:1});Q=[]};for(let i=2;i<G.n;i++){const ph=i/G.n*8+q*PI;if(Math.cos(ph)>-.1)Q.push(G.at(i,Math.sin(ph)*.9));else f()}f()}
@@ -372,7 +372,7 @@ function tenu(c,vif,nm,Q,bx,ex,draw){const L=LY[nm]||(LY[nm]={q:null,p:null,on:f
   c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(L.e,L.ox,L.oy);c.restore();return L.r}
 /* boîte autour d'une liste de points, au pas de 16 pour garder la même toile */
 const boite=(Q,l,h,r_,b)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}const f=v=>Math.floor(v/16)*16;x0=f(x0-l);y0=f(y0-h);return[x0,y0,f(x1+r_)+16,f(y1+b)+16]};
-function drawStag(c,S){nd();const fig=S.t===0,m=fig?M0():MC,t=S.t;hor(m,t);if(fig)m.neuf=true;
+function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0():MC,t=S.t;hor(m,t);if(fig)m.neuf=true;
   /* corps souple : la pose du jeu donne la cible, l'encolure puis la tête suivent, l'échine ondule au galop */
   const g=S.gal||0,ph=(S.gp||0)*TAU,W=(k,v,w,z)=>S.sec===0?v:res(m,k,v,w,z);
   const pitch=W('p',S.pitch,20,.75)+g*.05*Math.sin(ph+.6),nk=W('n',S.neck,17,.62)-g*.07*Math.sin(ph+1.1),hd=W('h',S.head,14,.5)+g*.06*Math.sin(ph+1.9),drop=S.drop-g*9*Math.max(0,Math.sin(ph))+(g?0:0),bx=S.drop>70?S.bx:W('b',S.bx,16,.8);
@@ -471,7 +471,7 @@ function encolure(c,S,t,m,tb,an,hd,br,ep,vif){const n0=tb(N0),ca=Math.cos(an),sa
   c.save();c.translate(10,-14);c.rotate(-.42+ear*.75);c.scale(.8,.8);put(c,SP.orF);c.restore();
   const j=S.sec===0?S.jaw:res(m,'j',S.jaw,22,.7);if(j>.02){c.save();fil(c,[[-90,58],[-60,52],[-24,46],[-26,54+j*6],[-60,60+j*13],[-86,64+j*20]],'#0a0a0b');c.restore()}
   c.save();c.translate(-10,40);c.rotate(-j*.34);c.translate(10,-40);put(c,SP.mach);c.restore();
-  put(c,SP.tete);
+  put(c,SP.tete);if(CTN.b0){const z=CTN.b0.inverse().multiply(c.getTransform()).transformPoint({x:-84,y:58});CTN.gueule=[z.x,z.y]}
   const ea=S.eyes*B3.blink(t+.7);oeil(c,-37,15,1,ea,false,S.trail);c.globalAlpha=1;oeil(c,-50,-1,.55,ea*.85,false,S.trail*.6);
   c.save();c.translate(12,-6);c.rotate(-.08+ear*.7+fk);c.scale(.95,.95);put(c,SP.or);c.restore();
   if(!S.antN){put(c,rN);if(S.moss)pendants(c,cN,t,m,'n',w,0);fleurs(c,cN,t,S,0)}else moignon(c,-12,-14);
