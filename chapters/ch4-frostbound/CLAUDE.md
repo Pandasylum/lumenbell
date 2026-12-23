@@ -14,8 +14,8 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | `22-p1-logic`, `23-p1-blessures` (`FB`), `24-p1-boss`, `25-p1-fin` (`FIN1`), `25-p1-entree` (`ENT1`), `26-p1-sorts`, `28-p1-render` | marche et jugement, blessures, Frères, défaite, entrée, sorts, image |
 | `21-p1-marche` (`RET`), `25-p1-gestes` (`GE1`), `27-p1-contres` (`NS1`) | marche des Frères et passage de la boule ; gestes de combat ; contres, souffle, éclats, boule |
 | `30-p2-tables` | places, durées, coups (`P2S`), figures (`P2F`), suites (`P2R`), bruits (`P2B`) de la phase II |
-| `31-p2-salle` (`P2D`), `34-p2-boss`, `34-p2-blessures` (`PL4`), `35-p2-fin` et `35-p2-entree` (`SE4`, une seule fermeture) | salle et rosace ; armure, poses, blessures ; défaite (`FIN2`), entrée (`ENT2`) |
-| `32-p2-logic`, `36-p2-sorts` (`SO4`), `38-p2-render` | scènes, jugement et rages ; signes, coups et contres ; image |
+| `31-p2-salle` (`P2D`), `34-p2-boss`, `34-p2-blessures` (`PL4`), `34-p2-gestes` (`GE2`), `35-p2-fin` et `35-p2-entree` (`SE4`, une seule fermeture) | salle et rosace ; armure, blessures, poses et gestes ; défaite (`FIN2`), entrée (`ENT2`) |
+| `32-p2-logic`, `36-p2-sorts` (`SO4`), `37-p2-contres` (`NS2`), `38-p2-render` | scènes, jugement et rages ; signes et coups ; contres ; image |
 | `33-p2-ronde` (`RON`), `46-p3-tours` (`TOUR3`) | ronde des reflets en seize vues et vortex de l'ombre ; copies, tempête, brasier, page qui épouse le dôme |
 | `40-p3-tables` | parties, sorts, rages (`PARTIES`, `SORTS3`), durées (`P3T`), souvenirs, bruits (`BRUIT3`) |
 | `40-p3-outils` à `49-p3-scene`, puis `49-p3-fin` et `49-p3-entree` (`P3` : défaite `FIN3`, entrée `ENT3`, qui ferme l'objet) | tout le dessin de la phase III, un seul objet : archives, vide, Scribe, Grand Blanc, blessures et demi-tour, signes, sorts, contres, image d'un tour. `P3.SALLE` : la salle et le Scribe pour les films |
