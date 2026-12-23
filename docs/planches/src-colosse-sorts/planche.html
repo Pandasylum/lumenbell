@@ -1,0 +1,114 @@
+<style>
+html,body{overflow:hidden!important}
+#pl{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#121318;color:#eeebe6;font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;text-align:left;touch-action:auto;user-select:none;-webkit-user-select:none}
+#pl *{box-sizing:border-box}#pl>div{max-width:1400px;margin:0 auto;padding:14px 16px 24px}
+#pl h1{font:600 24px/1.25 "Alegreya SC",Georgia,serif;margin:0 10px 0 0;color:#eeebe6;letter-spacing:0;text-transform:none}
+#pl .vues{display:grid;gap:10px}#pl .vues.deux{grid-template-columns:1fr 1fr}#pl figure{margin:0;position:relative}#pl figcaption{position:absolute;left:8px;top:6px;background:rgba(18,19,24,.78);border-radius:4px;padding:1px 10px;color:#ffd58a}
+#pl canvas{display:block;width:100%;border:1px solid #3b3f49;background:#0e0f15}#pl [hidden]{display:none}
+#pl .vues:not(.deux){max-width:max(480px,calc((100vh - 296px)*16/9))}
+#pl .li{position:relative;height:40px;margin-top:8px;cursor:pointer;touch-action:none}#pl .li u{position:absolute;left:0;right:0;top:17px;height:6px;background:#23262e}#pl .li i{position:absolute;left:0;top:17px;height:6px;background:#c9ced3;width:0}
+#pl .li s{position:absolute;top:12px;height:16px;min-width:3px;background:#a9853f;border-radius:2px;opacity:.95}#pl .li s.on{background:#ffd58a}#pl .li em{position:absolute;top:8px;width:3px;height:24px;margin-left:-1px;background:#fff;border-radius:2px}
+#pl .li q{position:absolute;top:-3px;font-size:12px;color:#8f929a;quotes:none;transform:translateX(-50%)}
+#pl .bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}#pl button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px;width:auto;box-shadow:none;text-transform:none;letter-spacing:0}#pl button.on{background:#c9ced3;color:#121318;border-color:#c9ced3}#pl button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+#pl #ge button{border-radius:16px;padding:3px 12px;min-height:32px;color:#a9abb0;background:none}#pl #ge button.on{background:#ffd58a;color:#121318;border-color:#ffd58a}
+#pl .li b{position:absolute;top:29px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-bottom-color:#ff8a3c}#pl .li b.h{border-bottom-color:#8fc4ff}#pl .leg{color:#a9abb0;font-size:14px;margin-left:auto;font-variant:normal;font-family:"Alegreya Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;font-feature-settings:normal}#pl .leg i{font-style:normal;color:#ff8a3c}#pl .leg i.h{color:#8fc4ff}#pl #gs button{padding:5px 12px;min-height:36px}#pl figure span{position:absolute;inset:auto 0 45%;text-align:center;color:#ffd58a}
+@media(max-width:900px){#pl [data-v=ab]{display:none}}
+#pl p{margin:4px 0 6px;min-height:48px;max-width:90ch;color:#eeebe6}#pl .tps{color:#a9abb0;min-width:84px;font-variant-numeric:tabular-nums}
+@media(max-height:480px){#pl .vues:not(.deux){max-width:none}#pl h1{display:none}#pl .bar{margin:3px 0}#pl button{min-height:34px;padding:4px 10px}#pl>div{padding:4px 8px}#pl .vues:not(.deux) canvas{width:auto;height:calc(100vh - 128px);margin:0 auto}#pl .li{height:34px;margin-top:2px}}
+@media(max-height:480px){#pl .bar.h{display:inline-flex;margin-right:10px}#pl .bar.h button,#pl #gs button{font-size:13px;padding:2px 8px;min-height:30px}#pl .leg{font-size:12px}#pl .vues{margin-top:2px}}
+</style>
+<div id="pl"><div>
+<div class="bar h"><h1>Chapitre I · Les sorts et les contres du Colosse</h1><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button><button data-p="3">Phase III · le Clocher</button></div>
+<div class="bar h" id="gs"></div>
+<div class="vues" id="vu"><figure id="fa"><canvas></canvas><figcaption>Avant</figcaption><span id="at" hidden></span></figure><figure id="fb"><canvas></canvas><figcaption>Après</figcaption></figure></div>
+<div class="li" id="li"></div>
+<div class="bar"><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mo" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span><button data-v="b">Après</button><button data-v="a">Avant</button><button data-v="ab">Côte à côte</button><span class="leg"><i>▲</i> son coup arrive &nbsp; <i class="h">▲</i> il est touché &nbsp;(mêmes instants avant et après)</span></div>
+<div class="bar" id="ge"></div><p id="tx"></p>
+</div></div>
+<script>(()=>{
+const E=x=>window.__ev(x),$=i=>document.getElementById(i),cv=E('cv');
+E("applyDiff('normal');RUN.on=false;LB.scene.joue=()=>true;hideMenu();paused=false;el.ov.hidden=true;stopsPf=()=>true;blocked=()=>true;LEARN_BLOCK=()=>false");
+/* avant et après : le vrai combat du jeu (mode Normal, le Veilleur bloque tout), rejoué pas à pas depuis le début du geste ; seul le dessin des sorts et des contres change */
+const DEB={1:"R=null;Q=null;newGame();G.mode='play';G.boss.wait=99",2:"R=null;beginP2(true);combat2();Q.boss.wait=99",3:"Q=null;beginP3(true);combat3();R.boss.wait=99"},
+ PAS={1:'()=>{step(1/60);rpStep()}',2:'()=>qStep(1/60)',3:'()=>rStep(1/60)'},VUE={1:'render',2:'renderQ',3:'renderR'};
+/* ph : phase ; n : nom ; d : durée ; go : départ ; b : temps du geste [nom, début, fin, ce qu'on voit] ; a : ce que fait le jeu actuel ; i : ses coups ; h : quand il est touché */
+const GE={
+marteau:{ph:1,n:"Le marteau et l'orbe",d:4.7,go:"G.boss.t=0;G.boss.s='sw1w';G.sw.p1=G.sw.p2=false",i:[1.2,2.47],h:[3.5],b:[
+ ["Il arme",0,.88,"Rien ne change dans l'annonce."],
+ ["Le marteau tombe",.9,1.6,"La masse arrache une flamme à l'air : elle colle au métal, se couche derrière lui et se défait en lambeaux."],
+ ["Le deuxième coup",2.17,2.45,"La même flamme, sur la course du second coup."],
+ ["L'orbe se forme",2.47,2.95,"La lumière est aspirée en spirale dans la lanterne. Un petit soleil y naît, il bout et deux anneaux tournent autour."],
+ ["Il la lance",2.97,3.48,"Elle part au même instant et par le même chemin, avec une vraie chevelure de lumière."],
+ ["Elle touche",3.5,4.7,"L'impact est celui du jeu, il était déjà bon."]],
+ a:"Jeu actuel : un grand éventail orange plat derrière le marteau, puis une petite boule à facettes suivie d'un trait."},
+bague:{ph:1,n:"Le contre de la rage",d:7.2,go:"G.bhp=5;startFury(5)",i:[1.77,2.77,3.77,4.77],h:[5.9],b:[
+ ["La rage",0,4.75,"Les jets de feu sont déjà au niveau, je n'y touche pas."],
+ ["Il frappe le pont",4.77,5.38,"Le Veilleur plante son bâton au même instant."],
+ ["La lumière court",5.4,5.88,"Elle s'enfonce dans la pierre, ouvre une fissure et la crève en lames de plus en plus hautes jusqu'au Colosse."],
+ ["Elle jaillit sous lui",5.9,6.4,"Une colonne le traverse. Ses flammes de rage s'enroulent autour d'elle et partent dans le ciel."],
+ ["Il s'éteint",6.42,7.2,"La fissure refroidit."]],
+ a:"Jeu actuel : trois croissants blancs plats qui glissent, puis une grosse étoile."},
+ailes:{ph:2,n:"Tornades et lame",d:4.6,go:"qLaunch('wings')",i:[1,1.7,2.4],h:[3.47],b:[
+ ["Première tornade",.45,1.1,"Elle est faite de vraies langues de feu qui grimpent en tournant, sombres derrière, claires devant."],
+ ["Deuxième",1.15,1.8,"Même taille, même vitesse, même arrivée qu'aujourd'hui."],
+ ["Troisième",1.85,2.6,"Son pied racle le bloc et projette des braises."],
+ ["La lame part",2.92,3.35,"Le Veilleur la jette de tout son corps. Elle a un tranchant clair, et la lumière s'arrache derrière elle."],
+ ["Elle fend la tête",3.37,4.6,"La pierre vole avec le feu."]],
+ a:"Jeu actuel : un cône rayé comme un sucre d'orge, puis un croissant blanc plat."},
+griffes:{ph:2,n:"Contre des griffes",d:3.9,go:"qLaunch('claws')",i:[.9,1.65],h:[2.52],b:[
+ ["Les griffes",0,1.95,"Les lacérations sont déjà au niveau, je n'y touche pas."],
+ ["Il se ramasse",2.17,2.42,"Il ramène la lanterne contre lui."],
+ ["Le rayon",2.45,2.78,"Le même rayon que sur la planche des contres communs, à sa durée actuelle."],
+ ["Il porte",2.8,3.9,"La lumière traverse la main, les griffes et la pierre volent."]],
+ a:"Jeu actuel : un trait droit tiré par un Veilleur immobile."},
+debris:{ph:2,n:"Contre des débris",d:4.2,go:"qLaunch('rocks')",i:[.95,1.55],h:[2.92],b:[
+ ["Les débris",0,1.85,"Les rochers en feu sont déjà au niveau, je n'y touche pas."],
+ ["Il lève la lumière",2.07,2.55,"Il se dresse et l'envoie vers la voûte."],
+ ["Il l'abat",2.57,2.9,"Il rabat son bâton, et trois colonnes tombent avec lui."],
+ ["Elles l'écrasent",2.92,4.2,"L'onde part vers le bas, dans le sens du coup."]],
+ a:"Jeu actuel : un trait fin vers le haut, puis trois bandes lisses."},
+creuset:{ph:2,n:"Creuset",d:9,go:"Q.enraged=true;Q.bhp=4;qLaunch('claws')",i:[.9,1.65,2.5],h:[4.78],b:[
+ ["La série",0,3,"Rien ne change."],
+ ["Le creuset cogne",3.02,4.05,"Rien ne change."],
+ ["La lanterne se charge",4.07,4.45,"La lumière s'enroule jusque dedans, il la ramène contre lui."],
+ ["Il tranche le câble",4.47,4.76,"Le nouveau rayon, au même instant."],
+ ["La fonte tombe",4.78,9,"La coulée et la croûte sont déjà au niveau, je n'y touche pas."]],
+ a:"Jeu actuel : un trait droit, et un Veilleur immobile."},
+ondes:{ph:3,n:"Les tornades",d:4.6,go:"rLaunch('waves')",i:[1,1.6,2.18],h:[3.45],b:[
+ ["Première tornade",.5,1.15,"La même tornade qu'à la Fonderie, à la taille et à la vitesse du Clocher."],
+ ["Deuxième",1.17,1.75,"Elle garde les mêmes repères pour parer."],
+ ["Troisième",1.77,2.6,"Le reste de la phase III était déjà le modèle, je n'y touche pas."],
+ ["Les comètes",2.77,4.6,"Le contre actuel, gardé."]],
+ a:"Jeu actuel : un cône rayé qui avance."}};
+let g='marteau',sim=-1,qui='';const vraiH=performance.now.bind(performance),vraiR=Math.random;let gr=7;
+const alea=()=>(gr=gr*16807%2147483647)/2147483647;
+/* le même hasard et la même horloge des deux côtés : seule la pose diffère */
+const joue=(k,t,dessine=true)=>{const o=GE[g],ph=o.ph;Math.random=alea;performance.now=()=>1e6+sim*1000;const pas=E(PAS[ph]),rd=E(VUE[ph]);
+ if(qui!==k+g||sim<0||t<sim-1e-6){gr=7;sim=-20/60;E(DEB[ph]+";PFX.length=0;SRT.regle("+(k==='b')+")");for(let i=0;i<20;i++){pas();sim+=1/60;if(i>8)rd()}sim=0;E(o.go);qui=k+g}
+ const n=Math.round((t-sim)*60);for(let i=0;i<n;i++){pas();sim+=1/60;if(n>3&&i>n-16&&i<n-1)rd()}if(dessine)rd();performance.now=vraiH;Math.random=vraiR};
+let v='b',t=0,run=true,lent=1,der=0;const D=()=>GE[g].d,fs=n=>n.toFixed(2).replace('.',',')+' s';
+const C={a:$('fa').firstChild,b:$('fb').firstChild},X={a:C.a.getContext('2d'),b:C.b.getContext('2d')};for(const k in C){C[k].width=cv.width;C[k].height=cv.height}
+const copie=(x,w,h)=>x.drawImage(cv,(E('LB.ailes.rw(cv)')-cv.width)/2,0,cv.width,cv.height,0,0,w,h);
+/* côte à côte : le combat actuel est d'abord joué une fois en entier et gardé en images, le nouveau est dessiné en direct */
+let film=null;const IPS=30;
+const tourne=()=>{const fin=Math.ceil(D()*IPS);if(!film||film.g!==g)film={g,im:[]};const d=vraiH();while(film.im.length<=fin&&vraiH()-d<60){joue('a',film.im.length/IPS);const c=document.createElement('canvas');c.width=640;c.height=360;copie(c.getContext('2d'),640,360);film.im.push(c)}$('at').hidden=film.im.length>fin;$('at').textContent='Préparation '+Math.round(film.im.length/fin*100)+' %';return film.im.length>fin};
+const pret=()=>v!=='ab'||(film&&film.g===g&&film.im.length>Math.ceil(D()*IPS));
+const peint=()=>{if(!pret())return;if(v==='ab')X.a.drawImage(film.im[Math.min(film.im.length-1,Math.round(t*IPS))],0,0,cv.width,cv.height);const k=v==='a'?'a':'b';joue(k,t);copie(X[k],cv.width,cv.height)};
+const L=()=>v==='a'?[["Jeu actuel",0,D(),GE[g].a]]:GE[g].b;
+function trace(){const d=D(),o=GE[g],pc=x=>x/d*100+'%';$('li').innerHTML='<u></u><i></i>'+L().map(s=>`<s style="left:${pc(s[1])};width:${Math.max(.3,(Math.min(s[2],d)-s[1])/d*100-.15)}%"></s>`).join('')+o.i.map(x=>`<b style="left:${pc(x)}"></b>`).join('')+o.h.map(x=>`<b class="h" style="left:${pc(x)}"></b>`).join('')+Array.from({length:Math.floor(d)+1},(_,i)=>i).map(s=>`<q style="left:${s?s/d*100:.6}%">${s}</q>`).join('')+'<em></em>';
+ $('ge').innerHTML='';if(v!=='a')L().forEach(s=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{t=s[1];maj(true)};$('ge').append(b)});
+ $('gs').innerHTML='';for(const k in GE)if(GE[k].ph===o.ph){const b=document.createElement('button');b.textContent=GE[k].n;b.classList.toggle('on',k===g);b.onclick=()=>{geste(k)};$('gs').append(b)}
+ $('fa').hidden=!v.includes('a');$('fb').hidden=!v.includes('b');$('vu').className='vues'+(v==='ab'?' deux':'');if(v!=='ab')$('at').hidden=true;document.querySelectorAll('#pl [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#pl [data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===o.ph))}
+function maj(p){const d=D(),l=$('li');l.querySelector('i').style.width=l.querySelector('em').style.left=t/d*100+'%';$('tp').textContent=fs(t);let n=-1;L().forEach((s,i)=>{if(t>=s[1]-.01)n=i});l.querySelectorAll('s').forEach((s,i)=>s.classList.toggle('on',i===n));[...$('ge').children].forEach((b,i)=>b.classList.toggle('on',i===n));$('tx').textContent=n<0?"":L()[n][3];if(p)peint()}
+const etat=r=>{run=r;$('pa').textContent=r?'Pause':'Lecture'};
+const geste=k=>{g=k;t=0;film=null;trace();maj(true);etat(true)};
+$('pa').onclick=()=>etat(!run);$('ra').onclick=()=>{lent=lent===1?.3:1;$('ra').classList.toggle('on',lent<1)};
+const pas=s=>{etat(false);t=Math.max(0,Math.min(D(),t+s/30));maj(true)};$('mo').onclick=()=>pas(-1);$('pr').onclick=()=>pas(1);
+document.querySelectorAll('#pl [data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;if(v!=='ab')film=null;trace();maj(true)});
+document.querySelectorAll('#pl [data-p]').forEach(b=>b.onclick=()=>geste({1:'marteau',2:'ailes',3:'ondes'}[b.dataset.p]));
+{let tenu=false;const l=$('li'),f=e=>{const r=l.getBoundingClientRect();t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*D();maj(true)};l.onpointerdown=e=>{tenu=true;l.setPointerCapture(e.pointerId);f(e)};l.onpointermove=e=>tenu&&f(e);l.onpointerup=l.onpointercancel=()=>tenu=false}
+for(const n of ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','click'])$('pl').addEventListener(n,e=>e.stopPropagation());
+window.__key=e=>{if(e.type!=='keydown')return;if(e.key===' '){e.preventDefault();etat(!run)}else if(e.key==='ArrowRight')pas(1);else if(e.key==='ArrowLeft')pas(-1)};
+trace();maj(true);const tour=n=>{const dt=Math.min(.05,(n-der)/1000||0);der=n;if(!pret()){if(tourne())maj(true)}else if(run){t+=dt*lent;if(t>D()+.4)t=0;const u=t;t=Math.min(t,D());maj(true);t=u}window.__raf(tour)};window.__raf(tour);
+window.__pl={ge:k=>{geste(k);etat(false)},va:x=>{etat(false);t=x;maj(true)},vue:x=>{v=x;trace();maj(true)},pret};
+})();</script>
