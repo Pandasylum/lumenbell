@@ -17,6 +17,14 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 3. La cloche sonne : l'œil et le ventre se ferment, les fils se détendent. Aucune plaie, rien ne le blesse.
 4. Seul face à lui : il lâche le Premier, l'éclipse se ferme, les autres yeux s'ouvrent, les tours s'éteignent, la lanterne du Veilleur vire au blanc.
 
+## Phase finale : la forme finale
+Validée par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), sur la planche `docs/planches/umbryn-plus.html` (mêmes sources).
+- La dernière chaîne casse, il sort entier du puits. L'éclipse devient son œil, dans une fente géante bordée de dents ; la salle, en ruine, tient entre ses mains.
+- Toute la lumière vient de son œil : quand il le ferme, il ne reste que la lanterne.
+- Le Premier est déjà tombé, le Veilleur est seul.
+- Seules les cloches et la lumière blanche le font reculer : l'œil se plisse, les mains lâchent. Aucune plaie.
+- Trois scènes, avec la barre des temps : la dernière chaîne (24 s), face à l'œil (18 s), les cloches répondent (14 s).
+
 ## Non retenues
 L'Éclipse (un soleil noir en œil) et le Serpent sans fin (enroulé autour de la grande cloche). Restent en silhouette sur la planche.
 
@@ -24,4 +32,5 @@ L'Éclipse (un soleil noir en œil) et le Serpent sans fin (enroulé autour de l
 - Le Premier de cette planche est provisoire : son dessin vient avec sa propre planche.
 - Sorts, rages, PV et cinématiques du Chapitre VII.
 - Fluidité : 14 à 39 ms par image sur un serveur sans carte graphique (1199 px), jamais mesurée sur le Redmi.
+- Forme finale : le décor reprend le sommet du Chapitre VII (`sommet7.js`, copie), pas encore validé ; à raccorder s'il change. 41 à 47 ms par image sur le même serveur, à alléger au codage.
 - `docs/LORE.md` n'est pas modifié : le puits et les chaînes rompues n'y figurent pas.
