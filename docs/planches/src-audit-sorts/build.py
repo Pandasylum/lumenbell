@@ -11,7 +11,7 @@ def sub(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
 if CH=='ch1':sub('LB.loop.add(frame);\n})();\n</script>',rd(Q+'.js')+'\nLB.loop.add(frame);\n})();\n</script>')
-if CH=='ch4':sub('LB.menu.show(false);applyLang();\n\n})();',(rd('c4-vortex-dessin.js')+rd('c4-tenirs.js') if Q in('c4-tenirs','c4-vortex') else '')+(rd(Q+'.js') if Q!='c4-tenirs' else '')+'\n})();')
+if CH=='ch4':sub('LB.menu.show(false);applyLang();\n\n})();',(rd('flot-commun.js')+rd('c4-vortex-dessin.js')+rd('c4-tenirs.js') if Q in('c4-tenirs','c4-vortex') else '')+(rd(Q+'.js') if Q!='c4-tenirs' else '')+'\n})();')
 if CH=='ch2':sub('S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);\n\n})();','S.d=DIFFS.normal;S.phase=2;applyLang();\n'+rd('c2-joueur.js')+rd(Q+'.js')+'\n})();')
 if CH=='ch3':
     sub('LB.menu.show(false);\napplyLang();LB.loop.add(loop);\n\n})();','LB.menu.show(false);applyLang();LB.menu.hide();\n'+rd(Q+'.js')+'\n})();')
@@ -25,13 +25,13 @@ if CH=='ch3':
     sub('{seed:(Cr.t0*10|0)+5}','{seed:(Cr.t0*10|0)+5,bleu:Cr.bleu}')
 if Q=='c3-tenirs':
     A='window.__AP?%s:%s'
-    sub('const chgBloom=',rd('c3-tenirs-dessin.js')+'window.__LEC=LEC;const chgBloom=')
+    sub('const chgBloom=',rd('flot-commun.js')+rd('c3-tenirs-dessin.js')+'window.__LEC=LEC;const chgBloom=')
     sub('function vposA(o,V,st,i,t){','function vposA(o,V,st,i,t){if(o.cer)return t<V.tb[i]?null:o.cer(i,t,V,st);')
     # brame, rage 1, dernier assaut du cerf : la passe de derrière ; l'onde du sol et le villageois posé sur la boule s'en vont
     sub('over:c=>LEC.souffle(c,lt,Q,H_[0][0])','mid:c=>CER.dos(()=>LEC.souffle(c,lt,Q,H_[0][0])),over:c=>LEC.souffle(c,lt,Q,H_[0][0])')
-    sub('if(lt>e1-.45&&lt<e1)onde(c,','CER.dos(()=>LEC.souffle(c,lt,{big:e1},R.hold[0][0]));if(!window.__AP&&lt>e1-.45&&lt<e1)onde(c,')
-    sub("porteur(c,u,T,H_[0][1],{crown:1,k:0})","if(!window.__AP)porteur(c,u,T,H_[0][1],{crown:1,k:0});CER.dos(()=>LEC.souffle(c,u,{big:H_[0][1]},H_[0][0]))")
-    sub("releaseFx(c,lt,H_.slice(1),'dust')","releaseFx(c,lt,H_.slice(1),window.__AP?1:'dust')");sub("releaseFx(c,u,H_.slice(1),'dust')","releaseFx(c,u,H_.slice(1),window.__AP?1:'dust')")
+    sub('if(lt>e1-.45&&lt<e1)onde(c,','CER.dos(()=>{LEC.souffle(c,lt,{big:e1},R.hold[0][0]);CER.tempete(c,lt,R.hold[1],1)});if(!window.__AP&&lt>e1-.45&&lt<e1)onde(c,')
+    sub("porteur(c,u,T,H_[0][1],{crown:1,k:0})","if(!window.__AP)porteur(c,u,T,H_[0][1],{crown:1,k:0});CER.dos(()=>{LEC.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1])})")
+    sub("releaseFx(c,lt,H_.slice(1),'dust')","releaseFx(c,lt,H_.slice(1),window.__AP?1:'dust');CER.tempete(c,lt,R.hold[1],1)");sub("releaseFx(c,u,H_.slice(1),'dust')","releaseFx(c,u,H_.slice(1),window.__AP?1:'dust');CER.tempete(c,u,H_[1])")
     # rage 2 du cerf
     sub("porteur(c,lt,T,H_[0][1],{crown:1,k:1})","if(!window.__AP)porteur(c,lt,T,H_[0][1],{crown:1,k:1});CER.dos(()=>CER.petales(c,lt,H_[0]))")
     sub('petalVortex(c,lt,H_);if(lt>.6&&lt<2.3)','if(window.__AP)CER.petales(c,lt,H_[0]);else petalVortex(c,lt,H_);if(!window.__AP&&lt>.6&&lt<2.3)')
@@ -40,7 +40,15 @@ if Q=='c3-tenirs':
     sub('chunks(c,CLODS,lt+2);etau(c,u,sq,T)','chunks(c,CLODS,lt+2);if(window.__AP)CER.etau(c,lt,T,e1);else etau(c,u,sq,T)')
     sub('porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>groundTell','CER.dos(()=>CER.debris(c,lt,H_[2],CER.main(A.L)));porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>groundTell')
     sub("hitFx(c,lt,taps,101);releaseFx(c,lt,H_,'bark')","hitFx(c,lt,taps,101);if(window.__AP){CER.serres(c,lt,H_[0]);releaseFx(c,lt,[H_[1]],1);CER.debris(c,lt,H_[2],CER.main(A.L))}else releaseFx(c,lt,H_,'bark')")
+    # le souffle passe et touche : sans dôme au contact, il est touché tout de suite (aucune marge, comme les rayons du C2)
+    sub('th:[rl3(Q.big,from)]','th:[Object.assign(rl3(Q.big,from),{pa:window.__AP})]')
+    for n in('rage1c(){const R=SP.p3b.rage1c;return{th:[','ultc(){const R=dk3(SP.p3b.ultc);return{th:['):sub(n+'rl3(R.hold[0][1],R.hold[0][0])',n+'Object.assign(rl3(R.hold[0][1],R.hold[0][0]),{pa:window.__AP})')
+    sub('gt>h.hs+TENIR.grace','gt>h.hs+(h.pa?PASSE3:TENIR.grace)');sub("h.res==='miss'&&!h.vu:!h.res&&h.vtx","h.res==='miss'&&!h.vu:h.pa&&h.res==='miss'?h.vx==null:!h.res&&h.vtx");sub('S.pressT<=v.hs+TENIR.grace','S.pressT<=v.hs+(v.pa?PASSE3:TENIR.grace)')
+    sub("if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act)missTh(th)}","if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act||th.pa&&th.vx==null&&gt>th.hs+PASSE3&&!(S.held&&S.pressT<=th.hs+PASSE3))missTh(th)}")
+    sub('function update(dt){','const PASSE3=.1;function update(dt){')
+    sub("if(d<.12){c.fillStyle='rgba(255,236,170,'+.5*(1-d/.12)+')';c.beginPath();c.arc(P[0],P[1],30","if(d<.12&&!(window.__AP&&S.hurtT!=null&&gt-S.hurtT<.3)){c.fillStyle='rgba(255,236,170,'+.5*(1-d/.12)+')';c.beginPath();c.arc(P[0],P[1],30")
     # la charge
+    sub('over:c=>{{const hv=VXS.reduce','mid:c=>CER.dos(()=>CER.tempete(c,lt,H_[0])),over:c=>{CER.tempete(c,lt,H_[0]);if(!window.__AP){const hv=VXS.reduce')
     sub('x0=j?CX-120:CX+58,XB=CX-72,XR=CX-26','x0=j?CX-120:CX+58+(window.__AP?CER.recul:0),XB=CX-72+(window.__AP?CHX_[0]:0),XR=XB+(window.__AP?66:46)')
     sub('X0=lerp(CX,CX+58,','X0=lerp(CX,CX+58+(window.__AP?CER.recul:0),');sub('XB=xb,XR=XB+46','XB=xb+(window.__AP?CHX_[o.charge[4]?2:1]:0),XR=XB+46')
     sub('const D3=(()=>{','window.CHX_=[46,42,-40];const D3=(()=>{')
@@ -153,7 +161,9 @@ if Q in('c4-tenirs','c4-vortex'):
     # vortex : le sort l'entoure, le dôme se lève, la boule se remplit, elle repart dans la tête du boss
     U="{morceau,star8,pearl,sPt,eclabousse:NS3.eclabousse,m:'%s'}"
     sub("larme(c,b,t,X){const T=b.t0||b.t,","larme(c,b,t,X){if(window.__AP)return VTX4.p3(c,b,t,X,"+U%'encre'+");const T=b.t0||b.t,");sub("etoile(c,b,t,X){const T=b.t0||b.t,","etoile(c,b,t,X){if(window.__AP)return VTX4.p3(c,b,t,X,"+U%'etoile'+");const T=b.t0||b.t,")
-    sub("if(k==='larme'){hold(T-2.6);add(T-1.75,","if(k==='larme'){hold(T-2.6);if(window.__AP){add(T-2.38,{X:586,Y:196,a:.06,tear:1,jaw:.2});add(T-2.34,{X:586,Y:196,a:.05,tear:0,jaw:.2});add(T-.2,{X:606,Y:196,a:0})}else add(T-1.75,")
+    # l'encre passe : sans dôme au contact, il est touché tout de suite
+    sub("    if(t<b.t)break;\n    if(g==='libre')","    if(window.__AP&&b.k==='larme'&&!b.tot&&b.h0==null&&t<b.t&&t>=b.t-VTX4.TV.encre.ferme+VTX4.EN.passe){S.rt4={e:G.t0+b.t};rate3(b);if(S.mode!=='play')return;continue}\n    if(t<b.t)break;\n    if(g==='libre')")
+    sub("if(k==='larme'){hold(T-2.6);add(T-1.75,","if(k==='larme'){hold(T-2.6);if(window.__AP){add(T-2.38,{X:586,Y:196,a:.06,tear:1,jaw:.2});add(T-2.34,{X:586,Y:196,a:.05,tear:0,jaw:.2});add(T-1.5,{X:600,Y:188,a:.12,jaw:.15});add(T-1.34,{X:578,Y:202,a:-.07,jaw:.75});add(T-.55,{X:582,Y:200,a:-.05,jaw:.6});add(T-.2,{X:606,Y:196,a:0})}else add(T-1.75,")
     sub("b.h0=temps3();G.act.push({k:'charge'","b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge'")
     sub("else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;","else if(window.__AP){b.t=t+.2;b.tot=G.t0+b.t;S.brise={t:gt,bleu:true};")
     sub("if(a.k==='charge'&&r<.1)v.pose='hold';","if(a.k==='charge'&&r<.1)v.pose='hold';if(window.__AP&&a.k==='charge'&&r<.22)v.dome=Math.max(v.dome,LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22)));")

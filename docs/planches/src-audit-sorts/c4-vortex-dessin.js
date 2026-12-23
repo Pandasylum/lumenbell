@@ -1,5 +1,5 @@
 /* C4, vortex (Kevin, 23 déc. 2026, 21 h 53) : même suite partout. Le sort l'entoure, il tient sous son dôme, le sort coule dans la boule qui grossit avec ce qu'elle prend ; pleine, elle tremble ; il relâche, elle repart dans la tête du boss.
-   Une seule anneau pour l'encre et l'étoile du Grand Blanc (phase III) et pour l'ombre de la Sentinelle (phase II) ; seule la matière change.
+   L'étoile du Grand Blanc (phase III) et l'ombre de la Sentinelle (phase II) tournent autour de lui ; l'encre du requin passe par-dessus (voir encre).
    Temps en secondes avant le coup : le sort part (vole), touche le sol et jaillit (jaillit), l'anneau est fermé, on tient (ferme). */
 const VTX4=(()=>{const TAU=Math.PI*2,PI=Math.PI,sin=Math.sin,cos=Math.cos,{w,sm,lp,HZ,pt,prof,ombre,vents}=ORB,VX4=G4.VX4,cl=ORB.cl;
 const TV={encre:{vole:2.36,jaillit:1.9,ferme:1.1},etoile:{vole:2.3,jaillit:1.85,ferme:1.1},ombre:{vole:1.9,jaillit:1.5,ferme:.95,sens:-1,de:-.62},
@@ -78,8 +78,39 @@ const vortex=(o,puce)=>{const Z=o.Z=TV[o.m],M=MAT[o.m],{t,T}=o,F=T-Z.ferme;o.al=
 /* le début de la charge ne compte qu'une fois l'anneau fermé ; la boule est pleine à l'instant où l'on peut relâcher */
 const charge=(h,T,m)=>{if(h==null)return null;const a=Math.max(h,T-TV[m].ferme);return{a,f:Math.max(a+TV.mini,T-LB.hero.dur('dodge').act)}};
 const boite=(X,L)=>{X.back.push(()=>L[0]());X.front.push(()=>L[1]())};
+/* l'encre du requin (Kevin, 23 déc., 22 h 33) : elle ne tourne plus autour de lui, elle passe par-dessus, pour ne plus ressembler à l'étoile. La larme gonfle à son œil, crève, et un torrent d'encre s'abat sur le bord du dôme, l'épouse et s'en va derrière (FLOT, flot-commun.js) ;
+   le dôme en détourne une part de plus en plus grande dans la boule ; relâchée, elle repart dans son œil. Sans dôme, le torrent le traverse et le touche tout de suite.
+   BRE : couloir, demi-largeur, part de la tenue où le brin est détourné vers la boule (9 : jamais) */
+const EN={vole:2.36,creve:.07,D:[.36,.4,.42],ep:66,passe:.1,reste:.6,vrille:.26,n:46},BRE=[[.0,15,.8],[.2,14,.12],[.42,13,.36],[.64,11,.58],[.92,7.5,9],[.1,5,9],[.32,4.5,9],[.78,4,9]],FE=FLOT(VX,VY,LB.DOME_FX.r,EN.D);
+const levee=(o,t)=>{if(o.rel!=null)return 1;if(o.rate!=null&&!o.tenu)return 0;const b=casse4();if(b>=0)return 1-sm(w(b,0,.16));return S.held?sm(w(gt,S.pressT,S.pressT+.13)):0};
+const torrent=(c,o,puce,dos)=>{const M=MAT.encre,{t,T}=o,hs=T-TV.encre.ferme,f0=hs-EN.D[0],act=LB.hero.dur('dodge').act,f1=T-act*EN.reste-EN.D[0],pl=T-act,q=o.q&&o.tot==null?o.q:null,k=levee(o,t),sil=o.rel!=null?1-w(t,o.rel,o.rel+.24):1;
+  if(sil<=0||t<f0||t>f1+FE.fin+.05)return;const g0=c.globalAlpha;c.globalAlpha=g0*sil;const L=[];
+  BRE.forEach(([l,e,part],i)=>{if((k<.5&&i%2===0)!==dos)return;const a0=Math.max(0,t-f1-HZ(i,71)*.08),a1=Math.min(FE.fin,t-f0-HZ(i,72)*.1);if(a1-a0<.03)return;const lim=q?lp(q.a,pl-.1,part)-EN.D[0]*.9:1e9,flot=[],boit=[];
+    for(let j=0;j<=EN.n;j++){const a=lp(a0,a1,j/EN.n),em=t-a,lw=Math.max(0,l+(.05+.05*l)*sin(a*15-t*7+i*2.1)),gros=e*(1+.18*sin(a*23-t*9+i))*(t>f1?Math.pow(w(a,a0-.01,a0+.3),.75):1)*(em<=lim&&t>lim?Math.pow(w(lim-em,-.01,.16),.6):1)*Math.pow(1-w(a,a1-.22,a1+.02),.6)*lp(.45,1,w(a,0,.14))*lp(1,.55,w(a,FE.D[0]+FE.D[1],FE.fin));
+      if(em>lim&&a>=EN.D[0]*.9){const z=w(a,EN.D[0]*.9,EN.D[0]*.9+EN.vrille);if(z<1){const p=FE.happe(FE.chemin(o.src,lw,EN.ep,a,k),C,C,z);boit.push([p[0],p[1],e*(1-.7*z),a*2])}continue}
+      const p=FE.chemin(o.src,lw,EN.ep,a,k);flot.push([p[0],p[1],gros,a*2]);if(em>lim&&boit.length===0)boit.push([p[0],p[1],gros,a*2])}
+    if(flot.length>1&&boit.length>1&&t-lim<EN.D[0]*.9+.02)boit.length=0;
+    /* le brin détourné : ce qui vient de l'œil entre dans la boule, ce qui avait déjà passé le dôme continue */
+    const cou=[];if(q&&t-lim>0){const A=flot.filter(p=>p[3]/2<Math.min(EN.D[0]*.9,t-lim)),B=flot.filter(p=>p[3]/2>=t-lim);if(A.length)cou.push(A.concat(boit));else if(boit.length>1)cou.push(boit);if(B.length)cou.push(B)}else cou.push(flot);L.push([cou,i])});
+  /* corps mat en trois tons, un reflet mouillé court dessus */
+  [1,.7,.4].forEach((m,j)=>{for(const [cou,i]of L)for(const r of cou)bande(c,r,M.av[j],m,j*.1,t+i)});
+  for(const [cou,i]of L)if(BRE[i][1]>9)for(const r of cou)for(let s=0;s<2;s++){const f=(t*1.1+s*.5+i*.3)%1,n=r.length;bande(c,r.map((p,j)=>[p[0],p[1],p[2]*Math.max(0,1-Math.abs(j/n-f)/.16),p[3]]).filter(p=>p[2]>.3),M.fil,.15,-.5,0)}
+  /* les gouttes qu'il arrache et projette */
+  if(!dos)for(let i=0;i<34;i++){const tb=lp(f0,f1,(i+.5)/34),a=t-tb;if(a<0||a>FE.fin)continue;const h=Math.max(0,a-FE.D[0])*(20+60*HZ(i,61)),p=FE.chemin(o.src,.1+1.15*HZ(i,62),EN.ep,a,k);puce(c,p[0]+8*HZ(i,63)-4,p[1]-h*.55+70*Math.pow(Math.max(0,a-FE.D[0]-FE.D[1]*.7),2),Math.atan2(1,-1)+a*2,.55+.6*HZ(i,64),1-w(a,FE.fin-.12,FE.fin),i,0)}
+  /* là où il frappe le bord : l'écume d'encre */
+  const F0=t-hs;if(!dos&&F0>-.02&&t<f1+EN.D[0]){const e=k>.5?FE.chemin(o.src,.12,EN.ep,FE.D[0],1):[VX+22,VY-74];for(let i=0;i<9;i++){const u=((t*2.6+HZ(i,81))%1),a=-PI*(.1+.75*HZ(i,82)),v=30+44*HZ(i,83);puce(c,e[0]+cos(a)*v*u+6,e[1]+sin(a)*v*u*1.2+34*u*u,a,.6*(1-u*.6),1-u,i,0)}}
+  c.globalAlpha=g0};
+const encre=(c,b,t,X,U)=>{const T=b.T0||b.t,hs=T-TV.encre.ferme,f0=hs-EN.D[0],G=S.g3,H=U.sPt(X.S,X.T,.1,-.3),rel=b.res==='ok'?b.tr:null,o={m:'encre',t,T,q:charge(b.h1,T,'encre'),rel,tot:b.tot?b.tot-G.t0-TV.chute:null,rate:b.res==='rate'?b.tr:null,tenu:b.h1!=null,src:H,H};
+  const goutte=(c,x,y,a,s,al,j,z)=>{if(z>0)U.morceau(c,'encre',x,y,7.5*s,a+PI,al*Math.min(1,z*2),j);if(z<1){const g=c.globalAlpha;c.globalAlpha=g*al*(1-z);FEU4.meche(c,x,y,(5+4*(j%4===1))*s,a,j%4?'#081a3c':'#2f77a6');c.globalAlpha=g}};
+  X.back.push(()=>torrent(c,o,goutte,true));X.front.push(()=>{if(t>=T-EN.vole&&t<f0+EN.creve){const k=w(t,T-EN.vole,f0),z=w(t,f0,f0+EN.creve);U.pearl(c,H[0]-4+sin(t*60)*1.6*w(k,.7,1),H[1]+6+10*k,(5+17*sm(k))*(1+.5*z)*(1-w(z,.6,1)),X.T)}
+    torrent(c,o,goutte,false);
+    if(rel!=null){renvoi(c,o,t-rel,H,goutte);return}
+    /* la boule : elle grossit avec ce que le dôme détourne ; pleine, elle tremble */
+    const q=o.q;if(q&&t>=q.a&&o.rate==null){const n=o.tot!=null?w(Math.min(t,o.tot),q.a,q.f):w(t,q.a+.06,q.f),ch=o.tot!=null?w(t,o.tot,o.tot+TV.chute):0,m=ch*ch,plein=t>=q.f&&o.tot==null,r=RB*Math.pow(n,.5)*(1-.45*m)*(plein?1-.12*sm(w(t,q.f,q.f+.08)):1),x=lp(C[0]+(plein?sin(t*70)*1.8:0),VX+8,.8*m),y=lp(C[1]+(plein?cos(t*83)*1.3:0),VY-62,.7*m);
+      if(r>1){VX4.noyau(c,'encre',x,y,r,{seed:7,time:t,gy:SY+6});for(let j=0;j<NE;j++){if(j/NE>n)break;const d=r*.86*Math.sqrt((j+.5)/NE),a=j*2.39996+(t-T)*3.4*(plein?.2:1);goutte(c,x+cos(a)*d,y+sin(a)*d*.86,a+1.6,(.75+.5*HZ(j,9))*r/RB,1,j,1)}VX4.noyauDessus(c,'encre',x,y,r,plein?.5+.5*w(t,q.f,q.f+.3):0,7)}}
+    const h=o.rate;if(h!=null&&t>=h)U.eclabousse(c,VX+12,VY-62,t-h,20,300,63)})};
 /* phase III : la larme d'encre tombe de son œil devant lui, l'étoile volée y plonge */
-const p3=(c,b,t,X,U)=>{const m=U.m,T=b.T0||b.t,Z=TV[m],G=S.g3,tj=T-Z.jaillit,src=[CX+R0*cos(AS),SY+R0*sin(AS)*ORB.pt(0,0,PI/2,1,0)[1]],rel=b.res==='ok'?b.tr:null,o={m,t,T,q:charge(b.h1,T,m),rel,tot:b.tot?b.tot-G.t0-TV.chute:null,rate:b.res==='rate'?b.tr:null,tenu:b.h1!=null,src,H:U.sPt(X.S,X.T,.1,-.3)};
+const p3=(c,b,t,X,U)=>{if(U.m==='encre')return encre(c,b,t,X,U);const m=U.m,T=b.T0||b.t,Z=TV[m],G=S.g3,tj=T-Z.jaillit,src=[CX+R0*cos(AS),SY+R0*sin(AS)*ORB.pt(0,0,PI/2,1,0)[1]],rel=b.res==='ok'?b.tr:null,o={m,t,T,q:charge(b.h1,T,m),rel,tot:b.tot?b.tot-G.t0-TV.chute:null,rate:b.res==='rate'?b.tr:null,tenu:b.h1!=null,src,H:U.sPt(X.S,X.T,.1,-.3)};
   const puce=m==='encre'?(c,x,y,a,s,al,j,z)=>{if(z>0)U.morceau(c,'encre',x,y,7.5*s,a+PI,al*Math.min(1,z*2),j);if(z<1){const g=c.globalAlpha;c.globalAlpha=g*al*(1-z);FEU4.meche(c,x,y,(5+4*(j%4===1))*s,a,j%4?'#081a3c':'#2f77a6');c.globalAlpha=g}}:(c,x,y,a,s,al,j)=>(j*5+(j/3|0))%4?U.morceau(c,'etoile',x,y,5.5*s,a,al,j):U.star8(c,x,y,13*s,a+t*2,al);
   const [ar,av]=vortex(o,puce);X.back.push(()=>ar(c));
   X.front.push(()=>{const k=w(t,T-Z.vole,tj);if(t>=T-Z.vole&&t<tj){if(m==='encre'){const A=[538,192];U.pearl(c,lp(A[0],src[0]-4,k*(.4+.6*k)),lp(A[1],src[1]-14,k*k),16+12*k,X.T)}
@@ -94,4 +125,4 @@ const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='bou
   const o={m:'ombre',t,T:U,q:charge(h,U,'ombre'),rel,tot:b.tot?b.tot-s.t0-TV.chute:null,rate:b.res==='rate'?(b.tr2==null?b.tr2=t:b.tr2):null,tenu:g!=null,src:de,H:[P2G.heaume[0]-8,P2G.heaume[1]+20]};
 
   const puce=(c,x,y,r,k,al,j,z)=>{const g=c.globalAlpha;c.globalAlpha=g*al;if(z>.02)SO4.lambeau(c,x,y,r,.3*k*Math.min(1,z*2));c.globalAlpha=g},[ar,av]=vortex(o,puce);DOS.push(()=>{glisse(c,t,U,Z,de);ar(c)});dev.push(()=>{av(c);const q=o.rate;if(q!=null)MAT.ombre.ecl.forEach((m,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-q)/.8),22,[150,120,80][i],m,9+i))})};
-return{p3,p2,secoue,TV,DOS}})();
+return{p3,p2,secoue,TV,DOS,EN}})();

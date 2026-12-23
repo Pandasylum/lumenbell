@@ -33,10 +33,32 @@ A.anneau=(c,t,o)=>{const st=vstOf(o.b);if(t<o.f0-D_)return;const J=jeu(o);
   vortex(c,t,o.key,Object.assign({nat:()=>null,birth:i=>J.E[i].tb-D_,cer(i,x,V,s){const e=J.E[i],p=A.place(o,e,s,x);if(!p)return null;const z=p[3]===2?0:p[2],a=x*(5+e.q*4)+i*1.7;return[p[0],p[1],p[3]===2?e.n*5.8:a,V.sz[i]*1.45*(p[3]===2?.9:prof(z))*Math.min(1,p[3]?1:.35+W3(x,e.tb-D_,e.tb)),1,p[3]===2?1:p[3]===0||p[3]===1.5?.01:p[2]]}},o));
   if(!LEC.dos)rubans(c,o,st,t,0)};
 A.dos=f=>{if(!window.__AP)return;LEC.dos=1;f();LEC.dos=0};
-/* le brame (et le même souffle au début de la rage 1 et du dernier assaut du cerf) : il sort de la gueule, s'enroule autour du Veilleur et ne cesse pas ; tenu, il part droit dans la boule */
-const SOUF=LEC.souffle,G=()=>CTN.gueule||MOUTH;
-LEC.souffle=(c,lt,Q,from)=>{if(!window.__AP)return SOUF(c,lt,Q,from);const g=G();
-  A.anneau(c,lt,{key:'souf'+from+Q.big,mat:'gust',N:92,seed:16,a:from-.05,b:Q.big,f0:from-.34,fe:.46,fin:Q.big-vAct()-.12,src:i=>[g[0]+((i*.37)%1-.5)*14,g[1]+((i*.61)%1-.5)*18],M:22,W:17,ar:'rgba(112,130,122,.3)',av:'rgba(216,226,206,.27)',fil:'rgba(240,246,228,.3)'})};
+/* ---- ce qui passe par-dessus (Kevin, 23 déc., 22 h 33) : le brame et la tempête de fleurs de la charge. Le flot touche le bord du dôme, l'épouse, s'en va derrière ; sans dôme il traverse le Veilleur (FLOT, flot-commun.js) ----
+   o = {key, mat, hs : contact, f0, f1 : le boss souffle, b : fin de la tenue, D : durées du flot, ep : épaisseur, NP éléments, NR rubans, W largeur, L longueur en s, monte : le flot forcit, vtx : NB éléments vont dans la boule, src(i), cols} */
+const FS={},leve=(st,vtx)=>{const C=GS().crush;if(st&&st.res==='ok')return 1;if(vtx&&st&&st.res&&st.ch==null)return 0;if(C&&gt>=C.t0&&gt-C.t0<1)return 1-ez(W3(gt,C.t0,C.t0+.16));return S.held?ez(W3(gt,S.pressT,S.pressT+.13)):0};
+const semer=o=>{const k=o.key+'|'+S.dk;if(FS[k])return FS[k];const r=rnd(o.seed),q=x=>o.monte?Math.pow(x,.8):x,L=n=>Array.from({length:n},(_,i)=>({i,tb:lerp(o.f0,o.f1,q((i+.5*r())/n)),l:Math.pow((i*.618034+.13)%1,1.15),q:r(),z:r(),e:r()}));
+  return FS[k]={P:L(o.NP),R:L(o.NR),B:Array.from({length:o.NB||0},(_,i)=>({i,tb:lerp(o.hs,o.b-vAct()-.17,(i+.5)/o.NB)-o.D[0]*.9,l:((i*.618034)%1)*.55,q:r()}))}};
+A.flot=(c,lt,o)=>{const st=o.vtx?vstOf(o.b):THS.find(h=>Math.abs(h.b-o.b)<.03&&h.g==='pass'),F=o.F||(o.F=FLOT(VX,GYW,DOME,o.D)),J=semer(o),ok=st&&st.res==='ok',al=ok?1-W3(lt,st.rt+(o.reste||0),st.rt+(o.reste||0)+.22):1;if(al<=0||lt<o.f0||lt>o.f1+F.fin+.4)return;
+  const k=leve(st,o.vtx),dos=!!LEC.dos,on=i=>k>=.5?!dos:(i%2===0)===dos,G0=o.src(0),remous=(a,l,s)=>Math.sin(a*17-lt*5+s*6.3)*(.05+.05*l);c.save();c.globalAlpha*=al;
+  /* la nappe : tout l'air qu'il pousse, d'un seul tenant */
+  if(!dos){const a0=Math.max(0,lt-o.f1),a1=Math.min(F.fin,lt-o.f0);if(a1-a0>.05)for(const [l0,l1,w]of o.nappe){const U=[],V=[],n=26;for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n),m=(l0+l1)/2,h=(l1-l0)/2*sm(W3(a,a0,a0+.16))*sm(W3(a1,a,a+.2))*lerp(.35,1,W3(a,0,D_));U.push(F.chemin(G0,Math.max(0,m-h+remous(a,m,1)*.4),o.ep,a,k));V.push(F.chemin(G0,m+h+remous(a,m,2),o.ep,a,k))}c.fillStyle='rgba('+o.air+','+w+')';c.beginPath();U.concat(V.reverse()).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}}
+  /* les lames d'air */
+  for(const e of J.R){const a=lt-e.tb;if(a<0||a-o.L>F.fin||!on(e.i))continue;const P=[],n=15;for(let j=0;j<=n;j++){const x=a-o.L*(1+.5*e.q)*j/n;if(x<0||x>F.fin)continue;const p=F.chemin(o.src(e.i),Math.max(0,e.l+remous(x,e.l,e.q)),o.ep,x,k);P.push([p[0],p[1],0])}
+    const m=P.length;if(m<4)continue;P.forEach((p,j)=>p[2]=Math.pow(Math.sin(Math.PI*(j+.3)/(m-.4)),.8)*o.W*(.5+.8*e.z)*.5);c.save();c.globalAlpha*=(e.z>.5?1:.7)*(1-W3(a,F.fin-.1,F.fin+o.L));F.lame(c,P,1,dos?o.ar:o.av);F.lame(c,P,.4,o.fil);c.restore()}
+  /* ce que le souffle emporte */
+  const M=Object.assign({},VMAT[o.mat],SN.VM[o.mat]);for(const e of J.P){const a=lt-e.tb;if(a<0||a>F.fin||!on(e.i))continue;const p=F.chemin(o.src(e.i),Math.max(0,e.l*1.08+.06+remous(a,e.l,e.q)),o.ep,a,k);vchip(c,M,e.i,p[0],p[1]+Math.sin(a*19+e.i)*5-3,(o.z+o.zz*e.z)*Math.min(1,.3+a*5),a*(7+6*e.q)+e.i,1-W3(a,F.fin-.12,F.fin))}
+  c.restore();
+  /* sous le dôme, une part est happée au passage : la boule */
+  if(o.vtx)vortex(c,lt,o.key,{mat:o.mat,N:o.NB,seed:o.seed,a:o.hs,b:o.b,nat:()=>null,birth:i=>J.B[i].tb,cer(i,x,V,s){const e=J.B[i],a=x-e.tb;if(a<0)return null;const ch=s&&s.ch!=null?s.ch:1e9,tc=Math.max(e.tb+o.D[0]*.9,ch+.1*e.q),kk=x<tc||ch>1e8?0:W3(x,tc,tc+.17);if(a>F.fin)return kk<1&&ch>1e8?null:cible(o,e,i,s,x,a);
+    if(kk<=0){const p=F.chemin(o.src(i),e.l,o.ep,a,k);return[p[0],p[1],a*9+i,V.sz[i]*1.3*Math.min(1,.3+a*5),1,i%2&&k<.5?-.2:1]}return cible(o,e,i,s,x,tc-e.tb,kk)}})};
+const cible=(o,e,i,st,x,a,kk=1)=>{const B=vballC(o,x),r=RB()*B.sc*(.22+.78*vk(o,st,x))*.86*Math.sqrt((i+.5)/o.NB),g=i*2.39996,c=[B.C[0]+Math.cos(g)*r,B.C[1]+Math.sin(g)*r],p=kk>=1?c:o.F.happe(o.F.chemin(o.src(i),e.l,o.ep,a,1),B.C,c,kk);return[p[0],p[1],kk>=1?i*5.8:x*12+i,VMAT.gust.sz*1.3,1,1]};
+/* le brame, et le même souffle au début de la rage 1 et du dernier assaut du cerf */
+const SOUF=LEC.souffle,G=()=>CTN.gueule||MOUTH,FO={};
+LEC.souffle=(c,lt,Q,from)=>{if(!window.__AP)return SOUF(c,lt,Q,from);const k='souf'+from+Q.big+S.dk,b=Q.big,D=[.4,.42,.44];
+  A.flot(c,lt,FO[k]||(FO[k]={key:k,mat:'gust',seed:16,hs:from,b,D,f0:from-D[0],f1:b-vAct()*.6-D[0],ep:74,NP:70,NR:44,NB:56,vtx:1,W:19,L:.2,z:7,zz:5,src:()=>G(),air:'214,226,204',nappe:[[0,1,.13],[.08,.62,.13]],ar:'rgba(150,170,158,.4)',av:'rgba(214,226,206,.36)',fil:'rgba(244,250,234,.4)'}))};
+/* la charge : la tempête sort de sa ramure, forcit jusqu'au choc, et c'est elle qui dit de tenir ; elle cesse avec le coup */
+const TF_={};A.tempete=(c,lt,[a,b],nu)=>{if(!window.__AP)return;const k='temp'+a+b+S.dk+(nu?1:0),D=[.36,.34,.36],L=()=>nu?[]:BN.BM.list;
+  A.flot(c,lt,TF_[k]||(TF_[k]={key:k,mat:nu?'gust':'petal',seed:23,hs:a,b,D,f0:a-D[0],f1:b-.06,ep:150,NP:260,NR:64,monte:1,reste:.12,W:15,L:.17,z:6,zz:6.5,src:i=>{const F=L(),q=F[(i*7)%Math.max(1,F.length)];if(q)return[q.x,q.y];const m=G();return[m[0]-8-((i*.618)%1)*78,m[1]-24-((i*.382)%1)*84]},air:nu?'206,218,196':'236,214,222',nappe:[[0,1,.1],[.02,.5,.12]],ar:nu?'rgba(130,150,132,.42)':'rgba(158,138,156,.42)',av:nu?'rgba(206,220,196,.32)':'rgba(240,216,226,.34)',fil:nu?'rgba(240,248,228,.4)':'rgba(255,246,248,.45)'}))};
 /* rage 2 du cerf : les fleurs de sa ramure s'envolent et tournent autour du Veilleur */
 A.petales=(c,lt,[a,b])=>{const F=BN.BM.list;A.anneau(c,lt,{key:'petales',mat:'petal',N:96,seed:31,a:a-.05,b,f0:a-.38,fe:.52,fin:b-vAct()-.12,src:i=>F.length?[F[(i*5)%F.length].x,F[(i*5)%F.length].y]:[530+((i*.37)%1-.5)*80,170+((i*.61)%1-.5)*60],M:12,W:9,nu:1,ar:'rgba(120,108,124,.35)',av:'rgba(236,212,220,.3)',fil:'rgba(255,244,244,.3)'})};
 /* dernier assaut de la souche. Premier tenir : les deux racines qui se referment donnent leur écorce à la boule, de la pointe au pied, et rentrent sous terre ; second : le bras fauche, terre, écorce et feuilles se lèvent et tournent */
