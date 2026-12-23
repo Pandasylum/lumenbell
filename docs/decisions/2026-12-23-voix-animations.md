@@ -13,5 +13,6 @@ Validé par Kevin le 23 décembre 2026 (« tout me semble bien », puis « ok »
 - Ajout au codage : le coup final du combat fêle le miroir, sans riposte ; ses éclats finissent de tomber au début de la défaite. Il remplace l'étoile de fêlures.
 - Retiré : le contre « danse », que le jeu ne jouait jamais (l'assaut final tue directement).
 - Plafond des halos (`tests/da-baseline.json`) : 10 dans `51-voix-contres.js`, 2 dans `51-voix-ronde.js`, 2 dans `86-cine-voix-mort.js`, petits sprites chauds sous le coup, comme sur les planches validées.
+- Le cri (`wailLast`) part quand son miroir explose, à 8,8 s (choix de Kevin, 23 décembre). Le fichier du cri arrive avec la musique de scène (PR 519).
 - À recaler quand la musique de scène sera fusionnée : entrée 8,9 s, défaite 12,7 s.
 - Reste : blessures validées (PR 534), dans une PR à part ; mesure sur téléphone.
