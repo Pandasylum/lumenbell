@@ -204,7 +204,8 @@ function drawThreats(t,ov){
 function drawGesture(t){
   /* consigne écrite : tant que le premier Promeneur attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
   if(S.mode==='play'&&!S.d.trial&&S.th.some(th=>!th.res&&(th.learn?t>th.t0+P1.learn.arrive-.4:S.dk==='hard'&&th.g==='rel'&&t>th.ti-LB.CONSIGNE_T.avant&&LB.consigne.neuf('release'))))LB.consigne('release');
-  const lw=S.th.find(th=>th.learn&&!th.res&&!(S.held&&TN-S.pressT>=REL.min));if(lw&&t>lw.t0+P1.learn.arrive-.4){const b=.5+.5*Math.sin(t*Math.PI*2/1.8);X.save();for(const [lw2,col] of [[8,'rgba(255,190,80,'+.12*b+')'],[2,'rgba(255,214,120,'+(.25+.4*b)+')']]){X.strokeStyle=col;X.lineWidth=lw2;X.beginPath();X.arc(HXF,HYF,DOMER+10+18*b,Math.PI,0);X.stroke()}X.restore()}
+  const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&t>th.t0+P1.learn.arrive-.4)&&!(S.held&&TN-S.pressT>=REL.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
+  LB.leconBouton(lw);if(lw)LB.drawDomeHint(X,HXF,HYF,t,DOMER);
   relFx(X,t,relT())}
 /* chargé : éclat au plein, puis le dôme vire à l'ambre et bat, la lanterne flambe, des étincelles montent vers elle */
 function charged(t,f,L){const b=.5+.5*Math.sin(t*9);

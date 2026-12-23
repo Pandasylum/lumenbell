@@ -51,7 +51,6 @@ function solo(){const F=S.f,b=F.file.shift(),d=derriere(),C=combo(rangDe(F.rang)
   C.L.sort((x,y)=>x.r-y.r).forEach(q=>pose(q,q.dir<0?d:b,t));
   b.uT=camA(t+C.fin+P1T.vide+1.5)+VX+P1T.passe;F.etat='solo';range()}
 /* ---------- la leçon : un mur de glace, le Veilleur attend à son pied ---------- */
-let leconFaite=false;
 function lecon(){const F=S.f,L=P1T.lecon,b=F.file[0],cam=F.cam+P1T.v*(L.arret+L.frein/2),q={k:'mur',g:'lacher',lecon:1,b,t0:gt+L.leve,th:1e9,u:Uh(cam,VY,L.dx),res:null,n:3,ch:cam};
   F.murs.push(q);F.q.push(q);b.c.push(q);F.etat='lecon';F.lecon=q;allure(0,L.frein,gt+L.arret)}
 /* ---------- rage 1 : la barrière, le souffle commun, trois éclats ---------- */
@@ -120,7 +119,7 @@ function appuieP1(){const F=S.f,p=S.pl;if(F.chute)return;let q=cible();if(q&&q.l
 function relacheP1(){const F=S.f,c=F.charge,d=gt-S.pressT;for(const a of F.act)if(a.rel==null)a.rel=gt;if(!c)return;F.charge=null;
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'&&!(c.q.lecon&&d>=LB.HERO_T.release.min)){F.act=F.act.filter(a=>a.k!=='charge'||a.t0!==c.t0);return}
   const q=c.q,A=LB.hero.dur('dodge').act,b=P1T.mur.bond;
-  if(q.lecon){q.th=gt+.22;F.lecon=null;leconFaite=true;allure(1,P1T.lecon.part)}
+  if(q.lecon){q.th=gt+.22;F.lecon=null;LB.lecon.reussie();allure(1,P1T.lecon.part)}
   if(!LB.hero.press(S.pl,'dodge',gt))return;F.act.push({k:'grand',t0:gt,rel:gt,c:c.t0,cam:F.cam});son('bond');
   if(q.k==='mur'&&q.th-gt<=A+.02){q.saute=true;LB.feats.unlock('4-bond');glisse(b[0]+(q.lecon?20:0),b[1],gt+.04)}}
 /* ---------- chute dans une brèche : le noir, un PV, il reprend un peu avant ---------- */
@@ -159,7 +158,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
 /* la scène d'entrée (une fois, puis on peut la passer) : ils parlent deux à deux, se tournent vers lui ; le premier s'approche, la main tendue vers la lanterne, et reprend sa place */
 function entreeP1(){const F=S.f;F.ent={t0:gt};P1T.entree.x.forEach((x,i)=>{const b=frere(x);b.uT=x;F.file.push(b);F.br.push(b)})}
 /* le combat part d'où l'entrée s'arrête ; sans entrée (reprise), les Frères sont déjà à leur place */
-function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!leconFaite&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
+function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!LB.lecon.faite()&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
   F.base=F.cam+(le?P1T.v*(L.arret+L.frein/2+.8)+P1T.mur.bond[0]+20:0);allure(1,.8);range(neuve);if(le)lecon();else{F.etat='pause';S.suite=gt+.4}}
 function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   if(S.held&&(F.charge&&!F.charge.q.lecon||F.q.some(q=>q.res==='tient'))&&gt-S.pressT>fat()){S.held=false;F.charge=null;F.act.forEach(a=>{if(a.rel==null)a.rel=gt});$('ward').classList.remove('down')}   /* fatigue commune : la tenue cède */

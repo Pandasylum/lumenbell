@@ -26,11 +26,9 @@ function drawHero(){
   const da=domeAlpha();
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
   // the written instruction (LB.consigne): while the first beam waits; in Hard nothing waits, it shows before each held blow until the first success
-  if(ph===3&&play&&!S.d.trial&&(S.learn&&S.learn.th||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
-  // the shadow of the dome (GHOST_DOME), dashed: shown in play while the first beam waits for the hold (BEACON_LEARN), until the Watcher holds
-  if(ph===3&&play&&S.learn&&S.learn.th&&!S.holding){const Z=GHOST_DOME;ctx.save();
-    ctx.fillStyle=`rgba(127,214,255,${Z.fill})`;ctx.beginPath();ctx.arc(HX,y,Z.r,Math.PI,0);ctx.fill();
-    ctx.strokeStyle=`rgba(191,240,255,${Z.lineA})`;ctx.lineWidth=GUARD_FX.dome.line;ctx.setLineDash(Z.dash);ctx.stroke();ctx.restore()}
+  if(ph===3&&play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
+  // the shadow of the dome, dashed (LB.drawDomeHint): shown in play while the first beam waits for the hold (BEACON_LEARN), until the Watcher holds
+  if(ph===3&&play&&S.learn&&S.learn.th&&!S.holding)LB.drawDomeHint(ctx,HX,y,gt);
   // the dome bursts when the hold is too long (fatigue): shards of the outline fly off
   if(ph===3&&play&&S.domeBurst!=null&&gt-S.domeBurst<.3){const u=(gt-S.domeBurst)/.3;ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgba(191,240,255,.9)';ctx.lineWidth=2;ctx.setLineDash([14,10]);ctx.beginPath();ctx.arc(x,y,LB.DOME_FX.r+60*u,Math.PI,0);ctx.stroke();ctx.restore()}
   // phase III, tap: an arc of light (yellow-white of the lantern) in front of the Watcher, turned towards the threat
