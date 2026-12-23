@@ -2584,6 +2584,28 @@ LB.parfait=(()=>{
   return{T,init:o=>{O=o||{}},arret,fin:rompre,contre,draw,
     reset(){LB.contre.reset();H.length=0;ST=null;hudAt=0;hudArgs=null},
     hud(n,max,m){hudArgs=[n,max,m];return hudAt&&now()<hudAt?Math.min(max,n+1):n}}})();
+LB.TENIR_T={passe:.1,grace:.3,chute:.14,boule:.2,fin:.12,ambre:.75};   
+LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.t0>T.ambre*d.fatigue(),
+  brise=(d,t,bleu)=>{d.bleu=bleu||!(d.amb||alerte(d,t));d.brise=t;d.t0=null;if(d.bris)d.bris()};
+  return{alerte,
+    neuf:o=>Object.assign({t0:null,brise:null,bleu:true,amb:false},o),
+    leve(d,t){if(d.t0==null){d.t0=t;d.amb=false}},
+    relache(d,t){d.amb=alerte(d,t);d.t0=null},
+    tard(d,L,t){const h=L.find(h=>t<h.b&&(h.tombe!=null||h.res==='rate'));if(!h)return false;if(h.res&&!h.tard){h.tard=true;brise(d,t,true)}return true},
+    pas(d,L,t){const F=[],finit=(h,r)=>{h.res=r;F.push(h)};let casse=d.t0!=null&&t-d.t0>d.fatigue();
+      const leve=d.t0!=null&&!casse;
+      for(const h of L){if(h.res||t<h.a)continue;
+        if(h.tombe!=null){if(t>=h.tombe)finit(h,'rate');continue}
+        if(h.pris==null){if(leve)h.pris=t;else{if(t>=h.a+(h.autour?T.grace:T.passe))finit(h,'rate');continue}}
+        if(leve&&t<h.b)continue;
+        if(h.vortex?!leve&&!casse&&t>=h.b-LB.hero.dur('dodge').act:t>=h.b-(casse?0:T.fin)){finit(h,'ok');continue}
+        h.tombe=t+(h.vortex?T.boule:T.chute);casse=true}   
+      if(casse)brise(d,t);
+      return F},
+    force:(d,t)=>d.t0!=null?LB.domeAlpha(t-d.t0):d.brise!=null?Math.max(0,1-Math.pow((t-d.brise)/T.chute,2)):0,
+    dessine(c,x,y,d,t,ca){const u=d.brise!=null?t-d.brise:-1;
+      if(u>=0&&u<LB.DOME_CRUSH&&d.t0==null)LB.domeCrush(c,x,y,LB.DOME_FX.r,u/LB.DOME_CRUSH,{bleu:d.bleu,ca});
+      else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4}};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};

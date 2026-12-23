@@ -8,9 +8,10 @@ Né du modèle (`tools/modele-chapitre/`) : il se joue déjà, en blocs gris. Le
 - [ ] Textes : `70-texts` (« À ÉCRIRE »), nom de l'Épreuve (`02-core`), légendes (`80-cine`)
 - [ ] Décor : `10-decor`, un paysage par phase
 - [ ] Boss : `24-p1-boss`, `34-p2-boss`, `44-p3-boss` ; sorts et coups : `28-p1-render`, puis `38-p2-render`, `48-p3-render`
+- [ ] Sorts : un geste = une lecture à l'image (`docs/GRAMMAIRE-SORTS.md`). Tenirs et vortex : table `COUPS.tenus` (`06-tables`), règle commune `LB.tenir`, jamais recodée ; planches déjà faites à relire face à cette page avant de coder ; ligne du chapitre dans `CHAPITRES` (`tests/tenirs.js`) et dans `tests/plan.js`
 - [ ] Mécaniques propres : `06-tables`, puis `30-p2-logic`, `40-p3-logic` si `20-p1-logic` ne suffit pas
 - [ ] Menu : `61-menu-scene` ; intro et outro : `80-cine`
 - [ ] Musiques (prêtées par le Chapitre I) : `chapter.json`, `64-music` ; bruitages : `04-sfx`
 
 ## Tests
-`node tests/squelette.js {{ID}}` (image, son, poids, téléphone) et `node tests/squelette.js statique` (code).
+`node tests/tenirs.js {{ID}}` (chaque tenir, joué de six façons), `node tests/squelette.js {{ID}}` (image, son, poids, téléphone) et `node tests/squelette.js statique` (code).

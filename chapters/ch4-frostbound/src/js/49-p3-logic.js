@@ -34,15 +34,16 @@ function rate3(b){if(b.from!=null)passeC4(b.k==='feuillet'?gt+CASSE.abat:S.g3.t0
   S.hp--;S.hits++;G.touche=gt;G.charge=null;lache3();son('touche');secoue(CHOC.touche);LB.feats.hit(GEST[b.k]==='tenir'?'hold':'tap');vies();
   P3.perdu(sg,P3T.suite.rate);if(S.hp<=0)meurt()}
 const lache3=()=>S.g3.act.forEach(a=>{if(a.rel==null)a.rel=gt});
-function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);
+function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);else if(n&&GEST[n.k]==='relache'&&n===cible3()&&leveC4(G,P3T.saut,'charge'))absorbe3(n);
   for(const b of sg.beats){if(b.res==='ok'||b.res==='rate')continue;const g=GEST[b.k];
     if(b.res==='tient'){if(lacheC4(b,G.t0+b.t-CASSE.fin)){if(briseC4(b))rate3(b)}else if(t>=b.t)arrete3(b,false,true);if(S.mode!=='play')return;continue}
     if(g==='tenir'&&b.from!=null){if(t<b.from+(b.k==='feuillet'?0:CASSE.grace))break;if(tenuC4())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
-    if(t<b.t){if(b.k!=='larme'||b.tot||b.h0!=null||t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   /* l'encre passe sur lui : sans dôme au contact, il est touché tout de suite */
+    if(t<b.t){if(g!=='relache'||b.tot||b.h0!=null)break;if(b.k!=='larme'){perduC4(b,VTX4.TV[b.k],G.t0+b.t);break}
+      if(t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   /* l'encre passe sur lui : sans dôme au contact, il est touché tout de suite */
     if(g==='libre'){b.res='ok';continue}
     if(g==='rien'){if(t<b.t+P3T.souv.apres)break;b.res='ok';son('souvenir');continue}
     if(g==='tenir')tenuC4()?arrete3(b,false,true):rate3(b);
-    else if(g==='relache')rate3(b);
+    else if(g==='relache'){if(G.charge&&G.charge.b===b){cedeC4(G);G.charge=null;rompt3(b)}else rate3(b)}   /* boule jamais relâchée : elle cède */
     else LB.hero.stops(p)?arrete3(b,LB.hero.perfect(p,gt),false):rate3(b);
     if(S.mode!=='play')return}}
 /* un souvenir bloqué ou esquivé rebondit : le boss l'avale, un PV rendu, jamais au-dessus du départ de la partie ; la suite de la figure se décale */
@@ -53,17 +54,18 @@ function cible3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg||G.passage)return null;
     if(g==='rien'){if(t>b.t-P3T.souv.avant)return b;if(t<b.t)return null;continue}
     return b.t-t<P3T.vue[g]+(b.from!=null?b.t-b.from-1:0)?b:null}
   return null}
+const absorbe3=b=>{S.g3.charge={t0:gt,b};b.h0=b.h1=temps3();b.T0=b.t;son('charge')};
 function appuieP3(){const G=S.g3,p=S.pl,b=cible3(),g=b?GEST[b.k]:'tap';
   if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='relache'){G.charge={t0:gt,b};b.h0=b.h1=temps3();b.T0=b.t;G.act.push({k:'charge',t0:gt,rel:null});son('charge');return}
+  if(g==='relache'){G.act.push({k:'charge',t0:gt,rel:null});absorbe3(b);return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='rien')renvoie3(b);
   G.act.push(g==='saut'?{k:'saut',t0:gt,rel:gt}:{k:g==='tenir'?'tenir':'block',t0:gt,rel:null});if(g==='saut')son('elan')}
 function relacheP3(){const G=S.g3,c=G.charge;lache3();if(!c)return;G.charge=null;const b=c.b,t=temps3();if(b.res)return;
   if(LB.hero.judgeRelease(gt-S.pressT,S.dk)==='ok'&&t>=b.t-LB.hero.dur('dodge').act){const parf=b.t-t<=LB.HERO_T.block.perf;b.t=t;G.act.push({k:'cast',t0:gt,rel:gt});son('bond');arrete3(b,parf,'release')}
   else rompt3(b)}
-/* le vortex cède : relâché trop tôt, ou à bout de fatigue ; le dôme se brise, la boule tombe sur lui */
+/* le vortex cède : relâché trop tôt, jamais relâché, ou à bout de fatigue ; le dôme se brise, la boule tombe sur lui */
 function rompt3(b){b.t=temps3()+CASSE.boule;b.tot=S.g3.t0+b.t;b.h0=null;S.g3.act=S.g3.act.filter(a=>a.k!=='charge');domeBrise()}
 /* ---------- le contre touche ---------- */
 function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?P3T.ultime:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   /* le contre de l'ultime : assez pour achever le boss même s'il vient de reprendre un PV sur un souvenir renvoyé */
@@ -91,7 +93,7 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 /* ---------- une image de jeu ---------- */
 function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:true});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
-function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}
+function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=P3T.debut;sg.ok=sg.parf=0;pose3(sg)}
 /* reprise après une défaite contre le requin, avant ou après la lune : au début du Grand Blanc */
 function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 /* avant la première image, la salle (ou l'île) se cuit pièce par pièce derrière un noir court ; l'horloge de la phase attend */

@@ -490,3 +490,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4 : le dôme se brise à chaque raté, et le sort se referme sur toi. Le long flot de pages des Frères tourne maintenant autour de toi.
 - C3 : le brame du Cerf est un vrai souffle qui passe sur ton dôme, et sa charge arrive dans une tempête de fleurs. Ses bois s'arrêtent au bord du dôme, plus dans ton visage.
 - C3 : la boule du chef tourne autour de toi au bout de sa chaîne ; tiens, elle remplit le vortex, relâche et elle repart dans sa tête. Un raté brise toujours le dôme.
+- C1 : une seconde pour respirer avant la première attaque de la Fonderie et du Clocher, comme dans les autres chapitres.
+- C4 : bouton gardé en avance, le dôme absorbe l'étoile et l'ombre dès qu'elles t'entourent ; pris trop tard ou jamais relâché, il éclate.
