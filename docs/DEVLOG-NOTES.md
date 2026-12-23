@@ -414,4 +414,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre VI (pas encore jouable) : lore et textes écrits ; le Doyen veut ouvrir la porte du rempart, puis devient un monstre d'obsidienne aux côtés d'un dragon.
 - Chapitre VII (pas encore jouable) : lore et textes écrits ; on monte la dernière tour, où les portraits des anciens se mettent à bouger.
 - Les textes sont harmonisés : des cartons plus imagés au pont, à la Fonderie, au Clocher et au Chapitre III, et les mêmes mots en fin de partie partout.
-- Les entrées et les fins de phase ont maintenant leur musique, sur le thème de chaque chapitre (entrées des Chapitres I et III à venir).
+- Les entrées et les fins de phase ont maintenant leur ambiance sonore (entrées des Chapitres I et III à venir).
