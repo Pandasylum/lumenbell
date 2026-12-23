@@ -156,7 +156,5 @@ function drawOrbs(){
     else if(th.k==='cri')criDraw(th);
     else if(th.k==='cwave')RONDE.devant(th);
     else if(th.k==='wail'&&gt<th.tl)drawTears(th);
-    else if(th.k==='wail'){drawTears(th);let p=(gt-th.tl)/(th.ti-th.tl),a=1;if(th.done){if(th.res==='hit')continue;a=Math.max(0,1-(gt-th.okT)/.4)}
-      const Wl=SP.wail,sc=wailSrc(th),x0=sc.x0,xe=th.ill?HX-Wl.reach-Wl.edge:HX+Wl.reach+Wl.edge,x=lerp(x0,xe,Math.min(p,1.25)),hw=lerp(36,128,eout(clamp((gt-th.tl)/.6,0,1)))*(th.done?.5+.5*a:1);
-      for(let i=0;i<2;i++)wxRide(x0,(gt-th.tl)/.9-i*.16,70,.9,'200,170,255');WX.wail(th,x,hw,a);tearWave(x,hw,th.ill,a,gt)}}
+    else if(th.k==='wail'){drawTears(th);SUR.larmes(th)}}
   if(S.dodgeFlash!=null){const q=(gt-S.dodgeFlash)/VOICE_FX.flash.t;if(q>=0&&q<1){ctx.save();ctx.globalCompositeOperation='lighter';glow(HX+10,HY-10,VOICE_FX.flash.r,'rgba(190,255,245,.95)',.75*(1-q));ctx.restore()}}}

@@ -15,11 +15,7 @@
    direct  the last counter of Part 2 kills at once (no riposte shot before)
    dazzle  final rage of Part 1 (code name, never shown): n sweeps (hold) that the Watcher absorbs; the last counter sends the light back at the central
            lighthouse, which breaks (the usual KO, then the transition to Part 2: phaseCleared) */
-/* learning the hold (decision of 8 Nov 2026, exception to the rule "no timing outside the tables"; nothing else is touched): in the levels of `on`, the FIRST beam of
-   the fight stops `lead` s before it reaches the Watcher and moves on only once the dome is fully shown (held); it then glides over the dome without damage.
-   It waits as long as it takes; played until its first success (LB.lecon). Hard: unchanged. */
-const BEACON_LEARN={on:{easy:true,normal:true,hard:false},lead:.1};
-/* gauge of the action button in phase III (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity */
+/* gauge of the action button (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity */
 const WARD_RING={w:2,col:'120,200,255',base:.45,fill:.38};
 const BEACON_FX={
   bolt:{tell:.8,fly:.15,gap:1.0},

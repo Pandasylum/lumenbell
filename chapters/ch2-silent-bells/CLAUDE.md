@@ -5,7 +5,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Cahier des charges : `chapters/ch2-
 ## Boss et phases
 - Phase I : Voix Creuse (gestes `24-p1-boss`, corps `25-voix-corps`, dessin des sorts `39-voix-sorts`, gestes `39-voix-gestes`, contres `51-voix-contres`, ronde `51-voix-ronde`, entrée et défaite `86-cine-voix-entree`, `86-cine-voix-mort`). Phase II : Ancien de Rouille (gestes et Lame de fond `34-p2-boss`, corps `35-ancien-corps`, dessin des sorts `36-ancien-sorts`, gestes et contres `37-ancien-gestes`, défaite `86-cine-ancien-mort`). Phase III : Phare Noyé (gestes et temps `40` à `46`, corps et bras `49-phare-gestes`, contres `51-phare-contres`, entrée `86-cine-phare-entree`, passage à la forme 2 `86-cine-fond-naissance`), forme 2 (mort `86-cine-fond-mort`, `47-p3-form2-logic`, corps et bras `49-fond-gestes`, chemin des cloches-pièges `49-fond-pieges`, contres `51-fond-contres`, `87-p3-form2-render`, rangé après les cinés qu'il lit) ; outils de dessin communs aux deux formes : `41-p3-outils` (`P3_OUTILS`) ; dessin des deux formes, objet `NV` : `48-p3-*` (outils, pièces, tentacule, tour, méduse), `49-p3-*` (sorts, contres, cinés).
 - Outils communs des contres : `33-contres-kit` (`CK`).
-- Sorts et motifs des trois boss, table `RHY` : `38-spells`.
+- Sorts et motifs des trois boss, table `RHY` : `38-spells`. Tenirs des trois phases (vagues comprises), dôme brisé, trop tard, leçon : `39-tenirs` (table `TENIR`). Dessin d'un sort qui passe sur le dôme : `49-sur-dome` (`SUR`).
 - Numéros de phase internes ≠ affichés (voir `NOTES.md`, section Tests).
 
 ## Fichiers (`src/js/`)

@@ -1,10 +1,11 @@
 <style>
 html,body{overflow:hidden!important}
 #pl{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#121318;color:#eeebe6;font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;text-align:left;touch-action:auto;user-select:none;-webkit-user-select:none}
-#pl *{box-sizing:border-box}#pl>div{margin:0 auto;padding:12px 16px 20px;max-width:max(480px,calc((100vh - 270px)*var(--rt,1.778)))}
+#pl *{box-sizing:border-box}#pl>div{margin:0 auto;padding:12px 16px 20px;max-width:max(480px,calc((100vh - 322px)*var(--rt,1.778)))}
 #pl h1{font:600 22px/1.25 "Alegreya SC",Georgia,serif;margin:0 auto 0 0;color:#eeebe6;letter-spacing:0;text-transform:none}
 #pl figure{margin:8px 0 0;position:relative}#pl canvas{display:block;width:100%;border:1px solid #3b3f49;background:#0e0f15}
 #pl figcaption{position:absolute;left:8px;top:8px;background:rgba(18,19,24,.82);border-radius:4px;padding:1px 10px;color:#eeebe6}#pl figcaption.non{color:#ff9d84}#pl figcaption.oui{color:#ffd58a}
+#pl #mot{position:absolute;left:6%;top:87%;margin:0;min-height:0;padding:4px 14px 5px;background:#151a22;border:1px solid #ffd58a;font-weight:700;max-width:90%}#pl #mot b{color:#ffd58a}
 #pl .bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
 #pl button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer;min-height:40px;width:auto;box-shadow:none;text-transform:none;letter-spacing:0}#pl button.on{background:#c9ced3;color:#121318;border-color:#c9ced3}#pl button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
 #pl .li{position:relative;margin-top:8px;cursor:pointer;touch-action:none;display:grid;grid-template-columns:92px 1fr;row-gap:4px;align-items:center}
@@ -12,24 +13,25 @@ html,body{overflow:hidden!important}
 #pl .pi s{position:absolute;top:0;height:24px;min-width:3px;text-decoration:none;font-size:13px;line-height:24px;padding:0 6px;white-space:nowrap;overflow:hidden;color:#121318;background:#7d828c;border-right:1px solid #121318}
 #pl .pi s.feu{background:#e5703a}#pl .pi s.or{background:#ffd58a}#pl .pi s.vide{overflow:visible;background:repeating-linear-gradient(45deg,#4a4030 0 5px,#2b2720 5px 10px);color:#ffd58a}#pl .pi s.ch{background:#8fc4ff}
 #pl .li em{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}#pl .li u{position:absolute;top:0;bottom:0;width:2px;background:#ff6a4a;pointer-events:none}
-#pl p{margin:8px 0 0;max-width:90ch;min-height:46px}#pl .tps{color:#a9abb0;min-width:104px;font-variant-numeric:tabular-nums}
-@media(max-height:480px){#pl h1{display:none}#pl>div{padding:4px 8px;max-width:calc((100vh - 156px)*var(--rt,1.778))}#pl button{min-height:34px;padding:3px 10px;font-size:13px}#pl .bar{margin:3px 0}#pl .li{margin-top:3px;grid-template-columns:64px 1fr;row-gap:2px}#pl .li .pi,#pl .pi s{height:16px;line-height:16px;font-size:11px}#pl p{min-height:0;margin-top:3px;font-size:13px}#pl .li b{font-size:12px}#pl figure{margin-top:2px}}
+#pl #aa button{min-width:190px;font-weight:700}#pl #aa button.on{background:#ffd58a;border-color:#ffd58a}#pl #aa button.on[data-v=a]{background:#ff9d84;border-color:#ff9d84}#pl p{margin:8px 0 0;max-width:90ch;min-height:46px}#pl .tps{color:#a9abb0;min-width:104px;font-variant-numeric:tabular-nums}
+@media(max-height:480px){#pl h1{display:none}#pl>div{padding:4px 8px;max-width:none}#pl figure,#pl .li,#pl p{max-width:calc((100vh - 168px)*var(--rt,1.778));margin-left:auto;margin-right:auto}#pl .bar{justify-content:center}#pl #aa button{min-width:130px}#pl button{min-height:34px;padding:3px 10px;font-size:13px}#pl .bar{margin:3px 0}#pl .li{margin-top:3px;grid-template-columns:64px 1fr;row-gap:2px}#pl .li .pi,#pl .pi s{height:16px;line-height:16px;font-size:11px}#pl p{min-height:0;margin-top:3px;font-size:13px}#pl .li b{font-size:12px}#pl figure{margin-top:2px}#pl button{padding:3px 8px}}
 </style>
 <div id="pl"><div>
 <div class="bar"><h1 id="ti"></h1><span class="bar" id="sc" style="margin:0"></span><span class="bar" id="mo" style="margin:0"></span></div>
-<figure><canvas id="vu"></canvas><figcaption id="et"></figcaption></figure>
+<div class="bar" id="aa"><button data-v="b">Après (proposé)</button><button data-v="a">Avant (aujourd'hui)</button></div>
+<figure><canvas id="vu"></canvas><figcaption id="et"></figcaption><p id="mot" hidden></p></figure>
 <div class="li" id="li"></div>
-<div class="bar"><button data-v="a">Avant</button><button data-v="b">Après</button><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mi" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span></div>
+<div class="bar"><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mi" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span></div>
 <p id="tx"></p>
 </div></div>
 <script>(()=>{
 /* Commun aux planches de l'audit des sorts. PLA vient du chapitre : {titre, X (largeur dessinée), scenes:[{n, modes, len, avant, apres}], neuf(i, mode, apres), pas(), peint(), cv, mesure(i, mode, apres) → {pistes, contact, issue}} */
 const $=i=>document.getElementById(i),P=window.PLA,vu=$('vu'),c=vu.getContext('2d');$('ti').textContent=P.titre;
-const NOM=Object.assign({easy:'Facile',normal:'Normal',hard:'Difficile'},P.NOM);let i=0,m='',ap=false,t=0,ft=0,stop=false,vit=1,M=null,last=0;
+const NOM=Object.assign({easy:'Facile',normal:'Normal',hard:'Difficile'},P.NOM);let i=0,m='',ap=true,t=0,ft=0,stop=false,vit=1,M=null,last=0;
 const S=()=>P.scenes[i];
-const va=x=>{x=Math.max(0,Math.min(S().len,x));if(x<ft-1e-6){P.neuf(i,m,ap);ft=0}while(ft+1/60<=x+1e-6){P.pas();ft+=1/60}t=x;P.peint();const k=P.cv;if(vu.width!==k.width||vu.height!==k.height){vu.width=k.width;vu.height=k.height;$('pl').style.setProperty('--rt',(k.width/k.height).toFixed(4))}c.drawImage(k,0,0);
+const va=x=>{x=Math.max(0,Math.min(S().len,x));if(x<ft-1e-6){P.neuf(i,m,ap);ft=0}while(ft+1/60<=x+1e-6){P.pas();ft+=1/60}t=x;P.peint();const k=P.cv;if(vu.width!==k.width||vu.height!==k.height){vu.width=k.width;vu.height=k.height;$('pl').style.setProperty('--rt',(k.width/k.height).toFixed(4))}c.drawImage(k,0,0);{const w=P.mot&&P.mot();$('mot').hidden=!w;if(w)$('mot').innerHTML=w}
   const L=$('li').querySelector('em'),p=$('li').querySelector('.pi');if(p)L.style.left=p.offsetLeft+p.offsetWidth*t/S().len+'px';$('tp').textContent=t.toFixed(2).replace('.',',')+' s';
-  const f=t>=M.contact;$('et').textContent=(ap?'Après':'Avant')+(f?' · '+M.issue:'');$('et').className=f?(M.bon?'oui':'non'):''};
+  const f=t>=M.contact;$('et').textContent=(ap?'Après (proposé)':'Avant (aujourd\'hui)')+(f?' · '+M.issue:'');$('et').className=f?(M.bon?'oui':'non'):''};
 const barre=()=>{const e=$('li');e.innerHTML='';for(const q of M.pistes){const b=document.createElement('b'),d=document.createElement('div');b.textContent=q.n;d.className='pi';for(const [a,z,n,k] of q.s){const s=document.createElement('s');s.style.left=a/S().len*100+'%';s.style.width=(z-a)/S().len*100+'%';s.textContent=n;s.title=n;if(k)s.className=k;d.appendChild(s)}e.append(b,d)}
   const p=e.querySelector('.pi'),u=document.createElement('u'),x=document.createElement('em');e.append(u,x);u.style.left=p.offsetLeft+p.offsetWidth*M.contact/S().len+'px'};
 const pose=()=>{M=P.mesure(i,m,ap);barre();P.neuf(i,m,ap);ft=0;$('tx').textContent=ap?S().apres:S().avant;document.querySelectorAll('#pl [data-v]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='b')===ap));document.querySelectorAll('#mo button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));document.querySelectorAll('#sc button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))};
