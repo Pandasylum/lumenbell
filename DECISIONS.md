@@ -170,4 +170,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre III, défaites des phases I et II : chaque Égaré tombe à sa façon et s'endort ; le chef retient sa souche, est jeté au sol, veut frapper et s'effondre · docs/decisions/2026-12-23-c3-defaites.md
 - 2026-12-23 · Chapitre III, sorts, gestes et contres : taper ce qui claque, tenir ce qui entoure, vrai tenir du début de l'effet au choc, boule du vortex renvoyée dans la tête · docs/decisions/2026-12-23-c3-sorts-gestes.md
 - 2026-12-23 · Chapitre III, rages et derniers assauts : la ronce de la rage 1 tombe de la voûte, la charge du Cerf se tient jusqu'au choc, dernier appui de l'assaut final retiré · docs/decisions/2026-12-23-c3-rages.md
+- 2026-12-23 · Chapitre III, entrées des trois phases animées (12,2, 13,6 et 15,3 s) : chacun se transforme à sa façon, le chef tire les siens à lui, la souche se hisse hors de terre · docs/decisions/2026-12-23-c3-entrees.md
 - 2026-12-23 · Chapitre I, sorts et contres du Colosse repeints : marteau, orbe, contre de la rage, tornades, lame, rayon ; instants inchangés · docs/decisions/2026-12-23-c1-sorts.md
