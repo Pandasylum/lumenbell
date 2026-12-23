@@ -8,7 +8,7 @@ const P2G={SX:660,WB:366,                                  /* pieds de l'armure,
    suit : écart avec le coup d'avant quand une figure s'enchaîne. Le rythme est le même en partie 2 et dans les trois difficultés. */
 const P2S={
   estoc:{g:'tap',a:.9,arme:.95,tete:1.25,suit:1.6},ras:{g:'saut',a:.8,arme:.8,tete:1.25,suit:1.6},leurre:{g:'rien',a:1,arme:.95,tete:1.4,suit:1.6},
-  taille:{g:'tenir',a:1,arme:1.15,tete:1.45,suit:2},onde:{g:'saut',a:.7,arme:1.25,tete:1.5,suit:1.6},ombre:{g:'lacher',a:1.5,arme:1.5,tete:1.9,suit:2.1},
+  taille:{g:'tenir',a:1,arme:1.15,tete:2.05,suit:2.6,long:.6},onde:{g:'saut',a:.7,arme:1.25,tete:1.5,suit:1.6},ombre:{g:'lacher',a:1.5,arme:1.5,tete:1.9,suit:2.1},
   renvoi:{g:'tap',a:.65,arme:.55,tete:1.2,suit:1.2},retour:{g:'tap',a:.4,arme:.4},
   ronde:{g:'tenir',a:.9,arme:0},rtap:{g:'tap',a:.7,arme:.4},rsaut:{g:'saut',a:.6,arme:.4}};
 /* Une figure : deux temps, deux gestes ; [coup, écart depuis le premier] ; c : le contre qui la suit. Le renvoi (Difficile) ferme la figure, au troisième coup ou après, jamais avec un leurre. */
@@ -31,16 +31,18 @@ const P2T={
   onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
   geste:{leve:.08,cast:.55,choc:.5},recul:10,
   /* rage 1 : la ronde. tenir de h1 - tenue à h1, puis les coups */
-  r1:{h1:4.4,tenue:{easy:1.9,normal:1.7,hard:1.4},coups:{easy:[['rtap',5.5],['rtap',6.6],['rtap',7.8]],normal:[['rtap',5.5],['rtap',6.6],['rsaut',7.8],['rtap',9]],hard:[['rtap',5.5],['rtap',6.6],['rsaut',7.8],['rtap',9]]},
-    part:[.8,.9,.06],terre:270,presse:172,large:214,ferme:.9,ouvre:.4,rot:.45,reprise:1.5},
-  r2:{b:[['estoc',3],['ras',4.35],['leurre',5.95],['estoc',7.4],['taille',9.4],['onde',11]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
-  ult:{easy:[['taille',2.6],['ombre',4.9],['estoc',6.3]],normal:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]],hard:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]]},
+  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',6],['rtap',7.2]],normal:[['rtap',4.9],['rtap',6],['rsaut',7.2],['rtap',8.4]],hard:[['rtap',4.9],['rtap',6],['rsaut',7.2],['rtap',8.4]]},
+    part:.8,terre:270,presse:172,large:214,ferme:.9,ouvre:.4,reprise:1.5,
+    tour:{lent:.7,vite:3.3,pas:.45,frein:.7,des:1.2},          /* la file tourne (radians/s) : avant le tenir, à la fin du tenir, pendant les coups ; temps pour freiner ; départ */
+    file:{apres:.15,des:1.47,pas:.045,chute:.72,pose:.45}},
+  r2:{b:[['estoc',3],['ras',4.35],['leurre',5.95],['estoc',7.4],['taille',10],['onde',11.6]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
+  ult:{easy:[['taille',3.2],['ombre',5.5],['estoc',6.9]],normal:[['taille',3.2],['onde',4.8],['ombre',6.9],['estoc',8.3],['leurre',9.8],['estoc',11.2]],hard:[['taille',3.2],['onde',4.8],['ombre',6.9],['estoc',8.3],['leurre',9.8],['estoc',11.2]]},
   casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
   /* la fin, depuis brise (s après le contre) : la glace rompt, un pas, l'épée plantée, un genou, le salut ; puis l'armure se vide de la tête aux pieds, la cape se pose sur la garde */
   fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
   entree:{duree:11.7,marche:3.2,x:-150,arrache:5.6,titre:8.6}};
 /* Bruits d'un coup : [son, écart à l'impact (s), hauteur]. Chacun dure le temps de son image. */
-const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1,.8],['couperet',-.3],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],
+const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1.6,.8],['couperet',-.9],['plaque',-.6],['fend',-.42],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],
   renvoi:[['fend',-.62,1.3],['pointe',0,1.15]],retour:[['fauche',-.35,1.3]],ronde:[['ronde',-2]],rtap:[['fend',-.65,1.2],['pointe',0]],rsaut:[['vagueG',-.55,1.1]]};
 const P2C={fend:[['fracas',0,1.1],['pluie',.4],['plaque',.62,1.3]],epaule:[['fracas',0,1.25],['plaque',.45,.9]],brise:[['fracas',0],['eclats',1],['plaque',1.34,1.1],['plante',1.62,1.05],['plante',2.08,1.2],['plante',2.86,.85],['plaque',4.14,1.15],['armure',4.4],['plaque',4.62,.8],['armure',4.78,.85]]};   /* heaume fendu et rosace qui tombe, épaulière arrachée ; la fin : glace, chaînes, pas, épée, genou, heaume, pièces */
 const P2E=[['fend',3.3,1.1],['fend',3.76],['colere2',3.9,.9],['plaque',4.75],['dresse',5.55],['ombre',6.1],['acier',6.9,.85],['ombre',8.35],['acier',8.7,1.05],['plante',10.48]];   /* entrée : [son, instant, hauteur] */

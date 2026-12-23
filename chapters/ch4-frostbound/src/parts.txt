@@ -10,6 +10,7 @@ js/05-outils.js
 js/06-tables.js
 js/08-matieres.js
 js/09-givre.js
+js/10-orbite.js
 js/11-terrasse.js
 js/20-p1-logic.js
 js/21-p1-tables.js
@@ -23,6 +24,7 @@ js/28-p1-render.js
 js/30-p2-tables.js
 js/31-p2-salle.js
 js/32-p2-logic.js
+js/33-p2-ronde.js
 js/34-p2-boss.js
 js/34-p2-blessures.js
 js/35-p2-fin.js
@@ -37,6 +39,7 @@ js/43-p3-scribe.js
 js/44-p3-boss.js
 js/45-p3-blessures.js
 js/46-p3-signes.js
+js/46-p3-tours.js
 js/47-p3-sorts.js
 js/48-p3-contres.js
 js/49-p3-scene.js

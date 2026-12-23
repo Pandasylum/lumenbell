@@ -165,6 +165,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre II, le Phare : gestes, rages, contres et entrée (13,8 s) validés et codés ; le Veilleur marche à l'entrée · docs/decisions/2026-12-23-phare-animations.md
 - 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md
 - 2026-12-23 · Contres communs repeints et animés dans tous les chapitres et au tutoriel : garde, parfait, dôme, rayon, impact ; timings inchangés · docs/decisions/2026-12-23-contres-communs.md
+- 2026-12-23 · Chapitre IV, ce qui entoure le Veilleur tourne autour de lui ; un tenir commence quand le sort est sur lui et dure vraiment (0,9 s en Facile, 1,2 s au-dessus) · docs/decisions/2026-12-23-c4-orbites.md
 - 2026-12-23 · Chapitre III, défaites des phases I et II : chaque Égaré tombe à sa façon et s'endort ; le chef retient sa souche, est jeté au sol, veut frapper et s'effondre · docs/decisions/2026-12-23-c3-defaites.md
 - 2026-12-23 · Chapitre III, sorts, gestes et contres : taper ce qui claque, tenir ce qui entoure, vrai tenir du début de l'effet au choc, boule du vortex renvoyée dans la tête · docs/decisions/2026-12-23-c3-sorts-gestes.md
 - 2026-12-23 · Chapitre III, rages et derniers assauts : la ronce de la rage 1 tombe de la voûte, la charge du Cerf se tient jusqu'au choc, dernier appui de l'assaut final retiré · docs/decisions/2026-12-23-c3-rages.md

@@ -100,6 +100,7 @@ const casque=()=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c)}
 /* ---------- poses : H main sur la fusée, A angle de la lame, c penché du heaume ---------- */
 const PO={rest:{H:[-20,-190],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
   over:{H:[-28,-258],A:-.62,c:.07},slam:{H:[-90,-186],A:2.73,c:-.08},lift:{H:[-26,-238],A:1.57,c:.04},stab:{H:[-20,-172],A:1.57,c:-.07},aim:{H:[-58,-206],A:2.22,c:-.05},salute:{H:[-36,-238],A:-1.57,c:.05},
+  pese:{H:[-92,-194],A:2.64,c:-.07},pese2:{H:[-94,-180],A:2.77,c:-.11},cede:{H:[-74,-206],A:2.36,c:.03},retombe:{H:[-86,-150],A:2.62,c:-.07},   /* la grande taille appuie sur le dôme, sa glace éclate, la lame retombe */
   cmd:{H:[-52,-232],A:-1.95,c:-.04},recoil:{H:[-50,-206],A:1.9,c:.14},bowed:{H:[-20,-190],A:1.57,c:.24},wake:{H:[-20,-190],A:1.57,c:-.05},wrench:{H:[-30,-262],A:1.62,c:.02}};
 /* estoc vers une vitre : la pointe finit au cœur de la vitre */
 function versVitre(p){const b=[566,196],d=Math.hypot(b[0]-p[0],b[1]-p[1]),x=p[0]+(b[0]-p[0])/d*236,y=p[1]+(b[1]-p[1])/d*236,A=Math.atan2(p[1]-y,p[0]-x);return{e:{H:[x-SX,y-GY],A,c:-.08},w:{H:[x-SX+78,y-GY-12],A:A+.06,c:-.03}}}
@@ -114,6 +115,7 @@ function cles(sc,de){const L=[[sc.d0||0,de||'rest']],add=(t,p,cv,dir)=>{if(t>L[L
     if(k==='estoc'){tient(ar);add(t-.22,'thW',1);add(t,'thE',2);add(t+.25,'thE')}
     else if(k==='ras'){tient(ar);add(t-.2,'lowB',1);add(t,'low',2);add(t+.3,'low')}
     else if(k==='leurre'){const p=b.v!=null?versVitre(P2D.PANES[b.v].c):{w:PO.lowB,e:PO.low};tient(ar);add(t-.22,p.w,1);add(t,p.e,2);add(t+.3,p.e)}
+    else if(k==='taille'&&b.long){const c0=t-b.long;tient(ar-b.long);add(c0-.32,'over',1);add(c0-.16,'over');add(c0,'pese',2,-1);add(t-.02,'pese2',1);add(t+.14,'cede',1);add(t+.55,'retombe',1);add(t+.7,'retombe')}
     else if(k==='taille'){tient(ar);add(t-.32,'over',1);add(t-.16,'over');add(t,'slam',2,-1);add(t+.35,'slam')}
     else if(k==='onde'){const s=t-P2T.onde;tient(s-.55);add(s-.18,'lift',1);add(s,'stab',2);add(t+.25,'stab')}
     else if(k==='ombre'){tient(ar);add(t-.55,'aim',1);add(t+.15,'aim')}
