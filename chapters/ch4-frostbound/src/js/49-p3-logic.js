@@ -88,8 +88,8 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
   if(G.part>1){const P=PARTIES[G.part],k=seuils().indexOf(S.bossHp),o=S.bossHp<=LB.BOSS_RULES.finalHp?P.ult:k>=0?P.rages[k]:null,b=sac3(G.bl);if(o&&o.bl)b[o.bl]=1;if(P3.BLW.prevoir(G.part===3?1:0,b))return}
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 /* ---------- une image de jeu ---------- */
-function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:E.marche,eye:t=>P3.oeil(t-E.oeil)});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
-function depart3(){const G=S.g3;G.passage=null;if(!G.sg||G.part>1){const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}else G.sg.len=temps3()+.2}
+function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:true});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
+function depart3(){const G=S.g3;G.passage=null;const sg=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});sg.len=.5;sg.ok=sg.parf=0;pose3(sg)}
 /* reprise après une défaite contre le requin, avant ou après la lune : au début du Grand Blanc */
 function reprend3(){const G=S.g3;G.bl=[];G.lecon=true;partie3(P3T.reprise)}
 /* avant la première image, la salle (ou l'île) se cuit pièce par pièce derrière un noir court ; l'horloge de la phase attend */
