@@ -50,7 +50,7 @@ rep("if(u>.62||e>=0){const k=e<0?ez(S01(u,.66,.34)):1,a2","if(NS4.on){if(u>.62||
 # ---------- corrections (RET) : la marche des Frères, la boule, le mur
 rep("function neufP1(){",lire('marche.js')+"function neufP1(){")
 rep("else{const d=b.uT-b.u,p=Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;","else{const d=b.uT-b.u,p=RET.on?RET.pas(b,d,dt):Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;")
-rep("else{b.u+=Math.sign(d)*p;v=Math.min(1,Math.abs(d)/20)}","else{b.u+=Math.sign(d)*p;v=p>0&&(!RET.on||d<0||b.vd)?Math.min(1,Math.abs(d)/20):0}")
+rep("if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=Math.min(1,Math.abs(d)/20)}","if(RET.on&&b.vd){b.u+=p;v=p>0?1:0}else if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=p>0&&(!RET.on||d<0)?Math.min(1,Math.abs(d)/20):0}")
 rep("if(z>=1){b.bar=null;b.y=BY;b.sc=1}}","if(RET.on)RET.barre(b,B,dt);if(z>=1){b.bar=null;b.y=BY;b.sc=1}}")
 rep("function etat(b,T){const F=S.f,o={yaw:b.yaw,","function etat(b,T){const F=S.f,o={yaw:RET.on?RET.yaw(b):b.yaw,")
 rep("if(gt>=S.suite&&libre()&&!F.frappe)tourP1()","if(gt>=S.suite&&libre()&&!F.frappe&&RET.pret())tourP1()")
@@ -67,3 +67,6 @@ rep("snowBall(c,x,y,G.r,-Math.abs(U-Ua)/16,G.flat)","snowBall(c,x,y,G.r,-Math.ab
 rep("F.act.push({k:'grand',t0:gt,","F.act.push({lg:RET.on&&q.k==='boule'?Math.max(.72,q.th+RET.RT.grand-gt-.04):.72,k:'grand',t0:gt,")
 rep("const u=cl((d-.04)/.72);","const u=cl((d-.04)/(a.lg||.72));")
 rep(".13*bell((d-.84)/.14)}}",".13*bell((d-.12-(a.lg||.72))/.14)}}")
+rep("allure(1,.8);range(neuve);","RET.depart(le,neuve);range(neuve);if(F.file[0].pose)F.file[0].uT=F.file[0].u;")
+# pendant qu'un Frère combat, la file se comptait à partir de lui : celui d'après prenait sa place puis repartait. Elle se compte maintenant à partir du suivant
+rep("r=S.f.rang;\n","r=S.f.rang;if(RET.on&&S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}\n")

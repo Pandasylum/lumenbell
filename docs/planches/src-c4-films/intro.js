@@ -19,19 +19,19 @@ const n1=(p,t,lt,st,c)=>{c.save();cadre(c,Z1(lt),X1(lt),Y1(lt));planTour(c,t,0,0
   rafale(c,t,.9*(1-S1(lt,3.2,1.6))+.25,340,170,91);G4.neigeAir(c,t*1.1,0);c.restore();vig4(c)};
 piece('t4z',()=>CI.tourFine(0),['i1']);piece('falz',()=>CI.falaiseFine(),['i1','o3']);
 /* ---- 2 : le registre d'abord, puis ceux qui le veillent ; l'un relève la tête, l'autre s'endort et sursaute ---- */
-const Z2=pis([[0,2.5],[1.6,2.3],[3.2,1.8],[4.9,1.78],[7,1.4]]),X2=pis([[0,192],[1.6,214],[3.2,330],[4.9,424],[7,350]]),Y2=pis([[0,318],[1.6,322],[3.2,346],[7,342]]);
+const Z2=pis([[0,2.5],[1.6,2.3],[3.2,1.8],[4.9,1.78],[7,1.4]]),X2=pis([[0,192],[1.6,214],[3.2,330],[4.9,424],[7,350]]),Y2=pis([[0,334],[1.6,336],[3.2,350],[7,342]]);
 const F2=[
   {pen:pis([[0,.09],[3.1,.09],[3.55,-.03,'d'],[5.0,-.04],[5.6,.1],[7,.09]]),nod:pis([[0,.04],[3.0,.04],[3.45,-.16,'d'],[4.9,-.15],[5.5,.06],[7,.04]]),ecrit:t=>t<3.05||t>5.7,leve:pis([[3.05,0],[3.4,13,'d'],[5.2,12],[5.7,0]])},
   {pen:pis([[0,.09],[4,.1],[7,.09]]),nod:pis([[0,.03],[7,.05]]),ecrit:()=>true,leve:()=>0},
   {pen:pis([[0,.09],[2.2,.11],[4.2,.2],[4.36,.0,'d'],[4.8,.06],[5.4,.1],[7,.09]]),nod:pis([[0,.05],[2.2,.1],[3.0,.16],[3.3,.13],[4.2,.33],[4.34,-.14,'d'],[4.7,-.04],[5.4,.05],[7,.05]]),ecrit:t=>t<2.6||t>5.1,leve:pis([[4.2,0],[4.34,16,'d'],[4.9,5],[5.1,0]])}];
 const n2=(p,t,lt,st,c)=>{const A=CT4.i2,LU=P1D.LU,l0=LU[0];c.save();cadre(c,Z2(lt),X2(lt),Y2(lt));P3.SALLE.fond(c,t,{vx:-3e3,lan:0});c.drawImage(Q.regz,RX5-106,432-192,230,210);page5(c,t,lt);LU[0]=480;
   PUP5.forEach(([x,y,v,s],i)=>{const f=F2[i],w=f.ecrit(lt)?1:0,cy=((t*1.1+i*.7)%A.cyc)/A.cyc,wr=Math.sin(cy*TAU)*4*w,lift=(cy>.86?Math.sin((cy-.86)/.14*Math.PI)*6*w:0)+f.leve(lt)+(w?Math.abs(Math.sin(t*15+i))*.9:0),k=s*.92,tr=i===2&&lt>4.3&&lt<4.8?Math.sin(lt*46)*.9:0;
-    c.drawImage(Q.pup5[i],xp5(x,s)-76,y+4-126,150,140);
-    const o=BR4.dessine(c,x,y,{v,s,dy:0,i},{pose:{hn:[-50+wr+tr,-64-lift],hf:[-15,-60],palm:'down'},penche:f.pen(lt)+.012*Math.sin(cy*TAU)*w,nod:f.nod(lt)+.01*Math.sin(t*1.7+i)},t);
+    c.save();c.translate(x,y);c.scale(s,s);c.drawImage(Q.bur5[i],-150,-92,230,130);derriere5(c,x,s);c.scale(1/s,1/s);c.translate(-x,-y);
+    const o=BR4.dessine(c,x,y,{v,s,dy:0,i},{pose:{hn:[-50+wr+tr,-64-lift],hf:[-6,-66],palm:'down'},penche:f.pen(lt)+.012*Math.sin(cy*TAU)*w,nod:f.nod(lt)+.01*Math.sin(t*1.7+i)},t);c.restore();
     if(o.hand)plumette(c,o.hand[0]-7*s,o.hand[1]+7*s,.42+.05*Math.sin(cy*TAU*3)*w-.2*S1(f.leve(lt),0,12),s*.95);const b=i===0&&lt>3.4&&lt<5.2?(lt-3.55)/1.1*1.1:i===2&&lt>4.3&&lt<5.6?lt-4.36:(t+i*1.1)%3.1;if(o.mouth)G4.buee(c,o.mouth,b,1)});LU[0]=l0;
   paquets(c,512,330,lt-4.3,46,63);
   P3.SALLE.devant(c,t);c.restore();vig4(c)};
-piece('regz',registre5,['i2']);piece('pup5',()=>PUP5.map(q=>pupitre5(xp5(q[0],q[3]))),['i2']);
+piece('regz',registre5,['i2']);piece('bur5',()=>PUP5.map(q=>bureau5(q[0])),['i2']);
 /* ---- 3 : trois jours ; la même page, l'encre qui pâlit, la lanterne qui gèle ---- */
 /* jours : écriture [début, fin], lignes de départ et d'arrivée, puis la feuille part et une neuve vient */
 const J3=[{e:[0,1.45],l:[11,16],pousse:1.6,vient:2.2,enc:0},{e:[2.95,4.1],l:[0,16],pousse:4.22,vient:4.72,enc:1},{e:[5.35,7.75],l:[0,5],enc:2}],ENC3=['#33587c','#7196ae','#b4c9d0'];

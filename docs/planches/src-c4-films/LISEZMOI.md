@@ -8,4 +8,4 @@ Coût par image, médiane et 95 % (serveur, 960×540), avant puis après, plan p
 Au codage : tour IV et falaise sont cuites plus fines pour les gros plans (`FIN4`), mémoire à mesurer.
 
 ## Perspective (23 décembre)
-`perspective.js` : un point de fuite par plan. Salle : `salle5` (pupitres, grand livre, page qui se lève) ; table : `tab5` (planches, feuilles ligne par ligne, lanterne, flaque de lune). `falaise.js` : bord et paroi de la route, aussi dans l'outro 3. Les feuillets du sol de la salle sont couchés : au codage, cela touche aussi le décor de la phase III.
+`perspective.js` : un point de fuite par plan. Salle : `salle5` (tables des novices, eux derrière ; grand livre, page qui se lève) ; table : `tab5` (planches, feuilles ligne par ligne, lanterne, flaque de lune). `falaise.js` : bord et paroi de la route, aussi dans l'outro 3. Les feuillets du sol de la salle sont couchés : au codage, cela touche aussi le décor de la phase III.

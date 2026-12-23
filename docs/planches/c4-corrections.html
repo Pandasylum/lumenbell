@@ -3793,14 +3793,18 @@ const fat=()=>LB.HERO_T.release.fatigue[S.dk];
 /* ---------- RET : les corrections demandées par Kevin (23 déc., 17 h 46) ----------
    Un Frère ne recule jamais : s'il doit aller loin devant, il se retourne, marche, puis refait face. La boule et le mur se sautent avant le contact. */
 const RET=(()=>{const NEUF={roule:1.1,dx:104,bond:132,lecon:120},JEU={roule:P1T.roule,dx:P1T.mur.dx,bond:P1T.mur.bond[0],lecon:P1T.lecon.dx};
-const RT={demi:.42,vite:150,court:14,front:34,passe:[235,300],forme:2.6,gros:[5,22,29],grosse:[8,34,46],saut:.52,grand:.68,tard:.4};   /* demi-tour (s), marche vers son poste (unités/s), écart ignoré ; devant du Veilleur, vitesse de la boule à son passage, temps passé à la tasser, tailles ; bonds étirés, choc du mur */
+const RT={demi:.42,vite:150,court:14,marge:270,avance:1,front:34,passe:[235,300],forme:2.6,gros:[5,22,29],grosse:[8,34,46],saut:.52,grand:.68,tard:.4};   /* demi-tour (s), marche vers son poste (unités/s), écart ignoré ; devant du Veilleur, vitesse de la boule à son passage, temps passé à la tasser, tailles ; bonds étirés, choc du mur */
 const e3=v=>{v=cl(v);return v*v*(3-2*v)};
 const o={on:false,RT,
  regle(on){o.on=on;const K=on?NEUF:JEU;P1T.roule=K.roule;P1T.mur.dx=K.dx;P1T.mur.bond[0]=K.bond;P1T.lecon.dx=K.lecon},
  tourne(b,vers,dt){b.va=cl((b.va||0)+(vers?1:-1)*dt/RT.demi)},
  /* le pas permis à cette image, vers sa place */
- pas(b,d,dt){const droite=d>RT.court||b.vd&&d>2;b.vd=droite;o.tourne(b,droite,dt);if(droite)return b.va>.6?Math.min(RT.vite,d*6+24)*dt*e3((b.va-.5)*2):0;return d>0?9*dt:(b.va||0)>.35?0:Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt},
+ /* en attente, il s'écarte d'un seul trait, plus loin que nécessaire (marge) : si la suite change, il n'a jamais à repartir ; il s'avance, de face, quand son tour vient */
+ pas(b,d,dt){const F=S.f,r=F.file.indexOf(b),att=b.role==='seul'&&(r>0||r===0&&F.cur&&gt<F.cur.fin-RT.avance),M=att?RT.marge:0,droite=d>RT.court||b.vd&&d>2-M;b.vd=droite;o.tourne(b,droite,dt);
+  if(droite)return b.va>.6?Math.max(0,Math.min(d+M,Math.min(RT.vite,(d+M)*6+24)*dt*e3((b.va-.5)*2))):0;if(d>0)return Math.min(d,9*dt);return (b.va||0)>.35||att&&d>-M-60?0:Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt},
  barre(b,B,dt){const t=B.p0==null?-1:gt-B.p0-B.k*.2;o.tourne(b,t>-.2&&t<1.55&&B.z>b.u+4,dt)},
+ /* début du combat : le premier ne bouge pas, il est déjà à bonne distance ; c'est le Veilleur qui se remet en marche un peu plus tard. Les autres s'écartent une seule fois, comptés depuis ce départ */
+ depart(le,neuve){const F=S.f,b=F.file[0];if(!o.on||le||neuve||!b){allure(1,.8);return}const m0=F.m.slice(),R=combo(rangDe(F.rang),derriere()).fin+.05+P1T.vide+1.5,t=gt+.4;let d=0;for(;d<5;d+=.05){F.m=m0.slice();F.m.push({t0:gt+d,d:.8,b:1});if(camA(t+R)+VX+P1T.passe<=b.u)break}F.base-=P1T.v*d;b.pose=1},
  yaw:b=>Math.max(b.yaw,e3(b.va||0)),
  /* le premier de la file est à son poste, tourné vers lui : le combo peut partir */
 pret(){const F=S.f,b=F.file[0];if(!o.on||!b||b.role!=='seul')return true;if(b.vd||b.va>.05)return false;const R=combo(rangDe(F.rang),derriere()).fin+.05+P1T.vide+1.5,vaut=t=>camA(t+R)+VX+P1T.passe,m=vaut(gt)-b.u;if(m<=RT.court*2)return true;
@@ -3826,7 +3830,7 @@ function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
     q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
 const rangDe=r=>{const R=RANGS[S.dk];return R[r<R.length?r:R.length-1]};
-function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;
+function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(RET.on&&S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}
     const k=thr.indexOf(pv);if(k>=0){for(let i=0;i<3;i++)L.push({r:k?'devant':'barre',i})}else L.push({r:'seul',n:r++});pv--}
   return L}
@@ -3925,7 +3929,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
   for(const b of F.br){const B=b.bar,C=b.suit;let v=0;
     if(B){const a=ez((gt-B.a)/(B.b-B.a)),z=B.p0?ez((gt-B.p0-B.k*.2)/2):0,u=lerp(B.u0,B.u1,a);b.u=z?lerp(u,B.z,z):u;b.y=lerp(BY,P1T.r1.y1[B.k],a*(1-z));b.sc=1+.05*a*(1-z)*B.k;v=Math.max(bell((gt-(B.a+B.b)/2)/(B.b-B.a)*2),z>0&&z<1?1:0);if(RET.on)RET.barre(b,B,dt);if(z>=1){b.bar=null;b.y=BY;b.sc=1}}
     else if(C&&F.r2&&F.r2.D.includes(b)){b.u=lerp(C.u0,F.cam+P1T.r2.suit[C.k],es((gt-C.t0)/P1T.r2.form));b.yaw=Math.max(b.yaw,es((gt-C.t0)/.95));v=1}
-    else{const d=b.uT-b.u,p=RET.on?RET.pas(b,d,dt):Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=p>0&&(!RET.on||d<0||b.vd)?Math.min(1,Math.abs(d)/20):0}
+    else{const d=b.uT-b.u,p=RET.on?RET.pas(b,d,dt):Math.min(P1T.frere.court,Math.abs(d)*1.6+4)*dt;if(RET.on&&b.vd){b.u+=p;v=p>0?1:0}else if(Math.abs(d)<=p){b.u=b.uT}else{b.u+=Math.sign(d)*p;v=p>0&&(!RET.on||d<0)?Math.min(1,Math.abs(d)/20):0}
       if(b.yT!=null){const y=b.yT-b.y;b.y+=Math.sign(y)*Math.min(Math.abs(y),18*dt)}}
     for(const j of b.jets)if(j.u==null&&gt>=j.t){j.u=b.u;j.s=b.yaw>.5?-1:1}
     b.vit+=(v-b.vit)*Math.min(1,dt*6);
@@ -3942,7 +3946,7 @@ function mondeP1(dt){const F=S.f,V=P1T.v;if(S.mode==='intro'){if(!F.ent)entreeP1
   const c=F.chute,K=P1T.breche;if(c){const d=gt-c.t0;if(d>=K.chute.revient&&!c.fait&&S.hp>0){c.fait=1;F.off=[];F.cam=c.g.u-K.retour-HU;F.m=[{t0:gt-9,d:1,b:1}];S.pl=LB.hero.create()}if(d>=K.chute.clair[0]+K.chute.clair[1])F.chute=null}}
 function entreeP1(){const F=S.f;F.ent={t0:gt};P1T.entree.x.forEach((x,i)=>{const b=frere(x);b.uT=x;F.file.push(b);F.br.push(b)})}
 function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!LB.lecon.faite()&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
-  F.base=F.cam+(le?P1T.v*(L.arret+L.frein/2+.8)+P1T.mur.bond[0]+20:0);allure(1,.8);range(neuve);if(le)lecon();else{F.etat='pause';S.suite=gt+.4}}
+  F.base=F.cam+(le?P1T.v*(L.arret+L.frein/2+.8)+P1T.mur.bond[0]+20:0);RET.depart(le,neuve);range(neuve);if(F.file[0].pose)F.file[0].uT=F.file[0].u;if(le)lecon();else{F.etat='pause';S.suite=gt+.4}}
 function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   if(S.held&&(F.charge&&!F.charge.q.lecon||F.q.some(q=>q.res==='tient'))&&gt-S.pressT>fat()){S.held=false;F.charge=null;F.act.forEach(a=>{if(a.rel==null)a.rel=gt});$('ward').classList.remove('down')}   
   if(F.r1&&F.r1.h0<=gt&&!F.r1.pousse){F.r1.pousse=1;glisse(-P1T.r1.pousse,F.r1.h1-F.r1.h0,F.r1.h0)}
@@ -7308,7 +7312,7 @@ function lit(n,L){const G=[],D=film[0][1],z=film[film.length-1][2],ph=SCENES[n].
 function monte3(n){ici=n;const R=[];for(const ap of [false,true]){allume(ap);const L=tourne(SCENES[n]);FILMS[ap?1:0]=film;R.push({L:L-PAS,g:lit(n,L)})}return R}
 const ONG=[
  ['I · Les Frères',"« Avant » est la planche précédente, « Après » la correction. Les instants d'impact et les fenêtres de jeu ne changent pas.",[
-  ['marche','Début du combat',"Un Frère ne recule plus jamais face au Veilleur. S'il doit aller plus loin, il se retourne, marche jusqu'à sa place, puis refait face. Le premier n'attaque qu'une fois à son poste."],
+  ['marche','Début du combat',"Le premier Frère ne bouge plus : il est déjà à sa place et attaque d'où il est. Les autres se retournent une seule fois, s'écartent d'un trait et refont face. Ensuite, ils ne vont plus que vers le Veilleur."],
   ['r1','Après la rage',"Les trois Frères battus s'écartent en marchant, le dos tourné. Avant, ils glissaient en arrière."],
   ['boule','Boule',"Il la tasse sur place, sous ses mains, puis la pousse. Elle prend de la vitesse, le Veilleur saute avant le contact et elle passe d'un trait sous lui."],
   ['grosse','Grosse boule',"Même principe avec le grand saut : tenir, puis relâcher avant qu'elle touche."],
