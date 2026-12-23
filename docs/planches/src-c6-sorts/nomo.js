@@ -27,10 +27,18 @@ function draw(c,P,t,o){o=o||{};const G=geo(P,t),{b,L}=G,bl=o.bl||0,Q=NO.Q,bt=Mat
   const q=bz(C,.52),col=[q[0]+38,q[1]+8];chaine(c,[[q[0]-40,q[1]-8],[q[0]-26,q[1]+22],[q[0]+20,q[1]+30],[q[0]+42,q[1]+2]],8,9,.5);VH.anneau(c,q[0]-6,q[1]+40+2*Math.sin(t),17,.1*bt);
   if(!o.sansL)MO.lie(c,36,-262+b,t,.95,col,bl);G.lie=G.W(36,-330);G.col=G.W(...col);
   NO.face(c,H,P.ha-P.ro,1.05,t,{g:P.g,oe:P.oe,bl});c.restore();return G}
-return{REP,X0,geo,draw}})();
+/* à terre : le corps reste couché, seuls le cou et la tête obéissent encore. x, tête (hx, hy, ha), gueule, œil */
+const RS_={x:882,hx:-201,hy:-31,ha:.03,g:.08,oe:.55,q:0};
+function sol(c,P,t,o){o=o||{};const z=.85,b=Math.sin(t*1.05)*2.5,bt=Math.sin(t*1.4),Q=NO.Q,Y=GY-4;c.save();c.translate(P.x,Y);c.scale(z,z);c.fillStyle='rgba(5,3,10,.55)';c.beginPath();c.ellipse(10,3,300,12,0,0,TAU);c.fill();
+  c.save();c.translate(60,62);NO.aile(c,[70,-226],{t:t*.5,a:-.35+.03*bt,k:.9,far:1,dech:1.3,vn:0,ouv:.7,trou:1});NO.echine(c,[[236,-120+b],[330,-90],[390,-66],[446,-72+4*bt+P.q]],13,34,4,{v:.2,cr:-1});membre(c,Q.patte2,[-34,-184+b*.4],[-124,-74]);pose(c,Q.corps,0,b);c.save();c.translate(120,-166+b);BL.ouverte(c,Q.flanc,t);c.restore();pose(c,Q.cuisse,196,-112);membre(c,Q.patte,[38,-180+b*.4],[-62,-72]);c.restore();
+  const H=[P.hx/z,P.hy/z+b*.3],up=cl((-H[1]-34)/150),L=[[34,-120+b],[-50,-176+b-40*up],[lp(-130,H[0]+110,up),lp(-70,H[1]-50,up)],[H[0]+18,H[1]+4]];NO.echine(c,L,11,50,26,{v:.32,cr:1,nu:[3,4,5]});{const p=bz(L,.4),q=bz(L,.44);c.save();c.translate(...p);c.rotate(Math.atan2(q[1]-p[1],q[0]-p[0]));BL.ouverte(c,Q.nuque,t,{ph:.6});c.restore()}
+  c.save();c.translate(...bz(L,.24));c.rotate(.5);NO.plaie(c);c.restore();const q=bz(L,.56),col=[q[0]-8,q[1]-14];chaine(c,[[q[0]-30,q[1]-38],[q[0]-12,q[1]-6],[q[0]+4,q[1]+20],[q[0]-14,q[1]+38]],8,8,.5);VH.anneau(c,q[0]-26,q[1]+42,17,.1);
+  NO.face(c,H,P.ha,1.05,t,{g:P.g,oe:P.oe,bl:1});
+  const A=NO.aile(c,[176,-160+b],{t:t*.6,a:-2.3+.02*bt,k:.96,dech:1.3,vn:1,pli:.1,dgs:[1.9,1.6,1.3,1],dl:1.02,B:[206,-30],cas:{1:.46},trou:1});if(o.dev)o.dev(c,b,A.W,col);c.restore();const W=(x,y)=>[P.x+x*z,Y+y*z];return{col:W(...col),flanc:W(180,-104),nuque:W(...bz(L,.42)),tete:W(...H)}}
+return{REP,RS:RS_,X0,geo,draw,sol}})();
 /* ---- MR : le Monstre ---- x ; alt ; ro penché du buste ; de : bassin abaissé ; hx, hy main lointaine, nx, ny main proche (par rapport à x et au sol) ; p1, l1, p2, l2 pieds (écart, levée) ;
    w ailes levées ; f repli des ailes devant lui (0 à 1) ; ra tête ; cri ; f1, f2 doigts ; hum œil humain ; oe œil de la poitrine ; ve doigts dressés */
-const MR=(()=>{const {coude,galon}=K6;const X0=640,s=.9,{ouverte,fuit}=BL,REP={x:X0,alt:0,ro:0,de:0,hx:-171,hy:-124,nx:115,ny:-95,p1:0,l1:0,p2:0,l2:0,w:0,f:0,ra:0,cri:0,f1:.45,f2:.5,hum:0,oe:0,a1:0,a2:0,vol:0};
+const MR=(()=>{const {coude,galon}=K6;const X0=640,s=.9,{ouverte,fuit}=BL,REP={x:X0,alt:0,ro:0,de:0,hx:-171,hy:-124,nx:115,ny:-95,p1:0,l1:0,p2:0,l2:0,w:0,f:0,ra:0,cri:0,f1:.45,f2:.5,hum:0,oe:0,a1:0,a2:0,vol:0,td:0};
 const os=(c,L,A,Z,l)=>pose(c,L,A[0],A[1],Math.atan2(Z[1]-A[1],Z[0]-A[0]),Math.hypot(Z[0]-A[0],Z[1]-A[1])/l,1);
 const geo=(P,t)=>{const hy=P.de,ca=Math.cos(P.ro),sa=Math.sin(P.ro),Y=GY-P.alt,b=Math.sin(t*1.15)*3.6,B=(x,y)=>[P.x+s*(x*ca-(y+150)*sa),Y+s*(-150+hy+x*sa+(y+150)*ca)],I=(x,y)=>{const a=(x-P.x)/s,d=(y-Y)/s+150-hy;return[a*ca+d*sa,-a*sa+d*ca-150]};return{b,B,I,Y,coeur:B(2,-238+b),tete:B(-20,-330+b),oeilH:B(-33,-336+b)}};
 function draw(c,P,t,o){o=o||{};const N=o.bl||0,q=VH.Q,Q=MO.Q,G=geo(P,t),{b,I}=G,bt=Math.sin(t*1.25),R=.5+.5*Math.sin(t*1.15),hy=b*.45+P.de,cri=P.cri,v=P.vol;
@@ -51,8 +59,8 @@ function draw(c,P,t,o){o=o||{};const N=o.bl||0,q=VH.Q,Q=MO.Q,G=geo(P,t),{b,I}=G,
   const tete=()=>{c.save();c.translate(-20+Math.sin(t*.6)*2,-288+b*1.25);c.rotate(-.02+.035*Math.sin(t*.8)-.09*cri+P.ra);c.scale(1.45,1.45);piece(c,'M-10 -14L22 -20L34 10L-14 12Z',.22,{r:'chair',t:0,w:3});pose(c,Q['cornes'+N]);VH.visage(c,t,{st:2,mu:1,lum:0,cour:1,bl:N,lb:1.25,oe:1,clos:0});/* l'œil encore humain */const h=P.hum;c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(-8.6,-32.9,.8+.7*h,0,TAU);c.fill();if(h>0){lueur(c,-8.6,-32.9,30*h,.55*h,'255,226,178')}c.restore()},
   bras2=()=>{const mo=N>1,S=[mo?95:92,(mo?-256:-266)+b],H=lH([P.nx+4*Math.sin(t*.7),P.ny+5*Math.sin(t*1.15-.4)]),E=coude(S,H,94,92,-1),a=Math.atan2(H[1]-E[1],H[0]-E[0]),d=Math.hypot(H[0]-S[0],H[1]-S[1]),m=Math.min(1,185/d),Z=[S[0]+(H[0]-S[0])*m,S[1]+(H[1]-S[1])*m];os(c,Q.br0,S,E,92);main(c,Z[0],Z[1],a+P.a2,1,{v:.44,m:'chair',g:'obs',k:2.3,L:1.35,G:15,ep:1.05,f:P.f2,e:mo?.35:.8,t});c.save();c.translate(...E);c.rotate(a);c.scale(Math.hypot(Z[0]-E[0],Z[1]-E[1])/90,1);pose(c,Q.av0);c.restore();if(N>0){c.save();c.translate(...E);c.rotate(a);pose(c,N>1?Q.fel2:Q.fel1);c.restore()}G.m2=G.B(...Z)};
   const ep=()=>pose(c,N>0?Q.eb0:Q.eo0,90,(N>1?-282:-290)+b*1.1,(N>1?.24:.1)+.05*cri);
-  /* bras proche tendu devant : la tête passe derrière lui */if(P.nx<-30){tete();bras2();ep()}else{bras2();ep();tete()}
+  /* bras proche tendu devant : la tête passe derrière lui */if(P.td>.5){bras2();ep();tete()}else if(P.nx<-30){tete();bras2();ep()}else{bras2();ep();tete()}
   if(o.dev1)bras1();
-  /* ailes refermées devant lui, en rempart */if(P.f>=.5){const f=(P.f-.5)*2,z=(a,b2)=>lp(a,b2,f);NO.aile(c,[40,-286+b],{t,a:z(-.6,-1.02),k:.82,dech:.5,vn:1,pli:z(0,-1.5),dgs:[z(1.5,2.35),z(1.35,2.05),z(1.2,1.78),z(1.05,1.5)],B:[70,-120],trou:N>0,...cas1});NO.aile(c,[-20,-286+b],{t:t+.4,a:z(-.6,-1.02),mir:-1,k:.86,dech:.5,vn:1,pli:z(0,-1.5),dgs:[z(1.5,2.3),z(1.35,2.0),z(1.2,1.72),z(1.05,1.45)],B:[-60,-110],trou:N>0,...cas2})}
+  /* ailes refermées devant lui, en rempart */if(P.f>=.5){const f=(P.f-.5)*2,z=(a,b2)=>lp(a,b2,f),W_={dech:.5,vn:1,dl:1.02,trou:N>0};NO.aile(c,[-80,-284+b],{...W_,t:t+.4,a:z(-.6,-1.5),mir:-1,k:z(.9,1.06),pli:z(0,-1.62),dgs:[z(1.5,2.1),z(1.35,1.84),z(1.2,1.58),z(1.05,1.32)],B:[-70,-90],...cas2});NO.aile(c,[84,-284+b],{...W_,t,a:z(-.6,-1.36),k:z(.9,1.1),pli:z(0,-1.7),dgs:[z(1.5,2.12),z(1.35,1.84),z(1.2,1.56),z(1.05,1.28)],B:[84,-90],...cas1});pose(c,N>1?Q.eb1:Q.eo1,-86,-288+b*1.1,-.12);ep()}
   c.restore();c.restore();return G}
 return{REP,X0,geo,draw}})();
