@@ -3,7 +3,7 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`. Textes : `docs/textes/ch3.md`.
 
 ## Boss et phases
-- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render` ; égarés `25-egares-corps`, `29-egares-bande`, `29-egares-sorts`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `35-chef-corps`, `36-chef-masse`, `37-chef-sorts`, `38-p2-render` ; objet `RAM` = le dessin du chef, repris au réveil de la P3), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss` poses, `45-p3-corps` dessin et transition, `47-p3-sorts` matière des sorts, `48-p3-fx` scènes ; tenir à vortex).
+- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render` ; égarés `25-egares-corps`, `29-egares-bande`, `29-fin-egares`, `29-egares-sorts`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `35-chef-corps`, `36-chef-masse`, `37-chef-sorts`, `38-p2-render`, `39-fin-chef` ; objet `RAM` = le dessin du chef, repris au réveil de la P3), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss` poses, `45-p3-corps` dessin et transition, `47-p3-sorts` matière des sorts, `48-p3-fx` scènes ; tenir à vortex).
 - Phase III verrouillée tant que la I n'est pas finie (`unlocked()`, clé `lb-ch3-unl`).
 
 ## Fichiers (`src/js/`)

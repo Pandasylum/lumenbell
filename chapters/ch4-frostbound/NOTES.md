@@ -29,3 +29,5 @@
 - 23 déc. 2026 : défaites des trois phases (docs/decisions/2026-12-23-c4-defaites.md). `FIN1`, `FIN2`, `FIN3`. Au Grand Blanc, `calque` compare les valeurs montrées (`SEUIL`) avant de redessiner ; `pose1` peint une feuille posée une seule fois : une scène rejouée en arrière vide ces calques (`sols`). Un coude calculé fait le tour quand la main passe devant l'épaule : le guider là (`brasPres`).
 
 - 23 déc. 2026 : entrées des trois phases (docs/decisions/2026-12-23-c4-entrees.md). `ENT1`, `ENT2`, `ENT3`. `cadreX(c)` donne ce que la caméra montre : s'en servir pour ne pas dessiner hors champ. `finEntree` mène une entrée passée à sa fin. Mesurer deux pages en alternance : jeter la première passe après un changement de page (environ 7 ms de trop).
+
+- 23 déc. 2026 : blessures de la Sentinelle et des Frères (docs/decisions/2026-12-23-c4-blessures.md). `PL4`, `FB`. Tout ce qui s'accroche au buste de la Sentinelle passe par `PL4.P` (il plie). Une pièce cuite nouvelle se range par `range()` et se rend par `PL4.allege`. `marque(n,t)` blesse tous les Frères présents et ceux à venir.

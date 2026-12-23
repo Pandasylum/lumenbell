@@ -1,7 +1,8 @@
 // Chapitre II : troisieme passe de retouches (branche ch2/retouches-3), sur la copie de test a crochets.
 // 1. phase III : le Veilleur ne tombe plus a l'entree (S.heroDY = 0 a chaque pas de la cinematique), la scene se dessine sans erreur ;
 // 2. onomatopees : plus aucune (decision du 30 novembre 2026) ; ni ONO ni S.pops n'existent, aucun mot au blocage, toutes phases ;
-// 3. chocs d'impact : forme I et forme II de la phase III ont chacune leur son et leurs particules (table SHOCK.form), differents.
+// 3. chocs d'impact : forme I et forme II de la phase III ont chacune leur son (table SHOCK.form), differents ; forme II : particules communes ;
+//    forme I : aucune, chaque contre dessine ses propres eclats (51-phare-contres.js, docs/decisions/2026-12-23-phare-animations.md).
 // Sortie attendue : errs []
 const launch=require('./launch');const {open}=require('./ch2-bot');
 const errs=[];
@@ -30,6 +31,7 @@ const errs=[];
  if(s1.fx.join()!=='bellHit'||s2.fx.join()!=='jellyHit')errs.push('sons de choc : '+s1.fx+' / '+s2.fx);
  if(s1.snd===s2.snd||!s1.sndOk||!s2.sndOk)errs.push('sons de coup : '+s1.snd+' / '+s2.snd);
  if(JSON.stringify(s1.cols)===JSON.stringify(s2.cols)||!s2.cols.every(c=>c.startsWith('rgba')))errs.push('particules identiques ou non translucides');
- if(!(s1.n>0&&s2.n>0))errs.push('pas de particules');
+ if(s1.n!==0)errs.push('forme I : particules communes de retour par-dessus celles du contre : '+s1.n);
+ if(!(s2.n>0))errs.push('forme II : pas de particules');
  errs.push(...perr);
  console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

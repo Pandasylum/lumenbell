@@ -32,8 +32,7 @@ const P3DA=(()=>{
   const E_pose3=(t,p)=>{const D=E_D;
       for(const th of E_fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
       for(const th of E_vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
-      for(const n of E_pierres)delete p[n];
-      if(E_c&&E_c.sp==='chunk'){const u=gt-E_c.t0,q=p[nomPierre(E_c.ri)];if(u<.5)delete p[nomPierre(E_c.ri)];else if(q&&u<1.2){const k=1-(u-.5)/.7;q.x+=Math.sin(u*70)*4*k;q.r=(q.r||0)+Math.sin(u*55)*.06*k}}};   // planche : l'anneau touché tremble avant de se remettre
+      for(const n of E_pierres)delete p[n];};
   const E_nuit=()=>E_D.S01(gt,E_nA-.2,.4)*(1-E_D.S01(gt,E_nZ+.1,.5));
   const E_gueule=t=>{const D=E_D;let m=0;for(const B of E_.cast)m=Math.max(m,D.S01(t,B.ts-1,.5)*(1-D.S01(t,B.ts+B.D,.3)));return .25*m};
   const E_eteinte=(t,i)=>{if(S.lampOut&&gt<S.lampOut.until&&S.lampOut.i===i)return true;
@@ -76,7 +75,7 @@ const P3DA=(()=>{
     const x0=x+Math.sin(h0*2.3+th.seed*9)*40;if(gt<h0){signeNuit(x0,th,clamp((gt-h0+NUIT_T.signe)/NUIT_T.signe,0,1),1);return}
     signeNuit(x0,th,1,1-clamp((gt-h0)/.22,0,1));
     const up=D.eo(clamp((gt-h0)/Math.max(.1,th.tell),0,1)),dn=clamp((gt-th.ti-.1)/.35,0,1),px=x+Math.sin(h0*2.3+th.seed*9)*40,py=MG-up*130+dn*dn*150;
-    if(dn<1){D.gl(ctx,px,py,70,'200,252,255',.9*(1-dn));NV.leurre(ctx,px,py);}
+    if(dn<1)PHG.leurre(ctx,th,px,py,up,dn);if(dn<1){D.gl(ctx,px,py,70,'200,252,255',.9*(1-dn));NV.leurre(ctx,px,py);}
     if(gt<h0+.3)D.sparks(ctx,px,MG,(gt-h0)/.3,14,60,'#dffcff',th.seed*7);   // la gerbe du jaillissement
     if(dn>.7&&dn<1)D.sparks(ctx,px,MG,(dn-.7)/.3,10,40,'#cff7ef',th.seed*3);
     if(gt<th.ti)NV.foudre(ctx,[px,py],[D.IMP.x,D.IMP.y],{k:NUIT_T.fil*Math.min(1,Math.ceil(clamp((gt-h0)/Math.max(.05,th.tell-.15),0,1)*5)/5),w:2.1,al:.9,seed:th.ti*7%50|0,br:4});
@@ -105,18 +104,18 @@ const P3DA=(()=>{
   function tour(){const D=DA3(),sk=sinkK(),sp=morseSpin(),gk=giantK(),e=etat(D);ctx.save();ctx.translate(dx(),dy());pts(D);
     if(nightWin())e.nuit=null;
     if(sk>0){ctx.beginPath();ctx.rect(-200,-400,1400,MG+10+400);ctx.clip();ctx.translate(0,sk*380)}   // Nuit : il plonge sous la ligne d'eau (le voile est posé après, plein cadre)
-    NV.spin=sp;NV.leve=gk;   // Morse : il tourne tout entier
+    NV.spin=sp;NV.leve=gk||PHG.leve();   // Morse : il tourne tout entier
        // ultime : il se dresse
-    D.tour(ctx,rt,e);ctx.restore();
+    if(!PHC.plie(D,e))D.tour(ctx,rt,e);ctx.restore();
     const nv=nightVeil();if(nv>0)D.pleinCadre(ctx,`rgba(0,4,9,${.72*nv})`)}
   /* les sorts, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);
-    {const N=nightWin();if(N){const u=(gt-N.a-.3)/.7;if(u>0&&u<1){D.sparks(ctx,D.TX,MG-10,u,30,170,'#dffcff',3);D.ring(ctx,D.TX,MG+2,60+260*u,10+30*u,`rgba(200,250,240,${1-u})`,5*(1-u)+1)}if(u>0&&!N.w.sd){N.w.sd=1;MUSIC.fx('swell');S.shake=Math.max(S.shake,10)}}}   // la gerbe de la plongée
+    {const N=nightWin();if(N){const u=(gt-N.a-.3)/.7;PHG.gerbeN(ctx,D);if(u>0&&!N.w.sd){N.w.sd=1;MUSIC.fx('swell');S.shake=Math.max(S.shake,10)}}}   // la gerbe de la plongée
     for(const th of S.threats){
       if(th.k==='bolt'&&th.dive!=null){lampeNuit(D,th);continue}   // la Nuit : son signe précède t0
       if(gt<th.t0)continue;
       if(th.k==='bolt'){if(gt<th.ti+.2){const src=D.boucheL(lampeEclair(th));D.eclair(ctx,gt,th.t0,th.ti,src)}if(th.morse!=null)colonne(D,th);else D.traceEclair(ctx,D.IMP.x+6,(gt-th.ti)/.9,th.seed*10)}   // planche : trace d'impact et voile d'eau au pied du Veilleur
-      else if(th.k==='beam'&&th.low){if(gt<th.ts+th.D+.1){const s=(gt-th.ts)/th.D,src=[D.TX-40,MG-12],x0=X(940),bx=X(940-1000*s);
+      else if(th.k==='beam'&&th.low){PHG.ras(ctx,th);if(gt<th.ts+th.D+.1){const s=(gt-th.ts)/th.D,src=[D.TX-40,MG-12],x0=X(940),bx=X(940-1000*s);
         if(gt<th.ts)D.faisceau(ctx,src,x0,false,D.S01(gt,th.t0,.3));else{D.faisceau(ctx,src,bx,true,1);D.reflet(ctx,bx,.85,gt);for(let i=0;i<8;i++){const u=(gt*3+i/8)%1;D.dot(ctx,bx+(i-4)*12,MG-u*26,3*(1-u),`rgba(230,255,248,${1-u})`)}}
         D.gl(ctx,src[0],src[1],60,'200,250,255',.7)}}   // le balayage au ras de l'eau : la lampe sous la surface, l'écume soulevée sur le passage
       else if(th.k==='wall'){murEau(D,th,X)}
@@ -127,19 +126,18 @@ const P3DA=(()=>{
         if(S.finalDone&&S.holding&&gt>=th.ta&&gt<=th.tb)D.gl(ctx,X(S.orbX),S.orbY-dy(),90,'255,246,204',.5)}}   // la lanterne boit le faisceau (assaut final)
       else if(th.k==='spike'){if(gt<th.ti+.5)D.recifs(ctx,gt,th.t0,th.ti)}
       else if(th.k==='whip'){D.fouet(ctx,gt,th.t0,th.ti);if(!th.sf&&gt>=th.ti-.28){th.sf=1;MUSIC.fx('whoosh')}}
-      else if(th.k==='chunk'){D.pierre(ctx,gt,th.t0,th.tl,th.ti,th.done?th.okT:null,nomPierre(th.ri));
+      else if(th.k==='chunk'){if(!PHC.prend(th)){D.pierre(ctx,gt,th.t0,th.tl,th.ti,th.done?th.okT:null,nomPierre(th.ri));PHG.devant(ctx,th)}   // rattrapé par le Veilleur, l'anneau est dessiné par son contre
         if(th.done&&gt>=th.tl&&th.res==='ok'&&!th.sf){th.sf=1;MUSIC.fx('bellHit')}}
       else if(th.k==='kwave'){const maree=S.threats.some(o=>o.tide&&Math.abs(o.t0-(th.ts+th.D))<.01);if(gt<th.ts+th.D+.3){const s=(gt-th.ts)/th.D,bx=X(Math.min(LX-110,940-1000*s));
         D.vagueP(ctx,gt,th.ts,bx,maree?104:96);
         if(maree&&gt>th.ts){const h=D.lp(30,104,D.eo(D.S01(gt,th.ts,.5)));D.gl(ctx,bx,MG-h*.92,46,'236,255,250',.75);for(let k=0;k<8;k++){const v=(gt*3+k/8)%1;D.dot(ctx,bx-10+k*4,MG-h*.95-v*14,1.8*(1-v)+.5,`rgba(244,255,252,${1-v})`)}}}   // planche : la marée, crête plus claire
-        D.lisiere(ctx,X(-60),X(LX-110),(gt-(th.ts+th.D))/1,th.ts*7)}}   // planche : une lisière d'écume reste 1 s après le passage de la lame
+        PHC.levre(-60,LX-110,(gt-(th.ts+th.D))/1,th.ts*7)}}   // planche : une lisière d'écume reste 1 s après le passage de la lame
     const c=contre();
     if(c){const tt=gt-c.t0,lamp=lampeContre(c);
-      D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,nom:nomPierre(c.ri)});
       if(!c.sh&&tt>=c.hitAt&&(c.sp==='night'||c.sp==='morse'||c.sp==='dazzle')){c.sh=1;S.shake=Math.max(S.shake,c.sp==='dazzle'?34:24)}   // la foudre secoue l'écran (visuel seulement)
       if(!c.lo&&tt>=c.hitAt&&(c.sp==='bolt'||c.sp==='beam')){c.lo=1;MUSIC.fx('lampOut');S.lampOut={i:lamp,until:gt+COUNTER3.lampOut}}   // la lampe touchée s'éteint 1 s (règle du jeu)
       if(c.sp==='beam'&&tt>=c.hitAt){if(!c.bm){c.bm=D.boucheL(lamp);MUSIC.fx('embers')}D.braises(ctx,c.bm[0],c.bm[1],(tt-c.hitAt)/1.4,16,lamp+1)}   // planche : des étincelles lentes retombent de la lampe touchée et flottent sur l'eau
-      if(c.sp==='chunk'){if(tt>=.5&&!c.tq){c.tq=1;MUSIC.fx('ringTink')}const u=(tt-.5)/.6,q=u>0&&u<1?D.POSE0()[nomPierre(c.ri)]:null;if(q){D.ring(ctx,q.x,q.y,24+46*D.eo(u),9+16*D.eo(u),`rgba(255,246,204,${1-u})`,4*(1-u)+1);D.gl(ctx,q.x,q.y,50,'255,246,204',.6*(1-u))}}}   // planche : l'anneau revenu tinte
+      if(c.sp==='chunk'){if(tt>=.5&&!c.tq){c.tq=1;MUSIC.fx('ringTink')}}}   // planche : l'anneau revenu tinte
     garde();
     ctx.restore()}
   /* parade (planche C2 P3, section 3) : la garde est désormais commune aux trois phases (WX.garde, 52-fx.js : éclat bleu à la pointe de l'arc, ride au pied du Veilleur,
