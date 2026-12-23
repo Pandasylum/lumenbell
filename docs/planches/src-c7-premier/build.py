@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Planches du C7. Usage : python3 build.py premier|sommet|portraits|essai [sortie]. Lit shared/js, kit4.js et les pièces du C6, ne les modifie pas."""
+import sys,pathlib
+H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];q=sys.argv[1]
+rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
+SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js']
+C6=['src-c6-persos/kit6.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
+SRC={'essai':['sommet.js','essai.js'],'premier':['sommet.js','silhouettes.js','scene-premier.js'],'sommet':['sommet.js','scene-sommet.js'],'portraits':['sommet.js','portraits.js','escalier.js','scene-portraits.js']}[q]
+js="const PL=(()=>{'use strict';\n"+''.join(rd('shared/js/'+f)+'\n' for f in SH)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.dpr=Math.max(2,LB.dpr||1);LB.access=LB.access||{T:{},get:()=>false};\n"+'\n'.join(rd('docs/planches/'+f) for f in ['src-c4-refonte/kit4.js']+C6)+'\n'+'\n'.join(own(f) for f in ['kit7.js','premier.js']+SRC)+"\n})();\n"
+out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'c7-{q}.html'
+page='<canvas id=cv></canvas><script>/*JS*/\nwindow.PL=PL</script>' if q=='essai' else own('page.html').replace('/*PAGE*/',own(f'page-{q}.js'))
+out.write_text(page.replace('/*FONTS*/',rd('build/fonts.css')).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)
