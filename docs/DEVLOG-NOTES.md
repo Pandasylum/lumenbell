@@ -437,3 +437,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, outro : le fanal tient sous la bourrasque, les cloches des Flèches se balancent, une ombre passe sous l'eau et éteint le Phare.
 - C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
 - C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
+- C6 (planche, pas encore dans le jeu) : une attaque qui pousse sans s'arrêter, à repousser en tapant plusieurs fois. Le souffle du dragon finit par lui rentrer dans la gueule.

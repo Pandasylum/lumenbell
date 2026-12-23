@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Planches des sorts du C6. Usage : python3 build.py 1|2|3 [sortie] [dossier des boss]. Lit shared/js, kit4.js, les boss (src-c6-persos) et les décors (src-c6-scenes), sans les recopier."""
+"""Planches des sorts du C6. Usage : python3 build.py 1|2|3|m [sortie] [dossier des boss]. Lit shared/js, kit4.js, les boss (src-c6-persos) et les décors (src-c6-scenes), sans les recopier."""
 import sys,pathlib
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];n=sys.argv[1]
-out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'c6-p{n}-sorts.html';P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
+out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c6-marteler.html' if n=='m' else f'c6-p{n}-sorts.html');P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
 rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js','39-vortex.js']
-F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',*[f for f in (P/'blessures.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',*({'1':[H/'doyen.js'],'2':[H/'roi.js'],'3':[H/'nomo.js']}.get(n,[])),H/f'p{n}.js']
-js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"\nLB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+'\n'.join(map(rd,F)).replace('meche,manche,LANG}','meche,manche,marques,suit,LANG}')+"\n})();\n"
-T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le Roi Spectral','3':'Chapitre VI · Phase III · Nocthrys et le Monstre'}[n]
+F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',*[f for f in (P/'blessures.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',*({'1':[H/'doyen.js'],'2':[H/'roi.js'],'3':[H/'nomo.js'],'m':[H/'doyen.js',H/'roi.js',H/'nomo.js']}[n])]
+# la planche « marteler » réunit les trois phases : leurs outils sont pris dans p1, p2, p3, jamais recopiés
+OUTILS={'1':'geoD,subir,decorP,bossP,feuV','2':'geoR,bossR,decR,subirR,bloc,blocs','3':'geoN,geoM,decB,bossN,bossM,recM,brisO'}
+def phase(k):
+  a,b=rd(H/f'p{k}.js').rsplit('return planche(',1);return f"const P{k}=(()=>{{{a}return{{{OUTILS[k]}}}}})();"
+PHASES=[phase(k) for k in '123']+[rd(H/'marteler.js')] if n=='m' else [rd(H/f'p{n}.js')]
+js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"\nLB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+'\n'.join([*map(rd,F),*PHASES]).replace('meche,manche,LANG}','meche,manche,marques,suit,LANG}')+"\n})();\n"
+T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le Roi Spectral','3':'Chapitre VI · Phase III · Nocthrys et le Monstre','m':'Chapitre VI · Marteler pour repousser'}[n]
 out.write_text(rd(H/'page.html').replace('/*TITRE*/',T).replace('/*PV*/',rd(H/f'pv{n}.html')).replace('/*FONTS*/',rd(R/'build/fonts.css')).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)
