@@ -1,0 +1,40 @@
+# Points de branchement dans le jeu bâti : chaque remplacement ne change rien tant que la planche ne le demande pas.
+# Phase III : nageoires dessinées à part (elles prennent appui), lune du ventre qui monte, regards qui s'éteignent un à un
+rep("if(tout)nag(bl.nag&&inv?BLW.nag(1):Q.nf,.82);","if(tout&&!W_.sansNag)nag(bl.nag&&inv?BLW.nag(1):Q.nf,.82);")
+rep("if(tout)nag(bl.nag&&!inv?BLW.nag():Q.n,1);if(nb&&tout)BLW.suinte","if(tout&&!W_.sansNag)nag(bl.nag&&!inv?BLW.nag():Q.n,1);if(nb&&tout&&!W_.sec)BLW.suinte")
+rep("(tout?nb:0)*.007","(tout&&!W_.sansNag?nb:0)*.007")
+rep("if(A>0)bellyMoon(c,.5*SL,yAt(.5)+2,A,t)","if(A>0)bellyMoon(c,.5*SL,yAt(.5)+2+(W_.belY||0),A,t)")
+rep("op=cl(Math.sin(t*.7+i*1.9)*1.4+.5),s=6.6-i*.6","op=cl(Math.sin(t*.7+i*1.9)*1.4+.5)*(W_.oeil?W_.oeil(12+i):1),s=6.6-i*.6")
+rep("(.8+.2*A)*ek)","(.8+.2*A)*ek*(W_.oeil?W_.oeil(i):1))")
+rep("c.fillStyle='#f4fcf2';c.beginPath();c.arc(ex-1,ey,1.7,0,TAU);c.fill()}","if(!W_.oeil||W_.oeil(11)>.1){c.fillStyle='#f4fcf2';c.beginPath();c.arc(ex-1,ey,1.7,0,TAU);c.fill()}}")
+rep("return{SALLE,render,seg,trSeg,luneDraw,finDraw,",lire('p3-fin.js')+"\nreturn{FIN3,SALLE,render,seg,trSeg,luneDraw,finDraw,")
+# Phase II : le corps de la Sentinelle, cuit d'un bloc dans le jeu, est redonné par morceaux (mêmes tracés) pour qu'elle puisse marcher, s'agenouiller et se vider
+_a=s.index("const corps=()=>LB.cacheLayer(SB.w,SB.h,c=>{");_b=s.index("const PB={",_a);_c=s[_a:_b]
+_cut=lambda x,y:_c[_c.index(x):_c.index(y)]
+_dos=_cut("for(const [x,y,a,l,w,v] of [[-60,-262","plaque(c,'M2 -158L42");_haut=_cut("mailles(c,P2('M-70 -166","for(const P of [[[-60,-240]");_givre=_cut("for(const P of [[[-60,-240]","for(const [x,a,l,w,v] of [[-112").replace("glacons(c,-88,-60,-74,16,75,5);","");_gel=_cut("for(const [x,a,l,w,v] of [[-112","P1D.chaine(c,[-150,2]");_nei=_c[_c.index("neige(c,-166,-134"):_c.index("},{k:kB()});")]
+_f2=lire('p2-fin.js').replace("/*DOS*/",_dos).replace("/*HAUT*/",_haut).replace("/*GIVRE*/",_givre).replace("/*GEL*/",_gel+_nei)
+_av,_ap=_f2.split("/*=====*/")
+rep("let C={};const cuits=x=>x.getContext?",_av+"\nlet C={};const cuits=x=>x.getContext?")
+rep("return{prepare,pose,cles,armure,cape,bout,arrachee,brisee,",_ap+"\nreturn{FIN2,prepare,pose,cles,armure,cape,bout,arrachee,brisee,")
+rep("if(bris>=0)SE4.brisee(c,bris,G.bl);","if(bris>=0&&SE4.FIN2.on)SE4.FIN2.dessine(c,bris,T,G.bl);else if(bris>=0)SE4.brisee(c,bris,G.bl);")
+rep("const nuit=es(G.nuit),v=etatP2(T)","const nuit=es(G.nuit),v=SE4.FIN2.heros(T-G.tF,etatP2(T))")
+rep("if(ent&&!fixe)z+=.05","if(SE4.FIN2.on&&bris>=0&&!fixe){z+=SE4.FIN2.zoom(bris);sh+=SE4.FIN2.sec(bris)*Math.sin(T*71)}if(ent&&!fixe)z+=.05")
+# Phase I : le dernier Frère (lanterne qui tombe, buste qui penche, gel qui fond, regard qui s'éteint) et la marche du Veilleur
+rep("q[3]*(.55+.45*Math.abs(r))","q[3]*(1-.8*(o.fonte||0))*(.55+.45*Math.abs(r))")
+rep("inc=.3*G*sin(th);","inc=.3*G*sin(th)+(o.pen||0);")
+rep("lanterne(c,l,o.w||0,o.br||0,t)","if(o.tl==null)lanterne(c,l,o.w||0,o.br||0,t);else if(o.tl<1){c.save();c.translate(l[0]+(-60-l[0])*o.tl,l[1]+(-6-l[1])*o.tl*o.tl);c.rotate(-1.9*o.tl);lanterne(c,[0,0],0,0,0);c.restore()}")
+rep("if(o.tl==null)lanterne","if(o.tl==null)brise(c,[f.H,[l[0],l[1]-15]],T('fer',.5),1.4);if(o.tl==null)lanterne")
+rep("if(G>.25){const g=es((G-.25)/.5)","if(o.tl!=null?o.tl>=1:G>.25){const g=o.tl!=null?1:es((G-.25)/.5)")
+rep("for(const sd of [-1,1]){const X=sd*20+buste;","for(const sd of (o.fonte||0)>=1?[]:[-1,1]){if(o.fonte){c.save();c.translate(sd*20,-104);c.scale(1-.5*o.fonte,1-o.fonte);c.translate(-sd*20,104)}const X=sd*20+buste;")
+rep("c.quadraticCurveTo(X-sd*2,-112.5,X-sd*12,-115);c.fill()}","c.quadraticCurveTo(X-sd*2,-112.5,X-sd*12,-115);c.fill();if(o.fonte)c.restore()}")
+rep("const e=(.72+.12*sin(t*3.1+v)+.3*(o.w||0))*(1-.7*(o.genou||0));","const e=(.72+.12*sin(t*3.1+v)+.3*(o.w||0))*(o.vie!=null?o.vie:1-.7*(o.genou||0)),ch=o.chaud||0;")
+rep("LB.da.glow(c,x,y,9,'150,226,246',.55*e);c.fillStyle='rgba(222,250,252,'+Math.min(1,e+.15*(1-(o.genou||0)))+')'","LB.da.glow(c,x,y,9,ch>.5?'255,190,104':'150,226,246',.55*e*(ch?Math.abs(2*ch-1):1));c.fillStyle='rgba('+(222+33*ch|0)+','+(250-26*ch|0)+','+(252-92*ch|0)+','+Math.min(1,o.vie!=null?e:e+.15*(1-(o.genou||0)))+')'")
+rep("const nx=X[4][0];c.fillStyle=T('neige',.5)","if((o.fonte||0)>=1){c.restore();return}if(o.fonte){c.globalAlpha*=1-o.fonte*o.fonte;c.translate(0,-150);c.scale(1,1-.6*o.fonte);c.translate(0,150)}const nx=X[4][0];c.fillStyle=T('neige',.5)")
+rep("const POSE={rest:",lire('p1-fin.js')+"\nconst POSE={rest:")
+rep("o.pose=pz;const X=P1D.PX","o.pose=pz;if(FIN1.on)FIN1.frere(b,T,o);const X=P1D.PX")
+rep("h.x=lerp(-P1D.E-60,VX,cl(l/D));h.pose=l<D?'walk':'idle'}","h.x=lerp(-P1D.E-60,VX,cl(l/D));h.pose=l<D?'walk':'idle'}if(FIN1.on)FIN1.gestes(T,h);")
+rep("const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);","if(h.o)Object.assign(o,h.o);const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);")
+rep("function peintP1(c,T){const F=S.f,","function peintP1(c,T){if(FIN1.on)FIN1.avant(T);const F=S.f,")
+rep("souffleP1(c,T,h,ST,PT,out,cam);LB.parfait","if(FIN1.on)FIN1.effets(c,T,ST,out,L0);souffleP1(c,T,h,ST,PT,out,cam);LB.parfait")
+rep("const z=1+.075*r[0]","const z=(FIN1.on?FIN1.zoom(T):0)+1+.075*r[0]")
+rep("Math.abs(s.x-lan)/190),1.2);","Math.abs(s.x-lan)/190),1.2);if(o.chaud)o.warm=Math.max(o.warm,o.chaud*(1-.6*FIN1.apres(T)));")
