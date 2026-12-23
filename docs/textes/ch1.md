@@ -57,10 +57,10 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 51 | Fury blocked. The Watcher raises his lantern. | Fureur bloquée. Le Veilleur lève sa lanterne. |
 | 52 | The Watcher raises his lantern. | Le Veilleur lève sa lanterne. |
 | 53 | The lantern's halo strikes the Colossus. | Le halo de la lanterne frappe le Colosse. |
-| 54 | Staggered, the Colossus raises his hammer. | Ébranlé, le Colosse lève son marteau. |
-| 55 | The Colossus dives through the breach into the Foundry. The Watcher leaps after him. | Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite. |
-| 56 | Attempts  | Essais  |
-| 57 | Attempt  | Essai  |
+| 54 | Attempts  | Essais  |
+| 55 | Attempt  | Essai  |
+| 56 | Staggered, the Colossus raises his hammer. | Ébranlé, le Colosse lève son marteau. |
+| 57 | The Colossus dives through the breach into the Foundry. The Watcher leaps after him. | Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite. |
 | 58 | Claw strikes | Coups de griffe |
 | 59 | Wing strike | Coup d'ailes |
 | 60 | Debris throw | Lancer de débris |
@@ -84,19 +84,19 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 78 | Perfect dodge. Riposte! | Esquive parfaite. Riposte ! |
 | 79 | Chain dodged. The Watcher gathers himself. | Enchaînement esquivé. Le Veilleur se concentre. |
 | 80 | Riposte landed. | Riposte réussie. |
-| 81 | The lantern's beam pierces the Colossus's chest. | Le rayon de la lanterne transperce le torse du Colosse. |
-| 82 | The Colossus plunges toward the great furnace. | Le Colosse plonge vers le grand four. |
-| 83 | Phase II cleared | Phase II terminée |
-| 84 | Defeat · Phase II | Défaite · Phase II |
-| 85 | The Colossus | Le Colosse |
-| 86 | Struck down at the bottom of the Foundry. | Terrassé au fond de la Fonderie. |
-| 87 | Dodges  | Esquives  |
-| 88 |  · Perfects  |  · Parfaits  |
-| 89 |  · Hits taken  |  · Coups subis  |
-| 90 | The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
-| 91 | The Watcher collapses at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
-| 92 | Continue | Continuer |
-| 93 | Retry Phase II | Réessayer la phase II |
+| 81 | Phase II cleared | Phase II terminée |
+| 82 | Defeat · Phase II | Défaite · Phase II |
+| 83 | The Colossus | Le Colosse |
+| 84 | Struck down at the bottom of the Foundry. | Terrassé au fond de la Fonderie. |
+| 85 | Dodges  | Esquives  |
+| 86 |  · Perfects  |  · Parfaits  |
+| 87 |  · Hits taken  |  · Coups subis  |
+| 88 | The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
+| 89 | The Watcher collapses at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
+| 90 | Continue | Continuer |
+| 91 | Retry Phase II | Réessayer la phase II |
+| 92 | The lantern's beam pierces the Colossus's chest. | Le rayon de la lanterne transperce le torse du Colosse. |
+| 93 | The Colossus plunges toward the great furnace. | Le Colosse plonge vers le grand four. |
 | 94 | The Colossus bursts from the furnace, wings spread! | Le Colosse jaillit du four, ailes déployées ! |
 | 95 | War hammer | Marteau de guerre |
 | 96 | Ember hail | Grêle de braise |
@@ -155,9 +155,9 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 149 | Retry Phase III | Réessayer la phase III |
 | 150 | Trial by Fire · Complete | Épreuve du feu · Terminée |
 | 151 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
-| 152 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
-| 153 | One by one, the Spires answer. | Une à une, les Flèches répondent. |
-| 154 | All but one. | Toutes, sauf une. |
+| 152 | One by one, the Spires answer. | Une à une, les Flèches répondent. |
+| 153 | All but one. | Toutes, sauf une. |
+| 154 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
 | 155 | Phase I · The Bridge | Phase I · Le pont |
 | 156 | The last watch. | La dernière veille. |
 | 157 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
