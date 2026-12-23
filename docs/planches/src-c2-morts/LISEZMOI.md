@@ -17,3 +17,5 @@ Entrée de la Voix : `python3 build.py voix-entree` (voix-entree.js, instants da
 Entrée du Phare : `python3 build.py phare-entree` (phare-entree.js, dans DA3 ; reprend les prises du corps de `../src-c2-mort-sans-fond/build.py`) donne `docs/planches/c2-entree-phare.html`.
 
 Passage à la Sans-Fond (forme I -> II) : `python3 build.py phare-passage` (phare-passage.js, dans DA4 ; les deux pièces tombées en combat, grosse cloche et ancre, sont déjà au sol, dans l'Avant aussi) donne `docs/planches/c2-passage-sans-fond.html`.
+
+Intro : `python3 build.py intro` (intro.js, objet MI, dans la IIFE des plans de l'intro) donne `docs/planches/c2-intro.html`. Dessins, caméras, durées et textes inchangés ; seuls des gestes s'ajoutent. Les options `pas, bat, houle, pench, vent` du Veilleur de dos seraient à porter dans `shared/`.

@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -104,7 +104,27 @@ if Q in('phare-entree','phare-passage'):
   src=(H.parent/'src-c2-mort-sans-fond/build.py').read_text(encoding='utf-8')
   for l in src.splitlines():
     if l.startswith('rep(') and any(k in l for k in('NV.projD=D','q={def:Q.def','if(Q.bras)','q.def?[-2.5','!q.def&&COR','Q.vise?','Q.yeux','Q.face')):exec(l)
+if Q=='intro':
+  TITRE='L’intro du chapitre II';AV="[[0,6,'1 · La côte'],[6,13,'2 · Le Phare éteint'],[13,20,'3 · La plage'],[20,27,'4 · Le beffroi'],[27,33,'5 · Le Veilleur']]"
+  PLA="{o:MI,av:33,gestes:%s,scene:t=>{t=Math.min(32.99,t);const i=PRO_SHOTS.filter(s=>t>=s).length-1,l=t-PRO_SHOTS[i],d=CINE_D.intro[i];drawPrologue(t);ctx.globalAlpha=1-Math.min(1,l/.8,(d-l)/.8);ctx.fillStyle='#000';ctx.fillRect(0,0,960,540);ctx.globalAlpha=1;return i<4?PCAP_TXT()[i]:''}}"%AV
+  rep("const CDA=(()=>{","const MI={on:true,len:33,sans:0,gestes:[]};\nconst CDA=(()=>{")
+  rep("  function still_(){return DK.still()}",lis('intro.js')+"  function still_(){return DK.still()}")
+  rep("Q.barque(c,586,502,1.18,.24,BOC.map((h,i)=>mix(h,BO[i],.35)),LI2,1);","if(!MI.sans)Q.barque(c,586,502,1.18,.24,BOC.map((h,i)=>mix(h,BO[i],.35)),LI2,1);")
+  rep("for(const d of['M424 446Q380 470 330 456Q300 448 282 462','M514 480Q470 508 420 498'])","for(const d of['M424 446Q380 470 330 456Q300 448 282 462','M514 480Q470 508 420 498'].slice(0,MI.sans?1:2))")
+  rep("for(const d of['M424 445Q380 469 330 455Q300 447 282 461','M514 479Q470 507 420 497'])","for(const d of['M424 445Q380 469 330 455Q300 447 282 461','M514 479Q470 507 420 497'].slice(0,MI.sans?1:2))")
+  rep("if(u<1){const q=rn(3+Math.floor(G.tm/5.2))","if(u<1&&!MI.on){const q=rn(3+Math.floor(G.tm/5.2))")
+  # la rame, à part du reste des débris
+  rep("debris:{z:1.1,y0:380,f:(c,m)=>{planche(","debris:{z:1.1,y0:380,f:(c,m)=>{if(MI.sans!==2){planche(")
+  rep("690 449.4 724 435.4'));\n        c.fillStyle='rgba(2,8,14,.45)'","690 449.4 724 435.4'));\n        }if(MI.sans!==1){if(!MI.sans){c.fillStyle='rgba(2,8,14,.45)'")
+  rep("c.ellipse(690,506,92,7,-.18,0,TAU);c.fill();line(","c.ellipse(690,506,92,7,-.18,0,TAU);c.fill()}line(")
+  rep("c.stroke(P(d));\n        c.strokeStyle='rgba(10,26,32,.9)'","c.stroke(P(d));\n        }if(MI.sans===2)return;c.strokeStyle='rgba(10,26,32,.9)'")
+  rep("c.fillStyle='rgba(2,6,10,.55)';c.beginPath();c.ellipse(318,505,50,7,0,0,TAU);c.fill();LB.drawWatcher(c,314,504,'idle',t,{dos:true,scale:1.16,glow:.8});","if(MI.on)MI.dos(c,t,G);else{c.fillStyle='rgba(2,6,10,.55)';c.beginPath();c.ellipse(318,505,50,7,0,0,TAU);c.fill();LB.drawWatcher(c,314,504,'idle',t,{dos:true,scale:1.16,glow:.8})}")
+  # le Veilleur de dos : pas, vent, bâton qui se lève (à porter dans shared/ si c'est validé)
+  rep("w=still()?0:Math.sin(t*1.9)*2.4,v=still()?0:Math.sin(t*1.9-1.1)*3,","vn=o.vent||0,w=still()?0:Math.sin(t*1.9)*2.4-vn*(9+5*Math.sin(t*5.3)),v=still()?0:Math.sin(t*1.9-1.1)*3-vn*(9+6*Math.sin(t*5.3-1.3)),")
+  rep("c.save();c.translate(x,y);if(k!==1)c.scale(k,k);c.lineCap='round';c.lineJoin='round';\n    F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);\n    if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}",
+   "c.save();c.translate(x,y);if(k!==1)c.scale(k,k);c.lineCap='round';c.lineJoin='round';\n    if(o.pas&&!ink){[['M-13 -20H-3V1H-15Q-15 -3 -12 -5Z','M-15 -1.4H-3V1.4H-15Z','M-12.4 -15.4H-3.4'],['M4 -20H14V-5Q17 -3 17 1H4Z','M4 -1.4H17V1.4H4Z','M4.4 -15.4H13.6']].forEach((q,i)=>{c.save();c.translate(0,-7*o.pas[i]);F(q[0],KP.cuir);F(q[1],'#150d18');tr(c,q[2],KP.laiton,1.6);c.restore()});c.translate(0,o.houle||0);c.rotate(o.pench||0)}else{F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);\n    if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}}")
+  rep("const sb=[31,0-r*.6],st=[44,-139];","const sb=[31,0-r*.6+(o.bat||0)],st=[44,-139+(o.bat||0)];")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html'}[Q] if '-' in Q else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html'}[Q] if '-' in Q or Q=='intro' else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
