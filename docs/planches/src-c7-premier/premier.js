@@ -56,7 +56,7 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,E1
   const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};
   const fl=m2(DB.pl,AS.pl,S),fp=m2(DB.pp,AS.pp,S),an=o.anneau||[150,-10],hs=b*.6;const PL_=o.pl||[...fl,0],PP_=o.pp||[...fp,0];fl[0]=PL_[0];fl[1]=PL_[1];fp[0]=PP_[0];fp[1]=PP_[1];
   c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S),1.500+(o.sol||0)/E1,lp(76,72,S)*(1-.004*(o.sol||0)),6,0,0,TAU);c.fill();
-  /* jambes : genoux au-dessus des bottes */const hl=[bx-8,by+6],hp=[bx+11,by+6],kl=[fl[0]+3-2*S,fl[1]-55],kp=[fp[0]+2-2*S,fp[1]-55];
+  /* jambes : genoux au-dessus des bottes */const hl=[bx-8,by+6],hp=[bx+11,by+6],/* le genou suit la botte quand elle pivote */gen=(f,dx,a)=>[f[0]+dx*Math.cos(a||0)+55*Math.sin(a||0),f[1]+dx*Math.sin(a||0)-55*Math.cos(a||0)],kl=gen(fl,3-2*S,PL_[2]),kp=gen(fp,2-2*S,PP_[2]);
   /* cape */const v0=V(-22,-66),v1=V(28,-68),q=(u,k)=>Math.sin(t*(1.100+W*.7)-u*2.600)*(2+7*W)*(k||1),so=lp(-1,-4,S),dr=lp(0,-44,S),w2=W*(1-.6*S);
   const bord=[v1,[v1[0]+26,v1[1]+20],[bx+58+dr+44*w2+q(.6),by+10-10*w2+q(1.200,.5)],[bx+104+dr*1.600+64*w2+q(1.400,1.500),so-26*w2+q(1.900,.7)-Math.max(0,q(1.400))*.5]];
   /* l'intérieur, bleu de l'ordre, derrière les jambes */plis(c,[[v0,[v0[0]-4,v0[1]+36],[bx-26,by+10],[bx-lp(22,2,S)+q(.2,.4),so-4]],[V(0,-60),[bx+4,by-20],[bx+6,by+30],[bx+16,so-2]],[V(20,-60),[bx+30,by-26],[bx+44+dr*.5,by+30],[bx+58+dr+q(.8,.6),so-3]]],6,{r:'nuit',seed:29,v:u=>.3-.08*u,pt:4,f:.5});
