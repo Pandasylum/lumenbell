@@ -157,3 +157,6 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - 23 déc. 2026 : la pulsation du bouton (leçon du premier bloquer) est retirée à chaque changement de phase (`goPhase`).
 
 - 23 déc. 2026 : leçon du bloquer alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+## 23 déc. 2026 · Défaites des phases I et II
+`PONT` et `FONDE` dessinent toute l'image dès que `G.boss.s==='fin'` ou `Q.mode==='lake'` ; tout est fonction du temps, sons et dégât dans `FP_SON` / `FF_SON`. En phase II, la scène part dès l'enchaînement esquivé (avant : après 3,9 s) ; en Épreuve elle s'arrête à 6,5 s (3,9 + 2,6, comme avant) et ses 3,9 premières secondes comptent au chrono, comme avant. `RACCORD` fond la dernière image du combat en 0,2 s. Mesure (serveur sans carte graphique, 915 × 412, médiane / max) : combat P1 22 / 35 ms, scène 31 / 72 ; combat P2 18 / 27, scène 22 / 47. Redmi : pas mesuré.

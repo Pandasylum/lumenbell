@@ -149,3 +149,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre VII, forme finale de l'Umbryn : l'éclipse devient son œil, dans une fente géante ; disposition de la salle validée, rendu à embellir · docs/decisions/2026-12-23-umbryn-apparence.md
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
 - 2026-12-23 · Leçons en combat : même recette aux quatre chapitres, jouées une seule fois (jusqu'à la réussite), pointillés, bouton qui bat, manette · docs/decisions/2026-12-23-lecons.md
+- 2026-12-23 · Chapitre I, défaites du Colosse en fin de phases I et II : vraies scènes animées · docs/decisions/2026-12-23-defaites-colosse.md

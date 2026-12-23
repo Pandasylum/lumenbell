@@ -23,7 +23,7 @@ function qNew(){LB.feats.phase(1,2,featRun());
     enraged:false,rn:0,rend:0,rage2:false,last:'',n:0,sparks:[],floats:[],rings:[],exps:[],fbs:[],
     streaks:Array.from({length:40},()=>({x:rand(0,W),y:rand(0,H),v:rand(500,1000),l:rand(16,56)})),
     debris:Array.from({length:7},()=>({x:rand(60,W-60),y:rand(0,H),v:rand(180,420),r:rand(8,24),a:rand(0,6),w:rand(-3,3)})),
-    shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,wo:0,bx:QB[0],by:QB[1],hx:QH[0],hy:QH[1],dropY:0,splash:0,sideT:-9,ended:false,wing:false,fn:0};
+    shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,wo:0,bx:QB[0],by:QB[1],hx:QH[0],hy:QH[1],sideT:-9,ended:false,wing:false,fn:0};
 }
 function setPhaseUI(n){
   try{$('retryBtn').disabled=false}catch(e){}
@@ -163,8 +163,8 @@ function qCounter(k){
   if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
 }
 function qFinal(){
-  const b=Q.boss,p=Q.pl;
-  Q.cn={k:'final',t:0};b.s='cn';b.t=0;p.s='counter';p.t=0;
+  /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
+  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
@@ -180,7 +180,6 @@ function qDamage(k){
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
   if(c.rg)ripSound(c);
-  if(c.k==='final'){qFinalStep(c);return}
   const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
@@ -188,32 +187,6 @@ function qCnStep(dt){
   }
   if(!c.hit&&c.t>=sp.hit){c.hit=true;qDamage(c.k)}
   if(c.t>=sp.end){if(c.rg)Q.rend=c.rg;Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
-}
-/* coup final : taille des trois éclats (ils restent sur le torse : on voit le Colosse se briser, rien n'est caché) */
-const FIN2={eclat:[.4,.09]};
-function qFinalStep(c){
-  const chest=[Q.bx-20,Q.by-4];
-  if(!c.a&&c.t>=.15){c.a=true;snd('orbe')}
-  if(c.t<1.1&&Math.random()<.7){
-    const a=rand(0,6.283),r=rand(70,130);
-    Q.sparks.push({x:Q.hx+Math.cos(a)*r,y:Q.hy+Math.sin(a)*r,vx:-Math.cos(a)*r*3.5,vy:-Math.sin(a)*r*3.5,g:0,life:.3,max:.3,col:Math.random()<.5?'#ffffff':'#fff0b0',sz:3});
-  }
-  if(!c.b&&c.t>=1.55){
-    c.b=true;blesse(Q,'b');blesse(Q,'t');Q.bhp=0;Q.recoil=1;Q.shake=reduce?0:16;Q.hitstop=.14;Q.flash=.8;sRock();sOrbHit();
-    qBurst(chest[0],chest[1],44,['#ffffff','#fff2b8','#bfeaff']);
-    qFlameBurst(chest[0],chest[1],1.5);
-    say(_(`The lantern's beam pierces the Colossus's chest.`,`Le rayon de la lanterne transperce le torse du Colosse.`));
-  }
-  [1.95,2.55,3.15].forEach((tt,i)=>{
-    if(!c['e'+i]&&c.t>=tt){
-      c['e'+i]=true;Q.exps.push({x:chest[0],y:chest[1],t:0,s:FIN2.eclat[0]+i*FIN2.eclat[1]});
-      Q.flash=.75;Q.shake=reduce?0:14+i*4;Q.hitstop=.06;
-      qBurst(chest[0],chest[1],30,['#ffffff','#fff2b8','#bfeaff']);
-      snd('impact-lourd-c1',.9,{rate:.9-i*.05,layer:true});snd('tintement-c1',.6,{rate:1.3+i*.2,layer:true});
-      qRing(chest[0],chest[1]);qFlameBurst(chest[0],chest[1],1.3+i*.35);
-    }
-  });
-  if(!c.d&&c.t>=3.9){c.d=true;Q.mode='lake';LB.scene.joue('p2out',finPlongeon,RUN.on);Q.lt=0;LB.feats.won(1,2,{hp:Q.php});say(_('The Colossus plunges toward the great furnace.','Le Colosse plonge vers le grand four.'))}
 }
 function qBoss(dt){
   const b=Q.boss;b.t+=dt;
@@ -228,10 +201,6 @@ function qBoss(dt){
   }
 }
 function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}
-/* lakeY : ancien niveau du lac qui montait pendant la chute ; garde l'horloge de la fin (le Colosse touche la lave au même instant qu'avant). lt : instant (Q.lt par défaut). */
-function lakeY(lt){return H+80-(H+80-340)*ei(clamp01(((lt==null?Q.lt:lt)-.4)/1.8))}
-/* descente du Colosse vers la lave pendant la fin (dessin seulement), figée au plongeon */
-function qDive(){return Q.mode==='lake'?Math.max(0,QLAKE-lakeY(Q.splash||Q.lt)):0}
 function qLayout(){
   const t=Q.t;
   let bx=QB[0],by=QB[1],hx=QH[0],hy=QH[1];
@@ -241,7 +210,6 @@ function qLayout(){
   }
   by+=Math.sin(Q.time*2)*7; /* le Colosse vole ; le Veilleur se tient sur son bloc */
   bx+=Q.recoil*20;
-  by+=Q.dropY;
   Q.bx=bx;Q.by=by;Q.hx=hx;Q.hy=hy;
 }
 function qEnd(){
@@ -279,30 +247,12 @@ function qStep(dt){
     if(Q.t>=Q2_IN.fin)finEntree2();
     hud();return;
   }
-  if(Q.mode!=='lake'){Q.speed=320}
+  Q.speed=320;
   if(Q.mode==='play')qBoss(dt);
   if(Q.mode==='lake'){
-    Q.lt+=dt;
-    Q.wo=1-.75*es(clamp01(Q.lt/1.0));
-    if(!Q.splash&&lakeY()<=Q.by+150){
-      Q.splash=Q.lt;
-      qBurst(QB[0]-40,QLAKE,70,['#fff2b8','#ffc15a','#ff7a2b','#ffffff']);
-      qRing(QB[0]-40,QLAKE);Q.flash=.6;Q.shake=reduce?0:18;
-      snd('plongeon');
-    }
-    if(Q.splash){
-      const d=Q.lt-Q.splash;Q.speed=Math.max(0,Q.speed-900*dt);
-      if(d<1.0)Q.dropY=d*240;
-      else{
-        /* ravivé par le métal en fusion, il jaillit du four, ailes déployées, et s'envole vers la cheminée */
-        const e=d-1.0;Q.dropY=240-e*e*620-e*180;Q.wo=Math.min(1.25,.25+e*3);
-        if(!Q.erupt){Q.erupt=true;Q.flash=.7;Q.shake=reduce?0:22;roar();boom(1.2,.2);qBurst(QB[0]-20,QLAKE,80,['#fff2b8','#ffc15a','#ff7a2b','#ffffff']);qRing(QB[0]-20,QLAKE);forgeSparks(Q,QB[0]-20,QLAKE,50);
-          say(_('The Colossus bursts from the furnace, wings spread!','Le Colosse jaillit du four, ailes déployées !'))}
-        if(Math.random()<.6)Q.sparks.push({x:Q.bx+rand(-60,60),y:Q.by+rand(20,120),vx:rand(-40,40),vy:rand(60,200),g:300,life:.6,max:.6,col:Math.random()<.5?'#ffc15a':'#ff7a2b',sz:rand(3,6)});
-      }
-    }
-    else Q.speed=320+600*clamp01(Q.lt/1.4);
-    if(!Q.ended&&(RUN.on?Q.lt>=LB.scene.chute():Q.splash&&Q.lt-Q.splash>2.8))finPlongeon();
+    const a=Q.lt;Q.lt+=dt;finPas(FF_SON,a,Q.lt);
+    if(RUN.on&&Q.lt<=FF.chrono){RUN.t+=dt;RUN.pt[1]+=dt}   /* Épreuve : ce temps comptait déjà, les records restent comparables */
+    if(!Q.ended&&Q.lt>=(RUN.on?FF.epreuve:FF.fin))finPlongeon();
   }
   hud();
 }
