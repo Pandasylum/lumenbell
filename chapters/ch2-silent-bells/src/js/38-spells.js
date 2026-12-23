@@ -128,7 +128,7 @@ const SP={
   finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
-  storm:{n:4,gap:.5,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:1.8,after:.7},
+  storm:{n:4,gap:.5,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:{easy:1.65,normal:1.8,hard:1.8},after:.7},
   echo:{break1:.2,tl:.42,ti:.95},
   /* wail (I): the tear wave crosses the Watcher (from the right); `lag` s after it, an Illusion appears on the left (`ill`) and
      throws a second wave the other way, then vanishes; the next attack starts `after` s before the second
@@ -723,7 +723,7 @@ function P3(stage,f,b,final,rage){
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
   // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse
   // refonte 1 Dec 2026: after the sweeps he rises to his full height and pours a giant beam on the Watcher (hold `hold` s after `rise` s of rising)
-  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant;for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+G_.hold,real:true,hold:true});t=ta+G_.hold+G_.after*f;sp='dazzle'};
+  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
   else if(LEARN_FIRST()){S.learn.first=true;sweep(-1)}   // learning the hold (BEACON_LEARN): the first spell of the fight is always the beam, no draw
