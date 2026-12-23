@@ -125,7 +125,7 @@ function mort(t){const vp=vpos();if(S.trace)for(const i of[1,2])drawTrace(i);
   eclats(t);larmes(t);souffle(t);coup(t)}
 const lanterneAir=t=>{if(t<VZ.lanterne+VZ.chute)lanterne(t)};
 /* après l'eau : ce qui est sous la surface */
-function veilleuse(t){const L=S.lagRef;if(!L||!L.keep)return;const k=reflet(t),h=L.h,n=104,HB=104,im=L.keep;ctx.save();
+function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,n=104,HB=104,im=L.keep;ctx.save();
   VO.gl(ctx,L.x0+L.w/2+8,GY+HB*.45,120,'3,22,34',.85*k);
   for(let i=0;i<n;i++){const u=i/n,d=(.7+2.2*u)*Math.sin(t*1.9+i*.17)+(1-k)*8*Math.sin(i*.33+t*3);ctx.globalAlpha=k*(1-.15*u);ctx.drawImage(im,0,im.height*(1-(i+1)/n*(HB/.52)/h),im.width,im.height/n*(HB/.52)/h,L.x0+d,GY+u*HB,L.w,HB/n+.3)}
   ctx.globalAlpha=1;VO.gl(ctx,L.lx,GY+86,46,'90,232,212',.75*k);ctx.restore()}
@@ -134,4 +134,4 @@ function sous(t){veilleuse(t);if(t>=VZ.lanterne+VZ.chute)lanterne(t);const k=sg(
 const gestes=[[0,.98,'Elle se dresse encore'],[.98,2.1,'La lumière entre dans le miroir',1],[2.1,3.0,'Il se fêle, elle recule'],[3.0,4.0,'Elle cache son visage'],[4.0,5.8,'Trois sanglots, les larmes'],[5.8,7.4,'L’eau montre la Veilleuse'],[7.4,8.8,'Elle tend la main'],[8.8,9.1,'Le miroir éclate'],[9.1,10.6,'La robe se vide'],[10.6,12.1,'L’eau la reprend, la trappe s’ouvre']];
 /* au dehors, le temps commence au coup final */
 const d=f=>t=>f(t-PRE);
-return{on:true,PRE,VZ,pose,face,glace,cam:d(cam),reflet:d(reflet),mort:d(mort),sous:d(sous),gestes,len:VZ.fin+PRE,noir:t=>sg(t-PRE,...VZ.noir)}})();
+return{on:true,veilleuse,piste,ez,sg,gerbe,ride,PRE,VZ,pose,face,glace,cam:d(cam),reflet:d(reflet),mort:d(mort),sous:d(sous),gestes,len:VZ.fin+PRE,noir:t=>sg(t-PRE,...VZ.noir)}})();

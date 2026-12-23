@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -7,7 +7,7 @@ def rep(x,y,n=1):
   global s
   assert s.count(x)==n,(x[:80],s.count(x));s=s.replace(x,y)
 def lis(n):return(H/n).read_text(encoding='utf-8')
-if Q=='voix':
+if Q in('voix','voix-entree'):
   TITRE='La mort de la Voix Creuse';AV="[[0,1.4,'Charge du Veilleur',1],[1.45,3.1,'Rayon',1],[3.1,3.5,'Explosion'],[3.5,4.8,'S’aplatit'],[4.8,6.5,'Coule, la trappe s’ouvre']]";PLA="{o:MV,phase:2,av:7.4,gestes:%s}"%AV
   rep("function cineBoss(){",lis('voix.js')+"function cineBoss(){")
   rep("  if(ph===2&&k==='out'){\n","  if(ph===2&&k==='out'&&MV.on){MV.mort(t);return}\n  if(ph===2&&k==='out'){\n")
@@ -54,6 +54,19 @@ if Q=='voix':
   rep("q.fillStyle='rgba(150,240,215,.65)'","q.fillStyle=S.cine.k==='out'?'rgba(120,235,215,.30)':'rgba(150,240,215,.65)'")
   # les éclats en orbite tombent un à un quand elle renonce
   rep("sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;\n    ctx.save();ctx.translate(X,Y);","sz=(9+k%3*3)*.8/22*(1+.22*z),b=q*1.5+rt*.5+k;const cu=P.cal?gt-S.cine.t0-MV.PRE-1.1-k*.62:0,cy=cu>0?430*cu*cu:0;if(Y+cy>GY+8)continue;\n    ctx.save();ctx.translate(X,Y+cy);")
+if Q=='voix-entree':
+  TITRE='L’entrée de la Voix Creuse';AV="[[0,.9,'Noir'],[.9,2.2,'Les éclats s’assemblent'],[2.2,3,'Elle grandit dans la glace'],[3,3.6,'Elle sort'],[3.6,4.8,'Son nom']]";PLA="{o:ME,phase:2,k:'in',av:4.8,gestes:%s}"%AV
+  rep("function cineBoss(){",lis('voix-entree.js')+"function cineBoss(){")
+  rep("  if(ph===2&&k==='in'){\n","  if(ph===2&&k==='in'&&ME.on){ME.entree(t);return}\n  if(ph===2&&k==='in'){\n")
+  rep("if(S.cine&&ph===2&&S.cine.k==='out'&&MV.on){Object.assign(VUE,MV.cam(gt-S.cine.t0))","if(S.cine&&ph===2&&MV.on){Object.assign(VUE,(S.cine.k==='in'?ME:MV).cam(gt-S.cine.t0))")
+  rep("function lagK(t){","function lagK(t){if(S.cine.k==='in'&&ME.on)return ME.reflet(t);")
+  rep("if(c.k==='in'){const L=CINE_V.lit;","if(c.k==='in'&&ME.on)return ME.eclaire(si,t);if(c.k==='in'){const L=CINE_V.lit;")
+  rep("function shardLit(s,st){const c=ctx,on=st.on,off=st.off;","function shardLit(s,st){const c=ctx,on=st.on,off=st.off;if(st.u!=null)ME.passante(s,st);")
+  rep("if(S.cine&&S.cine.k==='in')CV.ripple(CV.tm(gt-S.cine.t0),voicePos(0))","if(S.cine&&S.cine.k==='in'){if(ME.on)ME.onde(gt-S.cine.t0);else CV.ripple(CV.tm(gt-S.cine.t0),voicePos(0))}")
+  rep("if(ph===2&&k==='in')title(CV.tm(t),3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);","if(ph===2&&k==='in'){title(ME.on?t:CV.tm(t),ME.on?ME.EZ.titre:3.1,PH[2].eye(),PH[2].boss(),CH_COL[2]);if(ME.on)fadeAll(ME.noir(t))}")
+  rep("if(S.cine.k!=='out')s.drawImage(keep,0,0);","if(S.cine.k!=='out'&&!ME.on)s.drawImage(keep,0,0);")
+  rep("q.fillStyle=S.cine.k==='out'?","q.fillStyle=S.cine.k==='out'||ME.on?")
+  rep("  if(S.heroPose){pose='raise';","  if(S.heroVit){pose='walk';o={vit:S.heroVit}}\n  if(S.heroPose){pose='raise';")
 if Q=='ancien':
   TITRE='La mort de l’Ancien de Rouille';AV="[[0,.38,'Vaincu'],[.38,1.12,'L’ancre l’entraîne'],[1.12,1.95,'Une jambe lâche'],[1.95,2.42,'Le harpon glisse'],[2.42,4.15,'Il s’écroule'],[4.15,6.25,'Dernier glas']]";PLA="{o:MA,phase:1,av:7.4,gestes:%s}"%AV
   rep("function cineBoss(){",lis('ancien.js')+"function cineBoss(){")
@@ -71,4 +84,4 @@ if Q=='ancien':
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/('c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/('c2-entree-voix.html' if Q=='voix-entree' else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))

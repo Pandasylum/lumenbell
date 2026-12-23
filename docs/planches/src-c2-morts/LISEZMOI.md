@@ -11,3 +11,5 @@ LORE : la lueur du cœur de l'Ancien est une copie, fixe ; seule sa lampe s'éte
 Au codage : `VUE` (caméra) corrige les reflets qui relisent l'image ; pièces de l'Ancien cuites plus fin pour le plan rapproché, à mesurer sur téléphone ; la lame de lune redessine le corps une seconde fois pendant 1,5 s.
 
 Cœur de l'Ancien : l'ouverture glisse sur la cloche quand le torse tourne (`ps`) alors que roues, barreaux et lueur ne suivaient pas. Ici tout est solidaire de l'ouverture, une traverse rivée porte les axes. À reprendre dans `35-ancien-corps.js` au codage, donc aussi en combat et dans l'épave de la phase III.
+
+Entrée de la Voix : `python3 build.py voix-entree` (voix-entree.js, instants dans la table EZ ; reprend les prises de voix.js) donne `docs/planches/c2-entree-voix.html`.

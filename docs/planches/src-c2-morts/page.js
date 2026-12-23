@@ -20,7 +20,7 @@ const q=s=>el.querySelector(s);
 /* gestes : [début, fin, nom, or (frappe du Veilleur)] */
 /*PLA*/const O=PLA.o,AV=PLA.gestes;
 let t=0,vit=1,stop=false,last=0,G=[],amb=20,sec=0;const LEN=()=>O.on?O.len:PLA.av;
-const neuf=()=>{S=fresh('normal');S.phase=PLA.phase;S.form=1;resetPhaseState();S.mode='cine';S.cine={k:'out',t0:0};S.cineDone={};S.flashT=-9;S.parts=[];S.dodgeT=S.hurtT=-9;for(let i=0;i<80;i++)S.cineDone['fx'+i]=1};
+const neuf=()=>{S=fresh('normal');S.phase=PLA.phase;S.form=1;resetPhaseState();S.mode='cine';S.cine={k:PLA.k||'out',t0:0};S.cineDone={};S.flashT=-9;S.parts=[];S.dodgeT=S.hurtT=-9;for(let i=0;i<80;i++)S.cineDone['fx'+i]=1};
 const dessine=()=>{gt=t;rt=amb;S.cine.t0=0;S.shake=sec*.86;S.parts=[];ctx=ctxMain;SC=SCm;draw();sec=S.shake;q('#ptl i').style.width=t/LEN()*100+'%';q('#ptps').textContent=t.toFixed(1).replace('.',',')+' s / '+LEN().toFixed(1).replace('.',',')+' s';G.forEach(g=>g[4].classList.toggle('on',t>=g[0]&&t<g[1]))};
 const bandeau=()=>{G=(O.on?O.gestes||[]:AV).map(g=>[g[0],g[1],g[2],g[3]]);q('#pge').innerHTML='';const d=q('#ptl div');d.querySelectorAll('s').forEach(e=>e.remove());G.forEach(g=>{const s=document.createElement('span');s.textContent=g[2];if(g[3])s.className='o';s.onclick=()=>{t=g[0];dessine()};q('#pge').appendChild(s);g[4]=s;const m=document.createElement('s');if(g[3])m.className='o';m.style.left=g[0]/LEN()*100+'%';m.style.width=(g[1]-g[0])/LEN()*100-.15+'%';d.appendChild(m)});taille()};
 const taille=()=>{document.documentElement.style.setProperty('--pb',el.offsetHeight+'px');requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));try{fitMain()}catch(e){}dessine()})};
