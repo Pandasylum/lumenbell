@@ -163,3 +163,8 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 
 ## 23 déc. 2026 · Mort du Colosse (phase III)
 `FINV` dessine de la foudre au glas, `FINCINE` les deux derniers plans. Instants : `FIN` seul ; la musique du final lit `debut`, `coup`, `chute`, `large`. L'aile cède `CEDE` s après le coup. La pierre : calque à la taille du Colosse, filtre gris à 75 %, puis figé. Mesure (serveur sans carte graphique, 915 × 412, médiane / 95 %) : contre 24 à 34 / 39 ms, mort 35 / 42, pierre 36 / 53, glas 21 / 23. Redmi : pas mesuré.
+
+## 23 décembre 2026 : intro et outro réanimées
+- `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
+- Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
+- Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.
