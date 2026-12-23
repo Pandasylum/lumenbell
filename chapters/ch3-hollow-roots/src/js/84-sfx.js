@@ -101,7 +101,7 @@ function sfxStep(){idleSfx();
     /* Semis : le sol gronde quand la poche de sève s'ouvre. Rage 1 : l'égaré frappe le sol, la ronce en colimaçon sort (une fois) ; chaque épine ou la rose part de sa tête (LAUNCH) */
     if(th.k==='bram'&&th.seed&&!th.res&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}
     if(th.k==='bram'&&!th.seed&&!th.i&&!th.ss1&&gt>=th.st+P1.rage1.coil.t0){th.ss1=1;if(gt<th.ti)sfx('slap')}
-    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+    if(th.res&&!th.sr&&!(S.choc&&S.choc.th===th)){th.sr=1;resultSfx(th,z)}}
   if(S.perfects>z.perf)z.perf=S.perfects;
   /* Semis (Difficile) : une épine bloquée parfaitement brûle sa graine */
   if(S.burn!==z.burn){z.burn=S.burn;if(S.burn)sfx('burn')}
@@ -128,7 +128,7 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   if(r==='err'){sfx('block');sfx('roseBurst');return}
   if(r!=='ok')return;
   if(th.g==='rose')return;   /* la rose passe sans toucher le Veilleur */
-  if(th.g==='rel'){if(k==='ball')sfx('barkBreak');if(th.vtx)sfx(BURST3[th.sp]||'barkBreak');   /* vortex : la boule éclate, le bruit du matériau du sort */
+  if(th.g==='rel'){if(th.vtx)sfx(BURST3[th.sp]||'barkBreak');   /* vortex : la boule éclate, le bruit du matériau du sort */
     sfx('release');sfx('sleep');return}
   sfx('block');   /* le tintement du parfait est commun (LB.parfait) */
   if(k==='ecorce')sfx('barkBreak');
@@ -172,7 +172,7 @@ function sfxStep2(){
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
     if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* ultime : le sol gronde sous la racine (annonce commune, 27-rages.js) */
-    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}
+    if(th.res&&!th.sr&&!(S.choc&&S.choc.th===th)){th.sr=1;resultSfx(th,z)}
     /* la voix du chef : un effort au geste de chaque sort, la masse pousse avec lui */
     if(th.st!=null){const key=th.st+th.sp,cs=CAST2[th.sp],ch=CASTH2[th.sp];
       if(cs&&!z.gs[key]&&gt>=th.st){z.gs[key]=1;cs.forEach(([a,k])=>z.q.push([th.st+a,k]))}
@@ -249,7 +249,7 @@ function sfxStep3(){
       else if(!th.s2&&gt>=th.ti-.2){th.s2=1;sfx(BURST3[th.sp]||'holdNow');sfx('holdNow',.5)}   /* l'éclatement de la boule : le bruit du matériau du sort, plus la cloche aiguë du relâcher */}}
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(th.g==='tap'&&!th.ss2&&gt>=th.ti-RGT.tell.lead&&groundTap3(th)){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* rages de la souche : le sol gronde sous la racine (annonce commune, 27-rages.js) */
-    if(th.res&&!th.sr){th.sr=1;resultSfx(th,z)}}
+    if(th.res&&!th.sr&&!(S.choc&&S.choc.th===th)){th.sr=1;resultSfx(th,z)}}
   /* rages de la souche : la nuit tombe sur le décor (voile) */
   {const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3S[S.ser.th[0].sp]?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st+RGT.v3[r.fin?'fin':r.rage===1?'r1':'r2'][0]}
    if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}

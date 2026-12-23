@@ -20,8 +20,8 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 
 ## Deux façons de montrer un tenir
 Kevin, 23 déc. 2026, 22 h 33. Chaque sort tenu en suit une, et une seule ; deux sorts qui se ressemblent prennent chacun la leur (encre du requin : elle passe dessus ; étoile volée : elle tourne).
-- **Il tourne autour de lui** : vraiment, en deux passes, derrière lui plus petit et plus sombre, devant lui plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` et `39-vortex.js` (C4), `48-p3-fx.js` (C3).
-- **Il passe par-dessus le dôme** : il monte sur la courbe dès qu'il en touche le **bord**, jamais à partir de la moitié, coule de l'autre côté et continue sa route. Déjà fait : `49-sur-dome.js` (rayons et vagues du C2), `LB.flot` (`shared/js/39-flot.js`, un souffle qui sort du boss : l'encre du C4).
+- **Il tourne autour de lui** : vraiment, en deux passes, derrière lui plus petit et plus sombre, devant lui plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` et `39-vortex.js` (C4), `CER.anneau` dans `48-p3-fx.js` (C3).
+- **Il passe par-dessus le dôme** : il monte sur la courbe dès qu'il en touche le **bord**, jamais à partir de la moitié, coule de l'autre côté et continue sa route. Déjà fait : `49-sur-dome.js` (rayons et vagues du C2), `LB.flot` (`shared/js/39-flot.js`, un souffle qui sort du boss : l'encre du C4, le brame et la charge du cerf au C3).
 
 Une goutte ou une étoile qui s'arrête devant lui ne dit rien : il faut que ça l'entoure et que le dôme se lève.
 
@@ -58,7 +58,8 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 |---|---|---|
 | C4 phase I | saut chargé sans vortex : rien n'est renvoyé | `2026-12-22-saut-charge.md` |
 | C4, grande taille et grand feuillet | 0,6 s d'appui dans les trois difficultés | `2026-12-23-c4-orbites.md` |
-| C4 phase III, encre du requin | sans dôme, touché 0,1 s après le contact, pas à la fin du sort | `2026-12-23-c4-tenirs.md` |
+| Encre du requin (C4), brame du cerf (C3) | sans dôme, touché 0,1 s après le contact, pas à la fin du sort | `2026-12-23-c4-tenirs.md`, `2026-12-23-c3-tenirs.md` |
+| C3, charge du cerf | garde prise trop tard : le dôme cède au choc des bois, pas à l'appui | `2026-12-23-c3-tenirs.md` |
 | C4 phase III | appuyer sur un souvenir rend 1 PV au boss | `2026-12-21-c4-p3-sorts.md` |
 | C2 | des tenirs, aucun vortex | `2026-12-21-refonte-da.md` |
 | C2, Voix et Ancien | le bouton lève un dôme si une vague est le prochain coup, sinon il esquive ou bloque | `2026-12-23-c2-tenirs.md` |

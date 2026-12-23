@@ -488,3 +488,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : on apprend à tenir dès la Voix, sur la vague de larmes qui ouvre le combat ; les vagues de l'Ancien se tiennent aussi.
 - C4 : l'étoile volée, l'ombre de la Sentinelle et l'encre du requin entourent le Veilleur. Tiens : le dôme les absorbe, une boule grossit ; relâche quand elle tremble, elle repart dans la tête du boss.
 - C4 : le dôme se brise à chaque raté, et le sort se referme sur toi. Le long flot de pages des Frères tourne maintenant autour de toi.
+- C3 : le brame du Cerf est un vrai souffle qui passe sur ton dôme, et sa charge arrive dans une tempête de fleurs. Ses bois s'arrêtent au bord du dôme, plus dans ton visage.
+- C3 : la boule du chef tourne autour de toi au bout de sa chaîne ; tiens, elle remplit le vortex, relâche et elle repart dans sa tête. Un raté brise toujours le dôme.

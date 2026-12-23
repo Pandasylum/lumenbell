@@ -20,7 +20,7 @@ function fresh(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]);
   if(ph===3)D3.build();   /* sprites du boss pré-rendus une fois, à l'entrée de la phase III */
   return Object.assign({ph:ph||1,dk,key,d,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:ph===3?d.bd.hp3:d.bd.hp,bossMax:ph===3?d.bd.hp3:d.bd.hp,part:1,wd:{},sps:[],pl:LB.hero.create(),held:false,tired:false,pressT:-9,
     hurtT:-9,shake:0,flashHit:0,rgE:0,perfects:0,th:[],ser:null,cnt:null,roar:null,nextAt:0,fall:[-9,-9,-9,-9,-9,-9,-9,-9,-9],ga:1,arr:[1e9,1e9,1e9,-99,-99,-99,1e9,1e9,1e9],runT:0,hits:0,cfx:null,sid:0,rc:0,di:{},g0:0,
-    cortN:0,brk:{},learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
+    cortN:0,brk:{},crush:null,choc:null,amb:false,learnTh:null,burn:null,last:null,cleared:false,deadShown:false,deadT:0,koT:0},LB.rageState.fresh())}
 function hud(){
   LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(LB.rageHp(S.d.bd,S.ph===3?3:1),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:PHN().boss(),head:PHN().eye(),player:LB.tx(CHAPTER.player)});
@@ -88,7 +88,7 @@ function down(){
   LB.audio.ensure();$('ward').classList.add('down');
   if(S.tired)return;
   /* comme au C1 et au C2 : un appui n'agit qu'en « prêt » ; pendant l'action ou la récupération il ne fait que passer la lanterne au rouge (LB.hero.press), sans garde, sans tenue, sans bruit */
-  if(!LB.hero.press(S.pl,'block',gt))return;
+  if(tardC3()||!LB.hero.press(S.pl,'block',gt))return;
   S.held=true;S.pressT=gt;S.pl.used=false}
 function up(){
   $('ward').classList.remove('down');if(!S.pl)return;   /* avant le premier combat : rien à relâcher */
