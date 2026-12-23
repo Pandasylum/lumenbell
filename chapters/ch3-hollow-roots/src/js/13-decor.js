@@ -327,7 +327,7 @@ function repere(c,o){const cv=c.canvas,ar=cv===LB.$('c')&&!o.cine,m=c.getTransfo
   else u=Math.min(LB.DPR_MAX||2,(o.K||cv.width/W))*(o.cine?DV_T.kCine:1);
   return{u,off,net,ar}}
 function sprites(ph){if(spr.ph===ph)return;LB.prep.point();spr.ph=ph;
-  const nu=(T,s)=>LB.cacheLayer(340,110,q=>{LB.da.cumulus(q,170,76,290,64,s,T[0],T[1],T[2],[330,-60]);q.globalCompositeOperation='destination-out';q.fillStyle=lin(q,0,58,0,86,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,58,340,60)},{k:1.4});
+  const nu=(T,s)=>LB.cacheLayer(340,110,q=>{LB.da.cumulus(q,170,76,290,64,s,T[0],T[1],T[2],[330,-60]);q.globalCompositeOperation='destination-out';q.fillStyle=lin(q,0,44,0,75,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,44,340,70)},{k:1.4});
   spr.nu0=nu(C.cl,3);spr.nu1=nu(C.cl2,8);
   spr.br=LB.cacheLayer(256,64,q=>{const r=rn(9);for(let i=0;i<9;i++){const x=50+r()*156,y=36+(r()-.5)*14,w=46+r()*34;q.save();q.translate(x,y);q.scale(1,.24);const g=q.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,BR(.5));g.addColorStop(.5,BR(.26));g.addColorStop(1,BR(0));q.fillStyle=g;q.fillRect(-w,-w,2*w,2*w);q.restore()}},{k:1});
   /* rameau pendu : tige, feuilles en deux tons */
