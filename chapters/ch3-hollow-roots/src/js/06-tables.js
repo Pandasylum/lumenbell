@@ -79,7 +79,7 @@ const SP={p1:{
   /* rendu (planche c3-p1-sorts) : villageois qui entrent à walkFrom (x) ; keep = un effet résolu reste à l'écran ; len = durée visuelle de chaque contre */
   fx:{walkFrom:690,keep:2.2,len:{bell:2,shards:2,ray:2,wave:2,petals:2,r1:3.4,r2:3.4,fin:1.3}},
   /* cinématique d'entrée (s) : arr(j) = from + j*step, ils marchent walk s en villageois, puis roots et grow ; meneur qui fredonne (hum), recul (cam) */
-  intro:{dur:11.6,from:2.8,step:.6,walk:1.8,wait:.2,roots:.4,grow:2.2,hum:[8.7,9.0,9.9],cam:[[0,1.6,50,382],[1.9,1.55,170,382],[3.9,1.3,700,340],[8.6,1.3,700,340],[10.2,1,480,270]],bars:[10,.7]},
+  intro:{dur:12.2,step:8.98,cri:[9.25,9.6,10.9],bandes:[10.6,.8]},   /* entrée : pas du meneur, grondement (inspire, crie, retombe) ; les gestes de chacun : ENT1, 29-egares-bande.js */
   /* cinématique de fin (s depuis le coup final) : il canalise un bouclier immense (channel → boom, rayon r0 → r1), qui explose ; l'onde
      (speed px/s) fait tomber chacun à sa façon (gestes : 29-fin-egares.js) ; marche = le Veilleur avance de pas px vers eux ; glas de la cloche de la tour, sigh s après le dernier soupir ;
      cam = [instant, zoom, x, y]. Planche docs/planches/c3-defaites.html */
@@ -131,7 +131,7 @@ const SP={p1:{
   /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
-  intro:{arrive:5.8,fusion:7.5,dur:13.9},
+  intro:{dur:13.6,arrive:4.95,cri:4.62,plante:5.95,coups:[7.3,8,8.7],pese:10.3,rug:11.4,bandes:[11.6,.8]},
   ko:{end:12.8},               /* chute : cinématique de fin (fin, plus bas), puis la carte */
   /* fin de la phase (s depuis le contre, la foudre tombe à big.hit ; planche docs/planches/c3-defaites.html) : les trois ronces cèdent, il rugit, plante son bâton pour retenir la souche, elle éclate (lache),
      il touche le sol (sol), fait deux pas (pas1, pas2), lève le bâton (arme), la sève le quitte (perd), il tombe à genoux, le bâton bascule, la tête tombe, les racines passent sous le Veilleur (sous). cam = [instant, zoom, x, y] */
@@ -167,11 +167,11 @@ const SP={p1:{
     vesse:{grow:[.35,.85],fly:[.85,1.4],hit:1.4,echo:[1.85,2.3],d:3.6},
     bougies:{grow:[.3,.6],fly:.62,dur:.55,gap:.14,n:{easy:1,normal:2,hard:2},d:3.6}},   /* comètes à la file : trois par bougie, le coup porté = la dernière */
   /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
-  reveil:{eyes:1,grab:2,up:4.4,back:6,inv:6.4,r:[7.2,7.65,8.1],slam:8.5,rise0:8.6,rise1:12,pull:9.3,exit0:9.9,exit1:12.9,eyesS:12.1,arms:12.6,roar:13.8,d:15.4},
+  reveil:{yeux:.8,main:1.85,tire:2.15,bute:2.95,genou:3.4,debout:4.4,r:[6.7,7.15,7.6],plante:8.15,perce:8.62,mains:[[9.3,9.84],[9.72,10.24]],efforts:[[10.5,10.82],[11.02,11.38],[11.62,12.02]],eveil:12.25,cri:12.75,abat:13.9,d:15.3},
   /* de la souche au cerf, une seule créature, à vue (45-p3-corps.js, naissance) : u = secondes depuis la foudre du dernier contre (riposte.hit). Elle s'éteint (mort), trois battements la gonflent (bat),
      elle se fend (fente = ults.split), l'œil se rallume, le crâne tourne (tour), la ramure repousse (ram), l'encolure monte (monte), les sabots passent la lèvre (fn, ff), il bondit (saut), s'ébroue (ebr), brame */
   naiss:{mort:[.35,1.25],bat:[1.55,2.05,2.5],fente:[2.5,3.5],oeil:2.75,tour:[2.95,3.95],ram:[3.3,4.9],monte:[3.15,4.45],fn:[3.95,4.5],ff:[4.3,4.85],saut:[4.95,5.75],ebr:[5.95,6.65],brame:[6.75,8.05],fin:8.5},
-  intro:{dur:15.4},ko:{end:9.4},                           /* la transition vers le cerf, comptée depuis le départ du contre : riposte.hit + naiss.fin */
+  intro:{dur:15.3},ko:{end:9.4},                           /* la transition vers le cerf, comptée depuis le départ du contre : riposte.hit + naiss.fin */
 },p3b:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim [cercle fermé, relâcher, début de la tenue : dès que les premières lucioles l'entourent]. bois : instants des claquements de la liane (tap). chg : C = charge [départ, choc] (tenue jusqu'au choc, sans relâcher), f = coup de bois abattu (tap).
      brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */

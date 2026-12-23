@@ -1,6 +1,6 @@
 /* ---------- VI : le villageois (même planche, même outil que les égarés : c'est de lui qu'ils naissent). Pieds en 0, environ 100 de haut, tourné vers la gauche.
    Sert au combat, dans les trois phases ; le cortège du décor et les cinématiques ont PERSO (14-villageois.js). ---------- */
-const VI=(()=>{const {vol,trait,plein,DRAP,BOIS,membre,ligne,plie,main,prof,jupe,mix,sm,cl,pose,cr,rubanP}=EG,TA=6.2832;
+let VI_RAC=null;const VI=(()=>{const {vol,trait,plein,DRAP,BOIS,membre,ligne,plie,main,prof,jupe,mix,sm,cl,pose,cr,rubanP}=EG,TA=6.2832;
 const CH=[['#4a3322','#8a5c3e','#cf9a72','#f0c79a'],['#4a3626','#8c654a','#d3a582','#f3cfa8'],['#43301f','#7f5a3c','#c08e66','#e6ba8c']],CUIR=['#130c07','#241810','#3f2b1b','#62462c'];
 const HAB=[{drap:'brun',cape:'olive',coif:0,l:1,barbe:1},{drap:'ardoise',cape:'lin',coif:1,l:1.06},{drap:'rouille',cape:'brun',coif:2,l:.98}];
 /* capuche : commune au villageois et à l'égaré qui naît de lui (elle glisse de sa tête) ; repère : la nuque */
@@ -42,6 +42,7 @@ function mainH(c,h,an,z,P,ou,f){c.save();c.translate(h[0],h[1]);c.rotate(an);c.f
 const FACE='M4 4 C8 -2 8 -16 5 -24 C-1 -31 -13 -31 -17 -24 C-18 -21 -17 -18 -18 -16 C-20 -13 -22 -11 -21 -9 C-20 -8 -19 -8 -18 -7 C-18 -3 -17 2 -12 4 C-7 6 0 8 4 4Z',BUSTE='M-9 -40 C-16 -36 -18 -26 -16 -16 C-15 -9 -15 -4 -15 4 C-6 7 8 7 16 4 C16 -8 19 -18 18 -28 C17 -38 6 -44 -9 -40Z';
 const chaud=(d,x,y,r,k)=>c=>{c.save();c.clip(new Path2D(d));const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'rgba(255,214,132,'+.95*k+')');g.addColorStop(.42,'rgba(255,178,84,'+.6*k+')');g.addColorStop(.78,'rgba(226,120,44,'+.2*k+')');g.addColorStop(1,'rgba(200,90,30,0)');c.fillStyle=g;c.fillRect(-60,-60,120,120);c.restore()};
 /* o : comme villageois() (ph, lit, lie, fall, roots, out, grab, noCandle, still, a) + drap, fl (flamme 0 à 1), pen, id */
+function racV(c,rt,t){for(let i=0;i<4;i++){const g=cl(rt*1.5-i*.16);if(g<=0)continue;c.save();c.rotate(-.05+i*.36-.5+Math.sin(t*26+i*2)*.02*rt);c.scale(g,g*(.9+.1*rt));pose('vr'+i,[-24,-96,70,110],c=>{const p=new Path2D(),L=cr([[0,4],[6,-24],[2+i*3,-52],[12+i*2,-78-(i%2)*8]],7);rubanP(p,L,12,1.2,.06);rubanP(p,cr([L[11],[L[11][0]+12,L[11][1]-10],[L[11][0]+17,L[11][1]-26]],5),6.5,1);rubanP(p,cr([L[14],[L[14][0]-9,L[14][1]-9],[L[14][0]-10,L[14][1]-20]],5),5,1);vol(c,p,BOIS,{s:3.4,l:1.8,r:1.5,ra:.8});c.strokeStyle='#b9cf5a';c.globalAlpha=.8;c.lineWidth=1.1;c.beginPath();L.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()});c.restore()}}VI_RAC=racV;
 function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=DRAP[o.drap||H.drap],SK=CH[k%3],rt=o.roots||0,gb=o.grab||0,lit=o.lit||0,lie=o.lie||0,fall=o.fall||0,still=o.still?1:0,m=c.getTransform(),X0=X;X=c;
   EG.ctx(c,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(m.a,m.b)*1.3*2)/2));const HZ0=HZ;HZ=Math.round(HZ*16)/16;   /* brume par paliers : ses pièces se cuisent par brume, une valeur qui glisse (sortie de la masse, phase II) en cuirait à chaque image */
   c.save();if(o.a!=null)c.globalAlpha*=o.a;c.translate(px,py);c.scale(s,s);
@@ -50,18 +51,18 @@ function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=
   /* couché : il plie les genoux, s'assoit puis s'étend ; tombé : il bascule en avant sur ses mains */
   if(l>0){c.translate(8*l,-11*l);c.rotate(1.5*l*l*(3-2*l))}if(fa>0){c.translate(-6*fa,-9*fa);c.rotate(-1.42*fa*fa)}
   const u=(o.ph==null?t*5:o.ph)/TA,W=(1-still)*(1-l),A=pied(u,13),B=pied(u+.5,13),pli=Math.sin(Math.PI*l)*13+Math.sin(Math.PI*fa)*8+(o.crouch||0)*9,
-    sa=o.saut||0,f1=[-3+A[0]*W+17*sa,-A[1]*W-5*sa],f2=[5+B[0]*W+27*sa,-2-B[1]*W-13*sa],br=Math.sin(t*(l>.8?1.7:2.4)+k*1.3),hy=-42+pli-1.4*W*Math.abs(Math.cos(u*TA)),hx=1+Math.sin(u*TA)*.8*W,lean=(.07+.05*W+gb*.3-rt*.02+.2*sa)*(1-l)+fa*.25;
+    sa=o.saut||0,f1=[-3+A[0]*W+17*sa,-A[1]*W-5*sa],f2=[5+B[0]*W+27*sa,-2-B[1]*W-13*sa],br=Math.sin(t*(l>.8?1.7:2.4)+k*1.3),hy=-42+pli-1.4*W*Math.abs(Math.cos(u*TA)),hx=1+Math.sin(u*TA)*.8*W,lean=(.07+.05*W+gb*.3-rt*.02+.2*sa)*(1-l)+fa*.25+(o.lp||0);
   /* ressort du manteau */
   const id=o.id==null?'v'+k:o.id;let R=RV.get(id);if(!R||t<R.t||t-R.t>.4){R={t,x:px,a:0,v:0};if(!LB.prep.actif()){if(RV.size>60)RV.clear();RV.set(id,R)}}{const dt=t-R.t;if(dt>0){const vx=(px-R.x)/dt;R.x=px;R.t=t;const n=Math.ceil(dt/.017),h=dt/n;for(let i=0;i<n;i++){R.v+=(-R.a*70-R.v*8-cl(vx,-260,260)*2.4)*h;R.a+=R.v*h}R.a=cl(R.a,-12,12)}}
   const vent=R.a*(1-l)+Math.sin(u*TA*2)*1.4*W+13*sa;
   /* jambes et bottes */
   for(const [f,j,F]of[[f2,[hx+5,hy],B],[f1,[hx-4,hy],A]]){const a=[f[0],f[1]-10],g=plie(j,a,18,18,1);membre(c,ligne(j,g,a,.3),jambe,CUIR,{f:f===f2,r:.8});c.save();c.translate(f[0],f[1]);c.rotate(F[2]*W+.75*sa);pose(f===f2?'vb2':'vb',[-22,-20,36,26],botte);c.restore()}
   /* racines de l'égaré caché : elles percent le manteau */
-  if(rt>0){c.save();c.translate(hx+7,hy-22);for(let i=0;i<4;i++){const g=cl(rt*1.5-i*.16);if(g<=0)continue;c.save();c.rotate(-.05+i*.36-.5+Math.sin(t*26+i*2)*.02*rt);c.scale(g,g*(.9+.1*rt));pose('vr'+i,[-24,-96,70,110],c=>{const p=new Path2D(),L=cr([[0,4],[6,-24],[2+i*3,-52],[12+i*2,-78-(i%2)*8]],7);rubanP(p,L,12,1.2,.06);rubanP(p,cr([L[11],[L[11][0]+12,L[11][1]-10],[L[11][0]+17,L[11][1]-26]],5),6.5,1);rubanP(p,cr([L[14],[L[14][0]-9,L[14][1]-9],[L[14][0]-10,L[14][1]-20]],5),5,1);vol(c,p,BOIS,{s:3.4,l:1.8,r:1.5,ra:.8});c.strokeStyle='#b9cf5a';c.globalAlpha=.8;c.lineWidth=1.1;c.beginPath();L.forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()});c.restore()}c.restore()}
-  const an=-lean,Lc=p=>{const C=Math.cos(an),Q=Math.sin(an);return[hx+p[0]*C-p[1]*Q,hy+p[0]*Q+p[1]*C]};
+  const an=-lean,Lc=p=>{const C=Math.cos(an),Q=Math.sin(an);return[hx+p[0]*C-p[1]*Q,hy+p[0]*Q+p[1]*C]};if(rt>0){c.save();if(o.lp!=null){const q=Lc([8,-22]);c.translate(q[0],q[1]);c.rotate(an)}else c.translate(hx+7,hy-22);racV(c,rt,t);c.restore()}
+  
   /* bras du fond */
-  const cr2=l*(1-gb),hb=Lc([mix(mix(-23,-42,gb),-8,cr2),mix(mix(-9,-30,gb),-17,cr2)+br*.5]),sf=Lc([7,-32]),sn=Lc([-3,-32]);
-  {const h=Lc([mix(mix(-19,-39,gb),-6,cr2),mix(mix(-6,-38,gb),-14,cr2)+br*.5]),e=plie(sf,h,17,17,-1);membre(c,ligne(sf,e,h,.34),manche,P,{f:1,r:.8});if(rt>.3)main(c,h,Math.PI+.2-gb*.2,16,EG.PEAU[1],.2+.6*gb,.65*(1-gb),1,t+k);else mainH(c,h,Math.PI+.2,8,SK,gb,1)}
+  const cr2=l*(1-gb),mP=(z,x,y)=>z?[mix(x,z[0],z[2]),mix(y,z[1],z[2])]:[x,y],hb=Lc(mP(o.mN,mix(mix(-23,-42,gb),-8,cr2),mix(mix(-9,-30,gb),-17,cr2)+br*.5)),sf=Lc([7,-32]),sn=Lc([-3,-32]);
+  {const h=Lc(mP(o.mF,mix(mix(-19,-39,gb),-6,cr2),mix(mix(-6,-38,gb),-14,cr2)+br*.5)),e=plie(sf,h,17,17,-1);membre(c,ligne(sf,e,h,.34),manche,P,{f:1,r:.8});if(rt>.3)main(c,h,Math.PI+.2-gb*.2,16,EG.PEAU[1],.2+.6*gb,.65*(1-gb),1,t+k);else mainH(c,h,Math.PI+.2,8,SK,gb,1)}
   /* robe : longue, elle suit le pas */
   jupe(c,{k:k%3,A:Lc([-14,1]),B:Lc([15,1]),y:-8+pli*.4,x0:Math.min(-17,f1[0]-9)-W*1,x1:Math.max(20,f2[0]+11),n:8,sx:vent,v:Math.abs(R.v)*.006,P,dech:2.6},t);
   c.save();c.translate(hx,hy);c.rotate(an);
@@ -70,7 +71,7 @@ function villageois2(c,px,py,s,t,o){o=o||{};const k=o.k||0,H=HAB[((k%3)+3)%3],P=
   pose('vc'+H.cape,[-34,-58,70,50],c=>{const Q=DRAP[H.cape];vol(c,'M-12 -46 C-19 -40 -21 -30 -17 -23 C-10 -20 -4 -22 1 -19 C8 -22 14 -20 21 -23 C24 -34 19 -46 8 -49 C1 -50 -7 -49 -12 -46Z',Q,{s:9,l:3.4,r:1.6,ra:.7,wa:.6,det:c=>{trait(c,'M0 -48 C2 -38 0 -30 1 -20',Q[0],1.7,.6);trait(c,'M10 -47 C14 -38 13 -30 13 -22',Q[0],1.5,.6)}})});
   if(o.nuit>.02){c.save();c.globalCompositeOperation='soft-light';c.globalAlpha*=Math.min(1,o.nuit);pose('vtL',[-32,-50,64,66],chaud(BUSTE,-22,-16,38,1));c.restore();c.save();c.globalAlpha*=.42*o.nuit;pose('vtL',[-32,-50,64,66],chaud(BUSTE,-22,-16,38,1));c.restore()}
   /* tête */
-  c.save();c.translate(-1+gb*-3,-45+br*.4);c.rotate(-.16-gb*.1+.03*Math.sin(t*1.3+k)+.25*l);
+  c.save();c.translate(-1+gb*-3,-45+br*.4);c.rotate(-.16+(o.tt||0)-gb*.1+.03*Math.sin(t*1.3+k)+.25*l);
   pose('vd'+(k%3)+(o.drap||''),[-24,-44,44,60],c=>k%3===1?plein(c,'M-13 -30 C-2 -33 11 -24 11 -10 C11 0 4 8 -6 8Z','#1c130c'):k%3?0:capD(c,o.drap?P:DRAP.olive));pose('vf'+(k%3)+(rt>.3?'r':''),[-30,-40,50,56],c=>visage(c,k,rt>.3));
   if(o.nuit>.02&&rt<.3){c.save();c.globalAlpha*=.62*o.nuit*(1+.08*Math.sin(t*11+k*2));pose('vfL',[-30,-40,50,56],chaud(FACE,-22,6,34,1));c.restore()}
   if(H.barbe&&rt<.3)pose('vba',[-26,-20,36,34],c=>vol(c,'M-18 -5 C-12 -1 -4 -3 1 -9 C3 0 0 9 -7 13 C-14 12 -18 3 -18 -5Z',['#2a1d12','#4d3826','#7c5f43','#a98660'],{s:4,l:2.4,r:0,wa:.8}));

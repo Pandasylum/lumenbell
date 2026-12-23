@@ -1,6 +1,8 @@
 /* ---------- Boss de la P1 : les neuf égarés, de trois quarts, reliés par des racines (planche validée docs/archive/planches/c3-boss-p1.html, 7 déc. 2026). Dessin seul : l'état vient de S (20-p1-logic.js). ---------- */
 let X=null;
 const TAU=6.2832,FOG=[30,58,44];let HZ=0;
+/* zoom de la caméra pendant l'entrée de la phase II (28-p1-render.js) : les pièces gardent la finesse du combat, le gros plan n'en cuit pas un second jeu (8 Mo de calques) */
+let ZG=1;
 const RN=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const beat=t=>Math.pow(.5+.5*Math.sin(t*Math.PI*2/.45),3);
 /* brume : mélange de toute couleur vers le vert profond (profondeur des rangées) */
