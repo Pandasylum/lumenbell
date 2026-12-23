@@ -6,6 +6,12 @@ rep("c.translate(sh-px,sh*.4-py);\n","c.translate(sh-px,sh*.4-py);if(ENT1.on&&F.
 rep("if(o.chaud)o.warm=Math.max(o.warm,","if(ENT1.on&&F.ent)o.warm=ENT1.warm(b.i,s.x,lan,T-F.ent.t0,o.warm);if(o.chaud)o.warm=Math.max(o.warm,")
 rep("  FIN1.effets(c,T,ST,out);","  FIN1.effets(c,T,ST,out);if(ENT1.on&&F.ent)ENT1.effets(c,T-F.ent.t0,T,ST,out,L0);")
 rep("return F1})();","return F1})();\n"+lire('p1-entree.js'))
+# la glace du sol : elle reste où elle a poussé ; la robe, elle, suit les pieds
+rep("  haut(()=>{for(const q of cx)if(cos(th+q[0])<=0)pousse(q);if(front<-.12)bras()});","  const LI=o.libre||0,PI2=o.pieds,souche=dos=>{if(LI<=0)return;c.save();c.translate((o.glace||0)/s,(o.bob||0)/s);for(let i=0;i<17;i++){const a=(i+.5)/17*TAU+v,z=sin(a);if((z<0)!==dos)continue;const X=43*cos(a),Y=z*6.2-1,q=(i*7+v*3)%17,w=4.2+q*.22,h=(6+q*.95)*LI*(o.glace<-0||cos(a)>-.2||!o.glace?1:.55),k=.44+.4*Math.max(0,cos(a)),l=(q%5-2)*1.1;poly(c,[[X-w,Y+2],[X-w*.62+l,Y-h*.72],[X+l+w*.1,Y-h],[X+w*.55+l,Y-h*.5],[X+w,Y+2]],GL(k,W*.4));poly(c,[[X,Y+2],[X+l+w*.1,Y-h],[X+w*.55+l,Y-h*.5],[X+w,Y+2]],GL(Math.min(1,k+.26),0))}c.restore()};\n  souche(true);\n  haut(()=>{for(const q of cx)if(cos(th+q[0])<=0)pousse(q);if(front<-.12)bras()});\n  /* ses pieds, pris dans des bandes gelées */\n  if(PI2&&LI>0)for(const n of [1,0]){const [X,h]=PI2[n],d=sin(th)<0?-1:1;c.save();c.translate(X/s+d*(n?14:30),-h+(o.bob||0)/s);c.rotate(d*-.035*h);c.scale(d,1);poly(c,[[-8,-17],[5,-17],[7,-8],[20,-3.5],[21,1],[-9,1]],RB(n?.1:.2,W*.4));poly(c,[[5,-15],[7,-8],[20,-3.5],[19,-2],[4,-5]],RB(n?.3:.5,W*.6));poly(c,[[12,-6],[21,-3],[23,1],[13,1]],GL(n?.4:.7,W*.4));c.restore()}")
+rep("  const on=(a,u)=>u*u*(","  const suit=a=>{if(!PI2)return 0;const A=PI2[0][0]/s+8,B=PI2[1][0]/s-10,m=(A+B)/2,S=sin(a);return S<0?lp(m,Math.min(A,B),-S):lp(m,Math.max(A,B),S)};\n  const on=(a,u)=>Math.pow(u,1.5)*suit(a)+u*u*(")
+rep("lp(-38,-15,G),-2],[17,21","lp(-38,-15,G),-2-(PI2?7.5:3.5)*LI],[17,21")
+rep("h=12+HE(i*3+v*5)*2.1,m4=p[4]","h=(12+HE(i*3+v*5)*2.1)*(1-.72*LI),m4=p[4]")
+rep("  if(o.tl!=null?o.tl>=1:G>.25){const g=","  souche(false);\n  if(o.tl!=null?o.tl>=1:G>.25){const g=")
 # phase II
 rep("const FIN2={dessine,heros,zoom:","const FIN2={membre2:(c,h,a,p)=>jambe(c,h,a,0,p,true),dessine,heros,zoom:")
 rep("return{prepare,pose,cles,armure,cape,bout,arrachee,FIN2,",lire('p2-entree.js')+"\nreturn{ENT2,prepare,pose,cles,armure,cape,bout,arrachee,FIN2,")

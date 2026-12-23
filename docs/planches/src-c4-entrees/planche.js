@@ -13,12 +13,12 @@ function monte(n){if(ph===n)return;ph=n;dessus(n,false);commence('normal',true);
   if(n===3){for(let i=0;i<4000&&!S.g3.pret;i++)pas();M={t0:S.g3.t0}}
   S.t0=M.t0;S.shake=0}
 /* redessine l'instant e */
-function at(c,e,ap){gt=M.t0+e;dessus(ph,ap);
+function at(c,e,ap){gt=M.t0+e;S.shake=0;/* une secousse du chargement restait figée : tout tremblait */dessus(ph,ap);
   if(ph===2){const G=S.g;G.arrache=1;G.sec=ap?[]:[[M.t0+P2T.entree.arrache,6]]}
   peint(c,gt);dessus(ph,false)}
 const PRE={1:0,2:0,3:0};
-const V={1:{ap:{len:18.4,txt:"Ils parlent deux par deux. La lumière du Veilleur touche leur glace : le premier se tait, tourne la tête, puis le corps, et la nouvelle passe de l'un à l'autre. Ils se saluent de la lanterne. Il vient tendre la main vers la flamme ; le Veilleur retient la sienne ; la main retombe et les lanternes se rallument, froides. Durée : 18,4 s au lieu de 21.",
-   g:[[0,3.1,'Ils parlent'],[0,4.9,'Le Veilleur arrive',1],[3.2,4.6,'Le premier se tourne'],[3.8,6.4,'La nouvelle passe'],[7.05,9.6,'Lanternes levées'],[8.35,10.2,'Le Veilleur répond',1],[10.2,11.7,'Trois pas'],[11.75,13.5,'Main tendue'],[13.1,14.9,'Il retient la flamme',1],[13.55,14,'La main retombe'],[14.5,16.4,'Lanternes froides'],[15.4,18.4,'Le nom']]},
+const V={1:{ap:{len:18.4,txt:"Ils parlent deux par deux. La lumière du Veilleur touche leur glace : le premier se tait, tourne la tête, puis le corps, et la nouvelle passe de l'un à l'autre. Ils se saluent de la lanterne. Le premier tire sur la glace qui lui tient les pieds, elle casse et reste au sol ; il vient en trois pas tendre la main vers la flamme ; le Veilleur retient la sienne ; la main retombe et les lanternes se rallument, froides. Durée : 18,4 s au lieu de 21.",
+   g:[[0,3.1,'Ils parlent'],[0,4.9,'Le Veilleur arrive',1],[3.2,4.6,'Le premier se tourne'],[3.8,6.4,'La nouvelle passe'],[7.05,9.6,'Lanternes levées'],[8.35,10.2,'Le Veilleur répond',1],[10.05,10.6,'La glace casse'],[10.5,11.7,'Trois pas'],[11.75,13.5,'Main tendue'],[13.1,14.9,'Il retient la flamme',1],[13.55,14,'La main retombe'],[14.5,16.4,'Lanternes froides'],[14.75,17.6,'Il recule, la glace le reprend'],[15.4,18.4,'Le nom']]},
   av:{len:21,txt:"Le jeu aujourd'hui : un seul cadre, des Frères presque immobiles, la main tendue se perd au loin.",g:[[0,3.6,'Ils parlent'],[0,5,'Le Veilleur arrive',1],[3.4,6.4,'Ils se tournent'],[7.6,10.4,'Lanternes levées'],[12.3,14,'Un pas'],[13.9,18.3,'Main tendue'],[18.2,21,'Le nom']]}},
  2:{ap:{len:11.7,txt:"On remonte la lame prise dans la glace jusqu'au heaume, vide. Le gel craque deux fois, la tête se redresse, le froid en coule. Elle tire, la glace éclate, l'épée fait le tour et salue. Puis la pointe tombe sur le Veilleur, et elle se remet en garde, les pieds toujours pris. Durée : 11,7 s au lieu de 11.",
    g:[[0,3,'La lame, puis le heaume'],[0,3.2,'Le Veilleur arrive',1],[3.3,4.5,'La tête se redresse'],[4.7,5.6,'Elle tire'],[5.6,6,"L'épée s'arrache"],[5.65,6.5,'Il se garde',1],[6,7,"L'épée fait le tour"],[7,8.2,'Le salut'],[7.25,8.7,'Il lève la lanterne',1],[8.35,10,'La pointe sur lui'],[8.6,11.7,'Le nom'],[10.2,11.2,'Elle replante']]},
