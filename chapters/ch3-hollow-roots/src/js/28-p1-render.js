@@ -11,11 +11,9 @@ function bandIds(t){
   if(S.mode==='intro')IDS=P1.groups[0].slice();
   else{IDS=[];for(let i=0;i<9;i++)if(t>=S.arr[i])IDS.push(i)}
   const A=IDS.filter(i=>!arrivalOf(i,t));LD=(A.length?A:IDS.length?IDS:[3]).reduce((a,b)=>SL[b].x<SL[a].x?b:a)}
-/* arrivée : ils entrent en villageois (walk), attendent (wait), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; null = arrivé */
-function arrivalOf(i,t){let a;
-  if(S.mode==='intro'){const I=P1.intro,j=P1.groups[0].indexOf(i);if(j<0)return null;a={u:t-S.cineT0-(I.from+j*I.step),wd:I.walk,wt:I.wait,r:I.roots,g:I.grow,dx:260}}
-  else{const A=P1.arrive;if(S.arr[i]<-50)return null;a={u:t-S.arr[i],wd:A.walk,wt:0,r:A.roots,g:A.grow,dx:120}}
-  return a.u>=a.wd+a.wt+a.r+a.g?null:a}
+/* arrivée d'un renfort : il entre en villageois (walk), ses racines jaillissent (roots), il grandit en égaré (grow) ; null = arrivé. L'entrée de la phase a la sienne (ENT1) */
+function arrivalOf(i,t){if(ENT1.on())return ENT1.arr(i,t);const A=P1.arrive;if(S.arr[i]<-50)return null;
+  const a={u:t-S.arr[i],wd:A.walk,r:A.roots,g:A.grow,dx:120};return a.u>=a.wd+a.r+a.g?null:a}
 /* ---------- l'élan des lanceurs, la douleur des contres ---------- */
 /* ---- contres des phases I et II : ce que le coup fait au corps. Dessin seul : instants du jeu (KI = P1.riposte.hit, CTR2), aucun temps déplacé.
    Le coup : on le voit venir, il frappe d'un coup sec, le corps tient la pose, recule d'un pas, puis revient en marchant ; les plus proches voisins reculent (les autres restent au calque : rien de plus à peindre). ---- */
@@ -107,7 +105,7 @@ function addO(ov,i,o){const p=ov[i]||(ov[i]={});for(const k in o){const v=o[k];i
 const hurtO=(u,dur)=>{const o={};bossHurt(o,u/(dur||.9));return o};
 function tellOf(t){let k=0;for(const th of S.th){if(th.res||!(th.k==='ecorce'||th.k==='thorn'||th.k==='liane'||th.k==='lianeB'))continue;
   const c=t-(th.ti-1),v=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(v>k)k=v}return k}
-function bossOv(t){const ov={};
+function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
   for(const th of S.th){const A=th.ti,i=th.src;if(i==null)continue;
     if(th.k==='ecorce'){if(t<A-1.25||t>A+1)continue;const o={raise:ezo((t-(A-1.2))/.5)*(1-ezo((t-(A-.42))/.1)),reach:t<A-.42?0:t<A-.3?ezo((t-(A-.42))/.12):1-ezo((t-(A-.3))/.5)};
       if(th.res==='ok')bossHurt(o,(t-A)/.7);addO(ov,i,o)}
@@ -126,10 +124,8 @@ function bossOv(t){const ov={};
     else if(c.kind==='shards'){for(const th of ser.th)if((th.k==='thorn'||th.k==='back')&&th.res==='ok')addO(ov,th.src,hurtO(u-KI))}
     else if(c.kind==='wave'){const v=u-KI;if(v>0&&v<1.4){const b=bump(v,0,.2,1.4);for(const i of IDS)addO(ov,i,{nod:.35*b,eyes:1-.7*b})}}
     else if(c.kind==='petals'){const v=u-KI;if(v>0&&v<1.6){const b=bump(v,0,.25,1.6);addO(ov,LD,{bow:.25*b,nod:.3*b,eyes:1-.7*b})}}
-    else if(c.kind==='r1'||c.kind==='r2')CTN.foudre1(ov,u);else if(c.kind==='r1'){const HR=P1.riposte.hitRage;for(const i of IDS){const F=feetOf(i),at=i===LD?HR:HR+Math.hypot(F[0]-L0[0],F[1]-L0[1])/700+.22;addO(ov,i,hurtO(u-at))}}
-    else if(c.kind==='r2'){const HR=P1.riposte.hitRage;for(const i of IDS)addO(ov,i,hurtO(u-HR-(i===LD?0:.3)))}}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
-  if(S.mode==='intro'){const I=P1.intro,ct=t-S.cineT0,b=bump(ct,I.hum[0],I.hum[1],I.hum[2]);addO(ov,LD,{raise:Math.max(RS0[LD],b),mouth:b>0?b:undefined});ov.rg=.6*bump(ct,I.hum[0]+.1,I.hum[1]+.1,I.hum[2]+.3);ov.tellK=bump(ct,I.hum[0]-1.3,I.hum[0]-1,I.hum[0]-.2)}
-  else{ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0)}
+    else if(c.kind==='r1'||c.kind==='r2')CTN.foudre1(ov,u);}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
+  ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0);
   DY3.bande(ov,t);if(S.mode==='play')CTN.pousse(ov,t);return ov}
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
@@ -301,7 +297,7 @@ const BIGR={run:.7};   /* la charge de la lanterne : 0,7 s (comme P2.big.run, pl
 const enFin=p=>S.ph===p&&(S.mode==='ko'||S.mode==='card'&&!!S.cleared);
 /* ---------- le Veilleur ---------- */
 function heroPose(t){const p=S.pl;
-  if(S.mode==='intro'){const D=2.8,L=280,f=.45,ct=t-S.cineT0,w=S.ph<2&&ct<D,u=clp(ct/D,0,1);return{pose:w?'walk':'idle',o:w?{vit:L/D*(1+f*(1-2*u))}:{},dx:S.ph>=2?0:-L*(1-u-f*(u-u*u))}}   /* il arrive en marchant */
+  if(ENT1.on())return ENT1.hero(t-S.cineT0);if(D2.ENT2.on())return D2.ENT2.hero(t-S.cineT0);if(D3.ENT3.on())return D3.ENT3.hero(t-S.cineT0);
   if(S.mode==='dead')return{pose:'down',o:{k:1}};
   if(S.ph===3&&D3.GES.heros){const h=D3.GES.heros(t);if(h&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return h}
   if(S.ph===3){   /* phase III : le contre (orage, foudre) lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
@@ -359,16 +355,15 @@ function drawHero(t){if(LB.prep.actif())return[HXF+60,HYF-200];   /* préparatio
   heroFeedback(t);
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
 /* ---------- caméra et voiles des cinématiques ---------- */
-function camOf(t){
+function camOf(t){ZG=1;
   if(S.ph===3)return D3.cam(t);
-  if(S.mode==='intro'&&S.ph!==2){const K=P1.intro.cam,ct=t-S.cineT0;let a=K[0],b=K[0];for(let i=0;i<K.length;i++)if(K[i][0]<=ct){a=K[i];b=K[Math.min(i+1,K.length-1)]}
-    const q=b===a?1:ez(clp((ct-a[0])/(b[0]-a[0]),0,1));return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
+  if(ENT1.on())return ENT1.cam(t-S.cineT0);if(D2.ENT2.on()){const v=D2.ENT2.cam(t-S.cineT0);ZG=v[0];return v}
   if(enFin(1))return FIN1.cam(t-S.koT);
   if(enFin(2))return FIN2.cam(t-S.koT);
   return null}
 function drawOver(t){
-  if(S.ph===3){D3.over(X,t);return}
-  if(S.mode==='intro'&&S.ph!==2){const I=P1.intro,ct=t-S.cineT0,k=1-ez(clp((ct-I.bars[0])/I.bars[1],0,1));X.fillStyle='#000';X.fillRect(0,0,W,62*k);X.fillRect(0,H-62*k,W,62*k);if(ct<.6){X.fillStyle='rgba(0,0,0,'+(1-ct/.6)+')';X.fillRect(0,0,W,H)}}
+  if(S.ph===3){D3.over(X,t);return}if(D2.ENT2.on())D2.ENT2.bandes(t-S.cineT0);
+  if(ENT1.on())ENT1.bandes(t-S.cineT0);
   if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.3*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
   }
   if(enFin(1))bandesFin(t-S.koT,P1.end.bandes);

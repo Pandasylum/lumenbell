@@ -234,7 +234,7 @@ function drawStump(c,S){nd();const t=S.t,m=MS;hor(m,t);const sx=Math.sin(t*61)*S
       put(c,X?SP.dosX:SP.dos);if(k<.3)creux(c,S,t);else fil(c,spc([[8,-206],[-34,-190],[-40,-140],[-24,-96],[8,-80],[40,-96],[56,-140],[50,-190]],4),'#080a0b');if(k<.12&&!S.noTete)tetes(ea);put(c,X?SP.levX:SP.lev);tr(c,Z.slice(1,-1),CO.l,2.2);if(S.fog){c.globalAlpha=S.fog;put(c,X?SP.brX:SP.br)}c.restore()}
     }
   c.restore();
-  if(S.split<=0){c.save();c.translate(S.x,S.y);if(S.rise>0){const hw=HW(S.rise);pied(c,cl((hw-30)/170,0,1),hw)}else put(c,SP.pied);c.restore()}}
+  if(S.split<=0){c.save();c.translate(S.x,S.y);if(S.rise>0){const hw=HW(S.rise);if(S.ouv!=null){c.translate(0,14);c.scale(.5+.5*S.ouv,S.ouv);c.translate(0,-14)}pied(c,Math.max(cl((hw-30)/170,0,1),S.ouv!=null?.4*S.ouv:0),hw)}else put(c,SP.pied);c.restore()}}
 /* le creux derrière le crâne : noir, une lueur de sève au fond qui respire */
 function creux(c,S,t){fil(c,CREUX,'#07090b');const b=.10+.10*beat(t)+.5*(S.vein||0);c.save();c.globalAlpha=Math.min(1,b);c.drawImage(SP.lueur.e,BX-46,-172,92,110);c.restore()}
 const CREUX=spc([[8,-226],[-34,-206],[-44,-150],[-30,-100],[8,-74],[44,-100],[60,-150],[52,-206]],5);
@@ -257,8 +257,8 @@ function coude(sh,fi,hint){let dx=fi[0]-sh[0],dy=fi[1]-sh[1],d=Math.hypot(dx,dy)
 /* un doigt : deux phalanges ; posé, il s'arc-boute et griffe la dalle ; levé, il s'ouvre ou se ferme */
 function doigt(c,f,a,L,cu,pal,gy,w){const k1=[f[0]+Math.cos(a)*L*.5,f[1]+Math.sin(a)*L*.5],b=a+cu,e=[k1[0]+Math.cos(b)*L*.62,k1[1]+Math.sin(b)*L*.62];if(gy!=null){k1[1]=Math.min(k1[1],gy-9);e[1]=Math.min(gy,e[1])}
   rub(c,sp([f,k1,e],7),[w,w*.86,w*.66,.6],pal,{li:.85,rim:1.1});c.fillStyle=pal.l;c.beginPath();c.ellipse(k1[0],k1[1]-w*.35,w*.55,w*.34,a,0,7);c.fill()}
-function bras(c,k,a,S,t,vein,m){const sd=k==='L'?-1:1,sh=a.sh,K=coude(sh,a.fi,a.el),el=K.el,fi=K.fi,dig=a.dig||0,pl_=cl((fi[1]+34)/28,0,1),gy=9;
-  c.save();if(dig>0||fi[1]>-6){c.beginPath();c.rect(-700,-900,1400,900+gy+3);c.clip()}
+function bras(c,k,a,S,t,vein,m){const sd=k==='L'?-1:1,sh=a.sh,K=coude(sh,a.fi,a.el),el=K.el,fi=K.fi,dig=a.dig||0,gl=a.gl||0,pl_=cl((fi[1]-gl+34)/28,0,1),gy=9+gl;
+  c.save();if(dig>0||fi[1]-gl>-6){c.beginPath();c.rect(-700,-900,1400,900+gy+3);c.clip()}
   const e0=[sh[0]-sd*34,sh[1]+6],b1=m2(sh,el,.5),b2=m2(el,fi,.5),nx=(el[1]-sh[1])/L1,ny=-(el[0]-sh[0])/L1;b1[0]+=nx*sd*5;b1[1]+=ny*sd*5+4;
   const n2x=(fi[1]-el[1])/Lb,n2y=-(fi[0]-el[0])/Lb;b2[0]+=n2x*sd*6;b2[1]+=n2y*sd*6;
   const P=sp([e0,sh,b1,el,b2,fi],7);
@@ -279,7 +279,7 @@ function bras(c,k,a,S,t,vein,m){const sd=k==='L'?-1:1,sh=a.sh,K=coude(sh,a.fi,a.
   {const Q=[];for(let i=0;i<9;i++){const q=i/9*TAU,rr=17+2.4*Math.sin(i*2.2);Q.push([fi[0]+Math.cos(q)*rr,fi[1]+Math.sin(q)*rr*.82])}forme(c,spc(Q,3),EC.b,[[Q.map(q=>[q[0]-3,q[1]+12]),EC.s],[Q.map(q=>[q[0]+3,q[1]-13]),EC.l]],EC.h,1.7)}
   c.restore();
   /* main enfoncée : la terre se bombe autour du poignet */
-  if(dig>0&&fi[1]>8){const x=fi[0],w=Math.min(1,(fi[1]-4)/24);for(const [o,s] of[[-20,1],[18,.9],[0,1.2]]){const F2=spc([[x+o-26*s*w,gy+4],[x+o-12*s,gy-9*w*s],[x+o+8*s,gy-11*w*s],[x+o+27*s*w,gy+4]],4);forme(c,F2,'#26241c',[[F2.map(q=>[q[0]+3,q[1]-6]),'#453d2d']],'#938761',1)}}}
+  if(dig>0&&fi[1]-gl>8){const x=fi[0],w=Math.min(1,(fi[1]-gl-4)/24);for(const [o,s] of[[-20,1],[18,.9],[0,1.2]]){const F2=spc([[x+o-26*s*w,gy+4],[x+o-12*s,gy-9*w*s],[x+o+8*s,gy-11*w*s],[x+o+27*s*w,gy+4]],4);forme(c,F2,'#26241c',[[F2.map(q=>[q[0]+3,q[1]-6]),'#453d2d']],'#938761',1)}}}
 /* l'épaule : trois racines du tronc coulent sur le haut du bras ; arrachée, le cœur du bois reste à vif */
 function epaule(c,k,a,st,t){const sd=k==='L'?-1:1,p=k==='L'?[-118,-150]:[122,-140];
   if(st==='torn'){const F=spc([[p[0]-sd*14,p[1]-36],[p[0]+sd*10,p[1]-34],[p[0]+sd*20,p[1]-8],[p[0]+sd*17,p[1]+22],[p[0]-sd*4,p[1]+34],[p[0]-sd*20,p[1]+12]],4);forme(c,F,EO.b,null,EC.l,1.6);

@@ -7,7 +7,7 @@
 const SFX_MASTER=.7;
 /* SND_MAX : durée (s) au-delà de laquelle un cri s'éteint en fondu (constante fade) : il ne hurle pas plus longtemps que l'image */
 const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit':2.4,'cerf-brame':2.2,
-  /* 21 déc. : le chant s'arrête avant la 1re cloche fêlée (reveil.r[0] − inv), la souche jaillit sans retomber (rise1 − rise0), fusion et fente à la durée de leur image */
+  /* 21 déc. : le chant s'arrête avant la 1re cloche fêlée, la souche jaillit sans retomber, fusion et fente à la durée de leur image */
   'chef-invoque':.8,'souche-jaillit':2.6,'fusion-egares':4.2,'souche-fend':2.5,'chef-part':2.4,fade:.12};
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,thunder:.5,merge:.8,sol:.3,slap:.2};
 const SND_FX={
@@ -83,7 +83,7 @@ function idleSfx(){if(S.mode!=='play')return;
 function sfxStep(){idleSfx();
   if(S.ph===2)return sfxStep2();
   if(S.ph===3)return sfxStep3();
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],ia:[],ig:[],is:[]});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],is:[]});
   const m=S.mode;
   if(m==='intro'){introSfx(z);return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
@@ -139,8 +139,6 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='gland')sfx('barkBreak')}
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[1.2,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
-/* gestes du chef aux ramures (temps de la planche, ceux de 38-p2-render.js) : entrée = il lève (lift), plante son bâton (plant), appelle (call) ; lève le bâton (raise) puis rugit (roar) après l'arrivée (I.arrive) */
-const CUE2={lift:3.7,plant:4,call:4.6,raise:.9,roar:6.4};
 /* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={marcheur:[[.2,'chefEffort2'],[.6,'massEffort']],vfinal:[[.2,'chefEffort2'],[.6,'massEffort']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
@@ -159,13 +157,14 @@ function ctrSfx2(z){const cf=S.cfx,B=SP.p2.branch,H=SP.p2.big.hit;
   const run=(key,t0,L)=>{if(t0==null)return;const u=gt-t0-H;L.forEach(([a,k],j)=>{const id=key+j,v=at(a);if(u>=v&&!z.br[id]){z.br[id]=1;if(u-v<.25)sfx(k)}})};
   z.br=z.br||{};run('a',S.brk.r1,BR2S.r1);run('b',S.brk.r2,BR2S.r2);if(S.mode==='ko'&&S.brk.r2==null)run('c',S.koT,BR2S.ult)}
 const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) ; en phase III tous les contres portent une foudre, donc tous tonnent (9 déc.) */
+let ENT2L=null;
 function sfxStep2(){
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},steps:0,gs:{},q:[]});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},gs:{},q:[]});
   const m=S.mode,I=SP.p2.intro;
   if(m==='intro'){const ct=gt-S.cineT0;
-    if(ct<3.4&&ct>=z.steps){z.steps=ct+.9;sfx('stepLeaf')}
-    /* le chef plante son bâton (arrive), les égarés gémissent, puis la fusion (fusion) : craquements, râles, rugissement */
-    [[3.8,'moan'],[CUE2.lift,'chefEffort2'],[CUE2.plant,'staff'],[CUE2.call,'chefCall'],[I.arrive+.4,'mob'],[I.arrive+CUE2.raise,'chefEffort1'],[I.fusion,'merge'],[I.fusion+.9,'roots'],[I.fusion+2.1,'roots'],[I.fusion+3.3,'moan'],[I.arrive+CUE2.roar,'chefRoar'],[I.fusion+4.3,'rage']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});return}
+    /* chaque pas pèse ; il voit les siens, rugit, plante son bâton à deux mains ; trois à-coups, les ronces se serrent, il rugit encore */
+    z.en=z.en||{};ENT2L=ENT2L||D2.ENT2.PAS.flatMap((a,i)=>[[a,'stepLeaf'],[a+.01,'slap',.5+.08*i]]).concat([[I.cri,'chefRoar'],[I.plante-.6,'chefEffort2'],[I.plante,'staff'],[I.plante+.02,'sol'],[I.plante+.5,'moan'],[I.coups[0]-.35,'merge'],[I.pese-1.3,'roots'],[I.pese,'rootsBreak'],[I.pese+.02,'chefEffort2'],[I.rug,'chefRoar'],[I.rug+.05,'rage']],I.coups.flatMap(a=>[[a-.05,'chefEffort1'],[a,'massEffort']]));
+    ENTSON(z,ct,ENT2L);return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
   if(S.held&&gt-S.pressT>=REL.min&&z.chg!==S.pressT){z.chg=S.pressT;sfx('charge')}
@@ -228,13 +227,15 @@ const FIN3CUE=(F=>[[F.b3,'thunder',.8],[F.pose,'hoof'],[F.pose,'fist',.7],[F.pos
   [F.genou,'fist',.7],[F.flanc,'deerFall'],[F.flanc+.12,'feuilles'],[F.tete,'fist',.5],[F.tete+.35,'idleDeer',.6],[F.pousse,'sprout',.7],[F.pousse+1,'sprout',.5],[F.marche[0]+.3,'stepLeaf'],[F.marche[0]+.85,'stepLeaf'],[F.marche[0]+1.4,'stepLeaf'],[F.marche[0]+1.95,'stepLeaf']]
   .concat(Array.from({length:F.glasN},(_,i)=>[F.glas+i*F.glasP,'knell'])))(SP.p3b.ultc.f);
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
+let ENT3L=null;
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil;
   if(m==='intro'){const ct=gt-S.cineT0;
-    /* le chef ramasse son bâton, invoque (chant), trois coups de cloche fêlée, plante le bâton (cercle de racines), la souche jaillit, le chef s'éloigne, la souche rugit */
-    [[R.eyes,'awaken'],[R.grab,'fist'],[R.grab,'chefGrab'],[R.inv,'chant'],[R.r[0],'crack'],[R.r[1],'crack'],[R.r[2],'crack'],[R.slam,'fist'],[R.slam,'circle'],[R.pull,'chefPull'],[R.exit0,'chefPart'],[R.rise0,'stump'],[R.arms,'roots'],[R.roar,'stumpRoar']].forEach(([a,k],j)=>{if(ct>=a&&!z.i[j]){z.i[j]=1;sfx(k)}});
-    if(ct>=R.exit0&&ct<R.exit1&&ct>=(z.is||0)){z.is=ct+.6;sfx('stepLeaf')}
+    /* ses yeux se rouvrent, il tire son bâton, se relève, boite, trois coups de cloche fêlée, plante ; les mains de racines frappent le sol, la souche se hisse en trois efforts, rugit et abat ses poings */
+    z.en=z.en||{};ENT3L=ENT3L||[[R.yeux,'awaken'],[R.tire,'chefGrab'],[R.bute,'fist',.5],[R.genou+.6,'chefPull'],[R.r[0]-.82,'chant'],...R.r.map(a=>[a,'crack']),[R.plante,'fist'],[R.plante+.02,'circle'],[R.perce,'stump'],[R.mains[0][0]+.1,'chefPart'],
+      ...R.mains.flatMap(([a,b])=>[[a,'roots'],[b,'fist',.8]]),...R.efforts.flatMap(([a,b])=>[[a,'idleStump'],[b,'barkBreak',.7]]),[R.eveil+.24,'awaken'],[R.cri,'stumpRoar'],[R.abat,'fist'],[R.abat+.02,'sol'],...D3.ENT3.PF.concat(D3.ENT3.PN).map(p=>[p[0],'stepLeaf'])];
+    ENTSON(z,ct,ENT3L);
     return}
   if(m!=='play'&&m!=='ko'&&m!=='dead'&&m!=='trans')return;
   if(m==='play'&&S.pressT!==z.pt){z.pt=S.pressT;sfx('raise')}guardSfx(z);
@@ -272,14 +273,13 @@ function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=FIN1.sol(0)+1.34&&!z.fl[9]){z.fl[9]=1;sfx('fall')}   /* le bûcheron, à genoux, s'étend */
   if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
   if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
-/* cinématique d'entrée de la phase : trois villageois entrent, leurs racines jaillissent, le meneur fredonne (temps de SP.p1.intro) */
-function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;
-  for(let j=0;j<3;j++){const a=I.from+j*I.step;
-    if(ct>=a&&ct<a+I.walk&&ct>=(z.is[j]||0)){z.is[j]=ct+STEP_EVERY;sfx('stepLeaf')}
-    if(!z.ia[j]&&ct>=a+I.walk+I.wait){z.ia[j]=1;sfx('roots')}
-    if(!z.ig[j]&&ct>=a+I.walk+I.wait+I.roots){z.ig[j]=1;sfx('awaken')}}
-  if(!z.hum&&ct>=I.hum[0]){z.hum=1;sfx('hum')}
-  if(!z.hg&&ct>=I.hum[2]){z.hg=1;sfx('idleG2')}}   /* le cortège transformé grogne avant la fin de l'entrée */
+/* entrée de la phase : les pas des trois villageois, leurs bougies soufflées, les racines qui jaillissent, chaque coup au sol, le grondement (instants de ENT1) */
+const ENTSON=(z,ct,L)=>L.forEach(([a,k,v],j)=>{if(ct>=a&&!z.en[j]){z.en[j]=1;if(ct-a<.25)sfx(k,v)}});
+let ENT1L=null;
+function introSfx(z){const I=P1.intro,ct=gt-S.cineT0;z.en=z.en||{};
+  P1.groups[0].forEach((i,j)=>{const [a,d]=ENT1.Q0[i].vi;if(ct>=a&&ct<a+d&&ct>=(z.is[j]||0)){z.is[j]=ct+STEP_EVERY;sfx('stepLeaf')}});
+  ENT1L=ENT1L||P1.groups[0].flatMap(i=>{const q=ENT1.Q0[i];return[[q.e,'candleOut'],[q.l+.3,'stepLeaf'],[q.p,'roots'],[q.p+.02,'barkBreak',.6],[q.p+.5,'awaken']]}).concat(ENT1.CH.filter(c=>c[0]>7).map(([a,f])=>[a,'slap',f]),[[7.6,'hum'],[I.step,'sol'],[I.cri[1],'rage'],[I.cri[2],'idleG2']]);
+  ENTSON(z,ct,ENT1L)}
 /* ---------- intro et outro du chapitre : secondes dans le carton (CINE3_D), sons de la table SND_FX ----------
    CUE3[intro|outro][carton] = liste [seconde, effet] ; un pas marche toutes les STEP_EVERY secondes. Les cartons durent au moins LB.CINE_T.min (6 s). */
 const stepsAt=(a,b,e)=>{const o=[];for(let t=a;t<b-1e-6;t+=e||STEP_EVERY)o.push([+t.toFixed(2),'stepLeaf']);return o};

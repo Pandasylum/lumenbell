@@ -452,6 +452,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
 
+- C2 : quand le Phare cède, sa lanterne s'écrase avec la Sans-Fond dedans ; elle s'en arrache, hurle, grimpe sur la souche et reprend ses armes une à une.
 - Tous les chapitres : la garde du Veilleur est une lame de verre bleu qui plie et renvoie le coup ; il encaisse avec tout le corps.
 - Un blocage parfait passe à l'or et laisse un cristal près de la lanterne ; toute la série parfaite, les cristaux partent sur le boss.
 - Un dôme tenu trop longtemps se fissure, puis vole en éclats.
@@ -464,3 +465,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3, rages : la ronce descend de la voûte au lieu de traverser l'Égaré, la souche et le Cerf rugissent de tout leur corps, et le dernier assaut du Cerf finit sur sa charge, tenue jusqu'au choc.
 - C4 : les Frères de givre et le Scribe se battent de tout leur corps ; chaque contre rend sa flamme à la lanterne d'un Frère ou renvoie l'encre en feu au Scribe.
 - C4 : on saute la boule de neige et le mur avant qu'ils touchent, et le premier Frère laisse une seconde pour se mettre en place.
+- C3 : les trois entrées de boss sont de vraies scènes. Les villageois se tordent et deviennent les Égarés chacun à leur façon, le chef arrive à pas lourds et tire les siens à lui, la souche s'arrache du sol en trois efforts.
+
+- C1 : le marteau du Colosse arrache une flamme à l'air, ses tornades sont de vraies langues de feu.
+- C1 : le contre de la rage court sous les dalles et crève le pont jusque sous le Colosse.
