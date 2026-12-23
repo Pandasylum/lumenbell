@@ -31,21 +31,23 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
 /* ---------- un coup est jugé à son impact ---------- */
 function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(tenu===true)return arretC4(...P2G.bouclier);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){if(b.long)passeC4(b.k==='taille'?gt+CASSE.abat:s.t0+b.t);const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-(y.long||0)-b.t:99);if(b.k==='taille'){b.t=heureP2(s);b.long=0;s.K=SE4.cles(s,s.de)};S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
-function jugeP2(s){const p=S.pl,t=heureP2(s),n=s.b.find(b=>!b.res);if(n&&n.g==='tenir')leveC4(S.g,P2T.saut[0]);
+function jugeP2(s){const p=S.pl,t=heureP2(s),n=s.b.find(b=>!b.res);if(n&&n.g==='tenir')leveC4(S.g,P2T.saut[0]);else if(n&&n.g==='lacher'&&n===cibleP2()&&leveC4(S.g,P2T.saut[0],'boule'))absorbeP2(n);
   for(const b of s.b.slice()){if(finiP2(b))continue;if(b.tot){if(gt>=b.tot){rateP2(s,b);if(S.mode!=='play')return}continue}const de=b.t-(b.long||0);
     if(b.res==='tient'){if(lacheC4(b,s.t0+b.t-CASSE.fin)){if(briseC4(b))rateP2(s,b)}else if(t>=b.t)reussiP2(s,b,false,true)}
-    else if(t<de)continue;
+    else if(t<de){if(b.g==='lacher'&&!b.pris)perduC4(b,VTX4.TV.ombre,s.t0+b.t);continue}
     else if(b.g==='rien')b.res='rien';
     else if(b.long){if(tenuC4())b.res='tient';else if(b.k!=='ronde'||t>=de+CASSE.grace)rateP2(s,b);else if(!b.pince&&t>=de+CASSE.grace-CASSE.chute){b.pince=true;S.serre=gt}}   /* personne sous le dôme : la ronde se referme, puis touche */
+    else if(b.g==='lacher'&&S.g.charge&&S.g.charge.b===b){cedeC4(S.g);S.g.charge=null;romptP2(b)}   /* boule jamais relâchée */
     else if(LB.hero.stops(p))reussiP2(s,b,LB.hero.perfect(p,gt),b.g==='lacher'?'release':false);
     else rateP2(s,b);
     if(S.mode!=='play')return}}
 /* ---------- un seul bouton : le prochain danger décide du geste ---------- */
 const lacheBoule=()=>{const G=S.g;G.charge=null;for(const a of G.act)if(a.rel==null)a.rel=gt};
 function cibleP2(){const s=scene();if(!s||S.g.etat!=='serie')return null;const t=heureP2(s);let m=null;for(const b of s.b){const de=b.t-(b.long||0);if(!b.res&&!b.tot&&b.t>t-.03&&de-t<P2T.vue[b.g]&&(!m||b.t<m.t))m=b}return m}
+const absorbeP2=b=>{const G=S.g;G.charge={t0:gt,b};G.act[G.act.length-1].n=b.n;b.pris=true;son('charge')};
 function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready'){LB.hero.press(p,p.g,gt);return}
   S.held=true;S.pressT=gt;
-  if(g==='lacher'){G.charge={t0:gt,b};G.act.push({k:'boule',t0:gt,rel:null,n:b.n});son('charge');return}
+  if(g==='lacher'){G.act.push({k:'boule',t0:gt,rel:null});absorbeP2(b);return}
   if(!LB.hero.press(p,g==='saut'?'dodge':'block',gt))return;
   if(g==='saut'){G.act.push({k:'saut',t0:gt,rel:gt});son('elan')}else if(g==='tenir')G.act.push({k:'tenir',t0:gt,rel:null});else G.garde=gt;
   if(g==='rien'&&b.t-heureP2(scene())<P2S.leurre.a)renvoie(b)}
@@ -53,7 +55,7 @@ function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready
 function renvoie(b){const s=scene(),d=LB.hero.dur('block'),t=heureP2(s),r=coupP2('retour',t+d.act+d.rec+P2T.retour,{de:t,src:b});b.res='renvoye';b.appui=t;s.parf=-9;LB.feats.spoil('feinte');const y=s.b.filter(x=>x.t>b.t).sort((x,z)=>x.t-z.t)[0];
   if(y){const pas=r.t+P2T.recule+P2S[y.k].a+(y.long||0)-y.t;if(pas>0)s.b.forEach(x=>{if(x.t>b.t)x.t+=pas})}
   s.b.push(r);s.b.sort((x,z)=>x.t-z.t);s.K=SE4.cles(s,s.de);son('fend',1,1.2)}
-/* le vortex cède : relâché trop tôt, ou à bout de fatigue ; le dôme se brise, l'ombre tombe sur lui */
+/* le vortex cède : relâché trop tôt, jamais relâché, ou à bout de fatigue ; le dôme se brise, l'ombre tombe sur lui */
 const romptP2=b=>{b.tot=gt+CASSE.boule;domeBrise()};
 function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();return}const a=G.act.find(x=>x.k==='boule'&&x.t0===c.t0);G.charge=null;
   if(a)a.rel=gt;const b=c.b;if(!b.res&&heureP2(scene())<b.t-LB.hero.dur('dodge').act){romptP2(b);return}

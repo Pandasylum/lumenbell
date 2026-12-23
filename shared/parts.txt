@@ -21,6 +21,7 @@ js/27-impact.js
 js/27-contre.js
 js/28-ui.js
 js/29-parfait.js
+js/29-tenir.js
 js/30-tuto.js
 js/31-feats.js
 js/32-ailes.js

@@ -15,7 +15,7 @@ const ROOT=path.resolve(__dirname,'..'),BASE=path.join(__dirname,'squelette-ecar
 /* pièces communes que tout chapitre utilise : ce qu'elle fait, nom dans shared/js/ */
 const PIECES={menu:'menu',menuScene:'scène de menu',card:'cartes',pause:'pause',hud:'barres de vie',input:'commandes',cue:'aide visuelle',help:'aide après défaite',feats:'hauts faits',
   hero:'machine du Veilleur',diff:'difficulté',bossDiff:'PV et seuils du boss',BOSS_RULES:'règles de rage et de dernier coup',bossDmg:'dégâts plafonnés aux seuils',rageState:'relance de la rage',healFor:'soin entre phases',parfait:'parfait et critique',
-  drawWatcher:'dessin du Veilleur',drawBlock:'bouclier',drawDome:'dôme du tenir',da:'lumière et matière',vol:'peinture en volume',fx:'feu et traînées',foudre:'grande foudre des contres de rage',impact:'coup porté',ailes:'décor élargi au paysage',
+  drawWatcher:'dessin du Veilleur',drawBlock:'bouclier','drawDome|tenir':'dôme du tenir',da:'lumière et matière',vol:'peinture en volume',fx:'feu et traînées',foudre:'grande foudre des contres de rage',impact:'coup porté',ailes:'décor élargi au paysage',
   cine:'cinématiques',scene:'scènes de phase (passables une fois vues, rien en Épreuve)',title:"titre d'intro",nomPhase:"nom de phase à l'entrée",nextCard:'carton « à suivre »',cacheLayer:'calques cuits',mem:'mémoire des calques',loop:'boucle unique',still:'pause figée',quality:'qualité adaptative',motion:'mouvements réduits'};
 const SCENES_SON=['menu','intro','phase1','phase2','phase3','outro'];
 const FICHIERS=['CLAUDE.md','NOTES.md','SONS.md','chapter.json','src/parts.txt'];
@@ -57,7 +57,7 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const {f} of src){const m=/^(\d\d)-(p[123]|cine)\b/.exec(f);if(m&&(+m[1]<BANDES[m[2]][0]||+m[1]>BANDES[m[2]][1]))dit('bande '+f,1,'numéro hors de sa bande (docs/RECETTES.md)')}
   const tient=src.find(x=>RELACHER.test(x.s));
   if(tient&&!/LB\.vortex\b/.test(tout))dit('relâcher sans vortex '+tient.f,1,'geste « tenir puis relâcher » sans LB.vortex (shared/js/39-vortex.js) : DA-REGLES 12');
-  for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.'+k+'\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
+  for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.(?:'+k+')\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
   /* recopié : même ligne longue que dans shared/, ou trois lignes d'un chapitre précédent */
   const refs=[['shared',lignes(COMMUN)],...autres.filter(a=>path.basename(a)<nom).map(a=>[path.basename(a).slice(0,3),lignes(js(path.join(a,'src/js')))])];
   for(const {f,s} of src)for(const [d,M] of refs){const vu={};for(const l of new Set(s.split('\n').map(l=>l.trim())))if(M.has(l)&&(d==='shared'||!MODELE.has(l)))vu[M.get(l)]=(vu[M.get(l)]||0)+1;

@@ -153,4 +153,4 @@ async function sons(b,fichiers){const pg=await b.newPage(),R={};
       const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
       return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
   await pg.close();return R}
-module.exports={mesure,sons};
+module.exports={mesure,sons,copie};
