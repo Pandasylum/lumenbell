@@ -7,6 +7,7 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 |---|---|---|
 | Ça vole droit, ça claque, ça tombe | **Taper** : un appui bref au contact | le coup s'arrête sur la garde |
 | Ça entoure le Veilleur, ou un souffle éclate autour de lui, ou ça pèse sur lui | **Tenir** jusqu'à la fin | le dôme tient, le sort s'épuise |
+| Ça balaie d'un bord à l'autre (rayon, vague, roue) | **Tenir** le temps que ça passe | le sort monte sur le dôme, passe par-dessus et continue |
 | Ça entoure et ça se laisse absorber : un vortex se forme | **Tenir, puis relâcher** quand la boule est pleine et tremble | la boule repart |
 | Un ennemi marche sur lui, une petite boule se forme (C3) | **Tenir, puis relâcher** au contact | il est repoussé |
 | Ça arrive au ras du sol | **Sauter** : un appui ; mur ou grosse boule (C4 phase I), tenir puis relâcher, sans vortex | il passe par-dessus |
@@ -19,6 +20,9 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 
 ## Entourer
 Le sort tourne vraiment autour du Veilleur, en deux passes : derrière lui, plus petit et plus sombre ; devant lui, plus grand. Jamais un cercle posé à plat, jamais de modèle 3D. Orbites déjà faites : `10-orbite.js` (C4), `48-p3-fx.js` (C3).
+
+## Balayer
+Règle de Kevin (23 déc. 2026, 20 h 03) : un tenir n'arrête jamais net un sort qui balaie. Dôme levé, le sort passe par-dessus et continue sa route ; sans dôme, ou relâché avant la fin, il traverse le Veilleur et le touche.
 
 ## Vortex, toujours la même suite
 1. Le sort l'entoure. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Renvoyée ou non. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les rages et les ultimes gardent leur foudre.
