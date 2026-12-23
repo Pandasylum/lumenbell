@@ -63,3 +63,7 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 2026-12-23 · Rages et derniers assauts
 - `CTN.pend`, `voute`, `pluieF`, `appelle` (28) : ronce de la rage 1 pendue à la voûte (`P1.rage1.coil` garde les instants). `tj3` (40) : charge tenue jusqu'au choc (`rage1c`, `ultc`) ; `ultc.stomp` n'existe plus.
+
+## 2026-12-23 · Entrées
+- `ENT1` (29-egares-bande), `ENT2` (38-p2-render), `ENT3` (48-p3-fx) : tout est fonction du temps depuis `S.cineT0`. Instants maîtres dans 06-tables (`P1.intro`, `P2.intro`, `p3a.reveil`), poses clés à côté du dessin. Sons : `ENT1L`, `ENT2L`, `ENT3L` (84-sfx), déduits des mêmes instants.
+- `VI.villageois` accepte `lp` (buste), `tt` (tête), `mN` et `mF` (mains). `arrivalOf` ne sert plus qu'aux renforts.
