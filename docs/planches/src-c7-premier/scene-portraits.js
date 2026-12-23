@@ -3,7 +3,7 @@ const cam=(c,z,x,y)=>{c.translate(480,270);c.scale(z,z);c.translate(-x,-y)};
 /* éveil d'une toile : repos, elle ondule, elle s'éveille, elle retombe */
 const DU=11,eveil=t=>{const u=(t%DU+DU)%DU;return ez(cl((u-2.2)/2.4))*(1-ez(cl((u-8.6)/1.5)))};
 /* le Veilleur monte, chaque portrait s'éveille à son passage */
-function montee(c,t,o){const D=30,u=(t%D)/D,x=lp(-150,1040,cl(u*1.04)),p=o.p;ES.decor(c,t);for(let k=0;k<7;k++){const d=x-ES.PK[k][0],e=o.ev&&p?ez(cl((d+95)/70))*(1-ez(cl((d-95)/110))):0;ES.cadre(c,k,t,{e:k===6?0:e,loin:1})}ES.volee(c);if(p){const m=ES.veil(c,x,t,{});LB.da.glow(c,m&&m.lx||x+30,m&&m.ly||ES.sy(x)-80,70,'255,224,140',.22)}ES.air(c,t)}
+function montee(c,t,o){const D=36,u=(t%D)/D,x=lp(-250,1210,u),p=o.p;ES.decor(c,t);for(let k=0;k<7;k++){const d=x-ES.PK[k][0],e=o.ev&&p?ez(cl((d+95)/70))*(1-ez(cl((d-95)/110))):0;ES.cadre(c,k,t,{e:k===6?0:e,loin:1})}ES.volee(c);if(p){const m=ES.monte(c,x,t);LB.da.glow(c,m&&m.lx||x+30,m&&m.ly||ES.sy(x)-80,70,'255,224,140',.22)}ES.air(c,t)}
 function gros(k){return(c,t,o)=>{const [x,y]=ES.PK[k];cam(c,2.55,Math.max(66,Math.min(894,x)),y+3);ES.decor(c,t);for(const q of [k-1,k+1])if(ES.PK[q])ES.cadre(c,q,t,{loin:1});ES.cadre(c,k,t,{e:o.ev?eveil(t):0});ES.volee(c);ES.air(c,t)}}
 /* deux toiles identiques. À gauche la lanterne bat ; à droite elle reste fixe, et rien ne passe le cadre */
 function paire(c,t,o){const n=Math.floor(t/DU),k=[2,0,1,3,5,4][((n%6)+6)%6],e=o.ev?eveil(t):0;ES.paire(c);
