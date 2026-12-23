@@ -69,20 +69,24 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   ...recul(1.23,1,{hx:-14,hy:20,b:-.06,v:-.05,a:-.08,te:.04,H:[0,0],N:[14,-14],F:[-30,0,0]}),
   [1.62,{F:[-30,0,0]}],[1.72,{F:[-14,-16,0]}],[1.82,{F:[0,0,0]},'i']]);
  /* la rage : cri de tout le corps ; chaque jet lui déchire un endroit différent, il se tord autour, le jet part, le recul le repousse ; pour le rocher il appelle le ciel et l'abat */
- const J=1,RK0=J+.9*3+.75,jet=(i,c,e)=>{const s=J+.9*i;return[[s+.12,{...N0,hy:8}],[s+.36,c],[s+.44,c],[s+.52,e,'o'],[s+.7,{...e,hx:e.hx*.8,hy:e.hy+4}]]};
- const RAGE=P_([
+ const J=1,RK0=J+.9*3+.75,jet=(i,c,e)=>{const s=J+.9*i;return[[s+.12,{...N0,hy:8}],[s+.36,c],[s+.44,c],[s+.52,e,'o'],[s+.7,{...e,hx:e.hx*.8,hy:e.hy+4}],...(i<3?[[s+.84,{...e,hx:e.hx*.7,hy:e.hy+3}]]:[])]};
+ const RAGE_=rk=>P_([
+  [0,{ng:0,ns:-1,dN:0,dF:0}],
   [.18,{hx:8,hy:26,b:-.05,v:-.08,a:-.14,te:-.06,H:[36,-20],N:[-28,-24],no:-.1,wL:.24,wR:.24,pL:.34,pR:.34,foy:.6}],[.32,{hx:12,hy:30,b:-.06,v:-.09,a:-.16,te:-.12}],
   [.36,{P:[0,0,0]}],[.46,{hx:-8,hy:12,b:.05,v:.08,a:.14,te:.3,ja:6,H:[-50,-90],N:[74,-104],no:.6,ho:.6,wL:-.66,wR:-.6,pL:0,pR:0,pl:.36,pr:-.34,feu:.24,foy:.6,yeux:1,ca:.3,q:[6,-50,100,-124,66,-200]},'o'],
   [.62,{te:.38,H:[-44,-82],N:[68,-94],wL:-.5,wR:-.46}],[.78,{te:.28,wL:-.6,wR:-.54,hx:-10,hy:14}],[.94,{te:.1,ja:4,a:.06,v:.04,b:.02,H:[-20,-40],N:[30,-50],wL:-.2,wR:-.2,feu:.14}],
-  ...jet(0,{hx:14,hy:18,b:.0,v:-.06,a:-.13,te:-.04,ja:0,H:[52,-26],N:[-62,-44],no:-.1,ho:0,wL:.2,wR:.2,pl:-.1,pr:.1,foy:.5,ca:.3,feu:.07,yeux:.6,q:[0,0,10,-6,6,6]},{hx:-4,hy:10,b:.05,v:.09,a:.17,te:.2,ja:7,H:[16,-68],N:[80,-26],no:.6,ho:.6,wL:-.44,wR:-.4,pl:.3,pr:-.3,foy:.8,ca:.5,feu:.17,q:[6,-20,46,-50,40,-90]}),
-  ...jet(1,{hx:16,hy:12,b:.04,v:.05,a:.1,te:-.28,ja:0,H:[20,-46],N:[-60,-58],no:0,wL:.16,wR:.16,foy:.2,ca:.4,feu:.17},{hx:-14,hy:24,b:-.08,v:-.08,a:-.12,te:.26,ja:12,H:[24,-14],N:[54,-40],no:.6,wL:-.3,wR:-.26,feu:.28,ca:.6,q:[4,-20,60,-50,46,-90]}),
-  ...jet(2,{hx:20,hy:26,b:.05,v:-.06,a:-.18,te:.02,ja:0,H:[40,26],N:[10,-30],no:0,wL:.2,wR:.2,ca:.4,feu:.07},{hx:-22,hy:14,b:.09,v:.02,a:.03,te:.12,ja:8,H:[-30,-54],N:[58,-60],no:.6,wL:-.36,wR:-.34,ca:.6,feu:.17,q:[-4,-16,40,-30,24,-70]}),
-  ...jet(3,{hx:24,hy:30,b:-.02,v:-.1,a:-.2,te:-.02,ja:0,H:[44,6],N:[-70,-10],no:-.1,wL:.26,wR:.26,ca:.5,feu:.07},{hx:-10,hy:12,b:.07,v:.11,a:.16,te:.24,ja:14,H:[-20,-76],N:[84,-30],no:.6,ho:.6,wL:-.5,wR:-.46,pl:.3,pr:-.3,ca:.7,feu:.28,q:[6,-26,60,-60,50,-120]}),
-  /* le rocher : ramassé, puis les deux bras au ciel, la faille s'ouvre ; il abat les bras, le bloc tombe */
+  /* chaque jet sort d'un endroit qui peut cracher du feu : le poing lointain, la gueule, le poing proche, puis la poitrine qu'il s'ouvre des deux mains. c : la charge, le feu y monte ; e : le corps entier l'y jette */
+  ...jet(0,{hx:22,hy:12,b:.04,v:.07,a:.15,te:-.12,ja:2,H:[74,-40],N:[-30,-20],no:0,ho:0,wL:.1,wR:.1,pl:.26,pr:-.1,dF:16,foy:.3,ca:.3,feu:.07,yeux:.6,ng:0,ns:-1,dN:0,q:[0,0,10,-6,6,6]},{hx:-30,hy:24,b:-.1,v:-.1,a:-.14,te:.12,ja:9,H:[-92,14],N:[44,-40],no:.6,wL:.2,wR:-.3,pl:-.1,pr:.1,dF:-18,foy:.3,ca:.5,feu:.17,q:[6,-20,56,-50,50,-90]}),
+  ...jet(1,{hx:26,hy:4,b:.07,v:.1,a:.2,te:-.12,ja:5,H:[30,-44],N:[44,-14],no:.5,ho:.4,wL:-.34,wR:-.3,pl:.2,pr:-.2,dF:0,foy:.8,ca:.4,feu:-.1},{hx:-26,hy:32,b:-.15,v:-.14,a:-.2,te:.21,ja:17,H:[14,24],N:[56,-14],no:.6,wL:.34,wR:.34,pl:-.06,pr:.1,foy:.6,feu:.4,ca:.6,q:[8,-36,80,-60,66,-120]}),
+  ...jet(2,{hx:24,hy:14,b:.05,v:.08,a:.16,te:-.12,ja:3,H:[-6,-6],N:[34,-44],no:0,ng:1,ns:-1,dN:14,wL:.1,wR:.16,pl:0,pr:-.24,foy:.3,ca:.5,feu:.07},{hx:-30,hy:20,b:-.1,v:-.07,a:-.07,te:.1,ja:10,H:[60,10],N:[-226,-12],ng:1,dN:-56,dF:8,wL:-.3,wR:.2,pl:.1,pr:.14,foy:.3,ca:.6,feu:.2,q:[8,-30,70,-60,60,-110]}),
+  ...jet(3,{hx:10,hy:34,b:-.06,v:-.1,a:-.2,te:-.04,ja:2,H:[92,-34],N:[-92,-52],ng:0,no:.2,ho:.2,dN:0,dF:0,wL:.3,wR:.3,pl:-.1,pr:.1,foy:1,ca:.6,feu:.07},{hx:-14,hy:14,b:.06,v:.1,a:.15,te:.24,ja:16,H:[-16,-86],N:[60,-78],no:.7,ho:.7,wL:-.6,wR:-.56,pl:.36,pr:-.34,foy:1,ca:.8,feu:.4,q:[6,-26,60,-60,50,-120]}),
+  [RK0,{ng:0}],
+  /* sans rocher : le feu tombe, il reprend appui et voit la lumière venir sous le pont */
+  ...(rk?[/* le rocher : ramassé, puis les deux bras au ciel, la faille s'ouvre ; il abat les bras, le bloc tombe */
   [RK0+.12,{hx:4,hy:26,b:-.06,v:-.06,a:-.1,te:-.04,ja:2,H:[16,-10],N:[0,-10],no:0,wL:.2,wR:.2}],[RK0+.34,{hx:14,hy:2,b:.07,v:.1,a:.17,te:.24,ja:16,H:[46,-150],N:[50,-190],no:.6,ho:.6,wL:-.56,wR:-.5,pl:.42,pr:-.4,foy:.6,feu:.24,ca:.5,yeux:1,q:[0,-6,24,-20,30,-60]}],
   [RK0+.58,{hx:18,hy:0,b:.09,v:.12,a:.2,te:.28,H:[54,-156],N:[56,-196],ja:18}],[RK0+.6,{F:[0,0,0]}],[RK0+.74,{F:[-10,-26,.3]}],
   [RK0+.86,{F:[-26,0,0]},'i'],[RK0+.9,{hx:-24,hy:40,b:-.18,v:-.16,a:-.24,te:.12,ja:18,H:[-104,34],N:[-60,34],no:.2,ho:0,wL:.34,wR:.34,pl:-.06,pr:.1,foy:.4,feu:.14,q:[4,-50,90,-100,60,-160]},'i'],
-  [RK0+1.1,{hx:-20,hy:42,te:.02,ja:10,F:[-26,0,0]}]]);
+  [RK0+1.1,{hx:-20,hy:42,te:.02,ja:10,F:[-26,0,0]}]]:[[RK0+.18,{hx:-8,hy:18}],[RK0+.5,{...N0,hx:6,hy:16,b:-.02,v:-.03,a:-.05,te:.1,ja:0,H:[14,-6],N:[-16,-8],foy:.3,ca:.3,yeux:.3,feu:.07}],[RK0+.8,{te:-.08}],[RK0+1.05,{hx:10,hy:10,b:.02,v:.03,a:.05,te:-.12,ja:5,H:[4,-26],N:[10,-26],no:.5,ho:.4,wL:-.24,wR:-.2}]])]),RAGE=RAGE_(1),RAGEB=RAGE_(0);
  /* ---- la Fonderie : rien ne le porte que ses ailes ; quand elles s'abattent il monte, quand elles se lèvent il s'enfonce, et ses jambes suivent avec retard ---- */
  const bat=(t,k)=>[[t-.2,{rx:22*k,ry:32*k,b:.09*k,v:.09*k,a:.17*k,te:-.18*k,ja:3,H:[10,-74],N:[30,-84],no:.5,ho:.4,wL:-.72*k,wR:-.68*k,F:[0,-14*k,.1],P:[4,-14*k,.1],q:[4,10,0,20,-10,30],pl:.24*k,pr:-.24*k,foy:.3}],
   [t-.08,{wL:-.8*k,wR:-.74*k,rx:26*k}],[t+.07,{wL:.62*k,wR:.58*k,pl:-.1,pr:.1},'i'],
@@ -127,7 +131,7 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   marteau:()=>[MARTEAU,lit({sw1w:0,sw1:.9,swgap:1.2,sw2w:1.65,sw2:2.05,orb:2.35,swrec:2.35,hurt:3.3},G.boss)],
   boule:()=>[BOULE,lit({windup:0,strike:.75,rebound:1.25,stagger:1.67},G.boss)],
   souffle:()=>[SOUFFLE,lit({fl_in:0,fl_out:.6,fl_stab:.85,hurt:1.23},G.boss)],
-  rage:()=>{const b=G.boss,i=G.fy?G.fy.i:0,s=J+.9*i;return[RAGE,b.s==='fy_gap'?s-.15+b.t:lit({fy_roar:0,fy_t:s,fy_j:s+.45,rk_t:RK0,rk_j:RK0+.5},b)]},
+  rage:()=>{const b=G.boss,i=G.fy?G.fy.i:0,s=J+.9*i;if(b.s==='fy_cast')return[RAGEB,RK0+b.t];return[RAGE,b.s==='fy_gap'?s-.15+b.t:lit({fy_roar:0,fy_t:s,fy_j:s+.45,rk_t:RK0,rk_j:RK0+.5},b)]},
   ailes:()=>Q.cn||Q.boss.s==='hurt'?choc2():[AILES,Q.atk?Q.atk.t:null],
   debris:()=>Q.cn||Q.boss.s==='hurt'?choc2():[DEBRIS,Q.atk?Q.atk.t:null],
   cri:()=>[CRI2,Q.boss.s==='rage'?Q.boss.t:null],
@@ -174,16 +178,51 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   if(p.ja>12&&!reduce){const w=sin(o.t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
   if(ph===2){p.bas=1e9;const f=Q.atk?tailTip().strike:0;if(f>0){for(let i=0;i<6;i++)p.q[i]-=(i%2?sy:sx)*f;p.qk=60*(1-f);p.vieQ=.7*(1-f)}}
   if(o.tip&&!(o.ham&&o.ham.s>=.999)){p.bo=1;p.bk=1;p.bt=[o.tip[0]-sx,o.tip[1]-sy];p.bs=(o.sag||0)*1.3}
-  p.nAv=1;if(geste==='marteau')manche(p,d,g.t,ex,ey,s,sx,sy);
-  p.dos=(k,M)=>ailes(k,M,g.K,g.t,d,o,ph,AL[0],AL[1]);
+  p.nAv=1;if(geste==='marteau')manche(p,d,g.t,ex,ey,s,sx,sy);if(geste==='rage'){p.dN=(p.dN||0)+d.dN;p.dF=(p.dF||0)+d.dF;p.ng=cl(d.ng);p.ns=d.ns;p.fDer=0}
+  p.dos=(k,M)=>{ailes(k,M,g.K,g.t,d,o,ph,AL[0],AL[1]);if(geste==='rage')feuDos(k,M,o.t||0)};
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)],t=o.t;for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}
   c.restore();
   const S=q=>[q[0]+sx,q[1]+sy],tq=(x,y)=>S(r.T((x+46)/1.08-46,(y+230)/1.08-230)),rig={far:S(r.far),near:S(r.near),fa:{W:S(r.loin)},na:{W:S(r.proche)},hpt:tq,mouth:S(r.T(-49.6,-200+p.ja*.4)),gueule:S(r.gueule),coeur:S(r.coeur),pt:(x,y)=>S(r.A(x,y)),head:S(p.ham?[p.ham.x,p.ham.y]:r.A(94,-256)),P:S(p.main||r.A(94,-256)),dir:[1,0],applyM:()=>{}};
-  sol={p,r,ph,sx,sy};if(ph===1)plaies(r,q=>[ex+(q[0]+sx)*s,ey+(q[1]+sy)*s]);if(o.front)o.front(rig);return rig}
- /* chaque jet sort d'une plaie du corps : elle bouge avec lui ; l'impact ne change pas */
- const JO=JET_O.map(q=>q.slice()),PL=[[ 'A',-14,-195],['T',-62,-232],['B',-44,-112],['A',-34,-150]];
- function plaies(r,W){PL.forEach(([k,x,y],i)=>{const q=W(r[k](x,y));JET_O[i][0]=q[0];JET_O[i][1]=q[1]})}
+  sol={p,r,ph,sx,sy};if(ph===1)plaies(r,q=>[ex+(q[0]+sx)*s,ey+(q[1]+sy)*s]);if(geste==='rage'){c.save();c.translate(sx,sy);feuCorps(c,r,p,o.t||0);c.restore()}if(o.front)o.front(rig);return rig}
+ /* RAGE_FEU : tout le feu de la rage sort de lui. La bouche de chaque jet est un point du corps et bouge avec lui ; l'impact ne change pas */
+ const JO=JET_O.map(q=>q.slice()),FO=[-20,-168],SE=1.1;let BO=null;
+ const bout=([E,W],l)=>{const x=W[0]-E[0],y=W[1]-E[1],n=Math.hypot(x,y)||1;return[W[0]+x/n*l,W[1]+y/n*l]};
+ function plaies(r,W){const [f,n]=r.plaies.bras,L=[bout(f,20),r.gueule,bout(n,22),r.A(...FO)].map(W);L.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});BO={bras:[f.map(W),null,n.map(W)],ang:r.ang}}
+ const flE=(c,x,y,w,h,l,ph)=>FXN.flamme(c,x,y,w,h,l,ph),enRage=()=>geste==='rage'&&!!cours();
+ /* le cri : l'embrasement part des épaules, du dos, des avant-bras et des pieds */
+ const cri=()=>{let k=0;for(const e of RP.ev)if(e.k==='rugi'){const u=RP.clk-e.t0;k=Math.max(k,cl(u/.22)*(1-ez((u-.6)/.5)))}return k},
+  EP=[[-100,-236,18,84,-28],[-70,-252,24,124,-24],[-30,-262,20,100,-8],[34,-262,24,120,8],[72,-256,28,150,18],[106,-242,20,108,30]];
+ function feuDos(c,M,t){const f=RP.f*.55+.6*cri();if(f<.02)return;const A=M.A,a=Math.atan2(A[1],A[0]);for(const [i,q] of EP.entries()){const x=A[0]*q[0]+A[2]*q[1]+A[4],y=A[1]*q[0]+A[3]*q[1]+A[5];flE(c,x,y+10,q[2],q[3]*f*(.86+.14*sin(t*9+i*2)),q[4]+a*30,t*11+i*1.7)}}
+ function feuCorps(c,r,p,t){const f=RP.f,k=cri(),h=f*.5+k;if(h<.03)return;
+  for(const [n,[E,W]] of r.plaies.bras.entries())for(let i=0;i<3;i++){const u=.3+.27*i;flE(c,lerp(E[0],W[0],u),lerp(E[1],W[1],u)-9,6,(10+26*h)*Math.min(1,h*1.6)*(.8+.2*sin(t*14+i*2+n)),6,t*13+i*1.9+n)}
+  for(const [n,q] of [p.F,p.P].entries()){const y=Math.min(-1,q[1]+(n?25:35));[[-44,12,22],[-30,17,46],[-14,13,28],[16,16,40],[29,11,20]].forEach(([x,w,z],i)=>flE(c,q[0]+x,y+4,w,z*(f*.6+1.7*k)*(.8+.2*sin(t*15+i+n*3)),x<0?-7:7,t*13+i+n*2))}}
+ /* la bouche d'un jet, k de 0 à 1 : le feu court le long du bras jusqu'au poing, déborde de la gueule, ou fend la poitrine entre ses mains */
+ function charge(o,k,t){const i=JET_O.indexOf(o),x=o[0],y=o[1],e=ez(k),c=ctx;if(i<0||!BO)return;c.save();colGlow(c,x,y,(26+44*e)*SE,'255,150,60',.5*e);
+  if(i===0||i===2){const [E,W]=BO.bras[i];for(let j=0;j<5;j++){const u=(t*2.2+j*.2)%1;if(u>e*1.4)continue;flE(c,lerp(E[0],W[0],u),lerp(E[1],W[1],u)-8,5+3*u,(12+20*u)*e,8*(1-u),t*15+j)}
+   [[-10,4,9,30],[9,6,9,28],[0,-2,13,46]].forEach(([a,b,w,h],j)=>flE(c,x+a,y+b+6,w*(.4+.6*e),h*e*(.85+.15*sin(t*17+j*2)),a*.5,t*15+j*2))}
+  else if(i===1)[[-16,2,7,26],[14,3,7,24],[-2,5,11,34]].forEach(([a,b,w,h],j)=>flE(c,x+a,y+b,w*(.4+.6*e),h*e*(.8+.2*sin(t*19+j*2)),a*.7,t*16+j*2));
+  else fente(c,x,y,e*.62,t);
+  if(!reduce)for(let j=0;j<9;j++){const an=j*2.4+.3,ph=(t*1.7+j*.137)%1,d=(1-ph)*(46+22*e)+7,s=(1.6+2.4*ph)*e;c.fillStyle=j%3?'#ff9a35':'#ffe08a';c.beginPath();c.ellipse(x+cos(an)*d,y+sin(an)*d*.8,s*1.7,s*.7,an,0,TAU);c.fill()}
+  c.restore()}
+ /* la poitrine qui s'ouvre : une déchirure de lumière dans la pierre, en aplats, qui suit l'axe du torse */
+ const FT=[[0,-34],[7,-20],[4,-10],[13,0],[7,11],[9,20],[1,34],[-6,20],[-3,11],[-13,2],[-6,-9],[-9,-20]];
+ function fente(c,x,y,e,t){if(e<.02)return;c.save();c.translate(x,y);c.rotate(BO.ang);['#8e2418','#d4501f','#ff9a35','#fff0b4'].forEach((q,j)=>{const w=(1.5-.36*j)*e*(1+.05*sin(t*21+j)),h=(1.12-.17*j)*(.35+.65*e);c.fillStyle=q;c.beginPath();FT.forEach(([a,b],n)=>n?c.lineTo(a*w,b*h):c.moveTo(a*w,b*h));c.closePath();c.fill()});c.restore();
+  [[-8,-10,6,24],[8,-4,6,22]].forEach(([a,b,w,h],j)=>flE(c,x+a*e,y+b,w*e,h*e*(.8+.2*sin(t*18+j*3)),a,t*16+j*2))}
+ /* le jet commun (LB.fx.jet), mais né aussi large que sa bouche : il l'emplit avant de s'étirer. lb : demi-largeur au départ */
+ const LG=[1,.76,.52,.27],T4=['#8e2418','#d4501f','#ff9a35','#ffe08a'],BT=[-.72,.55,-.42,.2,-.12,.95,.16,.3,.44,.72,.78,.18];
+ function jetL(c,o,f,wd,lb,t,al){const dx=f[0]-o[0],dy=f[1]-o[1],L=Math.hypot(dx,dy);if(L<4||al<.01)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,N=12,m=Math.min(1,L/50),b0=lb*(.5+.5*m),b1=Math.max(b0,wd*(.35+.65*Math.min(1,L/130)));c.save();c.globalAlpha=cl(al);
+  if(!LB.lowMem)for(let i=0;i<6;i++){const v=.24+i*.13,q=(t*1.6+i*.37)%1,w=b1*v*.7,r=(8+b1*.34*v)*(1-q*.35)*m;c.fillStyle=i%2?'#3b1c36':'#54263a';c.beginPath();c.ellipse(o[0]+dx*v+nx*w-ux*q*14,o[1]+dy*v+ny*w-q*22-b1*.24*v,r*1.35,r,0,0,TAU);c.fill()}
+  T4.forEach((col,j)=>{const g=LG[j],l=1-j*.045,B=[[],[]];for(let i=0;i<=N;i++){const v=i/N*l,W=lerp(b0,b1,Math.pow(v,.75))*g,sw=sin(t*17-v*8)*7*v;for(const n of [0,1]){const h=(n?-1:1)*W*(1+.12*v*sin(t*21-i*2.1+j*.6+n*2.4)+.04*sin(t*30+n))+sw;B[n].push([o[0]+dx*v+nx*h,o[1]+dy*v+ny*h])}}
+   const fw=b1*g,s=sin(t*17-l*8)*7*l,ex=o[0]+dx*l+nx*s,ey=o[1]+dy*l+ny*s,a=B[0],b=B[1],r0=b0*g,k=.9;
+   c.fillStyle=col;c.beginPath();c.moveTo(b[0][0],b[0][1]);c.bezierCurveTo(b[0][0]-ux*r0*k,b[0][1]-uy*r0*k,a[0][0]-ux*r0*k,a[0][1]-uy*r0*k,a[0][0],a[0][1]);
+   const bord=(P,i,q,sg)=>{const h=fw*(.1+.18*Math.max(i,q)/N)*Math.max(i,q)/N,x=P[q][0],y=P[q][1],z=P[i];c.quadraticCurveTo((z[0]+x)/2+sg*nx*h+ux*h*.5,(z[1]+y)/2+sg*ny*h+uy*h*.5,x,y)};
+   for(let i=1;i<=N;i++)bord(a,i-1,i,1);
+   for(let i=BT.length-2;i>=0;i-=2){const z=BT[i+1]*(1+.18*sin(t*24+i+j));c.lineTo(ex+nx*fw*BT[i]+ux*fw*z,ey+ny*fw*BT[i]+uy*fw*z)}
+   c.lineTo(b[N][0],b[N][1]);for(let i=N-1;i>=0;i--)bord(b,i+1,i,-1);c.closePath();c.fill()});
+  if(!LB.lowMem)for(let i=0;i<8;i++){const q=(t*2.4+i*.29)%1,v=.25+.7*((i*.37+q*.3)%1),w=(i%2?1:-1)*(b1*(.4+.6*v)*(1.05+q*.5)+4),x=o[0]+dx*v+nx*w,y=o[1]+dy*v+ny*w,z=(10-q*8)*(.5+v*.6);c.fillStyle=T4[i%3?1:2];c.beginPath();c.ellipse(x,y,z*1.5,z*.45,Math.atan2(uy,ux)+(i%2?.3:-.3),0,TAU);c.fill()}
+  c.restore()}
+ function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;if(i===3){c.save();c.globalAlpha=cl(al);fente(c,o[0],o[1],1,t);c.restore()}jetL(c,o,f,14+w*30,[13,15,14,17][Math.max(0,i)],t,al)}
  const range=()=>JO.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});
  /* une ombre sous chaque pied, là où il est vraiment */
  function ombre(c,o,x0,y0,s,k){const g=cours();if(!g||Q&&!R)return O0(c,o,x0,y0,s,k);const [X0,Y0]=org(),d=g.K(g.t);return O0(c,{fx:(o.fx||0)+d.F[0],fl:(o.fl||0)-d.F[1],fa:o.fa,nx:(o.nx||0)+d.P[0],nl:(o.nl||0)-d.P[1],na:o.na},X0+d.hx*.4*s,Y0,s,1)}
@@ -201,5 +240,8 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  /* la poussière de ses appuis : le pied qui tombe, le recul rattrapé, le vent de ses ailes au ras du sol */
  const PAS={marteau:[[1.02,-94,.9],[2.17,-108,1]],boule:[[.9,-98,.8],[1.94,112,.7]],souffle:[[.65,-92,.8],[1.5,112,.7]],rage:[[RK0+.86,-88,1]],souffle3:[[.55,-92,.8]],ondes:[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]};
  function poussiere(){const g=cours(),L=PAS[geste];if(!g||!L)return;const [X0,,s]=org();L.forEach(([a,x,k],i)=>{const u=g.t-a;if(u>0&&u<1.3)rouleau(ctx,D,X0+x*s,u,k,500+i*7,0,.8,R?['#6d74a6','#aab2d8']:null)})}
+  {const jC=jetCharge,fJ=flameJet,rD=COLFX.rageDerriere,rS=COLFX.rageSol,rG=FXN.rugi;
+  jetCharge=(o,k,t)=>enRage()?charge(o,k,t):jC(o,k,t);flameJet=(o,f,al,w)=>enRage()?depart(o,f,al,w,reduce?0:G.time):fJ(o,f,al,w);
+  COLFX.rageDerriere=(c,t,f)=>enRage()?0:rD(c,t,f);COLFX.rageSol=(c,t,f)=>enRage()?0:rS(c,t,f);FXN.rugi=(c,e,u,t)=>enRage()?0:rG(c,e,u,t)}
  const dH=drawFlame,dH3=drawHits3;drawFlame=()=>{poussiere();dH()};drawHits3=()=>{poussiere();dH3()};
  return{regle(a,g){on=a;geste=g;M0=null;range()},cours,PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
