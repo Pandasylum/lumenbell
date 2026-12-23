@@ -48,7 +48,7 @@ function cape(c,P,t,G){const L=P.bl?Q.cape1:AG.Q.cape,[x,y,w,h]=L._b,n=26,k=L.wi
   D=u=>{const v=cl((u-.18)/.82);return[Math.sin(t*1.25-u*2.3)*5*u*u+Math.sin(t*2.1-u*3.4)*1.5*u*u+W*v*v*(1+.1*Math.sin(t*9-u*6)*Math.min(1,Math.abs(W)/30))+dx0*(1-v)*(1-v*.3),lp(dy0,0,v)-Math.abs(W)*.34*v*v*v-lv*v*v]};
   let a=D(0);for(let i=0;i<n;i++){const b=D((i+1)/n),H=h/n,Y=y+i*H,sy=(H+b[1]-a[1])/H;c.save();c.transform(1,0,(b[0]-a[0])/H/Math.max(.05,sy),1,0,0);const Y0=Y+a[1];c.translate(a[0]-(b[0]-a[0])/H/Math.max(.05,sy)*Y0,0);if(sy>.02)c.drawImage(L,0,i*L.height/n,L.width,Math.min(L.height/n+1.5,L.height-i*L.height/n),x,Y0,w,(H+1.5/k)*sy);c.restore();a=b}}
 /* le buste en deux parts : le haut suit le bassin ; la jupe s'écrase quand il se baisse */
-function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=Math.max(.35,1-P.dy/62);c.drawImage(L,0,0,L.width,cut*k,x,y,w,cut+.4);c.drawImage(L,0,cut*k,L.width,(h-cut)*k,x,HY,w,(h-cut)*q)}
+function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=lp(Math.max(.35,1-P.dy/62),.92,P.ju||0);/* ju 1 : couché, la jupe n'est plus tassée */c.drawImage(L,0,0,L.width,cut*k,x,y,w,cut+.4);c.drawImage(L,0,cut*k,L.width,(h-cut)*k,x,HY,w,(h-cut)*q)}
 /* v vitesse du corps, vl vitesse de la main à la lanterne (balancement) */
 function draw(c,P,t,o){o=o||{};const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
   /* appui : une ombre large et légère, puis une ombre franche sous chaque semelle */

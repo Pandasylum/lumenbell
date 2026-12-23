@@ -17,7 +17,7 @@ rage1b:"Proposé. Rage 1, à 3, 5 ou 8 PV : bloquer, bloquer, sauter, sauter, te
 rage2b:"Proposé. Rage 2, Difficile seulement, à 5 PV : bloquer, sauter, tenir, bloquer, bloquer. La silhouette quitte le géant et frappe de son côté, un coup chacun. Le contre fend le heaume : dessous, le visage du vieil homme.",
 relais2:"Proposé, Difficile seulement. Bloquer, sauter, bloquer, sauter. Le géant et la silhouette se passent les coups. Jamais deux ensemble.",
 ultime2:"Proposé. Ultime, à 1 PV : bloquer, bloquer, sauter, tenir, rien, bloquer. La lame monte pour achever, le vieil homme retient le bras. Un temps sans geste, puis le dernier coup. La lame casse. En Facile et Normal, le heaume s'ouvre ici.",
-fin2:"Proposé. La lame redevient barre. Le géant se traîne jusqu'au lit, la silhouette sort de lui, sa lanterne s'éteint, elle monte vers la coupole. Puis la lumière du géant s'éteint, une main près du corps.",
+fin2:"Proposé. Le coup le cabre, sa lame s'éteint et redevient barre, son genou cède. Il se traîne jusqu'au lit. La silhouette sort du corps du vieil homme, sa lanterne s'éteint, elle monte vers la coupole. Alors il se couche dans le creux où il dormait, la main sur le lit. Son cœur s'éteint en dernier et la cendre les recouvre.",
 blessures1:"Proposé. Genou cassé, il s'appuie sur sa barre et boite ; bâton brisé, le vieil homme se tient plus bas. L'épaulière et le dos ouverts de la phase II restent.",
 blessures2:"Proposé. Plastron ouvert ; heaume fendu sur le visage du vieil homme ; lame brisée. À chaque fois il se tient plus bas et lève la lame moins haut."};
 const PLANS3=[pEntree3,pA1,pA2,pA3,pAM,pR1,pR2,pNais,pB1,pB2,pB3,pB4,pBM,pBR1,pBR2,pBRel,pBU,pFin3,pBl1,pBl2];
