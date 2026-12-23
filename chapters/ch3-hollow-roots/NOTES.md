@@ -45,4 +45,13 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 - 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
 
+## 23 déc. 2026 · Mort du Cerf
+`FC` (`45-p3-corps.js`) : poses et corps, tout est fonction du temps depuis le contre. `FIN_` (`48-p3-fx.js`) : scène, caméra, Veilleur. Instants : `SP.p3b.ultc.f`. Piège : un sprite cuit par `BN.spr` est rendu à 0 quand la phase libère sa mémoire, vérifier sa largeur avant de le garder. Décision `docs/decisions/2026-12-23-c3-cerf-fin.md`.
 - 23 déc. 2026 : leçon du Promeneur alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+- 23 déc. 2026 : défaites des phases I et II (docs/decisions/2026-12-23-c3-defaites.md) ; `BDS` (29-fin-egares.js) est relevé au dessin : à refaire si un geste ou un corps change.
+
+## 2026-12-23 · Blessures v2 (Égarés, chef)
+- `EB` (dans `25-egares-corps.js`) : écorce arrachée, chemise, visage, racines, posture, choc ; niveau `EB.nb(k)`, `o.nb` le force (cuisson d'avance). `EB.nr` : à la défaite, seules les racines déjà perdues en rage manquent, les autres tombent avec `FIN1`.
+- `RAM.CB` (dans `35-chef-corps.js`) : pièces blessées selon `o.brk` ; défaite et réveil de la phase III compris. Cuites pendant l'arrivée (`chauffe`, `36-chef-masse.js`).
+- Ni PV, ni timing, ni sort changés. Remplace les anciennes racines coupées (`CASSE`, `P1.casse`).

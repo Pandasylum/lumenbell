@@ -89,7 +89,6 @@
   RAM.acornQ=(c,x,y,s,rot,sap)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(s*.84,s*.84);bake(c,'acorn',[-28,-40,56,80],acArt);if(sap>.03)sv(c,[[-3,3],[3,10],[-2,16],[1,25]],sap,2);c.restore()};
 
   /* ---------- la chute : le bâton lui échappe, bascule et se couche devant lui (longueur gardée) ---------- */
-  RAM.staffFall=(c,h,q,t)=>{const e=q*q,a=lerp(-1.9,-Math.PI+.02,e),b=[h[0]+10+118*sm(q),mx(h[1]+100,-7,sm(q*1.5))];b[1]=Math.min(-7,b[1]);RAM.staff(c,b,a,t,0,q<1?.5*Math.sin(q*9):0,0)};
 })();
 /* ================= RAGE 1 : LES BRAS-RACINES (v2) =================
    Un bras = un faisceau : un tronc noueux, deux grosses racines et deux fines qui s'enroulent autour, passent devant puis derrière,

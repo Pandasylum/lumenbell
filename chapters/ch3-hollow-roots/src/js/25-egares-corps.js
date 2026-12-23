@@ -68,14 +68,16 @@ function amorce(ms,fn){if(!AC){AC=document.createElement('canvas');AC.width=AC.h
 const LOIN=()=>HZ>.16;
 /* pièces cachées : OC = surfaces pleines (buste, jupe) des égarés placés devant, en pixels ; ce qui tombe entier dedans n'est pas dessiné */
 let OC=null;
+/* ENT : pièces posées entières ; penchées ou agrandies par une caméra, les pavés laissaient voir leurs coutures */
+let ENT=false;
 const dans=(P,Q)=>{for(let i=0;i<4;i++){const a=Q[i],b=Q[(i+1)&3],ex=b[0]-a[0],ey=b[1]-a[1];for(let j=0;j<8;j+=2)if(ex*(P[j+1]-a[1])-ey*(P[j]-a[0])<0)return false}return true};
 const cache=(m,x,y,w,h)=>{const ax=m.a*x+m.c*y+m.e,ay=m.b*x+m.d*y+m.f,bx=m.a*w,by=m.b*w,cx=m.c*h,cy=m.d*h,P=[ax,ay,ax+bx,ay+by,ax+bx+cx,ay+by+cy,ax+cx,ay+cy];for(const Q of OC)if(dans(P,Q))return true;return false};
 const cacheL=(L,e)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of L){if(p[0]<a)a=p[0];if(p[0]>c)c=p[0];if(p[1]<b)b=p[1];if(p[1]>d)d=p[1]}return cache(G.getTransform(),a-e,b-e,c-a+2*e,d-b+2*e)};
 
-const pose=(key,box,fn)=>{let s;if(LT&&!M.has(key+'|'+HZ+'|'+RES+'|'+LT+(MI<0?'m':''))&&(LB.prep.actif()||++BN>2)){const z=LT;LT=0;s=cuit(key,box,fn);LT=z}else s=cuit(key,box,fn);if(!s)return;const oc=OC&&OC.length?G.getTransform():null;if(oc&&cache(oc,s.x,s.y,s.w,s.h))return;const r=s.r;if(oc&&s.w*s.h>2400){const CS=26,W=s.e.width,H=s.e.height,R=[];let vu=0,tot=0;
+const pose=(key,box,fn)=>{let s;if(LT&&!M.has(key+'|'+HZ+'|'+RES+'|'+LT+(MI<0?'m':''))&&(LB.prep.actif()||++BN>2)){const z=LT;LT=0;s=cuit(key,box,fn);LT=z}else s=cuit(key,box,fn);if(!s)return;let oc=OC&&OC.length?G.getTransform():null;if(oc&&cache(oc,s.x,s.y,s.w,s.h))return;if(ENT)oc=null;const r=s.r;if(oc&&s.w*s.h>2400){const CS=26,W=s.e.width,H=s.e.height,R=[];let vu=0,tot=0;
       for(const q of s.p||[[0,0,W,H]]){const mx_=Math.max(1,Math.round(q[2]*r/CS)),my=Math.max(1,Math.round(q[3]*r/CS));for(let j=0;j<my;j++){let run=null;for(let i=0;i<mx_;i++){const x0=q[0]+Math.floor(q[2]*i/mx_),x1=Math.min(q[0]+q[2],q[0]+Math.floor(q[2]*(i+1)/mx_)+1),y0=q[1]+Math.floor(q[3]*j/my),y1=Math.min(q[1]+q[3],q[1]+Math.floor(q[3]*(j+1)/my)+1);tot++;if(cache(oc,s.x+x0*r,s.y+y0*r,(x1-x0)*r,(y1-y0)*r)){run=null;continue}vu++;if(run)run[2]=x1-run[0];else R.push(run=[x0,y0,x1-x0,y1-y0])}}}
       if(vu===0)return;if((tot-vu)*CS*CS/r/r>(R.length-(s.p?s.p.length:1))*PAV*1.2){for(const q of R)G.drawImage(s.e,q[0],q[1],q[2],q[3],s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r);return}}
-  if(!s.p){G.drawImage(s.e,s.x,s.y,s.w,s.h);return}for(const q of s.p)if(!oc||!cache(oc,s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r))G.drawImage(s.e,q[0],q[1],q[2],q[3],s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r)};
+  if(!s.p||ENT){G.drawImage(s.e,s.x,s.y,s.w,s.h);return}for(const q of s.p)if(!oc||!cache(oc,s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r))G.drawImage(s.e,q[0],q[1],q[2],q[3],s.x+q[0]*r,s.y+q[1]*r,q[2]*r,q[3]*r)};
 /* ---- lignes souples ---- */
 const cr=(P,n)=>{const R=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,f=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3);R.push([f(0),f(1)])}}R.push(P[P.length-1].slice());return R};
 function bords(L,wf){const n=L.length,A=[],B=[];for(let i=0;i<n;i++){const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=wf(i/(n-1)),nx=-dy/l,ny=dx/l;A.push([L[i][0]+nx*w[0],L[i][1]+ny*w[0],nx,ny]);B.push([L[i][0]-nx*w[1],L[i][1]-ny*w[1],-nx,-ny])}return[A,B]}
@@ -182,26 +184,20 @@ function racP(R){const p=new Path2D(),L=cr(R.p,9),br=[];
   else rubanP(p,L,R.w[0],R.w[1],.07);
   for(const [u,cô,l,w]of R.br||[]){const i=Math.round(u*(L.length-1)),a=L[i],b=L[Math.min(L.length-1,i+1)],an=Math.atan2(b[1]-a[1],b[0]-a[0]),q=an+cô*.75,q2=an+cô*.28,s=[a[0]-Math.cos(an)*w*.5,a[1]-Math.sin(an)*w*.5],B=cr([s,[a[0]+Math.cos(q)*l*.42,a[1]+Math.sin(q)*l*.42],[a[0]+Math.cos(q)*l*.62+Math.cos(q2)*l*.42,a[1]+Math.sin(q)*l*.62+Math.sin(q2)*l*.42]],5);rubanP(p,B,w*1.25,1.2,.05);br.push(B)}
   return{p,L,br}}
-/* blessures des rages (planche docs/planches/blessures-rages.html), pour ceux du premier rang : rage 1, chacun perd une racine ; rage 2 ou dernier assaut, le meneur perd toutes les siennes
-   et l'écorce de son épaule. Personne : [racine, blessure qui la casse, points gardés, largeur et bout de la cassure]. Elles restent en phase II (le chef rassemble les mêmes égarés). */
-const CASSE={3:[[1,1,2,17,[24,-68]],[0,2,2,17,[42,-46]],[2,2,2,14,[1,-54]]],4:[[1,1,2,17,[52,-40]]],5:[[0,1,3,16,[37,-108]]]};
-for(const k in CASSE)for(const [i,n,j,w,e]of CASSE[k]){const R=N9[k].rac[i];R.casse={n,R:{b:R.b,p:R.p.slice(0,j).concat([e]),w:[R.w[0],w],br:[],coupe:2,frais:1}}}
-/* blessure du moment : 0, 1 ou 2 */
-const blesse=()=>!S?0:S.ph===2?2:S.ph===1&&S.ble?S.ble.filter(a=>a!=null&&gt>=a).length:0;
 /* bois frais au bout d'une racine cassée : e = le bout, q = un point juste avant, w = demi-largeur */
 function fraisE(c,e,q,w){const an=Math.atan2(e[1]-q[1],e[0]-q[0])+Math.PI/2;c.save();c.translate(e[0],e[1]);c.rotate(an);
       const D=[[-w,5],[-w*.86,-5],[-w*.5,2],[-w*.2,-22],[w*.1,-3],[w*.36,-13],[w*.6,1],[w*.9,-8],[w,5]],f=(L,col)=>{c.fillStyle=col;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
       f(D,'#c0a266');f(D.map(([x,y])=>[x*.8+w*.18,y*.8+2]),'#8a6b3c');c.lineCap='round';for(let i=0;i<5;i++){const x=-w*.7+i*w*.35;c.strokeStyle=i%2?'#54391c':'#ecd9a4';c.lineWidth=1.3;c.beginPath();c.moveTo(x,6);c.lineTo(x+.4,[-1,-15,0,-7,-1][i]);c.stroke()}
       c.strokeStyle='#f7eabf';c.lineWidth=1.2;c.beginPath();D.slice(0,5).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore()}
 const boxR={};
-function racine(k,i,x){const R=x?N9[k].rac[i].casse.R:N9[k].rac[i],b=boxR[k+'.'+i]||(boxR[k+'.'+i]=(()=>{let a=0,b=0,c=0,d=0;for(const q of R.p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return[a-62,b-62,c-a+124,d-b+100]})());
+function racine(k,i,x){const R=x?EB.rR(k,i,x):N9[k].rac[i],b=boxR[k+'.'+i+(x||'')]||(boxR[k+'.'+i+(x||'')]=(()=>{let a=0,b=0,c=0,d=0;for(const q of R.p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return[a-62,b-62,c-a+124,d-b+100]})());
   return[b,c=>{const Q=racP(R),pal=i%2?BOISL:BOIS;
     vol(c,Q.p,pal,{bx:R.bb||(R.bb=(()=>{return'M'+R.p.map(q=>(q[0]-R.w[0]*.6)+' '+(q[1]-4)+' L'+(q[0]+R.w[0]*.6)+' '+(q[1]+4)).join(' L')})()),s:R.w[0]*.3,l:R.w[0]*.1,r:1.8,ra:.56,wa:.12,det:(c,p)=>{
       /* fil du bois : deux sillons qui suivent la racine, un nœud */
       const n=Q.L.length;for(const [o,w,a]of[[-.18,1.5,.7],[.2,1.2,.55]]){c.strokeStyle=pal[0];c.lineWidth=w;c.globalAlpha=a;c.lineCap='round';c.beginPath();for(let j=1;j<n*.78;j++){const u=j/(n-1),h=mix(R.w[0],R.w[1],u)*o,a=Q.L[j-1],b=Q.L[j],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=b[0]-(b[1]-a[1])/l*h+Math.sin(j*1.7)*.8,y=b[1]+(b[0]-a[0])/l*h;j===1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}c.globalAlpha=1;
       if(R.trou){c.fillStyle='#070503';c.beginPath();c.ellipse(9,-56,9,15,.12,0,TA);c.fill();c.strokeStyle=pal[3];c.lineWidth=2;c.beginPath();c.ellipse(9,-56,10,16,.12,1.7,4.4);c.stroke()}
       if(R.coupe===1){const e=Q.L[n-1];c.save();c.translate(e[0],e[1]);c.fillStyle='#8d7549';c.beginPath();c.ellipse(-1,1,R.w[1]*.5,5,.25,0,TA);c.fill();c.strokeStyle='#4a381f';c.lineWidth=1.1;for(const r of[.62,.3]){c.beginPath();c.ellipse(-1,1,R.w[1]*.5*r,5*r,.25,0,TA);c.stroke()}c.restore()}}});
-    if(R.frais)fraisE(c,Q.L[Q.L.length-1],Q.L[Q.L.length-3],R.w[1]/2);
+    if(R.v2)EB.bout(c,Q.L[Q.L.length-1],Q.L[Q.L.length-3],R.w[1]/2);
     if(R.coupe===1){const e=Q.L[Q.L.length-1];c.save();c.translate(e[0],e[1]);c.fillStyle='#8d7549';c.beginPath();c.ellipse(0,0,R.w[1]*.5,5.5,.2,0,TA);c.fill();c.strokeStyle='#4a381f';c.lineWidth=1.2;for(const r of[.66,.34]){c.beginPath();c.ellipse(0,0,R.w[1]*.5*r,5.5*r,.2,0,TA);c.stroke()}c.strokeStyle=RIM;c.globalAlpha=.6;c.beginPath();c.ellipse(0,0,R.w[1]*.5,5.5,.2,3.6,6.1);c.stroke();c.restore()}
   },c=>{const Q=racP(R);c.lineCap='round';c.lineJoin='round';for(const [w,col]of[[5,'#26380f'],[2.6,SEVE],[1,'#f0ffbe']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();Q.L.slice(0,-3).forEach((q,j)=>j?c.lineTo(q[0]+Math.sin(j*1.9)*1.6,q[1]):c.moveTo(q[0],q[1]));for(const B of Q.br)B.slice(0,-3).forEach((q,j)=>j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}]}
 /* tronc : le tissu du buste, une seule masse ; la taille passe sous la ceinture */
@@ -305,12 +301,12 @@ function sq(k,o,t){const D=N9[k],mo=o.mo==null?1:o.mo,rs=o.raise||0,rc=o.reach||
     lean=mix(.05,D.lean,ma)+rc*.18-rs*.1+(o.bow||0)+w*.014*calm,an=vm(-lean,-(o.pit==null?1.12:o.pit)+sw*.35,-1.5,.86),L=p=>{const r=rot(p,an);return[P[0]+r[0],P[1]+r[1]]},gon=br*.5+q('gon')*2.2+(o.gon||0),ech=mix(.62,1,ma);
   /* épaules : elles tournent autour de l'axe du dos (devant et derrière glissent en sens inverse) */
   const Sn=[(-15*D.w-9*tw)*ech,(-84-gon*1.4-rs*7+(k===4?8:0))*ech],Sf=[(17*D.w+8*tw)*ech,(-86-gon-rs*8)*ech],arc=Math.sin(cl(rs)*Math.PI),al=mix(.5,1,sm((mo-.2)/.5)),
-    hN=[mix(mix(-20,D.hN[0],ma)+q('nx'),-30,rs)-arc*66-rc*128,mix(mix(-34,D.hN[1],ma)+q('ny')+br*1.6,-203,rs)-rc*4],hF=[mix(mix(-16,D.hF[0],ma)+q('fx'),-58,rs)-arc*46-rc*64+w*2*calm,mix(mix(-36,D.hF[1],ma)+q('fy')-br*1.4,-170,rs)+rc*8];
+    hN=[mix(mix(-20,D.hN[0],ma)+q('nx')+(o.mN?o.mN[0]:0),-30,rs)-arc*66-rc*128,mix(mix(-34,D.hN[1],ma)+(o.mN?o.mN[1]:0)+q('ny')+br*1.6,-203,rs)-rc*4],hF=[mix(mix(-16,D.hF[0],ma)+q('fx')+(o.mF?o.mF[0]:0),-58,rs)-arc*46-rc*64+w*2*calm,mix(mix(-36,D.hF[1],ma)+(o.mF?o.mF[1]:0)+q('fy')-br*1.4,-170,rs)+rc*8];
   const N=[(-9*D.w-3*tw)*ech,-101*ech-gon],H=[N[0]-(15+D.cou*.8)*mix(.5,1,ma)-4*tw+q('cx')+(o.tx||0),N[1]-(9+D.cou*.55)+q('cy')+(o.ty||0)];
   const f1=[mix(-9,D.pas,ma)+(o.pas||0),0],f2=[mix(9,D.pasF,ma)+(o.pasF||0),-5],pl=q('pl');
   const l1=52*D.bras*al,l2=56*D.bras*al,sn=L(Sn),sf=L(Sf),lb=(l1+l2),sB=o.swB==null?sw:o.swB,
     hn=vv(L(hN),[sn[0]-Math.sin(sB+.16)*lb*.95,sn[1]+Math.cos(sB+.16)*lb*.95],[sn[0]-lb*.78,-15],[P[0]-26,-17]),hf=vv(L(hF),[sf[0]-Math.sin(sB*.7-.1)*lb*.9,sf[1]+Math.cos(sB*.7-.1)*lb*.9],[sf[0]-lb*.42,-13],[sf[0]+20,-15]),pli2=(a,b)=>{const e=plie(a,b,l1,l2,-1);if(!vC)return e;const g=plie(a,b,l1,l2,1),z=sm(vC);return[mix(e[0],g[0],z),mix(e[1],g[1],z)]},en=pli2(sn,hn),ef=pli2(sf,hf);
-  const hv=1-.55*vol,hj=[P[0]-9*D.w*hv,P[1]+2],hk=[P[0]+11*D.w*hv,P[1]],lj=((Math.abs(D.hip)-14)*.5+.9)*mix((40+0)/(Math.abs(D.hip)-14),1,ma),lp=lj*2,sJ=o.swJ==null?sw:o.swJ,
+  if(o.sol){hn[1]=Math.min(hn[1],-13);hf[1]=Math.min(hf[1],-13)}const hv=1-.55*vol,hj=[P[0]-9*D.w*hv,P[1]+2],hk=[P[0]+11*D.w*hv,P[1]],lj=((Math.abs(D.hip)-14)*.5+.9)*mix((40+0)/(Math.abs(D.hip)-14),1,ma),lp=lj*2,sJ=o.swJ==null?sw:o.swJ,
     a1=vv([f1[0]+1,f1[1]-14-(o.lev||0)-pl*.2],[hj[0]-Math.sin(sJ-.1)*lp*.96,hj[1]+Math.cos(sJ-.1)*lp*.96],[hj[0]+lp*.95,-11],[hj[0]-lp*.93,-13]),a2=vv([f2[0]+1,f2[1]-14-(o.levF||0)],[hk[0]-Math.sin(sJ*.8-.34)*lp*.9,hk[1]+Math.cos(sJ*.8-.34)*lp*.9],[hk[0]+lp*.8,-14],[hk[0]-lp*.62,-14]),
     pr1=vm(0,-.95,-2.75,.85),pr2=vm(0,-.8,-2.6,.2),Hw=L(H),NN=L(N),tetD=vv(Hw,[NN[0]-15,NN[1]+13+D.cou*.5],[NN[0]-21,Math.min(-23,NN[1]+4)],[NN[0]-17,NN[1]-3]),
     hd=vm(0,sJ*.8+.04,-1.42,1.05);
@@ -332,6 +328,110 @@ const partL=(L,u)=>L.slice(0,Math.max(3,Math.round(u*(L.length-1))+1));
 /* lambeaux au bord d'une manche */
 function lambeaux(c,L,wf,P,ph,t,f,sx){if(OC&&OC.length&&cacheL([L[L.length-1]],34))return;const n=L.length,a=L[n-2],b=L[n-1],d=dirM(a,b),w=wf(1),nx=-d[1],ny=d[0];c.fillStyle=mx(P[f?1:2]);c.beginPath();const K=[-1,-.45,.1,.62,1],Q=K.map((q,i)=>[b[0]+nx*q*(q<0?-w[0]:w[0])*(q<0?-1:1),b[1]+ny*q*w[0]]);
   c.moveTo(Q[0][0]-d[0]*3,Q[0][1]-d[1]*3);for(let i=0;i<4;i++){const l=[10,15,8,13][i],m=[mix(Q[i][0],Q[i+1][0],.5)+d[0]*l*.55+sx*.3,mix(Q[i][1],Q[i+1][1],.5)+d[1]*l*.55+l*.5+Math.sin(t*2+ph+i)*1.2];c.lineTo(Q[i][0],Q[i][1]);c.lineTo(m[0],m[1])}c.lineTo(Q[4][0],Q[4][1]);c.lineTo(Q[4][0]-d[0]*3,Q[4][1]-d[1]*3);c.closePath();c.fill()}
+/* ================= blessures des Égarés, v2 (dans EG) =================
+   Seul le bois casse : écorce, racines, couronne, massue. Dessous reparaît le villageois : sa chemise, sa joue, ses cheveux, sa main. n = 0, 1 ou 2, retard d'un souffle pour ceux qui suivent le meneur. */
+const EB=(()=>{const H=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const FR=['#4a3419','#8f6d3b','#e2c78c'],PEAUV=['#33291f','#74604a','#b3946b','#e2c79a'],LIN=['#2f3231','#66675a','#a59f86','#d8d0b2'],ETO=k=>{const P=DRAP[N9[k].drap];return[P[0],P[2],P[3]]};
+const ret=(k,n)=>k===3?0:.3,nb=k=>!S?0:S.ph===2?2:S.ph===1&&S.ble?S.ble.filter((a,n)=>a!=null&&gt>=a+ret(k,n)).length:0;
+/* nr : niveau des racines. À la défaite, seules comptent les rages déjà passées : les racines encore entières tombent avec la scène de fin (FIN1) */
+const fin=()=>!!S&&S.ph===1&&enFin(1),nr=(k,n)=>fin()&&S.ble?S.ble.filter(a=>a!=null&&a<S.koT).length:n;
+const dech=(P,g,am,pas)=>{const R=[P[0]];for(let i=1;i<P.length;i++){const A=P[i-1],B=P[i],l=Math.hypot(B[0]-A[0],B[1]-A[1])||1,m=Math.max(1,Math.round(l/pas/2.2));for(let j=1;j<=m;j++){const v=j/m,k=j<m?(H(i*7+j,g)-.5)*am*.7:0;R.push([mix(A[0],B[0],v)-(B[1]-A[1])/l*k,mix(A[1],B[1],v)+(B[0]-A[0])/l*k])}}return R};
+const traj=(c,L)=>{c.beginPath();L.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]))},pol=(c,L,col)=>{traj(c,L);c.closePath();c.fillStyle=col;c.fill()};
+const sous=(c,B,fn)=>{const m=c.getTransform(),k=Math.hypot(m.a,m.b),e=document.createElement('canvas');e.width=Math.ceil(B[2]*k);e.height=Math.ceil(B[3]*k);const x=e.getContext('2d');x.setTransform(k,0,0,k,-B[0]*k,-B[1]*k);x.lineCap=x.lineJoin='round';fn(x);c.save();c.globalCompositeOperation='destination-over';c.drawImage(e,B[0],B[1],e.width/k,e.height/k);c.restore();e.width=e.height=0};
+/* mord : enlève la matière entre le bord arraché B et le dehors F, peint dessous, puis la tranche fraîche et ses échardes */
+const mord=(c,box,B,F,dessous,w,T)=>{T=T||FR;c.save();c.globalCompositeOperation='destination-out';pol(c,[...B,...F],'#000');c.restore();if(dessous)sous(c,box,c=>{dessous(c);c.globalCompositeOperation='source-atop';traj(c,B);c.strokeStyle='rgba(5,4,3,.5)';c.lineWidth=w*5;c.stroke()});
+  const O=F.reduce((a,q)=>[a[0]+q[0]/F.length,a[1]+q[1]/F.length],[0,0]),n=B.length,dir=m=>{const x=O[0]-m[0],y=O[1]-m[1],d=Math.hypot(x,y)||1;return[x/d,y/d]};
+  const I=B.map((m,i)=>{const d=dir(m),l=i&&i<n-1?w*(.5+2.3*H(i,w+2)*H(i,5)):0;return[m[0]-d[0]*l,m[1]-d[1]*l]});
+  c.save();c.globalCompositeOperation='source-atop';c.lineCap=c.lineJoin='round';traj(c,I);c.strokeStyle='rgba(6,4,3,.8)';c.lineWidth=w*.9;c.stroke();pol(c,[...B,...I.slice().reverse()],T[1]);
+  for(let i=1;i<n-1;i++){const a=B[i],b=I[i],k=B[i+1];pol(c,[a,b,[mix(b[0],k[0],.5),mix(b[1],k[1],.5)]],T[i%2?0:2])}traj(c,B);c.strokeStyle=T[2];c.globalAlpha=.55;c.lineWidth=.8;c.stroke();c.restore();
+  for(let i=2;i<n-1;i+=3){const m=B[i],a=B[i-1],b=B[i+1],d=dir(m),l=w*(1+2.4*H(i,w)),p=[m[0]+d[0]*l,m[1]+d[1]*l];pol(c,[[mix(m[0],a[0],.35),mix(m[1],a[1],.35)],p,[mix(m[0],b[0],.35),mix(m[1],b[1],.35)]],T[1])}};
+const rubans=(c,L,P,r)=>{const p=new Path2D();for(const [l,a,b]of L)rubanP(p,cr(l,7),a,b,.06,1);vol(c,p,P||BOIS,{s:4,l:2.2,r:r==null?1.7:r,ra:.7})};
+const fente=(c,d,w)=>{trait(c,d,'#080503',w||2.4,.95);c.save();c.translate(-.9,.5);trait(c,d,'#ecd9a4',.8,.55);c.restore()};
+/* ---- le buste : l'écorce part du dos, la chemise du villageois reparaît, tenue par des côtes de racines ---- */
+const TB=[-90,-150,190,180];
+const chemise=(c,x,k)=>{plein(c,'M-20 -112 C0 -118 '+(x-4)+' -108 '+(x+2)+' -92 C'+(x+5)+' -70 '+(x+2)+' -40 '+(x-4)+' -8 L-22 -8Z','#070605');
+  vol(c,'M-20 -110 C0 -115 '+(x-7)+' -105 '+(x-2)+' -90 C'+(x+4)+' -70 '+(x+1)+' -40 '+(x-5)+' -8 L-22 -8Z',LIN,{s:12,l:0,r:2,ra:.7,det:c=>{for(const [a,b,w]of[[.25,.1,2.6],[.55,.45,3],[.85,.8,2.4]]){const p=x*a,q=x*b;trait(c,'M'+p+' -104 C'+(p+6)+' -80 '+(q-2)+' -44 '+q+' -8',LIN[1],w,.85);trait(c,'M'+(p-2)+' -104 C'+(p+4)+' -80 '+(q-4)+' -44 '+(q-2)+' -8',LIN[3],1,.7)}
+    /* couture d'épaule, reprise d'une pièce */trait(c,'M4 -108 C'+(x*.5)+' -98 '+(x*.8)+' -92 '+x+' -84',LIN[1],1.5,.9)}})};
+const T3=[null,c=>{mord(c,TB,dech([[34,-122],[27,-106],[35,-97],[23,-88],[31,-77],[19,-70],[24,-60],[36,-53],[52,-46]],3,5,5),[[92,-46],[92,-122]],c=>{chemise(c,37,3);rubans(c,[[[[14,-101],[34,-110],[46,-98],[48,-84],[40,-60]],9,6],[[[22,-92],[36,-86],[47,-74]],6,3]])},2.7);fente(c,'M12 -108 L16 -98 L11 -90 L17 -80',2)},
+ c=>{mord(c,TB,dech([[2,-122],[7,-108],[-2,-98],[9,-88],[-1,-76],[10,-66],[1,-54],[12,-44],[8,-33],[24,-26],[56,-17]],4,6,5),[[92,-17],[92,-126]],c=>{chemise(c,31,3);rubans(c,[[[[-8,-98],[20,-117],[41,-103],[46,-82]],10,4],[[[-4,-84],[16,-90],[34,-80],[40,-62],[32,-44]],8,3],[[[4,-42],[20,-37],[36,-44]],7,3]]);rubans(c,[[[[38,-104],[52,-112],[56,-126]],7,1.4],[[[37,-66],[52,-64],[60,-72]],7,1.4]])},2.9);
+  fente(c,'M-16 -100 L-10 -90 L-17 -80 L-9 -70',2.2)}];
+const T4=[null,c=>{mord(c,TB,dech([[14,-126],[15,-110],[23,-103],[17,-94],[29,-88],[24,-77],[38,-72],[36,-62],[52,-58],[66,-50]],6,5,5),[[94,-50],[94,-126]],c=>{chemise(c,44,4);rubans(c,[[[[8,-100],[34,-112],[52,-94],[56,-70]],9,5],[[[28,-90],[42,-84],[54,-88]],6,2]])},2.7);fente(c,'M10 -100 L8 -90 L14 -82',2)},
+ c=>{mord(c,TB,dech([[-2,-124],[5,-110],[-4,-100],[7,-90],[0,-79],[13,-70],[4,-58],[17,-49],[11,-38],[28,-30],[64,-26]],8,6,5),[[94,-26],[94,-126]],c=>{chemise(c,38,4);rubans(c,[[[[-10,-100],[22,-120],[48,-104],[54,-80],[46,-58]],10,4],[[[0,-88],[20,-94],[42,-82],[50,-62]],7,3],[[[8,-56],[26,-50],[44,-58]],8,3]]);rubans(c,[[[[50,-90],[62,-98],[64,-112]],7,1.4],[[[30,-116],[36,-128],[32,-140]],7,1.4]])},2.9);fente(c,'M-18 -96 L-12 -86 L-18 -76 L-11 -66',2.2)}];
+/* la vieille : le châle se déchire par le bas, puis tout le dos cède */
+const T5=[null,c=>{mord(c,TB,dech([[6,-26],[10,-44],[4,-54],[17,-62],[12,-72],[27,-76],[34,-88],[50,-86],[70,-94]],5,6,4),[[94,-94],[94,-26]],c=>{chemise(c,42,5);rubans(c,[[[[44,-100],[54,-84],[52,-58],[38,-36]],9,4],[[[10,-62],[30,-56],[50,-62]],7,3]])},2.3,ETO(5).map((z,i)=>i?DRAP.rouille[i+1]:z));
+  for(const [x,y,l]of[[8,-46,16],[16,-60,13],[28,-74,15]])trait(c,'M'+x+' '+y+' q3 '+l*.5+' -1 '+l,DRAP.rouille[2],1.6)},
+ c=>{mord(c,TB,dech([[-4,-22],[2,-40],[-8,-52],[4,-62],[-5,-74],[7,-84],[-1,-96],[8,-106],[4,-126]],7,7,4),[[94,-126],[94,-22]],c=>{chemise(c,37,5);rubans(c,[[[[-6,-100],[26,-118],[48,-102],[54,-78],[46,-52]],11,4],[[[-6,-86],[18,-92],[42,-80],[50,-60]],8,3],[[[-2,-52],[20,-46],[40,-54]],8,3]]);rubans(c,[[[[50,-92],[64,-96],[70,-108]],7,1.4],[[[46,-60],[60,-56],[66,-64]],7,1.4]])},2.6,[DRAP.rouille[0],DRAP.rouille[2],DRAP.rouille[3]]);
+  for(const [x,y,l]of[[-4,-46,20],[0,-66,16],[2,-88,14],[-1,-34,14]])trait(c,'M'+x+' '+y+' q4 '+l*.5+' 0 '+l,DRAP.rouille[2],1.7)}];
+const TOR={3:T3,4:T4,5:T5},torse=(k,n)=>n&&TOR[k]?TOR[k][n]:null;
+/* ---- la tête : un coin de visage, une oreille, des cheveux sous l'écorce ---- */
+const KB=[-70,-100,150,150];
+const homme=(c,ch)=>{vol(c,'M-16 -40 C-4 -47 14 -42 18 -28 C21 -14 16 -2 5 5 C-2 8 -12 5 -16 -2Z',PEAUV,{s:4,l:0,r:0,wa:0,t:0,det:c=>{plein(c,'M-18 4 C-8 2 2 0 6 -8 L12 2 L2 10 L-16 10Z',PEAUV[1],.7);plein(c,'M-14 -16 C-8 -20 0 -19 3 -14 C0 -9 -8 -8 -14 -11Z',PEAUV[3],.55)}});
+  /* oreille */vol(c,'M2 -21 C7 -26 13 -22 12 -15 C11 -9 7 -5 4 -7 C2 -10 0 -16 2 -21Z',PEAUV,{s:2.4,l:1.8,r:0,t:0,wa:0});trait(c,'M5 -19 C9 -21 10 -16 7 -13 C6 -11 7 -10 6 -9',PEAUV[1],1.3,.9);
+  /* cheveux : une seule masse ramenée derrière l'oreille, mèches fines */
+  vol(c,'M-18 -38 C-8 -52 16 -48 23 -32 C28 -18 25 -2 19 12 L15 4 L12 10 C13 0 15 -8 13 -17 C12 -25 5 -28 0 -25 C-2 -20 -3 -15 -5 -13 C-8 -20 -12 -30 -18 -38Z',ch,{s:5,l:3,r:1.2,ra:.5,wa:0,t:0,det:c=>{for(let i=0;i<9;i++){const u=i/8,d='M'+mix(-14,14,u)+' '+mix(-38,-46,Math.sin(u*2.6))+' C'+mix(-6,24,u)+' '+mix(-32,-40,u)+' '+mix(8,26,u)+' '+mix(-26,-18,u)+' '+mix(12,22,u)+' '+mix(-2,10,u);trait(c,d,i%2?ch[1]:ch[3],i%2?1.4:.9,.75)}}})};
+const CH={3:['#15161a','#2a2927','#443f38','#756a58'],4:['#1d1c1a','#3d3a33','#625b4c','#978c74'],5:['#3a3f42','#6d7475','#a2a7a2','#d3d6cc']};
+const JOUE={3:[[30,-34],[15,-33],[7,-29],[10,-21],[1,-16],[5,-9],[-3,-5],[0,6]],4:[[30,-38],[16,-36],[5,-32],[8,-24],[-1,-17],[4,-10],[-4,-4],[2,7]],5:[[8,-58],[4,-46],[10,-38],[1,-31],[7,-22],[0,-15],[5,-8],[-2,-2],[2,8]]};
+const joue=(c,k,g)=>mord(c,KB,dech(JOUE[k],g,3,3),k===5?[[60,8],[60,-58]]:[[60,6],[60,-36]],c=>homme(c,CH[k]),2);
+const corne=(c,B,F)=>mord(c,KB,B,F,null,2.2);
+const H3a=c=>corne(c,[[13,-62],[17,-57],[20,-63],[23,-55],[27,-60],[30,-50]],[[46,-58],[46,-82],[18,-80]]),H3b=c=>{corne(c,[[-26,-60],[-20,-57],[-17,-64],[-14,-56],[-8,-60]],[[-10,-90],[-28,-90]]);corne(c,[[-8,-64],[-3,-60],[0,-67],[4,-61],[9,-64]],[[20,-96],[-6,-96]])},
+ H4a=c=>corne(c,[[0,-60],[5,-57],[8,-64],[12,-58],[16,-60]],[[34,-88],[0,-88]]),H4b=c=>corne(c,[[20,-56],[23,-46],[26,-49],[25,-38]],[[56,-34],[56,-58]]);
+const TT={3:[null,c=>{H3a(c);fente(c,'M-8 -45 L-4 -37 L-9 -31 L-3 -27',2)},c=>{H3a(c);H3b(c);joue(c,3,2);fente(c,'M-16 -46 L-11 -39 L-17 -33',2)}],
+ 4:[null,c=>{H4a(c);fente(c,'M8 -34 L3 -28 L7 -20 L2 -13',2)},c=>{H4a(c);H4b(c);joue(c,4,3)}],
+ 5:[null,c=>{mord(c,KB,dech([[14,-60],[13,-48],[20,-42],[14,-35],[24,-30],[34,-26]],3,4,4),[[60,-26],[60,-60]],c=>homme(c,CH[5]),1.6,[DRAP.ardoise[0],DRAP.ardoise[2],DRAP.ardoise[3]]);fente(c,'M-9 -12 L-4 -7 L-8 -2',1.8)},c=>joue(c,5,4)]};
+const tete=(k,n)=>n&&TT[k]?TT[k][n]:null;
+/* ---- les racines : [niveau, points gardés, largeur, bout, pend] ; la plus forte brisure en dernier ---- */
+const RC={3:{1:[[1,2,18,[26,-74],0]],0:[[2,2,17,[43,-50],0]],2:[[2,2,14,[0,-58],0]]},4:{1:[[1,2,18,[56,-46],1]],0:[[2,2,15,[56,-14],0]],2:[[2,2,14,[33,-50],0]]},5:{0:[[1,3,17,[36,-112],1],[2,2,20,[38,-64],0]]}};
+for(const k in RC)for(const i in RC[k])for(const z of RC[k][i]){const R=N9[k].rac[i];z.R={b:R.b,p:R.p.slice(0,z[1]).concat([z[3]]),w:[R.w[0],z[2]],br:(R.br||[]).filter(b=>0),coupe:2,frais:1,v2:1}}
+const rx=(k,i,n)=>{const L=RC[k]&&RC[k][i];if(!L)return'';let r='';L.forEach((z,j)=>{if(n>=z[0])r='b'+j});return r},rR=(k,i,x)=>RC[k][i][+x[1]].R;
+/* cassure d'une racine : longues échardes inégales, l'écorce pelée d'un côté */
+const bout=(c,e,q,w)=>{c.save();c.translate(e[0],e[1]);c.rotate(Math.atan2(e[1]-q[1],e[0]-q[0])+Math.PI/2);const g=Math.round(Math.abs(e[0]*3+e[1])),sd=H(1,g)>.5?1:-1,X=x=>x*sd;
+  /* le cœur du bois : une grande écharde d'un côté, le reste s'effiloche */
+  const n=9,D=[[X(-w),12]],E=[];for(let i=0;i<n;i++){const v=(i+.5)/n,x=mix(-w*.95,w*.9,v),l=(34*Math.pow(1-v,1.7)+7*H(i,g)+(i%2?0:6*H(i,g+2)))*w/8.5;E.push([x,l]);D.push([X(x-w*.13),-l*.35+3],[X(x+w*(.05-.1*v)),-l])}D.push([X(w),12]);
+  pol(c,D.map(p=>[p[0]*1.06+1.1,p[1]+1.4]),'#171009');pol(c,D,FR[1]);c.save();traj(c,D);c.closePath();c.clip();
+  for(let i=0;i<14;i++){const x=mix(-w,w,i/13),l=44*w/8.5;c.strokeStyle=['#5f4524',FR[2],'#7a5b30','#a58148','#4f3819'][i%5];c.lineWidth=i%5===1?1:1.7;c.beginPath();c.moveTo(X(x),14);c.quadraticCurveTo(X(x+(H(i,g)-.5)*3),-l*.3,X(x-w*.1),-l);c.stroke()}
+  const G2=c.createLinearGradient(0,14,0,-14);G2.addColorStop(0,'rgba(20,12,6,.8)');G2.addColorStop(1,'rgba(20,12,6,0)');c.fillStyle=G2;c.fillRect(-w*2,-14,w*4,30);c.restore();
+  /* l'écorce monte en dents inégales sur le bois et rebique d'un côté */
+  const K=[[X(-w*1.08),22],[X(-w*1.12),2]];for(let i=0;i<7;i++){const v=i/6,x=mix(-w*1.05,w*1.05,v);K.push([X(x),6+7*Math.sin(v*3.1)+(i%2?-9*H(i,g+5)-2:4*H(i,g+1))])}K.push([X(w*1.7),-3],[X(w*1.3),9],[X(w*1.06),24]);pol(c,K,BOIS[2]);
+  c.save();traj(c,K);c.closePath();c.clip();for(let i=0;i<5;i++){const x=mix(-w*.8,w*.9,i/4);c.strokeStyle=BOIS[i%2?1:3];c.lineWidth=1.5;c.beginPath();c.moveTo(x,24);c.lineTo(x+1,-4);c.stroke()}pol(c,[[w*.35,26],[w*.5,-12],[w*2,-12],[w*2,26]],'rgba(12,16,16,.5)');c.restore();traj(c,K.slice(1,-2));c.strokeStyle='#120c07';c.lineWidth=1.3;c.stroke();c.restore()};
+/* le morceau tombé : la vraie racine, coupée au même endroit ; cassure en 0 */
+const queue=(k,i,j)=>{const z=RC[k][i][j],pr=j?z&&RC[k][i][j-1]:null,e=z[3],R0=N9[k].rac[i],p0=R0.p[z[1]-1];return[[-190,-190,380,380],c=>{c.translate(-e[0],-e[1]);racine(k,i,pr?'b'+(j-1):'')[1](c);c.globalCompositeOperation='destination-out';c.lineCap='butt';c.lineJoin='round';c.strokeStyle='#000';c.lineWidth=R0.w[0]*2.6;traj(c,cr([[0,30]].concat(z.R.p),9));c.stroke();
+   c.globalCompositeOperation='source-over';const q=R0.p[z[1]]||[e[0]+(e[0]-p0[0]),e[1]+(e[1]-p0[1])],l=Math.hypot(q[0]-e[0],q[1]-e[1])||1;c.save();c.translate(0,0);bout(c,[e[0]-(q[0]-e[0])/l*2,e[1]-(q[1]-e[1])/l*2],[q[0],q[1]],z[2]*.42);c.restore()}]};
+/* morceaux coupés dans le vrai dessin */
+const brut=(c,L,ox,oy,fn,w)=>{c.save();c.translate(1.4,2.2);pol(c,L,'rgba(5,3,3,.9)');c.restore();c.save();traj(c,L);c.closePath();c.clip();c.save();c.translate(-ox,-oy);fn(c);c.restore();c.lineJoin='round';traj(c,L.slice(w));c.strokeStyle=FR[1];c.lineWidth=4.4;c.stroke();c.strokeStyle=FR[0];c.lineWidth=1.1;c.stroke();c.restore()};
+const PL=k=>c=>{dTronc(k)(c);dPlaque(k)(c)},Q1=[[-15,-24],[-3,-27],[9,-20],[15,-6],[12,12],[3,22],[-3,12],[-11,15],[-17,3]],Q2=[[-17,-9],[-5,-14],[6,-10],[18,-12],[20,2],[9,6],[5,13],[-6,8],[-15,11],[-20,2]];
+const BIT={p3:c=>brut(c,Q1,32,-80,PL(3),5),q3:c=>brut(c,Q2,20,-96,PL(3),5),p4:c=>brut(c,Q1,34,-80,PL(4),5),q4:c=>brut(c,Q2,24,-96,PL(4),5),
+  c3:c=>{const p=new Path2D();rubanP(p,cr([[0,16],[1,0],[7,-18],[18,-34]],6),13,1.4,.04);vol(c,p,BOIS,{s:4,l:2.4,r:1.8});c.save();c.translate(0,16);c.scale(.62,.62);bout(c,[0,0],[1,-12],8);c.restore()},
+  j3:c=>brut(c,[[-9,-15],[3,-17],[10,-6],[7,8],[0,15],[-3,6],[-10,4]],4,-16,c=>{dCrane(3)(c);COIF.crete[1](c)},3),
+  ma:c=>{const p=new Path2D();for(let i=0;i<5;i++){const a=-1.1+i*.55;rubanP(p,[[0,0],[Math.cos(a)*15,Math.sin(a)*15],[Math.cos(a+.3)*31,Math.sin(a+.3)*31]],15,2)}rubanP(p,[[-22,2],[0,0]],22,24);vol(c,p,BOIS,{s:5,l:3,r:2});bout(c,[-22,2],[-10,1],11)}};
+const bit=(c,k)=>{if(k[0]==='R'){const [,a,i,j]=k.split('.'),[b,f]=queue(a,i,+j);pose('eb'+k,b,f)}else pose('eb'+k,[-60,-60,120,120],BIT[k])};
+/* racine cassée net qui pend encore à ses fibres : elle retombe le long du dos et balance */
+const pend=(c,k,i,n,an,s,t)=>{const L=RC[k]&&RC[k][i];if(!L)return;const z=L[0];if(!z[4]||n!==z[0])return;const e=z[3],Pz=N9[k].rac[i].p.slice(z[1]),q=Pz.length?Pz.reduce((a,p)=>[a[0]+p[0]/Pz.length,a[1]+p[1]/Pz.length],[0,0]):e,v=Math.atan2(q[1]-e[1],q[0]-e[0]),u=S&&S.ph===1&&S.ble&&S.ble[n-1]!=null?gt-S.ble[n-1]-ret(k):9,f=1-Math.exp(-Math.max(0,u)*4)*Math.cos(Math.max(0,u)*7),b=v+(1.18-an-v)*f+.06*Math.sin(t*1.5+k)+s.a*.006;
+  c.save();c.translate(e[0],e[1]);for(const o of[-4,0,5]){trait(c,'M'+o+' 2 Q'+(o+5)+' 6 '+(o*.6+4)+' 10','#7d5d31',1.8);}c.translate(3,5);c.rotate(b-v);bit(c,'R.'+k+'.'+i+'.0');c.restore()};
+/* ---- la posture : plus bas, plus courbé, la main au genou ou sur une canne de racine ---- */
+const PO={3:[null,{crouch:9,bow:.08,hx:5,nod:.06,mN:[8,8],mF:[14,44],pasF:5},{crouch:25,bow:.17,hx:8,nod:-.05,tw:.35,mN:[30,14],mF:[20,56],pasF:13,pas:-5}],
+ 4:[null,{crouch:8,bow:-.05,hx:4,nod:-.1,tw:.4,mN:[10,-14]},{crouch:20,bow:.05,hx:6,nod:-.06,tw:.5,mN:[40,-34],mF:[22,8],pasF:12}],
+ 5:[null,{crouch:7,bow:.05,hx:4,nod:.04,mN:[12,-6],mF:[6,20]},{crouch:15,bow:.1,hx:7,nod:-.12,mN:[8,8],mF:[14,34],pas:-3,pasF:7}]};
+const PB=(o,k,t)=>{const f=fin(),n=f?nr(k):nb(k),g=f?1-sm((t-S.koT)/.7):1;if(!n||!PO[k]||g<=0)return o;const u=S.ph===1&&S.ble?t-S.ble[n-1]-ret(k):9,e=sm((u-.3)/1.1),A=PO[k][n-1]||{},B=PO[k][n],R=Object.assign({},o),occ=1-.6*Math.max(cl((o.raise||0)*2),cl((o.reach||0)*2)),z=u>2?0:Math.exp(-u*3)*Math.sin(u*40);
+  for(const q of['crouch','bow','hx','nod','tw','pas','pasF'])R[q]=(o[q]||0)+g*mix(A[q]||0,B[q]||0,e)*(q[0]==='p'?1:occ);for(const q of['mN','mF']){const a=A[q]||[0,0],b=B[q]||[0,0];R[q]=[g*mix(a[0],b[0],e)*occ,g*mix(a[1],b[1],e)*occ]}
+  R.hx+=2.4*z;R.nod+=.05*z;R.gon=(o.gon||0)+(n>1?1.1:.5)*Math.sin(t*(n>1?3.4:2.7)+k);R.rac=(o.rac||0)+.05*z;return R};
+/* la canne : le bout de sa propre crosse, ramassé */
+const canne=(c,k,n,h,an)=>{if(k!==5||n<2)return;const l=Math.min(74,Math.max(44,-h[1]+15));c.save();c.translate(h[0]-3,h[1]);const p=new Path2D();rubanP(p,cr([[9,-15],[1,-17],[-3,-8],[1,l*.35],[-3,l*.7],[-1,l-13]],8),9,5,.09);c.fillStyle=mx(BOIS[2]);c.fill(p);c.lineWidth=1.2;c.strokeStyle=mx(BOIS[0]);c.stroke(p);trait(c,'M-1 -10 C3 '+l*.3+' -4 '+l*.6+' -2 '+(l-16),BOIS[3],1.8,.9);trait(c,'M3 -10 C6 '+l*.3+' 0 '+l*.6+' 1.4 '+(l-16),RIM,1,.5);pol(c,[[5,-18],[10,-22],[12,-15],[16,-14],[10,-10]],FR[1]);c.restore()};
+/* ce qui reste du gantelet : un anneau d'écorce éclaté au coude */
+const reste=(c,LA)=>{const n=LA.length,a=LA[Math.round(n*.5)],b=LA[Math.round(n*.62)],d=dirM(a,b),R=(x,y)=>[a[0]+d[0]*x-d[1]*y,a[1]+d[1]*x+d[0]*y];pol(c,[R(-5,-9),R(5,-12),R(12,-9),R(8,-4),R(16,-1),R(9,3),R(13,8),R(3,11),R(-5,8)],mx(BOIS[2]));traj(c,[R(12,-9),R(8,-4),R(16,-1),R(9,3),R(13,8)]);c.strokeStyle=mx(FR[1]);c.lineWidth=2.2;c.stroke();traj(c,[R(-3,-10),R(5,-12),R(12,-9)]);c.strokeStyle=mx(BOIS[3]);c.lineWidth=1.3;c.stroke()};
+/* goutte de sève */
+const goutte=(c,x,y,t,f,h)=>{const u=((t*.5+f)%1),r=u<.45?u/.45:1,yy=y+(u<.45?r*4:4+Math.pow((u-.45)/.55,2)*h),A=c.globalAlpha;c.globalAlpha=A*(u>.85?(1-u)/.15:1);c.fillStyle='#8fa63c';c.beginPath();c.moveTo(x,yy-5*r);c.quadraticCurveTo(x+2.6*r,yy+1,x,yy+2.6*r);c.quadraticCurveTo(x-2.6*r,yy+1,x,yy-5*r);c.fill();c.globalAlpha=A};
+/* ---- le choc : [personne, morceau, départ (repère du buste), vitesse, tour] ---- */
+const JET=[[[3,'R.3.1.0',[48,-168],[150,-250],3.4],[3,'p3',[50,-84],[210,-300],-7],[3,'q3',[36,-104],[110,-400],8],[3,'c3',[-10,-190],[-60,-330],-9],[4,'p4',[52,-90],[190,-280],7],[4,'q4',[34,-104],[60,-380],-8],[4,'c3',[-40,-150],[-110,-290],8],[5,'q4',[46,-60],[150,-260],-8]],
+ [[3,'R.3.0.0',[70,-120],[210,-260],-3.8],[3,'R.3.2.0',[4,-150],[-150,-330],4.2],[3,'p3',[36,-84],[240,-250],8],[3,'q3',[20,-60],[-120,-300],-9],[3,'q3',[40,-104],[90,-430],7],[3,'c3',[-24,-190],[-170,-290],10],[3,'c3',[-10,-190],[-40,-420],-8],[3,'j3',[-6,-150],[-90,-240],7],
+  [4,'R.4.0.0',[84,-90],[190,-240],3.6],[4,'R.4.1.0',[80,-120],[130,-170],2.4],[4,'R.4.2.0',[52,-150],[90,-360],-4],[4,'ma',[-70,-50],[-150,-250],-6],[4,'p4',[44,-84],[230,-280],8],[5,'R.5.0.0',[60,-150],[170,-290],4],[5,'q4',[44,-90],[200,-240],-8],[5,'p4',[40,-70],[90,-360],7]]];
+const choc=(t,pos)=>{if(S.ph!==1||!S.ble)return;const g=950,c=X;S.ble.forEach((a0,n)=>{if(a0==null)return;for(const k of[3,4,5]){const u=t-a0-ret(k,n);if(u<0||u>4.6)continue;const [bx,by,s,q]=pos(k,a0+ret(k,n)),sol=by+8;
+   eclats(c,bx+30*s,by-150*s,u,n?16:12,[FR[2],FR[1],'#7d5d31','#3f301e','#b9cf5a'],n?300:240,40+k*9+n,sol,700);
+   JET[n].forEach(([kk,b,o,v,r2],i)=>{if(kk!==k||b[0]==='R'&&a0>=S.koT&&fin())return;const w=q.L(o),p=[bx+w[0]*s,by+w[1]*s],pl=b[0]==='R'?6:9,s0=sol+(i*7)%13,h=s0-pl*s-p[1],t1=(-v[1]+Math.sqrt(v[1]*v[1]+2*g*Math.max(1,h)))/g,vb=(v[1]+g*t1)*.26,t2=2*vb/g,al=1-cl((u-3.6)/.9);if(al<=0)return;let x,y,a;
+     if(u<t1){x=p[0]+v[0]*u;y=p[1]+v[1]*u+.5*g*u*u;a=r2*u}else{const z=Math.min(u-t1,t2),r=r2*t1,m=b[0]==='R'?(()=>{const [,A,I]=b.split('.'),P=N9[A].rac[I],Z=RC[A][I][0],e=P.p[P.p.length-1];return -Math.atan2(e[1]-Z[3][1],e[0]-Z[3][0])})():b==='c3'?1.25:0,f=m+Math.round((r-m)/Math.PI)*Math.PI+(i%2?.1:-.08);x=p[0]+v[0]*t1+v[0]*.32*z;y=s0-pl*s-(vb*z-.5*g*z*z);a=mix(r,f,sm(z/t2))}
+     c.save();c.globalAlpha*=al;if(u>=t1){c.fillStyle='rgba(1,4,6,.5)';c.beginPath();c.ellipse(x,s0+1,26*s,4,0,0,TA);c.fill()}c.translate(x,y);c.rotate(a);c.scale(s*(b[1]==='3'||b[1]==='4'?b[0]==='c'?1:.82:1),s*(b[1]==='3'||b[1]==='4'?b[0]==='c'?1:.82:1));G=c;RES=Math.min(2.6,Math.ceil(ctxMain.canvas.width/W*s*4)/4);bit(c,b);c.restore()})}})};
+/* cuisson d'avance des morceaux de la personne k, à la taille s de sa place */
+const cuire=(k,s)=>{G=X;RES=Math.min(2.6,Math.ceil(ctxMain.canvas.width/W*s*4)/4);for(const J of JET)for(const z of J)if(z[0]===k)bit(X,z[1])};
+return{nb,nr,cuire,torse,tete,rx,rR,bout,pend,PB,canne,reste,goutte,choc,CH}})();
 const res=new Map();
 function finesse(id,o){const m=G.getTransform(),mx0=LB.lowMem?1.5:2.6;let r=Math.min(mx0,o.res||Math.hypot(m.a,m.b)),p=res.get(id);if(p&&r<=p*1.12&&r>=p*.55)return p;r=Math.min(mx0,Math.ceil(r*4)/4);if(!LB.prep.actif())res.set(id,r);return r}
 /* point d'attache dans le dos, à la ceinture, dans le repère de la figure (miroir compris) */
@@ -361,13 +461,13 @@ function hatM(q,k,mo,hr){const hs=1.17*N9[k].tete*mix(.8,1,q.ma),w=sm((mo-HT[0])
 function coiffeV(c,q,k,mo,hr,o,D){if(!o.hk||!EG.coiffe)return;const mou=k%3!==2;if(mo>=(mou?.74:HT[1]))return;const h=hatM(q,k,mo,hr);let x=h[0],y=h[1],a=h[2],sx=1,sy=1;
   if(mou){const w=sm((mo-HT[0]-.03)/.24),f=sm((mo-.46)/.28),n=rot([13,2],q.an),b=hatM(q,k,0,hr);x=mix(b[0],q.N[0]+n[0],w);y=mix(b[1],q.N[1]+n[1],w)-5*Math.sin(Math.PI*w);a=mix(b[2],q.an+1.02,w);sx=mix(1,.86,w)*(1-.6*f);sy=mix(1,.62,w)*(1-.45*f)}
   c.save();c.translate(x,y);c.rotate(a);c.scale(o.hk*sx,o.hk*sy);if(o.hM)o.hM.m=c.getTransform();else EG.coiffe(k,D.drap);c.restore()}
-function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,id=o.id==null?'p'+k:o.id;RES=finesse(id,o);const D=N9[k],P=DRAP[D.drap],SK=PEAU[D.peau],t=o.t,rg=o.rage||0,b=o.beat||0,mo=o.mo==null?1:o.mo,q=sq(k,o,t),s=ress(id,t,q),c=G,ma=q.ma,
+function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,id=o.id==null?'p'+k:o.id;RES=finesse(id,o);const D=N9[k],NB=o.nb!=null?o.nb:k>2&&k<6?EB.nb(k):0,NR=o.nb!=null?o.nb:EB.nr(k,NB),P=DRAP[D.drap],SK=PEAU[D.peau],t=o.t,rg=o.rage||0,b=o.beat||0,mo=o.mo==null?1:o.mo,q=sq(k,o,t),s=ress(id,t,q),c=G,ma=q.ma,
     pousse=(a,z)=>Math.max(.001,sm((mo-a)/(z-a))),gPl=pousse(.34,.66),gPlaie=pousse(.46,.72),gTet=pousse(.2,.62),spk=o.spk==null?1:o.spk,lie=o.lie||0,L=q.L;
   const bat=.6+.4*b,vent=s.a;
   /* son propre buste et sa tête cachent aussi le pied des racines, l'épaule et le bras du fond */
   const OC0=OC,PL=!q.vol&&mo>=1?plein2(o,q):null;if(PL)OC=(OC0||[]).concat(PL);
   /* ---- plan arrière : bras du fond, jambe du fond, racines ---- */
-  const LF=ligne(q.sf,q.ef,q.hf,.34),df=dirM(q.ef,q.hf),mus=D.massue&&mo>.6;
+  const LF=ligne(q.sf,q.ef,q.hf,.34),df=dirM(q.ef,q.hf),mus=D.massue&&mo>.6&&NB<2;
   membre(c,LF,mus?MASSUE:u=>{const w=BRAS(u);return[w[0]*.92*mix(.7,1,ma),w[1]*.92*mix(.7,1,ma)]},mus?BOIS:SK,{f:1,r:1.5,i0:4});
   if(mus){/* la massue : poing de racines nouées */const h=q.hf;c.fillStyle=mx(BOIS[1]);c.beginPath();const p=new Path2D();for(let i=0;i<5;i++){const a=Math.atan2(df[1],df[0])-1.1+i*.55;rubanP(p,[[h[0],h[1]],[h[0]+Math.cos(a)*15,h[1]+Math.sin(a)*15],[h[0]+Math.cos(a+.3)*30,h[1]+Math.sin(a+.3)*30]],15,2)}c.fill(p);c.save();c.globalAlpha*=.4;c.strokeStyle=mx(RIM);c.lineWidth=1.1;c.stroke(p);c.restore();c.fill(p)}
   else main(c,[q.hf[0]+df[0]*4,q.hf[1]+df[1]*4],Math.atan2(df[1],df[0])+.1,D.main*.8*mix(.42,1,gTet),SK,q.ou,q.serre+.1,1,t*1.2+k);
@@ -381,26 +481,26 @@ function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,i
   c.fillStyle=mx(P[0]);c.beginPath();c.moveTo(tA[0]+4,tA[1]);{const a=hW(X0+6+vent*.8,yO-6),b=hW(mix(X0,X1,.5)+vent,yO-17),e=hW(X1-5+vent*.9,yO-7);c.lineTo(a[0],a[1]);c.quadraticCurveTo(b[0],b[1],e[0],e[1])}c.lineTo(tB[0]-2,tB[1]);c.closePath();c.fill();
   /* racines du dos : chacune tourne sur son pied, avec un retard ; en rage elles se hérissent */
   c.save();c.translate(q.P[0],q.P[1]);c.rotate(q.an);
-  const R=D.rac,BL=blesse(),px=BL>1&&k===3?'x':'';
-  for(let i=0;i<R.length;i++){const r=R[i],g=pousse(.5+i*.05,.82+i*.04)*spk*(1+.1*rg);if(mo<.5)break;const x=r.casse&&BL>=r.casse.n?'x':'',[bx,dr,vn]=racine(k,i,x),sw=Math.sin(t*(.8+.13*i)+k+i*1.4)*.018+s.a*.0042*(1+i*.25)+q.rac*(i%2?1:.6)+(o.rac||0)*(i%2?1.2:.7)+rg*((i-(R.length-1)/2)*-.07+Math.sin(t*23+i*2)*.008),tw=q.tw;if(vl)cran(q.an+D.lean+sw);
-    c.save();c.translate(r.b[0]+5*tw,(r.b[1]-q.gon*1.2));c.rotate(sw);c.scale(g,g);pose('R'+k+'.'+i+x,bx,dr);if(rg>.03&&!(o.sv&&i%2)){const a=c.globalAlpha;c.globalAlpha=a*rg*bat;pose('V'+k+'.'+i+x,bx,vn);c.globalAlpha=a}LT=0;c.restore();
-    if(D.mousse&&mo>=.9){const Q=r.p.map(p=>vl?rot(p,sw):p),mP=(x,y,l,sx,t,w,_,ph)=>{c.save();c.translate(x,y);if(vl)c.rotate(-q.an-D.lean);feuil(c,[0,0],l,sx,t,w,ph);c.restore()};c.fillStyle=mx('#33401f');c.beginPath();for(const [j,l]of[[1,30],[2,40],[3,22]]){const p0=Q[j];mP(r.b[0]+p0[0]-2,r.b[1]+p0[1]-5,(l+5)*spk,-s.a*.8+2,t,6.5,1.5,i+j*2)}c.fill();c.fillStyle=mx('#566b34');c.beginPath();for(const [j,l]of[[1,20],[2,28]]){const p0=Q[j];mP(r.b[0]+p0[0]-3,r.b[1]+p0[1]-4,l*spk,-s.a*.8,t,3.2,1,i+j*2)}c.fill()}}
+  const R=D.rac;
+  for(let i=0;i<R.length;i++){const r=R[i],g=pousse(.5+i*.05,.82+i*.04)*spk*(1+.1*rg);if(mo<.5)break;const x=EB.rx(k,i,NR),[bx,dr,vn]=racine(k,i,x),sw=Math.sin(t*(.8+.13*i)+k+i*1.4)*.018+s.a*.0042*(1+i*.25)+q.rac*(i%2?1:.6)+(o.rac||0)*(i%2?1.2:.7)+rg*((i-(R.length-1)/2)*-.07+Math.sin(t*23+i*2)*.008),tw=q.tw;if(vl)cran(q.an+D.lean+sw);
+    c.save();c.translate(r.b[0]+5*tw,(r.b[1]-q.gon*1.2));c.rotate(sw);c.scale(g,g);if(o.cas&&o.cas[i]&&!x)FIN1.souche(c,k,i,dr,bx);else pose('R'+k+'.'+i+x,bx,dr);if(rg>.03&&!(o.sv&&i%2)){const a=c.globalAlpha;c.globalAlpha=a*rg*bat;pose('V'+k+'.'+i+x,bx,vn);c.globalAlpha=a}LT=0;if(NR)EB.pend(c,k,i,NR,q.an+sw,s,t);c.restore();
+    if(D.mousse&&mo>=.9){const Q=r.p.map(p=>vl?rot(p,sw):p),mP=(x,y,l,sx,t,w,_,ph)=>{c.save();c.translate(x,y);if(vl)c.rotate(-q.an-D.lean);feuil(c,[0,0],l,sx,t,w,ph);c.restore()};c.fillStyle=mx('#33401f');c.beginPath();for(const [j,l]of[[1,30],[2,40],[3,22]]){const p0=Q[j];mP(r.b[0]+p0[0]-2,r.b[1]+p0[1]-5,(l+5)*(o.cas&&o.cas[i]?.01:spk),-s.a*.8+2,t,6.5,1.5,i+j*2)}c.fill();c.fillStyle=mx('#566b34');c.beginPath();for(const [j,l]of[[1,20],[2,28]]){const p0=Q[j];mP(r.b[0]+p0[0]-3,r.b[1]+p0[1]-4,l*(o.cas&&o.cas[i]?.01:spk),-s.a*.8,t,3.2,1,i+j*2)}c.fill()}}
   if(D.fagot&&mo>.6){c.save();c.translate(28,-76);c.rotate(s.a*.004);pose('G',[-24,-20,60,44],c=>vol(c,'M-13 -4 C0 -10 20 -8 27 2 L25 11 C16 2 0 0 -14 6Z',['#160d06','#2d1e10','#5a4426','#8f7040'],{s:4,l:2,r:1.4}));c.restore()}
   c.restore();
   /* ---- jambe de devant, puis le vêtement ---- */
   const LJ=ligne(q.hj,q.g1,q.a1,.3);membre(c,LJ,JAMBE,BOIS,{i0:sousT(LJ),det:(c,A,B)=>{c.strokeStyle=mx(BOIS[0]);c.lineWidth=1.5;c.lineCap='round';c.beginPath();for(const z of[.36,.62]){for(let i=8;i<15;i++){const x=mix(A[i][0],B[i][0],z),y=mix(A[i][1],B[i][1],z);i===8?c.moveTo(x,y):c.lineTo(x,y)}}c.stroke()}});
   c.save();if(q.vol){c.translate(q.a1[0],q.a1[1]);c.rotate(q.pr1);c.translate(-1,14);cran(q.pr1)}else c.translate(q.f1[0],q.f1[1]-q.lev);if(q.pl)c.rotate(q.pl*.03);c.scale(mix(.55,1,ma),mix(.7,1,ma));pose('P'+k,[-60,-50,110,80],dPied(0));LT=0;c.restore();
-  const J={k,A:tA,B:tB,y:yO,x0:X0,x1:X1,W:hW,hd:q.hd*vl,n:D.larg>1.2?16:14,sx:vent*1.15+Math.sin(t*1.2+k)*1.4,v:Math.min(2,Math.abs(s.va)*.004),P,dech:mix(1.5,D.dech,sm((mo-.3)/.4))};jupe(c,J,t);
+  const J={k,A:tA,B:tB,y:yO,x0:X0,x1:X1,W:hW,hd:q.hd*vl,n:D.larg>1.2?16:14,sx:vent*1.15+Math.sin(t*1.2+k)*1.4,v:Math.min(2,Math.abs(s.va)*.004),P,dech:mix(1.5,D.dech*(1-.25*NB),sm((mo-.3)/.4))};jupe(c,J,t);
   OC=OC0;
   /* ---- buste ---- */
   c.save();c.translate(q.P[0],q.P[1]);c.rotate(q.an);if(vl)cran(q.an+D.lean);c.scale(q.ech,q.ech*(1+q.gon*.0045));
   /* au repos, buste, plaie, ceinture et plaque ne font qu'une pièce (une seule pose) ; ils ne se séparent que quand les épaules tournent */
-  const atw=Math.abs(q.tw),un=mo>=1&&atw<.03,gs=sm(atw/.25),plaie=D.plaque!=='chale'&&D.plaque!=='poncho';
-  if(un)pose('U'+k+px,[-80,-150,180,180],c=>{dTronc(k)(c);if(plaie){c.save();c.translate((D.creux?-10:-9)*D.w,-60);dPlaie(D)(c);c.restore()}c.save();c.translate(0,D.taille);dCeinture(k)(c);c.restore();dPlaque(k,px)(c)});else pose('T'+k,[-80,-150,170,180],dTronc(k));
+  const atw=Math.abs(q.tw),un=mo>=1&&(NB>0||atw<.03),gs=sm(atw/.25),plaie=D.plaque!=='chale'&&D.plaque!=='poncho';
+  if(un)pose('U'+k+(NB?'_b'+NB:''),[-90,-150,190,180],c=>{dTronc(k)(c);if(plaie){c.save();c.translate((D.creux?-10:-9)*D.w,-60);dPlaie(D)(c);c.restore()}c.save();c.translate(0,D.taille);dCeinture(k)(c);c.restore();dPlaque(k)(c);if(NB)EB.torse(k,NB)(c)});else pose('T'+k,[-80,-150,170,180],dTronc(k));
   if(plaie&&mo>.44){c.save();c.translate((D.creux?-10:-9)*D.w-3*q.tw,-60);c.scale(gPlaie*(1+q.gon*.012*gs),gPlaie);if(!un)pose('D'+(D.creux?'c':'')+D.drap,[-34,-42,64,80],dPlaie(D));
     const a=c.globalAlpha,v=cl((D.creux?.55+.3*Math.sin(t*2.6):.25)+.7*rg*bat);c.globalAlpha=a*v;pose('DV'+(D.creux?1:0),[-30,-30,50,64],c=>{const g=D.creux?1.35:1;c.scale(g,g);for(const [w,col]of[[4.4,'#26380f'],[2.4,SEVE],[.9,'#f2ffc4']])trait(c,'M-3 -14 C-7 -6 1 0 -4 8 C-5 11 -4 13 -4 15 M-3 -4 C1 -5 3 -8 5 -7',col,w)});c.globalAlpha=a;c.restore()}
   if(!un){c.save();c.translate(-1*q.tw,D.taille);pose('C'+k,[-70,-30,140,80],dCeinture(k));c.restore()}
-  if(mo>.36&&!un){c.save();c.translate(24-q.tw*3,-80);c.scale(gPl,gPl);c.translate(-24,80-q.gon*1.3*gs);pose('E'+k+px,[-60,-150,150,140],dPlaque(k,px));c.restore()}
+  if(mo>.36&&!un){c.save();c.translate(24-q.tw*3,-80);c.scale(gPl,gPl);c.translate(-24,80-q.gon*1.3*gs);pose('E'+k,[-60,-150,150,140],dPlaque(k));c.restore()}
   LT=0;c.restore();
   /* ---- cou, tête ---- */
   const LN=cr([[q.N[0]+6,q.N[1]+10],[mix(q.N[0],q.H[0],.5)+2,mix(q.N[1],q.H[1],.5)-1-D.cou*.2],[q.H[0]+3,q.H[1]-3]],5);
@@ -414,10 +514,10 @@ function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,i
   if(D.coif!=='voile'&&mo>.5){c.fillStyle=mx(BOIS[1]);c.beginPath();for(let i=0;i<4;i++)meche(c,[6+i*4,-6+i*-3],(17+RN(k*3+i)*13)*gTet,s.a*-.5,t,5.5,1,i*1.4+k,3);c.fill()}
   const jw=cl(mix(.16,1,cl((o.mouth==null?.2:o.mouth)+q.mo))+.14*rg*b+(lie?-.1:0),0,1.1)*mix(.2,1,gTet);
   c.save();c.translate(3,-5);c.fillStyle='#060302';c.beginPath();c.moveTo(-31,2);c.lineTo(-6,-1);c.lineTo(1,3);const cj=Math.cos(-jw*.62),sj=Math.sin(-jw*.62),pj=(x,y)=>c.lineTo(x*cj-y*sj,x*sj+y*cj);pj(-6,9);pj(-28,12);c.closePath();c.fill();c.rotate(-jw*.62);c.translate(-3,5);pose('J'+k,[-50,-30,80,60],dMach(k));c.restore();
-  const tun=mo>=1&&!!CO[1]&&D.coif!=='chapeau';pose((tun?'K':'H')+k,tun?[-70,-100,150,150]:[-56,-70,96,96],c=>{dCrane(k)(c);if(tun)CO[1](c)});
+  const tun=mo>=1&&!!CO[1]&&D.coif!=='chapeau';pose((tun?'K':'H')+k+(NB?'_b'+NB:''),tun?[-70,-100,150,150]:[-56,-70,96,96],c=>{dCrane(k)(c);if(tun)CO[1](c);if(NB)EB.tete(k,NB)(c)});
   const ey=(o.eyes==null?1:o.eyes)*pousse(.78,1),cli=lie?1:(()=>{const u=(t*.23+k*.37)%1;return u<.028?Math.abs(1-u/.014):1})(),eg=(.78+.22*rg)*ey;
   oeil(-12.4,-22,5.2+rg*.8,3.1+rg*.6,eg,rg,cli*(.35+.65*cl(ey)));oeil(-27.2,-23,2.2,2.5+rg*.4,eg*.92,rg,cli*(.35+.65*cl(ey)));
-  if(CO[1]&&!tun){c.save();const cg=gTet,cp=D.coif==='capuche'||D.coif==='pointue'||D.coif==='fichu'?[18,2]:[0,-38];if(D.coif==='chapeau')c.rotate(s.b*-.35);if(cg<1){c.translate(...cp);c.scale(Math.max(.02,cg),Math.max(.02,cg));c.translate(-cp[0],-cp[1])}if(cg>.02)pose('Y'+k,[-70,-100,150,150],CO[1]);c.restore()}
+  if(o.dort>.01)FIN1.paup(c,k,o.dort,mx);if(CO[1]&&!tun){c.save();const cg=gTet,cp=D.coif==='capuche'||D.coif==='pointue'||D.coif==='fichu'?[18,2]:[0,-38];if(D.coif==='chapeau')c.rotate(s.b*-.35);if(cg<1){c.translate(...cp);c.scale(Math.max(.02,cg),Math.max(.02,cg));c.translate(-cp[0],-cp[1])}if(cg>.02)pose('Y'+k,[-70,-100,150,150],CO[1]);c.restore()}
   LT=0;c.restore();
   if(!cou)coiffeV(c,q,k,mo,hr,o,D);
   if(D.coif==='fichu'&&mo>.62){const n=[q.H[0]+4,q.H[1]+9];c.fillStyle=mx(DRAP.ardoise[1]);c.beginPath();meche(c,[n[0]+1,n[1]],19,vent*.8,t,8,6,1,4);meche(c,[n[0]-6,n[1]+1],16,vent*.8,t,8,6,2,-3);c.fill();el(n[0]-3,n[1],5,4,DRAP.ardoise[2])}
@@ -426,9 +526,9 @@ function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,i
   const LA=ligne(q.sn,q.en,q.hn,.34),da=dirM(q.en,q.hn),gB=mix(.68,1,ma);
   membre(c,LA,u=>{const w=BRAS(u);return[w[0]*gB,w[1]*gB]},SK,{i0:4,det:(c,A,B)=>{c.save();c.globalAlpha*=.75;c.strokeStyle=mx(SK[0]);c.lineWidth=1.5;c.lineCap='round';c.beginPath();for(const z of[.38,.66])for(let i=9;i<15;i++){const x=mix(A[i][0],B[i][0],z),y=mix(A[i][1],B[i][1],z);i===9?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();c.restore()}});
   /* gantelet d'écorce qui gagne l'avant-bras */
-  if(gPl>.05){const n=LA.length,LG=LA.slice(Math.round(n*.52),Math.round(n*(.52+.38*gPl))+1);if(LG.length>2)membre(c,LG,prof([[0,1.5,9],[.22,10.5,12],[.55,12.5,9.5],[.82,9,9.5],[1,8,1.5]]),BOIS,{r:2,det:(c,A,B)=>{c.strokeStyle=mx(BOIS[0]);c.lineWidth=1.5;c.lineCap='round';c.beginPath();for(const z of[.36,.68])for(let i=1;i<A.length-1;i++){const x=mix(A[i][0],B[i][0],z),y=mix(A[i][1],B[i][1],z);i===1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}})}
+  if(NB>1)EB.reste(c,LA);if(gPl>.05&&NB<2){const n=LA.length,LG=LA.slice(Math.round(n*.52),Math.round(n*(.52+.38*gPl))+1);if(LG.length>2)membre(c,LG,prof([[0,1.5,9],[.22,10.5,12],[.55,12.5,9.5],[.82,9,9.5],[1,8,1.5]]),BOIS,{r:2,det:(c,A,B)=>{c.strokeStyle=mx(BOIS[0]);c.lineWidth=1.5;c.lineCap='round';c.beginPath();for(const z of[.36,.68])for(let i=1;i<A.length-1;i++){const x=mix(A[i][0],B[i][0],z),y=mix(A[i][1],B[i][1],z);i===1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}})}
   if(rg>.03){const V=LA.slice(6);c.save();c.globalAlpha*=rg*bat;c.lineCap='round';for(const [w,col]of[[3.4,'#26380f'],[1.7,SEVE]]){c.strokeStyle=mx(col);c.lineWidth=w;c.beginPath();V.forEach((p,i)=>i?c.lineTo(p[0]+Math.sin(i*2)*1.4,p[1]):c.moveTo(p[0],p[1]));c.stroke()}c.restore()}
-  main(c,[q.hn[0]+da[0]*4,q.hn[1]+da[1]*4],Math.atan2(da[1],da[0])-.05,D.main*mix(.42,1,gTet),SK,q.ou,q.serre,0,t*1.4+k);
+  EB.canne(c,k,NB,[q.hn[0]+da[0]*12,q.hn[1]+da[1]*12]);main(c,[q.hn[0]+da[0]*4,q.hn[1]+da[1]*4],Math.atan2(da[1],da[0])-.05,D.main*mix(.42,1,gTet),SK,q.ou,q.serre,0,t*1.4+k);
   {const LM=partL(LA,mix(.86,.42,sm((mo-.25)/.4)));membre(c,LM,MANCHE,P,{r:2,det:(c,A,B)=>{const n=A.length,g0=c.globalAlpha;if(HZ>.1)return;c.lineCap='round';for(const [z,i0,i1,col,al,w]of[[.26,1,5,_m(P[3],'#fff0c8',.25),.6,.9],[.5,1,6,P[0],.6,1.3]]){c.globalAlpha=g0*al;c.strokeStyle=mx(col);c.lineWidth=w;c.beginPath();for(let i=i0;i<=Math.min(n-1,i1);i++){const x=mix(A[i][0],B[i][0],z),y=mix(A[i][1],B[i][1],z);i===i0?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}}});lambeaux(c,LM,MANCHE,P,k,t,0,vent)}
   if(!(D.plaque==='chale'||D.plaque==='poncho'||D.plaque==='manteau')&&mo>.05&&!(D.echarpe&&mo>.62)){const a=q.sn,z=q.ech*mix(.9,1,ma);c.save();c.translate(a[0],a[1]);c.rotate(q.an*.45+Math.atan2(q.en[0]-a[0],q.en[1]-a[1])*-.35);if(vl)cran((q.an+D.lean)*.45);c.scale(z,z);pose('Bs'+D.drap,[-32,-34,64,64],c=>vol(c,'M-15 -8 C-10 -19 9 -20 17 -9 C20 0 18 8 14 13 L9 9 L5 16 L0 10 L-5 16 L-9 9 L-15 11 C-18 4 -18 -3 -15 -8Z',P,{s:7,l:4,r:1.6,ra:.65,det:c=>{trait(c,'M-3 -14 C-5 -5 -3 3 -3 9',P[0],1.3,.6);trait(c,'M7 -14 C8 -5 7 2 6 9',P[0],1.3,.6);trait(c,'M-5 -14 C-7 -5 -5 3 -5 9',_m(P[3],'#fff0c8',.25),.8,.55)}}));LT=0;c.restore()}
   if(D.plaque==='chale'||D.plaque==='poncho'||D.plaque==='manteau'){/* le bord du châle retombe sur l'épaule */const a=q.sn;c.save();c.translate(a[0],a[1]);c.rotate(q.an*.5);if(vl)cran((q.an+D.lean)*.5);const PP=D.plaque==='chale'?DRAP.rouille:D.plaque==='poncho'?DRAP.lin:['#120d09','#231910','#3a2a1b','#5e472e'];pose('B'+k,[-40,-40,80,80],c=>vol(c,'M-19 -10 C-12 -23 10 -24 20 -12 C23 0 20 10 15 18 L8 12 L3 21 L-3 13 L-9 20 L-13 11 L-19 14 C-23 6 -23 -2 -19 -10Z',PP,{s:9,l:5,r:1.9,det:c=>{trait(c,'M-4 -18 C-6 -6 -4 4 -3 12',PP[0],1.8,.6);trait(c,'M8 -17 C9 -6 9 2 8 11',PP[0],1.8,.6)}}));LT=0;c.restore()}
@@ -437,8 +537,7 @@ function corps(o){G=X;if(o.t!==FT&&!LB.prep.actif()){FT=o.t;BN=0}const k=o.k%9,i
 /* surfaces pleines d'un égaré debout, en pixels (le repère de la figure est posé) */
 function plein2(o,q0){const k=o.k%9,q=q0||sq(k,o,o.t),D=N9[k],w=D.w,m=X.getTransform(),W=p=>[m.a*p[0]+m.c*p[1]+m.e,m.b*p[0]+m.d*p[1]+m.f],T=[[-20*w,-98],[24*w,-98],[28*w,-2],[-22*w,-2]].map(p=>W(q.L([p[0],p[1]*1]))),
     a=q.L([-29*w-D.ventre*.55,D.taille+7]),b=q.L([33*w,D.taille+5]),la=D.larg,x0=Math.min(mix(a[0],q.f1[0],.3)-13*la,q.g1[0]-9),x1=mix(b[0],q.f2[0],.3)+16*la,y=Math.min(-3,D.our+(o.crouch||0)*.55)-D.dech*.4-5;const hs=1.17*D.tete,hr=-q.hr-D.lean*.5-(o.bow||0)*.45,TT=[[-23,-36],[9,-43],[13,-9],[-10,-5]].map(p=>{const z=rot([p[0]*hs,p[1]*hs],hr);return W([q.H[0]+z[0],q.H[1]+z[1]])}),B1=[q.L([-23*w,-45]),q.L([28*w,-45]),[mix(b[0],x1,.45)-8,mix(b[1],y,.45)],[mix(a[0],x0,.45)+8,mix(a[1],y,.45)]].map(W);return[T,TT,B1,[W([a[0]+6,a[1]]),W([b[0]-6,b[1]]),W([x1-10,y]),W([x0+10,y])]]}
-/* morceau de racine tombé, cassure claire en 0 ; ses points de départ dans le repère de la personne : bouts(k, n, t) */
+/* morceau de racine tombé, cassure claire en 0 (39-fin-chef.js) */
 const MOR={p:[[0,0],[7,-30],[-3,-62],[10,-98]],w:[17,2.5],br:[[.42,1,34,7],[.7,-1,24,5]]};
 function morceau(c,i,x,y,a,s){G=c;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);pose('MO'+(i%2),[-60,-125,120,150],c=>{vol(c,racP(MOR).p,i%2?BOISL:BOIS,{s:5,l:2,r:1.8,ra:.56,wa:.12});fraisE(c,[0,0],[1.2,-6],8.5)});c.restore()}
-const bouts=(k,n,t)=>(CASSE[k]||[]).filter(z=>z[1]===n).map(z=>{const R=N9[k].rac[z[0]],q=sq(k,{k},t);return q.L([R.b[0]+z[4][0],R.b[1]+z[4][1]])});
-return{egare,morceau,bouts,CASSE,amorce,HT,hatM,ceinture,plein2,devant:v=>{OC=v},sq,mainW,N9,DRAP,PEAU,BOIS,BOISL,RIM,SEVE,vol,trait,plein,cuit,bande,cr,rubanP,membre,ligne,plie,main,prof,jupe,mix,sm,cl,puls,dirM,M,faisceau,oeil,ctx:(c,r)=>{G=c;if(r)RES=r},pose}})();
+return{EB,racine,egare,morceau,amorce,HT,hatM,ceinture,plein2,devant:v=>{OC=v},entier:v=>{ENT=v},sq,mainW,N9,DRAP,PEAU,BOIS,BOISL,RIM,SEVE,vol,trait,plein,cuit,bande,cr,rubanP,membre,ligne,plie,main,prof,jupe,mix,sm,cl,puls,dirM,M,faisceau,oeil,ctx:(c,r)=>{G=c;if(r)RES=r},pose}})();

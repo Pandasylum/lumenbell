@@ -424,6 +424,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
+- Chapitre III : le Cerf a une vraie mort animée. Il se cabre sous la foudre, titube, perd sa lanterne, s'abat, et la forêt le reprend.
 - C2 : quand un éclat du miroir de la Voix tombe à l'eau, il fait une gerbe d'eau, plus une gerbe de lave.
 
 - Chapitre I, fin de la phase I : le Colosse brise le pont, s'accroche au bord, fixe le Veilleur, puis lâche.
@@ -451,3 +452,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
 
 - C2 : quand le Phare cède, sa lanterne s'écrase avec la Sans-Fond dedans ; elle s'en arrache, hurle, grimpe sur la souche et reprend ses armes une à une.
+- C3 : les Égarés tombent chacun à leur façon et s'endorment ; le chef retient sa souche, est jeté au sol, se relève pour frapper et s'effondre.
+- C3 : après chaque rage, les Égarés et le chef sont vraiment blessés : l'écorce vole, la chemise et le visage du villageois reparaissent, les ramures cassent. Rien ne guérit, jusque dans leur chute.
