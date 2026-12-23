@@ -1,0 +1,1 @@
+const MG={on:false};

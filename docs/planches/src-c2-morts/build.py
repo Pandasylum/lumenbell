@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -148,6 +148,22 @@ if Q=='ancien-gestes':
   rep("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||MG.corps(st)||{};ps+=cp.ps||0;")
   rep("hx=res('hx',clamp(","hx=res('hx',(cp.hx||0)+clamp(")
   rep("const bb=bb0+min(12,","const bb=bb0+(cp.bb||0)+min(12,")
+if Q=='phare-gestes':
+  TITRE='Les gestes du Phare';PLA="{o:MG,phase:3,combat:{len:19,phase:3,form:1,series:[{at:.6,sp:'bolt',seed:77},{at:5.5,sp:'chunk',seed:77},{at:11.5,sp:'spike',seed:77},{at:15.5,sp:'beam',seed:77}]},gestes:%s}"%("[[.9,1.7,'Foudre : elle pousse la lumière jusqu’à la lampe'],[1.7,2.5,'La lampe recule'],[1.79,1.91,'',1],[5.8,6.52,'Elle arrache un anneau'],[6.52,6.9,'Elle le lance'],[7.06,7.18,'',1],[7.35,7.95,'Elle le rattrape'],[7.95,8.12,'Second anneau, autre bras'],[8.11,8.23,'',1],[8.6,9.05,'Elle le remet'],[11.5,11.8,'Récifs : le poing se lève'],[11.8,12.5,'Il plante le harpon'],[12.54,12.66,'',1],[12.55,12.85,'Il recharge'],[12.85,13.6,'Deux coups serrés'],[13.59,13.71,'',1],[13.99,14.11,'',1],[15.8,16.8,'Faisceau : la tour se tord'],[16.8,18,'Elle accompagne le balayage'],[17.7,17.82,'',1]]")
+  rep("function cineBoss(){",lis('combat.js')+lis('gestes-phare.js')+"function cineBoss(){")
+  rep("const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;","MG.tour(c,s,pose,LQ);const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;")
+  rep("NV.brasGauche(c,t,s,V);c.restore();etages(","if(!MG.gauche(c,t))NV.brasGauche(c,t,s,V);c.restore();etages(")
+  rep("const R1=new Float32Array(NB*2),R2=","NV.reposG=poseRepos;const R1=new Float32Array(NB*2),R2=")
+  rep("ep:f=>1+.09*Math.sin(lp(A,B,f)*1.5-t*1.7+2.4)})}","ep:f=>1+.09*Math.sin(lp(A,B,f)*1.5-t*1.7+2.4)+(MG.actif()?MG.renfle(lp(ua,ub,f)):0)})}")
+  rep("{v:sg,rond:1,rond2:f1<.99})}};","{v:sg,rond:1,rond2:f1<.99,ep:MG.actif()&&NV.gorge?f=>1+MG.renfleL(lp(f0,f1,f),q):0})}};")
+  rep("(pose.cage?pose.cage.y:0)*4],q.x-","(pose.cage?pose.cage.y:0)*4,MG.actif()&&NV.gorge?NV.gorge.p*200:0],q.x-")
+  rep("  helice(c,t,true,dx);\n","  MG.monte(c,LQ);helice(c,t,true,dx);\n")
+  # la chaîne nouée au poing le suit quand il lève le harpon
+  rep("ceinture=(c,q)=>{poser(c,CE());","ceinture=(c,q)=>{const m=MG.actif()&&NV.poingD;if(m){chaine(c,[[500+m[0],G-58+m[1]],[526+m[0]*.6,G-8+m[1]*.45],[612,G-2],[683,G-19]],15,7);plaque(c,`M676 ${G-29}L696 ${G-29}L698 ${G-14}L674 ${G-14}Z`,LAI.base,[[`M676 ${G-29}L686 ${G-29}L685 ${G-14}L674 ${G-14}Z`,LAI.clair]],null,2)}else poser(c,CE());")
+  rep("th.done?th.okT:null,nomPierre(th.ri));\n","th.done?th.okT:null,nomPierre(th.ri));G_PH.devant(ctx,th);\n")
+if Q=='fond-gestes':
+  TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:24,phase:3,form:2,series:[{at:.6,sp:'SPA',seed:77}]},gestes:%s}"%("[[.6,1.4,'x']]")
+  rep("function cineBoss(){",lis('combat.js')+lis('gestes-fond.js')+"function cineBoss(){")
 if Q=='voix-gestes':
   TITRE='Les gestes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:25,phase:2,series:[{at:.6,sp:'volley',seed:77},{at:7.6,sp:'rain',seed:77},{at:14.6,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.6,1.35,'Salve : elle arme'],[1.35,2.05,'Deux illusions'],[2.07,2.52,'L’orbe mûrit dans le miroir'],[2.52,3.44,'Coup de tête'],[3.52,3.64,'',1],[3.48,4.22,'Lancer à pleine main'],[4.27,4.39,'',1],[6.9,7.76,'Pluie : elle griffe son miroir'],[7.76,8.6,'Elle l’arrache'],[8.7,9.45,'Éclats suspendus'],[9.45,11.6,'Un geste par éclat'],[9.92,10.04,'',1],[10.67,10.79,'',1],[11.42,11.54,'',1],[14.6,18.3,'Rage : elle et ses reflets lancent'],[17.78,17.9,'',1],[18.48,21.7,'Les reflets éclatent'],[22.08,24,'Dernière vague'],[23.82,23.94,'',1]]")
   rep("const VA=(()=>{",lis('combat.js')+lis('gestes-voix.js')+"const VA=(()=>{")
