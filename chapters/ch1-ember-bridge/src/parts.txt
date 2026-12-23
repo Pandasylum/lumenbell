@@ -33,6 +33,7 @@ js/47-p3-contres.js
 js/48-p3-render.js
 js/49-p3-end.js
 js/49-p3-fin.js
+js/49-entrees.js
 js/60-menu.js
 js/61-menu-scene.js
 js/64-music.js

@@ -170,3 +170,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre III, sorts, gestes et contres : taper ce qui claque, tenir ce qui entoure, vrai tenir du début de l'effet au choc, boule du vortex renvoyée dans la tête · docs/decisions/2026-12-23-c3-sorts-gestes.md
 - 2026-12-23 · Chapitre III, rages et derniers assauts : la ronce de la rage 1 tombe de la voûte, la charge du Cerf se tient jusqu'au choc, dernier appui de l'assaut final retiré · docs/decisions/2026-12-23-c3-rages.md
 - 2026-12-23 · Chapitre I, sorts et contres du Colosse repeints : marteau, orbe, contre de la rage, tornades, lame, rayon ; instants inchangés · docs/decisions/2026-12-23-c1-sorts.md
+- 2026-12-23 · Chapitre I, entrées du Colosse refaites aux trois phases (8,5 s, 5,85 s, 6,1 s), il attend 1,2 s avant sa première attaque au pont · docs/decisions/2026-12-23-c1-entrees.md
