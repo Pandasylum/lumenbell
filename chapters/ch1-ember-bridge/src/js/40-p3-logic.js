@@ -4,7 +4,7 @@ LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode===
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
 const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
-const P3_IN={walk:1.7};   /* entrée : marche jusqu'à sa place (s), puis il se tient au repos jusqu'au début du combat */
+const P3_IN={walk:1.7,nom:2.9,fin:5,cam:[[0,1.18,640,0,40],[1.9,1.18,640,0,40],[2.9,1.18,640,260],[4.4,1.18,640,260],[5,1,480,270]]};   /* entrée : marche jusqu'à sa place (s), puis il se tient au repos jusqu'au début du combat */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -317,8 +317,8 @@ function rStep(dt){
     if(T>=1.1&&!R.iclash){R.iclash=true;R.shake=reduce?0:18;R.flash=.5;boom(.8,.18);footfall(true);
       for(let i=0;i<46;i++){const L=rand(.5,1.1);R.sparks.push({x:BX+rand(-150,150),y:DECK-4,vx:rand(-260,260),vy:-rand(80,380),g:520,life:L,max:L,col:i%3?'#f2f6ff':'#bfeaff',sz:rand(3,7)})}
       qRing(BX,DECK);qRing(BX-120,DECK);qRing(BX+120,DECK)}
-    if(!R.roared&&T>=2.9){R.roared=true;R.shake=reduce?0:10;R.flash=.3;qFloat(_('PHASE III','PHASE III'),W/2-110,120,'#ffc15a',54,1.8);roar()}
-    if(T>=3.8)finEntree3();
+    if(!R.roared&&T>=P3_IN.nom){R.roared=true;R.shake=reduce?0:10;R.flash=.3;roar()}
+    if(T>=P3_IN.fin)finEntree3();
     hud();return;
   }
   if(R.mode==='play'||R.mode==='won')rBoss(dt);

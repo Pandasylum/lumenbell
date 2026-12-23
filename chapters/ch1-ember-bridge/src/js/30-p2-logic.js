@@ -1,4 +1,6 @@
 /* ================= PHASE II : la Fonderie ================= */
+/* entrée : instant du nom (les ailes), début du combat, cadrage (voir COL_V.entree) */
+const Q2_IN={nom:1.35,fin:3.9,cam:[[0,1.3,700,0,30],[1.3,1.3,700,0,30],[2,1.12,560,250],[3.3,1.12,560,250],[3.9,1,480,270]]};
 let Q=null;
 const QH=[250,300],QB=[705,285];
 /* Phase II : drop = hauteur du bloc au-dessus du rebord (px : rebord QFLOOR, chute de la défaite) ; fall = étourdissement d'un débris (s) ; wide = marge d'esquive en plus en Difficile contre chute et rocher (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.dodge.
@@ -273,8 +275,8 @@ function qStep(dt){
     Q.wo=es(clamp01((Q.t-1.0)/1.0));
     /* battements d'ailes : un souffle grave + un claquement sourd, de plus en plus lents */
     const FL=[.9,1.25,1.7,2.25];while(Q.fn<FL.length&&Q.t>=FL[Q.fn]){whoosh(.4,.07,false);Q.fn++}
-    if(!Q.wing&&Q.t>=1.35){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qFloat(_('PHASE II','PHASE II'),W/2-110,120,'#ffc15a',54,1.8);qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
-    if(Q.t>=2.7)finEntree2();
+    if(!Q.wing&&Q.t>=Q2_IN.nom){Q.wing=true;Q.shake=reduce?0:12;Q.flash=.35;snd('grondement-c1',.8);snd('ailes',1,{rate:.7});qBurst(Q.bx+60,Q.by-60,30,['#ffc15a','#ff7a2b'])}
+    if(Q.t>=Q2_IN.fin)finEntree2();
     hud();return;
   }
   if(Q.mode!=='lake'){Q.speed=320}

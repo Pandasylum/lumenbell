@@ -599,4 +599,5 @@ function renderQ(){
   if(Q.mode==='intro')fade=1-clamp01(Q.t/.7);
   if(Q.mode==='lake'&&Q.splash)fade=clamp01((Q.lt-Q.splash-1.9)/.9);
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
+  if(Q.mode==='intro')planEntree(ctx,Q2_IN,Q.t,Q2_IN.nom,LORE[2].eye);
 }

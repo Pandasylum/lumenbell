@@ -361,4 +361,5 @@ function renderR(){
   if(R.mode==='intro')fade=1-clamp01(R.t/.8);
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
+  if(R.mode==='intro')planEntree(ctx,P3_IN,R.t,P3_IN.nom,LORE[3].eye);
 }
