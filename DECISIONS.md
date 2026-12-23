@@ -148,3 +148,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre VII, apparence de l'Umbryn : le Marionnettiste (géant sorti du puits, fente du front au ventre, œil en éclipse), secret de fin de jeu · docs/decisions/2026-12-23-umbryn-apparence.md
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
 - 2026-12-23 · L'Ancien de Rouille : gestes, contres et défaite (10,6 s) validés ; bras montés dans les cloches, déchirure sur une seule cloche du torse, cou et collier · docs/decisions/2026-12-23-ancien-animations.md
+- 2026-12-23 · Chapitre II, toutes les animations validées : défaites, entrées, passage à la Sans-Fond, intro, outro, gestes, rages et contres · docs/decisions/2026-12-23-c2-animations.md
