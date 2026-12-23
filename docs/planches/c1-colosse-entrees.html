@@ -5006,7 +5006,7 @@ const COLOSSE=(()=>{
     const plq=(s,C,x,a)=>{c.save();app(A);c.translate(x,-215-1.6*sf);c.rotate(a||0);c.translate(-x,215);img(c,s);voile(c,C,s===SP.paulRB?0:Math.min(ra,ca));c.restore()};
     const plP=()=>plq(p.enclume?SP.paulRB:SP.paulR,SP.paulRC,70+(p.dN||0),p.pr);if(!dev)plP();
     if(!p.fDer)loin();
-    if(p.ham&&!p.hamDer&&!sil){masse_();if(p.hg>.5)seg(c,SP.poi_[1],fa.W[0],fa.W[1],fa.an);if(p.ng>.5&&na)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an)}
+    const tenu=()=>{masse_();if(p.hg>.5)seg(c,SP.poi_[1],fa.W[0],fa.W[1],fa.an);if(p.ng>.5&&na)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an)};if(p.ham&&!p.hamDer&&!p.hamAv&&!sil)tenu();
     plq(SP.paulL,SP.paulLC,-70+(p.dF||0),p.pl);
     if(!p.nAv)band();if(!p.bDer||!p.fDer)boule_();
     c.save();app(M.T);const an2=an+p.te;halo(c,-34,-280,58,.42*feuK);
@@ -5016,7 +5016,7 @@ const COLOSSE=(()=>{
     c.save();c.translate(-18,-210);c.rotate(-j*.0085);c.translate(18,210+j*.55);img(c,SP.mac);c.restore();
     if(!sil){const ey=p.yeux||0,cs=p.clos||0;if(ey>.02){halo(c,-40,-237,20+24*ey,.7*ey);halo(c,-68,-237,14+18*ey,.6*ey);c.save();c.globalAlpha*=Math.min(1,ey);c.fillStyle='#fff7d4';c.fill(P(YG));c.fill(P(YP));c.restore()}
       if(cs>.01){c.save();c.beginPath();c.clip(P('M-81 -249L-60 -235L-53 -233L-22 -256L-23 -238L-43 -223L-56 -223L-79 -234Z'));c.fillStyle=tn(TP.n[2]);c.fillRect(-84,-258,64,2+35*cs);c.fillStyle='rgba(8,0,18,.45)';c.fill(P('M-84 -256L-60 -241L-53 -239L-20 -262V-250L-52 -227L-60 -229L-84 -243Z'));c.restore()}}
-    c.restore();if(dev){proche();plP()}   
+    c.restore();if(dev){proche();plP()}if(p.ham&&p.hamAv&&!sil)tenu();   
     c.restore();if(sil)return null;
     const T_=(x,y)=>ap(M.T,x,y);return{A:(x,y)=>ap(A,x,y),B:(x,y)=>ap(B,x,y),T:T_,coeur:ap(A,-20,-185),tete:T_(-45,-262),gueule:T_(-56,-200),loin:fa.W,proche:na.W,far,near,genF:p._g1,genN:p._g0,boule:p._b,ang:an,plaies:{flanc:ap(A,56,-174),bas:ap(A,52,-146),bras:[[fa.E,fa.W],[na.E,na.W]]}}}
   return{vif,os,draw,prepare,eclats,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
