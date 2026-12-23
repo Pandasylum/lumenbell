@@ -33,7 +33,7 @@
 | `js/44-p3-decor.js` | Phase III : décor de la maquette (lot 3, `BEL3` : calques CIEL, LOIN, BEFFROI, SOL, fanal cuits à l'entrée par `BEL3.build()` dans `beginP3` ; brumes, nuages, cloche, neige et vignettage par image), repère décalé de `DY3` (sol de la maquette sur `DECK`), `BELL`, `FANAL3`, `TOWERS3`, cloche (`ringBell`, `bellAng`, `bellMouth`), flaque et neige fondue (`r3Ground`) ; `drawFanal` ne sert plus qu'à la scène du large |
 | `js/46-p3-boss.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue avec demi-tour en volume (`col3Queue`, `Q3T`, `Q3D`, dessin `tourCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
 | `js/48-p3-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
-| `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (scène, plan large, plan final ; fonction pure du temps `R.fin.t`, statue calculée une fois), sons dans `rFinale`, instants dans `FIN` ; maquette `docs/decisions/da/ch1-fin.js` |
+| `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (plan large, plan final ; statue calculée une fois), instants dans `FIN` ; la mort du Colosse est dans `49-p3-fin.js` (`FINV`, sons `FIN_SON`) ; maquette `docs/decisions/da/ch1-fin.js` |
 | `js/60-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
 | `js/64-music.js` | Musique : menu et combat = fichiers `sounds/musique-*.mp3` (un tour programmé par période, sans `loop` : tables `MFILE`, `MVOL`, `MT`), `bandeSon` (intro, outro) ; synthèse gardée pour le final (`finaleScore`), le plan large (`spaceStep`) et les montées des rages ; `MUS`, `musTick` |
 | `js/70-texts.js` | Textes d'interface hors menu (`UIT`, `UIA`), `applyLang` (rappelé par les boutons de langue de `LB.menu`) |
@@ -157,3 +157,14 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - 23 déc. 2026 : la pulsation du bouton (leçon du premier bloquer) est retirée à chaque changement de phase (`goPhase`).
 
 - 23 déc. 2026 : leçon du bloquer alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+## 23 déc. 2026 · Défaites des phases I et II
+`PONT` et `FONDE` dessinent toute l'image dès que `G.boss.s==='fin'` ou `Q.mode==='lake'` ; tout est fonction du temps, sons et dégât dans `FP_SON` / `FF_SON`. En phase II, la scène part dès l'enchaînement esquivé (avant : après 3,9 s) ; en Épreuve elle s'arrête à 6,5 s (3,9 + 2,6, comme avant) et ses 3,9 premières secondes comptent au chrono, comme avant. `RACCORD` fond la dernière image du combat en 0,2 s. Mesure (serveur sans carte graphique, 915 × 412, médiane / max) : combat P1 22 / 35 ms, scène 31 / 72 ; combat P2 18 / 27, scène 22 / 47. Redmi : pas mesuré.
+
+## 23 déc. 2026 · Mort du Colosse (phase III)
+`FINV` dessine de la foudre au glas, `FINCINE` les deux derniers plans. Instants : `FIN` seul ; la musique du final lit `debut`, `coup`, `chute`, `large`. L'aile cède `CEDE` s après le coup. La pierre : calque à la taille du Colosse, filtre gris à 75 %, puis figé. Mesure (serveur sans carte graphique, 915 × 412, médiane / 95 %) : contre 24 à 34 / 39 ms, mort 35 / 42, pierre 36 / 53, glas 21 / 23. Redmi : pas mesuré.
+
+## 23 décembre 2026 : intro et outro réanimées
+- `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
+- Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
+- Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.

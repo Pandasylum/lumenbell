@@ -44,6 +44,9 @@
  "ch2-silent-bells/35-ancien-corps.js": {
   "halo": 1
  },
+ "ch2-silent-bells/37-ancien-gestes.js": {
+  "halo": 6
+ },
  "ch2-silent-bells/38-spells.js": {
   "halo": 1
  },
@@ -85,6 +88,9 @@
  },
  "ch2-silent-bells/85-cine-voix.js": {
   "halo": 4
+ },
+ "ch2-silent-bells/86-cine-ancien-mort.js": {
+  "halo": 2
  },
  "ch2-silent-bells/86-cine-ancien.js": {
   "halo": 2

@@ -1,0 +1,35 @@
+<style>
+#pl{position:fixed;inset:0;z-index:2147483647;background:#0d0a18;color:#e9e2f2;font:16px/1.45 system-ui,sans-serif;overflow:auto;padding:10px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))}
+#pl main{max-width:1240px;margin:auto}#pl h1{font:600 19px system-ui,sans-serif;margin:0 0 2px}#pl p{margin:0 0 8px;color:#c3b8d2;max-width:80ch;min-height:2.9em}
+#pl canvas{width:100%;display:block;border-radius:6px;background:#000;aspect-ratio:16/9}
+#pl .b{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pl button{font:inherit;min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #4a3a66;background:#1b1430;color:#e9e2f2;cursor:pointer}
+#pl button[aria-pressed=true]{background:#ffb35a;color:#1a0f06;border-color:#ffb35a}#pl button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-height:520px) and (orientation:landscape){#pl{padding-top:6px;padding-bottom:6px}#pl main{display:grid;grid-template-columns:min(74vw,calc((100vh - 12px)*16/9)) 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:10px;max-width:none}#pl canvas{grid-column:1;grid-row:1/6;position:sticky;top:0}#pl h1,#pl p,#pl .b{grid-column:2}#pl h1{font-size:16px;line-height:1.25}#pl p{font-size:14px;min-height:0}#pl .b{margin:4px 0}#pl button{font-size:14px;padding:4px 9px}}
+</style>
+<div id="pl"><main><h1>Blessures du Colosse</h1><p id="tx"></p><canvas id="k" width="1600" height="900"></canvas>
+<div class="b" id="et"></div><div class="b"><button data-a="1">Nouveau</button><button data-a="0">Dans le jeu aujourd’hui</button><button id="re">Revoir le choc</button><button id="pr" aria-pressed="false">De près</button><button id="le" aria-pressed="false">Ralenti</button><button id="pa" aria-pressed="false">Pause</button></div></main></div>
+<script>
+(()=>{const E=x=>__ev(x),$=i=>document.getElementById(i),cv=E('cv'),g=$('k').getContext('2d');let i=0,av=1,t=20,ch=-1,der=0,pause=false,pres=0,lent=0,z=0;
+const L=[
+ ['Pont · intact',1,'{}',0,'Le Colosse entier.'],
+ ['Pont · rage 1',1,'{g:1}',1,'L’épaulière lointaine éclate et sa pointe s’envole : l’épaule est à nu, une lame de fer pend. Le genou et le tibia s’ouvrent sur la braise. Il plie sur cette jambe.'],
+ ['Pont · rage 2 ou ultime',1,'{g:1,s:1}',2,'Le flanc est arraché : on voit ses côtes de basalte sur la lave. Une corne est cassée, un coin du front est parti, la lanière tombe. Il se voûte.'],
+ ['Fonderie · rage 1',2,'{b:1}',3,'Les brassards de cuir brûlent et la pierre éclate d’un côté de chaque avant-bras : on voit la braise entre les côtes de basalte. Les bras gardent toute leur masse, et ils pendent.'],
+ ['Fonderie · rage 2 ou ultime',2,'{b:1,t:1}',4,'Les cuirs des hanches et le bout de la ceinture sont arrachés, la cuisse s’ouvre, les ailes sont crevées. Il tient à peine debout.'],
+ ['Clocher · il arrive ainsi',3,'',0,'Rien n’a guéri : tout ce qui a cassé en phases I et II manque encore.'],
+ ['Clocher · fin du combat',3,'2',0,'S’ajoutent les blessures déjà dans le jeu : la seconde corne, l’enclume de l’épaule, les ailes rongées, les fissures.']];
+let ph=0,by=0;E("applyDiff('normal');RUN.on=false;menuEl.hidden=true");
+const pose=()=>{const [,p,b]=L[i];if(ph!==p){E(`goPhase(${p});LB.scene.fin();`+(p===1?"G.mode='play';G.ix=0;G.sx=1;G.ib=0;G.pl.x=PX":p===2?"Q.mode='play';Q.it=99":"R.mode='play'"));ph=p;if(p===2)by=E('Q.by')}
+  if(p===3)E(b?"R.healed=true;R.wdAt=5;R.hornAt=6;COL3.foudre1=4":"R.healed=false;R.wdAt=null;R.hornAt=null;COL3.foudre1=null")};
+const peint=()=>{const [,p,b,c]=L[i],u=ch<0?-1:t-ch;window.__AV=av;window.__CHOC=av&&c&&u>=0&&u<3.5?u:-1;
+  if(p<3){const S=p===1?'G':'Q',o=(0,eval)('('+b+')'),k=Object.keys(o);let s='{';k.forEach((q,j)=>s+=q+':'+(j===k.length-1&&u>=0?ch:1)+',');E(`${S}.bl=Object.assign({},${s}},${S}.bl&&${S}.bl.__k==='${b}${ch}'?${S}.bl:{__k:'${b}${ch}'},${s}});${S}.shake=${u>=0?9*Math.exp(-u*4.5):0}`)}
+  E(p===1?`G.time=${t};render()`:p===2?`Q.time=${t};Q.by=${by+5*Math.sin(t*1.9)};window.__SOLV=(QLAKE+4-(Q.by+185*FD_S))/FD_S;renderQ()`:`R.time=${t};${b?'if(COL3.foudre1==null)COL3.foudre1=4;':''}renderR();${b?'COL3.foudre1=4':''}`);
+  const q=cv.width/960,w=960-340*z,h=w*9/16,X=(960-w)*(p===2?.8:.88),Y=(540-h)*(p===2?.45:.2);g.drawImage(cv,X*q,Y*q,w*q,h*q,0,0,1600,900)};
+const maj=()=>{[...$('et').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('#pl [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===av));$('re').hidden=!L[i][3];$('tx').textContent=av?L[i][4]:'La même étape dans le jeu actuel.'};
+const va=j=>{i=j;ch=L[i][3]?t:-1;pose();maj();P(false)},P=v=>{pause=v;$('pa').setAttribute('aria-pressed',v)};
+L.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l[0];b.onclick=()=>va(j);$('et').append(b)});
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){av=+b.dataset.a;ch=L[i][3]?t:-1;P(false)}else if(b.id==='re'){ch=t;P(false)}else if(b.id==='pr'){pres=+!pres;b.setAttribute('aria-pressed',!!pres)}else if(b.id==='le'){lent=+!lent;b.setAttribute('aria-pressed',!!lent)}else if(b.id==='pa')P(!pause);maj()});
+for(const n of['pointerdown','touchstart','mousedown','keydown','keyup','click','pointerup','touchend'])$('pl').addEventListener(n,e=>e.stopPropagation());
+const tic=n=>{const d=Math.min(.05,(n-der)/1000);der=n;if(!pause)t+=d*(lent?.25:1);const a=z;z+=(pres-z)*Math.min(1,d*6);if(!pause||Math.abs(z-a)>1e-4)peint();window.__raf(tic)};
+window.__pl={va,set:(T,C)=>{t=T;ch=C;peint()},etat:(j,a)=>{i=j;av=a;pose();maj()},cv:$('k')};va(1);window.__raf(tic)})()
+</script>

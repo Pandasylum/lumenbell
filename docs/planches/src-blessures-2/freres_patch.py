@@ -1,0 +1,11 @@
+TITRE='Blessures des Frères de givre'
+sub("const BR4=(()=>{",rd('freres_corps.js')+"const BR4=(()=>{")
+sub("chu=43*G,inc=.3*G*sin(th);","n_=FB.N(b),pl=FB.pli(b,t),chu=43*G+pl[0]*(1-.5*G),inc=(.3*G+pl[1]*(1-.45*G))*sin(th);")
+sub("if(!G)return f()","if(!G&&!inc&&!chu)return f()")
+sub("cristal(c,p.x,p.y,r*q[5]*1.05+.1*r,q[3]*(.55+.45*Math.abs(r))","if(FB.casse(n_,cx.indexOf(q)))return FB.moignon(c,p.x,p.y,r*q[5]*1.05+.1*r,q[3],q[4]*1.05,q[0]);cristal(c,p.x,p.y,r*q[5]*1.05+.1*r,q[3]*(.55+.45*Math.abs(r))")
+sub("const pel=drape(","const eC=n_?FB.ouvre(c,n_,v,th):null;const pel=drape(")
+sub("if(front>=-.12)bras(2);","if(eC)FB.ferme(c,eC,2.1,W,v+4);if(front>=-.12)bras(2);")
+sub("for(const sd of [-1,1]){const X=sd*20+buste","for(const sd of n_?[sin(th)<0?-1:1]:[-1,1]){const X=sd*20+buste")
+sub("if(G){c.translate(5*sin(th)*G,5*G-108);c.rotate(.3*G*sin(th));c.translate(0,108)}","if(G||pl[2]){const g=Math.max(G,n_*.2);c.translate(5*sin(th)*g,5*g-108);c.rotate((.3*G+pl[2]*(1-.5*G))*sin(th));c.translate(0,108)}")
+sub("b.v,s:s.k*s.sc,dy:b.dy,i:b.i}","b.v,s:s.k*s.sc,dy:b.dy,i:b.i,bl:b.bl,tB:b.tB}")
+sub("const u=out[i]=BR4.dessine(","if(window.__AV&&b.bl){o.dx=(o.dx||0)+FB.recul(b);c.save();c.translate(s.x,s.y+b.dy);FB.vole(c,b,s.k*s.sc,((b.uB==null?b.u:b.uB)-b.u));c.restore()}const u=out[i]=BR4.dessine(")
