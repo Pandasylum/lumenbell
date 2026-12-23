@@ -166,3 +166,7 @@ Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.s
 ## 23 déc. 2026 · Contres communs (`LB.contre`, 27-contre.js)
 
 Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)`, `LB.parfait.draw` appelle `finit(c)` (repli de la garde que le chapitre ne dessine plus, éclats des arrêts). Un chapitre qui n'appelle pas `LB.parfait.draw` n'a ni repli ni éclat. (0, 0) = point par défaut de la garde ; un point fourni à droite du Veilleur est ramené sur la face de la garde. `corps` s'ajoute au corps du Veilleur dans `LB.drawWatcher`, sauf `anim:false`, `ink`, `dos`, `tour`, mouvement réduit. `corpsTir(t)` n'est pas automatique : à passer en `opt.anim` par un contre. Matière du boss touché : `LB.impact.T.mat` (palette ou fonction).
+
+## 23 déc. 2026 · Une seule fenêtre à la fois
+
+`LB.scene.passe()` ferme la pause avant de mener la scène à sa fin ; `LB.pause.show()` ne fait rien quand le menu est ouvert (perte de la fenêtre en combat). Contrôlé dans tous les chapitres par `tests/squelette-page.js` (`regles`, cas « déjà vue »).

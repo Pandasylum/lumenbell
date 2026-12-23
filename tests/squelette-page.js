@@ -110,7 +110,13 @@ async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déj
     await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
     if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
     else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue')}
-    else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await pg.evaluate(()=>document.querySelector('#skip').click());await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await masque(),'interface encore masquée après la scène')}}
+    else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s);
+      /* pause pendant la scène, puis « Passer » : une seule fenêtre à la fois */
+      await pg.keyboard.press('p');await avance(pg,100);await clic('#skip');await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await vu('#pause'),'la pause reste ouverte sous la carte');dit(!await masque(),'interface encore masquée après la scène');
+      /* menu ouvert en combat, fenêtre quittée : pas de pause sous le menu */
+      await clic('#go');await avance(pg,900);await clic('#menuBtn');await avance(pg,200);await pg.evaluate(()=>window.dispatchEvent(new Event('blur')));await avance(pg,100);dit(!await vu('#pause'),'la pause s\'ouvre sous le menu');
+      /* « Réessayer » de la pause ouverte pendant une scène : le combat qui suit garde ses barres */
+      await clic('#menu [data-diff=normal]');await avance(pg,600);await pg.keyboard.press('p');await avance(pg,100);if(await vu('#pause')){await clic('#pRetry');await avance(pg,1500);dit(!await masque(),'interface masquée pendant le combat après « Réessayer »')}}}
     await ctx.close()}
   return errs}
 
