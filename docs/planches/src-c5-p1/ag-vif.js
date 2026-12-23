@@ -60,8 +60,11 @@ const ez2=u=>u*u*(3-2*u);
 function init(){Q.tronc=AG.corps(1);blesse()}
 /* points du corps dans le monde ; tout dérive de la pose */
 const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,lant:1,bl:0,lev:0};
-function geo(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
-  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1)/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
+/* bâton de marche : cw son poids, cx où le talon est planté (monde), cl sa levée ; le bâton penche autour de son talon */
+function canne(P){if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b-.05)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
+function geo(P){return geo0(canne(P))}
+function geo0(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
+  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
   let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}const b1=pli(a1,h1,L1,P.sa==null?-1:P.sa);
   return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
@@ -72,7 +75,7 @@ function cape(c,P,t,G){const L=P.bl>1?Q.cape2:Q.cape0,[x,y,w,h]=L._b,n=26,k=L.wi
 /* le buste en deux parts : le haut suit le bassin ; la jupe s'écrase quand il se baisse */
 function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=lp(Math.max(.35,1-P.dy/62),.92,P.ju||0);/* ju 1 : couché, la jupe n'est plus tassée */c.drawImage(L,0,0,L.width,cut*k,x,y,w,cut+.4);c.drawImage(L,0,cut*k,L.width,(h-cut)*k,x,HY,w,(h-cut)*q)}
 /* v vitesse du corps, vl vitesse de la main à la lanterne (balancement) */
-function draw(c,P,t,o){o=o||{};const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
+function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
   /* appui : une ombre large et légère, puis une ombre franche sous chaque semelle */
   const E0=ECART(P),pd=[0,1].map(i=>{const f=P.pieds&&P.pieds[i];return f?{x:(f.x-P.x)/K,h:f.h,r:f.r}:{x:E0[i],h:0,r:0}}),air=P.saut||0,al=o.sansOmbre?0:1-.6*cl(air/60);
   c.fillStyle='rgba(6,5,8,'+.3*al+')';c.beginPath();c.ellipse((pd[0].x+pd[1].x)/2*K+6,1,(56+Math.abs(pd[1].x-pd[0].x)*.4)*(1-.25*cl(air/80)),6,0,0,TAU);c.fill();

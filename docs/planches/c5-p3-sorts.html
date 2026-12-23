@@ -2229,8 +2229,11 @@ const ez2=u=>u*u*(3-2*u);
 function init(){Q.tronc=AG.corps(1);blesse()}
 /* points du corps dans le monde ; tout dérive de la pose */
 const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,lant:1,bl:0,lev:0};
-function geo(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
-  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1)/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
+/* bâton de marche : cw son poids, cx où le talon est planté (monde), cl sa levée ; le bâton penche autour de son talon */
+function canne(P){if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b-.05)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
+function geo(P){return geo0(canne(P))}
+function geo0(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
+  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
   let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}const b1=pli(a1,h1,L1,P.sa==null?-1:P.sa);
   return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
@@ -2241,7 +2244,7 @@ function cape(c,P,t,G){const L=P.bl>1?Q.cape2:Q.cape0,[x,y,w,h]=L._b,n=26,k=L.wi
 /* le buste en deux parts : le haut suit le bassin ; la jupe s'écrase quand il se baisse */
 function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=lp(Math.max(.35,1-P.dy/62),.92,P.ju||0);/* ju 1 : couché, la jupe n'est plus tassée */c.drawImage(L,0,0,L.width,cut*k,x,y,w,cut+.4);c.drawImage(L,0,cut*k,L.width,(h-cut)*k,x,HY,w,(h-cut)*q)}
 /* v vitesse du corps, vl vitesse de la main à la lanterne (balancement) */
-function draw(c,P,t,o){o=o||{};const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
+function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
   /* appui : une ombre large et légère, puis une ombre franche sous chaque semelle */
   const E0=ECART(P),pd=[0,1].map(i=>{const f=P.pieds&&P.pieds[i];return f?{x:(f.x-P.x)/K,h:f.h,r:f.r}:{x:E0[i],h:0,r:0}}),air=P.saut||0,al=o.sansOmbre?0:1-.6*cl(air/60);
   c.fillStyle='rgba(6,5,8,'+.3*al+')';c.beginPath();c.ellipse((pd[0].x+pd[1].x)/2*K+6,1,(56+Math.abs(pd[1].x-pd[0].x)*.4)*(1-.25*cl(air/80)),6,0,0,TAU);c.fill();
@@ -2372,18 +2375,34 @@ const S01=(t,a,d)=>cl((t-a)/d),cloche=(t,a,m,b)=>t<a||t>b?0:t<m?ez((t-a)/(m-a)):
 function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */
   const n=F.length,M=F.map((f,i)=>{const m={};if(i&&i<n-1&&!f[2]&&!F[i+1][2]){const a=F[i-1],z=F[i+1],h0=f[0]-a[0],h1=z[0]-f[0];for(const k in f[1]){const d0=(f[1][k]-a[1][k])/h0,d1=(z[1][k]-f[1][k])/h1;if(d0*d1>0)m[k]=(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1)}}return m});
   return t=>{if(t<=F[0][0])return F[0][1];for(let i=0;i<n-1;i++){const [a,A]=F[i],[b,Z,e]=F[i+1];if(t<b){const h=b-a,u=(t-a)/h,R={},k=e==='in'?u*u*u:e==='vif'?u*u:e==='out'?1-(1-u)*(1-u)*(1-u):e==='lin'?u:-1;for(const n in Z){const q=A[n],w=Z[n];if(typeof w!=='number'||typeof q!=='number')R[n]=w;else if(k>=0)R[n]=lp(q,w,k);else{const v=u*u*(3-2*u);R[n]=q+(w-q)*v+h*u*(1-u)*((M[i][n]||0)*(1-u)-(M[i+1][n]||0)*u)}}return R}}return F[n-1][1]}}
-/* la marche : chaque pied reste où il est posé ; il ne repart que si le corps l'a trop quitté, l'autre portant le poids. f piste de pose, len durée -> piste avec les pieds et le bassin qui descend quand l'écart l'exige */
-function marcheur(f,len){const K=AV.K,DT=1/120,N=Math.ceil((len+.5)/DT),L=[],vise=(P,i)=>P.x+AV.ECART(P)[i]*K;let P=f(0);const S=[0,1].map(i=>({x:vise(P,i),v:null}));
-  for(let k=0;k<=N;k++){const t=k*DT;P=f(t);const air=(P.saut||0)>1.5,R=[];
-    if(air)S.forEach((s,i)=>{const w=vise(P,i);s.x+=(w-s.x)*.16;s.v=null});
+/* la marche : chaque pied reste où il est posé ; il ne repart que si le corps l'a trop quitté, l'autre portant le poids. f piste de pose, len durée -> piste avec les pieds, le bassin qui descend quand l'écart l'exige, le buste et le bâton.
+   En marche (w 1), ce n'est plus la garde qui glisse : le buste part devant les hanches, les pieds se croisent sous lui, le talon d'arrière se décolle, le bâton se plante avec le pied lointain et reste planté pendant que le corps le dépasse. */
+const MR={v0:38,v1:95,pas:.24,pasMax:36,vol:.36,rot:.15,rotV:.07,recul:.1,tete:.05,bras:.0014,tour:.022,roule:.5,canne:.15,leve:9};
+function marcheur(f,len){const K=AV.K,DT=1/120,N=Math.ceil((len+.5)/DT),L=[],ss=u=>{u=cl(u);return u*u*(3-2*u)},
+  /* part de marche, lissée sur un dixième de seconde : ni le saut ni l'arrêt ne la coupent net */
+  NW=Math.ceil((len+1)*60)+30,BR=Array.from({length:NW},(_,i)=>{const t=i/60-.25,v=(f(t+.22).x-f(t-.22).x)/.44,P=f(t);return{v,w:ss((Math.abs(v)-MR.v0)/(MR.v1-MR.v0))*(1-cl((P.saut||0)/6)),s:ss(P.sol*1.6-.4)}}),
+  LI=BR.map((o,i)=>{let w=0,n=0;for(let k=-4;k<=4;k++){const q=BR[Math.max(0,Math.min(NW-1,i+k))],p=5-Math.abs(k);w+=q.w*p;n+=p}return{v:o.v,w:w/n*o.s}}),
+  al=t=>{const x=Math.max(0,Math.min(NW-1.001,(t+.25)*60)),i=x|0,u=x-i,a=LI[i],b=LI[i+1];return{v:lp(a.v,b.v,u),w:lp(a.w,b.w,u)}},
+  corps=(P,A)=>{const w=A.w,av=A.v<0?1:0,q=Math.min(1,Math.abs(A.v)/260);return w<=0?P:Object.assign({},P,{rot:P.rot+w*(av?MR.rot+MR.rotV*q:MR.recul),tx:P.tx+w*MR.tete})},
+  vise=(P,i,A)=>P.x+(AV.ECART(P)[i]*(1-.88*A.w)+(A.v<0?5:0)*A.w)*K;
+  let P=f(0),A=al(0);const S=[0,1].map(i=>({x:vise(P,i,A),v:null})),C={x:AV.geo(P).talon[0],v:null};
+  for(let k=0;k<=N;k++){const t=k*DT;P=f(t);A=al(t);const w=A.w,air=(P.saut||0)>1.5,R=[];let part=null;
+    if(air)S.forEach((s,i)=>{const z=vise(P,i,A);s.x+=(z-s.x)*.16;s.v=null});
     else{S.forEach(s=>{if(s.v&&t>=s.v.t+s.v.d){s.x=s.v.z;s.v=null}});
-      const e=S.map((s,i)=>s.v?0:Math.abs(vise(f(t+.1),i)-s.x)),i=e[0]>e[1]?0:1,o=S[1-i],lib=!o.v||(t-o.v.t)/o.v.d>.62;
-      if(!S[i].v&&lib&&e[i]>(o.v?26:11)){const d=Math.max(.13,.34-e[i]*.0026),z=vise(f(t+d+.05),i),v=(f(t+d+.05).x-f(t+d-.05).x)/.1;S[i].v={t,d,a:S[i].x,z:z+Math.max(-16,Math.min(16,v*.1))}}}
-    S.forEach((s,i)=>{if(s.v){const u=cl((t-s.v.t)/s.v.d),w=s.v.z-s.v.a,q=u*u*(3-2*u);R[i]={x:s.v.a+w*q,h:Math.sin(PI*Math.pow(u,.85))*Math.min(13,3+Math.abs(w)*.16),r:-Math.sin(TAU*u)*(u<.5?.42:.24)*Math.min(1,Math.abs(w)/40)*(w>0?-.7:1)}}else R[i]={x:s.x,h:0,r:0}});L.push(R)}
+      const A1=al(t+.1),e=S.map((s,i)=>s.v?0:Math.abs(vise(f(t+.1),i,A1)-s.x)),i=e[0]>e[1]?0:1,o=S[1-i],lib=!o.v||(t-o.v.t)/o.v.d>lp(.62,.93,w),pas=Math.min(MR.pasMax,Math.abs(A.v)*MR.pas);
+      if(!S[i].v&&lib&&e[i]>lp(o.v?26:11,pas*.8,w)){const d=lp(Math.max(.13,.34-e[i]*.0026),MR.vol-.12*cl(Math.abs(A.v)/300-.3),w),F=f(t+d+.05),z=vise(F,i,al(t+d+.05)),v=(F.x-f(t+d-.05).x)/.1,av=lp(Math.max(-16,Math.min(16,v*.1)),Math.max(-MR.pasMax,Math.min(MR.pasMax,v*MR.pas)),w);S[i].v={t,d,a:S[i].x,z:z+av,w};if(i===0)part=d}}
+    /* le bâton : planté tant que le corps passe, il repart avec le pied lointain */
+    {const nat=(s)=>AV.geo(corps(f(s),al(s))).talon[0];if(C.v&&t>=C.v.t+C.v.d){C.x=C.v.z;C.v=null}
+      if(w<.02){C.x=nat(t);C.v=null}else if(!C.v&&(part||Math.abs(nat(t)-C.x)>70)){const d=part||.3;C.v={t,d,a:C.x,z:nat(t+d)+Math.max(-34,Math.min(34,al(t+d).v*MR.canne))}}}
+    S.forEach((s,i)=>{/* talon d'arrière qui se décolle, pointe au sol */const der=x=>cl(((A.v<0?x-P.x:P.x-x)/K-12)/34)*w*(A.v<0?1:-.5);
+      if(s.v){const u=cl((t-s.v.t)/s.v.d),q0=s.v.z-s.v.a,q=u*u*(3-2*u),n=s.v.w;if(s.v.k==null)s.v.k=der(s.v.a);const k0=s.v.k*(1-ss(u/.45));
+        R[i]={x:s.v.a+q0*q,h:Math.sin(PI*Math.pow(u,.85))*Math.min(13,3+Math.abs(q0)*lp(.16,.1,n))+Math.abs(k0)*8,r:-Math.sin(TAU*u)*(u<.5?.42:.24)*lp(1,.7,n)*Math.min(1,Math.abs(q0)/40)*(q0>0?-.7:1)-k0*MR.roule}}
+      else{const k0=der(s.x);R[i]={x:s.x,h:Math.abs(k0)*8,r:-k0*MR.roule}}});
+    const u=C.v?cl((t-C.v.t)/C.v.d):0;R.c=C.v?C.v.a+(C.v.z-C.v.a)*ss(u):C.x;R.l=C.v?Math.sin(PI*u)*MR.leve*Math.min(1,Math.abs(C.v.z-C.v.a)/30):0;L.push(R)}
   const bas=(P,R)=>{const e=[-13,15];let m=0;R.forEach((q,i)=>{const d=(q.x-P.x)/K-e[i];m=Math.max(m,72-Math.sqrt(Math.max(1600,72*72-d*d))-q.h*.5)});return m};
-  return t=>{const P=f(t),z=f(t-.07),k=Math.max(0,Math.min(N-1.001,t/DT)),i=k|0,u=k-i,R=[0,1].map(j=>{const a=L[i][j],b=L[i+1][j];return{x:lp(a.x,b.x,u),h:lp(a.h,b.h,u),r:lp(a.r,b.r,u)}}),m=P.saut>1.5?0:bas(P,R);
+  return t=>{const A=al(t),P=corps(f(t),A),z=f(t-.07),k=Math.max(0,Math.min(N-1.001,t/DT)),i=k|0,u=k-i,a0=L[i],b0=L[i+1],R=[0,1].map(j=>{const a=a0[j],b=b0[j];return{x:lp(a.x,b.x,u),h:lp(a.h,b.h,u),r:lp(a.r,b.r,u)}}),m=P.saut>1.5?0:bas(P,R),w=A.w,/* écart des pieds : le buste et la lanterne répondent aux jambes */e=w*Math.max(-60,Math.min(60,(R[0].x-R[1].x)/K));
     /* le bassin descend avec l'écart, la lanterne et la tête suivent le corps avec un léger retard */
-    return Object.assign({},P,{pieds:R,dy:P.dy+ (m>P.dy?m-P.dy:0),la:z.la,lr:z.lr,tx:z.tx+(z.rot-P.rot)*.35,rot:P.rot+.008*Math.sin(t*1.3)})}}
+    return Object.assign({},P,{pieds:R,dy:P.dy+ (m>P.dy?m-P.dy:0),la:z.la-e*MR.bras,lr:z.lr,tx:z.tx+(P.tx-f(t).tx)+(z.rot-f(t).rot)*.35,rot:P.rot+.008*Math.sin(t*1.3)-MR.tour*e/60,cw:w,cx:lp(a0.c,b0.c,u),cl:lp(a0.l,b0.l,u)})}}
 /* poses de L'Argenté */
 const PO={
   garde:{sol:1,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107-TAU,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,saut:0,lant:1},
@@ -2460,7 +2479,7 @@ const dormeur=(c,t,oe,B)=>{const X=S1.GP[0]+18,Y=S1.GP[1]+146,cuit=(n,f)=>DOR[n]
 /* secousse d'écran : S = [[instant, force]] */
 const secoue=(t,S)=>{let x=0,y=0;for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
 function rendre(c,p,t,amb){if(!p.f){const f=marcheur(piste(p.K,base0()),p.len);p.f=p.bl?s=>AV.voute(f(s),nBl(p,s)):f}const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};
-  let vent=P.vent||0;vent+=cl(-v/420)*70-cl(v/420)*26;const [sx,sy]=secoue(t,p.sec),o=p.ouv,oe=o?cloche(t,o.to+.35,o.tc,o.tc+1.6):0;
+  let vent=P.vent||0;vent+=(cl(-v/420)*70-cl(v/420)*26)*(1-.6*(P.cw||0));const [sx,sy]=secoue(t,p.sec),o=p.ouv,oe=o?cloche(t,o.to+.35,o.tc,o.tc+1.6):0;
   c.save();c.translate(sx,sy);const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});if(!D.geant)D.geant=c=>dormeur(c,amb,Math.max(D.oeil||0,.62*DZ.tic(amb*.62,9,3,2.6)),p.BG?p.BG(t):null);S1.arriere(c,amb,1,D);
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.bl)[1,2].forEach(n=>{if(t-quand(p)[n]>=PANS[n].D)pansAuSol(c,n)});if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
