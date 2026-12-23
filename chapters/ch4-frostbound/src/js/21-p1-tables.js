@@ -5,7 +5,7 @@ const P1T={
   v:56,                                                    /* vitesse de marche : la même partout, rages et difficultés comprises */
   pause:.9,vide:1.4,passe:12,                              /* d'un contre au sort suivant ; du dernier impact au contre ; place du Frère quand il est dépassé */
   contre:{avant:96,vol:.16},                               /* le contre part à cette distance du Frère ; vol de l'élan */
-  annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:1.1,flot:1.5,roule:3.2,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
+  annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:1.1,flot:{easy:1.2,normal:1.5,hard:1.5},roule:3.2,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
   ecart:{def:1.3,tenir:1.5,rappel:2.2},                    /* entre deux impacts ; avant un geste tenu ; autour d'un rappel */
   recul:[40,.55],                                          /* un coup reçu : glissade (unités, s) */
   saut:{h:64,grand:1.95,cote:32},charge:.55,   /* charge : la neige du saut chargé est toute levée (dessin seul) */
@@ -14,17 +14,18 @@ const P1T={
   lecon:{on:{easy:true,normal:true,hard:false},dx:74,leve:1,arret:2.3,frein:.9,part:.45},
   frere:{pas:220,court:95,marge:1250},                     /* écart mini entre deux Frères, vitesse d'un Frère qui se replace, distance où le suivant est posé */
   genou:{apres:.12,duree:.75,leve:.8},                     /* un Frère battu : il tombe à genoux après le contre ; il se relève pour un rappel ou le chœur */
-  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:2.3,normal:2,hard:1.5},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
+  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
   r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.5],['lance',6.7],9.6],[['lance',11],['gel',12.2],15.1],[['gel',17.6],['lance',18.8],21.7]]},
   ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6},   /* premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
   /* la fin, depuis le dernier contre : la lanterne tombe, un genou puis l'autre, la main tendue, le gel fond, la main retombe, le regard s'éteint ; la chaîne tire (porte), le Veilleur repart (marche, à la vitesse pas).
      seuil : durée de marche entre le contre et la porte ; tire, ouvre : la chaîne et la porte, comptées depuis F.fin */
   fin:{lanterne:[.16,.56],genou1:1.02,genou2:1.62,main:[1.85,2.5],fonte:[2.35,3.5],chute:3.62,eteint:[3.75,4.15],porte:3.95,marche:4.2,pas:78,seuil:3.1,tire:-.2,ouvre:[.7,2.8],carte:7.8},
-  entree:{duree:12,main:9,marche:5,titre:18.2,x:[440,528,700,790,970]}};
+  /* l'entrée : tour, quand chacun se tourne ; leve, les lanternes ; casse, la glace de ses pieds ; pas : [lève, pose, place du pied] ; reprise, le gel le reprend ; retient, le Veilleur recule sa lanterne ; froid, les lanternes bleuissent */
+  entree:{duree:18.4,marche:4.9,titre:15.4,x:[440,528,700,790,970],tour:[3.2,3.75,4.25,4.7,5.15],leve:7.3,casse:10.5,pas:[[10.5,10.86,-40],[10.86,11.26,-44],[11.24,11.62,-62],[14.75,15.17,-16],[15.2,15.62,-32],[15.64,16.06,10],[16.08,16.48,-8]],reprise:16.55,retient:13.1,froid:14.5}};
 /* Sorts. g : geste du joueur (saut, cote, tenir, lacher), le même bouton pour tous. Les capitales sont les variantes ; G et D sont le rappel, lancé de derrière (Difficile). */
 /* Bruits d'un sort : [son, repère (t0 premier signe, th impact), écart (s)]. Chacun dure le temps de son image. */
 const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages','th',-.45]],boule:[['boule','th',-3.2],['boule','th',-1.6]],mur:[['mur','t0',0]],souffle:[['souffle','th',0]],bloc:[['bloc','th',0]],vague:[['vague','th',-1.15]],
-  dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',5.2],['murmure','t0',9.4]],fin:[['lanterne','t0',.56],['pasNeige','t0',1.02],['pasNeige','t0',1.62],['murmure','t0',2],['chaine','t0',3.95]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
+  dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',.2],['murmure','t0',1.9],['gel','t0',3.6],['gel','t0',4.65],['gel','t0',5.55],['ting','t0',7.7],['ting','t0',8],['eclat','t0',10.46],['pasNeige','t0',10.86],['pasNeige','t0',11.26],['pasNeige','t0',11.62],['murmure','t0',12.3],['gel','t0',14.45],['pasNeige','t0',15.17],['pasNeige','t0',15.62],['pasNeige','t0',16.06],['pasNeige','t0',16.48],['gel','t0',16.6]],fin:[['lanterne','t0',.56],['pasNeige','t0',1.02],['pasNeige','t0',1.62],['murmure','t0',2],['chaine','t0',3.95]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
 const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
 /* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */

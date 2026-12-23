@@ -140,6 +140,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Lore et textes du Chapitre VI (The Breach) validés : vœu de silence, Sonneurs à part, paliers de Vharos, P3 en trois temps · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-22 · Lore et textes du Chapitre VII (The First Bell) validés : tour aux portraits, le Premier, P3 en trois parties ; « la Couronne garde sept places » · docs/decisions/2026-12-22-lore-c7.md
 - 2026-12-22 · Style d'écriture uniforme : voix poétique du C2, présent, anglais américain, mots de fin de partie du C1 · docs/decisions/2026-12-22-style-ecriture.md
+- 2026-12-23 · Musique des scènes de phase (entrées, fins), C1 à C4, sur le thème de chaque chapitre · docs/decisions/2026-12-23-musique-scenes.md
 - 2026-12-23 · Chapitre VI, cinématiques : pas de défaite, pas de narration entre les parties d'une phase ni là où Vharos parle · docs/decisions/2026-12-22-lore-c6.md
 - 2026-12-23 · Chapitre VI, phase III : 8 PV en selle, 4 à terre, 8 en Monstre (Normal), rages et changements de musique · docs/decisions/2026-12-23-c6-p3-paliers.md
 - 2026-12-23 · Chapitre VI : indices visuels dessinés dans les décors et les cinématiques, dont la lanterne éteinte à la ceinture de Vharos, confirmés par Kevin · docs/decisions/2026-12-22-lore-c6.md § 5
@@ -149,11 +150,23 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre VII : portraits de l'escalier (six, le septième au sommet), leur éveil et L'Argenté jeune caché derrière le Désenchaîné ; le Premier ; sa possession ; un seul sommet, la salle de la possession · docs/decisions/2026-12-23-c7-portraits.md
 - 2026-12-23 · Chapitre VII, forme finale de l'Umbryn : l'éclipse devient son œil, dans une fente géante ; installée dans la salle validée (sommet de combat), tout détruit autour, la cloche flotte · docs/decisions/2026-12-23-umbryn-apparence.md
 - 2026-12-23 · Indices visuels : au Chapitre IV, en-tête et nom signé sur la page des carnets, main tendue vers la lanterne ; Chapitres I à III inchangés · docs/decisions/2026-12-23-indices-c4.md
+- 2026-12-23 · Chapitre III, mort du Cerf : une seule scène animée sans coupe (13,2 s), la forêt le reprend, le villageois se relève · docs/decisions/2026-12-23-c3-cerf-fin.md
 - 2026-12-23 · Leçons en combat : même recette aux quatre chapitres, jouées une seule fois (jusqu'à la réussite), pointillés, bouton qui bat, manette · docs/decisions/2026-12-23-lecons.md
 - 2026-12-23 · Blessures refaites, C1 à C4 : corps, armure et posture changent après chaque rage, le choc se voit ; exception, les Frères de givre restent entiers · docs/decisions/2026-12-23-blessures-v2.md
 - 2026-12-23 · Chapitre I, défaites du Colosse aux trois phases : vraies scènes animées · docs/decisions/2026-12-23-defaites-colosse.md
 - 2026-12-23 · Chapitre IV, défaites des trois phases refaites (le Frère tend la main, la Sentinelle salue et se vide, le Grand Blanc se défait en feuilles) : 7,8 / 6,5 / 18,9 s · docs/decisions/2026-12-23-c4-defaites.md
+- 2026-12-23 · Chapitre IV, entrées des trois phases refaites (la glace casse et reste au sol, la Sentinelle arrache son épée, la plume tire le Scribe) : 18,4 / 11,7 / 10,2 s · docs/decisions/2026-12-23-c4-entrees.md
+- 2026-12-23 · Chapitre IV, blessures de la Sentinelle et des Frères codées (les défaites partent du dernier état ; sans rage 2, la seconde blessure tombe au contre de l'ultime) · docs/decisions/2026-12-23-c4-blessures.md
 - 2026-12-23 · L'Ancien de Rouille : gestes, contres et défaite (10,6 s) validés ; bras montés dans les cloches, déchirure sur une seule cloche du torse, cou et collier · docs/decisions/2026-12-23-ancien-animations.md
 - 2026-12-23 · Chapitre II, toutes les animations validées : défaites, entrées, passage à la Sans-Fond, intro, outro, gestes, rages et contres · docs/decisions/2026-12-23-c2-animations.md
 - 2026-12-23 · Chapitre I, blessures du Colosse codées : quatre crans, gardés jusqu'à la statue, posture effacée pendant ses attaques · docs/decisions/2026-12-23-c1-blessures-code.md
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
+- 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
+- 2026-12-23 · Chapitre II, le Phare : gestes, rages, contres et entrée (13,8 s) validés et codés ; le Veilleur marche à l'entrée · docs/decisions/2026-12-23-phare-animations.md
+- 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md
+- 2026-12-23 · Contres communs repeints et animés dans tous les chapitres et au tutoriel : garde, parfait, dôme, rayon, impact ; timings inchangés · docs/decisions/2026-12-23-contres-communs.md
+- 2026-12-23 · Chapitre IV, ce qui entoure le Veilleur tourne autour de lui ; un tenir commence quand le sort est sur lui et dure vraiment (0,9 s en Facile, 1,2 s au-dessus) · docs/decisions/2026-12-23-c4-orbites.md
+- 2026-12-23 · Chapitre III, défaites des phases I et II : chaque Égaré tombe à sa façon et s'endort ; le chef retient sa souche, est jeté au sol, veut frapper et s'effondre · docs/decisions/2026-12-23-c3-defaites.md
+- 2026-12-23 · Chapitre III, sorts, gestes et contres : taper ce qui claque, tenir ce qui entoure, vrai tenir du début de l'effet au choc, boule du vortex renvoyée dans la tête · docs/decisions/2026-12-23-c3-sorts-gestes.md
+- 2026-12-23 · Chapitre III, rages et derniers assauts : la ronce de la rage 1 tombe de la voûte, la charge du Cerf se tient jusqu'au choc, dernier appui de l'assaut final retiré · docs/decisions/2026-12-23-c3-rages.md
+- 2026-12-23 · Chapitre I, sorts et contres du Colosse repeints : marteau, orbe, contre de la rage, tornades, lame, rayon ; instants inchangés · docs/decisions/2026-12-23-c1-sorts.md

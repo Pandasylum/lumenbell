@@ -5,7 +5,7 @@ const{TAU,PI,cl,lp,es,rnd,H1,lueur,tentacule,pousse,courbe,tampon}=NV;
 const P={};const PN={encre:'#0a1e30',nuit:'#13213a',ombre:'#1a3b52',base:'#256a70',clair:'#3f9d8f',vif:'#86dcc2',lis:'#dcfff2',tache:'#1a565c',tacheC:'#5fbfa9',doubl:'#5d3a54',doublC:'#94606e',doublV:'#d3a99e',levre:'#6a3e58',levreC:'#9c6673',levreV:'#dfb9a8',levreO:'#4a2140',gorge:'#260f26',gorgeN:'#0a050f',os:'#f1e6c6',osO:'#b59f7e',osB:'#2a1a1e',CY:'111,240,230'},PF={...PN,nuit:'#3d6f86',ombre:'#5fa9a8',base:'#8fdccd',clair:'#c9f6e6',vif:'#fffdec',tache:'#6fc0b4',levre:'#c98a92',levreC:'#eab8a8',levreO:'#8d5468'};Object.assign(P,PN);let pale=false;const teinte=()=>{const f=NV.flash2>.25;if(f!==pale){pale=f;Object.assign(P,f?PF:PN)}};
 /* déformation commune : (x, y) en rayons -> px ; q = {r, t, pli, w (écart de nage)} */
 const nage=t=>Math.sin(t*TAU/2.4);
-function D(q,x,y){const b=y+.95,s=nage(q.t-.16*b),w=1+.05*s*(.35+.65*b)+.012*Math.sin(q.t*1.7+y*5),h=1-.028*nage(q.t-.05);const X=x*w*lp(1,.52,q.pli)+.045*Math.sin(q.t*1.25-b*1.5)*b,Y=y*h*lp(1,1.34,q.pli);return[X*q.r,Y*q.r]}
+function D(q,x,y){const b=y+.95,s=nage(q.t-.16*b),w=1+.05*s*(.35+.65*b)+.012*Math.sin(q.t*1.7+y*5),h=1-.028*nage(q.t-.05);const X=x*w*lp(1,.52,q.pli)+.045*Math.sin(q.t*1.25-b*1.5)*b,Y=y*h*lp(1,1.34,q.pli);if(q.def){const p=q.def(X,Y);return[p[0]*q.r,p[1]*q.r]}return[X*q.r,Y*q.r]}
 const M2=(c,q,x,y)=>{const p=D(q,x,y);c.moveTo(p[0],p[1])},L2=(c,q,x,y)=>{const p=D(q,x,y);c.lineTo(p[0],p[1])},C2=(c,q,a,b,d,e,f,g)=>{const A=D(q,a,b),B=D(q,d,e),E=D(q,f,g);c.bezierCurveTo(A[0],A[1],B[0],B[1],E[0],E[1])};
 /* le dôme : crâne bosselé, plus haut à l'arrière */
 const ND=30,DO=[];for(let i=0;i<=ND;i++){const th=PI+i/ND*PI,k=1+.045*Math.sin(th*6+.4)+.02*Math.sin(th*11+1.3);DO.push([Math.cos(th)*1.28*k,.14+Math.sin(th)*1.36*k])}
@@ -69,15 +69,15 @@ function bras(c,q,u,L,w,ph,o,crocs,rec=1){const sg=Math.sign(u)||1,p0=D(q,u,.2),
   const p=pousse(p0[0],p0[1],a,L*q.r,n,x=>sg*(1.1*Math.sin(x*2.6)+en)*rec-(x>.5?sg*(x-.5)*(33+5*Math.sin(q.t*.8+ph)):0)+(.35+1.5*x)*Math.sin(q.t*1.45-x*4.4+ph));
   tentacule(c,p,n,w*q.r,Math.max(.8,w*q.r*.035),{v:sg>0?1:-1,crocs,pw:.9,racine:.25})}
 function filament(c,q,u,L,ph){const p0=D(q,u,.18),n=20,p=pousse(p0[0],p0[1],PI/2-u*.4,L*q.r,n,x=>1.6*Math.sin(q.t*1.2-x*5+ph)*(.3+x));tentacule(c,p,n,q.r*.055,.4,{sansVent:1,enc:.7})}
-function corps(c,x,y,r,t,a,o,Q){teinte();const q={r,t,pli:Q.pli||0,lum:Q.lum??1},clos=Q.clos||0,grand=r>=44,E=Math.max(.7,Math.min(1.4,r*.014));
+function corps(c,x,y,r,t,a,o,Q){teinte();const q={def:Q.def,r,t,pli:Q.pli||0,lum:Q.lum??1},clos=Q.clos||0,grand=r>=44,E=Math.max(.7,Math.min(1.4,r*.014));
   c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(Q.rot||0);
-  if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
+  if(Q.bras)Q.bras(c,0);else if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
   if(q.pli)dessous(c,q);   /* déployée, la jupe et les bras le cachent entièrement */
   /* les bras de devant sortent du dessous, la jupe couvre leur racine */
-  if(grand)for(const[u,L,w,ph]of[[-.68,1.75,.2,.7],[.7,1.7,.2,3.1],[-.26,2.05,.21,2.0],[.3,1.95,.21,5.0]])bras(c,q,u,L*(.55+.45*o),w,ph,o,0,.55);else for(const[u,ph]of[[-.6,.7],[-.2,2],[.25,3.1],[.65,5]])bras(c,q,u,1.0,.2,ph,o,0,.5);
+  if(Q.bras)Q.bras(c,1);else if(grand)for(const[u,L,w,ph]of[[-.68,1.75,.2,.7],[.7,1.7,.2,3.1],[-.26,2.05,.21,2.0],[.3,1.95,.21,5.0]])bras(c,q,u,L*(.55+.45*o),w,ph,o,0,.55);else for(const[u,ph]of[[-.6,.7],[-.2,2],[.25,3.1],[.65,5]])bras(c,q,u,1.0,.2,ph,o,0,.5);
   /* le manteau */
   
-  NV.cale('manteau',c,...(q.pli?[-1.62*r,-1.95*r,3.24*r,2.6*r]:[-1.5*r,-1.5*r,3*r,1.96*r]),c=>{const f=()=>{c.beginPath();dome(c,q);C2(c,q,.8,.3,-.8,.3,-1.28,.14);c.closePath()};
+  NV.cale('manteau',c,...(q.def?[-2.5*r,-2.3*r,5*r,3.1*r]:q.pli?[-1.62*r,-1.95*r,3.24*r,2.6*r]:[-1.5*r,-1.5*r,3*r,1.96*r]),c=>{const f=()=>{c.beginPath();dome(c,q);C2(c,q,.8,.3,-.8,.3,-1.28,.14);c.closePath()};
   c.lineJoin='round';f();c.fillStyle=P.ombre;c.fill();c.globalCompositeOperation='source-atop';
   c.fillStyle=P.nuit;c.beginPath();M2(c,q,1.0,-1.3);C2(c,q,1.25,-.8,1.18,-.2,.7,.35);L2(c,q,1.7,.4);L2(c,q,1.7,-1.3);c.closePath();c.fill();
   /* la chair fond de la lune vers la nuit, sans marche */if(grand){const g=c.createLinearGradient(-1.1*r,-1.1*r,1.05*r,.25*r);g.addColorStop(0,P.clair);g.addColorStop(.42,P.base);g.addColorStop(.72,P.base);g.addColorStop(1,P.ombre);c.fillStyle=g}else c.fillStyle=P.base;c.beginPath();dome(c,q,.93,-.17,-.02);L2(c,q,.75,.3);L2(c,q,-1.6,.3);c.closePath();c.fill();
@@ -91,10 +91,10 @@ function corps(c,x,y,r,t,a,o,Q){teinte();const q={r,t,pli:Q.pli||0,lum:Q.lum??1}
   /* ombre de la gueule et bourrelet du bord */
   c.fillStyle='rgba(12,20,44,.42)';c.beginPath();{const p=D(q,.09,-.28);c.ellipse(p[0],p[1],r*.62*lp(1,.6,q.pli),r*.52,0,0,TAU)}c.fill();c.globalCompositeOperation='destination-over';f();c.strokeStyle=P.encre;c.lineWidth=E*2;c.stroke()});c.lineCap='round';
   c.strokeStyle=P.lis;c.lineWidth=Math.max(1,r*.02);c.beginPath();for(let i=2;i<=15;i++){const p=D(q,DO[i][0]*.982,DO[i][1]*.982);i===2?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1])}c.stroke();
-  if(grand&&COR&&COR.r===r){const J=jupeCalque(c,COR),z=J.z;c.drawImage(J,-J.ox/z,-J.oy/z,J.width/z,J.height/z)}else jupeFace(c,q);
+  if(grand&&!q.def&&COR&&COR.r===r){const J=jupeCalque(c,COR),z=J.z;c.drawImage(J,-J.ox/z,-J.oy/z,J.width/z,J.height/z)}else jupeFace(c,q);
   /* le visage */
-  const vx=-.72+.18*Math.sin(t*.7),vy=.5;for(const[i,u,v,s,an]of[[0,-.9,-.46,.155,-.5],[1,.8,-.48,.165,.5],[2,-.5,-.94,.105,-.32],[3,.42,-.95,.11,.3]]){const p=D(q,u,v);if(grand)lueur(c,p[0],p[1],s*r*2.2,P.CY,.28*q.lum);oeil(c,p[0],p[1],s*r,an,regard(t,i),u>0?vx*.8:vx,vy,u)}
-  c.save();c.scale(lp(1,.62,q.pli),lp(1,1.2,q.pli));c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}
+  const vx=Q.vise?Q.vise[0]+.06*Math.sin(t*2.1):-.72+.18*Math.sin(t*.7),vy=Q.vise?Q.vise[1]:.5;for(const[i,u,v,s,an]of[[0,-.9,-.46,.155,-.5],[1,.8,-.48,.165,.5],[2,-.5,-.94,.105,-.32],[3,.42,-.95,.11,.3]]){const p=D(q,u,v);if(grand)lueur(c,p[0],p[1],s*r*2.2,P.CY,.28*q.lum);if(Q.yeux){c.save();c.translate(p[0],p[1]);c.scale(1,Q.ys);c.translate(-p[0],-p[1]);oeil(c,p[0],p[1],s*r,an,Q.yeux[i],u>0?vx*.8:vx,vy,u);c.restore()}else oeil(c,p[0],p[1],s*r,an,regard(t,i),u>0?vx*.8:vx,vy,u)}
+  if(Q.sur)Q.sur(c,q);c.save();if(Q.face)c.transform(...Q.face);else c.scale(lp(1,.62,q.pli),lp(1,1.2,q.pli));c.translate(.045*r*Math.sin(t*1.25-.9)*.7,0);gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}
 let COR=null;NV.jupe=c=>{if(COR&&!COR.Q.clos)recouvre(c,COR.x,COR.r)};
 NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{if(a<=0||r<2)return;SF.M=r>=60?{x,y,r}:null;COR=r>=60?{t,Q,x,y,r}:COR;corps(c,x,y,r,t,a,o,Q)};
 NV.gouffre=(c,t,r,a,M,jour)=>{const R=r*1.45;c.save();c.globalAlpha*=cl(a);c.translate(M[0],M[1]+.34*R);gueule(c,R,cl(a),0,1,t,jour);c.restore()};

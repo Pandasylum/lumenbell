@@ -84,7 +84,7 @@ const DY3=(()=>{
   function bande(ov,t){if(kk<=0||S.mode!=='play')return;const B=T.bande,k=kk;
     if(c>0&&mar){const M=T.creux.meneur,w=.5+.5*Math.sin(t*M.f);addO(ov,LD,{raise:c*M.raise*(.75+.25*w),reach:c*M.reach*w})}   /* le meneur fait signe au villageois d'avancer */
     for(const i of IDS){const w=Math.sin(t*B.f-SL[i].x*B.kx);addO(ov,i,{bow:k*(B.bow+B.onde*w),nod:k*B.nod*(.5+.5*Math.sin(t*B.f*.5-SL[i].x*B.kx+1))})}}
-  function chef(P,t){const k=kk;if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
+  function chef(P,t){const k=kk*(1-CTN.g);if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
     const G=Object.assign({},I,{hip:[I.hip[0]+C.hip[0],I.hip[1]+C.hip[1]],lean:I.lean+C.lean,hd:I.hd+C.hd+C.tete*w,cape:C.cape*(.7+.3*w),sa:I.sa+C.sa,jaw:I.jaw+C.jaw});
     const j=P.jaw,Q=D2.lp(P,G,k);Q.jaw=j+C.jaw*k;return Q}
   function souche(S2,A,t){const k=kk;if(k<=0)return;

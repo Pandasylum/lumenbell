@@ -110,12 +110,12 @@ const lustre=()=>LB.cacheLayer(150,140,c=>{c.translate(75,8);const f=v=>T('fer',
 const clarte=()=>LB.cacheLayer(WW,H-WB,c=>{c.translate(E,-WB);sol(c,1)},{k:1});
 const vignette=()=>LB.cacheLayer(480,270,c=>{const g=c.createRadialGradient(230,130,120,240,140,300);g.addColorStop(0,'rgba(3,10,34,0)');g.addColorStop(1,'rgba(3,10,34,.66)');c.fillStyle=g;c.fillRect(0,0,480,270)},{k:.5});
 /* un reflet du Veilleur, posé dans chaque vitre : redessiné à chaque image tant que la rosace tient */
-function miroirs(c,ps,k,t,dx,cache){const e=Q.rc,x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);x.translate(60+dx,112);x.scale(-.95,.95);LB.drawWatcher(x,0,0,ps,t,{id:'rose',k,fx:false});const g=c.globalAlpha;
-  PANES.forEach((p,i)=>{if(p.ring===1)return;const a=.42*(cache?1-cache[i]:1);if(a<=0)return;c.save();c.globalAlpha=g*a;c.clip(p.path);
+function miroirs(c,ps,k,t,dx,cache,vu){const e=Q.rc,x=e.getContext('2d');if(cache&&cache.every(a=>a>=1))return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);x.translate(60+dx,112);x.scale(-.95,.95);LB.drawWatcher(x,0,0,ps,t,{id:'rose',k,fx:false});const g=c.globalAlpha;
+  PANES.forEach((p,i)=>{if(p.ring===1||vu&&(p.c[0]+60<vu[0]||p.c[0]-60>vu[1]))return;const a=.42*(cache?1-cache[i]:1);if(a<=0)return;c.save();c.globalAlpha=g*a;c.clip(p.path);
     if(p.ring===0)c.drawImage(e,RO.x-30,RO.y-48,60,60);else{c.translate(RO.x,RO.y);c.rotate(p.a+Math.PI/2);c.drawImage(e,-24,-RO.R+4,48,48)}c.restore()})}
 function fissures(c,i,k,a){if(k<=0||a<=0)return;c.save();c.clip(PANES[i].path);const g=c.globalAlpha;for(const p of FEL[i]){c.globalAlpha=g*a;LB.fx.brisure(c,p,k,2.6,'rgba(10,33,72,.7)',.5);LB.fx.brisure(c,p,k,1.5,'#fbfff6',.5)}c.restore()}
 /* la rosace entière. o : pose et k du reflet, dx, cache (reflets partis), vise [{i, k, a, w, trou}] vitres qui se fendent, feu [[i, a]] vitres allumées par le contre, fend (toutes) */
-function rosace(c,t,o){c.drawImage(Q.vitres,RZ.x,RZ.y,RZ.s,RZ.s);miroirs(c,o.pose,o.k,t,o.dx||0,o.cache);c.drawImage(Q.reflet,RZ.x,RZ.y,RZ.s,RZ.s);
+function rosace(c,t,o){c.drawImage(Q.vitres,RZ.x,RZ.y,RZ.s,RZ.s);miroirs(c,o.pose,o.k,t,o.dx||0,o.cache,o.vu);c.drawImage(Q.reflet,RZ.x,RZ.y,RZ.s,RZ.s);
   {const g=(t*.11)%1,X=RO.x-RO.R-60+g*(RO.R*2+120);c.save();c.clip(ROSEP);c.fillStyle='rgba(230,242,250,'+.07*Math.sin(g*Math.PI)+')';poly(c,[[X,RO.y+RO.R],[X+22,RO.y+RO.R],[X+92,RO.y-RO.R],[X+70,RO.y-RO.R]],c.fillStyle);c.restore()}
   for(const [i,a] of o.feu){if(a<=0)continue;c.save();c.clip(PANES[i].path);c.fillStyle='rgba(255,196,110,'+.3*a+')';c.fill(PANES[i].path);c.strokeStyle='rgba(255,214,130,'+.9*a+')';c.lineWidth=5;c.stroke(PANES[i].path);const q=PANES[i].c;LB.fx.etoile(c,q[0],q[1],15*a,4,.4,'#fff3cf',.3);c.restore()}
   if(o.fend>0)for(let i=0;i<PANES.length;i++)fissures(c,i,o.fend,1);

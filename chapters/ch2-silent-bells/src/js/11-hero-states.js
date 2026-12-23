@@ -131,8 +131,8 @@ function damageBoss(n){
   S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;S.punchT=gt;if(S.cnt)MUSIC.fx(RIPOSTE_FX.tail[S.phase]);if(S.phase===3&&S.cnt&&S.cnt.big&&S.bossHp>0){S.wounds=(S.wounds||0)+1;S.woundT=gt;(S.woundTs||(S.woundTs=[])).push(gt)}   // phase III: a big counter leaves a wound that stays (WOUND_FX)   // punch zoom and the boss's resonance (RIPOSTE_FX)
   const FM=S.phase===3?SHOCK.form[S.form===2?2:1]:null,pw=S.bossHp<=0?1.6:1.2;
   play(FM?FM.snd:'thud',pw);MUSIC.fx(FM?FM.fx:[null,'bellHit','crackGlass'][S.phase]);
-  const p=bossCore(),propre=AG.joue();if(propre);else if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
-  if(VH){MUSIC.fx(VH.fx);if(!propre)burst(p.x,p.y,VH.n,VH.col,6,.6)}
+  const p=bossCore(),net=propre();if(net);else if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
+  if(VH){MUSIC.fx(VH.fx);if(!net)burst(p.x,p.y,VH.n,VH.col,6,.6)}
   hud();
   if(S.bossHp<=0){S.koFin=S.phase===1&&!!S.cnt&&S.cnt.spell==='finish';S.koFinB=false;S.mode='ko';S.koT=gt;MUSIC.fin();S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');if(S.phase===2){MUSIC.fx('glassRain');MUSIC.fx('explosion')}
     say([null,_('The Rust Elder collapses.',"L'Ancien de Rouille s'effondre."),_('The Hollow Voice\'s mirror shatters.','Le miroir de la Voix Creuse éclate.'),_('The lantern goes dark.','La lanterne s\'éteint.')][S.phase]);
@@ -142,5 +142,7 @@ function damageBoss(n){
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:16};
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>{S.hitstop=Math.max(S.hitstop||0,d)},choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>{const c=bossCore();return[c.x,c.y]},fixe:()=>LB.motion.reduced()});
+/* matter that flies off under a counter (LB.impact): rusted iron, mirror, wet shell */
+const MAT2=[null,['#8a5a3c','#4a2c22','#ffb070'],['#cfe6ee','#6f8fa6','#ffffff'],['#3f7d84','#1d3f48','#bff6ff']];LB.impact.T.mat=()=>MAT2[S.phase];
 function bossCore(){return S.phase===1?{x:700,y:GY-160}:S.phase===2?{x:730,y:150}:S.form===2?{x:LX,y:ECY}:{x:LX,y:LY}}
 

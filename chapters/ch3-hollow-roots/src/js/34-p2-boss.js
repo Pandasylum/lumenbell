@@ -11,7 +11,7 @@ const CH=(()=>{
   /* les deux morceaux tombés, cassure en 0 : 1 = le bout, 2 = le merrain (deb : cassé aussi à la base, w0 = sa largeur) */
   const MOR=[null,{base:[0,0],pts:[[-26,-18],[-50,-52],[-56,-80]],w:[24,5],w0:18,deb:1,tines:[[.12,-1.6,52,9],[1,-2.2,36,6],[1,-1.25,30,5]]},{base:[0,0],pts:[[-22,-16],[-46,-24],[-64,-38]],w:[24,5],w0:27,wf:19,cas:1,deb:1,tines:[[.2,-2.85,46,12],[.62,-1.45,58,11]]}];
   /* o.brk : 0 entière, 1 ou 2 comme ci-dessus */
-  const draw=(c,o)=>RAM.chef(c,o,{BN:BR[o.brk|0],BF});
+  const BF2={base:BF.base,pts:[[34,-52],[66,-69],[80,-80]],w:BF.w,wf:17,cas:1,tines:[[.26,-2.55,40,11],[.74,-1.75,56,10]]};const draw=(c,o)=>RAM.chef(c,o,{BN:BR[o.brk|0],BF:(o.brk|0)>1?BF2:BF});
   /* bâton lâché ou posé : talon b, tête du côté de tp */
   const staffDown=(c,b,tp,t)=>{X=c;RAM.staff(c,b,Math.atan2(tp[1]-b[1],tp[0]-b[0]),t,0,0,0)};
   return{draw,morceau:(c,n,x,y,a,s)=>RAM.morceau(c,MOR[n],n,x,y,a,s),staffDown,toG:(o,p)=>{const r=rot(p,-o.lean);return[o.hip[0]+r[0],o.hip[1]+r[1]]}};

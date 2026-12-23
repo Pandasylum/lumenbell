@@ -61,7 +61,7 @@ LB.hero={
   /* attaque arrêtée : retour à ready. Seul point de détection des gestes réussis (onglet Tuto, 30-tuto.js) : le geste est celui de la
      garde (block / dodge) ; held = vrai quand la garde tenue (dôme) vient de réussir, 'release' quand un relâcher (Chapitre III) vient de repousser le coup, sans changer le geste interne.
      Même point pour les hauts faits de compétence (LB.feats.gesture, 31-feats.js). */
-  stopped(p,held){p.s='ready';p.t=0;const g=held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block';if(LB.tuto)LB.tuto.note(g);if(LB.feats)LB.feats.gesture(g)},
+  stopped(p,held){p.s='ready';p.t=0;if(held==='release')LB.contre.relache();const g=held==='release'?'release':held?'hold':p.g==='dodge'?'dodge':'block';if(LB.tuto)LB.tuto.note(g);if(LB.feats)LB.feats.gesture(g)},
   /* obstacle franchi d'un saut (Chapitre IV) : à appeler en plus de stopped quand l'arrêt est un saut, et à chaque crevasse passée */
   saute(){if(LB.tuto)LB.tuto.note('jump');if(LB.feats)LB.feats.unlock('4-saut')},
   /* tenir puis relâcher : d = durée de la tenue, dk = difficulté (easy, normal, hard) ; 'short' (tap : rien), 'late' (au-delà de la fatigue : rien), 'ok' */

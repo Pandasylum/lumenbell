@@ -15,9 +15,9 @@ Object.assign(SPELLS,{
 });
 /* passage de la Boule (phase II) : la garde doit être tenue (appui avant pa + slack) jusqu'à la fin du passage ; relâcher ou taper pendant le passage = 1 PV.
    Ne touche pas à l'état du bouclier (S.pl) : tenir n'est pas parer. */
-function passStep(th){const pa=th.ti-th.w,B=P2.boule;
-  if(gt<pa+B.slack)return;
-  if(!S.held||S.pressT>pa+B.slack){th.res='miss';th.mT=gt;hurt(th);return}
+function passStep(th){const pa=th.ti-th.w,lim=pa+(S.ph===3?TENIR.grace:P2.boule.slack);
+  if(gt<lim)return;
+  if(!S.held||S.pressT>lim){th.res='miss';th.mT=gt;hurt(th);return}
   if(gt>=th.ti){th.res='ok';th.okT=gt;S.fb={t0:gt,perfect:false,dome:1}}}
 /* le tour du chef (phase II) : rage, dernier assaut ou série tirée au hasard */
 function turn2(){

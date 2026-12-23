@@ -9,14 +9,18 @@ const MG=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
     CK.chasse(V.x,V.y,v,{dir:dir,ev:1.05,R:120*f,n:5,e:9*f,sd:sd,d:.26});
     CK.bris(V.x,V.y,v,{n:Math.round(13*f),dir:dir-.5,ev:2.3,v:330*f,r:6.2,pal:'verre',pal2:'or',eau:1,sd:sd+3,lx:46,ly:58,trait:1})};
   /* ---- salve : les orbes parées changent de maître. Même verre, même œil, mais ambre ; elles tournent autour du Veilleur puis repartent l'une derrière l'autre ---- */
-  const VO_={rx:88,ry:58,cy:-26,serre:.46,ecart:.10};
-  const orbites=(q,N,t,serre)=>{const a=t*1.7+q.i*TAU/Math.max(2,N)+serre*serre*5.5,f=1-.72*serre,n=VO.ez((t-q.t)/.3),h=hitPt(),L=lampe(),cx=lp(HX+10,L.x-26,serre),cy=lp(HY+VO_.cy,L.y-8,serre);return[lp(h.x,cx+cos(a)*VO_.rx*f,n),lp(h.y,cy+sin(a)*VO_.ry*f,n)-sin(Math.PI*n)*24]};
+  const VO_={rx:98,ry:27,cy:-6,serre:.46,ecart:.10,prof:.34};/* orbite vue un peu d'en haut : derrière lui, l'orbe est plus petite et plus sombre ; devant, plus grande */
+  const orbites=(q,N,t,serre)=>{const a=-.1-(t-q.t)*2.5-serre*serre*5.5,f=1-.72*serre,n=VO.ez((t-q.t)/.3),h=hitPt(),L=lampe(),cx=lp(HX+14,L.x-10,serre),cy=lp(HY+VO_.cy+(q.i%2?-9:7),L.y-2,serre),z=sin(a);return[lp(h.x,cx+cos(a)*VO_.rx*f,n),lp(h.y,cy+z*VO_.ry*f,n)-sin(Math.PI*n)*8,z]};
+  /* une orbe et son sillage, seulement la part qui est du bon côté du Veilleur */
+  const tourne=(q,P,r,dos,al,l,k)=>{const p=P(gt),b=P(gt-.03),z=p[2];let v0=0;for(let j=1;j<=8;j++)if((P(gt-l*j/8)[2]<0)!==(z<0)){v0=1-(j-1)/8;break}if((z<0)!==!!dos)return;const s=1+VO_.prof*z;ctx.save();ctx.globalAlpha*=al;if(v0<.95)VS.rub(v=>P(Math.max(q.t,gt-(1-v)*l))[0],v=>P(Math.max(q.t,gt-(1-v)*l))[1],v0,1,.8*s,VS.TON.ambre,k);
+    bille(p[0],p[1],r*s,0,(p[0]-b[0])/9,(p[1]-b[1])/9);if(z<0){ctx.fillStyle='rgba(24,12,30,'+(.55*Math.min(1,-z*1.6))+')';ctx.beginPath();ctx.arc(p[0],p[1],r*s*1.02,0,TAU);ctx.fill()}ctx.restore();CK.flaque(p[0],26*s,.35*al,GY+5+z*16)};
   const bille=(x,y,r,an,vx,vy,al)=>VS.orbe(x,y,r,'ambre',{vx,vy,op:.9,an,al});
-  function perles(){const L=S.frz;if(!L||!L.length||L[0].kd!=='p'||S.cnt)return false;const off=S.frzOff==null?1:c1(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return true;
-    for(const q of L){const P=t=>orbites(q,L.length,t,0),p=P(gt),b=P(gt-.03);ctx.save();ctx.globalAlpha*=off*c1(gt,q.t,q.t+.08);VS.rub(v=>P(Math.max(q.t,gt-(1-v)*.2))[0],v=>P(Math.max(q.t,gt-(1-v)*.2))[1],0,1,.7,VS.TON.ambre,.8);bille(p[0],p[1],12,0,(p[0]-b[0])/9,(p[1]-b[1])/9);ctx.restore();CK.flaque(p[0],26,.35*off)}return true}
-  function salve(M,e,v){const L=M.frz.length?M.frz:[{i:0,t:M.t}],N=L.length,V=face(),kl=M.h*VO_.serre;
+  function perles(dos){const L=S.frz;if(!L||!L.length||L[0].kd!=='p')return false;if(S.cnt){const M=dos&&CK.cours();if(M&&M.k===2&&M.sp==='volley')amasse(M,gt-M.t,true);return false}const off=S.frzOff==null?1:c1(1-(gt-S.frzOff)/FRZ.fadeOff,0,1);if(off<=0)return true;
+    for(const q of L)tourne(q,t=>orbites(q,L.length,t,0),13,dos,off*c1(gt,q.t,q.t+.08),.22,.8);return true}
+  const amasse=(M,e,dos)=>{const L=M.frz,N=L.length,kl=M.h*VO_.serre;for(const q of L)if(e<kl+q.i*VO_.ecart*.75){const s=sm(c1(e,0,kl));tourne(q,t=>orbites(q,N,t,sm(c1(t-M.t,0,kl))),13+2*s,dos,1,.15,1)}};
+  function salve(M,e,v){amasse(M,e,false);const L=M.frz.length?M.frz:[{i:0,t:M.t}],N=L.length,V=face(),kl=M.h*VO_.serre;
     for(const q of L){const ta=M.h+q.i*VO_.ecart,dep=kl+q.i*VO_.ecart*.75,w=c1(e,dep,ta);
-      if(e<dep){const s=sm(c1(e,0,kl)),P=t=>orbites(q,N,t,sm(c1(t-M.t,0,kl))),p=P(gt),b=P(gt-.02);VS.rub(z=>P(gt-(1-z)*.15)[0],z=>P(gt-(1-z)*.15)[1],0,1,.9,VS.TON.ambre,1);bille(p[0],p[1],12+3*s,0,(p[0]-b[0])/8,(p[1]-b[1])/8);continue}
+      if(e<dep)continue;
       const A=orbites(q,N,M.t+Math.min(dep,kl),1),C=q.i===0?[V.x,V.y]:q.i%2?[V.x-6,V.y+58]:[V.x+4,V.y+104],mi=[lp(A[0],C[0],.45),lp(A[1],C[1],.45)-(q.i%2?-46:64)];
       if(w<1){const u=w*w*(1.6-.6*w),p=bez(A,mi,C,u),b=bez(A,mi,C,Math.max(0,u-.03)),d=Math.hypot(p[0]-b[0],p[1]-b[1])||1,ux=(p[0]-b[0])/d,uy=(p[1]-b[1])/d;VS.rub(z=>bez(A,mi,C,z)[0],z=>bez(A,mi,C,z)[1],Math.max(0,u-.5),u,1,VS.TON.ambre,1.9);bille(p[0],p[1],15+3*u,Math.atan2(uy,ux),ux,uy);CK.flaque(p[0],70*(.5+u*.5),.5)}
       else{const z=e-ta;if(q.i===0)miroir(V,z,1,.15,21);else{glowC(C[0],C[1],70,'255,190,96',.7*(1-c1(z,.03,.35)));CK.chasse(C[0],C[1],z,{dir:q.i%2?.35:.1,ev:.9,R:96,n:6,e:8,sd:31+q.i})}if(z<.5)VS.eclatOrbe(C[0],C[1],17,Math.max(.001,z/.5),.8,.1,'ambre',false,q.i+.6)}}}
