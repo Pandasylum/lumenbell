@@ -163,3 +163,6 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 
 ## 23 déc. 2026 · Mort du Colosse (phase III)
 `FINV` dessine de la foudre au glas, `FINCINE` les deux derniers plans. Instants : `FIN` seul ; la musique du final lit `debut`, `coup`, `chute`, `large`. L'aile cède `CEDE` s après le coup. La pierre : calque à la taille du Colosse, filtre gris à 75 %, puis figé. Mesure (serveur sans carte graphique, 915 × 412, médiane / 95 %) : contre 24 à 34 / 39 ms, mort 35 / 42, pierre 36 / 53, glas 21 / 23. Redmi : pas mesuré.
+
+## 23 déc. 2026 · Blessures du Colosse
+`26-boss-body.js` : `CR[n]` cuit les pièces du cran n (elles héritent du cran d'avant), `BASE[PH].n` = cran déjà atteint en entrant ; `o.bl` + `o.tb` (horloge) donnent le cran et le choc, `o.poids` la part de posture voûtée. Nouvelle plaie : la peindre avec `PLC.breche`, qui note sa forme pour pouvoir l'éteindre. Demi-tour : `deuxCotes` peint la plaie de chaque côté, `SP.T.L` porte les membres passés de l'autre côté. Morceaux : `MC` (dessin) et `BLES.chute` (vol).

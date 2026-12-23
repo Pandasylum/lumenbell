@@ -36,7 +36,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charg
   [0,{feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15,clos:0,sou:1}],[T.coup,{feu:1.05,foy:.9,ca:.1,yeux:.3}],[T.coup+.12,{feu:.6,foy:1,ca:.9,ra:.2,yeux:.7},'o'],[T.fini,{feu:.7,foy:1,ca:1,ra:.3,yeux:.6}],[T.genou+.14,{feu:.4,foy:.6,ca:.6,ra:.1,yeux:.05,clos:.5}],[2.06,{feu:.4,foy:.6,clos:.8,yeux:0}],[T.regard,{yeux:.9,clos:0,feu:.7,foy:.9}],[T.arme,{feu:1.35,foy:1,ca:.9,ra:.6,yeux:1}],[T.frappe,{feu:1.2,ca:1,ra:.8}],[T.prise,{feu:.9,ca:.7,ra:.3}],[T.oeil,{feu:1,yeux:1}],[T.lache,{feu:.9,yeux:.9}],[T.fond,{feu:1.2,ca:.6}]]);
  const CAM=piste([[0,{z:1,x:480,y:270}],[.6,{z:1.03,x:500,y:262}],[T.coup+.1,{z:1.1,x:560,y:262}],[T.fini,{z:1.1,x:566,y:262}],[T.regard,{z:1.2,x:590,y:290}],[2.7,{z:1.1,x:560,y:262}],[T.arme,{z:1.03,x:520,y:264}],[T.frappe,{z:1.05,x:520,y:270}],[T.prise,{z:1.14,x:500,y:300}],[T.oeil,{z:1.34,x:452,y:338}],[T.lache,{z:1.38,x:450,y:345}],[T.saut,{z:1.14,x:470,y:300}],[T.fin,{z:1.1,x:480,y:300}]]);
  const SEC=[[T.coup,16,.4],[T.pas+.06,6,.2],[T.genou,11,.3],[T.frappe,24,.5],[T.cede,9,.5],[T.glisse,8,.25],[T.prise,10,.3]];
- function pose(t){const p=CORPS(t);p.t=t;p.ha=-Math.PI+.1;p.brise=0;p.bl=G.bl;p.nDev=t>T.prend&&t<T.prise;if(t<T.prend)p.dosM=1;else{const n=p.N,a=p.ma;p.ham={x:n[0]+cos(a)*p.mg,y:n[1]+sin(a)*p.mg,a};p.hamDer=t<2.86;if(p.deux>0){const h=[n[0]+cos(a)*(p.mg-128),n[1]+sin(a)*(p.mg-128)];p.H=mix(p.H,h,ez(p.deux));if(p.deux>.6)p.hg=1}}return p}
+ function pose(t){const p=CORPS(t);p.t=t;p.ha=-Math.PI+.1;p.brise=0;p.bl=G.bl;p.sol=20;p.nDev=t>T.prend&&t<T.prise;if(t<T.prend)p.dosM=1;else{const n=p.N,a=p.ma;p.ham={x:n[0]+cos(a)*p.mg,y:n[1]+sin(a)*p.mg,a};p.hamDer=t<2.86;if(p.deux>0){const h=[n[0]+cos(a)*(p.mg-128),n[1]+sin(a)*(p.mg-128)];p.H=mix(p.H,h,ez(p.deux));if(p.deux>.6)p.hg=1}}return p}
  const os=t=>COLOSSE.os(CORPS(t));
  /* ---- le Veilleur : il tire, s'abrite du choc, s'avance vers la main qui tient, puis saute après lui ---- */
  const GEST=piste([[0,{hx:28,hy:-94,sa:-1.5,ro:0,le:0,gl:.6,ca:.2,cu:0,ve:1}],[.3,{hx:22,hy:-104,sa:-1.75,le:-.05,gl:1}],[T.tir-.05,{hx:20,hy:-106,sa:-1.8,le:-.07}],[T.tir+.08,{hx:42,hy:-96,sa:-.5,le:.1,ca:.9,ve:2.4},'i'],[T.fini,{hx:40,hy:-94,sa:-.52,le:.06,ca:1,ve:2.6}],[1.7,{hx:30,hy:-92,sa:-1.3,le:.02,ca:.4,ve:1.2}],[T.arme,{hx:28,hy:-94,sa:-1.5,le:0,ca:.2,ve:1}],[T.frappe-.04,{hx:26,hy:-90,sa:-1.55,le:-.04}],
@@ -56,7 +56,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charg
   c.save();ouverture(c,q);p.dos=ailes(CORPS,t,{x:34,y:-238,k:.67});
   c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();
   const co=Wd(g.coeur),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));COEUR=co;
-  BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+8,false);
+  BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false);
   /* chaleur de la Fonderie : elle le prend par-dessous dès que le trou s'ouvre */
   if(q>.1){const k=ez((q-.1)/.4);colGlow(c,HOLE_X,540,215,'255,140,60',.42*k)}
   LAN=heros(c,t);

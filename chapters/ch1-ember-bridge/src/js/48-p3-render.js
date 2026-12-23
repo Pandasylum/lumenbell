@@ -33,7 +33,7 @@ function drawBoss3(){
   if(R.atk&&R.atk.dbl&&R.atk.t<R.atk.hits[R.atk.hits.length-1].at+.05){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);ctx.fillStyle='rgba(255,176,74,'+(.85+.15*Math.sin(t*30))+')';ctx.shadowColor='#ff7a2b';ctx.shadowBlur=14;ctx.font='900 54px '+DISPLAY;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!'.repeat(R.atk.tn||2),-170,-300);ctx.restore()}
   ctx.save();ctx.translate(bx,DECK+dy);ctx.translate(C3X+o.dx,0);ctx.scale(C3,C3);
   const T=o.tour;   /* demi-tour : les ailes traînent derrière le buste */
-  const rig=COLOSSE.draw(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),
+  const rig=COLOSSE.draw(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),poids:R.poids=(R.poids||0)*.88+(R.mode==='play'&&!R.atk&&!T&&!ob.flip?.12:0),
     t:reduce?0:t,warm:o.rage>.5?Math.max(ob.warm,1.5):ob.warm,eyes:o.yeux,breath:reduce?null:t,smoke:1,hurt:R.recoil>.3,legs:{f:[o.fx,o.fl,o.fa],n:[o.nx,o.nl,o.na]},tip:[o.tx,o.ty],heat:o.heat,sag:20,
     ham:{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r},
     back:()=>{
