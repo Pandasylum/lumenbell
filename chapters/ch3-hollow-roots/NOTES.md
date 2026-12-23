@@ -74,3 +74,9 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 2026-12-23 · Intro et outro
 - `80-cine.js` : plans dans `intro[0..4]`, `outro[0..5]` ; `suite` (poses), `cam`, `foulee` (le pied posé ne glisse pas). `PERSO.vill` accepte `o.P` {lean, k (genoux), g (main), r} et `o.vide` ; `PERSO.sonneur` : `lean`, `tete`, `leve` ; `DEC.draw` : `o.perso`, peint derrière les bornes.
+
+## 2026-12-23 · Tenirs sur la même base (docs/decisions/2026-12-23-c3-tenirs.md)
+- `S.choc` : coup en attente après la casse du dôme ; le bruit du coup l'attend aussi (84-sfx). `S.amb` : la fatigue prévient. `th.pa` : souffle qui passe sur lui, marge `TENIR.passe` ; `th.vu` : un dôme a tenu, même un instant.
+- `CER` (48) : `anneau` pour ce qui tourne, `flot` pour ce qui passe par-dessus ; la passe de derrière se dessine dans `mid` par `CER.dos`. Les deux gardent leurs éléments par difficulté : une clé par scène.
+- `CHB` : où s'arrêtent les bois du cerf. `TB` (38) : la boule du chef relancée ; avant, `ballAt`.
+- Un seul IIFE : une fonction du même nom ailleurs dans le chapitre l'emporte sans erreur. Chercher le nom avant d'en créer un.

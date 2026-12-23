@@ -28,7 +28,6 @@
  "ch2": {
   "code": {
    "bande 87-p3-form2-render.js": 1,
-   "pièce LB.impact": 1,
    "pièce LB.foudre": 1
   },
   "jeu": {
@@ -53,7 +52,7 @@
    "pièce LB.nomPhase": 1,
    "vortex 28-p1-render.js": 2,
    "vortex 29-egares-sorts.js": 1,
-   "vortex 48-p3-fx.js": 3
+   "vortex 48-p3-fx.js": 2
   },
   "jeu": {
    "intro calques": 24,
