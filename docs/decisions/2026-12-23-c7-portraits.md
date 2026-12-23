@@ -1,4 +1,4 @@
-# Portraits de l'escalier et possession du Premier (Chapitre VII)
+# Le Premier, les portraits, le sommet et la possession (Chapitre VII)
 
 Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. Sources : `docs/planches/src-c7-premier/`.
 
@@ -10,8 +10,13 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 
 ## Possession (1 h 38, « c'est trop trop fort ») : `docs/planches/c7-possession.html`
 - La chaîne casse, les fils la remplacent, l'œil devient éclipse.
-- La salle : disposition validée (1 h 39), le puits sous la grande cloche.
+- La salle : disposition validée (1 h 39), peinture et cloche validées (2 h 30) : c'est le sommet de combat, `salle.js`.
+
+## Le Premier (2 h 30, « ok Premier je valide ») : `docs/planches/c7-premier.html`
+
+## Un seul sommet (demande de Kevin, 2 h 30)
+- Toutes les planches du C7 montrent la salle de la possession. L'ancien sommet (chambre à deux baies) est abandonné.
 
 ## Reste ouvert
-- Peinture de la salle et cloche corrigée, le Premier (`c7-premier.html`), le sommet (`c7-sommet.html`).
+- `docs/planches/c7-sommet.html`, refait sur cette salle, à valider : avant l'Umbryn, le puits est fermé par une dalle ferrée où la chaîne du Premier est scellée ; le septième portrait pend dans la baie à gauche de la cloche, le banc dessous. Portrait et banc sont aussi ajoutés à la possession.
 - Fluidité jamais mesurée sur le Redmi.
