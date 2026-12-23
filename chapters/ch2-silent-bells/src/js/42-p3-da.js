@@ -17,7 +17,7 @@ function chaines(c,k,a=1){if(a<=0)return;c.save();c.globalAlpha*=a;  /* bandouli
   chaine(c,[m([TX+76,G-266],[TX-20,G-150]),m([TX+48,G-196],[TX-90,G-96]),m([TX-20,G-142],[TX-140,G-92]),m([TX-84,G-126],[TX-212,G+2])],17,7,'#7c4c38','#eaa47c');
   if(k>.5){c.globalAlpha*=(k-.5)*2;chaine(c,[[TX+22,G-150],[TX+96,G-96],[TX+150,G-80],[TX+224,G+2]],15,7,'#7c4c38','#eaa47c')}c.restore()}
 
-function vague(c,x,h,al,dir=1){if(al<=0||h<=1)return;c.save();c.translate(x,0);c.scale(dir,1);lameOn(c,G,0,h,al,typeof gt==='number'?gt:0,'sea');c.restore()}   // the living wave of the game (34-p2-boss.js)
+function vague(c,x,h,al,dir=1){if(al<=0||h<=1)return;if(SUR.vague(c,x,h,o=>lameOn(o,G,x,h,al,gt,'sea')))return;c.save();c.translate(x,0);c.scale(dir,1);lameOn(c,G,0,h,al,typeof gt==='number'?gt:0,'sea');c.restore()}   // the living wave of the game (34-p2-boss.js)
 /* mécanique : le mouvement attend, part d'un coup, dépasse un peu, claque et s'arrête (boucle de 4,8 s) */
 const meca=(t,pas)=>{const u=((t%4.8)+4.8)%4.8;let v=pas[pas.length-1][1];for(const[h,w]of pas){if(u<h)break;const k=(u-h)/.14;if(k<1){v=lp(v,w,ei(k));break}const r=u-h-.14,d=w-v;v=w+(r<.3?Math.sin(r*42)*d*.14*(1-r/.3):0)}return v};
 const rouille=(c,x,y,k)=>{if(k<=0||k>=1)return;for(let i=0;i<16;i++){dot(c,x+((i*47)%180-90),y+k*k*(120+(i*31)%140),1.5+(i%3),`rgba(196,112,70,${1-k})`)}};
@@ -247,7 +247,7 @@ function traceEclair(c,x,u,seed){if(u<=0||u>=1)return;const a=1-u,q=[];for(let i
  for(let i=0;i<9;i++){const v=(i-4)/4,h=(26+22*Math.abs(Math.sin(seed+i*1.7)))*Math.sin(Math.PI*cl(u*1.3)),px=x+v*44;if(h>1)ln(c,[[px,G+4],[px+v*10,G+4-h]],`rgba(${EAU},${.32*a})`,6*(1-Math.abs(v)*.5))}
  gouttes(c,x,u,14,70,80,seed);ride(c,x,u,80)}
 /* reflet d'une lumière dans l'eau de cale, sous le point où elle touche (a = force, t = temps) */
-function reflet(c,x,a,t,w=34,rgb='200,250,255'){if(a<=0)return;c.save();c.globalCompositeOperation='screen';for(let i=0;i<10;i++){const y=G+6+i*3.2+i*i*.5,ww=w*(1-i*.07)*(1+.3*Math.sin(t*9+i*1.7)),dx=Math.sin(t*5+i*2.1)*(3+i*.6);c.fillStyle=`rgba(${rgb},${cl(a*(.62-i*.05))})`;c.fillRect(x+dx-ww,y,ww*2,i<3?2.2:1.4)}c.restore()}
+function reflet(c,x,a,t,w=34,rgb='200,250,255'){if(a<=0||SUR.sur(x))return;c.save();c.globalCompositeOperation='screen';for(let i=0;i<10;i++){const y=G+6+i*3.2+i*i*.5,ww=w*(1-i*.07)*(1+.3*Math.sin(t*9+i*1.7)),dx=Math.sin(t*5+i*2.1)*(3+i*.6);c.fillStyle=`rgba(${rgb},${cl(a*(.62-i*.05))})`;c.fillRect(x+dx-ww,y,ww*2,i<3?2.2:1.4)}c.restore()}
 /* lisière d'écume laissée par une lame entre x0 et x1, qui se défait (u 0..1) */
 function braises(c,x,y,u,n,seed){if(u<=0||u>=1)return;const al=1-S01(u,.65,.35);for(let i=0;i<n;i++){const r1=(i*.618+seed)%1,r2=(i*.382+seed*1.7)%1,f=cl(u*1.7-r2*.4),px=x+(r1-.5)*110+Math.sin(u*6+i)*12,py=lp(y,G+3+r2*7,eio(f)),bob=f>=1?Math.sin(u*14+i)*1.6:0;
  dot(c,px,py+bob,1.5+1.3*r1,OC(al));if(f>=1&&r1>.4)ring(c,px,G+4+r2*7,3+9*S01(u,.45,.55),1.2+2*S01(u,.45,.55),OC(.45*al),1)}}

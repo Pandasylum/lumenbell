@@ -174,12 +174,12 @@ LB.audio=(()=>{
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
     /* outils communs aux chapitres (fichiers son, comme le Chapitre I) :
-       limiter() -> fire(clé, écart) : vrai si un départ est permis (écart minimal par clé, au plus 4 départs en 0,1 s : jamais d'empilement saturé) ;
+       limiter() -> fire(clé, écart) : vrai si un départ est permis (écart minimal par clé, au plus 6 départs en 0,1 s : jamais d'empilement saturé) ;
        tours(tr, nom, P, avance) : musique en fichier, un tour par période P (s), programmé à l'avance sur tr = {g (nœud), hs, t (prochain départ), n} ; faux si rien n'est parti (pas encore décodé) ;
        sceneIf(scène, enAvance) : scene() seulement quand la scène ou l'avance change ;
        paliers(n, max, {scene, fin}) : musique en paliers (groupes palier1 à paliermax) -> [groupes en cours, groupes en avance] pour sceneIf : le palier n et le suivant, `fin` après le dernier. */
     limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
-      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=6)return false;last[k]=t;recent.push(t);return true}},
     tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
       while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
       return ok||tr.t>=now+ahead},

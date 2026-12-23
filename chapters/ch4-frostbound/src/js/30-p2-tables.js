@@ -2,7 +2,7 @@
    Décisions docs/decisions/2026-12-21-c4-p2-sorts.md et -c4-p2-planche-sorts.md ; planche docs/planches/c4-p2-da.html (bouton Après). Le Veilleur est en VX, VY, l'armure soudée au sol en SX. */
 const P2G={SX:660,WB:366,                                  /* pieds de l'armure, pied du mur */
   DOOR:{x0:800,x1:928,top:170,gap:862},RO:{x:398,y:200,R:150},   /* porte des archives, rosace */
-  bouclier:[VX+82,VY-76],cuirasse:[648,VY-232],motte:[648,VY-6],heaume:[628,VY-318],boule:[VX+100,VY-86],onde:[640,VY+4],lame:[362,VY-8],
+  bouclier:[VX+82,VY-76],cuirasse:[648,VY-232],motte:[648,VY-6],heaume:[628,VY-318],onde:[640,VY+4],lame:[362,VY-8],
   vitres:[-165,165,-135],voisine:75};                      /* vitres visées par un leurre (degrés), vitre voisine de l'éclat renvoyé */
 /* Temps d'un sort. g : geste du joueur (tap, saut, tenir, lacher, rien), le même bouton pour tous ; a : le signe avant l'impact ; arme : l'armure se met en garde ; tete : premier impact d'une figure ;
    suit : écart avec le coup d'avant quand une figure s'enchaîne. Le rythme est le même en partie 2 et dans les trois difficultés. */
@@ -23,7 +23,7 @@ const P2R={
   hard:{1:['e','l','O','v','tr','er','t'],2:['tr','l','O','v','er','te']}};
 const P2T={
   pause:{1:1.1,2:.8},rate:.9,                              /* d'un contre à la figure suivante, par partie (planchers du C1) ; après une série manquée */
-  debut:.4,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
+  debut:1,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
   vue:{tap:1.4,saut:1.4,tenir:1.8,lacher:2,rien:1.4},      /* un appui prend le geste du prochain coup s'il arrive dans ce délai */
   avant:.5,recule:.75,                                     /* du dernier impact au contre ; du retour d'un éclat à la suite */
   contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},charge:1.2,   /* le contre part, puis touche ; charge de la foudre */
@@ -43,7 +43,7 @@ const P2T={
   fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
   entree:{duree:11.7,marche:3.2,x:-150,arrache:5.6,titre:8.6}};
 /* Bruits d'un coup : [son, écart à l'impact (s), hauteur]. Chacun dure le temps de son image. */
-const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1.6,.8],['couperet',-.9],['plaque',-.6],['fend',-.42],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],
+const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1.6,.8],['couperet',-.9],['plaque',-.6],['fend',-.42],['plante',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.9],['rampe',-1.45,1.1],['ronde',-.95]],
   renvoi:[['fend',-.62,1.3],['pointe',0,1.15]],retour:[['fauche',-.35,1.3]],ronde:[['ronde',-2]],rtap:[['fend',-.65,1.2],['pointe',0]],rsaut:[['vagueG',-.55,1.1]]};
 const P2C={fend:[['fracas',0,1.1],['pluie',.4],['plaque',.62,1.3]],epaule:[['fracas',0,1.25],['plaque',.45,.9]],brise:[['fracas',0],['eclats',1],['plaque',1.34,1.1],['plante',1.62,1.05],['plante',2.08,1.2],['plante',2.86,.85],['plaque',4.14,1.15],['armure',4.4],['plaque',4.62,.8],['armure',4.78,.85]]};   /* heaume fendu et rosace qui tombe, épaulière arrachée ; la fin : glace, chaînes, pas, épée, genou, heaume, pièces */
 const P2E=[['fend',3.3,1.1],['fend',3.76],['colere2',3.9,.9],['plaque',4.75],['dresse',5.55],['ombre',6.1],['acier',6.9,.85],['ombre',8.35],['acier',8.7,1.05],['plante',10.48]];   /* entrée : [son, instant, hauteur] */

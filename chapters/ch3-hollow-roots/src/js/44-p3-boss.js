@@ -7,7 +7,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)},ez=u=>1-M
 const pg=(t,a,b)=>cl((t-a)/(b-a),0,1),bump=(t,a,b,c)=>t<=a||t>=c?0:t<b?sm((t-a)/(b-a)):1-sm((t-b)/(c-b));
 const beat=t=>Math.pow(.5+.5*Math.sin(t*TAU/.45),3);
 const L2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
-const PET=['#cfe0b0','#e3d2c4','#b8c99a'],WILT=['#5a4630','#46382a','#6b5638'];
+const PET=['#cfe0b0','#e3d2c4','#b8c99a'];
 const AMB=['rgba(255,190,80,.5)','#ffae2a','#ffe08a','#fffbea'];
 
 function bzp(a,m,b,n){const P=[];for(let i=0;i<=n;i++){const u=i/n;P.push([(1-u)*(1-u)*a[0]+2*(1-u)*u*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*m[1]+u*u*b[1]])}return P}
@@ -27,5 +27,5 @@ function makeChunks(seed,n,x,y,spread,gy0,t0,col){const r=rnd(seed),L=[];for(let
   const pts=[[-s,-s*.4],[s*.8,-s*.6],[s,s*.3],[-s*.3,s*.5]];const disc=vy*vy+4*380*(gy-y),land=(-vy+Math.sqrt(Math.max(0,disc)))/(2*380);
   L.push({x:x+(r()-.5)*40,y,vx,vy,gy,land,r0:r()*6,vr:(r()-.5)*12,rest:(r()-.5)*.6,pts,col:col||(i%3?'#1e2116':'#2c2c1d'),t0:t0+r()*.15})}return L}
 
-return{stagPose,stumpPose,makeChunks,blink,AMB,PET,WILT,strip,bzp,rnd,beat,pg,bump,sm,ez,ei,cl,L2,SC}
+return{stagPose,stumpPose,makeChunks,blink,AMB,PET,strip,bzp,rnd,beat,pg,bump,sm,ez,ei,cl,L2,SC}
 })();

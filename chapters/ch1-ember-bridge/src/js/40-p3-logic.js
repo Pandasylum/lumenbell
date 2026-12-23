@@ -47,7 +47,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1};
 }
-function combat3(){R.mode='play';R.boss.wait=.7;R.bx=BX}
+function combat3(){R.mode='play';R.boss.wait=T.calme;R.bx=BX}
 function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
@@ -133,7 +133,6 @@ function rLaunch(kind,opts){
   if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -142,7 +141,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
+  const ok=stopsPf(p);
   h.ok=ok;sSpell(h.k);
   const gx=GUARD[0];
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;
@@ -241,8 +240,8 @@ function rBoss(dt){
   switch(b.s){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
-      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;
-      for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
+      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;sortSon(a);
+      for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
       if(a.t>=a.end)rAtkEnd();
       break;}
     case 'cn':rCnStep(dt);break;

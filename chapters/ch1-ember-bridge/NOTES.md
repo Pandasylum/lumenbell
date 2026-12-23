@@ -192,3 +192,11 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - `render`, `renderQ`, `renderR` leur rendent la main tant que `mode === 'intro'` ; le combat ne connaît plus l'entrée (`G.ix`, `COL_VIE`, `planEntree` retirés). `col3Warm` prépare toujours les pièces de la phase III pendant la scène. `COL3` se remet à zéro sur un nouvel état (`COL3.jeu`).
 - Temps par image sur serveur, médiane avant / après : 38,6 / 37,9 ms, 33,9 / 30,7 ms, 31,4 / 38,7 ms (phases I, II, III). Pas mesuré sur Redmi.
 - Musiques de scène (`musique-s-p1in`, `p2in`, `p3in`) calées sur les anciennes durées : à recaler sur `E1`, `E2`, `E3`.
+
+## 23 déc. 2026 · Souffle : fenêtre commune
+
+- `stopsPf(p)` sans réglage pour le souffle (phases I et III) : plus de `T.flwin`, `BRW`, `BASEW` ni `fm`. Le bot (`tests/ch1-bot.js`) et la copie de test ne les lisent plus.
+
+## 23 déc. 2026 · Calme du début
+
+- `T.calme` (1 s) avant la première attaque des phases II et III (0,6 et 0,7 s avant) ; la phase I garde 1,2 s. Contrôlé par `tests/tenirs.js ch1`.

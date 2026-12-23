@@ -26,6 +26,6 @@ function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r|
 function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph);combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
-/* un seul bouton : un appui bloque, le garder tient */
-function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(LB.hero.press(S.pl,'block',gt)){S.held=true;S.pressT=gt}}
-function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.held=false}
+/* un seul bouton : un appui bloque ; gardé, il lève le dôme quand le prochain coup est un sort à tenir (20-p1-logic.js) */
+function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(!LB.tenir.tard(S.dome,tenus(),gt)&&LB.hero.press(S.pl,'block',gt)){S.held=true;S.pressT=gt}}
+function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.held=false;LB.tenir.relache(S.dome,gt)}

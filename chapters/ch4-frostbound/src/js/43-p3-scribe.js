@@ -11,10 +11,8 @@ const Q=cuve('pupitre',{pup:pupi},['p3','intro','outro']);
 /* pli : croissant effilé ; os : phalange à trois tons, plus large à l'articulation */
 const pli=(c,a,q,b,w,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(q[0]+w,q[1],b[0],b[1]);c.quadraticCurveTo(q[0]-w,q[1],a[0],a[1]);c.fill()};
 const os4=(c,a,b,wa,wb,v)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],w=Math.min(wa,wb)*.72,f=(k,o)=>{c.beginPath();c.moveTo(a[0]+nx*wa*k+o,a[1]+ny*wa*k);c.quadraticCurveTo(m[0]+nx*w*k+o,m[1]+ny*w*k,b[0]+nx*wb*k+o,b[1]+ny*wb*k);c.lineTo(b[0]-nx*wb,b[1]-ny*wb);c.quadraticCurveTo(m[0]-nx*w,m[1]-ny*w,a[0]-nx*wa,a[1]-ny*wa);c.closePath();c.fill()};c.fillStyle=T('os',v-.34);f(1,0);c.fillStyle=T('os',v);f(.25,0);c.fillStyle=T('os',Math.min(1,v+.3));f(-.45,0)};
-/* doigts d'os aux bouts noircis */
 const griffe=(c,a,m,e,v)=>{c.fillStyle=T('peau',.05);for(const q of [a,m]){c.beginPath();c.arc(q[0],q[1],2.9,0,TAU);c.fill()}os4(c,a,m,2.3,2,v);os4(c,m,e,2.1,1.1,v-.06);const u=.45,k=[lp(m[0],e[0],u),lp(m[1],e[1],u)],l=Math.hypot(e[0]-m[0],e[1]-m[1])||1,nx=-(e[1]-m[1])/l,ny=(e[0]-m[0])/l,t=[e[0]+(e[0]-m[0])/l*2.4,e[1]+(e[1]-m[1])/l*2.4];poly(c,[[k[0]+nx*1.9,k[1]+ny*1.9],[k[0]-nx*1.9,k[1]-ny*1.9],t],T('encre',.05))};
-const doigts=(c,H,n,dx,dy,v)=>{for(let i=n-1;i>=0;i--){const b=[H[0]+dx*i*.35,H[1]+dy*i*.35-3+i*2.6],m=[b[0]-9+i,b[1]-3+i*.6],e=[b[0]-14+i*2,b[1]+4+i*.6];brise(c,[b,m,e],T('peau',.05),5);griffe(c,b,m,e,v-.1*i)}};
-return{doigts,pli,os4,griffe,Q}})();
+return{pli,os4,griffe,Q}})();
 const S5=(()=>{const {R,poly,lisse,ligne,brise,forme,neige,glacons,lg}=K4,T=K4.T,kM=m=>Math.min(LB.dpr,m||1.8),rn=K4.rn||((s)=>{let a=s*9301+7;return()=>{a=(a*9301+49297)%233280;return a/233280}});
 R.gel=['#080f2b','#122053','#234683','#4680b2','#86bfd8','#caeaee','#f8fdf5'];
 const bz=(r,k)=>{const q=1-k,a=q*q*q,b=3*q*q*k,d=3*q*k*k,e=k*k*k;return[a*r[0][0]+b*r[1][0]+d*r[2][0]+e*r[3][0],a*r[0][1]+b*r[1][1]+d*r[2][1]+e*r[3][1]]};

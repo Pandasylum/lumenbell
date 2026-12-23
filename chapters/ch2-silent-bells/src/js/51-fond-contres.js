@@ -1,7 +1,7 @@
 /* Contres de la Sans-Fond : ses propres pièces lui reviennent dessus. Départ c.t, impact c.t+hitAt (table R_CNT), rien d'autre ne change.
    Repère : celui du jeu pour les effets ; pièces et corps dans celui de la maquette (sol 424, tour 686), d'où j() et L().
    Le corps passe par la posture commune (gestes-fond.js) : corps(P,t) s'y ajoute, bras et jupe traînent donc aussi ici. */
-const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai,cone}=CK,PI=Math.PI;
+const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone}=CK,PI=Math.PI;
   const DX=()=>LX-686,DY=()=>GY-424,j=p=>[p[0]+DX(),p[1]+DY()],lampe=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
   const NOM={ring:'ring',anchor:'anchor',shard:'shard',bell:'trap',cross:'cross'};
   let SORTE=null;const sort=M=>{if(M.rage)return M.rage===1?'gulf':'wheel';if(SORTE&&SORTE.t===M.t)return SORTE.s;const th=S.threats,s=M.sp==='bell'&&th.some(h=>h.k==='trap'&&h.fx)?'storm':M.sp==='cross'&&th.some(h=>h.k==='reform'||h.k==='disp')?'recomp':NOM[M.sp]||'shard';SORTE={t:M.t,s};return s};
@@ -45,7 +45,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai
   const anchorP=(M,e,v,p)=>{const q=p.ancre;if(!q)return;const k=v<.44?1:1-sm(c1(v,.44,1.05));const A=ANC(M,e,Math.min(v,.44));if(v>.44){const u=c1(v,.44,1.05);A[0]-=90*sin(PI*u);A[1]+=30*sin(PI*u)}mene(p,'ancre',A[0],A[1],A[2],A[3],k,1);dore(p,'ancre',v<0?c1(e,.02,.2):1-c1(v,.05,.5))};
   const oeilA=A=>{const g=DA4().gripPt([A[0]-DX(),A[1]-DY(),A[2],A[3]]);return j(g)};
   function anchor(M,e,v){const L=lampe(),h=M.h,c=C();
-    if(v<0){const A=ANC(M,e,v),k=c1(e,h*.16,h);for(let i=0;i<3;i++)fil(z=>{const B=ANC(M,Math.max(h*.16,e-(1-z)*.15),-1);return[B[0]+cos(i*2.1)*24,B[1]+sin(i*2.1)*24]},0,1,8-2*i,k*.8);CK.chasse(HX+60,GY-20,e-h*.14,{dir:-.7,ev:.9,R:110,n:6,e:10,sd:4});CK.bris(HX+66,GY,e-h*.14,{n:10,dir:-1.4,ev:1.6,v:240,r:5,long:1,pal:'bois',sd:7,sol:GY+8})}
+    if(v<0){const k=c1(e,h*.16,h);for(let i=0;i<3;i++)fil(z=>{const B=ANC(M,Math.max(h*.16,e-(1-z)*.15),-1);return[B[0]+cos(i*2.1)*24,B[1]+sin(i*2.1)*24]},0,1,8-2*i,k*.8);CK.chasse(HX+60,GY-20,e-h*.14,{dir:-.7,ev:.9,R:110,n:6,e:10,sd:4});CK.bris(HX+66,GY,e-h*.14,{n:10,dir:-1.4,ev:1.6,v:240,r:5,long:1,pal:'bois',sd:7,sol:GY+8})}
     else{choc(c[0]-14,c[1]-58,v,{dir:PI/2,f:1.15,sd:31});goutte(c[0],c[1]+46,v,30,300,PI/2,3.6,55);
       /* la corde de lumière : jetée à l'impact, tendue, elle casse */const g=c1(v,.02,.13),cut=c1(v,.44,.62);if(g>0&&cut<1){const A=oeilA(ANC(M,e,Math.min(v,.44))),te=c1(v,.14,.22),f=(1-te)*46+3*sin(gt*70)*te*(1-cut),b=[lp(L.x,A[0],g),lp(L.y,A[1],g)],q=z=>bz([L.x,L.y],[(L.x+b[0])/2,(L.y+b[1])/2+f],b,z);if(cut<=0)corde(q,1);else{corde(z=>{const a=q(z*.45*(1-cut));return[a[0],a[1]+80*cut*cut*z]},1-cut);corde(z=>{const a=q(1-z*.45*(1-cut));return[a[0],a[1]+80*cut*cut*z]},1-cut)}}
       CK.bris(lp(L.x,c[0],.5),lp(L.y,c[1],.5),v-.44,{n:10,dir:0,ev:6,v:200,r:3.4,long:1,pal:'or',sd:61,trait:1,sol:GY+6})}}

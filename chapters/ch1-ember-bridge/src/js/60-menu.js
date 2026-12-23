@@ -63,7 +63,6 @@ function showMenu(fromGame){
 function toMenu(){LB.card.hide();showMenu(false)}   /* bouton « Menu » des cartes de défaite et de fin (LB.card, onMenu) */
 function hideMenu(){paused=false;menuEl.hidden=true;pauseEl.hidden=true}
 /* Épreuve du feu : Normal jouable, Difficile en attente de la phase III Difficile. */
-const BASEW={flwin:T.flwin,breath:BRW}; /* fenêtres courtes du souffle (phases I et III), réglage d'attaque ; l'action et la récupération du Veilleur sont dans LB.hero */
 const BASET=Object.assign({},T);
 function restartRun(){
   RUN.n++;RUN.t=0;RUN.pt=[0,0,0];RUN.st={};resetRetryLabel();
@@ -71,9 +70,8 @@ function restartRun(){
   goPhase(1);
 }
 function applyDiff(name){
-  const d=DIFFS[name]||DIFFS.normal,fm=d.fm||d.m;
+  const d=DIFFS[name]||DIFFS.normal;
   DIFF=LB.diff.use(d);RUN.on=!!d.trial;RUN.max=d.hp;RUN.cur=d.hp;RUN.n=1;RUN.t=0;RUN.pt=[0,0,0];RUN.st={};RUN.name=name;resetRetryLabel();try{$('retryBtn').disabled=false}catch(e){}Object.assign(T,BASET,d.t||{});
-  T.flwin=BASEW.flwin*fm;BRW=BASEW.breath*fm;
   LB.hud.track(R?3:Q?2:1,{trial:!!d.trial});   /* Épreuve : frise masquée, phases fermées */
   lastP=lastB=-1;
   LB.help.use(d,name);tries=[0,0,0,0];cntS=null;   /* aide mémorisée (lb-help), décochée et désactivée en Épreuve ; défaites remises à zéro */

@@ -21,12 +21,12 @@ const WX={
     mir:{ring:'190,150,255',a:.4,y:8},                           // miroir allumé : son reflet dans l'eau
     dance:{pluie:{n:6,w:60,dur:1.4}},
     /* contres (ambre) */
-    c:{perle:{a:.5,y:3,w:5},ride:{w:70,dur:.35},etin:{a:.6,w:3},
+    c:{perle:{a:.5,y:3,w:5},ride:{w:70,dur:.35},
        tint:{n:5,w:13},dome:{a:.8,ry:.075},choc:{ry:.07,w:4},gerbe:{n:7,w:26,h:34},pluie:{n:10,w:80,dur:1},danse:{a:.5,rx:30,ry:7}}},
   /* phase II, l'Ancien : constantes de la planche C2 P2 */
   E:{bois:'#3a3434',fer:'#6a3a24',rouille:'150,80,40',or:'255,226,150',amb:'255,176,70',
     plank:{n:6,w:6,fall:50,a:.7,gicle:{n:14,w:60,h:40},flot:{len:30,th:6}},
-    retrait:{max:.95,x1:630,seam:46,a:.55,ret:.3,fillk:.3,ep:[150,360,520],lame:[0,.45,.7],cloche:.5},
+    retrait:{max:.95,x1:630,seam:46,a:.55,ret:.3,ep:[150,360,520],lame:[0,.45,.7],cloche:.5},
     ruisselle:{dur:1.4,n:10,a:.5,k:.35},
     ancre:{gerbe:{n:12,w:50,h:60},ride:70,dur:.8,sill:{pre:.25,post:.4,a:.5}},
     chaine:{n:4,gicle:{n:12,w:40,h:40},pas:9},

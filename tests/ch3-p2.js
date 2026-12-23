@@ -16,7 +16,7 @@ for(const dk of list){
   await pg.evaluate(()=>{const T=window.__lbTest.c3,W={easy:.67,normal:.33,hard:.2};let st='idle',since=0,last=null,until=0;
     window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;const act=W[S.dk];
       const open=S.th.filter(t=>!t.res&&t.g!=='rose');
-      const start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:t.ti-(S.dk==='hard'?.32:.6);
+      const start=t=>t.g==='tap'?t.ti-act*.5:t.g==='pass'?t.ti-t.w-.05:t.vtx?t.hs-.05:t.ti-(S.dk==='hard'?.32:.6);   // la boule relancée se tient dès qu'elle l'entoure
       const nx=open.slice().sort((a,c)=>start(a)-start(c))[0];
       if(st==='tap'&&gt-since>.08){T.up();st='idle';return}
       if(st==='hold'&&gt>=until){T.up();st='idle';return}

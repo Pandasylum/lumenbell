@@ -1,9 +1,8 @@
 /* ---------- phase III : tables (décisions docs/decisions/2026-12-21-c4-p3-sorts.md et 2026-12-22-c4-p3-code.md) ----------
    Trois parties : le Scribe, le Grand Blanc, le Grand Blanc avancé. L'avance et la durée de chaque coup sont dans P3 (49 : LEAD, TAIL, K) ; les PV et les rages dans LB.BOSS_OVERRIDE (shared/js/18-boss-diff.js). */
 const P3T={
+  debut:1,                                    /* calme avant la première attaque */
   suite:{sort:1.7,rage:2.1,rate:.6},          /* du contre à la fin du tour ; après un tour manqué */
-  tenue:{grace:.3,fin:.12},                   /* tenue longue d'une rage : temps pour prendre la garde ; marge à la fin */
-  lacher:{avance:.75},                        /* le relâcher compte depuis cet instant avant le coup */
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
@@ -35,11 +34,13 @@ const PARTIES={
 const SOUV3={easy:{2:[2],3:[1]},normal:{2:[1,3,5],3:[1,3,5]},hard:{2:[],3:[]}};
 const DESSINS=['visage','oiseau','enfant','main','maison','cloche'];
 /* bruits : [son, écart en secondes avec l'instant du coup, 1 : compté depuis le début de la tenue] ; _nom : pendant un passage, depuis son début */
+/* contres : la matière du sort qui revient, [son, écart avec l'impact (s)] ; l'éclat de feu de l'impact est commun (frappe3) */
+const CONTRE3={meche:['prend',-.6],oiseau:['froisse',-1.1],rature:['fouet',-.55],colonne:['prend',-.65],livre:['froisse',-.9],couture:['plume',-.9],comete:['prend',-.7],pages:['froisse',-.95],hamecon:['fouet',-.5],brasier:['prend',-.8],const:['etoile',-.7]};
 const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse',-.8,1],['rafale',.05,1],['froisse',0]],dard:[['plume',-.32]],fauche:[['fouet',-.1]],
-  aileron:[['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-.45,1],['rafale',.1,1]],larme:[['goutte',-1.6]],gicle:[['gerbe',-.12]],livre:[['claque',-.05]],rase:[['froisse',-.4]],
-  mirF:[['froisse',-1.2],['croc',-.03]],mirB:[['froisse',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['croc',-.03]],queue:[['queue',-.4]],tempete:[['rafale',-.5,1],['froisse',.2,1],['rafale',-.45]],etoile:[['etoile',-2],['etoile',-1]],
+  aileron:[['gerbe',-1.55],['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-.45,1],['rafale',.1,1]],larme:[['goutte',-1.5],['gerbe',-1.2],['sillage',-.95],['sillage',-.4]],gicle:[['gerbe',-.12]],livre:[['gratte',-.8],['claque',-.05]],rase:[['froisse',-.4]],
+  mirF:[['gel',-1.5],['croc',-.03]],mirB:[['gel',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['bond',-.25],['croc',-.03]],queue:[['queue',-.65]],tempete:[['rafale',-.5,1],['froisse',.2,1],['rafale',-.45]],etoile:[['etoile',-2.3],['eclats',-1.85],['ronde',-1.1]],
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
-  copie:[['gratte',0,1],['gratte',1,1]],chute:[['rafale',0,1],['froisse',1,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
+  copie:[['gratte',-.55,1],['gratte',.4,1]],chute:[['rafale',-.95,1],['froisse',.2,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
   _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],
   _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
   _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],

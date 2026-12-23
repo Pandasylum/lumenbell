@@ -120,11 +120,11 @@ function scene(c,L,t,F){const{voile,plank,flash,pluie,XB,sm_,G_}=F,IMP={x:HX+54,
     if(jet>0){const h0=gd?230:56,YB=G_+6;trombe(c,w,jet,h0,gd,YB);
       for(let i=0;i<(gd?5:3);i++){const m=t*2.2+R(i,8),k=m-Math.floor(m);gerbe(c,900-i*16,MUR.y+(R(i,9)-.3)*h0,k*.6,4,gd?250:170,-1,EAU,i*7+Math.floor(m))}}
     if(ee<0)return;const k=clamp(ee/(h-part)),gr=haut*(.25+.75*eo(clamp(k*1.4))),brise=1-sm_(w,h+.04,.4),front=lerp(870+XB,W0,k);
-    if(brise>0)vague(c,front+gr*.5,gr*(.55+.45*brise),brise>.98?1:brise,w);
-    if(w>h&&w<h+1){const q=w-h;gerbe(c,W0,G_-70,q,20*pw|0,330*pw,-.25,EAU,23);const v=q/.45;if(v<1){eclat(c,W0,G_-86,v,150,10,EAU,6,20);onde(c,W0-10,G_+4,40+230*eo3(v),8+16*eo3(v),9*(1-v),EAU,4,4)}}});
+    const passe=SUR.lameFond(c,L,gd?1:0,w,h,front,gr);if(!passe&&brise>0)vague(c,front+gr*.5,gr*(.55+.45*brise),brise>.98?1:brise,w);
+    if(w>h&&w<h+1&&passe!==1){const q=w-h;gerbe(c,W0,G_-70,q,20*pw|0,330*pw,-.25,EAU,23);const v=q/.45;if(v<1){eclat(c,W0,G_-86,v,150,10,EAU,6,20);onde(c,W0-10,G_+4,40+230*eo3(v),8+16*eo3(v),9*(1-v),EAU,4,4)}}});
   if(L.p1)plank(c,t,2.3,3.2,2.5,G_-.8*180,270*180/330,IMP,W0);
-  plank(c,u,5.5,6.8,5.75,G_-262,270,IMP,W0);
-  for(const w of L.p1?[t-4.2,u-7.8]:[u-7.8]){if(w>0&&w<.7){sparkM(IMP.x,IMP.y,w/.7,26,170,'#c9a07a',7);if(w<.4)eclat(c,IMP.x,IMP.y,w/.4,110,9,BRZ,7,10);[-1,1].forEach(dd=>plancheCale(IMP.x+30+dd*20+w*(dd>0?90:-30),IMP.y+dd*50*w+260*w*w,w*9*dd,95,1-w/.7))}}
+  plank(c,SUR.retard(L,u),5.5,6.8,5.75,G_-262,270,IMP,W0);
+  for(const w of L.p1?[t-4.2,SUR.retard(L,u)-7.8]:[SUR.retard(L,u)-7.8]){if(w>0&&w<.7){sparkM(IMP.x,IMP.y,w/.7,26,170,'#c9a07a',7);if(w<.4)eclat(c,IMP.x,IMP.y,w/.4,110,9,BRZ,7,10);[-1,1].forEach(dd=>plancheCale(IMP.x+30+dd*20+w*(dd>0?90:-30),IMP.y+dd*50*w+260*w*w,w*9*dd,95,1-w/.7))}}
   flash(c,'190,245,235',sm_(u,6.8,.12)*(1-sm_(u,6.92,.8))*.25);
   pluie(c,u,sm_(u,6.8,.3)*(1-sm_(u,9.2,.8)))}
 
@@ -142,10 +142,10 @@ function comboFx(){plat(ctx,()=>{vagueChocs();vent()});
     const e=gt-ti;
     if(e>0&&e<.9){const last=i===n-1,q=e/.36;eclat(c,Ip.x+8,Ip.y,q,last?150:105,last?15:11,BRZ,51+i,14);ecailles(c,Ip.x+10,Ip.y,e,last?14:8,last?300:220,60+i,20,40);
       if(i!==1||n===2)for(const dd of[-1,1])pous(c,mqX(330)+dd*16,GY+2,dd,e/.6,last?150:104,POUS)}}))}
-/* la vague : le pied (ou l'ancre) frappe, elle naît ; elle se brise sur le Veilleur */
+/* la vague : le pied (ou l'ancre) frappe, elle naît ; elle passe sur le dôme (49-sur-dome.js), ou se brise sur le Veilleur */
 function vagueChocs(){const c=ctx;for(const th of S.threats){if(th.k!=='wave')continue;const e=gt-th.tl;
     if(e>=0&&e<.7){const x=th.anchor?600:662;for(const dd of[-1,1])pous(c,x+dd*20,GY+4,dd,e/.55,th.big?150:112,POUS);const q=e/.4;if(q<1)onde(c,x,GY+5,24+150*eo3(q),5+15*eo3(q),9*(1-q),EAU,7,4);gerbe(c,x,GY,e,th.big?16:11,th.big?330:260,-.5,EAU,31)}
-    const b=gt-th.ti;if(b>=0&&b<.95){const ok=th.res==='ok';gerbe(c,HX+44,GY-46,b,ok?22:13,ok?380:260,ok?.7:-.7,EAU,17);const q=b/.36;if(q<1&&!ok)eclat(c,HX+46,GY-60,q,70,9,EAU,8,10)}}}
+    const b=th.res==='hit'?gt-th.okT:-1;if(b>=0&&b<.95){gerbe(c,HX+44,GY-46,b,13,260,-.7,EAU,17);const q=b/.36;if(q<1)eclat(c,HX+46,GY-60,q,70,9,EAU,8,10)}}}
 /* le harpon : l'air qu'il fend à l'aller, et l'eau qu'il secoue au retour */
 function vent(){const q=ANCIEN.q,h=q&&q.harp;if(!h||!S.kingHeart)return;const hp=S.threats.find(t=>t.k==='hpOut'&&gt>=t.ti-.38&&gt<=t.ret);if(!hp)return;const c=ctx,X=S.kingHeart.x+12,ox=X+h.o[0],oy=GY+h.o[1],co=cos(h.an),si=sin(h.an);
   const vol=max(0,hyp(h.o[0]-q.hF[0],h.o[1]-q.hF[1])-20),k=gt<hp.ti?sm(vol/60):1-c1((gt-hp.ti)/.12);
