@@ -13,14 +13,14 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
       else if(c&&!F.chute&&S.pl.s==='ready'){const d=c.th-gt,av=c.lecon?0:c.g==='lacher'?.75:.12;
         if(c.lecon?Math.abs(F.m[F.m.length-1].b)<.01&&gt>F.m[F.m.length-1].t0+F.m[F.m.length-1].d+.4:d<=av){if(!vus.has(c)){vus.add(c);n++;c.laisse=o.tombe&&c.g==='breche'||o.rate&&n%o.rate===0}if(!c.laisse){Z.appuie();tenu=c;J.coups++}}}}
     await window.__avance(1000/30)}
-  const S=Z.S();return{hf:Object.keys(Z.LB.feats.state().got).filter(k=>/^4-/.test(k)).join(' '),mode:S.mode,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),coups:J.coups,contres:J.contres,parfaits:S.perfects,bond:J.bond||0,etats:[...J.etats].join(' '),etat:S.f.etat}};
+  const S=Z.S();return{hf:Object.keys(Z.LB.feats.state().got).filter(k=>/^4-/.test(k)).join(' '),mode:S.mode,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),coups:J.coups,contres:J.contres,parfaits:S.perfects,bond:J.bond||0,etats:[...J.etats].join(' '),etat:S.f.etat,bl:S.f.br.filter(b=>b.u-S.f.cam<960).map(b=>b.bl).join()}};
 (async()=>{const b=await launch();
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch4/index.html'));await pg.evaluate(()=>window.__avance(500));
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
-    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-bond','4-freres'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&(d!=='hard'||r.etats.includes('rage2')));
+    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-bond','4-freres'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&/^2(,2)*$/.test(r.bl)&&(d!=='hard'||r.etats.includes('rage2')));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
     r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
