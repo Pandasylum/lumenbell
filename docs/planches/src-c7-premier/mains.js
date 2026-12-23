@@ -8,11 +8,12 @@ const ongle=(c,x,y,a,m,v)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=T(
 const dans=(c,x,y,a,k,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k,k*s);f();c.restore()};
 const poignet=(n,x,y,a,k,s)=>{const [X,Y]=W[n],x1=X*k,y1=Y*k*s,C=Math.cos(a),S=Math.sin(a);return[x+x1*C-y1*S,y+x1*S+y1*C]};
 const YD=[-7.8,-2.5,2.8,7.7],LD=[1,1.12,1.06,.9];
-/* le poing vu de dos, sur une hampe verticale ; l'avant-bras arrive par la droite. ou 0 à 1 : la main s'ouvre, avant de saisir */
-function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4,u=o.ou||0;dans(c,x,y,a,k,s,()=>{if(o.fx)c.scale(o.fx,1);
-  doigt(c,[[11,-7],[4+2*u,-12.6-2*u],[-hw*.2+1*u,-14.6-5*u]],2.9,m,v-.02);ongle(c,-hw*.2+u,-15-5*u,-.4,m,v);
+/* le poing vu de dos, sur une hampe verticale ; l'avant-bras arrive par la droite. ou : ouverture de la main, 0 à 1, ou une valeur par doigt [pouce, index, majeur, annulaire, auriculaire] */
+function hampe(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62,hw=o.hw||4,U=Array.isArray(o.ou)?o.ou:[0,0,0,0,0].fill(o.ou||0),u=U[0];dans(c,x,y,a,k,s,()=>{
+  doigt(c,[[11,-7],[4+2*u,-12.6-2*u],[-hw*.2-1.500*u,-14.6-4*u]],2.9,m,v-.02);ongle(c,-hw*.2-1.500*u,-15-4*u,-.4,m,v);
   piece(c,'M22 -6.4Q13 -10.8 5 -10.6Q2 0 5 10.6Q13 10.6 22 6.6Q24 0 22 -6.4Z',v,{r:m,w:2,n:4,t:.3,e:1});
-  for(let i=3;i>=0;i--){const y=YD[i],X=-hw-2.6-6*u*LD[i];doigt(c,[[6,y],[X*.5+1.5,y-.7-1.5*u*(1.5-i)],[X,y+.4-3.4*u*(1.5-i)]],2.75,m,v+.05-.04*i)}
+  /* fermé : le doigt s'enroule, on voit deux phalanges ; ouvert : il s'allonge, à peine plié, et s'écarte un peu */
+  for(let i=3;i>=0;i--){const y=YD[i],q=U[i+1],X=-hw-2.6-9*q*LD[i],e=(i-1.5)*q;doigt(c,[[6,y],[lp(X*.5+1.5,-4.500,q),y-.7-1.300*q+e*.5],[X,y+.4+.9*q+e*1.500]],2.75,m,v+.05-.04*i)}
   for(let i=0;i<4;i++)joint(c,6.6,YD[i]-.7,m,v)})}
 /* le poing levé, vu côté paume : les doigts se referment sur l'anneau, le pouce les ferme. Deux temps : la paume, puis (après la lanterne) les doigts */
 function leve(c,x,y,a,k,s,o){const m=o.m||'peau7',v=o.v||.62;dans(c,x,y,a,k,1,()=>{c.scale(-s,1);if(o.part!==2)piece(c,'M-7 22Q-11.500 10 -10.500 -6Q0 -10 10.500 -6Q11.500 10 7 22Q0 24 -7 22Z',v-.1,{r:m,w:2,n:4,t:.3,e:1});
