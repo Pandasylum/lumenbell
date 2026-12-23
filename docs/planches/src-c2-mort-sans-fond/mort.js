@@ -178,7 +178,7 @@ MSF.mort=(c,t,rt_)=>{if(!SIM){SF.M=null;NV.sansJupe=true;NV.lienP={};const x=doc
   /* la grande cloche : elle porte la bête, bascule sous son poids et roule à sa place */
   const T0={x:TX+CHUTE.tete.x,y:G-62,r:0,sx:CHUTE.tete.sx,sy:CHUTE.tete.sy},T1=abs({...CHUTE.tete}),bas=ei(seg01(t,MZ.cede-.15,.62)),reb=t>MZ.cede+.47?Math.exp(-(t-MZ.cede-.47)*5)*Math.sin((t-MZ.cede-.47)*17)*.10:0,poids=seg01(t,4.2,.7)*(1-bas);
   const cloche={x:lp(T0.x,T1.x,bas)-14*Math.sin(Math.PI*bas),y:lp(T0.y,T1.y,bas)+2*poids,r:lp(0,CHUTE.tete.r,bas)+reb+.025*Math.sin(t*6)*poids+.05*secZ(t)[0]/13+.07*pic(t,2.76,.05,.3)*Math.sin((t-2.7)*20),sx:T0.sx,sy:T0.sy*(1-.05*poids)};
-  const tete=()=>{mettre(c,PC.tete,cloche);F.fele(c,cloche,eio(seg01(t,MZ.fele,1.6)))};
+  const tete=()=>{mettre(c,PC.tete,cloche);MSF.anse(c,cloche);MSF.fele(c,cloche,eio(seg01(t,MZ.fele,1.6)))};
   const une=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);const et=eio(seg01(t,9.7,1));if(et>0){const q=pose[n];c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.globalAlpha=.72*et;c.fillStyle='#0a1824';c.fillRect(-40,-36,80,70);c.restore()}mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
   NV.sansJupe=true;TENUS.forEach(n=>{const tn=t<lacheA(n);if(tn)SF.lien(c,n,pose[n],med,1,0,t+20);une(n);if(tn)SF.lien(c,n,pose[n],med,1,1,t+20)});TENUS.forEach(n=>rentre(c,n,B,t));NV.sansJupe=false;
   tuiles(c,t);
@@ -217,6 +217,25 @@ MSF.cam=t=>t<MZ.fin?{z:Math.max(1.0001,z(t)),x:x(t),y:y(t)}:null}
 /* la nuit, derrière les personnages : elle se referme au coup et laisse voir la lumière qui monte ; jamais d'éclair */
 MSF.nuit=t=>.30*eio(seg01(t,.2,1.4))*(1-seg01(t,4.2,1.4))+.26*pic(t,2.7,.06,.5)+.34*eio(seg01(t,8.5,.8))*(1-seg01(t,11.2,2));
 MSF.fond=u=>{const k=MSF.nuit(u);if(k>.01)LB.fx.nuit(ctx,k,CINE_NUIT)};
+/* la fêlure de la cloche : une vraie fente dans le bronze. Elle part du bord cassé, s'affine en montant et se ramifie ;
+   elle reste sur le métal, aux tons du bronze (plus de trait noir épais bordé de blanc) */
+const FEL=[[[9,-27],[4,-35],[8,-43],[0,-52],[3,-60],[-5,-69],[-4,-78]],[[8,-43],[14,-48],[13,-55],[18,-61]],[[0,-52],[-7,-55],[-9,-62]]];
+MSF.fele=(c,q,k)=>{if(k<=0||!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.translate(0,30);
+  FEL.forEach((L,j)=>{const kk=j?seg01(k,j===1?.4:.55,.45):seg01(k,0,.85);if(kk<=0)return;const n=L.length,m=(n-1)*kk,A=[],C=[],w0=j?1.1:2.5;
+    for(let i=0;i<=Math.ceil(m);i++){const f=Math.min(i,m),a=Math.min(n-2,Math.floor(f)),u=f-a,x=lp(L[a][0],L[a+1][0],u),y=lp(L[a][1],L[a+1][1],u),w=w0*(1-f/Math.max(.01,m))*(i%2?1:.72)+(f<m?.18:0);A.push([x-w,y]);C.push([x+w,y])}
+    const tr=()=>{c.beginPath();A.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=C.length-1;i>=0;i--)c.lineTo(C[i][0],C[i][1]);c.closePath()};
+    c.save();c.translate(1.1,.3);tr();c.fillStyle='rgba(240,168,120,.75)';c.fill();c.restore();tr();c.fillStyle='#2b1118';c.fill();
+    if(!j){const g=c.createLinearGradient(0,-26,0,-50);g.addColorStop(0,'rgba(255,190,96,.9)');g.addColorStop(1,'rgba(214,96,40,0)');c.beginPath();A.forEach((p,i)=>{const mx=(p[0]+C[i][0])/2,h=(C[i][0]-p[0])*.2;i?c.lineTo(mx-h,p[1]):c.moveTo(mx-h,p[1])});for(let i=C.length-1;i>=0;i--){const mx=(A[i][0]+C[i][0])/2,h=(C[i][0]-A[i][0])*.2;c.lineTo(mx+h,C[i][1])}c.closePath();c.fillStyle=g;c.fill()}});
+  c.restore()};
+/* l'anse de la cloche s'arrêtait en l'air, ses deux bouts ouverts au-dessus du bronze : une couronne forgée la pose sur le dôme.
+   Au codage : à faire dans la pièce teteA elle-même, pour que le combat l'ait aussi */
+MSF.anse=(c,q)=>{if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);c.lineJoin='round';
+  const f=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))},B='M-25 -51.6L-23.4 -58Q-22 -62.6 -17 -63.4Q0 -66 17 -63.4Q22 -62.6 23.4 -58L25 -51.6Q12 -55.6 0 -56.2Q-12 -55.6 -25 -51.6Z',b=new Path2D(B);
+  c.strokeStyle='#22101c';c.lineWidth=2;c.stroke(b);c.fillStyle='#7a3a32';c.fill(b);c.save();c.clip(b);
+  f('M-27 -50L-24 -66L-7 -66L-8 -50Z','#b8623f');f('M-22 -50L-19.5 -66L-14 -66L-16 -50Z','#e39a68');f('M8 -50L7 -66L27 -66L27 -50Z','#4c2229');f('M-27 -50Q0 -60.4 27 -50L27 -48L-27 -48Z','rgba(26,10,20,.45)');c.restore();
+  c.lineCap='round';c.lineWidth=1.2;c.strokeStyle='#f0b184';c.stroke(new Path2D('M-22 -59.6Q-20.8 -62 -16.6 -62.6Q-6 -64.2 3 -64.1'));c.strokeStyle='#a4e6d0';c.stroke(new Path2D('M8 -63.7Q19.6 -62.8 21.8 -59.4L23.6 -53.4'));
+  for(const x of[-15,0,15]){c.fillStyle='#22101c';c.beginPath();c.arc(x,-59.4+x*x*.004,2.5,0,TAU);c.fill();c.fillStyle=x>9?'#8a4a3c':'#c9774d';c.beginPath();c.arc(x,-59.6+x*x*.004,1.8,0,TAU);c.fill();c.fillStyle=x>9?'#b9785c':'#ffcf9e';c.beginPath();c.arc(x-.6,-60.2+x*x*.004,.7,0,TAU);c.fill()}
+  c.restore()};
 MSF.sim=()=>({BRAS,SIM,corpsA,defDe,monde,MZ,PH_});
 MSF.reste=c=>{flaque(c,1);crocsSol(c,99)};
 MSF.len=MZ.fin;
