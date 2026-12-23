@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes|fond-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes|fond-gestes|voix-contres|ancien-contres|phare-contres|fond-contres [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib,re
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -169,9 +169,14 @@ if Q in('phare-gestes','phare-rages'):
   rep("if(dn<1){D.gl(ctx,px,py,70,","if(dn<1)G_PH.leurre(ctx,th,px,py,up,dn);if(dn<1){D.gl(ctx,px,py,70,")
   rep("else if(th.k==='beam'&&th.low){if(gt<","else if(th.k==='beam'&&th.low){G_PH.ras(ctx,th);if(gt<")
   rep("th.done?th.okT:null,nomPierre(th.ri));\n","th.done?th.okT:null,nomPierre(th.ri));G_PH.devant(ctx,th);\n")
-if Q in('fond-gestes','fond-rages'):
+if Q in('fond-gestes','fond-rages','fond-contres'):
   TITRE='Les gestes de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:26.5,phase:3,form:2,series:[{at:.6,suite:'ring,moon,anch',seed:77},{at:9,suite:'trap,burst',seed:77},{at:16.5,suite:'lbeam,reform,disp',seed:77}]},gestes:%s}"%("[[.9,1.4,'Anneaux : elle se tend'],[1.4,2.5,'Une poussée par anneau'],[1.79,1.91,'',1],[2.13,2.25,'',1],[2.47,2.59,'',1],[2.93,3.83,'Ancre : elle se vrille en arrière'],[4.15,4.8,'Tout son corps part avec'],[4.56,4.74,'',1],[5.1,6,'Elle se redresse'],[6,6.6,'Elle s’abat'],[6.22,6.34,'',1],[9.3,10.1,'Cloches : elle les amène'],[10.2,10.6,'Elle recule les cloches'],[10.6,11.3,'Elle pousse à chaque coup'],[10.54,10.66,'',1],[11.86,13,'Éclat : elle se ramasse et tremble'],[13.06,13.9,'Elle s’ouvre d’un coup'],[13.0,13.12,'',1],[16.8,17.5,'Faisceaux : elle prend son élan'],[17.55,18.8,'Elle suit le balayage'],[18.28,18.46,'',1],[19.95,21.2,'Second faisceau'],[20.68,20.86,'',1],[21.9,22.9,'Elle referme la tour sur elle'],[23.15,24.6,'Le faisceau la repousse'],[24.04,24.22,'',1],[24.75,25.4,'Elle rejette tout'],[25.09,25.21,'',1]]")
-  rep("function cineBoss(){",lis('combat.js')+lis('gestes-fond.js')+"function cineBoss(){")
+  GF=lis('gestes-fond.js')
+  if Q=='fond-contres':   # les gestes validables à part restent la base : le contre s'ajoute à la même posture
+    GF=GF.replace('const MG=(','const GF=(',1).replace('const G_SF=MG;','const G_SF=GF;').replace('on=()=>X.on&&','on=()=>MG.on&&').replace('P.rot=l(P.rot,.13);return P','P.rot=l(P.rot,.13);MG.corps(P,t);return P').replace('k=cu>=0&&cu<1.3?','k=!MG.ici()&&cu>=0&&cu<1.3?')
+    assert GF.count('MG.')==3,GF.count('MG.')
+    GF=lis('contres-kit.js')+GF+lis('contres-fond.js')
+  rep("function cineBoss(){",lis('combat.js')+GF+"function cineBoss(){")
   rep("}}s.med=m=>meds.forEach(f=>f(m));","}}meds.push(m=>G_SF.med(m));s.med=m=>meds.forEach(f=>f(m));")
   # rages : le Gouffre, la ronde de cloches, le Glas
   rep("IM_=()=>[MED.x,MED.y-27]","IM_=()=>G_SF.bou(MED.x,MED.y-27)")
@@ -245,6 +250,7 @@ if Q=='phare-contres':
   rep("D.tour(ctx,rt,e);ctx.restore();","if(!(MG.on&&MG.plie(D,e)))D.tour(ctx,rt,e);ctx.restore();")
   rep("D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,","if(!MG.on)D.riposte(ctx,{sp:c.sp,tt,hitAt:c.hitAt,lamp,")
   rep("const u=(tt-.5)/.6,q=u>0&&u<1?","const u=(tt-.5)/.6,q=!MG.on&&u>0&&u<1?")
+  rep("D.lisiere(ctx,X(-60),X(LX-110),","(MG.on?(c,a,b,u,z)=>MG.levre(-60,LX-110,u,z):D.lisiere)(ctx,X(-60),X(LX-110),")
   rep("else if(th.k==='chunk'){D.pierre(","else if(th.k==='chunk'){if(!MG.on||!MG.prend(th))D.pierre(")
   rep("const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;NV.flash=cu>=0&&cu<.16?1-cu/.16:0;","if(MG.on)MG.tour(c,s,pose,LQ);const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;NV.flash=!MG.on&&cu>=0&&cu<.16?1-cu/.16:0;")
   rep("NV.brasGauche(c,t,s,V);c.restore();etages(","if(!(MG.on&&MG.gauche(c,t,s,V)))NV.brasGauche(c,t,s,V);c.restore();etages(")
@@ -253,6 +259,20 @@ if Q=='phare-contres':
   rep("eclat(c,TX+x,G+y+2,17*k,'#fff6d2',x)","MG.on||eclat(c,TX+x,G+y+2,17*k,'#fff6d2',x)")
   rep("body(D.tour);if(D.ok())D.fx()","if(MG.on)MG.fond();body(D.tour);if(D.ok()){if(MG.on)MG.sorts();D.fx();if(MG.on)MG.contre(1)}")
   rep("if(E_c&&E_c.sp==='chunk'){","if(!MG.on&&E_c&&E_c.sp==='chunk'){")
+if Q=='fond-contres':
+  TITRE='Les contres de la Sans-Fond';PLA="{o:MG,phase:3,combat:{len:75,phase:3,form:2,series:[{at:.3,sp:'ring',seed:77},{at:6,sp:'anchor',seed:77},{at:13,suite:'trap',seed:77},{at:20,suite:'lbeam',seed:77},{at:28,suite:'reform,disp',seed:77},{at:35,sp:'shard',seed:77},{at:41,suite:'sring,trap',stage:1,seed:77},{at:50,sp:'rain',rage:1,seed:77},{at:63,sp:'bell',rage:2,seed:77}]},gestes:%s}"%("[]")
+  a=s.index("const P4DA=(()=>{");z=s.index("return{ok,tour,fx}})();",a);s=s[:a]+re.sub(r"\bMG\b","424",s[a:z]).replace("const MX0=686,424=424;","const MX0=686;")+s[z:]
+  rep("return{piece1:","return{aimR,rot,frappe,gripPt,dessinLune,piece1:")
+  rep("meds.push(m=>G_SF.med(m));s.med=m=>meds.forEach(f=>f(m));","meds.push(m=>G_SF.med(m));if(MG.on){meds.push(m=>MG.med(m));eds.push(p=>MG.pieces(p))}s.med=m=>meds.forEach(f=>f(m));")
+  rep("G_SF.ronde(c,false);eclatee(","G_SF.ronde(c,false);if(MG.on)MG.fond(c);eclatee(")
+  rep("NV.flash2=cu>=0&&cu<.16?1-cu/.16:0;const pose=POSE1","NV.flash2=!MG.on&&cu>=0&&cu<.16?1-cu/.16:0;const pose=POSE1")
+  rep("  NV.coup2(med,pose,ko,","  if(!MG.on)NV.coup2(med,pose,ko,")
+  rep("D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});","if(!MG.on)D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});")
+  rep("eds.push(p=>{if(tau>.3&&tau<5.45)delete p.ancre});fxs.push(c=>D.luneFx(c,tau));","if(!(MG.on&&MG.tient('anchor'))){eds.push(p=>{if(tau>.3&&tau<5.45)delete p.ancre});fxs.push(c=>D.luneFx(c,tau))}")
+  rep("if(gt<fin)eds.push(p=>{delete p[n]});\n        fxs.push(","if(!(MG.on&&MG.tient('ring',th))){if(gt<fin)eds.push(p=>{delete p[n]});\n        fxs.push(")
+  rep("orb:g=>D.orbAbs(n,phase(g))}));","orb:g=>D.orbAbs(n,phase(g))}))}")
+  rep("if(WH&&gt>=WH.t0&&gt<WH.tb+.5){","if(WH&&gt>=WH.t0&&gt<WH.tb+.5&&!(MG.on&&MG.tient('wheel'))){")
+  rep("body(D.tour);if(D.ok())D.fx()","body(D.tour);if(D.ok()){D.fx();if(MG.on)MG.contre(1)}")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
 if Q.endswith(('gestes','rages','contres')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
 rep("LB.loop.add(loop);",page)
