@@ -142,5 +142,7 @@ function damageBoss(n){
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:16};
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>{S.hitstop=Math.max(S.hitstop||0,d)},choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>{const c=bossCore();return[c.x,c.y]},fixe:()=>LB.motion.reduced()});
+/* matter that flies off under a counter (LB.impact): rusted iron, mirror, wet shell */
+const MAT2=[null,['#8a5a3c','#4a2c22','#ffb070'],['#cfe6ee','#6f8fa6','#ffffff'],['#3f7d84','#1d3f48','#bff6ff']];LB.impact.T.mat=()=>MAT2[S.phase];
 function bossCore(){return S.phase===1?{x:700,y:GY-160}:S.phase===2?{x:730,y:150}:S.form===2?{x:LX,y:ECY}:{x:LX,y:LY}}
 
