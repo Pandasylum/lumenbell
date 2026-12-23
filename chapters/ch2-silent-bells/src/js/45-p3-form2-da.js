@@ -263,62 +263,8 @@ const SOL=(()=>{const o={};for(const k in CHUTE)o[k]={...CHUTE[k]};
  const v={t0:[-30,-16,1.5],t1:[62,-12,-1.45],t2:[-172,-10,1.52],piedL:[-58,-10,.4],piedR:[104,-10,-.3],rL0:[-150,-8,.2],rL1:[24,-6,-.2],rL2:[172,-6,.15],rR0:[-252,-8,-.1],harpon:[-196,-8,1.4],poing:[140,-14,-1.35]};
  for(const k in v){const [x,y,r]=v[k],q=P_[k][3];o[k]={x,y,r,sx:q.sx,sy:q.sy}}
  o.cage={x:8,y:-36,r:.08,sx:P_.cage[3].sx,sy:P_.cage[3].sy};delete o.cape;return o})();
-/* passage forme I -> forme II, une seule scène (Z = CINE_PH.p2) : le Phare s'effondre, les pièces restent au sol ; la caisse, la Sans-Fond dedans ;
-   elle s'en extirpe (mouvement de l'ancienne transition A12 : hissées par à-coups, deux bras agrippés, filaments qui cassent, ouverture avec dépassement) ;
-   elle ramasse les pièces une à une, là où elles sont, et se bâtit. Rend la secousse. */
-function naissance(c,t,rt_,Z,tombees){
-  const P0=POSE0(),P1=POSE1(0),noms=LISTE.map(l=>l[0]).filter(n=>n!=='cape'),F=Z.fall,K_=Z.pick;let sh=0;
-  const ordreChute=noms.slice().sort((a,b)=>P0[a].y-P0[b].y),ordrePrise=noms.slice().sort((a,b)=>Math.abs(SOL[a].x-SOL.cage.x)-Math.abs(SOL[b].x-SOL.cage.x));
-  const pose={},prises=[];
-  noms.forEach((n,i)=>{const g=abs(SOL[n]),q0=tombees&&tombees.includes(n)?g:P0[n],   // the pieces the counters already knocked off lie on the reef from the start
-    st=F[0]+ordreChute.indexOf(n)*F[1],e=seg01(t,st,F[2]);let q;
-    if(e<=0)q={...q0};else{const b=e>=1?Math.max(0,Math.sin(Math.min(1,(t-st-F[2])/.25)*Math.PI))*(1-cl((t-st-F[2])/.25))*6:0;q={x:lp(q0.x,g.x,e),y:lp(q0.y,g.y,ei(e))-b,r:lp(q0.r||0,g.r,e),sx:lp(q0.sx,g.sx,e),sy:lp(q0.sy,g.sy,e)}}
-    const land=t-st-F[2];if(land>=0&&land<.3)sh=Math.max(sh,(n==='tete'?9:5)*(1-land/.3));
-    {const j=ordrePrise.indexOf(n),tp=K_[0]+j*K_[1],e2=seg01(t,tp+K_[2],K_[3]);   // la prise : le bras part à tp, la pièce vole après `pick[2]`
-      if(t>=tp)prises.push({n,tp,e2});
-      if(e2>0){const T1=P1[n]||P0[n],k=eio(e2);q={x:lp(g.x,T1.x,k),y:lp(g.y,T1.y,k)-Math.sin(Math.PI*k)*70,r:lp(g.r,T1.r||0,k),sx:lp(g.sx,T1.sx,k),sy:lp(g.sy,T1.sy,k),z:k>.5?(T1.z??-1):-1}}
-      else q.z=SOUCHE.has(n)?-3:-1}
-    pose[n]=q});
-  /* la Sans-Fond : dans la caisse, elle pousse, s'extirpe par à-coups, s'ouvre, monte à sa place, puis respire comme au combat */
-  const cq=pose.cage,H_=Z.haul,dans=t<H_[0];
-  const hisse=()=>{const Y=[0,-30,-62,-96,-130];let y=Y[0];for(let i=1;i<H_.length;i++){const k=seg01(t,H_[i],.17);y=lp(y,Y[i],eo(k))}return y};
-  const push=seg01(t,Z.push[0],Z.push[1]),u=seg01(t,Z.open,.5),ouv=u<=0?0:1+2.6*Math.pow(u-1,3)+1.6*Math.pow(u-1,2),pli=1-ouv,mo=eio(seg01(t,Z.rise[0],Z.rise[1]));
-  const rest={x:MED.x+Math.sin(rt_*TAU/4.8)*5,y:MED.y+Math.sin(rt_*TAU/2.4)*6,r:MED.r*(1+.03*Math.sin(rt_*TAU/2.4)),o:.72+.2*Math.sin(rt_*TAU/4.8+1)};
-  const base={x:cq.x+(t<Z.snap?Math.sin(t*23)*3.5*push:0),y:cq.y-6+(t>=H_[0]?hisse():0),r:lp(16,40,seg01(t,H_[0],H_[H_.length-1]-H_[0]+.2))};
-  const med={x:lp(base.x,rest.x,mo),y:lp(base.y,rest.y,mo),r:lp(base.r,rest.r,eo(seg01(t,Z.open,Z.rise[1]+.6))),o:lp(1,rest.o,mo)};
-  H_.slice(1).forEach(h=>{if(t>=h&&t<h+.25)sh=Math.max(sh,9*(1-(t-h)/.25))});if(t>=Z.open&&t<Z.open+.5)sh=Math.max(sh,13*(1-(t-Z.open)/.5));if(t>=Z.push[0]&&t<Z.snap)sh=Math.max(sh,2*push);
-  const corps=()=>sansFond(c,med.x,med.y,med.r,t,1,med.o,{pli:t<Z.open?1:pli,clos:1-eo(seg01(t,Z.open+.4,.3)),lum:eo(seg01(t,Z.open+.55,.3))});
-  /* le décor de la scène : ombre, le tissu bleu au sol en arrière-plan */
-  c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();lambeau(c,rt_);
-  const avecCaisse=t<Z.rise[0]+.2;const pz={...pose};if(avecCaisse)delete pz.cage;
-  const tent=.75*seg01(t,Z.back-.9,.8);
-  eclatee(c,pz,{x:med.x,y:med.y,r:med.r,a:avecCaisse?0:1,dessin:avecCaisse?null:corps},rt_,tent);
-  if(avecCaisse){mettre(c,PC.cageFond,cq);
-    if(dans){c.save();c.translate(cq.x,cq.y);c.rotate(cq.r);c.beginPath();c.rect(-40*cq.sx,-40*cq.sy,80*cq.sx,76*cq.sy);c.clip();c.translate(-cq.x,-cq.y);glow(c,med.x,med.y,52+30*push,'111,240,255',.6+.35*push);sansFond(c,med.x,med.y,med.r*(1+.12*push*Math.max(0,Math.sin(t*14))),t,1,.6,{pli:1});c.restore()}
-    else corps();
-    mettre(c,PC.cageFace,cq)}
-  /* les deux bras agrippés au sol pendant qu'elle se hisse, puis lâchés */
-  if(t>=H_[0]-.3&&t<Z.snap+.4){const l=seg01(t,Z.snap,.35),g=eo(seg01(t,H_[0]-.3,.3)),ra=[med.x,med.y+med.r*.6],PG=[cq.x-104,G-4],PD=[cq.x+108,G-4];c.save();c.globalAlpha*=1-l;
-    tentacule(c,[ra[0]-12,ra[1]],[cq.x-60,ra[1]-40],[lp(ra[0],PG[0],g),PG[1]-60],[lp(ra[0],PG[0],g),lp(ra[1],PG[1],g)],17,1,true);
-    tentacule(c,[ra[0]+12,ra[1]],[cq.x+62,ra[1]-40],[lp(ra[0],PD[0],g),PD[1]-60],[lp(ra[0],PD[0],g),lp(ra[1],PD[1],g)],17,1,true);c.restore()}
-  /* les filaments visqueux qui la retiennent à la caisse, et qui cassent */
-  if(t>H_[0]+.2&&t<Z.snap+.5){const casse=seg01(t,Z.snap,.45),bas=med.y+med.r*.75,top=cq.y-38;[-26,-11,3,17,29].forEach((dx,i)=>{c.strokeStyle=`rgba(160,248,255,${.85*(1-casse)})`;c.lineWidth=1.2+(i%2)*1.3;c.beginPath();
-    if(casse<=0){c.moveTo(cq.x+dx*1.2,top);c.quadraticCurveTo(cq.x+dx*.2+Math.sin(t*9+i)*5,(top+bas)/2,med.x+dx*.5,bas)}
-    else{c.moveTo(cq.x+dx*1.2,top);c.quadraticCurveTo(cq.x+dx*2,top-30,cq.x+dx*(1.2+casse*2),top-(60-70*casse)*(1-casse));c.moveTo(med.x+dx*.5,bas);c.quadraticCurveTo(med.x+dx,bas+20,med.x+dx*(1+casse),bas+34*(1-casse))}
-    c.stroke()})}
-  /* elle ramasse les pièces une à une : un bras va chercher la pièce là où elle est et la porte à sa place */
-  for(const p of prises){const q=pose[p.n],reach=eo(seg01(t,p.tp,K_[2])),lache=seg01(t,p.tp+K_[2]+K_[3],.3);if(lache>=1||reach<=0)continue;
-    const a=[med.x,med.y+med.r*.25],b=[lp(a[0],q.x,reach),lp(a[1],q.y-4,reach)];c.save();c.globalAlpha*=1-lache;
-    tentacule(c,a,[a[0]+(q.x<a[0]?-60:60),a[1]+40],[b[0]+(q.x<a[0]?40:-40),b[1]-60],b,8,.95,false);c.restore();
-    if(reach>=1&&p.e2<=0)glow(c,q.x,q.y,30,'170,245,255',.5);
-    const arr=t-(p.tp+K_[2]+K_[3]);if(arr>0&&arr<.4)sh=Math.max(sh,3*(1-arr/.4))}
-  /* poussière et éclats à chaque pièce qui touche le récif ; éclats quand elle s'ouvre */
-  noms.forEach((n,i)=>{const st=F[0]+ordreChute.indexOf(n)*F[1]+F[2],k=(t-st)/.6;if(k>0&&k<1){CFX.poussiere(c,abs(SOL[n]).x,G+3,k,44,40+i);CFX.eclats(c,abs(SOL[n]).x,G-6,k,8,52,'#9ff2ff',70+i)}});
-  CFX.eclats(c,base.x,base.y,(t-Z.open)/.9,34,300,'#bdf6ff',70);
-  const al=(t-Z.open-.55)/.5;if(al>0&&al<1)CFX.etoile(c,med.x,med.y-med.r*.34,120*(1-al)+12,`rgba(225,254,255,${1-al})`,8,.4);
-  if(t>=Z.open)CFX.eclair(c,.3*(1-cl((t-Z.open)/.4)),'150,244,255');
-  CFX.air(c,t);
-  return sh}
+/* passage forme I -> forme II : 86-cine-fond-naissance.js, avec les outils de cette liaison */
+const NAI=FNA({G,TX,TAU,lp,ei,gl,mix,abs,P_,PC,LISTE,SOUCHE,SOL,POSE0,POSE1,MED,mettre,ring,lambeau});
 /* A12 mort (mortCombat), portée telle quelle ; le Veilleur est celui du jeu : rend {sh, dx} (dx = son déplacement vers la cloche) */
 function mort(c,t,rt_,ride){
   const OFF=2.2,tj=t-OFF,F=CFX;
@@ -378,7 +324,7 @@ function planFinal(c,t,rt_){const k=eio(seg01(t,.6,5.6));
   c.drawImage(PF.S0,0,0,W,H);c.save();c.globalAlpha=lp(.38,.8,k);c.drawImage(PF.D0,0,0,W,H);c.restore();c.drawImage(PF.RIM,0,0,W,H);
   CFX.air(c,t)}
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
-return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q)},naissance,mort,planFinal,CHUTE,CLOCHE,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,orbAbs,anneau,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,tempeteFile,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt};
+return{piece1:(c,n,q)=>{if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q)},NAI,mort,planFinal,CHUTE,CLOCHE,bronze,planche,gueule,gouffre,crache,rondePos,ronde,roue,ln,dot,glow,TX,G,MED,IMP,HXM,pts,ST,warp,scene,orbAbs,anneau,luneFx,piege,piegeFx,lampe,spotsPose,balaiS,signature,eclatMed,eclatPose,eclatFx,recompPose,recompFragment,tempetePose,tempeteFx,tempeteFile,plongeon,plongeonFx,plongeonImpact,glasMed,glasPose,glasFx,riposte,faisceau,gl,sparks,ring,bouche,key,geste,gestes,S01,eio,eo,ei,lp,cl,bolt};
 
 };
 /* mémoire (LB.mem) : les pièces de la Sans-Fond ne servent qu'à la phase III (et au menu ouvert pendant elle) ; libérées ailleurs, reconstruites au prochain DA4(). */

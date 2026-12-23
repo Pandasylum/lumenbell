@@ -67,6 +67,7 @@ js/86-cine-voix-entree.js
 js/86-cine-ancien-mort.js
 js/86-cine-ancien.js
 js/86-cine-phare-entree.js
+js/86-cine-fond-naissance.js
 js/87-p3-form2-render.js
 js/88-cine-outro.js
 js/96-loop.js
