@@ -15,16 +15,16 @@ function etat(b,T){const F=S.f,o={yaw:RET.yaw(b),marche:b.vit,w:0,br:b.tc==null?
   o.pose=GE1.frere(b,T,o,pz);FIN1.frere(b,T,o);GE1.raccord(b,T,o);if(b.bl&&!(F.mort&&F.mort.b===b))o.dx=(o.dx||0)+FB.recul(b);const X=P1D.PX(b.u-F.cam,y);
   return{o,x:X,wx:X+F.cam,uu:b.u,y:b.y,sc:b.sc||1,k:b.s*(.94+.06*P1D.S(y)/P1D.S(VY))}}
 /* le Veilleur : il marche toujours ; saut, pas de côté, élan ramassé et chute se posent par-dessus la marche */
-function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0},p=S.pl,R=F.r1,e=F.ent;
+function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0,dome:0},p=S.pl,R=F.r1,e=F.ent;
   for(const a of F.act){const d=T-a.t0,r=a.rel==null?-1:T-a.rel;
     if(a.k==='saut'){const u=cl((d-.06)/(a.lg||.52));h.air=Math.max(h.air,4*u*(1-u));h.sq-=.09*bell((d-.03)/.07)+.11*bell((d-.12-(a.lg||.52))/.13)}
     else if(a.k==='cote')h.side=Math.max(h.side,es(d/.2)*(1-es((d-.48)/.38)));
-    else if(a.k==='tenir')h.side=Math.max(h.side,es(d/.2)*(1-es((Math.min(r,d-.3))/.36)));
+    else if(a.k==='tenir'){if(r<.1)h.pose='hold';h.dome=Math.max(h.dome,LB.domeAlpha(d)*(r<0?1:1-cl(r/.22)))}
     else if(a.k==='charge')h.sq-=.2*es(d/.25)*(1-es(r/.07));
     else{const u=cl((d-.04)/(a.lg||.72));h.air=Math.max(h.air,4*u*(1-u)*P1T.saut.grand);h.sq-=.13*bell((d-.12-(a.lg||.72))/.14)}}
   h.y=VY-P1T.saut.h*h.air+P1T.saut.cote*h.side;h.gy=VY+P1T.saut.cote*h.side;
-  if(mAt(F.m,T)<.12&&!e)h.pose='idle';
-  if(R&&S.mode==='play'){if(T<R.h1+.1&&T>R.h0-.35&&S.held)h.pose='hold';else if(F.etat==='rage1'&&p.s==='act'&&T-F.garde<.4){h.pose='block';h.blk=T-F.garde}else if(R.lunge&&T>=R.lunge&&T<R.lunge+2.2){h.pose='lunge';h.k=T-R.lunge}}
+  if(mAt(F.m,T)<.12&&!e&&h.pose!=='hold')h.pose='idle';
+  if(R&&S.mode==='play'&&h.pose!=='hold'){if(F.etat==='rage1'&&p.s==='act'&&T-F.garde<.4){h.pose='block';h.blk=T-F.garde}else if(R.lunge&&T>=R.lunge&&T<R.lunge+2.2){h.pose='lunge';h.k=T-R.lunge}}
   if(T-F.touche<.5)h.pose='hurt';
   if(F.chute&&!F.chute.fait){const d=T-F.chute.t0;h.pose='fall';h.k=d*.55;h.fall=d;h.y=VY+560*d*d;h.air=cl(d*3)}
   else if(S.hp<=0){h.pose='fall';h.k=T-S.t0}
@@ -38,7 +38,7 @@ function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);
   c.save();if(h.fall!=null){c.beginPath();c.rect(-P1D.E,0,W+2*P1D.E,VY+8);c.rect(x-70,VY,190,H);c.clip()}
   if(h.o)Object.assign(o,h.o);const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);c.restore();
-  if(h.pose==='hold')LB.drawDome(c,VX,VY,{a:LB.domeAlpha(T-S.pressT),t:T});if(h.pose==='block')LB.drawBlock(c,VX,VY,h.blk,.4);
+  domeC4(c,VX,VY,h.dome,T);if(h.pose==='block')LB.drawBlock(c,VX,VY,h.blk,.4);
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,h.gy,S.pl);
   return r&&r.lx!=null?[r.lx,r.ly]:[x+45,h.y-140]}
 /* saut chargé (mur, grosse boule) : pas de vortex, rien n'est renvoyé ; la neige se soulève à ses pieds, reste suspendue, puis part sous le bond (LB.fx.neigeSaut) */

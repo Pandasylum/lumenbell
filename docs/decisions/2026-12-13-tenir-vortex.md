@@ -1,5 +1,7 @@
 # Le tenir et son vortex (Chapitre III, phase III) · 13 déc. 2026
 
+> Remplacé en partie le 23 déc. 2026 (`2026-12-23-c3-tenirs.md`) : relâché trop tôt, le dôme se brise.
+
 Planche validée par Kevin le 13 déc. (« parfait ») : fichier projet `planches/c3-tenir-vortex.html`, sources `planches/src-c3-tenir/`. Réussite choisie : **Dissiper** (pas de renvoi au boss).
 
 > 23 déc. 2026 : pour le dernier geste d’un sort, « Dissiper » est remplacé par la boule renvoyée dans la tête du boss (`2026-12-23-c3-sorts-gestes.md`).

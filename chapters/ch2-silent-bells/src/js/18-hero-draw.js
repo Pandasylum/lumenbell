@@ -7,10 +7,10 @@ function drawHero(){
   const ph=S.phase,p=S.pl,play=S.mode==='play';
   let ox=0,tint=0,pose='idle',o={k:1};
   const hk=gt-S.hurtT;if(hk<.4){const k=1-hk/.4;ox=-16*k;tint=k;pose='hurt';o={k}}
-  if(ph===1&&p.s==='act'&&play){pose='block';o={k:clamp(p.t/LB.WATCHER_T.raise,0,1)}}
+  if(ph===1&&!S.tenir&&p.s==='act'&&play){pose='block';o={k:clamp(p.t/LB.WATCHER_T.raise,0,1)}}
   if(ph===2){const g=gt-S.dodgeT;if(g<.38){pose='dodgeSide';o={k:Math.sin(Math.PI*g/.38)}}}
-  const tap3=ph===3&&play&&p.s==='act'&&!S.held;   // phase III, tap: the same block as in phase II (pose + shield, HERO_T act); the hold (button down) keeps its pose and its dome
-  if(ph===3&&S.holding){if(tap3){pose='block';o={k:clamp(p.t/LB.WATCHER_T.raise,0,1)}}else{pose='hold';o={}}}
+  const tap3=(ph===3||S.tenir)&&play&&p.s==='act'&&!S.held;   // hold gesture, tap: the same block as in phase II (pose + shield, HERO_T act); the hold (button down) keeps its pose and its dome
+  if(S.holding){if(tap3){pose='block';o={k:clamp(p.t/LB.WATCHER_T.raise,0,1)}}else{pose='hold';o={}}}
   if(ph===3&&gt<S.broken){pose='hurt';o={k:1}}
   if(S.cnt){pose='cast';o={rot:.06}}   // the counters of the Elder (spells of the Elder: 38-spells.js, counterKing) and of the other bosses: the sceptre raised
   if(S.heroVit){pose='walk';o={vit:S.heroVit}}
@@ -23,16 +23,17 @@ function drawHero(){
   {const h=Math.max(0,-(S.heroDY||0)),q=1-Math.min(1,h/300);ell(x,y+2+h,12+18*q,3+3*q,`rgba(0,0,0,${.45*q*q})`)}   // the shadow stays on the floor while he falls
   heroShape(x,y,pose,o,tint);
   // the shield of the block (phase II, and the tap of phase III), as in Ember Bridge: it lasts as long as the action
-  if(ph===1&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
-  // phase III, hold: the blue dome, only while the gesture is held (domeAlpha: fade-in; a tap shows the block above, not the dome), thin outline, light fill, the Watcher stays visible
+  if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
+  // hold: the blue dome, only while the gesture is held (domeAlpha: fade-in; a tap shows the block above, not the dome), thin outline, light fill, the Watcher stays visible
   const da=domeAlpha();
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
-  // the written instruction (LB.consigne): while the first beam waits; in Hard nothing waits, it shows before each held blow until the first success
-  if(ph===3&&play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
-  // the shadow of the dome, dashed (LB.drawDomeHint): shown in play while the first beam waits for the hold (BEACON_LEARN), until the Watcher holds
-  if(ph===3&&play&&S.learn&&S.learn.th&&!S.holding)LB.drawDomeHint(ctx,HX,y,gt);
-  // the dome bursts when the hold is too long (fatigue): shared shards (LB.domeCrush)
-  if(ph===3&&play&&S.domeBurst!=null&&gt-S.domeBurst<LB.DOME_CRUSH)LB.domeCrush(ctx,x,y,LB.DOME_FX.r,(gt-S.domeBurst)/LB.DOME_CRUSH);
+  if(!S.cine)SUR.avant();   // the light that flows over the dome
+  // the written instruction (LB.consigne): while the first wave waits; in Hard nothing waits, it shows before each held blow until the first success
+  if(play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
+  // the shadow of the dome, dashed (LB.drawDomeHint): shown in play while the first wave waits for the hold (TENIR.lecon), until the Watcher holds
+  if(play&&S.learn&&S.learn.th&&!S.holding)LB.drawDomeHint(ctx,HX,y,gt);
+  // the dome bursts (released too early, too late, fatigue): shared shards (LB.domeCrush), from where the spell weighed on it, in its own colour
+  if(play&&S.domeBurst!=null&&gt-S.domeBurst<LB.DOME_CRUSH)LB.domeCrush(ctx,x,y,LB.DOME_FX.r,(gt-S.domeBurst)/LB.DOME_CRUSH,S.brise&&S.brise.t>=S.domeBurst-.1?{ca:-S.brise.h,bleu:S.brise.bleu}:null);
   // recovery bar under the Watcher: a help cue, only with the Help box ticked (the lantern turns red for a refused press)
   if(play&&!S.cine&&LB.help.on())LB.drawRecoveryBar(ctx,x,y,S.pl);
 }

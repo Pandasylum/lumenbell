@@ -37,6 +37,7 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | C4 | `chapters/ch4-frostbound/CLAUDE.md` | `08-matieres.js` (`K4`), `09-givre.js` (`G4`) | `ch4-p1.js`, `texts.js ch4` |
 | Nouveau chapitre, ajout | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `tools/nouveau_chapitre.py` (modèle), `shared/` | `squelette.js` + smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, la planche du lot | `shared/js/22-da-kit.js`, `23-fx-kit.js` | `da-static.js` |
+| Sort, geste, temps d'un sort | `docs/GRAMMAIRE-SORTS.md` | `LB.hero`, `LB.vortex`, `LB.contre` | le test de la phase |
 | Texte à l'écran | grep `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()`, `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
 | Son | `SONS.md` du chapitre | `shared/sounds/`, `tools/son/cc0/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md` | `shared/js/` | chapitres + keys, audio |

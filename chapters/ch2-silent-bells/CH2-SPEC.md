@@ -103,6 +103,7 @@ Seul l'aspect change ; les valeurs (timings, fenêtres) restent celles du code j
 - **Vague d'eau** (remplace piétinement et pierres) : il tape du pied, la vague naît sous son pied et grandit en avançant vers le Veilleur. Au mur du fond, la cale tremble et une poutre tombe du plafond (deux chutes = deux blocages, comme les anciennes pierres).
 - **Rage = Nuage de rouille** : il secoue sa cloche, un nuage de poussière rouge descend et masque le décor (jamais le signal de blocage ; l'Ancien reste repérable à la lueur de sa cloche), avance, blocage au contact.
 - **Rage = Double vague** : deux vagues décalées, la seconde plus grande, la poutre tombe après la seconde.
+- **Tenir** (23 déc. 2026) : les vagues de l'Ancien et la vague de larmes de la Voix se tiennent, elles passent par-dessus le dôme (`docs/decisions/2026-12-23-c2-tenirs.md`).
 
 ### Phase III · Les récifs (le Phare Noyé)
 - Gardés : faisceau, foudre.

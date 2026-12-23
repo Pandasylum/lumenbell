@@ -29,6 +29,12 @@ for(const d of ['easy','normal','hard']){
   await pg.keyboard.press('Space');await pg.waitForTimeout(400);
  }
 }
+// souffle (phases I et III) : bouclier leve = protege, jusqu'a la fin de l'action ; sans appui, touche (docs/decisions/2026-12-23-c1-souffle.md)
+for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const appui of [true,false]){
+ const touche=await pg.evaluate(([d,ph,appui])=>{const W=window.__t,N=1/60;W.applyDiff(d);W.goPhase(ph);W.start();const S=()=>ph===1?W.getG():W.getR(),pv=o=>o.php;
+  const o=S();o.mode='play';let K;if(ph===1){o.boss.s='fl_in';o.boss.t=0;K=W.T.fli+W.T.flo}else{W.rLaunch('breath');K=o.atk.hits[0].at-o.atk.t}
+  const avant=pv(o),a=K-(W.LB.hero.dur('block').act-.04);let fait=!appui;for(let t=0;t<K+.1;t+=N){if(!fait&&t>=a){fait=true;W.press();W.LB.hero.release(o.pl)}W.adv(N)}return avant-pv(S())},[d,ph,appui]);
+ if(touche!==(appui?0:1))errs.push('souffle '+d+' phase '+ph+(appui?' : bouclier leve, mais touche':' : sans appui, '+touche+' PV perdu au lieu de 1'))}
 };
 
 const ch2=async b=>{

@@ -119,7 +119,7 @@ function orbHit(){
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   /* chaîne double : un second cliquetis, plus vif */
 function resolveFlame(){
   const b=G.boss,p=G.pl;
-  const warded=stopsPf(p,{win:T.flwin+.03,grace:0}); /* fenêtre courte du souffle : réglage de l'attaque, sans grâce */
+  const warded=stopsPf(p); /* souffle : bouclier levé = protégé, comme pour tous les autres coups */
   sSpell('breath');
   if(warded){
     blockSuccess(BAR[0],BAR[1]);
@@ -190,7 +190,7 @@ function resolveJet(){
 }
 function resolveFuryBreath(){
   const p=G.pl,F=G.fy;
-  const warded=stopsPf(p,{win:T.flwin+.03,grace:0});sSpell('breath');
+  const warded=stopsPf(p);sSpell('breath');
   F.ok[F.i]=warded;
   if(warded){blockSuccess(BAR[0],BAR[1]);}
   else{F.miss++;burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);hurtPlayer()}

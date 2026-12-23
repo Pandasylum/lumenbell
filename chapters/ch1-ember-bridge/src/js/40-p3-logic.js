@@ -141,7 +141,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
+  const ok=stopsPf(p);
   h.ok=ok;sSpell(h.k);
   const gx=GUARD[0];
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;

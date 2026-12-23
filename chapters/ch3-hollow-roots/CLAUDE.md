@@ -9,6 +9,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapit
 ## Fichiers (`src/js/`)
 - Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
 - DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `14-villageois` (villageois et Sonneur du décor et des cinés, `PERSO`), `60-da-scenes` (repères communs). Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois du combat : `26-villageois` (`VI`, trois phases). Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
+- Tenirs et vortex : règles dans `20-p1-logic` (`cedeC3`, `romptC3`, `tardC3`), table `TENIR` (06) ; dessin `CER` (`48-p3-fx`) et `TB`, la boule du chef (`38-p2-render`). Un tenir raté brise toujours le dôme (`docs/GRAMMAIRE-SORTS.md`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 

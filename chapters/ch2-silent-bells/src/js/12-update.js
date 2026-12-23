@@ -8,18 +8,19 @@ function update(dt){
   if(S.mode==='play'&&!S.paused){
     S.runT+=dt;
     plStep(dt);
-    learnBeam(dt);
+    learnHold(dt);
     if(!S.pat&&!S.cnt&&gt>=S.nextAt)spawn();
     for(const th of S.threats){
       if(th.done)continue;
       if(th.hold){
-        if(gt>=th.ta&&gt<=th.tb){if(S.pl.s!=='act'){if(!th.safe){th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
+        const rate=domeRate(th);if(rate===1)continue;   // the dome has just broken: the spell falls, then hits
+        if(gt>=th.ta&&(gt<=th.tb||rate)){if(rate||S.pl.s!=='act'||!S.held){if(!th.safe){th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
         else if(gt>th.tb){th.done=true;th.res='ok';th.okT=gt;S.holdEnd=th.tb;if(S.pl.s==='act')LB.hero.stopped(S.pl,true)}
         continue;
       }
       if(gt>=th.ti){
         th.done=true;th.okT=gt;const p=S.pl;
-        if(th.real===false){if(p.s==='act'&&aimedAt(th))fooled(th);else{th.res='pass';LB.tuto.note('still');LB.feats.gesture('still');burst(HX+20,GY-70,10,'#a49bbd',3,.5);play('fool')}}
+        if(th.real===false){if(p.s==='act'&&aimedAt(th))fooled(th);else{th.res='pass';if(!S.tenir){LB.tuto.note('still');LB.feats.gesture('still')}burst(HX+20,GY-70,10,'#a49bbd',3,.5);play('fool')}}
         else if(stops(th)){success(th,LB.hero.perfect(p,gt));LB.hero.stopped(p)}
         else{th.res='hit';th.pat.ok=false;hurt(th);if(S.mode!=='play')break}
       }
@@ -35,22 +36,22 @@ function update(dt){
   {const P=S.parts;let n=0;for(let i=0;i<P.length;i++){const p=P[i];if(gt-p.t0<p.life)P[n++]=p}P.length=n}   // in place: no array per frame
   S.shake*=Math.pow(.02,dt);
 }
-/* the first beam of the fight waits for the hold (BEACON_LEARN, Easy and Normal, first form of phase III): while it waits the time of every threat still to come stands
-   still (the beam stays in front of the Watcher, the shadow of the dome is drawn by drawHero); released by the held dome only. A released beam is `safe`: it crosses
+/* learning the hold: the first wave of tears, first spell of the chapter, waits for the dome (TENIR.lecon, Easy and Normal, phase I): while it waits the time of every threat still to come stands
+   still (the wave stays at the edge of the dome, whose shadow is drawn by drawHero); released by the held dome only. A released wave is `safe`: it crosses
    without damage. Once succeeded it never plays again (LB.lecon). */
-const LEARN_KEYS=['t0','ts','ta','tb','ti'];
-const LEARN_ON=()=>!!S.learn&&S.phase===3&&S.form===1&&!S.d.trial&&!!BEACON_LEARN.on[vdk()]&&!LB.lecon.faite();
-const LEARN_FIRST=()=>LEARN_ON()&&!S.learn.first;   // the first pattern of the fight is forced to the beam
-function learnBeam(dt){
+const LEARN_KEYS=['t0','tl','ts','ta','tb','ti'];
+const LEARN_ON=()=>!!S.learn&&S.phase===2&&!S.d.trial&&!!TENIR.lecon.on[vdk()]&&!LB.lecon.faite();
+const LEARN_FIRST=()=>LEARN_ON()&&!S.learn.first;   // the first pattern of the fight is forced to the wave of tears
+function learnHold(dt){
   if(!LEARN_ON())return;
   const L=S.learn;
   if(!L.th){
-    const th=S.threats.find(o=>o.k==='beam'&&o.hold&&!o.done&&!o.safe&&o.real!==false);
-    if(!th||gt<th.ta-BEACON_LEARN.lead)return;
+    const th=S.threats.find(o=>o.k==='wail'&&o.hold&&!o.done&&!o.safe&&o.real!==false);
+    if(!th||gt<th.ta-TENIR.lecon.lead)return;
     L.th=th}
   const th=L.th;
   if(th.done){L.th=null;return}
-  if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.suite=th;LB.lecon.reussie();return}   // the dome is up: the beam moves on and glides over it (L.suite: the sentence stays until it has passed)
+  if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.suite=th;LB.lecon.reussie();return}   // the dome is up: the wave moves on and glides over it (L.suite: the sentence stays until it has passed)
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
 /* riposte after a clean series, in every phase (rule of Ember Bridge): dur = length of the Watcher's counter, hitAt = moment
@@ -65,7 +66,7 @@ const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.
    flare = the lantern flares at the launch for `flare` s (no common line of light: each counter keeps its own drawing); tail = the resonance of each boss after the hit (phase id). */
 const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'foamBurst'}};
 /* a press dodges a reflection only if it was aimed at it: closer to it than to any real attack still to come */
-function aimedAt(f){const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
+function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 /* the Finish (phase II): the Watcher's charged bell and the Elder's bell resonate, he rings louder and louder and falls at the last stroke (times: SP.finish) */
 /* instant (s from the start of the counter) of the resonance i: `step` apart, the last one held back by `hold` (the breath before the end) */
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
