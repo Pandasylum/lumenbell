@@ -7,32 +7,57 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  /* coup reçu au torse ou à la tête : le choc plie le tronc, un pas en arrière rattrape le poids, il secoue la tête et revient. a : instant du coup */
  const recul=(a,d,F0)=>[
   [a,{hx:F0.hx,hy:F0.hy,b:F0.b,v:F0.v,a:F0.a,te:F0.te,H:F0.H,N:F0.N,F:F0.F||[0,0,0],P:F0.P||[0,0,0],ja:F0.ja||0}],
-  [a+.07,{hx:26,hy:6,b:.05,v:.1,a:.2,te:-.34,ja:18,H:[-34,-74],N:[-52,-86],no:.6,yeux:-1,ca:.5,feu:-.5,foy:.4,wL:-.5,wR:-.44,pl:.3,pr:-.3,q:[8,-10,30,-40,46,-90]},'o'],
-  [a+.16,{te:.42,hx:40,hy:14,b:.08,v:.12,a:.18,H:[-10,-96],N:[10,-96]}],
+  [a+.07,{hx:26,hy:6,b:.05,v:.1,a:.2,te:-.34,ja:18,H:[-34,-74],N:[30,-34],no:.8,yeux:-1,ca:.5,feu:-.5,foy:.4,wL:-.5,wR:-.44,pl:.3,pr:-.3,q:[8,-10,30,-40,46,-90]},'o'],
+  [a+.16,{te:.42,hx:40,hy:14,b:.08,v:.12,a:.18,H:[-10,-96],N:[-34,-46],no:.7}],
   [a+.1,{P:F0.P||[0,0,0]}],[a+.18,{P:[24,-22,-.35]}],[a+.27,{P:[46,0,0]},'i'],
-  [a+.34,{hx:46,hy:30,b:-.02,v:-.02,a:-.04,te:.2,ja:8,H:[-26,-16],N:[-50,-54],no:.2,wL:.2,wR:.2,feu:-.4,q:[24,0,40,-4,60,10]}],
-  [a+.46,{te:-.16,ja:3,hx:40,hy:26,yeux:-.4}],[a+.56,{te:.1,b:.01,a:.02}],[a+.66,{te:-.05,hx:28,hy:20,N:[-34,-30],H:[-8,-10],ca:.2,feu:-.15,wL:.04,wR:.04}],
+  [a+.34,{hx:46,hy:30,b:-.02,v:-.02,a:-.04,te:.2,ja:8,H:[-26,-16],N:[-90,-40],no:.35,wL:.2,wR:.2,feu:-.4,q:[24,0,40,-4,60,10]}],
+  [a+.46,{te:-.16,ja:3,hx:40,hy:26,yeux:-.4}],[a+.56,{te:.1,b:.01,a:.02}],[a+.66,{te:-.05,hx:28,hy:20,N:[-76,-30],H:[-8,-10],ca:.2,feu:-.15,wL:.04,wR:.04}],
   [a+.6,{F:F0.F||[0,0,0]}],
   [a+d-.34,{P:[46,0,0]}],[a+d-.22,{P:[22,-18,.2]}],[a+d-.1,{P:[0,0,0]},'i'],[a+d,{...N0}]];
  /* la boule : le poids part en arrière et le ressort se bande jusqu'au dernier instant ; le pied tombe, la hanche part, l'épaule suit, la main en dernier */
  const BOULE=P_([
   [.1,{hx:-5,hy:7,b:-.02,a:-.04,te:.02}],
-  [.36,{hx:20,hy:12,b:.06,v:.07,a:.15,te:-.1,ja:4,H:[34,-150],N:[36,-26],no:.4,pl:.24,wL:-.1,wR:-.1,q:[6,-6,26,-18,34,-46]}],
+  [.36,{hx:20,hy:12,b:.06,v:.07,a:.15,te:-.1,ja:4,H:[34,-150],N:[-84,-26],no:.1,pl:.24,wL:-.1,wR:-.1,q:[6,-6,26,-18,34,-46]}],
   [.4,{F:[0,0,0]}],[.58,{F:[-4,-20,.2]}],
-  [.74,{hx:34,hy:9,b:.1,v:.11,a:.24,te:-.16,ja:9,H:[52,-160],N:[52,-46],no:.6,pl:.42,pr:-.2,wL:-.24,wR:-.2,F:[-8,-34,.34],q:[10,-20,52,-52,48,-100],foy:.4,yeux:.4}],
+  [.74,{hx:34,hy:9,b:.1,v:.11,a:.24,te:-.16,ja:9,H:[52,-160],N:[-108,-34],no:0,pl:.42,pr:-.06,wL:-.24,wR:-.2,F:[-8,-34,.34],q:[10,-20,52,-52,48,-100],foy:.4,yeux:.4}],
   [.84,{hx:6,hy:16,b:.01,v:.05,a:.2,F:[-26,-16,.1]}],[.9,{F:[-34,0,0]},'i'],
-  [.9,{H:[-34,-112],a:.06,v:-.02,b:-.08}],[1.0,{hx:-22,hy:30,b:-.15,v:-.13,a:-.2,te:.08,ja:16,H:[-104,-34],N:[30,-60],no:.6,pl:.02,pr:.1,wL:.24,wR:.24},'o'],
-  [1.25,{hx:-34,hy:36,b:-.19,v:-.17,a:-.27,te:.14,ja:18,H:[-138,18],N:[46,-84],no:.6,F:[-34,0,0],P:[-2,-7,.32],q:[4,-54,96,-108,60,-176],wL:-.1,wR:-.1}],
+  [.9,{H:[-34,-112],a:.06,v:-.02,b:-.08}],[1.0,{hx:-22,hy:30,b:-.15,v:-.13,a:-.2,te:.08,ja:16,H:[-104,-34],N:[36,-18],no:.6,pl:.02,pr:.1,wL:.24,wR:.24},'o'],
+  [1.25,{hx:-34,hy:36,b:-.19,v:-.17,a:-.27,te:.14,ja:18,H:[-138,18],N:[58,-30],no:.7,F:[-34,0,0],P:[-2,-7,.32],q:[4,-54,96,-108,60,-176],wL:-.1,wR:-.1}],
   /* bloquée : la chaîne lui revient dans le bras, il se redresse sous la traction et voit la boule arriver */
-  [1.31,{H:[-122,8],hx:-32}],[1.48,{hx:-12,hy:24,b:-.1,v:-.08,a:-.1,te:.06,ja:10,H:[-70,-52],N:[14,-70],P:[0,0,0]}],[1.62,{te:-.14,N:[-32,-92],no:.8}],
-  ...recul(1.67,.75,{hx:4,hy:18,b:-.02,v:0,a:.04,te:-.2,H:[-26,-72],N:[-52,-96],F:[-34,0,0],ja:12}),
+  [1.31,{H:[-122,8],hx:-32}],[1.48,{hx:-12,hy:24,b:-.1,v:-.08,a:-.1,te:.06,ja:10,H:[-70,-52],N:[24,-14],P:[0,0,0]}],[1.62,{te:-.14,N:[-2,-24],no:.8}],
+  ...recul(1.67,.75,{hx:4,hy:18,b:-.02,v:0,a:.04,te:-.2,H:[-26,-72],N:[-6,-26],F:[-34,0,0],ja:12}),
   [1.95,{F:[-34,0,0]}],[2.03,{F:[-18,-16,0]}],[2.12,{F:[0,0,0]},'i']]);
+ /* le marteau : il le tire de son dos d'une main par-dessus l'épaule, l'autre bras vise le Veilleur ; le tronc se plie, la main passe au-dessus de la tête, la seconde main se referme sur le manche juste avant le choc.
+    m : main sur le manche ; ma : angle du manche ; mg : longueur jusqu'à la masse ; gN, gF : prise de la main proche, de la lointaine ; mt : 1, le marteau est encore dans son dos ; bh : boule rangée à la hanche. Le choc vise le même point que dans le jeu */
+ const DG_=Math.PI/180,MA0={m:[94,-256],ma:-62*DG_,mg:50,gN:0,gF:0,mt:1,bh:0,sw:-1},ARM={hx:26,hy:8,b:.07,v:.1,a:.2,te:-.2,ja:9,no:0,m:[92,-326],ma:78*DG_,mg:205,sw:1,pr:-.42,pl:-.1,wL:.18,wR:.12,q:[6,-10,26,-30,30,-70]};
+ const MARTEAU=P_([[0,{...MA0}],
+  [.1,{hx:-4,hy:8,b:-.02,a:-.05,te:.04}],[.24,{bh:1,H:[40,-6],hg:0}],[.02,{bh:0}],[.04,{H:[0,0]}],
+  /* la main cherche le manche derrière l'épaule */
+  [.3,{hx:10,hy:10,b:.02,v:.03,a:.05,te:-.02,N:[0,-60],no:.8,sw:0}],[.42,{N:[-14,-140],gN:1,mt:1,sw:1,no:.2,m:[94,-256],ma:-62*DG_,mg:50}],[.3,{gN:0}],[.43,{mt:0}],
+  [.62,{hx:20,hy:4,b:.05,v:.07,a:.13,te:-.12,m:[96,-318],ma:-8*DG_,mg:130,pr:-.3,H:[-30,-70],ho:.7}],
+  [.84,{...ARM,H:[-62,-96],ho:.9}],[.9,{...ARM,H:[-66,-100],hx:30}],[.5,{F:[0,0,0]}],[.7,{F:[8,-18,.2]}],[.9,{F:[4,-26,.3]}],
+  /* le premier coup : le pied tombe, le bassin part, le tronc se plie, la masse passe en dernier */
+  [1.02,{F:[-30,0,0],hx:-2,b:-.03},'i'],[1.02,{v:.05,a:.1,m:[70,-338],ma:20*DG_,te:-.1}],[1.1,{m:[4,-352],ma:-82*DG_,mg:210,b:-.12,v:-.08,a:-.1,hy:18,te:0,H:[-60,-120],gF:0}],
+  [1.155,{m:[-84,-330],ma:-160*DG_,gF:0}],
+  [1.2,{hx:-30,hy:32,b:-.2,v:-.22,a:-.3,te:.42,ja:18,m:[-164,-256],ma:-245*DG_,mg:218,gF:1,ho:0,pr:.2,pl:.1,wL:-.1,wR:-.1},'i'],[1.2,{F:[-30,0,0],P:[-4,-8,.3]}],[1.26,{q:[6,-40,90,-90,60,-150]},'o'],
+  /* la barrière tient : le choc remonte dans les bras, il s'en sert pour relever la masse */
+  [1.28,{hx:-24,hy:34,te:.3,m:[-160,-248],ma:-238*DG_,mg:214}],[1.38,{hx:-12,hy:22,b:-.12,v:-.12,a:-.16,te:.02,m:[-130,-300],ma:-188*DG_,mg:205,gF:1,ja:12}],
+  [1.46,{gF:0,m:[-54,-344],ma:-120*DG_,H:[-70,-110],P:[0,0,0]}],[1.56,{m:[50,-342],ma:-30*DG_,b:0,v:.02,a:.04}],[1.72,{...ARM,H:[-60,-92],ho:.8,te:-.16}],[1.7,{F:[-30,0,0]}],
+  /* il pèse dessus, plus long, plus haut */
+  [1.95,{hx:32,hy:5,b:.09,v:.12,a:.24,te:-.24,ma:86*DG_,m:[96,-324],ja:14,pr:-.48,H:[-70,-104],F:[-26,-22,.25]}],[2.05,{hx:32,b:.09,v:.12,a:.24,m:[96,-324],ma:84*DG_,mg:205,H:[-70,-104],F:[-24,-26,.3],pr:-.48}],
+  [2.17,{F:[-44,0,0],hx:-6,b:-.04},'i'],[2.17,{v:.05,a:.1,m:[70,-338],ma:20*DG_,te:-.1}],[2.25,{m:[4,-352],ma:-82*DG_,mg:205,b:-.12,v:-.08,a:-.1,hy:18,te:0,H:[-60,-120],gF:0}],[2.305,{m:[-84,-330],ma:-150*DG_,gF:0}],
+  [2.35,{hx:-34,hy:30,b:-.2,v:-.2,a:-.28,te:.44,ja:18,m:[-166,-268],ma:-234*DG_,mg:155,gF:1,ho:0,pr:.2,pl:.1,wL:-.1,wR:-.1},'i'],[2.35,{F:[-44,0,0],P:[-4,-8,.3]}],[2.41,{q:[6,-40,90,-90,60,-150]},'o'],
+  /* repoussé encore : il ramène la masse par-dessus l'épaule et la range, la boule revient au poing */
+  [2.45,{hx:-26,hy:30,m:[-146,-280],ma:-222*DG_,mg:180,gF:1,te:.06}],[2.54,{gF:0,m:[-96,-326],ma:-160*DG_,mg:190,b:-.1,v:-.1,a:-.14,ja:10,P:[0,0,0]}],[2.64,{m:[30,-344],ma:-60*DG_,mg:160,hx:-8,hy:16,b:-.02,v:-.02,a:-.02,H:[-10,-30],ho:.2}],
+  [2.76,{m:[92,-292],ma:-52*DG_,mg:90,hx:6,hy:8,te:-.04,ja:4,pr:-.2,pl:0}],[2.86,{gN:1,mt:0,m:[94,-256],ma:-62*DG_,mg:50,bh:1,sw:1,N:[-14,-140]}],[2.87,{mt:1}],[2.94,{gN:0,no:.6}],[3.02,{N:[10,-60],sw:0}],
+  [2.7,{F:[-44,0,0]}],[2.8,{F:[-22,-18,0]}],[2.9,{F:[0,0,0]},'i'],[3.02,{bh:0}],[3.14,{...N0,...MA0}],
+  ...recul(3.3,1,{...N0,ja:0,H:[0,0],N:[0,0],F:[0,0,0]})]);
  /* le souffle : il se remplit jusqu'aux épaules, puis tout le corps se vide vers l'avant et tient contre la poussée */
  const SOUFFLE=P_([
   [.12,{hx:-6,hy:12,b:-.03,v:-.05,a:-.08,te:.08}],
-  [.42,{hx:20,hy:6,b:.06,v:.09,a:.19,te:-.06,H:[22,-54],N:[40,-52],no:.5,ho:.4,wL:-.3,wR:-.28,pl:.2,pr:-.2,foy:.6,ca:.2,feu:-.25,q:[8,-10,22,-10,30,-40]}],
+  [.42,{hx:20,hy:6,b:.06,v:.09,a:.19,te:-.06,H:[22,-54],N:[54,-8],no:.5,ho:.4,wL:-.3,wR:-.28,pl:.2,pr:-.2,foy:.6,ca:.2,feu:-.25,q:[8,-10,22,-10,30,-40]}],
   [.4,{F:[0,0,0]}],[.52,{F:[-10,-20,.2]}],
-  [.58,{hx:28,hy:2,b:.08,v:.12,a:.24,te:-.14,H:[30,-66],N:[48,-66],wL:-.44,wR:-.4,foy:.9}],[.65,{F:[-30,0,0]},'i'],
+  [.58,{hx:28,hy:2,b:.08,v:.12,a:.24,te:-.14,H:[30,-66],N:[66,-8],wL:-.44,wR:-.4,foy:.9}],[.65,{F:[-30,0,0]},'i'],
   [.7,{hx:-18,hy:28,b:-.14,v:-.13,a:-.2,te:.2,ja:6,H:[10,22],N:[44,-6],no:.6,wL:.4,wR:.4,pl:-.06,pr:.1,feu:.7,foy:.7,ca:.5,yeux:.8},'o'],
   [.76,{q:[10,-40,80,-60,66,-120]}],
   [.86,{hx:-28,hy:33,b:-.17,v:-.15,a:-.22,te:.24,H:[16,26],N:[52,-14],wL:.2,wR:.2}],[.96,{hx:-25,hy:31,te:.21,a:-.2}],[1.06,{hx:-30,hy:34,te:.25,a:-.22}],
@@ -46,10 +71,10 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   [.18,{hx:8,hy:26,b:-.05,v:-.08,a:-.14,te:-.06,H:[36,-20],N:[-28,-24],no:-.1,wL:.24,wR:.24,pL:.34,pR:.34,foy:.6}],[.32,{hx:12,hy:30,b:-.06,v:-.09,a:-.16,te:-.12}],
   [.36,{P:[0,0,0]}],[.46,{hx:-8,hy:12,b:.05,v:.08,a:.14,te:.3,ja:6,H:[-50,-90],N:[74,-104],no:.6,ho:.6,wL:-.66,wR:-.6,pL:0,pR:0,pl:.36,pr:-.34,feu:.24,foy:.6,yeux:1,ca:.3,q:[6,-50,100,-124,66,-200]},'o'],
   [.62,{te:.38,H:[-44,-82],N:[68,-94],wL:-.5,wR:-.46}],[.78,{te:.28,wL:-.6,wR:-.54,hx:-10,hy:14}],[.94,{te:.1,ja:4,a:.06,v:.04,b:.02,H:[-20,-40],N:[30,-50],wL:-.2,wR:-.2,feu:.14}],
-  ...jet(0,{hx:14,hy:18,b:.0,v:-.06,a:-.13,te:-.04,ja:0,H:[52,-26],N:[-62,-44],no:-.1,ho:0,wL:.2,wR:.2,pl:-.1,pr:.1,foy:.5,ca:.3,feu:.07,yeux:.6,q:[0,0,10,-6,6,6]},{hx:-4,hy:10,b:.05,v:.09,a:.17,te:.2,ja:7,H:[16,-68],N:[64,-74],no:.6,ho:.6,wL:-.44,wR:-.4,pl:.3,pr:-.3,foy:.8,ca:.5,feu:.17,q:[6,-20,46,-50,40,-90]}),
-  ...jet(1,{hx:16,hy:12,b:.04,v:.05,a:.1,te:-.28,ja:0,H:[20,-46],N:[-40,-88],no:0,wL:.16,wR:.16,foy:.2,ca:.4,feu:.17},{hx:-14,hy:24,b:-.08,v:-.08,a:-.12,te:.26,ja:12,H:[24,-14],N:[54,-40],no:.6,wL:-.3,wR:-.26,feu:.28,ca:.6,q:[4,-20,60,-50,46,-90]}),
+  ...jet(0,{hx:14,hy:18,b:.0,v:-.06,a:-.13,te:-.04,ja:0,H:[52,-26],N:[-62,-44],no:-.1,ho:0,wL:.2,wR:.2,pl:-.1,pr:.1,foy:.5,ca:.3,feu:.07,yeux:.6,q:[0,0,10,-6,6,6]},{hx:-4,hy:10,b:.05,v:.09,a:.17,te:.2,ja:7,H:[16,-68],N:[80,-26],no:.6,ho:.6,wL:-.44,wR:-.4,pl:.3,pr:-.3,foy:.8,ca:.5,feu:.17,q:[6,-20,46,-50,40,-90]}),
+  ...jet(1,{hx:16,hy:12,b:.04,v:.05,a:.1,te:-.28,ja:0,H:[20,-46],N:[-60,-58],no:0,wL:.16,wR:.16,foy:.2,ca:.4,feu:.17},{hx:-14,hy:24,b:-.08,v:-.08,a:-.12,te:.26,ja:12,H:[24,-14],N:[54,-40],no:.6,wL:-.3,wR:-.26,feu:.28,ca:.6,q:[4,-20,60,-50,46,-90]}),
   ...jet(2,{hx:20,hy:26,b:.05,v:-.06,a:-.18,te:.02,ja:0,H:[40,26],N:[10,-30],no:0,wL:.2,wR:.2,ca:.4,feu:.07},{hx:-22,hy:14,b:.09,v:.02,a:.03,te:.12,ja:8,H:[-30,-54],N:[58,-60],no:.6,wL:-.36,wR:-.34,ca:.6,feu:.17,q:[-4,-16,40,-30,24,-70]}),
-  ...jet(3,{hx:24,hy:30,b:-.02,v:-.1,a:-.2,te:-.02,ja:0,H:[44,6],N:[-70,-10],no:-.1,wL:.26,wR:.26,ca:.5,feu:.07},{hx:-10,hy:12,b:.07,v:.11,a:.16,te:.24,ja:14,H:[-20,-76],N:[70,-84],no:.6,ho:.6,wL:-.5,wR:-.46,pl:.3,pr:-.3,ca:.7,feu:.28,q:[6,-26,60,-60,50,-120]}),
+  ...jet(3,{hx:24,hy:30,b:-.02,v:-.1,a:-.2,te:-.02,ja:0,H:[44,6],N:[-70,-10],no:-.1,wL:.26,wR:.26,ca:.5,feu:.07},{hx:-10,hy:12,b:.07,v:.11,a:.16,te:.24,ja:14,H:[-20,-76],N:[84,-30],no:.6,ho:.6,wL:-.5,wR:-.46,pl:.3,pr:-.3,ca:.7,feu:.28,q:[6,-26,60,-60,50,-120]}),
   /* le rocher : ramassé, puis les deux bras au ciel, la faille s'ouvre ; il abat les bras, le bloc tombe */
   [RK0+.12,{hx:4,hy:26,b:-.06,v:-.06,a:-.1,te:-.04,ja:2,H:[16,-10],N:[0,-10],no:0,wL:.2,wR:.2}],[RK0+.34,{hx:14,hy:2,b:.07,v:.1,a:.17,te:.24,ja:16,H:[46,-150],N:[50,-190],no:.6,ho:.6,wL:-.56,wR:-.5,pl:.42,pr:-.4,foy:.6,feu:.24,ca:.5,yeux:1,q:[0,-6,24,-20,30,-60]}],
   [RK0+.58,{hx:18,hy:0,b:.09,v:.12,a:.2,te:.28,H:[54,-156],N:[56,-196],ja:18}],[RK0+.6,{F:[0,0,0]}],[RK0+.74,{F:[-10,-26,.3]}],
@@ -62,8 +87,8 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  const AILES=P_([...bat(.45,1),...bat(1.15,1.05),...bat(1.85,1.15),[2.35,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[2.8,{...N0}]]);
  /* débris : chaque bras arrache, arme derrière la tête, lance avec toute l'épaule ; le corps en vol tourne autour du bassin, les jambes partent à l'opposé. Puis la queue : il se cabre, bassin jeté en avant, et la fait passer sous lui */
  const DEBRIS=P_([
-  [.2,{rx:14,ry:10,b:.07,v:.09,a:.17,te:-.12,ja:4,H:[18,-176],N:[4,-6],no:.3,pl:.4,wL:-.3,wR:-.24,F:[-14,-6,.1],P:[8,-12,.2],q:[4,0,10,4,6,0]}],[.46,{rx:20,ry:6,b:.1,v:.11,a:.22,te:-.16,H:[26,-188],F:[-22,-12,.2],P:[14,-18,.3],wL:-.42,wR:-.34}],
-  [.52,{H:[-40,-170],a:.04}],[.6,{rx:-22,ry:6,b:-.12,v:-.12,a:-.22,te:.16,ja:14,H:[-68,-44],pl:-.04,pr:-.3,N:[28,-130],no:.2,wL:.34,wR:.2,F:[30,8,-.4],P:[26,6,-.4],q:[10,-20,50,-30,50,-60]},'o'],
+  [.2,{rx:14,ry:10,b:.07,v:.09,a:.17,te:-.12,ja:4,H:[18,-176],N:[4,-6],no:.3,pl:.4,wL:-.3,wR:-.24,F:[-14,-6,.1],P:[8,-12,.2],q:[4,0,10,4,6,0]}],[.46,{rx:20,ry:6,b:.1,v:.11,a:.22,te:-.16,H:[26,-188],F:[-22,-12,.2],P:[14,-18,.3],wL:-.42,wR:-.34,N:[52,2]}],
+  [.52,{H:[-40,-170],a:.04}],[.6,{rx:-22,ry:6,b:-.12,v:-.12,a:-.22,te:.16,ja:14,H:[-68,-44],pl:-.04,pr:-.1,N:[58,-34],no:.4,wL:.34,wR:.2,F:[30,8,-.4],P:[26,6,-.4],q:[10,-20,50,-30,50,-60]},'o'],
   [.84,{rx:12,ry:-4,b:.08,v:.1,a:.2,te:-.14,ja:5,H:[-10,-10],N:[14,-176],pr:-.44,pl:.06,wL:-.24,wR:-.4,F:[-14,-6,.1],P:[12,-16,.3],q:[4,0,14,4,10,0]}],[1.06,{rx:20,ry:-8,b:.11,v:.12,a:.24,te:-.18,N:[8,-186],F:[-22,-12,.2],P:[16,-22,.3],wL:-.34,wR:-.5}],
   [1.13,{N:[-70,-176],a:.02}],[1.21,{rx:-26,ry:4,b:-.13,v:-.13,a:-.24,te:.18,ja:15,N:[-158,-66],H:[38,-10],pr:.12,pl:.1,no:.6,wL:.24,wR:.38,F:[34,8,-.4],P:[30,8,-.5],q:[10,-20,50,-34,56,-70]},'o'],
   [1.5,{rx:-4,ry:6,b:-.02,v:-.02,a:-.03,te:0,ja:2,H:[4,0],N:[-10,-10],pr:0,pl:0,no:0,wL:.08,wR:.08,F:[4,2,0],P:[4,2,0],q:[0,0,0,0,0,0]}],
@@ -84,8 +109,8 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   [.72,{wL:-.4,wR:-.38,rx:32,ry:20,b:0,v:0,a:-.02,ja:4,yeux:0,ca:.1}],[.86,{wL:.4,wR:.38},'i'],[.94,{rx:14,ry:-4,H:[0,4],N:[8,0],F:[12,8,-.2],P:[10,8,-.2],q:[2,-4,10,-6,10,-10],pl:0,pr:0,no:0},'o'],[1.3,{...N0}]]);
  /* ---- le Clocher ---- */
  const SOUFFLE3=P_([
-  [.1,{hx:-6,hy:12,b:-.03,v:-.05,a:-.08,te:.06}],[.36,{hx:22,hy:6,b:.06,v:.1,a:.2,te:-.08,H:[14,-60],N:[30,-60],no:.5,ho:.4,wL:-.34,wR:-.3,pl:.2,pr:-.2,foy:.6,feu:-.25,ca:.2,q:[8,-10,22,-10,30,-40]}],
-  [.32,{F:[0,0,0]}],[.44,{F:[-10,-20,.2]}],[.47,{hx:28,hy:2,b:.08,v:.12,a:.25,te:-.14,H:[22,-70],N:[38,-74],wL:-.46,wR:-.42,foy:.9}],[.55,{F:[-30,0,0]},'i'],
+  [.1,{hx:-6,hy:12,b:-.03,v:-.05,a:-.08,te:.06}],[.36,{hx:22,hy:6,b:.06,v:.1,a:.2,te:-.08,H:[14,-60],N:[50,-8],no:.5,ho:.4,wL:-.34,wR:-.3,pl:.2,pr:-.2,foy:.6,feu:-.25,ca:.2,q:[8,-10,22,-10,30,-40]}],
+  [.32,{F:[0,0,0]}],[.44,{F:[-10,-20,.2]}],[.47,{hx:28,hy:2,b:.08,v:.12,a:.25,te:-.14,H:[22,-70],N:[62,-8],wL:-.46,wR:-.42,foy:.9}],[.55,{F:[-30,0,0]},'i'],
   [.62,{hx:-20,hy:30,b:-.14,v:-.13,a:-.2,te:.18,ja:17,H:[14,10],N:[44,-14],no:.6,wL:.42,wR:.42,pl:-.06,pr:.1,feu:.7,foy:.7,ca:.5,yeux:.7},'o'],[.68,{q:[10,-40,80,-60,66,-120]}],
   /* le jet balaie : la poussée le fait reculer, il se rejette dessus */
   [.84,{hx:-30,hy:34,b:-.17,v:-.15,a:-.22,te:.22,H:[20,16],N:[54,-24],wL:.2,wR:.2}],[.98,{hx:-24,hy:30,te:.16,a:-.18,ja:19}],[1.12,{hx:-32,hy:36,te:.24,a:-.23,H:[24,18],N:[58,-28],wL:.26,wR:.26}],[1.26,{hx:-26,hy:31,te:.18,a:-.18,ja:15}],
@@ -96,6 +121,7 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  /* ---- l'horloge de chaque geste : celle de l'état en cours, figée comme lui pendant l'arrêt sur image ---- */
  const lit=(m,b)=>m[b.s]==null?null:m[b.s]+b.t;
  const H={
+  marteau:()=>[MARTEAU,lit({sw1w:0,sw1:.9,swgap:1.2,sw2w:1.65,sw2:2.05,orb:2.35,swrec:2.35,hurt:3.3},G.boss)],
   boule:()=>[BOULE,lit({windup:0,strike:.75,rebound:1.25,stagger:1.67},G.boss)],
   souffle:()=>[SOUFFLE,lit({fl_in:0,fl_out:.6,fl_stab:.85,hurt:1.23},G.boss)],
   rage:()=>{const b=G.boss,i=G.fy?G.fy.i:0,s=J+.9*i;return[RAGE,b.s==='fy_gap'?s-.15+b.t:lit({fy_roar:0,fy_t:s,fy_j:s+.45,rk_t:RK0,rk_j:RK0+.5},b)]},
@@ -123,6 +149,17 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  let AL=[0,1];const L1=COLOSSE.ailes,V1=COLOSSE.aileVol;
  /* origine du corps à l'écran, sans le recul d'un bloc de l'ancien dessin : les pieds restent où ils sont posés */
  const org=()=>geste&&Q&&!R?[QB[0]+17,Q.by+185*FD_S,FD_S,2]:R?[R.bx+C3X,D,C3,3]:[BX+COL_V.ox+Math.max(-34,Math.min(34,(CW.fF+CW.fN)/2)),D,COL_S,1];
+ /* le marteau dans ses mains : la main ne quitte jamais le manche, la masse arrive exactement où le jeu la fait arriver */
+ const BRAS=130;
+ function manche(p,d,t,ex,ey,s,sx,sy){const S=COLOSSE.os(p),A0=S.A(94,-256),k=cl(d.mt);p.bo=1-cl(d.bh);p.hg=p.bo>.5?1:0;p.ns=d.sw;
+  let m=[d.m[0]+d.hx*0,d.m[1]],a=d.ma,g=d.mg;const u=[m[0]-S.near[0],m[1]-S.near[1]],l=Math.hypot(u[0],u[1]);if(l>BRAS){m=[S.near[0]+u[0]*BRAS/l,S.near[1]+u[1]*BRAS/l]}
+  /* visée : le point d'impact du jeu, bloqué sur la barrière ou sur le Veilleur */
+  for(const [i,t0] of [[0,1.2],[1,2.35]]){const f=t<=t0?cl(1-(t0-t)/.1):1-ez((t-t0)/.1);if(f<=0)continue;const blk=(i?G.sw.p2:G.sw.p1)||(t<t0&&G.pl.s==='act'),X=PX+(blk?MK_HIT.bar+MK_HIT.pointe*COL_S:MK_HIT.x),Y=DECK+(i?MK_HIT.haut:MK_HIT.bas),q=[(X-ex)/s-sx,(Y-ey)/s-sy],dx=q[0]-m[0],dy=q[1]-m[1];let b=Math.atan2(dy,dx);while(b>a+Math.PI)b-=TAU;while(b<a-Math.PI)b+=TAU;a=lerp(a,b,f);g=lerp(g,Math.min(232,Math.hypot(dx,dy)),f)}
+  const sr=S.ang-62*DG_;if(k>=.5){m=A0;a=sr;g=50}else if(d.mg<60&&t<1||d.mg<60&&t>2.8){const w=cl((60-d.mg)/10);m=mix2(m,A0,w);a=lerp(a,sr,w)}
+  const D0=[cos(a),sin(a)],T=[m[0]+D0[0]*g,m[1]+D0[1]*g];p.dosM=0;p.ham={x:T[0],y:T[1],a};p.hamDer=a>-75*DG_;p.main=m;
+  const gn=cl(d.gN),gf=cl(d.gF);p.N=mix2(p.N,m,gn);p.ng=gn;let e=45;for(const x of [45,36,28,60])if(Math.hypot(m[0]+D0[0]*x-S.far[0],m[1]+D0[1]*x-S.far[1])<132){e=x;break}
+  p.H=mix2(p.H,[m[0]+D0[0]*e,m[1]+D0[1]*e],gf);if(gf>.5)p.hg=1}
+ const mix2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function dessine(c,o){const g=cours();if(!g)return L0(c,o);
   const T=c.getTransform(),[X0,Y0,s,ph]=org(),ex=((T.e-M0.e)/M0.a),ey=((T.f-M0.f)/M0.d),d=g.K(g.t),sx=(X0-ex)/s+d.rx,sy=(Y0-ey)/s+d.ry,p=base(o,ph);
   /* les ailes du jeu : on en garde le battement de repos, pas le geste */
@@ -130,12 +167,13 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   ad(p,d);if(o.jaw>1&&ph!==2)p.ja=Math.max(d.ja,o.jaw+(d.ja>0?d.ja*.3:0));
   if(p.ja>12&&!reduce){const w=sin(o.t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
   if(ph===2){p.bas=1e9;const f=Q.atk?tailTip().strike:0;if(f>0){for(let i=0;i<6;i++)p.q[i]-=(i%2?sy:sx)*f;p.qk=60*(1-f);p.vieQ=.7*(1-f)}}
-  if(o.tip){p.bo=1;p.bk=1;p.bt=[o.tip[0]-sx,o.tip[1]-sy];p.bs=(o.sag||0)*1.3}
+  if(o.tip&&!(o.ham&&o.ham.s>=.999)){p.bo=1;p.bk=1;p.bt=[o.tip[0]-sx,o.tip[1]-sy];p.bs=(o.sag||0)*1.3}
+  p.nAv=1;if(geste==='marteau')manche(p,d,g.t,ex,ey,s,sx,sy);
   p.dos=(k,M)=>ailes(k,M,g.K,g.t,d,o,ph,AL[0],AL[1]);
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)],t=o.t;for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}
   c.restore();
-  const S=q=>[q[0]+sx,q[1]+sy],tq=(x,y)=>S(r.T((x+46)/1.08-46,(y+230)/1.08-230)),rig={far:S(r.far),near:S(r.near),fa:{W:S(r.loin)},na:{W:S(r.proche)},hpt:tq,mouth:S(r.T(-49.6,-200+p.ja*.4)),gueule:S(r.gueule),coeur:S(r.coeur),pt:(x,y)=>S(r.A(x,y)),head:S(r.A(94,-256)),P:S(r.A(94,-256)),dir:[1,0],applyM:()=>{}};
+  const S=q=>[q[0]+sx,q[1]+sy],tq=(x,y)=>S(r.T((x+46)/1.08-46,(y+230)/1.08-230)),rig={far:S(r.far),near:S(r.near),fa:{W:S(r.loin)},na:{W:S(r.proche)},hpt:tq,mouth:S(r.T(-49.6,-200+p.ja*.4)),gueule:S(r.gueule),coeur:S(r.coeur),pt:(x,y)=>S(r.A(x,y)),head:S(p.ham?[p.ham.x,p.ham.y]:r.A(94,-256)),P:S(p.main||r.A(94,-256)),dir:[1,0],applyM:()=>{}};
   sol={p,r,ph,sx,sy};if(ph===1)plaies(r,q=>[ex+(q[0]+sx)*s,ey+(q[1]+sy)*s]);if(o.front)o.front(rig);return rig}
  /* chaque jet sort d'une plaie du corps : elle bouge avec lui ; l'impact ne change pas */
  const JO=JET_O.map(q=>q.slice()),PL=[[ 'A',-14,-195],['T',-62,-232],['B',-44,-112],['A',-34,-150]];
@@ -155,7 +193,7 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  const cadreM=f=>()=>{M0=ctx.getTransform();if(!cours())range();f()};
  drawBoss=cadreM(dB);drawBoss2=cadreM(dB2);drawBoss3=cadreM(dB3);
  /* la poussière de ses appuis : le pied qui tombe, le recul rattrapé, le vent de ses ailes au ras du sol */
- const PAS={boule:[[.9,-98,.8],[1.94,112,.7]],souffle:[[.65,-92,.8],[1.5,112,.7]],rage:[[RK0+.86,-88,1]],souffle3:[[.55,-92,.8]],ondes:[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]};
+ const PAS={marteau:[[1.02,-94,.9],[2.17,-108,1]],boule:[[.9,-98,.8],[1.94,112,.7]],souffle:[[.65,-92,.8],[1.5,112,.7]],rage:[[RK0+.86,-88,1]],souffle3:[[.55,-92,.8]],ondes:[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]};
  function poussiere(){const g=cours(),L=PAS[geste];if(!g||!L)return;const [X0,,s]=org();L.forEach(([a,x,k],i)=>{const u=g.t-a;if(u>0&&u<1.3)rouleau(ctx,D,X0+x*s,u,k,500+i*7,0,.8,R?['#6d74a6','#aab2d8']:null)})}
  const dH=drawFlame,dH3=drawHits3;drawFlame=()=>{poussiere();dH()};drawHits3=()=>{poussiere();dH3()};
- return{regle(a,g){on=a;geste=g;M0=null;range()},cours,PISTES:{BOULE,SOUFFLE,RAGE,AILES,DEBRIS,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
+ return{regle(a,g){on=a;geste=g;M0=null;range()},cours,PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
