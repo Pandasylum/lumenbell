@@ -1,7 +1,7 @@
 /* Contres de la Sans-Fond : ses propres pièces lui reviennent dessus. Départ c.t, impact c.t+hitAt (table R_CNT), rien d'autre ne change.
    Repère : celui du jeu pour les effets ; pièces et corps dans celui de la maquette (sol 424, tour 686), d'où j() et L().
    Le corps passe par la posture commune (gestes-fond.js) : corps(P,t) s'y ajoute, bras et jupe traînent donc aussi ici. */
-const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai,cone,verre}=CK,PI=Math.PI;
+const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai,cone}=CK,PI=Math.PI;
   const DX=()=>LX-686,DY=()=>GY-424,j=p=>[p[0]+DX(),p[1]+DY()],lampe=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
   const NOM={ring:'ring',anchor:'anchor',shard:'shard',bell:'trap',cross:'cross'};
   let SORTE=null;const sort=M=>{if(M.rage)return M.rage===1?'gulf':'wheel';if(SORTE&&SORTE.t===M.t)return SORTE.s;const th=S.threats,s=M.sp==='bell'&&th.some(h=>h.k==='trap'&&h.fx)?'storm':M.sp==='cross'&&th.some(h=>h.k==='reform'||h.k==='disp')?'recomp':NOM[M.sp]||'shard';SORTE={t:M.t,s};return s};
@@ -11,6 +11,8 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai
   let ME={x:686,y:154,r:80};const C=()=>j([ME.x,ME.y]),GU=()=>{return[ME.x+DX()+(NV.G2?NV.G2.pen*.3*ME.r:0),ME.y+DY()-.34*ME.r]};
   const son=(x,y,v,f,d)=>{for(let i=0;i<2;i++){const u=c1(v,.02+i*.09,.34+i*.09);if(u>0&&u<1)for(const s of d?[d]:[-1,1]){ctx.save();ctx.globalAlpha*=1-u;ctx.translate(x+s*(40+40*u)*f,y);ctx.scale(s,1);VS.croissant((26+20*u)*f,8*(1-u)+1,14,'#c8691c');VS.croissant((25+19.5*u)*f,4.4*(1-u)+.6,15,'#ffdf92');ctx.restore()}}};
   /* le métal contre la chair : fer et or giclent, l'eau de son corps aussi ; ni étoile ni anneau */
+  /* le verre d'une lampe éclate, vers le Veilleur */
+  const verre=(p,v,sd,dir)=>{if(v<0)return;glowC(p[0],p[1],78,'255,200,104',.9*(1-c1(v,.05,.4)));CK.chasse(p[0],p[1],v,{dir,ev:.9,R:120,n:6,e:11,sd});CK.bris(p[0],p[1],v,{n:22,dir:dir-.3,ev:2,v:360,r:7,pal:'verre',pal2:'or',sd,lx:30,ly:36,sol:GY+6});CK.bris(p[0],p[1],v,{n:8,dir,ev:1.4,v:460,r:3.6,long:1,pal:'or',sd:sd+5,trait:1,sol:GY+6})};
   const choc=(x,y,v,o)=>{if(v<0)return;const f=o.f||1,d=o.dir||0;glowC(x,y,84*f,'255,186,92',.8*(1-c1(v,.05,.42)));if(!o.sec)for(const q of[-1,1])CK.chasse(x-sin(d)*q*26*f,y+cos(d)*q*26*f,v+.045,{dir:d+PI+q*1.12,ev:.34,R:150*f,n:3,e:13,sd:o.sd+q+1,d:.30});
     if(v>.004){CK.bris(x,y,v,{n:Math.round(14*f),dir:d+PI,ev:2.6,v:360*f,r:6,pal:o.pal||'rouille',pal2:'or',sd:o.sd+3,lx:64*f,ly:60*f,sol:GY+6});CK.bris(x,y,v,{n:8,dir:d+PI,ev:1.7,v:450*f,r:4,long:1,pal:'or',sd:o.sd+8,lx:40,ly:40,sol:GY+6,trait:1})}};
   /* gouttes jetées par la jupe */

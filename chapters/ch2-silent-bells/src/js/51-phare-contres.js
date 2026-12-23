@@ -1,6 +1,6 @@
 /* Contres du Phare : chaque sort lui revient, et la tour plie. Départ c.t, impact c.t+hitAt (table R_CNT), rien d'autre ne change.
    Repère : celui du jeu ; j() y ramène les points de la maquette (sol 424, tour 686). */
-const PHC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone,verre}=CK,NB=30;
+const PHC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai,cone}=CK,NB=30;
   const DX=()=>LX-686,DY=()=>GY-424,j=p=>[p[0]+DX(),p[1]+DY()],lampe=()=>({x:S.orbX||HX+40,y:S.orbY||HY-40});
   const sort=M=>M.rage===1?'night':M.rage>1?'morse':D[M.sp]?M.sp:'dazzle';
   const ici=()=>{const M=CK.cours();return M&&M.k===3&&S.form!==2&&!S.cine?M:null};
@@ -25,6 +25,8 @@ const PHC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone
     main.restore();return true}
   /* ---- matières ---- */
   const eclair=(a,b,o)=>NV.foudre(ctx,a,b,{or:1,...o});
+  /* le verre d'une lampe éclate, vers le Veilleur */
+  const verre=(p,v,sd,dir)=>{if(v<0)return;glowC(p[0],p[1],78,'255,200,104',.9*(1-c1(v,.05,.4)));CK.chasse(p[0],p[1],v,{dir,ev:.9,R:120,n:6,e:11,sd});CK.bris(p[0],p[1],v,{n:22,dir:dir-.3,ev:2,v:360,r:7,pal:'verre',pal2:'or',sd,lx:30,ly:36,sol:GY+6});CK.bris(p[0],p[1],v,{n:8,dir,ev:1.4,v:460,r:3.6,long:1,pal:'or',sd:sd+5,trait:1,sol:GY+6})};
   const choc=(x,y,v,o)=>{if(v<0)return;const f=o.f||1,d=o.dir||0;glowC(x,y,72*f,'255,186,92',.8*(1-c1(v,.05,.45)));for(let i=0;i<4;i++)CK.fente(x+(H(i,o.sd)-.5)*16,y+(H(i,o.sd+1)-.5)*16,d+[-1.9,-.5,.8,2.3][i],[34,46,40,28][i]*f,3*(1-c1(v,.3,.8)),v/.07,1,o.sd+i);
     CK.chasse(x,y,v,{dir:d+Math.PI,ev:1.2,R:120*f,n:6,e:11,sd:o.sd,d:.26});CK.bris(x,y,v,{n:Math.round(16*f),dir:d-1.3,ev:2.8,v:340*f,r:7,pal:'rouille',pal2:'or',sd:o.sd+3,lx:46*f,ly:46*f,sol:GY+6});CK.bris(x,y,v,{n:8,dir:d+Math.PI,ev:1.7,v:430*f,r:4,long:1,pal:'or',sd:o.sd+8,sol:GY+6,trait:1})};
   let HAUTE=true;const son=(x,y,v,f)=>{if(!HAUTE)return;for(let i=0;i<2;i++){const u=c1(v,.03+i*.10,.38+i*.10);if(u>0&&u<1)for(const s of[-1,1]){ctx.save();ctx.globalAlpha*=1-u;ctx.translate(x+s*(40+34*u)*f,y+6);ctx.scale(s,1);ctx.rotate(-.2);VS.croissant((26+18*u)*f,7*(1-u)+1,14,'#c8691c');VS.croissant((25+17.5*u)*f,4*(1-u)+.6,15,'#ffdf92');ctx.restore()}}};
