@@ -40,6 +40,7 @@ Outro : `python3 build.py outro` (outro.js, objet MO, à la fin des plans de l'o
 - `contres-voix.js` (`voix-contres`), `contres-ancien.js` (`ancien-contres`, avec le geste de corps du coup d'ancre), `contres-phare.js` (`phare-contres`, avec le corps du fouet et de la vague). `BR` = geste de bâton par contre, `TO` / `tour` = réaction du corps.
 - Phare : `plie` dessine la tour une fois hors écran puis la repose par bandes, décalées selon la hauteur (table `PLI`) : tout ce qui y est accroché suit, les pieds tiennent. Bandes au pixel entier, regroupées : c'est ce qui la garde légère.
 - `contres-fond.js` (`fond-contres`) : neuf contres de la Sans-Fond. Le corps passe par la posture commune de `gestes-fond.js` (table `CO`), les pièces rendues par `PIE` : leurs bras les suivent. Pas de contre au Glas : le jeu enchaîne sur la mort.
+- `tenirs-fond.js` (`fond-tenirs` → `c2-tenirs.html`, bâti sur le jeu actuel, sans `C2_SITE`) : tenirs de la Sans-Fond et faisceau géant du Phare. Cloche-piège et piège de la tempête : `VOL` (elles se referment, puis arrêt de 0,35 s avant le premier coup, au lieu de 0,55), `coup` (lames d'eau ouvertes au lieu des anneaux), `ombres` (au lieu du cercle au sol). `FACILE` : durées à tenir en Facile. Gouffre : l'aspiration part 0,44 s avant le tenir au lieu de 0,52 (Normal). `MG` est un nombre dans `P4DA` : y passer par `G_TN`.
 - Coup critique (points bleu-vert, petite étoile blanche) : effet commun de `shared/`, pas touché ici.
 
 ## Rondes de la Voix

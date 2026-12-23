@@ -164,6 +164,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
 - 2026-12-23 · Chapitre II, le Phare : gestes, rages, contres et entrée (13,8 s) validés et codés ; le Veilleur marche à l'entrée · docs/decisions/2026-12-23-phare-animations.md
 - 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md
+- 2026-12-23 · Chapitre II, passage du Phare à la Sans-Fond animé et codé (12 s) : la lanterne tombe avec elle dedans, elle arrache ses armes au récif, son nom à la fin · docs/decisions/2026-12-23-passage-sans-fond.md
 - 2026-12-23 · Contres communs repeints et animés dans tous les chapitres et au tutoriel : garde, parfait, dôme, rayon, impact ; timings inchangés · docs/decisions/2026-12-23-contres-communs.md
 - 2026-12-23 · Chapitre IV, ce qui entoure le Veilleur tourne autour de lui ; un tenir commence quand le sort est sur lui et dure vraiment (0,9 s en Facile, 1,2 s au-dessus) · docs/decisions/2026-12-23-c4-orbites.md
 - 2026-12-23 · Chapitre III, défaites des phases I et II : chaque Égaré tombe à sa façon et s'endort ; le chef retient sa souche, est jeté au sol, veut frapper et s'effondre · docs/decisions/2026-12-23-c3-defaites.md

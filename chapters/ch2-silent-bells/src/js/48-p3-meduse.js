@@ -6,6 +6,7 @@ const P={};const PN={encre:'#0a1e30',nuit:'#13213a',ombre:'#1a3b52',base:'#256a7
 /* déformation commune : (x, y) en rayons -> px ; q = {r, t, pli, w (écart de nage)} */
 const nage=t=>Math.sin(t*TAU/2.4);
 function D(q,x,y){const b=y+.95,s=nage(q.t-.16*b),w=1+.05*s*(.35+.65*b)+.012*Math.sin(q.t*1.7+y*5),h=1-.028*nage(q.t-.05);const X=x*w*lp(1,.52,q.pli)+.045*Math.sin(q.t*1.25-b*1.5)*b,Y=y*h*lp(1,1.34,q.pli);if(q.def){const p=q.def(X,Y);return[p[0]*q.r,p[1]*q.r]}return[X*q.r,Y*q.r]}
+NV.projD=D;
 const M2=(c,q,x,y)=>{const p=D(q,x,y);c.moveTo(p[0],p[1])},L2=(c,q,x,y)=>{const p=D(q,x,y);c.lineTo(p[0],p[1])},C2=(c,q,a,b,d,e,f,g)=>{const A=D(q,a,b),B=D(q,d,e),E=D(q,f,g);c.bezierCurveTo(A[0],A[1],B[0],B[1],E[0],E[1])};
 /* le dôme : crâne bosselé, plus haut à l'arrière */
 const ND=30,DO=[];for(let i=0;i<=ND;i++){const th=PI+i/ND*PI,k=1+.045*Math.sin(th*6+.4)+.02*Math.sin(th*11+1.3);DO.push([Math.cos(th)*1.28*k,.14+Math.sin(th)*1.36*k])}

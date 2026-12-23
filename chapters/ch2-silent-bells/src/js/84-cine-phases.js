@@ -72,12 +72,9 @@ function cineNuit(){const N=CINE_NUIT,fk=gt-(S.flashT||-9),kk=S.mode==='ko'?gt-S
   LB.fx.nuit(ctx,Math.max(S.cine&&fk>=0&&fk<N.coup[1]?N.coup[0]*(1-fk/N.coup[1]):0,kk>=0&&kk<N.ko[1]?N.ko[0]*(1-kk/N.ko[1]):0,CFX.eclairLu()),N)}
 /* temps des cinématiques du Phare (s).
    in   : 13.8 s, celle de la maquette A16 (instants de la maquette, inchangés) ; le geste appris (CINE_P3.guard) et le titre restent ceux du jeu.
-   p2   : passage forme I -> forme II, une seule scène : `fall` les pièces du Phare s'effondrent [début, étalement entre deux pièces, durée de chute] et restent au sol ;
-          `push` la caisse tremble, la Sans-Fond pousse dedans ; `haul` elle s'en extirpe par à-coups (instants des hissées, mouvement de l'ancienne transition A12),
-          `snap` les filaments cassent, `open` elle s'ouvre (dépassement), `rise` elle monte à sa place ; `pick` elle ramasse les pièces une à une [début, écart, prise, vol] ;
-          `back` retour au combat ; `bars` = entrée et sortie des bandes cinéma.
+   p2   : passage forme I -> forme II : `cede` le Phare casse, `nom` son nom s'affiche, `bars` = entrée et sortie des bandes cinéma ; le reste dans 86-cine-fond-naissance.js.
    out  : la mort A12 reprise à `from` s (le coup final est déjà joué par le Glas, en combat), fondu de `fade` s, puis le plan final (`final` s). */
-const CINE_PH={p2:{fall:[.3,.07,.55],push:[2.2,.7],haul:[3.0,3.2,3.45,3.7,3.95],snap:4.0,open:4.05,rise:[4.5,.9],pick:[5.6,.17,.25,.6],back:11.2,bars:[.5,.6]},
+const CINE_PH={p2:{cede:.3,nom:10,bars:[.5,.6]},
   out:{from:0,fade:.5,final:8}};   // from 0: the whole death of A12, the Watcher's lightning included (the real finish), starting from the Glas's ride
 const outMortLen=()=>12.3-CINE_PH.out.from;
 /* temps de jeu de la cinématique -> repère de la maquette */
@@ -89,12 +86,12 @@ function outCam(t){const O=CINE_PH.out,u=t-outMortLen()-O.fade;if(u<0)return nul
 function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   const sh=D.entree(ctx,t,rt);ctx.restore();S.shake=Math.max(S.shake,sh*.9);
   tfSay(t)}
-/* passage forme I -> forme II : DA4().naissance */
-function pharNaissance(t){const Z=CINE_PH.p2,P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}];ctx.save();ctx.translate(phOx(),phOy());
-  const W=(S.woundTs||[]).map(w=>rt-99);   // the wounds of the fight: their pieces already lie on the reef
-  if(t<Z.fall[0]){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W});ctx.restore();return}   // first the tower exactly as in the fight (and its KO), then it gives way
-  if(once('pnGive')){S.flashT=gt;S.shake=Math.max(S.shake,14);burst(LX,LY,40,'#bff6ff',8,.9,.3)}
-  const D=DA4();D.pts(...P);const sh=D.naissance(ctx,t,rt,Z,DA3().WOUNDS.slice(0,W.length).map(c=>c.n));ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
+/* passage forme I -> forme II : DA4().NAI (86-cine-fond-naissance.js) */
+function pharNaissance(t){const D=DA4(),P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}],W=(S.woundTs||[]).map(()=>rt-99);   // the wounds of the fight: their pieces already lie on the reef
+  D.NAI.heros(t);ctx.save();ctx.translate(phOx(),phOy());
+  if(t<CINE_PH.p2.cede){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W})}   // first the tower exactly as in the fight (and its KO), then it gives way
+  else{D.pts(...P);S.shake=Math.max(S.shake,D.NAI.scene(ctx,t,rt,DA3().WOUNDS.slice(0,W.length).map(c=>c.n))*.9)}
+  ctx.restore()}
 /* fin (A12) : la mort reprise après le Glas, fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
 function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen();ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   let sh=0;if(t<L+O.fade){const u=O.from+Math.min(t,L+O.fade),r=D.mort(ctx,u,rt,true);sh=r.sh;S.heroDX=r.dx;
