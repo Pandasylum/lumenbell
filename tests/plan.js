@@ -39,10 +39,12 @@ const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','ch1
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 
 const fichierDe=cmd=>cmd.split(' ')[0];
+/* un chapitre peut assembler la source d'un autre (parts.txt : ../../chN-…) : elle change, il se teste aussi */
+const CHAP=path.join(__dirname,'../chapters'),empruntent=f=>fs.readdirSync(CHAP).filter(c=>/^ch\d-/.test(c)&&fs.existsSync(path.join(CHAP,c,'src/parts.txt'))&&fs.readFileSync(path.join(CHAP,c,'src/parts.txt'),'utf8').split('\n').includes('../../'+f.replace(/^chapters\//,''))).map(c=>c.slice(0,3));
 function cibles(fichiers){const C=new Set();
   for(const f of fichiers){let m;
     if(/^site\/ch\d\//.test(f))continue;   // régénéré depuis les sources, vérifié par le job « site »
-    if(m=/^chapters\/(ch\d)-/.exec(f))C.add(m[1]);
+    if(m=/^chapters\/(ch\d)-/.exec(f)){C.add(m[1]);for(const c of empruntent(f))C.add(c)}
     else if(/^docs\/textes\//.test(f))C.add('textes');
     else if(/^tools\//.test(f))/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f)&&C.add('modele');
     else if(/^tests\/squelette/.test(f))C.add('squelette.js');   // contrôle ou écarts connus modifiés : ses groupes

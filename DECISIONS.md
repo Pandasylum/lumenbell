@@ -180,3 +180,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre III, intro et outro animées : mêmes plans et légendes, chaque personnage a un geste ; ils passent derrière les bornes du chemin · docs/decisions/2026-12-23-c3-cines.md
 - 2026-12-23 · Chapitre III, tenirs : même durée en Normal et en Difficile, plus courte en Facile ; garde prise dès l'appel, il reste toujours 0,3 s avant la fatigue (même règle qu'au C4) · docs/decisions/2026-12-23-c3-sorts-gestes.md
 - 2026-12-23 · Chapitre II, mort de la Sans-Fond animée et codée : 13,8 s, elle s'accroche au Phare, tombe, rampe vers le Veilleur, se rompt ; la lumière volée monte au ciel · docs/decisions/2026-12-23-mort-sans-fond.md
+- 2026-12-23 · Chapitre II, intro et outro animées et codées, durées et textes inchangés ; le Cerf du dernier plan est celui du Chapitre III, assemblé depuis ses sources · docs/decisions/2026-12-23-c2-intro-outro.md
