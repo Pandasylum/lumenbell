@@ -16,11 +16,12 @@ function lui(c,s,q){const t=s.t,D=UM.doigts(s),k=q.h,hv=q.hv||(()=>k),osc=T=>Mat
     pl:[lp(q.pl||-34,8+6*w,k),lp(0,-7,k),-.5*k+.1*w],pp:[lp(q.pp||27,31+8*w,k),lp(0,-2,k),-.42*k+.12*w]});
   /* l'encre entre par les points d'attache, et coule */if(q.enc>0){x.save();x.globalCompositeOperation='source-atop';r.att.forEach((p,i)=>{const R0=(i===2?11:i===1||i===3?23:30)*q.enc*(1+.08*Math.sin(t*2.3+i)),g=x.createRadialGradient(p[0],p[1],1,p[0],p[1],R0+1);g.addColorStop(0,'rgba(5,4,12,.96)');g.addColorStop(.55,'rgba(9,7,20,.72)');g.addColorStop(1,'rgba(9,7,20,0)');x.fillStyle=g;x.fillRect(p[0]-R0,p[1]-R0,2*R0,2*R0);if(i!==2)for(let j=0;j<4;j++){const a=1.57+(j-1.5)*.5+.12*Math.sin(t*1.7+i+j),l=(26+((i*7+j*11)%19))*q.enc,L=[];for(let n=0;n<=6;n++){const u=n/6;L.push([p[0]+Math.cos(a)*l*u+3*Math.sin(u*7+i+j+t*.8)*u,p[1]+Math.sin(a)*l*u])}for(let n=0;n<6;n++)ligne(x,[L[n],L[n+1]],'rgba(6,5,14,.92)',3.6*(1-n/6)+.5)}});x.restore()}
   c.drawImage(OF,PX-190,GY-300,W/z,H/z);if(r.lt>.05)lueur(c,r.lan[0],r.lan[1],70+(q.ec||0)*150,(.5*r.lt+(q.ec||0)*.5)*(q.lant==null?1:q.lant),'232,240,255');return r}
-const lieu=(c,s,son,cy)=>umb(()=>{LI.fond(c);LI.feux(c,s.t,s);LI.cloche(c,s.t,son||0,cy||0);LI.brume(c,s.t);if(son)LI.onde(c,cy);LI.souffle(c,s.t,s);LI.pierres(c,s.t,s,0);LI.grains(c,s.t,s)});
+/* les tours gardées répondent à chaque coup, l'une après l'autre */const rep=(son,cy)=>x=>{let r=0;if(son)for(let k=0;k<4;k++){const d=cy-2-k*.95-.4-Math.abs(x-785)/900;if(d>0&&d<1.7)r=Math.max(r,Math.pow(1-d/1.7,1.3))}return r};
+const lieu=(c,s,son,cy)=>{SL.fond(c,s.t,s,{rep:rep(son,cy)});SL.cloche(c,s.t,son||0,cy||0);SL.rais(c,s.t,s);umb(()=>{LI.brume(c,s.t);if(son)LI.onde(c,cy);LI.souffle(c,s.t,s);LI.pierres(c,s.t,s,0);LI.grains(c,s.t,s)})};
 const veil=(c,t,pose,o)=>{c.fillStyle='rgba(3,2,8,.4)';c.beginPath();c.ellipse(150,GY+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,150,GY,pose||'idle',t,{id:'p',lanternCol:'#ffe066',...o})};
-const devant=(c,s)=>umb(()=>{UM.agrippe(c,s);UM.tetes(c,s);LI.pierres(c,s.t,s,1);LI.cadre(c)});
+const devant=(c,s)=>umb(()=>{UM.agrippe(c,s);UM.tetes(c,s);LI.pierres(c,s.t,s,1)})||SL.cadre(c);
 /* caméra : elle ne sort jamais du décor peint */
-const cam=(c,t,X,Y,z,sh)=>{X+=Math.sin(t*47)*sh;Y+=Math.cos(t*39)*sh*.7;const hw=600/z,hh=270/z;X=hw>=650?480:Math.max(-170+hw,Math.min(1130-hw,X));Y=Math.max(-140+hh,Math.min(540-hh,Y));c.translate(480,270);c.scale(z,z);c.translate(-X,-Y)};
+const cam=(c,t,X,Y,z,sh)=>{X+=Math.sin(t*47)*sh;Y+=Math.cos(t*39)*sh*.7;const hw=600/z,hh=270/z;X=hw>=650?480:Math.max(-170+hw,Math.min(1130-hw,X));Y=Math.max(-140+hh,Math.min(540-hh,Y));SL.cx=X;c.translate(480,270);c.scale(z,z);c.translate(-X,-Y)};
 const vign=c=>{const g=c.createRadialGradient(560,250,300,560,250,760);g.addColorStop(0,'rgba(8,7,16,0)');g.addColorStop(1,'rgba(8,7,16,.62)');c.fillStyle=g;c.fillRect(-170,0,1300,540)};
 /* ---------- la prise ---------- */
 function prise(c,t){const u=t%RT.d,R=RT,rom=u-R.cede,/* il sort pendant que la chaîne se tend */cy=u<1.6?0:Math.min(6.4,.7+(u-1.6)*.86),
@@ -47,5 +48,7 @@ function cloche(c,t){const s0=UM.etat(t,'cloche'),son=s0.son,cy=s0.cy,tb=x=>ez(c
   c.save();cam(c,t,lp(486,440,son),lp(262,264,son),lp(.98,1.14,son),(cy>2?6*Math.exp(-((cy-2)%.95)*4)*son:0));lieu(c,s,son,cy);umb(()=>UM.draw(c,s));
   const lv=bosse(cy,3.5,4.3,5.9,6.7);const p=lui(c,s,{h:1-tombe,hv:d=>1-tb(cy-d),ch:0,bras:(1-tombe)*(1-.0*lv),ra:-.34*bosse(cy,2.2,2.6,3.2,4)+.02,oe:1-son,enc:1-.86*son,a:.05-.12*rep+.06*lv,by:17*rep,pl:-40,pp:24,lant:.55+.45*son,ec:son*(.55+.45*Math.sin(t*2.7)),vent:.6*rep});umb(()=>UM.fils(c,s,p.att));devant(c,s);veil(c,t,cy>2.2&&cy<6.6?'raise':'idle',{});
   if(son>0){c.fillStyle=`rgba(255,255,255,${.08*son*(.6+.4*Math.sin(t*7))})`;c.fillRect(-170,-140,1300,680)}c.restore();vign(c)}
-const V=[['La chaîne cède, les fils le prennent',c=>0,prise],['Possédé',0,(c,t)=>tenu(c,t,0)],['Possédé, de près',0,(c,t)=>tenu(c,t,1)],['La cloche le rend à lui-même',0,cloche]];
-return{plans:V.map(v=>({lab:v[0]})),init(){PR.init();umb(()=>{UM.init();LI.init()})},draw(c,i,t){c.save();c.beginPath();c.rect(-170,0,1300,540);c.clip();V[i][2](c,t);c.restore()}};
+/* ---------- la salle seule ---------- le puits est ouvert, il n'est pas encore sorti ; la caméra se promène */
+function salle(c,t){const a=.5-.5*Math.cos(t*TAU/26),s=etat(0,t,{gen:0});c.save();cam(c,t,lp(410,560,a),lp(252,262,a),lp(1.02,1.12,a),0);lieu(c,s);SL.cadre(c);veil(c,t);c.restore();vign(c)}
+const V=[['La salle',0,salle],['La chaîne cède, les fils le prennent',c=>0,prise],['Possédé',0,(c,t)=>tenu(c,t,0)],['Possédé, de près',0,(c,t)=>tenu(c,t,1)],['La cloche le rend à lui-même',0,cloche]];
+return{plans:V.map(v=>({lab:v[0]})),init(){PR.init();umb(()=>{UM.init();LI.init()});SL.init()},draw(c,i,t){c.save();c.beginPath();c.rect(-170,0,1300,540);c.clip();V[i][2](c,t);c.restore()}};
