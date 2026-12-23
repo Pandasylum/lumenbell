@@ -9,6 +9,7 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 - Un œil en éclipse : disque noir, anneau blanc. Une barbe de bras mous, une couronne de sept pointes dont une cassée.
 - Quatre bras : deux agrippent la margelle, un tient le Premier par des fils, un reste pris dans la dernière chaîne. Les autres chaînes sont rompues.
 - Dans son ventre, six lumières déjà mangées, aux teintes des chapitres I à VI. Le blanc du Premier remonte par les fils.
+- Peau détaillée comme celle de la forme finale, à la demande de Kevin (1 h 36) : rides, pores, veines, maillons avalés, cornes et griffes striées. Dosage à valider.
 - Matière : encre presque noire, contour donné par la lumière blanche. Il se détache ainsi du violet du Chapitre VI.
 
 ## Scènes de la planche
@@ -20,7 +21,7 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 ## Phase finale : la forme finale
 L'Umbryn est validé par Kevin le 23 déc. 2026 (1 h 28, « OMFG géniux »), sur la planche `docs/planches/umbryn-plus.html` (mêmes sources). **La salle ne l'est pas** (1 h 29 : « pas encore tout à fait confirmé, juste l'umbryn »).
 - La dernière chaîne casse, il sort entier du puits. L'éclipse devient son œil, dans une fente géante bordée de dents ; ses mains se referment de chaque côté.
-- Détails ajoutés à sa demande (1 h 28, « un peu de détails, léger ») : rides, pores, veines, maillons avalés par la chair, entailles des doigts, stries des griffes et des crocs.
+- Détails ajoutés à sa demande (1 h 28, « un peu de détails, léger ») : rides, pores, veines, maillons avalés par la chair, entailles des doigts, stries des griffes et des crocs. Validés à 1 h 36 (« parfait »).
 - Trois scènes, avec la barre des temps : la dernière chaîne (24 s), face à l'œil (18 s), les cloches répondent (14 s).
 
 ## Non retenues
