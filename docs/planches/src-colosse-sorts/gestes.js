@@ -27,30 +27,33 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
   [1.31,{H:[-122,8],hx:-32}],[1.48,{hx:-12,hy:24,b:-.1,v:-.08,a:-.1,te:.06,ja:10,H:[-70,-52],N:[24,-14],P:[0,0,0]}],[1.62,{te:-.14,N:[-2,-24],no:.8}],
   ...recul(1.67,.75,{hx:4,hy:18,b:-.02,v:0,a:.04,te:-.2,H:[-26,-72],N:[-6,-26],F:[-34,0,0],ja:12}),
   [1.95,{F:[-34,0,0]}],[2.03,{F:[-18,-16,0]}],[2.12,{F:[0,0,0]},'i']]);
- /* le marteau : il le tire de son dos d'une main par-dessus l'épaule, l'autre bras vise le Veilleur ; le tronc se plie, la main passe au-dessus de la tête, la seconde main se referme sur le manche juste avant le choc.
-    m : main sur le manche ; ma : angle du manche ; mg : longueur jusqu'à la masse ; gN, gF : prise de la main proche, de la lointaine ; mt : 1, le marteau est encore dans son dos ; bh : boule rangée à la hanche. Le choc vise le même point que dans le jeu */
- const DG_=Math.PI/180,MA0={m:[94,-256],ma:-62*DG_,mg:50,gN:0,gF:0,mt:1,bh:0,sw:-1},ARM={hx:26,hy:8,b:.07,v:.1,a:.2,te:-.2,ja:9,no:0,m:[92,-326],ma:78*DG_,mg:205,sw:1,pr:-.42,pl:-.1,wL:.18,wR:.12,q:[6,-10,26,-30,30,-70]};
+ /* le marteau, à deux mains : il l'empoigne par-dessus l'épaule, le fait glisser jusqu'à l'armé, la masse calée derrière l'épaule. Le coup part du pied : bassin, tronc, épaule, mains, et la masse arrive en dernier.
+    Les mains passent sous le menton, jamais devant le visage. m : main proche sur le manche ; ma : angle du manche ; mg : longueur jusqu'à la masse ; gN, gF : prise de la main proche, de la lointaine (en bout de manche) ; mt : 1, le marteau est encore dans son dos ; bh : boule à la hanche ; sw, se : côté du coude proche, lointain ; dF, dN : épaules, el : largeur du tronc, il tourne. Le choc vise le même point que dans le jeu */
+ const DG_=Math.PI/180,MA0={m:[94,-256],ma:-62*DG_,mg:50,gN:0,gF:0,mt:1,bh:0,sw:-1,se:-1,dF:0,dN:0,el:0};
+ /* l'armé : le poids sur la jambe arrière, le buste tourné, les deux mains à l'épaule */
+ const ARM={hx:26,hy:16,b:.05,v:.08,a:.13,te:-.2,ja:6,dF:20,dN:8,el:-.05,m:[86,-196],ma:-38*DG_,mg:158,gN:1,gF:1,mt:0,sw:-1,se:1,pr:-.12,pl:.1,wL:.14,wR:.1,q:[4,-6,20,-20,22,-50]};
+ /* un coup : t0 choc, F0 et F1 pied lointain avant et après, y hauteur du coup, k ampleur, av angle du manche au choc */
+ const coup=(t0,F0,F1,y,k,av)=>[
+  [t0-.36,{F:[F0,0,0]}],[t0-.22,{F:[(F0+F1)/2,-26*k,.28]}],[t0-.1,{F:[F1,0,0]},'i'],
+  [t0-.2,{hx:30*k,hy:14,b:.06*k,v:.1*k,a:.16*k,m:[90,-200],ma:-32*DG_,mg:158,dN:12,dF:22,te:-.24}],
+  /* du pied à la masse : le bassin est déjà passé quand les mains partent, et tout accélère jusqu'au choc, sans temps mort */
+  [t0-.15,{m:[78,-186],ma:-36*DG_,mg:162,dN:4,dF:20}],[t0-.12,{a:.1,v:.05,te:-.18}],[t0-.05,{hx:-20,hy:22,b:-.09}],
+  [t0,{hx:-32,hy:25,b:-.12,v:-.09,a:-.12,te:-.1,ja:17,m:[-76,y],ma:av*DG_,mg:176,dN:-50,dF:4,el:.04,pr:.12,pl:-.06,wL:-.16,wR:-.12,P:[-4,-8,.3]},'i'],[t0+.07,{q:[6,-34,84,-76,60,-130]},'o']];
  const MARTEAU=P_([[0,{...MA0}],
-  [.1,{hx:-4,hy:8,b:-.02,a:-.05,te:.04}],[.24,{bh:1,H:[40,-6],hg:0}],[.02,{bh:0}],[.04,{H:[0,0]}],
-  /* la main cherche le manche derrière l'épaule */
-  [.3,{hx:10,hy:10,b:.02,v:.03,a:.05,te:-.02,N:[0,-60],no:.8,sw:0}],[.42,{N:[-14,-140],gN:1,mt:1,sw:1,no:.2,m:[94,-256],ma:-62*DG_,mg:50}],[.3,{gN:0}],[.43,{mt:0}],
-  [.62,{hx:20,hy:4,b:.05,v:.07,a:.13,te:-.12,m:[96,-318],ma:-8*DG_,mg:130,pr:-.3,H:[-30,-70],ho:.7}],
-  [.84,{...ARM,H:[-62,-96],ho:.9}],[.9,{...ARM,H:[-66,-100],hx:30}],[.5,{F:[0,0,0]}],[.7,{F:[8,-18,.2]}],[.9,{F:[4,-26,.3]}],
-  /* le premier coup : le pied tombe, le bassin part, le tronc se plie, la masse passe en dernier */
-  [1.02,{F:[-30,0,0],hx:-2,b:-.03},'i'],[1.02,{v:.05,a:.1,m:[70,-338],ma:20*DG_,te:-.1}],[1.1,{m:[4,-352],ma:-82*DG_,mg:210,b:-.12,v:-.08,a:-.1,hy:18,te:0,H:[-60,-120],gF:0}],
-  [1.155,{m:[-84,-330],ma:-160*DG_,gF:0}],
-  [1.2,{hx:-30,hy:32,b:-.2,v:-.22,a:-.3,te:.42,ja:18,m:[-164,-256],ma:-245*DG_,mg:218,gF:1,ho:0,pr:.2,pl:.1,wL:-.1,wR:-.1},'i'],[1.2,{F:[-30,0,0],P:[-4,-8,.3]}],[1.26,{q:[6,-40,90,-90,60,-150]},'o'],
-  /* la barrière tient : le choc remonte dans les bras, il s'en sert pour relever la masse */
-  [1.28,{hx:-24,hy:34,te:.3,m:[-160,-248],ma:-238*DG_,mg:214}],[1.38,{hx:-12,hy:22,b:-.12,v:-.12,a:-.16,te:.02,m:[-130,-300],ma:-188*DG_,mg:205,gF:1,ja:12}],
-  [1.46,{gF:0,m:[-54,-344],ma:-120*DG_,H:[-70,-110],P:[0,0,0]}],[1.56,{m:[50,-342],ma:-30*DG_,b:0,v:.02,a:.04}],[1.72,{...ARM,H:[-60,-92],ho:.8,te:-.16}],[1.7,{F:[-30,0,0]}],
-  /* il pèse dessus, plus long, plus haut */
-  [1.95,{hx:32,hy:5,b:.09,v:.12,a:.24,te:-.24,ma:86*DG_,m:[96,-324],ja:14,pr:-.48,H:[-70,-104],F:[-26,-22,.25]}],[2.05,{hx:32,b:.09,v:.12,a:.24,m:[96,-324],ma:84*DG_,mg:205,H:[-70,-104],F:[-24,-26,.3],pr:-.48}],
-  [2.17,{F:[-44,0,0],hx:-6,b:-.04},'i'],[2.17,{v:.05,a:.1,m:[70,-338],ma:20*DG_,te:-.1}],[2.25,{m:[4,-352],ma:-82*DG_,mg:205,b:-.12,v:-.08,a:-.1,hy:18,te:0,H:[-60,-120],gF:0}],[2.305,{m:[-84,-330],ma:-150*DG_,gF:0}],
-  [2.35,{hx:-34,hy:30,b:-.2,v:-.2,a:-.28,te:.44,ja:18,m:[-166,-268],ma:-234*DG_,mg:155,gF:1,ho:0,pr:.2,pl:.1,wL:-.1,wR:-.1},'i'],[2.35,{F:[-44,0,0],P:[-4,-8,.3]}],[2.41,{q:[6,-40,90,-90,60,-150]},'o'],
-  /* repoussé encore : il ramène la masse par-dessus l'épaule et la range, la boule revient au poing */
-  [2.45,{hx:-26,hy:30,m:[-146,-280],ma:-222*DG_,mg:180,gF:1,te:.06}],[2.54,{gF:0,m:[-96,-326],ma:-160*DG_,mg:190,b:-.1,v:-.1,a:-.14,ja:10,P:[0,0,0]}],[2.64,{m:[30,-344],ma:-60*DG_,mg:160,hx:-8,hy:16,b:-.02,v:-.02,a:-.02,H:[-10,-30],ho:.2}],
-  [2.76,{m:[92,-292],ma:-52*DG_,mg:90,hx:6,hy:8,te:-.04,ja:4,pr:-.2,pl:0}],[2.86,{gN:1,mt:0,m:[94,-256],ma:-62*DG_,mg:50,bh:1,sw:1,N:[-14,-140]}],[2.87,{mt:1}],[2.94,{gN:0,no:.6}],[3.02,{N:[10,-60],sw:0}],
-  [2.7,{F:[-44,0,0]}],[2.8,{F:[-22,-18,0]}],[2.9,{F:[0,0,0]},'i'],[3.02,{bh:0}],[3.14,{...N0,...MA0}],
+  [.02,{bh:0}],[.04,{H:[0,0]}],[.1,{hx:-5,hy:9,b:-.02,a:-.05,te:.04}],[.22,{bh:1,H:[34,-10]}],
+  /* la main proche va chercher le manche, l'épaule monte avec elle */
+  [.26,{hx:8,hy:10,b:.02,v:.03,a:.05,te:-.04,N:[2,-60],no:.8,sw:0,dN:6}],[.34,{gN:0,mt:1}],[.4,{gN:1,mt:1,sw:1,no:.2,N:[-14,-140],pr:-.22,m:[94,-256],ma:-62*DG_,mg:50}],[.41,{mt:0}],
+  /* il le lève de son dos, la main glisse sur le manche, l'autre vient le prendre en bout */
+  [.54,{m:[98,-268],ma:-60*DG_,mg:112,sw:1,pr:-.26,hx:18,hy:6,b:.04,v:.06,a:.1,te:-.14,H:[70,-10],ho:.5,gF:0,se:-1}],[.72,{...ARM}],[.9,{...ARM,hx:29,m:[88,-198],ma:-34*DG_}],[.6,{F:[0,0,0]}],
+  ...coup(1.2,0,-32,-104,1,-197),
+  /* bloqué : le choc remonte dans les bras et le redresse, puis il ramène la masse à l'épaule par le même chemin */
+  [1.25,{hx:-28,hy:28,te:-.2,m:[-68,-104],ma:-196*DG_,mg:176,a:-.09}],[1.34,{hx:-14,hy:24,b:-.07,v:-.05,a:-.04,te:-.16,ja:9,m:[-44,-116],ma:-172*DG_,mg:172,dN:-24}],[1.44,{hx:4,hy:20,b:-.02,v:-.01,a:.0,m:[8,-138],ma:-112*DG_,mg:168,dN:-10,dF:10,P:[0,0,0]}],
+  [1.56,{hx:16,hy:16,b:.03,v:.05,a:.08,te:-.14,m:[60,-174],ma:-62*DG_,mg:162}],[1.72,{...ARM}],[1.84,{F:[-32,0,0]}],[1.9,{hx:32,a:.15,ma:-32*DG_,m:[90,-200]}],
+  ...coup(2.35,-32,-46,-112,1.15,-172),
+  /* repoussé : il laisse la masse revenir sur l'épaule et la range, la boule revient au poing */
+  [2.4,{hx:-28,hy:27,te:-.2,m:[-68,-112],ma:-170*DG_,mg:174}],[2.5,{hx:-6,hy:22,b:-.05,v:-.05,a:-.06,ja:8,m:[-32,-126],ma:-140*DG_,mg:168,gF:1,dN:-16}],[2.6,{hx:6,hy:14,b:.0,v:.02,a:.03,te:-.1,m:[44,-166],ma:-84*DG_,mg:150,gF:1,P:[0,0,0],dN:0}],
+  [2.6,{se:1}],[2.74,{se:-1}],[2.7,{gF:0,H:[60,-6],ho:.4,m:[88,-236],ma:-62*DG_,mg:112,sw:1}],[2.84,{gN:1,mt:0,m:[94,-256],ma:-62*DG_,mg:50,bh:1,sw:1,N:[-14,-140],pr:-.2}],[2.85,{mt:1}],[2.92,{gN:0,no:.6}],[3.0,{N:[8,-60],sw:0}],
+  [2.66,{F:[-46,0,0]}],[2.77,{F:[-22,-18,0]}],[2.88,{F:[0,0,0]},'i'],[3.0,{bh:0}],[3.14,{...N0,...MA0}],
   ...recul(3.3,1,{...N0,ja:0,H:[0,0],N:[0,0],F:[0,0,0]})]);
  /* le souffle : il se remplit jusqu'aux épaules, puis tout le corps se vide vers l'avant et tient contre la poussée */
  const SOUFFLE=P_([
@@ -151,14 +154,17 @@ const GST=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,rouleau,heurt}=DEF,L0=COLOSSE
  const org=()=>geste&&Q&&!R?[QB[0]+17,Q.by+185*FD_S,FD_S,2]:R?[R.bx+C3X,D,C3,3]:[BX+COL_V.ox+Math.max(-34,Math.min(34,(CW.fF+CW.fN)/2)),D,COL_S,1];
  /* le marteau dans ses mains : la main ne quitte jamais le manche, la masse arrive exactement où le jeu la fait arriver */
  const BRAS=130;
- function manche(p,d,t,ex,ey,s,sx,sy){const S=COLOSSE.os(p),A0=S.A(94,-256),k=cl(d.mt);p.bo=1-cl(d.bh);p.hg=p.bo>.5?1:0;p.ns=d.sw;
-  let m=[d.m[0]+d.hx*0,d.m[1]],a=d.ma,g=d.mg;const u=[m[0]-S.near[0],m[1]-S.near[1]],l=Math.hypot(u[0],u[1]);if(l>BRAS){m=[S.near[0]+u[0]*BRAS/l,S.near[1]+u[1]*BRAS/l]}
+ function manche(p,d,t,ex,ey,s,sx,sy){p.dF=(p.dF||0)+d.dF;p.dN=(p.dN||0)+d.dN;p.el=(p.el||1)+d.el;const S=COLOSSE.os(p),A0=S.A(94,-256),nr=S.A(70+p.dN/p.el,-215),fr=S.A(-70+p.dF/p.el,-215);p.bo=1-cl(d.bh);p.hg=p.bo>.5?1:0;p.ns=d.sw;p.hs=d.se;
+  const borne=(m,o,r)=>{const u=[m[0]-o[0],m[1]-o[1]],l=Math.hypot(u[0],u[1]);return l>r?[o[0]+u[0]*r/l,o[1]+u[1]*r/l]:m};
+  let m=borne(d.m,nr,BRAS),a=d.ma,g=d.mg;const gn=cl(d.gN),gf=cl(d.gF),PR=34;
   /* visée : le point d'impact du jeu, bloqué sur la barrière ou sur le Veilleur */
-  for(const [i,t0] of [[0,1.2],[1,2.35]]){const f=t<=t0?cl(1-(t0-t)/.1):1-ez((t-t0)/.1);if(f<=0)continue;const blk=(i?G.sw.p2:G.sw.p1)||(t<t0&&G.pl.s==='act'),X=PX+(blk?MK_HIT.bar+MK_HIT.pointe*COL_S:MK_HIT.x),Y=DECK+(i?MK_HIT.haut:MK_HIT.bas),q=[(X-ex)/s-sx,(Y-ey)/s-sy],dx=q[0]-m[0],dy=q[1]-m[1];let b=Math.atan2(dy,dx);while(b>a+Math.PI)b-=TAU;while(b<a-Math.PI)b+=TAU;a=lerp(a,b,f);g=lerp(g,Math.min(232,Math.hypot(dx,dy)),f)}
-  const sr=S.ang-62*DG_;if(k>=.5){m=A0;a=sr;g=50}else if(d.mg<60&&t<1||d.mg<60&&t>2.8){const w=cl((60-d.mg)/10);m=mix2(m,A0,w);a=lerp(a,sr,w)}
-  const D0=[cos(a),sin(a)],T=[m[0]+D0[0]*g,m[1]+D0[1]*g];p.dosM=0;p.ham={x:T[0],y:T[1],a};p.hamDer=a>-75*DG_;p.main=m;
-  const gn=cl(d.gN),gf=cl(d.gF);p.N=mix2(p.N,m,gn);p.ng=gn;let e=45;for(const x of [45,36,28,60])if(Math.hypot(m[0]+D0[0]*x-S.far[0],m[1]+D0[1]*x-S.far[1])<132){e=x;break}
-  p.H=mix2(p.H,[m[0]+D0[0]*e,m[1]+D0[1]*e],gf);if(gf>.5)p.hg=1}
+  for(const [i,t0] of [[0,1.2],[1,2.35]]){const f=t<=t0?Math.pow(cl(1-(t0-t)/.05),3):1-ez((t-t0)/.12);if(f<=0)continue;const blk=(i?G.sw.p2:G.sw.p1)||(t<t0&&G.pl.s==='act'),X=PX+(blk?MK_HIT.bar+MK_HIT.pointe*COL_S:MK_HIT.x),Y=DECK+(i?MK_HIT.haut:MK_HIT.bas),q=[(X-ex)/s-sx,(Y-ey)/s-sy];
+   const r=Math.hypot(q[0]-m[0],q[1]-m[1]),w=Math.max(0,r-226)*f/r;m=borne([m[0]+(q[0]-m[0])*w,m[1]+(q[1]-m[1])*w],nr,BRAS);const dx=q[0]-m[0],dy=q[1]-m[1];let b=Math.atan2(dy,dx);while(b>a+Math.PI)b-=TAU;while(b<a-Math.PI)b+=TAU;a=lerp(a,b,f);g=lerp(g,Math.min(232,Math.hypot(dx,dy)),f)}
+  const sr=S.ang-62*DG_,w=cl(d.mt)>=.5?1:cl((112-d.mg)/62);m=mix2(m,A0,w);a=lerp(a,sr,w);g=lerp(g,50,w);
+  /* la main lointaine tient le bout du manche : si elle ne l'atteint pas, tout le manche se rapproche */
+  let D0=[cos(a),sin(a)],B0=[m[0]-D0[0]*PR,m[1]-D0[1]*PR];if(gf>0&&w<1){const q=borne(B0,fr,BRAS);m=[m[0]+(q[0]-B0[0])*gf*(1-w),m[1]+(q[1]-B0[1])*gf*(1-w)];B0=[m[0]-D0[0]*PR,m[1]-D0[1]*PR]}
+  p.dosM=0;p.ham={x:m[0]+D0[0]*g,y:m[1]+D0[1]*g,a};p.hamDer=d.mg<111;p.hamAv=a<-66*DG_&&gf>.5;p.main=m;
+  p.N=mix2(p.N,m,gn);p.ng=gn;p.H=mix2(p.H,B0,gf);if(gf>.5)p.hg=1}
  const mix2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function dessine(c,o){const g=cours();if(!g)return L0(c,o);
   const T=c.getTransform(),[X0,Y0,s,ph]=org(),ex=((T.e-M0.e)/M0.a),ey=((T.f-M0.f)/M0.d),d=g.K(g.t),sx=(X0-ex)/s+d.rx,sy=(Y0-ey)/s+d.ry,p=base(o,ph);
