@@ -430,3 +430,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, mort du Colosse : le Veilleur lui saute dessus, tranche ses ailes et frappe au cœur ; il s'écroule, se redresse à genoux sans arme, et la pierre monte jusqu'à ses yeux.
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
+
+- C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
+- C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
