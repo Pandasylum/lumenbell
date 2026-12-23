@@ -419,3 +419,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV : sur la page des carnets, une enclume et une chaîne en tête et un nom en signes anciens ; à l'entrée, on voit enfin le Frère tendre la main vers la lanterne.
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
+
+- Leçons : au Chapitre IV, plus de leçon en Épreuve ni à « Réessayer la phase » ; au Chapitre I, le bouton ne bat plus après une leçon quittée.

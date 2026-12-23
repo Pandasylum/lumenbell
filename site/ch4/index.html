@@ -5845,7 +5845,7 @@ function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&leco
   if((SOUV3[S.dk][G.part]||[]).includes(G.n)&&G.vuSouv!==G.part+'-'+G.n){G.vuSouv=G.part+'-'+G.n;m='souv '+m}
   if(S.dk==='hard'&&G.part>1&&GEST[m.split(' ').pop()]==='tap'&&(G.part===3||G.n%3===2))m+=' arrache';
   lance3(o,0,m)}
-function lecon3(){const G=S.g3;if(G.lecon||S.dk==='hard')return false;G.lecon=true;const sg=P3.seg('arch',coups3('souv'),null,{});sg.rage=0;sg.ok=sg.parf=0;pose3(sg);return true}
+function lecon3(){const G=S.g3;if(G.lecon||S.d.trial||S.dk==='hard')return false;G.lecon=true;const sg=P3.seg('arch',coups3('souv'),null,{});sg.rage=0;sg.ok=sg.parf=0;pose3(sg);return true}
 function colere3(){son(S.g3.part===1?'scribe':'hurle');TF.rage();secoue(CHOC.rage)}
 const suiv3=b=>{const L=S.g3.sg.beats,x=L.slice(L.indexOf(b)+1).find(q=>!['rien','libre'].includes(GEST[q.k]));return x?x.t-temps3():99};
 function arrete3(b,parf,tenu){const sg=S.g3.sg;b.res='ok';b.tr=temps3();LB.hero.stopped(S.pl,tenu);if(GEST[b.k]==='saut')LB.hero.saute();sg.ok++;if(parf){sg.parf++;S.perfects++}son('arret');LB.parfait.arret(P3.VX+70,P3.HY-90,P3.HY+4,parf,sg.parf===sg.ok&&!sg.rate)}
@@ -6021,7 +6021,8 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;if(S.ph===1)leconFaite=true;   
+  entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 function tenueQuiVient(){if(S.mode!=='play'||S.paused)return false;

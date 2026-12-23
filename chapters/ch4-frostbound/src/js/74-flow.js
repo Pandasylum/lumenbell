@@ -25,7 +25,8 @@ function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r|
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
 /* on reprend au début de la phase ; en phase III, une défaite contre le Grand Blanc (1 ou 2) reprend au Grand Blanc 1 */
-function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;entre(S.ph);if(p>1)reprend3();combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);const p=S.g3?S.g3.part:0;if(S.ph===1)leconFaite=true;   /* jamais de leçon à une reprise (comme le C1) */
+  entre(S.ph);if(p>1)reprend3();combat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 /* le geste qui vient est-il une tenue ? (réglage « tenir en deux appuis », LB.input) */
