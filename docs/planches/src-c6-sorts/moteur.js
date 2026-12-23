@@ -67,6 +67,50 @@ const boule=(c,t,k,X,av)=>{const b=k.boule;if(!b||t<k.t||t>=k.hit)return;const p
   if(vit>120)LB.fx.ruban(c,v=>f(1-v)[0],v=>f(1-v)[1],0,1,(b.R/24)*p[2],t,av?RUBO:RUBV);
   /* des éléments arrachés à la boule, sur le chemin qu'elle vient de prendre */if(vit>160)for(let i=0;i<9;i++){const l=.03+.11*(i+H2(i,61))/9;if(x-l<0)continue;const z=boulePos(k,X,t-l);c.globalAlpha=g0*(1-l/.16)*(av?1:.6);b.puce(c,z[0]+(H2(i,62)-.5)*40,z[1]+(H2(i,63)-.5)*40,x*9+i,.34*(1-l*4)*p[2])}
   c.globalAlpha=g0;VO.noyau(c,b.mat,p[0],p[1],r,{seed:3,time:t*3});if(av)LB.fx.lames(c,p[0],p[1],r*.8,r*1.75,9,t*5,3.4,OR3);else{c.save();c.globalAlpha=g0*.42;c.fillStyle=T('ombre',.05);c.beginPath();c.arc(p[0],p[1],r*1.04,0,TAU);c.fill();c.restore()}};
+/* ---- la ronde, puis la boule ---- (Kevin, 23 déc., 17 h 50) ce qui tourne autour du Veilleur dit « tiens », la boule qui se remplit dit « relâche ».
+   o = {e0 le boss lance, t0 la ronde se ferme (le tenir s'ouvre), tp tout est dans la boule, tr relâchée, C, R, mat, puce(c,x,y,angle,taille), src(i,X) départ, k taille, ry profondeur, sil couleur du sillage}.
+   Les éléments entrent par la droite, passent devant lui bas et grands, derrière lui petits et sombres ; ils quittent la ronde par derrière, un à un, pour se ranger dans la boule. */
+const RD={n:16,rx:90,ry:22,h:62,w:4.6,entre:.55,serre:.35,trajet:.34};
+const ronde=o=>{const N=o.n||RD.n,k0=o.k||1,TD=o.t0+RD.serre,fin=o.tp-RD.trajet-.04,CX=HX+4,CY=HY-RD.h,mod=a=>((a%TAU)+TAU)%TAU,E=[],
+ dep=i=>o.e0+(o.t0-.3-o.e0)*((i*7)%N)/N,phi=t=>RD.w*(t-o.e0);
+ for(let i=0;i<N;i++)E.push({i,d:dep(i),th:i/N*TAU});
+ [...E].sort((a,b)=>mod(b.th+phi(TD))-mod(a.th+phi(TD))).forEach((q,r)=>{q.b=lp(TD,fin,r/(N-1))});
+ const pt=(q,t,X)=>{const u=S01(t,q.d,RD.entre),e=ez(u),fi=mod(q.th+phi(q.d+RD.entre)),a=t<q.d+RD.entre?fi*e:fi+RD.w*(t-q.d-RD.entre),m=Math.sin(a),s=u<1?o.src(q.i,X):null,v=S01(u,0,.5),O=[CX+Math.cos(a)*RD.rx,CY+m*RD.ry+(q.i%3-1)*13];
+  let x=s?lp(s[0],O[0],ez(v)):O[0],y=s?lp(s[1],O[1],ez(v)):O[1],k=k0*(.86+.3*m)*lp(.5,1,ez(S01(u,0,.4))),av=m>=0||v<1;const an=Math.atan2(Math.cos(a)*RD.ry,-m*RD.rx),z=S01(t,q.b,RD.trajet);
+  if(z>0){const g=ez(z),r=o.R*.82*plein(t),b=q.i*2.4+t*5.2;x=lp(x,o.C[0]+Math.cos(b)*r,g);y=lp(y,o.C[1]+Math.sin(b)*r*.8,g);k=lp(k,.42*(o.kb||1),g);if(z>.55)av=Math.sin(b)>0;return{x,y,k,av,a,an:z<1?an+PI*0:b+PI/2,z,m:lp(m,1,g),u}}
+  return{x,y,k,av,a,an,z:0,m,u}},
+ plein=t=>.2+.8*ez(S01(t,TD+.12,o.tp-TD-.12));
+ const el=(c,t,X,av)=>{const g0=c.globalAlpha;for(const q of E){if(t<q.d)continue;const p=pt(q,t,X);if(p.av!==av)continue;c.globalAlpha=g0*(p.z>=1?1:lp(.6,1,cl(p.m*1.4+.7)))*S01(t,q.d,.08);
+   if(p.u>=1&&p.z<.3)LB.fx.virgule(c,CX,CY+(q.i%3-1)*13,RD.rx,RD.ry,p.a-.55,p.a-.06,(1.5+.9*p.m)*(1-p.z*3),o.sil||T('lum',.5,.6));
+   o.puce(c,p.x,p.y,p.z>=1?p.an:p.an+(o.queue&&p.z<=0?PI:0),p.k)}c.globalAlpha=g0};
+ const act=t=>t>=o.e0&&t<o.tr;
+ return{mil(c,t,X){if(act(t))el(c,t,X,false)},
+ dev(c,t,X){if(!act(t))return;const pl=t>=o.tp,B=[o.C[0]+(pl?Math.sin(t*70)*2:0),o.C[1]+(pl?Math.cos(t*83)*1.6:0)],r=o.R*plein(t)*S01(t,TD+.1,.15);if(r>1)VO.noyau(c,o.mat,B[0],B[1],r,{seed:9,time:t});el(c,t,X,true);if(r>1)VO.noyauDessus(c,o.mat,B[0],B[1],r,pl?S01(t,o.tp,.3):0,9)}}};
+/* ---- le cri qui explose autour de lui ---- (Kevin, 23 déc., 17 h 51 : « un souffle qui explose tout autour du veilleur, genre le cri du cerf ») même lecture que le brame du C3 :
+   le souffle ne s'arrête pas, s'écrase sur la garde et passe tout autour (par-dessus, derrière, au ras du sol devant ; jamais sur le visage) : on tient. Puis la boule l'avale : on relâche.
+   o = {e0 départ, t0 il touche, tc la boule commence à prendre, tp pleine, tr relâchée, C, R, mat, puce, src(X)} */
+const CRI={r:92,ry:94,h:60,vit:1.9,part:.42,psi:[-1.75,-1.5,-1.3,-1.05,-.8,-.5,-.2,.1,-2.3,-2.8,1.95,2.2,2.5,2.8,-1.62,3.05]};
+/* une lame de souffle : effilée aux deux bouts, trois tons mats, sans contour */
+const lame=(c,f,a,b,W)=>{const n=18,Q=[],N_=[];for(let i=0;i<=n;i++)Q.push(f(a+(b-a)*i/n));for(let i=0;i<=n;i++){const p=Q[Math.max(0,i-1)],q=Q[Math.min(n,i+1)],h=Math.hypot(q[0]-p[0],q[1]-p[1])||1;N_.push([-(q[1]-p[1])/h,(q[0]-p[0])/h])}
+ for(const [k,d,v] of [[1,0,.3],[.62,-.1,.52],[.26,-.16,.86]]){c.fillStyle=T('lum',v);c.beginPath();const e=i=>W*.5*Math.pow(Math.sin(PI*i/n),.8)*(.6+.5*i/n);for(let i=0;i<=n;i++){const z=e(i)*(k+d);c.lineTo(Q[i][0]+N_[i][0]*z,Q[i][1]+N_[i][1]*z)}for(let i=n;i>=0;i--){const z=e(i)*(k-d);c.lineTo(Q[i][0]-N_[i][0]*z,Q[i][1]-N_[i][1]*z)}c.fill()}};
+const cri=o=>{const O=[HX+4,HY-CRI.h],ca=Math.cos(.42),sa=Math.sin(.42),
+ /* ψ : -π/2 par-dessus, 0 à -π/2 et au-delà derrière selon le signe de la profondeur, π/2 au ras du sol */
+ sph=(ps,th,r)=>{const z=Math.sin(th)*Math.cos(ps),h=Math.sin(th)*Math.sin(ps),d=Math.cos(th);return[O[0]+r*CRI.r*(d*ca-h*sa*.5),Math.min(HY+5+12*Math.abs(z),O[1]+r*CRI.ry*(-d*sa+h)+0*z)]},
+ av=j=>CRI.psi[j]>1.2||j===0||j===14,
+ pris=t=>S(t,o.tc,o.tc+.4),plein=t=>.2+.8*ez(S01(t,o.tc+.05,o.tp-o.tc-.05)),
+ pt=(j,v,t,A)=>{const ps=CRI.psi[j],P=CRI.part,q=sph(ps,.35,1);let p;if(v<P){const u=v/P,M=[lp(A[0],q[0],.5),lp(A[1],q[1],.5)+Math.sin(ps)*46-14],w=1-u;p=[w*w*A[0]+2*u*w*M[0]+u*u*q[0],w*w*A[1]+2*u*w*M[1]+u*u*q[1]]}
+  else{const u=(v-P)/(1-P);p=sph(ps,.35+2.25*u,1+.85*Math.pow(S01(u,.45,.55),2)+.05*Math.sin(j*3+t*9))}
+  const k=pris(t)*S(v,P*.55,.8);if(k>0){const an=j*1.7+v*2.6+t*5.2,R=o.R*.8*plein(t)+(1-S(v,P,1))*40;p=[lp(p[0],o.C[0]+Math.cos(an)*R,k),lp(p[1],o.C[1]+Math.sin(an)*R*.8,k)]}return p},
+ trace=(c,t,X,dev)=>{const A=o.src(X),g0=c.globalAlpha,fin=o.tp-.12;CRI.psi.forEach((ps,j)=>{if(av(j)!==dev&&!(pris(t)>.5&&dev&&j%2))return;if(pris(t)>.5&&!dev&&j%2)return;const a=[A[0],A[1]+22*(H2(j,3)-.5)];
+   for(let m=0;m<9;m++){const te=o.e0+(m?m*.19+((j*.618)%1)*.17-.08:H2(j,12)*.05);if(te>fin-.2||t<te)continue;const L=m?.46:.6,h=(t-te)*CRI.vit,b1=Math.min(1-.2*pris(t),h),b0=Math.max(0,h-L);if(b1-b0<.05)continue;
+    const al=(dev?1:.62)*(1-S01(b0,.5,.45))*(1-pris(t)*S01(b1,.8,.2)*.6);if(al<=.02)continue;c.globalAlpha=g0*al;lame(c,v=>pt(j,v,t,a),b0,b1,(dev?15:12)*(.55+.75*H2(j+m*3,8)))}});
+  /* lambeaux de lumière portés par le cri */for(let i=0;i<26;i++){const tb=o.e0+(fin-.3-o.e0)*(i+H2(i,5))/26,j=(i*5)%CRI.psi.length;if(av(j)!==dev)continue;const v=(t-tb)*CRI.vit*(.8+.3*H2(i,6));if(v<=0||v>=1)continue;const a=[A[0],A[1]+30*(H2(i,4)-.5)],p=pt(j,v,t,a),q=pt(j,Math.max(0,v-.03),t,a);c.globalAlpha=g0*(dev?1:.7)*(1-S01(v,.82,.18));o.puce(c,p[0],p[1],Math.atan2(p[1]-q[1],p[0]-q[0])+PI,(.32+.3*H2(i,7))*S01(v,0,.12))}c.globalAlpha=g0},
+ act=t=>t>=o.e0&&t<o.tr;
+ return{mil(c,t,X){if(act(t))trace(c,t,X,false)},
+ dev(c,t,X){if(!act(t))return;const d=t-o.t0;if(d>0&&d<1.1){CD.bouffee(c,HX-70,GY+6,d,90,44,31,{dur:1.1});CD.bouffee(c,HX+84,GY+6,d,90,44,37,{dur:1.1})}
+  /* il éclate sur la garde : des lames partent tout autour */if(d>.06&&d<.75){const g0=c.globalAlpha;for(let i=0;i<17;i++){const an=-3.35+i*.225+(H2(i,81)-.5)*.16,z=S01(d,.06+.07*H2(i,82),.55),e=1-(1-z)*(1-z)*(1-z),r0=lp(1.12,1.75+.6*H2(i,83),e),l=Math.min(r0-1.02,(.4+.5*H2(i,84))*(1-z*.6));if(z<=0||z>=1)continue;c.globalAlpha=g0*(1-S01(z,.6,.4));lame(c,v=>{const q=r0-l+l*v;return[HX+4+Math.cos(an+.12*v)*CRI.r*q,HY-CRI.h+Math.sin(an+.12*v)*CRI.ry*q]},0,1,13*(1-z*.5))}c.globalAlpha=g0}
+  const pl=t>=o.tp,B=[o.C[0]+(pl?Math.sin(t*70)*2:0),o.C[1]+(pl?Math.cos(t*83)*1.6:0)],r=o.R*plein(t)*S01(t,o.tc+.05,.15);if(r>1)VO.noyau(c,o.mat,B[0],B[1],r,{seed:21,time:t});trace(c,t,X,true);
+  if(r>1){const N=Math.round(14*plein(t));for(let i=0;i<N;i++){const b=i*2.4+t*5.2;o.puce(c,B[0]+Math.cos(b)*r*.82,B[1]+Math.sin(b)*r*.66,b+PI/2,.4)}VO.noyauDessus(c,o.mat,B[0],B[1],r,pl?S01(t,o.tp,.3):0,21)}}}};
 /* le coup : la boule éclate sur la tête ; une part de ses éléments passe derrière lui, tout retombe */
 const eclatB=(c,t,k,X,av)=>{const b=k.boule,d=t-k.hit;if(!b||d<0||d>1.3)return;if(!k.im)k.im=k.P(X);const F=k.im,g0=c.globalAlpha;for(let i=0;i<22;i++){if((i%5<2)===av)continue;const a=-.55+(H2(i,71)-.5)*3.8,v=190+330*H2(i,72),f=1-Math.exp(-d*3.4),x=F[0]+Math.cos(a)*v*f*.62+Math.sin(d*5+i)*8*d,y=Math.min(HY+4+16*H2(i,73),F[1]+Math.sin(a)*v*f*.55+(b.v||230)*d*d*(.6+.6*H2(i,74))),al=1-S01(d,.7+.4*H2(i,75),.25);if(al<=0)continue;c.globalAlpha=g0*al;b.puce(c,x,y,i+d*(4+5*H2(i,76))*(i%2?1:-1),(.4+.35*H2(i,77))*(1-.4*d))}c.globalAlpha=g0};
 /* chemin de points : longueurs égales, pour poser une chaîne ou un ruban */
