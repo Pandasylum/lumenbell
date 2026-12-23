@@ -37,7 +37,7 @@ const P2T={
   ult:{easy:[['taille',2.6],['ombre',4.9],['estoc',6.3]],normal:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]],hard:[['taille',2.6],['onde',4.2],['ombre',6.3],['estoc',7.7],['leurre',9.2],['estoc',10.6]]},
   casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
   /* la fin, depuis brise (s après le contre) : la glace rompt, un pas, l'épée plantée, un genou, le salut ; puis l'armure se vide de la tête aux pieds, la cape se pose sur la garde */
-  fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,ep:4.02,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
+  fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},
   entree:{duree:11.7,marche:3.2,x:-150,arrache:5.6,titre:8.6}};
 /* Bruits d'un coup : [son, écart à l'impact (s), hauteur]. Chacun dure le temps de son image. */
 const P2B={estoc:[['ombre',-.9],['acier',-.2],['pointe',0]],ras:[['ombre',-.8,1.15],['fauche',-.16]],leurre:[['fend',-.95],['eclats',0]],taille:[['ombre',-1,.8],['couperet',-.3],['brise',0]],onde:[['plante',-.7],['vagueG',-.6]],ombre:[['rampe',-1.45],['rampe',-.7,1.1]],

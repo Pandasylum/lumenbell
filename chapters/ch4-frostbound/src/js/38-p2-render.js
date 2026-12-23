@@ -111,12 +111,12 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
   if(G.bl>1)SE4.arrachee(c,T-G.tB);
-  if(bris>=0)SE4.FIN2.dessine(c,bris,T,G.bl);
+  if(bris>=0)SE4.FIN2.dessine(c,bris,T);
   else if(ent)SE4.ENT2.dessine(c,t1,T);
-  else{SE4.cape(c,T);SE4.armure(c,st,G.bl,1-S01(T,G.tS,.5),true);
+  else{SE4.cape(c,T,G.bl);SE4.armure(c,st,G.bl,true);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1,.6)),b.big)}}}
-  if(G.bl)SE4.bout(c,T-G.tS);
+  SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome,t:T});if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);

@@ -432,6 +432,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
 - C4, entrées des trois phases refaites : un Frère casse la glace qui lui tient les pieds et vient tendre la main vers la flamme ; la Sentinelle arrache son épée et salue ; la plume réveille le Scribe en lui tirant le bras.
+
+- C4, blessures : après chaque rage la Sentinelle perd des morceaux d'armure qui restent au sol, on voit qu'elle est vide et prise par le gel, et elle s'affaisse sur son épée. Les Frères perdent les cristaux de leur dos et le bord de leur pèlerine.
 - Chapitre I : à chaque rage, le Colosse casse pour de bon (épaule, flanc, corne, avant-bras, cuisse, ailes) ; les morceaux volent et restent au sol, et il garde ses plaies jusqu'à la statue.
 
 - Chapitre I, intro : la chaîne se tend, se fend et casse, le Colosse s'envole de la Fonderie et se hisse sur le pont ; le Veilleur fait sa ronde en ombre.
