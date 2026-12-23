@@ -21,3 +21,8 @@ Passage à la Sans-Fond (forme I -> II) : `python3 build.py phare-passage` (phar
 Intro : `python3 build.py intro` (intro.js, objet MI, dans la IIFE des plans de l'intro) donne `docs/planches/c2-intro.html`. Dessins, caméras, durées et textes inchangés ; seuls des gestes s'ajoutent. Les options `pas, bat, houle, pench, vent` du Veilleur de dos seraient à porter dans `shared/`.
 
 Outro : `python3 build.py outro` (outro.js, objet MO, à la fin des plans de l'outro) donne `docs/planches/c2-outro.html`. Durées, caméras et textes inchangés. Les cinq plans gardent leur dessin ; la cloche du plan 2 est posée dans le sable, la vallée du plan 3 a ses Flèches sur des calques à part pour qu'elles oscillent.
+
+## Gestes de combat
+- `combat.js` rejoue un vrai bout de combat à graine fixe (Veilleur qui pare juste) : Avant et Après reçoivent les mêmes menaces. `page.js` s'en sert quand `PLA.combat` existe.
+- `gestes-voix.js` (`voix-gestes` → `c2-voix-gestes.html`) : salve, pluie, rage des reflets. Dessin seul, tout part de `t0`, `tl`, `ti`. Le corps ne devance jamais l'orbe (élan calé sur le chemin parcouru) ; `P.cib` = place d'un poignet, `P.tien` = main collée à l'orbe. Au codage : garder l'ordre des appels à `parity`, sinon les orbes changent de point de départ.
+- Déjà au niveau, pas touchés : plainte, Cri, danse des miroirs.

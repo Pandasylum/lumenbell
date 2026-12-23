@@ -1,5 +1,5 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
 s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
@@ -140,7 +140,18 @@ if Q=='outro':
   rep("c.scale(m,1);\n    const d=m<0?0:1.7","c.scale(m*(1+m*yw*.20),1);c.save();c.translate(-m*yw*5,0);c.scale(1,1-.16*ba);\n    const d=m<0?0:1.7")
   rep("tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);","c.restore();c.translate(m*yw*5,0);c.scale(1,1-.12*ba);tr([8,-20,40,-16,38,14,22,34],4,mousse,.5);c.translate(m*yw*7,0);")
   rep("c.ellipse(m*17,2,4,1.4,m*.45,0,7)","c.ellipse(m*17*(1-.12*Math.abs(yw))+yw*7,2,4*(1+m*yw*.18),Math.max(.12,1.4*oe),m*.45,0,7)")
+if Q=='voix-gestes':
+  TITRE='Les gestes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:25,phase:2,series:[{at:.6,sp:'volley',seed:77},{at:7.6,sp:'rain',seed:77},{at:14.6,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.6,1.35,'Salve : elle arme'],[1.35,2.05,'Deux illusions'],[2.07,2.52,'L’orbe mûrit dans le miroir'],[2.52,3.44,'Coup de tête'],[3.52,3.64,'',1],[3.48,4.22,'Lancer à pleine main'],[4.27,4.39,'',1],[6.9,7.76,'Pluie : elle griffe son miroir'],[7.76,8.6,'Elle l’arrache'],[8.7,9.45,'Éclats suspendus'],[9.45,11.6,'Un geste par éclat'],[9.92,10.04,'',1],[10.67,10.79,'',1],[11.42,11.54,'',1],[14.6,18.3,'Rage : elle et ses reflets lancent'],[17.78,17.9,'',1],[18.48,21.7,'Les reflets éclatent'],[22.08,24,'Dernière vague'],[23.82,23.94,'',1]]")
+  rep("const VA=(()=>{",lis('combat.js')+lis('gestes-voix.js')+"const VA=(()=>{")
+  # le geste neuf prend la main sur les orbes et la pluie ; tout le reste (plainte, cri, danse, coup reçu) passe comme avant
+  rep("mains:false,choc:0,x:0,y:0},add=","mains:false,choc:0,x:0,y:0,fixe:0,tien:0,tirX:0,tirY:0,cib:[[0,0,0],[0,0,0]]},add=")
+  rep("  for(const th of S.threats){if(!mine(th,i,ill))continue;\n    if(th.k==='cri')","  const neuve=MG.on&&!ill&&i<4;if(neuve){/* la main ou le miroir : tirés dans le même ordre qu'avant */for(const h of S.threats)if(h.k==='orb'&&h.vsi==null&&mine(h,i,ill)&&gt>=h.t0-.45&&gt<=h.tl+.7)parity(h);if(MG.pose(P,i,mine,gt,parity))found=true}\n  for(const th of S.threats){if(!mine(th,i,ill))continue;if(neuve&&(th.k==='orb'&&th.vsi==null||th.k==='shard'&&!th.dn))continue;\n    if(th.k==='cri')")
+  rep("const tk=i?0:(P.tient||0);if(tk>0){wx=lp(wx,(-84-P.x)/.95+13,tk);wy=lp(wy,(-56-P.y)/.95+19,tk)}",
+   "{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[2]>0){wx=lp(wx,Z[0],Z[2]);wy=lp(wy,Z[1],Z[2])}}const tk=i?0:(P.tient||0);if(tk>0){let hx=(-84-P.x+(P.tirX||0))/.95+13,hy=(-56-P.y+(P.tirY||0))/.95+19;if(MG.on){const b=-(P.buste+s.L[0]*-.0016),X=hx,Y=hy-40;hx=X*cos(b)-Y*sin(b);hy=40+X*sin(b)+Y*cos(b)}wx=lp(wx,hx,tk);wy=lp(wy,hy,tk)}")
+  rep("(1-ez((gt-th.tl)/.1)));P.tient=k}","(1-ez((gt-th.tl)/.1)));P.tient=MG.on?P.tien:k}")
+  rep("let e=want-g[i];e-=TAU*Math.round(e/TAU);","let e=want-g[i];{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[4]>0)e+=Z[4]*Math.atan2(Math.sin(Z[3]-want),Math.cos(Z[3]-want))}e-=TAU*Math.round(e/TAU);")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
+if Q.endswith('gestes'):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
