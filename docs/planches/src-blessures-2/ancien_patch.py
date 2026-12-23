@@ -1,0 +1,18 @@
+TITRE='Blessures de l’Ancien de Rouille'
+sub("function corps(c,st,q){",rd('ancien_corps.js')+"function corps(c,st,q){")
+sub("const cine=!!S.cine,om=st.omit||{},rt=st.rt;st.om=om;","const cine=!!S.cine,om=st.omit||{},rt=st.rt;st.om=om;AB.pre(st);")
+sub("const cp=S.cp||{};ps+=cp.ps||0;","const cp=S.cp||AB.cp()||{};ps+=cp.ps||0;")
+sub("*min(1,abs(lev)/20),-16,16),14,.7);","*min(1,abs(lev)/20),-16,16)+AB.hx(),14,.7);")
+sub("balH:[res('bhx',-vs*.012+PS*-8+SPn*40,7,.3),res('bhy',kick*.6-bb*.0,12,.4)]","balH:[res('bhx',-vs*.012+PS*-8+SPn*40+AB.main(0),7,.3),res('bhy',kick*.6-bb*.0+AB.main(1),12,.4)]")
+sub("put2(c,'hautN',r1)","put2(c,AB.cle('hautN'),r1)")
+sub("put2(c,'basL',K.a2-PI/2)","put2(c,AB.cle('basL'),K.a2-PI/2)")
+sub("put(c,'cuisse'+n);","put(c,AB.cle('cuisse'+n));")
+sub("put(c,'tibia'+n);","put(c,AB.cle('tibia'+n));")
+sub("put(c,nb>1?'barB':'barreaux');c.restore()}","put(c,nb>1?'barB':'barreaux');AB.tripes(c,q);c.restore()}")
+# Kevin, 23 déc. 1 h 23 : le mécanisme et les barreaux suivent l'ouverture (plus de glissement contraire), les pieds des barreaux tiennent dans la tôle du torse
+sub("c.translate(-2-ps*9,2);","c.translate(-2-ps*(window.__AV?1:9),2);")
+sub("c.translate(ps*4,0);put(c,nb>1","if(window.__AV)c.transform(1,0,0,.88,0,-3);else c.translate(ps*4,0);put(c,nb>1")
+sub("if(!q.cp.sangle){const s=-14*sin(ps),l=q.band;","if(AB.n()>1&&!q.cp.sangle)AB.chaines(c,-14*sin(ps),q);else if(!q.cp.sangle){const s=-14*sin(ps),l=q.band;")
+sub("  brasN(c,st,q);\n","  brasN(c,st,q);AB.eau(c,q);AB.choc(c,q);\n")
+sub("BLC.ancien()","(window.__AV||BLC.ancien())",s.count("BLC.ancien()"))
+sub("const DEUX=['ancre',","const DEUX=['hautB','basLB','tibiaNB','cuisseNB','ancre',")

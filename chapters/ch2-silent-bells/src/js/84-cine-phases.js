@@ -1,5 +1,5 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:10.45,out:7.4},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
+const CINE_LEN={1:{in:10.45,out:10.6},2:{in:4.8,out:7.4},3:{in:13.8,out:20.8,p2:12}};   // 3 : maquettes A16 (in) et A12 (out : la mort entière, 12,3 s, + fondu + plan final 8 s), p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s): phase I end (internal 2): the lantern drops at `drop`, touches the water after `fall`,
    sinks `depth` units in `sink`; the hatch opens at `hatch`. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch, lands, and the camera pulls back while the Elder walks in (CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.tombe).
@@ -37,7 +37,7 @@ const CINE_P2={haul:5.55,lift:5.9,slung:7.4,slam:1.0,title:8.95};
    `tombe` = the pieces that come off: instant, rest on the floor [x, y, angle] from the Elder's place, drawing, centre of the piece, scale; `cape` = the same for the cloth. */
 const CINE_A={leaf:[.05,.4,1.95,.5],fall:{t:.42,d:1.3,ramp:.4,h:470},cam:{t:2.0,d:1.7,z:1.75},pas:{t:1.95,n:5,d:.72,u:.7,x:330,av:26,fin:.5},
   sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:6.05,fi:.35,hold:1.0,fo:.35,grow:.9},
-  mort:{ancre:.38,dA:.62,jambe:1.12,tient:1.55,glisse:1.95,choc:2.42,toll:4.15}};
+  mort:{ancre:1.95,dA:.62,jambe:2.69,tient:3.12,glisse:3.8,choc:4.27,toll:7.25}};
 {const M=CINE_A.mort;
 CINE_A.tombe={ep1:{t:M.choc+.05,o:[204,34,1.72],p:'epN',A:[0,-20],s:1.2},ep0:{t:M.choc+.42,o:[-236,52,-1.66],p:'epL',A:[0,-20],s:1},harp:{t:M.glisse+.06,o:[-262,14,Math.PI+.07],p:'harpon',A:[-20,0],s:1},
   armUp:{t:M.choc+.95,o:[-66,30,1.25],p:'hautL',A:[0,36],s:1},armLow:{t:M.choc+.98,o:[-132,60,1.75],p:'basL',A:[0,46],s:1,main:1}};
