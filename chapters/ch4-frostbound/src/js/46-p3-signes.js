@@ -21,9 +21,9 @@ function clipS(c,S){if(S.clipY!=null){const p=new Path2D();p.rect(-300,-500,W+60
 function drawShark0(c,S,T,al){if(!S||S.hide)return;W_.S=S;const s=S.sc||SC();c.save();if(al!=null)c.globalAlpha=al;clipS(c,S);c.translate(S.X,S.Y);c.scale(s*S.fl,s);c.translate(-S.X,-S.Y);
   shark(c,S.X,S.Y,{t:T,a:S.a,jaw:S.jaw,bite:S.bite,biteL:S.biteL,gash:S.gash,tear:S.tear,adv:W_.adv,eyesK:S.eyesK,lan:(1-cl((S.X-SL*.45*s*S.fl-330)/250))*(S.fl>0?1:0),ml:W_.moon*(1-cl(W_.dark*1.1)),fin:S.fin,finEye:S.finEye,finFx:S.finFx,warm:.8});c.restore()}
 function signLine(c,x0,p,a,dir){if(p<=0||a<=0)return;dir=dir||1;const e=ez(p),x1=VX+30*dir,L=[];for(let i=0;i<=20;i++){const u=i/20*e;L.push([lp(x0,x1,u),lp(422,414,u)+Math.sin(u*9)*2.2*(1-u)])}
-  inkBand(c,L,u=>lp(12,8,u)*(u>.93?(1-u)/.07*.9+.1:1)*Math.min(1,.12+u*4.5),a);script(c,L,a);}
+  NS3.bande(c,L,u=>lp(12,8,u)*(u>.93?(1-u)/.07*.9+.1:1)*Math.min(1,.12+u*4.5),a);script(c,L,a);}
 const ARC=s=>{const th=Math.PI+1.22-2.44*s;return[VX+232+238*Math.cos(th),HY+5+42*Math.sin(th)]};
-function signArc(c,p,a){if(p<=0||a<=0)return;const e=ez(p),L=[];for(let i=0;i<=26;i++)L.push(ARC(i/26*e));inkBand(c,L,u=>2.5+9*Math.sin(Math.PI*Math.min(1,u*.86+.07)),a);script(c,L,a)}
+function signArc(c,p,a){if(p<=0||a<=0)return;const e=ez(p),L=[];for(let i=0;i<=26;i++)L.push(ARC(i/26*e));NS3.bande(c,L,u=>2.5+9*Math.sin(Math.PI*Math.min(1,u*.86+.07)),a);script(c,L,a)}
 /* lettres : signes d'écriture inventés, jamais des mots */
 const GLY=[[[-1,-.5],[-.3,-1],[.2,.1],[-.3,.6],[1,1]],[[-1,.9],[-.5,-.7],[.4,-1],[.1,.2],[1,.3]],[[1,-.9],[.1,-.4],[.9,.1],[-.2,.4],[-.9,1]],[[-.9,-.2],[0,-1],[.9,-.3],[.2,.2],[.5,1]],[[-1,.3],[-.2,-.2],[.1,-1],[.5,.3],[-.1,1]],[[-1,-.8],[-.5,.3],[.3,-.2],[1,.6],[.4,1]],[[.9,-1],[.4,.1],[-.6,-.3],[-1,.6],[.2,.9]]];
 /* ---------- souvenirs : dessins au trait, pâles, sans masse ---------- */

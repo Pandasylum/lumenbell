@@ -7,17 +7,19 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | Fichier | Rôle |
 |---|---|
 | `08-matieres` (`K4`), `09-givre` (`G4`) | matières peintes et glace, pour tout le chapitre : à reprendre en phases II et III |
-| `10-orbite` (`ORB`, `FEU4`) | ce qui tourne autour du Veilleur : point, ombre et vent d'une orbite ; feu peint |
+| `10-orbite` (`ORB`), `12-feu` (`FEU4`) | ce qui tourne autour du Veilleur : point, ombre et vent d'une orbite ; feu, fumée, éclats de glace, déflagration, communs aux sorts et aux contres |
 | `11-terrasse` (`P1D`) | décor de la phase I et du menu, en bandes sans fin ; `prepare()` cuit une pièce par appel |
 | `20-p1-logic` | ce que les trois phases partagent ; la phase I vit dans `S.f`, la II dans `S.g`, la III dans `S.g3` |
 | `21-p1-tables` | places, durées, combos (`RANGS`), instants des bruits (`BRUIT`) de la phase I |
 | `22-p1-logic`, `23-p1-blessures` (`FB`), `24-p1-boss`, `25-p1-fin` (`FIN1`), `25-p1-entree` (`ENT1`), `26-p1-sorts`, `28-p1-render` | marche et jugement, blessures, Frères, défaite, entrée, sorts, image |
+| `21-p1-marche` (`RET`), `25-p1-gestes` (`GE1`), `27-p1-contres` (`NS1`) | marche des Frères et passage de la boule ; gestes de combat ; contres, souffle, éclats, boule |
 | `30-p2-tables` | places, durées, coups (`P2S`), figures (`P2F`), suites (`P2R`), bruits (`P2B`) de la phase II |
 | `31-p2-salle` (`P2D`), `34-p2-boss`, `34-p2-blessures` (`PL4`), `35-p2-fin` et `35-p2-entree` (`SE4`, une seule fermeture) | salle et rosace ; armure, poses, blessures ; défaite (`FIN2`), entrée (`ENT2`) |
 | `32-p2-logic`, `36-p2-sorts` (`SO4`), `38-p2-render` | scènes, jugement et rages ; signes, coups et contres ; image |
 | `33-p2-ronde` (`RON`), `46-p3-tours` (`TOUR3`) | ronde des reflets en seize vues et vortex de l'ombre ; copies, tempête, brasier, page qui épouse le dôme |
 | `40-p3-tables` | parties, sorts, rages (`PARTIES`, `SORTS3`), durées (`P3T`), souvenirs, bruits (`BRUIT3`) |
 | `40-p3-outils` à `49-p3-scene`, puis `49-p3-fin` et `49-p3-entree` (`P3` : défaite `FIN3`, entrée `ENT3`, qui ferme l'objet) | tout le dessin de la phase III, un seul objet : archives, vide, Scribe, Grand Blanc, blessures et demi-tour, signes, sorts, contres, image d'un tour. `P3.SALLE` : la salle et le Scribe pour les films |
+| `48-p3-encre` (`NS3`), `48-p3-gestes` (`GE3`) | encre et contres ; gestes du Scribe, réaction du Grand Blanc |
 | `49-p3-logic`, `49-p3-render` | tours, jugement, souvenirs, passages, calques cuits d'avance ; aide visuelle et noms |
 | `80-cine-tables` (`CT4`), `81-cine-tour` (`CI`) | cadrages et gestes des films ; pièces cuites par plan, tour IV, écriture, lanterne gelée |
 | `82-cine-intro`, `83-cine-outro`, `84-cine` (`FILM`) | les cinq plans de chaque film ; textes et durées |

@@ -28,7 +28,7 @@ const tempete=(c,b,t,X,M)=>{const T=b.t,e=t-T,{sort,crache}=P3T.appel.tempete,E0
   X.back.push(()=>{ombre(c,VX+6,HY,R,.3*k);vents(c,VX+6,HY,t,{n:9,R,H:180,a,al:k},true);dr(true)});X.front.push(()=>{dr(false);vents(c,VX+6,HY,t,{n:9,R,H:150,a,al:k},false)})};
 
 /* ---- III · le brasier, son contre : la moitié lointaine de la spirale brûle derrière le Veilleur, puis la tornade marche sur la bête ---- */
-const brasier=(c,u,e,T,P,dos)=>{if(e>=0){if(dos)return;if(e<.5)for(let i=0;i<4;i++){const a=i*TAU/4+T*3,r=40+e*230;FEU4.flux(c,v=>[P[0]+cos(a+v*1.9)*r*(.5+.5*v),P[1]+sin(a+v*1.9)*r*.7*(.5+.5*v)],v=>15*sin(Math.PI*Math.min(1,.1+.85*v))*(1-e*1.4),w(e,.1,.5),1,T+i,{n:9,vol:3})}hitFx(c,e,P,1.15,10);return}
+const brasier=(c,u,e,T,P,dos)=>{if(e>=0){if(dos)return;if(e<.5)for(let i=0;i<4;i++){const a=i*TAU/4+T*3,r=40+e*230;FEU4.flux(c,v=>[P[0]+cos(a+v*1.9)*r*(.5+.5*v),P[1]+sin(a+v*1.9)*r*.7*(.5+.5*v)],v=>15*sin(Math.PI*Math.min(1,.1+.85*v))*(1-e*1.4),w(e,.1,.5),1,T+i,{n:9,vol:3})}NS3.choc(c,e,P,1.15,10);return}
   const k=sm(w(u,.46,1)),fire=sm(w(u,.12,.46)),ar=sm(w(u,0,.26)),cx=lp(VX+6,P[0],k),y0=lp(HY+4,P[1]+120,k)-46*sin(Math.PI*k),H=lp(196,230,k),R=v=>lp(lp(300,126,ar),30+88*v,Math.min(1,k*2)),W0=T*8.4,loin=z=>k<.5&&z<0;
   const F=[];for(let i=0;i<78;i++){const v=(i*.618)%1,a=HZ(i,9)*TAU+W0*.92,z=sin(a),p=pt(cx,y0,a,R(v)+12*HZ(i,2),H*v+6);F.push([p[0],p[1],z,a,fire>v*.92,i])}F.sort((a,b)=>a[2]-b[2]);
   const fl=()=>{for(const [x,y,z,a,lit,i] of F){if(loin(z)!==!!dos)continue;const s=1.15*prof(z*(1-k*.6));c.globalAlpha=ar;leaf(c,x,y,a*1.3,s,lit?(i%3?AMB.b:AMB.d):(z>.3?PF:z>-.25?PM:PD)[i%4],!lit);if(lit&&i%4===0)flame(c,x,y+4,30*prof(z*.8),9,T,i,z<0?.8:.95)}c.globalAlpha=1};

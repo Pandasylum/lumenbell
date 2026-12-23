@@ -116,8 +116,8 @@ return{mainDos,mainDev,LAN,barbe,meche,etoffe,bz,mel,BX,SX,TX,PX,Q}})();
 const scribe=function(c,t,o){const T=K4.T,Q=S5.Q,sl=o.slump||0,warm=o.warm==null?1:o.warm,vein=o.vein==null?1:o.vein,br=Math.sin(t*1.1)*.9,g0=c.globalAlpha,B=S5.BX,X=S5.TX;
   c.drawImage(Q.corps,B[0],B[1],B[2],B[3]);c.globalAlpha=g0*(.82+.18*Math.sin(t*.9));c.drawImage(Q.corps.souv,...S5.SX);c.globalAlpha=g0;
   /* main lointaine, posée sur le bord du pupitre */
-K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[622,300],[668,292],[668,300],[624,308]],T('gel',.5));K4.brise(c,[[622,300],[629,326]],T('or',.6),2.2);SC4.os4(c,[628,310],[618,307],4,3.6,.4);
-  for(let i=3;i>=0;i--){const x=600+i*5.4,y=308-i*1.9;SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}
+if(!GE3.loin(c)){K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[622,300],[668,292],[668,300],[624,308]],T('gel',.5));K4.brise(c,[[622,300],[629,326]],T('or',.6),2.2);SC4.os4(c,[628,310],[618,307],4,3.6,.4);
+  for(let i=3;i>=0;i--){const x=600+i*5.4,y=308-i*1.9;SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}}
   const H=o.hand||[lp(580,618,o.w||0),lp(334,320,o.w||0)+Math.sin((o.w||0)*TAU*6)*1.2],rc=ez(cl((H[0]-612)/40))*ez(cl((304-H[1])/50));   /* la tête recule quand la main monte devant elle */
   const tt=f=>{c.save();c.translate(700+14*rc,250);c.rotate(-.16*sl+.13*rc+(o.tete||0));c.translate(-700,-250+sl*10+br);f();c.restore()};
   tt(()=>S5.barbe(c,t,sl));   /* la barbe coule derrière la manche et ressort sur le giron */
@@ -126,7 +126,7 @@ K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[62
   const haut=[[sh[0]-10,sh[1]-20],[el[0]-26,el[1]-34],[lp(el[0],wr[0],.5),lp(el[1],wr[1],.5)-15],[wr[0]+1,wr[1]-9]],bas=[[sh[0]+26,sh[1]+6],[el[0]+30,el[1]+16],[lp(el[0],wr[0],.35)+8,lp(el[1],wr[1],.35)+pd*.7],[wr[0]+26+sw,wr[1]+pd]];
   /* manche : fond sombre, trois grands plis, arête froide */
   const fil=(a,b)=>{c.beginPath();c.moveTo(a[0][0],a[0][1]);c.bezierCurveTo(a[1][0],a[1][1],a[2][0],a[2][1],a[3][0],a[3][1]);c.lineTo(b[3][0],b[3][1]);c.bezierCurveTo(b[2][0],b[2][1],b[1][0],b[1][1],b[0][0],b[0][1]);c.closePath()};
-  c.save();c.translate(2,4);fil(haut,bas);c.fillStyle='rgba(4,10,34,.38)';c.fill();c.restore();
+  const manche=()=>{c.save();c.translate(2,4);fil(haut,bas);c.fillStyle='rgba(4,10,34,.38)';c.fill();c.restore();
   fil(haut,bas);c.fillStyle=T('gel',.2);c.fill();
   [[0,.2,.76],[.2,.42,.6],[.42,.62,.48],[.62,.84,.36]].forEach(([a,b,v],i)=>{const A=S5.mel(haut,bas,a),Z=S5.mel(haut,bas,b),M=S5.mel(haut,bas,lp(a,b,.72));Z[3]=[Z[3][0]-2,Z[3][1]+3];fil(A,M);c.fillStyle=T('gel',v);c.fill();const E=S5.mel(haut,bas,a+.012),F=S5.mel(haut,bas,a+.06);F[0]=E[0];F[3]=E[3];fil(E,F);c.fillStyle=T('gel',Math.min(1,v+.3));c.fill()});
   /* ouverture de la manche : doublure noire d'encre, galon, pointe givrée */
@@ -136,7 +136,7 @@ K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[62
     for(let i=0;i<4;i++){const e=S5.bz(bas,1-i*.075);K4.poly(c,[[e[0]-2.4,e[1]-1.5],[e[0]+2.4,e[1]-1.5],[e[0]+.4,e[1]+14-i*2.6]],T('glace',.86))}}
   /* l'encre remonte de la plume vers le cœur ; des grains pâles redescendent */
   if(vein>0){c.globalAlpha=g0*vein;for(let k=0;k<3;k++){const A=S5.mel(haut,bas,.14+k*.16);K4.ligne(c,[[H[0]+5,H[1]-3+k*2.6],A[3],S5.bz(A,.72),S5.bz(A,.45-.06*k),S5.bz(A,.24+.05*k)],T('encre',.02),2.3-k*.45)}const K=BOSS_T.vein,A=S5.mel(haut,bas,.22);for(let i=0;i<K.n;i++){const u=(t*K.v+i/K.n)%1,p=u<.3?m([S5.LAN[0],S5.LAN[1]],A[0],u/.3):u<.86?S5.bz(A,(u-.3)/.56):m(A[3],H,(u-.86)/.14);c.fillStyle='#e8f8f2';c.beginPath();c.arc(p[0],p[1],1.5,0,TAU);c.fill()}c.globalAlpha=g0}
-  {const p=S5.PX;c.drawImage(Q.pele,p[0],p[1],p[2],p[3])}
+  };manche();{const p=S5.PX;c.drawImage(Q.pele,p[0],p[1],p[2],p[3])}
   /* tête : elle respire à peine, sl la laisse tomber ; la barbe la suit */
   tt(()=>{c.drawImage(Q.tete,X[0],X[1],X[2],X[3]);if(o.face>0){c.globalAlpha=g0*o.face;c.drawImage(Q.visage,630,190,80,90);c.globalAlpha=g0}
     if(warm>0)K4.brise(c,[[638,244],[649,245.6],[656,250]],'rgba(255,196,124,'+.75*warm+')',1.6);
@@ -144,5 +144,5 @@ K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[62
     const s=Math.sin(t*.8)*1.2;S5.meche(c,[[684,262],[688,274],[684+s,290],[674+s,304]],5,.42,'neige');S5.meche(c,[[672,255],[680,266],[680+s,286],[666+s,310]],6.4,.62,'neige');S5.meche(c,[[652,252],[643,262],[644+s,282],[634+s,300]],5,.6,'neige');S5.meche(c,[[660,250],[660,266],[664+s,290],[648+s,316]],8,.84,'neige');
     S5.meche(c,[[666,252],[652,246],[643,252],[637,264]],3,.98,'neige')})
   /* main et plume : toujours devant */
-  const an=Math.atan2(-uy,-ux)*.55;c.save();c.translate(H[0]+4,H[1]-1);c.rotate(an);c.scale(1.12,1.12);S5.mainDos(c);c.restore();if(o.quill!==false)quill(c,H[0]-4,H[1]+3,qa,1,{eye:o.eye});c.save();c.translate(H[0]+4,H[1]-1);c.rotate(an);c.scale(1.12,1.12);S5.mainDev(c);c.restore();
+  if(o.tete!=null){const k=ez(cl((306-H[1])/34));if(k>0){c.save();c.beginPath();c.moveTo(540,120);c.lineTo(694,120);c.lineTo(692,246);c.quadraticCurveTo(680,280,680,312);c.lineTo(684,460);c.lineTo(540,460);c.clip();c.globalAlpha=g0*k;manche();c.globalAlpha=g0;c.restore()}}const an=Math.atan2(-uy,-ux)*.55;c.save();c.translate(H[0]+4,H[1]-1);c.rotate(an);c.scale(1.12,1.12);S5.mainDos(c);c.restore();if(o.quill!==false)quill(c,H[0]-4,H[1]+3,qa,1,{eye:o.eye});c.save();c.translate(H[0]+4,H[1]-1);c.rotate(an);c.scale(1.12,1.12);S5.mainDev(c);c.restore();
   if(o.w!=null&&!o.hand)K4.brise(c,[[580,337],[H[0]-4,H[1]+4]],T('encre',.05),1.6)};
