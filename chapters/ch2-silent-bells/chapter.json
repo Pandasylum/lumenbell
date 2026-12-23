@@ -167,17 +167,9 @@
     "voix-rage": "phase1",
     "chaine-arme": "commun",
     "sourd-profond": "commun",
-    "ambiance-voix": {
-      "fichier": "ambiance-c2-voix",
-      "groupe": "phase1"
-    },
     "ambiance-ancien": {
       "fichier": "ambiance-c2-ancien",
       "groupe": "phase2"
-    },
-    "ambiance-phare": {
-      "fichier": "ambiance-c2-phare",
-      "groupe": "phase3"
     }
   }
 }

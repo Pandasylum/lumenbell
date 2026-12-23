@@ -27,15 +27,14 @@ const MUSIC=(()=>{
     const t0=performance.now(),sc={h:null,iv:0};score=sc;
     const go=()=>{if(score!==sc)return;const d=(performance.now()-t0)/1000,h=LB.audio.play(n,{bus:'mus',vol:MVOL2.score,from:d>MT2.late?d:0});if(h){sc.h=h;clearInterval(sc.iv);sc.iv=0}else if(performance.now()-t0>MT2.wait){clearInterval(sc.iv);sc.iv=0;score=null;fallback&&fallback()}};
     go();if(!sc.h&&score===sc)sc.iv=setInterval(go,60)}
-  /* ambiances des cinématiques de phase (aucune musique) : une boucle enregistrée par boss, sur le bus des bruitages, comme l'ambiance du C3 ; id = S.phase
-     (2 : la Voix, le vent qui gémit dans une porte ; 1 : l'Ancien, la cale d'un voilier qui craque ; 3 : le Phare, la tempête sur la côte). BED : volume, fondus (s) */
-  const BEDS={2:'ambiance-voix',1:'ambiance-ancien',3:'ambiance-phare'},BED={vol:.3,in:1.5,out:.3};
+  /* ambiance de la cale sous les scènes de l'Ancien, sur le bus des bruitages. Ni vent ni tempête ailleurs (Kevin, 23 déc.). BED : volume, fondus (s) */
+  const BEDS={1:'ambiance-ancien'},BED={vol:.3,in:1.5,out:.3};
   /* effet par son nom (SND_FX, 04-sfx.js) ; « hush » = vrai silence : l'ambiance se tait */
   function fx(name){if(name==='hush'){bedStop();return}if(LB.audio.sound&&init())sndFx(SND_FX['fx:'+name]?'fx:'+name:name)}
   /* pas encore décodée : nouvel essai toutes les 200 ms */
   function bedTry(){if(bedH||bedId==null||!init()||!LB.audio.has(BEDS[bedId]))return;const t=ac.currentTime,g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BED.vol,t+BED.in);
     bedH=LB.audio.play(BEDS[bedId],{bus:g,loop:true});if(!bedH)return;g.connect(LB.audio.sfx);bedG=g;clearInterval(bedTimer);bedTimer=null}
-  function bed(id){if(!LB.audio.sound||bedId===id)return;bedStop();bedId=id;bedTimer=setInterval(bedTry,200);bedTry()}
+  function bed(id){if(!LB.audio.sound||bedId===id)return;bedStop();if(!BEDS[id])return;bedId=id;bedTimer=setInterval(bedTry,200);bedTry()}
   function bedStop(){scoreStop();clearInterval(bedTimer);bedTimer=null;bedId=null;if(!bedH)return;const g=bedG;bedH.stop(ac.currentTime,BED.out);bedH=bedG=null;setTimeout(()=>{try{g.disconnect()}catch(e){}},BED.out*7000+400)}
   function stop(){flv=rise=0;if(!ac)return;clearInterval(timer);timer=null;cur=null;if(ftr){fEnd(ftr,MT2.fade);ftr=null}}
   /* fadeStop(sec): the theme fades out smoothly, then stops (immediate stop if nothing plays) */

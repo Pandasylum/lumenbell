@@ -7,4 +7,5 @@ Demande de Kevin (22 déc.) : les cinématiques du jeu ont une musique d'accompa
 - Il se tait en 0,3 s : scène passée, menu, pause, début du combat ou d'une autre musique. En Épreuve, aucune scène donc aucune musique.
 - Code : `shared/js/41-scene-musique.js` ; fichiers `shared/sounds/musique-cN-s-<scène>.mp3`, nom joué `musique-s-<scène>` dans `chapter.json` (groupe de la phase). Scène sans fichier : silence.
 - Entrées du C1 et du C3 : ambiances calées sur les durées de la PR 521.
+- Kevin, 23 déc. : un son propre à chaque scène (jamais le même bourdon) ; au C2 ni vent ni tempête sous les scènes (ambiances `voix` et `phare` retirées), cri de la Voix à son explosion.
 - Sources : dossier du projet, `son/cines-c4/src/` (`cines.py` C4, `ambiances.py` et `scenes.py` C1 à C3, `jeu.py`).
