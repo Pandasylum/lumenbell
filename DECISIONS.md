@@ -161,3 +161,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
 - 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
 - 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md
+- 2026-12-23 · Chapitre IV, ce qui entoure le Veilleur tourne autour de lui ; un tenir commence quand le sort est sur lui et dure vraiment (0,9 s en Facile, 1,2 s au-dessus) · docs/decisions/2026-12-23-c4-orbites.md

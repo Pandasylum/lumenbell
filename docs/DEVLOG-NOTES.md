@@ -447,3 +447,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C1 : le Colosse attaque avec tout le corps ; il prend appui, lance, et son marteau à deux mains l'emporte.
 - C1 : dans sa rage, le feu sort de ses poings, de sa gueule et de sa poitrine ouverte.
+- C4 : les reflets, les pages et la tempête tournent vraiment autour du Veilleur, derrière puis devant lui.
+- C4 : la tempête, le ventre du Grand Blanc, la grande lame et la grande page se tiennent pour de bon, jusqu'à ce que le sort cède.

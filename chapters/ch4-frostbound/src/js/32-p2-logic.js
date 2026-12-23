@@ -8,20 +8,18 @@ const poseP2=()=>{const s=scene();return s?SE4.pose(s.K,heureP2(s),gt,1):SE4.pos
 /* une scène de plus ; elle part de la pose où se trouve l'armure. d0 : la scène reprend à cet instant (rage 1 relancée) */
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
-function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
+function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
 function suite(){const G=S.g,L=P2R[S.dk][G.part],b=[];let c='lance';
   for(const f of L[G.rang++%L.length]){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c}
   ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
-  if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:rondeP(a,t)-rondeP({p0:0},R.reprise)}}
+  if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}
   const long=R.tenue[S.dk],b=[coupP2('ronde',R.h1,{long})].concat(R.coups[S.dk].map(([k,t])=>coupP2(k,t)));ouvre('rage1',b,o);if(re)G.sc.splice(G.sc.indexOf(a),1);G.etat='serie'}
 function rage2P2(){crie(2);ouvre('rage2',P2T.r2.b.map(([k,t])=>coupP2(k,t)),{fc:'foudre'});S.g.etat='serie'}
 function ultimeP2(){crie(2);S.finalDone=true;ouvre('ultime',P2T.ult[S.dk].map(([k,t],i)=>coupP2(k,t,{big:!i,eclat:k==='leurre'})),{fc:'fin'});S.g.etat='serie'}
-/* la ronde des douze reflets : rayon, phase, place du reflet j, et celui qui frappe (il passe devant le bouclier quand le signe commence) */
+/* la ronde des douze reflets : rayon (place des reflets : 33-p2-ronde), et celui qui frappe (il passe devant le bouclier quand le signe commence) */
 function rondeR(s,t){const R=P2T.r1,h=R.tenue[S.dk],a=R.h1-h-R.ferme,m=s.r0;return t<a+R.ferme?lerp(m,R.presse,es((t-a)/R.ferme)):t<R.h1?R.presse-4+4*Math.sin((t-a-R.ferme)*9+Math.PI/2):lerp(R.presse,R.large,es((t-R.h1)/R.ouvre))}
-const rondeP=(s,t)=>s.p0+Math.max(0,t-1.4)*P2T.r1.rot;
-function place(s,j,t){const f=j/12*TAU+.26+rondeP(s,t),r=rondeR(s,t),n=Math.sin(f);return{x:VX+Math.cos(f)*r,y:VY+6+n*r*.3,s:.56+.14*n,f,flip:Math.cos(f)>0}}
-function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=place(s,j,b.t-P2S.rtap.a).f-.5,e=Math.abs(Math.atan2(Math.sin(f),Math.cos(f)));if(e<d){d=e;m=j}}return m}
+function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=RON.reflet(s,j,b.t-P2S.rtap.a).f-.5,e=Math.abs(Math.atan2(Math.sin(f),Math.cos(f)));if(e<d){d=e;m=j}}return m}
 /* ---------- tour de jeu ---------- */
 function tourP2(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultimeP2();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1P2();else if(r)rage2P2();else suite()}
 function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(s.b.filter(b=>b.g!=='rien').length,s.parf))),p=['couronne','orbe','foudre'].includes(s.c.k)?P2G.heaume:s.c.k==='talon'?P2G.motte:P2G.cuirasse;
@@ -31,7 +29,7 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
 /* ---------- un coup est jugé à son impact ---------- */
 function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
-function rateP2(s,b){const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-b.t:99);S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
+function rateP2(s,b){const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-(y.long||0)-b.t:99);if(b.k==='taille'){b.t=heureP2(s);b.long=0;s.K=SE4.cles(s,s.de)};S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
 function jugeP2(s){const p=S.pl,t=heureP2(s),tenu=S.held&&gt-S.pressT>=LB.HERO_T.release.min;
   for(const b of s.b.slice()){if(finiP2(b))continue;const de=b.t-(b.long||0);
     if(b.res==='tient'){if(!S.held&&t<b.t-.12)rateP2(s,b);else if(t>=b.t)reussiP2(s,b,true,true)}
@@ -53,7 +51,7 @@ function appuieP2(){const G=S.g,p=S.pl,b=cibleP2(),g=b?b.g:'tap';if(p.s!=='ready
   if(g==='rien'&&b.t-heureP2(scene())<P2S.leurre.a)renvoie(b)}
 /* un appui sur un leurre : l'éclat visé se détache et lui revient. On peut encore l'arrêter ; la suite attend que ce soit fait */
 function renvoie(b){const s=scene(),d=LB.hero.dur('block'),t=heureP2(s),r=coupP2('retour',t+d.act+d.rec+P2T.retour,{de:t,src:b});b.res='renvoye';b.appui=t;s.parf=-9;LB.feats.spoil('feinte');const y=s.b.filter(x=>x.t>b.t).sort((x,z)=>x.t-z.t)[0];
-  if(y){const pas=r.t+P2T.recule+P2S[y.k].a-y.t;if(pas>0)s.b.forEach(x=>{if(x.t>b.t)x.t+=pas})}
+  if(y){const pas=r.t+P2T.recule+P2S[y.k].a+(y.long||0)-y.t;if(pas>0)s.b.forEach(x=>{if(x.t>b.t)x.t+=pas})}
   s.b.push(r);s.b.sort((x,z)=>x.t-z.t);s.K=SE4.cles(s,s.de);son('fend',1,1.2)}
 function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();return}const a=G.act.find(x=>x.k==='boule'&&x.t0===c.t0);G.charge=null;
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'){if(a)a.rel=gt;return}
@@ -64,6 +62,7 @@ function bruitsP2(){const G=S.g;for(const s of G.sc){const t=heureP2(s);if(s.k==
   const joue=(n,t0,L)=>{for(let i=G[n]||0;i<L.length&&gt>=t0+L[i][1];i++){G[n]=i+1;if(gt<t0+L[i][1]+.3)son(L[i][0],1,L[i][2])}};joue('nS',G.tS,P2C.fend);joue('nB',G.tB,P2C.epaule);joue('nF',G.tF,P2C.brise)}
 /* entre deux figures : les pièces de la prochaine blessure et de la fin, une par image ; puis on rend celles qui ne serviront plus */
 function cuisineP2(){const G=S.g,P=SE4.PL4;if(S.mode==='intro')return;const calme=S.mode!=='play'||G.etat==='pause',L=!calme?null:S.bossHp<=2?P.LF:G.bl?gt>G.tS+P2T.casse.pose+.2?P.L2:null:S.bossHp<S.bossMax?P.L1:null;
+  if(G.bl&&gt>G.tS+P2T.r1.part+1.5)RON.vide();else if(!G.bl&&calme&&L&&!SE4.prepare(L)&&RON.prepare())return;
   if(!(L&&SE4.prepare(L))&&G.bl&&gt>(G.bl>1?G.tB:G.tS)+.1)P.allege(G.bl)}
 /* ---------- une image du monde ---------- */
 function mondeP2(dt){const G=S.g;if(!G.pret){if(cuitP2()){S.t0=gt;S.suite+=dt;return false}G.pret=true;S.t0=gt;if(S.mode==='intro')ouvre('entree',[],{son:0})}

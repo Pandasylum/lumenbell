@@ -21,7 +21,7 @@ function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x
 /* les signes au sol, les lames et les ondes d'une scène ; dev : ce qui passe devant les personnages */
 function coupsP2(c,s,t,T,st,nuit,dev){const G=S.g,{S01}=O2,fl=VY+8,part=s.part;
   for(const b of s.b){const U=b.t,k=b.k,u=t-U;if(u<-3||u>2.4)continue;
-    if(k==='estoc'||k==='ras'||k==='taille'){const d=P2S[k].a,p=S01(t,U-d,d),a=1-S01(t,U,.3);
+    if(k==='estoc'||k==='ras'||k==='taille'){const d=P2S[k].a,p=S01(t,U-(b.long||0)-d,d),a=1-S01(t,U,.3);
       if(part===1){if(k==='estoc')SO4.ombreLame(c,p,a);else if(k==='ras')SO4.ombreArc(c,p,a);else SO4.flaque(c,p,a)}
       else if(p>0){const leve=S01(t,U,.06)*(1-S01(t,U+.06,.3)),a2=1-S01(t,U+.2,.35);
         if(k==='ras')SO4.ombreArc(c,p,a2,1);else if(k==='taille')SO4.flaque(c,p,a2,1,b.big,leve);
@@ -37,11 +37,14 @@ function coupsP2(c,s,t,T,st,nuit,dev){const G=S.g,{S01}=O2,fl=VY+8,part=s.part;
     if(k==='leurre'&&part===2&&b.res!=='renvoye')dev.push(()=>SO4.eclats(c,P2G.lame[0],P2G.lame[1],u,{n:12,v:220,s:7,seed:29,sol:fl}))}}
 /* d'où part un éclat renvoyé : la vitre visée, ou l'éclat de la rosace au sol */
 const sourceP2=b=>b.v!=null?P2D.PANES[b.v].c:[P2D.SOL[P2D.VISE].p.x,P2D.SOL[P2D.VISE].p.y];
+/* la grande taille pèse sur le dôme : contact, puis de petits éclats jusqu'à ce que sa glace cède */
+function racleP2(c,t,b,sol){const e=t-b.t+b.long,P=[VX+104,VY-90];SO4.choc(c,e,P);SO4.eclats(c,P[0],P[1],e,{n:8,v:220,s:6,seed:51,a0:-2.4,da:2.2,sol,vie:.6});
+  for(let i=1;i<6;i++)SO4.eclats(c,P[0]-2*i,P[1]+3*i,e-i*.1,{n:3+(i>3?2:0),v:150+20*i,s:4+i*.5,seed:51+i,a0:-2.2,da:2.4,sol,vie:.5})}
 /* les chocs, au premier plan ; un coup arrêté ou reçu casse au même endroit */
 function chocsP2(c,s,t){const {S01}=O2,fl=VY+8,B=P2G.bouclier,X=(u,p,o)=>SO4.eclats(c,p[0],p[1],u,Object.assign({a0:-1.9,da:2.6,sol:fl},o));
   for(const b of s.b){const U=b.t,u=t-U,k=b.k;if(u<-1.6||u>1.2)continue;
     if(k==='estoc'){SO4.choc(c,u,[B[0]+26,B[1]-8]);X(u,[B[0]+30,B[1]-8],{n:12,v:240,s:7,seed:11})}
-    else if(k==='taille'){SO4.choc(c,u,[VX+104,VY-88]);X(u,[VX+100,VY-90],{n:b.big?34:22,v:b.big?420:320,s:b.big?14:10,seed:13,a0:-2.7,da:2.9,vie:1})}
+    else if(k==='taille'){if(b.long)racleP2(c,t,b,fl);SO4.choc(c,u,[VX+104,VY-88]);X(u,[VX+100,VY-90],{n:b.big?34:22,v:b.big?420:320,s:b.big?14:10,seed:13,a0:-2.7,da:2.9,vie:1})}
     else if(k==='rtap'){SO4.choc(c,u,[B[0]+22,B[1]]);X(u,[B[0]+26,B[1]],{n:9,v:200,s:6,seed:43})}
     else if(k==='leurre'&&b.v!=null&&b.res!=='renvoye')X(u,sourceP2(b),{n:14,v:150,s:6,seed:31,a0:0,da:TAU,sol:VY+4,vie:.9});
     else if(k==='retour'){const A=sourceP2(b.src),d=(t-b.de)/(U-b.de),Z=[VX+70,VY-70];if(d>0&&d<1){const q=es(d);SO4.glacon(c,lerp(A[0],Z[0],q),lerp(A[1],Z[1],q)-50*Math.sin(Math.PI*q),t*7,16+20*q)}SO4.choc(c,u,Z);X(u,Z,{n:12,v:220,s:7,seed:37,a0:0,da:TAU,sol:VY+6})}
@@ -50,23 +53,23 @@ function chocsP2(c,s,t){const {S01}=O2,fl=VY+8,B=P2G.bouclier,X=(u,p,o)=>SO4.ecl
       if(e>0&&e<1)SO4.glacon(c,lerp(P[0],B[0]+22,e),lerp(P[1],B[1]+z,e),Math.atan2(B[1]-P[1],B[0]-P[0]),20+26*e);
       SO4.choc(c,u,[B[0]+24,B[1]+z]);X(u,[B[0]+26,B[1]+10],{n:10,v:220,s:6,seed:19})}}}
 /* les douze reflets de la rage 1, à leur place ; réussie, ils tombent en éclats */
-function rondeP2(s,t,T){const {S01}=O2,D=P2T.r1.part,L=[],mort=s.th!=null&&t>s.th?t-s.th-.1:0;if(!s.repris&&t<D[0]-.05||mort>2.2)return L;
+function rondeP2(s,t,T){const {S01}=O2,D=P2T.r1.part,L=[],mort=s.th!=null&&t>s.th?t-s.th-.1:0;if(!s.repris&&t<D-.05||mort>2.2)return L;
   const e=mort>.6?null:SO4.reflet(0,'idle',1,T,0);let jf=-1,k=0,U=0;
   for(const b of s.b)if(b.k==='rtap'&&t>b.t-P2S.rtap.a&&t<b.t+.45){jf=frappeur(s,b);U=b.t;k=S01(t,b.t-P2S.rtap.a,P2S.rtap.a)}
   const f=jf<0?null:SO4.reflet(1,t>U-.14?'counter':'idle',es(S01(t,U-.14,.14))*(1-S01(t,U+.15,.3)),T,t<U?es(k):1-S01(t,U,.3));
-  for(let j=0;j<12;j++){const u=s.repris?1:es(S01(t,D[0]+j*D[2],D[1]));if(u<=0)continue;const q=place(s,j,mort?s.th:t),V=P2D.PANES[P2D.RONDE[j]],P=V.c,o={j,e,flip:q.flip,x:lerp(P[0],q.x,u),y:lerp(P[1],q.y,u)-60*Math.sin(Math.PI*u)*(1-u),s:lerp(.26,q.s,u),a:lerp(.5,.86,u),rot:(1-u)*(V.a+Math.PI/2),mort};
-    if(j===jf){const z=es(k)*(1-es(S01(t,U+.2,.25)));o.x=lerp(o.x,VX+136,z);o.y=lerp(o.y,VY+8,z);o.s=lerp(o.s,.9,z);o.e=f;o.flip=true}
+  for(let j=0;j<12;j++){const a=s.repris||t>P2T.r1.h1?null:RON.arrive(s,j,t),u=a?a.u:1;if(u<=0)continue;const q=a||RON.reflet(s,j,mort?s.th:t),V=P2D.PANES[P2D.RONDE[j]],P=V.c,o={j,e,z:u*q.z,f:q.f,vit:mort?0:RON.vit(t),flip:q.flip,x:lerp(P[0],q.x,u),y:lerp(P[1],q.y,u)-60*Math.sin(Math.PI*u)*(1-u),s:lerp(.26,q.s,u),a:lerp(.5,.86,u),rot:(1-u)*(V.a+Math.PI/2),mort};
+    if(j===jf){const z=es(k)*(1-es(S01(t,U+.2,.25)));o.x=lerp(o.x,VX+136,z);o.y=lerp(o.y,VY+8,z);o.s=lerp(o.s,.9,z);o.e=f;o.flip=true;o.net=true}
     if(t>P2T.r1.h1-P2T.r1.tenue[S.dk]&&t<P2T.r1.h1)o.x+=Math.sin(t*14+j*2)*1.6;   /* pendant la tenue, la ronde presse le dôme */
-    o.dev=o.y>VY+4||j===jf;L.push(o)}
+    o.dev=o.z>0||j===jf;L.push(o)}
   return L.sort((a,b)=>a.y-b.y)}
-const refletP2=(c,q)=>q.mort>0?SO4.refletBrise(c,q,q.mort):SO4.poseReflet(c,q.e,q.x,q.y,q.s,q.flip,q.a,q.rot);
+const refletP2=(c,q)=>q.mort>0?SO4.refletBrise(c,q,q.mort):RON.poser(c,q);
 /* la rosace entière : reflets, vitres visées, vitres allumées par le contre */
 function rosaceP2(c,v,T,vu){const {S01}=O2,G=S.g,o={vu,pose:v.pose==='fall'?'idle':v.pose,k:v.pose==='fall'?1:v.k,vise:[],feu:[],fend:S01(T,G.tS+.02,.3)};
   for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const U=b.t;if(b.v==null)continue;
       if(b.k==='leurre'){const d=P2S.leurre.a,k=S01(t,U-d,d);if(t>U-d)o.vise.push({i:b.v,k:t<U?k:1,a:t<U?lerp(.4,1,k):1-.8*S01(t,U,3),w:t<U?es(k):1-S01(t,U,.25),trou:t>=U?1-S01(t,U+.6,2):0})}
       else{const a=U-P2S.renvoi.a,k=S01(t,a,P2S.renvoi.a-.16);if(t>a)o.vise.push({i:b.v,k,a:t<U?1:1-.8*S01(t,U,2),w:t<U-.16?es(k):1-S01(t,U-.16,.2),trou:t>U-.16?1-S01(t,U+.4,1.5):0})}}
     if(s.k==='entree'){o.dx=0;o.cache=P2D.PANES.map((q,i)=>1-S01(v.x,40+((i*5)%13)*12,60))}
-    if(s.k==='rage1'){o.cache=P2D.PANES.map(()=>0);const D=P2T.r1.part,z=s.rate&&s.b.every(finiP2)&&s!==scene();P2D.RONDE.forEach((i,j)=>{o.cache[i]=z?0:s.repris?1:S01(t,D[0]+j*D[2],.2)})}
+    if(s.k==='rage1'){o.cache=P2D.PANES.map(()=>0);const z=s.rate&&s.b.every(finiP2)&&s!==scene();P2D.RONDE.forEach((i,j)=>{o.cache[i]=z?0:s.repris||t>P2T.r1.h1?1:S01(t,RON.arrive(s,j,t).t0,.2)})}
     if(s.c&&s.c.k==='couronne')P2D.RONDE.forEach((i,j)=>o.feu.push([i,S01(t,s.c.t+.12+j*.04,.14)*(1-S01(t,s.th+.15,.5))]))}
   P2D.rosace(c,T,o)}
 /* les éclats de la rosace au sol s'allument : en cascade à la rage 2 et à l'ultime, seuls pour un leurre ou un renvoi, ambre au contre */
@@ -108,22 +111,24 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   for(const s of G.sc)if(s.c&&s.c.k==='talon'){const t=heureP2(s),a=s.c.t+.3;if(t>a)SO4.talon(c,[VX+38,VY+4],S01(t,a,s.th-a),1-S01(t,s.th,.25))}
   /* la rosace : entière, puis en éclats au sol */
   let vole=[];if(U<0)rosaceP2(c,v,T,vu);else vole=P2D.chute(c,U);P2D.pierre(c);
-  for(const q of ronde)if(!q.dev)refletP2(c,q);
+  /* l'anneau : son ombre, et le vent qu'il lève quand il accélère, moitié derrière, moitié devant */
+  const vr=s1&&s1.k==='rage1'&&s1.th==null?RON.vit(t1):0,anneau=(H,dos)=>{const R=rondeR(s1,t1)+14;if(dos)ORB.ombre(c,VX,VY,R,.3*vr);ORB.vents(c,VX,VY+4,t1,{n:7,R,H,a:RON.rot(s1,t1),al:vr*.8},dos)};
+  if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
   if(G.bl>1)SE4.arrachee(c,T-G.tB);
   if(bris>=0)SE4.FIN2.dessine(c,bris,T);
   else if(ent)SE4.ENT2.dessine(c,t1,T);
   else{SE4.cape(c,T,G.bl);SE4.armure(c,st,G.bl,true);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
-    for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1,.6)),b.big)}}}
+    for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-(b.long||0),.6)),b.big)}}}
   SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);if(v.dome>0)LB.drawDome(c,VX,VY,{a:v.dome,t:T});if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
-  for(const q of ronde)if(q.dev)refletP2(c,q);for(const f of dev)f();
+  for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();
   /* le vortex du tenir : les lambeaux de son ombre se rangent dans la boule ; relâchée, elle éclate (LB.vortex) */
-  for(const a of G.act)if(a.k==='boule'&&T>=a.t0+.06){const f=a.T-LB.hero.dur('dodge').act;G4.tenir(c,T,{t0:a.t0,tp:Math.max(f,a.t0+.35),tr:a.rel==null?1e9:a.rel,C:P2G.boule,src:(i,x,y)=>[P2G.boule[0]-10+x*40,VY+2+(y-.5)*10],seed:7+a.n%50,mat:'ombre',puce:SO4.lambeau})}
+  for(const a of G.act)if(a.k==='boule'&&T>=a.t0+.06){const f=a.T-LB.hero.dur('dodge').act;RON.boule(c,T,{t0:a.t0,tp:Math.max(f,a.t0+.35),tr:a.rel==null?1e9:a.rel,C:P2G.boule})}
   for(const s of G.sc)chocsP2(c,s,heureP2(s));for(const s of G.sc)contreP2(c,s,heureP2(s),L,hw);
   if(T-G.touche<.3)SO4.choc(c,T-G.touche,[VX+22,VY-70]);
   LB.parfait.draw(c);TF.braises(c);c.restore();
