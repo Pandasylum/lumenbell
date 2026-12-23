@@ -70,3 +70,5 @@ rep(".13*bell((d-.84)/.14)}}",".13*bell((d-.12-(a.lg||.72))/.14)}}")
 rep("allure(1,.8);range(neuve);","RET.depart(le,neuve);range(neuve);if(F.file[0].pose)F.file[0].uT=F.file[0].u;")
 # pendant qu'un Frère combat, la file se comptait à partir de lui : celui d'après prenait sa place puis repartait. Elle se compte maintenant à partir du suivant
 rep("r=S.f.rang;\n","r=S.f.rang;if(RET.on&&S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}\n")
+# une seconde de calme avant le premier geste : le joueur a le temps de poser ses mains
+rep("else{F.etat='pause';S.suite=gt+.4}}","else{F.etat='pause';S.suite=gt+(RET.on?RET.RT.calme:.4)}}")

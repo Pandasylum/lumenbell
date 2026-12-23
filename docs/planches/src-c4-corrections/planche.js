@@ -20,7 +20,7 @@ function lit(n,L){const G=[],D=film[0][1],z=film[film.length-1][2],ph=SCENES[n].
 function monte3(n){ici=n;const R=[];for(const ap of [false,true]){allume(ap);const L=tourne(SCENES[n]);FILMS[ap?1:0]=film;R.push({L:L-PAS,g:lit(n,L)})}return R}
 const ONG=[
  ['I · Les Frères',"« Avant » est la planche précédente, « Après » la correction. Les instants d'impact et les fenêtres de jeu ne changent pas.",[
-  ['marche','Début du combat',"Le premier Frère ne bouge plus : il est déjà à sa place et attaque d'où il est. Les autres se retournent une seule fois, s'écartent d'un trait et refont face. Ensuite, ils ne vont plus que vers le Veilleur."],
+  ['marche','Début du combat',"Le premier Frère ne bouge plus : il est déjà à sa place, laisse une seconde de calme, puis attaque d'où il est. Les autres se retournent une seule fois, s'écartent d'un trait et refont face. Ensuite, ils ne vont plus que vers le Veilleur."],
   ['r1','Après la rage',"Les trois Frères battus s'écartent en marchant, le dos tourné. Avant, ils glissaient en arrière."],
   ['boule','Boule',"Il la tasse sur place, sous ses mains, puis la pousse. Elle prend de la vitesse, le Veilleur saute avant le contact et elle passe d'un trait sous lui."],
   ['grosse','Grosse boule',"Même principe avec le grand saut : tenir, puis relâcher avant qu'elle touche."],
