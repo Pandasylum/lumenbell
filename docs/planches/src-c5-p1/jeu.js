@@ -85,11 +85,36 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
   for(const b of B){const Tt=b.t;if(b.k==='tap'&&t>Tt-.13&&t<Tt+.36){v.pose='block';v.k=S01(t,Tt-.13,.08);v.bl=t-(Tt-.13);v.ba=1-ez(S01(t,Tt+.16,.2))}
     if(b.k==='saut'){const u=(t-(Tt-SAUT[0]))/(SAUT[0]+SAUT[1]);if(u>0&&u<1){v.saut=SAUT[2]*Math.sin(PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(TAU*u);v.o.dy=-v.saut}}
     if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel}
-    if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
+    if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+RV.H+.7){/* lanterne levée tant que la boule tournoie, puis il la lance */const d=t-Tt,s=RV.H-RV.TF;if(d<s-.03){v.pose='raise';v.k=ez(S01(d,0,.22))}else{v.pose='counter';v.k=Math.sin(S01(d,s-.03,.14)*PI/2)*(1-ez(S01(d,RV.H+.25,.45)))}}}
   if(o){if(t>o.to-.02&&t<o.tc+.1){v.pose='raise';v.k=ez(S01(t,o.to-.02,.22))*(1-ez(S01(t,o.tc-.15,.25)))}
     if(!o.manque){if(!o.gros&&t>o.ts-.06&&t<o.hit+.55){v.pose='counter';v.k=ez(S01(t,o.ts-.06,.14))*(1-ez(S01(t,o.hit+.2,.33)))}
       if(o.gros&&t>o.ts&&t<o.hit+.8){v.pose='raise';v.k=ez(S01(t,o.ts,.25))*(1-ez(S01(t,o.hit+.4,.4)))}}}
   return v}
+/* ---- la boule du tenir puis relâcher ---- modèle : la boule lancée du Cerf (planche c3-cerf-tenir-taper, validée par Kevin le 23 déc. 2026).
+   Tenue : ce qui tourne autour d'elle passe derrière le Veilleur, petit et sombre, puis devant, plus grand ; rien ne le traverse.
+   Relâchée : elle tournoie au-dessus de lui, derrière puis devant, de plus en plus vite, file et crève dans la tête du boss, H s après le relâcher. */
+const RV={H:1.14,TF:.36,n:3,Rx:90,Ry:28,y:-262,C:[HX+66,HY-96]};
+function tenue(c,t,o,dv){const C=RV.C;if(t>=o.tr)return;CD.VX.charge(c,t,{t0:o.tc,tp:o.tp,tr:o.tr,C,seed:9,mat:'cendre',R:o.R||27,src:o.src,puce:(c,x,y,a,s)=>{const z=Math.sin(a-1.6);if(z>0!==dv)return;const q=.5+.5*z;
+  if(!dv){c.save();c.globalAlpha*=.8;CD.flocon(c,x,y,a,s*(1.25+.5*q));c.globalAlpha*=.6*(1-q);c.fillStyle='#121016';c.beginPath();c.ellipse(x,y,s*15*(1.25+.5*q),s*8*(1.25+.5*q),a,0,TAU);c.fill();c.restore();return}
+  const d=Math.hypot(x-C[0],(y-C[1])/.8);if(d<96&&d>32)LB.fx.virgule(c,C[0],C[1],d,d*.8,a-2.3,a-1.6,2.2,o.sillage||'rgba(203,199,194,.5)');CD.flocon(c,x,y,a,s*(1.8+.6*q))}})}
+/* place de la boule x s après le relâcher ; [2] sa taille, [3] sa profondeur (-1 derrière, 1 devant) */
+function placeRV(x,G){const s=RV.H-RV.TF,/* elle monte d'abord à côté de lui, sans passer devant lui ni devant sa lanterne, puis tourne */tour=x=>{const q=cl((x-.08)/(s-.08)),a=RV.n*PI*(.36*q+.64*q*q),e=1-(1-cl(x/.24))**2,z=Math.sin(a)*e;return[lp(RV.C[0],HX+6+Math.cos(a)*RV.Rx,ez(cl(x/.16))),lp(RV.C[1],HY+RV.y+Math.sin(a)*RV.Ry,e),1+.24*z,z]};
+  if(x<=s)return tour(x);const v=cl((x-s)/RV.TF),k=.3*v+.7*Math.pow(v,2.4),S=tour(s),M=[S[0]+40,Math.min(S[1],G[1])-74],w=1-k;return[w*w*S[0]+2*w*k*M[0]+k*k*G[0],w*w*S[1]+2*w*k*M[1]+k*k*G[1],lp(S[2],1.08,v),1]}
+/* le point visé sur le heaume du géant */const visage=p=>[p[0]-6,p[1]+30];
+const eclatsRV=Array.from({length:26},(_,i)=>[H2(i,31),H2(i,32),H2(i,33),H2(i,34)]);
+function renvoi(c,t,tr,G,dv,R){const x=t-tr;if(x<0)return;R=R||27;const H=RV.H;
+  if(x<H){const P=placeRV(x,G),av=P[3]>=0;if(av!==dv)return;const Q=placeRV(Math.max(0,x-.02),G),vit=Math.hypot(P[0]-Q[0],P[1]-Q[1])/.02,file=cl((x-(H-RV.TF))/RV.TF),an=Math.atan2(P[1]-Q[1],P[0]-Q[0]),r=R*P[2]*(1+.1*Math.sin(PI*cl(x/.24)));
+    /* sillage : la cendre arrachée à la boule, sur le chemin qu'elle vient de prendre */
+    if(vit>140&&x>.05)eclatsRV.forEach((e,i)=>{const lag=.015+.13*(i+e[0])/26,y=x-lag;if(y<0||i>17)return;const p=placeRV(y,G);if((p[3]>=0)!==dv)return;c.save();c.globalAlpha*=Math.min(1,vit/800)*(1-lag/.16);CD.flocon(c,p[0]+(e[1]-.5)*46*(.4+lag*6),p[1]+(e[2]-.5)*46*(.4+lag*6),x*9+i,(.75-lag*3)*P[2]);c.restore()});
+    if(file>0)LB.fx.ruban(c,v=>placeRV(H-RV.TF+v*RV.TF,G)[0],v=>placeRV(H-RV.TF+v*RV.TF,G)[1],Math.max(0,file-.4),file,1.1,t,RUBO);
+    c.save();c.translate(P[0],P[1]);c.rotate(an);c.scale(1+.36*file,1-.17*file);c.rotate(-an);CD.VX.noyau(c,'cendre',0,0,r,{seed:9,time:t+x*3});
+    const tr2=t*3+x*4;for(let i=0;i<12;i++){const a=i*2.4+tr2,d=r*.94*Math.sqrt((i+.5)/12);CD.flocon(c,Math.cos(a)*d,Math.sin(a)*d,a+1.2,(.34+.2*eclatsRV[i][0])*P[2]*1.5)}CD.VX.noyauDessus(c,'cendre',0,0,r,.7,9);
+    if(P[3]<0){c.fillStyle='rgba(16,14,20,'+.5*-P[3]+')';c.beginPath();c.arc(0,0,r*1.12,0,TAU);c.fill()}c.restore();
+    if(x<.4)LB.fx.gerbe(c,RV.C[0],RV.C[1],x/.4,12,64,'#ffd58a',3);return}
+  if(!dv)return;const d=x-H;/* le coup : elle crève sur sa tête, la cendre passe derrière lui et retombe */
+  if(d<.34){LB.fx.lames(c,G[0]-6,G[1],8+40*cl(d/.3),40+96*ez(cl(d/.1)),14,.5,12*(1-d/.34),[T('cendre',.7),T('argent',.9),'#fffaf0']);LB.fx.etoile(c,G[0]-6,G[1],36*(1-d/.34),6,.4,'#fffaf0',.34)}
+  if(d<1.6)eclatsRV.forEach((e,i)=>{const a=-.5+(e[0]-.5)*3.4,v=210+330*e[1],f=1-Math.exp(-d*3.4),al=1-cl((d-.9-e[2]*.4)/.35);if(al<=0)return;c.save();c.globalAlpha*=al;CD.flocon(c,G[0]+Math.cos(a)*v*f*.62+Math.sin(d*5+i)*10*d,Math.min(HY+6+e[2]*20,G[1]+Math.sin(a)*v*f*.55+330*d*d*(.35+.5*e[3])),i+d*(4+e[3]*7)*(i%2?1:-1),.45+.5*e[0]);c.restore()});
+  CD.bouffee(c,G[0]+8,G[1]+34,d,72,66,71,{vx:70,dur:1.25,v:.66,n:18})}
 function dessVeilleur(c,t,p,X){const v=veilleur(t,p);const dx=v.o.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}return v}

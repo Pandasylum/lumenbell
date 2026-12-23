@@ -4,7 +4,7 @@ entree:"Le Veilleur arrive. Le vieil homme veille, assis contre le géant endorm
 baton:"Bloquer, bloquer. La crosse frappe en descendant, puis revient en raclant le sol. La riposte part vers le géant : il se jette devant, un appui le touche.",
 chaine:"Sauter, bloquer. Il décroche une chaîne avec sa crosse et la lance au ras du sol, puis la ramène sur la garde.",
 vague:"Tenir, bloquer. La cendre de la salle se lève en mur et passe. La garde y tient un creux, réchauffé par la lanterne du Veilleur. Puis la crosse tombe.",
-rassemblee:"Tenir puis relâcher, sauter. Il réunit la cendre autour de sa lanterne et la lance. Elle entre dans la boule, qui grossit. Relâcher quand elle tremble. Ensuite, il fend le sol.",
+rassemblee:"Tenir puis relâcher, sauter. Il réunit la cendre autour de sa lanterne et la lance. Elle entre dans la boule, qui grossit. Relâcher quand elle tremble : elle tournoie au-dessus du Veilleur et file dans la tête du vieil homme. Ensuite, il fend le sol.",
 manquee:"Pas d'appui à temps : aucun PV perdu. Il se relève et se remet en garde, l'occasion est passée.",
 rage1:"Rage 1, cinq gestes : bloquer, sauter, bloquer, tenir, bloquer. Le bras du géant perce la dune depuis son épaule et frappe avec lui, sans que le géant se réveille. Puis il s'y enfonce. Facile : deux gestes.",
 ultime:"Ultime, cinq gestes. Il pose sa lanterne et se bat à deux mains, plus large et plus lourd. Aucune accélération. En Facile et Normal, le verre de la lanterne se fêle ici.",
@@ -52,20 +52,18 @@ const pVague=()=>{const t0=2.05,TA=2.75,TB=4.3,T2=5.45,O=ouv(6.05),pu={...PO.tra
 
 /* ---- 4. cendre rassemblée ---- */
 const BC=[HX+66,HY-96];
-const pRass=()=>{const t0=1.25,tj=2.65,tc=2.8,tp=4.15,tr=4.6,T2=6.6,O=ouv(7.3),hx=530,Ch=chemin([468,HY+4],[HX,HY+5],7);
+const pRass=()=>{const t0=1.25,tj=2.65,tc=2.8,tp=4.15,tr=4.6,th=tr+RV.H,T2=7.35,O=ouv(8.05),hx=530,Ch=chemin([468,HY+4],[HX,HY+5],7);
  const nuee=t=>{const a=S01(t,t0,1.2),k=1-ez(S01(t,tc+.1,tp-tc-.1)),j=ez(S01(t,tj-.05,.42));return{r:62*ez(a)*(.25+.75*k)*(t<tp?1:0),j,k}};
  const centre=(t,X)=>{const n=nuee(t),l=X.Gt(Math.min(t,tj)).lant;return[lp(l[0],404,n.j),lp(l[1]-6,330,n.j)]};
- return{id:'rassemblee',g:'Sorts',lab:'Cendre rassemblée',len:12.2,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'saut',t:T2}],ouv:O,sec:[[tr,4],[tr+.42,6],[5.98,7],[O.hit,8]],
- K:[[0,{...PO.garde}],[.6,{}],[1.3,{...PO.garde,x:hx,rot:-.12,la:4.45,lr:82,ec:8}],[tj-.25,{...PO.garde,x:hx,rot:-.2,la:4.75,lr:80,ec:10,dy:4}],[tj+.05,{...PO.garde,x:hx-14,rot:.24,la:3.5,lr:82,ec:18,dy:8},'vif'],[tp,{...PO.garde,x:hx-14,rot:.18,la:3.5,lr:80,ec:16,dy:7}],[tr+.4,{...PO.garde,x:hx-10,rot:.12,la:3.8,lr:70,ec:14,dy:6}],[tr+.52,{...PO.touche,x:hx+16,rot:-.22,dy:12,la:4.4,lr:50,ba:-5.1,st:.12},'out'],[5.45,{...PO.planteHaut,x:hx+8}],[5.82,{...PO.planteHaut,x:hx+6,rot:-.14,ba:-2.2,g:64}],[5.98,{...PO.plante,x:hx-6,st:0},'vif'],[T2+.2,{...PO.plante,x:hx-6,st:0,rot:.14}],...clesOuv(O)],
- sol(c,t){sillonne(c,t,6.0,T2,Ch,61,'sol')},
+ return{id:'rassemblee',g:'Sorts',lab:'Cendre rassemblée',len:12.95,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'saut',t:T2}],ouv:O,sec:[[tr,4],[th,7],[6.73,7],[O.hit,8]],
+ K:[[0,{...PO.garde}],[.6,{}],[1.3,{...PO.garde,x:hx,rot:-.12,la:4.45,lr:82,ec:8}],[tj-.25,{...PO.garde,x:hx,rot:-.2,la:4.75,lr:80,ec:10,dy:4}],[tj+.05,{...PO.garde,x:hx-14,rot:.24,la:3.5,lr:82,ec:18,dy:8},'vif'],[tp,{...PO.garde,x:hx-14,rot:.18,la:3.5,lr:80,ec:16,dy:7}],[th-.3,{...PO.garde,x:hx-10,rot:.1,la:3.9,lr:70,ec:14,dy:6}],[th,{...PO.garde,x:hx-4,rot:-.02,la:4.2,lr:60,ec:14,dy:7,tx:.06}],[th+.1,{...PO.touche,x:hx+20,rot:-.26,dy:13,la:4.5,lr:52,ba:-5.1,st:.12,tx:.34},'out'],[th+.32,{...PO.touche,x:hx+22,rot:-.1,dy:14,la:4.2,lr:56,ba:-5.1,st:.12,tx:-.04}],[6.2,{...PO.planteHaut,x:hx+8}],[6.57,{...PO.planteHaut,x:hx+6,rot:-.14,ba:-2.2,g:64}],[6.73,{...PO.plante,x:hx-6,st:0},'vif'],[T2+.2,{...PO.plante,x:hx-6,st:0,rot:.14}],...clesOuv(O)],
+ sol(c,t){sillonne(c,t,6.75,T2,Ch,61,'sol')},
  dos(c,t,X){/* elle monte du sol et des dunes, une spirale autour de la lanterne */const n=nuee(t);if(t<t0||n.r<1)return;const C=centre(t,X);X.C=C;X.r=n.r;
   if(t<tj+.1)for(let i=0;i<46;i++){const b=t0+1.1*H2(i,3),u=S01(t,b,.75);if(u<=0||u>=1)continue;const x0=lp(350,790,H2(i,1)),a=i*2.4+u*5,R=(1-u)*80+14,e=u*u*(3-2*u);CD.flocon(c,lp(x0,C[0],e)+Math.cos(a)*R*Math.sin(PI*u),lp(HY-4,C[1],e)+Math.sin(a)*R*.5*Math.sin(PI*u),a,.28+.36*H2(i,5))}
   CD.tourbillon(c,t,C[0],C[1],n.r*(1+.35*n.j*n.k),0,jour(C[0]))},
- mil(c,t,X){if(X.C)CD.tourbillon(c,t,X.C[0],X.C[1],X.r*(1+.35*nuee(t).j*nuee(t).k),1,jour(X.C[0]));sillonne(c,t,6.0,T2,Ch,61,'crete',58)},
- dev(c,t,X){const C=centre(t,X);CD.VX.charge(c,t,{t0:tc,tp,tr,C:BC,seed:9,mat:'cendre',R:25,sillage:'rgba(203,199,194,.5)',src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22],puce:(c,x,y,a,s)=>CD.flocon(c,x,y,a,s*1.9)});
-  /* relâchée : la boule repart vers lui et crève sur son manteau */const e=tr+.42,G=X.Gt(tr+.4).poitrine;if(t>=tr&&t<e){const u=S01(t,tr,.42),k=u*u*.6+u*.4,p=[lp(BC[0],G[0]-14,k),lp(BC[1],G[1],k)-26*Math.sin(PI*k)],B=[];for(let i=0;i<13;i++){const s=k-i*.022;if(s<0)continue;B.push([lp(BC[0],G[0]-14,s)+(H2(i,2)-.5)*8,lp(BC[1],G[1],s)-26*Math.sin(PI*s)+(H2(i,3)-.5)*9,(19-i*1.25)])}CD.nuage(c,B,.62);LB.fx.gerbe(c,BC[0],BC[1],cl((t-tr)/.4),14,70,'#ffd58a',3)}
-  CD.bouffee(c,G[0]-6,G[1]+16,t-e,62,64,71,{vx:52,dur:1.2,v:.66,n:16});
-  /* talon du bâton : la dalle saute */{const g=X.Gt(5.98).talon;CD.bouffee(c,g[0]-8,HY+4,t-5.98,64,44,72,{dur:1,vx:-20})}}}};
+ mil(c,t,X){{const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:25,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22]},false);renvoi(c,t,tr,X.Gt(th).tete,false,25)}if(X.C)CD.tourbillon(c,t,X.C[0],X.C[1],X.r*(1+.35*nuee(t).j*nuee(t).k),1,jour(X.C[0]));sillonne(c,t,6.75,T2,Ch,61,'crete',58)},
+ dev(c,t,X){const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:25,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22]},true);renvoi(c,t,tr,X.Gt(th).tete,true,25);
+  /* talon du bâton : la dalle saute */{const g=X.Gt(6.73).talon;CD.bouffee(c,g[0]-8,HY+4,t-6.73,64,44,72,{dur:1,vx:-20})}}}};
 
 /* ---- 5. ouverture manquée ---- */
 const pManque=()=>{const T1=1.7,O=ouv(2.5,{manque:1}),x1=xT(PO.frappe);return{id:'manquee',g:'Ouvertures',lab:'Ouverture manquée',len:7,beats:[{k:'tap',t:T1,baton:1}],ouv:O,sec:[[T1,5]],

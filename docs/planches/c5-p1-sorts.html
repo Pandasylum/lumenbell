@@ -2192,7 +2192,7 @@ const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107,br:56,st:.05,g:
 function canne(P){if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b-.05)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
 function geo(P){return geo0(canne(P))}
 function geo0(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
-  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
+  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g0=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]-1-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,/* jamais sous la dalle : la main glisse vers le bas du bâton */cg=Math.cos(P.st),g=cg>.3&&!P.deux?Math.min(g0,Math.max(24,(3-b2.Z[1]+(P.saut||0)/K)/cg)):g0,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
   let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}const b1=pli(a1,h1,L1,P.sa==null?-1:P.sa);
   return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
@@ -2413,11 +2413,36 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
   for(const b of B){const Tt=b.t;if(b.k==='tap'&&t>Tt-.13&&t<Tt+.36){v.pose='block';v.k=S01(t,Tt-.13,.08);v.bl=t-(Tt-.13);v.ba=1-ez(S01(t,Tt+.16,.2))}
     if(b.k==='saut'){const u=(t-(Tt-SAUT[0]))/(SAUT[0]+SAUT[1]);if(u>0&&u<1){v.saut=SAUT[2]*Math.sin(PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(TAU*u);v.o.dy=-v.saut}}
     if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel}
-    if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
+    if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+RV.H+.7){/* lanterne levée tant que la boule tournoie, puis il la lance */const d=t-Tt,s=RV.H-RV.TF;if(d<s-.03){v.pose='raise';v.k=ez(S01(d,0,.22))}else{v.pose='counter';v.k=Math.sin(S01(d,s-.03,.14)*PI/2)*(1-ez(S01(d,RV.H+.25,.45)))}}}
   if(o){if(t>o.to-.02&&t<o.tc+.1){v.pose='raise';v.k=ez(S01(t,o.to-.02,.22))*(1-ez(S01(t,o.tc-.15,.25)))}
     if(!o.manque){if(!o.gros&&t>o.ts-.06&&t<o.hit+.55){v.pose='counter';v.k=ez(S01(t,o.ts-.06,.14))*(1-ez(S01(t,o.hit+.2,.33)))}
       if(o.gros&&t>o.ts&&t<o.hit+.8){v.pose='raise';v.k=ez(S01(t,o.ts,.25))*(1-ez(S01(t,o.hit+.4,.4)))}}}
   return v}
+/* ---- la boule du tenir puis relâcher ---- modèle : la boule lancée du Cerf (planche c3-cerf-tenir-taper, validée par Kevin le 23 déc. 2026).
+   Tenue : ce qui tourne autour d'elle passe derrière le Veilleur, petit et sombre, puis devant, plus grand ; rien ne le traverse.
+   Relâchée : elle tournoie au-dessus de lui, derrière puis devant, de plus en plus vite, file et crève dans la tête du boss, H s après le relâcher. */
+const RV={H:1.14,TF:.36,n:3,Rx:90,Ry:28,y:-262,C:[HX+66,HY-96]};
+function tenue(c,t,o,dv){const C=RV.C;if(t>=o.tr)return;CD.VX.charge(c,t,{t0:o.tc,tp:o.tp,tr:o.tr,C,seed:9,mat:'cendre',R:o.R||27,src:o.src,puce:(c,x,y,a,s)=>{const z=Math.sin(a-1.6);if(z>0!==dv)return;const q=.5+.5*z;
+  if(!dv){c.save();c.globalAlpha*=.8;CD.flocon(c,x,y,a,s*(1.25+.5*q));c.globalAlpha*=.6*(1-q);c.fillStyle='#121016';c.beginPath();c.ellipse(x,y,s*15*(1.25+.5*q),s*8*(1.25+.5*q),a,0,TAU);c.fill();c.restore();return}
+  const d=Math.hypot(x-C[0],(y-C[1])/.8);if(d<96&&d>32)LB.fx.virgule(c,C[0],C[1],d,d*.8,a-2.3,a-1.6,2.2,o.sillage||'rgba(203,199,194,.5)');CD.flocon(c,x,y,a,s*(1.8+.6*q))}})}
+/* place de la boule x s après le relâcher ; [2] sa taille, [3] sa profondeur (-1 derrière, 1 devant) */
+function placeRV(x,G){const s=RV.H-RV.TF,/* elle monte d'abord à côté de lui, sans passer devant lui ni devant sa lanterne, puis tourne */tour=x=>{const q=cl((x-.08)/(s-.08)),a=RV.n*PI*(.36*q+.64*q*q),e=1-(1-cl(x/.24))**2,z=Math.sin(a)*e;return[lp(RV.C[0],HX+6+Math.cos(a)*RV.Rx,ez(cl(x/.16))),lp(RV.C[1],HY+RV.y+Math.sin(a)*RV.Ry,e),1+.24*z,z]};
+  if(x<=s)return tour(x);const v=cl((x-s)/RV.TF),k=.3*v+.7*Math.pow(v,2.4),S=tour(s),M=[S[0]+40,Math.min(S[1],G[1])-74],w=1-k;return[w*w*S[0]+2*w*k*M[0]+k*k*G[0],w*w*S[1]+2*w*k*M[1]+k*k*G[1],lp(S[2],1.08,v),1]}
+/* le point visé sur le heaume du géant */const visage=p=>[p[0]-6,p[1]+30];
+const eclatsRV=Array.from({length:26},(_,i)=>[H2(i,31),H2(i,32),H2(i,33),H2(i,34)]);
+function renvoi(c,t,tr,G,dv,R){const x=t-tr;if(x<0)return;R=R||27;const H=RV.H;
+  if(x<H){const P=placeRV(x,G),av=P[3]>=0;if(av!==dv)return;const Q=placeRV(Math.max(0,x-.02),G),vit=Math.hypot(P[0]-Q[0],P[1]-Q[1])/.02,file=cl((x-(H-RV.TF))/RV.TF),an=Math.atan2(P[1]-Q[1],P[0]-Q[0]),r=R*P[2]*(1+.1*Math.sin(PI*cl(x/.24)));
+    /* sillage : la cendre arrachée à la boule, sur le chemin qu'elle vient de prendre */
+    if(vit>140&&x>.05)eclatsRV.forEach((e,i)=>{const lag=.015+.13*(i+e[0])/26,y=x-lag;if(y<0||i>17)return;const p=placeRV(y,G);if((p[3]>=0)!==dv)return;c.save();c.globalAlpha*=Math.min(1,vit/800)*(1-lag/.16);CD.flocon(c,p[0]+(e[1]-.5)*46*(.4+lag*6),p[1]+(e[2]-.5)*46*(.4+lag*6),x*9+i,(.75-lag*3)*P[2]);c.restore()});
+    if(file>0)LB.fx.ruban(c,v=>placeRV(H-RV.TF+v*RV.TF,G)[0],v=>placeRV(H-RV.TF+v*RV.TF,G)[1],Math.max(0,file-.4),file,1.1,t,RUBO);
+    c.save();c.translate(P[0],P[1]);c.rotate(an);c.scale(1+.36*file,1-.17*file);c.rotate(-an);CD.VX.noyau(c,'cendre',0,0,r,{seed:9,time:t+x*3});
+    const tr2=t*3+x*4;for(let i=0;i<12;i++){const a=i*2.4+tr2,d=r*.94*Math.sqrt((i+.5)/12);CD.flocon(c,Math.cos(a)*d,Math.sin(a)*d,a+1.2,(.34+.2*eclatsRV[i][0])*P[2]*1.5)}CD.VX.noyauDessus(c,'cendre',0,0,r,.7,9);
+    if(P[3]<0){c.fillStyle='rgba(16,14,20,'+.5*-P[3]+')';c.beginPath();c.arc(0,0,r*1.12,0,TAU);c.fill()}c.restore();
+    if(x<.4)LB.fx.gerbe(c,RV.C[0],RV.C[1],x/.4,12,64,'#ffd58a',3);return}
+  if(!dv)return;const d=x-H;/* le coup : elle crève sur sa tête, la cendre passe derrière lui et retombe */
+  if(d<.34){LB.fx.lames(c,G[0]-6,G[1],8+40*cl(d/.3),40+96*ez(cl(d/.1)),14,.5,12*(1-d/.34),[T('cendre',.7),T('argent',.9),'#fffaf0']);LB.fx.etoile(c,G[0]-6,G[1],36*(1-d/.34),6,.4,'#fffaf0',.34)}
+  if(d<1.6)eclatsRV.forEach((e,i)=>{const a=-.5+(e[0]-.5)*3.4,v=210+330*e[1],f=1-Math.exp(-d*3.4),al=1-cl((d-.9-e[2]*.4)/.35);if(al<=0)return;c.save();c.globalAlpha*=al;CD.flocon(c,G[0]+Math.cos(a)*v*f*.62+Math.sin(d*5+i)*10*d,Math.min(HY+6+e[2]*20,G[1]+Math.sin(a)*v*f*.55+330*d*d*(.35+.5*e[3])),i+d*(4+e[3]*7)*(i%2?1:-1),.45+.5*e[0]);c.restore()});
+  CD.bouffee(c,G[0]+8,G[1]+34,d,72,66,71,{vx:70,dur:1.25,v:.66,n:18})}
 function dessVeilleur(c,t,p,X){const v=veilleur(t,p);const dx=v.o.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}return v}
@@ -2457,7 +2482,7 @@ entree:"Le Veilleur arrive. Le vieil homme veille, assis contre le géant endorm
 baton:"Bloquer, bloquer. La crosse frappe en descendant, puis revient en raclant le sol. La riposte part vers le géant : il se jette devant, un appui le touche.",
 chaine:"Sauter, bloquer. Il décroche une chaîne avec sa crosse et la lance au ras du sol, puis la ramène sur la garde.",
 vague:"Tenir, bloquer. La cendre de la salle se lève en mur et passe. La garde y tient un creux, réchauffé par la lanterne du Veilleur. Puis la crosse tombe.",
-rassemblee:"Tenir puis relâcher, sauter. Il réunit la cendre autour de sa lanterne et la lance. Elle entre dans la boule, qui grossit. Relâcher quand elle tremble. Ensuite, il fend le sol.",
+rassemblee:"Tenir puis relâcher, sauter. Il réunit la cendre autour de sa lanterne et la lance. Elle entre dans la boule, qui grossit. Relâcher quand elle tremble : elle tournoie au-dessus du Veilleur et file dans la tête du vieil homme. Ensuite, il fend le sol.",
 manquee:"Pas d'appui à temps : aucun PV perdu. Il se relève et se remet en garde, l'occasion est passée.",
 rage1:"Rage 1, cinq gestes : bloquer, sauter, bloquer, tenir, bloquer. Le bras du géant perce la dune depuis son épaule et frappe avec lui, sans que le géant se réveille. Puis il s'y enfonce. Facile : deux gestes.",
 ultime:"Ultime, cinq gestes. Il pose sa lanterne et se bat à deux mains, plus large et plus lourd. Aucune accélération. En Facile et Normal, le verre de la lanterne se fêle ici.",
@@ -2505,20 +2530,18 @@ const pVague=()=>{const t0=2.05,TA=2.75,TB=4.3,T2=5.45,O=ouv(6.05),pu={...PO.tra
 
 /* ---- 4. cendre rassemblée ---- */
 const BC=[HX+66,HY-96];
-const pRass=()=>{const t0=1.25,tj=2.65,tc=2.8,tp=4.15,tr=4.6,T2=6.6,O=ouv(7.3),hx=530,Ch=chemin([468,HY+4],[HX,HY+5],7);
+const pRass=()=>{const t0=1.25,tj=2.65,tc=2.8,tp=4.15,tr=4.6,th=tr+RV.H,T2=7.35,O=ouv(8.05),hx=530,Ch=chemin([468,HY+4],[HX,HY+5],7);
  const nuee=t=>{const a=S01(t,t0,1.2),k=1-ez(S01(t,tc+.1,tp-tc-.1)),j=ez(S01(t,tj-.05,.42));return{r:62*ez(a)*(.25+.75*k)*(t<tp?1:0),j,k}};
  const centre=(t,X)=>{const n=nuee(t),l=X.Gt(Math.min(t,tj)).lant;return[lp(l[0],404,n.j),lp(l[1]-6,330,n.j)]};
- return{id:'rassemblee',g:'Sorts',lab:'Cendre rassemblée',len:12.2,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'saut',t:T2}],ouv:O,sec:[[tr,4],[tr+.42,6],[5.98,7],[O.hit,8]],
- K:[[0,{...PO.garde}],[.6,{}],[1.3,{...PO.garde,x:hx,rot:-.12,la:4.45,lr:82,ec:8}],[tj-.25,{...PO.garde,x:hx,rot:-.2,la:4.75,lr:80,ec:10,dy:4}],[tj+.05,{...PO.garde,x:hx-14,rot:.24,la:3.5,lr:82,ec:18,dy:8},'vif'],[tp,{...PO.garde,x:hx-14,rot:.18,la:3.5,lr:80,ec:16,dy:7}],[tr+.4,{...PO.garde,x:hx-10,rot:.12,la:3.8,lr:70,ec:14,dy:6}],[tr+.52,{...PO.touche,x:hx+16,rot:-.22,dy:12,la:4.4,lr:50,ba:-5.1,st:.12},'out'],[5.45,{...PO.planteHaut,x:hx+8}],[5.82,{...PO.planteHaut,x:hx+6,rot:-.14,ba:-2.2,g:64}],[5.98,{...PO.plante,x:hx-6,st:0},'vif'],[T2+.2,{...PO.plante,x:hx-6,st:0,rot:.14}],...clesOuv(O)],
- sol(c,t){sillonne(c,t,6.0,T2,Ch,61,'sol')},
+ return{id:'rassemblee',g:'Sorts',lab:'Cendre rassemblée',len:12.95,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'saut',t:T2}],ouv:O,sec:[[tr,4],[th,7],[6.73,7],[O.hit,8]],
+ K:[[0,{...PO.garde}],[.6,{}],[1.3,{...PO.garde,x:hx,rot:-.12,la:4.45,lr:82,ec:8}],[tj-.25,{...PO.garde,x:hx,rot:-.2,la:4.75,lr:80,ec:10,dy:4}],[tj+.05,{...PO.garde,x:hx-14,rot:.24,la:3.5,lr:82,ec:18,dy:8},'vif'],[tp,{...PO.garde,x:hx-14,rot:.18,la:3.5,lr:80,ec:16,dy:7}],[th-.3,{...PO.garde,x:hx-10,rot:.1,la:3.9,lr:70,ec:14,dy:6}],[th,{...PO.garde,x:hx-4,rot:-.02,la:4.2,lr:60,ec:14,dy:7,tx:.06}],[th+.1,{...PO.touche,x:hx+20,rot:-.26,dy:13,la:4.5,lr:52,ba:-5.1,st:.12,tx:.34},'out'],[th+.32,{...PO.touche,x:hx+22,rot:-.1,dy:14,la:4.2,lr:56,ba:-5.1,st:.12,tx:-.04}],[6.2,{...PO.planteHaut,x:hx+8}],[6.57,{...PO.planteHaut,x:hx+6,rot:-.14,ba:-2.2,g:64}],[6.73,{...PO.plante,x:hx-6,st:0},'vif'],[T2+.2,{...PO.plante,x:hx-6,st:0,rot:.14}],...clesOuv(O)],
+ sol(c,t){sillonne(c,t,6.75,T2,Ch,61,'sol')},
  dos(c,t,X){/* elle monte du sol et des dunes, une spirale autour de la lanterne */const n=nuee(t);if(t<t0||n.r<1)return;const C=centre(t,X);X.C=C;X.r=n.r;
   if(t<tj+.1)for(let i=0;i<46;i++){const b=t0+1.1*H2(i,3),u=S01(t,b,.75);if(u<=0||u>=1)continue;const x0=lp(350,790,H2(i,1)),a=i*2.4+u*5,R=(1-u)*80+14,e=u*u*(3-2*u);CD.flocon(c,lp(x0,C[0],e)+Math.cos(a)*R*Math.sin(PI*u),lp(HY-4,C[1],e)+Math.sin(a)*R*.5*Math.sin(PI*u),a,.28+.36*H2(i,5))}
   CD.tourbillon(c,t,C[0],C[1],n.r*(1+.35*n.j*n.k),0,jour(C[0]))},
- mil(c,t,X){if(X.C)CD.tourbillon(c,t,X.C[0],X.C[1],X.r*(1+.35*nuee(t).j*nuee(t).k),1,jour(X.C[0]));sillonne(c,t,6.0,T2,Ch,61,'crete',58)},
- dev(c,t,X){const C=centre(t,X);CD.VX.charge(c,t,{t0:tc,tp,tr,C:BC,seed:9,mat:'cendre',R:25,sillage:'rgba(203,199,194,.5)',src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22],puce:(c,x,y,a,s)=>CD.flocon(c,x,y,a,s*1.9)});
-  /* relâchée : la boule repart vers lui et crève sur son manteau */const e=tr+.42,G=X.Gt(tr+.4).poitrine;if(t>=tr&&t<e){const u=S01(t,tr,.42),k=u*u*.6+u*.4,p=[lp(BC[0],G[0]-14,k),lp(BC[1],G[1],k)-26*Math.sin(PI*k)],B=[];for(let i=0;i<13;i++){const s=k-i*.022;if(s<0)continue;B.push([lp(BC[0],G[0]-14,s)+(H2(i,2)-.5)*8,lp(BC[1],G[1],s)-26*Math.sin(PI*s)+(H2(i,3)-.5)*9,(19-i*1.25)])}CD.nuage(c,B,.62);LB.fx.gerbe(c,BC[0],BC[1],cl((t-tr)/.4),14,70,'#ffd58a',3)}
-  CD.bouffee(c,G[0]-6,G[1]+16,t-e,62,64,71,{vx:52,dur:1.2,v:.66,n:16});
-  /* talon du bâton : la dalle saute */{const g=X.Gt(5.98).talon;CD.bouffee(c,g[0]-8,HY+4,t-5.98,64,44,72,{dur:1,vx:-20})}}}};
+ mil(c,t,X){{const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:25,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22]},false);renvoi(c,t,tr,X.Gt(th).tete,false,25)}if(X.C)CD.tourbillon(c,t,X.C[0],X.C[1],X.r*(1+.35*nuee(t).j*nuee(t).k),1,jour(X.C[0]));sillonne(c,t,6.75,T2,Ch,61,'crete',58)},
+ dev(c,t,X){const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:25,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*22]},true);renvoi(c,t,tr,X.Gt(th).tete,true,25);
+  /* talon du bâton : la dalle saute */{const g=X.Gt(6.73).talon;CD.bouffee(c,g[0]-8,HY+4,t-6.73,64,44,72,{dur:1,vx:-20})}}}};
 
 /* ---- 5. ouverture manquée ---- */
 const pManque=()=>{const T1=1.7,O=ouv(2.5,{manque:1}),x1=xT(PO.frappe);return{id:'manquee',g:'Ouvertures',lab:'Ouverture manquée',len:7,beats:[{k:'tap',t:T1,baton:1}],ouv:O,sec:[[T1,5]],
