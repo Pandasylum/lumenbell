@@ -1,8 +1,10 @@
 # Planches des morts du chapitre II, phases I et II : le C2 construit (site/ch2/index.html) + le dessin Après + page.js (barre des temps).
-# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes|fond-gestes|voix-contres|ancien-contres|phare-contres|fond-contres [sortie]. Rien ici n'entre dans le jeu avant validation.
+# Usage : python3 build.py voix|ancien|voix-entree|phare-entree|phare-passage|intro|outro|voix-gestes|ancien-gestes|phare-gestes|fond-gestes|voix-contres|ancien-contres|phare-contres|fond-contres|voix-ronde [sortie]. Rien ici n'entre dans le jeu avant validation.
 import sys,pathlib,re
 H=pathlib.Path(__file__).parent;R=H.parents[2];Q=sys.argv[1]
-s=(R/'site/ch2/index.html').read_text(encoding='utf-8')
+import os
+# C2_SITE : le jeu d'avant le codage de l'Ancien (git show 6879209:site/ch2/index.html), les prises ci-dessous le visent
+s=pathlib.Path(os.environ.get('C2_SITE',R/'site/ch2/index.html')).read_text(encoding='utf-8')
 def rep(x,y,n=1):
   global s
   assert s.count(x)==n,(x[:80],s.count(x));s=s.replace(x,y)
@@ -246,7 +248,7 @@ if Q=='voix-gestes':
    "{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[2]>0){wx=lp(wx,Z[0],Z[2]);wy=lp(wy,Z[1],Z[2])}}const tk=i?0:(P.tient||0);if(tk>0){let hx=(-84-P.x+(P.tirX||0))/.95+13,hy=(-56-P.y+(P.tirY||0))/.95+19;if(MG.on){const b=-(P.buste+s.L[0]*-.0016),X=hx,Y=hy-40;hx=X*cos(b)-Y*sin(b);hy=40+X*sin(b)+Y*cos(b)}wx=lp(wx,hx,tk);wy=lp(wy,hy,tk)}")
   rep("(1-ez((gt-th.tl)/.1)));P.tient=k}","(1-ez((gt-th.tl)/.1)));P.tient=MG.on?P.tien:k}")
   rep("let e=want-g[i];e-=TAU*Math.round(e/TAU);","let e=want-g[i];{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[4]>0)e+=Z[4]*Math.atan2(Math.sin(Z[3]-want),Math.cos(Z[3]-want))}e-=TAU*Math.round(e/TAU);")
-if Q.endswith('-contres'):
+if Q.endswith('-contres') or Q=='voix-ronde':
   # commun aux quatre : le dessin du contre, le bras du Veilleur, ni voile blanc ni anneau
   rep("function drawCounter(){\n","function drawCounter(){\n  if(MG.on){MG.contre();return}\n")
   rep("S.armSet=1;\n","S.armSet=1;if(MG.on){S.heroPose=MG.bras(c,e,h);return}\n")
@@ -254,17 +256,24 @@ if Q.endswith('-contres'):
   rep("const p=bossCore();if(FM)FM.tint","const p=bossCore();if(MG.on);else if(FM)FM.tint")
   rep("MUSIC.fx(VH.fx);burst(","MUSIC.fx(VH.fx);MG.on||burst(")
   rep("if(S.rings)for(const r of S.rings){","if(S.rings&&!MG.on)for(const r of S.rings){")
-if Q=='voix-contres':
-  TITRE='Les contres de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:49,phase:2,series:[{at:.3,sp:'volley',seed:77},{at:6.6,sp:'rain',seed:77},{at:13,sp:'wail',seed:77},{at:21.4,sp:'cri',rage:1,seed:77},{at:35.4,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.3,4.03,'Salve'],[4.03,4.3,'Il rassemble ses orbes'],[4.3,4.58,'Il les lui rend'],[4.58,4.76,'',1],[4.76,5.4,'Elle porte la main au miroir'],[6.6,10.65,'Pluie'],[10.65,11,'Les éclats se recollent'],[11,11.2,'La lance part'],[11.2,11.38,'',1],[11.62,12.3,'La lance éclate'],[13,19.68,'Plainte'],[19.68,19.95,'Ses larmes s’amassent'],[19.95,20.23,'La vague repart'],[20.23,20.41,'',1],[20.41,21.2,'Elle est soulevée'],[21.4,31.72,'Rage : le Cri'],[31.72,32.15,'La cloche l’entoure'],[32.15,33.4,'Trois coups de cloche'],[33.45,33.72,'',1],[33.72,34.7,'La verrière tombe'],[35.4,45.03,'Rage : les Échos'],[45.03,45.4,'Trois reflets se lèvent'],[45.4,46.1,'Ils courent'],[46.15,46.25,'',1],[46.5,46.6,'',1],[46.75,47,'',1],[47,48.2,'Le dernier au miroir']]")
+if Q=='voix-ronde':
+  TITRE='Les rondes de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:33,phase:2,series:[{at:.3,sp:'volley',seed:77},{at:6.2,sp:'cri',rage:1,seed:77},{at:20.6,sp:'echo',rage:2,seed:77,apres:T=>{const h=T.find(h=>h.k==='cwave');h.dbl=1}}]},gestes:%s}"%"[[.3,3.2,'Salve'],[3.26,3.38,'',1],[3.38,4.05,'L’orbe parée tourne autour de lui'],[4.06,4.18,'',1],[4.2,4.45,'Il les rassemble'],[4.45,5.2,'Il les lui rend'],[6.3,14.5,'Rage : le Cri'],[14.7,15.1,'Les éclats partent'],[15.1,15.6,'La ronde se ferme'],[15.6,16.2,'Elle tourne'],[16.2,16.46,'Elle se resserre'],[16.46,16.58,'',1],[16.58,17,'Paré, tout vire à l’ambre'],[20.6,28.3,'Rage : les Échos'],[28.5,29.4,'Difficile : deux rondes'],[29.4,30.15,'En sens inverse'],[30.15,30.27,'',1],[30.27,30.8,'Parées']]"
+if Q in('voix-contres','voix-ronde'):
+  if Q=='voix-contres':TITRE='Les contres de la Voix Creuse';PLA="{o:MG,phase:2,combat:{len:49,phase:2,series:[{at:.3,sp:'volley',seed:77},{at:6.6,sp:'rain',seed:77},{at:13,sp:'wail',seed:77},{at:21.4,sp:'cri',rage:1,seed:77},{at:35.4,sp:'echo',rage:2,seed:77}]},gestes:%s}"%("[[.3,4.03,'Salve'],[4.03,4.3,'Il rassemble ses orbes'],[4.3,4.58,'Il les lui rend'],[4.58,4.76,'',1],[4.76,5.4,'Elle porte la main au miroir'],[6.6,10.65,'Pluie'],[10.65,11,'Les éclats se recollent'],[11,11.2,'La lance part'],[11.2,11.38,'',1],[11.62,12.3,'La lance éclate'],[13,19.68,'Plainte'],[19.68,19.95,'Ses larmes s’amassent'],[19.95,20.23,'La vague repart'],[20.23,20.41,'',1],[20.41,21.2,'Elle est soulevée'],[21.4,31.72,'Rage : le Cri'],[31.72,32.15,'La cloche l’entoure'],[32.15,33.4,'Trois coups de cloche'],[33.45,33.72,'',1],[33.72,34.7,'La verrière tombe'],[35.4,45.03,'Rage : les Échos'],[45.03,45.4,'Trois reflets se lèvent'],[45.4,46.1,'Ils courent'],[46.15,46.25,'',1],[46.5,46.6,'',1],[46.75,47,'',1],[47,48.2,'Le dernier au miroir']]")
   rep("const VA=(()=>{",lis('combat.js')+"let MG={on:false};const VA=(()=>{")
-  rep("const FLARE_T=[",lis('contres-kit.js')+lis('contres-voix.js').replace('const MG=','MG=')+"const FLARE_T=[")
+  rep("const FLARE_T=[",lis('contres-kit.js')+lis('contres-voix.js').replace('const MG=','MG=')+lis('ronde-voix.js')+"const FLARE_T=[")
+  # la ronde : une couche derrière le Veilleur, une devant ; la Voix la mène du geste
+  rep("return{TON,rub,eclatNet,","return{TON,rub,esquille,eclatNet,")
+  rep("  if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero()","  if(ph===2&&MG.on){RO.passe(true);MG.perles(true)}\n  if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero()")
+  rep("else if(th.k==='cwave')drawEchoFinish(th);","else if(th.k==='cwave'){if(MG.on)RO.devant(th);else drawEchoFinish(th)}")
+  rep("  if(cast&&!found){add('bg'","  if(MG.on&&i===0&&!ill&&RO.corps(P))found=true;\n  if(cast&&!found){add('bg'")
   rep("mains:false,choc:0,x:0,y:0},add=","mains:false,choc:0,x:0,y:0,cib:[[0,0,0],[0,0,0]]},add=")
   rep("const tk=i?0:(P.tient||0);if(tk>0){wx=","{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[2]>0){wx=lp(wx,Z[0],Z[2]);wy=lp(wy,Z[1],Z[2])}}const tk=i?0:(P.tient||0);if(tk>0){wx=")
   rep("let e=want-g[i];e-=TAU*Math.round(e/TAU);","let e=want-g[i];{const Z=MG.on&&P.cib&&P.cib[i];if(Z&&Z[4]>0)e+=Z[4]*Math.atan2(Math.sin(Z[3]-want),Math.cos(Z[3]-want))}e-=TAU*Math.round(e/TAU);")
   rep("  if(i===0&&!ill){const u=gt-S.bossFlash+.45;if(S.bossFlash","  if(MG.on&&i===0&&!ill&&MG.touche(P))return P;\n  if(!MG.on&&i===0&&!ill){const u=gt-S.bossFlash+.45;if(S.bossFlash")
   rep("if(hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.8)';\n  drawVoice(0","if(!MG.on&&hasFilter&&gt-S.bossFlash<.15)ctx.filter='brightness(1.8)';\n  drawVoice(0")
   rep("if(!rc&&!hu||ph===3)","if(!rc&&!hu||ph===3||MG.on)")
-  rep("else if(ph===2){body(drawBoss2)}","else if(ph===2){if(MG.on)MG.fond();body(drawBoss2)}")
+  rep("else if(ph===2){body(drawBoss2)}","else if(ph===2){if(MG.on){MG.fond();if(typeof RO!=='undefined')RO.passe(true,true)}body(drawBoss2)}")
   rep("S.mode!=='play')return;const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)","S.mode!=='play'||MG.on&&L[0].kd==='p'&&(S.cnt||MG.perles()))return;const off=S.frzOff==null?1:clamp(1-(gt-S.frzOff)")
 if Q=='ancien-contres':
   TITRE='Les contres de l’Ancien de Rouille';PLA="{o:MG,phase:1,combat:{len:43,phase:1,series:[{at:.3,sp:'sweep',seed:77},{at:6,sp:'wave',seed:77},{at:12,sp:'harpoon',seed:77},{at:19,sp:'lame',rage:1,seed:77},{at:31,sp:'dwave',rage:2,seed:77}]},gestes:%s}"%("[[.3,.62,'Ancre : tout le corps arme'],[.58,.66,'',1],[.7,2.88,'Il suit son coup'],[2.88,3.15,'La chaîne passe la poutre'],[3.15,3.43,'L’ancre revient'],[3.43,3.6,'',1],[3.6,4.4,'Sa cloche sonne'],[6,11.3,'Coup de pied'],[11.3,11.85,'Les planches repartent'],[11.85,12.02,'',1],[12.02,12.7,'Le pont lui lève le pied'],[12.9,15.43,'Harpon'],[15.43,15.74,'Il arme le sien'],[15.74,16.13,'Il le lance'],[16.13,16.3,'',1],[16.6,17.4,'Il le hale à son tour'],[19.5,28.42,'Rage : lame de fond'],[28.42,29.1,'La mer se retourne'],[29.1,30.1,'La vague l’emporte'],[30.15,30.42,'',1],[30.42,31,'Elle le balaie'],[31.2,39.73,'Rage : double vague'],[39.73,41.45,'Deux vagues se referment'],[41.45,41.72,'',1],[41.72,42.2,'Soulevé'],[42.2,43,'Il retombe']]")
@@ -310,7 +319,7 @@ if Q=='fond-contres':
   rep("if(WH&&gt>=WH.t0&&gt<WH.tb+.5){","if(WH&&gt>=WH.t0&&gt<WH.tb+.5&&!(MG.on&&MG.tient('wheel'))){")
   rep("body(D.tour);if(D.ok())D.fx()","body(D.tour);if(D.ok()){D.fx();if(MG.on)MG.contre(1)}")
 page=lis('page.js').replace('/*PLA*/','const PLA=%s;'%PLA)
-if Q.endswith(('gestes','rages','contres')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
+if Q.endswith(('gestes','rages','contres','ronde')):page=page.replace("const neuf=()=>{","if(PLA.combat)CB.C=PLA.combat;\n"+"const neuf=()=>{if(PLA.combat){CB.neuf();return}").replace("const dessine=()=>{","const dessine=()=>{if(PLA.combat){CB.va(Math.min(t,LEN()-.02));fini();return}")
 rep("LB.loop.add(loop);",page)
 s=s.replace('<title>','<title>Planche · %s · '%TITRE,1)
-o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html','ancien-contres':'c2-ancien-contres.html','voix-contres':'c2-voix-contres.html','phare-contres':'c2-phare-contres.html','fond-contres':'c2-sans-fond-contres.html','phare-rages':'c2-phare-rages.html','fond-rages':'c2-sans-fond-rages.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))
+o=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else H.parent/({'voix-entree':'c2-entree-voix.html','phare-entree':'c2-entree-phare.html','phare-passage':'c2-passage-sans-fond.html','intro':'c2-intro.html','outro':'c2-outro.html','voix-gestes':'c2-voix-gestes.html','ancien-gestes':'c2-ancien-gestes.html','phare-gestes':'c2-phare-gestes.html','fond-gestes':'c2-sans-fond-gestes.html','ancien-contres':'c2-ancien-contres.html','voix-contres':'c2-voix-contres.html','phare-contres':'c2-phare-contres.html','fond-contres':'c2-sans-fond-contres.html','voix-ronde':'c2-voix-rondes.html','phare-rages':'c2-phare-rages.html','fond-rages':'c2-sans-fond-rages.html'}[Q] if '-' in Q or Q in('intro','outro') else 'c2-mort-%s.html'%Q));o.write_text(s,encoding='utf-8');print(o,len(s))

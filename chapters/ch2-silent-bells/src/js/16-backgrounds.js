@@ -141,11 +141,13 @@ function bg2(){
 /* the water of the mirror hall reflects what stands above it (copied from the frame itself, flipped and squashed) */
 const MIRROR={src:220,a:.42};
 /* l'eau reflète en ondulant : bandes d'un reflet réduit */
+/* VUE : la caméra des scènes de la Voix (draw, 50-counters.js) ; le reflet relit l'image, il doit la connaître */
+const VUE={x:W/2,y:H/2,z:1};
 let REF_=null;const REF_T={n:16,k:.6,f:1.5,amp:[.5,5]};
 function refletOnde(c,sc,h,E){const T=REF_T,bw=Math.round(LB.ailes.rw(c)*T.k),bh=Math.round(h*.5*sc*T.k);if(!REF_)REF_=document.createElement('canvas');if(REF_.width!==bw||REF_.height!==bh){REF_.width=bw;REF_.height=bh}
-  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round((GY-h)*sc),LB.ailes.rw(c),Math.round(h*sc),0,0,bw,bh);
+  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round(((GY-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);
   const tm=LB.motion.reduced()?0:rt,H2=h*.5;ctx.scale(1,-2);   /* l'appelant a posé translate(0,GY) scale(1,-.5) : on revient au repère droit */
-  for(let i=0;i<T.n;i++){const u=i/T.n,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15)*a+Math.sin(tm*T.f*.6-i*.7)*a*.6;ctx.drawImage(REF_,0,Math.floor(u*bh),bw,Math.ceil(bh/T.n),-E+dx-3,u*H2,W+2*E+6,H2/T.n+.5)}}
+  for(let i=0;i<T.n;i++){const u=i/T.n,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15)*a+Math.sin(tm*T.f*.6-i*.7)*a*.6;ctx.drawImage(REF_,0,Math.floor(u*bh),bw,Math.ceil(bh/T.n),VUE.x-(W/2+E)/VUE.z+dx-3,u*H2,(W+2*E)/VUE.z+6,H2/T.n+.5)}}
 function mirrorFloor(){
   const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,E=LB.ailes.E||0;   /* E : ailes de l'écran (LB.ailes) ; l'eau reflète tout le canvas */
   ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
