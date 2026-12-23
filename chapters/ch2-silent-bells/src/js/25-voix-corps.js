@@ -298,6 +298,7 @@ const voVu=(i,k)=>{const s=VO.ST[i];if(!s||!s[k]||gt-s.vt>.1||gt<s.vt)return nul
    niv : 0 intact, 1, 2 ; la mort et la phase III (l'Ancien devient le Phare) sont toujours au plus abîmé.
    chute(i, points, sol, eau) : les morceaux de la blessure i tombent des points donnés (repère du monde, retenus au premier passage). T en s. */
 const BLC={T:{chute:.62,rebond:.2,reste:2.2,efface:2.8,fond:.5},
+  eau:['#0e3a42','#1d5c62','#5fa6a4','#a6e3cc','#e4fff4'],   /* l'éclaboussure de la salle inondée : de l'eau, pas la lave du C1 */
   niv(){if(S.phase===3||S.mode==='ko'||(S.cine&&S.cine.k==='out'))return 2;const b=S.ble||[];return b[1]!=null?2:b[0]!=null?1:0},
   /* [tracé, couleur, départ (px), dérive (px), tours] */
   verre:[[['M-10 -14L-1 12L-11 22L15 20L14 -11L3 -13Z','#4d4380',0,0,30,1.4]],
@@ -305,7 +306,7 @@ const BLC={T:{chute:.62,rebond:.2,reste:2.2,efface:2.8,fond:.5},
   chute(i,P,sol,eau,des){const T=BLC.T,a=(S.ble||[])[i],u=gt-a;if(a==null||u<0||u>T.efface)return;const M=S.ble['p'+i]||(S.ble['p'+i]=P());if(!M)return;const c=ctx,red=LB.motion.reduced();
     des.forEach((d,j)=>{const[x0,y0,dx,tr]=[M.x+d.x,M.y+d.y,d.dx,d.tr],q=Math.min(1,u/T.chute),v=u-T.chute,reb=!eau&&v>0&&v<T.rebond?8*Math.sin(v/T.rebond*Math.PI):0,x=x0+dx*q,y=y0+(sol-y0)*q*q-22*Math.sin(q*Math.PI)-reb+(eau&&v>0?22*v/T.fond:0);
       if(!(eau&&v>T.fond)){c.save();c.globalAlpha*=eau?(v>0?1-v/T.fond:1):1-Math.max(0,(u-T.reste)/(T.efface-T.reste));if(eau){c.beginPath();c.rect(-200,-400,W+400,sol+402);c.clip()}c.translate(x,y);c.rotate(red?tr*.4:tr*q);d.f(c);c.restore()}
-      if(eau&&v>0)LB.fx.eclabousse(c,x0+dx,sol-3,v/.5,22,20,51+j)})},
+      if(eau&&v>0)LB.fx.eclabousse(c,x0+dx,sol-3,v/.5,22,20,51+j,BLC.eau)})},
   voix(){const k=VOICE_ART.s;for(const i of[0,1])BLC.chute(i,()=>voVu(0,'vis'),GY+10,true,BLC.verre[i].map(m=>({x:m[2]*k,y:m[3]*k,dx:m[4],tr:m[5],f:c=>{c.scale(k,k);const p=new Path2D(m[0]);c.lineJoin='round';c.strokeStyle='#0b0716';c.lineWidth=3;c.stroke(p);c.fillStyle=m[1];c.fill(p);c.strokeStyle='#efe8ff';c.lineWidth=1.1;c.stroke(p)}})))},
   ancien(){const q=ANCIEN.q;if(!q||!q.av)return;const h=S.kingHeart,f=n=>c=>ANCIEN.put(c,n);
     BLC.chute(0,()=>({x:h.x+12+q.av[0],y:GY+q.av[1]}),GY-4,false,[{x:0,y:0,dx:30,tr:2.3,f:f('cPla')}]);BLC.chute(1,()=>h,GY-2,false,[{x:-14,y:-34,dx:-56,tr:-1.8,f:f('cTol')}])}};

@@ -1,6 +1,6 @@
 # 2026-12-23 · Blessures du Colosse, codées
 
-Planche validée par Kevin (« je valide tout », 23 déc. 2026) : `docs/planches/c1-blessures-2.html`. Règles communes C1 à C4 : `2026-12-23-blessures-v2.md` (PR 534). Remplace le dessin du C1 dans `2026-12-22-blessures-rages.md`.
+Planche validée par Kevin (« je valide tout », 23 déc. 2026) : `docs/planches/c1-blessures-2.html`. Règles communes C1 à C4 : `2026-12-23-blessures-v2.md`. Remplace le dessin du C1 dans `2026-12-22-blessures-rages.md`.
 
 1. **Quatre crans**, un par rage : épaulière, genou et tibia ; flanc, corne, lanière ; avant-bras ; cuirs, cuisse, ailes. Une rage sautée (Facile, Normal) : l'ultime fait partir les deux crans d'un coup.
 2. **Rien ne guérit** : phase III, demi-tour, trois défaites et statue de pierre comprises. Pendant le demi-tour, chaque plaie reste du même côté du corps. Mort, la braise des plaies s'éteint avec lui.

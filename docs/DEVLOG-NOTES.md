@@ -424,6 +424,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
+- C2 : quand un éclat du miroir de la Voix tombe à l'eau, il fait une gerbe d'eau, plus une gerbe de lave.
 
 - Chapitre I, fin de la phase I : le Colosse brise le pont, s'accroche au bord, fixe le Veilleur, puis lâche.
 - Chapitre I, fin de la phase II : il se fissure, tombe sur le dos dans la lave ; après un silence, il en jaillit, ailes brûlées, et part par la cheminée.
@@ -431,3 +432,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4, défaites des trois phases refaites : le dernier Frère tend la main vers la flamme, la Sentinelle salue puis se vide, sa cape reste en bannière sur l'épée.
 - Phase III : la bête tombe sur le ponton, se traîne vers la lanterne et se défait en feuilles.
 - Chapitre I : à chaque rage, le Colosse casse pour de bon (épaule, flanc, corne, avant-bras, cuisse, ailes) ; les morceaux volent et restent au sol, et il garde ses plaies jusqu'à la statue.
+
+- C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
+- C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
