@@ -137,3 +137,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · Saut chargé du C4 : la neige se soulève aux pieds, plus de vortex · docs/decisions/2026-12-22-saut-charge.md
 - 2026-12-22 · C5 : personnages et décors validés, un appui du joueur frappe dans les ouvertures · docs/decisions/2026-12-22-c5-personnages.md
 - 2026-12-23 · C5 phase III : deux parties, PV selon la règle de base (10 + 10, 12 + 12) · docs/decisions/2026-12-23-c5-p3-pv.md
+- 2026-12-23 · C5 : tenirs identiques en Normal et Difficile, plus courts en Facile, 1,7 s au plus de l'appel à la fin · docs/decisions/2026-12-23-c5-tenir.md

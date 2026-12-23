@@ -39,11 +39,11 @@ const pA2=()=>{const T1=2.95,H0=4.75,H1=H0+TEN,O=ouv(7.05,{par:'vieux'}),PR=GP.p
 const presseFx=(c,t,H0,H1)=>{if(t>H0&&t<H1+.3)for(let i=0;i<4;i++){const a=H0+i*.33;if(a>H1)break;CD.choc(c,GARDE[0]+20,GARDE[1]-40+i%2*62,t-a,.55,i+2);CD.bouffee(c,HX+20,HY+6,t-a,80,26,98+i,{vx:-60,dur:.8,n:10})}};
 
 /* ---- 3. cendre à deux ---- le géant fait sauter la cendre du plancher, le vieil homme la prend dans sa lanterne et la lance */
-const pA3=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.25,tr=4.7,th=tr+RV.H,T2=7.05,ta=8.3,T3=8.85,O=ouvG(9.6),hx=530,F=GP.frappe,pl=plP(700),B={q:[706,HY+9],a:.12},Ch=chemin([468,HY+4],[HX,HY+5],7),
+const pA3=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=6.85,ta=8.1,T3=8.65,O=ouvG(9.4),hx=530,F=GP.frappe,pl=plP(700),B={q:[706,HY+9],a:.12},Ch=chemin([468,HY+4],[HX,HY+5],7),
  nuee=t=>{const a=S01(t,c1+.05,1.4),k=1-ez(S01(t,tc+.1,tp-tc-.1)),j=ez(S01(t,tj-.05,.42));return{r:70*ez(a)*(.25+.75*k)*(t<tp?1:0),j,k}},
  centre=(t,X)=>{const n=nuee(t),l=X.At(Math.min(t,tj)).lant;return[lp(l[0],404,n.j),lp(l[1]-6,330,n.j)]},
  pilon=(T)=>[[T-.22,E5(pl,{x:712,gy:pl.gy-52,rot:.04,dy:2,tr:.12,fx:-150,fy:-170})],[T,E5(pl,{x:706,rot:-.12,dy:16,fx:-160,fy:-140}),'vif']];
- return{id:'cendre',g:'Partie 1 · Côte à côte',lab:'Cendre à deux',len:14.75,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'tap',t:T2,f:1.4},{k:'saut',t:T3}],ouv:O,sec:[[c1,7],[c2,8],[th,7],[T2,9],[ta,7],[O.hit,9]],
+ return{id:'cendre',g:'Partie 1 · Côte à côte',lab:'Cendre à deux',len:14.55,beats:[{k:'tenir',from:tc-.1,t:tr,rel:1},{k:'tap',t:T2,f:1.4},{k:'saut',t:T3}],ouv:O,sec:[[c1,7],[c2,8],[th,7],[T2,9],[ta,7],[O.hit,9]],
  K:(()=>{const Z=clesPro(O,GX3,XC),K=[[0,{x:GX3}],[.4,{}],...pilon(c1),[c1+.2,E5(pl,{x:706})],...pilon(c2),[c2+.35,E5(pl,{x:706,rot:-.06,tr:-.1})],[tr,E5(pl,{x:708,rot:-.02})],[tr+.45,armeG(690)],...COUPS(T2,F),[T2+.6,recul(F.x+90)],[ta,RG({x:GX3})],...Z];K.plante=Z.plante;return K})(),plantes:null,
  A:[[0,g3(AX3)],[.5,{}],[1.3,g3(hx,{rot:-.12,la:4.45,lr:82,ec:8})],[tj-.25,g3(hx,{rot:-.2,la:4.75,lr:80,ec:10,dy:4})],[tj+.05,g3(hx-14,{rot:.24,la:3.5,lr:82,ec:18,dy:8}),'vif'],[tp,g3(hx-14,{rot:.18,la:3.5,lr:80,ec:16,dy:7})],[th-.06,g3(hx-8,{rot:.08,la:3.9,lr:70,ec:14,dy:6})],[th+.1,{...PO.touche,x:hx+24,rot:-.26,dy:13,la:4.5,lr:52,ba:-5.1,st:.12,tx:.34},'out'],...repli(th+.5,th+.9,XV-14),[T2+.2,g3(XV-14)],[ta-.62,{...PO.planteHaut,x:hx+26}],[ta-.17,{...PO.planteHaut,x:hx+20,rot:-.14,ba:-2.2,g:64}],[ta,{...PO.plante,x:hx+6,st:0},'vif'],[T3+.1,{...PO.plante,x:hx+6,st:0,rot:.14}],...abri(O,XV)],
  sol(c,t){sillonne(c,t,ta,T3,Ch,61,'sol')},
