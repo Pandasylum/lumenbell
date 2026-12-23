@@ -10,6 +10,7 @@ Validé par Kevin le 23 déc. 2026 (1 h 14, « ok je kiff »), sur la planche `d
 - Quatre bras : deux agrippent la margelle, un tient le Premier par des fils, un reste pris dans la dernière chaîne. Les autres chaînes sont rompues.
 - Dans son ventre, six lumières déjà mangées, aux teintes des chapitres I à VI. Le blanc du Premier remonte par les fils.
 - Peau détaillée comme celle de la forme finale, à la demande de Kevin (1 h 36) : rides, pores, veines, maillons avalés, cornes et griffes striées. Dosage à valider.
+- Anatomie (Kevin, 1 h 42 : « attention au détail : tentacule pas connecté, position réalisable »), pour les deux formes : chaque tentacule a sa racine visible ou cachée derrière une matière (trou du puits, menton, salle) ; épaules fondues dans le flanc, coudes à rotule ; bras et doigts de longueur fixe, jamais étirés ; les doigts géants partent d'une même paume.
 - Matière : encre presque noire, contour donné par la lumière blanche. Il se détache ainsi du violet du Chapitre VI.
 
 ## Scènes de la planche
