@@ -1,5 +1,5 @@
 [
-("  cineNuit();\n  if(S.cine)cineBoss();","  const F_=CFK.f();{const M_=CFK.on&&CFK[CFK.k];if(M_&&M_.sol&&M_.dev)M_.sol(ctx,CFK.u)}if(F_&&!(S.cine&&F_.milieu&&S.cine.k==='p2'))F_.fond(ctx,CFK.u);ctx.save();if(F_&&F_.voile)ctx.globalAlpha=F_.voile(CFK.u);cineNuit();ctx.restore();\n  if(S.cine)cineBoss();"),
+("  cineNuit();\n  if(S.cine)cineBoss();","  const F_=CFK.f();{const M_=CFK.on&&CFK[CFK.k];if(M_&&M_.sol&&M_.dev)M_.sol(ctx,CFK.u)}if(F_&&!(S.cine&&F_.milieu&&S.cine.k==='p2'))F_.fond(ctx,CFK.u);ctx.save();if(F_&&F_.voile)ctx.globalAlpha=F_.voile(CFK.u);cineNuit();ctx.restore();\n  if(S.cine){if(F_&&F_.cine)CFK.boite(F_,CFK.u,cineBoss);else cineBoss()}"),
 ("    const body=f=>{if(","    const body=f=>{if(F_){CFK.boite(F_,CFK.u,f);return}if("),
 ("if(P)PHC.contre(true);if(FDC.joue())FDC.contre(true)}}}","if(P&&!F_)PHC.contre(true);if(FDC.joue()&&!F_)FDC.contre(true)}}}"),
 ("  if(ph===1)AG.contre(true);","  if(F_&&F_.milieu)F_.milieu(ctx,CFK.u);if(ph===1&&!F_)AG.contre(true);"),
