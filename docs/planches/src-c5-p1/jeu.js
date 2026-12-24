@@ -36,23 +36,23 @@ function marcheur(f,len){const K=AV.K,DT=1/120,N=Math.ceil((len+.5)/DT),L=[],ss=
     return Object.assign({},P,{pieds:R,dy:P.dy+ (m>P.dy?m-P.dy:0),la:z.la-e*MR.bras,lr:z.lr,tx:z.tx+(P.tx-f(t).tx)+(z.rot-f(t).rot)*.35,rot:P.rot+.008*Math.sin(t*1.3)-MR.tour*e/60,cw:w,cx:lp(a0.c,b0.c,u),cl:lp(a0.l,b0.l,u)})}}
 /* poses de L'Argenté */
 const PO={
-  garde:{sol:1,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:1.107-TAU,br:56,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,saut:0,lant:1},
-  arme:{sol:0,rot:-.16,dy:4,ec:10,la:3.8,lr:64,ba:-.7,br:66,kb:1,st:.95,g:80},
-  frappe:{sol:0,rot:.26,dy:8,ec:18,la:3.62,lr:86,ba:-3.45,br:68,kb:1,st:-1.86,g:70},
-  rebond:{sol:0,rot:.02,dy:4,ec:14,la:4.3,lr:64,ba:-2.5,br:62,kb:1,st:-.95,g:78},
-  traine:{sol:0,rot:.06,dy:12,ec:16,la:3.7,lr:66,ba:-5.0,br:66,kb:1,st:-3.95,g:108},
-  releve:{sol:0,rot:.18,dy:5,ec:18,la:3.55,lr:86,ba:-3.62,br:68,kb:1,st:-1.66,g:70},
-  estoc:{sol:0,rot:.34,dy:12,ec:26,la:3.62,lr:86,ba:-3.5,br:70,kb:1,st:-1.68,g:52},
-  estocArme:{sol:0,rot:-.12,dy:8,ec:14,la:3.8,lr:66,ba:-5.2,br:60,kb:1,st:-1.35,g:96},
-  plante:{sol:1,rot:.1,dy:6,ec:12,la:3.9,lr:66,ba:-3.9,br:58,kb:1,st:-.12,g:112},
-  planteHaut:{sol:0,rot:-.08,dy:0,ec:8,la:3.8,lr:64,ba:-2.5,br:64,kb:1,st:-.06,g:70},
+  garde:{sol:1,sb:1,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:.75-TAU,br:52,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,saut:0,lant:1},
+  arme:{sb:-1,sol:0,rot:-.16,dy:4,ec:10,la:3.8,lr:64,ba:-.7,br:66,kb:1,st:.95,g:80},
+  frappe:{sb:-1,sol:0,rot:.26,dy:8,ec:18,la:3.62,lr:86,ba:-3.45,br:68,kb:1,st:-1.86,g:70},
+  rebond:{sb:-1,sol:0,rot:.02,dy:4,ec:14,la:4.3,lr:64,ba:-3.2,br:64,kb:1,st:-.95,g:78},
+  traine:{sb:-1,sol:0,rot:.06,dy:12,ec:16,la:3.7,lr:66,ba:-5.0,br:66,kb:1,st:-3.95,g:108},
+  releve:{sb:-1,sol:0,rot:.18,dy:5,ec:18,la:3.55,lr:86,ba:-3.62,br:68,kb:1,st:-1.66,g:70},
+  estoc:{sb:-1,sol:0,rot:.34,dy:12,ec:26,la:3.62,lr:86,ba:-3.5,br:70,kb:1,st:-1.68,g:52},
+  estocArme:{sb:-1,sol:0,rot:-.12,dy:8,ec:14,la:3.8,lr:66,ba:-5.2,br:60,kb:1,st:-1.35,g:96},
+  plante:{sb:-1,sol:1,rot:.1,dy:6,ec:12,la:3.5,lr:80,ba:-3.5,br:68,kb:1,st:-.2,g:112},
+  planteHaut:{sb:-1,sol:0,rot:.05,dy:0,ec:10,la:3.5,lr:78,ba:-2.86,br:71,kb:1,st:-.2,g:78},
   /* l'ouverture : il se jette devant le géant, bras ouverts ; le flanc n'est plus gardé */
-  ouvert:{sol:0,rot:-.2,dy:3,ec:18,la:4.12,lr:83,ba:-.42,br:70,kb:1,st:.98,g:92,tx:.05},
+  ouvert:{sb:-1,sol:0,rot:-.2,dy:3,ec:18,la:4.12,lr:83,ba:-.42,br:70,kb:1,st:.98,g:92,tx:.05},
   /* le manteau fermé, ramassé sur la lanterne : aucune lumière ne passe */
-  ferme:{sol:1,rot:.14,dy:12,ec:14,la:3.42,lr:50,ba:-4.95,br:56,kb:1,st:.1,g:96,tx:.1},
-  touche:{sol:0,rot:-.46,dy:15,ec:22,la:3.95,lr:76,ba:.35,br:64,kb:1,st:1.5,g:92,tx:-.2},
-  plie:{sol:1,rot:.26,dy:17,ec:16,la:3.3,lr:56,ba:-5.0,br:58,kb:1,st:.08,g:98,tx:.1},
-  genou:{sol:1,rot:.2,dy:36,ec:16,p2:10,la:2.7,lr:46,ba:-4.9,br:50,kb:1,st:.02,g:104,tx:.24}};
+  ferme:{sb:1,sol:1,rot:.14,dy:12,ec:14,la:3.42,lr:50,ba:-5.35,br:52,kb:1,st:.1,g:96,tx:.1},
+  touche:{sb:-1,sol:0,rot:-.46,dy:15,ec:22,la:3.95,lr:76,ba:.35,br:64,kb:1,st:1.5,g:92,tx:-.2},
+  plie:{sb:1,sol:1,rot:.26,dy:17,ec:16,la:3.3,lr:56,ba:-5.42,br:52,kb:1,st:.08,g:98,tx:.1},
+  genou:{sb:1,sol:1,rot:.2,dy:36,ec:16,p2:10,la:2.7,lr:46,ba:-5.4,br:48,kb:1,st:.02,g:104,tx:.24}};
 /* abscisse de son corps pour que le bâton touche la garde du Veilleur à cette pose */
 const base0=()=>Object.assign({},AV.REPOS,PO.garde),xT=(p,cx)=>{const P=Object.assign(base0(),p,{x:0}),G=AV.geo(P);return(cx==null?GARDE[0]+4:cx)-G.crosse[0]};
 /* ---- ouverture ---- to : départ de la riposte ; tc : il l'arrête ; ts : l'appui ; hit : la touche */
