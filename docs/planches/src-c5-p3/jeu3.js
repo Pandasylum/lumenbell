@@ -55,7 +55,7 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   c.save();c.translate(sx,sy);if(p.cam){/* la caméra, sans jamais sortir du décor */const [k,cx,cy]=p.cam(t);c.translate(480,270);c.scale(k,k);c.translate(-cx,-Math.min(540-270/k,Math.max(270/k,cy)))}const mode=p.mode?p.mode(t):ca;S3.arriere(c,amb,p.couche&&p.couche(t)?2:1,mode);
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
-  const vieil=()=>{const v=(V.x-Vv.x)/.04,vent=(V.vent||0)+cl(-v/420)*70-cl(v/420)*26,g=X.A,h=AV.geo(Vv);AV.draw(c,Object.assign({},V,{vent,bl:p.bla==null?2:p.bla}),amb,{v,bal:cl(Math.abs(g.lant[0]-h.lant[0])/.04/700)*Math.sign(g.lant[0]-h.lant[0])*.7})};
+  const vieil=()=>{const v=(V.x-Vv.x)/.04,vent=(V.vent||0)+cl(-v/420)*70-cl(v/420)*26,g=X.A,h=AV.geo(Vv);AV.draw(c,Object.assign({},V,{vent,bl:p.bla==null?2:p.bla,ch:o&&o.par==='vieux'?chaudDe(t,o):0}),amb,{v,bal:cl(Math.abs(g.lant[0]-h.lant[0])/.04/700)*Math.sign(g.lant[0]-h.lant[0])*.7})};
   const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:p.barreFond};
   if(ca)Object.assign(o3,habit(p,t,amb,X,pls));if(p.sansLame&&t>p.sansLame)o3.sansBarre=1;
   const cache=p.sansA===1||typeof p.sansA==='function'&&p.sansA(t);if(p.milieu)o3.milieu=()=>p.milieu(c,t,X);else if(V&&!cache&&der)o3.milieu=()=>vieil();

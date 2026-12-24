@@ -98,7 +98,7 @@ function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1
   if(!haut1&&dx>.15)epaule(G.a1,G.b1.E,.44,bl>0);
   haut(()=>{c.save();c.translate(-3,-143);c.rotate(-.03+.03*Math.sin(t*.7)+P.rot*.55+P.tx);pose(c,AG.Q.tete);AG.paupiere(c,t);if(P.clos){c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill()}c.restore()});
   if(!haut1)loin();
-  if(lan&&dx<.5){/* elle pend de la main et tourne autour d'elle */const a=cl(Math.abs(o.bal||0)/.9)*Math.sign(o.bal||0)*.8+Math.sin(t*1.3)*.06;lanterne(c,lan[0]-2*Math.cos(a)-36*Math.sin(a),lan[1]-2*Math.sin(a)+36*Math.cos(a),1.05,P.lant,{t,a,halo:1,fele:bl>1})}
+  if(lan&&dx<.5){/* elle pend de la main et tourne autour d'elle */const a=cl(Math.abs(o.bal||0)/.9)*Math.sign(o.bal||0)*.8+Math.sin(t*1.3)*.06;lanterne(c,lan[0]-2*Math.cos(a)-36*Math.sin(a),lan[1]-2*Math.sin(a)+36*Math.cos(a),1.05*(1+.14*(P.ch||0)),P.lant,{t,a,halo:1,fele:bl>1,ch:P.ch||0})}
   /* le bâton est dans la main proche : devant la lanterne, sous l'avant-bras, les doigts par-dessus */if(dx<.5)ml();if(!P.sans)bat();if(dx>=.5)ml();epaule(G.a2,G.b2.E,.46,bl>1);membre(c,'avant',.46,G.b2.E,G.h2);AG.main(c,G.h2[0],G.h2[1],P.st+PI/2,.52);
   c.restore();return G}
 return{voute,envol,porte,init,draw,geo,ECART,REPOS,K,Q}})();

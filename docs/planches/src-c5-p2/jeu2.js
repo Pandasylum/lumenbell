@@ -16,7 +16,7 @@ const tient=(o,m)=>{const P=RG(o),s=P.s,co=Math.cos(P.rot),si=Math.sin(P.rot),f=
 const plP=x0=>vise({x:x0+6,rot:-.1,dy:10,ba:.16,pg:150,gx:64,gy:-150,n1:104,n2:112,tr:-.02,prise:1,deux:0,fd:0,fx:-150,fy:-170,ff:.4,f1:100,f2:104},null,HY+9,'base');
 /* ---- ouverture ---- to : départ de la riposte vers le vieil homme ; il lâche tout, plante sa barre, tourne le dos et le couvre ; ts : l'appui ; hit : le coup dans son dos */
 /* double (Difficile) : l'armure se referme sous le premier coup et cède ailleurs, un second appui l'achève */
-const ouvG=(to,o)=>{const R=ouv(to,o),h=R.hit;R.gu=R.manque?R.ts+2.4:h+(R.gros?3.15:2.7);if(R.double){R.op2=h+.6;R.ts2=R.op2+.28;R.hit2=R.ts2+.17;R.gu=R.hit2+2.7}return R};
+const ouvG=(to,o)=>{const R=ouv(to,Object.assign({av:.34},o)),h=R.hit;R.gu=R.manque?R.ts+2.4:h+(R.gros?3.15:2.7);if(R.double){R.op2=h+.6;R.ts2=R.op2+.28;R.hit2=R.ts2+.17;R.gu=R.hit2+2.7}return R};
 const COU={u:1,x:738,dy:26,rot:.4,tx:6,ty:10,tr:.3,prise:0,deux:0,fd:0,nx:176,ny:-250,na:.35,nf:.5,ne:.4,n1:112,n2:118,ns:.9,fx:196,fy:-150,fa:-.75,ff:.45,fe:.45,f1:112,f2:118,fs:1,ec:0,ax:6,by:0,oeil:0};
 const clesG=(O,x0,fin)=>{const pl=plP(x0),h=O.gros?1.5:1.05,K=[[O.to+.02,{}],[O.to+.2,E5(pl,{gy:pl.gy-26,rot:-.02,tr:.12})],[O.to+.33,E5(pl,{tr:.2}),'vif'],[O.to+.46,{prise:0,nx:70,ny:-200,u:.12,x:x0+30,tr:.24}],[O.to+.68,{u:.55,x:x0+96,rot:.1,dy:18,nx:-20,ny:-170,ns:0,n1:110,n2:112,fx:20,fy:-150,na:0,nf:.4,oeil:0,tr:.1}],[O.tc-.02,E5(COU,{rot:.32,dy:18})],[O.tc+.1,E5(COU,{rot:.46,dy:34})],[(O.manque?O.ts+.4:O.hit)-.02,E5(COU)]];
   const ret=(t)=>[[t,{u:.96}],[t+.34,{u:.5,x:x0+108,rot:.06,dy:14,nx:30,ny:-160,ns:0,fx:-10,fy:-150,tr:.02,tx:0,ty:0}],[t+.62,{u:.06,x:x0+34,rot:-.06,dy:10,nx:80,ny:-190,ns:-1,fx:-130,fy:-160,tr:-.06}],[t+.8,E5(pl,{oeil:1})],[t+1.05,E5(pl,{rot:-.16,dy:14})],[t+1.6,RG({x:x0})]];
@@ -25,10 +25,12 @@ const clesG=(O,x0,fin)=>{const pl=plP(x0),h=O.gros?1.5:1.05,K=[[O.to+.02,{}],[O.
 /* le vieil homme assis, vivant : main et lanterne qui se lèvent (o.lv), tête qui se tourne (o.tr), recul (o.re) */
 const vieux=(c,t,o)=>AG.assis(c,...VX0,t,Object.assign({s:1.1},o));
 /* lumière de l'ouverture */
-function dessOuvG(c,t,o,X){const L=X.L,C=X.Gt(o.tc).dos,u=S01(t,o.to+.05,o.tc-o.to-.05),f=arc(L,[C[0]-14,C[1]-6],96);
+/* où la riposte tape : le dos, ou l'endroit que ce coup-là va casser (o.ou : 'ep', l'épaulière) */
+const ouG=(G,o)=>o.ou?[G[o.ou][0]-26,G[o.ou][1]-6]:G.dos;
+function dessOuvG(c,t,o,X){const L=X.L,C=ouG(X.Gt(o.tc),o),u=S01(t,o.to+.05,o.tc-o.to-.05),f=arc(L,[C[0]-14,C[1]-6],96);
   if(u>0&&u<1){const k=u*u*(1.5-.5*u);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.34),k,1,t,RUBO);const p=f(k);LB.fx.foyer(c,p[0],p[1],11+1.5*Math.sin(t*30),t*3,OR3);LB.fx.gerbe(c,p[0]-8,p[1],(t*2.2)%1,7,26,'#ffd58a',Math.floor(t*2.2))}
-  const P=X.G.dos;{const d=t-o.tc;if(d>=0&&d<.6){LB.fx.lames(c,P[0]-12,P[1],8+22*cl(d/.5),20+60*ez(cl(d/.14)),12,.3,8*(1-d/.6),OR3);LB.fx.gerbe(c,P[0]-12,P[1],d/.6,14,80,'#ffd58a',5);CD.bouffee(c,P[0]-10,P[1]+6,d,40,30,61,{vx:-40,dur:.6})}}
-  failleOuv(c,t,o,P,plaque2,.3);if(o.double){const q=X.G.ep2?PT2(X.G):P;failleOuv(c,t,{op:o.op2,hit:o.hit2},q,plaque2,1.1,.86);toucheG(c,t,{ts:o.ts2,hit:o.hit2},L,q)}
+  const P=ouG(X.G,o);{const d=t-o.tc;if(d>=0&&d<.6){LB.fx.lames(c,P[0]-12,P[1],8+22*cl(d/.5),20+60*ez(cl(d/.14)),12,.3,8*(1-d/.6),OR3);LB.fx.gerbe(c,P[0]-12,P[1],d/.6,14,80,'#ffd58a',5);CD.bouffee(c,P[0]-10,P[1]+6,d,40,30,61,{vx:-40,dur:.6})}}
+  if(o.trou&&!o.ou)failleOuv(c,t,o,X.G,plaie2,0,1,X.P.u);else failleOuv(c,t,o,P,plaque2,.3,o.ou?.68:1,X.P.u);if(o.double){const q=X.G.ep2?PT2(X.G):P;failleOuv(c,t,{op:o.op2,hit:o.hit2},q,plaque2,1.1,.86);toucheG(c,t,{ts:o.ts2,hit:o.hit2},L,q)}
   if(o.manque)return;toucheG(c,t,o,L,P)}
 const PT2=G=>[lp(G.dos[0],G.ep2[0],.72),lp(G.dos[1],G.ep2[1],.72)+22];
 function toucheG(c,t,o,L,P){
