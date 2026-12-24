@@ -203,3 +203,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Icône Android : dessin 60 % plus grand, sans titre ; celle du .exe ne change pas · docs/decisions/2026-12-24-icone-app.md
 - 2026-12-24 · Tutoriel : « Tenir » montre la vague de la Voix à la place du rayon du Phare · docs/decisions/2026-12-24-tutoriel-tenir.md
 - 2026-12-24 · Facile plus doux : appui raté 0,81 s, boss relance à 3 s / 1,8 s → `docs/decisions/2026-12-24-facile-plus-doux.md`
+- 2026-12-24 · Cinématiques en vidéo essayées au C1 puis retirées : trop de contraintes ; les fins I et II y gagnent un départ en un seul mouvement · docs/decisions/2026-12-24-cinematiques-video.md

@@ -52,9 +52,9 @@ const RKX=[PX+330,PX+190,PX+440];
 const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.2,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.55,flo:.25,flpart:.9,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4],calme:1};   /* calme : avant la première attaque des phases II et III ; wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
 T.fyt=.45;T.fyg=.15; /* fureur : annonce d'un jet, pause entre deux jets */
 /* phase I, le reste des temps (réunis ici le 24 déc. 2026, valeurs inchangées) : sk = le second lancer de la chaîne double, rewind = il réarme entre les deux, release = la chaîne revient après un coup reçu,
-   fyr = cri de rage, fyj = vol d'un jet, rkt, rkj = annonce et vol du rocher, fyfail = pause après une rage ratée, down = le Veilleur à terre après la chaîne,
+   fyr = cri de rage, fyj = vol d'un jet, rkt, rkj = annonce et vol du rocher, fyfail = pause après une rage ratée, fysol = il se redresse avant sa défaite, down = le Veilleur à terre après la chaîne,
    coup = l'estoc des comètes après l'élan (dash), stab = durée de l'estoc, anneau = fin du halo après ringAt, hOrbe, hEstoc, hHalo = le Colosse sonné après l'orbe, les comètes, le halo */
-Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
+Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,fysol:.55,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
 const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâce) pour la difficulté en cours */
 /* Série en cours (arrêts, parfaits) : un parfait = arrêt dans la fenêtre perf du geste ; un critique (série entière parfaite) fait 2 au contre (LB.hitDmg), jamais sous le PV d'une rage (LB.bossDmg). Remise à zéro au début de chaque tour du Colosse. */
 const PF={n:0,p:0};
