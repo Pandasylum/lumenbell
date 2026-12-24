@@ -3714,7 +3714,7 @@ const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on})
 const RKX=[PX+330,PX+190,PX+440];
 const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.2,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.55,flo:.25,flpart:.9,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4],calme:1};   
 T.fyt=.45;T.fyg=.15; 
-Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
+Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,fysol:.55,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
 const HD=g=>LB.hero.dur(g); 
 const PF={n:0,p:0};
 function stopsPf(p,o){const ok=LB.hero.stops(p,o);p.pfq=ok&&LB.hero.perfect(p);return ok}
@@ -4208,11 +4208,12 @@ function endFury(){
   if(F.lvl===5||F.lvl===6){
     b.s='fy_cast';b.t=0;p.s='ring';p.t=0;p.fired=false;
     say(_('Fury blocked. The Watcher raises his lantern.','Fureur bloquée. Le Veilleur lève sa lanterne.'));
-  }else startFinal();
+  }else if(RUN.on)startFinal();   
+  else{b.s='fy_sol';b.t=0;b.fury=0;LB.parfait.fin()}   
 }
 function startFinal(){
   const b=G.boss,p=G.pl;
-  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend();   
+  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend(RUN.on?0:DEPART.FONDU);   
   G.mode='won';G.p2=true;G.endIn=FP.fin;
   if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
@@ -4256,6 +4257,7 @@ function bossStep(dt){
     case 'rk_t':if(b.t>=T.rkt){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
     case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
+    case 'fy_sol':if(b.t>=T.fysol)startFinal();break;
     case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
     case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
   }
@@ -5349,8 +5351,21 @@ function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k
     const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[0]>Z[0]&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[0]>B[0]&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+const RACCORD=(()=>{const T=.2;let L=null,D=T;return{prend(d){D=d||T;L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  pose(c,t){if(!L)return;if(t>=D||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/D);c.drawImage(L,0,0);c.restore()}}})();
+const DEPART=(()=>{const V={
+  1:{au:()=>[BX+COL_V.ox,DECK],ailes:0,main:{hand:[28,-94],sa:-1.5,L:76,glow:.6},
+    corps:{hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1,dF:0,dN:0,F:[-56,-35.5,0],P:[66,-25,0],H:[-138,-118],ho:.4,N:[112,-104],ng:0,no:.4,bt:[-112,-20],bs:30,pl:0,pr:0,q:[150,-56,104,18,196,-26],wL:0,wR:0,pL:0,pR:0,feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15}},
+  2:{au:()=>[QB[0]+17,QB[1]+185*FD_S],ailes:.17,main:{hand:[23,-31],sa:-1.5,L:78,glow:.6},
+    corps:{hx:0,hy:3,b:0,v:-.01,a:-.01,te:0,ja:0,el:1,dF:0,dN:0,gr:0,F:[-69,-51,-.42],P:[77,-40,-.55],H:[-133,-114],ho:.6,N:[118,-99],ng:0,no:.6,pl:0,pr:0,q:[90,-60,150,11,202,-20],wL:0,wR:0,pL:0,pR:0,feu:1.1,foy:1,ca:.6,ra:.3,rl:0,yeux:.5}}};
+  const FONDU=.14,mix=(a,b,u)=>a+((b||0)-a)*u;   
+  function k(ph){
+    if(ph===1)return G.mode==='play'&&G.boss.s==='fy_sol'?es(clamp01(G.boss.t/T.fysol)):0;
+    const a=Q&&Q.atk;return ph===2&&a&&Q.mode==='play'&&Q.chain&&!Q.chain.length&&!Q.chainMiss&&!a.miss&&a.hits.every(h=>h.done)?es(clamp01(1-(a.end-a.t)/Q_T.sol)):0}
+  function corps(p,ph,u){const C=V[ph].corps;for(const n in C){const v=C[n];if(Array.isArray(v)){if(p[n])for(let i=0;i<v.length;i++)p[n][i]=mix(p[n][i],v[i],u)}else p[n]=mix(p[n]||0,v,u)}}
+  function main(o,ph,u,hand,staff){const M=V[ph].main,a=Math.atan2(staff[1]-hand[1],staff[0]-hand[0]),l=Math.hypot(staff[0]-hand[0],staff[1]-hand[1]);
+    o.hand=hand.map((v,i)=>mix(v,M.hand[i],u));o.staff=undefined;o.sa=mix(a,M.sa,u);o.L=mix(l,M.L,u);o.glow=mix(o.glow||0,M.glow,u)}
+  return{FONDU,k,corps,main,au:ph=>V[ph].au(),ailes:ph=>V[ph].ailes}})();
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function cadre(c,t,CAM,S){const k=reduce?{z:1,x:480,y:270}:CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),s=reduce||!LB.access.get('shake')?0:Math.max(0,...S.map(([a,f,d])=>f*choc(t,a,d,0)));c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
@@ -5483,7 +5498,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t*KR],sw2w:b=>[MARTEAU,M1+(T.swgap+b.t)*KR],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
   fl_in:b=>[SOUFFLE,b.t*INS/T.fli],fl_out:b=>[SOUFFLE,INS+b.t],fl_stab:b=>[SOUFFLE,INS+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,INS+T.flo+b.t],
   hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,INS+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
-  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
+  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_sol:b=>[RAGE,RK0+T.rkt+T.rkj+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}
  let ck=null;   
@@ -5582,11 +5597,12 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   ad(p,d);for(const k of AI)p[k]=d[k];if(o.jaw>1&&ph!==2)p.ja=Math.max(p.ja,o.jaw);
   if(p.ja>12&&!reduce){const w=sin(t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
   if(d.ng!=null){p.dN=(p.dN||0)+d.dN;p.dF=(p.dF||0)+d.dF;p.ng=cl(d.ng);p.ns=d.ns}
-  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),sx=(WX-ex)/s,sy=(WY-ey)/s;E.p=garde(p,WX,WY);E.o=null;
+  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),dp=DEPART.k(ph),au=dp&&DEPART.au(ph),sx=((dp?lerp(WX,au[0],dp):WX)-ex)/s,sy=((dp?lerp(WY,au[1],dp):WY)-ey)/s;E.p=garde(p,WX,WY);E.o=null;
   if(ph===2){p.bas=1e9;const f=Q.atk?tailTip().strike:0;if(f>0){for(let i=0;i<6;i++)p.q[i]-=(i%2?sy:sx)*f;p.qk=60*(1-f);p.vieQ=.7*(1-f)}}
   if(o.sol!=null)p.sol=o.sol-sy;
   if(p.bt){p.bt[0]-=sx;p.bt[1]-=sy;if(o.feu)p.bfeu=(k,x,y)=>{k.save();k.translate(-sx,-sy);o.feu(k,x+sx,y+sy);k.restore()}}
   if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);
+  if(dp){DEPART.corps(p,ph,dp);AL={bat:lerp(AL.bat,DEPART.ailes(ph),dp),env:lerp(AL.env,1,dp)}}   
   p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);if(ph===1)feuDos(k,M,t)};
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)];for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}
@@ -5993,7 +6009,7 @@ function drawPlayer(){
   const Q=LB.WATCHER_POSES.block(r),hand=Q.hand,sb=Q.staff[0],st=Q.staff[1];
   const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?(p.s==='back'?'idle':'cast'):low?(p.s==='down'?'down':'hurt'):'idle');
   const b=G.boss,ring=(b.s==='lift'&&b.t>=.12)||b.s==='hold'||b.s==='slam';
-  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,{
+  const oW={
     k:mvn?mvk:undefined,
     dx:0,dy:0,sx:1,
     rot:lift>0||p.s==='grabbed'?.42*lift/LIFT_MAX+(p.s==='grabbed'?Math.sin(G.time*22)*.03:0):0,
@@ -6009,7 +6025,9 @@ function drawPlayer(){
         ctx.restore();
       }
     }
-  });
+  },dp=DEPART.k(1);
+  if(dp&&!mvn)DEPART.main(oW,1,dp,hand,st);   
+  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,oW);
   WL=wo&&wo.lx!=null?[wo.lx,wo.ly]:null;
 }
 
@@ -6326,7 +6344,7 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-const Q_T={tail:.85,fall:[.55,.9],   
+const Q_T={sol:.8,tail:.85,fall:[.55,.9],   
   cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:.7,hurt:.55};   
 const Q_CN={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}};
 function qNew(){LB.feats.phase(1,2,featRun());
@@ -6445,6 +6463,7 @@ function qHurt(k){
 function qAtkStep(dt){
   const a=Q.atk;a.t+=dt;sortSon(a);
   for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  if(DEPART.k(2)&&!a.sol){a.sol=true;LB.parfait.fin()}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){
@@ -6467,7 +6486,7 @@ function qCounter(k){
   if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   
 }
 function qFinal(){
-  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
+  RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
@@ -6975,7 +6994,7 @@ function drawBoss2(){
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageSol(ctx,tt,P.rageF);ctx.restore()}
   if(P.tornade>.02&&!reduce){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,t);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,t+2.1)}
   else if(P.tornade>.02){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,0);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,0)}
-  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire;colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
+  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
 }
 
 function tailTip(){
@@ -7085,6 +7104,7 @@ function drawHero2(){
   const opt={k:sk,recul:-DG.side.dx-44*Math.sin(DG.side.rot),dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
+  else if(!sk&&pose==='idle'){const u=DEPART.k(2),W=LB.WATCHER_REST,B=opt.body,C=([x,y])=>[x*B.s,y*B.s+B.dy];if(u)DEPART.main(opt,2,u,C(W.hand),C(W.staff[1]))}   
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;ctx.translate(DG.side.gx,0);LB.drawWatcher(ctx,h.x,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);
 }

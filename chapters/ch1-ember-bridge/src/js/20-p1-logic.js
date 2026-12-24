@@ -216,11 +216,12 @@ function endFury(){
   if(F.lvl===5||F.lvl===6){
     b.s='fy_cast';b.t=0;p.s='ring';p.t=0;p.fired=false;
     say(_('Fury blocked. The Watcher raises his lantern.','Fureur bloquée. Le Veilleur lève sa lanterne.'));
-  }else startFinal();
+  }else if(RUN.on)startFinal();   /* Épreuve : aucun temps ajouté */
+  else{b.s='fy_sol';b.t=0;b.fury=0;LB.parfait.fin()}   /* il se redresse : la scène part de cette pose (DEPART) */
 }
 function startFinal(){
   const b=G.boss,p=G.pl;
-  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend();   /* la scène : 29-p1-fin.js */
+  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend(RUN.on?0:DEPART.FONDU);   /* la scène : 29-p1-fin.js */
   G.mode='won';G.p2=true;G.endIn=FP.fin;
   if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
@@ -264,6 +265,7 @@ function bossStep(dt){
     case 'rk_t':if(b.t>=T.rkt){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
     case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
+    case 'fy_sol':if(b.t>=T.fysol)startFinal();break;
     case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
     case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
   }
