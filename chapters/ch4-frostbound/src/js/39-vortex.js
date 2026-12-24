@@ -22,7 +22,7 @@ const place=(o,lag,hb,dh,dr)=>{const {t,T,Z,q,src}=o,t0=T-Z.jaillit,bu=q&&t>q.a;
   if(o.p>0){const m=o.p*o.p;x=lp(x,VX+8,.76*m);y=lp(y,VY-60,.62*m);z=lp(z,z<0?-.2:.2,m)}
   return[x,y,z,s,k,a,ef]};
 /* une masse le long de points [x, y, demi-largeur] : bord vivant, sans contour */
-const HX=new Float32Array(160);
+
 const bande=(c,P,col,k,o,t)=>{const n=P.length;if(n<2)return;c.fillStyle=col;c.beginPath();for(const sd of [1,-1])for(let j=0;j<n;j++){const i=sd>0?j:n-1-j,p=P[i],a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,e=p[2]*k*(1+.15*sin(p[3]*13-t*11+sd*1.3)+.06*sin(p[3]*29+t*7)),X=p[0]-dy/l*(e*sd+p[2]*o),Y=p[1]+dx/l*(e*sd+p[2]*o);j||sd<0?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill()};
 /* l'ombre de la Sentinelle : sa silhouette, plate, sans reflet ni liseré. Elle est trois autour de lui ; on voit le décor au travers */
 const FIG={w:360,h:340,ox:215,oy:326,k:1.1,s:.44,mur:.96,n:3},FC={},NOIR='#020a1c',BUEE=['#357aa8','#6fb1cd'];
@@ -78,7 +78,7 @@ const vortex=(o,puce)=>{const Z=o.Z=TV[o.m],M=MAT[o.m],{t,T}=o,F=T-Z.ferme;o.al=
     c=>{vents(c,CX,SY,t,{n:9,R,H:112,a,al:M.vent*ferme*reste},false);if(r>1)VX4.noyau(c,o.m,o.C[0],o.C[1],r,{seed:7,time:t,gy:SY+6});brins(c,o,false);elements(c,o,false,puce);if(r>1)VX4.noyauDessus(c,o.m,o.C[0],o.C[1],r,plein?.5+.5*w(t,o.q.f,o.q.f+.3):0,7)}]};
 /* le début de la charge ne compte qu'une fois l'anneau fermé ; la boule est pleine à l'instant où l'on peut relâcher */
 const charge=(h,T,m)=>{if(h==null)return null;const a=Math.max(h,T-TV[m].ferme);return{a,f:Math.max(a+TV.mini,T-LB.hero.dur('dodge').act)}};
-const boite=(X,L)=>{X.back.push(()=>L[0]());X.front.push(()=>L[1]())};
+
 /* l'encre du requin (Kevin, 23 déc., 22 h 33) : elle ne tourne plus autour de lui, elle passe par-dessus, pour ne plus ressembler à l'étoile. La larme gonfle à son œil, crève, et un torrent d'encre s'abat sur le bord du dôme, l'épouse et s'en va derrière (LB.flot, shared/js/39-flot.js) ;
    le dôme en détourne une part de plus en plus grande dans la boule ; relâchée, elle repart dans son œil. Sans dôme, le torrent le traverse et le touche tout de suite.
    BRE : couloir, demi-largeur, part de la tenue où le brin est détourné vers la boule (9 : jamais) */

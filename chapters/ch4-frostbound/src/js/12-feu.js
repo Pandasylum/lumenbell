@@ -1,7 +1,7 @@
 /* ---------- FEU4 : la matière des sorts et des contres du chapitre IV ----------
    Un seul feu et un seul froid, peints comme le reste du chapitre : des masses à bords roulés, en quatre tons mats, qui se déplacent, se défont et laissent une trace.
    Rien n'est tiré au hasard pendant l'image (tout sort d'une graine), aucun flou, aucun contour autour d'un sort. */
-const FEU4=(()=>{const TAU=Math.PI*2,{rn,ez,cl,lp}=K4,FX=LB.fx,sin=Math.sin,cos=Math.cos;
+const FEU4=(()=>{const TAU=Math.PI*2,{rn,cl,lp}=K4,FX=LB.fx,sin=Math.sin,cos=Math.cos;
 const FEU=['#8e2418','#d4501f','#ff9a35','#ffe08a'],OR=['#a8481c','#f0942f','#ffd06a','#fff6d2'],FROID=['#2b6f9f','#6fb9d3','#bfe6ea','#fbfff6'],NUIT=['#071631','#04102c','#020a1f','#0a2148'],ENCRE=['#0d2347','#071630','#040d20','#1c3a62'];
 const LA=[1,.74,.48,.22],HZ=(i,k)=>{const x=sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 /* ---- flux : une matière qui roule le long d'un trajet. X(u) donne le point ; W(u) la demi-largeur ; k0 et k1 la part visible ; o : tons, al, v vitesse des vagues, dents (pointes du front), n pas, vol morceaux détachés, seul (ne peindre qu'un ton, pour fondre plusieurs langues) */
@@ -26,7 +26,7 @@ function meche(c,x,y,z,a,col){const A=cos(a)*z,B=sin(a)*z;c.fillStyle=col;c.begi
 function masse(c,x,y,r,t,o){if(r<1)return;o=o||{};const T=o.tons||FEU,n=o.n||13,g=c.globalAlpha,mx=(o.fx||0),my=o.fy==null?-1:o.fy;c.globalAlpha=g*(o.al==null?1:o.al);for(let j=o.j0||0;j<(o.jn||4);j++){const R=r*[1,.77,.53,.28][j],ox=-mx*r*.1*j,oy=-my*r*.1*j;c.fillStyle=T[j];c.beginPath();
     for(let i=0;i<=n;i++){const q=i%n,a=q/n*TAU+(o.rot||0)+t*(j%2?-.5:.4),A=(i-.5)/n*TAU+(o.rot||0)+t*(j%2?-.5:.4),v=Math.max(0,cos(a)*mx+sin(a)*my),l=R*(1+.12*sin(q*2.7+t*13+j)+.62*v*v*(.7+.3*sin(t*17+q*2.1))),px=x+ox+cos(a)*l+mx*R*.35*v,py=y+oy+sin(a)*l+my*R*.35*v,k=R*.88,X=x+ox+cos(A)*k,Y=y+oy+sin(A)*k;i?c.quadraticCurveTo(X,Y,px,py):c.moveTo(px,py)}c.fill()}c.globalAlpha=g}
 /* ---- volute : bouffée peinte (fumée, vapeur, neige), bord en bosses, ventre d'ombre et dos clair ; elle se troue en vieillissant */
-const FUM=['#2a1a2c','#4a2a38'],VAP=['#7fb0c8','#d9eef0'],NEI=['#a9cfde','#f6fcf4'],SUIE=['#0b1630','#1c3357'];
+const FUM=['#2a1a2c','#4a2a38'],VAP=['#7fb0c8','#d9eef0'],NEI=['#a9cfde','#f6fcf4'];
 function volute(c,x,y,r,s,al,T){if(r<1||al<=0)return;const g=c.globalAlpha;for(let j=0;j<2;j++){c.globalAlpha=g*al*(j?.75:.7);c.fillStyle=T[j];const R=r*(j?.62:1),X=x+(j?r*.2:0),Y=y-(j?r*.24:0);c.beginPath();for(let i=0;i<=7;i++){const a=i/7*TAU+s,A=(i-.5)/7*TAU+s,q=R*(.86+.2*HZ(i%7,s|0));i?c.quadraticCurveTo(X+cos(A)*R*1.42,Y+sin(A)*R*1.08,X+cos(a)*q,Y+sin(a)*q*.8):c.moveTo(X+cos(a)*q,Y+sin(a)*q*.8)}c.fill()}c.globalAlpha=g}
 /* bouffées qui montent d'un point : d secondes, n, portée, montée, durée */
 function bouffee(c,x,y,d,o){const vie=o.vie||1.1;if(d<0||d>vie+.35)return;const q=rn(o.seed||5),T=o.tons||VAP;for(let i=0;i<(o.n||7);i++){const r0=q(),r1=q(),r2=q(),e=(d-r2*.3)/vie;if(e<=0||e>=1)continue;const s=1-(1-e)*(1-e),a=(o.a==null?-Math.PI/2:o.a)+(r0-.5)*(o.ouv==null?2.6:o.ouv),D=(o.d||50)*(.3+.9*r1)*s;volute(c,x+cos(a)*D+(o.vent||0)*e*e,y+sin(a)*D*.8-(o.monte==null?46:o.monte)*e*e*(.5+r0),(o.r||13)*(.45+.8*r1)*(.45+.9*s)*(1-.35*e),i+(o.seed||0)*7,(o.al||.8)*Math.min(1,e*7)*Math.pow(1-e,1.2),T)}}
@@ -50,7 +50,7 @@ function deflag(c,x,y,d,o){const vie=o.vie||.66;if(d<0||d>vie)return;const T=o.t
 /* ---- glace : éclats taillés dans la masse, quatre facettes et une cassure, cuits une fois. 0 à 3 : morceaux trapus ; 4 à 7 : échardes */
 let GL=null;const FORMES=[[[-15,4],[-9,-9],[4,-12],[15,-4],[11,8],[-3,12],[1,-1]],[[-13,-5],[-1,-12],[13,-7],[12,6],[2,11],[-12,7],[-2,0]],[[-16,1],[-5,-10],[9,-8],[16,3],[5,9],[-8,10],[2,-1]],[[-11,-8],[6,-11],[14,1],[8,11],[-6,9],[-14,3],[-1,-2]],
   [[-31,2],[-12,-7],[8,-6],[30,-1],[10,5],[-10,7],[-4,-1]],[[-28,-3],[-6,-6],[16,-7],[28,2],[6,7],[-16,4],[2,0]],[[-33,0],[-18,-6],[4,-8],[33,1],[2,4],[-14,5],[-6,-2]],[[-26,4],[-14,-5],[10,-6],[27,-3],[14,5],[-4,8],[1,-1]]];
-const glace=()=>GL||(GL=FORMES.map((F,k)=>LB.cacheLayer(76,34,c=>{c.translate(38,17);const m=F[6],P=F.slice(0,6),T=v=>K4.T('glace',v);for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],nx=(a[1]+b[1])/2-m[1],ny=-((a[0]+b[0])/2-m[0]),up=-((a[1]+b[1])/2-m[1])/12,dr=((a[0]+b[0])/2-m[0])/(k>3?40:18);K4.poly(c,[a,b,m],T(cl(.5+.34*up+.16*dr+.05*(i%2))))}
+const glace=()=>GL||(GL=FORMES.map((F,k)=>LB.cacheLayer(76,34,c=>{c.translate(38,17);const m=F[6],P=F.slice(0,6),T=v=>K4.T('glace',v);for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],up=-((a[1]+b[1])/2-m[1])/12,dr=((a[0]+b[0])/2-m[0])/(k>3?40:18);K4.poly(c,[a,b,m],T(cl(.5+.34*up+.16*dr+.05*(i%2))))}
   /* veine de cassure et cœur plus sombre : on voit l'épaisseur */
   K4.poly(c,[[m[0]-5,m[1]+1],[m[0]+3,m[1]-1],[m[0]+7,m[1]+3],[m[0]-1,m[1]+5]],T(.34));K4.brise(c,[[lp(P[0][0],m[0],.3),lp(P[0][1],m[1],.3)],m,[lp(P[3][0],m[0],.35),lp(P[3][1],m[1],.35)]],K4.T('glace',.98,.85),.9);K4.brise(c,[P[0],P[1],P[2]],K4.T('glace',1,.95),1.3)},{k:Math.min(LB.dpr,2)})));
 LB.mem.onLost(()=>{GL=null});
@@ -72,4 +72,4 @@ function faisceau(c,A,B,w0,w1,k,a,t,o){if(k<=0||a<=0)return;const dx=B[0]-A[0],d
   c.fillStyle='#fff6d2';for(let i=0;i<9;i++){const u=(HZ(i,3)+t*.35)%1;if(u>k)continue;const w=lp(w0,w1,u)*(HZ(i,7)-.5)*1.5,z=1+1.3*HZ(i,5);c.globalAlpha=g*a*.8*sin(Math.PI*u);c.fillRect(A[0]+dx*u+nx*w,A[1]+dy*u+ny*w,z,z)}c.globalAlpha=g}
 /* flaque de chaleur au sol, et eau de fonte qui reste un moment */
 function fonte(c,x,y,d,rx,vie){vie=vie||1.6;if(d<0||d>vie)return;const e=1-Math.pow(1-Math.min(1,d/.5),2),f=1-cl((d-vie*.55)/(vie*.45)),g=c.globalAlpha;for(let j=0;j<3;j++){c.globalAlpha=g*f*[.5,.55,.8][j];c.fillStyle=['#0c2a55','#2f6f9c','#ffb45c'][j];const r=rx*e*[1,.72,.34*(1-cl(d/.6))][j];if(r<1)continue;c.beginPath();for(let i=0;i<=12;i++){const a=i/12*TAU,q=r*(1+.13*sin((i%12)*2.6+j)),X=x+cos(a)*q,Y=y+sin(a)*q*.17;i?c.quadraticCurveTo(x+cos(a-TAU/24)*r*1.09,y+sin(a-TAU/24)*r*.185,X,Y):c.moveTo(X,Y)}c.fill()}c.globalAlpha=g}
-return{FEU,OR,FROID,NUIT,ENCRE,FUM,VAP,NEI,SUIE,HZ,flux,meche,masse,volute,bouffee,deflag,fondu,bloc,debris,braises,accroche,balafre,faisceau,fonte}})();
+return{FEU,OR,FROID,NUIT,ENCRE,FUM,VAP,NEI,HZ,flux,meche,masse,volute,bouffee,deflag,fondu,bloc,debris,braises,accroche,balafre,faisceau,fonte}})();

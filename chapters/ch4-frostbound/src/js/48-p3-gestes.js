@@ -19,7 +19,7 @@ function cles3(sg){const L=[[0,R0]],der=()=>L[L.length-1],add=(t,o,m)=>{while(L.
   const fin=sg.toTr?{x:596,y:327,sl:.16}:{};if((sg.len||0)>der()[0]+.05)add(Math.max(sg.len,der()[0]+.2),fin);return L}
 function pose3b(sg,t,T){const L=cles3(sg);let p;if(t<=0)p={...L[0][1]};else{let i=1;while(i<L.length-1&&L[i][0]<t)i++;const a=L[i-1],b=L[i]||a;let u=cl((t-a[0])/Math.max(1e-6,b[0]-a[0]));u=b[2]==='a'?u*u*u*.4+u*u*.6:b[2]==='d'?1-(1-u)*(1-u):e3(u);p={};for(const n of N)p[n]=lp(a[1][n],b[1][n],u)}
   /* il écrit : la main court sur la ligne, revient, trempe ; elle s'arrête net quand il lève la plume */
-  let w=1;for(const b of sg.beats){const f=FR[b.k]||(b.k==='copie'?T:0),d=b.k==='feuillet'&&b.from!=null?b.t-P3T.pese-1.72:b.from!=null?b.from-1.1:b.t-(FR[b.k]||.7)-.12;w*=1-e3(S1(t,d,.12))*(1-e3(S1(t,b.t+.9,.35)))}if(sg.th!=null)w*=1-e3(S1(t,sg.contre.t-.25,.2));
+  let w=1;for(const b of sg.beats){const d=b.k==='feuillet'&&b.from!=null?b.t-P3T.pese-1.72:b.from!=null?b.from-1.1:b.t-(FR[b.k]||.7)-.12;w*=1-e3(S1(t,d,.12))*(1-e3(S1(t,b.t+.9,.35)))}if(sg.th!=null)w*=1-e3(S1(t,sg.contre.t-.25,.2));
   if(w>0){const c=(T*.62)%1,v=c<.82?c/.82:1-e3((c-.82)/.18);p.x+=w*(9-20*v+1.6*Math.sin(T*23));p.y+=w*(1.5*Math.sin(T*31)-(c>.82?7*Math.sin((c-.82)/.18*Math.PI):0));p.qa+=w*.09*Math.sin(T*23+1);p.n+=w*(.02-.035*v);p.sl+=.12*w}
   for(const b of sg.beats){const pe=b.k==='feuillet'&&b.from!=null?P3T.pese:0,d=t-b.t+pe;if(pe&&d>0&&d<pe){p.x+=1.1*Math.sin(t*57);p.y+=1*Math.sin(t*45)}if(d>0&&d<1&&FR[b.k]){p.l+=am(d,0,.008,34,7);p.n+=am(d,.03,.04,21,6)}if(b.k==='copie'&&t>b.from&&t<b.t){p.x+=.9*Math.sin(t*61);p.y+=.9*Math.sin(t*47)}}
   if(sg.th!=null&&sg.contre.k!=='rate'){const d=t-sg.th;p.l+=am(d,0,.02,43,6);p.n+=am(d,.1,.06,19,4)}

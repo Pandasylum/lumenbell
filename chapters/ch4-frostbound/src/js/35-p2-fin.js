@@ -41,7 +41,7 @@ const BAR=[-14,-196];   /* milieu du buste */
 const HR=37,FINX=-322,FINA=-TAU-.42;
 function heaumeA(e){const S=etat(TF2.heaume),n=S.n,a0=S.c,cx=n[0]+Math.sin(a0)*34,cy=n[1]-Math.cos(a0)*34,G=1500,d=e-TF2.heaume,vx=-105,vy=-30,sol=-HR+3,tl=(-vy+Math.sqrt(vy*vy+2*G*(sol-cy)))/G;let x,y;
   if(d<tl){x=cx+vx*d;y=cy+vy*d+.5*G*d*d}else{const r=d-tl,x1=cx+vx*tl,k=1-Math.pow(1-cl(r/1.15),2.2);x=lp(x1,FINX,k);y=sol-(r<.26?26*Math.sin(r/.26*Math.PI):r<.4?7*Math.sin((r-.26)/.14*Math.PI):0)}
-  const x1=cx+vx*tl,k=cl((x-cx)/(FINX-cx));let a=lp(a0,FINA,Math.pow(k,1.05));a+=am(d,tl+1.0,.16,9,3.4);return{x,y,a}}
+  const k=cl((x-cx)/(FINX-cx));let a=lp(a0,FINA,Math.pow(k,1.05));a+=am(d,tl+1.0,.16,9,3.4);return{x,y,a}}
 function heaumeSeul(c,e){const h=heaumeA(e);c.fillStyle='rgba(3,10,28,.42)';c.beginPath();c.ellipse(h.x+4,1,34*(1-.4*cl(-(h.y+HR)/140)),5,0,0,TAU);c.fill();c.save();c.translate(h.x,h.y);c.rotate(h.a);c.translate(1.9,32.3);PL4.tetiere(c,2);c.restore()}
 /* la cape : onze lés, moins ceux de l'épaule arrachée ; arrachée quand le buste bascule, elle retombe et reste accrochée à la garde de l'épée plantée, comme une bannière */
 function toile(c,e,T,S){const n=11,t0=TF2.cape[0],D=TF2.cape[1]-t0,k=S1(e,t0,D),L=[-150,-176,-158,-122,-108,-128,-98,-118,-94,-126,-142,-186],F=[62,96,84,112,90,104,78,98,70,58,34,20],gy=S.H[1]+15,gx=S.H[0]-1;

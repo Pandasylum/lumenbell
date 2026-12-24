@@ -47,7 +47,7 @@ function passante(s,st){const u=st.u/EZ.passe[2];if(u<=0||u>=1)return;const c=ct
 /* la même forme, plus grande, glisse dans la verrière du fond et regarde le Veilleur */
 function arche(c){c.beginPath();c.moveTo(640,384);c.lineTo(640,214);c.bezierCurveTo(642,140,690,98,744,86);c.bezierCurveTo(800,98,846,140,848,214);c.lineTo(848,384);c.closePath()}
 function fantome(t){const u=sg(t,...EZ.arche);if(u<=0||u>=1)return;const c=ctx,x=lp(596,900,u),a=Math.sin(Math.PI*u);c.save();arche(c);c.clip();c.globalAlpha=.9*Math.min(1,a*1.6);VO.gl(c,x-6,216,120,'150,232,214',.5);c.save();c.translate(x,384+3*Math.sin(u*14));c.scale(.70,.70);c.translate(-VPOS[0].x,-GY);
-  S.vPose={bg:-.9,bd:.5,serre:-.6,tete:-.12+.3*u,buste:.10,x:0,y:0,vent:1.1,mains:false,ferme:1,voir:[-6,3],cib:[[-44,-20,1,-2.4,1],[40,30,1,1.1,1]]};drawVoice(0,1,0,0);S.vPose=null;c.restore();c.globalAlpha=1;c.fillStyle='rgba(16,58,66,.52)';c.fillRect(630,80,230,310);
+  S.vPose={bg:-.9,bd:.5,serre:-.6,tete:-.12+.3*u,buste:.10,x:0,y:0,vent:1.1,chant:0,choc:0,mains:false,ferme:1,voir:[-6,3],cib:[[-44,-20,1,-2.4,1],[40,30,1,1.1,1]]};drawVoice(0,1,0,0);S.vPose=null;c.restore();c.globalAlpha=1;c.fillStyle='rgba(16,58,66,.52)';c.fillRect(630,80,230,310);
   c.fillStyle='rgba(214,255,244,.10)';for(const z of[0,70]){c.beginPath();c.moveTo(650+z,390);c.lineTo(690+z,390);c.lineTo(800+z,80);c.lineTo(770+z,80);c.closePath();c.fill()}c.restore()}
 /* ---- une facette : verre peint, dégradé de la lumière, filet clair d'un côté, ombre de l'autre ---- */
 function facette(c,i,al,plein){const f=FA[i],p=f.p;c.save();c.globalAlpha*=al;poly(c,p);const g=c.createLinearGradient(p[0][0],p[0][1],p[2][0]*.6+p[1][0]*.4,p[2][1]*.6+p[1][1]*.4);g.addColorStop(0,TON[i][0]);g.addColorStop(1,TON[i][1]);

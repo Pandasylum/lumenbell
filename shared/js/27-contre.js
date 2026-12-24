@@ -74,7 +74,7 @@ LB.contre=(()=>{
   /* ---- 4. le rayon de la lanterne : une hampe de lumière qui enfle vers sa cible, deux rubans qui s'enroulent autour, des pulsations qui courent dedans. A, B points, w épaisseur du jeu, al 0 à 1, t horloge */
   const EX=new Float32Array(80);
   function rayon(c,A,Bp,w,al,t){if(al<=.01)return;const dx=Bp[0]-A[0],dy=Bp[1]-A[1],L=Math.hypot(dx,dy);if(L<6)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,G=c.globalAlpha,N=16,W0=w*2.5*(.35+.65*al);c.save();c.globalAlpha=G*Math.min(1,al*1.7);
-    const spi=dv=>{for(let k=0;k<2;k++)for(const sg of[0]){let on=0;const M=26;const ferme=()=>{if(on>2){for(let i=on-1;i>=0;i--)P(EX[i*2],EX[i*2+1]);lisse(c,dv?(k?'#fff0b8':'#ffd27a'):'#c96a24')}else n=0;on=0};
+    const spi=dv=>{for(let k=0;k<2;k++){let on=0;const M=26;const ferme=()=>{if(on>2){for(let i=on-1;i>=0;i--)P(EX[i*2],EX[i*2+1]);lisse(c,dv?(k?'#fff0b8':'#ffd27a'):'#c96a24')}else n=0;on=0};
       for(let i=0;i<=M;i++){const v=i/M,th=v*L*.034-t*17+k*PI,z=Math.sin(th);if((z>0)===!!dv){const R=W0*(1.05+.8*v)*(.55+.45*Math.min(1,v*5)),o=Math.cos(th)*R,e=(1.1+W0*.17)*Math.abs(z),X=A[0]+dx*v,Y=A[1]+dy*v;P(X+nx*(o+e),Y+ny*(o+e));EX[on*2]=X+nx*(o-e);EX[on*2+1]=Y+ny*(o-e);on++}else ferme()}ferme()}};
     spi(0);
     for(let j=0;j<4;j++){const k=[1,.72,.44,.2][j];for(let q=0;q<2;q++)for(let i=0;i<=N;i++){const v=(q?N-i:i)/N,pl=Math.pow(Math.max(0,Math.sin(v*9-t*26)),6),h=W0*k*(.42+.62*Math.pow(v,.7)+.38*pl)*(1+.1*Math.sin(v*31-t*40+j+q*2)),s=q?-1:1;P(A[0]+dx*v+nx*h*s,A[1]+dy*v+ny*h*s)}lisse(c,['rgba(240,146,48,.62)','#ffc45a','#ffeeb0','#ffffff'][j])}

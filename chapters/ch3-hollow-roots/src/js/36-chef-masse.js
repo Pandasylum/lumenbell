@@ -80,16 +80,17 @@
             const F=fin(L);rz(c,F,0,0,{w:u=>w(sd?1-u/2:u/2),epi:1,pas:5,le:15});const z=F[F.length-1],y=F[F.length-3],an=Math.atan2(z[1]-y[1],z[0]-y[0]);c.save();c.translate(z[0],z[1]);c.rotate(an);for(const [q,m] of[[-5,9],[0,14],[5,8]]){c.fillStyle=q?OS[1]:OS[2];c.beginPath();c.moveTo(-3,q-3);c.lineTo(m,q*1.3);c.lineTo(-3,q+3);c.fill()}c.restore()}}
       if(s.amb>0&&cut<.25){const F=fin(Q0),n=Math.min(1,s.amb),f=1-cl((s.amb-1)/.6);av(c,sub(F,n),Math.max(f,cut>0?0:.75),8-i);if(n<1){const h=sub(F,n).pop();RAM.flame2(c,h[0],h[1]+4,24,-Math.PI/2+.35,1,t)}}})};
   /* ---------- le tas en deux calques à sa taille (derrière le chef, devant lui) : peint à part, ombré d'un bloc, puis posé d'un coup.
-     En combat, sans coup ni geste d'égaré (calme), un calque sur deux est repeint à chaque image ; au-delà de TAS.lent secondes par image, les deux le sont. ---------- */
-  const TAS={box:[380,196,690,352],entree:[256,196,836,352],lent:.028},LAY=[{},{}];let im=0,t0=0,dt=0;
+     En combat, sans coup ni geste d'égaré (calme), un calque sur deux est repeint à chaque image ; au-delà de TAS.lent secondes par image, les deux le sont.
+     Les calques gardent un peu de marge (TAS.marge) : la caméra qui se resserre change la taille à chaque image, le canvas n'est refait que s'il manque de place ou s'il est bien trop grand (TAS.trop). ---------- */
+  const TAS={box:[380,196,690,352],entree:[256,196,836,352],lent:.028,marge:1.07,trop:1.2},LAY=[{},{}];let im=0,t0=0,dt=0;
   LB.mem.set('c3-tas',{uses:['p2'],free:()=>LAY.forEach(L=>{if(L.e)LB.mem.zero(L.e);L.e=null})});LB.mem.onLost(()=>LAY.forEach(L=>L.ok=0));
   RAM.tasImage=t=>{if(LB.prep.actif())return;im++;dt=Math.abs(t-t0);t0=t};   /* une fois par image */
   RAM.tas=(n,calme,monte,paint)=>{if(LB.prep.actif()){paint();return}   /* préparation : les pièces seulement */
     LB.mem.use('c3-tas');const c=X,L=LAY[n],[bx,by,bw,bh]=monte?TAS.entree:TAS.box;c.save();const m=c.getTransform();LB.ailes.raw(c);const off=-c.getTransform().e,r=m.a,e=m.e+off,f=m.f,w=Math.ceil(bw*r)+2,h=Math.ceil(bh*r)+2;
     if(!L.e){L.e=document.createElement('canvas');L.e.width=L.e.height=1;L.ok=0}
-    if(L.e.width!==w||L.e.height!==h){L.e.width=w;L.e.height=h;L.ok=0}
-    if(!calme||!L.ok||L.r!==r||dt>TAS.lent||(im+n)%2===0){const x=L.e.getContext('2d'),x0=Math.floor(bx*r+e),y0=Math.floor(by*r+f);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,L.e.width,L.e.height);x.setTransform(r,0,0,r,e-x0,f-y0);x.save();X=x;try{paint()}finally{X=c;x.restore()}Object.assign(L,{ok:1,r,ex:e,fy:f,x0,y0})}
-    c.drawImage(L.e,L.x0+Math.round(e-L.ex),L.y0+Math.round(f-L.fy));c.restore()};
+    if(L.e.width<w||L.e.height<h||L.e.width>w*TAS.trop||L.e.height>h*TAS.trop){L.e.width=Math.ceil(w*TAS.marge);L.e.height=Math.ceil(h*TAS.marge);L.ok=0}
+    if(!calme||!L.ok||L.r!==r||dt>TAS.lent||(im+n)%2===0){const x=L.e.getContext('2d'),x0=Math.floor(bx*r+e),y0=Math.floor(by*r+f);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,L.e.width,L.e.height);x.setTransform(r,0,0,r,e-x0,f-y0);x.save();X=x;try{paint()}finally{X=c;x.restore()}Object.assign(L,{ok:1,r,w,h,ex:e,fy:f,x0,y0})}
+    c.drawImage(L.e,0,0,L.w,L.h,L.x0+Math.round(e-L.ex),L.y0+Math.round(f-L.fy),L.w,L.h);c.restore()};
 })();
 /* ================= L'ENTRÉE (v2) : LES ÉGARÉS HISSÉS =================
    Un seul mouvement pour tous : une racine sort du pied du chef, prend l'égaré par la ceinture, dans le dos, et le ramène vers le tronc qui monte.

@@ -155,10 +155,11 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
       lum=calque(c=>texte(c,'rgba(255,255,255,.5)')),adv=[];
     let X=pad;parts.forEach((q,i)=>{let s='',a=0;for(const ch of q[0]){s+=ch;const b=m.measureText(s).width;adv.push([X+a,b-a]);a=b}X+=ws[i]});
     return{parts,ws,size,ls,ombre,grain,lum,w,h,k,pad,base,W,desc,adv}}
-  /* calques gardés par titre, refaits si le navigateur les vide */
+  /* calques gardés par titre, refaits si le navigateur les vide ; un titre montré est rendu dès qu'il n'est plus dessiné (LB.MEM_T.idle), un titre préparé d'avance attend son passage */
   let C={};const garde=(cle,f)=>C[cle]||(C[cle]=f());LB.mem.onLost(()=>{C={}});
+  LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){[C[k].ombre,C[k].grain,C[k].lum].forEach(LB.mem.zero);delete C[k]}}});
   /* mots(c, clé, parts, corps, cx, ligne de base, u) : le titre à u secondes ; les lettres montent et s'allument l'une après l'autre, puis le mot est posé. Rend les repères. */
-  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;
+  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
     const plein=()=>{c.drawImage(A.ombre,x0,y0,A.w,A.h);c.font=police(A.size);espace(c,A.ls);const un=A.parts.length===1;c.textAlign=un?'center':'left';let x=un?cx:x0+A.pad;A.parts.forEach((q,i)=>{c.fillStyle=q[1];c.fillText(q[0],x,y);x+=A.ws[i]});c.drawImage(A.grain,x0,y0,A.w,A.h)};
     c.save();const g=c.globalAlpha,pose=u>=(n-1)*L.pas+L.monte;if(pose)plein();
     for(let i=0;i<n;i++){const v=u-i*L.pas;if(v<=0)break;const e=ez(v/L.monte),f=ez(v/L.eclat[0])*(1-ez((v-L.eclat[1])/L.eclat[2]));if(pose&&f<.01)continue;

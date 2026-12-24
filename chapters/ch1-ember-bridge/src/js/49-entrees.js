@@ -16,11 +16,11 @@ const ENTK=(()=>{const {ez,sin,cos}=DEF,PI=Math.PI;
  return{tremble,lueur,souffle,cadreFin}})();
 /* ===== entrée de la phase I : il vient à pas lourds en traînant sa boule derrière lui, le bras tiré derrière le torse, s'arrête devant la lumière, fait tourner la boule et l'abat sur les dalles, puis ouvre les ailes et rugit. Repère : pieds au repos, dalles à 0. ===== */
 const E1={noir:.6,pas:[.85,1.5,2.14,2.78,3.4,3.94],arret:4.1,voit:4.42,arme:4.8,tourne:5.3,abat:5.62,tire:5.95,souffle:6.0,cri:6.42,finCri:7.55,garde:8.25,fin:8.5};
-const ENT1=(()=>{const T=E1,{X,ez,cl,lerp,choc,TAU,sin,cos,ailes,rouleau,heurt,jaillit,EB}=DEF,{tremble,lueur,souffle,cadreFin}=ENTK,cadre=DEF.cadre,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S],PI=Math.PI;
+const ENT1=(()=>{const T=E1,{X,ez,cl,lerp,TAU,ailes,rouleau,heurt,jaillit}=DEF,{tremble,lueur,souffle,cadreFin}=ENTK,cadre=DEF.cadre,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S];
  /* ---- la marche : six appuis, pied lointain puis pied proche ; un pied posé ne bouge plus, le bassin passe d'un appui à l'autre, plonge à chaque choc et remonte ---- */
  const L=[60,130,130,130,130,60],DIST=320,VOL=.44,K=[],pied={F:-56+DIST,P:66+DIST},Y0={F:-35.5,P:-25};
  let bas=DIST;K.push([0,{hx:DIST+14,hy:8,F:[pied.F,Y0.F,0],P:[pied.P,Y0.P,0]}]);
- T.pas.forEach((t,i)=>{const n=i%2?'P':'F',x0=pied[n],x1=x0-L[i],y=Y0[n],s=n==='F'?1:-1,m=t-VOL*.5;pied[n]=x1;bas-=L[i]/2;const d=i===5;
+ T.pas.forEach((t,i)=>{const n=i%2?'P':'F',x0=pied[n],x1=x0-L[i],y=Y0[n],s=n==='F'?1:-1,m=t-VOL*.5;pied[n]=x1;bas-=L[i]/2;
   K.push([t-VOL,{[n]:[x0,y,0]}],[t-VOL*.72,{[n]:[x0-L[i]*.1,y-15,.42]}],[m,{[n]:[(x0+x1)/2,y-27,.1]}],[t-VOL*.16,{[n]:[x1-3,y-13,-.3]}],[t,{[n]:[x1,y,0]},'i']);
   /* bassin : il se hisse sur la jambe d'appui, tombe sur l'autre */
   K.push([m,{hx:bas+L[i]*.3+(n==='F'?10:-8),hy:-3}],[t,{hx:bas+4,hy:13},'i'],[t+.09,{hx:bas-2,hy:20},'o'],
@@ -70,7 +70,7 @@ const ENT1=(()=>{const T=E1,{X,ez,cl,lerp,choc,TAU,sin,cos,ailes,rouleau,heurt,j
   const e=(x,rx,a,ry)=>{if(a<=.01)return;c.fillStyle='rgba(8,4,22,'+a+')';c.beginPath();c.ellipse(x,D+3,rx,ry||Math.max(4,rx*.1),0,0,TAU);c.fill()};
   e(X0+p.hx*S,142,.3,13);[[p.F,-35.5],[p.P,-25]].forEach(([f,y0])=>{const w=Wd(f);e(w[0]-8,54,.55*cl(1-(y0-f[1])/45),6)});{const h=cl(1-(-20-p.bt[1])/120);e(Wd(p.bt)[0],26*h+4,.5*h)}
   p.dos=ailes(CORPS,t,{x:34,y:-238,k:.67});c.save();c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();
-  const gu=Wd(g.gueule),bo=Wd(p.bt);
+  const gu=Wd(g.gueule);
   /* pas : poussière qui roule, éclats */
   T.pas.forEach((t0,i)=>{heurt(c,D,PAS[i],t-t0,.85+.05*i,30+i*3)});
   /* la boule racle : une traînée d'étincelles basses tant que la chaîne tire */
@@ -95,7 +95,7 @@ const E1_SON=[[.01,()=>{boom(1.6,.1);whoosh(1.2,.05,true)}],...[.42,.84,1.26,1.6
 /* ===== entrée de la phase II : il tombe du pont sur le dos, ouvre ses ailes au ras de la lave, remonte en deux battements ; le Veilleur se reçoit sur son bloc, il le trouve des yeux et rugit.
    Repère du corps comme dans FONDE : posé au sol, déplacé par rx, ry ; la surface de la lave est à y = QLAKE. ===== */
 const E2={noir:.45,pierres:.2,tombe:.5,vire:1.3,ouvre:1.56,creux:1.8,bat:[2.12,2.64],pose:2.86,voit:3.1,arme:3.44,cri:3.76,finCri:4.89,garde:5.6,fin:5.85};
-const ENT2=(()=>{const T=E2,{X,ez,cl,lerp,choc,TAU,sin,cos,cadre,ailes,fumee}=DEF,{tremble,lueur,souffle,cadreFin}=ENTK,{gerbeL,gouttes,rides}=FONDE,X0=QB[0]+17,Y0=QB[1]+185*FD_S,S=FD_S,L=QLAKE,PI=Math.PI,[B1,B2]=T.bat,RECU=T.pose-1.8;
+const ENT2=(()=>{const T=E2,{ez,cl,TAU,sin,cos,cadre,ailes,fumee}=DEF,{tremble,lueur,souffle,cadreFin}=ENTK,{gerbeL,gouttes,rides}=FONDE,X0=QB[0]+17,Y0=QB[1]+185*FD_S,S=FD_S,L=QLAKE,[B1,B2]=T.bat,RECU=T.pose-1.8;
  const CORPS=piste([
   /* le corps entier : chute, freinage au ras de la lave, deux montées */
   [0,{rx:-96,ry:-760}],[T.tombe,{rx:-96,ry:-650}],[.9,{rx:-86,ry:-390}],[T.vire,{rx:-62,ry:-130}],[T.ouvre,{rx:-34,ry:36}],[T.creux,{rx:-16,ry:92},'o'],[B1-.06,{rx:-10,ry:84}],[B1+.2,{rx:-4,ry:34},'o'],[B2-.08,{rx:0,ry:56}],[B2+.2,{rx:4,ry:-10},'o'],[T.voit,{rx:0,ry:4}],[T.arme+.16,{rx:26,ry:18}],[T.cri+.12,{rx:-30,ry:-20},'o'],[T.cri+.6,{rx:-20,ry:-4}],[T.finCri,{rx:-14,ry:-12}],[T.garde,{rx:0,ry:0}],

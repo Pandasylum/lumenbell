@@ -1,12 +1,10 @@
 /* ---------- P3 : les contres, un par sort ---------- */
-const fa=(c,p,col,al)=>{c.save();c.globalAlpha*=cl(al);fill(c,p,col);c.restore()};
 function along(L,u){let tot=0;const d=[0];for(let i=1;i<L.length;i++){tot+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);d.push(tot)}const g=cl(u)*tot;let i=1;while(i<L.length-1&&d[i]<g)i++;const q=(g-d[i-1])/Math.max(1e-6,d[i]-d[i-1]);return{i,p:[lp(L[i-1][0],L[i][0],q),lp(L[i-1][1],L[i][1],q)]}}
 const part=(L,a,b)=>{const A=along(L,a),B=along(L,b);return[A.p].concat(L.slice(A.i,B.i),[B.p])};
 /* 1 · la mèche : l'encre du fouet prend feu, le feu remonte le trait jusqu'à la plume */
 const FUSE=[[VX+64,414],[380,420],[470,426],[548,424],[576,400],[588,360],[598,328]];
 const FUSE2=[[598,328],[640,316],[672,286],[704,262],[700,300],[660,330],[640,352]];
 function star8g(c,x,y,r,rot,a){LB.impact.star(c,x,y,r,8,rot,'rgba(255,190,80,'+.9*a+')',.35);LB.impact.star(c,x,y,r*.55,8,rot+.3,'rgba(255,251,234,'+a+')',.4)}
-const tri=(x,y,s,r)=>[0,2.3,4.1].map(a=>[x+Math.cos(a+r)*s,y+Math.sin(a+r)*s*.8]);
 /* rage du Scribe · les lettres rendues : la lanterne allume les copies une à une, leurs lettres d'or reviennent dans la plume */
 /* 5 · la couture : un fil de lumière recoud le flanc ouvert et le serre */
 /* 6 · la comète : la larme rendue en or, dans l'orbite d'où elle est tombée */

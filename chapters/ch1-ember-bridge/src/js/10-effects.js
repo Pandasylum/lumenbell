@@ -75,8 +75,6 @@ function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(80,
 function dust(x,y){for(let i=0;i<18;i++){const d=Math.random()<.5?-1:1,L=rand(.4,.8);addSpark(G.sparks,{x:x+rand(-20,20),y:y-2,vx:d*rand(40,220),vy:-rand(20,120),g:260,life:L,max:L,col:'#9a8a9e',sz:rand(3,6)})}}
 function ring(x,y){G.rings.push({x,y,life:.35,max:.35})}
 /* Texte flottant : plus aucun (onomatopées retirées le 27 novembre ; titres de phase remplacés le 22 décembre par le nom du boss dans la scène). */
-const ONO={};
-function ono(t){return ONO[t]||null}
 /* Son d'impact : un coup sourd grave et un claquement de bruit ; p = puissance (0,3 léger, 1 lourd, 1,5 coup fatal). */
 function thud(p){snd('impact',clampM(p,.4,1.4))}
 /* Cri du Colosse touché : le fichier cri-touche (vrai enregistrement, une seule voix), sans texte. */

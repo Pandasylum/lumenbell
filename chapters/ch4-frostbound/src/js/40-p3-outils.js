@@ -2,7 +2,7 @@
    Planche docs/planches/c4-p3-da.html (bouton Après). Tout le dessin de la phase vit dans P3 (fichiers 40 à 49) : ses noms courts ne sortent pas d'ici.
    P3 rend ce que la logique (49-p3-logic) et l'image (49-p3-render) utilisent : l'image d'un tour (render), la fabrique des tours (seg) et les trois passages. */
 const P3=(()=>{
-let TTG=0,BLT=0;const SOLY=410;   /* horloge du décor ; instant du tour ; sol */
+let TTG=0,BLT=0;   /* horloge du décor ; instant du tour ; sol */
 const D=LB.da;
 const TAU=Math.PI*2;
 const W=960;
@@ -73,9 +73,9 @@ function hw(u){return u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,
 function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2+(W_.td?GE3.tord(u):0)}
 function spray(c,x,y,d,n,seed,v,floorY){if(d<0||d>1.4)return;const r=rn(seed);for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*2.2,s=v*(.4+r()),px=x+Math.cos(a)*s*d+(r()-.5)*30,py=y+Math.sin(a)*s*d+160*d*d;
   if(py>(floorY||y)+10)continue;c.globalAlpha=1-cl((d-.9)/.5);leaf(c,px,py,r()*6+d*(r()-.5)*8,.8,PAPER[(r()*4)|0],r()<.5);c.globalAlpha=1}}
-const PL_T={p1:{d:11,cyc:2.6,yank:[6,6.7,6.95,8.4],eye:[3.2,4.6]},
+const PL_T={p1:{d:11,cyc:2.6,eye:[3.2,4.6]},
   tr:{d:14,slump:[.8,2],fly:[1.4,3],draw:[3,5],sink:[5,5.8],pale:[5.4,7.4],fin:[7.4,9.6,10.2],rift:[9.2,12.6],rise:[9.6,11.8]},
-  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],cruise:[7.8,10.2],breach:[10.2,12.4]}};
+  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],breach:[10.2,12.4]}};
 function hero(c,T,o){o=o||{};c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(VX,HY+1,30,5,0,0,TAU);c.fill();
   try{LB.drawWatcher(c,VX,HY,o.pose||'idle',T,{lamp:o.lamp==null?1:o.lamp,glow:o.glow,k:o.k,id:1})}catch(e){console.error(e)}}
 const pal=(c,a)=>{if(a>0){c.fillStyle='rgba(3,12,40,'+a+')';c.fillRect(-240,-60,W+480,H+120)}};
@@ -141,6 +141,5 @@ const chips=(c,x,y,u,o)=>{o=o||{};const n=o.n||14,life=o.life||.8;if(u<0||u>life
 /* choc d'un contre : gerbe de lames chaudes, onde rompue, éclats de glace et braises */
 let RATE=false;   /* coup manqué : pas de choc sur la garde */
 const clash=(c,d,p)=>{if(RATE||d<0||d>.3)return;const v=d/.3;FX2.lames(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),['#3f96bf',GF,'#fbfff6']);FX2.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)};
-const orb=(c,x,y,r,gold,al)=>{if(r<=0||al<=0)return;const g=c.globalAlpha;c.globalAlpha=g*al;FX2.foyer(c,x,y,r*1.25,TTG*4,gold?['#d4501f','#ff9a35','#ffe08a','#fffbea']:['#8e2418','#0c1f42','#030a1e']);c.globalAlpha=g};
 /* le Veilleur est touché : éclats de givre, comme aux autres phases du chapitre */
 const blesse=(c,d)=>{G4.bris(c,VX+22,HY-70,d,16,150,410,.7);if(d<.25)FX2.lames(c,VX+22,HY-70,4,16+44*ez(d/.1),10,.5,7*(1-d/.25),['#3f96bf','#c9f0f2','#fbfff6'])};

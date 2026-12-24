@@ -31,11 +31,11 @@ const bureau5=x0=>LB.cacheLayer(230,130,c=>{c.translate(150,92);const P=salle5(x
   for(let i=0;i<15;i++){const q=P(g+4+i*6.9+r()*3,h-5,nez),l=2+r()*r()*13;poly(c,[[q[0]-1.4,q[1]-.6],[q[0]+1.4,q[1]-.6],[q[0]+.2,q[1]+l]],T('glace',.5));poly(c,[[q[0],q[1]-.6],[q[0]+1.4,q[1]-.6],[q[0]+.2,q[1]+l]],T('glace',.94))}
   cristal(c,...F(g+4,0,nez),-.4,17,4,.04);cristal(c,...F(g+9,0,nez),.1,11,3,.04)},{jet:true,k:kM(1.9,1.8)});
 /* il est derrière : la table le cache sous le plateau, sauf l'avant-bras qui se pose dessus et le pan de robe qui dépasse à droite */
-const derriere5=(c,x0,s)=>{const P=salle5(x0),{g,d,fond,nez,h}=BUR5,a=P(-130,h,fond),b=P(d,h,fond),e=P(d,h,nez),m=P(-23,h,fond),n=P(-24,h,nez),f=P(d,0,nez),X=x0<480?Math.max(b[0],e[0]):b[0];c.beginPath();c.moveTo(-160,-260);c.lineTo(160,-260);c.lineTo(160,70);c.lineTo(X,70);c.lineTo(X,Math.max(e[1],b[1]));c.lineTo(b[0],b[1]);c.lineTo(m[0],m[1]);c.lineTo(n[0],n[1]-1);c.lineTo(-160,n[1]-1);c.closePath();c.clip()};
+const derriere5=(c,x0,s)=>{const P=salle5(x0),{d,fond,nez,h}=BUR5,a=P(-130,h,fond),b=P(d,h,fond),e=P(d,h,nez),m=P(-23,h,fond),n=P(-24,h,nez),f=P(d,0,nez),X=x0<480?Math.max(b[0],e[0]):b[0];c.beginPath();c.moveTo(-160,-260);c.lineTo(160,-260);c.lineTo(160,70);c.lineTo(X,70);c.lineTo(X,Math.max(e[1],b[1]));c.lineTo(b[0],b[1]);c.lineTo(m[0],m[1]);c.lineTo(n[0],n[1]-1);c.lineTo(-160,n[1]-1);c.closePath();c.clip()};
 /* le registre d'origine : lutrin de pierre face à nous, livre ouvert ; tout fuit vers le milieu de la salle */
 const RX5=88,reg5=incline(salle5(RX5),[0,84,-24],[1,0,0],[0,.52,.854],[0,.854,-.52]);
 const bombe=u=>{const a=Math.abs(u)/64;return 3+11*Math.pow(Math.sin(Math.min(1,a*1.06+.02)*Math.PI*.72),.8)*(1-.62*a*a)};
-const registre5=()=>LB.cacheLayer(230,210,c=>{c.translate(106,192);const D=reg5,P=salle5(RX5),st=v=>T('pierre',v);c.fillStyle='rgba(3,10,30,.5)';c.beginPath();c.ellipse(0,1,64,13,0,0,TAU);c.fill();
+const registre5=()=>LB.cacheLayer(230,210,c=>{c.translate(106,192);const D=reg5,P=salle5(RX5);c.fillStyle='rgba(3,10,30,.5)';c.beginPath();c.ellipse(0,1,64,13,0,0,TAU);c.fill();
   const base={eye:-OEIL,D:FOC,side:1,R:R.pierre},lum=a=>.16+.1*Math.cos(a)+.62*Math.pow(Math.max(0,(Math.sin(a)-.05)/.95),1.25);let v;V.revol(c,{...base,prof:()=>38,y0:2,y1:-9,hh:11,sw:16,seed:3,lum});V.arete(c,V.revol(c,{...base,prof:()=>38,y0:-8,y1:-9,hh:1,sw:16,seed:3,lum}),-9,R.pierre,1,1,1.2);v=V.revol(c,{...base,prof:()=>29,y0:-9,y1:-18,hh:9,sw:14,seed:5,lum});V.arete(c,v,-18,R.pierre,1,1,1.2);
   V.revol(c,{...base,prof:y=>13+Math.pow((y+50)/34,2)*5,y0:-18,y1:-78,hh:12,sw:13,seed:7,lum});V.revol(c,{...base,prof:y=>15+(-y-73)*.9,y0:-73,y1:-89,hh:8,sw:12,seed:9,lum});
   const w=v=>T('bois',v),B=74,L=62;
@@ -61,13 +61,13 @@ const registre5=()=>LB.cacheLayer(230,210,c=>{c.translate(106,192);const D=reg5,
   neige(c,-34,30,-10,6,13,1);cristal(c,-38,1,-.6,24,5,-.05);cristal(c,42,2,.5,30,6,.05);cristal(c,33,4,.1,18,4,.05)},{jet:true,k:kM(1.9,2.4)});
 /* une page se soulève au courant d'air : elle tourne autour de la reliure, se courbe, et retombe */
 const page5=(c,t,lt)=>{const u=Math.max(0,bosse4(lt,...CT4.i2.page));if(u<.02)return;const th=1.28*u*u*(3-2*u)+.05*Math.sin(t*7)*u,co=.55*u+.12*Math.sin(t*5)*u,L=[],n=12;let X=0,N=3;L.push([X,N]);for(let i=1;i<=n;i++){const a=th+.5*(1-i/n)*.6-co*Math.pow(i/n,1.4);X+=Math.cos(a)*61/n;N=Math.max(bombe(X)+.6,N+Math.sin(a)*61/n);L.push([X,N])}
-  c.save();c.translate(RX5,432);const D=reg5,A=L.map(q=>D(q[0],7,q[1])),B=L.map(q=>D(q[0],53,q[1])),nu=A[n][0]>A[n-3][0]-60;
+  c.save();c.translate(RX5,432);const D=reg5,A=L.map(q=>D(q[0],7,q[1])),B=L.map(q=>D(q[0],53,q[1]));
   /* son ombre sur la page de droite */{const s=[...L.map(q=>D(Math.min(62,q[0]+q[1]*.35),8,bombe(q[0])+.4)),...L.slice().reverse().map(q=>D(Math.min(62,q[0]+q[1]*.35),52,bombe(q[0])+.4))];pan(c,s,'rgba(8,26,66,.3)')}
   for(let i=0;i<n;i++){const a=Math.atan2(L[i+1][1]-L[i][1],L[i+1][0]-L[i][0]);chemin(c,[A[i],A[i+1],B[i+1],B[i]]);c.fillStyle=c.strokeStyle=PT(cl(.97-.42*Math.max(0,a)/1.5));c.lineWidth=.6;c.fill();c.stroke()}
   c.strokeStyle=EN(.16);c.lineWidth=1;for(let k=0;k<6;k++){const v=47-k*6.6;c.beginPath();for(let i=3;i<n-(k===5?4:1);i++){const q=D(L[i][0],v,L[i][1]+.4);i>3?c.lineTo(...q):c.moveTo(...q)}c.stroke()}
   brise(c,A,PT(1),1.3);brise(c,[A[n],B[n]],PT(1),1.1);c.restore()};
 /* ---------- la table, vue d'en haut : X en travers, V vers le fond ; bord du fond, planches et feuilles fuient au même point ---------- */
-const TX=480,TH=-420,T0=470,TF=1150,tab5=(X,V)=>{const s=TF/(TF+V);return[TX+X*s,TH+(T0-TH)*s]},ks5=V=>TF/(TF+V),TFOND=371;
+const TX=480,TH=-420,T0=470,TF=1150,tab5=(X,V)=>{const s=TF/(TF+V);return[TX+X*s,TH+(T0-TH)*s]},TFOND=371;
 /* repère d'une feuille posée en X, V, tournée de a : x vers la droite, y vers nous */
 const pose5=(X,V,a,h)=>{const C=Math.cos(a),S=Math.sin(a);return(x,y)=>{const q=tab5(X+x*C-y*S,V-(x*S+y*C));q[1]-=h||0;return q}};
 const FW=250,FH=330;
@@ -81,7 +81,7 @@ const papier5=(c,M,v,q)=>{const w=FW/2,h=FH/2,L=[],b=(a,z,f,n)=>{for(let i=0;i<n
 /* une ligne d'écriture à la fois : chacune est à distance constante de l'œil, donc exacte */
 const lignes5=(c,M,jour,l)=>{if(l<=0)return;const I=Q.enc3[jour],k=I.height/330,n=Math.ceil(l);for(let i=0;i<Math.min(16,n);i++){const f=Math.min(1,l-i),y=-165+28+i*18,wd=f<1?20+212*f:250,o=M(-125,y),p=M(125,y),q=M(-125,y+7),q2=M(-125,y-11);c.save();c.transform((p[0]-o[0])/250,(p[1]-o[1])/250,(q[0]-q2[0])/18,(q[1]-q2[1])/18,o[0],o[1]);c.drawImage(I,0,(y+165-11)*k,wd*k,18*k,0,-11,wd,18);c.restore()}};
 const PL5={X:-168,V:158},PF5={X:122,V:150};/* la pile, la feuille du jour */
-const table5=()=>LB.cacheLayer(1300,380,c=>{c.translate(E,-196);const w=v=>T('bois',v),y0=tab5(0,TFOND)[1],r=rn(12);c.fillStyle=w(.17);c.fillRect(-180,y0,1320,400);
+const table5=()=>LB.cacheLayer(1300,380,c=>{c.translate(E,-196);const w=v=>T('bois',v),y0=tab5(0,TFOND)[1];c.fillStyle=w(.17);c.fillRect(-180,y0,1320,400);
   /* planches en travers : elles se resserrent en s'éloignant ; joints de bout qui filent vers le fond */
   const VS=[371,306,240,172,102,30,-44,-120,-200];for(let i=0;i<8;i++){const a=tab5(0,VS[i])[1],b=tab5(0,VS[i+1])[1],P=[[-180,a],[1140,a],[1140,b-1.6],[-180,b-1.6]];poly(c,P,w(.17+.05*((i*5)%3)));c.save();c.clip(forme(P));B4(c,null,[300,a-10,860,b-a+20],34,w(.62).replace(',1)',',.2)'),i*3+1,0,150,2+i*.4);B4(c,null,[-180,a-6,1320,b-a+12],36,w(0).replace(',1)',',.4)'),i*3+2,0,170,1.8+i*.4);c.restore();brise(c,[[-180,a+.8],[1140,a+.8]],w(.5),1.2);brise(c,[[-180,b-1],[1140,b-1]],w(.02),2);
     for(let k=0;k<2;k++){const X=-620+((i*367+k*640)%1300),p=tab5(X,VS[i]),q=tab5(X,VS[i+1]);brise(c,[p,q],w(.03),1.8);brise(c,[[p[0]+1.6,p[1]],[q[0]+1.6,q[1]]],w(.46),.9);for(const d of [-9,10])for(const z of [.28,.72]){const n=tab5(X+d,lp(VS[i],VS[i+1],z));c.fillStyle=T('fer',.1);c.beginPath();c.ellipse(n[0],n[1],2,1.4,0,0,TAU);c.fill()}}}

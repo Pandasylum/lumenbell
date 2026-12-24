@@ -4,8 +4,8 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Principe
 - Pas de modules JS. Les morceaux de `shared/js/`, dans l'ordre de `shared/parts.txt`, sont collés par `build/assemble.py` à la ligne `@shared` du `src/parts.txt` de chaque chapitre, **dans l'IIFE du chapitre**, juste après `js/00-open.js`. Un seul nom ajouté à la portée du chapitre : `LB`.
-- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
-- Un changement ici change les deux chapitres : tests des deux chapitres (voir règle 10 de `CLAUDE.md`) et, pour le Chapitre II, `python3 build/build_site.py` puis commit de `site/`.
+- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js`), **avant toute lecture de clé ou de texte**.
+- Un changement ici change tous les chapitres : `python3 build/build_site.py`, commit de `site/`, tests de `shared/CLAUDE.md`.
 
 ## Contenu
 | Fichier | Contenu |
@@ -41,7 +41,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Audio (`LB.audio`)
 - **Un seul `AudioContext`** (`LB.audio.ctx`, créé par `ensure()` au premier geste ou premier son, recréé s'il est fermé, `latencyHint:'playback'` : `interactive` craquait sur téléphone). Chaîne : sources → bus `sfx` / `mus` → `master` → sortie. `LB.audio.dest` = sortie brute. Les chapitres n'ont ni `AudioContext` ni `.destination` (`tests/audio.js`).
-- **Niveaux par chapitre** : `LB.setup({…, audio:{master,sfx,mus}})`, 1 par défaut (Chapitre II : `.75`, `.9`, `.3`). Son coupé → bus `sfx` à 0 ; Musique coupée → bus `mus` à 0.
+- **Niveaux par chapitre** : `LB.setup({…, audio:{master,sfx,mus}})`, 1 par défaut (valeurs : `02-core.js` de chaque chapitre). Son coupé → bus `sfx` à 0 ; Musique coupée → bus `mus` à 0.
 - **Aucun son fabriqué** (22 déc.) : `tone`, `noise` et le bruit blanc sont retirés, tout son est un fichier ; un fichier absent ou pas encore décodé se tait. Les bruitages se décodent à 24 kHz (`BRUIT_HZ` : moitié moins de mémoire, rien au-dessus de 8 kHz dans les fichiers), les musiques à la fréquence de l'appareil.
 - **Réglages** : `LB.audio.sound` / `music` lus par `LB.store` ; `setSound(on)` / `setMusic(on)` les écrivent, règlent les bus, relancent le contexte (seules fonctions appelées par les cases).
 - **Arrière-plan** : `visibilitychange`, `pagehide` / `pageshow`, `blur` / `focus` suspendent puis relancent ; en arrière-plan ni son ni geste ne relance. Premier geste (`click`, `pointerup`, `mousedown`, `touchend`, `keydown`) : crée / relance le contexte, joue un son muet d'amorçage (iOS). Si la page est visible, `ensure()` remet le drapeau d'arrière-plan à faux.
@@ -159,6 +159,7 @@ Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` com
 ## 23 déc. 2026 · Musique des scènes
 
 `41-scene-musique.js` enveloppe `LB.scene.joue` / `coupe`, `LB.menu.show`, `LB.pause.show` ; la musique d’un chapitre appelle `LB.scene.tais()` dès qu’elle joue. Test `tests/scene-musique.js`.
+
 ## 23 déc. 2026 · Interface masquée et entrées de phase
 
 Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.scene.plan(c, cam, k)` recadre et pose les bandes, `cle2` interpole une table de cadrage, `nom` écrit le nom du boss. Un test qui clique la frise pendant une scène passe par `e.click()` (bouton masqué).
@@ -170,6 +171,10 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 23 déc. 2026 · Une seule fenêtre à la fois
 
 `LB.scene.passe()` ferme la pause avant de mener la scène à sa fin ; `LB.pause.show()` ne fait rien quand le menu est ouvert (perte de la fenêtre en combat). Contrôlé dans tous les chapitres par `tests/squelette-page.js` (`regles`, cas « déjà vue »).
+
+## 23 déc. 2026 · Calques rendus sans attendre le navigateur
+
+`LB.menuScene` suit les calques de `A.calque` et `A.lisere` (`LB.mem.tracker`) et les vide avec la scène : une scène de menu ne garde aucun de ces calques après `libere()`. `LB.charte.mots` : ensemble `titres` de `LB.mem`, libéré après le dernier dessin ; un titre seulement préparé (`LB.prep`, ou u <= 0) n'est pas rendu.
 
 ## 23 déc. 2026 · Tenirs : `LB.tenir`
 

@@ -1,7 +1,7 @@
 /* Phase III : la matière des sorts et des contres. Chaque fonction remplace une forme simple du jeu (trait, cercle, dégradé)
    par la même forme dessinée, aux mêmes points et aux mêmes instants : foudre qui pousse et fourche, faisceau en plans, rubans d'or, éclats, ondes effilées. */
 (function(){
-const{TAU,PI,cl,lp,S01,eo,G,H1,ENC,BRZ,BRF,LAI,lueur,ruban,eclat,cuire,poser,rev,filet,rivets,plaque}=NV;
+const{TAU,PI,cl,lp,S01,G,H1,ENC,BRZ,BRF,LAI,lueur,ruban,eclat,cuire,poser,rev,filet,rivets,plaque}=NV;
 const OR='255,214,120',FR='150,240,255';
 /* onde : couronne effilée (épaisse devant, fine derrière), au lieu d'un cercle au trait */
 NV.onde=(c,x,y,rx,ry,col,w)=>{if(rx<=0||ry<=0||w<=0)return;if(rx<13||w<1.6){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke();return}

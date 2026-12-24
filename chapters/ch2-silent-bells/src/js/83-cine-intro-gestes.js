@@ -2,7 +2,7 @@
    Planche validée par Kevin (docs/planches/c2-intro.html ; décision docs/decisions/2026-12-23-c2-intro-outro.md). Les décors sont dans 83-cine-plans-intro.js ; ici, les gestes, glissés entre leurs calques.
    1 : un pêcheur tire sa barque, la brume avale le Phare. 2 : la lune se voile, le Phare devient noir, les oiseaux fuient. 3 : la mer monte et reprend la rame.
    4 : une lumière traverse le beffroi derrière les piles. 5 : le Veilleur arrive, plante son bâton, le vent se lève. Temps en secondes depuis le début du plan. */
-(()=>{const {TAU,cl,lp,rn,lg,rect,mix,puff}=DK,Q=CDA,{seg,ez,pic,alea,piste,envol}=Q,I=Q.PLANS.intro,{LI2,BO,BOC,LB_,LD,S4,HYD}=Q.KI;
+(()=>{const {TAU,cl,lp,lg,rect,mix,puff}=DK,Q=CDA,{seg,ez,alea,piste,envol}=Q,I=Q.PLANS.intro,{LI2,BO,BOC,LB_,LD,S4,HYD}=Q.KI;
   /* dev : dessins glissés avant un calque du décor, ap : après (« fin » : par-dessus tout) */
   const V=(i,dev,ap)=>{const f=I[i].f;I[i].f=(c,t,G)=>{const g=Object.create(G);g.L=(id,a,dx,dy)=>{if(dev[id])dev[id](c,t,G);G.L(id,a,dx,dy);if(ap[id])ap[id](c,t,G)};f(c,t,g);if(ap.fin)ap.fin(c,t,G)}};
   /* embruns : gouttes qui montent et retombent, souffle de brume ; ni pointe, ni nappe */
@@ -82,7 +82,7 @@
   /* ---------- 5 : le Veilleur arrive, plante son bâton ; le vent se lève quand l'ombre monte ---------- */
   const PX=piste([[0,232],[.35,262],[.6,270],[.85,290],[1.1,297],[1.4,314],[6,314]]),PY=piste([[0,526],[.35,518],[.85,510],[1.4,504],[6,504]]);
   Q.gestesI={arrive:(c,t,G)=>{const x=PX(t),y=PY(t),m=1-ez((t-1.2)/.3),ph=t<.35?0:t<.85?1:2,u=t<.35?(t+.15)/.5:t<.85?(t-.35)/.5:cl((t-.85)/.5),leve=Math.sin(Math.PI*cl(u))*m,vent=.5*ez((t-1.8)/2)+1.25*ez((t-3)/1.4)*(1-.35*ez((t-5)/1));
-    c.fillStyle='rgba(2,8,14,.42)';for(const[a,q,z]of[[.35,-10,0],[.85,9,0],[-.1,8,1]])if(t>a+.12){const X=PX(Math.max(0,a))+q,Y=PY(Math.max(0,a))+1;c.beginPath();c.ellipse(X,Y,7,2.4,-.2,0,TAU);c.fill()}
+    c.fillStyle='rgba(2,8,14,.42)';for(const[a,q]of[[.35,-10,0],[.85,9,0],[-.1,8,1]])if(t>a+.12){const X=PX(Math.max(0,a))+q,Y=PY(Math.max(0,a))+1;c.beginPath();c.ellipse(X,Y,7,2.4,-.2,0,TAU);c.fill()}
     c.fillStyle='rgba(2,6,10,.55)';c.beginPath();c.ellipse(x+4,y+1,50,7,0,0,TAU);c.fill();
     LB.drawWatcher(c,x,y,'idle',t,{dos:true,scale:lp(1.24,1.16,ez(t/1.4)),glow:.8,pas:[ph%2?0:leve,ph%2?leve:0],bat:-9*leve,houle:-2.2*leve,pench:(ph%2?1:-1)*.022*leve-.02*vent*.5,vent});
     for(const[a,q,k]of[[.35,-10,.7],[.85,9,.7],[1.4,36,1.1]]){const v=(t-a)/.7;if(v>0&&v<1){c.globalAlpha=.5*k*(1-v);c.drawImage(puff('190,190,160'),PX(a)+q-24*(1+v)*k,PY(a)-9-10*v,48*(1+v)*k,20*(1+.6*v));c.globalAlpha=1}}

@@ -71,8 +71,8 @@ const RV=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
       else miroir(V,z,1.25,-.75,25)}}
   const echo=(M,e,v)=>{for(const j of[2,1,0])assaut(M,e,v,j)};
   /* ---- cri : une cloche de lumière se referme sur le Veilleur ; le cri l'a fait sonner, elle le lui rend, plus fort ---- */
-  const CL=[[0,-1],[.17,-1.01],[.30,-.95],[.40,-.80],[.47,-.56],[.55,-.30],[.70,-.11],[.90,-.02],[.94,.05]];
-  const cote=(s,k)=>{for(let i=1;i<CL.length-1;i++){const a=CL[i],b=CL[i+1];ctx.quadraticCurveTo(a[0]*s*k,a[1]*k,(a[0]+b[0])/2*s*k,(a[1]+b[1])/2*k)}const l=CL[CL.length-1];ctx.lineTo(l[0]*s*k,l[1]*k)};
+  
+  
   const robe=(h,l)=>{ctx.beginPath();ctx.moveTo(0,-h);const q=(s,L)=>L.forEach(a=>ctx.quadraticCurveTo(a[0]*s*l,a[1]*h,a[2]*s*l,a[3]*h));q(1,[[.22,-1.02,.34,-.92],[.46,-.80,.50,-.52],[.56,-.22,.86,-.07],[1,0,1,.05]]);ctx.lineTo(-l,.05*h);q(-1,[[1,0,.86,-.07],[.56,-.22,.50,-.52],[.46,-.80,.34,-.92],[.22,-1.02,0,-1]]);ctx.closePath()};
   function cloche(x,y,h,al,rot,vib){if(al<=0||h<6)return;const l=h*.62;ctx.save();ctx.translate(x,y-h);ctx.rotate(rot);ctx.translate(0,h);ctx.globalAlpha*=al;
     /* la paroi : on voit le Veilleur au travers */
@@ -88,7 +88,7 @@ const RV=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
     for(const[r,c]of[[1,'#8a3f12'],[.72,'#ffb440']]){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,-h*1.055,h*.075*r,h*.07*r,0,0,TAU);ctx.ellipse(0,-h*1.055,h*.075*.42,h*.07*.4,0,TAU,0,true);ctx.fill('evenodd')}
     ctx.restore()}
   const mur=(x,y,a,h,ep,al)=>{ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.rotate(a);VS.croissant(h*1.02,ep*2.6,h*.30,'rgba(214,110,28,.34)',2);VS.croissant(h,ep*1.5,h*.30,'#9a4512',2);VS.croissant(h*.97,ep,h*.30+ep*.2,'#ffac36',2);VS.croissant(h*.88,ep*.34,h*.30+ep*.5,'#fff3c8',2);ctx.restore()};
-  function cri(M,e,v){const V=face(),X=HX+22,Y=GY+4,hc=232,f=c1(e,0,.42),ba=.30,rot=e<.45?0:sin((e-.45)*8.2)*.085*Math.exp(-Math.max(0,e-.45)*1.1),al=v<0?1:1-c1(v,.25,.75),L=lampe();
+  function cri(M,e,v){const V=face(),X=HX+22,Y=GY+4,hc=232,f=c1(e,0,.42),rot=e<.45?0:sin((e-.45)*8.2)*.085*Math.exp(-Math.max(0,e-.45)*1.1),al=v<0?1:1-c1(v,.25,.75),L=lampe();
     /* les lames du cri, avalées par la cloche */
     if(e<.42)for(let i=0;i<5;i++){const u=c1(e,i*.03,.26+i*.03);if(u<1){ctx.save();ctx.globalAlpha*=1-u*u;const x=lp(X+250-i*10,X+70,u);ctx.translate(x,GY-110+sin(i*2)*46);ctx.rotate(Math.PI);VS.croissant(50*(1-u*.6),13*(1-u*.4),14,'#7345cf',2);VS.croissant(44*(1-u*.6),5*(1-u*.4),19,'#f3eaff',2);ctx.restore()}}
     const g=vif(f),h=hc*lp(.25,1,g);CK.flaque(X,150*g,.75*al);if(al>0){glowC(X,Y-h*.5,h*.62,'255,176,72',.34*al*g);cloche(X,lp(L.y+h*.55,Y,sm(c1(f,.1,.9)))-h*.05,h,al*c1(f,0,.12),rot,c1(e,.42,.5)*(1-c1(v,0,.5)))}

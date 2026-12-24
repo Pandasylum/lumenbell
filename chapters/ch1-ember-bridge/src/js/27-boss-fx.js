@@ -93,7 +93,7 @@ const FXN=(()=>{
 /* ===== COLFX : les aides de dessin que se partagent les trois phases (réaction, aplat, éclat d'impact, éclats, flammes, jet) =====
    Le contexte et les coordonnées viennent de l'appelant ; aucune image créée. Mouvement réduit : l'appelant ne lance pas les éclats et passe t = 0 aux flammes. */
 const COLFX=(()=>{
-  const TAU=6.283185307179586,choc=LB.watcherChoc;   /* la même réaction que le Veilleur (shared/js/20-watcher.js) : monte en 80 ms, tient, revient */
+  const choc=LB.watcherChoc;   /* la même réaction que le Veilleur (shared/js/20-watcher.js) : monte en 80 ms, tient, revient */
   function poly(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
   /* ondes de braise au sol à l'éclat du cri : u = secondes depuis le cri (deux anneaux décalés de .18 s, .8 s chacun) */
   const OND=['#d4501f','#ff9a35'];

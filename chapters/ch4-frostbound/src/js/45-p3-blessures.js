@@ -1,4 +1,4 @@
-const BLW=(()=>{const {T,poly,brise,ligne,forme,lisse,B}=K4,G=620;/* un seul corps blessé en mémoire, deux le temps d'un passage ; cuit par prevoir() pendant la pause d'avant la rage */
+const BLW=(()=>{const {T,poly,brise,ligne,forme}=K4,G=620;/* un seul corps blessé en mémoire, deux le temps d'un passage ; cuit par prevoir() pendant la pause d'avant la rage */
 let C={},vus=[];LB.mem.set('p3-blessures',{uses:['p3'],free(){for(const k in C)LB.mem.zero(C[k]);C={};vus=[]}});
 /* découpes : museau et dos dans le repère du corps, aileron et queue en parts de la plume */
 const MUS=[[2,-40],[11,-21],[19,-13],[27,-19],[34,-8],[45,-14],[52,-25],[63,-20],[70,-33],[80,-37],[83,-80],[2,-80]],
@@ -68,7 +68,7 @@ const world=function(sg){world0(sg);const b={};for(const k of sg.bl||[])b[k]=1;i
 /* contre final : l'aileron, déjà tranché, casse pour de bon */
 const finBreak=function(e,glow){if(!(W_.bl&&W_.bl.fin))return finBreak0(e,glow);return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES.slice(1)){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H])),f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(pa);if(e>0)c.clip(f);BLW.fin(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});c.clip(BLW.hors(BLW.FIN,L,H),'evenodd');if(glow>0||e>0){c.clip(f);if(glow>0){c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}if(glow>.3||e>0){c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=3;c.stroke(pa)}}c.restore()}}};
 const TOUR_T={retard:.36,persp:720,plonge:.2,gueule:.95,fouet:[.34,6.5,15]};   /* retard de la queue (part du geste) ; recul ; hauteur gagnée par la queue vers le fond ; ouverture de face ; claquement : ampleur, amorti, pulsation */
-const TR=(()=>{const {T,poly,brise,ligne,forme,cristal,B}=K4,PV=124,N=30;let buf=null;LB.mem.set('p3-flanc',{uses:['p3'],free(){LB.mem.zero(buf);buf=null}});
+const TR=(()=>{const {T,poly,brise,ligne,forme,cristal}=K4,PV=124,N=30;let buf=null;LB.mem.set('p3-flanc',{uses:['p3'],free(){LB.mem.zero(buf);buf=null}});
 const HAUT=[[-12,-1],[4,-14],[24,-28],[52,-42],[90,-55],[132,-65.5],[150,-66]],LEV=[[-12,1],[-8,4],[13,7],[30,14],[52,19],[72,23],[88,28],[112,52],[150,56]],
   /* largeur de face : arête du crâne, joue */
   ARETE=[[-12,1.5],[4,5],[24,9],[52,13],[90,15],[150,18]],LARG=[[-12,5],[4,11],[13,16],[30,24],[52,34],[72,42],[88,47],[112,55],[150,57]];
@@ -101,7 +101,7 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
   const bande=(xa,xb,off,k,dy)=>{const e=(xb[0]-xa[0])/(xb[1]-xa[1]);if(Math.abs(e)<.02)return;const X=(xa[1]+24)*ik,w=Math.min(im.width-X,(xb[1]-xa[1]+.9)*ik);c.save();c.transform(e,0,0,k,xa[0]+off,dy);c.drawImage(im,X,0,w,im.height,0,-140,w/ik,250);c.restore()};
   const M=24;
   for(let i=M;i>0;i--){const ub=lp(.27,1,i/M),ua=lp(.27,1,(i-1)/M),um=(ua+ub)/2,a=th(um),C=Math.cos(a),s=Math.sin(a),z=at(zs,um),k=K(z),h=hw(um),w=h*.7,cote=C>=0?1:-1,ouv=bl.dos&&um>.48&&um<.71;
-    if(um<.96&&s>.16){const y=yAt(um)*k+z*TOUR_T.plonge,ht=(ouv?.34:1)*h*k,bs=h*.84*k,rx=w*s*k;c.save();c.translate(px(um),y);{const H1=(h+h*.84)*k*75/70,y0=-h*k*75/70,f=Math.max(0,(-ht-y0)/H1),W0=Q.tr.width,H0=Q.tr.height;if(ouv)c.drawImage(Q.tr,0,H0*f,W0,H0*(1-f),-rx*60/56,y0+H1*f,rx*2*60/56,H1*(1-f));else c.drawImage(Q.tr,-rx*60/56,y0,rx*2*60/56,H1)}
+    if(um<.96&&s>.16){const y=yAt(um)*k+z*TOUR_T.plonge,ht=(ouv?.34:1)*h*k,rx=w*s*k;c.save();c.translate(px(um),y);{const H1=(h+h*.84)*k*75/70,y0=-h*k*75/70,f=Math.max(0,(-ht-y0)/H1),W0=Q.tr.width,H0=Q.tr.height;if(ouv)c.drawImage(Q.tr,0,H0*f,W0,H0*(1-f),-rx*60/56,y0+H1*f,rx*2*60/56,H1*(1-f));else c.drawImage(Q.tr,-rx*60/56,y0,rx*2*60/56,H1)}
       if(ouv){c.fillStyle=T('encre',.04);c.beginPath();c.ellipse(0,-ht,rx*.92,4,0,0,TAU);c.fill();if(A>0){c.fillStyle='rgba(200,238,236,'+.5*A+')';c.beginPath();c.ellipse(0,-ht,rx*.6,2.4,0,0,TAU);c.fill()}if(i%2)for(const q of [-1,1])BLW.cote(c,[[q*rx*.8,-ht+4],[q*rx*1.04,-h*k*.8],[q*rx*.66,-h*k*1.14]],2.6,0,T('os',.9),0)}
       c.restore()}
     bande([px(ua),ua*SL],[px(ub),ub*SL],cote*w*.62*s*k,k,z*TOUR_T.plonge)}
@@ -112,7 +112,7 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
   c.restore();
   /* l'aileron : la plume de flanc s'amincit, son rachis passe devant */
   function aileron(){const u=.36,a=th(u+.05),C=Math.cos(a),s=Math.sin(a),creux=6+34*Math.max(0,C*Math.cos(th(.62))),k=K(at(zs,u)),L=104*(1+.24*A),H=122*(1+.24*A),pen=.2*d*m;c.save();c.translate(px(u)-.03*SL*C,py(u,yAt(u)-hw(u)+6));c.transform(k,0,-pen*k,k,0,0);c.beginPath();c.rect(-300,-300,600,300+creux);c.clip();
-    if(s>.45){const q=S01(s,.45,.3),hh=H*(bl.fin?.6:.99),w=9*s,tx=L*(bl.fin?.2:.5)*C,b=L*.05*C;c.globalAlpha=g0;const G=[[b-w,16],[b-w*.95,-hh*.3],[lp(b,tx,.55)-w*.6,-hh*.7],[tx-1.6,-hh],[tx+1.6,-hh],[lp(b,tx,.55)+w*.6,-hh*.7],[b+w*.95,-hh*.3],[b+w,16]];poly(c,G,T('encre',.14));for(let i=0;i<13;i++){const f=i/13,y=-hh*(.06+.86*f),X=lp(b,tx,Math.pow(f,1.5)),W1=w*(1-f*.72)*1.3;poly(c,[[X,y],[X-W1,y+9],[X-W1*.7,y+15],[X,y+8]],T('encre',.34+.05*(i%3)));poly(c,[[X,y],[X+W1,y+9],[X+W1*.7,y+15],[X,y+8]],T('encre',.2+.05*(i%2)))}
+    if(s>.45){const hh=H*(bl.fin?.6:.99),w=9*s,tx=L*(bl.fin?.2:.5)*C,b=L*.05*C;c.globalAlpha=g0;const G=[[b-w,16],[b-w*.95,-hh*.3],[lp(b,tx,.55)-w*.6,-hh*.7],[tx-1.6,-hh],[tx+1.6,-hh],[lp(b,tx,.55)+w*.6,-hh*.7],[b+w*.95,-hh*.3],[b+w,16]];poly(c,G,T('encre',.14));for(let i=0;i<13;i++){const f=i/13,y=-hh*(.06+.86*f),X=lp(b,tx,Math.pow(f,1.5)),W1=w*(1-f*.72)*1.3;poly(c,[[X,y],[X-W1,y+9],[X-W1*.7,y+15],[X,y+8]],T('encre',.34+.05*(i%3)));poly(c,[[X,y],[X+W1,y+9],[X+W1*.7,y+15],[X,y+8]],T('encre',.2+.05*(i%2)))}
       const R=[[b,14],[lp(b,tx,.18),-hh*.4],[lp(b,tx,.55),-hh*.74],[tx,-hh]];ligne(c,R,T('encre',.02),6*s);ligne(c,R,T('os',.55),4*s);ligne(c,R.map(z=>[z[0]-.7,z[1]]),T('os',1),1.8*s);if(bl.fin)poly(c,[[tx-4,-hh+5],[tx-3,-hh-4],[tx-.4,-hh],[tx+1.6,-hh-6],[tx+4,-hh+5]],T('os',1))}
     if(Math.abs(C)>.06){c.scale(C,1);if(bl.fin)BLW.fin(c,L,H,{deep:40,eye:Math.abs(C)>.35?1:0});else vane(c,L,H,{deep:40,eye:Math.abs(C)>.35?1:0})}c.restore()}
   /* la tête : les mêmes plaques, de profil ou de face */

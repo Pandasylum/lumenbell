@@ -1,6 +1,6 @@
 /* ===== fin de la phase I (planche docs/planches/c1-colosse-defaites.html) : il brise le pont, le pont cède sous lui, il s'accroche au bord, regarde le Veilleur, et lâche. Repère : pieds au repos, dalles à 0. ===== */
 const FP={tir:.6,coup:.8,pas:1.12,fini:1.4,genou:1.74,regard:2.2,prend:2.52,arme:2.96,frappe:3.2,cede:3.4,glisse:3.6,prise:3.84,oeil:4.12,lache:4.62,fond:5.12,court:4.62,saut:4.98,noir:[5.45,6],fin:6.1};
-const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir,PIER,EB}=DEF,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S];
+const PONT=(()=>{const T=FP,{X,ez,cl,lerp,TAU,sin,cos,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir}=DEF,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S];
  const CORPS=piste([
   /* bassin, tronc, tête : il arme sa boule, le rayon le cueille, il recule, plie, se redresse sur sa masse, frappe, tombe avec le pont */
   [0,{hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1}],[.52,{hx:14,hy:10,b:.03,v:.04,a:.1,te:-.14,ja:8}],[T.coup-.01,{hx:0,hy:12,b:-.05,v:-.05,a:-.08,te:-.12,ja:14}],
@@ -37,7 +37,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charg
  const CAM=piste([[0,{z:1,x:480,y:270}],[.6,{z:1.03,x:500,y:262}],[T.coup+.1,{z:1.1,x:560,y:262}],[T.fini,{z:1.1,x:566,y:262}],[T.regard,{z:1.2,x:590,y:290}],[2.7,{z:1.1,x:560,y:262}],[T.arme,{z:1.03,x:520,y:264}],[T.frappe,{z:1.05,x:520,y:270}],[T.prise,{z:1.14,x:500,y:300}],[T.oeil,{z:1.34,x:452,y:338}],[T.lache,{z:1.38,x:450,y:345}],[T.saut,{z:1.14,x:470,y:300}],[T.fin,{z:1.1,x:480,y:300}]]);
  const SEC=[[T.coup,16,.4],[T.pas+.06,6,.2],[T.genou,11,.3],[T.frappe,24,.5],[T.cede,9,.5],[T.glisse,8,.25],[T.prise,10,.3]];
  function pose(t){const p=CORPS(t);p.t=t;p.ha=-Math.PI+.1;p.brise=0;p.bl=G.bl;p.sol=20;p.nDev=t>T.prend&&t<T.prise;if(t<T.prend)p.dosM=1;else{const n=p.N,a=p.ma;p.ham={x:n[0]+cos(a)*p.mg,y:n[1]+sin(a)*p.mg,a};p.hamDer=t<2.86;if(p.deux>0){const h=[n[0]+cos(a)*(p.mg-128),n[1]+sin(a)*(p.mg-128)];p.H=mix(p.H,h,ez(p.deux));if(p.deux>.6)p.hg=1}}return p}
- const os=t=>COLOSSE.os(CORPS(t));
+ 
  /* ---- le Veilleur : il tire, s'abrite du choc, s'avance vers la main qui tient, puis saute après lui ---- */
  const GEST=piste([[0,{hx:28,hy:-94,sa:-1.5,ro:0,le:0,gl:.6,ca:.2,cu:0,ve:1}],[.3,{hx:22,hy:-104,sa:-1.75,le:-.05,gl:1}],[T.tir-.05,{hx:20,hy:-106,sa:-1.8,le:-.07}],[T.tir+.08,{hx:42,hy:-96,sa:-.5,le:.1,ca:.9,ve:2.4},'i'],[T.fini,{hx:40,hy:-94,sa:-.52,le:.06,ca:1,ve:2.6}],[1.7,{hx:30,hy:-92,sa:-1.3,le:.02,ca:.4,ve:1.2}],[T.arme,{hx:28,hy:-94,sa:-1.5,le:0,ca:.2,ve:1}],[T.frappe-.04,{hx:26,hy:-90,sa:-1.55,le:-.04}],
   [T.frappe+.14,{hx:24,hy:-80,sa:-1.7,le:.17,ca:1.3,ve:4},'o'],[T.glisse,{hx:26,hy:-86,sa:-1.55,le:.08,ca:.8,ve:2}],[T.prise+.1,{hx:28,hy:-94,sa:-1.5,le:0,ca:.3,ve:1.2}],[T.oeil+.14,{hx:36,hy:-100,sa:-1.0,le:.06}],[T.lache,{hx:36,hy:-100,sa:-1.0,le:.06,ca:.3}],[T.lache+.12,{hx:26,hy:-88,sa:-1.7,le:.14,ca:.8}],[T.saut-.05,{hx:26,hy:-78,sa:-1.8,le:.2,cu:0}],[T.saut+.14,{hx:26,hy:-112,sa:-1.6,le:.04,ro:.06,cu:.3}],[T.saut+.4,{hx:24,hy:-108,sa:-1.7,ro:.16,cu:.9,ve:2}],[T.fin,{hx:24,hy:-108,sa:-1.7,ro:.2,cu:1,ve:2}]]);
@@ -47,7 +47,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charg
   const o={sy:1,rot:g.ro,glow:g.gl,id:42,lit:true,breath:m===1,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:g.cu,vent:g.ve}};const r=LB.drawWatcherTour(c,x,y,1,N,m>1?'walk':'idle',t,m===2?{glow:1,lit:1,id:42}:o);return[r.lx,r.ly]}
  /* ce qui le cache : le tablier. Il n'est visible sous les dalles que dans l'ouverture */
  function ouverture(c,q){const k=ez(q/.22),P=new Path2D();P.rect(-140,-200,1240,D+212);if(k>0){const y0=6,L=(A,s)=>{const R=A.filter(p=>p[1]>y0).map(p=>[HOLE_X+BREACH.ptG(p,s)*k,D+p[1]]);return[[R[0][0],D+y0-3],...R]},a=L(BREACH.BD,1),b=L(BREACH.BG,-1);[...a,...b.reverse()].forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath()}c.clip(P)}
- let COEUR=[0,0],LAN=null;
+ let LAN=null;
  function scene(c,t){const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);
   c.drawImage(pFar(),0,0,W,H);BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);drawEmbers(0,70,1);c.drawImage(pBridge(),0,0,W,H);BRD.lum(reduce?0:G.time,c,0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);
   if(q>=0)BREACH.draw(q);
@@ -55,7 +55,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charg
   if(t<T.glisse){const k=1-ez((t-T.cede)/.2),o=COLOSSE.os(p),A=Wd(o.coeur),e=(x,rx,a)=>{c.fillStyle='rgba(8,4,22,'+a*k+')';c.beginPath();c.ellipse(x,D+3,rx,Math.max(4,rx*.1),0,0,TAU);c.fill()};e(X0+p.hx*S,142,.26);e(A[0],86,.2+.3*cl(1-(D-A[1])/300));[p.F,p.P].forEach(f=>{const w=Wd(f);e(w[0]-8,52,.5*cl(1-(-f[1]-35)/60))});const h=Wd(p.H);if(-p.H[1]<90)e(h[0],30,.5*(1+p.H[1]/90));if(p.bo<.5||p.bt[1]>-40){const b=Wd(p.bo>.5?p.bt:[p.hx-70,0]);e(b[0],24,.45)}}
   c.save();ouverture(c,q);p.dos=ailes(CORPS,t,{x:34,y:-238,k:.67});
   c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();
-  const co=Wd(g.coeur),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));COEUR=co;
+  const co=Wd(g.coeur),A=(x,y)=>Wd(g.A(x,y));
   BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false);
   /* chaleur de la Fonderie : elle le prend par-dessous dès que le trou s'ouvre */
   if(q>.1){const k=ez((q-.1)/.4);colGlow(c,HOLE_X,540,215,'255,140,60',.42*k)}
