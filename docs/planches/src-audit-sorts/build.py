@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Planches de l'audit des sorts, avant / après : la vraie page du chapitre (site/chN/index.html), rejouée pas à pas, avec la règle proposée glissée dedans. Rien n'entre dans le jeu avant validation.
 Usage : python3 build.py c1-souffle [sortie]   (défaut : ../audit-<nom>.html)
-Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, commit a03c4ec."""
+Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, commit a03c4ec ; c1-souffle-rapide, commit ae068f8."""
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q=sys.argv[1]
 rd=lambda f:(H/f).read_text(encoding='utf-8')

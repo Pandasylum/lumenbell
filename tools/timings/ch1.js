@@ -30,7 +30,7 @@ window.__A=(()=>{
   const adv=()=>{const S=S_();S.hitstop=0;pfStop=0;if(R)rStep(1/60);else if(Q)qStep(1/60);else{step(1/60);rpStep()}const s=S_().boss.s;if(avant==='idle'&&s!=='idle'){tour++;sens=S_().time}avant=s};
   /* applyDiff repart de BASET à chaque partie : un temps changé y est recopié */
   return{apres(p,v){const k=p.split('/');if(k[0]==='T'&&k.length===2)BASET[k[1]]=v},sorts,phases:{1:'Le pont',2:'La Fonderie',3:'Le Clocher'},
-    tables:{T:[T,'02-core.js'],FEU:[FEU,'02-core.js'],BOMBE:[BOMBE,'02-core.js'],QA:[QA,'30-p2-logic.js'],Q_T:[Q_T,'30-p2-logic.js'],Q_CN:[Q_CN,'30-p2-logic.js'],DG:[DG,'30-p2-logic.js'],R_T:[R_T,'40-p3-logic.js'],R_CN:[R_CN,'40-p3-logic.js'],RATK:[RATK,'40-p3-logic.js'],RATKH_T:[RATKH_T,'40-p3-logic.js'],ULT:[ULT,'40-p3-logic.js'],'LB.BOSS_RULES':[LB.BOSS_RULES,'shared/js/18-boss-diff.js']},
+    tables:{RECUP:[LB.RECUP,'shared/js/18-boss-diff.js'],T:[T,'02-core.js'],FEU:[FEU,'02-core.js'],BOMBE:[BOMBE,'02-core.js'],QA:[QA,'30-p2-logic.js'],Q_T:[Q_T,'30-p2-logic.js'],Q_CN:[Q_CN,'30-p2-logic.js'],DG:[DG,'30-p2-logic.js'],R_T:[R_T,'40-p3-logic.js'],R_CN:[R_CN,'40-p3-logic.js'],RATK:[RATK,'40-p3-logic.js'],RATKH_T:[RATKH_T,'40-p3-logic.js'],ULT:[ULT,'40-p3-logic.js'],'LB.BOSS_RULES':[LB.BOSS_RULES,'shared/js/18-boss-diff.js']},
     neuf(ph,dk){RUN.on=false;applyDiff(dk);R=Q=null;newGame();if(ph===1){G.mode='play'}else if(ph===2)beginP2(true);else beginP3(true);el.ov.hidden=true;paused=false;S_().boss.wait=1e9;avant='idle';for(let k=0;k<20;k++)this.pas();t0=S_().time},
     calme(ph,dk){this.neuf(ph,dk);const w=ph===1?null:T.calme;return w},
     lance(s){S_().boss.t=0;s[5]();tour++;avant='x';sens=S_().time;t0=S_().time},

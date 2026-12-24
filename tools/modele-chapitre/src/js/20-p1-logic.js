@@ -34,8 +34,8 @@ function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0;
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   const k=S.contre,s=S.serie;
-  if(k){if(!k.fait&&gt-k.t0>=k.hit)frappe(k);if(gt-k.t0>=k.fin){S.contre=null;S.suite=gt+TPS.repos[0]}return}
+  if(k){if(!k.fait&&gt-k.t0>=k.hit)frappe(k);if(gt-k.t0>=k.fin){S.contre=null;S.suite=Math.max(gt,k.t0+k.hit+LB.RECUP.ok)}return}
   if(S.cri){if(gt>=S.cri.fin){const o=S.cri.o;S.cri=null;lance(o,true)}return}
   if(!s){if(gt>=S.suite)tour();return}
   tient();for(const x of s.coups)if(x.g==='tap'&&!x.res&&gt>=x.ti&&S.serie)juge(x);
-  if(S.serie&&s.coups.every(x=>x.res==='ok'||x.res&&gt>=(x.b||0))){S.serie=null;if(s.rate)S.suite=gt+TPS.repos[1];else riposte(s)}}
+  if(S.serie&&s.coups.every(x=>x.res==='ok'||x.res&&gt>=(x.b||0))){S.serie=null;if(s.rate)S.suite=gt+LB.RECUP.rate;else riposte(s)}}

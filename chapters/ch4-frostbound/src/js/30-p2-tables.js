@@ -7,15 +7,15 @@ const P2G={SX:660,WB:366,                                  /* pieds de l'armure,
 /* Temps d'un sort. g : geste du joueur (tap, saut, tenir, lacher, rien), le même bouton pour tous ; a : le signe avant l'impact ; arme : l'armure se met en garde ; tete : premier impact d'une figure ;
    suit : écart avec le coup d'avant quand une figure s'enchaîne. Le rythme est le même en partie 2 et dans les trois difficultés. */
 const P2S={
-  estoc:{g:'tap',a:.9,arme:.95,tete:1.25,suit:1.6},ras:{g:'saut',a:.8,arme:.8,tete:1.25,suit:1.6},leurre:{g:'rien',a:1,arme:.95,tete:1.4,suit:1.6},
-  taille:{g:'tenir',a:1,arme:1.15,tete:2.05,suit:2.6,long:.6},onde:{g:'saut',a:.7,arme:1.25,tete:1.5,suit:1.6},ombre:{g:'lacher',a:1.5,arme:1.5,tete:1.9,suit:2.1},
-  renvoi:{g:'tap',a:.65,arme:.55,tete:1.2,suit:1.2},retour:{g:'tap',a:.4,arme:.4},
+  estoc:{g:'tap',a:.9,arme:.95,tete:1.25,suit:1.1},ras:{g:'saut',a:.8,arme:.8,tete:1.25,suit:1.1},leurre:{g:'rien',a:1,arme:.95,tete:1.4,suit:1.2},
+  taille:{g:'tenir',a:1,arme:1.15,tete:2.05,suit:2.1,long:.6},onde:{g:'saut',a:.7,arme:1.25,tete:1.5,suit:1.1},ombre:{g:'lacher',a:1.5,arme:1.5,tete:1.9,suit:2.1},
+  renvoi:{g:'tap',a:.65,arme:.55,tete:1.2,suit:LB.ECART},retour:{g:'tap',a:.4,arme:.4},
   ronde:{g:'tenir',a:.9,arme:0},rtap:{g:'tap',a:.7,arme:.4},rsaut:{g:'saut',a:.6,arme:.4}};
 /* Une figure : deux temps, deux gestes ; [coup, écart depuis le premier] ; c : le contre qui la suit. Le renvoi (Difficile) ferme la figure, au troisième coup ou après, jamais avec un leurre. */
 const P2F={
-  e:{b:[['estoc',0],['ras',1.35]],c:'lance'},l:{b:[['leurre',0],['estoc',1.5]],c:'couronne'},v:{b:[['estoc',0],['leurre',1.5]],c:'couronne'},
-  o:{b:[['ombre',0],['estoc',1.4]],c:'orbe'},t:{b:[['taille',0],['onde',1.6]],c:'talon'},
-  O:{b:[['ombre',0],['estoc',1.4],['renvoi',2.6]],c:'orbe'},r:{b:[['estoc',0],['renvoi',1.2]],c:'lance'}};
+  e:{b:[['estoc',0],['ras',LB.ECART]],c:'lance'},l:{b:[['leurre',0],['estoc',1.2]],c:'couronne'},v:{b:[['estoc',0],['leurre',1.2]],c:'couronne'},
+  o:{b:[['ombre',0],['estoc',1.1]],c:'orbe'},t:{b:[['taille',0],['onde',1.1]],c:'talon'},
+  O:{b:[['ombre',0],['estoc',1.1],['renvoi',1.1+LB.ECART]],c:'orbe'},r:{b:[['estoc',0],['renvoi',LB.ECART]],c:'lance'}};
 /* Les suites par difficulté et par partie, jouées dans l'ordre puis reprises : Facile une figure, Normal et Difficile une ou deux (quatre temps au plus). */
 const P2R={
   easy:{1:['e','l','t','o'],2:['t','v','o','e']},
@@ -32,12 +32,12 @@ const P2T={
   onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
   geste:{leve:.08,cast:.55,choc:.5},recul:10,
   /* rage 1 : la ronde. tenir de h1 - tenue à h1, puis les coups */
-  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',6],['rtap',7.2]],normal:[['rtap',4.9],['rtap',6],['rsaut',7.2],['rtap',8.4]],hard:[['rtap',4.9],['rtap',6],['rsaut',7.2],['rtap',8.4]]},
+  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',5.8],['rtap',6.7]],normal:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]],hard:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]]},
     part:.8,terre:270,presse:172,large:214,ferme:.9,ouvre:.4,reprise:1.5,
     tour:{lent:.7,vite:3.3,pas:.45,frein:.7,des:1.2},          /* la file tourne (radians/s) : avant le tenir, à la fin du tenir, pendant les coups ; temps pour freiner ; départ */
     file:{apres:.15,des:1.47,pas:.045,chute:.72,pose:.45}},
-  r2:{b:[['estoc',3],['ras',4.35],['leurre',5.95],['estoc',7.4],['taille',10],['onde',11.6]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
-  ult:{easy:[['taille',3.2],['ombre',5.5],['estoc',6.9]],normal:[['taille',3.2],['onde',4.8],['ombre',6.9],['estoc',8.3],['leurre',9.8],['estoc',11.2]],hard:[['taille',3.2],['onde',4.8],['ombre',6.9],['estoc',8.3],['leurre',9.8],['estoc',11.2]]},
+  r2:{b:[['estoc',3],['ras',3.9],['leurre',5.1],['estoc',6.3],['taille',8.4],['onde',9.5]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
+  ult:{easy:[['taille',3.2],['ombre',5.3],['estoc',6.4]],normal:[['taille',3.2],['onde',4.3],['ombre',6.4],['estoc',7.5],['leurre',8.7],['estoc',9.9]],hard:[['taille',3.2],['onde',4.3],['ombre',6.4],['estoc',7.5],['leurre',8.7],['estoc',9.9]]},
   casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
   /* la fin, depuis brise (s après le contre) : la glace rompt, un pas, l'épée plantée, un genou, le salut ; puis l'armure se vide de la tête aux pieds, la cape se pose sur la garde */
   fin:{brise:.12,glace:1,pas:[1.12,1.62],plante:2.08,genou:2.86,salut:[2.86,3.35],heaume:3.62,epl:4.12,bras:4.22,brasl:4.32,buste:4.42,cuisse:4.62,cape:[4.46,5.5],carte:6.5},

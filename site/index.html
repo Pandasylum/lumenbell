@@ -572,9 +572,10 @@ LB.diff={
 };
 LB.diff.cur=LB.diff.apply('normal');
 LB.hero={
+  part:1,   
   create(){return{s:'ready',t:0,deny:0,at:-9,rd:0,rk:'',g:'block',held:false,stam:1}},
   dur(g){const H=LB.HERO_T[g||'block'],d=LB.diff.cur,m=d.m,rm=d.rm||1;
-    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
+    return{act:H.act*m*LB.hero.part,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}
     if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.tuto)LB.tuto.note('tot');if(LB.feats)LB.feats.denied()}   
@@ -613,6 +614,8 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
+LB.RECUP={ok:2.4,rate:1.2};
+LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
 LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};

@@ -53,9 +53,14 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 - Début de combat : 1 s de calme avant la première attaque.
 - Relâcher : dès que la boule est pleine, soit la garde du relâcher commun avant le coup (`LB.hero.dur('dodge').act` : 0,67 s en Facile, 0,33 en Normal, 0,25 en Difficile).
 
+## Rythme commun
+Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-commun.md`) : signe suivant 2,4 s après l'impact du contre et 1,2 s après un raté (`LB.RECUP`) ; 0,9 s au plus entre deux coups à taper ou à sauter d'un même sort (`LB.ECART`) ; un coup à taper s'annonce 0,7 s au moins ; le contre part sans attente, sa durée suit son animation.
+
 ## Exceptions validées
 | Où | Quoi | Décision |
 |---|---|---|
+| C1, souffle de feu | sort rapide : garde aux 9/10, sans grâce ; bouclier brisé si l'appui est un peu trop tôt | `2026-12-24-rythme-commun.md` |
+| Pont du C4, Sentinelle | après un contre, l'enchaînement reste plus rapide que 2,4 s | `2026-12-24-rythme-commun.md` |
 | C4 phase I | saut chargé sans vortex : rien n'est renvoyé | `2026-12-22-saut-charge.md` |
 | C4, grande taille et grand feuillet | 0,6 s d'appui dans les trois difficultés | `2026-12-23-c4-orbites.md` |
 | Encre du requin (C4), brame du cerf (C3) | sans dôme, touché 0,1 s après le contact, pas à la fin du sort | `2026-12-23-c4-tenirs.md`, `2026-12-23-c3-tenirs.md` |

@@ -76,7 +76,7 @@ const RAIN={normal:[.32,.62],hard:[.32,.62],grace:.13,hurt:.14};   // Hard = Nor
    are the game's (spaceImpacts). cris = [who (0 the Voice, 1-2 reflections), start of the breath in, shout] from the start of the spell; the blow lands `fly` s after the shout;
    hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow.
    After the 4th blow the echoes take place in a circle round the Watcher and converge in one wave, as at the end of the Echoes rage (VOICE_FX.finish): a 5th dodge. */
-const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 /* grand spell « Lame de fond » (1st rage of the Elder, every difficulty; maquette c2-grands-sorts-fx SC.p2): three blocks, no anchor. He brings the fist back, strikes the hull behind him, the hull cracks, a wave
    leaves the crack (block 1); second blow, bigger: a great blade of water carrying a plank (block 2), the plank is thrown at the Watcher (block 3). Seconds from the start of the spell, x f like the other spells
    (the Normal's rhythm, the same in every difficulty); the maquette's durations are indicative, the blocking windows, the recovery and the floor between spells are the game's.
@@ -120,7 +120,7 @@ const SP={
                after leaving (= old toll 1.0), next attack `after` later; `chain` = the falling chain between two glas (one block);
                `need` = glas to counter before the Finish (total count, not a series);
      finish: `strikes` resonance strikes from `first`, `step` apart, the Elder falls `hit` after the last, `tail` of calm after. */
-  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.75,gap:HARPOON_FX.gap,back:.9,after:.8},   // stick -25 % and gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
+  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.6,gap:HARPOON_FX.gap,back:.9,after:.8},   // 24 Dec 2026: stick and pl1 shortened (1.1 s from the harpoon to its plank instead of 1.5), same gap between blows everywhere; gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
   sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.6,.95,.85]},long:.7,ts:.72,after:.5},
   floor:{easy:.75,normal:.75,hard:.75},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
   rust:{strike:.7,grow:1.4,pause:.4},
@@ -139,11 +139,11 @@ const SP={
      mirror (I): a mirror of the hall (one of the floating shards) explodes into fragments that fly for `fly` s (wandering, then
      settling) before darting at the Watcher; dance (I, final assault): the volley goes through the mirrors, orbs leave the mirror
      after `split` of their flight, `settle` s after the last orb the mirrors explode */
-  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
+  wail:{lag:.1,tl:.6,r1:.95,r2:1.1,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
   /* rain (I): the mirror bursts, its fragments are thrown across the hall for `fly` s (1.5 x .85: a little quicker), changing direction
      `turns` [min, max] times at random spots of `area`, then settle above the mirror and dart one after the other in random order.
      Same for the mirror dance (final assault). draw = drawing scale of the fragments (phone). */
-  mirror:{fly:1.275,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
+  mirror:{fly:.75,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
   dance:{split:.45,settle:.6},
   /* ---- Hollow Voice refonte (6 Nov 2026, docs/decisions/2026-11-06-voix-refonte.md). ALL PROVISIONAL. Seconds, never scaled by a
      speed of the boss (VOICE_SPEED stays 1); the real impacts keep VX.gap whatever happens here (a gap too short shifts an impact).

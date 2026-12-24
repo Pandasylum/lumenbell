@@ -7,11 +7,12 @@ const B1=[620,416];
 const B2=[474,416];
 const MF=440;
 const MB=64;
-/* un seul élément à l'écran : LEAD, ce que le coup montre avant de frapper ; TAIL, ce qu'il laisse après. Le coup suivant commence quand le précédent a fini. */
+/* un seul élément à l'écran : LEAD, ce que le coup montre avant de frapper ; TAIL, ce qu'il laisse après. Le coup suivant se prépare pendant que le précédent finit (P3T.serre), jamais plus près que LB.ECART ; un souvenir et les copies se jouent seuls. */
 const LEAD={fouet:.95,plume:.9,feuillet:2.2,dard:.95,fauche:.95,aileron:2.25,surgit:.9,croc:.95,flanc:{easy:1.95,normal:2.1,hard:2.1},larme:2.6,gicle:1.35,livre:1,rase:1.1,mirF:1.9,mirB:1.15,retour:.9,mach:.95,queue:1,tempete:{easy:2.05,normal:2.23,hard:2.23},etoile:2.7,souv:2.9,souvTap:2.9,arrache:2.3,lune:1.2,copie:{easy:2.3,normal:2.6,hard:2.6},chute:{easy:2.2,normal:2.5,hard:2.5},vague:{easy:2,normal:2.3,hard:2.3}};
 const TAIL={fouet:.6,plume:.5,feuillet:.95,dard:.5,fauche:.6,aileron:1.3,surgit:.95,croc:.5,flanc:.5,larme:.75,gicle:.5,livre:.5,rase:.55,mirF:.55,mirB:.6,retour:1.3,mach:.42,queue:.7,tempete:.8,etoile:.75,souv:1.35,souvTap:2.2,arrache:1.35,lune:1,copie:.5,chute:.8,vague:.8};
 const tail=(k,n)=>k==='aileron'&&n==='surgit'?.55:TAIL[k];
-function pose(beats){let e=.7;beats.forEach((b,i)=>{const T=+(e+(LEAD[b.k][S.dk]||LEAD[b.k])).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
+const SEUL=/souv|arrache|lune|copie/;
+function pose(beats){let e=.7;beats.forEach((b,i)=>{const av=beats[i-1],T=+Math.max(e+(LEAD[b.k][S.dk]||LEAD[b.k])-(av&&!SEUL.test(av.k+b.k)?P3T.serre:0),av?av.t+LB.ECART:0).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
 /* ---------- pistes de pose ---------- */
 const HOV=()=>({X:W_.adv>0?650:632,Y:W_.adv>0?224:198,a:0,jaw:.32,bite:0,gash:-1,tear:0,fl:1,eyesK:1});
 const nx=x=>x+.45*SL*SC();
@@ -234,11 +235,11 @@ function luneDraw(c,t,T){W_.adv=0;const k=LU;W_.bites=3;W_.crack=1;const f=S01(t
   hero(c,T,{pose:t>k.jaws[1]&&t<snap+1.4||t>k.roar[0]&&t<k.roar[1]?'block':'idle',lamp:1,glow:.6});c.restore();voidFront(c,T);vign4(c,.6);}
 const fig=o=>{o.beats=o.beats||[];if(o.contre)o.th=o.contre.t+K.hit[o.contre.k];const m=o.w;W_.adv=m==='adv'?1:0;if(!o.draw&&m!=='arch')o.keys=track(o);W_.adv=0;return o};
 const A_='arch';
-const seg=(w,beats,ck,o)=>{const e=pose(beats),Tc=e+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
+const seg=(w,beats,ck,o)=>{const e=pose(beats),d=beats[beats.length-1],Tc=(!d||SEUL.test(d.k)?e:Math.max(d.t+.4,e-P3T.serre))+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
 const trSeg=()=>({w:A_,beats:[],len:PL_T.tr.d-1.1,draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}});
 /* ---------- ce que la logique demande ---------- */
 /* série perdue : plus de contre, la figure va au bout */
-function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t;sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=Tc+suite;sg.gain=null;refait(sg)}
+function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t,d=sg.beats[sg.beats.length-1],fin=Math.max(d.t+TAIL[d.k],d.t+suite);sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=fin;sg.gain=null;refait(sg)}
 const refait=sg=>{W_.adv=sg.w==='adv'?1:0;if(sg.w!=='arch')sg.keys=track(sg)};
 /* souvenir renvoyé : il part de la garde à cet instant, le reste de la figure se décale d'autant */
 function renvoie(sg,b,t){const d=t-b.t+TAIL.souvTap-TAIL.souv,L=sg.beats;for(const q of L.slice(L.indexOf(b)+1)){q.t+=d;if(q.from!=null)q.from+=d}b.k='souvTap';b.t=t;if(sg.contre){sg.contre.t+=d;sg.th+=d}sg.len+=d;refait(sg)}

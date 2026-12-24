@@ -6,6 +6,6 @@ const COUPS={
   1:{serie:{easy:2,normal:3,hard:3},pas:.9,annonce:1.5,tenus:{},rages:[{n:4,pas:.8},{n:5,pas:.8}],fin:{n:5,pas:.8}},
   2:{serie:{easy:2,normal:3,hard:4},pas:.9,annonce:1.5,tenus:{1:{d:{easy:.7,normal:1,hard:1}}},rages:[{n:4,pas:.8},{n:5,pas:.8}],fin:{n:5,pas:.8}},
   3:{serie:{easy:3,normal:4,hard:4},pas:.9,annonce:1.5,tenus:{0:{d:{easy:.8,normal:1.2,hard:1.2},autour:true},2:{d:{easy:1.1,normal:1.4,hard:1.4},autour:true,vortex:true}},rages:[{n:5,pas:.8},{n:6,pas:.8}],fin:{n:6,pas:.8}}};
-/* vol : durée du vol d'un coup jusqu'au Veilleur ; tenir : [écart au moins entre le coup d'avant et un sort tenu, avance à partir de laquelle le bouton lève un dôme] ; repos : après une série réussie, ratée ; contre : [impact, fin] d'un contre simple, d'un contre de rage (foudre) */
-const TPS={entree:2.6,debut:1.2,vol:.8,tenir:[1.5,1.4],repos:[1.2,.8],contre:{simple:[.55,1.1],rage:[1.5,2.7]},charge:1.05,ko:2.4,mort:1.3};
+/* vol : durée du vol d'un coup jusqu'au Veilleur ; tenir : [écart au moins entre le coup d'avant et un sort tenu, avance à partir de laquelle le bouton lève un dôme] ; la pause après une série est commune à tous les chapitres (LB.RECUP) ; contre : [impact, fin] d'un contre simple, d'un contre de rage (foudre) */
+const TPS={entree:2.6,debut:1.2,vol:.8,tenir:[1.5,1.4],contre:{simple:[.55,1.1],rage:[1.5,2.7]},charge:1.05,ko:2.4,mort:1.3};
 const CHOC={touche:9,contre:12,rage:10,fin:18,baisse:40,parfait:14};   /* secousses de l'écran (unités), puis leur baisse par seconde */

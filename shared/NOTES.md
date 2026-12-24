@@ -182,3 +182,5 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 
 ## 24 déc. 2026 · Cour d'entraînement
 `LB.heure()` remplace l'horloge directe dans `27-contre`, `29-parfait` et `20-watcher` : la cour peut suivre son propre temps. `LB.contre.novice(on,{terre})` et l'option `jeune` de `LB.drawWatcher` changent le dessin, jamais les temps ; `novice(false)` en sortant. `LB.tuto.ouvert(id)` dit si un geste est appris.
+## 24 déc. 2026 · Rythme commun
+`LB.RECUP` et `LB.ECART` (`18-boss-diff.js`) : à lire dans tout chapitre neuf, jamais recopiés. `LB.hero.part` (`16-hero.js`) : part de la garde contre l'attaque en cours, 1 partout sauf le souffle du C1.

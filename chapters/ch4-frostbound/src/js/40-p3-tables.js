@@ -2,7 +2,7 @@
    Trois parties : le Scribe, le Grand Blanc, le Grand Blanc avancé. L'avance et la durée de chaque coup sont dans P3 (49 : LEAD, TAIL, K) ; les PV et les rages dans LB.BOSS_OVERRIDE (shared/js/18-boss-diff.js). */
 const P3T={
   debut:1,                                    /* calme avant la première attaque */
-  suite:{sort:1.7,rage:2.1,rate:.6},          /* du contre à la fin du tour ; après un tour manqué */
+  suite:{signe:.7},serre:.55,                           /* la pause est commune (LB.RECUP) ; un tour commence signe secondes avant son premier signe ; serre : le coup suivant se prépare pendant que le précédent finit, et le contre part sans attendre */
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */

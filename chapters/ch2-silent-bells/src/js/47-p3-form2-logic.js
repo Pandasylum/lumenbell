@@ -33,7 +33,7 @@ function P3b(stage,f,b,final,rage){
   const bellWaves=bellRain;
   // rage 3, Knell: n knells at a tempo that slows down (taps), the last one is held in a bubble (the implosion) then released as a wave that breaks the bell
   // (refonte 1 Dec 2026, drawing only: she lets everything fall, rides the big bell and rings it; each knell is a ring sent to the Watcher; ride = start of the assault)
-  const glas=()=>{const Z=BF.glas;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t,back:S.p4glas?gt:null};   /* a restarted assault: the pieces still on the ground rise back from now (back) before falling again at its start */for(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
+  const glas=()=>{const Z=BF.glas,vol=Math.max(Z.vu,Z.fall*TL)*f;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t,back:S.p4glas?gt:null};   /* a restarted assault: the pieces still on the ground rise back from now (back) before falling again at its start */for(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-vol,tl:s-vol+Z.leave*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
     T.push({k:'implode',t0:s-d/Z.k*f+Z.last.t0*f,ta:s-d/Z.k*f+Z.last.ta*f,tb:s-d/Z.k*f+Z.last.tb*f,hold:true});t=s-d/Z.k*f+Z.last.after*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (46-p3-form2-da-game.js)
   if(final){glas();T.spell=sp;return T}

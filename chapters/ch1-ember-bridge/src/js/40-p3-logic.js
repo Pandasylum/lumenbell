@@ -4,7 +4,7 @@ LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode===
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
 const R_T={down:.55,min:.22,lasso:1.1,stun:.55,
-  queue:.65,fin:.5,fail:.9,vie2:1.1,breath:{easy:1.0,normal:.9,hard:.9}};   /* queue : écart avant chaque coup de queue de rage ; fin : du dernier coup à la fin du sort ; fail : pause après un raté ; vie2 : pause après son retour à la vie ; breath : le coup du souffle par difficulté */
+  queue:.65,fin:.5,fail:.7,vie2:1.1,breath:{easy:.9,normal:.8,hard:.8}};   /* queue : écart avant chaque coup de queue de rage ; fin : du dernier coup à la fin du sort ; fail : pause après un raté ; vie2 : pause après son retour à la vie ; breath : le coup du souffle par difficulté */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -13,7 +13,7 @@ const RATK={
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
   whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
-  breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
+  breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},hq:true,cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
   rocks:{hits:[{k:'rock',at:1.0},{k:'rock',at:1.7}],cn:'bat',get name(){return _('Falling stones','Chute de pierres')}},
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
@@ -143,7 +143,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=stopsPf(p);
+  const ok=h.k==='breath'?stopsSouffle(R):stopsPf(p);
   h.ok=ok;sSpell(h.k);
   const gx=GUARD[0];
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;
@@ -175,7 +175,7 @@ function rAtkEnd(){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
     R.cn={k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
     snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
-  }else{b.s='fail';b.t=0}
+  }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at);b.s='fail';b.t=0}
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
@@ -234,7 +234,7 @@ function rCnStep(dt){
   if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;snd('orbe',1,{rate:.85});R.flash=.2;const L=lant3();qRing(L[0],L[1])}
   if(c.k==='bolt'&&!c.rb&&c.t>=sp.ring){c.rb=true;ringBell(.32)}
   if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;snd('grondement-c1',.9)}
-  if(!c.hit&&c.t>=sp.hit){c.hit=true;rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
+  if(!c.hit&&c.t>=sp.hit){c.hit=true;repart(R,'ok');rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
   if(c.t>=sp.end){R.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function rBoss(dt){
@@ -257,8 +257,8 @@ function rBoss(dt){
       }
       if(t>=3.4){b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
-    case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
-    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
+    case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=reprise(R)}break;
+    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=reprise(R)}break;
   }
 }
 function fmtT(t){const m=Math.floor(t/60),r=t-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
@@ -308,7 +308,7 @@ function rStep(dt){
     /* ordre : plan final seul pendant FIN.carte s, puis l'outro (première fois seulement), puis la carte de fin ; sans outro, la carte vient à FIN.carte ; tout de suite si l'on arrive ici sans la cinématique (R.cardAt absent) */
     if(R.outroPend&&R.st>=(R.cardAt||0)){R.outroPend=false;R.outro=true;OUTRO.play(()=>{if(R)R.outro=false})}
     if(!R.cardShown&&!R.outro&&!R.outroPend&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
-  const p=R.pl;LB.hero.step(p,dt,{gesture:'block'});
+  const p=R.pl;LB.hero.part=R.atk&&R.atk.kind==='breath'?T.flpart:1;LB.hero.step(p,dt,{gesture:'block'});
   if(R.mode==='intro'){finPas(E3_SON,R.t-dt,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();

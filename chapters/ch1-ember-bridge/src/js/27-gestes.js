@@ -134,12 +134,12 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const ONDES_=n=>P_([[.1,{hy:10}],...batS(.55,1),...batS(1.05,.95),...(n>2?batS(1.55,1.05):[]),[n>2?2.1:1.6,{hx:-4,hy:10,b:-.02,v:-.02,a:-.04,te:.02,ja:2,H:[-4,0],N:[6,-4],wL:.04,wR:.04,q:[2,0,8,0,8,-6],pl:0,pr:0,no:0,ho:0,feu:0}],[n>2?2.45:1.95,{...N0}]]),ONDES=ONDES_(3),ONDES2=ONDES_(2);
  /* ---- quel geste, à quel instant : l'horloge est celle de l'état en cours, figée comme lui pendant l'arrêt sur image ---- */
  let av='';   /* l'état d'avant : il dit quel coup le Colosse vient de recevoir */
- const M1=T.sw1w+T.sw1,M2=M1+T.swgap+T.sw2w,M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09;   /* ELAN : le second lancer repart de l'armé, bras levé */
+ const M1=T.sw1w+T.sw1,RETOUR=.85,M2=M1+RETOUR,KR=RETOUR/(T.swgap+T.sw2w),M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09,INS=.6;   /* ELAN : le second lancer repart de l'armé, bras levé ; INS : durée de l'inspiration du souffle telle qu'elle est dessinée, étirée sur T.fli ; RETOUR : du premier coup de marteau au second élan, tel que dessiné, étiré sur T.swgap + T.sw2w */
  const PONT_={
   windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/T.rewind))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
-  sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t],sw2w:b=>[MARTEAU,M1+T.swgap+b.t],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
-  fl_in:b=>[SOUFFLE,b.t],fl_out:b=>[SOUFFLE,T.fli+b.t],fl_stab:b=>[SOUFFLE,T.fli+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,T.fli+T.flo+b.t],
-  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
+  sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t*KR],sw2w:b=>[MARTEAU,M1+(T.swgap+b.t)*KR],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
+  fl_in:b=>[SOUFFLE,b.t*INS/T.fli],fl_out:b=>[SOUFFLE,INS+b.t],fl_stab:b=>[SOUFFLE,INS+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,INS+T.flo+b.t],
+  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,INS+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
   fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   /* après le quatrième jet, la rage repart du premier */
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}

@@ -65,7 +65,7 @@ const cleV=c=>JSON.stringify(V[c]),resume=t=>{const f=Math.max(...t.c.map(x=>x[1
 /* ---------- quel réglage du jeu porte chaque temps ---------- */
 const PORTE=new Map(),porte=(c,id,d,k)=>{const q=c+id+d+k;if(!PORTE.has(q))PORTE.set(q,REFUS.includes(c+' '+id+'/'+d+' '+k)?null:cherche(c,id,d,k));return PORTE.get(q)};
 function cherche(c,id,d,k){const M=D[c].m[id+'/'+d],n=2*M.c.length,L=[],nom=i=>D[c].V[i][0],RATE=/nextFail|fail|rate$|release|swrec|flrec|pause\/1$/i;
-  const note=([i,r])=>{let s=USE[c][i].size-D[c].V[i][1];if(r!==1)s+=3;if(r<0)s+=4;if(/PHARE_DIFF.*tell|margin/.test(nom(i)))s+=20;if((k>=n||k==='F')&&/pause|wait|rest|suite|vide/i.test(nom(i)))s-=60;if(k==='F'&&RATE.test(nom(i)))s-=90;return s},tri=(a,b)=>note(a)-note(b);
+  const note=([i,r])=>{let s=USE[c][i].size-D[c].V[i][1];if(r!==1)s+=3;if(r<0)s+=4;if(/PHARE_DIFF.*tell|margin/.test(nom(i)))s+=20;if((k>=n||k==='F')&&/RECUP|pause|wait|rest|suite|vide/i.test(nom(i)))s-=60;if(k==='F'&&RATE.test(nom(i)))s-=90;return s},tri=(a,b)=>note(a)-note(b);
   if(k===n||k==='F'){for(const [i,o,q] of M.p){if(k==='F'){if(q&&(!o||!o.slice(0,-1).some(x=>x)))L.push([i,q])}else if(o&&o[n]&&!o.slice(0,n).some(x=>x))L.push([i,o[n]])}if(!L.length)return null;L.sort(tri);
     if(/\/wait\//.test(nom(L[0][0]))){const w=L.filter(x=>/\/wait\//.test(nom(x[0])));if(w.length===2)return w.map(x=>[x[0],1])}   /* pause tirée entre deux bornes : elles bougent ensemble */
     return[[L[0][0],L[0][1]>.3&&L[0][1]<1.8?1:L[0][1]]]}
