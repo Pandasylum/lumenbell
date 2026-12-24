@@ -2,7 +2,7 @@
    Planche docs/planches/c4-p3-da.html (bouton Après). Tout le dessin de la phase vit dans P3 (fichiers 40 à 49) : ses noms courts ne sortent pas d'ici.
    P3 rend ce que la logique (49-p3-logic) et l'image (49-p3-render) utilisent : l'image d'un tour (render), la fabrique des tours (seg) et les trois passages. */
 const P3=(()=>{
-let TTG=0,BLT=0;const SOLY=410;   /* horloge du décor ; instant du tour ; sol */
+let TTG=0,BLT=0;   /* horloge du décor ; instant du tour ; sol */
 const D=LB.da;
 const TAU=Math.PI*2;
 const W=960;
@@ -70,13 +70,12 @@ const BOSS_T={
 const VANE=[[0,0],[.1,-.34],[.24,-.66],[.4,-.9],[.52,-1],[.6,-.97],[.66,-.78],[.74,-.5],[.86,-.2],[1,0]];
 const SL=BOSS_T.shark.len;
 function hw(u){return u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,66*Math.pow(1-(u-.3)/.66,1.35))}
-function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2}
+function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2+(W_.td?GE3.tord(u):0)}
 function spray(c,x,y,d,n,seed,v,floorY){if(d<0||d>1.4)return;const r=rn(seed);for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*2.2,s=v*(.4+r()),px=x+Math.cos(a)*s*d+(r()-.5)*30,py=y+Math.sin(a)*s*d+160*d*d;
   if(py>(floorY||y)+10)continue;c.globalAlpha=1-cl((d-.9)/.5);leaf(c,px,py,r()*6+d*(r()-.5)*8,.8,PAPER[(r()*4)|0],r()<.5);c.globalAlpha=1}}
-const PL_T={p1:{d:11,cyc:2.6,yank:[6,6.7,6.95,8.4],eye:[3.2,4.6]},
+const PL_T={p1:{d:11,cyc:2.6,eye:[3.2,4.6]},
   tr:{d:14,slump:[.8,2],fly:[1.4,3],draw:[3,5],sink:[5,5.8],pale:[5.4,7.4],fin:[7.4,9.6,10.2],rift:[9.2,12.6],rise:[9.6,11.8]},
-  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],cruise:[7.8,10.2],breach:[10.2,12.4]},
-  fin:{d:11,break:[0,2.4],rem:[1.2,5],back:[3,7],face:[7.4,9.6]}};
+  p2:{d:13,hover:[624,206],lunge:[3.4,4.3,4.75,5.1,6.2],dive:[6.2,7.8],breach:[10.2,12.4]}};
 function hero(c,T,o){o=o||{};c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(VX,HY+1,30,5,0,0,TAU);c.fill();
   try{LB.drawWatcher(c,VX,HY,o.pose||'idle',T,{lamp:o.lamp==null?1:o.lamp,glow:o.glow,k:o.k,id:1})}catch(e){console.error(e)}}
 const pal=(c,a)=>{if(a>0){c.fillStyle='rgba(3,12,40,'+a+')';c.fillRect(-240,-60,W+480,H+120)}};
@@ -133,21 +132,6 @@ function naitDraw(c,lt,T){const K=PL_T.tr;
    c.restore();if(rv>0){c.save();c.clip(rifts(rv));voidFront(c,T);c.restore()}
    if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
    vign4(c,.5+.1*sg(lt,5.4,7.4))}
-function retourDraw(c,lt,T){const K=PL_T.fin,bk=sg(lt,K.back[0],K.back[1]),rv=1-bk,dis=sg(lt,K.break[0],K.break[1]),lamp=lp(.75,1,bk);
-   const so={slump:lp(1,.45,sg(lt,K.face[0],K.face[1])),quill:false,warm:lamp,vein:0,face:sg(lt,K.face[0],K.face[1]),hand:[604,326]};
-   if(rv<1){roomBack(c,T);pupitre(c,lamp);scribe(c,T,so);breath(c,T,lt>K.face[0])}
-   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));voidBack(c,T);isle4(c,T);c.restore();if(rv<1)riftEdge(c,rv,T)}
-   /* la plume retombe et se casse */
-   {const k=sg(lt,1.4,4.2),x=lp(600,366,k)+Math.sin(k*9)*14*(1-k),y=lp(96,426,ez(k)),a=lp(-1.2,.06,k)+Math.sin(k*11)*.3*(1-k);if(lt>1.2){if(k<1)quill(c,x,y,a,cl((lt-1.2)/.4),{eye:0});else{quill(c,x,y,.06,1,{eye:0});c.fillStyle='#24313b';c.save();c.translate(x+44,y);c.rotate(.5);c.fillRect(-2,-4,5,9);c.restore()}}}
-   hero(c,T,{lamp,glow:lamp*.6});
-   if(dis<1){c.save();c.globalAlpha=1-dis;sharkDie(c,T,dis);c.restore()}
-   /* il se défait en feuillets qui tombent en neige */
-   {const r=rn(91);for(let i=0;i<90;i++){const d=lt-r()*2.2;if(d<0){r();r();r();continue}const x0=470+r()*400,y0=110+r()*120,x=x0+Math.sin(d*2+i)*20,y=y0+d*d*26+d*20;r();if(y>(x<700?412:520))continue;c.globalAlpha=cl(1.2-d*.25);leaf(c,x,y,d*(1+i%3)+i,.9,PAPER[i%4],i%2);c.globalAlpha=1}}
-   /* Rémanence : la lumière mangée s'évapore, de plus en plus blanche */
-   {const a=sg(lt,K.rem[0],K.rem[0]+.6)*(1-sg(lt,K.rem[1]-1,K.rem[1])),r=rn(33);for(let i=0;i<26;i++){const u=((lt-K.rem[0])*.28+r())%1,x=600+(r()-.5)*90+Math.sin(u*8+i)*10,y=200-u*210,w=lp(190,246,u)|0;c.fillStyle='rgba('+w+','+(w+6>250?250:w+6)+','+(w+10>252?252:w+10)+','+(a*Math.sin(u*Math.PI)*.9)+')';const s=2.4-u*1.2;c.fillRect(x,y,s,s)}}
-   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));voidFront(c,T);c.restore()}
-   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
-   vign4(c,.5)}
 const FX2=LB.fx;
 const GF='#c9f0f2';
 const FEU3=['#d4501f','#ffb45c','#fff3cf'];
@@ -155,10 +139,7 @@ const ice=(c,x,y,a,l,w,al,amb)=>{const g=c.globalAlpha;if(al!=null)c.globalAlpha
 const chips=(c,x,y,u,o)=>{o=o||{};const n=o.n||14,life=o.life||.8;if(u<0||u>life)return;const r=rn(o.seed||3),k=u/life;for(let i=0;i<n;i++){const a=(o.a0==null?-Math.PI:o.a0)+r()*(o.da==null?Math.PI:o.da),v=(o.v||260)*(.35+r()),s=(o.s||7)*(.5+r()),w=(r()-.5)*16,ph=r()*TAU;let px=x+Math.cos(a)*v*u,py=y+Math.sin(a)*v*u+.5*(o.g==null?900:o.g)*u*u,rot=ph+w*u;if(o.floor!=null&&py>o.floor){py=o.floor+(i%3)*2;rot=i%2?.1:-.1}ice(c,px,py,rot,s*1.35,s*.5,1-k*k*k,o.amb&&i%2===0)}
   FX2.gerbe(c,x,y,Math.max(.001,k*.9),Math.round(n*.8),(o.v||260)*.42,o.amb?'#ffc768':'#f7fffa',o.seed||3)};
 /* choc d'un contre : gerbe de lames chaudes, onde rompue, éclats de glace et braises */
-const hitFx=(c,d,p,k,seed)=>{if(d<0||d>.95)return;k=k||1;const e=1-Math.pow(1-cl(d/.22),3),f=1-cl(d/.5);if(f>0)FX2.lames(c,p[0],p[1],6+40*k*cl(d/.5),(30+105*e)*k,15,.3+(seed||0),13*f*k,FEU3);for(let i=0;i<2;i++){const q=(d-i*.09)/.55;FX2.onde(c,p[0],p[1],(26+140*q)*k,(18+88*q)*k,q,20-i*6,['#ff9a35','#ffe08a'],i*2+(seed||0))}
-  FX2.gerbe(c,p[0],p[1],Math.max(.001,d/.8),26,170*k,'#ffc768',41+(seed||0));chips(c,p[0],p[1],d,{n:Math.round(16*k),v:420*k,s:9,a0:0,da:TAU,seed:41+(seed||0),life:.9,floor:SOLY+6})};
 let RATE=false;   /* coup manqué : pas de choc sur la garde */
 const clash=(c,d,p)=>{if(RATE||d<0||d>.3)return;const v=d/.3;FX2.lames(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),['#3f96bf',GF,'#fbfff6']);FX2.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)};
-const orb=(c,x,y,r,gold,al)=>{if(r<=0||al<=0)return;const g=c.globalAlpha;c.globalAlpha=g*al;FX2.foyer(c,x,y,r*1.25,TTG*4,gold?['#d4501f','#ff9a35','#ffe08a','#fffbea']:['#8e2418','#0c1f42','#030a1e']);c.globalAlpha=g};
 /* le Veilleur est touché : éclats de givre, comme aux autres phases du chapitre */
 const blesse=(c,d)=>{G4.bris(c,VX+22,HY-70,d,16,150,410,.7);if(d<.25)FX2.lames(c,VX+22,HY-70,4,16+44*ez(d/.1),10,.5,7*(1-d/.25),['#3f96bf','#c9f0f2','#fbfff6'])};

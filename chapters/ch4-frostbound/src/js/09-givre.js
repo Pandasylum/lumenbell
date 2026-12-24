@@ -1,8 +1,8 @@
 /* ---------- G4 : le givre du chapitre : amas, pointes, lance, éclat, sillon, poudre, souffle, neige qui tombe ----------
    Pièces cuites une fois ; en direct, une image par pièce. Formes de lumière : LB.fx. Vortex du tenir : LB.vortex (commun), matière givre. */
-const G4=(()=>{const {E,R,T,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,neige,cristal}=K4,FX=LB.fx;
+const G4=(()=>{const {E,T,TAU,cl,rn,poly,lisse,ligne,neige,cristal}=K4,FX=LB.fx;
 const VX4=LB.vortex.make({rim:a=>'rgba(214,240,246,'+a+')'}),NOY=VX4.NOY;NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];NOY.sh.givre='leaf';NOY.t.ombre=['#030a1e','#0c1f42','#1f4a78','#bfe8ea'];   /* givre : phases I à III ; ombre : la lame de la Sentinelle */
-const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]],ICE4=['#f7fffa','#86cfe0','#3f96bf','#c9f0f2'];
+const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]];
 let P=null;LB.mem.onLost(()=>{P=null});const k=()=>Math.min(LB.dpr,2);
 /* amas : cristaux en éventail qui percent la dalle, couche du fond sombre, couche de devant claire, neige soulevée au pied */
 const amas=(s,h)=>LB.cacheLayer(150,210,c=>{c.translate(75,200);const r=rn(s);for(let i=0;i<5;i++){const u=i/4*2-1;cristal(c,u*38+r()*6,-2,u*.5+(r()-.5)*.16,h*(.86-.34*Math.abs(u))*(.8+.2*r()),9+r()*4,-.17)}
@@ -17,7 +17,7 @@ const lance=()=>LB.cacheLayer(170,50,c=>{c.translate(162,25);poly(c,[[-150,-1],[
 const eclat=()=>LB.cacheLayer(64,34,c=>{c.translate(32,17);poly(c,[[-28,0],[-6,-10],[25,0],[-4,3]],T('glace',.86));poly(c,[[-28,0],[-6,9],[25,0],[-4,3]],T('glace',.24));poly(c,[[-14,-1],[-5,-6],[14,0],[-4,2]],T('glace',.6));c.strokeStyle='#fbfff6';c.lineWidth=1.3;c.lineCap='round';c.beginPath();c.moveTo(-27,-.5);c.lineTo(-6,-10);c.lineTo(24,-.4);c.stroke()},{k:k()});
 const init=()=>P||(P={am:[amas(3,150),amas(11,172),amas(23,140)],bas:[amas(31,62),amas(37,74),amas(43,58)],pt:[pointe(5,50),pointe(8,60),pointe(13,46)],lance:lance(),eclat:eclat(),so:LB.cacheLayer(120,30,c=>{c.translate(60,18);neige(c,-50,50,2,15,9,1);neige(c,-30,42,5,8,19,1)},{k:k()})});
 /* pièce posée au sol : (x, y) pied, s échelle, g levée 0 à 1 (elle perce la dalle : la base reste cachée) */
-function pose(c,I,w,h,b,x,y,s,g){if(g<=.02)return;const gg=Math.min(1.06,g),W=w*s*(.7+.3*gg),Hh=h*s,vis=(b/h)*gg+(1-b/h);c.drawImage(I,0,0,I.width,I.height*vis,x-W/2,y-b*s*gg,W,Hh*vis);const m=W*1.06*Math.min(1,g*2);c.drawImage(init().so,x-m/2,y-m*.13,m,m*.25)}
+function pose(c,I,w,h,b,x,y,s,g){if(g<=.02)return;const gg=Math.min(1.06,g),W=w*s*(.7+.3*gg),Hh=h*s,vis=(b/h)*gg+(1-b/h);c.drawImage(I,0,0,I.width,I.height*vis,x-W/2,y-b*s*gg,W,Hh*vis);const m=W*1.06*Math.min(1,g*2)*(.3+.7*Math.min(1,g*1.5));c.drawImage(init().so,x-m/2,y-m*.13,m,m*.25)}
 const gAmas=(c,i,x,y,s,g)=>pose(c,init().am[i%3],150,210,200,x,y,s,g),gBas=(c,i,x,y,s,g)=>pose(c,init().bas[i%3],150,210,200,x,y,s,g),gPt=(c,i,x,y,s,g)=>pose(c,init().pt[i%3],60,80,74,x,y,s,g);
 function dLance(c,x,y,a,g,s){if(g<=.02)return;s=s||1;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);const w=init().lance.width,q=Math.max(.02,g);c.drawImage(init().lance,w*(1-q),0,w*q,init().lance.height,-162+170*(1-q),-25,170*q,50);c.restore()}
 function dEclat(c,x,y,a,s){if(s<=.03)return;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.drawImage(init().eclat,-32,-17,64,34);c.restore()}
@@ -30,8 +30,6 @@ function bris(c,x,y,d,n,r,seed,dur){dur=dur||.8;if(d<0||d>dur)return;FX.gerbe(c,
 const bz=(p,i,u)=>{const v=1-u;return v*v*v*p[0][i]+3*v*v*u*p[1][i]+3*v*u*u*p[2][i]+u*u*u*p[3][i]};
 function souffle(c,p,k0,k1,w0,w1,t,al,ph){if(k1-k0<.03||al<=0)return;const N=12,g=c.globalAlpha;[[1,'#2b77a8',.72],[.7,'#86cfe0',.85],[.34,'#f4fffa',.95]].forEach(([m,col,a],j)=>{const H1=[],B1=[],e1=k1-j*.03*(k1-k0);for(let i=0;i<=N;i++){const x=i/N,u=k0+(e1-k0)*x,x0=bz(p,0,u),y0=bz(p,1,u),x2=bz(p,0,Math.min(1,u+.01)),y2=bz(p,1,Math.min(1,u+.01)),x1=bz(p,0,Math.max(0,u-.01)),y1=bz(p,1,Math.max(0,u-.01)),l=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/l,ny=(x2-x1)/l,W=(w0+(w1-w0)*u)*m*Math.pow(Math.sin(Math.min(1,.12+x*.95)*Math.PI),.5),a1=W*(1+.2*Math.sin(t*15-u*13+j+ph)),a2=W*(1+.2*Math.sin(t*15-u*13+j+ph+2.3));H1.push([x0+nx*a1,y0+ny*a1]);B1.push([x0-nx*a2,y0-ny*a2])}
     c.globalAlpha=g*al*a;c.fillStyle=col;lisse(c,H1.concat(B1.reverse()),1);c.fill()});c.globalAlpha=g}
-/* tenir puis relâcher : les éclats de givre du sort se rangent un à un dans la boule (LB.vortex.charge) ; relâchée, elle éclate en lames et en bris */
-function tenir(c,t,o){const C=o.C;VX4.charge(c,t,Object.assign({mat:'givre',R:15,puce:dEclat,sillage:'rgba(134,207,224,.75)',eclate:(c,d)=>{const u=d/.4;if(u<1)FX.lames(c,C[0],C[1],4,16+58*ez(cl(u*2)),11,.4,7*(1-u),['#3f96bf','#c9f0f2','#fbfff6']);bris(c,C[0],C[1],d,16,120,o.seed,.45)}},o))}
 /* flocons : trois grosseurs, un remplissage chacune ; tempête : traits effilés, groupés */
 const FL=(()=>{const r=rn(77);return Array.from({length:LB.lowMem?90:150},()=>[r()*1300,r()*560,r(),r()*6.28,14+r()*22])})();
 function neigeAir(c,t,cam,a,x0,w){x0=x0==null?-E:x0;w=w||960+2*E;for(let j=0;j<3;j++){c.fillStyle=['rgba(180,216,230,.55)','rgba(226,244,244,.8)','rgba(250,255,248,.95)'][j];c.beginPath();for(let i=j;i<FL.length;i+=3){const f=FL[i],z=.35+j*.38+f[2]*.2,y=((f[1]+t*f[4]*z*1.4)%560)-10,x=x0+((((f[0]+Math.sin(t*.7+f[3])*14*z-cam*z-t*12*z)%w)+w)%w),r=.7+z*1.25;c.moveTo(x+r,y);c.ellipse(x,y,r,r*.86,0,0,TAU)}c.fill()}}
@@ -40,4 +38,6 @@ function tempete(c,t,a){if(a<=.02)return;for(let j=0;j<2;j++){const r=rn(321+j);
 function fleur(c,x,y,u,t){if(u<=0)return;const r=8+26*u;c.save();c.translate(x,y);c.rotate(t*.35);for(let i=0;i<6;i++){c.rotate(TAU/6);cristal(c,0,-3,0,r,2.6+1.4*u,.1);if(u>.35){cristal(c,0,-r*.5,.9,r*.42,1.8,.14);cristal(c,0,-r*.5,-.9,r*.42,1.8,.14)}}c.restore();FX.etoile(c,x,y,9+7*u,4,t*.35+.5,'#fbfff6',.3)}
 /* buée : deux coups de pinceau qui montent et s'effilent */
 function buee(c,m,d,dir){if(!m||d<0||d>1.3)return;for(let j=0;j<2;j++){const u=cl((d-j*.16)/1.1);if(u<=0||u>=1)continue;const g=c.globalAlpha;c.globalAlpha=g*.6*Math.sin(Math.PI*u);FX.virgule(c,m[0]-dir*(10+u*20+j*5),m[1]-u*15-j*3,8+u*10,4+u*5,dir>0?.4:-.2,dir>0?3.6:3.4,3.6*(1-u*.4),j?'#e9f7f2':'#9fcadb');c.globalAlpha=g}}
-return{VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,tenir,neigeAir,tempete,fleur,buee,RUB,TG,ICE4,bz}})();
+/* la neige d'une épaule ou d'un capuchon : des paquets qui glissent et tombent, sans éclat */
+function paquets(c,x,y,d,w,g,sol){if(d<0||d>1.1)return;const q=rn(g);for(let i=0;i<9;i++){const x0=(q()-.5)*w,v=(q()-.5)*46,t=d-q()*.22,r=1.6+q()*3.4;if(t<0)continue;const Y=y-10*t+330*t*t+q()*10;if(Y>y+(sol||170))continue;c.fillStyle=i%3?'rgba(246,252,250,.95)':'rgba(176,212,228,.95)';c.beginPath();c.ellipse(x+x0+v*t,Y,r*1.2,r,x0,0,TAU);c.fill()}}
+return{paquets,VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,bz}})();

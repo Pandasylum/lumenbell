@@ -105,15 +105,26 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
 /* ---------- LB.consigne : la phrase des leçons Bloquer, Tenir, Relâcher (seule exception à « aucun texte d'aide à l'écran », Kevin, 22 déc. 2026) ----------
    LB.consigne(id) : à appeler à chaque image tant que la leçon attend ; sans appel pendant CONSIGNE_T.tient s, la phrase part d'elle-même.
    LB.consigne.neuf(id) : geste jamais réussi (liste de LB.tuto) ; sert au Difficile, où rien n'attend. Jamais en Épreuve : à la charge du chapitre.
-   Mots de la souris et du clavier, ou du doigt (LB.coarse) ; {t} : touche d'action choisie (LB.touches). Posée sous le Veilleur, derrière les cartes. */
+   Mots de la souris et du clavier, du doigt (LB.coarse) ou de la manette (LB.manette.enMain) ; {t} : touche d'action choisie (LB.touches). Posée sous le Veilleur, derrière les cartes. */
 LB.CONSIGNE_T={tient:.25,avant:2.4,entre:.25};   /* s ; avant : en Difficile, avance de la phrase sur le coup à tenir ou à relâcher */
 LB.CONSIGNE=[
  {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
-  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup.")},
+  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
+  pad:()=>LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup.")},
  {id:'hold',pc:()=>LB._('*Hold* the click or {t} until the blow is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
-  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup.")},
- {id:'release',pc:()=>LB._('*Hold* the click or {t}, then *let go* at the moment of contact.','*Maintiens* le clic ou {t}, puis *relâche* au moment du contact.'),
-  tel:()=>LB._('*Hold* your finger on the screen, then *let go* at the moment of contact.',"*Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact.")}];
+  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
+  pad:()=>LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup."),
+  pc2:()=>LB._('*Click* or press {t} to hold, then *press again* after the blow.','*Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup.'),
+  tel2:()=>LB._('*Tap* the screen to hold, then *tap again* after the blow.',"*Touche* l'écran pour tenir, puis *recommence* après le coup."),
+  pad2:()=>LB._('*Press* A to hold, then *press again* after the blow.','*Appuie* sur A pour tenir, puis *recommence* après le coup.')},
+ {id:'release',pc:()=>LB._('*Hold* the click or {t}, then *let go* when it trembles.','*Maintiens* le clic ou {t}, puis *relâche* quand elle tremble.'),
+  tel:()=>LB._('*Hold* your finger on the screen, then *let go* when it trembles.',"*Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble."),
+  pad:()=>LB._("*Hold* A, then *let go* when it trembles.","*Maintiens* A, puis *relâche* quand elle tremble."),
+  pc2:()=>LB._('*Click* or press {t}, then *press again* when it trembles.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
+  tel2:()=>LB._('*Tap* the screen, then *tap again* when it trembles.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
+  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')}];
+/* la phrase d'une entrée pour la commande m ('pc', 'tel', 'pad') ; variante « 2 » avec le réglage « Tenir en deux appuis » */
+LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `
 .lbcons{position:absolute;left:50%;top:87%;transform:translateX(-50%);box-sizing:border-box;margin:0;width:max-content;max-width:94%;padding:4px 14px 5px;font:700 15px/1.2 var(--font-display);letter-spacing:.02em;color:var(--fg);pointer-events:none;isolation:isolate;animation:consIn ${LB.CONSIGNE_T.entre}s ease-out}
 .lbcons b{color:var(--lis)}
@@ -126,9 +137,9 @@ LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*
 `};
 LB.consigne=(()=>{let e=null,cur=null,langue='',vu=0,tm=0,su=null;
   const ote=()=>{clearInterval(tm);tm=0;if(e)e.remove();e=cur=null};
-  const f=id=>{vu=performance.now();const t0=LB.touches.nom('act'),L=LB.lang.cur+t0;if(id===cur&&langue===L)return;ote();const C=LB.CONSIGNE.find(c=>c.id===id),cv=LB.$('c');if(!C||!cv)return;cur=id;langue=L;
+  const f=id=>{vu=performance.now();const t0=LB.touches.nom('act'),M=LB.manette&&LB.manette.enMain()?'pad':LB.coarse?'tel':'pc',L=LB.lang.cur+t0+M+LB.access.get('deux');if(id===cur&&langue===L)return;ote();const C=LB.CONSIGNE.find(c=>c.id===id),cv=LB.$('c');if(!C||!cv)return;cur=id;langue=L;
     if(!LB.$('lbConsCss')){const s=document.createElement('style');s.id='lbConsCss';s.textContent=LB.CONSIGNE_CSS();document.head.appendChild(s)}
-    e=document.createElement('p');e.className='lbcons';C[LB.coarse?'tel':'pc']().split('*').forEach((t,i)=>{t=t.replace('{t}',t0);if(i%2){const b=document.createElement('b');b.textContent=t;e.append(b)}else e.append(t)});
+    e=document.createElement('p');e.className='lbcons';LB.consigneMot(C,M).split('*').forEach((t,i)=>{t=t.replace('{t}',t0);if(i%2){const b=document.createElement('b');b.textContent=t;e.append(b)}else e.append(t)});
     cv.after(e);tm=setInterval(()=>{if(performance.now()-vu>LB.CONSIGNE_T.tient*1000)ote()},100)};
   f.neuf=id=>!(su||(su=new Set(LB.tuto.seen()))).has(id);
   addEventListener(LB.TUTO_T.ev,()=>{su=null});

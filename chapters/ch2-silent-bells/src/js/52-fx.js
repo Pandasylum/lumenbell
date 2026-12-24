@@ -7,7 +7,7 @@
 const WX={
   eau:'214,255,244',
   /* garde partagée : la même pour les trois phases (reprise de la P3, PR 259) */
-  G:{spark:'191,240,255',sparkR:36,rays:4,ride:{w:42,a:.8,dur:.6},crater:{w:72,seed:7,dur:1},burst:{w:72,seed:7}},
+  G:{spark:'191,240,255',ride:{w:42,a:.8,dur:.6},crater:{w:72,seed:7,dur:1},burst:{w:72,seed:7}},
   /* phase I, la Voix : constantes de la planche C2 P1 */
   V:{vio:'190,160,255',pale:'226,214,255',froid:'200,235,255',amb:'255,190,90',or:'255,226,150',sombre:'2,16,22',
     charge:{n:6,rise:70,spread:14,a:.7},                       // volée : gouttes aspirées de l'eau vers le visage
@@ -21,12 +21,12 @@ const WX={
     mir:{ring:'190,150,255',a:.4,y:8},                           // miroir allumé : son reflet dans l'eau
     dance:{pluie:{n:6,w:60,dur:1.4}},
     /* contres (ambre) */
-    c:{perle:{a:.5,y:3,w:5},ride:{w:70,dur:.35},etin:{a:.6,w:3},
+    c:{perle:{a:.5,y:3,w:5},ride:{w:70,dur:.35},
        tint:{n:5,w:13},dome:{a:.8,ry:.075},choc:{ry:.07,w:4},gerbe:{n:7,w:26,h:34},pluie:{n:10,w:80,dur:1},danse:{a:.5,rx:30,ry:7}}},
   /* phase II, l'Ancien : constantes de la planche C2 P2 */
   E:{bois:'#3a3434',fer:'#6a3a24',rouille:'150,80,40',or:'255,226,150',amb:'255,176,70',
     plank:{n:6,w:6,fall:50,a:.7,gicle:{n:14,w:60,h:40},flot:{len:30,th:6}},
-    retrait:{max:.95,x1:630,seam:46,a:.55,ret:.3,fillk:.3,ep:[150,360,520],lame:[0,.45,.7],cloche:.5},
+    retrait:{max:.95,x1:630,seam:46,a:.55,ret:.3,ep:[150,360,520],lame:[0,.45,.7],cloche:.5},
     ruisselle:{dur:1.4,n:10,a:.5,k:.35},
     ancre:{gerbe:{n:12,w:50,h:60},ride:70,dur:.8,sill:{pre:.25,post:.4,a:.5}},
     chaine:{n:4,gicle:{n:12,w:40,h:40},pas:9},
@@ -57,15 +57,10 @@ function wxRain(x,w,u,n,seed,rgb,top){if(u<=0||u>=1)return;n=wxN(n);const T=top=
     if(v<1){ctx.fillStyle=`rgba(${rgb||WX.eau},${.8*wxRM()})`;ctx.beginPath();ctx.arc(px,lerp(T,GY+2,v*v),1.8,0,Math.PI*2);ctx.fill()}
     else wxRide(px,(v-1)/.6,16,.9,rgb||WX.eau)}}
 /* ---------- la garde partagée (planche C2 P3 section 3, reprise en P1 et P2) ---------- */
-/* un éclat bleu bref à la pointe de l'arc, une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
-   l'arc lui-même reste celui du jeu (18-hero-draw.js, phase III). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
+/* une ride au pied du Veilleur, un cratère d'eau sur la parade parfaite, une gerbe quand la garde est brisée ;
+   la garde et l'éclat du coup sont communs (LB.contre). Repère du jeu, ligne d'eau GY : la même fonction sert les trois phases. */
 WX.garde=function(){const Z=WX.G,A=S.arc;LB.parfait.draw(ctx);
-  if(A&&gt-A.t0<.6){const u=gt-A.t0,k=u/(GUARD_FX.arc.dur+.06);
-    if(k<1){const a=1-k,cx=HX+16,cy=GY-80,R=GUARD_FX.arc.r*(A.perfect?1.25:1),px=cx+Math.cos(A.a)*R,py=cy+Math.sin(A.a)*R;glowC(px,py,Z.sparkR,Z.spark,.95*a);
-      if(A.perfect&&S.phase!==3){ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,251,234,${a})`;ctx.lineWidth=GUARD_FX.arc.w*1.4*(1-.5*k);ctx.beginPath();ctx.arc(cx,cy,R,A.a-GUARD_FX.arc.span,A.a+GUARD_FX.arc.span);ctx.stroke();ctx.restore()}   /* parfait : l'arc blanc plus grand, le même signal qu'aux Chapitres I et III (phase III : arc du héros, 18-hero-draw.js) */
-      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(226,248,255,${a})`;ctx.lineWidth=2.2;ctx.beginPath();
-      for(let i=0;i<Z.rays;i++){const an=i*Math.PI/2+.4,r=(8+14*eout(k))*a+3;ctx.moveTo(px-Math.cos(an)*r,py-Math.sin(an)*r);ctx.lineTo(px+Math.cos(an)*r,py+Math.sin(an)*r)}
-      ctx.stroke();ctx.restore()}
+  if(A&&gt-A.t0<.6){const u=gt-A.t0;
     wxRide(HX,u/Z.ride.dur,Z.ride.w,Z.ride.a,Z.spark);
     if(A.perfect)wxCrater(HX+16+Math.cos(A.a)*GUARD_FX.arc.r*1.25,u/Z.crater.dur,Z.crater.w,Z.crater.seed,Z.spark)}   /* parfait : le cratère d'eau sous la parade, au point d'impact (comme la braise du Chapitre I et la sève du Chapitre III) */
   if(S.domeBurst!=null&&gt-S.domeBurst<1)wxCrater(HX,gt-S.domeBurst,Z.burst.w,Z.burst.seed,Z.spark)};
@@ -113,7 +108,7 @@ WX.wail=function(th,x,hw,a){const V=WX.V,al=a*(th.ill?V.crete.ill:1);if(al<=0)re
     for(let i=0;i<=V.crete.pts;i++){const q=i/V.crete.pts,px=x-hw+q*hw*2,py=y+Math.sin(gt*8+q*7+j*1.7)*2.2*Math.sin(Math.PI*q);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}
   ctx.restore();
   if(Math.abs(x-HX)<hw)wxRide(HX,((gt*2)%1),30,.4*al,V.pale);
-  for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si),d=Math.abs(m.x-x);if(d>=V.crete.mir)continue;const p=1-d/V.crete.mir;
+  for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si),d=Math.abs(m.x-x);if(d>=V.crete.mir)continue;const p=1-d/V.crete.mir;
     glowC(m.x,m.y,40,V.vio,.5*p*al*wxRM());ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(${V.pale},${.6*p*al*wxRM()})`;ctx.lineWidth=1.4;ctx.beginPath();
     [[0,-30],[22,-6],[12,24]].forEach(([dx,dy])=>{ctx.moveTo(m.x,m.y);ctx.lineTo(m.x+dx,m.y+dy)});ctx.stroke();ctx.restore()}};
 /* un miroir qui s'allume (avant la danse : tout du long ; pendant la danse : au passage de l'orbe) : son reflet apparaît dans l'eau en même temps */
@@ -163,8 +158,7 @@ WX.voiceCounter=function(){const c=S.cnt;if(!c||c.k!==2||S.cine)return;const B=W
   else if(sp==='echo'){if(k>=KH&&k<SPEC.end){const t=specT(k);   // la colonne arrache une gerbe d'eau en montant ; l'eau retombe en pluie dorée autour de la Voix
       if(t<.6)wxDrops(vp.x,t/.6,Z.gerbe.n,Z.gerbe.w,Z.gerbe.h,5,WX.V.or);
       if(t>.25)wxRain(vp.x,Z.pluie.w,(t-.25)/.75,Z.pluie.n,9,WX.V.or)}}
-  else if(sp==='dance'&&c.mi){const D=FRZ.dance,M=c.mi.map(shardPos).sort((a,b)=>a.x-b.x),n=M.length+1;   // chaque miroir touché projette un reflet ambre dans l'eau, l'un après l'autre
-    if(k>=D.from&&k<SPEC.end)for(let i=1;i<n;i++){const kb=D.from+(KH-D.from)*i/n,t=(k-kb)/D.fade;if(t<0||t>=1)continue;wxHalo(M[i-1].x,GY+B.mir.y+(GY-M[i-1].y)*.06,Z.danse.rx+20*t,Z.danse.ry,AM,Z.danse.a*2*(1-t));wxRide(M[i-1].x,t,34,.7,WX.V.or)}}};
+};
 /* ================================ PHASE II · l'Ancien ================================ */
 /* 0..1 : jusqu'où l'eau de cale s'est retirée vers l'Ancien (profond : lame de fond, double vague) */
 WX.retrait=function(){const R=WX.E.retrait;let m=0,deep=false;

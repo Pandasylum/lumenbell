@@ -3,7 +3,7 @@
    Traînées : LB.fx.ruban (commun), tons de la Voix. Éclats : la lame de verre du jeu (mirLame), cuite une fois. */
 const VS=(()=>{
 const TAU=Math.PI*2,{ez,H}=VO,sin=Math.sin,cos=Math.cos;
-const TON={slow:[[13,'#121a4c',1],[9,'#3a50b8',.84],[5.4,'#8aa4ff',.62],[2.2,'#eef3ff',.4]],normal:[[13,'#1d0c3c',1],[9,'#5f3aa8',.84],[5.4,'#ae82f6',.62],[2.2,'#f5eeff',.4]],fast:[[13,'#3c0c3a',1],[9,'#a83a94',.84],[5.4,'#ff98e2',.62],[2.2,'#fff1fb',.4]],
+const TON={ambre:[[13,'#5a1f08',1],[9,'#c8641a',.84],[5.4,'#ffb342',.62],[2.2,'#fff4cc',.4]],/* ses orbes, passées au Veilleur */slow:[[13,'#121a4c',1],[9,'#3a50b8',.84],[5.4,'#8aa4ff',.62],[2.2,'#eef3ff',.4]],normal:[[13,'#1d0c3c',1],[9,'#5f3aa8',.84],[5.4,'#ae82f6',.62],[2.2,'#f5eeff',.4]],fast:[[13,'#3c0c3a',1],[9,'#a83a94',.84],[5.4,'#ff98e2',.62],[2.2,'#fff1fb',.4]],
   souf:[[7,'#6a48b4',.9],[4.4,'#b79cf0',.85],[2.2,'#f3ecff',.6]],verre:[[6,'#17474f',1],[4,'#5fa6a4',.8],[2.2,'#d8fff2',.5]],vio:[[7,'#2a1550',1],[4.6,'#7d55c8',.8],[2.2,'#e6d6ff',.5]],aig:[[7,'#2a1550',1],[5,'#a183e0',.9],[3,'#f4ecff',.85]],/* aiguilles des échos : coeur de verre clair (Kevin, 22 déc. 2026) */or:[[11,'#8a3c12',1],[7.6,'#e88a24',.85],[4.6,'#ffd070',.62],[2,'#fff6d6',.42]],orfin:[[6,'#b35a18',1],[4,'#ffb648',.8],[1.8,'#fff3cc',.5]]};
 const rub=(px,py,v0,v1,z,ton,k)=>{const A=k&&k!==1?ton.map(q=>[q[0]*k,q[1],q[2]]):ton;LB.fx.ruban(ctx,px,py,v0,v1,z,gt,A)};
 /* éclat cuit : u taille (rayon), b bascule (rad), teinte or facultative */
@@ -36,21 +36,21 @@ function filets(A,B,k,ty,al){if(k<=0||k>=1)return;const dx=B.x-A.x,dy=B.y-A.y;ct
 /* ---- l'orbe : une bille de voix dans du verre noir, couronne d'épines, pupille fendue ---- */
 const bille=ty=>VO.cuit('bille_'+ty,48,48,x=>{const T=TON[ty];x.translate(24,24);const d=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,TAU);x.fill()};d(0,0,19,'#0b0418');d(0,0,17.6,T[1][1]);x.save();x.beginPath();x.arc(0,0,17.6,0,TAU);x.clip();d(4,5,18,T[0][1]);d(-3,-4,11.5,T[1][1]);
     x.fillStyle=T[2][1];x.beginPath();x.moveTo(-15,-3);x.quadraticCurveTo(-12,-15,2,-16);x.quadraticCurveTo(-8,-10,-10,-1);x.quadraticCurveTo(-12,3,-15,-3);x.fill();x.fillStyle=T[3][1];x.beginPath();x.ellipse(-7.5,-10,3.6,1.7,-.75,0,TAU);x.fill();x.fillStyle=T[2][1];x.globalAlpha=.55;x.beginPath();x.moveTo(15,4);x.quadraticCurveTo(10,15,-3,16);x.quadraticCurveTo(8,12,12,4);x.fill();x.restore()});
-const SPD={slow:.7,normal:1,fast:1.5};
+const SPD={slow:.7,normal:1,fast:1.5};   // pas d'ambre : rendue au Veilleur, l'orbe est lisse, sans épines
 function epines(x,y,r,k,sp,vx,vy,ill,T){const n=9;ctx.beginPath();for(let i=0;i<n;i++){const g=ez(k*1.6-i*.066);if(g<=0)continue;const a=sp+i/n*TAU,d=.30,hi=r*(1.02+(.74+(i%2?-.2:0)+.07*sin(gt*9+i))*g),lo=r*.98,tx=x+cos(a+.24)*hi-vx*r*.5*g,ty=y+sin(a+.24)*hi-vy*r*.5*g;
     ctx.moveTo(x+cos(a-d)*lo,y+sin(a-d)*lo);ctx.quadraticCurveTo(x+cos(a-.02)*(lo+hi)*.52,y+sin(a-.02)*(lo+hi)*.52,tx,ty);ctx.quadraticCurveTo(x+cos(a+.22)*(lo+hi)*.47,y+sin(a+.22)*(lo+hi)*.47,x+cos(a+d)*lo,y+sin(a+d)*lo)}
   ctx.lineJoin='round';if(ill){ctx.setLineDash([4,3.4]);ctx.strokeStyle='rgba(243,236,255,.85)';ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([])}else{ctx.strokeStyle='#0b0418';ctx.lineWidth=3.4;ctx.stroke();ctx.fillStyle=T[2][1];ctx.fill();ctx.strokeStyle=T[3][1];ctx.lineWidth=.9;ctx.stroke()}}
 /* vx, vy : direction du vol (0 pendant la charge) ; o : ouverture de l'œil ; k : naissance (0 à 1) */
-function orbe(x,y,r,ty,o){ty=ty||'normal';const T=TON[ty],sp=gt*2.6*SPD[ty],vx=o.vx||0,vy=o.vy||0,an=o.an||0,k=o.k==null?1:o.k,op=Math.min(1,o.op==null?1:o.op),rg=SP.orb.type[ty].col.match(/\d+,\d+,\d+/)[0];
+function orbe(x,y,r,ty,o){ty=ty||'normal';const T=TON[ty],nue=!SPD[ty],sp=nue?0:gt*2.6*SPD[ty],vx=o.vx||0,vy=o.vy||0,an=o.an||0,k=o.k==null?1:o.k,op=Math.min(1,o.op==null?1:o.op),rg=SP.orb.type[ty].col.match(/\d+,\d+,\d+/)[0];
   if(o.ill){   /* illusion : coquille creuse, en morceaux, rien au centre ; jamais d'ombre ni de traînée */
     ctx.save();ctx.globalAlpha*=o.al==null?1:o.al;glowC(x,y,r*2.5,'190,160,255',.4);epines(x,y,r*1.04,k,sp,vx*.5,vy*.5,true,T);
     for(let i=0;i<7;i++){const a=-gt*1.9+i/7*TAU,w=.31,R=r*1.12,e=r*.17;ctx.beginPath();ctx.arc(x,y,R+e,a-w,a+w);ctx.lineTo(x+cos(a+w*1.25)*R,y+sin(a+w*1.25)*R);ctx.arc(x,y,R-e,a+w,a-w,true);ctx.lineTo(x+cos(a-w*1.25)*R,y+sin(a-w*1.25)*R);ctx.closePath();ctx.lineJoin='round';ctx.strokeStyle='rgba(20,8,40,.9)';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle=i%2?'#f4edff':'#d3c1f6';ctx.fill()}
     if(op>.05){ctx.save();ctx.translate(x+cos(an)*r*.18,y+sin(an)*r*.18);ctx.rotate(an);ctx.setLineDash([4,3]);ctx.strokeStyle='rgba(243,236,255,.8)';ctx.lineWidth=1.3;ctx.beginPath();ctx.ellipse(0,0,r*.55,r*.5*op,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.restore()}
     ctx.restore();return}
-  ctx.save();ctx.globalAlpha*=o.al==null?1:o.al;glowC(x,y,r*2.8,rg,.62);epines(x,y,r,k,sp,vx,vy,false,T);
+  ctx.save();ctx.globalAlpha*=o.al==null?1:o.al;glowC(x,y,r*2.8,rg,.62);if(!nue)epines(x,y,r,k,sp,vx,vy,false,T);
   const im=bille(ty),R=r*24/17.6;ctx.drawImage(im,x-R,y-R,R*2,R*2);
   /* la voix tourne dans le verre */
-  ctx.lineCap='round';for(let i=0;i<2;i++){const a=gt*(3.4+i)*SPD[ty]+i*2.6;ctx.strokeStyle=i?T[2][1]:T[1][1];ctx.lineWidth=r*(.13-.04*i);ctx.beginPath();ctx.ellipse(x,y,r*.74,r*(.42+.12*sin(gt*2+i)),a,.3,2.3);ctx.stroke()}
+  ctx.lineCap='round';if(!nue)for(let i=0;i<2;i++){const a=gt*(3.4+i)*SPD[ty]+i*2.6;ctx.strokeStyle=i?T[2][1]:T[1][1];ctx.lineWidth=r*(.13-.04*i);ctx.beginPath();ctx.ellipse(x,y,r*.74,r*(.42+.12*sin(gt*2+i)),a,.3,2.3);ctx.stroke()}
   if(op>.03){ctx.save();ctx.translate(x+cos(an)*r*.2,y+sin(an)*r*.2);ctx.rotate(an);const w=r*.62,h=r*.56*op;ctx.fillStyle='#0b0418';ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*1.7,w,0);ctx.quadraticCurveTo(0,h*1.7,-w,0);ctx.fill();ctx.fillStyle=T[2][1];ctx.beginPath();ctx.ellipse(0,0,w*.56,h*.72,0,0,TAU);ctx.fill();ctx.fillStyle='#0b0418';ctx.beginPath();ctx.ellipse(w*.06,0,r*.09+.6,h*.7,0,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-w*.18,-h*.28,r*.085,0,TAU);ctx.fill();ctx.restore()}
   ctx.restore()}
 /* orbe esquivée ou dissoute : la coquille se fend, les morceaux gardent son élan, la voix s'échappe en deux filets */
@@ -61,7 +61,7 @@ function eclatOrbe(x,y,r,u,vx,vy,ty,ill,sd){if(u<=0||u>=1)return;const T=TON[ty|
 /* ---- larmes ---- */
 function larme(x,y,r,vy,al){ctx.save();ctx.globalAlpha*=al;const h=r*(2+vy*2.6);ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+r*.35,y-h*.5,x+r,y-r*.7,x+r,y);ctx.arc(x,y,r,0,Math.PI);ctx.bezierCurveTo(x-r,y-r*.7,x-r*.35,y-h*.5,x,y-h);ctx.fillStyle='#4b3aa6';ctx.fill();
   ctx.beginPath();ctx.moveTo(x-r*.05,y-h*.86);ctx.bezierCurveTo(x-r*.1,y-h*.5,x-r*.82,y-r*.6,x-r*.8,y+r*.05);ctx.quadraticCurveTo(x-r*.3,y+r*.5,x+r*.1,y-r*.1);ctx.quadraticCurveTo(x+r*.2,y-h*.4,x-r*.05,y-h*.86);ctx.fillStyle='#a99cf8';ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x-r*.36,y-r*.08,r*.2,r*.36,.2,0,TAU);ctx.fill();ctx.restore()}
-return{TON,rub,eclatNet,lame,lameOr,lameVi,croissant,gorgeP,filets,orbe,eclatOrbe,larme}})();
+return{TON,rub,esquille,eclatNet,lame,lameOr,lameVi,croissant,gorgeP,filets,orbe,eclatOrbe,larme}})();
 /* ---- éclats de la pluie et de la danse : même départ, mêmes haltes, même arrivée, mais une courbe continue au lieu de segments ---- */
 function fragPos(th,at){const m=th.fa?faceMirror():shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,Q=th.way?(th.fa?[m,...th.way]:[m,...th.way,{x:hx,y:hy}]):[m,{x:hx,y:hy}],L=Q.length-1;
   const e=1-Math.pow(1-k,1.55),u=Math.min(e*L,L-1e-6),i=Math.floor(u),f=u-i,p0=Q[Math.max(0,i-1)],p1=Q[i],p2=Q[i+1],p3=Q[Math.min(L,i+2)],cr=(a,b,c,d)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f),r=clamp((k-.85)/.15,0,1);
@@ -110,20 +110,6 @@ function criDraw(th){if(gt>=th.ti+.4)return;const w=th.w,E=criEtat(w),vp=voicePo
     for(let i=0;i<(th.big?12:7);i++){const u=k-.05-VO.H(i,31)*.22;if(u<=0||u>1.1)continue;const s=(VO.H(i,32)-.5)*2*(20+u*(th.big?120:60)),X=lerp(o[0],I.x,u)-Math.sin(an)*s,Y=lerp(o[1],I.y,u)+Math.cos(an)*s;VS.lame(X,Y,6+5*VO.H(i,33),an+Math.PI/2+gt*6*(i%2?1:-1),gt*8+i,Math.min(1,u*6)*(u>1?0:1),i%2?VS.lameVi():null)}}
   if(th.big){const a=.30-(gt-th.ti)*1.1;if(gt>=th.ti&&a>0){ctx.fillStyle=`rgba(196,164,255,${a})`;ctx.fillRect(-40,-40,W+80,H+80)}}
   if(gt>=th.ti&&gt<th.ti+.4){const u=(gt-th.ti)/.4;for(let i=0;i<9;i++){const a=an+Math.PI+(i-4)*.34,r=14+(th.big?110:64)*(1-(1-u)*(1-u))*(.6+.4*VO.H(i,41));VS.lame(I.x+Math.cos(a)*r,I.y+Math.sin(a)*r+30*u*u,8*(1-u*.5),a+u*6,gt*9+i,1-u,i%2?VS.lameVi():null)}}}
-/* ---- fin des Échos et du Cri : les éclats des reflets prennent place autour du Veilleur puis se referment en spirale ---- */
-function drawEchoFinish(th){const Z=VOICE_FX.finish,cx=HX+10,cy=HY-10,cr=th.dbl?[[1,0,1],[Z.rIn,.5,-1]]:[[1,0,1]];
-  const pos=(C,i,t)=>{const fo=clamp((t-th.t0)/(th.tl-th.t0),0,1),co=clamp((t-th.tl)/(th.ti-th.tl),0,1),R=lerp(Z.r0*C[0],20,co*co*(1.6*co-.6)),a=(i+C[1])*Math.PI*2/Z.n+C[2]*((t-th.t0)*.55+co*co*2.1),o=voicePos(1+i%2),e=VO.ez(clamp(fo*1.25-i*.03,0,1)),ox=o.x+Math.cos(i*2.4)*20*(1-e),oy=o.y-60+Math.sin(i*2.4)*26*(1-e);
-    return[lerp(ox,cx+Math.cos(a)*R,e),lerp(oy,cy+Math.sin(a)*R*.55,e)-Math.sin(Math.PI*e)*70*(i%2?1:.5),a,fo,co]};
-  if(th.done){if(th.res!=='ok')return;const q=(gt-th.okT)/Z.dis;if(q>=1)return;if(!th.sf){th.sf=1;MUSIC.fx('glints')}
-    const e=1-(1-q)*(1-q);ctx.save();glowC(cx,cy,70+80*q,'255,210,130',.7*(1-q));
-    for(const C of cr)for(let i=0;i<Z.n;i++){const a=(i+C[1])*Math.PI*2/Z.n+C[2]*((th.ti-th.t0)*.55+2.1),R=22+230*C[0]*e,px=v=>cx+Math.cos(a+C[2]*.7*v)*R*v,py=v=>cy+Math.sin(a+C[2]*.7*v)*R*.6*v+40*q*q*v;ctx.globalAlpha=1-q*q;VS.rub(px,py,Math.min(.8,q*.9),1,1-q,VS.TON.orfin);VS.lame(px(1),py(1),11*(1-q*.4),a+q*7,gt*9+i,1-q*q,VS.lameOr())}
-    ctx.globalAlpha=1;for(let j=0;j<2;j++){const g=clamp((q-j*.16)/.84,0,1);if(g>0&&g<1){ctx.strokeStyle=j?`rgba(255,226,150,${.8*(1-g)})`:`rgba(236,228,255,${.85*(1-g)})`;ctx.lineWidth=6*(1-g)+.6;ctx.beginPath();ctx.ellipse(cx,cy,26+270*eout(g),(26+270*eout(g))*.55,0,0,Math.PI*2);ctx.stroke()}}ctx.restore();return}
-  const fo=clamp((gt-th.t0)/(th.tl-th.t0),0,1),co=clamp((gt-th.tl)/(th.ti-th.tl),0,1);if(fo>=1&&!th.sf0){th.sf0=1;MUSIC.fx('echoArrive')}
-  ctx.save();if(co>0)glowC(cx,cy,34+60*co,'200,166,255',.55*co);
-  for(const C of cr)for(let i=0;i<Z.n;i++){const p=pos(C,i,gt),D=.20+.10*co,px=v=>pos(C,i,gt-(1-v)*D)[0],py=v=>pos(C,i,gt-(1-v)*D)[1];ctx.globalAlpha=Math.min(1,fo*5);VS.rub(px,py,0,1,.5+.6*Math.max(co,1-fo),VS.TON.aig,1.8);glowC(p[0],p[1],20,'206,176,255',.7);
-    const q=pos(C,i,gt-.03),aim=Math.atan2(cy-p[1],cx-p[0])+Math.PI/2,mv=Math.atan2(p[1]-q[1],p[0]-q[0])+Math.PI/2;VS.lame(p[0],p[1],11+4*co,fo<1?mv:aim,fo<1?gt*7+i:.3*Math.sin(gt*3+i),1,i%2?VS.lameVi():null)}
-  if(fo>=1){ctx.globalAlpha=1;const R=lerp(Z.r0,20,co*co*(1.6*co-.6));ctx.strokeStyle=`rgba(206,180,255,${.16+.5*co})`;ctx.lineWidth=1.5+3.5*co;ctx.beginPath();ctx.ellipse(cx,cy,R,R*.55,0,0,Math.PI*2);ctx.stroke()}
-  ctx.restore()}
 /* ---- toutes les attaques en vol (même lecture des menaces que le jeu) ---- */
 function drawOrbs(){
   mirrorTells();frzDraw();mirMorceaux();const TAU=Math.PI*2;
@@ -168,9 +154,7 @@ function drawOrbs(){
       WX.shard(th,x,y,ang,o,a);ctx.save();VS.rub(v=>lerp(bx,tx,ein(p*v)),v=>lerp(by,ty,ein(p*v)),Math.max(0,1-.5/Math.max(p,.05)*Math.min(1,p*1.8)),1,Math.min(1,p*4),VS.TON.verre,1.9);ctx.restore();
       VS.eclatNet(x,y,s,ang,.2*Math.sin(gt*20),1)}
     else if(th.k==='cri')criDraw(th);
-    else if(th.k==='cwave')drawEchoFinish(th);
+    else if(th.k==='cwave')RONDE.devant(th);
     else if(th.k==='wail'&&gt<th.tl)drawTears(th);
-    else if(th.k==='wail'){drawTears(th);let p=(gt-th.tl)/(th.ti-th.tl),a=1;if(th.done){if(th.res==='hit')continue;a=Math.max(0,1-(gt-th.okT)/.4)}
-      const Wl=SP.wail,sc=wailSrc(th),x0=sc.x0,xe=th.ill?HX-Wl.reach-Wl.edge:HX+Wl.reach+Wl.edge,x=lerp(x0,xe,Math.min(p,1.25)),hw=lerp(36,128,eout(clamp((gt-th.tl)/.6,0,1)))*(th.done?.5+.5*a:1);
-      for(let i=0;i<2;i++)wxRide(x0,(gt-th.tl)/.9-i*.16,70,.9,'200,170,255');WX.wail(th,x,hw,a);tearWave(x,hw,th.ill,a,gt)}}
+    else if(th.k==='wail'){drawTears(th);SUR.larmes(th)}}
   if(S.dodgeFlash!=null){const q=(gt-S.dodgeFlash)/VOICE_FX.flash.t;if(q>=0&&q<1){ctx.save();ctx.globalCompositeOperation='lighter';glow(HX+10,HY-10,VOICE_FX.flash.r,'rgba(190,255,245,.95)',.75*(1-q));ctx.restore()}}}

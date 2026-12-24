@@ -95,12 +95,19 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  { // un son demande par une scene est dans un groupe charge par cette scene (sinon il reste muet) : cinematiques du Chapitre II, sorts et cinematiques du Chapitre III
   const S3=path.join(ROOT,'chapters/ch3-hollow-roots/src/js'),rd=f=>fs.readFileSync(f,'utf8'),G=d=>{const o={};for(const [g,L] of Object.entries(groupsOf(path.join(ROOT,'chapters',d))))for(const n of L)o[n]=g;return o};
   const table=src=>{const o={};for(const m of src.slice(src.indexOf('const SND_FX={')).split('\n};')[0].matchAll(/([A-Za-z0-9]+):\[((?:\[[^\]]*(?:\[[^\]]*\][^\]]*)?\],?)+)\]/g))o[m[1]]=[...m[2].matchAll(/\['([a-z0-9-]+)'/g)].map(x=>x[1]);return o};
-  const check=(ch,T,g,list)=>{const bad=[];let n=0;for(const [grp,txt] of list){ok(!!txt,ch+' src : table de sons '+grp+' lue');for(const m of (txt||'').matchAll(/'([A-Za-z0-9]+)'\]/g)){const F=T[m[1]];if(!F)continue;n++;for(const f of F)if(g[f]!=='commun'&&g[f]!==grp)bad.push(m[1]+' ('+f+') en '+grp)}}
+  const check=(ch,T,g,list)=>{const bad=[];let n=0;for(const [grp,txt] of list){ok(!!txt,ch+' src : table de sons '+grp+' lue');for(const m of (txt||'').matchAll(/'([A-Za-z0-9]+)'(?:,[^\]'[]*)?\]/g)){const F=T[m[1]];if(!F)continue;n++;for(const f of F)if(g[f]!=='commun'&&g[f]!==grp)bad.push(m[1]+' ('+f+') en '+grp)}}
    ok(n>20&&!bad.length,ch+' src : chaque son de scene est dans un groupe charge ('+n+' appels'+(bad.length?', muets : '+[...new Set(bad)].join(', '):'')+')')};
   const c2=f=>rd(path.join(CH.ch2.src,f)),r=c2('87-p3-form2-render.js'),of=(k,s)=>s.split('\n').filter(l=>l.includes("'"+k+"':[")||l.includes("'"+k+"':(")||l.startsWith("CSFX['"+k+"']")).join('\n');
   check('ch2',table(c2('04-sfx.js')),G('ch2-silent-bells'),[['phase1',of('2:in',r)+of('2:out',r)],['phase2',of('1:in',r)+of('1:out',r)],['phase3',of('3:in',r)+of('3:out',r)+of('3:p2',r)],['intro',c2('80-cine-intro.js').split('const PSFX=')[1].split(';')[0]],['outro',c2('88-cine-outro.js').split('const EFXL=')[1].split(';')[0]]]);
   const s3=rd(path.join(S3,'84-sfx.js')),cut=(a,b)=>s3.split(a)[1].split(b)[0],idle=k=>(s3.match(new RegExp(k+':\\[([^\\]]*)\\]'))[1].match(/'\w+'/g)||[]).join('],')+']',cue=cut('const CUE3={','\n  ]};');
-  check('ch3',table(s3),G('ch3-hollow-roots'),[['phase1',idle('p1')],['phase2',cut('const LAUNCH2={','};')+cut('const CTR2S={','};')+idle('p2')],['phase3',cut('const LAUNCH3={','};')+cut('const CTR3={','};')+idle('p3')+idle('p3b')+cut('[[R.eyes,',']].forEach')+']'],['intro',cue.split('\n  outro:')[0]],['outro',cue.split('\n  outro:')[1]]]);
+  check('ch3',table(s3),G('ch3-hollow-roots'),[['phase1',idle('p1')+cut('ENT1L=ENT1L||',';\n')],['phase2',cut('ENT2L=ENT2L||',';\n')+cut('const LAUNCH2={','};')+cut('const CTR2S={','};')+idle('p2')],['phase3',cut('const LAUNCH3={','};')+cut('const CTR3={','};')+idle('p3')+idle('p3b')+cut('ENT3L=ENT3L||',';\n')+cut('const NAISL=','(SP.p3a.naiss)')],['intro',cue.split('\n  outro:')[0]],['outro',cue.split('\n  outro:')[1]]]);
+  /* Chapitre IV : les noms de la table SFX joues par les fichiers d'une phase (2x : I, 3x : II, 4x : III) sont dans commun ou dans le groupe de cette phase */
+  const S4=path.join(ROOT,'chapters/ch4-frostbound/src/js'),N4={};for(const m of rd(path.join(S4,'04-sfx.js')).matchAll(/([A-Za-z0-9]+):\['([a-z0-9-]+)',/g))N4[m[1]]=[m[2]];
+  const ph4=k=>fs.readdirSync(S4).filter(f=>f[0]===k).map(f=>[...rd(path.join(S4,f)).matchAll(/(?:\bson\(|\[)'([A-Za-z0-9]+)'\s*(?:,\s*(?:-?[.\d]|'t|1)|\))/g)].map(m=>"['"+m[1]+"']").join('')).join('');
+  check('ch4',N4,G('ch4-frostbound'),[['phase1',ph4('2')],['phase2',ph4('3')],['phase3',ph4('4')]]);
+  /* Chapitre I : chaque nom des tables de sorts (lancement, geste, elan, impact) est dans SFX */
+  const s1=rd(path.join(CH.ch1.src,'04-sfx.js')),noms=[...s1.slice(s1.indexOf('const SPELL_L=')).split('const sfxFire')[0].matchAll(/\['([a-z0-9-]+)'|,'([a-z0-9-]+)'/g)].map(m=>m[1]||m[2]),tab=s1.split('const SFX={')[1].split('\n};')[0],inc=[...new Set(noms)].filter(n=>!tab.includes("'"+n+"':"));
+  ok(noms.length>30&&!inc.length,'ch1 src : chaque son des tables de sorts est dans SFX ('+noms.length+(inc.length?', inconnus : '+inc.join(','):'')+')');
  }
  const b=await launch();
  // 2. dist publies : contexte unique, musique du menu, suspension et reprise
@@ -180,7 +187,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const started=async(f,arg)=>{const a=(await state(p)).go[0];await p.evaluate(f,arg);await sleep(1200);return (await state(p)).go[0]-a};
   if(ch==='ch2'){
    for(const [id,n] of [[1,'musique-p2'],[2,'musique-p1'],[3,'musique-p3-1'],[4,'musique-menu']]){const f0=await ev(()=>__t.LB.audio.stat.file);await p.evaluate(i=>__t.MUSIC.play(i),id);await sleep(1200);const d=await ev(()=>__t.LB.audio.stat.file)-f0;ok(d>=1&&(await ev(()=>__t.MUSIC.cur+' '+__t.MUSIC.file))===id+' '+n,ch+' test : MUSIC.play('+id+') lance le fichier '+n+' ('+d+')')}
-   const s0=(await state(p)).src[0];await ev(()=>{__t.MUSIC.stop();__t.MUSIC.bed(2)});await sleep(400);const d=(await state(p)).src[0]-s0;ok(d===1&&await ev(()=>__t.MUSIC.bedId)===2,ch+' test : MUSIC.bed(2) lance la boucle d\'ambiance ('+d+')');await ev(()=>__t.MUSIC.fx('hush'));ok(await ev(()=>__t.MUSIC.bedId)===null,ch+' test : hush coupe l\'ambiance');
+   await p.evaluate(b=>{__t.LB.audio.add('ambiance-ancien',b)},BIP);await sleep(500);const s0=(await state(p)).src[0];await ev(()=>{__t.MUSIC.stop();__t.MUSIC.bed(1)});await sleep(400);const d=(await state(p)).src[0]-s0;ok(d===1&&await ev(()=>__t.MUSIC.bedId)===1,ch+' test : MUSIC.bed(1) lance la boucle d\'ambiance ('+d+')');await ev(()=>__t.MUSIC.fx('hush'));ok(await ev(()=>__t.MUSIC.bedId)===null,ch+' test : hush coupe l\'ambiance');
    ok(await ev(()=>__t.LB.audio.bg===false&&__t.LB.audio.music===true),ch+' test : LB.audio.bg faux et LB.audio.music vrai');
   }else{
    const d=await started(()=>{__t.hideMenu();__t.start();if(__t.getG&&__t.getG())__t.getG().mode='play'});   // l'entrée en scène n'a pas de musique

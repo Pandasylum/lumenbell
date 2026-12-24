@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>LumenBell · Les jambes de l'esquive, avant / après</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--f:#14101f;--p:#211a31;--l:#3d3355;--t:#f1e6d2;--d:#b5a8c4;--or:#ffd66e}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 Georgia,serif;padding:14px 16px 32px}
+main{max-width:1240px;margin:auto}h1{font-size:22px;font-weight:600;margin:0 0 10px}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0}canvas{display:block;width:100%;border-radius:6px;background:#000}
+figcaption{padding:4px 2px;color:var(--d)}figure+figure figcaption{color:var(--or)}
+#bar{position:relative;margin:8px 0 10px;cursor:pointer;touch-action:none;font-size:13px}
+.r{display:grid;grid-template-columns:112px 1fr;align-items:center;margin:3px 0}.r i{font-style:normal;color:var(--d)}
+.r div{position:relative;height:20px;background:var(--p);border-radius:3px;overflow:hidden}
+.r s{position:absolute;top:0;bottom:0;text-decoration:none;border-radius:3px;background:#6d5a94;color:#fff;padding:0 5px;white-space:nowrap;overflow:hidden;line-height:20px}.r s.o{background:var(--or);color:#2a1c05}.r s.c{background:#4f7f8e}
+#cur{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+.b{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px}.b div{display:flex;gap:6px}
+button{font:inherit;min-height:42px;padding:6px 14px;border-radius:6px;border:1px solid var(--l);background:var(--p);color:var(--t);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--or);color:var(--or)}#go{background:var(--or);color:#2a1c05;border-color:var(--or)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ul{padding-left:20px;max-width:75ch;margin:8px 0}li{margin:4px 0}
+@media(max-height:480px){h1{display:none}body{padding-top:6px}.v{max-width:500px;margin:auto}figcaption{padding:0 2px;font-size:13px}#bar{margin:2px 0 6px}.r{margin:2px 0}.r div,.r s{height:16px;line-height:16px}}
+@media(max-width:560px){body{padding:10px}.v{gap:6px}.r{grid-template-columns:84px 1fr}}
+</style></head><body>@LOTS@<main><h1>Les jambes de l'esquive</h1>
+<div class="v"><figure><canvas id="a" width="960" height="720"></canvas><figcaption>Avant</figcaption></figure><figure><canvas id="b" width="960" height="720"></canvas><figcaption>Après</figcaption></figure></div>
+<div id="bar"><div id="li"></div><div id="cur"></div></div>
+<div class="b"><div><button id="go">Esquiver</button><button id="pa" aria-pressed="false">Pause</button></div>
+<div><button data-k="v" data-v="1">Vitesse du jeu</button><button data-k="v" data-v=".2">Ralenti</button></div>
+<div><button data-k="z" data-v="0">En entier</button><button data-k="z" data-v="1">Jambes</button></div>
+<div><button data-k="c" data-v="1">Chapitre I</button><button data-k="c" data-v="2">Chapitre II</button></div></div>
+<h2 style="font-size:18px;margin:0">À juger</h2><ul>
+<li>La botte arrière va chercher le sol, l'autre pousse et la rejoint. Au retour, c'est l'inverse.</li>
+<li>Deux petits appuis pour reprendre sa garde, une botte puis l'autre.</li>
+<li>Une botte posée ne glisse plus. Le bâton se lève et se replante avec lui.</li>
+<li>Durée, distance et fenêtre de l'esquive : inchangées.</li></ul></main>
+<script>
+const $=s=>document.querySelector(s),A=-.5,Z=1.4,D=.38,st={v:1,z:0,c:'2'},F={1:new Image,2:new Image};F[1].src='@FOND1@';F[2].src='@FOND2@';
+let u=A,n=1,pause=false,der=0;const V=[[L0,$('#a').getContext('2d'),'a'],[L1,$('#b').getContext('2d'),'b']];
+/* le Veilleur comme le dessine chaque chapitre (38-p2-render.js au I, 18-hero-draw.js au II), image rémanente comprise */
+function heros(L,c,t,g,neuf){const on=g>=0&&g<D,k=on?Math.sin(Math.PI*g/D):0;
+  if(st.c==='1'){const r=-.18*k,x=250-18*k+44*Math.sin(r),y=300+44-44*Math.cos(r),o={k,recul:18+44*Math.sin(.18),dx:0,dy:0,rot:r,rot2:0,sx:1,sy:1,breath:true,body:{dy:44,s:.8},glow:.35,id:'c1'},p=on?'dodgeSide':'idle';
+    if(on&&g<.3){c.save();c.globalAlpha=.25;const d=neuf?(c.translate(19,0),0):19;L.drawWatcher(c,x+d,y,p,t,o);c.restore()}L.drawWatcher(c,x,y,p,t,o)}
+  else{const p=on?'dodgeSide':'idle',o={k:on?k:1,breath:!on,id:'c2'};if(on&&g<.3){c.save();c.globalAlpha=.25;const d=neuf?(c.translate(24,0),0):24;L.drawWatcher(c,230+d,430,p,t,o);c.restore()}
+    c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(230-(neuf?48*k:0),432,30,6,0,0,6.283);c.fill();L.drawWatcher(c,230,430,p,t,o)}}
+function peint(){const O=st.c==='1'?[20,75]:[30,190],P=st.c==='1'?[238,318]:[214,404],z=st.z==='1'?2.6:1;
+  for(const [L,c,q] of V){const k=2.4*z,x=z>1?P[0]-200/z:O[0],y=z>1?P[1]-150/z:O[1];c.setTransform(k,0,0,k,-x*k,-y*k);c.drawImage(F[st.c],O[0],O[1],400,300);heros(L,c,n*10+u,u,q==='b')}
+  const d=$('#li .r div');if(d)$('#cur').style.left=d.offsetLeft+d.offsetWidth*(u-A)/(Z-A)+'px'}
+const avance=d=>{while(d>1e-6){const p=Math.min(d,1/60);u+=p;if(u>=Z){u=A+(u-Z);n+=0;base()}peint();d-=p}};
+function base(){n+=(Z-A)/10}
+function va(x){u=A;n=Math.ceil(n)+1;peint();const but=Math.max(A,Math.min(Z-.02,x));while(u<but-1e-6){u=Math.min(but,u+1/60);peint()}}
+function barre(){const W=L1.WATCHER_T.pas,C=W.cale,h=D/2,s=(a,b,x,k)=>`<s class="${k||''}" style="left:${(a-A)/(Z-A)*100}%;width:${(b-a)/(Z-A)*100}%">${x}</s>`,p=(q,k)=>s(q[0]*h,q[1]*h,'pas',k),l=(t,x)=>`<div class="r"><i>${t}</i><div>${x}</div></div>`;
+  $('#li').innerHTML=l('Esquive',s(0,.333,'Fenêtre','o'))+l('Corps',s(0,h,'Recule')+s(h,D,'Revient','c')+s(D,D+C.fin,'Se cale'))+l('Botte arrière',W.ar.map(q=>p(q)).join('')+s(D+C.ar[0],D+C.ar[1],'','c'))+l('Botte avant',W.av.map(q=>p(q)).join('')+s(D+C.av[0],D+C.av[1],'','c'))+l('Bâton',W.baton.map(q=>p(q)).join(''))}
+function maj(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(st[b.dataset.k])===b.dataset.v)));$('#pa').setAttribute('aria-pressed',String(pause))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='go'){pause=false;va(-1/60)}else if(b.id==='pa')pause=!pause;else{st[b.dataset.k]=b.dataset.k==='v'?+b.dataset.v:b.dataset.v;if(b.dataset.k!=='v')va(u)}maj()});
+{let t=false;const g=e=>{const d=$('#li .r div').getBoundingClientRect();pause=true;maj();va(A+(e.clientX-d.left)/d.width*(Z-A))},b=$('#bar');b.onpointerdown=e=>{t=true;b.setPointerCapture(e.pointerId);g(e)};b.onpointermove=e=>{if(t)g(e)};b.onpointerup=b.onpointercancel=()=>{t=false}}
+addEventListener('keydown',e=>{if(e.target.closest('button'))return;if(e.key===' '){e.preventDefault();$('#go').click()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){pause=true;maj();va(u+(e.key==='ArrowLeft'?-1:1)/60)}});
+barre();maj();Promise.all([F[1].decode(),F[2].decode()]).then(()=>{va(A);window.__pret=1;const f=t=>{const d=Math.min(.05,(t-der)/1000);der=t;if(!pause)avance(d*st.v);requestAnimationFrame(f)};if(!window.__fige)requestAnimationFrame(t=>{der=t;f(t)})});
+</script></body></html>

@@ -12,10 +12,10 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
     J.bl=G.bl.join();
     if(o.joue&&s&&!G.passage){const c=s.beats.find(b=>(!b.res||b.res==='tient')&&G3[b.k]!=='libre'&&(G3[b.k]!=='rien'||o.renvoie&&!b.laisse));
       if(tenu){const q=tenu,g=G3[q.k];if(g==='relache'?t>=q.t-.1||q.res:g==='tenir'?q.res&&q.res!=='tient':gt-S.pressT>.09){Z.relache();tenu=null}}
-      else if(c&&!c.res&&S.pl.s==='ready'){const g=G3[c.k],d=(c.from!=null?c.from+.25:c.t)-t,av=g==='relache'?.85:g==='tenir'?.4:g==='saut'?.2:g==='rien'?.1:.12;
+      else if(c&&!c.res&&S.pl.s==='ready'){const g=G3[c.k],d=(c.from!=null?c.from+.25:c.t)-t,av=g==='relache'?1.2:g==='tenir'?.4:g==='saut'?.2:g==='rien'?.1:.12;
         if(d<=av){if(!vus.has(c)){vus.add(c);n++;c.laisse=o.rate&&n%o.rate===0}if(!c.laisse){Z.appuie();tenu=c}}}}
     await window.__avance(1000/30)}
-  if(tenu)Z.relache();const S=Z.S(),G=S.g3;return{mode:S.mode,part:G.part,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),duree:J.duree.map(x=>Math.round(x)).join('+'),contres:J.contres,parfaits:S.perfects,barres:J.barres.join('+'),soins:J.soins,trop:J.trop,souv:J.souv,serre:+J.serre.toFixed(2),bl:J.bl,tours:J.tours.join(' ')}};
+  if(tenu)Z.relache();const S=Z.S(),G=S.g3;return{hf:Object.keys(Z.LB.feats.state().got).filter(k=>/^4-/.test(k)).join(' '),mode:S.mode,part:G.part,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),duree:J.duree.map(x=>Math.round(x)).join('+'),contres:J.contres,parfaits:S.perfects,barres:J.barres.join('+'),soins:J.soins,trop:J.trop,souv:J.souv,serre:+J.serre.toFixed(2),bl:J.bl,tours:J.tours.join(' ')}};
 (async()=>{const b=await launch();
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message)){errs.push(d+' : '+e.message);if(process.env.PILE)console.log(e.stack)}});await pg.goto('file://'+path.resolve(__dirname,'../site/ch4/index.html'));await pg.evaluate(()=>window.__avance(500));
@@ -24,11 +24,11 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,fin',seul=process.env.SEUL;
     let r;
-    if(!seul||seul==='1'){r=await part({joue:1,image:!process.env.VITE,max:500});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.barres===barres&&r.bl===bl&&r.trop===0&&r.soins===0&&r.souv>0&&['r3p1','naissance','r1p2','r3p2','lune','r1p3','r3p3'].every(x=>r.tours.includes(x))&&r.tours.includes('r2p2')===(d==='hard')&&r.tours.includes('r2p3')===(d==='hard')&&r.serre>=.9);
+    if(!seul||seul==='1'){r=await part({joue:1,image:!process.env.VITE,max:500});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-copie','4-mordu','4-libere','4-hiver'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.barres===barres&&r.bl===bl&&r.trop===0&&r.soins===0&&r.souv>0&&['r3p1','naissance','r1p2','r3p2','lune','r1p3','r3p3'].every(x=>r.tours.includes(x))&&r.tours.includes('r2p2')===(d==='hard')&&r.tours.includes('r2p3')===(d==='hard')&&r.serre>=.9);
       if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(26000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}}
     if(!seul||seul==='2'){r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0&&r.part===1);
       for(const [arret,ici] of [[0,1],[2,2],[3,2]]){if(arret)r=await part({joue:1,max:400,arret});const avant=await pg.evaluate(()=>window.__lbTest.chap.S().g3.part),q=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;for(let i=0;i<120*30&&Z.S().mode==='play';i++)await window.__avance(1000/30);const m=Z.S().mode;Z.reessaie();await window.__avance(3000);return{m,part:Z.S().g3.part,pv:Z.S().bossHp,max:Z.S().bossMax,hp:Z.S().hp,bl:Z.S().g3.bl.join()}});dit('reprise, tombé en partie '+avant,q,avant===(arret||1)&&q.m==='dead'&&q.part===ici&&q.pv===q.max&&q.hp>0&&!q.bl)}}
     if(!seul||seul==='3'){r=await part({joue:1,soigne:1,rate:11,max:700});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0)}
-    if(!seul||seul==='4'){r=await part({joue:1,renvoie:1,max:700});dit('renvoie les souvenirs',r,r.mode==='ko'&&r.perdus===0&&r.soins>0&&r.trop===0&&[2,3].every(p=>r.tours.split('r3p'+p).length===2))}
+    if(!seul||seul==='4'){r=await part({joue:1,renvoie:1,max:700});dit('renvoie les souvenirs',r,r.mode==='ko'&&r.hf.includes('4-oups')&&r.perdus===0&&r.soins>0&&r.trop===0&&[2,3].every(p=>r.tours.split('r3p'+p).length===2))}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

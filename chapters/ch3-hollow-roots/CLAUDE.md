@@ -3,12 +3,13 @@
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`. Textes : `docs/textes/ch3.md`.
 
 ## Boss et phases
-- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render` ; égarés `25-egares-corps`, `29-egares-bande`, `29-egares-sorts`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `35-chef-corps`, `36-chef-masse`, `37-chef-sorts`, `38-p2-render` ; objet `RAM` = le dessin du chef, repris au réveil de la P3), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss` poses, `45-p3-corps` dessin et transition, `47-p3-sorts` matière des sorts, `48-p3-fx` scènes ; tenir à vortex).
+- P1 la bande (`20-p1-logic`, `24-p1-boss`, `28-p1-render` ; égarés `25-egares-corps`, `29-egares-bande`, `29-fin-egares`, `29-egares-sorts`), P2 l'agglomérat (`30-p2-logic`, `34-p2-boss`, `35-chef-corps`, `36-chef-masse`, `37-chef-sorts`, `38-p2-render`, `39-fin-chef` ; objet `RAM` = le dessin du chef, repris au réveil de la P3), P3 le Bois-Sourd : la souche, puis le cerf de bois (`40-p3-logic`, `44-p3-boss` poses, `45-p3-corps` dessin et transition, `47-p3-sorts` matière des sorts, `48-p3-fx` scènes ; tenir à vortex).
 - Phase III verrouillée tant que la I n'est pas finie (`unlocked()`, clé `lb-ch3-unl`).
 
 ## Fichiers (`src/js/`)
 - Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
 - DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `14-villageois` (villageois et Sonneur du décor et des cinés, `PERSO`), `60-da-scenes` (repères communs). Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois du combat : `26-villageois` (`VI`, trois phases). Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
+- Tenirs et vortex : règles dans `20-p1-logic` (`cedeC3`, `romptC3`, `tardC3`), table `TENIR` (06) ; dessin `CER` (`48-p3-fx`) et `TB`, la boule du chef (`38-p2-render`). Un tenir raté brise toujours le dôme (`docs/GRAMMAIRE-SORTS.md`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.
 

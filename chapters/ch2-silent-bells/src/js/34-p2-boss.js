@@ -1,7 +1,7 @@
 /* harpoon of the Rust Elder, readability pass of 6 Nov 2026 (docs/decisions/2026-11-06-ch2-lisibilite-voix-ancien-phare.md). PROVISIONAL, to tune by eye:
    stick  delay before the recall = old 1 s x .75; gap  between the two plank shocks = old .35 + .15 s (seconds, no multiplier);
    nail   two rusty nails sticking out of the plank (n = 1 upper, 2 lower): r = thickness and len = length (px), off = place along the plank (share of its length), dir = direction (towards the Watcher), rafter / rdir = the same on the ceiling plank, glow = halo (px), lead = it lights up this many s before its shock */
-const HARPOON_FX={stick:.75,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},rafter:[.5,.8],rdir:{x:-.35,y:.94},glow:34,lead:.35}};
+const HARPOON_FX={stick:.5,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},rafter:[.5,.8],glow:34,lead:.35}};
 /* ---------- boss 1: the Rust King ---------- */
 const LIS2={on:true,fr:[],
   set(){for(const f of LIS2.fr)try{f()}catch(e){}}};
@@ -37,7 +37,7 @@ function drawBoss1(){
   S.kingHeart={x:X+sh-12,y:GY-192};S.kingTop={x:X+sh-36,y:GY-252};   // where the Watcher's light strikes: the heart (cage) and the head bell
   const LM=A.lame;ctx.save();
   const hale=!!S.pat&&S.threats.some(t=>t.k==='hpOut'&&gt>=t.ti+DYN_T.creux.hale&&gt<=t.ret),dz=idle||hale;if(dz&&S.pat&&S.mode==='play')S.dynCreux=gt;
-  ANCIEN.draw({X,hot:gt-S.bossFlash<.15?.85*(1-(gt-S.bossFlash)/.15):0,A,G:ANCIEN.gestes(A),lean:.055*rk+(LM?LM.lean:0),rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:Math.max(LM?Math.max(rf,LM.coeur):rf,dz?DYN.ancien().coeur:0),bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(dz?DYN.ancien().bb:0),legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)+(dz?DYN.ancien().hr:0),fistH:LM?LM.h:null,
+  ANCIEN.draw({X,hot:!AG.joue()&&gt-S.bossFlash<.15?.85*(1-(gt-S.bossFlash)/.15):0,A,G:ANCIEN.gestes(A),lean:.055*rk+(LM?LM.lean:0),rt,idle,lit,meca:!S.cine&&S.mode!=='ko',flare:Math.max(LM?Math.max(rf,LM.coeur):rf,dz?DYN.ancien().coeur:0),bb:(S.bodyBob||0)-6*rk+(LM?LM.br:0)+(dz?DYN.ancien().bb:0),legs:S.walkLegs,hr:A.toll*Math.sin(gt*60)*.09+.28*rk+(LM?LM.tr:0)+(dz?DYN.ancien().hr:0),fistH:LM?LM.h:null,
     onBack:A.onBack,noAnchor:!!S.noAnchor,omit:S.omit,bras:S.cineBras,armA:A.armA,clap:A.clap,rh:{x:rh.x,y:rh.y-GY-br},
     larm:A.larm||0,dth,chainOn:!!A.chain,thrown:thrown?{tip:{x:tip.x,y:tip.y-GY},a:ha}:null});
   if(ANCIEN.CROWN.ok)S.clapTip={x:ANCIEN.CROWN.x+X+sh,y:GY+ANCIEN.CROWN.y};   // where the anchor really strikes (trail, warm rim)
@@ -46,7 +46,7 @@ function drawBoss1(){
   // the head bell: where the counter hits it
   S.kingHead={x:X+sh-6,y:ty+20};
   if(A.toll>0)ANFX.tollTete(A.toll);
-  ctx.restore();if(S.phase===1)BLC.ancien();
+  ctx.restore();
   if(S.mode==='ko'&&S.phase===1&&!S.koBurst){S.koBurst=true;for(let i=0;i<5;i++)burst(700+(Math.random()-.5)*160,GY-120-Math.random()*120,14,i%2?'#cfeee6':'#c9925e',6,1.4,.35)}
 }
 
@@ -99,10 +99,11 @@ function plank(c,u,part,hit,pS,py,ox,IMP,W0){const pa=sm_(u,pS,.25);if(pa<=0||u>
     for(let j=1;j<5;j++){const v=Math.max(0,k-j*.045);plancheCale(lerp(x0,IMP.x+30,v),lerp(py,IMP.y,v*v)-Math.sin(Math.PI*v)*95,-.35+v*TAU*1.5,190,pa*(.22-j*.04))}}
   plancheCale(x,y,an,190,pa);c.save();c.globalAlpha=pa;for(let i=0;i<10;i++){const q=(u*2+R_(i,6))%1;dot(c,x+40+q*70,y+(R_(i,7)-.5)*40+q*q*50,3*(1-q),`rgba(224,255,246,${1-q})`)}c.restore();}
 /* one-shot effects (screen shake of the maquette's `sh`, and the sounds) */
-function events(L,t){const E=L.ev||(L.ev={}),d=L.dt;
+function events(L,t){const E=L.ev||(L.ev={}),d=L.dt,pl=L.th.find(x=>x.pousse),tard=pl?pl.pousse/L.f:0;   // tard: the plank falls once the great blade has passed
+
   const A=[[2.0,18,'slam'],[2.1,0,'crackRun'],[2.3,0,'rumble'],[3.2,12,'step']].map(x=>[x[0],x[1],x[2]]);
   if(L.p1)A.push([3.2,0,'whoosh'],[4.2,0,'chunk']);
-  A.push([5.2+d,26,'slam'],[5.3+d,0,'crackRun'],[5.5+d,0,'rumble'],[6.8+d,18,'whoosh'],[7.8+d,16,'chunk']);
+  A.push([5.2+d,26,'slam'],[5.3+d,0,'crackRun'],[5.5+d,0,'rumble'],[6.8+d,18,'whoosh'],[7.8+d+tard,16,'chunk']);
   A.forEach(([a,f,fx],i)=>{if(t>=a&&!E[i]){E[i]=1;if(f)S.shake=Math.max(S.shake,f/1.67);MUSIC.fx(fx)}})}
 const on=(c,gy,x,h,a,t,pal)=>{c.save();c.translate(0,gy-G_);lame(c,x,h,a,t,PAL[pal||'sea']);c.restore()};
 return{draw(){const L=lameLive();if(!L)return;const t=(gt-lameT0(L))/L.f;events(L,t);ctx.save();ctx.translate(0,6);ANFX.scene(ctx,L,t,{voile,plank,flash,pluie,XB,sm_,G_});ctx.restore()},

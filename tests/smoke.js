@@ -29,6 +29,19 @@ for(const d of ['easy','normal','hard']){
   await pg.keyboard.press('Space');await pg.waitForTimeout(400);
  }
 }
+// carte d'entrée fermée deux fois de suite (double appui pendant qu'elle s'efface) : on reste en phase III
+{const r=await pg.evaluate(()=>{const W=window.__t,go=document.getElementById('go');for(const k of ['p1in','p3in'])localStorage.setItem('lb-ch1-cine-'+k,'1');W.applyDiff('normal');W.goPhase(3);W.LB.scene.passe();const carte=!W.LB.card.el.ov.hidden;go.click();go.click();return{carte,p3:!!W.getR()}});
+ if(!r.carte||!r.p3)errs.push('double appui sur « Commencer » en phase III : '+JSON.stringify(r))}
+// souffle (phases I et III) : garde plus courte que la garde commune (T.flpart), sans grâce : bouclier levé = arrêté, bouclier retombé juste avant = touché, sans appui = touché (docs/decisions/2026-12-24-rythme-commun.md)
+for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const marge of [.04,-.04,null]){
+ const touche=await pg.evaluate(([d,ph,marge])=>{const W=window.__t,N=1/60;W.applyDiff(d);W.goPhase(ph);W.start();const S=()=>ph===1?W.getG():W.getR(),pv=o=>o.php;
+  const o=S();o.mode='play';let K;if(ph===1){o.boss.s='fl_in';o.boss.t=0;K=W.T.fli+W.T.flo}else{W.rLaunch('breath');K=o.atk.hits[0].at-o.atk.t}
+  W.LB.hero.part=1;const avant=pv(o),a=K-(W.LB.hero.dur('block').act*W.T.flpart-marge);let fait=marge==null;for(let t=0;t<K+.1;t+=N){if(!fait&&t>=a){fait=true;W.press();W.LB.hero.release(o.pl)}W.adv(N)}return avant-pv(S())},[d,ph,marge]);
+ if(touche!==(marge>0?0:1))errs.push('souffle '+d+' phase '+ph+(marge==null?' : sans appui':marge>0?' : bouclier levé':' : bouclier retombé')+', '+touche+' PV perdu')}
+// fin de la phase I : dernier rocher paré, le Colosse se redresse (fy_sol, T.fysol) puis la scène part (DEPART, 27-fins-kit.js)
+{const suite=await pg.evaluate(()=>{const W=window.__t,N=1/60;W.applyDiff('normal');W.goPhase(1);W.start();const o=W.getG(),L=[];o.mode='play';o.bhp=1;o.fy={lvl:1,i:3,miss:0,seq:['j','j','j','r'],ok:[],rocks:1};o.boss.s='rk_j';o.boss.t=W.T.rkj-.1;W.press();
+  for(let t=0;t<1.2;t+=N){W.adv(N);if(L[L.length-1]!==o.boss.s)L.push(o.boss.s)}return L.join()});
+ if(suite!=='rk_j,fy_sol,fin')errs.push('fin de la phase I : '+suite)}
 };
 
 const ch2=async b=>{
@@ -102,9 +115,9 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  await play(dk+' phase I',2,hp);
  // frise : boutons I, II, III ; ORDER=[2,1,3]
  const s0=await st();if(s0.locked!=='000')errs.push('phases verrouillees malgre db-unl=3: '+s0.locked);
- await closeCard();await pg.click('#phases button[data-ph="2"]');await pg.waitForTimeout(300);   // hard : la carte de defaite (PV 0) est restee affichee
+ await closeCard();await pg.$eval('#phases button[data-ph="2"]',e=>e.click());await pg.waitForTimeout(300);   // hard : la carte de defaite (PV 0) est restee affichee
  await play(dk+' phase II',1,hp);
- await closeCard();await pg.click('#phases button[data-ph="3"]');await pg.waitForTimeout(300);
+ await closeCard();await pg.$eval('#phases button[data-ph="3"]',e=>e.click());await pg.waitForTimeout(300);
  await play(dk+' phase III',3,hp)}
 // sans cle : tout est ouvert des le depart (UNLOCK_ALL)
 {const ctx2=await b.newContext({viewport:{width:1100,height:760},offline:true});
@@ -116,7 +129,7 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  for(const [dk,gp,ph,hp] of [['normal',3,3,4],['hard',2,1,3],['easy',3,3,6]]){
   await pg.click('[data-diff='+dk+']');await pg.waitForTimeout(300);           // menu -> prologue (premiere partie seulement : lb-ch2-intro)
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden)){await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}   // le prologue couvre l'ecran (cadre commun) : le passer
-  await pg.click('#phases button[data-ph="'+gp+'"]');await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
+  await pg.$eval('#phases button[data-ph="'+gp+'"]',e=>e.click());await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
   await play('sans cle '+dk+' phase '+['','I','II','III'][gp]+' directe',ph,hp);
   await pg.evaluate(()=>{const o=document.getElementById('ov');if(o&&!o.hidden)document.getElementById('go').click()});await pg.waitForTimeout(100);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(300)}
  await pg.click('[data-diff=trial]');await pg.waitForTimeout(200);await pg.click('[data-diff=tn]');await pg.waitForTimeout(300);

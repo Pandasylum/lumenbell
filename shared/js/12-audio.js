@@ -81,6 +81,7 @@ LB.audio=(()=>{
   /* fichiers son : base64 -> ArrayBuffer (une copie neuve à chaque décodage : decodeAudioData consomme son tampon) */
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
+    if(Uint8Array.fromBase64)return Uint8Array.fromBase64(d).buffer;   /* navigateurs récents : bien plus rapide que la boucle */
     const b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
   }
   /* bruitages décodés à 24 kHz (musiques : à la fréquence de l'appareil) : ils n'ont rien au-dessus de 8 kHz (tools/son/fonte/), la mémoire est divisée par deux ; le navigateur
@@ -95,7 +96,14 @@ LB.audio=(()=>{
     const done=b=>{if(c===ctx){if(b&&!wanted(n)){bufs.delete(n);A.stat.free++;return}bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
     try{const r=decoder(n).decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
   }
-  const decodeAll=()=>raw.forEach((d,n)=>decode(n));
+  /* déballer les fichiers d'un groupe bloque l'image : PART ms au plus d'affilée, la suite au tour d'après */
+  const PART=4;let suite=0;
+  function decodeAll(){
+    if(suite){clearTimeout(suite);suite=0}
+    if(!ctx||!gest)return;
+    const t=performance.now();
+    for(const n of raw.keys()){if(bufs.has(n)||!wanted(n))continue;if(performance.now()-t>PART){suite=setTimeout(decodeAll,0);return}decode(n)}
+  }
   /* libère les tampons décodés qui ne sont plus voulus (un décodage en cours se jette à son arrivée), puis décode ce qui manque */
   function sync(){
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
@@ -174,12 +182,12 @@ LB.audio=(()=>{
     pack(g){arr(g).forEach(x=>loadPack(String(x),true))},
     packs(){const o={};for(const [g,st] of PK)o[g]=st;return o},
     /* outils communs aux chapitres (fichiers son, comme le Chapitre I) :
-       limiter() -> fire(clé, écart) : vrai si un départ est permis (écart minimal par clé, au plus 4 départs en 0,1 s : jamais d'empilement saturé) ;
+       limiter() -> fire(clé, écart) : vrai si un départ est permis (écart minimal par clé, au plus 6 départs en 0,1 s : jamais d'empilement saturé) ;
        tours(tr, nom, P, avance) : musique en fichier, un tour par période P (s), programmé à l'avance sur tr = {g (nœud), hs, t (prochain départ), n} ; faux si rien n'est parti (pas encore décodé) ;
        sceneIf(scène, enAvance) : scene() seulement quand la scène ou l'avance change ;
        paliers(n, max, {scene, fin}) : musique en paliers (groupes palier1 à paliermax) -> [groupes en cours, groupes en avance] pour sceneIf : le palier n et le suivant, `fin` après le dernier. */
     limiter(){const last={},recent=[];return (k,g)=>{const t=A.now();if(t-(last[k]==null?-9:last[k])<g)return false;
-      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=4)return false;last[k]=t;recent.push(t);return true}},
+      while(recent.length&&t-recent[0]>.1)recent.shift();if(recent.length>=6)return false;last[k]=t;recent.push(t);return true}},
     tours(tr,n,P,ahead){if(!ctx)return false;const now=ctx.currentTime;let ok=false;
       while(tr.t<now+ahead){const h=play(n,{bus:tr.g,when:tr.t});if(!h)break;ok=true;tr.hs.push(h);if(tr.hs.length>3)tr.hs.shift();tr.n++;tr.t+=P}
       return ok||tr.t>=now+ahead},

@@ -1,12 +1,15 @@
 // Plan des tests : la seule liste de ce que la CI lance, et quand. Un test nouveau s'ajoute ici, nulle part ailleurs (contrôle : --verif, lancé par la CI).
+// Les groupes rangent les tests par sujet (et se lancent en local) ; la CI, elle, les répartit en lots de même durée.
 // Usage (depuis tests/, après python3 build/build_site.py et python3 build/build_test.py) :
 //   node plan.js --cibles < liste de fichiers modifiés   -> cibles touchées (shared ch1 ch2 ch3 hub textes, ou nom d'un test)
-//   node plan.js --groupes "<cibles>"                    -> groupes à lancer, en JSON (matrice de tests.yml)
+//   node plan.js --lots "<cibles>"                       -> numéros des lots à lancer, en JSON (matrice de tests.yml) : les tests sont répartis sur les machines d'après durees.json
+//   node plan.js --lot <n> "<cibles>"                    -> lance le lot n
+//   node plan.js --durees < journaux de la CI            -> met durees.json à jour (test neuf ou durée qui a changé ; sans cela il compte 90 s)
 //   node plan.js --lance "<groupe>" "<cibles>"           -> lance le groupe : durée de chaque test, sortie complète en cas d'échec, tous les échecs d'un coup
 //   node plan.js --verif                                 -> échoue si un fichier de tests/ n'est ni dans le plan ni dans OUTILS, ou si le plan cite un fichier absent
 const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 
-/* [commande, cibles]. Cible « shared » : tout se lance. Un groupe = une machine de la CI, 2 min au plus ; ses tests passent l'un après l'autre
+/* [commande, cibles]. Cible « shared » : tout se lance. Sur une machine, les tests passent l'un après l'autre
    (à plusieurs de front, même en temps simulé, aucun gain mesuré : Chromium occupe déjà tous les cœurs). */
 const DIF=['easy','normal','hard'];
 const GROUPES=[
@@ -23,13 +26,15 @@ const GROUPES=[
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
- {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],...['ch1','ch2','ch3','ch4'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
+ {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
  {nom:'Hub',t:[['hub.js','hub']]},
- {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
+ {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','hub'].map(c=>['calques.js '+c,c])},
+ {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4'].map(c=>['calques-oubli.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
  ...['ch1','ch2','ch3','ch4'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
 ];
@@ -39,10 +44,12 @@ const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','ch1
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 
 const fichierDe=cmd=>cmd.split(' ')[0];
+/* un chapitre peut assembler la source d'un autre (parts.txt : ../../chN-…) : elle change, il se teste aussi */
+const CHAP=path.join(__dirname,'../chapters'),empruntent=f=>fs.readdirSync(CHAP).filter(c=>/^ch\d-/.test(c)&&fs.existsSync(path.join(CHAP,c,'src/parts.txt'))&&fs.readFileSync(path.join(CHAP,c,'src/parts.txt'),'utf8').split('\n').includes('../../'+f.replace(/^chapters\//,''))).map(c=>c.slice(0,3));
 function cibles(fichiers){const C=new Set();
   for(const f of fichiers){let m;
     if(/^site\/ch\d\//.test(f))continue;   // régénéré depuis les sources, vérifié par le job « site »
-    if(m=/^chapters\/(ch\d)-/.exec(f))C.add(m[1]);
+    if(m=/^chapters\/(ch\d)-/.exec(f)){C.add(m[1]);for(const c of empruntent(f))C.add(c)}
     else if(/^docs\/textes\//.test(f))C.add('textes');
     else if(/^tools\//.test(f))/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f)&&C.add('modele');
     else if(/^tests\/squelette/.test(f))C.add('squelette.js');   // contrôle ou écarts connus modifiés : ses groupes
@@ -55,24 +62,39 @@ const lus=s=>{const L=s.split(/\s+/).filter(Boolean),connus=new Set(GROUPES.flat
   return new Set(L.some(c=>c!=='shared'&&!connus.has(c)&&!OUTILS[c])?[...L,'shared']:L)};
 const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):C.has('shared')||C.has(fichierDe(cmd))||q.split(' ').some(c=>c&&C.has(c))).map(x=>x[0]);
 
+/* Lots de la CI : autant de machines que le test le plus long le permet (jamais plus de 20, la limite de GitHub au-delà de laquelle elles font la queue) ;
+   chaque test, du plus long au plus court, va à la machine la moins chargée. */
+const MACHINES=20,INCONNU=90;
+const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
+function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>[c,D[c]??INCONNU]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+  if(!T.length)return[];
+  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,d])=>s+d,0)/Math.max(T[0][1],60))),L=Array.from({length:n},()=>({s:0,t:[]}));
+  for(const [c,d] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=d;l.t.push(c)}
+  return L.map(l=>l.t)}
 function lance(cmd){return new Promise(ok=>{const t0=Date.now(),sortie=[];const p=spawn(process.execPath,cmd.split(' '),{cwd:__dirname});
   p.stdout.on('data',d=>sortie.push(d));p.stderr.on('data',d=>sortie.push(d));
   p.on('close',code=>ok({cmd,code,s:Math.round((Date.now()-t0)/1000),txt:Buffer.concat(sortie).toString()}))})}
-async function groupe(nom,C){const g=GROUPES.find(g=>g.nom===nom);if(!g)throw new Error('groupe inconnu : '+nom);
-  const ko=[];
-  for(const cmd of choisis(g,C)){const r=await lance(cmd);
+async function passe(cmds){const ko=[];
+  for(const cmd of cmds){const r=await lance(cmd);
     console.log(`::group::${r.code?'ÉCHEC':'ok'} · ${r.cmd} · ${r.s} s\n${r.txt}\n::endgroup::`);if(r.code)ko.push(r)}
   for(const r of ko)console.log(`\n::error::${r.cmd} (code ${r.code})\n${r.txt.split('\n').slice(-40).join('\n')}`);
   return ko.length?1:0}
+function groupe(nom,C){const g=GROUPES.find(g=>g.nom===nom);if(!g)throw new Error('groupe inconnu : '+nom);return passe(choisis(g,C))}
+function note(journal){const D=durees(),vu={};for(const m of journal.matchAll(/(?:ok|ÉCHEC) · (.+?) · (\d+) s\b/g))if(m[0].startsWith('ok'))vu[m[1]]=Math.max(vu[m[1]]||0,+m[2]);
+  Object.assign(D,vu);fs.writeFileSync(path.join(__dirname,'durees.json'),JSON.stringify(Object.fromEntries(Object.entries(D).sort()),null,0).replace(/,"/g,',\n"')+'\n');
+  console.log(Object.keys(vu).length+' durées notées');return 0}
 function verif(){const errs=[],plan=new Set(GROUPES.flatMap(g=>g.t.map(([c])=>fichierDe(c)))),la=fs.readdirSync(__dirname).filter(f=>f.endsWith('.js'));
   for(const f of la)if(!plan.has(f)&&!AIDES.includes(f)&&!OUTILS[f])errs.push(f+' : ni dans le plan, ni dans OUTILS (tests/plan.js)');
   for(const f of [...plan,...AIDES,...Object.keys(OUTILS)])if(!fs.existsSync(path.join(__dirname,f)))errs.push(f+' : cité par le plan, absent');
-  for(const c of fs.readdirSync(path.join(__dirname,'../chapters'))){const id=c.slice(0,3);if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([,q])=>q.split(' ').includes(id))))errs.push(c+' : aucun test dans le plan')}
+  for(const c of fs.readdirSync(path.join(__dirname,'../chapters'))){const id=c.slice(0,3);if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([,q])=>q.split(' ').includes(id))))errs.push(c+' : aucun test dans le plan');
+    if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([t])=>t==='tenirs.js '+id)))errs.push(c+' : « tenirs.js '+id+' » absent du plan (docs/GRAMMAIRE-SORTS.md, contrôle automatique)')}
   console.log('errs',errs);return errs.length?1:0}
 
 if(require.main===module)(async()=>{const [quoi,a,b]=process.argv.slice(2);
   if(quoi==='--cibles')console.log(cibles(fs.readFileSync(0,'utf8').split('\n').filter(Boolean)).join(' '));
-  else if(quoi==='--groupes'){const C=lus(a||'');console.log(JSON.stringify(GROUPES.filter(g=>choisis(g,C).length).map(g=>g.nom)))}
+  else if(quoi==='--lots')console.log(JSON.stringify(lots(lus(a||'')).map((_,i)=>i+1)));
+  else if(quoi==='--lot'){const l=lots(lus(b||'shared'))[a-1];if(!l)throw new Error('lot inconnu : '+a);process.exitCode=await passe(l)}
+  else if(quoi==='--durees')process.exitCode=note(fs.readFileSync(0,'utf8'));
   else if(quoi==='--lance')process.exitCode=await groupe(a,lus(b||'shared'));
   else if(quoi==='--verif')process.exitCode=verif();
   else{console.log('voir l\'en-tête de tests/plan.js');process.exitCode=2}})();

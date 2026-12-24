@@ -2,7 +2,7 @@
  "ch1": {
   "code": {
    "bande 78-cine-kit.js": 1,
-   "pièce LB.drawDome": 1,
+   "pièce LB.drawDome|tenir": 1,
    "pièce LB.foudre": 1,
    "pièce LB.impact": 1,
    "pièce LB.nomPhase": 1,
@@ -18,8 +18,8 @@
    "phase1 calques": 24,
    "phase1 mpx": 3.6,
    "phase2 calques": 26,
-   "phase2 chaud": 37,
-   "phase2 criard": 5.7,
+   "phase2 chaud": 43,
+   "phase2 criard": 6.7,
    "phase2 mpx": 3.2,
    "phase3 calques": 22,
    "phase3 mpx": 3.5
@@ -28,7 +28,7 @@
  "ch2": {
   "code": {
    "bande 87-p3-form2-render.js": 1,
-   "pièce LB.impact": 1
+   "pièce LB.foudre": 1
   },
   "jeu": {
    "intro calques": 21,
@@ -52,12 +52,13 @@
    "pièce LB.nomPhase": 1,
    "vortex 28-p1-render.js": 2,
    "vortex 29-egares-sorts.js": 1,
-   "vortex 48-p3-fx.js": 3
+   "vortex 48-p3-fx.js": 1
   },
   "jeu": {
-   "intro calques": 24,
+   "intro calques": 33,
    "intro mpx": 6,
    "intro traces": 1076,
+   "menu calques": 32,
    "outro calques": 36,
    "outro mpx": 5.6,
    "outro traces": 1060,
@@ -72,7 +73,7 @@
  },
  "ch4": {
   "code": {
-   "vortex 46-p3-signes.js": 1
+   "vortex 39-vortex.js": 1
   },
   "jeu": {
    "intro calques": 26,

@@ -41,7 +41,7 @@ const DEC=(()=>{
     c.restore();
     /* sonnerie : ondes fines autour de la cloche seulement */
     for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1){c.strokeStyle='rgba(226,220,160,'+(.7*(1-q))+')';c.lineWidth=1.2;c.beginPath();c.ellipse(p[0],p[1]+BL.dy+12,22+q*40,30+q*50,0,0,6.2832);c.stroke()}}}
-  return{bell2,draw:(c,t,o)=>DV.draw(c,t,o),front:c=>DV.front(c),warm,ringBell:a=>{if(LB.prep.actif())return;BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP};
+  return{bell2,draw:(c,t,o)=>DV.draw(c,t,o),front:c=>DV.front(c),warm,ringBell:a=>{if(LB.prep.actif())return;BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP,envol:t=>DV.envol(t)};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
 /* ---------- la branche maîtresse du grand arbre (contre de décor, principe du creuset du C1 ; planche validée docs/planches/c3-contres.html v3, 13 déc. 2026) ----------
@@ -79,4 +79,4 @@ const BRANCH=(()=>{const COL=()=>DV.pal().fg[0],RIM=a=>DEC.RIM(a),TAU2=Math.PI*2
     c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(880,490,90,6,0,0,TAU2);c.fill();outer(c,f,.7,'#4d4433')}
   return{st,back,front,ground,PIV,HANG,set:o=>{for(const k in st)delete st[k];Object.assign(st,o)},broken:()=>st.k!=='entier'}})();
 const hx=230,HY=470;
-const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=u=>1-Math.pow(1-cl(u,0,1),3),pr=(T,a,b)=>cl((T-a)/(b-a),0,1);
+const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=u=>1-Math.pow(1-cl(u,0,1),3);

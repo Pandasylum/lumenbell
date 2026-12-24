@@ -6,12 +6,12 @@
    block (phase II, the King), dodge (phase I, the Voice), hold (phase III: the guard lasts as long as the button is held, against
    the beams, and wears the stamina out; a beam blocked to its end counts as a stopped attack). The stun after a hit is cut short
    so that the next attack can still be stopped (one hit per mistake). Only the reflections' return is chapter-specific:
-   backTurn / backWin = a reflection dodged turns round behind the Watcher (backTurn s) and comes back as a real attack after
+   backWin = a reflection dodged turns round behind the Watcher and comes back as a real attack after
    the action + the recovery + backWin s (PROVISIONAL), so it can be dodged again. foolRec = share of the recovery kept after
    such a dodge (half; only in this case, local to this chapter): the reflection comes back right after that shortened recovery. */
-const DG={backTurn:.35,backWin:.45,foolRec:.5};
+const DG={backWin:.45,foolRec:.5};
 const GESTURE={1:'block',2:'dodge',3:'hold'};   // internal phase number -> gesture (1 the King, 2 the Voice, 3 the Lighthouse)
-const gest=()=>GESTURE[S.phase];
+const gest=()=>S.tenir?'hold':GESTURE[S.phase];   // S.tenir: phases I and II, the next blow is a wave, it is held (39-tenirs.js)
 function newPl(){return LB.hero.create()}
 /* durations for the current phase and difficulty (act, rec, grace, perf, hurt, broken) */
 function PT(){return LB.hero.dur(gest())}
@@ -20,7 +20,9 @@ function down(){
   ensureAudio();
   $('ward').classList.add('down');S.held=true;
   // the animation dates (guardT, dodgeT) only move when an action starts, never on a refused press
-  if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;if(S.phase===2)S.dodgeT=gt;if(S.phase===3)play('shield')}
+  if(domeTard())return;
+  if(S.pl.s==='ready')S.tenir=S.phase<3&&viseTenir();
+  if(LB.hero.press(S.pl,gest(),gt)){S.guardT=gt;if(S.phase===2&&!S.tenir)S.dodgeT=gt;if(S.phase===3||S.tenir)play('shield')}
 }
 function up(){S.held=false;LB.hero.release(S.pl);$('ward').classList.remove('down')}
 /* is the attack stopped at its impact? (a shard of the rain gets a wider grace in Hard) */
@@ -32,27 +34,28 @@ function stops(th){const gr=th&&th.k==='shard'&&S.d.m<1?RAIN.grace:0;
   return LB.hero.stops(S.pl,{graceAdd:gr})}
 /* the Watcher's state over time (phase III: the guard is held while the button is down) */
 function plStep(dt){
-  const p=S.pl,f3=S.phase===3;
-  if(f3)p.stam=1;   // phase III: the shared endurance never trips, the fatigue of the hold is this chapter's (fatStep)
+  const p=S.pl;
+  if(S.tenir&&p.s==='ready'&&!S.held)S.tenir=false;
+  p.stam=1;   // the shared endurance never trips, the fatigue of the hold is this chapter's (fatStep)
   if(LB.hero.step(p,dt,{gesture:gest(),held:S.held})==='broken'){S.broken=gt+PT().broken;say(_('Your guard is broken.','Ta garde est brisée.'))}
   // dodge aimed at a reflection (fooled): the recovery that follows this action is shortened (DG.foolRec); any other end of the action drops the mark
   if(p.fr){if(p.s==='recover'&&p.rk==='act'){p.rd*=DG.foolRec;p.fr=0}else if(p.s!=='act')p.fr=0}
-  S.holding=S.phase===3&&p.s==='act';
-  S.domeT0=S.holding&&S.held?(S.domeT0==null?gt:S.domeT0):null;   // since when the gesture is held (dome of phase III, GUARD_FX.dome)
-  if(f3)fatStep(dt);
+  S.holding=gest()==='hold'&&p.s==='act';
+  S.domeT0=S.holding&&S.held?(S.domeT0==null?gt:S.domeT0):null;   // since when the gesture is held (dome, GUARD_FX.dome)
+  fatStep(dt);
 }
-/* fatigue of the hold (phase III, decision of 6 Nov 2026): continuous time of the held gesture, back to 0 once released for more than FATIGUE.reset s; past
+/* fatigue of the hold (decision of 6 Nov 2026): continuous time of the held gesture, back to 0 once released for more than FATIGUE.reset s; past
    fatMax(difficulty) the dome bursts and the Watcher is out of breath (no block, no hold) for PHARE_DIFF.rest s, no HP lost. No gauge: the dome warns by itself (domeWarn). */
 function fatStep(dt){const p=S.pl,F=S.fat||(S.fat={t:0,rel:0}),max=fatMax(vdk());
   if(S.holding&&S.held){F.t+=dt;F.rel=0}else{F.rel+=dt;if(F.rel>FATIGUE.reset)F.t=0}
   if(F.t>max){const rest=PD().rest;F.t=0;F.rel=0;p.s='recover';p.t=0;p.rd=rest;p.rk='broken';S.holding=false;S.domeT0=null;S.broken=gt+rest;S.domeBurst=gt;MUSIC.fx('foamBurst');
     burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5);play('shatter');say(_('Your guard is broken.','Ta garde est brisée.'))}}
 /* the dome warns when the hold has reached FATIGUE.warn of the max */
-const domeWarn=()=>S.phase===3&&S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
+const domeWarn=()=>!!S.fat&&S.fat.t>=FATIGUE.warn*fatMax(vdk());
 /* opacity 0..1 of the dome of the held guard: no dome for a tap (released before GUARD_FX.dome.delay; the tap draws the block, 18-hero-draw.js), then it fades in; none once released */
-function domeAlpha(){return S.phase===3&&S.holding&&S.domeT0!=null?LB.domeAlpha(gt-S.domeT0):0}
-/* gauge of the action button (decision of 8 Nov 2026, drawn in code, no asset, no text): shown in phase III as soon as the hold is available; fills while the dome
-   is held (domeAlpha), pulses while the first beam waits for the hold (S.learn.th, Easy and Normal). Look: WARD_RING (40-p3-logic.js). */
+function domeAlpha(){return S.holding&&S.domeT0!=null?LB.domeAlpha(gt-S.domeT0):0}
+/* gauge of the action button (decision of 8 Nov 2026, drawn in code, no asset, no text): shown as soon as the hold is available (phase III; phases I and II, when a wave is the next blow); fills while the dome
+   is held (domeAlpha), the button beats while the first wave waits for the hold (LB.leconBouton). Look: WARD_RING (40-p3-logic.js). */
 let wardRingEl=null,wardRingBar=null;
 function wardRing(){
   const w=$('ward');if(!w)return;
@@ -61,10 +64,12 @@ function wardRing(){
     wardRingEl.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;pointer-events:none;display:none;box-shadow:inset 0 0 0 '+R.w+'px rgba('+R.col+','+R.base+')';
     wardRingBar=document.createElement('div');wardRingBar.style.cssText='height:100%;width:0;background:rgba('+R.col+','+R.fill+')';wardRingEl.appendChild(wardRingBar)}
   if(wardRingEl.parentNode!==w){if(getComputedStyle(w).position==='static')w.style.position='relative';w.appendChild(wardRingEl)}   // hud() rewrites the button's text: put the gauge back
-  const on=S.phase===3&&S.mode==='play'&&!S.d.trial;
+  const on=S.mode==='play'&&!S.d.trial&&(S.phase===3||S.holding||viseTenir());
+  const wait=on&&!!(S.learn&&S.learn.th&&!S.holding);
+  LB.leconBouton(wait);
   if(!on){wardRingEl.style.display='none';return}
-  const R=WARD_RING,wait=!!(S.learn&&S.learn.th&&!S.holding),k=wait?1:domeAlpha(),p=wait?R.pulseMin+(1-R.pulseMin)*(.5+.5*Math.sin(rt*2*Math.PI*PULSE_FX.freq/2)):1;
-  wardRingEl.style.display='block';wardRingEl.style.opacity=p.toFixed(3);wardRingBar.style.width=(k*100).toFixed(1)+'%'}
+  const k=wait?1:domeAlpha();
+  wardRingEl.style.display='block';wardRingBar.style.width=(k*100).toFixed(1)+'%'}
 /* where a threat of phase III comes from (to turn the arc of a tap towards it) */
 function threatSrc(th){
   if(th.k==='bolt')return lampPoses(LX,LY,1)[th.side!=null?th.side:th.seed<.5?0:1];
@@ -88,7 +93,7 @@ function success(th,perfect){
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
   if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (52-fx.js), l'arc du héros reste celui de la phase III
   if(ph===1){burst(HX+55,GY-80,perfect?26:14,perfect?'#f2fffb':'#8fe8d8',perfect?7:5,.5);play('block',perfect);MUSIC.fx('clank')}
-  else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
+  else if(ph===2){S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
   else{   // phase III, a tap: an arc of light turned towards the threat, sparks where it hits (drawHero); the dry snap; the onomatopoeia is unchanged
     const G=GUARD_FX.arc,c={x:HX+16,y:GY-80},s=threatSrc(th),a=Math.atan2(s.y-c.y,s.x-c.x);
     S.arc={t0:gt,a,perfect:!!perfect};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}
@@ -116,11 +121,10 @@ const SHOCK={shake:13,hitstop:.16,flash:.45,   // hitstop .11 -> .16 and flash .
      spell-specific impact on her (sound `fx`, `n` warm sparks of colour `col`); timing and riposte rules unchanged */
   hit:{volley:{fx:'impactLight',col:'#fff4be',n:10},echo:{fx:'impactLight',col:'#fff4be',n:10},cri:{fx:'impactLight',col:'#e6d4ff',n:14},dance:{fx:'impactLight',col:'#fff4be',n:10},rain:{fx:'glints',col:'#fff4be',n:12},wail:{fx:'bellChime',col:'#fff1c8',n:8}},
   tint:{2:['#ffffff','#dffcf6','#8fe8d8'],1:['#ffffff','#e2d2ff','#b48cff'],3:['#ffffff','#b8fff4','#4fe0cc']},
-  /* phase III, per form (sound `snd` with `body`, bell or wet fx `fx`, particles `tint` n each of speed `spd`, life `life`, gravity `g`):
-     form I = the tower made of the King, rusted metal and bell (metal sparks, bell ring); form II = the jellyfish's own
-     matter, soft and gelatinous (dull wet sound, translucent splashes that fall back) */
-  form:{1:{snd:'thud',fx:'bellHit',tint:['#ffffff','#ffd9a0','#ff9a4a'],n:[10,16,10],spd:9,life:.6,g:.5},
-        2:{snd:'squelch',fx:'jellyHit',tint:['rgba(210,250,255,.55)','rgba(120,225,255,.45)','rgba(90,190,235,.4)'],n:[8,14,14],spd:5,life:.9,g:.9}}};
+  /* phase III, per form (sound `snd` with `body`, bell or wet fx `fx`): form I = rusted metal and bell, form II = the jellyfish, dull and wet.
+     The splinters and splashes are those of each counter (51-phare-contres.js, 51-fond-contres.js) */
+  form:{1:{snd:'thud',fx:'bellHit'},
+        2:{snd:'squelch',fx:'jellyHit'}}};
 function damageBoss(n){
   n=LB.bossDmg(S.bossHp,rageAt(),n);LB.parfait.contre(n>=2);   // 2 PV = critique (série entière en parfaits) : les éclats gardés frappent une seconde fois   // never below a rage's HP (a perfect counter deals 2: LB.hitDmg)
   S.bossHp=Math.max(0,S.bossHp-n);S.bossFlash=gt;
@@ -129,8 +133,8 @@ function damageBoss(n){
   S.shake=Math.max(S.shake,F.shake*2);S.hitstop=F.hitstop;S.flashHit=F.flash;S.recoil=1;S.punchT=gt;if(S.cnt)MUSIC.fx(RIPOSTE_FX.tail[S.phase]);if(S.phase===3&&S.cnt&&S.cnt.big&&S.bossHp>0){S.wounds=(S.wounds||0)+1;S.woundT=gt;(S.woundTs||(S.woundTs=[])).push(gt)}   // phase III: a big counter leaves a wound that stays (WOUND_FX)   // punch zoom and the boss's resonance (RIPOSTE_FX)
   const FM=S.phase===3?SHOCK.form[S.form===2?2:1]:null,pw=S.bossHp<=0?1.6:1.2;
   play(FM?FM.snd:'thud',pw);MUSIC.fx(FM?FM.fx:[null,'bellHit','crackGlass'][S.phase]);
-  const p=bossCore();if(FM)FM.tint.forEach((c,i)=>burst(p.x,p.y,FM.n[i],c,FM.spd,FM.life,FM.g));else col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
-  if(VH){MUSIC.fx(VH.fx);burst(p.x,p.y,VH.n,VH.col,6,.6)}
+  const p=bossCore(),net=propre();if(!net)col.forEach((c,i)=>burst(p.x,p.y,i?12:10,c,7,.7));(S.rings||(S.rings=[])).push({x:p.x,y:p.y,life:SHOCK.ringLife,c:col[2]});
+  if(VH){MUSIC.fx(VH.fx);if(!net)burst(p.x,p.y,VH.n,VH.col,6,.6)}
   hud();
   if(S.bossHp<=0){S.koFin=S.phase===1&&!!S.cnt&&S.cnt.spell==='finish';S.koFinB=false;S.mode='ko';S.koT=gt;MUSIC.fin();S.threats=[];S.pat=null;S.cnt=null;S.holding=false;play('ko');if(S.phase===2){MUSIC.fx('glassRain');MUSIC.fx('explosion')}
     say([null,_('The Rust Elder collapses.',"L'Ancien de Rouille s'effondre."),_('The Hollow Voice\'s mirror shatters.','Le miroir de la Voix Creuse éclate.'),_('The lantern goes dark.','La lanterne s\'éteint.')][S.phase]);
@@ -140,5 +144,7 @@ function damageBoss(n){
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:16};
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>{S.hitstop=Math.max(S.hitstop||0,d)},choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>{const c=bossCore();return[c.x,c.y]},fixe:()=>LB.motion.reduced()});
+/* matter that flies off under a counter (LB.impact): rusted iron, mirror, wet shell */
+const MAT2=[null,['#8a5a3c','#4a2c22','#ffb070'],['#cfe6ee','#6f8fa6','#ffffff'],['#3f7d84','#1d3f48','#bff6ff']];LB.impact.T.mat=()=>MAT2[S.phase];
 function bossCore(){return S.phase===1?{x:700,y:GY-160}:S.phase===2?{x:730,y:150}:S.form===2?{x:LX,y:ECY}:{x:LX,y:LY}}
 

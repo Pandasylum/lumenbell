@@ -42,3 +42,50 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 ## 22 déc. 2026 · Blessures des rages
 Égarés : `P1.casse`, `S.ble`, `cassees(t)` (`29-egares-bande.js`). Chef : `P2.ramure`, `ramureT` (`38-p2-render.js`) ; la phase III commence bois arraché (`brk:2`, `48-p3-fx.js`). Décision `docs/decisions/2026-12-22-blessures-rages.md`.
+
+- 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+## 23 déc. 2026 · Mort du Cerf
+`FC` (`45-p3-corps.js`) : poses et corps, tout est fonction du temps depuis le contre. `FIN_` (`48-p3-fx.js`) : scène, caméra, Veilleur. Instants : `SP.p3b.ultc.f`. Piège : un sprite cuit par `BN.spr` est rendu à 0 quand la phase libère sa mémoire, vérifier sa largeur avant de le garder. Décision `docs/decisions/2026-12-23-c3-cerf-fin.md`.
+- 23 déc. 2026 : leçon du Promeneur alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+- 23 déc. 2026 : défaites des phases I et II (docs/decisions/2026-12-23-c3-defaites.md) ; `BDS` (29-fin-egares.js) est relevé au dessin : à refaire si un geste ou un corps change.
+
+## 2026-12-23 · Blessures v2 (Égarés, chef)
+- `EB` (dans `25-egares-corps.js`) : écorce arrachée, chemise, visage, racines, posture, choc ; niveau `EB.nb(k)`, `o.nb` le force (cuisson d'avance). `EB.nr` : à la défaite, seules les racines déjà perdues en rage manquent, les autres tombent avec `FIN1`.
+- `RAM.CB` (dans `35-chef-corps.js`) : pièces blessées selon `o.brk` ; défaite et réveil de la phase III compris. Cuites pendant l'arrivée (`chauffe`, `36-chef-masse.js`).
+- Ni PV, ni timing, ni sort changés. Remplace les anciennes racines coupées (`CASSE`, `P1.casse`).
+
+## 2026-12-23 · Sorts, gestes et contres
+- `CTN` (28) : corps des Égarés et du chef aux contres, Marcheur derrière le flanc. `GES` (48) : corps de la souche et du cerf à chaque sort. `LEC` (48) : liane, essaim, fumée, ronde, souffle, charge ; `LEC.dos` = passe derrière le Veilleur. `RVT` (48) : boule renvoyée.
+- `TENIR` (06) : vrai tenir ; `th.vx` ne naît que si la garde est prise avant `th.hs + grace`. Troisième valeur de `ronde.H` et `luc.E`, quatrième de `ves.G` : début de la tenue.
+- Piège : le corps de la phase III se peint après le calcul de la scène ; un état propre à une scène se lit au calcul.
+
+## 2026-12-23 · Rages et derniers assauts
+- `CTN.pend`, `voute`, `pluieF`, `appelle` (28) : ronce de la rage 1 pendue à la voûte (`P1.rage1.coil` garde les instants). `tj3` (40) : charge tenue jusqu'au choc (`rage1c`, `ultc`) ; `ultc.stomp` n'existe plus.
+
+## 2026-12-23 · Entrées
+- `ENT1` (29-egares-bande), `ENT2` (38-p2-render), `ENT3` (48-p3-fx) : tout est fonction du temps depuis `S.cineT0`. Instants maîtres dans 06-tables (`P1.intro`, `P2.intro`, `p3a.reveil`), poses clés à côté du dessin. Sons : `ENT1L`, `ENT2L`, `ENT3L` (84-sfx), déduits des mêmes instants.
+- `VI.villageois` accepte `lp` (buste), `tt` (tête), `mN` et `mF` (mains). `arrivalOf` ne sert plus qu'aux renforts.
+- 23 déc. 2026 : `44-p3-boss.js` et `45-p3-corps.js` sont aussi assemblés dans le C2 (dernier plan de son outro, `CERF3`). Une nouvelle dépendance de ces deux fichiers à une autre table du C3 casse le C2 : l'ajouter dans `81-cerf-ouvre.js` du C2.
+
+## 2026-12-23 · Naissance du cerf
+- `BN.naitre` (45) : la bête et la souche ; `NAI` (48) : caméra, secousses, poussière, Veilleur. Instants : `SP.p3a.naiss` ; sons : `NAISL` (84-sfx). `TRZ.emerge` et `ults.split`, inutilisés, retirés.
+
+## 2026-12-23 · Intro et outro
+- `80-cine.js` : plans dans `intro[0..4]`, `outro[0..5]` ; `suite` (poses), `cam`, `foulee` (le pied posé ne glisse pas). `PERSO.vill` accepte `o.P` {lean, k (genoux), g (main), r} et `o.vide` ; `PERSO.sonneur` : `lean`, `tete`, `leve` ; `DEC.draw` : `o.perso`, peint derrière les bornes.
+
+## 2026-12-23 · Calques du tas
+- `36-chef-masse.js` : `TAS.marge` et `TAS.trop` ; le canvas peut être plus grand que le dessin, la taille utile est `L.w`, `L.h`.
+
+## 2026-12-23 · Tenirs sur la même base (docs/decisions/2026-12-23-c3-tenirs.md)
+- `S.choc` : coup en attente après la casse du dôme ; le bruit du coup l'attend aussi (84-sfx). `S.amb` : la fatigue prévient. `th.pa` : souffle qui passe sur lui, marge `TENIR.passe` ; `th.vu` : un dôme a tenu, même un instant.
+- `CER` (48) : `anneau` pour ce qui tourne, `flot` pour ce qui passe par-dessus ; la passe de derrière se dessine dans `mid` par `CER.dos`. Les deux gardent leurs éléments par difficulté : une clé par scène.
+- `CHB` : où s'arrêtent les bois du cerf. `TB` (38) : la boule du chef relancée ; avant, `ballAt`.
+- Un seul IIFE : une fonction du même nom ailleurs dans le chapitre l'emporte sans erreur. Chercher le nom avant d'en créer un.
+
+24 déc. 2026 : les dernières annonces encore en dur (écorce, fouet, racine, étreinte, glands, dernier assaut des Égarés) sont dans `06-tables.js` (`lead`, `annonceFin`), valeurs inchangées ; tous les sorts comparés avant et après, identiques.
+
+24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : `DG.*.pause` supprimé, `reprise(t,ser)` (`20-p1-logic.js`) vise la pulsation la plus proche ; `plan` ajoute 0,25 s et arrondit au-dessus, d'où ce qu'elle retire.
+
+24 déc. 2026, ouverture (`docs/decisions/2026-12-24-c3-ouverture.md`) : `paintSky`, `paintFar`, `paintWood`, `paintTower`, `paintTrees`, `paintGround`, `paintDebout` sont des `function*` ; à appeler par `yield*` dans un `lay`, jamais seules (rien ne se peindrait).

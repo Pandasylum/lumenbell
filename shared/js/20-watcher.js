@@ -71,6 +71,11 @@ LB.WATCHER_T={
     swing:{k:.0032,max:.32,w:13,z:.32}},
     /* inertie de la lanterne : quand la main va vite, la lanterne penche à l'opposé (k rad par px/s, max rad), puis revient comme un
        ressort (pulsation w rad/s, amortissement z) ; rien en mouvement réduit */
+  /* pas de l'esquive de côté : temps de l'aller (0 à 1) puis du retour (1 à 2) ; ar, av = [levée, posé] de la botte arrière et de la botte avant,
+     baton = le talon du bâton ; pose = où la botte se pose (px, autour de sa place), au recul puis au retour ; leve = hauteur des pas (px) ;
+     cale = petits appuis après le retour (s depuis la retombée), h = leur levée (px) ; recul = distance par défaut (px) */
+  pas:{recul:48,ar:[[0,.55],[1.38,2]],av:[[.2,.88],[1,1.74]],baton:[[.06,.7],[1.12,1.86]],pose:{ar:[-6,-9],av:[5,3]},leve:{ar:[5,6],av:[4,7],baton:5},
+    cale:{av:[.02,.13],ar:[.1,.23],h:4.5,fin:.32}},
   moves:{orb:{T:1.1,dur:2.4},lunge:{T:.68,dur:2.2},ring:{T:.85,dur:2.2},halo:{T:.9,dur:2.6}}
     /* poses orbe, élan, bague, halo : T = instant où la lumière part ou frappe, dur = durée totale (s, depuis le début de la pose) */
 };
@@ -164,10 +169,20 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     o.mx=1.6*Math.sin(t*1.1);o.my=1.6*r;o.mf=v?.95:.12+.08*r;o.lampe=.09*Math.sin(t*2.9-1.2);o.flamme=1+.07*Math.sin(t*11);return o}
   /* riposte : fente, deux mains, tout le poids dans la botte avant */
   function estocA(k,t){const o=A0();o.q=-.06+.24*k;o.iy=1-.09*k;o.tete=.07*k;o.deux=1;o.cnt=1;o.cape=.3*k;o.capeUp=.06*k;o.vent=1+2.5*k;o.lampe=-.18*k;o.by=2*k;return o}
-  /* esquive de côté : ramassé, bond, la botte arrière cherche le sol */
-  function dodgeA(acc,air){const o=A0();
-    o.y=-20*air;o.iy=1-.16*acc+.05*air;o.ix=1+.06*acc-.03*air;o.q=.05*acc;o.cape=-.22*air;o.capeUp=-.22*air;o.vent=1+2*air;o.lampe=.35*air;o.bras=.14*air;o.tete=.1*acc+.08*air;
-    o.pr=-12*air;o.lr=-3*air;o.pv=9*air;o.lv=5*air;return o}
+  /* plongée d'esquive : ramassé */
+  function dodgeA(acc){const o=A0();o.iy=1-.16*acc;o.ix=1+.06*acc;o.q=.05*acc;o.tete=.1*acc;return o}
+  /* esquive de côté, en quatre appuis : la botte arrière va chercher le sol, l'autre pousse puis la rejoint ; au retour, l'avant part et l'arrière suit.
+     Une botte posée ne glisse pas : sa place est calculée au sol, le corps passe au-dessus. k = recul du corps (0 à 1), sens = -1 au retour, R = recul (px, repère du Veilleur) */
+  function pasA(k,sens,R){const o=A0(),P=W.pas,a=2*Math.asin(cl(k))/PI,w=sens<0?2-a:a,D=R*cl(k),
+      pied=(n,l)=>{const s=P[n],i=w<s[1][0]?0:1,u=(w-s[i][0])/(s[i][1]-s[i][0]),p=l?P.pose[n]:[0,0],A=i?-R+p[0]:0,B=i?p[1]:-R+p[0],v=cl(u);return{x:A+(B-A)*ez(v)+D,h:arc(v),v,i}},
+      r=pied('ar',1),f=pied('av',1),b=pied('baton',0),air=Math.min(r.h,f.h),recoit=arc((w-.5)/.95),part=arc(w/.4),retour=arc((w-1.05)/.95);
+    o.pr=r.x;o.lr=P.leve.ar[r.i]*r.h;o.pv=f.x;o.lv=P.leve.av[f.i]*f.h;
+    /* bottes : la pointe pousse et cherche le sol en reculant ; au retour, l'avant se pose par le talon et l'arrière pousse */
+    o.an=r.i?.55*arc(cl((w-1.2)/.6)):.3*r.h;o.av=f.i?-.3*arc(cl(f.v*.5+.5*f.v*f.v)):.5*arc(cl((w-.05)/.6));
+    o.talon=[b.x,-P.leve.baton*b.h];o.til=.05*b.h*(b.i?1:-1);
+    o.iy=1-.07*part-.12*recoit-.045*retour;o.ix=1+.03*recoit;o.by0=-2.5*air;
+    o.q=.06*part+.07*recoit+.13*retour;o.tete=.06*recoit+.05*retour-.04*part;
+    o.cape=-.18*(sens<0?.4:1)*arc(cl(w/1.1));o.capeUp=-.1*air;o.vent=1+1.6*k;o.lampe=.25*Math.sin(PI*w);return o}
   const MOVES={
     orb:t=>{const o=A0(),T=W.moves.orb.T,arm=ez(t/.55)*(1-ez((t-.9)/.14)),jet=ez((t-.95)/.16)*(1-ez((t-1.6)/.55)),rec=choc(t,T,.45,0);
       o.bras=-.34*arm+.46*jet;o.by=-9*arm;o.bx=-4*arm+9*jet;o.lean=-.09*arm+.13*jet-.05*rec;o.sy=1+.04*arm-.06*jet;o.tete=-.12*arm+.08*jet;o.x=-5*rec;
@@ -177,7 +192,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
       o.cape=.42*vit-.14*b;o.capeUp=.12*vit;o.vent=1+3*vit;o.flamme=1+vit;o.lampe=-.15*vit;o.tete=.06*vit;o.vit=vit;return o},
     ring:t=>{const o=A0(),T=W.moves.ring.T,leve=ez(t/.55)*(1-ez((t-.74)/.11)),bas=ez((t-.74)/.11)*(1-ez((t-1.5)/.5)),h=choc(t,T,.4,0);
       o.by=-22*leve+3*bas;o.bras=-.14*leve+.04*bas;o.sy=1+.05*leve-.11*bas;o.sx=1+.06*bas;o.tete=-.1*leve+.14*bas;o.lean=-.04*leve+.06*bas;
-      o.capeUp=-.05*leve+.28*h;o.cape=.2*h;o.vent=1+3*h;o.flamme=1+.4*leve+1.2*h;o.lampe=.18*Math.sin((t-T)*26)*h;o.shake=8*choc(t,T,.2,0);o.leveD=Math.max(leve,bas);return o},
+      o.capeUp=-.05*leve+.28*h;o.cape=.2*h;o.vent=1+3*h;o.flamme=1+.4*leve+1.2*h;o.lampe=.18*Math.sin((t-T)*26)*h;o.shake=8*choc(t,T,.2,0);return o},
     halo:t=>{const o=A0(),T=W.moves.halo.T,m=ez(t/.7),p=ez((t-.85)/.15),fin=1-ez((t-1.9)/.55);
       o.by=-24*m*fin;o.bx=-5*m*fin;o.bras=-.2*m*fin;o.sy=1+.07*m*fin;o.lean=-.1*m*fin-.06*choc(t,T,.6,.2);o.tete=-.18*m*fin;o.capeUp=(.12*m+.18*p)*fin;
       o.cape=.18*p*fin;o.vent=1+3*p*fin;o.flamme=1+(m+p)*fin;o.x=-6*choc(t,T,.7,.3);o.clin=p*fin;o.shake=6*choc(t,T,.4,0);o.r0=ez((t-.2)/.8)*fin;o.p=p;return o}
@@ -185,7 +200,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* ---- dessin (refonte du 21 déc. 2026, docs/decisions/2026-12-21-veilleur.md) : aplats mats, plans nets, une lune froide à gauche, la lanterne chaude à droite.
      Téléphone : aucun filter ni shadowBlur, aucun canvas créé ; chemins (Path2D) et dégradés fixes mis en cache. */
   const PC=new Map(),Pd=d=>{let p=PC.get(d);if(!p){if(PC.size>400)PC.clear();p=new Path2D(d);PC.set(d,p)}return p};
-  const GC=new WeakMap(),grad=(c,k,f)=>{let m=GC.get(c);if(!m){m={};GC.set(c,m)}return m[k]||(m[k]=f())};
+  const GC=new WeakMap(),grad=(c,k,f)=>{if(JN)k+='J';let m=GC.get(c);if(!m){m={};GC.set(c,m)}return m[k]||(m[k]=f())};
   const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
   /* mouvement réduit (préférence du système, lue une fois puis suivie) : flamme fixe, clochette immobile */
   let RM=null;const still=()=>{if(RM===null){RM=false;try{const q=matchMedia('(prefers-reduced-motion: reduce)');RM=q.matches;const f=()=>{RM=q.matches};
@@ -200,41 +215,18 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* pièce : aplat, puis ses plans nets dans sa forme */
   function pc(c,d,fill,planes){const p=Pd(d);c.fillStyle=fill;c.fill(p);if(planes){c.save();c.clip(p);for(let i=0;i<planes.length;i+=2){c.fillStyle=planes[i+1];c.fill(Pd(planes[i]))}c.restore()}}
   function tr(c,d,col,w){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(Pd(d))}
-  /* éclat de lanterne : rayon court entre deux points (halo en traits larges et pâles, sans shadowBlur) */
-  LB.lanternBeam=(c,A,B,w,al)=>{
-    const ln=(col,lw)=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()};
-    c.save();c.lineCap='round';
-    ln('rgba(255,200,110,'+(.14*al)+')',w*4.4);ln('rgba(255,217,102,'+(.5*al)+')',w*1.8);ln('rgba(255,251,227,'+al+')',w*.55);
-    c.fillStyle='rgba(255,226,140,'+(.25*al)+')';c.beginPath();c.arc(B[0],B[1],w*2,0,6.283);c.fill();
-    c.fillStyle='rgba(255,250,238,'+(.8*al)+')';c.beginPath();c.arc(B[0],B[1],w*.9,0,6.283);c.fill();
-    c.restore();
-  };
-  /* bouclier de lumière (ellipse bleue du Chapitre I) devant le Veilleur : x, y = ses pieds ; t = temps écoulé dans l'action,
-     act = durée de l'action (il s'affaiblit sur toute l'action) ; o.plain : sans liseré ni plans (garde de la phase III).
-     Halo en dégradé (plus de shadowBlur), plans nets et liseré sur la face tournée vers l'adversaire. */
-  LB.drawBlock=(c,x,y,t,act,o)=>{
-    const B=W.block,ramp=cl(t/B.ramp),a=(1-B.fade*t/act)*ramp,cx=x+82,cy=y-76,rx=34*(.6+.4*ramp),ry=92*(.8+.2*ramp);
-    c.save();c.globalAlpha=a;
-    c.save();c.translate(cx,cy);c.scale((rx+14)/(ry+14),1);
-    const hg=c.createRadialGradient(0,0,ry*.6,0,0,ry+14);hg.addColorStop(0,'rgba(111,211,255,.22)');hg.addColorStop(1,'rgba(111,211,255,0)');
-    c.fillStyle=hg;c.beginPath();c.arc(0,0,ry+14,0,6.283);c.fill();c.restore();
-    const g=c.createRadialGradient(cx-18,cy,6,cx,cy,ry);
-    g.addColorStop(0,'rgba(111,211,255,.06)');g.addColorStop(.7,'rgba(111,211,255,.2)');g.addColorStop(1,'rgba(191,234,255,.5)');
-    c.fillStyle=g;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.fill();
-    if(!(o&&o.plain)){
-      c.fillStyle='rgba(205,238,255,.22)';c.beginPath();c.ellipse(cx,cy,rx,ry,0,-PI/2,PI/2);c.ellipse(cx,cy,rx*.55,ry,0,PI/2,-PI/2,true);c.fill();
-      c.strokeStyle='#cdeeff';c.lineWidth=2.6;c.beginPath();c.ellipse(cx,cy,rx,ry,0,-PI/2,PI/2);c.stroke();
-      c.strokeStyle='rgba(205,238,255,.55)';c.lineWidth=1.2;c.beginPath();c.ellipse(cx,cy,rx,ry,0,PI/2,PI*1.5);c.stroke();
-      c.strokeStyle='rgba(205,238,255,.45)';c.lineWidth=1;c.beginPath();c.ellipse(cx,cy,rx*.33,ry,0,-PI/2,PI/2);c.stroke();
-    }
-    c.restore();
-  };
   /* incitation du premier bloquer (planche docs/planches/tuto-bloquer.html) : l'ellipse du bouclier en pointillés devant le Veilleur, qui bat doucement ; aucun texte.
      x, y = ses pieds ; time = horloge en s. Même gabarit que LB.drawBlock, aplat et liseré (aucun halo). */
   LB.drawBlockHint=(c,x,y,time)=>{
     const k=.5+.5*Math.sin(time*5.2),cx=x+82,cy=y-76,rx=34,ry=92;
     c.save();c.globalAlpha=.55+.35*k;c.fillStyle='rgba(111,211,255,'+(.07+.07*k)+')';c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.fill();
     c.strokeStyle='#cdeeff';c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,6.283);c.stroke();c.restore();
+  };
+  /* leçon du tenir et du relâcher : l'ombre du dôme en pointillés, qui bat comme le bouclier de la leçon du bloquer. x, y = ses pieds ; r = rayon du dôme du chapitre */
+  LB.drawDomeHint=(c,x,y,time,r)=>{
+    const k=.5+.5*Math.sin(time*5.2);
+    c.save();c.globalAlpha=.55+.35*k;c.fillStyle='rgba(127,214,255,'+(.07+.05*k)+')';c.beginPath();c.arc(x,y,r||LB.DOME_FX.r,Math.PI,0);c.fill();
+    c.strokeStyle='#bff0ff';c.lineWidth=2;c.setLineDash([10,8]);c.stroke();c.restore();
   };
   /* couleur du verre selon l'état du Veilleur (LB.hero) : rouge pendant un appui refusé, allumée, en récupération, au repos */
   LB.watcherLanternCol=(p,lit)=>p&&p.deny>0?(LB.access.get('dalton')?LB.access.T.violet:LB.DENY_COL):lit?W.lantern.lit:p&&p.s==='recover'?W.lantern.recover:W.lantern.idle;
@@ -245,7 +237,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     for(let i=0;i<n*2;i++){const a=rot+i*PI/n,d=i%2?r*k*.62:r*(i%4?1:.72),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;if(!i)c.moveTo(px,py);else if(i%2)qx=px,qy=py;else c.quadraticCurveTo(qx,qy,px,py)}c.quadraticCurveTo(qx,qy,x+Math.cos(rot)*r*.72,y+Math.sin(rot)*r*.72);c.closePath();c.fill()}
   /* éclats projetés : t = secondes depuis le choc (vie W.anim.dust), v = vitesse, gv = gravité */
   function shards(c,x,y,t,n,cols,v,seed,gv){const D=W.anim.dust;if(t<0||t>D)return;let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-    for(let i=0;i<n;i++){const a=-PI*.5+(r()-.5)*4,sp=v*(.4+r()),px=x+Math.cos(a)*sp*t,py=Math.min(1.5,y+Math.sin(a)*sp*t+gv*t*t),d=(3+r()*7)*ZR*(1-t/D),q=r()*6+t*9;
+    for(let i=0;i<n;i++){const a=-PI*.5+(r()-.5)*4,sp=v*(.4+r()),px=x+Math.cos(a)*sp*t,py=Math.min(y+1.5,y+Math.sin(a)*sp*t+gv*t*t),d=(3+r()*7)*ZR*(1-t/D),q=r()*6+t*9;
       c.fillStyle=cols[i%cols.length];c.beginPath();c.moveTo(px+Math.cos(q)*d,py+Math.sin(q)*d);c.lineTo(px+Math.cos(q+2.2)*d,py+Math.sin(q+2.2)*d);
       c.lineTo(px+Math.cos(q+4)*d*.7,py+Math.sin(q+4)*d*.7);c.closePath();c.fill()}}
   /* derrière le Veilleur : la lanterne s'ouvre en gerbe (Lx, Ly) : longues lames de lumière effilées, puis un foyer peint au cœur */
@@ -292,9 +284,9 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(pose==='down')return downA(t);
     if(pose==='counter')return estocA(k,t);
     const acc=arc(u/(2*W.anim.crouch));
-    if(pose==='dodgeSide')return dodgeA(acc,arc(k)*(s.dir<0?.35:1));
+    if(pose==='dodgeSide')return pasA(k,s.dir,(o.recul||W.pas.recul)/((o.scale||1)*(o.body&&o.body.s||1)));
     if(pose==='hurt')return hurtA(u,t);
-    if(pose==='dodgeDown'){const A=dodgeA(acc,0),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
+    if(pose==='dodgeDown'){const A=dodgeA(acc),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
     return br===false?Object.assign(A0(),{vent:0}):idleA(t);
   }
   /* ombre du Veilleur au sol (menus et cinématiques), commune à tous les chapitres : x, y = ses pieds ; a = opacité */
@@ -326,17 +318,17 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const u=[(e[0]-k[0])/RG.ti,(e[1]-k[1])/RG.ti],n=[-u[1],u[0]],at=(d,w)=>[k[0]+u[0]*d+n[0]*w,k[1]+u[1]*d+n[1]*w];
     const cu=loin?'#3d2829':KP.cuir,a=at(2,6.2),b=at(2,-6.2),g=at(12,5.4),d=at(12,-4.6);
     c.save();c.translate(e[0],e[1]);c.rotate(an);
-    c.fillStyle=cu;c.fill(Pd('M-5 -6L-6.2 3Q-7 6 -6 7.6L13.6 7.6Q15 3.4 8.6 1.6Q4.6 .4 4.4 -6Z'));
+    c.fillStyle=cu;c.fill(Pd(JN?JN.botte:'M-5 -6L-6.2 3Q-7 6 -6 7.6L13.6 7.6Q15 3.4 8.6 1.6Q4.6 .4 4.4 -6Z'));
     c.fillStyle='rgba(255,206,150,'+(loin?.2:.3+.2*rim)+')';c.fill(Pd('M4 -2Q5 .8 8.6 1.8Q14.2 3.6 13.8 5.4Q8 3 3.2 2.6Z'));
-    c.fillStyle='#150d18';c.fill(Pd('M-6.7 5.7H14.3L13.7 8H-6.2Z'));c.fillStyle=KP.laiton;c.globalAlpha*=loin?.55:.9;c.fill(Pd('M-6 1.4L-1 -.6L-.6 1.2L-6.3 3.4Z'));c.globalAlpha/=loin?.55:.9;c.restore();
+    c.fillStyle='#150d18';c.fill(Pd('M-6.7 5.7H14.3L13.7 8H-6.2Z'));c.fillStyle=JN?cu:KP.laiton;c.globalAlpha*=loin?.55:.9;c.fill(Pd('M-6 1.4L-1 -.6L-.6 1.2L-6.3 3.4Z'));c.globalAlpha/=loin?.55:.9;c.restore();
     /* tige */
-    c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(g[0],g[1],e[0]-5,e[1]+1);c.lineTo(e[0]+4.6,e[1]-1);c.quadraticCurveTo(d[0],d[1],b[0],b[1]);c.closePath();c.fillStyle=cu;c.fill();
+    c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(g[0],g[1],e[0]-5,e[1]+1);c.lineTo(e[0]+4.6,e[1]-1);c.quadraticCurveTo(d[0],d[1],b[0],b[1]);c.closePath();c.fillStyle=JN?(loin?JN.linL:JN.lin):cu;c.fill();
     c.save();c.clip();c.strokeStyle='rgba(14,6,18,.5)';c.lineWidth=5.4;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(g[0],g[1],e[0]-5,e[1]);c.stroke();
     c.strokeStyle='rgba(255,206,150,'+(loin?.18:.26+.24*rim)+')';c.lineWidth=2.4;c.beginPath();c.moveTo(b[0],b[1]);c.quadraticCurveTo(d[0],d[1],e[0]+4.6,e[1]);c.stroke();
     c.strokeStyle='rgba(20,8,16,.5)';c.lineWidth=1.1;c.beginPath();for(const v of[9,13,17]){const p=at(v,4),q=at(v+1.6,-3.5);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}c.stroke();c.restore();
     /* genouillère d'acier */
-    c.save();c.translate(k[0],k[1]);c.rotate(Math.atan2(u[1],u[0])-PI/2);c.fillStyle=loin?'#262e56':KP.acier;c.fill(Pd('M-6.4 -4Q0 -8 6.8 -4.4Q8 1 4.6 5Q0 7.6 -4.8 5Q-7.8 1 -6.4 -4Z'));
-    c.fillStyle=loin?'rgba(143,157,219,.22)':'rgba(160,176,240,.5)';c.fill(Pd('M.6 -6Q5 -6 6.8 -4.4Q8 1 4.6 5Q4 0 .6 -6Z'));tr(c,'M-5.4 4.4Q0 7.4 5 4.6',KP.laiton,1);c.restore();
+    if(!JN){c.save();c.translate(k[0],k[1]);c.rotate(Math.atan2(u[1],u[0])-PI/2);c.fillStyle=loin?'#262e56':KP.acier;c.fill(Pd('M-6.4 -4Q0 -8 6.8 -4.4Q8 1 4.6 5Q0 7.6 -4.8 5Q-7.8 1 -6.4 -4Z'));
+    c.fillStyle=loin?'rgba(143,157,219,.22)':'rgba(160,176,240,.5)';c.fill(Pd('M.6 -6Q5 -6 6.8 -4.4Q8 1 4.6 5Q4 0 .6 -6Z'));tr(c,'M-5.4 4.4Q0 7.4 5 4.6',KP.laiton,1);c.restore()}
     return k}
   /* ---- cape : tissu de 3 chaînes de 7 points (verlet), accroché aux épaules, poussé par le vent, posé au sol ---- */
   const CN=7,CL=[17.5,17,14.5];
@@ -358,7 +350,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const R=j=>p.slice(j*CN,j*CN+CN),K0=R(0),K1=R(1),K2=R(2),mi=(A,B,k)=>A.map((a,i)=>[a[0]+(B[i][0]-a[0])*k,a[1]+(B[i][1]-a[1])*k]),z=CN-1,
       hem=()=>{const a=K0[z],b=K1[z],d=K2[z];c.quadraticCurveTo((a[0]+b[0])/2+5,(a[1]+b[1])/2+2,b[0],b[1]);c.quadraticCurveTo((d[0]+b[0])/2+6,(d[1]+b[1])/2+1,d[0],d[1])},
       form=()=>{c.beginPath();crb(c,K0,1);hem();crb(c,K2.slice().reverse(),0);c.closePath()};
-    form();c.fillStyle=grad(c,'cape3',()=>lin(c,6,-90,-96,-14,[[0,KP.cape0],[.55,'#1a2156'],[1,KP.cape1]]));c.fill();
+    form();c.fillStyle=grad(c,'cape3',()=>lin(c,6,-90,-96,-14,[[0,KP.cape0],[.55,JN?JN.doublure:'#1a2156'],[1,KP.cape1]]));c.fill();
     c.save();c.clip();
     /* pan du dessous, dans l'ombre */
     c.fillStyle='rgba(5,6,26,.55)';c.beginPath();const lo=mi(K1,K2,.35);crb(c,lo,1);crb(c,K2.slice().reverse(),0);c.closePath();c.fill();
@@ -374,7 +366,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* de face (demi-tour) : on voit la doublure, dans l'ombre */
     if(dbl>.01){c.fillStyle='rgba(6,7,30,'+.5*dbl+')';c.fillRect(-150,-120,300,130)}
     /* galon de laiton au bord */
-    c.strokeStyle='rgba(214,172,96,.85)';c.lineWidth=2;c.beginPath();const u=(K,q)=>{const a=K[z],b=K[z-1],l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[a[0]-(a[0]-b[0])/l*q,a[1]-(a[1]-b[1])/l*q]},a=u(K0,4.5),b=u(K1,4.5),d=u(K2,4.5);
+    c.strokeStyle=JN?JN.ourlet:'rgba(214,172,96,.85)';c.lineWidth=2;c.beginPath();const u=(K,q)=>{const a=K[z],b=K[z-1],l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[a[0]-(a[0]-b[0])/l*q,a[1]-(a[1]-b[1])/l*q]},a=u(K0,4.5),b=u(K1,4.5),d=u(K2,4.5);
     c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+b[0])/2+5,(a[1]+b[1])/2+2,b[0],b[1]);c.quadraticCurveTo((d[0]+b[0])/2+6,(d[1]+b[1])/2+1,d[0],d[1]);c.stroke();c.restore();
     c.strokeStyle='rgba(168,184,255,.75)';c.lineWidth=1.3;c.lineCap='round';c.beginPath();crb(c,K0,1);c.stroke()}
   /* ---- lanterne : cage de laiton à trois vitres en ogive, toit à deux pentes, clochette sous le socle ; x, y = centre de la lumière ---- */
@@ -472,22 +464,24 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     membre(c,S,E,P,[6.6,6,4.6],loin?'#1a2254':'#273171','rgba(5,6,28,.5)','rgba(124,142,228,'+(loin?.35:.5)+')',cote);
     /* canon de cuir à deux liens de laiton, évasé vers le coude */
     const at=(d,w)=>[E[0]+u[0]*d+n[0]*w,E[1]+u[1]*d+n[1]*w],L=r-4,a=at(L*.3,6.4),b=at(L*.3,-6.4),d=at(L,-4.4),e=at(L,4.4);
-    c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fillStyle=KP.cuir;c.fill();c.save();c.clip();
+    c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fillStyle=JN?JN.lin:KP.cuir;c.fill();c.save();c.clip();
     const lo=cote>0?[b,d]:[a,e],hi=cote>0?[a,e]:[b,d];c.strokeStyle='rgba(16,6,18,.5)';c.lineWidth=5;c.beginPath();c.moveTo(lo[0][0],lo[0][1]);c.lineTo(lo[1][0],lo[1][1]);c.stroke();
     c.strokeStyle='rgba(255,210,150,'+(.3+.35*rim)+')';c.lineWidth=2.4;c.beginPath();c.moveTo(hi[0][0],hi[0][1]);c.lineTo(hi[1][0],hi[1][1]);c.stroke();
-    c.strokeStyle=KP.laiton;c.lineWidth=1.5;c.lineCap='butt';c.beginPath();for(const v of[.42,.9]){const p=at(L*v,7),q=at(L*v,-7);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}c.stroke();c.restore();
+    c.strokeStyle=JN?JN.linS:KP.laiton;c.lineWidth=JN?1.1:1.5;c.lineCap='butt';c.beginPath();for(const v of JN?JN.tours:[.42,.9]){const p=at(L*v,7),q=at(L*v,-7);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}c.stroke();c.restore();
     return{E,H:Q,u}}
   /* contre-jour, de dos (outro du Chapitre I : le Veilleur regarde le phare) : une seule encre, cape au vent, lanterne allumée dans sa crosse */
-  function back(c,x,y,o,lamp,t){const ink=o.ink,k=o.scale||1,w=still()?0:Math.sin(t*1.9)*2.4,v=still()?0:Math.sin(t*1.9-1.1)*3,r=still()?0:Math.sin(t*1.9+.8)*.5,
+  /* facultatif, il marche dans l'image : pas [levée du pied gauche, du droit] (0 à 1), houle et pench (corps qui monte, qui penche), bat (hauteur du bâton), vent (cape rabattue vers la gauche) */
+  function back(c,x,y,o,lamp,t){const ink=o.ink,k=o.scale||1,vn=o.vent||0,w=still()?0:Math.sin(t*1.9)*2.4-vn*(9+5*Math.sin(t*5.3)),v=still()?0:Math.sin(t*1.9-1.1)*3-vn*(9+6*Math.sin(t*5.3-1.3)),r=still()?0:Math.sin(t*1.9+.8)*.5,
       F=(p,col)=>{c.fillStyle=ink||col;c.fill(typeof p==='string'?Pd(p):p)},
       cp=new Path2D(`M-9 -90C-20 -88 -23 -80 -24 -70C-28 -48 ${-34+w} -28 ${-42+w} ${-8+v*.4}Q${-26+w} -2 ${-12+w*.5} -6Q4 -1 20 -7C23 -32 25 -52 24 -70C24 -80 20 -88 9 -90Z`),
       hood='M-14 -84C-18.4 -102 -16 -120 -5 -128Q1 -133 8 -127C17 -119 18.4 -102 14 -84Q0 -78 -14 -84Z';
     c.save();c.translate(x,y);if(k!==1)c.scale(k,k);c.lineCap='round';c.lineJoin='round';
-    F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);
-    if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}
+    if(o.pas&&!ink){[['M-13 -20H-3V1H-15Q-15 -3 -12 -5Z','M-15 -1.4H-3V1.4H-15Z','M-12.4 -15.4H-3.4'],['M4 -20H14V-5Q17 -3 17 1H4Z','M4 -1.4H17V1.4H4Z','M4.4 -15.4H13.6']].forEach((q,i)=>{c.save();c.translate(0,-7*o.pas[i]);F(q[0],KP.cuir);F(q[1],'#150d18');tr(c,q[2],KP.laiton,1.6);c.restore()});c.translate(0,o.houle||0);c.rotate(o.pench||0)}
+    else{F('M-13 -20H-3V1H-15Q-15 -3 -12 -5ZM4 -20H14V-5Q17 -3 17 1H4Z',KP.cuir);
+      if(!ink){F('M-15 -1.4H-3V1.4H-15ZM4 -1.4H17V1.4H4Z','#150d18');tr(c,'M-12.4 -15.4H-3.4M4.4 -15.4H13.6',KP.laiton,1.6)}}
     /* bras du bâton (derrière la cape), hampe, main */
     c.translate(0,r*.6);
-    if(!ink){const sb=[31,0-r*.6],st=[44,-139];hampe(c,sb,st,o.glow==null?.5:o.glow,o.lanternCol||W.lantern.idle,-.06+w*.02,lamp)}
+    if(!ink){const sb=[31,0-r*.6+(o.bat||0)],st=[44,-139+(o.bat||0)];hampe(c,sb,st,o.glow==null?.5:o.glow,o.lanternCol||W.lantern.idle,-.06+w*.02,lamp)}
     c.strokeStyle=ink||KP.rob;c.lineWidth=9;c.beginPath();c.moveTo(18,-78);c.quadraticCurveTo(26,-66,33,-68);c.stroke();
     if(!ink){tr(c,'M19 -81Q27 -70 33 -71.6','rgba(150,166,240,.55)',1.4);tr(c,'M30.4 -72.6L31.6 -63.6',KP.laiton,2.4);
       c.fillStyle=KP.peau;c.beginPath();c.ellipse(36.4,-67.6,4.6,4.4,.1,0,6.283);c.fill();tr(c,'M34.4 -66.4H40M34.8 -69H40',KP.peauS,.9)}
@@ -509,6 +503,9 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
       c.translate(38,-146);c.rotate(.06);c.save();c.scale(-1,1);tr(c,'M0 50C0 37 -20 34 -20.6 10C-21 -14 -15 -33 -2.4 -35.4C3 -36 4.4 -32 1.4 -30.6',ink,4);c.restore();LANT(c,0,0,o.glow==null?.7:o.glow,W.lantern.idle,-.06+w*.02,lamp)}
     c.restore();const L=ink?[38,-146]:[44,-139];return{lx:x+L[0]*k,ly:y+L[1]*k,shake:0}}
   /* ---- le Veilleur entier ; G = image de la pose (repère du sol), m = mémoire (cape, ressorts) ; baton(fn) dessine la hampe et la lanterne ---- */
+  /* autre tenue, même squelette, mêmes poses, mêmes temps (cour d'entraînement du hub, site/src/js/09-cour-jeune.js) : opt.jeune, et LB.JEUNE(outils) -> les pièces redessinées. Absent d'un chapitre : rien ne change */
+  let JN=null,JF=null;const KPA=Object.assign({},KP),CLA=CL.slice();
+  const jeune=o=>{const j=o&&o.jeune&&LB.JEUNE?JF||(JF=LB.JEUNE({KP,Pd,pc,tr,lin,grad,ez,nr,mixA,rgbOf,still,W,PI,clk:()=>clk})):null;if(j===JN)return;JN=j;Object.assign(KP,KPA,j?j.KP:null);(j?j.CL:CLA).forEach((v,i)=>{CL[i]=v})};
   function veilleur(c,G,m,t,dt,wx,rim,mL,far,baton){
     const HP=[2+G.q*26,RG.hip+(1-G.iy)*105+G.by0+G.souffle*-.25],ta=G.q*.95+m.tw,ca=Math.cos(ta),sa=Math.sin(ta),br=1+G.souffle*.006,
       T=p=>[HP[0]+p[0]*ca-p[1]*br*sa,HP[1]+p[0]*sa+p[1]*br*ca],loc=(f)=>{c.save();c.translate(HP[0],HP[1]);c.rotate(ta);c.scale(1,br);f();c.restore()};
@@ -528,7 +525,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* geste trop loin pour le bras : c'est le bâton qui vient à la main, jamais la main qui le quitte */
     let hN2=far?SN:tient(SN,long(G.h,-68*G.cnt),RG.bN[0]+RG.bN[1]-1.5);{const ex=SN[0]-hN2[0],ey=SN[1]-hN2[1],d=Math.hypot(ex,ey),k=(d-RG.bN[0]-RG.bN[1]+1.5)/d;if(k>.001){const mv=p=>[p[0]+ex*k,p[1]+ey*k];hN2=mv(hN2);G=Object.assign({},G,{h:mv(G.h),sb:mv(G.sb),st:mv(G.st)})}}
     const pF=tient(SF,long(G.h,far?0:-21*(1-G.cnt)-27*G.cnt),38.5),fr=T(mL),k2=far?1:G.deux,hF2=[fr[0]+(pF[0]-fr[0])*k2,fr[1]+(pF[1]-fr[1])*k2];
-    const BF=bras(c,SF,hF2,RG.bF,1,true,rim,-1);if(k2<.9)mainL(c,[BF.H[0]-BF.u[0]*2,BF.H[1]-BF.u[1]*2],BF.u,G.mf+(1-G.mf)*k2);
+    const BF=bras(c,SF,hF2,RG.bF,1,true,rim,-1);if(k2<.9)mainL(c,[BF.H[0]-BF.u[0]*2,BF.H[1]-BF.u[1]*2],BF.u,G.mf+(1-G.mf)*k2);if(JN&&JN.main)JN.main(c,BF.H,BF.u);
     /* jupe de la tunique : suit les genoux */
     const w0=T([-12,-5]),w1=T([15,-5]),bas=Math.min(-5.5,Math.max(kN[1],kF[1])+1.5),xa=Math.min(kN[0]-10,HP[0]-14),xb=Math.max(kF[0]+7,HP[0]+15),sw=m.jx,gx=Math.max(w1[0]+3+sw*.2,kF[0]+13),gy=Math.min((w1[1]+bas)/2,kF[1]-4);
     const jup=()=>{c.beginPath();c.moveTo(w0[0],w0[1]);c.quadraticCurveTo(w0[0]-3+sw*.2,(w0[1]+bas)/2,xa+sw*.6,bas+1);c.quadraticCurveTo((xa*2+xb)/3+sw,bas+4.6,(xa+xb)/2+sw,bas+1);c.quadraticCurveTo((xa+xb*2)/3+sw,bas+4,xb+sw*.8,bas-2);c.quadraticCurveTo(gx,gy,w1[0],w1[1]);c.closePath()};
@@ -548,9 +545,9 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.strokeStyle='rgba(255,250,226,.75)';c.lineWidth=2.2;c.beginPath();c.moveTo(p1[0]-1.4,p1[1]);c.lineTo(q1[0]-1.4,q1[1]);c.quadraticCurveTo(q1[0]+tb*.15-.4,(q1[1]+b1[1])/2,b1[0]-1.4,b1[1]);c.stroke();c.restore();
     c.strokeStyle='rgba(201,154,82,.95)';c.lineWidth=1.3;c.lineJoin='miter';c.beginPath();c.moveTo(b0[0]+.8,b0[1]-2.4);c.lineTo(bm[0],bm[1]-2.6);c.lineTo(b1[0]-.6,b1[1]-2.4);c.stroke();
     /* emblème sur le pan, sous la ceinture : il suit le tissu */
-    {const m0=[(q0[0]+q1[0])/2,(q0[1]+q1[1])/2],k=.56,ex=m0[0]+(bm[0]-m0[0])*k*.82,ey=m0[1]+(bm[1]-m0[1])*k,h=Math.max(.5,Math.min(1,(bm[1]-m0[1])/33));c.save();c.translate(ex,ey);c.rotate(Math.atan2(-(bm[0]-m0[0])*.8,bm[1]-m0[1]));c.scale(.92*h,.92*h);c.translate(-8.3,18.4);
+    if(!JN){const m0=[(q0[0]+q1[0])/2,(q0[1]+q1[1])/2],k=.56,ex=m0[0]+(bm[0]-m0[0])*k*.82,ey=m0[1]+(bm[1]-m0[1])*k,h=Math.max(.5,Math.min(1,(bm[1]-m0[1])/33));c.save();c.translate(ex,ey);c.rotate(Math.atan2(-(bm[0]-m0[0])*.8,bm[1]-m0[1]));c.scale(.92*h,.92*h);c.translate(-8.3,18.4);
       c.lineCap='round';c.lineJoin='round';c.strokeStyle=KP.encre;c.lineWidth=1.4;c.stroke(Pd('M5.2 -20.4H11.4L12.4 -13.6H4.4ZM4 -20.4L8.3 -24.6L12.6 -20.4'));c.beginPath();c.arc(8.3,-26,1.4,0,6.283);c.stroke();c.fillStyle='#e0913a';c.fill(Pd('M8.3 -19.4Q10.4 -16.6 8.3 -14.6Q6.2 -16.6 8.3 -19.4Z'));c.restore()}
-    loc(()=>{
+    loc(()=>{if(JN)return JN.corde(c);
       /* ceinture et boucle */
       pc(c,'M-13.4 -8Q2 -3.6 16.4 -8L16 -2.4Q2 2.2 -13 -2.4Z',KP.cuir,['M-14 -8Q2 -3.6 17 -8L17 -6.4Q2 -2 -14 -6.4Z','rgba(255,206,150,.45)','M-14 -10H-6L-5 3H-14Z','rgba(14,5,16,.5)']);
       pc(c,'M4.6 -8.2H12V.6H4.6Z',KP.laiton,['M4.6 -8.2H12V-6.4H4.6Z',KP.laitonL]);c.fillStyle=KP.cuirS;c.fillRect(6.5,-5.6,3.6,4)});
@@ -559,14 +556,14 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
         ['M-20 -30C-20 -42 -9 -49 4 -49L6 -44C-6 -44 -13 -38 -14 -28Z','rgba(126,144,232,.4)','M11 -49L25 -48V-30L11.4 -31C13 -36 13 -43 11 -49Z','rgba(6,7,30,.42)','M-8 -21C-4 -28 -3 -34 -4 -40L2 -40C3 -32 1 -26 -2 -21Z','rgba(6,7,30,.4)']);
       tr(c,'M-18.6 -28.4C-15 -24.6 -9 -23.4 -5 -23.8C2 -24.4 7.4 -27.6 10.6 -32.6L12 -33C15 -30.6 19 -30.4 22 -33.6',KP.laiton,1.4);
       c.strokeStyle='rgba(255,222,150,'+(.35+.5*rim)+')';c.lineWidth=1.3;c.stroke(Pd('M15 -46.4C20 -43.6 22.8 -39 23 -34'))});
-    mant();
-    loc(()=>{c.fillStyle=KP.laitonS;c.beginPath();c.arc(9.6,-36,4,0,6.283);c.fill();c.fillStyle=KP.laiton;c.beginPath();c.arc(9.6,-36.3,3.2,0,6.283);c.fill();c.fillStyle='#ffce6a';c.beginPath();c.arc(9.9,-36.6,1.6,0,6.283);c.fill()});
+    if(JN)loc(()=>JN.mant(c,rim));else mant();
+    if(!JN)loc(()=>{c.fillStyle=KP.laitonS;c.beginPath();c.arc(9.6,-36,4,0,6.283);c.fill();c.fillStyle=KP.laiton;c.beginPath();c.arc(9.6,-36.3,3.2,0,6.283);c.fill();c.fillStyle='#ffce6a';c.beginPath();c.arc(9.9,-36.6,1.6,0,6.283);c.fill()});
     /* tête */
-    const N=T([4,-42]);c.save();c.translate(N[0],N[1]);c.rotate(ta*.35+G.tete+m.hd);tete(c,rim,G.clin,G.flamme);c.restore();
+    const N=T([4,-42]);c.save();c.translate(N[0],N[1]);c.rotate(ta*.35+G.tete+m.hd);(JN?JN.tete:tete)(c,rim,G.clin,G.flamme);c.restore();
     /* bâton ; doigts de la main du fond quand elle le tient ; bras de devant, qui passe devant tout */
     baton(G);if(k2>=.9)poing(c,BF.H,an,1);
     const B=bras(c,SN,far?T([-9+mL[0]*.2,8+mL[1]*.4]):hN2,RG.bN,1,false,rim*.8,far?1:-1);if(far)mainL(c,[B.H[0]-B.u[0]*2,B.H[1]-B.u[1]*2],B.u,G.mf);else poing(c,B.H,an,1);
-    const ea=Math.atan2(B.E[1]-SN[1],B.E[0]-SN[0])-PI/2;c.save();c.translate(SN[0],SN[1]);c.rotate(ta+(ea-ta)*.24);
+    const ea=Math.atan2(B.E[1]-SN[1],B.E[0]-SN[0])-PI/2;c.save();c.translate(SN[0],SN[1]);c.rotate(ta+(ea-ta)*.24);if(JN){JN.ep(c,rim);c.restore();return}
     pc(c,'M-9.4 1C-9.6 9 -4 12.6 1 12.4C6 12 9 8 8.6 1Z',KP.acierS,['M-9.4 6C-6 12 4 13 9 5L9 14H-10Z','rgba(143,157,219,.25)']);tr(c,'M-8.4 7.4C-5 12.4 4.6 12.8 8 6.4',KP.laiton,1.2);
     pc(c,'M-10.6 2.6C-12 -7 -5 -11.4 1 -11C8 -10.6 11.4 -4.6 10 2.4C6 7.6 -6 8 -10.6 2.6Z',KP.acier,['M-11 0C-12 -8 -5 -12 1 -11.6C4 -11.4 6 -10 7.6 -8C0 -9 -6 -6 -7.4 3Z','rgba(178,194,255,.55)','M-9 3C-3 5 5 4 10 -2L11 9H-9Z','rgba(6,7,30,.42)']);
     tr(c,'M-9.8 3C-5.4 7 5.4 6.8 9.4 2.4',KP.laiton,1.5);tr(c,'M-10 -2C-9.6 -8 -4 -10.8 1 -10.4','rgba(200,212,255,.9)',1);tr(c,'M.6 -10.6C2.6 -6 2.4 -1 .4 5.6','rgba(6,7,30,.5)',1.1);tr(c,'M1.8 -10.4C3.8 -6 3.6 -1 1.6 5.4','rgba(200,212,255,.4)',.8);c.restore();
@@ -575,7 +572,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* ==== demi-tour du Veilleur, 2.5D dessinée : trois dessins de chaque pièce (trois quarts, face, trois quarts opposé) et leurs poses intermédiaires ====
      La tête part d'abord, le bâton se lève et passe devant lui dans la même main, le buste puis le bassin suivent, les bottes se replacent une à une,
      la cape passe derrière lui et retombe. LB.watcherTour() : état du demi-tour d'un Veilleur ; LB.drawWatcherTour le dessine, face = 1 (droite) ou -1 (gauche). */
-  const TV=LB.WATCHER_TOUR_T={a0:32,                             /* trois quarts de départ (degrés) ; l'arrivée est son symétrique */
+  const TV={a0:32,                             /* trois quarts de départ (degrés) ; l'arrivée est son symétrique */
     /* pièce : [retard, durée] (s) */
     tete:[0,.5],baton:[.04,.62],buste:[.08,.62],bassin:[.13,.6],pied1:[.1,.32],pied2:[.4,.32],cape:[.16,.78],
     fin:.94,leve:6,pas:5,                                          /* durée totale (s) ; levée du bâton, d'une botte (px) */
@@ -785,7 +782,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* x, y = pieds ; k = échelle ; N = LB.watcherTour ; même retour que LB.drawWatcher. Hors du demi-tour : le dessin du jeu, inchangé */
   LB.drawWatcherTour=(c,x,y,k,N,pose,t,opt)=>{const on=N.at(t),f=on?1:N.dir;c.save();c.translate(x,y);c.scale(f*k,k);const r=LB.drawWatcher(c,0,0,pose,t,Object.assign({},opt,on||N.fini?{tour:N}:{},{far:!on&&f<0}));c.restore();return{lx:x+r.lx*f*k,ly:y+r.ly*k,shake:r.shake}};
 
-  LB.drawWatcher=(c,x,y,pose,t,opt)=>{
+  LB.drawWatcher=(c,x,y,pose,t,opt)=>{jeune(opt);
+    const tenue=LB.contre.tient(c,x,pose,opt);if(tenue){pose='block';opt=tenue}   /* coup arrêté : la garde reste levée le temps de l'encaisser (27-contre.js) */
     const o=opt||{},k=o.k==null?1:o.k,P=LB.WATCHER_POSES[pose]||LB.WATCHER_POSES.idle,g=Object.assign({},P(k,o,t||0));
     t=t||0;clk=t;
     for(const n in o)if(o[n]!==undefined&&n!=='k')g[n]=o[n];
@@ -800,13 +798,14 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(o.anim!==false){s=slot(c,o.id!=null?o.id:Math.round(x/64));const nf=t>s.lt+1e-6;
       if(t<s.lt-1e-6||t-s.lt>.25){s.pose=pose;s.t0=t;s.bl=null;s.ev.length=0;s.dir=0;s.lk=k;s.sw=s.sv=0;s.px=null}
       else if(nf&&pose!==s.pose){
-        if(s.fin&&!rm){const TO=W.anim.to;s.bl={f:s.fin,t0:t,d:TO[pose]!=null?TO[pose]:TO.def,cut:1,land:!!DODGE[s.pose]&&pose==='idle'}}
+        if(s.fin&&!rm){const TO=W.anim.to;s.bl={f:s.fin,t0:t,d:TO[pose]!=null?TO[pose]:TO.def,cut:1,land:!!DODGE[s.pose]&&pose==='idle',cale:s.pose==='dodgeSide'&&pose==='idle'}}
         if(DODGE[pose]&&!rm)s.ev.push([t,s.fin?s.fin.fx:0]);
         s.pose=pose;s.t0=t;s.dir=0;s.lk=k}
       else if(nf&&pose==='dodgeSide'){const dk=k-s.lk;if(dk>1e-4)s.dir=1;else if(dk<-1e-4){if(s.dir===1&&s.fin&&!rm)s.ev.push([t,s.fin.fx]);s.dir=-1}s.lk=k}
       s.lt=Math.max(s.lt,t);while(s.ev.length&&t-s.ev[0][0]>W.anim.dust)s.ev.shift()}
     const A=curves(pose,k,t,o,s&&AUTO[pose]?s:null,rm,s?t-s.t0:0);
     if(o.anim&&typeof o.anim==='object')Object.assign(A,o.anim);
+    LB.contre.corps(c,x,pose,o,A);if(o.apres)o.apres(A);
     /* géométrie finale : le geste (bras, bx, by) tourne la main et le bâton autour du pivot, le souffle lève le haut du corps ;
        l'épaule reste fixe (bord du mantelet), le bras s'y accroche */
     const sc=g.scale||1,bd=g.body,bs=bd?(bd.s||1):1,bdy=bd?(bd.dy||0):0;
@@ -843,7 +842,10 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
         for(const [p,l] of[['pr','lr']])G[l]+=Math.min(1,Math.abs(F[p]-f[p])/6)*AP.leve*arc(e)}
       const r=b.land?arc((t-b.t0)/W.anim.land):0;
       if(r>0){if(G===F)G=Object.assign({},F);G.iy*=1-.13*r;G.ix*=1+.06*r;G.cape+=.2*r;G.capeUp+=.1*r;G.lampe-=.22*r}
-      if(e>=1&&(!b.land||t-b.t0>=W.anim.land))s.bl=null}
+      /* deux petits appuis, puis le bâton : il reprend sa garde sans que les bottes glissent */
+      if(b.cale){const C=W.pas.cale,q=t-b.t0;if(G===F)G=Object.assign({},F);
+        for(const [n,p,l,g] of[['av','pv','lv','av'],['ar','pr','lr','an']]){const v=cl((q-C[n][0])/(C[n][1]-C[n][0]));G[p]=mx(f[p],F[p],ez(v));G[l]=mx(f[l],0,cl(q/.03))+C.h*arc(v);G[g]=mx(f[g],0,ez(q/.1))+(n==='ar'?.22:-.14)*arc(v)}}
+      if(e>=1&&(!b.land||t-b.t0>=(b.cale?W.pas.cale.fin:W.anim.land)))s.bl=null}
     G.fx=(G.X-x)/sc;
     if(s){const dt=t-(s.vt==null?t:s.vt);if(dt>1e-4){if(dt<.1&&s.vX!=null){const v=Math.abs(G.X-s.vX)/dt/sc;s.vx=s.vx==null?v:s.vx+(v-s.vx)*Math.min(1,dt*8)}s.vX=G.X;s.vt=t}else if(s.vt==null){s.vX=G.X;s.vt=t}}if(s)s.fin=G;
     const col=g.lanternCol||(g.lit?W.lantern.lit:W.lantern.idle),glow=g.glow==null?.25:g.glow,lamp=g.lamp==null?1:g.lamp,gl=glow*Math.max(0,Math.min(2,G.flamme));
@@ -870,7 +872,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const vX=m.ox==null||Math.abs(G.X-m.ox)>40?0:(G.X-m.ox)/(dt||1)/sc;m.ox=G.X;
     const res=(k,tg,w,z)=>{if(m[k]==null||rm||dt<0||dt>.25){m[k]=tg;m['v'+k]=0}else for(let n=0;n<2;n++){m['v'+k]+=((tg-m[k])*w*w-2*z*w*m['v'+k])*h1/2;m[k]+=m['v'+k]*h1/2}return m[k]};
     const wd=rm?0:Math.sin(t*2.3)*.9+Math.sin(t*3.9)*.4;
-    res('tx',-G.q*34-vX*.05+wd*(.6+.5*G.vent)-1,9,.28);res('jx',-G.q*14-vX*.03+wd*.5*G.vent,11,.35);
+    res('tx',-G.q*34-vX*.05+wd*(.6+.5*G.vent)-1,9,.28);res('jx',-G.q*14-(JN?Math.max(-130,Math.min(130,vX)):vX)*.03+wd*.5*G.vent,11,.35);
     const qv=(G.q-(m.pq==null?G.q:m.pq))/(h1||1);m.pq=G.q;res('hd',-Math.max(-.22,Math.min(.22,qv*.09)),13,.4);res('tw',0,10,.5);
     m.air=Math.max(0,(y-G.Y)/sc);const b=W.bras.main[pose]||W.bras.main.idle,Q=W.bras.ressort,mL=[res('lx',b[0]+A.mx,Q[0],Q[1]),res('ly',b[1]+A.my,Q[0],Q[1])];
     m.mt=t;
@@ -880,7 +882,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* fin d'un demi-tour : la cape ouverte, l'élan des pans et de la lanterne passent au dessin courant */
     if(tu&&!tu.on&&tu.fini){tu.fini=false;if(m.pan){const d=tu.dir;m.cp=m.pan[d];m.pan=null;m.ac=0;m.tx+=m.sj*d;m.vtx=(m.vtx||0)+m.sjv*d;if(s){const x=W.anim.swing.max;s.sw=Math.max(-x,Math.min(x,m.pl*d));s.sv=m.plv*d;G.lampe+=s.sw}}}
     if(tu&&tu.on){if(tu.neuf||!m.pan){tu.neuf=false;m.pan={};m.pan[-tu.dir]=m.cp;m.tp=m.lx0=null;m.sj=m.sjv=m.pl=m.plv=0}LC=veilleurT(c,Gb,m,t,rm?0:dt,rim,mL,tu,{gl,col,lamp})}
-    else veilleur(c,Gb,m,t,rm?0:dt,G.X/sc,rim,mL,!!g.far,G=>{LC=hampe(c,G.sb,G.st,gl,col,G.lampe,lamp);
+    else veilleur(c,Gb,m,t,rm?0:dt,G.X/sc,rim,mL,!!g.far,G=>{LC=(JN?JN.hampe:hampe)(c,G.sb,G.st,gl,col,G.lampe,lamp);
       const a=Math.atan2(G.st[1]-G.sb[1],G.st[0]-G.sb[0]),bx=Math.cos(a),by=Math.sin(a);
       /* lumière rassemblée au bout du bâton (contres de la phase II du C1), rayon court */
       if(au>0){const gr=36*au,og=c.createRadialGradient(LC[0],LC[1],0,LC[0],LC[1],gr*2);og.addColorStop(0,'rgba(255,255,255,1)');og.addColorStop(.4,'rgba(255,240,176,.7)');og.addColorStop(1,'rgba(255,217,102,0)');c.fillStyle=og;c.beginPath();c.arc(LC[0],LC[1],gr*2,0,6.283);c.fill()}
@@ -890,51 +892,20 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(o.inFrame)o.inFrame(c,g);
     c.restore();
     if(fxOn)fxF((Lx,Ly)=>fxFront(c,pose,A,k,Lx,Ly,(G.X-x)/sc,rm));
-    if(s&&s.ev.length&&!rm)fxF(()=>{for(const e of s.ev)shards(c,e[1],0,t-e[0],12,['#a57d94','#654055'],240*ZR,7,700*ZR)});
+    if(s&&s.ev.length&&!rm)fxF(()=>{for(const e of s.ev)shards(c,e[1],bdy,t-e[0],12,['#a57d94','#654055'],240*ZR,7,700*ZR)});
     /* centre de la lanterne dans le repère de l'appelant ; shake = secousse d'écran suggérée (px, bague et halo ; 0 en mouvement réduit) */
-    if(o.lanternCol===LB.DENY_COL||o.lanternCol===LB.access.T.violet){const h=performance.now()/1000;c.save();   /* appui refusé : la lanterne fume (Kevin, 22 déc. 2026), en plus de sa couleur */
+    if(o.lanternCol===LB.DENY_COL||o.lanternCol===LB.access.T.violet){const h=LB.heure();c.save();   /* appui refusé : la lanterne fume (Kevin, 22 déc. 2026), en plus de sa couleur */
       for(let i=0;i<3;i++){const u=rm?(i+.5)/3:(h*1.6+i/3)%1;c.fillStyle='rgba(176,166,192,'+(.85*(1-u))+')';c.beginPath();c.arc(lx+Math.sin(i*2.1+u*5)*5*k,ly-(20+34*u)*k,(3.5+4*u)*k,0,6.283);c.fill()}c.restore()}
+    if(o.fx!==false||o.id==null)LB.contre.veilleur(c,x,y,lx,ly,pose);
     return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc};
   };
 })();
-/* Orbe du Chapitre II (déplacée du Chapitre II, tracé inchangé) : halo, étincelles de charge, corps, contour pointillé. x, y = centre, r = rayon.
-   o.real  orbe réelle (disque et cœur clair) ou illusoire (anneau creux, halo plus pâle) ;  o.ch  en charge devant le visage (halo o.halo,
-   couleur o.col, étincelles o.spark du type), sinon en vol : violet habituel ;  o.t  horloge du chapitre (s) ;  o.dash  opacité du contour
-   pointillé (0 = aucun). L'alpha global d'origine est conservé : le halo le remet à 1. */
-LB.drawOrb=(c,x,y,r,o)=>{
-  const R=r*50/17*(o.ch?o.halo:1),g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,o.ch?o.col:'rgba(176,124,255,.95)');g.addColorStop(1,'rgba(0,0,0,0)');
-  c.globalAlpha=o.real?.85:.45;c.fillStyle=g;c.fillRect(x-R,y-R,R*2,R*2);c.globalAlpha=1;
-  if(o.ch&&o.spark){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=o.col;c.lineWidth=1.4;c.beginPath();
-    for(let k=0;k<o.spark;k++){const a=o.t*(9+k)+k*2.4,l0=r+3,l1=r+5+7*Math.abs(Math.sin(o.t*23+k*5));c.moveTo(x+Math.cos(a)*l0,y+Math.sin(a)*l0);c.lineTo(x+Math.cos(a)*l1,y+Math.sin(a)*l1)}c.stroke();c.restore()}
-  const disc=(q,f)=>{c.beginPath();c.ellipse(x,y,Math.abs(q),Math.abs(q),0,0,Math.PI*2);c.fillStyle=f;c.fill()};
-  if(o.real){disc(r,'#c9a8ff');disc(r*.5,'#fbf6ff')}
-  else{c.save();c.strokeStyle='#c9a8ff';c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke();c.restore()}
-  if(o.dash>0){c.save();c.globalAlpha*=o.dash;c.setLineDash([6,5]);c.lineDashOffset=-o.t*12;c.strokeStyle='#f4ecff';c.lineWidth=3;c.beginPath();c.arc(x,y,r+3,0,Math.PI*2);c.stroke();c.restore()}
-};
 /* Dôme de la garde tenue (déplacé du Chapitre II, phase III ; rayon 136 depuis le 8 novembre pour envelopper la tête du Veilleur (92 avant : la tête, à ~130 px, dépassait) ; utilisé aussi par l'onglet Tuto). LB.DOME_FX : rayon r, délai puis
-   fondu d'apparition (delay, fade, en s depuis le début du maintien), remplissage fill, trait line / lineA, couleur d'alerte de fatigue amber. LB.domeAlpha(t)
-   donne l'opacité t secondes après le début du maintien. LB.drawDome(c, x, y, o) : (x, y) = pieds du Veilleur ; o.a  opacité (0..1) ; o.warn  fatigue
+   fondu d'apparition (delay, fade, en s depuis le début du maintien), couleur d'alerte de fatigue amber. LB.domeAlpha(t)
+   donne l'opacité t secondes après le début du maintien. LB.drawDome(c, x, y, o), dessin dans 27-contre.js : (x, y) = pieds du Veilleur ; o.a  opacité (0..1) ; o.warn  fatigue
    (tremblement et contour ambré, o.t = horloge du chapitre) ; o.r rayon de remplacement, o.jx/jy tremblement fourni. */
-LB.DOME_FX={r:136,delay:.12,fade:.15,fill:.12,line:1.6,lineA:.85,amber:'255,190,90',dal:{fill:.24,line:3.4,lineA:1}};
+LB.DOME_FX={r:136,delay:.12,fade:.15,amber:'255,190,90'};
 LB.domeAlpha=t=>Math.max(0,Math.min(1,(t-LB.DOME_FX.delay)/LB.DOME_FX.fade));
-LB.drawDome=(c,x,y,o)=>{
-  const Z=LB.DOME_FX,warn=!!o.warn,dal=warn&&LB.access.get('dalton'),ambre=dal?LB.access.T.violetRgb:Z.amber,jx=warn?Math.sin(o.t*70)*2.2:0,jy=warn?Math.cos(o.t*83)*1.4:0;
-  c.save();c.globalAlpha=o.a;
-  c.fillStyle=dal?`rgba(${ambre},${Z.dal.fill})`:`rgba(127,214,255,${Z.fill})`;c.beginPath();c.arc(x+jx,y+jy,Z.r,Math.PI,0);c.fill();
-  c.strokeStyle=warn?`rgba(${ambre},${dal?Z.dal.lineA:Z.lineA})`:`rgba(191,240,255,${Z.lineA})`;c.lineWidth=dal?Z.dal.line:Z.line;c.stroke();c.restore();
-};
-/* Dôme brisé (tenir raté ou fatigue) : l'arc se fend en 9 morceaux qui retombent sur le Veilleur, avec des éclats ; sans halo ni flash.
-   LB.domeCrush(c, x, y, r, u, o) : (x, y) = pieds du Veilleur, r rayon, u avancement 0..1 (durée LB.DOME_CRUSH s) ; o.col couleur de l'arc "r,g,b" (défaut ambre), o.seed. */
-LB.DOME_CRUSH=.8;
-LB.domeCrush=(c,x,y,r,u,o)=>{if(u<=0||u>=1)return;o=o||{};const col=o.col||'255,214,120',al=1-u;c.save();c.lineCap='round';
-  /* le dôme lui-même (trait fin doré et voile léger, comme LB.drawDome / le dôme du C3) se fend en 9 morceaux qui retombent */
-  for(let i=0;i<9;i++){const a0=Math.PI+i*Math.PI/9+.015,a1=a0+Math.PI/9-.03,w=.6+(i*37%10)/14,off=Math.max(0,u-.06)**2*190*w,dx=(i-4)*u*10,rr=r*(1-.08*u);
-    c.fillStyle=`rgba(${col},${.1*al})`;c.beginPath();c.arc(x+dx,y+off,rr,a0,a1);c.lineTo(x+dx+Math.cos((a0+a1)/2)*rr*.9,y+off+Math.sin((a0+a1)/2)*rr*.9);c.closePath();c.fill();
-    c.strokeStyle=`rgba(${col},${.9*al})`;c.lineWidth=2.2;c.beginPath();c.arc(x+dx,y+off,rr,a0,a1);c.stroke()}
-  let sd=(o.seed||5)*9301+49297;const rn=()=>(sd=(sd*9301+49297)%233280)/233280;
-  for(let i=0;i<12;i++){const a=Math.PI+rn()*Math.PI,v=40+rn()*100,px=x+Math.cos(a)*r*.92+Math.cos(a)*v*u*.3,py=Math.min(y+4,y+Math.sin(a)*r*.92+(u*u)*240*(.6+rn()*.6)),s=1.6+rn()*1.8;
-    c.fillStyle=`rgba(${col},${al})`;c.beginPath();c.moveTo(px,py-s);c.lineTo(px+s*.7,py);c.lineTo(px,py+s);c.lineTo(px-s*.7,py);c.closePath();c.fill()}
-  c.restore()};
 /* Silhouette du Veilleur des menus et des cinématiques (même tracé dans tous les chapitres) : le corps (chemin SVG, repère
    de l'écran 960 × 540, pieds en y = 455), repris par le fragment shared/svg/watcher-menu.svg des menus. drawWatcherSil la
    dessine sur un canvas : corps (sway = balancement, cisaillement depuis les pieds), bâton, halo (k, r, s = second arrêt), toit,

@@ -10,7 +10,7 @@ function lanceGeo(b,q,P,T){const F=[P.hand[0]-q.dir*4,P.hand[1]-17],Hh=[q.ch+VX+
   pb=9*es((T-(tl-.3))/.3),B0=[F[0]-dx/L*pb,F[1]-dy/L*pb],s=(T-tl)/fl,k=s<=0?0:s<1?s*s:2*s-1,D=[Hh[0]-B0[0],Hh[1]-B0[1]];
   return{x:B0[0]+D[0]*k,y:B0[1]+D[1]*k+(s<=0?Math.sin(T*2.3)*1.5*(1-pb/9):0),a:Math.atan2(dy,dx),s,Hh}}
 /* feuillets : ils se rangent en colonne, des chevilles à la tête, partent en ligne, puis retombent et restent dans la neige */
-function drawPages(c,b,q,st,P,T,cam,ph){const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:.028;if(T<q.t0-.3||T>q.th+lg+8)return;const op=es((T-(q.t0-.3))/.45)*(1-es((T-(q.th+lg+.2))/.5));
+function drawPages(c,b,q,st,P,T,cam,ph){if(q.long)return pagesTour(c,b,q,st,P,T,cam,ph);const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:.028;if(T<q.t0-.3||T>q.th+lg+8)return;const op=es((T-(q.t0-.3))/.45)*(1-es((T-(q.th+lg+.2))/.5));
   if(ph!=='dos')return;
   bookShape(c,P.hand[0]-cam,P.hand[1],op,q.dir);
   for(let k=0;k<N;k++){const hk=VY-22-((k*3)%7)*17.5,C=[P.hand[0]-q.dir*(20+(k%2)*9),hk],arr=q.th+k*sp,dx=(q.ch+P1T.v*(arr-q.th))+VX+q.dir*20-C[0],fl=.36+Math.abs(dx)/1100,tl=arr-fl,
@@ -21,8 +21,6 @@ function drawPages(c,b,q,st,P,T,cam,ph){const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:
       y=lerp(C[1]+(Math.sin(kk*5+k)-Math.sin(k))*3,VY+9+(k%3)*8,fall);a*=(1-cl(s*3))+0;f=lerp(Math.cos(T*3.1+k*2.3+kk*9),.3,fall);a=Math.sin(kk*4+k)*.5*(1-fall)*cl(s*2)+a*(1-cl(s*2))}
     else x+=q.dir*7*es((T-(tl-.28))/.28);
     pageShape(c,x-cam,y,a,f,.7+.75*rise)}}
-/* boule : son rayon grossit en roulant */
-function bouleGeo(b,q,st,T){const tr=q.th-P1T.roule,s=(T-tr)/P1T.roule,stop=es((T-q.th-1.5)/.6);return{r:(q.big?16+30*cl(s):12+17*cl(s))*es((T-(tr-.7))/.6),flat:1-.4*stop}}
 function drawCast(c,b,q,st,P,T,cam,ph){if(q.k==='mur')return;if(q.k==='gel')drawGel(c,b,q,st,T,cam,ph);else if(q.k==='lance')drawLance(c,b,q,st,P,T,cam,ph);else if(q.k==='pages')drawPages(c,b,q,st,P,T,cam,ph);else drawBoule(c,b,q,st,T,cam,ph)}
 /* sillon de gel : il court dans la dalle, la glace perce derrière sa tête et culmine sous le Veilleur */
 const drawGel=(c,b,q,st,T,cam,ph)=>{if(T<q.t0||T>q.th+6.5)return;const ya=st.y+b.dy+6,yi=VY+5,Ua=st.uu-q.dir*34/P1D.S(ya),Ui=Uh(q.ch,yi,q.dir*10),r=rnd(7+b.i*3+(q.dir<0?50:0)),n=16,W=[];for(let i=0;i<=n;i++){const u=i/n,y=lerp(ya,yi,u)+(i%2?-3:3)*(r()+.3)*(i===n?0:1);W.push([lerp(Ua,Ui,u),y])}
@@ -49,20 +47,13 @@ const bookShape=(c,x,y,op,dir)=>{if(op<=0)return;c.save();c.translate(x,y-5);c.s
   poly(c,[[0,4],[-wx-1,3.4-wy],[-wx-1,-7-wy],[0,-7]],T4('robe',.18));poly(c,[[0,4],[wx+1,3.4-wy],[wx+1,-7-wy],[0,-7]],T4('robe',.34));for(let i=0;i<3;i++){poly(c,[[0,2-i*.9],[-wx+1+i*.5,1.6-wy-i*.8],[-wx+1+i*.5,-6-wy],[0,-6.5]],['#6f9db6','#9cc3cb','#cfe3dc'][i]);poly(c,[[0,2-i*.9],[wx-1-i*.5,1.6-wy-i*.8],[wx-1-i*.5,-6-wy],[0,-6.5]],['#86b6cb','#c4dcd8','#eef7ec'][i])}
   c.strokeStyle='rgba(24,52,88,.5)';c.lineWidth=.6;c.beginPath();for(let i=0;i<4;i++){c.moveTo(1.6,-5+i*1.6);c.lineTo(wx-3,-5.4-wy+i*1.6);c.moveTo(-1.6,-5+i*1.6);c.lineTo(-wx+3,-5.4-wy+i*1.6)}c.stroke();
   poly(c,[[-.8,1],[.8,1],[1.4,9],[0,7.4],[-1.2,9]],T4('or',.55));c.restore()};
-/* boule : neige tassée, facettes de lumière qui tournent, traînée de poudre ; elle laisse un sillon creusé */
-const snowBall=(c,x,y,r,rot,flat)=>{if(r<1.5)return;c.fillStyle='rgba(8,26,66,.42)';c.beginPath();c.ellipse(x-r*.2,y+1,r*1.18,r*.26,0,0,TAU);c.fill();
-  c.save();c.translate(x,y-r*flat);c.scale(1,flat);const p=new Path2D(),n=11;for(let i=0;i<=n;i++){const a=rot+i*TAU/n,q=r*(1+.05*Math.sin(i*2.7)),x1=Math.cos(a)*q,y1=Math.sin(a)*q;if(!i)p.moveTo(x1,y1);else{const m=a-TAU/n/2;p.quadraticCurveTo(Math.cos(m)*r*1.09,Math.sin(m)*r*1.09,x1,y1)}}c.fillStyle='#6ba0c2';c.fill(p);c.save();c.clip(p);
-  c.fillStyle='#3b6f9f';c.beginPath();c.arc(-r*.62,r*.6,r*.86,0,TAU);c.fill();c.fillStyle='#b4d9de';c.beginPath();c.arc(r*.3,-r*.26,r*.84,0,TAU);c.fill();c.fillStyle='#f8fcf1';c.beginPath();c.arc(r*.44,-r*.44,r*.56,0,TAU);c.fill();
-  c.rotate(rot);for(let k=0;k<9;k++){const a=k*2.4,d=r*(.24+.62*((k*.618)%1)),X=Math.cos(a)*d,Y=Math.sin(a)*d,l=(Math.cos(a+rot)*.7-Math.sin(a+rot)*.7);LB.fx.virgule(c,X,Y,r*.2,r*.13,a,a+3.1,r*.07,l>0?'rgba(107,160,194,.9)':'rgba(214,235,236,.6)')}
-  for(let k=0;k<4;k++){const a=k*1.6+.5;K4.cristal(c,Math.cos(a)*r*.78,Math.sin(a)*r*.78,a+TAU/4,r*.36,r*.08,.04)}
-  c.restore();c.strokeStyle='#fbfff6';c.lineWidth=1.5;c.lineCap='round';c.beginPath();c.arc(0,0,r-.4,-1.9,.35);c.stroke();c.restore()};
-const drawBoule=(c,b,q,st,T,cam,ph)=>{const tr=q.th-P1T.roule;if(T<tr-.8)return;const G=bouleGeo(b,q,st,T),ya=st.y+b.dy+5,yi=VY+5,Ua=st.uu-q.dir*52/P1D.S(ya),Ui=Uh(q.ch,yi,6),s=(T-tr)/(q.th-tr),dur=q.th-tr;
-  let f=0;if(s>0)f=s<1?Math.pow(s,1.3):1+1.3/dur*(Math.min(T-q.th,1.5)-Math.pow(Math.min(T-q.th,1.5),2)/3);const U=lerp(Ua,Ui,f),y=lerp(ya,yi,Math.min(f,1)),x=PG(U,y,cam);if(x<-P1D.E-90)return;
-  if(ph==='sol'){const a=cl(1-(T-q.th-2)/3);if(T>tr&&a>0){c.globalAlpha=a;const x0=PG(Ua,ya,cam),w=G.r*.34;poly(c,[[x0,ya-2],[x,y-w],[x,y+w*.7],[x0,ya+2]],'#5b97bc');poly(c,[[x0,ya+1],[x,y+w*.6],[x,y+w*.8],[x0,ya+1.8]],'#d6ebec');c.globalAlpha=1}return}
-  if(ph!=='dos')return;const gd=(T-(tr-.7))/.7;
-  if(gd>0&&gd<1)for(let k=0;k<6;k++){const a=k*1.05+gd*2.4,d=54*(1-es(gd))+4;LB.fx.virgule(c,x,y-6,d,d*.4,a,a+.8,3.4,k%2?'#f8fcf1':'#a2cbdb')}
-  const go=s>0&&T<q.th+1.4;if(go)for(let k=0;k<4;k++){const d=((T*1.9+k*.25)%1),z=G.r*(.5-.36*d);c.fillStyle=k%2?'#d6ebec':'#a2cbdb';c.globalAlpha=.8*(1-d);c.beginPath();c.ellipse(x+G.r*(.6+d*1.5),y-z*.6-G.r*.5*Math.sin(d*2.4),z,z*.6,0,0,TAU);c.fill();c.globalAlpha=1}
-  snowBall(c,x,y,G.r,-Math.abs(U-Ua)/16,G.flat)};
+const drawBoule=(c,b,q,st,T,cam,ph)=>{const tr=q.th-P1T.roule;if(T<tr-P1T.marche.forme)return;const R=P1T.marche,g=RET.rayon(q,T),ya=st.y+b.dy+5,yi=VY+5,Ua=st.uu-q.dir*52/P1D.S(ya),Ui=Uh(q.ch,yi,R.front+(q.big?R.grosse:R.gros)[2]),s=T-tr;
+  const f=RET.bouge(T,q,(Ua-Ui)*q.dir),U=lerp(Ua,Ui,f),y=lerp(ya,yi,Math.min(f,1)),x=PG(U,y,cam);if(x<-P1D.E-90)return;
+  if(ph==='sol'){const a=cl(1-(T-q.th-2)/3);if(T>tr&&a>0){c.globalAlpha=a;const x0=PG(Ua,ya,cam),w=g*.34;poly(c,[[x0,ya-2],[x,y-w],[x,y+w*.7],[x0,ya+2]],'#5b97bc');poly(c,[[x0,ya+1],[x,y+w*.6],[x,y+w*.8],[x0,ya+1.8]],'#d6ebec');c.globalAlpha=1}return}
+  if(ph!=='dos')return;const gd=T<tr-.15?((T-(tr-R.forme))/.9)%1:2;
+  if(gd<1)for(let k=0;k<6;k++){const a=k*1.05+gd*2.4,d=54*(1-es(gd))+4;LB.fx.virgule(c,x,y-6,d,d*.4,a,a+.8,3.4,k%2?'#f8fcf1':'#a2cbdb')}
+  if(s>0&&T<q.th+1.4)NS1.sillage(c,x,y,g,cl(3*(q.th+1.4-T)),T);
+  NS1.boule(c,x,y,g,-Math.abs(U-Ua)/16+(s<0?.5*Math.sin(s*8)*Math.min(1,-s*3.6):0),1-.4*es((T-q.th-1.5)/.6))};
 /* ---------- champ de glace : des amas fixes dans le monde, dont la hauteur suit une loi env(u, y, k) ; ph : derrière ou devant le Veilleur ---------- */
 const RW=[370,382,394,405,418,431,445,459];
 function champ(c,cam,u0,u1,pas,env,grand,sd,ph,ymax){for(let i=0;i<RW.length;i++){const y=RW[i];if(ph==='dos'?y>VY+2:y<=VY+2)continue;if(ymax&&y>ymax)continue;const s0=P1D.S(y);for(let k=Math.floor(u0/pas)-1;k<=u1/pas+1;k++){const h=P1D.HS(k+sd,i*3+sd),u=(k+.5*(i&1)+(h-.5)*.4)*pas,x=PG(u,y,cam);if(u<u0-pas||u>u1+pas||x<-P1D.E-70||x>960+P1D.E+70)continue;const g=env(u,y,h);if(g>.03)(grand?G4.gAmas:G4.gBas)(c,k*7+i*3+99,x,y+3,s0*(.62+.3*h),g)}}}
@@ -70,7 +61,7 @@ function champ(c,cam,u0,u1,pas,env,grand,sd,ph,ymax){for(let i=0;i<RW.length;i++
 const murs=(c,T,cam,ph)=>{S.f.murs.forEach(m=>{const i=m.n%7;const xs=PG(m.u,VY,cam);if(xs<-P1D.E-120||xs>960+P1D.E+120||T<m.t0-.5)return;const d=T-m.t0,a=es((d+.5)/.5);
     if(ph==='sol'){[[-26,1],[2,2],[27,3]].forEach(([o,z])=>{const r=rnd(z*7+i),p=[];for(let j=0;j<=9;j++){const y=lerp(369,461,j/9);p.push([PG(m.u+o+(r()-.5)*15,y,cam),y])}G4.sillon(c,p,a,3.2,1-.7*es((d-.6)/1))});return}
     for(let j=0;j<RW.length;j++){const y=RW[j];if(ph==='dos'?y>VY+2:y<=VY+2)continue;const h=P1D.HS(j+i*7,3),g=es((d-.12*Math.abs(y-VY)/50-h*.2)/1.1)*(1+.1*bell((d-1.05)/.25))*(y>VY+2?.78:1);G4.gAmas(c,j+i,PG(m.u+(h-.5)*20,y,cam),y+3,P1D.S(y)*(.62+.2*h),g)}
-    if(ph==='dev'&&d>0)for(let k=0;k<3;k++)G4.poudre(c,PG(m.u,VY-24+k*24,cam),VY-24+k*24,d-k*.18,70,40,i*5+k,1.1)})};
+    if(ph==='dev'&&d>0&&d<2)for(let k=0;k<3;k++)NS1.nait(c,PG(m.u,VY-24+k*24,cam),VY-24+k*24,d-k*.14,.8+.2*k,i*5+k)})};
 /* ultime : la déferlante. Les amas dorment dans le sol ; ils se dressent quand le front passe, puis se couchent derrière lui */
 const drawWave=(c,q,T,cam,ph)=>{const k=q.i,th=q.th,tall=k===1,vol=P1T.ult.vol,tl=th-vol,d=T-tl;if(d<-.05||d>3)return;const Ui=Uh(q.ch,VY),Ua=q.b.u-50,v=(Ui-Ua)/vol,Uf=Ua+v*Math.max(d,0),fin=1-es((d-1.9)/.9),yb=tall?VY-3:null;
   const env=(u,y,h)=>{const x=(u-Uf)/Math.sign(v)*-1;/* > 0 : le front l'a déjà franchi */const m=x<-26?0:x<14?es((x+26)/40):1-es((x-(tall?120:86)-h*50)/130);return m*fin*(u<Ua+8?1:0)*(.85+.3*h)};
@@ -84,15 +75,6 @@ const tide=(c,T,ph)=>{const R2=S.f.r2;if(!R2)return;const e=es((T-(R2.t0+1))/2.5
   const xs=-130+110*e+34*lu+Math.sin(T*.9)*5,Uf=cam+P1D.VP[0]+(xs-P1D.VP[0])/P1D.S(VY);
   if(ph==='sol'){c.globalAlpha=.7*e;c.fillStyle='#bfe6ea';c.beginPath();c.moveTo(-P1D.E,366);for(let j=0;j<=8;j++){const y=lerp(366,464,j/8);c.lineTo(PG(Uf+(j%2?70:44),y,cam),y)}c.lineTo(-P1D.E,464);c.fill();c.globalAlpha=1;for(let j=0;j<5;j++){const y=376+j*20,p=[];for(let q=0;q<=6;q++){const Y=y+(P1D.HS(j*7+q,6)-.5)*12;p.push([PG(Uf+30+(50+90*P1D.HS(j,5))*q/6,Y,cam),Y])}G4.sillon(c,p,1,2.6,e)}return}
   champ(c,cam,Uf-(xs+P1D.E)*1.1-60,Uf+20,46,(u,y,h)=>es((Uf-u+30)/60)*e*(.8+.3*h),true,5,ph);if(ph==='dev')for(let j=0;j<3;j++){const q=((T*1.3+j*.33)%1);G4.poudre(c,xs+20,390+j*28,q*.8+.02,46,40,j,.85)}};
-/* rage 1 : trois souffles qui se tressent en un seul, se fendent sur la garde */
-const breathStream=(c,T,srcs)=>{const R1=S.f.r1,d=T-(R1.h0-.6),cd=es((T-R1.cond)/.9)*(1-es((T-(R1.h1+.1))/.5));
-  if(cd>0)srcs.forEach((m,k)=>{for(let j=0;j<3;j++){const q=((T*.9+j*.33+k*.2)%1);c.globalAlpha=cd*Math.sin(Math.PI*q)*.8;LB.fx.virgule(c,m[0]-6-q*16,m[1]-2,12+10*(1-q),9+7*(1-q),2.2+q*3,4.8+q*3,3.4,j%2?'#eef9f4':'#8fc8da')}c.globalAlpha=1});
-  if(d<0||T>R1.h1+.9)return;const f=cl(d/.6),fr=f*f*(3-2*f),tl=es((T-R1.h1)/.5),al=1-es((T-R1.h1-.25)/.5),cx=VX+66,cy=VY-80;
-  srcs.forEach((m,k)=>G4.souffle(c,[[m[0]-6,m[1]],[m[0]-70,m[1]+10+Math.sin(T*6+k*2)*10],[cx+120,cy+(k-1)*16+Math.sin(T*7+k*2.1)*12],[cx,cy+(k-1)*5]],tl,Math.max(tl,fr),5,24-k*3,T+k,al,k*2));
-  const f2=es((d-.5)/.35);if(f2>0&&tl<.98)for(const s of [-1,1]){G4.souffle(c,[[cx+4,cy+s*6],[cx-14,cy+s*54],[cx-90,cy+s*(66+(s<0?14:-4))],[cx-330,cy+s*(58+(s<0?46:2))]],tl,Math.max(tl,f2),20,9,T*1.1+s,al*.95,s*3);G4.poudre(c,cx-10,VY+6,((T*2.4+(s>0?.5:0))%1)*.6+.02,50,26,s+3,.65)}
-  /* aiguilles de givre emportées */
-  if(f2>0)for(let i=0;i<10;i++){const u=((T*2.1+i*.137)%1);if(u>fr||u<tl)continue;const m=srcs[i%3],x=lerp(m[0]-10,cx+6,u),y=lerp(m[1],cy,u*u*(3-2*u))+Math.sin(i*2.4+u*5)*14*Math.sin(Math.PI*u);G4.dEclat(c,x,y,Math.PI+.1*Math.sin(i),.3*al)}
-  if(f2>0){c.globalAlpha=al;LB.fx.lames(c,cx,cy,6,(26+7*Math.sin(T*31))*f2*(1-tl),9,T*3,6,['#6fbcd6','#dff6f4','#fbfff6']);c.globalAlpha=1}};
 /* brèche : dalle effondrée en vraie fuite, assises de la terrasse en dessous, mer de nuages au fond du trou */
 const gaps=(c,T,cam)=>{const Q=P1D.Q,YT=369,YB=P1D.YF+2;S.f.gaps.forEach(g=>{const gi=g.n%9,sd=800+g.n,tq=g.t;const xm=PG(g.u+g.w/2,VY,cam);if(xm<-P1D.E-160||xm>960+P1D.E+160)return;let op=1;
     if(T<tq+1){const a=es((T-(tq-2.2))/.6);if(a<=0)return;op=es((T-(tq-1.3))/.8);const rc=rnd(850+gi);if(op<1)for(let k=0;k<3;k++){const p=[];for(let i=0;i<=7;i++){const y=lerp(YT,YB,i/7);p.push([PG(g.u+g.w*(.25+.25*k)+(rc()-.5)*18,y,cam),y])}G4.sillon(c,p,a,3.4)}
@@ -111,5 +93,3 @@ const gaps=(c,T,cam)=>{const Q=P1D.Q,YT=369,YB=P1D.YF+2;S.f.gaps.forEach(g=>{con
     /* dalles soulevées, restées au bord */
     const bl=(x,y,w,s)=>{poly(c,[[x-w,y],[x-w*.5,y-11*s],[x+w*.7,y-8*s],[x+w,y+2]],T4('pierre',.72));poly(c,[[x-w,y],[x+w,y+2],[x+w*.9,y+8*s],[x-w*.9,y+6*s]],T4('pierre',.3));c.fillStyle='#f8fcf1';c.beginPath();c.ellipse(x-w*.1,y-9*s,w*.5,2.6*s,.06,0,TAU);c.fill()};
     if(op>.7){bl(L[3][0]-15,L[3][1]+2,13,.9);bl(D[5][0]+18,D[5][1]+2,16,1.1);bl(D[1][0]+13,D[1][1]+1,9,.7)}})};
-/* éclat ambre du contre : ruban de feu du C1, de lanterne à lanterne */
-const elan=(c,a,b,d)=>{if(d<-.16||d>.16)return;const u1=es((d+.16)/.16),u0=es((d+.07)/.2),m=[(a[0]+b[0])/2,Math.min(a[1],b[1])-26],q=i=>v=>{const w=1-v;return w*w*a[i]+2*w*v*m[i]+v*v*b[i]};LB.fx.ruban(c,q(0),q(1),u0,u1,1,d*3,LB.fx.RUBAN?LB.fx.RUBAN.feu:[[13,'#8e2418',1],[9,'#d4501f',.82],[5,'#ff9a35',.6],[2.4,'#ffe08a',.4]])};

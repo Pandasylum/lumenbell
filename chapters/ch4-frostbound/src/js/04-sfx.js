@@ -3,13 +3,14 @@
 const SFX={
   arret:['veilleur-blocage',.5,1],touche:['veilleur-touche',.8,1],riposte:['riposte',.7,1],impact:['impact',.8,1],
   foudre:['foudre',.9,1],annonce:['lancer',.5,1],rage:['cri-rage',.8,1],chute:['cri',.8,1],
+  dome:['bouclier-brise',.6,1],flamme:['embrasement',.45,1.15],prend:['allumage',.45,1],   /* le contre éclate en feu sur le boss ; la braise prend */
   ting:['clochette',1,1.2],cloche:['cloche',1,1],
   /* phase I : le Veilleur */
   elan:['veilleur-esquive',.35,1],bond:['grand-elan',.4,1],charge:['charge',.4,1.1],vide:['chute-siffle',.45,1],pasNeige:['pas-neige-c4',.5,1],
   /* phase I : les Frères */
   murmure:['murmure',.6,.85],colere:['egares-rage',.6,.8],lanterne:['verre-brise-c23',.8,1.05],porte:['porte-pierre-c4',.9,1],chaine:['chaine-c1',.7,.9],
   /* phase I : la glace, la neige, les pages */
-  gel:['givre-court-c4',.9,1],lance:['epine-lance',.5,.9],eclat:['glace-lance-c4',.8,1],boule:['neige-roule-c4',.95,1],mur:['glace-dresse-c4',1,1],pages:['pages-c4',1.2,1],
+  gel:['givre-court-c4',.9,1],lance:['epine-lance',.5,.9],eclat:['glace-lance-c4',.8,1],tasse:['pas-neige-c4',.7,.72],boule:['neige-roule-c4',.95,1],mur:['glace-dresse-c4',1,1],pages:['pages-c4',1.2,1],
   souffle:['souffle-givre-c4',1,1],bloc:['glace',.7,.8],vague:['neige-roule-c4',1.1,.7],dalle:['dalle-c4',.8,1],
   /* phase II : l'armure (cuir et acier gelés), la rosace, le givre */
   ombre:['souffle-c1',1.9,1],acier:['epee',1,.9],pointe:['glace-lance-c4',.9,1.1],fauche:['givre-court-c4',1,1.15],fend:['livre-glace',.8,1.1],eclats:['verre-brise-c23',.6,1.15],couperet:['glace-dresse-c4',.8,1.25],brise:['bouclier-brise',.45,1],

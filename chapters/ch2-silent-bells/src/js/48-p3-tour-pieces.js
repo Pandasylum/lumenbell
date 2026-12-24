@@ -24,13 +24,13 @@ const etage=(c,T)=>{if(T.seed<27)col(c,T);A.cloche(c,cl_(T))},face=(c,T)=>A.cloc
 function bouche(c,T){const e=-T.e*.95;c.beginPath();c.ellipse(0,0,T.R,T.R*e,0,0,PI*2);c.fillStyle='#0b0f1a';c.fill();const g=c.createRadialGradient(0,2,4,0,2,T.R);g.addColorStop(0,'rgba(47,150,176,.5)');g.addColorStop(1,'rgba(47,150,176,0)');c.fillStyle=g;c.fill();c.beginPath();c.ellipse(0,0,T.R,T.R*e,0,.05,PI-.05);c.strokeStyle='#1b0e19';c.lineWidth=5;c.stroke();c.strokeStyle='#9b4d3a';c.lineWidth=3;c.stroke();c.translate(-.4,-.7);c.strokeStyle='#cf835a';c.lineWidth=1;c.stroke()}
 /* l'anneau : baril court entre deux étages (repère resserré : 30 de demi-largeur) */
 function anneau(c){c.save();c.scale(.5,1.25);rev(c,[[-8,56],[-6,60],[6,60],[8,57]],-.12,{enc:2,t:BRF});filet(c,-6.4,59,-.12,2.2);filet(c,6.2,59.5,-.12,2.2);c.restore()}
-/* la jambe : tibia en cloche et pied de fonte */
-function pied(c){c.translate(0,4.5);c.scale(.86,.86);AP(c,'piedN');c.translate(0,-12);AP(c,'tibiaN')}
+/* la jambe, ouverte par la dernière rage : tibia en cloche et pied de fonte */
+function pied(c){c.translate(0,4.5);c.scale(.86,.86);AP(c,'piedN');c.translate(0,-12);AP(c,'tibiaNB')}
 /* une pièce de l'Ancien posée entre deux points de notre repère */
 const pose_=(c,x,y,a,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f(c);c.restore()};
 function brasLH(c){pose_(c,25,-15,Math.atan2(37.4,-41.5)-PI/2,.92,c=>{AP(c,'hautN');A.disque(c,21,A.BR,A.LUM)})}
-function brasLB(c){pose_(c,8,-50,2.387-PI/2,.92,c=>{AP(c,'basN');c.save();c.translate(0,99);c.rotate(PI/2);c.scale(1.18,1.18);AP(c,'poingL');c.restore()})}
-function brasRH(c){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,'hautN');A.disque(c,24,A.BR,A.LUM)})}
+function brasLB(c){pose_(c,8,-50,2.387-PI/2,.92,c=>{AP(c,'basB');c.save();c.translate(0,99);c.rotate(PI/2);c.scale(1.18,1.18);AP(c,'poingL');c.restore()})}
+function brasRH(c){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,'hautB');A.disque(c,24,A.BR,A.LUM)})}
 /* avant-bras, paume, trois doigts refermés, chaîne du nom effacé au poignet */
 function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const d=(x,y,a,b,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.save();c.translate(0,17);c.rotate(b);AP(c,'ph2');c.restore();AP(c,'ph1');c.restore()};
     d(-20,-2,.5,-.8,.92);AP(c,'paumeN');[[-15,8],[0,11],[15,8]].forEach(([x,y],i)=>d(x,y,(i-1)*-.12+.2,.5,1));c.translate(0,-100);chaine(c,[[-36,84],[-14,99],[14,99],[36,84]],8,7)})}
@@ -40,7 +40,15 @@ const ancre=c=>pose_(c,80,-122,ANCIEN.PHI,1,c=>AP(c,'ancre'));
 /* la cloche de tête : bouche en y = 30, l'ambre volée au fond, anse forgée */
 const PT=PROF(60,88).map(([y,r])=>[y+30,r]);const ET=-.3;
 /* la tête de l'Ancien, redressée : sa lampe reste allumée au fond */
-function tete(c){c.translate(0,26);c.rotate(.3);for(const n of['teteA','lampe','levre']){c.save();AP(c,n);c.restore()}}
+function tete(c){c.save();c.translate(0,26);c.rotate(.3);for(const n of['teteA','lampe','levre']){c.save();AP(c,n);c.restore()}c.restore();couronne(c)}
+/* la couronne forgée qui pose l'anse sur le dôme : ses deux bouts s'arrêtaient en l'air, au-dessus du bronze */
+function couronne(c){c.save();c.lineJoin='round';
+  const f=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))},B='M-25 -51.6L-23.4 -58Q-22 -62.6 -17 -63.4Q0 -66 17 -63.4Q22 -62.6 23.4 -58L25 -51.6Q12 -55.6 0 -56.2Q-12 -55.6 -25 -51.6Z',b=new Path2D(B);
+  c.strokeStyle='#22101c';c.lineWidth=2;c.stroke(b);c.fillStyle='#7a3a32';c.fill(b);c.save();c.clip(b);
+  f('M-27 -50L-24 -66L-7 -66L-8 -50Z','#b8623f');f('M-22 -50L-19.5 -66L-14 -66L-16 -50Z','#e39a68');f('M8 -50L7 -66L27 -66L27 -50Z','#4c2229');f('M-27 -50Q0 -60.4 27 -50L27 -48L-27 -48Z','rgba(26,10,20,.45)');c.restore();
+  c.lineCap='round';c.lineWidth=1.2;c.strokeStyle='#f0b184';c.stroke(new Path2D('M-22 -59.6Q-20.8 -62 -16.6 -62.6Q-6 -64.2 3 -64.1'));c.strokeStyle='#a4e6d0';c.stroke(new Path2D('M8 -63.7Q19.6 -62.8 21.8 -59.4L23.6 -53.4'));
+  for(const x of[-15,0,15]){c.fillStyle='#22101c';c.beginPath();c.arc(x,-59.4+x*x*.004,2.5,0,TAU);c.fill();c.fillStyle=x>9?'#8a4a3c':'#c9774d';c.beginPath();c.arc(x,-59.6+x*x*.004,1.8,0,TAU);c.fill();c.fillStyle=x>9?'#b9785c':'#ffcf9e';c.beginPath();c.arc(x-.6,-60.2+x*x*.004,.7,0,TAU);c.fill()}
+  c.restore()}
 /* la cage de verre : fond (verre, colonnes du dos) ; la face vit (colonnes tournantes) */
 /* la brèche du cœur devient la lanterne : ses rouages derrière le verre, ses barreaux autour, sa tôle arrachée en haut et en bas */
 function cageFond(c){c.fillStyle='#062430';c.fillRect(-40,-36,80,70);const g=c.createRadialGradient(-2,0,3,-2,0,52);g.addColorStop(0,'#7fe6f6');g.addColorStop(.35,'#2aa6c2');g.addColorStop(.75,'#0f5a74');g.addColorStop(1,'rgba(6,48,63,0)');c.fillStyle=g;c.fillRect(-40,-36,80,70);

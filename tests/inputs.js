@@ -40,12 +40,13 @@ async function pause(pg,tag,step){
  {const ctx=await b.newContext({viewport:{width:1100,height:760},hasTouch:true,locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1: pageerror: '+e.message));
   await pg.goto('file://'+path.join(ROOT,'build/out/test.html'));await pg.waitForTimeout(300);
   const step=s=>pg.waitForTimeout(s?Math.round(s*1000):60);
-  // menu : Entree, focus hors du menu -> Normal (intro vue dans la copie de test : carte de la phase I)
+  // menu : Entree, focus hors du menu -> Normal (intro vue dans la copie de test : scene d'entree de la phase I)
   await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await step(.3);
-  check(await pg.evaluate(()=>document.getElementById('menu').hidden&&!document.getElementById('ov').hidden),'ch1: Entree au menu ne lance pas Normal');
-  // carte : Espace = Commencer
-  await pg.keyboard.press(' ');await step(.2);check(await pg.evaluate(()=>document.getElementById('ov').hidden&&window.__t.getG().mode==='intro'),'ch1: Espace sur la carte ne lance pas la phase');
-  await pg.evaluate(()=>{window.__t.adv(5.2);window.__t.getG().php=99});await pg.evaluate(SPY);   // PV hors d'atteinte : le test ne doit pas finir en defaite
+  check(await pg.evaluate(()=>document.getElementById('menu').hidden&&window.__t.getG().mode==='intro'),'ch1: Entree au menu ne lance pas Normal');
+  // scene finie : la carte ; Espace = Commencer
+  await pg.evaluate(()=>{for(let i=0;i<540;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>!document.getElementById('ov').hidden),'ch1: pas de carte apres la scene d\'entree');
+  await pg.keyboard.press(' ');await step(.2);check(await pg.evaluate(()=>document.getElementById('ov').hidden&&!window.__t.getPaused()),'ch1: Espace sur la carte ne lance pas la phase');
+  await pg.evaluate(()=>{window.__t.getG().php=99});await pg.evaluate(SPY);   // PV hors d'atteinte : le test ne doit pas finir en defaite
   check(await pg.evaluate(()=>window.__t.getG().mode)==='play','ch1: phase I pas en jeu');
   await keys(pg,'ch1',step);await pause(pg,'ch1',step);
   const r=await pg.evaluate(()=>{const g=window.__t.getG();g.__m=1;return 1});await pg.keyboard.press('r');await step();

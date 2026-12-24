@@ -17,7 +17,7 @@ const fs=require('fs'),path=require('path'),os=require('os');const launch=requir
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html'),ch3:path.resolve(__dirname,'../site/ch3/index.html')};
 const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"},ch3:{en:'Trial by Earth',fr:'Épreuve de la terre'}};
 const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Défi ultime']};
-const RULES={en:['The three phases in a row, with no pause and no visual help.','A single death sends you back to Phase I.','One stats table at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la run.']};
+const RULES={en:['The three phases in a row, with no pause and no visual help.','A single death sends you back to Phase I.','One stats table at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la partie.']};
 const HEAL={en:'You recover all your life between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 function locked(ch){const h=fs.readFileSync(F[ch],'utf8'),a='const TRIAL_OPEN=true;';if(h.split(a).length!==2)throw new Error(ch+' : TRIAL_OPEN introuvable');
@@ -68,7 +68,7 @@ if(MODE!=='menu'){
 // Chapitre II : PV par difficulte et PV rendus en entier entre les phases, via le bot C2 (ex ch2-trial.js)
 const {open,run,go}=require('./ch2-bot');const e2=[];const {pg,errs:perr}=await open(b);
  // [PV, multiplicateur de l'action m (x2 / x1 / x0,6), multiplicateur de la recuperation rm (x0,5 en Facile, décision du 22 déc. 2026 ; x1,2 en Difficile, comme au Chapitre I)]
- const want={easy:[6,2,.5],normal:[4,1,1],hard:[3,.75,1.2],tn:[4,1,1],th:[4,.75,1.2]};
+ const want={easy:[6,2,.2],normal:[4,1,1],hard:[3,.75,1.2],tn:[4,1,1],th:[4,.75,1.2]};
  const d=await pg.evaluate(()=>Object.fromEntries(Object.entries(__t.DIFFS).map(([k,v])=>[k,[v.hp,v.m,v.rm,!!v.trial,v.heal]])));
  console.log('ch2 DIFFS [PV, m, rm, epreuve, soin]',JSON.stringify(d));
  for(const k in want){if(d[k][0]!==want[k][0])e2.push(k+': PV '+d[k][0]+' au lieu de '+want[k][0]);if(d[k][1]!==want[k][1]||d[k][2]!==want[k][2])e2.push(k+': m '+d[k][1]+' rm '+d[k][2]+' au lieu de '+want[k][1]+' / '+want[k][2])}

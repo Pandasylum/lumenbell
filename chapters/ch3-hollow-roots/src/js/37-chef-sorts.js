@@ -1,7 +1,7 @@
 /* ---------- Sorts, contres et rage 1 du chef (C3, phase II) : fouet, racine jetée, boule, glands, matière des contres, bras-racines, vortex. Planche validée docs/planches/c3-chef-ramures.html.
    Mêmes trajets et mêmes instants qu'avant : ils viennent de 38-p2-render.js et de P2 (06-tables.js). Dessin seul. ---------- */
 (()=>{
-  const {bake,pi,st,spl,band,edge,grp,wf,RM,TB,sm,cl,C}=RAM.kit,{rz,sv,av,sub,mx,R,RF,OS}=RAM.k2,GY=474,E3=ez,L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+  const {bake,pi,st,spl,band,edge,grp,RM,TB,sm,cl}=RAM.kit,{rz,sv,av,sub,mx,R,RF,OS}=RAM.k2,GY=474,E3=ez,L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
   /* ---------- le fouet : une ronce de longueur tenue, elle pend du bâton, passe par-dessus et claque ---------- */
   RAM.lash=(c,top,L,t,rg)=>{const D=L.d||[0];if(S.cfx&&S.cfx.kind==='fouet'&&t>=S.cfx.t0)return;const N=34,r=L.r;if(r<.04)return;
     let d=1e9;for(const x of D)if(x>-.3&&x<.42)d=Math.abs(x)<Math.abs(d)||d>.42?x:d;const last=D[D.length-1],hold=last>=0&&S.mode==='play'&&!S.th.some(x=>x.k==='fouet'&&x.res==='miss');
@@ -89,7 +89,6 @@
   RAM.acornQ=(c,x,y,s,rot,sap)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(s*.84,s*.84);bake(c,'acorn',[-28,-40,56,80],acArt);if(sap>.03)sv(c,[[-3,3],[3,10],[-2,16],[1,25]],sap,2);c.restore()};
 
   /* ---------- la chute : le bâton lui échappe, bascule et se couche devant lui (longueur gardée) ---------- */
-  RAM.staffFall=(c,h,q,t)=>{const e=q*q,a=lerp(-1.9,-Math.PI+.02,e),b=[h[0]+10+118*sm(q),mx(h[1]+100,-7,sm(q*1.5))];b[1]=Math.min(-7,b[1]);RAM.staff(c,b,a,t,0,q<1?.5*Math.sin(q*9):0,0)};
 })();
 /* ================= RAGE 1 : LES BRAS-RACINES (v2) =================
    Un bras = un faisceau : un tronc noueux, deux grosses racines et deux fines qui s'enroulent autour, passent devant puis derrière,

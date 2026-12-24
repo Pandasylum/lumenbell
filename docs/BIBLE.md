@@ -4,7 +4,7 @@ Référence : si une conversation la contredit, c'est la conversation qui se tro
 
 ## Pitch et identité
 - **Série** : *LumenBell* est le nom du jeu et de la série. À la fin de l'intro il s'affiche en grand ; « Chapitre I – Ember Bridge » marque seulement le début du premier chapitre.
-- **Chapitres** : I Ember Bridge (le Veilleur contre le Colosse de braise), II Silent Bells, III Hollow Roots, IV Frostbound (écrit, pas encore codé). Menu commun (hub).
+- **Chapitres** : I Ember Bridge (le Veilleur contre le Colosse de braise), II Silent Bells, III Hollow Roots, IV Frostbound (codé, encore fermé au hub). Menu commun (hub).
 - **Format** : HTML5 canvas 960 × 540, itch.io puis Android (Capacitor, `com.lumenbell.game`, nom d'app *LumenBell*), peut-être Google Play et iOS.
 - **Langues** : anglais et français, chaque texte dans les deux via `_('anglais','français')`.
 

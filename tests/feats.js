@@ -86,8 +86,21 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   // Toutes les cloches : tous les autres, tous paliers ; se rééteint quand un chapitre en ajoute
   fresh();{const s={got:{},n:{}};for(const f of LB.FEATS)if(f.id!=='L-allbells'&&f.id!=='V-chimes'&&f.id!=='V-vigil')s.got[f.id]=f.tiers?f.tiers.length:1;localStorage.setItem('lb-feats',JSON.stringify(s));
    ck(!got('L-allbells'),'toutes sauf Veille : pas Toutes les cloches');F.unlock('V-vigil');ck(got('L-allbells'),'la dernière allume Toutes les cloches (Carillon de nuit exclu)');
-   LB.FEATS.push({id:'9-test',grp:3,g:'flame',t:{en:'t',fr:'t'},h:{en:'t',fr:'t'}});F.sync();ck(!got('L-allbells')&&got('V-vigil'),'un chapitre de plus : elle se rééteint, le reste est gardé');
-   F.unlock('9-test');ck(got('L-allbells'),'… et se rallume avec le nouveau haut fait');LB.FEATS.pop();F.sync()}
+   LB.FEATS.push({id:'3-test',grp:3,g:'flame',t:{en:'t',fr:'t'},h:{en:'t',fr:'t'}});F.sync();ck(!got('L-allbells')&&got('V-vigil'),'un chapitre de plus : elle se rééteint, le reste est gardé');
+   F.unlock('3-test');ck(got('L-allbells'),'… et se rallume avec le nouveau haut fait');LB.FEATS.pop();F.sync()}
+  // gagnés en se trompant (toute difficulté), appuis refusés, pause
+  fresh();F.phase(1,1,{dk:'easy'});F.hit('ball');ck(got('1-boulet'),'la boule en pleine cape : Quel boulet !');F.phase(2,1,{dk:'easy'});F.spoil('fooled');ck(got('2-miroir'),'reflet esquivé : Miroir, mon beau miroir');
+  F.phase(3,2,{dk:'easy'});F.hit('ball');ck(!got('3-strike'),'un autre genre ne compte pas');F.hit('boule');ck(got('3-strike'),'la boule du C3 : Strike !');
+  fresh();F.phase(1,1,{dk:'easy'});for(let i=0;i<4;i++)F.denied();F.phase(1,2,{dk:'easy'});F.denied();ck(!got('V-tortue'),'4 appuis refusés puis une autre phase : non');for(let i=0;i<4;i++)F.denied();ck(got('V-tortue'),'5 dans la même phase : Rien ne sert de courir');
+  // Chapitre IV : rien n'en existe tant que sa tour est fermée ; ouverte, ses hauts faits et ses paliers comptent
+  fresh();ck(F.tours()===3&&!F.liste().some(f=>/^4-/.test(f.id))&&F.paliers(LB.FEATS.find(f=>f.id==='L-spires'))===3&&F.compte().all===61,'tour IV fermée : 61 cloches, trois paliers de chapitres');
+  {const g={};for(const f of LB.FEATS)g[f.grp]=(g[f.grp]||0)+1;ck([1,2,3,4].every(c=>g[c]===12)&&g.k===8&&g.L===10&&g.V===10,'rangement : 12 par chapitre '+JSON.stringify(g))}
+  {const s={got:{},n:{}};for(const f of LB.FEATS)if(!/^4-|L-allbells|V-chimes|V-vigil/.test(f.id))s.got[f.id]=f.tiers?F.paliers(f):1;localStorage.setItem('lb-feats',JSON.stringify(s));F.unlock('V-vigil');
+   ck(got('L-allbells'),'tour IV fermée : Toutes les cloches se gagne sans elle');F.tours(4);ck(!got('L-allbells')&&F.compte().all===75,'la tour IV s\'ouvre : elle se rééteint, 75 cloches')}
+  fresh();F.phase(4,2,{dk:'normal'});F.spoil('feinte');F.won(4,2,{hp:4});ck(got('4-repos')&&!got('4-piege'),'C4 P2 : une feinte crue ruine C\'est un piège !');
+  fresh();F.phase(4,3,{dk:'normal'});F.spoil('souvenir');F.won(4,3,{hp:4,final:true});ck(got('4-oups')&&!got('4-libere')&&got('4-hiver')&&!got('4-bateau'),'C4 P3 : un souvenir repoussé');
+  fresh();F.phase(4,3,{dk:'hard'});F.won(4,3,{hp:4,final:true});ck(got('4-libere')&&got('4-bateau')&&F.titre(LB.FEATS.find(f=>f.id==='4-mordu'))===LB._('To unlock','À débloquer'),'C4 en Difficile ; le Grand Blanc reste caché');
+  localStorage.removeItem('lb-feats-tours');
   // réinitialisation
   fresh();stops(5);F.reset();ck(!Object.keys(F.state().got).length&&!Object.keys(F.state().n).length,'reset : cloches et compteurs effacés');
   return out});

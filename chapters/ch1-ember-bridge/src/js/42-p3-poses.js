@@ -6,12 +6,6 @@ function heroX3(){
   return PX;
 }
 function heroPose3(){
-  if(R.mode==='intro'){
-    const T=R.t;
-    /* il arrive en marchant ; au choc du Colosse, il lève sa lanterne qui s'embrase */
-    const up=es(clamp01((T-1.1)/.25))*(1-es(clamp01((T-2.4)/.6)));
-    return{x:R.introHx,y:T<1.7?-Math.abs(Math.sin(T*9.8))*4:0,hand:[30,-68-26*up],sa:-.3-1.0*up,rot:0,sy:1,glow:Math.max(.25,up)};
-  }
   const p=R.pl,c=R.cn;
   /* repos = garde commune (LB.WATCHER_REST, maquette A9) ; chaque contre part du repos, atteint son geste (valeurs absolues) et y revient */
   const H0=LB.WATCHER_REST.hand,A0=LB.WATCHER_REST.sa,mh=lerp2,ma=k3l;
@@ -43,15 +37,6 @@ function bossPose3(){
   const b=R.boss,x=R.bx,a=R.atk,t=R.time;
   const rest=[[x-128,DECK-66+Math.sin(t*2)*3],[x+128,DECK-66+Math.sin(t*2+1)*3]];
   const o={x,dy:Math.sin(t*1.6)*2,lean:0,jaw:0,warm:R.rage>0?1.5:1,hands:rest,sword:null,wa:0,ws:1};
-  if(R.mode==='intro'){
-    const T=R.t;
-    o.jaw=(T>2.9&&T<3.6)?14:0;o.warm=T>2.9?1.4:1.25;
-    /* il arrive en vol, ailes déployées et battantes, se pose puis replie ses ailes */
-    if(T<1.1){const u=T/1.1;o.dy=-520*(1-es(u));o.wa=.6+.35*Math.sin(T*18);o.ws=1.9;o.lean=-.08;
-      o.hands=rest.map(h=>[h[0]+(h[0]<x?-40:40),h[1]-30])}
-    else{const v=clamp01((T-1.1)/1.4),f=1-es(clamp01((T-1.1)/.8));o.dy=24*(1-es(v));o.lean=.16*(1-es(v));o.wa=.6*f;o.ws=1+.9*f;
-      const k=1-es(clamp01((T-1.1)/1.2));o.hands=rest.map(h=>[h[0]+(h[0]<x?-30:30)*k,h[1]+40*k])}
-  }
   if(b.s==='hurt'||b.s==='fail'){o.jaw=b.s==='hurt'?8:0}
   if(b.s==='dead'){o.dy=Math.min(70,b.t*45);o.warm=Math.max(.2,1-b.t*.4);o.lean=.05*Math.min(1,b.t)}
   if(b.s==='heal'){
@@ -82,7 +67,7 @@ function bossPose3(){
       }else if(a.kind==='avalanche'){
         const u=q<.25?eo(q/.25):1-es(clamp01((q-.45)/.4));
         o.hands=[rest[0],lerp2(rest[1],[x+50,DECK-395],u)];o.lean=-.05*u;
-        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);snd('fracas-c1',.9,{rate:.85})}
+        if(q>.3&&!a.smashed){a.smashed=true;R.shake=reduce?0:7;qBurst(x+30,DECK-390,22,['#bfeaff','#ffffff','#ff9a3c']);}
       }else if(a.kind==='charge'){
         if(q<1.0){
           const u=clamp01(q/.35);

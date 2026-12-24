@@ -149,16 +149,20 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
     const calque=f=>{const e=mk(w*k,h*k),c=e.getContext('2d');c.scale(k,k);c.font=police(size);espace(c,ls);f(c);return e},
       texte=(c,col,dy)=>{let x=pad;parts.forEach((q,i)=>{c.fillStyle=col;c.fillText(q[0],x,base+(dy||0));x+=ws[i]})},
       brosse=(c,y,hh,col,seed,lw)=>{const r=rn(seed);c.lineCap='round';c.strokeStyle=col;for(let i=0;i<n;i++){const x=pad+r()*W,Y=y+r()*hh,l=size*.75*(.4+r());c.globalAlpha=.3+r()*.7;c.lineWidth=size*lw*(.4+r());c.beginPath();c.moveTo(x-l/2,Y);c.quadraticCurveTo(x,Y+(r()-.5)*3,x+l/2,Y-l*.06);c.stroke()}};
-    const ombre=o.html?null:calque(c=>{c.shadowColor=L.nuit;c.shadowBlur=size*L.halo*k;texte(c,L.nuit,ep);c.shadowBlur=0;texte(c,L.nuit,ep)}),
-      grain=calque(c=>{brosse(c,base-xh,xh*.5,'rgba(255,255,255,.12)',5,.05);brosse(c,base-xh*.42,xh*.48,'rgba(30,24,48,.15)',17,.055);c.globalAlpha=1;c.globalCompositeOperation='destination-in';
+    /* chaque calque se fait à la première lecture : un titre peut se préparer un calque par image (prepare) */
+    const fab={ombre:()=>o.html?null:calque(c=>{c.shadowColor=L.nuit;c.shadowBlur=size*L.halo*k;texte(c,L.nuit,ep);c.shadowBlur=0;texte(c,L.nuit,ep)}),
+      grain:()=>calque(c=>{brosse(c,base-xh,xh*.5,'rgba(255,255,255,.12)',5,.05);brosse(c,base-xh*.42,xh*.48,'rgba(30,24,48,.15)',17,.055);c.globalAlpha=1;c.globalCompositeOperation='destination-in';
         const t=calque(q=>texte(q,'#000'));c.setTransform(1,0,0,1,0,0);c.drawImage(t,0,0);t.width=0}),
-      lum=calque(c=>texte(c,'rgba(255,255,255,.5)')),adv=[];
+      lum:()=>calque(c=>texte(c,'rgba(255,255,255,.5)'))},faits={},adv=[];
     let X=pad;parts.forEach((q,i)=>{let s='',a=0;for(const ch of q[0]){s+=ch;const b=m.measureText(s).width;adv.push([X+a,b-a]);a=b}X+=ws[i]});
-    return{parts,ws,size,ls,ombre,grain,lum,w,h,k,pad,base,W,desc,adv}}
-  /* calques gardés par titre, refaits si le navigateur les vide */
+    const A={parts,ws,size,ls,w,h,k,pad,base,W,desc,adv,faits};for(const n in fab)Object.defineProperty(A,n,{get:()=>n in faits?faits[n]:faits[n]=fab[n]()});return A}
+  /* calques gardés par titre, refaits si le navigateur les vide ; un titre montré est rendu dès qu'il n'est plus dessiné (LB.MEM_T.idle), un titre préparé d'avance attend son passage */
   let C={};const garde=(cle,f)=>C[cle]||(C[cle]=f());LB.mem.onLost(()=>{C={}});
+  LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){Object.values(C[k].faits).forEach(LB.mem.zero);delete C[k]}}});
+  /* prepare(clé, parts, corps, o) : appelé à chaque image un peu avant le titre, fait un calque à la fois ; rendu comme un titre montré si la scène est quittée avant */
+  function prepare(cle,parts,size,o){const A=garde(cle,()=>lettres(parts,size,o));if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}for(const n of['ombre','grain','lum'])if(!(n in A.faits)){A[n];return}}
   /* mots(c, clé, parts, corps, cx, ligne de base, u) : le titre à u secondes ; les lettres montent et s'allument l'une après l'autre, puis le mot est posé. Rend les repères. */
-  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;
+  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;A.ombre;A.grain;A.lum;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
     const plein=()=>{c.drawImage(A.ombre,x0,y0,A.w,A.h);c.font=police(A.size);espace(c,A.ls);const un=A.parts.length===1;c.textAlign=un?'center':'left';let x=un?cx:x0+A.pad;A.parts.forEach((q,i)=>{c.fillStyle=q[1];c.fillText(q[0],x,y);x+=A.ws[i]});c.drawImage(A.grain,x0,y0,A.w,A.h)};
     c.save();const g=c.globalAlpha,pose=u>=(n-1)*L.pas+L.monte;if(pose)plein();
     for(let i=0;i<n;i++){const v=u-i*L.pas;if(v<=0)break;const e=ez(v/L.monte),f=ez(v/L.eclat[0])*(1-ez((v-L.eclat[1])/L.eclat[2]));if(pose&&f<.01)continue;
@@ -185,4 +189,4 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{vu='';f()});LB.mem.onLost(()=>{vu='';f()});f()}
   /* légende : un mot = une pièce (<i>), le texte lu reste le même */
   function legende(p,t){p.textContent='';if(!t)return;let i=0;for(const w of t.split(/(\s+)/)){if(!w.trim()){p.append(w);continue}const e=document.createElement('i');e.textContent=w;e.style.setProperty('--i',i++);p.append(e)}}
-  return{pose,mots,filet,ligne,titre,legende}})();
+  return{pose,mots,prepare,filet,ligne,titre,legende}})();

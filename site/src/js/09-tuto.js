@@ -25,22 +25,27 @@ const V=(c,x,y,p,t,o)=>LB.drawWatcher(c,x,y,p,t,Object.assign({id:77},o));
 /* un coup de feu qui arrive de x0 sur la garde, à l'instant ti */
 const HX=250,BO=[HX+118,-72];
 function coup(c,u,ti,sol,t,x0,y0,vol){vol=vol||.75;const k=(u-ti+vol)/vol;if(k<=0||k>=1)return;const q=v=>v*v*.35+v*.65;boule(c,v=>lerp(x0,BO[0],q(v)),v=>lerp(y0,sol+BO[1],q(v)),k,t)}
+/* la Voix et sa vague de larmes, cuites depuis le vrai sort (tools/tuto-voix.js, qui rend ce tableau) : t = instant de l'image depuis le début du sort, m = [x et y dans la planche, largeur, hauteur, x, y au sol] ;
+   ta, tb = la vague touche le dôme, l'a passé ; va, vb = sa vitesse avant et après (px/s) */
+const LARMES={ta:1.407,tb:2.008,va:536,vb:505,
+ vague:{"t":[0.04,0.08,0.12,0.16,0.2,0.24,0.28,0.32,0.36,0.4,0.44,0.48,0.52,0.56,0.6,0.68,0.76,0.84,0.92,1,1.08,1.16,1.24,1.28,1.32,1.36,1.4,1.44,1.48,1.52,1.56,1.6,1.64,1.68,1.72,1.76,1.8,1.84,1.88,1.92,1.96,2,2.04,2.08,2.12,2.16,2.2,2.24,2.28,2.36,2.44,2.52],"k":1.1,"m":[[0,0,60,186,686.4,-164.5],[62,0,101,194,669.1,-164.5],[165,0,109,197,665.5,-166.4],[276,0,117,197,661.8,-166.4],[395,0,125,197,658.2,-165.5],[522,0,133,201,654.5,-169.1],[657,0,141,202,650.9,-169.1],[800,0,149,202,647.3,-168.2],[951,0,157,201,643.6,-167.3],[1110,0,165,201,640,-166.4],[1277,0,173,206,636.4,-170.9],[1452,0,179,207,633.6,-170.9],[1633,0,136,203,656.4,-170],[1771,0,166,203,654.5,-169.1],[1939,0,201,206,653.6,-171.8],[2142,0,309,206,620,-171.8],[2453,0,422,205,554.5,-170],[2877,0,504,207,491.8,-171.8],[3383,0,550,209,442.7,-174.5],[0,211,559,209,411.8,-173.6],[561,211,579,207,360,-171.8],[1142,211,582,212,311.8,-175.5],[1726,211,591,250,260.9,-210],[2319,211,611,256,235.5,-215.5],[2932,211,606,280,240,-237.3],[0,493,633,286,215.5,-242.7],[635,493,660,289,190.9,-245.5],[1297,493,686,289,167.3,-245.5],[1985,493,711,283,144.5,-240],[2698,493,736,278,121.8,-235.5],[0,784,762,294,98.2,-236.4],[764,784,581,304,82.7,-236.4],[1347,784,585,298,59.1,-234.5],[1934,784,590,300,34.5,-232.7],[2526,784,567,295,34.5,-232.7],[3095,784,571,275,10.9,-231.8],[0,1090,575,264,-12.7,-230],[577,1090,579,261,-36.4,-226.4],[1158,1090,581,256,-59.1,-221.8],[1741,1090,538,250,-80.9,-216.4],[2281,1090,539,244,-104.5,-209.1],[2822,1090,542,232,-127.3,-199.1],[3366,1090,517,218,-124.5,-187.3],[0,1356,518,201,-147.3,-171.8],[520,1356,520,202,-171.8,-172.7],[1042,1356,523,201,-195.5,-171.8],[1567,1356,504,201,-200,-170],[2073,1356,480,197,-200,-166.4],[2555,1356,456,188,-199.1,-158.2],[3013,1356,475,182,-200,-155.5],[3490,1356,430,183,-200,-156.4],0]},
+ voix:{"t":[0,0.44,0.48,0.52,0.56,0.6,0.66,0.74,0.84,1,1.3],"k":1.35,"m":[[0,0,253,299,670.4,-205.6],[255,0,291,312,639.3,-226.3],[548,0,297,315,631.9,-230.7],[847,0,289,305,635.6,-227],[1138,0,287,302,637.8,-227],[1427,0,288,301,637.8,-227.8],[1717,0,291,301,636.3,-227.8],[2010,0,291,306,634.1,-228.5],[2303,0,289,312,632.6,-230],[2594,0,297,308,631.9,-233.7],[2893,0,295,315,632.6,-236.7]]}};
 const garde=(u,a,d)=>u>=a&&u<a+(d||.333);
 function colosse(c,u,t,hit){const I=image('colosse');let dx=0,r=0;if(hit!=null&&u>hit){const d=u-hit;dx=26*es(d/.09)*(1-es((d-.25)/.7));r=.05*es(d/.09)*(1-es((d-.25)/.7))}
   const b=1+.006*Math.sin(t*1.7);c.save();c.translate(655+dx,416);c.rotate(r);c.scale(.8,.8*b);c.drawImage(I,-285,-420,590,450);c.restore()}
 const SC={
- block:{im:'pont',fixe:1.42,sol:410,cx:385,dur:2.6,press:[[1.22,1.4]],f(c,u,t){const s=410,ti=1.36;ombre(c,HX,s);const a=garde(u,1.22);
+ block:{im:'pont',fixe:1.42,sol:410,cx:385,dur:2.6,press:[[1.22,1.4]],f(c,u,t,ev){const s=410,ti=1.36;ombre(c,HX,s);const a=garde(u,1.22);
    V(c,HX,s,a?'block':'idle',t,{k:cl((u-1.22)/.08)});if(a)LB.drawBlock(c,HX,s,u-1.22,.333);coup(c,u,ti,s,t,860,s-150,.95);
-   lames(c,HX+116,s-72,u-ti,AMB);LB.fx.gerbe(c,HX+112,s-72,Math.max(0,(u-ti)/.6),16,95,'#ffb45c',4)}},
+   ev('a',ti,()=>LB.contre.note(HX+114,s-72,s,false));LB.parfait.draw(c)}},   /* même garde et même arrêt qu'en jeu (LB.contre) */
  dodge:{im:'fonderie',fixe:1.36,sol:344,cx:330,dur:2.7,press:[[1.2,1.38]],f(c,u,t){const s=300,ti=1.42,k=es((u-1.2)/.14)*(1-es((u-1.78)/.34)),B={dy:44,s:.8};
-   const q=(u-ti+.8)/.8;V(c,HX+14-22*k,s,k>.01?'dodgeSide':'idle',t,{k:.75*k,dx:-26*k,dy:0,rot:0,body:B,glow:.35});
+   const q=(u-ti+.8)/.8;V(c,HX+14-22*k,s,k>.01?'dodgeSide':'idle',t,{k,recul:48,dx:-26*k,dy:0,rot:0,body:B,glow:.35});
    if(q>0&&q<1){const X=v=>lerp(470,306,v),Y=v=>lerp(60,338,v*v);boule(c,X,Y,q,t,17)}
    const d=u-ti;lames(c,304,336,d,AMB);if(d>0)LB.fx.gerbe(c,304,332,d/.7,18,80,'#ff9a35',9);LB.fx.eclabousse(c,304,344,d/.75,60,44,7)}},
- riposte:{im:'pont',autres:['colosse'],fixe:4.45,sol:410,cx:500,z:1.24,dur:5,press:[[.98,1.12],[1.68,1.82],[2.38,2.52]],f(c,u,t){const s=410,B=[1.1,1.8,2.5],p0=2.95,hit=p0+1.42;colosse(c,u,t,hit);ombre(c,HX,s);
+ riposte:{im:'pont',autres:['colosse'],fixe:4.45,sol:410,cx:500,z:1.24,dur:5,press:[[.98,1.12],[1.68,1.82],[2.38,2.52]],f(c,u,t,ev){const s=410,B=[1.1,1.8,2.5],p0=2.95,hit=p0+1.42;colosse(c,u,t,hit);ombre(c,HX,s);
    const i=B.findIndex(b=>garde(u,b-.12)),o=u>=p0&&u<p0+2;V(c,HX,s,o?'orb':i>=0?'block':'idle',t,{k:o?u-p0:cl((u-B[i]+.12)/.08),fx:!o||u<p0+.98});if(i>=0)LB.drawBlock(c,HX,s,u-B[i]+.12,.333);
-   for(const b of B){coup(c,u,b,s,t,560,s-215,.62);lames(c,HX+116,s-72,u-b,AMB);LB.fx.gerbe(c,HX+112,s-72,Math.max(0,(u-b)/.6),12,80,'#ffb45c',b*9)}
+   for(const b of B){coup(c,u,b,s,t,560,s-215,.62);ev('a'+b,b,()=>LB.contre.note(HX+114,s-72,s,false))}
    const k=(u-p0-.98)/.44;if(k>0&&k<1){const X=v=>lerp(HX+62,600,v),Y=v=>s-150-60*Math.sin(Math.PI*v)+10*v;LB.fx.ruban(c,X,Y,Math.max(0,k-.45),k,1.5,t);LB.fx.foyer(c,X(k),Y(k),19,t*4,['#ffbf4d','#ffe58a','#fffbea'])}
-   LB.impact.draw(c,u-hit,[600,s-142],.9,3)}},
+   LB.impact.draw(c,u-hit,[600,s-142],.9,3);LB.parfait.draw(c)}},
  parfait:{im:'pont',autres:['colosse'],fixe:2.06,sol:410,cx:500,z:1.24,dur:4.6,press:[[1.02,1.18],[1.92,2.08]],f(c,u,t,ev){const s=410,B=[1.1,2],p0=2.55,hit=p0+.55;colosse(c,u,t,hit);ombre(c,HX,s);
    const i=B.findIndex(b=>garde(u,b-.08)),o=u>=p0&&u<p0+.9;V(c,HX,s,o?'cast':i>=0?'block':'idle',t,{k:o?1:cl((u-B[i]+.08)/.05)});if(i>=0)LB.drawBlock(c,HX,s,u-B[i]+.08,.333);
    for(const b of B){coup(c,u,b,s,t,560,s-215,.62);ev('a'+b,b,()=>LB.parfait.arret(HX+116,s-76,s,true,true))}
@@ -55,13 +60,10 @@ const SC={
    const d=(n,l,x,y,a)=>{if(!I.width)return;c.save();c.globalAlpha=a;const q=cell(n,l);c.drawImage(I,q[0],q[1],q[2],q[3],x-60*z,y-62*z,120*z,124*z);c.restore()};
    if(k>0&&k<1){const n=Math.floor(t*16)%14;d(n%7,n/7|0,lerp(690,340,k*k*.3+k*.7),lerp(s-190,s-84,k),cl(k*5))}
    else if(k>=1){const e=(u-ti)/.62;if(e<1)d(Math.min(6,Math.floor(e*7)),2,340-24*e,s-84,1)}}},
- hold:{im:'recifs',fixe:1.8,sol:462,cx:400,dur:3.8,press:[[.75,2.75]],f(c,u,t){const s=462,hx=270,a0=1,a1=2.65,a=u>=.75&&u<2.75,al=a?LB.domeAlpha(u-.75):1-es((u-2.75)/.2),R=LB.DOME_FX.r;ombre(c,hx,s);
-   const on=es((u-a0)/.16)*(1-es((u-a1)/.2)),an=es((u-.35)/.6)*(1-on),O=[866,196],P=[hx+Math.cos(-.62)*R,s+Math.sin(-.62)*R];
-   if(an>.02||on>.02){const w=on>.02?1:.12*an,nx=.52,ny=.85,J=[[46,'rgba(150,226,206,.22)'],[31,'rgba(196,244,226,.42)'],[17,'rgba(240,255,244,.86)']];const A=c.globalAlpha;c.globalAlpha=A*Math.max(on,.5*an);
-     for(const [h,col] of J){const m=1+.07*Math.sin(t*31+h);c.fillStyle=col;c.beginPath();c.moveTo(O[0]-nx*5,O[1]-ny*5);c.lineTo(P[0]-nx*h*w*m,P[1]-ny*h*w*m);c.lineTo(P[0]-9,P[1]+6);c.lineTo(P[0]+nx*h*w*m,P[1]+ny*h*w*m);c.lineTo(O[0]+nx*5,O[1]+ny*5);c.closePath();c.fill()}c.globalAlpha=A}
-   V(c,hx,s,a?'hold':'idle',t);if(u>=.75&&al>0)LB.drawDome(c,hx,s,{a:al,t});
-   if(on>.1){for(let i=0;i<3;i++){const q=(t*2.6+i/3)%1;LB.fx.lames(c,P[0],P[1],6,16+44*q,9,i*2+Math.floor(t*2.6+i/3),6*(1-q)*on,['#4fb59b','#c4f4e2','#fbfff6'])}
-     LB.fx.gerbe(c,P[0],P[1],(t*1.7)%1||.01,14,90,'#d9fff0',Math.floor(t*1.7))}}},
+ hold:{im:'miroirs',autres:['voix','vague'],fixe:2.02,sol:430,cx:455,z:1.1,dur:3.5,press:[[1.32,2.55]],f(c,u,t){const s=430,hx=230,d=.35,e=u-d,L=LARMES,a=u>=1.32&&u<2.55,al=a?LB.domeAlpha(u-1.32):1-es((u-2.55)/.2);
+   const im=(n,dx,dy)=>{const I=image(n),P=L[n];if(!I.width)return;let i=P.t.length-1;while(i>0&&P.t[i]>e)i--;const q=P.m[i];if(q&&(n==='voix'||e>=P.t[0]&&e<P.t[i]+.1))c.drawImage(I,q[0],q[1],q[2],q[3],q[4]+dx(e-P.t[i]),s+q[5]+dy,q[2]/P.k,q[3]/P.k)};
+   im('voix',()=>3*Math.sin(t*.9),4*Math.sin(t*1.7));ombre(c,hx,s);V(c,hx,s,a?'hold':'idle',t);if(u>=1.32&&al>0)LB.drawDome(c,hx,s,{a:al,t});
+   im('vague',v=>e>.62&&e<L.ta-.16?-L.va*v:e>L.tb+.27?-L.vb*v:0,0)}},   /* loin du dôme, la vague glisse entre deux images */
  release:{im:'bois',fixe:2.2,sol:462,cx:400,dur:4,press:[[.8,2.45]],f(c,u,t){const s=462,hx=270,t0=.95,tr=2.45,a=u>=.8&&u<tr,rel=u-tr,C=[hx+96,s-84];ombre(c,hx,s);
    const src=(i,h,w)=>[lerp(700,820,h),s-30-150*w];
    if(u<2)for(let i=0;i<22;i++){const h=(i*.618)%1,w=(i*.377)%1,q=(u-.1-h*.5)/1.05;if(q<=0||q>=1)continue;const x=lerp(860,470,q)+20*Math.sin(q*7+i),y=s-34-150*w+16*Math.sin(q*9+i*2);feuille(c,x,y,q*8+i,.5+.35*w,Math.min(1,q*5,(1-q)*5),i)}
@@ -83,7 +85,7 @@ function feuille(c,x,y,r,z,a,n){if(a<=0)return;const F=FE[(n%3+3)%3],q=.35+.65*M
   c.fillStyle=F[1];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,-.75,1,0);c.quadraticCurveTo(-.2,.75,-1,0);c.fill();c.fillStyle=F[0];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,.75,1,0);c.closePath();c.fill();c.fillStyle=F[2];c.beginPath();c.moveTo(-.7,-.08);c.quadraticCurveTo(-.1,-.55,.8,-.05);c.quadraticCurveTo(0,-.24,-.7,-.08);c.fill();c.restore()}
 /* ---------- panneau ---------- */
 let el=null,cur=null,raf=0,t0=0,cv=null,cx=null,fond=null,fait={},main='';
-const vu=id=>LB.tuto.seen().includes(id),enMain=()=>LB.manette.enMain()?'pad':LB.coarse?'tel':'pc';
+const vu=id=>LB.tuto.ouvert(id),enMain=()=>LB.manette.enMain()?'pad':LB.coarse?'tel':'pc';
 const CSS=()=>{const U=':root ';return `
 ${U}#htuto{place-items:center;padding:8px}
 ${U}#htuto .hsbox{width:min(860px,100%);max-height:calc(100dvh - 16px);padding:20px 34px 24px;gap:0;overflow:visible;display:block;text-align:center}
@@ -133,14 +135,14 @@ function commande(){const p=el.querySelector('.tu-cmd');main=enMain();p.textCont
   const q=document.createElement('span');LB.tuto.cmd(cur,main).split('*').forEach((m,i)=>{m=m.replace('{t}',t);if(i%2){const b=document.createElement('b');b.textContent=m;q.append(b)}else q.append(m)});p.append(k,q)}
 function choisir(id){if(cur!==id||!t0){const S=SC[id],garde=[S.im,...(S.autres||[])];IMG=Object.fromEntries(Object.entries(IMG).filter(([n])=>garde.includes(n)));cur=id;t0=0;fait={};fond=null}
   const ok=vu(id),t=ok?LB.tuto.text(id):LB.tuto.ferme(id);el.querySelectorAll('.tu-li button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
-  el.querySelector('h3').textContent=t[0];el.querySelector('.tu-tx p').textContent=t[1];const m=el.querySelector('.tu-cmd');m.hidden=!ok;if(ok)commande();
+  el.querySelector('h3').textContent=t[0];el.querySelector('.tu-tx p').textContent=t[1];const m=el.querySelector('.tu-cmd');m.hidden=!ok;if(ok)commande();el.querySelector('.tu-go').hidden=!ENTRAINE.vers(id);
   LB.parfait.init({scene:true,cible:()=>[600,268],fixe:LB.motion.reduced});LB.parfait.reset();lance()}
 /* décor de la scène, cuit une fois à la taille du canvas ; entrée fermée : la nuit, une lueur froide */
 function cuit(S,ok,V){const I=image(S.im);if(!I.complete||!I.width)return null;const f=document.createElement('canvas');f.width=cv.width;f.height=cv.height;const c=f.getContext('2d');c.setTransform(V.k,0,0,V.k,-V.x*V.k,-V.y*V.k);
   c.drawImage(I,0,S.sol-(T.haut[S.im]||T.haut.def),T.larg,I.height*T.larg/I.width);
   if(!ok){const x=V.x+V.w/2,g=c.createRadialGradient(x,S.sol-70,10,x,S.sol-70,190);g.addColorStop(0,'rgba(201,212,240,.17)');g.addColorStop(1,'rgba(201,212,240,0)');c.fillStyle='rgba(9,12,22,.9)';c.fillRect(V.x,V.y,V.w,V.h);c.fillStyle=g;c.fillRect(V.x,V.y,V.w,V.h)}
   return f}
-function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;
+function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;if(ENTRAINE.ouvert()){t0=0;return lance()}
   const S=SC[cur],ok=vu(cur),fixe=LB.motion.reduced();if(!t0)t0=ts;let u=(ts-t0)/1000;if(fixe)u=S.fixe;else if(u>=S.dur){t0=ts;u=0;fait={};LB.parfait.reset()}const t=fixe?S.fixe:ts/1000;
   const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;fond=null}
   const as=w/h,vw=Math.min(T.larg,(as>3?T.vue.tel:T.vue.pc)*(ok&&S.z||1)*as),k=w/vw,vh=h/k,W={k,w:vw,h:vh,x:Math.max(0,Math.min(T.larg-vw,S.cx-vw/2)),y:S.sol-vh*T.sol};
@@ -153,9 +155,10 @@ function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;
   if(!fixe)lance()}
 function lance(){if(!raf&&cv)raf=requestAnimationFrame(peint)}
 function rendu(){if(!cur)cur=LB.TUTO_T.ids.find(vu)||LB.TUTO_T.ids[0];const a=document.activeElement,foc=a&&el.contains(a)&&a.dataset.id;
-  el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
+  el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas><button type="button" class="tu-go"></button></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
+  const go=el.querySelector('.tu-go');go.textContent=LB._("Train","S'entraîner");go.addEventListener('click',()=>ENTRAINE.ouvre(cur));   /* la cour d'entraînement (09-cour.js) */
   const L=el.querySelector('.tu-li');for(const id of LB.TUTO_T.ids){const b=document.createElement('button'),ok=vu(id),f=LB.tuto.ferme(id);b.type='button';b.dataset.id=id;
-    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[0]+'</span><b>'+f[1]+'</b>'}
+    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[2]+'</span><b>'+f[3]+'</b>'}   /* téléphone : trop étroit, « Chapitre N » seul ; la phrase entière est au-dessus */
     b.addEventListener('click',()=>choisir(id));L.append(b);if(id===foc)b.focus({preventScroll:true})}
   choisir(cur)}
 return{

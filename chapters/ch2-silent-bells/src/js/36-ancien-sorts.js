@@ -120,11 +120,11 @@ function scene(c,L,t,F){const{voile,plank,flash,pluie,XB,sm_,G_}=F,IMP={x:HX+54,
     if(jet>0){const h0=gd?230:56,YB=G_+6;trombe(c,w,jet,h0,gd,YB);
       for(let i=0;i<(gd?5:3);i++){const m=t*2.2+R(i,8),k=m-Math.floor(m);gerbe(c,900-i*16,MUR.y+(R(i,9)-.3)*h0,k*.6,4,gd?250:170,-1,EAU,i*7+Math.floor(m))}}
     if(ee<0)return;const k=clamp(ee/(h-part)),gr=haut*(.25+.75*eo(clamp(k*1.4))),brise=1-sm_(w,h+.04,.4),front=lerp(870+XB,W0,k);
-    if(brise>0)vague(c,front+gr*.5,gr*(.55+.45*brise),brise>.98?1:brise,w);
-    if(w>h&&w<h+1){const q=w-h;gerbe(c,W0,G_-70,q,20*pw|0,330*pw,-.25,EAU,23);const v=q/.45;if(v<1){eclat(c,W0,G_-86,v,150,10,EAU,6,20);onde(c,W0-10,G_+4,40+230*eo3(v),8+16*eo3(v),9*(1-v),EAU,4,4)}}});
+    const passe=SUR.lameFond(c,L,gd?1:0,w,h,front,gr);if(!passe&&brise>0)vague(c,front+gr*.5,gr*(.55+.45*brise),brise>.98?1:brise,w);
+    if(w>h&&w<h+1&&passe!==1){const q=w-h;gerbe(c,W0,G_-70,q,20*pw|0,330*pw,-.25,EAU,23);const v=q/.45;if(v<1){eclat(c,W0,G_-86,v,150,10,EAU,6,20);onde(c,W0-10,G_+4,40+230*eo3(v),8+16*eo3(v),9*(1-v),EAU,4,4)}}});
   if(L.p1)plank(c,t,2.3,3.2,2.5,G_-.8*180,270*180/330,IMP,W0);
-  plank(c,u,5.5,6.8,5.75,G_-262,270,IMP,W0);
-  for(const w of L.p1?[t-4.2,u-7.8]:[u-7.8]){if(w>0&&w<.7){sparkM(IMP.x,IMP.y,w/.7,26,170,'#c9a07a',7);if(w<.4)eclat(c,IMP.x,IMP.y,w/.4,110,9,BRZ,7,10);[-1,1].forEach(dd=>plancheCale(IMP.x+30+dd*20+w*(dd>0?90:-30),IMP.y+dd*50*w+260*w*w,w*9*dd,95,1-w/.7))}}
+  plank(c,SUR.retard(L,u),5.5,6.8,5.75,G_-262,270,IMP,W0);
+  for(const w of L.p1?[t-4.2,SUR.retard(L,u)-7.8]:[SUR.retard(L,u)-7.8]){if(w>0&&w<.7){sparkM(IMP.x,IMP.y,w/.7,26,170,'#c9a07a',7);if(w<.4)eclat(c,IMP.x,IMP.y,w/.4,110,9,BRZ,7,10);[-1,1].forEach(dd=>plancheCale(IMP.x+30+dd*20+w*(dd>0?90:-30),IMP.y+dd*50*w+260*w*w,w*9*dd,95,1-w/.7))}}
   flash(c,'190,245,235',sm_(u,6.8,.12)*(1-sm_(u,6.92,.8))*.25);
   pluie(c,u,sm_(u,6.8,.3)*(1-sm_(u,9.2,.8)))}
 
@@ -142,15 +142,15 @@ function comboFx(){plat(ctx,()=>{vagueChocs();vent()});
     const e=gt-ti;
     if(e>0&&e<.9){const last=i===n-1,q=e/.36;eclat(c,Ip.x+8,Ip.y,q,last?150:105,last?15:11,BRZ,51+i,14);ecailles(c,Ip.x+10,Ip.y,e,last?14:8,last?300:220,60+i,20,40);
       if(i!==1||n===2)for(const dd of[-1,1])pous(c,mqX(330)+dd*16,GY+2,dd,e/.6,last?150:104,POUS)}}))}
-/* la vague : le pied (ou l'ancre) frappe, elle naît ; elle se brise sur le Veilleur */
+/* la vague : le pied (ou l'ancre) frappe, elle naît ; elle passe sur le dôme (49-sur-dome.js), ou se brise sur le Veilleur */
 function vagueChocs(){const c=ctx;for(const th of S.threats){if(th.k!=='wave')continue;const e=gt-th.tl;
     if(e>=0&&e<.7){const x=th.anchor?600:662;for(const dd of[-1,1])pous(c,x+dd*20,GY+4,dd,e/.55,th.big?150:112,POUS);const q=e/.4;if(q<1)onde(c,x,GY+5,24+150*eo3(q),5+15*eo3(q),9*(1-q),EAU,7,4);gerbe(c,x,GY,e,th.big?16:11,th.big?330:260,-.5,EAU,31)}
-    const b=gt-th.ti;if(b>=0&&b<.95){const ok=th.res==='ok';gerbe(c,HX+44,GY-46,b,ok?22:13,ok?380:260,ok?.7:-.7,EAU,17);const q=b/.36;if(q<1)eclat(c,HX+46,GY-60,q,ok?112:70,9,ok?OR:EAU,8,10)}}}
+    const b=th.res==='hit'?gt-th.okT:-1;if(b>=0&&b<.95){gerbe(c,HX+44,GY-46,b,13,260,-.7,EAU,17);const q=b/.36;if(q<1)eclat(c,HX+46,GY-60,q,70,9,EAU,8,10)}}}
 /* le harpon : l'air qu'il fend à l'aller, et l'eau qu'il secoue au retour */
 function vent(){const q=ANCIEN.q,h=q&&q.harp;if(!h||!S.kingHeart)return;const hp=S.threats.find(t=>t.k==='hpOut'&&gt>=t.ti-.38&&gt<=t.ret);if(!hp)return;const c=ctx,X=S.kingHeart.x+12,ox=X+h.o[0],oy=GY+h.o[1],co=cos(h.an),si=sin(h.an);
   const vol=max(0,hyp(h.o[0]-q.hF[0],h.o[1]-q.hF[1])-20),k=gt<hp.ti?sm(vol/60):1-c1((gt-hp.ti)/.12);
   if(k>0)for(const[dy,l,w,o]of[[-15,150,4,70],[13,200,5,40],[-5,130,3,-20]]){const P=[];for(let j=0;j<=8;j++){const s=o-min(l,vol+30)*(1-j/8),y=dy*(1-.3*j/8);P.push([ox+co*s-si*y,oy+si*s+co*y])}trait(c,P,w*k,EAU[1],com);trait(c,P,w*.45*k,EAU[3],com)}
-  const e=gt-hp.ti;if(e>0&&e<.36){const th=hp.res==='ok';eclat(c,HX+44,HY-4,e/.36,th?120:84,11,th?OR:BRZ,13,8)}
+  const e=gt-hp.ti;if(e>0&&e<.36&&hp.res!=='ok')eclat(c,HX+44,HY-4,e/.36,84,11,BRZ,13,8);   /* coup arrêté : l'éclat est celui de la garde (LB.contre) */
   const r=(gt-hp.p2)/(hp.ret-hp.p2);if(r>.02&&r<1)for(let i=0;i<8;i++){const u=(gt*2.4+R(i,2))%1;goutte(c,ox-co*(60+i*9)+R(i,5)*10,oy+u*u*90,0,140,2.6*(1-u),EAU[2+i%2])}}
 /* la planche qui se décroche du plafond : elle pend par un bout, puis tombe ; instants et points de choc du jeu */
 function rafter(r1,r2){let x,y,a=-.15,al=1;const t0=r1.t0;
@@ -193,7 +193,7 @@ function toll(){const Hd=S.kingTop||{x:664,y:GY-252},Ip={x:HX+54,y:GY-88},c=ctx,
   plat(c,()=>{for(const th of S.threats){if(th.k!=='toll'||gt<th.tw)continue;const hq=c1((gt-th.tw)/.45);if(hq<1)onde(c,Hd.x,Hd.y,34+92*eo(hq),30+80*eo(hq),12*(1-hq),GLA,3,5);
     const p=(gt-th.tw)/(th.ti-th.tw);if(th.res&&gt>th.okT+.35)continue;const k=min(p,1),x=lerp(Hd.x,Ip.x,k),y=lerp(Hd.y,Ip.y,k),z=th.res?1-c1((gt-th.okT)/.3):1,vib=sin(gt*46)*1.6;
     const rx=22+22*k,ry=26+36*k;for(let i=3;i>=0;i--){const b=(17+3*k)*i,e=(8.5+4*k)*(1-i*.2)*z;if(p*1.4<i*.18)continue;son(c,x-cos(an)*(b+rx)+(i%2?vib:-vib)*.6,y-sin(an)*(b+rx),rx*(1-i*.1),ry*(1-i*.15),1.12,e,GLA,an)}
-    if(th.res){const q=(gt-th.okT)/.34;if(q<1){eclat(c,Ip.x,Ip.y,q,th.res==='ok'?120:80,10,th.res==='ok'?OR:GLA,5,6)}}}})}
+    if(th.res&&th.res!=='ok'){const q=(gt-th.okT)/.34;if(q<1)eclat(c,Ip.x,Ip.y,q,80,10,GLA,5,6)}}})}
 /* la cloche de tête vibre : deux gerbes de croissants de part et d'autre (repère du corps, appelé par drawBoss1) */
 /* dernier glas : la cloche de tête sonne une fois, l'onde s'éteint avec la lampe */
 function glasFin(u){if(u>1.9)return;const c=ctx,q=ANCIEN.q,h=q&&q.head;if(!h)return;const x=700+h[0]-20,y=GY+h[1]-34;c.save();for(let i=0;i<3;i++){const k=c1((u-i*.22)/1.4);if(k<=0||k>=1)continue;const r=54+130*eo(k),e=7*(1-k)*c1(k*9);for(const s of[-1,1])son(c,x,y,r,r*.92,.55,e,GLA,s>0?-.35:PI+.35)}c.restore()}
@@ -222,10 +222,8 @@ function impact(k,hk,p,sp){const cn=S.cnt,e=(k-hk)*cn.dur;if(e<0)return;const c=
     eclat(c,p.x,p.y,e/.5,185,17,OR,9,18);const q=e/.5;if(q<1)onde(c,p.x,p.y,26+128*eo3(q),20+96*eo3(q),19*(1-q),OR,5,5);
     ecailles(c,p.x,p.y,e,20,300,14,60,70);
     const r=e/.8;if(r<1)for(let i=0;i<2;i++){const v=r*1.25-i*.2;if(v>0&&v<1)for(const s of[-1,1])son(c,h.x-28,h.y-52,46+92*v,42+84*v,.55,9*(1-v),OR,s>0?-.35:PI+.35)}
-    if(sp==='wave'||sp==='dwave'||sp==='lame')gerbe(c,655,GY-4,e,22,420,.1,[AMB.t[2],AMB.t[3],AMB.e[0],AMB.e[1]],3)})}
-/* sillon d'or qui court sur le pont, puis éclate au pied de l'Ancien */
-function sillon(u,a,dy,w){const x0=HX+36,x1=640,c=ctx,y=GY-1+dy;if(a<=.02)return;const pt=v=>[lerp(x0,x1,v),y+sin(v*21)*1.6];ruban(c,pt,u>=1?1+.42*(1-a):u,(w||7)*a,OR,.62);if(u>=1){const q=1-a;for(let i=0;i<5;i++){const s=(i-2)*17,h=(44+(i%2)*28)*min(1,q*5+.3);trait(c,[[x1+s,GY+2],[x1+s*1.25,GY-h*.5],[x1+s*1.6,GY-h]],6*a,OR[0],v=>1-v);trait(c,[[x1+s,GY+2],[x1+s*1.25,GY-h*.5],[x1+s*1.6,GY-h]],3.4*a,OR[2],v=>1-v)}}}
-const orVague=(x,h,a)=>{if(a<=0||h<2)return;ctx.save();ctx.translate(x,GY-424);ctx.scale(-1,1);vague(ctx,h*.2,h*.95,a,gt,true);ctx.restore()};
+    })}
+/* le coup final et l'ultime de rouille ; les contres des autres sorts : 37-ancien-gestes.js */
 function counter(k){const cn=S.cnt,sp=cn.spell,c=ctx,A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
   if(sp==='finish'){const F=SP.finish,T=gt-cn.t,n=F.strikes,p=c1(T/finishAt(n-1)),FX=FINISH_FX.rows,hx=h.x-30,hy=h.y-34;
     if(n>1&&T>finishAt(n-2)&&T<finishAt(n-1))fadeAll(FINISH_FX.hold*sm01((T-finishAt(n-2))/(finishAt(n-1)-finishAt(n-2))));
@@ -233,27 +231,12 @@ function counter(k){const cn=S.cnt,sp=cn.spell,c=ctx,A={x:S.orbX,y:S.orbY},bx=S.
       const fil=(m,am)=>{const P=[];for(let i=0;i<=26;i++){const q=i/26;P.push([lerp(bx,hx,q),lerp(by,hy,q)+sin(q*30-gt*36)*(2+11*p)*am*sin(PI*q)-26*sin(PI*q)])}return P},w=1.8+4.6*p,un=u=>.7+.3*sin(u*18-gt*14),P=fil(1,1);trait(c,P,w,OR[0],un);trait(c,P,w*.66,OR[1],un);trait(c,P,w*.3,OR[3],un);
       for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.8)continue;const g=.4+.6*i/(n-1),Z=FX[min(i,FX.length-1)],u=c1(age/.75),r=Z[3]*eo3(u);onde(c,bx,by,r*.55+14,r*.5+14,(6+7*g)*(1-u),OR,2+i,5);onde(c,hx,hy,r+20,r*.92+20,(8+13*g)*(1-u),OR,5+i,6);eclat(c,hx,hy,age/.5,Z[1]*2.1,10+3*i,OR,3+i,8);ecailles(c,hx,hy+30,age,8+6*i,220+70*i,20+i,90,80)}
       const pl=1+.3*Math.exp(-6*max(0,T-finishAt(Math.floor(p*n))));etoile(c,bx,by,(12+15*p)*pl,6,OR,4,gt*.6)});return}
-  const hk=cn.hitAt/cn.dur,kk=(k-.12)/(hk-.12)*.8,Hh=heartPos(),Tp=S.kingTop||{x:664,y:GY-252},q0=ANCIEN.q,X=Hh.x+12,mo=p=>[X+p[0],GY+p[1]];
-  if(sp==='harpoon'){/* l'or saute au fer du harpon, remonte la hampe, le poing, le bras, jusqu'au cœur */
-    plat(c,()=>{if(q0&&q0.harp&&k>.05&&k<hk+.32){const o=q0.harp,tp=mo([o.o[0]+cos(o.an)*128*o.s,o.o[1]+sin(o.an)*128*o.s]),v=c1((k-.06)/(hk-.06)),B=q0.B,J=bez([[A.x,A.y],[(A.x+tp[0])/2,min(A.y,tp[1])-70],tp]),f=[];for(let i=0;i<=8;i++)f.push(J(i/8));const br=[tp,mo(q0.hF),mo(B([-128,-200])),mo(B([-70,-226])),[Hh.x,Hh.y]],lis=[];for(let i=0;i<4;i++){const a=br[max(0,i-1)],b=br[i],d=br[i+1],g=br[min(4,i+2)];for(let j=1;j<=6;j++){const v=j/6,cr=z=>.5*(2*b[z]+(d[z]-a[z])*v+(2*a[z]-5*b[z]+4*d[z]-g[z])*v*v+(3*b[z]-a[z]-3*d[z]+g[z])*v*v*v);lis.push([cr(0),cr(1)])}}const M=suite([...f,...lis]),e=eio(v);
-      ruban(c,M,k<hk?e:1+(k-hk)/.32*.6,11,OR,.6);if(v<1&&v>0){const t=M(e);etoile(c,t[0],t[1],17,5,OR,2,gt*9)}}});
-    impact(k,hk,Hh,sp);return}
-  if(sp==='wave'||sp==='dwave'||sp==='lame'){const L=sp==='lame',g=c1((k-.12)/(hk-.12)/.62),a=1-c1((k-.42)/.4),a2=max(a,.05),ex=1-c1((g-.85)/.15),Z=KING_K;
-    if(L){charge(k,Z.charge[0],Z.charge[1],A.x,A.y,.5);const s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]);if(s>0&&s<1)plat(c,()=>onde(c,A.x,A.y,40+700*eo3(s),30+480*eo3(s),34*(1-s),OR,3,10))}
-    if(k>.12&&k<.85)plat(c,()=>{const e=eout(g);sillon(g>=1?1:e,a2,3,L?10:7);if(sp==='dwave'&&k>.2)sillon(c1((k-.2)/.3),a2,-7,5);
-      if(L)orVague(lerp(HX+40,640,eout(c1(g-.12)))-70,104*(1-g*.35),a2*ex);orVague(lerp(HX+40,640,e),(L?150:86)*(1-g*(L?.35:.4))*(.35+.65*c1(g*5)),a2*ex);
-      if(g>.85)gerbe(c,640,GY,(g-.85)/.15*.12+max(0,k-.12-(hk-.12)*.62)*cn.dur,L?26:16,L?460:340,.1,[AMB.t[2],AMB.t[3],AMB.e[0],AMB.e[1]],5)});
-    plat(c,()=>ruban(c,bez([[640,GY-6],[606,GY-160],[Hh.x,Hh.y]]),(kk-.35)*2.2,L?14:11,OR,.6));
-    impact(k,hk,Hh,sp);if(L)apo(k,hk,Z.end,Hh.x,Hh.y,true);return}
+  const hk=cn.hitAt/cn.dur,kk=(k-.12)/(hk-.12)*.8,Hh=heartPos();
   if(sp==='rust'){const Z=KING_K,fl=k>Z.surge[0]?c1(1-(k-Z.surge[0])/.15):0,s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]);charge(k,Z.charge[0],Z.charge[1],A.x,A.y,.62);
     plat(c,()=>{if(fl>0){const g=c.createRadialGradient(HX,GY-90,0,HX,GY-90,RUST_HALO);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(255,240,200,${.42*fl*(1-halo(i/10))})`);c.fillStyle=g;c.fillRect(-20,-20,W+40,H+40)}
       if(s>0&&s<1)onde(c,A.x,A.y,40+700*eo3(s),30+480*eo3(s),34*(1-s),OR,3,10);if(kk>0&&kk<.6){const v=kk/.6;ecailles(c,A.x+60,A.y,v*.9,24,520,7,160,160)}
       ruban(c,bez([[A.x,A.y],[490,170],[Hh.x,Hh.y]]),(kk-.2)*1.67,16,OR,.55)});
-    impact(k,hk,Hh,sp);apo(k,hk,Z.end,Hh.x,Hh.y,true);return}
-  /* l'ancre : la clochette du bâton sonne, ses croissants d'or courent jusqu'à la cloche de tête */
-  plat(c,()=>{if(k>.1&&k<.8){const env=1-c1((k-.1)/.7);c.save();c.translate(bx,by-6);c.rotate(sin(gt*38)*.45*env);for(const[m,i]of[[1.35,0],[1.1,1],[.66,3]]){c.fillStyle=OR[i];c.beginPath();c.moveTo(-10*m*env,8*m*env);c.quadraticCurveTo(-8*m*env,-10*m*env,0,-12*m*env);c.quadraticCurveTo(8*m*env,-10*m*env,10*m*env,8*m*env);c.closePath();c.fill()}c.restore()}
-    const an=at2(Tp.y-by,Tp.x-bx);for(let i=0;i<4;i++){const q=(kk/.8-i*.13)/(1-.39);if(q>0&&q<1){const v=eout(q)*.5+q*.5,x=lerp(bx,Tp.x-14,v),y=lerp(by,Tp.y,v)-34*sin(PI*v);son(c,x-cos(an)*30,y-sin(an)*30,24+16*v,34+34*v,1.05,(9+6*v)*(q>.9?(1-q)*10:1),OR,an)}}});
-  impact(k,hk,Tp,sp)}
+    impact(k,hk,Hh,sp);apo(k,hk,Z.end,Hh.x,Hh.y,true);return}}
 /* la grande onde de la chute */
 function fall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='out')))return;const Z=FINISH_FX.fall,tt=gt-S.koT;if(tt<0||tt>Z.dur)return;const u=tt/Z.dur,Hh=S.kingHeart||{x:700,y:GY-192},c=ctx;
   if(!S.koFinB){S.koFinB=true;S.shake=max(S.shake,Z.shake)}

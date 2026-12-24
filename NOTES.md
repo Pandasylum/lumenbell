@@ -5,12 +5,12 @@ Règles : `AGENTS.md`. Principes : `docs/PRINCIPES.md`. Journaux archivés : `do
 ## Commandes
 - Build : `python3 build/build_site.py` régénère `site/` (commité, reproductible, vérifié en CI). `build_chapter.py <id>` : un chapitre seul (version itch). `build_test.py` : copie de test à crochets `window.__t`, à lancer avant `smoke`, `input`, `audio`.
 - Tests : choix et plafonds dans `AGENTS.md`. `errs []` attendu partout. Chromium : `PW_CHROMIUM=<chemin>`. Deux tests Playwright jamais en parallèle.
-- C1, C2 : `node tests/smoke.js ch1|ch2`. C3 : `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js` (smoke ne connaît pas le C3).
+- C1, C2 : `node tests/smoke.js ch1|ch2`. C3 : `tests/ch3-p1.js`, `ch3-p2.js`, `ch3-p3.js` (smoke ne connaît pas le C3). C4 : `tests/ch4-p1.js`, `ch4-p2.js`, `ch4-p3.js`.
 - Mesure sans console : `tests/mem-probe.js ch1|ch2|ch3`, `tests/soak-probe.js <ch> <phase|menu> [s]`, `tests/pause-still.js`, `tests/draw-cost.js chN menu|1|2|3`.
 
 ## Pièges connus
 - Apostrophe dans une chaîne JS : `'S'il'` casse tout le jeu ; guillemets doubles.
-- `src/parts.txt` d'un chapitre = ordre d'exécution (une seule IIFE), chaque morceau finit par un saut de ligne ; `@shared` y insère `shared/parts.txt`. Un changement dans `shared/` change les trois pages : régénérer `site/`.
+- `src/parts.txt` d'un chapitre = ordre d'exécution (une seule IIFE), chaque morceau finit par un saut de ligne ; `@shared` y insère `shared/parts.txt`. Un changement dans `shared/` change tous les chapitres : régénérer `site/`.
 - `build/strip.py` retire des sorties les lignes `//` entières et les blocs `/* */`, pas un `//` en fin de ligne : celui-là fait bouger `site/`.
 - Deux PR qui touchent `site/` : la seconde reprend `main` et relance `build_site.py` (jamais de fusion à la main du HTML généré).
 - Clés de sauvegarde `lb-…` par `LB.store` / `LB.key` ; texte `_('anglais','français')`.

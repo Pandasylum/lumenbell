@@ -1,5 +1,5 @@
 // Musique du Chapitre I : tout est en fichiers. Le final part en trois fichiers aux instants de la table FIN ; après une pause, seuls ceux qui restent à venir repartent ;
-// le plan large et les montées des rages sont des fichiers ; aucun oscillateur (plus de synthèse). Hors ligne. Sortie attendue : errs []
+// le plan final et les montées des rages sont des fichiers ; aucun oscillateur (plus de synthèse). Hors ligne. Sortie attendue : errs []
 const fs=require('fs'),path=require('path'),launch=require('./launch'),leger=require('./leger');
 const ROOT=path.resolve(__dirname,'..'),S=n=>fs.readFileSync(path.join(ROOT,'shared/sounds/musique-c1-'+n+'.mp3')).toString('base64');
 const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
@@ -13,7 +13,7 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  const joue=()=>p.evaluate(()=>window.__go.filter(x=>x.d>1.5).map(x=>({dt:x.t-x.now,d:x.d})));
  // entrée en scène sans musique ; regain de vie : silence, puis le palier suivant revient quand le Colosse se redresse
  const cur=()=>p.evaluate(()=>__t.MUS.cur);
- await p.evaluate(()=>{__t.hideMenu();__t.start();__t.goPhase(3);__t.setPause(false);document.getElementById('ov').hidden=true});await p.waitForTimeout(400);
+ await p.evaluate(()=>{__t.hideMenu();__t.start();__t.goPhase(3,true);__t.setPause(false);document.getElementById('ov').hidden=true});await p.waitForTimeout(400);
  ok(await p.evaluate(()=>__t.getR().mode)==='intro'&&await cur()===null,'entrée en scène : pas de musique');
  await p.evaluate(()=>{const R=__t.getR();R.mode='play';R.boss.wait=99});await p.waitForFunction(()=>__t.MUS.cur==='game',null,{timeout:3000});
  await p.evaluate(()=>{const R=__t.getR();R.healed=true;R.boss.s='heal';R.boss.t=0});await p.waitForTimeout(400);
@@ -45,6 +45,6 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  await p.evaluate(()=>{__t.setPause(true)});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.MUS.cur===null),'pause : silence');
  await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.coup+.5;__t.setPause(false)});await p.waitForTimeout(400);
  ok((await joue()).length===1,'reprise après le coup au cœur : seul le fichier de la chute repart');
- await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.large+.01});await p.waitForFunction(()=>__t.MUS.key==='musique-large'&&__t.MUS.n===1,null,{timeout:5000});ok(true,'plan large : un tour de musique-large');
+ await p.evaluate(()=>{window.__go=[];const R=__t.getR();R.apercu=true;R.fin.t=__t.FIN.fin+.01});await p.waitForFunction(()=>__t.MUS.key==='musique-large'&&__t.MUS.n===1,null,{timeout:5000});ok(true,'plan final : un tour de musique-large');
  ok(await p.evaluate(()=>window.__osc)===0,'aucun oscillateur');
  console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

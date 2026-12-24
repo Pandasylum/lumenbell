@@ -16,14 +16,6 @@ const P4DA=(()=>{
   let NB=0,cur=null;                                             // NB : rang des cloches lancées (la pièce qui plonge, une par cloche)
   /* une série de sorts voisins (même écart maximal entre deux) : les projecteurs ou les cloches d'épaule restent en place entre deux tirs */
   function groupe(l,fin,ecart){l=l.slice().sort((a,b)=>a.t0-b.t0);const out=[];for(const th of l){if(fin(th)<=gt)continue;if(out.length&&th.t0-fin(out[out.length-1])>ecart)break;out.push(th)}return out}
-  /* le contre en cours (ou son reste) : il garde sa propre horloge pour finir son dessin après la fin de S.cnt */
-  let DAC={src:null};
-  function contre(){const c=S.cnt;
-    if(c&&c.k===3&&c!==DAC.src){const th=S.threats,sp=({ring:'ring',anchor:'anchor',shard:'shard',rain:c.rage===1?'gulf':'rain',glas:'glas',   // planche : le Gouffre (rage 1) et la roue (rage 2) ont leur renvoi doré dans la gueule
-        bell:th.some(t=>t.k==='sring')?'storm':c.rage>1?'wheel':'bell',cross:th.some(t=>t.k==='reform')?'recomp':th.some(t=>t.k==='bolt')?'sig':'cross'})[c.spell];
-      DAC=sp?{src:c,t0:c.t,hitAt:c.hitAt,sp,rage:c.spell==='rain'||c.spell==='glas'||(c.spell==='bell'&&c.rage>1)}:{src:null}}
-    if(DAC.src&&(gt<DAC.t0||gt-DAC.t0>(DAC.src.dur||1)+.6))DAC={src:null};   // the riposte's drawing lives as long as the riposte (R_CNT), plus its tail
-    return DAC.src?DAC:null}
   /* ce que la Sans-Fond doit montrer à cet instant : poses, méduse, effets des sorts ; les sons et gerbes de l'ancien rendu sont rejoués ici */
   function etat(D){
     const eds=[],meds=[],fxs=[],hit={x:HX+20,y:GY-80},s={T:phase(gt),tent:.75};
@@ -32,24 +24,24 @@ const P4DA=(()=>{
       if(gt<th.t0)continue;
       if(th.done&&th.res==='ok'&&!th.sfx){th.sfx=1;if(th.k==='ring')MUSIC.fx('bellHit');if(th.k==='trap')MUSIC.fx('bellBig')}
       if(th.k==='ring'){const n=th.ri%2?'rR2':'rR1',fin=th.done?th.okT+.5:th.ti+.1;
-        if(gt<fin)eds.push(p=>{delete p[n]});
-        fxs.push(c=>D.anneau(c,gt,{t0:th.t0,tl:th.tl,ti:th.ti,okT:th.done?th.okT:null,i:th.ri,orb:g=>D.orbAbs(n,phase(g))}));
+        if(!FDC.tient('ring',th)){if(gt<fin)eds.push(p=>{delete p[n]});
+        fxs.push(c=>D.anneau(c,gt,{t0:th.t0,tl:th.tl,ti:th.ti,okT:th.done?th.okT:null,i:th.ri,orb:g=>D.orbAbs(n,phase(g))}))}
         meds.push(m=>{m.o+=D.gestes(gt,[th.ti],.25)})}
       else if(th.k==='moon'){
         const an=S.threats.find(x=>x.k==='anch'&&Math.abs(x.t0-(th.ts+th.D))<1e-4),ti=an?an.ti:th.ts+th.D+1.3;
         const K=[[th.t0,.3],[th.ta-.45,1.5],[th.ta,1.95],[th.ta+.4,2.35],[ti-.55,3],[ti-.3,3.25],[ti,3.55],[ti+1.1,4.65],[ti+1.9,5.45]];
         for(let i=1;i<K.length;i++)if(K[i][0]<K[i-1][0]+.05)K[i][0]=K[i-1][0]+.05;
         const tau=D.warp(gt,K);
-        eds.push(p=>{if(tau>.3&&tau<5.45)delete p.ancre});fxs.push(c=>D.luneFx(c,tau));meds.push(m=>{m.rot=D.gestes(tau,[1.3,3.55],.14,.8)});
+        if(!FDC.tient('anchor')){eds.push(p=>{if(tau>.3&&tau<5.45)delete p.ancre});fxs.push(c=>D.luneFx(c,tau))}meds.push(m=>{m.rot=D.gestes(tau,[1.3,3.55],.14,.8)});
         if(gt>=th.ts&&gt<=th.ts+th.D&&!th.wf){th.wf=1;MUSIC.fx('whoosh')}}
       else if(th.k==='anch'){if(gt>=th.tl&&!th.sf){th.sf=1;MUSIC.fx('chainSlip');burst(LX+60,GY-150,6,'#e8d8a8',3,.4)}}
       else if(th.k==='bolt')fxs.push(c=>D.signature(c,gt,th.t0,th.ti));
       else if(th.k==='trap'){
         const hs=[];for(let i=0;i<(th.blows||1);i++)hs.push(th.ta+i*(th.step||0));
         const tOut=Math.min(th.tb+.3,th.done?th.okT+.2:1e9);let T=null;
-        eds.push(p=>{T=D.piege(gt,p,th.t0,hs,tOut);if(T)D.ST.piegeT=T});
+        eds.push(p=>{T=D.piege(gt,p,th.t0,hs,tOut)});
         fxs.push(c=>{if(T)D.piegeFx(c,gt,T,th.t0,tOut);
-          for(const h of hs){const u=(gt-h)/.35;if(u>0&&u<1)D.ring(c,D.HXM(),D.G-80,60+150*u,44+100*u,`rgba(200,250,255,${1-u})`,5*(1-u)+1);
+          for(const h of hs){
             const E=DA3();E.ride(c,D.HXM(),(gt-h)/.8,120);E.ride(c,D.HXM(),(gt-h-.12)/.8,80,.8)}});   // planche : l'eau ondule en cercles à chaque coup de la cloche
         if(!th.done&&gt>th.ta)S.shake=Math.max(S.shake,3)}
       else if(th.k==='burst'){
@@ -99,7 +91,7 @@ const P4DA=(()=>{
       fxs.push(c=>{D.tempeteFile(c,D.ST.last,L,k);for(const t of R){if(gt<t.t0)continue;D.tempeteFx(c,tauR(t),D.ST.last,t.side);D.sparks(c,D.IMP.x+8,D.IMP.y,(gt-t.ti)/.3,10,46,'#9ff2ff',t.side+3)}})}
     /* Pluie de cloches (rage 2) : la ronde tourne autour d'elle, chaque cloche part à son tour, frappe, revient à sa place ; puis la ronde se resserre en roue de lumière qui roule sur le Veilleur */
     const RD=S.threats.filter(t=>t.k==='sbl'&&t.ronde),WH=S.threats.find(t=>t.k==='wheel');
-    if(RD.length||WH){const n=(RD[0]||WH).rn,a0=RD.length?Math.min(...RD.map(t=>t.t0)):WH.t0,wk=WH?D.S01(gt,WH.t0,WH.ta-WH.t0):0,al=D.S01(gt,a0-.6,.5)*(1-wk),RB=BEACON_FX.rain.back,T_=RT(gt);
+    if(RD.length||WH){const n=(RD[0]||WH).rn,a0=RD.length?Math.min(...RD.map(t=>t.t0)):WH.t0,wk=WH?D.S01(gt,WH.t0,WH.ta-WH.t0):0,al=D.S01(gt,a0-.6,.5)*(1-wk),RB=BEACON_FX.rain.back,T_=RT(gt);FDG.prep(D,T_,n,al,RD,wk);
       fxs.push(c=>{const skip=[],sonne=[];
         for(const th of RD){const ret=th.done?th.okT:null;if(gt>=th.tl&&(ret==null||gt<ret+RB)){skip[th.ri]=1;const home=D.rondePos(th.ri,n,T_);let x,y,r,an;const vol=k=>[D.lp(home[0],D.IMP.x+20,k),D.lp(home[1],D.IMP.y-20,k)-Math.sin(Math.PI*k)*50];
           if(ret==null){const k=D.eio(D.S01(gt,th.tl,th.ti-th.tl));[x,y]=vol(k);r=k*6;an=Math.atan2(D.IMP.y-20-home[1]-Math.PI*Math.cos(Math.PI*k)*50,D.IMP.x+20-home[0]);NV.bave(c,vol,k,19)}
@@ -107,9 +99,9 @@ const P4DA=(()=>{
           D.bronze(c,x,y,ret==null?1.5:1.2,r,1,ret==null?1:0,an)}
           else if(gt>th.tl-.45&&gt<th.tl){if(!th.lt){th.lt=1;MUSIC.fx('bellLight')}const h=D.rondePos(th.ri,n,T_),a=D.S01(gt,th.tl-.45,.45);skip[th.ri]=1;const b=Math.sin(gt*30)*a;sonne.push(()=>{D.bronze(c,h[0],h[1],1.05+.45*a,.42*b,1,a*1.6)})}   // la cloche qui va partir sonne : elle grossit, se balance, l'eau ruisselle sur elle
           if(th.done){const u=(gt-th.okT-RB)/.5;if(u>0&&u<1){const h=D.rondePos(th.ri,n,T_);D.ring(c,h[0],h[1],14+46*D.eo(u),10+28*D.eo(u),`rgba(255,236,170,${1-u})`,3*(1-u)+1)}}}   // planche : petite onde dorée à son retour
-        D.ronde(c,T_,n,al,skip,1+2*wk);sonne.forEach(f=>f());
-        if(WH&&gt>=WH.t0&&gt<WH.tb+.5){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),
-          pre=D.S01(gt,WH.t0+(WH.ta-WH.t0)*.5,(WH.ta-WH.t0)*.5),x=gt<WH.ta?D.lp(P0[0],P1[0],D.eio(pre)):D.lp(P1[0],D.IMP.x-170,ro),y=gt<WH.ta?D.lp(P0[1],P1[1],D.eio(pre)):P1[1];
+        sonne.forEach(f=>f());FDG.ronde(c,true);
+        if(WH&&gt>=WH.t0&&gt<WH.tb+.5&&!FDC.tient('wheel')){const fk=D.eio(wk),P0=[D.MED.x,D.MED.y+10],P1=[D.IMP.x+170,D.G-100],ro=D.S01(gt,WH.ta,WH.tb-WH.ta),
+          pre=D.S01(gt,WH.t0+(WH.ta-WH.t0)*.5,(WH.ta-WH.t0)*.5),x=gt<WH.ta?D.lp(P0[0],P1[0],D.eio(pre)):D.lp(P1[0],D.IMP.x-290,ro),y=gt<WH.ta?D.lp(P0[1],P1[1],D.eio(pre)):P1[1]-SUR.roue(x,100);
           if(gt>=WH.ta){if(!WH.tr){WH.tr=1;MUSIC.fx('waterTrail')}const E=DA3(),fa=1-D.S01(gt,WH.tb,.6);E.haloU(c,(x+P1[0])/2+60,D.G+5,Math.abs(P1[0]-x)/2+70,8,'214,255,244',.35*fa);
             for(let k=0;k<14;k++){const v=(k/14+gt*1.5)%1,px=x+40+v*Math.max(60,P1[0]+60-x),py=D.G+3+((k*5)%7);D.ln(c,[[px,py],[px+18+((k*13)%16),py]],`rgba(214,255,244,${.7*(1-v)*fa})`,1.4+1.6*(1-v))}
             if(gt<WH.tb)E.gouttes(c,x+30,((gt-WH.ta)*2.2)%1,10,40,46,7)}   // planche : une traînée d'eau claire derrière la roue
@@ -128,7 +120,7 @@ const P4DA=(()=>{
         if(n==='tete'){q.x=D.lp(q.x,BX,fall);q.y=D.lp(q.y,BY-28,fall);q.r=D.lp(q.r||0,0,fall)+rock*.12;q.sx=D.lp(q.sx||1,Q.sx,fall);q.sy=D.lp(q.sy||1,Q.sy,fall);if(fall>.5)q.z=-2;continue}
         const k=Math.max(D.eio(D.S01(gt,GR.a+(i%7)*.06,.6)),back);q.x=D.lp(q.x,D.TX+Q.x,k);q.y=D.lp(q.y,D.G+Q.y,k*k);q.r=D.lp(q.r||0,Q.r,k);q.sx=D.lp(q.sx||1,Q.sx,k);q.sy=D.lp(q.sy||1,Q.sy,k);if(k>.5)q.z=-2}});
       meds.push(m=>{m.x=D.lp(m.x,BX,fall);m.y=D.lp(m.y,BY-150+rock*6,fall);m.r=D.lp(m.r,58,fall);if(fall>.5)m.brise=true});
-      fxs.push(c=>{for(const th of KN){if(gt<th.t0||gt>th.ti+.45)continue;
+      fxs.push(c=>FDG.tient(c,BX,BY,rock,fall));fxs.push(c=>{for(const th of KN){if(gt<th.t0||gt>th.ti+.45)continue;
           /* l'annonce (GLAS_FX) : la cloche s'embrase et se gonfle d'un anneau qui se resserre, puis l'onde part ; elle est cernée de sombre pour se lire sur tout fond */
           if(gt<th.ti){const a=D.S01(gt,th.t0,Math.max(.05,th.ti-th.t0));D.gl(c,BX,BY-40,GLAS_FX.glow*(.5+.5*a),'255,226,150',.45+.5*a);
             NV.glasTon(c,BX,BY-40,a,GLAS_FX.ring);if(gt<th.tl)continue;}
@@ -138,18 +130,15 @@ const P4DA=(()=>{
         if(post>=0&&post<.45){const e=D.eo(post/.45);c.strokeStyle=`rgba(255,246,204,${1-.4*e})`;c.lineWidth=8*(1-e*.5);c.beginPath();c.ellipse(D.lp(D.IMP.x+12,BX,e),D.lp(D.IMP.y,BY-40,e),30+40*e,70+20*e,0,-Math.PI*.45,Math.PI*.45);c.stroke()}   // il relâche : l'onde d'or file vers la cloche
         if(post>=.45&&post<1.2){const u=D.S01(post,.45,.75);D.sparks(c,BX,BY-30,u,30,220,'#fff3c4',7);D.gl(c,BX,BY-40,140*(1-u)+40,'255,240,200',.8*(1-u))}});
       if(post>=.45&&!GR.bk){GR.bk=1;S.shake=Math.max(S.shake,16);MUSIC.fx('bellBig')}}
-    /* blessures (un gros contre = une blessure qui reste, WOUND4) : une pièce de sa ronde tombe et reste au sol (places de la mort A12, D.CHUTE), et des fentes de lumière
-       s'ouvrent sur son manteau (deux par blessure) ; à la seconde, sa lumière baisse */
-    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;let M=null;const tombe={};
-      meds.push(m=>{M={x:m.x,y:m.y,r:m.r};if(wn>=2)m.o*=Z.dim});
+    /* blessures (un gros contre = une blessure qui reste, WOUND4) : une pièce de sa ronde tombe et reste au sol (places de la mort A12, D.CHUTE) ; son manteau, ses bras et sa posture changent (NV.FB) */
+    {const wn=S.wounds||0;if(wn>0){const t=RT(gt),W=(S.woundTs||[]).map(RT),Z=WOUND4;const tombe={};
       eds.push(p=>{Z.chute.slice(0,wn).forEach((n,i)=>{const q=p[n];if(!q)return;tombe[n]={q:{...q},i};delete p[n]})});   // taken out of her round: drawn below, falling then lying
       fxs.push(c=>{const D3=DA3();
         for(const n in tombe){const {q,i}=tombe[n],Q=D.CHUTE[n],g={x:D.TX+Q.x,y:D.G+Q.y,r:Q.r,sx:Q.sx,sy:Q.sy},e=D.cl((t-W[i])/Z.d),b=e>=1?Math.max(0,Math.sin(Math.PI*D.cl((t-W[i]-Z.d)/.3)))*8:0;
           D.piece1(c,n,{x:D.lp(q.x,g.x,e),y:D.lp(q.y,g.y,e*e)-Math.sin(Math.PI*e)*30-b,r:D.lp(q.r||0,g.r,e)+(e<1?e*3:0),sx:D.lp(q.sx,g.sx,e),sy:D.lp(q.sy,g.sy,e)});
           const k=(t-W[i]-Z.d)/.6;if(k>0&&k<1)CFX.poussiere(c,g.x,D.G+3,k,50,90+i)}
-        if(!M)return;const k=M.r/80;Z.fentes.slice(0,2*wn).forEach((f,j)=>D3.fente(c,M.x+M.r*f[0],M.y+M.r*f[1],f[2]*k,j,t,W[j>>1]??-99,undefined,f[3]))})}}
-    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
-    const c=contre();if(c)s.riposte=RT(c.t0+c.hitAt);s.ripSp=c?c.sp:null;
+        NV.FB.choc(c,D.G)})}}
+    {const d=DYN.sansfond(),Z=DYN_T.sansfond;if(d>0){const b=Math.sin(rt*Math.PI*2/Z.T);meds.unshift(m=>{m.r*=1+Z.r*d*b;m.o+=Z.o*d*b})}}meds.push(m=>FDG.med(m));meds.push(m=>FDC.med(m));eds.push(p=>FDC.pieces(p));{const part=GR?Math.max(1-D.eio(D.S01(gt,GR.a,.9)),GR.back!=null?D.eio(D.S01(gt,GR.back,1.2)):0):1;let mx=0;meds.push(m=>{mx=m.x;NV.FB.med(m,part)});eds.push(p=>NV.FB.pieces(p,mx,part,n=>D.SOUCHE.has(n)))}s.med=m=>meds.forEach(f=>f(m));s.pose4=p=>eds.forEach(f=>f(p));
     return{gt,s,fxs}}
   function tour(){const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
     cur=etat(D);D.scene(ctx,rt,cur.s);ctx.restore()}
@@ -157,12 +146,10 @@ const P4DA=(()=>{
   function fx(){if(!cur||cur.gt!==gt)return;const D=DA4();ctx.save();ctx.translate(dx(),dy());pts(D);
     for(const f of cur.fxs)f(ctx);
     P3DA.garde();
-    const c=contre();
-    if(c){const tt=gt-c.t0;D.riposte(ctx,{sp:c.sp,rage:c.rage,tt,hitAt:c.hitAt});
-      if(!c.sh&&tt>=c.hitAt&&c.rage){c.sh=1;S.shake=Math.max(S.shake,c.sp==='glas'?34:24)}}   // la foudre secoue l'écran (visuel seulement)
+    const c=S.cnt;if(c&&c.k===3&&c.rage&&!c.sh&&gt-c.t>=c.hitAt){c.sh=1;S.shake=Math.max(S.shake,24)}   // le contre d'une rage secoue l'écran (51-fond-contres.js)
     ctx.restore()}
   /* annonce des glas : halo de la cloche (rayon px), anneau qui se resserre (rayon de départ), épaisseur de l'onde (px) */
-  /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute, fentes [x, y en rayons depuis son centre, échelle, angle], baisse de lumière à la 2e */
-  const WOUND4={chute:['brasRH','yL'],d:.8,fentes:[[-.5,-.62,1.1,-.5],[.55,-.5,1,.55],[-.12,-.82,.95,.1],[.78,-.12,.9,1.1]],dim:.8};
+  /* blessures de la Sans-Fond : pièces qui tombent (une par blessure ; ni anneau, ni cloche, ni ancre : celles des attaques), durée de chute. Son corps blessé : NV.FB (48-p3-meduse.js) */
+  const WOUND4={chute:['brasRH','yL'],d:.8};
   const GLAS_FX={glow:150,ring:150,w:8};
   return{ok,tour,fx}})();

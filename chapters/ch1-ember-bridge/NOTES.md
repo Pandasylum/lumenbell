@@ -33,7 +33,8 @@
 | `js/44-p3-decor.js` | Phase III : décor de la maquette (lot 3, `BEL3` : calques CIEL, LOIN, BEFFROI, SOL, fanal cuits à l'entrée par `BEL3.build()` dans `beginP3` ; brumes, nuages, cloche, neige et vignettage par image), repère décalé de `DY3` (sol de la maquette sur `DECK`), `BELL`, `FANAL3`, `TOWERS3`, cloche (`ringBell`, `bellAng`, `bellMouth`), flaque et neige fondue (`r3Ground`) ; `drawFanal` ne sert plus qu'à la scène du large |
 | `js/46-p3-boss.js` | Phase III : Colosse du Clocher (`COLOSSE`), poses calées sur les impacts (`col3Pose`, `col3Hammer`, `col3Whip`, `col3Charge`…), effets de la maquette (`col3Fx`, tornades, geyser, fente), final à genou, pierre sous le fanal ; coup de queue avec demi-tour en volume (`col3Queue`, `Q3T`, `Q3D`, dessin `tourCore` dans `COLOSSE`) et onde de flammes (`col3Onde`, `ONDE` ; effets `drawQueueFx`, `drawOnde` dans 56) ; lot 2 : contres (`col3Contre`, `CN3`, effets `col3CnFx` dans 56), cri de rage, ailes rongées (`COLOSSE.ailes3`), corne brisée (`SP.headB`) |
 | `js/48-p3-render.js` | Phase III : aura, fissures, Colosse, contres (cloche, éclats, rayon), grêle, bombes, pierres et cri (`drawHits3a`, lot 4), `renderR` |
-| `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (scène, plan large, plan final ; fonction pure du temps `R.fin.t`, statue calculée une fois), sons dans `rFinale`, instants dans `FIN` ; maquette `docs/decisions/da/ch1-fin.js` |
+| `js/49-p3-end.js` | Fin du chapitre : `FINCINE` (plan final, si l'outro ne se rejoue pas ; statue calculée une fois), instants dans `FIN` ; la mort du Colosse est dans `49-p3-fin.js` (`FINV`, sons `FIN_SON`) ; maquette `docs/decisions/da/ch1-fin.js` |
+| `js/49-entrees.js` | Entrées du Colosse, trois phases (`ENT1` à `ENT3`) : instants `E1` à `E3`, sons `E1_SON` à `E3_SON` |
 | `js/60-menu.js` | `CARD1`, `goPhase`, options, pause (`setPause`), réessayer, menu commun (`LB.menu.mount`, braises), `showMenu`, difficultés (`applyDiff`, `LB.help.use`), entrées communes (`LB.input.bind`) |
 | `js/64-music.js` | Musique : menu et combat = fichiers `sounds/musique-*.mp3` (un tour programmé par période, sans `loop` : tables `MFILE`, `MVOL`, `MT`), `bandeSon` (intro, outro) ; synthèse gardée pour le final (`finaleScore`), le plan large (`spaceStep`) et les montées des rages ; `MUS`, `musTick` |
 | `js/70-texts.js` | Textes d'interface hors menu (`UIT`, `UIA`), `applyLang` (rappelé par les boutons de langue de `LB.menu`) |
@@ -151,3 +152,63 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 
 ## 22 déc. 2026 · Blessures des rages
 `S.bl` = instants où g, s (P1), b, t (P2) cassent, posés par `blesse` (`27-boss-fx.js`), l'ultime complète. `BASE` (`26-boss-body.js`) : pièces déjà perdues à l'entrée d'une phase, cuites abîmées ; `piece()` cuit les autres à part. Chutes : `BLES`. Décision `docs/decisions/2026-12-22-blessures-rages.md`.
+
+- 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+
+- 23 déc. 2026 : la pulsation du bouton (leçon du premier bloquer) est retirée à chaque changement de phase (`goPhase`).
+
+- 23 déc. 2026 : leçon du bloquer alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+## 23 déc. 2026 · Défaites des phases I et II
+`PONT` et `FONDE` dessinent toute l'image dès que `G.boss.s==='fin'` ou `Q.mode==='lake'` ; tout est fonction du temps, sons et dégât dans `FP_SON` / `FF_SON`. En phase II, la scène part dès l'enchaînement esquivé (avant : après 3,9 s) ; en Épreuve elle s'arrête à 6,5 s (3,9 + 2,6, comme avant) et ses 3,9 premières secondes comptent au chrono, comme avant. `RACCORD` fond la dernière image du combat en 0,2 s. Mesure (serveur sans carte graphique, 915 × 412, médiane / max) : combat P1 22 / 35 ms, scène 31 / 72 ; combat P2 18 / 27, scène 22 / 47. Redmi : pas mesuré.
+
+## 23 déc. 2026 · Mort du Colosse (phase III)
+`FINV` dessine de la foudre au glas, `FINCINE` les deux derniers plans. Instants : `FIN` seul ; la musique du final lit `debut`, `coup`, `chute`, `large`. L'aile cède `CEDE` s après le coup. La pierre : calque à la taille du Colosse, filtre gris à 75 %, puis figé. Mesure (serveur sans carte graphique, 915 × 412, médiane / 95 %) : contre 24 à 34 / 39 ms, mort 35 / 42, pierre 36 / 53, glas 21 / 23. Redmi : pas mesuré.
+
+## 23 déc. 2026 · Blessures du Colosse
+`26-boss-body.js` : `CR[n]` cuit les pièces du cran n (elles héritent du cran d'avant), `BASE[PH].n` = cran déjà atteint en entrant ; `o.bl` + `o.tb` (horloge) donnent le cran et le choc, `o.poids` la part de posture voûtée. Nouvelle plaie : la peindre avec `PLC.breche`, qui note sa forme pour pouvoir l'éteindre. Demi-tour : `deuxCotes` peint la plaie de chaque côté, `SP.T.L` porte les membres passés de l'autre côté. Morceaux : `MC` (dessin) et `BLES.chute` (vol).
+## 23 décembre 2026 : intro et outro réanimées
+- `PLANS` dans `80-cine-intro.js` et `88-cine-outro.js` ; planches `docs/planches/c1-intro.html` et `c1-outro.html`, décision `docs/decisions/2026-12-23-c1-intro-outro.md`.
+- Ombre du Colosse : `ombreVif` ; `fin` baisse la finesse des calques (0,6 à la Fonderie, où la brume l'adoucit).
+- Les instants suivent la bande-son (`A4`, `A5`) : ne pas les déplacer sans refaire le fichier de musique.
+
+## 23 décembre 2026 : gestes de combat
+- `27-gestes.js` (`GST`) : `suit` choisit la piste selon l'état (tables `PONT_`, `fonderie`, `tour`), `dessine` remplace `COLOSSE.draw` et lui rend la main quand aucun geste ne joue. Décision `docs/decisions/2026-12-23-c1-gestes-combat.md`.
+- Une piste comptée depuis son impact (temps négatifs) se construit avec `piste`, pas `P_` : `P_` pose une pose neutre à 0 et casse le coup.
+- Phase I : `JET_O` suit les plaies du corps pendant la rage, `repose` le remet en place.
+- États comparés à l'ancien dessin sur neuf séries : identiques. Temps par image sur serveur : médiane de -9 à +7 ms selon la série (mesure bruitée). Pas mesuré sur Redmi.
+- Les planches des gestes, des sorts et des entrées se rebâtissent sur le site d'avant ce lot : `corps.py` est maintenant dans `26-boss-body.js`.
+
+## 23 déc. 2026 · Sorts et contres repeints (`SRT`, 27-sorts.js)
+
+- Dessin seul. `SRT.marteau` lit `G.swTrail` en angle autour de la main, jamais en ligne droite ; `SRT.corps(opt)` donne le geste du Veilleur pendant les contres de la Fonderie (`opt.anim`), rien en mouvement réduit.
+- `FXN.croissant(c, x, y, angle, rayon)` : un seul appel, les tons et les lambeaux sont dedans.
+- Rayon, éclat d'un coup porté, corps qui tire : `LB.contre`.
+- États et PV identiques à l'ancien dessin sur sept séries. Temps par image sur serveur : de -11 à +10 ms selon la série, mesure bruitée. Pas mesuré sur Redmi.
+
+## 23 déc. 2026 · Entrées refaites (`49-entrees.js`)
+
+- `E1`, `E2`, `E3` portent tous les instants, `E1_SON`, `E2_SON`, `E3_SON` les sons ; `ENT1`, `ENT2`, `ENT3` dessinent la scène entière en fonction du temps (`G.it`, `Q.t`, `R.t`). `ENTK` : cri, souffle, noir du début, nom du boss.
+- `render`, `renderQ`, `renderR` leur rendent la main tant que `mode === 'intro'` ; le combat ne connaît plus l'entrée (`G.ix`, `COL_VIE`, `planEntree` retirés). `col3Warm` prépare toujours les pièces de la phase III pendant la scène. `COL3` se remet à zéro sur un nouvel état (`COL3.jeu`).
+- Temps par image sur serveur, médiane avant / après : 38,6 / 37,9 ms, 33,9 / 30,7 ms, 31,4 / 38,7 ms (phases I, II, III). Pas mesuré sur Redmi.
+- Musiques de scène (`musique-s-p1in`, `p2in`, `p3in`) calées sur les anciennes durées : à recaler sur `E1`, `E2`, `E3`.
+
+## 23 déc. 2026 · Souffle : fenêtre commune
+
+- `stopsPf(p)` sans réglage pour le souffle (phases I et III) : plus de `T.flwin`, `BRW`, `BASEW` ni `fm`. Le bot (`tests/ch1-bot.js`) et la copie de test ne les lisent plus.
+
+## 23 déc. 2026 · Calme du début
+
+- `T.calme` (1 s) avant la première attaque des phases II et III (0,6 et 0,7 s avant) ; la phase I garde 1,2 s. Contrôlé par `tests/tenirs.js ch1`.
+
+## 24 déc. 2026 · Temps réunis
+
+- Les temps encore écrits au milieu du code sont dans les tables, valeurs inchangées : phase I `T` (`02-core.js`), phase II `Q_T` et `Q_CN` (`30-p2-logic.js`), phase III `R_T` et `RATKH_T` (`40-p3-logic.js`). Le dessin (`27-gestes.js`, `28-p1-render.js`, `38-p2-render.js`) lit les mêmes tables. Comparé avant et après : états du combat et images identiques sur 200 s par phase et par difficulté.
+## 24 déc. 2026 · Image à la bonne largeur
+
+- `cv.width=W*dpr` est posé une seconde fois après `LB.menu.mount` (`60-menu.js`) : `LB.ailes` mesure l'arène au moment où la largeur est écrite, et la mise en page paysage n'existe pas avant ce montage. Contrôle dans `tests/squelette.js`.
+- Copie de l'image du combat (`RACCORD`) et calque de l'éclat (`COLOSSE`, `corps`) : largeur `LB.ailes.rw(cv)`, pose après `LB.ailes.raw(c)`. `cv.width` ne compte pas les ailes : la copie serait décalée, le calque coupé au bord de l'arène.
+- 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : `repart(S,'ok'|'rate',d)` pose le repère, `reprise(S)` donne l'attente. Un nouveau contre ou un nouveau raté doit appeler `repart`, sinon l'attente retombe sur `T.wait`. `LB.hero.part` est remis à chaque image par les trois phases. Les poses du marteau et du souffle ont leur durée dessinée (`RETOUR`, `INS`, `27-gestes.js`), étirée sur `T`.
+- 24 déc. 2026, souffle du Clocher : le jet suit `JET3` (`46-p3-boss.js`, temps canonique : 1 = le coup). Son front quitte la gueule ouverte et touche la garde au coup, comme au pont. Avant, il était arrivé en 0,13 s puis attendait 0,16 s devant le Veilleur. Coup, garde et durée du sort inchangés.
+- 24 déc. 2026, une seule fin (`docs/decisions/2026-12-24-c1-fin-continue.md`) : `FINV.approche` amène l'anneau là où l'image suivante le montre (`VISE`, à recaler si le premier plan de l'outro ou la statue change de cadre) ; `OUTRO.reste` garde le dernier plan vivant sous la carte (`R.apres`) ; le calque du Colosse de pierre est cuit deux fois plus fin, pour l'approche.
+- 24 déc. 2026, départ des fins I et II (`DEPART`, `27-fins-kit.js`) : le combat rejoint d'un vrai mouvement la première image de la scène, au lieu de fondre deux poses différentes (deux Colosses l'un sur l'autre). Phase I : état `fy_sol`, 0,55 s (`T.fysol`), pas en Épreuve ; phase II : pendant la fin du dernier sort (`Q_T.sol`), sans temps ajouté. Changer la clé 0 de `29-p1-fin.js` ou `39-p2-fin.js`, c'est changer aussi `DEPART`.

@@ -17,3 +17,33 @@
 - 22 déc. 2026 · Films. Les pièces sont composées sur 1300 unités fixes (`CI`, E = 170) ; celles de la terrasse suivent l'écran (`K4.E`) : ne pas mélanger les deux largeurs, la lune se décale. `CI.plan` rend et cuit au début de chaque plan, image noire. Intro 5 : `ds.voute` et `ds.mats` de `P1D.decor` déplacent la lune et les réverbères pour ce plan seulement.
 - Menu fermé pendant un film revu (`revoir`, `96-loop`) : de 26 à 58 images par seconde sur le serveur.
 - 22 déc. 2026 · Phase I : le saut chargé n'a plus de vortex, `chargeP1` appelle `LB.fx.neigeSaut` (derrière puis devant le Veilleur). Décision `docs/decisions/2026-12-22-saut-charge.md`.
+- 22 déc. 2026 · Hauts faits : `4-glisse` (`tombeDans`), `4-bond` (`relacheP1`), `4-douze` (contre de la ronde), `4-copie` (naissance du Grand Blanc), `4-mordu` (aucun coup pris au Grand Blanc, `G.recu`) ; ratés déclarés par `LB.feats.spoil('feinte')` et `spoil('souvenir')`. Les tests ch4-p1, p2 et p3 les vérifient.
+
+- 22 déc. 2026 : textes harmonisés (docs/decisions/2026-12-22-style-ecriture.md).
+- 22 déc. 2026 : indices du lore (docs/decisions/2026-12-23-indices-c4.md) : `page4` porte l'en-tête et la signature ; le Frère de l'entrée s'arrête à 46 (et non 78) pour que sa main reste lisible.
+
+- 23 déc. 2026, leçons alignées sur le C1 : aucune à « Réessayer la phase » (P1) ; le souvenir d'apprentissage de la P3 ne vient plus en Épreuve. `squelette.js statique` contrôle les phrases de leçon.
+
+- 23 déc. 2026 : leçon du mur (P1) alignée sur la recette commune (docs/decisions/2026-12-23-lecons.md).
+
+- 23 déc. 2026 : défaites des trois phases (docs/decisions/2026-12-23-c4-defaites.md). `FIN1`, `FIN2`, `FIN3`. Au Grand Blanc, `calque` compare les valeurs montrées (`SEUIL`) avant de redessiner ; `pose1` peint une feuille posée une seule fois : une scène rejouée en arrière vide ces calques (`sols`). Un coude calculé fait le tour quand la main passe devant l'épaule : le guider là (`brasPres`).
+
+- 23 déc. 2026 : entrées des trois phases (docs/decisions/2026-12-23-c4-entrees.md). `ENT1`, `ENT2`, `ENT3`. `cadreX(c)` donne ce que la caméra montre : s'en servir pour ne pas dessiner hors champ. `finEntree` mène une entrée passée à sa fin. Mesurer deux pages en alternance : jeter la première passe après un changement de page (environ 7 ms de trop).
+
+- 23 déc. 2026 : blessures de la Sentinelle et des Frères (docs/decisions/2026-12-23-c4-blessures.md). `PL4`, `FB`. Tout ce qui s'accroche au buste de la Sentinelle passe par `PL4.P` (il plie). Une pièce cuite nouvelle se range par `range()` et se rend par `PL4.allege`. `marque(n,t)` blesse tous les Frères présents et ceux à venir.
+
+- 23 déc. 2026 : orbites et vrais tenirs (docs/decisions/2026-12-23-c4-orbites.md). `ORB`, `FEU4`, `RON`, `TOUR3`. En phase III, ce qui passe derrière le Veilleur mais devant le boss s'empile dans `X.back`. Un tenir neuf : `P3T.de`, son avance dans `LEAD`, ses bruits comptés depuis le début (troisième valeur à 1).
+
+- 23 déc. 2026 : combat des Frères et du Scribe (docs/decisions/2026-12-23-c4-combat-p1-p3.md). `RET`, `GE1`, `NS1`, `GE3`, `NS3`. `FEU4` a son fichier (`12-feu.js`). La pose d'un Frère sort de `GE1.frere`, celle du Scribe de `GE3.pose` : plus de clés dans `sg.keys` pour lui. Les planches c4-gestes et c4-sorts ne se rebâtissent plus sur le jeu pour les phases I et III. Pour comparer deux pages image par image : fixer `Math.random`, `performance.now` et `gt` au même départ.
+
+- 23 déc. 2026 : combat de la Sentinelle (docs/decisions/2026-12-23-c4-combat-p2.md). `GE2`, `NS2`. `poseP2()` rend la pose nue (point de départ d'une scène), `poseP2(true)` celle qu'on dessine : souffle, chocs, posture de blessée. `PL4.P` n'existe plus : un point du buste se place par `place(st)`. Tout changement de `s.b` ou de `s.th` demande `s.K=SE4.cles(s,s.de)`.
+
+- 23 déc. 2026 : intro et outro (docs/decisions/2026-12-23-c4-films.md). `CT4` porte les pistes ; un cadrage passe par `CI.cadre(c, cam, lt)`, borné au dessin. Un meuble neuf se dessine par `M4` (`salle5`, `incline`, `tab5`), jamais à l'œil. La planche c4-films ne se rebâtit plus sur le jeu. Pour cuire une pièce de gros plan : `kM(finesse, agrandissement du plan)`.
+
+- 23 déc. 2026 : tenirs et vortex (docs/decisions/2026-12-23-c4-tenirs.md). `CASSE`, `VTX4`, `LB.flot`. États : `S.brise` (dôme brisé), `S.serre` (le sort se referme), `S.passe` (un sort tenu l'a touché et passe encore), `S.amb` (alerte de fatigue). Ce qui tourne autour de lui multiplie son rayon par `pinceC4()`. La boule d'un vortex se compte depuis `b.T0`, le coup d'origine : `b.t` bouge quand on relâche.
+
+- 23 déc. 2026 : tenirs, trois restes trouvés par `tests/tenirs.js` (docs/decisions/2026-12-23-controle-tenirs.md). `perduC4` : étoile ou ombre que personne n'absorbe, l'appui en retard fait éclater le dôme. `leveC4(…, 'charge' | 'boule')` : bouton gardé en avance, le vortex se forme. Boule jamais relâchée : `cedeC4` puis `romptP2` ou `rompt3`. `P3T.debut` : 1 s de calme en phase III.
+
+- 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : pont, `presse(b)` rattrape le recul après un raté, jamais plus vite que `P1T.presse.pas` fois la marche. Phase III, `pose` serre les coups de `P3T.serre` ; un souvenir et les copies (`SEUL`) gardent leur place entière.
+
+- 24 déc. 2026, répit du Facile (`docs/decisions/2026-12-24-facile-repit.md`) : phase III, une figure raccourcie (`f` de `SORTS3`/`PARTIES`) garde après un raté la queue de la figure entière (`sg.entier`, lu par `P3.perdu`).

@@ -52,7 +52,7 @@ let S=fresh('normal');S.mode='menu';
 LB.feats.busy=()=>['cine','prologue','epilogue'].includes(S.mode);   // cloche de haut fait (31-feats.js) : attend la fin des cinématiques du chapitre
 function fresh(dk){const d=LB.diff.use(DIFFS[dk]);return{dk,d,phase:1,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:d.bd.hp,bossMax:d.bd.hp,
   threats:[],pat:null,nextAt:0,cnt:null,pl:newPl(),held:false,guardT:-9,okT:-9,hurtT:-9,dodgeT:-9,foolT:-9,holding:false,broken:0,
-  hits:0,perfects:0,runT:0,full:true,parts:[],shake:0,bossFlash:-9,koT:0,deadT:0,deadShown:false,lastK:''}}
+  hits:0,perfects:0,runT:0,full:true,parts:[],shake:0,bossFlash:-9,koT:0,deadT:0,deadShown:false}}
 
 function say(t){$('live').textContent=t}
 

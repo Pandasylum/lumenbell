@@ -15,10 +15,14 @@
    - Horloge : LB.loop (shared/js/10-loop.js). Le temps suit l'horloge réelle (dtMax = 1 s, pour ignorer seulement une pause) : sur un téléphone lent, des images sautent
      mais l'image reste calée sur la musique (avant : dtMax .1 ralentissait l'image, la musique continuait). Tactile : canvas à LB.CINE_T.kCoarse (1) pixel par pixel logique, au lieu de LB.dpr. LB.cine.manual = true (copies de test) : plus de rAF, le test
      appelle LB.cine.step(dt, dessiner).
+   - play(done, lien) : raccord sans noir avec l'arène, au début, à la fin ou aux deux. lien = {place, entre, sort} : place() rend le rectangle 16:9 de l'arène ;
+     entre = s de fondu enchaîné au début, l'image d'abord à la place exacte de l'arène ; sort = [a, b, fin] (s dans le dernier carton) : de a à b elle reprend la place de l'arène,
+     de b à fin elle s'efface, puis done. L'arène dessine la même image dessous tant que LB.cine.dessous() rend {i, lt} (carton et temps) ; null = le film couvre tout.
    - LB.cine.guette(fn) : fn est appelée quand un film commence ou finit ; ce qui tourne sous le film (il couvre tout l'écran) s'arrête alors avec LB.cine.active().
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
-LB.CINE_T={fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
+LB.CINE_T={raccord:1.5,   /* s : après un raccord, l'image passe de la taille de l'arène à la sienne */
+  fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
   land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.55,tol:24}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
@@ -37,6 +41,16 @@ LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
   const guets=[],signale=()=>{for(const f of guets)f()};
   let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null;   /* E : ailes de l'image (unités), 0 hors paysage bas */
+  /* raccord : k = 1 à la place de l'arène, 0 à la sienne ; o = opacité du film entier */
+  const doux=u=>{u=c01(u);return u*u*(3-2*u)};
+  function raccord(st,k,o){const L=st.lien,b=cvs.parentElement;
+    if(k!==st.rk){st.rk=k;b.style.transform='';if(k>0){const r=cvs.getBoundingClientRect(),a=L.place(),s=1+(a.height/r.height-1)*k;
+      b.style.transform='translate('+(a.x+a.width/2-r.x-r.width/2)*k+'px,'+(a.y+a.height/2-r.y-r.height/2)*k+'px) scale('+s+')'}}
+    if(o!==st.ro){st.ro=o;box.style.opacity=o<1?String(o):''}}
+  function suit(st,i,n){const L=st.lien,lt=st.lt;if(!L)return true;let k=0,o=1;
+    if(i===0&&L.entre){k=1-doux((lt-L.entre)/T.raccord);o=doux(lt/L.entre)}
+    if(i===n-1&&L.sort){const [a,b,f]=L.sort;if(lt>=f)return false;k=doux((lt-a)/(b-a));o=1-doux((lt-b)/(f-b))}
+    raccord(st,k,o);return true}
   function wings(){const L=T.land,mm=LB.pc||matchMedia('(max-height:'+L.low+'px) and (orientation:landscape)').matches;E=0;
     if(mm){const sw=innerWidth,sh=innerHeight,aw=Math.min(sw,sh*16/9);if(sw>aw+4)E=Math.min(L.max,Math.ceil((sw-aw)/2*960/aw)+2)}
     document.documentElement.classList.toggle('cine-land',!!E);return E}
@@ -77,7 +91,8 @@ LB.cine=(()=>{
       st.t+=dt;if(o.onTick)o.onTick(st.t,dt);
       const sc=st.sc;let acc=0,i=0;for(;i<sc.length;i++){if(st.t<acc+dur(sc[i]))break;acc+=dur(sc[i])}
       if(i>=sc.length){finish();return false}
-      const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,lt/T.fade,(d-lt)/T.fade);
+      const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,st.lien&&st.lien.entre&&!i?1:lt/T.fade,st.lien&&st.lien.sort&&i===sc.length-1?1:(d-lt)/T.fade);
+      if(!suit(st,i,sc.length)){finish();return false}
       if(st.i!==i){st.i=i;LB.charte.legende(cap,s.txt?s.txt():LB._(s.en,s.fr));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
       cap.style.opacity=String(c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
@@ -102,26 +117,27 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
       try{o.onEnd&&o.onEnd()}catch(e){}
       try{d&&d()}catch(e){}
       signale();
     }
-    function play(done){
+    function play(done,lien){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      if(st.lien&&st.lien.entre)raccord(st,1,0);
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
-    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,skip:()=>{if(st)st.skipped=true;finish()},
+    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     return self;
   }
-  return{create,mount,manual:false,wing:()=>cur?E:0,active:()=>cur,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
+  return{create,mount,manual:false,wing:()=>cur?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
 })();
 
 /* ---------- LB.title : titre de fin d'intro (décision n° 6 du 28 octobre, rendu 2026-11-28-cadres-polices.md) ----------
@@ -148,9 +164,10 @@ LB.title=(c,t,t0,o)=>{
   c.save();c.font='700 '+T.sub+'px '+LB.FONT.display;const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;c.restore();
   LB.charte.ligne(c,[[o.sub,T.subCol]],480,Math.max(T.y+T.subDy,ay+LB.TITLE_ART.h*k+T.gap+asc),T.sub,T.subLs,(u-T.subAt)/T.subIn);
 };
-/* nom du boss à l'entrée d'une phase : ligne de la phase, nom au corps size (réduit à maxW), filet et cloche. u = secondes depuis le début */
-LB.NOM_T={y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
-LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0))return;
+/* avance : le nom se prépare pendant ces secondes avant de paraître, un calque par image (sinon l'image où il paraît est longue).
+   nom du boss à l'entrée d'une phase : ligne de la phase, nom au corps size (réduit à maxW), filet et cloche. u = secondes depuis le début */
+LB.NOM_T={avance:.5,y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
+LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u>-T.avance)LB.charte.prepare('nom'+nom,[[nom,lis]],T.size,{maxW:T.maxW});return}
   LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
   LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
 

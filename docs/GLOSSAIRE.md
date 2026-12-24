@@ -73,9 +73,13 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Ashen Vigil | Ashen Vigil | — | Titre du Chapitre V (remplace « La tour vide »), en anglais y compris en français ; tour V, gris argenté, cendre sur la neige | `docs/LORE.md` (§ 9) |
 | The Breach | The Breach | — | Titre du Chapitre VI, en anglais y compris en français ; « la brèche » désigne le lieu | `docs/LORE.md` (§ 9) |
 | Les Doyens | The Priors | — | Plus anciens de l’ordre, vivants. Chapitre VI, pas dans le jeu | lore (docs/LORE.md) |
-| Les Sonneurs | The Bellringers | — | Rang de l'ordre, jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
+| Les Sonneurs | The Bellringers | — | Corps technique à part (ni rang entre novices et Veilleurs, ni vœu), jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
 | Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, pas dans le jeu. Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
-| Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. Il reste sept Liés. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
+| Le vœu de silence | The vow of silence | — | Lore seulement : les Veilleurs ignorent la vérité mais ont juré de ne pas parler. Distinct du Serment des Sept | `docs/LORE.md` § 7 ; `docs/decisions/2026-12-22-lore-c6.md` |
+| Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. La Couronne garde sept places. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
+| Le Premier | The First | — | Le Premier Lié tel qu’on le nomme au Chapitre VII ; titre de sa phase II. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
+| La tour se souvient | The Tower Remembers | — | Titre de la phase I du Chapitre VII. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
+| The First Bell | The First Bell | — | Titre du Chapitre VII, en anglais y compris en français | `docs/LORE.md` (§ 9) |
 
 ## Éléments de jeu
 
@@ -128,7 +132,10 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Aide | Help | `lb-help`, `LB.help` | Case décochée par défaut, activable en Facile et Normal, désactivée en Difficile et en Épreuve ; « Activer l'aide visuelle » proposé à la 3ᵉ défaite en Facile (appliqué le 1er novembre, `menu/common`) | `docs/decisions/2026-10-28-engine-shared.md:8` ; `shared/js/28-ui.js` |
 | Son / Musique | — | `lb-snd`, `lb-mus` | Options mémorisées dans les deux chapitres | `docs/decisions/2026-10-28-engine-shared.md:22` |
 | Barre de récupération | — | `LB.drawRecoveryBar` | **Repère d'aide** : jamais visible d'office, elle ne s'affiche que si la case « Aide » est cochée, sous les pieds du Veilleur pendant la récupération, dans les trois phases des deux chapitres ; jamais rouge (décision du 31 octobre, qui remplace « toujours visible » du 28 octobre). Remplace l'arc gris des phases II et III du Chapitre I | `docs/decisions/2026-10-31-engine-hero-states.md` ; `shared/js/16-hero.js` |
-| Fin de partie : Temps, Coups reçus, Parfaits, Record | Time, Hits taken, Perfects, Best | — | Stats du Chapitre II | `chapters/ch2-silent-bells/src/js/74-flow.js` |
+| Bloquer, Esquiver, Le geste parfait, Feinte, Tenir, Relâcher, Sauter, Percer, Marteler | Block, Dodge, The perfect block, Feint, Hold, Release, Jump, Pierce, Hammer | `LB.tuto` | Noms des gestes, tutoriel et cour d'entraînement. « Feinte » remplace « Rester en place » ; « Percer » = frapper un point faible (24 déc. 2026) | `shared/js/30-tuto.js` |
+| S'entraîner | Train | `ENTRAINE` | Bouton du tutoriel qui ouvre la cour | `site/src/js/09-tuto.js` |
+| Accessible dans le Chapitre N | Available in Chapter N | `LB.tuto.ferme` | Geste pas encore appris | `shared/js/30-tuto.js` |
+| Fin de partie : Temps, Coups subis, Parfaits, Meilleur temps | Time, Hits taken, Perfects, Best time | — | Stats des Chapitres II à IV, mêmes mots qu'au Chapitre I (22 déc. 2026) | `chapters/ch2-silent-bells/src/js/74-flow.js` |
 | Fin de partie : Blocages, Esquives, Meilleur temps | Blocks, Dodges, Best time | — | Stats du Chapitre I (« Parades » / *Parries* remplacé le 31 octobre). Au Chapitre II, « Parfaits » / *Perfects* est un autre compteur (arrêts parfaits), gardé. Voir « À trancher » n° 6 | `chapters/ch1-ember-bridge/src/js/40-p3-logic.js` |
 
 ## Onomatopées autorisées à l'écran
@@ -162,7 +169,7 @@ Seules ces onomatopées et les titres de phase s'affichent (`docs/BIBLE.md`). Le
 | « brisée » pour une chaîne ou une lanterne (« une chaîne cède », « une lanterne s'éteint ») | Formulation retenue | `DECISIONS.md` (« Refonte du lore Ch. I ») ; `docs/LORE.md:118` |
 | Nom, citation, musique ou icône tirés d'une œuvre existante | Propriété intellectuelle | `docs/BIBLE.md` |
 | Texte qui explique l'image | Ce qui se déduit du combat reste déduit | `docs/BIBLE.md` ; `chapters/ch2-silent-bells/CH2-SPEC.md:7` |
-| « huitième Lié », « huitième place » | Abandonnés le 30 octobre : le héros succède au Premier Lié, il reste sept Liés | docs/LORE.md § 8, § 11 |
+| « huitième Lié », « huitième place » | Abandonnés le 30 octobre : le héros succède au Premier Lié, la Couronne garde sept places | docs/LORE.md § 8, § 11 |
 
 ## À trancher
 

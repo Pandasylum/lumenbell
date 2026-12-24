@@ -1,0 +1,17 @@
+/* le vrai jeu : un sort lancé seul par la vraie planification, chaque coup réussi à l'instant exact ; v = secondes depuis le départ du sort */
+const T0=60;try{LB.feats.unlock=LB.feats.award=LB.feats.won=LB.feats.lost=LB.feats.phase=LB.feats.hit=LB.feats.perfect=()=>{}}catch(e){}LB.scene.touche=()=>false;
+let WD0={},ROAR=null,NEUF=true,CUR='',SER=null,FIN=6,CT_=null,DER=0;
+const DEB={1:()=>{for(let i=0;i<9;i++){S.arr[i]=-50;S.fall[i]=-9}S.ga=3},2:()=>{},3:()=>{S.part=1;S.wd={crown:1}},4:()=>{S.part=2;S.wd={crown:1,armR:1};S.p2T=T0-60}};
+/* rages : le rugissement d'abord (durée du jeu), puis l'attaque ; 9 = dernier assaut */
+const RAGE={sentier:1,procession:2,foret:9,etreinte:1,glands:2,ult2:9,rage1s:1,rage2s:2,ults:9,rage1c:1,rage2c:2,ultc:9};let RD=0;
+function pose(ph,nm){const k=ph+nm+NEUF;if(CUR===k)return;CUR=k;D3.GES.on=CTN.on=NEUF;gt=T0;enterPhase(Math.min(ph,3),{first:true});LB.menu.hide();LB.card.hide();LB.mem.enter('p'+Math.min(ph,3));S.mode='play';S.g0=T0-30;S.learnDone=true;S.hp=99;S.hurtT=-99;S.shake=0;S.sps=[];S.th=[];if(S.arrN!=null)S.arrN=9;DEB[ph]();
+  const R=Math.random;let q=7;Math.random=()=>{q=(q*16807)%2147483647;return q/2147483647};S.cnt=null;S.cfx=null;const rg=RAGE[nm]||0;RD=rg===1?1.6:rg?.8:0;S.brk={};S.ble=null;S.rgE=0;S.roar=ROAR=null;
+  if(rg){S.roar={t0:T0,t1:T0+RD,n:rg};ROAR=S.roar;if(ph===3)S.wd=rg===1?{}:rg===2?{crown:1}:{crown:1,armR:1};if(ph===4)S.wd=Object.assign({crown:1,armR:1},rg===1?{}:rg===2?{open:1}:{open:1,ant:1});if(ph===1&&rg>1)S.ble=rg===2?[T0-40]:[T0-40,T0-30];if(ph===2&&rg>1)S.brk=rg===2?{r1:T0-40}:{r1:T0-40,r2:T0-30};
+    SER=nm==='ult2'?plan(P2.final[S.dk],T0+RD,{fin:true,rage:9,starts:P2.finalAt[S.dk]}):plan([nm],T0+RD,rg===9?{fin:true,rage:9}:{rage:rg})}
+  else SER=plan([nm],T0-.2);Math.random=R;S.nextAt=1e9;
+  /* le contre : la vraie fin de série du jeu, au dernier coup réussi */
+  const der=Math.max(...SER.th.map(x=>x.ti));for(const x of SER.th){x.res='ok';x.okT=x.ti}SER.fail=false;gt=der+.02;S.ser=SER;const cuts=S.sps.map(q=>q.cut);S.brk=Object.assign({},S.brk);endSeries();CT_={c:S.cnt,f:S.cfx,u:gt,cut:S.sps.map(q=>q.cut),c0:cuts};WD0=Object.assign({},S.wd);S.cnt=S.cfx=null;FIN=CT_.f.t0-T0+(CT_.f.len||CT_.c.dur)+.4;DER=der-T0;if(SER.fin)FIN=CT_.c.t0+CT_.c.hitAt-T0+.12}
+const k9=()=>gt>CT_.u+1.2&&!SER.fin;const at=(c,v)=>{const m=ctxMain.canvas;if(m.width!==c.canvas.width){m.width=c.canvas.width;m.height=c.canvas.height}gt=T0+v;S.pressT=-9;S.held=false;S.fb=null;S.pl.s='ready';
+  for(const x of SER.th){const ok=gt>=x.ti;x.res=ok?'ok':null;x.okT=ok?x.ti:null;if(x.vtx)x.vx=gt>=(x.hs!=null?x.hs:x.ti-1)?(x.hs!=null?x.hs:x.ti-1)+.1:null;if(x.g==='tap'&&gt>=x.ti-.06&&gt<x.ti+.36){S.pressT=x.ti-.06;S.pl.s='act'}if(x.g==='rel'&&gt>=x.ti-1&&gt<x.ti){S.held=true;S.pressT=x.ti-1}if(x.g==='pass'&&gt>=x.ti-x.w-.1&&gt<x.ti+(NEUF?.16:0)){S.held=true;S.pressT=x.ti-x.w-.1}}
+  {const k=gt>=CT_.u;S.ser=k?null:SER;if(RD&&S.ph===3&&SER.rage<9){const n=Object.assign({},WD0),i=SER.rage;if(gt>=CT_.c.t0+CT_.c.hitAt)n[S.part===2?(i===1?'open':'ant'):(i===1?'crown':'armR')]=1;S.wd=n}S.cnt=k?CT_.c:null;S.cfx=k?CT_.f:null;S.sps.forEach((q,i)=>q.cut=k?CT_.cut[i]:CT_.c0[i]);const z=gt-CT_.c.t0-CT_.c.hitAt;CT_.c.hit=z>=0;S.flashHit=z>=0&&!(SER.fin&&S.ph===1)?Math.max(0,1-z*2.2):0;S.shake=z>=0?Math.max(0,13-z*40):0}
+  S.roar=ROAR&&gt<ROAR.t1?ROAR:null;if(RD){const e=gt<T0?0:Math.min(1,(gt-T0)/.7);S.rgE=k9()?Math.max(0,e-(gt-CT_.u-1.2)/1.2):e}D3.GES.on=CTN.on=NEUF;S.tired=false;drawScene(c,gt)};

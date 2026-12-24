@@ -7,15 +7,15 @@ MUSIC.tierSrc(()=>S.mode==='play'&&S.phase===3&&S.form===2?(S.rageHp0==null?Math
 /* cards of the series (LB.card, declarative): kept in lastCard so that « Resume » from the menu shows it again */
 function showCard(o){lastCard=o;LB.card.show(o)}
 function hideCard(){LB.card.hide()}
-/* phase cinematics (in, out, p2): compulsory the first time (no Skip), skippable once seen; flag lb-ch2-cine-<phase><kind>, written when it ends */
-const cineKey=(id,k)=>LB.key('cine-'+id+k),cineSeen=(id,k)=>LB.store.get(cineKey(id,k),'0')==='1';
+/* phase cinematics (in, out, p2): the series rule (LB.scene, shared/js/25-scene.js): watched once, then skippable; nothing plays in the Trial */
 function playCine(id,k,cb){
   const fk=S.mode==='ko'&&(id===2||id===1)&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
   LB.pause.hide();MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
-  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
-  hideCard();hud();MUSIC.bed(id);$('skip').hidden=!cineSeen(id,k);   /* entrée de phase : pas de musique, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer */
+  S.flashT=-9;if(!fk)S.shake=0;
+  hideCard();hud();MUSIC.bed(id);   /* entrée de phase : pas de musique, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer */
+  if(!LB.scene.joue(id+k,endCine,S.d.trial))endCine();
 }
-function endCine(){if(S.mode!=='cine')return;if(S.cine&&S.cine.k==='in')MUSIC.stop();   /* carte d'ouverture en silence, le morceau repart au bouton (comme le C1) */if(S.cine)LB.store.set(cineKey(S.phase,S.cine.k),'1');const cb=S.cineCb;S.cineCb=null;resetCine(S);MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}
+function endCine(){if(S.mode!=='cine')return;if(S.cine&&S.cine.k==='in')MUSIC.stop();   /* carte d'ouverture en silence, le morceau repart au bouton (comme le C1) */LB.scene.fin();const cb=S.cineCb;S.cineCb=null;resetCine(S);MUSIC.bedStop();S.mode='card';cb&&cb()}
 /* intro and outro in the series frame (LB.cine, shared/js/24-cine.js): the chapter draws the shot in the module's canvas
    (ctx swapped for the draw), the module draws the frame (cartons, fades, caption, Skip). Game time (gt, particles) runs
    with the game loop as before; only when the loop is stopped (menu open, replay) does it follow the module's time. */
@@ -35,16 +35,16 @@ function replayEpilogue(cb){if(EPI.playing())return;const keep={gt,t0:S.epT0,par
 function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,parts:S.parts,done:S.cineDone};
   S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.score('musique-intro');
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
-const learnFresh=()=>({ok:false,misses:0,th:null,t:0,first:false});
-function resetPhaseState(){LB.parfait.reset();Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,murC:0,murT:null,p4glas:null,ble:[],wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
+const learnFresh=()=>({th:null,suite:null,first:false});
+function resetPhaseState(){LB.parfait.reset();Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,koV:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,tenir:false,brise:null,domeBurst:null,post:null,rust:null,murC:0,murT:null,p4glas:null,ble:[],wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase (rang gpOf : 1 la Voix, 2 le Roi de rouille, 3 le Phare) */
 const featRun=()=>({dk:S.dk==='easy'?'easy':S.d.hard?'hard':'normal',trial:!!S.d.trial});
 function enterPhase(id,o){o=o||{};LB.feats.phase(2,gpOf(id),featRun());
   S.phase=id;S.form=1;S.bossMax=id===3?S.d.bd.hp3:S.d.bd.hp;S.bossHp=S.bossMax;S.hp=o.first?S.hpMax:LB.healFor(S.d.heal,S.hpMax,S.hp);   // heal rule shared: true = full refill, a number = that many HP capped at the starting HP (trial: +1)
- resetPhaseState();S.learn=learnFresh();   // learning the hold: only when phase III starts after the intro or through the Phase button (never at a retry)
+ resetPhaseState();S.learn=learnFresh();   // learning the hold: until its first success (LB.lecon)
   hud();playCine(id,'in',()=>introCard(id));
 }
-function introCard(id){S.mode='card';const P=PH[id];showCard({eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),onGo:beginPlay})}
+function introCard(id){S.mode='card';if(S.d.trial){beginPlay();return}const P=PH[id];showCard({eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),onGo:beginPlay})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.nextAt=gt+1.1;setTheme(S.phase);try{$('ward').focus({preventScroll:true})}catch(e){};hud();say(PH[S.phase].head())}
 function phaseCleared(){
   MUSIC.stop();const id=S.phase;
@@ -52,13 +52,14 @@ function phaseCleared(){
   LB.feats.won(2,gpOf(id),{hp:S.hp,final:id===3});   // phase gagnée : « sans être touché », une seule vie, défaites, fin du chapitre et Épreuve (la phase III : forme II)
   LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1),Math.min(3,gpOf(id)+1))));
   if(id===3){playCine(3,'out',()=>clearedCard(3));return}
-  const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (CINE_V.ko)
+  const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (86-cine-voix-mort.js)
   playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
 /* la phase qui vient se prépare pendant la carte (LB.prep) : son décor dessiné à blanc, avec un état neuf, puis les pièces de l'Ancien */
 function phaseQuiVient(id){const blanc=()=>{const c=ctx,s=S;S=Object.assign({},s,{phase:id,form:1,mode:'cine',still:0,threats:[],cnt:null,wounds:0,broken:0});ctx=LB.prep.toile();try{[bg1,bg2,bg3][id-1]()}finally{ctx=c;S=s}};
   LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield}]:[blanc])}
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];if(next)phaseQuiVient(next);
+  if(S.d.trial){if(id===3)victory();else enterPhase(next);return}
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),
     go:_('Continue','Continuer'),onGo:id===3?()=>{S.epAgain=LB.hubAgain(S.d.trial,EPI);if(S.d.trial||S.epAgain)victory();else playEpilogue(victory)}:()=>enterPhase(next),onMenu:id===3?null:showMenu});
 }
@@ -69,7 +70,7 @@ function victory(){S.mode='won';if(MUSIC.cur!==4)setTheme(4);
   if(S.full&&(!rec||t<rec)){LB.store.set(key,String(t));isRec=true}
   const best=S.full?(isRec?t:rec):rec;
   showCard(LB.hubEnd({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:_('Chapter II · Silent Bells','Chapitre II · Silent Bells'),
-    table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups reçus'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best','Record'),best?fmt(best):'—',true]],
+    table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),best?fmt(best):'—',true]],
     desc:(isRec?_('New record. ','Nouveau record. '):'')+(S.full?'':_('Records only count for runs started from the beginning.','Le record ne compte que pour une partie lancée depuis le début.')),
     go:_('Play again','Rejouer'),onGo:()=>startRun(S.dk),onMenu:showMenu},2,S.d.trial,S.epAgain,showMenu));   // from the hub, outside the Trial: « Chapters » goes back to the hub
 }
@@ -83,18 +84,18 @@ const DEFEAT=[null,
   body:()=>_('The sea takes the Watcher, then keeps him.','La mer emporte le Veilleur, puis le garde.')}];
 function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   const o={eye:DF.eye(),title:DF.title(),
-    desc:DF.body()+(tr?' '+_('Trial: one fall sends you back to Phase I.','Épreuve : une chute te renvoie à la phase I.'):''),
+    desc:DF.body()+(tr?' '+_('Trial: one death sends you back to Phase I.','Épreuve : une mort te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.dk,true):retryPhase(),onMenu:showMenu};
   // Easy: on the 3rd defeat without help, the card offers to enable it (LB.help, decision 3 of 28 October), on a line under the buttons
   if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}
   showCard(o);
 }
 /* retry: from the start of the phase; in phase III that is form I, even after a defeat in form II (as in Ember Bridge) */
-function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=null;S.form=1;S.mode='card';hud();beginPlay()}
+function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.bossHp=S.bossMax;resetPhaseState();S.learn=learnFresh();S.form=1;S.mode='card';hud();beginPlay()}
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();
-  if(noPro||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
+  if(noPro||S.d.trial||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
 }
 function jumpPhase(gp){if(S.d.trial||S.mode==='menu')return;const id=ORDER[gp-1],dk=S.dk;$('pause').hidden=true;S=fresh(dk);S.full=false;S.cineDone={};enterPhase(id,{first:true})}
 function showMenu(){
@@ -102,7 +103,7 @@ function showMenu(){
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;
   if(S.mode==='cine'||S.mode==='prologue'||S.mode==='epilogue'||S.mode==='won'||S.mode==='dead'){S.mode='menu';lastCard=null}
   const resume=wasPlay||(S.mode==='card'&&!!lastCard);
-  hideCard();LB.pause.hide();$('skip').hidden=true;LB.menu.show(resume);
+  hideCard();LB.pause.hide();if(!resume)LB.scene.coupe();LB.menu.show(resume);
   MUSIC.bedStop();setTheme(4);
 }
 function hideMenu(){LB.menu.hide()}

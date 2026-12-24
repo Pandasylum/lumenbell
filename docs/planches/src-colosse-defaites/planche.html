@@ -1,0 +1,80 @@
+<style>
+html,body{overflow:hidden!important}
+#pl{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#121318;color:#eeebe6;font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;text-align:left;touch-action:auto;user-select:none;-webkit-user-select:none}
+#pl *{box-sizing:border-box}#pl>div{max-width:1400px;margin:0 auto;padding:14px 16px 24px}
+#pl h1{font:600 24px/1.25 "Alegreya SC",Georgia,serif;margin:0 10px 0 0;color:#eeebe6;letter-spacing:0;text-transform:none}
+#pl .vues{display:grid;gap:10px}#pl .vues.deux{grid-template-columns:1fr 1fr}#pl figure{margin:0;position:relative}#pl figcaption{position:absolute;left:8px;top:6px;background:rgba(18,19,24,.78);border-radius:4px;padding:1px 10px;color:#ffd58a}
+#pl canvas{display:block;width:100%;border:1px solid #3b3f49;background:#0e0f15}#pl [hidden]{display:none}
+#pl .vues:not(.deux){max-width:max(480px,calc((100vh - 262px)*16/9))}
+#pl .li{position:relative;height:40px;margin-top:8px;cursor:pointer;touch-action:none}#pl .li u{position:absolute;left:0;right:0;top:17px;height:6px;background:#23262e}#pl .li i{position:absolute;left:0;top:17px;height:6px;background:#c9ced3;width:0}
+#pl .li s{position:absolute;top:12px;height:16px;min-width:3px;background:#a9853f;border-radius:2px;opacity:.95}#pl .li s.on{background:#ffd58a}#pl .li em{position:absolute;top:8px;width:3px;height:24px;margin-left:-1px;background:#fff;border-radius:2px}
+#pl .li q{position:absolute;top:-3px;font-size:12px;color:#8f929a;quotes:none;transform:translateX(-50%)}
+#pl .bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}#pl button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px;width:auto;box-shadow:none;text-transform:none;letter-spacing:0}#pl button.on{background:#c9ced3;color:#121318;border-color:#c9ced3}#pl button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+#pl #ge button{border-radius:16px;padding:3px 12px;min-height:32px;color:#a9abb0;background:none}#pl #ge button.on{background:#ffd58a;color:#121318;border-color:#ffd58a}
+#pl p{margin:4px 0 6px;min-height:48px;max-width:90ch;color:#eeebe6}#pl .tps{color:#a9abb0;min-width:84px;font-variant-numeric:tabular-nums}
+@media(max-height:480px){#pl .vues:not(.deux){max-width:none}#pl h1{display:none}#pl .bar{margin:3px 0}#pl button{min-height:34px;padding:4px 10px}#pl>div{padding:4px 8px}#pl .vues:not(.deux) canvas{width:auto;height:calc(100vh - 158px);margin:0 auto}#pl .li{height:34px;margin-top:2px}}
+</style>
+<div id="pl"><div>
+<div class="bar"><h1>Chapitre I · Les défaites du Colosse</h1><button data-p="1">Phase I · le pont</button><button data-p="2">Phase II · la Fonderie</button></div>
+<div class="vues" id="vu"><figure id="fa"><canvas></canvas><figcaption>Avant</figcaption></figure><figure id="fb"><canvas></canvas><figcaption>Après</figcaption></figure></div>
+<div class="li" id="li"></div>
+<div class="bar"><button id="pa">Pause</button><button id="ra">Ralenti</button><button id="mo" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span class="tps" id="tp"></span><button data-v="b">Après</button><button data-v="a">Avant</button><button data-v="ab">Côte à côte</button></div>
+<div class="bar" id="ge"></div><p id="tx"></p>
+</div></div>
+<script>(()=>{
+const E=x=>window.__ev(x),$=i=>document.getElementById(i),cv=E('cv');
+E("applyDiff('normal');RUN.on=false;LB.scene.joue=()=>true;hideMenu()");
+/* « avant » : la scène du jeu, rejouée pas à pas depuis son début (muette) ; « après » : la nouvelle scène, fonction du temps */
+const DEB={1:"R=null;Q=null;newGame();G.mode='play';blesse(G,'g');for(let i=0;i<30;i++)step(1/60);startFinal();G.endIn=99;PFX.length=0",2:"R=null;beginP2(true);Q.mode='play';Q.t=9;Q.wo=1;Q.enraged=true;for(let i=0;i<30;i++)qStep(1/60);Q.atk=null;Q.boss.s='cn';Q.boss.t=0;Q.cn={k:'final',t:0};Q.pl.s='counter';Q.pl.t=0;Q.bhp=1;blesse(Q,'b');PFX.length=0"},
+ NEUF={1:"R=null;Q=null;newGame();G.mode='won';G.p2=false",2:"R=null;beginP2(true);Q.mode='play';Q.t=9;Q.wo=1;Q.enraged=true;Q.boss.s='idle'"},DUR={1:[3.9,E('PONT.duree')],2:[8.95,E('FONDE.duree')]};
+let ph=1,sim=-1;const S={};
+const phase=n=>{ph=n;E(NEUF[n]);S.b=E(n===1?'G':'Q');sim=-1;t=0};
+const prend=(k)=>{window.__S=S[k];E(ph===1?'Q=null;G=window.__S':'Q=window.__S')};
+const vrai=performance.now.bind(performance);
+/* l'horloge des éclats suit la scène, pour qu'un saut dans la barre montre la bonne image */
+const avant=t=>{performance.now=()=>1e6+sim*1000;t=Math.min(t,DUR[ph][0]);if(sim<0||t<sim-1e-6){E(DEB[ph]);S.a=E(ph===1?'G':'Q');sim=0}else prend('a');const n=Math.round((t-sim)*60);const f=E(ph===1?'()=>{step(1/60);rpStep();ctx.save();DYN.cam(G,1);ctx.restore()}':'()=>{if(!Q.ended)qStep(1/60);ctx.save();DYN.cam(Q,2);ctx.restore()}'),rd=E(ph===1?'render':'renderQ');for(let i=0;i<n;i++){f();sim+=1/60;if(n>3&&i>n-12&&i<n-1)rd()}E(ph===1?'render()':'renderQ()');performance.now=vrai};
+const apres=t=>{prend('b');E((ph===1?'PONT':'FONDE')+'.render(ctx,'+Math.min(t,DUR[ph][1])+')')};
+/* [nom, début, fin, ce qu'on voit] */
+const G={1:{b:[
+ ["Il arme sa boule",.15,.6,"Il lève la chaîne pour frapper. En face, la lanterne prend la lumière."],
+ ["Le rayon",.6,1.4,"Le rayon le cueille en plein geste. La boule s'envole au bout de sa chaîne, ses pieds raclent, il pose un pied en arrière pour ne pas tomber."],
+ ["Le genou",1.56,2.1,"Un genou, puis le poing au sol. Sa tête pend, son feu baisse, il fume."],
+ ["Il relève les yeux",2.12,2.5,"Il regarde le Veilleur. Son feu revient."],
+ ["Il tire sa masse",2.5,3.02,"La main passe par-dessus l'épaule, saisit le manche, et tout le corps se redresse derrière elle."],
+ ["Il brise le pont",3.04,3.45,"Ce n'est pas le Veilleur qu'il frappe : c'est le tablier. La Fonderie s'ouvre dessous."],
+ ["Le pont cède sous lui",3.46,3.8,"Son pied n'a plus rien sous lui, le genou heurte le bord, il bascule."],
+ ["Une main au bord",3.84,4.6,"Ses griffes accrochent la pierre, qui s'effrite. Suspendu au-dessus du feu, il fixe le Veilleur qui s'avance, lanterne haute."],
+ ["Il lâche",4.62,5.1,"Il ouvre les doigts. Ses ailes se dressent, la lueur l'avale."],
+ ["Le Veilleur saute",4.74,5.9,"Il prend son élan et plonge après lui."]],
+ a:[["Le rayon",.5,1.4,"Scène actuelle du jeu."],["La masse",1.5,2.2,"Scène actuelle du jeu."],["Le saut dans la brèche",2.25,3.2,"Scène actuelle du jeu : le corps tombe d'un seul bloc."],["Le Veilleur saute",3,3.7,"Scène actuelle du jeu."]]},
+2:{b:[
+ ["Il se cabre",.2,1.25,"Il prend de la hauteur, griffes ouvertes, et fond sur le Veilleur. La lanterne se charge."],
+ ["Le rayon",1.25,1.85,"Arrêté en plein vol. Les ailes et les jambes continuent, le torse recule. Les cuirs des hanches s'arrachent."],
+ ["La main contre la lumière",1.85,2.52,"Il met la paume dans le rayon et avance quand même. Le Veilleur tient, la main tremble, puis plie contre le torse."],
+ ["Trois fissures",2.6,3.5,"Le ventre, le flanc, puis la racine de l'aile. Le corps se tord à chaque fois, d'un côté puis de l'autre."],
+ ["Une seule aile",3.6,4.7,"L'aile gauche ne porte plus. L'autre bat trois fois, il remonte un peu, retombe plus bas."],
+ ["La chute",4.74,5.2,"Il bascule sur le dos, bras et jambes derrière lui."],
+ ["La lave",5.18,5.8,"Il la frappe de tout son poids. Le souffle atteint le Veilleur sur son bloc."],
+ ["La main",5.8,6.3,"Il s'enfonce. Une main reste au-dessus, se referme, disparaît."],
+ ["Le silence",6.4,7.15,"Plus rien. Puis deux battements sous la surface."],
+ ["Il renaît",7.2,8.15,"Les mains d'abord, puis tout le corps, ailes brûlées et grandes ouvertes, plus vif qu'avant. La lave ruisselle, il rugit."],
+ ["Par la cheminée",8.2,8.95,"Il ramasse ses jambes, donne un seul coup d'ailes et part vers le ciel. Le Veilleur le suit des yeux."]],
+ a:[["Le rayon",1.45,3.5,"Scène actuelle du jeu : les éclats cachent le corps."],["La descente",3.9,6.1,"Scène actuelle du jeu : il descend droit, sans bouger."],["Dans la lave",6.15,7.15,"Scène actuelle du jeu."],["L'envol",7.2,8.1,"Scène actuelle du jeu."]]}};
+let v='b',t=0,run=true,lent=1,der=0;const D=()=>Math.max(...[...v].map(k=>DUR[ph][k==='a'?0:1])),fs=n=>n.toFixed(1).replace('.',',')+' s';
+const C={a:$('fa').firstChild,b:$('fb').firstChild},X={a:C.a.getContext('2d'),b:C.b.getContext('2d')};for(const k in C){C[k].width=cv.width;C[k].height=cv.height}
+const peint=()=>{for(const k of ['a','b'])if(v.includes(k)){(k==='a'?avant:apres)(t);X[k].drawImage(cv,0,0,cv.width,cv.height)}};
+const L=()=>G[ph][v==='a'?'a':'b'];
+function trace(){const d=D();$('li').innerHTML='<u></u><i></i>'+L().map(g=>`<s style="left:${g[1]/d*100}%;width:${Math.max(.3,(Math.min(g[2],d)-g[1])/d*100-.15)}%" title="${g[0]}"></s>`).join('')+Array.from({length:Math.floor(d)+1},(_,i)=>i).map(s=>`<q style="left:${s?s/d*100:.6}%">${s}</q>`).join('')+'<em></em>';
+ $('ge').innerHTML='';L().forEach(g=>{const b=document.createElement('button');b.textContent=g[0];b.onclick=()=>{t=Math.max(0,g[1]-.12);maj(true)};$('ge').append(b)});
+ $('fa').hidden=!v.includes('a');$('fb').hidden=!v.includes('b');$('vu').className='vues'+(v==='ab'?' deux':'');document.querySelectorAll('#pl [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#pl [data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===ph))}
+function maj(p){const d=D(),l=$('li');l.querySelector('i').style.width=l.querySelector('em').style.left=t/d*100+'%';$('tp').textContent=fs(t);let n=-1;L().forEach((g,i)=>{if(t>=g[1]-.13)n=i});l.querySelectorAll('s').forEach((s,i)=>s.classList.toggle('on',i===n));[...$('ge').children].forEach((b,i)=>b.classList.toggle('on',i===n));$('tx').textContent=n<0?"":L()[n][3];if(p)peint()}
+const etat=r=>{run=r;$('pa').textContent=r?'Pause':'Lecture'};
+$('pa').onclick=()=>etat(!run);$('ra').onclick=()=>{lent=lent===1?.3:1;$('ra').classList.toggle('on',lent<1)};
+const pas=s=>{etat(false);t=Math.max(0,Math.min(D(),t+s/24));maj(true)};$('mo').onclick=()=>pas(-1);$('pr').onclick=()=>pas(1);
+document.querySelectorAll('#pl [data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;trace();maj(true)});
+document.querySelectorAll('#pl [data-p]').forEach(b=>b.onclick=()=>{phase(+b.dataset.p);trace();maj(true);etat(true)});
+{let g=false;const l=$('li'),f=e=>{const r=l.getBoundingClientRect();t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*D();maj(true)};l.onpointerdown=e=>{g=true;l.setPointerCapture(e.pointerId);f(e)};l.onpointermove=e=>g&&f(e);l.onpointerup=l.onpointercancel=()=>g=false}
+for(const n of ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','click'])$('pl').addEventListener(n,e=>e.stopPropagation());
+window.__key=e=>{if(e.type!=='keydown')return;if(e.key===' '){e.preventDefault();etat(!run)}else if(e.key==='ArrowRight')pas(1);else if(e.key==='ArrowLeft')pas(-1)};
+phase(1);trace();maj(true);const tour=n=>{const dt=Math.min(.05,(n-der)/1000||0);der=n;if(run){t+=dt*lent;if(t>D())t=0;maj(true)}window.__raf(tour)};window.__raf(tour);window.__pl={ph:n=>{phase(n);trace();maj(true)},va:x=>{etat(false);t=x;maj(true)},vue:x=>{v=x;trace();maj(true)}};
+})();</script>

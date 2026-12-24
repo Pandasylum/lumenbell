@@ -15,7 +15,7 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 9 | In this forest, no sound carries far. The Watcher's last sounds fade among the trees, just like those of the lost ones before him. | Dans cette forêt, aucun son ne porte bien loin. Les derniers sons du Veilleur se perdent parmi les arbres, comme ceux des égarés avant lui. |
 | 10 | Phase II | Phase II |
 | 11 | The Boughs | La Ramure |
-| 12 | The village chief appears between the trees, his staff in hand. The lost ones gather around him. Now, they follow the chief. | Le chef du village apparaît entre les arbres, son bâton à la main. Les égarés se rassemblent autour de lui. Maintenant, ils suivent le chef. |
+| 12 | The village chief steps out of the shadow of the trees, his staff in hand. One by one, the lost ones gather around him, as around a last landmark. | Le chef du village sort de l'ombre des arbres, son bâton à la main. Un à un, les égarés se pressent autour de lui, comme autour d'un dernier repère. |
 | 13 | Beneath the Watcher's feet, the roots begin to move. After the chief falls, a dull sound echoes from the depths below. | Sous les pieds du Veilleur, les racines bougent. Après la chute du chef, un bruit sourd résonne sous les profondeurs. |
 | 14 | The Boughs close around the Watcher. They keep his last sound, just as they keep the sound of every lost one. | La Ramure se referme sur le Veilleur. Elle garde son dernier son, comme elle garde celui de chaque égaré. |
 | 15 | Phase III | Phase III |
@@ -27,7 +27,7 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 21 | Defeat · Phase III | Défaite · Phase III |
 | 22 | Defeat · Phase II | Défaite · Phase II |
 | 23 | Defeat · Phase I | Défaite · Phase I |
-| 24 | Trial: one fall sends you back to Phase I. | Épreuve : une chute te renvoie à la phase I. |
+| 24 | Trial: one death sends you back to Phase I. | Épreuve : une mort te renvoie à la phase I. |
 | 25 | Restart | Recommencer |
 | 26 | Retry phase | Réessayer la phase |
 | 27 | Phase III cleared | Phase III terminée |
@@ -39,9 +39,9 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 33 | Victory | Victoire |
 | 34 | Chapter III · Hollow Roots | Chapitre III · Hollow Roots |
 | 35 | Time | Temps |
-| 36 | Hits taken | Coups reçus |
+| 36 | Hits taken | Coups subis |
 | 37 | Perfects | Parfaits |
-| 38 | Best | Record |
+| 38 | Best time | Meilleur temps |
 | 39 | New record.  | Nouveau record.  |
 | 40 | Play again | Rejouer |
 | 41 | Chapter III · Hollow Roots | Chapitre III · Hollow Roots |

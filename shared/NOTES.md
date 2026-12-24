@@ -4,8 +4,8 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Principe
 - Pas de modules JS. Les morceaux de `shared/js/`, dans l'ordre de `shared/parts.txt`, sont collés par `build/assemble.py` à la ligne `@shared` du `src/parts.txt` de chaque chapitre, **dans l'IIFE du chapitre**, juste après `js/00-open.js`. Un seul nom ajouté à la portée du chapitre : `LB`.
-- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js` au Chapitre I, `js/02-core.js` au Chapitre II), **avant toute lecture de clé ou de texte**.
-- Un changement ici change les deux chapitres : tests des deux chapitres (voir règle 10 de `CLAUDE.md`) et, pour le Chapitre II, `python3 build/build_site.py` puis commit de `site/`.
+- Le chapitre appelle `LB.setup({…})` en tête (`js/02-core.js`), **avant toute lecture de clé ou de texte**.
+- Un changement ici change tous les chapitres : `python3 build/build_site.py`, commit de `site/`, tests de `shared/CLAUDE.md`.
 
 ## Contenu
 | Fichier | Contenu |
@@ -13,7 +13,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Alegreya SC, `body` : Alegreya Sans, piles de repli des canvas) ; `LB.coarse`, `LB.dpr` (plafond tactile `LB.DPR_COARSE_MAX`), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
-| `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; une image sur deux sautée quand l'écran mesure 100 Hz ou plus, fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
+| `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; au plus une image toutes les 10,5 ms quand l’écran mesure 100 Hz ou plus (60 par seconde à 120 Hz), fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
 | `js/11-prep.js` | `LB.PREP_T`, `LB.prep` (`lance(écran, tâches)`, `point`, `sans`, `toile`, `actif`) : la phase suivante se cuit un peu par image pendant la carte de victoire ; rien en mémoire réduite |
 | `js/12-audio.js` | `LB.audio` : contexte unique, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, mêmes seuils dans les deux chapitres ; `LB.FPS_T`, `LB.fps` (compteur, seulement avec `?fps=1`) |
@@ -21,7 +21,8 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/20-watcher.js` | `LB.WATCHER_T`, `LB.WATCHER_POSES`, `LB.drawWatcher`, `drawWatcherBody`, `drawLantern`, `drawScepter`, `lanternBeam`, `drawBlock`, `watcherLanternCol`, `WATCHER_SIL`, `drawWatcherSil` |
 | `js/24-cine.js` | `LB.CINE_T`, `LB.CINE_CSS`, `LB.cine`, `LB.TITLE_T`, `LB.title`, `LB.rgba`, `LB.CH_COL`, `LB.BRAND`, `LB.NEXT_T`, `LB.nextCard` |
 | `js/28-ui.js` | `LB.MENU_T`, `LB.UI_CSS`, `LB.tx`, `LB.menu`, `LB.card`, `LB.pause`, `LB.motion`, `LB.hubEnd`, `LB.input`, `LB.hud`, `LB.help`, `LB.helpOffer`, `LB.CUE_T`, `LB.cue`, `LB.settings` / `LB.SETTINGS_T`, `LB.HUB`, `LB.fromHub`, `LB.toHub`, `LB.VERSION` |
-| `js/31-feats.js` | `LB.FEATS`, `LB.feats.unlock(id)`, `.add(compteur,n)`, `.state()`, `.gesture(geste)`, `.toast(id)`, `.busy`, `.hall(canvas,info)` : hauts faits (table, état `lb-feats`, cloche en combat, carillon du hub) ; son commun `shared/sounds/haut-fait.mp3` |
+| `js/31-feats.js` | `LB.FEATS`, `LB.feats.unlock(id)`, `.add(compteur,n)`, `.state()`, `.gesture(geste)`, `.toast(id)`, `.busy`, `.tours(n)` (chapitres ouverts), `.pause(oui)`, `.liste() .lit() .rang() .paliers() .titre() .avance() .compte() .sonne()` : hauts faits (table des textes, conditions, état `lb-feats`, cloche en combat) ; son commun `shared/sounds/haut-fait.mp3` |
+| `js/40-cloches.js` | `LB.cloches` : `sprite(f,{on,nue,pal,neige,k,jet})`, `pose(c,sp,x,y,s,ang,rel)`, `PG` (couleurs par page) : les cloches des hauts faits, en volume, gravure comprise |
 | `js/18-boss-diff.js` | `LB.BOSS_DIFF` (PV et seuils des boss), `LB.BOSS_OVERRIDE`, `LB.BOSS_RULES`, `LB.rageState`, `LB.healFor` (règles de `CLAUDE.md` « Difficulté et chapitres ») |
 | `css/gate.css` | Source unique de l'écran de démarrage et du voile de premier rendu : injecté par `build/assemble.py` (`@gate`, `@gate-js`) ; ne jamais recopier ces règles à la main (le build échoue) |
 | `svg/watcher-menu.svg` | Silhouette du Veilleur des menus (hors `parts.txt` : ligne `@svg watcher-menu.svg <encre>`, `{ink}` = encre du décor) |
@@ -40,7 +41,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 
 ## Audio (`LB.audio`)
 - **Un seul `AudioContext`** (`LB.audio.ctx`, créé par `ensure()` au premier geste ou premier son, recréé s'il est fermé, `latencyHint:'playback'` : `interactive` craquait sur téléphone). Chaîne : sources → bus `sfx` / `mus` → `master` → sortie. `LB.audio.dest` = sortie brute. Les chapitres n'ont ni `AudioContext` ni `.destination` (`tests/audio.js`).
-- **Niveaux par chapitre** : `LB.setup({…, audio:{master,sfx,mus}})`, 1 par défaut (Chapitre II : `.75`, `.9`, `.3`). Son coupé → bus `sfx` à 0 ; Musique coupée → bus `mus` à 0.
+- **Niveaux par chapitre** : `LB.setup({…, audio:{master,sfx,mus}})`, 1 par défaut (valeurs : `02-core.js` de chaque chapitre). Son coupé → bus `sfx` à 0 ; Musique coupée → bus `mus` à 0.
 - **Aucun son fabriqué** (22 déc.) : `tone`, `noise` et le bruit blanc sont retirés, tout son est un fichier ; un fichier absent ou pas encore décodé se tait. Les bruitages se décodent à 24 kHz (`BRUIT_HZ` : moitié moins de mémoire, rien au-dessus de 8 kHz dans les fichiers), les musiques à la fréquence de l'appareil.
 - **Réglages** : `LB.audio.sound` / `music` lus par `LB.store` ; `setSound(on)` / `setMusic(on)` les écrivent, règlent les bus, relancent le contexte (seules fonctions appelées par les cases).
 - **Arrière-plan** : `visibilitychange`, `pagehide` / `pageshow`, `blur` / `focus` suspendent puis relancent ; en arrière-plan ni son ni geste ne relance. Premier geste (`click`, `pointerup`, `mousedown`, `touchend`, `keydown`) : crée / relance le contexte, joue un son muet d'amorçage (iOS). Si la page est visible, `ensure()` remet le drapeau d'arrière-plan à faux.
@@ -48,7 +49,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 - **Fichiers son** : `.mp3` **mono** dans `shared/sounds/` et `chapters/<id>/sounds/` (chapitre prioritaire à nom égal) ; nom = fichier sans `.mp3`, en `a-z 0-9 _ -` ; stéréo ou illisible : le build échoue ; ≈ 10,7 Ko par seconde à 64 kbps mono.
   - `LB.audio.play(nom, o)` : `o.vol` (1), `o.bus` (`'sfx'`, `'mus'` ou nœud ; un nœud ne suit que l'arrière-plan), `o.when`, `o.rate` (2 = octave plus haut), `o.loop`, `o.loopStart` / `o.loopEnd` (s ; `loopEnd` négatif = depuis la fin). Renvoie `{stop(when)}` (fondu 15 ms) ou `null` (nom absent, pas encore décodé, illisible, bus coupé, arrière-plan).
   - Décodage une fois, au premier geste (ou à `add`) ; cache vidé si le contexte est recréé. `add(nom, base64|ArrayBuffer)`, `has(nom)`, `names()`.
-  - Outils communs (C1 et C2) : `LB.audio.limiter()` → `fire(clé, écart)` (écart minimal par son, au plus 4 départs en 0,1 s) ; `LB.audio.tours(tr, nom, P, avance)` (musique en fichier, un tour par période, sans `loop`) ; `LB.audio.sceneIf(scène, avance)` (`scene()` seulement au changement).
+  - Outils communs (C1 et C2) : `LB.audio.limiter()` → `fire(clé, écart)` (écart minimal par son, au plus 6 départs en 0,1 s) ; `LB.audio.tours(tr, nom, P, avance)` (musique en fichier, un tour par période, sans `loop`) ; `LB.audio.sceneIf(scène, avance)` (`scene()` seulement au changement).
   - `LB.audio.prime()` : décode sans geste dans la page ; depuis le hub (`LB.fromHub`), `LB.menu.mount` l'appelle au lieu de `ensure()` seul.
 - **Groupes de sons** : sans groupe déclaré, tout est décodé au premier geste. `group(nom, motifs)` (nom exact ou préfixe en `*`), `common(motifs)` (toujours gardé ; un son hors de tout groupe aussi), `scene(courante, enAvance)` (libère les tampons des autres ; le fichier brut reste), `preload(groupes)`, `groups()`, `loaded()`, `ungroup()`. Un son pas encore décodé reste muet (jamais en retard) ; un décodage dont la scène a changé est jeté ; un son `add` suit la scène courante. Appeler `preload` / `scene(…, suivante)` assez tôt (début de la scène précédente).
 - **Sons hors de la page** (`engine/sons-hors-page`) : sources `sounds/<groupe>/*.js` générés ; les `.mp3` à la racine de `sounds/` forment le groupe `commun` (nom réservé). Un seul niveau de sous-dossier ; même nom dans deux groupes, nom hors `a-z 0-9 _ -`, mp3 stéréo : le build échoue ; dans un même groupe, `shared/` puis le chapitre (le chapitre l'emporte).
@@ -147,3 +148,43 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 ## 22 déc. 2026 · Fluidité sur mobile
 `11-prep.js` : `LB.prep`. Un dessin à blanc ne doit rien laisser derrière lui : toute mémoire vivante (ressort, compteur d'images, finesse retenue, son) se garde par `if(!LB.prep.actif())`, sinon l'image d'entrée change.
 `09-mem.js` : `LB.mem.attend(écran)` (calques de l'écran qui vient, gardés jusqu'à son entrée), `legue:[écrans]` dans `LB.mem.set` (libéré après `MEM_T.idle` au lieu d'à l'entrée). `24-cine.js` : `LB.cine.guette(fn)`, rappel au début et à la fin d'un film ; `34-menu-scene.js` s'arrête sous un film. Décision `docs/decisions/2026-12-22-fluidite-mobile.md`.
+
+## 22 déc. 2026 · Hauts faits refaits
+Un haut fait neuf : une ligne dans `LB.FEATS` (`grp` = page, `h` phrase, `c` comment le gagner, `q` paliers, `s` secret), une gravure dans `40-cloches.js`, une condition dans `CHF`, `PHF`, `RIRE` ou un `LB.feats.unlock(id)` au chapitre. L'id commence par le numéro du chapitre : il n'existe que si sa tour est ouverte (`LB.feats.tours`, appelé par le hub). « Let’s-a go! » vient de `LB.hero.saute()`. Décision `docs/decisions/2026-12-22-succes.md`.
+
+## 22 déc. 2026 · Scènes de phase
+
+`LB.scene` (`25-scene.js`) : `joue(k, passe, trial)`, `fin()`, `coupe()`, `passe()`, `touche(e)`. Le chapitre ne tient aucun drapeau de scène.
+
+## 23 déc. 2026 · Musique des scènes
+
+`41-scene-musique.js` enveloppe `LB.scene.joue` / `coupe`, `LB.menu.show`, `LB.pause.show` ; la musique d’un chapitre appelle `LB.scene.tais()` dès qu’elle joue. Test `tests/scene-musique.js`.
+
+## 23 déc. 2026 · Interface masquée et entrées de phase
+
+Classe `lb-scene` sur `<html>` pendant une scène (posée par `LB.scene`). `LB.scene.plan(c, cam, k)` recadre et pose les bandes, `cle2` interpole une table de cadrage, `nom` écrit le nom du boss. Un test qui clique la frise pendant une scène passe par `e.click()` (bouton masqué).
+
+## 23 déc. 2026 · Contres communs (`LB.contre`, 27-contre.js)
+
+Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)`, `LB.parfait.draw` appelle `finit(c)` (repli de la garde que le chapitre ne dessine plus, éclats des arrêts). Un chapitre qui n'appelle pas `LB.parfait.draw` n'a ni repli ni éclat. (0, 0) = point par défaut de la garde ; un point fourni à droite du Veilleur est ramené sur la face de la garde. `corps` s'ajoute au corps du Veilleur dans `LB.drawWatcher`, sauf `anim:false`, `ink`, `dos`, `tour`, mouvement réduit. `corpsTir(t)` n'est pas automatique : à passer en `opt.anim` par un contre. Matière du boss touché : `LB.impact.T.mat` (palette ou fonction).
+
+## 23 déc. 2026 · Une seule fenêtre à la fois
+
+`LB.scene.passe()` ferme la pause avant de mener la scène à sa fin ; `LB.pause.show()` ne fait rien quand le menu est ouvert (perte de la fenêtre en combat). Contrôlé dans tous les chapitres par `tests/squelette-page.js` (`regles`, cas « déjà vue »).
+
+## 23 déc. 2026 · Calques rendus sans attendre le navigateur
+
+`LB.menuScene` suit les calques de `A.calque` et `A.lisere` (`LB.mem.tracker`) et les vide avec la scène : une scène de menu ne garde aucun de ces calques après `libere()`. `LB.charte.mots` : ensemble `titres` de `LB.mem`, libéré après le dernier dessin ; un titre seulement préparé (`LB.prep`, ou u <= 0) n'est pas rendu.
+
+## 23 déc. 2026 · Tenirs : `LB.tenir`
+
+`29-tenir.js` : règle pure, sans dessin de sort. `pas()` rend les tenirs finis, le chapitre compte. Temps dans `LB.TENIR_T`. Le relâcher d'un vortex s'ouvre à `b - LB.hero.dur('dodge').act`. Un tenir raté sans dôme garde sa place jusqu'à `b` : l'appui en retard doit encore faire éclater un dôme, la série ne se ferme donc qu'à `b`. Utilisé par le modèle ; C2, C3, C4 gardent leur code, contrôlé par `tests/tenirs.js`.
+
+## 24 déc. 2026 · Cour d'entraînement
+`LB.heure()` remplace l'horloge directe dans `27-contre`, `29-parfait` et `20-watcher` : la cour peut suivre son propre temps. `LB.contre.novice(on,{terre})` et l'option `jeune` de `LB.drawWatcher` changent le dessin, jamais les temps ; `novice(false)` en sortant. `LB.tuto.ouvert(id)` dit si un geste est appris.
+## 24 déc. 2026 · Rythme commun
+`LB.RECUP` et `LB.ECART` (`18-boss-diff.js`) : à lire dans tout chapitre neuf, jamais recopiés. `LB.hero.part` (`16-hero.js`) : part de la garde contre l'attaque en cours, 1 partout sauf le souffle du C1.
+- 24 déc. 2026 : `LB.card` ignore un appui pendant que la carte s'efface (`LB.fx.glide` la laisse cliquable le temps de la sortie) ; un double appui sur « Commencer » ramenait le C1 de la phase III à la phase I. Contrôle : `tests/smoke.js ch1`.
+- 24 déc. 2026 · Saccades à 120 Hz : `LB.loop` compte le temps écoulé, plus une image sur deux (`tests/cadence.js`) ; `LB.charte.prepare` fait les calques d'un nom de boss un par image avant qu'il paraisse ; `LB.audio` déballe les sons par parts de 4 ms.
+- 24 déc. 2026 : `LB.cine` `play(done, lien)` : raccord sans noir avec l'arène (début et fin) ; tant que `LB.cine.dessous()` rend quelque chose, le chapitre dessine la même image dessous. Option `bas` de `LB.card.show`. Sans `lien`, rien ne change.
+- 24 déc. 2026 · `LB.prep.lance(écran, tâches, ms)` : temps par image facultatif, 5 ms au menu (`LB.PREP_T.menu`) ; un calque peut se peindre en étapes (`function*`), voir `lay` au C3.

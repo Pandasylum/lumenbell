@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LumenBell · Tableau des temps des sorts</title>
+<style>/*POLICES*/</style>
+<style>
+:root{--fond:#0a0810;--carte:#15121d;--carte2:#1d1927;--trait:#2f293c;--txt:#ece4d4;--doux:#a79fb0;--or:#f0b860;--ann:#6fb4e8;--att:#f07a4a;--rec:#7d768c;--neuf:#ffd98a}
+*{box-sizing:border-box;margin:0}html,body{background:var(--fond);color:var(--txt);font:16px/1.35 'Alegreya Sans',system-ui,sans-serif;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.sc{font-family:'Alegreya SC',Georgia,serif}
+header{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--trait);padding:8px max(14px,env(safe-area-inset-left)) 6px;padding-right:max(14px,env(safe-area-inset-right))}
+.barre{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.grp{display:flex;gap:4px}.grp button{min-height:40px;padding:4px 14px;border:1px solid var(--trait);border-radius:8px;color:var(--doux)}.grp button[aria-pressed=true]{background:#33270f;border-color:var(--or);color:var(--neuf)}
+.leg{display:flex;gap:14px;color:var(--doux);font-size:14px;flex-wrap:wrap}.leg i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:5px}
+#copier{margin-left:auto}.plein{min-height:40px;padding:6px 16px;border-radius:8px;background:var(--or);color:#1a1206;font-weight:700}.plein[disabled]{background:var(--carte2);color:var(--doux);cursor:default;font-weight:400}
+main{padding:0 max(14px,env(safe-area-inset-left)) 60px;padding-right:max(14px,env(safe-area-inset-right))}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tetes{padding:8px 0 0}.tetes div{font-size:17px;color:var(--or)}.tetes small{display:block;font:14px 'Alegreya Sans',sans-serif;color:var(--doux)}
+h2{font:600 19px 'Alegreya SC',Georgia,serif;margin:20px 0 6px;color:var(--txt)}
+.pile{display:flex;flex-direction:column;gap:8px}
+.s{display:block;width:100%;text-align:left;background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:8px 10px;min-height:44px}.s:hover{background:var(--carte2)}.s.neuf{border-color:var(--or)}
+.s b{display:block;font-weight:700;line-height:1.2}.s small{color:var(--doux);font-size:14px}
+.ligne{position:relative;height:12px;margin:7px 0 6px;background:#0d0b14;border-radius:3px;overflow:hidden}.ligne i{position:absolute;top:0;bottom:0}.ligne u{position:absolute;top:0;bottom:0;width:2px;background:#fff3dc}
+.nb{display:flex;gap:4px 10px;flex-wrap:wrap;font-variant-numeric:lining-nums tabular-nums;font-size:15px}.nb span{white-space:nowrap}.nb .a{color:var(--ann)}.nb .t{color:var(--att)}.nb .r{color:#bdb5cc}.nb .ch{font-weight:700;color:var(--neuf)}
+.vide{color:#5d566b;font-size:14px;padding:8px 4px}
+#vue{position:fixed;inset:0;z-index:20;background:var(--fond);display:none;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:0}#vue.on{display:grid}
+.g{padding:8px 0 8px max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;min-height:0}.d{overflow:auto;padding:8px max(14px,env(safe-area-inset-right)) 24px 14px;border-left:1px solid var(--trait);margin-left:10px;overscroll-behavior:contain}
+.tit{display:flex;align-items:center;gap:10px;margin-bottom:6px}.tit h3{font:600 20px/1.15 'Alegreya SC',Georgia,serif}.tit small{color:var(--doux);font-size:14px;display:block}
+.ret{min-width:44px;min-height:44px;border:1px solid var(--trait);border-radius:8px;font-size:20px}
+.ecran{position:relative;flex:1 1 auto;min-height:0;background:#07060c;border-radius:8px;overflow:hidden}.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.ecran p{position:absolute;inset:auto 0 45%;text-align:center;color:var(--doux)}
+.piste{position:relative;height:30px;margin:8px 0 6px;background:#0d0b14;border-radius:4px;overflow:hidden;flex:none}.piste i{position:absolute;top:0;bottom:0}.piste u{position:absolute;top:0;bottom:0;width:2px;background:#fff3dc}.piste em{position:absolute;top:0;bottom:0;background:rgba(255,243,220,.45)}.piste s{position:absolute;top:0;bottom:0;width:3px;background:var(--or);box-shadow:0 0 6px #000}
+.cmd{display:flex;gap:6px 12px;flex-wrap:wrap;flex:none}.cmd .grp button{padding:4px 11px}
+#regl .r{border-bottom:1px solid var(--trait);padding:9px 0}#regl .h{display:flex;align-items:center;gap:8px}#regl .n{flex:1;min-width:0}#regl .n b{font-weight:700}#regl .n small{display:block;color:var(--doux);font-size:14px}
+.v{min-width:66px;text-align:center;font-variant-numeric:lining-nums tabular-nums;font-size:20px;line-height:1.1}.v small{display:block;font-size:14px;color:var(--doux);text-decoration:line-through}.v.ch{color:var(--neuf);font-weight:700}
+.pm{width:46px;height:46px;border:1px solid var(--trait);border-radius:10px;font-size:24px;line-height:1;background:var(--carte2)}.pm:active{background:#33270f}.pm[disabled]{opacity:.25;cursor:default}
+.pt{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+details{margin-top:12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--or)}.note{color:var(--doux);font-size:15px;margin-top:10px}
+#boite{position:fixed;inset:0;z-index:30;background:rgba(5,4,9,.8);display:none;align-items:center;justify-content:center;padding:14px}#boite.on{display:flex}#boite>div{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:16px;width:min(720px,100%);max-height:100%;overflow:auto}
+#texte{width:100%;height:min(46vh,300px);background:#0d0b14;color:var(--txt);border:1px solid var(--trait);border-radius:8px;padding:10px;font:15px/1.4 'Alegreya Sans',sans-serif;margin:10px 0;resize:none}.fin{display:flex;gap:10px;flex-wrap:wrap}.sec{min-height:40px;padding:6px 14px;border:1px solid var(--trait);border-radius:8px}
+@media (max-width:760px){.cols{grid-template-columns:repeat(4,210px)}main{overflow-x:auto}header{position:static}#vue{grid-template-columns:1fr;grid-template-rows:auto 1fr}.g{padding-right:10px}.ecran{aspect-ratio:20/9;flex:none}.d{border-left:0;margin:0;min-height:0}}
+@media (max-height:460px){.leg{display:none}.cmd .grp button{min-height:36px;padding:2px 9px}.piste{height:22px;margin:5px 0}.tit{margin-bottom:4px}}
+</style></head><body>
+<header><div class="barre"><div class="grp" id="ph" aria-label="Phase"></div><div class="grp" id="dk" aria-label="Difficulté"></div><div class="leg"><span><i style="background:var(--ann)"></i>Annonce</span><span><i style="background:var(--att)"></i>Attaque</span><span><i style="background:var(--rec)"></i>Récupération</span></div><button class="plein" id="copier" disabled>Aucun changement</button></div></header>
+<main id="tab"></main>
+<div id="vue"><div class="g"><div class="tit"><button class="ret" id="ferme" aria-label="Retour au tableau">←</button><div><h3 id="nom"></h3><small id="sous"></small></div></div><div class="ecran" id="ecran"></div><div class="piste" id="piste"></div>
+<div class="cmd"><div class="grp" id="mode"></div><div class="grp" id="qui"></div><div class="grp" id="vit"></div></div></div><div class="d" id="regl"></div></div>
+<div id="boite"><div><h3 class="sc" id="btit"></h3><textarea id="texte" readonly></textarea><div class="fin"><button class="plein" id="bcopie">Copier</button><button class="sec" id="bvide">Tout remettre aux valeurs du jeu</button><button class="sec" id="bferme">Fermer</button></div></div></div>
+<!--PAGES-->
+<script>
+/*DONNEES*/
+(()=>{'use strict';
+const $=i=>document.getElementById(i),CH=['ch1','ch2','ch3','ch4'],NOMC={ch1:'Chapitre I',ch2:'Chapitre II',ch3:'Chapitre III',ch4:'Chapitre IV'},DK={easy:'Facile',normal:'Normal',hard:'Difficile'},ROM=['','I','II','III'];
+const GR=[['tap','Taper'],['tenir','Tenir'],['lacher','Tenir, puis relâcher'],['rien','Ne pas taper'],['suite','Deux sorts à la suite'],['rage','Rages'],['ultime','Dernier assaut']];
+const CLE='lb-timings',lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))||{}}catch(e){return{}}},garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(V))}catch(e){}};
+const s2=x=>x==null?'—':(Math.round(x*100)/100).toFixed(2).replace('.',','),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let V=lire(),ph=1,dk='normal',O=null,cadre=null,MES={};const IDX={},USE={};
+for(const c of CH){IDX[c]=new Map(D[c].V.map((v,i)=>[v[0],i]));V[c]=V[c]||{};for(const p in V[c])if(!IDX[c].has(p))delete V[c][p];
+  USE[c]=D[c].V.map(()=>new Set());for(const k in D[c].m){const id=k.split('/')[0];for(const [i] of D[c].m[k].p)USE[c][i].add(id)}}
+const val=(c,i)=>{const [p,v]=D[c].V[i];return p in V[c]?V[c][p]:v},ecart=(c,i)=>val(c,i)-D[c].V[i][1];
+const sortDe=(c,id)=>D[c].sorts.find(s=>s.id===id);
+/* les temps d'un sort avec mes valeurs : mesurés dans le jeu quand il vient d'être rejoué, calculés sinon */
+function temps(c,id,d,brut){const M=D[c].m[id+'/'+d];let ev=[];for(const [a,b] of M.c)ev.push(a,b);let n=M.n,r=M.r;
+  if(!brut){const k=c+id+d,z=MES[k];if(z&&z.cle===cleV(c)&&!z.ok.vide)return{c:z.ok.coups,n:z.ok.suiv,r:z.rate.vide?null:z.rate.recup};
+    for(const [i,o,q] of M.p){const e=ecart(c,i);if(!e||jumeau(c,i,e))continue;if(o){ev=ev.map((x,j)=>x+e*o[j]);if(n!=null)n+=e*o[o.length-1]}if(r!=null)r+=e*q}}
+  return{c:M.c.map((x,j)=>[ev[2*j],ev[2*j+1],x[2]]),n,r}}
+/* C4, phase II : a et arme donnent ensemble le premier signe, un même pas ne compte qu'une fois */
+const jumeau=(c,i,e)=>{const p=D[c].V[i][0];if(!/P2S\/\w+\/a$/.test(p))return false;const j=IDX[c].get(p.replace(/a$/,'arme'));return j!=null&&Math.abs(ecart(c,j)-e)<.001};
+const cleV=c=>JSON.stringify(V[c]),resume=t=>{const f=Math.max(...t.c.map(x=>x[1]));return{a:t.c[0][0],t:f-t.c[0][0],r:t.n==null?null:t.n-f,f:t.r,fin:f}};
+/* ---------- quel réglage du jeu porte chaque temps ---------- */
+const PORTE=new Map(),porte=(c,id,d,k)=>{const q=c+id+d+k;if(!PORTE.has(q))PORTE.set(q,REFUS.includes(c+' '+id+'/'+d+' '+k)?null:cherche(c,id,d,k));return PORTE.get(q)};
+function cherche(c,id,d,k){const M=D[c].m[id+'/'+d],n=2*M.c.length,L=[],nom=i=>D[c].V[i][0],RATE=/nextFail|fail|rate$|release|swrec|flrec|pause\/1$/i;
+  const note=([i,r])=>{let s=USE[c][i].size-D[c].V[i][1];if(r!==1)s+=3;if(r<0)s+=4;if(/PHARE_DIFF.*tell|margin/.test(nom(i)))s+=20;if((k>=n||k==='F')&&/RECUP|pause|wait|rest|suite|vide/i.test(nom(i)))s-=60;if(k==='F'&&RATE.test(nom(i)))s-=90;return s},tri=(a,b)=>note(a)-note(b);
+  if(k===n||k==='F'){for(const [i,o,q] of M.p){if(k==='F'){if(q&&(!o||!o.slice(0,-1).some(x=>x)))L.push([i,q])}else if(o&&o[n]&&!o.slice(0,n).some(x=>x))L.push([i,o[n]])}if(!L.length)return null;L.sort(tri);
+    if(/\/wait\//.test(nom(L[0][0]))){const w=L.filter(x=>/\/wait\//.test(nom(x[0])));if(w.length===2)return w.map(x=>[x[0],1])}   /* pause tirée entre deux bornes : elles bougent ensemble */
+    return[[L[0][0],L[0][1]>.3&&L[0][1]<1.8?1:L[0][1]]]}
+  /* ce que chaque réglage ajoute à chaque temps du sort : [annonce, tenir 1, du coup 1 au 2, tenir 2…] */
+  const I=M.p.filter(p=>p[1]).map(([i,o])=>[i,o.slice(0,n).map((x,j)=>{const y=x-(j?o[j-1]:0);return Math.abs(y)<.17?0:y})]).filter(x=>x[1].some(y=>y)),seul=v=>v.every((y,j)=>j===k?y:!y);
+  const deux=l=>{const p=nom(l[0]),q=p.replace(/\/arme$/,'/a');if(q!==p||/P2S\/\w+\/a$/.test(p)){const a=IDX[c].get(q),b=IDX[c].get(p.replace(/\/a$/,'/arme'));if(a!=null&&b!=null)return[[a,1],[b,1]]}return[l]};   /* C4, phase II : le signe est le plus tôt des deux */
+  for(const [i,v] of I)if(seul(v))L.push([i,v[k]]);if(L.length){L.sort(tri);return deux(L[0])}
+  /* coups posés un par un : on déplace ce coup et tous les suivants */
+  const S=[];let j=k;while(j<n){let best=null;for(const [i,o] of M.p){if(!o||Math.abs(o[j]-1)>.2||o.slice(0,j).some(y=>y))continue;let b=j;while(b<n&&Math.abs(o[b]-1)<=.2)b++;if(o.slice(b,n).some(y=>y))continue;if(!best||b>best[1])best=[i,b]}
+    if(!best)break;S.push([best[0],1]);j=best[1]}if(j>=n&&S.length)return S;
+  /* deux réglages qui se compensent */
+  for(const [a,v] of I)for(const [b,w] of I){if(a>=b)continue;let m=v.findIndex((y,q)=>q!==k&&(y||w[q]));if(m<0||!v[m]||!w[m])continue;const f=-v[m]/w[m],t=v[k]+f*w[k];if(Math.abs(t)<.3)continue;if(v.every((y,q)=>q===k||Math.abs(y+f*w[q])<.1)&&Math.abs(1/t)<=3.3&&Math.abs(f/t)<=4.6)L.push([USE[c][a].size+USE[c][b].size,[a,t],[b,t/f]])}
+  if(L.length){L.sort((x,y)=>x[0]-y[0]);return L[0].slice(1)}
+  /* le même réglage sert à plusieurs temps du sort */
+  for(const [i,v] of I){const r=v[k];if(r>0&&v.every(y=>!y||Math.abs(y-r)<.2))L.push([i,r,v.filter(y=>y).length])}if(L.length){L.sort((a,b)=>a[2]-b[2]||tri(a,b));return[[L[0][0],L[0][1]]]}
+  /* sinon, le réglage qui dérange le moins le reste ; le tableau dit ce qu'il change d'autre */
+  for(const [i,v] of I)if(v[k]>=.2&&(!k||!v.slice(0,k).some(y=>Math.abs(y)>v[k]*3.5)))L.push([i,v[k],v.reduce((a,y,j)=>a+(j===k?0:Math.abs(y)),0)/v[k]]);if(L.length){L.sort((a,b)=>a[2]-b[2]||tri(a,b));return[[L[0][0],L[0][1]]]}
+  return null}
+const nomSeg=(j,n)=>j===0?'l\'annonce':j%2?'le tenir'+(n>2?' du coup '+(j+1)/2:''):'du coup '+j/2+' au coup '+(j/2+1);
+/* ce qu'un réglage change d'autre dans le même sort */
+function voisins(c,id,d,L,k,sauf){const M=D[c].m[id+'/'+d],n=2*M.c.length,v=Array(n).fill(0);if(k===n||k==='F')return'';for(const [i,q] of L){const p=M.p.find(x=>x[0]===i);if(!p||!p[1])continue;p[1].slice(0,n).forEach((x,j)=>{v[j]+=(x-(j?p[1][j-1]:0))/q})}if(/P2S\/\w+\/arme$/.test(D[c].V[L[0][0]][0]))return'';
+  const R=v.map((y,j)=>j!==k&&!sauf.includes(j)&&Math.abs(y)>.15?nomSeg(j,n):0).filter(Boolean);return R.length?'Dans ce sort, change aussi '+(R.length>3?R.length+' autres temps':R.join(', ')):''}
+const freres=(c,i)=>{const [p,v]=D[c].V[i],m=/\/(easy|normal|hard)(?=\/|$)/.exec(p);if(!m)return[i];return['easy','normal','hard'].map(d=>IDX[c].get(p.replace(m[0],'/'+d))).filter(j=>j!=null&&D[c].V[j][1]===v&&val(c,j)===val(c,i))};
+/* les réglages d'un même geste changent ensemble dans une autre difficulté, ou aucun */
+const dkDe=(c,j)=>(/\/(easy|normal|hard)(?=\/|$)/.exec(D[c].V[j][0])||[])[1],freresL=(c,L)=>{const G=L.map(([i])=>freres(c,i)),bons=Object.keys(DK).filter(d=>G.every(g=>!dkDe(c,g[0])||g.some(j=>dkDe(c,j)===d)));return G.map(g=>g.filter(j=>!dkDe(c,j)||bons.includes(dkDe(c,j))))};
+function bouge(c,L,e){const G=freresL(c,L);for(const [q,[,r]] of L.entries())for(const j of G[q]){const [p,v]=D[c].V[j],x=Math.max(0,Math.round((val(c,j)+e/r)*100)/100);if(Math.abs(x-v)<.0005)delete V[c][p];else V[c][p]=x}garde()}
+function change(c,L){return L.some(([i])=>ecart(c,i))}
+function aussi(c,id,L){const S=new Set();for(const g of freresL(c,L))for(const j of g)for(const x of USE[c][j])if(x!==id)S.add(x);const N=[...S].map(x=>sortDe(c,x)).filter(Boolean);if(!N.length)return'';
+  return N.length>4?'Change aussi '+N.length+' autres sorts':'Change aussi : '+N.map(s=>s.nom).join(', ')}
+const quels=(c,L)=>{const g=freresL(c,L).find(g=>dkDe(c,g[0])&&g.length<3),n=g.map(j=>DK[dkDe(c,j)]);return n.length>1?n.join(' et '):n[0]+' seulement'},memes=(c,L)=>freresL(c,L).every(g=>!dkDe(c,g[0])||g.length===3);
+/* ---------- tableau ---------- */
+function groupe(E,L,v,f){E.textContent='';for(const [k,t] of L){const b=h('button','',t);b.setAttribute('aria-pressed',String(k===v));b.onclick=()=>f(k);E.append(b)}}
+function barre(E,t,ech,neuf){const R=resume(t),x=v=>Math.max(0,Math.min(100,v/ech*100))+'%',i=(a,b,c)=>{const e=h('i');e.style.left=x(a);e.style.width=(Math.max(0,Math.min(ech,b)-a)/ech*100)+'%';e.style.background=c;E.append(e)};
+  i(0,R.a,'var(--ann)');i(R.a,Math.max(R.fin,R.a+ech*.004),'var(--att)');if(t.n!=null)i(R.fin,t.n,'var(--rec)');for(const [a,b] of t.c){if(E.classList.contains('piste')&&b>a){const m=h('em');m.style.left=x(a);m.style.width=(b-a)/ech*100+'%';E.append(m)}const u=h('u');u.style.left=x(a);E.append(u)}}
+const dedans=(c,s)=>Math.floor(s.ph)===ph&&s.dks.includes(dk);
+function tableau(){groupe($('ph'),[[1,'Phase I'],[2,'Phase II'],[3,'Phase III']],ph,k=>{ph=k;tableau()});groupe($('dk'),Object.entries(DK),dk,k=>{dk=k;tableau()});
+  const T=$('tab'),y=scrollY;T.textContent='';const te=h('div','cols tetes');for(const c of CH){const x=h('div','sc',NOMC[c]);x.append(h('small','',Object.entries(D[c].phases).filter(([k])=>Math.floor(k)===ph).sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join(', ')));te.append(x)}T.append(te);
+  for(const [g,nom] of GR){const L=CH.map(c=>D[c].sorts.filter(s=>s.g===g&&dedans(c,s)));if(!L.some(l=>l.length))continue;T.append(h('h2','',nom));const E=h('div','cols');T.append(E);
+    let ech=0;L.forEach((l,i)=>l.forEach(s=>{const t=temps(CH[i],s.id,dk);ech=Math.max(ech,t.n||0,resume(t).fin)}));
+    L.forEach((l,i)=>{const c=CH[i],P=h('div','pile');E.append(P);if(!l.length)P.append(h('div','vide','Aucun'));for(const s of l){const t=temps(c,s.id,dk),R=resume(t),B=resume(temps(c,s.id,dk,1)),b=h('button','s'),df=(x,y)=>x!=null&&y!=null&&Math.abs(x-y)>.03;
+      b.append(h('b','',s.nom));if(Object.keys(D[c].phases).filter(k=>Math.floor(k)===ph).length>1)b.append(h('small','',D[c].phases[s.ph]));const ba=h('div','ligne');barre(ba,t,ech);b.append(ba);
+      const n=h('div','nb');for(const [k,cl,v,w,ti] of [['a','a',R.a,B.a,'Annonce'],['t','t',R.t,B.t,'Attaque'],['r','r',R.r,B.r,'Récupération']]){const q=h('span',cl+(df(v,w)?' ch':''),v==null?'fin':k==='t'&&v<.005?'1 coup':s2(v)+' s');q.title=ti;n.append(q);if(df(v,w))b.classList.add('neuf')}
+      if(R.f!=null){const q=h('span','r'+(df(R.f,B.f)?' ch':''),'raté '+s2(R.f)+' s');n.append(q);if(df(R.f,B.f))b.classList.add('neuf')}
+      b.append(n);b.onclick=()=>ouvre(c,s.id);P.append(b)}})}
+  const N=nChange(),k=$('copier');k.disabled=!N;k.textContent=N?'Copier mes changements ('+N+')':'Aucun changement';scrollTo(0,y)}
+/* ---------- texte à coller ---------- */
+const sansDk=p=>p.replace(/\/(easy|normal|hard)(?=\/|$)/,'/*');
+function paquets(){const R=[];for(const c of CH){const G=new Map();for(const p in V[c]){const i=IDX[c].get(p),v=D[c].V[i][1],k=sansDk(p)+'|'+v+'|'+V[c][p];if(!G.has(k))G.set(k,{c,i,p,v,n:V[c][p],L:[]});G.get(k).L.push(p)}R.push(...G.values())}return R}
+const nChange=()=>paquets().length;
+function texte(){const T=['Temps des sorts à changer (tableau des temps du '+VERSION+'). À appliquer dans le jeu, puis recaler le dessin et le son sur ces temps :'];
+  for(const g of paquets()){const S=[...new Set(g.L.flatMap(p=>[...USE[g.c][IDX[g.c].get(p)]]))].map(x=>sortDe(g.c,x)),t=g.p.split('/')[0],dks=g.L.map(p=>/\/(easy|normal|hard)(\/|$)/.exec(p)).filter(Boolean).map(m=>DK[m[1]]);
+    T.push('','• '+NOMC[g.c]+' · '+sansDk(g.p).replace(/\//g,'.').replace('.*','')+(dks.length?' ('+dks.join(', ')+')':'')+' : '+String(g.v).replace('.',',')+' → '+String(g.n).replace('.',',')+' s  ['+D[g.c].fichiers[t]+']');
+    for(const s of S.slice(0,6)){const d=dks.length?Object.keys(DK).find(k=>DK[k]===dks[0]):s.dks.includes('normal')?'normal':s.dks[0],a=D[g.c].m[s.id+'/'+d]&&resume(temps(g.c,s.id,d,1)),b=a&&resume(temps(g.c,s.id,d));if(!a)continue;const q=[];for(const [k,n] of [['a','annonce'],['t','attaque'],['r','récupération'],['f','récupération si raté']])if(a[k]!=null&&b[k]!=null&&Math.abs(a[k]-b[k])>.03)q.push(n+' '+s2(a[k])+' → '+s2(b[k]));
+      if(q.length)T.push('   Phase '+ROM[Math.floor(s.ph)]+', '+s.nom+' : '+q.join(', '))}if(S.length>6)T.push('   et '+(S.length-6)+' autres sorts')}return T.join('\n')}
+$('copier').onclick=()=>{const n=nChange();$('btit').textContent=n+(n>1?' changements':' changement')+' à coller dans le fil';$('texte').value=texte();$('bcopie').textContent='Copier';$('boite').classList.add('on')};
+$('bcopie').onclick=async()=>{const t=$('texte');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,1e6);try{ok=document.execCommand('copy')}catch(x){}}$('bcopie').textContent=ok?'Copié':'Garde le doigt sur le texte pour copier'};
+$('bvide').onclick=()=>{for(const c of CH)V[c]={};garde();$('boite').classList.remove('on');tableau()};$('bferme').onclick=()=>$('boite').classList.remove('on');
+/* ---------- un sort : le revoir, le régler ---------- */
+const page=c=>$('page-'+c).textContent.replace(/<(\/?)§cript/g,'<$1script').replace(/<§--/g,'<!--').replace('<!--POLICES-->',()=>'<style>'+document.querySelector('style').textContent+'</style>');
+let pret=false,horl=0;const envoie=o=>cadre&&cadre.contentWindow.postMessage(Object.assign({lbt:1},o),'*');
+const joue=()=>{if(pret)envoie({op:'joue',id:O.id,dk,mode:O.mode,V:Object.assign({},baseTouches(O.c),O.jeu?{}:V[O.c]),cle:O.jeu?'jeu':cleV(O.c)})},baseTouches=()=>({});
+function ouvre(c,id){O={c,id,mode:'ok',jeu:false,v:1};$('vue').classList.add('on');document.body.style.overflow='hidden';const s=sortDe(c,id);$('nom').textContent=s.nom;$('sous').textContent=NOMC[c]+', phase '+ROM[ph]+', '+D[c].phases[s.ph]+' · '+DK[dk];
+  if(!cadre||cadre.ch!==c){$('ecran').textContent='';pret=false;$('ecran').append(h('p','','Le sort se prépare…'));cadre=h('iframe');cadre.ch=c;cadre.title='Le sort rejoué';cadre.srcdoc=page(c);$('ecran').append(cadre)}else joue();
+  cmds();regle()}
+$('ferme').onclick=()=>{envoie({op:'pause',v:true});$('vue').classList.remove('on');document.body.style.overflow='';O=null;tableau()};
+function cmds(){groupe($('mode'),[['ok','Réussi'],['rate','Raté']],O.mode,k=>{O.mode=k;cmds();joue();piste()});groupe($('vit'),[[1,'Vitesse réelle'],[.4,'Ralenti']],O.v,k=>{O.v=k;cmds();envoie({op:'vitesse',v:k})});
+  groupe($('qui'),[[true,'Valeurs du jeu'],[false,'Mes valeurs']],O.jeu,k=>{O.jeu=k;cmds();joue();piste()});envoie({op:'pause',v:false})}
+let ECH=5,curs=null;
+function piste(m){const E=$('piste');E.textContent='';let t=m?{c:m.coups,n:m.suiv}:temps(O.c,O.id,dk,O.jeu);if(!m&&O.mode==='rate')t={c:t.c,n:t.r==null?null:resume(t).fin+t.r};ECH=(t.n!=null?t.n:resume(t).fin+2.2)+.35;barre(E,t,ECH);curs=h('s');E.append(curs);curs.style.left='0'}
+const COL=['var(--ann)','var(--att)','var(--rec)'];
+function ligne(E,nom,sous,col,v,b,L,seg){const R=h('div','r'),H=h('div','h'),N=h('div','n'),t=h('b');const p=h('span','pt');p.style.background=col;t.append(p,nom);N.append(t);if(sous)N.append(h('small','',sous));H.append(N);
+  const mo=h('button','pm','−'),pl=h('button','pm','+'),dif=v!=null&&b!=null&&Math.abs(v-b)>.03,X=h('div','v'+(dif?' ch':''),s2(v));if(dif)X.append(h('small','',s2(b)));mo.setAttribute('aria-label',nom+', moins');pl.setAttribute('aria-label',nom+', plus');
+  if(!L){mo.disabled=pl.disabled=true}else{const q=pasDe(L);mo.onclick=()=>regl(L,-q);pl.onclick=()=>regl(L,q)}H.append(mo,X,pl);R.append(H);E.append(R)}
+/* au Chapitre III les coups tombent sur la musique : ils bougent d'une pulsation (0,45 s) ; le premier signe et le début d'une tenue restent libres */
+const pasDe=L=>O.c==='ch3'&&!/lead|annonceFin|TENIR|tenue|brameFrom|\/hold\/\d\/0|\/H\/\d\/2|\/pass\/\d\/0|\/R\/0|\/C\/\d\/0/.test(D.ch3.V[L[0][0]][0])?.45:.05;
+let tj=0;function regl(L,e){bouge(O.c,L,e);if(O.jeu){O.jeu=false;cmds()}regle();clearTimeout(tj);tj=setTimeout(joue,220)}
+function regle(){const E=$('regl'),y=E.scrollTop,c=O.c,id=O.id,M=D[c].m[id+'/'+dk],t=temps(c,id,dk),b=temps(c,id,dk,1),R=resume(t),B=resume(b),n=M.c.length;E.textContent='';const infos=(L,x)=>[x,L?aussi(c,id,L):'Lié à plusieurs temps : voir tous les réglages',L&&!memes(c,L)?quels(c,L):''].filter(Boolean).join('. ');
+  const un=(k)=>porte(c,id,dk,k),G=[],pose=(k,nom,x,col,v,w)=>{const L=un(k),q=L&&JSON.stringify(L),g=q&&G.find(g=>g.q===q);if(g){g.plus.push(nom);g.ks.push(k)}else G.push({L,q,k,ks:[k],nom,x,col,v,w,plus:[]})};let L;
+  pose(0,'Annonce','Du premier signe au premier coup',COL[0],R.a,B.a);
+  for(let i=0;i<n;i++){const x=t.c[i],w=b.c[i];if(w[1]>w[0])pose(2*i+1,n>1?'Tenir, coup '+(i+1):'Tenir','',COL[1],x[1]-x[0],w[1]-w[0]);if(i<n-1)pose(2*i+2,'Du coup '+(i+1)+' au coup '+(i+2),'',COL[1],t.c[i+1][0]-x[1],b.c[i+1][0]-w[1])}
+  for(const g of G)ligne(E,g.nom,infos(g.L,[g.x,g.plus.length?'Règle en même temps : '+g.plus.join(', ').toLowerCase():'',g.L?voisins(c,id,dk,g.L,g.k,g.ks):''].filter(Boolean).join('. ')),g.col,g.v,g.w,g.L);
+  if(R.r!=null){L=un(2*n);ligne(E,'Récupération (réussi)',infos(L,'Contre compris, jusqu\'au signe suivant'),COL[2],R.r,B.r,L)}if(R.f!=null){L=un('F');ligne(E,'Récupération (raté)',infos(L,''),COL[2],R.f,B.f,L)}
+  const Q=h('details'),S=h('summary','','Tous les réglages du sort ('+M.p.length+')');Q.open=!!O.plus;Q.ontoggle=()=>{O.plus=Q.open};Q.append(S);for(const [i,o,q] of M.p){const [p,v]=D[c].V[i],s=o?o[0]?'annonce':o.slice(0,-1).some(x=>x)?'attaque':'récupération':'récupération si raté',col=o?o[0]?0:o.slice(0,-1).some(x=>x)?1:2:2;ligne(Q,s[0].toUpperCase()+s.slice(1),[sansDk(p).replace(/\/\*/,'').replace(/\//g,'.'),aussi(c,id,[[i,1]])].filter(Boolean).join('. '),COL[col],val(c,i),v,[[i,1]])}E.append(Q);
+  if(change(c,M.p)){const r=h('button','sec','Remettre ce sort aux valeurs du jeu');r.style.marginTop='12px';r.onclick=()=>{for(const [i] of M.p)for(const j of new Set([i,...freres(c,i)]))delete V[c][D[c].V[j][0]];garde();regle();joue()};E.append(r)}
+  E.append(h('p','note',c==='ch3'?'Au Chapitre III, les coups tombent sur la musique : ils bougent par pulsation de 0,45 s. Le dessin de certains sorts ne suit pas encore un temps changé ; il est recalé quand le changement entre dans le jeu.':'Le dessin de certains sorts ne suit pas encore un temps changé ; il est recalé quand le changement entre dans le jeu.'));E.scrollTop=y;piste()}
+window.addEventListener('message',e=>{const o=e.data;if(!o||!o.lb||!cadre||e.source!==cadre.contentWindow)return;
+  if(o.op==='pret'){pret=true;const p=$('ecran').querySelector('p');if(p)p.remove();if(O)joue()}
+  if(!O)return;if(o.op==='t'&&curs)curs.style.left=Math.max(0,Math.min(100,o.t/ECH*100))+'%';
+  if(o.op==='mesure'&&o.id===O.id&&o.dk===dk){if(o.cle!=='jeu'&&o.cle===cleV(O.c)){MES[O.c+o.id+o.dk]={cle:o.cle,ok:o.ok,rate:o.rate};regle()}if(!o.m.vide&&o.mode===O.mode)piste(o.m)}
+  if(o.op==='erreur')console.error('chapitre',o.x)});
+tableau();window.__tab={porte,temps,resume,page,D,freres};   /* pour verifie.js */
+})();
+</script></body></html>

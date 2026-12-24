@@ -67,11 +67,10 @@ function farHand(dx,bb,bras){const FS=[-70,-250],v=[-175-FS[0],-123-FS[1]],c=Mat
 function chain(t,p,hand){const m=p.m,ch=sm(sg(m,4,.2))*(1-sm(sg(m,5.45,.2)));if(ch<=0)return;
   const co=Math.cos(p.r),si=Math.sin(p.r),rx=p.x+p.s*(128*co+200*si),ry=p.y+p.s*p.q*(128*si-200*co),mou=34*(1-sg(m,4.2,.3));
   ctx.save();ctx.globalAlpha=ch;for(let i=0;i<=11;i++){const k=i/11,x=lerp(hand.x,rx,k),y=lerp(hand.y,ry,k)+Math.sin(Math.PI*k)*mou;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ry-hand.y,rx-hand.x));ctx.beginPath();ctx.ellipse(0,0,i%2?7:9,i%2?3:6,0,0,TAU);ctx.strokeStyle='#14090c';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#a35f40';ctx.lineWidth=2.4;ctx.stroke();ctx.restore()}ctx.restore()}
-/* the anchor on the floor, flat, with its shadow; `front` = in front of the Elder (until it goes behind his back) */
+/* the anchor lying on the floor, with its thickness and its shadow (ANCIEN.place); `front` = in front of the Elder (until it goes behind his back) */
 function anchor(t,hand,front){const p=anchorPose(t),sol=1-clamp(p.k/.5,0,1);
   if(front!==(p.k<.5))return;
-  if(sol>0){ctx.fillStyle=`rgba(1,6,10,${.5*sol})`;ctx.beginPath();ctx.ellipse(p.x,GY+36,185,34,0,0,TAU);ctx.fill()}
-  ANCIEN.place(p.x,p.y,p.r,p.s,p.q);chain(t,p,hand)}
+  ANCIEN.place(p,sol);chain(t,p,hand)}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ANCIEN.held(q.x,q.y,q.a);ctx.restore()}
 const LAND=E.fall.t+E.fall.d;
@@ -125,7 +124,7 @@ function entree(t){const C=CINE_P2;if(ANCIEN.cuire())for(const n of[1,2])if(once
   if(S.impT){const u=gt-S.impT;souffle(S.impX,GY+8,u/1.2,300,1.3);if(u<.9){const e=1-Math.pow(1-u/.9,3);ctx.save();ctx.strokeStyle=`rgba(200,236,220,${.6*(1-u/.9)})`;ctx.lineWidth=1+7*(1-u/.9);ctx.beginPath();ctx.ellipse(S.impX,GY+6,30+430*e,4+34*e,0,PI*.04,PI*.96);ctx.stroke();ctx.restore()}
     if(u<1.6)S.heroAnim={iy:1-.10*exp(-3*u),q:-.10*exp(-4*u)*c1(u*9),deux:1-sm(sg(u,.9,.6)),cape:.55*exp(-2.6*u)*c1(u*8),capeUp:.25*exp(-3*u),vent:1.2+3*exp(-2.4*u),lampe:-.3*cos(u*10)*exp(-2.6*u)*c1(u*8)};else S.heroAnim=null}
   fadeAll(.5*(1-c1(t/2.6)),'12,9,6')}
-function voile(t,k){if(k==='in'){fadeAll(1-sm(t/.45),0);title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}else fadeAll(sm((t-(CINE_LEN[1].out-1.15))/.8))}
+function voile(t,k){if(k==='in'){fadeAll(1-sm(t/.45),0);title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}else fadeAll(AM.noir(t))}
 /* ---- la fin ---- */
 const ORD=['armUp','harp','ep0','armLow','ep1'],G=1900;
 function piece(id,t,N){const f=CH[id],[x1,y1,r1]=f.o,u=t-f.t;let n=N&&N[id];if(!n){if(u<2)return null;n={x:x1-1,y:y1-1,r:r1,s:f.s}}
@@ -152,7 +151,7 @@ function corps(t){const m=M,ch=t-m.choc,re=ch>0?exp(-5*ch):0;
     eN:cle(t,[[m.ancre,0],[m.ancre+.3,-.2],[m.jambe+.3,.12],[m.choc,.34]]),eL:cle(t,[[m.jambe,0],[m.jambe+.3,.15],[m.choc,-.2],[m.choc+.4,-.45]]),
     batt:.9*sin((t-m.choc)*9)*re+(t>m.toll-.3?.75*sin((t-m.toll+.3)*7)*exp(-1.3*(t-m.toll+.3)):0),
     lampe:(1-.35*sm(sg(t,m.choc,.3)))*(t>m.choc&&t<m.choc+.5?.75+.25*sin(t*70):1)*(1-sm(sg(t,m.toll+.15,1.2))),sangle:t>m.ancre}}}
-function corpsMort(t,N,anc){const b=corps(t),om={};for(const id of ORD)if(t>=CH[id].t)om[id]=1;
+function corpsMort(t,N,anc){const b=AM.pose(t,corps(t)),om={};for(const id of ORD)if(t>=CH[id].t)om[id]=1;
   b.p.N=N;b.p.M0=N.inv;
   if(t>=CAPE.t){const n=N.cape0||(N.cape0=N.cape||{x:CAPE.o[0],y:CAPE.o[1]}),k=c1((t-CAPE.t)/.95);b.p.cape=[mix(n.x,CAPE.o[0],sm(k))+sin(k*PI*2)*9*(1-k),mix(n.y,CAPE.o[1],k*k*(1.6-.6*k))]}
   S.cp=b.p;S.bodyBob=b.bb;S.walkLegs=b.legs;S.omit=om;S.noAnchor=t>=M.ancre;S.cineBras=0;
@@ -169,7 +168,7 @@ function mort(t){const N=S.finN&&t>.02&&S.finT===S.cine.t0?S.finN:(S.finT=S.cine
   if(t>=M.choc&&once('choc')){S.shake=20;poussiere(60,true);burst(700,GY-10,30,'#a5563a',5,.9,.3);burst(690,GY-190,16,'#d98a58',4,.8,.3)}
   souffle(700,GY+10,sg(t,M.choc,1.3),260,1.5);
   {const u=t-M.choc;S.heroAnim=u>0&&u<1.7?{iy:1-.07*exp(-3*u),q:-.07*exp(-4*u)*c1(u*9),cape:.4*exp(-2.6*u)*c1(u*8),capeUp:.18*exp(-3*u),vent:1.2+2.4*exp(-2.4*u)}:null}
-  if(t>M.toll)ANFX.glasFin(t-M.toll)}
+  if(t>M.toll)ANFX.glasFin(t-M.toll);AM.plus(t)}
 /* jour de la trappe : un faisceau doux, sans bord net */
 let FA=null;function faisceau(o){if(!FA){FA=document.createElement('canvas');FA.width=96;FA.height=128;const x=FA.getContext('2d'),I=x.createImageData(96,128);for(let j=0;j<128;j++)for(let i=0;i<96;i++){const v=j/127,d=Math.abs(i/95-.5)*2,l=.62+.36*v,h=1-sm((d-l*.55)/(l*.45)),k=(j*96+i)*4;I.data[k]=166;I.data[k+1]=227;I.data[k+2]=204;I.data[k+3]=255*.24*h*Math.pow(1-v,1.3)*sm(v/.05)}x.putImageData(I,0,0)}const c=ctx;c.save();c.globalCompositeOperation='screen';c.globalAlpha=o;c.drawImage(FA,126,56,296,GY-40);c.restore()}
 /* image fixe derrière la carte de fin : même tableau, tout est au sol */

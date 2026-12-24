@@ -26,3 +26,20 @@ Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bast
 
 ## 22 déc. 2026 · Écran Tutoriel
 `src/js/09-tuto.js` (`TUTO` : panneau, scènes `SC`) ; entrées, textes et mémoire dans `shared/js/30-tuto.js`. Images `src/img/*.webp`, recopiées dans `site/img/` par le build. Test `tests/tutoriel.js`. Décision `docs/decisions/2026-12-22-tutoriel.md`.
+
+## 22 déc. 2026 · Écran des hauts faits
+`src/js/09-carillon.js` : `carillon(box)` → `open`, `close`, `layout`, `texts`, `fleche`. Une page par groupe, fond cuit par page, un bouton transparent par cloche (clavier et lecteur d'écran). Tailles dans `MES` (téléphone, PC, debout) et planchers dans `PLANCHER`. `10-hub.js` donne le nombre de tours ouvertes à `LB.feats.tours`. Décision `docs/decisions/2026-12-22-succes.md`.
+
+## 24 déc. 2026 · Terrain d'entraînement
+`src/js/09-cour.js` : `ENTRAINE.ouvre(id)`, `ferme()`, `ouvert()`, `vers(id)` ; ouvert, le hub ne dessine plus et se tait. `09-cour-jeu.js` (`COUR` : règles, temps dans `T`), `-decor` (`COUR_D`), `-chats`, `-mannequin`, `-jeune`, `-son` (`COUR_SON`). Sons dans `src/sounds/cour/`, paquet `site/sounds/cour.js` chargé à l'ouverture. Changer de geste garde le temps de la cour (chats, corbeau). Test `tests/cour.js`. Décision `docs/decisions/2026-12-24-entrainement.md`.
+
+## 24 déc. 2026 · Bouton « Commencer » gris au chargement
+Le cadre du bouton (`LB.FRAME_CSS`) n'est posé qu'à la fin du script : le filet CSS de `#gate` passe de 0,8 à 10 s pour ne plus le montrer avant. Chargement normal inchangé (`lb-fonts`).
+
+## 24 déc. 2026 · Vharos jeune dans la cour
+`src/js/09-cour-vharos.js` : `VJ` (dessin) et `VEILLE` (`peint(c,J,t,fixe)`, appelé par `COUR.peint` juste après le décor ; `libere()` à la fermeture ; `dit` = dernière réaction, pour le test). Il lit `J.res` et `J.res2`, ne change rien au jeu. Décision `docs/decisions/2026-12-24-vharos-cour.md`.
+
+## 24 déc. 2026 · Aperçu des réglages d'accessibilité
+`shared/js/42-apercu.js` (`LB.apercu.lie(row,S)`, appelé par `setRows` et par `LB.settings.mount`). Décision `docs/decisions/2026-12-24-apercu-accessibilite.md`.
+## 2026-12-24 · Musique du hub dès « Commencer »
+Sons décodés dès l’écran de démarrage (`LB.audio.prime`), montée de l’ambiance 5 s → 0,8 s (`HUB_T.snd.fade`). Mesuré : départ 13 à 30 ms après l’appui au lieu de 310 à 345 ms.

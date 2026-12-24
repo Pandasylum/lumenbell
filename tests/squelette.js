@@ -1,6 +1,7 @@
 // Squelette : chaque chapitre tient-il la charpente commune (pièces de shared/, DA, son, téléphone paysage, poids) ? Remplace les comparaisons à la main avec le Chapitre I.
 //   node squelette.js statique            -> tous les chapitres, sans navigateur (job « site » de la CI)
-//   node squelette.js ch1 [menu phase1 …] -> mesures d'un chapitre livré (après python3 build/build_site.py), toutes ses scènes ou celles nommées
+//   node squelette.js ch1 [menu phase1 …] -> mesures d'un chapitre livré (après python3 build/build_site.py), toutes ses scènes ou celles nommées ;
+//                                           la règle des scènes de phase (première fois, déjà vue, Épreuve) se joue d'office, ou seule avec « scenes »
 //   node squelette.js sons                -> tous les fichiers de shared/sounds/
 //   node squelette.js modele              -> fabrique un chapitre neuf avec tools/nouveau_chapitre.py, hors du dépôt, et exige zéro écart
 //   … --update                            -> réécrit les écarts connus de ce qui vient d'être mesuré (tests/squelette-ecarts.json) ; en relever un = une décision
@@ -14,8 +15,8 @@ const ROOT=path.resolve(__dirname,'..'),BASE=path.join(__dirname,'squelette-ecar
 /* pièces communes que tout chapitre utilise : ce qu'elle fait, nom dans shared/js/ */
 const PIECES={menu:'menu',menuScene:'scène de menu',card:'cartes',pause:'pause',hud:'barres de vie',input:'commandes',cue:'aide visuelle',help:'aide après défaite',feats:'hauts faits',
   hero:'machine du Veilleur',diff:'difficulté',bossDiff:'PV et seuils du boss',BOSS_RULES:'règles de rage et de dernier coup',bossDmg:'dégâts plafonnés aux seuils',rageState:'relance de la rage',healFor:'soin entre phases',parfait:'parfait et critique',
-  drawWatcher:'dessin du Veilleur',drawBlock:'bouclier',drawDome:'dôme du tenir',da:'lumière et matière',vol:'peinture en volume',fx:'feu et traînées',foudre:'grande foudre des contres de rage',impact:'coup porté',ailes:'décor élargi au paysage',
-  cine:'cinématiques',title:"titre d'intro",nomPhase:"nom de phase à l'entrée",nextCard:'carton « à suivre »',cacheLayer:'calques cuits',mem:'mémoire des calques',loop:'boucle unique',still:'pause figée',quality:'qualité adaptative',motion:'mouvements réduits'};
+  drawWatcher:'dessin du Veilleur',drawBlock:'bouclier','drawDome|tenir':'dôme du tenir',da:'lumière et matière',vol:'peinture en volume',fx:'feu et traînées',foudre:'grande foudre des contres de rage',impact:'coup porté',ailes:'décor élargi au paysage',
+  cine:'cinématiques',scene:'scènes de phase (passables une fois vues, rien en Épreuve)',title:"titre d'intro",nomPhase:"nom de phase à l'entrée",nextCard:'carton « à suivre »',cacheLayer:'calques cuits',mem:'mémoire des calques',loop:'boucle unique',still:'pause figée',quality:'qualité adaptative',motion:'mouvements réduits'};
 const SCENES_SON=['menu','intro','phase1','phase2','phase3','outro'];
 const FICHIERS=['CLAUDE.md','NOTES.md','SONS.md','chapter.json','src/parts.txt'];
 const BANDES={p1:[20,29],p2:[30,39],p3:[40,49],cine:[80,89]};
@@ -56,7 +57,7 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const {f} of src){const m=/^(\d\d)-(p[123]|cine)\b/.exec(f);if(m&&(+m[1]<BANDES[m[2]][0]||+m[1]>BANDES[m[2]][1]))dit('bande '+f,1,'numéro hors de sa bande (docs/RECETTES.md)')}
   const tient=src.find(x=>RELACHER.test(x.s));
   if(tient&&!/LB\.vortex\b/.test(tout))dit('relâcher sans vortex '+tient.f,1,'geste « tenir puis relâcher » sans LB.vortex (shared/js/39-vortex.js) : DA-REGLES 12');
-  for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.'+k+'\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
+  for(const [k,d] of Object.entries(PIECES))if(!new RegExp('LB\\.(?:'+k+')\\b').test(tout))dit('pièce LB.'+k,1,'jamais utilisée : '+d);
   /* recopié : même ligne longue que dans shared/, ou trois lignes d'un chapitre précédent */
   const refs=[['shared',lignes(COMMUN)],...autres.filter(a=>path.basename(a)<nom).map(a=>[path.basename(a).slice(0,3),lignes(js(path.join(a,'src/js')))])];
   for(const {f,s} of src)for(const [d,M] of refs){const vu={};for(const l of new Set(s.split('\n').map(l=>l.trim())))if(M.has(l)&&(d==='shared'||!MODELE.has(l)))vu[M.get(l)]=(vu[M.get(l)]||0)+1;
@@ -64,7 +65,10 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
   for(const {f,s} of src){const n=(r)=>(s.match(r)||[]).length;
     const v=n(/\b(?:function\s+|const\s+|let\s+)\w*(?:[vV]ortex|noyau)\w*\s*[=(]/g);if(v)dit('vortex '+f,v,'vortex dessiné dans le chapitre : une seule mécanique, à prendre dans shared/');
     const y=n(/\bcreateOscillator\s*\(|\bcreateBufferSource\s*\(|\bnoiseBuf\s*\(|(?:^|[^.\w])(?:tone|noise)\s*\(|LB\.audio\.(?:tone|noise)\s*\(/gm);if(y)dit('synthèse '+f,y,'son fabriqué par le code : enregistrements seulement');
+    const q=s.split('\n').filter(l=>/LB\.consigne\(/.test(l)&&!(/trial|RUN\.on/.test(l)&&/LB\.consigne\.neuf\(/.test(l))).length;
+    if(q)dit('leçon hors règle '+f,q,'phrase de leçon : jamais en Épreuve, et en Difficile seulement tant que LB.consigne.neuf (comme le C1)');
     if(n(/createConvolver/g))dit('réverbération '+f,1,'aucune réverbération');
+    if(n(/LB\.key\(\s*['"`]cine-/g))dit('scène hors règle '+f,n(/LB\.key\(\s*['"`]cine-/g),'drapeau de scène tenu par le chapitre : LB.scene (shared/js/25-scene.js)');
     if(n(/requestAnimationFrame/g))dit('boucle '+f,n(/requestAnimationFrame/g),'une seule boucle : LB.loop')}
   if(!o.essai){const n=(tout.match(/À ÉCRIRE/g)||[]).length;if(n)dit('texte à écrire',n,'repère(s) « À ÉCRIRE » du modèle encore dans le chapitre')}
   /* sons listés, joués, rangés par scène ; une musique par scène, sans regarder laquelle */

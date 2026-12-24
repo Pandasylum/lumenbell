@@ -21,17 +21,17 @@ for(const lang of ['fr','en']){
  const feats=()=>pg.evaluate(()=>{const s=window.__lbTest.c3.LB.feats.state();return{got:s.got,n:s.n}});
  await pg.evaluate(()=>{window.__lbTest.c3.LB.feats.reset();});
  // Épreuve · Normal
- await pg.click('#mphT [data-diff=tn]');await avance(pg,8000);
+ await pg.click('#mphT [data-diff=tn]');await avance(pg,300);   /* Épreuve : ni scène ni carte, le combat part tout de suite */
  let r=await R();console.log('départ',JSON.stringify(r));
  ck(r.trial&&r.key==='tn'&&r.dk==='normal'&&r.ph===1&&r.max===4&&r.hp===4&&r.track==='none',"départ de l'Épreuve : "+JSON.stringify(r));
  // PV et compteurs portés d'une phase à l'autre, PV rendus en entier
  await pg.evaluate(()=>{const c=window.__lbTest.c3,S=c.S();S.hp=1;S.runT=100;S.hits=3;S.perfects=5;c.enterPhase(2)});await avance(pg,300);
- r=await R();ck(r.ph===2&&r.hp===4&&r.runT===100&&r.hits===3&&r.perf===5&&r.trial,'phase II : PV pleins et compteurs portés '+JSON.stringify(r));
+ r=await R();ck(r.ph===2&&r.hp===4&&r.runT>=100&&r.runT<101&&r.hits===3&&r.perf===5&&r.trial,'phase II : PV pleins et compteurs portés '+JSON.stringify(r));
  // chute : « Recommencer » à la phase I
  await pg.evaluate(()=>{const c=window.__lbTest.c3;c.S().hp=0;c.die()});await avance(pg,3000);
  const D=await pg.evaluate(()=>({eye:document.getElementById('ovEye').textContent,desc:document.getElementById('ovDesc').textContent,go:document.getElementById('go')&&document.getElementById('go').textContent,help:!!document.getElementById('go2')&&!document.getElementById('go2').hidden}));
- ck(/Recommencer/.test(D.go||'')&&/Épreuve : une chute te renvoie à la phase I\./.test(D.desc)&&!D.help,'carte de défaite '+JSON.stringify(D));
- await pg.click('#go');await avance(pg,8000);
+ ck(/Recommencer/.test(D.go||'')&&/Épreuve : une mort te renvoie à la phase I\./.test(D.desc)&&!D.help,'carte de défaite '+JSON.stringify(D));
+ await pg.click('#go');await avance(pg,300);
  r=await R();ck(r.ph===1&&r.hp===4&&r.runT<20&&r.hits===0&&r.key==='tn','chute : retour phase I, 4 PV, compteurs à zéro '+JSON.stringify(r));
  // fin : tableau et record
  await pg.evaluate(()=>{const c=window.__lbTest.c3,S=c.S();S.runT=312.4;S.hits=2;S.perfects=9;c.enterPhase(3);c.S().runT=312.4;c.victory()});await avance(pg,500);

@@ -1,18 +1,22 @@
 /* ---------- phase III : tables (décisions docs/decisions/2026-12-21-c4-p3-sorts.md et 2026-12-22-c4-p3-code.md) ----------
    Trois parties : le Scribe, le Grand Blanc, le Grand Blanc avancé. L'avance et la durée de chaque coup sont dans P3 (49 : LEAD, TAIL, K) ; les PV et les rages dans LB.BOSS_OVERRIDE (shared/js/18-boss-diff.js). */
 const P3T={
-  suite:{sort:1.7,rage:2.1,rate:.6},          /* du contre à la fin du tour ; après un tour manqué */
-  tenue:{grace:.3,fin:.12},                   /* tenue longue d'une rage : temps pour prendre la garde ; marge à la fin */
-  lacher:{avance:.75},                        /* le relâcher compte depuis cet instant avant le coup */
+  debut:1,                                    /* calme avant la première attaque */
+  suite:{signe:.7},serre:.55,                           /* la pause est commune (LB.RECUP) ; un tour commence signe secondes avant son premier signe ; serre : le coup suivant se prépare pendant que le précédent finit, et le contre part sans attendre */
   souv:{avant:.5,apres:.3,gain:1.05},         /* un appui dans cette fenêtre le renvoie ; quand le requin l'avale */
   vue:{tap:1.4,saut:1.5,tenir:2.3,relache:2.2},   /* le geste attendu se voit de cette avance : c'est lui que le bouton fait */
   saut:.62,cast:.6,touche:.5,                 /* durées des poses du Veilleur */
-  entree:{marche:[3.4,6.2],len:8.6,oeil:3.8,nom:4.6,clair:.5},
+  tir:{meche:0,rature:0,couture:.22,hamecon:.12,comete:.32,const:.05},   /* contres qu'il lance de tout son corps : part du contre à laquelle la lumière quitte la lanterne (LB.contre.corpsTir) */
+  entree:{marche:4.5,len:10.2,oeil:3.35,fend:6.12,nom:6.9,clair:.5},
   reprise:2,                                  /* partie où l'on reprend après une défaite contre le Grand Blanc, avant ou après la lune */
   ultime:2,                                   /* PV enlevés par le contre d'un ultime */
   avance:2,                                   /* PV du boss d'où l'on cuit le décor de la partie suivante */
-  fin:{carte:4.2},                            /* le nom s'écrit, puis la carte */
-  de:{copie:1.8,chute:2,vague:1.2},deMax:{easy:9,normal:9,hard:1.5}};   /* tenues longues : durée ; plus courtes en Difficile, où la garde se fatigue en 2 s */
+  /* la fin, depuis le dernier contre : la plaie du dos s'ouvre, la lune en sort, il lâche, le nez puis le corps touchent, la queue retombe ; il se traîne deux fois, la tête tombe ; il part en feuillets, la plume tombe et se casse ;
+     la salle revient, le visage du Scribe, le nom s'écrit (0,6 s après nom). musique : celle de la fin remplace celle de l'ultime ; d : la carte */
+  fin:{creve:1.05,lune:1.78,lache:2.12,nez:2.66,sol:2.84,queue:3.12,tir1:[3.78,4.16],tir2:[4.42,4.86],tete:[5.28,5.5],feuilles:[5.75,8],plume:[7.55,8,8.22],salle:[8.4,11.4],visage:[11.5,13.5],nom:14.7,musique:2.1,d:18.9},
+  /* un tenir commence quand le sort est sur lui, et dure vraiment ; jamais au bout de la garde : prise dès que l'effet l'entoure, elle garde 0,3 s avant la fatigue (4, 2,5 et 2 s) (Kevin, 23 déc.). feuillet : pese s d'appui sur le dôme, plus la marge de la garde */
+  pese:.6,de:{copie:{easy:.9,normal:1.2,hard:1.2},chute:{easy:1.1,normal:1.4,hard:1.4},vague:{easy:.9,normal:1.2,hard:1.2},feuillet:.9,tempete:{easy:.9,normal:1.2,hard:1.2},flanc:{easy:.9,normal:1.2,hard:1.2}},
+  appel:{tempete:{sort:.5,crache:.8},flanc:.3,copie:{part:.5,ferme:.6}}};   /* autour du début du tenir : les feuillets sortent de sa gueule, pendant ce temps ; l'aspiration s'ouvre ; la première copie part, l'anneau se ferme */
 /* un tour : ses coups, son contre ; f : en Facile (deux gestes au plus) ; d : en Difficile s'il diffère */
 const SORTS3={
   fouet:{b:'fouet plume',c:'meche'},feuillet:{b:'feuillet fouet',c:'oiseau'},plumes:{b:'dard dard fauche',f:'dard fauche',c:'rature'},
@@ -30,11 +34,14 @@ const PARTIES={
 const SOUV3={easy:{2:[2],3:[1]},normal:{2:[1,3,5],3:[1,3,5]},hard:{2:[],3:[]}};
 const DESSINS=['visage','oiseau','enfant','main','maison','cloche'];
 /* bruits : [son, écart en secondes avec l'instant du coup, 1 : compté depuis le début de la tenue] ; _nom : pendant un passage, depuis son début */
-const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse',-1.1],['rafale',-.25]],dard:[['plume',-.32]],fauche:[['fouet',-.1]],
-  aileron:[['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-1.5],['rafale',-.5]],larme:[['goutte',-1.6]],gicle:[['gerbe',-.12]],livre:[['claque',-.05]],rase:[['froisse',-.4]],
-  mirF:[['froisse',-1.2],['croc',-.03]],mirB:[['froisse',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['croc',-.03]],queue:[['queue',-.4]],tempete:[['rafale',-1.4],['froisse',-.6]],etoile:[['etoile',-2],['etoile',-1]],
+/* contres : la matière du sort qui revient, [son, écart avec l'impact (s)] ; l'éclat de feu de l'impact est commun (frappe3) */
+const CONTRE3={meche:['prend',-.6],oiseau:['froisse',-1.1],rature:['fouet',-.55],colonne:['prend',-.65],livre:['froisse',-.9],couture:['plume',-.9],comete:['prend',-.7],pages:['froisse',-.95],hamecon:['fouet',-.5],brasier:['prend',-.8],const:['etoile',-.7]};
+const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse',-.8,1],['rafale',.05,1],['froisse',0]],dard:[['plume',-.32]],fauche:[['fouet',-.1]],
+  aileron:[['gerbe',-1.55],['sillage',-1.3],['sillage',-.6],['gerbe',-.08]],surgit:[['surgit',-.2]],croc:[['croc',-.03]],flanc:[['ventre',-.45,1],['rafale',.1,1]],larme:[['goutte',-1.5],['gerbe',-1.2],['sillage',-.95],['sillage',-.4]],gicle:[['gerbe',-.12]],livre:[['gratte',-.8],['claque',-.05]],rase:[['froisse',-.4]],
+  mirF:[['gel',-1.5],['croc',-.03]],mirB:[['gel',-.8],['croc',-.03]],retour:[['sillage',-.5]],mach:[['bond',-.25],['croc',-.03]],queue:[['queue',-.65]],tempete:[['rafale',-.5,1],['froisse',.2,1],['rafale',-.45]],etoile:[['etoile',-2.3],['eclats',-1.85],['ronde',-1.1]],
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
-  copie:[['gratte',0,1],['gratte',1,1]],chute:[['rafale',0,1],['froisse',1,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
+  copie:[['gratte',-.55,1],['gratte',.4,1]],chute:[['rafale',-.95,1],['froisse',.2,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
+  _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],
   _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
   _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],
-  _fin:[['casse',.1],['froisse',3],['rafale',4.4],['lettres',7.4],['ecrit',11.6]]};
+  _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['vide3',2.66],['croc',2.84],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};
