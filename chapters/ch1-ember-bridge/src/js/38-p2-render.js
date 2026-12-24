@@ -355,7 +355,7 @@ function drawHits2(){
       if(d>.0&&!reduce)COLFX.eclats(ctx,x,gy,d,16,['#7a4048','#2a1224','#ff9a35'],260,100,gy+8,520);
       if(d<-.12){ /* flèche : orange, puis rouge quand il faut esquiver */
         const red=d>=-.3,al=red?.95:.35+.35*Math.abs(Math.sin(Q.time*18));
-        ctx.save();ctx.fillStyle=red?(LB.access.get('dalton')?'rgba('+LB.access.T.violetRgb+','+al+')':'rgba(255,45,40,'+al+')'):'rgba(255,150,50,'+al+')';ctx.beginPath();ctx.moveTo(x-12,26);ctx.lineTo(x+12,26);ctx.lineTo(x,52);ctx.closePath();ctx.fill();ctx.restore();
+        LB.flecheRoche(ctx,x,26,red,al);
       }
     }else if(h.k==='fire'){
       /* boule de feu (Difficile) : même style que les tornades, aplats découpés ; annoncée à la gueule (FEU.tell) par une étoile qui grandit, puis vol (FEU.fly) */
