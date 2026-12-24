@@ -7,11 +7,11 @@
 const SUR=(()=>{const{TAU,PI,cl,lp,G,H1,lueur}=NV,R=DOME_R;
 const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,spot:.34,large:1.5,coupe:.14,pied:46,bosse:30,pente:.66,fond:26,patte:[185,.9],roue:116,leve:.2,coule:.24,coupeG:.2,pont:32,queue:.9,queueF:1.5,tasse:[.25,.5],
   nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
-/* l'état du dôme, lu une fois par image : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
+/* l'état du dôme, lu une fois par image (au combat, et dans l'entrée de la phase III où le Veilleur montre le geste) : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
 let E={t:null};
 function etat(){if(E.t===gt&&E.s===S&&E.h===S.held)return E;
-  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,pa=S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
-  const k=S.cine?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
+  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
+  const k=S.cine&&!en?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
   return E={t:gt,s:S,h:S.held,k,z:u>=1?1:1-u*u,r:R*(1-Math.pow(1-k,3)),X:HX-(LX-NV.TX),pa}}
 const pt=(a,r)=>{const e=etat();return[e.X+Math.cos(a)*r,G-Math.sin(a)*r*e.z]};
 function H(x,m=0){const e=etat(),r=e.r;if(r<8)return 0;const d=Math.abs(x-e.X),q=r+m,p=cl(1-Math.abs(d-q)/Z.pied);return(Math.sqrt(Math.max(0,q*q-d*d))+Z.bosse*e.k*p*p*(3-2*p)*(d>q?1:cl(1-(q-d)/Z.pied)))*e.z}

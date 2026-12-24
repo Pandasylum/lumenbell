@@ -67,11 +67,10 @@ function farHand(dx,bb,bras){const FS=[-70,-250],v=[-175-FS[0],-123-FS[1]],c=Mat
 function chain(t,p,hand){const m=p.m,ch=sm(sg(m,4,.2))*(1-sm(sg(m,5.45,.2)));if(ch<=0)return;
   const co=Math.cos(p.r),si=Math.sin(p.r),rx=p.x+p.s*(128*co+200*si),ry=p.y+p.s*p.q*(128*si-200*co),mou=34*(1-sg(m,4.2,.3));
   ctx.save();ctx.globalAlpha=ch;for(let i=0;i<=11;i++){const k=i/11,x=lerp(hand.x,rx,k),y=lerp(hand.y,ry,k)+Math.sin(Math.PI*k)*mou;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ry-hand.y,rx-hand.x));ctx.beginPath();ctx.ellipse(0,0,i%2?7:9,i%2?3:6,0,0,TAU);ctx.strokeStyle='#14090c';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#a35f40';ctx.lineWidth=2.4;ctx.stroke();ctx.restore()}ctx.restore()}
-/* the anchor on the floor, flat, with its shadow; `front` = in front of the Elder (until it goes behind his back) */
+/* the anchor lying on the floor, with its thickness and its shadow (ANCIEN.place); `front` = in front of the Elder (until it goes behind his back) */
 function anchor(t,hand,front){const p=anchorPose(t),sol=1-clamp(p.k/.5,0,1);
   if(front!==(p.k<.5))return;
-  if(sol>0){ctx.fillStyle=`rgba(1,6,10,${.5*sol})`;ctx.beginPath();ctx.ellipse(p.x,GY+36,185,34,0,0,TAU);ctx.fill()}
-  ANCIEN.place(p.x,p.y,p.r,p.s,p.q);chain(t,p,hand)}
+  ANCIEN.place(p,sol);chain(t,p,hand)}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ANCIEN.held(q.x,q.y,q.a);ctx.restore()}
 const LAND=E.fall.t+E.fall.d;

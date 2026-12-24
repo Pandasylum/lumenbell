@@ -96,7 +96,8 @@ const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p 
   SEG.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.6;if(k<=0||k>=1)return;const q=P[n],L_=LOURD[n]||2;if(T.y>-40)CFX.poussiere(c,q.x,G+2,k,30+4*L_,i);c.save();for(let j=0;j<4+L_*.7;j++){const s=hz(j,i+60)*2-1,v=k*.6,x=q.x+s*(26+60*v),y=q.y+8*hz(j,i+61)-70*v*hz(j,i+62)+330*v*v;c.globalAlpha=1-k;c.fillStyle=j%3?'#c47046':'#ffcf96';c.beginPath();c.ellipse(x,y,1.1+1.3*hz(j,i+63),.8+hz(j,i+64),s,0,TAU);c.fill()}c.restore()});
   /* la lanterne prend : lueur, sans étoile */
   const ig=sg(t,AL-.05,.25);if(ig>0)gl(c,TX,G-284,120+130*pic(t,AL,.12,.4),'140,244,248',.40+.22*pic(t,AL,.1,.4));
-  const s=sg(t,11.7,1.4);if(s>0&&s<1)NV.cone(c,NV.bouche0||[TX-142,G-273],lp(940,-60,s),9,52,1,t,G+4);
+  /* premier faisceau : il passe par-dessus le dôme, comme au combat (49-sur-dome.js) */
+  const s=(t-11.7)/1.4;if(s>0&&s<1.1){const o=NV.bouche0||[TX-142,G-273],x=lp(940,-60,s),al=1-sg(s,1,.1);if(!SUR.rayon(c,o,x,52,al,t))NV.cone(c,o,x,9,52,al,t,G+4)}
   if(t>=BU)CFX.eclair(c,.35*(1-sg(t,BU,.5)));CFX.air(c,t);return sh};
 /* ---------- caméra (repère du jeu) et Veilleur ---------- */
 const CZ=piste([[0,1.72],[.8,1.6],[1.9,1.42],[3.2,1.72],[3.48,1.8],[3.7,1.34],[4.3,1.22],[5.2,1.15],[7.0,1.09],[8.6,1.1],[9.65,1.62],[10.15,1.66],[10.95,1.12],[11.6,1],[13.8,1]]),

@@ -27,7 +27,7 @@ function drawHero(){
   // hold: the blue dome, only while the gesture is held (domeAlpha: fade-in; a tap shows the block above, not the dome), thin outline, light fill, the Watcher stays visible
   const da=domeAlpha();
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
-  if(!S.cine)SUR.avant();   // the light that flows over the dome
+  if(!S.cine||DEC.RECIFS.passe())SUR.avant();   // the light that flows over the dome
   // the written instruction (LB.consigne): while the first wave waits; in Hard nothing waits, it shows before each held blow until the first success
   if(play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
   // the shadow of the dome, dashed (LB.drawDomeHint): shown in play while the first wave waits for the hold (TENIR.lecon), until the Watcher holds

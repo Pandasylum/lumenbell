@@ -198,3 +198,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Facile jamais moins de répit que Normal (C4 phase III, après un raté) · docs/decisions/2026-12-24-facile-repit.md
 - 2026-12-24 · Esquive : le Veilleur recule et revient par vrais pas, deux petits appuis avant sa garde, bottes qui ne glissent plus ; durée, distance et fenêtre inchangées · docs/decisions/2026-12-24-esquive-jambes.md
 - 2026-12-24 · Accessibilité : sous la ligne touchée, une petite boucle montre l'effet du réglage (hub et chapitres) · docs/decisions/2026-12-24-apercu-accessibilite.md
+- 2026-12-24 · C2 : le Veilleur entre en phase III derrière la coque proche, cloche tombée dégagée ; l'ancre au sol de la phase II a son épaisseur et son ombre · docs/decisions/2026-12-24-c2-arrivee-ancre.md
