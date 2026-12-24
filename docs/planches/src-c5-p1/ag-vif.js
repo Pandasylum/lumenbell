@@ -50,7 +50,7 @@ function blesse(){const r=rn(5),B0=q=>c=>c.drawImage(q,...q._b);Q.mant0=AG.Q.man
 /* le vieil homme assis ou couché (AG) garde ses blessures */
 const porte=bl=>{AG.Q.mant=bl?Q['mant'+bl]:Q.mant0;AG.Q.corps=bl?Q['corps'+bl]:Q.corps0;AG.Q.cape=bl>1?Q.cape2:Q.cape0};
 /* posture : après la rage 1 il se voûte ; après la rage 2 il pèse sur son bâton, la lanterne descend. n de 0 à 2, continu. Ne joue que quand il se tient, bâton au sol : ses coups gardent leur portée */
-function voute(P,n){if(n<=0)return P;const e=Math.abs(Math.atan2(Math.sin(P.ba-.75),Math.cos(P.ba-.75))),w=cl(1.25-e/.9)*cl(1.3-Math.abs(Math.atan2(Math.sin(P.st-.05),Math.cos(P.st-.05)))/.4)*(1-cl(P.deux))*(1-cl((P.saut||0)/20));if(w<=0)return P;const a=Math.min(1,n)*w,b=Math.max(0,n-1)*w,q=(k,x,y)=>lp(lp(P[k],x,a),y,b);
+function voute(P,n){if(n<=0)return P;const e=Math.abs(Math.atan2(Math.sin(P.ba+4.2),Math.cos(P.ba+4.2))),w=cl(1.25-e/.9)*cl(1.3-Math.abs(Math.atan2(Math.sin(P.st-.28),Math.cos(P.st-.28)))/.4)*(1-cl(P.deux))*(1-cl((P.saut||0)/20));if(w<=0)return P;const a=Math.min(1,n)*w,b=Math.max(0,n-1)*w,q=(k,x,y)=>lp(lp(P[k],x,a),y,b);
   return Object.assign({},P,{rot:P.rot+.12*a+.13*b,dy:P.dy+6*a+9*b,ec:P.ec+3*a+5*b,tx:P.tx+.06*a+.14*b,la:P.la-.24*a-.62*b,lr:P.lr-7*a-9*b,st:P.st-.05*a-.1*b,g:q('g',90,98),ba:P.ba+.04*a+.2*b})}
 /* un morceau d'étoffe arraché : il claque, tourne sur lui-même, plane, se pose à plat et reste. L calque, o son centre, A départ, Z arrivée au sol, d âge, D durée du vol */
 function envol(c,L,o,A,Z,d,D,s,q0,h0){if(d<0)return;const [x,y,w,h]=L._b,k=L.width/w,u=Math.min(1,d/D),p=ez2(cl((d-D*.8)/(D*.35))),X=lp(A[0],Z[0],1-Math.pow(1-u,1.7))+Math.sin(d*4.2)*16*(1-u)*u*2,H=(h0||110)*s,Y=lp(A[1],Z[1],u*u)-H*4*u*(1-u)*.62,f=(1-p),rot=lp((q0||0)+Math.sin(d*3.1)*.5-d*1.5,Math.round(((q0||0)-D*1.5)/PI)*PI+.12,p),sy=lp(.45+.55*Math.abs(Math.cos(d*3.6)),.3,p);
@@ -59,16 +59,17 @@ function envol(c,L,o,A,Z,d,D,s,q0,h0){if(d<0)return;const [x,y,w,h]=L._b,k=L.wid
 const ez2=u=>u*u*(3-2*u);
 function init(){Q.tronc=AG.corps(1);blesse()}
 /* points du corps dans le monde ; tout dérive de la pose */
-const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:.75,br:52,sb:1,st:.05,g:84,tx:0,deux:0,kb:.86,vent:0,lant:1,bl:0,lev:0};
+/* repos : le bâton est planté devant ses pieds, du côté où il penche ; la main proche le tient devant lui, le coude en arrière. Le coude proche ne change JAMAIS de côté */
+const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.946,lr:72,ba:-4.2,br:58,st:.28,g:84,tx:0,deux:0,kb:1,vent:0,lant:1,bl:0,lev:0};
 /* bâton de marche : cw son poids, cx où le talon est planté (monde), cl sa levée ; le bâton penche autour de son talon */
 /* son port : un vieil homme se tient le buste devant les hanches ; seul un coup reçu le renverse */
 const PORT=r=>r>=0?.13*(1-cl(r/.45)):lp(.13-r*.35,0,cl((-r-.22)/.2)),port=P=>P.pt?P:Object.assign({},P,{rot:P.rot+PORT(P.rot),pt:1});
-function canne(P){P=port(P);if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b-.05)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
+function canne(P){P=port(P);if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b-.28)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
 function geo(P){return geo0(canne(P))}
 /* le bâton se pose devant les pieds, plus près de nous : plus bas à l'image */const TAL=5;
 function geo0(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
-  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),P.sb==null?-1:P.sb),u=[Math.sin(P.st),-Math.cos(P.st)],g0=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]+TAL-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,/* jamais sous la dalle : la main glisse vers le bas du bâton */cg=Math.cos(P.st),g=cg>.3&&!P.deux?Math.min(g0,Math.max(24,(TAL+3-b2.Z[1]+(P.saut||0)/K)/cg)):g0,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
-  let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}/* à deux mains, le bras lointain qui passe devant le buste garde le coude en bas */const b1=pli(a1,h1,L1,P.sa!=null?P.sa:h1[1]>a1[1]-10?lp(-1,1,P.deux*cl((h1[0]-a1[0]+14)/26)):-1);
+  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),-1),u=[Math.sin(P.st),-Math.cos(P.st)],g0=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]+TAL-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,/* jamais sous la dalle : la main glisse vers le bas du bâton */cg=Math.cos(P.st),g=cg>.3&&!P.deux?Math.min(g0,Math.max(24,(TAL+3-b2.Z[1]+(P.saut||0)/K)/cg)):g0,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
+  let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}/* à deux mains, la main lointaine mène, devant son épaule : ce coude non plus ne change jamais de côté */const b1=pli(a1,h1,L1,-1);
   return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
 /* la cape cuite, recopiée par bandes penchées : le bas d'une bande est le haut de la suivante, aucun escalier */
@@ -98,7 +99,7 @@ function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1
   if(!haut1&&dx>.15)epaule(G.a1,G.b1.E,.44,bl>0);
   haut(()=>{c.save();c.translate(-3,-143);c.rotate(-.03+.03*Math.sin(t*.7)+P.rot*.55+P.tx);pose(c,AG.Q.tete);AG.paupiere(c,t);if(P.clos){c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill()}c.restore()});
   if(!haut1)loin();
-  if(lan&&dx<.5){/* elle pend de la main et tourne autour d'elle */const a=cl(Math.abs(o.bal||0)/.9)*Math.sign(o.bal||0)*.8+Math.sin(t*1.3)*.06;lanterne(c,lan[0]-2*Math.cos(a)-36*Math.sin(a),lan[1]-2*Math.sin(a)+36*Math.cos(a),1.05,P.lant,{t,a,halo:1,fele:bl>1})}
+  if(lan&&dx<.5){/* elle pend de la main et tourne autour d'elle */const a=cl(Math.abs(o.bal||0)/.9)*Math.sign(o.bal||0)*.8+Math.sin(t*1.3)*.06;lanterne(c,lan[0]-2*Math.cos(a)-36*Math.sin(a),lan[1]-2*Math.sin(a)+36*Math.cos(a),1.05*(1+.14*(P.ch||0)),P.lant,{t,a,halo:1,fele:bl>1,ch:P.ch||0})}
   /* le bâton est dans la main proche : devant la lanterne, sous l'avant-bras, les doigts par-dessus */if(dx<.5)ml();if(!P.sans)bat();if(dx>=.5)ml();epaule(G.a2,G.b2.E,.46,bl>1);membre(c,'avant',.46,G.b2.E,G.h2);AG.main(c,G.h2[0],G.h2[1],P.st+PI/2,.52);
   c.restore();return G}
 return{voute,envol,porte,init,draw,geo,ECART,REPOS,K,Q}})();
