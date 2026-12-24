@@ -1,0 +1,32 @@
+# points de branchement dans le jeu : la liste de ce qu'il faudra coder. rep(ancien, nouveau) ; NV.on faux = le jeu d'aujourd'hui, au pixel près
+rep("const P3=(()=>{\n","const P3=(()=>{\nlet NV=null;\n")
+rep("return{SALLE,render,",lire('requin.js')+"\n"+lire('gueule.js')+(lire('scenes3.js') if (H/'scenes3.js').exists() else '')+"\nwindow.__NV=NV;\nreturn{NV,ev:x=>eval(x),SALLE,render,")
+rep("const SC=()=>","const SC=()=>NV&&NV.on?NV.sc():")
+rep("function spine(u,t){return ","function spine(u,t){return NV&&NV.on?NV.spine(u,t)+(W_.td?GE3.tord(u):0):")
+rep("const HOV=()=>({X:W_.adv>0?650:632,Y:W_.adv>0?224:198,","const HOV=()=>({X:NV&&NV.on?W_.adv>0?722:702:W_.adv>0?650:632,Y:NV&&NV.on?W_.adv>0?206:186:W_.adv>0?224:198,")
+rep("GE3.requin(Rq,sg,t);VTX4","if(NV.on){W_.td=null;NV.vie(Rq,sg,t,T);NV.encaisse(Rq,sg,t)}else GE3.requin(Rq,sg,t);VTX4")
+rep("c.save();TF.cam(c,430,300,fixe);if(z>1.0005)","if(NV.on){z=1;sh=Math.max(sh,NV.sec(sg,t))}c.save();TF.cam(c,430,300,fixe);if(NV.on&&!arch)NV.cam(c,sg,t,T);if(z>1.0005)")
+rep("else voidBack(c,T);\n  if(R&&R.back)","else{voidBack(c,T);if(NV.on)NV.fond(c,sg,t,T,Rq)}\n  if(R&&R.back)")
+rep("ez(S01(t,C.t+.7,Th-C.t-.75)))}drawShark(c,Rq,T)}","ez(S01(t,C.t+.7,Th-C.t-.75)))}NV.on?(NV.derriere(c,sg,t),NV.dessine(c,Rq,T)):drawShark(c,Rq,T)}")
+rep("  LB.parfait.draw(c);TF.braises(c);\n  c.restore();\n  if(arch)roomFront(c,T);else voidFront(c,T);","  LB.parfait.draw(c);TF.braises(c);const vv=NV.on&&!arch?NV.devant(c,sg,t,T,Rq):0;\n  c.restore();\n  if(arch)roomFront(c,T);else voidFront(c,T);if(vv>0)NV.vol(c,T,Math.min(1,vv),-560,90,16,3);")
+# ouïes vivantes, dessinées sur le corps
+rep("c.lineCap='round';for(let i=0;i<5;i+=2){const u=.262+i*.026","if(NV&&NV.on)NV.ouies(c,t);c.lineCap='round';for(let i=0;i<5;i+=2){const u=.262+i*.026")
+# deux morsures de suite : aujourd'hui la seconde efface la première avant qu'elle touche ; ici chacune va jusqu'à la garde
+rep("if(k==='mach'){hold(T-.95);","if(k==='mach'){hold(NV&&NV.on?NV.apres(sg,b,T-.95):T-.95);")
+rep("if(k==='croc'){hold(T-.95);","if(k==='croc'){hold(NV&&NV.on?NV.apres(sg,b,T-.95):T-.95);")
+rep("if(k==='queue'){hold(T-1.0);","if(k==='queue'){hold(NV&&NV.on?NV.apres(sg,b,T-1):T-1.0);")
+# scènes : naissance et lune (mêmes durées)
+rep("draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}","draw:(c,t,T)=>{NV.on?SC5.naissance(c,t,T):naitDraw(c,t+1.1,T)}")
+rep("function luneDraw(c,t,T){W_.adv=0;","function luneDraw(c,t,T){if(NV.on)return SC5.lune(c,t,T);W_.adv=0;")
+# sa mort : cadre, lumière, matière ; les poses du jeu ne bougent pas
+rep("const Z=cz(e)*(","const Z=(NV.on?SC5.FZ:cz)(e)*(")
+rep("Math.min(960-mx,cx(e))","Math.min(960-mx,(NV.on?SC5.FCX:cx)(e))")
+rep("Math.min(540-my,cy(e))","Math.min(540-my,(NV.on?SC5.FCY:cy)(e))")
+rep("voidBack(c,T);couvercle(c,(1-ez(S01(e,.05,.7))),T,true);","if(NV.on)SC5.lunF(e);voidBack(c,T);if(NV.on)SC5.finAv(c,e,T,S,axe);couvercle(c,(1-ez(S01(e,.05,.7))),T,true);")
+rep("gerbes(0);eclats(c,e);corps(c,e,S);","gerbes(0);eclats(c,e);if(NV.on&&e<8.3){LUX.eclaire(c,z=>corps(z,e,S),SC5.finL(e,axe(S,.4)));SC5.finAp(c,e,T,S,axe)}else corps(c,e,S);")
+rep("c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge","if(NV.on)SC5.finFlash(c,e);c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge")
+# films : la version spectacle s'ajoute à côté des plans du jeu (FI.neuf, FO.neuf)
+rep("return[i1,i2,i3,i4,i5]})();",lire('intro.js')+"\nreturn Object.assign([i1,i2,i3,i4,i5],{neuf:NF.L,NF})})();")
+rep("return[o1,o2,o3,o4,o5]})();",lire('outro.js')+"\nreturn Object.assign([o1,o2,o3,o4,o5],{neuf:NO})})();")
+
+rep("const film=(nom,F,L,o)=>LB.cine.create(","const film=(nom,F,L,o)=>((window.__FILMS=window.__FILMS||{})[nom]=L,0)||LB.cine.create(")
