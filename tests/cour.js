@@ -5,6 +5,7 @@
 //    Echap revient au tutoriel (canvas vide, boucle du hub reprise), « Chapitres » revient au hub, manette (A joue, B revient).
 // 3. sons : chaque son nomme par 09-cour-son.js est dans site/sounds/cour.js, charge a l'ouverture seulement.
 // 4. tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
+//    Telephone : gestes ranges derriere le bouton du bas a gauche, bouton d'action rond ; toucher la cour range les gestes sans jouer ; PC : ni l'un ni l'autre ; tablette : bouton d'action seul.
 // 5. Vharos : il ne juge pas qui n'essaie pas ; reussi = oui, rate = non, trois de suite = main a la barbe ou au front, serie parfaite = barbe .
 // Usage : node cour.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const http=require('http'),fs=require('fs'),path=require('path'),launch=require('./launch');
@@ -76,11 +77,22 @@ const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rie
   await bouton(1,80);e=await ecran(pg);check(!e.cour&&e.tuto,tag+' : B');
   await pg.click('.tu-go');await pg.click('#hcour .co-x');e=await ecran(pg);check(!e.cour&&!e.tuto,tag+' : bouton Chapitres');await ctx.close()}
  /* 4. tient dans l'ecran */
- for(const [v,lang] of [[[1280,720],'fr'],[[915,412],'en'],[[740,360],'fr'],[[740,360],'en']])for(const n of[0,6]){const tag=v.join('x')+' '+lang+' '+n,{ctx,pg}=await ouvre(tag,v,lang,FINI(n));await pg.click('.tu-go');
-  for(const id of await pg.evaluate(()=>[...document.querySelectorAll('#hcour [data-g]:not(:disabled)')].map(x=>x.dataset.g))){await pg.click('#hcour [data-g='+id+']');await pg.evaluate(()=>document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}}));
-   const o=await pg.evaluate(()=>{const E=[...document.querySelectorAll('#hcour button,#hcour .co-t')],q=E.map(e=>[e,e.getBoundingClientRect()]),t=document.querySelector('#hcour .co-t').getBoundingClientRect();return{
+ for(const [v,lang] of [[[1280,720],'fr'],[[915,412],'en'],[[740,360],'fr'],[[740,360],'en']])for(const n of[0,6]){const tag=v.join('x')+' '+lang+' '+n,{ctx,pg}=await ouvre(tag,v,lang,FINI(n)),tient=async nom=>{await pg.evaluate(()=>document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}}));
+   const o=await pg.evaluate(()=>{const E=[...document.querySelectorAll('#hcour button,#hcour .co-t')],q=E.map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width),t=document.querySelector('#hcour .co-t').getBoundingClientRect();return{
     hors:q.filter(([e,r])=>r.left<0||r.top<0||r.right>innerWidth+.5||r.bottom>innerHeight+.5).length,larges:E.filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),
     croise:q.filter(([e,r])=>!e.matches('.co-t')&&r.left<t.right-1&&r.right>t.left+1&&r.top<t.bottom-1&&r.bottom>t.top+1).map(([e])=>e.textContent)}});
-   check(!o.hors&&!o.larges.length&&!o.croise.length,tag+' '+id+' : '+JSON.stringify(o))}
+   check(!o.hors&&!o.larges.length&&!o.croise.length,nom+' : '+JSON.stringify(o))};await pg.click('.tu-go');
+  for(const id of await pg.evaluate(()=>[...document.querySelectorAll('#hcour [data-g]:not(:disabled)')].map(x=>x.dataset.g))){if(v[1]<500)await pg.click('#hcour .co-m button');await tient(tag+' '+id+' gestes');await pg.click('#hcour [data-g='+id+']');await tient(tag+' '+id)}
   if(process.env.VUES)await pg.screenshot({path:process.env.VUES+'/cour-'+tag.replace(/ /g,'-')+'.png'});await ctx.close()}
+ /* bouton d'action et gestes ranges */
+ for(const [v,act,range] of [[[740,360],true,true],[[1280,720],false,false],[[1180,820],true,false]]){const tag='boutons '+v.join('x'),ctx=await b.newContext({viewport:{width:v[0],height:v[1]},hasTouch:act,isMobile:act}),pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+' : '+e.message));
+  await pg.addInitScript(k=>{for(const n in k)localStorage.setItem(n,k[n])},{'lb-lang':'fr',...FINI(4)});await pg.goto(url);await pg.click('#tutoBtn');await pg.click('.tu-go');
+  const vis=()=>pg.evaluate(()=>['.co-a','.co-m','.co-g'].map(x=>document.querySelector('#hcour '+x).getClientRects().length>0).join()),app=()=>pg.evaluate(()=>window.__COUR.J.app.length);
+  check(await vis()===[act,range,!range].join(),tag+' : '+await vis());
+  if(act){const r=await pg.locator('#hcour .co-a').boundingBox();await pg.mouse.move(r.x+r.width/2,r.y+r.height/2);await pg.mouse.down();check(await app()===1&&await pg.evaluate(()=>window.__COUR.J.app[0][1]==null),tag+' : le bouton n appuie pas');
+   await pg.mouse.up();check(await pg.evaluate(()=>window.__COUR.J.app[0][1]!=null),tag+' : le bouton ne relache pas')}
+  if(range){await pg.click('#hcour .co-m button');check(await vis()==='false,false,true',tag+' : gestes montres '+await vis());const n=await app();await pg.mouse.click(v[0]/2,v[1]*.6);check(await vis()==='true,true,false'&&await app()<=n,tag+' : toucher la cour ne range pas les gestes')
+   await pg.click('#hcour .co-m button');await pg.click('#hcour [data-g=dodge]');check(await vis()==='true,true,false'&&/Esquiver/.test(await pg.textContent('#hcour .co-m')),tag+' : geste choisi');
+   await pg.click('#hcour .co-m button');await pg.keyboard.press('Escape');check((await ecran(pg)).cour&&await vis()==='true,true,false',tag+' : Echap range les gestes d abord')}
+  if(process.env.VUES)await pg.screenshot({path:process.env.VUES+'/'+tag.replace(/ /g,'-')+'.png'});await ctx.close()}
  console.log('errs',errs);await b.close();server.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});
