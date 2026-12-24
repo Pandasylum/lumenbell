@@ -51,9 +51,9 @@ function dessCoeur(c,t,o,X){const L=X.L,A=X.sil&&!o.seul?X.sil(o.op-.12,'lant'):
     /* sa lumière est happée par la lanterne */const G=[];for(let i=0;i<(o.seul?0:46);i++){const w=cl((d-.05-.22*H2(i,1))/.42);if(w<=0||w>=1)continue;const e=w*w,a=H2(i,2)*TAU,r=70*H2(i,3)*(1-e);G.push([lp(A[0],P[0],e)+Math.cos(a)*r,lp(A[1]-10,P[1],e)+Math.sin(a)*r-30*Math.sin(PI*w),2+3*H2(i,4),i+t*8])}c.save();CD.grains(c,G,1,.95);c.restore();if(d<.55&&!o.seul)lien(c,t,P,[lp(A[0],P[0],ez(cl(d/.5))),lp(A[1],P[1],ez(cl(d/.5)))],1-cl(d/.55),9)}}
   failleOuv(c,t,o,P,coeur2,.1,1.16);if(o.manque)return;
   if(!o.gros){const a=S01(t,o.ts,o.hit-o.ts),b=S01(t,o.ts+.1,.26);if(a>0&&b<1){const q=arc(L,P,18);LB.fx.ruban(c,v=>q(v)[0],v=>q(v)[1],b,a,1.25,t,RUBO);if(a<1){const p=q(a);LB.fx.etoile(c,p[0],p[1],17,6,t*8,'#fffaf0',.34)}}}
-  else{const e=t-o.ts;if(e>0&&e<3)large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)})}
-  const d=t-o.hit;if(d>=0&&d<1.8){const k=o.gros?1.8:1.1;if(d<.34){LB.fx.lames(c,P[0],P[1],6+34*cl(d/.3),(34+92*ez(cl(d/.1)))*k,14,.5,13*(1-d/.34),OR3);LB.fx.etoile(c,P[0],P[1],34*k*(1-d/.34),6,.4,'#fffaf0',.34)}LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),160*k,'#ffd58a',11);LB.fx.gerbe(c,P[0]+10,P[1],cl(d/1.3),Math.round(18*k),200*k,T('argent',.96),13);
-    CD.bouffee(c,P[0]+20,P[1]+20,d-.02,90*k,76*k,17,{vx:60,dur:1.4,v:.5,n:22})}}
+  else{const e=t-o.ts;if(e>0&&e<3)large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)});dansEclair(c,t,o,P,X.corps)}
+  const d=t-o.hit;if(d>=0&&d<1.8){const k=o.gros?1.8:1.1;touche5(c,P,d,k);LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),160*k,'#ffd58a',11);LB.fx.gerbe(c,P[0]+10,P[1],cl(d/1.3),Math.round(18*k),200*k,T('argent',.96),13);
+    CD.bouffee(c,P[0]+34,P[1]+40,d-.05,42*k,32*k,17,{vx:110,dur:.9,v:.5,n:10})}}
 /* la silhouette se lève de la cendre, derrière lui : colonnes de lumière, puis le corps */
 const naitre=(c,t,a)=>{const u=S01(t,a+1.2,1.6);if(u<=0||u>=1)return;c.save();c.globalAlpha*=Math.sin(PI*u);for(let i=0;i<7;i++){const x=790+(i-3)*20,L=[];for(let j=0;j<=12;j++){const v=j/12;L.push([x+Math.sin(v*5+t*2.4+i*1.6)*(16-8*v)+(840-x)*v*.7,HY-v*300*ez(cl(u*1.6))])}ligne(c,L,T_A(i%2?1:.8,.2),16-i);ligne(c,L,T_A(1,.55),2.2)}c.restore()};
 

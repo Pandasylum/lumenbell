@@ -218,3 +218,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : après l'éveil du géant la grande chaîne est au sol ; l'outro la montre et le dit (« la chaîne gît au sol, ouverte ») · docs/decisions/2026-12-24-c5-chaine-au-sol.md
 - 2026-12-24 · C5 : cinématiques de phase, intro et outro validées, musiques comprises ; références du codage · docs/decisions/2026-12-24-c5-cinematiques-validees.md
 - 2026-12-24 · C5, phase II : les rages arrachent de vrais morceaux du décor, qui ne reviennent pas · docs/decisions/2026-12-24-c5-decor-arrache.md
+- 2026-12-24 · C5 : le boss encaisse chaque contre, plus fort en rage et à l'ultime (proposé) · docs/decisions/2026-12-24-c5-coups-encaisses.md

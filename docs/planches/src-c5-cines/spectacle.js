@@ -26,6 +26,7 @@ const fume=(c,q,d,D)=>{if(d<0||d>D)return;const a=1-ez(d/D);for(let i=0;i<14;i++
 const pousse=(E,L)=>{const p=E.p,m0=p.mil,dx=T=>{let x=0;for(const [t0,k,d] of L)x-=k*ez(S01(T,t0,d||.4));return x};E.dx=dx;p.sansV=1;p.mil=(c,t,X)=>{if(m0)m0.call(p,c,t,X);const x=dx(E.T);for(const [t0,k] of L)CD.bouffee(c,HX+x+34,HY+5,E.T-t0-.04,30+k*1.6,12+k*.4,61,{dur:.9,n:9,vx:-40});c.save();c.translate(x,0);dessVeilleur(c,t,p,X);c.restore()}};
 const geste=t=>({k:'tenir',rel:1,from:1e9,t:t-RV.H});
 /* le géant prend un coup : k force, d âge */
+/* les scènes ont leurs propres chocs, validés : ceux des sorts ne s'y ajoutent pas */CHOCS.on=0;
 const encaisse=(P,d,k)=>{if(d<0||d>2.4)return P;const a=d<.1?1-Math.pow(1-d/.1,3):Math.exp(-(d-.1)*2.6),b=Math.sin(Math.min(d,1.2)*9)*Math.exp(-d*3.2);return Object.assign({},P,{rot:P.rot+k*(.13*a+.05*b),dy:P.dy+k*30*a,bas:Math.min(.6,P.bas+k*.16*a),tr:P.tr-k*(.3*a-.14*b),ty:P.ty+k*8*a,ax:P.ax-k*9*a,by:P.by-k*10*a,br:P.br-k*.14*a,eff:Math.min(1,(P.eff||0)+k*a)})};
 /* la cendre qu'un corps secoue : des flocons qui se détachent et tombent, jamais un ruban posé sur lui */
 let EFFR=0;{const c0=D5.coulee;D5.coulee=(c,x,y,h,t,p,s)=>{if(!EFFR)return c0(c,x,y,h,t,p,s);s=s||1;const G=[],n=Math.round(9*Math.min(3,s)+1);for(let i=0;i<n;i++){const u=(t*(.75+.3*H2(i,71))+H2(i,72)+p*.37)%1,d=u*.95,Y=y-44+14*H2(i,73)+560*d*d;if(Y>y+h)continue;G.push([x+(H2(i,74)-.5)*46+(H2(i,75)-.5)*70*d,Y,(1.3+2.2*H2(i,76))*Math.min(1,s)*(1-u*.45),i+t*5])}CD.grains(c,G,.92,.95)}}

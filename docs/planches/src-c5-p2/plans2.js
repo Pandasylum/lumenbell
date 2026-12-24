@@ -113,7 +113,7 @@ const pRage1b=()=>{const g1=2.15,r1=2.55,j1=3.5,A1=3.8,g2=4.45,j2=5.2,A2=5.48,g3
   for(const [a,x,y,l] of [[r1,296,408,120],[g3+.24,D3[0],HY+16,170]])CD.bouffee(c,x,y,t-a,l,60,a*10|0,{dur:1.2,n:24});gravats(c,t,r1,[[262,392],[300,396],[336,392]],3,416);gravats(c,t,g3+.24,[[380,466],[432,470],[486,466]],5,HY+16);
   /* la dalle éclate au sol */eclats2(c,t-A3s,ECL2.dalle,true);CD.bouffee(c,D3[0],HY+12,t-A3s,210,84,53,{dur:1.4,n:30});
   poussiere(c,t,1.2,7,3,[560,760]);poussiere(c,t,A3s,7,5,[480,760]);CD.bouffee(c,B.q[0],HY+9,t-1.2,70,34,54,{dur:1});vagueDe(c,t,H0-.62,H0,H1,1,GV);CD.emporte(c,t,A5-.24,A5+.02,X.bout,2,7);CD.bouffee(c,GARDE[0]+30,GARDE[1]+20,t-A5,50,56,26,{vx:90,dur:1});
-  /* l'épaulière éclate */const e=X.Gt(O.hit+.03).ep;eclats(c,e[0],e[1]+20,t-O.hit-.03,13,61,{dx:-.1});CD.bouffee(c,e[0],e[1]+50,t-O.hit-.04,80,70,62,{dur:1.3,n:22})}}};
+  /* l'épaulière éclate */const e=X.Gt(O.hit+.03).ep;eclats(c,e[0],e[1]+20,t-O.hit-.03,13,61,{dx:-.1});CD.bouffee(c,e[0],e[1]+50,t-O.hit-.06,60,46,62,{dur:1.1,n:14})}}};
 /* ---- 7. ultime : il se dresse de toute sa hauteur, la barre à deux mains ---- */
 GP.arme2=E5(GP.arme,{gx:112,gy:-356,ba:1.92,deux:1,p2:20,fd:0,f1:106,f2:114,ax:10,ay:-22,ar:.3});
 GP.haut2=E5(GP.haut,{deux:1,p2:20,fd:0,f1:112,f2:118,ax:-6,ay:-26,ar:.2});
@@ -132,7 +132,7 @@ const pUltime2=()=>{const A1=4.0,A2=5.45,S3=6.6,A3=7.1,H0=sansFacile(8.85),H1=H0
   poussiere(c,t,1.75,8,3,[480,740]);poussiere(c,t,A1,6,4,[440,760]);poussiere(c,t,S3,8,5,[440,760]);poussiere(c,t,A5,8,6,[440,760]);for(const [a,k] of [[A1,2.4],[S3,2.4],[A5,3]])CD.emporte(c,t,a-.24,a+.02,X.bout,k,a|0);
   CD.bouffee(c,GARDE[0]+34,GARDE[1]+14,t-A1,50,56,96,{vx:80,dur:1});CD.bouffee(c,GARDE[0]+30,GARDE[1]+14,t-A2,36,44,95,{vx:70,dur:.9});CD.bouffee(c,410,HY+8,t-S3,150,64,94,{dur:1.2,n:26});CD.bouffee(c,GARDE[0]+34,GARDE[1]+14,t-A5,80,90,97,{vx:100,dur:1.3,n:24});
   coupD(c,t,H0,H1,X);
-  const G=X.Gt(O.hit+.03);eclats(c,G.dos[0],G.dos[1],t-O.hit-.03,18,71,{dx:-.16,k:1.15});CD.bouffee(c,G.dos[0],G.dos[1]+30,t-O.hit-.05,130,100,72,{dur:1.6,n:30,vx:-40})}}};
+  const G=X.Gt(O.hit+.03);eclats(c,G.dos[0],G.dos[1],t-O.hit-.03,18,71,{dx:-.16,k:1.15});CD.bouffee(c,G.dos[0],G.dos[1]+30,t-O.hit-.08,84,56,72,{dur:1.2,n:16,vx:-70})}}};
 
 /* ---- 8. le relais (Difficile) : après chaque coup paré, le vieil homme frappe à son tour depuis les marches ---- */
 const paquet=(c,t,a,b)=>{const A=[830,366],Z=[GARDE[0]+20,GARDE[1]-16],q=arc(A,Z,250);{/* la cendre monte des marches vers sa lanterne */const k=S01(t,a-.75,.6)*(1-S01(t,a,.05));if(k>0){CD.tourbillon(c,t,A[0],A[1],30*k,1,.62);for(let i=0;i<20;i++){const u=S01(t,a-.75+.4*H2(i,1),.4);if(u<=0||u>=1)continue;CD.flocon(c,lp(840+120*H2(i,2),A[0],u)+Math.sin(u*6+i)*10,lp(430-60*H2(i,3),A[1],u*u),i+u*5,.24+.3*H2(i,5))}}}
@@ -171,7 +171,7 @@ const pRage2b=()=>{const S0=2.0,cv=3.15,A1=4.15,A2=5.45,H0=6.85,H1=H0+TEN,A3=9.5
   /* son dos fait digue : elle se brise dessus et retombe de part et d'autre */if(t>C0+.35&&t<H1+.6){const e=X.G.dos;const G=[];for(let i=0;i<150;i++){const u=(t*(1.5+H2(i,2))+H2(i,3))%1,s=i%2?1:-1,q=PI*(.55+.5*u)*s;G.push([e[0]+6-(i%2?1:.5)*(150*u+20)+(H2(i,4)-.5)*46,e[1]-70+(i%2?-46*Math.sin(PI*u)+190*u*u:150*u)+(H2(i,5)-.5)*60,(1.6+3.6*H2(i,6))*Math.sin(PI*Math.min(1,.1+u)),i+t*9])}CD.grains(c,G,.76,.85*S01(t,C0+.35,.4)*(1-S01(t,H1+.1,.5)))}},
  dev(c,t,X){CD.emporte(c,t,S0-.24,S0+.02,X.bout,2.4,3);CD.bouffee(c,410,HY+8,t-S0,170,74,65,{dur:1.3,n:28});poussiere(c,t,S0,9,3);poussiere(c,t,2.9,8,4,[620,900]);poussiere(c,t,H0-.4,9,6,[620,900]);
   /* les deux dernières marches tombent, rebondissent sur le palier, arrivent sur lui */TOMBE(c,t,S0+.1,A2,1);volM(c,t,'m13-14',A2-.52,A2,[548,HY-34],-1.02,1.3,ECL2.m2,2.6);CD.bouffee(c,548,HY+6,t-A2+.52,120,60,77,{dur:1.1,n:20});gravats(c,t,A2-.52,[[520,440],[560,440],[590,440]],29,HY+8);CD.bouffee(c,HX-10,HY+6,t-A1-.02,90,50,66,{vx:-90});CD.bouffee(c,HX-10,HY+6,t-A3-.02,100,56,67,{vx:-90});CD.emporte(c,t,A5-.24,A5+.02,X.bout,2.4,9);CD.bouffee(c,GARDE[0]+34,GARDE[1]+14,t-A5,64,74,68,{vx:90,dur:1.1});
-  const G=X.Gt(O.hit+.03);eclats(c,G.dos[0],G.dos[1],t-O.hit-.03,18,71,{dx:-.16,k:1.15});CD.bouffee(c,G.dos[0],G.dos[1]+30,t-O.hit-.05,130,100,72,{dur:1.6,n:30,vx:-40})}}};
+  const G=X.Gt(O.hit+.03);eclats(c,G.dos[0],G.dos[1],t-O.hit-.03,18,71,{dx:-.16,k:1.15});CD.bouffee(c,G.dos[0],G.dos[1]+30,t-O.hit-.08,84,56,72,{dur:1.2,n:16,vx:-70})}}};
 
 /* ---- 10. blessures ---- les trois états, dans la posture, dans un coup, puis de dos */
 const pBless2=()=>{const s=.7,F=E5(GP.frappe,{x:0}),mk=dx=>{const K=[[0,{s,x:dx}],[2.2,{}],[2.7,{x:dx+6,rot:-.1,dy:8,gx:92,gy:-230,ba:.9,n1:96,n2:80}],[3.3,E5(GP.arme,{x:dx+20})],[3.66,E5(GP.arme,{x:dx+24,rot:.18,dy:14})],[3.78,E5(GP.haut,{x:dx+10})],[3.9,E5(F,{x:dx-14,ec:20}),'coup'],[4.4,E5(F,{x:dx-12,rot:-.28,ec:20})],[5.2,RG({s,x:dx})],[6.4,{}],[6.9,{u:.5,x:dx+10,nx:40,ny:-140,prise:1,dy:8,gx:-10,gy:-190,ba:.1,ns:0,fx:-10,fy:-140}],[7.4,{u:1,x:dx+10,rot:.08,dy:4,gx:-118,gy:-196,ba:-.28,ns:.7,n1:96,n2:96,fx:150,fy:-120,f1:100,f2:104,tr:.06}],[8.6,{rot:.26,dy:18,tr:.2}],[9.8,{rot:.08,dy:4,tr:.04}],[10.4,{u:.5,gx:-10,gy:-190,ba:.1,ns:0,fx:-10,fy:-140}],[10.9,RG({s,x:dx})],[20,{}]];return GT.marche(pisteG(K,GT.REPOS),12.6)};

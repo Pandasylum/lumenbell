@@ -57,7 +57,7 @@ const pAM=()=>{const T1=2.0,O=ouvV(2.95,{manque:1,par:'vieux',gp:{la:3.3}}),F=GP
  K:[[0,{x:GX3}],[.2,{}],[.85,armeG(F.x+90)],...COUPS(T1,F),[T1+.6,recul(F.x+90)],[O.tc,RG({x:GX3+16,rot:.04})],[O.ts+.6,RG({x:GX3+14,rot:.02})],[O.ts+1.5,RG({x:GX3})]],
  A:[[0,g3(AX3)],[.2,{}],...repli(.85,1.4,XV-20),[T1+.3,g3(XV-20)],...clesDev(O)],dev(c,t,X){CD.emporte(c,t,T1-.24,T1+.02,X.bout,2,3);CD.bouffee(c,GARDE[0]+30,GARDE[1]+18,t-T1,44,50,26,{vx:80,dur:.9})}}};
 /* ce qui tombe d'un corps blessé : plaques et cendre, depuis un point */
-const casseG=(c,t,h,p,n,seed)=>{eclats(c,p[0],p[1],t-h-.03,n,seed,{dx:-.1,k:1.1});CD.bouffee(c,p[0],p[1]+20,t-h-.04,96,80,seed+1,{dur:1.4,n:24})};
+const casseG=(c,t,h,p,n,seed)=>{eclats(c,p[0],p[1],t-h-.03,n,seed,{dx:-.1,k:1.1});CD.bouffee(c,p[0]+20,p[1]+36,t-h-.08,60,44,seed+1,{vx:70,dur:1,n:13})};
 
 /* ---- rage 1 ---- ils ne reculent plus : à chaque coup de l'un, l'autre est déjà parti */
 const pR1=()=>{const A1=2.9,ta=3.98,A2=4.5,A3=sansFacile(5.87),H0=sansFacile(7.55),H1=H0+TEN,A5=sansFacile(10.4),O=ouvG3(enFacile(5.9,11.2),{gros:1}),F=GP.frappe2,M=GP.manche,PR=GP.pilon,hx=536,Ch=chemin([468,HY+4],[HX,HY+5],17);
