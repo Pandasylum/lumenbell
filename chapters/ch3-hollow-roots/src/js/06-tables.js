@@ -11,7 +11,7 @@ const GUARD_FX={dur:.28,r:78,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur
 /* Difficile (décision du 19 déc. 2026, docs/decisions/2026-12-19-c3-difficile.md) : rythme, pauses, combos et nombre d'éléments du Normal. Une seule signature par boss :
    égarés = Semis (20-p1-logic.js), chef = Relâche piégée de la boule (boule.trap), souche = vesse géante (ves.hard.G), cerf = essaim à tenir (luc.hard.E). Rage 2 : commune. */
 /* POIDS : vif, moyen (par défaut) ou lourd (LB.RECUP), d'après le dernier sort de la série ; une rage reste moyenne. L'écart, 0,45 s, est la pulsation */
-const POIDS={ecorce:'vif',roses:'vif',cortege:'lourd',fouet:'vif',boule:'lourd',ves:'vif',semis:'lourd',luc:'vif',chg:'lourd'};
+const POIDS={ecorce:'vif',roses:'vif',cortege:'lourd',fouet:'vif',boule:'lourd',ves:'vif',semis:'lourd',semisC:'lourd',vesC:'vif',luc:'vif',chg:'lourd'};
 const DG={
   easy:  {floor:.6, holdReq:.6},
   normal:{floor:.75,holdReq:.6},
@@ -189,7 +189,7 @@ const SP={p1:{
   chg:{easy:{C:[[.6,1.8]],f:[]},normal:{C:[[.6,1.8]],f:[2.7]},hard:{C:[[.6,1.8]],f:[2.7]}},
   brame:{easy:{w:[1.35],big:2.25},normal:{w:[1.35],big:2.25},hard:{w:[1.35],big:2.25}},
   brameFrom:{easy:1.35,normal:1.2,hard:1.2},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; tenue de 0,9 s en Facile, 1,05 s ailleurs */
-  pool:['luc','bois','chg','brame'],
+  pool:['luc','bois','chg','brame','semisC','vesC'],   /* semisC, vesC : le Semis et les Vesses de la souche, repris par le cerf ; mêmes temps (p3a.semis, p3a.ves), mêmes gestes */
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
   rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
@@ -200,6 +200,7 @@ const SP={p1:{
   fx:{keep:2.2},
   sink:[.4,2.8],   /* la souche fendue et ses éclats s'enfoncent dans la brume derrière le cerf, en s depuis le début de la partie 2 */
   ctr:{off:.25,tail:1.3,
+    ronceC:{hit:1.62,d:3.6},vesseC:{grow:[.35,.85],fly:[.85,1.4],hit:1.4,echo:[1.85,2.3],d:3.6},   /* sorts de la souche repris par le cerf */
     essaim:{gath:[.35,.7],fly:[.7,1.3],pop:[1.4,1.9],hit:1.6,d:3.6},
     arche:{run:[.35,.8],sink:[.8,1.15],hit:1.32,d:3.6},
     fleur:{lift:[.38,.75],fly:[.75,1.25],ring:[1.25,1.45],hit:1.45,d:3.6},

@@ -205,16 +205,17 @@ const CTR3={ronce:[[.62,'sprout'],[1.1,'idleWood'],[1.62,'vineWhip'],[1.64,'bark
   essaim:[[.35,'chime'],[.7,'swarm'],[1.4,'spark'],[1.6,'chime'],[1.8,'spark']],arche:[[.35,'idleWood'],[.8,'roots'],[1.32,'rootsBreak']],
   fleur:[[.38,'cPetals'],[.75,'swarm'],[1.45,'chime']],rafale:[[.35,'spin'],[.7,'gust'],[1.14,'gust']]};
 /* part : la boule du vortex renvoyée (RVT, 48-p3-fx.js) quitte la lanterne ; elle tournoie, siffle, puis éclate sur la tête du boss avec le bruit de sa matière */
+CTR3.vesseC=CTR3.vesse;
 function ctrSfx(z){const cf=S.cfx;if(!cf||cf.ser.rage||cf.ser.fin)return;const H=D3.ctrHits(cf.kind,cf.ser);if(!H)return;
   if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+H.off;
   (H.part!=null?[[Math.max(.02,H.part-.75),'spin'],[H.part,'launchVine'],[H.hits[0][0],BURST3[cf.ser.th[cf.ser.th.length-1].sp]||'barkBreak']]:CTR3[cf.kind]||[]).forEach(([a,k],j)=>{if(u>=a&&!z.cf['s'+j]){z.cf['s'+j]=1;if(u-a<.25)sfx(k)}});
   H.hits.forEach(([a,,k],j)=>{if(u>=a&&!z.cf['h'+j]){z.cf['h'+j]=1;if(u-a<.25)sfx('cImpact',k||1)}})}
 /* sorts de la phase III : [avance sur le contact (s), effet] par sort (th.sp) ; troisième et quatrième valeurs : avance et effet quand le sort l'entoure ou le presse (tenir), dès que l'image le montre ; une menace n'a pas de lanceur, le bruit part de la scène */
-const LAUNCH3={semis:[.5,'sprout',1.5],ronde:[.6,'spin',1.6],ves:[.35,'spore',1.2],ports:[.9,'carrier'],luc:[.5,'launchBark',1.6,'swarm'],bois:[.5,'launchVine'],chg:[.6,'hoof',1.2,'petales'],brame:[1.2,'deerCall'],
+const LAUNCH3={semis:[.5,'sprout',1.5],semisC:[.3,'hoof',1.5,'sprout'],ronde:[.6,'spin',1.6],ves:[.35,'spore',1.2],vesC:[.42,'hoof',1.2,'spore'],ports:[.9,'carrier'],luc:[.5,'launchBark',1.6,'swarm'],bois:[.5,'launchVine'],chg:[.6,'hoof',1.2,'petales'],brame:[1.2,'deerCall'],
   rage1s:[.1,'fist'],rage2s:[.1,'fist'],ults:[.1,'fist'],rage1c:[.1,'hoof'],rage2c:[.1,'hoof'],ultc:[.1,'hoof']};
 /* ce qui se brise sur la garde quand un coup simple est bloqué : la matière du sort */
-const BLOC3={semis:'rootsBreak',ves:'spore',ronde:'cPetals',luc:'barkBreak',bois:'barkBreak',chg:'barkBreak'};
-const BURST3={semis:'vineWhip',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
+const BLOC3={semis:'rootsBreak',semisC:'rootsBreak',vesC:'spore',ves:'spore',ronde:'cPetals',luc:'barkBreak',bois:'barkBreak',chg:'barkBreak'};
+const BURST3={semis:'vineWhip',semisC:'vineWhip',vesC:'sporeBig',ronde:'cPetals',ves:'sporeBig',ports:'carrier',luc:'swarm',bois:'vineWhip',chg:'hoof',brame:'deerCall',rage1s:'fist',rage2s:'fist',ults:'fist',rage1c:'hoof',rage2c:'hoof',ultc:'hoof'};
 /* les taps de rage de la souche qui sortent du sol (mêmes temps que les scènes de 48-p3-fx.js) */
 const RAGE3S={rage1s:1,rage2s:1,ults:1};
 /* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 48-p3-fx.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),

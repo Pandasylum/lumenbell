@@ -11,6 +11,8 @@ const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0,sig:0});   /* porteur : un villa
 const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
+  semisC(dk){return Object.assign(SPELLS3.semis(dk),{cn:'ronceC'})},
+  vesC(dk){return Object.assign(SPELLS3.ves(dk),{cn:'vesseC'})},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([,b,h])=>rl3(b,h)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'ronde'}},
   ves(dk){const Q=SP.p3a.ves[dk];return{th:Q.o.map(o=>tp3(o[1])).concat(Q.G?[rl3(Q.G[2],Q.G[3]||Q.G[1])]:[]),kind:'att',cn:'vesse'}},
   ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'bougies'}},

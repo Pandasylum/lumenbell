@@ -8,7 +8,7 @@ const fs=require('fs'),path=require('path');const {horloge,avance}=require('./ho
 const ROOT=path.resolve(__dirname,'..');
 /* avant : garde prise avant le contact ; retard : [ce qui passe dessus, ce qui l'entoure] (0,3 s de marge seulement quand le sort l'entoure sans le toucher) ; casse : le dôme éclate dans ce délai ;
    coup : du dôme brisé au coup, au moins et au plus ; dessus : sans dôme, un sort qui passe dessus touche dans ce délai ; calme : avant la première attaque ; max : combat simulé, par phase */
-const T={avant:.3,retard:[.15,.45],bref:[-.06,.02],casse:.06,coup:[.1,.3],dessus:.2,fin:.3,calme:1,max:1500,essais:4};
+const T={avant:.3,retard:[.15,.45],bref:[-.06,.02],casse:.06,coup:[.1,.3],dessus:.2,fin:.3,calme:1,max:3000,essais:4};
 const CAS=['rien','lache','tard','bref','garde','fatigue','tient'];   // garde : un vortex seulement, la boule n'est jamais relâchée
 /* ---------- les chapitres ----------
    tenirs : par phase, chaque tenir et sa lecture à l'image, « dessus » (il passe par-dessus le dôme, sans dôme il touche au contact) ou « autour » (il tourne autour du Veilleur, puis se referme sur lui). Un tenir absent de la ligne = échec, à déclarer.
@@ -51,7 +51,7 @@ const d='dessus',a='autour',choc={lu:d,choc:1};
 const CHAPITRES={
   ch1:{phases:[1,2,3],tenirs:{}},   // aucun tenir : seul le calme du début est contrôlé
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
-  ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
+  ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
