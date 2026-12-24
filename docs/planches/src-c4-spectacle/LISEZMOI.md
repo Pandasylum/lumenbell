@@ -11,3 +11,8 @@ Premiers plans (chaînes de la terrasse, glace de la salle, table des archives, 
 `suite()` joue l'ultime entier, son contre et la cinématique, sans coupe (« Ultime, puis la lune », « Ultime, puis sa mort »).
 Cicatrices (`BANDES`, `bande`, `bandes` dans `requin.js`) : posées dans `ventreL`, gardées en partie 3 ; à cuire avec le corps au codage.
 Dernier mot du Scribe (`nom`, `mainNom` dans `scenes3.js`) : sur la page et sous la main ; dans le jeu, le trait passe par-dessus la main.
+
+## Décor marqué (24 déc., à juger)
+- `ponton.js` : le ponton casse là où il tombe et reste cassé. `NV.pont` 1 = bout arraché (contre avant la lune, gardé tout le combat suivant), 2 = brisé en deux, dalles enfoncées (sa mort, jusqu'au retour de la salle). `NV.pe` : secondes depuis la cassure. Les cassures suivent les joints du dallage ; image cuite une fois par état.
+- `SC5.trace` : les dalles arrachées à sa naissance manquent encore dans la salle, à la fin et dans l'outro, hors du chemin du Veilleur.
+- Sentinelle : mur percé, rosace brisée, dalles soulevées, repris de `../src-contres-finaux` (fissures4.js, contres4.js).
