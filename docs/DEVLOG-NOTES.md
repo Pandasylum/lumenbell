@@ -511,4 +511,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
 
 - Démo (en préparation, rien en ligne) : une version à part avec le hub, le Tutoriel et le Chapitre I, sans rien du reste dans ses fichiers.
+- 2026-12-24 · En Facile, au Scribe et au Grand Blanc, un sort raté laisse au moins autant de temps pour se reprendre qu’en Normal · docs/decisions/2026-12-24-facile-repit.md
 - 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
+- 24 déc. 2026 · Démo : après le Pont de Cendres, on affronte la Voix, puis un écran propose d'acheter le jeu ou de revenir aux tours. Le jeu complet ne change pas.

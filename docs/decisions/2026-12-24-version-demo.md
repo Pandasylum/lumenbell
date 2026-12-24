@@ -5,4 +5,8 @@ Kevin, 24 décembre 2026.
 - Le dépôt reste public jusqu'à la fin du jeu.
 
 Construite par `LB_DEMO=1 python3 build/build_site.py` dans `build/out/demo/` (retraits et contrôle : `build/demo.py`) ; `site/` ne change pas.
-État : hub, Tutoriel et Chapitre I faits ; la phase I du II et l'écran de fin restent à faire.
+État : hub, Tutoriel, Chapitre I, phase I du II et écran de fin faits. Lien de la boutique : `LB_DEMO_BOUTIQUE=<adresse>` au build (vide : le bouton « Acheter le jeu » ne fait rien, le build le dit).
+
+Chapitre II : les sources ne changent pas. Au build de la démo, `build/demo-c2/coupe.mjs` retire les fichiers des phases II et III et de l'outro, puis tout ce que la Voix n'appelle plus (code, dessins, textes) ; leurs sons partent aussi. Le contrôle fait échouer le build s'il en reste.
+- L'ombre du Phare (menu) et celle du Sans-nom (intro) y sont deux images noires (`tools/demo-cuire.js`, à relancer si le build le demande).
+- L'Épreuve de l'eau reste fermée (elle enchaîne les trois phases), les hauts faits des phases II et III n'y sont pas, ni la leçon « tenir » du Tutoriel (sa scène montre les récifs et le Phare).
