@@ -1,7 +1,7 @@
 /* ================= Les plans de la phase II ================= */
 const NOTES2={
 entree:"Proposé. Il dépose le vieil homme sur les marches, dos à nous, puis se retourne et prend sa barre. PV, règle commune du jeu : 8, 10, 14.",
-barre:"Proposé. Tenir, bloquer. La barre s'abat à deux temps : le souffle de cendre, puis le manche, sur la garde. Ouverture, décidé : il couvre le vieil homme de son dos, un appui le touche. Proposé, le point faible : la riposte tape la plaque de son dos, l'acier se fend sous elle et la lumière en ressort.",
+barre:"Proposé. Tenir, bloquer. La barre s'abat à deux temps : le souffle de cendre, puis le manche, sur la garde. Ouverture, décidé : il couvre le vieil homme de son dos, un appui le touche. Proposé, le point faible : la riposte, une simple lueur, touche la plaque de son dos, l'acier se fend sous elle et la lumière en ressort. Le vrai impact est celui de l'appui.",
 ras:"Proposé. Sauter, bloquer. La barre racle la dalle et file sous le Veilleur, puis revient par le haut.",
 pas:"Proposé. Bloquer, bloquer, sauter. Trois pas : le poing, le pied de la barre, puis le talon qui fend le sol. Facile : les deux premiers.",
 traine:"Proposé. Tenir puis relâcher, bloquer. Il lève la cendre avec sa barre, elle entre dans la boule du Veilleur, qui grossit. Relâchée, elle tournoie au-dessus de lui et file dans la tête du géant. Puis la barre tombe.",

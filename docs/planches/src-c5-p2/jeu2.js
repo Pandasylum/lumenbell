@@ -27,9 +27,8 @@ const vieux=(c,t,o)=>AG.assis(c,...VX0,t,Object.assign({s:1.1},o));
 /* lumière de l'ouverture */
 /* où la riposte tape : le dos, ou l'endroit que ce coup-là va casser (o.ou : 'ep', l'épaulière) */
 const ouG=(G,o)=>o.ou?[G[o.ou][0]-26,G[o.ou][1]-6]:G.dos;
-function dessOuvG(c,t,o,X){const L=X.L,C=ouG(X.Gt(o.tc),o),u=S01(t,o.to+.05,o.tc-o.to-.05),f=arc(L,[C[0]-14,C[1]-6],96);
-  if(u>0&&u<1){const k=u*u*(1.5-.5*u);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.34),k,1,t,RUBO);const p=f(k);LB.fx.foyer(c,p[0],p[1],11+1.5*Math.sin(t*30),t*3,OR3);LB.fx.gerbe(c,p[0]-8,p[1],(t*2.2)%1,7,26,'#ffd58a',Math.floor(t*2.2))}
-  const P=ouG(X.G,o);{const d=t-o.tc;if(d>=0&&d<.6){LB.fx.lames(c,P[0]-12,P[1],8+22*cl(d/.5),20+60*ez(cl(d/.14)),12,.3,8*(1-d/.6),OR3);LB.fx.gerbe(c,P[0]-12,P[1],d/.6,14,80,'#ffd58a',5);CD.bouffee(c,P[0]-10,P[1]+6,d,40,30,61,{vx:-40,dur:.6})}}
+function dessOuvG(c,t,o,X){const L=X.L,C=ouG(X.Gt(o.tc),o),P=ouG(X.G,o),d0=t-o.tc;lueur(c,t,o.to+.05,o.tc,L,[C[0]-14,C[1]-6],96);
+  /* l'acier craque sous elle : quelques étincelles et un peu de poussière, bien moins que sous l'appui */if(d0>=0&&d0<.5){HALO(c,P[0]-8,P[1],34,.6*(1-ez(cl(d0/.25))));LB.fx.gerbe(c,P[0]-12,P[1],d0/.5,6,34,'#ffd58a',5);CD.bouffee(c,P[0]-10,P[1]+6,d0,20,14,61,{vx:-20,dur:.5,n:5})}
   if(o.trou&&!o.ou)failleOuv(c,t,o,X.G,plaie2,0,1,X.P.u);else failleOuv(c,t,o,P,plaque2,.3,o.ou?.68:1,X.P.u);if(o.double){const q=X.G.ep2?PT2(X.G):P;failleOuv(c,t,{op:o.op2,hit:o.hit2},q,plaque2,1.1,.86);toucheG(c,t,{ts:o.ts2,hit:o.hit2},L,q)}
   if(o.manque)return;toucheG(c,t,o,L,P)}
 const PT2=G=>[lp(G.dos[0],G.ep2[0],.72),lp(G.dos[1],G.ep2[1],.72)+22];
