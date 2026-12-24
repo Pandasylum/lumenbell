@@ -1,5 +1,5 @@
 name: Tests
-# PR prête : le site est vérifié, puis seuls les groupes de tests touchés tournent, en parallèle. Brouillon, documentation seule, push sur main : rien.
+# PR prête : le site est vérifié, puis seuls les tests touchés tournent, répartis en lots de même durée. Brouillon, documentation seule, push sur main : rien.
 # Qui se lance quand, et avec quoi : tests/plan.js, la seule liste. Aucun nom de test ici.
 on:
   pull_request:
@@ -29,7 +29,7 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # Sans navigateur : site/ est bien le résultat du build, DA, plan des tests à jour ; puis la liste des groupes à lancer.
+  # Sans navigateur : site/ est bien le résultat du build, DA, plan des tests à jour ; puis la liste des lots à lancer.
   site:
     name: Site et plan
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
@@ -37,12 +37,12 @@ jobs:
     timeout-minutes: 5
     outputs:
       cibles: ${{ steps.plan.outputs.cibles }}
-      groupes: ${{ steps.plan.outputs.groupes }}
+      lots: ${{ steps.plan.outputs.lots }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Groupes à lancer
+      - name: Lots à lancer
         id: plan
         env:
           EVENT: ${{ github.event_name }}
@@ -57,7 +57,7 @@ jobs:
             C="$SCOPES $BOT"
           fi
           echo "cibles=$C" | tee -a "$GITHUB_OUTPUT"
-          echo "groupes=$(node tests/plan.js --groupes "$C")" | tee -a "$GITHUB_OUTPUT"
+          echo "lots=$(node tests/plan.js --lots "$C")" | tee -a "$GITHUB_OUTPUT"
       - name: Le build reproduit exactement site/
         run: |
           python3 build/build_site.py
@@ -84,29 +84,29 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-  groupes:
-    name: ${{ matrix.groupe }}
+  lots:
+    name: Lot ${{ matrix.lot }}
     needs: site
-    if: needs.site.outputs.groupes != '[]'
+    if: needs.site.outputs.lots != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        groupe: ${{ fromJson(needs.site.outputs.groupes) }}
+        lot: ${{ fromJson(needs.site.outputs.lots) }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparer
-      - name: ${{ matrix.groupe }}
+      - name: Tests du lot
         env:
-          GROUPE: ${{ matrix.groupe }}
+          LOT: ${{ matrix.lot }}
           CIBLES: ${{ needs.site.outputs.cibles }}
-        run: node tests/plan.js --lance "$GROUPE" "$CIBLES"
+        run: node tests/plan.js --lot "$LOT" "$CIBLES"
 
-  # Le résultat unique à regarder : échoue si un groupe échoue ou est annulé ; aucun groupe à lancer n'est pas un échec.
+  # Le résultat unique à regarder : échoue si un lot échoue ou est annulé ; aucun lot à lancer n'est pas un échec.
   tests:
     name: Tests
-    needs: [site, groupes]
+    needs: [site, lots]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -117,5 +117,5 @@ jobs:
         run: |
           echo "résultats : $RESULTS"
           case " $RESULTS " in
-            *" failure "*|*" cancelled "*) echo "un groupe a échoué ou a été annulé"; exit 1 ;;
+            *" failure "*|*" cancelled "*) echo "un lot a échoué ou a été annulé"; exit 1 ;;
           esac
