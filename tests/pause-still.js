@@ -3,7 +3,7 @@
 // Reprendre → le dessin repart ; une pause + redimensionnement → le canevas est redessiné (non vide). Sortie attendue : OK partout, errs [].
 const path=require('path');const launch=require('./launch');
 const w=process.argv[2]||'all',list=w==='all'?['ch1','ch2','ch3','ch4']:[w];
-const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'2'},ch4:{}};
+const KEYS={ch1:{'lb-ch1-unl':'3'},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'},ch4:{'lb-ch4-unl':'3'}};
 (async()=>{const b=await launch();let bad=0;
 for(const id of list){
   const ctx=await b.newContext({viewport:{width:1100,height:760}}),pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
@@ -11,7 +11,7 @@ for(const id of list){
   await pg.addInitScript(()=>{window.__n=0;const m=document.getElementById?null:null;
     for(const f of['drawImage','fillRect','stroke','fill']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(){if(this.canvas&&this.canvas.id==='c')window.__n++;return o.apply(this,arguments)}}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/'+id+'/index.html'));await pg.waitForTimeout(1500);
-  await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');d&&d.click()});await pg.waitForTimeout(300);
+  await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');if(d){d.click();document.querySelector('#mphP [data-ph="1"]').click()}});await pg.waitForTimeout(300);
   for(let i=0;i<40;i++){const s=await pg.evaluate(()=>{const g=document.getElementById('go');return g&&g.offsetParent!==null});if(s)break;await pg.keyboard.press('Enter');await pg.evaluate(()=>{const k=document.getElementById('skip');k&&!k.hidden&&k.click()});await pg.waitForTimeout(300)}
   await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.click()});await pg.waitForTimeout(1500);
   const pau=()=>pg.evaluate(()=>{const p=document.getElementById('pause');return !!p&&!p.hidden});

@@ -6,7 +6,7 @@ const path=require('path');const launch=require('./launch'),leger=require('./leg
 const ctx=await b.newContext({viewport:{width:640,height:440}});await horloge(ctx);await leger(ctx,{calques:false});const pg=await ctx.newPage();
 pg.on('pageerror',e=>errs.push(e.message));await pg.addInitScript(()=>{window.__lbTest={skip:6}});
 await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
-await pg.click('#menu [data-diff=normal]');await avance(pg,36000);await attends(pg,'#go');await pg.click('#go');await avance(pg,300);
+await pg.click('#menu [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await avance(pg,36000);await attends(pg,'#go');await pg.click('#go');await avance(pg,300);
 await pg.evaluate(()=>{const T=window.__lbTest.c3;let st='idle',since=0,last=null,pv0=0,roses=false;window.__series=new Map();
   setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;S.hp=99;pv0=pv0||S.bossHp;S.bossHp=roses?Math.max(S.bossHp,1):pv0;   /* les sorts sont tirés au sort : le boss garde ses PV tant qu'une rose du sort « roses » n'est pas touchée */
     for(const r of S.th)if(r.g==='rose'&&r.res==='err'){window.__series.set(r,r.ser);if(r.sp==='roses')roses=true}

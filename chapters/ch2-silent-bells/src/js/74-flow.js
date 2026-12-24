@@ -97,7 +97,8 @@ function startRun(dk,noPro){
   hideMenu();hud();
   if(noPro||S.d.trial||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
 }
-function jumpPhase(gp){if(S.d.trial||S.mode==='menu')return;const id=ORDER[gp-1],dk=S.dk;$('pause').hidden=true;S=fresh(dk);S.full=false;S.cineDone={};enterPhase(id,{first:true})}
+function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};enterPhase(ORDER[gp-1],{first:true})}   // a phase chosen in the menu or on the frieze
+function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}
 function showMenu(){
   DA2.enter('menu');   // the graphic planes of the fight are freed on the way back to the menu
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;

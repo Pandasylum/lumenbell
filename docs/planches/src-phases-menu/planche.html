@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choisir sa phase au menu</title>
+<meta name="claude:search" content="Planche de jeu : choisir une difficulté ouvre le menu des phases, et les phases fermées tant que la précédente n'est pas battue. On change d'écran, de chapitre et de progression, avant et après, sur PC et téléphone en paysage. Maquette jouable, fond nuit violet.">
+<style>
+*{box-sizing:border-box}html{background:#0f0d18;color-scheme:dark}body{margin:0;color:#ece5da;font:400 16px/1.5 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 12px;background:#181426}
+.g{display:flex;gap:4px;flex-wrap:wrap}
+button{font:600 14px/1.1 system-ui,sans-serif;color:#d3cbc0;background:#262038;border:1px solid #423a5c;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#f3b072;border-color:#f3b072;color:#23120a}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#07060c}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;background:#07060c;z-index:1}#att[hidden]{display:none}
+main{max-width:900px;margin:0 auto;padding:18px 16px 50px}h2{font-size:20px;line-height:1.25;margin:26px 0 8px}p{margin:0 0 10px;max-width:68ch}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+</style></head><body>
+<div id="bar">
+<div class="g"><button data-k="a" data-v="0">Avant</button><button data-k="a" data-v="1">Après</button></div>
+<div class="g"><button data-k="t" data-v="915x412">Téléphone</button><button data-k="t" data-v="1366x768">PC</button></div>
+<div class="g"><button data-k="c" data-v="1">Chapitre I</button><button data-k="c" data-v="2">II</button><button data-k="c" data-v="3">III</button><button data-k="c" data-v="4">IV</button></div>
+<div class="g"><button data-k="v" data-v="phases">Choix de la phase</button><button data-k="v" data-v="menu">Menu</button><button data-k="v" data-v="pause">Menu en plein combat</button><button data-k="v" data-v="epreuve">Épreuve</button><button data-k="v" data-v="1">Combat</button><button data-k="v" data-v="reglages">Réglages</button></div>
+<div class="g" id="prog"><button data-k="p" data-v="0">Rien de battu</button><button data-k="p" data-v="1">Phase I battue en Normal</button><button data-k="p" data-v="2">Phase II battue en Normal</button><button data-k="p" data-v="e">Version d'essai</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div></div>
+<main>
+<p>C'est le vrai jeu, sans le son : les boutons marchent et les combats se jouent. Gagne une phase et la suivante s'ouvre.</p>
+<h2>Au menu</h2>
+<ul>
+<li>Le menu des difficultés reste celui d'aujourd'hui.</li>
+<li>Choisir Facile, Normal ou Difficile ouvre un nouveau menu, celui de l'Épreuve repris tel quel : mêmes boutons, même place, même Retour. Un appui sur une phase lance le combat.</li>
+<li>Une ligne au-dessus rappelle la difficulté choisie. Phase fermée : un cadenas dessiné et « À débloquer », les mots de l'Épreuve.</li>
+</ul>
+<h2>Le verrou</h2>
+<ul>
+<li>Battre une phase ouvre la suivante dans cette difficulté et dans les plus faciles. Exemple : « Phase I battue en Normal » ouvre la phase II en Facile et en Normal, pas en Difficile.</li>
+<li>En combat, les boutons I, II, III suivent le même verrou. Une phase fermée montre un cadenas à la place de son chiffre.</li>
+</ul>
+<h2>L'Épreuve</h2>
+<ul>
+<li>Elle ne change pas : toujours les trois phases d'affilée depuis la première, sans choix de phase.</li>
+<li>Une phase battue pendant l'Épreuve compte aussi pour ouvrir la suivante, en Normal ou en Difficile.</li>
+</ul>
+<h2>Ta version d'essai</h2>
+<ul>
+<li>L'APK et le .exe d'essai s'ouvrent débridés : toutes les tours, phases et difficultés, et l'Épreuve.</li>
+<li>Un réglage de plus, présent seulement dans ces versions : « Tout ouvert », Oui ou Non. Sur Non, tu vois les verrous comme un joueur. En anglais : « Everything open ».</li>
+<li>Ce réglage ne touche pas à ta progression. La version publique ne le contient pas.</li>
+</ul>
+<h2>Ce qui ne se voit pas ici</h2>
+<ul>
+<li>Sauvegardes d'aujourd'hui : le jeu ne notait pas la difficulté. Toute phase déjà atteinte restera donc ouverte dans les trois.</li>
+<li>Clavier et manette : les phases se choisissent comme les autres boutons. À l'ouverture du menu des phases, la phase la plus avancée est déjà sélectionnée.</li>
+</ul>
+</main>
+<script>
+/*PAGES*/
+const $=s=>document.querySelector(s),st={a:'1',t:'915x412',c:'1',v:'phases',p:'1'},vue=$('#vue'),att=$('#att'),H={};let fr=null,no=0;
+function maj(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v)));document.querySelectorAll('#prog button').forEach(b=>b.disabled=st.a==='0');document.querySelector('[data-v=phases]').disabled=st.a==='0'}
+function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(1.4,W/w,Math.max(200,innerHeight-$('#bar').offsetHeight)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+async function page(c){if(!H[c]){const b=Uint8Array.from(atob(PAGES[c]),x=>x.charCodeAt(0));H[c]=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}return H[c]}
+async function ouvre(){const n=++no;att.hidden=false;att.textContent='Chargement…';maj();try{const h=await page(st.c);if(n!==no)return;if(fr)fr.remove();fr=document.createElement('iframe');fr.title='Jeu';
+  const e=st.p==='e',p=e?1:+st.p,i=h.lastIndexOf('</body>'),F='</'+'script>',ap=st.a==='1'?'<script>'+APRES+F:'';
+  fr.srcdoc=(h.slice(0,i)+ap+h.slice(i)).replace('const LB={};','const LB=window.LB={};').replace('LB.fromHub=(()=>{','LB.fromHub=!!window.__pl||(()=>{').replace('<script>',()=>'<script>window.__ch='+st.c+';window.__prog={normal:'+p+'};window.__essai='+e+';'+PRE+F+'<script>');const f=fr;vue.append(fr);taille();
+  fr.onload=()=>{try{f.contentWindow.__va(st.v,()=>{if(n===no){att.hidden=true;maj()}})}catch(x){att.textContent='Erreur : '+x.message}}}catch(x){att.textContent='Erreur : '+x.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();st[b.dataset.k]=b.dataset.v;if(st.a==='0'&&st.v==='phases')st.v='menu';taille();ouvre()});
+addEventListener('resize',taille);maj();taille();ouvre();
+</script></body></html>

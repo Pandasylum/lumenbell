@@ -148,7 +148,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ({ctx,p}=await page(b,dist,"localStorage.setItem('lb-ch1-intro','1')"));await p.mouse.click(300,300);await sleep(1800);
   ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : intro deja vue -> commun, menu et phase1 en avance, pas l\'intro ('+(await packsAsked(p))+')');
   ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1'),'ch1 dist : sons decodes = commun + menu + phase1 ('+await p.evaluate(()=>window.__dec)+')');
-  await p.evaluate(()=>document.querySelector('#menu [data-diff=normal]').click());await sleep(700);
+  await p.evaluate(()=>{document.querySelector('#menu [data-diff=normal]').click();document.querySelector('#mphP [data-ph="1"]').click()});await sleep(700);
   await p.evaluate(()=>document.getElementById('go').click());await sleep(1800);
   ok((await packsAsked(p)).join()==='commun,menu,phase1,phase2','ch1 dist : en phase I, la phase II est chargee en avance, ni la III ni l\'outro ('+(await packsAsked(p))+')');
   ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1')+N('phase2'),'ch1 dist : sons decodes = commun + menu + phase1 + phase2 ('+await p.evaluate(()=>window.__dec)+')');
