@@ -35,3 +35,6 @@ Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bast
 
 ## 24 déc. 2026 · Bouton « Commencer » gris au chargement
 Le cadre du bouton (`LB.FRAME_CSS`) n'est posé qu'à la fin du script : le filet CSS de `#gate` passe de 0,8 à 10 s pour ne plus le montrer avant. Chargement normal inchangé (`lb-fonts`).
+
+## 24 déc. 2026 · Vharos jeune dans la cour
+`src/js/09-cour-vharos.js` : `VJ` (dessin) et `VEILLE` (`peint(c,J,t,fixe)`, appelé par `COUR.peint` juste après le décor ; `libere()` à la fermeture ; `dit` = dernière réaction, pour le test). Il lit `J.res` et `J.res2`, ne change rien au jeu. Décision `docs/decisions/2026-12-24-vharos-cour.md`.

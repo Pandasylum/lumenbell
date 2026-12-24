@@ -5,12 +5,13 @@
 //    Echap revient au tutoriel (canvas vide, boucle du hub reprise), « Chapitres » revient au hub, manette (A joue, B revient).
 // 3. sons : chaque son nomme par 09-cour-son.js est dans site/sounds/cour.js, charge a l'ouverture seulement.
 // 4. tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
+// 5. Vharos : il ne juge pas qui n'essaie pas ; reussi = oui, rate = non, trois de suite = main a la barbe ou au front, serie parfaite = barbe .
 // Usage : node cour.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const http=require('http'),fs=require('fs'),path=require('path'),launch=require('./launch');
 const SITE=path.resolve(__dirname,'../site'),errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.js':'text/javascript'};
 /* le hub est dans une fonction : la copie servie ouvre au test la cour et ses sons */
-let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
+let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON','VEILLE']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
 check(HUB.split('LB.audio=(()=>').length===2,'LB.audio introuvable');HUB=HUB.replace('LB.audio=(()=>','LB.audio=window.__AUDIO=(()=>');
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u);if(u==='/index.html'){r.writeHead(200,{'content-type':TYPE['.html']});return r.end(HUB)}
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
@@ -37,6 +38,12 @@ const ROBOT=()=>{const C=window.__COUR,R={},tenu=g=>['dessus','autour','release'
   while(C.J.u<C.J.fin&&n++<3000){u0=C.J.u;C.pas();for(const q of P){if(u0<q[0]&&C.J.u>=q[0])C.appui();if(u0<q[1]&&C.J.u>=q[1])C.lache()}}
   const J=C.J;(R[g+' '+m]=R[g+' '+m]||[]).push([].concat(J.res).join('/')+(g==='jump'?'+'+J.res2:'')+(J.ev.casse!=null?' casse':'')+(J.touche>0?' touche':''))}
  return R};
+/* dans la page : Vharos regarde quatre gestes de suite, bien, rates ou sans appui */
+const DOYEN=()=>{const C=window.__COUR,V=window.__VEILLE,c=document.createElement('canvas').getContext('2d'),R={};
+ const joue=(g,ts)=>{C.neuf(g,'normal');let n=0;while(C.J.u<C.J.fin&&n++<3000){const u=C.J.u;C.pas();for(const x of ts){if(u<x&&C.J.u>=x)C.appui();if(u<x+.09&&C.J.u>=x+.09)C.lache()}if(n%6===0)V.peint(c,C.J,C.J.b+C.J.u,false)}V.peint(c,C.J,C.J.b+C.J.u,false);return V.dit||'rien'};
+ const h=C.TG.block.hit,P=C.TG.parfait.hits;for(const [n,g,ts,k] of [['bien','block',[h-.13],4],['rate','block',[h+.13],4],['rien','block',[],4],['parfait','parfait',P.map(x=>x-.075),1]]){V.libere();R[n]=Array.from({length:k},()=>joue(g,ts)).join(' ')}
+ return R};
+const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rien rien',parfait:'barbe'};
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await launch(),url='http://127.0.0.1:'+server.address().port+'/index.html?back=1';
  const ouvre=async(tag,[w,h],lang,keys,pad)=>{const tel=h<500,ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage(),vus=[];
   pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('response',r=>{vus.push(r.url());if(r.status()>=400)errs.push(tag+' : '+r.status()+' '+r.url())});
@@ -44,7 +51,8 @@ const ROBOT=()=>{const C=window.__COUR,R={},tenu=g=>['dessus','autour','release'
   if(pad)await pg.addInitScript(()=>{const B=Array.from({length:17},()=>({pressed:false}));window.__pad=(i,on)=>{B[i].pressed=on};navigator.getGamepads=()=>[{buttons:B,axes:[0,0]}]});
   await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');return{ctx,pg,vus}};
  const R=await (async()=>{const {ctx,pg}=await ouvre('robot',[1280,720],'fr',FINI(4));const r=await pg.evaluate(ROBOT);
-  check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');await ctx.close();return r})();
+  check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
+  const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);await ctx.close();return r})();
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
   off:[...document.querySelectorAll('#hcour .co-g .off')].map(e=>e.textContent),larg:(document.querySelector('#hcour canvas')||{}).width,focus:!!document.activeElement.matches('#hcour canvas'),feats:Object.keys((JSON.parse(localStorage.getItem('lb-feats')||'{}').got)||{}),tu:localStorage.getItem('lb-tuto')}));
