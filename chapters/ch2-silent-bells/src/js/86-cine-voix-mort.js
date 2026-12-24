@@ -4,13 +4,10 @@
    tend la main vers lui ; le miroir éclate sans violence, la lanterne de Veilleuse tombe, la robe vide s'affaisse et l'eau la reprend.
    Le corps est celui du combat (VO, 25-voix-corps.js) ; les instants sont dans VZ, les sons dans CSFX (87). */
 const MV=(()=>{
-const TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},lp=(a,b,k)=>a+(b-a)*k,sg=(t,a,d)=>cl((t-a)/d),hz=VO.H;
+const{piste}=CDA,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},lp=(a,b,k)=>a+(b-a)*k,sg=(t,a,d)=>cl((t-a)/d),hz=VO.H;
 const VZ={coup:[0,.55],mains:[1.0,.75],sanglots:[1.95,2.6,3.2],larmes:[1.7,6.3],ouvre:[3.75,.6],penche:[4.15,.8],reflet:[4.45,.6,6.95,.5],miroirs:[4.3,.17],
   tend:[5.35,.95],fac:[[3.5,8],[4.2,4],[4.75,0],[5.5,7]],eclat:6.7,lanterne:6.85,chute:.72,vide:[7.0,1.35],coule:[8.55,1.5],trappe:9.1,noir:[10.0,.6],fin:10.6};
 const PRE=2.1,KO=.45,/* la pose du coup final fond dans celle de la scène */CF={charge:[-1.85,.7],tir:-1.12,vol:.16,plein:[-.9,.72],fin:-.02};   // coup final, avant l'instant 0
-/* suite de clés [t, valeur], pentes continues et sans dépassement */
-const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));for(let i=0;i<n;i++)m.push(i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
-  return t=>{if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m[i]+(3*u2-2*u3)*K[i+1][1]+(u3-u2)*h*m[i+1]}};
 /* sanglot : une inspiration qui remonte les épaules, puis la chute du souffle, qui tremble */
 const sob=t=>{let h=0,b=0;for(const z of VZ.sanglots){const u=t-z;if(u>-.22&&u<.5){h+=u<0?ez((u+.22)/.22):Math.exp(-u*7)*Math.cos(u*13);b+=u>0?Math.exp(-u*6)*Math.sin(u*52):0}}return[h,b]};
 const K={bg:piste([[0,0],[.12,.75],[.4,.55],[1,-.15],[1.9,-.1],[7,-.35],[8.2,-.7]]),bd:piste([[0,0],[.12,-.85],[.45,-.6],[1,.1],[1.9,.1],[4.6,.05],[6.2,.12],[8,.1]]),
@@ -22,7 +19,6 @@ const K={bg:piste([[0,0],[.12,.75],[.4,.55],[1,-.15],[1.9,-.1],[7,-.35],[8.2,-.7
 const A0={bg:piste([[-2.1,0],[-1.45,1.05],[-1.1,1.1],[-.85,.85],[-.08,1.0],[.16,0]]),bd:piste([[-2.1,0],[-1.45,-2.1],[-1.1,-2.25],[-.85,-1.9],[-.08,-2.1],[.3,0]]),serre:piste([[-2.1,0],[-1.45,-.8],[-1.12,-.9],[-.9,1.3],[-.05,1.4],[.15,0]]),
   tete:piste([[-2.1,0],[-1.45,-.16],[-1.1,-.2],[-.9,.18],[-.05,.10],[.12,0]]),buste:piste([[-2.1,0],[-1.45,-.07],[-1.1,-.11],[-.88,.10],[-.05,.05],[.14,0]]),x:piste([[-2.1,0],[-1.45,-8],[-1.1,-16],[-.88,12],[-.05,9],[.14,0]]),y:piste([[-2.1,0],[-1.45,-12],[-1.1,-12],[-.88,-7],[-.05,-13],[.16,0]]),vent:piste([[-2.1,0],[-1.4,.7],[-.9,1.5],[-.05,1.1],[.3,0]])};
 /* main près de la figure / main tendue : cible du poignet dans le repère du corps, force, angle de la main */
-const SOL=189;
 function pose(t){const[h,b]=sob(t),m=ez(sg(t,...VZ.mains))*(1-ez(sg(t,...VZ.ouvre))),q=ez(sg(t,...VZ.tend)),e=sg(t,...VZ.vide),ef=e*e*(1.7-.7*e),r=ez(sg(t,3.78,.72))*(1-q),P={mains:false,choc:t<0?.55*ez(sg(t,CF.plein[0],.8)):.9*Math.exp(-t*5)};
   for(const k in K)P[k]=K[k](t);
   /* le coup final : bras levés pour la plainte, puis figée par la lumière, tout le corps tendu et tremblant */
@@ -32,7 +28,7 @@ function pose(t){const[h,b]=sob(t),m=ez(sg(t,...VZ.mains))*(1-ez(sg(t,...VZ.ouvr
   /* 0 = bras proche, 1 = bras du fond : [x, y, force, angle] */
   P.cib=[[lp(lp(-21+tr,-58,r),-132,q),lp(lp(-73,-8,r),-66+3*Math.sin(t*9)*q,q),Math.max(m,r*.9,q)*(1-ez(sg(t,7.35,.5))),lp(lp(-1.42,-3.78,r),-3.20,q)],[lp(19-tr,42,r),lp(-69,-6,r),Math.max(m,r*.9*(1-q)),lp(-1.80,.9,r)]];
   /* la robe tombe : les mains se couchent au bord de l'étoffe, doigts dans l'eau */
-  if(ef>0){const g=ez((ef-.15)/.7),A=P.cib[0],B=P.cib[1];P.cib=[[lp(-132,-104,g),lp(-66,178,g),1,lp(-3.2,-3.83,g)],[lp(B[0],78,g),lp(B[1],180,g),Math.max(B[2],g),lp(B[3],.75,g)]];P.serre=lp(P.serre,-.6,g)}
+  if(ef>0){const g=ez((ef-.15)/.7),B=P.cib[1];P.cib=[[lp(-132,-104,g),lp(-66,178,g),1,lp(-3.2,-3.83,g)],[lp(B[0],78,g),lp(B[1],180,g),Math.max(B[2],g),lp(B[3],.75,g)]];P.serre=lp(P.serre,-.6,g)}
   for(const Z of P.cib)Z[4]=Z[2];
   P.devant=m>.12;
   P.ferme=(1+.3*(P.or||0))*(1-.72*ez(sg(t,1.4,.4))*(1-ez(sg(t,3.8,.35))));   /* paupière baissée tant qu'elle pleure */

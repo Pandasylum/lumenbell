@@ -3,7 +3,7 @@
    Un seul trait de famille : le brin de racine (rub), un ruban à largeur variable dont l'ombre, le plan clair et l'arête de lune tournent avec sa courbe.
    Pièces rigides cuites une fois (tronc, crâne, ramures, fleurs, sabots) ; corps, encolure, jambes, bras : tracés vivants, d'une seule venue. */
 const BN=((SP3,FINT)=>{
-const {rnd,cl,sm,ez,ei,bump,beat}=B3,PI=Math.PI,mix=(a,b,u)=>a+(b-a)*u,m2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+const {rnd,cl,sm,ez,ei,beat}=B3,PI=Math.PI,mix=(a,b,u)=>a+(b-a)*u,m2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
 /* ---- matières : ombre, aplat, plan clair, arête de lune ; sillon ---- */
 const EC={s:'#141412',b:'#42372b',l:'#826f50',h:'#ccc6a0',k:'#0c0e0e',g:'#917d59'},      /* écorce proche */
       EO={s:'#101010',b:'#2c2621',l:'#5a4d38',h:'#9b9777',k:'#0a0c0d',g:'#716046'},      /* écorce dans l'ombre du corps */
@@ -660,8 +660,8 @@ function ventre(c,P){if(P.strip<1.5)return;const tb=P.tb,s=P.strip,X=[-150,-112,
   rub(c,sp(H.map((q,i)=>[q[0],q[1]+s*.18]),4),[.4,7,10,9,8,7,.4],EC,{n:2,seed:131,li:.55,sec:1})}
 const mxp2=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
 /* encolure et tête. L'axe de l'encolure se courbe : la nuque est en retard sur le garrot, puis elle se couche dans la courbe */
-function cou(c,P,S,ep){const tb=P.tb,hp=P.hp,J=P.J,t=P.t,n0=P.n0,g1=tb([-72,-306]),g0=tb([-150,-222]),nu=hp([14,-6]),go=hp([-14,38]);
-  const cb=m2(g1,g0,.5),ce=m2(nu,go,.5),dx=ce[0]-cb[0],dy=ce[1]-cb[1],l=Math.hypot(dx,dy)||1,nx=dy/l,ny=-dx/l,s=nx*0+ny*-1>=0?1:1,lag=cl(-(Z.na(P.v)-Z.na(P.v-.09))*1.1,-.35,.35)*l*.5+osc(P.v,T.tete,5,16,.2),
+function cou(c,P,S,ep){const tb=P.tb,hp=P.hp,J=P.J,t=P.t,g1=tb([-72,-306]),g0=tb([-150,-222]),nu=hp([14,-6]),go=hp([-14,38]);
+  const cb=m2(g1,g0,.5),ce=m2(nu,go,.5),dx=ce[0]-cb[0],dy=ce[1]-cb[1],l=Math.hypot(dx,dy)||1,nx=dy/l,ny=-dx/l,lag=cl(-(Z.na(P.v)-Z.na(P.v-.09))*1.1,-.35,.35)*l*.5+osc(P.v,T.tete,5,16,.2),
     /* n : normale vers la nuque (côté g1) */sg=((g1[0]-cb[0])*nx+(g1[1]-cb[1])*ny)>=0?1:-1,ct=m2(cb,ce,.52-.08*P.r);ct[0]+=nx*sg*(lag+4);ct[1]+=ny*sg*(lag+4)+7*P.r;
   const w1=mix(44,20,P.r),w2=mix(40,34,P.r);
   /* couchée, la nuque recouvre le bout des deux racines de l'échine */const cu_=[ct[0]+nx*sg*w1,ct[1]+ny*sg*w1],eq=mxp2(m2(g1,cu_,.45),tb([-139,-303]),sm((P.r-.45)/.4));
@@ -716,7 +716,7 @@ function epauleC(c,tb,K0,k){const q=(x,y)=>tb([x,y]),K=[K0[0]+34*k,K0[1]+16*k],z
 function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=P.seve,L=[T.l1,T.l2,T.l3].map(a=>cl((v-a)/.22,0,1));
   const S={t,sec:0,pal:4,vein:ve,eyes:P.yeux,open:1,bloom:0,grow:1,trail:0,lanternGone:v>=T.l1,liens:v>=T.l1?L:null,gal:0,sc:.84,x:700,lie:0,moss:0};
   c.save();c.translate(700,498);c.scale(.84,.84);ombre(c,P);petalesFin(c,v,false);
-  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r),fl=Math.min(9,q[1]+34);rub(c,sp([q,[q[0]+13+w*.4,q[1]+8+r*6],[q[0]+15+w+r*22,Math.min(6,q[1]+34+Math.abs(w)*-.4)]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
+  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r);rub(c,sp([q,[q[0]+13+w*.4,q[1]+8+r*6],[q[0]+15+w+r*22,Math.min(6,q[1]+34+Math.abs(w)*-.4)]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
   const N=pattes(c,P,S,0),F=pattes(c,P,S,1),dv=r>.4;
   if(!dv){F.h();F.f()}
   racines(c,P);ventre(c,P);

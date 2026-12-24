@@ -1,6 +1,6 @@
 /* Phase III : entrée, passage de l'un à l'autre, mort. Mêmes instants, mêmes places ; les effets communs des cinématiques (CFX) redessinés, et la tour vivante dès que l'entrée l'a montée. */
 (function(){
-const{TAU,PI,lp,S01,es,lueur,eclat}=NV;
+const{PI,lp,S01,es,lueur,eclat}=NV;
 /* coup de grâce : la foudre tombe du ciel en une colonne tressée, à bords cassés */
 NV.pilier=(c,x,y,a,q)=>{if(a<=0)return;const sd=1+Math.floor(q*24)%9,bord=(w,s,col)=>{c.fillStyle=col;c.beginPath();const n=9;for(let d=-1;d<=1;d+=2)for(let j=0;j<=n;j++){const i=d<0?j:n-j,v=i/n,k=1-.55*v,z=(NV.H1(i,sd+s+(d>0?5:0))-.5)*w*.55*(i&&i<n?1:0);c.lineTo(x+d*(w*k)+z+Math.sin(v*5+s)*6*(1-v),lp(-90,y,v))}c.closePath();c.fill()},g=c.globalAlpha,W=70*a;c.globalAlpha=g*a;
   bord(W*1.15,1,'rgba(255,170,56,.30)');bord(W*.72,2,'rgba(255,206,104,.62)');bord(W*.36,3,'#fff0bc');bord(W*.15,4,'#ffffff');

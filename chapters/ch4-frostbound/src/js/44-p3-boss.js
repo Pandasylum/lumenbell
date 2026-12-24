@@ -1,6 +1,6 @@
 /* ---------- P3 : le Grand Blanc ---------- */
 Object.assign(K4.R,{encre:['#030817','#081634','#122c58','#2a5684','#6b9dbb','#dcf0ee'],peau:['#0b2044','#1b446f','#3d759c','#74a9c0','#b4d6da','#f2faee'],os:['#234a72','#5486a4','#94bcc8','#cfe4e2','#fbfdf2']});
-const GB4=(()=>{const {R,T,cristal,neige,glacons,ligne,brise,poly,B,lisse,forme,lg,voile}=K4,kM=m=>Math.min(LB.dpr*1.15,m||2);
+const GB4=(()=>{const {T,cristal,ligne,brise,poly,B,lisse,forme}=K4,kM=m=>Math.min(LB.dpr*1.15,m||2);
 /* ---------- la plume d'encre : rachis pâle, barbes une à une, bord de fuite déchiré ---------- */
 const rach=u=>{const v=1-u;return[v*v*.02+2*v*u*.15+u*u*.55,-(2*v*u*.74+u*u*.99)]},fuite=u=>{const P=VANE.slice(4);let i=1;while(i<P.length-1&&P[i][0]<lp(.52,1,u))i++;const a=P[i-1],b=P[i],x=lp(.52,1,u),k=(x-a[0])/(b[0]-a[0]);return[x,lp(a[1],b[1],k)]};
 const plume=(L,Hh,dp,n)=>LB.cacheLayer(L*1.3,Hh+dp+16,c=>{c.translate(L*.12,Hh+8);const P=(q,dx,dy)=>[q[0]*L+(dx||0),q[1]*Hh+(dy||0)],r=rn(n+7);

@@ -3,11 +3,8 @@
    Le Veilleur approche de l'épave ; trois bras sortent du cœur, cherchent, se plaquent, tirent : l'épave cède. La Sans-Fond s'arrache par la brèche, se cale sur deux bras d'appui
    et bâtit : chaque pièce est au sol, un bras va la prendre, la porte, l'abat à sa place. Elle rentre dans la cage, et la lumière descend la tour, étage par étage.
    Repère des maquettes (sol G, centre TX). Dans DA3 : pièces et poses du jeu. */
-const PHE=K=>{const{G,TX,TAU,lp,gl,mix,abs,P_,PC,LISTE,mettre,ring,chaines,sceneTour}=K;
+const PHE=K=>{const{G,TX,TAU,lp,gl,mix,abs,P_,PC,LISTE,mettre,ring,chaines,sceneTour}=K,{piste,pic,arcB}=CDA;
 const cl1=v=>v<0?0:v>1?1:v,ez=v=>{v=cl1(v);return v*v*(3-2*v)},sg=(t,a,d)=>cl1((t-a)/d),hz=NV.H1,BU=3.5,RB=50,C0={x:TX-18,y:G-66};
-const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));for(let i=0;i<n;i++)m.push(i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
-  return t=>{if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m[i]+(3*u2-2*u3)*K[i+1][1]+(u3-u2)*h*m[i+1]}};
-const pic=(t,a,mo,de)=>t<a?0:t<a+mo?ez((t-a)/mo):Math.exp(-(t-a-mo)/de);
 /* ---------- les pièces : jetées par la rupture, elles retombent ; puis prises une à une ---------- */
 const REP={t0:[4,-12,-.03,.96],t1:[16,-26,.09,.94],t2:[-10,-52,-.13,.92],tete:[-172,-34,-1.02,1],cage:[-34,-46,-.22,.94],yL:[-116,-10,-.2,1],yR:[126,-14,.25,1],brasRH:[168,-24,-1.05,1],piedL:[-112,-4,0,1],piedR:[88,-2,0,1.05]};
 const LOURD={t0:9,t1:8,t2:8,cage:6,tete:11,poing:5,harpon:6,ancre:7,epL:4,epR:4,brasLH:4,brasRH:4},SEG=LISTE.filter(l=>l[0]!=='cape').sort((a,b)=>a[4]-b[4]);
@@ -21,7 +18,7 @@ function poseP([n,,E0,T,st,d,lift],i,t){const sol=NV.auSol(n),E=NV.epave(n,E0),a
   /* tirée d'abord sur place, levée, portée au-dessus, puis abattue */
   const tir=sg(t,st-.16,.16);if(tir>0&&t<st+d){q.x+=Math.sin(t*63+i)*1.6*tir*(1-sg(t,st,.2));q.r+=.04*tir*(1-sg(t,st,.3))}
   const u=sg(t,st,d*.84),k=ez(u),v=sg(t,st+d*.84,d*.16),H_=a?6:18;
-  if(u>0){const x0=q.x,y0=q.y;q=mix(q,T,k);q.y-=Math.sin(Math.PI*Math.min(1,u))*lift*.7+H_*k*(1-v*v);q.r+=Math.sin(Math.PI*u)*(x0<T.x?.16:-.16)*(1-.4*k)}
+  if(u>0){const x0=q.x;q=mix(q,T,k);q.y-=Math.sin(Math.PI*Math.min(1,u))*lift*.7+H_*k*(1-v*v);q.r+=Math.sin(Math.PI*u)*(x0<T.x?.16:-.16)*(1-.4*k)}
   const p=t-st-d;if(p>=0){q.y+=-3.2*Math.exp(-p*9)*Math.abs(Math.sin(p*20))+chocs(t,n);q.r+=.02*Math.exp(-p*7)*Math.sin(p*30)}
   if(u<=0||t<st+d*.84)q.y=Math.min(q.y,sol?Math.max(R.y,-4):-2);
   return abs(q)}
@@ -34,7 +31,7 @@ const X_=piste([[3.4,TX-18],[3.62,TX-20],[3.95,TX-26],[4.25,TX-12],[4.8,TX-22],[
   GO=piste([[3.9,0],[4.3,0],[4.5,.30],[5.0,.20],[5.35,0]]),GU=piste([[3.5,.25],[4.1,.5],[4.3,.3],[4.5,1.5],[5.0,1.3],[5.4,.7],[8.9,.7],[9.4,.4],[9.9,.62]]);
 function corpsB(t){const e=.03,vx=(X_(t+e)-X_(t-e))/(2*e),vy=(Y_(t+e)-Y_(t-e))/(2*e),s=t>4.6&&t<9.1?1:0,tr=pic(t,4.42,.08,.3)*2.4;
   return{t,x:X_(t)+Math.sin(t*59)*tr,y:Y_(t)+4*Math.sin(t*2.1)*s+chocs(t)*.6,r:RB*R_(t),k:R_(t),rot:RO(t),af:.05+.045*Math.sin(t*2.6)*s+.10*pic(t,4.16,.06,.16),et:ET(t)+cl1((Math.abs(vy)-90)/900)*.14,se:SE(t),lean:RO(t)*.5,plie:Math.max(-.4,Math.min(.4,-vx/620)),gon:GO(t),fend:0}}
-const defD=B=>{const af=B.af,k=af>0?1-.93*af:1-af*.5;return(X,Y)=>{let h=.14-Y;const s=X<0?-1:1,ax=Math.abs(X);if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et);let x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
+const defD=B=>{const af=B.af,k=af>0?1-.93*af:1-af*.5;return(X,Y)=>{let h=.14-Y;if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et);let x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
    const q=-h;return[X*(1-B.se*.5)*(1+af*.34)+B.plie*-.25*q,.14+q*(1-.62*Math.max(0,af))]}};
 const mondeB=(B,X,Y)=>{const p=B.def(X,Y),a=Math.cos(B.rot),b=Math.sin(B.rot);return[B.x+(p[0]*a-p[1]*b)*B.r,B.y+(p[0]*b+p[1]*a)*B.r]};
 /* ---------- les bras : [racine, plan, largeur] ; 0 et 1 = appuis, les autres portent ---------- */
@@ -51,10 +48,6 @@ const TOT=[{b:0,t:1.75,x:piste([[1.75,C0.x],[2.02,C0.x-34],[2.28,C0.x-60],[2.42,
   {b:1,t:2.05,x:piste([[2.05,C0.x],[2.35,C0.x+28],[2.62,C0.x+78],[2.76,C0.x+116],[2.88,TX+128]]),y:piste([[2.05,C0.y],[2.35,C0.y-50],[2.62,C0.y-92],[2.76,C0.y-70],[2.88,G+8]])},
   {b:2,t:2.35,x:piste([[2.35,C0.x],[2.7,C0.x+10],[2.95,C0.x-20],[3.12,TX-66]]),y:piste([[2.35,C0.y],[2.7,C0.y-96],[2.95,C0.y-128],[3.12,G-158]])}];
 const TA=[];for(let i=0;i<13;i++)TA.push(new Float32Array(128));
-/* un bras : arc de cercle de la racine à la pointe, mou de longueur rho, une onde qui voyage, la pointe qui s'enroule ; la figure est posée exactement sur ses deux bouts */
-function arcB(out,x0,y0,x1,y1,rho,sn,t,ph,on,cu){const n=26,c=Math.hypot(x1-x0,y1-y0)||1,B=2*Math.sqrt(6*(1-1/rho))*sn,A=Math.atan2(y1-y0,x1-x0)-B/2;let X=0,Y=0;out[0]=0;out[1]=0;
-  for(let i=1;i<n;i++){const u=(i-.5)/(n-1),h=A+B*u+on*Math.sin(u*6.2-t*3.3+ph)*u+(u>.8?-sn*cu*(u-.8)*5:0);X+=Math.cos(h);Y+=Math.sin(h);out[i*2]=X;out[i*2+1]=Y}
-  const l=X*X+Y*Y||1,dx=x1-x0,dy=y1-y0,a=(dx*X+dy*Y)/l,b=(dy*X-dx*Y)/l;for(let i=0;i<n;i++){const p=out[i*2],q=out[i*2+1];out[i*2]=x0+p*a-q*b;out[i*2+1]=y0+p*b+q*a}return n}
 function brasT(c,av,B,t,P){const ret=1-ez(sg(t,9.28,.5));if(ret<=.02)return;
   for(const b of BR){if(b.av!==av)continue;const e=TOT[b.i],g=e?1:ez(sg(t,BU+.12+b.i*.035,.42));if(g<=0)continue;const r=mondeB(B,b.u,b.av?.16:.2);let x,y,rho=1.2,on=.35,cu=1.4;
     /* repos : il pend, il ondule, jamais sous le sol */

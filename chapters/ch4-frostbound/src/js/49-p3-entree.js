@@ -1,7 +1,7 @@
 /* ---------- l'entrée du Scribe (suite de P3 ; planche docs/planches/c4-entrees.html ; instants dans P3T.entree) ----------
    Gros plan : il dort debout sur sa page, la plume écrit pour lui. La lanterne approche ; la plume s'arrête, son œil s'ouvre, elle se tourne. C'est elle qui tire la main, le bras, puis le corps ; elle fend l'air, l'encre gèle devant le Veilleur, et tout se remet à écrire. */
 const ENT3=(()=>{const pis=piste,E=P3T.entree;
-const S1=avancee,bo=(t,a,d)=>Math.sin(Math.PI*S1(t,a,d)),am=secousse;
+const S1=avancee,am=secousse;
 const Zc=pis([[0,2.6],[1.7,2.45],[2.9,2.5],[3.5,2.75],[4.45,2.7],[5.35,1.34],[6.0,1.28],[6.14,1.34,'a'],[7.0,1]]),X_=pis([[0,628],[1.7,618],[2.9,610],[4.45,606],[5.35,500],[6,480],[7,480]]),Y_=pis([[0,300],[1.7,312],[2.9,312],[3.5,304],[4.45,300],[5.35,252],[6,262],[7,270]]);
 /* la main : deux lignes par petits mots, l'arrêt, puis tirée */
 const ecrit=pis([[0,582],[.28,593],[.36,595],[.7,606],[.78,608],[1.2,620],[1.45,582],[1.55,582],[1.9,593],[1.98,595],[2.35,605],[2.42,607],[2.9,613]].map(q=>[q[0],q[1],'l']));

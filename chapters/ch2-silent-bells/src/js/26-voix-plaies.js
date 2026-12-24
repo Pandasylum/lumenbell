@@ -61,7 +61,7 @@ function capuAp(c,s,T,N){c.restore();bord(c,s.cp,s,N>1?21:14,'#d9c6f6');
 /* le souffle qui s'échappe du vide derrière le miroir : filets effilés */
 function souffle(c,T,N,x0,y0){if(N<2)return;for(let i=0;i<6;i++){const v=(T*.36+i/6)%1,x=x0+v*(26+9*sin(i*2.1)),y=y0+(i*41%46)-v*62,w=(1-v)*3.4*Math.min(1,v*6);c.globalAlpha=(1-v)*.8;c.fillStyle=i%2?'#b99af5':'#ede2ff';c.beginPath();c.moveTo(x-5-9*v,y+20);c.quadraticCurveTo(x+w+4*sin(T*2+i),y+6,x+6*sin(T*1.7+i),y-13);c.quadraticCurveTo(x-w,y+4,x-5-9*v,y+20);c.fill()}c.globalAlpha=1}
 /* ---- bras proche : la manche est arrachée au-dessus du coude, le bras est nu ---- */
-function mancheN(c,s,A,T,P){const {S,E,W}=A,d=[E[0]-S[0],E[1]-S[1]],l=Math.hypot(d[0],d[1])||1,e=[d[0]/l,d[1]/l],nn=[-e[1],e[0]],q=(k,w)=>[S[0]+d[0]*k+nn[0]*w,S[1]+d[1]*k+nn[1]*w];
+function mancheN(c,s,A,T,P){const {S,E}=A,d=[E[0]-S[0],E[1]-S[1]],l=Math.hypot(d[0],d[1])||1,e=[d[0]/l,d[1]/l],nn=[-e[1],e[0]],q=(k,w)=>[S[0]+d[0]*k+nn[0]*w,S[1]+d[1]*k+nn[1]*w];
   VO.limb(c,[S,q(.5,0),E],[8.5,7,6.2]);c.fillStyle='#3d2f66';c.fill();const g=nn[1]<0?1:-1;VO.limb(c,[q(.1,4*g),q(.5,3.6*g),q(1,3.2*g)],[1.8,2.2,1.2]);c.fillStyle='rgba(206,184,246,.7)';c.fill();
   c.beginPath();c.arc(E[0],E[1],6.6,0,TAU);c.fillStyle='#4a3a78';c.fill();c.beginPath();c.arc(E[0]-1.4,E[1]-2,2.6,0,TAU);c.fillStyle='rgba(206,184,246,.7)';c.fill();
   /* fêlures du bras, comme celles du miroir */
@@ -91,7 +91,7 @@ function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;const m=sin(Math.PI*Math.pow(
   for(let j=0;j<3;j++){const k=[1,.74,.4][j];c.fillStyle=['#1d5c62','#5fa6a4','#d8fff0'][j];c.beginPath();for(let i=0;i<7;i++){const q=i/3-1,H1=h*m*(.45+.7*H(i,g))*(1-.35*q*q)*k,b=w*.17*k,X=x+q*w*.8,l=q*w*.6*v;c.moveTo(X-b,y+2);c.quadraticCurveTo(X-b*.5+l*.5,y-H1*.6,X+l*1.3,y-H1);c.quadraticCurveTo(X+b*.7+l*.5,y-H1*.5,X+b,y+2)}c.fill()}
   c.fillStyle='#c9f5e6';c.beginPath();for(let i=0;i<8;i++){const q=(i-3.5)/3.5,X=x+q*w*(.6+2*v),Y=y-h*(1+H(i,g+3))*3.6*v*(1-v);c.moveTo(X+2,Y);c.arc(X,Y,(1.2+1.4*H(i,g+5))*(1-v*.6),0,TAU)}c.fill();c.globalAlpha=A}
 let D0=null;
-function bande(c,x,y,L,w,t,g,al,c1,c2,plat){const n=9,A=[],B=[],E=[];let a=.5+g*1.3+t*(g%2?.5:-.5)*1.3,X=x,Y=y;for(let i=0;i<=n;i++){const v=i/n,q=a+.95*sin(t*3.2-v*4.2+g*2)*(.35+v*.65),z=w*.5*(.55+.45*sin(v*Math.PI))*(.35+.65*Math.abs(cos(t*2.1-v*2.6+g)));A.push([X-sin(q)*z,(Y+cos(q)*z*plat)]);B.push([X+sin(q)*z,(Y-cos(q)*z*plat)]);X+=cos(q)*L/n;Y+=sin(q)*L/n*plat}
+function bande(c,x,y,L,w,t,g,al,c1,c2,plat){const n=9,A=[],B=[];let a=.5+g*1.3+t*(g%2?.5:-.5)*1.3,X=x,Y=y;for(let i=0;i<=n;i++){const v=i/n,q=a+.95*sin(t*3.2-v*4.2+g*2)*(.35+v*.65),z=w*.5*(.55+.45*sin(v*Math.PI))*(.35+.65*Math.abs(cos(t*2.1-v*2.6+g)));A.push([X-sin(q)*z,(Y+cos(q)*z*plat)]);B.push([X+sin(q)*z,(Y-cos(q)*z*plat)]);X+=cos(q)*L/n;Y+=sin(q)*L/n*plat}
   /* bouts arrachés, en langues */const bo=(p,q,s)=>[.25,.5,.75].map((v,i)=>[lp(p[0],q[0],v)+s*[5,-3,7][i],lp(p[1],q[1],v)+[3,0,-2][i]*plat]);
   const P=[...A,...bo(A[n],B[n],cos(a)>0?1:-1),...B.slice().reverse(),...bo(B[0],A[0],cos(a)>0?-1:1)];c.save();c.globalAlpha*=al;c.beginPath();poly(c,P);c.fillStyle=c1;c.fill();
   c.beginPath();c.moveTo(A[0][0],A[0][1]);VO.side(c,A,n+1);for(let i=n;i>=0;i--){const m=.45+.25*sin(i*1.3+t*2);c.lineTo(lp(A[i][0],B[i][0],m),lp(A[i][1],B[i][1],m))}c.closePath();c.fillStyle=c2;c.fill();c.restore()}

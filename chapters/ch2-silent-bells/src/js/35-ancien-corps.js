@@ -475,7 +475,7 @@ function corps(c,st,q){
   {const p=B([-46,-150]);algue(c,p[0]-34,p[1]+22,34,q.pend*.8-.1,1);algue(c,p[0]+120,p[1]+28,26,q.pend*.9,.8)}
 }
 /* bras proche, ancre en main, cloche d'épaule */
-function brasN(c,st,q){const {sp,ps,B}=q,cp=cos(ps),mN=suit('mN',st.om.ep1?0:1,7),A_=B([(SN[0]+(AXN[0]-SN[0])*mN)*cp-(30-6*mN)*sin(ps),SN[1]+(AXN[1]-SN[1])*mN+6*sin(ps)]),l1=L1+(LN1-L1)*mN;
+function brasN(c,st,q){const {ps,B}=q,cp=cos(ps),mN=suit('mN',st.om.ep1?0:1,7),A_=B([(SN[0]+(AXN[0]-SN[0])*mN)*cp-(30-6*mN)*sin(ps),SN[1]+(AXN[1]-SN[1])*mN+6*sin(ps)]),l1=L1+(LN1-L1)*mN;
   let H,phi=null;
   if(st.tient){H=[st.T.h[0],st.T.h[1]+st.bb0];phi=st.T.phi;const g=B(G0),u=st.T.u;H[0]+=(g[0]-G0[0])*u;H[1]+=(g[1]-G0[1]-st.bb0)*u}
   else if(st.T.poing){H=[st.T.h[0],st.T.h[1]+st.bb0]}

@@ -40,7 +40,6 @@ function beginP2(noLore){
   hud();
 }
 function qBurst(x,y,n,cols){for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(80,380),L=rand(.3,.7);addSpark((R||Q).sparks,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:300,life:L,max:L,col:cols[i%cols.length],sz:rand(2,5)})}}
-function qFloat(txt,x,y,col,sz,life){txt=ono(txt);if(!txt)return;(R||Q).floats.push({txt,x,y,col,sz:sz||26,life:life||.9,max:life||.9})}
 function qFlameBurst(x,y,big,mega){
   (R||Q).fbs.push({x,y,t:0,big:big||1});
   /* Le cri (son et mot) part avec l'impact, à côté de la tête du Colosse ; la voix dépend de la force du coup et de sa vie restante. mega = cri de la foudre. */
@@ -199,7 +198,7 @@ function qBoss(dt){
 }
 function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}
 function qLayout(){
-  const t=Q.t;
+  
   let bx=QB[0],by=QB[1],hx=QH[0],hy=QH[1];
   by+=Math.sin(Q.time*2)*7; /* le Colosse vole ; le Veilleur se tient sur son bloc */
   bx+=Q.recoil*20;

@@ -3,10 +3,10 @@
    Vraie fuite : ce qui est posé au sol glisse à la vitesse de son rang (PX), les pieds ne patinent pas. La terrasse est sans fin : lointains et rambarde sont des bandes qui se répètent.
    Chaque pièce est cuite à son premier usage (Q) ; P1D.prepare() en cuit une par appel, d'avance, pour que l'entrée en phase n'attende rien. */
 const P1D=(()=>{
-const {E,R,T,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,lisse,ligne,brise,forme,rangs,neige,glacons,cristal,pic,tour,voile}=K4;
+const {E,R,T,V,TAU,cl,lp,rn,lg,poly,B,ramp,ligne,brise,forme,rangs,neige,glacons,pic,tour,voile}=K4;
 const LU=[668,172,146],VP=[480,246],Y0=404,YA=366,YF=466,SA=(YA-VP[1])/(Y0-VP[1]),SF=(YF-VP[1])/(Y0-VP[1]);
 const S=y=>(y-VP[1])/(Y0-VP[1]),PX=(u,y)=>VP[0]+(u-VP[0])*S(y);      /* u : place à l'écran au rang Y0 */
-const PB=1240,PF=1180,NB=x=>x*SA;                                       /* périodes des bandes cuites : rambarde, face avant */
+const PB=1240,PF=1180;                                       /* périodes des bandes cuites : rambarde, face avant */
 const kMax=()=>Math.min(LB.dpr,2),kLoin=()=>Math.min(1.5,kMax());
 const PL=1472,PN=1300;                                                  /* périodes des lointains (cimes, tours) et de la mer de nuages */
 function ciel(){const L=LU;return LB.cacheLayer(960+2*E,400,c=>{c.translate(E,0);const r=rn(5),X0=-E,W2=960+2*E;
@@ -134,7 +134,7 @@ const PAL=[];for(let h=0;h<8;h++)for(let i=0;i<24;i++){const m=ramp(['#0f2b55','
 const RG=[0,.13,.29,.48,.71,1].map(u=>YA+(YF-YA)*u),TL=76;
 function dalles(c,cam,lan){c.save();c.beginPath();c.rect(-E,YA,960+2*E,YF-YA);c.clip();c.fillStyle='#123058';c.fillRect(-E,YA,960+2*E,YF-YA);
   const cl_=new Path2D(),om=new Path2D(),to=new Path2D(),so=new Path2D(),ng=new Path2D(),ng2=new Path2D(),fi=new Path2D();
-  for(let i=0;i<RG.length-1;i++){const ya=RG[i]+.8,yb=RG[i+1]-.9,ym=(ya+yb)/2,s0=S(ya),s1=S(yb),off=(i%2)*TL/2+i*13,lo=(-E-VP[0])/s0+VP[0],hi=(960+E-VP[0])/s0+VP[0];
+  for(let i=0;i<RG.length-1;i++){const ya=RG[i]+.8,yb=RG[i+1]-.9,ym=(ya+yb)/2,s0=S(ya),off=(i%2)*TL/2+i*13,lo=(-E-VP[0])/s0+VP[0],hi=(960+E-VP[0])/s0+VP[0];
     for(let k=Math.floor((cam+lo-off)/TL)-1;k<=Math.ceil((cam+hi-off)/TL);k++){const u0=k*TL+off-cam,u1=u0+TL,a=PX(u0,ya)+.8,b=PX(u1,ya)-.8,d=PX(u1,yb)-1,e=PX(u0,yb)+1;if(d<-E||e>960+E)continue;
       const h=HS(k,i),xm=(a+b+d+e)/4,m=1-Math.min(1,Math.abs(xm-LU[0]-(ym-YA)*.1)/(430+i*30)),q=Math.hypot((xm-lan)/190,(ym-412)/62),w=q<1?Math.round((1-q)*(1-q)*.75*7+1.6*(1-q)+h*.7):0,v=Math.round((.2+.52*m*m*(3-2*m)+.13*(h-.5)-.02*i)*23);
       c.fillStyle=PAL[Math.max(0,Math.min(7,w))*24+Math.max(0,Math.min(23,v))];c.beginPath();c.moveTo(a,ya);c.lineTo(b,ya);c.lineTo(d,yb);c.lineTo(e,yb);c.closePath();c.fill();

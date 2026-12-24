@@ -19,7 +19,7 @@ function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x
     if(q&&v.pose==='idle'){v.pose=q[0];v.k=q[1];const D=P2T.tir[k];if(D&&!LB.motion.reduced()&&t>Tc-D[0])v.o.anim=LB.contre.corpsTir(t-Tc+D[0],D[0]+D[1],Th-Tc+D[0])}}
   return v}
 /* les signes au sol, les lames et les ondes d'une scène ; dev : ce qui passe devant les personnages */
-function coupsP2(c,s,t,T,st,nuit,dev){const G=S.g,{S01}=O2,fl=VY+8,part=s.part;
+function coupsP2(c,s,t,T,st,nuit,dev){const {S01}=O2,fl=VY+8,part=s.part;
   for(const b of s.b){const U=b.t,k=b.k,u=t-U;if(u<-3||u>2.4)continue;
     if(k==='estoc'||k==='ras'||k==='taille'){const d=P2S[k].a,p=S01(t,U-(b.long||0)-d,d),a=1-S01(t,U,.3);
       if(part===1){if(k==='estoc')SO4.ombreLame(c,p,a);else if(k==='ras')SO4.ombreArc(c,p,a);else NS2.flaque(c,p,a)}
@@ -38,7 +38,7 @@ const sourceP2=b=>b.v!=null?P2D.PANES[b.v].c:[P2D.SOL[P2D.VISE].p.x,P2D.SOL[P2D.
 function racleP2(c,t,b,sol){const e=t-b.t+b.long,P=[VX+104,VY-90];SO4.choc(c,e,P);SO4.eclats(c,P[0],P[1],e,{n:8,v:220,s:6,seed:51,a0:-2.4,da:2.2,sol,vie:.6});
   for(let i=1;i<6;i++)SO4.eclats(c,P[0]-2*i,P[1]+3*i,e-i*.1,{n:3+(i>3?2:0),v:150+20*i,s:4+i*.5,seed:51+i,a0:-2.2,da:2.4,sol,vie:.5})}
 /* les chocs, au premier plan ; un coup arrêté ou reçu casse au même endroit */
-function chocsP2(c,s,t){const {S01}=O2,fl=VY+8,B=P2G.bouclier,X=(u,p,o)=>SO4.eclats(c,p[0],p[1],u,Object.assign({a0:-1.9,da:2.6,sol:fl},o));
+function chocsP2(c,s,t){const fl=VY+8,B=P2G.bouclier,X=(u,p,o)=>SO4.eclats(c,p[0],p[1],u,Object.assign({a0:-1.9,da:2.6,sol:fl},o));
   for(const b of s.b){const U=b.t,u=t-U,k=b.k;if(u<-1.6||u>1.2)continue;
     if(k==='estoc'){SO4.choc(c,u,[B[0]+26,B[1]-8]);X(u,[B[0]+30,B[1]-8],{n:12,v:240,s:7,seed:11})}
     else if(k==='taille'){if(b.long)racleP2(c,t,b,fl);SO4.choc(c,u,[VX+104,VY-88]);X(u,[VX+100,VY-90],{n:b.big?34:22,v:b.big?420:320,s:b.big?14:10,seed:13,a0:-2.7,da:2.9,vie:1})}
