@@ -529,3 +529,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Chapitres I à IV : le boss reprend plus vite après un sort vif et souffle un peu plus longtemps après un sort lourd. Le combat a moins le même battement d'une attaque à l'autre.
 - 24 déc. 2026 · Partir du menu droit en phase II ou III ne fige presque plus l'image (Chapitres I à III).
 - 24 déc. 2026 · Chapitre III, phase III : le cerf a deux sorts de plus, repris de la souche dont il est né. Il secoue ses bois pour semer des ronces, et fait pousser et crever des vesses à coups de sabot.
+- 24 déc. 2026 · Chapitre III : quatre grands contres refaits, sans la foudre. La voûte des Égarés brûle et leur tombe dessus, la ramure du chef s'écroule devant la lune, la souche s'embrase de l'intérieur et le cerf en naît, et la vieille cloche de la tour sonne trois fois pour fendre le cerf.
