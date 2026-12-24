@@ -3,4 +3,6 @@
 Avant / après, à juger par Kevin : Colosse (rage et ultime, C1 phase III). La Sans-Fond garde son contre du jeu (Kevin, 24 déc. 21 h 33 UTC : « Sans fond, on ne touche pas »).
 `python3 build.py ../contres-finaux-suite.html <dossier>` glisse les contres (`contres1.js`) dans la vraie page `site/ch1` ; `accroches1.py` donne les endroits du jeu à changer au codage. Outils communs : `LB.grands`.
 
-`degats1.js` : le décor garde les coups (`CFK.deg` 1 après la rage, 2 après l'ultime) : créneaux arrachés, toit troué, dalles soulevées, rebord mordu, sol brûlé.
+`degats1.js` : le décor garde les coups (`CFK.deg` 1 après la rage, 2 après l'ultime) : créneaux arrachés, toit troué, dalles soulevées, rebord mordu.
+
+24 déc., 22 h 08 UTC, Kevin : « Bizarre que le feu blesse le Colosse alors qu'il est déjà tombé dans la lave. Propose autre chose (les deux) ». La fonte et la trempe sont retirées (dans git, commit précédent). À la place : `CFK.masse` (rage, sa masse lui retombe dessus) et `CFK.chaines` (ultime, les chaînes de son serment).

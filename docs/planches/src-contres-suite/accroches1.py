@@ -1,18 +1,18 @@
 [
 ("function col3CnFoudre(u,T){","function col3CnFoudre(u,T){if(CFK.on)return CFK[CFK.k].pose(u,T);"),
 ("if(S&&S.k==='bolt'&&!a){","if(S&&S.k==='bolt'&&!a&&!CFK.on){"),
-("  else if(S.k==='bolt'){\n    k3ondesCloche","  else if(S.k==='bolt'){\n    if(CFK.on){CFK[CFK.k]===CFK.coulee?CFK.coulee.devant(c,u,tm,k.x0,lant3(),k.tete):CFK.trempe.devant(c,u,tm,k.x0,DECK-170,lant3(),k.tete,k.coeur);return}\n    k3ondesCloche"),
+("  else if(S.k==='bolt'){\n    k3ondesCloche","  else if(S.k==='bolt'){\n    if(CFK.on){CFK.k==='masse'?CFK.masse.devant(c,u,tm,k.x0,lant3(),k.tete):CFK.chaines.devant(c,u,tm,k.x0,DECK-170,lant3(),k.tete,k.coeur,{loin:k.loin,proche:k.proche,cou:k.tete,coeur:k.coeur});return}\n    k3ondesCloche"),
 ("  drawBoss3();\n  drawHits3();","  if(CFK.on&&COL3.cs){const x=CFK[CFK.k],u=x.u=R.time-COL3.cs.t0;x.derriere(ctx,u,R.time,COL3.k.x0,DECK-170);CFK.corps(drawBoss3,x)}else drawBoss3();\n  drawHits3();"),
-("const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);","const or_=CFK.on?0:bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);const cu=t-T.foudre+1;if(CFK.on)CFK.trempe.derriere(c,cu,t,BX3,D-170);"),
-("if(t>T.foudre&&t<T.pas)p.flash=","if(CFK.on)CFK.trempe.fin(p,cu);if(t>T.foudre&&t<T.pas&&!CFK.on)p.flash="),
-("const g=colosse(c,t,p);masse(c,t,true);","let g;if(CFK.on&&cu<6.5)CFK.trempe.corps(c,x=>{g=colosse(x,t,p)},cu);else g=colosse(c,t,p);masse(c,t,true);"),
-("  k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu","  if(CFK.on)CFK.trempe.devant(c,cu,t,BX3,D-170,[0,0],tt,co);else{k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu"),
+("const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);","const or_=CFK.on?0:bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);const cu=t-T.foudre+1;if(CFK.on)CFK.chaines.derriere(c,cu,t,BX3,D-170);"),
+("if(t>T.foudre&&t<T.pas)p.flash=","if(CFK.on)CFK.chaines.fin(p,cu);if(t>T.foudre&&t<T.pas&&!CFK.on)p.flash="),
+("const g=colosse(c,t,p);masse(c,t,true);","let g;if(CFK.on&&cu<6.5)CFK.chaines.corps(c,x=>{g=colosse(x,t,p);CFK.K={loin:Wd(g.loin),proche:Wd(g.proche),cou:Wd(g.tete),coeur:Wd(g.coeur)}},cu);else g=colosse(c,t,p);masse(c,t,true);"),
+("  k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu","  if(CFK.on)CFK.chaines.devant(c,cu,t,BX3,D-170,[0,0],tt,co);else{k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu"),
 ("k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}","k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}}"),
 ("const e=t>T.foudre&&t<T.foudre+.07?.3:0;","const e=!CFK.on&&t>T.foudre&&t<T.foudre+.07?.3:0;"),
 ("const angAt=t=>{let v=reduce?0:sway(t);","const angAt=t=>{const f=CFK.bat&&CFK.bat(t);if(f!=null&&CFK.bat)return f;let v=reduce?0:sway(t);"),
 ("function bellAng(){","function bellAng(){const f=CFK.bat&&CFK.bat(R.time);if(f!=null&&CFK.bat)return f;"),
-("cloche(c,bellAng(),Q.s,L.clo);","const cb=CFK.bat&&CFK.on;if(cb)CFK.trempe.fondCloche(c,CFK.uu);cloche(c,bellAng(),Q.s,L.clo);if(cb)CFK.trempe.surCloche(c,CFK.uu,bellAng());"),
-("  DYN.cam(R,3);\n","  DYN.cam(R,3);if(CFK.on&&CFK.bat)CFK.trempe.cam(ctx,CFK.uu);\n"),
+("cloche(c,bellAng(),Q.s,L.clo);","const cb=CFK.bat&&CFK.on;if(cb)CFK.chaines.fondCloche(c,CFK.uu);cloche(c,bellAng(),Q.s,L.clo);if(cb)CFK.chaines.surCloche(c,CFK.uu,bellAng());"),
+("  DYN.cam(R,3);\n","  DYN.cam(R,3);if(CFK.on)CFK[CFK.k].cam(ctx,CFK.uu);\n"),
 # décor abîmé (degats1.js)
 ("cren((x,u)=>{const h=25+u*8,","cren((x,u)=>{const D_=CFK.deg?CFK.dg.merlon(c,x):0;const h=25+u*8,"),
 ("{cl:nv?'#f6ecfb':'#dfe2fa',om:'#7a80ba'})});","{cl:nv?'#f6ecfb':'#dfe2fa',om:'#7a80ba'});if(D_)CFK.dg.fin(c,x)});"),
@@ -25,4 +25,10 @@
 ("pose(c,L.sol);lum(c,t)","pose(c,CFK.pose_(L,'sol',()=>bande(XL,300,XR,540,terrasse,LB.dpr)));lum(c,t)"),
 ("for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;","for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;if(CFK.deg>1&&x>646&&x<796)continue;"),
 ("if(!reduce&&a<1.4&&amp>.2){","if(!reduce&&a<1.4&&amp>.2&&!(CFK.on&&CFK.deg>1)){"),
+# la masse n'est plus dans son dos pendant qu'elle vole
+("p.hamAv=a<-66*DG_&&gf>.5;p.main=m;","p.hamAv=a<-66*DG_&&gf>.5;p.main=m;if(CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46)p.ham=null;"),
+# les chaînes passent devant lui, derrière le Veilleur
+("const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);","if(CFK.on)CFK.chaines.liens(c,cu,t,CFK.K);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);"),
+("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46?0:1;"),
+("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46,back:()=>{\n      GST.ailes"),
 ]
