@@ -34,7 +34,13 @@ const DAL5=Array.from({length:26},(_,i)=>{const z=ARC5[Math.min(10,i*11/26|0)];r
 const PIE5=['#8b8a66','#5f6248','#2b2d20'];
 const dalle5=(c,z,u)=>{const v=u-z.t;if(v<0)return;const T=-2*z.vy/900,b=Math.min(v,T),q=fen(v,T,T+.25),x=z.x+z.vx*b+z.vx*.08*q,y=z.y+z.vy*b+450*b*b-5*Math.sin(q*Math.PI),a=v<T?z.s+v*(z.vx>0?7:-8):Math.round((z.s+T*(z.vx>0?7:-8))/Math.PI)*Math.PI+.12,r=z.r;c.fillStyle='rgba(4,8,6,.4)';c.beginPath();c.ellipse(x,z.y+3,r*1.1,r*.22,0,0,TAU_);c.fill();
   c.save();c.translate(x,y);c.rotate(a);c.scale(1,v<T?.5+.4*Math.abs(Math.sin(v*9+z.s)):.42);const P=[[-r,-r*.5],[r*.2,-r*.7],[r,-r*.2],[r*.7,r*.6],[-r*.6,r*.55]];c.fillStyle=PIE5[2];chemin(c,P.map(p=>[p[0],p[1]+r*.4]));c.fill();c.fillStyle=PIE5[1];chemin(c,P);c.fill();c.fillStyle=PIE5[0];chemin(c,P.map(p=>[p[0]*.72-r*.08,p[1]*.66-r*.1]));c.fill();c.restore()};
-const fente5=(c,x,y,w_,k)=>{const n=9,H=[],B=[];for(let i=0;i<=n;i++){const q=i/n,e=Math.sin(Math.PI*q)*(3.4+3*hz(i,x|0))*k,m=(hz(i,(x|0)+7)-.5)*5*k;H.push([x-w_+2*w_*q,y+m-e*.7]);B.unshift([x-w_+2*w_*q,y+m+e*.8])}c.fillStyle='rgba(96,98,70,.55)';chemin(c,B.concat(H).map(p=>[p[0],p[1]+1.8*k]));c.fill();c.fillStyle='#100d08';chemin(c,H.concat(B));c.fill()};
+/* une fente : le joint entre deux rangées de dalles qui s'ouvre, le plus proche du point voulu ; deux joints de côté cèdent avec lui. Jamais un trait à travers une dalle */
+const JO5={};
+const joints5=(x,y,w_)=>{const K=(x|0)+'_'+(y|0)+'_'+(w_|0);if(JO5[K])return JO5[K];const L=[];CFK.D3.dalles(q=>L.push(q));let b=1e9,yr=y;for(const q of L){const m=(q[2][1]+q[3][1])/2,d=Math.abs(m-y);if(Math.min(q[2][0],q[3][0])<x+w_&&Math.max(q[2][0],q[3][0])>x-w_&&d<b){b=d;yr=m}}
+  const co=[];for(const q of L){const m=(q[2][1]+q[3][1])/2;if(Math.abs(m-yr)<1.5&&q[2][0]>x-w_*.8&&q[2][0]<x+w_*.8)co.push([q[2],q[1]])}return JO5[K]={y:yr,co:co.slice(0,2)}};
+const fente5=(c,x,y,w_,k)=>{if(w_<2)return;const J=joints5(x,y,Math.max(24,Math.round(w_/12)*12)),n=9,H=[],B=[];for(let i=0;i<=n;i++){const q=i/n,e=Math.sin(Math.PI*q)*(2.6+2.2*hz(i,x|0))*k;H.push([x-w_+2*w_*q,J.y-e*.55]);B.unshift([x-w_+2*w_*q,J.y+e*.9])}
+  const cote=J.co.map(([a,b])=>{const u=.75*k,d=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];return[[a[0]-2,a[1]+1],d,[a[0]+2.4,a[1]+1]]});
+  c.fillStyle='rgba(96,98,70,.5)';chemin(c,B.concat(H).map(p=>[p[0],p[1]+1.6*k]));c.fill();c.fillStyle='#100d08';chemin(c,H.concat(B));c.fill();for(const t of cote){chemin(c,t);c.fill()}};
 const charge5=u=>{const c=X;if(u<S4.front[0]-.05)return;
   /* les fentes restent : la phase III s'ouvre sur ce sol-là */
   for(const z of ARC5)if(u>z.t)fente5(c,z.x,z.y+3,z.w*1.05*Math.min(1,(u-z.t)/.12),1);
@@ -47,6 +53,8 @@ const charge5=u=>{const c=X;if(u<S4.front[0]-.05)return;
   const k=vif(fen(u,...S4.cabre))*(1-lis(fen(u,...S4.plonge)));if(k>.01){const f=lis(fen(u,12.3,12.6)),pl=lis(fen(u,...S4.plonge));for(const [dx,H,e,sd]of[[46,230,20,21],[0,330,32,7],[92,165,15,33]]){const P=[],n=14;for(let j=0;j<=n;j++){const q=j/n;P.push([330+dx+16*Math.sin(q*3.6+dx+u*2.4)*(.4+q)+k*(H*.2)*Math.sin(q*Math.PI)-k*(H*.42)*q*q*q*(1-.55*f)+30*pl*q,GY+16-H*k*Math.sin(Math.min(1,q*1.12)*1.5)+H*.3*Math.max(0,q-.72)*q*2.4*(1-f*.45)])}
       el(322+dx,GY+8,e*2.1,6,'rgba(4,6,3,.5)');c.save();c.beginPath();c.rect(100,0,700,GY+11);c.clip();RAM.rz(c,P,0,0,{w:q=>e*(1.1-.92*q),epi:1,pas:5,le:12,sd});c.restore()}
     fente5(c,350,GY+11,58,1.2)}};
+/* les mêmes fentes et dalles retournées, une fois la charge passée : elles restent jusqu'au bout du chapitre */
+const marques5=c=>{for(const z of ARC5)fente5(c,z.x,z.y+3,z.w*1.05,1);fente5(c,350,GY+11,58,1.2);DAL5.forEach(z=>dalle5(c,z,99))};
 const hero5=t=>{const u=t-60;if(u<S4.charge)return null;const a=fen(u,11.35,11.8),dx=-46*lis(a);if(a>0&&a<1)return{pose:'walk',o:{vit:-46/.45*6*a*(1-a)*.6},dx};const k=lis(fen(u,11.8,12.05))*(1-lis(fen(u,13.1,13.7)));return k>.01?{pose:'raise',o:{k:.9*k},dx}:{pose:'idle',o:{lamp:1},dx}};
 const tombe4=(c,v)=>{const g=lune5(v),t0=60;
   filme(c,v,{cam:()=>CAM5(v),pose:X_=>vise(X_,CAM5(v),v,chocs(v,[[1.25,10],[S4.saut[1]-.05,8],[4.52,12],[8.12,10],[10.75,7],[11.95,10],[13.05,7]])+(v>10.7&&v<12?2.5:0)),fond:(x,D,t)=>lointain(x,t,g,2.05,D,{dy:60,rgb:'240,232,180',br:['#1f3a36','#4a6a58','#a8b48c'],col:'#07110f',sol:480}),

@@ -33,14 +33,17 @@ const B6=[
  [2,.2,1,[[1000,520,40],[930,470,32],[850,458,22],[780,466,13],[720,476,3]]]];
 /* feuillages qui descendent : [phase, x, y, rx, ry, retard] */
 const T6=[[1,-10,20,150,70,.4],[1,980,10,150,74,.45],[2,150,-6,170,66,.35],[2,330,-26,150,64,.45],[2,500,-20,140,70,.5],[2,930,40,130,96,.4],[2,20,90,110,90,.45],[2,846,-34,120,60,.55]];
+/* troncs lointains de la trouée, au milieu : ceux-là sont tombés sous les coups, ils ne repoussent pas */
+const ROMPU6=new Set([9,18,19]);
 const IM6={};
 const foret6=(c,ph,g,t,o)=>{o=o||{};if(g<=0)return;DV.pieces(ph,(C,F)=>{const T=[C.wB,C.mid,C.fg];
   /* de la brume entre les plans : ce qui ferme la clairière est loin, puis près */
-  for(const pl of[0,1,2]){if(o.cadre&&pl<2)continue;
-    B6.forEach(([n,r,p,K],i)=>{if(p!==pl||o.cadre&&i>9&&i!==13)return;const q=lis(fen(g-n+1,r,Math.min(1,r+.62)));if(q<=.01)return;const L=crois6(vent6(K,t,[1.5,2.5,5][p],i),q);if(!L)return;c.save();if(!p)c.globalAlpha=Math.min(1,q*2)*.9;F.bois(c,L,p===2?18:14,T[p],{seed:300+i*7,rim:[.3,.45,.6][p],vei:[4,8,12][p],w:[1,1.2,1.6][p]});
+  for(const pl of o.plans||[0,1,2]){if(o.cadre&&pl<2)continue;
+    B6.forEach(([n,r,p,K],i)=>{if(p!==pl||ROMPU6.has(i)||o.cadre&&i>9&&i!==13)return;const q=lis(fen(g-n+1,r,Math.min(1,r+.62)));if(q<=.01)return;const L=crois6(vent6(K,t,[1.5,2.5,5][p],i),q);if(!L)return;c.save();if(!p)c.globalAlpha=Math.min(1,q*2)*.9;F.bois(c,L,p===2?18:14,T[p],{seed:300+i*7,rim:[.3,.45,.6][p],vei:[4,8,12][p],w:[1,1.2,1.6][p]});
       /* épines et rameaux morts sur les grosses */if(p&&q>.5&&K[0][2]>24)for(let k=1;k<L.length-1;k++){const s=(k+i)%2?1:-1,a=L[k],b=L[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0])+s*1.15,l=(14+22*hz(i,k))*fen(q,.5,1)*(p===2?1.2:.8);F.bois(c,[[a[0],a[1],a[2]*.34],[a[0]+Math.cos(an)*l*.6,a[1]+Math.sin(an)*l*.6,a[2]*.2],[a[0]+Math.cos(an+s*.3)*l*1.3,a[1]+Math.sin(an+s*.3)*l*1.3,1]],6,T[p],{seed:i*9+k,rim:.4,vei:0,w:1})}
       c.restore()});
     if(pl<2&&!o.cadre){const a=[.3,.22][pl]*Math.min(1,g);const G=c.createLinearGradient(0,250,0,450);G.addColorStop(0,'rgba('+C.brume+',0)');G.addColorStop(1,'rgba('+C.brume+','+a+')');c.fillStyle=G;c.fillRect(-300,250,1560,200)}}
+  if(o.plans&&!o.plans.includes(2))return;
   T6.forEach(([n,x,y,rx,ry,r],i)=>{const q=lis(fen(g-n+1,r,1));if(q<=.01)return;const k=ph+'_'+i,m=IM6[k]||(IM6[k]=(()=>{const e=document.createElement('canvas'),z=1.6;e.width=(rx*2+80)*z;e.height=(ry*2+80)*z;const h=e.getContext('2d');h.scale(z,z);h.translate(rx+40-x,ry+40-y);F.touffe(h,x,y,rx,ry,500+i,C.lf,9,8,{c:.7});return e})()),w_=e=>e/1.6;c.save();c.translate(x+3*Math.sin(t*.7+i),y-(1-q)*(ry*2+60));c.rotate(.012*Math.sin(t*.9+i));c.drawImage(m,-w_(m.width)/2,-w_(m.height)/2,w_(m.width),w_(m.height));c.restore()});
   /* l'ombre du bois resserre l'image ; la lune reste l'ouverture */
   if(!o.cadre){const n=.42*lis(g-1)+.14*Math.min(1,g);const G=c.createRadialGradient(640,270,190,560,270,640);G.addColorStop(0,'rgba(3,12,20,0)');G.addColorStop(1,'rgba(3,12,20,'+n*1.5+')');c.fillStyle=G;c.fillRect(-300,-300,1560,1140)}})};
@@ -52,5 +55,5 @@ const g6=v=>v<V6.ab?.52*lis(fen(v,V6.a,V6.ab)):v<V6.b?.52+.48*vif(fen(v,V6.ab,V6
 const CAM6=coupeCam([[0,V6.ab,[[0,1,480,270],[3,1.03,480,266],[4.4,1.1,480,250]]],[V6.ab,V6.bc,[[4.4,1.16,480,250],[6.3,1,480,270],[8.2,1.02,480,268],[9.6,1.12,560,240]]],[V6.bc,99,[[9.6,1.3,640,215],[12,1,480,270],[14.5,1,480,270]]]]);
 const poudre6=(x,v,t0)=>{for(let i=0;i<14;i++){const d=v-t0-.1*i;if(d>0&&d<1.3)poud5(x,[30,930,120,850,300,600,220][i%7]+30*hz(i,2),470,d,.55,600+i)}for(let i=0;i<40;i++){const d=v-t0-1.6*hz(i,4);if(d<=0||d>3)continue;const X_=960*hz(i,5)-30*d+16*Math.sin(d*2+i),Y=-10+190*d*(.6+.6*hz(i,6));if(Y>500)continue;x.save();x.translate(X_,Y);x.rotate(d*3+i);x.scale(1,.35+.65*Math.abs(Math.cos(d*4+i)));x.fillStyle=['#4b6b2f','#7d5f2a','#2f4a35'][i%3];x.beginPath();x.ellipse(0,0,6,2.6,0,0,TAU_);x.fill();x.restore()}};
 const foret_=(avant)=>(c,v)=>{const ph=v<V6.ab?1:v<V6.bc?2:3,g=avant?0:g6(v);
-  FILM=avant?{sansNom:1}:{sansNom:1,cam:()=>CAM6(v),pose:x=>vise(x,CAM6(v),v,2.4*(bmp_(v-V6.a,.4,1.8)+bmp_(v-V6.b,.4,1.9))),fond:(x,D,t)=>{D();foret6(x,ph,g,v)},bois:(x,t)=>foret6(x,ph,g,v),apres:x=>{poudre6(x,v,V6.a);poudre6(x,v,V6.b)}};try{repos6(ph,v,c)}finally{FILM=null}
+  FILM=avant?{sansNom:1}:{sansNom:1,cam:()=>CAM6(v),pose:x=>vise(x,CAM6(v),v,2.4*(bmp_(v-V6.a,.4,1.8)+bmp_(v-V6.b,.4,1.9))),apres:x=>{poudre6(x,v,V6.a);poudre6(x,v,V6.b)}};try{repos6(ph,v,c)}finally{FILM=null}
   for(const t0 of[V6.ab,V6.bc]){const n=v<t0?fen(v,t0-.16,t0):1-fen(v,t0,t0+.22);if(n>0){c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba(2,6,10,'+n+')';c.fillRect(0,0,c.canvas.width,c.canvas.height)}}};

@@ -23,3 +23,31 @@ rep("const cam=(c,K,u,fin)=>{let n=1;","const cam=(c,K,u,fin)=>{if(FILM&&FILM.ca
 rep("decor(c,W,H,t,{noCortege:true,noSonneur:mute,branch:BRANCH.back});BRANCH.ground(c);CTN.voile();","decor(c,W,H,t,{noCortege:true,noSonneur:mute,branch:BRANCH.back});if(FILM&&FILM.bois)FILM.bois(c,t);BRANCH.ground(c);CTN.voile();")
 rep("CR={ch:cc,top:sc2(R.top","if(FILM)FILM.toW=p=>sc2(CH.toG(o,p));CR={ch:cc,top:sc2(R.top")
 rep("c.fillStyle='rgba(10,28,38,.3)'","c.fillStyle='rgba(10,28,38,'+.3*(S.ob==null?1:S.ob)+')'")
+# le décor garde les coups : degats3.js et ces accroches viennent de src-contres-finaux (fil des contres finaux), repris tels quels
+rep('const GF1=LB.foudre.make(','const CFK={deg:0,da:99};'+lire('degats3.js')+'\nconst GF1=LB.foudre.make(')
+for x,y in [("let L={},SIG='',spr={},AV=null;","const D3_=()=>CFK.D3||(CFK.D3=CFK.degats3({bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C}));let L={},SIG='',spr={},AV=null;"),
+("function lay(c,key,x0,y0,x1,y1,paint,F){","function lay(c,key,x0,y0,x1,y1,paint,F){if(CFK.deg)key+='#'+CFK.deg;"),
+("const M=L[mk_],u=F.u","const M=L[mk_+(CFK.deg?'#'+CFK.deg:'')],u=F.u"),
+("arbre(c,x,w,b,l,C.wA,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wA):C.wA,{"),
+("pa:i%2,rim:.34,vei:4,w:1})","pa:i%2,rim:.34,vei:4,w:1},arbre)"),
+("arbre(c,x,w,b,l,C.wB,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wB):C.wB,{"),
+("n:i%2?[]:[[.52,.2]]})","n:i%2?[]:[[.52,.2]]},arbre)"),
+("yield*paintTower(q);yield;","yield*paintTower(q);D3_().tour(q);yield;"),
+("VOUTE[n].forEach(([x,y,rx,ry],i)=>touffe(","VOUTE[n].forEach(([x,y,rx,ry],i)=>D3_().feuil(n)([x])&&touffe("),
+("  WALL.forEach(([x0,x1,h0,h1,e0,e1],si)=>","  D3_().murs().forEach(([x0,x1,h0,h1,e0,e1],si)=>"),
+("bancs(1,eco?2:4);if(o.back)","D3_().cimes(c);bancs(1,eco?2:4);if(o.back)"),
+("'sol',XL,384,XR,H,q=>paintGround(q),F),F);","'sol',XL,384,XR,H,function*(q){yield*paintGround(q);D3_().sol(q)},F),F);"),
+("if(ph===3&&!o.calme)paintHeave(q)},F),F);","if(ph===3&&!o.calme)paintHeave(q)},F),F);D3_().pierres(c);"),
+("[60,40,1.05,4]].forEach(([x,y,s,i])=>{","[60,40,1.05,4]].forEach(([x,y,s,i])=>{if(CFK.deg&&(i===2||i===3||CFK.deg>2&&i===1))return;"),
+("[RIM(.26),RIM(.17),RIM(.09)]),1-cov*.85)","[RIM(.26),RIM(.17),RIM(.09)]),(1-cov*.85)*(CFK.deg>1?.35:1))"),
+("pose(c,lay(c,o.calme?'debC':'deb',","D3_().braise(c,tr);pose(c,lay(c,o.calme?'debC':'deb',"),
+]:rep(x,y)
+# le Veilleur derrière un corps plus proche de nous (fin des Égarés)
+rep("  drawBack(now);\n","  drawBack(now);const Lh=FILM&&FILM.heroDerriere&&FILM.heroDerriere(now)?drawHero(now):null;\n")
+rep("rageMid(now);const L=drawHero(now);if(enFin(1))","rageMid(now);const L=Lh||drawHero(now);if(enFin(1))")
+# les marques au sol et la forêt suivent le chapitre : posées par fin.js, scène par scène
+rep("D3_().pierres(c);","D3_().pierres(c);if(CFK.sol)CFK.sol(c);")
+rep("if(o.back)o.back(c,tr);\n","if(o.back)o.back(c,tr);if(CFK.bois)CFK.bois(c,t,[0]);\n")
+rep("function decor(x,W,H,t,o){return DEC.draw(x,t,o)}","function decor(x,W,H,t,o){const r=DEC.draw(x,t,o);if(CFK.bois)CFK.bois(x,t,[1,2]);return r}")
+# la lumière de la tour : son bord ondule sans pointes, et s'arrête à la brèche
+rep("for(let i=0;i<=10;i++)p.lineTo(TX-100+i*20,yT+Math.sin(i*1.4+t*1.7)*7+(i%2)*5);p.lineTo(TX+100,440);p.closePath();c.clip(p);","for(let i=0;i<=40;i++)p.lineTo(TX-100+i*5,yT+Math.sin(i*.35+t*1.7)*3+Math.sin(i*.13-t)*3);p.lineTo(TX+100,440);p.closePath();c.clip(p);if(CFK.D3)CFK.D3.reste(c);")

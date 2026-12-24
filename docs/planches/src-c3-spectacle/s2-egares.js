@@ -3,14 +3,14 @@
 const F2={regard:5.3,main:[5.9,7.0],eteint:[8.1,9.0],lache:9.0,large:10.0,glas:10.35,ecart:1.15,fin:14.2};
 const vieux2=(c,v)=>{phase_(1);P1.end.glas=FILM?F2.glas:7.5;const t0=60;S.ph=1;S.mode='ko';S.koT=t0;S.bossHp=0;S.th=[];S.sps=[];S.cfx={t0,kind:'fin',ser:{fin:true}};S.cnt={t0,cn:'fin',ser:{fin:true},hit:true,hitAt:.9,dur:3};S.arr=S.arr.map(()=>-99);S.ga=3;S.held=false;S.shake=0;S.hurtT=-99;S.fb=null;S.crush=null;S.roar=null;gt=t0+v;drawScene(c,gt)};
 const CAM2=coupeCam([[0,F2.regard-.2,[[0,1,480,270],[2.05,1.05,440,290],[2.2,1,480,270],[3.2,1.08,600,300],[5.1,1.3,560,330]]],
- [F2.regard-.2,F2.large,[[5.1,1.3,560,330],[6.1,2.2,396,372],[7.2,2.45,372,372],[8.6,2.65,376,368],[9.2,2.55,386,376],[10,2.4,396,392]]],
+ [F2.regard-.2,F2.large,[[5.1,1.3,560,330],[6.1,2.1,390,372],[7.2,2.35,362,372],[8.6,2.5,364,368],[9.2,2.45,374,376],[10,2.35,386,392]]],
  [F2.large,99,[[F2.large,1.0,480,270],[14.2,1.09,520,280]]]]);
 const M2=[[5.2,{}],[5.75,{n:-.3,b:.02,e:.75,m:.25,co:0,g:1,h:-4,a:.12,r:.05,tw:.2}],[6.35,{n:-.26,b:.1,e:.9,m:.35,co:0,g:1,h:-10,a:.4,r:.3,tw:.45}],[7.0,{n:-.3,b:.16,e:.95,m:.2,co:0,g:1,h:-14,a:.5,r:.42,tw:.55}],[8.1,{n:-.32,b:.18,e:.8,m:.3,co:0,g:1,h:-15,a:.52,r:.44,tw:.55}],[9.0,{n:-.02,b:.2,e:0,m:.12,co:0,g:1,h:-13,a:.44,r:.36,tw:.4}],[9.35,{n:.3,b:.24,e:0,m:.1,co:0,g:1,h:-10,a:.2,r:0,tw:.1}],[9.95,{n:.34,b:.3,e:0,m:.1,co:1,g:1,h:-8,a:0,r:0,tw:0}],[99,{n:.34,b:.3,e:0,m:.1,co:1,g:1,h:-8,a:0,r:0,tw:0}]];
-const MN2=[100,-74];
-const geste2=(i,u,o)=>{if(i!==0||u<5.2)return;let n=1;while(M2[n][0]<u)n++;const A=M2[n-1],B=M2[n],q0=c1((u-A[0])/(B[0]-A[0])),q=B[0]===9.95||B[0]===9.35?q0*q0:lis(q0);const a0=n===1?o:A[1];for(const k in B[1])o[k]=mel(a0[k],B[1][k],q);const tr=lis(fen(u,6.4,7))*(1-lis(fen(u,8.7,9)));o.r+=.02*Math.sin(u*23)*tr;o.a+=.02*Math.sin(u*17)*tr;o.n+=.012*Math.sin(u*5)*tr;const mn=lis(fen(u,5.75,7))*(1-lis(fen(u,8.9,9.5)));o.mN=[MN2[0]*mn,MN2[1]*mn]};
-const hero2=t=>{const u=t-60;if(u<3)return null;if(u<4.2)return{pose:'raise',o:{k:1-lis(fen(u,3,4.1))},dx:0};const q=fen(u,5.5,6.7),dx=-30*lis(q);if(q>0&&q<1)return{pose:'walk',o:{vit:-30/1.2*6*q*(1-q)},dx};const k=.62*lis(fen(u,6.7,7.4))*(1-lis(fen(u,9.0,9.9)));return k>.01?{pose:'counter',o:{k},dx}:{pose:'idle',o:{lamp:1},dx}};
+const MN2=[101,-62];
+const geste2=(i,u,o)=>{if(i!==0||u<5.2)return;let n=1;while(M2[n][0]<u)n++;const A=M2[n-1],B=M2[n],q0=c1((u-A[0])/(B[0]-A[0])),q=B[0]===9.95||B[0]===9.35?q0*q0:lis(q0);const a0=n===1?o:A[1];for(const k in B[1])o[k]=mel(a0[k],B[1][k],q);const tr=lis(fen(u,6.4,7))*(1-lis(fen(u,8.7,9)));o.r+=.02*Math.sin(u*23)*tr;o.a+=.02*Math.sin(u*17)*tr;o.n+=.012*Math.sin(u*5)*tr;const mn=lis(fen(u,6.15,7.35))*(1-lis(fen(u,8.9,9.5)));o.mN=[MN2[0]*mn,MN2[1]*mn]};
+const hero2=t=>{const u=t-60;if(u<3)return null;if(u<4.2)return{pose:'raise',o:{k:1-lis(fen(u,3,4.1))},dx:0};const q=fen(u,5.5,6.7),dx=-52*lis(q);if(q>0&&q<1)return{pose:'walk',o:{vit:-52/1.2*6*q*(1-q)},dx};const k=.62*lis(fen(u,6.7,7.4))*(1-lis(fen(u,9.0,9.9)));return k>.01?{pose:'counter',o:{k},dx}:{pose:'idle',o:{lamp:1},dx}};
 const egares=(c,v)=>{let L=[300,330];const gros=lis(fen(v,5.3,6.3))*(v<F2.large?1:0),lar=v>=F2.large?1:0,T=v+60;
-  filme(c,v,{cam:()=>CAM2(v),geste:geste2,hero:hero2,apres:(x,t)=>{
+  filme(c,v,{cam:()=>CAM2(v),geste:geste2,hero:hero2,heroDerriere:()=>v>2.6&&v<F2.large,apres:(x,t)=>{
     /* gros plan : la forêt se tait, il ne reste que la lanterne, un visage, une main */
     const h=hero2(60+v)||{dx:0};L=[HXF+(h.dx||0)+62+26*lis(fen(v,6.7,7.4))*(1-lis(fen(v,9,9.9))),HYF-104];const el=1-lis(fen(v,...F2.eteint));
     if(gros>0){noir(x,.7*gros,[[L[0],L[1],270+6*Math.sin(v*8),1],[500,372,150,.75*(.35+.65*el)]],'#04101a');halo(x,L[0],L[1],210,'255,190,96',.36*gros*(.94+.06*Math.sin(v*11)));

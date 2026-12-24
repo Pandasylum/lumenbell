@@ -37,6 +37,8 @@ const perdu=(c,v)=>{etat(1,40+v);const t=40+v,k=c.canvas.width/960,D=T5,W5=K5.w,
   const ap=lis(fen(v,6.2,7)),e1=lis(fen(v,D.yeux,D.yeux+.3))*(1-.95*bmp_(v-5.62,.05,.07));yeux1(c,772-12*ap-15*(1+.35*ap),352+8*ap,1,.95*e1*(1+.35*ap),v,0);yeux1(c,772-12*ap+15*(1+.35*ap),352+8*ap,-1,.95*e1*(1+.35*ap),v,0);
   [[672,398,.62],[862,384,.8],[628,340,.46],[906,318,.55],[716,300,.4],[826,292,.48],[584,388,.42]].forEach(([X_,Y,z],i)=>{const e=lis(fen(v,D.autres+i*.09,D.autres+.2+i*.09))*(1-.9*bmp_(v-6.3-hz(i,3)*.5,.05,.06));if(e>.03){c.save();c.translate(X_,Y);c.scale(z,z);for(const m of[1,-1])yeux1(c,-m*15,0,m,e,v+i,-.4);c.restore()}});
   c.restore();const fi=fen(v,6.86,7);if(fi>0){c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba(2,5,8,'+fi+')';c.fillRect(0,0,c.canvas.width,c.canvas.height)}c.setTransform(k,0,0,k,0,0)};
+/* les fentes d'où la racine est sortie : elles sont là quand le combat commence */
+const marques0=c=>{for(const [dx,dy,w_]of[[44,3,34],[-40,7,26],[86,9,24]])fente5(c,528+dx,470+dy,w_,1)};
 /* ---------- la tour rallumée ---------- */
 const V5={monte:[.35,2.45],retient:2.45,eclat:2.72,plaine:4.2,recul:3.55,fin:6},BEL=[DEC.TX,136];
 const CAM5b=camera([[0,1.95,DEC.TX+10,392],[.5,1.95,DEC.TX+6,388],[2.3,2.1,DEC.TX,172],[2.7,2.55,DEC.TX,150],[2.8,1.9,DEC.TX,160],[3.4,1.08,470,280],[3.6,1.05,474,276],[6,.89,466,302]]);

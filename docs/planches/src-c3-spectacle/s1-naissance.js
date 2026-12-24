@@ -36,6 +36,13 @@ const morceaux1=(c,v,quoi)=>{const im=image1(c),k=E1.k,d=ral1(v);if(v<N1.eclat)r
     if(z.pres){/* ceux qui viennent vers l'objectif : ils grossissent, noirs, et sortent du cadre */const t=d/.55;if(t>=1)return;const s=1+3.4*t*t,x=mel(z.g[0],(i%2?1180:-190)+90*hz(i,60),t),y=z.g[1]-170*Math.sin(t*2.4)+210*t*t;c.save();c.translate(x,y);c.scale(s,s);poserMorceau(c,z,z.w*t*.8,6,.25+.6*t);c.restore();return}
     if(q.au&&!z.base){c.fillStyle='rgba(4,12,18,.5)';c.beginPath();c.ellipse(q.x+5,z.sol+5+z.r*.3,z.r*.95,5+z.r*.12,0,0,TAU_);c.fill()}
     c.save();c.translate(q.x,q.y);const p=q.au&&!z.base?lis(fen(q.r,0,.12)):0;c.scale(1,1-.42*p);poserMorceau(c,z,q.a,z.base?0:7,sombre_*.8);c.restore()})};let sombre_=0;
+/* le choc des sabots couche ce qui restait debout : les morceaux glissent derrière lui, à plat, et y restent jusqu'au bout du chapitre */
+const rep1=i=>{const g=i%5<2,u=hz(i,71);return{x:g?492+118*u:742+176*u,y:452+22*hz(i,72),a:(hz(i,73)-.5)*.7,s:.5+.2*hz(i,74)}};
+const restes1=(c,v)=>{const L=E1.P.map((z,i)=>[z,rep1(i),i]).filter(e=>!e[0].pres).sort((a,b)=>a[1].y-b[1].y),n=v-N1.choc;for(const [z,R,i]of L){const q=fen(n,.03+.1*hz(i,75),.5+.2*hz(i,76)),e=vif(q),p=place1(z,ral1(v)),k0=z.base?1:.58,x=mel(p.x,R.x,e),y=mel(p.y,R.y,q*q)-(60+50*hz(i,77))*Math.sin(Math.PI*q)*(1-q*.4),k=mel(k0,.4,lis(q)),s=mel(1,R.s,e);
+    if(q>=1||!z.base){c.fillStyle='rgba(4,12,18,.5)';c.beginPath();c.ellipse(x+4,Math.max(y,R.y)+4,z.r*s,3+z.r*.1*s,0,0,TAU_);c.fill()}
+    c.save();c.translate(x,y);c.scale(s,s*k);poserMorceau(c,z,mel(p.a,R.a+(z.P.length%2?1.2:-1.2),e),mel(z.base?0:7,9,q),.25);c.restore()}};
+/* les mêmes, cuits, pour les scènes d'après */
+let RS1=null;const restesPoses=c=>{image1(c);if(!RS1){const k=2.25*1.3,e=document.createElement('canvas');e.width=620*k;e.height=130*k;const g=e.getContext('2d');g.setTransform(k,0,0,k,-430*k,-390*k);restes1(g,99);RS1=e}c.drawImage(RS1,430,390,620,130)};
 const sol1=()=>[[N1.eclat,14],[N1.eclat+.12,9],[N1.choc,16],[N1.choc+.12,8]];
 const naissance=(c,v)=>{phase_(3);const T=v+40,W_=960;
   if(v<N1.nuit[1]){vieux1(c,v);const n=lis(fen(v,...N1.nuit))*.985;if(n>0){c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba(3,6,11,'+n+')';c.fillRect(0,0,c.canvas.width,c.canvas.height)}return}
@@ -48,7 +55,7 @@ const naissance=(c,v)=>{phase_(3);const T=v+40,W_=960;
   const ombre=ap?mel(.95,.0,lum):0;
   /* 2. la souche fermée, puis ses restes */
   if(!ap){c.save();BN.naitre(c,mel(1.42,1.49,fen(v,2.35,N1.yeux)),T,K1);c.restore()}
-  else{sombre_=gr;morceaux1(c,v,'sol')}
+  else{BRANCH.set({k:'sol'});sombre_=gr;const tombes=()=>{BRANCH.ground(c);CH.morceau(c,2,...P2.ramure.sol[1],1);BN.armDown(c,1,K1.STX,K1.STY)};/* la ramure du Chef, la branche et le bras de la souche sont déjà à terre : ils y sont encore au combat */if(v<N1.choc){tombes();morceaux1(c,v,'sol')}else{restes1(c,v);tombes()}}
   /* 3. la nuit d'avant l'éclat : il ne reste que la sève, puis rien, puis deux yeux */
   if(!ap){const n=1,L=[HXF+62,HYF-150],y=vif(fen(v,N1.yeux,N1.yeux+.16))*(1-bmp_(v-N1.clin,.07,.12)),gg=lis(fen(v,...N1.gronde));
     const Lh=veilleur(c,T,'idle',{},0);noir(c,.985*n,[[Lh[0],Lh[1],120+8*Math.sin(v*9),.75],[703,300,190,.10*(y)+.2*gg]]);
@@ -60,7 +67,7 @@ const naissance=(c,v)=>{phase_(3);const T=v+40,W_=960;
   if(ap){const lisr=mel(.95,0,lum);
     c.save();c.translate(0,0);GR.corps(c,g=>cerf1(g,v),{sombre:ombre*.96,nuit:'5,10,17',bord:lisr>.03?[0,4,'#eaf3dc',lisr]:null,z:[330,-40,1130,540]});c.restore();
     /* son œil brûle dans le noir */if(ombre>.05){const q=oeilCerf({pitch:PI1.pit(v),neck:PI1.nk(v),head:PI1.hd(v),bx:PI1.bx(v),drop:PI1.dr(v),x:PI1.x(v),y:PI1.y(v)});halo(c,q[0],q[1],54,'170,236,90',.75*ombre);c.save();c.globalAlpha=ombre;c.translate(q[0],q[1]);c.rotate(q[2]);c.fillStyle='#c9ff7a';c.beginPath();c.ellipse(0,0,8,3.6,-.15,0,TAU_);c.fill();c.fillStyle='#fbffe2';c.beginPath();c.ellipse(0,0,4,1.9,-.15,0,TAU_);c.fill();c.restore()}
-    morceaux1(c,v,'air');const b=700;
+    if(v<N1.choc)morceaux1(c,v,'air');const b=700;
     GR.bois(c,b,320,d,60,760,71,-1.57,3.2,512,['#130e09','#3a2b19','#594028','#a08457']);GR.bois(c,b,250,d-.03,36,900,72,-1.4,2.2,516);
     if(d<1.5)nue(c,430,960,512,120*vif(d/.4),(1-lis(fen(d,.35,1.5))),T,5,['#3a4a3a','#7a8c64','#c3cf94'],.5);
     /* son souffle */{const q=v-7.05;if(q>0&&q<1.5)brum(c,[260,-120,740,260],g=>{for(let i=0;i<16;i++){const s=q-i*.05;if(s<=0||s>1)continue;const m=oeilCerf({pitch:PI1.pit(v),neck:PI1.nk(v),head:PI1.hd(v),bx:PI1.bx(v),drop:PI1.dr(v),x:PI1.x(v),y:PI1.y(v)}),x=m[0]-46-150*vif(s)-20*hz(i,2),y=m[1]-18-90*s+30*(hz(i,3)-.5)*(1+s),R=12+44*s;g.globalAlpha=.55*(1-s)*Math.min(1,s*8);g.drawImage(bouf(['#8fa79c','#c7d6c6','#f3f6e6'],i%4),x-R,y-R,2*R,2*R)}g.globalAlpha=1})}
