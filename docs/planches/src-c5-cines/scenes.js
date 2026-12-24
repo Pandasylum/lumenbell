@@ -35,8 +35,7 @@ const pFin1=()=>{const p=pFin(),V=SU,R0={x:700,Y:460,s:.95},q=o=>({...R0,...o}),
 
 /* ================= Phase II ================= */
 const pFin2b=()=>{const p=pFin2(1);
-  const sol=p.sol;return ajoute(p,{nuit:null,len:14.4,
-   /* ce que les rages ont laissé : la dalle arrachée, la cendre des marches */sol(c,t,X){[504,452,...(NIV==='facile'?[]:[470])].forEach((x,i)=>plaie(c,x,1,i>1?46:60));sol.call(p,c,t,X)},
+  /* ce que les rages ont laissé (balustrade, marches, dalle, débris) vient du décor lui-même : etatDecor, jeu2.js */return ajoute(p,{nuit:null,len:14.4,
    dev:(d=>function(c,t,X){if(NIV==='difficile'){D5.congere(c,-60,150,HY+18,26,.62,91,1);D5.congere(c,980,1120,HY+20,30,.6,93,1)}d.call(p,c,t,X)})(p.dev)})};
 
 /* ================= Phase III ================= */
