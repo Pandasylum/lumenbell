@@ -73,7 +73,7 @@ const HUB_T={
      bell niveau d'une cloche (× HUB_CH[].bell.vol), enter le même à « Entrer » ; breath souffle d'« Entrer » (niveau, retard s) ;
      leave délai avant d'ouvrir le chapitre (s), le temps d'entendre cloche et souffle ; btn niveau du son des boutons ;
      wait attente maxi d'un son pas encore décodé (s) */
-  snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
+  snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:.8,out:.4,
        bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
@@ -507,4 +507,5 @@ addEventListener('pageshow',e=>{if(e.persisted){leaving=false;vfx.enter=null;vfx
 safely(lang);LB.loop.add(frame);   // boucle commune : 60 i/s max sur écran > 100 Hz, comme les combats
 document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
-if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{safely(()=>LB.audio.prime());   // sons décodés dès l'écran de démarrage : prêts à l'appui sur « Commencer »
+  try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
