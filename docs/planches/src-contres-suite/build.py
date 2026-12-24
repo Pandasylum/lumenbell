@@ -16,7 +16,7 @@ P={}
 A1="const CN3={";F1='LB.loop.add(frame);\n})();'
 def bout(n,A,F):
     s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');a=rd(f'accroches{n}.py')
-    return page(n,[(A,rd(f'contres{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
+    return page(n,[(A,rd(f'contres{n}.js')+rd(f'degats{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
 P[1]=bout(1,A1,F1)
 if len(sys.argv)>2:
     d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)

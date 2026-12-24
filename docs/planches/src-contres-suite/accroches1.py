@@ -13,4 +13,16 @@
 ("function bellAng(){","function bellAng(){const f=CFK.bat&&CFK.bat(R.time);if(f!=null&&CFK.bat)return f;"),
 ("cloche(c,bellAng(),Q.s,L.clo);","const cb=CFK.bat&&CFK.on;if(cb)CFK.trempe.fondCloche(c,CFK.uu);cloche(c,bellAng(),Q.s,L.clo);if(cb)CFK.trempe.surCloche(c,CFK.uu,bellAng());"),
 ("  DYN.cam(R,3);\n","  DYN.cam(R,3);if(CFK.on&&CFK.bat)CFK.trempe.cam(ctx,CFK.uu);\n"),
+# décor abîmé (degats1.js)
+("cren((x,u)=>{const h=25+u*8,","cren((x,u)=>{const D_=CFK.deg?CFK.dg.merlon(c,x):0;const h=25+u*8,"),
+("{cl:nv?'#f6ecfb':'#dfe2fa',om:'#7a80ba'})});","{cl:nv?'#f6ecfb':'#dfe2fa',om:'#7a80ba'});if(D_)CFK.dg.fin(c,x)});"),
+("cren(x=>poly(c,[[pj(x,FY+5)","cren(x=>CFK.dg.etat(x)>1||poly(c,[[pj(x,FY+5)"),
+(".forEach(([x,y,w,h],i)=>{plaque(c,x,y,w,h,500+i,N,O,Li);",".forEach(([x,y,w,h],i)=>{if(CFK.deg&&Math.abs(x-712)<(CFK.deg>1?300:170)&&y<449)return;plaque(c,x,y,w,h,500+i,N,O,Li);"),
+("const bloc=(x0,s,y)=>{c.save();c.translate(x0,0)","if(CFK.deg)CFK.dg.sol(c,{dalles,poly,FY,NY});const bloc=(x0,s,y)=>{c.save();c.translate(x0,0)"),
+("};nt(-1);nt(1);\n    c.fillStyle='#e9ebff';c.beginPath();c.ellipse(398,-40,15,8,0,0,TAU);c.fill();","};if(CFK.deg>1)CFK.dg.toit(c,poly);else{nt(-1);nt(1);c.fillStyle='#e9ebff';c.beginPath();c.ellipse(398,-40,15,8,0,0,TAU);c.fill()}"),
+("const F=K.banner,w=30,y0=146,h=104,","const F=K.banner,w=30,y0=146,h=CFK.on&&CFK.deg>1&&x>500?62:104,"),
+("pose(c,L.beff);vieBeff","pose(c,CFK.pose_(L,'beff',()=>bande(210,-82,588,430,beffroi,LB.dpr*Q.s)));vieBeff"),
+("pose(c,L.sol);lum(c,t)","pose(c,CFK.pose_(L,'sol',()=>bande(XL,300,XR,540,terrasse,LB.dpr)));lum(c,t)"),
+("for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;","for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;if(CFK.deg>1&&x>646&&x<796)continue;"),
+("if(!reduce&&a<1.4&&amp>.2){","if(!reduce&&a<1.4&&amp>.2&&!(CFK.on&&CFK.deg>1)){"),
 ]
