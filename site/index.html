@@ -315,11 +315,11 @@ LB.loop=(()=>{
 LB.still=(()=>{let t0=0;return{
   skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();
-LB.PREP_T={ms:10,menu:5,attente:.35};   
+LB.PREP_T={ms:10,menu:5,choix:10,presse:24,patience:1.2,attente:.35};   
 LB.prep=(()=>{
   const T=LB.PREP_T,STOP={};
-  let raf=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null;
-  const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null};
+  let raf=0,suite=null,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null;
+  const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null},part=()=>{const f=suite;suite=null;if(f)f()};
   function avance(){
     while(file.length){
       if(!it){const r=file[0]();if(r&&r.next)it=r}
@@ -327,14 +327,17 @@ LB.prep=(()=>{
       file.shift();if(performance.now()>fin)return}
     arrete()}
   function pas(now){
-    if(LB.mem.screen()!==de){arrete();return}
+    if(LB.mem.screen()!==de){arrete();suite=null;return}
     if(!t0)t0=now;if(now-t0<T.attente*1000)return;
     fin=performance.now()+ms;n=0;
-    try{avance()}catch(e){if(e!==STOP){arrete();console.warn('prep',e)}}finally{fin=0}}
+    try{avance()}catch(e){if(e!==STOP){arrete();console.warn('prep',e)}}finally{fin=0}
+    if(!raf)part()}
   return{
     lance(ecran,taches,parImage){arrete();if(LB.lowMem)return;ms=parImage||T.ms;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     arrete,
-    point(){if(fin&&n++&&performance.now()>fin)throw STOP},
+    finit(fn){if(!raf){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},T.patience*1000)},
+    presse:()=>!!suite,
+    point(){if(!fin)return;const t=performance.now();if(!n++)fin=Math.max(fin,t+ms);else if(t>fin)throw STOP},
     sans(c,fn){const o=c.lineDashOffset,M=12345;c.lineDashOffset=M;c.save();c.lineDashOffset=o;c.beginPath();c.rect(0,0,0,0);c.clip();   
       try{fn()}finally{for(let i=0;i<99&&c.lineDashOffset!==M;i++)c.restore();c.lineDashOffset=o}},
     actif:()=>fin>0,
@@ -2297,7 +2300,7 @@ LB.pause=(()=>{
 LB.CADENAS='<svg class="cad" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 6h10v7.4H1z" fill="currentColor"/></svg>';
 LB.ROMAIN=['','I','II','III'];
 LB.menu=(()=>{
-  let C=null,h={},m=null,card=null,nb=3;const $=LB.ui.$;   
+  let C=null,h={},m=null,card=null,nb=3,avance=0;const $=LB.ui.$;   
   const DK=['easy','normal','hard'];
   const TX={easy:()=>LB._('Easy','Facile'),normal:()=>LB._('Normal','Normal'),hard:()=>LB._('Hard','Difficile'),
     sEasy:()=>LB._('Breathe','Respire'),sNormal:()=>LB._('Fair and square','À la loyale'),sHard:()=>LB._('No mercy','Sans pitié'),sTrial:()=>LB._('Ultimate challenge','Défi ultime')};
@@ -2343,7 +2346,8 @@ LB.menu=(()=>{
     }));
     m.querySelectorAll('#mphP [data-ph]').forEach(bt=>bt.addEventListener('click',()=>{const n=+bt.dataset.ph;
       if(!LB.phases.ouverte(LB.phases.dk,n)){bt.blur();return}   
-      if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)}));
+      const part=()=>{if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)};
+      if(LB.prep.presse())return;prevoit(n);LB.prep.finit(part)}));
     $('mBackP').addEventListener('click',()=>retour());
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
@@ -2390,8 +2394,9 @@ LB.menu=(()=>{
   function trial(on){vue(on?'T':'M');$('mRetry').hidden=on||$('mResume').hidden;   
     fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
-  function choix(){vue('P');fitLabels();try{m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]').focus({preventScroll:true})}catch(e){}}
-  function retour(){if(!$('mphT').hidden){trial(false);return true}if($('mphP').hidden)return false;vue('M');fitLabels();try{m.querySelector('#mphM [data-diff='+LB.phases.dk+']').focus({preventScroll:true})}catch(e){}return true}
+  const prevoit=n=>{if(h.onChoix&&n!==avance&&$('mResume').hidden){avance=n;h.onChoix(n)}};
+  function choix(){vue('P');fitLabels();avance=0;prevoit(Math.min(nb,LB.phases.loin(LB.phases.dk)));try{m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]').focus({preventScroll:true})}catch(e){}}
+  function retour(){if(LB.prep.presse())return true;if(!$('mphT').hidden){trial(false);return true}if($('mphP').hidden)return false;vue('M');fitLabels();try{m.querySelector('#mphM [data-diff='+LB.phases.dk+']').focus({preventScroll:true})}catch(e){}return true}
   function valide(){($('mphP').hidden?m.querySelector('#mphM [data-diff=normal]'):m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]')).click()}
   function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
     vue('M');$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
