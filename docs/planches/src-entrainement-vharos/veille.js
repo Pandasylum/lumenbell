@@ -10,16 +10,17 @@ function suit(J){if(vu!==J){vu=J;juge=false}if(juge||!J.app.length)return;const 
 /* d'un pied sur l'autre : il reste, puis bascule en une seconde */
 const appui=t=>{const P=6.300,n=Math.floor(t/P),q=i=>{const r=LB.vol.rn(i*17+3)();return(i%2?1:-1)*(.35+.65*r)};return q(n)+(q(n+1)-q(n))*ez((t-n*P-(P-1.200))/1.200)};
 /* une petite manie à la fois, jamais dans le même ordre */
-const MANIES=['doigts','pied','ciel','epaules','chat','barbe0'],PM=5.200,manie=t=>{const n=Math.floor(t/PM),r=LB.vol.rn(n*29+11);r();return[MANIES[(n*5+Math.floor(r()*2)*3)%MANIES.length],t-n*PM-1]};
+const MANIES=['doigts','pied','ciel','epaules','chat','barbe0'],PM=5.200,manie=t=>{const n=Math.floor(t/PM);const N=MANIES.length,o=Math.floor(n/N),q=LB.vol.rn(o*31+7);q();return[MANIES[((n%N)*(q()<.5?1:N-1)+Math.floor(q()*N))%N],t-n*PM-1]};
 /* le regard va par à-coups : une cible, un saut bref, une pause */
 const saute=t=>{const P=1.700,n=Math.floor(t/P),q=i=>{const r=LB.vol.rn(i*7+2);r();return[(r()-.5)*1.300,(r()-.5)*.6]},A=q(n-1),B=q(n),k=ez((t-n*P)/.09);return[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k]};
 /* le prochain coup : il se penche pour mieux voir, ses yeux vont du mannequin au novice */
 const coups=J=>J.S?J.S.map(s=>s.h):J.T.hits||[J.T.hit].concat(J.T.gros?[J.T.gros.hit]:[]);
+let pli=0,avant=0;
 function peint(c,J,t,fixe){if(!VJ.Q.tete)VJ.init();if(fixe)G=null;else suit(J);const o={s:VT.taille*COUR_D.F(VT.z),vent:COUR_D.vent(t)},u=G?J.b+J.u-G.t:-1,d=G?VT[G.k]:0,re=u>0&&u<d,n=J.u;
-  let at=0,vu_=0;for(const h of coups(J)){at=Math.max(at,ez((n-h+.95)/.45)*(1-ez((n-h-.3)/.6)));vu_=Math.max(vu_,ez((n-h+.16)/.16)*(1-ez((n-h-.7)/.5)))}
-  o.appui=appui(t);o.elan=appui(t)-appui(t-.35);o.penche=.9*at;o.sour=.35*at;const S=saute(t);o.rx=(S[0]-.5)*(1-at)-1*at+.6*vu_;o.ry=S[1]*(1-at)+.9*vu_;o.hoche=.16*vu_;o.tete=-.018*S[0]*(1-at);
-  /* le novice prend le coup : lui aussi rentre la tête */
-  const m=J.touche>0?n-J.touche:-1;if(m>=0&&m<.75){const a=ez(m/.07)*(1-ez((m-.22)/.5));o.epaules=a;o.clos=.85*a;o.penche-=1.100*a;o.hoche+=.2*a}
+  let at=0,vu_=0;for(const h of coups(J)){at=Math.max(at,ez((n-h+1.100)/.8)*(1-ez((n-h-.3)/.8)));vu_=Math.max(vu_,ez((n-h+.16)/.16)*(1-ez((n-h-.7)/.5)))}
+  o.appui=appui(t);o.elan=appui(t)-appui(t-.35);o.penche=.45*at;o.sour=.35*at;const S=saute(t);o.rx=(S[0]-.5)*(1-at)-1*at+.6*vu_;o.ry=S[1]*(1-at)+.9*vu_;o.hoche=.16*vu_;o.tete=-.018*S[0]*(1-at);
+  /* le novice prend le coup : un Doyen ne sursaute pas (Kevin, 24 déc.). Ses paupières se plissent, son sourcil descend, sans hâte ; le corps ne bouge pas */
+  const m=J.touche>0?n-J.touche:-1;{const dt=cl((t-avant)*4)/4;avant=t;pli+=((m>=0&&m<.8?1:0)-pli)*(1-Math.exp(-dt*7));if(fixe)pli=0;o.clos=.45*pli;o.sour*=1-pli}
   if(re){if(G.k==='oui'){o.hoche+=w(u,.75,.22,.35)+.6*w(u-.65,.7,.2,.4)}
     else if(G.k==='non'){const a=w(u,d,.35,.5);o.clos=Math.max(o.clos||0,a);o.hoche+=.7*a;o.soupir=a}
     else if(G.k==='front'){const a=w(u,d,.5,.6);o.front=a;o.clos=Math.max(o.clos||0,cl(a*1.500));o.soupir=a}
