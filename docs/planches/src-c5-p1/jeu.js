@@ -128,15 +128,55 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
     if(!o.manque){if(!o.gros&&t>o.ts-.06&&t<o.hit+.55){v.pose='counter';v.k=ez(S01(t,o.ts-.06,.14))*(1-ez(S01(t,o.hit+.2,.33)))}
       if(o.gros&&t>o.ts&&t<o.hit+.8){v.pose='raise';v.k=ez(S01(t,o.ts,.25))*(1-ez(S01(t,o.hit+.4,.4)))}}}
   return v}
+/* ---- cracher sur le dôme ---- commun aux quatre sorts à tenir puis relâcher (Kevin, 24 déc. 2026 : « juste au moment où il crache sur le Veilleur, ça éclabousse sur le côté, comme de l'eau sur un rocher : ça favorise l'envie d'appuyer pour charger »).
+   On lit, dans l'ordre : le jet part et frappe le dôme ; il éclate, gicle des deux côtés, coule tout autour de lui ; la garde rappelle ce qui coule dans la boule, née au point du choc, et la nappe recule à mesure qu'elle grossit.
+   o = { tl le jet part, tc il touche, tf la source est vide, tp boule pleine, v ton de la cendre, w demi-épaisseur du jet } ; at(t) d'où il part */
+const DOM={r:LB.DOME_FX.r+2,a:-.6},surD=(a,r)=>[HX+Math.cos(a)*r,HY+Math.sin(a)*r],COGNE=surD(DOM.a,DOM.r);
+/* une coulée de cendre lancée : P = [x, y, nx, ny, dedans, dehors] ; deux tons mats aux bords déchirés par la vitesse, puis des filets clairs et sombres qui filent dedans. fuite : vitesse (px/s) ; nf : filets */
+const dent=q=>{q-=Math.floor(q);return q<.72?Math.pow(q/.72,1.5):1-ez((q-.72)/.28)};
+function bandeC(c,P,t,v,fuite,nf,ra){const n=P.length-1;if(n<2)return;ra=ra==null?1:ra;const L=[0];for(let i=1;i<=n;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=L[n],at=l=>{let i=1;while(i<n&&L[i]<l)i++;const f=cl((l-L[i-1])/((L[i]-L[i-1])||1));return P[i].map((x,j)=>lp(P[i-1][j],x,f))},m=Math.max(4,Math.min(46,Math.round(tot/7))),bord=(l,h)=>(.62+ra*(.62*dent((l-t*fuite)/47+h)+.24*dent((l-t*fuite*1.25)/19+h*3)));
+  for(const [a,b,q,d] of [[1,1,-.2,0],[.8,.84,0,1.5],[.1,.66,.12,3]]){const A=[],B=[];for(let i=0;i<=m;i++){const l=tot*i/m,[x,y,nx,ny,d0,d1]=at(l),w=(d1-d0)/2,k=(d1+d0)/2,sol=d0>=0,A1=k+w*b*bord(l,0),B1=sol?d0-(d?0:1):k-w*a*bord(l,.41);A.push([x+nx*A1-d,y+ny*A1-d]);B.push([x+nx*B1-d*.5,y+ny*B1])}c.fillStyle=T('cendre',cl(v+q));lisse(c,A.concat(B.reverse()),1);c.fill()}
+  for(let i=0;i<(nf||0);i++){const lg=26+44*H2(i,151),s=((H2(i,152)*900+t*fuite*(.9+.5*H2(i,153)))%(tot+lg*2))-lg,o=-.72+1.5*H2(i,154),e=1.2+2.2*H2(i,155),A=[],B=[];for(let j=0;j<=5;j++){const l=s+lg*j/5;if(l<0||l>tot)continue;const [x,y,nx,ny,d0,d1]=at(l),k=(d1+d0)/2+(d1-d0)/2*o,z=e*Math.sin(PI*(j+.3)/5.6);A.push([x+nx*(k+z),y+ny*(k+z)]);B.push([x+nx*(k-z),y+ny*(k-z)])}if(A.length<3)continue;c.fillStyle=T('cendre',cl(v+(i%3?.28:-.2)));poly(c,A.concat(B.reverse()),T('cendre',cl(v+(i%3?.28:-.2))))}}
+const JET=o=>{const v=o.v==null?.52:o.v,W=o.w||27,N0=o.tc,E=[];
+  /* les gerbes, par houles : chaque poussée du jet se fend sur le dôme et se dresse en éventail des deux côtés, vers le haut et son dos, vers le sol devant lui. [naissance, rang, force, angle, vitesse, épaisseur] */
+  const HO=[[-.01,1.18],[.15,.86],[.31,1],[.48,.72]].filter(h=>o.tc+h[0]<o.tf);HO.forEach(([d,k],h)=>{for(let i=0;i<13;i++){const j=h*13+i,haut=i<8,q=haut?i/7:(i-8)/4,z=H2(j,121);E.push([N0+d+.05*z,j,k,haut?-1.02-1.12*q+.14*(z-.5):-.42+1.25*q+.2*(z-.5),(haut?lp(700,560,Math.abs(q-.5)*2):lp(470,330,q))*(.72+.45*H2(j,122))*k,(haut?13:10)*(.7+.6*H2(j,127)),.27+.16*z])}});
+  const vol=(e,d)=>{const f=(1-Math.exp(-2.1*d))/2.1;let x=COGNE[0]+Math.cos(e[3])*e[4]*f,y=COGNE[1]+Math.sin(e[3])*e[4]*f+620*d*d;const D=Math.hypot(x-HX,y-HY),R=DOM.r+6;if(D<R){x=HX+(x-HX)/D*R;y=HY+(y-HY)/D*R}/* puis la garde la rappelle : elle plonge dans la boule */const g=Math.pow(S01(d,e[6],.3),1.7);return[lp(x,RV.C[0],g),lp(Math.min(y,HY+10),RV.C[1],g)]};
+  const nap=t=>{/* la nappe : jusqu'où elle va, de 0 au point du choc à 1 au sol derrière lui */const va=ez(S01(t,N0-.01,.3)),re=ez(S01(t,o.tf-.1,o.tp-o.tf+.08));return{va,re,k:va*(1-re),e:ez(S01(t,N0-.01,.12))*(1-.55*re)}};
+  /* un tour de dôme, du point du choc vers a1 ; e0, e1 épaisseurs */const tour=(a1,e0,e1,r)=>{const P=[],n=Math.max(4,Math.ceil(Math.abs(a1-DOM.a)*11));for(let i=0;i<=n;i++){const u=i/n,a=lp(DOM.a,a1,u),m=Math.min(1,(1-u)*5+.08);P.push([...surD(a,r),Math.cos(a),Math.sin(a),0,lp(e0,e1,u)*m])}return P};
+  return{
+  /* le jet : serré à la source, il s'évase sur le dôme ; sa queue le quitte quand la source est vide */
+  jet(c,t,A){const u1=Math.pow(S01(t,o.tl,N0+.01-o.tl),1.3),u0=ez(S01(t,o.tf-.1,.26));if(u1<=.02||u0>=.98)return;const B=COGNE,M=[lp(A[0],B[0],.42),Math.min(A[1],lp(A[1],B[1],.5))-16],at=u=>{const q=1-u;return[q*q*A[0]+2*u*q*M[0]+u*u*B[0],q*q*A[1]+2*u*q*M[1]+u*u*B[1]]},P=[],n=18;
+    for(let i=0;i<=n;i++){const u=lp(u0,u1,i/n),p=at(u),q=at(u+.02),l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=(q[1]-p[1])/l,ny=-(q[0]-p[0])/l,s=ny>0?-1:1,w=W*(.7+.55*u*u)*Math.min(1,(u-u0)*6+(u0>0?.1:.7))*(u1<1?Math.min(1,(u1-u)*7+.25):1);P.push([p[0],p[1],nx*s,ny*s,-w,w])}
+    bandeC(c,P,t,v,760,26);
+    const G=[],F=[];for(let i=0;i<54;i++){const u=(H2(i,131)+t*(2.6+H2(i,132)))%1;if(u<u0||u>u1)continue;const p=at(u);G.push([p[0]+(H2(i,133)-.5)*W*2.2,p[1]+(H2(i,134)-.5)*W*3.4,1.3+2.6*H2(i,135),i+t*9])}CD.grains(c,G,cl(v+.3),.9);
+    for(let i=0;i<9;i++){const u=(H2(i,136)+t*2.4)%1;if(u<u0||u>u1)continue;const p=at(u);F.push([p[0],p[1]+(H2(i,137)-.5)*W*2.4,i+t*11,.4+.4*H2(i,138)])}for(const f of F)CD.flocon(c,...f)},
+  /* derrière lui : la même nappe, plus loin, plus sombre, et ce qui coule au pied */
+  dos(c,t){if(t<N0-.02||t>o.tp+.3)return;const Q=nap(t);if(Q.k>.05){bandeC(c,tour(lp(DOM.a,-PI+.04,Q.k),30*Q.e,20*Q.e,DOM.r-3),t,v-.24,430,0);
+      const B=[],m=22;for(let i=0;i<m;i++){const a=lp(DOM.a,-PI,i/m);if(i/m>Q.k)break;const p=surD(a,DOM.r+20+10*H2(i,141)+4*Math.sin(t*9+i));B.push([p[0],p[1],(9+9*H2(i,142))*Q.e*(1+.2*Math.sin(t*13+i*2))])}CD.nuage(c,B,v-.2);
+      pied(c,t,Q,-1)}},
+  /* devant : la nappe claire, les langues, les gouttes, et la cendre qui coule au sol devant ses pieds */
+  dev(c,t){if(t<N0-.03||t>o.tp+.7)return;const Q=nap(t);/* la nappe touche le sol des deux côtés : elle y saute */CD.bouffee(c,HX+DOM.r+22,HY+8,t-N0-.08,74,46,151,{vx:70,dur:.85,n:12});CD.bouffee(c,HX-DOM.r-16,HY+8,t-N0-.24,74,44,157,{vx:-70,dur:.85,n:12});
+    if(Q.k>.05){pied(c,t,Q,1);bandeC(c,tour(lp(DOM.a,-PI+.02,Q.k),24*Q.e,13*Q.e,DOM.r),t,v+.02,520,16);bandeC(c,tour(lp(DOM.a,-.02,Math.min(1,Q.k*1.5)),22*Q.e,15*Q.e,DOM.r),t,v+.02,420,7)}
+    const G=[],B=[];for(const e of E){const d=t-e[0],i=e[1],vie=e[6]+.29;if(d<=0||d>vie)continue;const u=d/vie,l=Math.min(d,.2+.06*H2(i,126)),n=9,P=[],wg=e[5]*Math.min(1,d*16)*(1-.6*u*u),w=wg*(1-S01(d,e[6]-.04,.17));
+      for(let j=0;j<=n;j++){const s=d-l*(1-j/n),p=vol(e,s),q=vol(e,s+.012),L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<.4||p[1]>HY+8)continue;const nx=(q[1]-p[1])/L,ny=-(q[0]-p[0])/L,k=ny>0?-1:1,z=w*lp(lp(1.15,.25,cl(d*3.2)),1,Math.pow(j/n,.8))*(j===n?.3:j===n-1?.75:1);P.push([p[0],p[1],nx*k,ny*k,-z,z])}
+      if(w>1.2)bandeC(c,P,t,v-.02+.12*(H2(i,130)-.5),240,3,.95);
+      /* la pointe s'arrache en gouttes de cendre */for(let j=0;j<4;j++){const p=vol(e,d+.012*j+.02),z=H2(i*4+j,128)-.5;B.push([p[0]+z*(8+46*u),p[1]+(H2(i*4+j,129)-.5)*(8+40*u),wg*(.3+.34*H2(i*4+j,144))*(1-.12*j)])}
+      for(let j=0;j<7;j++){const p=vol(e,Math.max(0,d-.045*j+.05)),z=H2(i*7+j,145);G.push([p[0]+(z-.5)*52*(.3+u),p[1]+(H2(i*7+j,147)-.5)*44*(.3+u)+60*u*u*z,(1.8+3.6*z)*(1-u*.5),i+j+t*9])}}
+    CD.nuage(c,B,v+.05);CD.grains(c,G,cl(v+.32),.95);
+    /* là où le jet s'écrase */if(t<o.tf+.12){const k=S01(t,N0-.02,.05)*(1-S01(t,o.tf-.1,.2)),d=t-N0,D=[];for(let i=0;i<11;i++){const a=DOM.a+(i-5)*.075,p=surD(a,DOM.r+9+9*Math.abs(Math.sin(t*17+i*1.9)));D.push([p[0],p[1],(6+5*H2(i,143))*k*(1+.6*Math.max(0,1-d*6))])}CD.nuage(c,D,v+.14)}},
+  /* ce que la boule prend : la nappe, là où elle est encore */
+  src:(i,h,w)=>i%4===3?[HX+152+44*h,HY-2-10*w]:surD(lp(DOM.a-.35,-PI+.15,h),DOM.r+12+12*w)}};
+/* la cendre qui coule au sol autour du dôme : s -1 au fond, 1 devant */
+function pied(c,t,Q,s){const B=[],n=30,R=DOM.r+20;for(let i=0;i<n;i++){const u=(i+.5)/n;if(u>Q.k*1.05)continue;const a=s>0?lp(-.1,PI+.12,u):lp(-.1,-PI-.05,u),b=Math.sin(a),h=(s>0?12:9)+9*H2(i,146+s),r=h*Q.e*(.8+.3*Math.sin(t*10-i*1.3))*Math.min(1,(Q.k*1.05-u)*6+.2);B.push([HX+Math.cos(a)*R+6*Math.sin(t*8+i),HY+(s>0?6:-4)+b*(s>0?15:9)-r*.3,r])}B.sort((p,q)=>p[1]-q[1]);CD.nuage(c,B,s>0?.56:.32)}
 /* ---- la boule du tenir puis relâcher ---- modèle : la boule lancée du Cerf (planche c3-cerf-tenir-taper, validée par Kevin le 23 déc. 2026).
    Tenue : ce qui tourne autour d'elle passe derrière le Veilleur, petit et sombre, puis devant, plus grand ; rien ne le traverse.
    Relâchée : elle tournoie au-dessus de lui, derrière puis devant, de plus en plus vite, file et crève dans la tête du boss, H s après le relâcher. */
-const RV={H:1.14,TF:.36,n:3,Rx:90,Ry:28,y:-262,C:[HX+66,HY-96]};
-function tenue(c,t,o,dv){const C=RV.C;if(t>=o.tr)return;CD.VX.charge(c,t,{t0:o.tc,tp:o.tp,tr:o.tr,C,seed:9,mat:'cendre',R:o.R||27,src:o.src,puce:(c,x,y,a,s)=>{const z=Math.sin(a-1.6);if(z>0!==dv)return;const q=.5+.5*z;
+const RV={H:1.14,TF:.36,n:3,Rx:90,Ry:28,y:-262,C:surD(DOM.a,DOM.r+24)}/* la boule naît là où le jet s'écrase, sur le dôme */;
+function tenue(c,t,o,dv){const C=RV.C;if(t>=o.tr)return;CD.VX.charge(c,t,{t0:o.tc,tp:o.tp,tr:o.tr,C,seed:9,mat:'cendre',R:o.R||27,src:o.src,puce:(c,x,y,a,s)=>{const z=Math.sin(a-1.6);if(z>0!==dv)return;/* rien n'entre dans le dôme */const D=Math.hypot(x-HX,y-HY),R=DOM.r+7;if(D<R){x=HX+(x-HX)/D*R;y=HY+(y-HY)/D*R}const q=.5+.5*z;
   if(!dv){c.save();c.globalAlpha*=.8;CD.flocon(c,x,y,a,s*(1.25+.5*q));c.globalAlpha*=.6*(1-q);c.fillStyle='#121016';c.beginPath();c.ellipse(x,y,s*15*(1.25+.5*q),s*8*(1.25+.5*q),a,0,TAU);c.fill();c.restore();return}
   const d=Math.hypot(x-C[0],(y-C[1])/.8);if(d<96&&d>32)LB.fx.virgule(c,C[0],C[1],d,d*.8,a-2.3,a-1.6,2.2,o.sillage||'rgba(203,199,194,.5)');CD.flocon(c,x,y,a,s*(1.8+.6*q))}})}
-/* ---- rassembler la cendre ---- commun aux trois sorts qui ramassent puis lancent. On doit lire, dans l'ordre : elle monte du sol par grosses coulées ; elle fait une masse qui grossit de ce qui arrive ; la masse part d'un bloc vers le Veilleur ; sa garde la vide, coulée après coulée, et c'est sa boule à lui qui grossit.
-   o = { t0 première coulée, tj le lancer, tc elle arrive, tp vide, S sources au sol, A(t, X, r) sa place tant qu'il la tient, D où elle bute, R rayon plein } */
+/* ---- rassembler la cendre ---- commun aux trois sorts qui ramassent puis lancent. On doit lire, dans l'ordre : elle monte du sol par grosses coulées ; elle fait une masse qui grossit de ce qui arrive ; elle se vide d'un jet craché sur le Veilleur (JET).
+   o = { t0 première coulée, tj le lancer, tc elle arrive, tp vide, S sources au sol, A(t, X, r) sa place, R rayon plein, w épaisseur du jet } */
 function coulee(c,A,B,o){/* une coulée de A à B : la même cendre que les bouffées, en paquets qui se suivent et se serrent ; u0 à u1 la part visible, w épaisseur, p pli */const {u0,u1,w,p:M,t,seed}=o;if(u1-u0<.02||w<1)return;const at=u=>{const v=1-u;return[v*v*A[0]+2*u*v*M[0]+u*u*B[0]+Math.sin(u*7-t*7+seed)*6*Math.sin(PI*u),v*v*A[1]+2*u*v*M[1]+u*u*B[1]+Math.cos(u*6-t*6+seed)*4*Math.sin(PI*u)]},n=Math.max(12,Math.round(Math.hypot(B[0]-A[0],B[1]-A[1])/w*1.15)),L=[],G=[];
   for(let i=0;i<n;i++){const u=((i+H2(i,seed)*.5)/n+t*1.15)%1,b=Math.min(1,(u-u0)*7,(u1-u)*9);if(b<=0)continue;const q=at(u),z=H2(i,seed+1)-.5;L.push([q[0]+z*w*1.1,q[1]+(H2(i,seed+2)-.5)*w*1.1,w*(.62+.6*H2(i,seed+3))*lp(1.2,.66,u)*ez(b)])}
   L.sort((a,b)=>a[1]-b[1]);CD.nuage(c,L,o.v||.5);
@@ -146,17 +186,14 @@ function masse(c,t,x,y,r,et,an){if(r<3)return;c.save();c.translate(x,y);if(et){c
   tours(false);const F=(k,dx,dy,v)=>{const P=[];for(let i=0;i<12;i++){const a=i/12*TAU,q=r*k*(.94+.1*Math.sin(a*3+t*6)+.07*Math.sin(a*5-t*8));P.push([dx*r+Math.cos(a)*q,dy*r+Math.sin(a)*q])}lisse(c,P,1);c.fillStyle=T('cendre',v);c.fill()};F(.94,.03,.04,.16);
   /* des paquets de cendre qui font le tour : ceux de devant, plus gros et plus clairs */{const B=[];for(let i=0;i<26;i++){const z=(i+.5)/26*2-1,q=Math.sqrt(1-z*z),b=i*2.4+t*3.6,f=Math.sin(b);if(f<-.35)continue;B.push([Math.cos(b)*q*r*.74,z*r*.74,r*(.2+.13*H2(i,90))*(.75+.35*f),f])}B.sort((a,b)=>a[3]-b[3]);CD.nuage(c,B,.58)}
   tours(true);for(let i=0;i<14;i++){const b=i*2.4+t*(4.6+H2(i,95)),z=H2(i,96)*2-1,R=r*(1.06+.28*H2(i,97))*Math.sqrt(1-z*z*.7);if(Math.sin(b)<-.2)continue;CD.flocon(c,Math.cos(b)*R,z*r*.8+Math.sin(b)*r*.2,b+1.4,(.32+.3*H2(i,98))*Math.min(1,r/30))}c.restore()}
-const RAM=o=>{const n=o.S.length,arr=(t,i)=>ez(S01(t,o.t0+i*.15+.34,.5)),tl=o.tj-.12,Z={
-  r(t){if(t>=o.tp)return 0;const g=o.S.reduce((a,_,i)=>a+arr(t,i),0)/n,k=1-S01(t,o.tc+.12,o.tp-o.tc-.12);return(o.R||50)*Math.sqrt(.05*S01(t,o.t0+.2,.2)+.95*g)*Math.sqrt(k)},
-  j:t=>S01(t,tl,o.tc+.02-tl),
-  C(t,X){const j=Math.pow(Z.j(t),1.5),s=Math.min(t,tl),a=o.A(s,X,Z.r(s)),D=o.D||[404,322],m=[lp(a[0],D[0],.45),Math.min(a[1],D[1])-26],v=1-j;return[v*v*a[0]+2*j*v*m[0]+j*j*D[0],v*v*a[1]+2*j*v*m[1]+j*j*D[1]]},
+const RAM=o=>{const n=o.S.length,arr=(t,i)=>ez(S01(t,o.t0+i*.15+.34,.5)),tl=o.tj-.12,tf=o.tc+.62,J=JET({tl,tc:o.tc,tf,tp:o.tp,w:o.w}),Z={
+  r(t){if(t>=tf+.04)return 0;const g=o.S.reduce((a,_,i)=>a+arr(t,i),0)/n,k=1-S01(t,tl+.04,tf-tl);return(o.R||50)*Math.sqrt(.05*S01(t,o.t0+.2,.2)+.95*g)*Math.sqrt(k)},
+  C:(t,X)=>o.A(Math.min(t,tf),X,Z.r(Math.min(t,tl))),
   /* les coulées qui montent, derrière lui */
   dos(c,t,X){if(t<o.t0||t>o.tj+.1)return;const C=Z.C(Math.min(t,tl),X);o.S.forEach((s,i)=>{const a=o.t0+i*.15;coulee(c,s,C,{u0:ez(S01(t,a+.42,.5)),u1:ez(S01(t,a,.46)),w:11+4*H2(i,99),p:[lp(s[0],C[0],.12)+(i%2?30:-30),lp(s[1],C[1],.86)],t,seed:i*3+1});CD.bouffee(c,s[0],s[1]+3,t-a,64,30,(i*7+11)|0,{dur:.95,n:12})})},
-  /* la masse ; puis la garde du Veilleur la vide */
-  mil(c,t,X){const r=Z.r(t);if(t<o.t0||r<2)return;const C=Z.C(t,X),j=Z.j(t),vol=j>0&&j<1;if(vol){const E=[];for(let i=0;i<16;i++){const q=t-.012*i,p=Z.C(Math.max(tl,q),X);E.push([p[0]+(H2(i,101)-.5)*r*1.3,p[1]+(H2(i,102)-.5)*r*1.3,2+4*H2(i,103),i+t*9])}CD.grains(c,E,.8,.85)}
-   if(t>o.tc-.04){const k=S01(t,o.tc-.04,.16)*(1-S01(t,o.tp-.16,.16));for(let i=0;i<3;i++){const h=[-74,-6,58][i];coulee(c,C,RV.C,{u0:0,u1:ez(S01(t,o.tc-.04+i*.06,.2)),w:(9-i*1.4)*k,p:[lp(C[0],RV.C[0],.45),lp(C[1],RV.C[1],.5)+h],t:t*1.25,seed:i*5+2})}}
-   const Q=Z.C(t-.02,X);masse(c,t,C[0],C[1],r,vol?.24*Math.sin(PI*j):0,Math.atan2(C[1]-Q[1],C[0]-Q[0]))},
-  src:X=>(i,h,w)=>{const C=o.D||[404,322];return[C[0]+Math.cos(i*2.4)*34,C[1]+Math.sin(i*2.4)*24]}};return Z};
+  /* la masse se vide dans le jet qu'elle crache ; il s'écrase sur le dôme */
+  mil(c,t,X){const r=Z.r(t),C=Z.C(t,X);J.dos(c,t);if(t>tl)J.jet(c,t,[C[0]-r*.55,C[1]+r*.12]);if(t<o.t0||r<2)return;const k=S01(t,tl-.14,.14)*(1-S01(t,tl,.3));masse(c,t,C[0]+k*10,C[1],r,t>tl-.14&&t<tf?.12+.12*k:0,PI)},
+  dev:J.dev,src:J.src};return Z};
 /* place de la boule x s après le relâcher ; [2] sa taille, [3] sa profondeur (-1 derrière, 1 devant) */
 function placeRV(x,G){const s=RV.H-RV.TF,/* elle monte d'abord à côté de lui, sans passer devant lui ni devant sa lanterne, puis tourne */tour=x=>{const q=cl((x-.08)/(s-.08)),a=RV.n*PI*(.36*q+.64*q*q),e=1-(1-cl(x/.24))**2,z=Math.sin(a)*e;return[lp(RV.C[0],HX+6+Math.cos(a)*RV.Rx,ez(cl(x/.16))),lp(RV.C[1],HY+RV.y+Math.sin(a)*RV.Ry,e),1+.24*z,z]};
   if(x<=s)return tour(x);const v=cl((x-s)/RV.TF),k=.3*v+.7*Math.pow(v,2.4),S=tour(s),M=[S[0]+40,Math.min(S[1],G[1])-74],w=1-k;return[w*w*S[0]+2*w*k*M[0]+k*k*G[0],w*w*S[1]+2*w*k*M[1]+k*k*G[1],lp(S[2],1.08,v),1]}
@@ -177,7 +214,7 @@ function renvoi(c,t,tr,G,dv,R){const x=t-tr;if(x<0)return;R=R||27;const H=RV.H;
   CD.bouffee(c,G[0]+8,G[1]+34,d,72,66,71,{vx:70,dur:1.25,v:.66,n:18})}
 function dessVeilleur(c,t,p,X){for(const b of p.beats||[])if(b.k==='saut'){/* il retombe : la cendre saute sous ses pieds */CD.bouffee(c,HX+4,HY+4,t-b.t-SAUT[1],58,16,(b.t*13|0)%70,{dur:.75,n:10})}const v=veilleur(t,p);const dx=v.o.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
-  if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}return v}
+  if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0)LB.drawDome(c,HX,HY,{a:v.dome,t});return v}
 /* le dormeur, cuit : il respire par la forme. Deux recettes : entier (bras lointain sous la dune), ou en trois couches pour que son bras vive depuis SON épaule, sous l'épaulière.
    B pose du bras : hx, hy poignet ; am main ; s côté du coude ; sx, sy épaule qui roule ; f poing ; e doigts ; av 1 quand l'avant-bras passe devant la dune */
 const EP=[746,318],LB1=104,LB2=118;

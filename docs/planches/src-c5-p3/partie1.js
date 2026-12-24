@@ -29,7 +29,7 @@ const pA1=()=>{const T1=2.2,T2=3.58,O=ouvG3(4.3),F=GP.frappe;return{id:'barrebat
 
 /* ---- 2. chaîne puis barre ---- la crosse ramasse les fers du géant ; puis lui, de tout son poids */
 const pA2=()=>{const T1=2.95,H0=4.75,H1=H0+TEN,O=ouvV(7.05,{par:'vieux',g:'genou',gp:{la:3.8,lr:82}}),PR=GP.presse,lag=.13,cr={...PO.frappe,rot:.36,dy:17,ba:-3.75,br:66,st:-2.12,g:36},ti={...PO.arme,rot:-.2,dy:9,ba:-5.45,br:64,st:-4.45,g:66},la={...PO.frappe,rot:.32,dy:15,ba:-3.6,st:-1.98},
- so=[[448,453],[402,446],[352,461],[300,452]],KY=[[0,so],[1.55,so],[2.25,[[600,400],[560,470],[480,448],[430,455]],'out'],[2.58,[[610,400],[660,452],[600,458],[545,455]]],[T1-lag,[[390,438],[330,456],[255,444],[185,453]],'vif'],[T1+.08,[[380,436],[270,458],[150,440],[30,448]],'lin'],[T1+.5,[[420,430],[330,458],[220,446],[96,456]],'out'],[T1+.9,[[432,455],[350,449],[240,460],[120,455]]],[20,[[432,455],[350,449],[240,460],[120,455]]]];
+ so=[[448,453],[402,446],[352,461],[300,452]],KY=[[0,so],[1.55,so],[2.25,[[600,400],[560,470],[480,448],[430,455]],'out'],[2.58,[[610,400],[660,452],[600,458],[545,455]]],[T1-lag,[[390,438],[330,456],[255,444],[185,453]],'vif'],[T1+.08,[[380,436],[270,458],[150,440],[30,448]],'lin'],[T1+.5,[[440,430],[392,458],[310,446],[226,456]],'out'],/* il la ramène d'un coup sec : plus rien au sol là où le dôme va se lever */[T1+.9,[[486,455],[446,449],[404,460],[362,455]]],[20,[[486,455],[446,449],[404,460],[362,455]]]];
  return{id:'chainebarre',g:'Partie 1 · Côte à côte',lab:'Chaîne puis barre',len:11.2,beats:[{k:'saut',t:T1},{k:'tenir',c:H0,from:H0-.35,t:H1}],ouv:O,sec:[[T1-.05,4],[H0,11],[O.hit,8]],
  K:[[0,{x:GX3}],[T1-.3,{}],[T1+.3,armeG(660)],[H0-.62,E5(PR,{x:PR.x+110,rot:-.02,dy:16,gx:-20,gy:-262})],[H0-.4,E5(PR,{x:PR.x+104,rot:.03,dy:18,gx:0,gy:-262})],[H0,PR,'coup'],[H0+.18,E5(PR,{rot:PR.rot-.05,dy:42,eff:.8}),'out'],[H0+.65,E5(PR,{rot:PR.rot+.02,dy:36,eff:.6})],[H0+1.0,E5(PR,{rot:PR.rot-.06,dy:44,eff:1})],[H1-.05,E5(PR,{rot:PR.rot,dy:38,eff:.4})],[H1+.2,E5(PR,{x:PR.x+50,rot:-.06,dy:18,eff:0})],[H1+.75,recul(640,{deux:0,fd:0})],[O.tc,RG({x:GX3+16,rot:.04})],[O.hit,RG({x:GX3+16,rot:-.02,tr:-.1})],[O.hit+.4,RG({x:GX3+10,rot:-.12,dy:12,tr:-.18,fx:-196,fy:-190,fe:.9,ff:.2})],[O.hit+1.4,RG({x:GX3})]],
  A:[[0,g3(AX3)],[.6,{}],[1.25,{...cr,x:530}],[1.55,{...cr,x:530,rot:.4}],[2.25,{...ti,x:566}],[2.58,{...ti,x:572,rot:-.26}],[T1-.1,{...la,x:520},'vif'],[T1+.14,{...la,x:516,st:-1.8}],...repli(T1+.62,T1+1.1,XV-10),[H1,g3(XV-10)],...clesDev(O)],
@@ -37,7 +37,7 @@ const pA2=()=>{const T1=2.95,H0=4.75,H1=H0+TEN,O=ouvV(7.05,{par:'vieux',g:'genou
  dev(c,t,X){const w=t<1.52||t>T1+.36?null:X.A.crosse,P=CD.fouet(KY,t,lag,w,HY+2);CD.maillons(c,P,9.4,.52,{sol:HY+3});const e=P[P.length-1],q=P[P.length-3];c.save();c.translate(e[0],e[1]);c.rotate(Math.atan2(e[1]-q[1],e[0]-q[0])-PI/2);fer(c,1);c.restore();
   if(t>T1-.36&&t<T1+.9){const f=s=>{const p=CD.fouet(KY,s,lag,X.crosse(s),HY+2);return p[p.length-1]};CD.emporte(c,t,T1-.34,T1+.12,f,1.8,31)}CD.bouffee(c,150,HY+3,t-T1-.02,70,38,23,{vx:-60,dur:.9});presseFx(c,t,H0,H1)}}};
 /* la barre pèse sur la garde : étincelles chaudes, cendre qui glisse */
-const presseFx=(c,t,H0,H1)=>{if(t>H0&&t<H1+.3)for(let i=0;i<4;i++){const a=H0+i*.33;if(a>H1)break;CD.choc(c,GARDE[0]+20,GARDE[1]-40+i%2*62,t-a,.55,i+2);CD.bouffee(c,HX+20,HY+6,t-a,80,26,98+i,{vx:-60,dur:.8,n:10})}};
+const presseFx=(c,t,H0,H1)=>{if(t>H0&&t<H1+.3)for(let i=0;i<4;i++){const a=H0+i*.33;if(a>H1)break;/* sur la coque du dôme, jamais dedans */const p=surD(i%2?-.34:-.72,DOM.r+4),s=i%2?1:-1;CD.choc(c,p[0],p[1],t-a,.55,i+2);CD.bouffee(c,HX+s*(DOM.r+18),HY+7,t-a,64,26,98+i,{vx:s*50,dur:.8,n:10})}};
 
 /* ---- 3. cendre à deux ---- le géant fait sauter la cendre du plancher, le vieil homme la prend dans sa lanterne et la lance */
 const pA3=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=6.85,ta=sansFacile(7.95),T3=ta+.55,O=ouvG3(enFacile(7.75,9.4)),hx=530,F=GP.frappe,pl=plP(700),B={q:[706,HY+9],a:.12},Ch=chemin([468,HY+4],[HX,HY+5],7),
@@ -48,8 +48,8 @@ const pA3=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=
  A:[[0,g3(AX3)],[.5,{}],[1.3,{...PO.ouvert,x:hx,rot:-.12,la:4.0,lr:85,ec:10}],[tj-.3,{...PO.ouvert,x:hx+8,rot:-.24,la:4.2,lr:82,ec:16,dy:6,tx:.1}],[tj+.05,g3(hx-14,{rot:.24,la:3.5,lr:82,ec:18,dy:8}),'vif'],[tp,g3(hx-14,{rot:.18,la:3.5,lr:80,ec:16,dy:7})],[th-.06,g3(hx-8,{rot:.08,la:3.9,lr:70,ec:14,dy:6})],[th+.1,{...PO.touche,x:hx+24,rot:-.26,dy:13,la:4.5,lr:52,ba:-5.1,st:.12,tx:.34},'out'],...repli(th+.5,th+.9,XV-14),[T2+.2,g3(XV-14)],[ta-.62,{...PO.planteHaut,x:hx+26}],[ta-.17,{...PO.planteHaut,x:hx+20,rot:-.14,ba:-2.2,g:64}],[ta,{...PO.plante,x:hx+6,st:0},'vif'],[T3+.1,{...PO.plante,x:hx+6,st:0,rot:.14}],...abri(O,XV)],
  sol(c,t){sillonne(c,t,ta,T3,Ch,61,'sol')},
  dos(c,t,X){M.dos(c,t,X)},
- mil(c,t,X){M.mil(c,t,X);tenue(c,t,{tc,tp,tr,R:29,src:M.src(X)},false);renvoi(c,t,tr,X.At(th).tete,false,29);sillonne(c,t,ta,T3,Ch,61,'crete',62)},
- dev(c,t,X){tenue(c,t,{tc,tp,tr,R:29,src:M.src(X)},true);renvoi(c,t,tr,X.At(th).tete,true,29);
+ mil(c,t,X){M.mil(c,t,X);tenue(c,t,{tc,tp,tr,R:33,src:M.src},false);renvoi(c,t,tr,X.At(th).tete,false,33);sillonne(c,t,ta,T3,Ch,61,'crete',62)},
+ dev(c,t,X){M.dev(c,t);tenue(c,t,{tc,tp,tr,R:33,src:M.src},true);renvoi(c,t,tr,X.At(th).tete,true,33);
   for(const T of [c1,c2]){CD.bouffee(c,706,HY+9,t-T,140,46,(T*10)|0,{dur:1.1,n:24});CD.bouffee(c,470,HY+9,t-T-.06,200,56,(T*10+3)|0,{dur:1.2,n:26});poussiere(c,t,T,6,(T*4)|0,[380,840])}
   CD.emporte(c,t,T2-.24,T2+.02,X.bout,2,3);CD.bouffee(c,GARDE[0]+30,GARDE[1]+18,t-T2,44,50,26,{vx:80,dur:.9});{const g=X.At(ta).talon;CD.bouffee(c,g[0]-8,HY+4,t-ta,64,44,72,{dur:1,vx:-20})}}}};
 
