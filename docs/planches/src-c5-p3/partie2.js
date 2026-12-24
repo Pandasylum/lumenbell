@@ -20,7 +20,7 @@ const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.
 const plaques=(c,t,x,y,w,h,n,seed)=>{for(let i=0;i<n;i++){const T1=1.5+1.3*H2(i,seed),u=((t/T1)+H2(i,seed+1))%1,v=Math.max(0,(u-.18)/.82),X=x+(H2(i,seed+2)-.5)*w-v*22+Math.sin(v*5+i)*5,Y=y+(H2(i,seed+3)-.5)*30+h*v*v,z=(5+8*H2(i,seed+4))*cl(u*7)*(1-S01(v,.86,.14));if(z<.6)continue;c.save();c.translate(X,Y);c.rotate(i+v*(3+4*H2(i,seed+5)));const L=[[-z,-z*.2],[-z*.3,-z*.8],[z*.7,-z*.6],[z,z*.2],[z*.2,z*.7],[-z*.7,z*.5]];poly(c,L.map(q=>[q[0]+1.2,q[1]+1.8]),T('cendre',.04));poly(c,L,T('cendre',.34));poly(c,[L[0],L[1],L[2],[z*.1,0]],T('cendre',.72));c.restore()}};
 /* par-dessus le corps : cœur allumé, lumière au sol, et ce qui fuit de chaque brèche */
 function parure(c,p,t,amb,X,q){const G=X.G,s=X.P.s,n=p.blg?p.blg(t):3,o=p.ouvre?p.ouvre(t):ouvreDe(p.ouv,t),vie=p.vie?p.vie(t):1;if(vie<=.01)return;c.save();c.globalAlpha*=vie;c.translate(G.X,G.Y);c.scale(s,s);const R=(x,y)=>G.R([x,y+G.br]),k=R(-12,-222),sol=(X.P.Y-G.Y)/s;
-  CA.lueur(c,k[0],k[1],120+90*o,.5+.2*q+.2*o);if(o>.01)rayons(c,k[0],k[1],[2.5,2.95,3.4,3.9,4.5,1.9,.3,5.6],amb*1.4,300,.5*o);
+  /* point faible ouvert : son argent se retire dans la lanterne, l'or ressort sur l'acier sombre */const re=1-.8*(p.ouv&&!p.ouvre&&CHOCS.on?o:0);CA.lueur(c,k[0],k[1],120+90*o,(.5+.2*q+.2*o)*re);if(o>.01)rayons(c,k[0],k[1],[2.5,2.95,3.4,3.9,4.5,1.9,.3,5.6],amb*1.4,300,.5*o*re);
   c.save();c.translate(0,sol);c.scale(1,.16);{const g=c.createRadialGradient(-60,20,10,-60,20,250);g.addColorStop(0,'rgba(222,228,233,'+(.3+.12*q+.05*(n-3))+')');g.addColorStop(1,'rgba(201,206,211,0)');c.fillStyle=g;c.fillRect(-320,-240,520,520)}c.restore();
   if(n>3){const a=R(66,-246);CA.lueur(c,a[0],a[1],92,.42+.16*q);rayons(c,a[0]+6,a[1],[-.95,-.35,.2,.72],amb,250,.42);plaques(c,amb,a[0]+16,a[1]+44,90,-a[1]-30+sol,11,41)}
   if(n>4){const a=R(-64+X.P.tx,-352+X.P.ty);CA.lueur(c,a[0],a[1],66,.34+.12*q);rayons(c,a[0],a[1],[-2.75,-2.2,-1.62,2.9],amb+3,210,.36)}
@@ -49,7 +49,7 @@ const clesCA=(O,x0,fin,R)=>{R=R||RC;const h=O.gros?1.5:1.0,tc=O.op-.12,K=[[O.to+
 function dessCoeur(c,t,o,X){const L=X.L,A=X.sil&&!o.seul?X.sil(o.op-.12,'lant'):X.Gt(o.tc).coeur,P=X.G.coeur;lueur(c,t,o.to+.05,o.op-.12,L,A,90);
   {const d=t-(o.op-.12);if(d>=0&&d<.9){avale(c,A,d);CD.bouffee(c,A[0],A[1]+30,d,46,46,61,{vx:20,dur:.8,n:8});
     /* sa lumière est happée par la lanterne */const G=[];for(let i=0;i<(o.seul?0:46);i++){const w=cl((d-.05-.22*H2(i,1))/.42);if(w<=0||w>=1)continue;const e=w*w,a=H2(i,2)*TAU,r=70*H2(i,3)*(1-e);G.push([lp(A[0],P[0],e)+Math.cos(a)*r,lp(A[1]-10,P[1],e)+Math.sin(a)*r-30*Math.sin(PI*w),2+3*H2(i,4),i+t*8])}c.save();CD.grains(c,G,1,.95);c.restore();if(d<.55&&!o.seul)lien(c,t,P,[lp(A[0],P[0],ez(cl(d/.5))),lp(A[1],P[1],ez(cl(d/.5)))],1-cl(d/.55),9)}}
-  failleOuv(c,t,o,P,coeur2,.1,1.16);if(o.manque)return;
+  failleOuv(c,t,o,X,coeur2,0,o.op-.1);if(o.manque)return;
   if(!o.gros){const a=S01(t,o.ts,o.hit-o.ts),b=S01(t,o.ts+.1,.26);if(a>0&&b<1){const q=arc(L,P,18);LB.fx.ruban(c,v=>q(v)[0],v=>q(v)[1],b,a,1.25,t,RUBO);if(a<1){const p=q(a);LB.fx.etoile(c,p[0],p[1],17,6,t*8,'#fffaf0',.34)}}}
   else if(!contre5(c,t,o,X,P,'devant')){const e=t-o.ts;if(e>0&&e<3)large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)});dansEclair(c,t,o,P,X.corps)}
   const d=t-o.hit;if(d>=0&&d<1.8){const k=o.gros?1.8:1.1;touche5(c,P,d,k);LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),160*k,'#ffd58a',11);LB.fx.gerbe(c,P[0]+10,P[1],cl(d/1.3),Math.round(18*k),200*k,T('argent',.96),13);

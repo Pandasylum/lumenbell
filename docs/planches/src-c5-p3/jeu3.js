@@ -58,7 +58,7 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   /* les pas de chacun restent dans la cendre */if(!p.sansG&&p.f&&p.f.pas)traces(c,t,pasG(p));if(V&&p.pasA)traces(c,t,p.pasA);traces(c,t,pasV(p));
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const vieil=(c)=>{const v=(V.x-Vv.x)/.04,vent=(V.vent||0)+cl(-v/420)*70-cl(v/420)*26,g=X.A,h=AV.geo(Vv);AV.draw(c,Object.assign({},V,{vent,bl:p.bla==null?2:p.bla,ch:o&&o.par==='vieux'?chaudDe(t,o):0}),amb,{v,bal:cl(Math.abs(g.lant[0]-h.lant[0])/.04/700)*Math.sign(g.lant[0]-h.lant[0])*.7})};
-  const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:typeof p.barreFond==='function'?p.barreFond(t):p.barreFond};
+  const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:typeof p.barreFond==='function'?p.barreFond(t):p.barreFond,/* les cinématiques, déjà validées, la prendront une fois la planche jugée */lanterne:CHOCS.on?(c,x,y,s,k,o)=>LF.draw(c,x,y,s,{a:o.a,t:o.t,k,halo:o.halo}):null};
   if(ca)Object.assign(o3,habit(p,t,amb,X,pls));if(p.sansLame&&t>p.sansLame)o3.sansBarre=1;
   const cache=p.sansA===1||typeof p.sansA==='function'&&p.sansA(t);if(p.milieu)o3.milieu=z=>p.milieu(z,t,X);else if(V&&!cache&&der)o3.milieu=z=>vieil(z);
   if(X.S&&X.S.av<.5&&X.S.a>.01){CA.lueur(c,X.S.x,X.S.y-X.S.haut-110,190,.34*X.S.a*(X.S.lant==null?1:X.S.lant));SIL.draw(c,X.S,amb,X.S);if(X.S.ef>.05&&X.S.lant!==0)lumen(c,X.sil(t,'lant'),X.S,amb)}
