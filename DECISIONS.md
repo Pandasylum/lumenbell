@@ -193,3 +193,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Tenirs et vortex, gardés pour tous les chapitres : règle commune `LB.tenir`, un robot (`tests/tenirs.js`) joue chaque tenir de six façons, le chapitre modèle naît conforme ; 1 s de calme au début de toutes les phases · docs/decisions/2026-12-23-controle-tenirs.md
 - 2026-12-24 · Terrain d'entraînement : la cour des novices s'ouvre depuis le tutoriel, neuf gestes à essayer sur un mannequin, « Rester en place » devient « Feinte », succès « Souvenir de jeunesse » · docs/decisions/2026-12-24-entrainement.md
 - 2026-12-24 · Tableau des temps des sorts, C1 à C4 : page où Kevin change un temps, revoit le sort et copie ses changements · docs/decisions/2026-12-24-tableau-des-temps.md
+- 2026-12-24 · Cour d'entraînement : Vharos plus jeune surveille le novice au pied de la tour, réagit à ses gestes, ne parle pas et ne sursaute jamais · docs/decisions/2026-12-24-vharos-cour.md
