@@ -509,3 +509,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Accessibilité : une petite animation montre ce que change chaque réglage quand tu le touches.
 
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
+
+- Démo (en préparation, rien en ligne) : une version à part avec le hub, le Tutoriel et le Chapitre I, sans rien du reste dans ses fichiers.

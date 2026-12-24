@@ -134,13 +134,17 @@ def with_sounds(doc, snd):
     return doc
 
 
-def build(cid):
+def build(cid, patch=None, out=None):
+    """patch(source) et out (dossier) : la version demo (build/demo.py)."""
     assert cid in chapters(), f"chapitre inconnu '{cid}' (connus : {chapters()})"
     cfg = json.loads((assemble.CH_DIR / cid / "chapter.json").read_text(encoding="utf-8"))
     assert cfg["id"] == cid, cfg
     dist, zpath, title = ROOT / cfg["dist"], ROOT / cfg["zip"], cfg["title"]
     fonts = (ROOT / "build/fonts.css").read_text(encoding="utf-8")
     s = source(cid)
+    if patch:
+        dist, zpath = out / cid / "index.html", out / (cid + ".zip")
+        s = patch(s)
     # meta retiree (propre a l'hebergeur d'artefacts, sans effet ailleurs)
     s = cut(s, '<meta name="claude:viewport-fit-sides" content="cover">\n', "")
     # polices integrees (hors connexion) a la place de Google Fonts
