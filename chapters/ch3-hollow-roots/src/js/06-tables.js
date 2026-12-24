@@ -229,3 +229,6 @@ const DY3_T={k:1,monte:.7,lisse:.18,
   souche:{vein:.9,dig:1,coude:[26,14],open:.5,f:3.1},
   cerf:{neck:-.24,head:-.12,toss:-.2,f:3.4,drop:9,bx:-10,ear:.8,jaw:.5,vein:.4},
   cam:{vers:.7,haut:130},gerbe:{1:[690,400],2:[720,300],3:[690,300],4:[640,330]}};
+/* contres de rage et d'ultime sans foudre (29-contres-rage.js), en s depuis le départ du contre. coups : les chocs, aux instants du jeu (hitRage, P2.big.hit, SP.p3a / p3b.riposte.hit et CT.b2) */
+const GC3_T={cerf:{coups:[.9,1.24,1.58],trait:[.1,.46],recule:[.4,.62],sonne:[.78,1.12,1.46],eteint:[2.3,3.3],fin:4.6},souche:{coups:[.9,1.24,1.58],racine:[.3,.86],eteint:[1.95,2.3]},
+  chef:{coups:[1.25,1.44,1.62,1.82],casse:[.72,.84,.96,1.08],vol:.3},egares:{coups:[1.25,1.42,1.58,1.75,1.92],meche:[.24,.8],voute:[.78,1.2],mur:[1.22,1.6,2.05,2.75]}};

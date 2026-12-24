@@ -385,14 +385,14 @@ function drawScene(ctx2,now){
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
-  const sh=S.shake>0&&LB.access.get('shake')?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);DY3.cam(X,now);if(S.ph===1){decor(X,W,H,now,{});CTN.voile()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
+  const sq=Math.max(S.shake,GC3.secousse(now)),sh=sq>0&&LB.access.get('shake')?Math.sin(now*90)*sq*.3:0,gc=GC3.cadre(now);
+  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(S.ph===1){decor(X,W,H,now,{});CTN.voile()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
   else if(S.ph===3){D3.draw(X,now)}
   else{bandIds(now);ov=enFin(1)?FIN1.ov(now):bossOv(now);
   drawBack(now);
-  drawBoss(now,ov,actors(now));
+  {const u=GC3.u('egares',now),fn=()=>drawBoss(now,ov,actors(now));if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
   rageMid(now);const L=drawHero(now);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
@@ -402,6 +402,6 @@ function drawScene(ctx2,now){
   drawCue(now);DY3.braises(X);X.restore();
   X.setTransform(k,0,0,k,0,0);
   const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');X.fillStyle=vg;X.fillRect(0,0,W,H);
-  drawOver(now)
+  GC3.apres(X,now);drawOver(now)
   /* le nom du boss à la fin de chaque entrée (planche entrées, 22 déc.) */
   if(S.mode==='intro'){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}

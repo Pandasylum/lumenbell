@@ -114,7 +114,8 @@ function sfxStep(){idleSfx();
     if(!z.ag[i]&&gt>=a+A.walk+A.roots){z.ag[i]=1;sfx('awaken')}}
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar)sfx('rage')}
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);if(S.cfx&&(S.cfx.kind==='r1'||S.cfx.kind==='r2'))sfx('thunder');if(m!=='ko'){sfx('bossHit');sfx('egareHurt')}}   /* tonnerre : contres de rage (foudre) seulement */
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=S.cfx&&COUNTER[S.cfx.kind];if(k)sfx(k);if(S.cfx&&S.cfx.kind==='r2')sfx('thunder');if(m!=='ko'){sfx('bossHit');sfx('egareHurt')}}   /* tonnerre : rage 2 (foudre) seulement ; la rage 1 a ses propres sons (GC3S) */
+  gcSfx(z);
   /* rage : la nuit tombe (voile ; procession : la cloche fêlée sonne), la voûte de ronces casse et tombe après la foudre */
   {const r=S.ser&&S.ser.rage?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st;z.rvB=r.rage===2&&!r.fin}
    if(z.rvT!=null&&gt>=z.rvT+RGT.veil.r2[0]){if(z.rvB)sfx('towerBell');z.rvB=false}
@@ -159,7 +160,13 @@ function ctrSfx2(z){const cf=S.cfx,B=SP.p2.branch,H=SP.p2.big.hit;
   const at=a=>a==='w0'?B.whack[0]:a==='w1'?B.whack[1]:a==='f'?B.fall:a==='u'?B.ult:a==='uf'?B.ult+B.fall:a;
   const run=(key,t0,L)=>{if(t0==null)return;const u=gt-t0-H;L.forEach(([a,k],j)=>{const id=key+j,v=at(a);if(u>=v&&!z.br[id]){z.br[id]=1;if(u-v<.25)sfx(k)}})};
   z.br=z.br||{};run('a',S.brk.r1,BR2S.r1);run('b',S.brk.r2,BR2S.r2);if(S.mode==='ko'&&S.brk.r2==null)run('c',S.koT,BR2S.ult)}
-const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : la grande foudre (tonnerre) ; en phase III tous les contres portent une foudre, donc tous tonnent (9 déc.) */
+/* contres sans foudre (29-contres-rage.js), aux instants de l'image (GC3_T) : [s depuis le départ du contre, effet, force] */
+const GC3S=(T=>({egares:[[T.egares.meche[0],'ignite'],[T.egares.voute[0],'burn'],...T.egares.coups.flatMap((a,i)=>[[a,i%2?'barkBreak':'rootsBreak',i?.8:1],[a+.03,'fall',.7]])],
+  chef:[...T.chef.casse.map(a=>[a,'barkBreak',.8]),...T.chef.coups.map((a,i)=>[a,i%2?'barkBreak':'rootsBreak',i?.8:1]),[T.chef.coups[0]+.02,'staff']],
+  souche:[[T.souche.racine[0],'ignite'],[T.souche.racine[1]-.2,'burn'],[T.souche.coups[0],'split'],[T.souche.coups[1],'barkBreak'],[T.souche.coups[2],'split'],[T.souche.coups[2]+.02,'rootsBreak']],
+  cerf:[...T.cerf.sonne.flatMap((a,i)=>[[a,'crack',[1,1,1.3][i]],[a,'towerBell',[1.6,1.6,2.2][i]]]),[T.cerf.sonne[0]+.06,'feuilles'],[T.cerf.coups[0],'barkBreak'],[T.cerf.coups[1],'barkBreak'],[T.cerf.coups[2],'rootsBreak']]}))(GC3_T);
+function gcSfx(z){const q=GC3.quel(gt);if(!q)return;if(z.gc!==S.cfx){z.gc=S.cfx;z.gcn={}}GC3S[q[0]].forEach(([a,k,v],j)=>{if(q[1]>=a&&!z.gcn[j]){z.gcn[j]=1;if(q[1]-a<.25)sfx(k,v)}})}
+const BIGCN={rage:1,ult:1};   /* contres de rage et ultime ; le tonnerre seulement où la foudre tombe : les rages */
 let ENT2L=null;
 function sfxStep2(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},gs:{},q:[]});
@@ -189,12 +196,12 @@ function sfxStep2(){
   {const r=S.ser&&S.ser.rage&&S.ser.b0!=null?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.b0+RGT.v2[r.fin?'fin':r.rage===1?'r1':'r2'][0]+.4}
    if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}
    const c=S.cfx;if(c&&c.ser&&c.ser.rage&&!c.ser.fin&&z.rf!==c&&gt>=c.t0+SP.p2.big.hit+.4){z.rf=c;sfx('rootsBreak')}}
-  ctrSfx2(z);
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
+  ctrSfx2(z);gcSfx(z);
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn]){if(S.cnt.cn==='rage')sfx('thunder');sfx('chefCry')}else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')finSfx2(z)}
 /* fin de la phase II : la foudre, les ronces, le cri, le bâton dans la souche, la chute, les pas, le dernier coup qui ne part pas, les genoux, le bâton au sol, les profondeurs (instants : SP.p2.fin) */
-const FIN2_S=(F=>[[SP.p2.big.hit,'thunder'],[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
+const FIN2_S=(F=>[[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
   [F.sol+.75,'chefEffort2'],[F.pas1[1],'staff'],[F.pas2[1],'staff'],[F.arme-.3,'chefCall'],[F.perd,'chefMoan'],[F.genou,'kneel'],[F.genou+.02,'fall'],[F.baton[1],'staff'],[F.sous,'deep']].sort((a,b)=>a[0]-b[0]))(SP.p2.fin);
 function finSfx2(z){const u=gt-S.koT;z.f2=z.f2||0;while(z.f2<FIN2_S.length&&u>=FIN2_S[z.f2][0])sfx(FIN2_S[z.f2++][1])}
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
@@ -230,7 +237,7 @@ function rageCue3(z){const r=S.ser&&S.ser.rage&&S.ser.th.length&&RAGE3CUE[S.ser.
   if(z.rq!==r){z.rq=r;z.rqL=RAGE3CUE[r.th[0].sp]();z.rqD={}}const u=gt-r.th[0].st;
   z.rqL.forEach(([a,k],j)=>{if(u>=a&&!z.rqD[j]){z.rqD[j]=1;if(u-a<.25)sfx(k)}})}
 /* mort du cerf (planche c3-cerf-fin), aux instants de l'image : [s depuis le contre, effet, volume]. Son dernier brame est muet : un souffle, jamais de voix */
-const FIN3CUE=(F=>[[F.b3,'thunder',.8],[F.pose,'hoof'],[F.pose,'fist',.7],[F.pose+.75,'hoof',.6],[F.brame+.3,'idleDeer',.8],[F.l1,'barkBreak',.7],[F.l2,'barkBreak',.8],[F.l3,'rootsBreak',.7],[F.lant,'lantFall'],[F.lant+.28,'lantFall',.5],
+const FIN3CUE=(F=>[[F.pose,'hoof'],[F.pose,'fist',.7],[F.pose+.75,'hoof',.6],[F.brame+.3,'idleDeer',.8],[F.l1,'barkBreak',.7],[F.l2,'barkBreak',.8],[F.l3,'rootsBreak',.7],[F.lant,'lantFall'],[F.lant+.28,'lantFall',.5],
   [F.genou,'fist',.7],[F.flanc,'deerFall'],[F.flanc+.12,'feuilles'],[F.tete,'fist',.5],[F.tete+.35,'idleDeer',.6],[F.pousse,'sprout',.7],[F.pousse+1,'sprout',.5],[F.marche[0]+.3,'stepLeaf'],[F.marche[0]+.85,'stepLeaf'],[F.marche[0]+1.4,'stepLeaf'],[F.marche[0]+1.95,'stepLeaf']]
   .concat(Array.from({length:F.glasN},(_,i)=>[F.glas+i*F.glasP,'knell'])))(SP.p3b.ultc.f);
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
@@ -264,8 +271,8 @@ function sfxStep3(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar){sfx('rage');sfx(S.part===2?'deerCall':'stumpRoar')}}   /* le rugissement de la rage : la souche rugit, le cerf brame (comme le cri du C1) */
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  ctrSfx(z);
-  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
+  ctrSfx(z);gcSfx(z);
+  if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);if(S.cnt.cn==='rage')sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='trans'){const n=gt-S.transT-SP.p3a.riposte.hit;z.en=z.en||{};if(n>0)ENTSON(z,n,NAISL)}
   if(m==='ko'){const u=gt-S.koT;z.fd=z.fd||{};FIN3CUE.forEach(([a,k,v],j)=>{if(u>=a&&!z.fd[j]){z.fd[j]=1;if(u-a<.25)sfx(k,v)}})}}
