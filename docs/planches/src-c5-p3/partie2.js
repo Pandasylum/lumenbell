@@ -58,13 +58,13 @@ function dessCoeur(c,t,o,X){const L=X.L,A=X.sil&&!o.seul?X.sil(o.op-.12,'lant'):
 const naitre=(c,t,a)=>{const u=S01(t,a+1.2,1.6);if(u<=0||u>=1)return;c.save();c.globalAlpha*=Math.sin(PI*u);for(let i=0;i<7;i++){const x=790+(i-3)*20,L=[];for(let j=0;j<=12;j++){const v=j/12;L.push([x+Math.sin(v*5+t*2.4+i*1.6)*(16-8*v)+(840-x)*v*.7,HY-v*300*ez(cl(u*1.6))])}ligne(c,L,T_A(i%2?1:.8,.2),16-i);ligne(c,L,T_A(1,.55),2.2)}c.restore()};
 
 /* ---- 1. coup et écho ---- */
-const pB1=()=>{const T1=2.3,T2=3.8,O=ouv(4.65),F=GL.frappe;return{id:'coupecho',g:'Partie 2 · Cendre-Argent',lab:'Coup et écho',len:9.6,ca:1,beats:[{k:'tap',t:T1,f:1.5},{k:'tap',t:T2,f:1.3}],ouv:O,base:CA3,sec:[[T1,10],[T2,6],[O.tc,4],[O.hit,9]],
+const pB1=()=>{const T1=2.3,T2=3.66,O=ouv(4.5),F=GL.frappe;return{id:'coupecho',g:'Partie 2 · Cendre-Argent',lab:'Coup et écho',len:9.6,ca:1,beats:[{k:'tap',t:T1,f:1.5},{k:'tap',t:T2,f:1.3}],ouv:O,base:CA3,sec:[[T1,10],[T2,6],[O.tc,4],[O.hit,9]],
  K:[[0,CA3],[.3,{}],[.95,armeG(F.x+66,{lame:1})],...COUPS(T1,F),[T1+.6,E5(F,{x:F.x+12,rot:F.rot+.12,dy:24,tr:-.1})],[T2+.1,E5(F,{x:F.x+18,rot:F.rot+.16,dy:22})],...clesCA(O,CA3.x)],
  S:[[0,SR],...silCoup(T2,SF),...silO(O,SF)],
  dev(c,t,X){CD.emporte(c,t,T1-.24,T1+.02,X.bout,2.2,3);traceS(c,t,T2,X);CD.bouffee(c,GARDE[0]+32,GARDE[1]+18,t-T1,50,56,26,{vx:80,dur:1});CD.bouffee(c,GARDE[0]+22,GARDE[1]+12,t-T2,34,44,6,{vx:60,dur:.9})}}};
 
 /* ---- 2. double fauche ---- la lame rase la dalle ; la crosse repasse sur la même trace */
-const RASE={...PO.frappe,rot:.36,dy:17,ba:-3.75,br:66,st:-2.12,g:88},SR0=silA(RASE,446,HY+3),SR1=silA({...RASE,rot:.42,ba:-3.62,st:-2.0},HX+34,HY+3),SR2=silA({...RASE,rot:.44,ba:-3.6,st:-1.96},HX-26,HY+2),
+const RASE={...PO.frappe,rot:.36,dy:17,ba:-3.75,br:66,st:-2.12,g:36},SR0=silA(RASE,446,HY+3),SR1=silA({...RASE,rot:.42,ba:-3.62,st:-2.0},HX+34,HY+3),SR2=silA({...RASE,rot:.44,ba:-3.6,st:-1.96},HX-26,HY+2),
   fauche=(Ts,T1,x)=>[[Ts-.72,E5(GP.arme,{x:GL.ras0.x+20})],[Ts-.24,E5(GP.arme,{x:GL.ras0.x+26,rot:.2,dy:16})],[Ts-.11,E5(GP.haut,{x:GL.ras0.x+14})],[Ts,GL.ras0,'coup'],[Ts+.12,E5(GL.ras0,{rot:GL.ras0.rot-.05,dy:42})],[T1,GL.ras1],[T1+.2,GL.ras2,'out'],[T1+.5,E5(GL.ras2,{dy:40})]],
   silFauche=(Ts,T1)=>[...sort(Ts-1.16,{...PO.traine,x:SR0.x+70,haut:SR0.haut,s:SZ,bas:92}),[Ts-.22,{...PO.traine,x:SR0.x+82,rot:-.12}],[Ts,SR0,'vif'],[T1,SR1],[T1+.2,SR2,'out'],[T1+.5,{...SR2,rot:.36}]],
   sillonF=(c,t,Ts,T1,P,sd)=>{const u=S01(t,Ts+.1,T1+.08-Ts);if(u>0)CD.sillon(c,P,Math.pow(u,1.15),t,sd,{al:1-S01(t,T1+2.2,1.2)})},
@@ -137,7 +137,7 @@ const pBR2=()=>{const A1=3.4,Ts=4.55,A2=5.03,H0=6.95,H1=H0+TEN,A4=9.6,A5=10.95,O
  dev(c,t,X){eclosion(c,(t-1.55)*1.2,X.Gt(1.55).coeur,.26);poussiere(c,t,1.6,8,3,[540,800]);traceS(c,t,A1,X,2);CD.emporte(c,t,Ts-.24,Ts+.02,X.bout,2.4,3);creteF(c,t,Ts,A2,X.bout,78,33,396);vagueDe(c,t,H0-.62,H0,H1,1,GV);CD.emporte(c,t,A4-.24,A4+.02,X.bout,2.6,7);traceS(c,t,A5,X,2.4,8);for(const [T,k] of [[A1,48],[A4,64],[A5,60]])CD.bouffee(c,GARDE[0]+32,GARDE[1]+16,t-T,k*.8,k,(T*7)|0,{vx:80,dur:1});CD.bouffee(c,FL.x,HY+6,t-A5-.05,110,40,75,{dur:1});{const G=X.Gt(O.hit+.03);casseCA(c,t,O.hit,[G.tete[0]-6,G.tete[1]+50],15,67)}}}};
 
 /* ---- le relais, Difficile ---- l'écho passe devant : c'est elle qui ouvre, lui qui répond */
-const pBRel=()=>{const A1=2.3,Ts=3.45,A2=3.93,A3=5.55,ta=6.7,A4=7.22,O=ouv(8.1,{faux:1,ef:.24}),F=GL.frappe,C1=chemin([396,HY+6],[92,HY+6],33),Ch=chemin([470,HY+5],[HX,HY+6],51);return{id:'relais2',g:'Difficile',lab:'Le relais',len:13.8,ca:1,beats:[{k:'tap',t:A1,f:1.3},{k:'saut',t:A2},{k:'tap',t:A3,f:1.5},{k:'saut',t:A4}],ouv:O,base:CA4,blg:()=>4,sec:[[A1,6],[Ts,10],[A3,10],[ta,8],[O.tc,4],[O.hit,9]],
+const pBRel=()=>{const A1=2.38,Ts=3.45,A2=3.93,A3=5.55,ta=6.6,A4=7.12,O=ouv(8.1,{faux:1,ef:.24}),F=GL.frappe,C1=chemin([396,HY+6],[92,HY+6],33),Ch=chemin([470,HY+5],[HX,HY+6],51);return{id:'relais2',g:'Difficile',lab:'Le relais',len:13.8,ca:1,beats:[{k:'tap',t:A1,f:1.3},{k:'saut',t:A2},{k:'tap',t:A3,f:1.5},{k:'saut',t:A4}],ouv:O,base:CA4,blg:()=>4,sec:[[A1,6],[Ts,10],[A3,10],[ta,8],[O.tc,4],[O.hit,9]],
  K:[[0,CA4],[.6,{}],[A1-.5,E5(CA4,{x:690,rot:.04,dy:8})],[Ts-1.2,armeG(GL.ras0.x-10,{lame:1})],...fauche(Ts,A2),[A3-1.0,armeG(F.x+60,{lame:1})],...COUPS(A3,F),[A3+.6,E5(F,{x:F.x+12,rot:F.rot+.12,dy:24,tr:-.1})],[A4,E5(F,{x:F.x+18,rot:F.rot+.16,dy:22})],...clesCA(O,CA3.x,0,CA4)],
  S:[[0,SRe],...silCoup(A1,SV),...rentre(A1+.5),...sort(ta-1.2,{...PO.planteHaut,x:SP0.x+16,haut:SP0.haut+14,s:SZ,bas:92}),[ta-.17,{...PO.planteHaut,x:SP0.x+18,haut:SP0.haut+22,rot:-.14,ba:-2.2,g:64}],[ta,SP0,'vif'],[A4+.1,{...SP0,rot:.16}],...silO(O,{x:SP0.x-30,haut:SP0.haut},[[O.op+.14,{...SRe,a:0}],[O.hit+1.5,{a:0}],[O.hit+2.3,SRe]])],
  sol(c,t){sillonF(c,t,Ts,A2,C1,33);sillonne(c,t,ta,A4,Ch,51,'sol')},mil(c,t){sillonne(c,t,ta,A4,Ch,51,'crete',78)},

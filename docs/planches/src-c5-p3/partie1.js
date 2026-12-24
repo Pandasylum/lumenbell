@@ -22,7 +22,7 @@ const pEntree3=()=>{const as={sol:1,dy:44,rot:.1,ec:0,p1:-34,p2:-30,la:2.6,lr:44
  dev(c,t,X){poussiere(c,t,4.15,6,4,[600,800]);CD.bouffee(c,690,HY+10,t-3.4,150,40,57,{dur:1.3,n:22});CD.bouffee(c,624,HY+9,t-6.35,120,44,56,{dur:1.2,n:22})}}};
 
 /* ---- 1. barre puis bâton ---- */
-const pA1=()=>{const T1=2.2,T2=3.9,O=ouvG3(4.62),F=GP.frappe;return{id:'barrebaton',g:'Partie 1 · Côte à côte',lab:'Barre puis bâton',len:9.8,beats:[{k:'tap',t:T1,f:1.4},{k:'tap',t:T2}],ouv:O,sec:[[T1,9],[T2,5],[O.hit,9]],
+const pA1=()=>{const T1=2.2,T2=3.58,O=ouvG3(4.3),F=GP.frappe;return{id:'barrebaton',g:'Partie 1 · Côte à côte',lab:'Barre puis bâton',len:9.8,beats:[{k:'tap',t:T1,f:1.4},{k:'tap',t:T2}],ouv:O,sec:[[T1,9],[T2,5],[O.hit,9]],
  K:(()=>{const Z=clesPro(O,GX3,XC),K=[[0,{x:GX3}],[.35,{}],[.95,armeG(F.x+90)],...COUPS(T1,F),[T1+.62,recul(F.x+84)],[T1+1.35,RG({x:GX3})],...Z];K.plante=Z.plante;return K})(),
  A:[[0,g3(AX3)],[.3,{}],...repli(1.0,1.55,XV-20),[T1+.15,g3(XV-20)],[T1+.7,g3(610,{rot:.2,dy:8,vent:16,la:3.6})],...crosseA(T2,PO.frappe,XF),...abri(O,XV)],
  dev(c,t,X){CD.emporte(c,t,T1-.24,T1+.02,X.bout,2,3);CD.emporte(c,t,T2-.24,T2+.02,X.crosse,1.2,5);CD.bouffee(c,GARDE[0]+30,GARDE[1]+18,t-T1,44,50,26,{vx:80,dur:.9});CD.bouffee(c,GARDE[0]+18,GARDE[1]+10,t-T2,24,34,6,{vx:52,dur:.8,n:8})}}};
@@ -61,7 +61,7 @@ const pAM=()=>{const T1=2.0,O=ouvV(2.95,{manque:1,par:'vieux',gp:{la:3.3}}),F=GP
 const casseG=(c,t,h,p,n,seed)=>{eclats(c,p[0],p[1],t-h-.03,n,seed,{dx:-.1,k:1.1});CD.bouffee(c,p[0],p[1]+20,t-h-.04,96,80,seed+1,{dur:1.4,n:24})};
 
 /* ---- rage 1 ---- ils ne reculent plus : à chaque coup de l'un, l'autre est déjà parti */
-const pR1=()=>{const A1=2.9,ta=3.98,A2=4.5,A3=sansFacile(6.0),H0=sansFacile(7.55),H1=H0+TEN,A5=sansFacile(10.4),O=ouvG3(enFacile(5.9,11.2),{gros:1}),F=GP.frappe2,M=GP.manche,PR=GP.presse,hx=536,Ch=chemin([468,HY+4],[HX,HY+5],17);
+const pR1=()=>{const A1=2.9,ta=3.98,A2=4.5,A3=sansFacile(5.87),H0=sansFacile(7.55),H1=H0+TEN,A5=sansFacile(10.4),O=ouvG3(enFacile(5.9,11.2),{gros:1}),F=GP.frappe2,M=GP.manche,PR=GP.presse,hx=536,Ch=chemin([468,HY+4],[HX,HY+5],17);
  return{id:'rage1a',g:'Partie 1 · Rages',lab:'Rage 1 · Côte à côte',len:18.4,beats:[{k:'tap',t:A1,f:1.6},{k:'saut',t:A2},{k:'tap',t:A3,f:1.3},{k:'tenir',c:H0,from:H0-.35,t:H1},{k:'tap',t:A5,f:1.5}],ouv:O,nuit:nuitDe(.6,O.hit+.8,.26),blg:t=>t>O.hit+.03?3:2,sec:[[1.35,6],[A1,12],[ta,6],[A3,7],[H0,9],[A5,8],[O.hit,17]],
  K:(()=>{const Z=clesPro(O,GX3,XC),K=[[0,{x:GX3}],[.3,{}],[.9,RG({x:GX3+8,rot:.12,dy:4,tr:.24,ty:-16,eff:.2,ar:.16,ay:-12,by:-10,br:-.14,fx:-196,fy:-190,ff:.2,fe:.8})],[1.35,RG({x:GX3-14,rot:-.16,dy:22,tr:-.2,ty:6,eff:.9,fx:-180,fy:-130,ff:1,fe:0})],[1.75,armeG(GX3-20,{eff:0,deux:0})],...COUPS2(A1,F),[A1+.62,recul(F.x+94,{deux:0,fd:0})],[A3-.8,recul(690)],[A3-.34,{x:M.x+58,rot:.1,dy:12,ec:22,gx:62,gy:-262,ba:-.12,pg:170,n1:104,n2:104,tr:.02,by:-10,br:-.2}],[A3-.24,{x:M.x+56,rot:.13,gx:70,gy:-266,ba:-.06,pg:176}],[A3,M,'coup'],[A3+.14,E5(M,{x:M.x+8,rot:M.rot+.05}),'out'],
   [H0-.62,E5(PR,{x:PR.x+110,rot:-.02,dy:16,gx:-20,gy:-262})],[H0-.4,E5(PR,{x:PR.x+104,rot:.03,dy:18,gx:0,gy:-262})],[H0,PR,'coup'],[H0+.18,E5(PR,{rot:PR.rot-.05,dy:42,eff:.8}),'out'],[H0+.65,E5(PR,{rot:PR.rot+.02,dy:36,eff:.6})],[H0+1.0,E5(PR,{rot:PR.rot-.07,dy:46,eff:1})],[H1-.05,E5(PR,{rot:PR.rot,dy:38,eff:.4})],[H1+.3,E5(PR,{x:PR.x+110,rot:-.1,dy:24,eff:0})],[H1+.85,recul(GX3-20,{deux:0,fd:0})],[A5,RG({x:GX3})],...Z];K.plante=Z.plante;return K})(),plantes:null,
