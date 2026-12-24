@@ -493,3 +493,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C3 : la boule du chef tourne autour de toi au bout de sa chaîne ; tiens, elle remplit le vortex, relâche et elle repart dans sa tête. Un raté brise toujours le dôme.
 - C1 : une seconde pour respirer avant la première attaque de la Fonderie et du Clocher, comme dans les autres chapitres.
 - C4 : bouton gardé en avance, le dôme absorbe l'étoile et l'ombre dès qu'elles t'entourent ; pris trop tard ou jamais relâché, il éclate.
+- Tutoriel : un bouton « S'entraîner » ouvre une vieille cour où un jeune novice répète ses gestes sur un mannequin de paille. Choisis le geste, choisis la difficulté, recommence autant que tu veux.
+- La cour vit sa vie : deux chats, un corbeau, une musique à elle. Et un nouveau succès pour ceux qui y passent.

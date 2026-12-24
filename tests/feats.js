@@ -93,10 +93,10 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   F.phase(3,2,{dk:'easy'});F.hit('ball');ck(!got('3-strike'),'un autre genre ne compte pas');F.hit('boule');ck(got('3-strike'),'la boule du C3 : Strike !');
   fresh();F.phase(1,1,{dk:'easy'});for(let i=0;i<4;i++)F.denied();F.phase(1,2,{dk:'easy'});F.denied();ck(!got('V-tortue'),'4 appuis refusés puis une autre phase : non');for(let i=0;i<4;i++)F.denied();ck(got('V-tortue'),'5 dans la même phase : Rien ne sert de courir');
   // Chapitre IV : rien n'en existe tant que sa tour est fermée ; ouverte, ses hauts faits et ses paliers comptent
-  fresh();ck(F.tours()===3&&!F.liste().some(f=>/^4-/.test(f.id))&&F.paliers(LB.FEATS.find(f=>f.id==='L-spires'))===3&&F.compte().all===60,'tour IV fermée : 60 cloches, trois paliers de chapitres');
-  {const g={};for(const f of LB.FEATS)g[f.grp]=(g[f.grp]||0)+1;ck([1,2,3,4].every(c=>g[c]===12)&&g.k===8&&g.L===10&&g.V===9,'rangement : 12 par chapitre '+JSON.stringify(g))}
+  fresh();ck(F.tours()===3&&!F.liste().some(f=>/^4-/.test(f.id))&&F.paliers(LB.FEATS.find(f=>f.id==='L-spires'))===3&&F.compte().all===61,'tour IV fermée : 61 cloches, trois paliers de chapitres');
+  {const g={};for(const f of LB.FEATS)g[f.grp]=(g[f.grp]||0)+1;ck([1,2,3,4].every(c=>g[c]===12)&&g.k===8&&g.L===10&&g.V===10,'rangement : 12 par chapitre '+JSON.stringify(g))}
   {const s={got:{},n:{}};for(const f of LB.FEATS)if(!/^4-|L-allbells|V-chimes|V-vigil/.test(f.id))s.got[f.id]=f.tiers?F.paliers(f):1;localStorage.setItem('lb-feats',JSON.stringify(s));F.unlock('V-vigil');
-   ck(got('L-allbells'),'tour IV fermée : Toutes les cloches se gagne sans elle');F.tours(4);ck(!got('L-allbells')&&F.compte().all===74,'la tour IV s\'ouvre : elle se rééteint, 74 cloches')}
+   ck(got('L-allbells'),'tour IV fermée : Toutes les cloches se gagne sans elle');F.tours(4);ck(!got('L-allbells')&&F.compte().all===75,'la tour IV s\'ouvre : elle se rééteint, 75 cloches')}
   fresh();F.phase(4,2,{dk:'normal'});F.spoil('feinte');F.won(4,2,{hp:4});ck(got('4-repos')&&!got('4-piege'),'C4 P2 : une feinte crue ruine C\'est un piège !');
   fresh();F.phase(4,3,{dk:'normal'});F.spoil('souvenir');F.won(4,3,{hp:4,final:true});ck(got('4-oups')&&!got('4-libere')&&got('4-hiver')&&!got('4-bateau'),'C4 P3 : un souvenir repoussé');
   fresh();F.phase(4,3,{dk:'hard'});F.won(4,3,{hp:4,final:true});ck(got('4-libere')&&got('4-bateau')&&F.titre(LB.FEATS.find(f=>f.id==='4-mordu'))===LB._('To unlock','À débloquer'),'C4 en Difficile ; le Grand Blanc reste caché');

@@ -14,12 +14,14 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from strip import strip_page
-from build_chapter import build as build_chapter, sounds, with_sounds
+from build_chapter import build as build_chapter, pack_js, sounds, with_sounds
 from assemble import ROOT, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
 SITE = ROOT / "site"
 SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
+COUR = SOUNDS / "cour"   # cour d'entrainement : ses sons et sa musique, hors de la page (site/sounds/cour.js), charges a son ouverture
+SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-blocage", "veilleur-esquive", "veilleur-touche")  # sons du jeu qu'elle reprend (shared/sounds/)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound")]
@@ -64,7 +66,7 @@ def hub_source():
         o = _read(p, line)
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
-    own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.glob("*.mp3")}  # sons du hub : integres a part (with_sounds)
+    own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
     own |= {f.relative_to(ROOT).as_posix() for f in IMAGES.glob("*.webp")}
     _no_stray(SRC, own)
     # ecran de demarrage : regles de shared/css/gate.css ; le halo du bouton lit --lanternRgb (posee ci-dessous depuis LB.WATCHER_T)
@@ -86,7 +88,10 @@ low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
-files = {"index.html": s}
+assert s.count("<script>window.LB_SND=") == 1
+s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour"];\nwindow.LB_SND=', 1)
+partages = sounds(dirs=[ROOT / "shared/sounds"])
+files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items())))}
 for d, cid in CHAPTERS:
     dist = build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")

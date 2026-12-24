@@ -174,3 +174,6 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 23 déc. 2026 · Tenirs : `LB.tenir`
 
 `29-tenir.js` : règle pure, sans dessin de sort. `pas()` rend les tenirs finis, le chapitre compte. Temps dans `LB.TENIR_T`. Le relâcher d'un vortex s'ouvre à `b - LB.hero.dur('dodge').act`. Un tenir raté sans dôme garde sa place jusqu'à `b` : l'appui en retard doit encore faire éclater un dôme, la série ne se ferme donc qu'à `b`. Utilisé par le modèle ; C2, C3, C4 gardent leur code, contrôlé par `tests/tenirs.js`.
+
+## 24 déc. 2026 · Cour d'entraînement
+`LB.heure()` remplace l'horloge directe dans `27-contre`, `29-parfait` et `20-watcher` : la cour peut suivre son propre temps. `LB.contre.novice(on,{terre})` et l'option `jeune` de `LB.drawWatcher` changent le dessin, jamais les temps ; `novice(false)` en sortant. `LB.tuto.ouvert(id)` dit si un geste est appris.
