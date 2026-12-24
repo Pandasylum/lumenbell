@@ -8,23 +8,25 @@ const cadre=(T,t)=>{let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){
 
 /* ================= Phase I ================= */
 /* ---- fin, suite ---- la phase II s'ouvre sur le géant qui porte déjà le vieil homme : ici, il le ramasse. D'abord sa barre dans son dos, puis la lanterne, puis lui */
-const TG=11.9,SU={gaine:TG+.75,tend:TG+1.35,lant:TG+1.6,garde:TG+2.2,pas:TG+3.0,donne:TG+3.35,prend:TG+3.65,leve:TG+4.75,voit:TG+5.5,part:TG+6.1,loin:TG+8.3};
-const pFin1=()=>{const p=pFin(),V=SU,R0={x:700,Y:460,s:.95},q=o=>({...R0,...o}),t2=(o,P,L)=>tient(q(o),Object.assign({},P&&{p:P},L&&{l:L})),
+/* WC : le temps où il couvre son ami de son corps, pendant que la voûte tombe */
+const TG=11.9,WC=3.5,SU={gaine:TG+.75,tend:TG+WC+1.35,lant:TG+WC+1.6,garde:TG+WC+2.2,pas:TG+WC+3.0,donne:TG+WC+3.35,prend:TG+WC+3.65,leve:TG+WC+4.75,voit:TG+WC+5.5,part:TG+WC+6.1,loin:TG+WC+8.3};
+const pFin1=()=>{const p=pFin(),V=SU,R0={x:700,Y:460,s:.95},q=o=>({...R0,...o}),couv=o=>t2({x:772,rot:-.5,dy:66,bas:.5,ec:30,tr:-.42,ty:12,tx:-6,...dosB,prise:0,ff:.1,fe:.8,nf:.1,ne:.7,n1:112,n2:116,f1:108,f2:116,by:6,br:-.06,ax:-10,ay:6,ar:-.1,...o},[930,HY-8],[606,HY-14]),t2=(o,P,L)=>tient(q(o),Object.assign({},P&&{p:P},L&&{l:L})),
   dosB={gx:-6,gy:-176,ba:-.42,pg:62},faceB=r=>({gx:44,gy:-236,ba:.4+r*.8,pg:62}),
   /* il porte le vieil homme comme il le portera jusqu'au lit, en phase III */bras={na:.5,nf:.45,ne:.6,ns:-1,n1:110,n2:114,fa:.95,ff:.45,fe:.6,f1:110,f2:118,fs:1,fd:0,prise:0,by:6,br:-.06,bx:-8,ax:-10,ay:6,ar:-.1},
   /* le corps du vieil homme, point du bassin */CO=piste([[0,{x:872,y:438,r:0}],[V.prend+.15,{x:872,y:438,r:0}],[V.leve,{x:812,y:334,r:.05}],[V.voit,{x:808,y:328,r:.03}],[V.part,{x:812,y:330,r:.03}],[V.loin,{x:930,y:334,r:.02}],[30,{}]],{}),
   tenu=(x,t,o)=>{const z=CO(t);return t2({x,...bras,...faceB(o.rot),...o},[z.x-34,z.y+16],[z.x-108,z.y+18])};
   const K=[[0,q({})],[TG,q({})],[TG+.18,{}],
    /* la barre passe par-dessus l'épaule et redescend dans son dos */[V.gaine-.05,{gx:112,gy:-316,ba:.62,n1:104,n2:98,rot:.05,dy:4,tr:-.16,ty:2,by:-12,br:-.2,fx:-176,fy:-160}],[V.gaine,{bd:1}],[V.gaine+.32,{gx:70,gy:-270,ba:.42,rot:-.04,dy:10,tr:-.24,ty:6}],
+   /* la pierre lâche : il lève la tête, puis se jette au-dessus de lui, les deux mains au sol, et tient */[TG+1.2,{tr:.16,ty:-10,rot:.02}],[TG+1.62,couv({})],[TG+1.95,couv({dy:60})],[TG+2.06,couv({dy:74,tr:-.5,eff:1})],[TG+2.36,couv({dy:66,eff:.7})],[TG+2.5,couv({dy:84,rot:-.56,tr:-.56,eff:1})],[TG+2.9,couv({dy:68,eff:.8})],[TG+3.1,couv({dy:78,eff:1})],[TG+3.5,couv({eff:.3})],[TG+4.4,couv({dy:62,eff:0,tr:-.3})],
    /* il se penche sur la lanterne */[V.tend,t2({x:704,rot:-.36,dy:46,bas:.35,ec:20,tr:-.34,ty:12,tx:-6,...faceB(-.36),prise:0,n1:100,n2:96,nx:120,ny:-150,nf:.4,by:0,br:0,ff:.1,fe:.8,f1:104,f2:112,fa:.2},0,[636,398])],[V.lant,t2({ff:.75,fe:.2,rot:-.37,dy:48,x:704,tr:-.36,ty:12,f1:104,f2:112},0,[638,402])],
    /* il la lève devant lui, puis recule derrière le corps */[V.garde,t2({x:730,rot:-.08,dy:12,bas:.05,tr:-.28,ty:8,ec:4,...faceB(-.08),f1:92,f2:92,nx:112,ny:-160},0,[628,322])],
    [V.pas,t2({x:884,rot:-.2,dy:28,bas:.2,ec:14,tr:-.36,ty:10,...faceB(-.2),f1:100,f2:104,nx:60,ny:-130},0,[784,372])],[V.donne,t2({x:914,rot:-.38,dy:56,bas:.45,ec:24,tr:-.34,ty:14,...faceB(-.38),ff:.3,fe:.7,f1:110,f2:114,nx:-10,ny:-120},0,[800,404])],
    /* il le prend dans ses bras et se redresse, face au Veilleur */[V.prend,tenu(936,V.prend,{rot:-.42,dy:62,bas:.5,ec:26,tr:-.26,ty:14,tx:-6})],[V.prend+.35,tenu(934,V.prend+.35,{rot:-.44,dy:64,tr:-.28,eff:.6})],[V.leve,tenu(896,V.leve,{rot:-.12,dy:16,bas:.05,ec:4,tr:-.3,ty:8,eff:0})],[V.voit,tenu(892,V.voit,{rot:-.08,dy:10,bas:0,ec:0,tr:-.02,ty:0,tx:0})],
    /* il ne le quitte pas des yeux et recule dans l'ombre, puis baisse la tête vers son ami */[V.part,tenu(896,V.part,{rot:-.1,dy:12,tr:-.04})],[V.part+1.1,tenu(954,V.part+1.1,{rot:-.12,dy:14,tr:-.16,ty:4})],[V.loin,tenu(1014,V.loin,{rot:-.18,dy:18,tr:-.36,ty:12})],[30,{}]];
-  const g=GT.marche(pisteG(K,GT.REPOS),19,{}),len=V.loin,dos0=p.dos,mil0=p.mil,deco=p.decor,cr=p.crosse,sec=p.sec.slice();for(const z of g.pas)if(z.t>TG)sec.push([z.t,2.4]);
+  const g=GT.marche(pisteG(K,GT.REPOS),19+WC,{}),len=V.loin,dos0=p.dos,mil0=p.mil,deco=p.decor,cr=p.crosse,sec=p.sec.slice();for(const z of g.pas)if(z.t>TG)sec.push([z.t,2.4]);
   /* la grande chaîne tombée à la rage 2 */const ch=NIV==='difficile'?pRage2():null;
   const corps=(c,t,P)=>{const z=CO(t),x=z.x,y=z.y;c.save();c.translate(x,y);c.rotate(z.r);AG.couche(c,0,0,1);/* le bâton et la lanterne sur lui */c.save();c.translate(112,-8);c.rotate(-1.5);c.scale(AV.K*.98,AV.K*.98);DZ.pose(c,AG.Q.baton);c.restore();K5.lanterne(c,-22,-20,.98,.1,{a:.5});c.restore()};
-  return ajoute(p,{len,sec,crosse(c,t){if(t<V.prend)cr.call(p,c,t)},
+  return ajoute(p,{len,sec,GT:g,crosse(c,t){if(t<V.prend)cr.call(p,c,t)},
    decor(t){const D=deco.call(p,t);if(ch)D.chaine=0;return D},
    sol(c,t){if(ch)ch.chaine(c,20,{},0)},
    mil(c,t,X){if(t<V.lant)mil0.call(p,c,t,X);else{/* sa lanterne, au bout des doigts du géant, puis posée sur lui */const P=g(t),G=GT.geo(P,t+3);if(t<V.donne){const m=G.mainL;K5.lanterne(c,m[0]+1,m[1]+36,lp(1.16,.98,S01(t,V.garde,1)),.1+.25*cloche(t,V.lant,V.garde+.2,V.donne),{t,a:.06*Math.sin(t*3),halo:1,fele:1})}else if(t<V.prend)K5.lanterne(c,812,436,.98,.1,{a:.5})}
@@ -86,12 +88,13 @@ const pFin3b=()=>{const N=FN,p=pFin3(1),pen=(x,P,L,o)=>tient(E5(LM,{x,rot:-.38,d
 const NO={e1:"L'Argenté",e2:'Le Désenchaîné',e3:"L'Argenté et le Désenchaîné",pas:'Cendre-Argent'};
 const LISTE=[
  {id:'e1',g:'Phase I',lab:'Entrée',f:pEntree,r:rendre,noir:[.7,0],nom:[5.2,'Phase I'],cam:[[0,1.5,730,330],[2.3,1.42,716,326],[4.4,1,480,270]],son:[['p1',1.9,1]]},
- {id:'f1',g:'Phase I',lab:'Fin',f:pFin1,r:rendre,noir:[0,.9],lien:1,cam:[[0,1,480,270],[2.2,1,480,270],[3.9,1.3,740,340],[4.6,1.3,740,340],[6.1,1,480,270],[TG+.9,1,480,270],[TG+1.7,1.22,650,320],[TG+3.6,1.26,730,330],[SU.leve+.1,1.14,720,290],[SU.loin,1.04,560,275]],son:[]},
+ {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t)),noir:[0,.9],lien:1,cam:CAM_EV,son:SON_EV},
  {id:'e2',g:'Phase II',lab:'Entrée',f:pEntree2,r:rendre2,noir:[.8,0],nom:[5.4,'Phase II'],cam:[[0,1.28,800,300],[3.2,1.24,800,300],[5.2,1,480,270]],son:[['p2',3.1,1]]},
  {id:'f2',g:'Phase II',lab:'Fin',f:pFin2b,r:rendre2,noir:[0,1.3],lien:1,cam:[[0,1.12,640,300],[1.4,1.12,640,300],[4.4,1.22,730,330],[8.6,1.22,740,320],[10.6,1,480,270]],son:[]},
  {id:'e3',g:'Phase III',lab:'Entrée',f:pEntree3,r:rendre3,noir:[.8,0],nom:[5.0,'Phase III'],cam:[[0,1.32,620,330],[2.4,1.28,620,320],[4.7,1,480,270]],son:[['p3a',3.4,1]]},
  {id:'pas',g:'Phase III',lab:'Passage vers Cendre-Argent',f:pPassage,r:rendre3,noir:[0,0],nom:[15.9,'Phase III'],cam:[[0,1,480,270],[2.2,1.06,520,290],[4.6,1.12,500,300],[7.2,1.3,440,330],[PS.plein,1.32,520,310],[PS.plein+1.6,1.42,520,320],[PS.leve-.3,1.36,540,310],[PS.lame+.5,1,480,270]],son:[['passage',2.2,1],['p3b',15.4,1]]},
  {id:'f3',g:'Phase III',lab:'Fin',f:pFin3b,r:rendre3,noir:[0,1.4],son:[['outro',3.2,1]]}];
+/*SEUL*/
 const JEUX={};let AUX=null,niveau='normal';
 /* un plan par difficulté, fabriqué à la demande */
 const film=i=>{const L=JEUX[niveau]||(JEUX[niveau]=[]);if(!L[i]){NIV=niveau;const p=LISTE[i].f();p.beats=[];p.ouv=null;p.sec=(p.sec||[]).filter(s=>present(s[0]));L[i]=p}return L[i]};
