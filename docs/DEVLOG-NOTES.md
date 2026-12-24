@@ -497,3 +497,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Tutoriel : un bouton « S'entraîner » ouvre une vieille cour où un jeune novice répète ses gestes sur un mannequin de paille. Choisis le geste, choisis la difficulté, recommence autant que tu veux.
 - La cour vit sa vie : deux chats, un corbeau, une musique à elle. Et un nouveau succès pour ceux qui y passent.
 - 24 déc. 2026 · C2, entrée de la Voix : quand sa silhouette passe derrière la verrière, son œil brille dans le miroir et ses éclats tournent autour d'elle.
+- 24 déc. 2026 · C2, phase III : la partie pouvait se figer si tu blessais la Sans-Fond, partais dans une autre phase, puis revenais la blesser ; c'est réparé.

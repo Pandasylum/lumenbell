@@ -90,7 +90,7 @@ const dedans=(c,q,z=.86)=>{const r=q.r;c.save();c.beginPath();dome(c,q,z,.03,.02
   c.lineCap='round';for(let i=0;i<13;i++){const u=-1.12+i*.19,o=.02*Math.sin(q.t*2-i*.7);for(const[w,col,d]of[[.075,P.encre,.012],[.05,P.levreC,0],[.016,P.doublV,-.014]]){c.strokeStyle=col;c.lineWidth=r*w;c.beginPath();M2(c,q,u*.34+.04+d,-1.05);C2(c,q,u*.8+d,-.85,u*1.0+o+d,-.4,u*.94+o*2+d,.3);c.stroke()}}
   /* l'abysse */const g=D(q,.2,-.42);c.fillStyle='#07060f';c.beginPath();c.ellipse(g[0],g[1],r*.66,r*.42,-.2,0,TAU);c.fill();c.fillStyle='#8ff5ea';c.beginPath();for(const[x,y,s]of ET){const p=D(q,x*.9,-.45+y*.75);c.moveTo(p[0]+r*.015*s,p[1]);c.arc(p[0],p[1],r*.015*s,0,TAU)}c.fill();c.restore()};
 /* le dedans est cuit une fois par état (rayon 80) : seul le bord arraché vit */
-const PO_={},poche=z=>{const k=z+P.base;let e=PO_[k];if(!e){e=PO_[k]=NV.toile(512,416);const x=e.getContext('2d');x.setTransform(2,0,0,2,256,304);dedans(x,{r:80,t:0,pli:0,lum:1},z)}return e};
+const PO_=NV.reserve(new Map()),poche=z=>{const k=z+P.base;let e=PO_.get(k);if(!e){PO_.set(k,e=NV.toile(512,416));const x=e.getContext('2d');x.setTransform(2,0,0,2,256,304);dedans(x,{r:80,t:0,pli:0,lum:1},z)}return e};
 /* mord : la matière part, le dedans paraît, la tranche de chair est épaisse et mouillée */
 const mord=(c,q,T,z)=>{const r=q.r;c.save();c.globalCompositeOperation='destination-out';trou(c,q,T);c.fillStyle='#000';c.fill();c.restore();
   if(z!==0){c.save();c.globalCompositeOperation='destination-over';trou(c,q,T);c.clip();

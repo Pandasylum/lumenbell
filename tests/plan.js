@@ -28,6 +28,7 @@ const GROUPES=[
  {nom:'Hub',t:[['hub.js','hub']]},
  {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','hub'].map(c=>['calques.js '+c,c])},
+ {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4'].map(c=>['calques-oubli.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
  ...['ch1','ch2','ch3','ch4'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
  {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
