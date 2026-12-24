@@ -142,7 +142,7 @@ const nuee=(c,t,A,F,w,o)=>{o=o||{};const R=repere(A,F),d=R.d;if(d<8||w<2)return;
   c.restore()};
 /* ---- la flamme du Doyen ---- le même geste en petit : sort de la phase I, et leçon quand on lui donne une consigne */
 const planFlamme=(P1,lecon)=>()=>{const J=2.1,L=lecon?[3.1,3.62,4.05,4.5,4.9]:serie(J+.3,6,.24),z=L[L.length-1],m=z+.14,h=z+.5,x=560,u=bf(L,lecon?0:.32),po={rot:-.12,dy:4,hx:-78,hy:-116,nx:-40,ny:-112,na:-2.9,nf:.4,x};
- return{id:lecon?'tuto':'flamme',g:lecon?'Pour apprendre':'Sorts',lab:'La flamme du Doyen',len:h+3.1,base:VD.REP,beats:[{k:'mart',from:lecon?J+.22:L[0]-.1,t:z,L}],contre:{t:z+.1,hit:h,sansT:1,P:X=>X.G.lant},sec:[...L.map(a=>[a+.05,2.6]),[h,8]],gl:t=>-7*S01(t,J+.28,.1)*(1-u(t)),
+ return{id:lecon?'tuto':'flamme',g:lecon?'Pour apprendre':'Sorts',lab:'La flamme du Doyen',len:h+3.1,base:VD.REP,beats:[{k:'mart',from:lecon?J+.22:L[0]-.1,t:z,L}],contre:{auCorps:1,t:z+.1,hit:h,sansT:1,P:X=>X.G.lant},sec:[...L.map(a=>[a+.05,2.6]),[h,8]],gl:t=>-7*S01(t,J+.28,.1)*(1-u(t)),
  K:[[0,{}],[.5,{}],[1.1,{...po,rot:.1,hx:-50,hy:-134,nx:-22,x:x+8}],[J-.25,{...po,rot:.14,hx:-46,hy:-140,x:x+12}],[J,{...po,rot:-.2,hx:-90,hy:-116},'vif'],[z,{...po,rot:-.02,hx:-74,hy:-118,x:x+6}],[h,{}],...P1.subir(h,x).slice(1)],
  decor:P1.decorP(),geo(t,X){const q=puls(L,t);X.P={...X.P,hx:X.P.hx+7*q,rot:X.P.rot+.05*q};P1.geoD(t,X)},boss:P1.bossP(),
  mil(c,t,X){const l=X.G.lant,k=S01(t,.9,.9)*(1-S01(t,J,.2));if(k>0){c.save();c.globalCompositeOperation='screen';lueur(c,...l,40+80*k,.8*k);c.restore();for(let i=0;i<7;i++){const v=(t*1.3+i/7)%1,a=i*2.4+t,R=80*(1-v);langue(c,l[0]+Math.cos(a)*R,l[1]+Math.sin(a)*R*.8+8,10*Math.sin(PI*v)*k,26*Math.sin(PI*v)*k,3,t*10+i,1)}}},

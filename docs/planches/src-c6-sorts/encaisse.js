@@ -1,0 +1,35 @@
+/* ================= Il encaisse =================
+   (Kevin, 24 déc., 18 h 18 : « vérifie que les boss ont bien des sensations de dégâts avec les contres » ; modèle : la tour et la Sans-Fond du C2)
+   À chaque contre, rien ne bouge dans les temps ; le corps, lui, accuse le coup :
+   1. il blanchit un instant, puis la lumière court en fêlures sur lui et s'éteint ;
+   2. il part en arrière, vibre, puis se balance de moins en moins ; la tête suit avec un retard ;
+   3. ce qu'il porte casse et vole derrière lui, le sol fume sous ses pieds.
+   Force : 1 sort simple, 1,55 rage ou finish à marteler, 2,1 ultime. */
+const EN={blanc:.17,fel:1.25,amorti:2.7,puls:10.5,simple:1,fort:1.55,ult:2.1};
+const force=p=>{const K=p.contre;return!K?0:K.ult?EN.ult:K.gros||K.fort||(p.beats||[]).some(b=>b.k==='mart')?EN.fort:EN.simple};
+/* quel corps : le champ de pose le dit. rot, tete : champs qui plient ; m : ce qui casse ; pied : où le sol fume ; cote : clip, quand un autre corps est couché à côté ; r : taille de la tache ; fl : éclat du blanc, plus doux sur un corps qui remplit l'image */
+const CORPS=b=>!b?null:'ca'in b?{rot:['rot',.05],tete:['tete',.16],x:'x',dx:9,m:'bure',r:.62,pied:P=>P.x}
+ :'rb'in b?{rot:['rot',.075],tete:['ra',.1],x:'x',dx:11,m:'acier',pied:null}
+ :'h2x'in b?{rot:['pe',.07],tete:['ra',.13],x:'vx',dx:7,m:'acier',pied:P=>P.vx,cote:[-200,860]}
+ :'ha'in b?{rot:['ro',.032],tete:['ha',.2],x:'x',dx:12,m:'obs',fl:.62,pied:P=>P.x+60}
+ :{rot:['ro',.06],tete:['ra',.12],x:'x',dx:12,m:'obs',pied:P=>P.x};
+/* la pose secouée : s'ajoute aux clés, nulle à l'instant du coup et éteinte 2 s après */
+const secouP=(p,P,d)=>{const B=p.corps;if(!B||d<=0||d>2.4)return P;const k=force(p),o=u=>u<=0?0:Math.exp(-u*EN.amorti)*Math.sin(u*EN.puls),v=d<.3?Math.sin(d*118)*3.2*k*(1-d/.3):0,R=Object.assign({},P),fin=1-S01(d,1.9,.5);
+ const plus=(n,q)=>{if(typeof R[n]==='number')R[n]+=q*fin};plus(B.rot[0],B.rot[1]*k*o(d));plus(B.tete[0],B.tete[1]*k*o(d-.07));plus(B.x,B.dx*k*o(d)+v);return R};
+/* toile de travail : le corps seul, puis ce qu'on peint dedans */
+let enA=null,enB=null;const toile=(q,c)=>{const n=c.canvas;if(!q)q=document.createElement('canvas');if(q.width!==n.width||q.height!==n.height){q.width=n.width;q.height=n.height}const g=q.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,q.width,q.height);g.setTransform(c.getTransform());return g};
+/* fêlures : branches brisées qui partent du coup, chacune avec une fourche ; larges au départ, en pointe au bout */
+const felure=(c,x,y,r,u,seed,w,col)=>{c.fillStyle=col;for(let i=0;i<8;i++){const L=r*(.55+.6*H2(i,seed))*u;const br=(X,Y,a,l,w0,s)=>{const n=6,Q=[[X,Y]];for(let j=1;j<=n;j++){const b=a+(H2(j+s*7,seed+3)-.5)*1.5,e=l/n;const q=Q[j-1];Q.push([q[0]+Math.cos(b)*e,q[1]+Math.sin(b)*e])}const A=[],Z=[];Q.forEach((q,j)=>{const z=w0*(1-j/n);A.push([q[0]-Math.sin(a)*z,q[1]+Math.cos(a)*z]);Z.push([q[0]+Math.sin(a)*z,q[1]-Math.cos(a)*z])});poly(c,A.concat(Z.reverse()),col);return Q};
+  const a=i/8*TAU+(H2(i,seed+1)-.5)*.5,Q=br(x,y,a,L,w,i);if(u>.5)br(Q[3][0],Q[3][1],a+(i%2?.8:-.8),L*.45*(u-.5)*2,w*.55,i+9)}};
+/* le corps éclairé : dessiné par-dessus lui, jamais autour */
+const encaisse=(c,p,t,X)=>{const K=p.contre,B=p.corps;if(!K||!B||!p.boss)return;const d=t-K.hit;if(d<0||d>EN.fel)return;const k=force(p),I=K.P&&!K.auCorps?K.P(X):X.coeur,a=toile(enA,c);enA=a.canvas;if(B.cote){a.save();a.beginPath();a.rect(B.cote[0]-300,-100,B.cote[1]-B.cote[0],800);a.clip()}p.boss(a,t,X);if(B.cote)a.restore();
+ const b=toile(enB,c);enB=b.canvas;const fl=1-S01(d,.05,EN.blanc-.05),ch=1-S01(d,.08,.34);
+ /* 1. tout le corps, blanc puis ambre */if(ch>0){b.globalAlpha=.34*ch*ch;b.fillStyle=OR3[0];b.fillRect(-300,-100,1600,800)}if(fl>0){b.globalAlpha=(B.fl||.8)*fl;b.fillStyle=OR3[2];b.fillRect(-300,-100,1600,800)}
+ /* 2. la tache de choc et ses fêlures, prises dans la matière */if(I){const r=(74+34*k)*(B.r||1)*(K.boule?.66:1),u=ez(S01(d,0,.1)),z=1-S(d,.35,EN.fel);b.globalAlpha=cl(z*5);const N=22,et=(R,s)=>{const L=[];for(let i=0;i<N;i++){const q=i/N*TAU,m=R*(i%2?.62:1)*(.75+.5*H2(i,s));L.push([I[0]+Math.cos(q)*m,I[1]+Math.sin(q)*m])}return L};poly(b,et(r*.62*u*z,41),OR3[0]);poly(b,et(r*.4*u*z,43),OR3[1]);felure(b,I[0],I[1],r*1.75,u,47,7.6*z,'#1b0f1e');felure(b,I[0],I[1],r*1.6,u,47,4.4*z,z>.5?OR3[2]:OR3[1])}
+ b.setTransform(1,0,0,1,0,0);b.globalAlpha=1;b.globalCompositeOperation='destination-in';b.drawImage(enA,0,0);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(enB,0,0);c.restore()};
+/* ce qui casse et vole derrière lui */
+const casse=(c,p,t,X,av)=>{const K=p.contre,B=p.corps;if(!K||!B)return;const d=t-K.hit;if(d<0||d>4)return;const k=force(p);if(!K.en)K.en=pointDe(p,K,X.amb);const[I,P]=K.en;if(!I)return;const g0=c.globalAlpha;c.globalAlpha=g0*(1-S01(d,2.6,1));
+ if(av)lambeaux(c,I[0],I[1],d-.02,Math.round(5*k),K.hit*10|0,B.m,{fer:B.m!=='bure',vx:50,z:5+1.6*k});else{lambeaux(c,I[0]+20,I[1]-10,d-.02,Math.round(6*k),(K.hit*10|0)+5,B.m,{fer:B.m!=='bure',vx:90,z:4+1.6*k});if(k>1.2)lambeaux(c,I[0],I[1]-20,d-.05,Math.round(3*k),(K.hit*10|0)+9,B.m,{fer:B.m!=='bure',vx:60,d:-1,z:4+k})}c.globalAlpha=g0;
+ if(B.pied&&av){const x=B.pied(P);CD.bouffee(c,x+34,GY+7,d-.05,90*k,34*k,(K.hit*7|0)+3,{vx:40,dur:1.1})}};
+/* le point touché et la pose, pris à l'instant du coup : les morceaux ne suivent pas le corps */
+const pointDe=(p,K,amb)=>{const X={t:K.hit,amb,P:p.f(K.hit),L:[HX+48,HY-142],p,Pt:s=>p.f(s)};if(p.geo)p.geo(K.hit,X);let I=null;try{I=K.P?K.P(X):X.coeur}catch(e){I=X.coeur}return[I,X.P]};
