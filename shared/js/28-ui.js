@@ -161,6 +161,10 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.ov.bas{place-items:end center!important;padding-bottom:14px!important;background:none!important}\n'+   /* carte posée au bas de la dernière image d'un film (LB.card.show({bas:true})) */
+ /* panneau des réglages (hub, menu, pause) : c'est le voile qui défile, pas le panneau, pour que le fond et le cadre couvrent tout ; sans barre */
+ '#lbSet:not([hidden]),#hset:not([hidden]){display:flex;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}\n'+
+ '#lbSet::-webkit-scrollbar,#hset::-webkit-scrollbar{display:none}\n'+
+ '#lbSet .hsbox,#hset .hsbox{flex:none;margin:auto;max-height:none;overflow:visible}\n'+
  /* couleurs du texte */
  '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
  '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
