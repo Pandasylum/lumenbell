@@ -1,6 +1,6 @@
 /* ---------- la ronde des douze reflets, en volume, et le vortex de l'ombre (planche docs/planches/c4-orbites.html) ----------
    La file tombe de la rosace derrière lui et descend l'orbite ; l'anneau fermé, il faut tenir : elle accélère jusqu'au bout, puis freine pour frapper. */
-const RON=(()=>{const {w,sm,lp,HZ}=ORB,sin=Math.sin,cos=Math.cos,cl=ORB.cl;
+const RON=(()=>{const {w,sm,lp}=ORB,sin=Math.sin,cos=Math.cos,cl=ORB.cl;
 /* angle de la ronde : vitesse de la file, accélération pendant le tenir, puis le pas des coups */
 const rot=(s,t)=>{const R=P2T.r1,{lent,vite,pas,frein,des}=R.tour,h1=R.h1,h=R.tenue[S.dk],a=h1-h;let r=lent*Math.max(0,Math.min(t,a)-des);
   if(t>a){const d=Math.min(t,h1)-a;r+=lent*d+(vite-lent)*d*d/(2*h)}if(t>h1){const d=Math.min(t-h1,frein);r+=vite*d-(vite-pas)*d*d/(2*frein)+pas*Math.max(0,t-h1-frein)}return s.p0+r};

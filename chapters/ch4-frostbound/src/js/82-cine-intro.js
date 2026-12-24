@@ -19,7 +19,7 @@ const i1=(p,t,lt,st,c)=>{const A=CT4.i1;c.save();cadre(c,A.cam,lt);planTour(c,t,
 const plumette=(c,x,y,a,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);brise(c,[[0,0],[0,-12]],PT(.5),1.3);c.fillStyle=PT(.62);c.fill(new Path2D('M0 -8Q-7 -20 1 -40Q3 -22 0 -8Z'));c.fillStyle=PT(.98);c.fill(new Path2D('M0 -8Q7 -20 1 -40Q-1 -22 0 -8Z'));c.restore()};
 /* ---------- intro 2 : le registre d'abord, puis ceux qui le veillent ; l'un relève la tête, l'autre s'endort et sursaute ---------- */
 const i2=(p,t,lt,st,c)=>{const A=CT4.i2,LU=P1D.LU,l0=LU[0];c.save();cadre(c,A.cam,lt);P3.SALLE.fond(c,t,{vx:-3e3,lan:0});c.drawImage(Q.reg,RX5-106,432-192,230,210);page5(c,t,lt);LU[0]=480;
-  PUP5.forEach(([x,y,v,s],i)=>{const f=A.novices[i],w=f.ecrit(lt)?1:0,cy=((t*1.1+i*.7)%A.cyc)/A.cyc,wr=Math.sin(cy*TAU)*4*w,lift=(cy>.86?Math.sin((cy-.86)/.14*Math.PI)*6*w:0)+f.leve(lt)+(w?Math.abs(Math.sin(t*15+i))*.9:0),k=s*.92,tr=i===2&&lt>A.sursaut&&lt<A.sursaut+.46?Math.sin(lt*46)*.9:0;
+  PUP5.forEach(([x,y,v,s],i)=>{const f=A.novices[i],w=f.ecrit(lt)?1:0,cy=((t*1.1+i*.7)%A.cyc)/A.cyc,wr=Math.sin(cy*TAU)*4*w,lift=(cy>.86?Math.sin((cy-.86)/.14*Math.PI)*6*w:0)+f.leve(lt)+(w?Math.abs(Math.sin(t*15+i))*.9:0),tr=i===2&&lt>A.sursaut&&lt<A.sursaut+.46?Math.sin(lt*46)*.9:0;
     c.save();c.translate(x,y);c.scale(s,s);c.drawImage(Q.bur[i],-150,-92,230,130);derriere5(c,x,s);c.scale(1/s,1/s);c.translate(-x,-y);
     const o=BR4.dessine(c,x,y,{v,s,dy:0,i},{pose:{hn:[-50+wr+tr,-64-lift],hf:[-6,-66],palm:'down'},penche:f.pen(lt)+.012*Math.sin(cy*TAU)*w,nod:f.nod(lt)+.01*Math.sin(t*1.7+i)},t);c.restore();
     if(o.hand)plumette(c,o.hand[0]-7*s,o.hand[1]+7*s,.42+.05*Math.sin(cy*TAU*3)*w-.2*avancee(f.leve(lt),0,12),s*.95);const b=i===0&&lt>A.leve-.15&&lt<A.leve+1.65?lt-A.leve:i===2&&lt>A.sursaut&&lt<A.sursaut+1.26?lt-A.sursaut-.02:(t+i*1.1)%3.1;if(o.mouth)G4.buee(c,o.mouth,b,1)});LU[0]=l0;
@@ -28,7 +28,7 @@ const i2=(p,t,lt,st,c)=>{const A=CT4.i2,LU=P1D.LU,l0=LU[0];c.save();cadre(c,A.ca
 piece('reg',registre5,['i2']);piece('bur',()=>PUP5.map(q=>bureau5(q[0])),['i2']);
 /* la main du novice, la plume et la manche ; la pointe de la plume est en (0, 0) */
 const main3=()=>LB.cacheLayer(800,760,c=>{c.translate(40,190);const m=v=>T('main',v),rb=v=>T('robe',v);
-  const seg=(a,b,wa,wb,v)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l,f=(k0,k1,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(a[0]+nx*wa*k0,a[1]+ny*wa*k0);c.lineTo(b[0]+nx*wb*k0,b[1]+ny*wb*k0);c.arc(b[0],b[1],wb*.98,Math.atan2(ny*k0,nx*k0),Math.atan2(-ny,-nx),nx*ny>9);c.lineTo(b[0]-nx*wb*k1,b[1]-ny*wb*k1);c.lineTo(a[0]-nx*wa*k1,a[1]-ny*wa*k1);c.closePath();c.fill()};
+  const seg=(a,b,wa,wb,v)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;
     c.lineCap='round';c.strokeStyle=m(.04);c.lineWidth=wa+wb+4;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.strokeStyle=m(v);c.lineWidth=wa+wb;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();const s=ny>0?-1:1;c.strokeStyle=m(v+.28);c.lineWidth=(wa+wb)*.42;c.beginPath();c.moveTo(a[0]+nx*wa*.42*s,a[1]+ny*wa*.42*s);c.lineTo(b[0]+nx*wb*.42*s,b[1]+ny*wb*.42*s);c.stroke()};
   /* ombre sur la page */
   c.fillStyle='rgba(4,14,40,.34)';lisse(c,[[4,8],[26,2],[60,20],[190,150],[330,330],[230,330],[70,110],[20,52]],1);c.fill();

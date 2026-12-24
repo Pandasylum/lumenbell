@@ -1,7 +1,7 @@
 /* ---------- Form II gameplay: L'Éclaté ---------- */
 /* Last assault of form II (implode): provisional values. charge = pieces converge to the core from t0 to tb (pull = share of the way), glow floor/rise, growing tremor (shake px, rumble screen), quiet = still instant before the blast, squeeze = contraction of the core;
    blast at tb: wave reaches the Watcher (reach x distance, in waveT of the 1.1 s), flash, spray. No timing change (ta, tb unchanged). */
-const IMPLODE_FX={pull:.97,glowMin:.35,shake:3,rumble:6,quiet:.18,squeeze:.25,reach:1.15,waveT:.55,flashT:.2,sprayN:50,sprayV:13,shake2:14};
+const IMPLODE_FX={pull:.97,glowMin:.35,shake:3,rumble:6,quiet:.18,reach:1.15,waveT:.55,flashT:.2,sprayN:50,sprayV:13,shake2:14};
 const RINGS=TOWER.map((p,i)=>p.k==='ring'?i:-1).filter(i=>i>=0);
 function P3b(stage,f,b,final,rage){
   const T=[],BF=BEACON_FX,Q=PD(),TL=Q.tell;let t=b,sp='';   // TL: x on the warning times (PHARE_DIFF)

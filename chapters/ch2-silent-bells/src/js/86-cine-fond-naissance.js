@@ -3,11 +3,8 @@
    La tour casse à la taille : la souche reste debout, le haut s'écrase et la lanterne tombe avec elle dedans. Elle s'en arrache, grimpe sur la souche, puis arrache ses armes au récif une à une.
    Repère des maquettes (sol G, centre TX), avec les pièces et les places de DA4 (45-p3-form2-da.js) ; la dernière image est celle du combat.
    Planche validée : docs/planches/c2-passage-sans-fond.html ; décision : docs/decisions/2026-12-23-c2-animations.md. */
-const FNA=K=>{const{G,TX,TAU,lp,ei,gl,mix,abs,P_,PC,LISTE,SOUCHE,SOL,POSE0,POSE1,MED,mettre,ring,lambeau}=K;
+const FNA=K=>{const{G,TX,TAU,lp,ei,gl,mix,abs,P_,PC,LISTE,SOUCHE,SOL,POSE0,POSE1,MED,mettre,ring,lambeau}=K,{piste,pic,arcB}=CDA;
 const cl1=v=>v<0?0:v>1?1:v,ez=v=>{v=cl1(v);return v*v*(3-2*v)},sg=(t,a,d)=>cl1((t-a)/d),hz=NV.H1,RB=80;
-const piste=K=>{const n=K.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));for(let i=0;i<n;i++)m.push(i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
-  return t=>{if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m[i]+(3*u2-2*u3)*K[i+1][1]+(u3-u2)*h*m[i+1]}};
-const pic=(t,a,mo,de)=>t<a?0:t<a+mo?ez((t-a)/mo):Math.exp(-(t-a-mo)/de);
 const RU=.3,SORT=4.05,HI=[3.0,3.2,3.45,3.7,3.95];
 /* ---------- les pièces du haut : [départ, x, y, angle au sol, élan vers le haut] ; grosse cloche et ancre sont déjà au sol (blessures du combat) ---------- */
 const TB={epL:[.34,-306,-22,-1.62,150],veilleuse:[.36,58,6,1.5,190],yL:[.38,-262,4,.3,170],brasLB:[.42,-26,8,-1.2,60],brasRH:[.44,168,2,1.25,120],epR:[.48,262,-20,1.6,150],brasLH:[.52,-352,-6,1.9,90],rR2:[.5,-60,10,-.15,130],yR:[.54,112,6,-.4,190],rR1:[.58,66,12,.1,60]};
@@ -24,7 +21,7 @@ SOLP.cage={x:TX-137,y:CY1,r:-.16,sx:P0.cage.sx,sy:P0.cage.sy};
 const CHOC=[[.82,7],[1.3,11],[1.52,4]];for(const n in TB)CHOC.push([TB[n][0]+TB[n].t,n[0]==='e'?5:3]);
 /* ---------- elle s'arme : [pièce, prise, vol] ---------- */
 const PR=[['yL',5.62,.55],['yR',5.80,.55],['veilleuse',6.02,.5],['rR2',6.20,.6],['brasLB',6.42,.6],['rR1',6.62,.6],['brasRH',6.86,.62],['brasLH',7.08,.66],['epR',7.36,.7],['epL',7.62,.72],['cage',7.98,.72],['ancre',8.42,.72],['tete',8.86,.82]].map(([n,t0,d])=>({n,t0,d,m:n==='tete'?1:n==='ancre'?.8:n==='cage'?.7:n[0]==='e'?.55:.25})),PRN={};PR.forEach(p=>PRN[p.n]=p);
-const FINI=9.75,BR0=9.85;
+const BR0=9.85;
 function poseC(n,t,tombe){
   let q;const s=SOLP[n],b=TB[n];
   if(n==='cage'){q={x:CX_(t),y:cageY(t),r:CR_(t),sx:s.sx,sy:s.sy}}
@@ -55,13 +52,10 @@ const poids=t=>{let x=0,y=0,r=0;for(const p of PR){const s=SOLP[p.n],d=Math.max(
 function corpsB(t,rt_){const e=.03,vx=(X_(t+e)-X_(t-e))/(2*e),vy=(Y_(t+e)-Y_(t-e))/(2*e),on=ez(sg(t,5.3,.7)),W_=poids(t),tr=pic(t,4.36,.08,.3)*2.6+(t>2.2&&t<SORT?1.3*sg(t,2.2,.4):0),re={x:MED.x+Math.sin(rt_*TAU/4.8)*5,y:MED.y+Math.sin(rt_*TAU/2.4)*6,o:.72+.2*Math.sin(rt_*TAU/4.8+1),k:1+.03*Math.sin(rt_*TAU/2.4)};
   return{t,vx,vy,x:X_(t)+Math.sin(t*59)*tr+(re.x-MED.x)*on+W_.x,y:Y_(t)+(re.y-MED.y)*on+W_.y,k:K_(t)*lp(1,re.k,on),rot:RO(t)+W_.r,o:lp(GU(t),re.o,on)+.55*pic(t,BR0,.14,.4),af:.10*pic(t,4.2,.06,.14)-.0*on,et:ET(t),se:SE(t),lean:RO(t)*.5*(1-on),plie:Math.max(-.4,Math.min(.4,-vx/620))*(1-on),gon:GO(t)}}
 /* au repos la déformation rend exactement le corps de combat (nage comprise) */
-const defD=(B,rt_)=>{const af=B.af,k=af>0?1-.93*af:1-af*.5,q0={r:1,t:rt_,pli:0};return(X,Y)=>{const p=NV.projD(q0,X,Y);X=p[0];Y=p[1];const h=.14-Y,s=X<0?-1:1;if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et),x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
+const defD=(B,rt_)=>{const af=B.af,k=af>0?1-.93*af:1-af*.5,q0={r:1,t:rt_,pli:0};return(X,Y)=>{const p=NV.projD(q0,X,Y);X=p[0];Y=p[1];const h=.14-Y;if(h>=0){const v=Math.min(1.35,h);let H_=h*k*(1+B.et),x=X*(1-.5*B.et*v)*(1-B.se*(.55+.25*v))*(1+af*(.30-.10*v))*(1+B.gon*.42*Math.sin(Math.PI*Math.min(1,v/1.25)));H_*=1+B.gon*.16;x+=B.lean*H_+B.plie*H_*h*.8;return[x,.14-H_]}
    const q=-h;return[X*(1-B.se*.5)*(1+af*.34)+B.plie*-.25*q,.14+q*(1-.62*Math.max(0,af))]}};
 const mondeB=(B,X,Y)=>{const p=B.def?B.def(X,Y):NV.projD({r:1,t:B.t,pli:0},X,Y),a=Math.cos(B.rot),b=Math.sin(B.rot),r=RB*B.k;return[B.x+(p[0]*a-p[1]*b)*r,B.y+(p[0]*b+p[1]*a)*r]};
 const TA=[];for(let i=0;i<9;i++)TA.push(new Float32Array(128));
-function arcB(out,x0,y0,x1,y1,rho,sn,t,ph,on,cu){const n=26,B=2*Math.sqrt(6*(1-1/rho))*sn,A=Math.atan2(y1-y0,x1-x0)-B/2;let X=0,Y=0;out[0]=0;out[1]=0;
-  for(let i=1;i<n;i++){const u=(i-.5)/(n-1),h=A+B*u+on*Math.sin(u*6.2-t*3.3+ph)*u+(u>.8?-sn*cu*(u-.8)*5:0);X+=Math.cos(h);Y+=Math.sin(h);out[i*2]=X;out[i*2+1]=Y}
-  const l=X*X+Y*Y||1,dx=x1-x0,dy=y1-y0,a=(dx*X+dy*Y)/l,b=(dy*X-dx*Y)/l;for(let i=0;i<n;i++){const p=out[i*2],q=out[i*2+1];out[i*2]=x0+p*a-q*b;out[i*2+1]=y0+p*b+q*a}return n}
 /* deux bras d'appui : ils sortent par le haut de la lanterne, l'un prend le sol, l'autre le bord d'un étage ; ils la hissent, puis la montent sur la souche et rentrent */
 const APP=[[{t:2.5,x:piste([[2.5,BXC-4],[2.68,BXC-30],[2.84,BXC-76],[2.96,BXC-92]]),y:piste([[2.5,G-86],[2.68,G-128],[2.84,G-92],[2.96,G+12]])},[[4.98,TX-66,G-192]]],
   [{t:2.66,x:piste([[2.66,BXC+4],[2.82,BXC+22],[2.98,TX-78],[3.06,TX-74]]),y:piste([[2.66,G-86],[2.82,G-146],[2.98,G-140],[3.06,G-99]])},[[4.78,TX+50,G-192]]]];

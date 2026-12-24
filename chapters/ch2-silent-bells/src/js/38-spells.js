@@ -636,7 +636,7 @@ function drawPlank(){
     for(const th of pk)if(th.done&&th.res==='ok'){const u=(gt-th.okT)/.2;   // the guard turned to the back: its arc of light (maquette: hits `dos`)
       if(u>=0&&u<1){ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle='rgb(255,226,150)';ctx.lineWidth=8*(1-.5*u);ctx.beginPath();ctx.arc(HX-18,HY-6,66+10*u,Math.PI-.58,Math.PI+.58);ctx.stroke();ctx.restore()}}}}
 /* look of the falling chain of the Elder's glas, visual only (provisional values): lighter chain and end link, dark outline, pale rim, shadow on the ground (same grammar as the board) */
-const DCHAIN_FX={chain:'#8a6a48',link:'#4a3320',outline:'rgba(18,12,8,.9)',outW:9,rim:'rgba(200,160,110,.45)',rimW:1.5,rimDx:3,tell:.35,enter:.4,tellY:90,swSpd:14,swAmp:6,shadow:{rx0:14,rx:26,ry0:3,ry:3,a0:.12,a:.33}};
+const DCHAIN_FX={chain:'#8a6a48',link:'#4a3320',outline:'rgba(18,12,8,.9)',rim:'rgba(200,160,110,.45)',tell:.35,enter:.4,tellY:90,swSpd:14,swAmp:6,shadow:{rx0:14,rx:26,ry0:3,ry:3,a0:.12,a:.33}};
 /* a chain falling from the ceiling on the Watcher (between two glas): one block */
 function drawDChain(){
   for(const th of S.threats){if(th.k!=='dchain'||gt<th.t0)continue;

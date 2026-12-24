@@ -6,10 +6,10 @@
    block (phase II, the King), dodge (phase I, the Voice), hold (phase III: the guard lasts as long as the button is held, against
    the beams, and wears the stamina out; a beam blocked to its end counts as a stopped attack). The stun after a hit is cut short
    so that the next attack can still be stopped (one hit per mistake). Only the reflections' return is chapter-specific:
-   backTurn / backWin = a reflection dodged turns round behind the Watcher (backTurn s) and comes back as a real attack after
+   backWin = a reflection dodged turns round behind the Watcher and comes back as a real attack after
    the action + the recovery + backWin s (PROVISIONAL), so it can be dodged again. foolRec = share of the recovery kept after
    such a dodge (half; only in this case, local to this chapter): the reflection comes back right after that shortened recovery. */
-const DG={backTurn:.35,backWin:.45,foolRec:.5};
+const DG={backWin:.45,foolRec:.5};
 const GESTURE={1:'block',2:'dodge',3:'hold'};   // internal phase number -> gesture (1 the King, 2 the Voice, 3 the Lighthouse)
 const gest=()=>S.tenir?'hold':GESTURE[S.phase];   // S.tenir: phases I and II, the next blow is a wave, it is held (39-tenirs.js)
 function newPl(){return LB.hero.create()}
@@ -65,7 +65,7 @@ function wardRing(){
     wardRingBar=document.createElement('div');wardRingBar.style.cssText='height:100%;width:0;background:rgba('+R.col+','+R.fill+')';wardRingEl.appendChild(wardRingBar)}
   if(wardRingEl.parentNode!==w){if(getComputedStyle(w).position==='static')w.style.position='relative';w.appendChild(wardRingEl)}   // hud() rewrites the button's text: put the gauge back
   const on=S.mode==='play'&&!S.d.trial&&(S.phase===3||S.holding||viseTenir());
-  const R=WARD_RING,wait=on&&!!(S.learn&&S.learn.th&&!S.holding);
+  const wait=on&&!!(S.learn&&S.learn.th&&!S.holding);
   LB.leconBouton(wait);
   if(!on){wardRingEl.style.display='none';return}
   const k=wait?1:domeAlpha();
@@ -93,7 +93,7 @@ function success(th,perfect){
   if(ph===1&&th.k==='toll'&&th.gid!=null){(S.echoes||(S.echoes=[])).push({t0:gt,x:S.orbX,y:S.orbY});if(S.threats.filter(o=>o.gid===th.gid).every(o=>o.res==='ok'))S.glasN=(S.glasN||0)+1}
   if(ph!==3)S.arc={t0:gt,a:WX.angle(th),perfect:!!perfect};   // planche C2 P1 / P2 : la garde partagée (éclat bleu, ride, cratère) ; dessin seulement (52-fx.js), l'arc du héros reste celui de la phase III
   if(ph===1){burst(HX+55,GY-80,perfect?26:14,perfect?'#f2fffb':'#8fe8d8',perfect?7:5,.5);play('block',perfect);MUSIC.fx('clank')}
-  else if(ph===2){S.dodgeOk=gt;S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
+  else if(ph===2){S.dodgeFlash=gt;play('dodge',perfect);frzAdd(th)}
   else{   // phase III, a tap: an arc of light turned towards the threat, sparks where it hits (drawHero); the dry snap; the onomatopoeia is unchanged
     const G=GUARD_FX.arc,c={x:HX+16,y:GY-80},s=threatSrc(th),a=Math.atan2(s.y-c.y,s.x-c.x);
     S.arc={t0:gt,a,perfect:!!perfect};burst(c.x+Math.cos(a)*G.r,c.y+Math.sin(a)*G.r,G.sparks+(perfect?8:0),perfect?'#ffffff':'#fff3c4',6,.5);play('snap',perfect)}

@@ -115,7 +115,7 @@ function main(c,h,an,z,P,ouv,serre,f,ph){if(OC&&OC.length&&cacheL([h],z*1.25))re
   const un=LOIN();c.lineWidth=un?w*.92:w;c.beginPath();for(const q of F){c.moveTo(h[0],h[1]);c.lineTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);if(un)c.lineTo(q[2][0],q[2][1])}c.stroke();if(!un){
   c.lineWidth=w*.8;c.beginPath();for(const q of F){c.moveTo(q[1][0],q[1][1]);c.lineTo(q[2][0],q[2][1])}c.stroke();}
   /* griffes : des pointes de racine */
-  c.beginPath();for(const [p0,p1,p2,p3,k,b2]of F){const nx=-Math.sin(b2)*w*.38,ny=Math.cos(b2)*w*.38;c.moveTo(p2[0]+nx,p2[1]+ny);c.lineTo(p3[0],p3[1]);c.lineTo(p2[0]-nx,p2[1]-ny);c.closePath()}c.fillStyle=mx(f?P[1]:_m(P[3],'#f2e9c8',.4));if(!f){c.fill();c.beginPath()}
+  c.beginPath();for(const [,,p2,p3,,b2]of F){const nx=-Math.sin(b2)*w*.38,ny=Math.cos(b2)*w*.38;c.moveTo(p2[0]+nx,p2[1]+ny);c.lineTo(p3[0],p3[1]);c.lineTo(p2[0]-nx,p2[1]-ny);c.closePath()}c.fillStyle=mx(f?P[1]:_m(P[3],'#f2e9c8',.4));if(!f){c.fill();c.beginPath()}
   c.fillStyle=col;if(f)c.moveTo(h[0]+Math.cos(an)*z*.46,h[1]+Math.sin(an)*z*.46);c.ellipse(h[0]+Math.cos(an)*z*.1,h[1]+Math.sin(an)*z*.1,z*.36,z*.28,an,0,TA);c.fill();
   if(!f&&!LOIN()){c.strokeStyle=mx(P[1]);c.lineWidth=w*.22;c.globalAlpha*=.8;c.beginPath();for(const [p0,p1,p2]of F){c.moveTo(p0[0]+w*.3,p0[1]+w*.42);c.lineTo(p1[0]+w*.3,p1[1]+w*.42);c.lineTo(p2[0]+w*.2,p2[1]+w*.3)}c.stroke();
     c.strokeStyle=mx(P[3]);c.beginPath();for(const [p0,p1,p2]of F){c.moveTo(p0[0]-w*.16,p0[1]-w*.34);c.lineTo(p1[0]-w*.16,p1[1]-w*.34);c.lineTo(p2[0]-w*.1,p2[1]-w*.24)}c.stroke()}

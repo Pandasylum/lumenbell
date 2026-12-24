@@ -14,7 +14,7 @@ function mx0(c){let r,g,b,a=1,m;
   const h=HZ;return'rgba('+Math.round(r+(FOG[0]-r)*h)+','+Math.round(g+(FOG[1]-g)*h)+','+Math.round(b+(FOG[2]-b)*h)+','+a+')'}
 function el(x,y,rx,ry,c,rot){X.fillStyle=mx(c);X.beginPath();X.ellipse(x,y,rx,ry,rot||0,0,TAU);X.fill()}
 const lerp=(a,b,u)=>a+(b-a)*u;
-const RS0=[0,.25,0,.5,.1,0,.4,.15,.55],SZ=[1,1.04,.96,1.05,.98,1.03,.97,1.02,1];
+const SZ=[1,1.04,.96,1.05,.98,1.03,.97,1.02,1];
 const EYE='#d9ee7e';
 
 const SL=[

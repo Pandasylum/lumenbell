@@ -1,8 +1,8 @@
 /* ---------- G4 : le givre du chapitre : amas, pointes, lance, éclat, sillon, poudre, souffle, neige qui tombe ----------
    Pièces cuites une fois ; en direct, une image par pièce. Formes de lumière : LB.fx. Vortex du tenir : LB.vortex (commun), matière givre. */
-const G4=(()=>{const {E,R,T,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,neige,cristal}=K4,FX=LB.fx;
+const G4=(()=>{const {E,T,TAU,cl,rn,poly,lisse,ligne,neige,cristal}=K4,FX=LB.fx;
 const VX4=LB.vortex.make({rim:a=>'rgba(214,240,246,'+a+')'}),NOY=VX4.NOY;NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];NOY.sh.givre='leaf';NOY.t.ombre=['#030a1e','#0c1f42','#1f4a78','#bfe8ea'];   /* givre : phases I à III ; ombre : la lame de la Sentinelle */
-const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]],ICE4=['#f7fffa','#86cfe0','#3f96bf','#c9f0f2'];
+const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]];
 let P=null;LB.mem.onLost(()=>{P=null});const k=()=>Math.min(LB.dpr,2);
 /* amas : cristaux en éventail qui percent la dalle, couche du fond sombre, couche de devant claire, neige soulevée au pied */
 const amas=(s,h)=>LB.cacheLayer(150,210,c=>{c.translate(75,200);const r=rn(s);for(let i=0;i<5;i++){const u=i/4*2-1;cristal(c,u*38+r()*6,-2,u*.5+(r()-.5)*.16,h*(.86-.34*Math.abs(u))*(.8+.2*r()),9+r()*4,-.17)}
@@ -40,4 +40,4 @@ function fleur(c,x,y,u,t){if(u<=0)return;const r=8+26*u;c.save();c.translate(x,y
 function buee(c,m,d,dir){if(!m||d<0||d>1.3)return;for(let j=0;j<2;j++){const u=cl((d-j*.16)/1.1);if(u<=0||u>=1)continue;const g=c.globalAlpha;c.globalAlpha=g*.6*Math.sin(Math.PI*u);FX.virgule(c,m[0]-dir*(10+u*20+j*5),m[1]-u*15-j*3,8+u*10,4+u*5,dir>0?.4:-.2,dir>0?3.6:3.4,3.6*(1-u*.4),j?'#e9f7f2':'#9fcadb');c.globalAlpha=g}}
 /* la neige d'une épaule ou d'un capuchon : des paquets qui glissent et tombent, sans éclat */
 function paquets(c,x,y,d,w,g,sol){if(d<0||d>1.1)return;const q=rn(g);for(let i=0;i<9;i++){const x0=(q()-.5)*w,v=(q()-.5)*46,t=d-q()*.22,r=1.6+q()*3.4;if(t<0)continue;const Y=y-10*t+330*t*t+q()*10;if(Y>y+(sol||170))continue;c.fillStyle=i%3?'rgba(246,252,250,.95)':'rgba(176,212,228,.95)';c.beginPath();c.ellipse(x+x0+v*t,Y,r*1.2,r,x0,0,TAU);c.fill()}}
-return{paquets,VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,ICE4,bz}})();
+return{paquets,VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,bz}})();

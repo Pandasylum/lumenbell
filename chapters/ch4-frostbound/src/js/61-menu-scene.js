@@ -4,7 +4,7 @@
 const MS4_T={fixe:9,ombre:{k:.78,y:246,col:'#0a1d40',rive:'#9cc6d6',net:[-78,-50],dos:.5,tour:30,passe:[770,690],plonge:[.7,.84],remonte:[.9,1],fond:120},
   banc:[[226,.5,5,3],[256,.75,-4,12],[286,.7,6,23]],         /* brume devant lui : y, opacité, dérive, graine */
   yeux:{pas:7.3,clin:.35,l:440,P:[[.062,-5,3.2],[.086,-27,4.4],[.12,-31,5.2],[.152,-25,3.6],[.137,-9,2.6],[.172,-37,2.8],[.046,-14,2.2]]}};
-LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33,{css}=LB.vol;
+LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33;
   const PLUME=[[0,0],[.1,-.34],[.24,-.66],[.4,-.9],[.52,-1],[.6,-.97],[.66,-.78],[.74,-.5],[.86,-.2],[1,0]];   /* contour de la plume : l'aileron EST la plume du Scribe */
   const haut=u=>u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,66*Math.pow(1-(u-.3)/.66,1.35)),dos=(u,t)=>Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2;
   let fin=null,corps=null,br=null,nuit=null,x=168;
