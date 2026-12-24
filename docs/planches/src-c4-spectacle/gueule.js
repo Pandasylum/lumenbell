@@ -2,7 +2,7 @@
 const GU=(()=>{const {S01:S1,H:h2,lueur,cl,ez,lp}=LUX,PI=Math.PI,T=K4.T,poly=K4.poly,brise=K4.brise;
 /* demi-tête, à droite ; l'autre est son reflet, un ton plus bas : la lune vient de la droite */
 const YX=[[34,-54,11],[62,-40,8],[84,-20,6.4],[24,-82,5.6],[52,-72,6.8],[80,-54,5],[104,-34,5.6],[116,-4,4.6],[97,4,4],[70,-88,4],[10,-64,4.4]];
-/* o : j ouverture 0-1, regard 0-1, fond (dessine ce qu'il y a dans la gueule), nag, fin */
+/* o : j ouverture 0-1, regard 0-1, fond (au fond de la gorge), dev (dans la gueule, devant les anneaux de dents), nag, fin */
 function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.globalAlpha,R=o.regard==null?1:o.regard;c.save();c.translate(x,y);if(o.a)c.rotate(o.a);c.scale(s,s);
   const Yh=-mh-0,Yb=mh*.96;
   /* derrière : la plume du dos, les nageoires en griffes */
@@ -24,7 +24,7 @@ function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.glo
   if(o.fond)o.fond(c);
   /* quatre anneaux de dents qui se contractent vers la gorge */
   const vit=(TT*.55)%1;for(let q=4;q>=1;q--){const u=q-vit,k=Math.pow(.76,u),n=20;if(k<.2)continue;const al=Math.min(1,(4-u)*1.5);c.globalAlpha=g0*Math.max(0,al);for(let i=0;i<n;i++){const an=(i+(q%2)*.5)/n*TAU+.03*Math.sin(TT*2+i),p=lev(an,k),z=lev(an,k*.62);GB4.dent(c,p[0],p[1],(z[0]-p[0])*.72,(z[1]-p[1])*.72,5.4*k,-.05-.16*u)}}
-  c.globalAlpha=g0;if(o.lan!==0){const k=(o.lan==null?1:o.lan)*j;lueur(c,0,4,30,.55*k,'255,186,104');lueur(c,0,4,9,.95*k,'255,236,190')}
+  c.globalAlpha=g0;if(o.dev)o.dev(c);if(o.lan!==0){const k=(o.lan==null?1:o.lan)*j;lueur(c,0,4,30,.55*k,'255,186,104');lueur(c,0,4,9,.95*k,'255,236,190')}
   c.restore();
   /* gencive et premier rang : les grandes dents, celles du profil */
   c.strokeStyle=T('encre',.03);c.lineWidth=9;c.stroke(M);for(let i=0;i<22;i++){const an=(i+.5)/22*TAU,haut=Math.sin(an)<0,p=lev(an,1.03),z=lev(an,.5),l=(haut?.98:.74)*(.78+.42*h2(i,3))*lp(.34,1,j);GB4.dent(c,p[0],p[1],(z[0]-p[0])*l*.72+ (haut?0:0),(z[1]-p[1])*l*.72+(j<.3?(haut?14:-12)*(1-j/.3):0),8.4,.12+.2*(Math.cos(an)>0?1:0))}
