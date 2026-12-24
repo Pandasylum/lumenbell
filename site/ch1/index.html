@@ -8191,7 +8191,8 @@ function k3contact(c,p,u,r,seed,cols){if(u<0)return;cols=cols||['#ffe9a0','#dcae
 const k3pas=(c,x,u,force,seed)=>{if(u<0||u>.95)return;force=force||1;FXN.poussiere(c,x,DECK+3,u,seed,8,.7*force);if(!reduce)FXN.eclats(c,x,DECK-4,u,Math.round(9*force),['#9a9cc8','#4a4a74','#d5dcf6'],210*force,seed,DECK+6)};
 const k3slash=(...a)=>FXN.fuseau(...a);
 const k3trois=(c,x,y,s,u)=>FXN.trois(c,x,y,s,u,205,23);
-function k3souffle(c,t,g,bout,k){if(k<=.02)return;COLFX.jet(c,g,[k3l(g[0],bout[0],k),k3l(g[1],bout[1],k)],58,t,1)}   
+const JET3={part:.64,coup:1,fin:1.35,ferme:.2,l0:16,l1:70};
+function k3souffle(c,t,g,bout,q){const v=k3ez((q-JET3.part)/(JET3.coup-JET3.part)),k=v*(1-k3ez((q-JET3.fin)/JET3.ferme));if(k<=.02)return;COLFX.jet(c,g,[k3l(g[0],bout[0],k),k3l(g[1],bout[1],k)],k3l(JET3.l0,JET3.l1,v),t,1)}
 const k3tornade=(...a)=>FXN.tornade(...a);
 const k3geyser=(c,x,u,t)=>{if(u>0&&u<1)colGlow(c,x,DECK-90,230,'255,130,50',.4*(1-u));FXN.geyser(c,x,u,t,DECK+4)};
 const k3boue=(...a)=>RET.bosse(...a);
@@ -8259,7 +8260,7 @@ function col3Fx(){
       if(g>0){if(!reduce){k3shards(c,x,DECK-6,g,24,['#8d90bc','#37375f','#ff9a35','#ffe08a'],380,24,DECK+6);k3shards(c,x,DECK-6,g-.25,18,['#8d90bc','#ff9a35','#ffe08a'],330,25,DECK+6)}k3fumee(c,x,DECK-150,(d-.1)/.7,8,26)}
     }
   });
-  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0){const bq=col3BreathQ(a);k3souffle(c,tm,k.gueule,[PX+96,DECK-82],k3bump(bq,.6,1.35,.2))}
+  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0)k3souffle(c,tm,k.gueule,[PX+96,DECK-82],col3BreathQ(a));
   if(a.kind==='charge'&&m.sl){
     const q=m.q,st=a.hits.filter(h=>h.k==='stomp'),ge=a.hits.filter(h=>h.k==='geyser');
     const fs=st.map(s=>{const g=ge.find(g=>g.at-s.at>0&&g.at-s.at<1);return {s:s.at-.34,e:g?g.at+.45:s.at+.35}});
