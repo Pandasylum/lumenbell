@@ -45,3 +45,5 @@
 - 23 déc. 2026 : tenirs, trois restes trouvés par `tests/tenirs.js` (docs/decisions/2026-12-23-controle-tenirs.md). `perduC4` : étoile ou ombre que personne n'absorbe, l'appui en retard fait éclater le dôme. `leveC4(…, 'charge' | 'boule')` : bouton gardé en avance, le vortex se forme. Boule jamais relâchée : `cedeC4` puis `romptP2` ou `rompt3`. `P3T.debut` : 1 s de calme en phase III.
 
 - 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : pont, `presse(b)` rattrape le recul après un raté, jamais plus vite que `P1T.presse.pas` fois la marche. Phase III, `pose` serre les coups de `P3T.serre` ; un souvenir et les copies (`SEUL`) gardent leur place entière.
+
+- 24 déc. 2026, répit du Facile (`docs/decisions/2026-12-24-facile-repit.md`) : phase III, une figure raccourcie (`f` de `SORTS3`/`PARTIES`) garde après un raté la queue de la figure entière (`sg.entier`, lu par `P3.perdu`).

@@ -195,3 +195,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Tableau des temps des sorts, C1 à C4 : page où Kevin change un temps, revoit le sort et copie ses changements · docs/decisions/2026-12-24-tableau-des-temps.md
 - 2026-12-24 · Rythme commun à tous les chapitres : 2,4 s après un contre, 1,2 s après un raté, 0,9 s entre deux coups d'un sort, même étourdissement ; souffle du C1 rapide à garde réduite, annonces de la Voix raccourcies · docs/decisions/2026-12-24-rythme-commun.md
 - 2026-12-24 · Cour d'entraînement : Vharos plus jeune surveille le novice au pied de la tour, réagit à ses gestes, ne parle pas et ne sursaute jamais · docs/decisions/2026-12-24-vharos-cour.md
+- 2026-12-24 · Facile jamais moins de répit que Normal (C4 phase III, après un raté) · docs/decisions/2026-12-24-facile-repit.md

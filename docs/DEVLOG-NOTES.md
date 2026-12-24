@@ -508,3 +508,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Terrain d'entraînement : un maître surveille le jeune Veilleur depuis le coin de la tour. Il approuve, soupire, et se caresse la barbe quand tu enchaînes bien.
 
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
+
+- 2026-12-24 · En Facile, au Scribe et au Grand Blanc, un sort raté laisse au moins autant de temps pour se reprendre qu’en Normal · docs/decisions/2026-12-24-facile-repit.md
