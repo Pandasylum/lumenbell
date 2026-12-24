@@ -9,4 +9,8 @@
 ("  k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu","  if(CFK.on)CFK.trempe.devant(c,cu,t,BX3,D-170,[0,0],tt,co);else{k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu"),
 ("k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}","k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}}"),
 ("const e=t>T.foudre&&t<T.foudre+.07?.3:0;","const e=!CFK.on&&t>T.foudre&&t<T.foudre+.07?.3:0;"),
+("const angAt=t=>{let v=reduce?0:sway(t);","const angAt=t=>{const f=CFK.bat&&CFK.bat(t);if(f!=null&&CFK.bat)return f;let v=reduce?0:sway(t);"),
+("function bellAng(){","function bellAng(){const f=CFK.bat&&CFK.bat(R.time);if(f!=null&&CFK.bat)return f;"),
+("cloche(c,bellAng(),Q.s,L.clo);","const cb=CFK.bat&&CFK.on;if(cb)CFK.trempe.fondCloche(c,CFK.uu);cloche(c,bellAng(),Q.s,L.clo);if(cb)CFK.trempe.surCloche(c,CFK.uu,bellAng());"),
+("  DYN.cam(R,3);\n","  DYN.cam(R,3);if(CFK.on&&CFK.bat)CFK.trempe.cam(ctx,CFK.uu);\n"),
 ]

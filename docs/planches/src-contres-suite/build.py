@@ -14,12 +14,10 @@ def page(n,subs,fin,ancre,s=None):
     i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
 P={}
 A1="const CN3={";F1='LB.loop.add(frame);\n})();'
-A2="const FMO=K=>{";F2='LB.loop.add(loop);\n\n})();'
 def bout(n,A,F):
     s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');a=rd(f'accroches{n}.py')
     return page(n,[(A,rd(f'contres{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
 P[1]=bout(1,A1,F1)
-P[2]=bout(2,A2,F2)
 if len(sys.argv)>2:
     d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)
     for n in P:(d/f'ch{n}.html').write_text(P[n],encoding='utf-8')
@@ -30,6 +28,6 @@ if o:
     if len(sys.argv)>2:  # la page en ligne : index.html et une page par chapitre, chargée à la demande
         s=rd('planche.html')
         # en ligne, les scènes déjà validées suivent les nouvelles (pages ch3 à ch5 de la planche contres-finaux.html)
-        v=(H.parent/'contres-finaux.html').read_text(encoding='utf-8');v=v[v.index('const SC=[')+10:v.index('const $=s=>')].rstrip();s=s.replace('];\nconst $=s=>',',\n'+v.lstrip()+'\nconst $=s=>',1).replace('2:"@@2@@"}','2:"@@2@@",3:"",4:"",5:""}')
+        v=(H.parent/'contres-finaux.html').read_text(encoding='utf-8');v=v[v.index('const SC=[')+10:v.index('const $=s=>')].rstrip();s=s.replace('];\nconst $=s=>',',\n'+v.lstrip()+'\nconst $=s=>',1).replace('1:"@@1@@"}','1:"@@1@@",3:"",4:"",5:""}')
         for n in P:s=s.replace(f'"@@{n}@@"','""')
         (d/'index.html').write_text(s,encoding='utf-8')

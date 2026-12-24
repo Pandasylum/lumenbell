@@ -15,7 +15,7 @@ def page(n,subs,fin,ancre,s=None):
 P={}
 AVANT="const GF1=LB.foudre.make("
 P[3]=page(3,[(AVANT,rd('outils.js')+rd('contres3.js')+"\n"+AVANT)]+(eval(rd('accroches3.py')) if rd('accroches3.py') else []),rd('page3.js'),'applyLang();LB.loop.add(loop);')
-P[4]=page(4,[("const FD2=LB.foudre.make('255,232,170');",rd('outils.js')+rd('contres4.js')+"const FD2=LB.foudre.make('255,232,170');")]+eval(rd('accroches4.py')),rd('page4.js'),'LB.menu.show(false);applyLang();')
+P[4]=page(4,[("const FD2=LB.foudre.make('255,232,170');",rd('outils.js')+rd('contres4.js')+rd('fissures4.js')+"const FD2=LB.foudre.make('255,232,170');")]+eval(rd('accroches4.py')),rd('page4.js'),'LB.menu.show(false);applyLang();')
 # le requin : les fichiers du fil « Rendre le C4 plus spectaculaire », repris tels quels, puis nos contres par-dessus
 def requin():
     # Dossier du fil « spectacle du C4 » (branche claude/project-thread-j7kuae) : le poser à côté avant de bâtir la page du requin.
