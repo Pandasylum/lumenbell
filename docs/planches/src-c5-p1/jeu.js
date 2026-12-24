@@ -3,7 +3,7 @@
 const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,piece}=K5,{ez,H2,jour}=CD,PI=Math.PI,HX=185,HY=452,GX=505,GA=456,GARDE=[269,376];
 const S01=(t,a,d)=>cl((t-a)/d),cloche=(t,a,m,b)=>t<a||t>b?0:t<m?ez((t-a)/(m-a)):1-ez((t-m)/(b-m));
 /* piste : clés [t, {champs}, allure] ; un champ absent garde sa valeur. allure : 'in' part doucement et frappe, 'out' part vite et se pose */
-function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */
+function piste(K,base){K=K.filter(k=>present(k[0]));const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */
   const n=F.length,M=F.map((f,i)=>{const m={};if(i&&i<n-1&&!f[2]&&!F[i+1][2]){const a=F[i-1],z=F[i+1],h0=f[0]-a[0],h1=z[0]-f[0];for(const k in f[1]){const d0=(f[1][k]-a[1][k])/h0,d1=(z[1][k]-f[1][k])/h1;if(d0*d1>0)m[k]=(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1)}}return m});
   return t=>{if(t<=F[0][0])return F[0][1];for(let i=0;i<n-1;i++){const [a,A]=F[i],[b,Z,e]=F[i+1];if(t<b){const h=b-a,u=(t-a)/h,R={},k=e==='in'?u*u*u:e==='vif'?u*u:e==='out'?1-(1-u)*(1-u)*(1-u):e==='lin'?u:-1;for(const n in Z){const q=A[n],w=Z[n];if(typeof w!=='number'||typeof q!=='number')R[n]=w;else if(k>=0)R[n]=lp(q,w,k);else{const v=u*u*(3-2*u);R[n]=q+(w-q)*v+h*u*(1-u)*((M[i][n]||0)*(1-u)-(M[i+1][n]||0)*u)}}return R}}return F[n-1][1]}}
 /* la marche : chaque pied reste où il est posé ; il ne repart que si le corps l'a trop quitté, l'autre portant le poids. f piste de pose, len durée -> piste avec les pieds, le bassin qui descend quand l'écart l'exige, le buste et le bâton.
@@ -48,14 +48,17 @@ const PO={
   planteHaut:{sol:0,rot:-.08,dy:0,ec:8,la:3.8,lr:64,ba:-2.5,br:64,kb:1,st:-.06,g:70},
   /* l'ouverture : il se jette devant le géant, bras ouverts ; le flanc n'est plus gardé */
   ouvert:{sol:0,rot:-.2,dy:3,ec:18,la:4.12,lr:83,ba:-.42,br:70,kb:1,st:.98,g:92,tx:.05},
+  /* le manteau fermé, ramassé sur la lanterne : aucune lumière ne passe */
+  ferme:{sol:1,rot:.14,dy:12,ec:14,la:3.42,lr:50,ba:-4.95,br:56,kb:1,st:.1,g:96,tx:.1},
   touche:{sol:0,rot:-.46,dy:15,ec:22,la:3.95,lr:76,ba:.35,br:64,kb:1,st:1.5,g:92,tx:-.2},
   plie:{sol:1,rot:.26,dy:17,ec:16,la:3.3,lr:56,ba:-5.0,br:58,kb:1,st:.08,g:98,tx:.1},
   genou:{sol:1,rot:.2,dy:36,ec:16,p2:10,la:2.7,lr:46,ba:-4.9,br:50,kb:1,st:.02,g:104,tx:.24}};
 /* abscisse de son corps pour que le bâton touche la garde du Veilleur à cette pose */
 const base0=()=>Object.assign({},AV.REPOS,PO.garde),xT=(p,cx)=>{const P=Object.assign(base0(),p,{x:0}),G=AV.geo(P);return(cx==null?GARDE[0]+4:cx)-G.crosse[0]};
 /* ---- ouverture ---- to : départ de la riposte ; tc : il l'arrête ; ts : l'appui ; hit : la touche */
-const ouv=(to,o)=>Object.assign({to,tc:to+.95,ts:to+1.35,hit:to+1.35+(o&&o.gros?.95:.17)},o);
-const clesOuv=(o,fin)=>{const K=[[o.to+.12,{}],[o.to+.42,{...PO.garde,x:528,tx:-.16,rot:.06,ec:8,saut:0}],[o.to+.68,{...PO.ouvert,x:566,rot:-.06,saut:30,vent:-16}],[o.tc,{...PO.ouvert,x:600,saut:0,vent:-6}],[o.manque?o.ts+.45:o.hit,{...PO.ouvert,x:602,rot:-.17,saut:0,vent:0}]];
+/* op : le point faible s'ouvre ; fe : il se referme si on le manque ; gu : retour en garde. faux : il se couvre d'abord (Difficile), rien à frapper avant op */
+const ouv=(to,o)=>{const tc=to+.95,op=tc+.12+(o&&o.faux?1.05:0),ts=op+.28,hit=ts+(o&&o.gros?.95:.17);return Object.assign({to,tc,op,ts,hit,fe:ts+.42,gu:o&&o.manque?ts+1.95:hit+(o&&o.gros?3.35:2.25)},o,o&&o.faux?{faux:tc+.12}:{})};
+const clesOuv=(o,fin)=>{const K=[[o.to+.12,{}],[o.to+.42,{...PO.garde,x:528,tx:-.16,rot:.06,ec:8,saut:0}],[o.to+.68,{...PO.ouvert,x:566,rot:-.06,saut:30,vent:-16}],...(o.faux?[[o.tc,{...PO.ferme,x:600,saut:0,vent:-6}],[o.op-.62,{...PO.ferme,x:604,rot:.2,dy:15}],[o.op-.42,{...PO.ferme,x:606,rot:.26,dy:19}],[o.op-.04,{...PO.ouvert,x:602,vent:-8}]]:[[o.tc,{...PO.ouvert,x:600,saut:0,vent:-6}]]),[o.manque?o.ts+.45:o.hit,{...PO.ouvert,x:602,rot:-.17,saut:0,vent:0}]];
   if(o.manque)K.push([o.ts+1.05,{...PO.garde,x:575,la:3.6,lr:62}],[o.ts+1.9,{...PO.garde,x:GX}]);
   else K.push([o.hit+.1,{...PO.touche,x:628,vent:-30},'out'],[o.hit+.5,{...PO.touche,x:640,rot:-.34,vent:-6}],[o.hit+(o.gros?1.25:.95),{...PO.plie,x:634,vent:0}],...(fin||[[o.hit+(o.gros?2.3:1.35),{...PO.plie,x:630}],[o.hit+(o.gros?3.3:2.2),{...PO.garde,x:o.gros?560:GX}]]));return K};
 const OR3=['#c97a2a','#ffcf7a','#fffaf0'],RUBO=[[12,'#b4632a',.9],[8.5,'#f2a43a',.75],[4.4,'#ffe6a8',.55]],FD=LB.foudre.make('255,232,170');
@@ -66,7 +69,7 @@ const large=(c,f)=>{const r=c.fillRect;c.fillRect=function(x,y,w,h){return x===-
 function dessOuv(c,t,o,X){const L=X.L,G=X.Gt(o.tc),C=G.lant,u=S01(t,o.to+.22,o.tc-o.to-.22),f=arc(X.L,C,70);
   if(u>0&&u<1){const k=u*u*(1.6-.6*u);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.34),k,1,t,RUBO);const p=f(k);LB.fx.foyer(c,p[0],p[1],11+1.5*Math.sin(t*30),t*3,OR3);LB.fx.gerbe(c,p[0]-8,p[1],(t*2.2)%1,7,26,'#ffd58a',Math.floor(t*2.2))}
   /* il l'arrête : sa lanterne l'avale */{const d=t-o.tc;if(d>=0&&d<.6){const g=X.G.lant;LB.fx.lames(c,g[0],g[1],8+22*cl(d/.5),20+54*ez(cl(d/.14)),12,.3,8*(1-d/.6),[T('argent',.5),T('argent',.82),'#ffffff']);LB.fx.gerbe(c,g[0],g[1],d/.6,14,80,'#ffd58a',5)}}
-  if(o.manque)return;const P=X.G.flanc;
+  failleOuv(c,t,o,X.G.flanc,piece2,-.12);if(o.manque)return;const P=X.G.flanc;
   if(!o.gros){const a=S01(t,o.ts,o.hit-o.ts),b=S01(t,o.ts+.1,.26);if(a>0&&b<1){const q=arc(L,P,18);LB.fx.ruban(c,v=>q(v)[0],v=>q(v)[1],b,a,1.25,t,RUBO);if(a<1){const p=q(a);LB.fx.etoile(c,p[0],p[1],17,6,t*8,'#fffaf0',.34)}}}
   else{const e=t-o.ts;if(e>0&&e<3){large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)})}}
   const d=t-o.hit;if(d>=0&&d<1.4){const k=o.gros?1.7:1;if(d<.34){LB.fx.lames(c,P[0],P[1],6+34*cl(d/.3),(34+92*ez(cl(d/.1)))*k,14,.5,13*(1-d/.34),OR3);LB.fx.etoile(c,P[0],P[1],34*k*(1-d/.34),6,.4,'#fffaf0',.34)}LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),150*k,'#ffd58a',11);
@@ -144,6 +147,3 @@ function rendre(c,p,t,amb){if(!p.f){const f=marcheur(piste(p.K,base0()),p.len);p
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet){const z=b.p||(b.baton?X.bout(b.t):GARDE);CD.choc(c,z[0],z[1],t-b.t,b.f||1,b.t|0)}
   if(p.dev)p.dev(c,t,X);if(o)dessOuv(c,t,o,X);/* ce que le coup arrache vole par-dessus tout, puis se pose */if(p.bl)[1,2].forEach(n=>{const b=PANS[n],h=quand(p)[n],d=t-h;if(d<0||d>=b.D+1.5)return;const g=X.Gt(h).W(X.Gt(h).U(b.o));if(d<b.D)AV.envol(c,AV.Q['pan'+n],b.o,g,b.Z,d,b.D,AV.K,b.q,b.h);lambeaux(c,g[0],g[1],d<b.D+1.4?d:-1,n+2,40+n);CD.bouffee(c,b.Z[0],b.Z[1]-4,d-b.D*.95,46,16,60+n,{dur:.9,n:9})});S1.avant(c,amb);if(p.fin)p.fin(c,t,X);c.restore()}
-/* gestes affichés sous l'image */
-const NOM={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',frappe:'Frapper'};
-const gestes=p=>{const L=[];for(const b of p.beats||[]){if(b.k==='tenir'){L.push([b.from,b.t,NOM.tenir]);if(b.rel)L.push([b.t,b.t+.35,NOM.rel])}else L.push([b.t-(b.k==='saut'?.27:.13),b.t+.25,NOM[b.k]])}if(p.ouv)L.push([p.ouv.ts,p.ouv.ts+.4,p.ouv.manque?'Rien : ouverture manquée':NOM.frappe,1]);return L.sort((a,b)=>a[0]-b[0])};
