@@ -20,4 +20,4 @@ const VUES=[
  {lab:'L’Argenté, de près',z:[620,300,2.5],f(c,t){AG.draw(c,640,GY,t,{s:1.15})}},
  {lab:'Le Désenchaîné, de près',z:[640,190,1.75],f(c,t){DZ.draw(c,650,GY,t,{})}},
  {lab:'Cendre-Argent, de près',z:[650,190,1.55],f(c,t){CA.draw(c,650,GY,t)}}];
-return{plans:VUES.map(v=>({lab:v.lab})),init(){F.fond=fond();DZ.init();AG.init();if(typeof CA!=='undefined')CA.init()},draw(c,i,t){const v=VUES[i];c.save();if(v.z){c.translate(480,270);c.scale(v.z[2],v.z[2]);c.translate(-v.z[0],-v.z[1])}c.drawImage(F.fond,-AI,0,W+2*AI,H);v.f(c,t);chute(c,t);c.restore()}};
+return{plans:VUES.map(v=>({lab:v.lab})),init(){F.fond=fond();DZ.init();AG.init();AV.init();if(typeof CA!=='undefined')CA.init()},draw(c,i,t){const v=VUES[i];c.save();if(v.z){c.translate(480,270);c.scale(v.z[2],v.z[2]);c.translate(-v.z[0],-v.z[1])}c.drawImage(F.fond,-AI,0,W+2*AI,H);v.f(c,t);chute(c,t);c.restore()}};

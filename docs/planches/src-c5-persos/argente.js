@@ -64,7 +64,8 @@ function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.1;c.save();
   c.save();c.translate(x,y);c.scale(s,s);lanterne(c,lp(-22,-59,o.lv||0),lp(20,-30,o.lv||0),1.0,o.lant==null?1:o.lant,{t,a:0,halo:1});c.restore()}
 /* couché, tête à gauche, bras le long du corps ; (x,y) : pieds */
 function couche(c,x,y,s){c.save();c.translate(x,y);c.rotate(-Math.PI/2);c.scale(-s*.8,s);pose(c,Q.corps);pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(.12);pose(c,Q.tete);c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill();c.restore();bras(c,[14,-134],[18,-104],[4,-78],.5,{});main(c,3,-77,.4,.6);c.restore()}
-function draw(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.7)*.9,L=[LA[0]+Math.sin(t*.8)*1.5,LA[1]+b*1.5];c.save();c.translate(x,y);c.scale(s,s);
+/* debout : une seule référence, la pose articulée des planches de sorts (ag-vif.js), dès qu'elle est chargée */
+function draw(c,x,y,t,o){o=o||{};if(typeof AV!=='undefined'&&AV.Q.tronc){const k=(o.s||1)/AV.K;c.save();c.translate(x,y);c.scale(k,k);AV.draw(c,Object.assign({},AV.REPOS,{x:0,y:0,sol:1,lant:o.lant==null?1:o.lant}),t,{});c.restore();return}const s=o.s||1,b=Math.sin(t*1.7)*.9,L=[LA[0]+Math.sin(t*.8)*1.5,LA[1]+b*1.5];c.save();c.translate(x,y);c.scale(s,s);
   capeVive(c,t);
   /* bras du bâton, derrière */
   const pb=[50,-84];

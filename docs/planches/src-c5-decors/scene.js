@@ -5,4 +5,4 @@ const VUES=[
  {lab:'Phase II · L’escalier',f(c,t,p){S2.arriere(c,t,p);if(p){AG.assis(c,896,404,t,{s:1.1});DZ.draw(c,610,GY+6,t,{});veil(c,210,GY,t)}S2.avant(c,t)}},
  {lab:'Phase III · La chambre',f(c,t,p){S3.arriere(c,t,p,0);if(p){DZ.draw(c,748,GY+8,t,{});AG.draw(c,452,GY+16,t+1.3,{s:1.12});veil(c,128,GY+6,t)}S3.avant(c,t,0)}},
  {lab:'Phase III · Cendre-Argent',f(c,t,p){S3.arriere(c,t,p,1);if(p){CA.draw(c,690,GY+14,t);veil(c,165,GY+6,t)}S3.avant(c,t,1)}}];
-return{plans:VUES.map(v=>({lab:v.lab})),init(){DZ.init();AG.init();CA.init();S1.init();S2.init();S3.init()},draw(c,i,t,p){c.save();VUES[i].f(c,t,p==null?1:p);c.restore()}};
+return{plans:VUES.map(v=>({lab:v.lab})),init(){DZ.init();AG.init();AV.init();CA.init();S1.init();S2.init();S3.init()},draw(c,i,t,p){c.save();VUES[i].f(c,t,p==null?1:p);c.restore()}};
