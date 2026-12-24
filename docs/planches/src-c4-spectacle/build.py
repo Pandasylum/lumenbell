@@ -10,7 +10,7 @@ exec(lire('accroches.py'))
 i=s.index("const P3=(()=>{\n");s=s[:i]+lire('outils.js')+'\n'+s[i:]
 # les derniers contres viennent du fil « Varier les contres finaux des boss » (../src-contres-finaux, repris sans y toucher) : ils se posent par-dessus nos scènes, la fin les suit d'un seul tenant
 CF=H.parent/'src-contres-finaux';cf=lambda n:(CF/n).read_text(encoding='utf-8')
-A2="const FD2=LB.foudre.make('255,232,170');";rep(A2,cf('outils.js')+cf('contres4.js')+A2)
+A2="const FD2=LB.foudre.make('255,232,170');";rep(A2,cf('outils.js')+cf('contres4.js')+cf('fissures4.js')+A2)
 vu=set()
 for a,b in eval(cf('accroches4.py'))+eval(cf('accroches5.py')):
     if a not in vu: vu.add(a);rep(a,b)
