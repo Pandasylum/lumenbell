@@ -12,7 +12,7 @@ seul=next((a[7:] for a in sys.argv if a.startswith('--seul=')),'')
 if seul: js=js.replace('/*SEUL*/',"LISTE.splice(0,99,...LISTE.filter(s=>s.id==='%s'));"%seul,1)
 son='{}'
 if '--sans-son' not in sys.argv:
-    son='{'+','.join('"%s":"data:audio/mpeg;base64,%s"'%(f.stem,base64.b64encode(f.read_bytes()).decode()) for f in ([] if seul else sorted((H/'son').glob('*.mp3')))+[R/'shared/sounds'/(n+'.mp3') for n in sorted(set(q for n in (['eveil.js'] if seul=='f1' else ['eveil.js','spectacle.js']) for l in re.findall(r'const SON_.*',rd(H/n)) for q in re.findall(r"\['([a-z0-9-]+)',",l)))])+'}'
+    son='{'+','.join('"%s":"data:audio/mpeg;base64,%s"'%(f.stem,base64.b64encode(f.read_bytes()).decode()) for f in ([H/'son/fin1.mp3'] if seul=='f1' else sorted((H/'son').glob('*.mp3')))+[R/'shared/sounds'/(n+'.mp3') for n in sorted(set(q for n in (['eveil.js'] if seul=='f1' else ['eveil.js','spectacle.js']) for l in re.findall(r'const SON_.*',rd(H/n)) for q in re.findall(r"\['([a-z0-9-]+)',",l)))])+'}'
 out=pathlib.Path(arg[0]) if arg else H.parent/'c5-cines.html'
 page=rd(H/'page.html')
 if seul: page=page.replace('Chapitre V · Les cinématiques',"Chapitre V · L'éveil du géant")
