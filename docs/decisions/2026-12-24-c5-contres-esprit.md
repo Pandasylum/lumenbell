@@ -9,3 +9,10 @@ Règle : à l'ultime, l'esprit entier ; à la rage, un seul bras de lumière qui
 - Gardés sans esprit : l'armure devenue lanterne et la colonne de jour (phase III).
 
 Le sol enfoncé par la rage 1 des phases I et II reste enfoncé jusqu'à la fin de la phase. Temps, gestes et PV inchangés. Cinématiques validées inchangées tant que rien n'est validé. Aucun code de jeu.
+
+## Éléments et marques au décor
+Demandes de Kevin (24 déc., 23 h 18 à 23 h 21) : « lui donner des éléments aussi ? Feu, foudre, eau, lumière », « impactant, blessant, spectaculaire, puissant », « les rages qui impactent le décor, ça se sent et se voit ». Proposé :
+- Phase I, le feu : le gantelet et la chaîne flambent, le feu court au sol.
+- Phase II, la foudre dans l'acier (rage 1), le plein jour (rage 2 et ultime).
+- Phase III, la lumière : elle jaillit sous les dalles, suit la lame, sort de la lanterne.
+- Chaque rage secoue l'image et laisse une marque, gardée dans les plans suivants : dalle enfoncée et brûlée (I, 1), entaille du fer (I, 2), dalle noircie par la foudre (II, 1), voûte ouverte et son rai de jour (II, 2), dalle cassée par le genou (III, 1 à deux), rangée de dalles ouverte (III, 2 à deux), entaille au mur (III, 1), dalle brisée sous la colonne (III, 2). Les fentes suivent les vrais joints.

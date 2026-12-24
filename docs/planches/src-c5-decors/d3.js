@@ -113,4 +113,4 @@ function arriere(c,t,perso,k,ab){/* ab : 0 encore entière mais l'éclat approch
   D.coulee(c,300,140,250,t,1,1.1);D.coulee(c,790,140,240,t,3.3,1.2);D.coulee(c,972,140,250,t,5,.9);D.bancs(c,t*(k?3:1),430,.09,31,5)}
 function devant(c,t,k){if(k){/* la cendre du sol se lève en couronne autour de Cendre-Argent */const r=rn(44);for(let i=0;i<46;i++){const a=t*(.5+r()*.25)+r()*TAU,R=190+r()*120,z=Math.sin(a),x=650+Math.cos(a)*R,y=470+z*26-r()*46-10*Math.sin(t*1.6+i);if(z<-.1)continue;c.fillStyle=T('cendre',.6+.4*r(),.75);const s=1.6+r()*3.4;poly(c,[[x-s,y],[x,y-s*.7],[x+s,y+.4],[x+s*.2,y+s*.6]],c.fillStyle)}}
   D.cendres(c,t,{n:k?60:40,z:2.6,vy:k?-24:15,vx:k?14:4,v:.84,a:.75,seed:38});D.poser(c,A);D.cendres(c,t*1.3,{n:12,z:5,vy:k?-36:26,vx:7,v:.5,a:.5,seed:42})}
-return{init,arriere,avant:devant}})();
+return{dalles:()=>D.dallesDe(V,398,35,{r:'cendre',w:96}),init,arriere,avant:devant}})();

@@ -45,7 +45,7 @@ const pasG=p=>p.pg||(p.pg=p.f.pas.map(q=>({t:q.t,x:q.x-6,y:HY+(q.i?9:3)-(p.march
 const debrisG=(c,t,p,X,ou)=>debris(c,t,p.chocs||[],'g',[X.G.ep,X.G.ep2],(X.P.pieds||[]).map(q=>q.x),e=>ou(e,X.G),e=>e.p||(e.p=ou(e,X.Gt(e.t+.1))));
 function rendre2(c,p,t,amb){if(!p.f){{const f=GT.marche(pisteG(p.K,GT.REPOS),p.len,{pas:p.pas,sol:p.marches}),L=chocsDe(p,'g','g');p.f=s=>encaisseG(f(s),s,L);p.f.pas=f.pas}const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.5*q.k*q.k]);p.secP=z}
   const P=p.f(t),bl=p.bl?p.bl(t):0,B=barreDe(p,t);if(p.mains)Object.assign(P,p.mains(t));const X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:s=>GT.geo(p.f(s),amb,barreDe(p,s)),bout:s=>GT.geo(p.f(s),amb,barreDe(p,s)).bout,base:s=>GT.geo(p.f(s),amb,barreDe(p,s)).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
-  const Pc=o&&o.gros?ouG(X.Gt(o.hit),o):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X,Pc,'cadre');S2.arriere(c,amb,1,etatDecor(p,t));creux5(c,p,t,S2);restes(c,p,t);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
+  const Pc=o&&o.gros?ouG(X.Gt(o.hit),o):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X,Pc,'cadre');S2.arriere(c,amb,1,etatDecor(p,t));creux5(c,p,t,S2,2);restes(c,p,t);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const V=c=>{if(p.vieux)p.vieux(c,t,X,amb);else{const r=o?cloche(t,o.to+.1,o.to+.5,(o.manque?o.ts:o.hit)+1.8):0;vieux(c,amb,{re:r,tr:.1*r})}},dv=P.u>.45||p.vieuxDevant&&p.vieuxDevant(t);
   if(Pc)contre5(c,t,o,X,ouG(X.G,o),'fond');if(!dv)V(c);
