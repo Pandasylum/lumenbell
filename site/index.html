@@ -625,8 +625,10 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
-LB.RECUP={get ok(){return 2.4+LB.repit()},get rate(){return 1.2+LB.repit()}};
+LB.RECUP={vif:{ok:1.95,rate:1.2},moyen:{ok:2.4,rate:1.2},lourd:{ok:2.85,rate:1.65}};
+LB.recup=(k,p)=>{const R=LB.RECUP,r=LB.repit(),v=(R[p]||R.moyen)[k];return(r?Math.max(v,R.moyen[k]):v)+r};
 LB.repit=()=>LB.diff.cur.repit||0;
+LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;

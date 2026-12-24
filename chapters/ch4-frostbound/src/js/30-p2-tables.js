@@ -24,6 +24,8 @@ const P2R={
   hard:{1:[['e'],['l','O','v','t','r']],2:[['e','l','O','v','t','r']]}};
 const P2N={easy:{1:[1],2:[1]},normal:{1:[1,2],2:[2]},hard:{1:[1,2],2:[2]}};
 const P2SUIT=(L,x)=>{const B=L.concat(x).flatMap(f=>P2F[f].b.map(b=>b[0])),n=B.filter(k=>k==='leurre').length;return B.length<=4&&n<2&&!(n&&B.includes('renvoi'))&&(x!=='r'||L.length>0)};
+/* figures lourdes (LB.repitLourd de plus avant la suivante, contre ou raté) : grande taille, ombre */
+const LOURD2='toO';
 const P2T={
   pause:{1:1.1,2:.8},rate:.9,                              /* d'un contre à la figure suivante, par partie (planchers du C1) ; après une série manquée */
   debut:1,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */

@@ -20,11 +20,14 @@ LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 /* LB.BOSS_RULES : valeurs communes des rages (référence : le Chapitre I). finalHp = PV du boss où part le dernier assaut ;
    rageDur / rageDur2 = durée du rugissement de la première rage / des suivantes (s). */
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
-/* LB.RECUP : récupération commune du boss, la même dans tous les chapitres ; 2,4 s et 1,2 s en Normal et Difficile, 3 s et 1,8 s en Facile (Kevin, 24 déc. 2026, docs/decisions/2026-12-24-rythme-commun.md ; référence : le Chapitre II).
-   ok = de l'impact du contre au premier signe du sort suivant ; rate = du dernier coup d'un sort raté au premier signe du suivant (s). */
-LB.RECUP={get ok(){return 2.4+LB.repit()},get rate(){return 1.2+LB.repit()}};
-/* répit de plus selon la difficulté en cours (Facile : 0,6 s) ; les enchaînements plus rapides que LB.RECUP l'ajoutent à leur propre pause */
+/* LB.RECUP : récupération du boss, selon le poids du sort qui vient de finir, la même dans tous les chapitres (Kevin, 24 déc. 2026, docs/decisions/2026-12-24-pauses-par-sort.md). Fixe : jamais tirée au hasard.
+   ok = de l'impact du contre au premier signe du sort suivant ; rate = du dernier coup d'un sort raté au premier signe du suivant (s). Chaque chapitre dit le poids de ses sorts (table POIDS) ; sans poids, moyen : rages, derniers assauts.
+   LB.recup('ok'|'rate', poids) : la pause de la difficulté en cours ; en Facile un sort vif attend autant qu'un moyen, plus le répit. */
+LB.RECUP={vif:{ok:1.95,rate:1.2},moyen:{ok:2.4,rate:1.2},lourd:{ok:2.85,rate:1.65}};
+LB.recup=(k,p)=>{const R=LB.RECUP,r=LB.repit(),v=(R[p]||R.moyen)[k];return(r?Math.max(v,R.moyen[k]):v)+r};
+/* répit de plus selon la difficulté en cours (Facile : 0,6 s) ; les enchaînements plus rapides que LB.RECUP l'ajoutent à leur propre pause, et LB.repitLourd() après un sort lourd */
 LB.repit=()=>LB.diff.cur.repit||0;
+LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 /* LB.ECART : temps entre deux coups d'un même sort à arrêter ou à esquiver (tap, saut), le même partout (Kevin, 24 déc. 2026) ; les sorts gardent leurs syncopes plus courtes. Avant ou après un geste tenu, il faut lever ou poser le dôme : plus long. */
 LB.ECART=.9;
 /* Dégâts d'un contre : perfectDmg (2) si un arrêt de la série était parfait (fenêtre perf du geste), sinon base (1). Décision Kevin du 14 déc. 2026 (docs/decisions/2026-12-14-parfait-2-degats.md). */

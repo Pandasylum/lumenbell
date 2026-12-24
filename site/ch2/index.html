@@ -564,8 +564,10 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
-LB.RECUP={get ok(){return 2.4+LB.repit()},get rate(){return 1.2+LB.repit()}};
+LB.RECUP={vif:{ok:1.95,rate:1.2},moyen:{ok:2.4,rate:1.2},lourd:{ok:2.85,rate:1.65}};
+LB.recup=(k,p)=>{const R=LB.RECUP,r=LB.repit(),v=(R[p]||R.moyen)[k];return(r?Math.max(v,R.moyen[k]):v)+r};
 LB.repit=()=>LB.diff.cur.repit||0;
+LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
@@ -4038,23 +4040,24 @@ function learnHold(dt){
   if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.suite=th;LB.lecon.reussie();return}   // the dome is up: the wave moves on and glides over it (L.suite: the sentence stays until it has passed)
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
+const POIDS={rain:'vif',wail:'lourd',harpoon:'vif',sweep:'lourd',rust:'lourd',bolt:'vif',whip:'vif',beam:'lourd',kwave:'lourd',tide:'lourd',ring:'vif',anchor:'lourd',cross:'lourd',tempete:'lourd'};
 const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,ferme:.25};
 const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'foamBurst'}};
 function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
 function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};LB.feats.unlock('k-riposte');S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
-  const p=S.pat;S.pat=null;
+  const p=S.pat;S.pat=null;const poids=p.rage||p.fin?null:POIDS[p.ths.der||p.spell];
   for(const id of new Set(p.ths.map(x=>x.fx).filter(Boolean)))if(p.ths.filter(x=>x.fx===id).every(x=>x.res==='ok'))LB.feats.award(id);
-  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:LB.RECUP.rate-R_CNT.ferme);return}
+  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:LB.recup('rate')-R_CNT.ferme);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)));return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
     const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
     if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.RECUP.ok;play('counter');counterFx();
+    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.recup('ok',poids);play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
-  }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.RECUP.rate-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
+  }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.recup('rate',p.spell==='rust'?null:poids)-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
 }
 
 
@@ -6379,6 +6382,7 @@ function P2(stage,f,b,final,rage){
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
   spaceImpacts(T,gap);vaguesTenues(T,K);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (24-p1-boss.js) is laid on the first release
+  if(casts.length)T.der=casts[casts.length-1].kind;
   T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
@@ -7711,9 +7715,9 @@ function P3b(stage,f,b,final,rage){
     t=ts+D+(i?0:Q.crossDark*f)}t+=C.after*f;sp='cross'};
   const trap=()=>{const Z=BF.bell,span=bellSpan(Q),ta=t+Z.ta*TL*f;T.push({k:'trap',t0:t,tl:t+Z.tl*TL*f,ta,tb:ta+span*f,hold:true,blows:Q.blows,step:Z.step*f});t=ta+span*f+Z.after*f;sp='bell'};
   const burstOut=()=>{const Z=BF.shard,g=Z.glow*TL,tn=Z.blast[vdk()];T.push({k:'burst',t0:t,ta:t+g*f,tb:t+(g+tn)*f,hold:true});t+=(g+tn+Z.after)*f;sp='shard'};
-  const reform=()=>{const Z=BF.reform,tr=t+Z.tell*TL*f,ts=tr+Z.ts*f,D=Z.D*f;T.push({k:'reform',t0:t,tr,ts,D,ta:ts+D*((940-HX-80)/1000),tb:ts+D*((940-HX+DOME_R)/1000),hold:true});const td=ts+D+Z.fall*f;T.push({k:'disp',t0:ts+D,ti:td,rf:1});t=td+Z.after*f;sp='cross'};
+  const reform=()=>{const Z=BF.reform,tr=t+Z.tell*TL*f,ts=tr+Z.ts*f,D=Z.D*f;T.push({k:'reform',t0:t,tr,ts,D,ta:ts+D*((940-HX-80)/1000),tb:ts+D*((940-HX+DOME_R)/1000),hold:true});const td=ts+D+Z.fall*f;T.push({k:'disp',t0:ts+D,ti:td,rf:1});t=td+Z.after*f;sp='cross';T.der='reform'};
   const storm=()=>{const Q=SP.storm,N=PD().storm||Q.n,tb=Q.trapTb[vdk()];for(let i=0;i<N;i++){const s=t+i*Q.gap*f;T.push({k:'sring',side:i%2,t0:s,tl:s+Q.tl*f,ti:s+Q.ti*f,fx:'2-bells3'})}t+=(N-1)*Q.gap*f+Q.ti*f+Q.trapGap*f;
-    T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+tb*f,hold:true,fx:'2-bells3'});t+=tb*f+Q.after*f;sp='bell'};
+    T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+tb*f,hold:true,fx:'2-bells3'});t+=tb*f+Q.after*f;sp='bell';T.der='tempete'};
   const gulf=()=>{const Z=BF.gulf,ta=t+Z.open*TL*f,tb=ta+Z.hold[vdk()];T.push({k:'gulf',t0:t,ta,tb,hold:true});let s=tb;
     Z.spit.forEach((g,i)=>{s+=g*f;const ti=s,tl=ti-Z.fly*f;T.push({k:'spit',t0:tl-Z.climb*f,tl,ti,i,big:i===Z.spit.length-1?1:0})});t=s+Z.after*f;sp='rain'};
   const bellRain=()=>{const Z=BF.rain,W_=BF.wheel;let s=t+Z.pre*f+Z.fall*TL*f;for(let i=0;i<Q.rain;i++){T.push({k:'sbl',thr:1,ronde:1,ri:i,rn:Q.rain,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+20});s+=Z.pattern[i%Z.pattern.length]*f}
@@ -7726,7 +7730,7 @@ function P3b(stage,f,b,final,rage){
   const p0=[()=>ring(Q.ring[0]),moon,trap,()=>cross(),burstOut,reform];
   const p1=[()=>ring(Q.ring[1]),moon,trap,()=>cross(),burstOut,reform,storm];
   if(Q.sig)p1.push(()=>cross(true));   // Hard signature, in the normal rotation (not in the rages)
-  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>fn());
+  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>{T.der=null;fn()});
   T.spell=sp;return T;
 }
 

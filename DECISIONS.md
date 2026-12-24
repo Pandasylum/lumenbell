@@ -209,4 +209,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Chapitre III : le décor de la phase I se prépare au menu, plus d'écran figé au départ · docs/decisions/2026-12-24-c3-ouverture.md
 - 2026-12-24 · Phases II et III à débloquer, par difficulté ; une difficulté ouvre le menu des phases ; version d'essai « Tout ouvert » · docs/decisions/2026-12-24-choix-phase.md
 - 2026-12-24 · Chapitre IV : combos tirés comme au Chapitre II (un ou deux sorts avant la rage, deux ou trois ensuite) ; pas de variantes d'un sort · docs/decisions/2026-12-24-c4-combos.md
+- 2026-12-24 · Une pause fixe par type de sort (vif, moyen, lourd), chapitres I à IV · docs/decisions/2026-12-24-pauses-par-sort.md
 - 2026-12-24 · Départ direct en phase II ou III : la phase se prépare au menu des phases, plus de longue image figée · docs/decisions/2026-12-24-depart-phase.md

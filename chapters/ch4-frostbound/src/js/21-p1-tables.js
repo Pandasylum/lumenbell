@@ -34,6 +34,8 @@ const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cot
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
 /* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant.
    Un crochet = un palier : l'ordre est tiré dedans à chaque combat (tirage, 20-p1-logic.js) ; en Facile, l'ordre écrit. */
+/* un combo est lourd (LB.repitLourd de plus avant le suivant) s'il porte une grosse boule, un mur ou un long flot */
+const LOURD1=/[BmP]/;
 const RANGS={
   easy:[['g','|l','b','|p','|lg','mp','bl']],
   normal:[['g'],['|lg','bl','|pg'],['Lge','|Blg','mPl','|bpg','Lge']],

@@ -145,7 +145,7 @@ function qAtkStep(dt){
 }
 function qAtkEnd(){
   const a=Q.atk,b=Q.boss,ok=a.miss===0||a.kind==='roar'; /* un caillou touché coûte une vie mais ne casse pas la chaîne finale */
-  Q.atk=null;if(!ok)repart(Q,'rate',a.t-a.hits[a.hits.length-1].at);
+  Q.atk=null;if(!ok)repart(Q,'rate',a.t-a.hits[a.hits.length-1].at,Q.chain||qEnRage()?null:a.kind);
   if(Q.chain){
     if(!ok)Q.chainMiss=true;
     if(Q.chainMiss){Q.chain=null;b.s='fail';b.t=0;return}
@@ -153,13 +153,14 @@ function qAtkEnd(){
     Q.chain=null;qFinal();return;
   }
   if(a.kind==='roar'){qIdle();return}
-  if(ok)qCounter(a.cn);else{b.s='fail';b.t=0}
+  if(ok)qCounter(a.cn,a.kind);else{b.s='fail';b.t=0}
 }
-function qCounter(k){
+const qEnRage=()=>(DIFF.q2?Q.rn:Q.enraged?1:0)>Q.rend;   /* une rage est en cours : sa riposte n'est pas encore passée */
+function qCounter(k,sort){
   const b=Q.boss,p=Q.pl;
   /* rg : numéro de la rage que cette riposte termine (0 = riposte ordinaire) ; le dernier assaut (qFinal) garde la sienne */
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
-  Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
+  Q.cn={k,t:0,hit:false,rg,sort};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
   if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
 }
@@ -186,7 +187,7 @@ function qCnStep(dt){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
   }
-  if(!c.hit&&c.t>=sp.hit){c.hit=true;if(!c.rg)repart(Q,'ok');qDamage(c.k)}
+  if(!c.hit&&c.t>=sp.hit){c.hit=true;if(!c.rg)repart(Q,'ok',0,c.sort);qDamage(c.k)}
   if(c.t>=sp.end){if(c.rg){Q.rend=c.rg;repart(Q,'rate')}Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function qBoss(dt){
