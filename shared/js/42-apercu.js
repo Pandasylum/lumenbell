@@ -18,8 +18,8 @@ LB.apercu=(()=>{
     deux(u,t,on){const tient=u>=.6&&u<A.a,appui=on?(u>=.6&&u<.85)||(u>=A.a&&u<A.a+.25):tient;
       veilleur(A.w*.4,A.k,tient?'hold':'idle',t);if(tient)aux(A.w*.4,A.k,()=>LB.domeNu(c,0,0,{t}));
       /* le doigt : un rond qui se remplit tant qu'on appuie, une onde à chaque appui */
-      const x=A.w*.78,y=A.h*.55;c.lineWidth=2.5;c.strokeStyle='#ffe066';c.beginPath();c.arc(x,y,15,0,6.283);c.stroke();
-      if(appui){c.fillStyle='#ffe066';c.beginPath();c.arc(x,y,11,0,6.283);c.fill()}
+      const x=A.w*.78,y=A.h*.55;c.lineWidth=2.5;c.strokeStyle=LB.BRAND.lantern;c.beginPath();c.arc(x,y,15,0,6.283);c.stroke();
+      if(appui){c.fillStyle=LB.BRAND.lantern;c.beginPath();c.arc(x,y,11,0,6.283);c.fill()}
       for(const v of on?[.6,A.a]:[.6]){const d=(u-v)/.4;if(d>0&&d<1){c.globalAlpha=1-d;c.beginPath();c.arc(x,y,15+14*d,0,6.283);c.stroke();c.globalAlpha=1}}},
     dalton(u,t){const rouge=u>=A.de,casse=u-A.a;
       aux(A.w*.22,1,()=>LB.flecheRoche(c,0,-60,rouge,rouge?.95:.35+.35*Math.abs(Math.sin(t*18))));
