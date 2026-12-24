@@ -148,9 +148,10 @@ LB.title=(c,t,t0,o)=>{
   c.save();c.font='700 '+T.sub+'px '+LB.FONT.display;const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;c.restore();
   LB.charte.ligne(c,[[o.sub,T.subCol]],480,Math.max(T.y+T.subDy,ay+LB.TITLE_ART.h*k+T.gap+asc),T.sub,T.subLs,(u-T.subAt)/T.subIn);
 };
-/* nom du boss à l'entrée d'une phase : ligne de la phase, nom au corps size (réduit à maxW), filet et cloche. u = secondes depuis le début */
-LB.NOM_T={y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
-LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0))return;
+/* avance : le nom se prépare pendant ces secondes avant de paraître, un calque par image (sinon l'image où il paraît est longue).
+   nom du boss à l'entrée d'une phase : ligne de la phase, nom au corps size (réduit à maxW), filet et cloche. u = secondes depuis le début */
+LB.NOM_T={avance:.5,y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
+LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u>-T.avance)LB.charte.prepare('nom'+nom,[[nom,lis]],T.size,{maxW:T.maxW});return}
   LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
   LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
 

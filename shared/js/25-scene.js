@@ -33,7 +33,7 @@ LB.scene=(()=>{
     if(b>0){c.fillStyle='#000';c.fillRect(0,0,W,b);c.fillRect(0,H-b,W,b)}
     c.restore()}
   function nom(c,u,eye,txt,col,reste){
-    if(!(u>0))return;const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
+    if(!(u>0)){LB.nomPhase(c,u,eye,txt,col);return}const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
     c.save();c.setTransform(e,0,0,e,0,0);c.globalAlpha=f*doux(u/LB.SCENE_T.pose);
     const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=g;c.fillRect(0,y,960,h);c.globalAlpha=f;LB.nomPhase(c,u,eye,txt,col);c.restore()}

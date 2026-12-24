@@ -257,14 +257,15 @@ LB.LOOP_T={
   every:10,    
   capHz:100,   
   tol:.95,     
-  off:12,      
+  net:[3,9.2], 
+  min:10.5,    
+  slow:[10.6,14],   
   gap:250,     
   still:400    
 };
 LB.loop=(()=>{
   const T=LB.LOOP_T,subs=new Map();
-  let id=0,raf=0,list=[],prev=null,ds=[],n=0,med=0,cap=false,skip=false;
-  const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s[s.length>>1]};
+  let id=0,raf=0,list=[],prev=null,ds=[],n=0,med=0,cap=false,joue=-1e9;
   function tick(now){
     raf=window.requestAnimationFrame(tick);
     if(prev!==null){
@@ -272,11 +273,11 @@ LB.loop=(()=>{
       if(d>0&&d<T.gap){
         ds.push(d);if(ds.length>T.win)ds.shift();
         if(++n%T.every===0&&ds.length>=T.win>>1){
-          med=median(ds);
-          if(!cap&&med<=1000/(T.capHz*T.tol)){cap=true;skip=false}
-          else if(cap&&med>T.off)cap=false}}}
+          const s=ds.slice().sort((x,y)=>x-y);med=s[s.length>>1];
+          if(!cap&&(med<=1000/(T.capHz*T.tol)||s[T.net[0]-1]<=T.net[1]))cap=true
+          else if(cap&&med>T.slow[0]&&med<T.slow[1])cap=false}}}
     prev=now;
-    if(cap){skip=!skip;if(skip)return}
+    if(cap&&now-joue<T.min)return;joue=now;
     const l=list;
     for(let i=0;i<l.length;i++){const e=l[i];if(subs.has(e[0]))e[1](now)}
   }
@@ -376,6 +377,7 @@ LB.audio=(()=>{
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
+    if(Uint8Array.fromBase64)return Uint8Array.fromBase64(d).buffer;   
     const b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
   }
   const BRUIT_HZ=24000;let off=null;
@@ -386,7 +388,13 @@ LB.audio=(()=>{
     const done=b=>{if(c===ctx){if(b&&!wanted(n)){bufs.delete(n);A.stat.free++;return}bufs.set(n,b||false);if(b)A.stat.dec++}},fail=()=>done(false);
     try{const r=decoder(n).decodeAudioData(bytes(raw.get(n)),done,fail);if(r&&r.catch)r.catch(fail)}catch(e){fail()}
   }
-  const decodeAll=()=>raw.forEach((d,n)=>decode(n));
+  const PART=4;let suite=0;
+  function decodeAll(){
+    if(suite){clearTimeout(suite);suite=0}
+    if(!ctx||!gest)return;
+    const t=performance.now();
+    for(const n of raw.keys()){if(bufs.has(n)||!wanted(n))continue;if(performance.now()-t>PART){suite=setTimeout(decodeAll,0);return}decode(n)}
+  }
   function sync(){
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
     decodeAll();
@@ -1630,8 +1638,8 @@ LB.title=(c,t,t0,o)=>{
   c.save();c.font='700 '+T.sub+'px '+LB.FONT.display;const asc=c.measureText(o.sub).actualBoundingBoxAscent||T.sub*.72;c.restore();
   LB.charte.ligne(c,[[o.sub,T.subCol]],480,Math.max(T.y+T.subDy,ay+LB.TITLE_ART.h*k+T.gap+asc),T.sub,T.subLs,(u-T.subAt)/T.subIn);
 };
-LB.NOM_T={y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
-LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0))return;
+LB.NOM_T={avance:.5,y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
+LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u>-T.avance)LB.charte.prepare('nom'+nom,[[nom,lis]],T.size,{maxW:T.maxW});return}
   LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
   LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
 
@@ -1671,7 +1679,7 @@ LB.scene=(()=>{
     if(b>0){c.fillStyle='#000';c.fillRect(0,0,W,b);c.fillRect(0,H-b,W,b)}
     c.restore()}
   function nom(c,u,eye,txt,col,reste){
-    if(!(u>0))return;const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
+    if(!(u>0)){LB.nomPhase(c,u,eye,txt,col);return}const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
     c.save();c.setTransform(e,0,0,e,0,0);c.globalAlpha=f*doux(u/LB.SCENE_T.pose);
     const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=g;c.fillRect(0,y,960,h);c.globalAlpha=f;LB.nomPhase(c,u,eye,txt,col);c.restore()}
@@ -3142,14 +3150,15 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
     const calque=f=>{const e=mk(w*k,h*k),c=e.getContext('2d');c.scale(k,k);c.font=police(size);espace(c,ls);f(c);return e},
       texte=(c,col,dy)=>{let x=pad;parts.forEach((q,i)=>{c.fillStyle=col;c.fillText(q[0],x,base+(dy||0));x+=ws[i]})},
       brosse=(c,y,hh,col,seed,lw)=>{const r=rn(seed);c.lineCap='round';c.strokeStyle=col;for(let i=0;i<n;i++){const x=pad+r()*W,Y=y+r()*hh,l=size*.75*(.4+r());c.globalAlpha=.3+r()*.7;c.lineWidth=size*lw*(.4+r());c.beginPath();c.moveTo(x-l/2,Y);c.quadraticCurveTo(x,Y+(r()-.5)*3,x+l/2,Y-l*.06);c.stroke()}};
-    const ombre=o.html?null:calque(c=>{c.shadowColor=L.nuit;c.shadowBlur=size*L.halo*k;texte(c,L.nuit,ep);c.shadowBlur=0;texte(c,L.nuit,ep)}),
-      grain=calque(c=>{brosse(c,base-xh,xh*.5,'rgba(255,255,255,.12)',5,.05);brosse(c,base-xh*.42,xh*.48,'rgba(30,24,48,.15)',17,.055);c.globalAlpha=1;c.globalCompositeOperation='destination-in';
+    const fab={ombre:()=>o.html?null:calque(c=>{c.shadowColor=L.nuit;c.shadowBlur=size*L.halo*k;texte(c,L.nuit,ep);c.shadowBlur=0;texte(c,L.nuit,ep)}),
+      grain:()=>calque(c=>{brosse(c,base-xh,xh*.5,'rgba(255,255,255,.12)',5,.05);brosse(c,base-xh*.42,xh*.48,'rgba(30,24,48,.15)',17,.055);c.globalAlpha=1;c.globalCompositeOperation='destination-in';
         const t=calque(q=>texte(q,'#000'));c.setTransform(1,0,0,1,0,0);c.drawImage(t,0,0);t.width=0}),
-      lum=calque(c=>texte(c,'rgba(255,255,255,.5)')),adv=[];
+      lum:()=>calque(c=>texte(c,'rgba(255,255,255,.5)'))},faits={},adv=[];
     let X=pad;parts.forEach((q,i)=>{let s='',a=0;for(const ch of q[0]){s+=ch;const b=m.measureText(s).width;adv.push([X+a,b-a]);a=b}X+=ws[i]});
-    return{parts,ws,size,ls,ombre,grain,lum,w,h,k,pad,base,W,desc,adv}}
+    const A={parts,ws,size,ls,w,h,k,pad,base,W,desc,adv,faits};for(const n in fab)Object.defineProperty(A,n,{get:()=>n in faits?faits[n]:faits[n]=fab[n]()});return A}
   let C={};const garde=(cle,f)=>C[cle]||(C[cle]=f());LB.mem.onLost(()=>{C={}});
-  LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){[C[k].ombre,C[k].grain,C[k].lum].forEach(LB.mem.zero);delete C[k]}}});
+  LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){Object.values(C[k].faits).forEach(LB.mem.zero);delete C[k]}}});
+  function prepare(cle,parts,size,o){const A=garde(cle,()=>lettres(parts,size,o));if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}for(const n of['ombre','grain','lum'])if(!(n in A.faits)){A[n];return}}
   function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
     const plein=()=>{c.drawImage(A.ombre,x0,y0,A.w,A.h);c.font=police(A.size);espace(c,A.ls);const un=A.parts.length===1;c.textAlign=un?'center':'left';let x=un?cx:x0+A.pad;A.parts.forEach((q,i)=>{c.fillStyle=q[1];c.fillText(q[0],x,y);x+=A.ws[i]});c.drawImage(A.grain,x0,y0,A.w,A.h)};
     c.save();const g=c.globalAlpha,pose=u>=(n-1)*L.pas+L.monte;if(pose)plein();
@@ -3173,7 +3182,7 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
     if(typeof ResizeObserver==='function')new ResizeObserver(f).observe(h);else addEventListener('resize',f);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{vu='';f()});LB.mem.onLost(()=>{vu='';f()});f()}
   function legende(p,t){p.textContent='';if(!t)return;let i=0;for(const w of t.split(/(\s+)/)){if(!w.trim()){p.append(w);continue}const e=document.createElement('i');e.textContent=w;e.style.setProperty('--i',i++);p.append(e)}}
-  return{pose,mots,filet,ligne,titre,legende}})();
+  return{pose,mots,prepare,filet,ligne,titre,legende}})();
 LB.ECRAN_CSS=()=>{const T=LB.ECRAN_T,U=':root ',PC=T.pcMq,TEL=T.telMq,A=T.pc,M=U+'.ov.menu ',
  cut=LB.LAND_T.ward.cut,
  C='left:50%;transform:translateX(-50%)!important;',EP=U+'.ov.menu:has(#mphT:not([hidden])) ',SO=U+'.ov.menu:has(#outroBtn[hidden]) ',

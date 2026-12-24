@@ -516,3 +516,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Démo : après le Pont de Cendres, on affronte la Voix, puis un écran propose d'acheter le jeu ou de revenir aux tours. Le jeu complet ne change pas.
 - 24 déc. 2026 · Chapitre II : le Veilleur sort de derrière l'épave en arrivant aux récifs, le premier faisceau glisse sur son dôme, et l'ancre couchée dans la cale a enfin son poids et son ombre.
 - 24 déc. 2026 · Chapitre I, Clocher : le souffle du Colosse sort de sa gueule et traverse la cour jusqu'au Veilleur, au lieu d'apparaître d'un coup devant lui.
+- 24 déc. 2026 · Sur les écrans à 120 Hz, les scènes et les combats défilent d'un pas régulier : les petites saccades, comme à l'entrée de la Voix, devraient disparaître.
