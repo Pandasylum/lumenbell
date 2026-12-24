@@ -14,21 +14,21 @@ ESP.bout=(E,u,r)=>{const g=ESP.geste(E,u),L=(E.L||76)+(r||0),q=Math.cos(g.sa),a=
 ESP.main=(E,u)=>{const g=ESP.geste(E,u);return[g.x+E.K*g.hx,E.sol+E.K*g.hy]};
 ESP.vie=(E,u)=>eo(w(u,...E.ne))*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
-ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,g=ESP.geste(E,u),x=g.x;
+ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,g=ESP.geste(E,u),x=g.x,LW=720,XX=E.mir<0?Math.round((x-370)*d)/d:Math.round((x-350)*d)/d;
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.translate(x+10,E.sol+4);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
-  if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=(W+240)*d;e.height=HB*d;return e});
-  const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,120*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(-120,-240,W+240,HB);
+  if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=LW*d;e.height=HB*d;return e});
+  const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,-XX*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX,-240,LW,HB);
   t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);LB.drawWatcher(t,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:E.L||76,anim:{lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve}});t.restore();
   m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='copy';m.drawImage(T1,0,0);
-  let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(-120,-240,W+240,HB)};pl('color','#ffb52e');pl('screen','#a8641a');
+  let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(XX,-240,LW,HB)};pl('color','#ffb52e');pl('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,E.sol);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);
-  t.globalCompositeOperation='destination-in';t.drawImage(T2,-120,-240,W+240,HB);
-  if(E.bras){const h=[x+E.K*g.hx,E.sol+E.K*g.hy],b=ESP.bout(E,u),ta=[2*h[0]-b[0],2*h[1]-b[1]];m.setTransform(d,0,0,d,120*d,240*d);m.globalCompositeOperation='source-over';m.clearRect(-120,-240,W+240,HB);
+  t.globalCompositeOperation='destination-in';t.drawImage(T2,XX,-240,LW,HB);
+  if(E.bras){const h=[x+E.K*g.hx,E.sol+E.K*g.hy],b=ESP.bout(E,u),ta=[2*h[0]-b[0],2*h[1]-b[1]];m.setTransform(d,0,0,d,-XX*d,240*d);m.globalCompositeOperation='source-over';m.clearRect(XX,-240,LW,HB);
     /* l'avant-bras et la main, sans la tête ni la cape : fondu vers l'épaule */{const e=[x+E.K*(4+g.le*60),E.sol-E.K*92],q=[lp(h[0],e[0],1.05),lp(h[1],e[1],1.05)];G=m.createLinearGradient(h[0],h[1],q[0],q[1]);G.addColorStop(0,'rgba(0,0,0,.42)');G.addColorStop(.5,'rgba(0,0,0,.36)');G.addColorStop(1,'rgba(0,0,0,0)');m.lineCap='round';m.strokeStyle=G;for(const l of[34,30,26,22,18,14]){m.lineWidth=l*E.K*(E.br||1);m.beginPath();m.moveTo(h[0]+(h[0]-q[0])*.12,h[1]+(h[1]-q[1])*.12);m.lineTo(q[0],q[1]);m.stroke()}}
     m.lineCap='round';m.strokeStyle='rgba(0,0,0,.3)';for(const l of[34,27,21,15,10]){m.lineWidth=l*E.K*.9;m.beginPath();m.moveTo(lp(h[0],ta[0],.7),lp(h[1],ta[1],.7));m.lineTo(b[0],b[1]);m.stroke()}
-    t.globalCompositeOperation='destination-in';t.drawImage(T2,-120,-240,W+240,HB)}
+    t.globalCompositeOperation='destination-in';t.drawImage(T2,XX,-240,LW,HB)}
   const top=lp(E.sol+30,-250,f);G=t.createLinearGradient(0,top-60,0,top+20);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G);if(!E.bras)G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);if(!E.bras){G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,.25)');pl('destination-in',G)}
-  const P=(a,b)=>c.drawImage(T1,a-120,b-240,W+240,HB);c.save();const A=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=A*.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])P(p,q);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z));P(0,0);c.restore();
+  const P=(a,b)=>c.drawImage(T1,a+XX,b-240,LW,HB);c.save();const A=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=A*.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])P(p,q);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z));P(0,0);c.restore();
   for(let i=0;i<84;i++){const t0=i<42?E.ne[0]+(E.ne[1]-E.ne[0])*HZ(i,1):E.part[0]+(E.part[1]-E.part[0])*HZ(i,1),v=u-t0;if(v<0||v>1)continue;const X=x+(HZ(i,2)-.45)*220+Math.sin(v*6+i)*8,Z=(i<42?E.sol-240*HZ(i,6):E.sol-350*(1-HZ(i,3)))-(120+190*HZ(i,4))*v,q=(2+3.6*HZ(i,5))*(1-v);c.fillStyle=i%3?'#ffcf6e':'#fff6d6';c.beginPath();c.moveTo(X,Z-q*1.7);c.lineTo(X+q*.8,Z);c.lineTo(X,Z+q*1.7);c.lineTo(X-q*.8,Z);c.fill()}};
 /* une pièce d'or : halo, corps en dégradé, facette claire, arête vive. P et F : Path2D (contour, facette) ; z : [x0,y0,x1,y1] du dégradé */
 ESP.or=(c,P,F,z,e)=>{const A=c.globalAlpha;c.save();c.lineJoin='round';c.globalAlpha=A*.2;c.strokeStyle='#ffb648';c.lineWidth=9;c.stroke(P);c.lineWidth=4.5;c.stroke(P);c.globalAlpha=A;const G=c.createLinearGradient(...z);G.addColorStop(0,OR[1]);G.addColorStop(.45,OR[2]);G.addColorStop(.8,OR[3]);G.addColorStop(1,OR[4]);c.fillStyle=G;c.fill(P);if(F){c.fillStyle=OR[1];c.globalAlpha=A*.55;c.fill(F);c.globalAlpha=A}c.strokeStyle=OR[4];c.lineWidth=.9;c.stroke(P);if(e>.02){c.globalAlpha=A*e;c.fillStyle='#fffbe6';c.fill(P)}c.restore()};
