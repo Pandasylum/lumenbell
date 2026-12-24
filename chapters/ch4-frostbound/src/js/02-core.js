@@ -11,6 +11,7 @@ const CHAPTER={n:4,id:'ch4',
   color:'#9fd2f0',color2:'#d6ecf8',rgb:'159,210,240',
   menu:{bg:'#05080d',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>_('Trial by Frost','Épreuve du givre')},
+  lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||LB.endSeen(),endSeen:LB.endSeen,
   best:n=>+LB.store.get(LB.key('best-'+n),0)||0,fmt:t=>duree(t)};

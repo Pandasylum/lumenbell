@@ -10,6 +10,7 @@ const CHAPTER={n:{{N}},id:'{{ID}}',
   color:'{{COL}}',color2:'#f0f3f8',rgb:'{{RGB}}',
   menu:{bg:'#080a10',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>_('Trial · TO WRITE','Épreuve · À ÉCRIRE')},
+  lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||LB.endSeen(),endSeen:LB.endSeen,
   best:n=>+LB.store.get(LB.key('best-'+n),0)||0,fmt:t=>duree(t)};

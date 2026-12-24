@@ -21,7 +21,7 @@ async function scene(b,id,page,[nom,ph,mene,tient,vu]){
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+page);
   const ded=(...l)=>pg.evaluate(l=>{let r;for(const c of l)r=window.__dedans(c);return typeof r==='object'?null:r},l);
   await avance(pg,500);
-  if(ph){await pg.evaluate(()=>document.querySelector('#menu [data-diff=hard]').click());await avance(pg,200);await ded(C.va(ph));await avance(pg,1000)}
+  if(ph){await pg.evaluate(()=>{document.querySelector('#menu [data-diff=hard]').click();document.querySelector('#mphP [data-ph="1"]').click()});await avance(pg,200);await ded(C.va(ph));await avance(pg,1000)}
   const N=mene?90:45;
   for(let i=0;i<N;i++){
     if(ph){await ded(C.vie,mene&&i>30&&tient||'0');await pg.evaluate(()=>{const g=document.getElementById('go');if(g&&g.offsetParent)g.click()});if(i%6===5&&i<N-30)await ded('LB.scene.passe()');if(mene&&i===30)await ded(mene);if(i===N-25)await ded(C.bas)}   // l'état se prend en plein combat, la carte et l'entrée passées

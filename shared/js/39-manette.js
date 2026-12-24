@@ -24,14 +24,16 @@ LB.manette=(()=>{
     for(const e of L){if(e===a)continue;const [ex,ey]=c(e),long=(ex-x)*ux+(ey-y)*uy,cote=Math.abs((ex-x)*uy-(ey-y)*ux);
       if(long>4&&long+2*cote<score){score=long+2*cote;best=e}}
     montre(best||L[(i+(ux+uy>0?1:-1)+L.length)%L.length])}
+  /* un menu qui s'ouvre ou se referme choisit lui-même un bouton : l'entourer aussi */
+  const suit=()=>{const a=D.activeElement;if(a!==vu&&couche()&&choix().includes(a))montre(a)};
   /* A : en combat, la touche Action ; pendant un film, Entrée (passer) ; ailleurs, valider le bouton choisi */
   function appuie(){
     if(LB.cine&&LB.cine.active&&LB.cine.active()){tenu={o:{key:'Enter',code:'Enter'}};touche('keydown',tenu.o);return}
     if(joue()){tenu={o:LB.touches.touche('act')};touche('keydown',tenu.o);return}
     const L=choix(),a=D.activeElement,el=L.includes(a)?a:null,o={key:'Enter',code:'Enter'};tenu={o,el};
-    if(touche('keydown',o,el)){if(el)el.click();else if(L.length)montre(L[0])}}
+    if(touche('keydown',o,el)){if(el){el.click();suit()}else if(L.length)montre(L[0])}}
   function lache(){if(!tenu)return;const t=tenu;tenu=null;touche('keyup',t.o,t.el&&t.el.isConnected?t.el:null)}
-  const echap=()=>{const o={key:'Escape',code:'Escape'};touche('keydown',o,D.activeElement);touche('keyup',o)};
+  const echap=()=>{const o={key:'Escape',code:'Escape'};touche('keydown',o,D.activeElement);touche('keyup',o);suit()};
   function lit(now){
     const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean);
     if(!pads.length){raf=0;main=false;lache();avant={};efface();return}

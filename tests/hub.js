@@ -222,6 +222,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.focus('#hs-reset');await pg.keyboard.down('Enter').catch(()=>{});await pg.keyboard.up('Enter');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : Entree breve : rien');
   await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(2300);await pg.mouse.up();await pg.waitForTimeout(150);
   let K=await ks();const left=Object.keys(GONE).filter(k=>k in K),lost=Object.keys(KEEP).filter(k=>K[k]!==KEEP[k]);
+  check([1,2].every(n=>K['lb-ch'+n+'-phases']==='{}'),tag+' : phases refermées '+K['lb-ch2-phases']);
   check(!left.length&&!lost.length,tag+' : cles restantes '+left+' / reglages perdus '+lost);
   let T=(await towers(pg)).map(t=>t.st).join(' ');check(T==='play closed closed closed closed closed'&&await pg.evaluate(()=>document.getElementById('hset').hidden),tag+' : hub vierge apres effacement '+T);
   await settle(ctx,k=>k.every(x=>localStorage.getItem(x)===null),Object.keys(GONE).filter(k=>k!=='lb-hub-lit'),tag);

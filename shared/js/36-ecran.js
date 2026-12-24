@@ -8,19 +8,20 @@ LB.ECRAN_CSS=()=>{const T=LB.ECRAN_T,U=':root ',PC=T.pcMq,TEL=T.telMq,A=T.pc,M=U
  cut=LB.LAND_T.ward.cut,
  /* menu : tout est centré sur un seul axe, titre en haut, difficultés puis navigation en bas ; le milieu reste à la scène.
     Épreuve : Normal et Difficile à la place des difficultés, Retour à la place de Chapitres */
- C='left:50%;transform:translateX(-50%)!important;',EP=U+'.ov.menu:has(#mphT:not([hidden])) ',SO=U+'.ov.menu:has(#outroBtn[hidden]) ',
+ C='left:50%;transform:translateX(-50%)!important;',EP=U+'.ov.menu:has(:is(#mphT,#mphP):not([hidden])) ',SO=U+'.ov.menu:has(#outroBtn[hidden]) ',
  menu=`
 ${U}.ov.menu{padding:0;place-items:stretch;overflow:hidden}
 ${M}.mcard{position:absolute;inset:0;width:auto;max-width:none;margin:0;padding:0;display:block;text-align:center}
 ${M}.mcard>*{position:absolute;margin:0;transform:none!important}
-${M}.mcard .tt,${M}#mEye,${M}.mph,${M}.tnote{${C}white-space:nowrap}
+${M}.mcard .tt,${M}#mEye,${M}#mNiv,${M}.mph,${M}.tnote{${C}white-space:nowrap}
 ${M}.tnote{white-space:normal}
 ${M}.mfoot{${C}width:var(--lc);bottom:var(--mb);display:block}${M}.mlink{width:100%}
 ${M}#introBtn,${M}#outroBtn{top:auto;bottom:var(--mb);width:var(--li)}
 ${M}#introBtn{left:auto;right:calc(50% + var(--lc)/2 + var(--lg))}${M}#outroBtn{right:auto;left:calc(50% + var(--lc)/2 + var(--lg))}
 ${SO}#introBtn{right:calc(50% + var(--lc)/2 + var(--lg)/2 - var(--li)/2)}${SO}.mfoot{left:calc(50% + var(--li)/2 + var(--lg)/2)}
 ${M}#mphT{grid-template-columns:1fr 1fr;max-width:none}
-${M}#mphT #mBackT{grid-column:1/-1;justify-self:center;width:var(--lc)}
+${M}#mphP{grid-template-columns:repeat(3,minmax(0,1fr));bottom:var(--mb);max-width:none}
+${M}#mphT #mBackT,${M}#mBackP{grid-column:1/-1;justify-self:center;width:var(--lc)}
 ${EP}:is(#introBtn,#outroBtn,.mfoot){display:none}
 ${M}.ver{left:auto}
 ${M}#mResume,${M}#mRetry{width:auto}`;
@@ -33,10 +34,10 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}.tt .orn{width:4.7em}
  ${M}#mEye{top:calc(168px*var(--u));font-size:calc(27px*var(--u))}
  ${M}.mph{width:calc(840px*var(--u));max-width:none;gap:calc(14px*var(--u))}
- ${M}#mphM{bottom:calc(var(--mb) + 66px*var(--u));grid-template-columns:1fr 1fr 1fr 1.3fr}${M}#mphT{bottom:var(--mb);width:calc(520px*var(--u))}
+ ${M}#mphM{bottom:calc(var(--mb) + 66px*var(--u));grid-template-columns:1fr 1fr 1fr 1.3fr}${M}#mphT{bottom:var(--mb);width:calc(520px*var(--u))}${M}#mphP{width:calc(786px*var(--u))}${M}#mNiv{bottom:calc(var(--mb) + 162px*var(--u));font-size:calc(25px*var(--u))}
  ${M}.mph button{min-height:calc(82px*var(--u));padding:calc(4px*var(--u)) calc(8px*var(--u)) calc(6px*var(--u))}
  ${M}.mph button b{font-size:calc(26px*var(--u))}${M}.mph button span,${M}#mphT button span{font-size:calc(17px*var(--u))}
- ${M}#mphT #mBackT{min-height:calc(52px*var(--u));padding:0 0 2px}${M}#mBackT b{font-size:calc(20px*var(--u))}${M}#mphT #mBackT span{display:none}
+ ${M}#mphT #mBackT,${M}#mphP #mBackP{min-height:calc(52px*var(--u));padding:0 0 2px}${M}:is(#mBackT,#mBackP) b{font-size:calc(20px*var(--u))}${M}#mphT #mBackT span{display:none}
  ${M}.mlink{min-height:calc(52px*var(--u));padding:0 calc(12px*var(--u)) 2px;font-size:calc(20px*var(--u))}
  ${M}.mlink svg{width:calc(20px*var(--u));height:calc(20px*var(--u))}
  ${M}#introBtn,${M}#outroBtn{min-height:calc(52px*var(--u));font-size:calc(19px*var(--u));padding:0 0 2px}
@@ -88,9 +89,9 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}.tt .orn{width:4.9em}
  ${M}#mEye{top:80px;font-size:19px}
  ${M}.mph{width:min(600px,calc(100vw - 32px));gap:9px;max-width:none}
- ${M}#mphM{bottom:calc(var(--mb) + 53px);grid-template-columns:1fr 1fr 1fr 1.36fr}${M}#mphT{bottom:var(--mb);width:400px}
+ ${M}#mphM{bottom:calc(var(--mb) + 53px);grid-template-columns:1fr 1fr 1fr 1.36fr}${M}#mphT{bottom:var(--mb);width:400px}${M}#mphP{width:min(600px,calc(100vw - 32px))}${M}#mphP button span{font-size:14px}${M}#mNiv{bottom:calc(var(--mb) + 118px);font-size:19px}
  ${M}.mph button,${EP}.mcard .mph button{min-height:58px;padding-inline:5px}
- ${M}#mphT #mBackT,${EP}.mcard #mphT #mBackT{min-height:44px;padding:0 0 2px}${M}#mphT #mBackT span{display:none}
+ ${M}#mphT #mBackT,${EP}.mcard #mphT #mBackT,${EP}.mcard #mphP #mBackP{min-height:44px;padding:0 0 2px}${M}#mphT #mBackT span{display:none}
  ${M}.mlink,${EP}.mcard .mlink{min-height:44px;padding:0 10px 2px;font-size:18px}
  ${M}#introBtn,${M}#outroBtn{min-height:44px;padding:0 0 2px;font-size:17px}
  ${M}.ver{right:max(14px,env(safe-area-inset-right,0px));bottom:6px}

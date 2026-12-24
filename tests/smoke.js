@@ -73,7 +73,7 @@ console.log('syntaxe',errs.length?'KO':'OK');
 // statique : PV et seuils des boss de LB.BOSS_DIFF (forme de la table, aucune copie locale)
 {const n=errs.length;errs.push(...require('./boss-diff-static')(html,'ch2'));console.log('boss-diff (statique)',errs.length>n?'KO':'OK')}
 const ctx=await b.newContext({viewport:{width:1100,height:760},offline:true});
-await ctx.addInitScript(()=>{try{localStorage.setItem('db-unl','3')}catch(e){}});
+await ctx.addInitScript(()=>{try{localStorage.setItem('db-unl','3');localStorage.setItem('lb-ch1-unl','3')}catch(e){}});
 // toute requete HTTP(S) du contexte (page, workers) est interceptee et refusee
 await ctx.route(u=>!/^(file|data|blob):/.test(u.href),r=>{errs.push('reseau: '+r.request().url());return r.abort()});
 // appels d'API reseau depuis le script, meme s'ils echouaient en silence hors ligne
@@ -111,7 +111,7 @@ console.log('menu',JSON.stringify(await st()));
 if(await pg.evaluate(()=>localStorage.getItem('db-unl'))!=='3')errs.push('db-unl non pose');
 for(const [dk,hp] of [['normal',4],['hard',3]]){
  if(dk!=='normal'){await pg.evaluate(()=>{const o=document.getElementById('ov');if(o&&!o.hidden)document.getElementById('go').click()});await pg.waitForTimeout(100);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(300)}
- await pg.click('[data-diff='+dk+']');await pg.waitForTimeout(300);
+ await pg.click('[data-diff='+dk+']');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);
  await play(dk+' phase I',2,hp);
  // frise : boutons I, II, III ; ORDER=[2,1,3]
  const s0=await st();if(s0.locked!=='000')errs.push('phases verrouillees malgre db-unl=3: '+s0.locked);
@@ -127,7 +127,7 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  if(await pg.evaluate(()=>localStorage.length))errs.push('sans cle : localStorage non vide');
  const s0=await st();console.log('sans cle, menu',JSON.stringify(s0));if(s0.locked!=='000')errs.push('sans cle : frise verrouillee '+s0.locked);
  for(const [dk,gp,ph,hp] of [['normal',3,3,4],['hard',2,1,3],['easy',3,3,6]]){
-  await pg.click('[data-diff='+dk+']');await pg.waitForTimeout(300);           // menu -> prologue (premiere partie seulement : lb-ch2-intro)
+  await pg.click('[data-diff='+dk+']');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);           // menu -> prologue (premiere partie seulement : lb-ch2-intro)
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden)){await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}   // le prologue couvre l'ecran (cadre commun) : le passer
   await pg.$eval('#phases button[data-ph="'+gp+'"]',e=>e.click());await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
   await play('sans cle '+dk+' phase '+['','I','II','III'][gp]+' directe',ph,hp);

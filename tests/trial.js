@@ -7,7 +7,7 @@
 //     les phases. » / « You recover all your life between phases. » (14 decembre) ;
 //  3. en Epreuve (Normal) : frise des phases masquee, case « Aide » desactivee et decochee, lb-help inchangee ; retour en Normal :
 //     case rendue, valeur memorisee ;
-//  4. ouverte pendant les tests (TRIAL_OPEN) ; copie avec TRIAL_OPEN=false : « 🔒 », « À débloquer », aria-disabled, le clic
+//  4. ouverte pendant les tests (TRIAL_OPEN) ; copie avec TRIAL_OPEN=false : cadenas dessiné, « À débloquer », aria-disabled, le clic
 //     n'ouvre rien ; avec la vraie fin vue (lb-chN-end) : ouverte.
 //  5. Chapitre II, bot C2 (copie de test a crochets, ch2-lib.js ; ex ch2-trial.js) : PV du Veilleur par difficulte (6 / 4 / 3, Epreuve 4 PV),
 //     multiplicateurs m / rm, drapeaux trial/heal ; Epreuve : PV rendus en entier entre les phases, chute = phase I a 4 PV ; Normal : PV pleins.
@@ -45,7 +45,7 @@ for(const ch of ['ch1','ch2','ch3'])for(const lang of ['fr','en']){
  const r=await pg.evaluate(()=>({track:getComputedStyle(document.getElementById('phases')).display,help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on,dis:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').dis,
   label:false,key:localStorage.getItem('lb-help')}));
  check(r.track==='none'&&!r.help&&r.dis&&!r.label&&r.key==='1',tag+': Epreuve (frise, aide) '+JSON.stringify(r));
- await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(300);
+ await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);
  const n=await pg.evaluate(()=>({track:getComputedStyle(document.getElementById('phases')).display,help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on,dis:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').dis}));
  check(n.track!=='none'&&n.help&&!n.dis,tag+': retour en Normal (frise, aide memorisee) '+JSON.stringify(n));
  console.log(tag,JSON.stringify({difficultes:m.join(' / '),note:t.lines.length+' lignes',epreuve:r,normal:n}));
@@ -56,10 +56,10 @@ for(const ch of ['ch1','ch2','ch3'])for(const end of [false,true]){
  if(end)await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem(k,'1')}},'lb-'+ch+'-end');
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));
  await pg.goto('file://'+locked(ch));await pg.waitForTimeout(300);
- const s0=await pg.evaluate(()=>{const t=document.querySelector('#mphM [data-diff=trial]');return{b:t.querySelector('b').textContent,s:t.querySelector('span').textContent,dis:t.getAttribute('aria-disabled'),outro:!document.getElementById('outroBtn').hidden}});
+ const s0=await pg.evaluate(()=>{const t=document.querySelector('#mphM [data-diff=trial]');return{b:t.querySelector('b').textContent,cad:!!t.querySelector('b .cad'),s:t.querySelector('span').textContent,dis:t.getAttribute('aria-disabled'),outro:!document.getElementById('outroBtn').hidden}});
  await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await pg.waitForTimeout(100);   // aria-disabled : Playwright refuse le clic
  const open=await pg.evaluate(()=>!document.getElementById('mphT').hidden);
- if(!end)check(s0.b==='🔒 '+NAME[ch].fr&&s0.s==='À débloquer'&&s0.dis==='true'&&!open&&!s0.outro,tag+': '+JSON.stringify([s0,open]));
+ if(!end)check(s0.cad&&s0.b===NAME[ch].fr&&s0.s==='À débloquer'&&s0.dis==='true'&&!open&&!s0.outro,tag+': '+JSON.stringify([s0,open]));
  else check(s0.b===NAME[ch].fr&&s0.s==='Défi ultime'&&s0.dis==='false'&&open&&s0.outro,tag+': '+JSON.stringify([s0,open]));
  console.log(tag,JSON.stringify(s0),'sous-menu',open);
  await ctx.close()}

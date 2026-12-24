@@ -4,7 +4,7 @@
 // donnerait un aplat) et relève toute erreur de page. Code de retour 1 au moindre aplat ou à la moindre erreur.
 const path=require('path');const launch=require('./launch');
 const which=process.argv[2]||'all',list=which==='all'?['ch1','ch2','ch3','ch4']:[which];
-const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'},ch4:{'lb-ch4-unl':'3'}};
+const KEYS={ch1:{'lb-ch1-unl':'3'},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'},ch4:{'lb-ch4-unl':'3'}};
 const ROUNDS=+process.env.ROUNDS||2;   // 2 rondes en CI ; ROUNDS=10 pour chercher un défaut rare
 const seed=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 (async()=>{const b=await launch();let bad=0;
@@ -23,7 +23,7 @@ for(const id of list){
   for(let r=0;r<ROUNDS;r++){
     const ph=1+Math.floor(R()*3);
     await click('#menuBtn');await pg.waitForTimeout(80+R()*200);
-    await click('#menu [data-diff=normal]');await pg.waitForTimeout(80+R()*150);
+    await click('#menu [data-diff=normal]');await click('#mphP [data-ph="1"]');await pg.waitForTimeout(80+R()*150);
     await click('#phases button[data-ph="'+ph+'"]');await pg.waitForTimeout(100);
     await skip();await click('#go');await pg.waitForTimeout(500);
     const f=await flatCanvas();seen++;if(process.env.V)console.log(id,'phase',ph,'écart',f);if(f!==null&&f<12){flat++;console.log(id,'ronde',r,'phase',ph,'canevas vide (écart',f+')')}

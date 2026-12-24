@@ -82,7 +82,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -114,7 +114,7 @@ function endSeen(n){return LB.store.get('lb-ch'+n+'-end','0')==='1'}
 function tutoCatchUp(){const fin=Math.max(0,...Object.values(LB.TUTO_T.ch).filter(endSeen));for(const id of LB.TUTO_T.ids)if(LB.TUTO_T.ch[id]<=fin)LB.tuto.note(id)}
 /* ok(n) : la fin du chapitre n compte (sans : toutes les fins mémorisées) */
 function states(ok){const st={};let prev=true;   // prev : la tour précédente est ouverte et terminée
-  for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&prev;
+  for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&(prev||LB.libre());
     st[n]=!open?'closed':c.soon?'soon':endSeen(n)&&(!ok||ok(n))?'done':'play';prev=st[n]==='done'}
   return st}
 const doneOf=st=>Object.keys(st).map(Number).filter(n=>st[n]==='done');
@@ -341,6 +341,7 @@ function setRows(){const box=$('hsRows');box.innerHTML='';
       for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}
       LB.apercu.lie(row,S)}
     box.appendChild(row)}}
+LB.phases.change.push(()=>{close(false);apply(states())});   // version d'essai : son réglage ouvre ou referme les tours
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
@@ -392,6 +393,7 @@ function resetFeats(){LB.feats.reset();featTexts();vigilStart();settings(false)}
 /* efface la progression (RESET_T), garde la langue et les réglages ; le hub se réaffiche à l'état vierge */
 function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p));
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  for(const c of HUB_CH)LB.store.set('lb-ch'+c.n+'-phases','{}');   // phases refermées : sans cette clé, les défaites gardées par les hauts faits les rouvriraient (LB.phases)
   try{sessionStorage.removeItem(LIT)}catch(e){}   // ancienne place des tours vues allumées
   feast++;settings(false);close(false);apply(states());try{tw[home()].focus({preventScroll:true})}catch(e){}}
 /* ---------- « Quitter le jeu » : version PC seulement (window.LB_PC, pc/preload.js ; planche docs/planches/hub-quitter.html) ---------- */

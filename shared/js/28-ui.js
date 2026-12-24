@@ -248,7 +248,9 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '@media (max-height:520px) and (orientation:landscape){.ov.menu{padding-block:8px}.mcard{gap:6px;padding:0}.mcard .tnote{padding:6px 12px;font-size:14px;line-height:1.3}.mcard .tnote b{margin-bottom:2px;font-size:15px}.mcard .tnote{max-width:min(94vw,560px)}.mcard .tnote ul{gap:1px 16px;grid-template-columns:1fr 1fr}.tt .orn{width:min(4.4em,80%)}.mph button{padding-block:2px}.mfoot{margin-top:0}.ver{margin:0;line-height:1}.ov.menu .mcard .eyebrow,.ov.menu .mcard h2{transform:none}.mcard h2{font-size:clamp(30px,9vh,52px)}}\n'+
  '@media (max-height:'+M.tinyH+'px) and (orientation:landscape){.ov.menu{padding-block:4px}.mcard{gap:4px;padding:0}.mcard .tnote{line-height:1.2}.mcard h2{font-size:26px;line-height:.85}.mcard .eyebrow.chap{font-size:14px;margin-top:0}.mcard .tnote{padding:4px 10px}.mcard .tnote b{font-size:14px}.mcard .tnote ul{padding-left:14px}}\n'+
  '#mphT{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}\n'+
- '@media (max-width:480px){#mphT{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}#mphT #mBackT{grid-column:1/-1}}\n'+
+ '#mphP{grid-template-columns:repeat(3,minmax(0,1fr));max-width:600px}#mBackP{grid-column:1/-1;justify-self:center;width:min(230px,100%)}\n'+
+ '.mph .cad{width:.72em;height:.84em;vertical-align:-.04em;margin-right:.42em}\n'+
+ '@media (max-width:480px){#mphP{grid-template-columns:repeat(3,minmax(0,1fr));max-width:400px}#mphT{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}#mphT #mBackT{grid-column:1/-1}}\n'+
  '.mfoot{display:flex;width:100%;min-width:0;justify-content:center;margin-top:2px}\n'+
  /* lien « Chapitres » vers le hub : même rendu dans tous les chapitres (couleurs neutres, icône des sept points) */
  '.mlink{display:flex;align-items:center;justify-content:center;gap:10px;width:'+M.nextW+';min-height:'+M.nextH+'px;box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:'+M.nextFs+';letter-spacing:.03em;padding:6px 16px;cursor:pointer}\n'+
@@ -431,16 +433,20 @@ LB.pause=(()=>{
   
   if(!g||g.hidden){go();return}
   const mo=new MutationObserver(()=>{if(g.hidden){go();mo.disconnect()}});mo.observe(g,{attributes:true,attributeFilter:['hidden']})})();
+/* cadenas des phases et de l'Épreuve fermées (menu et combat), à l'encre du texte */
+LB.CADENAS='<svg class="cad" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 6h10v7.4H1z" fill="currentColor"/></svg>';
+LB.ROMAIN=['','I','II','III'];
 /* ---------- LB.menu : menu de la série ----------
    mount(C, h) : construit autour de la scène SVG du chapitre (déjà dans #menu, classe .mscene) les particules, « ▶ Intro »,
    « ▶ Outro » (après la vraie fin), langues, puis la carte : « Lumen|bell », la ligne du chapitre dessous, accroche,
    Reprendre, les quatre difficultés, le sous-menu de l'Épreuve (Normal, Difficile, Retour) et sa note, mode d'emploi, version,
    « Chapitres » vers le hub (seulement si LB.fromHub) ; aussi la carte (LB.card) et la pause (LB.pause) s'ils manquent.
-   h : {onDiff(dk), onIntro(), onOutro(), onResume(), onLang(), onStart(), onSet(id)} (onSet : un réglage de la roue a changé). show(reprendre), hide(), visible(), lang(),
+   une difficulté ouvre le menu des phases (LB.phases ; #mphP, sur le modèle de l'Épreuve), une phase ouverte lance le combat.
+   h : {onDiff(dk, n) (n : phase choisie, absente en Épreuve), onIntro(), onOutro(), onResume(), onLang(), onStart(), onSet(id)} (onSet : un réglage de la roue a changé). show(reprendre), hide(), visible(), lang(),
    update() (verrou de l'Épreuve, records, « ▶ Outro »), trial(on). Plus d'écran de démarrage : le son est
    relancé (LB.audio.ensure ; si le navigateur le bloque, il part au premier appui) et onStart est appelé aussitôt (hub ou lien direct). */
 LB.menu=(()=>{
-  let C=null,h={},m=null,card=null;const $=LB.ui.$;
+  let C=null,h={},m=null,card=null,nb=3;const $=LB.ui.$;   /* nb : phases du chapitre (une seule dans la démo : pas de choix) */
   const DK=['easy','normal','hard'];
   const TX={easy:()=>LB._('Easy','Facile'),normal:()=>LB._('Normal','Normal'),hard:()=>LB._('Hard','Difficile'),
     sEasy:()=>LB._('Breathe','Respire'),sNormal:()=>LB._('Fair and square','À la loyale'),sHard:()=>LB._('No mercy','Sans pitié'),sTrial:()=>LB._('Ultimate challenge','Défi ultime')};
@@ -462,11 +468,13 @@ LB.menu=(()=>{
     m.appendChild(LB.ui.mk('div',{class:'langs',id:'langs',role:'group','aria-label':'Language'},LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('')+LB.gearBtn()));
     LB.settings.mount(stage,$('mGear'),h.onSet);
     LB.gameGear();
+    nb=document.querySelectorAll('#phases button').length;LB.phases.lit();LB.phases.change.push(()=>{phases();LB.hud.verrous()});
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
     card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell<i class="orn">'+LB.TITLE_SVG+LB.CLOCHE.svg+'</i></h2><p class="eyebrow chap" id="mEye"></p>'+
       '<button class="btn ghost" id="mResume" type="button" hidden>Resume</button><button class="btn ghost" id="mRetry" type="button" hidden>Retry</button>'+
       '<div class="mph" id="mphM" role="group" aria-label="Choose difficulty">'+b('easy')+b('normal',1)+b('hard')+b('trial')+'</div>'+
       '<div class="mph" id="mphT" role="group" aria-label="Trial" hidden>'+b('tn')+b('th')+'<button type="button" id="mBackT"><b></b><span></span></button></div>'+
+      '<p class="eyebrow chap" id="mNiv" hidden></p><div class="mph" id="mphP" role="group" aria-label="Phases" hidden>'+[1,2,3].slice(0,nb).map(n=>'<button type="button" data-ph="'+n+'"><b></b><span></span></button>').join('')+'<button type="button" id="mBackP"><b></b></button></div>'+
       '<div class="tnote" id="trialNote" hidden><b></b><ul>'+LB.TRIAL_RULES.map(()=>'<li></li>').join('')+'</ul></div>'+
       '<p class="ver" aria-label="Version '+LB.VERSION+'">v'+LB.VERSION+'</p>'+
       (LB.fromHub?'<div class="mfoot"><button type="button" class="mlink" id="mHub">'+LB.hubIcon()+'<span class="nm"></span></button></div>':''));
@@ -475,12 +483,18 @@ LB.menu=(()=>{
     const sv=m.querySelector('.mscene');if(sv){const fit=()=>sv.setAttribute('preserveAspectRatio',innerWidth/innerHeight<1.2?'xMidYMax meet':'xMidYMax slice');fit();addEventListener('resize',fit)}
     m.querySelectorAll('.mph button').forEach(bt=>bt.addEventListener('click',()=>{
       if(bt.disabled||!bt.dataset.diff)return;
-      if(bt.dataset.diff==='trial'&&!C.trialOpen()){bt.blur();return}   /* verrouillée : aucun message, le cadenas suffit */
+      if(bt.dataset.diff==='trial'&&!LB.libre()&&!C.trialOpen()){bt.blur();return}   /* verrouillée : aucun message, le cadenas suffit */
       if(bt.dataset.diff==='trial'){trial(true);return}
       m.querySelectorAll('.mph button').forEach(o=>o.setAttribute('aria-pressed',String(o===bt)));
+      LB.phases.dk=bt.dataset.diff in TX?bt.dataset.diff:bt.dataset.diff==='th'?'hard':'normal';
+      if(nb>1&&DK.includes(bt.dataset.diff)){choix();return}   /* une difficulté ouvre le menu des phases ; l'Épreuve part tout de suite */
       if(LB.feats)LB.feats.newRun();   /* nouvelle partie : l'Épreuve en cours (Revenant) repart de zéro */
       if(h.onDiff)h.onDiff(bt.dataset.diff);
     }));
+    m.querySelectorAll('#mphP [data-ph]').forEach(bt=>bt.addEventListener('click',()=>{const n=+bt.dataset.ph;
+      if(!LB.phases.ouverte(LB.phases.dk,n)){bt.blur();return}   /* fermée : le cadenas suffit */
+      if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)}));
+    $('mBackP').addEventListener('click',()=>retour());
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
     /* Réessayer (combat en pause) : reprend, puis passe par le bouton Réessayer du chapitre (caché en paysage bas). Si le chapitre demande
@@ -497,11 +511,16 @@ LB.menu=(()=>{
   /* records de l'Épreuve, verrou, « ▶ Outro » */
   function update(){if(!m)return;
     for(const n of ['tn','th']){const sp=m.querySelector('#mphT [data-diff='+n+'] span'),v=+C.best(n)||0;sp.textContent=v?'🏆 '+C.fmt(v):LB._('No record yet','Pas encore de record')}
-    const ok=C.endSeen(),tok=C.trialOpen(),tb=m.querySelector('#mphM [data-diff=trial]'),nm=LB.tx(C.trial.name);
+    const ok=C.endSeen(),tok=LB.libre()||C.trialOpen(),tb=m.querySelector('#mphM [data-diff=trial]'),nm=LB.tx(C.trial.name);
     $('outroBtn').hidden=!ok;
     tb.setAttribute('aria-disabled',String(!tok));   /* Épreuve : ouverte pendant les tests (TRIAL_OPEN), sinon débloquée par la vraie fin */
-    tb.querySelector('b').textContent=tok?nm:'🔒 '+nm;tb.querySelector('span').textContent=tok?TX.sTrial():LB._('To unlock','À débloquer');
+    tb.querySelector('b').innerHTML=(tok?'':LB.CADENAS)+nm;tb.querySelector('span').textContent=tok?TX.sTrial():LB._('To unlock','À débloquer');phases();
   }
+  /* menu des phases : le nom que la phase a déjà dans le jeu (C.lieux) ; fermée : cadenas et « À débloquer » */
+  function phases(){if(!m)return;const dk=LB.phases.dk;
+    m.querySelectorAll('#mphP [data-ph]').forEach(bt=>{const n=+bt.dataset.ph,o=LB.phases.ouverte(dk,n);bt.setAttribute('aria-disabled',String(!o));
+      bt.querySelector('b').innerHTML=(o?'':LB.CADENAS)+'Phase '+LB.ROMAIN[n];bt.querySelector('span').textContent=o?C.lieux(n):LB._('To unlock','À débloquer')});
+    $('mNiv').textContent=TX[dk]()+' · '+TX['s'+dk[0].toUpperCase()+dk.slice(1)]();$('mBackP').querySelector('b').textContent=LB._('‹ Back','‹ Retour')}
   function lang(){if(!m)return;
     document.documentElement.lang=LB.lang.cur;
     update();
@@ -522,14 +541,21 @@ LB.menu=(()=>{
   /* titres des boutons : une seule ligne, police réduite seulement si le titre dépasse (ex. « Épreuve de la terre ») */
   function fitLabels(){if(!m)return;m.querySelectorAll('.mph button b').forEach(b=>{b.style.fontSize='';const bt=b.parentNode,cs=getComputedStyle(bt),av=bt.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(av<=0)return;let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>av&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}})}
   addEventListener('resize',()=>fitLabels());
-  function trial(on){update();$('mphM').hidden=on;$('mphT').hidden=!on;$('trialNote').hidden=!on;$('mRetry').hidden=on||$('mResume').hidden;   /* vue Épreuve : Réessayer s'efface (place des règles) */
+  /* vue : M les difficultés, T l'Épreuve, P les phases de la difficulté choisie */
+  function vue(v){update();$('mphM').hidden=v!=='M';$('mphT').hidden=$('trialNote').hidden=v!=='T';$('mphP').hidden=$('mNiv').hidden=v!=='P'}
+  function trial(on){vue(on?'T':'M');$('mRetry').hidden=on||$('mResume').hidden;   /* vue Épreuve : Réessayer s'efface (place des règles) */
     fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
+  /* vues de second rang : Reprendre et Réessayer s'effacent (feuille de style), Retour et Échap ramènent aux difficultés */
+  function choix(){vue('P');fitLabels();try{m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]').focus({preventScroll:true})}catch(e){}}
+  function retour(){if(!$('mphT').hidden){trial(false);return true}if($('mphP').hidden)return false;vue('M');fitLabels();try{m.querySelector('#mphM [data-diff='+LB.phases.dk+']').focus({preventScroll:true})}catch(e){}return true}
+  /* Entrée ou Espace sans bouton choisi : Normal, ou la phase ouverte la plus avancée */
+  function valide(){($('mphP').hidden?m.querySelector('#mphM [data-diff=normal]'):m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]')).click()}
   function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');
-    $('mphM').hidden=false;$('mphT').hidden=true;$('trialNote').hidden=true;$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
+    vue('M');$('mResume').hidden=!resume;$('mRetry').hidden=!resume;
     {const rb=$('retryBtn');$('mRetry').textContent=rb&&rb.textContent.trim()?rb.textContent:LB._('Retry','Réessayer')}
     try{(resume?$('mResume'):m.querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
-  return{mount,show,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
+  return{mount,show,retour,valide,hide(){if(m)m.hidden=true},visible(){return!!m&&!m.hidden},lang,update,trial,get C(){return C}};
 })();
 
 /* ---------- LB.input : entrées communes ----------
@@ -578,9 +604,10 @@ LB.input=(()=>{
       const ok=k===' '||k==='Enter',carte=ok&&(LB.pause.visible()||LB.menu.visible()||LB.card.visible());   /* sur une carte, Espace et Entrée valident toujours */
       if(!carte&&est('retry',e)){if(!LB.menu.visible()&&h.retry){e.preventDefault();h.retry()}return}
       if(k==='Escape'||!carte&&est('pause',e)){if(LB.pause.visible()&&LB.pause.stay()){e.preventDefault();return}   /* confirmation : Rester */
-        if(!LB.menu.visible()&&h.pause){e.preventDefault();h.pause()}return}
+        if(LB.menu.visible()){if(k==='Escape'&&LB.menu.retour())e.preventDefault();return}
+        if(h.pause){e.preventDefault();h.pause()}return}
       if(LB.pause.visible()){if(ok&&!(a&&LB.pause.el.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.pause.enter()}return}
-      if(LB.menu.visible()){const mn=document.getElementById('menu');if(ok&&!mn.contains(a)){e.preventDefault();mn.querySelector('#mphM [data-diff=normal]').click()}return}
+      if(LB.menu.visible()){const mn=document.getElementById('menu');if(ok&&!mn.contains(a)){e.preventDefault();LB.menu.valide()}return}
       if(LB.card.visible()){if(ok&&!(a&&LB.card.el.ov.contains(a)&&a.tagName==='BUTTON')){e.preventDefault();LB.card.el.go.click()}return}
       if(act(e)){e.preventDefault();appui()}
     });
@@ -593,7 +620,7 @@ LB.input=(()=>{
 /* ---------- LB.hud : barres de vie, nom du boss, sourcil de phase, bouton d'action, frise ----------
    pips(boîte, n, max, repères) ; marks(rages, final) : repères de rage calculés (case du PV où part chaque rage, et celle du
    dernier assaut à `final` PV, 1 par défaut ; null : sans dernier assaut) ; player(n, max) ; boss(n, max, repères) ;
-   set({boss, head, ward}) ; track(n, {trial}) : phase en cours, frise masquée en Épreuve ; les phases sont toujours ouvertes. */
+   set({boss, head, ward}) ; track(n, {trial}) : phase en cours, frise masquée en Épreuve ; une phase fermée (LB.phases) montre un cadenas et ne se touche pas ; verrous() : remis à jour après une victoire. */
 LB.hud={
   pips(box,n,max,marks){
     const fresh=box.children.length!==max,prev=fresh||box.__n==null?0:box.__n,mk=marks&&marks.length?marks.join():'';
@@ -618,8 +645,9 @@ LB.hud={
     const nm=(id,sel,v)=>{if(v==null)return;if(document.getElementById(id))return s(id,v);const t=(document.querySelector(sel)||{}).firstChild;if(t&&t.nodeType===3&&t.textContent!==v+' ')t.textContent=v+' '};
     nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);LB.wardSym()},
   track(n,o){o=o||{};if(LB.wardFx&&LB.hud._ph!=null&&LB.hud._ph!==n)LB.wardFx.tap();LB.hud._ph=n;const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
-    ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1,b=li.querySelector('button');li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
-      if(b){b.disabled=!!o.trial;b.title=o.trial?LB._('Not available in the trial',"Indisponible dans l'épreuve"):''}})}
+    LB.hud._tr=!!o.trial;ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1;li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});LB.hud.verrous()},
+  verrous(){document.querySelectorAll('#phases button').forEach(b=>{const n=+b.dataset.ph,tr=!!LB.hud._tr,f=!tr&&!LB.phases.ouverte(LB.phases.dk,n);b.disabled=tr||f;b.parentNode.classList.toggle('ferme',f);
+    if(f&&!b.querySelector('.cad'))b.insertAdjacentHTML('beforeend',LB.CADENAS);b.title=tr?LB._('Not available in the trial',"Indisponible dans l'épreuve"):f?LB._('To unlock','À débloquer'):''})}
 };
 
 /* ---------- LB.help : aide visuelle (décision n° 3 du 28 octobre ; réglage de la roue, LB.SETTINGS_T) ----------

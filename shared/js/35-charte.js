@@ -14,7 +14,7 @@ LB.CHARTE_CSS=()=>{const T=LB.CHARTE_T,U=':root ',W=LB.LAND_T.ward,
  B=['.mbtn:not(.gear)','.btn','.mlink','.mph button','.hsopts button','.skip','.langs button:not(.gear)'],          /* plaques à toucher */
  PH=['.phases li'],PAN=['.card','.mcard .tnote','.hsbox'],
  CL=['.btn:not(.ghost)','.mph button[aria-pressed=true]','.hsopts button[aria-pressed=true]','.langs button[aria-pressed=true]','.phases li.on'],   /* allumées */
- on=(l,s)=>l.map(x=>U+x+(s||'')).join(','),OK=':active:not(:disabled):not([aria-disabled=true])',EP=U+'.ov.menu .mcard:has(#mphT:not([hidden]))',
+ on=(l,s)=>l.map(x=>U+x+(s||'')).join(','),OK=':active:not(:disabled):not([aria-disabled=true])',EP=U+'.ov.menu .mcard:has(:is(#mphT,#mphP):not([hidden]))',
  bas='linear-gradient(180deg,rgba(255,255,255,.07),transparent 45%,rgba(0,0,0,.2))',lum='0 1px 0 var(--night),0 0 5px var(--night),0 0 10px var(--night)';
  return `
 /* plaques : la matière au pinceau dans la découpe d'aujourd'hui, le liseré plus franc, une ombre de papier dessous */
@@ -78,6 +78,12 @@ ${U}.bars .pips::before{content:"";position:absolute;inset:-4px -7px;z-index:-1;
 ${U}.bars .pips span>i{top:-10px;width:11px;height:8px;margin-left:-5.5px;opacity:1}${U}.bars .pips span>i.spent{opacity:.35}
 /* frise des phases */
 ${U}.phases{gap:5px;font-size:18px}${U}.phases li:not(.on){color:var(--fg)}${U}.phases button{min-width:44px!important;min-height:44px}
+/* phase fermée : la plaque reste pleine, les mots et le liseré s'éteignent ; en combat, le cadenas prend la place du chiffre */
+${U}.mph button[aria-disabled=true]{opacity:1}${U}.mph button[aria-disabled=true]::before,${U}.phases li.ferme::before{opacity:.42}${U}.mph button[aria-disabled=true] :is(b,span){color:color-mix(in srgb,var(--fg) 56%,var(--matter))}
+${U}.phases .cad{display:none}${U}.phases li.ferme button{opacity:1;font-size:0;color:color-mix(in srgb,var(--fg) 46%,var(--matter))}${U}.phases li.ferme .cad{display:block;width:14px;height:16px;margin:auto}
+/* difficulté choisie, au-dessus de ses phases : une ligne de titre, sans cadre */
+${U}#mNiv{padding:.12em 1.6em .2em;white-space:nowrap;text-shadow:0 1px 0 var(--night),0 0 4px var(--night),0 0 9px var(--night);background:radial-gradient(closest-side,color-mix(in srgb,var(--night) 78%,transparent) 35%,transparent)}
+${U}#mNiv[hidden]{display:none}${U}.ov.menu .mcard:has(#mphP:not([hidden])) :is(#mResume,#mRetry){display:none}
 /* bouton d'action : bleu au repos, or à l'appui, comme aujourd'hui ; verre brossé, un éclat, la lanterne se détache */
 ${U}.wv{position:absolute;inset:4px 1px 0 0;z-index:0;pointer-events:none;clip-path:${LB.FRAME_T.cut};background:linear-gradient(118deg,rgba(255,255,255,.13) 0 24%,transparent 24% 32%,rgba(255,255,255,.07) 32% 37%,transparent 37%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.28)),var(--ch-tx) 0 0/${T.tx}}
 ${U}.ward .wsym{margin:auto;max-height:120px;position:relative;z-index:1;filter:drop-shadow(0 2px 0 color-mix(in srgb,var(--night) 80%,transparent))}

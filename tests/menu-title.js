@@ -34,7 +34,8 @@ for(const ch of ['ch1','ch2'])for(const [nm,w,h,lang] of [['desk',1100,760,'en']
  check(r.introVis&&r.outro&&r.langOrder==='EN,FR'&&r.wheel===1,tag+': boutons du menu '+JSON.stringify([r.introVis,r.outro,r.langOrder,r.wheel]));
  sizes[tag]=[r.size,r.chapSize,r.bSize].join(' ');
  await pg.screenshot({path:__dirname+'/shots/lum_'+ch+'_'+nm+'.png'});
- // Entree, focus hors du menu : Normal
+ // Entree, focus hors du menu : Normal, puis la phase ouverte la plus avancee (menu des phases)
+ await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');check(await pg.evaluate(()=>!document.getElementById('mphP').hidden),tag+': Entree n\'ouvre pas le menu des phases');
  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.waitForTimeout(500);
  const s=await pg.evaluate(()=>({cine:!!document.getElementById('cine')&&!document.getElementById('cine').hidden,card:!document.getElementById('ov').hidden}));
  check(s.cine||s.card,tag+': Entree au menu ne lance pas Normal '+JSON.stringify(s));
