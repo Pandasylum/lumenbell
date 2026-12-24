@@ -13,8 +13,8 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. */
-const Q_T={tail:.85,fall:[.55,.9],   /* fall : écart entre deux rochers du cri */
+/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. sol : durée, à la fin du dernier sort, du retour vers la première image de sa défaite (DEPART). */
+const Q_T={sol:.8,tail:.85,fall:[.55,.9],   /* fall : écart entre deux rochers du cri */
   cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:.7,hurt:.55};   /* cri : avant le dernier assaut ; roar : premier rocher du cri (instant, part de hasard) ; fin : du dernier coup à la fin du sort ; gap : entre deux sorts du dernier assaut ; fail, hurt : pause après un raté, un contre */
 /* contres : instant du coup porté et fin (s, depuis le début du contre) ; lus aussi par les gestes (27-gestes.js) */
 const Q_CN={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}};
@@ -139,6 +139,7 @@ function qHurt(k){
 function qAtkStep(dt){
   const a=Q.atk;a.t+=dt;sortSon(a);
   for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  if(DEPART.k(2)&&!a.sol){a.sol=true;LB.parfait.fin()}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){
@@ -163,7 +164,7 @@ function qCounter(k){
 }
 function qFinal(){
   /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
-  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
+  RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
