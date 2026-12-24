@@ -20,7 +20,7 @@ window.__M=(()=>{
       while(A.t()<lim){un(mode);if(A.tour()!==tour){const z=A.signe();suiv=z==null?A.t():z;break}
         if(s[6]){const L=releve();if(L.length&&L.every(h=>h.e<A.t()-1)){fin=fin||A.t();if(A.t()-fin>1.5)break}}}
     }finally{Math.random=vrai;if(tenu){A.haut();tenu=false}}
-    let L=releve();if(mode==='rate'&&suiv!=null&&L.some(h=>h.e<suiv))L=L.filter(h=>h.e<suiv);   /* raté : un coup annulé par la reprise ne compte pas */
+    let L=releve();if(mode==='rate'&&suiv!=null&&L.some(h=>h.e<suiv-.05))L=L.filter(h=>h.e<suiv-.05);   /* raté : un coup annulé par la reprise ne compte pas */
     if(!L.length)return{vide:1};const a=sig,coups=L.map(h=>[ar(h.s-a),ar(h.e-a),h.g]),d=Math.max(...L.map(h=>h.e));
     return{coups,annonce:ar(L[0].s-a),attaque:ar(d-L[0].s),recup:suiv==null?null:ar(suiv-d),suiv:suiv==null?null:ar(suiv-a),dec:ar(a-t0),touche:A.touches()-avant}}
   /* ---------- les temps du jeu ---------- */
