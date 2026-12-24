@@ -13,7 +13,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Alegreya SC, `body` : Alegreya Sans, piles de repli des canvas) ; `LB.coarse`, `LB.dpr` (plafond tactile `LB.DPR_COARSE_MAX`), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
-| `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; une image sur deux sautée quand l'écran mesure 100 Hz ou plus, fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
+| `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; au plus une image toutes les 10,5 ms quand l’écran mesure 100 Hz ou plus (60 par seconde à 120 Hz), fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
 | `js/11-prep.js` | `LB.PREP_T`, `LB.prep` (`lance(écran, tâches)`, `point`, `sans`, `toile`, `actif`) : la phase suivante se cuit un peu par image pendant la carte de victoire ; rien en mémoire réduite |
 | `js/12-audio.js` | `LB.audio` : contexte unique, réglages Son / Musique, suspension en arrière-plan, fichiers son (`play`, `add`), groupes |
 | `js/14-quality.js` | `LB.QUALITY_T`, `LB.quality` (`attach(ctx)`, `watch(ms, paused)`, `level`) : qualité adaptative des lueurs, mêmes seuils dans les deux chapitres ; `LB.FPS_T`, `LB.fps` (compteur, seulement avec `?fps=1`) |
@@ -185,4 +185,5 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 24 déc. 2026 · Rythme commun
 `LB.RECUP` et `LB.ECART` (`18-boss-diff.js`) : à lire dans tout chapitre neuf, jamais recopiés. `LB.hero.part` (`16-hero.js`) : part de la garde contre l'attaque en cours, 1 partout sauf le souffle du C1.
 - 24 déc. 2026 : `LB.card` ignore un appui pendant que la carte s'efface (`LB.fx.glide` la laisse cliquable le temps de la sortie) ; un double appui sur « Commencer » ramenait le C1 de la phase III à la phase I. Contrôle : `tests/smoke.js ch1`.
+- 24 déc. 2026 · Saccades à 120 Hz : `LB.loop` compte le temps écoulé, plus une image sur deux (`tests/cadence.js`) ; `LB.charte.prepare` fait les calques d'un nom de boss un par image avant qu'il paraisse ; `LB.audio` déballe les sons par parts de 4 ms.
 - 24 déc. 2026 : `LB.cine` `play(done, lien)` : raccord sans noir avec l'arène (début et fin) ; tant que `LB.cine.dessous()` rend quelque chose, le chapitre dessine la même image dessous. Option `bas` de `LB.card.show`. Sans `lien`, rien ne change.
