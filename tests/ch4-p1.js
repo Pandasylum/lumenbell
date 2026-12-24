@@ -1,5 +1,6 @@
 // Chapitre IV, phase I (la marche des Frères de givre), en temps simulé : node tests/ch4-p1.js [easy|normal|hard ...]   Sortie attendue : errs []
 // Par difficulté : 1. un joueur qui réussit tout va de la carte à la porte sans perdre un PV (leçon, brèches, rage 1, rage 2 en Difficile, ultime) ;
+// (max : ordre tiré, trois sorts par combo et pauses des sorts lourds, 180 à 260 s en Difficile)
 // 2. un joueur qui ne touche à rien tombe et perd un PV par coup, jusqu'à la défaite ; 3. un joueur qui rate un coup sur onze finit aussi (combos rejoués, chutes, vagues reprises), PV remis.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];   /* 4-bond : en Normal la leçon a toujours son mur ; en Difficile l'ordre est tiré, le mur peut ne pas venir */
@@ -23,7 +24,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
     let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-freres'].concat(d==='normal'?['4-bond']:[]).every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&/^2(,2)*$/.test(r.bl)&&(d!=='hard'||r.etats.includes('rage2')));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
-    r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
+    r=await part({joue:1,soigne:1,rate:11,max:420});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
     /* écran Tutoriel : saut, riposte et geste parfait notés pendant le combat (LB.tuto) */
     {const v=await pg.evaluate(()=>localStorage.getItem('lb-tuto')||'');for(const id of ['jump','riposte','parfait'])if(!v.includes(id))errs.push(d+' : geste « '+id+' » non noté '+v)}
     r=await part({joue:1,tombe:1,soigne:1,max:90});dit('tombe dans la brèche',r,r.hf.includes('4-glisse'));
