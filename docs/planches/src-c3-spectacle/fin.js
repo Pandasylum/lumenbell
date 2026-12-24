@@ -1,0 +1,2 @@
+const SC_={foret:[foret_(false),foret_(true)],perdu:[perdu,vieux5a],tour:[tour5,vieux5b],naiss:[naissance,vieux1],egares:[egares,vieux2],cerf:[cerf_,vieux3],chef:[tombe4,vieux4],fusion:[fusion,vieux4e]};
+const at=(c,v,n)=>{const m=ctxMain.canvas;if(m.width!==c.canvas.width){m.width=c.canvas.width;m.height=c.canvas.height}c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const av=n[0]==='_';SC_[av?n.slice(1):n][av?1:0](c,v)};

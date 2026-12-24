@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre III · le spectacle</title><meta name="claude:search" content="Huit scènes animées du chapitre III en haute définition, avec musique et bruits. On passe d'une scène à l'autre, on compare avant et après au même instant, on met en pause, au ralenti ou en plein écran. La scène de combat a sa barre des temps.">
+<style>/*FONTS*/
+:root{color-scheme:dark;--bg:#0d1715;--pan:#182925;--line:#365047;--tx:#edf1e4;--mut:#a9bbae;--acc:#a8e05a}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;max-width:1240px;background:var(--bg);color:var(--tx);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:700 26px/1.15 "Alegreya SC",serif;margin:0 0 10px}h2{font:600 21px/1.25 "Alegreya SC",serif;margin:12px 0 0}#lab{margin:0;color:var(--mut)}
+#cadre{position:relative;margin:0 auto;background:#000}video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+button{background:var(--pan);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:44px;cursor:pointer}button.on{background:#38561f;border-color:var(--acc)}button:focus-visible,#ligne:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#go{position:absolute;inset:0;width:100%;background:rgba(9,16,14,.6);border:0;font-size:22px;z-index:2}#go[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#ligne{cursor:pointer;padding:10px 0;touch-action:none}#ligne>div{position:relative;height:10px;background:var(--pan)}#ligne.temps>div{height:46px}
+#ligne i{position:absolute;inset:0 auto 0 0;background:var(--acc);width:0}#ligne.temps i{background:none;border-right:3px solid var(--acc)}
+#ligne span{position:absolute;top:0;bottom:0;border-left:1px solid var(--bg);display:grid;place-items:center;font-size:13px;line-height:1.1;text-align:center;overflow:hidden;background:#22382f}#ligne span.on{background:#38561f}
+#temps{margin:0;min-height:1.5em}#temps:empty{display:none}
+#vues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin:14px 0}#vues button{text-align:left;line-height:1.25;padding:10px 14px}#vues small{display:block;color:var(--mut);font-size:15px}#vues .on small{color:var(--tx)}
+#cadre:fullscreen{display:grid;place-content:center}#cadre:fullscreen video{width:min(100vw,177.78vh)}
+@media(orientation:landscape) and (max-height:520px){body{padding:0 8px 16px}h1{display:none}#cadre{width:min(100%,calc((100vh - 8px)*1.7778))}}
+@media(max-width:620px){#ligne.temps span{font-size:0}}
+</style></head><body>
+<h1>Chapitre III · le spectacle</h1>
+<div id="cadre"><video id="v" playsinline preload="auto"></video><button id="go">Chargement…</button></div>
+<div id="ligne" role="slider" tabindex="0" aria-label="Temps de la scène" aria-valuemin="0"><div></div></div><p id="temps"></p>
+<div class="bar"><button id="apres" class="on">Après</button><button id="avant">Avant</button><button id="pause">Pause</button><button id="lent">Ralenti</button><button id="son" class="on">Son</button><button id="plein">Plein écran</button></div>
+<h2 id="nom"></h2><p id="lab"></p><div id="vues"></div>
+<script>
+const SCENES=/*SCENES*/[];
+{const $=q=>document.querySelector(q),v=$('#v'),go=$('#go'),li=$('#ligne'),mem={};let n=0,av=false,jeton=0,reprise=null;
+/* un film est chargé d'un bloc : ensuite on y saute partout sans attendre */
+const charger=f=>{if(!mem[f]){const z=mem[f]={};z.p=(async()=>{const r=await fetch(f+'.mp4');if(!r.ok)throw new Error(r.status);const L=[],l=r.body.getReader();let s=0;for(;;){const {done,value}=await l.read();if(done)break;L.push(value);s+=value.length;z.dit?.(s)}return URL.createObjectURL(new Blob(L,{type:'video/mp4'}))})().catch(e=>{delete mem[f];throw e})}return mem[f]};
+const dur=()=>av?SCENES[n].da:SCENES[n].d;const fichier=(i,a)=>(a?'avant-':'')+SCENES[i].k;
+const jouer=()=>{v.playbackRate=$('#lent').classList.contains('on')?.35:1;v.play().then(()=>{go.hidden=true;$('#pause').classList.remove('on')}).catch(()=>{go.hidden=false;go.textContent='▶ Lire'})};
+const habille=()=>{const s=SCENES[n];$('#nom').textContent=s.g;$('#lab').textContent=s.lab;$('#avant').classList.toggle('on',av);$('#apres').classList.toggle('on',!av);[...$('#vues').children].forEach((b,i)=>b.classList.toggle('on',i===n));
+  const d=li.firstElementChild;d.textContent='';li.classList.toggle('temps',!!s.bar);li.setAttribute('aria-valuemax',dur());for(const [a,b,t] of s.bar||[]){const e=document.createElement('span');e.style.left=100*a/s.d+'%';e.style.width=100*(b-a)/s.d+'%';e.textContent=t;e.title=t;d.append(e)}d.append(document.createElement('i'));$('#temps').textContent=''};
+const aller=async(i,a,t,lire)=>{const j=++jeton,f=fichier(i,a);n=i;av=a;v.pause();habille();
+  if(v.dataset.f!==f){go.hidden=false;go.textContent='Chargement…';const z=charger(f);z.dit=s=>{if(j===jeton)go.textContent='Chargement… '+(s/1e6).toFixed(1)+' Mo'};let u;try{u=await z.p}catch(e){if(j===jeton){go.textContent='Le film ne se charge pas. Toucher pour réessayer';reprise=()=>aller(i,a,t,true)}return}if(j!==jeton)return;v.dataset.f=f;v.src=u;await new Promise(r=>v.addEventListener('loadedmetadata',r,{once:true}));if(j!==jeton)return}
+  v.currentTime=Math.min(t,dur()-.05);if(lire)jouer();else{go.hidden=false;go.textContent='▶ Lire'}
+  if(lire){charger(fichier(i,!a)).p.catch(()=>{});if(SCENES[i+1])charger(fichier(i+1,a)).p.catch(()=>{})}};
+SCENES.forEach((s,i)=>{const b=document.createElement('button'),m=document.createElement('small');b.textContent=s.g;m.textContent=s.lab;b.append(m);b.onclick=()=>{aller(i,av,0,true);scrollTo({top:0,behavior:'smooth'})};$('#vues').append(b)});
+go.onclick=()=>{const r=reprise;reprise=null;if(r)r();else if(v.ended&&n===SCENES.length-1)aller(0,av,0,true);else if(v.dataset.f)jouer()};
+v.onended=()=>{if(n<SCENES.length-1)aller(n+1,av,0,true);else{go.hidden=false;go.textContent='▶ Revoir'}};
+const compare=a=>()=>{if(a!==av)aller(n,a,v.currentTime||0,!v.paused)};$('#avant').onclick=compare(true);$('#apres').onclick=compare(false);
+const pause=()=>{if(!go.hidden)return go.click();const p=!v.paused;p?v.pause():jouer();$('#pause').classList.toggle('on',p)};v.onclick=pause;$('#pause').onclick=pause;
+$('#son').onclick=e=>{v.muted=!v.muted;e.currentTarget.classList.toggle('on',!v.muted)};
+$('#lent').onclick=e=>{v.playbackRate=e.currentTarget.classList.toggle('on')?.35:1};
+const saut=e=>{if(!v.dataset.f)return;const r=li.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(.995,(e.clientX-r.left)/r.width))*dur();if(v.paused)go.hidden=true,$('#pause').classList.add('on')};
+li.onpointerdown=e=>{li.setPointerCapture(e.pointerId);saut(e)};li.onpointermove=e=>{if(e.buttons)saut(e)};
+li.onkeydown=e=>{const d={ArrowLeft:-.1,ArrowRight:.1}[e.key];if(d){e.preventDefault();v.currentTime=Math.max(0,v.currentTime+d)}};
+const ple=$('#plein');if(!document.fullscreenEnabled)ple.hidden=true;ple.onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();$('#cadre').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
+(function f(){requestAnimationFrame(f);const s=SCENES[n],t=v.currentTime||0,i=li.querySelector('i');if(!i)return;i.style.width=100*t/dur()+'%';li.setAttribute('aria-valuenow',t.toFixed(1));
+  if(s.bar){const S=li.querySelectorAll('span');let k=0;s.bar.forEach((b,j)=>{const on=t>=b[0]&&t<b[1];S[j].classList.toggle('on',on);if(on)k=j});const x=s.bar[k][2]+' · '+t.toFixed(2).replace('.',',')+' s';if($('#temps').textContent!==x)$('#temps').textContent=x}})();
+aller(0,false,0,false)}
+</script></body></html>
