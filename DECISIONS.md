@@ -138,3 +138,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-22 · C5 : personnages et décors validés, un appui du joueur frappe dans les ouvertures · docs/decisions/2026-12-22-c5-personnages.md
 - 2026-12-23 · C5 phase III : deux parties, PV selon la règle de base (10 + 10, 12 + 12) · docs/decisions/2026-12-23-c5-p3-pv.md
 - 2026-12-23 · C5 : tenirs identiques en Normal et Difficile, plus courts en Facile, 1,7 s au plus de l'appel à la fin · docs/decisions/2026-12-23-c5-tenir.md
+- 2026-12-24 · C5 phase III : la silhouette du vieil homme s'efface à chaque rage, le géant finit seul avec son lumen · docs/decisions/2026-12-24-c5-silhouette.md
