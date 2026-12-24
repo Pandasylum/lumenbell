@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Planche C5, cinématiques (entrées, fins, passages). Usage : python3 build.py [sortie] [--sans-son].
+Lit shared/js, kit4.js, les personnages, les décors et les outils des trois phases, sans les recopier ; ajoute scenes.js. Musiques : extraits validés, dans src-c5-cines/son/."""
+import sys,pathlib,base64
+H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];P=H.parent/'src-c5-persos';E=H.parent/'src-c5-decors';U=H.parent/'src-c5-p1';D=H.parent/'src-c5-p2';G=H.parent/'src-c5-p3'
+rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
+arg=[a for a in sys.argv[1:] if not a.startswith('--')]
+SH=['00-lb.js','04-store.js','05-access.js','08-lang.js','09-mem.js','11-prep.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','33-volume.js','35-charte.js','39-vortex.js']
+# les plans des trois phases sont coupés avant leur liste : on garde leurs outils, leurs poses et leurs scènes
+js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"\nLB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+rd(R/'docs/planches/src-c4-refonte/kit4.js')+'\n'+'\n'.join(rd(p) for p in [P/'kit5.js',P/'desenchaine.js',P/'argente.js',P/'cendre-argent.js',E/'d5.js',E/'d1.js',E/'d2.js',E/'d3.js',U/'ag-vif.js',U/'dz-vif.js',U/'cendre.js',U/'rythme.js',U/'jeu.js'])+'\n'+rd(U/'plans.js').split('const PLANS=')[0]+'\n'+rd(D/'geant.js')+'\n'+rd(D/'jeu2.js')+'\n'+rd(D/'plans2.js').split('const PLANS2=')[0]+'\n'+'\n'.join(rd(G/f) for f in ['jeu3.js','partie1.js','partie2.js','partie3.js'])+'\n'+rd(H/'scenes.js')+"\n})();\n"
+son='{}'
+if '--sans-son' not in sys.argv:
+    son='{'+','.join('"%s":"data:audio/mpeg;base64,%s"'%(f.stem,base64.b64encode(f.read_bytes()).decode()) for f in sorted((H/'son').glob('*.mp3')))+'}'
+out=pathlib.Path(arg[0]) if arg else H.parent/'c5-cines.html'
+out.write_text(rd(H/'page.html').replace('/*FONTS*/',rd(R/'build/fonts.css')).replace('/*JS*/',js,1).replace('/*SON*/{}',son,1),encoding='utf-8');print(out,out.stat().st_size)

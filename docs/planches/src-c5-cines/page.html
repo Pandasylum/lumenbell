@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre V · Les cinématiques</title>
+<style>/*FONTS*/
+:root{--bg:#121318;--line:#3b3f49;--tx:#eeebe6;--mut:#a9abb0;--acc:#c9ced3;--or:#ffd58a}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1400px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 6px}p{margin:6px 0;max-width:84ch}#carte{color:var(--tx)}#carte:empty{display:none}#note{color:var(--mut);min-height:4.5em}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#08080b}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar b{font:600 16px "Alegreya SC",serif;color:var(--acc);width:92px}button{background:#23262e;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:44px;cursor:pointer}button.on{background:#4a4f59;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tl{height:26px;display:flex;align-items:center;cursor:pointer}#tl div{height:6px;background:#23262e;width:100%}#tl i{display:block;height:100%;background:var(--acc);width:0}
+@media(max-height:480px){h1{display:none}body{padding:4px 8px}canvas{width:auto;max-width:100%;height:calc(100vh - 34px);margin:0 auto}}
+</style></head><body>
+<h1>Chapitre V · Les cinématiques</h1>
+<canvas id="cv"></canvas><div id="tl"><div><i></i></div></div>
+<div class="bar"><button id="tout" class="on">Enchaîner</button><button id="pause">Pause</button><button id="lent">Ralenti</button><button id="son" class="on">Son</button></div>
+<div id="vues"></div><div class="bar" id="niv"><b>Difficulté</b><button data-n="facile">Facile</button><button data-n="normal">Normal</button><button data-n="difficile">Difficile</button></div>
+<p id="carte"></p><p id="note"></p>
+<script>/*JS*/
+const SON=/*SON*/{},NOTES={
+e1:["Sous la tour, un vieil homme lève sa lanterne et barre le passage. Derrière lui, une chaîne ouverte pend au mur, et la cendre remue.","Proposé : l'image s'ouvre de près sur lui et sur le géant endormi, puis s'élargit quand il se lève. La scène finit sur sa pose de combat."],
+f1:["Le vieil homme tombe. Alors la cendre se lève, et le géant qu'il protégeait s'avance.","Proposé, nouveau à partir de la 12e seconde : le géant passe sa barre dans son dos, ramasse la lanterne, prend le vieil homme dans ses bras et tourne le dos au Veilleur. La phase II s'ouvre sur lui qui le porte. Sans musique pour l'instant."],
+e2:["Le Désenchaîné a grandi dans l'ombre, jusqu'à dépasser le mur qui le retenait. Il dépose le vieil homme sur les marches et fait face au Veilleur.","Proposé : l'image reste près des deux tant qu'il le dépose, puis s'élargit quand il se retourne."],
+f2:["Le Désenchaîné chancelle. Le vieil homme se relève, lui prend le bras, et tous deux montent vers le sommet.","Proposé : la main du géant reste maintenant sur l'épaule du vieil homme jusqu'en haut, et l'image entière s'éteint sur eux. Sans musique pour l'instant."],
+e3:["L'escalier mène à une chambre, sous la grande lanterne. La cendre y couvre tout, jusqu'aux draps. Le vieil homme et le Désenchaîné se tiennent devant le lit, côte à côte.","Proposé : de près sur les deux assis, puis l'image s'élargit quand ils se lèvent ensemble."],
+pas:["","Décidé : le vieil homme verse sa lumière, et sa lanterne s'éteint. Proposé : le géant pose la lanterne au pied du lit ; après la lumière, il touche son ami, attend, et rien ne répond. Il referme la main sur la lanterne, la silhouette paraît derrière lui, et il charge sa lame sans la lever. Le passage validé est calé dessus : la lumière tombe sur le dernier battement."],
+f3:["La cendre retombe dans la chambre. Le Désenchaîné se couche au pied du lit où repose le vieil homme.","Proposé et conseillé : la silhouette ne revient pas. Une petite lumière quitte sa poitrine, reste près de sa main, retourne dans la lanterne du vieil homme et s'y éteint. Il est seul, puis il se couche."],
+f3s:["La cendre retombe dans la chambre. Le Désenchaîné se couche au pied du lit où repose le vieil homme.","L'autre version, celle de la planche des sorts : il revoit son ami debout une dernière fois, et la silhouette s'éteint devant lui."]};
+(async()=>{const $=q=>document.querySelector(q),cv=$('#cv'),x=cv.getContext('2d');let cur=0,t=0,last=0,stop=false,vit=1,tout=true,son=true,fin=Math.min(2,devicePixelRatio||1),lents=0;
+const fit=()=>{const r=cv.getBoundingClientRect().width;cv.style.aspectRatio='1199/540';cv.width=Math.round(r*fin);cv.height=Math.round(r*fin*540/1199)};
+const dessine=()=>{const k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t);$('#tl i').style.width=t/PL.len(cur)*100+'%'};
+/* la musique suit l'image ; au ralenti ou en pause elle se tait */
+const pistes={};for(const n in SON){const a=new Audio(SON[n]);a.preload='auto';pistes[n]=a}
+const musique=()=>{const S=PL.liste[cur],vu={},joue=son&&!stop&&vit===1,L=PL.len(cur);for(const [n,a,v] of S.son||[]){const p=pistes[n];if(!p)continue;const d=t-a;if(joue&&d>=0&&d<(p.duration||99)-.05){vu[n]=1;p.volume=v*Math.max(0,Math.min(1,(L-t)/.9));if(Math.abs(p.currentTime-d)>.3)p.currentTime=d;if(p.paused)p.play().catch(()=>{})}}for(const n in pistes)if(!vu[n]&&!pistes[n].paused)pistes[n].pause()};
+const bs=[],va=i=>{cur=i;t=0;bs.forEach((b,j)=>b.classList.toggle('on',j===i));const N=NOTES[PL.liste[i].id];$('#carte').textContent=N[0]?'« '+N[0]+' »':'';$('#note').textContent=N[1];dessine();musique()};
+let g='',bar=null;PL.liste.forEach((S,i)=>{if(S.g!==g){g=S.g;bar=document.createElement('div');bar.className='bar';const h=document.createElement('b');h.textContent=g;bar.appendChild(h);$('#vues').appendChild(bar)}const b=document.createElement('button');b.textContent=S.lab;b.onclick=()=>va(i);bs.push(b);bar.appendChild(b)});
+/* la lecture enchaînée ne montre qu'une des deux fins */
+const suite=i=>i>=PL.liste.length-2?0:i+1;
+const bascule=(id,f)=>$(id).onclick=e=>{e.currentTarget.classList.toggle('on',f());musique()};bascule('#tout',()=>tout=!tout);bascule('#pause',()=>stop=!stop);bascule('#lent',()=>{vit=vit===1?.35:1;return vit!==1});bascule('#son',()=>son=!son);
+const nv=()=>document.querySelectorAll('#niv [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===PL.niveau));document.querySelectorAll('#niv [data-n]').forEach(b=>b.onclick=()=>{PL.niveau=b.dataset.n;nv();dessine()});
+$('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();t=(e.clientX-r.left)/r.width*PL.len(cur);dessine();musique()};
+await Promise.all(['600','700','800'].map(w=>document.fonts.load(w+' 40px "Alegreya SC"'))).catch(()=>{});
+PL.init();nv();fit();addEventListener('resize',()=>{fit();dessine()});va(0);document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const n in pistes)pistes[n].pause()});
+(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop||window.__arret)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.022?lents+1:Math.max(0,lents-.5);if(lents>20&&fin>.8){fin=Math.max(.8,fin*.8);lents=0;fit()}t+=dt*vit;if(t>=PL.len(cur)){if(tout)return va(suite(cur));t=0}dessine();musique()})(0);window.PL=PL;window.va=va})()
+</script></body></html>
