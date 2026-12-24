@@ -80,7 +80,14 @@ CD.lame=(()=>{const G_=LB.grands,{cl,sm,eo,lp,w,HZ}=G_,TAU=Math.PI*2,{poly,trait
  const haut=c=>{c.beginPath();c.moveTo(470,120);LG.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(1100,278);c.lineTo(1100,120);c.closePath()};
  let CU=null;const coupe=()=>{const b=pBridge();if(CU&&CU.b===b)return CU;const f=dans=>LB.ailes.layer(W,H,c=>{c.save();c.beginPath();if(!dans)c.rect(-200,-200,1400,1000);c.moveTo(470,120);LG.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(1100,278);c.lineTo(1100,120);c.closePath();c.clip('evenodd');c.drawImage(b,0,0,W,H);c.restore()},P_L());return CU={b,bas:f(0),haut:f(1)}};
  const P_L=()=>BRD._.LAYER;
- function pont(c,u){if(u<T.ouvre){c.drawImage(pBridge(),0,0,W,H);return}const K=coupe(),v=u-T.ouvre;c.drawImage(K.bas,0,0,W,H);
+ /* la coupe va jusqu'au ciel : les deux moitiés de la lune glissent l'une sur l'autre, puis se rejoignent */
+ let ciel=null;function lune(c,u){const v=u-T.ouvre;if(v<0||v>2.6)return;const[lx,ly,lr]=BRD._.LU,k=eo(w(v,0,.16))*(1-sm(w(v,1.5,2.5)));if(k<=0)return;const src=c.canvas,M=c.getTransform();if(!ciel||ciel.width!==src.width||ciel.height!==src.height){ciel=document.createElement('canvas');ciel.width=src.width;ciel.height=src.height}
+  const x=ciel.getContext('2d');x.globalCompositeOperation='copy';x.drawImage(src,0,0);const a=Math.atan2(C1[1][1]-C1[0][1],C1[1][0]-C1[0][0]),C=Math.cos(a),S=Math.sin(a),R=lr*1.03;
+  /* le ciel derrière elle */c.save();c.beginPath();c.arc(lx,ly,R,0,TAU);c.clip();const e=2.12*lr;c.setTransform(1,0,0,1,M.a*e,M.b*e);c.drawImage(ciel,0,0);c.restore();
+  for(const s of[-1,1]){const d=[s*-C*34*k-S*-s*7*k,s*-S*34*k+C*s*7*k];c.save();c.translate(lx+d[0],ly+d[1]);c.rotate(a);c.beginPath();c.arc(0,0,R,s<0?Math.PI:0,s<0?TAU:Math.PI);c.closePath();c.clip();c.rotate(-a);c.translate(-lx-d[0],-ly-d[1]);const I=c.getTransform();c.setTransform(1,0,0,1,M.a*d[0]+M.c*d[1],M.b*d[0]+M.d*d[1]);c.drawImage(ciel,0,0);c.setTransform(I);c.restore();
+   c.save();c.translate(lx+d[0],ly+d[1]);c.rotate(a);c.fillStyle='rgba(255,246,214,'+.9*k+')';c.fillRect(-R,-1.6,2*R,3.2);c.restore()}
+  /* le trait traverse tout le ciel */const f=1-w(v,.05,.7);if(f>0){const P=q=>[lx+C*q,ly+S*q];for(const[col,l]of[['rgba(226,131,42,.55)',9],['rgba(255,207,110,.8)',4.5],['#fffdf0',2]])fuseau(c,P(-1100),P(700),l*f,col)}}
+ function pont(c,u){if(u>=T.ouvre)lune(c,u);if(u<T.ouvre){c.drawImage(pBridge(),0,0,W,H);return}const K=coupe(),v=u-T.ouvre;c.drawImage(K.bas,0,0,W,H);
   /* tranche fraîche, claire, qui garde un fil d'or puis refroidit */
   const f=1-w(v,.5,2.4);
   /* le pylône : une tranche nette */poly(c,[[888,312.4],[941,303.4],[937,309],[893,316.5]],'#c79c98');trait(c,[[888,312],[941,303]],1.6,'rgba(255,238,214,.95)');if(f>0)trait(c,[[888,313],[941,304]],3.4*f,'rgba(255,190,90,'+f+')');

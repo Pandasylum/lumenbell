@@ -9,3 +9,5 @@ Avant / après, à juger par Kevin : Colosse (rage et ultime, C1 phase III). La 
 
 24 déc., 22 h 16 UTC, Kevin : « propose aussi pour P1 ». Colosse sur le pont (phase I), rage et ultime : sources dans `../src-contres-debuts/` (`CD.geant`, `CD.lame`, `accroches1.py`). La Fonderie et l'Ancien de Rouille gardent leurs contres (« Pas besoin »).
 24 déc., 22 h 29 UTC, Kevin refuse la rage aux piliers de pierre (dans git, commit précédent). À la place : le Veilleur de lumière, géant, qui répète les gestes du Veilleur. Son premier coup tombe 0,25 s plus tard que le coup du jeu (`CD.geant.combat`), à décaler au codage.
+
+24 déc., 22 h 40 et 22 h 43 UTC, Kevin adore le géant et le demande pour la fin de la phase III « avec l'aide de la cloche ». `CFK.cloche` remplace les chaînes (dans git) : trois coups de cloche le dressent, il abat la cloche de lumière. Le coup du jeu tombe 1,3 s plus tard (`CFK.cloche.combat`), à décaler au codage. Pont, ultime : la lame fend aussi la lune, elle se referme ensuite.
