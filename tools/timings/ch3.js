@@ -13,7 +13,7 @@ window.__A=(()=>{
     ['lucioles',3.2,'tap','Lucioles',FL,sort('luc')],['bois',3.2,'tap','Coups de bois',FL,sort('bois')],['charge',3.2,'tenir','La charge',FL,sort('chg')],['brame',3.2,'tenir','Le brame',FL,sort('brame')],['suite3',3.2,'suite','Coups de bois, puis la charge',NH,sort(['bois','chg'])],
     ['rage1c',3.2,'rage','Rage 1 du cerf',FL,sort('rage1c',{rage:1})],['rage2c',3.2,'rage','Rage 2 du cerf',H,sort('rage2c',{rage:2})],['chant',3.2,'ultime',"Le chant s'arrête, dernier assaut",FL,sort('ultc',{fin:true,rage:9}),1]];
   return{grille:.45,sorts,phases:{1:'Les Égarés',2:'Le chef et sa ramure',3:'La souche','3.2':'Le cerf'},
-    tables:{SP:[SP,'06-tables.js'],DG:[DG,'06-tables.js'],TENIR:[TENIR,'06-tables.js']},
+    tables:{RECUP:[LB.RECUP,'shared/js/18-boss-diff.js'],SP:[SP,'06-tables.js'],DG:[DG,'06-tables.js'],TENIR:[TENIR,'06-tables.js']},
     neuf(ph,dk){startRun(dk,true);enterPhase(Math.floor(ph),{first:true});if(ph>3){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}beginPlay();S.nextAt=1e9;S.sn=9;window.__F=null;for(let k=0;k<30;k++)this.pas()},
     lance(s){S.ser=null;S.cnt=null;S.roar=null;S.th=[];S.sps=[];S.nextAt=1e9;s[5]();vu=S.ser;n++},
     pas(){gt+=1/60;update(1/60);if(S.ser&&S.ser!==vu){vu=S.ser;n++}},

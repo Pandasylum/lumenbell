@@ -66,7 +66,7 @@ const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.pa&&h.res==='mi
 function tardC3(){if(S.ph<2||S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.tap))return false;const h=S.th.find(manqueC3);if(!h)return false;if(!h.tard){h.tard=gt;briseC3(h.ser,1)}return true}
 function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,th.tot!=null?TENIR.boule:TENIR.chute);S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
-  let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
+  let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
@@ -119,8 +119,10 @@ function turn(){
   if(learning()){plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
   comboSeries()}
 const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
+/* récupération commune (LB.RECUP) : la série suivante part sur la pulsation la plus proche de t (plan laisse 0,25 s puis arrondit au-dessus : on les retire) */
+const reprise=(t,ser)=>Math.max(gt,t-.25-PULSE/2)+restOf(ser);
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
-  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=gt+dgv().pause[1]+restOf(ser);return}
+  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=reprise(Math.max(...ser.th.map(x=>x.ti))+LB.RECUP.rate,ser);return}
   if(S.ph===3&&ser.th.some(x=>x.vtx===1&&x.res==='ok'))LB.feats.award('3-spiral');   /* un tenir à vortex traversé, la série entière sans coup */
   if(S.ph===3){counter3(ser);return}
   if(S.ph===2){const last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'ult':ser.rage?'rage':CN2[last.sp]||'onde',big=kind==='rage'||kind==='ult',R=P2.riposte,t0=(last.sp==='boule'&&!big?Math.max(gt,last.ti):gt)+(big?P2.lag.rage:(last.sp==='boule'&&ser.th.some(x=>x.res==='miss')?P2.lag.bouleRate:P2.lag[last.sp])||.25);
@@ -182,7 +184,7 @@ function update(dt){
   if(S.mode!=='play')return;
   if(S.ser&&S.ser.th.every(x=>x.res))endSeries();
   if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg);if(S.cnt.stop)LB.impact.stop(S.cnt.stop)}
-    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=gt+dgv().pause[0]+restOf(S.cnt.ser);S.cnt=null}}
+    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.RECUP.ok,S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt){if(S.ph===3)turn3();else if(S.ph===2)turn2();else turn()}
   /* ménage : un effet résolu reste à l'écran (P1.fx.keep), et jusqu'à la fin du contre de sa série (épines plantées, liane tombée, dormeurs, ronces) ; puis il s'efface (gone) */
   const live=th=>th.ser&&(th.ser===S.ser||(S.cfx&&th.ser===S.cfx.ser&&gt<S.cfx.t0+S.cfx.len));

@@ -85,3 +85,5 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - Un seul IIFE : une fonction du même nom ailleurs dans le chapitre l'emporte sans erreur. Chercher le nom avant d'en créer un.
 
 24 déc. 2026 : les dernières annonces encore en dur (écorce, fouet, racine, étreinte, glands, dernier assaut des Égarés) sont dans `06-tables.js` (`lead`, `annonceFin`), valeurs inchangées ; tous les sorts comparés avant et après, identiques.
+
+24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : `DG.*.pause` supprimé, `reprise(t,ser)` (`20-p1-logic.js`) vise la pulsation la plus proche ; `plan` ajoute 0,25 s et arrondit au-dessus, d'où ce qu'elle retire.

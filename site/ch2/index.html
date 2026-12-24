@@ -511,9 +511,10 @@ LB.diff={
 };
 LB.diff.cur=LB.diff.apply('normal');
 LB.hero={
+  part:1,   
   create(){return{s:'ready',t:0,deny:0,at:-9,rd:0,rk:'',g:'block',held:false,stam:1}},
   dur(g){const H=LB.HERO_T[g||'block'],d=LB.diff.cur,m=d.m,rm=d.rm||1;
-    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
+    return{act:H.act*m*LB.hero.part,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}
     if(p.s==='act'||p.s==='recover'){p.deny=LB.HERO_T.deny;if(LB.tuto)LB.tuto.note('tot');if(LB.feats)LB.feats.denied()}   
@@ -552,6 +553,8 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
+LB.RECUP={ok:2.4,rate:1.2};
+LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
 LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};
@@ -2109,9 +2112,9 @@ LB.card=(()=>{
     LB.fx.glide(ov);stage.insertBefore(ov,before||null);
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
-    el.go.addEventListener('click',()=>{if(onGo)onGo()});
-    el.go2.addEventListener('click',()=>{if(onGo2)onGo2()});
-    el.menu.addEventListener('click',()=>{if(onMenu)onMenu()});
+    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)onGo()});
+    el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
+    el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
   }
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
@@ -3896,7 +3899,7 @@ function learnHold(dt){
   if(S.holding&&domeAlpha()>=1){th.safe=true;L.th=null;L.suite=th;LB.lecon.reussie();return}   // the dome is up: the wave moves on and glides over it (L.suite: the sentence stays until it has passed)
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
-const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,nextFail:.95,rest:{easy:1.65,normal:1.65,hard:1.65}};
+const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,ferme:.25};
 const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'foamBurst'}};
 function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
@@ -3904,15 +3907,15 @@ function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,
 function closePat(){
   const p=S.pat;S.pat=null;
   for(const id of new Set(p.ths.map(x=>x.fx).filter(Boolean)))if(p.ths.filter(x=>x.fx===id).every(x=>x.res==='ok'))LB.feats.award(id);
-  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:R_CNT.nextFail);return}
+  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:LB.RECUP.rate-R_CNT.ferme);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)));return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
     const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
     if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.dur+R_CNT.rest[vdk()];play('counter');counterFx();
+    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.RECUP.ok;play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
-  }else{S.nextAt=gt+R_CNT.nextFail;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out
+  }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.RECUP.rate-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
 }
 
 
@@ -5228,7 +5231,7 @@ const CK=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,c1=(x,a,b)=>Math.ma
     if(fil)for(let i=0;i<fil;i++){const u=(gt*2.6+i/fil)%1,s=(H(i,3)*2-1)*.72,w=lp(wa,wb,u)*s,L=.10+.08*H(i,4),q=Math.min(1,u+L),w2=lp(wa,wb,q)*s,t=1.1+wb*.03;poly([[a[0]+dx*u+nx*w,a[1]+dy*u+ny*w],[a[0]+dx*(u+L*.6)+nx*(w+t),a[1]+dy*(u+L*.6)+ny*(w+t)],[a[0]+dx*q+nx*w2,a[1]+dy*q+ny*w2],[a[0]+dx*(u+L*.6)+nx*(w-t),a[1]+dy*(u+L*.6)+ny*(w-t)]],i%3?'#ffe9ae':'#fffdf0')}ctx.restore()};
   const cone=(a,an,L,w0,ev,al)=>{if(al<=0||L<4)return;ctx.save();ctx.globalAlpha*=al;ctx.translate(a[0],a[1]);ctx.rotate(an);[['214,112,24',.50,1],['255,184,74',.62,.64],['255,241,198',.85,.28]].forEach(([c,o,z])=>{const g=ctx.createLinearGradient(0,0,L,0);g.addColorStop(0,`rgba(${c},${o})`);g.addColorStop(.55,`rgba(${c},${o*.6})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-w0*z);ctx.lineTo(L,-(w0+L*ev)*z);ctx.lineTo(L,(w0+L*ev)*z);ctx.lineTo(0,w0*z);ctx.closePath();ctx.fill()});ctx.restore()};
   return{OR3,MER3,fil,corde,rai,cone,cuit,TAU,sin,cos,c1,sm,vif,lp,H,poly,cle,PAL,morceau,bris,eclab,flots,paquets,chasse,fente,flaque,cours,neuf:()=>{M=null}}})();
-const HARPOON_FX={stick:.75,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},rafter:[.5,.8],glow:34,lead:.35}};
+const HARPOON_FX={stick:.5,gap:.5,nail:{r:4,len:26,off:.3,dir:{x:-.97,y:-.24},rafter:[.5,.8],glow:34,lead:.35}};
 const LIS2={on:true,fr:[],
   set(){for(const f of LIS2.fr)try{f()}catch(e){}}};
 function keyK(t,K){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const[a,v]=K[i-1],[b,w]=K[i];return lerp(v,w,eio((t-a)/(b-a)))}return K[K.length-1][1]}
@@ -6101,7 +6104,7 @@ function rageBanner(n){
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 const RAIN={normal:[.32,.62],hard:[.32,.62],grace:.13,hurt:.14};   // Hard = Normal's spacing (decision of 19 Dec 2026, docs/decisions/2026-12-19-c2-difficile-facile.md)
-const CRI={cris:[[0,0,1.45],[1,2.2,3.35],[2,3.8,4.95],[0,5.6,7.25]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9,   // tail: how long the last block stays in the list after its impact (the picture lasts after it)
   o:{easy:0,normal:0,hard:0},plank1:{},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
 const VX={
@@ -6117,7 +6120,7 @@ const RHY={sp:1,rage:{1:1,2:1,3:1}};
 const SP={
   wave:{land:.55,hit:1.05,fall1:.8,fall2:1.15,after:1.6},
   dwave:{gap:.55},
-  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.75,gap:HARPOON_FX.gap,back:.9,after:.8},   // stick -25 % and gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
+  harpoon:{fly:1.1,stick:HARPOON_FX.stick,pl1:.6,gap:HARPOON_FX.gap,back:.9,after:.8},   // 24 Dec 2026: stick and pl1 shortened (1.1 s from the harpoon to its plank instead of 1.5), same gap between blows everywhere; gap +.15 s: readability pass of 6 Nov (HARPOON_FX, 34-p2-boss.js)
   sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.6,.95,.85]},long:.7,ts:.72,after:.5},
   floor:{easy:.75,normal:.75,hard:.75},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
   rust:{strike:.7,grow:1.4,pause:.4},
@@ -6127,8 +6130,8 @@ const SP={
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
   storm:{n:4,gap:.5,tl:.5,ti:.95,trapGap:.4,trapTl:.75,trapTa:1.3,trapTb:{easy:1.65,normal:1.8,hard:1.8},after:.7},
   echo:{break1:.2,tl:.42,ti:.95},
-  wail:{lag:.1,tl:.8,r1:1.1,r2:.9,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
-  mirror:{fly:1.275,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
+  wail:{lag:.1,tl:.6,tl2:.95,r1:.95,r2:.8,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
+  mirror:{fly:.75,size:15,draw:1.3,turns:[2,3],area:{x0:50,x1:W-50,y0:50,y1:GY-40}},
   dance:{split:.45,settle:.6},
   orb:{charge:.45,
     type:{slow:{fly:1.06,col:'rgba(120,150,255,.95)',halo:1.25,spark:3,fx:'orbSlow'},
@@ -6143,7 +6146,7 @@ const SP={
   pres:{len:[0,180,360],ease:1.6},
   rageEcho:{easy:null,normal:{n:2},hard:{n:2},at:[1,2.6,4.2],tell:.2},
   reply:{volley:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]}},
-    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4},
+    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4,gap:1.9},   // gap: the wave before has left the screen, and there is time to raise the dome again after a broken one
     rain:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},fly:.6,tw:.42,dart:.53}}
 };
 const ECHO_REPLY=SP.reply;
@@ -6187,9 +6190,9 @@ function P2(stage,f,b,final,rage){
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
     const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
-  const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
+  const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl2+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
-    T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl*f,ti:i2,real:true});t=i2-Wl.after*f});
+    T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl2*f,ti:i2,real:true});t=i2-Wl.after*f});
   const scatter=scatterWay;
   const shatter=(si,n,gaps,off,dn)=>{const M=SP.mirror,fd=M.fly*f,ord=[...Array(n).keys()].sort(()=>Math.random()-.5),sl=[];let s=t+fd+(off||0);
     for(let k=0;k<n;k++){if(k)s+=gaps();sl.push(s)}
@@ -6248,12 +6251,12 @@ function spacePE(T,casts,f,gap){
     let t0=Math.max(...c.ths.map(x=>x.tl))+P.lag,th;
     for(let i=0;i<300;i++,t0+=.1){   // too close to a real impact or inside a wail of the Voice: shifted later, never dropped
       th=wl?{k:'wail',pe:1,t0,tl:t0+Wl.tl*f,ti:t0+(Wl.tl+Wl.r1*Wl.run)*f,real:true}:{k:'orb',t0,tl:t0+O2.charge*f,ti:t0+O2.charge*f+O2.type[pty].fly*f,real:true,src:3,pe:1,ty:pty};
-      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gap)&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
+      if(!reals().some(r=>Math.abs(r.ti-th.ti)<(wl?ECHO_REPLY.wail.gap:gap))&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
     T.push(th);c.pe=th}}
 function spaceReplies(T,casts,f,gap,stage,K){
   const R=ECHO_REPLY,P=VX.pe,O=SP.orb,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
   for(const c of casts){
-    const cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
+    const gp=Math.max(gap,R[c.kind]&&R[c.kind].gap||0),cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
     const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.map(x=>x.tl));let mk;
     if(c.kind==='volley'){const last=c.ths.filter(x=>x.k==='orb'&&x.real).sort((a,b)=>a.t0-b.t0).pop();if(!last)continue;
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
@@ -6263,7 +6266,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
     else continue;
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
-      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gap)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gap))break}
+      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gp)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gp))break}
     T.push(th)}}
 function fooled(th){LB.feats.spoil('fooled');th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool');say(_('You dodged a reflection.','Tu as esquivé un reflet.'));
   S.pl.fr=1;   // the recovery after this action is halved (plStep)
@@ -6777,7 +6780,7 @@ const BEACON_FX={
   chunk:{dust:.7,fly:.6,gap:1.05,after:.25},   // salvo per difficulty: PHARE_DIFF
   spike:{tell:.8,after:1.0},   // seq (the spikes after the first) per difficulty: PHARE_DIFF
   night:{gap:1.0,dive:1.1,calm:.3,rise:.6,sweep:{dark:.2,cone:.5,D:1.2,after:.25},wall:{ts:.7,D:1.4,after:.4}},
-  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
+  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.35,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
   ring:{gap:.34,tell:.5,fly:.45,after:1.35},
   cross:{tell:.75,D:1.25,after:.7},   // dark between the two sweeps per difficulty: PHARE_DIFF
   anchor:{tell:.9,D:1.25,rel:.4,lift:.8,after:.45},
@@ -6786,7 +6789,7 @@ const BEACON_FX={
   shard:{glow:1.2,blast:{easy:.4,normal:.6,hard:.6},after:.5},
   sonic:{first:.8,d0:.5,fly:.7},   // n and shrink per difficulty: PHARE_DIFF
   rain:{pre:.5,pattern:[.55,.55,.3,.8,.55,.45],fall:.7,leave:.15,back:.55},   // rage 1 Part 2: n small bells per difficulty (PHARE_DIFF.rain); `back` = s of the return flight to the Phare (visual only)
-  glas:{g0:.6,k:1.16,pre:.7,fall:.5,leave:.1,last:{t0:.2,ta:1.9,tb:2.5,after:3}},   // last: the held one, counted from the last tap
+  glas:{g0:.6,k:1.16,pre:.7,fall:.5,vu:.7,leave:.1,last:{t0:.2,ta:1.9,tb:2.5,after:3}},   // a knell is seen falling `vu` s at least (24 Dec 2026: a tap blow leaves .7 s, in every chapter); last: the held one, counted from the last tap
   gulf:{open:1.4,hold:{easy:.8,normal:1.2,hard:1.2},spit:[1.5,1.5,1.8],climb:.6,fly:.6,after:.6},
   wheel:{form:1.0,hold:.9,after:.5},   // n knells per difficulty: PHARE_DIFF
   dazzle:{n:3,dark:.3,cone:.5,D:1.1,after:.2,giant:{rise:1.0,hold:{easy:.7,normal:1.0,hard:1.0},after:.3}},   // giant: he rises (`rise` s, x tell), then the giant beam held `hold` s (real s, not x f: it is a hold length)
@@ -6794,9 +6797,9 @@ const BEACON_FX={
   direct:true};
 const COUNTER3={col:'255,246,204',lampOut:1};
 const PHARE_DIFF={
-  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
-  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
-  hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
+  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
+  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
+  hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[1],[1,2]],[[2],[2,3]]]};   // Hard = Normal's combos; it keeps the signature and the 4th spike (decision of 19 Dec 2026)
 const comboSize=(part,stage)=>pick(PHARE_COMBO[vdk()][part-1][stage]);
 const comboOf=(pool,n)=>pool.map(fn=>[Math.random(),fn]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);
@@ -7557,7 +7560,7 @@ function P3b(stage,f,b,final,rage){
   const bellRain=()=>{const Z=BF.rain,W_=BF.wheel;let s=t+Z.pre*f+Z.fall*TL*f;for(let i=0;i<Q.rain;i++){T.push({k:'sbl',thr:1,ronde:1,ri:i,rn:Q.rain,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+20});s+=Z.pattern[i%Z.pattern.length]*f}
     const tr=s+Z.back*f,ta=tr+W_.form*TL*f;T.push({k:'wheel',t0:tr,ta,tb:ta+W_.hold,hold:true,rn:Q.rain});t=ta+W_.hold+W_.after*f;sp='bell'};
   const bellWaves=bellRain;
-  const glas=()=>{const Z=BF.glas;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t,back:S.p4glas?gt:null};   for(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
+  const glas=()=>{const Z=BF.glas,vol=Math.max(Z.vu,Z.fall*TL)*f;let s=t+Z.pre*f,d=Z.g0;S.p4glas={a:t,back:S.p4glas?gt:null};   for(let i=0;i<Q.glas;i++){T.push({k:'sbl',knell:1,t0:s-vol,tl:s-vol+Z.leave*f,ti:s,x:HX+12});s+=d*f;d*=Z.k}
     T.push({k:'implode',t0:s-d/Z.k*f+Z.last.t0*f,ta:s-d/Z.k*f+Z.last.ta*f,tb:s-d/Z.k*f+Z.last.tb*f,hold:true});t=s-d/Z.k*f+Z.last.after*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (46-p3-form2-da-game.js)
   if(final){glas();T.spell=sp;return T}

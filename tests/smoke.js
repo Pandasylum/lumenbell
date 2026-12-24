@@ -29,12 +29,15 @@ for(const d of ['easy','normal','hard']){
   await pg.keyboard.press('Space');await pg.waitForTimeout(400);
  }
 }
-// souffle (phases I et III) : bouclier leve = protege, jusqu'a la fin de l'action ; sans appui, touche (docs/decisions/2026-12-23-c1-souffle.md)
-for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const appui of [true,false]){
- const touche=await pg.evaluate(([d,ph,appui])=>{const W=window.__t,N=1/60;W.applyDiff(d);W.goPhase(ph);W.start();const S=()=>ph===1?W.getG():W.getR(),pv=o=>o.php;
+// carte d'entrée fermée deux fois de suite (double appui pendant qu'elle s'efface) : on reste en phase III
+{const r=await pg.evaluate(()=>{const W=window.__t,go=document.getElementById('go');for(const k of ['p1in','p3in'])localStorage.setItem('lb-ch1-cine-'+k,'1');W.applyDiff('normal');W.goPhase(3);W.LB.scene.passe();const carte=!W.LB.card.el.ov.hidden;go.click();go.click();return{carte,p3:!!W.getR()}});
+ if(!r.carte||!r.p3)errs.push('double appui sur « Commencer » en phase III : '+JSON.stringify(r))}
+// souffle (phases I et III) : garde plus courte que la garde commune (T.flpart), sans grâce : bouclier levé = arrêté, bouclier retombé juste avant = touché, sans appui = touché (docs/decisions/2026-12-24-rythme-commun.md)
+for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const marge of [.04,-.04,null]){
+ const touche=await pg.evaluate(([d,ph,marge])=>{const W=window.__t,N=1/60;W.applyDiff(d);W.goPhase(ph);W.start();const S=()=>ph===1?W.getG():W.getR(),pv=o=>o.php;
   const o=S();o.mode='play';let K;if(ph===1){o.boss.s='fl_in';o.boss.t=0;K=W.T.fli+W.T.flo}else{W.rLaunch('breath');K=o.atk.hits[0].at-o.atk.t}
-  const avant=pv(o),a=K-(W.LB.hero.dur('block').act-.04);let fait=!appui;for(let t=0;t<K+.1;t+=N){if(!fait&&t>=a){fait=true;W.press();W.LB.hero.release(o.pl)}W.adv(N)}return avant-pv(S())},[d,ph,appui]);
- if(touche!==(appui?0:1))errs.push('souffle '+d+' phase '+ph+(appui?' : bouclier leve, mais touche':' : sans appui, '+touche+' PV perdu au lieu de 1'))}
+  W.LB.hero.part=1;const avant=pv(o),a=K-(W.LB.hero.dur('block').act*W.T.flpart-marge);let fait=marge==null;for(let t=0;t<K+.1;t+=N){if(!fait&&t>=a){fait=true;W.press();W.LB.hero.release(o.pl)}W.adv(N)}return avant-pv(S())},[d,ph,marge]);
+ if(touche!==(marge>0?0:1))errs.push('souffle '+d+' phase '+ph+(marge==null?' : sans appui':marge>0?' : bouclier levé':' : bouclier retombé')+', '+touche+' PV perdu')}
 };
 
 const ch2=async b=>{

@@ -14,7 +14,7 @@ window.__A=(()=>{
     ['gouffre',3.2,'rage','Le gouffre, rage 1',FL,sort(0,{rage:1})],['ronde',3.2,'rage','La ronde de cloches, rage 2',H,sort(0,{rage:2})],['glas2',3.2,'ultime','Le glas, dernier assaut',FL,sort(0,{fin:1}),1]];
   const PI={1:2,2:1,3:3,3.2:3};
   return{sorts,phases:{1:'La Voix Creuse',2:"L'Ancien de Rouille",3:'Le Phare Noyé','3.2':'La Sans-Fond'},
-    tables:{SP:[SP,'38-spells.js'],VX:[VX,'38-spells.js'],CRI:[CRI,'38-spells.js'],LAME:[LAME,'38-spells.js'],RAIN:[RAIN,'38-spells.js'],HARPOON_FX:[HARPOON_FX,'34-p2-boss.js'],VOICE_FX:[VOICE_FX,'voir le fichier'],BEACON_FX:[BEACON_FX,'40-p3-logic.js'],PHARE_DIFF:[PHARE_DIFF,'40-p3-logic.js'],R_CNT:[R_CNT,'12-update.js'],TENIR:[TENIR,'39-tenirs.js'],DG:[DG,'voir le fichier']},
+    tables:{RECUP:[LB.RECUP,'shared/js/18-boss-diff.js'],SP:[SP,'38-spells.js'],VX:[VX,'38-spells.js'],CRI:[CRI,'38-spells.js'],LAME:[LAME,'38-spells.js'],RAIN:[RAIN,'38-spells.js'],HARPOON_FX:[HARPOON_FX,'34-p2-boss.js'],VOICE_FX:[VOICE_FX,'voir le fichier'],BEACON_FX:[BEACON_FX,'40-p3-logic.js'],PHARE_DIFF:[PHARE_DIFF,'40-p3-logic.js'],R_CNT:[R_CNT,'12-update.js'],TENIR:[TENIR,'39-tenirs.js'],DG:[DG,'voir le fichier']},
     neuf(ph,dk){dk0=dk;S=fresh(dk);const n=PI[ph];S.phase=n;S.form=1;S.full=false;S.cineDone={};enterPhase(n,{first:true});if(ph>3){S.form=2;S.bossHp=S.bossMax;resetPhaseState();hud()}beginPlay();S.learn=null;S.nextAt=1e9;window.__F=0;for(let k=0;k<30;k++)this.pas()},
     lance(s){S.pat=null;S.cnt=null;S.threats=[];S.nextAt=gt;s[5]();vu=S.pat;n++},
     pas(){gt+=1/60;rt+=1/60;S.hitstop=0;update(1/60);gameUpdate(1/60);if(S.pat&&S.pat!==vu){vu=S.pat;n++}},

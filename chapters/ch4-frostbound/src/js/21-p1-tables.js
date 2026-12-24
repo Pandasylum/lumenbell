@@ -3,10 +3,11 @@
 const VX=250,VY=410,BY=392;   /* Veilleur (x du Chapitre I), son rang, le rang des Frères contre la rambarde */
 const P1T={
   v:56,                                                    /* vitesse de marche : la même partout, rages et difficultés comprises */
-  pause:.9,vide:1.4,passe:12,                              /* d'un contre au sort suivant ; du dernier impact au contre ; place du Frère quand il est dépassé */
+  pause:.9,vide:1,passe:12,                              /* d'un contre au sort suivant ; du dernier impact au contre ; place du Frère quand il est dépassé */
   contre:{avant:96,vol:.16},                               /* le contre part à cette distance du Frère ; vol de l'élan */
-  annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:1.1,flot:{easy:1.2,normal:1.5,hard:1.5},roule:1.1,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
-  ecart:{def:1.3,tenir:1.5,rappel:2.2},                    /* entre deux impacts ; avant un geste tenu ; autour d'un rappel */
+  annonce:{gel:1.2,lance:1.25,pages:1.3,boule:3.95,mur:2.4},garde:.9,echo:LB.ECART,flot:{easy:1.2,normal:1.5,hard:1.5},roule:1.1,   /* du premier signe à l'impact ; geste gardé, seconde crête, long flot, roulement de la boule */
+  ecart:{def:LB.ECART,tenir:1.5,rappel:2.2},                    /* entre deux impacts ; avant un geste tenu ; autour d'un rappel */
+  presse:{fin:1,pas:2.2},                                  /* sort raté : il presse le pas vers le Frère, fin secondes après le dernier coup (LB.RECUP.rate moins le temps de repartir), jamais plus vite que pas fois sa marche */
   recul:[40,.55],                                          /* un coup reçu : glissade (unités, s) */
   saut:{h:64,grand:1.95,cote:32},charge:.55,   /* charge : la neige du saut chargé est toute levée (dessin seul) */
   mur:{dx:104,bond:[132,.6]},
@@ -18,7 +19,7 @@ const P1T={
   marche:{calme:1,demi:.42,vite:150,court:14,marge:270,avance:1,front:34,passe:[235,300],forme:2.6,gros:[5,22,29],grosse:[8,34,46],saut:.52,grand:.68,tard:.4},
   genou:{apres:.12,duree:.75,leve:.8},                     /* un Frère battu : il tombe à genoux après le contre ; il se relève pour un rappel ou le chœur */
   r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:.68,ouvre:.5,repart:1.5},
-  r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.5],['lance',6.7],9.6],[['lance',11],['gel',12.2],15.1],[['gel',17.6],['lance',18.8],21.7]]},
+  r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.8],['lance',6.7],9.6],[['lance',11.3],['gel',12.2],15.1],[['gel',17.9],['lance',18.8],21.7]]},
   ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6},   /* premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
   /* la fin, depuis le dernier contre : la lanterne tombe, un genou puis l'autre, la main tendue, le gel fond, la main retombe, le regard s'éteint ; la chaîne tire (porte), le Veilleur repart (marche, à la vitesse pas).
      seuil : durée de marche entre le contre et la porte ; tire, ouvre : la chaîne et la porte, comptées depuis F.fin */
