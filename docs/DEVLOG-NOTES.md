@@ -498,3 +498,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - La cour vit sa vie : deux chats, un corbeau, une musique à elle. Et un nouveau succès pour ceux qui y passent.
 - 24 déc. 2026 · C2, entrée de la Voix : quand sa silhouette passe derrière la verrière, son œil brille dans le miroir et ses éclats tournent autour d'elle.
 - 24 déc. 2026 · C2, phase III : la partie pouvait se figer si tu blessais la Sans-Fond, partais dans une autre phase, puis revenais la blesser ; c'est réparé.
+- 24 déc. 2026 · C1 : sur un écran plus large que le 16:9, le combat n'est plus étiré à l'ouverture. La lune est ronde, le Colosse a ses vraies proportions, et le décor va jusqu'aux bords.
+- 24 déc. 2026 · Écran large : au C1, plus de personnages en double au début d'une fin de phase, et la queue du Colosse reste entière quand il est touché. Au C2, l'ancre du Phare reste entière quand il plie.

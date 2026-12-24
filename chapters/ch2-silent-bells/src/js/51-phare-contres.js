@@ -14,10 +14,10 @@ const PHC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai
       if(h.k==='kwave'){const z=h.ts;b+=cle(gt,[[z-.62,0],[z-.14,19],[z+.07,-24,1],[z+.24,-18],[z+.6,6],[z+.9,0]]);s*=cle(gt,[[z-.62,1],[z-.14,1.06],[z+.07,.925,1],[z+.4,1.015],[z+.7,1]])}}
     return Math.abs(b)>.15||Math.abs(y)>.3||Math.abs(s-1)>.002?{b,y,s}:null};
   let CUR=null;const flex=h=>h<=0?0:Math.pow(h/300,1.6),P=p=>CUR?[p[0]+CUR.b*flex(GY-p[1]),p[1]+(GY-p[1])*(1-CUR.s)+CUR.y]:p;
-  let OFF=null;
-  function plie(D_,e){CUR=plis();const M=ici();if(!CUR&&!M)return false;const main=ctx,T=main.getTransform(),W_=main.canvas.width,H_=main.canvas.height;if(!OFF)OFF=document.createElement('canvas');if(OFF.width!==W_||OFF.height!==H_){OFF.width=W_;OFF.height=H_}
+  let OFF=null;   /* tout l'écran, ailes comprises (LB.ailes) : l'ancre du Phare y déborde */
+  function plie(D_,e){CUR=plis();const M=ici();if(!CUR&&!M)return false;const main=ctx,T=main.getTransform(),W_=LB.ailes.rw(main.canvas),H_=main.canvas.height;T.e+=(W_-main.canvas.width)/2;if(!OFF)OFF=document.createElement('canvas');if(OFF.width!==W_||OFF.height!==H_){OFF.width=W_;OFF.height=H_}
     const x=OFF.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';{const X=Math.max(0,Math.floor(T.a*150+T.e));x.clearRect(X,0,W_-X,H_)}x.setTransform(T);ctx=x;try{x.save();D_.tour(x,rt,e);x.restore();if(M){x.save();x.translate(-DX(),-DY());dedans(M);x.restore()}}finally{ctx=main}
-    const k=T.d,y0=Math.round(T.d*424+T.f),C=CUR||{b:0,y:0,s:1},pas=Math.max(2,Math.round(3*k)),x0=Math.max(0,Math.floor(T.a*150+T.e)),w=W_-x0,dy=Math.round(C.y*k);main.save();main.setTransform(1,0,0,1,0,0);
+    const k=T.d,y0=Math.round(T.d*424+T.f),C=CUR||{b:0,y:0,s:1},pas=Math.max(2,Math.round(3*k)),x0=Math.max(0,Math.floor(T.a*150+T.e)),w=W_-x0,dy=Math.round(C.y*k);main.save();LB.ailes.raw(main);
     if(C.y>0){main.beginPath();main.rect(0,0,W_,y0+Math.round(4*k));/* le bord avant du trou, rond, passe devant ses pieds */const g=M?lp(.45,1,sm(c1(gt-M.t,M.h*.24,M.h))):1;main.ellipse(T.a*686+T.e,y0+4*k,244*g*k,35*g*k,0,0,Math.PI);main.clip()}
     main.drawImage(OFF,x0,y0,w,H_-y0,x0,y0+dy,w,H_-y0);
     /* décalage au pixel entier : simple copie, et les bandes voisines de même décalage partent ensemble */

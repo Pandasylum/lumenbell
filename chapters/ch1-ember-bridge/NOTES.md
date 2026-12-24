@@ -204,3 +204,7 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 ## 24 déc. 2026 · Temps réunis
 
 - Les temps encore écrits au milieu du code sont dans les tables, valeurs inchangées : phase I `T` (`02-core.js`), phase II `Q_T` et `Q_CN` (`30-p2-logic.js`), phase III `R_T` et `RATKH_T` (`40-p3-logic.js`). Le dessin (`27-gestes.js`, `28-p1-render.js`, `38-p2-render.js`) lit les mêmes tables. Comparé avant et après : états du combat et images identiques sur 200 s par phase et par difficulté.
+## 24 déc. 2026 · Image à la bonne largeur
+
+- `cv.width=W*dpr` est posé une seconde fois après `LB.menu.mount` (`60-menu.js`) : `LB.ailes` mesure l'arène au moment où la largeur est écrite, et la mise en page paysage n'existe pas avant ce montage. Contrôle dans `tests/squelette.js`.
+- Copie de l'image du combat (`RACCORD`) et calque de l'éclat (`COLOSSE`, `corps`) : largeur `LB.ailes.rw(cv)`, pose après `LB.ailes.raw(c)`. `cv.width` ne compte pas les ailes : la copie serait décalée, le calque coupé au bord de l'arène.
