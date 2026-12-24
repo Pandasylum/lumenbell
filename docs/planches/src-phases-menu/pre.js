@@ -7,6 +7,7 @@ window.__pl=1;
 window.__va=(v,fin)=>{const q=s=>document.querySelector(s),vu=e=>e&&!e.hidden;let n=0,calme=0,parti=0;const t=setInterval(()=>{const stop=()=>{clearInterval(t);fin&&fin()};if(++n>160)return stop();
  const m=q('#menu');if(!m||!q('#mphM'))return;
  if(v==='menu')return stop();
+ if(v==='phases'){q('#mphM [data-diff=normal]').click();return stop()}
  if(v==='reglages'){q('#mGear').click();return stop()}
  if(v==='epreuve'){q('#mphM [data-diff=trial]').click();return stop()}
  if(!parti){parti=1;if(window.__lance)__lance(1);else q('#mphM [data-diff=normal]').click();return}
