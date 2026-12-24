@@ -499,7 +499,7 @@ LB.HERO_T={
   hurt:{base:{block:.38,dodge:.38,hold:.55},min:.14,margin:.2}
 };
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:.5},      
+  easy:{hp:6,m:2,rm:.2,repit:.6},   
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
@@ -553,7 +553,8 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
-LB.RECUP={ok:2.4,rate:1.2};
+LB.RECUP={get ok(){return 2.4+LB.repit()},get rate(){return 1.2+LB.repit()}};
+LB.repit=()=>LB.diff.cur.repit||0;
 LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
@@ -4155,7 +4156,7 @@ function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.is
 const libre=()=>!S.f.chute&&!S.f.off.length&&!S.f.gaps.some(g=>!g.saute);   
 function presse(b){const F=S.f,c=F.cur,P=P1T.presse,V=P1T.v,but=b.u-VX-P1T.contre.avant,t0=gt;if(c.presse||!c.rate)return;c.presse=1;
   let d=Math.max(.3,c.fin+P.fin-t0);while(d<4&&but-camA(t0+d)>V*(P.pas-1)*d)d+=.05;const m=but-camA(t0+d);if(m>0)glisse(m,d,t0)}
-function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=null;F.etat='pause';S.suite=ok?gt+P1T.pause:Math.max(gt,c.fin+LB.RECUP.rate);
+function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=null;F.etat='pause';S.suite=ok?gt+P1T.pause+LB.repit():Math.max(gt,c.fin+LB.RECUP.rate);
   if(ok){if(!rage)F.rang++;contreA(b,gt+P1T.contre.vol,LB.hitDmg(1,LB.perfSeries(visees(c.L),c.parf)),rage);if(c.rage>1)marque(2,gt+P1T.contre.vol)}
   if(rage!==3)cede();range()}
 function marque(n,t){const F=S.f;F.bl=n;for(const b of F.br)if(b.bl<n){b.bl=n;b.tB=t+Math.min(.6,Math.abs(b.u-F.cam-VX-P1T.contre.avant)/1200);b.jets.push({e:n,t:b.tB,u:null,s:1})}}
@@ -4237,7 +4238,7 @@ function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   else if(F.etat==='pause'){if(gt>=S.suite&&libre()&&!F.frappe&&RET.pret())tourP1()}
   else if(F.etat==='solo'){if(fini)presse(c.b);if(fini&&pres(c.b)&&gt>c.fin+.3)passe(c.b,!c.rate,0)}
   else if(F.etat==='rage1'){const R=F.r1,T=P1T.r1;if(fini&&gt>c.fin+T.fin){F.cur=null;
-      if(c.rate){F.etat='pause';S.suite=gt+.5}
+      if(c.rate){F.etat='pause';S.suite=gt+.5+LB.repit()}
       else{R.lunge=gt;R.tc=gt+T.elan;R.part0=R.tc+T.ouvre;R.B.forEach((b,k)=>{b.tc=R.tc+k*.12;b.passe=true;b.bar.p0=R.part0;b.bar.z=R.camS+VX+T.x0[k];b.uT=b.bar.z});F.dernier=R.camS+VX+T.x0[2]-P1T.v*T.repart+60;
         marque(1,R.tc);contreA(null,R.tc,LB.hitDmg(1,LB.perfSeries(visees(c.L),c.parf)),1);allure(1,1.4,R.tc+T.repart);F.etat='pause';S.suite=R.tc+T.repart+.9}}}
   else if(F.etat==='rage2'){const R=F.r2;for(const b of R.A)if(!b.passe&&b!==R.A[2]&&pres(b)&&b.serie.every(q=>q.res)){b.passe=true;if(b.serie.every(q=>q.res==='ok')){b.tc=gt+P1T.contre.vol;son('riposte')}}
@@ -4901,7 +4902,7 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(rage?'foudre':'impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));TF.coup(p[0],p[1],LB.motion.reduced());vies();
   if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
-  G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part])}
+  G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit())}
 function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(tenu===true)return arretC4(...P2G.bouclier);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){if(b.long)passeC4(b.k==='taille'?gt+CASSE.abat:s.t0+b.t);const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-(y.long||0)-b.t:99);if(b.k==='taille'){b.t=heureP2(s);b.long=0;s.K=SE4.cles(s,s.de)};S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
 function jugeP2(s){const p=S.pl,t=heureP2(s),n=s.b.find(b=>!b.res);if(n&&n.g==='tenir')leveC4(S.g,P2T.saut[0]);else if(n&&n.g==='lacher'&&n===cibleP2()&&leveC4(S.g,P2T.saut[0],'boule'))absorbeP2(n);
@@ -4950,7 +4951,7 @@ function departP2(){const G=S.g;SE4.PL4.allege(0);G.sc=[];G.etat='pause';S.suite
 function avanceP2(dt){const G=S.g,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);const s=scene();
   if(S.held&&(G.charge||G.act.some(a=>a.k==='tenir'&&a.rel==null))&&gt-S.pressT>fat()){const c=G.charge;cedeC4(G);G.charge=null;if(c&&!c.b.res)romptP2(c.b)}   
   if(G.etat==='serie'){jugeP2(s);if(S.mode!=='play'||!s.b.every(finiP2))return;
-    if(s.rate){G.etat='pause';S.suite=gt+P2T.rate;return}
+    if(s.rate){G.etat='pause';S.suite=gt+P2T.rate+LB.repit();return}
     s.c={k:s.fc,t:heureP2(s)+P2T.avant};s.th=s.c.t+P2T.contre[s.fc];s.K=SE4.cles(s,s.de);G.etat='contre'}
   else if(G.etat==='contre'){const t=heureP2(s);if(!s.parti&&t>=s.c.t){s.parti=1;son('riposte');if(s.k!=='serie')son('charge',1,.85);LB.feats.unlock('k-riposte')}if(t>=s.th)frappeP2(s)}
   else if(G.etat==='pause'&&gt>=S.suite)tourP2()}

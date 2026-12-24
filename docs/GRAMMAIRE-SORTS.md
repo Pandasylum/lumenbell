@@ -54,7 +54,7 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 - Relâcher : dès que la boule est pleine, soit la garde du relâcher commun avant le coup (`LB.hero.dur('dodge').act` : 0,67 s en Facile, 0,33 en Normal, 0,25 en Difficile).
 
 ## Rythme commun
-Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-commun.md`) : signe suivant 2,4 s après l'impact du contre et 1,2 s après un raté (`LB.RECUP`) ; 0,9 s au plus entre deux coups à taper ou à sauter d'un même sort (`LB.ECART`) ; un coup à taper s'annonce 0,7 s au moins ; le contre part sans attente, sa durée suit son animation.
+Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-commun.md`) : signe suivant 2,4 s après l'impact du contre et 1,2 s après un raté (Facile : 3 s et 1,8 s, `2026-12-24-facile-plus-doux.md`) (`LB.RECUP`) ; 0,9 s au plus entre deux coups à taper ou à sauter d'un même sort (`LB.ECART`) ; un coup à taper s'annonce 0,7 s au moins ; le contre part sans attente, sa durée suit son animation.
 
 ## Exceptions validées
 | Où | Quoi | Décision |

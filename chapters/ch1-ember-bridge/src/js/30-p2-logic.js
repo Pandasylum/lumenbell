@@ -87,7 +87,8 @@ function qRage(dur,after){
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
-  const hits=d.hits.map(h=>({k:h.k,at:h.at,ok:null,done:false}));
+  const court=!Q.chain&&DIFF.court&&DIFF.court[kind];
+  const hits=d.hits.slice(0,court||d.hits.length).map(h=>({k:h.k,at:h.at,ok:null,done:false}));
   const nt=Q.enraged?(DIFF.q2&&Q.rage2?2:1):0;
   let L=hits[hits.length-1].at;
   /* Difficile : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais au dernier assaut, jamais deux sorts de suite */

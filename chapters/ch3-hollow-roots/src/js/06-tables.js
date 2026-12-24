@@ -148,7 +148,7 @@ const SP={p1:{
      (secondes réelles depuis le départ du sort, tous sur PULSE ; la difficulté ne change que le nombre d'éléments, les pièges et les tenues, jamais le rythme). Gestes : tap, ou tenir puis relâcher
      au contact (h/R/H : [début de la tenue, relâcher]). semis : h = pousses [temps, bas|haut], R = ronce à tenir. ronde : H = rondes [cercle fermé, relâcher, début de la tenue : dès que les feuilles l'entourent], sw = essaim (tap). ves : o = [champignon, temps de l'éclatement],
      G = vesse géante [champignon, éclatement, fin, début de la tenue] : le temps que la fumée fasse le tour du Veilleur. ports : [contact du Porteur, options] ; egare = égaré caché (tap). */
-  semis:{easy:{h:[[1.35,'bas'],[2.25,'haut']],R:[2.7,3.6]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]}},
+  semis:{easy:{h:[[1.35,'bas']],R:[1.8,2.7]},normal:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]},hard:{h:[[1.35,'bas'],[2.25,'haut'],[2.7,'bas']],R:[3.3,4.5]}},
   ronde:{easy:{H:[[1.35,2.25,1.35]],sw:null},normal:{H:[[1.35,2.25,1.15]],sw:3.15},hard:{H:[[1.35,2.25,1.15]],sw:3.15}},
   ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.95,3.85]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
