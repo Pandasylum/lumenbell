@@ -198,5 +198,8 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Facile jamais moins de répit que Normal (C4 phase III, après un raté) · docs/decisions/2026-12-24-facile-repit.md
 - 2026-12-24 · Esquive : le Veilleur recule et revient par vrais pas, deux petits appuis avant sa garde, bottes qui ne glissent plus ; durée, distance et fenêtre inchangées · docs/decisions/2026-12-24-esquive-jambes.md
 - 2026-12-24 · Accessibilité : sous la ligne touchée, une petite boucle montre l'effet du réglage (hub et chapitres) · docs/decisions/2026-12-24-apercu-accessibilite.md
+- 2026-12-24 · Version démo à part, coupée après la phase I du II, écran d'achat → docs/decisions/2026-12-24-version-demo.md
 - 2026-12-24 · C2 : le Veilleur entre en phase III derrière la coque proche, cloche tombée dégagée ; l'ancre au sol de la phase II a son épaisseur et son ombre · docs/decisions/2026-12-24-c2-arrivee-ancre.md
-- 2026-12-24 · Cinématiques du C1 en vidéo : intro, outro, entrées et fins de phase sont filmées, musique comprise ; dessins d'origine dans `cinematiques/`, jamais dans l'APK ni le .exe · docs/decisions/2026-12-24-cinematiques-video.md
+- 2026-12-24 · Icône Android : dessin 60 % plus grand, sans titre ; celle du .exe ne change pas · docs/decisions/2026-12-24-icone-app.md
+- 2026-12-24 · Tutoriel : « Tenir » montre la vague de la Voix à la place du rayon du Phare · docs/decisions/2026-12-24-tutoriel-tenir.md
+- 2026-12-24 · Cinématiques en vidéo essayées au C1 puis retirées : trop de contraintes ; les fins I et II y gagnent un départ en un seul mouvement · docs/decisions/2026-12-24-cinematiques-video.md

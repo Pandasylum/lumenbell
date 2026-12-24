@@ -1,10 +1,9 @@
-/* ================= FIN DU CHAPITRE I : plan final =================
-   Le plan large des Flèches, avant lui, est dans la vidéo de la mort du Colosse (p3out ; dessin : cinematiques/c1/p3out.js).
-   Portage de la maquette validée par Kevin le 28/11/2026 (« Ok go », v5) : docs/decisions/da/ch1-fin.js. 
-   Tout est une fonction pure du temps (FIN.fin + R.st) : aucun état de dessin n'est gardé d'une image à l'autre. Aucun mot d'annonce.
+/* ================= FIN DU CHAPITRE I : plan large des Flèches, puis plan final =================
+   Portage de la maquette validée par Kevin le 28/11/2026 (« Ok go », v5) : docs/decisions/da/ch1-fin.js. La mort du Colosse, avant eux : 49-p3-fin.js.
+   Tout est une fonction pure du temps R.fin.t (puis de FIN.fin + R.st au plan final) : aucun état de dessin n'est gardé d'une image à l'autre. Aucun mot d'annonce.
    Le repère de la maquette (sol à 452) est décalé de DY3, comme tout le décor de la phase III. La statue est calculée UNE FOIS (bake), puis simplement posée à chaque image. */
 const FINCINE=(()=>{
-const FIN_T=FIN.fin;
+const {large:LARGE,fin:FIN_T}=FIN;
 const KD=58;                                  /* de combien le buste descend quand le Colosse met un genou à terre (unités de pose) */
 const BX3=BX+C3X,DECK3=DECK,CS=C3;     /* repère du Colosse : ses pieds, le sol, l'échelle de pose */
 const ez=k3ez,cl=k3cl,lerp=k3l,choc=COLFX.choc,etoile=COLFX.etoile,glow=colGlow,TAU=K3TAU;
@@ -23,10 +22,18 @@ function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=K3
 function anneau(c,p){c.save();c.translate(p[0]-4,p[1]+4);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
  c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}
  glow(c,0,0,46,'255,226,150',.45);c.restore()}
-/* fenêtres des tours du décor (DK.T.p3.tours) : dorées, elles ont répondu ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
+/* ---- plan 2 : plan large, les Flèches répondent une à une ; au large, le Phare Noyé reste éteint ---- */
+/* fenêtres des tours du décor (DK.T.p3.tours) : grises tant que la tour n'a pas répondu, dorées ensuite ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
 const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY+6-110.2*k})),BAIE=new Path2D('M-8.5 12.8V-3.3Q-8.5 -12.8 0 -12.8Q8.5 -12.8 8.5 -3.3V12.8Z');
 function phareNoye(c){path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)')}
-/* ---- plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
+function large(c,t){const u=t-LARGE;c.save();const z=1.06-.06*ez(u/3.8);c.translate(480,300+DY3);c.scale(z,z);c.translate(-480,-300-DY3);
+ BEL3.plans(c,reduce?0:t,()=>{
+ /* le Phare Noyé : silhouette éteinte, vitre grise, le pied dans les nuages */
+  c.save();c.translate(0,DY3);phareNoye(c);c.restore()});
+ FENETRES.forEach(({x,y,k},i)=>{const a=ez((u-FIN.spires[0]-i*FIN.spires[1])/.4);if(a<=0)return;const w=14*k;glow(c,x,y,14+w*4,'255,214,130',.95*a);etoile(c,x,y,w*1.5*a*(1+.6*choc(u,FIN.spires[0]+i*FIN.spires[1],.35,0)),8,t,'#ffe9a8',.4);c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=a;c.fillStyle='#fff3c8';c.fill(BAIE);c.restore()});
+ c.restore();air(c,t)}
+
+/* ---- plan 3 : plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
 /* le sommet du Clocher de nuit (SOMMET, 78-cine-kit.js) : les mêmes pierres qu'en combat, la lune immense derrière la statue, les tours qui ont répondu ; le Phare Noyé, vitre grise, entre les piliers */
 const LUNE=[628,262,212],SS=1.16,SPX=648,SOLF=452;
 const NUIT1={beff:[318,100,1],
@@ -74,8 +81,9 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  /* format scope */
  const b=69*ez(u/1.2);rect(c,0,0,960,b,'#000');rect(c,0,540-b,960,b,'#000')}
 
-/* l'image à l'instant t (secondes depuis le début du final) : le plan final sort du noir */
+/* l'image à l'instant t (secondes depuis le début du final) : scène, plan large, plan final, avec un fondu au noir entre les plans */
 function render(c,t){c.setTransform(dpr,0,0,dpr,0,0);c.save();
- tableau(c,t);const v=1-cl((t-FIN_T)/.8);
+ if(t<FIN_T)large(c,t);else tableau(c,t);
+ const v=t<LARGE+.6?1-(t-LARGE)/.6:t<FIN_T?cl((t-FIN_T+.6)/.6):1-cl((t-FIN_T)/.8);
  if(v>0)rect(c,0,0,960,540,'rgba(4,3,12,'+v+')');c.restore()}
-return {render,bake,anneau,phareNoye,air,FENETRES,BAIE}})();
+return {render,bake,anneau,FENETRES}})();

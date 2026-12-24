@@ -72,9 +72,9 @@ function statique(dir,autres=[],o={}){const E={},nom=path.basename(dir),src=js(p
     if(n(/requestAnimationFrame/g))dit('boucle '+f,n(/requestAnimationFrame/g),'une seule boucle : LB.loop')}
   if(!o.essai){const n=(tout.match(/À ÉCRIRE/g)||[]).length;if(n)dit('texte à écrire',n,'repère(s) « À ÉCRIRE » du modèle encore dans le chapitre')}
   /* sons listés, joués, rangés par scène ; une musique par scène, sans regarder laquelle */
-  const J=JSON.parse(lis(path.join(dir,'chapter.json'))),S=J.sounds||{},V=J.videos||{},cites=tout+COMMUN.map(x=>x.s).join('\n'),grp=n=>typeof S[n]==='string'?S[n]:S[n].groupe;
+  const S=JSON.parse(lis(path.join(dir,'chapter.json'))).sounds||{},cites=tout+COMMUN.map(x=>x.s).join('\n'),grp=n=>typeof S[n]==='string'?S[n]:S[n].groupe;
   for(const n of Object.keys(S)){if(!/^musique-/.test(n)&&!new RegExp('[\'"`]'+n+'[\'"`]').test(cites))dit('son muet '+n,1,'listé, jamais joué')}
-  for(const g of SCENES_SON)if(!V[g]&&!Object.keys(S).some(n=>/^musique-/.test(n)&&(grp(n)===g||g==='phase3'&&grp(n)==='palier1')))dit('musique '+g,1,'aucune musique pour cette scène');   // phase III : musiques par palier (LB.audio.paliers) ; scène en vidéo : sa musique est dans la vidéo (tests/films.js)
+  for(const g of SCENES_SON)if(!Object.keys(S).some(n=>/^musique-/.test(n)&&(grp(n)===g||g==='phase3'&&grp(n)==='palier1')))dit('musique '+g,1,'aucune musique pour cette scène');   // phase III : musiques par palier (LB.audio.paliers)
   return{nom:nom.slice(0,3),dir:nom,E,A:avisDA(src)}}
 function rangement(){const E={},dit=(k,v,m)=>{E[k]={v,m}},D=path.join(ROOT,'shared/sounds'),pris=new Set(),par={};
   for(const c of chapitres())for(const [n,v] of Object.entries(JSON.parse(lis(path.join(c,'chapter.json'))).sounds||{}))pris.add(typeof v==='string'?n:v.fichier||n);
@@ -86,7 +86,7 @@ const chapitres=()=>fs.readdirSync(path.join(ROOT,'chapters')).filter(c=>/^ch\d-
 /* ---------- mesures -> écarts ---------- */
 function juge(R){const E={},dit=(k,v,m,pres)=>{E[k]={v:+v.toFixed(v<10?1:0),m,pres}};   // pres : à moins de MARGE de la limite
   for(const [sc,r] of Object.entries(R)){
-    for(const [k,l] of Object.entries(LIMITES)){if(r.film&&k==='clarte')continue;if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`,r[k]<=l.max*MARGE);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`,r[k]>=l.min/MARGE)}
+    for(const [k,l] of Object.entries(LIMITES)){if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`,r[k]<=l.max*MARGE);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`,r[k]>=l.min/MARGE)}
     for(const [n,c] of Object.entries(r.synth))dit(`${sc} son fabriqué ${n}`,c,'départs entendus');
     for(const [n,p] of Object.entries(r.legendes||{}))dit(`${sc} ${n}`,p,'px de légende sur les jambes du Veilleur')}
   return E}

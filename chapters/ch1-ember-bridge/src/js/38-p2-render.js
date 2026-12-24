@@ -415,7 +415,7 @@ function drawHero2(){
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
   if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
-  else if(!sk&&pose==='idle'){const u=DEPART.k(2),W=LB.WATCHER_REST,B=opt.body,C=([x,y])=>[x*B.s,y*B.s+B.dy];if(u)DEPART.main(opt,2,u,C(W.hand),C(W.staff[1]))}   /* fin de phase : jusqu'à la première image de la vidéo */
+  else if(!sk&&pose==='idle'){const u=DEPART.k(2),W=LB.WATCHER_REST,B=opt.body,C=([x,y])=>[x*B.s,y*B.s+B.dy];if(u)DEPART.main(opt,2,u,C(W.hand),C(W.staff[1]))}   /* fin de phase : jusqu'à la première image de la scène */
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;ctx.translate(DG.side.gx,0);LB.drawWatcher(ctx,h.x,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);
@@ -506,8 +506,8 @@ function qBeamTarget(c){
 }
 function renderQ(){
   qLayout();
-  if(Q.mode==='intro'){FILMS.entree('p2in',Q.t,E2,LORE[2].eye);return}   /* son entrée */
-  if(Q.mode==='lake'){FILMS.fin('p2out',Q.lt,0,RUN.on?FF.epreuve:0);return}   /* sa défaite */
+  if(Q.mode==='intro'){ENT2.render(ctx,Q.t);return}   /* son entrée : 49-entrees.js */
+  if(Q.mode==='lake'){FONDE.render(ctx,Q.lt,RUN.on?FF.epreuve:0);return}   /* sa défaite : 39-p2-fin.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();

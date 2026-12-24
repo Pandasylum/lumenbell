@@ -67,7 +67,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(html.includes('window.LB_PACKS='+JSON.stringify(want).replace(/,/g,', ')),'ch1 dist : la page liste les groupes (LB_PACKS)');
    ok(want.every(g=>{const t=fs.readFileSync(path.join(sdir,g+'.js'),'utf8');return t.startsWith('(window.LB_SNDG=window.LB_SNDG||{})["'+g+'"]={')&&GR[g].every(n=>t.includes('"'+n+'":'))}),'ch1 dist : chaque fichier de groupe porte ses sons (et eux seuls : '+want.map(g=>g+' '+GR[g].length).join(', ')+')');
    const zipL=require('child_process').spawnSync('unzip',['-Z1',path.join(ROOT,'build/out/ember-bridge-itch.zip')],{encoding:'utf8'}),site=path.join(ROOT,'build/out/lumenbell-site.zip');
-   if(!zipL.error&&zipL.status===0){const z=zipL.stdout.split('\n').filter(Boolean).sort();ok(z.filter(f=>!f.endsWith('.mp4')).join()===['index.html',...want.map(g=>'sounds/'+g+'.js')].sort().join(),'ch1 : le zip du chapitre embarque index.html et les fichiers de groupes (et les videos, tests/films.js) ('+z.length+' fichiers)');
+   if(!zipL.error&&zipL.status===0){const z=zipL.stdout.split('\n').filter(Boolean).sort();ok(z.join()===['index.html',...want.map(g=>'sounds/'+g+'.js')].sort().join(),'ch1 : le zip du chapitre embarque index.html et les fichiers de groupes ('+z.length+' fichiers)');
     const zs=require('child_process').spawnSync('unzip',['-Z1',site],{encoding:'utf8'}).stdout.split('\n');ok(want.every(g=>zs.includes('ch1/sounds/'+g+'.js')),'site : le zip itch.io embarque les fichiers de groupes du Chapitre I')}
   }else{const want=Object.keys(GR2).sort(),have=fs.existsSync(sdir)?fs.readdirSync(sdir).sort():[];
    ok(have.join()===want.map(g=>g+'.js').join(),'ch2 dist : un fichier par groupe a cote de la page, ni plus ni moins ('+have.join(' ')+')');
@@ -142,8 +142,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  { // 2b. dist du Chapitre I : les groupes de sons se chargent a la demande (fichiers demandes, sons decodes)
   const dist=CH.ch1.dist,N=g=>GR[g].length;
   let {ctx,p}=await page(b,dist);await p.mouse.click(300,300);await sleep(1800);
-  ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : au menu, seuls commun, menu et phase1 sont demandes, l\'intro (pas encore vue) a son son dans sa video ('+(await packsAsked(p))+')');
-  ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1'),'ch1 dist : seuls ces sons sont decodes ('+await p.evaluate(()=>window.__dec)+')');
+  ok((await packsAsked(p)).join()==='commun,intro,menu','ch1 dist : au menu, seuls commun, menu et l\'intro (pas encore vue) sont demandes ('+(await packsAsked(p))+')');
+  ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('intro'),'ch1 dist : seuls ces sons sont decodes ('+await p.evaluate(()=>window.__dec)+')');
   await ctx.close();
   ({ctx,p}=await page(b,dist,"localStorage.setItem('lb-ch1-intro','1')"));await p.mouse.click(300,300);await sleep(1800);
   ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : intro deja vue -> commun, menu et phase1 en avance, pas l\'intro ('+(await packsAsked(p))+')');
@@ -297,17 +297,19 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok((await L())===names('commun','phase3','palier'+n,g),'Chapitre I : palier '+n+' = lui + '+g+' en avance, les autres liberes')}
   await ev(()=>{__t.getR().mode='lost'});await sleep(900);ok(await ev(()=>__t.LB.audio.has('musique-p3-1')),'Chapitre I : defaite en phase III, palier 1 pret pour le nouvel essai');await ev(()=>{__t.getR().mode='play'});await sleep(900);
   await ev(()=>__t.startFinale());await sleep(1800);
-  ok((await L())===names('commun','final')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + final) ('+await L()+')');
+  ok((await L())===names('commun','final','outro')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + final + outro en avance) ('+await L()+')');
   ok(await ev(()=>{const h=__t.LB.audio.play('glas'),i=__t.LB.audio.play('impact');if(h)h.stop();if(i)i.stop();return !!h&&!!i}),'Chapitre I : le glas et les bruitages communs jouent pendant le final');
-  // rejeu de l'intro depuis le menu : aucun fichier de son a elle, tout est dans la video (tests/films.js)
-  await ev(()=>__t.showMenu(false));await sleep(900);await ev(()=>document.getElementById('introBtn').click());await sleep(900);
-  ok(await ev(()=>__t.CINE.playing()&&__t.sceneNow()==='intro'&&!__t.LB.audio.has('musique-menu')),'Chapitre I : ▶ Intro lance la scene intro, la musique du menu est liberee');
+  // rejeu de l'intro depuis le menu : la bande son est decodee avant le lancement
+  await ev(()=>__t.showMenu(false));await sleep(900);
+  ok(!(await ev(()=>__t.LB.audio.has('musique-intro'))),'Chapitre I : intro deja vue, son de l\'intro pas charge au menu');
+  await ev(()=>document.getElementById('introBtn').click());await sleep(1500);
+  ok(await ev(()=>__t.CINE.playing()&&__t.LB.audio.has('musique-intro')&&__t.sceneNow()==='intro'&&__t.LB.audio.packs().intro==='ok'),'Chapitre I : ▶ Intro attend la bande son, puis lance la scene intro');
   await ev(()=>__t.CINE.skip());await sleep(1500);
-  ok(await ev(()=>!__t.CINE.playing()&&__t.sceneNow()==='menu'&&__t.LB.audio.has('musique-menu')),'Chapitre I : retour au menu -> sa musique revient');
+  ok(await ev(()=>!__t.CINE.playing()&&__t.sceneNow()==='menu'&&!__t.LB.audio.has('musique-intro')),'Chapitre I : retour au menu -> groupe de l\'intro libere');
   await ctx.close();
   { // ouverture directe d'une scene par URL (?fin=1) : la scene outro se charge sans passer par le menu
    const {ctx,p}=await page(b,f1,INIT,'?fin=1');await p.mouse.click(5,5);await sleep(2000);
-   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','final'),'Chapitre I : ?fin=1 -> scene outro, commun + final ('+await packsAsked(p)+')');
+   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','final','outro'),'Chapitre I : ?fin=1 -> scene outro, commun + final + outro en avance ('+await packsAsked(p)+')');
    await ctx.close();
   }
   { // fichier de groupe absent : rien ne casse, le groupe reste muet, un nouvel appel le recharge

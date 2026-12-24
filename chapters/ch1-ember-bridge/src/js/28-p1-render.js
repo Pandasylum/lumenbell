@@ -387,7 +387,7 @@ function drawPlayer(){
       }
     }
   },dp=DEPART.k(1);
-  if(dp&&!mvn)DEPART.main(oW,1,dp,hand,st);   /* fin de phase : jusqu'à la première image de la vidéo */
+  if(dp&&!mvn)DEPART.main(oW,1,dp,hand,st);   /* fin de phase : jusqu'à la première image de la scène */
   const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,oW);
   WL=wo&&wo.lx!=null?[wo.lx,wo.ly]:null;
 }
@@ -549,12 +549,88 @@ function drawRock(){
     for(let i=0;i<3;i++)COLFX.flamme(ctx,pos[0]+(i-1)*14,pos[1]-18,8,(22+10*Math.sin(t*17+i))*(1+q*.3),-14,t*15+i,.9);
   }
 }
+const HOLE_X=BX-170; /* le trou s'ouvre devant le Colosse, là où frappe le marteau */
+/* Brèche de fin de phase I : fissures, blocs de tablier qui basculent, bords de maçonnerie éclairés par dessous, colonne de lumière de la Fonderie.
+   Formes fixes (tirées une fois), aucune ombre portée ni filtre ; ouverture en .22 s après le coup (29-p1-fin.js). */
+const BREACH=(()=>{
+  const HW=125;
+  const rn=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+  const r=rn(41);
+  /* fissures : parties du point de frappe, 4 segments irréguliers chacune */
+  const CR=[-2.9,-2.5,-2.1,-1.7,-1.4,-.5,-.1,.25,.65,1.05,1.6].map((an,i)=>{const L=(i%2?110:190)*(.7+r()*.5),pts=[[0,0]];let x=0,y=0;for(let k=1;k<=4;k++){const a2=an+(r()-.5)*.7,l=L/4*(.7+r()*.6);x+=Math.cos(a2)*l;y+=Math.sin(a2)*l*.45;pts.push([x,y])}return pts});
+  /* blocs : x relatif à la demi-largeur, largeur, épaisseur, vitesse, rotation, retard, dérive, parapet */
+  const BLK=[[-.78,44,30,40,1.2,.02,-26,0],[-.42,52,34,-60,-1.6,.08,-12,1],[-.1,48,30,20,.9,0,8,0],[.2,56,34,-30,-1.1,.06,14,1],[.52,46,30,50,1.5,.03,22,0],[.8,42,34,10,-.8,.1,30,0]];
+  const N_EMB=26,N_DUST=18;
+  const EMB=Array.from({length:N_EMB},()=>({xo:r()*2-1,ph:r(),sp:.18+r()*.22,w:r()*6.28}));
+  const DUS=Array.from({length:N_DUST},()=>({xo:r()*2-1,v:.6+r()*.8,s:1.5+r()*1.8}));
+  /* contour de la brèche (dx depuis le bord, y depuis DECK) : parapet cassé en haut, dallage arraché, assises inégales aux angles écornés dessous */
+  const ch=rn(77),bord=()=>{const P=[[30,-78],[24,-66],[31,-52],[17,-44],[21,-33],[7,-24],[12,-13],[-3,-5]];let y=-1,l=1;while(y<H-DECK+4){const d=l>0?-4-ch()*7:5+ch()*9,h=17+ch()*9;P.push([d+2.5,y],[d,y+3],[d+(ch()-.5)*4,y+h-3],[d+2.5,y+h-.6]);y+=h;l=-l}return P};
+  const BG=bord(),BD=bord(),MX=44,HT=80,ptG=(p,s,o)=>s*(HW-p[0]+(o||0));
+  function trou(c,k,ox,oy){c.beginPath();BG.forEach((p,i)=>i?c.lineTo(ox+ptG(p,-1)*k,oy+p[1]):c.moveTo(ox+ptG(p,-1)*k,oy+p[1]));for(let i=BD.length-1;i>=0;i--)c.lineTo(ox+ptG(BD[i],1)*k,oy+BD[i][1]);c.closePath()}
+  /* le puits, cuit une fois : fond de fonderie en aplats, du noir au feu, puis l'épaisseur des pierres, pan par pan, éclairée par dessous */
+  let puits;
+  const FOND=['#1c0d1e','#34131f','#5c1f1f','#96351b','#d4601f','#ff9a3c'];
+  function cuire(){return puits||(puits=LB.cacheLayer(2*(HW+MX),H-DECK+HT,c=>{const ox=HW+MX,oy=HT,b=H-DECK;c.save();trou(c,1,ox,oy);c.clip();
+      c.fillStyle='#120816';c.fillRect(0,oy-4,2*ox,b+8);
+      FOND.forEach((col,j)=>{const w=(HW+26)*(1-j*.125),h=b*(1-j*.165);c.fillStyle=col;c.beginPath();c.moveTo(ox-w,oy+b+4);for(let i=0;i<=8;i++){const u=i/8*2-1,z=(i%2?-7:5)*(1-j*.1);c.lineTo(ox+u*w,oy+b-h*Math.sqrt(Math.max(0,1-u*u*.92))+z)}c.lineTo(ox+w,oy+b+4);c.fill()});
+      /* l'autre rive du trou : tranche du tablier arraché, éclairée par dessous */
+      for(let j=0;j<3;j++){c.fillStyle=['#e9804a','#5a3148','#3a2440'][j];c.beginPath();c.moveTo(0,oy-22);for(let i=0;i<=11;i++)c.lineTo(i/11*2*ox,oy+[7,12,5,14,8,16,9,13,6,11,15,8][i]-j*[0,2,8][j]);c.lineTo(2*ox,oy-22);for(let i=11;i>=0;i--)c.lineTo(i/11*2*ox,oy-10+[0,-5,2,-7,1,-3,3,-6,0,-4,2,-2][i]);c.closePath();c.fill()}
+      [[BG,-1],[BD,1]].forEach(([P,s])=>{for(let i=8,n=0;i+3<P.length;i+=4,n++){const e=[19,27,15,24][n%4],y0=P[i][1],y1=P[i+3][1],v=Math.min(1,Math.max(0,y0/b)),X=(p,o)=>ox+ptG(p,s,-o);
+          const face=(col,a,d,m)=>{c.fillStyle=col;c.beginPath();for(let q=0;q<4;q++)c.lineTo(X(P[i+q],0),oy+P[i+q][1]);c.lineTo(X(P[i+3],e-a),oy+y1-d);c.lineTo(X(P[i],e-a+2),oy+y0+m);c.closePath();c.fill()};
+          face('#1a0c1c',-1.5,0,-1);face(mixc(n%2?'#4a3250':'#3d2947',n%2?'#b4552a':'#94401f',v*.95),0,1.6,.6);
+          c.fillStyle=mixc('#8a5a66','#ffb468',v);c.beginPath();c.moveTo(X(P[i+3],0),oy+y1-1);c.lineTo(X(P[i+3],e-1),oy+y1-2);c.lineTo(X(P[i+3],e-3),oy+y1-4);c.lineTo(X(P[i+2],0),oy+y1-3.4);c.fill()}
+        /* tranche claire du dallage et du parapet arrachés */
+        for(let i=0;i<8;i++){const p=P[i],q=P[i+1],X=(p,o)=>ox+ptG(p,s,-o);c.fillStyle=i%2?'#7a5068':'#573a58';c.beginPath();c.moveTo(X(p,0),oy+p[1]);c.lineTo(X(q,0),oy+q[1]);c.lineTo(X(q,-(4+i%3*2)),oy+q[1]);c.lineTo(X(p,-(5+(i+1)%3*2)),oy+p[1]);c.closePath();c.fill()}})}))}
+  const mixc=(a,b,u)=>{const h=(s,i)=>parseInt(s.slice(i,i+2),16);return 'rgb('+[1,3,5].map(i=>Math.round(h(a,i)+(h(b,i)-h(a,i))*u)).join()+')'};
+  const lueur=['rgba(255,176,84,.16)','rgba(255,206,120,.16)'];
+  /* morceaux du pont : [contour, plan du dessus, plan d'ombre, joints], largeur 1 ; dalle, claveau, moellons encore jointoyés, couronnement du parapet, coin de dalle, éclat */
+  const MA=[.12,-.5,.28,-.2,.75,-.9],MO=[
+    [[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.46,.03,.52,.12,.2,.17,-.08,.12,-.46,.18],[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.47,-.05,.08,-.03,-.34,-.06,-.5,-.02],[-.49,.04,-.1,.06,-.08,.12,-.46,.18],[.1,-.03,.13,.14]],
+    [[-.42,-.3,.0,-.4,.4,-.28,.27,.3,.02,.36,-.24,.28],[-.42,-.3,0,-.4,.4,-.28,.37,-.17,0,-.27,-.39,-.18],[.14,-.24,.37,-.17,.27,.3,.1,.34],[-.2,-.2,-.12,.1]],
+    [[-.5,-.3,-.16,-.33,-.14,-.42,.3,-.4,.33,-.12,.5,-.1,.46,.3,.05,.34,.02,.24,-.44,.27],[-.14,-.42,.3,-.4,.31,-.3,-.15,-.31],[.33,-.12,.5,-.1,.46,.3,.3,.31],[-.5,-.03,.33,-.08,-.02,-.05,.02,.24]],
+    [[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.12,.4,.3,.16,.22,-.06,.34,-.38,.24,-.42,-.1],[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.14,-.44,-.13],[.2,-.12,.43,-.12,.4,.3,.2,.23],[-.4,.06,.18,.05]],
+    [[-.48,-.1,.2,-.3,.46,.02,.1,.26,-.2,.18],[-.48,-.1,.2,-.3,.3,-.18,-.3,.02],[-.2,.06,.4,-.06,.46,.02,.1,.26],[]],
+    [[-.4,-.16,.12,-.28,.44,.1,.02,.2],[-.4,-.16,.12,-.28,.18,-.14,-.2,-.05],[.18,-.14,.44,.1,.02,.2],[]]];
+  function morceau(x,y,w,a,n){const [F,D,O,J]=MO[n],C=Math.cos(a)*w,S=Math.sin(a)*w,tr=(P,k)=>{ctx.beginPath();for(let i=0;i<P.length;i+=2){const X=P[i]*k,Y=P[i+1]*k;ctx.lineTo(x+X*C-Y*S,y+X*S+Y*C)}ctx.closePath();ctx.fill()};
+    ctx.fillStyle='#1c0e20';tr(F,1.05);ctx.fillStyle='#5a3950';tr(F,.99);ctx.fillStyle='#3a2440';tr(O,.97);ctx.fillStyle='#94687a';tr(D,.98);
+    ctx.save();ctx.translate(x,y);ctx.scale(w,w);ctx.rotate(a);ctx.fillStyle='#e9b59a';ctx.beginPath();ctx.moveTo(D[0]*.98,D[1]*.98);for(let i=2;i<D.length/2+1;i+=2)ctx.lineTo(D[i]*.98,D[i+1]*.98);for(let i=(D.length/2+1&~1)-2;i>0;i-=2)ctx.lineTo(D[i]*.97,D[i+1]*.97+.035);ctx.fill();
+    ctx.fillStyle='#2a1830';for(let i=0;i<J.length;i+=4){const X=J[i],Y=J[i+1],U=J[i+2],V=J[i+3],l=Math.hypot(U-X,V-Y),p=-(V-Y)/l*.013,q=(U-X)/l*.013;ctx.beginPath();ctx.moveTo(X-p,Y-q);ctx.lineTo(U-p,V-q);ctx.lineTo(U+p,V+q);ctx.lineTo(X+p,Y+q);ctx.fill()}
+    ctx.fillStyle='rgba(255,132,58,.75)';ctx.beginPath();const m=F.length/2,h=m>>1;for(let i=h;i<m;i++)ctx.lineTo(F[i*2]*.98,F[i*2+1]*.98);for(let i=m-1;i>=h;i--)ctx.lineTo(F[i*2]*.95,F[i*2+1]*.98-.03);ctx.fill();ctx.restore()}
+  function losange(x,y,r,l){ctx.moveTo(x,y-r*l);ctx.lineTo(x+r*.7,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.7,y)}
+  function draw(q){
+    const k=es(clamp01(q/.22)),hw=HW*k,tt=G.time;
+    /* 1. fissures sur le tablier, du point de frappe vers l'extérieur : pleines, effilées, un filet de braise au fond */
+    const cg=es(clamp01(q/.18));ctx.save();ctx.translate(HOLE_X,DECK+3);
+    CR.forEach(P=>{LB.fx.brisure(ctx,P,cg,3.4,'#1c1026',1);LB.fx.brisure(ctx,P,cg*.8,1.1,'#ffa85a',1)});ctx.restore();
+    /* éclair de braise au point de frappe : onde au ras des dalles, gerbe */
+    if(q<.3){const u=q/.3,rr=60+240*es(u);LB.fx.onde(ctx,HOLE_X,DECK+2,rr,rr*.13,Math.max(.01,u),16,EO);ctx.save();ctx.globalAlpha=1-u;LB.fx.lames(ctx,HOLE_X,DECK-4,6,60+150*es(u),12,.2,13*(1-u),EL);ctx.restore()}
+    if(hw<2)return;
+    /* 2. le fond lointain remplace le parapet et le tablier arrachés ; 3. le puits par-dessus */
+    const F=pFar(),sk=LB.ailes.k(F),BH=80,pz=cuire();
+    ctx.save();trou(ctx,k,HOLE_X,DECK);ctx.clip();ctx.drawImage(F,(HOLE_X-hw)*sk,(DECK-BH)*sk,2*hw*sk,BH*sk,HOLE_X-hw,DECK-BH,2*hw,BH);ctx.restore();
+    ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);
+    ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-20,0,2*hw+40,H);ctx.clip();
+    /* 4. le feu du fond respire : langues mates qui restent sous le bord du trou */
+    for(let j=0;j<2;j++){const w=hw*(.62-.24*j)*(1+.05*Math.sin(tt*2.1+j)),y=DECK+62+j*26,s=6*Math.sin(tt*.9+j*2);ctx.fillStyle=lueur[j];ctx.beginPath();ctx.moveTo(HOLE_X-w,H);ctx.quadraticCurveTo(HOLE_X-w*.9,y+30,HOLE_X-w*.45+s,y+8);ctx.quadraticCurveTo(HOLE_X-w*.2,y+22,HOLE_X+s,y);ctx.quadraticCurveTo(HOLE_X+w*.25,y+26,HOLE_X+w*.5+s,y+12);ctx.quadraticCurveTo(HOLE_X+w*.9,y+34,HOLE_X+w,H);ctx.fill()}
+    /* 5. blocs du tablier qui basculent et tombent, dalles, claveaux et parapet dans la pierre du pont */
+    BLK.forEach((b,i)=>{if(reduce&&i%2===0)return;const qq=Math.max(0,q-b[5]);if(qq<=0&&k<.3)return;
+      const cx=HOLE_X+b[0]*hw+b[6]*qq,cy=DECK+b[2]/2+b[3]*qq+720*qq*qq,a=Math.min(qq,1.1)*b[4];if(cy>H+70)return;
+      morceau(cx,cy,b[1]*(.8+.35*(i%3)/2),a+MA[i%6],i%6);morceau(cx+b[1]*(i%2?.62:-.5),cy-b[2]*.5-26*qq,b[1]*(.34+.1*(i%2)),-a*1.7+i*1.3,(i+2)%6);if(b[7])morceau(cx+b[1]*.2,cy-b[2]*.9-20*qq,b[1]*.5,-a*1.3,3)});
+    /* 6. poussière qui retombe dans le trou, braises qui montent */
+    const nd=reduce?7:N_DUST,ne=reduce?10:N_EMB;
+    if(q<2.4){ctx.fillStyle='rgba(190,140,150,'+.6*Math.min(1,q*5)*Math.max(0,1-q/2.4)+')';ctx.beginPath();for(let i=0;i<nd;i++){const d=DUS[i];losange(HOLE_X+d.xo*hw*.9,DECK-60+q*90*d.v,d.s,2)}ctx.fill()}
+    for(let i=0;i<ne;i++){const e=EMB[i],u=(tt*e.sp+e.ph)%1;ctx.globalAlpha=(1-u)*.85*k;ctx.fillStyle=i%3?'#ffb05a':'#ffdc96';ctx.beginPath();losange(HOLE_X+e.xo*hw*.85+Math.sin(tt*1.4+e.w)*10,H+8-u*(H-DECK+170),1.7,2.2);ctx.fill()}
+    ctx.restore();
+  }
+  const EO=['#ff9a35','#ffe08a'],EL=['#d4501f','#ff9a35','#ffe08a'];
+  return{draw,BG,BD,ptG,morceau};
+})();
 /* orbe de lumière : étoile à six branches, octogone d'or et facettes claires (aplats nets) */
 function render(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
-  if(G.boss.s==='fin'){FILMS.fin('p1out',G.boss.t,0,RUN.on?LB.scene.chute():0);return}   /* sa défaite */
-  if(G.mode==='intro'){FILMS.entree('p1in',G.it,E1,CARD1.eye);return}   /* son entrée */
+  if(G.boss.s==='fin'){PONT.render(ctx,G.boss.t,RUN.on?LB.scene.chute():0);return}   /* sa défaite : 29-p1-fin.js */
+  if(G.mode==='intro'){ENT1.render(ctx,G.it);return}   /* son entrée : 49-entrees.js */
   if(G.mode==='title'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return}   /* avant le combat (carte de phase) : fond noir */
   ctx.save();
   if(G.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);

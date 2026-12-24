@@ -43,12 +43,11 @@ def _read(p, name):
 SVG_DIR = SHARED_DIR / "svg"
 GATE_CSS = SHARED_DIR / "css" / "gate.css"
 SOUND_DIR = SHARED_DIR / "sounds"  # tous les sons du jeu : integres par build/build_chapter.py selon la liste "sounds" de chapter.json, pas par parts.txt
-VIDEO_DIR = SHARED_DIR / "videos"  # toutes les videos du jeu, un seul dossier : copiees par build_chapter.py et build_site.py selon la liste "videos" de chapter.json
 
 def _no_stray(base, listed):
     stray = [f.relative_to(ROOT).as_posix() for f in base.rglob("*")
              if f.is_file() and f.name not in ("parts.txt", "NOTES.md", "CLAUDE.md")
-             and SVG_DIR not in f.parents and SOUND_DIR not in f.parents and VIDEO_DIR not in f.parents and f != GATE_CSS
+             and SVG_DIR not in f.parents and SOUND_DIR not in f.parents and f != GATE_CSS
              and f.relative_to(ROOT).as_posix() not in listed]
     assert not stray, f"morceaux absents de {base.relative_to(ROOT).as_posix()}/parts.txt : {stray}"
 

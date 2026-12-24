@@ -63,7 +63,6 @@ const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
 async function mesure(b,html,id,seules){
   const page=copie(html,id),R={},errs=[];
-  const F=(fs.readFileSync(page,'utf8').match(/window\.LB_FILMS=(\{.*?\});/)||[])[1],FILM={test:k=>!!F&&k in JSON.parse(F).scenes};   // scène en vidéo : l'image n'est pas dessinée, rien à juger (tests/films.js)
   const ouvre=async()=>{const ctx=await b.newContext(TEL);await ctx.addInitScript(id=>{localStorage.setItem('lb-lang','fr');for(const [k,v] of [['unl','3'],['intro','1'],['end','1'],['cine-p1in','1'],['cine-p2in','1'],['cine-p3in','1']])localStorage.setItem('lb-'+id+'-'+k,v);localStorage.setItem('db-unl','3')},id);
     await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage(),cdp=await ctx.newCDPSession(pg);pg.on('pageerror',e=>errs.push(e.message+(process.env.PILE?'\n'+e.stack:'')));
     await pg.goto('file://'+page);await avance(pg,400);await pg.keyboard.press('Shift');return{ctx,pg,cdp}};
@@ -97,7 +96,7 @@ async function mesure(b,html,id,seules){
         if(l.txt!==dit){dit=l.txt;if(dit)plan++}
         if(l.sur>4)leg['légende '+(plan+1)]=Math.max(leg['légende '+(plan+1)]||0,Math.round(l.sur));
         if(n%2===1)pal.push(await vue(pg));n++}
-      const r=await fin(o,Math.max(1,n*T.cine*HZ/1000),pal,ms);r.legendes=leg;r.film=FILM.test(k);return r}]))};
+      const r=await fin(o,Math.max(1,n*T.cine*HZ/1000),pal,ms);r.legendes=leg;return r}]))};
   if(!seules||!seules.length||seules.includes('scenes'))errs.push(...await regles(b,page),...await regles_fin(b,page,id));
   for(const [k,f] of Object.entries(scenes)){if(seules&&seules.length&&!seules.includes(k))continue;const o=await ouvre();const t=Date.now();try{R[k]=await f(o);R[k].s=(Date.now()-t)/1000}catch(e){errs.push(k+' : '+e.message.split('\n')[0])}await o.ctx.close()}
   return{R,errs:[...new Set(errs)]}}

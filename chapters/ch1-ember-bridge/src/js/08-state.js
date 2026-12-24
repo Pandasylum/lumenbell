@@ -51,7 +51,7 @@ function finEntree1(){
   if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
-  const a=G.it;G.it=LB.film.heure('p1in',a,dt);finPas(E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
+  const a=G.it;G.it+=dt;finPas(E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
 }
 function press(){
   if(paused)return;

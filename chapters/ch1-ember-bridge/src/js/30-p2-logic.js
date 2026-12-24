@@ -13,7 +13,7 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. sol : durée, à la fin du dernier sort, du retour vers la première image de sa défaite filmée (DEPART). */
+/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. sol : durée, à la fin du dernier sort, du retour vers la première image de sa défaite (DEPART). */
 const Q_T={sol:.8,tail:.85,fall:[.55,.9],   /* fall : écart entre deux rochers du cri */
   cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:.7,hurt:.55};   /* cri : avant le dernier assaut ; roar : premier rocher du cri (instant, part de hasard) ; fin : du dernier coup à la fin du sort ; gap : entre deux sorts du dernier assaut ; fail, hurt : pause après un raté, un contre */
 /* contres : instant du coup porté et fin (s, depuis le début du contre) ; lus aussi par les gestes (27-gestes.js) */
@@ -68,7 +68,7 @@ function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=reprise(Q)}
 function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
-    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;LB.film.chauffe('p2out');
+    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
     qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
@@ -164,7 +164,7 @@ function qCounter(k){
 }
 function qFinal(){
   /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
-  RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;if(!LB.scene.joue('p2out',finPlongeon,RUN.on))LB.film.lance('p2out',true);LB.feats.won(1,2,{hp:Q.php});
+  RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
@@ -220,7 +220,7 @@ function qEnd(){
 }
 function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
 function qStep(dt){
-  const q0=Q.t;Q.time+=dt;Q.t=Q.mode==='intro'?LB.film.heure('p2in',q0,dt):q0+dt;
+  Q.time+=dt;Q.t+=dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}
   for(const d of Q.debris){d.y-=d.v*dt*(Q.speed/320);d.a+=d.w*dt;if(d.y<-60){d.y=H+rand(20,120);d.x=rand(60,W-60)}}
   Q.scroll+=Q.speed*dt;
@@ -234,12 +234,12 @@ function qStep(dt){
   qLayout();
   if(Q.hitstop>0){Q.hitstop-=dt;hud();return}
   const p=Q.pl;LB.hero.part=1;LB.hero.step(p,dt,{gesture:'dodge'});
-  if(Q.mode==='intro'){finPas(E2_SON,q0,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
+  if(Q.mode==='intro'){finPas(E2_SON,Q.t-dt,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
   Q.speed=320;
   if(Q.mode==='play')qBoss(dt);
   if(Q.mode==='lake'){
-    const a=Q.lt;Q.lt=LB.film.heure('p2out',a,dt);finPas(FF_SON,a,Q.lt);
-    if(RUN.on&&Q.lt<=FF.chrono){RUN.t+=Q.lt-a;RUN.pt[1]+=Q.lt-a}   /* Épreuve : ce temps comptait déjà, les records restent comparables */
+    const a=Q.lt;Q.lt+=dt;finPas(FF_SON,a,Q.lt);
+    if(RUN.on&&Q.lt<=FF.chrono){RUN.t+=dt;RUN.pt[1]+=dt}   /* Épreuve : ce temps comptait déjà, les records restent comparables */
     if(!Q.ended&&Q.lt>=(RUN.on?FF.epreuve:FF.fin))finPlongeon();
   }
   hud();

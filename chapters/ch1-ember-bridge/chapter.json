@@ -3,17 +3,12 @@
   "title": "LumenBell",
   "dist": "build/out/chapters/ch1-ember-bridge/index.html",
   "zip": "build/out/ember-bridge-itch.zip",
-  "videos": {
-    "intro": "video-c1-intro",
-    "p1in": "video-c1-p1in",
-    "p1out": "video-c1-p1out",
-    "p2in": "video-c1-p2in",
-    "p2out": "video-c1-p2out",
-    "p3in": "video-c1-p3in",
-    "p3out": "video-c1-p3out",
-    "outro": "video-c1-outro"
-  },
   "sounds": {
+    "musique-s-p3in": {"fichier": "musique-c1-s-p3in", "groupe": "phase3"},
+    "musique-s-p2in": {"fichier": "musique-c1-s-p2in", "groupe": "phase2"},
+    "musique-s-p1in": {"fichier": "musique-c1-s-p1in", "groupe": "phase1"},
+    "musique-s-p2out": {"fichier": "musique-c1-s-p2out", "groupe": "phase2"},
+    "musique-s-p1out": {"fichier": "musique-c1-s-p1out", "groupe": "phase1"},
     "bloquer": {
       "fichier": "bloquer-c1",
       "groupe": "commun"
@@ -61,6 +56,22 @@
     "haut-fait": "commun",
     "impact": "commun",
     "impact-lourd-c1": "commun",
+    "musique-finale-1": {
+      "fichier": "musique-c1-finale-1",
+      "groupe": "final"
+    },
+    "musique-finale-2": {
+      "fichier": "musique-c1-finale-2",
+      "groupe": "final"
+    },
+    "musique-finale-3": {
+      "fichier": "musique-c1-finale-3",
+      "groupe": "final"
+    },
+    "musique-intro": {
+      "fichier": "musique-c1-intro",
+      "groupe": "intro"
+    },
     "musique-large": {
       "fichier": "musique-c1-large",
       "groupe": "final"
@@ -72,6 +83,10 @@
     "musique-montee": {
       "fichier": "musique-c1-montee",
       "groupe": "phase3"
+    },
+    "musique-outro": {
+      "fichier": "musique-c1-outro",
+      "groupe": "outro"
     },
     "musique-p1": {
       "fichier": "musique-c1-p1",

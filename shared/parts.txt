@@ -37,4 +37,3 @@ js/39-manette.js
 js/40-cloches.js
 js/41-scene-musique.js
 js/42-apercu.js
-js/42-film.js

@@ -194,7 +194,6 @@ LB.audio=(()=>{
     setMusicLevel(v){A.musV=Math.min(100,Math.max(0,Math.round(+v)||0));A.music=A.musV>0;LB.store.set(LB.key('musv'),String(A.musV));LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
     setSound(on){A.setSoundLevel(on?(A.sndV||100):0)},
     setMusic(on){A.setMusicLevel(on?(A.musV||100):0)},
-    gainMus:()=>lv.master*lv.mus,   /* part du chapitre dans le niveau de la musique (LB.film règle la vidéo dessus) */
     now(){return ctx?ctx.currentTime:0}
   });
   /* défini à part : Object.assign recopierait la valeur des accesseurs au lieu de les garder */

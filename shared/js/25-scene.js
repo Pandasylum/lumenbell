@@ -6,7 +6,6 @@
    Pendant une scène l'interface est masquée (classe lb-scene sur <html> : barres, phases, menu, garde ; le bouton « Passer » reste).
    LB.scene.plan(c, cam, k) : en fin de rendu, recadre l'image (cam = [zoom, centre x, centre y, décalage y] en 960x540 ; aucun zoom si les animations sont réduites) et pose les bandes (k = 0..1).
    LB.scene.cle2(table, t) : interpolation d'une table de cadrage [[t, zoom, x, y, dy], ...]. LB.scene.nom(c, u, eye, nom, col, reste) : le nom du boss et son ombre douce, qui s'efface avec la scène.
-   saute() : la scène ne peut pas se jouer (vidéo absente) : la suite, sans l'écrire comme vue. Une scène filmée (LB.film, 42-film.js) part avec joue(), s'efface avec fin().
    passe() / touche(e) : passent la scène en cours si elle est déjà vue. LB.scene.chute : en Épreuve, temps laissé à la chute du boss avant la suite. */
 LB.SCENE_T={chute:2.6,bande:42,pose:.35,efface:.4,voile:[90,190,.45]};
 LB.scene=(()=>{
@@ -15,10 +14,9 @@ LB.scene=(()=>{
   const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
   const masque=()=>document.documentElement.classList.toggle('lb-scene',!!cur);
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   /* le calque du recadrage ne reste pas en mémoire pendant le combat */
-  function fin(){LB.film.finit();if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
-  function joue(k,passe,trial){LB.film.coupe();if(!trial)LB.film.lance(k);cur=trial?null:{k,passe};bouton();masque();return!trial}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
   function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
-  function saute(){if(!cur)return;const f=cur.passe;LB.film.coupe();coupe();f()}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}
@@ -40,6 +38,6 @@ LB.scene=(()=>{
     const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=g;c.fillRect(0,y,960,h);c.globalAlpha=f;LB.nomPhase(c,u,eye,txt,col);c.restore()}
   if(typeof document!=='undefined'){const s=document.createElement('style');s.textContent='html.lb-scene body:has(#menu[hidden]) :is(.top,.bars,.controls),html.lb-scene body:has(#menu[hidden]) :is(.top,.bars,.controls) *{visibility:hidden!important}';document.head.appendChild(s)}
-  return{joue,fin,saute,coupe(){LB.film.coupe();coupe()},passe,vue,cle,plan,nom,cle2,get enCours(){return cur&&cur.k},
+  return{joue,fin,coupe,passe,vue,cle,plan,nom,cle2,get enCours(){return cur&&cur.k},
     touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
 })();

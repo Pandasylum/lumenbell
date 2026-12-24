@@ -56,7 +56,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 LB.menu.mount(CHAPTER,{
   onDiff:dk=>{applyDiff(dk);ensureAudio();if(RUN.on||CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
-  onIntro:()=>CINE.play(()=>{}),onOutro:()=>OUTRO.play(()=>{}),onLang:()=>applyLang()});
+  onIntro:()=>whenSound('intro','musique-intro',()=>CINE.play(()=>{}),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 cv.width=W*dpr;   /* remesuré ici : la mise en page paysage vient d'être posée, et LB.ailes élargit l'image à l'arène ; sinon elle reste étirée jusqu'au premier resize */
 function showMenu(fromGame){
   el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);

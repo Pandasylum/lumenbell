@@ -38,6 +38,10 @@ for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const marge of
   const o=S();o.mode='play';let K;if(ph===1){o.boss.s='fl_in';o.boss.t=0;K=W.T.fli+W.T.flo}else{W.rLaunch('breath');K=o.atk.hits[0].at-o.atk.t}
   W.LB.hero.part=1;const avant=pv(o),a=K-(W.LB.hero.dur('block').act*W.T.flpart-marge);let fait=marge==null;for(let t=0;t<K+.1;t+=N){if(!fait&&t>=a){fait=true;W.press();W.LB.hero.release(o.pl)}W.adv(N)}return avant-pv(S())},[d,ph,marge]);
  if(touche!==(marge>0?0:1))errs.push('souffle '+d+' phase '+ph+(marge==null?' : sans appui':marge>0?' : bouclier levé':' : bouclier retombé')+', '+touche+' PV perdu')}
+// fin de la phase I : dernier rocher paré, le Colosse se redresse (fy_sol, T.fysol) puis la scène part (DEPART, 27-fins-kit.js)
+{const suite=await pg.evaluate(()=>{const W=window.__t,N=1/60;W.applyDiff('normal');W.goPhase(1);W.start();const o=W.getG(),L=[];o.mode='play';o.bhp=1;o.fy={lvl:1,i:3,miss:0,seq:['j','j','j','r'],ok:[],rocks:1};o.boss.s='rk_j';o.boss.t=W.T.rkj-.1;W.press();
+  for(let t=0;t<1.2;t+=N){W.adv(N);if(L[L.length-1]!==o.boss.s)L.push(o.boss.s)}return L.join()});
+ if(suite!=='rk_j,fy_sol,fin')errs.push('fin de la phase I : '+suite)}
 };
 
 const ch2=async b=>{
@@ -49,8 +53,7 @@ console.log('syntaxe',errs.length?'KO':'OK');
 // statique : aucune URL externe ni API reseau dans le fichier publie
 {const n=errs.length;
  for(const m of html.matchAll(/(?:https?:)?\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?=[\/"'\s)?:]|$)/gi))errs.push('URL externe: '+m[0]);
- // fetch admis : le seul de LB.film (shared/js/42-film.js), qui charge une vidéo du dossier du jeu
- for(const m of html.replace('fetch(src).then(','').matchAll(/\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|importScripts|import\s*\(|window\.open\s*\()/g))errs.push('API reseau: '+m[0]);
+ for(const m of html.matchAll(/\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|importScripts|import\s*\(|window\.open\s*\()/g))errs.push('API reseau: '+m[0]);
  // seules ressources liees admises : les fichiers communs du site (polices, sons partages ; build_site.py, dedoublonne)
  const seuls=html.replace(/<link rel="stylesheet" href="\.\.\/fonts\.css">|<script src="\.\.\/sons\.js"><\/script>/g,'');
  for(const m of seuls.matchAll(/<(?:a|link|iframe|img|script|source|audio|video|embed|object|form)\b[^>]*\b(?:href|src|action|data)\s*=/gi))errs.push('ressource liee: '+m[0]);

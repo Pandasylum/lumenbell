@@ -334,8 +334,8 @@ function drawHints3(){
   LB.drawRecoveryBar(ctx,PX,DECK,p); /* barre de récupération sous les pieds : repère d'aide, jamais rouge (la lanterne l'est) */
 }
 function renderR(){
-  if(R.mode==='intro'){ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx);FILMS.entree('p3in',R.t,E3,LORE[3].eye);return}   /* son entrée ; dessous, une pièce du combat se prépare par image */
-  if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FILMS.fin('p3out',R.fin.t,FIN.debut,RUN.on?LB.scene.chute():0);else FINCINE.render(ctx,FIN.fin+(R.st||0));return}   /* le final, puis la statue (49-p3-end.js) */
+  if(R.mode==='intro'){ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx);ENT3.render(ctx,R.t);return}   /* son entrée : 49-entrees.js ; dessous, une pièce du combat se prépare par image */
+  if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FINV.render(ctx,R.fin.t,RUN.on?LB.scene.chute():0);else FINCINE.render(ctx,FIN.fin+(R.st||0));return}   /* le final : 49-p3-fin.js, 49-p3-end.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();

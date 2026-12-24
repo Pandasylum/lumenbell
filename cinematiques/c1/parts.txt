@@ -1,7 +1,0 @@
-# Dessins d'origine des cinematiques du Chapitre I, dans l'ordre (entrees.js reprend les gerbes de lave de p2out.js)
-p1out.js
-p2out.js
-p3out.js
-entrees.js
-intro.js
-outro.js

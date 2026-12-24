@@ -8,8 +8,6 @@
      légende (annonce du chapitre suivant) ; enter(st) au début du carton ; cue = [[p, fn], …] : fn une seule fois quand
      l'avancement p du carton dépasse le seuil. draw(p, t, lt, st, cx) : p avancement du carton (0 à 1), t temps depuis le
      début, lt temps dans le carton, st état de la lecture (drapeaux libres), cx contexte du canvas (repère 960 x 540).
-   - film : 'intro' ou 'outro', scène filmée (LB.film, 42-film.js) : l'image et la musique viennent de la vidéo, qui donne aussi l'heure ; le draw d'un carton ne dessine alors que ses textes (titre, carton
-     « à suivre »), posés par-dessus. Sans film : draw dessine tout.
    - key : drapeau « vue » (LB.key(key), par ex. lb-ch1-intro), écrit à la fin ou au passage ; sans key, aucun drapeau.
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
@@ -76,7 +74,7 @@ LB.cine=(()=>{
     let seen=o.testSeen?true:key?LB.store.get(key,'0')==='1':false,st=null;
     const dur=s=>Math.max(T.min,s.d);
     function advance(dt){
-      {const t=o.film?LB.film.heure(o.film,st.t,dt):st.t+dt;dt=t-st.t;st.t=t}if(o.onTick)o.onTick(st.t,dt);
+      st.t+=dt;if(o.onTick)o.onTick(st.t,dt);
       const sc=st.sc;let acc=0,i=0;for(;i<sc.length;i++){if(st.t<acc+dur(sc[i]))break;acc+=dur(sc[i])}
       if(i>=sc.length){finish();return false}
       const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,lt/T.fade,(d-lt)/T.fade);
@@ -86,10 +84,8 @@ LB.cine=(()=>{
       return true;
     }
     function render(){
-      const D=o.film&&LB.film.dessins[o.film];   /* page de tournage : le dessin d'origine, à la place du carton */
-      if(o.film&&!D){LB.film.image(o.film,cx);const s=st.sc[st.i];if(s.draw){cx.save();cx.setTransform(K,0,0,K,E*K,0);cx.globalAlpha=c01(st.al);s.draw(st.p,st.t,st.lt,st,cx);cx.restore()}return}
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.clearRect(0,0,960+2*E,540);
-      cx.setTransform(K,0,0,K,E*K,0);(D||st.sc[st.i].draw)(st.p,st.t,st.lt,st,cx);
+      cx.setTransform(K,0,0,K,E*K,0);st.sc[st.i].draw(st.p,st.t,st.lt,st,cx);
       if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height,n=Math.max(2,Math.round(2*K));   /* ailes : ce que le décor n'a pas prolongé prend la couleur du bord (colonne étirée, sans reflet), assombri vers l'extérieur */
         if(!wc)wc=document.createElement('canvas');if(wc.width!==e||wc.height!==h){wc.width=e;wc.height=h}const wx=wc.getContext('2d');   /* l'assombrissement ne touche que ce fond étiré, jamais le décor prolongé */
         cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';
@@ -106,7 +102,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();if(o.film)LB.film.coupe();
+      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
       try{o.onEnd&&o.onEnd()}catch(e){}
@@ -116,7 +112,7 @@ LB.cine=(()=>{
     function play(done){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();if(o.film)LB.film.lance(o.film);
+      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
