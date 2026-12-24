@@ -33,7 +33,7 @@ const SC={
    V(c,HX,s,a?'block':'idle',t,{k:cl((u-1.22)/.08)});if(a)LB.drawBlock(c,HX,s,u-1.22,.333);coup(c,u,ti,s,t,860,s-150,.95);
    ev('a',ti,()=>LB.contre.note(HX+114,s-72,s,false));LB.parfait.draw(c)}},   /* même garde et même arrêt qu'en jeu (LB.contre) */
  dodge:{im:'fonderie',fixe:1.36,sol:344,cx:330,dur:2.7,press:[[1.2,1.38]],f(c,u,t){const s=300,ti=1.42,k=es((u-1.2)/.14)*(1-es((u-1.78)/.34)),B={dy:44,s:.8};
-   const q=(u-ti+.8)/.8;V(c,HX+14-22*k,s,k>.01?'dodgeSide':'idle',t,{k:.75*k,dx:-26*k,dy:0,rot:0,body:B,glow:.35});
+   const q=(u-ti+.8)/.8;V(c,HX+14-22*k,s,k>.01?'dodgeSide':'idle',t,{k,recul:48,dx:-26*k,dy:0,rot:0,body:B,glow:.35});
    if(q>0&&q<1){const X=v=>lerp(470,306,v),Y=v=>lerp(60,338,v*v);boule(c,X,Y,q,t,17)}
    const d=u-ti;lames(c,304,336,d,AMB);if(d>0)LB.fx.gerbe(c,304,332,d/.7,18,80,'#ff9a35',9);LB.fx.eclabousse(c,304,344,d/.75,60,44,7)}},
  riposte:{im:'pont',autres:['colosse'],fixe:4.45,sol:410,cx:500,z:1.24,dur:5,press:[[.98,1.12],[1.68,1.82],[2.38,2.52]],f(c,u,t,ev){const s=410,B=[1.1,1.8,2.5],p0=2.95,hit=p0+1.42;colosse(c,u,t,hit);ombre(c,HX,s);

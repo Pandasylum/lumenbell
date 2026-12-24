@@ -194,6 +194,9 @@ LB.contre=(()=>{
     q.v=but;q.w=n;Object.assign(A,but)}
   const veilleur=(c,x,y,lx,ly,ps)=>{if(ps==='block'||ps==='idle'||ps==='hold')L={c,x,y,lx,ly,w:now()}};
   LB.drawBlock=bloc;LB.drawDome=tenu;
+  LB.domeNu=dome;   /* le même dôme sans suivi de partie (aperçu des réglages) */
+  /* flèche des rochers (C1 P2 et aperçu des réglages) : orange, puis rouge (violet en mode daltonien) quand il faut esquiver ; y = haut */
+  LB.flecheRoche=(c,x,y,rouge,al)=>{c.save();c.fillStyle=rouge?(LB.access.get('dalton')?'rgba('+LB.access.T.violetRgb+','+al+')':'rgba(255,45,40,'+al+')'):'rgba(255,150,50,'+al+')';c.beginPath();c.moveTo(x-12,y);c.lineTo(x+12,y);c.lineTo(x,y+26);c.closePath();c.fill();c.restore()};
   LB.lanternBeam=(c,A,P,w,al)=>rayon(c,A,P,w,al,now()%60);
   LB.DOME_CRUSH=.8;   /* durée du dôme brisé (s) */
   LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{bleu:o&&o.bleu,ca:o&&o.ca!=null?o.ca:D?D.ca:-.5,dal:LB.access.get('dalton')});
