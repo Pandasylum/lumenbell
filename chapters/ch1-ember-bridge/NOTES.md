@@ -200,3 +200,7 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 ## 23 déc. 2026 · Calme du début
 
 - `T.calme` (1 s) avant la première attaque des phases II et III (0,6 et 0,7 s avant) ; la phase I garde 1,2 s. Contrôlé par `tests/tenirs.js ch1`.
+
+## 24 déc. 2026 · Temps réunis
+
+- Les temps encore écrits au milieu du code sont dans les tables, valeurs inchangées : phase I `T` (`02-core.js`), phase II `Q_T` et `Q_CN` (`30-p2-logic.js`), phase III `R_T` et `RATKH_T` (`40-p3-logic.js`). Le dessin (`27-gestes.js`, `28-p1-render.js`, `38-p2-render.js`) lit les mêmes tables. Comparé avant et après : états du combat et images identiques sur 200 s par phase et par difficulté.
