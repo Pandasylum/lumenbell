@@ -495,3 +495,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C1 : une seconde pour respirer avant la première attaque de la Fonderie et du Clocher, comme dans les autres chapitres.
 - C4 : bouton gardé en avance, le dôme absorbe l'étoile et l'ombre dès qu'elles t'entourent ; pris trop tard ou jamais relâché, il éclate.
 - 24 déc. 2026 · C2, entrée de la Voix : quand sa silhouette passe derrière la verrière, son œil brille dans le miroir et ses éclats tournent autour d'elle.
+- 24 déc. 2026 · C2, phase III : la partie pouvait se figer si tu blessais la Sans-Fond, partais dans une autre phase, puis revenais la blesser ; c'est réparé.
