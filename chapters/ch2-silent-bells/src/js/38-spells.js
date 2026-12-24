@@ -706,7 +706,7 @@ function P3(stage,f,b,final,rage){
   // the King's wave (hold), crossing the reef like the beam
   const kwave=()=>{const K=SP.kwave,ts=t+K.ts*TL*f,D=K.D*f,th={k:'kwave',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+DOME_R)/1000,real:true,hold:true};T.push(th);t=ts+D+K.after*f;sp='kwave';return th};
   // rage, the rising tide: the wave (hold), then reef spikes rise in its wake as it ebbs (taps) (kept in the rotation)
-  const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;w.fx='2-lowtide';T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});t=e+P.spike2*f+P.after*f;sp='tide'};
+  const tide=()=>{const w=kwave(),e=w.ts+w.D,P=SP.tide;w.fx='2-lowtide';T.push({k:'spike',t0:e,ti:e+P.spike1*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});const deux=S.dk!=='easy';if(deux)T.push({k:'spike',t0:e+P.gap*f,ti:e+P.spike2*f,real:true,seed:Math.random(),tide:1,fx:'2-lowtide'});t=e+(deux?P.spike2:P.spike1)*f+P.after*f;sp='tide'};   /* Facile : un seul pic */
   // rage 1, Night of the Lighthouse (refonte 1 Dec 2026, BEACON_FX.night): he dives (`dive`), black; the lamps prowl under the water and leap out one by one,
   // each lights `lit` s before its bolt (taps, as before); then a sweep skimming the water (hold) and a wall of water (new hold, crossing like the wave); he rises during the wall
   const wall=(Z,t00)=>{const ts=t+Z.ts*TL*f,D=Z.D*f;T.push({k:'wall',t0:t,ts,D,dir:-1,ta:ts+D*(940-HX-R)/1000,tb:ts+D*(940-HX+DOME_R)/1000,real:true,hold:true,night:1,dive:t00});t=ts+D+Z.after*f};

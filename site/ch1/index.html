@@ -3673,7 +3673,7 @@ LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},old
 const _=LB._;
 const W=960,H=540,DECK=410,PX=250,BX=730;
 const DIFFS={
-  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
+  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2},court:{wings:2,greatsword:2,avalanche:2}},   
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
   hard:{jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
@@ -5434,7 +5434,8 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const bat=(t,k)=>[[t-.2,{rx:22*k,ry:32*k,b:.09*k,v:.09*k,a:.17*k,te:-.18*k,ja:3,H:[10,-74],N:[30,-84],no:.5,ho:.4,wL:-.72*k,wR:-.68*k,F:[0,-14*k,.1],P:[4,-14*k,.1],q:[4,10,0,20,-10,30],pl:.24*k,pr:-.24*k,foy:.3}],
   [t-.08,{wL:-.8*k,wR:-.74*k,rx:26*k}],[t+.07,{wL:.62*k,wR:.58*k,pl:-.1,pr:.1},'i'],
   [t+.1,{rx:-42*k,ry:-34*k,b:-.17*k,v:-.15*k,a:-.24*k,te:.26*k,ja:16,H:[-14,44],N:[54,-4],no:.4,ho:.2,feu:.3,foy:.1},'o'],[t+.2,{F:[46*k,18*k,-.6],P:[48*k,10*k,-.6],q:[14,-30,56,-50,56,-90]},'o']];
- const AILES=P_([...bat(.45,1),...bat(1.15,1.05),...bat(1.85,1.15),[2.35,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[2.8,{...N0}]]);
+ const AILES_=n=>P_([...bat(.45,1),...bat(1.15,1.05),...(n>2?bat(1.85,1.15):[]),[n>2?2.35:1.65,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[n>2?2.8:2.1,{...N0}]]);
+ const AILES=AILES_(3),AILES2=AILES_(2);   
  const DEBRIS=P_([
   [.2,{rx:14,ry:10,b:.07,v:.09,a:.17,te:-.12,ja:4,H:[18,-176],N:[4,-6],no:.3,pl:.4,wL:-.3,wR:-.24,F:[-14,-6,.1],P:[8,-12,.2],q:[4,0,10,4,6,0]}],[.46,{rx:20,ry:6,b:.1,v:.11,a:.22,te:-.16,H:[26,-188],F:[-22,-12,.2],P:[14,-18,.3],wL:-.42,wR:-.34,N:[52,2]}],
   [.52,{H:[-40,-170],a:.04}],[.6,{rx:-22,ry:6,b:-.12,v:-.12,a:-.22,te:.16,ja:14,H:[-68,-44],pl:-.04,pr:-.1,N:[58,-34],no:.4,wL:.34,wR:.2,F:[30,8,-.4],P:[26,6,-.4],q:[10,-20,50,-30,50,-60]},'o'],
@@ -5481,7 +5482,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   if(b.s==='rage')return[CRI2,b.t<.6?b.t:.6+(b.t-.6)*.74/Math.max(.1,b.dur-.56)];
   if(!a)return null;
   const h=a.hits.find(x=>x.k==='tail'&&a.t<x.at+.54);if(h&&a.t>=h.at-.6)return[QUEUE,a.t-h.at];
-  return a.kind==='wings'?[AILES,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
+  return a.kind==='wings'?[a.hits.filter(h=>h.k==='wave').length>2?AILES:AILES2,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
  function tour(){const a=R.atk;if(!a||a.pt<0||a.cf!=null||COL3.f&&COL3.f.flip||R.mode!=='play'&&R.mode!=='lost')return null;
   const k=a.kind==='breath'?'breath':a.kind==='waves'?'wave':'';if(!k)return null;
   const Z=col3QZ(a),m=a.hits.find(h=>h.k==='bomb'),fin=Math.min(Z?Z.s0:99,m?m.at+bombeT().t0:99)-FONDU;if(a.t>=fin)return null;
@@ -6385,7 +6386,8 @@ function qRage(dur,after){
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
-  const hits=d.hits.map(h=>({k:h.k,at:h.at,ok:null,done:false}));
+  const court=!Q.chain&&DIFF.court&&DIFF.court[kind];
+  const hits=d.hits.slice(0,court||d.hits.length).map(h=>({k:h.k,at:h.at,ok:null,done:false}));
   const nt=Q.enraged?(DIFF.q2&&Q.rage2?2:1):0;
   let L=hits[hits.length-1].at;
   const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;
@@ -7369,7 +7371,8 @@ function rLaunch(kind,opts){
   let d=(DIFF.hard&&R.healed&&RATKH[kind])||RATK[kind];if(d.gen)d=Object.assign({},d,d.gen(opts));
   const b=R.boss,u=opts&&opts.ult?ULT[opts.ult]:null,off=u?u.off:0,hits=[];
   if(u)u.pre.forEach(h=>hits.push({k:h.k,at:h.at,pre:!!h.pre,ok:null,done:false}));
-  const src=DIFF.cut3&&DIFF.cut3[kind]?d.hits.slice(0,DIFF.cut3[kind]):d.hits;
+  const court=!(opts&&(opts.ult||opts.chain||opts.carry))&&DIFF.court&&DIFF.court[kind],cut=court||DIFF.cut3&&DIFF.cut3[kind];
+  const src=cut?d.hits.slice(0,cut):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
   const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
@@ -7884,7 +7887,7 @@ const K3_CRI={...K3_DOS,off:[-92,40],nn:[48,-60],lean:.17,tete:.32,sx:1.08,jaw:1
 const COL3={rf:0,rfT:-9,ko:0,last:null,lastT:-9,f:{x0:0,y0:DECK,bx:0,flip:false},k:null,m:{},mouth:null};
 const col3W=p=>{const f=COL3.f;return f.flip?[2*f.bx-(f.x0+p[0]*C3),f.y0+p[1]*C3]:[f.x0+p[0]*C3,f.y0+p[1]*C3]};
 function col3Hammer(a){
-  const two=a.kind==='sword2',H=two?[.75,1.4]:[.75,1.4,2.05],q=a.pt;
+  const two=a.kind==='sword2',H=two||a.hits.filter(h=>h.k==='gs').length<3?[.75,1.4]:[.75,1.4,2.05],q=a.pt;
   const ks=[[0,K3_DOS],[.2,K3_SAISIE],[.32,K3_SAISIE]];
   H.forEach((T,i)=>{const F=i%2?K3_FRAPPE2:K3_FRAPPE;ks.push([T-.14,K3_ARME,i?'l':'o'],[T,F,'i'],[T+.14,F])});
   ks.push([H[H.length-1]+.5,K3_ARME]);

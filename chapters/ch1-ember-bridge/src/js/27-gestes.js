@@ -96,7 +96,8 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const bat=(t,k)=>[[t-.2,{rx:22*k,ry:32*k,b:.09*k,v:.09*k,a:.17*k,te:-.18*k,ja:3,H:[10,-74],N:[30,-84],no:.5,ho:.4,wL:-.72*k,wR:-.68*k,F:[0,-14*k,.1],P:[4,-14*k,.1],q:[4,10,0,20,-10,30],pl:.24*k,pr:-.24*k,foy:.3}],
   [t-.08,{wL:-.8*k,wR:-.74*k,rx:26*k}],[t+.07,{wL:.62*k,wR:.58*k,pl:-.1,pr:.1},'i'],
   [t+.1,{rx:-42*k,ry:-34*k,b:-.17*k,v:-.15*k,a:-.24*k,te:.26*k,ja:16,H:[-14,44],N:[54,-4],no:.4,ho:.2,feu:.3,foy:.1},'o'],[t+.2,{F:[46*k,18*k,-.6],P:[48*k,10*k,-.6],q:[14,-30,56,-50,56,-90]},'o']];
- const AILES=P_([...bat(.45,1),...bat(1.15,1.05),...bat(1.85,1.15),[2.35,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[2.8,{...N0}]]);
+ const AILES_=n=>P_([...bat(.45,1),...bat(1.15,1.05),...(n>2?bat(1.85,1.15):[]),[n>2?2.35:1.65,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[n>2?2.8:2.1,{...N0}]]);
+ const AILES=AILES_(3),AILES2=AILES_(2);   /* Facile : deux battements */
  /* débris : chaque bras arrache, arme derrière la tête, lance avec toute l'épaule ; le corps en vol tourne autour du bassin, les jambes partent à l'opposé */
  const DEBRIS=P_([
   [.2,{rx:14,ry:10,b:.07,v:.09,a:.17,te:-.12,ja:4,H:[18,-176],N:[4,-6],no:.3,pl:.4,wL:-.3,wR:-.24,F:[-14,-6,.1],P:[8,-12,.2],q:[4,0,10,4,6,0]}],[.46,{rx:20,ry:6,b:.1,v:.11,a:.22,te:-.16,H:[26,-188],F:[-22,-12,.2],P:[14,-18,.3],wL:-.42,wR:-.34,N:[52,2]}],
@@ -151,7 +152,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   if(b.s==='rage')return[CRI2,b.t<.6?b.t:.6+(b.t-.6)*.74/Math.max(.1,b.dur-.56)];
   if(!a)return null;
   const h=a.hits.find(x=>x.k==='tail'&&a.t<x.at+.54);if(h&&a.t>=h.at-.6)return[QUEUE,a.t-h.at];
-  return a.kind==='wings'?[AILES,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
+  return a.kind==='wings'?[a.hits.filter(h=>h.k==='wave').length>2?AILES:AILES2,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
  /* le Clocher : le souffle et les ondes ; le demi-tour de la queue et la bombe reprennent la main, le raccord finit avant eux */
  function tour(){const a=R.atk;if(!a||a.pt<0||a.cf!=null||COL3.f&&COL3.f.flip||R.mode!=='play'&&R.mode!=='lost')return null;
   const k=a.kind==='breath'?'breath':a.kind==='waves'?'wave':'';if(!k)return null;

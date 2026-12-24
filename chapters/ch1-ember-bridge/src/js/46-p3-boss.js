@@ -33,7 +33,7 @@ const col3W=p=>{const f=COL3.f;return f.flip?[2*f.bx-(f.x0+p[0]*C3),f.y0+p[1]*C3
 /* ---- poses d'attaque : chacune rend une pose complète d'après R.atk, calée sur les impacts ---- */
 function col3Hammer(a){
   /* garde, armé, frappe, combo : 2 coups (combo) ou 3 coups */
-  const two=a.kind==='sword2',H=two?[.75,1.4]:[.75,1.4,2.05],q=a.pt;
+  const two=a.kind==='sword2',H=two||a.hits.filter(h=>h.k==='gs').length<3?[.75,1.4]:[.75,1.4,2.05],q=a.pt;
   /* il dégaine du dos directement vers la pose armée (plus de passage par la garde, marteau tête en bas, qui ressemblait à un coup avant le combo) */
   /* la main proche saisit d'abord le manche dans le dos (le marteau ne flotte jamais seul), puis le marteau suit la main jusqu'à la pose armée */
   const ks=[[0,K3_DOS],[.2,K3_SAISIE],[.32,K3_SAISIE]];
