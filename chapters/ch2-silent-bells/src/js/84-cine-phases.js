@@ -16,15 +16,15 @@ const CINE_P2={haul:5.55,lift:5.9,slung:7.4,slam:1.0,title:8.95};
    Death: `mort` = the anchor drags him (`ancre`, falls in `dA`), a leg gives way (`jambe`), he holds on to the harpoon (`tient`), it slips (`glisse`), he falls on his bell (`choc`), last toll (`toll`);
    `tombe` = the pieces that come off: instant, rest on the floor [x, y, angle] from the Elder's place, drawing, centre of the piece, scale; `cape` = the same for the cloth. */
 const CINE_A={leaf:[.05,.4,1.95,.5],fall:{t:.42,d:1.3,ramp:.4,h:470},cam:{t:2.0,d:1.7,z:1.75},pas:{t:1.95,n:5,d:.72,u:.7,x:330,av:26,fin:.5},
-  sol:{x:-168,y:30,r:1.17,s:.8,q:.27},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:6.05,fi:.35,hold:1.0,fo:.35,grow:.9},
+  sol:{x:-174,y:37,r:1.17,s:.8,q:.235},dos:{x:20,y:-190,r:0,s:1,q:1},hand:[3.7,4.25,5.75,6.3],rec:.55,shadow:{t:6.05,fi:.35,hold:1.0,fo:.35,grow:.9},
   mort:{ancre:1.95,dA:.62,jambe:2.69,tient:3.12,glisse:3.8,choc:4.27,toll:7.25}};
 {const M=CINE_A.mort;
 CINE_A.tombe={ep1:{t:M.choc+.05,o:[204,34,1.72],p:'epN',A:[0,-20],s:1.2},ep0:{t:M.choc+.42,o:[-236,52,-1.66],p:'epL',A:[0,-20],s:1},harp:{t:M.glisse+.06,o:[-262,14,Math.PI+.07],p:'harpon',A:[-20,0],s:1},
   armUp:{t:M.choc+.95,o:[-66,30,1.25],p:'hautL',A:[0,36],s:1},armLow:{t:M.choc+.98,o:[-132,60,1.75],p:'basLB',A:[0,46],s:1,main:1}};
 CINE_A.cape={t:M.choc+.5,o:[-196,12]}}
 const CINE_P3={zoom:9.4,
-  /* entry, first beam (it crosses the Watcher at about 12.7 s): the lantern pulses from `pulse` (the press), the dome is held from `on` to `off` (s of the cinematic) */
-  guard:{pulse:11.5,on:11.95,off:13.2}};
+  /* entry, first beam (it crosses the Watcher at about 12.7 s): the lantern pulses from `pulse` (the press), the dome is held from `on` to `off`, the beam has left it at `passe` (s of the cinematic) */
+  guard:{pulse:11.5,on:11.95,off:13.2,passe:12.94}};
 /* the Watcher shows the gesture in the entry of phase III: pulse of the lantern then held dome while the beam passes (nothing is drawn after `off`) */
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
   S.pulse=t>=G.pulse&&t<G.off?.5-.5*Math.cos(2*Math.PI*PULSE_FX.freq*(t-G.pulse)):0}

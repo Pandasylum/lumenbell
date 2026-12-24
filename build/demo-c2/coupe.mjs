@@ -42,6 +42,7 @@ const partis=new Set();
 for(const[nom,t]of IN.sources){if(js.split(t).length!==2)stop('source introuvable telle quelle : '+nom);js=js.replace(t,()=>'')}
 /* leurs noms de tête : aucun ne doit rester appelé (vérifié à la fin) */
 {const a=new Set(corps(parse(IN.js)).flatMap(noms)),b=new Set(corps(parse(js)).flatMap(noms));for(const n of a)if(!b.has(n))partis.add(n)}
+js=js.replace(/\bDEC\.RECIFS\.passe\(\)/g,'false');   // l'entrée de la phase III : elle ne joue jamais ici
 
 /* ---------- 1. la phase est une constante ---------- */
 {const L=[];visite(parse(js),(n,p,c)=>{if(n.type!=='MemberExpression'||n.computed||n.object.type!=='Identifier'||n.object.name!=='S')return;
@@ -150,6 +151,10 @@ js=await secoue(js);
 {const ast=parse(js),lu=new Map(),local=new Set();visite(ast,(n,p,c)=>{if(n.type!=='Identifier'||!partis.has(n.name)||p.type==='MemberExpression'&&c==='property'&&!p.computed||p.type==='Property'&&c==='key'&&!p.shorthand)return;
   if(p.type==='VariableDeclarator'&&c==='id'||c==='params'||p.type==='Property'&&c==='value'||p.type==='ArrayPattern'||/^Function/.test(p.type)&&c==='id'||p.type==='AssignmentPattern'&&c==='left')local.add(n.name);else lu.set(n.name,js.slice(Math.max(0,n.start-50),n.start+40).replace(/\n/g,' '))});
 const L=[...lu].filter(([n])=>!local.has(n));if(L.length)stop('noms retirés encore lus\n  '+L.map(x=>x.join(' : ')).join('\n  '))}
+/* un membre posé par un fichier retiré (« DEC.RECIFS= ») et par lui seul : le lire planterait en jeu */
+{const poses=new Set();for(const[,t]of IN.sources)for(const m of t.matchAll(/(?<![\w$.])([A-Z][\w$]*)\.([A-Z][\w$]*)\s*=(?!=)/g))poses.add(m[1]+'.'+m[2]);
+const lu=new Set(),la=new Set();visite(parse(js),(n,p,c)=>{if(n.type!=='MemberExpression'||n.computed||n.object.type!=='Identifier')return;const k=n.object.name+'.'+n.property.name;if(!poses.has(k))return;(p.type==='AssignmentExpression'&&c==='left'?la:lu).add(k)});
+const L=[...lu].filter(k=>!la.has(k));if(L.length)stop('membres retirés encore lus\n  '+L.join('\n  '))}
 if(!/^\s*\(\(\)=>\{/.test(js))stop('forme inattendue en sortie');
 /* les commentaires partent tous (build/strip.py laisse ceux de fin de ligne) : hors des chaînes, gabarits et expressions régulières, « // » et « /* » ne sont rien d'autre */
 {const plein=[];visite(parse(js),n=>{if(n.type==='Literal'||n.type==='TemplateElement')plein.push([n.start,n.end])});plein.sort((a,b)=>a[0]-b[0]);
