@@ -99,4 +99,4 @@ function arriere(c,t,perso,e){e=e||{};const f=(e.f||0)+(e.v?3:0),p=e.p||0;D.pose
   D.rai(c,[[370,90],[540,90],[770,500],[400,500]],.34*nu,t,6,5);devale(c,t);D.bancs(c,t*.8,470,.05,23,3)}
 function devale(c,t){/* la cendre dévale les marches */for(let i=0;i<5;i++){const u=(t*.2+i*.2)%1,j=Math.floor(u*7),f=u*7-j,x=1100-(j+f)*47,y=476-(8-j)*25+(f>.6?(f-.6)*62:0);c.fillStyle=T('cendre',.95,.75*Math.sin(Math.PI*u));for(let q=0;q<7;q++){const z=2.2*Math.abs(Math.sin(q*2.7+1));c.fillRect(x+Math.sin(q*5.3+i)*17,y-1-Math.pow(Math.abs(Math.sin(q*1.7+t*2.2+i)),2)*8,1+z,.8+z*.6)}}}
 function devant(c,t){D.cendres(c,t,{n:44,z:2.5,vy:20,vx:-7,v:.9,a:.78,seed:18});D.poser(c,A);D.cendres(c,t*1.3,{n:12,z:5,vy:34,vx:-14,v:.5,a:.5,seed:22})}
-return{VR:{pt,GV,GW,G:VER(1)},init,arriere,avant:devant,morceau,poseM,eclatDe,quad:()=>{calP(0);return DQ}}})();
+return{dalles:()=>D.dallesDe(V,413,25,{w:118}),VR:{pt,GV,GW,G:VER(1)},init,arriere,avant:devant,morceau,poseM,eclatDe,quad:()=>{calP(0);return DQ}}})();

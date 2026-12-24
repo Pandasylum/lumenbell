@@ -108,4 +108,4 @@ function arriere(c,t,perso,o){o=o||{};D.poser(c,F);const fe=o.feu||0,mets=(L)=>{
   /* la dune glisse quand il respire */for(let i=0;i<4;i++){const u=((t*.16+i*.27)%1),X=[706,778,930,1010][i],Y=[362,344,334,346][i];c.fillStyle=T('cendre',.95,.85*Math.sin(Math.PI*u));for(let j=0;j<8;j++)c.fillRect(X-u*(30+j*5)+Math.sin(j*7)*6,Y+u*u*(44+j*5)+j,2.4,1.5)}
   D.coulee(c,470,98,290,t,2,1);D.coulee(c,94,98,290,t,4,.8);D.bancs(c,t,410,.12,4,5)}
 function devantLive(c,t){D.cendres(c,t,{n:46,z:2.4,vy:17,vx:5,v:.9,a:.75,seed:8});D.poser(c,A);D.cendres(c,t*1.3,{n:12,z:5,vy:30,vx:9,v:.5,a:.55,seed:12})}
-return{veines,init,arriere,avant:devantLive,GP,cuit:f=>D.cuire(f)}})();
+return{dalles:DAL,veines,init,arriere,avant:devantLive,GP,cuit:f=>D.cuire(f)}})();
