@@ -20,6 +20,8 @@ def bout(n,A,F):
 P[1]=bout(1,A1,F1)
 # le Colosse sur le pont : sources à part (src-contres-debuts), son horloge est simulée
 import importlib.util as U;q=U.spec_from_file_location('debuts',H.parent/'src-contres-debuts/build.py');D=U.module_from_spec(q);q.loader.exec_module(D);P[6]=D.page(1)
+# l'esprit de lumière aux autres chapitres : sources à part (src-contres-rages)
+q=U.spec_from_file_location('rages',H.parent/'src-contres-rages/build.py');E=U.module_from_spec(q);q.loader.exec_module(E);P[7]=E.page(7)
 if len(sys.argv)>2:
     d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)
     for n in P:(d/f'ch{n}.html').write_text(P[n],encoding='utf-8')
@@ -29,7 +31,5 @@ if o:
     Path(sys.argv[1]).write_text(o,encoding='utf-8');print(sys.argv[1],len(o))
     if len(sys.argv)>2:  # la page en ligne : index.html et une page par chapitre, chargée à la demande
         s=rd('planche.html')
-        # en ligne, les scènes déjà validées suivent les nouvelles (pages ch3 à ch5 de la planche contres-finaux.html)
-        v=(H.parent/'contres-finaux.html').read_text(encoding='utf-8');v=v[v.index('const SC=[')+10:v.index('const $=s=>')].rstrip();s=s.replace('];\nconst $=s=>',',\n'+v.lstrip()+'\nconst $=s=>',1).replace('6:"@@6@@"}','6:"@@6@@",3:"",4:"",5:""}')
         for n in P:s=s.replace(f'"@@{n}@@"','""')
         (d/'index.html').write_text(s,encoding='utf-8')
