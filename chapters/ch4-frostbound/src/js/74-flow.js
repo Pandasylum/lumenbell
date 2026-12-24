@@ -1,6 +1,6 @@
 /* ---------- déroulé : menu, intro, entrée de phase, combat, carte de fin, outro ---------- */
 let carte=null;   /* carte en cours, reprise au retour du menu */
-const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()},vu=k=>LB.store.get(LB.key(k),'0')==='1';
+const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()};
 const nomBoss=()=>S.g3&&S.g3.part>1&&!S.g3.fin?TXT[3].boss2():TXT[S.ph].boss();   /* en phase III, le nom change avec la partie ; la fin rend le sien au Scribe */
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
@@ -36,5 +36,5 @@ function tenueQuiVient(){if(S.mode!=='play'||S.paused)return false;
   if(S.g){const b=cibleP2();return!!b&&(b.g==='tenir'||b.g==='lacher')}
   const b=S.g3&&cible3();return!!b&&(GEST[b.k]==='tenir'||GEST[b.k]==='relache')}
 /* un seul bouton : un appui bloque, le garder tient */
-function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(S.g)return appuieP2();appuieP3()}
+function appuie(){if(S.mode!=='play'||S.paused||tardC4())return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)return appuieP1();if(S.g)return appuieP2();appuieP3()}
 function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);const tenu=S.held;S.held=false;if(tenu&&S.mode==='play'){if(S.f)relacheP1();else if(S.g)relacheP2();else relacheP3()}}

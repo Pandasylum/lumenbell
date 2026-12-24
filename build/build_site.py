@@ -6,6 +6,7 @@ Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = sha
          dans site/<chN>/sounds/, recopies tels quels depuis build/out/chapters/<chapitre>/sounds/ ; les fichiers perimes de ces dossiers sont supprimes),
          build/fonts.css (polices de la serie inlinees, Alegreya SC + Alegreya Sans, comme les chapitres), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
 Sortie : site/index.html (hub), site/img/*.webp (copie de site/src/img/), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
+LB_DEMO=1 : version demo (voir build/demo.py), dans build/out/demo/.
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
@@ -14,12 +15,16 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from strip import strip_page
-from build_chapter import build as build_chapter, sounds, with_sounds
+from build_chapter import build as build_chapter, pack_js, sounds, with_sounds
 from assemble import ROOT, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
+import demo
+DEMO = os.environ.get("LB_DEMO") == "1"  # version demo (build/demo.py) : sortie build/out/demo/, site/ intact
 SITE = ROOT / "site"
 SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
+COUR = SOUNDS / "cour"   # cour d'entrainement : ses sons et sa musique, hors de la page (site/sounds/cour.js), charges a son ouverture
+SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-blocage", "veilleur-esquive", "veilleur-touche")  # sons du jeu qu'elle reprend (shared/sounds/)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound")]
@@ -64,13 +69,18 @@ def hub_source():
         o = _read(p, line)
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
-    own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.glob("*.mp3")}  # sons du hub : integres a part (with_sounds)
+    own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
     own |= {f.relative_to(ROOT).as_posix() for f in IMAGES.glob("*.webp")}
     _no_stray(SRC, own)
     # ecran de demarrage : regles de shared/css/gate.css ; le halo du bouton lit --lanternRgb (posee ci-dessous depuis LB.WATCHER_T)
     return "".join(t for _, t in gate_expand(out, rgb="var(--lanternRgb)"))
 
 s = hub_source()
+if DEMO:
+    assert os.environ.get("LB_ESSAI") != "1", "pas d'essai en demo"
+    s = demo.cut(s)
+    CHAPTERS = [c for c in CHAPTERS if int(c[0][2:]) in demo.KEEP]
+    SITE, OUT = demo.OUT / "site", demo.OUT
 assert s.startswith("<!doctype html>\n<html lang=\"en\">\n<head>\n")
 assert s.count("<style>\n") == 1 and s.count("<script>") == 1 and s.count("</script>") == 2  # le jeu + le petit script de langue <script id="fpLang"> (premier rendu)
 assert "fonts.googleapis" not in s and "fonts.gstatic" not in s
@@ -86,15 +96,21 @@ low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
-files = {"index.html": s}
+assert s.count("<script>window.LB_SND=") == 1
+s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour"];\nwindow.LB_SND=', 1)
+partages = sounds(dirs=[ROOT / "shared/sounds"])
+files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items())))}
 for d, cid in CHAPTERS:
-    dist = build_chapter(cid)
+    dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
     for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
         files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
 dedoublonne(files)
-for f in sorted(IMAGES.glob("*.webp")):
+IMGS = [f for f in sorted(IMAGES.glob("*.webp")) if not DEMO or f.stem in demo.images()]
+for f in IMGS:
     files["img/" + f.name] = f.read_bytes()
+if DEMO:
+    demo.control(files)
 octets = lambda t: t if isinstance(t, bytes) else t.encode("utf-8")
 for rel, text in files.items():
     f = SITE / rel
@@ -113,7 +129,7 @@ for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou r
             sd.rmdir()
 OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
-with zipfile.ZipFile(OUT / "lumenbell-site.zip", "w") as z:
+with zipfile.ZipFile(OUT / ("lumenbell-demo.zip" if DEMO else "lumenbell-site.zip"), "w") as z:
     for rel in sorted(files):
         b = octets(files[rel])
         h.update(rel.encode() + b"\0" + b + b"\0")

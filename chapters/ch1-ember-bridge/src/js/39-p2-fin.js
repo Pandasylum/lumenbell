@@ -1,7 +1,7 @@
 /* ===== fin de la phase II (planche docs/planches/c1-colosse-defaites.html) : la main contre le rayon, trois fissures, une aile qui ne porte plus, la chute sur le dos dans la lave, le silence, puis il en renaît et part par la cheminée.
    Repère du corps comme au sol, déplacé par rx, ry ; la surface de la lave est à y = SURF. ===== */
 const FF={tir:1.25,coup:1.42,main:1.95,plaque:2.52,creve:[2.6,2.96,3.32],fini:3.46,bat:[3.72,4.14,4.52],lache:4.74,choc:5.18,coule:6.12,calme:6.4,pouls:[6.55,6.95],jaillit:7.22,ouvre:7.52,cri:7.66,elan:8.2,part:8.36,sorti:8.8,noir:[9,9.6],fin:9.7,epreuve:6.5,chrono:3.9};
-const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,noir,EB}=DEF,X0=QB[0]+17,Y0=QB[1]+185*FD_S,S=FD_S,L=QLAKE,[C1,C2,C3]=T.creve,PI=Math.PI;
+const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,noir}=DEF,X0=QB[0]+17,Y0=QB[1]+185*FD_S,S=FD_S,L=QLAKE,[C1,C2,C3]=T.creve,PI=Math.PI;
  const CORPS=piste([
   /* déplacement du corps entier */
   [0,{rx:0,ry:0}],[.9,{rx:16,ry:-16}],[T.coup-.02,{rx:-34,ry:4}],[T.coup+.16,{rx:34,ry:-6},'o'],[T.main,{rx:24,ry:-2}],[2.3,{rx:2,ry:2}],[T.plaque,{rx:22,ry:2}],[C1+.08,{rx:38,ry:-6},'o'],[C2+.08,{rx:26,ry:4},'o'],[C3+.1,{rx:44,ry:-4},'o'],

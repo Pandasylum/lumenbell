@@ -2,7 +2,7 @@
  "ch1": {
   "code": {
    "bande 78-cine-kit.js": 1,
-   "pièce LB.drawDome": 1,
+   "pièce LB.drawDome|tenir": 1,
    "pièce LB.foudre": 1,
    "pièce LB.impact": 1,
    "pièce LB.nomPhase": 1,
@@ -28,7 +28,6 @@
  "ch2": {
   "code": {
    "bande 87-p3-form2-render.js": 1,
-   "pièce LB.impact": 1,
    "pièce LB.foudre": 1
   },
   "jeu": {
@@ -53,12 +52,13 @@
    "pièce LB.nomPhase": 1,
    "vortex 28-p1-render.js": 2,
    "vortex 29-egares-sorts.js": 1,
-   "vortex 48-p3-fx.js": 3
+   "vortex 48-p3-fx.js": 1
   },
   "jeu": {
-   "intro calques": 24,
+   "intro calques": 33,
    "intro mpx": 6,
    "intro traces": 1076,
+   "menu calques": 32,
    "outro calques": 36,
    "outro mpx": 5.6,
    "outro traces": 1060,
@@ -73,7 +73,7 @@
  },
  "ch4": {
   "code": {
-   "vortex 46-p3-signes.js": 1
+   "vortex 39-vortex.js": 1
   },
   "jeu": {
    "intro calques": 26,

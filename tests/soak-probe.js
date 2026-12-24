@@ -4,7 +4,7 @@
 // Une dérive (tas qui monte, CPU qui monte) = fuite ou structure qui grossit. Sans console ni DevTools.
 const path=require('path');const launch=require('./launch');
 const [ch='ch3',scr='1',sec='90']=process.argv.slice(2);const SEC=+sec;
-const KEYS={ch1:{},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'}}[ch];
+const KEYS={ch1:{'lb-ch1-unl':'3'},ch2:{'db-unl':'3'},ch3:{'lb-ch3-unl':'3'}}[ch];
 const inst=()=>{const live=new Set(),ce=document.createElement.bind(document);
   document.createElement=function(t){const e=ce.apply(document,arguments);if(String(t).toLowerCase()==='canvas')live.add(new WeakRef(e));return e};
   const nodes=new Set();for(const C of [window.AudioContext,window.webkitAudioContext]){if(!C)continue;
@@ -25,7 +25,7 @@ const inst=()=>{const live=new Set(),ce=document.createElement.bind(document);
   const skip=async()=>{for(let i=0;i<40;i++){const s=await pg.evaluate(()=>{const g=document.getElementById('go'),k=document.getElementById('skip');return{card:!!g&&g.offsetParent!==null,skip:!!k&&!k.hidden&&k.offsetParent!==null}});
     if(s.card)return;if(s.skip){await pg.keyboard.press('Enter');await pg.evaluate(()=>{const k=document.getElementById('skip');k&&!k.hidden&&k.click()})}await pg.waitForTimeout(300)}};
   if(scr!=='menu'){
-    await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');d&&d.click()});await pg.waitForTimeout(300);
+    await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');if(d){d.click();document.querySelector('#mphP [data-ph="1"]').click()}});await pg.waitForTimeout(300);
     await pg.evaluate(p=>{const b=document.querySelector('#phases button[data-ph="'+p+'"]');b&&b.click()},scr);await pg.waitForTimeout(400);
     await skip();await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.offsetParent!==null&&g.click()});await pg.waitForTimeout(400)}
   const cpu=async()=>{const m=(await cdp.send('Performance.getMetrics')).metrics;const g=n=>(m.find(x=>x.name===n)||{}).value||0;return{task:g('TaskDuration'),script:g('ScriptDuration'),t:g('Timestamp')}};

@@ -28,7 +28,7 @@ const P3DA=(()=>{
   function giantK(){for(const th of S.threats)if(th.k==='giant'){if(gt<th.t0)return 0;return eio(clamp((gt-th.t0)/(th.ta-th.t0),0,1))*(1-eio(clamp((gt-th.tb-.2)/.5,0,1)))}return 0}
   /* ce que la tour doit montrer à cet instant (lampes qui pivotent, tentacule du fouet, poing, pierres lancées, nuit, contre) */
   /* état réutilisé d'une image à l'autre : mêmes objet, tableaux et fermetures (plus d'allocation par image, sauf un objet par sort actif) */
-  const E_={cast:[],vise:[]},E_wt=[],E_noW=[],E_fouets=[],E_vagues=[],E_pierres=[];let E_c=null,E_nA=1e9,E_nZ=-1e9,E_D=null;
+  const E_={cast:[],vise:[]},E_wt=[],E_noW=[],E_fouets=[],E_vagues=[],E_pierres=[];let E_nA=1e9,E_nZ=-1e9,E_D=null;
   const E_pose3=(t,p)=>{const D=E_D;
       for(const th of E_fouets)p.t2.x+=D.geste(t,RT(th.ti),1)*6;
       for(const th of E_vagues){const g=D.geste(t,RT(th.ts),1,.8);p.poing.y-=Math.max(0,-g)*70;p.poing.r+=g*.12}
@@ -52,7 +52,7 @@ const P3DA=(()=>{
       else if(th.k==='kwave'&&gt>th.ts-2&&gt<th.ts+1.2)vagues.push(th);
       else if(th.k==='chunk'&&gt>=th.t0&&(!th.done||gt<th.okT+.8))pierres.push(nomPierre(th.ri));
       if(th.night&&th.k==='bolt'){E_nA=Math.min(E_nA,th.t0);E_nZ=Math.max(E_nZ,th.ti)}}
-    const c=E_c=contre();
+    const c=contre();
     s.pose3=E_pose3;
     if(fouets.length){const f=fouets[0];s.sansTour=1;s.tw=[RT(f.t0),RT(f.ti+.7)]}
     if(E_nZ>0)s.nuit=E_nuit;
@@ -83,7 +83,7 @@ const P3DA=(()=>{
   /* le mur d'eau de la Nuit : il se lève au pied de la tour pendant l'annonce, puis traverse (même course que la vague du Phare) */
   function murEau(D,th,X){if(gt>th.ts+th.D+.3)return;const s=(gt-th.ts)/th.D;
     if(gt<th.ts){const k=clamp((gt-th.t0)/(th.ts-th.t0),0,1);D.vague(ctx,X(LX-110),40+110*D.eo(k),k);return}
-    if(!th.sf){th.sf=1;MUSIC.fx('whoosh')}const bx=X(Math.min(LX-110,940-1000*s)),h=150+Math.sin(gt*9)*5;D.vague(ctx,bx+40,h*.8,.6);D.vague(ctx,bx,h,1);
+    const bx=X(Math.min(LX-110,940-1000*s)),h=150+Math.sin(gt*9)*5;D.vague(ctx,bx+40,h*.8,.6);D.vague(ctx,bx,h,1);
     for(let i=0;i<16;i++){const u=(gt*1.6+i/16)%1;D.dot(ctx,bx-h*.3+u*h*.9,MG-h*(1-u*.5)+u*u*60,1+3*(1-u),`rgba(232,255,246,${1-u})`)}}
   /* Morse : le faisceau long creuse un sillon dans la mer plate, qui se referme derrière lui */
   function sillon(D,th,X){return NV.sillon(ctx,th,X);}
@@ -98,7 +98,7 @@ const P3DA=(()=>{
     {const ab=S.holding?D.S01(gt,th.ta,.25)*(1-D.S01(gt,th.tb,.3)):0;if(ab>0)D.pleinCadre(ctx,`rgba(0,3,10,${.5*ab})`)}   // planche : le ciel s'assombrit pendant l'absorption, la lumière bue ressort
     D.gl(ctx,top[0],top[1],60+120*k,'220,252,255',.5+.5*k);
     if(gt<th.ta){D.faisceau(ctx,top,tx,false,k);return}
-    const a=1-clamp((gt-th.tb)/.6,0,1),w=120;NV.cone(ctx,top,tx,24,w*(1+.03*Math.sin(gt*38)),a,rt,MG+6);
+    const a=1-clamp((gt-th.tb)/.6,0,1),w=120*(1+.03*Math.sin(gt*38));if(!SUR.geant(ctx,top,tx,w,rt,th))NV.cone(ctx,top,tx,24,w,a,rt,MG+6);
     D.gl(ctx,tx,MG-40,170,'230,252,255',.8*a);if(gt<th.tb)S.shake=Math.max(S.shake,5);
     if(S.holding&&gt<th.tb)D.gl(ctx,S.orbX-dx(),S.orbY-dy(),110,'255,246,204',.6)}   // la lanterne boit le faisceau
   function tour(){const D=DA3(),sk=sinkK(),sp=morseSpin(),gk=giantK(),e=etat(D);ctx.save();ctx.translate(dx(),dy());pts(D);
@@ -116,7 +116,7 @@ const P3DA=(()=>{
       if(gt<th.t0)continue;
       if(th.k==='bolt'){if(gt<th.ti+.2){const src=D.boucheL(lampeEclair(th));D.eclair(ctx,gt,th.t0,th.ti,src)}if(th.morse!=null)colonne(D,th);else D.traceEclair(ctx,D.IMP.x+6,(gt-th.ti)/.9,th.seed*10)}   // planche : trace d'impact et voile d'eau au pied du Veilleur
       else if(th.k==='beam'&&th.low){PHG.ras(ctx,th);if(gt<th.ts+th.D+.1){const s=(gt-th.ts)/th.D,src=[D.TX-40,MG-12],x0=X(940),bx=X(940-1000*s);
-        if(gt<th.ts)D.faisceau(ctx,src,x0,false,D.S01(gt,th.t0,.3));else{D.faisceau(ctx,src,bx,true,1);D.reflet(ctx,bx,.85,gt);for(let i=0;i<8;i++){const u=(gt*3+i/8)%1;D.dot(ctx,bx+(i-4)*12,MG-u*26,3*(1-u),`rgba(230,255,248,${1-u})`)}}
+        if(gt<th.ts)D.faisceau(ctx,src,x0,false,D.S01(gt,th.t0,.3));else{D.faisceau(ctx,src,bx,true,1);D.reflet(ctx,bx,.85,gt);for(let i=0;i<8;i++){const u=(gt*3+i/8)%1;D.dot(ctx,bx+(i-4)*12,MG-SUR.H(bx+(i-4)*12)-u*26,3*(1-u),`rgba(230,255,248,${1-u})`)}}
         D.gl(ctx,src[0],src[1],60,'200,250,255',.7)}}   // le balayage au ras de l'eau : la lampe sous la surface, l'écume soulevée sur le passage
       else if(th.k==='wall'){murEau(D,th,X)}
       else if(th.k==='giant'){geant(D,th)}

@@ -7,16 +7,17 @@ const B1=[620,416];
 const B2=[474,416];
 const MF=440;
 const MB=64;
-/* un seul élément à l'écran : LEAD, ce que le coup montre avant de frapper ; TAIL, ce qu'il laisse après. Le coup suivant commence quand le précédent a fini. */
+/* un seul élément à l'écran : LEAD, ce que le coup montre avant de frapper ; TAIL, ce qu'il laisse après. Le coup suivant se prépare pendant que le précédent finit (P3T.serre), jamais plus près que LB.ECART ; un souvenir et les copies se jouent seuls. */
 const LEAD={fouet:.95,plume:.9,feuillet:2.2,dard:.95,fauche:.95,aileron:2.25,surgit:.9,croc:.95,flanc:{easy:1.95,normal:2.1,hard:2.1},larme:2.6,gicle:1.35,livre:1,rase:1.1,mirF:1.9,mirB:1.15,retour:.9,mach:.95,queue:1,tempete:{easy:2.05,normal:2.23,hard:2.23},etoile:2.7,souv:2.9,souvTap:2.9,arrache:2.3,lune:1.2,copie:{easy:2.3,normal:2.6,hard:2.6},chute:{easy:2.2,normal:2.5,hard:2.5},vague:{easy:2,normal:2.3,hard:2.3}};
 const TAIL={fouet:.6,plume:.5,feuillet:.95,dard:.5,fauche:.6,aileron:1.3,surgit:.95,croc:.5,flanc:.5,larme:.75,gicle:.5,livre:.5,rase:.55,mirF:.55,mirB:.6,retour:1.3,mach:.42,queue:.7,tempete:.8,etoile:.75,souv:1.35,souvTap:2.2,arrache:1.35,lune:1,copie:.5,chute:.8,vague:.8};
 const tail=(k,n)=>k==='aileron'&&n==='surgit'?.55:TAIL[k];
-function pose(beats){let e=.7;beats.forEach((b,i)=>{const T=+(e+(LEAD[b.k][S.dk]||LEAD[b.k])).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
+const SEUL=/souv|arrache|lune|copie/;
+function pose(beats){let e=.7;beats.forEach((b,i)=>{const av=beats[i-1],T=+Math.max(e+(LEAD[b.k][S.dk]||LEAD[b.k])-(av&&!SEUL.test(av.k+b.k)?P3T.serre:0),av?av.t+LB.ECART:0).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
 /* ---------- pistes de pose ---------- */
 const HOV=()=>({X:W_.adv>0?650:632,Y:W_.adv>0?224:198,a:0,jaw:.32,bite:0,gash:-1,tear:0,fl:1,eyesK:1});
 const nx=x=>x+.45*SL*SC();
 function track(sg){const H0=HOV(),L=[[0,H0,1,sg.c0||{}]];
-  const add=(t,o,cv,c,base)=>{while(L.length>1&&L[L.length-1][0]>=t-.015)L.pop();const p=L[L.length-1];L.push([t,Object.assign({},base||H0,o),cv||1,c||{}])},hold=t=>{const p=L[L.length-1];if(t>p[0]+.02)L.push([t,p[1],1,p[3]]);else if(L.length>1&&t<p[0]){while(L.length>1&&L[L.length-1][0]>t)L.pop();const q=L[L.length-1];L.push([t,q[1],1,q[3]])}};
+  const add=(t,o,cv,c,base)=>{while(L.length>1&&L[L.length-1][0]>=t-.015)L.pop();L.push([t,Object.assign({},base||H0,o),cv||1,c||{}])},hold=t=>{const p=L[L.length-1];if(t>p[0]+.02)L.push([t,p[1],1,p[3]]);else if(L.length>1&&t<p[0]){while(L.length>1&&L[L.length-1][0]>t)L.pop();const q=L[L.length-1];L.push([t,q[1],1,q[3]])}};
   const emerge=t=>{add(t,{X:820,Y:640,a:1.0,jaw:.6},1,{beh:1,clipY:396});L[L.length-1][4]=1;add(t+1.15,{X:H0.X+10,Y:H0.Y-10,a:.1,jaw:.5},1,{beh:1,clipY:396});add(t+1.2,{X:H0.X+10,Y:H0.Y-10,a:.1,jaw:.5})};
   if(sg.start)L[0]=[0,Object.assign({},H0,sg.start),1,sg.startC||{}];
   for(const b of sg.beats){const T=b.t,k=b.k;
@@ -24,7 +25,7 @@ function track(sg){const H0=HOV(),L=[[0,H0,1,sg.c0||{}]];
     if(k==='aileron'){hold(T-2.25);add(T-1.75,{X:B1[0]+90,Y:236,a:-.75,jaw:.2});add(T-1.12,{X:B1[0]-40,Y:760,a:-1.35},2,{clipY:B1[1],clipX:B1[0]})}
     if(k==='surgit'){add(T-.42,{X:B2[0]+90,Y:720,a:.95,jaw:.5},1,{clipY:B2[1],clipX:B2[0]});L[L.length-1][4]=1;add(T,{X:nx(330)-34*SC(),Y:322+106*SC(),a:.56,jaw:1},2,{clipY:B2[1],clipX:B2[0]});add(T+.07,{X:nx(336)-34*SC(),Y:318+106*SC(),a:.55,jaw:.25},1,{clipY:B2[1],clipX:B2[0]});add(T+.3,{X:nx(350)-32*SC(),Y:306+100*SC(),a:.54,jaw:.3},1,{clipY:B2[1],clipX:B2[0]});add(T+1.0,{X:556,Y:214,a:.22,jaw:.35},1,{clipY:B2[1]+40})}
     if(k==='flanc'){const o=b.from-P3T.appel.flanc;hold(o-.55);add(o+.1,{X:556,Y:206,a:-.05,gash:1.7,jaw:.7});add(T-.7,{X:566,Y:200,a:-.09,gash:1.95,jaw:.9});add(T-.12,{X:548,Y:212,a:-.02,gash:1.7,jaw:.8});add(T,{X:540,Y:216,a:.02,gash:.04,jaw:.1},2);add(T+.35,{X:548,Y:212,gash:.06});}
-    if(k==='larme'){hold(T-2.6);add(T-1.75,{X:586,Y:196,a:.06,tear:1,jaw:.2});add(T-1.7,{X:586,Y:196,a:.05,tear:0,jaw:.2});add(T-.2,{X:606,Y:196,a:0})}
+    if(k==='larme'){hold(T-2.6);add(T-2.38,{X:586,Y:196,a:.06,tear:1,jaw:.2});add(T-2.34,{X:586,Y:196,a:.05,tear:0,jaw:.2});add(T-1.5,{X:600,Y:188,a:.12,jaw:.15});add(T-1.34,{X:578,Y:202,a:-.07,jaw:.75});add(T-.55,{X:582,Y:200,a:-.05,jaw:.6});add(T-.2,{X:606,Y:196,a:0})}
     if(k==='gicle'){hold(T-1.35);add(T-.85,{X:646,Y:166,a:.16,jaw:.1});add(T-.66,{X:586,Y:226,a:-.26,jaw:1},2);add(T-.3,{X:590,Y:222,a:-.22,jaw:.8});add(T+.4,{})}
     if(k==='livre'||k==='rase'){hold(T-1.15);add(T-.7,{X:H0.X+66,Y:166,a:.16,jaw:.2});add(T-.1,{X:H0.X+30,Y:196,a:-.1,jaw:.8},2);add(T+.35,{X:H0.X+40,Y:192,a:-.03})}
     if(k==='mirF'){hold(T-1.7);add(T-1.4,{X:nx(MF+34),Y:262,a:.02,jaw:.2});add(T-1.38,{X:nx(MF+32),Y:262,a:.02,jaw:.2},1,{clipL:MF});add(T-.62,{X:MF-290*SC(),Y:270,a:0},2,{clipL:MF});add(T-.36,{X:nx(MF+16),Y:284,a:0,jaw:.4},1,{clipR:MF});L[L.length-1][4]=1;add(T,{X:nx(328),Y:286,a:-.04,jaw:1},2,{clipR:MF});add(T+.07,{X:nx(336),Y:284,a:-.02,jaw:.2},1,{clipR:MF});add(T+.2,{X:nx(342),Y:283,a:0,jaw:.25},1,{clipR:MF});add(T+.5,{X:nx(MF+20),Y:278,a:0,jaw:.2},2,{clipR:MF})}
@@ -37,7 +38,7 @@ function track(sg){const H0=HOV(),L=[[0,H0,1,sg.c0||{}]];
     if(k==='etoile'){hold(T-2.7);add(T-2.0,{X:600,Y:196,a:.05,jaw:.5});add(T-1.6,{X:592,Y:204,a:-.04,jaw:1});add(T-.5,{X:606,Y:200,jaw:.4})}
     if(k==='souvTap'){hold(T-.2);add(T+.55,{X:600,Y:214,a:-.05,jaw:1});add(T+.95,{X:592,Y:222,a:-.1,jaw:1});add(T+1.03,{X:596,Y:218,a:-.02,jaw:.04},2);add(T+1.5,{X:620,Y:196,a:.05,jaw:.1,gash:.9});add(T+2.3,{})}
     if(k==='chute'||k==='vague'||k==='presse'){const f=b.from||T-1.2;hold(f-1.1);add(f-.5,{X:660,Y:150,a:.24,jaw:1});add(f+.3,{X:656,Y:158,a:.18,jaw:.9});add(T,{X:650,Y:176,a:.05,jaw:.3})}}
-  if(sg.th!=null&&sg.contre.k!=='rate'){const Tc=sg.contre.t,Th=sg.th,k=sg.contre.k,B=L[L.length-1];
+  if(sg.th!=null&&sg.contre.k!=='rate'){const Tc=sg.contre.t,Th=sg.th,k=sg.contre.k;
     if(k==='colonne'){add(Tc+.35,{X:560,Y:220,a:.16},1,{clipY:B2[1]+40});add(Th,{X:548,Y:224,a:.1,jaw:.4});add(Th+.12,{X:566,Y:120,a:.42,jaw:1,eyesK:.1},2);add(Th+.8,{X:600,Y:140,a:.3,jaw:.9,eyesK:.2});add(Th+1.8,{})}
     else if(k==='couture'){add(Tc,{X:566,Y:210,gash:1.3,jaw:.4});add(Tc+.35,{X:566,Y:208,gash:1.3,jaw:.8});add(Th-.2,{X:572,Y:206,gash:.8,jaw:1,a:.05});add(Th,{X:568,Y:208,gash:.03,jaw:1,a:0},2);add(Th+.8,{X:612,Y:190,gash:.03,jaw:1,a:.2,eyesK:.15});add(Th+1.8,{gash:.05})}
     else if(k==='comete'){hold(Tc+.2);add(Th,{X:620,Y:196,jaw:.4});add(Th+.08,{X:680,Y:186,a:.3,jaw:1,eyesK:.04},2);add(Th+1.1,{X:676,Y:184,a:.22,jaw:.9,eyesK:.04});add(Th+1.9,{})}
@@ -58,7 +59,7 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
     if(a.k==='block'){const f=LB.hero.dur('block').act,A=1-ez(S01(e,Math.max(.28,Math.min(f,.4)),.2));if(A>0){v.pose='block';v.k=S01(e,0,.08);v.blockT=e;v.blockA=A;v.opt.glow=lp(.25,1,Math.min(v.k,A))}}
     if(a.k==='tenir'){const A=LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22));if(r<.25){v.pose='hold';v.dome=Math.max(v.dome,A)}}
-    if(a.k==='charge'&&r<.1)v.pose='hold';
+    if(a.k==='charge'){if(r<.1)v.pose='hold';if(r<.22)v.dome=Math.max(v.dome,LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22)))}
     if(a.k==='cast'&&e<P3T.cast){v.pose='cast';v.k=1}
     if(a.k==='saut'&&e<P3T.saut){const u=e/P3T.saut;v.pose='idle';v.dome=0;v.opt={dy:-K.jump[2]*Math.sin(Math.PI*u),rot:-.07*Math.sin(TAU*u)}}}
   if(d(G.touche)<P3T.touche&&!v.opt.dy)v.pose='hurt';
@@ -70,11 +71,6 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
   if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
-const SU=[BALL[0]+104,BALL[1]-66];
-/* relâcher : q = {a : début de la charge, d : durée jusqu'à la boule pleine, T : relâché}. Prise en retard, la boule se remplit plus vite ; relâchée trop tôt, l'élément reprend sa place. */
-const charge=(b,t)=>{if(b.h0==null||b.res==='rate')return null;const T0=b.t0||b.t,d=Math.max(.3,Math.min(CH-ACT,T0-ACT-b.h0));return{a:b.h0,d,T:b.res==='ok'?b.tr:1e9}};
-/* personne ne l'a pris : il fond sur le Veilleur */
-const fonce=(b,t,T)=>b.res==='ok'||b.h0!=null&&b.res!=='rate'?0:Math.pow(S01(t,T-.26,.26),1.8);
 const ARMS={
   sign(c,b,t,sg){const g=GEST[b.k],T=b.t,a=1-S01(t,T,.2);if(b.from!=null){const d=1.1;NS3.nappe(c,S01(t,b.from-.6,d),1-S01(t,T,.3),1);return}
     if(g==='tap'&&b.k!=='souvTap'){if(b.k==='mirB')signLine(c,MB+14,S01(t,T-.8,.8),a,-1);else signLine(c,b.k==='surgit'?B2[0]-30:b.k==='mirF'?MF+40:sg.w==='arch'?560:540,S01(t,T-(b.d||K.sign.tap),b.d||K.sign.tap),a)}
@@ -107,8 +103,7 @@ const ARMS={
   flanc(c,b,t,X){const T=b.t,p=ez(S01(t,b.from-P3T.appel.flanc,.5))*(1-S01(t,T-.03,.12)),fo=.55*Math.pow(Math.max(0,Math.min(t,T)-b.from),2),G=sPt(X.S,X.T,.55,.05);if(p>0){X.front.push(()=>{/* aspiration : feuillets, lettres et givre entrent vraiment dans la gueule du flanc */
         for(let i=0;i<150;i++){const r=rn(i*31+7),x0=-30+r()*460,y0=70+r()*380,u=(((X.T+fo)*(.6+.35*r())+r())%1),e=Math.pow(u,1.5),an=(1-e)*1.1*(i%2?1:-1),dx=(x0-G[0])*(1-e),dy=(y0-G[1])*(1-e),x=G[0]+dx*Math.cos(an*.35)-dy*Math.sin(an*.35),y=G[1]+dx*Math.sin(an*.35)+dy*Math.cos(an*.35),a=p*Math.sin(Math.min(1,u*5)*Math.PI/2),s=lp(1.15,.12,e);c.globalAlpha=a;if(i%3===0)glyph(c,x,y,7*s+1,u*6,FROST(.9),i);else if(i%3===1)leaf(c,x,y,u*9+i,s,PAPER[i%4],true);else rim(c,[[x,y],[x-dx*.12,y-dy*.12]],FROST(.6),1.6*s+.4);c.globalAlpha=1}})}
     X.front.push(()=>{const e=t-T;if(e>0&&e<.5){hitRing(c,G,e/.5,130,'214,236,250');NS3.eclabousse(c,G[0],G[1],e,20,300,53)}})},
-  larme(c,b,t,X){const T=b.t0||b.t,t0=T-1.72;if(t<t0)return;const ch=T-CH,A=[538,190],u=S01(t,t0,ch+.12-t0),k=ez(u),q=charge(b,t),g=q?S01(t,q.a,q.d):0,f=fonce(b,t,T),x=lp(lp(A[0],SU[0],k)-14*g,VX+20,f),y=lp(lp(A[1],SU[1],k)+8*g+Math.sin(X.T*3)*3,HY-70,f),v=b.res==='rate'?1-S01(t,T,.05):q?aV(t,q):1;
-    X.front.push(()=>{if(v>.03)pearl(c,x,y,17*(.25+.75*v)*Math.min(1,v*6),X.T);if(q)vortex(c,t,q,'encre',{src:[x-6*v,y+6],r:15});if(b.res==='rate')NS3.eclabousse(c,VX+20,HY-60,t-T,20,300,63)})},
+  larme(c,b,t,X){VTX4.p3(c,b,t,X,{morceau,star8,pearl,sPt,eclabousse:NS3.eclabousse,m:'encre'})},
   gicle(c,b,t,X){const T=b.t,O=[500,HY+6],m=sPt(X.S,X.T,.05,.4);X.front.push(()=>{const u=S01(t,T-.66,.16);if(u>0&&u<1)pearl(c,lp(m[0],O[0],u),lp(m[1],O[1]-8,u),14,X.T);NS3.eclabousse(c,O[0],O[1]-4,t-(T-.5),26,320,61)});const u=S01(t,T-.5,.5);ondeEncre(c,t<T?u:1+ (t-T),O,X)},
   livre(c,b,t,X){const T=b.t,i=b.i||0;if(t<T-1||t>T+.55)return;const up=ez(S01(t,T-1,.45)),st=Math.pow(S01(t,T-.22,.22),1.7),e=t-T,bx=lp(lp(560,512+i*10,up),SH[0]+146,st)+(e>0?90*ez(S01(e,.1,.5)):0),by=lp(lp(480,292-i*12,up),SH[1]-8,st)+(e>0?320*e*e:0),op=e<0?lp(.15+.75*ez(S01(t,T-.75,.45)),.05,Math.pow(S01(t,T-.08,.08),2)):.05+.5*e,m=sPt(X.S,X.T,.06,.6);
     X.front.push(()=>{if(e<0){const L=[];for(let j=0;j<=12;j++){const q=j/12;L.push([lp(m[0],bx,q),lp(m[1],by,q)+Math.sin(q*Math.PI)*22+Math.sin(q*12+X.T*9)*2])}c.save();c.globalAlpha=up;rim(c,L,FROST(.5),4);rim(c,L,'#071126',2.6);c.restore()}
@@ -119,8 +114,7 @@ const ARMS={
   mach(c,b,t,X){X.front.push(()=>mors(c,t-b.t))},
   queue(c,b,t,X){const T=b.t,s=S01(t,T-.14,.34),al=t>T-.14?1-S01(t,T+.25,.45):0;crete(c,s,al,false,{h:30,ice:1});X.front.push(()=>{crete(c,s,al,true,{h:34,ice:1});NS3.eclabousse(c,VX+40,HY+4,t-T,16,260,71)})},
   tempete(c,b,t,X){TOUR3.tempete(c,b,t,X,gueule2(X.S,X.T))},
-  etoile(c,b,t,X){const T=b.t0||b.t,t0=T-1.7;if(t<t0-.7)return;const m=sPt(X.S,X.T,.06,.5),bl=sPt(X.S,X.T,.5,0);X.front.push(()=>{if(t<t0){const u=S01(t,t0-.7,.7);star8(c,lp(bl[0],m[0],ez(u)),lp(bl[1],m[1],ez(u)),10+14*u,X.T*1.5,.35+.6*u);return}
-      const ch=T-CH,k=ez(S01(t,t0,ch+.12-t0)),q=charge(b,t),gl=q?S01(t,q.a,q.d):0,f=fonce(b,t,T),x=lp(lp(m[0]-10,SU[0],k)-14*gl,VX+20,f),y=lp(lp(m[1],SU[1],k)+8*gl,HY-70,f),v=b.res==='rate'?1-S01(t,T,.05):q?aV(t,q):1;if(v>.03){for(let i=1;i<6;i++)star8(c,x+i*13*(1-k),y-Math.sin(i+X.T*4)*6,(9-i)*v*(1-k),i,.6);star8(c,x,y,(30+3*Math.sin(X.T*8))*(.15+.85*v)*Math.min(1,v*6),X.T*1.6,1)}if(q)vortex(c,t,q,'etoile',{src:[x,y],r:12})})},
+  etoile(c,b,t,X){VTX4.p3(c,b,t,X,{morceau,star8,pearl,sPt,eclabousse:NS3.eclabousse,m:'etoile'})},
   /* souvenirs : on ne fait rien, la lanterne les boit. Le trait se dévide en fil d'or jusqu'à la flamme, sans boule ni vortex */
   souv(c,b,t,X){const T=b.t,t0=T-2.2;if(t<t0-.5)return;const k=ez(S01(t,t0,2.1)),g=ez(S01(t,t0-.5,.7)),Q=[VX+142,HY-118],x=lp(600,Q[0],k)+Math.sin(X.T*1.1)*4,y=lp(378,Q[1],k)-Math.sin(k*Math.PI)*46;
     X.books.push([600,412,74,ez(S01(t,t0-.7,.4))*(1-ez(S01(t,t0+.9,.4)))]);X.front.push(()=>bu(c,b.im,x,y,(26+24*k)*g,g,t-T,X))},
@@ -168,7 +162,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced();
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
   if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
-  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;GE3.requin(Rq,sg,t);
+  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;GE3.requin(Rq,sg,t);VTX4.secoue(Rq,sg,t);
   /* caméra et secousses ; le premier plan reste fixe */
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   let z=1;if(touche){const e=t-Th;z+=K.cam.z*(e<0?.35*ez(S01(t,C.t,Th-C.t)):e<K.cam.att?.35+.65*e/K.cam.att:Math.exp(-(e-K.cam.att)*4.6))}if(R)z+=.03*ez(S01(t,.3,1))*(1-ez(S01(t,sg.beats[0].t,.8)));
@@ -197,7 +191,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   c.save();if(v.flip!==1){const f=Math.abs(v.flip)<.15?.15*Math.sign(v.flip||1):v.flip;c.translate(VX,0);c.scale(f,1);c.translate(-VX,0)}
   const w2=LB.drawWatcher(c,VX,HY,v.pose,T,Object.assign({id:1,k:v.k},v.opt));if(w2&&w2.lx!=null&&v.flip===1){wo.lx=w2.lx;wo.ly=w2.ly}
   if(v.blockT>0){c.save();c.globalAlpha*=v.blockA;LB.drawBlock(c,VX,HY,v.blockT,.9);c.restore()}c.restore();
-  if(v.dome>0)LB.drawDome(c,VX,HY,{a:v.dome,t:T,warn:v.domeWarn});
+  domeC4(c,VX,HY,v.dome,T);
   for(const f of X.front)f();if(sg.walk)ENT3.devant(c,t,T);
   if(Rq)for(const b of sg.beats)if(b.k==='croc'){RATE=b.res==='rate';mors(c,t-b.t);RATE=false}
   if(gt-S.g3.touche<.7)blesse(c,gt-S.g3.touche);
@@ -241,11 +235,11 @@ function luneDraw(c,t,T){W_.adv=0;const k=LU;W_.bites=3;W_.crack=1;const f=S01(t
   hero(c,T,{pose:t>k.jaws[1]&&t<snap+1.4||t>k.roar[0]&&t<k.roar[1]?'block':'idle',lamp:1,glow:.6});c.restore();voidFront(c,T);vign4(c,.6);}
 const fig=o=>{o.beats=o.beats||[];if(o.contre)o.th=o.contre.t+K.hit[o.contre.k];const m=o.w;W_.adv=m==='adv'?1:0;if(!o.draw&&m!=='arch')o.keys=track(o);W_.adv=0;return o};
 const A_='arch';
-const seg=(w,beats,ck,o)=>{const e=pose(beats),Tc=e+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
+const seg=(w,beats,ck,o)=>{const e=pose(beats),d=beats[beats.length-1],Tc=(!d||SEUL.test(d.k)?e:Math.max(d.t+.4,e-P3T.serre))+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
 const trSeg=()=>({w:A_,beats:[],len:PL_T.tr.d-1.1,draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}});
 /* ---------- ce que la logique demande ---------- */
 /* série perdue : plus de contre, la figure va au bout */
-function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t;sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=Tc+suite;sg.gain=null;refait(sg)}
+function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t,d=sg.beats[sg.beats.length-1],fin=Math.max(d.t+TAIL[d.k],d.t+suite,d.t+(TAIL[sg.entier]||0));sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=fin;sg.gain=null;refait(sg)}
 const refait=sg=>{W_.adv=sg.w==='adv'?1:0;if(sg.w!=='arch')sg.keys=track(sg)};
 /* souvenir renvoyé : il part de la garde à cet instant, le reste de la figure se décale d'autant */
 function renvoie(sg,b,t){const d=t-b.t+TAIL.souvTap-TAIL.souv,L=sg.beats;for(const q of L.slice(L.indexOf(b)+1)){q.t+=d;if(q.from!=null)q.from+=d}b.k='souvTap';b.t=t;if(sg.contre){sg.contre.t+=d;sg.th+=d}sg.len+=d;refait(sg)}

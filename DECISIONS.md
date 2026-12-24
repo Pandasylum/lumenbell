@@ -183,3 +183,29 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre IV, intro et outro animées : dix plans refaits, un point de fuite par plan, novices derrière une table fermée, flamme offerte au Scribe ; textes, durées et musique inchangés · docs/decisions/2026-12-23-c4-films.md
 - 2026-12-23 · Chapitre II, mort de la Sans-Fond animée et codée : 13,8 s, elle s'accroche au Phare, tombe, rampe vers le Veilleur, se rompt ; la lumière volée monte au ciel · docs/decisions/2026-12-23-mort-sans-fond.md
 - 2026-12-23 · Chapitre II, intro et outro animées et codées, durées et textes inchangés ; le Cerf du dernier plan est celui du Chapitre III, assemblé depuis ses sources · docs/decisions/2026-12-23-c2-intro-outro.md
+- 2026-12-23 · Chapitre II, blessures codées : deux états par boss, gardés jusque dans les défaites et le Phare ; quatre bras tranchés chez la Sans-Fond, les deux du bord restent entiers pour sa mort · docs/decisions/2026-12-23-c2-blessures-code.md
+- 2026-12-23 · Mémoire des calques rendue plus tôt (menus, titres, Phare, chef des Égarés), image inchangée ; les combats ne sont pas plus lourds qu'avant les animations · docs/decisions/2026-12-23-memoire-calques.md
+- 2026-12-23 · Sons des sorts, contres et rages recalés sur les nouvelles images, C1 à C4 : deux sons muets corrigés, vagues du Chapitre II en eau, six sons par dixième de seconde au lieu de quatre · docs/decisions/2026-12-23-sons-des-sorts.md
+- 2026-12-23 · Grammaire des sorts en une page : à chaque image son geste, le vortex toujours sur la même suite, la durée d'un tenir ; valable du C1 au C7 · docs/GRAMMAIRE-SORTS.md
+- 2026-12-23 · Chapitre I, souffle (phases I et III) : bouclier levé = protégé, la fenêtre courte propre au souffle est retirée · docs/decisions/2026-12-23-c1-souffle.md
+- 2026-12-23 · Chapitre II, tenirs : le sort passe sur le dôme et continue, le dôme se brise à chaque raté, trop tard = touché ; vagues de la Voix et de l'Ancien à tenir, leçon « tenir » sur la première vague de larmes · docs/decisions/2026-12-23-c2-tenirs.md
+- 2026-12-23 · Chapitre IV, tenirs et vortex : le dôme se brise à chaque raté dans les trois phases, le long flot de pages tourne, étoile et ombre tournent autour du Veilleur, l'encre du requin passe par-dessus le dôme · docs/decisions/2026-12-23-c4-tenirs.md
+- 2026-12-23 · Chapitre III, tenirs : le dôme se brise à chaque raté, le brame et la charge passent par-dessus le dôme, pétales et débris tournent autour du Veilleur, la boule du chef fait un vrai vortex (contact 0,45 s plus tard) · docs/decisions/2026-12-23-c3-tenirs.md
+- 2026-12-23 · Tenirs et vortex, gardés pour tous les chapitres : règle commune `LB.tenir`, un robot (`tests/tenirs.js`) joue chaque tenir de six façons, le chapitre modèle naît conforme ; 1 s de calme au début de toutes les phases · docs/decisions/2026-12-23-controle-tenirs.md
+- 2026-12-24 · Terrain d'entraînement : la cour des novices s'ouvre depuis le tutoriel, neuf gestes à essayer sur un mannequin, « Rester en place » devient « Feinte », succès « Souvenir de jeunesse » · docs/decisions/2026-12-24-entrainement.md
+- 2026-12-24 · Tableau des temps des sorts, C1 à C4 : page où Kevin change un temps, revoit le sort et copie ses changements · docs/decisions/2026-12-24-tableau-des-temps.md
+- 2026-12-24 · Rythme commun à tous les chapitres : 2,4 s après un contre, 1,2 s après un raté, 0,9 s entre deux coups d'un sort, même étourdissement ; souffle du C1 rapide à garde réduite, annonces de la Voix raccourcies · docs/decisions/2026-12-24-rythme-commun.md
+- 2026-12-24 · Cour d'entraînement : Vharos plus jeune surveille le novice au pied de la tour, réagit à ses gestes, ne parle pas et ne sursaute jamais · docs/decisions/2026-12-24-vharos-cour.md
+- 2026-12-24 · Facile jamais moins de répit que Normal (C4 phase III, après un raté) · docs/decisions/2026-12-24-facile-repit.md
+- 2026-12-24 · Esquive : le Veilleur recule et revient par vrais pas, deux petits appuis avant sa garde, bottes qui ne glissent plus ; durée, distance et fenêtre inchangées · docs/decisions/2026-12-24-esquive-jambes.md
+- 2026-12-24 · Accessibilité : sous la ligne touchée, une petite boucle montre l'effet du réglage (hub et chapitres) · docs/decisions/2026-12-24-apercu-accessibilite.md
+- 2026-12-24 · Version démo à part, coupée après la phase I du II, écran d'achat → docs/decisions/2026-12-24-version-demo.md
+- 2026-12-24 · C2 : le Veilleur entre en phase III derrière la coque proche, cloche tombée dégagée ; l'ancre au sol de la phase II a son épaisseur et son ombre · docs/decisions/2026-12-24-c2-arrivee-ancre.md
+- 2026-12-24 · Cadence à 120 Hz : le temps écoulé décide, plus une image sur deux ; nom du boss et sons préparés par petites parts · docs/decisions/2026-12-24-saccades-cadence.md
+- 2026-12-24 · C1 : une seule fin, de la main du Colosse à l'outro sans noir, plan des tours retiré, carte allégée sur la dernière image · docs/decisions/2026-12-24-c1-fin-continue.md
+- 2026-12-24 · Icône Android : dessin 60 % plus grand, sans titre ; celle du .exe ne change pas · docs/decisions/2026-12-24-icone-app.md
+- 2026-12-24 · Tutoriel : « Tenir » montre la vague de la Voix à la place du rayon du Phare · docs/decisions/2026-12-24-tutoriel-tenir.md
+- 2026-12-24 · Facile plus doux : appui raté 0,81 s, boss relance à 3 s / 1,8 s → `docs/decisions/2026-12-24-facile-plus-doux.md`
+- 2026-12-24 · Cinématiques en vidéo essayées au C1 puis retirées : trop de contraintes ; les fins I et II y gagnent un départ en un seul mouvement · docs/decisions/2026-12-24-cinematiques-video.md
+- 2026-12-24 · Chapitre III : le décor de la phase I se prépare au menu, plus d'écran figé au départ · docs/decisions/2026-12-24-c3-ouverture.md
+- 2026-12-24 · Phases II et III à débloquer, par difficulté ; une difficulté ouvre le menu des phases ; version d'essai « Tout ouvert » · docs/decisions/2026-12-24-choix-phase.md

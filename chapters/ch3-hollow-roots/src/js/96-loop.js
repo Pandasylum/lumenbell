@@ -21,7 +21,9 @@ function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
-  if(!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}
+  if(!$('menu').hidden){const neuf=!film&&LB.mem.screen()!=='menu';LB.mem.enter(film||'menu');LB.still.reset();
+    if(neuf&&S.mode==='menu'&&INTRO3.seen())phaseQuiVient(1);   /* au menu, sans combat à reprendre : le décor de la phase I se prépare (LB.prep) */
+    return}
   LB.mem.enter(film||'p'+(S.ph||1));   /* écran courant pour LB.mem : les calques qui ne servent pas à cette phase sont libérés (reconstruits à la demande) */
   if(!S.paused&&!LB.impact.hold(dt))gt+=dt;   /* arrêt sur image du coup porté (LB.impact, shared/js/27-impact.js) */
   if(!S.paused){update(dt);sfxStep()}
@@ -29,7 +31,7 @@ function loop(now){
   /* tests : window.__lbTest.skip = n ne dessine qu'une image sur n (le bot simule des centaines de secondes ; le dessin y coûte presque tout le temps) */
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
-LB.menu.mount(CHAPTER,{onDiff:dk=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);startRun(dk)},
+LB.menu.mount(CHAPTER,{onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);enterPhase(n,{first:true})}else startRun(dk)},
   onIntro:()=>{LB.audio.ensure();INTRO3.replay()},onOutro:()=>{LB.audio.ensure();OUTRO3.replay()},
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
 /* crochet de test (tests/ch3-p1.js) : seulement si la page de test le pose avant le chargement */

@@ -75,10 +75,13 @@ async function mesure(b,html,id,seules){
   const scenes={
     async menu(o){await o.pg.waitForTimeout(T.charge);await avance(o.pg,1500);const ms=await o.pg.evaluate(n=>__sq.chrono(n),T.images);await debut(o.pg);const pal=[];for(let i=0;i<4;i++){await avance(o.pg,500);pal.push(await vue(o.pg))}return fin(o,2*HZ,pal,ms)},
     ...Object.fromEntries([1,2,3].map(ph=>['phase'+ph,async o=>{const {pg}=o;
-      await clic(pg,'#menu [data-diff=normal]');await avance(pg,300);
+      await clic(pg,'#menu [data-diff=normal]');await clic(pg,'#mphP [data-ph="1"]');await avance(pg,300);
       if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
       let go=false;for(let i=0;i<400&&!go;i++){go=await clic(pg,'#go');if(!go){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250)}}
       if(!go)throw new Error('le combat ne démarre pas');
+      /* l'image du combat a les proportions de l'arène dès l'ouverture, sans attendre un resize (vraie largeur du canvas, celle que LB.ailes cache au chapitre) */
+      const et=await pg.evaluate(()=>{const c=document.getElementById('c'),l=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c);return c.offsetWidth/c.offsetHeight/(l/c.height)});
+      if(Math.abs(et-1)>.02)errs.push('phase'+ph+' : image étirée à '+Math.round(et*100)+' % en largeur');
       await pg.waitForTimeout(T.charge);await avance(pg,1500);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],t0=T.combat/6;
       for(let i=0;i<6;i++){for(let t=0;t<t0;t+=500){await pg.keyboard.down('Space');await avance(pg,T.pas);await pg.keyboard.up('Space');await avance(pg,500-T.pas)}pal.push(await vue(pg))}
       return fin(o,T.combat*HZ/1000,pal,ms)}])),
@@ -106,11 +109,17 @@ async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déj
     await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('scènes, '+nom+' : '+e.message));
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
     const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),dit=(ok,m)=>{if(!ok)errs.push('scènes, '+nom+' : '+m)};
-    for(const d of boutons){await pg.evaluate(d=>document.querySelector('#menu [data-diff='+d+']').click(),d);await avance(pg,300)}
+    for(const d of boutons){await pg.evaluate(d=>{document.querySelector('#menu [data-diff='+d+']').click();if(d==='normal')document.querySelector('#mphP [data-ph="1"]').click()},d);await avance(pg,300)}
     await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
     if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
-    else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue')}
-    else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await pg.evaluate(()=>document.querySelector('#skip').click());await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await masque(),'interface encore masquée après la scène')}}
+    else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');dit(await pg.evaluate(()=>__dedans("(typeof S==='undefined'?R||Q||G:S).mode"))==='play','l\'entrée se joue en Épreuve')}
+    else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s);
+      /* pause pendant la scène, puis « Passer » : une seule fenêtre à la fois */
+      await pg.keyboard.press('p');await avance(pg,100);await clic('#skip');await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await vu('#pause'),'la pause reste ouverte sous la carte');dit(!await masque(),'interface encore masquée après la scène');
+      /* menu ouvert en combat, fenêtre quittée : pas de pause sous le menu */
+      await clic('#go');await avance(pg,900);await clic('#menuBtn');await avance(pg,200);await pg.evaluate(()=>window.dispatchEvent(new Event('blur')));await avance(pg,100);dit(!await vu('#pause'),'la pause s\'ouvre sous le menu');
+      /* « Réessayer » de la pause ouverte pendant une scène : le combat qui suit garde ses barres */
+      await clic('#menu [data-diff=normal]');await clic('#mphP [data-ph="1"]');await avance(pg,600);await pg.keyboard.press('p');await avance(pg,100);if(await vu('#pause')){await clic('#pRetry');await avance(pg,1500);dit(!await masque(),'interface masquée pendant le combat après « Réessayer »')}}}
     await ctx.close()}
   return errs}
 
@@ -123,7 +132,7 @@ async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : au
     await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('fins, '+nom+' : '+e.message));
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
     const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
-    for(const d of boutons){await clic('#menu [data-diff='+d+']');await avance(pg,300)}
+    for(const d of boutons){await clic('#menu [data-diff='+d+']');if(d==='normal')await clic('#mphP [data-ph="1"]');await avance(pg,300)}
     try{for(const [k,ph,abat,derniere,att] of F.fins){const dit=(ok,m)=>{if(!ok)errs.push('scène '+k+', '+nom+' : '+m)};
       if(ph){await dedans(F.va(ph));await avance(pg,300)}
       /* jusqu'au combat : entrée passée, carte validée */
@@ -147,4 +156,4 @@ async function sons(b,fichiers){const pg=await b.newPage(),R={};
       const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
       return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
   await pg.close();return R}
-module.exports={mesure,sons};
+module.exports={mesure,sons,copie};

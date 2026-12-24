@@ -6,7 +6,7 @@
 //   debloquee, bouton Outro, record affiche, intro non rejouee) ; anciennes cles jamais effacees.
 // - Ecriture : seulement dans les cles lb-* ; aide memorisee d'une difficulte a l'autre au Chapitre I (coupee la ou elle
 //   est masquee, sans toucher a lb-help) ; un choix fait dans un chapitre est vu par l'autre (meme origine file://).
-// - Chapitre II : migration db-unl, db-best-<mode> vers lb-ch2-unl, lb-ch2-best-<mode>, frise des phases (toujours ouverte, 000).
+// - Chapitre II : migration db-unl, db-best-<mode> vers lb-ch2-unl, lb-ch2-best-<mode>, frise des phases (LB.phases : 1 = fermée).
 // Hors ligne. Sortie attendue : errs []
 const fs=require('fs'),path=require('path');const launch=require('./launch');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html')};
@@ -38,11 +38,11 @@ const CH1=[
 // cas propres au Chapitre II (anciennes cles pn-*, db-* ; frise des phases)
 const CH2=[
  {nom:'ch2 anciennes cles seules',set:{'pn-lang':'en','db-optSnd':'0','db-optMus':'0','db-optHelp':'1','db-unl':'2','db-best-tn':'123.5'},
-  want:{lang:'en',snd:false,mus:false,help:true,locked:'000'},
+  want:{lang:'en',snd:false,mus:false,help:true,locked:'001'},
   keys:{'lb-lang':'en','lb-snd':'0','lb-mus':'0','lb-help':'1','lb-ch2-unl':'2','lb-ch2-best-tn':'123.5','pn-lang':'en','db-unl':'2'}},
  {nom:'ch2 nouvelles cles prioritaires',set:{'lb-lang':'fr','pn-lang':'en','eb-lang':'en','lb-ch2-unl':'3','db-unl':'1','lb-snd':'1','db-optSnd':'0'},
   want:{lang:'fr',snd:true,locked:'000'},keys:{'lb-lang':'fr','lb-ch2-unl':'3','lb-snd':'1'}},
- {nom:'ch2 aucune cle : frise ouverte',locale:'fr-FR',set:{},want:{locked:'000'},keys:{'lb-ch2-unl':null}},
+ {nom:'ch2 aucune cle : phase I seule',locale:'fr-FR',set:{},want:{locked:'011'},keys:{'lb-ch2-unl':null}},
 ];
 const state=ch=>()=>{const q=s=>document.querySelector(s),o={lang:document.documentElement.lang,snd:((id)=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input'),v=+i.value;g.click();return v>0})('snd'),mus:((id)=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input'),v=+i.value;g.click();return v>0})('mus'),help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on};   // cases retirees : roue de reglages (#mGear, #lbSet)
  if(q('#mphM [data-diff=trial]')){const t=q('#mphM [data-diff=trial]');o.trial=t.getAttribute('aria-disabled');o.outro=!q('#outroBtn').hidden;
@@ -65,7 +65,7 @@ for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>[
  await ctx.close()}
 // Chapitre I : intro deja vue (ancienne cle) -> Normal lance la carte de la phase I sans cinematique
 {const c={nom:'intro vue',set:{'eb-intro':'1'}};const {ctx,pg}=await open(b,'ch1',c);
- await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(300);
+ await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);
  const cine=await pg.evaluate(()=>!document.getElementById('cine').hidden);console.log('ch1 intro vue : cinematique',cine);
  if(cine)errs.push('ch1 intro vue (eb-intro) : la cinematique se rejoue');await ctx.close()}
 // Chapitre I : aide memorisee d'une difficulte a l'autre ; Difficile et Epreuve la verrouillent (case desactivee, Off, lb-help intact : decision 2026-11-04-aide-difficile) ;
@@ -73,7 +73,7 @@ for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>[
 {const c={nom:'aide'};const {ctx,pg}=await open(b,'ch1',c);
  await pg.evaluate(()=>((id,v)=>{const g=document.getElementById('mGear');g.click();document.querySelector('#lbSet [data-id='+id+'] [data-v='+v+']').click();g.click()})('help',true));
  const r=[];for(const d of ['easy','hard','normal']){await pg.evaluate(()=>{const m=document.getElementById('menuBtn');if(m&&m.offsetParent)m.click()});
-  await pg.evaluate(d=>document.querySelector('#mphM [data-diff='+d+']').click(),d);await pg.waitForTimeout(200);
+  await pg.evaluate(d=>{document.querySelector('#mphM [data-diff='+d+']').click();document.querySelector('#mphP [data-ph="1"]').click()},d);await pg.waitForTimeout(200);
   r.push(await pg.evaluate(()=>({help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on,key:localStorage.getItem('lb-help')})))}
  console.log('ch1 aide',JSON.stringify(r));
  const want=[{help:true,key:'1'},{help:false,key:'1'},{help:true,key:'1'}];   // Facile, Difficile (verrouille, Off, cle intacte), Normal

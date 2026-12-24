@@ -13,8 +13,11 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. */
-const Q_T={tail:.85,fall:[.55,.9]};   /* fall : écart entre deux rochers du cri */
+/* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. sol : durée, à la fin du dernier sort, du retour vers la première image de sa défaite (DEPART). */
+const Q_T={sol:.8,tail:.85,fall:[.55,.9],   /* fall : écart entre deux rochers du cri */
+  cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:.7,hurt:.55};   /* cri : avant le dernier assaut ; roar : premier rocher du cri (instant, part de hasard) ; fin : du dernier coup à la fin du sort ; gap : entre deux sorts du dernier assaut ; fail, hurt : pause après un raté, un contre */
+/* contres : instant du coup porté et fin (s, depuis le début du contre) ; lus aussi par les gestes (27-gestes.js) */
+const Q_CN={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}};
 function qNew(){LB.feats.phase(1,2,featRun());
   return{mode:'intro',t:0,time:0,lt:0,bl:{},php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
@@ -30,7 +33,7 @@ function setPhaseUI(n){
     player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
   cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
-function combat2(){Q.mode='play';Q.boss.wait=.6;Q.wo=1;Q.speed=320}
+function combat2(){Q.mode='play';Q.boss.wait=T.calme;Q.wo=1;Q.speed=320}
 function finEntree2(){LB.scene.fin();combat2();if(!RUN.on)showLore(2)}
 function beginP2(noLore){
   if(RUN.on&&G&&G.mode==='won'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,G.php);RUN.st[1]={p:G.blocks,h:G.grabs,f:G.pfs||0}}
@@ -40,7 +43,6 @@ function beginP2(noLore){
   hud();
 }
 function qBurst(x,y,n,cols){for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(80,380),L=rand(.3,.7);addSpark((R||Q).sparks,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:300,life:L,max:L,col:cols[i%cols.length],sz:rand(2,5)})}}
-function qFloat(txt,x,y,col,sz,life){txt=ono(txt);if(!txt)return;(R||Q).floats.push({txt,x,y,col,sz:sz||26,life:life||.9,max:life||.9})}
 function qFlameBurst(x,y,big,mega){
   (R||Q).fbs.push({x,y,t:0,big:big||1});
   /* Le cri (son et mot) part avec l'impact, à côté de la tête du Colosse ; la voix dépend de la force du coup et de sa vie restante. mega = cri de la foudre. */
@@ -62,12 +64,12 @@ function qPick(){
   Q.n=(k===Q.last)?Q.n+1:1;Q.last=k;
   return k;
 }
-function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}
+function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=reprise(Q)}
 function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
-    qRage(1.3,'chain');
+    qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
     if(n>Q.rn){Q.rn=n;if(n>=2)Q.rage2=true;qRoar(n>=2?_('RAGE!','RAGE !'):_('ENRAGED','ENRAGEMENT'),n)}
@@ -85,16 +87,16 @@ function qRage(dur,after){
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
-  const hits=d.hits.map(h=>({k:h.k,at:h.at,ok:null,done:false}));
+  const court=!Q.chain&&DIFF.court&&DIFF.court[kind];
+  const hits=d.hits.slice(0,court||d.hits.length).map(h=>({k:h.k,at:h.at,ok:null,done:false}));
   const nt=Q.enraged?(DIFF.q2&&Q.rage2?2:1):0;
   let L=hits[hits.length-1].at;
   /* Difficile : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais au dernier assaut, jamais deux sorts de suite */
   const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;
   if(feu){L+=FEU.gap;hits.push({k:'fire',at:L,ok:null,done:false})}
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
-  Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
+  Q.atk={kind,t:0,hits,end:L+Q_T.fin,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
 /* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
@@ -102,7 +104,7 @@ function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
-  const hits=[];let tt=.9+rand(0,.2);
+  const hits=[];let tt=Q_T.roar[0]+rand(0,Q_T.roar[1]);
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
@@ -136,13 +138,14 @@ function qHurt(k){
   }
 }
 function qAtkStep(dt){
-  const a=Q.atk;a.t+=dt;
-  for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  const a=Q.atk;a.t+=dt;sortSon(a);
+  for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;qResolve(h);if(Q.mode!=='play')return}}
+  if(DEPART.k(2)&&!a.sol){a.sol=true;LB.parfait.fin()}
   if(a.t>=a.end)qAtkEnd();
 }
 function qAtkEnd(){
   const a=Q.atk,b=Q.boss,ok=a.miss===0||a.kind==='roar'; /* un caillou touché coûte une vie mais ne casse pas la chaîne finale */
-  Q.atk=null;
+  Q.atk=null;if(!ok)repart(Q,'rate',a.t-a.hits[a.hits.length-1].at);
   if(Q.chain){
     if(!ok)Q.chainMiss=true;
     if(Q.chainMiss){Q.chain=null;b.s='fail';b.t=0;return}
@@ -162,7 +165,7 @@ function qCounter(k){
 }
 function qFinal(){
   /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
-  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
+  RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
@@ -178,13 +181,13 @@ function qDamage(k){
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
   if(c.rg)ripSound(c);
-  const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
+  const sp=c.rg?DG.rip[c.rg]:Q_CN[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
   }
-  if(!c.hit&&c.t>=sp.hit){c.hit=true;qDamage(c.k)}
-  if(c.t>=sp.end){if(c.rg)Q.rend=c.rg;Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
+  if(!c.hit&&c.t>=sp.hit){c.hit=true;if(!c.rg)repart(Q,'ok');qDamage(c.k)}
+  if(c.t>=sp.end){if(c.rg){Q.rend=c.rg;repart(Q,'rate')}Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function qBoss(dt){
   const b=Q.boss;b.t+=dt;
@@ -192,15 +195,15 @@ function qBoss(dt){
     case 'idle':if(b.t>=b.wait)qTurn();break;
     case 'rage':if(b.t>=b.dur){if(b.after==='chain'){qChainNext()}else qLaunch(qPick())}break;
     case 'atk':qAtkStep(dt);break;
-    case 'gap':if(b.t>=.55)qChainNext();break;
+    case 'gap':if(b.t>=Q_T.gap)qChainNext();break;
     case 'cn':qCnStep(dt);break;
-    case 'fail':if(b.t>=1.0)qIdle();break;
-    case 'hurt':if(b.t>=.55)qIdle();break;
+    case 'fail':if(b.t>=Q_T.fail)qIdle();break;
+    case 'hurt':if(b.t>=Q_T.hurt)qIdle();break;
   }
 }
 function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}
 function qLayout(){
-  const t=Q.t;
+  
   let bx=QB[0],by=QB[1],hx=QH[0],hy=QH[1];
   by+=Math.sin(Q.time*2)*7; /* le Colosse vole ; le Veilleur se tient sur son bloc */
   bx+=Q.recoil*20;
@@ -231,7 +234,7 @@ function qStep(dt){
   if(Q.endIn>0){Q.endIn-=dt;if(Q.endIn<=0)qEnd()}
   qLayout();
   if(Q.hitstop>0){Q.hitstop-=dt;hud();return}
-  const p=Q.pl;LB.hero.step(p,dt,{gesture:'dodge'});
+  const p=Q.pl;LB.hero.part=1;LB.hero.step(p,dt,{gesture:'dodge'});
   if(Q.mode==='intro'){finPas(E2_SON,Q.t-dt,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
   Q.speed=320;
   if(Q.mode==='play')qBoss(dt);

@@ -5,7 +5,7 @@
    bolt    crackling round the lamp for `tell` s, then `fly`; one lamp at a time (left, right, left...), `gap` s between two starts;
    beam    lamp dark `dark` s, then it lights up slightly for `cone` s (no dotted cone), sweep `D` s (hold), `after` later;
    chunk   dust `dust` s, then the stone flies `fly` s; salvo of 2-3 stones, `gap` between two impacts;
-   spike   (reworked: the swirl was unreadable) corals shoot out of the ground one after the other from the tower to the Watcher's feet (`corals` of them, the front advances in `tell` s), the spike bursts out where the front arrives; one wave per spike, 3 spikes at seq s from the first ("tap... tap-tap");
+   spike   (reworked: the swirl was unreadable) corals shoot out of the ground one after the other from the tower to the Watcher's feet (the front advances in `tell` s), the spike bursts out where the front arrives; one wave per spike, 3 spikes at seq s from the first ("tap... tap-tap");
    night   rage 1: lamps out, each lights `lit` s before it fires, n bolts `gap` apart;
    morse   rage 2 (Hard): long (a short beam, hold) - short - short (a bolt, tap), reps times, `gap` between signals;
    cross   Part 2 beam, two sweeps, `dark` s of black between them;  anchor  sweep (hold), `rel` s to release, the chain rings as the anchor lifts (`lift` s), then the blow (tap);
@@ -15,28 +15,29 @@
    direct  the last counter of Part 2 kills at once (no riposte shot before)
    dazzle  final rage of Part 1 (code name, never shown): n sweeps (hold) that the Watcher absorbs; the last counter sends the light back at the central
            lighthouse, which breaks (the usual KO, then the transition to Part 2: phaseCleared) */
-/* learning the hold (decision of 8 Nov 2026, exception to the rule "no timing outside the tables"; nothing else is touched): in the levels of `on`, the FIRST beam of
-   the fight stops `lead` s before it reaches the Watcher and moves on only once the dome is fully shown (held); it then glides over the dome without damage.
-   It waits as long as it takes; played until its first success (LB.lecon). Hard: unchanged. */
-const BEACON_LEARN={on:{easy:true,normal:true,hard:false},lead:.1};
-/* gauge of the action button in phase III (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity */
+/* gauge of the action button (drawn in code by wardRing, inside the button): `w` px frame of colour `col` at `base` opacity (the hold is available), bar that loads with the dome at `fill` opacity */
 const WARD_RING={w:2,col:'120,200,255',base:.45,fill:.38};
 const BEACON_FX={
   bolt:{tell:.8,fly:.15,gap:1.0},
   beam:{dark:.3,cone:.7,D:1.2,after:.35},
-  chunk:{dust:.7,fly:.6,gap:1.05},   // salvo per difficulty: PHARE_DIFF
-  spike:{tell:.8,after:1.0,corals:9},   // seq (the spikes after the first) per difficulty: PHARE_DIFF
+  whip:{tell:.9,after:.3},
+  chunk:{dust:.7,fly:.6,gap:1.05,after:.25},   // salvo per difficulty: PHARE_DIFF
+  spike:{tell:.8,after:1.0},   // seq (the spikes after the first) per difficulty: PHARE_DIFF
   /* night (refonte 1 Dec 2026): dive = s of the plunge before the first lamp prowls, calm = s after the last bolt, sweep = the beam skimming the water (hold), wall = the wall of water (hold,
      crossing like the wave: ts before it leaves, D to cross); rise = s the tower takes to come back up (drawing). n bolts and `lit` per difficulty: PHARE_DIFF */
   night:{gap:1.0,dive:1.1,calm:.3,rise:.6,sweep:{dark:.2,cone:.5,D:1.2,after:.25},wall:{ts:.7,D:1.4,after:.4}},
-  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
-  cross:{},   // dark between the two sweeps per difficulty: PHARE_DIFF
-  anchor:{rel:.4,lift:.8},
+  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.35,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
+  /* Part 2, gathered here on 24 Dec 2026 with the values they had in 47-p3-form2-logic.js: ring `gap` between two rings, `tell` (x tell), `fly`, next attack `after` the last throw;
+     cross, anchor (its sweep), reform: `tell` before the sweep, `D` to cross, `after`; reform: `ts` s between the pull and the sweep, `fall` s for the pieces to land */
+  ring:{gap:.34,tell:.5,fly:.45,after:1.35},
+  cross:{tell:.75,D:1.25,after:.7},   // dark between the two sweeps per difficulty: PHARE_DIFF
+  anchor:{tell:.9,D:1.25,rel:.4,lift:.8,after:.45},
+  reform:{tell:.9,ts:.35,D:1.5,fall:.5,after:.7},
   bell:{tl:.75,ta:1.3,step:.28,tail:.1,after:.6},   // blows and span (= (blows-1) x step + tail) per difficulty: PHARE_DIFF
-  shard:{glow:1.2,blast:{easy:.4,normal:.6,hard:.6}},
+  shard:{glow:1.2,blast:{easy:.4,normal:.6,hard:.6},after:.5},
   sonic:{first:.8,d0:.5,fly:.7},   // n and shrink per difficulty: PHARE_DIFF
-  rain:{pattern:[.55,.55,.3,.8,.55,.45],fall:.7,back:.55},   // rage 1 Part 2: n small bells per difficulty (PHARE_DIFF.rain); `back` = s of the return flight to the Phare (visual only)
-  glas:{g0:.6,k:1.16,pre:.7,fall:.5},
+  rain:{pre:.5,pattern:[.55,.55,.3,.8,.55,.45],fall:.7,leave:.15,back:.55},   // rage 1 Part 2: n small bells per difficulty (PHARE_DIFF.rain); `back` = s of the return flight to the Phare (visual only)
+  glas:{g0:.6,k:1.16,pre:.7,fall:.5,vu:.7,leave:.1,last:{t0:.2,ta:1.9,tb:2.5,after:3}},   // a knell is seen falling `vu` s at least (24 Dec 2026: a tap blow leaves .7 s, in every chapter); last: the held one, counted from the last tap
   /* rages of Part 2 (refonte 1 Dec 2026): gulf = rage 1, the Gulf: `open` s (x tell) of the mouth opening, then the pull held `hold` s (real s, a hold length), the mouth snaps at its end;
      the 3 bells spat back: spit[i] = s from the previous one (from the snap for the first), each `climb` s in her body then `fly` s of flight (tap); next attack `after` later.
      wheel = rage 2 (Hard), after the round of bells (rain above): `form` s (x tell) for the round to close into a wheel, then it rolls onto the Watcher, held `hold` s */
@@ -61,9 +62,9 @@ const COUNTER3={col:'255,246,204',lampOut:1};
 /* ring = rings of the tower thrown in Part 2 [before, after the first rage]; storm = rings fired by the side lanterns in the bell storm (Part 2): number of elements only, the rhythm stays Normal's (decision of 1 Dec 2026: Easy 3 and 3, too many before) */
 /* Facile : moins de coups rapides dans un sort (anneaux 2, tempête 2, pluie 4, onde 2-3), rythme du Normal (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
 const PHARE_DIFF={
-  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.5},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
-  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
-  hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.3},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
+  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
+  normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
+  hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 /* COMBOS of the Phare (decision of 17 Nov 2026, docs/decisions/2026-11-17-phare-c2-equilibrage.md): size of the series of spells (one counter each) per difficulty, part (1 = form I, 2 = form II)
    and stage (0 before the first rage, 1 after). Each entry lists the sizes the draw picks from at random, all equiprobable: [1,2] = a single spell or a combo of 2, one time in two;
    [2,3] = always a combo, 2 or 3 spells, heads or tails. Easy: no combo. No speed multiplier: the rhythm inside a spell and between spells stays Normal's. */

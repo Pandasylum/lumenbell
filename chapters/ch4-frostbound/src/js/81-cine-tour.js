@@ -4,7 +4,7 @@
    E : les pièces des films sont composées une fois pour toutes sur 1300 unités (960 et deux ailes de 170), quel que soit l'écran ; celles de la terrasse gardent la largeur de l'écran (K4.E).
    Finesse : kM(m, z), jamais plus que l'image du film ne montre (LB.CINE_T.kCoarse sur téléphone), z étant l'agrandissement du plan. */
 const CI=(()=>{
-const {R,T,V,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,brise,forme,rangs,neige,glacons,cristal,voile,tour}=K4,E=170,B4=K4.B,D=LB.da,FX=LB.fx;
+const {R,T,V,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,brise,forme,rangs,neige,glacons,cristal,voile}=K4,E=170,B4=K4.B,D=LB.da,FX=LB.fx;
 const papier=['#13294c','#2f5076','#6189a5','#a5c4cd','#dfe8de','#fdf9e8'];
 Object.assign(R,{papier,encre:['#03060f','#0c1830','#1d3a63','#4b7196'],cuir3:['#150f1e','#3a2430','#6a4242','#a9786a','#e3c4a8'],verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4'],main:['#132338','#33586f','#6a92a4','#a6c8d0','#e4f2ea'],
   cendre:['#101118','#25262f','#454550','#6f6e78','#a3a2a8','#d5d6d8','#f2f3f1'],suie:['#0b0a0d','#1a171b','#322b2e','#544a4a','#82746e','#b5a89e'],loin5:['#34353f','#50505a','#74727a','#9b979a','#c0bab6','#e6e0d6']});
@@ -59,7 +59,7 @@ function tourIV(g,z){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const
 const piton4=()=>LB.cacheLayer(300,240,c=>{c.translate(150,14);V.piton(c,{w:66,h:220,y:0,n:10,seed:17,side:1,R:R.pierre,fond:'#86b9cf'});neige(c,-62,64,4,12,19,1)},{jet:true,k:kM(1.2)});
 /* le pont de la phase I, vu de côté : tablier de pierre, garde-corps ajouré, gardiens et réverbères ; arches et piles qui plongent. Bout droit (la porte) en x = 0 */
 const PL4=640;
-const pont4=()=>LB.cacheLayer(PL4+10,300,c=>{c.translate(PL4,70);const W0=-PL4,r=rn(7),span=92;
+const pont4=()=>LB.cacheLayer(PL4+10,300,c=>{c.translate(PL4,70);const W0=-PL4,span=92;
   for(let x=-50;x>W0-span;x-=span){/* pile à deux faces, arche au-dessus */rangs(c,forme([[x-11,14],[x+9,14],[x+7,230],[x-9,230]]),[x-11,14,20,216],10,12,()=>.24,x*-1,{bruit:.08});poly(c,[[x+4,14],[x+9,14],[x+7,230],[x+3,230]],T('pierre',.74));poly(c,[[x-15,20],[x+13,20],[x+9,32],[x-11,32]],T('pierre',.4))}
   const p=new Path2D();p.moveTo(W0,0);p.lineTo(4,0);p.lineTo(4,28);for(let x=-50+4;x>W0-span;x-=span){p.lineTo(Math.min(4,x+span-15),44);const a=Math.min(4,x+span-15),b=x+9;p.quadraticCurveTo((a+b)/2,-6,b,44);p.lineTo(b-24,44)}p.lineTo(W0,44);p.closePath();
   rangs(c,p,[W0,0,PL4+6,46],9,18,(x,y)=>.42-y*.004,61,{bruit:.1});c.save();c.clip(p);c.strokeStyle=T('pierre',.86);c.lineWidth=2;for(let x=-50+4;x>W0-span;x-=span){const a=Math.min(4,x+span-15),b=x+9;c.beginPath();c.moveTo((a+b)/2,19);c.quadraticCurveTo((a+b)/2-(a-b)*.3,20,b+1,44);c.stroke()}c.restore();

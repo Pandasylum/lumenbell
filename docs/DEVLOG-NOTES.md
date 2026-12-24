@@ -482,3 +482,48 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C4 : l'intro et l'outro vivent. Une lettre se perd dans la neige, un novice s'endort sur sa copie, la lanterne gèle jour après jour ; à la fin le Veilleur offre sa flamme au Scribe, et le gel boit la page ligne à ligne.
 - C2 : la mort de la Sans-Fond est entièrement refaite. Fendue par la foudre, elle s'accroche au Phare, la cloche cède sous elle, elle rampe vers le Veilleur et lève un dernier bras. La lumière qu'elle avait volée monte au ciel ; il ne reste qu'une flaque d'encre et ses crocs.
 - C2 : l'intro et l'outro s'animent. Un pêcheur tire sa barque, la mer reprend une rame, une lumière traverse le beffroi ; au matin une mouette se pose sur l'épave, une Flèche se brise, et le vrai Cerf du Chapitre III sort de la brume.
+- C2 : les trois boss sortent vraiment abîmés de chaque rage. Le miroir et la robe de la Voix cèdent, l'Ancien perd les tôles de son bras puis son torse s'ouvre, la Sans-Fond laisse des bras et un morceau de son dôme ; ils gardent ces plaies jusqu'à leur mort.
+- Tous les chapitres : chaque sort s'entend au moment où on le voit partir. Les vagues du Chapitre II roulent et se brisent, chaque contre de la phase III du Chapitre IV a sa matière, et plus aucun son ne saute quand tout arrive en même temps.
+- C1 : relancer la phase depuis la pause pendant une scène ne fait plus disparaître les barres de vie ; la pause ne reste plus ouverte derrière une carte ou le menu.
+- Le jeu rend plus vite la mémoire des menus et des titres une fois refermés : moins de risque de saccade au début d'un combat sur téléphone. Rien ne change à l'image.
+- C1 : la jambe du Colosse ne se détache plus quand il ramène sa boule. C3 : le nuage devant la lune se fond dans le ciel au lieu d'être coupé net. C4 : en Épreuve, le combat commence tout de suite, sans la scène d'entrée.
+- C1 : le souffle du Colosse ne traverse plus un bouclier encore levé. Tant que tu le vois devant toi, il te protège, comme contre tous les autres coups.
+- C2 : les rayons, les vagues et les ancres passent maintenant par-dessus le dôme et continuent leur route. Relâché trop tôt ou levé trop tard, le dôme se brise et le sort touche.
+- C2 : on apprend à tenir dès la Voix, sur la vague de larmes qui ouvre le combat ; les vagues de l'Ancien se tiennent aussi.
+- C4 : l'étoile volée, l'ombre de la Sentinelle et l'encre du requin entourent le Veilleur. Tiens : le dôme les absorbe, une boule grossit ; relâche quand elle tremble, elle repart dans la tête du boss.
+- C4 : le dôme se brise à chaque raté, et le sort se referme sur toi. Le long flot de pages des Frères tourne maintenant autour de toi.
+- C3 : le brame du Cerf est un vrai souffle qui passe sur ton dôme, et sa charge arrive dans une tempête de fleurs. Ses bois s'arrêtent au bord du dôme, plus dans ton visage.
+- C3 : la boule du chef tourne autour de toi au bout de sa chaîne ; tiens, elle remplit le vortex, relâche et elle repart dans sa tête. Un raté brise toujours le dôme.
+- C1 : une seconde pour respirer avant la première attaque de la Fonderie et du Clocher, comme dans les autres chapitres.
+- C4 : bouton gardé en avance, le dôme absorbe l'étoile et l'ombre dès qu'elles t'entourent ; pris trop tard ou jamais relâché, il éclate.
+- Tutoriel : un bouton « S'entraîner » ouvre une vieille cour où un jeune novice répète ses gestes sur un mannequin de paille. Choisis le geste, choisis la difficulté, recommence autant que tu veux.
+- La cour vit sa vie : deux chats, un corbeau, une musique à elle. Et un nouveau succès pour ceux qui y passent.
+- 24 déc. 2026 · C2, entrée de la Voix : quand sa silhouette passe derrière la verrière, son œil brille dans le miroir et ses éclats tournent autour d'elle.
+- 24 déc. 2026 · C2, phase III : la partie pouvait se figer si tu blessais la Sans-Fond, partais dans une autre phase, puis revenais la blesser ; c'est réparé.
+- 24 déc. 2026 · C1 : sur un écran plus large que le 16:9, le combat n'est plus étiré à l'ouverture. La lune est ronde, le Colosse a ses vraies proportions, et le décor va jusqu'aux bords.
+- 24 déc. 2026 · Écran large : au C1, plus de personnages en double au début d'une fin de phase, et la queue du Colosse reste entière quand il est touché. Au C2, l'ancre du Phare reste entière quand il plie.
+- 24 déc. 2026 · Même rythme dans les quatre chapitres : après un contre ou un coup reçu, le boss repart après le même temps partout, et les coups d'un même sort s'enchaînent mieux, surtout au Chapitre IV.
+- 24 déc. 2026 · Le souffle de feu du Colosse est un sort rapide : il vient plus vite, la garde tient moins longtemps, et le bouclier se brise si tu le lèves trop tôt.
+- 24 déc. 2026 · Un coup reçu n'en entraîne plus un autre malgré toi (grêle de braise, morse du Phare, boule du chef), et les vagues de la Voix ne se croisent plus.
+- 24 déc. 2026 · Un double appui sur « Commencer » ne te renvoie plus au début du Chapitre I.
+- 24 déc. 2026 · Accueil : le bouton Commencer n'apparaît plus gris avant de prendre son habillage.
+- 24 déc. 2026 · Terrain d'entraînement : un maître surveille le jeune Veilleur depuis le coin de la tour. Il approuve, soupire, et se caresse la barbe quand tu enchaînes bien.
+- 24 déc. 2026 · Accessibilité : une petite animation montre ce que change chaque réglage quand tu le touches.
+
+- Au hub, la musique arrive dès l’appui sur « Commencer ».
+
+- Démo (en préparation, rien en ligne) : une version à part avec le hub, le Tutoriel et le Chapitre I, sans rien du reste dans ses fichiers.
+- 2026-12-24 · En Facile, au Scribe et au Grand Blanc, un sort raté laisse au moins autant de temps pour se reprendre qu’en Normal · docs/decisions/2026-12-24-facile-repit.md
+- 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
+- 24 déc. 2026 · Démo : après le Pont de Cendres, on affronte la Voix, puis un écran propose d'acheter le jeu ou de revenir aux tours. Le jeu complet ne change pas.
+- 24 déc. 2026 · Chapitre II : le Veilleur sort de derrière l'épave en arrivant aux récifs, le premier faisceau glisse sur son dôme, et l'ancre couchée dans la cale a enfin son poids et son ombre.
+- 24 déc. 2026 · Tutoriel : pour apprendre à tenir, on voit maintenant la vague de larmes de la Voix passer par-dessus le dôme.
+- 24 déc. 2026 · Chapitre I, Clocher : le souffle du Colosse sort de sa gueule et traverse la cour jusqu'au Veilleur, au lieu d'apparaître d'un coup devant lui.
+- 24 déc. 2026 · Sur les écrans à 120 Hz, les scènes et les combats défilent d'un pas régulier : les petites saccades, comme à l'entrée de la Voix, devraient disparaître.
+- 24 déc. 2026 · Chapitre III : le combat des Égarés commence tout de suite, sans image figée après « Commencer ».
+- En Facile, un appui raté se rattrape plus vite, le boss attend un peu plus avant d'attaquer de nouveau, et cinq sorts ont un coup de moins.
+- 24 déc. 2026 · Chapitre I : la fin ne s'arrête plus trois fois. La caméra s'approche de l'anneau dans la main du Colosse, le jour se lève dessus, et la carte de fin se pose sur la dernière image de l'histoire.
+- 24 déc. 2026 · Sur le téléphone, l'icône du jeu montre le Veilleur en grand, sans le titre.
+- 24 déc. 2026 · Chapitre I : à la fin des phases I et II, le combat s'enchaîne avec la défaite du Colosse d'un seul mouvement, sans image qui saute.
+- 24 déc. 2026 · Une phase s'ouvre quand on a battu celle d'avant ; la battre en Difficile l'ouvre aussi en Normal et en Facile. En choisissant sa difficulté, on choisit maintenant sa phase. Les phases déjà atteintes restent ouvertes.
+- 24 déc. 2026 · Menu des réglages : sur une petite fenêtre, son fond couvre maintenant toutes les lignes, et les barres grises de Windows ont disparu.

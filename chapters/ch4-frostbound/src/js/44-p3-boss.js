@@ -1,6 +1,6 @@
 /* ---------- P3 : le Grand Blanc ---------- */
 Object.assign(K4.R,{encre:['#030817','#081634','#122c58','#2a5684','#6b9dbb','#dcf0ee'],peau:['#0b2044','#1b446f','#3d759c','#74a9c0','#b4d6da','#f2faee'],os:['#234a72','#5486a4','#94bcc8','#cfe4e2','#fbfdf2']});
-const GB4=(()=>{const {R,T,cristal,neige,glacons,ligne,brise,poly,B,lisse,forme,lg,voile}=K4,kM=m=>Math.min(LB.dpr*1.15,m||2);
+const GB4=(()=>{const {T,cristal,ligne,brise,poly,B,lisse,forme}=K4,kM=m=>Math.min(LB.dpr*1.15,m||2);
 /* ---------- la plume d'encre : rachis pâle, barbes une à une, bord de fuite déchiré ---------- */
 const rach=u=>{const v=1-u;return[v*v*.02+2*v*u*.15+u*u*.55,-(2*v*u*.74+u*u*.99)]},fuite=u=>{const P=VANE.slice(4);let i=1;while(i<P.length-1&&P[i][0]<lp(.52,1,u))i++;const a=P[i-1],b=P[i],x=lp(.52,1,u),k=(x-a[0])/(b[0]-a[0]);return[x,lp(a[1],b[1],k)]};
 const plume=(L,Hh,dp,n)=>LB.cacheLayer(L*1.3,Hh+dp+16,c=>{c.translate(L*.12,Hh+8);const P=(q,dx,dy)=>[q[0]*L+(dx||0),q[1]*Hh+(dy||0)],r=rn(n+7);
@@ -16,7 +16,7 @@ const plume=(L,Hh,dp,n)=>LB.cacheLayer(L*1.3,Hh+dp+16,c=>{c.translate(L*.12,Hh+8
   B(c,null,[0,-Hh,L,Hh],16,T('encre',.95,.12),n*3,-.9,L*.16,L*.014)},{k:kM(2)});
 /* ---------- le corps ---------- */
 const TOP=[[-12,-1],[4,-14],[24,-28],[52,-42],[90,-55],[132,-65.5]],LIP=[[-8,4],[13,7],[30,14],[52,19],[72,23],[88,28]];
-const contour=()=>{const t=TOP.slice(),b=[];for(let i=15;i<=50;i++){const u=i/50;t.push([u*SL,-hw(u)])}for(let i=50;i>=12;i--){const u=i/50;b.push([u*SL,hw(u)*.82])}b.push([98,45],[91,34]);return[t,[...t,...b,...LIP.slice().reverse()]]};
+const contour=()=>{const t=TOP.slice(),b=[];for(let i=15;i<=48;i++){const u=i/50;t.push([u*SL,-hw(u)])}for(let i=48;i>=12;i--){const u=i/50;b.push([u*SL,hw(u)*.82])}b.push([98,45],[91,34]);return[t,[...t,...b,...LIP.slice().reverse()]]};
 const lipAt=u=>{const x=lp(-4,86,u);let i=1;while(i<LIP.length-1&&LIP[i][0]<x)i++;const a=LIP[i-1],b=LIP[i];return[x,lp(a[1],b[1],(x-a[0])/(b[0]-a[0]))]};
 /* une dent : grande, unique rang, flanc de lune et flanc d'ombre, pointe claire */
 const dent=(c,x,y,dx,dy,w,v)=>{const l=Math.hypot(dx,dy),nx=-dy/l*w,ny=dx/l*w,bx=x+dx*.55+nx*.25,by=y+dy*.55+ny*.25;poly(c,[[x-nx,y-ny],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy],[x+dx*.5-nx*.72,y+dy*.5-ny*.72]],T('os',.34+v));poly(c,[[x-nx*.1,y-ny*.1],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy]],T('os',.8+v))};

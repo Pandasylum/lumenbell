@@ -11,7 +11,7 @@ function hideCard(){LB.card.hide()}
 function playCine(id,k,cb){
   const fk=S.mode==='ko'&&(id===2||id===1)&&k==='out';   // phase I: the final blow runs into the death without a cut (particles, shake and the Voice's pose go on)
   LB.pause.hide();MUSIC.stop();S.phase=id;resetCine(S);if(!fk)S.parts=[];S.cine={k,t0:gt};S.cineCb=cb;S.mode='cine';S.paused=false;
-  S.tfBurst=S.tfFlash=S.tfAnch=false;S.tfId=(S.tfId||0)+1;S.flashT=-9;if(!fk)S.shake=0;
+  S.flashT=-9;if(!fk)S.shake=0;
   hideCard();hud();MUSIC.bed(id);   /* entrée de phase : pas de musique, seulement l'ambiance (comme le C3) ; le morceau part au bouton Commencer */
   if(!LB.scene.joue(id+k,endCine,S.d.trial))endCine();
 }
@@ -36,7 +36,7 @@ function replayPrologue(cb){if(PRO.playing())return;const keep={gt,t0:S.proT0,pa
   S.proT0=gt;S.parts=[];S.cineDone={};MUSIC.stop();if(LB.audio.music)MUSIC.score('musique-intro');
   PRO.replay(()=>{gt=keep.gt;S.proT0=keep.t0;S.parts=keep.parts;S.cineDone=keep.done;MUSIC.bedStop();if(!$('menu').hidden)setTheme(4);cb&&cb()})}
 const learnFresh=()=>({th:null,suite:null,first:false});
-function resetPhaseState(){LB.parfait.reset();Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,koV:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,post:null,rust:null,murC:0,murT:null,p4glas:null,ble:[],wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
+function resetPhaseState(){LB.parfait.reset();Object.assign(S,LB.rageState.fresh(),{frz:null,frzOff:null,koV:null,shardGone:null,room:null,trace:null,presK:0,presR:null,rpA:0,rpFlip:0,reA:0,peA:0,angerShown:false,roarT:-9,roarD:0,hide:null,walkLegs:null,bodyBob:0,threats:[],pat:null,cnt:null,koShown:false,koBurst:false,deadShown:false,broken:0,ecPhi:0,holding:false,pulse:0,domeT0:null,pl:newPl(),fat:null,holdEnd:-9,tenir:false,brise:null,domeBurst:null,post:null,rust:null,murC:0,murT:null,p4glas:null,ble:[],wounds:0,woundT:-9,woundTs:[],glasN:0,lastCombo:false,echoes:[],still:0,hitstop:0,flashHit:0,recoil:0,rings:[],bossHurtT:null})}
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase (rang gpOf : 1 la Voix, 2 le Roi de rouille, 3 le Phare) */
 const featRun=()=>({dk:S.dk==='easy'?'easy':S.d.hard?'hard':'normal',trial:!!S.d.trial});
 function enterPhase(id,o){o=o||{};LB.feats.phase(2,gpOf(id),featRun());
@@ -97,7 +97,8 @@ function startRun(dk,noPro){
   hideMenu();hud();
   if(noPro||S.d.trial||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
 }
-function jumpPhase(gp){if(S.d.trial||S.mode==='menu')return;const id=ORDER[gp-1],dk=S.dk;$('pause').hidden=true;S=fresh(dk);S.full=false;S.cineDone={};enterPhase(id,{first:true})}
+function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};enterPhase(ORDER[gp-1],{first:true})}   // a phase chosen in the menu or on the frieze
+function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}
 function showMenu(){
   DA2.enter('menu');   // the graphic planes of the fight are freed on the way back to the menu
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;

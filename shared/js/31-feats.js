@@ -88,6 +88,7 @@ LB.FEATS=[
  {id:"V-tale",grp:"V",g:"tale",t:{en:"Once Upon a Time",fr:"Il était une fois"},h:{en:"Some stories are best heard to the end.",fr:"Certaines histoires s’écoutent jusqu’au bout."},c:{en:"Watch every chapter’s intro and outro without skipping.",fr:"Regarde l’intro et l’outro de chaque chapitre sans les passer."}},
  {id:"V-cafe",grp:"V",g:"tasse",t:{en:"Coffee Break",fr:"Pause café"},h:{en:"The boss can wait.",fr:"Le boss attendra."},c:{en:"Leave a fight paused for one minute.",fr:"Laisse un combat en pause pendant une minute."}},
  {id:"V-tortue",grp:"V",g:"tortue",t:{en:"Slow and Steady",fr:"Rien ne sert de courir"},h:{en:"Rush the lantern, and it turns red.",fr:"La lanterne rougit quand on la presse."},c:{en:"Press too early 5 times in the same phase.",fr:"Appuie trop tôt 5 fois dans la même phase."}},
+ {id:"V-cour",grp:"V",g:"cour",t:{en:"The Good Old Days",fr:"Souvenir de jeunesse"},h:{en:"A yard, a branch, one very small flame.",fr:"Une cour, une branche, une toute petite flamme."},c:{en:"Land one move in the training yard.",fr:"Réussis un geste dans la cour d’entraînement."}},
  {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."},c:{en:"Ring all seven towers in a single visit to the hub.",fr:"Fais sonner les sept tours en une seule visite du hub."},s:1}
 ];
 {
@@ -197,7 +198,7 @@ LB.feats={state(){return read()},
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
   lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
-  won(chap,n,o){o=o||{};
+  won(chap,n,o){o=o||{};LB.phases.gagne(RUN.dk,n);   // ouvre la phase suivante
     if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
     if(chap===1&&n<=3&&!RUN.help&&!helpOn()){flag('nohelp'+n);const f=read().n;if(f.nohelp1===1&&f.nohelp2===1&&f.nohelp3===1)LB.feats.unlock('1-grown')}   // sans aide, tous modes ; une phase gagnée reste acquise
     if(o.hp===1)LB.feats.unlock('V-thread');

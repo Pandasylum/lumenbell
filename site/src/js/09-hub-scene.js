@@ -159,7 +159,7 @@ function chaude(fc){if(lan[fc])return lan[fc];const vp=geo.vp,S=vp.s,x=vp.x+fc*6
 const DAL2=['#0d1226','#1a2241','#2f3b61','#53628e','#8f9cc6','#dde5fa'],MUR2=['#070914','#0e1328','#1a2241','#303c62','#6d7ba8','#e3eafc'];
 let RP2=null;
 function bastion(){const vp=geo.vp,hz=geo.hz,S=vp.s,vx=geo.mx,Yp=vp.y,m=46*S,mg=26,P=(X,f,h)=>[vx+(X-vx)*f,hz+(Yp-hz-(h||0))*f];
-  const F=[.86,.905,.95,1,1.055,1.12],X1=vp.x+150*S,q0=rn(37),bord=F.map((f,i)=>X1+[-18,10,-4,22,2,14][i]*S*.8);
+  const F=[.86,.905,.95,1,1.055,1.12],X1=vp.x+150*S,bord=F.map((f,i)=>X1+[-18,10,-4,22,2,14][i]*S*.8);
   const Xg=vx-(vx+60)/F[0]-m,pas=m*1.35;
   /* dalles : cb(quadrilatère, x, y, rangée) */
   const dalles=cb=>{for(let j=0;j<F.length-1;j++){const xe=Math.min(bord[j],bord[j+1])+(j%2?6:-4)*S;for(let X=X1-Math.ceil((X1-Xg)/pas)*pas-(j%2)*pas*.5;X<xe;X+=pas){const z=Math.min(X+pas,xe);if(z-X<pas*.16)continue;const p=[P(X+1.2,F[j]),P(z-1.2,F[j]),P(z-1.2,F[j+1]),P(X+1.2,F[j+1])];p[2][1]-=1.4;p[3][1]-=1.4;if(p[1][0]<-60)continue;cb(p,(p[0][0]+p[1][0]+p[2][0]+p[3][0])/4,(p[0][1]+p[2][1])/2,j)}}};
@@ -316,4 +316,4 @@ function peint(){
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
-return{draw,cote}})();
+return{draw,cote,amas,bancN}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */

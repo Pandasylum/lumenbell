@@ -1,7 +1,7 @@
 /* ---------- phase II : signes au sol, coups de glace, contres (planche docs/planches/c4-p2-da.html, bouton Après) ----------
    Le signe dit le geste. Partie 1, l'ombre de la lame : elle s'allonge (bloquer), balaie en arc (sauter), s'étale en flaque (tenir), se détache et rampe (tenir puis relâcher). Partie 2, les mêmes formes en givre.
    Le froid : kit G4. Le chaud (contres) : LB.fx. Aucun contour autour d'un sort : la matière seule. */
-const SO4=(()=>{const {T,TAU,cl,lp,rn,poly,brise,ligne,lisse,cristal}=K4,{S01,P2,PP,fillP}=O2,FX=LB.fx,{SX}=P2G,GY=VY,PX=VX,ez=es,NU='#04102c',GF='#c9f0f2',FEU3=['#d4501f','#ffb45c','#fff3cf'],FROID3=['#3f96bf',GF,'#fbfff6'];
+const SO4=(()=>{const {T,TAU,lp,rn,poly,brise,ligne,lisse,cristal}=K4,{S01,P2,PP,fillP}=O2,FX=LB.fx,{SX}=P2G,GY=VY,PX=VX,ez=es,NU='#04102c',GF='#c9f0f2',FROID3=['#3f96bf',GF,'#fbfff6'];
 /* ---------- éclats, chocs ---------- */
 const pointe=(c,x,y,h,lean)=>{if(h<1)return;c.save();c.translate(x,y+2);c.rotate((lean||0)*.6);G4.gPt(c,Math.abs((x*7+y)|0),0,2,h/44,1);c.restore()};
 const glacon=(c,x,y,a,l)=>G4.dEclat(c,x,y,a,l/23);
@@ -18,7 +18,7 @@ function couperet(c,st,k,big){if(k<=0)return;const z=big?1.5:1;surLame(c,st,()=>
 const L_=P2G.lame,bout=s=>{const a=Math.PI+.56-1.12*s;return[SX+410*Math.cos(a),GY+2+66*Math.sin(a)]},arc=(a,b,n)=>Array.from({length:n+1},(x,i)=>bout(lp(a,b,i/n)));   /* l'arc que suit la pointe de la lame fauchée */
 const filet=(c,P,al)=>{const g=c.globalAlpha;if(al!=null)c.globalAlpha=al;fillP(c,PP(P),NU);c.globalAlpha=g};   /* l'ombre de la fusée, de l'armure jusqu'au signe */
 /* bloquer : l'ombre de l'épée s'allonge jusqu'à ses pieds */
-function ombreLame(c,p,a){if(p<=0||a<=0)return;const x0=560,x1=lp(500,258,ez(p)),y0=407,y1=lp(410,418,p),g=c.globalAlpha,P=[[x0+56,403],[x0+6,404],[x0+3,394],[x0-7,394],[x0-9,403],[lp(x0,x1,.6),lp(403,y1-6,.6)],[x1+22,y1-7],[x1-10,y1+1],[x1+22,y1+7],[lp(x0,x1,.6),lp(412,y1+6,.6)],[x0-11,412],[x0-11,422],[x0-1,422],[x0+4,411],[x0+56,411]];
+function ombreLame(c,p,a){if(p<=0||a<=0)return;const x0=560,x1=lp(500,258,ez(p)),y1=lp(410,418,p),g=c.globalAlpha,P=[[x0+56,403],[x0+6,404],[x0+3,394],[x0-7,394],[x0-9,403],[lp(x0,x1,.6),lp(403,y1-6,.6)],[x1+22,y1-7],[x1-10,y1+1],[x1+22,y1+7],[lp(x0,x1,.6),lp(412,y1+6,.6)],[x0-11,412],[x0-11,422],[x0-1,422],[x0+4,411],[x0+56,411]];
   c.globalAlpha=g*a*.92;fillP(c,PP(P),NU);c.globalAlpha=g*a;brise(c,P.slice(4,9),'#86cfe0',1.8);brise(c,P.slice(8,11),'#2b77a8',1.4);if(p>.05)FX.etoile(c,x1-8,y1,7+9*p,4,.2,'#fbfff6',.3);c.globalAlpha=g}
 /* sauter : elle balaie en arc ; givre : la même forme, partie de ses pieds */
 function ombreArc(c,p,a,givre){if(p<=0||a<=0)return;const e=ez(p),A=arc(0,.5*e,8),g=c.globalAlpha,b=A[A.length-1];c.globalAlpha=g*a;if(!givre)filet(c,[[560,404],[560,411],[L_[0],L_[1]+4],[L_[0],L_[1]-4]]);fillP(c,PP([[L_[0],L_[1]+3]].concat(A.slice().reverse(),[[L_[0],L_[1]-3]])),givre?'rgba(134,207,224,.72)':'rgba(4,16,44,.9)');

@@ -1,6 +1,6 @@
 /* Gestes de combat du Phare : la Sans-Fond conduit sa tour. Tout part des menaces (instants, points d'impact, vol des anneaux : ceux du jeu).
    Foudre : elle fait monter la lumière dans ses anneaux jusqu'à la lampe, qui recule au tir. Pièces : un tentacule arrache l'anneau, le lance, le rattrape. Récifs : le poing enfonce le harpon dans le quai. */
-const PHG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur,eclat}=NV,S01=(t,a,d)=>cl((t-a)/d),io=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,out=k=>1-(1-k)**3;
+const PHG=(()=>{const{PI,TAU,cl,lp,G,TX,lueur}=NV,S01=(t,a,d)=>cl((t-a)/d),io=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,out=k=>1-(1-k)**3;
   const NOMS=['rL0','rR0','rL1','rR1','rL2','rR2'],NB=30,W=[0,1].map(()=>new Float32Array(NB*2)),ETAT=[null,null],AVANT=[null,null];
   const QUI=new WeakMap();let base=null;
   const sec=(w,f,k)=>w<=0||w>1.6?0:(w<.05?w/.05:Math.exp(-(w-.05)*k)*Math.cos((w-.05)*f));   // un choc : part d'un coup, revient en oscillant

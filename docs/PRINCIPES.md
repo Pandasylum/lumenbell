@@ -4,7 +4,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 
 ## Cohérence
 - Le Chapitre I fait foi : valeurs de jeu, rythme des attaques, rendu, technique. Tout écart est écrit dans `docs/decisions`.
-- Un besoin commun se code une fois dans `shared/` ; les copies locales sont supprimées. Une mécanique a un seul fonctionnement partout (tenir, relâcher, vortex) : seule la matière change.
+- Un besoin commun se code une fois dans `shared/` ; les copies locales sont supprimées. Une mécanique a un seul fonctionnement partout (`docs/GRAMMAIRE-SORTS.md`) : seule la matière change.
 - Un objet redessiné remplace l'ancien partout : combats, menus, cinématiques, hub. « Reprendre » un objet = reprendre l'ensemble, jamais en recomposer des morceaux. En retouche, partir du jeu actuel et ne changer que le demandé.
 - Une planche ne fait pas foi pour les valeurs communes. Le Veilleur se place comme au C1 (échelle 1, pieds sur le sol du décor, x 230). Un audit d'alignement couvre placements, échelles, sol et HUD, pas seulement le code.
 
@@ -21,24 +21,23 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 - Difficile se distingue par ces valeurs et par un sort plus complexe ou une mécanique par boss, avec modération.
 - Aucune accélération par difficulté ni par rage ; un accélérateur de boss ≠ 1 s'écrit dans `docs/decisions`. Seule exception : la durée d'un contre suit son animation. Planchers d'écart entre impacts : ceux du C1.
 - Rage : elle se relance tant que le boss n'a pas été touché. Une rage validée ne se retouche pas sans Kevin.
-- Leçons en combat (`2026-12-23-lecons.md`) : premier bloquer du C1, premier faisceau du C2, premier relâcher du C3 et du C4 ; Facile et Normal, jamais en Épreuve. Même recette : elle attend la réussite, puis ne revient plus (`LB.lecon`, effacée avec la progression) ; phrase (`LB.consigne`), pointillés (`LB.drawBlockHint`, `LB.drawDomeHint`) et bouton qui bat (`LB.leconBouton`). Aucune pour l'esquive ni le parfait.
+- Leçons en combat (`2026-12-23-lecons.md`) : premier bloquer du C1, première vague de larmes du C2 (phase I, tout premier sort), premier relâcher du C3 et du C4 ; Facile et Normal, jamais en Épreuve. Même recette : elle attend la réussite, puis ne revient plus (`LB.lecon`, effacée avec la progression) ; phrase (`LB.consigne`), pointillés (`LB.drawBlockHint`, `LB.drawDomeHint`) et bouton qui bat (`LB.leconBouton`). Aucune pour l'esquive ni le parfait.
 
 ## Sorts, rages, contres
 - Un sort vient du boss, un geste = une chose qui arrive. Une seule annonce lisible par coup, qui grandit et culmine au coup ; elle dit le geste (taper, tenir, relâcher, ne rien faire), pas seulement le moment, par l'image et par le son. Les éléments de rage (nuit, voile, ronces) sont de l'ambiance, pas une annonce.
 - Attaque du sol : un sillon ou une pousse qui progresse jusqu'au point d'impact, jamais un surgissement d'un coup.
 - Aucune aide ajoutée : ni halo, ni arc, ni anneau, ni repère sur le Veilleur ou sa lanterne. Seule exception : la frise « Aide visuelle » (`LB.cue`), option du joueur, Facile et Normal, éteinte par défaut.
 - Un contre joli et lisible par sort, dans la DA (ambre = Veilleur). Les rages sont ce qu'on rend spectaculaire. L'échec d'un « tenir » est la continuité du sort en cours.
-- Tenir / relâcher : commun (`LB.HERO_T.release`). Tout tenir puis relâcher reprend le vortex du jeu (C3) : il absorbe l'élément réel du sort, dessiné comme en jeu ; la boule tremble et se fend = relâcher. Petite boule pour renvoyer un ennemi, grosse pour absorber. Exception (22 déc. 2026) : le saut chargé du C4 n'a pas de vortex, il ne renvoie rien (`docs/decisions/2026-12-22-saut-charge.md`).
+- Quel geste pour quelle image, vortex, durée d'un tenir : `docs/GRAMMAIRE-SORTS.md`, une page, valable dans tous les chapitres.
 - Fluidité : tout glisse, de l'arrivée du sort au contre.
   - Le dessin réagit au geste à son heure réelle, jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
   - Un projectile suit un trajet continu et touche pile à l'impact : il accélère vers le coup, il n'attend pas devant le Veilleur.
   - Un coup reçu part du point de blocage et glisse jusqu'au Veilleur (≈ 0,14 s) ; un coup bloqué repart loin de lui.
   - Ce qui annonce le moment d'agir arrive exactement à l'ouverture de la fenêtre.
-  - Une tenue garde le temps de recharger : au moins 1,4 s en Normal, 1,5 s en Difficile, entre le coup précédent et son contact.
 - Rythme (`2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
   - Pauses habitées : il prépare ou porte le coup. Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
   - Temps forts communs (`LB.fx.temps`) : caméra resserrée au boss touché et au cri de rage, gerbe de braises au contre. Pendant un zoom ou une secousse, le premier plan du décor ne bouge pas.
-  - Pause entre deux attaques en Facile et Normal : 0,8 à 1,4 s. Dynamiser ne touche ni fenêtres, ni annonces, ni dégâts.
+  - Entre deux attaques, le même temps partout : 2,4 s après l'impact du contre, 1,2 s après un raté ; en Facile 3 s et 1,8 s (`LB.RECUP`, `2026-12-24-rythme-commun.md`, `2026-12-24-facile-plus-doux.md`). Dynamiser ne touche ni fenêtres, ni annonces, ni dégâts.
 - Parfait (0,13 s partout) et critique (`2026-12-19-parfait-critique.md`, `LB.parfait`) : ils se voient et s'entendent sans un mot. Une série entière en parfaits frappe le boss une seconde fois (2 PV). Une leçon ne compte jamais comme parfait.
 
 ## Image et son

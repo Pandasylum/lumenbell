@@ -1,7 +1,7 @@
 /* ---------- la Sentinelle (planche docs/planches/c4-p2-da.html, bouton Après) : une armure de Veilleur vide, soudée au sol par le gel ----------
    SE4 : repère à ses pieds, tournée vers la gauche. Jambes, buste, gel, heaume, épaulières, bras et épée sont cuits une fois ; en direct, seulement leurs places (deux jambes et deux bras sur pivots, l'épée tenue à deux mains).
    Ses blessures sont dans 34-p2-blessures.js, ses gestes dans 34-p2-gestes.js, sa fin dans 35-p2-fin.js. */
-const SE4=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{S01,P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
+const SE4=(()=>{const {T,TAU,cl,lp,lg,poly,B,ligne,brise,neige,glacons,cristal}=K4,{P2,PP,fillP,lerpA}=O2,{SX}=P2G,GY=VY,ez=es,kB=()=>Math.min(LB.dpr,1.6);
 const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
 const HELM=P2('M30 6Q24 -6 29 -24Q32 -54 6 -68Q-18 -76 -30 -60Q-34 -54 -37 -47L-31 -42Q-38 -32 -40 -22Q-38 -6 -30 5Q-20 -1 -10 -2Q8 -4 30 6Z');
@@ -133,7 +133,4 @@ const SIL={w:700,h:520,ox:350,oy:500};
 function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}
 const ombre=(col,k)=>LB.cacheLayer(SIL.w,SIL.h,x=>peint(x,REPOS,0,col),{k,jet:true});
 function nocturne(c,st,bl,a){const e=Q.nuit,x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.width,e.height);x.setTransform(e.width/SIL.w,0,0,e.width/SIL.w,0,0);peint(x,st,bl,'#050e26');const g=c.globalAlpha;c.globalAlpha=g*a;c.drawImage(e,SX-SIL.ox,GY-SIL.oy,SIL.w,SIL.h);c.globalAlpha=g}
-/* l'ombre rampe, tête vers le Veilleur, pieds en fx ; passé xc (le pied du vortex) elle est happée : son bord se déchire en pointe */
-function rampe(c,fx,al,xc){if(al<=0)return;const kx=.6,ky=.2,fy=GY+4,g=c.globalAlpha;c.save();if(xc!=null){const P=[[xc-4,fy]];for(let i=1;i<=6;i++)P.push([xc+i*26-(i%2?7:0),fy-3-i*i*1.7-(i%2?3:0)]);P.push([xc+1200,GY-90],[xc+1200,GY+110]);for(let i=6;i>0;i--)P.push([xc+i*26-(i%2?0:8),fy+3+i*i*1.7+(i%2?0:3)]);c.clip(PP(P))}
-  for(const [e,a,x,y] of [[Q.givre,.8,-5,-2],[Q.ombre,.94,0,0]]){c.save();c.globalAlpha=g*al*a;c.translate(x,y);c.transform(0,ky,kx,0,fx-SIL.oy*kx,fy-SIL.ox*ky);c.drawImage(e,0,0,SIL.w,SIL.h);c.restore()}c.restore()}
 const sol=c=>fillP(c,P2('M560 418L700 420Q820 436 900 474L720 482Q640 452 560 418Z'),'rgba(4,14,40,.42)');

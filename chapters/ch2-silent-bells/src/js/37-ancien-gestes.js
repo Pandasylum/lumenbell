@@ -36,14 +36,14 @@ const AG=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
       const g=.6+.4*i/(N-1),k=cle(d,[[0,0],[.10,1,1],[.17,.92],[.40,0]]),a=.72*g*k*(1+.04*sin(gt*50)),l=86,y=GY+6-(d>.36&&d<.5?2.5*sin((d-.36)/.14*Math.PI):0),px=x+l*.5,cx=px-cos(a)*l*.5,cy=y-sin(a)*l*.5-20*g*sin(Math.PI*c1(d,.02,.36));
       if(k>.03){const X=cx-cos(a)*l*.5,Y=cy-sin(a)*l*.5;poly([[px-6,GY+9],[X+2,Y+5],[X-8*k,GY+9]],'rgba(214,110,26,.75)');poly([[px-18,GY+9],[lp(px,X,.86),lp(cy+sin(a)*l*.5,Y,.86)+7],[X+4,GY+9]],'rgba(255,190,84,.9)');poly([[px-34,GY+9],[lp(px,X,.6),lp(cy+sin(a)*l*.5,Y,.6)+9],[X+16,GY+9]],'#fff2c4')}
       latte(cx,cy,a,l,1,k);CK.bris(x,GY,d,{n:4,dir:-Math.PI/2,ev:1.6,v:210*g,r:3.6,long:1,pal:'bois',pal2:'or',sd:200+i*7,sol:GY+8,lx:50,ly:4})}
-    if(v>=0){/* sous lui, le pont éclate */const X=T.x+16,D=[[-74,-1.05,104,300],[-26,-1.5,128,390],[30,-1.75,118,350],[78,-2.2,96,270]];const w=c1(v,0,.5);glowC(X,GY-20,120,'255,178,80',.8*(1-c1(v,.05,.5)));
+    if(v>=0){/* sous lui, le pont éclate */const X=T.x+16,D=[[-74,-1.05,104,300],[-26,-1.5,128,390],[30,-1.75,118,350],[78,-2.2,96,270]];glowC(X,GY-20,120,'255,178,80',.8*(1-c1(v,.05,.5)));
       for(const[dx,a,l,V]of D){const vx=cos(a)*V*.55,vy=sin(a)*V,g=1250,y=GY-10+vy*v+.5*g*v*v,x=X+dx+vx*v,r=a+Math.PI/2*.2+v*(dx>0?5:-5);if(v<.95)latte(x,Math.min(GY+2,y),y>GY+2?0:r,l*.8,1-c1(v,.75,.95),1-c1(v,.1,.5))}
       for(let i=0;i<7;i++){const s=(i-3)/3,b=1-c1(v,.14,.46),h=(150-40*Math.abs(s))*vif(c1(v,0,.09))*b;if(h>2)poly([[X+s*78-11*b,GY+8],[X+s*98-2,GY-h],[X+s*98+2,GY-h],[X+s*78+11*b,GY+8]],i%2?'rgba(255,196,92,.9)':'rgba(222,122,32,.85)')}
       CK.bris(X,GY-6,v,{n:24,dir:-Math.PI/2,ev:2.2,v:430,r:6.5,long:1,pal:'bois',pal2:'or',sd:61,sol:GY+8,lx:160,ly:6,trait:1});CK.bris(X,GY-60,v,{n:10,dir:-Math.PI/2,ev:2.6,v:260,r:6,pal:'rouille',sd:66,sol:GY+8,lx:60,ly:60})}}
   /* ---- le harpon : le Veilleur lance le sien, relié à sa lanterne ; il se plante dans la cage, puis il hale à son tour ---- */
   const fer=()=>CK.cuit('harponOr',360,100,dans(x=>{x.save();x.translate(150,50);ANCIEN.put2(x,'harpon',0);x.restore();dore(x,360,100)}));
   const HT={arme:.44,tient:.30,tire:.12};
-  function harpoon(M,e,v){const L=lampe(),T=coeur(),D=M.h*HT.arme,R=HT.tient;let x,y,a,al=1,A;const cib=[T.x-26,T.y+4];
+  function harpoon(M,e,v){const L=lampe(),T=coeur(),D=M.h*HT.arme,R=HT.tient;let x,y,a,al=1;const cib=[T.x-26,T.y+4];
     if(e<D){const u=c1(e,0,D);a=lp(-1.1,Math.atan2(cib[1]-(L.y-30),cib[0]-L.x),sm(u));x=L.x-40-26*sm(c1(u,.6,1));y=L.y-34;al=c1(u,.05,.4);M.dep=[x,y,a];for(let i=0;i<5;i++){const q=(u*1.5+i*.2)%1,r=80*(1-q);VS.rub(z=>x+cos(i*1.26+z*1.4)*r*z+cos(a)*40,z=>y+sin(i*1.26+z*1.4)*r*z+sin(a)*40,0,1-q*.4,sin(Math.PI*q),VS.TON.orfin,1.2)}}
     else if(v<R){const w=c1(e,D,M.h),u=w*w*(1.5-.5*w),P=M.dep||[L.x,L.y,0],B=z=>[lp(P[0],cib[0]-126,z),lp(P[1],cib[1]+14,z)-34*sin(Math.PI*z)];const p=B(u),b=B(Math.max(0,u-.02));x=p[0];y=p[1];a=w<.05?P[2]:w<1?Math.atan2(p[1]-b[1],p[0]-b[0]):.10;if(v>=0)a=.10+sin(v*88)*.05*Math.exp(-v*9);if(v<0)for(const s of[-9,0,9])VS.rub(z=>B(z)[0]-60,z=>B(z)[1]+s*(1.2-z),Math.max(0,u-.45),u,1,VS.TON.or,s?.7:1.2)}
     else{const z=v-R,u=c1(z,HT.tire,HT.tire+.26),q=c1(z,0,HT.tire);x=cib[0]-126-4*q+lp(0,-300,u*u);y=cib[1]+14-50*sin(Math.PI*u)+40*u;a=.10-.5*u;al=1-c1(u,.45,1)}

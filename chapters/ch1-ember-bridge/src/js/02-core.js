@@ -8,11 +8,11 @@ const W=960,H=540,DECK=410,PX=250,BX=730;
    depuis les rages (LB.rageHp, LB.hud.marks) ; l'aide visuelle est disponible partout sauf en Épreuve (LB.help) ;
    easy : aides et allègements, repères en cercle, seconde vie de la phase III raccourcie (PV communs de la phase III ; cut3 : coups gardés par sort au Clocher ; une seule rage, sans coup de queue en plus) ;
    hard : rythme, pauses et séries du Normal (docs/decisions/2026-12-19-difficile-c1.md) ; un ajout par boss : double lancer de chaîne (pont), boule de feu qui conclut un sort à distance (Fonderie : FEU), bombe de braise qui conclut un sort à distance (seconde vie du Clocher : BOMBE), rages propres à la seconde vie du Clocher ;
-   fm : fenêtre du souffle ; fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
+   fury2 : séquence de la 2e rage du pont (j = jet, b = souffle) ; q2 : phase II Difficile (cri avec éboulement à chaque rage, second coup de queue à la 2e rage). */
 const DIFFS={
-  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2}},
+  easy:{jets:2,easy:true,fury:{4:5,1:1},cut3:{avalanche:3,charge:2,waves:2},court:{wings:2,greatsword:2,avalanche:2}},   /* court : coups par série ordinaire, ni au dernier assaut ni enchaînée */
   normal:{jets:4,easy:false,fury:{5:5,1:1}},
-  hard:{fm:1,jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
+  hard:{jets:4,easy:false,hard:true,q2:true,fury:{10:5,5:6,1:1},fury2:'jjbjj'}
 };
 /* Boule de feu du Difficile (Fonderie) : elle conclut un sort à distance et fait partie de sa série. gap : s après le dernier coup du sort ; tell : annonce à la gueule (s) ; fly : vol (s) ;
    p : chance par sort, jamais deux sorts de suite ; p2 : sorts qu'elle peut suivre. */
@@ -24,7 +24,7 @@ const BOMBE={apres:{rocks:.1,avalanche:.25,waves:.15,breath:.55},prend:.2,tire:.
 /* instants du geste, en s avant l'explosion : t0 début, t1 main au poitrail, t2 cœur arraché, t3 bras armé, t4 lâcher, t5 premier contact, t6 posée */
 function bombeT(){const B=BOMBE,t6=-B.pose,t5=t6-B.rebond,t4=t5-B.vol,t3=t4-B.lance,t2=t3-B.arme,t1=t2-B.tire;return{t0:t1-B.prend,t1,t2,t3,t4,t5,t6}}
 /* son de l'annonce : au début de l'étoile à la gueule (boule de feu), au lâcher (bombe) */
-function feuTell(a,h){if(h.tl)return;if(h.k==='fire'&&a.t>=h.at-FEU.tell-FEU.fly||h.k==='bomb'&&a.t>=h.at+bombeT().t4){h.tl=true;snd(SPELL_L[h.k])}}
+function feuTell(a,h){if(h.tl)return;if(h.k==='fire'&&a.t>=h.at-FEU.tell-FEU.fly||h.k==='bomb'&&a.t>=h.at+bombeT().t4){h.tl=true;sLaunch(h.k)}}
 for(const k of ['easy','normal','hard'])DIFFS[k].bd=LB.bossDiff(k,'ch1','colossus');
 DIFFS.tn=Object.assign({},DIFFS.normal,{trial:true});DIFFS.th=Object.assign({},DIFFS.hard,{trial:true});
 /* PV du Veilleur (hp), multiplicateurs m et rm : LB.HERO_DIFF (shared/js/16-hero.js), fusionnés ici ; l'Épreuve (tn, th) prend 4 PV au départ et tous ses PV entre les phases (heal:true) */
@@ -38,6 +38,7 @@ const CHAPTER={n:1,id:'ch1',
   color:'#ff7a2b',color2:'#ffc15a',rgb:'255,122,43',
   menu:{bg:'#08060d',glowA:.38,titleA:.45,particles:'embers'},
   trial:{name:()=>_('Trial by Fire','Épreuve du feu')},
+  lieux:n=>(n===1?CARD1:LORE[n]).eye.split(' · ')[1],   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),boss:()=>_('Ember Colossus','Colosse de braise'),
   help:{offer:()=>_(` Visual cues can help you find the right moment to block.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
   trialOpen:()=>trialOpen(),endSeen:()=>endSeen(),best:n=>parseFloat(LB.store.get(LB.key('best-'+n),'0'))||0,fmt:t=>fmtT(t)
@@ -45,13 +46,16 @@ const CHAPTER={n:1,id:'ch1',
 /* Épreuve du feu : les 3 phases d'affilée, 4 PV au départ, tous les PV rendus entre les phases, une mort = retour à la phase I. */
 const RUN={on:false,max:4,cur:4,n:1,t:0,pt:[0,0,0],st:{},name:'tn'};
 function startHP(){return RUN.on?RUN.cur:DIFF.hp}
-let DIFF=LB.diff.use(DIFFS.normal),BRW=.2;
+let DIFF=LB.diff.use(DIFFS.normal);
 /* hauts faits (shared/js/31-feats.js) : difficulté et Épreuve de l'essai, passées à LB.feats.phase au départ de chaque phase */
 const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on});
 const RKX=[PX+330,PX+190,PX+440];
-const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flwin:.2,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4]};   /* wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
+const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.2,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.55,flo:.25,flpart:.9,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4],calme:1};   /* calme : avant la première attaque des phases II et III ; wait : pause entre deux attaques du pont en Facile et Normal (celle de la Fonderie et du Clocher), Difficile compris */
 T.fyt=.45;T.fyg=.15; /* fureur : annonce d'un jet, pause entre deux jets */
-T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; /* phase I : étourdissement fixe après un coup de marteau (non dernier / dernier), un souffle, une fureur ; le Veilleur a le temps de bloquer le coup suivant */
+/* phase I, le reste des temps (réunis ici le 24 déc. 2026, valeurs inchangées) : sk = le second lancer de la chaîne double, rewind = il réarme entre les deux, release = la chaîne revient après un coup reçu,
+   fyr = cri de rage, fyj = vol d'un jet, rkt, rkj = annonce et vol du rocher, fyfail = pause après une rage ratée, fysol = il se redresse avant sa défaite, down = le Veilleur à terre après la chaîne,
+   coup = l'estoc des comètes après l'élan (dash), stab = durée de l'estoc, anneau = fin du halo après ringAt, hOrbe, hEstoc, hHalo = le Colosse sonné après l'orbe, les comètes, le halo */
+Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,fysol:.55,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
 const HD=g=>LB.hero.dur(g); /* durées du Veilleur (action, récupération, grâce) pour la difficulté en cours */
 /* Série en cours (arrêts, parfaits) : un parfait = arrêt dans la fenêtre perf du geste ; un critique (série entière parfaite) fait 2 au contre (LB.hitDmg), jamais sous le PV d'une rage (LB.bossDmg). Remise à zéro au début de chaque tour du Colosse. */
 const PF={n:0,p:0};
@@ -79,7 +83,6 @@ const DMG_GRAB=1,DMG_BLOCK=1,DMG_SWORD=1,DMG_ORB=1,DMG_FLAME=1,DMG_STAB=1,LIFT_M
 const DISPLAY=LB.FONT.display;
 
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
-const OFF=document.createElement('canvas'),OFFX=OFF.getContext('2d'); /* calque hors écran : la pétrification grise le Colosse en une seule opération */
 const dpr=LB.dpr;
 cv.width=W*dpr;cv.height=H*dpr;
 /* Qualité adaptative des lueurs (shadowBlur) : LB.quality (shared/js/14-quality.js), réduite d'emblée sur tactile puis coupée si la cadence reste basse. */

@@ -73,7 +73,7 @@ const HUB_T={
      bell niveau d'une cloche (× HUB_CH[].bell.vol), enter le même à « Entrer » ; breath souffle d'« Entrer » (niveau, retard s) ;
      leave délai avant d'ouvrir le chapitre (s), le temps d'entendre cloche et souffle ; btn niveau du son des boutons ;
      wait attente maxi d'un son pas encore décodé (s) */
-  snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:5,out:.4,
+  snd:{mus:{vol:.42},wind:{vol:.3,loopStart:.05,loopEnd:-.05},fade:.8,out:.4,
        bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
@@ -82,7 +82,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -114,7 +114,7 @@ function endSeen(n){return LB.store.get('lb-ch'+n+'-end','0')==='1'}
 function tutoCatchUp(){const fin=Math.max(0,...Object.values(LB.TUTO_T.ch).filter(endSeen));for(const id of LB.TUTO_T.ids)if(LB.TUTO_T.ch[id]<=fin)LB.tuto.note(id)}
 /* ok(n) : la fin du chapitre n compte (sans : toutes les fins mémorisées) */
 function states(ok){const st={};let prev=true;   // prev : la tour précédente est ouverte et terminée
-  for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&prev;
+  for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&(prev||LB.libre());
     st[n]=!open?'closed':c.soon?'soon':endSeen(n)&&(!ok||ok(n))?'done':'play';prev=st[n]==='done'}
   return st}
 const doneOf=st=>Object.keys(st).map(Number).filter(n=>st[n]==='done');
@@ -263,7 +263,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
+function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -338,8 +338,10 @@ function setRows(){const box=$('hsRows');box.innerHTML='';
     else if(S.type==='slider'){row.innerHTML='<span id="hsl-'+S.id+'"></span><div></div>';LB.slider.mount(row,S)}
     else{row.innerHTML='<span id="hsl-'+S.id+'"></span><div class="hsopts" role="group" aria-labelledby="hsl-'+S.id+'"></div>';
       const g=row.lastChild,opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
-      for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}}
+      for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}
+      LB.apercu.lie(row,S)}
     box.appendChild(row)}}
+LB.phases.change.push(()=>{close(false);apply(states())});   // version d'essai : son réglage ouvre ou referme les tours
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
@@ -378,7 +380,7 @@ let idleAt=performance.now();
 let vigilId=0;
 function vigilStart(){const F=HUB_T.feats;if(vigilId)return;
   vigilId=setInterval(vigilTick,F.poll*1000)}
-function vigilTick(){const F=HUB_T.feats;if(!vigilId||document.hidden||!$('gate').hidden||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0}
+function vigilTick(){const F=HUB_T.feats;if(!vigilId||document.hidden||!$('gate').hidden||ENTRAINE.ouvert()||performance.now()-idleAt<F.vigil*1000)return;LB.feats.unlock('V-vigil');clearInterval(vigilId);vigilId=0}
 /* veille technique (page visible, hub affiché) : musique relancée si le contexte audio s'est endormi ou si ses sons se sont arrêtés ; Veille aussi vérifiée à chaque image */
 function watchdog(){if(document.hidden||!$('gate').hidden)return;vigilTick();
   if(amb.on){const c=LB.audio.ctx;if(c&&c.state!=='running')LB.audio.ensure();else if(c&&amb.src.length&&amb.src.some(s=>s.ended)){amb.src=[];amb.play()}}}
@@ -391,6 +393,7 @@ function resetFeats(){LB.feats.reset();featTexts();vigilStart();settings(false)}
 /* efface la progression (RESET_T), garde la langue et les réglages ; le hub se réaffiche à l'état vierge */
 function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p));
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  for(const c of HUB_CH)LB.store.set('lb-ch'+c.n+'-phases','{}');   // phases refermées : sans cette clé, les défaites gardées par les hauts faits les rouvriraient (LB.phases)
   try{sessionStorage.removeItem(LIT)}catch(e){}   // ancienne place des tours vues allumées
   feast++;settings(false);close(false);apply(states());try{tw[home()].focus({preventScroll:true})}catch(e){}}
 /* ---------- « Quitter le jeu » : version PC seulement (window.LB_PC, pc/preload.js ; planche docs/planches/hub-quitter.html) ---------- */
@@ -506,4 +509,5 @@ addEventListener('pageshow',e=>{if(e.persisted){leaving=false;vfx.enter=null;vfx
 safely(lang);LB.loop.add(frame);   // boucle commune : 60 i/s max sur écran > 100 Hz, comme les combats
 document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
-if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{safely(()=>LB.audio.prime());   // sons décodés dès l'écran de démarrage : prêts à l'appui sur « Commencer »
+  try{$('gateBtn').focus({preventScroll:true})}catch(e){}}

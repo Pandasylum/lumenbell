@@ -61,7 +61,7 @@ const feuB=()=>{const b=G.boss;return b.dbl&&(b.s==='windup'||b.s==='strike')||b
 /* force du feu : il prend pendant l'élan, avec deux embrasements, et repart au retour de la boule */
 function feuK(){const b=G.boss,B=VFX.boule,g=m=>Math.exp(-Math.pow((b.t/T.windup-m)/B.larg,2));
   if(b.s==='windup')return clamp01(b.t/B.prend)*(.72+.5*Math.max(g(B.temps[0]),g(B.temps[1])));
-  return b.s==='rewind'?.8+.45*Math.sin(Math.PI*clamp01(b.t/.18)):.95}
+  return b.s==='rewind'?.8+.45*Math.sin(Math.PI*clamp01(b.t/T.rewind)):.95}
 /* dessiné sous la boule, dans le repère du Colosse (o : du monde vers la pose) */
 function drawBouleFeu(c,x,y,toP){
   const L=G.feuTr,k=feuK(),B=VFX.boule,t=reduce?0:G.time,D=[[x,y]];
@@ -133,7 +133,7 @@ function colBody(toP){
   switch(b.s){
     case 'windup':p=cpMix(R,A,eo(clamp01(t/.35)));p[5]+=Math.sin(G.time*55)*1.6*(t/T.windup);break;
     case 'strike':p=cpMix(A,F,es(clamp01(t/(b.sk||T.strike)*1.35)));break;
-    case 'rewind':p=cpMix(F,A,eo(clamp01(t/.18)));break;
+    case 'rewind':p=cpMix(F,A,eo(clamp01(t/T.rewind)));break;
     case 'rebound':p=cpMix(F,X,es(clamp01(t/T.rebound)));break;
     case 'stagger':p=cpMix(X,R,eo(clamp01(t/.5)));break;
     case 'release':p=cpMix(cpMix(F,X,eo(clamp01(t/.28))),R,eo(clamp01((t-.28)/.32)));break; /* il se couche sur le coup, se redresse en tirant la chaîne, puis revient au repos */
@@ -208,8 +208,8 @@ const MV_O={orb:{lance:.15},lunge:{elan:.23,retour:.47,repos:1.02},ring:{repos:1
 function mvKeys(n){
   const Tm=LB.WATCHER_T.moves[n].T,o=MV_O[n];
   if(n==='orb')return [[0,0],[T.cast,Tm-o.lance],[T.cast+T.orb,Tm]];
-  if(n==='lunge')return [[0,0],[T.dash,Tm-o.elan],[T.dash+.1,Tm],[T.dash+.3,Tm+o.retour],[T.dash+.3+T.back,Tm+o.repos]];
-  return [[0,0],[T.ringAt,Tm],[T.ringAt+.55,Tm+o.repos]];
+  if(n==='lunge')return [[0,0],[T.dash,Tm-o.elan],[T.dash+T.coup,Tm],[T.dash+T.stab,Tm+o.retour],[T.dash+T.stab+T.back,Tm+o.repos]];
+  return [[0,0],[T.ringAt,Tm],[T.ringAt+T.anneau,Tm+o.repos]];
 }
 /* temps du geste (s depuis son début, horloge RP.clk) -> temps de la pose ; au-delà du dernier repère, le geste s'achève en temps réel */
 function mvK(n,gt){
@@ -370,7 +370,7 @@ function drawPlayer(){
   const Q=LB.WATCHER_POSES.block(r),hand=Q.hand,sb=Q.staff[0],st=Q.staff[1];
   const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?(p.s==='back'?'idle':'cast'):low?(p.s==='down'?'down':'hurt'):'idle');
   const b=G.boss,ring=(b.s==='lift'&&b.t>=.12)||b.s==='hold'||b.s==='slam';
-  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,{
+  const oW={
     k:mvn?mvk:undefined,
     dx:0,dy:0,sx:1,
     rot:lift>0||p.s==='grabbed'?.42*lift/LIFT_MAX+(p.s==='grabbed'?Math.sin(G.time*22)*.03:0):0,
@@ -386,11 +386,26 @@ function drawPlayer(){
         ctx.restore();
       }
     }
-  });
+  },dp=DEPART.k(1);
+  if(dp&&!mvn)DEPART.main(oW,1,dp,hand,st);   /* fin de phase : jusqu'à la première image de la scène */
+  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,oW);
   WL=wo&&wo.lx!=null?[wo.lx,wo.ly]:null;
 }
 
+/* bouclier brisé par le souffle (appui un peu trop tôt) : ses éclats partent de l'arc de LB.drawBlock, poussés vers lui par la flamme ; bleus, comme le dôme brisé (planche docs/planches/audit-c1-souffle-rapide.html) */
+const BRISE={dur:.62,n:26,c:['#e6faff','#8fd6f2','#3f86b4']};
+function drawBrise(S){
+  const u=SOUF.S===S?S.time-SOUF.t0:-1;if(u<0||u>BRISE.dur)return;
+  const c=ctx,HZ=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},x0=PX+60,y0=DECK-76,g0=c.globalAlpha,al=1-Math.pow(u/BRISE.dur,2.2);c.save();
+  if(u<.12){LB.fx.etoile(c,x0+52,y0+4,62*(1-u*4),10,.3,'#7fd0f5',.42);LB.fx.etoile(c,x0+52,y0+4,36*(1-u*5),10,.7,'#fffbe2',.45)}
+  for(let i=0;i<BRISE.n;i++){
+    const a=-1.18+(Math.floor(i/2)+.5)*4.72/BRISE.n+(HZ(i,1)-.5)*.1,k=i%2?.98:.72,sa=Math.sin(a),pr=Math.exp(-Math.pow(a/.75,2)),ta=9+9*HZ(i,6);
+    const vx=-(70+230*pr)*(.6+.7*HZ(i,2)),vy=sa*110-60*HZ(i,3)-30,px=x0+58*Math.cos(a)*k+vx*1.6*(1-Math.exp(-3*u))/3;let py=y0+96*sa+vy*u+520*u*u;if(py>DECK-3)py=DECK-3-Math.abs(Math.sin((py-DECK)*.05))*9*(1-u);
+    c.globalAlpha=g0*al*(.6+.35*HZ(i,7));c.save();c.translate(px,py);c.rotate((HZ(i,4)-.5)*13*u+a);c.scale(Math.max(.2,Math.abs(Math.cos(u*(7+9*HZ(i,5))))),1);
+    c.fillStyle=BRISE.c[1+i%2];c.beginPath();c.moveTo(-ta*.55,-ta);c.lineTo(ta*.6,-ta*.35);c.lineTo(ta*.15,ta);c.fill();c.fillStyle=BRISE.c[0];c.beginPath();c.moveTo(-ta*.55,-ta);c.lineTo(ta*.6,-ta*.35);c.lineTo(-ta*.1,-ta*.35);c.fill();c.restore()}
+  c.restore()}
 function drawBarrier(){
+  drawBrise(G);
   const p=G.pl,hint=G.mode==='play'&&p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
   LB.leconBouton(hint);
   if(hint)LB.drawBlockHint(ctx,PX,DECK,G.time);
@@ -413,11 +428,11 @@ function coupsP1(){
   const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
   if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
   else if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(s)||b.fyb)){
-    const q=G.fy.seq,win=c=>c==='j'||c==='r'?A:T.flwin,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
-    let k=G.fy.i,t=s==='fy_roar'?1-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+.3:s==='fy_t'?T.fyt-b.t+.3:s==='fy_j'?.3-b.t:s==='rk_t'?.5-b.t+.55:s==='rk_j'?.55-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
+    const q=G.fy.seq,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+T.fyj:c==='r'?T.rkt+T.rkj:(q[k-1]==='b'?.3:.45)+T.flo;
+    let k=G.fy.i,t=s==='fy_roar'?T.fyr-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+T.fyj:s==='fy_t'?T.fyt-b.t+T.fyj:s==='fy_j'?T.fyj-b.t:s==='rk_t'?T.rkt-b.t+T.rkj:s==='rk_j'?T.rkj-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
     if(s==='fy_roar')k=-1;
-    if(t!=null){if(k>=0)m.push(cueTap(t,win(q[k])));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,win(q[j])))}}}
-  else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,T.flwin));
+    if(t!=null){if(k>=0)m.push(cueTap(t,A));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,A))}}}
+  else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,A));
   else if(s==='windup'||s==='strike'){const sk=b.sk||T.strike;m.push(cueTap(s==='windup'?T.windup-b.t+sk:sk-b.t,A))}
   return m;
 }
@@ -464,7 +479,7 @@ function flameShape(front,al,wide,M0){COLFX.jet(ctx,M0||colMouthW,front,20+wide*
 function lanSol(){const s=G.pl.s,D=VFX.sol2,k=s==='dash'||s==='stab'||s==='cast'||s==='ring'||s==='final'?1:s==='act'?D.act:D.repos;return LUM.lan+=(k-LUM.lan)*(reduce?1:.14)}
 function feuSol(){const b=G.boss,f=FEN.f,F=G.fy;let k=0;
   if(b.s==='fl_in')k=.4*es(clamp01(b.t/Math.min(T.fli,b.fli||T.fli)));else if(b.s==='fl_out')k=.4+.6*eo(clamp01(b.t/T.flo));else if(b.s==='fl_rec')k=1-clamp01(b.t/.45);
-  else if(F&&b.s==='fy_j')k=.6*eo(clamp01(b.t/.3));else if(G.jf)k=.6*clamp01(G.jf.t/.22);
+  else if(F&&b.s==='fy_j')k=.6*eo(clamp01(b.t/T.fyj));else if(G.jf)k=.6*clamp01(G.jf.t/.22);
   if(f){const u=(G.time-f.t0)/.9;if(u>=0&&u<1)k=Math.max(k,(f.gros?1:.6)*(1-es(u)))}return Math.min(1,k)*(reduce?1:.92+.08*Math.sin(G.time*27))}
 const LUM={lan:.62};
 /* souffle ou jet paré : il s'ouvre en deux gerbes sur la garde, et le grand souffle laisse des flammes sur les dalles, qui s'éteignent (rien ne disparaît en une image) */

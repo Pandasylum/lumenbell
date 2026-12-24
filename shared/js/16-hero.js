@@ -21,7 +21,7 @@ LB.HERO_T={
 /* Difficulté du Veilleur : PV (hp), multiplicateurs de l'action (m) et de la récupération (rm). trial : Épreuve, 4 PV au départ, tous les PV rendus entre les
    phases (heal:true, décision du 14 décembre ; le +1 PV du 31 octobre est remplacé) ; elle s'ajoute à la difficulté de base (m et rm de Normal ou de Difficile). */
 LB.HERO_DIFF={
-  easy:{hp:6,m:2,rm:.5},      /* Facile : récupération 0,35 s au lieu de 0,7 s ; un appui raté bloque 1,02 s, moins qu'en Normal (1,03 s) (décision du 22 déc. 2026, docs/decisions/2026-12-22-facile-appui-rate.md) */
+  easy:{hp:6,m:2,rm:.2,repit:.6},   /* Facile : récupération 0,14 s au lieu de 0,7 s (un appui raté bloque 0,81 s ; 1,03 s en Normal) ; le boss relance repit s plus tard (LB.RECUP, 18-boss-diff.js) (24 déc. 2026, docs/decisions/2026-12-24-facile-plus-doux.md) */
   normal:{hp:4,m:1,rm:1},
   hard:{hp:3,m:.75,rm:1.2},
   trial:{hp:4,heal:true}
@@ -35,10 +35,11 @@ LB.diff={
 };
 LB.diff.cur=LB.diff.apply('normal');
 LB.hero={
+  part:1,   /* part de la garde contre l'attaque en cours : 1 partout ; le souffle du Chapitre I la réduit (docs/decisions/2026-12-24-rythme-commun.md). Une seule durée pour l'image, l'aide et la protection */
   create(){return{s:'ready',t:0,deny:0,at:-9,rd:0,rk:'',g:'block',held:false,stam:1}},
   /* durées du geste g pour la difficulté en cours */
   dur(g){const H=LB.HERO_T[g||'block'],d=LB.diff.cur,m=d.m,rm=d.rm||1;
-    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
+    return{act:H.act*m*LB.hero.part,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   /* appui : en ready, lance l'action (renvoie vrai, `now` = date de l'appui pour le parfait) ; sinon deny */
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}

@@ -1,8 +1,7 @@
 /* ===== fin de la phase III (planche docs/planches/c1-colosse-fin.html) : la foudre décroche sa masse, il tombe à genoux, le Veilleur tranche les deux ailes et frappe au cœur, le feu déborde puis s'éteint, il s'écroule,
    reprend sa masse et la laisse, la pierre monte. Tout est une fonction du temps t (s) ; instants : FIN (40-p3-logic.js) ; poses : CORPS. Outils communs : 27-fins-kit.js. ===== */
 const FINV=(()=>{
-const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
-  debF=[-56,-35.5,0],debP=[66,-25,0];
+const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP=[66,-25,0];
  return piste([
   /* ---- bassin et tronc ---- */
   [T.debut,{hx:0,hy:34,b:.07,v:.12,a:.15,te:.55,ja:16,el:1}],
@@ -97,10 +96,10 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   [T.choc,{clos:0,feu:.26,foy:.6,ca:.5,ra:.08,rl:.05,yeux:.2}],[T.tete+.1,{feu:.07,yeux:0,clos:.2},'o'],[9.0,{feu:0,foy:.42,ca:.3,ra:0,rl:0,clos:1,froid:.3}],[T.pousse,{yeux:0,clos:1,foy:.42}],
   [T.pousse+.26,{yeux:.45,clos:0,foy:.6,feu:.05}],[T.prend+.3,{feu:.36,yeux:.7,ca:.5,foy:.8}],[T.ouvre,{feu:.3,yeux:.45}],[T.ouvre+.45,{feu:0,yeux:.3,ca:.24,foy:.62}],
   [T.dresse,{yeux:.42,froid:.34,foy:.6}],[T.salut,{yeux:.1,clos:.8,ca:.14}],[T.salut+.28,{yeux:.1,clos:.8}],[T.regard-.1,{yeux:.6,clos:0,ca:.08,foy:.6,froid:.4}],[T.pierre[1]-.1,{yeux:.6}],[T.pierre[1],{ca:.05,yeux:0}],[T.braise,{foy:.6,sou:1}],[T.braise+.4,{foy:0,sou:0}]])})();
- const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,ez=k3ez,cl=k3cl,lerp=k3l,bosse=k3bump,choc=COLFX.choc,TAU=K3TAU,PI=Math.PI,BX3=BX+C3X,CS=C3,D=DECK,FAN=[68,376+DY3],{X,jaillit:gerbe}=DEF,sin=Math.sin,cos=Math.cos;
+ const T=FIN,[S1,,,,S5]=T.sursaut,ez=k3ez,cl=k3cl,lerp=k3l,bosse=k3bump,choc=COLFX.choc,TAU=K3TAU,PI=Math.PI,BX3=BX+C3X,CS=C3,D=DECK,FAN=[68,376+DY3],{X,jaillit:gerbe}=DEF,sin=Math.sin,cos=Math.cos;
  const Wd=q=>[BX3+q[0]*CS,D+q[1]*CS],pose=t=>{const p=CORPS(t);p.t=t;p.enclume=true;p.nDev=t>T.claque-.2&&t<T.pied-.1;return p},os=t=>COLOSSE.os(CORPS(t)),memo={};
- const fixe=(n,t)=>memo[n]||(memo[n]=os(t)),mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)],ombre=(c,x,rx,a,ry)=>{if(a<=.01||rx<2)return;c.fillStyle='rgba(3,2,10,'+a+')';c.beginPath();c.ellipse(x,D+4,rx,ry||Math.max(4,rx*.12),0,0,TAU);c.fill()};
- const EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'],PIER=['#8d90bc','#5d6092','#3c3a68','#d5dcf6'],OR=[[1,'#c9731c'],[.7,'#ffb84a'],[.42,'#ffe58a'],[.18,'#fffbea']];
+ const fixe=(n,t)=>memo[n]||(memo[n]=os(t)),ombre=(c,x,rx,a,ry)=>{if(a<=.01||rx<2)return;c.fillStyle='rgba(3,2,10,'+a+')';c.beginPath();c.ellipse(x,D+4,rx,ry||Math.max(4,rx*.12),0,0,TAU);c.fill()};
+ const PIER=['#8d90bc','#5d6092','#3c3a68','#d5dcf6'],OR=[[1,'#c9731c'],[.7,'#ffb84a'],[.42,'#ffe58a'],[.18,'#fffbea']];
 
  /* ---- cadrage : lent, jamais plus serré que la scène ne le demande ; toujours dans l'image ---- */
  const S=[[T.foudre+.06,20,.55],[T.masse,8,.25],[T.genou,12,.3],[T.coupe[0],7,.2],[T.coupe[1],7,.2],[T.coup,15,.35],...T.sursaut.map((a,i)=>[a,5+i*2,.2]),[T.main,9,.25],[T.choc,22,.55],[T.tete,9,.25],[T.queue,6,.22],[T.ouvre+.16,4,.2],[T.pied,5,.22]],CAM=piste([[0,{z:1,x:480,y:270}],[3.3,{z:1,x:480,y:270}],[4.3,{z:1.13,x:600,y:242}],[4.72,{z:1.08,x:612,y:240}],[4.95,{z:1.03,x:560,y:252}],[5.3,{z:1.03,x:560,y:252}],[5.5,{z:1.06,x:610,y:248}],[5.92,{z:1.07,x:616,y:253}],[6.12,{z:1.24,x:640,y:230}],[6.36,{z:1.34,x:642,y:232}],[7.3,{z:1.1,x:560,y:256}],[7.9,{z:1.06,x:540,y:270}],[8.52,{z:1.1,x:540,y:290}],[9.5,{z:1.2,x:560,y:310}],[10.6,{z:1.2,x:545,y:306}],[11.3,{z:1.02,x:480,y:270}],[11.9,{z:1,x:480,y:270}],[12.4,{z:1,x:480,y:270}],[13.7,{z:1.06,x:486,y:258}],[14.6,{z:1.03,x:480,y:262}],[16,{z:1,x:480,y:270}]]);
@@ -126,7 +125,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
 
  /* ---- le Veilleur ---- */
  const VP=(()=>{const kn=fixe('k',T.saut[1]),kn2=fixe('k2',T.coupe[0]+.08),ep=fixe('e',T.epaule),ep2=fixe('e2',T.elan),co=fixe('c',T.coup),k=q=>Wd([q[0]-4,q[1]-24]),s=q=>Wd([q.near[0]+2,q.near[1]-40]),h=q=>{const w=Wd(q.coeur);return[w[0]-78,w[1]+66]};return{gen:t=>k(os(t).genF),gen0:k(kn.genF),gen1:k(kn2.genF),ep:t=>s(os(t)),ep0:s(ep),ep1:s(ep2),co:t=>h(os(t)),co0:h(co)}})();
- const GD={hx:28,hy:-94,sa:-1.5,ro:0,le:0,gl:1,ca:.2,cu:0,ve:1};
+ 
  const GEST=piste([[0,{hx:28,hy:-126,sa:-1.6,ro:0,le:0,gl:1,ca:.2,cu:0,ve:1}],[T.foudre+.5,{hx:28,hy:-94,sa:-1.5,le:0,ca:.9,ve:2.2}],[3.12,{le:0,ca:.2,ve:1,sa:-1.5,hx:28,hy:-94}],[3.3,{le:.16,hx:24,hy:-76,sa:-2.1}],[3.58,{le:.2,hx:20,hy:-66,sa:-2.45,ca:.8}],
   [3.72,{le:.06,hx:30,hy:-90,sa:-1.3,ro:.1,cu:.5}],[T.saut[1],{ro:0,hx:30,hy:-72,sa:-.9,cu:.1}],[T.coupe[0]-.2,{hx:16,hy:-104,sa:-2.5,le:-.08}],[T.coupe[0]-.04,{hx:14,hy:-108,sa:-2.6,ca:.4}],[T.coupe[0]+.07,{hx:42,hy:-88,sa:-.35,le:.12},'i'],
   [4.5,{hx:36,hy:-60,sa:.2,ro:.12,le:.06,cu:.6}],[4.72,{hx:14,hy:-106,sa:-2.3,ro:-.12,cu:.3}],[T.coupe[1]-.05,{hx:10,hy:-108,sa:-2.7,ro:-.14}],[T.coupe[1]+.07,{hx:42,hy:-78,sa:.1,ro:.12},'i'],[T.epaule,{ro:0,le:.1,hx:34,hy:-70,sa:-.2,cu:.4}],[T.elan-.08,{le:.16,hx:22,hy:-66,sa:-1.9,cu:0}],
@@ -137,13 +136,13 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
  function place(t){const P=PX,arc=(a,b,u,h)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)-h*4*u*(1-u)];
   if(t<3.16)return[P,D,1];if(t<T.saut[0]){const u=(t-3.16)/(T.saut[0]-3.16);return[P+128*u*u*(1.6-.6*u),D,1]}
   const s0=[P+128,D];if(t<T.saut[1])return[...arc(s0,VP.gen0,(t-T.saut[0])/(T.saut[1]-T.saut[0]),82),0];
-  if(t<4.44)return[...VP.gen(t),2];const g1=VP.gen(4.44),A2=[VP.ep0[0]-54,VP.ep0[1]-64];if(t<T.epaule){const u=(t-4.44)/(T.epaule-4.44);return[...arc(g1,VP.ep0,ez(u)*.35+u*.65,50),0]}
+  if(t<4.44)return[...VP.gen(t),2];const g1=VP.gen(4.44);if(t<T.epaule){const u=(t-4.44)/(T.epaule-4.44);return[...arc(g1,VP.ep0,ez(u)*.35+u*.65,50),0]}
   if(t<T.elan)return[...VP.ep(t),2];const ap=[622,186];if(t<5.92){const u=(t-T.elan)/(5.92-T.elan);return[lerp(VP.ep1[0],ap[0],1-(1-u)*(1-u)),lerp(VP.ep1[1],ap[1],1-Math.pow(1-u,2.4)),0]}
   if(t<T.coup){const u=(t-5.92)/(T.coup-5.92);return[lerp(ap[0],VP.co0[0],u),lerp(ap[1],VP.co0[1],u*u),0]}if(t<S1)return[...VP.co(t),2];
   if(t<7.0){const u=(t-S1)/(7-S1);return[...arc(VP.co(S1),[LAND+46,D],u,70),0]}
   if(t<7.55){const u=(t-7)/.55;return[LAND+46*Math.pow(1-u,2.2),D,1]}
   const r=t>T.choc+.12?10*ez((t-T.choc-.12)/.4):0;if(t<T.marche)return[LAND-r,D,1];const u=cl((t-T.marche)/.86);return[lerp(LAND-10,FX_,u),D,1]}
- let L0=[0,0];
+ 
  function heros(c,t){const q=place(t),g=GEST(t),N=LB.watcherTour(1);if(t>=T.tour)N.va(-1,T.tour);if(t>=12.75){N.va(1,12.75)}const sol=q[2]===1,marche=t>T.marche&&t<T.marche+.86,court=t>3.16&&t<T.saut[0];
   if(q[2]!==2)ombre(c,q[0],36*Math.max(.25,1-(D-q[1])/420),.58*Math.max(.3,1-(D-q[1])/420));
   const o={sy:1,rot:g.ro,glow:g.gl,id:41,lit:true,breath:sol&&!marche&&!court,anim:{lean:g.le,cape:g.ca,capeUp:g.cu,vent:g.ve}};let r;
@@ -174,8 +173,9 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
  function colosse(c,t,p){const des=x=>{x.translate(BX3,D);x.scale(CS,CS);return COLOSSE.vif(x,p)};
   if(t<T.lueur[0]){c.save();const g=des(c);c.restore();fige=null;return g}
   const u=cl((t-T.pierre[0])/(T.pierre[1]-T.pierre[0]));
+  if(u<1)fige=null;
   if(u>=1&&fige&&fige.dpr===dpr){pose_(c,L2);return fige.g}
-  const k=dpr*1.06,chaud=.3*ez((t-T.lueur[0]-.25)/.7);
+  const k=dpr*(u<1?1.06:2.2),chaud=.3*ez((t-T.lueur[0]-.25)/.7);
   L1=toile(L1,k);const x=L1.getContext('2d');x.save();const g=des(x);x.restore();
   /* le fanal l'éclaire d'en bas à gauche */
   x.globalCompositeOperation='source-atop';const lg=x.createLinearGradient(BX3-190,D-40,BX3+70,D-150);lg.addColorStop(0,'rgba(255,166,82,'+chaud+')');lg.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=lg;plein(x);x.globalCompositeOperation='source-over';
@@ -195,7 +195,8 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   const B=Wd(o.B(0,-110)),A=Wd(o.coeur),H=Wd(o.tete),h=y=>cl(1-(D-y)/300);ombre(c,BX3+8,150,.42,15);ombre(c,(B[0]+A[0])/2,90+Math.abs(B[0]-A[0])*.7,.2+.4*h(A[1]),15);ombre(c,H[0],56,.55*Math.pow(h(H[1]),2),9);
   [p.H,p.N].forEach(q=>{const w=Wd(q);ombre(c,w[0],30,.55*Math.pow(cl(1-(D-w[1])/150),2),6)});[p.F,p.P].forEach(q=>{const w=Wd(q);ombre(c,w[0]-12,52,.5*cl(1-(-q[1]-35)/60),7)});const q=p.q;ombre(c,BX3+(q[2]+q[4])/2*CS,70,.5*cl(1-(D-(D+q[3]*CS))/110),7)}
 
- function scene(c,t){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
+ let MAIN_=null;   /* la main ouverte, où est l'anneau (monde) */
+ function scene(c,t,nu){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
   const p=pose(t),o=os(t);c.save();DEF.cadre(c,t,CAM,S);BEL3.draw(c,tm);R.bx=BX;const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);R.bx=sv;
   lueur(c,t);fanal(c,t);ombres(c,t,p,o);
   aileSol(c,t,-1);aileSol(c,t,1);masse(c,t);
@@ -215,8 +216,8 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   [[0,-1],[1,1]].forEach(([i,sd])=>{const u=t-T.coupe[i],w=u-CEDE;if(u<-.02||u>1.5)return;const o0=fixe('l'+sd,T.coupe[i]),r=Wd(o0.A(sd*52,-246));tranche(c,sd<0?[r[0]-96,r[1]-66]:[r[0]-86,r[1]-60],sd<0?[r[0]+58,r[1]+62]:[r[0]+62,r[1]+70],-.32,u+.03);jaillit(c,A(sd*38,-240),sd*.75,w,92,15,130+i,t);FXN.eclats(c,r[0],r[1],w,20,['#6a3050','#2c1534','#ff9a35','#ffe58a'],300,140+i,D+5)});
   heurt(c,BX3-150,t-AT[0]-1.03,.6,150,0);heurt(c,BX3+170,t-AT[1]-1.03,.6,151,0);
   /* 4. le bond, la lanterne qui prend toute la lumière, la frappe */
-  if(t>5.55&&t<T.coup){const k=ez((t-5.55)/.4);X.foyer(c,h.lant[0],h.lant[1],10+15*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*2.1+i/7)%1,r=(1-v)*78;X.ruban(c,q=>h.lant[0]+cos(a+q*1.3)*(1-q)*78,q=>h.lant[1]+sin(a+q*1.3)*(1-q)*78,Math.max(0,v-.3),v,.5*k*sin(PI*v),t*6)}}
-  if(t>5.93&&t<T.coup+.12){const a=[606,110],b=co;const k1=cl((t-5.93)/(T.coup-5.93));if(k1<1)X.ruban(c,q=>lerp(a[0]+58,h.lant[0],q),q=>lerp(a[1]-40,h.lant[1],q),.25,1,1.5*k1,t*6)}
+  if(t>5.55&&t<T.coup){const k=ez((t-5.55)/.4);X.foyer(c,h.lant[0],h.lant[1],10+15*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*2.1+i/7)%1;X.ruban(c,q=>h.lant[0]+cos(a+q*1.3)*(1-q)*78,q=>h.lant[1]+sin(a+q*1.3)*(1-q)*78,Math.max(0,v-.3),v,.5*k*sin(PI*v),t*6)}}
+  if(t>5.93&&t<T.coup+.12){const a=[606,110];const k1=cl((t-5.93)/(T.coup-5.93));if(k1<1)X.ruban(c,q=>lerp(a[0]+58,h.lant[0],q),q=>lerp(a[1]-40,h.lant[1],q),.25,1,1.5*k1,t*6)}
   {const u=t-T.coup;if(u>=0&&u<1.2){k3contact(c,co,u,104,41,['#fffbea','#ffe58a','#ff9a35','#2c1534']);X.onde(c,co[0],co[1],20+u*360,20+u*330,u/.5,18,['#ff9a35','#ffe9a8'],.4)}
    if(t>T.coup&&t<T.vide){const k=ez((t-T.coup)/.2);/* la lumière court dans ses fissures, de la plaie vers les membres */colGlow(c,co[0],co[1],130+40*sin(t*30),'255,190,90',.5*k*(1-ez((t-T.vide+.1)/.1)))}}
   /* 5. le feu déborde : cinq fissures cèdent l'une après l'autre, du ventre à la gueule */
@@ -234,15 +235,20 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,PI=Math.PI,
   heurt(c,BX3-88*CS,t-T.pied,.7,285);
   /* 8. la pierre : ce qui se détache de lui en montant */
   if(t>T.pierre[0]&&t<T.pierre[1]+1){const q=k3rnd(88);for(let i=0;i<60;i++){const s=q(),x=q(),w=q(),t0=lerp(T.pierre[0],T.pierre[1],s),u=(t-t0)/(.7+.5*w);if(u<=0||u>=1)continue;const y=lerp(D,D-330,s),hw=s<.3?110:s<.75?92:46;c.fillStyle=i%3?'rgba(255,170,84,'+(1-u)+')':'rgba(120,112,150,'+(1-u)*.9+')';const px=BX3-8+(x-.5)*2*hw+u*u*46+sin(u*6+i)*5,py=y-u*(46+40*w),z=(1.3+2*w)*(1-u*.5);c.beginPath();c.ellipse(px,py,z,z*.7,u*5+i,0,TAU);c.fill()}}
-  {const k=ez((t-T.braise-.25)/.5);if(k>0){c.save();c.globalAlpha*=k;FINCINE.anneau(c,Wd(g.loin));c.restore()}}
+  {const k=ez((t-T.braise-.25)/.5);if(k>0){c.save();c.globalAlpha*=k;FINCINE.anneau(c,MAIN_=Wd(g.loin));c.restore()}}
   /* 9. le glas, les tours répondent */
   {const u=t-T.glas;if(u>0&&u<2.4)for(let i=0;i<4;i++){const v=(u-i*.28)/1.4,r=46+v*250;if(v>0)X.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
-  FINCINE.FENETRES.forEach(({x,y,k},i)=>{const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
-  c.restore();BEL3.neige(c,tm);BEL3.vig(c);
+  FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   /* cachée par le Colosse */const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
+  c.restore();if(nu)return;BEL3.neige(c,tm);BEL3.vig(c);
   const e=t>T.foudre&&t<T.foudre+.07?.3:0;if(e&&!reduce){c.fillStyle='rgba(228,234,255,'+e*LB.access.voile()+')';c.fillRect(-130,0,1220,540)}}
+ /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; neige et vignette restent à l'écran (repère de c : 960x540) */
+ const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
+ function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;
+  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,true);c.restore();BEL3.neige(c,reduce?0:R.time);BEL3.vig(c)}
  return{/* court : en Épreuve, la scène s'arrête là, au noir */
- render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.large){if(L1)rendre();FINCINE.render(c,t);return}
-  c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);const n=court?T.debut+court:T.large;DEF.noir(c,cl((t-n+.5)/.5))}}})();
+ render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.approche[0]&&!court){approche(c,t);return}
+  c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);if(court)DEF.noir(c,cl((t-T.debut-court+.5)/.5))},
+ approche,rendre}})();
 /* ce qu'on entend, à l'instant où on le voit */
 const FIN_SON=[
   [FIN.pas+.14,()=>thud(.9)],[FIN.lache,()=>{whoosh(.7,.1,true);painCry(.7,.12)}],[FIN.masse,()=>{anvil();thud(1.3);boom(.5,.14)}],

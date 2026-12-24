@@ -32,7 +32,7 @@ for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of 
  if(!R.menu.hub)errs.push(ch+' '+tag+' : lien Chapitres absent depuis le hub');
  if(await pg.evaluate(()=>!!document.querySelector('.fsb,.fsm')))errs.push(ch+' '+tag+' : bouton plein ecran encore present');
  if(ch==='ch2')await pg.evaluate(()=>localStorage.setItem('lb-ch2-cine-2in','1'));   // cinematique d'entree de la phase I deja vue (sinon obligatoire, sans Passer, et sa duree depend de la machine)
- await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(500);
+ await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(500);
  if(ch==='ch2'&&await pg.evaluate(()=>!document.getElementById('skip').hidden)){await pg.keyboard.press('Enter');await pg.waitForTimeout(400)}   // cinematique d'entree de phase : passee, la carte s'affiche
  if(touch&&(nm==='phone'||nm==='l640')&&lang==='fr')await require('./lockscroll')(ctx,pg,ch+' '+tag+' (scene de jeu)',errs);
  await pg.evaluate(()=>document.getElementById('menuBtn').click());await settle(pg,300);
@@ -45,7 +45,7 @@ for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of 
 for(const [nm,w,h] of [['p320',320,568],['phone',390,844],['l568',568,320],['land',860,400]])for(const ch of ['ch1','ch2']){
  const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true});
  await ctx.addInitScript(k=>{localStorage.setItem(k[0],'1');localStorage.setItem(k[1],'1')},['lb-'+ch+'-end','lb-'+ch+'-intro']);
- const pg=await ctx.newPage();await pg.goto('file://'+F[ch]+'?from=hub');await pg.waitForTimeout(400);await pg.click('#mphM [data-diff=normal]');await pg.waitForTimeout(400);
+ const pg=await ctx.newPage();await pg.goto('file://'+F[ch]+'?from=hub');await pg.waitForTimeout(400);await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(400);
  const m=()=>pg.evaluate(()=>[...document.querySelectorAll('#phases li'),document.getElementById('menuBtn')].map(e=>Math.round(e.getBoundingClientRect().height*10)/10));
  const a=await m();await pg.addStyleTag({content:'.gear{display:none!important}'});const c=await m();
  if(Math.max(...a)-Math.min(...a)>TOL)errs.push('frise '+ch+' '+nm+' : hauteurs I/II/III/MENU differentes '+JSON.stringify(a));

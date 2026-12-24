@@ -96,7 +96,8 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const bat=(t,k)=>[[t-.2,{rx:22*k,ry:32*k,b:.09*k,v:.09*k,a:.17*k,te:-.18*k,ja:3,H:[10,-74],N:[30,-84],no:.5,ho:.4,wL:-.72*k,wR:-.68*k,F:[0,-14*k,.1],P:[4,-14*k,.1],q:[4,10,0,20,-10,30],pl:.24*k,pr:-.24*k,foy:.3}],
   [t-.08,{wL:-.8*k,wR:-.74*k,rx:26*k}],[t+.07,{wL:.62*k,wR:.58*k,pl:-.1,pr:.1},'i'],
   [t+.1,{rx:-42*k,ry:-34*k,b:-.17*k,v:-.15*k,a:-.24*k,te:.26*k,ja:16,H:[-14,44],N:[54,-4],no:.4,ho:.2,feu:.3,foy:.1},'o'],[t+.2,{F:[46*k,18*k,-.6],P:[48*k,10*k,-.6],q:[14,-30,56,-50,56,-90]},'o']];
- const AILES=P_([...bat(.45,1),...bat(1.15,1.05),...bat(1.85,1.15),[2.35,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[2.8,{...N0}]]);
+ const AILES_=n=>P_([...bat(.45,1),...bat(1.15,1.05),...(n>2?bat(1.85,1.15):[]),[n>2?2.35:1.65,{rx:4,ry:8,b:.02,v:.02,a:.03,te:0,ja:2,H:[0,0],N:[4,-4],no:0,ho:0,wL:.1,wR:.1,F:[4,2,0],P:[4,2,0],q:[2,0,6,0,6,-4]}],[n>2?2.8:2.1,{...N0}]]);
+ const AILES=AILES_(3),AILES2=AILES_(2);   /* Facile : deux battements */
  /* débris : chaque bras arrache, arme derrière la tête, lance avec toute l'épaule ; le corps en vol tourne autour du bassin, les jambes partent à l'opposé */
  const DEBRIS=P_([
   [.2,{rx:14,ry:10,b:.07,v:.09,a:.17,te:-.12,ja:4,H:[18,-176],N:[4,-6],no:.3,pl:.4,wL:-.3,wR:-.24,F:[-14,-6,.1],P:[8,-12,.2],q:[4,0,10,4,6,0]}],[.46,{rx:20,ry:6,b:.1,v:.11,a:.22,te:-.16,H:[26,-188],F:[-22,-12,.2],P:[14,-18,.3],wL:-.42,wR:-.34,N:[52,2]}],
@@ -134,24 +135,24 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const ONDES_=n=>P_([[.1,{hy:10}],...batS(.55,1),...batS(1.05,.95),...(n>2?batS(1.55,1.05):[]),[n>2?2.1:1.6,{hx:-4,hy:10,b:-.02,v:-.02,a:-.04,te:.02,ja:2,H:[-4,0],N:[6,-4],wL:.04,wR:.04,q:[2,0,8,0,8,-6],pl:0,pr:0,no:0,ho:0,feu:0}],[n>2?2.45:1.95,{...N0}]]),ONDES=ONDES_(3),ONDES2=ONDES_(2);
  /* ---- quel geste, à quel instant : l'horloge est celle de l'état en cours, figée comme lui pendant l'arrêt sur image ---- */
  let av='';   /* l'état d'avant : il dit quel coup le Colosse vient de recevoir */
- const M1=T.sw1w+T.sw1,M2=M1+T.swgap+T.sw2w,M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09;   /* ELAN : le second lancer repart de l'armé, bras levé */
+ const M1=T.sw1w+T.sw1,RETOUR=.85,M2=M1+RETOUR,KR=RETOUR/(T.swgap+T.sw2w),M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09,INS=.6;   /* ELAN : le second lancer repart de l'armé, bras levé ; INS : durée de l'inspiration du souffle telle qu'elle est dessinée, étirée sur T.fli ; RETOUR : du premier coup de marteau au second élan, tel que dessiné, étiré sur T.swgap + T.sw2w */
  const PONT_={
-  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/.18))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
-  sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t],sw2w:b=>[MARTEAU,M1+T.swgap+b.t],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
-  fl_in:b=>[SOUFFLE,b.t],fl_out:b=>[SOUFFLE,T.fli+b.t],fl_stab:b=>[SOUFFLE,T.fli+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,T.fli+T.flo+b.t],
-  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+.1+b.t]:[TOUCHE,b.t],
-  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+.5+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
+  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/T.rewind))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
+  sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t*KR],sw2w:b=>[MARTEAU,M1+(T.swgap+b.t)*KR],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
+  fl_in:b=>[SOUFFLE,b.t*INS/T.fli],fl_out:b=>[SOUFFLE,INS+b.t],fl_stab:b=>[SOUFFLE,INS+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,INS+T.flo+b.t],
+  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,INS+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
+  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_sol:b=>[RAGE,RK0+T.rkt+T.rkj+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   /* après le quatrième jet, la rage repart du premier */
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}
  /* la Fonderie : le contre d'un creuset (QR.rg) garde ses propres poses */
- const COUP={stab:[.35,1.15],head:[.55,1.45],beam:[.85,1.65]};let ck=null;
+ let ck=null;   /* les instants du contre : Q_CN (30-p2-logic.js) */
  function fonderie(){const b=Q.boss,a=Q.atk,c=Q.cn;if(Q.mode!=='play'&&Q.mode!=='lost')return null;
-  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-COUP[ck][0])]:null}
-  if(b.s==='hurt')return ck?[CHOC2,COUP[ck][1]-COUP[ck][0]+b.t]:null;
+  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-Q_CN[ck].hit)]:null}
+  if(b.s==='hurt')return ck?[CHOC2,Q_CN[ck].end-Q_CN[ck].hit+b.t]:null;
   if(b.s==='rage')return[CRI2,b.t<.6?b.t:.6+(b.t-.6)*.74/Math.max(.1,b.dur-.56)];
   if(!a)return null;
   const h=a.hits.find(x=>x.k==='tail'&&a.t<x.at+.54);if(h&&a.t>=h.at-.6)return[QUEUE,a.t-h.at];
-  return a.kind==='wings'?[AILES,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
+  return a.kind==='wings'?[a.hits.filter(h=>h.k==='wave').length>2?AILES:AILES2,a.t]:a.kind==='rocks'?[DEBRIS,a.t]:null}
  /* le Clocher : le souffle et les ondes ; le demi-tour de la queue et la bombe reprennent la main, le raccord finit avant eux */
  function tour(){const a=R.atk;if(!a||a.pt<0||a.cf!=null||COL3.f&&COL3.f.flip||R.mode!=='play'&&R.mode!=='lost')return null;
   const k=a.kind==='breath'?'breath':a.kind==='waves'?'wave':'';if(!k)return null;
@@ -163,7 +164,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function suit(S,ph){const t=S.time;if(E.S!==S||t<E.t-.2){Object.assign(E,{S,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null});E.pou=[];ck=null;av='';repose()}
   E.t=t;E.ph=ph;E.M=ctx.getTransform();const r=ph===1?pont():ph===2?fonderie():tour(),g=r&&{K:r[0],t:r[1]},p=E.g;
   if(g?!p||p.K!==g.K||g.t<p.t-.002||g.t>p.t+.12:p){E.neuf=!!(E.p||E.o);E.dep=t}
-  if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a)E.pou.push({t,x,k,i})});
+  if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a){E.pou.push({t,x,k,i});if(k>=PIED.min[ph])snd('pas-colosse',PIED.v*k,{rate:PIED.r})}});
   E.g=g;E.actif=!!g||t-E.dep<FONDU&&!!(E.p||E.off);if(!E.actif){E.off=null;repose()}return E.actif}
  /* pendant un geste, le jeu calcule sa pose de repos ; les flashs, les fissures et la rage restent les siens */
  const calme=(b,f)=>{if(!E.g)return f();const s=b.s;b.s='repos';try{return f()}finally{b.s=s}};
@@ -256,11 +257,12 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   ad(p,d);for(const k of AI)p[k]=d[k];if(o.jaw>1&&ph!==2)p.ja=Math.max(p.ja,o.jaw);
   if(p.ja>12&&!reduce){const w=sin(t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
   if(d.ng!=null){p.dN=(p.dN||0)+d.dN;p.dF=(p.dF||0)+d.dF;p.ng=cl(d.ng);p.ns=d.ns}
-  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),sx=(WX-ex)/s,sy=(WY-ey)/s;E.p=garde(p,WX,WY);E.o=null;
+  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),dp=DEPART.k(ph),au=dp&&DEPART.au(ph),sx=((dp?lerp(WX,au[0],dp):WX)-ex)/s,sy=((dp?lerp(WY,au[1],dp):WY)-ey)/s;E.p=garde(p,WX,WY);E.o=null;
   if(ph===2){p.bas=1e9;const f=Q.atk?tailTip().strike:0;if(f>0){for(let i=0;i<6;i++)p.q[i]-=(i%2?sy:sx)*f;p.qk=60*(1-f);p.vieQ=.7*(1-f)}}
   if(o.sol!=null)p.sol=o.sol-sy;
   if(p.bt){p.bt[0]-=sx;p.bt[1]-=sy;if(o.feu)p.bfeu=(k,x,y)=>{k.save();k.translate(-sx,-sy);o.feu(k,x+sx,y+sy);k.restore()}}
   if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);
+  if(dp){DEPART.corps(p,ph,dp);AL={bat:lerp(AL.bat,DEPART.ailes(ph),dp),env:lerp(AL.env,1,dp)}}   /* fin de phase : il va jusqu'à la première image de la scène */
   p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);if(ph===1)feuDos(k,M,t)};
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)];for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}

@@ -16,7 +16,7 @@ LB.scene=(()=>{
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   /* le calque du recadrage ne reste pas en mémoire pendant le combat */
   function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
   function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
-  function passe(){if(!cur||!vue(cur.k))return false;const f=cur.passe;fin();f();return true}
+  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}
@@ -33,7 +33,7 @@ LB.scene=(()=>{
     if(b>0){c.fillStyle='#000';c.fillRect(0,0,W,b);c.fillRect(0,H-b,W,b)}
     c.restore()}
   function nom(c,u,eye,txt,col,reste){
-    if(!(u>0))return;const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
+    if(!(u>0)){LB.nomPhase(c,u,eye,txt,col);return}const [y,h,a]=LB.SCENE_T.voile,f=reste==null?1:doux(reste/LB.SCENE_T.efface),e=c.canvas.width/960;if(f<=0)return;
     c.save();c.setTransform(e,0,0,e,0,0);c.globalAlpha=f*doux(u/LB.SCENE_T.pose);
     const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=g;c.fillRect(0,y,960,h);c.globalAlpha=f;LB.nomPhase(c,u,eye,txt,col);c.restore()}

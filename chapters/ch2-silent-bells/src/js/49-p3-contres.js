@@ -1,6 +1,6 @@
 /* Phase III : les sorts et contres qui demandent leur propre dessin. Mêmes départs, mêmes arrivées, mêmes instants. */
 (function(){
-const{TAU,PI,cl,lp,S01,eo,G,H1,LAI,lueur,ruban,eclat,foudre,onde,gerbe,bez}=NV;const OR='255,214,120',FR='150,240,255';
+const{TAU,PI,lp,S01,eo,H1,lueur,ruban,eclat,foudre,onde,gerbe}=NV;const OR='255,214,120',FR='150,240,255';
 /* éclair du Phare : la lampe se charge (arcs qui rentrent, couronne qui se resserre), puis la foudre pousse jusqu'au Veilleur en 0,13 s et claque à l'instant du jeu */
 NV.eclair=(c,t,t0,h,src,I,froid)=>{const a=h-.15;if(t>t0&&t<a){const k=S01(t,t0,Math.max(.1,a-t0)),q=Math.floor(t*22);lueur(c,src[0],src[1],24+46*k,FR,.95);eclat(c,src[0],src[1],(10+26*k)*(1+.15*Math.sin(t*50)),'#f4ffff',t*3);
     for(let i=0;i<4;i++){const an=i*1.57+H1(q+i,2)*1.3,r=(20+34*k);foudre(c,[src[0]+Math.cos(an)*r,src[1]+Math.sin(an)*r],src,{w:1.3+k,al:.9*k,seed:q*7+i,br:1,amp:2.2})}

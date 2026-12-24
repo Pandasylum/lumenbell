@@ -31,7 +31,7 @@ function build(){const E=A.E;vx=lp(124,22,cl(E/120));mer=[];
   /* reflets vivants du chemin de lune */
   {const r=rn(91);VG=[];for(let i=0;i<64;i++){const u=Math.pow(r(),1.5),y=HZ+2+u*150;VG.push([L[0]+(r()+r()-1)*(46+u*230),y,(3+u*24)*(.6+r()*.8),.7+u*2.4,r()*9,.8+r()*1.5])}}
   /* le Phare : ombre bordée de lune, son récif */
-  {const S=A.S,x0=660,w=320,h=470,e=mk(w*S,h*S),x=e.getContext('2d');x.scale(S,S);x.translate(-x0,0);x.drawImage(DA3().phare(PH[0],PH[1],PH[2],{}),0,0,W,H);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,w*S,h*S);
+  {const S=A.S,x0=660,w=320,h=470,e=mk(w*S,h*S),x=e.getContext('2d');x.scale(S,S);x.translate(-x0,0);const f=DA3().phare(PH[0],PH[1],PH[2]);x.drawImage(f,0,0,W,H);LB.mem.zero(f);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,w*S,h*S);
     const o=A.lisere(e,'#0b323d','#d2f7e4',-2.2*S,-.7*S,.95),q=o.getContext('2d');q.setTransform(S,0,0,S,-x0*S,0);q.globalCompositeOperation='source-atop';
     /* le fût tourne : ombre au milieu, clarté rasante sur les deux bords */
     q.fillStyle=lg(q,PH[0]-66,0,PH[0]+66,0,[[0,'rgba(126,206,190,.42)'],[.2,'rgba(60,140,140,.2)'],[.5,'rgba(2,18,26,.42)'],[.82,'rgba(2,18,26,.3)'],[1,'rgba(96,176,168,.3)']]);q.fillRect(x0,150,w,320);

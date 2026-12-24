@@ -1,14 +1,14 @@
 /* ---------- boss 2: the Hollow Voice ---------- */
 /* readability pass (6 Nov 2026, docs/decisions/2026-11-06-ch2-lisibilite-voix-ancien-phare.md). Seconds, never a speed multiplier. ALL PROVISIONAL, to tune by eye:
    ring     a dodged illusion fades at once (fade); a ring tightens `ring` s on the point where the returning orb will land, the orb reappears when it ends
-            (replaces DG.backTurn in fooled(); the impact time of the return is unchanged);
+            (used in fooled(); the impact time of the return is unchanged);
    flash    glow on the Watcher at every successful dodge (`t` s, `r` px);
    margin   no two impacts of the Voice (real, illusory, returning) closer than the dodge action + `margin` s (so one press never covers two);
    finish   end of the Echoes rage: `silence` s after the last shard, the echoes (`n`; Hard: a second, inner crown) take place on a circle of radius `r0` round the
             Watcher during `form` s, then converge in a single wave in `conv` s; a well-placed dodge dissolves it (flash + wave of `dis` s);
    direct   Ultimate rage: the last counter kills at once and chains the end animation (no riposte shot before) */
 const VOICE_FX={ring:{t:.6,r0:62,fade:.12},flash:{t:.3,r:110},margin:.1,
-  finish:{silence:.4,n:8,r0:230,rIn:.62,form:.9,conv:.9,dis:.45,after:.5},direct:true,late:{slack:.12}};
+  finish:{silence:.4,n:8,r0:230,form:.9,conv:.9,dis:.45,after:.5},direct:true,late:{slack:.12}};
 /* minimum gap (s) between two impacts of the Voice of which at least one is not real; two real ones keep VX.gap */
 const voiceWin=()=>LB.hero.dur('dodge').act+VOICE_FX.margin;
 /* Hard, rage 2 of the Voice (the Echoes, permanent echo included): no impact lands before the Watcher has recovered, even after the latest press
@@ -190,7 +190,7 @@ function drawBoss2(){
   if(iw){const a=Math.min(clamp((gt-iw.t0)/.35,0,1),clamp((iw.ti+.7-gt)/.5,0,1)),I=SP.wail.ill;
     ctx.save();ctx.translate(2*I.x,0);ctx.scale(-1,1);drawVoice(1,a*.5,gt<=iw.tl+.2?1.4:0,0,{x:I.x,y:I.y+Math.sin(rt*1.6)*8});ctx.restore()}
   criBodies();
-  drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);BLC.voix();
+  drawVoice(0,1-clamp((ko-.4)/.6,0,1),A.cast,ko);VB.choc();
 }
 /* a Watcher's lantern cage, unlit, hanging at the Rust King's belt */
 function keeperLantern(x,y,a,t){const p=.55+.45*Math.sin(t*3.4);   // maquette A13 (lanterneEau)

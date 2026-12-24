@@ -11,6 +11,7 @@ js/12-audio.js
 js/14-quality.js
 js/16-hero.js
 js/18-boss-diff.js
+js/19-phases.js
 js/20-watcher.js
 js/22-da-kit.js
 js/23-fx-kit.js
@@ -21,6 +22,7 @@ js/27-impact.js
 js/27-contre.js
 js/28-ui.js
 js/29-parfait.js
+js/29-tenir.js
 js/30-tuto.js
 js/31-feats.js
 js/32-ailes.js
@@ -30,7 +32,9 @@ js/35-charte.js
 js/36-ecran.js
 js/37-touches.js
 js/38-affichage.js
+js/39-flot.js
 js/39-vortex.js
 js/39-manette.js
 js/40-cloches.js
 js/41-scene-musique.js
+js/42-apercu.js

@@ -2,8 +2,9 @@
 let R=null;
 LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   /* cloche de haut fait (31-feats.js) : attend la chute du Colosse, le plongeon (phase II) et le final */
 const GUARD=[PX+116,DECK-76];
-/* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
-const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
+/* Phase III : lasso = étourdissement du crochet (les autres coups : LB.HERO_T.hurt, comme partout), stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
+const R_T={lasso:1.1,stun:.55,
+  queue:.65,fin:.5,fail:.7,vie2:1.1,breath:{easy:.9,normal:.8,hard:.8}};   /* queue : écart avant chaque coup de queue de rage ; fin : du dernier coup à la fin du sort ; fail : pause après un raté ; vie2 : pause après son retour à la vie ; breath : le coup du souffle par difficulté */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -12,7 +13,7 @@ const RATK={
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
   whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
-  breath:{get hits(){return[{k:'breath',at:DIFF.easy?1.0:.9}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
+  breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},hq:true,cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
   rocks:{hits:[{k:'rock',at:1.0},{k:'rock',at:1.7}],cn:'bat',get name(){return _('Falling stones','Chute de pierres')}},
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
@@ -31,15 +32,16 @@ Object.assign(ULT,{
   danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
   dernier:{get name(){return _('Final blaze','Embrasement final')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
 });
-/* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plans des tours et de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (tours, statue).
+/* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plan de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (statue).
    debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
    sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
-   tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · large : plan large des Flèches · fin : plan final · carte : carte de fin (ou début de l'outro), en secondes après le début du plan final */
+   tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · approche : la caméra va jusqu'à l'anneau dans sa main · pont : le dernier accord, tenu · pret : l'image suivante se prépare (la statue, puis le décor) · fin : le jour (outro) ou le plan final se lève sur la même main, en `fondu` s, sans noir · carte : carte de fin sans outro, en s après `fin`
+   sort : dernier carton de l'outro (s) : l'image reprend la place de l'arène, s'efface sur la même image, puis la carte (planche docs/planches/c1-fin-continue.html, validée le 24/12) */
 const FIN={debut:1.72,foudre:1.7,pas:2.2,lache:2.36,masse:2.98,genou:3.16,saut:[3.62,4.02],coupe:[4.36,5.0],epaule:5.2,elan:5.5,coup:6.16,
   sursaut:[6.42,6.62,6.8,6.96,7.1],vide:7.38,plie:7.72,main:8.08,cede:8.34,choc:8.52,claque:8.58,tete:8.68,queue:8.98,
   pousse:9.62,prend:9.98,ouvre:10.5,pied:10.98,dresse:11.3,salut:11.86,regard:12.95,braise:13.45,
-  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,large:16.0,fin:19.8,carte:7,chute:7.72,
-  echo:[.8,.35],spires:[.5,.55]};   /* echo : écart du premier écho du glas et entre deux échos ; spires : la première Flèche répond (depuis large), puis une toutes les .55 s */
+  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,pret:[13.6,14.3],approche:[14.35,16.3],pont:15.2,fin:16,fondu:1.25,carte:7,sort:[4.6,5.6,6.2],chute:7.72,
+  echo:[.8,.35]};   /* écart du premier écho du glas et entre deux échos */
 function rNew(){LB.feats.phase(1,3,featRun());
   return{mode:'intro',t:0,time:0,php:startHP(),bhp:DIFF.bd.hp3,blocks:0,taken:0,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.9},atk:null,cn:null,last:'',n:0,
@@ -47,7 +49,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1};
 }
-function combat3(){R.mode='play';R.boss.wait=.7;R.bx=BX}
+function combat3(){R.mode='play';R.boss.wait=T.calme;R.bx=BX}
 function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
@@ -69,15 +71,16 @@ function rPickFrom(pool){
 }
 /* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »),
    le cri de la rage « dernier », et la bombe de braise qui conclut un sort à distance (BOMBE, rLaunch). */
+const RATKH_T={whip:[.92,1.52],whip4:[.92,1.52,2.32,2.92],roar:[1.0,1.7,2.4]};   /* instants des coups de la seconde vie en Difficile */
 const RATKH={
   whip:{cn:'plant',gen(opts){
     const four=opts&&opts.n===4;
     if(!four&&Math.random()<.5)return RATK.whip;
-    const hits=four?[{k:'whip',at:.92},{k:'whip',at:1.52},{k:'whip',at:2.32},{k:'whip',at:2.92}]:[{k:'whip',at:.92},{k:'whip',at:1.52}];
+    const hits=(four?RATKH_T.whip4:RATKH_T.whip).map(t=>({k:'whip',at:t}));
     dblTell(); /* alerte sonore comme en P1 (+ « !! » à l'écran) */
     return{hits,dbl:true,tn:hits.length,name:four?_('Four Throws','Quatre lancers'):_('Double Throw','Double lancer')};
   }},
-  roar:{cn:'bell',gen(){return{hits:[1.0,1.7,2.4].map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
+  roar:{cn:'bell',gen(){return{hits:RATKH_T.roar.map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
 };
 /* temps de pose recalé : le coup actif tombe à « canon », la préparation est comprimée si le coup arrive plus tôt */
 function aq(a,kind,canon){
@@ -124,16 +127,16 @@ function rLaunch(kind,opts){
   const b=R.boss,u=opts&&opts.ult?ULT[opts.ult]:null,off=u?u.off:0,hits=[];
   if(u)u.pre.forEach(h=>hits.push({k:h.k,at:h.at,pre:!!h.pre,ok:null,done:false}));
   /* Facile : séries raccourcies (DIFFS.easy.cut3 : grêle à 3 blocs, charge sans geyser, 2 ondes) */
-  const src=DIFF.cut3&&DIFF.cut3[kind]?d.hits.slice(0,DIFF.cut3[kind]):d.hits;
+  const court=!(opts&&(opts.ult||opts.chain||opts.carry))&&DIFF.court&&DIFF.court[kind],cut=court||DIFF.cut3&&DIFF.cut3[kind];
+  const src=cut?d.hits.slice(0,cut):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
   /* Difficile, seconde vie : une bombe de braise peut conclure un sort à distance (BOMBE), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
   const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
-  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
-  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
+  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
+  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
-  sLaunch(kind);
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -142,7 +145,7 @@ function rMelt(x){
 }
 function rResolve(h){
   const p=R.pl,a=R.atk;
-  const ok=stopsPf(p,h.k==='breath'?{win:BRW}:null); /* fenêtre courte du souffle : réglage de l'attaque */
+  const ok=h.k==='breath'?stopsSouffle(R):stopsPf(p);
   h.ok=ok;sSpell(h.k);
   const gx=GUARD[0];
   const px=h.k==='ice'?PX+110:h.k==='geyser'?PX+20:gx;
@@ -162,7 +165,7 @@ function rResolve(h){
     rMelt(px);
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
-    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:R_T.down,min:R_T.min});p.lasso=h.k==='whip';
+    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
     if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }
@@ -174,7 +177,7 @@ function rAtkEnd(){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
     R.cn={k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
     snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
-  }else{b.s='fail';b.t=0}
+  }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at);b.s='fail';b.t=0}
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
@@ -233,7 +236,7 @@ function rCnStep(dt){
   if(c.k==='bolt'&&!c.rz&&c.t>=.25){c.rz=true;snd('orbe',1,{rate:.85});R.flash=.2;const L=lant3();qRing(L[0],L[1])}
   if(c.k==='bolt'&&!c.rb&&c.t>=sp.ring){c.rb=true;ringBell(.32)}
   if(c.k==='bolt'&&!c.rm&&c.t>=.6){c.rm=true;snd('grondement-c1',.9)}
-  if(!c.hit&&c.t>=sp.hit){c.hit=true;rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
+  if(!c.hit&&c.t>=sp.hit){c.hit=true;repart(R,'ok');rDamage(c.k,c);if(R.mode!=='play'||R.cn!==c)return}
   if(c.t>=sp.end){R.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function rBoss(dt){
@@ -241,8 +244,8 @@ function rBoss(dt){
   switch(b.s){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
-      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;
-      for(const h of a.hits){feuTell(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
+      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;sortSon(a);
+      for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
       if(a.t>=a.end)rAtkEnd();
       break;}
     case 'cn':rCnStep(dt);break;
@@ -254,10 +257,10 @@ function rBoss(dt){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n)R.bhp++;   /* la barre se remplit en silence : le rugissement porte le moment */
       }
-      if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
+      if(t>=3.4){b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
-    case 'fail':if(b.t>=.9){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
-    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
+    case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=reprise(R)}break;
+    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=reprise(R)}break;
   }
 }
 function fmtT(t){const m=Math.floor(t/60),r=t-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
@@ -278,6 +281,7 @@ function rEnd(){
   stats:_('Blocks ','Blocages ')+R.blocks+_(' · Perfects ',' · Parfaits ')+(R.pfs||0)+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
   desc:sp?_(`The Colossus is frozen in black stone, facing the bell. In his open hand lies a chain ring engraved with an erased name. In the beacon's light, the Watcher gazes at him for a long while.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. Atop the Bell Tower, the Colossus rules alone, and his fire will never die again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
   go:sp?_('Back to menu','Retour au menu'):win?_('Replay from Phase I','Rejouer depuis la phase I'):_('Retry Phase III','Réessayer la phase III')};
+  if(R.apres!=null){o.desc='';o.bas=true}   /* l'outro vient de tout raconter : carte allégée, posée sur sa dernière image */
   if(sp&&RUN.on){o.eye=_('Trial by Fire · Complete','Épreuve du feu · Terminée');o.stats='';o.table=runTable()}
   if(sp)LB.hubEnd(o,1,RUN.on,R.outroAgain,toMenu);   /* ouvert depuis le hub, hors Épreuve : « Chapitres » ramène au hub */
   LB.card.show(win?o:deathCard(o));
@@ -304,29 +308,29 @@ function rStep(dt){
   if(R.hitstop>0){R.hitstop-=dt;hud();return}
   if(R.mode==='finale'){rFinale(dt);hud();return}
   if(R.mode==='space'){R.st=(R.st||0)+dt;
-    /* ordre : plan final seul pendant FIN.carte s, puis l'outro (première fois seulement), puis la carte de fin ; sans outro, la carte vient à FIN.carte ; tout de suite si l'on arrive ici sans la cinématique (R.cardAt absent) */
-    if(R.outroPend&&R.st>=(R.cardAt||0)){R.outroPend=false;R.outro=true;OUTRO.play(()=>{if(R)R.outro=false})}
-    if(!R.cardShown&&!R.outro&&!R.outroPend&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
-  const p=R.pl;LB.hero.step(p,dt,{gesture:'block'});
+    /* outro (première vraie fin) : la carte se pose sur sa dernière image, qui vit encore (R.apres, en s) ; sans outro : le plan final, la carte à FIN.carte ; tout de suite si l'on arrive ici sans la cinématique (R.cardAt absent) */
+    if(R.apres!=null)R.apres+=dt;
+    if(!R.cardShown&&!R.outro&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
+  const p=R.pl;LB.hero.part=R.atk&&R.atk.kind==='breath'?T.flpart:1;LB.hero.step(p,dt,{gesture:'block'});
   if(R.mode==='intro'){finPas(E3_SON,R.t-dt,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();
 }
 
-/* fin du final : le plan large, puis l'outro et la carte. entier : la scène a été vue jusqu'au bout (passée ou Épreuve : l'outro ou la carte tout de suite) */
+/* fin du final : l'outro (première vraie fin) ou le plan final, puis la carte. entier : la scène a été vue jusqu'au bout, la suite s'enchaîne en fondu (passée ou Épreuve : tout de suite) */
+const avecOutro=()=>!(RUN.on||R.apercu||LB.hubAgain(RUN.on,OUTRO));   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */
 function finFinale(entier){
-  if(R.mode!=='finale')return;LB.scene.fin();FINCINE.bake();
-  R.mode='space';R.st=0;R.cardAt=entier?FIN.carte:0;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
-  R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);   /* l'outro ne se joue qu'à la première vraie fin hors Épreuve ; en Épreuve, ni outro ni drapeau ; accès par URL : jamais (l'outro écrirait son drapeau) */
-  if(RUN.on||R.outroAgain)return;   /* la carte vient à R.cardAt */
-  R.outroPend=true;   /* l'outro démarre après R.cardAt s de plan final (rStep), la carte à la fin de l'outro */
+  if(R.mode!=='finale')return;LB.scene.fin();if(!RUN.on)document.documentElement.classList.add('lb-scene');   /* barres et boutons restent cachés jusqu'à la carte (comprise) ; la scène suivante les rend */
+  R.mode='space';R.st=0;R.lie=entier;R.cardAt=entier?FIN.carte:0;say(_('Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I.','Au large, le Phare Noyé reste muet. Fin du chapitre I.'));
+  R.outroAgain=R.apercu||LB.hubAgain(RUN.on,OUTRO);
+  if(!avecOutro()){FINCINE.bake();return}   /* la carte vient à R.cardAt */
+  const r=R;R.outro=true;OUTRO.play(()=>{r.outro=false;r.apres=FIN.sort[2]},{place:()=>LB.$('c').getBoundingClientRect(),entre:entier?FIN.fondu:0,sort:FIN.sort});
 }
 /* Sons du final, aux instants de FIN ; le dessin est une fonction de R.fin.t (49-p3-fin.js, 49-p3-end.js) */
 function rFinale(dt){
   const f=R.fin,av=f.t;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   finPas(FIN_SON,av,t);   /* la mort du Colosse : 49-p3-fin.js */
-  [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
-  at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
+  if(!RUN.on){const o=avecOutro();at(FIN.pret[0],'bk',()=>o?OUTRO.taille():FINCINE.bake());if(o)at(FIN.pret[1],'pl',()=>OUTRO.prepare());if(o)at(FIN.pont,'po',()=>ACCORD.start())}   /* la statue est calculée une seule fois, avant que la caméra s'approche */
   if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
 }
 

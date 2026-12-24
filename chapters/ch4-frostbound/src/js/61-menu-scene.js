@@ -4,7 +4,7 @@
 const MS4_T={fixe:9,ombre:{k:.78,y:246,col:'#0a1d40',rive:'#9cc6d6',net:[-78,-50],dos:.5,tour:30,passe:[770,690],plonge:[.7,.84],remonte:[.9,1],fond:120},
   banc:[[226,.5,5,3],[256,.75,-4,12],[286,.7,6,23]],         /* brume devant lui : y, opacité, dérive, graine */
   yeux:{pas:7.3,clin:.35,l:440,P:[[.062,-5,3.2],[.086,-27,4.4],[.12,-31,5.2],[.152,-25,3.6],[.137,-9,2.6],[.172,-37,2.8],[.046,-14,2.2]]}};
-LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33,{css}=LB.vol;
+LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33;
   const PLUME=[[0,0],[.1,-.34],[.24,-.66],[.4,-.9],[.52,-1],[.6,-.97],[.66,-.78],[.74,-.5],[.86,-.2],[1,0]];   /* contour de la plume : l'aileron EST la plume du Scribe */
   const haut=u=>u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,66*Math.pow(1-(u-.3)/.66,1.35)),dos=(u,t)=>Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2;
   let fin=null,corps=null,br=null,nuit=null,x=168;
@@ -16,7 +16,7 @@ LB.menuScene('mScene',A=>{const O=MS4_T.ombre,Y=MS4_T.yeux,SL=Y.l,FA=.33,{css}=L
       c.globalCompositeOperation='destination-in';c.fillStyle=LB.vol.lg(c,0,O.net[0]+62,0,O.net[1]+88,[[0,'#000'],[1,'rgba(0,0,0,0)']]);c.fillRect(-20,-150,160,210)},{k:1.4})}
   /* le dos : même silhouette, floue, pâle, qui se perd vers le bas */
   function echine(){return LB.cacheLayer(SL+60,190,c=>{const d=mkOmbre();c.filter='blur(7px)';c.drawImage(d,0,0,SL+60,190);c.filter='none';c.globalCompositeOperation='destination-in';c.fillStyle=LB.vol.lg(c,0,50,0,130,[[0,'#000'],[1,'rgba(0,0,0,0)']]);c.fillRect(0,0,SL+60,190)},{k:.75})}
-  function mkOmbre(){return LB.cacheLayer(SL+60,190,c=>{c.translate(30,100);c.beginPath();for(let i=0;i<=30;i++){const u=i/30;c.lineTo(u*SL,-haut(u))}for(let i=30;i>=0;i--){const u=i/30;c.lineTo(u*SL,haut(u)*.82)}c.fillStyle=O.col;c.fill()},{k:.75})}
+  function mkOmbre(){return LB.cacheLayer(SL+60,190,c=>{c.translate(30,100);c.beginPath();for(let i=0;i<=28;i++){const u=i/30;c.lineTo(u*SL,-haut(u))}for(let i=28;i>=0;i--){const u=i/30;c.lineTo(u*SL,haut(u)*.82)}c.fillStyle=O.col;c.fill()},{k:.75})}
   function place(t){const u=((t/O.tour)%1+1)%1,[a,b]=O.passe,[p0,p1]=O.plonge,[r0,r1]=O.remonte,X=u<p1?lerp(a,b,u/p1):u<r0?lerp(b-40,a+60,(u-p1)/(r0-p1)):lerp(a+60,a,(u-r0)/(r1-r0)),d=u<p0?0:u<p1?ez((u-p0)/(p1-p0)):u<r0?1:1-ez((u-r0)/(r1-r0));
     return{x:X,y:O.y+d*O.fond+Math.sin(t*.5)*3,a:d*(u<r0?.12:-.1),d}}
   function bete(c,t){const p=place(t);if(p.d>.98)return;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(O.k,O.k);c.translate(-SL*.45,0);

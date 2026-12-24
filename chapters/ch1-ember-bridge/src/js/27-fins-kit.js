@@ -3,13 +3,31 @@
 function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k];(Array.isArray(v)?v:[v]).forEach((x,i)=>{const n=Array.isArray(v)?k+'|'+i:k;(C[n]||(C[n]=[])).push([t,x,e])})}});for(const k in C)C[k].sort((a,b)=>a[0]-b[0]);
   const pte=(a,b)=>a*b<=0?0:2*a*b/(a+b);
   const val=(L,t)=>{const n=L.length;if(t<=L[0][0])return L[0][1];if(t>=L[n-1][0])return L[n-1][1];let i=1;while(t>L[i][0])i++;const A=L[i-1],B=L[i],h=B[0]-A[0],u=(t-A[0])/h,d=B[1]-A[1];if(B[2]==='i')return A[1]+d*Math.pow(u,2.1);if(B[2]==='o')return A[1]+d*(1-Math.pow(1-u,2.4));
-    const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
+    const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[0]>Z[0]&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[0]>B[0]&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 /* sons et effets d'une scène : [instant, geste], joués quand l'horloge passe l'instant */
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
-/* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini */
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=cv.width;L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==cv.width||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+/* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini. Copie et pose en pixels bruts : tout l'écran, ailes comprises (LB.ailes). prend(d) : d = durée du fondu, courte quand le combat finit déjà sur la première image de la scène (DEPART) */
+const RACCORD=(()=>{const T=.2;let L=null,D=T;return{prend(d){D=d||T;L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  pose(c,t){if(!L)return;if(t>=D||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/D);c.drawImage(L,0,0);c.restore()}}})();
+/* départ des fins I et II : juste avant la scène, le Colosse et le Veilleur du combat vont, d'un vrai mouvement, jusqu'à la première image de la scène ; RACCORD n'a plus qu'à fondre deux images semblables.
+   k(ph) : avancement, de 0 à 1. Phase I : l'état fy_sol, après le dernier rocher paré ; phase II : la fin du dernier sort, une fois son dernier coup esquivé.
+   corps, main : les clés à l'instant 0 de la scène (29-p1-fin.js, 39-p2-fin.js), à changer avec elles ; au : le Colosse à l'écran ; ailes : le battement qui donne les mêmes ailes. */
+const DEPART=(()=>{const V={
+  1:{au:()=>[BX+COL_V.ox,DECK],ailes:0,main:{hand:[28,-94],sa:-1.5,L:76,glow:.6},
+    corps:{hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1,dF:0,dN:0,F:[-56,-35.5,0],P:[66,-25,0],H:[-138,-118],ho:.4,N:[112,-104],ng:0,no:.4,bt:[-112,-20],bs:30,pl:0,pr:0,q:[150,-56,104,18,196,-26],wL:0,wR:0,pL:0,pR:0,feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15}},
+  2:{au:()=>[QB[0]+17,QB[1]+185*FD_S],ailes:.17,main:{hand:[23,-31],sa:-1.5,L:78,glow:.6},
+    corps:{hx:0,hy:3,b:0,v:-.01,a:-.01,te:0,ja:0,el:1,dF:0,dN:0,gr:0,F:[-69,-51,-.42],P:[77,-40,-.55],H:[-133,-114],ho:.6,N:[118,-99],ng:0,no:.6,pl:0,pr:0,q:[90,-60,150,11,202,-20],wL:0,wR:0,pL:0,pR:0,feu:1.1,foy:1,ca:.6,ra:.3,rl:0,yeux:.5}}};
+  const FONDU=.14,mix=(a,b,u)=>a+((b||0)-a)*u;   /* FONDU : durée du fondu vers la scène (s) */
+  function k(ph){
+    if(ph===1)return G.mode==='play'&&G.boss.s==='fy_sol'?es(clamp01(G.boss.t/T.fysol)):0;
+    const a=Q&&Q.atk;return ph===2&&a&&Q.mode==='play'&&Q.chain&&!Q.chain.length&&!Q.chainMiss&&!a.miss&&a.hits.every(h=>h.done)?es(clamp01(1-(a.end-a.t)/Q_T.sol)):0}
+  /* p : la pose du corps libre (27-gestes.js), changée sur place */
+  function corps(p,ph,u){const C=V[ph].corps;for(const n in C){const v=C[n];if(Array.isArray(v)){if(p[n])for(let i=0;i<v.length;i++)p[n][i]=mix(p[n][i],v[i],u)}else p[n]=mix(p[n]||0,v,u)}}
+  /* o : les options de LB.drawWatcher, bâton planté */
+  function main(o,ph,u,hand,staff){const M=V[ph].main,a=Math.atan2(staff[1]-hand[1],staff[0]-hand[0]),l=Math.hypot(staff[0]-hand[0],staff[1]-hand[1]);
+    o.hand=hand.map((v,i)=>mix(v,M.hand[i],u));o.staff=undefined;o.sa=mix(a,M.sa,u);o.L=mix(l,M.L,u);o.glow=mix(o.glow||0,M.glow,u)}
+  return{FONDU,k,corps,main,au:ph=>V[ph].au(),ailes:ph=>V[ph].ailes}})();
 /* ===== défaites du Colosse : ce que les fins de phase partagent. Tout est une fonction du temps t (s). ===== */
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
