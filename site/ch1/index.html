@@ -3619,10 +3619,10 @@ LB.film=(()=>{
   const L=typeof window!=='undefined'&&window.LB_FILMS||null,pret={},dessins={};let cur=null;
   const a=k=>!!(L&&L.scenes[k]),film=k=>k==='intro'||k==='outro';
   function cree(k){
-    const v=document.createElement('video'),C=document.getElementById(film(k)?'cineC':'c'),H=C.parentElement,P={k,v,url:null,vu:false,echec:false};
+    const v=document.createElement('video'),C=document.getElementById(film(k)?'cineC':'c'),H=C.parentElement,P={k,v,C,url:null,vu:false,echec:false};
     v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.disableRemotePlayback=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1;visibility:hidden';
-    if(getComputedStyle(H).position==='static')H.style.position='relative';H.style.isolation='isolate';H.insertBefore(v,C);
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden';
+    if(getComputedStyle(H).position==='static')H.style.position='relative';H.insertBefore(v,C);
     v.onerror=()=>{if(v.getAttribute('src'))P.echec=true};
     const src=L.dossier+L.scenes[k]+'.mp4',pose=u=>{if(pret[k]===P)v.src=u};
     if(location.protocol==='file:')P.src=src;
@@ -3633,8 +3633,9 @@ LB.film=(()=>{
   function niveau(P){const A=LB.audio,n=P.muet||A.bg||!A.sound||!A.music?0:Math.min(1,A.musV/100*A.gainMus());if(P.v.volume!==n)P.v.volume=n}
   function joue(P){if(P.demande)return;P.demande=true;const fini=()=>{P.demande=false};
     P.v.play().then(fini,e=>{fini();if(e&&e.name==='NotAllowedError'){if(P.v.muted)P.echec=true;else P.v.muted=true}})}   
+  const dessus=P=>{P.C.style.position='relative'},dessous=P=>{P.C.style.position=''};   
   function lance(k,muet){coupe();if(!a(k)||dessins[k])return;
-    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;
+    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);
     Object.assign(P,{muet:!!muet,d:null,vu:false,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
     const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(v.currentTime>0)v.currentTime=0;v.style.visibility='visible';
     if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vu);else v.addEventListener('timeupdate',vu,{once:true})}
@@ -3650,9 +3651,9 @@ LB.film=(()=>{
     if(dessins[k]){dessins[k](c,...x);return false}
     const P=cur&&cur.k===k&&cur.vu?cur:null,R=CanvasRenderingContext2D.prototype;
     c.save();c.setTransform(1,0,0,1,0,0);if(P)R.clearRect.call(c,-1e5,-1e5,2e5,2e5);else{c.fillStyle='#000';R.fillRect.call(c,-1e5,-1e5,2e5,2e5)}c.restore();return true}
-  function finit(){const P=cur;if(!P)return;cur=null;if(!P.vu||P.echec){libere(P);return}
-    const v=P.v;delete pret[P.k];v.pause();v.style.zIndex=0;v.style.transition='opacity '+T.fondu+'s linear';v.offsetWidth;v.style.opacity=0;setTimeout(()=>libere(P),T.fondu*1000+60)}
-  function coupe(){const P=cur;cur=null;if(P)libere(P)}
+  function finit(){const P=cur;if(!P)return;cur=null;dessous(P);if(!P.vu||P.echec){libere(P);return}
+    const v=P.v;delete pret[P.k];v.pause();v.style.transition='opacity '+T.fondu+'s linear';v.offsetWidth;v.style.opacity=0;setTimeout(()=>libere(P),T.fondu*1000+60)}
+  function coupe(){const P=cur;cur=null;if(P){dessous(P);libere(P)}}
   if(L){
     LB.loop.add(now=>{const P=cur;if(!P)return;
       if(P.echec){if(film(P.k))LB.cine.skip();else if(LB.scene.enCours===P.k)LB.scene.saute();else coupe();return}

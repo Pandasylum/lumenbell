@@ -86,7 +86,7 @@ const chapitres=()=>fs.readdirSync(path.join(ROOT,'chapters')).filter(c=>/^ch\d-
 /* ---------- mesures -> écarts ---------- */
 function juge(R){const E={},dit=(k,v,m,pres)=>{E[k]={v:+v.toFixed(v<10?1:0),m,pres}};   // pres : à moins de MARGE de la limite
   for(const [sc,r] of Object.entries(R)){
-    for(const [k,l] of Object.entries(LIMITES)){if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`,r[k]<=l.max*MARGE);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`,r[k]>=l.min/MARGE)}
+    for(const [k,l] of Object.entries(LIMITES)){if(r.film&&k==='clarte')continue;if(r[k]>l.max)dit(`${sc} ${k}`,r[k],`${l.dit}, limite ${l.max}`,r[k]<=l.max*MARGE);if(l.min!=null&&r[k]<l.min)dit(`${sc} ${k} bas`,-r[k],`${l.dit}, au moins ${l.min}`,r[k]>=l.min/MARGE)}
     for(const [n,c] of Object.entries(r.synth))dit(`${sc} son fabriqué ${n}`,c,'départs entendus');
     for(const [n,p] of Object.entries(r.legendes||{}))dit(`${sc} ${n}`,p,'px de légende sur les jambes du Veilleur')}
   return E}

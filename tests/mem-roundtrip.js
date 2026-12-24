@@ -18,7 +18,8 @@ for(const id of list){
   /* un film en cours couvre l'arène, qui peut alors ne pas être dessinée (C3) : le passer d'abord, comme un joueur */
   const skip=async()=>{await click('#cineSkip');for(let i=0;i<40;i++){const s=await pg.evaluate(()=>{const g=document.getElementById('go'),k=document.getElementById('skip');return{card:!!g&&g.offsetParent!==null,skip:!!k&&!k.hidden&&k.offsetParent!==null}});
     if(s.card)return;if(s.skip){await pg.keyboard.press('Enter');await click('#skip')}await pg.waitForTimeout(120)}};
-  const flatCanvas=()=>pg.evaluate(()=>{const c=document.getElementById('c');if(!c||!c.width)return null;const t=document.createElement('canvas');t.width=48;t.height=27;const x=t.getContext('2d');x.drawImage(c,0,0,48,27);const d=x.getImageData(0,0,48,27).data;
+  /* scène en vidéo (LB.film) : elle passe sous un canevas transparent, rien à y chercher */
+  const flatCanvas=()=>pg.evaluate(()=>{const c=document.getElementById('c');if(!c||!c.width||[...document.querySelectorAll('video')].some(v=>getComputedStyle(v).visibility==='visible'))return null;const t=document.createElement('canvas');t.width=48;t.height=27;const x=t.getContext('2d');x.drawImage(c,0,0,48,27);const d=x.getImageData(0,0,48,27).data;
     let mn=255,mx=0;for(let i=0;i<d.length;i+=4){const v=d[i]+d[i+1]+d[i+2];if(v<mn)mn=v;if(v>mx)mx=v}return mx-mn});
   for(let r=0;r<ROUNDS;r++){
     const ph=1+Math.floor(R()*3);

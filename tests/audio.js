@@ -67,7 +67,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok(html.includes('window.LB_PACKS='+JSON.stringify(want).replace(/,/g,', ')),'ch1 dist : la page liste les groupes (LB_PACKS)');
    ok(want.every(g=>{const t=fs.readFileSync(path.join(sdir,g+'.js'),'utf8');return t.startsWith('(window.LB_SNDG=window.LB_SNDG||{})["'+g+'"]={')&&GR[g].every(n=>t.includes('"'+n+'":'))}),'ch1 dist : chaque fichier de groupe porte ses sons (et eux seuls : '+want.map(g=>g+' '+GR[g].length).join(', ')+')');
    const zipL=require('child_process').spawnSync('unzip',['-Z1',path.join(ROOT,'build/out/ember-bridge-itch.zip')],{encoding:'utf8'}),site=path.join(ROOT,'build/out/lumenbell-site.zip');
-   if(!zipL.error&&zipL.status===0){const z=zipL.stdout.split('\n').filter(Boolean).sort();ok(z.join()===['index.html',...want.map(g=>'sounds/'+g+'.js')].sort().join(),'ch1 : le zip du chapitre embarque index.html et les fichiers de groupes ('+z.length+' fichiers)');
+   if(!zipL.error&&zipL.status===0){const z=zipL.stdout.split('\n').filter(Boolean).sort();ok(z.filter(f=>!f.endsWith('.mp4')).join()===['index.html',...want.map(g=>'sounds/'+g+'.js')].sort().join(),'ch1 : le zip du chapitre embarque index.html et les fichiers de groupes (et les videos, tests/films.js) ('+z.length+' fichiers)');
     const zs=require('child_process').spawnSync('unzip',['-Z1',site],{encoding:'utf8'}).stdout.split('\n');ok(want.every(g=>zs.includes('ch1/sounds/'+g+'.js')),'site : le zip itch.io embarque les fichiers de groupes du Chapitre I')}
   }else{const want=Object.keys(GR2).sort(),have=fs.existsSync(sdir)?fs.readdirSync(sdir).sort():[];
    ok(have.join()===want.map(g=>g+'.js').join(),'ch2 dist : un fichier par groupe a cote de la page, ni plus ni moins ('+have.join(' ')+')');
@@ -142,8 +142,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
  { // 2b. dist du Chapitre I : les groupes de sons se chargent a la demande (fichiers demandes, sons decodes)
   const dist=CH.ch1.dist,N=g=>GR[g].length;
   let {ctx,p}=await page(b,dist);await p.mouse.click(300,300);await sleep(1800);
-  ok((await packsAsked(p)).join()==='commun,intro,menu','ch1 dist : au menu, seuls commun, menu et l\'intro (pas encore vue) sont demandes ('+(await packsAsked(p))+')');
-  ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('intro'),'ch1 dist : seuls ces sons sont decodes ('+await p.evaluate(()=>window.__dec)+')');
+  ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : au menu, seuls commun, menu et phase1 sont demandes, l\'intro (pas encore vue) a son son dans sa video ('+(await packsAsked(p))+')');
+  ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1'),'ch1 dist : seuls ces sons sont decodes ('+await p.evaluate(()=>window.__dec)+')');
   await ctx.close();
   ({ctx,p}=await page(b,dist,"localStorage.setItem('lb-ch1-intro','1')"));await p.mouse.click(300,300);await sleep(1800);
   ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : intro deja vue -> commun, menu et phase1 en avance, pas l\'intro ('+(await packsAsked(p))+')');

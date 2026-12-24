@@ -47,6 +47,8 @@ function cibles(fichiers){const C=new Set();
   for(const f of fichiers){let m;
     if(/^site\/ch\d\//.test(f))continue;   // régénéré depuis les sources, vérifié par le job « site »
     if(m=/^chapters\/(ch\d)-/.exec(f)){C.add(m[1]);for(const c of empruntent(f))C.add(c)}
+    else if(m=/^shared\/videos\/video-c(\d)-/.exec(f)){C.add('ch'+m[1]);C.add('films.js')}   // scène refilmée
+    else if(/^cinematiques\//.test(f))C.add('films.js');
     else if(/^docs\/textes\//.test(f))C.add('textes');
     else if(/^tools\//.test(f))/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f)&&C.add('modele');
     else if(/^tests\/squelette/.test(f))C.add('squelette.js');   // contrôle ou écarts connus modifiés : ses groupes
