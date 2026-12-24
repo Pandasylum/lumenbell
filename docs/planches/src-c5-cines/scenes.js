@@ -73,7 +73,7 @@ const pPassage=()=>{const N=PS,p=pNais(),B={q:[792,HY+9],a:.1},P0=p.K.filter(k=>
 /* la lame prend la barre de proche en proche */
 const habit0=habit;habit=(p,t,amb,X,q)=>{const r=habit0(p,t,amb,X,q),u=p.lameU?p.lameU(t):1;if(r.lame&&u<1){const f=r.lame,y=-470*u;r.lame=c=>{c.save();c.beginPath();c.rect(-200,y,400,700);c.clip();f(c);c.restore();c.save();c.beginPath();c.rect(-200,-700,400,700+y);c.clip();DZ.barre(c);c.restore()}}return r};
 
-/* ---- fin ---- deux versions : A, la silhouette se lève une dernière fois (planche des sorts) ; B, il ne reste que son lumen */
+/* ---- fin ---- choix de Kevin, 24 déc. 2026 : la silhouette ne revient pas, il ne reste que le lumen de l'ami */
 const LU={sort:5.5,main:6.7,part:8.1,entre:9.0,meurt:9.9,noir:10.5};
 const pFin3b=()=>{const N=FN,p=pFin3(1),pen=(x,P,L,o)=>tient(E5(LM,{x,rot:-.38,dy:62,ec:24,bas:.5,tr:-.24,tx:-6,ty:14,by:6,br:-.06,bx:-8,ax:-10,ay:6,ar:-.1,prise:0,na:-.3,nf:.35,ne:.5,ns:-1,n1:112,n2:116,fa:.6,ff:.3,fe:.5,f1:112,f2:120,fd:1,fs:1,gx:78,gy:-190,ba:.5,pg:62},o),{p:P,l:L}),M=[496,352];
   const K=[...p.K.filter(k=>k[0]<N.leve),
@@ -96,8 +96,7 @@ const LISTE=[
  {id:'f2',g:'Phase II',lab:'Fin',f:pFin2b,r:rendre2,noir:[0,1.3],lien:1,cam:[[0,1,480,270],[4.6,1,480,270],[6.6,1.22,720,330],[9.8,1.22,740,320],[11.7,1,480,270]],son:[]},
  {id:'e3',g:'Phase III',lab:'Entrée',f:pEntree3,r:rendre3,noir:[.8,0],nom:[5.0,'Phase III'],cam:[[0,1.32,620,330],[2.4,1.28,620,320],[4.7,1,480,270]],son:[['p3a',3.4,1]]},
  {id:'pas',g:'Phase III',lab:'Passage vers Cendre-Argent',f:pPassage,r:rendre3,noir:[0,0],nom:[15.9,'Phase III'],cam:[[0,1,480,270],[2.2,1.06,520,290],[4.6,1.12,500,300],[7.2,1.3,440,330],[PS.plein,1.32,520,310],[PS.plein+1.6,1.42,520,320],[PS.leve-.3,1.36,540,310],[PS.lame+.5,1,480,270]],son:[['passage',2.2,1],['p3b',15.4,1]]},
- {id:'f3',g:'Phase III',lab:'Fin · Il ne reste que son lumen',f:pFin3b,r:rendre3,noir:[0,1.4],son:[['outro',3.2,1]]},
- {id:'f3s',g:'Phase III',lab:'Fin · La silhouette revient',f:()=>pFin3(),r:rendre3,noir:[0,1.4],son:[['outro',3.2,1]]}];
+ {id:'f3',g:'Phase III',lab:'Fin',f:pFin3b,r:rendre3,noir:[0,1.4],son:[['outro',3.2,1]]}];
 const JEUX={};let AUX=null,niveau='normal';
 /* un plan par difficulté, fabriqué à la demande */
 const film=i=>{const L=JEUX[niveau]||(JEUX[niveau]=[]);if(!L[i]){NIV=niveau;const p=LISTE[i].f();p.beats=[];p.ouv=null;p.sec=(p.sec||[]).filter(s=>present(s[0]));L[i]=p}return L[i]};
