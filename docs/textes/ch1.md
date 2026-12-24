@@ -155,29 +155,27 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 149 | Retry Phase III | Réessayer la phase III |
 | 150 | Trial by Fire · Complete | Épreuve du feu · Terminée |
 | 151 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
-| 152 | One by one, the Spires answer. | Une à une, les Flèches répondent. |
-| 153 | All but one. | Toutes, sauf une. |
-| 154 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
-| 155 | Phase I · The Bridge | Phase I · Le pont |
-| 156 | The last watch. | La dernière veille. |
-| 157 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
-| 158 | Start | Commencer |
-| 159 | Phase I. | Phase I. |
-| 160 | Retry | Réessayer |
-| 161 | Give up? | Abandonner ? |
-| 162 | Press Retry again to give up the run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I. |
-| 163 | Phase I. New attempt. | Phase I. Nouvel essai. |
-| 164 | `en` | `fr` |
-| 165 | `en` | `fr` |
-| 166 | CHAPTER I · EMBER BRIDGE | CHAPITRE I · EMBER BRIDGE |
-| 167 (6 s) | For a thousand winters, the mountain has burned beneath its stone. | Depuis mille hivers, la montagne brûle sous sa pierre. |
-| 168 (7 s) | In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry forgotten by all, even by those who keep watch. | Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent. |
-| 169 (7 s) | On the bridge, a lone silhouette: the Watcher, a member of an order sworn to protect the Bound Spires. His lantern lives with him. | Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui. |
-| 170 (9.5 s) | Tonight, a chain gives way beneath the mountain. The Ember Colossus climbs toward the light. | Cette nuit, une chaîne cède sous la montagne. Le Colosse de braise remonte vers la lumière. |
-| 171 (7.5 s) | If the Watcher falls, the fire will reach the villages. | Si le Veilleur tombe, le feu atteindra les villages. |
-| 172 (9.5 s) | The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him. | La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui. |
-| 173 (6.5 s) | In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs. | Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits. |
-| 174 (9.5 s) | One by one, the Bound Spires answered the call. From peak to peak, their bells carried the news across the mountains, and beneath every tower, the stone trembled. | Une à une, les Flèches liées ont répondu à l'appel. De sommet en sommet, leurs cloches ont porté la nouvelle à travers les montagnes, et sous chaque tour, la pierre a tremblé. |
-| 175 (8 s) | Every bell answered. Every one but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had imposed silence on it. | Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence. |
-| 176 (6 s) | At dawn, lantern in hand, the Watcher set out for the coast. | À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte. |
-| 177 (7 s) | Chapter II · Silent Bells. To be continued. | Chapitre II · Silent Bells. À suivre. |
+| 152 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
+| 153 | Phase I · The Bridge | Phase I · Le pont |
+| 154 | The last watch. | La dernière veille. |
+| 155 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
+| 156 | Start | Commencer |
+| 157 | Phase I. | Phase I. |
+| 158 | Retry | Réessayer |
+| 159 | Give up? | Abandonner ? |
+| 160 | Press Retry again to give up the run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I. |
+| 161 | Phase I. New attempt. | Phase I. Nouvel essai. |
+| 162 | `en` | `fr` |
+| 163 | `en` | `fr` |
+| 164 | CHAPTER I · EMBER BRIDGE | CHAPITRE I · EMBER BRIDGE |
+| 165 (6 s) | For a thousand winters, the mountain has burned beneath its stone. | Depuis mille hivers, la montagne brûle sous sa pierre. |
+| 166 (7 s) | In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry forgotten by all, even by those who keep watch. | Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent. |
+| 167 (7 s) | On the bridge, a lone silhouette: the Watcher, a member of an order sworn to protect the Bound Spires. His lantern lives with him. | Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui. |
+| 168 (9.5 s) | Tonight, a chain gives way beneath the mountain. The Ember Colossus climbs toward the light. | Cette nuit, une chaîne cède sous la montagne. Le Colosse de braise remonte vers la lumière. |
+| 169 (7.5 s) | If the Watcher falls, the fire will reach the villages. | Si le Veilleur tombe, le feu atteindra les villages. |
+| 170 (9.5 s) | The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him. | La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui. |
+| 171 (6.5 s) | In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs. | Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits. |
+| 172 (9.5 s) | One by one, the Bound Spires answered the call. From peak to peak, their bells carried the news across the mountains, and beneath every tower, the stone trembled. | Une à une, les Flèches liées ont répondu à l'appel. De sommet en sommet, leurs cloches ont porté la nouvelle à travers les montagnes, et sous chaque tour, la pierre a tremblé. |
+| 173 (8 s) | Every bell answered. Every one but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had imposed silence on it. | Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence. |
+| 174 (6 s) | At dawn, lantern in hand, the Watcher set out for the coast. | À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte. |
+| 175 (7 s) | Chapter II · Silent Bells. To be continued. | Chapitre II · Silent Bells. À suivre. |

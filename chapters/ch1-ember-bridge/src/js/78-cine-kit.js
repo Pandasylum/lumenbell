@@ -4,7 +4,7 @@
 const CK=(()=>{
   const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne,sapin}=KT,{cam}=LB.da,XA=-190,XB=1150;
   let S={},cle='';
-  LB.mem.set('c1-cines',{uses:['cine'],free:()=>vide()});
+  LB.mem.set('c1-cines',{uses:['cine'],legue:['p3'],free:()=>vide()});
   function vide(){for(const k in S)LB.mem.zero(S[k].e||S[k]);S={};cle=''}
   /* plan(scène) : au changement de scène les calques de la précédente sont rendus */
   const scene=k=>{LB.mem.use('c1-cines');if(cle!==k){vide();cle=k}};
