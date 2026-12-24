@@ -506,3 +506,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Un double appui sur « Commencer » ne te renvoie plus au début du Chapitre I.
 - 24 déc. 2026 · Accueil : le bouton Commencer n'apparaît plus gris avant de prendre son habillage.
 - 24 déc. 2026 · Terrain d'entraînement : un maître surveille le jeune Veilleur depuis le coin de la tour. Il approuve, soupire, et se caresse la barbe quand tu enchaînes bien.
+- 24 déc. 2026 · Accessibilité : une petite animation montre ce que change chaque réglage quand tu le touches.

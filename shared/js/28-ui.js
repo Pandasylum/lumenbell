@@ -780,6 +780,7 @@ LB.settings=(()=>{
       if(S.type==='slider'){LB.slider.mount(row,S,()=>{if(hook)hook(S.id)});rows.appendChild(row);continue}
       for(const o of (S.opts||OPTS)){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);
         b.addEventListener('click',()=>{S.set(o[0]);sync();if(hook)hook(S.id)});row.lastChild.appendChild(b)}
+      LB.apercu.lie(row,S);
       rows.appendChild(row)}
     stage.appendChild(box);
     gear.addEventListener('click',e=>{e.stopPropagation();toggle(!open)});

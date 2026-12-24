@@ -38,3 +38,6 @@ Le cadre du bouton (`LB.FRAME_CSS`) n'est posé qu'à la fin du script : le file
 
 ## 24 déc. 2026 · Vharos jeune dans la cour
 `src/js/09-cour-vharos.js` : `VJ` (dessin) et `VEILLE` (`peint(c,J,t,fixe)`, appelé par `COUR.peint` juste après le décor ; `libere()` à la fermeture ; `dit` = dernière réaction, pour le test). Il lit `J.res` et `J.res2`, ne change rien au jeu. Décision `docs/decisions/2026-12-24-vharos-cour.md`.
+
+## 24 déc. 2026 · Aperçu des réglages d'accessibilité
+`shared/js/42-apercu.js` (`LB.apercu.lie(row,S)`, appelé par `setRows` et par `LB.settings.mount`). Décision `docs/decisions/2026-12-24-apercu-accessibilite.md`.
