@@ -533,3 +533,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Entraînement sur téléphone : le bouton rond des combats est là, au même endroit. Les gestes à essayer se rangent derrière un bouton en bas à gauche, et la cour se voit en entier.
 - 24 déc. 2026 · Chapitre I : le Colosse vit entre deux attaques (il souffle, griffe les dalles, secoue ses ailes), et le pont comme la Fonderie gardent les marques de ses rages.
 - 24 déc. 2026 · Chapitre I : sa seconde vie au Clocher et sa sortie de la Fonderie, où il crève la voûte, sont de vraies scènes. L'intro mène au pont sans coupure, et les braises s'éteignent sur les toits des villages à la fin.
+- 24 déc. 2026 · Chapitre IV : intro, fin, entrées et défaites des boss refaites, avec une caméra qui s'approche et de vraies lumières. Quatre contres neufs remplacent la foudre, et le décor reste abîmé après les plus gros coups.

@@ -215,3 +215,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Contres de rage et d'ultime sans la grande foudre : Égarés (rage 1), Chef, Souche et Cerf au Chapitre III ; jamais le sort du boss renvoyé · docs/decisions/2026-12-24-c3-contres-finaux.md
 - 2026-12-24 · Cour d'entraînement : bouton d'action rond au doigt, gestes rangés derrière un bouton sur téléphone · docs/decisions/2026-12-24-cour-bouton-action.md
 - 2026-12-24 · Chapitre I plus spectaculaire : seconde vie, fin de la Fonderie, repos vivants, décor marqué, intro reliée au pont, villages de l'outro · docs/decisions/2026-12-24-c1-spectacle.md
+- 2026-12-24 · Chapitre IV : entrées, fins, films et Grand Blanc refaits en spectaculaire, quatre grands contres sans foudre, décor qui garde la marque des chocs · docs/decisions/2026-12-24-c4-spectacle.md

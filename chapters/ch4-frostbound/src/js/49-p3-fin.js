@@ -71,16 +71,16 @@ function corps(c,e,S){const m=c.getTransform(),r=Math.min(2.2,Math.max(.6,Math.h
   D_(x1-1,BX[0]+BX[2],x,y,ang(S,.95),1,Y0,Y1);for(let i=L.length-1;i>=0;i--){const [X,Y,A,a,b]=L[i],u=(x0+a*st)/SL,h=hw(u)+58,bout=x0+b*st>SL*.8;D_(x0+a*st-1,x0+b*st+1.6,X,Y,A,1,sec&&!bout?-h:Y0,sec&&!bout?h:Y1)}
   D_(BX[0],PIV+1.2,S.X,S.Y,S.a,PIV-BX[0],sec?-140:Y0,sec?140:Y1);
   nage(c,S,e,0)}
-function ombre(c,e,S){const f=front(e);let h=P.h(e);const a=.5*Math.exp(-h/90)+.05;c.save();c.clip(isleShape());for(const [k,o] of [[1.25,.4],[1,.75]]){c.fillStyle='rgba(3,9,26,'+a*o+')';const up=[],dn=[];for(let i=0;i<=20;i++){const u=lp(.01,.92,i/20);if(u*SL>f+20)break;const p=axe(S,u),w=(6+hw(u)*.2)*k*(1+h/260);up.push([p[0]-10,SOL-w*.55]);dn.push([p[0]+4,SOL+w*.62])}if(up.length>2)poly(c,[...up,...dn.reverse()],c.fillStyle)}c.restore()}
+function ombre(c,e,S){const f=front(e);let h=P.h(e);const a=.5*Math.exp(-h/90)+.05;c.save();c.clip(PONT.forme());for(const [k,o] of [[1.25,.4],[1,.75]]){c.fillStyle='rgba(3,9,26,'+a*o+')';const up=[],dn=[];for(let i=0;i<=20;i++){const u=lp(.01,.92,i/20);if(u*SL>f+20)break;const p=axe(S,u),w=(6+hw(u)*.2)*k*(1+h/260);up.push([p[0]-10,SOL-w*.55]);dn.push([p[0]+4,SOL+w*.62])}if(up.length>2)poly(c,[...up,...dn.reverse()],c.fillStyle)}c.restore()}
 /* ---- morceaux de l'aileron : ils tombent, glissent, restent ---- */
 const MOR=FPIECES.map(([Pg,vx,vy,w],i)=>({Pg,vx:vx*1.1-30,vy:vy*1.05,w,sol:[428,444,434,440][i]}));
 function eclats(c,e){const S=pose(0),L=104*1.24,h=122*1.24,o=axe(S,.33),b=[o[0]+(66+14)*E*Math.sin(S.a),o[1]-(60)*E*Math.cos(S.a)],G=760;
   MOR.forEach((m,i)=>{const mx=m.Pg.reduce((s,q)=>s+q[0],0)/m.Pg.length*.8,my=m.Pg.reduce((s,q)=>s+Math.max(-1,q[1]),0)/m.Pg.length,p0=[b[0]+mx*L*E,b[1]+my*h*E];let X=p0[0]+m.vx*e,Y=p0[1]+m.vy*e+.5*G*e*e,R=m.w*e;
     const ts=(-m.vy+Math.sqrt(m.vy*m.vy+2*G*(m.sol-p0[1])))/G,xs=p0[0]+m.vx*ts;if(e>ts){if(xs>735){if(Y>540)return}else{const d=e-ts,g=m.vx*.12*(1-Math.exp(-d*6));X=xs+g;Y=m.sol-Math.max(0,Math.sin(Math.min(1,d/.24)*Math.PI))*11;const cib=Math.round(m.w*ts/Math.PI)*Math.PI+(i%2?1.35:-1.4);R=lp(m.w*ts,cib,ez(d/.24));
         /* il est emporté avec les feuillets */const pa=e-6.9-i*.2;if(pa>0){Y-=pa*pa*60;R+=pa*1.4;if(pa>1.6)return;c.globalAlpha=1-ez(pa/1.6)}
-        const k=ez(d/.24);c.save();c.translate(X,Y);c.scale(1,1-.62*k);c.rotate(R);tesson(c,m,L,h,mx,my);c.restore();c.globalAlpha=1;return}}
+        const k=ez(d/.24);c.save();c.translate(X,Y);c.scale(1,1-.62*k);c.rotate(R);tesson(c,m,L,h,mx,my,1);c.restore();c.globalAlpha=1;return}}
     c.save();c.translate(X,Y);c.rotate(R);tesson(c,m,L,h,mx,my);c.restore()})}
-function tesson(c,m,L,h,mx,my){c.scale(E*.86,E*.86);c.translate(-mx*L,-my*h);c.clip(PP(m.Pg.map(q=>[q[0]*L,q[1]*h])));vane(c,L,h,{deep:0,eye:0})}
+function tesson(c,m,L,h,mx,my,pose){c.scale(E*.86,E*.86);c.translate(-mx*L,-my*h);SC5.tesson(c,m,L,h,pose)}
 /* ---- feuillets : ils quittent la peau là où passe le bord, montent un peu, puis tombent en neige ---- */
 let FE=null;const feuilles=()=>FE||(FE=(()=>{const r=rn(191),L=[];for(let i=0;i<190;i++){const head=i>150,u=head?.02+r()*.3:.03+r()*.93,v=(r()*2-1)*.85,x=u*SL+(r()-.5)*50,t0=tFront(x)-.05+r()*.12;L.push({u,v,t0,vx:-22-r()*46,up:34+r()*70,w:(r()-.5)*5,ph:r()*6,s:.62+Math.pow(r(),1.6)*.85,c:i%4,d:.75+r()*.5,sol:402+Math.pow(r(),.8)*46,am:9+r()*18})}return L})());
 /* le ponton garde ce qui y tombe : deux calques, derrière et devant le corps ; chaque morceau posé y est peint une fois */
@@ -106,36 +106,32 @@ const GS={};function gerbeSol(c,e,t0,x0,x1,n,v,seed,av){const d=e-t0;if(d<0)retu
 /* la plume : elle était son échine ; elle tombe la dernière et se brise */
 function plume(c,e){const K=F3.plume;if(e<K[0])return;const y=e<K[1]?lp(384,426,Math.pow(S01(e,K[0],K[1]-K[0]),2)):426-Math.max(0,Math.sin(S01(e,K[1],K[2]-K[1])*Math.PI))*8,a=e<K[1]?lp(-.12,.06,S01(e,K[0],.45)):.06,x=366;
   if(e<K[1]){quill(c,x,y,a,ez(S01(e,K[0],.12)),{eye:0});return}
-  const b=ez(S01(e,K[1],.2)),cut=x+47;c.save();c.beginPath();c.rect(x-20,340,cut-x+20,140);c.clip();quill(c,x,y,.06,1,{eye:0});c.restore();c.save();c.translate(cut+9*b,y+3*b);c.rotate(.3*b);c.translate(-cut,-y);c.beginPath();c.rect(cut,300,120,180);c.clip();quill(c,x,y,.06,1,{eye:0});c.restore();chips(c,cut,426,e-K[1],{n:7,v:120,s:5,seed:23,floor:434})}
+  const b=ez(S01(e,K[1],.2)),cut=x+47;SC5.plumeB(c,x,y,cut,b);chips(c,cut,426,e-K[1],{n:7,v:120,s:5,seed:23,floor:434})}
 /* ---- le Veilleur ---- */
 function veilleur(c,e,T,lamp){const M=[[0,'raise'],[1.0,'idle'],[2.5,'block'],[3.55,'idle'],[4.08,'block'],[5.72,'idle']];let i=0;while(i<M.length-1&&e>=M[i+1][0])i++;const recul=pis([[4.1,0],[4.4,-13],[6.6,-13],[7.2,0]])(e)+amorti(e,2.84,-5,16,5);
   c.fillStyle='rgba(4,10,24,.38)';c.beginPath();c.ellipse(VX+recul,HY+1,30,5,0,0,TAU);c.fill();
   LB.drawWatcher(c,VX,HY,M[i][1],T,{id:1,k:1,dx:recul,lamp,glow:M[i][1]==='idle'?.6:1,lit:1})}
-/* ---- caméra ---- */
-const cz=pis([[.0,1],[1.0,1.02],[1.9,1.1],[2.5,1.05],[2.84,1.02],[3.6,1.08],[4.8,1.4],[5.5,1.42],[6.7,1.1],[8.2,1.04],[9.4,1]]),cx=pis([[.0,480],[1.9,540],[2.84,520],[3.6,500],[4.8,412],[5.5,410],[6.9,500],[8.2,480]]),cy=pis([[0,270],[1.9,236],[2.84,285],[3.6,300],[4.8,345],[5.5,350],[6.9,280],[8.2,270]]);
 function vide3(c,e,T){sols(c,e);const S=pose(e),li=S01(e,F3.lune-.1,1.7),l=ez(li),W0=axe(pose(Math.min(e,F3.lune+.25)),.58);
   /* la lune sort par la plaie du dos, puis reprend sa place */
   Object.assign(W_,{adv:1-ez(S01(e,1.2,.7)),moon:e>F3.lune-.1?1:0,ms:lp(.27,LM.s,ez(S01(e,F3.lune-.05,1.75))),mx:lp(W0[0]+8,LM.x,l),my:lp(W0[1]-44,LM.y,l)-Math.sin(li*Math.PI)*34,mr:-.5*(1-l),ml:ez(S01(e,F3.lune+.3,1.7)),dark:.22*(1-ez(S01(e,1.5,.9)))});
   W_.S=e<1.9?{X:S.X,Y:S.Y,a:S.a,fl:1,sc:1.14}:null;
-  voidBack(c,T);couvercle(c,(1-ez(S01(e,.05,.7))),T,true);
+  SC5.lunF(e);voidBack(c,T);SC5.finAv(c,e,T,S,axe);couvercle(c,(1-ez(S01(e,.05,.7))),T,true);
   /* le ponton plie sous lui */const dy=amorti(e,2.84,9,9,2.6)+amorti(e,5.42,2.4,12,4);c.save();c.translate(0,dy);
   isle4(c,T);snow(c,T,.35);if(front(e)>-40)ombre(c,e,S);
-  const gerbes=av=>{for(const [t,x0,x1,n,v,g] of [[F3.nez,400,470,22,250,301],[F3.sol,430,735,70,350,302],[F3.tir1[0]+.12,560,700,14,170,303],[F3.tir2[0]+.12,520,690,14,170,304],[5.42,340,420,18,170,305]])gerbeSol(c,e,t,x0,x1,n,v,g,av)};tapis(c,0);gerbes(0);eclats(c,e);corps(c,e,S);
-  if(e<1.1)for(let i=0;i<1;i++){const p=axe(pose(0),.33);chips(c,p[0]+20,p[1]-150,e,{n:18,v:330,s:9,a0:0,da:TAU,seed:71,life:1.1,g:620})}
+  const gerbes=av=>{for(const [t,x0,x1,n,v,g] of [[F3.nez,400,470,22,250,301],[F3.sol,430,735,70,350,302],[F3.tir1[0]+.12,560,700,14,170,303],[F3.tir2[0]+.12,520,690,14,170,304],[5.42,340,420,18,170,305]])gerbeSol(c,e,t,x0,x1,n,v,g,av)};tapis(c,0);gerbes(0);eclats(c,e);GC4.fin.dos(c,e,T,axe,S);if(e<8.3){LUX.eclaire(c,z=>corps(z,e,S),SC5.finL(e,axe(S,.4)));SC5.finAp(c,e,T,S,axe);GC4.fin.ventre(c,e,T,axe,S,pt)}else{corps(c,e,S);SC5.debris(c,e)}
   tapis(c,1);gerbes(1);neige(c,e);plume(c,e);veilleur(c,e,T,1);lumen(c,e);c.restore();
   /* la queue frappe la mer de feuillets */for(const [t,n] of [[3.14,46],[4.2,30],[4.9,30]])spray(c,852,470,e-t,n,47+n,330,480)}
 /* ---- toute la scène, à l'instant e (s depuis le coup) ---- */
 function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   const bk=sg(e,F3.salle[0],F3.salle[1]),rv=1-bk,d=F3.nom,z=ez(S01(e,d-.6,1.6)),fixe=LB.motion.reduced();c.save();
   if(z>0){const q=1+3.1*z;c.translate(lp(0,480,z),lp(0,270,z));c.scale(q,q);c.translate(lp(0,-604,z),lp(0,-326,z))}
-  if(rv<1){const f=sg(e,F3.visage[0],F3.visage[1]),lamp=lp(.75,1,bk),so={slump:lp(1,.45,f),quill:false,warm:lamp,vein:0,face:f,hand:[604,326]};roomBack(c,T);pupitre(c,lamp);scribe(c,T,so);breath(c,T,e>F3.visage[0])}
-  if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));c.save();const Z=cz(e)*(1+(e<.6?.05*Math.exp(-Math.max(0,e-.05)*4.6):0));const mx=Math.min(480,480/Z+9*(Z-1)*9),my=270/Z;D.cam(c,Z,Math.max(mx,Math.min(960-mx,cx(e))),Math.max(my+4*Math.min(1,(Z-1)*20),Math.min(540-my,cy(e))));
+  if(rv<1){const f=sg(e,F3.visage[0],F3.visage[1]),lamp=lp(.75,1,bk),so={slump:lp(1,.45,f),quill:false,warm:lamp,vein:0,face:f,hand:SC5.mainNom(e-d)};roomBack(c,T);SC5.trace(c,T);pupitre(c,lamp);SC5.nom(c,e-d,T);scribe(c,T,so);breath(c,T,e>F3.visage[0])}
+  if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));c.save();const Z=SC5.FZ(e)*(1+(e<.6?.05*Math.exp(-Math.max(0,e-.05)*4.6):0));const mx=Math.min(480,480/Z+9*(Z-1)*9),my=270/Z;D.cam(c,Z,Math.max(mx,Math.min(960-mx,SC5.FCX(e))),Math.max(my+4*Math.min(1,(Z-1)*20),Math.min(540-my,SC5.FCY(e))));
       let s=LB.impact.shake(e,1.4)+(fixe?0:11*Math.exp(-(e-2.84)*4.5)*(e>2.84?1:0)+4*Math.exp(-(e-2.66)*9)*(e>2.66?1:0)+3*Math.exp(-(e-5.42)*7)*(e>5.42?1:0)+1.6*ez(S01(e,1.05,.6))*(1-S01(e,1.9,.3))+5*Math.exp(-(e-1.8)*6)*(e>1.8?1:0));c.translate(Math.sin(T*91)*s*.8,Math.cos(T*73)*s*.55);
-      vide3(c,e,T);if(e<.95){const S=pose(0),p=axe(S,.33);NS3.choc(c,e,[p[0]+30,p[1]-140],.95,12);star8g(c,VX+53,HY-168,46*(1-S01(e,.3,.5)),T,1)}
-      c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge(c,rv,T);W_.S=null;W_.adv=0;plume(c,e);LB.drawWatcher(c,VX,HY,'idle',T,{id:1,lamp:1,glow:.6})}}
+      vide3(c,e,T);
+      SC5.finFlash(c,e);c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge(c,rv,T);W_.S=null;W_.adv=0;plume(c,e);LB.drawWatcher(c,VX,HY,'idle',T,{id:1,lamp:1,glow:.6})}}
   else{W_.S=null;plume(c,e);hero(c,T,{lamp:1,glow:.6})}
   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
   vign4(c,.5);
-  if(z>0){const N=[];for(let i=0;i<=70;i++){const u=i/70;N.push([lp(590,628,u),lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6])}const w=S01(e,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}
   c.restore();if(z>0)vign4(c,.45*z);W_.adv=0;W_.S=null}
 return{scene}})();
