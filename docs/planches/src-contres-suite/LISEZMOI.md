@@ -7,4 +7,5 @@ Avant / après, à juger par Kevin : Colosse (rage et ultime, C1 phase III). La 
 
 24 déc., 22 h 08 UTC, Kevin : « Bizarre que le feu blesse le Colosse alors qu'il est déjà tombé dans la lave. Propose autre chose (les deux) ». La fonte et la trempe sont retirées (dans git, commit précédent). À la place : `CFK.masse` (rage, sa masse lui retombe dessus) et `CFK.chaines` (ultime, les chaînes de son serment).
 
-24 déc., 22 h 16 UTC, Kevin : « propose aussi pour P1 ». Colosse sur le pont (phase I), rage et ultime : sources dans `../src-contres-debuts/` (`CD.pierre`, `CD.lame`, `accroches1.py`). La Fonderie et l'Ancien de Rouille gardent leurs contres (« Pas besoin »).
+24 déc., 22 h 16 UTC, Kevin : « propose aussi pour P1 ». Colosse sur le pont (phase I), rage et ultime : sources dans `../src-contres-debuts/` (`CD.geant`, `CD.lame`, `accroches1.py`). La Fonderie et l'Ancien de Rouille gardent leurs contres (« Pas besoin »).
+24 déc., 22 h 29 UTC, Kevin refuse la rage aux piliers de pierre (dans git, commit précédent). À la place : le Veilleur de lumière, géant, qui répète les gestes du Veilleur. Son premier coup tombe 0,25 s plus tard que le coup du jeu (`CD.geant.combat`), à décaler au codage.

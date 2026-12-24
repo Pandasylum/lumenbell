@@ -1,11 +1,11 @@
 [
 ("return{build,mist,archGlow,","return{_:{dalles,FY,NY,LU,XL,XR,LAYER},build,mist,archGlow,"),
 # la rage : la pose, les jambes, ce qui est peint sous lui et par-dessus
-("  DYN.cam(G,1);\n","  DYN.cam(G,1);if(CD.on)CD.pierre.cam(ctx,CD.u);\n"),
-("dx+=R.dx*COL_S;","let rotC=0;if(CD.on){const q=CD.pierre.corps(R,CD.u);dy=q.dy;dx=0;rotC=q.rot}dx+=R.dx*COL_S;"),
-("ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]","if(CD.on)CD.pierre.jambes(legs,CD.u);ctx.save();ctx.translate(X0,Y0);ctx.rotate(rotC);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]"),
+("  DYN.cam(G,1);\n","  DYN.cam(G,1);if(CD.on)CD.geant.cam(ctx,CD.u);\n"),
+("dx+=R.dx*COL_S;","let rotC=0;if(CD.on){const q=CD.geant.corps(R,CD.u);dy=q.dy;dx=0;rotC=q.rot}dx+=R.dx*COL_S;"),
+("ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]","if(CD.on)CD.geant.jambes(legs,CD.u);ctx.save();ctx.translate(X0,Y0);ctx.rotate(rotC);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]"),
 ("  drawRpEvents(rig,toW,X0,Y0,s);","  if(!CD.on)drawRpEvents(rig,toW,X0,Y0,s);"),
-("  drawBoss();drawPlayer();","  if(CD.on)CD.pierre.sous(ctx,CD.u);drawBoss();if(CD.on)CD.pierre.sur(ctx,CD.u);drawPlayer();"),
+("  drawBoss();drawPlayer();","  if(CD.on)CD.geant.sous(ctx,CD.u);drawBoss();if(CD.on)CD.geant.sur(ctx,CD.u);if(!(CD.on&&CD.geant.heros(ctx,CD.u)))drawPlayer();"),
 ("SRT.bague();drawBarrier","if(!CD.on)SRT.bague();drawBarrier"),
 # l'ultime : la scène de fin, à son instant à elle
 ("const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);","const p=pose(t),q=t-T.frappe,cu=CD.u;c.save();if(CD.on)CD.lame.cam(c,cu);cadre(c,t,CAM,SEC);"),
