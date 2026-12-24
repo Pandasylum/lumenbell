@@ -26,9 +26,9 @@
 ("for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;","for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;if(CFK.deg>1&&x>646&&x<796)continue;"),
 ("if(!reduce&&a<1.4&&amp>.2){","if(!reduce&&a<1.4&&amp>.2&&!(CFK.on&&CFK.deg>1)){"),
 # la masse n'est plus dans son dos pendant qu'elle vole
-("p.hamAv=a<-66*DG_&&gf>.5;p.main=m;","p.hamAv=a<-66*DG_&&gf>.5;p.main=m;if(CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46)p.ham=null;"),
+("p.hamAv=a<-66*DG_&&gf>.5;p.main=m;","p.hamAv=a<-66*DG_&&gf>.5;p.main=m;if(CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76)p.ham=null;"),
 # les chaînes passent devant lui, derrière le Veilleur
 ("const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);","if(CFK.on)CFK.cloche.liens(c,cu,t,CFK.K);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);"),
-("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46?0:1;"),
-("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<1.46,back:()=>{\n      GST.ailes"),
+("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76?0:1;"),
+("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76,back:()=>{\n      GST.ailes"),
 ]
