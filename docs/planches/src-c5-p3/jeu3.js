@@ -47,7 +47,7 @@ const clesPro=(O,x0,xc,fin)=>{const D=xc-COU.x,C=o=>E5(COU,{x:xc},o),pl=plP(x0),
 /* ---- rendu ---- */
 const BL3=p=>p.bl==null?2:0;
 function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
-  if(!p.f&&p.K){p.f=GT.marche(pisteG(p.K,p.base||GT.REPOS),p.len,{pas:p.pas});const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.3*q.k*q.k]);p.secP=z}
+  if(!p.f&&p.K){p.f=GT.marche(pisteG(p.K,p.base||GT.REPOS),p.len,{pas:p.pas});/* côté du coude proche imposé un temps, changé quand le bras est tendu */if(p.coude){const g=p.f;p.f=t=>{const n=p.coude(t);return n?Object.assign({},g(t),{ns:n}):g(t)};p.f.pas=g.pas}const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.3*q.k*q.k]);p.secP=z}
   if(!p.fa&&p.A){const f=marcheur(piste(p.A,base0()),p.len);p.fa=s=>AV.voute(f(s),p.bla==null?2:p.bla)}if(!p.fs&&p.S){const f=piste(p.S,Object.assign(base0(),{a:0,s:1.5,haut:0,bas:92,r:0,av:1,tr:0,ef:0,gm:0}));/* r 1 : elle suit le géant, dans son dos ; av 0 : derrière lui */p.fs=s=>{const Z=f(s);return Z.r?Object.assign({},Z,{x:Z.x+Z.r*p.f(s).x}):Z}}
   const P=p.f(t),B=barreDe(p,t),geoG=s=>GT.geo(p.f(s),amb,barreDe(p,s)),V=p.fa&&p.fa(t),Vv=p.fa&&p.fa(t-.04),X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:geoG,bout:s=>geoG(s).bout,base:s=>geoG(s).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
   if(V){X.V=V;X.A=AV.geo(V);X.At=s=>AV.geo(p.fa(s));X.crosse=s=>X.At(s).crosse}
@@ -56,7 +56,7 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const vieil=()=>{const v=(V.x-Vv.x)/.04,vent=(V.vent||0)+cl(-v/420)*70-cl(v/420)*26,g=X.A,h=AV.geo(Vv);AV.draw(c,Object.assign({},V,{vent,bl:p.bla==null?2:p.bla,ch:o&&o.par==='vieux'?chaudDe(t,o):0}),amb,{v,bal:cl(Math.abs(g.lant[0]-h.lant[0])/.04/700)*Math.sign(g.lant[0]-h.lant[0])*.7})};
-  const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:p.barreFond};
+  const der=V&&(P.u>.45||p.derriere&&p.derriere(t)),bl=p.blg?p.blg(t):2,pls=.5+.5*Math.sin(amb*2.1),o3={pieds:P.pieds,barre:B,bl,barreFond:typeof p.barreFond==='function'?p.barreFond(t):p.barreFond};
   if(ca)Object.assign(o3,habit(p,t,amb,X,pls));if(p.sansLame&&t>p.sansLame)o3.sansBarre=1;
   const cache=p.sansA===1||typeof p.sansA==='function'&&p.sansA(t);if(p.milieu)o3.milieu=()=>p.milieu(c,t,X);else if(V&&!cache&&der)o3.milieu=()=>vieil();
   if(X.S&&X.S.av<.5&&X.S.a>.01){CA.lueur(c,X.S.x,X.S.y-X.S.haut-110,190,.34*X.S.a*(X.S.lant==null?1:X.S.lant));SIL.draw(c,X.S,amb,X.S);if(X.S.ef>.05&&X.S.lant!==0)lumen(c,X.sil(t,'lant'),X.S,amb)}
