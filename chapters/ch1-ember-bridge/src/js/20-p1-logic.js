@@ -158,7 +158,7 @@ function startFury(lvl){
   const b=G.boss,seq=furySeq(lvl);
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
   b.s='fy_roar';b.t=0;b.fury=lvl;
-  furyRoar();
+  furyRoar();MARQUES.rage(G,lvl,MARQUES_T.pont);
   say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
 }
 function hurtPlayer(){
