@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Contres finaux, avant / après : une vraie page du jeu par chapitre (site/chN) avec le nouveau contre glissé dedans, réunies dans une seule planche.
+Lit le dépôt, n'écrit que la sortie. Usage : python3 build.py <sortie.html> [dossier des pages seules]"""
+import sys,re,base64,gzip
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[2];rd=lambda f:(H/f).read_text(encoding='utf-8') if (H/f).exists() else ''
+PRE="<script>window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;try{localStorage.setItem('lb-lang','fr')}catch(e){}for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup','pointerdown','touchstart','mousedown'])window.addEventListener(t,e=>{if(window.CFI&&e.type==='keydown')CFI.touche(e);if(!(e.target.closest&&e.target.closest('#pl')))e.stopImmediatePropagation()},true)</script>"
+def page(n,subs,fin,ancre,s=None):
+    s=s or (R/f'site/ch{n}/index.html').read_text(encoding='utf-8')
+    for a,b in subs:
+        assert s.count(a)==1,(n,s.count(a),a[:90]);s=s.replace(a,b)
+    assert s.count(ancre)==1,(n,s.count(ancre));s=s.replace(ancre,fin+'\n'+rd('barre.js')+'\n'+ancre)
+    s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
+    i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
+P={}
+A1="const CN3={";F1='LB.loop.add(frame);\n})();'
+A2="const FMO=K=>{";F2='LB.loop.add(loop);\n\n})();'
+def bout(n,A,F):
+    s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');a=rd(f'accroches{n}.py')
+    return page(n,[(A,rd(f'contres{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
+P[1]=bout(1,A1,F1)
+P[2]=bout(2,A2,F2)
+if len(sys.argv)>2:
+    d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)
+    for n in P:(d/f'ch{n}.html').write_text(P[n],encoding='utf-8')
+o=rd('planche.html')
+if o:
+    for n in P:o=o.replace(f'@@{n}@@',base64.b64encode(gzip.compress(P[n].encode(),9,mtime=0)).decode())
+    Path(sys.argv[1]).write_text(o,encoding='utf-8');print(sys.argv[1],len(o))
+    if len(sys.argv)>2:  # la page en ligne : index.html et une page par chapitre, chargée à la demande
+        s=rd('planche.html')
+        # en ligne, les scènes déjà validées suivent les nouvelles (pages ch3 à ch5 de la planche contres-finaux.html)
+        v=(H.parent/'contres-finaux.html').read_text(encoding='utf-8');v=v[v.index('const SC=[')+10:v.index('const $=s=>')].rstrip();s=s.replace('];\nconst $=s=>',',\n'+v.lstrip()+'\nconst $=s=>',1).replace('2:"@@2@@"}','2:"@@2@@",3:"",4:"",5:""}')
+        for n in P:s=s.replace(f'"@@{n}@@"','""')
+        (d/'index.html').write_text(s,encoding='utf-8')
