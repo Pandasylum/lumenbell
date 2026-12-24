@@ -1,8 +1,8 @@
 const NOTES3={
 entree:"Proposé. Ils entrent ensemble dans la chambre et se placent devant le lit. Décidé : deux parties, 10 + 10 PV en Normal, 12 + 12 en Difficile, donc 6 + 6 en Facile avec la règle du jeu.",
 barrebaton:"Proposé. Bloquer, bloquer. La barre du géant, puis le bâton du vieil homme passe sous son bras. Ouverture, décidé : l'un couvre l'autre, un appui touche celui qui couvre. Ici, le géant : la lumière entre par son dos, ouvert depuis la phase II, et en ressort.",
-chainebarre:"Proposé. Sauter, tenir. La chaîne laboure la dalle, puis la barre pèse sur la garde. Cette fois le vieil homme se jette devant le géant : son genou cède, sa lanterne trop pleine reste seule devant.",
-cendre:"Proposé. Tenir puis relâcher, bloquer, sauter. Le géant lève la cendre, le vieil homme la pousse avec sa lumière. Elle entre dans la boule du Veilleur, qui grossit, puis file dans la tête du vieil homme. Facile : sans le saut.",
+chainebarre:"Proposé. Sauter, tenir. La chaîne laboure la dalle, puis la barre pèse sur la garde. Cette fois le vieil homme se jette devant le géant : son genou cède, sa lanterne trop pleine l'éblouit, c'est lui qu'on frappe.",
+cendre:"Proposé. Tenir puis relâcher, bloquer, sauter. Le géant lève la cendre, le vieil homme la rassemble au-dessus de sa lanterne et la lance d'un bloc. La garde la vide, la boule du Veilleur grossit, puis file dans la tête du vieil homme. Facile : sans le saut.",
 manque1:"Proposé. Pas d'appui à temps : aucun PV perdu. Le géant se redresse, ils reprennent leur place.",
 rage1a:"Proposé. Rage 1, à 3, 5 ou 8 PV : bloquer, sauter, bloquer, tenir, bloquer. Ils frappent à tour de rôle, jamais ensemble. La foudre entre par la plaie de son dos, le genou qui le portait casse : il boite jusqu'à la fin. Facile : deux gestes.",
 rage2a:"Proposé. Rage 2, Difficile seulement, à 5 PV : bloquer, sauter, tenir, bloquer, bloquer. Le géant prend le vieil homme dans sa paume et le lance. Point faible : la lanterne trop lourde, il pèse sur son bâton. Le contre le brise. En Facile et Normal, le bâton casse au dernier coup de la partie.",

@@ -41,7 +41,7 @@ function flocon(c,x,y,a,s){c.save();c.translate(x,y);c.rotate(a);c.scale(s*2.100
 /* tourbillon : filets et flocons de cendre qui tournent autour de (x, y), rayon r ; dev : la moitié de devant */
 function tourbillon(c,t,x,y,r,dev,v,a){if(r<3)return;c.save();c.globalAlpha*=a==null?1:a;for(let i=0;i<22;i++){const z=H2(i,51),w=H2(i,52),R=r*(.34+.78*z),b=i*2.399+t*(5.4-2.6*z),l=.7+.8*w,m=Math.sin(b+l*.5);if((m>0)!==!!dev)continue;LB.fx.virgule(c,x,y+(w-.5)*r*.7,R,R*(.34+.12*w),b,b+l,(3+r*.13*w),T('cendre',cl(v+(dev?.1:-.2)+(i%3-1)*.1)))}
   const F=[];for(let i=0;i<26;i++){const z=H2(i,55),b=i*2.399+t*(6-3*z),R=r*(.5+.75*z);if((Math.sin(b)>0)!==!!dev)continue;F.push([x+Math.cos(b)*R,y+Math.sin(b)*R*.4+(H2(i,56)-.5)*r*.9,b,.22+.3*H2(i,57)])}for(const q of F)flocon(c,...q);c.restore()}
-const VX=LB.vortex.make({rim:a=>'rgba(238,236,230,'+a+')'});VX.NOY.t.cendre=['#29252b','#5b565b','#9d9896','#f3f0ea'];
+const VX=LB.vortex.make({rim:a=>'rgba(238,236,230,'+a+')'});VX.NOY.t.cendre=['#3b363b','#746e6d','#b1aba7','#f3f0ea'];
 /* chaîne-fouet : K = [[t, [p0, p1, p2, p3]], …] formes clés ; chaque point suit avec un retard qui grandit vers le bout */
 const cle=(K,t)=>{if(t<=K[0][0])return K[0][1];for(let i=0;i<K.length-1;i++){const [a,A,e]=K[i],[b,Z]=K[i+1];if(t<b){const u=(t-a)/(b-a),k=e==='in'?u*u:e==='out'?1-(1-u)*(1-u):e==='lin'?u:ez(u);return A.map((p,j)=>[lp(p[0],Z[j][0],k),lp(p[1],Z[j][1],k)])}}return K[K.length-1][1]};
 const bz=(r,k)=>{const q=1-k,a=q*q*q,b=3*q*q*k,d=3*q*k*k,e=k*k*k;return[a*r[0][0]+b*r[1][0]+d*r[2][0]+e*r[3][0],a*r[0][1]+b*r[1][1]+d*r[2][1]+e*r[3][1]]};

@@ -40,12 +40,14 @@ function toucheG(c,t,o,L,P){
 /* éclats d'armure : plaques d'acier qui tournent, tombent lourd, rebondissent une fois et restent au sol */
 function eclats(c,x,y,d,n,seed,o){if(d<0)return;o=o||{};for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+2),e=H2(i,seed+4),vx=(a-.5+(o.dx||0))*(330+200*e),vy=-(120+300*b),g=900,sol=HY+4+e*20,z=(9+15*b)*(o.k||1);let T0=(-vy+Math.sqrt(vy*vy+2*g*Math.max(1,sol-y)))/g,X,Y,q;if(d<T0){X=x+vx*d;Y=y+vy*d+g*d*d/2;q=d*(6+7*a)+i}else{const r=d-T0,v1=170*b,T1=2*v1/g,u=Math.min(r,T1);X=x+vx*T0+vx*.3*u;Y=sol-v1*u+g*u*u/2;q=T0*(6+7*a)+i+u*4;if(r<.5&&i%2===0)CD.bouffee(c,X,sol,r,18,14,seed+i,{dur:.5,n:4,g:6})}
   const pz=d>T0+.4;c.save();if(pz){c.fillStyle='rgba(4,4,8,.4)';c.beginPath();c.ellipse(X,sol+3,z*1.1,z*.24,0,0,TAU);c.fill()}c.translate(X,Y);if(pz)c.scale(1,.55);c.rotate(q);const L=[[-z,-z*.3],[-z*.5,-z*.8],[z*.1,-z*.55],[z*.8,-z*.7],[z*1.05,z*.1],[z*.5,z*.3],[z*.4,z*.75],[-z*.2,z*.4],[-z*.8,z*.6]];poly(c,L.map(p=>[p[0]+2,p[1]+2.6]),T('acier',.02));poly(c,L,T('acier',.3+.2*(i%3===0)));poly(c,[L[0],L[1],L[2],L[3],[z*.5,-z*.1],[-z*.6,z*.05]],T('acier',.62+.2*a));brise(c,[L[0],L[1],L[2],L[3]],T('acier',1),1.4);if(i%4===1){brise(c,[L[8],L[7],L[6]],T('laiton',.1),4);brise(c,[L[8],L[7],L[6]],T('laiton',.6),2.2)}c.restore()}}
+const pasG=p=>p.pg||(p.pg=p.f.pas.map(q=>({t:q.t,x:q.x-6,y:HY+(q.i?9:3)-(p.marches?p.marches(q.x):0),k:2.1})));
 function rendre2(c,p,t,amb){if(!p.f){p.f=GT.marche(pisteG(p.K,GT.REPOS),p.len,{pas:p.pas,sol:p.marches});const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.5*q.k*q.k]);p.secP=z}
   const P=p.f(t),bl=p.bl?p.bl(t):0,B=barreDe(p,t),X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:s=>GT.geo(p.f(s),amb,barreDe(p,s)),bout:s=>GT.geo(p.f(s),amb,barreDe(p,s)).bout,base:s=>GT.geo(p.f(s),amb,barreDe(p,s)).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
   c.save();c.translate(sx,sy);S2.arriere(c,amb,1);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const V=c=>{if(p.vieux)p.vieux(c,t,X,amb);else{const r=o?cloche(t,o.to+.1,o.to+.5,(o.manque?o.ts:o.hit)+1.8):0;vieux(c,amb,{re:r,tr:.1*r})}},dv=P.u>.45||p.vieuxDevant&&p.vieuxDevant(t);
   if(!dv)V(c);
+  /* ses pas : la semelle reste dans la cendre */if(!p.sansG)traces(c,t,pasG(p));traces(c,t,pasV(p));
   /* la poussière de chaque pas */if(!p.sansG)GT.draw(c,P,amb,{pieds:P.pieds,barre:B,bl,elan:0,milieu:dv?V:0,cendre:p.cendre,barreFond:p.barreFond});
   if(!p.sansG)for(const q of p.f.pas){const d=t-q.t;if(d>0&&d<1)CD.bouffee(c,q.x-10,HY+9-(p.marches?p.marches(q.x):0),d,(q.k>1?120:62),(q.k>1?44:20),(q.t*10|0)%90,{dur:q.k>1?1:.7,n:q.k>1?20:8})}
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);

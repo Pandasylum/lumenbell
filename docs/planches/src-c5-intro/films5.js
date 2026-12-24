@@ -41,8 +41,8 @@ function adieu(c,t){const A=AD,x=A.x,g1=S(t,A.pose1-1.3,A.pose1),g2=S(t,A.pose2-
   const pas=t>A.part?(t-A.part)*74:0,o={id:'c5o',lanternCol:'#ffe066',lamp};
   c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x-pas,HY+1,42,5,0,0,7);c.fill();
   if(t<A.tour){const q=.05+.3*bas,iy=1-.13*bas,hX=2+q*26,hY=-45.5+(1-iy)*105,ta=q*.95,dx=M[0]-hX,dy=M[1]-hY,X=dx*Math.cos(ta)+dy*Math.sin(ta),Y=-dx*Math.sin(ta)+dy*Math.cos(ta);
-    LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(40,-24,av),lp(-62,-58,av)],staff:[[lp(29,-31,av),0],[lp(54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,mf:.5,til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}
-  else{const N=LB.watcherTour(1);N.va(-1,A.tour);LB.drawWatcherTour(c,x-pas,HY,1,N,t>A.part+.1?'walk':'idle',t,{...o,vit:74})}}
+    LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(-40,-62,av),lp(-58,-62,av)],staff:[[lp(-29,-31,av),0],[lp(-54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,mf:.5,til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}
+  else{const N=LB.watcherTour(1),at=N.at;N.va(-1,A.tour);/* le bâton est déjà de ce côté : lui seul ne tourne pas */N.at=t=>{const r=at(t);if(r){N.v.baton=1;N.p=-1;N.lS=0}return r};LB.drawWatcherTour(c,x-pas,HY,1,N,t>A.part+.1?'walk':'idle',t,{...o,vit:74})}}
 function initO(){L.piece=LB.cacheLayer(1300,560,c=>{c.translate(170,0);const q=pFin3b(),l=K5.lanterne;q.sansV=1;q.cam=null;q.beats=[];q.ouv=null;K5.lanterne=(c,x,y,...r)=>{if(y!==430)l(c,x,y,...r)};const a=D.cendres,b=S3.avant;D.cendres=()=>{};S3.avant=()=>{};const e=c.ellipse;/* ni l'ombre de la petite lanterne */c.ellipse=function(x,y,...r){if(x!==326||y!==445)e.call(c,x,y,...r)};rendre3(c,q,14.7,17.7);delete c.ellipse;K5.lanterne=l;D.cendres=a;S3.avant=b},{jet:true,k:2.4});
   L.avant=(c,t)=>{};L.loin=C6.plein(C6.loin);L.av=C6.plein(c=>C6.loinAv(c,0));
   L.doyen=LB.cacheLayer(100,180,c=>{C6.VH.doyen(c,50,176,1,{s:1});c.globalCompositeOperation='source-in';c.fillStyle='#120b26';c.fillRect(0,0,100,180)},{jet:true,k:2});

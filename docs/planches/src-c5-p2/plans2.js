@@ -4,7 +4,7 @@ entree:"Proposé. Il dépose le vieil homme sur les marches, dos à nous, puis s
 barre:"Proposé. Tenir, bloquer. La barre s'abat à deux temps : le souffle de cendre, puis le manche, sur la garde. Ouverture, décidé : il couvre le vieil homme de son dos, un appui le touche. Proposé, le point faible : la riposte, une simple lueur, touche la plaque de son dos, l'acier se fend sous elle et la lumière en ressort. Le vrai impact est celui de l'appui.",
 ras:"Proposé. Sauter, bloquer. La barre racle la dalle et file sous le Veilleur, puis revient par le haut.",
 pas:"Proposé. Bloquer, bloquer, sauter. Trois pas : le poing, le pied de la barre, puis le talon qui fend le sol. Facile : les deux premiers.",
-traine:"Proposé. Tenir puis relâcher, bloquer. Il lève la cendre avec sa barre, elle entre dans la boule du Veilleur, qui grossit. Relâchée, elle tournoie au-dessus de lui et file dans la tête du géant. Puis la barre tombe.",
+traine:"Proposé. Tenir puis relâcher, bloquer. Il lève la cendre avec sa barre, elle monte par grosses coulées et fait une masse, qu'il lance d'un bloc. La garde la vide, la boule du Veilleur grossit. Relâchée, elle tournoie au-dessus de lui et file dans la tête du géant. Puis la barre tombe.",
 manquee:"Proposé. Pas d'appui à temps : la lumière s'éteint dans la fente, aucun PV perdu. Il reste penché sur le vieil homme, puis reprend sa barre.",
 rage1:"Proposé. Rage 1, à 4, 5 ou 10 PV : bloquer, bloquer, sauter, tenir, bloquer. Il arrache les dalles et les lance, la dernière à deux mains. La riposte fend son épaulière, la foudre la fait éclater. Facile : deux gestes.",
 ultime:"Proposé. Ultime, à 1 PV : bloquer, bloquer, sauter, tenir, bloquer. La barre à deux mains, tout son poids dedans, aucune accélération. En Facile et Normal, son dos s'ouvre ici. Facile : trois gestes.",
@@ -46,15 +46,13 @@ const pPas=()=>{const A1=2.3,A2=3.65,A3=sansFacile(5.25),tp=A3-.53,O=ouvG(enFaci
 /* ---- 4. traîne de cendre ---- il remue le palier avec la tête de la barre ; la cendre s'enroule, il la lance */
 const pTraine=()=>{const t0=1.15,tj=2.95,tc=3.1,tp=4.3,tr=4.7,th=tr+RV.H,T2=7.3,O=ouvG(8.05),x0=602,To=(X,Y,o)=>vise(E5({rot:-.16,dy:22,ec:28,gx:-20,gy:-150,ba:-2.0,pg:70,n1:108,n2:112,tr:-.14,tx:-4,ty:4,by:4,br:0,bx:-6,fx:-170,fy:-200,ff:.35,fe:.7,f1:100,f2:104,x:668},o),X-62,Y,'bout','gy','gx'),
   JE=vise({rot:-.36,dy:28,ec:44,gx:-70,gy:-210,ba:-1.42,pg:66,n1:114,n2:120,tr:-.18,tx:-6,ty:6,by:4,br:-.12,bx:-10,fx:-150,fy:-176,ff:.5,f1:100,f2:100},352,322),
-  nuee=t=>{const a=S01(t,t0,1.5),k=1-ez(S01(t,tc+.1,tp-tc-.1)),j=ez(S01(t,tj-.05,.4));return{r:72*ez(a)*(.25+.75*k)*(t<tp?1:0),j,k}},centre=(t,X)=>{const n=nuee(t),b=X.bout(Math.min(t,tj));return[lp(lp(438,b[0],.5),388,n.j),lp(lp(HY-46,b[1]-34,.4),326,n.j)]};
+  M=RAM({t0,tj,tc,tp,R:56,D:[392,322],S:[[430,HY+4],[352,HY+6],[600,HY+4],[690,HY+6],[500,HY+8]],A:(t,X,r)=>{const b=X.bout(t);return[lp(452,b[0],.45),lp(HY-92,b[1]-70,.35)-r*.7]}});
  return{id:'traine',g:'Sorts',lab:'Traîne de cendre',len:13.35,beats:[{k:'tenir',c:tc,from:tc-.1,t:tr,rel:1},{k:'tap',t:T2}],ouv:O,sec:[[t0,4],[tr,4],[th,8],[T2,9],[O.hit,9]],
  K:[[0,{x:x0}],[.45,{}],[.8,{x:x0+30,rot:-.1,dy:10,gx:36,gy:-250,ba:-.6,n1:104,n2:104,pg:80}],[t0,To(540,HY)],[t0+.38,To(440,HY-6,{rot:-.24,ba:-1.9})],[t0+.72,To(470,HY-26,{rot:-.18,ba:-1.86})],[t0+1.02,To(560,HY-4,{rot:-.1,ba:-2.1})],[t0+1.34,To(440,HY-2,{rot:-.26,ba:-1.92})],[tj-.16,To(520,HY-30,{rot:-.02,ba:-1.96,dy:26})],[tj+.14,JE,'coup'],[tp,E5(JE,{rot:JE.rot+.03})],[th,E5(JE,{rot:JE.rot+.08,x:JE.x+10})],[th+.1,{x:JE.x+56,rot:.1,dy:12,tr:.24,tx:14,gx:20,gy:-220,ba:-.9,fx:-160,fy:-230},'out'],...COUPS(T2,GP.frappe),...clesG(O,x0)],
  sol(c,t){/* ce que la tête de fer raye sur la dalle */const k=S01(t,t0,.4)*(1-S01(t,tj+1.6,1));if(k>0){c.save();c.globalAlpha*=k*.8;for(let i=0;i<3;i++){const P=[],R=36+i*17,n=Math.min(24,Math.ceil((t-t0)*18-i*3));for(let j=0;j<=n;j++){const a=2.6+j*.24;P.push([436+Math.cos(a)*R*1.4,HY+6+Math.sin(a)*R*.17])}if(P.length>2){LB.fx.brisure(c,P,1,3.6,T('cendre',.16),0);LB.fx.brisure(c,P.map(q=>[q[0],q[1]+2.2]),1,1.5,T('cendre',.88),0)}}c.restore()}},
- dos(c,t,X){const n=nuee(t);X.C=null;if(t<t0||n.r<1)return;const C=centre(t,X);X.C=C;X.r=n.r;
-  if(t<tj+.1)for(let i=0;i<54;i++){const b=t0+1.4*H2(i,3),u=S01(t,b,.75);if(u<=0||u>=1)continue;const x0=lp(330,820,H2(i,1)),a=i*2.4+u*5,R=(1-u)*90+16,e=u*u*(3-2*u);CD.flocon(c,lp(x0,C[0],e)+Math.cos(a)*R*Math.sin(PI*u),lp(HY-2,C[1],e)+Math.sin(a)*R*.4*Math.sin(PI*u),a,.28+.4*H2(i,5))}
-  CD.tourbillon(c,t,C[0],C[1],n.r*(1+.3*n.j*n.k),0,jour(C[0]))},
- mil(c,t,X){{const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:27,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*36,C[1]+Math.sin(i*2.4)*24]},false);renvoi(c,t,tr,visage(X.Gt(th).tete),false,27)}if(X.C){const n=nuee(t);CD.tourbillon(c,t,X.C[0],X.C[1],X.r*(1+.3*n.j*n.k),1,jour(X.C[0]))}},
- dev(c,t,X){const C=centre(t,X);tenue(c,t,{tc,tp,tr,R:27,src:(i,h,w)=>[C[0]+Math.cos(i*2.4)*36,C[1]+Math.sin(i*2.4)*24]},true);renvoi(c,t,tr,visage(X.Gt(th).tete),true,27);
+ dos(c,t,X){M.dos(c,t,X)},
+ mil(c,t,X){M.mil(c,t,X);tenue(c,t,{tc,tp,tr,R:29,src:M.src(X)},false);renvoi(c,t,tr,visage(X.Gt(th).tete),false,29)},
+ dev(c,t,X){tenue(c,t,{tc,tp,tr,R:29,src:M.src(X)},true);renvoi(c,t,tr,visage(X.Gt(th).tete),true,29);
   for(const a of [t0,t0+.38,t0+1.34])CD.bouffee(c,a>t0+1?380:a>t0?380:478,HY+8,t-a,90,40,74+(a*10|0)%7,{dur:1});CD.emporte(c,t,T2-.24,T2+.02,X.bout,1.6,5)}}};
 
 /* ---- 5. ouverture manquée ---- */
