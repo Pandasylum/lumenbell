@@ -30,7 +30,7 @@ const puls=(L,t)=>{let q=0;for(const a of L)if(t>a-.05&&t<a+.24)q=Math.max(q,t<a
 function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},K=p.contre;
   for(const b of p.beats||[]){const Tt=b.t;if(b.k==='tap'&&t>Tt-.13&&t<Tt+.36){v.pose='block';v.k=S01(t,Tt-.13,.08);v.bl=t-(Tt-.13);v.ba=1-ez(S01(t,Tt+.16,.2))}
     if(b.k==='saut'){const u=(t-(Tt-SAUT[0]))/(SAUT[0]+SAUT[1]);if(u>0&&u<1){v.saut=SAUT[2]*Math.sin(PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(TAU*u);v.o.dy=-v.saut}}
-    if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel}
+    if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel;v.tenu=1}
     if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
   for(const b of p.beats||[])if(b.k==='mart'&&t>b.from-.1&&t<b.t+.14){const q=puls(b.L,t),r=S01(t,b.from-.1,.12);v.pose=b.pose||'hold';v.k=1;v.dome=b.sansG?0:r*(.4+.6*q)*(1-S01(t,b.t+.04,.1));v.o.rot=r*((b.tire?-.13:-.035)+(b.tire?-.07:.075)*q)}
   /* ouverture : l'appui part aussitôt */for(const b of p.beats||[])if(b.k==='ouv'&&!b.manque&&t>b.t-.03&&t<b.t+.8){v.pose='counter';v.k=ez(S01(t,b.t-.03,.11))*(1-ez(S01(t,b.t+.42,.36)))}
@@ -41,19 +41,19 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},K=p.co
   return v}
 function dessVeilleur(c,t,p,X){const v=veilleur(t,p),gl=p.gl?p.gl(t):0;c.save();c.translate(gl,0);c.fillStyle='rgba(5,4,12,'+(.44-.2*v.saut/70)+')';c.beginPath();c.ellipse(HX,HY+1,42-12*v.saut/70,5,0,0,TAU);c.fill();
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:'#ffe066',k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx+gl,w.ly];
-  if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}c.restore();return v}
+  if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0&&v.tenu&&p.dome)LB.drawDome(c,HX,HY,{a:v.dome,t});else if(v.dome>0&&!v.relache){c.save();c.globalAlpha*=v.dome;LB.drawBlock(c,HX,HY,.07,1e3);c.restore()}c.restore();return v}
 /* secousse d'écran : L = [[instant, force]] */
 const secoue=(t,L)=>{let x=0,y=0;for(const [a,k] of L||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
 const voileN=(c,a,col)=>{if(a>0){c.fillStyle=col||`rgba(6,4,20,${a})`;c.fillRect(-200,-40,1400,640)}};
 /* où était la tête à l'instant du coup : l'éclat reste là, le boss recule */const tete0=(p,K,amb)=>{if(!p.geo)return null;const X={t:K.hit,amb,P:p.f(K.hit),L:[HX+48,HY-142],p,Pt:s=>p.f(s)};p.geo(K.hit,X);return K.P(X)};
 function rendre(c,p,t,amb){if(!p.f&&p.K)p.f=piste(p.K,p.base||{});const P=p.f?p.f(t):{},X={t,amb,P,L:[HX+48,HY-142],p,Pt:s=>p.f(s)};const [sx,sy]=secoue(t,p.sec);
-  c.save();c.translate(sx,sy);p.decor(c,t,amb,X);if(p.nuit)voileN(c,p.nuit(t));if(p.sol)p.sol(c,t,X);if(p.geo)p.geo(t,X);if(p.dos)p.dos(c,t,X);const K=p.contre;if(K&&K.boule){K.im=t>=K.hit?tete0(p,K,amb):null;eclatB(c,t,K,X,false)}if(p.boss)p.boss(c,t,X);if(p.mil)p.mil(c,t,X);if(K)boule(c,t,K,X,false);if(!p.sansV)dessVeilleur(c,t,p,X);
+  c.save();c.translate(sx,sy);p.decor(c,t,amb,X);if(p.nuit)voileN(c,p.nuit(t));if(p.sol)p.sol(c,t,X);if(p.geo)p.geo(t,X);if(p.dos)p.dos(c,t,X);const K=p.contre;if(K&&K.boule){K.im=t>=K.hit?tete0(p,K,amb):null;eclatB(c,t,K,X,false)}if(p.boss)p.boss(c,t,X);if(p.mil)p.mil(c,t,X);if(K)boule(c,t,K,X,false);for(const o of p.ondes||[])onde(c,o[1],t-o[0],o[2]);if(!p.sansV)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet){const z=b.p||GARDE;CD.choc(c,z[0],z[1],t-b.t,b.f||1,b.t|0)}
-  if(p.dev)p.dev(c,t,X);if(K){boule(c,t,K,X,true);eclatB(c,t,K,X,true)}if(p.contre)dessContre(c,t,p.contre,X);D6.poussiere(c,amb,24);D6.vign(c,.5);if(p.fin)p.fin(c,t,X);c.restore()}
+  if(p.dev)p.dev(c,t,X);for(const o of p.ondes||[])onde(c,o[1],t-o[0],o[2],1);if(K){boule(c,t,K,X,true);eclatB(c,t,K,X,true)}if(p.contre)dessContre(c,t,p.contre,X);D6.poussiere(c,amb,24);D6.vign(c,.5);if(p.fin)p.fin(c,t,X);c.restore()}
 /* gestes affichés sous l'image */
 const NOM={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',rien:'Ne rien faire',mart:'Marteler',ouv:'Frapper'};
 const gestes=p=>{const L=[];for(const b of p.beats||[]){if(b.k==='rien')L.push([b.from,b.t,NOM.rien,2]);else if(b.k==='ouv')L.push([b.from,b.fin||b.t+.12,b.manque?'Rien : ouverture manquée':NOM.ouv,3,null,b.manque?[]:[b.t]]);else if(b.k==='mart')L.push([b.from,b.t+.12,NOM.mart,3,null,b.L,b.n]);else if(b.k==='tenir'){L.push([b.from,b.t,NOM.tenir]);if(b.rel)L.push([b.t,b.t+.35,NOM.rel])}else L.push([b.t-(b.k==='saut'?.27:.13),b.t+.25,NOM[b.k]])}if(p.contre)L.push([p.contre.t,p.contre.hit+.5,'Contre',1]);return L.sort((a,b)=>a[0]-b[0])};
-const planche=(PLANS,NOTES,init)=>({init(){VH.init();D6.init();init&&init()},plans:PLANS.map(f=>{const p=f();p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}});
+const planche=(PLANS,NOTES,init,o)=>({init(){VH.init();D6.init();init&&init()},plans:PLANS.map(f=>{const p=Object.assign(f(),o);p.gestes=gestes(p);p.note=NOTES[p.id]||'';return p}),draw(c,i,t,amb){rendre(c,this.plans[i],t,amb==null?t+3:amb)}});
 /* boule de lumière rendue : elle part de A vers B entre ts et hit */
 const rendue=(c,t,ts,hit,A,B,mat,R)=>{if(t<ts||t>=hit)return;const u=(t-ts)/(hit-ts),k=u*u*.6+u*.4,f=s=>[lp(A[0],B[0],s),lp(A[1],B[1],s)-34*Math.sin(PI*s)],p=f(k);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.4),k,1.5,t,RUBO);VO.noyau(c,mat,p[0],p[1],(R||15)*.9,{seed:3,time:t*3});LB.fx.lames(c,p[0],p[1],(R||15)*.7,(R||15)*1.7,9,t*5,4,OR3)};
 /* ---- la boule du vortex renvoyée dans la tête : même geste qu'au C3 (src-c3-cerf-gestes/renvoi.js). Elle tournoie au-dessus du Veilleur, derrière lui petite et sombre, devant lui plus grande, puis file.
@@ -72,17 +72,17 @@ const boule=(c,t,k,X,av)=>{const b=k.boule;if(!b||t<k.t||t>=k.hit)return;const p
    libre : pas de boule, un simple « tenir » ; à tr la ronde se défait et les éléments sont jetés au loin.
    Les éléments entrent par la droite, passent devant lui bas et grands, derrière lui petits et sombres ; ils quittent la ronde par derrière, un à un, pour se ranger dans la boule. */
 const RD={n:16,rx:90,ry:22,h:62,w:4.6,entre:.55,serre:.35,trajet:.34};
-const ronde=o=>{if(o.libre)o.C=[HX,HY];const N=o.n||RD.n,k0=o.k||1,TD=o.t0+RD.serre,fin=o.tp-RD.trajet-.04,CX=HX+4,CY=HY-RD.h,mod=a=>((a%TAU)+TAU)%TAU,E=[],
+const ronde=o=>{const RX=o.rx||RD.rx,RY=o.ry||RD.ry;if(o.libre)o.C=[HX,HY];const N=o.n||RD.n,k0=o.k||1,TD=o.t0+RD.serre,fin=o.tp-RD.trajet-.04,CX=HX+4,CY=HY-RD.h,mod=a=>((a%TAU)+TAU)%TAU,E=[],
  dep=i=>o.e0+(o.t0-.3-o.e0)*((i*7)%N)/N,phi=t=>RD.w*(t-o.e0);
  for(let i=0;i<N;i++)E.push({i,d:dep(i),th:i/N*TAU});
  [...E].sort((a,b)=>mod(b.th+phi(TD))-mod(a.th+phi(TD))).forEach((q,r)=>{q.b=o.libre?1e9:lp(TD,fin,r/(N-1))});
- const pt=(q,t,X)=>{const u=S01(t,q.d,RD.entre),e=ez(u),fi=mod(q.th+phi(q.d+RD.entre)),a=t<q.d+RD.entre?fi*e:fi+RD.w*(t-q.d-RD.entre),m=Math.sin(a),s=u<1?o.src(q.i,X):null,v=S01(u,0,.5),O=[CX+Math.cos(a)*RD.rx,CY+m*RD.ry+(q.i%3-1)*(o.et||13)];
-  let x=s?lp(s[0],O[0],ez(v)):O[0],y=s?lp(s[1],O[1],ez(v)):O[1],k=k0*(.86+.3*m)*lp(.5,1,ez(S01(u,0,.4))),av=m>=0||v<1;const an=Math.atan2(Math.cos(a)*RD.ry,-m*RD.rx),z=S01(t,q.b,RD.trajet);if(o.libre&&t>o.tr){const d=t-o.tr;x+=Math.cos(a)*420*d;y+=-60*d+420*d*d}
+ const pt=(q,t,X)=>{const u=S01(t,q.d,RD.entre),e=ez(u),fi=mod(q.th+phi(q.d+RD.entre)),a=t<q.d+RD.entre?fi*e:fi+RD.w*(t-q.d-RD.entre),m=Math.sin(a),s=u<1?o.src(q.i,X):null,v=S01(u,0,.5),O=[CX+Math.cos(a)*RX,CY+m*RY+(q.i%3-1)*(o.et||13)];
+  let x=s?lp(s[0],O[0],ez(v)):O[0],y=s?lp(s[1],O[1],ez(v)):O[1],k=k0*(.86+.3*m)*lp(.5,1,ez(S01(u,0,.4))),av=m>=0||v<1;const an=Math.atan2(Math.cos(a)*RY,-m*RX),z=S01(t,q.b,RD.trajet);if(o.libre&&t>o.tr){const d=t-o.tr;x+=Math.cos(a)*420*d;y+=-60*d+420*d*d}
   if(z>0){const g=ez(z),r=o.R*.82*plein(t),b=q.i*2.4+t*5.2;x=lp(x,o.C[0]+Math.cos(b)*r,g);y=lp(y,o.C[1]+Math.sin(b)*r*.8,g);k=lp(k,.42*(o.kb||1),g);if(z>.55)av=Math.sin(b)>0;return{x,y,k,av,a,an:z<1?an+PI*0:b+PI/2,z,m:lp(m,1,g),u}}
   return{x,y,k,av,a,an,z:0,m,u}},
  plein=t=>.2+.8*ez(S01(t,TD+.12,o.tp-TD-.12));
  const el=(c,t,X,av)=>{const ga=c.globalAlpha,g0=ga*(o.libre?1-S01(t,o.tr+.1,.35):1);for(const q of E){if(t<q.d)continue;const p=pt(q,t,X);if(p.av!==av)continue;c.globalAlpha=g0*(p.z>=1?1:lp(.6,1,cl(p.m*1.4+.7)))*S01(t,q.d,.08);
-   if(p.u>=1&&p.z<.3)LB.fx.virgule(c,CX,CY+(q.i%3-1)*13,RD.rx,RD.ry,p.a-.55,p.a-.06,(1.5+.9*p.m)*(1-p.z*3),o.sil||T('lum',.5,.6));
+   if(p.u>=1&&p.z<.3)LB.fx.virgule(c,CX,CY+(q.i%3-1)*13,RX,RY,p.a-.55,p.a-.06,(1.5+.9*p.m)*(1-p.z*3),o.sil||T('lum',.5,.6));
    o.puce(c,p.x,p.y,p.z>=1?p.an:p.an+(o.queue&&p.z<=0?PI:0),p.k)}c.globalAlpha=ga};
  const act=t=>t>=o.e0&&t<o.tr+(o.libre?.45:0);
  return{mil(c,t,X){if(act(t))el(c,t,X,false)},
