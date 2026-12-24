@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vharos jeune, dans la cour</title>
+<style>
+*{box-sizing:border-box}html{background:#121318}body{margin:0;color:#eeebe6;font:400 16px/1.5 system-ui,sans-serif}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#0b0e19}iframe,#duo{position:absolute;left:0;top:0;border:0;transform-origin:0 0}#duo{width:100%;height:100%}#duo[hidden]{display:none}
+#att{position:absolute;inset:0;display:grid;place-items:center}#att[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px auto;padding:0 10px;max-width:1280px}.g{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+button{font:600 14px/1 system-ui,sans-serif;color:#d9d6d0;background:#262a35;border:1px solid #434857;border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd58a;border-color:#ffd58a;color:#231a0a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}button:disabled{opacity:.4}
+main{max-width:900px;margin:0 auto;padding:6px 16px 50px}h2{font-size:19px;line-height:1.25;margin:22px 0 8px}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+@media(max-height:480px){button{min-height:36px;padding:0 9px;font-size:13px}.bar{margin:5px auto;gap:4px 10px}}
+</style></head><body>
+<div id="vue"><div id="att">Chargement…</div></div>
+<div class="bar">
+<div class="g"><button data-v="cour">La cour</button><button data-v="pres">De près</button><button data-v="duo">Jeune et vieux</button></div>
+<div class="g" id="re"><button data-r="oui">Réussi</button><button data-r="non">Raté</button><button data-r="barbe">Trois réussis</button><button data-r="front">Trois ratés</button></div>
+<div class="g"><button data-t="1280x720">PC</button><button data-t="915x412">Téléphone</button></div>
+</div>
+<main>
+<h2>À juger</h2>
+<ul>
+<li>Sa place : devant l'angle de la tour, dans le coin gauche. Il ne touche plus le mur, ne cache ni les chats ni la porte, et le novice ne passe pas devant lui quand il esquive.</li>
+<li>Son allure : le nez, les sourcils, l'étole violette et le trousseau du Doyen. Il se tient droit, les cheveux noirs, la tempe qui grisonne. Sa robe n'est pas encore rapiécée.</li>
+<li>Ses réactions : un geste réussi, il hoche la tête. Un raté, il ferme les yeux et soupire. Trois réussis de suite, ou une série parfaite, il se caresse la barbe. Trois ratés de suite, il se cache le visage.</li>
+<li>Ses petits mouvements : il respire, passe d'un pied sur l'autre, cligne des yeux sans rythme fixe, et son regard se déplace par à-coups. Sa robe, son mantelet, ses cheveux et ses clés suivent, avec le vent.</li>
+<li>Ses manies : il tapote des doigts, tape du pied, regarde le ciel, redresse les épaules, lève un sourcil vers les chats, touche sa barbe. Jamais deux à la fois.</li>
+<li>Il vit l'entraînement : quand un coup arrive, il se penche à peine pour mieux voir. Si le novice le prend, il ne sursaute pas : il plisse les yeux, calme.</li>
+<li>Si tu ne joues pas, il attend sans juger.</li>
+<li>Il ne parle pas et aucun nom ne s'affiche : c'est au joueur de le reconnaître au Chapitre VI.</li>
+</ul>
+<h2>Le lien avec le Chapitre VI</h2>
+<ul><li>« Cette porte, je dois l'ouvrir. Retourne d'où tu viens, petit. » La réplique est déjà validée et ne change pas. « Petit » devient le mot de son ancien maître.</li></ul>
+<p>La planche est sans son. Rien n'est encore dans le jeu.</p>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={v:'cour',t:innerWidth<1000&&innerHeight<520?'915x412':'1280x720'},vue=$('#vue'),duo=document.createElement('canvas');duo.id='duo';duo.hidden=true;let fr=null,W=null;
+function maj(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.v)));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===st.t)));document.querySelectorAll('[data-r]').forEach(b=>b.disabled=st.v==='duo');duo.hidden=st.v!=='duo';if(W)W.PRES=st.v==='pres'}
+function taille(){const [w,h]=st.t.split('x').map(Number),L=document.documentElement.clientWidth,k=Math.min(L/w,Math.max(210,innerHeight-(innerHeight<=480?56:120))/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+(async()=>{try{const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0)),html=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title="La cour d'entraînement";fr.srcdoc=html;vue.append(fr,duo);taille();
+ const q=setInterval(()=>{let w=null;try{w=fr.contentWindow}catch(e){}if(!w||!w.__pret)return;clearInterval(q);W=w;$('#att').hidden=true;maj()},80)}catch(x){$('#att').textContent='Erreur : '+x.message}})();
+(function tour(n){if(W&&st.v==='duo'){const d=Math.min(2,devicePixelRatio||1),w=Math.round(duo.clientWidth*d),h=Math.round(duo.clientHeight*d);if(duo.width!==w||duo.height!==h){duo.width=w;duo.height=h}W.deuxAges(duo.getContext('2d'),w,h,(n||0)/1000)}requestAnimationFrame(tour)})();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v)st.v=d.v;if(d.t)st.t=d.t;if(d.r&&W)W.VEILLE.force(d.r,W.COUR_.J);maj();taille()});addEventListener('resize',taille);maj();taille();
+</script></body></html>
