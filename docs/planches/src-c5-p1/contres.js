@@ -68,7 +68,7 @@ C5F.chaine={dur:2.6,
 
 /* ---- phase I, ultime : la cendre se rallume ----
    Il a posé sa lanterne sur la cendre. Trop pleine, elle verse : la lumière s'enfonce, court sous la salle et dans la dune, et toute la cendre morte redevient braise. Le feu se lève derrière lui et l'emporte. Puis il retombe, et la dune reste tiède : le géant va s'éveiller. */
-{const R=[[[640,470],[600,474],[552,470],[506,477],[452,472]],[[640,470],[612,482],[570,488],[530,494]],[[640,470],[676,476],[726,472],[778,480],[838,474],[905,480]],[[640,470],[690,458],[734,436],[782,414],[838,398],[900,392]],[[640,470],[668,452],[690,428],[716,404],[742,388]],[[640,470],[700,488],[770,492],[850,490],[930,496]],[[726,472],[772,452],[830,436],[890,428],[960,430]],[[782,414],[820,420],[872,412],[934,404]]];
+{const R=[[[640,470],[600,474],[552,470],[506,477],[452,472]],[[640,470],[612,482],[570,488],[530,494]],[[640,470],[676,476],[726,472],[778,480],[838,474],[905,480]],[[640,470],[690,458],[734,436],[782,414],[838,398],[900,392]],[[640,470],[668,452],[690,428],[716,404],[742,388]],[[640,470],[700,488],[770,492],[850,490],[930,496]],[[726,472],[772,452],[830,436],[890,428],[960,430]],[[782,414],[820,420],[872,412],[934,404]]];/* sur les dalles, les veines suivent les joints, là où la salle restera fendue */if(typeof S1!=='undefined'){const v=S1.veines();[[0,0],[1,1],[2,2],[5,3]].forEach(([a,b])=>{if(v[b].length>2)R[a]=v[b]})}
 /* le feu : sur la salle et sur la dune, x, pied, demi-largeur, hauteur */
 const N=23,FEUX=[];for(let i=0;i<N;i++){const a=(i+.5)/N,x=lp(520,1040,a)+(H2(i,7)-.5)*20,dune=x>600?Math.min(1,(x-600)/190):0,y=lp(472,404,ez(dune))+22*H2(i,8);FEUX.push([x,y,34+24*H2(i,9),(150+190*H2(i,10))*(.55+.6*Math.sin(PI*(.12+.76*a))),i*1.7])}
 C5F.cendre={dur:3.2,

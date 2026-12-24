@@ -39,6 +39,8 @@ function devantSil(c,p,t,amb,X){const Z=X.S,gm=Z.gm||0,b=gm>.5?X.sil(t,'main2'):
 /* ---- ouvertures de la partie 1 ---- */
 /* le vieil homme se jette devant le géant : mêmes gestes qu'en phase I, décalés de dx */
 const clesVieux=(o,dx,fin,x1)=>clesOuv(o,fin).map(([t,k,e])=>[t,k.x!=null?{...k,x:k.x===GX&&x1!=null?x1:k.x+(k.x===GX?0:dx||0)}:k,e]);
+/* la chambre éclate avec l'ultime et reste ainsi. Les cinématiques le demandent elles-mêmes : p.abime 1 */
+const abime3=(p,t)=>p.abime!=null?p.abime:!CHOCS.on?null:p.id==='fin2'?1:p.id==='ultime2'?(t>=p.ouv.hit&&!p.ouv.manque?1:0):null;
 /* le géant passe devant le vieil homme, lui tourne le dos au Veilleur et referme les bras : celui qui était couvert couvre */
 const clesPro=(O,x0,xc,fin)=>{const D=xc-COU.x,C=o=>E5(COU,{x:xc},o),pl=plP(x0),h=O.gros?1.5:1.05,K=[[O.to-.02,{}],[O.to+.17,E5(pl,{gy:pl.gy-26,rot:-.02,tr:.12})],[O.to+.29,E5(pl,{tr:.2}),'vif'],[O.to+.42,{prise:0,nx:40,ny:-196,u:.08,x:x0-24,rot:-.12,tr:.1}],[O.to+.66,{u:.5,x:lp(x0,xc,.72),rot:-.04,dy:20,nx:-20,ny:-160,ns:0,n1:110,n2:112,fx:20,fy:-150,na:0,nf:.4,oeil:0,tr:.1}],[O.tc-.02,C({rot:.26,dy:18})],[O.tc+.1,C({rot:.4,dy:32})],[(O.manque?O.ts+.4:O.hit)-.02,C()]];
   const ret=t=>[[t,{u:.96}],[t+.36,{u:.5,x:lp(xc,x0,.4),rot:.06,dy:14,nx:30,ny:-160,ns:0,fx:-10,fy:-150,tr:.02,tx:0,ty:0}],[t+.7,{u:.06,x:x0-14,rot:.02,dy:10,nx:90,ny:-190,ns:-1,fx:-130,fy:-160,tr:-.06}],[t+.92,E5(pl,{oeil:1})],[t+1.15,E5(pl,{rot:-.16,dy:14})],[t+1.7,RG({x:x0})]];
@@ -53,7 +55,7 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   const P=p.f(t),B=barreDe(p,t),geoG=s=>GT.geo(p.f(s),amb,barreDe(p,s)),V=p.fa&&p.fa(t),Vv=p.fa&&p.fa(t-.04),X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:geoG,bout:s=>geoG(s).bout,base:s=>geoG(s).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
   if(V){X.V=V;X.A=AV.geo(V);X.At=s=>AV.geo(p.fa(s));X.crosse=s=>X.At(s).crosse}
   if(p.fs){X.S=p.fs(t);const q=(s,n)=>{const Z=p.fs(s);return SIL.pt(Z,AV.geo(Z)[n],Z.s,Z.haut)};X.sil=q;X.crosseS=s=>q(s,'crosse')}
-  /* le contre : celui qui le reçoit, et où */const vx5=o&&o.par==='vieux',X5=vx5?Object.assign({},X,{G:X.A,Gt:X.At}):X,pt5=G=>vx5?G.poitrine:p.ca&&ca?G.coeur:ouG(G,o),Pc=o&&o.gros?pt5(X5.Gt(o.hit)):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X5,Pc,'cadre');if(p.cam){/* la caméra, sans jamais sortir du décor */const [k,cx,cy]=p.cam(t);c.translate(480,270);c.scale(k,k);c.translate(-cx,-Math.min(540-270/k,Math.max(270/k,cy)))}const mode=p.mode?p.mode(t):ca;S3.arriere(c,amb,p.couche&&p.couche(t)?2:1,mode);
+  /* le contre : celui qui le reçoit, et où */const vx5=o&&o.par==='vieux',X5=vx5?Object.assign({},X,{G:X.A,Gt:X.At}):X,pt5=G=>vx5?G.poitrine:p.ca&&ca?G.coeur:ouG(G,o),Pc=o&&o.gros?pt5(X5.Gt(o.hit)):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X5,Pc,'cadre');if(p.cam){/* la caméra, sans jamais sortir du décor */const [k,cx,cy]=p.cam(t);c.translate(480,270);c.scale(k,k);c.translate(-cx,-Math.min(540-270/k,Math.max(270/k,cy)))}const mode=p.mode?p.mode(t):ca;S3.arriere(c,amb,p.couche&&p.couche(t)?2:1,mode,abime3(p,t));
   if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   /* les pas de chacun restent dans la cendre */if(!p.sansG&&p.f&&p.f.pas)traces(c,t,pasG(p));if(V&&p.pasA)traces(c,t,p.pasA);traces(c,t,pasV(p));
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);

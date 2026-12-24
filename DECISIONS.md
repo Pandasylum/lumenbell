@@ -224,3 +224,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 phase III : la partie 2 reprend des sorts de la partie 1, rejoués par la silhouette · docs/decisions/2026-12-24-c5-p3-sorts-repris.md
 - 2026-12-24 · C5 phase III : la lanterne du point faible en fer forgé, argent puis or (proposé) · docs/decisions/2026-12-24-c5-p3-lanterne.md
 - 2026-12-24 · C5 phases II et III : le géant garde son volume pendant ses demi-tours (proposé) · docs/decisions/2026-12-24-c5-demi-tour-geant.md
+- 2026-12-24 · C5 : le décor garde la marque des ultimes (salle brûlée, chambre éclatée), à juger · docs/decisions/2026-12-24-c5-decor-ultimes.md
