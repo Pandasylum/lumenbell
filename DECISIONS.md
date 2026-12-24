@@ -212,3 +212,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Une pause fixe par type de sort (vif, moyen, lourd), chapitres I à IV · docs/decisions/2026-12-24-pauses-par-sort.md
 - 2026-12-24 · Départ direct en phase II ou III : la phase se prépare au menu des phases, plus de longue image figée · docs/decisions/2026-12-24-depart-phase.md
 - 2026-12-24 · Chapitre III : le cerf reprend le Semis et les Vesses de la souche, avec ses propres gestes · docs/decisions/2026-12-24-c3-cerf-sorts-souche.md
+- 2026-12-24 · Chapitre VI : le village est devant, la porte au fond de la rue, au pied de la tour ; décor de la phase I redessiné · docs/decisions/2026-12-24-c6-porte-village.md
