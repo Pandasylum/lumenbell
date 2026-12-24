@@ -55,9 +55,10 @@
    "vortex 48-p3-fx.js": 1
   },
   "jeu": {
-   "intro calques": 24,
+   "intro calques": 33,
    "intro mpx": 6,
    "intro traces": 1076,
+   "menu calques": 32,
    "outro calques": 36,
    "outro mpx": 5.6,
    "outro traces": 1060,
