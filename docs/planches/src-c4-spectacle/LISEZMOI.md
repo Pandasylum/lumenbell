@@ -7,3 +7,4 @@
 Gardés : textes, durées, gestes, fenêtres des sorts. Les contres de rage et d'ultime ne sont pas ici (fil des contres finaux).
 Défaut du jeu trouvé : deux morsures de suite (`mach mach`, `croc croc`), la seconde efface la première avant qu'elle touche ; corrigé côté « Après » par `NV.apres`.
 Au codage : cuire les calques d'`eclaire` (entrée et fin des Frères les plus lourdes), mesurer sur le Redmi.
+Premiers plans (chaînes de la terrasse, glace de la salle, table des archives, mer de devant) : fixes à l'écran dans le jeu ; ici `LUX.note` lit le cadre du décor et `LUX.premier` le reprend, 1,5 fois plus fort. À reporter au codage (Kevin, 24 déc.).

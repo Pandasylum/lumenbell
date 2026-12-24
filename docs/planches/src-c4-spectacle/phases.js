@@ -87,3 +87,6 @@ entoure(E3,'scribe',(v,c,...a)=>{L().dos(c,ee);autour(c,z=>v(z,...a))});
 entoure(ENT1,'effets',(v,c,e,ST,out)=>{LU.e1.lant(out.map(o=>o&&o.lant));v(c,e,ST,out)});
 entoure(LB.parfait,'draw',(v,c)=>{v(c);L().dev(c,ee)});
 return{monte,peint:peintA,LU,quitte(){cle=''},get on(){return on},get cle(){return cle},get e(){return ee},M:()=>M}})();
+
+/* premiers plans des phases I et II (chaînes, blocs, glace de la salle) : ceux de la phase III sont branchés dans accroches.py */
+const PREMIER=()=>{for(const [o,fond] of [[P1D,'decor'],[P2D,'fond']]){const d=o[fond],a=o.avant;o[fond]=function(c,...q){LUX.note(c);return d.call(o,c,...q)};o.avant=function(c,...q){LUX.premier(c,()=>a.call(o,c,...q))}}};

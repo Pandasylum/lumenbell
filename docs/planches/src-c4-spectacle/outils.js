@@ -24,4 +24,9 @@ const flash=(c,a,col)=>{if(a<=.005)return;c.save();c.setTransform(1,0,0,1,0,0);c
 /* secousses : [instant, force, durée] ; caméra : pistes z, x, y, bornée au décor */
 const secoue=(T,L)=>{let s=0;for(const [a,k,d] of L){const e=T-a;if(e>=0&&e<(d||.6))s=Math.max(s,k*Math.pow(1-e/(d||.6),2))}return[Math.sin(T*91)*s,Math.cos(T*73)*s*.62]};
 const cadre=(c,z,x,y,roul)=>{const si=Math.abs(Math.sin(roul||0));if(si>0)z=Math.max(z,1+si*1.8);const w=(480+270*si)/z,h=(270+480*si)/z;c.translate(480,270);if(roul)c.rotate(roul);c.scale(z,z);c.translate(-Math.max(w,Math.min(960-w,x)),-Math.max(h,Math.min(540-h,y)))};
-return{TAU,cl,ez,lp,S01,H,pis,toile,eclaire,nuit,lueur,rayons,flash,secoue,cadre}})();
+/* le premier plan suit la caméra, plus vite que le décor : le décor note son cadre, le premier plan le reprend en l'amplifiant */
+const PROCHE=1.5,PL={suit:false,M:null};
+const note=c=>{if(PL.suit){const k=c.canvas.width/960;PL.M=new DOMMatrix([1/k,0,0,1/k,0,0]).multiply(c.getTransform())}};
+const premier=(c,f)=>{const M=PL.M;if(!PL.suit||!M)return f();const z=Math.hypot(M.a,M.b),r=Math.atan2(M.b,M.a),p=new DOMPoint(480,270).matrixTransform(M.inverse()),Z=1+(z-1)*PROCHE,k=c.canvas.width/960,dx=(p.x-480)*(z>1.02?1:PROCHE),y=p.y>270?Math.min(p.y,540-270/Z):p.y;
+  c.save();c.setTransform(k,0,0,k,0,0);c.translate(480,270);if(Math.abs(r)>1e-4)c.rotate(r);c.scale(Z,Z);c.translate(-480-dx,-y);f();c.restore()};
+return{PL,note,premier,TAU,cl,ez,lp,S01,H,pis,toile,eclaire,nuit,lueur,rayons,flash,secoue,cadre}})();

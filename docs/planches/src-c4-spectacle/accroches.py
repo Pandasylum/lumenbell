@@ -30,3 +30,9 @@ rep("return[i1,i2,i3,i4,i5]})();",lire('intro.js')+"\nreturn Object.assign([i1,i
 rep("return[o1,o2,o3,o4,o5]})();",lire('outro.js')+"\nreturn Object.assign([o1,o2,o3,o4,o5],{neuf:NO})})();")
 
 rep("const film=(nom,F,L,o)=>LB.cine.create(","const film=(nom,F,L,o)=>((window.__FILMS=window.__FILMS||{})[nom]=L,0)||LB.cine.create(")
+
+# premiers plans de la phase III : ils suivent la caméra, plus vite que le décor (LUX.PL.suit)
+rep("const roomFront=(c,T)=>{","const roomFront=(c,T)=>LUX.premier(c,()=>roomFront0(c,T)),roomFront0=(c,T)=>{")
+rep("const voidFront=(c,T)=>sea(","const voidFront=(c,T)=>LUX.premier(c,()=>voidFront0(c,T)),voidFront0=(c,T)=>sea(")
+rep("const voidBack=(c,T)=>{","const voidBack=(c,T)=>{LUX.note(c);")
+rep("const roomBack=(c,T)=>{","const roomBack=(c,T)=>{LUX.note(c);")

@@ -49,7 +49,7 @@ function salleN(c,t,T){const lt=t+1.1,lamp=t<3.9?1:lp(1,.5,q01(t,3.9,4.4)),fd=sg
   if(t>8.28){const e=t-8.28,k=Math.pow(cl(e/.66),2.6),s=lp(.8,8.6,k),j=ez(e/.34)*1.12;c.save();const [a,b]=secoue(t,[[8.28,16,.8]]);c.translate(a,b);flash(c,.0);
     if(e<.6)O5.gerbe(c,440,470,e*1.25,2.2,171,{n:170,h:170,d:1.2});eclaire(c,z=>GU.gueule(z,lp(470,480,k),lp(420,268,ez(e/.5)),s,T,{j,a:lp(-.32,.04,ez(e/.5))}),{om:lp(.95,.1,k),tr:[480,lp(420,268,ez(e/.5)),lp(150,1500,k)],re:.9,w:3,src:[700,-80],au:[480,300],col:'#030a20'});
     O5.vol(c,T,1-k,-300,-900,18,4);nuit(c,.55*(1-k),[[470,330,420,1]]);noir(c,q01(t,8.84,8.97));c.restore()}
-  if(rienTrou(t)){}c.save();c.globalAlpha=1-q01(t,4,5)*.55;if(t<8.3&&NZ(t)<1.2)roomFront(c,T);c.restore()}
+  if(rienTrou(t)){}c.save();c.globalAlpha=1-q01(t,4,5)*.55;if(t<8.3)roomFront(c,T);c.restore()}
 const rienTrou=()=>false;
 /* dehors : la lune, immense ; il passe devant */
 const BX_=pis([[9.12,250],[10.35,1010,'l']]),BO=t=>{const u=S1(t,9.12,1.2);return{u,X:lp(150,850,u),Y:lp(740,560,u)-1500*u*(1-u)*1.12,a:lp(1.05,-1.0,ez(u*.95+.02))}};

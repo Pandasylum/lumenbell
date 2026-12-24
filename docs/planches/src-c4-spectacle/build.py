@@ -10,7 +10,7 @@ exec(lire('accroches.py'))
 i=s.index("const P3=(()=>{\n");s=s[:i]+lire('outils.js')+'\n'+s[i:]
 END='LB.menu.show(false);applyLang();'
 plus=''.join(lire(n)+'\n' for n in ['combat.js','phases.js','planche.js'] if (H/n).exists())
-if '--nu' in sys.argv: plus=''.join(lire(n)+'\n' for n in ['combat.js','phases.js'] if (H/n).exists())+'window.__ev=x=>eval(x);window.requestAnimationFrame=()=>0;'
+if '--nu' in sys.argv: plus=''.join(lire(n)+'\n' for n in ['combat.js','phases.js'] if (H/n).exists())+'PREMIER();window.__ev=x=>eval(x);window.requestAnimationFrame=()=>0;'
 import base64
 son='' if '--nu' in sys.argv else 'const ZIC={'+','.join('"%s":"%s"'%(n,base64.b64encode((R/('shared/sounds/musique-c4-%s.mp3'%n)).read_bytes()).decode()) for n in ['intro','outro','p3-gb1','p3-gb2','p3-lune','p3-fin','s-p1in','s-p1out','s-p2in','s-p2out','s-p3in'])+'};'
 rep(END,END+'\n'+son+'\n'+plus+'\n')
