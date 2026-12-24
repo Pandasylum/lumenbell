@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre V · Phase I · L'Argenté</title>
+<meta name="claude:search" content="Planche animée des sorts d'un combat de boss dessiné à la main, en 2D. On choisit un sort, une rage ou l'ultime, on change la difficulté, on met en pause ou au ralenti. Une barre sous l'image montre les gestes à faire et leurs temps, un tableau les compare.">
 <style>/*FONTS*/
 :root{--bg:#121318;--line:#3b3f49;--tx:#eeebe6;--mut:#a9abb0;--acc:#c9ced3;--or:#ffd58a}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1400px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
@@ -8,11 +9,12 @@ canvas{display:block;width:100%;border:1px solid var(--line);background:#0e0f15}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar b{font:600 16px "Alegreya SC",serif;color:var(--acc);width:92px}button{background:#23262e;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#4a4f59;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #tl{height:22px;display:flex;align-items:center;cursor:pointer}#tl div{position:relative;height:6px;background:#23262e;width:100%}#tl i{display:block;height:100%;background:var(--acc);width:0}#tl s{position:absolute;top:-3px;height:12px;min-width:3px;background:#7d828c}#tl s.o{background:var(--or)}
 #ge{min-height:36px}#ge span{border:1px solid var(--line);border-radius:14px;padding:3px 12px;color:var(--mut)}#ge span.on{background:var(--acc);border-color:var(--acc);color:#121318}#ge span.o{border-color:#7a6232;color:var(--or)}#ge span.o.on{background:var(--or);color:#2a1c08}
-@media(max-height:480px){h1{display:none}body{padding:4px 8px}canvas{width:auto;max-width:100%;height:calc(100vh - 34px);margin:0 auto}}
+@media(max-height:480px){h1{display:none}body{padding:4px 8px}canvas{width:auto;max-width:100%;height:calc(100vh - 34px);height:calc(100dvh - 34px);margin:0 auto}}
+/* téléphone tenu droit : l'image reste en haut pendant qu'on choisit un sort plus bas */@media(max-width:600px){body{padding:12px}h1{font-size:20px}#sc{position:sticky;top:0;z-index:2;margin:0 -12px;background:var(--bg)}#sc canvas{border-width:1px 0}#tl{height:30px;padding:0 12px}.bar b{width:100%}}
 #tb{margin:14px 0;overflow-x:auto}#tb table{border-collapse:collapse;width:100%;min-width:640px}#tb th,#tb td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}#tb thead th{font:600 16px "Alegreya SC",serif;color:var(--acc)}#tb tbody th{color:var(--mut);width:34%}#tb .ici{background:#1b1e26}#tb .no{color:var(--or)}#tb small{color:var(--mut);display:block;font-size:14px}h2{font:600 19px/1.25 "Alegreya SC",serif;color:var(--acc);margin:18px 0 2px}
 </style></head><body>
 <h1>Chapitre V · Phase I · L'Argenté</h1>
-<canvas id="cv"></canvas><div id="tl"><div><i></i></div></div><div class="bar" id="ge"></div><p id="txt"></p>
+<div id="sc"><canvas id="cv"></canvas><div id="tl"><div><i></i></div></div></div><div class="bar" id="ge"></div><p id="txt"></p>
 <div class="bar" id="niv"><b>Difficulté</b><button data-n="facile">Facile</button><button data-n="normal">Normal</button><button data-n="difficile">Difficile</button><button id="pause">Pause</button><button id="lent">Ralenti</button></div><div id="vues"></div><div id="tb"></div>
 <script>/*JS*/
 (()=>{const $=q=>document.querySelector(q),cv=$('#cv'),x=cv.getContext('2d');const passe=document.createElement('canvas');let mode=0,der='',cur=0,t=0,amb=3,last=0,stop=false,vit=1,G=[];
@@ -26,5 +28,6 @@ $('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};
 $('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();t=(e.clientX-r.left)/r.width*PL.plans[cur].len;dessine()};
 /* les combos : tirés au sort l'un après l'autre, sans fin, avec la pause du dernier sort entre deux. mode 1 avant la rage, 2 après */
 const nom=id=>PL.plans.find(p=>p.id===id).lab,combo=()=>{if(PL.plans[cur]&&PL.plans[cur].id==='combo'){passe.width=cv.width;passe.height=cv.height;passe.getContext('2d').drawImage(cv,0,0)}else passe.width=0;const L=PL.tire(mode-1,der);der=L[L.length-1];const i=PL.compose(L,mode-1);va(i);$('#txt').textContent=(L.length>1?'Combo de '+L.length+' : ':'Un seul sort : ')+L.map(nom).join(', puis ')+(mode===2&&PL.niveau==='difficile'?'. Le bras du géant tombe devant lui : bloquer, puis percer':'. Le point faible vient à la fin')+'. Pause ensuite : '+String(+PL.plans[i].mes.suite.toFixed(2)).replace('.',',')+' s.'};
+/* un choix fait plus bas ramène à l'image si on ne la voit plus */for(const q of ['#niv','#vues'])$(q).addEventListener('click',()=>{if($('#sc').getBoundingClientRect().top<0)scrollTo({top:$('#sc').offsetTop})});
 PL.init();listeV();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop||window.__arret)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.022?lents+1:Math.max(0,lents-.5);if(lents>20&&fin>.8){fin=Math.max(.8,fin*.8);lents=0;fit()}t+=dt*vit;amb+=dt*vit;if(t>PL.plans[cur].len){if(mode){const r=t-PL.plans[cur].len;combo();t=r}else t=0}dessine()})(0);window.PL=PL})()
 </script></body></html>
