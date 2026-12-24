@@ -29,3 +29,6 @@ Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bast
 
 ## 22 déc. 2026 · Écran des hauts faits
 `src/js/09-carillon.js` : `carillon(box)` → `open`, `close`, `layout`, `texts`, `fleche`. Une page par groupe, fond cuit par page, un bouton transparent par cloche (clavier et lecteur d'écran). Tailles dans `MES` (téléphone, PC, debout) et planchers dans `PLANCHER`. `10-hub.js` donne le nombre de tours ouvertes à `LB.feats.tours`. Décision `docs/decisions/2026-12-22-succes.md`.
+
+## 24 déc. 2026 · Terrain d'entraînement
+`src/js/09-cour.js` : `ENTRAINE.ouvre(id)`, `ferme()`, `ouvert()`, `vers(id)` ; ouvert, le hub ne dessine plus et se tait. `09-cour-jeu.js` (`COUR` : règles, temps dans `T`), `-decor` (`COUR_D`), `-chats`, `-mannequin`, `-jeune`, `-son` (`COUR_SON`). Sons dans `src/sounds/cour/`, paquet `site/sounds/cour.js` chargé à l'ouverture. Changer de geste garde le temps de la cour (chats, corbeau). Test `tests/cour.js`. Décision `docs/decisions/2026-12-24-entrainement.md`.

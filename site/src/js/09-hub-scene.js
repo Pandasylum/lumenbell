@@ -316,4 +316,4 @@ function peint(){
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
-return{draw,cote}})();
+return{draw,cote,amas,bancN}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */

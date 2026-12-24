@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Terrain d'entraînement</title>
+<style>
+*{box-sizing:border-box}html{background:#121318}body{margin:0;color:#eeebe6;font:400 16px/1.5 system-ui,sans-serif}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#0b0e19}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;background:#0b0e19;z-index:1}#att[hidden]{display:none}
+.co{margin:0 auto;padding:0 10px}
+#li{position:relative;margin-top:6px;cursor:pointer;touch-action:none;display:grid;grid-template-columns:86px 1fr;row-gap:3px;align-items:center;user-select:none;-webkit-user-select:none}#li[hidden]{display:none}
+#li b{font-weight:400;color:#b4b6bb;font-size:13px}#li .pi{position:relative;height:22px;background:#1f212a;border-radius:3px;overflow:hidden}
+#li s{position:absolute;top:0;height:22px;min-width:3px;text-decoration:none;font-size:12.5px;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;color:#121318;background:#7d828c;border-right:1px solid #121318}
+#li s.feu{background:#d9a05c}#li s.or{background:#ffd58a}#li s.ch{background:#8fd0f0}#li s.non{background:#ff8b70}
+#li em,#li u{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}#li u{background:#ff6a4a}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;align-items:center}.g{display:flex;gap:4px;flex-wrap:wrap}.g[hidden]{display:none}
+button{font:600 14px/1 system-ui,sans-serif;color:#d9d6d0;background:#262a35;border:1px solid #434857;border-radius:6px;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd58a;border-color:#ffd58a;color:#231a0a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#tp{color:#b4b6bb;font-variant-numeric:tabular-nums;min-width:60px;align-self:center}
+main{max-width:900px;margin:0 auto;padding:6px 16px 50px}h2{font-size:19px;line-height:1.25;margin:24px 0 8px}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid #363a47;font-weight:400}th{color:#b4b6bb}
+@media(max-height:480px){button{min-height:36px;padding:0 9px;font-size:13px}#li .pi,#li s{height:16px;line-height:16px;font-size:11px}#li{grid-template-columns:70px 1fr;margin-top:3px;row-gap:2px}#li b{font-size:11.5px;line-height:1.2}.bar{margin:5px 0;gap:4px 10px}}
+</style></head><body>
+<div id="vue"><div id="att">Chargement…</div></div>
+<div class="co" id="co">
+<div id="li"></div>
+<div class="bar">
+<div class="g" id="gp"><button data-k="p" data-v="neuf">Nouveau joueur</button><button data-k="p" data-v="tout">Tout ouvert</button></div><div class="g" id="gv"><button data-k="v" data-v="cour">La cour</button><button data-k="v" data-v="jeune">Le Veilleur jeune</button><button data-k="v" data-v="mann">Le mannequin</button><button data-k="v" data-v="clin">Le clin d'œil</button><button data-k="v" data-v="succes">Le succès</button><button data-k="v" data-v="cloche">Sa cloche</button><button data-k="v" data-v="bouton">Le tutoriel</button></div>
+<div class="g"><button id="mu" aria-pressed="true">Musique</button></div>
+<div class="g" id="gm"><button data-k="m" data-v="toi">À toi de jouer</button><button data-k="m" data-v="bien">Réussi</button><button data-k="m" data-v="tot">Trop tôt</button><button data-k="m" data-v="tard">Trop tard</button><button data-k="m" data-v="rien">Sans rien faire</button></div>
+<div class="g" id="gh" hidden><button data-k="h" data-v="dessus">Par-dessus le dôme</button><button data-k="h" data-v="autour">Autour du dôme</button></div>
+<div class="g" id="gt"><button id="pa" aria-pressed="false">Pause</button><button id="ra" aria-pressed="false">Ralenti</button><button id="mi" aria-label="Image précédente">‹</button><button id="pr" aria-label="Image suivante">›</button><span id="tp"></span></div>
+<div class="g"><button data-k="t" data-v="1280x720">PC</button><button data-k="t" data-v="915x412">Téléphone</button></div>
+<div class="g"><button data-k="l" data-v="fr">FR</button><button data-k="l" data-v="en">EN</button></div>
+</div></div>
+<main>
+<h2>À juger</h2>
+<ul>
+<li>Les sons : de vrais enregistrements, légers, sous la musique. La corde, la balle, le sac, la paille, le poteau qui grince, un air du soir très doux et parfois le corbeau. Ses contres gardent les sons du jeu, plus bas.</li>
+<li>Le retour au hub : le bouton « Chapitres », en haut à droite, sur PC et sur téléphone.</li>
+<li>Bloquer est ouvert dès le début. Les autres gestes disent dans quel chapitre ils s'ouvrent : bouton « Nouveau joueur ».</li>
+<li>Une série parfaite lance un petit sort : une boule de lumière un peu de travers.</li>
+<li>Trois gestes de plus. Sauter : la balle file au ras du sol, il saute par-dessus ; elle rentre en roulant, il lève juste le pied. Puis le mannequin lance une grosse botte de paille : il faut maintenir, puis relâcher, pour le saut chargé. Percer : le mannequin se drape, puis son manteau s'ouvre sur une pièce rouge ; un appui, et il lance un petit caillou, de sa main libre ; s'il rate, le mannequin fait non de la tête. Marteler : un souffle de paille pousse droit sur lui, chaque appui le repousse ; s'il s'arrête, le bouclier se brise. S'il tient, son renvoi arrive tout mou : un petit pouf, et il souffle, plié sur son bâton.</li>
+<li>Ses mouvements : sous Marteler et sous le dôme, ses jambes poussent, glissent et se recalent. Il saute en pliant les genoux et amortit en retombant. Il esquive d'un bond en arrière, son ombre sous lui. Quand il prend un coup, il recule, plisse les yeux, secoue la tête, puis revient.</li>
+<li>Marteler : 4 appuis en Facile, 6 en Normal, 8 en Difficile. Percer et Marteler s'ouvrent avec les Chapitres V et VI.</li>
+<li>Les deux chats : le grand est tigré gris-brun, le chaton est noir, avec le liseré du soir sur le dos et la queue pour qu'on le suive partout. Le chaton, en fond : il pousse un pot du rempart, chasse le corbeau, court après une feuille et embête la queue du grand chat. Sa ronde dure 36 secondes.</li>
+<li>Un novice, sans le dire : un bâton fait d'une branche fourchue, une petite lanterne de bois pendue à une corde, la même que celles rangées sous la grange. Elle ne porte qu'une petite flamme.</li>
+<li>Ses contres débutent aussi : trois pans de lumière au lieu de cinq, un dôme plus bas dont les pétales ne se rejoignent pas, qui tremble, un tout petit vortex qui flotte de travers, et des éclats plus petits. Les temps ne changent pas.</li>
+<li>L'indice de la feinte : le mannequin tourne la tête et ne montre plus que le dos de sa capuche. Pour un vrai coup, son masque te fixe.</li>
+<li>Le geste parfait : la balle s'écrase sur le bouclier à chaque coup. Si tu rates, elle te touche à chaque fois.</li>
+<li>La musique : un air à lui, en majeur, pour les mêmes instruments. La harpe le pose, la flûte à bec le reprend, le violoncelle lui répond.</li>
+<li>Le succès « Souvenir de jeunesse » : il sonne au premier geste réussi dans la cour. Sa cloche rejoint les Veillées, gravée de la branche et de la petite lanterne.</li>
+<li>Le décor, la petite fenêtre et les encoches sur le poteau ne changent pas.</li>
+</ul>
+<h2>Les textes à l'écran</h2>
+<table><tr><th>Français</th><th>English</th><th></th></tr>
+<tr><td>S'entraîner</td><td>Train</td><td>Nouveau, à valider</td></tr>
+<tr><td>Feinte</td><td>Feint</td><td>Remplace « Rester en place » / “Stand still”</td></tr>
+<tr><td>Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres.</td><td>Some blows are feints: they never reach you. Answer one, and you leave yourself open.</td><td>Nouvelle phrase, à valider</td></tr>
+<tr><td>Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.</td><td>If your block is perfectly timed, a shard of light stays in the air. A whole series of them, and you strike twice.</td><td>Le geste parfait, phrase précisée, à valider</td></tr>
+<tr><td>Ta lumière enroule le sort en une petite boule, prête à être renvoyée.</td><td>Your light winds the spell into a small ball, ready to be sent back.</td><td>Relâcher, phrase précisée, à valider</td></tr>
+<tr><td>Maintiens le clic ou Espace, puis relâche quand elle tremble.</td><td>Hold the click or Space, then let go when it trembles.</td><td>Relâcher, « au moment du contact » remplacé, à valider</td></tr>
+<tr><td>Souvenir de jeunesse</td><td>The Good Old Days</td><td>Succès, titre de Kevin ; anglais à valider</td></tr><tr><td>Une cour, une branche, une toute petite flamme.</td><td>A yard, a branch, one very small flame.</td><td>Sa phrase, à valider</td></tr><tr><td>Réussis un geste dans la cour d'entraînement.</td><td>Land one move in the training yard.</td><td>Sa condition, à valider</td></tr>
+<tr><td>Percer</td><td>Pierce</td><td>Nom choisi par Kevin ; anglais compris</td></tr>
+<tr><td>Un point faible s'ouvre un instant. Frappe avant qu'il ne se referme.</td><td>A weak spot opens for a moment. Strike before it closes.</td><td>Percer, à valider</td></tr>
+<tr><td>Clique ou appuie sur Espace quand il s'ouvre.</td><td>Click or press Space when it opens.</td><td>Percer, à valider</td></tr>
+<tr><td>Marteler</td><td>Hammer</td><td>Nom de Kevin ; anglais à valider</td></tr>
+<tr><td>Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.</td><td>This blow does not stop, it pushes. Drive it back, step by step.</td><td>Marteler, à valider</td></tr>
+<tr><td>Clique ou appuie sur Espace, vite et plusieurs fois.</td><td>Click or press Space, fast, again and again.</td><td>Marteler, à valider</td></tr>
+<tr><td>Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.</td><td>You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go.</td><td>Sauter, la phrase du tutoriel, inchangée</td></tr>
+<tr><td>Clique ou appuie sur Espace juste avant qu'il t'atteigne.</td><td>Click or press Space just before it reaches you.</td><td>Sauter, à valider</td></tr>
+<tr><td>Accessible dans le Chapitre II</td><td>Available in Chapter II</td><td>Remplace « À débloquer » / “To unlock”, à valider</td></tr><tr><td>Chapitres</td><td>Chapters</td><td>Repris des chapitres</td></tr>
+<tr><td>N'appuie pas.</td><td>Do not press.</td><td>Repris du tutoriel</td></tr>
+<tr><td>Bloquer</td><td>Block</td><td>Repris du tutoriel</td></tr><tr><td>Esquiver</td><td>Dodge</td><td>Repris du tutoriel</td></tr><tr><td>Le geste parfait</td><td>The perfect block</td><td>Repris du tutoriel</td></tr><tr><td>Tenir</td><td>Hold</td><td>Repris du tutoriel</td></tr><tr><td>Relâcher</td><td>Release</td><td>Repris du tutoriel</td></tr>
+<tr><td>Facile, Normal, Difficile</td><td>Easy, Normal, Hard</td><td>Repris des chapitres</td></tr></table>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={v:'cour',p:'tout',m:'bien',t:innerWidth<1000&&innerHeight<520?'915x412':'1280x720',l:'fr'},vue=$('#vue'),att=$('#att'),li=$('#li');const HORS=()=>st.v==='bouton'||st.v==='cloche';let fr=null,html=null,no=0,A=null,E=null,M=null,cle='',stop=false,len=0;
+const ZOOM={cour:null,jeune:[320,345,2.400],mann:[664,318,2],clin:[668,392,4.400]};
+function maj(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='h'?E&&E.g:st[b.dataset.k])===b.dataset.v)));$('#pa').setAttribute('aria-pressed',String(stop));$('#gh').hidden=!E||HORS()||!['dessus','autour'].includes(E.g);$('#gm').hidden=$('#gt').hidden=li.hidden=HORS()}
+function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,bas=innerHeight<=480?64:190,k=Math.min(W/w,Math.max(210,innerHeight-bas)/h);const L=Math.round(w*k);vue.style.width=L+'px';vue.style.height=Math.round(h*k)+'px';$('#co').style.maxWidth=Math.max(L,Math.min(W,900))+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}pose()}
+async function ouvre(){const n=++no;att.hidden=false;A=null;if(fr){fr.remove();fr=null}try{if(!html){const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0));html=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}if(n!==no)return;
+ fr=document.createElement('iframe');fr.title="Terrain d'entraînement";fr.srcdoc=html.replace('<script>','<script>window.__pln='+JSON.stringify({lang:st.l,bouton:st.v==='bouton',cloche:st.v==='cloche',fini:st.p==='neuf'?0:6})+'<\/script><script>');vue.append(fr);taille();
+ const f=fr,q=setInterval(()=>{if(f!==fr){clearInterval(q);return}let p=0;try{p=f.contentWindow.__pret}catch(e){}if(p){clearInterval(q);att.hidden=true;branche()}},80)}catch(x){att.textContent='Erreur : '+x.message}}
+const joueMus=()=>musique(voulue&&!!A&&!HORS());addEventListener('pointerdown',()=>setTimeout(joueMus,60));addEventListener('keydown',()=>setTimeout(joueMus,60));
+function branche(){for(const n of['pointerdown','keydown'])fr.contentWindow.addEventListener(n,()=>setTimeout(joueMus,60),true);A=fr.contentWindow.COUR_PL;cle='';A.dit=e=>{E=e;if(st.v==='bouton')st.v='cour';if(st.m!==e.mode)st.m=e.mode;{const w=e.g==='hammer';document.querySelector('[data-v=tot]').textContent=w?"S'arrêter":'Trop tôt';document.querySelector('[data-v=tard]').textContent=w?'Trop lent':'Trop tard'}stop=e.stop;const c=e.g+e.mode+e.dk;if(c!==cle){cle=c;M=A.mesure(e.g,e.mode,e.dk);E=A.etat()}barre();maj()};A.temps=u=>{curseur(u);if(st.m==='toi')joue()};A.parti=()=>{st.v='bouton';maj();musique(false)};if(!HORS()){stop=false;A.regle({mode:st.m,zoom:ZOOM[st.v],nu:st.v!=='cour'&&st.v!=='succes',sonne:st.v==='succes',vit:$('#ra').getAttribute('aria-pressed')==='true'?.3:1,stop:false})}maj()}
+const seg=(d,a,z,n,k)=>{a=Math.max(0,a);z=Math.min(len,z);if(z<=a)return;const s=document.createElement('s');s.style.left=a/len*100+'%';s.style.width=(z-a)/len*100+'%';s.textContent=(z-a)/len<.045?'':n;s.title=n+' : '+a.toFixed(2).replace('.',',')+' à '+z.toFixed(2).replace('.',',')+' s';if(k)s.className=k;d.append(s)};
+let J3=null,cur=null,U=[];
+function barre(){if(!M)return;len=M.fin;li.innerHTML='';const lig=n=>{const b=document.createElement('b'),d=document.createElement('div');b.textContent=n;d.className='pi';li.append(b,d);return d},T=M.T,g=M.g,F=M.F,h=T.hit,tl=T.tell,a=lig('Mannequin'),b=lig('À faire');J3=lig('Joué');
+ seg(a,0,tl,'Calme');
+ if(g==='block'){seg(a,tl,h-.3,'Il arme');seg(a,h-.3,h,'La balle','feu');seg(a,h,len,'Elle revient au sol')}
+ else if(g==='dodge'){seg(a,tl,h-T.vol,'Le sac tremble');seg(a,h-T.vol,h,'Il tombe','feu');seg(a,h,len,'Il remonte')}
+ else if(g==='parfait'){seg(a,tl,T.hits[0]-.3,'Il arme');T.hits.forEach((x,i)=>seg(a,i?T.hits[i-1]:x-.3,x,'Balle '+(i+1),'feu'));if(M.ev.tir!=null){seg(a,T.hits[2],M.ev.contre,'Il attend');seg(a,M.ev.contre,len,'Touché, il tourne','or')}else seg(a,T.hits[2],len,'Repos')}
+ else if(g==='jump'){seg(a,tl,h-T.vol,'Il arme');seg(a,h-T.vol,h,'La balle au ras du sol','feu');const G=T.gros,z=G.hit-G.vol,q=z-G.vient;if(M.res!=='ok')seg(a,h,q,'Il la ramène');else{const r=h+T.ret[0];seg(a,h,r,'Elle s\'arrête');seg(a,r,Math.min(q,r+T.ret[1]+T.ret[2]),'Elle rentre en roulant')}seg(a,q,z,'Une grosse botte arrive');seg(a,z,G.hit,'Il la lance','feu');seg(a,G.hit,len,M.res2==='ok'?'Elle passe dessous':'Elle éclate sur lui')}
+ else if(g==='pierce'){const z=h+F[0][1]-F[0][0],p=M.ev.perce;seg(a,tl,h,'Il se drape');if(p!=null){seg(a,h,p,'Le manteau s\'ouvre','feu');seg(a,p,len,'Touché, il tourne','or')}else{seg(a,h,z,'Le manteau s\'ouvre','feu');seg(a,z,len,'Il se referme et fait non')}}
+ else if(g==='hammer'){const e=M.ev.contre!=null?M.ev.contre:M.ev.casse!=null?M.ev.casse:len;seg(a,tl,h,'Il tourne');seg(a,h,e,'Le souffle pousse','feu');seg(a,e,len,M.ev.contre!=null?'Repoussé':'Le souffle passe',M.ev.contre!=null?'or':'')}
+ else if(g==='feinte'){let z=tl;for(const s of M.S){const v=s.k,x=s.h;seg(a,z,x-.3,'Il arme');seg(a,x-.3,x,v==='f'?'Feinte':v==='r'?'Le coup revient':'Vrai coup',v==='f'?'':'feu');z=x}seg(a,z,len,'Repos')}
+ else if(g==='dessus'){seg(a,tl,h,'Il tourne, la paille se lève');seg(a,h,h+F.d,'La bourrasque passe','feu');seg(a,h+F.d,len,'Elle retombe')}
+ else if(g==='autour'){seg(a,tl,h-.3,'Il arme');seg(a,h-.3,h,'La balle','feu');seg(a,h,h+F.d,"La corde s'enroule",'feu');seg(a,h+F.d,len,'Elle se déroule')}
+ else{seg(a,tl,h,'La paille vient');seg(a,h,h+F.d,'Elle tourne, la boule se remplit','feu');const t=M.ev.tete;seg(a,h+F.d,t==null?len:t,t==null?'Repos':'Pleine');if(t!=null)seg(a,t,len,'En pleine tête','or')}
+ if(g==='jump'){const r=h+T.ret[0],G=T.gros,d=F[0][1]-F[0][0];if(M.res==='ok')seg(b,r+.3,r+T.ret[1]+.05,'Il lève le pied, seul','ch');seg(b,G.hit-d-1,G.hit-d,'Maintenir','ch');seg(b,G.hit-d,G.hit,'Relâcher','or')}
+ if(g==='feinte'){const d=F[0][1]-F[0][0];for(const s of M.S)s.k==='f'?seg(b,s.h-T.arme,s.h,'Ne rien faire','ch'):seg(b,s.h-d,s.h,'Appuyer','or')}
+ else if(Array.isArray(F))for(const f of F)seg(b,f[0],f[1],g==='parfait'?'':g==='hammer'?'Appuyer vite, '+T.n[M.dk]+' fois':'Appuyer','or');
+ else{seg(b,F.tenir[0],F.tenir[1],'Commencer à tenir','or');seg(b,F.tenir[1],F.lacher,'Garder','ch');seg(b,F.lacher,g==='release'?F.tenir[1]+F.fatigue-.2:F.lacher+.5,g==='release'?'Relâcher':'Lâcher','or')}
+ U=(g==='jump'?[h,T.gros.hit]:g==='pierce'?[h,F[0][1]]:g==='feinte'?M.S.map(s=>s.h):T.hits||[h]).map(x=>{const u=document.createElement('u');u.dataset.t=x;li.append(u);return u});cur=document.createElement('em');li.append(cur);joue();pose();curseur(E.u)}
+function joue(){if(!J3||!A)return;const e=st.m==='toi'?A.etat():M;J3.innerHTML='';const L=[];e.app.forEach(p=>L.push([p[0],p[1]==null?A.etat().u:p[1],p[1]!=null&&p[1]-p[0]<.2?'Appui':'Tenu','ch']));for(const p of L)seg(J3,...p);const t=e.touche;if(e.ev.casse!=null&&(t<0||e.ev.casse<=t))seg(J3,e.ev.casse,t>0?t:e.ev.casse+.2,M.g==='hammer'?'Bouclier brisé':'Dôme brisé','non');if(t>0)seg(J3,Math.max(t,...L.filter(p=>p[0]<=t).map(p=>p[1])),t+.62,'Touché','non')}
+function pose(){const p=li.querySelector('.pi');if(!p)return;for(const u of U)u.style.left=p.offsetLeft+p.offsetWidth*u.dataset.t/len+'px'}
+function curseur(u){const p=li.querySelector('.pi');if(!p||!cur)return;cur.style.left=p.offsetLeft+p.offsetWidth*Math.min(1,u/len)+'px';$('#tp').textContent=u.toFixed(2).replace('.',',')+' s'}
+/* musique : une entrée, puis la boucle sans couture */
+let AC=null,SO=null,MB=null,voulue=true;async function musique(v){if(!v){if(SO){SO.g.gain.setTargetAtTime(0,AC.currentTime,.12);SO.s.stop(AC.currentTime+.7);SO=null}return}AC=AC||new AudioContext();AC.resume();if(!MB)MB=await AC.decodeAudioData(Uint8Array.from(atob(MUS),c=>c.charCodeAt(0)).buffer);if(SO||!voulue||HORS())return;const s=AC.createBufferSource(),g=AC.createGain(),d=MB.duration-50.16;s.buffer=MB;s.loop=true;s.loopStart=5.52+(d>0?d:0);s.loopEnd=50.16+(d>0?d:0);g.gain.value=.85;s.connect(g).connect(AC.destination);s.start();SO={s,g}}
+const arret=v=>{stop=v;if(A)A.regle({stop:v});maj()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(b.id==='mu'){voulue=!voulue;b.setAttribute('aria-pressed',String(voulue));musique(voulue&&!HORS());return}if(!k){if(!A)return;if(b.id==='pa')arret(!stop);else if(b.id==='ra'){const r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(r));A.regle({vit:r?.3:1})}else{arret(true);A.va(A.etat().u+(b.id==='pr'?1:-1)/30)}return}
+ if(k==='h'){A.regle({g:v,fige:true});return}
+ const av=st.v;st[k]=v;maj();if(k==='t'||k==='l'||k==='p'){ouvre();return}if(!A)return;
+ if(k==='v'){if(v==='cloche'||av==='cloche'){ouvre();return}if(v==='bouton'){A.ferme();st.v=v;maj()}else{if(av==='bouton')A.ouvre('block');st.v=v;A.regle(v==='succes'?{zoom:null,nu:false,sonne:true,g:'block',mode:'bien',stop:false}:{zoom:ZOOM[v],nu:v!=='cour',sonne:false});maj()}}
+ if(k==='m'){A.regle({mode:v,stop:false});if(v==='toi')fr.contentWindow.focus()}});
+{const g=e=>{const p=li.querySelector('.pi').getBoundingClientRect();if(A)A.va((e.clientX-p.left)/p.width*len)};let t=false;li.onpointerdown=e=>{t=true;try{li.setPointerCapture(e.pointerId)}catch(x){}arret(true);g(e)};li.onpointermove=e=>{if(t)g(e)};li.onpointerup=li.onpointercancel=()=>{t=false}}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;if(e.key===' '){e.preventDefault();$('#pa').click()}else if(e.key==='ArrowRight')$('#pr').click();else if(e.key==='ArrowLeft')$('#mi').click()});
+addEventListener('resize',taille);maj();taille();ouvre();
+</script></body></html>
